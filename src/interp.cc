@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.106 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -36,6 +36,7 @@
 #include "page.h"
 #include "recept.h"
 #include "util_str.h"
+#include "util_num.h"
 #include "fight.h"
 #include "spells.h"
 #include "ringlog.h"
@@ -146,8 +147,9 @@ void hide_test(char_data *ch, int cmd) {
                         0};
 
 
-    if (!IS_AFFECTED(ch, AFF_HIDE) || affected_by_spell(ch, SKILL_CHAMELEON)
-            || affected_by_spell(ch, SKILL_CAMOUFLAGE))
+    if (!IS_AFFECTED(ch, AFF_HIDE)
+	|| affected_by_spell(ch, SKILL_CHAMELEON)
+	|| affected_by_spell(ch, SKILL_CAMOUFLAGE))
         return;
         
     /* special case for inside do_move */
@@ -408,7 +410,11 @@ void set_connected(descriptor_data* d, int state) {
             SEND_TO_Q("Your site has been banned.\n\r", d);
             state = CON_DISCONNECT;
         } else if((AUTH_PLAYER == 0 || player_count <= 0)) {
-            create_player(d->character);
+            char_data* tmp_char = FindChar(d->character);
+            if (tmp_char)
+                create_player(tmp_char);
+            else 
+                print_log("silly stuff in set_connected CON_AUTH");
             return;
         } else {
             d->auth_state = NEWBIE_CHANCES;
@@ -433,18 +439,21 @@ void set_connected(descriptor_data* d, int state) {
         if(s->mesg)
             SEND_TO_Q(s->mesg, d);
     }
-
+    char_data* tmp_char = FindChar(d->character);
     switch(state) {
     case CON_PLAYING:
-        enter_game(d, d->character->hometown);
+        if (tmp_char) 
+            enter_game(d, tmp_char->hometown);
+        else
+            print_log("silly stuff in CON_PLAYING in set_connected");
         break;
 
     case CON_NAME:
-        if(d->character) {
-            if(d->character->password.length())
-                d->character->password = "";
+        if(tmp_char) {
+            if(tmp_char->password.length())
+                tmp_char->password = "";
 
-            delete d->character;
+            delete tmp_char;
             d->character = 0;
         }
         break;
@@ -459,8 +468,9 @@ void set_connected(descriptor_data* d, int state) {
 
 /* deal with newcomers and other non-playing sockets */
 void nanny(descriptor_data *d, const char *arg) {
+    char_data* tmp_char = FindChar(d->character);
     ring_log(0, "nanny: name=%s: state=%d: %s\n",
-             d->character ? GET_NAME(d->character) : "unnamed",
+             tmp_char ? GET_NAME(tmp_char) : "unnamed",
              STATE(d), STATE(d) == CON_PASSWORD ? ">>SECRET<<" : arg);
 
     switch (STATE(d)) {
@@ -506,12 +516,14 @@ void nanny_name(descriptor_data* d, const char* arg) {
         SEND_TO_Q("Illegal name, please try another.\n\r", d);
         set_connected(d, CON_NAME);
     } else {
-        if(!d->character) {
-            d->character = new char_data;
-            set_descriptor(d->character, d);
+        char_data* tmp_char = FindChar(d->character);
+        if(!tmp_char) {
+            tmp_char = new char_data;
+            d->character = tmp_char->Ident();
+            set_descriptor(tmp_char, d);
         }
-        if(LoadChar(d->character, name, READ_FIRST))
-            d->character->desc = d;
+        if(LoadChar(tmp_char, name, READ_FIRST))
+            tmp_char->desc = d->Ident();
         else {
             /* new character */
             if (!legal_name(name)) {
@@ -520,8 +532,8 @@ void nanny_name(descriptor_data* d, const char* arg) {
                 return;
             }
             name[0] = toupper(name[0]);
-            d->character->name = name;
-            d->character->short_descr = d->character->name;
+            tmp_char->name = name;
+            tmp_char->short_descr = tmp_char->name;
         }
 
         set_connected(d, CON_PASSWORD);
@@ -529,20 +541,21 @@ void nanny_name(descriptor_data* d, const char* arg) {
 }
 
 void nanny_password(descriptor_data* d, const char* arg) {
+    char_data* tmp_char = FindChar(d->character);
     if (!*arg)
         set_connected(d, CON_DISCONNECT);
-    else if(!d->character->password) {				// new character
+    else if(tmp_char && !tmp_char->password) {   // new character
         if(AUTH_PLAYER == -1 || WizLock) {
             SEND_TO_Q(
                 "\n\rNew characters are not being allowed at this time.\n\r", d);
             set_connected(d, CON_DISCONNECT);
         } else {
-            d->character->password = arg;
+            tmp_char->password = arg;
             set_connected(d, CON_CONFIRM);
         }
-    } else if(strcmp(d->character->password, crypt(arg, d->character->password))) {				// password mismatch
+    } else if(tmp_char && strcmp(tmp_char->password, crypt(arg, tmp_char->password))) {				// password mismatch
         track_bad_password(d, arg);
-    } else if(GET_TRUST(d->character) < WizLock) {
+    } else if(tmp_char && GET_TRUST(tmp_char) < WizLock) {
         SEND_TO_Q("\n\rThe game is locked.  Please try again later.\n\r", d);
         set_connected(d, CON_DISCONNECT);
     } else if(BanCheck(d, checkLogin)) {
@@ -563,15 +576,17 @@ void nanny_imotd(descriptor_data* d, const char* arg) {
 }
 
 void nanny_confirm(descriptor_data* d, const char* arg) {
-    if(strcmp(d->character->password, arg))
+    char_data* tmp_char = FindChar(d->character);
+    if(strcmp(tmp_char->password, arg))
         set_connected(d, CON_NAME);
     else
         set_connected(d, CON_AUTH);
 }
 
 void nanny_auth(descriptor_data* d, const char* arg) {
-    if(d->auth_state == NEWBIE_START)
-        create_player(d->character);
+    char_data* tmp_char = FindChar(d->character);
+    if(tmp_char && d->auth_state == NEWBIE_START)
+        create_player(tmp_char);
     else if(--d->auth_state <= NEWBIE_AXE)
         close_socket(d);
     else
@@ -585,18 +600,25 @@ void request_auth(descriptor_data* d) {
              "You have %d chances remaining\n\r", d->auth_state);
     SEND_TO_Q(buf, d);
 
+    char_data* tmp_char = FindChar(d->character);
     snprintf(buf, sizeof(buf),
-             "[%s awaits authorization]\n\r", GET_NAME(d->character));
+             "[%s awaits authorization]\n\r", tmp_char ? GET_NAME(tmp_char): "<NULL>");
     WriteToImmort(buf, 0);
 }
 
 int check_reconnect(descriptor_data* d) {
-    const char*	conn = GET_REAL_NAME(d->character);
+    char_data* tmp_char = FindChar(d->character);
+    if (!tmp_char) {
+        print_log("bad stuff in check_reconnect");
+        return 0;
+    }
+    const char*	conn = GET_REAL_NAME(tmp_char);
     char_data*	ch = 0;
 
     EACH_CHARACTER(ch) {
-        if(ch->desc != d &&
-                ch != d->character &&
+        descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+        if(tmp_desc != d &&
+                ch != tmp_char &&
                 IS_PC(ch) &&
                 !str_cmp(conn, GET_REAL_NAME(ch))) {
             reconnect(d, ch);
@@ -614,18 +636,18 @@ void reconnect(descriptor_data* d, char_data* ch) {
 
     while(ch&&FindChar(ch->curr))
         ch = FindChar(ch->curr);
+    descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+    if(tmp_desc) {				// nuke old descriptor
+        tmp_desc->character = 0;
 
-    if(ch->desc) {				// nuke old descriptor
-        ch->desc->character = 0;
-
-        close_socket(ch->desc);
+        close_socket(tmp_desc);
 
         overtake = true;
     }
 
-    delete d->character;
+    delete FindChar(d->character);
     set_descriptor(ch, d);
-    d->character = ch;
+    d->character = ch->Ident();
 
     ch->timer = 0;
 
@@ -657,7 +679,7 @@ void reconnect(descriptor_data* d, char_data* ch) {
 
     connected++;
 
-    set_connected(ch->desc, CON_RECONNECT);
+    set_connected(d, CON_RECONNECT);
 
     char_data* target;
 
@@ -684,6 +706,11 @@ void reconnect(descriptor_data* d, char_data* ch) {
 void create_player(char_data* ch) {
     char*	pwd = crypt(ch->password, GET_NAME(ch));
     char_data*	tch = 0;
+    descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+    if (!tmp_desc) {
+        print_log("bad stuff happening in create_player");
+        return;
+    }
 
     // do one last check for player dupping before entering the game
     // We can't just use the check reconnect, because the passwds might
@@ -695,35 +722,32 @@ void create_player(char_data* ch) {
                 !str_cmp(GET_REAL_NAME(ch), GET_REAL_NAME(tch))) {
             // Theres a double!  Start over
             SEND_TO_Q("Someone just stole your name!  Try again.\n\rName: ",
-                      ch->desc);
-            set_connected(ch->desc, CON_NAME);
-            ch = NULL;
-            break;
+                      tmp_desc);
+            set_connected(tmp_desc, CON_NAME);
+            return;
         }
     }
     END;
 
-    if(!ch)
-        return;
-
     print_log("%s(%s) New Character",
-              GET_IDENT(ch), ch->desc->hostname.data());
+              GET_IDENT(ch), tmp_desc->hostname.data());
 
     ch->password = pwd;
 
-    ch->desc->prompt_timer = 1;
+    tmp_desc->prompt_timer = 1;
 
     char_to_world(ch);
     char_to_room(ch, ROOM_WOMB);
 
-    set_connected(ch->desc, CON_RECONNECT);
+    set_connected(tmp_desc, CON_RECONNECT);
 
     do_look(ch, "", 0);
 }
 
 int show_motd(descriptor_data* d) {
-    if(d->character->motd < motd_time) {
-        d->character->motd = motd_time;
+    char_data* tmp_char = FindChar(d->character);
+    if(tmp_char&& tmp_char->motd < motd_time) {
+        tmp_char->motd = motd_time;
         motd.send(d);
         return CON_MOTD;
     }
@@ -732,8 +756,9 @@ int show_motd(descriptor_data* d) {
 }
 
 int show_imotd(descriptor_data* d) {
-    if(GET_TRUST(d->character) && (d->character->imotd < imotd_time)) {
-        d->character->imotd = imotd_time;
+    char_data* tmp_char = FindChar(d->character);
+    if(tmp_char && GET_TRUST(tmp_char) && (tmp_char->imotd < imotd_time)) {
+        tmp_char->imotd = imotd_time;
         imotd.send(d);
         return CON_IMOTD;
     }
@@ -743,14 +768,14 @@ int show_imotd(descriptor_data* d) {
 
 void enter_game(descriptor_data* d, int to_room) {
     int time_off;
-    char_data* ch = d->character;
+    char_data* ch = FindChar(d->character);
 
     print_see_log(ch, "%s(%s) connected", GET_IDENT(ch), d->hostname.data());
     print_see_log(ch, "Loading %s's equipment", GET_IDENT(ch));
 
     connected++;
 
-    ch->desc = d;
+    ch->desc = d->Ident();
 
     check_hostname(d);
 

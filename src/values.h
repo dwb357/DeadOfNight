@@ -4,9 +4,9 @@
 /* ************************************************************************
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/12/21 18:34:13 $
-*  $Revision: 1.53 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -443,7 +443,8 @@
 #define APPLY_THIRST           53
 #define APPLY_HUNGER           54
 #define APPLY_DRUNK	       55
-
+#define APPLY_LIGHT            56
+#define APPLY_BIGGEST          APPLY_LIGHT
 /* 'class' for PC's */
 #define CLASS_MAGIC_USER  1
 #define CLASS_CLERIC      2

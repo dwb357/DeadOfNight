@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:49 $
-*  $Revision: 1.14 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "structs.h"
@@ -40,13 +40,13 @@ inline void MakeCharmed(char_data* caster, char_data* victim,
                 0, 0, 0, summoned);
 }
 
-affected_type* MakeAffect(char_data* caster,
-                          char_data* target,
+affected_type* MakeAffect(game_data* caster,
+                          game_data* target,
                           int spell_type, int aff_type,
                           int duration, int mana_cost,
                           ...);		// modifier, location, bitvector
-affected_type* MakeAffect(char_data* caster,
-			  char_data* target,
+affected_type* MakeAffect(game_data* caster,
+			  game_data* target,
 			  int spell_type,
 			  int aff_type,
 			  int duration,

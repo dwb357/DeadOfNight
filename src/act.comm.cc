@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:44 $
-*  $Revision: 1.28 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -334,8 +334,12 @@ void do_write(COMMAND_ARGS) {
         send_to_char("Ok.. go ahead and write.. end the note with a @.\n\r", ch);
         act("$n begins to jot down a note.", TRUE, ch, 0,0,TO_ROOM);
         paper->action_description = "";
-        ch->desc->sstr = &paper->action_description;
-        ch->desc->max_str = MAX_NOTE_LENGTH;
+        descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+        if (tmp_desc) {
+            tmp_desc->sstr = &paper->action_description;
+            tmp_desc->max_str = MAX_NOTE_LENGTH;
+        } else 
+            print_log("Evil Nasty stuff happening in do_write.");
     }
 }
 

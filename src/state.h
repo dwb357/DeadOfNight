@@ -4,16 +4,24 @@
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.7 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "structs.h"
 
 extern char last_known_state[MAX_STRING_LENGTH];
-#define STATE_NAME(p)	(((p)->character && (p)->character->name) \
-			 ? GET_IDENT(p->character) : "unnamed")
+
+inline const char* STATE_NAME(descriptor_data* p) {
+    if (!p)
+        return "unnamed";
+    char_data* tmp_char = FindChar(p->character);
+    if (tmp_char && tmp_char->name)
+        return GET_IDENT(tmp_char);
+    return "unnamed";
+}
+
 #define STATE0(s)		strncpy(last_known_state, s, sizeof(last_known_state))
 #define STATE1(s, p)		snprintf(last_known_state, sizeof(last_known_state), s, p)
 #define STATE2(s,p1,p2)		snprintf(last_known_state, sizeof(last_known_state), s, p1, p2)

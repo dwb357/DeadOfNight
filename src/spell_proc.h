@@ -4,16 +4,18 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:19 $
-*  $Revision: 1.12 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "structs.h"
 
 #define MAKE_SPELL(name) \
-void spell_##name(byte level, struct char_data* ch, int type, \
-		  struct char_data* vict, struct obj_data* obj);
+void spell_##name(byte level, char_data* ch, int type, \
+		  game_data* target);
+#define SPELL_ARGS byte level, char_data* ch, int type, \
+		  game_data* target
 
 MAKE_SPELL(acid_blast)
 MAKE_SPELL(acid_breath)

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/20 22:20:26 $
-*  $Revision: 1.74 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -68,7 +68,7 @@ rent_info_t crash_rent_info =	{ 0, 0 };	// no rent for crash saves
 rent_info_t default_rent_info = { DEFAULT_RENT_NORMAL, DEFAULT_RENT_LIMITED };
 
 static void drop_unrented_obj(char_data* ch, obj_data* obj);
-static void drop_unrented_obj(char_data* ch, OBJLIST& list);
+static void drop_unrented_obj(char_data* ch, GDLIST& list);
 
 int SaveChar(char_data* recep, char_data* ch,
              int in_room, int get_offer) {
@@ -212,9 +212,9 @@ void add_obj_cost(char_data *ch, char_data *re,
                   int rent_reg, int rent_lim);
 
 void add_obj_cost(char_data *ch, char_data *re,
-                  OBJLIST& list, obj_cost *cost,
+                  GDLIST& list, obj_cost *cost,
                   int rent_reg, int rent_lim) {
-    OBJ_IN_OBJLIST(obj, list)
+    OBJ_IN_GDLIST(obj, list)
     add_obj_cost(ch, re, obj, cost, rent_reg, rent_lim);
     END;
 }
@@ -476,7 +476,7 @@ public:
             return;
 
         {
-            CHAR_IN_CHARLIST(mob, rp->people) {
+            CHAR_IN_GDLIST(mob, rp->people) {
                 if(mob != ch && !IS_PC(mob) && !MobHasProc(mob, bounty_hunter)) {
                     act("You shoo $N from the inn.",
                         TRUE, ch, NULL, mob, TO_CHAR);
@@ -497,14 +497,14 @@ public:
             act("$n busily cleans up the inn.",
                 TRUE, ch, NULL, NULL, TO_ROOM);
 
-            OBJ_IN_OBJLIST(obj, rp->contents)
+            OBJ_IN_GDLIST(obj, rp->contents)
             extract_obj(obj);
             END;
         }
     }
 
 private:
-    CHARACTER	mRecept;
+    GAMEDATA	mRecept;
 };
 
 class receptionist_object : public special_procedure<char_data> {
@@ -789,8 +789,8 @@ void drop_unrented(char_data* ch) {
     }
 }
 
-static void drop_unrented_obj(char_data* ch, OBJLIST& list) {
-    OBJ_IN_OBJLIST(obj, list)
+static void drop_unrented_obj(char_data* ch, GDLIST& list) {
+    OBJ_IN_GDLIST(obj, list)
     drop_unrented_obj(ch, obj);
     END;
 }

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/20 22:20:27 $
-*  $Revision: 1.54 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -796,7 +796,7 @@ void search_room(char_data* ch, int chance) {
         if(search_exit(ch, rp, dir, chance))
             found++;
 
-    OBJ_IN_OBJLIST(obj, rp->contents)
+    OBJ_IN_GDLIST(obj, rp->contents)
     if(search_object(ch, obj, chance))
         found++;
     END;
@@ -951,9 +951,12 @@ public:
                     APPLY_LAST) {}
 
     void show_expire(void) {
-        send_to_char("You rub the dirt from your eyes.\n\r", holder());
-        act("$n rubs the dirt from their eyes.",
-            TRUE, holder(), NULL, NULL, TO_ROOM);
+        char_data* holdtemp = dynamic_cast<char_data*>(holder());
+        if (holdtemp) {
+            send_to_char("You rub the dirt from your eyes.\n\r", holdtemp);
+            act("$n rubs the dirt from their eyes.",
+                TRUE, holdtemp, NULL, NULL, TO_ROOM);
+        }
     }
 
     void requeue(void) {

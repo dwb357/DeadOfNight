@@ -2,9 +2,9 @@
  *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:49 $
-*  $Revision: 1.12 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -47,7 +47,7 @@ bool OccurToPresent(struct char_data* ch, OccurType type,
         }
     }
 #else
-    OBJ_IN_OBJLIST(obj, ch->carrying)
+    OBJ_IN_GDLIST(obj, ch->carrying)
     if(OccurToObj(obj, ch, type, subType, argument))
         return 1;
     END;
@@ -55,7 +55,7 @@ bool OccurToPresent(struct char_data* ch, OccurType type,
 
     /* special in mobile present? */
     if(rp) {
-        CHAR_IN_CHARLIST(mob, rp->people)
+        CHAR_IN_GDLIST(mob, rp->people)
         if(IS_MOB(mob) && OccurToMob(mob, ch, type, subType, argument))
             return 1;
         END;
@@ -63,7 +63,7 @@ bool OccurToPresent(struct char_data* ch, OccurType type,
 
     /* special in object present? */
     if(rp) {
-        OBJ_IN_OBJLIST(obj, rp->contents)
+        OBJ_IN_GDLIST(obj, rp->contents)
         if(OccurToObj(obj, ch, type, subType, argument))
             return(1);
         END;

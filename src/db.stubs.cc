@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.47 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -146,6 +146,18 @@ struct char_data* pop_character(struct char_data* ch) {
     return NULL;
 }
 
+#if 0
+int total_exp(int level) {
+    extern int exp_table[];
+
+    int		i, exp;
+
+    for(i = 0, exp = 0 ; i < level ; ++i)
+	exp += EXP_
+	    return exp;
+}
+#endif
+
 int NewSkillSave(struct char_data* ch, struct char_data* vict,
 		 int skillNo, int extraMods, long immunes) {
     return 0;
@@ -211,14 +223,6 @@ void stop_charging(struct char_data* ch) {}
 
 void queue_mobile_activity(struct char_data* ch) {}
 
-struct char_data* FindChar(CHARACTER id) {
-    return 0;
-}
-
-struct obj_data* FindObject(CHARACTER id) {
-    return 0;
-}
-
 struct obj_data* get_obj_num(int id) {
     return 0;
 }
@@ -249,7 +253,6 @@ spell_info* spell_info::SpellByNumber(int iNumber) {
 void StartVampire(char_data* rp) {}
 
 void die(char_data* ch) {}
-
 
 void SET_POS(char_data* ch, int pos) {
     ch->position = pos;

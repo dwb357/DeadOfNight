@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:15 $
-*  $Revision: 1.48 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -229,7 +229,7 @@ void do_get(COMMAND_ARGS) {
             sub = 0;
             found = FALSE;
             fail = FALSE;
-            OBJ_IN_OBJLIST(obj, real_roomp(ch->in_room)->contents)
+            OBJ_IN_GDLIST(obj, real_roomp(ch->in_room)->contents)
             if (CAN_SEE_OBJ(ch, obj)) {
                 found = TRUE;
                 fail = get_object(ch, obj, NULL, false);
@@ -293,7 +293,7 @@ void do_get(COMMAND_ARGS) {
                         act("$P must be opened first.",1,ch,0,sub,TO_CHAR);
                         fail = TRUE;
                     } else {
-                        OBJ_IN_OBJLIST(obj, sub->contains)
+                        OBJ_IN_GDLIST(obj, sub->contains)
                         /* check for trap (jdb - 11/9) */
                         if(CAN_SEE_OBJ(ch, obj)) {
                             found = TRUE;
@@ -486,7 +486,7 @@ void do_drop(COMMAND_ARGS) {
             if (ch->carrying.empty()) {
                 send_to_char("You do not seem to have anything.\n\r", ch);
             } else {
-                OBJ_IN_OBJLIST(tmp, ch->carrying)
+                OBJ_IN_GDLIST(tmp, ch->carrying)
                 drop_object(ch, tmp, false);
                 END;
 
@@ -889,7 +889,7 @@ void do_give(COMMAND_ARGS) {
         // returning items as we go when doing give all.object
         if (num==-1) {
             num++;
-            OBJ_IN_OBJLIST(obj2, ch->carrying)
+            OBJ_IN_GDLIST(obj2, ch->carrying)
                 if(isname(obj_name, OBJ_NAME(obj2)) && CAN_SEE_OBJ(ch, obj2)) {
                     num++;
                 }

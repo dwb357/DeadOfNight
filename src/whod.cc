@@ -6,9 +6,9 @@
 *		      robert@diku.dk (Robert Martin-Legene),             *
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/05/20 22:20:31 $						  *
-*  $Revision: 1.17 $							  *
+*  $Author$							  *
+*  $Date$						  *
+*  $Revision$							  *
 \************************************************************************/
 
 #include "system.h"
@@ -375,10 +375,11 @@ void whod_loop(void) {
                             strncat(buf,GET_TITLE(ch),sizeof(buf));
                         }
                         if (IS_SET(SHOW_SITE,whod_mode)) {
-                            if (ch->desc)
-                                if (ch->desc->hostname) {
+                            descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+                            if (tmp_desc)
+                                if (tmp_desc->hostname) {
                                     snprintf(tmp,sizeof(tmp),
-                                             " [%s]",ch->desc->hostname.data());
+                                             " [%s]",tmp_desc->hostname.data());
                                 } else
                                     snprintf(tmp,sizeof(tmp),
                                              " [ ** Unknown ** ]");

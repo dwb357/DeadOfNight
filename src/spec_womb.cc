@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.35 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -56,7 +56,7 @@ static const char* state_names[] = {
                                        "\n"
                                    };
 
-typedef map<CHARACTER, dword, less<CHARACTER>, ptrfree>	womb_states_t;
+typedef map<GAMEDATA, dword, less<GAMEDATA>, ptrfree>	womb_states_t;
 womb_states_t	womb_states;
 
 void		add_womb(char_data* ch);
@@ -187,10 +187,11 @@ void womb_fetuses(char_data* ch) {
 
 int womb_quit(char_data* ch) {
     connected--;
-
-    ch->desc->character = 0;
-
-    close_socket(ch->desc);
+    descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+    if (tmp_desc) {
+        tmp_desc->character = 0;
+        close_socket(tmp_desc);
+    }
     ch->desc = 0;
 
     print_log("%s stillborn", GET_NAME(ch));
@@ -350,8 +351,11 @@ void womb_done(char_data* ch, const char* cmd) {
         do_read_motd(ch, "", 0);
 
         do_look(ch, "", 0);
-
-        ch->desc->prompt_timer = 1;
+        descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+        if (tmp_desc) 
+            tmp_desc->prompt_timer = 1;
+        else
+            print_log("Odd stuff in womb_done");
 
         start_eating(ch);
 

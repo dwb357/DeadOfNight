@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.44 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ***************************************************************************/
 
 #include "system.h"
@@ -178,6 +178,7 @@ void close_world(void) {
     purge_mobiles();
 
     // kill everything in the delete list
+    log("kill deleted");
     purge_deleted();
 
     log("kill events");

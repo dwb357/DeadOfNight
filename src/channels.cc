@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:46 $
-*  $Revision: 1.37 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -213,7 +213,7 @@ void Channel::Who(char_data* ch) {
     int	god_flag = IS_GOD(ch);
 
     EACH_DESCRIPTOR(i) {
-        vict = i->character;
+        vict = FindChar(i->character);
         if (vict && i->connected == CON_PLAYING &&
                 !Blocking(vict) &&
                 Filter(ch, vict, "") &&
@@ -240,7 +240,7 @@ void Channel::TellAll(char_data* ch, const char* mesg) {
 
     EACH_DESCRIPTOR(i) {
         if (i->connected == CON_PLAYING &&
-                (vict = i->character) &&
+                (vict = FindChar(i->character)) &&
                 !Blocking(vict) &&
                 Filter(ch, vict, mesg)) {
             Tell(ch, vict, mesg);
@@ -258,7 +258,7 @@ void Channel::EmoteAll(char_data* ch, const char* mesg) {
 
     EACH_DESCRIPTOR(i) {
         if (i->connected == CON_PLAYING &&
-                (vict = i->character) &&
+                (vict = FindChar(i->character)) &&
                 !Blocking(vict) &&
                 Filter(ch, vict, mesg)) {
             Emote(ch, vict, mesg);
@@ -295,7 +295,7 @@ void Channel::ActionAll(char_data* ch, const char* mesg) {
 
     EACH_DESCRIPTOR(i) {
         if (i->connected == CON_PLAYING &&
-                (vict = i->character) &&
+                (vict = FindChar(i->character)) &&
                 !Blocking(vict) &&
                 Filter(ch, vict, mesg)) {
             Action(ch, vict, action, targ);

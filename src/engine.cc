@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.26 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -175,7 +175,7 @@ char_data *get_a_victim (char_data *ch, spell_info *ability) {
     if(ability->skill == SPELL_NATURE_WALK ||
             ability->skill == SPELL_ASTRAL_WALK ||
             ability->skill == SKILL_LESSER_GATE) {
-        vector<CHARACTER, ptrfree>::iterator	it;
+        vector<GAMEDATA, ptrfree>::iterator	it;
 
         for(it = ch->hates.clist.begin() ; it != ch->hates.clist.end() ; ++it) {
             char_data*	targ = FindChar(*it);

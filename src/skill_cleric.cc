@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.42 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -41,10 +41,10 @@ public:
                     APPLY_LAST) {}
 
     void process(int) {
-        char_data* ch = holder();
+        char_data* ch = dynamic_cast<char_data*>(holder());
 
-        if(ch->fighting || GET_POS(ch)!=POSITION_RESTING ||
-                !IS_AFFECTED(ch, AFF_MEDITATE)) {
+        if(ch&&(ch->fighting || GET_POS(ch)!=POSITION_RESTING ||
+                !IS_AFFECTED(ch, AFF_MEDITATE))) {
             send_to_char("Your god is pleased and rewards your devotion.\n\r",
                          ch);
         }
@@ -198,12 +198,12 @@ public:
                 } else if(IS_SET(rp->room_flags, CIVILIZED))
                     send_to_char("Nothing happens.\n\r", ch);
                 else
-                    REMOVE_BIT(rp->room_flags, SACRED);
+                    bit_affect_from_room(rp, SACRED);
             } else {
                 if(IS_SET(rp->room_flags, CIVILIZED))
                     send_to_char("Nothing happens.\n\r", ch);
                 else
-                    SET_BIT(rp->room_flags, SACRED);
+                    MakeAffect(ch, rp, SPELL_TYPE_SKILL, SKILL_CONSECRATE, GET_MAX_LEVEL(ch)*2, 0, APPLY_NONE, 0, SACRED, APPLY_LAST);
 
                 StartVampire(rp);
             }
@@ -298,7 +298,7 @@ public:
     }
 
 private:
-    OBJECT	m_corpse;
+    GAMEDATA	m_corpse;
 };
 
 void do_last_rite(COMMAND_ARGS) {

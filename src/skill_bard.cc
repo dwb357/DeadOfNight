@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.68 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -164,7 +164,7 @@ public:
 protected:
     SongInfo*		m_song;
     unsigned		m_line;
-    CHARACTER		m_singer;
+    GAMEDATA		m_singer;
 };
 
 
@@ -430,7 +430,7 @@ bool SongInfo::affect(char_data* ch) {
         return false;
     }
 
-    cast(GET_MAX_LEVEL(ch), ch, NULL, SPELL_TYPE_SONG, NULL, NULL);
+    cast(GET_MAX_LEVEL(ch), ch, NULL, SPELL_TYPE_SONG, NULL);
 
     return true;
 }
@@ -665,14 +665,14 @@ void song_affect::requeue(void) {
 // one and add it on.
 void add_song_affect(char_data* bard, char_data* victim,
                      int duration, int song, ...) {
-    affected_type*	afp;
+    list<affected_type*>::iterator	afp;
     va_list			args;
 
     // first see if we're just updating an existing affect
-    for (afp = victim->affected; afp; afp = afp->next())
-        if (afp->type() == song) {
+    for (afp = victim->affected.begin(); afp!= victim->affected.end(); afp++)
+        if ((*afp)->type() == song) {
             // that's it, just reschedule expiration
-            afp->requeue();
+            (*afp)->requeue();
 
             return;
         }
@@ -732,8 +732,7 @@ public:
     SPELL_CLASS(sugar_plum)(void)
             : SongInfo("sugar plum",  SONG_SUGAR_PLUM, 20, TAR_SONG, levels) {}
 
-    virtual void cast(byte level, char_data *ch, const char *arg,
-                      int type, char_data *tar_ch, obj_data *tar_obj) {
+    virtual void cast(SPELL_CLASS_CAST_ARGS) {
         char_data* mob;
 
         if(!CountFollowers(ch, NULL))
@@ -788,13 +787,14 @@ public:
             : SongInfo("lumberjack",  SONG_LUMBERJACK, 5,
                TAR_SONG | TAR_AREA | TAR_VIOLENT, levels) {}
 
-    virtual void spell(byte level, char_data *ch,
-                       int type, char_data *tar_ch,
-                       obj_data *tar_obj) {
-        add_song_affect(ch, tar_ch, duration, skill,
-                        APPLY_DEX, -(level + 9) / 10, 0,
-                        APPLY_SPEED, -1, 0,
-                        APPLY_LAST);
+    virtual void spell(SPELL_ARGS) {
+        if (target && typeid(*target)==typeid(char_data)) {
+             char_data* tar_ch = (char_data*) target;
+             add_song_affect(ch, tar_ch, duration, skill,
+                            APPLY_DEX, -(level + 9) / 10, 0,
+                            APPLY_SPEED, -1, 0,
+                            APPLY_LAST);
+        }
     }
 };
 REGISTER_SONG(lumberjack, 45);
@@ -807,9 +807,9 @@ public:
     SPELL_CLASS(hiho)(void)
             : SongInfo("hi ho",  SONG_HIHO, 25, TAR_AREA, levels) {}
 
-    virtual void spell(byte level, char_data *ch,
-                       int type, char_data *victim,
-                       obj_data *tar_obj) {
+    virtual void spell(SPELL_ARGS) {
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
         int dam = 5 * max(1, level);
 
         if(GET_MOVE(victim) < GET_MAX_MOVE(victim)) {
@@ -863,9 +863,9 @@ public:
             : SongInfo("sandman",  SONG_SANDMAN, 15,
                TAR_AREA | TAR_VIOLENT, levels) {}
 
-    virtual void spell(byte level, char_data *ch,
-                       int type, char_data *victim,
-                       obj_data *tar_obj) {
+    virtual void spell(SPELL_ARGS) {
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
         if (GET_POS(victim)<=POSITION_SLEEPING)
             return;
 
@@ -901,14 +901,14 @@ public:
         minimum_position &= ~whFighting;
     }
 
-    virtual void spell(byte level, char_data *ch,
-                       int type, char_data *victim,
-                       obj_data *tar_obj) {
+    virtual void spell(SPELL_ARGS) {
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
         if(affected_by_spell(victim, SONG_BRAIN_DAMAGE))
             return;
 
         int hp = GET_HIT(victim);		// see if damaged
-        CHARACTER id = victim->Ident();		// in case they croak
+        GAMEDATA id = victim->Ident();		// in case they croak
 
         damage(ch, victim, dice(level, 15), SONG_BRAIN_DAMAGE, NULL);
 
@@ -944,7 +944,7 @@ char_data*	RandomOpponent(char_data* ch, char_data* cont) {
         return NULL;
 
     points = 0;
-    CHAR_IN_CHARLIST(victim, rp->people)
+    CHAR_IN_GDLIST(victim, rp->people)
     if(!can_attack(ch, victim) ||
             victim == cont ||
             in_group(victim, cont))
@@ -963,7 +963,7 @@ char_data*	RandomOpponent(char_data* ch, char_data* cont) {
     END;
 
     points = number(0, points);
-    CHAR_IN_CHARLIST(victim, rp->people)
+    CHAR_IN_GDLIST(victim, rp->people)
     if(!can_attack(ch, victim) ||
             victim == cont ||
             in_group(victim, cont))
@@ -994,10 +994,10 @@ public:
     SPELL_CLASS(erik_the_awful)(void)
             : SongInfo("erik the awful",  SONG_ERIK, 50, TAR_AREA, levels) {}
 
-    virtual void spell(byte level, char_data *ch,
-                       int type, char_data *victim,
-                       obj_data *tar_obj) {
+    virtual void spell(SPELL_ARGS) {
         char_data*	opp;
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
 
         if(ch == victim || IS_AFFECTED(ch, AFF_BERSERK))
             return;
@@ -1030,14 +1030,16 @@ public:
     song_affect(bard, victim, duration, SONG_JUDAS, APPLY_LAST) {}
 
     virtual void do_expire(void) {
-        char_data*	victim = holder();
-        char_data*	bard = caster();
+        char_data*	victim = dynamic_cast<char_data*>(holder());
+        char_data*	bard = dynamic_cast<char_data*>(caster());
+        if (!victim || !bard)
+            return;
 
         stop_fighting(victim);
 
         if(victim->in_room == bard->in_room) {
             do_say(victim, "You foul, lying scum!  You'll die for that!", 0);
-            StartFight(victim, caster(), false, false);
+            StartFight(victim, bard, false, false);
         } else {
             do_say(victim, "I'll kill that lying scum!", 0);
             AddHated(victim, bard);
@@ -1052,10 +1054,10 @@ public:
     SPELL_CLASS(judas)(void)
             : SongInfo("judas",  SONG_JUDAS, 10, TAR_AREA | TAR_VIOLENT, levels) {}
 
-    virtual void spell(byte level, char_data *ch,
-                       int type, char_data *victim,
-                       obj_data *tar_obj) {
+    virtual void spell(SPELL_ARGS) {
         char_data* opp;
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
 
         // give mob a saving throw
         if(NewSkillSave(ch, victim, SONG_JUDAS, 0, IMM_SONIC))
@@ -1086,18 +1088,17 @@ public:
     SPELL_CLASS(drink)(void)
             : SongInfo("drink",  SONG_DRINK, 40, TAR_AREA, levels) {}
 
-    virtual void cast(byte level, char_data *ch, const char *arg,
-                      int type, char_data *tar_ch, obj_data *tar_obj) {
+    virtual void cast(SPELL_CLASS_CAST_ARGS) {
         act("$n passes out food and wine and there's a party!",
             TRUE, ch, NULL, NULL, TO_ROOM);
         send_to_char("You get everybody drunk!\n\r", ch);
 
-        SongInfo::cast(level, ch, arg, type, tar_ch, tar_obj);
+        SongInfo::cast(level, ch, arg, type, target);
     }
 
-    virtual void spell(byte level, char_data *ch,
-                       int type, char_data *victim,
-                       obj_data *tar_obj) {
+    virtual void spell(SPELL_ARGS) {
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
         send_to_char(
             "You drink, you get drunk, you fall down.  No problem.\n\r", victim);
 
@@ -1134,13 +1135,13 @@ public:
         SongInfo::sing(ch, args);
     }
 
-    virtual void spell(byte level, char_data *ch,
-                       int type, char_data *victim,
-                       obj_data *tar_obj) {
+    virtual void spell(SPELL_ARGS) {
         if(real_roomp(GET_HOME(ch)) == NULL)
             GET_HOME(ch) = ROOM_RECALL;
         int		room = GET_HOME(ch);
         room_data*	rp = real_roomp(room);
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
 
         if(!rp) {
             print_log("fubar in home_class, no room %d", room);
@@ -1188,9 +1189,9 @@ public:
     SPELL_CLASS(masquerade)(void)
             : SongInfo("masquerade",  SONG_MASQUERADE, 15, TAR_SELF_ONLY, levels) {}
 
-    virtual void spell(byte level, char_data *ch,
-                       int type, char_data *victim,
-                       obj_data *tar_obj) {
+    virtual void spell(SPELL_ARGS) {
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
         if(IS_NEUTRAL(victim))
             add_song_affect(ch, victim, duration, skill,
                             APPLY_NONE, 0, AFF_MASQUERADE,
@@ -1210,19 +1211,18 @@ public:
         return heal(ch);
     }
 
-    virtual void cast(byte level, char_data *ch, const char *arg,
-                      int type, char_data *tar_ch, obj_data *tar_obj) {
+    virtual void cast(SPELL_CLASS_CAST_ARGS) {
         act("The soothing tunes of $n seem to be healing wounds.",
             FALSE, ch, NULL, NULL, TO_ROOM);
         send_to_char("You heal their wounds!\n\r", ch);
 
-        SongInfo::cast(level, ch, arg, type, tar_ch, tar_obj);
+        SongInfo::cast(level, ch, arg, type, target);
     }
 
-    virtual void spell(byte level, char_data *ch,
-                       int type, char_data *victim,
-                       obj_data *tar_obj) {
+    virtual void spell(SPELL_ARGS) {
         int	hp = heal(ch);
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
 
         if(IsUndead(victim))
             hp /= 2;
@@ -1283,9 +1283,9 @@ public:
             : SongInfo("silence",  SONG_SILENCE, 40,
                TAR_AREA | TAR_VIOLENT, levels) {}
 
-    virtual void spell(byte level, char_data *ch,
-                       int type, char_data *victim,
-                       obj_data *tar_obj) {
+    virtual void spell(SPELL_ARGS) {
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
         add_song_affect(ch, victim, duration, skill,
                         APPLY_NONE, 0, AFF_SILENCE,
                         APPLY_LAST);
@@ -1305,9 +1305,9 @@ public:
             : SongInfo("wabbit",  SONG_WABBIT, 10,
                TAR_AREA | TAR_VIOLENT, levels) {}
 
-    virtual void spell(byte level, char_data *ch,
-                       int type, char_data *victim,
-                       obj_data *tar_obj) {
+    virtual void spell(SPELL_ARGS) {
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
         damage(ch, victim, dice(level, 7), SONG_BRAIN_DAMAGE, NULL);
     }
 };
@@ -1321,9 +1321,9 @@ public:
     SPELL_CLASS(off_to_war)(void)
             : SongInfo("off to war", SONG_WAR, 10, TAR_AREA, levels) {}
 
-    virtual void spell(byte level, char_data *ch,
-                       int type, char_data *victim,
-                       obj_data *tar_obj) {
+    virtual void spell(SPELL_ARGS) {
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
         send_to_char("A glow of power briefly surrounds you.\n\r", victim);
         add_song_affect(ch,
                         victim,
@@ -1368,10 +1368,10 @@ public:
             : SongInfo("wail of the banshee",
                SONG_BANSHEE, 15, TAR_AREA | TAR_VIOLENT, levels) {}
 
-    virtual void spell(byte level, char_data *ch,
-                       int type, char_data *victim,
-                       obj_data *tar_obj) {
-        spell_fear(level, ch, type, victim, tar_obj);
+    virtual void spell(SPELL_ARGS) {
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
+        spell_fear(level, ch, type, victim);
     }
 };
 REGISTER_SONG(banshee, 5);
@@ -1385,9 +1385,9 @@ public:
             : SongInfo("life", SONG_LIFE, 20,
                TAR_SELF_ONLY | TAR_DEFAULT_SELF, levels) {}
 
-    virtual void spell(byte level, char_data* ch,
-                       int type, char_data* victim,
-                       obj_data* tar_obj) {
+    virtual void spell(SPELL_ARGS) {
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
         add_song_affect(ch,
                         victim,
                         PULSE_PER_MUD_HOUR * (GET_MAX_LEVEL(ch) + 4) / 5,
@@ -1406,8 +1406,9 @@ public:
     SPELL_CLASS(gift)(void)
             : SongInfo("gift", SONG_BLESS, 30, TAR_AREA, levels) {}
 
-    virtual void spell(byte level, char_data* ch, int type,
-                       char_data* victim, obj_data* tar_obj) {
+    virtual void spell(SPELL_ARGS) {
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
         add_song_affect(ch, victim,
                         PULSE_PER_MUD_HOUR * (GET_MAX_LEVEL(ch) + 4) / 5,
                         skill,
@@ -1451,9 +1452,11 @@ public:
     ~dancing_affect(void) {}
 
     virtual void do_expire(void) {
-        char_data*	victim = holder();
-        char_data*	bard = caster();
-
+        char_data*	victim = dynamic_cast<char_data*>(holder());
+        char_data*	bard = dynamic_cast<char_data*>(caster());
+        if (!victim || !bard)
+            return;
+          
         stop_fighting(victim);
 
         if(victim->in_room == bard->in_room) {
@@ -1474,8 +1477,9 @@ public:
             : SongInfo("dancing", SONG_DANCING, 10,
                TAR_AREA + TAR_VIOLENT, levels) {}
 
-    virtual void spell(byte level, char_data* ch, int type,
-                       char_data* victim, obj_data* tar_obj) {
+    virtual void spell(SPELL_ARGS) {
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
         // give mob a saving throw
         if(NewSkillSave(ch, victim, SONG_DANCING, 0, IMM_SONIC))
             return;
@@ -1497,13 +1501,13 @@ public:
 
         use_move(victim, GET_LEVEL(ch, BARD_LEVEL_IND));
 
-        affected_type*	afp;
+        list<affected_type*>::iterator	afp;
 
         // first see if we're just updating an existing affect
-        for (afp = victim->affected; afp; afp = afp->next())
-            if (afp->type() == SONG_DANCING) {
+        for (afp = victim->affected.begin(); afp != victim->affected.end(); afp++)
+            if ((*afp)->type() == SONG_DANCING) {
                 // that's it, just reschedule expiration
-                afp->requeue();
+                (*afp)->requeue();
 
                 return;
             }
@@ -1548,19 +1552,19 @@ public:
         return true;
     }
 
-    virtual void cast(byte level, char_data *ch, const char *arg,
-                      int type, char_data *tar_ch, obj_data *tar_obj) {
+    virtual void cast(SPELL_CLASS_CAST_ARGS) {
         if(GET_MOVE(ch) < 10) {
             act("$n collapses from exhaustion.",
                 FALSE, ch, NULL, NULL, TO_ROOM);
             act("You collapse from exhaustion.",
                 FALSE, ch, NULL, NULL, TO_CHAR);
         } else
-            SongInfo::cast(level, ch, arg, type, tar_ch, tar_obj);
+            SongInfo::cast(level, ch, arg, type, target);
     }
 
-    virtual void spell(byte level, char_data* ch, int type,
-                       char_data* victim, obj_data* tar_obj) {
+    virtual void spell(SPELL_ARGS) {
+        assert(target && typeid(*target)==typeid(char_data));
+        char_data* victim = (char_data*) target;
         int	mana;
         mana = (GET_LEVEL(ch, BARD_LEVEL_IND) -
                 levels[BARD_LEVEL_IND]) / 10 + 10;
@@ -1783,7 +1787,7 @@ public:
     }
 
 private:
-    CHARACTER mIdent;
+    GAMEDATA mIdent;
 };
 
 

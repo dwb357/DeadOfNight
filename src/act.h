@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/01/14 06:20:34 $
-*  $Revision: 1.50 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "structs.h"
@@ -324,7 +324,7 @@ int AddToCharHeap(char_data* heap[], int *top,
 char_data* get_char_linear(char_data* ch, const char* arg,
                            int* rf, int* df);
 obj_data* get_object_in_equip_vis(char_data* ch, const char* arg,
-                                  OBJECT equipment[], int *j);
+                                  GAMEDATA equipment[], int *j);
 int can_see_linear(char_data* ch, char_data* targ,
                    int* rng, int* dir);
 
@@ -347,7 +347,7 @@ int ValidMove( char_data *ch, int cmd);
 int RawMove(char_data *ch, int dir);
 void throw_weapon(obj_data *o, int dir, char_data *targ,
                   char_data *ch, int att_type);
-void list_char_in_room(CHARLIST& list, char_data *ch);
+void list_char_in_room(GDLIST& list, char_data *ch);
 void roll_abilities(char_data *ch);
 
 void give_reimb_items(char_data* ch, int level);

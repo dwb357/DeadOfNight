@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/15 23:24:53 $
-*  $Revision: 1.53 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -47,8 +47,7 @@ public:
             : SpellInfo("knock", SPELL_KNOCK, 12, 10,
                 WHILE_STANDING, TAR_IGNORE, levels) {}
 
-    void cast(byte level, struct char_data *ch, const char *arg, int type,
-              struct char_data *tar_ch, struct obj_data *tar_obj) {
+    void cast(SPELL_CLASS_CAST_ARGS) {
         int door, other_room;
         struct room_direction_data *back;
         struct obj_data *obj;
@@ -124,8 +123,7 @@ public:
             : SpellInfo("minor creation", SPELL_MINOR_CREATE, 12, 20,
                 WHILE_STANDING, TAR_IGNORE, levels) {}
 
-    void cast(byte level, struct char_data *ch, const char *arg, int type,
-              struct char_data *tar_ch, struct obj_data *tar_obj) {
+    void cast(SPELL_CLASS_CAST_ARGS) {
         char buffer[MAX_STRING_LENGTH];
         int obj;
         struct obj_data *o;
@@ -207,8 +205,7 @@ public:
         mChoices = iChoices;
     }
 
-    void cast(byte level, struct char_data *ch, const char *arg, int type,
-              struct char_data *tar_ch, struct obj_data *tar_obj) {
+    void cast(SPELL_CLASS_CAST_ARGS) {
         char buffer[40];
         int vnum;
         struct char_data *mob;
@@ -344,8 +341,7 @@ public:
             : SPELL_CLASS(poly_self)("tree", SPELL_TREE, 12, 30,
                              WHILE_STANDING, TAR_IGNORE, levels, NULL) {}
 
-    void cast(byte level, struct char_data *ch, const char *arg, int type,
-              struct char_data *tar_ch, struct obj_data *tar_obj) {
+    void cast(SPELL_CLASS_CAST_ARGS) {
         struct char_data *mob;
 
         if (IS_NPC(ch)) {
@@ -405,8 +401,7 @@ public:
         mChoices = iChoices;
     }
 
-    void cast(byte level, struct char_data *ch, const char *arg, int type,
-              struct char_data *tar_ch, struct obj_data *tar_obj) {
+    void cast(SPELL_CLASS_CAST_ARGS) {
         int vnum;
         char buffer[40];
 
@@ -516,9 +511,7 @@ class SPELL_CLASS(conjure_elemental) : public SPELL_CLASS(summoning) {
 	: SPELL_CLASS(summoning)("conjure elemental", 93, 12, 20,
 				 WHILE_STANDING, TAR_IGNORE, levels, NULL) {}
 
-    void cast(byte level, struct char_data *ch, const char *arg,
-              int type, struct char_data *tar_ch,
-              struct obj_data *tar_obj)	{
+    void cast(SPELL_CLASS_CAST_ARGS)	{
         char buffer[40];
         int mob, obj;
         struct obj_data *sac;
@@ -571,8 +564,7 @@ public:
             : SpellInfo("control weather", SPELL_CONTROL_WEATHER,
                 24, 20, WHILE_STANDING, TAR_IGNORE, levels) {}
 
-    void cast(byte level,struct char_data *ch, const char *arg, int type,
-              struct char_data *tar_ch, struct obj_data *tar_obj) {
+    void cast(SPELL_CLASS_CAST_ARGS) {
         char buffer[MAX_STRING_LENGTH];
 
         switch (type) {

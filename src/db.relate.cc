@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.55 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -123,12 +123,12 @@ void obj_to_room(obj_data *object, int room) {
 
     // notify the room occupants
     // start up any mobs in the room
-    CHAR_IN_CHARLIST(mob, roomp->people)
+    CHAR_IN_GDLIST(mob, roomp->people)
     OccurToMob(mob, NULL, occurDropped, 0, (char*) object);
     END;
 
     // notify any objects in the room
-    OBJ_IN_OBJLIST(obj, roomp->contents)
+    OBJ_IN_GDLIST(obj, roomp->contents)
     OccurToObj(obj, NULL, occurDropped, 0, (char*) object);
     END;
 
@@ -167,12 +167,12 @@ void obj_from_room(obj_data *object) {
 
     // notify the room occupants
     // start up any mobs in the room
-    CHAR_IN_CHARLIST(mob, rp->people)
+    CHAR_IN_GDLIST(mob, rp->people)
     OccurToMob(mob, NULL, occurPicked, 0, (char*) object);
     END;
 
     // notify any objects in the room
-    OBJ_IN_OBJLIST(obj, rp->contents)
+    OBJ_IN_GDLIST(obj, rp->contents)
     OccurToObj(obj, NULL, occurPicked, 0, (char*) object);
     END;
 }
@@ -190,7 +190,7 @@ void raw_equip(char_data* ch, obj_data* obj, int pos) {
     ch->armor -= apply_ac(obj);
 
     for(j=0; j<MAX_OBJ_AFFECT; j++)
-        affect_modify(ch, obj->affected[j].location,
+        ch->affect_modify(obj->affected[j].location,
                       obj->affected[j].modifier, 0, TRUE);
 
     if (GET_ITEM_TYPE(obj) == ITEM_WEAPON) {
@@ -242,7 +242,7 @@ obj_data *unequip_char(char_data *ch, int pos) {
     obj->eq_pos = -1;
 
     for(j=0; j<MAX_OBJ_AFFECT; j++)
-        affect_modify(ch, obj->affected[j].location,
+        ch->affect_modify(obj->affected[j].location,
                       obj->affected[j].modifier, 0, FALSE);
 
 
@@ -259,11 +259,11 @@ obj_data *unequip_char(char_data *ch, int pos) {
 
 /* move a player out of a room */
 void char_from_room(char_data *ch) {
-    CHARLIST* i;
+    GDLIST* i;
     room_data *rp;
     obj_data*	obj;
     int	j;
-    CHARLIST::iterator	it;
+    GDLIST::iterator	it;
 
     if (ch->in_room == NOWHERE) {
         log("NOWHERE extracting char from room (char_from_room)");
@@ -301,12 +301,12 @@ void char_from_room(char_data *ch) {
 
         OccurToRoom(rp, ch, occurLeft, 0, NULL);
 
-        CHAR_IN_CHARLIST(tch, rp->people)
+        CHAR_IN_GDLIST(tch, rp->people)
         if(tch != ch)
             OccurToMob(tch, ch, occurLeft, 0, NULL);
         END;
 
-        OBJ_IN_OBJLIST(obj, rp->contents)
+        OBJ_IN_GDLIST(obj, rp->contents)
         OccurToObj(obj, ch, occurLeft, 0, NULL);
         END;
 
@@ -332,12 +332,12 @@ void char_from_room(char_data *ch) {
     if(!IS_SET(ch->mob_act, ACT_LURKER)) {
         OccurToRoom(rp, ch, occurHaveLeft, 0, NULL);
 
-        CHAR_IN_CHARLIST(tch, rp->people)
+        CHAR_IN_GDLIST(tch, rp->people)
         if(tch != ch)
             OccurToMob(tch, ch, occurHaveLeft, 0, NULL);
         END;
 
-        OBJ_IN_OBJLIST(obj, rp->contents)
+        OBJ_IN_GDLIST(obj, rp->contents)
         OccurToObj(obj, ch, occurHaveLeft, 0, NULL);
         END;
 
@@ -404,7 +404,7 @@ void char_to_room(char_data *ch, int room) {
     OccurToRoom(rp, ch, occurEnter, 0, NULL);
 
     // start up any mobs in the room
-    CHAR_IN_CHARLIST(mob, rp->people)
+    CHAR_IN_GDLIST(mob, rp->people)
     if(mob != ch)
         OccurToMob(mob, ch, occurEnter, 0, NULL);
 
@@ -413,7 +413,7 @@ void char_to_room(char_data *ch, int room) {
     END;
 
     // notify any objects in the room
-    OBJ_IN_OBJLIST(obj, rp->contents)
+    OBJ_IN_GDLIST(obj, rp->contents)
     OccurToObj(obj, ch, occurEnter, 0, NULL);
     END;
 
@@ -523,8 +523,8 @@ int room_of_object(obj_data *obj) {
 }
 
 /* Search a given list for an object number, and return a ptr to that obj */
-obj_data *get_obj_in_list_num(int num, OBJLIST& list) {
-    OBJ_IN_OBJLIST(i, list)
+obj_data *get_obj_in_list_num(int num, GDLIST& list) {
+    OBJ_IN_GDLIST(i, list)
     if (i->item_number == num)
         return i;
     END;

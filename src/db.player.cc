@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.127 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 
@@ -468,7 +468,7 @@ int getskills(char_data* ch, FILE* fp) {
     return 0;
 }
 
-int putaffects(affected_type *aff, FILE* fp) {
+int putaffects(list<affected_type*>& aff, FILE* fp) {
 #if 0
     for(; aff ; aff = aff->next()) {
         if(aff->mana_cost())		/* don't save mana costing spells */
@@ -537,9 +537,9 @@ int getaffects(char_data* ch, FILE* fp) {
 
 int putobject(obj_data* obj, int pos, int own, object_map* map, FILE* fp);
 
-int putobject(OBJLIST& list, int own, object_map* map, FILE* fp) {
+int putobject(GDLIST& list, int own, object_map* map, FILE* fp) {
 
-    OBJ_IN_OBJLIST(obj, list)
+    OBJ_IN_GDLIST(obj, list)
     if(putobject(obj, -1, own, map, fp))
         return 1;
     END;
@@ -1856,6 +1856,9 @@ char_data* curr_character(char_data* ch) {
 }
 
 void set_descriptor(char_data* ch, descriptor_data* desc) {
-    ch->desc = desc;
+    if (desc)
+        ch->desc = desc->Ident();
+    else
+        ch->desc = 0;
 }
 

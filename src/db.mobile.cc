@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.85 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -77,6 +77,13 @@ int next_mobile_activity(char_data* mob);
 void ComputeExp(char_data* mob);
 
 DEFINE_CLASS(char_data);
+
+char_data*      FindChar(GAMEDATA id) {
+    game_data* temp = game_data::FindGame(id);
+    if (temp && typeid(*temp)==typeid(char_data))
+        return (char_data*) temp;
+    return NULL;
+}
 
 void boot_mobiles(const char* file) {
     if (!(mob_f = fopen(file, "r"))) {
@@ -516,6 +523,10 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
     if (!IS_SET(mob->mob_act, ACT_ISNPC))
         SET_BIT(mob->mob_act, ACT_ISNPC);
 
+    // meta-agg implies aggressive
+    if(IS_SET(mob->mob_act, ACT_META_AGG))
+	SET_BIT(mob->mob_act, ACT_AGGRESSIVE);
+
 #if 0
 
     if (!IS_SET(mob->mob_act, ACT_HUGE) && IsGiantish(mob))
@@ -633,23 +644,14 @@ void ComputeExp(char_data* mob) {
     GET_EXP(mob) = (experience_t) base;
 }
 
-static CHARACTER	next_mob = 1;
 
-CHARACTER char_data::Ident(void) {
-    if(!myIdent)
-        myIdent = next_mob++;
+GAMEDATA char_data::Ident(void) {
 
-    return myIdent;
-}
-
-void char_data::Ident(CHARACTER id) {
-    myIdent = id;
+    return GlobalIdent();
 }
 
 void char_data::clear(void) {
     int i;
-
-    myIdent = 0;
 
     in_room = NOWHERE;
     board = NULL;
@@ -777,13 +779,12 @@ void char_data::clear(void) {
 
     skills = NULL;
 
-    affected = NULL;
     for(i = 0; i < MAX_WEAR; i++)
         equipment[i] = 0;
 
     carrying.clear();
 
-    desc = NULL;
+    desc = 0;
     orig = 0;
     curr = 0;
 
@@ -985,7 +986,6 @@ void char_data::CopyFields(char_data* ch) {
 
 char_data::~char_data(void) {
     obj_data* obj;
-    affected_type* aff;
     int i;
 
     assert(!RIDDEN(this) &&
@@ -1016,9 +1016,6 @@ char_data::~char_data(void) {
     for(i = 1 ; i < MAX_WEAR ; ++i)
         if((obj = FindObject(equipment[i])) != 0)
             extract_obj(obj);
-
-    while((aff = affected) != 0)
-        delete aff;
 
     /* kill the tracking information */
     if(hunt_info)

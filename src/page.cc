@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.22 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -201,7 +201,8 @@ void add_page(char_data* from, const char* to, const char* message) {
     } else {
         /* check for an active player first */
         EACH_DESCRIPTOR(desc) {
-            if((play = desc->character) && tok == real_character(play)->name)
+            char_data* tmp_char = FindChar(desc->character);
+            if((play = tmp_char) && tok == real_character(play)->name)
                 break;
             play = 0;
         }

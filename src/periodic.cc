@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/12 05:46:54 $
-*  $Revision: 1.79 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -351,7 +351,7 @@ public:
     }
 
 protected:
-    CHARACTER		m_player;
+    GAMEDATA		m_player;
 };
 
 void start_eating(struct char_data* ch) {
@@ -450,7 +450,7 @@ public:
     }
 
 protected:
-    CHARACTER		m_player;
+    GAMEDATA		m_player;
     int			m_which;
     int			m_rate;
     int			m_carry;

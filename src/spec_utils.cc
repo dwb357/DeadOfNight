@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.23 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -128,7 +128,7 @@ int typecaster(struct char_data *ch, int area_affect, int spell_list[],
 
     if(ability) {
         act(buf, TRUE, ch, 0, 0, TO_ROOM);
-        ability->cast(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict, 0);
+        ability->cast(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict);
         return TRUE;
     }
 
@@ -143,7 +143,7 @@ int attack_convict(struct char_data* ch) {
     if((rp = real_roomp(ch->in_room)) == NULL)
         return 0;
 
-    CHAR_IN_CHARLIST(targ, rp->people)
+    CHAR_IN_GDLIST(targ, rp->people)
     char*	why = 0;
 
     if(IS_SET(targ->flags, PLR_LOSER)) {

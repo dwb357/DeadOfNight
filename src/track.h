@@ -4,9 +4,9 @@
 /*
  * Copr. 1994-6 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.7 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 typedef struct track_step {
@@ -19,7 +19,7 @@ typedef struct track_path {
     int			depth;
     int			flags;
     int			count;
-    struct char_data*	victim;
+    GAMEDATA		victim;
     int			dest;
     track_step*		moves;
     int			search;

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.62 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -61,6 +61,13 @@ obj_data* parse_object(FILE* obj_f, int nr);
 #define ITEM_WEAR_LIGHT	     65536
 
 DEFINE_CLASS(obj_data);
+
+obj_data*       FindObject(GAMEDATA id) {
+    game_data* temp = game_data::FindGame(id);
+    if (temp && typeid(*temp)==typeid(obj_data))
+        return (obj_data*) temp;
+    return NULL;
+}
 
 void boot_objects(const char* file) {
     if (!(obj_f = fopen(file, "r"))) {
@@ -401,7 +408,7 @@ void extract_obj(obj_data *obj) {
             print_log("Bad stuff happening with object contents in extratct_obj");
             obj->contains.pop_back();
         }
-
+    affect_remove_all(obj);
     // put on the list to be deleted
     obj->kill();
     // do this last - bad karma otherwise.
@@ -480,20 +487,14 @@ int getFreeAffSlot(obj_data *obj) {
 }
 
 
-OBJECT			next_obj = 1;
 
-OBJECT obj_data::Ident(void) {
-    if(!myIdent)
-        myIdent = next_obj++;
-    return myIdent;
+GAMEDATA obj_data::Ident(void) {
+    return GlobalIdent();
 }
 
-void obj_data::Ident(OBJECT i) {
-    myIdent = i;
-}
 
 void obj_data::clear(void) {
-    myIdent = 0;
+
     item_number = -1;
     char_vnum = 0;
     for(int i = 0; i < 4; i++)

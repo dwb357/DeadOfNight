@@ -4,9 +4,9 @@
 /*
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.6 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "db.h"
@@ -18,18 +18,18 @@ class object_event : public event_t {
 public:
     object_event(obj_data* object, const char* type)
             : event_t("%s: %s", type, OBJ_NAME(object)) {
-        m_object = object;
+        m_object = object->Ident();
     }
 
     obj_data*	obj() const	{
-        return m_object;
+        return FindObject(m_object);
     }
-    OBJECT	obj_id() const	{
-        return m_object->Ident();
+    GAMEDATA	obj_id() const	{
+        return m_object;
     }
 
 private:
-    obj_data* m_object;
+    GAMEDATA m_object;
 };
 
 class mobile_event : public event_t {
@@ -42,12 +42,12 @@ public:
     char_data*	mob() const	{
         return FindChar(m_mob);
     }
-    CHARACTER	mob_id() const	{
+    GAMEDATA	mob_id() const	{
         return m_mob;
     }
 
 private:
-    CHARACTER m_mob;
+    GAMEDATA m_mob;
 };
 
 #endif

@@ -4,9 +4,9 @@
 /*
  * Copr. 1997-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.12 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "db.h"
@@ -39,7 +39,7 @@ public:
     }
 
 protected:
-    CHARACTER		m_player;
+    GAMEDATA		m_player;
     craft_stage*	m_stage;
 };
 

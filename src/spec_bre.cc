@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:51 $
-*  $Revision: 1.15 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -46,7 +46,7 @@ void breath_weapon(struct char_data *ch, int mana_cost, int numb) {
 
     if ((spell = spell_info::SpellByNumber(numb)) != NULL) {
         /* give the suckers a chance to get away */
-        CHAR_IN_CHARLIST(tmp, real_roomp(ch->in_room)->people)
+        CHAR_IN_GDLIST(tmp, real_roomp(ch->in_room)->people)
         if (tmp!=ch && !IS_IMMORTAL(tmp) && AWAKE(tmp) && !IsImmune(tmp, IMM_FEAR))
             do_flee(tmp, "", 0);
         END;
@@ -54,7 +54,7 @@ void breath_weapon(struct char_data *ch, int mana_cost, int numb) {
         act("You breathe...", TRUE,ch,0,0,TO_CHAR);
         act("$n breathes...",TRUE,ch,0,0,TO_ROOM);
 
-        spell->spell(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, 0, 0);
+        spell->spell(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, 0);
         use_mana(ch, mana_cost);
     } else {
         act("You breathe... cough and sputter...", TRUE,ch,0,0,TO_CHAR);

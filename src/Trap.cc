@@ -2,9 +2,9 @@
   Various utilities for handling traps
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:44 $
-*  $Revision: 1.23 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -50,7 +50,7 @@ void do_settrap( char_data *, char *arg, int cmd) {
 int CheckForMoveTrap(char_data *ch, int dir) {
     room_data* rp = real_roomp(ch->in_room);
 
-    OBJ_IN_OBJLIST(i, rp->contents)
+    OBJ_IN_GDLIST(i, rp->contents)
     if ((ITEM_TYPE(i) == ITEM_TRAP) &&
             (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_MOVE)) &&
             (GET_TRAP_CHARGES(i) > 0))
@@ -62,7 +62,7 @@ int CheckForMoveTrap(char_data *ch, int dir) {
 }
 
 int CheckForInsideTrap(char_data *ch, obj_data *i) {
-    OBJ_IN_OBJLIST(t, i->contains)
+    OBJ_IN_GDLIST(t, i->contains)
     if ((ITEM_TYPE(t) == ITEM_TRAP) &&
             (IS_SET(GET_TRAP_EFF(t),TRAP_EFF_OBJECT)) &&
             (GET_TRAP_CHARGES(t) > 0)) {
@@ -108,7 +108,7 @@ int TriggerTrap( char_data *ch, obj_data *i) {
                 act("You hear a strange noise...", TRUE, ch, 0, 0, TO_CHAR);
                 GET_TRAP_CHARGES(i) -= 1;
                 if (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_ROOM)) {
-                    CHAR_IN_CHARLIST(v, real_roomp(ch->in_room)->people)
+                    CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people)
                     FindTrapDamage(v,i);
                     END;
                 } else {

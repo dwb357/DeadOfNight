@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.11 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -108,28 +108,30 @@ int can_do(struct char_data *ch, int skill, bool quiet, bool concentration) {
     return(TRUE);
 }
 
-struct char_data *set_target(struct char_data *ch, const char *arg, int skill) {
-    struct char_data *victim;
-    struct obj_data *obj;
-    struct spell_info *ability;
+struct char_data *set_target(char_data *ch, const char *arg, int skill) {
+    char_data *victim;
+    game_data* target;
+    spell_info *ability;
     char name[MAX_INPUT_LENGTH];
 
     only_argument(arg,name);
 
     ability=spell_by_number(skill);
-    if (!spell_target(ch, ability->targets, name, &victim, &obj))
-        return (NULL);
-
-    if (victim->in_room != ch->in_room) {
+    if (!spell_target(ch, ability->targets, name, &target))
+        return NULL;
+    victim=NULL;
+    if (target && typeid(*target)==typeid(char_data))
+        victim=(char_data*) target;
+    if (!victim || victim->in_room != ch->in_room) {
         send_to_char("Your victim is no longer here.\n\r", ch);
-        return (NULL);
+        return NULL;
     }
 
-    return (victim);
+    return victim;
 }
 
-void charge_mana(struct char_data *ch, int skill, int success) {
-    struct spell_info *ability;
+void charge_mana(char_data *ch, int skill, int success) {
+    spell_info *ability;
 
     ability=spell_by_number(skill);
 

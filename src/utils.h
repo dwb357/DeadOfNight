@@ -7,12 +7,13 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/15 22:46:54 $
-*  $Revision: 1.42 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "constants.h"
+#include "db.h"
 
 int CAN_SEE(struct char_data *s, struct char_data *o);
 int CAN_SEE_OBJ(struct char_data *ch, struct obj_data *obj);
@@ -31,7 +32,10 @@ int CAN_SEE_OBJ(struct char_data *ch, struct obj_data *obj);
 
 #define IS_SET(flag,bit)  ((flag) & (bit))
 
-#define IS_WRITING(ch) ((ch->desc) && (ch->desc->str))
+inline bool IS_WRITING(char_data* ch) {
+    descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+    return tmp_desc && tmp_desc->sstr;
+}
 
 #define IS_AFK(ch) (IS_SET(ch->flags, PLR_AFK))
 
@@ -318,9 +322,9 @@ inline int GET_SKILL(char_data* ch, int skill_no) {
 
     return ch->skills[skill_no].learned;
 }
+bool has_instrument(char_data* ch, int instrument);
 
 #endif
 
 
 
-bool has_instrument(char_data* ch, int instrument);

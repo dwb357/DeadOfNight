@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:15 $
-*  $Revision: 1.169 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ***************************************************************************/
 
 #include "system.h"
@@ -172,7 +172,7 @@ void show_equiped(char_data *looker, char_data *lookee) {
 }
 
 obj_data *get_object_in_equip_vis(char_data *ch,
-                                  const char *arg, OBJECT equipment[], int *j) {
+                                  const char *arg, GAMEDATA equipment[], int *j) {
     obj_data* item;
     for ((*j) = 1; (*j) < MAX_WEAR ; (*j)++)
         if ((item=FindObject(equipment[(*j)])))
@@ -338,14 +338,14 @@ void show_mult_obj_to_char(obj_data *object, char_data *ch,
     sb.page_string(ch);
 }
 
-void list_obj_in_room(OBJLIST& list, char_data *ch) {
+void list_obj_in_room(GDLIST& list, char_data *ch) {
     obj_data  *cond_ptr[50];
     int Inventory_Num = 1, num;
     int k, cond_top, cond_tot[50], found=FALSE;
 
     cond_top = 0;
 
-    OBJ_IN_OBJLIST(i, list)
+    OBJ_IN_GDLIST(i, list)
     if (CAN_SEE_OBJ(ch, i)) {
         if (cond_top< 50) {
             found = FALSE;
@@ -400,12 +400,12 @@ void list_obj_in_room(OBJLIST& list, char_data *ch) {
     }
 }
 
-void list_obj_in_heap(OBJLIST& list, char_data *ch) {
+void list_obj_in_heap(GDLIST& list, char_data *ch) {
     obj_data *cond_ptr[50];
     int k, cond_top, cond_tot[50], found=FALSE;
     int Num_Inventory = 1;
     cond_top = 0;
-    OBJ_IN_OBJLIST(i, list)
+    OBJ_IN_GDLIST(i, list)
     if (CAN_SEE_OBJ(ch, i)) {
         if (cond_top< 50) {
             found = FALSE;
@@ -641,7 +641,7 @@ void show_char_to_char(char_data *i,
             found = FALSE;
             send_to_char
             ("\n\rYou attempt to peek at the inventory:\n\r", ch);
-            OBJ_IN_OBJLIST(obj, i->carrying)
+            OBJ_IN_GDLIST(obj, i->carrying)
             if (CAN_SEE_OBJ(ch, obj) &&
                     (number(0,GET_MAX_LEVEL(i)) < GET_MAX_LEVEL(ch))) {
                 show_obj_to_char(obj, ch, 1);
@@ -661,13 +661,13 @@ void show_char_to_char(char_data *i,
 }
 
 
-void list_char_in_room(CHARLIST& list, char_data *ch) {
+void list_char_in_room(GDLIST& list, char_data *ch) {
     char_data *cond_ptr[50];
     int k, cond_top, cond_tot[50], found=FALSE;
 
     cond_top = 0;
 
-    CHAR_IN_CHARLIST(i, list)
+    CHAR_IN_GDLIST(i, list)
     if (ch!=i && !RIDDEN(i) &&
             (CAN_SEE(ch, i) ||
              (IS_AFFECTED(i, AFF_HIDE) && IS_AFFECTED(ch, AFF_SENSE_LIFE)))) {
@@ -728,7 +728,7 @@ int can_see_linear(char_data *ch, char_data *targ, int *rng, int *dr) {
             range++;
             if (clearpath(ch, rm,i)) {
                 rm = real_roomp(rm)->dir_option[i]->to_room;
-                CHAR_IN_CHARLIST(spud, real_roomp(rm)->people)
+                CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
                 if ((spud==targ)&&(CAN_SEE(ch,spud))) {
                     *rng = range;
                     *dr = i;
@@ -753,7 +753,7 @@ char_data *get_char_linear(char_data *ch, const char *arg,
     rm = ch->in_room;
     i = 0;
     range = 0;
-    CHAR_IN_CHARLIST(spud, real_roomp(rm)->people)
+    CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
     if ((isname(arg, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
         n_sofar++;
         if (n_sofar==n) {
@@ -771,7 +771,7 @@ char_data *get_char_linear(char_data *ch, const char *arg,
             range++;
             if (clearpath(ch, rm,i)) {
                 rm = real_roomp(rm)->dir_option[i]->to_room;
-                CHAR_IN_CHARLIST(spud, real_roomp(rm)->people)
+                CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
                 if ((isname(arg, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
                     n_sofar++;
                     if (n_sofar==n) {
@@ -822,7 +822,7 @@ void do_scan(COMMAND_ARGS) {
 
     nfnd = 0;
     /* Check in room first */
-    CHAR_IN_CHARLIST(spud, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(spud, real_roomp(ch->in_room)->people)
     if (spud!=ch && CAN_SEE(ch, spud)) {
         print_ch(ch, "%30s : right here\n\r", GET_NAME(spud));
         nfnd++;
@@ -836,7 +836,7 @@ void do_scan(COMMAND_ARGS) {
             range++;
             if (clearpath(ch, rm,i)) {
                 rm = real_roomp(rm)->dir_option[i]->to_room;
-                CHAR_IN_CHARLIST(spud, real_roomp(rm)->people)
+                CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
                 if (spud!=ch && CAN_SEE(ch, spud)) {
                     print_ch(ch,"%30s : %s %s\n\r",
                              GET_NAME(spud),rng_desc[range],dir_desc[i]);
@@ -1055,7 +1055,11 @@ void do_look(COMMAND_ARGS) {
                     /* Extra description in room?? */
                     desc = find_ex_description(arg2, rp->ex_descriptions);
                     if (desc != gEmptyString) {
-                        page_string(ch->desc, desc, 1);
+                        descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+                        if (tmp_desc)
+                            page_string(tmp_desc, desc, 1);
+                        else
+                            print_log("funky stuff happening in look at ex_desc for room");
                         return;
                     }
 
@@ -1068,7 +1072,11 @@ void do_look(COMMAND_ARGS) {
                             desc = find_ex_description(arg2,
                                                        item->ex_descriptions);
                             if (desc != gEmptyString) {
-                                page_string(ch->desc, desc, 1);
+                                descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+                                if (tmp_desc)
+                                    page_string(tmp_desc, desc, 1);
+                                else
+                                    print_log("funky stuff happening in look at ex_desc in eq");
                                 return;
                             }
                         }
@@ -1076,12 +1084,16 @@ void do_look(COMMAND_ARGS) {
 
                     /* In inventory */
                     {
-                        OBJ_IN_OBJLIST(obj, ch->carrying)
+                        OBJ_IN_GDLIST(obj, ch->carrying)
                         if (CAN_SEE_OBJ(ch, obj)) {
                             desc = find_ex_description(arg2,
                                                        obj->ex_descriptions);
                             if (desc != gEmptyString) {
-                                page_string(ch->desc, desc, 1);
+                                descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+                                if (tmp_desc)
+                                    page_string(tmp_desc, desc, 1);
+                                else
+                                    print_log("funky stuff happening in look at ex_desc in inv");
                                 return;
                             }
                         }
@@ -1091,12 +1103,16 @@ void do_look(COMMAND_ARGS) {
 
                     /* Object In room */
                     {
-                        OBJ_IN_OBJLIST(obj,rp->contents)
+                        OBJ_IN_GDLIST(obj,rp->contents)
                         if (CAN_SEE_OBJ(ch, obj)) {
                             desc = find_ex_description(arg2,
                                                        obj->ex_descriptions);
                             if (desc != gEmptyString) {
-                                page_string(ch->desc, desc, 1);
+                                descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+                                if (tmp_desc)
+                                    page_string(tmp_desc, desc, 1);
+                                else
+                                    print_log("funky stuff happening in look at ex_desc on obj in room");
                                 return;
                             }
                         }
@@ -1955,14 +1971,14 @@ void do_users(COMMAND_ARGS) {
     EACH_DESCRIPTOR(d) {
         info->socket = d->descriptor;
         info->connected = d->connected;
-
-        if ((d->character) && GET_REAL_NAME(d->character)) {
-            name = GET_REAL_NAME(d->character);
+        char_data* tmp_char = FindChar(d->character);
+        if ((tmp_char) && GET_REAL_NAME(tmp_char)) {
+            name = GET_REAL_NAME(tmp_char);
 
             /* check name start  and visibility */
             if((arg_len &&
                     strn_cmp(argument, name, arg_len)) ||
-                    (d->character->invis_level > GET_TRUST(ch)))
+                    (tmp_char->invis_level > GET_TRUST(ch)))
                 continue;
 
             info->name = name;
@@ -2108,24 +2124,25 @@ void do_where(COMMAND_ARGS) {
             sb.append("Players:\n\r--------\n\r");
 
             EACH_DESCRIPTOR(d) {
-                if ((d->character) && (d->connected == CON_PLAYING) &&
-                        (d->character->in_room != NOWHERE)) {
-                    if (d->character->orig) /* If switched */
+                char_data* tmp_char = FindChar(d->character);
+                if ((tmp_char) && (d->connected == CON_PLAYING) &&
+                        (tmp_char->in_room != NOWHERE)) {
+                    if (tmp_char->orig) /* If switched */
                     {
                         if( IS_SET(ch->flags, PLR_UID_WHERE))
-                            sb.printf("{#c%-7d} - ", d->character->Ident() );
+                            sb.printf("{#c%-7d} - ", tmp_char->Ident() );
                         sb.printf("%-20s - %s [%ld] In body of %s.\n\r",
-                                  GET_REAL_NAME(d->character),
-                                  real_roomp(d->character->in_room)->name.data(),
-                                  d->character->in_room,
-                                  GET_IDENT(d->character));
-                    } else if (GET_TRUST(ch) >= d->character->invis_level) {
+                                  GET_REAL_NAME(tmp_char),
+                                  real_roomp(tmp_char->in_room)->name.data(),
+                                  tmp_char->in_room,
+                                  GET_IDENT(tmp_char));
+                    } else if (GET_TRUST(ch) >= tmp_char->invis_level) {
                         if( IS_SET(ch->flags, PLR_UID_WHERE))
-                            sb.printf("{#c%-7d} - ", d->character->Ident() );
+                            sb.printf("{#c%-7d} - ", tmp_char->Ident() );
                         sb.printf("%-20s - %s [%ld]\n\r",
-                                  GET_REAL_NAME(d->character),
-                                  real_roomp(d->character->in_room)->name.data(),
-                                  d->character->in_room);
+                                  GET_REAL_NAME(tmp_char),
+                                  real_roomp(tmp_char->in_room)->name.data(),
+                                  tmp_char->in_room);
                     }
                 }
             }
@@ -2510,7 +2527,7 @@ void do_world(COMMAND_ARGS) {
 
 void do_attribute(COMMAND_ARGS) {
     char buf[MAX_STRING_LENGTH];
-    affected_type *aff;
+    list<affected_type*>::iterator aff;
 
     print_ch(ch, "You are %d years and %d months\n\r",
              GET_AGE(ch), age(ch).month);
@@ -2562,14 +2579,14 @@ void do_attribute(COMMAND_ARGS) {
     print_ch(ch,"                         [%d against spell]\n\r\n\r",
              ch->apply_saving_throw[4]);
 
-    if (ch->affected) {
+    if (!ch->affected.empty()) {
         send_to_char("\n\rAffecting Spells/Skills:\n\r------------------------\n\r", ch);
-        for(aff = ch->affected; aff; aff = aff->next()) {
-            spell_info*	spell = spell_by_number(aff->type());
+        for(aff = ch->affected.begin(); aff!= ch->affected.end(); aff++) {
+            spell_info*	spell = spell_by_number((*aff)->type());
 
             print_ch(ch, "%-5.5s : '%s'\n\r",
                      spell ? spell->stype() : "Unknown",
-                     spell_name(aff->type()));
+                     spell_name((*aff)->type()));
         }
     }
 
@@ -2805,7 +2822,7 @@ void do_keywords(COMMAND_ARGS) {
 
     if(!rp->contents.empty()) {
         print_ch(ch, "Objects:\n\r");
-        OBJ_IN_OBJLIST(obj, rp->contents)
+        OBJ_IN_GDLIST(obj, rp->contents)
         if(CAN_SEE_OBJ(ch, obj))
             print_ch(ch, "%s -- %s", OBJ_NAME(obj), OBJ_DESC(obj));
         END;
@@ -2816,7 +2833,7 @@ void do_keywords(COMMAND_ARGS) {
 
     if(!rp->people.empty()) {
         print_ch(ch, "Mobiles:\n\r");
-        CHAR_IN_CHARLIST(targ, rp->people)
+        CHAR_IN_GDLIST(targ, rp->people)
         if((ch != targ) && CAN_SEE(ch, targ))
             print_ch(ch, "%s -- %s\n\r", GET_IDENT(targ), GET_NAME(targ));
         END;

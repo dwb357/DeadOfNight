@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
+*  $Author$
 */
 #include "system.h"
 
@@ -210,8 +210,8 @@ public:
     }
 
     void process(int now) {
-        char_data*	stuner = caster();
-        char_data*	stunee = holder();
+        char_data*	stuner = dynamic_cast<char_data*>(caster());
+        char_data*	stunee = dynamic_cast<char_data*>(holder());
 
         if(!stuner || !stunee)
             expire();
@@ -225,10 +225,16 @@ public:
     }
 
     void weaken(int damage) {
-        m_save_bonus += damage * 100 / GET_MAX_HIT(holder());
-        if(NewSkillSave(caster(), holder(), m_type,
-                        m_save_bonus, m_immunities))
+        char_data*	stuner = dynamic_cast<char_data*>(caster());
+        char_data*	stunee = dynamic_cast<char_data*>(holder());
+        if (!stuner|| !stunee)
             expire();
+        else {
+             m_save_bonus += damage * 100 / GET_MAX_HIT(stunee);
+            if(NewSkillSave(stuner, stunee, m_type,
+                            m_save_bonus, m_immunities))
+                expire();
+        }
     }
 
     void requeue(void) {
@@ -237,15 +243,15 @@ public:
 
     // override so that all causes of stunning show this message
     void show_expire(void) {
-        char_data*	stunee = holder();
+        char_data*	stunee = dynamic_cast<char_data*>(holder());
 
         if(stunee)
             send_to_char("You shake off your inaction.\n\r", stunee);
     }
 
     void do_expire(void) {
-        char_data*	stuner = caster();
-        char_data*	stunee = holder();
+        char_data*	stuner = dynamic_cast<char_data*>(caster());
+        char_data*	stunee = dynamic_cast<char_data*>(holder());
         char_data*	opp;
 
         if(stunee) {
@@ -267,10 +273,10 @@ private:
 };
 
 void weaken_stun(struct char_data* ch, int damage) {
-    for(affected_type* hjp = ch->affected ; hjp ; hjp = hjp->next()) {
-        for(int i = 0 ; i < hjp->count() ; ++i) {
-            if(hjp->bitvector(i) & AFF_PARALYSIS) {
-                stun_event* evt = (stun_event*) hjp;
+    for(list<affected_type*>::iterator hjp = ch->affected.begin() ; hjp !=ch->affected.end(); hjp++) {
+        for(int i = 0 ; i < (*hjp)->count() ; ++i) {
+            if((*hjp)->bitvector(i) & AFF_PARALYSIS) {
+                stun_event* evt = (stun_event*) (*hjp);
                 evt->weaken(damage);
                 break;
             }
@@ -560,13 +566,18 @@ void do_track(COMMAND_ARGS) {
 
     only_argument(argument, name);
 
-    if(!get_char_vis(ch, name)) {
-        send_to_char("You are unable to find traces of one.\n\r", ch);
+    if(!IS_LIGHT(ch->in_room) && !IS_AFFECTED(ch, AFF_TRUE_SIGHT) && !IS_AFFECTED(ch, AFF_GREAT_SIGHT)) {
+        send_to_char("It's much too dark in here to track...\n\r", ch);
         return;
     }
 
-    if(!IS_LIGHT(ch->in_room) && !IS_AFFECTED(ch, AFF_TRUE_SIGHT) && !IS_AFFECTED(ch, AFF_GREAT_SIGHT)) {
-        send_to_char("It's much too dark in here to track...\n\r", ch);
+    if(!get_char_vis(ch, name)) {
+        /* Lets not give away the fact the mob exists or not */
+        if(OUTSIDE(ch) && weather_info.sky >= SKY_RAINING && IS_PC(ch)) {
+            send_to_char("The horrible weather blurs the marks on the ground.\n\r",
+                         ch);
+        }
+        send_to_char("You are unable to find traces of one.\n\r", ch);
         return;
     }
 
@@ -634,8 +645,8 @@ void do_track(COMMAND_ARGS) {
     ClearHunt(ch);
 
     ch->hunt_info = path_to_name(ch->in_room, name, dist, flags);
-
-    if(ch->hunt_info && IS_AFFECTED(ch->hunt_info->victim, AFF_SNEAK) &&
+    char_data* tmp_ch;
+    if(ch->hunt_info && (tmp_ch=FindChar(ch->hunt_info->victim)) && IS_AFFECTED(tmp_ch, AFF_SNEAK) &&
             !IS_IMMORTAL(ch))
         ClearHunt(ch);
 
@@ -651,10 +662,11 @@ void do_track(COMMAND_ARGS) {
         LearnFromMistake(ch, SKILL_HUNT, false);
         ClearHunt(ch);
     } else {
-        if(IsHumanoid(ch->hunt_info->victim))
+        char_data* tmp_ch = FindChar(ch->hunt_info->victim);
+        if(tmp_ch &&IsHumanoid(tmp_ch))
             print_ch(ch, "You see a faint trail of footprints leading %s\n\r",
                      dirs[path_dir(ch->in_room, ch->hunt_info)]);
-        else if(IsOoze(ch->hunt_info->victim))
+        else if(tmp_ch && IsOoze(tmp_ch))
             print_ch(ch, "You see a faint slime trail leading %s\n\r",
                      dirs[path_dir(ch->in_room, ch->hunt_info)]);
         else
@@ -675,7 +687,7 @@ int track(struct char_data *ch) {
     if(!ch->hunt_info)
         return -1;
 
-    vict = ch->hunt_info->victim;
+    vict = FindChar(ch->hunt_info->victim);
 
     if (vict ? ch->in_room == vict->in_room
             : ch->in_room == ch->hunt_info->dest) {

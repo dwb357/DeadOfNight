@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.12 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #ifndef OCCUR_H
@@ -18,7 +18,7 @@
 
 class Board : public special_procedure<obj_data> {
 private:
-    char **mMsgs;		// array of actual messages
+    sstring_t* mMsgs;		// array of actual messages
     char **mHead;		// array of message headers
     int mCount;			// count of messages
     int mMax;			// max # of messages
@@ -35,7 +35,7 @@ private:
     char *mGuildName;		// guild name
     bool mBuilder;		// board can be read with PLR_BUILDER
 
-    struct char_data* mWriter;	// person currently scribbling
+    GAMEDATA mWriter;	// person currently scribbling
 
     static base_special_procedure::option_list	mOptions[];
 

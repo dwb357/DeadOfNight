@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.65 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -295,7 +295,7 @@ void stop_follower(char_data *ch, bool expire) {
             FALSE, ch, 0, master, TO_VICT);
     }
 
-    CHARACTERS::iterator it = find(master->followers.begin(),
+    GAMEDATAS::iterator it = find(master->followers.begin(),
                                    master->followers.end(),
                                    ch->Ident());
     if(it != master->followers.end())
@@ -408,7 +408,7 @@ void say_spell( char_data *ch, spell_info* spell) {
     snprintf(buf2, sizeof(buf2), "$n utters the words, '%s'", buf);
     snprintf(buf, sizeof(buf), "$n utters the words, '%s'", spell->name);
 
-    CHAR_IN_CHARLIST(temp_char, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(temp_char, real_roomp(ch->in_room)->people)
     if(temp_char != ch) {
         /*
          **  Remove-For-Multi-Class
@@ -541,7 +541,7 @@ void do_myspells(COMMAND_ARGS) {
 /* Assumes that *argument does start with first letter of chopped string */
 
 void do_cast(COMMAND_ARGS) {
-    obj_data *tar_obj;
+    game_data* target;
     char_data *tar_char;
     spell_info *spell;
     char	buffer[256];
@@ -643,7 +643,7 @@ void do_cast(COMMAND_ARGS) {
         send_to_char("Sorry, you can't do that.\n\r", ch);
     } else if((IS_SET(spell->targets, TAR_VIOLENT) &&
                check_peaceful(ch, "Impolite magic is banned here.\n\r")) ||
-          !spell_target(ch, spell->targets, argument, &tar_char, &tar_obj)) {}
+          !spell_target(ch, spell->targets, argument, &target)) {}
     else if(!IS_IMMORTAL(ch) &&
             (GET_MANA(ch) < USE_MANA(ch, spell))) {
         send_to_char("You can't summon enough energy to cast the spell.\n\r", ch);
@@ -655,6 +655,9 @@ void do_cast(COMMAND_ARGS) {
 
         if (!IS_IMMORTAL(ch))
             WAIT_STATE(ch, spell->beats);
+        tar_char=NULL;
+        if(target&& typeid(*target)==typeid(char_data))
+            tar_char=(char_data*) target;
 
         if(IS_SET(spell->targets, TAR_VIOLENT) && tar_char && tar_char != ch) {
             if(!ch->fighting)
@@ -677,7 +680,7 @@ void do_cast(COMMAND_ARGS) {
 
             spell->cast(GET_LEVEL(ch, BestMagicClass(ch)), ch,
                         argument, SPELL_TYPE_SPELL,
-                        tar_char, tar_obj);
+                        target);
 
             use_mana(ch, USE_MANA(ch, spell));
         }
@@ -686,11 +689,10 @@ void do_cast(COMMAND_ARGS) {
 
 bool spell_target(char_data* ch,
                   int targets, const char* args,
-                  char_data** tar_char, obj_data** tar_obj) {
+                  game_data** target) {
     static char name[MAX_INPUT_LENGTH];
 
-    *tar_char = NULL;
-    *tar_obj = NULL;
+    *target = NULL;
 
     if(IS_SET(targets, TAR_IGNORE))
         return TRUE;		/* no target is a good target */
@@ -703,35 +705,38 @@ bool spell_target(char_data* ch,
                 send_to_char("This may only be done to yourself.\n\r",ch);
                 return FALSE;
             }
-            *tar_char = ch;
+            *target = ch;
         } else if(IS_SET(targets, TAR_CHAR_ROOM) &&
-                  (*tar_char = get_char_room_vis(ch, name))) {
-            if((*tar_char != ch) &&		// not me
-                    ((*tar_char)->attackers > 6 &&
-                     ch->fighting != (*tar_char)->Ident())) {
+                  (*target = get_char_room_vis(ch, name))) {
+            char_data* tar_ch = (char_data*) *target; // safe since get_char_room called.
+            if((tar_ch != ch) &&		// not me
+                    ((tar_ch)->attackers > 6 &&
+                     ch->fighting != (tar_ch)->Ident())) {
                 send_to_char("Too much fighting, you can't get a clear shot.\n\r", ch);
                 return FALSE;
             }
         } else if(IS_SET(targets, TAR_CHAR_WORLD) &&
-              (*tar_char = get_char_vis(ch, name))) {}
+              (*target = get_char_vis(ch, name))) {}
         else if(IS_SET(targets, TAR_OBJ_INV) &&
-            (*tar_obj = get_obj_in_list_vis(ch, name, ch->carrying))) {}
+            (*target = get_obj_in_list_vis(ch, name, ch->carrying))) {}
         else if(IS_SET(targets, TAR_OBJ_ROOM) &&
-                (*tar_obj = get_obj_in_list_vis(ch, name,
+                (*target = get_obj_in_list_vis(ch, name,
                                             real_roomp(ch->in_room)->contents))) {}
         else if(IS_SET(targets, TAR_OBJ_WORLD) &&
-            (*tar_obj = get_obj_vis(ch, name))) {}
+            (*target = get_obj_vis(ch, name))) {}
         else if(IS_SET(targets, TAR_OBJ_EQUIP) &&
-            (*tar_obj = get_obj_in_equip_vis(ch, name))) {}
-        else if (IS_SET(targets, TAR_NAME)) {
-            *tar_obj = (obj_data*)name;
-        }
+            (*target = get_obj_in_equip_vis(ch, name))) {}
+        else if (IS_SET(targets, TAR_ROOM)) 
+            if (!str_cmp(name,"room"))
+                *target = real_roomp(ch->in_room);
     } else if(IS_SET(targets, TAR_SELF_ONLY)) {
-        *tar_char = ch;
+        *target = ch;
     } else if(IS_SET(targets, TAR_FIGHT_VICT) && ch->fighting) {
-        *tar_char = FindChar(ch->fighting);
+        *target = FindChar(ch->fighting);
     } else if (IS_SET(targets, TAR_DEFAULT_SELF)) {
-        *tar_char = ch;
+        *target = ch;
+    } else if (IS_SET(targets, TAR_DEFAULT_ROOM)) {
+        *target = real_roomp(ch->in_room);
     } else if (targets < TAR_OBJ_INV) {
         send_to_char("Who should this be done to?\n\r", ch);
         return FALSE;
@@ -739,24 +744,25 @@ bool spell_target(char_data* ch,
         send_to_char("What should this be done to?\n\r", ch);
         return FALSE;
     }
-
-    if (*tar_char)		/* if we're returning a character
+    
+    if (*target && typeid(**target)==typeid(char_data))		/* if we're returning a character
         				   make sure it's ok to cast magic
         				   at them. */
     {
-        if((*tar_char != ch) &&
-                !CanHurt(ch, *tar_char) &&
+        char_data* tar_char = (char_data*) *target;
+        if((tar_char != ch) &&
+                !CanHurt(ch, tar_char) &&
                 IS_SET(targets, TAR_VIOLENT)) {
             send_to_char("Leave the gods alone!\n\r", ch);
             return FALSE;
         }
 
-        if (IS_SET((*tar_char)->mob_act, ACT_LIQUID)) {
+        if (IS_SET((tar_char)->mob_act, ACT_LIQUID)) {
             send_to_char("You can't do anything to that.\n\r", ch);
             return FALSE;
         }
 
-        if(*tar_char == ch) {
+        if(tar_char == ch) {
             if(IS_SET(targets, TAR_SELF_NONO)) {
                 send_to_char("You can not do this to yourself.\n\r", ch);
                 return FALSE;
@@ -764,13 +770,13 @@ bool spell_target(char_data* ch,
         }
         if(IS_AFFECTED(ch, AFF_CHARM) &&
                 IS_SET(targets, TAR_VIOLENT) &&
-                (ch->master == (*tar_char)->Ident())) {
+                (ch->master == (tar_char)->Ident())) {
             send_to_char("You are afraid that it could harm your master.\n\r",
                          ch);
             return FALSE;
         }
     }
-    else if(!*tar_obj &&			/* otherwise make sure we're */
+    else if(!*target &&			/* otherwise make sure we're */
             !IS_SET(targets, TAR_OBJ_OPTION))	/* returning something... */
     {
         if (IS_SET(targets, TAR_CHAR_WORLD))
@@ -794,26 +800,45 @@ bool spell_target(char_data* ch,
     return TRUE;
 }
 
+bool has_an_affect_of_chars(char_data* ch, game_data* targ) {
+    list<affected_type*>::iterator      aff;
+    
+    for(aff = targ->affected.begin() ; aff !=targ->affected.end(); aff++) {
+        if(ch->GlobalIdent() == (*aff)->caster_id()) {
+            return true; 
+        }
+    }
+    return false;
+}
+
 void do_dispel(COMMAND_ARGS) {
     char		targ[MAX_INPUT_LENGTH];
     char		spell[MAX_INPUT_LENGTH];
-    char_data*	tar;
+    game_data*	tar;
     spell_info*	si;
-    affected_type*	aff;
+    list<affected_type*>::iterator	aff;
     int			snum, count, type;
 
-    argument = one_argument(argument, targ);
+    argument = get_quoted(argument, targ);
     only_argument(argument, spell);
 
     snum = -1;
     if(*targ) {
-        tar = get_char_room_vis(ch, targ);
+        tar = (game_data*) get_char_room_vis(ch, targ, has_an_affect_of_chars);
         if(!tar) {
             count = 0;
-            tar = get_char_vis_world(ch, targ, &count);
+            tar = (game_data*) get_char_vis_world(ch, targ, &count, has_an_affect_of_chars);
             if(!tar) {
-                send_to_char("You can't find that person.\n\r", ch);
-                return;
+                count = 0;
+                tar = (game_data*) get_obj_vis_world(ch, targ, &count, has_an_affect_of_chars);
+                if(!tar) {
+                    count = 0;
+                    tar = (game_data*) get_room_vis_world(ch, targ, &count, has_an_affect_of_chars);
+                    if (!tar) {
+                        send_to_char("You know nothing appropriate.\n\r", ch);
+                        return;
+                    }
+                }
             }
         }
 
@@ -838,50 +863,80 @@ void do_dispel(COMMAND_ARGS) {
         tar = ch;
 
     type = 0;
-    for(aff = tar->affected ; aff ; aff = aff->next()) {
-        if((aff->caster_id() == ch->Ident()) && aff->mana_cost() &&
-                ((snum == -1) || (snum == aff->type()))) {
+    bool progressed=false;
+    for(aff = tar->affected.begin() ; aff != tar->affected.end(); aff++) {
+        if(((*aff)->caster_id() == ch->GlobalIdent()) && (*aff)->mana_cost() &&
+                ((snum == -1) || (snum == (*aff)->type()))) {
             char buf[256];
+            progressed=true;
 
-            aff->abandon();
+            (*aff)->abandon();
             if(ch == tar) {
                 print_ch(ch, "You stop paying for your %s\n\r",
-                         spell_name(aff->type()));
+                         spell_name((*aff)->type()));
             } else {
                 snprintf(buf, sizeof(buf), "You stop paying for $S %s",
-                         spell_name(aff->type()));
+                         spell_name((*aff)->type()));
                 act(buf, TRUE, ch, NULL, tar, TO_CHAR);
             }
         }
     }
+    if (!progressed)
+        print_ch(ch, "That thing doesnt seem to have a spell of yours.\n\r");
 }
 
-void show_ongoing(char_data* ch, char_data* vict,
+void show_ongoing(char_data* ch, game_data* vict,
                   int type, int cost);
-
+struct sum_struct {
+    char_data* ch;
+    int* sum;
+};
+void sum_costs(int num,room_data* rp, void* data) {
+    list<affected_type*>::iterator	aff;
+    char_data* ch = ((sum_struct*)data)->ch; 
+    for(aff = rp->affected.begin() ; aff !=rp->affected.end(); aff++) {
+        if(ch->GlobalIdent() == (*aff)->caster_id()) {
+            show_ongoing(ch, (*aff)->holder(), (*aff)->type(), (*aff)->mana_cost());
+            *(((sum_struct*)data)->sum) += (*aff)->mana_cost();
+        }
+    }
+}
 void do_ongoing_mana(COMMAND_ARGS) {
     int				total = 0;
-    affected_type*	aff;
-    char_data*		targ;
+    list<affected_type*>::iterator	aff;
+    game_data*		targ;
 
     EACH_CHARACTER(targ) {
-        for(aff = targ->affected ; aff ; aff = aff->next()) {
-            if(ch->Ident() == aff->caster_id()) {
-                show_ongoing(ch, aff->holder(), aff->type(), aff->mana_cost());
-                total += aff->mana_cost();
+        for(aff = targ->affected.begin() ; aff !=targ->affected.end(); aff++) {
+            if(ch->GlobalIdent() == (*aff)->caster_id()) {
+                show_ongoing(ch, (*aff)->holder(), (*aff)->type(), (*aff)->mana_cost());
+                total += (*aff)->mana_cost();
             }
         }
     }
     END;
+    EACH_OBJECT(targ) {
+        for(aff = targ->affected.begin() ; aff !=targ->affected.end(); aff++) {
+            if(ch->GlobalIdent() == (*aff)->caster_id()) {
+                show_ongoing(ch, (*aff)->holder(), (*aff)->type(), (*aff)->mana_cost());
+                total += (*aff)->mana_cost();
+            }
+        }
+    }
+    END;
+    sum_struct sumstr;
+    sumstr.ch=ch;
+    sumstr.sum=&total;
+    room_iterate(sum_costs,(void*)&sumstr);
 
     print_ch(ch, "%-20s %3d\n\r", "Total:", total);
 }
 
-void show_ongoing(char_data* ch, char_data* vict,
+void show_ongoing(char_data* ch, game_data* vict,
                   int type, int cost) {
     if(type && cost) {
         print_ch(ch, "%-20s %3d %s\n\r",
-                 GET_NAME(vict), cost,
+                 vict->GetName(), cost,
                  spell_name(type));
     }
 }

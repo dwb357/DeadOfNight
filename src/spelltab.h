@@ -4,13 +4,14 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/11/25 07:06:22 $
-*  $Revision: 1.16 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include <map>
 #include "structs.h"
+#include "spell_proc.h"
 
 #define TAR_IGNORE	 (1<< 0)
 #define TAR_CHAR_ROOM	 (1<< 1)
@@ -23,7 +24,8 @@
 #define TAR_OBJ_ROOM	 (1<< 8)
 #define TAR_OBJ_WORLD	 (1<< 9)
 #define TAR_OBJ_EQUIP	 (1<<10)
-#define TAR_NAME	 (1<<11)
+/* #define TAR_NAME	 (1<<11) - removed - better ways exist then
+fudge */
 #define TAR_VIOLENT	 (1<<12)
 #define TAR_ROOM         (1<<13) /* spells which target the room  */
 #define TAR_SKILL	 (1<<14) /* spell is really a skill in disguise... */
@@ -33,6 +35,7 @@
 makes TAR_AREA iterate the room */
 #define TAR_OBJ_OPTION  (1<<18)	 /* target obj is optional */
 #define TAR_RACIAL	 (1<<19) // racial skill don't show in normal lists
+#define TAR_DEFAULT_ROOM (1<<20) // no arg= curr room.
 
 class spell_info {
 public:
@@ -49,15 +52,14 @@ public:
     static spell_info* SpellByName(const char* name, bool* oAmbiguous = 0);
     static const char* SpellName(int iNumber);
 
-    virtual void do_spell(byte level, struct char_data* ch, int type,
-                          struct char_data *victim, struct obj_data *obj);
+    virtual void do_spell(SPELL_ARGS);
 
-    virtual void cast(byte level, char_data *ch, const char *arg,
-                      int type, char_data *tar_ch,
-                      obj_data *tar_obj);
-    virtual void spell(byte level, char_data *ch,
-                       int type, char_data *tar_ch,
-                       obj_data *tar_obj);
+#define SPELL_CLASS_CAST_ARGS byte level, char_data *ch, const char *arg, \
+                              int type, game_data* target
+    virtual void cast(SPELL_CLASS_CAST_ARGS);
+
+
+    virtual void spell(SPELL_ARGS);
     virtual int logic(char_data *ch, char_data *vict);
     virtual void pre_call(char_data *ch, char_data *vict);
 
@@ -117,8 +119,7 @@ inline const char* spell_name(int no) {
 
 bool spell_target(char_data* ch,
                   int bits, const char* args,
-                  char_data** tar_char,
-                  obj_data** tar_obj);
+                  game_data** target);
 
 inline int CanLearn(char_data* ch, spell_info* spell) {
     return spell ? spell->CanLearn(ch) : FALSE;
@@ -129,13 +130,12 @@ inline int CanLearn(char_data* ch, int spellNo) {
 }
 
 inline void cast_spell(int spellNo, int level, char_data *ch, char *arg,
-                       int type, char_data *tar_ch,
-                       obj_data *tar_obj) {
+                       int type, game_data* target) {
     if(level > MAX_LEVEL)
         level = MAX_LEVEL;
     spell_info*	spell = spell_info::SpellByNumber(spellNo);
     if(spell)
-        spell->cast(level, ch, arg, type, tar_ch, tar_obj);
+        spell->cast(level, ch, arg, type, target);
 }
 
 extern int spell_count;

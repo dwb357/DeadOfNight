@@ -6,26 +6,27 @@
 *  Usage: Various routines for moving about objects/players               *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.24 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "events.h"
 #include "db.h"
+#include "structs.h"
 
 /* handling the affected-structures */
 void AddAffects(char_data* ch, obj_data* o);
 
-void affect_modify(char_data *ch, byte loc, long mod, long bitv, bool add);
 void affect_from_char( char_data *ch, short skill);
 
 void bit_affect_from_char(char_data* ch, long bits);
-bool affected_by_spell( char_data *ch, short skill );
-void affect_remove_all(char_data* ch);
-void enable_affects(char_data* ch, bool enable);
+void bit_affect_from_room(room_data* ch, long bits);
+bool affected_by_spell(game_data *ch, short skill );
+void affect_remove_all(game_data* ch);
+void enable_affects(game_data* ch, bool enable);
 
-affected_type* find_affect(char_data* ch, short skill);
+affected_type* find_affect(game_data* ch, short skill);
 
 class affected_type : public event_t {
 public:
@@ -36,15 +37,15 @@ public:
     };
 
     // constructor
-    affected_type(char_data* holder, char_data* caster,
+    affected_type(game_data* holder, game_data* caster,
                   int spell_type, word aff_type,
                   dword duration, int mana_cost,
                   ...);  //byte location, dword modifier, FLAGS bitvector,
-    affected_type(char_data* holder, char_data* caster,
+    affected_type(game_data* holder, game_data* caster,
                   int spell_type, word aff_type,
                   dword duration, int mana_cost,
                   va_list affects);
-    affected_type(char_data* holder, char_data* caster,
+    affected_type(game_data* holder, game_data* caster,
                   int spell_type, word aff_type,
                   dword duration, int mana_cost,
                   int count, raw_affect* affs);
@@ -52,9 +53,9 @@ public:
     ~affected_type(void);
 
     // (un)apply us to a character
-    void			apply(char_data* ch);
+    void			apply(game_data* ch);
     void			remove(void);
-    void			transfer(char_data* to, char_data* from = 0);
+    void			transfer(game_data* to, game_data* from = 0);
 
     // only for saving/restoring, unaffect us but don't take
     // us out of the list
@@ -77,10 +78,6 @@ public:
     // put us back in the queue at an appropriate time
     virtual void		requeue(void);
 
-    // common accessors
-    affected_type* next() const {
-        return m_next;
-    }
     word type() const		{
         return m_type;
     }
@@ -103,21 +100,21 @@ public:
     int mana_cost() const	{
         return m_mana_cost;
     }
-    char_data* caster() const	{
-        return FindChar(m_caster);
+    game_data* caster() const	{
+        return game_data::FindGame(m_caster);
     }
-    char_data* holder() const	{
-        return m_holder;
+    game_data* holder() const	{
+        return game_data::FindGame(m_holder);
     }
-    CHARACTER caster_id() const	{
+    GAMEDATA caster_id() const	{
         return m_caster;
     }
-    CHARACTER holder_id() const	{
-        return m_holder->Ident();
+    GAMEDATA holder_id() const	{
+        return m_holder;
     }
 
 private:
-    void init(char_data* holder, char_data* caster,
+    void init(game_data* holder, game_data* caster,
               int spell_type, word aff_type,
               dword duration, int mana_cost);
 
@@ -125,15 +122,14 @@ protected:
     void set_affects(int count, raw_affect* affects);
     void set_affects(va_list affects);
 
-    affected_type* m_next;	// should use a list<affected_type*>...
     word m_type;		/* The type of spell that caused this      */
     dword m_duration;		/* For how long its effects will last      */
 
     int m_count;		// # of affects to apply
     raw_affect* m_affs;		// real affects
     int m_mana_cost;		/* cost per tick to maintain */
-    CHARACTER m_caster;		/* payer of said mana... */
-    char_data* m_holder;	/* who the affect is on */
+    GAMEDATA m_caster;		/* payer of said mana... */
+    GAMEDATA m_holder;	/* who the affect is on */
 };
 
 /* ******** objects *********** */

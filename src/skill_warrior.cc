@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.57 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -75,7 +75,7 @@ void do_rescue(COMMAND_ARGS) {
     }
 
     tmp_ch = 0;
-    CHAR_IN_CHARLIST(tmp, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tmp, real_roomp(ch->in_room)->people)
     if(tmp->fighting == victim->Ident()) {
         tmp_ch=tmp;
         break;
@@ -872,7 +872,7 @@ void forge_weapon(struct char_data *ch, char* args) {
         int		count = 0;
 
         // find enough ore to make the item
-        OBJ_IN_OBJLIST(obj, ch->carrying) {
+        OBJ_IN_GDLIST(obj, ch->carrying) {
             if(ObjVnum(obj) == VNUM_FORGE_ORE)
                 ores[count++] = obj;
             if(count >= info->ore)

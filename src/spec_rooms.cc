@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/20 23:45:42 $
-*  $Revision: 1.77 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -65,7 +65,7 @@ int pet_shops(room_data* targ, char_data *ch,
 
     if (cmd==59) {		/* List */
         send_to_char("Available pets are:\n\r", ch);
-        CHAR_IN_CHARLIST(pet, real_roomp(pet_room)->people)
+        CHAR_IN_GDLIST(pet, real_roomp(pet_room)->people)
         if(!IS_PC(pet) && (6 * GET_EXP(pet)) > 0)
             print_ch(ch, "%8ld - %s\n\r", 6*GET_EXP(pet), GET_NAME(pet));
         END;
@@ -244,7 +244,7 @@ obj_data *find_key(char_data *ch, int key) {
         if(ObjVnum(o) == key)
             return o;
 
-    OBJ_IN_OBJLIST(o, ch->carrying)
+    OBJ_IN_GDLIST(o, ch->carrying)
     if(ObjVnum(o) == key)
         return o;
     END;
@@ -312,7 +312,7 @@ int pray_for_items(room_data* rp, char_data *ch,
     found = FALSE;
 
     rp = real_roomp(key_room);
-    OBJ_IN_OBJLIST(tmp_obj, rp->contents)
+    OBJ_IN_GDLIST(tmp_obj, rp->contents)
     for(ext = tmp_obj->ex_descriptions.begin() ;
             ext != tmp_obj->ex_descriptions.end() ;
             ext++)
@@ -547,7 +547,7 @@ void SaveRoomObjects(room_data* rp) {
     }
 
 
-    OBJ_IN_OBJLIST(obj, rp->contents)
+    OBJ_IN_GDLIST(obj, rp->contents)
     if(!obj->cost || !obj->cost_per_day ||
             obj->type_flag == ITEM_KEY || obj->type_flag == ITEM_TRASH)
         extract_obj(obj);
@@ -955,7 +955,7 @@ private:
     int 	mTarget;
 
     static base_special_procedure::option_list	mOptions[];
-    static map<int, map<CHARACTER,int> > mPaths;
+    static map<int, map<GAMEDATA,int> > mPaths;
 
 public:
     magic_path_room(room_data* rp, const char*& options);
@@ -969,8 +969,8 @@ public:
         if (!mValid)
 	    return false;
 
-	map<CHARACTER,int>& thisPath = mPaths[mStart];
-	map<CHARACTER,int>::iterator whatPoint;
+	map<GAMEDATA,int>& thisPath = mPaths[mStart];
+	map<GAMEDATA,int>::iterator whatPoint;
 	if(targ->number==mStart) {
 	    if((whatPoint=thisPath.find(ch->Ident()))!=thisPath.end()) {
 		(*whatPoint).second=mPoint;
@@ -1026,8 +1026,8 @@ public:
 	if(cmd<1||cmd>6)
 	    return false;
 
-	map<CHARACTER,int>& thisPath = mPaths[mStart];
-	map<CHARACTER,int>::iterator whatPoint;
+	map<GAMEDATA,int>& thisPath = mPaths[mStart];
+	map<GAMEDATA,int>::iterator whatPoint;
 	if((whatPoint=thisPath.find(ch->Ident()))==thisPath.end() ||
 	   (*whatPoint).second!=mPoint)
 	    return false;
@@ -1083,7 +1083,7 @@ base_special_procedure::option_list	magic_path_room::mOptions[] = {
     { NULL }
 };
 
-map<int, map<CHARACTER,int> > magic_path_room::mPaths;
+map<int, map<GAMEDATA,int> > magic_path_room::mPaths;
 
 
 magic_path_room::magic_path_room(room_data* rp, const char*& options)
@@ -1102,7 +1102,7 @@ magic_path_room::magic_path_room(room_data* rp, const char*& options)
         return;
     }
     mStart = atoi(buf);
-    map<CHARACTER,int> blah;
+    map<GAMEDATA,int> blah;
     mPaths.insert(make_pair(mStart,blah));
 
     // get point num - distance along path

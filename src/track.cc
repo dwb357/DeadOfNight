@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/01/18 15:54:52 $						  *
-*  $Revision: 1.14 $							  *
+*  $Author$							  *
+*  $Date$						  *
+*  $Revision$							  *
  */
 
 #include "system.h"
@@ -31,7 +31,7 @@ static int named_char_in_room(int room_nr, void* c_data) {
     room_data*	roomp;
 
     if((roomp = real_roomp(room_nr)) != 0) {
-        CHAR_IN_CHARLIST(ch, roomp->people)
+        CHAR_IN_GDLIST(ch, roomp->people)
         if(isname(ncir->name, GET_IDENT(ch))) {
             ncir->victim = ch;
             return 1;
@@ -48,7 +48,7 @@ track_path* path_to_name(int in_room, char* name, int depth, int flags) {
 
     if((path = path_build(in_room, named_char_in_room,
                           &ncir, depth, flags)) != 0)
-        path->victim = ncir.victim;
+        path->victim = ncir.victim->Ident();
 
     return path;
 }
@@ -65,7 +65,7 @@ static int full_name_in_room(int room_nr, void* c_data) {
     room_data*	roomp;
 
     if((roomp = real_roomp(room_nr)) != 0) {
-        CHAR_IN_CHARLIST(ch, roomp->people)
+        CHAR_IN_GDLIST(ch, roomp->people)
         if(ch->name == fnir->name) {
             fnir->victim = ch;
             return 1;
@@ -86,7 +86,7 @@ track_path* path_to_full_name(int in_room, char* name,
 
     if((path = path_build(in_room, full_name_in_room, &fnir,
                           depth, flags)) != 0)
-        path->victim = fnir.victim;
+        path->victim = fnir.victim->Ident();
 
     return path;
 }
@@ -97,7 +97,7 @@ static int char_in_room(int room_nr, void* c_data) {
     room_data*	roomp;
 
     if((roomp = real_roomp(room_nr)) != 0) {
-        CHAR_IN_CHARLIST(ch, roomp->people)
+        CHAR_IN_GDLIST(ch, roomp->people)
         if(ch == (char_data*) c_data)
             return 1;
         END;
@@ -111,7 +111,7 @@ track_path* path_to_char(int in_room, char_data* ch,
     track_path* path;
 
     if((path = path_build(in_room, char_in_room, ch, depth, flags)) != 0)
-        path->victim = ch;
+        path->victim = ch->Ident();
 
     return path;
 }
@@ -130,17 +130,17 @@ track_path* path_to_room(int in_room, int to_room, int depth, int flags) {
 int path_dir(int room_nr, track_path* path) {
     int		i, retry;
     track_step	*move;
-
-    if(path->victim) {
-        if(path->victim->mob_act & ACT_LURKER)
+    char_data* tmp_ch = FindChar(path->victim);
+    if(tmp_ch) {
+        if(tmp_ch->mob_act & ACT_LURKER)
             return -1;
 
-        if(path->victim->in_room == room_nr)
+        if(tmp_ch->in_room == room_nr)
             return -1;
 
-        if(path->victim->in_room != path->dest) {			/* make sure victim hasn't moved */
+        if(tmp_ch->in_room != path->dest) {			/* make sure victim hasn't moved */
             for(move = path->moves, i = 0 ; i < path->count ; ++i, ++move)
-                if(move->room_nr == path->victim->in_room)
+                if(move->room_nr == tmp_ch->in_room)
                     break;	/* it's ok, they're still on our path */
 
             if((i >= path->count) && !path_rebuild(room_nr, path))
@@ -154,7 +154,7 @@ int path_dir(int room_nr, track_path* path) {
                 return move->dir;
 
         /* we aren't on the path any more, build it again if possible */
-        if(!path->victim || !path_rebuild(room_nr, path))
+        if(!tmp_ch || !path_rebuild(room_nr, path))
             break;
     }
 
@@ -277,11 +277,13 @@ track_path* path_build(int in_room, build_path_func predicate,
 track_path* path_rebuild(int from_room, track_path* path) {
     track_path*	new_path;
     track_step*	temp;
-
-    if(!path || !path->victim)
+    if(!path)
+        return NULL;
+    char_data* tmp_ch = FindChar(path->victim);
+    if(!tmp_ch)
         return NULL;
 
-    new_path = path_to_char(from_room, path->victim, path->depth, path->flags);
+    new_path = path_to_char(from_room, tmp_ch, path->depth, path->flags);
     if(!new_path)
         return NULL;
 
@@ -331,8 +333,8 @@ void do_path(char_data* ch, const char* arg, int cmd) {
 
         print_ch(ch, "path count:     %d\n\r", path->count);
         print_ch(ch, "rooms searched: %d\n\r", path->search);
-
-        print_ch(ch, "shortest route to %s\n\r", GET_NAME(path->victim));
+        char_data* tmp_ch = FindChar(path->victim);
+        print_ch(ch, "shortest route to %s\n\r", tmp_ch ? GET_NAME(tmp_ch):"unknown");
         send_to_char(directs, ch);
     }
 

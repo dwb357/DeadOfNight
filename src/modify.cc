@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.21 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************ */
 
 #include "system.h"
@@ -151,27 +151,20 @@ void string_add(struct descriptor_data *d, char *str) {
     }
     buf[len] = 0;
 
-    if(d->str)
-        olen = *d->str ? strlen(*d->str) : 0;
-    else
-        olen = *d->sstr ? d->sstr->length() - 1 : 0;
+    olen = *d->sstr ? d->sstr->length() - 1 : 0;
 
     if ((len + olen) > d->max_str) {
-        send_to_char("String too long - Truncated.\n\r", d->character);
+        char_data* tmp_char = FindChar(d->character);
+        if (tmp_char) 
+            send_to_char("String too long - Truncated.\n\r", tmp_char);
+        else
+            print_log("Odd stuff in string_add");
         len = d->max_str - olen;
         buf[len] = 0;
         terminator = 1;
     }
 
-    if(d->str) {
-        if (!(*d->str))
-            *d->str = str_dup(buf);
-        else {
-            RECREATE(*d->str, char, olen + len + 1);
-            strncpy(*d->str + olen, buf, len+1);
-        }
-
-    } else if(d->sstr) {
+    if(d->sstr) {
         if(!(*d->sstr))
             *d->sstr = buf;
         else {
@@ -185,7 +178,6 @@ void string_add(struct descriptor_data *d, char *str) {
     }
 
     if (terminator) {
-        d->str = 0;
         d->sstr = 0;
     }
 }
@@ -233,38 +225,16 @@ void do_describe(COMMAND_ARGS) {
     }
     send_to_char("Enter description, terminate with @\n\r", ch);
     ch->description = "";
-    ch->desc->sstr = &ch->description;
-    ch->desc->max_str = 256;
+    descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+    if (tmp_desc) {
+        tmp_desc->sstr = &ch->description;
+        tmp_desc->max_str = 256;
+    } else 
+        print_log("do_describe having problems");
 }
 
 
-void edit_string(
-    char_data* ch, char** target, char* source, unsigned int maxlen
-) {
-    if(*target)
-        FREE(*target);
-
-    if(*source) {
-        if(strlen(source) > maxlen) {
-            send_to_char("String too long: truncated\n\r", ch);
-            source[maxlen - 1] = 0;
-        }
-
-        CREATE(*target, char, strlen(source) + 1);
-        strncpy(*target, source, strlen(source)+1);
-
-        send_to_char("Ok.\n\r", ch);
-    } else {
-        ch->desc->str = target;
-        ch->desc->max_str = maxlen;
-
-        send_to_char("Enter string. terminate with '@'.\n\r", ch);
-    }
-}
-
-void edit_string(
-    char_data* ch, sstring_t* target, char* source, unsigned int maxlen
-) {
+void edit_string(char_data* ch, sstring_t* target, char* source, unsigned int maxlen) {
     if(*source) {
         if(strlen(source) > maxlen) {
             send_to_char("String too long: truncated\n\r", ch);
@@ -276,9 +246,12 @@ void edit_string(
         send_to_char("Ok.\n\r", ch);
     } else {
         *target = "";
-
-        ch->desc->sstr = target;
-        ch->desc->max_str = maxlen;
+        descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+        if (tmp_desc) {
+            tmp_desc->sstr = target;
+            tmp_desc->max_str = maxlen;
+        } else
+            print_log("odd stuff happening in edit_string part 2");
 
         send_to_char("Enter string. terminate with '@'.\n\r", ch);
     }
@@ -756,9 +729,9 @@ void do_edit(COMMAND_ARGS) {
 void page_string(struct descriptor_data *d, const char *str, int keep_internal) {
     if (!d)
         return;
-
-    if(d->character && IS_SET(d->character->flags, PLR_CONTINUOUS)) {
-        send_to_char(str, d->character);
+    char_data* tmp_char = FindChar(d->character);
+    if(tmp_char && IS_SET(tmp_char->flags, PLR_CONTINUOUS)) {
+        send_to_char(str, tmp_char);
         return;
     }
 
