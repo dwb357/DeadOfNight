@@ -209,12 +209,16 @@ void boot_bans(void)
 	a = 0;
 	while(fgets(buf, sizeof(buf), fp))
 	{
+	    char* ptr = strchr(buf, '\n');
+	    if(ptr)
+		*ptr = 0;
 	    if(a >= MAX_BAN_HOSTS)
 	    {
 		print_log("Max banned hosts exceeded\n");
 		break;
 	    }
-	    hostlist[a++] = str_dup(buf);
+	    if(buf[0])
+		hostlist[a++] = str_dup(buf);
 	}
 	
 	fclose(fp);       

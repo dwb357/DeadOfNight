@@ -4,8 +4,8 @@
 *  Usage: contains functions ns lookup and ident
 *
 *  $Author: dwb $
-*  $Date: 1996/12/15 08:00:29 $
-*  $Revision: 1.11 $
+*  $Date: 1996/12/17 03:21:07 $
+*  $Revision: 1.12 $
 **************************************************************************/
 
 #include "config.h"
@@ -100,9 +100,7 @@ void finish_name_server(struct descriptor_data* desc)
     if(!desc)
 	return;
     
-    BanCheck(desc);
-
-    if(desc->character)
+    if(!BanCheck(desc) && desc->character)
 	update_hostname(desc);
 }
 
