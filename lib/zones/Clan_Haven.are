@@ -87,7 +87,7 @@ F
 #OBJECTS
 #30200
 haven board~
-The clan board~
+the clan board~
 A large scroll, attached to an elaborate carving.
 ~
 ~
@@ -174,7 +174,7 @@ A translucent potion rests here on the ground.
 20 85 0 0
 1 10000 0
 L
-50
+25
 #30209
 haven recall scroll~
 a recall scroll~
@@ -231,6 +231,7 @@ is the center of the pool, drifting closer and closer...
 ~
 0 513 -1 36 30221 1 9 0 0
 D0
+
 ~
 ~
 8 0 30203
@@ -341,7 +342,7 @@ sign~
   Scribbled on the sign you see:
 "Do not jump off the bridge, jumpers do so at their own risk as well as
 risking the wrath of the caretaker you HAVE been warned.  Once again, do
-not jump off the bridge"
+not jump off the bridge!"
 ~
 S
 #30209
@@ -373,7 +374,7 @@ sign~
   Scribbled on the sign you see:
 "Do not jump off the bridge, jumpers do so at their own risk as well as
 risking the wrath of the caretaker you HAVE been warned.  Once again, do
-not jump off the bridge"
+not jump off the bridge!"
 ~
 S
 #30210
@@ -409,7 +410,7 @@ sign~
   Scribbled on the sign you see:
 "Do not jump off the bridge, jumpers do so at their own risk as well as
 risking the wrath of the caretaker you HAVE been warned.  Once again, do
-not jump off the bridge"
+not jump off the bridge!"
 ~
 S
 #30211
@@ -543,7 +544,8 @@ Hall of the Flame~
 currently to hold the various spell components used by the members of the
 order of the flame.  A scent of guano and sulfur fills the immediate
 area, reminding you of close brushes with fireballs.  To the west are the
-chambers of the flame and south leads back to the central part of the lodge.
+chambers of the flame and south leads back to the central part of the
+lodge.
 ~
 0 520 0
 D2
@@ -651,7 +653,7 @@ sign~
   Scribbled on the sign you see:
 "Do not jump off the bridge, jumpers do so at their own risk as well as
 risking the wrath of the caretaker you HAVE been warned.  Once again, do
-not jump off the bridge"
+not jump off the bridge!"
 ~
 S
 #30223
@@ -683,7 +685,7 @@ sign~
   Scribbled on the sign you see:
 "Do not jump off the bridge, jumpers do so at their own risk as well as
 risking the wrath of the caretaker you HAVE been warned.  Once again, do
-not jump off the bridge"
+not jump off the bridge!"
 ~
 S
 #30224
@@ -717,6 +719,8 @@ D1
 ~
 ~
 0 0 30220
+P
+room_saver
 S
 #30227
 Indoor Courtyard~
@@ -1068,7 +1072,8 @@ D5
 11 0 30245
 E
 scribble table~
-  B + R 4ever
+  There used to be some lettering carved here, but someone has scratched
+it with a knife so it is no longer readable.
 ~
 S
 #30247
@@ -1082,6 +1087,7 @@ D3
 ~
 0 0 30206
 D1
+
 ~
 ~
 0 0 31327
@@ -1096,10 +1102,12 @@ appears to be a small island to the north of you.
 ~
 0 512 7 4 2
 D2
+
 ~
 ~
 0 0 31327
 D0
+
 ~
 ~
 0 0 30200
@@ -1238,5 +1246,6 @@ M 0     30203     1     30220    Lirra (receptionist, level 25)
 L 0     30210     9999          charter load limit - so they can be made easily
 D 0     30210     4     1    Door Up in 30210
 D 0     30211     5     1    Door Down - 30211
+D 0     30202     0     1    secret door to north
 *                      changes 12/7/2 Kyara - removed peace from all rooms but receptionist, made mobs !stun !charm !shift !hold, corrected typos.
 S
