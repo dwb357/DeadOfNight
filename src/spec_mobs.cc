@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/18 05:02:18 $
-*  $Revision: 1.81 $
+*  $Date: 1998/07/19 01:28:50 $
+*  $Revision: 1.82 $
 */
 
 #include "config.h"
@@ -334,8 +334,7 @@ int WeaponGuy(struct char_data* targ,  struct char_data *ch,
     /* get the value of the object */
     cost = SCALE_WEAPON_COST(obj->cost);
 
-    cost *= (obj->value[1] -
-	     obj->value[0]); 
+    cost *= nw->value[2] - obj->value[2];
 
     cost /= obj->value[1];  
 
