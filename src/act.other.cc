@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:19 $
-*  $Revision: 1.56 $
+*  $Date: 1998/08/04 05:07:07 $
+*  $Revision: 1.57 $
 ************************************************************************* */
 
 #include "config.h"
@@ -59,15 +59,15 @@ extern "C"
 #endif
 
 /* forward declarations */
-void FailSteal(struct char_data* ch, struct char_data* victim, int percent,
+void FailSteal(char_data* ch, char_data* victim, int percent,
 	       char* mVict, char* mOthers);
 
-void do_gain(struct char_data *ch, char *argument, int cmd)
+void do_gain(char_data *ch, char *argument, int cmd)
 {
 
 }
 
-void do_guard(struct char_data *ch, char *argument, int cmd)
+void do_guard(char_data *ch, char *argument, int cmd)
 {
   if(IS_PC(ch))
   {
@@ -109,24 +109,24 @@ void do_guard(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_beep(struct char_data *ch, char *argument, int cmd)
+void do_beep(char_data *ch, char *argument, int cmd)
 {
   if (ch->desc)
     send_to_char("\007", ch);
 }
 
 
-void do_cls(struct char_data *ch, char *argument, int cmd)
+void do_cls(char_data *ch, char *argument, int cmd)
 {
   if (ch->desc)
     send_to_char("\033[H\033[J", ch);
 }
 
 
-void do_junk(struct char_data *ch, char *argument, int cmd)
+void do_junk(char_data *ch, char *argument, int cmd)
 {
   char arg[MAX_INPUT_LENGTH], newarg[MAX_INPUT_LENGTH];
-  struct obj_data *tmp_object;
+  obj_data *tmp_object;
   int num, p, count;
 
 /*
@@ -176,31 +176,31 @@ void do_junk(struct char_data *ch, char *argument, int cmd)
   }
 }
 
-void do_qui(struct char_data *ch, char *argument, int cmd)
+void do_qui(char_data *ch, char *argument, int cmd)
 {
 	send_to_char("You have to write quit - no less, to quit!\n\r",ch);
 	return;
 }
 
-void do_kil(struct char_data *ch, char *argument, int cmd)
+void do_kil(char_data *ch, char *argument, int cmd)
 {
   send_to_char("You have to type kill - no less, to kill!\n\r", ch);
   return;
 }
 
-void do_hi(struct char_data *ch, char *argument, int cmd)
+void do_hi(char_data *ch, char *argument, int cmd)
 {
   send_to_char("You have to type hit - no less, to hit!\n\r", ch);
   return;
 }
 
-void do_title(struct char_data *ch, char *argument, int cmd)
+void do_title(char_data *ch, char *argument, int cmd)
 {
     send_to_char("The title command has been replaced with \"set title\"\n\r",
 		 ch);
 }
 
-void do_quit(struct char_data *ch, char *argument, int cmd)
+void do_quit(char_data *ch, char *argument, int cmd)
 {
     if (IS_NPC(ch) || !ch->desc || IS_AFFECTED(ch, AFF_CHARM))
 	return;
@@ -256,7 +256,7 @@ void do_quit(struct char_data *ch, char *argument, int cmd)
 
 
 
-void do_save(struct char_data *ch, char *argument, int cmd)
+void do_save(char_data *ch, char *argument, int cmd)
 {
     /*
       if you change this to just if (IS_NPC(ch)) it will fix the poly save
@@ -279,14 +279,14 @@ void do_save(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_not_here(struct char_data *ch, char *argument, int cmd)
+void do_not_here(char_data *ch, char *argument, int cmd)
 {
 	send_to_char("Sorry, but you cannot do that here!\n\r",ch);
 }
 
 
 
-void do_idea(struct char_data *ch, char *argument, int cmd)
+void do_idea(char_data *ch, char *argument, int cmd)
 {
 	FILE *fl;
 
@@ -322,7 +322,7 @@ void do_idea(struct char_data *ch, char *argument, int cmd)
 
 
 
-void do_typo(struct char_data *ch, char *argument, int cmd)
+void do_typo(char_data *ch, char *argument, int cmd)
 {
 	FILE *fl;
 
@@ -353,7 +353,7 @@ void do_typo(struct char_data *ch, char *argument, int cmd)
 	send_to_char("Thank you.\n\r", ch);
 }
 
-void do_bug(struct char_data *ch, char *argument, int cmd)
+void do_bug(char_data *ch, char *argument, int cmd)
 {
     FILE *fl;
 
@@ -383,10 +383,10 @@ void do_bug(struct char_data *ch, char *argument, int cmd)
     send_to_char("Thank you.\n\r", ch);
 }
 
-void do_afk(struct char_data *ch, char *argument, int cmd)
+void do_afk(char_data *ch, char *argument, int cmd)
 {
     char message[80] = "";
-    struct char_data *v;
+    char_data *v;
     int stealth;
     
     if (IS_SET(ch->flags, PLR_STEALTH))
@@ -416,23 +416,23 @@ void do_afk(struct char_data *ch, char *argument, int cmd)
     }  
 }       
 
-void do_brief(struct char_data *ch, char *argument, int cmd)
+void do_brief(char_data *ch, char *argument, int cmd)
 {
     send_to_char("use \"set brief\" instead\n\r", ch);
 }
 
 
-void do_compact(struct char_data *ch, char *argument, int cmd)
+void do_compact(char_data *ch, char *argument, int cmd)
 {
     send_to_char("use \"set compact\" instead\n\r", ch);
 }
 
-void do_notell(struct char_data *ch, char *argument, int cmd)
+void do_notell(char_data *ch, char *argument, int cmd)
 {
     send_to_char("use \"set notell\" instead\n\r", ch);
 }
  
-void do_flags(struct char_data *ch, char *argument, int cmd)
+void do_flags(char_data *ch, char *argument, int cmd)
 {
   char buf [512];
  
@@ -443,35 +443,35 @@ void do_flags(struct char_data *ch, char *argument, int cmd)
 }
  
 
-void do_aggressive(struct char_data *ch, char *argument, int cmd)
+void do_aggressive(char_data *ch, char *argument, int cmd)
 {
     send_to_char("use \"set aggressive\" instead\n\r", ch);
 }
 
 
-void do_display(struct char_data *ch, char *argument, int cmd)
+void do_display(char_data *ch, char *argument, int cmd)
 {
     send_to_char("use \"set display\" instead\n\r", ch);
 }
 
 
-void do_autoexit(struct char_data *ch, char *argument, int cmd)
+void do_autoexit(char_data *ch, char *argument, int cmd)
 {
     send_to_char("use \"set autoexit\" instead\n\r", ch);
 }
 
 
-void do_color(struct char_data *ch, char *argument, int cmd)
+void do_color(char_data *ch, char *argument, int cmd)
 {
     send_to_char("use \"set color\" instead\n\r", ch);
 }
 
 
-void do_tag(struct char_data *ch, char *argument, int cmd)
+void do_tag(char_data *ch, char *argument, int cmd)
 {
     char *arg;
     char name[MAX_STRING_LENGTH];
-    struct char_data *mob;
+    char_data *mob;
 
     if ((!IS_SET(ch->mob_act, ACT_IT)) && (GET_TRUST(ch)<TRUST_SAINT)) {
 	send_to_char("You can't tag someone unless you're it, Bozo!\n\r",ch);
@@ -511,7 +511,7 @@ void do_tag(struct char_data *ch, char *argument, int cmd)
 	FALSE,ch,0,mob,TO_VICT);
 }
 
-void do_report(struct char_data *ch, char *argument, int cmd)
+void do_report(char_data *ch, char *argument, int cmd)
 {
     char info[160];
 
@@ -525,7 +525,7 @@ void do_report(struct char_data *ch, char *argument, int cmd)
 /*
 ** A mechanical list of all the commands.
 */
-void do_commands(struct char_data *ch, char *arg, int cmd)
+void do_commands(char_data *ch, char *arg, int cmd)
 {
     string_block sb;
     int no;
@@ -584,11 +584,11 @@ void add_group(char_data* leader, char_data* follower)
     }
 }
 
-void do_group(struct char_data *ch, char *argument, int cmd)
+void do_group(char_data *ch, char *argument, int cmd)
 {
     char name[MAX_INPUT_LENGTH];
-    struct char_data *victim, *k;
-    struct char_data* dude;
+    char_data *victim, *k;
+    char_data* dude;
 
     only_argument(argument, name);
   
@@ -695,10 +695,10 @@ void remove_group(char_data* leader, char_data* follower)
     REMOVE_BIT(follower->affected_by, AFF_GROUP);
 }
 
-void do_ungroup(struct char_data *ch, char *argument, int cmd)
+void do_ungroup(char_data *ch, char *argument, int cmd)
 {
     char name[MAX_INPUT_LENGTH];
-    struct char_data *victim, *k;
+    char_data *victim, *k;
 
     only_argument(argument, name);
   
@@ -733,11 +733,11 @@ void do_ungroup(struct char_data *ch, char *argument, int cmd)
 	remove_group(ch, victim);
 }
 
-void do_split(struct char_data *ch, char *argument, int cmd)
+void do_split(char_data *ch, char *argument, int cmd)
 {
     char                buf[MAX_INPUT_LENGTH];
     int                 money, members, split;
-    struct char_data	*leader, *dude;
+    char_data	*leader, *dude;
 
     only_argument(argument, buf);
 
@@ -828,10 +828,10 @@ void do_split(struct char_data *ch, char *argument, int cmd)
     END_AITER(iter);
 }
 
-void do_quaff(struct char_data *ch, char *argument, int cmd)
+void do_quaff(char_data *ch, char *argument, int cmd)
 {
     char buf[MAX_INPUT_LENGTH];
-    struct obj_data *temp;
+    obj_data *temp;
     int i;
     int equipped;
   
@@ -909,11 +909,11 @@ void do_quaff(struct char_data *ch, char *argument, int cmd)
 }
 
 
-void do_recite(struct char_data *ch, char *argument, int cmd)
+void do_recite(char_data *ch, char *argument, int cmd)
 {
     char buf[MAX_INPUT_LENGTH];
-    struct obj_data *scroll, *obj;
-    struct char_data *victim;
+    obj_data *scroll, *obj;
+    char_data *victim;
     int i, bits, equipped;
     struct spell_info* spell;
   
@@ -946,8 +946,21 @@ void do_recite(struct char_data *ch, char *argument, int cmd)
 	return;
     }
   
-    bits = -1;
-    for(i = 1 ; i <= 3 ; ++i)
+    if (!HasClass(ch, (CLASS_MAGIC_USER |
+		       CLASS_CLERIC |
+		       CLASS_DRUID |
+		       CLASS_PALADIN |
+		       CLASS_PSI |
+		       CLASS_RANGER |
+		       CLASS_SHIFTER)))
+    {
+	if (scroll->value[1] != SPELL_WORD_OF_RECALL) {
+	    send_to_char("You can't understand this...\n\r",ch);
+	    return;
+	}
+    }
+  
+    for(bits = ~0, i = 1 ; i <= 3 ; ++i)
     {
 	if(scroll->value[i] < 1)
 	    continue;
@@ -956,20 +969,10 @@ void do_recite(struct char_data *ch, char *argument, int cmd)
 	    print_log("Illegal spell %ld on %s\n",
 		      scroll->value[i], OBJ_NAME(scroll));
 	}
-	else
+	else if(!IS_SET(spell->targets, TAR_IGNORE))
 	    bits &= spell->targets;
     }
     
-    if (!HasClass(ch, CLASS_MAGIC_USER) && 
-	!HasClass(ch, CLASS_CLERIC) && (!HasClass(ch, CLASS_DRUID)) &&
-	(!HasClass(ch, CLASS_PALADIN)) && (!HasClass(ch, CLASS_PSI)) &&
-	(!HasClass(ch, CLASS_RANGER)) && !HasClass(ch, CLASS_SHIFTER)) {
-	if (scroll->value[1] != SPELL_WORD_OF_RECALL) {
-	    send_to_char("You can't understand this...\n\r",ch);
-	    return;
-	}
-    }
-  
     if(!spell_target(ch, bits, argument, &victim, &obj))
 	return;
   
@@ -997,11 +1000,11 @@ void do_recite(struct char_data *ch, char *argument, int cmd)
     extract_obj(scroll);
 }
 
-void do_use(struct char_data *ch, char *argument, int cmd)
+void do_use(char_data *ch, char *argument, int cmd)
 {
   char buf[MAX_INPUT_LENGTH];
-  struct char_data *tmp_char;
-  struct obj_data *tmp_object, *stick;
+  char_data *tmp_char;
+  obj_data *tmp_object, *stick;
   struct spell_info* spell;
   
   argument = one_argument(argument,buf);
@@ -1092,18 +1095,18 @@ void do_use(struct char_data *ch, char *argument, int cmd)
     send_to_char("Use is normally only for wand's and staff's.\n\r", ch);
 }
 
-void Dismount(struct char_data *ch, struct char_data *h, int pos)
+void Dismount(char_data *ch, char_data *h, int pos)
 {
     MOUNTED(ch) = 0;
     RIDDEN(h) = 0;
     GET_POS(ch) = pos;
 }
 
-void do_mount(struct char_data *ch, char *arg, int cmd)
+void do_mount(char_data *ch, char *arg, int cmd)
 {
     char name[MAX_INPUT_LENGTH];
     int check;
-    struct char_data *horse;
+    char_data *horse;
 
     if (cmd == 394 || cmd == 396) {
 	only_argument(arg, name);
@@ -1196,7 +1199,7 @@ void panic_save(int signo)
     static interlock = 0;
     
     struct descriptor_data *i;
-    struct char_data *c;
+    char_data *c;
   
     if(interlock++)
     {
