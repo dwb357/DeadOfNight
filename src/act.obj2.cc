@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/04/28 14:25:54 $
-*  $Revision: 1.60 $
+*  $Date: 2002/04/28 14:30:43 $
+*  $Revision: 1.61 $
 ************************************************************************* */
 
 #include "config.h"
@@ -14,7 +14,7 @@
 #include <cstdio>
 #include <cassert>
 #include <cctype>
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
 

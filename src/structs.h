@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:52 $
-*  $Revision: 1.85 $
+*  $Date: 2002/05/11 07:19:27 $
+*  $Revision: 1.86 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -150,7 +150,7 @@ public:
 
 class OBJLIST : public list<OBJECT> {
 public:
-    typedef list<OBJECT>::iterator iterator;
+//    typedef list<OBJECT>::iterator iterator;
 
     void erase(iterator it) {
         list<OBJECT>::erase(it);
@@ -168,7 +168,7 @@ public:
 
 class CHARLIST : public list<CHARACTER> {
 public:
-    typedef list<CHARACTER>::iterator iterator;
+//    typedef list<CHARACTER>::iterator iterator;
 
     void erase(iterator it) {
         list<CHARACTER>::erase(it);

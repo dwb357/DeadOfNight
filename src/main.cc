@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:49 $
-*  $Revision: 1.42 $
+*  $Date: 2002/05/11 07:19:27 $
+*  $Revision: 1.43 $
 */
 
 #include "config.h"
@@ -12,15 +12,15 @@
 #include <sys/time.h>
 #include <sys/resource.h>
 #include <cstdio>
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
 #include <cctype>
-#if USE_unistd
+#ifdef HAVE_UNISTD_H
 #include <unistd.h>
 #endif
 #include <signal.h>
-#if USE_time
+#ifdef HAVE_TIME_H
 #include <time.h>
 #endif
 
@@ -29,7 +29,9 @@
 #include <sys/socket.h>
 #include <fcntl.h>
 #include <cctype>
+#ifdef HAVE_GETOPT_H
 #include <getopt.h>
+#endif
 
 #include "structs.h"
 #include "comm.h"
@@ -133,10 +135,9 @@ int main (int argc, char **argv) {
 #endif
 
     /* !! Change if more needed !! */
-#if defined(LINUX) || defined(SPARC)
+#ifdef HAVE_getdtablesize
     avail_descs = getdtablesize() - 2;
 #else
-
     avail_descs = 127;
 #endif
 
@@ -208,10 +209,8 @@ int main (int argc, char **argv) {
     print_log("Using %s as data directory.", dir);
 
 #ifdef HAVE_srand
-
     srand(time(0));
 #else
-
     srandom(time(0));
 #endif
 

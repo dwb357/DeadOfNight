@@ -2,13 +2,13 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:30 $
-*  $Revision: 1.13 $
+*  $Date: 2002/01/18 15:54:52 $
+*  $Revision: 1.14 $
  */
 
 #include "config.h"
 
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
 
@@ -326,11 +326,11 @@ void sstring_t::stats(FILE* fp) {
     }
 
     fprintf(fp, "buckets = %d\n", SS_HASH);
-    fprintf(fp, "strings = %d\n", strings);
-    fprintf(fp, "average = %d\n", strings / SS_HASH);
-    fprintf(fp, "low     = %d (%d)\n", low, lbucket);
-    fprintf(fp, "high    = %d (%d)\n", high, hbucket);
-    fprintf(fp, "s.ave   = %d\n", share / strings);
+    fprintf(fp, "strings = %d\n", (int) strings);
+    fprintf(fp, "average = %d\n", (int) (strings / SS_HASH));
+    fprintf(fp, "low     = %d (%d)\n", (int) low, lbucket);
+    fprintf(fp, "high    = %d (%d)\n", (int) high, hbucket);
+    fprintf(fp, "s.ave   = %d\n", (int) (share / strings));
     fprintf(fp, "s.low   = %d\n", slow);
     fprintf(fp, "s.high  = %d\n", shigh);
 }

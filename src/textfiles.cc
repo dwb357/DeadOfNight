@@ -2,20 +2,24 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:28 $
-*  $Revision: 1.8 $
+*  $Date: 2002/01/18 15:54:52 $
+*  $Revision: 1.9 $
  ************************************************************************* */
 
 #include "config.h"
 
 #include <cstdio>
 #include <cctype>
+#ifdef HAVE_TIME_H
 #include <time.h>
-#if USE_stdlib
+#endif
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
+#ifdef HAVE_UNISTD_H
 #include <unistd.h>
-#if USE_errno
+#endif
+#ifdef HAVE_ERRNO_H
 #include <cerrno>
 #endif
 

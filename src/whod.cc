@@ -7,8 +7,8 @@
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2002/01/18 15:54:53 $						  *
-*  $Revision: 1.14 $							  *
+*  $Date: 2002/01/26 10:23:36 $						  *
+*  $Revision: 1.15 $							  *
 \************************************************************************/
 
 #include "config.h"
@@ -21,10 +21,10 @@
 #include <sys/time.h>
 #include <signal.h>
 #include <cstdio>
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
-#if USE_unistd
+#ifdef HAVE_UNISTD_H
 #include <unistd.h>
 #endif
 #include <cctype>
@@ -240,7 +240,7 @@ void close_whod (void) {
  * Description: Serves incoming WHO calls.                              */
 void whod_loop(void) {
     int	  nfound, players = 0, gods = 0;
-    size_t size;
+    socket_size_t size;
     int		i;
     fd_set  in;
     u_long  hostlong;

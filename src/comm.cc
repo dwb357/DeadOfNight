@@ -5,13 +5,13 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/05/11 00:59:28 $
-*  $Revision: 1.62 $
+*  $Date: 2002/05/11 07:19:26 $
+*  $Revision: 1.63 $
 ************************************************************************* */
 
 #include "config.h"
 
-#if USE_errno
+#ifdef HAVE_ERRNO_H
 #include <cerrno>
 #endif
 #include <cstdio>
@@ -21,7 +21,7 @@
 #include <sys/wait.h>
 #include <netinet/in.h>
 #include <netdb.h>
-#ifdef USE_sys_file
+#ifdef HAVE_SYS_FILE_H
 #include <sys/file.h>
 #else
 #include <fcntl.h>
@@ -29,14 +29,14 @@
 #include <signal.h>
 #include <sys/time.h>
 
-#ifdef HAVE_inet_ntoa
+#ifdef HAVE_ARPA_INET_H
 #include <arpa/inet.h>
 #endif
 
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
-#if USE_unistd
+#ifdef HAVE_UNISTD_H
 #include <unistd.h>
 #endif
 
@@ -328,7 +328,7 @@ int init_socket(int port) {
 int new_connection(int s) {
     sockaddr_in isa;
     /* sockaddr peer; */
-    size_t i;
+    socket_size_t i;
     int t;
 
     i = sizeof(isa);
@@ -357,7 +357,7 @@ char* inet_ntoa(in_addr addr) {
 
 int new_descriptor(int s) {
     int desc;
-    size_t size;
+    socket_size_t size;
     descriptor_data *newd;
     sockaddr_in remote, local;
 

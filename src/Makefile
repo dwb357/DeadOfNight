@@ -1,9 +1,9 @@
 #
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
-#  $Author: dwb $
-#  $Date: 2000/10/18 23:16:50 $
-#  $Revision: 1.99 $
+#  $Author: smith $
+#  $Date: 2001/09/07 11:51:55 $
+#  $Revision: 1.100 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -11,6 +11,7 @@
 #prof=true
 #leaks=true
 #mudjava=true
+#gcc3=true
 
 #
 # Basic Options
@@ -24,14 +25,25 @@ INCS		:=
 DEFS		:=
 LSYS		:=
 DEPS		:=
+OBJDIR		:= obj
+
+BINSTALL_FLAGS	= -m 0775
+
+UNAME		= $(shell uname | tr \[:upper:\] \[:lower:\])
+
+SYS_HEADER	= s-$(UNAME).h
+SYS_LDFLAGS	=
+LIBRARIES	= -lcrypt
 
 ## for PC running RedHat Linux 5.0 (with glibc2)
+ifeq ($(UNAME), linux)
 OTHER_CFLAGS	+= -m486 
-SYS_HEADER	= s-linux.h
-SYS_LDFLAGS	=
-LIBRARIES	= -lcrypt -lgdbm
-BINSTALL_FLAGS	= -m 0775
-OBJDIR		= obj
+LIBRARIES	+= -lgdbm
+endif
+
+## Apple OSX/Darwin
+ifeq ($(UNAME), darwin)
+endif
 
 ifeq ($(efence), true)
 LIBRARIES	+= -lefence
@@ -55,11 +67,16 @@ ifeq ($(prof), true)
 PROF		= -pg
 OBJDIR		= prof
 endif
+
+ifeq ($(gcc3), true)
+CC		= gcc3
+CXX		= g++3
+endif
  
 #
 # composite options
 #
-CFLAGS		:= $(INCS) $(OPT) $(SYM) $(PROF) $(SYS) $(JOBS)
+CFLAGS		:= $(INCS) $(OPT) $(SYM) $(PROF) $(SYS) $(JOBS) $(OTHER_CFLAGS)
 CXXFLAGS	:= $(CFLAGS)
 CPPFLAGS	:= $(DEFS)
 LDFLAGS		:= $(SYM) $(PROF) $(LSYS)

@@ -2,15 +2,15 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:47 $
-*  $Revision: 1.33 $
+*  $Date: 2002/05/11 00:59:29 $
+*  $Revision: 1.34 $
 */
 
 #include "config.h"
 
 #include <cstdio>
 #include <cctype>
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
 

@@ -2,14 +2,16 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:29 $
-*  $Revision: 1.20 $
+*  $Date: 2002/01/18 15:54:50 $
+*  $Revision: 1.21 $
 */
 
 #include "config.h"
 
 #include <cstdarg>
+#ifdef HAVE_UNISTD_H
 #include <unistd.h>
+#endif
 #include <fcntl.h>
 #include <cassert>
 

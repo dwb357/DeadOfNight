@@ -2,8 +2,8 @@
  * Copr. 2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.3 $
+*  $Date: 2002/01/18 15:54:50 $
+*  $Revision: 1.4 $
 */
 
 #include "config.h"
@@ -19,8 +19,10 @@
 #include "siteban.h"
 #include "security.h"
 
+#ifdef HAVE_GDBM_H
 #include <gdbm.h>
 #include "gdbm_helper.h"
+#endif
 
 bool track_bad_password(descriptor_data* d, const char* guess) {
     // log all bad attempts to detect patterns, probably shouldn't log
@@ -45,6 +47,7 @@ bool track_bad_password(descriptor_data* d, const char* guess) {
     // drop them for excessive failures
     set_connected(d, CON_DISCONNECT);
 
+#ifdef HAVE_GDBM_H
     // track how often this site has been dumped for bad attempts
     GDBM_FILE	file = gdbm_open(BAD_PASSWORDS,
                                2048,
@@ -76,6 +79,7 @@ bool track_bad_password(descriptor_data* d, const char* guess) {
         print_log("Site banned for excessive bad passwords:  site=%s",
                   d->hostname.data());
     }
+#endif
 
     // not ok to proceed in any case
     return false;

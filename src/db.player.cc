@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:34 $
-*  $Revision: 1.125 $
+*  $Date: 2002/01/18 15:54:47 $
+*  $Revision: 1.126 $
  */
 
 
@@ -11,11 +11,13 @@
 
 #include <cstdio>
 #include <cctype>
+#ifdef HAVE_TIME_H
 #include <time.h>
-#if USE_stdlib
+#endif
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
-#if USE_unistd
+#ifdef HAVE_UNISTD_H
 #include <unistd.h>
 #endif
 

@@ -5,17 +5,17 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:29 $
-*  $Revision: 1.40 $
+*  $Date: 2002/01/18 15:54:50 $
+*  $Revision: 1.41 $
 ************************************************************************* */
 
 #include "config.h"
 
 #include <cstdio>
-#if USE_unistd
+#ifdef HAVE_UNISTD_H
 #include <unistd.h>
 #endif
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
 

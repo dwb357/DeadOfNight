@@ -5,15 +5,15 @@
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:30 $
-*  $Revision: 1.63 $
+*  $Date: 2002/01/18 15:54:52 $
+*  $Revision: 1.64 $
  ************************************************************************* */
 
 #include "config.h"
 
 #include <cstdio>
 #include <cassert>
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
 

@@ -2,13 +2,13 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/05/07 09:41:53 $
-*  $Revision: 1.19 $
+*  $Date: 2002/05/07 09:42:58 $
+*  $Revision: 1.20 $
 */
 #include "config.h"
 
 #include <cstdio>
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
 

@@ -2,18 +2,18 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/05/11 00:59:29 $
-*  $Revision: 1.259 $
+*  $Date: 2002/05/11 07:19:26 $
+*  $Revision: 1.260 $
 */
 
 #include "config.h"
 
 #include <cstdio>
 #include <cassert>
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
-#if USE_unistd
+#ifdef HAVE_UNISTD_H
 #include <unistd.h>
 #endif
 

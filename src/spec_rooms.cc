@@ -1,17 +1,17 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/11 00:59:29 $
-*  $Revision: 1.73 $
+*  $Author: dwb $
+*  $Date: 2002/05/16 00:10:11 $
+*  $Revision: 1.74 $
 */
 #include "config.h"
 
 #include <cstdio>
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
-#if USE_errno
+#ifdef HAVE_ERRNO_H
 #include <cerrno>
 #endif
 

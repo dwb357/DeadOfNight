@@ -5,14 +5,14 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/02/23 03:30:32 $
-*  $Revision: 1.18 $
+*  $Date: 2002/02/23 05:03:16 $
+*  $Revision: 1.19 $
 ************************************************************************* */
 
 #include "config.h"
 
 #include <cstdio>
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
 

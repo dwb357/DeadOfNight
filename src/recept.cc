@@ -1,22 +1,22 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:49 $
-*  $Revision: 1.71 $
+*  $Author: dwb $
+*  $Date: 2002/05/16 00:09:45 $
+*  $Revision: 1.72 $
 */
 
 #include "config.h"
 
 #include <cstdio>
-#if USE_unistd
+#ifdef HAVE_UNISTD_H
 #include <unistd.h>
 #endif
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
 #include <cctype>
-#if USE_errno
+#ifdef HAVE_ERRNO_H
 #include <cerrno>
 #endif
 

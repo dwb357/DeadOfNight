@@ -2,16 +2,18 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/16 19:44:34 $
-*  $Revision: 1.83 $
+*  $Date: 2002/05/16 20:05:22 $
+*  $Revision: 1.84 $
  */
 
 #include "config.h"
 
 #include <cstdio>
 #include <cctype>
+#ifdef HAVE_TIME_H
 #include <time.h>
-#if USE_stdlib
+#endif
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
 #include <cassert>

@@ -6,8 +6,8 @@
 *  Usage: Contains routines to handle separate processes
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.15 $
+*  $Date: 2002/01/18 15:54:49 $
+*  $Revision: 1.16 $
 ************************************************************************ */
 
 #include "config.h"
@@ -15,13 +15,15 @@
 #include <cstdio>
 #include <cstdlib>
 #include <sys/wait.h>
+#ifdef HAVE_UNISTD_H
 #include <unistd.h>
+#endif
 #include <fcntl.h>
 #include <cstdarg>
 #include <arpa/inet.h>
 #include <netinet/in.h>
 #include <sys/signal.h>
-#if USE_errno
+#ifdef HAVE_ERRNO_H
 #include <cerrno>
 #endif
 

@@ -1,18 +1,20 @@
 /*
 *  Legend.cc - based off hero.cc - Gareth Pearce
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.4 $
+*  $Date: 2002/01/18 15:54:48 $
+*  $Revision: 1.5 $
 */
 #include "config.h"
 
 #include <cstdio>
 #include <cctype>
+#ifdef HAVE_TIME_H
 #include <time.h>
-#if USE_stdlib
+#endif
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
-#if USE_unistd
+#ifdef HAVE_UNISTD_H
 #include <unistd.h>
 #endif
 

@@ -5,16 +5,18 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:24 $
-*  $Revision: 1.42 $
+*  $Date: 2002/01/18 15:54:46 $
+*  $Revision: 1.43 $
 ***************************************************************************/
 
 #include "config.h"
 
 #include <cstdio>
 #include <cctype>
+#ifdef HAVE_TIME_H
 #include <time.h>
-#if USE_stdlib
+#endif
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
 

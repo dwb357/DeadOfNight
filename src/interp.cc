@@ -2,8 +2,8 @@
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/05/16 07:41:03 $
-*  $Revision: 1.104 $
+*  $Date: 2002/05/16 13:51:14 $
+*  $Revision: 1.105 $
 */
 
 #include "config.h"
@@ -11,13 +11,15 @@
 #include <cctype>
 #include <cstdio>
 #include <arpa/telnet.h>
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
-#if USE_unistd
+#ifdef HAVE_UNISTD_H
 #include <unistd.h>
 #endif
+#ifdef HAVE_TIME_H
 #include <time.h>
+#endif
 
 #include "structs.h"
 #include "comm.h"

@@ -5,7 +5,7 @@
 #include <netinet/in.h>
 
 #include "config.h"
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
 

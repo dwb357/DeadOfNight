@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/05/15 23:27:29 $						  *
-*  $Revision: 1.170 $							  *
+*  $Date: 2002/05/16 19:45:32 $						  *
+*  $Revision: 1.171 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -14,7 +14,9 @@
 #include <cstdio>
 #include <cassert>
 #include <cctype>
+#ifdef HAVE_TIME_H
 #include <time.h>
+#endif
 #include <sys/stat.h>
 #include <cstdarg>
 #include <fstream>

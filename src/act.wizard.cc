@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/04/12 18:29:42 $
-*  $Revision: 1.186 $
+*  $Author: smith $
+*  $Date: 2002/05/09 13:21:19 $
+*  $Revision: 1.187 $
 ************************************************************************* */
 
 #include "config.h"
@@ -14,14 +14,16 @@
 
 #include <cstdio>
 #include <cctype>
-#if USE_stdlib
+#if HAVE_STDLIB_H
 #include <cstdlib>
 #endif
-#if USE_unistd
+#if HAVE_UNISTD_H
 #include <unistd.h>
 #endif
 #include <sys/time.h>
+#ifdef HAVE_MALLOC_H
 #include <malloc.h>
+#endif
 
 #include "comm.h"
 #include "interp.h"

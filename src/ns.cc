@@ -6,8 +6,8 @@
 *  Usage: contains functions ns lookup and ident
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.23 $
+*  $Date: 2002/01/18 15:54:49 $
+*  $Revision: 1.24 $
 **************************************************************************/
 
 #include "config.h"
@@ -15,11 +15,14 @@
 #include <cstdio>
 #include <cstdlib>
 #include <sys/wait.h>
+#ifdef HAVE_UNISTD_H
 #include <unistd.h>
+#endif
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <netdb.h>
+#include <sys/socket.h>
 
 #include "structs.h"
 #include "process.h"

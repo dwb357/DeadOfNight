@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:45 $
-*  $Revision: 1.82 $
+*  $Date: 2002/01/26 10:23:35 $
+*  $Revision: 1.83 $
 ************************************************************************* */
 
 #include "config.h"
@@ -14,7 +14,7 @@
 #include <cstdio>
 #include <cctype>
 #include <csignal>
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
 
@@ -39,7 +39,9 @@
 #include "race.h"
 #include "util_mem.h"
 #include "utils.h"
-#include "unistd.h"
+#ifdef HAVE_UNISTD_H
+#include <unistd.h>
+#endif
 #include "sblock.h"
 #include "shop.h"
 #include "util_num.h"

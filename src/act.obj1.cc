@@ -4,15 +4,15 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2002/03/05 22:10:02 $
-*  $Revision: 1.46 $
+*  $Author: smith $
+*  $Date: 2002/03/10 07:18:19 $
+*  $Revision: 1.47 $
 ************************************************************************* */
 
 #include "config.h"
 
 #include <cstdio>
-#if USE_stdlib
+#ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
 
