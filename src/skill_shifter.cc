@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/29 16:22:56 $
-*  $Revision: 1.13.4.3 $
+*  $Date: 1997/09/30 01:34:07 $
+*  $Revision: 1.19 $
 */
 #include "config.h"
 
@@ -718,7 +718,7 @@ void do_plate(struct char_data *ch, char *arg, int cmd)
 
   if (!arg || affected_by_spell(ch, SKILL_PLATE)) {
     send_to_char("Your armor plating returns to normal skin.\n\r", ch);
-    act("$n's armor plating return to normal skin.",TRUE,ch,0,0,TO_ROOM);
+    act("$n's armor plating returns to normal skin.",TRUE,ch,0,0,TO_ROOM);
     affect_from_char(ch, SKILL_PLATE);
     return;
   }
