@@ -1,802 +1,3 @@
-#MOBILES
-#3900
-orc~
-an orc~
-An orc stands here.
-~
-The orc is small and pitiful looking.  He is dressed in filthy clothes,
-and looks rather repulsive.
-~
-36 32768 -300 A 0
-5 16 16 20 1d8+1
--1 1000 500 22
--1 -1 1
-S
-
-~
-F
-
-~
-#3901
-gnoll~
-a gnoll~
-A gnoll stands here, he looks mean.
-~
-He is dressed in yellow rags, and has a dog-like face.  He is not very
-much fun to stare at like this.  People are looking at you.
-~
-165 0 -200 A 0
-4 17 17 13 1d8+0
--1 800 400 38
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#3902
-bugbear~
-a bugbear~
-A bugbear stands here.
-~
-He is furry, and nasty.  He looks like a mean walking carpet. You
-probably don't want to piss him off.
-~
-36 32768 -300 A 0
-5 16 16 20 1d8+1
--1 1000 500 45
--1 -1 1
-S
-
-~
-F
-
-~
-#3903
-dragon blue~
-a blue dragon~
-A very young blue dragon.
-~
-She looks lost and confused.
-~
-0 32768 0 A 0
-6 15 15 6d8+2 1d8+2
--1 6000 1000 24
--1 -1 2
-P
-BreathWeapon
-S
-
-~
-F
-
-~
-#3904
-displacer beast~
-a displacer beast~
-A displacer beast stands um... somewhere.
-~
-The displacer beast is a large cat-like creature with two large
-tentacles. It magically shifts its image, so it is hard to fight.
-~
-32 8192 -100 A 0
-3 18 18 3d6 1d6
--1 0 300 13
--1 -1 1
-S
-
-~
-F
-
-~
-#3905
-weretiger~
-a weretiger~
-A weretiger snarls at you.
-~
-A very large tiger/man combination... 
-~
-96 32772 -500 A 0
-5 16 16 20 1d8+1
--1 0 500 5
--1 -1 1
-S
-
-~
-F
-
-~
-#3906
-ogre magi~
-an ogre magi~
-An ogre magi stands here, feasting on human flesh.
-~
-He is large, and vaguely oriental.
-~
-37 0 -500 A 0
-6 15 15 6d8+2 1d8+2
--1 1200 1000 19
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#3907
-kobold~
-the kobold~
-A ugly kobold.
-~
-It looks ugly.
-~
-100 32768 -100 A 0
-4 17 17 13 1d8+0
--1 800 400 45
--1 -1 1
-S
-
-~
-F
-
-~
-#3908
-orc~
-the orc~
-A large orc, really mean.
-~
-He looks dreadful.
-~
-100 32768 -500 A 0
-6 15 15 6d8+2 1d8+2
--1 1200 1000 22
--1 -1 1
-S
-
-~
-F
-
-~
-#3909
-warg vicious~
-the vicious warg~
-A vicious warg is here, snarling angrily at you.
-~
-It is an exceptionally large wolf with thick, black fur.  Saliva is
-dripping quickly from its long, white fangs.  It looks quite dangerous
-and very angry.
-~
-96 0 -350 A 1
-15 6 6 15d8+123 2d8+6
--1 0 30000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#3910
-elite hill giant~
-the elite hill giant~
-There is a very large hill giant standing here.
-~
-A 14 foot tall humanoid stands before you.  He has reddish brown skin,
-black hair and red rimmed eyes.  He is wearing the hides of some large
-creature.  He strangely appears a bit more alert than your average hill
-giant.
-~
-96 0 -380 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 20
--1 -1 1
-S
-
-~
-F
-
-~
-#3911
-hill giant chieftain~
-the hill giant chieftain~
-The chieftain of the hill giants is standing here.
-~
-The largest and meanest looking hill giant you have ever seen stands
-before you. He has the scars from many bodies across his body.  He is
-wearing some hides of a very large dragon. He returns you look with a
-look of pure and utter hatred.
-~
-34 0 -500 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 20
--1 -1 1
-S
-
-~
-F
-
-~
-#3912
-hill giant chieftess~
-the hill giant chieftess~
-The chieftess of the hill giants is standing here.
-~
-The largest female you have ever seen stands before you.  She has a moose
-skin wrapped around her shoulders.  You smell the scent of "Eau de Giant"
-originating from her.
-~
-34 0 -500 A 0
-10 11 11 10d8+41 1d8+6
--1 2000 5000 20
--1 -1 2
-S
-
-~
-F
-
-~
-#3913
-cloud giant ambassador~
-the cloud giant ambassador~
-The ambassador of the cloud giants is standing here.
-~
-A strange looking giant stands before you.  He has a light blue skin,
-silver hair, and is about 18 feet tall.  He is wearing a badge of the
-cloud giant clan from the east.  He looks at you with an interested look
-in his eyes.
-~
-64 0 0 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 20
--1 -1 4 0 4 0
-S
-
-~
-F
-
-~
-#3914
-stone giant visitor~
-the stone giant~
-A large stone giant is standing here.
-~
-A 20 foot tall gray skinned, silver eyed giant with blue-gray hair stands
-before you.  He has a stony appearance to his skin.  His rock colored
-garments make him tough to pick out from the shadows of the light.
-~
-64 0 0 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 20
--1 -1 4 16 0 0
-S
-
-~
-F
-
-~
-#3915
-cave bear~
-the cave bear~
-A large cave bear is standing here.
-~
-A incredibly large bear stands on his hind legs before you.  He has got
-to be a full 12 foot tall! The bear has a dark brown fur coloring and its
-growl is very loud and powerful sounding.
-~
-34 0 0 A 0
-9 12 12 9d8+29 1d8+5
--1 0 4000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#3916
-insane dwarf~
-the dwarf~
-A dwarf with a crazed look in his eyes paces around the room frantically.
-~
-He appears to have been a great warrior at one time, now driven insane
-through some inhuman torture.  Scars cover his body and he has a strange,
-confused look in his eyes.  He is frothing from the mouth and muttering
-something to himself.
-~
-101 32768 -380 A 0
-10 11 11 10d8+41 1d8+6
--1 2000 5000 2
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#3917
-hill giant keeper~
-the keeper of the hill giants~
-A large, hunchbacked hill giant is standing here.
-~
-This hill giant has a large hump over one shoulder.  He is missing one
-eye and walks with a limp.  His scars show him to be a warrior of great
-age and his arms show that he still has great strength.
-~
-34 0 -1000 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 20
--1 -1 1
-S
-
-~
-F
-
-~
-#3918
-undead priestess~
-the undead priestess~
-A priestess is standing here, it's flesh falling off its bones.
-~
-A humanoid that once appears to have been a cleric is standing here.  Its
-flesh is rotted away in many places.  Empty eye sockets turn stare at
-you, a strange internal light glowing inside them.
-~
-35 0 -1000 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 25
--1 -1 2
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#3919
-undead hill giant~
-the undead hill giant~
-A skeletal hill giant stands before you.
-~
-The body of what once might have been a giant has been animated into what
-you now see.  The flesh of the creature is rotted and missing in many
-places.  It turns in your direction and points at you!
-~
-96 0 -750 A 1
-17 4 4 17d8+166 2d8+8
--1 3400 40000 25
--1 -1 2
-P
-ghoul
-S
-
-~
-F
-
-~
-#3920
-troglodyte~
-a troglodyte~
-A small troglodyte stands here.
-~
-She smells repulsive.
-~
-68 32768 0 A 0
-4 17 17 13 1d8+0
--1 800 400 37
--1 -1 2
-S
-
-~
-F
-
-~
-#3921
-ogre~
-an ogre~
-An ogre stands here, grinning at you.
-~
-He is rather large, and nasty looking.  You are well aware of his huge
-muscles.  Pissing him off is not a good idea.
-~
-96 0 -400 A 0
-8 13 13 8d8+19 1d8+4
--1 1600 3000 19
--1 -1 1
-S
-
-~
-F
-
-~
-#3922
-carrion crawler~
-A carrion crawler~
-A carrion crawler searches for food here.
-~
-It is a grotesque beast, with numerous legs, and strange tentacles.
-~
-96 0 0 A 0
-3 18 18 3d6 1d6
--1 0 300 9
--1 -1 1
-P
-CarrionCrawler
-S
-
-~
-F
-
-~
-#3923
-manticore~
-a manticore~
-A manticore stands here, tail thrashing.
-~
-It is like a lion, but with a spiked tail.
-~
-96 0 -500 A 0
-5 16 16 20 1d8+1
--1 0 500 13
--1 -1 2
-S
-
-~
-F
-
-~
-#3924
-orc~
-the orc~
-The orc walks around, looking for someone to kill.
-~
-You notice an evil look in his eyes.
-~
-100 0 -400 A 0
-4 17 17 13 1d8+0
--1 800 400 22
--1 -1 1
-S
-
-~
-F
-
-~
-#3925
-bugbear~
-the bugbear~
-A hairy bugbear stands here.
-~
-It looks like a walking carpet.
-~
-96 0 -100 A 0
-4 17 17 13 1d8+0
--1 800 400 45
--1 -1 1
-S
-
-~
-F
-
-~
-#3926
-blue dragon old~
-an old blue dragon~
-An incredibly huge blue dragon sits here.
-~
-You see a very large blue dragon before you. It appears to be quite old.
-~
-4194306 0 -1000 A 0
-10 11 11 10d8+41 1d8+6
--1 10000 5000 24
-5 5 1
-P
-BreathWeapon
-S
-
-~
-F
-
-~
-#3927
-gnoll~
-a gnoll~
-A gnoll stands here, he looks mean.
-~
-He is dressed in yellow rags, and has a dog-like face.  He is not very
-much fun to stare at like this.  People are looking at you.
-~
-96 0 -450 A 0
-4 17 17 13 1d8+0
--1 800 400 38
--1 -1 1
-S
-
-~
-F
-
-~
-#OBJECTS
-#3900
-bag holding~
-a bag of holding~
-a Large bag lies here at your feet.
-~
-~
-15 66 1 16777216
-100 0 0 0
-1 5000 200
-#3901
-pipeweed bread~
-a pipeweed bread~
-A loaf of pipeweed bread arouses your hunger.
-~
-~
-19 0 1 0
-24 0 0 0
-1 13 2
-#3902
-boots worn~
-a pair of old boots~
-a pair of old boots is here, they look very comfortable
-~
-~
-9 64 65 0
-12 12 0 0
-2 3500 900
-A
-14 15
-#3903
-sword long~
-a long sword~
-A long sword has been left here.
-~
-~
-5 0 8193 0
-0 1 8 3
-6 250 35
-#3904
-bag~
-a bag~
-A small bag.
-~
-~
-15 0 16385 0
-50 0 0 0
-2 2 1
-#3905
-breast plate~
-a breast plate~
-A breast plate is lying on the ground.
-~
-~
-9 0 9 73
-7 7 0 0
-32 2000 250
-#3906
-potion healing golden~
-a golden potion~
-A small golden potion rests here.
-~
-~
-10 64 16385 0
-12 15 -1 -1
-1 5500 950
-#3907
-steel helm~
-a steel helm~
-A steel helm is lying here on the ground.
-~
-~
-9 0 17 73
-7 7 0 0
-8 500 70
-#3908
-plate leggings~
-a pair of plate leggings~
-A pair of plate leggings is lying here on the ground.
-~
-~
-9 0 33 73
-7 7 0 0
-8 500 70
-#3909
-sleeves plate~
-a pair of plate sleeves~
-a pair of plate sleeves is lying here.
-~
-~
-9 0 257 73
-7 7 0 0
-8 500 70
-#3910
-two two-handed sword~
-a two-handed sword~
-A two-handed sword lies here
-~
-~
-5 0 8193 0
-0 3 5 3
-30 850 150
-#3911
-padded leather boots~
-a pair of padded leather boots~
-A pair of padded leather boots lies here.
-~
-~
-9 0 65 0
-12 12 0 0
-2 10 2
-#3912
-treasure~
-a huge treasure~
-your eyes fall upon a large mound of coins
-~
-~
-20 0 1 0
-30000 0 0 0
-1 30000 0
-#3913
-shield large~
-a large round shield~
-A large round shield has been left here.
-~
-~
-9 0 513 73
-15 15 0 0
-10 100 8
-#3914
-silver key~
-the silver key~
-The silver key lies here shining brightly.
-~
-~
-18 1 1 0
-15 0 0 0
-4 0 -1
-#3915
-chest silver~
-a silver chest~
-A silver chest stands in the middle of the room.
-~
-~
-15 0 0 0
-100 15 3914 0
-18 100 3000
-#3916
-giant bronze key~
-a giant bronze key~
-A very large bronze key lies on the ground here.
-~
-~
-18 0 1 0
-0 0 0 0
-10 0 -1
-#3917
-giant key chain~
-a ring of giant keys~
-A large ring of giant key lies on the ground here.
-~
-~
-18 0 1 0
-0 0 0 0
-20 0 -1
-#3918
-bone key~
-a large bone shaped into a strange key~
-A bone shaped into a key lies on the ground.
-~
-~
-18 0 1 0
-0 0 0 0
-2 0 -1
-#3919
-giant club~
-the giant club~
-A giant's club lies here.
-~
-~
-5 0 8193 0
-0 2 6 7
-30 800 200
-#3920
-giant two handed sword~
-a giant two handed sword~
-A very large two handed sword lies here.
-~
-~
-5 3 8193 99
-0 5 6 3
-30 24000 24000
-A
-40 2
-#3921
-giant hide armor~
-a giant's hide armor~
-A large hide from some type of large creature is lying in a pile here.
-~
-~
-9 0 9 65
-6 6 0 0
-25 500 250
-#3922
-blue dragon scale shirt~
-a shirt of blue dragon scale armor~
-A shirt made of blue dragon scales lies here.
-~
-~
-9 33554432 9 65
-10 10 0 0
-10 32000 32000
-A
-40 2
-A
-17 -30
-A
-1 4
-L
-67
-#3923
-ring protection~
-a ring of protection~
-A small gold ring lies here.
-~
-~
-11 65 3 14
-0 0 0 0
-1 20000 5000
-A
-17 -40
-A
-25 -4
-L
-80
-#3924
-cloak protection~
-a cloak of protection~
-A grey cloak lies in a pile on the ground here.
-~
-~
-11 65 9 14
-0 0 0 0
-1 20000 50000
-A
-17 -60
-A
-25 -2
-L
-78
-#3925
-dwarven hammer~
-a dwarven hammer~
-A large hammer sits on the floor here.
-~
-~
-5 0 8193 477
-0 3 5 6
-10 5000 5000
-A
-40 2
-A
-25 2
-#3926
-runed dagger~
-a runed dagger~
-A runed dagger, almost hidden from sight, lies here.
-~
-~
-5 1 24577 2147483648
-0 3 8 11
-5 15000 10000
-A
-40 3
 #ROOMS
 #3900
 Eastern Entrance to the Steading~
@@ -3384,6 +2585,805 @@ and you black out.  The next feeling you have is one of floating.....
 ~
 52 12 0
 S
+#MOBILES
+#3900
+orc~
+an orc~
+An orc stands here.
+~
+The orc is small and pitiful looking.  He is dressed in filthy clothes,
+and looks rather repulsive.
+~
+36 32768 -300 A 0
+5 16 16 20 1d8+1
+-1 1000 500 22
+-1 -1 1
+S
+
+~
+F
+
+~
+#3901
+gnoll~
+a gnoll~
+A gnoll stands here, he looks mean.
+~
+He is dressed in yellow rags, and has a dog-like face.  He is not very
+much fun to stare at like this.  People are looking at you.
+~
+165 0 -200 A 0
+4 17 17 13 1d8+0
+-1 800 400 38
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#3902
+bugbear~
+a bugbear~
+A bugbear stands here.
+~
+He is furry, and nasty.  He looks like a mean walking carpet. You
+probably don't want to piss him off.
+~
+36 32768 -300 A 0
+5 16 16 20 1d8+1
+-1 1000 500 45
+-1 -1 1
+S
+
+~
+F
+
+~
+#3903
+dragon blue~
+a blue dragon~
+A very young blue dragon.
+~
+She looks lost and confused.
+~
+0 32768 0 A 0
+6 15 15 6d8+2 1d8+2
+-1 6000 1000 24
+-1 -1 2
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#3904
+displacer beast~
+a displacer beast~
+A displacer beast stands um... somewhere.
+~
+The displacer beast is a large cat-like creature with two large
+tentacles. It magically shifts its image, so it is hard to fight.
+~
+32 8192 -100 A 0
+3 18 18 3d6 1d6
+-1 0 300 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#3905
+weretiger~
+a weretiger~
+A weretiger snarls at you.
+~
+A very large tiger/man combination... 
+~
+96 32772 -500 A 0
+5 16 16 20 1d8+1
+-1 0 500 5
+-1 -1 1
+S
+
+~
+F
+
+~
+#3906
+ogre magi~
+an ogre magi~
+An ogre magi stands here, feasting on human flesh.
+~
+He is large, and vaguely oriental.
+~
+37 0 -500 A 0
+6 15 15 6d8+2 1d8+2
+-1 1200 1000 19
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#3907
+kobold~
+the kobold~
+A ugly kobold.
+~
+It looks ugly.
+~
+100 32768 -100 A 0
+4 17 17 13 1d8+0
+-1 800 400 45
+-1 -1 1
+S
+
+~
+F
+
+~
+#3908
+orc~
+the orc~
+A large orc, really mean.
+~
+He looks dreadful.
+~
+100 32768 -500 A 0
+6 15 15 6d8+2 1d8+2
+-1 1200 1000 22
+-1 -1 1
+S
+
+~
+F
+
+~
+#3909
+warg vicious~
+the vicious warg~
+A vicious warg is here, snarling angrily at you.
+~
+It is an exceptionally large wolf with thick, black fur.  Saliva is
+dripping quickly from its long, white fangs.  It looks quite dangerous
+and very angry.
+~
+96 0 -350 A 1
+15 6 6 15d8+123 2d8+6
+-1 0 30000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#3910
+elite hill giant~
+the elite hill giant~
+There is a very large hill giant standing here.
+~
+A 14 foot tall humanoid stands before you.  He has reddish brown skin,
+black hair and red rimmed eyes.  He is wearing the hides of some large
+creature.  He strangely appears a bit more alert than your average hill
+giant.
+~
+96 0 -380 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 20
+-1 -1 1
+S
+
+~
+F
+
+~
+#3911
+hill giant chieftain~
+the hill giant chieftain~
+The chieftain of the hill giants is standing here.
+~
+The largest and meanest looking hill giant you have ever seen stands
+before you. He has the scars from many bodies across his body.  He is
+wearing some hides of a very large dragon. He returns you look with a
+look of pure and utter hatred.
+~
+34 0 -500 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 20
+-1 -1 1
+S
+
+~
+F
+
+~
+#3912
+hill giant chieftess~
+the hill giant chieftess~
+The chieftess of the hill giants is standing here.
+~
+The largest female you have ever seen stands before you.  She has a moose
+skin wrapped around her shoulders.  You smell the scent of "Eau de Giant"
+originating from her.
+~
+34 0 -500 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 20
+-1 -1 2
+S
+
+~
+F
+
+~
+#3913
+cloud giant ambassador~
+the cloud giant ambassador~
+The ambassador of the cloud giants is standing here.
+~
+A strange looking giant stands before you.  He has a light blue skin,
+silver hair, and is about 18 feet tall.  He is wearing a badge of the
+cloud giant clan from the east.  He looks at you with an interested look
+in his eyes.
+~
+64 0 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 20
+-1 -1 4 0 4 0
+S
+
+~
+F
+
+~
+#3914
+stone giant visitor~
+the stone giant~
+A large stone giant is standing here.
+~
+A 20 foot tall gray skinned, silver eyed giant with blue-gray hair stands
+before you.  He has a stony appearance to his skin.  His rock colored
+garments make him tough to pick out from the shadows of the light.
+~
+64 0 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 20
+-1 -1 4 16 0 0
+S
+
+~
+F
+
+~
+#3915
+cave bear~
+the cave bear~
+A large cave bear is standing here.
+~
+A incredibly large bear stands on his hind legs before you.  He has got
+to be a full 12 foot tall! The bear has a dark brown fur coloring and its
+growl is very loud and powerful sounding.
+~
+34 0 0 A 0
+9 12 12 9d8+29 1d8+5
+-1 0 4000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#3916
+insane dwarf~
+the dwarf~
+A dwarf with a crazed look in his eyes paces around the room frantically.
+~
+He appears to have been a great warrior at one time, now driven insane
+through some inhuman torture.  Scars cover his body and he has a strange,
+confused look in his eyes.  He is frothing from the mouth and muttering
+something to himself.
+~
+101 32768 -380 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 2
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#3917
+hill giant keeper~
+the keeper of the hill giants~
+A large, hunchbacked hill giant is standing here.
+~
+This hill giant has a large hump over one shoulder.  He is missing one
+eye and walks with a limp.  His scars show him to be a warrior of great
+age and his arms show that he still has great strength.
+~
+34 0 -1000 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 20
+-1 -1 1
+S
+
+~
+F
+
+~
+#3918
+undead priestess~
+the undead priestess~
+A priestess is standing here, it's flesh falling off its bones.
+~
+A humanoid that once appears to have been a cleric is standing here.  Its
+flesh is rotted away in many places.  Empty eye sockets turn stare at
+you, a strange internal light glowing inside them.
+~
+35 0 -1000 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 25
+-1 -1 2
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#3919
+undead hill giant~
+the undead hill giant~
+A skeletal hill giant stands before you.
+~
+The body of what once might have been a giant has been animated into what
+you now see.  The flesh of the creature is rotted and missing in many
+places.  It turns in your direction and points at you!
+~
+96 0 -750 A 1
+17 4 4 17d8+166 2d8+8
+-1 3400 40000 25
+-1 -1 2
+P
+ghoul
+S
+
+~
+F
+
+~
+#3920
+troglodyte~
+a troglodyte~
+A small troglodyte stands here.
+~
+She smells repulsive.
+~
+68 32768 0 A 0
+4 17 17 13 1d8+0
+-1 800 400 37
+-1 -1 2
+S
+
+~
+F
+
+~
+#3921
+ogre~
+an ogre~
+An ogre stands here, grinning at you.
+~
+He is rather large, and nasty looking.  You are well aware of his huge
+muscles.  Pissing him off is not a good idea.
+~
+96 0 -400 A 0
+8 13 13 8d8+19 1d8+4
+-1 1600 3000 19
+-1 -1 1
+S
+
+~
+F
+
+~
+#3922
+carrion crawler~
+A carrion crawler~
+A carrion crawler searches for food here.
+~
+It is a grotesque beast, with numerous legs, and strange tentacles.
+~
+96 0 0 A 0
+3 18 18 3d6 1d6
+-1 0 300 9
+-1 -1 1
+P
+CarrionCrawler
+S
+
+~
+F
+
+~
+#3923
+manticore~
+a manticore~
+A manticore stands here, tail thrashing.
+~
+It is like a lion, but with a spiked tail.
+~
+96 0 -500 A 0
+5 16 16 20 1d8+1
+-1 0 500 13
+-1 -1 2
+S
+
+~
+F
+
+~
+#3924
+orc~
+the orc~
+The orc walks around, looking for someone to kill.
+~
+You notice an evil look in his eyes.
+~
+100 0 -400 A 0
+4 17 17 13 1d8+0
+-1 800 400 22
+-1 -1 1
+S
+
+~
+F
+
+~
+#3925
+bugbear~
+the bugbear~
+A hairy bugbear stands here.
+~
+It looks like a walking carpet.
+~
+96 0 -100 A 0
+4 17 17 13 1d8+0
+-1 800 400 45
+-1 -1 1
+S
+
+~
+F
+
+~
+#3926
+blue dragon old~
+an old blue dragon~
+An incredibly huge blue dragon sits here.
+~
+You see a very large blue dragon before you. It appears to be quite old.
+~
+4194306 0 -1000 A 0
+10 11 11 10d8+41 1d8+6
+-1 10000 5000 24
+5 5 1
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#3927
+gnoll~
+a gnoll~
+A gnoll stands here, he looks mean.
+~
+He is dressed in yellow rags, and has a dog-like face.  He is not very
+much fun to stare at like this.  People are looking at you.
+~
+96 0 -450 A 0
+4 17 17 13 1d8+0
+-1 800 400 38
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#3900
+bag holding~
+a bag of holding~
+a Large bag lies here at your feet.
+~
+~
+15 66 1 16777216
+100 0 0 0
+1 5000 200
+#3901
+pipeweed bread~
+a pipeweed bread~
+A loaf of pipeweed bread arouses your hunger.
+~
+~
+19 0 1 0
+24 0 0 0
+1 13 2
+#3902
+boots worn~
+a pair of old boots~
+a pair of old boots is here, they look very comfortable
+~
+~
+9 64 65 0
+12 12 0 0
+2 3500 900
+A
+14 15
+#3903
+sword long~
+a long sword~
+A long sword has been left here.
+~
+~
+5 0 8193 0
+0 1 8 3
+6 250 35
+#3904
+bag~
+a bag~
+A small bag.
+~
+~
+15 0 16385 0
+50 0 0 0
+2 2 1
+#3905
+breast plate~
+a breast plate~
+A breast plate is lying on the ground.
+~
+~
+9 0 9 73
+7 7 0 0
+32 2000 250
+#3906
+potion healing golden~
+a golden potion~
+A small golden potion rests here.
+~
+~
+10 64 16385 0
+12 15 -1 -1
+1 5500 950
+#3907
+steel helm~
+a steel helm~
+A steel helm is lying here on the ground.
+~
+~
+9 0 17 73
+7 7 0 0
+8 500 70
+#3908
+plate leggings~
+a pair of plate leggings~
+A pair of plate leggings is lying here on the ground.
+~
+~
+9 0 33 73
+7 7 0 0
+8 500 70
+#3909
+sleeves plate~
+a pair of plate sleeves~
+a pair of plate sleeves is lying here.
+~
+~
+9 0 257 73
+7 7 0 0
+8 500 70
+#3910
+two two-handed sword~
+a two-handed sword~
+A two-handed sword lies here
+~
+~
+5 536870912 8193 0
+0 3 5 3
+30 850 150
+#3911
+padded leather boots~
+a pair of padded leather boots~
+A pair of padded leather boots lies here.
+~
+~
+9 0 65 0
+12 12 0 0
+2 10 2
+#3912
+treasure~
+a huge treasure~
+your eyes fall upon a large mound of coins
+~
+~
+20 0 1 0
+30000 0 0 0
+1 30000 0
+#3913
+shield large~
+a large round shield~
+A large round shield has been left here.
+~
+~
+9 0 513 73
+15 15 0 0
+10 100 8
+#3914
+silver key~
+the silver key~
+The silver key lies here shining brightly.
+~
+~
+18 1 1 0
+15 0 0 0
+4 0 -1
+#3915
+chest silver~
+a silver chest~
+A silver chest stands in the middle of the room.
+~
+~
+15 0 0 0
+100 15 3914 0
+18 100 3000
+#3916
+giant bronze key~
+a giant bronze key~
+A very large bronze key lies on the ground here.
+~
+~
+18 0 1 0
+0 0 0 0
+10 0 -1
+#3917
+giant key chain~
+a ring of giant keys~
+A large ring of giant key lies on the ground here.
+~
+~
+18 0 1 0
+0 0 0 0
+20 0 -1
+#3918
+bone key~
+a large bone shaped into a strange key~
+A bone shaped into a key lies on the ground.
+~
+~
+18 0 1 0
+0 0 0 0
+2 0 -1
+#3919
+giant club~
+the giant club~
+A giant's club lies here.
+~
+~
+5 0 8193 0
+0 2 6 7
+30 800 200
+#3920
+giant two handed sword~
+a giant two handed sword~
+A very large two handed sword lies here.
+~
+~
+5 536870915 8193 99
+0 5 6 3
+30 24000 24000
+A
+40 2
+#3921
+giant hide armor~
+a giant's hide armor~
+A large hide from some type of large creature is lying in a pile here.
+~
+~
+9 0 9 65
+6 6 0 0
+25 500 250
+#3922
+blue dragon scale shirt~
+a shirt of blue dragon scale armor~
+A shirt made of blue dragon scales lies here.
+~
+~
+9 33554432 9 65
+10 10 0 0
+10 32000 32000
+A
+40 2
+A
+17 -30
+A
+1 4
+L
+67
+#3923
+ring protection~
+a ring of protection~
+A small gold ring lies here.
+~
+~
+11 65 3 14
+0 0 0 0
+1 20000 5000
+A
+17 -40
+A
+25 -4
+L
+80
+#3924
+cloak protection~
+a cloak of protection~
+A grey cloak lies in a pile on the ground here.
+~
+~
+11 65 9 14
+0 0 0 0
+1 20000 50000
+A
+17 -60
+A
+25 -2
+L
+78
+#3925
+dwarven hammer~
+a dwarven hammer~
+A large hammer sits on the floor here.
+~
+~
+5 0 8193 477
+0 3 5 6
+10 5000 5000
+A
+40 2
+A
+25 2
+#3926
+runed dagger~
+a runed dagger~
+A runed dagger, almost hidden from sight, lies here.
+~
+~
+5 1 24577 2147483648
+0 3 8 11
+5 15000 10000
+A
+40 3
 #ZONE
 #82
 Hill Giant Compound~
@@ -3972,3 +3972,4 @@ M 0     3923     4     4035    ; a manticore
 D 0     4035     3     2    ; Prison
 D 0     4043     2     2    ; Cage
 S
+#SHOPS

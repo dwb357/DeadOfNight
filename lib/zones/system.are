@@ -1,3 +1,4 @@
+#ROOMS
 #MOBILES
 #400
 elemental fire conjure_spell~
@@ -1263,7 +1264,7 @@ some druid leather leggings~
 A fine pair of leather leggings.
 ~
 ~
-9 272 33 0
+9 1073742096 33 0
 20 20 0 0
 5 500 100
 #437
@@ -1272,7 +1273,7 @@ some druid leather sleeves~
 A fine pair of leather sleeves.
 ~
 ~
-9 272 257 0
+9 1073742096 257 0
 20 20 0 0
 5 500 100
 #438
@@ -1281,7 +1282,7 @@ a druidic leather helm~
 A fine leather helm.
 ~
 ~
-9 272 17 0
+9 1073742096 17 0
 20 20 0 0
 5 500 100
 #439
@@ -1290,7 +1291,7 @@ some druid leather gauntlets~
 A fine pair of leather gauntlets.
 ~
 ~
-9 272 129 0
+9 1073742096 129 0
 20 20 0 0
 5 500 100
 #440
@@ -1299,7 +1300,7 @@ some druid leather boots~
 A fine pair of leather boots.
 ~
 ~
-9 272 65 0
+9 1073742096 65 0
 20 20 0 0
 5 500 100
 #441
@@ -1308,7 +1309,7 @@ a druid leather hauberk~
 A fine leather hauberk.
 ~
 ~
-9 272 9 0
+9 1073742096 9 0
 20 20 0 0
 5 500 100
 #442
@@ -1317,7 +1318,7 @@ a druid leather shield~
 A fine leather shield.
 ~
 ~
-9 272 513 0
+9 1073742096 513 0
 20 20 0 0
 5 500 100
 #443
@@ -1326,7 +1327,7 @@ a druid leather whip~
 A fine leather whip.
 ~
 ~
-5 272 8193 0
+5 1073742096 8193 0
 0 1 1 2
 5 500 100
 #444
@@ -1407,7 +1408,7 @@ a great oaken longbow~
 a large longbow lies here covered in dust.
 ~
 ~
-6 0 8193 0
+6 1610612736 8193 0
 3 1 1 1
 1 1 1
 #453
@@ -1425,7 +1426,7 @@ a long, slender arrow~
 a long, straight arrow lies here, blurred by dust.
 ~
 ~
-7 0 1 0
+7 1073741824 1 0
 1 1 1 1
 1 0 0
 #455
@@ -1822,18 +1823,49 @@ use~
 12 0 16385 0
 0 0 0 0
 0 0 0
-#497
-crown strange medusa~
-a crown~
-A strange crown
+#498
+warrior dagger~
+a dagger~
+A handsome dagger awaits a worthy soul.
 ~
 ~
-9 0 17 0
-20 20 0 0
-5 5000 5000
+5 1073741828 24577 1019
+0 1 1 1
+5 0 0
 A
-1 1
+40 1
+#499
+warrior mace~
+a mace~
+A handsome mace awaits a worthy soul.
+~
+~
+5 1073741828 8193 1019
+0 1 1 6
+20 0 0
 A
-40 3
+40 1
+#500
+warrior broad sword broadsword~
+a broadsword~
+A handsome broadsword awaits a worthy soul.
+~
+~
+5 1073741828 8193 1019
+0 1 1 5
+20 0 0
 A
-28 4239
+40 1
+#501
+warrior spear~
+a spear~
+A handsome spear awaits a worthy soul.
+~
+~
+5 1610612740 8193 1019
+0 1 1 13
+20 0 0
+A
+40 1
+#ZONE
+#SHOPS

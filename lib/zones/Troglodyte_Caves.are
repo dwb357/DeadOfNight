@@ -1,1379 +1,3 @@
-#MOBILES
-#4350
-troglodyte~
-the large troglodyte~
-A large troglodyte stands and pounces on you from behind a stone!
-~
-An ugly troglodyte with large yellow teeth stands here, preparing to make
-you into a meal for the whole family. He eyes your weapons and armor
-greedily.
-~
-38 32768 -500 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 37
--1 -1 1
-S
-
-~
-F
-
-~
-#4351
-lieutenant troglodyte~
-the troglodyte lieutenant~
-A troglodyte lieutenant stands here, ordering others about.
-~
-He is in complete control here.
-~
-35 32768 -500 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 37
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#4352
-cave spider~
-the cave spider~
-The cave spider hangs nimbly from the web roof.
-~
-The spider's hard exoskeleton is covered with an oily substance that
-keeps its sticky webs from clinging to it. It is large and quite
-dangerous looking.
-~
-34 0 0 A 0
-3 18 18 3d6 1d6
--1 0 300 9
--1 -1 1
-P
-web_slinger
-S
-
-~
-F
-
-~
-#4353
-troglodyte evil~
-the evil troglodyte~
-The troglodyte attacks you with a yell!
-~
-He is dirty, and covered in grime and dried blood, some of which is
-apparently his own. He doesn't look particularly well fed, but would like
-to take this opportunity to improve that situation.
-~
-32807 32768 -1000 A 1
-17 4 4 17d8+166 2d8+8
--1 3400 40000 37
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#4354
-troglodyte guard~
-the troglodyte guard~
-The troglodyte guardsman defends his post from all invaders.
-~
-They guard their post diligently, fighting off all who would attack their
-homeland and pose a threat to the survival of their people. Each is
-armored and carries a sharp weapon.
-~
-35 32768 -500 A 1
-18 3 3 18d8+190 2d8+9
--1 3600 45000 37
--1 -1 1
-P
-troguard
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#4355
-troglodyte teen~
-the adolescent troglodyte~
-The young troglodyte rests here between training sessions.
-~
-He looks at you with alarm. He isn't sure whether he should stay and
-fight, or run. He scrambles for his weapons, just in case...
-~
-2 32768 -200 A 0
-10 11 11 10d8+41 1d8+6
--1 2000 5000 37
--1 -1 1
-S
-
-~
-F
-
-~
-#4356
-troglodyte adolescent student~
-the adolescent troglodyte~
-The young troglodyte is bashing his fellows with abandon.
-~
-He looks at his battlemaster, who urges him to slay you.
-~
-2 32768 -200 A 0
-8 13 13 8d8+19 1d8+4
--1 1600 3000 37
--1 -1 1
-S
-
-~
-F
-
-~
-#4357
-troglodyte battlemaster~
-the troglodyte battlemaster~
-The battlemaster screams at his pupils to attack, then assaults you himself.
-~
-He is extremely large, and is covered with battles cars. His armor is
-nice, and is finely polished, as is his sword, which is sharp and wicked
-looking.
-~
-35 32768 -800 A 2
-25 -4 -4 25d8+396 3d8+12
--1 5000 80000 37
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#4358
-troglodyte clansman~
-the troglodyte clansman~
-The troglodyte clansman cries for aid as he defends his homeland.
-~
-He looks like an ordinary troglodyte, about six feet tall, weighing
-slightly less than two hundred pounds. He is well armored, and carries a
-sharp weapon.
-~
-6 32768 -500 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 37
--1 -1 1
-S
-
-~
-F
-
-~
-#4359
-troglodyte clansman~
-the troglodyte clansman~
-The troglodyte clansman is here, foraging for food.
-~
-He looks like an ordinary troglodyte, about six feet tall, weighing
-slightly less than two hundred pounds. He is well armored, and carries a
-sharp weapon.
-~
-6 32768 -500 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 37
--1 -1 1
-S
-
-~
-F
-
-~
-#4360
-tunnel rat~
-the tunnel rat~
-There is a tunnel rat here, running for its life.
-~
-It is trying desperately to avoid becoming a troglodyte meal, like others
-of its kind. It edges away as you approach.
-~
-64 32768 0 A 0
-1 20 20 1d4 1d3
--1 0 100 46
--1 -1 2
-S
-
-~
-F
-
-~
-#4361
-troglodyte cook~
-the troglodyte cook~
-A troglodyte cook is here, slaving over an pot of tunnel rat stew.
-~
-She looks at you as if you would make an excellent addition to the stew.
-Given the large knife she brandishes at you, you think she just might do
-it, too.
-~
-3 32768 -500 A 0
-10 11 11 10d8+41 1d8+6
--1 2000 5000 37
--1 -1 2
-P
-trogcook
-S
-
-~
-F
-
-~
-#4362
-troglodyte shaman~
-the troglodyte shaman~
-A troglodyte shaman is here, mumbling incantations.
-~
-She curses you, lifting aloft the small humanoid skull around her neck.
-The incantations spewing from her mouth send shivers down your spine.
-~
-35 32768 -1000 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 37
--1 -1 2
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#4363
-troglodyte chief~
-the troglodyte chief~
-The great chief of the troglodytes is here, regarding you dispassionately.
-~
-He is the largest troglodyte you've ever seen. He is covered with battle
-scars. He looks at you with resignation, and slowly pulls out his great
-sword for battle.
-~
-35 32896 -700 A 2
-25 -4 -4 25d8+396 3d8+12
--1 5000 80000 37
--1 -1 1
-P
-troguard
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#4364
-troglodyte clanswoman trog~
-the troglodyte clanswoman~
-The troglodyte clanswoman is here, crushing bone to paste.
-~
-She doesn't appear to think much or your company.
-~
-2 32768 -500 A 0
-10 11 11 10d8+41 1d8+6
--1 2000 5000 37
--1 -1 2
-S
-
-~
-F
-
-~
-#4365
-troglodyte matron~
-the troglodyte matron~
-The troglodyte matron is here, watching over the young.
-~
-She would kill you just for *thinking* about touching one of the little
-ones.
-~
-2 32768 -500 A 1
-13 8 8 13d8+86 2d8+4
--1 2600 20000 37
--1 -1 2
-S
-
-~
-F
-
-~
-#4366
-troglodyte clanswoman~
-the troglodyte clanswoman~
-The troglodyte clanswoman is here, getting some needed rest.
-~
-She looks annoyed and frightened at your intrusion.
-~
-2 32768 -500 A 0
-10 11 11 10d8+41 1d8+6
--1 2000 5000 37
--1 -1 2
-S
-
-~
-F
-
-~
-#4367
-troglodyte young~
-the young troglodyte~
-The young troglodyte is annoying the adults here.
-~
-It ceases all such activity when you enter, and attacks you dutifully.
-~
-2 32768 -100 A 0
-8 13 13 8d8+19 1d8+4
--1 1600 3000 37
--1 -1 1
-S
-
-~
-F
-
-~
-#4368
-troglodyte infant~
-the infant troglodyte~
-The infant troglodyte is here, waddling around and acting cute.
-~
-It's too young to understand the concept of killing.
-~
-2 32768 0 A 0
-4 17 17 13 1d8+0
--1 800 400 37
--1 -1 2
-S
-
-~
-F
-
-~
-#4369
-yeti beast~
-the yeti~
-A huge ape-like beast covered in white fur leaps to the attack!
-~
-The yeti is a big, white, furry animal with very sharp claws and very
-long fangs. The yeti seems impervious to the icy cold.
-~
-34 0 -200 A 0
-8 13 13 8d8+19 1d8+4
--1 0 3000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#4370
-lieutenant trog troglodyte~
-the troglodyte lieutenant~
-The chief's lieutenant snarls and attacks.
-~
-He hopes to impress his leader with your swift destruction.
-~
-35 32768 -500 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 37
--1 -1 1
-P
-troguard
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#4371
-troglodyte clansman~
-the troglodyte clansman~
-The troglodyte clansman jumps up from his nap with a yell!
-~
-He doesn't seem to like having been interrupted.
-~
-6 32768 -500 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 37
--1 -1 1
-S
-
-~
-F
-
-~
-#OBJECTS
-#4350
-knife razor sharp~
-a knife~
-A small, razor sharp knife lies here.
-~
-~
-5 0 24577 0
-0 5 1 11
-1 1000 500
-A
-38 15
-#4351
-axe battle battleaxe~
-a battle axe~
-A battle axe lies here.
-~
-~
-5 64 8193 105
-0 1 10 5
-15 2000 1000
-A
-40 1
-#4352
-mace~
-a mace~
-A mace lies here.
-~
-~
-5 64 8193 0
-0 2 4 4
-1 2000 1000
-A
-40 1
-#4353
-flail~
-a flail~
-A flail lies here.
-~
-~
-5 64 8193 97
-0 1 7 6
-1 600 300
-A
-40 1
-#4354
-mace morning star~
-a morning star~
-A morning star lies here.
-~
-~
-5 64 8193 97
-0 2 6 6
-15 60 10
-#4355
-bracelet silver~
-a glinting silver bracelet~
-a glinting hoop of silvery metal is here
-~
-~
-9 64 4097 0
-0 0 0 0
-5 5000 1500
-A
-17 -5
-#4356
-sword small~
-a small sword~
-A small sword lies here.
-~
-~
-5 0 8193 0
-0 1 6 1
-4 80 10
-#4357
-sword long~
-a long sword~
-A long sword has been left here.
-~
-~
-5 0 8193 0
-0 1 8 3
-6 250 35
-#4358
-battle axe~
-a battle axe~
-A battle axe rests here
-~
-~
-5 0 8193 0
-0 1 10 5
-10 500 1
-#4359
-breast plate~
-a breast plate~
-A breast plate is lying on the ground.
-~
-~
-9 0 9 73
-7 7 0 0
-32 2000 250
-#4360
-chain mail shirt~
-a chain mail shirt~
-A chain mail shirt is lying on the ground.
-~
-~
-9 0 9 73
-5 5 0 0
-16 450 60
-#4361
-shield wooden~
-a shield~
-A small wooden shield is lying on the ground.
-~
-~
-9 0 513 65
-5 5 0 0
-3 50 10
-#4362
-jacket tough leather~
-a leather jacket~
-A tough leather jacket is lying on the ground.
-~
-~
-9 0 9 65
-1 1 0 0
-6 30 5
-#4363
-jacket scale mail~
-a scale mail jacket~
-A scale mail jacket is lying on the ground.
-~
-~
-9 0 9 73
-4 4 0 0
-28 250 40
-#4364
-bronze breast plate~
-a bronze breast plate~
-A bronze breast plate is lying on the ground.
-~
-~
-9 0 9 73
-6 6 0 0
-29 550 75
-#4365
-helmet bronze~
-a bronze helmet~
-A bronze helmet is lying on the ground.
-~
-~
-9 0 17 73
-5 5 0 0
-4 150 20
-#4366
-cap leather~
-a leather cap~
-A leather cap is lying on the ground.
-~
-~
-9 0 17 65
-1 1 0 0
-2 5 1
-#4367
-steel helm~
-a steel helm~
-A steel helm is lying here on the ground.
-~
-~
-9 0 17 73
-7 7 0 0
-8 500 70
-#4368
-chain helm~
-a chain helm~
-A chain helm is lying here on the ground.
-~
-~
-9 0 17 73
-5 5 0 0
-5 100 15
-#4369
-helm leather~
-a leather helm~
-A leather helm is lying on the ground.
-~
-~
-9 0 17 65
-1 1 0 0
-3 50 8
-#4370
-leggings bronze~
-a pair of bronze leggings~
-A pair of bronze leggings is lying on the ground.
-~
-~
-9 0 33 73
-6 6 0 0
-4 100 16
-#4371
-pants leather~
-a pair of leather pants~
-A pair of leather pants is lying on the ground.
-~
-~
-9 0 33 0
-1 1 0 0
-2 5 1
-#4372
-plate leggings~
-a pair of plate leggings~
-A pair of plate leggings is lying here on the ground.
-~
-~
-9 0 33 73
-7 7 0 0
-8 500 70
-#4373
-chain leggings~
-a pair of chain leggings~
-A pair of chain leggings is lying here on the ground.
-~
-~
-9 0 33 73
-5 5 0 0
-3 50 8
-#4374
-pants studded leather~
-a pair of studded leather pants~
-A pair of studded leather pants is lying on the ground.
-~
-~
-9 0 33 65
-3 3 0 0
-3 50 8
-#4375
-sleeves bronze~
-a pair of bronze sleeves~
-A pair of bronze sleeves is lying on the ground.
-~
-~
-9 0 257 73
-6 6 0 0
-4 100 16
-#4376
-sleeves leather~
-a pair of leather sleeves~
-A pair of leather sleeves is lying on the ground.
-~
-~
-9 0 257 65
-1 1 0 0
-2 5 1
-#4377
-sleeves chain~
-a pair of chain sleeves~
-a pair of chain sleeves is lying on the ground.
-~
-~
-9 0 257 73
-5 5 0 0
-3 50 7
-#4378
-sleeves plate~
-a pair of plate sleeves~
-a pair of plate sleeves is lying here.
-~
-~
-9 0 257 73
-7 7 0 0
-8 500 70
-#4379
-sleeves studded leather~
-a pair of sleeves~
-A pair of studded leather sleeves is lying on the ground.
-~
-~
-9 0 257 65
-3 3 0 0
-3 50 8
-#4380
-two two-handed sword~
-a two-handed sword~
-A two-handed sword lies here
-~
-~
-5 0 8193 0
-0 3 5 3
-30 850 150
-#4381
-morning star morningstar~
-a morningstar~
-A small spiked metal ball connected to a rod by links of chain lies
-here.
-~
-~
-5 0 8193 0
-0 2 6 6
-5 200 50
-#4382
-awl pike awl-pike~
-an awl-pike~
-An awl pike lies here.
-~
-~
-5 0 8193 0
-0 1 12 1
-3 500 100
-#4383
-bardiche~
-a bardiche~
-A bardiche lies here.
-~
-~
-5 0 8193 0
-0 2 6 1
-4 600 110
-#4384
-bec corbin~
-a bec de corbine~
-A bec de corbine lies here.
-~
-~
-5 0 8193 0
-0 1 8 1
-3 160 50
-#4385
-fauchard~
-a fauchard~
-A fauchard lies here.
-~
-~
-5 0 8193 0
-0 1 8 1
-3 100 20
-#4386
-glaive~
-a glaive~
-A glaive lies here.
-~
-~
-5 0 8193 0
-0 1 10 5
-3 120 20
-#4387
-guisarme~
-a guisarme~
-A guisarme lies here.
-~
-~
-5 0 8193 0
-0 2 4 4
-4 100 20
-#4388
-sickle~
-a sickle~
-A sickle lies here.
-~
-~
-5 0 8193 0
-0 1 4 3
-1 50 10
-#4389
-bastard two sword~
-a two-handed bastard sword~
-A two handed bastard sword lies here.
-~
-~
-5 0 8193 0
-0 2 8 0
-18 1000 400
-#4390
-rapier~
-a rapier~
-A rapier lies here.
-~
-~
-5 0 8193 0
-0 2 7 3
-10 1000 300
-#4391
-banded mail~
-a suit of banded mail~
-A suit of banded mail lies here.
-~
-~
-9 0 9 73
-8 8 0 0
-25 4000 800
-#4392
-brigandine~
-a suit of brigandine~
-A suit of brigandine lies here.
-~
-~
-9 0 9 73
-7 7 0 0
-20 2400 420
-#4393
-field plate~
-a suit of field plate~
-A suit of field plate lies here.
-~
-~
-9 0 9 73
-12 12 0 0
-28 8000 1000
-#4394
-splintmail splint mail~
-a suit of splintmail~
-A suit of splintmail aromr lies here.
-~
-~
-9 0 9 65
-4 4 0 0
-5 400 100
-A
-34 -10
-A
-35 -10
-#4395
-splinted shield~
-a splinted shield~
-A splinted shield lies here.
-~
-~
-9 0 513 0
-10 10 0 0
-8 75 17
-#4396
-buckler shield~
-a buckler~
-A buckler lies here.
-~
-~
-9 0 513 0
-10 10 0 0
-6 1000 500
-A
-17 -10
-#4397
-jacket leather~
-a leather jacket~
-A leather jacket lies here.
-~
-~
-9 0 9 0
-2 2 0 0
-6 30 5
-#4398
-sleeves leather~
-a pair of leather sleeves~
-A pair of leather sleeves lies here.
-~
-~
-9 0 257 0
-1 1 0 0
-2 5 1
-#4399
-studded leather jacket~
-a studded leather jacket~
-A studded leather jacket lies here.
-~
-~
-9 0 9 65
-3 3 0 0
-10 150 20
-#4400
-studded leather sleeves~
-a pair of studded leather sleeves~
-A pair of studded leather sleeves lies here.
-~
-~
-9 0 257 65
-4 4 0 0
-3 50 8
-#4401
-studded leather pants~
-a pair of studded leather pants~
-A pair of studded leather pants lies here.
-~
-~
-9 0 33 65
-4 4 0 0
-3 50 8
-#4402
-leather shield~
-a leather shield~
-A leather shield lies here.
-~
-~
-9 0 513 0
-6 6 0 0
-3 50 10
-#4403
-helmet metal~
-a metal helmet~
-A metal helmet in here.
-~
-~
-9 0 16401 73
-7 7 0 0
-10 5000 1000
-A
-25 -2
-#4404
-longsword commoner~
-A commoner's longsword~
-A commoner's longsword made of adamantite has been left here.
-~
-slash~
-5 0 8193 0
-0 1 8 3
-2 2000 700
-A
-18 1
-A
-19 1
-#4405
-longsword noble~
-A noble's longsword~
-A drow noble's longsword made of adamantite lies here
-~
-slash~
-5 0 8193 0
-0 1 8 3
-2 7000 3500
-A
-40 2
-#4406
-leggings iron~
-A set of iron leggings~
-A set of iron leggings lie here unattended.
-~
-~
-9 0 33 0
-10 10 0 0
-10 5400 900
-A
-18 3
-A
-2 3
-#4407
-shield large~
-a large round shield~
-A large round shield has been left here.
-~
-~
-9 0 513 73
-15 15 0 0
-10 100 8
-#4408
-short sword of speed~
-a Short sword of Speed~
-a Short sword of Speed lies here.
-~
-~
-5 65 8193 0
-0 1 6 1
-6 12000 6000
-A
-18 3
-A
-2 1
-#4409
-dwarven hammer~
-a hammer~
-There is a dwarven hammer laying here.
-~
-~
-5 0 8193 0
-0 1 9 6
-3 1750 375
-#4410
-mace large~
-the large mace~
-A large mace lies here.
-~
-~
-5 64 8193 0
-0 1 6 7
-10 1000 200
-A
-19 2
-#4411
-mace small~
-the small mace~
-a small mace has been left here.
-~
-crush~
-5 64 8193 0
-0 1 6 7
-6 600 100
-A
-19 1
-#4412
-helmet large~
-a large helmet~
-There is a large helmet on the floor.
-~
-~
-9 64 17 73
-15 15 0 0
-5 1000 500
-#4413
-plates leg~
-some leg plates~
-On the floor you see some leg plates.
-~
-~
-9 325 33 1610612843
-15 15 0 0
-10 12500 5000
-#4414
-spiked helm~
-a spiked helm~
-A helm with a large spike in the top, is abandoned here
-~
-~
-9 0 17 107
-10 10 0 0
-8 3500 1000
-A
-19 1
-#4415
-drow chain shirt~
-A drow chain shirt~
-A drow chain shirt lies here
-~
-~
-9 64 9 0
-8 8 0 0
-5 8000 2000
-A
-17 -10
-#4416
-plate armor~
-a suit of full platemail~
-A suit of full platemail.
-~
-~
-9 0 9 73
-10 10 0 0
-50 11000 9575
-A
-14 -40
-#4417
-scalemail sleeves~
-scalemail sleeves~
-A pair of scalemail sleeves.
-~
-~
-9 0 257 73
-5 5 0 0
-10 200 30
-A
-14 -5
-#4418
-scalemail leggings~
-scalemail leggings~
-A pair of scalemail leggings.
-~
-~
-9 0 33 73
-5 5 0 0
-10 300 40
-A
-14 -5
-#4419
-shield chartreuse rose~
-the shield of the chartreuse rose~
-The shield of the chartreuse rose is collecting dust here.
-~
-~
-9 0 513 2684354633
-8 8 0 0
-5 5000 800
-A
-17 -20
-#4420
-bone sword~
-a bone sword~
-A two handed bone sword is lying on the ground.
-~
-~
-5 0 8193 0
-0 2 5 7
-17 4560 2355
-#4421
-metal plate breast~
-a metal breast plate~
-A metal breast plate is lying on the ground.
-~
-~
-9 0 9 73
-7 7 0 0
-32 2000 250
-#4422
-leggings metal~
-a pair of metal leggings~
-A pair of metal leggings are lying here on the ground.
-~
-~
-9 0 33 73
-7 7 0 0
-8 500 70
-#4423
-metal sleeves~
-a pair of metal sleeves~
-a pair of metal sleeves is lying here.
-~
-~
-9 0 257 73
-7 7 0 0
-8 500 70
-#4424
-shield blue iron~
-blue-tinted iron shield~
-A large, blue-tinted iron shield has been left here.
-~
-~
-9 0 513 73
-15 15 0 0
-10 100 8
-#4425
-axe large~
-a large axe~
-A large axe lies on the ground here.
-~
-~
-5 64 8193 0
-0 1 10 3
-20 3000 3300
-A
-18 1
-A
-19 1
-#4426
-spear long~
-a long spear~
-A spear lies thrown on the ground here..
-~
-~
-5 0 8193 0
-0 2 5 13
-10 300 980
-#4427
-metallic shield~
-a metallic shield~
-A metallic shield has been dropped here.
-~
-~
-9 33554432 513 73
-5 5 0 0
-6 6000 3000
-A
-1 1
-A
-24 -2
-A
-17 -30
-#4428
-collar dog~
-collar~
-a leather spiked collar sits here.
-~
-~
-9 0 4101 0
-8 8 0 0
-2 1000 2000
-A
-17 -10
-A
-40 1
-#4429
-sticky spider web~
-The sticky spider web~
-There are sticky spider webs all over the roof, with drained corpses
-inside.  The corpses look like those of troglodtyes, tunnel rats, and
-adventurers like yourselves.  You might be able to pull a couple of them
-out.
-~
-~
-15 0 0 0
-500 5 -1 0
-50 1000 1000
-#4430
-troglodyte corpse~
-The drained troglodyte corpse~
-There is a corpse of a troglodyte here.
-~
-~
-15 0 1 0
-150 0 -1 0
-80 1 1
-#4431
-elf corpse~
-The corpse of an elven adventurer~
-An elven adventurer's corpse, covered with bite marks, is here.  It has
-been slightly drained of blood.  Apparently the cave spiders didn't like
-the taste of elven blood very much.  It is fully equipped.
-~
-~
-15 0 1 0
-200 0 -1 0
-100 1 1
-#4432
-mahogany bow~
-a strong mahogany bow~
-A solid bow made of mahogany lies here.
-~
-~
-5 0 8193 99
-0 1 6 4
-11 1000 750
-A
-18 1
-#4433
-apron~
-the cook's apron~
-A checkered cook's apron is here
-~
-It is an apron. It has grease stains on it, and smells bad.
-~
-11 0 12 511
-2 2 0 0
-3 0 -1
-A
-1 12
-#4434
-pot black iron~
-a huge black iron pot~
-A pot big enough to feed an army is here.
-~
-It is hot, and covered with scratches. It must be two inches thick!
-~
-15 0 0 0
-4000 0 -1 0
-700 500 500
-#4435
-brown liquid~
-some murky brown liquid~
-Some murky brown liquid
-~
-~
-12 0 0 0
-0 0 0 0
-50 1 1
-#4436
-paladin shield antique~
-An Antique Golden Shield~
-An antique golden shield shield rests here, bearing the insignia of the
-guild of paladins.
-~
-~
-9 257 513 1610612736
-13 13 0 0
-5 10000 5000
-A
-4 1
-A
-25 1
-#4437
-skull cave fisher~
-a beaten up cave fisher skull~
-The beaten up skull of a cave fisher hangs from a peg on the wall here.
-~
-~
-12 16 16385 2147483648
-0 0 0 0
-30 1000 1000
-A
-28 512
-#4438
-ball sphere crystal~
-a small crystal sphere~
-There is a small crystal sphere here, glowing brightly.
-~
-~
-1 65 81921 1610612750
-0 0 -1 0
-2 5000 3000
-A
-29 33554432
-#4439
-cart small~
-the small wooden cart~
-A small wooden cart is here.
-~
-~
-15 0 1 0
-1000 0 0 0
-500 1 1
-#4440
-sword broken greatsword~
-a broken greatsword~
-One half of a broken greatsword lies here on the floor.
-~
-~
-5 0 8193 0
-0 1 3 3
-3 100 100
-#4441
-helmet dull grey~
-a dull grey helmet~
-A dull grey helmet rests here, surveying the room.
-~
-~
-9 192 17 0
-7 7 0 0
-8 1000 500
-A
-29 1
-#4442
-case trophy~
-the trophy case~
-A large trophy case is here.
-~
-~
-15 0 0 0
-250 13 4443 0
-0 0 0
-#4443
-key bone~
-a small bone~
-A very small bone rests here, almost unnoticably.
-~
-~
-18 32 16385 0
-1 0 0 0
-1 0 -1
-#4444
-quarter staff~
-A quarterstaff~
-A solid quarterstaff, finely cut, is sitting here.
-~
-~
-5 0 8193 0
-0 1 6 7
-3 45 20
-#4445
-boots sneaking~
-Boots of sneaking~
-You see a pair of fine leather boots sitting here, very silently.
-~
-~
-9 0 65 503
-8 0 0 0
-2 1800 990
-A
-34 3
-A
-35 1
 #ROOMS
 #4351
 Ancient Road~
@@ -3020,6 +1644,1382 @@ D2
 ~
 0 -1 4414
 S
+#MOBILES
+#4350
+troglodyte~
+the large troglodyte~
+A large troglodyte stands and pounces on you from behind a stone!
+~
+An ugly troglodyte with large yellow teeth stands here, preparing to make
+you into a meal for the whole family. He eyes your weapons and armor
+greedily.
+~
+38 32768 -500 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 37
+-1 -1 1
+S
+
+~
+F
+
+~
+#4351
+lieutenant troglodyte~
+the troglodyte lieutenant~
+A troglodyte lieutenant stands here, ordering others about.
+~
+He is in complete control here.
+~
+35 32768 -500 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 37
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4352
+cave spider~
+the cave spider~
+The cave spider hangs nimbly from the web roof.
+~
+The spider's hard exoskeleton is covered with an oily substance that
+keeps its sticky webs from clinging to it. It is large and quite
+dangerous looking.
+~
+34 0 0 A 0
+3 18 18 3d6 1d6
+-1 0 300 9
+-1 -1 1
+P
+web_slinger
+S
+
+~
+F
+
+~
+#4353
+troglodyte evil~
+the evil troglodyte~
+The troglodyte attacks you with a yell!
+~
+He is dirty, and covered in grime and dried blood, some of which is
+apparently his own. He doesn't look particularly well fed, but would like
+to take this opportunity to improve that situation.
+~
+32807 32768 -1000 A 1
+17 4 4 17d8+166 2d8+8
+-1 3400 40000 37
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4354
+troglodyte guard~
+the troglodyte guard~
+The troglodyte guardsman defends his post from all invaders.
+~
+They guard their post diligently, fighting off all who would attack their
+homeland and pose a threat to the survival of their people. Each is
+armored and carries a sharp weapon.
+~
+35 32768 -500 A 1
+18 3 3 18d8+190 2d8+9
+-1 3600 45000 37
+-1 -1 1
+P
+troguard
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4355
+troglodyte teen~
+the adolescent troglodyte~
+The young troglodyte rests here between training sessions.
+~
+He looks at you with alarm. He isn't sure whether he should stay and
+fight, or run. He scrambles for his weapons, just in case...
+~
+2 32768 -200 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 37
+-1 -1 1
+S
+
+~
+F
+
+~
+#4356
+troglodyte adolescent student~
+the adolescent troglodyte~
+The young troglodyte is bashing his fellows with abandon.
+~
+He looks at his battlemaster, who urges him to slay you.
+~
+2 32768 -200 A 0
+8 13 13 8d8+19 1d8+4
+-1 1600 3000 37
+-1 -1 1
+S
+
+~
+F
+
+~
+#4357
+troglodyte battlemaster~
+the troglodyte battlemaster~
+The battlemaster screams at his pupils to attack, then assaults you himself.
+~
+He is extremely large, and is covered with battles cars. His armor is
+nice, and is finely polished, as is his sword, which is sharp and wicked
+looking.
+~
+35 32768 -800 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 37
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4358
+troglodyte clansman~
+the troglodyte clansman~
+The troglodyte clansman cries for aid as he defends his homeland.
+~
+He looks like an ordinary troglodyte, about six feet tall, weighing
+slightly less than two hundred pounds. He is well armored, and carries a
+sharp weapon.
+~
+6 32768 -500 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 37
+-1 -1 1
+S
+
+~
+F
+
+~
+#4359
+troglodyte clansman~
+the troglodyte clansman~
+The troglodyte clansman is here, foraging for food.
+~
+He looks like an ordinary troglodyte, about six feet tall, weighing
+slightly less than two hundred pounds. He is well armored, and carries a
+sharp weapon.
+~
+6 32768 -500 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 37
+-1 -1 1
+S
+
+~
+F
+
+~
+#4360
+tunnel rat~
+the tunnel rat~
+There is a tunnel rat here, running for its life.
+~
+It is trying desperately to avoid becoming a troglodyte meal, like others
+of its kind. It edges away as you approach.
+~
+64 32768 0 A 0
+1 20 20 1d4 1d3
+-1 0 100 46
+-1 -1 2
+S
+
+~
+F
+
+~
+#4361
+troglodyte cook~
+the troglodyte cook~
+A troglodyte cook is here, slaving over an pot of tunnel rat stew.
+~
+She looks at you as if you would make an excellent addition to the stew.
+Given the large knife she brandishes at you, you think she just might do
+it, too.
+~
+3 32768 -500 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 37
+-1 -1 2
+P
+trogcook
+S
+
+~
+F
+
+~
+#4362
+troglodyte shaman~
+the troglodyte shaman~
+A troglodyte shaman is here, mumbling incantations.
+~
+She curses you, lifting aloft the small humanoid skull around her neck.
+The incantations spewing from her mouth send shivers down your spine.
+~
+35 32768 -1000 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 37
+-1 -1 2
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#4363
+troglodyte chief~
+the troglodyte chief~
+The great chief of the troglodytes is here, regarding you dispassionately.
+~
+He is the largest troglodyte you've ever seen. He is covered with battle
+scars. He looks at you with resignation, and slowly pulls out his great
+sword for battle.
+~
+35 32896 -700 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 37
+-1 -1 1
+P
+troguard
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4364
+troglodyte clanswoman trog~
+the troglodyte clanswoman~
+The troglodyte clanswoman is here, crushing bone to paste.
+~
+She doesn't appear to think much or your company.
+~
+2 32768 -500 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 37
+-1 -1 2
+S
+
+~
+F
+
+~
+#4365
+troglodyte matron~
+the troglodyte matron~
+The troglodyte matron is here, watching over the young.
+~
+She would kill you just for *thinking* about touching one of the little
+ones.
+~
+2 32768 -500 A 1
+13 8 8 13d8+86 2d8+4
+-1 2600 20000 37
+-1 -1 2
+S
+
+~
+F
+
+~
+#4366
+troglodyte clanswoman~
+the troglodyte clanswoman~
+The troglodyte clanswoman is here, getting some needed rest.
+~
+She looks annoyed and frightened at your intrusion.
+~
+2 32768 -500 A 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 37
+-1 -1 2
+S
+
+~
+F
+
+~
+#4367
+troglodyte young~
+the young troglodyte~
+The young troglodyte is annoying the adults here.
+~
+It ceases all such activity when you enter, and attacks you dutifully.
+~
+2 32768 -100 A 0
+8 13 13 8d8+19 1d8+4
+-1 1600 3000 37
+-1 -1 1
+S
+
+~
+F
+
+~
+#4368
+troglodyte infant~
+the infant troglodyte~
+The infant troglodyte is here, waddling around and acting cute.
+~
+It's too young to understand the concept of killing.
+~
+2 32768 0 A 0
+4 17 17 13 1d8+0
+-1 800 400 37
+-1 -1 2
+S
+
+~
+F
+
+~
+#4369
+yeti beast~
+the yeti~
+A huge ape-like beast covered in white fur leaps to the attack!
+~
+The yeti is a big, white, furry animal with very sharp claws and very
+long fangs. The yeti seems impervious to the icy cold.
+~
+34 0 -200 A 0
+8 13 13 8d8+19 1d8+4
+-1 0 3000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#4370
+lieutenant trog troglodyte~
+the troglodyte lieutenant~
+The chief's lieutenant snarls and attacks.
+~
+He hopes to impress his leader with your swift destruction.
+~
+35 32768 -500 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 37
+-1 -1 1
+P
+troguard
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#4371
+troglodyte clansman~
+the troglodyte clansman~
+The troglodyte clansman jumps up from his nap with a yell!
+~
+He doesn't seem to like having been interrupted.
+~
+6 32768 -500 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 37
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#4350
+knife razor sharp~
+a knife~
+A small, razor sharp knife lies here.
+~
+~
+5 0 24577 0
+0 5 1 11
+1 1000 500
+A
+38 15
+#4351
+axe battle battleaxe~
+a battle axe~
+A battle axe lies here.
+~
+~
+5 64 8193 105
+0 1 10 5
+15 2000 1000
+A
+40 1
+#4352
+mace~
+a mace~
+A mace lies here.
+~
+~
+5 64 8193 0
+0 2 4 4
+1 2000 1000
+A
+40 1
+#4353
+flail~
+a flail~
+A flail lies here.
+~
+~
+5 64 8193 97
+0 1 7 6
+1 600 300
+A
+40 1
+#4354
+mace morning star~
+a morning star~
+A morning star lies here.
+~
+~
+5 64 8193 97
+0 2 6 6
+15 60 10
+#4355
+bracelet silver~
+a glinting silver bracelet~
+a glinting hoop of silvery metal is here
+~
+~
+9 64 4097 0
+0 0 0 0
+5 5000 1500
+A
+17 -5
+#4356
+sword small~
+a small sword~
+A small sword lies here.
+~
+~
+5 0 8193 0
+0 1 6 1
+4 80 10
+#4357
+sword long~
+a long sword~
+A long sword has been left here.
+~
+~
+5 0 8193 0
+0 1 8 3
+6 250 35
+#4358
+battle axe~
+a battle axe~
+A battle axe rests here
+~
+~
+5 0 8193 0
+0 1 10 5
+10 500 1
+#4359
+breast plate~
+a breast plate~
+A breast plate is lying on the ground.
+~
+~
+9 0 9 73
+7 7 0 0
+32 2000 250
+#4360
+chain mail shirt~
+a chain mail shirt~
+A chain mail shirt is lying on the ground.
+~
+~
+9 0 9 73
+5 5 0 0
+16 450 60
+#4361
+shield wooden~
+a shield~
+A small wooden shield is lying on the ground.
+~
+~
+9 0 513 65
+5 5 0 0
+3 50 10
+#4362
+jacket tough leather~
+a leather jacket~
+A tough leather jacket is lying on the ground.
+~
+~
+9 0 9 65
+1 1 0 0
+6 30 5
+#4363
+jacket scale mail~
+a scale mail jacket~
+A scale mail jacket is lying on the ground.
+~
+~
+9 0 9 73
+4 4 0 0
+28 250 40
+#4364
+bronze breast plate~
+a bronze breast plate~
+A bronze breast plate is lying on the ground.
+~
+~
+9 0 9 73
+6 6 0 0
+29 550 75
+#4365
+helmet bronze~
+a bronze helmet~
+A bronze helmet is lying on the ground.
+~
+~
+9 0 17 73
+5 5 0 0
+4 150 20
+#4366
+cap leather~
+a leather cap~
+A leather cap is lying on the ground.
+~
+~
+9 0 17 65
+1 1 0 0
+2 5 1
+#4367
+steel helm~
+a steel helm~
+A steel helm is lying here on the ground.
+~
+~
+9 0 17 73
+7 7 0 0
+8 500 70
+#4368
+chain helm~
+a chain helm~
+A chain helm is lying here on the ground.
+~
+~
+9 0 17 73
+5 5 0 0
+5 100 15
+#4369
+helm leather~
+a leather helm~
+A leather helm is lying on the ground.
+~
+~
+9 0 17 65
+1 1 0 0
+3 50 8
+#4370
+leggings bronze~
+a pair of bronze leggings~
+A pair of bronze leggings is lying on the ground.
+~
+~
+9 0 33 73
+6 6 0 0
+4 100 16
+#4371
+pants leather~
+a pair of leather pants~
+A pair of leather pants is lying on the ground.
+~
+~
+9 0 33 0
+1 1 0 0
+2 5 1
+#4372
+plate leggings~
+a pair of plate leggings~
+A pair of plate leggings is lying here on the ground.
+~
+~
+9 0 33 73
+7 7 0 0
+8 500 70
+#4373
+chain leggings~
+a pair of chain leggings~
+A pair of chain leggings is lying here on the ground.
+~
+~
+9 0 33 73
+5 5 0 0
+3 50 8
+#4374
+pants studded leather~
+a pair of studded leather pants~
+A pair of studded leather pants is lying on the ground.
+~
+~
+9 0 33 65
+3 3 0 0
+3 50 8
+#4375
+sleeves bronze~
+a pair of bronze sleeves~
+A pair of bronze sleeves is lying on the ground.
+~
+~
+9 0 257 73
+6 6 0 0
+4 100 16
+#4376
+sleeves leather~
+a pair of leather sleeves~
+A pair of leather sleeves is lying on the ground.
+~
+~
+9 0 257 65
+1 1 0 0
+2 5 1
+#4377
+sleeves chain~
+a pair of chain sleeves~
+a pair of chain sleeves is lying on the ground.
+~
+~
+9 0 257 73
+5 5 0 0
+3 50 7
+#4378
+sleeves plate~
+a pair of plate sleeves~
+a pair of plate sleeves is lying here.
+~
+~
+9 0 257 73
+7 7 0 0
+8 500 70
+#4379
+sleeves studded leather~
+a pair of sleeves~
+A pair of studded leather sleeves is lying on the ground.
+~
+~
+9 0 257 65
+3 3 0 0
+3 50 8
+#4380
+two two-handed sword~
+a two-handed sword~
+A two-handed sword lies here
+~
+~
+5 536870912 8193 0
+0 3 5 3
+30 850 150
+#4381
+morning star morningstar~
+a morningstar~
+A small spiked metal ball connected to a rod by links of chain lies
+here.
+~
+~
+5 0 8193 0
+0 2 6 6
+5 200 50
+#4382
+awl pike awl-pike~
+an awl-pike~
+An awl pike lies here.
+~
+~
+5 536870912 8193 0
+0 1 12 1
+3 500 100
+#4383
+bardiche~
+a bardiche~
+A bardiche lies here.
+~
+~
+5 536870912 8193 0
+0 2 6 1
+4 600 110
+#4384
+bec corbin~
+a bec de corbine~
+A bec de corbine lies here.
+~
+~
+5 536870912 8193 0
+0 1 8 1
+3 160 50
+#4385
+fauchard~
+a fauchard~
+A fauchard lies here.
+~
+~
+5 0 8193 0
+0 1 8 1
+3 100 20
+#4386
+glaive~
+a glaive~
+A glaive lies here.
+~
+~
+5 536870912 8193 0
+0 1 10 5
+3 120 20
+#4387
+guisarme~
+a guisarme~
+A guisarme lies here.
+~
+~
+5 536870912 8193 0
+0 2 4 4
+4 100 20
+#4388
+sickle~
+a sickle~
+A sickle lies here.
+~
+~
+5 0 8193 0
+0 1 4 3
+1 50 10
+#4389
+bastard two sword~
+a two-handed bastard sword~
+A two handed bastard sword lies here.
+~
+~
+5 536870912 8193 0
+0 2 8 0
+18 1000 400
+#4390
+rapier~
+a rapier~
+A rapier lies here.
+~
+~
+5 0 8193 0
+0 2 7 3
+10 1000 300
+#4391
+banded mail~
+a suit of banded mail~
+A suit of banded mail lies here.
+~
+~
+9 0 9 73
+8 8 0 0
+25 4000 800
+#4392
+brigandine~
+a suit of brigandine~
+A suit of brigandine lies here.
+~
+~
+9 0 9 73
+7 7 0 0
+20 2400 420
+#4393
+field plate~
+a suit of field plate~
+A suit of field plate lies here.
+~
+~
+9 0 9 73
+12 12 0 0
+28 8000 1000
+#4394
+splintmail splint mail~
+a suit of splintmail~
+A suit of splintmail aromr lies here.
+~
+~
+9 0 9 65
+4 4 0 0
+5 400 100
+A
+34 -10
+A
+35 -10
+#4395
+splinted shield~
+a splinted shield~
+A splinted shield lies here.
+~
+~
+9 0 513 0
+10 10 0 0
+8 75 17
+#4396
+buckler shield~
+a buckler~
+A buckler lies here.
+~
+~
+9 0 513 0
+10 10 0 0
+6 1000 500
+A
+17 -10
+#4397
+jacket leather~
+a leather jacket~
+A leather jacket lies here.
+~
+~
+9 0 9 0
+2 2 0 0
+6 30 5
+#4398
+sleeves leather~
+a pair of leather sleeves~
+A pair of leather sleeves lies here.
+~
+~
+9 0 257 0
+1 1 0 0
+2 5 1
+#4399
+studded leather jacket~
+a studded leather jacket~
+A studded leather jacket lies here.
+~
+~
+9 0 9 65
+3 3 0 0
+10 150 20
+#4400
+studded leather sleeves~
+a pair of studded leather sleeves~
+A pair of studded leather sleeves lies here.
+~
+~
+9 0 257 65
+4 4 0 0
+3 50 8
+#4401
+studded leather pants~
+a pair of studded leather pants~
+A pair of studded leather pants lies here.
+~
+~
+9 0 33 65
+4 4 0 0
+3 50 8
+#4402
+leather shield~
+a leather shield~
+A leather shield lies here.
+~
+~
+9 0 513 0
+6 6 0 0
+3 50 10
+#4403
+helmet metal~
+a metal helmet~
+A metal helmet in here.
+~
+~
+9 0 16401 73
+7 7 0 0
+10 5000 1000
+A
+25 -2
+#4404
+longsword commoner~
+A commoner's longsword~
+A commoner's longsword made of adamantite has been left here.
+~
+slash~
+5 0 8193 0
+0 1 8 3
+2 2000 700
+A
+18 1
+A
+19 1
+#4405
+longsword noble~
+A noble's longsword~
+A drow noble's longsword made of adamantite lies here
+~
+slash~
+5 0 8193 0
+0 1 8 3
+2 7000 3500
+A
+40 2
+#4406
+leggings iron~
+A set of iron leggings~
+A set of iron leggings lie here unattended.
+~
+~
+9 0 33 0
+10 10 0 0
+10 5400 900
+A
+18 3
+A
+2 3
+#4407
+shield large~
+a large round shield~
+A large round shield has been left here.
+~
+~
+9 0 513 73
+15 15 0 0
+10 100 8
+#4408
+short sword of speed~
+a Short sword of Speed~
+a Short sword of Speed lies here.
+~
+~
+5 65 8193 0
+0 1 6 1
+6 12000 6000
+A
+18 3
+A
+2 1
+#4409
+dwarven hammer~
+a hammer~
+There is a dwarven hammer laying here.
+~
+~
+5 0 8193 0
+0 1 9 6
+3 1750 375
+#4410
+mace large~
+the large mace~
+A large mace lies here.
+~
+~
+5 64 8193 0
+0 1 6 7
+10 1000 200
+A
+19 2
+#4411
+mace small~
+the small mace~
+a small mace has been left here.
+~
+crush~
+5 64 8193 0
+0 1 6 7
+6 600 100
+A
+19 1
+#4412
+helmet large~
+a large helmet~
+There is a large helmet on the floor.
+~
+~
+9 64 17 73
+15 15 0 0
+5 1000 500
+#4413
+plates leg~
+some leg plates~
+On the floor you see some leg plates.
+~
+~
+9 325 33 1610612843
+15 15 0 0
+10 12500 5000
+#4414
+spiked helm~
+a spiked helm~
+A helm with a large spike in the top, is abandoned here
+~
+~
+9 0 17 107
+10 10 0 0
+8 3500 1000
+A
+19 1
+#4415
+drow chain shirt~
+A drow chain shirt~
+A drow chain shirt lies here
+~
+~
+9 64 9 0
+8 8 0 0
+5 8000 2000
+A
+17 -10
+#4416
+plate armor~
+a suit of full platemail~
+A suit of full platemail.
+~
+~
+9 0 9 73
+10 10 0 0
+50 11000 9575
+A
+14 -40
+#4417
+scalemail sleeves~
+scalemail sleeves~
+A pair of scalemail sleeves.
+~
+~
+9 0 257 73
+5 5 0 0
+10 200 30
+A
+14 -5
+#4418
+scalemail leggings~
+scalemail leggings~
+A pair of scalemail leggings.
+~
+~
+9 0 33 73
+5 5 0 0
+10 300 40
+A
+14 -5
+#4419
+shield chartreuse rose~
+the shield of the chartreuse rose~
+The shield of the chartreuse rose is collecting dust here.
+~
+~
+9 0 513 2684354633
+8 8 0 0
+5 5000 800
+A
+17 -20
+#4420
+bone sword~
+a bone sword~
+A two handed bone sword is lying on the ground.
+~
+~
+5 0 8193 0
+0 2 5 7
+17 4560 2355
+#4421
+metal plate breast~
+a metal breast plate~
+A metal breast plate is lying on the ground.
+~
+~
+9 0 9 73
+7 7 0 0
+32 2000 250
+#4422
+leggings metal~
+a pair of metal leggings~
+A pair of metal leggings are lying here on the ground.
+~
+~
+9 0 33 73
+7 7 0 0
+8 500 70
+#4423
+metal sleeves~
+a pair of metal sleeves~
+a pair of metal sleeves is lying here.
+~
+~
+9 0 257 73
+7 7 0 0
+8 500 70
+#4424
+shield blue iron~
+blue-tinted iron shield~
+A large, blue-tinted iron shield has been left here.
+~
+~
+9 0 513 73
+15 15 0 0
+10 100 8
+#4425
+axe large~
+a large axe~
+A large axe lies on the ground here.
+~
+~
+5 64 8193 0
+0 1 10 3
+20 3000 3300
+A
+18 1
+A
+19 1
+#4426
+spear long~
+a long spear~
+A spear lies thrown on the ground here..
+~
+~
+5 0 8193 0
+0 2 5 13
+10 300 980
+#4427
+metallic shield~
+a metallic shield~
+A metallic shield has been dropped here.
+~
+~
+9 33554432 513 73
+5 5 0 0
+6 6000 3000
+A
+1 1
+A
+24 -2
+A
+17 -30
+#4428
+collar dog~
+collar~
+a leather spiked collar sits here.
+~
+~
+9 0 4101 0
+8 8 0 0
+2 1000 2000
+A
+17 -10
+A
+40 1
+#4429
+sticky spider web~
+The sticky spider web~
+There are sticky spider webs all over the roof, with drained corpses
+inside.  The corpses look like those of troglodtyes, tunnel rats, and
+adventurers like yourselves.  You might be able to pull a couple of them
+out.
+~
+~
+15 0 0 0
+500 5 -1 0
+50 1000 1000
+#4430
+troglodyte corpse~
+The drained troglodyte corpse~
+There is a corpse of a troglodyte here.
+~
+~
+15 0 1 0
+150 0 -1 0
+80 1 1
+#4431
+elf corpse~
+The corpse of an elven adventurer~
+An elven adventurer's corpse, covered with bite marks, is here.  It has
+been slightly drained of blood.  Apparently the cave spiders didn't like
+the taste of elven blood very much.  It is fully equipped.
+~
+~
+15 0 1 0
+200 0 -1 0
+100 1 1
+#4432
+mahogany bow~
+a strong mahogany bow~
+A solid bow made of mahogany lies here.
+~
+~
+5 0 8193 99
+0 1 6 4
+11 1000 750
+A
+18 1
+#4433
+apron~
+the cook's apron~
+A checkered cook's apron is here
+~
+It is an apron. It has grease stains on it, and smells bad.
+~
+11 0 12 511
+2 2 0 0
+3 0 -1
+A
+1 12
+#4434
+pot black iron~
+a huge black iron pot~
+A pot big enough to feed an army is here.
+~
+It is hot, and covered with scratches. It must be two inches thick!
+~
+15 0 0 0
+4000 0 -1 0
+700 500 500
+#4435
+brown liquid~
+some murky brown liquid~
+Some murky brown liquid
+~
+~
+12 0 0 0
+0 0 0 0
+50 1 1
+#4436
+paladin shield antique~
+An Antique Golden Shield~
+An antique golden shield shield rests here, bearing the insignia of the
+guild of paladins.
+~
+~
+9 257 513 1610612736
+13 13 0 0
+5 10000 5000
+A
+4 1
+A
+25 1
+#4437
+skull cave fisher~
+a beaten up cave fisher skull~
+The beaten up skull of a cave fisher hangs from a peg on the wall here.
+~
+~
+12 16 16385 2147483648
+0 0 0 0
+30 1000 1000
+A
+28 512
+#4438
+ball sphere crystal~
+a small crystal sphere~
+There is a small crystal sphere here, glowing brightly.
+~
+~
+1 65 81921 1610612750
+0 0 -1 0
+2 5000 3000
+A
+29 33554432
+#4439
+cart small~
+the small wooden cart~
+A small wooden cart is here.
+~
+~
+15 0 1 0
+1000 0 0 0
+500 1 1
+#4440
+sword broken greatsword~
+a broken greatsword~
+One half of a broken greatsword lies here on the floor.
+~
+~
+5 0 8193 0
+0 1 3 3
+3 100 100
+#4441
+helmet dull grey~
+a dull grey helmet~
+A dull grey helmet rests here, surveying the room.
+~
+~
+9 192 17 0
+7 7 0 0
+8 1000 500
+A
+29 1
+#4442
+case trophy~
+the trophy case~
+A large trophy case is here.
+~
+~
+15 0 0 0
+250 13 4443 0
+0 0 0
+#4443
+key bone~
+a small bone~
+A very small bone rests here, almost unnoticably.
+~
+~
+18 32 16385 0
+1 0 0 0
+1 0 -1
+#4444
+quarter staff~
+A quarterstaff~
+A solid quarterstaff, finely cut, is sitting here.
+~
+~
+5 0 8193 0
+0 1 6 7
+3 45 20
+#4445
+boots sneaking~
+Boots of sneaking~
+You see a pair of fine leather boots sitting here, very silently.
+~
+~
+9 0 65 503
+8 0 0 0
+2 1800 990
+A
+34 3
+A
+35 1
 #ZONE
 #212
 Troglodyte Caves~
@@ -3409,3 +3409,4 @@ P 3     4438     3     4442    ; crystal sphere
 P 4     4441     3     4442    ; helmet
 M 0     4369     3     4407    ; yeti
 S
+#SHOPS
