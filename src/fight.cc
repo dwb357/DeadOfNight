@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/07/27 08:03:23 $
-*  $Revision: 1.267 $
+*  $Date: 2002/07/27 08:28:31 $
+*  $Revision: 1.268 $
 */
 
 #include "system.h"
@@ -756,6 +756,7 @@ void stop_fighting(char_data *ch) {
         }
     }
     ch->fighting = 0;
+    ch->ordered_by = 0;
 
     if((victim = FindChar(ch->binding))) {
         victim->binded_by=0;
@@ -3780,6 +3781,8 @@ void player_kill(char_data* vict, char_data* killer) {
     if(IS_PC(killer))
         SET_BIT(killer->flags, PLR_PKILLER);
     else if((master = FindChar(killer->master)) && IS_PC(master))
+        SET_BIT(master->flags, PLR_PKILLER);
+    else if((master = FindChar(killer->ordered_by)) && IS_PC(master))
         SET_BIT(master->flags, PLR_PKILLER);
 }
 

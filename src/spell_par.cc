@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/29 08:06:20 $
-*  $Revision: 1.67 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:18 $
+*  $Revision: 1.68 $
  ************************************************************************* */
 
 #include "system.h"
@@ -284,6 +284,8 @@ void stop_follower(char_data *ch, bool expire) {
             FALSE, ch, 0, master, TO_ROOM);
         act("$n no longer follows you!",
             FALSE, ch, 0, master, TO_VICT);
+        if(!ch->fighting)
+            ch->ordered_by=0;
 
         if(!expire)
             bit_affect_from_char(ch, AFF_CHARM);

@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:19 $
-*  $Revision: 1.90 $
+*  $Author: smith $
+*  $Date: 2002/06/28 02:46:46 $
+*  $Revision: 1.91 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -581,6 +581,7 @@ public:
 
     GAMEDATA master;		// Who is char following?
     GAMEDATAS followers;	// who's following us
+    GAMEDATA ordered_by;	// who ordered us to do stuff?
 
     dword rent_cost;		/* cost of last offer... */
 

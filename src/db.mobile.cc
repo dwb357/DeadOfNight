@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/06/07 22:01:49 $
-*  $Revision: 1.86.2.4 $
+*  $Date: 2002/06/12 08:32:11 $
+*  $Revision: 1.87 $
  */
 
 #include "system.h"
@@ -786,6 +786,7 @@ void char_data::clear(void) {
     curr = 0;
 
     master = 0;
+    ordered_by = 0;
 
     rent_cost = 0;
 

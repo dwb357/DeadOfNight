@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:15 $
-*  $Revision: 1.36.2.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:10 $
+*  $Revision: 1.37 $
  ************************************************************************* */
 
 #include "system.h"
@@ -108,6 +108,7 @@ static void order_follower(char_data* ch,
     else {
         snprintf(buf, sizeof(buf), "$N orders you to '%s'", command);
         act(buf, FALSE, victim, 0, ch, TO_CHAR);
+        victim->ordered_by=ch->Ident();
         BEGIN_ACTOR(victim) {
             command_interpreter(victim, command, 1);
         }
