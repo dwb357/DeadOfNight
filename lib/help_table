@@ -1269,8 +1269,8 @@ Here is a list of possible fields for 'set':
    compact      | toggle whether you receive the blank line after
                 | screen output
    echo         | toggle whether your commands are echoed to you
-   wimpy        | set the level at which you automatically flee
-   flee         | toggle whether or not you automatically flee
+   flee         | set the level at which you automatically flee
+   wimpy        | toggle whether or not you automatically flee
    display      | set your prompt with this
    aggressive   | toggle whether you are aggressive to aggressive mobs
    color        | toggle whether you use ANSI color
