@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/17 02:35:07 $
-*  $Revision: 1.166 $
+*  $Date: 2000/01/17 19:59:54 $
+*  $Revision: 1.167 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1848,21 +1848,19 @@ void do_set(COMMAND_ARGS)
 	    return;
 	}
 
-	if (!IS_NPC(mob)) {
-	    if (GET_TRUST(mob) > GET_TRUST(ch) && (ch != mob)) {
-		send_to_char(GET_NAME(ch), mob);
-		send_to_char(" just tried to change your level.\n\r",mob);
-		return;
-	    }
-	} else {
-	    GET_LEVEL(mob, parm2) = parm;
+	if (IS_PC(mob) && (GET_TRUST(mob) > GET_TRUST(ch) && (ch != mob)))
+	{
+	    print_ch(ch, "%s just tried to change your level.\n\r", mob);
 	    return;
 	}
 
-	if(parm2 == -1) {
+	if(parm2 == -1) 
+	{
 	    for (parm2 = 0; parm2 <= MAX_LEVEL_IND; parm2++)
 		GET_LEVEL(mob, parm2) = parm;
-	} else	GET_LEVEL(mob, parm2) = parm;
+	}
+	else
+	    GET_LEVEL(mob, parm2) = parm;
 
 	SET_MAX_LEVEL(mob);
 	SET_MOB_LEVEL(mob);
