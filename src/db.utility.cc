@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/03 00:10:10 $
-*  $Revision: 1.13 $
+*  $Date: 1997/09/30 01:33:54 $
+*  $Revision: 1.15 $
 */
 
 #include "config.h"
@@ -30,18 +30,17 @@ struct index_data *generate_indices(FILE *fl, int *top, const char* type)
   
     rewind(fl);
   
+    CREATE(index, struct index_data, bc + 1);
+
     while (fgets(buf, sizeof(buf), fl))
     {
 	if (*buf == '#')
 	{
 	    virt = atoi(buf + 1);
 	    
-	    if (!index)		/* first cell */
-		CREATE(index, struct index_data, bc + 1);
-	    else if (virt >= bc)
+	    while(virt >= bc)
 	    {
-		bc = virt + 1000;
-		bc -= bc % 1000;
+		bc = (virt / 1000 + 1) * 1000;
 		RECREATE(index, struct index_data, bc + 1);
 	    }
 
