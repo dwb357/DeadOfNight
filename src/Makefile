@@ -1,9 +1,9 @@
 #
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
-#  $Author: dwb $
-#  $Date: 1996/06/03 19:13:00 $
-#  $Revision: 1.35 $
+#  $Author: egreen $
+#  $Date: 1996/06/08 22:41:58 $
+#  $Revision: 1.36 $
 #
 
 C = cc
@@ -52,6 +52,7 @@ DB_C = \
 	actor.$C \
 	array.$C \
 	constants.$C \
+	db.game.$C \
 	db.mobile.$C \
 	db.object.$C \
 	db.player.$C \

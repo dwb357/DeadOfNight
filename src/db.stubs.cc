@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:31 $
-*  $Revision: 1.12 $
+*  $Author: dwb $
+*  $Date: 1996/05/19 05:06:26 $
+*  $Revision: 1.13 $
 */
 
 #include "config.h"
@@ -299,3 +299,7 @@ struct obj_data* get_obj_num(int id)
 {
     return 0;
 }
+
+int obj_data::cmd_interp(char *arg) { return 0; };
+int char_data::cmd_interp(char *arg) { return 0; };
+int room_data::cmd_interp(char *arg) { return 0; };
