@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/10 03:45:07 $
-*  $Revision: 1.12.2.1 $
+*  $Date: 1997/06/25 06:22:01 $
+*  $Revision: 1.16 $
 */
 #include "config.h"
 
@@ -90,11 +90,7 @@ void do_hypnosis (struct char_data *ch, char *argument, int command)
 	act ("$n hypnotizes $N.",TRUE,ch,0,victim,TO_ROOM);
 	act ("You are hypnotized by $n.",TRUE,ch,0,victim,TO_VICT);
 	act ("You hypnotize $N.",TRUE,ch,0,victim,TO_CHAR);
-	if (!IS_PC(victim))
-	    fix_mob_bits(victim);
-	if (victim->master)
-	    stop_follower(victim, NULL, 0);
-	add_follower (victim,ch);
+
 	MakeCharmed(ch, victim, GET_MAX_LEVEL(ch), SKILL_HYPNOSIS, 0);
     }
 
@@ -459,13 +455,10 @@ void do_phantasmal_killer (struct char_data *ch, char *argument, int command)
     }
  
     char_to_room (killer,ch->in_room);
-    fix_mob_bits(killer);
 
     act ("You've summoned $N from the spirit world!\n\r",FALSE,ch,0,killer,TO_CHAR);
     act ("$n summons $N from the spirit world!",TRUE,ch,0,killer,TO_ROOM);
 
-    
-    add_follower (killer,ch);
     MakeCharmed(ch, killer, GET_MAX_LEVEL(ch), SKILL_PHANTASMAL, -4);
 
     killer->hitroll=killer->damroll=GET_MAX_LEVEL(ch)/5;

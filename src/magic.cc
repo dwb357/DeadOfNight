@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/14 23:37:39 $
-*  $Revision: 1.59.2.1 $
+*  $Date: 1997/06/25 06:21:57 $
+*  $Revision: 1.63 $
 ************************************************************************* */
 
 #include "config.h"
@@ -100,6 +100,14 @@ struct affected_type* MakeAffect(struct char_data* caster,
 void MakeCharmed(struct char_data* caster, struct char_data* victim,
 		 int level, int spell_type, int bonus)
 {
+    if (!IS_PC(victim))
+	fix_mob_bits(victim);
+
+    if (victim->master)
+	stop_follower(victim, NULL, 0);
+
+    add_follower(victim, caster);
+
 /* create and initialize the affect */
     MakeAffect(caster, victim, SPELL_TYPE_SPELL,
 	       spell_type, 0, 0, AFF_CHARM,
@@ -111,7 +119,7 @@ void MakeCharmed(struct char_data* caster, struct char_data* victim,
 
     /* make sure the charmee doesn't still hate the charmer */
     if(!IS_PC(victim))
-      RemHated(victim, caster);
+	RemHated(victim, caster);
 
     if(victim->fighting == caster->myIdent)
 	stop_fighting(victim);
@@ -1328,8 +1336,6 @@ void spell_resurrection(byte level, struct char_data *ch, int type,
       else
       {
 	MakeCharmed(ch, victim, level, SPELL_RESURRECTION, -4);
-	fix_mob_bits(victim);
-	add_follower(victim, ch);
       }
 
       IS_CARRYING_W(victim) = 0;
@@ -2410,9 +2416,6 @@ void spell_monsum(byte level, struct char_data *ch, int type,
     act("$n waves $s hand, and $N appears!", FALSE, ch, 0, victim, TO_ROOM);
     act("You wave your hand, and $N appears!", FALSE, ch, 0, victim, TO_CHAR);
 
-    fix_mob_bits(victim);
-    add_follower(victim, ch);
-
     /* make the pet charmed */
     MakeCharmed(ch, victim, level, SPELL_MONSUM, -4);
 
@@ -2430,9 +2433,6 @@ void spell_ansum(byte level, struct char_data *ch, int type,
   act("$n waves $s hand, and summons $N from the wilds!",
       FALSE,ch,0,victim,TO_ROOM);
   act("You summon $N from the wilds!",FALSE,ch,0,victim,TO_CHAR);
-
-  fix_mob_bits(victim);
-  add_follower(victim, ch);
 
   /* make the pet charmed */
   MakeCharmed(ch, victim, level, SPELL_ANSUM, -4);
@@ -2582,12 +2582,10 @@ void spell_conjure_elemental(byte level, struct char_data *ch, int type,
   extract_obj(obj);
   char_to_room(victim, ch->in_room);
   act("The cloud quickly dissipates revealing $n!",TRUE,victim,0,0,TO_ROOM);
-  fix_mob_bits(victim);
   victim->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
   GET_MAX_LEVEL(victim) = GetMaxLevel(victim);
   victim->max_hit = victim->hit = dice(GET_MAX_LEVEL(ch), 20);
   victim->exp = 0;
-  add_follower(victim, ch);
 
   /* charm elemental for a while */
   MakeCharmed(ch, victim, level, SPELL_CONJURE_ELEMENTAL, -4);
@@ -2756,12 +2754,6 @@ void spell_charm(byte level, struct char_data *ch, int type,
 
   act("You are just overwhelmed by $n's charming personality.",FALSE,ch,0,victim,TO_VICT);
   act("$n is just charmed to pieces.", FALSE, victim, 0, 0, TO_ROOM);
-
-  if (!IS_PC(victim))
-    fix_mob_bits(victim);
-  if (victim->master)
-    stop_follower(victim, NULL, 0);
-  add_follower(victim, ch);
 
   MakeCharmed(ch, victim, level, SPELL_CHARM, 0);
 }
