@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/12/07 04:53:21 $
-*  $Revision: 1.50 $
+*  $Date: 1997/02/18 07:46:00 $
+*  $Revision: 1.51 $
 */
 
 #include "config.h"
@@ -414,14 +414,15 @@ int MidgaardCitizen(struct char_data* targ, struct char_data *ch,
 	if(!AWAKE(targ) && check_soundproof(targ))
 	{
 	    if (number(0,18) == 0)
+	    {
 		act("$n shouts 'Guards! Help me! Please!'", 
 		    TRUE, targ, 0, 0, ACT_TO_ZONE);
+		CallForGuard(targ, ch, 3, MIDGAARD);
+	    }
 	    else
 		act("$n shouts 'Guards!  Help me! Please!'",
 		    TRUE, targ, 0, 0, TO_ROOM);
 	}
-
-	CallForGuard(targ, ch, 3, MIDGAARD);
 	break;
     }
 
@@ -865,8 +866,6 @@ int citizen(struct char_data* targ, struct char_data *ch,
     {
 	if (number(0,18) == 0)
 	{
-	    print_log("%s screaming for help in room %d",
-		      GET_NAME(targ), targ->in_room);
 	    act("$n shouts 'Guards! Help me! Please!'", 
 		TRUE, targ, 0, 0, ACT_TO_ZONE);
 	}
@@ -969,16 +968,13 @@ int cityguard(struct char_data* targ, struct char_data *ch,
 	{
 	    if (number(0,20) == 0)
 	    {
-		print_log("%s screaming for help in room %d",
-			  GET_NAME(targ), targ->in_room);
 		act("To me, my fellows! I am in need of thy aid!",
 		    TRUE, targ, 0, 0, ACT_TO_ZONE);
+		CallForGuard(targ, FindChar(targ->fighting), 3, MIDGAARD);
 	    }
 	    else
 		act("$n shouts 'To me, my fellows! I need thy aid!'", 
 		    TRUE, targ, 0, 0, TO_ROOM);
-    
-	    CallForGuard(targ, FindChar(targ->fighting), 3, MIDGAARD);
 	}
     }
     
@@ -1602,17 +1598,14 @@ int SultanGuard(struct char_data* targ, struct char_data *ch,
     case occurCombat:
 	if (AWAKE(targ) && !check_soundproof(targ)) {
 	    if (number(0,20) == 0) {
-		print_log("%s screaming for help in room %d",
-			  GET_NAME(targ), targ->in_room);
+		if (targ->fighting)
+		    CallForGuard(targ, ch, 3, NEWTHALOS);
 		act("$n shouts 'To me, my fellows! I am in need of thy aid!'", 
 		    TRUE, targ, 0, 0, ACT_TO_ZONE);
 	    } else {
 		act("$n shouts 'To me, my fellows! I need thy aid!'", 
 		    TRUE, targ, 0, 0, TO_ROOM);
 	    }
-    
-	    if (targ->fighting)
-		CallForGuard(targ, ch, 3, NEWTHALOS);
 	}
 	break;
 
@@ -1673,17 +1666,14 @@ int MordGuard(struct char_data* targ, struct char_data *ch,
     case occurCombat:
 	if (!check_soundproof(targ)) {
 	    if (number(0,20) == 0) {
-		print_log("%s screaming for help in room %d",
-			  GET_NAME(targ), targ->in_room);
 		act("$n shouts 'To me, my fellows! I am in need of thy aid!'",
 		    TRUE, targ, 0, 0, TO_ROOM);
+		if (targ->fighting)
+		    CallForGuard(targ, FindChar(targ->fighting), 3, MORDILNIA);
 	    } else {
 		act("$n shouts 'To me, my fellows! I need thy aid!'", 
 		    TRUE, targ, 0, 0, TO_ROOM);
 	    }
-    
-	    if (targ->fighting)
-		CallForGuard(targ, FindChar(targ->fighting), 3, MORDILNIA);
 	}
 	break;
 	
