@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/09 03:20:15 $
-*  $Revision: 1.38 $
+*  $Date: 1998/01/22 03:31:13 $
+*  $Revision: 1.39 $
 */
 
 #include "config.h"
@@ -407,19 +407,28 @@ public:
 	// figure out how much it'll be
 	OfferChar(NULL, ch, &cost, targ->number, 0, &mRate);
     
+	if (cost.no_carried > mLimit)
+	{
+	    char buf[256];
+	    print_ch(ch, "You can only store %d items but have %d items.",
+		    mLimit, cost.no_carried);
+	    return TRUE;
+	}
+    
 	if(mFlags & bRentFree)
 	{
 	    if (cost.lims > mLimitedLimit)
 	    {
-		send_to_char("I'm sorry, but you have more than 22 \n\r", ch);
-		send_to_char("limited items.  Due to hoarding problems\n\r", ch);
-		send_to_char("I have been forced to restrict the houses\n\r", ch);
+		send_to_char("I'm sorry, but you have more than 22 \n\r"
+			     "limited items.  Due to hoarding problems\n\r"
+			     "I have been forced to restrict the houses\n\r",
+			     ch);
 		return TRUE;
 	    }
 
 	    if (cost.total_cost > mRentLimit)
 	    {
-		send_to_char("Only 1.0 million coins rent is free\n\r", ch);
+		send_to_char("Only 1 million coins rent is free\n\r", ch);
 		cost.total_cost -= 1000000;
 		print_ch(ch, "It will cost you %d coins per day\n\r",
 			 cost.total_cost);
@@ -571,7 +580,7 @@ public:
 		char buf[256];
 		sprintf(buf,
 			"$n tells you 'Sorry, but I can't store more than %d items.  You have %d items.",
-			MAX_OBJ_SAVE, cost.no_carried);
+			mLimit, cost.no_carried);
 		act(buf,FALSE,targ,0,ch,TO_VICT);
 		return TRUE;
 	    }
@@ -605,6 +614,16 @@ public:
 	    if(OfferChar(targ, ch, &cost, ch->in_room, TRUE, &mRate))
 		return TRUE;
 
+	    if (cost.no_carried > mLimit)
+	    {
+		char buf[256];
+		sprintf(buf,
+			"$n tells you 'Sorry, but I can't store more than %d items.  You have %d items.",
+			mLimit, cost.no_carried);
+		act(buf,FALSE,targ,0,ch,TO_VICT);
+		return TRUE;
+	    }
+    
 	    if(GET_GOLD(ch) < cost.total_cost)
 	    {
 		act("$n tells you 'You can't afford long-term rent now.'",
