@@ -229,7 +229,7 @@ void purge_objects(void)
     for(i = 0 ; i <= top_of_objt ; ++i)
     {
 	if(obj_index[i].proto)
-	    free_obj((struct obj_data*) obj_index[i].proto);
+	    delete obj_index[i].proto;
     }
     
     kill_index(obj_index, top_of_objt);

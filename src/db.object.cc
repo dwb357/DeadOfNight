@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:30 $
-*  $Revision: 1.25 $
+*  $Author: dwb $
+*  $Date: 1996/05/19 05:06:24 $
+*  $Revision: 1.26 $
 */
 
 #include "config.h"
@@ -72,18 +72,6 @@ void boot_objects(const char* file)
 	    unique_obj++;
 }
 
-/* create an object */
-struct obj_data *create_object(void)
-{
-    struct obj_data* obj;
-
-    CREATE(obj, struct obj_data, 1);
-    clear_object(obj);
-
-    obj_count++;
-    
-    return obj;
-}
 
 /* create a new instance of an object */
 struct obj_data* make_object(int nr, int type)
@@ -112,7 +100,7 @@ struct obj_data* make_object(int nr, int type)
     }
     
     if(obj_index[rl].proto)
-	obj = clone_object((struct obj_data*) obj_index[rl].proto);
+	obj = new obj_data((struct obj_data*) obj_index[rl].proto);
     else
 	obj = 0;
 
@@ -244,7 +232,7 @@ struct obj_data* parse_object(FILE* obj_f, int nr)
     int aff_cnt;
     int virt;
 
-    obj = create_object();
+    obj = new obj_data;
     bc = sizeof(struct obj_data);
     
     virt = virt_object(nr);
@@ -369,126 +357,6 @@ struct obj_data* parse_object(FILE* obj_f, int nr)
 #endif
     total_obc += bc;
     return (obj);  
-}
-
-/* make an exact duplicate of an object */
-struct obj_data* clone_object(struct obj_data* obj)
-{
-    struct obj_data* clone;
-    struct extra_descr_data* descr;
-    int i;
-    
-    clone = create_object();
-
-    /* copy important information */
-    clone->item_number = obj->item_number;
-    for(i = 0 ; i < 4 ; ++i)
-	clone->value[i] = obj->value[i];
-    clone->type_flag = obj->type_flag;
-    clone->wear_flags = obj->wear_flags;
-    clone->extra_flags = obj->extra_flags;
-    clone->rest_flags = obj->rest_flags;
-    clone->weight = obj->weight;
-    clone->cont_weight = obj->cont_weight;
-    clone->cost = obj->cost;
-    clone->cost_per_day = obj->cost_per_day;
-    clone->timer = obj->timer;
-    clone->level = obj->level;
-    for(i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
-	clone->affected[i] = obj->affected[i];
-    
-    /* it's nowhere yet */
-    clone->in_room = NOWHERE;
-    clone->carried_by = 0;
-    clone->eq_pos = -1;
-    clone->in_obj = 0;
-    clone->contains = 0;
-    clone->next_content = 0;
-    
-    /* copy strings */
-    clone->name = ss_share(obj->name);
-    clone->description = ss_share(obj->description);
-    clone->short_description = ss_share(obj->short_description);
-    clone->action_description = ss_share(obj->action_description);
-
-    /* null out res stuff */
-    clone->char_vnum = 0;
-    clone->char_name = 0;
-    
-    /* fix extra descriptions, if any */
-    clone->ex_description = 0;
-    for(descr = obj->ex_description ; descr ; descr = descr->next)
-    {
-	struct extra_descr_data* new_descr;
-	
-	CREATE(new_descr, struct extra_descr_data, 1);
-	new_descr->keyword = ss_share(descr->keyword);
-	new_descr->description = ss_share(descr->description);
-	new_descr->next = clone->ex_description;
-	clone->ex_description = new_descr;
-    }
-
-    /* copy the special procs */
-    SpecialProc** dest = &clone->specials;
-    for(SpecialProc* p = obj->specials ; p ; p = p->next)
-    {
-	SpecialProc* n;
-	
-	CREATE(n, SpecialProc, 1);
-	*n = *p;
-	
-	*dest = n;
-	dest = &n->next;
-    }
-    *dest = 0;
-    
-    return clone;
-}
-
-/* release memory allocated for an obj struct */
-void free_obj(struct obj_data *obj)
-{
-    struct extra_descr_data *ptr, *next_one;
-
-    obj_count--;
-    
-    ss_free(obj->name);
-    ss_free(obj->description);
-    ss_free(obj->short_description);
-    ss_free(obj->action_description);
-
-    for(ptr = obj->ex_description ; ptr ; ptr = next_one)
-    {
-	next_one = ptr->next;
-	ss_free(ptr->keyword);
-	ss_free(ptr->description);
-	FREE(ptr);
-    }
-
-    ss_free(obj->char_name);
-
-    /* make sure no dangling event pointers */
-    event_cancel(obj->sound_timer, 1);
-    event_cancel(obj->corpse_timer, 1);
-
-    /* free the special proc structures */
-    while(SpecialProc* proc = obj->specials)
-    {
-	obj->specials = proc->next;
-	FREE(proc);
-    }
-    
-    FREE(obj);
-}
-
-/* complete clear out an object */
-void clear_object(struct obj_data *obj)
-{
-    memset(obj, '\0', sizeof(struct obj_data));
-
-    obj->item_number = -1;
-    obj->in_room = NOWHERE;
-    obj->eq_pos = -1;
 }
 
 
@@ -621,7 +489,7 @@ void extract_obj(struct obj_data *obj)
     for( ; obj->contains; extract_obj(obj->contains)); 
     /* leaves nothing ! */
   
-    free_obj(obj);
+    delete obj;
 }
 
 struct obj_data *create_money( int amount )
@@ -635,7 +503,7 @@ struct obj_data *create_money( int amount )
 	exit(1);
     }
   
-    obj = create_object();
+    obj = new obj_data;
     CREATE(new_descr, struct extra_descr_data, 1);
   
     if(amount==1){
@@ -702,4 +570,148 @@ int getFreeAffSlot( struct obj_data *obj)
   slog("Error in getFreeAffSlot");
   return(-1); /* do a check for -1 when returning from the call */
   /* abort(); */
+}
+
+
+void obj_data::clear(void)
+{
+    myIdent = 0;
+    item_number = -1;
+    char_vnum = 0;
+    for(int i = 0; i < 4; i++)
+	value[i] = 0;
+    type_flag = 0;
+    eq_pos = -1;
+    level = 0;
+    wear_flags = 0;
+    extra_flags = 0;
+    weight = 0;
+    cont_weight = 0;
+    cost = 0;
+    cost_per_day = 0;
+    timer = 0;
+    rest_flags = 0;
+    
+    in_room = NOWHERE;
+    memset(affected, 0, sizeof(struct obj_affected_type) * MAX_OBJ_AFFECT);
+    
+    name = NULL;
+    description = NULL;
+    short_description = NULL;
+    action_description = NULL;
+    ex_description = NULL;
+    carried_by = NULL;
+    equipped_by = NULL;
+    
+    in_obj = NULL;
+    contains = NULL;
+    
+    next_content = NULL;
+    char_name = NULL;
+    corpse_timer = NULL;
+    sound_timer = NULL;
+
+    specials = NULL;
+}
+
+
+obj_data::obj_data(void)
+{
+    clear();
+    
+    obj_count++;
+}
+
+
+obj_data::obj_data(obj_data *obj)
+{
+    struct extra_descr_data* descr;
+    int i;
+    
+    clear();
+
+    /* copy important information */
+    item_number = obj->item_number;
+    for(i = 0 ; i < 4 ; ++i)
+	value[i] = obj->value[i];
+    type_flag = obj->type_flag;
+    wear_flags = obj->wear_flags;
+    extra_flags = obj->extra_flags;
+    rest_flags = obj->rest_flags;
+    weight = obj->weight;
+    cont_weight = obj->cont_weight;
+    cost = obj->cost;
+    cost_per_day = obj->cost_per_day;
+    timer = obj->timer;
+    level = obj->level;
+    for(i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
+	affected[i] = obj->affected[i];
+
+    /* copy strings */
+    name = ss_share(obj->name);
+    description = ss_share(obj->description);
+    short_description = ss_share(obj->short_description);
+    action_description = ss_share(obj->action_description);
+
+    /* fix extra descriptions, if any */
+    for(descr = obj->ex_description ; descr ; descr = descr->next)
+    {
+	struct extra_descr_data* new_descr;
+	
+	CREATE(new_descr, struct extra_descr_data, 1);
+	new_descr->keyword = ss_share(descr->keyword);
+	new_descr->description = ss_share(descr->description);
+	new_descr->next = ex_description;
+	ex_description = new_descr;
+    }
+
+    /* copy the special procs */
+    SpecialProc** dest = &specials;
+    for(SpecialProc* p = obj->specials ; p ; p = p->next)
+    {
+	SpecialProc* n;
+	
+	CREATE(n, SpecialProc, 1);
+	*n = *p;
+	
+	*dest = n;
+	dest = &n->next;
+    }
+    *dest = 0;
+
+    obj_count++;
+}
+
+
+obj_data::~obj_data(void)
+{
+    struct extra_descr_data *ptr, *next_one;
+
+    obj_count--;
+    
+    ss_free(name);
+    ss_free(description);
+    ss_free(short_description);
+    ss_free(action_description);
+
+    for(ptr = ex_description ; ptr ; ptr = next_one)
+    {
+	next_one = ptr->next;
+	ss_free(ptr->keyword);
+	ss_free(ptr->description);
+	FREE(ptr);
+    }
+
+    ss_free(char_name);
+
+    /* make sure no dangling event pointers */
+    event_cancel(sound_timer, 1);
+    event_cancel(corpse_timer, 1);
+
+    /* free the special proc structures */
+    while(SpecialProc* proc = specials)
+    {
+	specials = proc->next;
+	FREE(proc);
+    }
 }

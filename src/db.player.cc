@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:30 $
-*  $Revision: 1.41 $
+*  $Author: dwb $
+*  $Date: 1996/05/19 05:06:25 $
+*  $Revision: 1.42 $
  */
 
 
@@ -1656,7 +1656,7 @@ struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl)
   if((tmpl->item_number < 0) ||
      !(obj = make_object(tmpl->item_number, VIRTUAL)))
   {
-    obj = clone_object(tmpl);
+    obj = new obj_data(tmpl);
     obj->item_number = -1;
     obj_to_world(obj);
     print_log("%s: Made %s from whole cloth!",

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/19 22:41:30 $
-*  $Revision: 1.81 $
+*  $Date: 1996/04/22 01:31:03 $
+*  $Revision: 1.82 $
 */
 
 #include "config.h"
@@ -814,7 +814,7 @@ void make_corpse(struct char_data *ch)
     char buf[MAX_INPUT_LENGTH];
     int i, ADeadBody=FALSE;
   
-    corpse = create_object();
+    corpse = new obj_data;
   
     corpse->item_number = NOWHERE;
     corpse->in_room = NOWHERE;

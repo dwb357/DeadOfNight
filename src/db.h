@@ -5,9 +5,9 @@
 *  file: db.h , Database module.                          Part of DIKUMUD *
 *  Usage: Loading/Saving chars booting world.                             *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:29 $
-*  $Revision: 1.17 $
+*  $Author: dwb $
+*  $Date: 1996/05/20 07:10:13 $
+*  $Revision: 1.18 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -80,7 +80,6 @@ void completely_cleanout_room(struct room_data* rp);
 void cleanout_room(struct room_data* rp);
 void set_title(struct char_data* ch);
 void reset_zone(int zone, int init);
-void free_obj(struct obj_data* obj);
 int load_one_room(FILE* fl, struct room_data* p);
 struct index_data* generate_indices(FILE* fl, int* top, const char* type);
 void kill_index(struct index_data* index, int top);
@@ -91,10 +90,8 @@ struct obj_data *get_obj_num(int nr);
 #define REAL 0
 #define VIRTUAL 1
 
-struct obj_data* create_object(void);
 struct obj_data *create_money( int amount );
 struct obj_data* make_object(int nr, int type);
-struct obj_data* clone_object(struct obj_data* obj);
 
 struct script_data* make_script(int nr, int type);
 void free_script(struct script_data *script);

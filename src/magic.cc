@@ -2,9 +2,9 @@
 *  file: newmagic.c , Implementation of spells.           Forbidden Lands *
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
-*  $Author: dwb $
-*  $Date: 1996/04/28 03:25:17 $
-*  $Revision: 1.44 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:33 $
+*  $Revision: 1.43 $
 ************************************************************************* */
 
 #include "config.h"
@@ -471,7 +471,7 @@ void spell_clone(byte level, struct char_data *ch, int type,
                         GET_NAME(ch), OBJ_NAME(obj),
                         count, limit, success);
 
-            if(!(clone = clone_object(obj)))
+            if(!(clone = new obj_data(obj)))
             {
                 send_to_char("Serious error in clone_object\n", ch);
                 return;
@@ -481,6 +481,7 @@ void spell_clone(byte level, struct char_data *ch, int type,
                 TRUE, ch, obj, 0, TO_ROOM);
             act("You clone $p!", TRUE, ch, obj, 0, TO_CHAR);
 
+	    obj_to_world(clone);
             obj_to_char(clone, ch);
         }
 

@@ -5,9 +5,9 @@
  *  file: structs.h , Structures        .                  Part of DIKUMUD *
  *  Usage: Declarations of central data structures                         *
 *
-*  $Author: dwb $
-*  $Date: 1996/03/31 03:39:10 $
-*  $Revision: 1.39 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:40 $
+*  $Revision: 1.38 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -79,6 +79,20 @@ typedef struct SpecialProc
     dword		extra;
 } SpecialProc;
 
+/* ======================================================================= */
+/* class game_data: the base class for room_data, obj_data, and char_data  */
+class game_data
+{
+public:
+    game_data(void) {};
+    virtual ~game_data(void) {};
+};
+
+
+class obj_data;
+class room_data;
+class char_data;
+
 /* ======================== Structure for object ========================= */
 struct extra_descr_data
 {
@@ -93,8 +107,13 @@ struct obj_affected_type
     long modifier;		/* How much it changes by              */
 };
 
-struct obj_data
+class obj_data : public game_data
 {
+public:
+    obj_data(void);
+    obj_data(obj_data *obj);
+    ~obj_data(void);
+    
     OBJECT myIdent;		// unique identifier
     dword item_number;		/* Where in data-base               */
     dword char_vnum;		/* for ressurection     */
@@ -132,6 +151,9 @@ struct obj_data
     event_t*	sound_timer;
 
     SpecialProc*	specials;
+
+private:
+    void clear(void);
 };
 
 /* ============  Auxilliary structures for rooms =====================*/
