@@ -1,9 +1,9 @@
 #
 # Copr. 1994-2002 David W. Berry -- All Rights Reserved
 #
-#  $Author: dwb $
-#  $Date: 2003/02/25 06:34:09 $
-#  $Revision: 1.118 $
+#  $Author: sedmonds $
+#  $Date: 2003/03/02 22:35:55 $
+#  $Revision: 1.119 $
 #
 
 ifndef gcc3
@@ -42,6 +42,7 @@ DB_C = \
 	db.relate.cc \
 	db.utility.cc \
 	db.world.cc \
+	fileutil.cc \
 	handler.cc \
 	limits.cc \
 	memory.cc \
@@ -160,6 +161,7 @@ FILES_h = \
 	engine.h \
 	events.h \
 	fight.h \
+	fileutil.h \
 	find.h \
 	gdbm_helper.h \
 	handler.h \
