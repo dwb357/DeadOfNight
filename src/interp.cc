@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/23 22:29:05 $
-*  $Revision: 1.76 $
+*  $Date: 1998/11/05 01:33:31 $
+*  $Revision: 1.77 $
 */
 
 #include "config.h"
@@ -755,45 +755,40 @@ void reconnect(descriptor_data* d, char_data* ch)
 void create_player(char_data* ch)
 {
     char*	pwd = crypt(ss_data(ch->password), GET_NAME(ch));
-    char_data*		tch = 0;
+    char_data*	tch = 0;
     
     // do one last check for player dupping before entering the game
     // We can't just use the check reconnect, because the passwds might
     // be different (different people creating same char at same time)
-    EACH_CHARACTER(tch)
+    EACH_CHARACTER(tch) 
     {
 	if(tch->desc != ch->desc &&
 	   tch != ch &&
 	   IS_PC(tch) &&
 	   !str_cmp(GET_REAL_NAME(ch), GET_REAL_NAME(tch)))
-	    break;
+	{
+	    // Theres a double!  Start over
+	    SEND_TO_Q("Someone just stole your name!  Try again.\n\rName: ",
+		      ch->desc);
+	    set_connected(ch->desc, CON_NAME);
+	}
     }
     END;
 
-    if (tch)
-    {
-	// Theres a double!  Start over
-	SEND_TO_Q("Someone just stole your name!  Try again.\n\rName: ",
-		  ch->desc);
-	set_connected(ch->desc, CON_NAME);
-    }
-    else
-    {
-	print_log("%s(%s) New Character", 
-		  GET_IDENT(ch), ss_data(ch->desc->hostname));
+    print_log("%s(%s) New Character", 
+	      GET_IDENT(ch), ss_data(ch->desc->hostname));
 
-	ss_free(ch->password);
-	ch->password = ss_make(pwd);
+    ss_free(ch->password);
+    ch->password = ss_make(pwd);
 
-	ch->desc->prompt_timer = 1;
+    ch->desc->prompt_timer = 1;
 	
-	char_to_world(ch);
-	char_to_room(ch, ROOM_WOMB);
+    char_to_world(ch);
+    char_to_room(ch, ROOM_WOMB);
 
-	set_connected(ch->desc, CON_RECONNECT);
+    set_connected(ch->desc, CON_RECONNECT);
     
-	do_look(ch, "", 0);
-    }
+    do_look(ch, "", 0);
 }	
 
 int show_motd(descriptor_data* d)
