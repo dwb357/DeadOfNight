@@ -3,9 +3,9 @@
 *  Usage: Utility procedures                                              *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: egreen $							  *
-*  $Date: 1996/05/17 20:34:41 $						  *
-*  $Revision: 1.60 $							  *
+*  $Author: dwb $							  *
+*  $Date: 1996/05/20 07:10:16 $						  *
+*  $Revision: 1.61 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1878,7 +1878,8 @@ void do_area_spell(int level, struct char_data* ch,
     for (victim = roomp->people ; victim ; victim = next)
     {
 	next = victim->next_in_room;
-	(*proc)(level, ch, type, victim, 0);
+	if(in_group(ch, victim))
+	    (*proc)(level, ch, type, victim, 0);
     }
 }
 
