@@ -1,9 +1,9 @@
 /*************************************************************************
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2003/03/10 02:25:16 $
-*  $Revision: 1.15 $
+*  $Author: dwb $
+*  $Date: 2003/03/14 11:58:43 $
+*  $Revision: 1.16 $
  ************************************************************************* */
 
 #include "system.h"
@@ -133,8 +133,11 @@ void delete_help_index(void) {
 
     top_of_helpt = 0;
 
-    fclose(help_fl);
-    help_fl = 0;
+    if(0 != help_fl)
+    {
+	fclose(help_fl);
+	help_fl = 0;
+    }
 }
 
 void do_policy(COMMAND_ARGS) {
