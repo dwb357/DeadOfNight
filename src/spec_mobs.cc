@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:34 $
-*  $Revision: 1.75 $
+*  $Date: 1998/06/20 02:23:45 $
+*  $Revision: 1.76 $
 */
 
 #include "config.h"
@@ -1758,24 +1758,25 @@ int StatTeller(struct char_data* targ, struct char_data *ch,
 	/*
 	 **  in combat, issues a more potent curse.
 	 */
-	if(ch)
+	if(ch && !IS_AFFECTED(targ, AFF_CHARM) && StartFight(targ, ch, false))
 	{
-	    act("$n gives you the evil eye!  You feel your hitpoints ebbing away", 
+	    act("$n gives you the evil eye!  You feel your vitality ebbing away", 
 		FALSE, targ, 0, ch, TO_VICT);
 	    act("$n gives $N the evil eye!  $N seems weaker!", 
 		FALSE, targ, 0, ch, TO_NOTVICT);
 	    ch->max_hit -= 10;
 	    if(ch->max_hit < 0)
-	    {
 		ch->max_hit = 0;
-		ch->hit = 0;
+	    use_hp(ch, 10);
+	    update_pos(ch);
+	    if(GET_POS(ch) == POSITION_DEAD)
+	    {
 		act("$n withers away into nothingness!",
 		    FALSE, ch, 0, 0, TO_ROOM);
 		act("$n sucks the last of your body away",
 		    FALSE, targ, 0, ch, TO_VICT);
-		DamageEpilog(targ, ch);
 	    }
-	    ch->hit -= 10;
+	    DamageEpilog(targ, ch);
 	    return TRUE;
 	}
 	break;
