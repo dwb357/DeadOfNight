@@ -177,6 +177,8 @@ void CGuild::DoEnlist(char_data* ch, char* argument)
 	send_to_char("They're already in one\n\r", ch);
     else if(GET_MAX_LEVEL(vict) < entry)
 	send_to_char("They're aren't experienced enough\n\r", ch);
+    else if(IS_NPC(vict))
+	send_to_char("You don't want a monster in your guild.\n\r", ch);
     else
     {
 	print_log("%s enlists %s in %s",
