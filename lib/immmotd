@@ -5,7 +5,7 @@
 
   Renting will no longer reset an immortals home room.  This also has
 the side affect that you can rent at an inn and will log back in in
-your home room.
+your home room.  You should also be able to rent while invisible now.
 
   Fixed some problems with -builder boards.  They now pay attention to
 trust levels instead of giving full perms to anybody with a builder
