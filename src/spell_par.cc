@@ -5,8 +5,8 @@
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:19 $
-*  $Revision: 1.54 $
+*  $Date: 1999/12/13 21:56:21 $
+*  $Revision: 1.55 $
  ************************************************************************* */
 
 #include "config.h"
@@ -807,7 +807,7 @@ bool spell_target(struct char_data* ch,
 	   !CanHurt(ch, *tar_char) &&
 	   IS_SET(targets, TAR_VIOLENT))
 	{
-	    send_to_char("Leave the gods alone!\r\n", ch);
+	    send_to_char("Leave the gods alone!\n\r", ch);
 	    return FALSE;
 	}
 

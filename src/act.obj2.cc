@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:56:18 $
-*  $Revision: 1.51 $
+*  $Date: 2000/08/04 05:01:59 $
+*  $Revision: 1.52 $
 ************************************************************************* */
 
 #include "config.h"
@@ -166,13 +166,13 @@ void do_drink(COMMAND_ARGS)
 /4);
       
       if(GET_COND(ch,DRUNK)>10)
-	send_to_char("You feel drunk.", ch);
+	send_to_char("You feel drunk.\n\r", ch);
       
       if(GET_COND(ch,THIRST)>20)
-	send_to_char("You do not feel thirsty.", ch);
+	send_to_char("You do not feel thirsty.\n\r", ch);
       
       if(GET_COND(ch,FULL)>20)
-	send_to_char("You are full.", ch);
+	send_to_char("You are full.\n\r", ch);
 
       /* The shit was poisoned ! */      
       if(IS_SET(temp->value[3],DRINK_POISON))
@@ -352,7 +352,7 @@ void do_pour(COMMAND_ARGS)
 	return;
     }
     
-    print_ch(ch,"You pour the %s into the %s.",
+    print_ch(ch,"You pour the %s into the %s.\n\r",
 	     drinknames[from_obj->value[2]],arg2);
   
     /* New alias */

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:37 $
-*  $Revision: 1.14.2.1 $
+*  $Date: 1999/12/08 08:57:18 $
+*  $Revision: 1.15 $
 */
 #include "config.h"
 
@@ -67,7 +67,7 @@ void do_brew(COMMAND_ARGS)
 	send_to_char("The following brews are available at listed levels:\n\r",
 		     ch);
 	for(ptr = brews ; ptr->name ; ptr++) 
-	    print_ch(ch, "%2d %8s  %s\r\n", ptr->level, ptr->name, ptr->desc);
+	    print_ch(ch, "%2d %8s  %s\n\r", ptr->level, ptr->name, ptr->desc);
 	return;
     }
 
@@ -217,7 +217,7 @@ void do_tan(COMMAND_ARGS)
   
 	if(!(obj = make_object(type->vnum, VIRTUAL)))
 	{
-	    send_to_char("Error occurred in tan.\n", ch);
+	    send_to_char("Error occurred in tan.\n\r", ch);
 	    return;
 	}
 

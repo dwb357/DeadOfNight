@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2000/01/28 22:48:46 $						  *
-*  $Revision: 1.144 $							  *
+*  $Date: 2001/03/31 20:47:56 $						  *
+*  $Revision: 1.145 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -906,7 +906,7 @@ int access_check(char_data* ch, char* file)
 {
   if((GET_TRUST(ch) < TRUST_LORD) && index(file, '/'))
   {
-      print_ch(ch, "Illegal file name: %s\n", file);
+      print_ch(ch, "Illegal file name: %s\n\r", file);
     return 1;
   }
 
@@ -942,7 +942,7 @@ void RoomSave(char_data *ch, int start, int end, const char *fname)
 	return;
     }
 
-    send_to_char("Saving\n",ch);
+    send_to_char("Saving\n\r",ch);
    
     for (i=rstart;i<=rend;i++)
     {

@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:13 $
-*  $Revision: 1.28 $
+*  $Date: 1999/12/13 21:56:19 $
+*  $Revision: 1.29 $
 */
 
 #include "config.h"
@@ -167,7 +167,7 @@ void Channel::Use(char_data *ch, const char *argument, int cmd)
     {
 	if(IS_SET(ch->flags, PLR_NOSHOUT))
 	{
-	    send_to_char("You've been noshouted, remember?", ch);
+	    send_to_char("You've been noshouted, remember?\n\r", ch);
 	}
 	else if(!IS_IMMORTAL(ch) && 
 		(!(rp = real_roomp(ch->in_room)) ||
@@ -682,14 +682,14 @@ void ChannelList::DoChannel(char_data* ch, const char* argument, int cmd)
 
     if (ch->master && IS_AFFECTED(ch, AFF_CHARM))
     {
-	send_to_char("You are charmed!", ch);
+	send_to_char("You are charmed!\n\r", ch);
 	return;
     }
 
     if(!(channel = FindChannel(cmd)))
     {
 	print_log("illegal cmd (%d) calling comm function", cmd);
-	send_to_char("Channels are experiencing technical difficulty.", ch);
+	send_to_char("Channels are experiencing technical difficulty.\n\r", ch);
 	return;
     }
 

@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/08/04 05:01:59 $
-*  $Revision: 1.142 $
+*  $Date: 2001/04/16 03:15:50 $
+*  $Revision: 1.143 $
 ************************************************************************* */
 
 #include "config.h"
@@ -218,7 +218,7 @@ void poison_effect(byte	level, char_data *ch, char_data *victim)
 
   if (!IS_AFFECTED(victim, AFF_PARALYSIS)) {
     if (!saves_spell(victim, SAVING_SPELL, IMM_HOLD | IMM_POISON)) { 
-      send_to_char("The poison overcomes you!", victim);
+      send_to_char("The poison overcomes you!\n\r", victim);
       act("$n is paralyzed by the poison!",TRUE,victim,0,0,TO_ROOM);
       stun_opponent(ch, victim, SPELL_POISON, 0, IMM_POISON);
     }
@@ -634,7 +634,7 @@ void spell_clone(byte level, char_data *ch, int type,
 
             if(!(clone = new obj_data(obj)))
             {
-                send_to_char("Serious error in clone_object\n", ch);
+                send_to_char("Serious error in clone_object\n\r", ch);
                 return;
             }
 
@@ -977,7 +977,7 @@ void spell_fear(byte level, char_data *ch, int type,
   for (i=1; i<=diff; i++) {
     if (!saves_spell(victim, SAVING_SPELL, IMM_FEAR)) {
       act("$n flees in terror!", TRUE, victim, 0, 0, TO_ROOM);
-      send_to_char("You flee in terror!",victim);
+      send_to_char("You flee in terror!\n\r",victim);
       do_flee(victim,"",0);
       return;
     }
@@ -1000,7 +1000,7 @@ void spell_turn(byte level, char_data *ch, int type,
   for (i=1; i<=diff; i++) {
     if (!saves_spell(victim, SAVING_SPELL, IMM_FEAR)) {
       act("$n flees in terror!", TRUE, victim, 0, 0, TO_ROOM);
-      send_to_char("You flee in terror!",victim);
+      send_to_char("You flee in terror!\n\r",victim);
       do_flee(victim,"",0);
       return;
     }
@@ -1193,7 +1193,7 @@ void spell_remove_curse(byte level, char_data *ch, int type,
 		act("$n does not seem to be afflicted.",
 		    TRUE, victim, 0, 0, TO_CHAR);
 	    else
-		send_to_char("You do not seem to be afflicted.", ch);
+		send_to_char("You do not seem to be afflicted.\n\r", ch);
 	}
     }
 }
@@ -2338,7 +2338,7 @@ void spell_teleport(byte level, char_data *ch, int type,
     if(!(room = real_roomp(ch->in_room)) ||
        IS_SET(room->room_flags, NO_TRAVEL_OUT))
     {
-	send_to_char("Nothing happens.\n", ch);
+	send_to_char("Nothing happens.\n\r", ch);
 	return;
     }
   
@@ -2655,7 +2655,7 @@ void spell_golem(byte level, char_data *ch, int type,
     int armor, count=0;
   
     if (!wilderness(ch)) {
-	send_to_char("You have to be in the wilderness to use mother nature's creation power!", ch);
+	send_to_char("You have to be in the wilderness to use mother nature's creation power!\n\r", ch);
 	return;
     }
 

@@ -3,8 +3,8 @@
  *
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:30 $
-*  $Revision: 1.20.2.1 $
+*  $Date: 1999/12/08 08:57:13 $
+*  $Revision: 1.21 $
 ************************************************************************* */
 
 #include "config.h"
@@ -97,7 +97,7 @@ void craft_event::requeue(void)
     {
 	if(m_stage->mana > GET_MANA(ch))
 	{
-	    send_to_char("You don't have the energy to finish", ch);
+	    send_to_char("You don't have the energy to finish\n\r", ch);
 	    delete this;
 	    return;
 	}
@@ -126,13 +126,13 @@ void do_abort(COMMAND_ARGS)
 {
     if(!ch->timers[CRAFT_TIMER])
     {
-	send_to_char("Yeah right...\n", ch);
+	send_to_char("Yeah right...\n\r", ch);
 	return;
     }
 
     abort_craft(ch);
 
-    send_to_char("OK\n", ch);
+    send_to_char("OK\n\r", ch);
 }
 
 

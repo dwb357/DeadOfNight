@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/30 18:09:15 $
-*  $Revision: 1.72.2.1 $
+*  $Date: 2000/01/14 18:49:24 $
+*  $Revision: 1.73 $
 ************************************************************************* */
 
 #include "config.h"
@@ -173,7 +173,7 @@ void do_junk(COMMAND_ARGS)
       }
     }
   } else {
-    send_to_char("Junk what?", ch);
+    send_to_char("Junk what?\n\r", ch);
     return;
   }
 }

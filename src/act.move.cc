@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/08/01 22:52:38 $
-*  $Revision: 1.60 $
+*  $Date: 2000/10/17 21:12:20 $
+*  $Revision: 1.61 $
  ************************************************************************* */
 
 #include "config.h"
@@ -1398,7 +1398,8 @@ void do_follow(COMMAND_ARGS)
       return;
     }
     if (circle_follow(ch, leader)) {
-      send_to_char("Sorry, but following in 'loops' is not allowed", ch);
+      send_to_char("Sorry, but following in 'loops' is not allowed.\n\r",
+                   ch);
       return;
     }
 

@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 23:16:50 $
-*  $Revision: 1.23 $
+*  $Date: 2001/01/28 00:43:43 $
+*  $Revision: 1.24 $
  ************************************************************************* */
 
 #include "config.h"
@@ -148,7 +148,7 @@ void do_tell_group(COMMAND_ARGS)
 
     if(!IS_AFFECTED(ch, AFF_GROUP))
     {
-	send_to_char("You should try to join a group first.\n", ch);
+	send_to_char("You should try to join a group first.\n\r", ch);
 	return;
     }
 

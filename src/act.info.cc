@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/01/28 00:44:32 $
-*  $Revision: 1.151 $
+*  $Author: smith $
+*  $Date: 2001/04/16 03:58:25 $
+*  $Revision: 1.152 $
  ***************************************************************************/
 
 #include "config.h"
@@ -913,9 +913,10 @@ void do_farlook(COMMAND_ARGS)
    if (!targ) 
        send_to_char("You peer around, but can't find anyone of that description.\n\r",ch);
    else if(rng == 0) 
-       print_ch(ch, "%s is here in the room with you.\n", GET_NAME(targ));
+       print_ch(ch, "%s is here in the room with you.\n\r",
+                GET_NAME(targ));
    else
-       print_ch(ch, "%s %s, you spot %s.\n",
+       print_ch(ch, "%s %s, you spot %s.\n\r",
 		rng_desc[rng],dir_desc[dr],GET_NAME(targ));
 }
 
@@ -1770,6 +1771,7 @@ void do_who(COMMAND_ARGS)
 		else
 		    mort = TRUE;
 		break;
+	    case '0':
 	    case '1':
 	    case '2':
 	    case '3':
@@ -1784,10 +1786,10 @@ void do_who(COMMAND_ARGS)
 	    case 'w':	wanted = TRUE;			break;
 	    default:
 		send_to_char("[-]i=idle l=levels t=title h=hit/mana/move s=stats\n\r",ch);
-		send_to_char("[-]r=real names\n", ch);
+		send_to_char("[-]r=real names\n\r", ch);
 		send_to_char("[-]d=linkdead g=God o=Mort a=dead&active\n\r",
 			     ch);
-		send_to_char("[0]Ma [1]Cl [2]Wa [3]Th [4]Pa [5]Dr [6]Ps [7]Ra [8]Sh\n\r", ch);
+		send_to_char("[-][0]Ma [1]Cl [2]Wa [3]Th [4]Pa [5]Dr [6]Ps [7]Ra [8]Sh [9]Ba\n\r", ch);
 		send_to_char("--------\n\r", ch);
 		return;
 	    }
@@ -2734,10 +2736,10 @@ void do_last(COMMAND_ARGS)
 	    print_ch(ch, "%s is link dead\n\r", GET_NAME(target));
 	else 
 	{
-	    print_ch(ch, "%s was last seen %s\r",
+	    print_ch(ch, "%s was last seen %s\n\r",
 		    GET_NAME(target), ctime(&target->logon));
 	    if(IS_GOD(ch))
-		print_ch(ch, " from %s\n", target->hostname.data());
+		print_ch(ch, " from %s\n\r", target->hostname.data());
 	}
 
 	if(loaded)
@@ -2880,7 +2882,7 @@ void do_delete(COMMAND_ARGS)
 
     if (IS_NPC(ch) || !ch->desc)
     {
-	send_to_char("You pretend the world disappears.", ch);
+	send_to_char("You pretend the world disappears.\n\r", ch);
 	act("$n pretends the world disappears.",
 	    true, ch, NULL, NULL, TO_ROOM);
 	return;

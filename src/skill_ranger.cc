@@ -680,7 +680,9 @@ void do_track(COMMAND_ARGS)
     {
 	send_to_char("You are unable to find traces of one.\n\r", ch);
     }
-    else if(can_do(ch, SKILL_HUNT, false) &&
+    // Changed to True - already checked unless by spell/imm then we dont
+    // need to tell the player they cant do it - Smith
+    else if(can_do(ch, SKILL_HUNT, TRUE) && 
 	    ch->skills &&
 	    number(1, 100) > ch->skills[SKILL_HUNT].learned)
     {

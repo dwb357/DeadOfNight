@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/08/01 22:52:45 $
-*  $Revision: 1.23 $
+*  $Author: smith $
+*  $Date: 2001/04/15 12:57:56 $
+*  $Revision: 1.24 $
 */
 #include "config.h"
 
@@ -398,7 +398,7 @@ int astral_berry(obj_data* targ, char_data *ch,
 
     if(FIGHTING(ch))
     {
-	send_to_char("You're much too busy for that.\n", ch);
+	send_to_char("You're much too busy for that.\n\r", ch);
 	return TRUE;
     }
 

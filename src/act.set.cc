@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:12 $
-*  $Revision: 1.40 $
+*  $Date: 1999/12/13 21:56:18 $
+*  $Revision: 1.41 $
 */
 
 #include "config.h"
@@ -234,13 +234,13 @@ static void set_variable(struct char_data* ch,
 	       (var->min && val < var->min))
 	    {
 		if(var->max && var->min)
-		    print_ch(ch, "%s must be between %d and %d inclusive.\n",
+		    print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
 			     var->name, var->min, var->max);
 		else if(var->max)
-		    print_ch(ch, "%s must be less than %d.\n",
+		    print_ch(ch, "%s must be less than %d.\n\r",
 			     var->name, var->max);
 		else
-		    print_ch(ch, "%s must be greater than %d.\n",
+		    print_ch(ch, "%s must be greater than %d.\n\r",
 			     var->name, var->max);
 		return;
 	    }
@@ -258,13 +258,13 @@ static void set_variable(struct char_data* ch,
 	       (var->min && val < var->min))
 	    {
 		if(var->max && var->min)
-		    print_ch(ch, "%s must be between %d and %d inclusive.\n",
+		    print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
 			     var->name, var->min, var->max);
 		else if(var->max)
-		    print_ch(ch, "%s must be less than %d.\n",
+		    print_ch(ch, "%s must be less than %d.\n\r",
 			     var->name, var->max);
 		else
-		    print_ch(ch, "%s must be greater than %d.\n",
+		    print_ch(ch, "%s must be greater than %d.\n\r",
 			     var->name, var->max);
 		return;
 	    }
@@ -295,13 +295,13 @@ static void set_variable(struct char_data* ch,
 	       (var->min && val < var->min))
 	    {
 		if(var->max && var->min)
-		    print_ch(ch, "%s must be between %d and %d inclusive.\n",
+		    print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
 			     var->name, var->min, var->max);
 		else if(var->max)
-		    print_ch(ch, "%s must be less than %d.\n",
+		    print_ch(ch, "%s must be less than %d.\n\r",
 			     var->name, var->max);
 		else
-		    print_ch(ch, "%s must be greater than %d.\n",
+		    print_ch(ch, "%s must be greater than %d.\n\r",
 			     var->name, var->max);
 		return;
 	    }
@@ -402,14 +402,14 @@ static void show_all_variables(struct char_data* ch,
 	    }
 	    else
 	    {
-		send_to_char("\r\n", ch);
+		send_to_char("\n\r", ch);
 		width = 0;
 	    }
 	}
     }
 
     if(width)
-	send_to_char("\r\n", ch);
+	send_to_char("\n\r", ch);
 }
 
 static void set_usage(struct char_data* ch, int cmd)
@@ -482,7 +482,7 @@ void do_mortal_set(COMMAND_ARGS)
 	    set_variable(ch, vict, var, argument);
 
 	show_variable(ch, vict, var);
-	send_to_char("\r\n", ch);
+	send_to_char("\n\r", ch);
     }
 }
 

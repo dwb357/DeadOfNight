@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/01/22 01:52:54 $
-*  $Revision: 1.55 $
+*  $Date: 2000/03/29 02:31:49 $
+*  $Revision: 1.56 $
 */
 #include "config.h"
 
@@ -142,12 +142,12 @@ void do_chameleon(COMMAND_ARGS)
 
     CountChBits(ch, ITEM_HUM, CHAM_NOISE_LIMIT, &hmod);
     if(hmod >= CHAM_NOISE_LIMIT) {
-	send_to_char("Your equipment is making so much noise that it disrupts your attempts!", ch);
+	send_to_char("Your equipment is making so much noise that it disrupts your attempts!\n\r", ch);
 	return;
     }
     CountChBits(ch, ITEM_GLOW, CHAM_GLOW_LIMIT, &gmod);
     if(gmod >= CHAM_GLOW_LIMIT) {
-	send_to_char("You are unable to properly conceal the intensity of your equipment's glow!", ch);
+	send_to_char("You are unable to properly conceal the intensity of your equipment's glow!\n\r", ch);
 	return;
     }
   

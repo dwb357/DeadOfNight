@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/04/15 06:43:08 $
-*  $Revision: 1.116 $
+*  $Date: 2001/04/15 12:57:56 $
+*  $Revision: 1.117 $
 */
 
 #include "config.h"
@@ -1882,7 +1882,7 @@ int ThrowerMob(char_data* targ, char_data *ch,
     case occurCommand:
 	if(targ->in_room == 13912 && cmd == 1)
 	{
-	    send_to_char("The Troll blocks your way.\n", ch);
+	    send_to_char("The Troll blocks your way.\n\r", ch);
 	    return(TRUE);
 	}
 	break;
@@ -3867,7 +3867,7 @@ int sugar_plum(char_data* targ, char_data *ch,
 	{
 	    act("$n feels lost and alone and goes home.",
 		TRUE, targ, NULL, NULL, TO_ROOM);
-	    send_to_char("Abandoned, you go home.\n", targ);
+	    send_to_char("Abandoned, you go home.\n\r", targ);
 	    extract_char(targ);
 	    return true;
 	}

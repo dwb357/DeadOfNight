@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:56:20 $
-*  $Revision: 1.33 $
+*  $Date: 2000/08/04 05:01:59 $
+*  $Revision: 1.34 $
 */
 #include "config.h"
 
@@ -356,7 +356,7 @@ void do_last_rite(COMMAND_ARGS)
     else if(corpse->type_flag != ITEM_CONTAINER ||
 	    corpse->value[3] == 0 ||
 	    strncmp(corpse->name, "corpse ", 7))
-	send_to_char("You can only give last rites to corpses.\n", ch);
+	send_to_char("You can only give last rites to corpses.\n\r", ch);
     else
     {
 	last_rite* evt = new last_rite(ch, corpse);

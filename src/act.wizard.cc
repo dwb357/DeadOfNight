@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/07/30 22:55:40 $
-*  $Revision: 1.169 $
+*  $Date: 2000/08/01 22:52:39 $
+*  $Revision: 1.170 $
 ************************************************************************* */
 
 #include "config.h"
@@ -256,7 +256,7 @@ void do_auth(COMMAND_ARGS)
 
 		if(flag == -2)
 		{
-		    print_ch(ch, "%-20s: %s\n",
+		    print_ch(ch, "%-20s: %s\n\r",
 			     GET_REAL_NAME(d->character),
 			     d->hostname.data());
 		}
@@ -325,7 +325,7 @@ void do_passwd(COMMAND_ARGS)
    {
        if(GET_TRUST(ch) < TRUST_IMP)
        {
-	   send_to_char("try \"chpwd <passwd>\"\n", ch);
+	   send_to_char("try \"chpwd <passwd>\"\n\r", ch);
 	   return;
        }
 
@@ -2834,8 +2834,8 @@ static void purge_one_room(int rnum, room_data *rp, int *range)
 
   while(!rp->people.empty()) {
     ch = rp->people.back();
-    send_to_char("A god strikes the heavens making the ground around you erupt into a", ch);
-    send_to_char("fluid fountain boiling into the ether.  All that's left is the Void.", ch);
+    send_to_char("A god strikes the heavens making the ground around you erupt into a\n\r", ch);
+    send_to_char("fluid fountain boiling into the ether.  All that's left is the Void\n\r.", ch);
     char_from_room(ch);
     char_to_room(ch, ROOM_NULL);	/* send character to the void */
     do_look(ch, "", 15);
@@ -3408,7 +3408,7 @@ void do_nohassle(COMMAND_ARGS)
 
 void do_stealth(COMMAND_ARGS)
 {
-    send_to_char("use \"set stealth\" instead", ch);
+    send_to_char("use \"set stealth\" instead\n\r", ch);
 }
 
 static void print_room(int rnum, room_data *rp, string_block *sb)
@@ -3744,15 +3744,15 @@ public:
 	
 	    end = timediff(end, m_start);
 	    elapsed = tv_double(end);
-	    print_ch(ch, "Real Time:  %12.6f\r\n", elapsed);
+	    print_ch(ch, "Real Time:  %12.6f\n\r", elapsed);
 	
 	    m_pulse = now - m_pulse;
 	    while(m_pulse < 0)
 		m_pulse += PULSE_PER_MUD_HOUR;
-	    print_ch(ch, "Tick Time:  %5ld\r\n", m_pulse);
+	    print_ch(ch, "Tick Time:  %5ld\n\r", m_pulse);
 	
 	    elapsed = elapsed / (double) m_pulse;
-	    print_ch(ch, "Avg. Time:  %12.6f\r\n", elapsed);
+	    print_ch(ch, "Avg. Time:  %12.6f\n\r", elapsed);
 	
 	    tr_dump_char(ch, busy_times, busy_count);
 	}

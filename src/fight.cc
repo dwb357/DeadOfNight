@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/08/01 22:52:41 $
-*  $Revision: 1.219 $
+*  $Author: smith $
+*  $Date: 2001/04/15 12:57:56 $
+*  $Revision: 1.220 $
 */
 
 #include "config.h"
@@ -1645,7 +1645,7 @@ bool dance_check(char_data* attack, char_data* vict, int type)
 	{
 	    ring_log(NULL, "dance: %s trip\n", GET_NAME(vict));
 
-	    send_to_char("You trip as you try to dance away.", vict);
+	    send_to_char("You trip as you try to dance away.\n\r", vict);
 	    act("$n trips as they try to dance.",
 		FALSE, vict, NULL, attack, TO_ROOM);
 	    act("$n trips as they try to dance.",

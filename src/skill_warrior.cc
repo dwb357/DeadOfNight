@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/10/17 21:12:20 $
-*  $Revision: 1.49 $
+*  $Author: smith $
+*  $Date: 2001/04/15 04:45:04 $
+*  $Revision: 1.50 $
 */
 #include "config.h"
 
@@ -663,7 +663,7 @@ void do_charge(COMMAND_ARGS)
 
 	act("$n charges $T.", 
 	    TRUE, ch, NULL, (void*) dirs[dir], TO_ROOM);
-	print_ch(ch, "You charge %s.\n", dirs[dir]);
+	print_ch(ch, "You charge %s.\n\r", dirs[dir]);
 
 	char_from_room(ch);
 	char_to_room(ch, now_in);
@@ -734,7 +734,7 @@ void do_charge(COMMAND_ARGS)
 
 	    act("$n charges $T.", 
 		TRUE, ch, NULL, (void*) dirs[dir], TO_ROOM);
-	    print_ch(ch, "Your momentum carries you %s.\n", dirs[dir]);
+	    print_ch(ch, "Your momentum carries you %s.\n\r", dirs[dir]);
 
 	    char_from_room(ch);
 	    char_to_room(ch, now_in);
