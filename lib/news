@@ -1,10 +1,16 @@
 			  Dead of Night News
-			   Updated: 6/27/98
+			   Updated: 7/6/98
 
 		       ****** IMPORTANT ******
 Just a reminder.  ANYBODY that I catch intentionally crashing the mud
 will be IMMEDIATELY AND PERMANENTLY site-banned and deleted.  This is
 your first last and only warning.
+
+Changes as of 7/6/98
+1)  Some old bugs with ranger-made weapons have been fixed.  You'll find
+    their bows no longer work well for hand-to-hand.
+2)  Bone critters altered, many of the usual tricks will no longer work
+    against them.
 
 Changes as of 6/27/98
 1)  New thief skills are in: climb, dirt throw, appraise, sleight, spy, 
@@ -40,20 +46,3 @@ Changes as of 8/07/97
 2)  Backpacks are now worn on back
 3)  There's now a stable in Pangaea where you can leave your pets instead
     of the temple.
-
-
-
-New Commands:
-aclan      - adminster clan
-clan       - clan channel
-chpwd      - change password
-describe   - change your description
-diagnose   - check your opponents condition
-reply      - tell to the last person to tell to you
-
-Mailing List:
-Dead of Night has a mailing list for people with input into our future
-directions.  It's a standard majordomo mailing list so you can send
-mail with the body "subscribe futures" to majordomo@dead.greenwing.com.
-The other useful command to send might be "help"
-

@@ -1,23 +1,19 @@
-DEAD OF NIGHT NEWS                              Updated:  4 July 1998
+DEAD OF NIGHT NEWS                              Updated:  7 July 1998
 
 		       ****** IMPORTANT ******
 Just a reminder.  ANYBODY that I catch intentionally crashing the mud
 will be IMMEDIATELY AND PERMANENTLY site-banned and deleted.  This is
 your first last and only warning.
 
-
 			    ** Changes **
-1)  Bone critters altered, many of the usual tricks will no longer work
+1)  Some old bugs with ranger-made weapons have been fixed.  You'll find
+    their bows no longer work well for hand-to-hand.
+2)  Bone critters altered, many of the usual tricks will no longer work
     against them.
-2)  New thief skills are in: climb, dirt throw, appraise, sleight, spy, 
+3)  New thief skills are in: climb, dirt throw, appraise, sleight, spy, 
     and trail.  Forgotten recompile, these are now REALLY available.
-3)  New ares:  Under Dark, Trell, Thief Guild
-4)  Three new areas:  Anchoudin, Tower Forest, and Twisted Caves.
-5)  Multiple bugs fixed, including great sight should now work with
-    shift/poly.
-6)  New Clan, Crusaders.
-7)  Three new areas, Honey Island Swamp, The Ruined Temple and Saughin
-8)  A few previously dark areas aren't any more.
+4)  New ares:  Under Dark, Trell, Thief Guild
+5)  Three new areas:  Anchoudin, Tower Forest, and Twisted Caves.
 
 "Nothing's ever new in muds."
         -- Min (4 Mar 95)
