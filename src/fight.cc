@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/30 06:44:18 $
-*  $Revision: 1.159 $
+*  $Date: 1998/11/05 01:33:29 $
+*  $Revision: 1.160 $
 */
 
 #include "config.h"
@@ -1907,11 +1907,12 @@ int LifeSavers(struct char_data* ch)
 	    
 	if(!(location = GET_HOME(ch)))
 	    location = ROOM_RECALL;
-	if(!real_roomp(location))
-	{
+
+	if(!IS_PC(ch))
+	    extract_char(ch);
+	else if(!real_roomp(location))
 	    print_log("NO_DEATH recall %s to %d\n",
 		      GET_NAME(ch), location);
-	}
 	else
 	{
 	    char_from_room(ch);
