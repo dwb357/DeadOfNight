@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1997/12/10 04:11:26 $
-#  $Revision: 1.53 $
+#  $Date: 1997/12/27 23:44:20 $
+#  $Revision: 1.54 $
 #
 
 C = cc
@@ -163,7 +163,8 @@ DMS_C =  \
 	utility.$C \
 	weather.$C \
 	whod.$C \
-	CGuild.cc
+	CAliases.cc \
+	CGuild.cc \
 
 SRCS = $(DMS_C) db.stubs.$C
 
@@ -239,7 +240,9 @@ HDRS =	\
 	weather.h \
 	whod.h \
 	wizlist.h \
-        vnum.h
+        vnum.h \
+	CAliases.h \
+	CGuild.h \
 
 SYS_HDRS = \
 	s-aux.h \

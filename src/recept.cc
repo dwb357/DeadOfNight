@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/12 03:26:16 $
-*  $Revision: 1.37 $
+*  $Date: 1998/01/09 03:20:15 $
+*  $Revision: 1.38 $
 */
 
 #include "config.h"
@@ -191,9 +191,6 @@ struct char_data* LoadChar(struct char_data* ch, const char* name, int parts)
     if(!ch)
 	ch = new char_data;
     
-    if(!ch->aliases)
-	clear_aliases(ch);
-
     if(!ch->skills)
 	SpaceForSkills(ch);
     

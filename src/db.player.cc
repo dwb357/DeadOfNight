@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:29:13 $
-*  $Revision: 1.70 $
+*  $Date: 1998/01/11 20:34:58 $
+*  $Revision: 1.71 $
  */
 
 
@@ -38,6 +38,7 @@
 #include "utils.h"
 #include "timers.h"
 #include "periodic.h"
+#include "CAliases.h"
 
 #define PLAYER_VERSION		14
 #define TANNED_GEAR_WEAPON      6648
@@ -167,19 +168,6 @@ void reset_char(struct char_data *ch)
 
     ch->guild = 0;
     ch->guild_level = 0;
-}
-
-void clear_aliases(struct char_data *ch)
-{
-    int i;
-
-    CREATE(ch->aliases, struct alias_data, 1);
-    for(i = 0; i < MAX_ALIAS_SAVE; i++)
-    {
-	ch->aliases->pattern[i] = str_dup("!");
-	ch->aliases->alias[i]   = NULL;
-    }
-    ch->aliases->pattern[MAX_ALIAS_SAVE] = str_dup("\n");
 }
 
 int putbyte(byte data, FILE* fp)
@@ -827,67 +815,24 @@ int getobjects(struct char_data* ch, FILE* fp)
     return 0;
 }
 
- 
 int putaliases(struct char_data* ch, FILE* fp)
 {
-    int	i, cnt = 0;
-    
     if(ch->aliases)
-	for(i = 0 ; i < MAX_ALIAS_SAVE ; ++i)
-	    if(ch->aliases->pattern[cnt] &&
-	       strcmp(ch->aliases->pattern[cnt], "!"))
-		cnt++;
-
-    if(putbyte(cnt, fp))
-	return 1;
-    
-    if(cnt)
-	for(i = 0 ; i < MAX_ALIAS_SAVE ; ++i)
-	{
-	    if(ch->aliases->pattern[cnt] &&
-	       strcmp(ch->aliases->pattern[i], "!"))
-	    {
-		if(putstring(ch->aliases->pattern[i], fp) ||
-		   putstring(ch->aliases->alias[i], fp))
-		    return 1;
-	    }
-	}
-
-    return 0;
+	return ch->aliases->Write(fp);
+    else
+	return putbyte(0, fp);
 }
 
 int getaliases(struct char_data* ch, FILE* fp)
 {
-    int i;
-    unsigned char cnt;
-
-    if(getbyte(&cnt, fp))
-	return 1;
-
-    if(!ch->aliases)
-	clear_aliases(ch);
-    
-    if(cnt > MAX_ALIAS_SAVE)
+    if(ch->aliases)
     {
-	fprintf(stderr, "%s: Too many aliases restored: %d\n",
-		GET_REAL_NAME(ch), cnt);
-	cnt = MAX_ALIAS_SAVE;
+	delete ch->aliases;
+	ch->aliases = 0;
     }
     
-    for(i = 0 ; i < cnt ; ++i)
-    {
-	if(ch->aliases->pattern[i])
-	    FREE(ch->aliases->pattern[i]);
-	if(ch->aliases->alias[i])
-	    FREE(ch->aliases->alias[i]);
-	if(getstring(&ch->aliases->pattern[i], fp) ||
-	   getstring(&ch->aliases->alias[i], fp))
-	    return 1;
-	if(!ch->aliases->pattern[i])
-	    ch->aliases->pattern[i] = str_dup("!");
-    }
-    
-    return 0;
+    ch->aliases = new CAliases;
+    return ch->aliases->Read(fp);
 }
 
 /* new single file code */
@@ -1371,7 +1316,6 @@ struct char_data* ReadPlayer(PlayerDir* pd, int flags)
 	setvbuf(fp, 0, _IOFBF, 8196);
 	
 	ch = new char_data;
-	clear_aliases(ch);
 	SpaceForSkills(ch);
 	
 	status = read_player(ch, fp, flags);

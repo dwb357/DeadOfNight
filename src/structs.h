@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:17 $
-*  $Revision: 1.56 $
+*  $Date: 1997/12/10 00:45:31 $
+*  $Revision: 1.57 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -267,16 +267,9 @@ struct follow_type
     struct follow_type *next;
 };
 
-#define MAX_ALIAS_SAVE 20
-
-struct alias_data
-{
-    char *pattern[MAX_ALIAS_SAVE + 1];
-    char *alias[MAX_ALIAS_SAVE];
-};
-
 /* ================== Structure for player/non-player ===================== */
 class affected_type;
+class CAliases;
 
 class char_data : public game_data, virtual public MTaggedObject
 {
@@ -434,7 +427,7 @@ public:
     
     dword rent_cost;		/* cost of last offer... */
     
-    struct alias_data *aliases;	/* List of aliases            */
+    CAliases *aliases;
     int freeze;			/* char cant do anything      */
     
     FLAGS channels;		/* channels this character has blocked */

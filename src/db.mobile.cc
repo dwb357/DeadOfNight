@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:28:51 $
-*  $Revision: 1.53 $
+*  $Date: 1998/01/21 05:48:37 $
+*  $Revision: 1.54 $
  */
 
 #include "config.h"
@@ -44,6 +44,7 @@
 #include "util_str.h"
 #include "spells.h"
 #include "track.h"
+#include "CAliases.h"
 
 #include <string>
 #include "CTaggedFile.h"
@@ -1129,15 +1130,8 @@ char_data::~char_data(void)
 
     if(aliases)
     {
-	for(i = 0; i < MAX_ALIAS_SAVE; i++)
-	{
-	    if(aliases->pattern[i])
-		FREE(aliases->pattern[i]);
-	    if(aliases->alias[i])
-		FREE(aliases->alias[i]);
-	}
-	FREE(aliases->pattern[MAX_ALIAS_SAVE]);
-	FREE(aliases);
+	delete aliases;
+	aliases = 0;
     }
 
     if(followers)

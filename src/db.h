@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1997/12/10 04:11:27 $
-*  $Revision: 1.32 $
+*  $Date: 1998/01/10 06:33:48 $
+*  $Revision: 1.33 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -371,6 +371,9 @@ int is_empty(int zone_nr);
 int default_ac(char_data* ch);
 
 SpecialProc*	ProcInList(SpecialProc* head, void* proc);
+
+int getstring(char** string, FILE* fp);
+int putstring(const char* string, FILE* fp);
 
 #endif
 

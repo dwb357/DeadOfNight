@@ -40,6 +40,7 @@
 #include "utils.h"
 #include "vnum.h"
 #include "timers.h"
+#include "CAliases.h"
 
 #define STATE(d) ((d)->connected)
 
@@ -48,10 +49,6 @@
 /* forward declarations */
 int do_huh(struct char_data *ch, char *arg);
 void enter_game(struct descriptor_data* d, int to_room);
-char* expand_aliases(struct char_data* ch, 
-		     const char* src,
-		     char* dest,
-		     int max);
 void nanny_name(struct descriptor_data* d, const char* arg);
 void nanny_password(struct descriptor_data* d, const char* arg);
 void nanny_confirm(struct descriptor_data* d, const char* arg);
@@ -174,8 +171,8 @@ void command_interpreter(struct char_data *ch, char *argument, int expand)
     if(*argument == 0)		// check null command
 	return;
     
-    if(expand)
-	input = expand_aliases(ch, argument, expanded, sizeof(expanded) - 1);
+    if(expand && ch->aliases)
+	input = ch->aliases->Expand(argument, expanded, sizeof(expanded) -1);
     else
 	input = argument;
     
@@ -870,43 +867,4 @@ int TimeCheck(struct descriptor_data* desc)
     }
     
     return 0;
-}
-
-char* expand_aliases(struct char_data* ch, 
-		     const char* src,
-		     char* dest,
-		     int max)
-{
-    const char*	source = src;
-    char*	target = dest;
-    
-    max -= 1;			// room for null-byte
-
-    if(!IS_PC(ch) || !ch->aliases)
-	return (char*) src;
-    
-    while(*src && !isspace(*src)) {
-	*dest++ = *src++;
-	max--;
-    }
-    
-    *dest = 0;
-    
-    int		cnt = MAX_ALIAS_SAVE;
-    char**	pat;
-    
-    for(pat = ch->aliases->pattern ; cnt > 0 ; pat++, cnt--)
-    {
-	if(*pat && !strcmp(*pat, target))
-	{
-	    cnt = pat - ch->aliases->pattern;
-	    strcpy(target, ch->aliases->alias[cnt]);
-	    max -= strlen(dest);
-	    strncat(dest, src, max);
-	    dest[max] = 0;
-	    return target;
-	}
-    }
-
-    return (char*) source;
 }

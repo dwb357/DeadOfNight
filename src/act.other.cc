@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:12 $
-*  $Revision: 1.46 $
+*  $Date: 1997/10/04 19:36:45 $
+*  $Revision: 1.47 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1154,120 +1154,6 @@ void do_use(struct char_data *ch, char *argument, int cmd)
   else
     send_to_char("Use is normally only for wand's and staff's.\n\r", ch);
 }
-
-void do_alias(struct char_data *ch, char *argument, int cmd)
-{
-    int  num, count;
-    char *ptr1, *ptr2;
-    char *exclam = "!";
-
-    if(!IS_PC(ch))
-    {
-	send_to_char("Alias can not be used by monsters.\n\r", ch);
-	return;
-    }
-  
-    for(ptr1 = argument; *ptr1 == ' '; ptr1++); /* find first non-blank */
-
-    if(!ch->aliases)
-	clear_aliases(ch);
-  
-    if(*ptr1 == '\0')
-    {				/* show alias-list */
-	send_to_char("Your aliases:\n\r", ch);
-
-	count = 0;
-	for(num = 0; num < MAX_ALIAS_SAVE; num++)
-	{
-	    if(*((ch->aliases->pattern)[num]) == '!')
-		continue;
-
-	    print_ch(ch, "%s: %s\n\r", (ch->aliases->pattern)[num],
-		     (ch->aliases->alias)[num]);
-	    count ++;
-	}
-	print_ch(ch, "(%d/%d)\n\r", count, MAX_ALIAS_SAVE);
-	return;
-    }
-    else if(*ptr1 == '!')
-    {
-	send_to_char("Aliases cannot begin with an !\n\r", ch);
-	return;
-    }
-
-    for(ptr2 = ptr1; *ptr2 && *ptr2 != ' '; ptr2++); /* Find next blank */
-    if(!*ptr2)
-    {
-	send_to_char("Use unalias <alias> to remove an alias.\n\r", ch);
-	return;
-    }
-    *ptr2 = '\0';
-    for(ptr2++; *ptr2 == ' '; ptr2++); /* Find next non-blank */
-    if(!*ptr2)
-    {
-	send_to_char("Use unalias <alias> to remove an alias.\n\r", ch);
-	return;
-    }
-
-    if((num = search_block(ptr1, (const char**)(ch->aliases->pattern),
-			   TRUE)) != -1)
-    {				/* alias exists -> replace */
-	if(ch->aliases->alias[num])
-	    FREE(ch->aliases->alias[num]);
-	ch->aliases->alias[num] = str_dup(ptr2);
-    }
-    else if((num = search_block(exclam, (const char**)(ch->aliases->pattern),
-				TRUE))!= -1)
-    {
-	FREE(ch->aliases->pattern[num]);
-	if(ch->aliases->alias[num])
-	    FREE(ch->aliases->alias[num]);
-
-	ch->aliases->pattern[num] = str_dup(ptr1);
-	ch->aliases->alias[num]   = str_dup(ptr2);
-    }
-    else
-    {
-	send_to_char("Sorry, you have to remove another alias !\n\r", ch);
-    }
-}
-
-void do_unalias(struct char_data *ch, char *argument, int cmd)
-{
-    int num;
-    char buf[MAX_INPUT_LENGTH];
-
-    if(!IS_PC(ch))
-    {
-	send_to_char("Unalias can not be used by monsters.\n\r", ch);
-	return;
-    }
-  
-    if(!ch->aliases)
-    {
-	send_to_char("You don't have any aliases!\n\r", ch);
-	return;
-    }
-  
-    one_argument(argument, buf);
-    if(*buf == '\0' || *buf == '!')
-	return;
-
-    if((num = search_block(buf, (const char**)(ch->aliases->pattern),
-			   TRUE)) == -1)
-    {
-	send_to_char("You don't have that alias defined !\n\r", ch);
-	return;
-    }
-
-    FREE(ch->aliases->pattern[num]);
-    FREE(ch->aliases->alias[num]);
-    ch->aliases->alias[num] = NULL;
-    ch->aliases->pattern[num] = str_dup("!");
-
-    return;
-}
-
 
 void Dismount(struct char_data *ch, struct char_data *h, int pos)
 {
