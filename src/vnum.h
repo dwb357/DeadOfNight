@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/01/08 07:11:33 $
-*  $Revision: 1.4 $
+*  $Date: 1996/02/07 15:31:56 $
+*  $Revision: 1.5 $
 */
 
 #ifndef VNUM_H
@@ -53,9 +53,7 @@
   Used in skills.c
   *******************/
 
-#define BREW_INDEX 6649
 #define MOB_KILLER 29600 /* PHANTASMAL KILLER VIRTUAL NUMBER */
-#define GATE_MOB 29900
 
 /* spec_mobs.c */
 /* new thalos */
@@ -97,11 +95,92 @@
 
 #define Necklace 21122
 
+#define	ROOM_NULL	0
 #define	ROOM_VOID      	1
 #define	ROOM_STORAGE	3
-#define ROOM_RECALL	3001
+#define	ROOM_IMMORT_HOME	1000
+#define ROOM_RECALL	3008
 #define ROOM_PORTAL	3001
+#define DONATION_ROOM 2625
 
-#define	MOB_UNDEAD	32000	// not really in tinyworld.mob...
+#define	MOB_UNDEAD	32000
+
+#define GATE_MOB 	29900
+#define	MOB_MELT	29901
+#define	MOB_COCOON	29902
+
+#define	MOB_FIRST_POLY		50
+#define	MOB_FIRST_MONSUM	300
+#define	MOB_FIRST_ANSUM		29000
+#define	MOB_FIRST_HUNTER	12010
+
+#define FIRE_ELEMENTAL  10
+#define WATER_ELEMENTAL 11
+#define AIR_ELEMENTAL   13
+#define EARTH_ELEMENTAL 12
+#define RED_STONE       5233
+#define PALE_BLUE_STONE 5230
+#define CLEAR_STONE     5243
+#define GREY_STONE      5239
+
+#define	OBJ_REIMB_SHIELD	166
+#define	OBJ_REIMB_DAGGER	167
+#define	OBJ_REIMB_LIGHT		168
+#define	OBJ_REIMB_GLOVES	169
+#define	OBJ_REIMB_RING		170
+#define	OBJ_REIMB_CROWN		171
+#define	OBJ_REIMB_BOOTS		177
+#define	OBJ_REIMB_ARMOR		165
+#define	OBJ_REIMB_SLEEVES	173
+#define	OBJ_REIMB_CLOAK		174
+#define	OBJ_REIMB_BELT		176
+#define	OBJ_REIMB_TUNIC		179
+#define	OBJ_REIMB_LEGGINGS	172
+#define	OBJ_REIMB_BRACELET	175
+#define	OBJ_REIMB_THROW		178
+#define	OBJ_REIMB_CRYSTAL	180
+
+#define OBJ_FEATHERS		6658
+#define	OBJ_HEAD		15
+#define	OBJ_SCRAPS		30
+
+#define	OBJ_FIRST_PLANT		8718
+#define	OBJ_REAGENT_CL		8718
+#define	OBJ_REAGENT_CS		8719
+#define	OBJ_REAGENT_CC		8727
+#define	OBJ_REAGENT_HEAL	8729
+#define	OBJ_REAGENT_CP		8730
+#define	OBJ_REAGENT_CB		8721
+#define	OBJ_REAGENT_STR		8722
+#define	OBJ_REAGENT_REFR	8724
+
+#define	OBJ_POTION_CL		6649
+#define	OBJ_POTION_CS		6651
+#define	OBJ_POTION_CC		6650
+#define	OBJ_POTION_HEAL		6652
+#define	OBJ_POTION_CP		6653
+#define	OBJ_POTION_CB		6654
+#define	OBJ_POTION_STR		6655
+#define	OBJ_POTION_REFR		6656
+
+#define	OBJ_FIRST_TANNING	6641
+#define	OBJ_TANNED_WHIP		6648
+#define	OBJ_RATION		544
+#define	OBJ_ARROW		6659
+#define	OBJ_BOW			6657
+
+#define	OBJ_LOAF		3012
+#define	OBJ_BISCUIT		3013
+
+#define LONG_SWORD   3022
+#define SHIELD       3042
+#define BAG          3032
+#define WATER_BARREL 6013
+#define MUSHROOM     4052
+
+#define	ROOM_ASTRAL_ENTRY	7601
+#define GUARD_HALL 3007
+
+#define FIRST_POOL_MOB 7600 
 
 #endif
