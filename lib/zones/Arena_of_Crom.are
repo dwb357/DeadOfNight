@@ -8,7 +8,7 @@ Ciele is young but her eyes immediately let you know she's not so naive!
 She is a celestial being conjured by Conan to serve refreshments and keep
 the peace during tournament parties.
 ~
-67586 1411189500 0 A 9
+2050 1411189500 0 A 9
 127 -20 -20 127d8+11550 13d8+69
 0 0
 7 7 5 0 1842688 0
@@ -16,6 +16,8 @@ P
 generic_ranger
 P
 shop_keeper
+P
+cityguard
 S
 
 ~
@@ -275,11 +277,11 @@ use~
 A
 17 20
 A
-53 2
-A
-54 2
-A
 13 20
+A
+29 68
+A
+29 69
 E
 medallion trophy~
 This circular item is made of an inconceivable alloy of platinum, silver, and mithril steel.
@@ -301,11 +303,11 @@ use~
 A
 17 15
 A
-53 2
-A
-54 2
-A
 13 15
+A
+29 68
+A
+29 69
 E
 medallion trophy~
 This circular item is made of an inconceivable alloy of platinum, silver, and mithril steel.
@@ -327,11 +329,11 @@ use~
 A
 17 10
 A
-53 2
-A
-54 2
-A
 13 10
+A
+29 68
+A
+29 69
 E
 medallion trophy~
 This circular item is made of an inconceivable alloy of platinum, silver, and mithril steel.
@@ -454,6 +456,8 @@ use~
 0 0 0
 A
 12 50
+A
+50 2
 E
 orb arcana~
 This unusual sphere refracts light softly in many colors and shades.  It is awarded only to
@@ -471,6 +475,8 @@ use~
 0 0 0
 A
 12 30
+A
+50 2
 E
 orb arcana~
 This unusual sphere refracts light softly in many colors and shades.  It is awarded only to
@@ -488,6 +494,8 @@ use~
 0 0 0
 A
 12 20
+A
+50 2
 E
 orb arcana~
 This unusual sphere refracts light softly in many colors and shades. It is awarded only to
@@ -515,7 +523,7 @@ An ornate mug containing a rich amber brew waits to be guzzled!
 use~
 17 24 1 0
 3 3 3 0
-0 0 0
+0 1 0
 L
 1
 #16764
@@ -526,7 +534,7 @@ A tantalizing glass of cold iced tea waits to satisfy someone.
 use~
 17 280 1 0
 6 6 11 0
-0 0 0
+0 1 0
 E
 sweet iced tea~
 This tasty beverage will quench your thirst in no time!  It will also have you running to the
@@ -541,7 +549,7 @@ A hot, cheesy slice of pizza fit for a champion sits here steaming!
 use~
 19 272 1 0
 3 0 0 0
-0 0 0
+0 1 0
 E
 pizza slice~
 This fresh, hot slice of pizza has all of your favorite toppings on it.  In fact, whatever 
@@ -556,7 +564,7 @@ A slice of the chocolatiest of chocolate cakes waits to attack your teeth!
 use~
 19 272 0 0
 2 0 0 0
-0 0 0
+0 1 0
 L
 1
 #16767
@@ -680,7 +688,7 @@ Among these are: Drizzit.
 D0
 ~
 ~
-6 0 16751
+0 0 16751
 E
 drizzit~
 This statue of Drizzit Do'Urden is the first to grace the Hall of Champions.  Drizzit put on
@@ -703,7 +711,7 @@ a pit with no end.  To the north is a door with a sign on it.
 D2
 ~
 ~
-6 0 16750
+0 0 16750
 D0
 ~
 ~
@@ -1165,8 +1173,6 @@ E 2     16772     1     5    celestial armor heavy
 M 0     16762     0     16767    master female gladiator
 E 1     16769     1     16    celestial sword heavy
 E 2     16772     1     5    celestial armor heavy
-D 0     16751     2     2    antechamber exit
-D 0     16750     0     2    antechamber entrance
 D 0     16767     2     2    party chamber exit
 D 0     16751     0     2    party chamber entrance
 S
