@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/10 04:58:47 $
-*  $Revision: 1.15 $
+*  $Date: 1998/01/21 05:48:39 $
+*  $Revision: 1.16 $
 */
 
 #include <stdio.h>
@@ -13,6 +13,7 @@
 #include "structs.h"
 #include "util_mem.h"
 #include "ringlog.h"
+#include "util_str.h"
 
 #define DEBUG 2
 
@@ -381,9 +382,24 @@ void dump_allocs(FILE* fp)
 	check_tail(head->tail, "check", head->file, head->line);
 	if(!head->perm)
 	{
-	    fprintf(fp, "M: %08lx %08lx %s:%d\n",
-		    (long) (head + 1), (long) head->tail - (long) (head + 1),
-		    head->file, head->line);
+	    char*	addr = (char*) (head + 1);
+	    long	size = (long) head->tail - (long) (addr);
+
+	    fprintf(fp, "M: %08lx %08lx %08lx%08lx \"",
+		    (long) addr, size, * (long*) addr, * (long*) (addr + 4));
+
+#define DUMP_LIMIT	24
+	    if(size > DUMP_LIMIT)
+		size = DUMP_LIMIT;
+
+	    for(int i = 0 ; i < size ; ++i)
+	    {
+		fputc(isprint(*addr) ? *addr : '.', fp);
+		addr++, size--;
+	    }
+
+	    fprintf(fp, "\"%s %s:%d\n",
+		    space(DUMP_LIMIT - size), head->file, head->line);
 	}
     }
 #endif

@@ -1,7 +1,7 @@
 /*
 *  $Author: egreen $
-*  $Date: 1996/06/05 00:28:58 $
-*  $Revision: 1.7 $
+*  $Date: 1996/07/20 00:41:47 $
+*  $Revision: 1.8 $
 */
 
 #ifndef UTIL_STR
@@ -21,6 +21,7 @@ char* lower(const char* s);
 char* capitalize(const char* s);
 int file_to_string(const char* file, char* buf, int max);
 void center(char* buf, char* str, int width);
+const char* space(int cnt);
 char* escape(const char* src);
 int get_number(char** name);
 char* get_quoted(char* src, char* dst);

@@ -1,8 +1,8 @@
 /*
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/12/15 08:00:29 $						  *
-*  $Revision: 1.16 $							  *
+*  $Date: 1998/01/09 03:21:37 $						  *
+*  $Revision: 1.17 $							  *
 */
 
 #include "config.h"
@@ -239,8 +239,20 @@ void center(char* buf, char* str, int width)
     if((len = (width - len) / 2) < 0)
 	len = 0;
     
-    strncpy(buf, "                                       ", len);
+    strcpy(buf, space(len));
     strcpy(buf + len, str);
+}
+
+const char* space(int len)
+{
+    int i;
+    static char buf[80];
+
+    for(i = 0 ; i < len ; ++i)
+	buf[i] = ' ';
+    buf[i] = 0;
+
+    return buf;
 }
 
 /* read contents of a text file, and place in buf */
