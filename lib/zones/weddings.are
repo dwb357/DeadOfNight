@@ -850,9 +850,12 @@ M 0     15703     3     15704    snake
 M 0     15703     3     15710    snake
 M 0     15703     3     15728    snake
 *                      Items
+X 0     15705     15729          tarnished key north
 O 0     15705     1     15729    tarnished key north
+X 0     15706     15730          small key south
 O 0     15706     1     15730    small key south
-O 0     15707     1     15732    blue glass key
+X 0     15707     15725          blue glass key
+O 0     15707     1     15725    blue glass key
 X 0     15708     15723          -1 waterfall
 O 0     15708     1     15723    waterfall
 *                      Doors
