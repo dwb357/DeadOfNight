@@ -1899,3 +1899,32 @@ use~
 15 268435456 16385 0
 300 0 0 0
 0 0 -1
+#505
+backpack pack leather druid~
+a druid's leather backpack~
+A fine leather backpack
+~
+~
+15 1073742096 131073 0
+100 0 0 0
+5 500 100
+L
+1
+#506
+bracer leather druid~
+a druid leather bracer~
+A fine leather bracer is here on the ground.
+~
+~
+9 1073742096 4097 0
+20 20 0 0
+1 500 100
+#507
+gorget leather druid~
+a druid leather bracer~
+A fine druidic leather gorget lies waiting on the ground.
+~
+~
+9 1073742096 5 0
+20 20 0 0
+5 500 100
