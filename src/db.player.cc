@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/03/03 03:16:16 $
-*  $Revision: 1.78 $
+*  $Date: 1998/03/03 23:59:08 $
+*  $Revision: 1.79 $
  */
 
 
@@ -1062,7 +1062,7 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
 	 getbyte(&ch->res_info.level, fp) ||
 	 getdword(&ch->res_info.exp, fp))) ||
        getdword(&ch->motd, fp) ||
-       (file_version >= 15 && getdword(&ch->imotd, fp)) ||
+       (file_version > 15 && getdword(&ch->imotd, fp)) ||
        getword(&ch->c_alignment, fp) ||
        getword(&ch->prompt_delay, fp) ||
        (file_version > 7 &&
