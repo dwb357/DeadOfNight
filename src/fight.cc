@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/12/12 13:30:43 $
-*  $Revision: 1.297 $
+*  $Date: 2003/01/20 01:54:22 $
+*  $Revision: 1.298 $
 */
 
 #include "system.h"
@@ -1085,10 +1085,21 @@ void raw_kill(char_data *ch) {
         if(GET_COND(ch,FULL) != -1)
             SET_COND(ch,FULL,12);
 
-        char_from_room(ch);
+//FIXME: DO BETTER! 
+// currently approx some stuff from extract char first 
+// - switchstuff after.
+        if (!ch->followers.empty() || ch->master)
+            die_follower(ch);
 
+        char_from_room(ch);
+        stop_fighting(ch);  // shouldnt need it - but hey 
+        stop_charging(ch);  // ditto
+        if (MOUNTED(ch))
+            Dismount(ch, GET_POS(ch));  //ditto?
+        if (RIDDEN(ch))
+            ThrowRider(ch, POSITION_STANDING);  //ditto?
         char_from_world(ch);
-//FIXME: this is a hack!
+
         ch->NewIdentity();
 
 
