@@ -106,9 +106,9 @@ thief guildmaster~
 the retired thief guildmaster~
 The retired thief guildmaster stands here.
 ~
-A small hobbit dressed in black rests in the corner. As you enter he
+A small hobbit dressed in black rests in the corner.  As you enter he
 grabs a knife and throws it at you.  It sticks in the wall next to your
-left ear.  "We will now begin", is all he says.
+left ear.  'We will now begin', is all he says.
 ~
 3 0 1000 A 1
 22 2 3 388 3d3+14
@@ -474,7 +474,7 @@ You hear Allah nearby.
 #1718
 mage guildguard~
 the mage guildguard~
-The guard for the guild of mage's stand here.
+The guard for the guild of mages stand here.
 ~
 This man looks like a strong mage, I wouldn't mess with him.
 ~
@@ -495,7 +495,7 @@ F
 #1719
 cleric guildguard~
 the cleric guildguard~
-The guard for the guild of cleric's stands here.
+The guard for the guild of clerics stands here.
 ~
 This man looks like a strong cleric, I wouldn't mess with him.
 ~
@@ -516,7 +516,7 @@ F
 #1720
 warrior guildguard~
 the warrior guildguard~
-The guard for the guild of warrior's stands here.
+The guard for the guild of warriors stands here.
 ~
 The man looks like Conan's cousin, I wouldn't mess with him.
 ~
@@ -820,7 +820,7 @@ the pegasus~
 The pegasus stands here, flexing its wings.
 ~
 A magnificent winged steed, this horse looks much like the arabian
-thoroughbreds you've seen in the stables.
+purebreds you've seen in the stables.
 ~
 2 2048 1000 A 0
 10 12 12 80 2d2+6
@@ -1919,7 +1919,7 @@ a sesame seed lies here.
 1 10 -1
 #ROOMS
 #1812
-Cleric's Sanctum~
+Clerics' Sanctum~
   You walk down the staircase into the silent inner sanctum.  Here sits
 your guildmaster ready to assist you when the time is right.  The room
 is completely silent.  The only obvious exit is back up the staircase
@@ -1939,11 +1939,11 @@ D4
 S
 #1813
 Chamber of the High Priest~
-  You have entered the chamber of the most holy man in New Thalos.
-The High Priest advises the Sultan on all matters in the world of
-the sacred.  From what you have heard however, this holy man has a
-bit of a temper, and he doesn't look very happy that you've disturbed
-his prayers.  The only obvious exit is south. 
+  You have entered the chamber of the holiest man in New Thalos.  The
+High Priest advises the Sultan on all matters in the world of the sacred.
+From what you have heard however, this holy man has a bit of a temper,
+and he doesn't look very happy that you've disturbed his prayers.  The
+only obvious exit is south. 
 ~
 61 524296 0
 D2
@@ -1969,7 +1969,7 @@ his lands, he seems pleased.
 ~
 S
 #1815
-The Weaver's Guild~
+The Weavers' Guild~
   Rows and rows of uncut cloth lie about waiting to be hemmed up
 into tailored clothes.  Cotton is brought in from the country side
 and spun up into cloth and dyed different colors.  A young boy walks
@@ -1982,7 +1982,7 @@ D1
 0 -1 1661
 S
 #1816
-The Craftsman's Guild~
+The Craftsmen's Guild~
   You have entered a busy workshop filled with people running amok
 with various tools and materials.  The air is tense with the rush to
 complete various projects and creations. 
@@ -2075,7 +2075,7 @@ D3
 0 -1 1662
 S
 #1821
-Entrance to the Guild of Cleric's~
+Entrance to the Guild of Clerics~
   This hall pales in comparison to that of the main hall, but is
 beautiful in its own right.  Shaven heads and brown robes can be seen
 milling about quitely talking to each other.  North is back inside
@@ -2125,11 +2125,11 @@ D2
 S
 #1824
 Vera's Veggies~
-  This is a busy place.  Customers shuffle around, bartering for
-lower prices on the wide selection of vegetables.  You can still
-hear your mother telling you 'Eat your Veggies'.  That's probably why
-you're mudding right now and not hanging out with mom.  But wait...
-Vera looks just like your mother! 
+  This is a busy place.  Customers shuffle around, bartering for lower
+prices on the wide selection of vegetables.  You can still hear your
+mother telling you 'Eat your veggies'.  That's probably why you're
+mudding right now and not hanging out with mom.  But wait... Vera looks
+just like your mother! 
 ~
 61 524408 0
 D2
@@ -2155,8 +2155,8 @@ S
 #1826
 Base of the Tower~
   You walk into a cold room whose only feature is an old wooden
-staircase spiraling up along the wall to a higher level.  Up these
-stairs you are told lie the old mage who may be able to help you
+staircase spiraling up along the wall to a higher level.  Up the
+stairs, you are told, lies the old mage who may be able to help you
 advance in your studies. 
 ~
 61 524296 0
@@ -2176,12 +2176,11 @@ D4
 0 -1 1857
 S
 #1827
-The Mage's Courtyard~
-  You enter a small tiled courtyard with a small fountain in the
-middle. Around the sides are four wrought iron benches with cushions
-where the mages of the land sit and exchange ideas.  To the west stands
-a two-story tower where the leader of the mage's guild performs his
-experiments. 
+The Mages' Courtyard~
+  You enter a small tiled courtyard with a small fountain in the middle. 
+Around the sides are four wrought iron benches with cushions where the
+mages of the land sit and exchange ideas.  To the west stands a two-story
+tower where the leader of the mages' guild performs his experiments. 
 ~
 61 524288 0
 D2
@@ -2235,11 +2234,10 @@ D4
 S
 #1830
 The Bank~
-  You stand in a large building decorated with black marble and
-red satin.  Huge pillars support an arched ceiling far above you're
-head. You wonder at the skill the dwarves have for detail as you
-examine the trim.  Fine silver separates the polished blocks that
-make up the floor. 
+  You stand in a large building decorated with black marble and red
+satin.  Huge pillars support an arched ceiling far above your head. You
+wonder at the skill the dwarves have for detail as you examine the trim. 
+Fine silver separates the polished blocks that make up the floor. 
 ~
 61 524408 0
 D1
@@ -2252,9 +2250,9 @@ S
 #1831
 The Butchery~
   This shop has the aroma of freshly slaughtered beasts.  You feel
-right at home.  You see a fairly simple set up.  The corpses..
+right at home.  You see a fairly simple set up.  The corpses...
 er... selections hang on hooks, still bleeding into catch pans that
-drain into a single underground vat.  You wonder where that leads.... 
+drain into a single underground vat.  You wonder where that leads...
 ~
 61 524408 0
 D3
@@ -2301,10 +2299,10 @@ BUY      -Allows you to rid yourself of excessive cash.
 ~
 S
 #1834
-Entrance to the Mage's Tower~
-  The entrance hall is a small poor lighted room.  It would seem it's
-only purpose is to house the powerful sorcerer standing here guarding
-the entrance. 
+Entrance to the Mages' Tower~
+  The entrance hall is a small poorly lighted room.  It would seem its
+only purpose is to house the powerful sorcerer standing here guarding the
+entrance. 
 ~
 61 524296 0
 D0
@@ -2317,7 +2315,7 @@ D2
 0 -1 1631
 S
 #1835
-Entrance to the Guild of Warrior's~
+Entrance to the Guild of Warriors~
   This small hall is merely a check point to keep the unwanted out. 
 ~
 61 524296 0
@@ -2332,10 +2330,10 @@ D2
 S
 #1836
 The Repair Shop~
-  One of the most popular shops in New Thalos, this shop is always
-a hive of activity.  It is almost inhuman the way one man can fix
-all the areas armor singlehandedly.  If you have an item in need of
-repair simply give it to the man behind the counter. 
+  One of the most popular in New Thalos, this shop is always a hive of
+activity.  It is almost inhuman the way one man can fix all the area's
+armor singlehandedly.  If you have an item in need of repair simply give
+it to the man behind the counter. 
 ~
 61 524296 0
 D0
@@ -2345,9 +2343,9 @@ D0
 S
 #1837
 The General Store~
-  The new found wealth of this beautiful city is apparent in the
-exotic items for sale here.  You wonder what would happen if you
-typed.... LIST... 
+  The newfound wealth of this beautiful city is apparent in the exotic
+items for sale here.  You wonder what would happen if you typed... 
+LIST... 
 ~
 61 524408 0
 D1
@@ -2357,13 +2355,13 @@ D1
 S
 #1838
 Abdul's Armor~
-  The sound of hammering metal grows louder as you enter the
-armory. Young boys run to and fro carrying buckets of water and coal.
-A few dwarves work on sections of armor in the back of the shop.
-Their hammers working too fast to follow.  The walls are adorned
-in all of Abdul's prize creations.  Here you can purchase suits of
-armor meant to keep monsters from hacking you into little pieces.
-A note on the wall beckons newbies. 
+  The sound of hammering metal grows louder as you enter the armory.
+Young boys run to and fro carrying buckets of water and coal.  A few
+dwarves work on sections of armor in the back of the shop, their hammers
+working too fast to follow.  The walls are adorned with all of Abdul's
+prize creations.  Here you can purchase suits of armor meant to keep
+monsters from hacking you into little pieces.  A note on the wall beckons
+newbies. 
 ~
 61 524408 0
 D3
@@ -2372,14 +2370,14 @@ D3
 0 -1 1607
 E
 note~
-LIST
-VALUE
-SELL
-BUY
+  LIST
+  VALUE
+  SELL
+  BUY
 ~
 S
 #1839
-The Mercenary's Guild~
+The Mercenaries' Guild~
   This guild is frowned upon by most of the population of New Thalos,
 but the laws of supply and demand are irresistible.  People come here
 when they feel unable or are unwilling to fight their own battles.
@@ -2397,16 +2395,16 @@ secret door~
 1 -1 1841
 S
 #1840
-The Mercenary's Guild~
+The Mercenaries' Guild~
   This is the storage room for the mercenaries to be hired. 
 ~
 61 524292 0
 S
 #1841
-Entrance to the Thief's Guild~
+Entrance to the Thieves' Guild~
   This small, dark room has a single torch mounted in the wall
 for light.  There is a small wooden bench and a book lying on it.
-The assassin guarding the entrance from 'outsiders' stands as you
+The assassin guarding the entrance from "outsiders" stands as you
 walk in. 
 ~
 61 524297 0
@@ -2498,7 +2496,7 @@ D1
 S
 #1847
 Smuggler's Inn~
-  You are inside a filthy inn, that seemingly has been cleaned in
+  You are inside a filthy inn, that seemingly hasn't been cleaned in
 decades.  Poker tables line the walls and everyone stares at you as you
 walk in, you don't feel very welcome.  The bar has numerous knife holes
 in it and the bartender leans over waiting for your order. 
@@ -2596,7 +2594,7 @@ The Forge~
 of metal. It seems that most of his creations deal with horses.
 On the walls you see several horseshoes made of iron.  The room is
 hot, hotter than the desert just south of here, and one wonders how
-the smithy can stand it. 
+the smith can stand it. 
 ~
 61 524412 0
 D2
@@ -2606,10 +2604,10 @@ D2
 S
 #1854
 The Royal Stables~
-  Nothing you wouldn't expect is here.  Several stalls hold the
-Sultan's choice Arabian Stallions, and each has their own trough
-for drinking.  A small boy wonders in sometimes with a shovel to
-remove the offensive by-product of such beasts. 
+  Nothing you wouldn't expect is here.  Several stalls hold the Sultan's
+choice Arabian stallions, and each has their own trough for drinking.  A
+small boy wanders in sometimes with a shovel to remove the offensive
+by-product of such beasts. 
 ~
 61 524296 1
 D1
@@ -2623,9 +2621,9 @@ D2
 S
 #1855
 The Secret Yard~
-  This is a hidden yard known to only a few people in New Thalos.
-Here you may train in the arts of stealing, picking locks, and becoming
-almost invisible.  A small staircase leads back up to the unicorn. 
+  This is a hidden yard known to only a few people in New Thalos.  Here
+you may train in the arts of stealing, picking locks, and becoming almost
+invisible.  A small staircase leads back up to the Unicorn. 
 ~
 61 524360 0
 D2
@@ -2653,11 +2651,11 @@ P
 Dump
 S
 #1857
-The Mage's Laboratory~
+The Mages' Laboratory~
   You stand in the top of an old stone tower.  Along the walls hundreds
 of potions, scroll, and wands lie in disarray.  The man you see before
 you sits hunched over a small wooden table with two beakers of bubbling
-liquid in front of him.  He looks up as you enter an smiles broadly. 
+liquid in front of him.  He looks up as you enter and smiles broadly. 
 ~
 61 524360 0
 D5
@@ -2709,7 +2707,7 @@ S
 The Library~
   This building holds the vast collection of books and documents
 that have been brought here by the committee appointed to recover the
-lost knowledge of Thalos.  Rows of shelves filled with book in every
+lost knowledge of Thalos.  Rows of shelves filled with books in every
 condition line the walls.  The air has the aroma of old parchment
 and glue. 
 ~
@@ -2843,12 +2841,12 @@ D2
 S
 #1870
 Kitchen~
-  Your footsteps echo off the stone tiles of the kitchen.  On the
-south wall you see the large fire place and a huge copper pot bubbling
-merrily.  The chef is busy chopping up greens and other vegetables at
-the wooden table for tonights meal.  Servants scurry about grabbing
-utensils and preparing fresh hares.  A small door leads out into the
-hall northward and the door to the dining hall is west. 
+  Your footsteps echo off the stone tiles of the kitchen.  On the south
+wall you see the large fire place and a huge copper pot bubbling merrily.
+The chef is busy chopping up greens and other vegetables at the wooden
+table for tonight's meal.  Servants scurry about grabbing utensils and
+preparing fresh hares.  A small door leads out into the hall northward
+and the door to the dining hall is west. 
 ~
 61 524296 0
 D0
@@ -2888,13 +2886,12 @@ D3
 0 -1 1881
 S
 #1873
-The Tanner's Guild~
-  You first notice the pungent smell of freshly tanned leather goods
-as you enter this strange place.  The next thing that grabs you're
-attention is the many colors that these people have transformed the
-beautiful skins into.  The people are stretching the leather and
-cutting it into the shapes they need.  You notice a small message on
-a wall. 
+The Tanners' Guild~
+  You first notice the pungent smell of freshly tanned leather goods as
+you enter this strange place.  The next thing that grabs you're attention
+is the many colors that these people have transformed the beautiful skins
+into.  The people are stretching the leather and cutting it into the
+shapes they need.  You notice a small message on a wall. 
 ~
 61 524296 0
 D1
@@ -2988,7 +2985,7 @@ D3
 0 -1 31064
 S
 #1879
-Outside the wall~
+Outside the Wall~
   You are in a small clearing outside the east wall of the city.
 The ground seems well trodden but you can see no apparent exit save
 that north. 
@@ -3001,11 +2998,11 @@ D0
 S
 #1880
 Grand Dining Hall~
-  A long oaken table, covered with silverware, plates, and a table
-cloth with gold trim, dominates the room.  Although no diners occupy
-the room as of yet, servants sprint about setting the table and
-placing condiments.  The kitchen entrance is to the south, and two
-huge double doors open into the hallway north. 
+  A long oaken table, covered with silverware, plates, and a table cloth
+with gold trim, dominates the room.  Although no diners occupy the room
+as of yet, servants sprint about setting the table and placing
+condiments.  The kitchen entrance is to the east, and two huge double
+doors open into the hallway north. 
 ~
 61 524296 0
 D0
@@ -3204,7 +3201,7 @@ paintings hang from the walls displaying nature scenes, nudes, and
 glorious victories in battle.  Strange sculptures rest on pedestals at
 each corner of the room and mirrors are placed in strategic locations
 so the viewer may see an entire sculpture at a glance.  Your eyes,
-however, a pulled towards a painting that dominates the far wall. 
+however, are pulled towards a painting that dominates the far wall. 
 ~
 61 524296 0
 D2
@@ -3245,9 +3242,9 @@ door west~
 S
 #1892
 Garden Gazebo~
-  Walking through the gardens you come across a small white
-wooden structure.  The sounds of birds, the smell of flowers, ahhh
-paradise. You believe you have never been in a more peaceful setting. 
+  Walking through the gardens you come across a small white wooden
+structure.  The sounds of birds, the smell of flowers, ahhh paradise. 
+You believe you have never been in a more peaceful setting. 
 ~
 61 524296 0
 D1
@@ -3379,10 +3376,10 @@ D2
 S
 #1900
 Jailor's Room~
-  Climbing down the old wooden ladder you enter a small cave like
-room. There is a small bench with some old magazines and a low burning
-candle sitting off to one side.  A door is set into the stone on the
-north wall, and the steel grating opens up above. 
+  Climbing down the old wooden ladder you enter a small cave like room. 
+There is a small bench with some old magazines and a low burning candle
+sitting off to one side.  A door is set into the stone on the east wall,
+and the steel grating opens up above. 
 ~
 61 524297 0
 D1
@@ -3396,8 +3393,8 @@ steel~
 S
 #1901
 Tunnel in the Dungeon~
-  You stand in a roughly hewn stone tunnel with cells to the north
-and south.  The tunnel continues east. 
+  You stand in a roughly hewn stone tunnel with cells to the north and
+south.  The tunnel continues east. 
 ~
 61 524297 0
 D0
@@ -3413,6 +3410,7 @@ D2
 cell south~
 37 1768 1910
 D3
+
 ~
 door~
 1 -1 1900
@@ -3657,7 +3655,7 @@ D3
 0 -1 1991
 S
 #1992
-Edge of the forest~
+Edge of the Forest~
   You stand at the edge of a huge forest.  The line of trees continues
 as far as the eye can see to the east and west.  A large expanse of
 grass spreads out to the north and south. 
