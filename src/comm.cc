@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/17 20:34:28 $
-*  $Revision: 1.22 $
+*  $Date: 1996/05/24 04:40:55 $
+*  $Revision: 1.23 $
 ************************************************************************* */
 
 #include "config.h"
@@ -66,6 +66,8 @@
 #include "utils.h"
 #include "ns.h"
 #include "vnum.h"
+#include "find.h"
+#include "sblock.h"
 
 #define MAX_NAME_LENGTH 15
 #define MAX_HOSTNAME   256
@@ -1081,6 +1083,100 @@ void act(const char *str, int hide_invisible, struct char_data *ch,
 	expand_act(ch, str, buf, ch, obj, vict_obj);
 	slog(buf);
     }
+}
+
+void sub_write_to_char(char_data *ch, char *tokens[],
+		       game_data *otokens[], char type[])
+{
+    string_block sb;
+    int i;
+    
+    for (i = 0; tokens[i + 1]; i++)
+    {
+	sb.append(tokens[i]);
+
+	if (type[i] == DATATYPE_CHAR)
+	{
+	    if (!otokens[i] || !CAN_SEE(ch, (char_data *) otokens[i]))
+		sb.append("someone");
+	    else
+		sb.append(GET_NAME((char_data *) otokens[i]));
+	}
+	else if (type[i] == DATATYPE_OBJ)
+	{
+	    if (!otokens[i] || !CAN_SEE_OBJ(ch, (obj_data *) otokens[i]))
+		sb.append("something");
+	    else
+		sb.append(OBJ_SHORT((obj_data *) otokens[i]));
+	}
+    }
+
+    sb.append(tokens[i]);
+    sb.append("\n\r");
+    sb.page_string(ch);
+}
+
+
+#define SEND_OKAY(to) ((to) && (to)->desc && \
+		       (AWAKE(to) || IS_SET(targets, TO_SLEEP)) && \
+		       !IS_WRITING(to))
+
+void sub_write(char *arg, char_data *ch, byte find_invis, byte targets)
+{
+    char buf[MAX_STRING_LENGTH], str[MAX_INPUT_LENGTH * 2];
+    char type[MAX_INPUT_LENGTH], name[MAX_STRING_LENGTH];
+    char *tokens[MAX_INPUT_LENGTH], *s, *p;
+    game_data *otokens[MAX_INPUT_LENGTH];
+    int i;
+
+    if (!arg)
+	return;
+    
+    strcpy(str, arg);
+    tokens[0] = str;
+    
+    for (i = 0, s = str; *s;)
+    {
+	switch (*s) {
+	case '~':
+	    /* get char_data, move to next token */
+	    *s = '\0';
+	    s = any_one_name(++s, name);
+	    otokens[i] = find_invis ?
+		get_char_not_wizinvis(name) : get_char_vis(ch, name);
+	    type[i] = DATATYPE_CHAR;
+	    tokens[++i] = s;
+	    break;
+	    
+	case '`':
+	    /* get obj_data, move to next token */
+	    *s = '\0';
+	    s = any_one_name(++s, name);
+	    otokens[i] = find_invis ?
+		get_obj(name) : get_obj_vis(ch, name);
+	    type[i] = DATATYPE_OBJ;
+	    tokens[++i] = s;
+	    break;
+
+	case '\\':
+	    s += 2;
+	    break;
+	    
+	default:
+	    s++;
+	}
+    }
+
+    tokens[++i] = NULL;
+    
+    if (IS_SET(targets, TO_CHAR) && SEND_OKAY(ch))
+	sub_write_to_char(ch, tokens, otokens, type);
+
+    if (IS_SET(targets, TO_ROOM))
+	for (char_data *to = real_roomp(ch->in_room)->people;
+	     to; to = to->next_in_room)
+	    if (to != ch && SEND_OKAY(to))
+		sub_write_to_char(to, tokens, otokens, type);
 }
 
 void immortal_prompt(struct descriptor_data* point)

@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/05/22 05:01:59 $
-*  $Revision: 1.6 $
+*  $Author: egreen $
+*  $Date: 1996/06/05 00:28:58 $
+*  $Revision: 1.7 $
 */
 
 #ifndef UTIL_STR
@@ -30,6 +30,7 @@ int split_string(char *str, char *sep, char **argv);
 void split_last(const char* src, char* first, char* last);
 char* one_argument(const char* src, char* buffer);
 char *any_one_arg(char *argument, char *first_arg);
+char *any_one_name(char *argument, char *first_arg);
 void only_argument(const char *argument,char *first_arg);
 int fill_word(const char *argument);
 void half_chop(const char *string, char *arg1, char *arg2);

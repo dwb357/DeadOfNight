@@ -4,8 +4,8 @@
 *  Usage: contains the command_interpreter for objects, object commands.  *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/05/20 06:17:34 $
-*  $Revision: 3.5 $
+*  $Date: 1996/07/14 02:15:05 $
+*  $Revision: 1.1 $
 **************************************************************************/
 
 #include "config.h"
@@ -17,6 +17,7 @@
 #include "parse.h"
 #include "cmdtab.h"
 #include "actor.h"
+#include "utils.h"
 #include "util_str.h"
 #include "ringlog.h"
 #include "utility.h"
@@ -117,12 +118,15 @@ struct obj_cmd_info obj_cmd_list[] = {
 
 void do_secho(obj_data *obj, char *argument, int cmd)
 {
-    room_data *room;
+    room_data *room = NULL;
+    int rm;
 
     argument = skip_spaces(argument);
     
     if (!*argument)
 	return;
 
-    send_to_room(argument, room_of_object(obj));
+    if ((rm = room_of_object(obj)) && (room = real_roomp(rm)) &&
+	(room->people))
+      sub_write(argument, room->people, TRUE, TO_ROOM | TO_CHAR); 
 }

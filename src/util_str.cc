@@ -1,8 +1,8 @@
 /*
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 1996/05/22 05:01:58 $						  *
-*  $Revision: 1.11 $							  *
+*  $Author: egreen $							  *
+*  $Date: 1996/06/05 00:28:57 $						  *
+*  $Revision: 1.12 $							  *
 */
 
 #include "config.h"
@@ -418,6 +418,27 @@ char *any_one_arg(char *argument, char *first_arg)
     
     /* Find length of first word */
     for(arg = first_arg ; *argument && !isspace(*argument) ; arg++, argument++)
+	*arg = LOWER(*argument);
+    *arg = '\0';
+
+    return argument;
+}
+
+
+/* same as any_one_arg except that it stops at punctuation */
+char *any_one_name(char *argument, char *first_arg)
+{
+    char* arg;
+  
+    /* Find first non blank */
+    while(isspace(*argument))
+	argument++;
+    
+    /* Find length of first word */
+    for(arg = first_arg ;
+	*argument && !isspace(*argument) &&
+	  (!ispunct(*argument) || *argument == '#' || *argument == '-') ;
+	arg++, argument++)
 	*arg = LOWER(*argument);
     *arg = '\0';
 
