@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/16 04:55:06 $
-*  $Revision: 1.47 $
+*  $Date: 1998/11/05 01:33:37 $
+*  $Revision: 1.48 $
 */
 
 #include "config.h"
@@ -249,6 +249,14 @@ void add_obj_cost(char_data *ch, char_data *re,
 	}	    
 	else
 	{
+	    // make money expensive to rent since they shouldn't be
+	    // able to create it anyway
+	    if(obj->type_flag == ITEM_MONEY)
+	    {
+		obj->cost_per_day = obj->value[0];
+		obj->extra_flags |= ITEM_RARE;
+	    }
+
 	    temp = obj->cost_per_day;
 	    if(IS_SET(obj->extra_flags, ITEM_RARE))
 	    {
