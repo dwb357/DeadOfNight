@@ -8,8 +8,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/02/12 03:35:35 $
-*  $Revision: 1.33 $
+*  $Date: 1999/03/05 06:56:18 $
+*  $Revision: 1.34 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -200,7 +200,9 @@ inline int GET_ARMOR(char_data* ch)
 
 #define GET_HITROLL(ch) ((ch)->hitroll)
 
-#define GET_DAMROLL(ch) ((ch)->damroll)
+inline int GET_DAMROLL(char_data* ch) {
+    return IS_PC(ch) ? min(65, ch->damroll) : ch->damroll;
+}
 
 #define GET_INVIS_LEV(ch)	((ch)->invis_level)
 

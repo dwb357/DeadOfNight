@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/02/16 06:07:39 $
-*  $Revision: 1.102 $
+*  $Date: 1999/03/05 06:56:05 $
+*  $Revision: 1.103 $
  */
 
 
@@ -124,7 +124,7 @@ void reset_char(char_data *ch)
 	ch->apply_saving_throw[i] = 0;
     
     GET_HITROLL(ch)=0;
-    GET_DAMROLL(ch)=0;
+    ch->damroll = 0;
   
     ch->fighting = 0;
     ch->position = POSITION_STANDING;

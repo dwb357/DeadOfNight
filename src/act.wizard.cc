@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/17 04:25:22 $
-*  $Revision: 1.155 $
+*  $Date: 1999/05/13 07:41:27 $
+*  $Revision: 1.156 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1909,9 +1909,9 @@ void do_set(char_data *ch, char *argument, int cmd)
 	update_pos(mob);
 	update_regens(mob, updateHP);
     } else if (is_abbrev(field, "tohit")) {
-	GET_HITROLL(mob)=atoi(parmstr);
+	mob->damroll=atoi(parmstr);
     } else if (is_abbrev(field, "todam")) {
-	GET_DAMROLL(mob)=atoi(parmstr);
+	mob->damroll=atoi(parmstr);
     } else if (is_abbrev(field, "armorclass")) {
 	mob->armor = atoi(parmstr);
     } else if (is_abbrev(field, "bank")) {

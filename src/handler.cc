@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/02/05 19:50:50 $
-*  $Revision: 1.59 $
+*  $Date: 1999/03/05 06:56:07 $
+*  $Revision: 1.60 $
  ************************************************************************* */
 
 #include "config.h"
@@ -197,7 +197,7 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
 	    break;
 	    
 	case APPLY_DAMROLL:
-	    GET_DAMROLL(ch) += mod;
+	    ch->damroll += mod;
 	    break;
 	    
 	case APPLY_SAVING_PARA:
@@ -229,7 +229,7 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
 	    
 	case APPLY_HITNDAM:
 	    GET_HITROLL(ch) += mod;
-	    GET_DAMROLL(ch) += mod;
+	    ch->damroll += mod;
 	    break; 
 	    
 	case APPLY_BACKSTAB:

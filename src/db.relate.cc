@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:05 $
-*  $Revision: 1.38 $
+*  $Date: 1999/03/07 06:43:46 $
+*  $Revision: 1.39 $
  */
 
 #include "config.h"
@@ -202,7 +202,7 @@ void raw_equip(char_data* ch, obj_data* obj, int pos)
     if (GET_ITEM_TYPE(obj) == ITEM_WEAPON) {
         if (IsRacialWeapon(ch, obj) &&
 	    (pos == WEAR_ONHAND || pos == WEAR_OFFHAND)) {
-          GET_DAMROLL(ch) += 2;
+          ch->damroll += 2;
           GET_HITROLL(ch) += 2;
         }   
 	/* some nifty manuevering for strength */
@@ -242,8 +242,8 @@ obj_data *unequip_char(char_data *ch, int pos)
     ch->armor += apply_ac(obj);
   
     if (GET_ITEM_TYPE(obj) == ITEM_WEAPON && IsRacialWeapon(ch, obj)) {
-      GET_DAMROLL(ch) -= 2;
-      GET_HITROLL(ch) -= 2;
+	ch->damroll -= 2;
+	GET_HITROLL(ch) -= 2;
     }
 
     ch->equipment[pos] = 0;
