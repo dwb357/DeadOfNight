@@ -790,7 +790,7 @@ a Moonblade~
 An exquisite, rune covered sword with a gemstone in the pommel lies here.
 ~
 use~
-5 100663559 8193 1342177345
+5 33554695 8193 1342177387
 0 8 8 3
 15 100000 200000
 A
@@ -824,7 +824,7 @@ a corrupted Moonblade~
 An exquisite, rune covered sword with a black gem in the pommel lies here.
 ~
 use~
-5 100663303 8193 2415919169
+5 33554439 8193 2415919211
 0 8 8 3
 15 100000 200000
 A
@@ -910,10 +910,8 @@ Gold coins lies here scattered all over the floor.
 ~
 use~
 20 0 1 0
-0 0 0 0
+30000 0 0 0
 1 0 0
-A
-15 30000
 L
 1
 #16638
@@ -958,10 +956,8 @@ A pile of gold lies here.
 ~
 use~
 20 4 1 0
-0 0 0 0
+30000 0 0 0
 0 0 0
-A
-15 30000
 #16642
 rations~
 elven rations~
@@ -3292,8 +3288,8 @@ M 0     16627     6     16686    elf mage
 E 1     16628     20     17    Dragon scepter
 M 0     16642     4     16654    elf cleric
 M 0     16642     4     16685    elf cleric
-G 1     16633     50          Healing scroll
-G 2     16633     50          Healing scroll
+G 1     16633     10          Healing scroll
+G 2     16633     10          Healing scroll
 M 0     16628     8     16646    cooshee dog
 M 0     16628     8     16646    cooshee dog
 M 0     16628     8     16738    cooshee dog
@@ -3390,18 +3386,19 @@ M 0     16661     6     16708    fox
 *                      Objects other than held by mobs
 *
 X 0     16629     16674          remove previous moonblade
-O 0     16629     0     16674    Moonblade in crypt - v rare weapon
+R 0     100     1          Make this event RARE
+O 1     16629     0     16674    Moonblade in crypt - v rare
 X 0     16635     16688          remove previous Ghost chest
-O 0     16635     20     16688    Ghost chest
+O 0     16635     0     16688    Ghost chest
 P 1     16631     0     16635    Dark moonblade in the ghost chest
 O 0     16637     20     16678    gold in crypt
 O 0     16637     20     16676    gold in crypt
 X 0     16644     16715          remove old berry bush
-O 0     16644     20     16715    berry bush
-P 1     16645     999     16644    berries in the berry bush
-P 2     16645     999     16644    berries in the berry bush
-P 3     16645     999     16644    berries in the berry bush
-P 4     16645     999     16644    berries in the berry bush
+O 0     16644     0     16715    berry bush
+P 1     16645     9     16644    berries in the berry bush
+P 2     16645     9     16644    berries in the berry bush
+P 3     16645     9     16644    berries in the berry bush
+P 4     16645     9     16644    berries in the berry bush
 X 0     16639     16743          remove old skeleton
 O 0     16639     20     16743    skeleton in cave
 P 1     16643     999     16639    elverquist in skeleton
