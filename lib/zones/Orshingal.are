@@ -290,7 +290,7 @@ F
 
 ~
 #4166
-bolgard hero~
+bolgard hero man~
 Bolgard the hero~
 A shadow hero is here.
 ~
@@ -1118,6 +1118,17 @@ use~
 1000 0 -1
 L
 20
+#4209
+key tiny~
+a tiny, black key~
+A tiny, black piece of metal is barely visible here.
+~
+use~
+18 65536 1 0
+0 0 0 0
+1 1000 -1
+L
+1
 #ROOMS
 #4150
 Ershteep Road~
@@ -1161,10 +1172,10 @@ S
 #4152
 Ershteep Road~
   You are standing on a bend of a thin trail only wide enough for two
-horses to pass. The trail was once, apparently, the middle of a large and
-busy thoroughfare.  It now lies overgrown by thick, impassable forest to
-the east.  The trail leads further south and west.  To the north a small
-cottage lies in a natural clearing.  It looks deserted. 
+horses to pass.  The trail was once, apparently, the middle of a large
+and busy thoroughfare.  It now lies overgrown by thick, impassable forest
+to the east.  The trail leads further south and west.  To the north a
+small cottage lies in a natural clearing.  It looks deserted. 
 ~
 74 0 3
 D0
@@ -1493,12 +1504,13 @@ D0
 ~
 0 -1 4168
 D2
+
 ~
 secret false bottom~
-15 -1 4175
+15 4209 4175
 S
 #4170
-A wide street~
+A Wide Street~
   A cobblestone street, meandering through the town.  To the north is a
 large square dominated by a rather large mound in the center with a tree
 on it.  South is a junction of this street and another road. 
@@ -1596,9 +1608,10 @@ ornate chest that catches your eye.
 ~
 74 584 0
 D0
+
 ~
 secret false bottom~
-15 -1 4169
+15 4209 4169
 D3
 ~
 ~
@@ -2450,6 +2463,7 @@ E 10     4172     0     9    ;thin black gloves
 E 11     4198     5     8    ;mesh boots
 E 12     4201     2     16    ;DIRK
 E 13     4154     2     1    ;One ring
+G 14     4209     1          key to secret door
 M 0     4168     1     4175    ;Akus Talb
 E 1     4170     0     12    ;black hooded cloak
 E 2     4157     0     9    ;ogre gauntlets

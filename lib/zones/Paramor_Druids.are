@@ -207,6 +207,8 @@ A
 32 5
 A
 40 3
+A
+57 3
 L
 40
 #5203
@@ -373,6 +375,17 @@ A
 40 -5
 A
 25 5
+#5214
+gate key iron~
+a gate key~
+A piece of wrought iron in the shape of a key lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 1000 -1
+L
+1
 #ROOMS
 #5200
 Path to Paramor~
@@ -947,9 +960,10 @@ down the mountain lies to the south.
 ~
 51 0 2
 D0
+
 ~
 gate~
-5 -1 5235
+5 5234 5235
 D2
 ~
 ~
@@ -973,9 +987,10 @@ D1
 secret~
 37 5203 5243
 D2
+
 ~
 gate~
-5 -1 5234
+5 5214 5234
 S
 #5236
 The Druids' Library~
@@ -1460,11 +1475,13 @@ M 0     5203     5     5232    ; A prisoner
 E 1     5213     5     5    ; a prisoners uniform
 D 0     5232     2     2    ; A Small Cell
 D 0     5234     0     2    ; The Gate to Paramor
-M 0     5204     5     5235    ; A druid guard
+M 0     5204     6     5234    a druid guard
+G 1     5214     1          give gate key to guard
+M 0     5204     6     5235    ; A druid guard
 E 1     5209     0     2    ; a Druid's ring
 E 2     5207     0     5    ; A Druid's robe
 E 3     5208     9     16    ; A druidic staff
-M 0     5204     5     5235    ; A druid guard
+M 0     5204     6     5235    ; A druid guard
 E 1     5209     0     2    ; a Druid's ring
 E 2     5207     0     5    ; A Druid's robe
 E 3     5208     9     16    ; A druidic staff
@@ -1475,7 +1492,7 @@ M 0     5205     4     5236    ; A Druid Librarian
 E 1     5209     0     2    ; a Druid's ring
 E 2     5207     0     5    ; A Druid's robe
 D 0     5236     2     1    ; The Druid's Library
-M 0     5204     5     5237    ; A druid guard
+M 0     5204     6     5237    ; A druid guard
 E 1     5209     0     2    ; a Druid's ring
 E 2     5207     0     5    ; A Druid's robe
 E 3     5208     9     16    ; A druidic staff
@@ -1484,7 +1501,7 @@ E 1     5209     0     2    ; a Druid's ring
 E 2     5207     0     5    ; A Druid's robe
 D 0     5237     3     1    ; The Druid's Library
 D 0     5238     1     1    ; The Secret Staircase
-M 0     5204     5     5239    ; A druid guard
+M 0     5204     6     5239    ; A druid guard
 E 1     5209     0     2    ; a Druid's ring
 E 2     5207     0     5    ; A Druid's robe
 E 3     5208     9     16    ; A druidic staff
@@ -1494,7 +1511,7 @@ E 2     5207     0     5    ; A Druid's robe
 D 0     5239     2     2    ; The Druid's Library
 D 0     5240     0     2    ; Base of the Tower
 D 0     5241     2     1    ; Bottom of the Stairway
-M 0     5204     5     5242    ; A druid guard
+M 0     5204     6     5242    ; A druid guard
 E 1     5209     0     2    ; a Druid's ring
 E 2     5207     0     5    ; A Druid's robe
 E 3     5208     9     16    ; A druidic staff

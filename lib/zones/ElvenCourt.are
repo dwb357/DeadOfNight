@@ -22,7 +22,7 @@ F
 #16626
 elven guard elf~
 an elven guard~
-A vigilent-looking elf stands here, defending the city.
+A vigilant-looking elf stands here, defending the city.
 ~
 Wearing bright elven armor, this elf looks ready for trouble and will do
 anything to defend his city.
@@ -234,7 +234,7 @@ F
 #16637
 drow warrior~
 a drow warrior~
-A male Drow grins evily at you and draws his blade.
+A male Drow grins evilly at you and draws his blade.
 ~
 Dark skinned and with an evil expression on its face, this drow looks
 forward to slaying you nice and slowly.
@@ -329,7 +329,7 @@ an elven cleric~
 A male elf, clad in fine robes with a holy symbol, stands here.
 ~
 Contemplating the teachings of his god or goddess, this elf looks at
-peace with himself and his life here. Even though this is the case, he
+peace with himself and his life here.  Even though this is the case, he
 seems ready for battle to defend his city at the slightest word from his
 Coronal.
 ~
@@ -389,7 +389,7 @@ F
 #16645
 elven guard elf~
 an elven guard~
-A vigilent-looking elf stands here, defending the city.
+A vigilant-looking elf stands here, defending the city.
 ~
 Wearing bright elven armor, this elf looks ready for trouble and will do
 anything to defend his city.
@@ -426,11 +426,11 @@ F
 
 ~
 #16647
-wierd water snake~
-a water wierd~
+weird water snake~
+a water weird~
 A large snake-like being made of water sploshes around here.
 ~
-This creature seems to be made up of water with no other parts to it. As
+This creature seems to be made up of water with no other parts to it.  As
 you look at it, one end of its snake-like body rotates to point at you
 and two swirls of darker water, possibly representing eyes, point
 straight at you.
@@ -504,7 +504,7 @@ gnoll warrior~
 a gnoll warrior~
 An ugly, bipedal wolf-like creature stands here.
 ~
-This gnoll looks and smells as if he hasn't bathed in his life. Sharp,
+This gnoll looks and smells as if he hasn't bathed in his life.  Sharp,
 yellowing teeth show as he grins at you, ready to kill.
 ~
 34 33324 -500 A 4
@@ -525,7 +525,7 @@ the gnoll leader~
 A large wolf-like bipedal creature stands here.
 ~
 This large gnoll looks much larger than the other ones around.  Scarred
-and tatooed, he looks a lot tougher.
+and tattooed, he looks a lot tougher.
 ~
 34 33817260 -1000 A 5
 55 -20 -20 55d8+2095 6d8+28
@@ -545,7 +545,7 @@ an elven warrior~
 A large, tough looking elf stands here.
 ~
 This elf looks big and tough, battle hardened and ready to defend his
-home. He is currently on a patrol around this forest.
+home.  He is currently on a patrol around this forest.
 ~
 2 33578 500 A 5
 55 -20 -20 55d8+2095 6d8+28
@@ -730,7 +730,9 @@ A
 1 1
 E
 elven blade sword fine~
-A delicate pattern of fine metals traces its way from the pommel to the tip of the razor sharp blade, twisting and weaving.~
+  A delicate pattern of fine metals traces its way from the pommel to the
+tip of the razor sharp blade, twisting and weaving.
+~
 L
 35
 #16626
@@ -752,7 +754,9 @@ A
 12 25
 E
 kiira gem~
-A multifaceted gemstone, black to the sight that glitters slightly and hums gently. Surely this gem is full of power and knowledge~
+  A multifaceted gemstone, black to the sight that glitters slightly and
+hums gently.  Surely this gem is full of power and knowledge
+~
 L
 70
 #16627
@@ -772,8 +776,8 @@ L
 30
 #16628
 dragon scepter~
-a Dragon Scepter~
-A jewelled dragon-shaped scepter is gathering dust here.
+the Dragon Scepter~
+A jeweled dragon-shaped scepter is gathering dust here.
 ~
 ~
 3 33554500 16385 956
@@ -781,7 +785,9 @@ A jewelled dragon-shaped scepter is gathering dust here.
 5 25000 50000
 E
 dragon scepter~
-Grasping the scepter by the center part and holding the head of the dragon forwards, its mouth opens slightly and it seems to hiss to you.~
+  Grasping the scepter by the center part and holding the head of the
+dragon forwards, its mouth opens slightly and it seems to hiss to you.
+~
 L
 40
 #16629
@@ -801,7 +807,11 @@ A
 46 1
 E
 moonblade~
->From the fine Moonstone in the pommel to the delicate elven runes formed in it's blade, this sword looks more like a work of art than a weapon. Despite this, it seems to hum slightly as it moves through the air, as if it were cutting the air itself.~
+  From the fine Moonstone in the pommel to the delicate elven runes
+formed in it's blade, this sword looks more like a work of art than a
+weapon.  Despite this, it seems to hum slightly as it moves through the
+air, as if it were cutting the air itself.
+~
 L
 70
 #16630
@@ -815,7 +825,11 @@ A delicate spindle of metal lies here on the ground.
 1 0 -1
 E
 spindle key~
-This delicate spindle of metal appears to be a three dimensional representation of several elven runes. Mustering your knowledge of the language, you think they include the runes for confinement and evil, amongst others.~
+  This delicate spindle of metal appears to be a three dimensional
+representation of several elven runes.  Mustering your knowledge of the
+language, you think they include the runes for confinement and evil,
+amongst others.
+~
 L
 50
 #16631
@@ -835,13 +849,16 @@ A
 46 1
 E
 moonblade dark~
-The Moonstone in this foul, corrupted weapon has turned completely dark and has cracked slightly. The whole weapon seems to hum with pure malice and has twisted into a mockery of a pure Moonblade.~
+  The Moonstone in this foul, corrupted weapon has turned completely dark
+and has cracked slightly.  The whole weapon seems to hum with pure malice
+and has twisted into a mockery of a pure Moonblade.
+~
 L
 70
 #16632
 crown coronal~
 the Coronal's Crown~
-A jewelled crown glows faintly and hovers above the ground.
+A jeweled crown glows faintly and hovers above the ground.
 ~
 ~
 9 100663397 17 1342178236
@@ -906,7 +923,7 @@ L
 #16637
 gold treasure~
 a hoard of treasure~
-Gold coins lies here scattered all over the floor.
+Gold coins lie here scattered all over the floor.
 ~
 ~
 20 0 1 0
@@ -1005,7 +1022,7 @@ L
 #ROOMS
 #16625
 A Forest Path~
-The path that you found continues to wind gently through the forest. 
+  The path that you found continues to wind gently through the forest. 
 Although you cannot see anyone around, it does seem as though the forest
 itself has eyes...
 ~
@@ -1021,7 +1038,7 @@ D3
 S
 #16626
 Deeper Forest~
-The forest grows deeper the further south you go.  Soon, the sounds of
+  The forest grows deeper the further south you go.  Soon, the sounds of
 bird song, animal calls and the rustling of leaves along with the smells
 of the forest threaten to overwhelm your senses.  The path you're
 following heads east through some bushes that slightly cover the path.
@@ -1038,7 +1055,7 @@ D3
 S
 #16627
 A Forest Path~
-Pushing past the bushes, you lose sight of the path you were following. 
+  Pushing past the bushes, you lose sight of the path you were following. 
 You are suddenly unable to discern the direction from which you came, and
 in fact cannot find any path at all!
 ~
@@ -1046,7 +1063,7 @@ in fact cannot find any path at all!
 S
 #16628
 A Forest Clearing~
-You find yourself at the edge of a small clearing in the forest. 
+  You find yourself at the edge of a small clearing in the forest. 
 Glancing around it, you notice it seems to have been used as a campsite
 in the not-so-distant past.  Judging by the warmth of the stones used to
 make a fire pit in the center, it may very well have been used just last
@@ -1072,7 +1089,7 @@ D0
 S
 #16629
 Deep Forest~
-Trees, bushes and ferns surround you, confusing the senses.  You don't
+  Trees, bushes and ferns surround you, confusing the senses.  You don't
 have any idea where you are, but notice some small symbols scratched onto
 a tree bough nearby.
 ~
@@ -1091,12 +1108,12 @@ D0
 0 0 16725
 E
 tree runes symbols symbol~
-A tree with several runes carved into it stands to the east.
+  A tree with several runes carved into it stands to the east.
 ~
 S
 #16630
 An Animal Trail~
-You find a sort of beaten path, winding through the forest undergrowth. 
+  You find a sort of beaten path, winding through the forest undergrowth. 
 With no other path in sight, you don't have much choice other than to
 follow it or go back the way you came.
 ~
@@ -1112,14 +1129,14 @@ D2
 S
 #16631
 Somewhere~
-A gut wrenching feeling...... sounds of elven voices.........strange
-forces racing over your limbs.....
+  A gut-wrenching feeling... sounds of elven voices... strange forces
+racing over your limbs...
 ~
 0 17088 -1 24 16633 3 24 3
 S
 #16632
 A Small Clearing~
-Glancing around this small clearing, you notice small runes carved on
+  Glancing around this small clearing, you notice small runes carved on
 each of the trees surrounding it.  The runes begin to swirl around one
 another, then the trees themselves seem to swirl around you.  The world
 begins to spin, and you are unable to keep your balance!  You collapse,
@@ -1129,7 +1146,7 @@ knowing not where you will awaken...
 S
 #16633
 A Small Clearing~
-Your vision clears and nothing seems to have changed at all, except the
+  Your vision clears and nothing seems to have changed at all, except the
 addition of a definite path leading to the east.  A small guard post is
 now there, where apparently a couple of guards are intended to prevent
 passage in that direction...
@@ -1141,8 +1158,8 @@ D1
 0 0 16634
 S
 #16634
-A Path Through the Woods~
-The path you are walking along grows wider and you can hear sounds of
+A Path through the Woods~
+  The path you are walking along grows wider and you can hear sounds of
 merriment from the east.  In the distance, in that direction, there seem
 to be towers sticking out above the tree line.
 ~
@@ -1158,9 +1175,9 @@ D1
 S
 #16635
 The Path Turns...~
-Angling to the south, the path continues.  You can definitely see greater
-signs of civilization and up ahead you can see the path turning into the
-gates of a grand looking city.
+  Angling to the south, the path continues.  You can definitely see
+greater signs of civilization and up ahead you can see the path turning
+into the gates of a grand looking city.
 ~
 0 512 3
 D3
@@ -1174,7 +1191,7 @@ D2
 S
 #16636
 The Path Turns...~
-As the path you're following turns to the east, you notice movement up
+  As the path you're following turns to the east, you notice movement up
 ahead in that direction.  Several elven merchants seem to be joining the
 path from the surrounding forest and heading to the east towards a
 glorious looking city.  As you gaze at it, you notice elven forms flying
@@ -1193,13 +1210,13 @@ D1
 S
 #16637
 Outside the Gates~
-The path you are on joins several other paths from different directions,
-and heads towards the city. Joining the crowds of elves trying to get
-into the city from various directions, you  notice elven guards here
-making sure that evil things like orcs do not enter the city at all and
-that criminals do not get away easily.  One of the guards seems to spot
-something in the crowd and moves roughly in your direction, drawing his
-sword. Hopefully it isn't you he spotted....
+  The path you are on joins several other paths from different
+directions, and heads towards the city.  Joining the crowds of elves
+trying to get into the city from various directions, you notice elven
+guards here making sure that evil things like orcs do not enter the city
+at all and that criminals do not get away easily.  One of the guards
+seems to spot something in the crowd and moves roughly in your direction,
+drawing his sword.  Hopefully it isn't you he spotted....
 ~
 0 512 3
 D3
@@ -1213,7 +1230,7 @@ D1
 S
 #16638
 The Gates to Cormanthor~
-Great gates, seemingly made from pure gold, stand here.  Stern looking
+  Great gates, seemingly made from pure gold, stand here.  Stern looking
 elven guards keep an eye on everyone entering the city and you notice to
 the north and south two guard rooms, no doubt holding more guards in case
 of trouble.
@@ -1238,7 +1255,7 @@ D3
 S
 #16639
 A Guard Room~
-Several tables with playing cards and dice games strewn upon them line
+  Several tables with playing cards and dice games strewn upon them line
 this room, obviously meant as a resting place for guards looking after
 the gates of the city.  In the corner a glowing silver harp floats in
 midair. 
@@ -1250,11 +1267,13 @@ D2
 0 0 16638
 E
 harp~
-As you look closer at the harp, it begins to play a relaxing tune for you, all by itself!~
+  As you look closer at the harp, it begins to play a relaxing tune for
+you, all by itself!
+~
 S
 #16640
 A Guard Room~
-Several tables with playing cards and dice games strewn upon them line
+  Several tables with playing cards and dice games strewn upon them line
 this room, obviously meant as a resting place for guards looking after
 the gates of the city.  In the corner a glowing silver harp floats in
 midair. 
@@ -1266,11 +1285,13 @@ D0
 0 0 16638
 E
 harp~
-As you look closer at the harp, it begins to play a relaxing tune for you, all by itself!~
+  As you look closer at the harp, it begins to play a relaxing tune for
+you, all by itself!
+~
 S
 #16641
 Golden Way~
-Teeming crowds fill this road which has what look like gold bricks as a
+  Teeming crowds fill this road which has what look like gold bricks as a
 construction material.  Looking up you see elves flying around as if they
 had been born with wings, obviously due to some sort of magical field in
 this city.
@@ -1287,9 +1308,9 @@ D3
 S
 #16642
 Golden Way~
-As you pass further along the road, you notice, to your north and south,
-some relatively small buildings that seem to be been formed out of living
-trees.  Despite them being small compared with some of the buildings
+  As you pass further along the road, you notice, to your north and
+south, some relatively small buildings that seem to be been formed out of
+living trees.  Despite being small compared with some of the buildings
 here, they seem much larger than the buildings in New Thalos and other
 human cities.
 ~
@@ -1313,9 +1334,9 @@ D1
 S
 #16643
 A Small House~
-Relatively small by Cormanthorian standards, this house still dwarfs even
-the Temple of Pangea in its immensity.  Fine art works and statues line
-the walls and the whole place looks something like a museum.
+  Relatively small by Cormanthorian standards, this house still dwarfs
+even the Temple of Pangaea in its immensity.  Fine art works and statues
+line the walls and the whole place looks something like a museum.
 ~
 0 520 0
 D2
@@ -1325,8 +1346,8 @@ D2
 S
 #16644
 A Small House~
-This house, whilst small by Cormanthorian standards, is still huge by the
-standards of any other city you have seen.  As you wander around, you
+  This house, whilst small by Cormanthorian standards, is still huge by
+the standards of any other city you have seen.  As you wander around, you
 seem to hear faint whispers and clatterings of metal on metal coming from
 the cellar door...
 ~
@@ -1341,8 +1362,8 @@ cellar door~
 3 0 16645
 S
 #16645
- A Dark Cellar~
-This room is pitch black, but as your eyes adjust to the darkness, you
+A Dark Cellar~
+  This room is pitch black, but as your eyes adjust to the darkness, you
 spot several figures in the darkness.  Drow!  Surely not in the city of
 Cormanthor?  It must be the prelude to an invasion force.
 ~
@@ -1354,7 +1375,7 @@ D4
 S
 #16646
 Central Square~
-Two large roads join to form the center of this city here.  Off to the
+  Two large roads join to form the center of this city here.  Off to the
 north, you can see a large mansion-like complex of buildings.  To the
 east you can see some more houses and a walled off area beyond them
 whilst to the south, you can see a tall tower and a large palace.
@@ -1379,11 +1400,11 @@ D1
 S
 #16647
 Entrance to a Large Manor~
-This courtyard area is bigger than the entire market place of New Thalos.
-Glancing around, you notice some horses being taken care of to the east
-and to the north a large set of double doors, open to visitors who are
-expected.  Stopping all unexpected guests is a pair of guards glaring at
-you.
+  This courtyard area is bigger than the entire market place of New
+Thalos.  Glancing around, you notice some horses being taken care of to
+the east and to the north a large set of double doors, open to visitors
+who are expected.  Stopping all unexpected guests is a pair of guards
+glaring at you.
 ~
 0 512 1
 D0
@@ -1397,7 +1418,7 @@ D2
 S
 #16648
 A Grand Manor~
-Inside, this grand manor looks akin to a palace with fine statues,
+  Inside, this grand manor looks akin to a palace with fine statues,
 paintings and other pieces of finery all around the place.  Two exits
 catch your notice.  One to the east with a large metal door, and one to
 the west from where a large amount of noise seems to be coming.
@@ -1418,10 +1439,10 @@ D2
 S
 #16649
 A Conference Room~
-This room seems filled with noise.  Near the western wall sits the elder
-member of this elven household, discussing and arguing things with the
-rest of his family.  As you watch, the conversations and arguments die
-down and one by one the family members leave.
+  This room seems filled with noise.  Near the western wall sits the
+elder member of this elven household, discussing and arguing things with
+the rest of his family.  As you watch, the conversations and arguments
+die down and one by one the family members leave.
 ~
 0 520 0
 D1
@@ -1431,7 +1452,7 @@ D1
 S
 #16650
 A Mage's Study~
-This room is almost filled with scrolls, books and papers detailing all
+  This room is almost filled with scrolls, books and papers detailing all
 sorts of subjects from magical to mundane.  On the floor, a magical
 circle can be seen picked out in various precious stones and emblazoned
 with many elven runes.
@@ -1444,9 +1465,9 @@ D3
 S
 #16651
 Near the Palace~
-A large number of the people fill the streets, teeming towards the Palace
-of Cormanthor.  Off to the south, you can see both the Palace and a tall
-mage's tower, and beyond those, a grove of trees in the distance.
+  A large number of the people fill the streets, teeming towards the
+Palace of Cormanthor.  Off to the south, you can see both the palace and
+a tall mage's tower, and beyond those, a grove of trees in the distance.
 ~
 0 512 1
 D0
@@ -1460,10 +1481,10 @@ D2
 S
 #16652
 Justice Court~
-This large curtyard is teeming with elves going about their business.  To
-the east, you can see the Palace of Cormanthor, and to the west, the
+  This large courtyard is teeming with elves going about their business. 
+To the east, you can see the Palace of Cormanthor, and to the west, the
 Tower of Elven Art.  Glancing to the south, you see a large grove of
-trees growing inside the city walls with a flower strewn field leading to
+trees growing inside the city walls with a flower-strewn field leading to
 them.
 ~
 0 512 1
@@ -1486,7 +1507,7 @@ D2
 S
 #16653
 Entrance to the Tower of Elven Art~
-A great glowing pair of gates stands here, open slightly to admit the
+  A great glowing pair of gates stands here, open slightly to admit the
 steady stream of elven mages and clerics coming and going from the tower. 
 Seemingly built of a solid block of pure white marble, the tower stands
 tall and straight with many windows piercing its sides.  From these
@@ -1505,7 +1526,7 @@ D2
 S
 #16654
 The Tower Stairs~
-A vast set of solid marble stairs winds upwards here.  As you travel
+  A vast set of solid marble stairs winds upwards here.  As you travel
 along them you can see numerous offshooting corridors.  Along these
 corridors, the air literally hums with power as experiments into the
 nature of magic are conducted.
@@ -1522,8 +1543,8 @@ D4
 S
 #16655
 Entrance to the Palace~
-A grand gold and gemstone covered set of doors provides entrance to the
-Palace.  Gazing about you in wonder, you almost miss the guards stationed
+  A grand gold and gemstone covered set of doors provides entrance to the
+palace.  Gazing about you in wonder, you almost miss the guards stationed
 all around you.
 ~
 0 520 0
@@ -1542,10 +1563,10 @@ D2
 S
 #16656
 Hall of Heroes~
-A large entrance to the main part of the palace, this chamber celebrates
-the various heroes of Cormanthor in ages past.  Glancing at the dates
-under some of the pictures, you are amazed to realize this city has stood
-for more than four thousand years.
+  A large entrance to the main part of the palace, this chamber
+celebrates the various heroes of Cormanthor in ages past.  Glancing at
+the dates under some of the pictures, you are amazed to realize this city
+has stood for more than four thousand years.
 ~
 0 520 0
 D2
@@ -1559,10 +1580,10 @@ D1
 S
 #16657
 Hall of Heroes~
-A large entrance to the main part of the palace, this chamber celebrates
-the various heroes of Cormanthor in ages past.  Glancing at the dates
-under some of the pictures, you are amazed to realize this city has stood
-for more than four thousand years.
+  A large entrance to the main part of the palace, this chamber
+celebrates the various heroes of Cormanthor in ages past.  Glancing at
+the dates under some of the pictures, you are amazed to realize this city
+has stood for more than four thousand years.
 ~
 0 520 0
 D0
@@ -1575,8 +1596,8 @@ D1
 0 0 16660
 S
 #16658
-Sub Chamber~
-Ahead of you, there are several small doors leading into the main
+Subchamber~
+  Ahead of you, there are several small doors leading into the main
 audience chamber of the Palace.  You can hear the sound of someone
 speaking to a crowd and various other voices ringing out with questions,
 encouragements and complaints.
@@ -1596,9 +1617,9 @@ D1
 0 0 16661
 S
 #16659
-Sub Chamber~
-Ahead of you, there are several small doors leading into the main
-audience chamber of the Palace.  You can hear the sound of someone
+Subchamber~
+  Ahead of you, there are several small doors leading into the main
+audience chamber of the palace.  You can hear the sound of someone
 speaking to a crowd and various other voices ringing out with questions,
 encouragements and complaints.
 ~
@@ -1617,8 +1638,8 @@ D1
 0 0 16662
 S
 #16660
-Sub Chamber~
-Ahead of you, there are several small doors leading into the main
+Subchamber~
+  Ahead of you, there are several small doors leading into the main
 audience chamber of the Palace.  You can hear the sound of someone
 speaking to a crowd and various other voices ringing out with questions,
 encouragements and complaints.
@@ -1639,7 +1660,7 @@ D3
 S
 #16661
 Main Audience Chamber~
-This huge chamber immediately makes you feel smaller than an ant.  Vast
+  This huge chamber immediately makes you feel smaller than an ant.  Vast
 sweeping ceilings, huge pillars and literally hundreds of elves seated
 around the room.  Over to the southeast, you can see a large throne with
 a handsome looking male elf sitting in it, his voice being magically
@@ -1661,7 +1682,7 @@ D3
 S
 #16662
 Main Audience Chamber~
-This huge chamber immediately makes you feel smaller than an ant.  Vast
+  This huge chamber immediately makes you feel smaller than an ant.  Vast
 sweeping ceilings, huge pillars and literally hundreds of elves seated
 around the room.  Over to the east, you can see a large throne with a
 handsome looking male elf sitting in it, his voice being magically
@@ -1687,7 +1708,7 @@ D3
 S
 #16663
 Main Audience Chamber~
-This huge chamber immediately makes you feel smaller than an ant.  Vast
+  This huge chamber immediately makes you feel smaller than an ant.  Vast
 sweeping ceilings, huge pillars and literally hundreds of elves seated
 around the room.  Over to the northeast, you can see a large throne with
 a handsome looking male elf sitting in it, his voice being magically
@@ -1709,11 +1730,11 @@ D3
 S
 #16664
 Elven Guards~
-Almost out of view in this corner, several elven casters and guards stand
-here keeping an eye on the crowd of elves in the vast room.  Even though
-this is an ancient city with well-placed traditions, there are still some
-who decide that they would make a better Coronal than the existing one
-and try to assassinate him.
+  Almost out of view in this corner, several elven casters and guards
+stand here keeping an eye on the crowd of elves in the vast room.  Even
+though this is an ancient city with well-placed traditions, there are
+still some who decide that they would make a better Coronal than the
+existing one and try to assassinate him.
 ~
 0 520 0
 D3
@@ -1727,7 +1748,7 @@ D2
 S
 #16665
 The Coronal's Throne~
-Floating in front of you is a large golden throne.  From here the
+  Floating in front of you is a large golden throne.  From here the
 Coronal, the ruler of this area of the world, attends to the buisness of
 his court.  Glancing below the throne, you can see a large glowing pool
 of what appears to be water.
@@ -1752,11 +1773,11 @@ pool~
 S
 #16666
 Elven Guards~
-Almost out of view in this corner, several elven casters and guards stand
-here keeping an eye on the crowd of elves in the vast room.  Even though
-this is an ancient city with well-placed traditions, there are still some
-who decide that they would make a better Coronal than the existing one
-and try to assassinate him.
+  Almost out of view in this corner, several elven casters and guards
+stand here keeping an eye on the crowd of elves in the vast room.  Even
+though this is an ancient city with well-placed traditions, there are
+still some who decide that they would make a better Coronal than the
+existing one and try to assassinate him.
 ~
 0 520 0
 D0
@@ -1770,7 +1791,7 @@ D3
 S
 #16667
 Road of the Dead~
-This plain stone road leads to the crypts of the three main families of
+  This plain stone road leads to the crypts of the three main families of
 the Cormanthorian elves.  Very few elves seem to be wandering this way,
 and it seems odd that they would avoid a big part of their city.
 ~
@@ -1786,8 +1807,8 @@ D1
 S
 #16668
 Road of the Dead~
-This plain stone road leads to the crypts of the three main families of
-the Cormanthorian elves.  You can see noone around you.  It's as if the
+  This plain stone road leads to the crypts of the three main families of
+the Cormanthorian elves.  You can see no one around you.  It's as if the
 entire area has been deserted.....
 ~
 0 516 1
@@ -1810,9 +1831,10 @@ D1
 S
 #16669
 An Abandoned House~
-Relatively small by Cormanthorian standards, this house still dwarfs even
-the Temple of Pangea in its immensity.  Unlike the rest of the houses in
-the city, this one seems to have been deserted for a very long time.
+  Relatively small by Cormanthorian standards, this house still dwarfs
+even the Temple of Pangaea in its immensity.  Unlike the rest of the
+houses in the city, this one seems to have been deserted for a very long
+time.
 ~
 0 520 0
 D2
@@ -1822,9 +1844,10 @@ D2
 S
 #16670
 An Abandoned House~
-Relatively small by Cormanthorian standards, this house still dwarfs even
-the Temple of Pangea in its immensity.  Unlike the rest of the houses in
-the city, this one seems to have been deserted for a very long time.
+  Relatively small by Cormanthorian standards, this house still dwarfs
+even the Temple of Pangaea in its immensity.  Unlike the rest of the
+houses in the city, this one seems to have been deserted for a very long
+time.
 ~
 0 520 0
 D0
@@ -1834,10 +1857,10 @@ D0
 S
 #16671
 A Metal Gate~
-Standing to the east, a large stone wall segregates the rest of the city
-from the crypts that you can see through the gates.  There is a feeling
-of oppression in the air here, and the feelings seem to be coming from
-the crypts.
+  Standing to the east, a large stone wall segregates the rest of the
+city from the crypts that you can see through the gates.  There is a
+feeling of oppression in the air here, and the feelings seem to be coming
+from the crypts.
 ~
 0 512 1
 D3
@@ -1851,7 +1874,7 @@ D1
 S
 #16672
 A Withered Park~
-This seems to be the only blight on this fine city.  Where there should
+  This seems to be the only blight on this fine city.  Where there should
 be healthy trees, even the elves' magic has failed, and stunted mockeries
 of trees grow instead.  A deep, deathly cold fills this place and you
 glance around, spotting three large tomb buildings arranged off the
@@ -1877,10 +1900,10 @@ D2
 S
 #16673
 A Large Crypt~
-The air feels deathly cold in here, as you look about at the carvings on
-the sides of the individual crypt spaces in this large building.  Off to
-the west, you can see a large stone plaque listing the names of the elves
-buried here.
+  The air feels deathly cold in here, as you look about at the carvings
+on the sides of the individual crypt spaces in this large building.  Off
+to the west, you can see a large stone plaque listing the names of the
+elves buried here.
 ~
 0 521 0
 D2
@@ -1894,10 +1917,10 @@ stone plaque~
 S
 #16674
 A Musty Tomb~
-Large burial tiers line this room, and on each you can see the remains of
-an elven body.  Even in death, these bodies look almost regal with finery
-and armor surrounding them.  A strange mist seems to cover the floor in
-here, casting a slight chill to the whole place.
+  Large burial tiers line this room, and on each you can see the remains
+of an elven body.  Even in death, these bodies look almost regal with
+finery and armor surrounding them.  A strange mist seems to cover the
+floor in here, casting a slight chill to the whole place.
 ~
 0 521 0
 D1
@@ -1907,10 +1930,10 @@ D1
 S
 #16675
 A Large Crypt~
-The air feels deathly cold in here, as you look about at the carvings on
-the sides of the individual crypt spaces in this large building.  Off to
-the east, you can see a large stone plaque listing the names of the elves
-buried here.
+  The air feels deathly cold in here, as you look about at the carvings
+on the sides of the individual crypt spaces in this large building.  Off
+to the east, you can see a large stone plaque listing the names of the
+elves buried here.
 ~
 0 521 0
 D0
@@ -1924,10 +1947,10 @@ stone plaque~
 S
 #16676
 A Musty Tomb~
-Large burial tiers line this room, and on each you can see the remains of
-an elven body.  Even in death, these bodies look almost regal with finery
-and armor surrounding them.  A strange mist seems to cover the floor in
-here, casting a slight chill to the whole place.
+  Large burial tiers line this room, and on each you can see the remains
+of an elven body.  Even in death, these bodies look almost regal with
+finery and armor surrounding them.  A strange mist seems to cover the
+floor in here, casting a slight chill to the whole place.
 ~
 0 521 0
 D3
@@ -1937,9 +1960,9 @@ D3
 S
 #16677
 A Large Crypt~
-The air feels deathly cold in here, as you look about at the carvings on
-the sides of the individual crypt spaces in this large building.  Off to
-the north, you can see a large stone plaque listing the names of the
+  The air feels deathly cold in here, as you look about at the carvings
+on the sides of the individual crypt spaces in this large building.  Off
+to the north, you can see a large stone plaque listing the names of the
 elves buried here.
 ~
 0 521 0
@@ -1954,10 +1977,10 @@ D3
 S
 #16678
 A Musty Tomb~
-Large burial tiers line this room, and on each you can see the remains of
-an elven body.  Even in death, these bodies look almost regal with finery
-and armor surrounding them.  A strange mist seems to cover the floor in
-here, casting a slight chill to the whole place.
+  Large burial tiers line this room, and on each you can see the remains
+of an elven body.  Even in death, these bodies look almost regal with
+finery and armor surrounding them.  A strange mist seems to cover the
+floor in here, casting a slight chill to the whole place.
 ~
 0 521 0
 D2
@@ -1967,7 +1990,7 @@ D2
 S
 #16679
 Beneath the Pool~
-Looking above you, you can see the bottom of the pool of water, held up
+  Looking above you, you can see the bottom of the pool of water, held up
 by some sort of strange forcefield.  The room you are in seems dark and
 dank compared with the rest of the city and a great feeling of evil
 radiates from the rune-covered door in front of you
@@ -1984,8 +2007,8 @@ rune door~
 S
 #16680
 Near the Grove of Trees~
-A strange peace seems to settle about you the further south you move from
-the city.  Gone is the general background hum of city life and it is
+  A strange peace seems to settle about you the further south you move
+from the city.  Gone is the general background hum of city life and it is
 replaced by the gentle noises of a natural environment.  You hear bird
 song and the chirruping of small insects as the road to the center of the
 city merges with a small trail through the grass.
@@ -2002,9 +2025,9 @@ D0
 S
 #16681
 The Edge of the Grove~
-The field of flowers and the grove of trees seem to begin to merge here
-as the path changes direction. Standing at the edge of the grove, you see
-some impressive looking horses who notice your presence and look up,
+  The field of flowers and the grove of trees seem to begin to merge here
+as the path changes direction.  Standing at the edge of the grove, you
+see some impressive looking horses who notice your presence and look up,
 seemingly interested as to why you're here.
 ~
 0 512 3
@@ -2019,7 +2042,7 @@ D1
 S
 #16682
 A Grove of Ancient Trees~
-This group of ancient looking trees stands here as a silent witness to
+  This group of ancient looking trees stands here as a silent witness to
 all of the things the elves of Cormanthor have done in the past.  Despite
 their great size and age, there are also many other smaller trees,
 bushes, and shrubs all around you.  Looking to the south, you see that
@@ -2038,12 +2061,12 @@ D2
 S
 #16683
 Near the Heart of the Grove~
-A strange peace seems to have fallen all around you.  You can still hear
-the calls of the birds and the rustling of the leaves in the trees about
-you, but for some reason, it seems much more peacful and quiet here than
-normal.  The grass beneath your feet and the trees and bushes around all
-seem much more vibrant and alive than in the rest of the grove and the
-surrounding forest.
+  A strange peace seems to have fallen all around you.  You can still
+hear the calls of the birds and the rustling of the leaves in the trees
+about you, but for some reason, it seems much more peaceful and quiet
+here than normal.  The grass beneath your feet and the trees and bushes
+around all seem much more vibrant and alive than in the rest of the grove
+and the surrounding forest.
 ~
 0 512 3
 D0
@@ -2057,7 +2080,7 @@ D3
 S
 #16684
 Heart of the Grove~
-You find a small clearing at the center of the grove.  Huge natural
+  You find a small clearing at the center of the grove.  Huge natural
 pillars of stone seem to form a ring around the exact heart of the grove
 while ivy vines climb all over them.  There is a strange feeling of anger
 in the air about you, seeing as you've disturbed this place.
@@ -2070,7 +2093,7 @@ D1
 S
 #16685
 Tower of Elven Art~
-Near the top of the tower you glance out of a window and the sight is
+  Near the top of the tower you glance out of a window and the sight is
 shocking!  Despite being only three flights of stairs up, you now appear
 to be higher up than you have ever been before!  Admiring the view, your
 attention is taken by a strange power-filled humming sound coming from
@@ -2088,11 +2111,12 @@ D0
 S
 #16686
 The Shrinshee's Chamber~
-Delicate runes cover the floor walls and ceiling of this room, converting
-it into a massive focal point for many types of magical energy.  Streams
-of energy flow across the walls, writhing like snakes, and emitting a
-deep bass humming sound.  Around the room, you can see many texts of
-magical and mundane natures, alongside glowing items of power.
+  Delicate runes cover the floor walls and ceiling of this room,
+converting it into a massive focal point for many types of magical
+energy.  Streams of energy flow across the walls, writhing like snakes,
+and emitting a deep bass humming sound.  Around the room, you can see
+many texts of magical and mundane natures, alongside glowing items of
+power.
 ~
 0 520 0
 D2
@@ -2106,11 +2130,11 @@ D4
 S
 #16687
 Meditation Chamber~
-Faint sounds of chimes and the calls of far off creatures fill this room,
-giving a peaceful and relaxed feeling to this place.  You note various
-herbs and healing draughts around the walls and several glowing portals. 
-These portals seem to change the view they show seemingly at random,
-gazing down on various parts of Pancea.
+  Faint sounds of chimes and the calls of far off creatures fill this
+room, giving a peaceful and relaxed feeling to this place.  You note
+various herbs and healing draughts around the walls and several glowing
+portals.  These portals seem to change the view they show seemingly at
+random, gazing down on various parts of Pancea.
 ~
 0 524824 0
 D5
@@ -2120,10 +2144,10 @@ D5
 S
 #16688
 A Forgotten Crypt~
-Looking around this room, from the runic inscriptions all over the walls,
-floor and ceiling, you can tell it was made to contain either something
-very, very dangerous or something very, very evil. Perhaps it was to do
-both.....
+  Looking around this room, from the runic inscriptions all over the
+walls, floor and ceiling, you can tell it was made to contain either
+something very, very dangerous or something very, very evil.  Perhaps it
+was to do both...
 ~
 0 585 0
 D3
@@ -2133,26 +2157,26 @@ D3
 S
 #16689
 A Small Clearing~
-The clearing seems exactly as it was before, except the runes seem to be
-glowing.  Glancing closer, the light seems to jump out at you and
-everything goes black.......
+  The clearing seems exactly as it was before, except the runes seem to
+be glowing.  Glancing closer, the light seems to jump out at you and
+everything goes black...
 ~
 0 516 -1 24 16690 3 24 3
 S
 #16690
 Somewhere~
-A gut wrenching feeling...... sounds of elven voices.........strange
-forces racing over your limbs.....
+  A gut-wrenching feeling... sounds of elven voices... strange forces
+racing over your limbs...
 ~
 0 17088 -1 20 16691 3 20 0
 S
 #16691
 A Small Clearing~
-You reappear in another small clearing.  There are runes carved on the
+  You reappear in another small clearing.  There are runes carved on the
 trees around you, but even when you touch one, they do nothing.  Perhaps
 the transport effect only works every few minutes or maybe it will never
-work again. The only thing you can do is leave the clearing and try again
-later.
+work again.  The only thing you can do is leave the clearing and try
+again later.
 ~
 0 0 3
 D3
@@ -2162,8 +2186,8 @@ D3
 S
 #16692
 An Animal Trail~
-The animal trail winds its way through the forest, following a seemingly
-natural path between the huge trees.
+  The animal trail winds its way through the forest, following a
+seemingly natural path between the huge trees.
 ~
 0 0 3
 D3
@@ -2177,7 +2201,7 @@ D2
 S
 #16693
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions. 
 The sounds of animal cries and bird songs fill the air.
 ~
@@ -2197,8 +2221,8 @@ D1
 S
 #16694
 The Forest Gets Lighter~
-You're still in the deep forest but it seems to you that the tree and
-ground cover are getting a bit lighter and more sparse.  You can even see
+  You're still in the deep forest but it seems to you that the trees and
+groundcover are getting a bit lighter and more sparse.  You can even see
 the sky without the leaves getting in the way.
 ~
 0 4 3
@@ -2213,9 +2237,9 @@ D0
 S
 #16695
 The River Source~
-This is very strange.  The river seems to be coming from inside one of
+  This is very strange.  The river seems to be coming from inside one of
 the hills.  You realize that the river turns from an underground one to
-this above ground river.....
+this above-ground river...
 ~
 0 0 6
 D2
@@ -2229,7 +2253,7 @@ D5
 S
 #16696
 Large River~
-The river winds its way southwards and to the north you can see a range
+  The river winds its way southwards and to the north you can see a range
 of hills.  Off to the east and west, you can see trees.  Lots and lots of
 trees.
 ~
@@ -2245,8 +2269,9 @@ D0
 S
 #16697
 A Large River~
-Flowing southwards, this large river looks cool and refreshing.  You spot
-fish splashing in its flow and wonder if you might take a dip with them.
+  Flowing southwards, this large river looks cool and refreshing.  You
+spot fish splashing in its flow and wonder if you might take a dip with
+them.
 ~
 0 4 6
 D3
@@ -2264,7 +2289,7 @@ D0
 S
 #16698
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2279,7 +2304,7 @@ D0
 S
 #16699
 An Animal Trail~
-The animal trail winds it way through the forest, following a seemingly
+  The animal trail winds it way through the forest, following a seemingly
 natural path.
 ~
 0 0 3
@@ -2294,7 +2319,7 @@ D1
 S
 #16700
 An Animal Trail~
-The animal trail winds it way through the forest, following a seemingly
+  The animal trail winds it way through the forest, following a seemingly
 natural path.
 ~
 0 0 3
@@ -2309,9 +2334,9 @@ D2
 S
 #16701
 A Wild Boar's Lair~
-The trail comes to an abrupt halt in a small clearing containing a
-completely messy lair of some sort. In amongst the rudimentary nest-like
-structure off to one side, you can just make out dented plates of metal. 
+  The trail comes to an abrupt halt in a small clearing containing a
+completely messy lair of some sort.  In amongst the rudimentary nest-like
+structure off to one side, you can just make out dented plates of metal.  
 It appears as if some less fortunate travelers have stumbled upon this
 place before you.
 ~
@@ -2323,7 +2348,7 @@ D3
 S
 #16702
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2346,7 +2371,7 @@ D1
 S
 #16703
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2361,7 +2386,7 @@ D1
 S
 #16704
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2380,7 +2405,7 @@ D1
 S
 #16705
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2399,7 +2424,7 @@ D3
 S
 #16706
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2418,7 +2443,7 @@ D1
 S
 #16707
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2441,7 +2466,7 @@ D1
 S
 #16708
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2464,7 +2489,7 @@ D3
 S
 #16709
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2479,7 +2504,7 @@ D3
 S
 #16710
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2494,7 +2519,7 @@ D0
 S
 #16711
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2509,7 +2534,7 @@ D1
 S
 #16712
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2532,7 +2557,7 @@ D1
 S
 #16713
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2547,7 +2572,7 @@ D0
 S
 #16714
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2566,7 +2591,7 @@ D0
 S
 #16715
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2581,7 +2606,7 @@ D0
 S
 #16716
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2604,7 +2629,7 @@ D0
 S
 #16717
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2623,7 +2648,7 @@ D1
 S
 #16718
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2646,7 +2671,7 @@ D0
 S
 #16719
 Deep Forest Clearing~
-The sight of another clearing has you on your guard as you approach it. 
+  The sight of another clearing has you on your guard as you approach it. 
 Sitting in the clearing, seemingly taking a break, you see several elves. 
 But unlike the elves from the northern continent, these ones seem taller
 and tougher, with golden colored hair.  Could it be a new breed of elf? 
@@ -2665,9 +2690,9 @@ D3
 S
 #16720
 Darker Forest~
-The trees here appear to be slightly twisted out of shape, compared with
-the rest of the forest, almost as if something evil had a hand in their
-development.
+  The trees here appear to be slightly twisted out of shape, compared
+with the rest of the forest, almost as if something evil had a hand in
+their development.
 ~
 0 4 3
 D1
@@ -2677,7 +2702,7 @@ D1
 S
 #16721
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2692,7 +2717,7 @@ D3
 S
 #16722
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2707,7 +2732,7 @@ D0
 S
 #16723
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2726,7 +2751,7 @@ D0
 S
 #16724
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2741,7 +2766,7 @@ D1
 S
 #16725
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2756,7 +2781,7 @@ D3
 S
 #16726
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2771,7 +2796,7 @@ D0
 S
 #16727
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions.
 ~
 0 0 3
@@ -2786,7 +2811,7 @@ D1
 S
 #16728
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions. 
 You can hear the sound of running water off to the east.
 ~
@@ -2810,7 +2835,7 @@ D1
 S
 #16729
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions. 
 You can hear the sound of running water off to the east.
 ~
@@ -2830,8 +2855,9 @@ D2
 S
 #16730
 Large River~
-Flowing southwards, this large river looks cool and refreshing.  You spot
-fish splashing in its flow and wonder if you might take a dip with them.
+  Flowing southwards, this large river looks cool and refreshing.  You
+spot fish splashing in its flow and wonder if you might take a dip with
+them.
 ~
 0 4 3
 D3
@@ -2849,7 +2875,7 @@ D2
 S
 #16731
 Deep Forest~
-Light filters down to you in an eerie shade of green and the forest
+  Light filters down to you in an eerie shade of green and the forest
 continues around you for what seems to be many miles in all directions. 
 You can hear the sound of running water off to the east.
 ~
@@ -2865,8 +2891,8 @@ D2
 S
 #16732
 Large River~
-Flowing southwards, this river seems to be speeding up as it heads south. 
-Despite your best efforts, you seem to be getting carried in that
+  Flowing southwards, this river seems to be speeding up as it heads
+south.  Despite your best efforts, you seem to be getting carried in that
 direction.
 ~
 0 0 7 24 2
@@ -2881,7 +2907,7 @@ D2
 S
 #16733
 Underwater!~
-The water here flows strongly upwards through the rocky tunnel that the
+  The water here flows strongly upwards through the rocky tunnel that the
 river has carved and you hope your breath can hold out until you reach
 air.
 ~
@@ -2896,10 +2922,10 @@ D0
 0 0 16734
 S
 #16734
-Light At the End of the Tunnel~
-The river appears to flow out of several cracks in the wall to the north
-of this tunnel.  You don't see any way northwards but notice an opening
-upwards.
+Light at the End of the Tunnel~
+  The river appears to flow out of several cracks in the wall to the
+north of this tunnel.  You don't see any way northwards but notice an
+opening upwards.
 ~
 0 9 9 40 2
 D2
@@ -2913,8 +2939,9 @@ D4
 S
 #16735
 An Underground Pool~
-Gasping for breath, you splash out of this pool and sit on the rock edge. 
-Glancing around the cave, you spot something moving in the water....
+  Gasping for breath, you splash out of this pool and sit on the rock
+edge.  Glancing around the cave, you spot something moving in the
+water...
 ~
 0 9 6
 D5
@@ -2924,10 +2951,10 @@ D5
 S
 #16736
 A Burnt Clearing~
-This clearing has been desecrated.  A large burnt area lies in the
+  This clearing has been desecrated.  A large burnt area lies in the
 center, the remnants of an uncontrolled fire and various items of garbage
 have been strewn about the area.  As you look about, you think you can
-hear harsh barking voices approaching the area......
+hear harsh barking voices approaching the area...
 ~
 0 4 -1 32 16737 3 32 3
 D2
@@ -2937,7 +2964,7 @@ D2
 S
 #16737
 A Burnt Clearing~
-Looking around nervously, you spot several figures crashing through the
+  Looking around nervously, you spot several figures crashing through the
 trees towards you, yelling and barking.  Perhaps you'd better escape
 before they return to their campsite?
 ~
@@ -2949,9 +2976,9 @@ D2
 S
 #16738
 A Field of Flowers~
-It feels slightly strange to be here.  A busy city street seems to merge
-into what is, in essence, a countryside field, but the few elves
-following the same path north-south seem to take it in stride. Glancing
+  It feels slightly strange to be here.  A busy city street seems to
+merge into what is, in essence, a countryside field, but the few elves
+following the same path north-south seem to take it in stride.  Glancing
 south you can see a large grove of trees ahead and northward lies the
 main part of the city.
 ~
@@ -2967,7 +2994,7 @@ D2
 S
 #16739
 A Loud Noise on the River~
-To the south, you can hear a very loud rumbling sound.  Peering through
+  To the south, you can hear a very loud rumbling sound.  Peering through
 the mist that has appeared from somewhere, you strain to make out what
 the sound is coming from.  Louder and louder it gets until you can see
 through the mist.  A waterfall!!  And it's carrying you toward it!
@@ -2980,27 +3007,27 @@ D0
 S
 #16740
 Over the Edge~
-You shoot over the edge of the waterfall and begin a graceful descent to
-the valley floor below.  It seems that the forest to the north was on the
-lip of a deep valley and you're plummetting toward the bottom!
+  You shoot over the edge of the waterfall and begin a graceful descent
+to the valley floor below.  It seems that the forest to the north was on
+the lip of a deep valley and you're plummeting toward the bottom!
 ~
 0 0 -1 30 16741 3 30 0
 S
 #16741
 Still Falling!~
-As you fall, you see, in passing, several large roots and vines sticking
-out of the valley wall into the path of the water.  While noticing these,
-you fail to notice a large mass of these roots until you land on it with
-a loud crunch!
+  As you fall, you see, in passing, several large roots and vines
+sticking out of the valley wall into the path of the water.  While
+noticing these, you fail to notice a large mass of these roots until you
+land on it with a loud crunch!
 ~
 0 0 -1 28 16742 3 28 0
 S
 #16742
 A Root Bed~
-Dazed, you look around your surroundings.  You are suspended halfway down
-a valley wall by a bed of roots.  Glancing around even more, you can see
-several vines on which you might be able to climb to get back up, and a
-small cave off to the north.
+  Dazed, you look around your surroundings.  You are suspended halfway
+down a valley wall by a bed of roots.  Glancing around even more, you can
+see several vines on which you might be able to climb to get back up, and
+a small cave off to the north.
 ~
 0 0 0
 D0
@@ -3014,7 +3041,7 @@ D4
 S
 #16743
 A Small Cave~
-Dripping from the ceiling, this tiny cave seems to have had a past
+  Dripping from the ceiling, this tiny cave seems to have had a past
 occupant.  At least the bones on the floor suggest that.
 ~
 0 9 0
@@ -3024,9 +3051,9 @@ D2
 0 0 16744
 S
 #16744
-Back On the Root Bed~
-Looking around, you could always jump off the root bed, if you wanted to
-end it all.  Alternatively, you could head into the small cave to the
+Back on the Root Bed~
+  Looking around, you could always jump off the root bed, if you wanted
+to end it all.  Alternatively, you could head into the small cave to the
 north or begin the climb upwards
 ~
 0 0 5
@@ -3040,8 +3067,8 @@ D4
 0 0 16745
 S
 #16745
-Heading Along the Vines~
-Dizzyingly high above the valley floor, these vines stretch upwards or
+Heading along the Vines~
+  Dizzyingly high above the valley floor, these vines stretch upwards or
 back down to the root bed.
 ~
 0 0 5
@@ -3055,8 +3082,8 @@ D4
 0 0 16746
 S
 #16746
-Just At the Top~
-Gasping for breath, you climb over the edge of the drop and pant to
+Just at the Top~
+  Gasping for breath, you climb over the edge of the drop and pant to
 yourself for a second, before getting up and trying to figure out where
 you are.
 ~
@@ -3072,7 +3099,7 @@ D0
 S
 #16747
 A Forest Path~
-The small path leads north toward a lighter oaken forest, and south
+  The small path leads north toward a lighter oaken forest, and south
 toward denser foliage.  Birds can be heard chirping to the north, where
 squirrels jump from tree to tree in their endless panicky search for
 food.  To the south, however, the forest takes on a different aura. 
@@ -3092,8 +3119,8 @@ D3
 S
 #16748
 A Forest Path~
-This small path ends at a well-traveled one just to the north.  Tall oak
-trees surround you pleasantly, with little undergrowth to impede the
+  This small path ends at a well-traveled one just to the north.  Tall
+oak trees surround you pleasantly, with little undergrowth to impede the
 local wildlife.  The forest does seem to grow a little darker to the
 south, perhaps because of thicker brush.  The path leads in that
 direction, and looks to be well-worn.

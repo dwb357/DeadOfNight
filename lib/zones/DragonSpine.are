@@ -5,7 +5,7 @@ a giant swan~
 A white bird honks at you sadly.
 ~
 This great winged creature has feathers of pure shimmering white, a beak
-of bright orange, and deep black eyes.  It is nearly as tall as you are. 
+of bright orange and deep black eyes.  It is nearly as tall as you are. 
 You look into his eyes and see a misery that could only be human...
 ~
 2097216 33556608 700 A 5
@@ -120,7 +120,7 @@ green frog~
 a small frog~
 A little green amphibian hops the path here.
 ~
-He has little brownish spots on his back and 'ribbit's rather forlornly. 
+He has little brownish spots on his back and ribbits rather forlornly. 
 He wears a little crown... get the point?
 ~
 64 33554432 0 A 4
@@ -201,7 +201,7 @@ D0
 0 0 16428
 S
 #16428
-The Path Through the Mountains~
+The Path through the Mountains~
   What did that sign mean about the mountains anyway?  "They and their
 inhabitants are enchanted."  How can mountains be enchanted?  All these
 mountains seem to be is shiny and purple.  Strange?  Yes.  Enchanted? 
@@ -459,7 +459,7 @@ S
 #16443
 Along the Path~
   You meander along this nice flat trail... lalala...  The crisp mountain
-air rushes into your lungs and fills you with a sense of exhileration.  A
+air rushes into your lungs and fills you with a sense of exhilaration.  A
 cricket chirps at you from a nearby bush, and you throw a rock at it.
 ~
 0 0 5
@@ -867,7 +867,7 @@ S
 #16468
 Before a Rise~
   The path here takes a turn uphill.  You are about to begin your travels
-over the multiple peaks of the Dragon Spine mountains.  Don't you feel
+over the multiple peaks of the Dragon Spine Mountains.  Don't you feel
 honored?
 ~
 0 0 5
@@ -999,7 +999,7 @@ S
 #16476
 A Slight Quiver~
   The path continues to grow slowly and steadily narrower as you approach
-the northern tip of the island. You are trying to figure out why the
+the northern tip of the island.  You are trying to figure out why the
 water around the island seems so empty when you feel a slight tremor of
 the ground.  You lose your balance for a moment, then quickly regain it
 and go on.
@@ -1065,7 +1065,7 @@ S
 In the Valley~
   It's cool and relatively sheltered from the wind in here, but the path
 to the north is already beginning to climb again.  Some driftwood lies on
-the rocks neaby where the water must have flooded during a storm. Those
+the rocks nearby where the water must have flooded during a storm.  Those
 island storms sure are dreadful, eh?
 ~
 0 0 5
@@ -1162,7 +1162,7 @@ D0
 0 0 16486
 S
 #16486
-Looking Down the Path~
+Looking down the Path~
   Your heart sinks as you realize that the path drops and rises yet again
 before your very eyes.  You take a deep breath and let it out in a sigh. 
 Ah well.  Sooner you start the sooner you reach the end.
@@ -1639,7 +1639,7 @@ D2
 S
 #16515
 On the Path~
-  The path here is very very smooth and therefore slippery.  That
+  The path here is very, very smooth and therefore slippery.  That
 purplish metallic stone is under your feet as you look down, paying close
 attention to your steps.
 ~
@@ -1701,7 +1701,7 @@ D2
 0 0 16519
 S
 #16519
-Walking Down the Cliff~
+Walking down the Cliff~
   You're starting to get sort of dizzy from all this turning.  Your are,
 however, getting closer and closer to the water.
 ~
@@ -1717,7 +1717,7 @@ D5
 S
 #16520
 Something New Finally~
-  Just as the path was getting really really boring, a bird came along
+  Just as the path was getting really, really boring, a bird came along
 and delivered a little present to the top of your head. 
 ~
 0 0 5
@@ -1782,7 +1782,7 @@ S
 At the Sea~
   You stand, now, in the southern corner of this tiny beach.  To the west
 is a cliff face, to the east is the sea, and in the north, this small
-stretch of sand is continued.  A path climbs above you and zig zags
+stretch of sand is continued.  A path climbs above you and zig-zags
 sharply up the cliff face.
 ~
 0 0 2
@@ -1836,7 +1836,7 @@ Just Kidding~
 0 0 -1 20 16529 3 20 8
 S
 #16529
-Boy, am I Sick, or What?~
+Boy, Am I Sick, or What?~
   Yeah well anyway, you're really flying through the air after getting
 flicked off the island by... well from above it looks like a tail... come
 to think of it... that island really does look like a dragon!
@@ -1883,7 +1883,7 @@ S
 In Sight of Land~
   You get closer and closer to the land mass.  You see beaches, forests,
 hills and great towering mountains, but you aren't sure exactly what
-place this is... Hope whatever lives there is hospitable.
+place this is...  Hope whatever lives there is hospitable.
 ~
 0 0 -1 32 16536 3 32 6
 S
