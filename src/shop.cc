@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/11 06:57:30 $
-*  $Revision: 1.19 $
+*  $Date: 1998/06/23 06:10:08 $
+*  $Revision: 1.20 $
 ************************************************************************* */
 
 #include "config.h"
@@ -481,7 +481,12 @@ int shop_keeper(struct char_data *targ, struct char_data *ch,
   
     switch(type)
     {
-      
+
+    case occurDeath:
+	do_say(targ, "Fortunately, I just went to the bank.", 0);
+	GET_GOLD(targ) = 0;
+	break;
+	
     case occurCommand:
 	shop_nr = shop_find(targ->nr);
 	
