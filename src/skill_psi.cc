@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 20:33:40 $
-*  $Revision: 1.35 $
+*  $Date: 1999/06/06 20:38:08 $
+*  $Revision: 1.36 $
 */
 #include "config.h"
 
@@ -346,56 +346,56 @@ void do_invisibility (char_data *ch, char *argument, int command)
  
 void do_canibalize (char_data *ch, char *argument, int command)
 {
-  
-  int hit_points,mana_points;
-  char number[MAX_INPUT_LENGTH];
-  int count;
-  bool num_found=FALSE;
+    int hit_points,mana_points;
+    int count;
+    bool num_found=FALSE;
+    char* next = argument;
 
-  if (!can_do(ch, SKILL_CANIBALIZE, FALSE))
-    return;
+    if (!can_do(ch, SKILL_CANIBALIZE, FALSE))
+	return;
 
-  only_argument (argument,number);
-  for (count=0;(!num_found) && (count<9);count++)
-    if ((number[count]>='1') && (number[count]<='9'))
-      num_found=TRUE;
-  if (!num_found)
-  {
-    send_to_char ("Please include a number after the command.\n\r",ch);
-    return;
-  }
-  if((hit_points = atoi(number)) <= 0)
-  {
-    send_to_char("nice try bozo\n\r", ch);
-    return;
-  }
+    if((hit_points = strtol(argument, &next, 10)) <= 0)
+    {
+	if(next == argument)
+	    send_to_char("How many hitpoints do you want to take?\n\r", ch);
+	else
+	    send_to_char("nice try bozo\n\r", ch);
+	return;
+    }
 
-  if(HowManyClasses(ch) > 1)
-      mana_points = hit_points / 2;
-  else
-      mana_points = (hit_points * 3) / 2;
+    if (GET_HIT(ch) < (hit_points+5)) 
+    {
+	send_to_char("You aren't that healthy!\n\r", ch);
+	return;
+    }
 
-  if (GET_HIT(ch) < (hit_points+5)) {
-    send_to_char ("You don't have enough physical stamina to canibalize.\n\r",ch);
-    return;
-  }
-  if ( (GET_MANA(ch)+mana_points) > (GET_MAX_MANA(ch)) )
-  {
-    send_to_char ("Your mind cannot handle that much extra energy.\n\r",ch);
-    return;
-  }
-  if (ch->skills[SKILL_CANIBALIZE].learned < dice(1,101)) {
-    send_to_char ("You try to canibalize your stamina but the energy escapes before you can harness it.\n\r",ch);
+    mana_points = hit_points / 2;
+    if(HowManyClasses(ch) > 1)
+	mana_points = mana_points * 2 / 3;
+
+    if((GET_MANA(ch)+mana_points) > (GET_MAX_MANA(ch)))
+    {
+	send_to_char("Your mind cannot handle that much extra energy.\n\r", 
+		     ch);
+	return;
+    }
+
     use_hp(ch, hit_points);
-    LearnFromMistake(ch, SKILL_CANIBALIZE, 0);
-  }
-  else
-  {
-    send_to_char ("You successfully convert your stamina to Mental power.\n\r",ch);
-    use_hp(ch, hit_points);
-    use_mana(ch, -mana_points);
-  }
-  WAIT_STATE(ch,PULSE_VIOLENCE*2);
+
+    if (ch->skills[SKILL_CANIBALIZE].learned < dice(1,101)) 
+    {
+	send_to_char(
+"You try to canibalize your stamina but are unable to harness it.\n\r", ch);
+	LearnFromMistake(ch, SKILL_CANIBALIZE, 0);
+    }
+    else
+    {
+	send_to_char(
+"You successfully convert your stamina to Mental power.\n\r", ch);
+	use_mana(ch, -mana_points);
+    }
+
+    WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
  
 void do_illusionary_shroud(char_data *ch, char *argument, int command)
