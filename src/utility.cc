@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/11/09 16:38:43 $						  *
-*  $Revision: 1.197 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/11/09 19:13:26 $						  *
+*  $Revision: 1.198 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -2342,7 +2342,7 @@ void boot_players(const char* dir) {
 
             snprintf(buf, sizeof(buf),  "%s%s (%d) [%d]\n\r",
                      (const char*) ptr->title, (ptr->number > 1) ? "s" : "",
-                     (ptr - wizards), ptr->number);
+                     (int) (ptr - wizards), ptr->number);
             wizlist.center(buf, 78);
 
             for(i = 0 ; i < ptr->number ; ++i)

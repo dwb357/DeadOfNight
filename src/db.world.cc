@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:52 $
-*  $Revision: 1.80 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:38 $
+*  $Revision: 1.81 $
  */
 
 #include "system.h"
@@ -764,8 +764,8 @@ void reset_zone(int zone, int init) {
             break;
 
         default:
-            print_log("Undefd cmd in reset table; zone %d cmd %d.",
-                      zone, cmd - z->cmd.begin());
+            print_log("Undefd cmd in reset table; zone %d cmd %ld.",
+                      zone, (long) (cmd - z->cmd.begin()));
             break;
         }
     }

@@ -296,7 +296,7 @@ void show(char_data *ch)
 	printf(" %9ld", ch->exp);
 
     if(flags & DoPlayTime)
-	printf(" %3ld days", ch->played / SECS_PER_REAL_DAY);
+	printf(" %3ld days", (long) ch->played / SECS_PER_REAL_DAY);
 
     if(flags & DoGuild)
 	printf(" %2d %d", ch->guild, ch->guild_level);
