@@ -64,10 +64,20 @@ all:	$(UTILS)
 install:	install_bin install_scr
 
 install_bin: $(BINS)
-	install -s $? ../bin
+	for file in $? ; do \
+		if [ $$file -nt ../bin/$$file -o \! -x ../bin/$$file ]; then \
+			echo $$file ; \
+			install -s $$file ../bin ; \
+		fi ; \
+	done
 
 install_scr: $(SCRS)
-	install $? ../bin
+	for file in $? ; do \
+		if [ $$file -nt ../bin/$$file -o \! -x ../bin/$$file ]; then \
+			echo $$file ; \
+			install $$file ../bin ; \
+		fi ; \
+	done
 
 tar:
 	tar cvf - $(FILES) | gzip > $(TAR_FILE)
