@@ -181,13 +181,15 @@ A small treasure.
 20 0 1 0
 40000 0 0 0
 5 0 0
+L
+1
 #5151
 crystal ring~
 a crystal ring~
 A ring made out of glass lies hidden on the floor.
 ~
 ~
-9 33554432 3 260
+9 33554432 3 404
 1 1 0 0
 2 40000 40000
 A
@@ -227,14 +229,14 @@ A
 A
 30 57
 L
-76
+54
 #5154
 naginata~
 a naginata~
 A naginata lies against the wall.
 ~
 ~
-5 33554500 8193 2717909099
+5 33554500 8193 2717909611
 0 8 7 11
 16 250000 260000
 A
@@ -276,7 +278,7 @@ an orb of power~
 A brightly glowing orb lies here.
 ~
 ~
-1 33554497 65537 2147483648
+1 33554497 81921 2147483648
 0 0 -1 0
 5 30000 30000
 A
@@ -286,7 +288,7 @@ A
 A
 26 32
 L
-45
+30
 #5157
 bracelet opal~
 an opal bracelet~
@@ -301,7 +303,7 @@ A
 A
 40 2
 L
-45
+35
 #5158
 golden fur armor~
 a suit of golden fur~
@@ -318,7 +320,7 @@ A
 A
 26 15
 L
-63
+52
 #5159
 crown golden~
 a golden crown~
@@ -345,6 +347,8 @@ A large ruby lies on the ground collecting dust.
 8 192 1 0
 20 0 0 0
 1 4000 -1
+L
+1
 #5161
 dagger slicing~
 a dagger of slicing~
@@ -358,6 +362,8 @@ A
 18 3
 A
 19 -3
+L
+15
 #5162
 bracelet minotaur~
 a bracelet~

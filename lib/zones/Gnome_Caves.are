@@ -229,6 +229,8 @@ A gray granite key lies here on the ground.
 18 0 16385 0
 1 0 0 0
 1 1 -1
+L
+1
 #4551
 key gemstone~
 a gemstone key~
@@ -238,6 +240,8 @@ A beautiful gemstone key lies here sparkling on the ground.
 18 0 16385 0
 1 0 0 0
 1 1 -1
+L
+1
 #4552
 belt crystal~
 a crystal belt~
@@ -254,7 +258,7 @@ A
 A
 29 33554432
 L
-45
+30
 #4553
 headband black~
 a black headband~
@@ -271,7 +275,7 @@ A
 A
 29 2048
 L
-47
+30
 #4554
 boots granite~
 the granite boots~
@@ -283,6 +287,8 @@ A finely chiseled pair of granite boots rest here.
 15 500 4000
 A
 14 -10
+L
+1
 #4555
 ball moss~
 a moss ball~
@@ -294,13 +300,15 @@ A glowing moss ball rolls around here on the floor
 3 500 500
 A
 5 1
+L
+10
 #4556
 giant warhammer excavator~
 the excavator~
 A giant warhammer lays here, with stone dust all around it.
 ~
 ~
-5 570425411 8193 33554505
+5 570425411 8193 33555017
 0 6 8 6
 18 230002 230002
 A
@@ -320,6 +328,8 @@ A
 18 1
 A
 19 1
+L
+5
 #ROOMS
 #4550
 Entrance Way~

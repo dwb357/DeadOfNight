@@ -380,6 +380,8 @@ A small white potion rests here.
 10 64 16385 0
 12 43 -1 -1
 1 1800 950
+L
+1
 #2757
 potion healing silver~
 a silver potion~
@@ -389,6 +391,8 @@ A small silver vial rests here.
 10 64 16385 0
 12 83 -1 -1
 1 3300 500
+L
+1
 #2758
 ring silver~
 a glinting ring of silver~
@@ -402,6 +406,8 @@ A
 17 -10
 A
 18 2
+L
+20
 #2759
 rod devil~
 the devil rod~
@@ -415,6 +421,8 @@ A
 18 2
 A
 1 -1
+L
+1
 #2760
 mace large~
 the large mace~
@@ -426,6 +434,8 @@ A large mace lies here.
 10 1000 200
 A
 19 2
+L
+8
 #2761
 mace small~
 the small mace~
@@ -437,6 +447,8 @@ crush~
 6 600 100
 A
 19 1
+L
+4
 #2762
 cloak purple~
 a purple cloak~
@@ -450,6 +462,8 @@ A
 25 -1
 A
 17 -10
+L
+15
 #2763
 potion neon blue~
 an neon blue potion~
@@ -459,6 +473,8 @@ A neon blue potion stands on the floor.
 10 64 1 0
 14 6 -1 -1
 4 100 200
+L
+8
 #2764
 key black~
 a black key~
@@ -468,6 +484,8 @@ A black key has been left on the floor.
 18 0 1 0
 0 0 0 0
 2 10 -1
+L
+1
 #2765
 skull white~
 a strange white skull~
@@ -479,6 +497,8 @@ A strange white skull lies on the floor looking at you.
 30 0 2500
 A
 2 -4
+L
+1
 #2766
 stick small light~
 a small stick~
@@ -488,15 +508,19 @@ A small stick lies here.
 1 0 81921 0
 0 0 -1 0
 2 200 200
+L
+1
 #2767
 boots muddy~
 a pair of muddy boots~
 A pair of muddy boots have been dropped here.
 ~
 ~
-9 64 65 73
+9 64 65 585
 10 10 0 0
 3 1000 500
+L
+1
 #2768
 treasure gold coins~
 a huge treasure~
@@ -506,6 +530,8 @@ There is a huge treasure here, looking very valuable.
 20 0 1 0
 6000 0 0 0
 6 0 0
+L
+1
 #2769
 sword short~
 a short sword~
@@ -517,6 +543,8 @@ Here lies a short sword.
 4 80 10
 A
 40 1
+L
+5
 #ROOMS
 #2800
 The Muddy Sewer~

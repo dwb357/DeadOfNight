@@ -694,6 +694,8 @@ A pair of metal plated gloves lie here.
 6 10000 2500
 A
 40 1
+L
+15
 #5851
 spiked armor garde~
 a suit of spiked garde armor~
@@ -705,6 +707,8 @@ Spiked chainmail armor lies here.
 8 25000 5000
 A
 19 2
+L
+15
 #5852
 greaves black~
 some black minotaur greaves~
@@ -714,6 +718,8 @@ Some black metal greaves lie here.
 9 0 33 65
 10 10 0 0
 9 25000 5000
+L
+8
 #5853
 vambraces black~
 some black minotaur vambraces~
@@ -723,6 +729,8 @@ Some black metal vambraces lie here.
 9 0 257 65
 10 10 0 0
 9 25000 5000
+L
+6
 #5854
 rod weaponry~
 a rod of weaponry~
@@ -760,6 +768,8 @@ A black metal collar rests here.
 10 10000 1500
 A
 4 1
+L
+10
 #5857
 spiked gauntlets~
 some spiked gauntlets~
@@ -771,6 +781,8 @@ A pair of spiked gauntlets lie here.
 10 15000 2500
 A
 19 3
+L
+15
 #5858
 shield shadow~
 a shadow shield~
@@ -795,6 +807,8 @@ A very evil looking short sword lies here.
 9 75000 10000
 A
 40 3
+L
+28
 #5860
 helm golden~
 a golden helm~
@@ -808,6 +822,8 @@ A
 4 1
 A
 3 1
+L
+17
 #5861
 breast golden plate~
 a golden breastplate~
@@ -827,6 +843,8 @@ A
 18 2
 A
 19 2
+L
+38
 #5862
 cape white silk~
 a billowing white cape~
@@ -838,26 +856,32 @@ A pile of white silk lies here.
 5 15000 3500
 A
 9 20
+L
+20
 #5863
 shield tower~
 a huge tower shield~
 A huge shield lies here.
 ~
 ~
-9 0 513 65
+9 0 16897 65
 10 10 0 0
 14 10000 1500
+L
+1
 #5864
 dawnbringer mace huge~
 a huge mace named 'DawnBringer'~
 A huge mace lies here.
 ~
 ~
-5 0 8193 73
+5 0 8193 585
 0 5 5 6
 24 50000 10000
 A
 40 3
+L
+33
 #5865
 spectacles rimmed~
 a pair of wire rimmed spectacles~
@@ -914,6 +938,8 @@ A gnarled staff lies here.
 10 35000 5000
 A
 40 3
+L
+29
 #5869
 girdle pouches many~
 a girdle of many pouches~
@@ -921,8 +947,10 @@ A girdle lies here.
 ~
 ~
 15 0 2049 0
-500 0 0 0
+50 0 0 0
 5 15000 1500
+L
+1
 #5870
 robe woolen~
 a heavy woolen robe~
@@ -932,6 +960,8 @@ A robe lies here.
 9 0 1025 0
 15 15 0 0
 10 15000 1000
+L
+8
 #5871
 brooch ivory~
 an ivory brooch of life~
@@ -954,6 +984,8 @@ A small book lies here.
 2 0 16385 0
 30 103 65 28
 5 15000 2500
+L
+20
 #5873
 mace huge mithril~
 a huge mithril mace~
@@ -965,6 +997,8 @@ A huge mithril  mace.
 13 25000 5000
 A
 40 2
+L
+20
 #5874
 symbol holy golden~
 a golden holy symbol~
@@ -980,6 +1014,8 @@ A
 45 11534346
 A
 45 9699338
+L
+25
 #5875
 ring marble thick~
 a thick marble ring~
@@ -989,6 +1025,8 @@ A thick ring made of marble lies here.
 9 64 3 0
 20 20 0 0
 5 10000 1000
+L
+10
 #5876
 bracelet thick marble~
 a thick marble bracelet~
@@ -1002,6 +1040,8 @@ A
 5 1
 A
 17 -15
+L
+22
 #5877
 boots striding~
 boots of striding~
@@ -1014,7 +1054,7 @@ A pair of leather boots have been left here.
 A
 14 70
 L
-7
+35
 #5878
 cloak icy~
 an icy white cloak~
@@ -1026,6 +1066,8 @@ An icy pile of white cloth lies here.
 5 25000 2500
 A
 25 -4
+L
+34
 #5879
 staff ice~
 an ice staff~
@@ -1039,6 +1081,8 @@ A
 18 2
 A
 12 20
+L
+38
 #5880
 ring carved wooden~
 a carved wooden ring~
@@ -1050,6 +1094,8 @@ A wooden ring lies here.
 3 25000 2500
 A
 40 2
+L
+24
 #5881
 horn life~
 the horn of life~
@@ -1059,6 +1105,8 @@ A severed minotaur horn lies here.
 3 0 16385 0
 30 15 15 103
 5 25000 2500
+L
+20
 #5882
 belt life~
 the belt of life~
@@ -1096,6 +1144,8 @@ A huge bo stick rests here.
 15 35000 3500
 A
 40 3
+L
+20
 #5885
 pack leather~
 a small leather pack~
@@ -1105,6 +1155,8 @@ A small leather pack rests here.
 15 0 131073 0
 200 0 0 0
 9 1000 250
+L
+1
 #5886
 hood black leather~
 a black leather hood~
@@ -1114,6 +1166,8 @@ A hood made of black leather rests here.
 9 0 17 0
 15 15 0 0
 5 25000 2500
+L
+5
 #5887
 sleeves black leather~
 a pair of black leather sleeves~
@@ -1123,6 +1177,8 @@ Some leather sleeves lie here.
 9 0 257 0
 17 17 0 0
 5 3500 1000
+L
+11
 #5888
 pants black leather~
 a pair of black leather pants~
@@ -1132,6 +1188,8 @@ Some leather pants lie here.
 9 0 33 0
 17 17 0 0
 5 15000 1500
+L
+9
 #5889
 sword short sword~
 a wicked short sword~
@@ -1143,6 +1201,8 @@ A wicked looking short sword lies here.
 11 50000 5000
 A
 40 2
+L
+19
 #5890
 globe major~
 a major globe of invulnerability~
@@ -1156,30 +1216,36 @@ A
 17 -20
 A
 24 -5
+L
+27
 #5891
 chainmail suit~
 a suit of black minotaur chainmail~
 A huge pile of black chainmail rests here.
 ~
 ~
-9 0 9 73
+9 0 9 585
 20 20 0 0
 12 100000 100000
 A
 1 2
 A
 5 2
+L
+42
 #5892
 buckler spiked~
 a spiked buckler~
 A small spiked buckler rests here.
 ~
 ~
-9 0 513 65
+9 0 16897 65
 10 10 0 0
 5 22500 5000
 A
 19 3
+L
+20
 #5893
 ring studded~
 a jewel studded ring~
@@ -1191,6 +1257,8 @@ A small studded ring lies here.
 1 5000 1000
 A
 17 -15
+L
+15
 #5894
 helm horned~
 a horned minotaur helm~
@@ -1200,6 +1268,8 @@ A small horned helm rests here.
 9 0 17 65
 10 10 0 0
 8 20000 20000
+L
+1
 #5895
 axe great mahntor~
 Mahn-Tor's great axe~
@@ -1212,7 +1282,7 @@ An extremely huge axe is resting here.
 A
 40 4
 L
-40
+24
 #5896
 armor ethereal~
 a suit of ethereal plate~
@@ -1239,6 +1309,8 @@ A shimmering helm rests here.
 5 75000 75000
 A
 2 3
+L
+30
 #5898
 blade ethereal~
 an ethereal blade~
@@ -1250,6 +1322,8 @@ A shimmering blade lies here.
 1 10000 1000
 A
 40 2
+L
+39
 #5899
 branch willow~
 a willow branch~
@@ -1259,6 +1333,8 @@ A small willow branch lies here.
 3 64 16385 0
 20 20 20 110
 3 10000 1000
+L
+10
 #5900
 key keep~
 the keep key~
@@ -1268,6 +1344,8 @@ A small key lies here.
 18 0 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #5901
 key red~
 a red key~
@@ -1277,6 +1355,8 @@ A small red key lies here.
 18 0 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #5902
 key black~
 a black key~
@@ -1286,6 +1366,8 @@ A small black key lies here.
 18 0 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #5903
 key white~
 a white key~
@@ -1295,6 +1377,8 @@ A small white key lies here.
 18 0 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #5904
 key brown~
 a brown key~
@@ -1304,6 +1388,8 @@ A small brown key lies here.
 18 0 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #5905
 key yellow~
 a yellow key~
@@ -1313,6 +1399,8 @@ A small yellow key lies here.
 18 0 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #5906
 key maroon~
 a maroon key~
@@ -1322,6 +1410,8 @@ A small maroon key lies here.
 18 0 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #5907
 key green~
 a green key~
@@ -1331,6 +1421,8 @@ A small green key lies here.
 18 0 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #5908
 key grey~
 a grey key~
@@ -1340,6 +1432,8 @@ A small grey key lies here.
 18 0 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #5909
 key royal runed~
 a runed key~
@@ -1349,6 +1443,8 @@ A small runed key lies here.
 18 0 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #5910
 boots fur lined~
 a pair of fur lined boots~
@@ -1360,6 +1456,8 @@ Some boots lie here.
 5 10000 1500
 A
 14 10
+L
+5
 #5911
 pelt yeti white~
 the white pelt of a yeti~
@@ -1371,6 +1469,8 @@ A white pelt lies here.
 9 5000 750
 A
 17 -8
+L
+5
 #5912
 sword kopesh~
 a kopesh sword~
@@ -1380,24 +1480,30 @@ A sword with a curved blade lies here.
 5 0 8193 65
 0 5 3 3
 13 10000 1000
+L
+12
 #5913
 vambraces steel~
 a pair of steel vambraces~
 A gleaming pair of vambraces lies here.
 ~
 ~
-9 0 257 73
+9 0 257 585
 10 10 0 0
 7 5000 450
+L
+1
 #5914
 greaves steel~
 a pair of steel greaves~
 A gleaming pair of greaves lie here.
 ~
 ~
-9 0 33 73
+9 0 33 585
 10 10 0 0
 7 5000 450
+L
+1
 #5915
 axe battle battleaxe~
 a battle axe~
@@ -1411,138 +1517,168 @@ A
 57 32
 A
 57 2
+L
+10
 #5916
 plate steel breastplate~
 a steel breastplate~
 A fine piece of armor, a breastplate, lies here.
 ~
 ~
-9 0 9 73
+9 0 9 585
 10 10 0 0
 10 8000 1000
+L
+1
 #5917
 helm steel~
 a steel helm~
 A steel helm has been left here.
 ~
 ~
-9 0 17 73
+9 0 17 585
 10 10 0 0
 6 3000 450
+L
+1
 #5918
 halberd huge~
 a huge halberd~
 A huge halberd has been left here.
 ~
 ~
-5 64 8193 107
+5 64 8193 619
 0 9 2 3
 18 20000 20000
 A
 40 3
+L
+20
 #5919
 visor blue steel helm~
 a blue steel helm and visor~
 A helm and visor of blue steel rests here.
 ~
 ~
-9 0 17 73
+9 0 17 585
 10 10 0 0
 8 10000 10000
+L
+1
 #5920
 greaves blue steel~
 a pair of blue steel greaves~
 Some greaves made of blue steel rest here.
 ~
 ~
-9 0 33 73
+9 0 33 585
 10 10 0 0
 8 10000 10000
+L
+1
 #5921
 vambraces blue steel~
 a pair of blue steel vambraces~
 Some vambraces made of blue steel rest here.
 ~
 ~
-9 0 257 73
+9 0 257 585
 10 10 0 0
 8 10000 10000
+L
+1
 #5922
 sword two two-handed~
 a two-handed sword~
 A large sword lies here.
 ~
 ~
-5 536870976 8193 107
+5 536870976 8193 619
 0 6 3 3
 18 20000 20000
 A
 40 2
+L
+10
 #5923
 visor helm steel red~
 a red steel helm and visor~
 A helm and visor made of red steel rests here.
 ~
 ~
-9 0 17 73
+9 0 17 585
 10 10 0 0
 8 20000 20000
+L
+1
 #5924
 greaves red steel~
 a pair of red steel greaves~
 Some greaves made of red steel rest here.
 ~
 ~
-9 0 33 73
+9 0 33 585
 10 10 0 0
 8 20000 20000
+L
+1
 #5925
 vambraces red steel~
 a pair of red steel vambraces~
 Some vambraces made of red steel rest here.
 ~
 ~
-9 0 257 73
+9 0 257 585
 10 10 0 0
 8 20000 20000
+L
+1
 #5926
 glaive~
 a minotaur glaive~
 A very large glaive rests here.
 ~
 ~
-5 0 8193 107
+5 0 8193 619
 0 5 4 3
 19 45000 45000
 A
 40 1
+L
+15
 #5927
 helm crimson steel~
 a crimson steel helm and visor~
 A helm and visor made of crimson steel rests here.
 ~
 ~
-9 0 17 73
+9 0 17 585
 10 10 0 0
 8 40000 40000
+L
+1
 #5928
 greaves crimson steel~
 a pair of crimson steel greaves~
 Some greaves made of crimson steel rest here.
 ~
 ~
-9 0 33 73
+9 0 33 585
 10 10 0 0
 8 40000 40000
+L
+1
 #5929
 vambraces crimson steel~
 a pair of crimson steel vambraces~
 Some vambraces made of crimson steel rest here.
 ~
 ~
-9 0 257 73
+9 0 257 585
 10 10 0 0
 8 40000 40000
+L
+1
 #5930
 mace morningstar~
 a huge morningstar~
@@ -1554,6 +1690,8 @@ A huge mace rests here.
 20 65000 65000
 A
 40 2
+L
+18
 #5931
 spiked brass knuckles~
 some huge spiked brass knuckles~
@@ -1563,6 +1701,8 @@ A set of spiked brass knuckles lies here.
 5 0 24577 0
 0 4 3 1
 9 15000 15000
+L
+15
 #5932
 ring key multi~
 a multi-colored key ring~
@@ -1572,15 +1712,19 @@ A ring of multi-colored keys rests here.
 15 0 5 0
 10 0 0 0
 3 500 -1
+L
+1
 #5933
 maul huge wooden~
 a huge wooden maul~
 A huge wooden maul rests here.
 ~
 ~
-5 0 8193 73
+5 0 8193 585
 0 5 5 6
 22 100000 100000
+L
+20
 #5934
 potion true site misty~
 a misty potion~
@@ -1590,6 +1734,8 @@ A small misty potion rests here.
 10 65 1 65
 20 94 0 0
 3 5000 5000
+L
+10
 #5935
 pouch belt~
 a belt pouch~
@@ -1599,6 +1745,8 @@ A belt pouch lies here.
 15 0 2049 0
 75 0 0 0
 5 3500 3500
+L
+30
 #5936
 spear ogre~
 an ogre spear~
@@ -1608,6 +1756,8 @@ A crude spear rests here.
 5 0 8193 65
 0 2 5 13
 8 1000 1000
+L
+5
 #5937
 club ogre war~
 an ogre war club~
@@ -1617,6 +1767,8 @@ A large, crude club rests here.
 5 0 8193 0
 0 2 6 6
 10 2500 2500
+L
+12
 #5938
 cloak bear skin bearskin~
 a bearskin cloak~
@@ -1628,6 +1780,8 @@ A rough bearskin rests here.
 12 3500 3500
 A
 17 -8
+L
+7
 #5939
 ear ring earring feathered~
 a pair of feathered earrings~
@@ -1637,6 +1791,8 @@ Some feathered earrings rest here.
 9 0 262145 0
 10 10 0 0
 2 15000 15000
+L
+1
 #5940
 gauntlets ogre power~
 gauntlets of ogre power~
@@ -1651,7 +1807,7 @@ A
 A
 40 5
 L
-65
+50
 #5941
 club massive~
 a massive club~
@@ -1659,8 +1815,10 @@ A massive club lies here, discarded.
 ~
 ~
 5 0 8193 65
-0 5 13 6
+0 3 7 6
 19 15000 15000
+L
+15
 #5942
 cape thick fur~
 a thick fur cape~
@@ -1670,6 +1828,8 @@ A thick pile of fur lies here.
 9 0 5 0
 10 10 0 0
 5 2500 2500
+L
+1
 #5943
 tunic fur lined~
 a fur lined tunic~
@@ -1679,6 +1839,8 @@ A fur-lined tunic rests here.
 9 0 9 0
 10 10 0 0
 6 1500 1500
+L
+1
 #ROOMS
 #5850
 The Dark Woods~

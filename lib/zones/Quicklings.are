@@ -161,6 +161,8 @@ A
 2 1
 A
 17 -2
+L
+18
 #3124
 quickling knife~
 a quickling knife~
@@ -172,6 +174,8 @@ A quickling knife has fallen to the ground here.
 4 3000 3000
 A
 18 2
+L
+7
 #3125
 quickling saber~
 a quickling saber~
@@ -183,6 +187,8 @@ A quickling saber has fallen to the ground here.
 8 7500 7500
 A
 18 2
+L
+8
 #3126
 short sword of speed~
 a short sword of speed~
@@ -196,6 +202,8 @@ A
 18 3
 A
 2 1
+L
+10
 #3127
 quickling eyeglass magical~
 a magical eyeglass~
@@ -205,6 +213,8 @@ A magical eyeglass is lying here.
 11 64 524289 0
 20 20 20 54
 5 6000 6000
+L
+1
 #ROOMS
 #3123
 The Sinister Forest Path~

@@ -1,0 +1,3017 @@
+#MOBILES
+#13300
+stone demon~
+a stone demon~
+A horrific stone demon slashes about violently, ready to kill everything.
+~
+All the horror stories you have ever heard have been brought to life in
+this demonic figure.  Its limbs shift from moment to moment, forming
+different horrific weapons.
+~
+34 33816704 0 A 2
+35 -9 -9 30d8+588 3d8+17
+-1 0 0 30
+7 7 3 1048576 265216 16
+S
+
+~
+F
+
+~
+#13301
+necro zombie~
+a powerful zombie~
+A zombie stands here ready to attack anything it sees.
+~
+This zombie does not appear to be ordinary.  The necromancer has managed
+to create a greater zombie.
+~
+32802 33816580 -1000 A 4
+35 -20 -20 45d8+1383 5d8+23
+-1 0 0 25
+7 7 0
+S
+
+~
+F
+
+~
+#13302
+great zombie~
+a great zombie~
+A powerful zombie stands here ready to attack anything it sees.
+~
+This creature looks far more powerful than a regular zombie.  Obviously
+the Necromancer has imbued it with incredible power.
+~
+32802 33816708 -1000 A 4
+40 -20 -20 50d8+1721 5d8+28
+-1 0 0 25
+7 7 0
+S
+
+~
+F
+
+~
+#13303
+lich annoyed necromancer~
+the really annoyed necromancer~
+An ancient lich glares with blood red eyes.
+~
+This ancient being doesn't appear to be completely alive anymore, though
+his eyes glow with an unholy vitality.  He isn't quite furious yet but he
+does seem rather annoyed.
+~
+34 1207959684 -1000 A 5
+50 -20 -20 60d8+2507 6d8+33
+-1 5031 0 25
+7 7 4 132 1048577 2
+P
+coldcaster
+S
+
+~
+F
+
+~
+#13304
+muncher tiny creature~
+a muncher~
+A tiny creature nibbles at the grass.
+~
+This creature has the look of a tailless mouse, but its razor-sharp teeth
+are a blur as it nibbles away.
+~
+64 33816576 0 A 3
+25 -14 -14 35d8+816 4d8+17
+-1 0 0 15
+7 7 3 262144 0 0
+P
+fido
+P
+janitor
+S
+
+~
+F
+
+~
+#13305
+cleaner ball water~
+a cleaner~
+A small ball of water carefully washes the ground beneath it.
+~
+It appears to be nothing more than a sphere of water washing the ground
+beneath it.
+~
+64 33619968 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 17
+7 7 3 0 262144 7
+P
+water_elemental
+P
+fido
+P
+janitor
+S
+
+~
+F
+
+~
+#13306
+victim remnant~
+a barely living remnant~
+A barely living remnant of unspeakable horror cowers here.
+~
+Tortured beyond all belief, you can't even tell what this poor creature
+used to be.
+~
+1026 4097 0 A 3
+25 -14 -14 35d8+816 4d8+17
+0 0
+6 6 3 0 0 1851391
+S
+
+~
+F
+
+~
+#13307
+forlorn skeleton~
+a forlorn skeleton~
+A forlorn skeleton is here digging away.
+~
+The skeleton of a desperate prisoner, driven by desperation to keep
+digging even after death. It wears the tattered raiments of a holy
+warrior.
+~
+2 528 1000 A 5
+50 -20 -20 60d8+2507 6d8+33
+-1 0 0 25
+7 7 0
+S
+
+~
+F
+
+~
+#13308
+armor armored horror~
+an armored horror~
+A floating suit of armor attacks!
+~
+The armor is of ancient design, and well-battered from centuries of
+abuse.  The invisible spirit wearing it is uninhibited by the weight of
+the suit and moves with lightning speed!
+~
+32802 1073741824 -1000 A 5
+45 -20 -20 55d8+2095 6d8+28
+-1 0 0 25
+7 7 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#OBJECTS
+#13300
+huge brass knocker~
+a huge brass knocker~
+A huge brass knocker lies here.
+~
+use~
+18 65540 1 268435456
+0 0 0 0
+40 0 -1
+E
+brass knocker~
+  This huge brass knocker must weigh at least 100 pounds.  The door it
+goes to must be huge, or at least very thick.
+~
+#13301
+armor flame flaming~
+flaming armor~
+Some blazing hot armor lies here.
+~
+use~
+9 33554503 9 268436331
+10 10 0 0
+50 20000 30000
+A
+2 2
+A
+26 1
+A
+27 2
+E
+flame armor~
+  This armor glows white hot.  How could anyone ever use it?
+~
+L
+30
+#13302
+unholy ring~
+an unholy ring~
+A ring lies here glowing with an unholy light.
+~
+use~
+3 33554633 16387 2415920012
+50 5 2 2
+1 1000 1000
+E
+ring unholy~
+  This ring glows with an unholy light emitted from strange runes.
+~
+E
+runes~
+  Wow, those sure are some strange runes all right.
+~
+L
+30
+#13303
+cloak necromancer~
+the cloak of the necromancer~
+A tattered cloak lies here.
+~
+use~
+11 16 132097 2415919508
+0 0 0 0
+10 10000 15000
+A
+9 40
+E
+cloak tattered~
+  This was once a fine cloak but looks like it has been worn by something
+dead for many years.
+~
+L
+40
+#13304
+rusty manacle~
+a rusty manacle~
+A rusty manacle with bits of flesh still clinging lies here.
+~
+use~
+11 134217860 20513 0
+0 0 0 0
+25 10 50000
+A
+1 -5
+A
+14 -10
+A
+29 2097152
+E
+manacle~
+  This rusty blood spattered manacle could serve no purpose other than to
+torturer its wearer.  Beneath the layers of rust there appear to be faint
+lines.
+~
+E
+lines~
+  As you look closer you realize the lines are actually an inscription
+that you can barely make out.
+~
+E
+inscription~
+  The inscription reads " Let he who wears these manacles suffer
+damnation and eternal torment."  The inscription is followed by a tiny
+symbol.
+~
+E
+symbol~
+  The symbol appears to be some sort of copyright notice.
+~
+E
+copyright notice~
+  The notice reads "These manacles and the area they load in created by"
+followed by a name.
+~
+E
+name~
+  The name is tiny and very hard to make out.  It is Todd something.
+~
+E
+something~
+  On even closer examination, and your eyes are watering by now, the full
+name can be read as Todd Hawkins
+~
+#13305
+finger bone~
+a finger bone~
+A finger bone lies here wiggling.
+~
+use~
+18 65552 16385 0
+0 0 0 0
+0 0 -1
+E
+finger bone~
+  The skeletal finger wiggles constantly as though animated by some power
+straight out of hell.
+~
+#13306
+sharpened teaspoon~
+a sharpened teaspoon~
+A sharpened teaspoon lies here, its bowl crusted with dirt.
+~
+use~
+5 33554438 24577 1610612736
+0 5 3 3
+1 10000 20000
+A
+40 3
+A
+30 8
+E
+teaspoon~
+  The teaspoon has been worn away through years of digging but is still
+mostly whole.
+~
+L
+40
+#13307
+holy tabard~
+a holy tabard~
+The tabard of a holy warrior lies here, tattered and filthy.
+~
+use~
+11 100663617 1024 1610612736
+0 0 0 0
+1 20000 25000
+A
+25 -2
+A
+4 2
+E
+holy tabard~
+  This was once a fine warrior's tabard but looks like it has been worn
+by something dead for many years.
+~
+L
+35
+#ROOMS
+#13300
+Edge of the Forest~
+  From here it can be seen that the tower is all shiny and new.  It has
+been crafted in the old style but the stones show no sign of aging.  Free
+of creepers, moss or even dirt, the tower rises shining into the sky. 
+The huge open area that surrounds the tower is completely free of
+anything resembling cover.  
+~
+0 4 3
+D3
+
+~
+castle grounds~
+0 0 13301
+D1
+
+~
+~
+0 0 11195
+E
+tower~
+  This impressive building looms skyward at least 60 feet.
+~
+S
+#13301
+East Tower Grounds~
+  The grounds are extremely well kept.  The grass is trimmed quite short
+and there is no sign of any branches, leaves, or any kind of debris.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13302
+D2
+
+~
+tower grounds~
+0 0 13308
+D1
+
+~
+~
+0 0 13300
+D3
+
+~
+~
+0 0 13309
+D4
+
+~
+~
+0 0 13359
+E
+tower~
+  There appear to be multiple arrow slits in the walls of the tower.  If
+the tower is being defended then the area surrounding it could best be
+described as a killing ground.
+~
+E
+arrow slit~
+  There doesn't appear to be anybody in the slits right now.  Of course
+you probably couldn't see if there were.
+~
+E
+grass ground~
+  The grass is verdant and lush.  Upon close examination it can be seen
+that each blade is cut off at exactly the same height.
+~
+S
+#13302
+North-East Tower Grounds~
+  The grounds are extremely well kept.  The grass is trimmed quite short
+and there is no sign of any branches, leaves, or any kind of debris.
+~
+0 0 2
+D2
+~
+~
+0 0 13301
+D3
+~
+~
+0 0 13303
+E
+tower~
+  There appear to be multiple arrow slits in the walls of the tower.  If
+the tower is being defended then the area surrounding it could best be
+described as a killing ground.
+~
+E
+arrow slit~
+  There doesn't appear to be anybody in the slits right now.  Of course
+you probably couldn't see if there were.
+~
+E
+grass ground~
+  The grass is cut short and very cleanly.  Each and every blade is the
+same height.
+~
+S
+#13303
+North Tower Grounds~
+  The grounds are extremely well kept.  The grass is trimmed quite short
+and there is no sign of any branches, leaves, or any kind of debris.
+~
+0 0 2
+D1
+~
+~
+0 0 13302
+D3
+~
+~
+0 0 13304
+D2
+~
+~
+0 0 13310
+D4
+
+~
+~
+0 0 13358
+E
+tower~
+  There appear to be multiple arrow slits in the walls of the tower.  If
+the tower is being defended then the area surrounding it could best be
+described as a killing ground.
+~
+E
+arrow slit~
+  There doesn't appear to be anybody in the slits right now.  Of course
+you probably couldn't see if there were.
+~
+E
+grass ground~
+  The grass is cut short and very cleanly.  Each and every blade is the
+same height.
+~
+S
+#13304
+North-West Tower Grounds~
+  The grounds are extremely well kept.  The grass is trimmed quite short
+and there is no sign of any branches, leaves, or any kind of debris.
+~
+0 0 2
+D1
+~
+~
+0 0 13303
+D2
+
+~
+~
+0 0 13305
+E
+tower~
+  There appear to be multiple arrow slits in the walls of the tower.  If
+the tower is being defended then the area surrounding it could best be
+described as a killing ground.
+~
+E
+arrow slit~
+  There doesn't appear to be anybody in the slits right now.  Of course
+you probably couldn't see if there were.
+~
+E
+grass ground~
+  The grass is cut short and very cleanly.  Each and every blade is the
+same height.
+~
+S
+#13305
+West Tower Grounds~
+  The grounds are extremely well kept.  The grass is trimmed quite short
+and there is no sign of any branches, leaves, or any kind of debris.
+~
+0 0 2
+D0
+~
+~
+0 0 13304
+D2
+~
+~
+0 0 13306
+D1
+~
+~
+0 0 13311
+D4
+~
+~
+0 0 13360
+E
+tower~
+  There appear to be multiple arrow slits in the walls of the tower.  If
+the tower is being defended then the area surrounding it could best be
+described as a killing ground.  There is a door in the wall of the tower. 
+Apparently they wanted any enemies to have to circle the entire castle
+before reaching the door.
+~
+E
+arrow slit~
+  There doesn't appear to be anybody in the slits right now.  Of course
+you probably couldn't see if there were.
+~
+E
+grass ground~
+  The grass is cut short and very cleanly.  Each and every blade is the
+same height.
+~
+S
+#13306
+South-West Tower Grounds~
+  The grounds are extremely well kept.  The grass is trimmed quite short
+and there is no sign of any branches, leaves, or any kind of debris.
+~
+0 0 2
+D0
+~
+~
+0 0 13305
+D1
+~
+~
+0 0 13307
+E
+tower~
+  There appear to be multiple arrow slits in the walls of the tower.  If
+the tower is being defended then the area surrounding it could best be
+described as a killing ground.
+~
+E
+arrow slit~
+  There doesn't appear to be anybody in the slits right now.  Of course
+you probably couldn't see if there were.
+~
+E
+grass ground~
+  The grass is cut short and very cleanly.  Each and every blade is the
+same height.
+~
+S
+#13307
+South Tower Grounds~
+  The grounds are extremely well kept.  The grass is trimmed quite short
+and there is no sign of any branches, leaves, or any kind of debris.
+~
+0 0 2
+D0
+~
+~
+0 0 13312
+D3
+~
+~
+0 0 13306
+D1
+
+~
+~
+0 0 13308
+D4
+
+~
+~
+0 0 13361
+E
+tower~
+  There appear to be multiple arrow slits in the walls of the tower.  If
+the tower is being defended then the area surrounding it could best be
+described as a killing ground.
+~
+E
+arrow slit~
+  There doesn't appear to be anybody in the slits right now.  Of course
+you probably couldn't see if there were.
+~
+E
+grass ground~
+  The grass is cut short and very cleanly.  Each and every blade is the
+same height.
+~
+S
+#13308
+South-East Tower Grounds~
+  The grounds are extremely well kept.  The grass is trimmed quite short
+and there is no sign of any branches, leaves, or any kind of debris.
+~
+0 0 2
+D0
+~
+~
+0 0 13301
+D3
+
+~
+~
+0 0 13307
+E
+tower~
+  There appear to be multiple arrow slits in the walls of the tower.  If
+the tower is being defended then the area surrounding it could best be
+described as a killing ground.
+~
+E
+arrow slit~
+  There doesn't appear to be anybody in the slits right now.  Of course
+you probably couldn't see if there were.
+~
+E
+grass ground~
+  The grass is cut short and very cleanly.  Each and every blade is the
+same height.
+~
+S
+#13309
+Base of the Tower East~
+  You are at the base of the tower.  It looms over you like some
+malevolent beast.  It's almost as though the tower were alive.  A gravel
+path runs around the base and above you is an arrow slit angling upward. 
+I bet somebody could shoot you from inside the tower.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13310
+D1
+
+~
+~
+0 0 13301
+D2
+
+~
+~
+0 0 13312
+D4
+
+~
+~
+0 0 13340
+E
+gravel path~
+  The gravel is made of perfectly spherical pebbles, each one exactly the
+same size.
+~
+E
+pebble~
+  The pebbles are perfect spheres of stone, each one slightly different
+in color from the others.
+~
+E
+arrow slit~
+  Through the narrow slit you can vaguely see what may be a room.  Do you
+really want to be looking in there when an arrow comes flying out.
+~
+S
+#13310
+Base of the Tower North~
+  You are at the base of the tower.  It looms over you like some
+malevolent beast.  It's almost as though the tower were alive.  A gravel
+path runs around the base and above you is an arrow slit angling upward. 
+I bet somebody could shoot you from inside the tower.
+~
+0 0 2
+D1
+
+~
+~
+0 0 13309
+D0
+
+~
+~
+0 0 13303
+D3
+
+~
+~
+0 0 13311
+D4
+
+~
+~
+0 0 13338
+E
+gravel~
+  The gravel is made of perfectly spherical pebbles, each one exactly the
+same size.
+~
+E
+pebble~
+  The pebbles are perfect spheres of stone, each one slightly different
+in color from the others.
+~
+S
+#13311
+Base of the Tower West~
+  You are at the base of the tower.  It looms over you like some
+malevolent beast.  It's almost as though the tower were alive.  A gravel
+path runs around the base and above you is an arrow slit angling upward. 
+I bet somebody could shoot you from inside the tower.  To the east a
+large entryway looms.
+~
+0 0 2
+D0
+
+~
+~
+0 0 13310
+D1
+
+~
+~
+0 0 13313
+D3
+
+~
+~
+0 0 13305
+D2
+
+~
+~
+0 0 13312
+D4
+
+~
+~
+0 0 13343
+E
+gravel~
+  The gravel is made of perfectly spherical pebbles, each one exactly the
+same size.
+~
+E
+pebble~
+  The pebbles are perfect spheres of stone, each one slightly different
+in color from the others.
+~
+E
+entryway entry~
+  This appears to be a long tunnel heading into the tower.  At the far
+east end you can see some stairs.
+~
+S
+#13312
+Base of the Tower South~
+  You are at the base of the tower.  It looms over you like some
+malevolent beast.  It's almost as though the tower were alive.  A gravel
+path runs around the base and above you is an arrow slit angling upward. 
+I bet somebody could shoot you from inside the tower.
+~
+0 0 2
+D3
+
+~
+~
+0 0 13311
+D1
+
+~
+~
+0 0 13309
+D2
+~
+~
+0 0 13307
+D4
+
+~
+~
+0 0 13344
+E
+gravel~
+  The gravel is made of perfectly spherical pebbles, each one exactly the
+same size.
+~
+E
+pebble~
+  The pebbles are perfect spheres of stone, each one slightly different
+in color from the others.
+~
+S
+#13313
+Entryway~
+  This is a dark gloomy tunnel, which is surprisingly clean.  Or perhaps
+not surprising considering the condition of the castle grounds.  The
+ceiling is pierced with a multitude of holes.  Hopefully there isn't any
+boiling oil about to be poured on you.
+~
+0 12 0
+D3
+~
+~
+0 0 13311
+D1
+~
+~
+0 0 13314
+E
+hole holes~
+  You don't want to look in there.  Nuh-uh no way!  Something will
+probably pour right into your eyes!!!
+~
+S
+#13314
+Entry Tunnel~
+  You are in a dark, gloomy, dank but very clean tunnel with oil holes in
+the ceiling.  Or maybe they are for hot lead instead.
+~
+0 8 0
+D3
+~
+~
+0 0 13313
+D1
+~
+~
+0 0 13315
+E
+hole holes~
+  You don't want to look in there.  Nuh-uh no way!  Something will
+probably pour right into your eyes!!!
+~
+S
+#13315
+End of the Entry Tunnel~
+  This is the eastern end of a long tunnel through the tower.  The
+ceiling is full of holes that will probably pour acid on you at any
+moment.  To the east is a staircase.
+~
+0 8 0
+D3
+~
+~
+0 0 13314
+D1
+~
+~
+0 0 13316
+E
+hole holes~
+  You don't want to look in there.  Nuh-uh no way!  Something will
+probably pour right into your eyes!!!
+~
+S
+#13316
+The Stairwell~
+  You are in a stairwell that runs up and down.  To the west is the long
+tunnel that runs through possible showers of acid, lead and boiling oil
+before it exits the tower.  There is barely room for four people here and
+most likely only room for two at a time on the stairs.
+~
+0 264 0 4
+D3
+~
+~
+0 0 13315
+D4
+~
+~
+0 0 13317
+D5
+~
+~
+0 0 13362
+S
+#13317
+The Staircase~
+  You are on a narrow stone staircase.  It looks like it could be easily
+defended since no more than two people can fit on here at the same time. 
+You can go up or down.
+~
+0 264 0 2
+D4
+~
+~
+0 0 13318
+D5
+~
+~
+0 0 13316
+E
+stair~
+  You stare at the stair.
+~
+S
+#13318
+A Huge Room~
+  This room takes up the entire floor of the tower, or it seems to at any
+rate.  The stairway heads up through the ceiling and down through the
+floor.  On all four walls there are relief sculptures of demonic stone
+figures.  Some of them seem to be moving.
+~
+0 65544 0
+D3
+
+~
+~
+0 0 13319
+D0
+
+~
+~
+0 0 13320
+D1
+~
+~
+0 0 13321
+D2
+
+~
+~
+0 0 13322
+D4
+
+~
+~
+0 0 13331
+D5
+~
+~
+0 0 13317
+E
+demon sculptures sculpture figure figures~
+  These horrific creatures are a bit too distant to be seen clearly. 
+Perhaps that is all for the better.
+~
+S
+#13319
+West Side of the Huge Room~
+  The staircase is now nowhere to be seen.  There is a window here
+however.  Considering the demon carvings perhaps it would be a good idea
+to risk jumping out the window.
+~
+0 8 0
+D0
+~
+~
+0 0 13320
+D2
+~
+~
+0 0 13322
+D1
+~
+~
+0 0 13321
+D3
+
+~
+~
+0 0 13323
+E
+window~
+  You can't see anything through the window.  Any leap would be a leap of
+faith indeed.
+~
+S
+#13320
+North Side of the Huge Room~
+  The staircase is now nowhere to be seen.  There is a window here
+however.  Considering the demon carvings perhaps it would be a good idea
+to risk jumping out the window.
+~
+0 8 0
+D0
+
+~
+~
+0 0 13324
+D1
+
+~
+~
+0 0 13321
+D2
+
+~
+~
+0 0 13322
+D3
+
+~
+~
+0 0 13319
+E
+window~
+  You can't see anything through the window.  Any leap would be a leap of
+faith indeed.
+~
+S
+#13321
+East Side of the Huge Room~
+  The staircase is now nowhere to be seen.  There is a window here
+however.  Considering the demon carvings perhaps it would be a good idea
+to risk jumping out the window.
+~
+0 8 0
+D0
+~
+~
+0 0 13320
+D1
+~
+~
+0 0 13325
+D2
+~
+~
+0 0 13322
+D3
+~
+~
+0 0 13319
+E
+window~
+  You can't see anything through the window.  Any leap would be a leap of
+faith indeed.
+~
+S
+#13322
+South Side of the Huge Room~
+  The staircase is now nowhere to be seen.  There is a window here
+however.  Considering the demon carvings perhaps it would be a good idea
+to risk jumping out the window.
+~
+0 8 0
+D0
+~
+~
+0 0 13320
+D1
+~
+~
+0 0 13321
+D2
+
+~
+~
+0 0 13326
+D3
+~
+~
+0 0 13319
+E
+window~
+  You can't see anything through the window.  Any leap would be a leap of
+faith indeed.
+~
+S
+#13323
+Plunging Earthward~
+  The ground is approaching rather quickly.  Hopefully the landing won't
+be too rough.
+~
+0 0 -1 20 13327 3 0 8
+S
+#13324
+Plunging Earthward~
+  The ground is approaching rather quickly.  Hopefully the landing won't
+be too rough.
+~
+0 0 -1 20 13328 3 0 8
+S
+#13325
+Plunging Earthward~
+  The ground is approaching rather quickly.  Hopefully the landing won't
+be too rough.
+~
+0 0 -1 20 13329 3 0 8
+S
+#13326
+Plunging Earthward~
+  The ground is approaching rather quickly.  Hopefully the landing won't
+be too rough.
+~
+0 0 -1 20 13330 3 0 8
+S
+#13327
+Oof!~
+  You land hard and are somewhat dazed but otherwise everything seems ok.
+~
+0 0 -1 12 13311 2 0 2
+S
+#13328
+Oof!~
+  You land hard and are somewhat dazed but otherwise everything seems ok.
+~
+0 0 -1 12 13310 2 0 2
+S
+#13329
+Oof!~
+  You land hard and are somewhat dazed but otherwise everything seems ok.
+~
+0 0 -1 12 13309 2 0 2
+S
+#13330
+Oof!~
+  You land hard and are somewhat dazed but otherwise everything seems ok.
+~
+0 0 -1 12 13312 2 0 2
+S
+#13331
+The Staircase~
+  You are on a narrow stone staircase.  It looks like it could be easily
+defended since no more than two people can fit on here at the same time. 
+You can go up or down.
+~
+0 264 0 2
+D5
+
+~
+~
+0 0 13318
+D4
+~
+~
+0 0 13332
+E
+stair~
+  You stare at the stair.
+~
+S
+#13332
+A Landing~
+  This is another landing on the staircase.  There are doors in each of
+the cardinal directions.  The stairs continue up and down.
+~
+0 12 0
+D5
+~
+~
+0 0 13331
+D0
+~
+~
+3 0 13333
+D1
+~
+~
+3 0 13334
+D2
+~
+~
+3 0 13335
+D3
+~
+~
+3 0 13336
+D4
+~
+~
+0 0 13345
+E
+cardinal~
+  Cardinal doesn't mean the bird or the religious figure.  It refers to
+each of the prime directions on a map.  North, South, East and West. 
+This is your fact for the day.
+~
+S
+#13333
+Northern Guard Chamber~
+  This chamber is obviously meant to act as a room from which archers can
+guard the tower.  There are arrow slits leading from the room and you can
+see the sky to the north as well as the path below.
+~
+0 264 0 2
+D0
+~
+~
+0 0 13337
+D2
+~
+~
+2 0 13332
+D5
+~
+~
+0 0 13338
+S
+#13334
+Eastern Guard Chamber~
+  This chamber is obviously meant to act as a room from which archers can
+guard the tower.  There are arrow slits leading from the room and you can
+see the sky to the east as well as the path below.
+~
+0 264 0 2
+D1
+~
+~
+0 0 13339
+D3
+~
+~
+2 0 13332
+D5
+
+~
+~
+0 0 13340
+S
+#13335
+Southern Guard Chamber~
+  This chamber is obviously meant to act as a room from which archers can
+guard the tower.  There are arrow slits leading from the room and you can
+see the sky to the south as well as the path below.
+~
+0 264 0 2
+D0
+~
+~
+2 0 13332
+D2
+~
+~
+0 0 13341
+D5
+
+~
+~
+0 0 13344
+S
+#13336
+Western Guard Chamber~
+  This chamber is obviously meant to act as a room from which archers can
+guard the tower.  There are arrow slits leading from the room and you can
+see the sky to the west as well as the path below.
+~
+0 264 0 2
+D1
+~
+~
+2 0 13332
+D3
+
+~
+~
+0 0 13342
+D5
+~
+~
+0 0 13343
+S
+#13337
+Arrow Slit~
+  This is nothing more than a narrow passage through the tower wall.  It
+is far too small for anybody to fit through.
+~
+0 8460 0 1
+D0
+
+~
+~
+0 0 13358
+D2
+
+~
+~
+0 0 13333
+S
+#13338
+Arrow Slit~
+  This is nothing more than a narrow passage through the tower wall.  It
+is far too small for anybody to fit through.
+~
+0 8460 0 1
+D5
+
+~
+~
+0 0 13310
+D4
+
+~
+~
+0 0 13333
+S
+#13339
+Arrow Slit~
+  This is nothing more than a narrow passage through the tower wall.  It
+is far too small for anybody to fit through.
+~
+0 8460 0 1
+D1
+
+~
+~
+0 0 13359
+D3
+
+~
+~
+0 0 13334
+S
+#13340
+Arrow Slit~
+  This is nothing more than a narrow passage through the tower wall.  It
+is far too small for anybody to fit through.
+~
+0 8460 0 1
+D5
+
+~
+~
+0 0 13309
+D4
+
+~
+~
+0 0 13334
+S
+#13341
+Arrow Slit~
+  This is nothing more than a narrow passage through the tower wall.  It
+is far too small for anybody to fit through.
+~
+0 8460 0 1
+D2
+
+~
+~
+0 0 13361
+D0
+
+~
+~
+0 0 13335
+S
+#13342
+Arrow Slit~
+  This is nothing more than a narrow passage through the tower wall.  It
+is far too small for anybody to fit through.
+~
+0 8460 0 1
+D3
+
+~
+~
+0 0 13360
+D1
+
+~
+~
+0 0 13336
+S
+#13343
+Arrow Slit~
+  This is nothing more than a narrow passage through the tower wall.  It
+is far too small for anybody to fit through.
+~
+0 8460 0 1
+D5
+
+~
+~
+0 0 13311
+D4
+
+~
+~
+0 0 13336
+S
+#13344
+Arrow Slit~
+  This is nothing more than a narrow passage through the tower wall.  It
+is far too small for anybody to fit through.
+~
+0 8460 0 1
+D5
+
+~
+~
+0 0 13312
+D4
+
+~
+~
+0 0 13335
+S
+#13345
+End of the Staircase~
+  This is a tiny landing with room for no more than two people.  Before
+you looms a huge iron door.  The air is filled with a faint stench of
+decay.
+~
+0 264 0 2
+D5
+
+~
+~
+0 0 13332
+D0
+
+~
+~
+7 13300 13346
+E
+door iron~
+  The door is clean and well oiled but has no sign of lock or handle. 
+Perhaps it isn't a door after all.  There is however some sort of
+inscription on its surface.
+~
+E
+inscription~
+  The words are somewhat archaic but understandable.  They read 'You have
+entered the tower of the necromancer.  If you are not invited then walk
+the path of the dead at your own peril.'
+~
+S
+#13346
+Path of the Dead~
+  In contrast to the rest of the tower, this area is vile and disgusting. 
+Slime streaks the walls and bits of flesh are scattered about the floor
+in various stages of decay.  The smell is a perfect companion for the
+decay as it could be recognized as coming from no other source.
+~
+0 264 0 2
+D0
+
+~
+~
+0 0 13347
+D2
+
+~
+~
+7 13300 13345
+E
+flesh bits~
+  These bits of flesh are all decaying and should probably be covered
+with maggots.  Perhaps there is no way for the flies to get in here.
+~
+E
+slime streaks~
+  The slime probably consists of various body fluids well on the way to
+complete decomposition.
+~
+S
+#13347
+Path of the Dead~
+  In contrast to the rest of the tower, this area is vile and disgusting. 
+Slime streaks the walls and bits of flesh are scattered about the floor
+in various stages of decay.  The smell is a perfect companion for the
+decay as it could be recognized as coming from no other source.
+~
+0 264 0 2
+D2
+~
+~
+0 0 13346
+D3
+~
+~
+0 0 13348
+E
+flesh bits~
+  These bits of flesh are all decaying and should probably be covered
+with maggots.  Perhaps there is no way for the flies to get in here.
+~
+E
+slime streaks~
+  The slime probably consists of various body fluids well on the way to
+complete decomposition.
+~
+S
+#13348
+Path of the Dead~
+  In contrast to the rest of the tower, this area is vile and disgusting. 
+Slime streaks the walls and bits of flesh are scattered about the floor
+in various stages of decay.  The smell is a perfect companion for the
+decay as it could be recognized as coming from no other source.
+~
+0 264 0 2
+D1
+~
+~
+0 0 13347
+D2
+~
+~
+0 0 13349
+E
+flesh bits~
+  These bits of flesh are all decaying and should probably be covered
+with maggots.  Perhaps there is no way for the flies to get in here.
+~
+E
+slime streaks~
+  The slime probably consists of various body fluids well on the way to
+complete decomposition.
+~
+S
+#13349
+Path of the Dead~
+  In contrast to the rest of the tower, this area is vile and disgusting. 
+Slime streaks the walls and bits of flesh are scattered about the floor
+in various stages of decay.  The smell is a perfect companion for the
+decay as it could be recognized as coming from no other source.
+~
+0 264 0 2
+D0
+~
+~
+0 0 13348
+D2
+~
+~
+0 0 13350
+E
+flesh bits~
+  These bits of flesh are all decaying and should probably be covered
+with maggots.  Perhaps there is no way for the flies to get in here.
+~
+E
+slime streaks~
+  The slime probably consists of various body fluids well on the way to
+complete decomposition.
+~
+S
+#13350
+Path of the Dead~
+  In contrast to the rest of the tower, this area is vile and disgusting. 
+Slime streaks the walls and bits of flesh are scattered about the floor
+in various stages of decay.  The smell is a perfect companion for the
+decay as it could be recognized as coming from no other source.
+~
+0 264 0 2
+D0
+~
+~
+0 0 13349
+D1
+~
+~
+0 0 13351
+E
+flesh bits~
+  These bits of flesh are all decaying and should probably be covered
+with maggots.  Perhaps there is no way for the flies to get in here.
+~
+E
+slime streaks~
+  The slime probably consists of various body fluids well on the way to
+complete decomposition.
+~
+S
+#13351
+Path of the Dead~
+  In contrast to the rest of the tower, this area is vile and disgusting. 
+Slime streaks the walls and bits of flesh are scattered about the floor
+in various stages of decay.  The smell is a perfect companion for the
+decay as it could be recognized as coming from no other source.
+~
+0 264 0 2
+D3
+~
+~
+0 0 13350
+D1
+~
+~
+0 0 13352
+E
+flesh bits~
+  These bits of flesh are all decaying and should probably be covered
+with maggots.  Perhaps there is no way for the flies to get in here.
+~
+E
+slime streaks~
+  The slime probably consists of various body fluids well on the way to
+complete decomposition.
+~
+S
+#13352
+Path of the Dead~
+  In contrast to the rest of the tower, this area is vile and disgusting. 
+Slime streaks the walls and bits of flesh are scattered about the floor
+in various stages of decay.  The smell is a perfect companion for the
+decay as it could be recognized as coming from no other source.
+~
+0 264 0 2
+D3
+~
+~
+0 0 13351
+D0
+~
+~
+0 0 13353
+E
+flesh bits~
+  These bits of flesh are all decaying and should probably be covered
+with maggots.  Perhaps there is no way for the flies to get in here.
+~
+E
+slime streaks~
+  The slime probably consists of various body fluids well on the way to
+complete decomposition.
+~
+S
+#13353
+Path of the Dead~
+  In contrast to the rest of the tower, this area is vile and disgusting. 
+Slime streaks the walls and bits of flesh are scattered about the floor
+in various stages of decay.  The smell is a perfect companion for the
+decay as it could be recognized as coming from no other source.
+~
+0 264 0 2
+D2
+~
+~
+0 0 13352
+D0
+~
+~
+0 0 13354
+E
+flesh bits~
+  These bits of flesh are all decaying and should probably be covered
+with maggots.  Perhaps there is no way for the flies to get in here.
+~
+E
+slime streaks~
+  The slime probably consists of various body fluids well on the way to
+complete decomposition.
+~
+S
+#13354
+Path of the Dead~
+  You are at the end of the path of the dead.  Foul slime drips from the
+ceiling and the stench is almost unbearable.  The floor of the room
+appears to be a bit lower than those of the adjoining rooms and is filled
+with a thick fetid sludge of flesh and slime.  Floating in the sludge are
+small charred bits.
+~
+0 264 0 2
+D2
+~
+~
+0 0 13353
+D4
+~
+~
+15 0 13355
+E
+slime~
+  The slime coats the ceiling and drips to the floor almost as if it had
+been sprayed in a fine mist and left to condense and drip to the floor
+below.
+~
+E
+bits~
+  Can you believe it?  You are actually taking time out from you
+adventuring to look at bits of charred sludge that are formed from
+decaying flesh.  How do you keep from vomiting?
+~
+S
+#13355
+The Room of the Necromancer~
+  You have entered the chamber of the Necromancer.  The room is filled
+with vials, jars, bits of flesh and mysterious powders.  These are
+probably the trappings that the Necromancer uses to animate his undead
+servants.
+~
+0 8 0
+D4
+
+~
+~
+7 13305 13356
+D5
+~
+~
+3 0 13354
+E
+vial jar flesh powder trappings~
+  All of the various trappings are surrounded by runes of power.  Perhaps
+they only prevent the items from being taken, but perhaps they will slay
+whoever touches them.
+~
+S
+#13356
+On Top of the Tower~
+  You are on the top of the tower.  You would probably have a great view
+from here if it weren't for the ten foot high walls surrounding you.
+~
+0 0 1
+D5
+
+~
+~
+47 13305 13355
+D4
+~
+~
+0 0 13357
+E
+walls tower~
+  The walls and the rest of the top of the tower are just like the lower
+floors.  They are gleaming, spotless and perfectly fitted stonework.
+~
+S
+#13357
+Hovering Above the Tower~
+  You are hovering in mid air above the tower.
+~
+0 0 8
+D0
+
+~
+~
+0 0 13411
+D3
+
+~
+~
+0 0 13414
+D1
+
+~
+~
+0 0 13412
+D2
+
+~
+~
+0 0 13413
+D5
+~
+~
+0 0 13356
+E
+tower~
+  You can see the featureless top of the tower from here.  It is a flat
+surface surrounded by high walls.
+~
+E
+air~
+  You concentrate intently trying to see the air but it is no use; all
+that happens is you go cross-eyed.
+~
+S
+#13358
+Hovering to the North of the Tower~
+  You are hovering high above the ground.
+~
+0 0 8
+D2
+
+~
+~
+0 0 13337
+D5
+~
+~
+0 0 13303
+D4
+
+~
+~
+0 0 13411
+E
+tower~
+  The tower looms to the south.  And you seem to be looking directly into
+an arrow slit.
+~
+S
+#13359
+Hovering to the East of the Tower~
+  You are hovering high above the ground.
+~
+0 0 8
+D3
+
+~
+~
+0 0 13339
+D5
+~
+~
+0 0 13301
+D4
+
+~
+~
+0 0 13412
+E
+tower~
+  The tower looms to the west.  And you seem to be looking directly into
+an arrow slit.
+~
+S
+#13360
+Hovering to the West of the Tower~
+  You are hovering high above the ground.
+~
+0 0 8
+D1
+
+~
+~
+0 0 13342
+D5
+~
+~
+0 0 13305
+D4
+
+~
+~
+0 0 13414
+E
+tower~
+  The tower looms to the east.  And you seem to be looking directly into
+an arrow slit.
+~
+S
+#13361
+Hovering to the South of the Tower~
+  You are hovering high above the ground.
+~
+0 0 8
+D0
+
+~
+~
+0 0 13341
+D5
+~
+~
+0 0 13307
+D4
+
+~
+~
+0 0 13413
+E
+tower~
+  The tower looms to the north.  And you seem to be looking directly into
+an arrow slit.
+~
+S
+#13362
+In the Dungeon~
+  This is the dungeon below the tower.  It is cold and little drops of
+water form on the ceiling then plummet downward.  There are corridors
+leading off in each direction.  Most likely they lead to cells filled
+with the barely living remnants of victims of unspeakable horrors.
+~
+0 9 0
+D2
+~
+~
+0 0 13369
+D3
+~
+~
+0 0 13365
+D1
+~
+~
+0 0 13363
+D0
+~
+~
+0 0 13367
+D4
+~
+~
+0 0 13316
+E
+puddle~
+  The puddle ripples gently as yet another droplet of water strikes
+slightly off center.
+~
+E
+water drop~
+  A bead of water slowly forms on the ceiling a glistening orb of silver,
+then plummets downward to splash in the puddle below.
+~
+E
+ceiling~
+  The cold hard granite looms above you like.... well, like a ceiling.
+~
+E
+floor~
+  The floor looks just like the ceiling, except it's under your feet.
+~
+E
+ripple~
+  The ripple swiftly glides across the puddle rebounding from the edge. 
+As you watch it you begin to question your sanity.
+~
+S
+#13363
+Dungeon Corridor~
+  This corridor is like something out of your worst nightmare.  You can
+feel cold chills run down your back and you realize that something
+unbearably evil lurks nearby.
+~
+0 9 0
+D3
+~
+~
+0 0 13362
+D1
+~
+~
+0 0 13364
+S
+#13364
+End of the Corridor~
+  You are at the end of the corridor and the feeling of impending doom is
+greater than you have ever felt before.  Doors open into two cells and
+the corridor leads back to safety.
+~
+0 9 0
+D2
+
+~
+~
+3 0 13378
+D3
+~
+~
+0 0 13363
+D0
+~
+~
+3 0 13377
+S
+#13365
+Dungeon Corridor~
+  This corridor is like something out of your worst nightmare.  You can
+feel cold chills run down your back and you realize that something
+unbearably evil lurks nearby.
+~
+0 9 0
+D1
+~
+~
+0 0 13362
+D3
+~
+~
+0 0 13366
+S
+#13366
+End of the Corridor~
+  You are at the end of the corridor and the feeling of impending doom is
+greater than you have ever felt before.  Doors open into two cells and
+the corridor leads back to safety.
+~
+0 9 0
+D2
+~
+~
+3 0 13373
+D1
+~
+~
+0 0 13365
+D0
+~
+~
+3 0 13374
+S
+#13367
+Dungeon Corridor~
+  This corridor is like something out of your worst nightmare.  You can
+feel cold chills run down your back and you realize that something
+unbearably evil lurks nearby.
+~
+0 9 0
+D2
+~
+~
+0 0 13362
+D0
+~
+~
+0 0 13368
+S
+#13368
+End of the Corridor~
+  You are at the end of the corridor and the feeling of impending doom is
+greater than you have ever felt before.  Doors open into two cells and
+the corridor leads back to safety.
+~
+0 9 0
+D2
+~
+~
+0 0 13367
+D3
+~
+~
+3 0 13375
+D1
+~
+~
+3 0 13376
+S
+#13369
+Dungeon Corridor~
+  This corridor is like something out of your worst nightmare.  You can
+feel cold chills run down your back and you realize that something
+unbearably evil lurks nearby.
+~
+0 9 0
+D2
+~
+~
+0 0 13370
+D0
+~
+~
+0 0 13362
+S
+#13370
+End of the Corridor~
+  You are at the end of the corridor and the feeling of impending doom is
+greater than you have ever felt before.  Doors open into two cells and
+the corridor leads back to safety.
+~
+0 9 0
+D1
+~
+~
+3 0 13372
+D3
+~
+~
+3 0 13371
+D0
+~
+~
+0 0 13369
+S
+#13371
+A Bone Chilling Cell~
+  It's obvious why the door to the cell has no lock.  This room has no
+furnishings other than the manacles bolted to the walls.
+~
+0 9 0
+D1
+~
+~
+3 0 13370
+E
+manacles~
+  The rusty corroded manacles hang from the walls like a punctuation mark
+emphasizing the horror of any captive's sentence.
+~
+S
+#13372
+A Bone Chilling Cell~
+  It's obvious why the door to the cell has no lock.  This room has no
+furnishings other than the manacles bolted to the walls.
+~
+0 9 0
+D3
+~
+~
+3 0 13370
+E
+manacles~
+  The rusty corroded manacles hang from the walls like a punctuation mark
+emphasizing the horror of any captive's sentence.
+~
+S
+#13373
+A Bone Chilling Cell~
+  It's obvious why the door to the cell has no lock.  This room has no
+furnishings other than the manacles bolted to the walls.
+~
+0 9 0
+D0
+~
+~
+3 0 13366
+E
+manacles~
+  The rusty corroded manacles hang from the walls like a punctuation mark
+emphasizing the horror of any captive's sentence.
+~
+S
+#13374
+A Bone Chilling Cell~
+  It's obvious why the door to the cell has no lock.  This room has no
+furnishings other than the manacles bolted to the walls.
+~
+0 9 0
+D2
+~
+~
+3 0 13366
+E
+manacles~
+  The rusty corroded manacles hang from the walls like a punctuation mark
+emphasizing the horror of any captive's sentence.
+~
+S
+#13375
+A Bone Chilling Cell~
+  It's obvious why the door to the cell has no lock.  This room has no
+furnishings other than the manacles bolted to the walls.
+~
+0 9 0
+D1
+~
+~
+3 0 13368
+E
+manacles~
+  The rusty corroded manacles hang from the walls like a punctuation mark
+emphasizing the horror of any captive's sentence.
+~
+S
+#13376
+A Bone Chilling Cell~
+  It's obvious why the door to the cell has no lock.  This room has no
+furnishings other than the manacles bolted to the walls.
+~
+0 9 0
+D3
+~
+~
+3 0 13368
+E
+manacles~
+  The rusty corroded manacles hang from the walls like a punctuation mark
+emphasizing the horror of any captive's sentence.
+~
+S
+#13377
+A Bone Chilling Cell~
+  It's obvious why the door to the cell has no lock.  This room has no
+furnishings other than the manacles bolted to the walls.
+~
+0 9 0
+D2
+~
+~
+3 0 13364
+E
+manacles~
+  The rusty corroded manacles hang from the walls like a punctuation mark
+emphasizing the horror of any captive's sentence.
+~
+S
+#13378
+A Bone Chilling Cell~
+  It's obvious why the door to the cell has no lock.  This room has no
+furnishings other than the manacles bolted to the walls.  There appears
+to be a darker area in one corner.
+~
+0 9 -1 10 13410 2 0 0
+D0
+~
+~
+3 0 13364
+E
+manacles~
+  The rusty corroded manacles hang from the walls like a punctuation mark
+emphasizing the horror of any captive's sentence.
+~
+E
+dark area corner~
+  It looks like somebody dug a hole in the floor.
+~
+S
+#13379
+A Cramped Dirt Tunnel~
+  This is a tight cramped dirt tunnel.  It looks like somebody actually
+tunneled their way out of the cell above.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13380
+D4
+~
+~
+0 0 13410
+S
+#13380
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13381
+D3
+~
+~
+0 0 13379
+S
+#13381
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13382
+D3
+~
+~
+0 0 13380
+S
+#13382
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13383
+D3
+~
+~
+0 0 13381
+S
+#13383
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13384
+D3
+~
+~
+0 0 13382
+S
+#13384
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13385
+D3
+~
+~
+0 0 13383
+S
+#13385
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13386
+D3
+~
+~
+0 0 13384
+S
+#13386
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13387
+D3
+~
+~
+0 0 13385
+S
+#13387
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D5
+
+~
+~
+0 0 13388
+D3
+~
+~
+0 0 13386
+S
+#13388
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13389
+D4
+
+~
+~
+0 0 13387
+S
+#13389
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13390
+D3
+~
+~
+0 0 13388
+S
+#13390
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13391
+D3
+~
+~
+0 0 13389
+S
+#13391
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13392
+D3
+~
+~
+0 0 13390
+S
+#13392
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13393
+D3
+~
+~
+0 0 13391
+S
+#13393
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13394
+D3
+~
+~
+0 0 13392
+S
+#13394
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D2
+
+~
+~
+0 0 13395
+D3
+~
+~
+0 0 13393
+S
+#13395
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13396
+D0
+
+~
+~
+0 0 13394
+S
+#13396
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13397
+D3
+~
+~
+0 0 13395
+S
+#13397
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D2
+
+~
+~
+0 0 13398
+D3
+~
+~
+0 0 13396
+S
+#13398
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13399
+D0
+
+~
+~
+0 0 13397
+S
+#13399
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13400
+D3
+~
+~
+0 0 13398
+S
+#13400
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D4
+
+~
+~
+0 0 13401
+D3
+~
+~
+0 0 13399
+S
+#13401
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13402
+D5
+
+~
+~
+0 0 13400
+S
+#13402
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13403
+D3
+~
+~
+0 0 13401
+S
+#13403
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D2
+
+~
+~
+0 0 13404
+D3
+~
+~
+0 0 13402
+S
+#13404
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13405
+D0
+
+~
+~
+0 0 13403
+S
+#13405
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+~
+~
+0 0 13406
+D3
+~
+~
+0 0 13404
+S
+#13406
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D1
+
+~
+~
+0 0 13407
+D3
+~
+~
+0 0 13405
+S
+#13407
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D3
+
+~
+~
+0 0 13406
+D0
+
+~
+~
+0 0 13408
+S
+#13408
+A Cramped Dirt Tunnel~
+  This is a tiny cramped dirt tunnel that was obviously dug by hand. 
+Somebody must really have been desperate.
+~
+0 265 0 1
+D2
+
+~
+~
+0 0 13407
+D1
+~
+~
+0 0 13409
+S
+#13409
+A Small Dirt Chamber~
+  This area is slightly larger than the tunnel.  It looks like somebody
+reached here and started digging upward.
+~
+0 777 0 2
+D3
+~
+~
+0 0 13408
+D4
+
+~
+~
+0 0 13300
+S
+#13410
+A Bone Chilling Cell~
+  It's obvious why the door to the cell has no lock.  This room has no
+furnishings other than the manacles bolted to the walls.  There appears
+to be a darker area in one corner.
+~
+0 9 0
+D0
+~
+~
+3 0 13364
+D5
+
+~
+~
+0 0 13379
+E
+manacles~
+  The rusty corroded manacles hang from the walls like a punctuation mark
+emphasizing the horror of any captives sentence.
+~
+E
+dark area corner~
+  It looks like somebody dug a hole in the floor.
+~
+S
+#13411
+Above the Tower to the North~
+  From here you can see the top of the tower is a flat surface surrounded
+by walls.
+~
+0 0 8
+D2
+
+~
+~
+0 0 13357
+D5
+
+~
+~
+0 0 13358
+S
+#13412
+Above the Tower to the East~
+  From here you can see the top of the tower is a flat surface surrounded
+by walls.
+~
+0 0 8
+D3
+
+~
+~
+0 0 13357
+D5
+
+~
+~
+0 0 13359
+S
+#13413
+Above the Tower to the South~
+  From here you can see the top of the tower is a flat surface surrounded
+by walls.
+~
+0 0 8
+D0
+
+~
+~
+0 0 13357
+D5
+
+~
+~
+0 0 13361
+S
+#13414
+Above the Tower to the West~
+  From here you can see the top of the tower is a flat surface surrounded
+by walls.
+~
+0 0 8
+D1
+
+~
+~
+0 0 13357
+D5
+
+~
+~
+0 0 13360
+S
+#LAYOUT
+13300 1 389 1500 439 1550
+13301 1 414 1301 464 1351
+13302 1 189 1300 239 1350
+13303 -3 989 300 1039 350
+13304 -3 989 100 1039 150
+13305 -3 1189 100 1239 150
+13306 -3 1589 100 1639 150
+13307 -3 1589 300 1639 350
+13308 1 589 1300 639 1350
+13309 1 389 1100 439 1150
+13310 -3 989 300 1039 350
+13311 -3 1189 300 1239 350
+13312 -3 1389 300 1439 350
+13313 -3 1189 500 1239 550
+13314 -3 1189 700 1239 750
+13315 -3 1189 900 1239 950
+13316 -3 1189 1100 1239 1150
+13317 -2 1089 1200 1139 1250
+13318 -1 989 1300 1039 1350
+13319 -1 989 1100 1039 1150
+13320 -1 789 1300 839 1350
+13321 -1 989 1500 1039 1550
+13322 -1 1189 1300 1239 1350
+13323 -1 989 900 1039 950
+13324 -1 589 1300 639 1350
+13325 -1 989 1700 1039 1750
+13326 -1 1389 1300 1439 1350
+13327 1 1739 100 1789 150
+13328 1 1789 100 1839 150
+13329 1 1839 100 1889 150
+13330 1 1889 100 1939 150
+13331 -2 1089 600 1139 650
+13332 -1 989 700 1039 750
+13333 -1 789 700 839 750
+13334 -1 989 900 1039 950
+13335 -1 1189 700 1239 750
+13336 -1 989 500 1039 550
+13337 -2 1089 400 1139 450
+13338 -2 889 400 939 450
+13339 2 289 1200 339 1250
+13340 -2 1089 800 1139 850
+13341 -2 1289 400 1339 450
+13342 -1 989 300 1039 350
+13343 -2 1089 400 1139 450
+13344 -2 1289 400 1339 450
+13345 0 889 800 939 850
+13346 0 689 800 739 850
+13347 0 489 800 539 850
+13348 0 489 600 539 650
+13349 0 689 600 739 650
+13350 0 889 600 939 650
+13351 0 889 800 939 850
+13352 0 889 1000 939 1050
+13353 0 689 1000 739 1050
+13354 0 489 1000 539 1050
+13355 1 389 1100 439 1150
+13356 2 289 1200 339 1250
+13357 3 189 1300 239 1350
+13358 -2 889 400 939 450
+13359 2 289 1400 339 1450
+13360 -2 1089 200 1139 250
+13361 -2 1489 400 1539 450
+13362 -4 1289 1000 1339 1050
+13363 -4 1289 1200 1339 1250
+13364 -4 1289 1400 1339 1450
+13365 -4 1289 800 1339 850
+13366 -4 1289 600 1339 650
+13367 -4 1089 1000 1139 1050
+13368 -4 889 1000 939 1050
+13369 -4 1489 1000 1539 1050
+13370 -4 1689 1000 1739 1050
+13371 -4 1689 800 1739 850
+13372 -4 1689 1200 1739 1250
+13373 -4 1489 600 1539 650
+13374 -4 1089 600 1139 650
+13375 -4 889 800 939 850
+13376 -4 889 1200 939 1250
+13377 -4 1089 1400 1139 1450
+13378 -4 1489 1400 1539 1450
+13379 1 1939 100 1989 150
+13380 1 1939 300 1989 350
+13381 1 1939 500 1989 550
+13382 1 1939 700 1989 750
+13383 1 1939 900 1989 950
+13384 1 1939 1100 1989 1150
+13385 1 1939 1300 1989 1350
+13386 1 1939 1500 1989 1550
+13387 1 1939 1700 1989 1750
+13388 0 2039 1600 2089 1650
+13389 0 2039 1800 2089 1850
+13390 0 2039 2000 2089 2050
+13391 0 2039 2200 2089 2250
+13392 0 2039 2400 2089 2450
+13393 0 2039 2600 2089 2650
+13394 0 2039 2800 2089 2850
+13395 0 2239 2800 2289 2850
+13396 0 2239 3000 2289 3050
+13397 0 2239 3200 2289 3250
+13398 0 2439 3200 2489 3250
+13399 0 2439 3400 2489 3450
+13400 0 2439 3600 2489 3650
+13401 1 2339 3700 2389 3750
+13402 1 2339 3900 2389 3950
+13403 1 2339 4100 2389 4150
+13404 1 2539 4100 2589 4150
+13405 1 2539 4300 2589 4350
+13406 1 2539 4500 2589 4550
+13407 1 2539 4700 2589 4750
+13408 1 2339 4700 2389 4750
+13409 1 2339 4900 2389 4950
+13410 2 1839 200 1889 250
+13411 3 100 1300 150 1350
+13412 3 194 1389 244 1439
+13413 3 291 1300 341 1350
+13414 3 199 1203 249 1253
+~
+#ZONE
+#13300
+Necromancers Tower~
+13410 30 2
+* AUTHOR: Scialania   Scialania@hotmail.com
+*                      The arrow slits are meant to be one way tunnels which allow missile fire from the room to the grounds below.
+*                      There is not supposed to be a key to the guard rooms.
+*                      The rooms which have a mob limit of 2 are meant to be that way.  The purpose is so that whoever is invading the tower has to fight mobs one on one.
+*                      The manacles are meant to be a major cursed item.  Devastating to anybody who wears them without checking them out first.
+*                      Room 1082 instantly teleports a person to a look alike room.  The reason for this is so that they don't see the open exit down unless they look for it.
+*
+O 0     13300     1     13319    load knocker in west part of large room
+M 0     13300     8     13321    Demon statues in 4 corners of room
+M 0     13300     8     13320
+M 0     13300     8     13319
+M 0     13300     8     13322
+*
+M 0     13304     36     13301    munchers e grounds
+M 0     13304     36     13302    munchers ne grounds
+M 0     13304     36     13303    munchers nw grounds
+M 0     13304     36     13306    munchers sw grounds
+M 0     13304     36     13307    munchers s grounds
+M 0     13304     36     13308    munchers se grounds
+M 0     13304     36     13309    munchers tower base e
+M 0     13304     36     13310    munchers tower base n
+M 0     13304     36     13312    munchers tower base s
+M 0     13304     36     13311    munchers tower base x 3
+M 0     13304     36     13311    munchers tower base x 3
+M 0     13304     36     13311    munchers tower base x 3
+M 0     13304     36     13305    munchers w grounds x 3
+M 0     13304     36     13305    munchers w grounds x 3
+M 0     13304     36     13305    munchers w grounds x 3
+*
+M 0     13305     12     13305    washers west grounds
+M 0     13305     12     13307    washers south grounds
+M 0     13305     12     13303    washers north grounds
+M 0     13305     12     13301    washers east grounds
+*
+M 0     13301     8     13346    Loading the necro zombies. Total limit 8.  One per room.
+M 0     13301     8     13353
+M 0     13301     8     13352
+M 0     13301     8     13351
+M 0     13301     8     13350
+M 0     13301     8     13349
+M 0     13301     8     13348
+M 0     13301     8     13347
+*
+M 0     13308     4     13333    Armored horror guards x 4
+M 0     13308     4     13334
+M 0     13308     4     13335
+M 0     13308     4     13336
+*
+M 0     13306     1     13376    Loading the victim in his cell.
+E 1     13304     3     7    Equipping victim with manacles in all 3 body locations.
+E 2     13304     3     14
+E 3     13304     3     15
+*                      Manacle effects are blind, curse, and silence
+*
+M 0     13302     1     13354    Loading the greater zombie.
+E 1     13301     5     5    Equipping the greater zombie with the flaming armor.
+*
+M 0     13303     1     13355    Loading the necromancer.
+E 1     13302     5     1    Equipping the necromancer with his ring.
+E 2     13303     5     11    Equipping the necromancer with his cloak.
+G 3     13305     1          Giving the necromancer his finger bone key.
+*
+M 0     13307     1     13409    Loading the forlorn skeleton
+E 1     13306     5     17    Equipping the skeleton with his sharpened spoon.
+E 2     13307     5     12    Equipping the skeleton with his holy tabard.
+*                      Weapon spell is remove curse
+*
+D 0     13332     0     1    close guard room doors
+D 0     13332     3     1
+D 0     13332     2     1
+D 0     13332     1     1
+D 0     13333     2     1
+D 0     13335     0     1
+D 0     13336     1     1
+D 0     13334     3     1
+*
+D 0     13345     0     2    Close and lock door to path of dead.
+D 0     13346     2     2
+*
+D 0     13355     4     2    Closing and locking secret door on tower top.
+D 0     13356     5     2
+S

@@ -434,13 +434,15 @@ A
 38 15
 A
 57 3
+L
+7
 #4351
 axe battle battleaxe~
 a battle axe~
 A battle axe lies here.
 ~
 ~
-5 64 8193 105
+5 64 8193 617
 0 1 10 5
 15 2000 1000
 A
@@ -449,6 +451,8 @@ A
 57 2
 A
 57 32
+L
+10
 #4352
 mace~
 a mace~
@@ -460,6 +464,8 @@ A mace lies here.
 1 2000 1000
 A
 40 1
+L
+8
 #4353
 flail~
 a flail~
@@ -471,6 +477,8 @@ A flail lies here.
 1 600 300
 A
 40 1
+L
+8
 #4354
 mace morningstar~
 a morningstar~
@@ -480,6 +488,8 @@ A morningstar lies here.
 5 64 8193 97
 0 2 6 6
 15 60 10
+L
+10
 #4355
 bracelet silver~
 a glinting silver bracelet~
@@ -491,6 +501,8 @@ A glinting hoop of silvery metal is here.
 5 5000 1500
 A
 17 -5
+L
+5
 #4356
 sword small~
 a small sword~
@@ -500,6 +512,8 @@ A small sword lies here.
 5 0 8193 0
 0 1 6 1
 4 80 10
+L
+1
 #4357
 sword long~
 a long sword~
@@ -513,6 +527,8 @@ A
 57 29
 A
 57 1
+L
+1
 #4358
 battle axe~
 a battle axe~
@@ -526,24 +542,30 @@ A
 57 2
 A
 57 32
+L
+1
 #4359
 breast plate breastplate~
 a breastplate~
 A breastplate is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 7 7 0 0
 32 2000 250
+L
+1
 #4360
 chain mail shirt~
 a chain mail shirt~
 A chain mail shirt is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 5 5 0 0
 16 450 60
+L
+1
 #4361
 shield wooden~
 a shield~
@@ -553,6 +575,8 @@ A small wooden shield is lying on the ground.
 9 0 513 65
 5 5 0 0
 3 50 10
+L
+1
 #4362
 jacket tough leather~
 a leather jacket~
@@ -562,33 +586,41 @@ A tough leather jacket is lying on the ground.
 9 0 9 65
 1 1 0 0
 6 30 5
+L
+1
 #4363
 jacket scale mail~
 a scale mail jacket~
 A scale mail jacket is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 4 4 0 0
 28 250 40
+L
+1
 #4364
 bronze plate breastplate~
 a bronze breastplate~
 A bronze breastplate is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 6 6 0 0
 29 550 75
+L
+1
 #4365
 helmet bronze~
 a bronze helmet~
 A bronze helmet is lying on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 5 5 0 0
 4 150 20
+L
+1
 #4366
 cap leather~
 a leather cap~
@@ -598,24 +630,30 @@ A leather cap is lying on the ground.
 9 0 17 65
 1 1 0 0
 2 5 1
+L
+1
 #4367
 steel helm~
 a steel helm~
 A steel helm is lying here on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 7 7 0 0
 8 500 70
+L
+1
 #4368
 chain helm~
 a chain helm~
 A chain helm is lying here on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 5 5 0 0
 5 100 15
+L
+1
 #4369
 helm leather~
 a leather helm~
@@ -625,15 +663,19 @@ A leather helm is lying on the ground.
 9 0 17 65
 1 1 0 0
 3 50 8
+L
+1
 #4370
 leggings bronze~
 a pair of bronze leggings~
 A pair of bronze leggings is lying on the ground.
 ~
 ~
-9 0 33 73
+9 0 33 585
 6 6 0 0
 4 100 16
+L
+1
 #4371
 pants leather~
 a pair of leather pants~
@@ -643,24 +685,30 @@ A pair of leather pants is lying on the ground.
 9 0 33 0
 1 1 0 0
 2 5 1
+L
+1
 #4372
 plate leggings~
 a pair of plate leggings~
 A pair of plate leggings is lying here on the ground.
 ~
 ~
-9 0 33 73
+9 0 33 585
 7 7 0 0
 8 500 70
+L
+1
 #4373
 chain leggings~
 a pair of chain leggings~
 A pair of chain leggings is lying here on the ground.
 ~
 ~
-9 0 33 73
+9 0 33 585
 5 5 0 0
 3 50 8
+L
+1
 #4374
 pants studded leather~
 a pair of studded leather pants~
@@ -670,15 +718,19 @@ A pair of studded leather pants is lying on the ground.
 9 0 33 65
 3 3 0 0
 3 50 8
+L
+1
 #4375
 sleeves bronze~
 a pair of bronze sleeves~
 A pair of bronze sleeves is lying on the ground.
 ~
 ~
-9 0 257 73
+9 0 257 585
 6 6 0 0
 4 100 16
+L
+1
 #4376
 sleeves leather~
 a pair of leather sleeves~
@@ -688,24 +740,30 @@ A pair of leather sleeves is lying on the ground.
 9 0 257 65
 1 1 0 0
 2 5 1
+L
+1
 #4377
 sleeves chain~
 a pair of chain sleeves~
 A pair of chain sleeves is lying on the ground.
 ~
 ~
-9 0 257 73
+9 0 257 585
 5 5 0 0
 3 50 7
+L
+1
 #4378
 sleeves plate~
 a pair of plate sleeves~
 A pair of plate sleeves is lying here.
 ~
 ~
-9 0 257 73
+9 0 257 585
 7 7 0 0
 8 500 70
+L
+1
 #4379
 sleeves studded leather~
 a pair of sleeves~
@@ -715,6 +773,8 @@ A pair of studded leather sleeves is lying on the ground.
 9 0 257 65
 3 3 0 0
 3 50 8
+L
+1
 #4380
 two two-handed sword~
 a two-handed sword~
@@ -724,6 +784,8 @@ A two-handed sword lies here.
 5 536870912 8193 0
 0 3 5 3
 30 850 150
+L
+1
 #4381
 morning star morningstar~
 a morningstar~
@@ -733,6 +795,8 @@ A small spiked metal ball connected to a rod by links of chain lies here.
 5 0 8193 0
 0 2 6 6
 5 200 50
+L
+1
 #4382
 awl pike awl-pike~
 an awl-pike~
@@ -742,6 +806,8 @@ An awl-pike lies here.
 5 536870912 8193 0
 0 1 12 1
 3 500 100
+L
+1
 #4383
 bardiche~
 a bardiche~
@@ -751,6 +817,8 @@ A bardiche lies here.
 5 536870912 8193 0
 0 2 6 1
 4 600 110
+L
+1
 #4384
 bec corbin~
 a bec de corbine~
@@ -760,6 +828,8 @@ A bec de corbine lies here.
 5 536870912 8193 0
 0 1 8 1
 3 160 50
+L
+1
 #4385
 fauchard~
 a fauchard~
@@ -769,6 +839,8 @@ A fauchard lies here.
 5 0 8193 0
 0 1 8 1
 3 100 20
+L
+1
 #4386
 glaive~
 a glaive~
@@ -778,6 +850,8 @@ A glaive lies here.
 5 536870912 8193 0
 0 1 10 5
 3 120 20
+L
+1
 #4387
 guisarme~
 a guisarme~
@@ -787,6 +861,8 @@ A guisarme lies here.
 5 536870912 8193 0
 0 2 4 4
 4 100 20
+L
+1
 #4388
 sickle~
 a sickle~
@@ -796,6 +872,8 @@ A sickle lies here.
 5 0 8193 0
 0 1 4 3
 1 50 10
+L
+1
 #4389
 bastard two sword~
 a two-handed bastard sword~
@@ -805,6 +883,8 @@ A two-handed bastard sword lies here.
 5 536870912 8193 0
 0 2 8 0
 18 1000 400
+L
+1
 #4390
 rapier~
 a rapier~
@@ -814,33 +894,41 @@ A rapier lies here.
 5 0 8193 0
 0 2 7 3
 10 1000 300
+L
+8
 #4391
 banded mail~
 a suit of banded mail~
 A suit of banded mail lies here.
 ~
 ~
-9 0 9 73
+9 0 9 585
 8 8 0 0
 25 4000 800
+L
+5
 #4392
 brigandine~
 a suit of brigandine~
 A suit of brigandine lies here.
 ~
 ~
-9 0 9 73
+9 0 9 585
 7 7 0 0
 20 2400 420
+L
+5
 #4393
 field plate~
 a suit of field plate~
 A suit of field plate lies here.
 ~
 ~
-9 0 9 73
+9 0 9 585
 12 12 0 0
 28 8000 1000
+L
+8
 #4394
 splintmail splint mail~
 a suit of splintmail~
@@ -854,6 +942,8 @@ A
 34 -10
 A
 35 -10
+L
+1
 #4395
 splinted shield~
 a splinted shield~
@@ -863,6 +953,8 @@ A splinted shield lies here.
 9 0 513 0
 10 10 0 0
 8 75 17
+L
+6
 #4396
 buckler shield~
 a buckler~
@@ -874,6 +966,8 @@ A buckler lies here.
 6 1000 500
 A
 17 -10
+L
+10
 #4397
 jacket leather~
 a leather jacket~
@@ -883,6 +977,8 @@ A leather jacket lies here.
 9 0 9 0
 2 2 0 0
 6 30 5
+L
+1
 #4398
 sleeves leather~
 a pair of leather sleeves~
@@ -892,6 +988,8 @@ A pair of leather sleeves lies here.
 9 0 257 0
 1 1 0 0
 2 5 1
+L
+1
 #4399
 studded leather jacket~
 a studded leather jacket~
@@ -901,6 +999,8 @@ A studded leather jacket lies here.
 9 0 9 65
 3 3 0 0
 10 150 20
+L
+1
 #4400
 studded leather sleeves~
 a pair of studded leather sleeves~
@@ -910,6 +1010,8 @@ A pair of studded leather sleeves lies here.
 9 0 257 65
 4 4 0 0
 3 50 8
+L
+1
 #4401
 studded leather pants~
 a pair of studded leather pants~
@@ -919,6 +1021,8 @@ A pair of studded leather pants lies here.
 9 0 33 65
 4 4 0 0
 3 50 8
+L
+1
 #4402
 leather shield~
 a leather shield~
@@ -928,17 +1032,21 @@ A leather shield lies here.
 9 0 513 0
 6 6 0 0
 3 50 10
+L
+1
 #4403
 helmet metal~
 a metal helmet~
 A metal helmet in here.
 ~
 ~
-9 0 16401 73
+9 0 16401 585
 7 7 0 0
 10 5000 1000
 A
 25 -2
+L
+15
 #4404
 longsword commoner~
 a commoner's longsword~
@@ -956,6 +1064,8 @@ A
 57 29
 A
 57 1
+L
+10
 #4405
 longsword noble~
 a noble's longsword~
@@ -971,6 +1081,8 @@ A
 57 29
 A
 57 1
+L
+12
 #4406
 leggings iron~
 a set of iron leggings~
@@ -984,15 +1096,19 @@ A
 18 3
 A
 2 3
+L
+35
 #4407
 shield large~
 a large round shield~
 A large round shield has been left here.
 ~
 ~
-9 0 513 73
+9 0 513 585
 15 15 0 0
 10 100 8
+L
+1
 #4408
 short sword of speed~
 a short sword of speed~
@@ -1006,6 +1122,8 @@ A
 18 3
 A
 2 1
+L
+10
 #4409
 dwarven hammer~
 a hammer~
@@ -1015,6 +1133,8 @@ There is a dwarven hammer laying here.
 5 0 8193 0
 0 1 9 6
 3 1750 375
+L
+1
 #4410
 mace large~
 the large mace~
@@ -1026,6 +1146,8 @@ A large mace lies here.
 10 1000 200
 A
 19 2
+L
+10
 #4411
 mace small~
 the small mace~
@@ -1037,35 +1159,43 @@ crush~
 6 600 100
 A
 19 1
+L
+5
 #4412
 helmet large~
 a large helmet~
 There is a large helmet on the floor.
 ~
 ~
-9 64 17 73
+9 64 17 585
 15 15 0 0
 5 1000 500
+L
+10
 #4413
 plates leg~
 some leg plates~
 On the floor you see some leg plates.
 ~
 ~
-9 325 33 1610612843
+9 325 33 1610613355
 15 15 0 0
 10 12500 5000
+L
+5
 #4414
 spiked helm~
 a spiked helm~
 A helm with a large spike in the top is abandoned here.
 ~
 ~
-9 0 17 107
+9 0 17 619
 10 10 0 0
 8 3500 1000
 A
 19 1
+L
+1
 #4415
 drow chain shirt~
 a drow chain shirt~
@@ -1077,50 +1207,60 @@ A drow chain shirt lies here.
 5 8000 2000
 A
 17 -10
+L
+6
 #4416
 plate armor~
 a suit of full platemail~
 A suit of full platemail rusts quietly on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 10 10 0 0
 50 11000 9575
 A
 14 -40
+L
+1
 #4417
 scalemail sleeves~
 scalemail sleeves~
 A pair of scalemail sleeves are here.
 ~
 ~
-9 0 257 73
+9 0 257 585
 5 5 0 0
 10 200 30
 A
 14 -5
+L
+1
 #4418
 scalemail leggings~
 scalemail leggings~
 A pair of scalemail leggings are here.
 ~
 ~
-9 0 33 73
+9 0 33 585
 5 5 0 0
 10 300 40
 A
 14 -5
+L
+1
 #4419
 shield chartreuse rose~
 the shield of the chartreuse rose~
 The shield of the chartreuse rose is collecting dust here.
 ~
 ~
-9 0 513 2684354633
+9 0 513 2684355145
 8 8 0 0
 5 5000 800
 A
 17 -20
+L
+10
 #4420
 bone sword~
 a bone sword~
@@ -1130,42 +1270,52 @@ A two handed bone sword is lying on the ground.
 5 0 8193 0
 0 2 5 7
 17 4560 2355
+L
+1
 #4421
 metal plate breast~
 a metal breast plate~
 A metal breast plate is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 7 7 0 0
 32 2000 250
+L
+1
 #4422
 leggings metal~
 a pair of metal leggings~
 A pair of metal leggings are lying here on the ground.
 ~
 ~
-9 0 33 73
+9 0 33 585
 7 7 0 0
 8 500 70
+L
+1
 #4423
 metal sleeves~
 a pair of metal sleeves~
 A pair of metal sleeves are lying here.
 ~
 ~
-9 0 257 73
+9 0 257 585
 7 7 0 0
 8 500 70
+L
+1
 #4424
 shield blue iron~
 blue-tinted iron shield~
 A large, blue-tinted iron shield has been left here.
 ~
 ~
-9 0 513 73
+9 0 513 585
 15 15 0 0
 10 100 8
+L
+1
 #4425
 axe large~
 a large axe~
@@ -1183,6 +1333,8 @@ A
 57 2
 A
 57 32
+L
+10
 #4426
 spear long~
 a long spear~
@@ -1192,13 +1344,15 @@ A spear lies thrown on the ground here.
 5 0 8193 0
 0 2 5 13
 10 300 980
+L
+1
 #4427
 metallic shield~
 a metallic shield~
 A metallic shield has been dropped here.
 ~
 ~
-9 33554432 513 73
+9 33554432 513 585
 5 5 0 0
 6 6000 3000
 A
@@ -1207,6 +1361,8 @@ A
 24 -2
 A
 17 -30
+L
+20
 #4428
 collar dog~
 collar~
@@ -1220,6 +1376,8 @@ A
 17 -10
 A
 40 1
+L
+15
 #4429
 sticky spider web~
 the sticky spider web~
@@ -1236,6 +1394,8 @@ inside.  The corpses look like those of troglodytes, tunnel rats, and
 adventurers like yourselves.  You might be able to pull a couple of them
 out.
 ~
+L
+1
 #4430
 troglodyte corpse~
 the drained troglodyte corpse~
@@ -1245,6 +1405,8 @@ There is a corpse of a troglodyte here.
 15 0 1 0
 150 0 -1 0
 80 1 1
+L
+1
 #4431
 elf corpse~
 the corpse of an elven adventurer~
@@ -1254,6 +1416,8 @@ An elven adventurer's corpse, covered with bite marks, is here.
 15 0 1 0
 200 0 -1 0
 100 1 1
+L
+1
 #4432
 mahogany bow~
 a strong mahogany bow~
@@ -1265,6 +1429,8 @@ A solid bow made of mahogany lies here.
 11 1000 750
 A
 18 1
+L
+5
 #4433
 apron~
 the cook's apron~
@@ -1272,11 +1438,13 @@ A checkered cook's apron is here.
 ~
 It is an apron. It has grease stains on it, and smells bad.
 ~
-11 0 12 511
+11 0 12 1023
 2 2 0 0
 3 0 -1
 A
 1 12
+L
+1
 #4434
 pot black iron~
 a huge black iron pot~
@@ -1287,6 +1455,8 @@ It is hot, and covered with scratches. It must be two inches thick!
 15 0 0 0
 4000 0 -1 0
 700 500 500
+L
+1
 #4435
 brown liquid~
 some murky brown liquid~
@@ -1296,6 +1466,8 @@ Some murky brown liquid.
 12 0 0 0
 0 0 0 0
 50 1 1
+L
+1
 #4436
 paladin shield antique~
 an antique golden shield~
@@ -1309,6 +1481,8 @@ A
 4 1
 A
 25 1
+L
+8
 #4437
 skull cave fisher~
 a beaten up cave fisher skull~
@@ -1320,17 +1494,21 @@ The beaten up skull of a cave fisher hangs from a peg on the wall here.
 30 1000 1000
 A
 27 512
+L
+1
 #4438
 ball sphere crystal~
 a small crystal sphere~
 There is a small crystal sphere here, glowing brightly.
 ~
 ~
-1 65 81921 1610612750
+1 65 81921 1610613694
 0 0 -1 0
 2 5000 3000
 A
 29 33554432
+L
+5
 #4439
 cart small~
 the small wooden cart~
@@ -1340,6 +1518,8 @@ A small wooden cart is here.
 15 0 1 0
 1000 0 0 0
 500 1 -1
+L
+1
 #4440
 sword broken greatsword~
 a broken greatsword~
@@ -1349,6 +1529,8 @@ One half of a broken greatsword lies here on the floor.
 5 536870912 8193 0
 0 1 3 3
 3 100 100
+L
+1
 #4441
 helmet dull grey~
 a dull grey helmet~
@@ -1360,6 +1542,8 @@ A dull grey helmet rests here, surveying the room.
 8 1000 500
 A
 29 1
+L
+1
 #4442
 case trophy~
 the trophy case~
@@ -1369,6 +1553,8 @@ A large trophy case is here.
 15 0 0 0
 250 13 4443 0
 0 0 0
+L
+1
 #4443
 key bone~
 a small bone~
@@ -1378,6 +1564,8 @@ A very small bone rests here, almost unnoticeably.
 18 32 16385 0
 1 0 0 0
 1 0 -1
+L
+1
 #4444
 quarter staff quarterstaff~
 a quarterstaff~
@@ -1387,6 +1575,8 @@ A solid quarterstaff, finely cut, is sitting here.
 5 0 8193 0
 0 1 6 7
 3 45 20
+L
+1
 #4445
 boots sneaking~
 boots of sneaking~
@@ -1400,6 +1590,8 @@ A
 34 3
 A
 35 1
+L
+1
 #ROOMS
 #4351
 Ancient Road~

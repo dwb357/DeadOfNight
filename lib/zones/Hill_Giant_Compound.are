@@ -545,6 +545,8 @@ A loaf of pipeweed bread arouses your hunger.
 19 0 1 0
 24 0 0 0
 1 13 2
+L
+1
 #3902
 boots worn~
 a pair of old boots~
@@ -556,6 +558,8 @@ A pair of old boots are here, they look very comfortable
 2 3500 900
 A
 14 15
+L
+8
 #3903
 sword long~
 a long sword~
@@ -569,6 +573,8 @@ A
 57 1
 A
 57 29
+L
+1
 #3904
 bag~
 a bag~
@@ -581,14 +587,16 @@ A small bag is lying here.
 L
 1
 #3905
-breast plate~
-a breast plate~
-A breast plate is lying on the ground.
+breast plate breasplate~
+a breastplate~
+A breastplate is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 7 7 0 0
 32 2000 250
+L
+1
 #3906
 potion healing golden~
 a golden potion~
@@ -598,42 +606,52 @@ A small golden potion rests here.
 10 64 16385 0
 12 15 -1 -1
 1 5500 950
+L
+1
 #3907
 steel helm~
 a steel helm~
 A steel helm is lying here on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 7 7 0 0
 8 500 70
+L
+1
 #3908
 plate leggings~
 a pair of plate leggings~
 A pair of plate leggings is lying here on the ground.
 ~
 ~
-9 0 33 73
+9 0 33 585
 7 7 0 0
 8 500 70
+L
+1
 #3909
 sleeves plate~
 a pair of plate sleeves~
 A pair of plate sleeves is lying here.
 ~
 ~
-9 0 257 73
+9 0 257 585
 7 7 0 0
 8 500 70
+L
+1
 #3910
 two two-handed sword~
 a two-handed sword~
 A two-handed sword lies here
 ~
 ~
-5 536870912 8193 73
+5 536870912 8193 585
 0 3 5 3
 30 850 150
+L
+8
 #3911
 padded leather boots~
 a pair of padded leather boots~
@@ -643,6 +661,8 @@ A pair of padded leather boots lies here.
 9 0 65 0
 12 12 0 0
 2 10 2
+L
+1
 #3912
 treasure~
 a huge treasure~
@@ -652,15 +672,19 @@ Your eyes fall upon a large mound of coins.
 20 0 1 0
 30000 0 0 0
 1 30000 0
+L
+1
 #3913
 shield large~
 a large round shield~
 A large round shield has been left here.
 ~
 ~
-9 0 513 73
+9 0 513 585
 15 15 0 0
 10 100 8
+L
+10
 #3914
 silver key~
 the silver key~
@@ -670,6 +694,8 @@ The silver key lies here shining brightly.
 18 1 1 0
 15 0 0 0
 4 0 -1
+L
+1
 #3915
 chest silver~
 a silver chest~
@@ -690,6 +716,8 @@ A very large bronze key lies on the ground here.
 18 0 1 0
 0 0 0 0
 10 0 -1
+L
+1
 #3917
 giant key chain~
 a ring of giant keys~
@@ -699,6 +727,8 @@ A large ring of giant keys lies on the ground here.
 18 0 1 0
 0 0 0 0
 20 0 -1
+L
+1
 #3918
 bone key~
 a large bone shaped into a strange key~
@@ -708,6 +738,8 @@ A bone shaped into a key lies on the ground.
 18 0 1 0
 0 0 0 0
 2 0 -1
+L
+1
 #3919
 giant club~
 the giant club~
@@ -717,6 +749,8 @@ A giant's club lies here.
 5 536870912 8193 0
 0 2 6 7
 30 800 200
+L
+1
 #3920
 giant two handed sword~
 a giant two handed sword~
@@ -728,6 +762,8 @@ A very large two-handed sword lies here.
 30 24000 24000
 A
 40 2
+L
+9
 #3921
 giant hide armor~
 a giant's hide armor~
@@ -737,6 +773,8 @@ A large hide from some type of large creature is lying in a pile here.
 9 0 9 65
 6 6 0 0
 25 500 250
+L
+1
 #3922
 blue dragon scale shirt~
 a shirt of blue dragon scale armor~
@@ -775,7 +813,7 @@ a cloak of protection~
 A grey cloak lies in a pile on the ground here.
 ~
 ~
-11 65 9 958
+11 65 1033 958
 0 0 0 0
 1 20000 50000
 A
@@ -797,6 +835,8 @@ A
 40 2
 A
 25 2
+L
+22
 #3926
 runed dagger~
 a runed dagger~

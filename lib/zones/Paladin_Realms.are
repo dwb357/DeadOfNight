@@ -199,6 +199,8 @@ A crystal key lies here in the dirt.
 18 256 16385 0
 25056 0 0 0
 1 1 -1
+L
+1
 #3151
 silvery key~
 a silvery key~
@@ -208,6 +210,8 @@ A silvery key lies here in the dirt.
 18 256 16385 0
 2 0 0 0
 1 0 -1
+L
+1
 #3152
 emerald key~
 an emerald key~
@@ -217,6 +221,8 @@ An emerald key lies here in the dirt.
 18 0 16385 0
 2 0 0 0
 1 1 -1
+L
+1
 #3153
 diamond key~
 a diamond key~
@@ -226,6 +232,8 @@ A diamond key lies here in the dirt.
 18 0 16385 0
 2 0 0 0
 1 1 -1
+L
+1
 #3154
 treasure gold~
 a treasure~
@@ -235,6 +243,8 @@ A small treasure is here.
 20 0 1 0
 50000 0 0 0
 1 0 -1
+L
+1
 #ROOMS
 #3150
 An Arched Entryway~
@@ -382,6 +392,7 @@ seeking the enlightenment from this sect's most trained holy warrior.
 ~
 78 8 0
 D0
+
 ~
 ~
 0 -1 3156
@@ -390,6 +401,7 @@ D2
 ~
 0 -1 3158
 D5
+
 ~
 altar~
 37 3151 3172
@@ -444,6 +456,7 @@ D1
 ~
 0 -1 3159
 D3
+
 ~
 door huge ornate~
 37 3151 3161
@@ -458,10 +471,12 @@ Knights left among them.
 ~
 78 8 0
 D1
+
 ~
 door huge ornate~
 37 3151 3160
 D5
+
 ~
 throne crystal~
 37 3152 3162
@@ -475,10 +490,12 @@ magical light seems to radiate from the walls as you enter.
 ~
 78 8 0
 D3
+
 ~
 ~
 0 -1 3163
 D4
+
 ~
 throne crystal~
 37 3152 3161
@@ -497,6 +514,7 @@ D1
 ~
 0 -1 3162
 D5
+
 ~
 rug large~
 37 3153 3164
@@ -698,8 +716,8 @@ S
 3154 2 100 800 150 850
 3155 2 100 1000 150 1050
 3156 2 100 1200 150 1250
-3157 2 300 1200 350 1250
-3158 2 500 1200 550 1250
+3157 2 299 1200 349 1250
+3158 2 499 1200 549 1250
 3159 2 500 1000 550 1050
 3160 2 500 800 550 850
 3161 2 500 600 550 650

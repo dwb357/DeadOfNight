@@ -538,7 +538,7 @@ F
 #OBJECTS
 #3550
 talonus sword~
-the Sword of Talonus~
+the sword of Talonus~
 A magical sword lies here!
 ~
 ~
@@ -571,6 +571,8 @@ A key inscribed in Arabic lays here.
 18 1 16385 0
 2 0 0 0
 1 1 -1
+L
+1
 #3553
 tower key~
 a key~
@@ -580,6 +582,8 @@ A large black key lies on the ground
 18 1 16385 2147483664
 2 0 0 0
 1 1 -1
+L
+1
 #3554
 treasure coins~
 a fabulous treasure~
@@ -589,6 +593,8 @@ A fabulous treasure lies on the floor!
 20 0 1 0
 50000 0 0 0
 1 0 0
+L
+1
 #3555
 talonus key~
 a shimmering key~
@@ -598,6 +604,8 @@ A shimmering, black key lies next to the ground.
 18 0 16385 0
 2 0 0 0
 1 1 -1
+L
+1
 #3556
 small key iron~
 a small iron key~
@@ -607,6 +615,8 @@ A small iron key looks like it could fit about anything.
 18 4 1 0
 2 0 0 0
 1 1 -1
+L
+1
 #3557
 key cell~
 a cell key~
@@ -616,6 +626,8 @@ A large iron key waits patiently on its ring.
 18 4 1 0
 0 0 0 0
 1 1 -1
+L
+1
 #3558
 cloth pouch~
 a cloth pouch~
@@ -645,6 +657,8 @@ leather pouch coin~
   It's some pieces of fine leather sewed together to make a drawstring
 pouch.  Rather simple, really.
 ~
+L
+1
 #3560
 coins gold treasure~
 some coins~
@@ -654,6 +668,8 @@ A small pile of coins has been dropped here.
 20 0 1 0
 7500 0 0 0
 0 0 0
+L
+1
 #3561
 veil silk~
 a silken veil~

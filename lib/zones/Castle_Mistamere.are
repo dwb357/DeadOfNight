@@ -226,6 +226,8 @@ statue shepherd~
   The statue of a shepherd says 'Beware of the trapdoor in the locked
 room...'
 ~
+L
+1
 #3452
 a glowing gland~
 a glowing gland~
@@ -235,6 +237,8 @@ There is something half covered in dirt here, giving off light.
 1 0 81921 0
 0 0 168 0
 2 50 100
+L
+1
 #3453
 axe large~
 a large axe~
@@ -253,7 +257,7 @@ A
 A
 57 32
 L
-18
+12
 #3454
 gem moonstone~
 a small moonstone~
@@ -263,6 +267,8 @@ A moonstone lies at your feet, it's white with a pale blue aura.
 8 0 1 0
 0 0 0 0
 1 500 500
+L
+1
 #3455
 gem jasper~
 a small jasper stone~
@@ -272,6 +278,8 @@ A small stone has been set here, it is pitch black with streaks of dark blue.
 8 0 1 0
 0 0 0 0
 1 1000 1000
+L
+1
 #3456
 altar large~
 a large altar of Set~
@@ -281,6 +289,8 @@ An altar is here, above it on the wall is an invocation to Set.
 15 0 0 0
 400 5 -1 0
 500 0 0
+L
+1
 #3457
 potion cure critic black~
 a small black vial~
@@ -290,6 +300,8 @@ A small black vial stands here at your feet.
 10 0 1 0
 10 15 1 -1
 2 1362 900
+L
+1
 #3458
 sword short~
 a short sword~
@@ -314,6 +326,8 @@ A spear lies thrown on the ground here.
 5 0 8193 65
 0 2 5 13
 10 300 980
+L
+1
 #3460
 key large rusted~
 a large rusted key~
@@ -323,6 +337,8 @@ A rusted key is lying on the ground.
 18 0 16385 0
 0 0 0 0
 1 0 -1
+L
+1
 #ROOMS
 #3450
 The Rolling Hills~

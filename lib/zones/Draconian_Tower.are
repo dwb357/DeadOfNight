@@ -403,6 +403,8 @@ A barbed spear has been left here.
 5 0 8193 0
 0 2 4 13
 15 8000 8000
+L
+5
 #4801
 dagger silver~
 a silver dagger~
@@ -414,6 +416,8 @@ A silver dagger is lying here.
 10 1000 1000
 A
 57 3
+L
+1
 #4802
 knife tooth dragon~
 a dragon's tooth knife~
@@ -431,7 +435,7 @@ A
 A
 57 3
 L
-43
+30
 #4803
 bracelet dragon~
 a dragon-skin bracelet~
@@ -460,6 +464,8 @@ A
 17 -4
 A
 5 -1
+L
+1
 #4805
 treasure coins~
 a huge pile of coins~
@@ -469,6 +475,8 @@ A huge pile of coins
 20 0 1 0
 39000 0 0 0
 10 0 0
+L
+1
 #4806
 note~
 a note~
@@ -485,6 +493,8 @@ The note reads:
        notify me immediately.  I trust that even you can remember
        where the entrance to my quarters is.'
 ~
+L
+1
 #4807
 belt silk white~
 a white silk belt~
@@ -492,12 +502,14 @@ A white belt made of the finest silk is hanging here.
 ~
 ~
 15 65536 2049 1073741824
-150 0 -1 0
+50 0 -1 0
 2 10000 10000
 A
 17 -4
 A
 1 1
+L
+10
 #4808
 bracelet platinum~
 a platinum bracelet~
@@ -509,6 +521,8 @@ A tarnished platinum bracelet has been dropped here.
 2 50000 50000
 A
 9 15
+L
+15
 #4809
 golden holy medallion symbol~
 a holy symbol~
@@ -530,13 +544,15 @@ a plain black robe~
 A black robe is hanging on a hook on the wall.
 ~
 ~
-9 0 1025 2147483660
+9 0 1025 2147484572
 12 12 0 0
 3 50000 50000
 A
 19 2
 A
 12 -25
+L
+1
 #4811
 sword emerald~
 an emerald sword~
@@ -551,7 +567,7 @@ A
 A
 19 3
 L
-48
+25
 #4812
 club stone~
 a stone club~
@@ -561,6 +577,8 @@ A heavy looking stone club is here.
 5 0 8193 0
 0 3 5 7
 12 7500 1000
+L
+10
 #4813
 ring diamond~
 a diamond ring~
@@ -591,6 +609,8 @@ A
 40 2
 A
 17 -10
+L
+30
 #4815
 key steel~
 a steel key~
@@ -600,6 +620,8 @@ A steel key is here.
 18 0 1 0
 1 0 0 0
 1 1 -1
+L
+1
 #4816
 key ruby~
 a ruby key~
@@ -609,6 +631,8 @@ A ruby key is here.
 18 0 1 0
 2 0 0 0
 1 500 -1
+L
+1
 #4817
 key grey~
 a grey key~
@@ -618,6 +642,8 @@ A grey key is here.
 18 0 1 0
 1 0 0 0
 1 1 -1
+L
+1
 #4818
 key stone~
 a stone key~
@@ -627,6 +653,8 @@ A stone key is here.
 18 0 1 0
 2 0 0 0
 1 1 -1
+L
+1
 #4819
 key black~
 a black key~
@@ -636,6 +664,8 @@ A black key is here.
 18 0 1 0
 1 0 0 0
 1 1 -1
+L
+1
 #4820
 key platinum~
 a platinum key~
@@ -645,6 +675,8 @@ A platinum key is here.
 18 0 1 0
 2 0 0 0
 1 1 -1
+L
+1
 #4821
 shield crested~
 a crested shield~
@@ -658,6 +690,8 @@ A
 5 1
 A
 1 -1
+L
+1
 #4822
 wand golden~
 a golden wand~
@@ -667,6 +701,8 @@ A golden wand has been dropped here.
 3 1 16385 0
 25 5 5 42
 5 10000 1000
+L
+15
 #4823
 wand silver~
 a silver wand~
@@ -676,6 +712,8 @@ A silver wand gleams in the dust.
 3 1 16385 0
 25 3 3 28
 5 10000 1000
+L
+15
 #4824
 staff oak dragon~
 a dragon staff~
@@ -685,6 +723,8 @@ A powerful oak staff has been left here.
 1 1 81921 0
 0 0 -1 0
 5 10000 3000
+L
+1
 #4825
 mail scale~
 some scale mail~
@@ -707,6 +747,8 @@ You notice the faint outline of a staff.
 4 65 16385 2147483648
 30 3 3 25
 25 75000 500
+L
+20
 #4827
 potion cure critic cyan~
 a cyan potion~
@@ -716,6 +758,8 @@ A small cyan potion has been left here.
 10 0 1 0
 30 15 15 -1
 1 40000 100
+L
+15
 #4828
 potion blindness rupture magenta~
 a magenta potion~
@@ -725,6 +769,8 @@ A magenta potion.
 10 128 1 0
 30 4 27 -1
 1 2000 100
+L
+15
 #4829
 sandals old~
 some moth-eaten sandals~
@@ -749,6 +795,8 @@ A pair of spiked gauntlets are here.
 5 50000 5000
 A
 1 1
+L
+10
 #4831
 scimitar golden~
 a golden scimitar~
@@ -792,6 +840,8 @@ A
 2 2
 A
 5 -1
+L
+10
 #4834
 helm dragon~
 a helm of dragon kind~
@@ -805,6 +855,8 @@ A
 13 10
 A
 12 -40
+L
+1
 #4835
 fur cloak~
 a fur cloak~
@@ -816,6 +868,8 @@ A large mound of fur is lying here.
 10 15000 5000
 A
 5 1
+L
+10
 #4836
 leggings dragon scale~
 a pair of dragon scale leggings~
@@ -825,6 +879,8 @@ A pair of dragon scale leggings are lying on the ground.
 9 0 33 0
 15 15 0 0
 15 35000 8000
+L
+9
 #4837
 sleeves dragon scale~
 a set of dragon scale sleeves~
@@ -836,6 +892,8 @@ A set of dragon scale sleeves is lying on the ground.
 12 30000 5000
 A
 17 -15
+L
+20
 #4838
 whip dragon tail~
 a dragon tailed whip~
@@ -860,8 +918,10 @@ A copper hammer is lying on the ground.
 5 0 8193 0
 0 3 5 7
 12 10000 1000
+L
+15
 #4840
-cloak winged~
+cloak winged dragon~
 a dragon-winged cloak~
 A dragon-winged cloak is hanging on a wall here.
 ~
@@ -882,6 +942,8 @@ A tarnished gold key is here.
 18 0 1 0
 2 0 0 0
 1 1 -1
+L
+1
 #ROOMS
 #4801
 The Tower Gates~

@@ -265,6 +265,8 @@ A black key is lying here.
 18 2 16385 0
 0 0 0 0
 1 0 -1
+L
+1
 #5701
 key white~
 a white key~
@@ -274,6 +276,8 @@ A white key is lying here.
 18 1 16385 0
 0 0 0 0
 1 0 -1
+L
+1
 #5702
 rusty shield~
 a rusty shield~
@@ -328,6 +332,8 @@ A carved key is lying here.
 18 32 16385 0
 0 0 0 0
 1 1 -1
+L
+1
 #5706
 moonblade sword~
 the moonblade~

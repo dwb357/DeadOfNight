@@ -604,6 +604,8 @@ Light shines off a small key on the ground.
 18 0 16385 0
 2 0 0 0
 1 0 -1
+L
+1
 #2570
 key frigga room~
 the key to Frigga's room~
@@ -613,6 +615,8 @@ A key with the name Frigga inscribed on it rests here.
 18 0 16385 0
 2 0 0 0
 1 0 -1
+L
+1
 #2571
 key thor room~
 the key to Thor's room~
@@ -622,6 +626,8 @@ A key with the name Thor inscribed on it rests here.
 18 0 16385 0
 2 0 0 0
 1 0 -1
+L
+1
 #2572
 key needle~
 a long needle-shaped key~
@@ -631,6 +637,8 @@ A long thin needle with a ruby on the end has been carelessly left here.
 18 0 16385 0
 2 0 0 0
 1 0 -1
+L
+1
 #2573
 red orb~
 a glowing red orb~
@@ -669,7 +677,7 @@ a pair of golden gauntlets~
 A well made pair of gauntlets are on the ground here.
 ~
 ~
-9 2 129 105
+9 2 129 617
 20 20 0 0
 5 17000 12000
 A
@@ -708,7 +716,7 @@ a bronze mace~
 A mace with a bronze head lies on the floor here.
 ~
 ~
-5 1 8193 73
+5 1 8193 585
 0 4 5 7
 7 20000 12000
 A
@@ -742,7 +750,7 @@ a double-headed axe~
 A huge axe with two heads lies here, looking quite cold.
 ~
 ~
-5 570490944 8193 67108971
+5 570490944 8193 67109483
 0 5 4 5
 22 50000 35000
 A
@@ -764,6 +772,8 @@ A vile of bubbling green liquid has been left on the ground.
 10 33554432 16385 0
 50 100 81 83
 3 10000 10000
+L
+10
 #2582
 black red cloak~
 a black and red cloak~
@@ -812,6 +822,8 @@ A branch from a tree has been left in the dust here.
 4 33554534 16385 33555204
 50 5 5 64
 6 50000 40000
+L
+35
 #2586
 golden armband~
 a golden armband~
@@ -848,7 +860,7 @@ a steel mace~
 A high quality mace has been left here.
 ~
 ~
-5 168 8193 73
+5 168 8193 585
 0 5 5 7
 8 20000 17000
 A
@@ -958,6 +970,8 @@ A small stick lies buried in the dirt here.
 3 49 16385 33555358
 50 20 20 110
 4 30000 25000
+L
+35
 #2596
 turquoise bracelet~
 a bracelet of gold and turquoise~
@@ -994,7 +1008,7 @@ the sword Avenger~
 A very well crafted sword has been carelessly abandoned in this room.
 ~
 ~
-5 33554437 8193 67108969
+5 33554437 8193 67109481
 0 6 4 3
 22 65000 50000
 A
@@ -1050,7 +1064,7 @@ a horned helm~
 A large helm with horns in it has been left here.
 ~
 ~
-9 33554437 17 33554665
+9 33554437 17 33555177
 25 25 0 0
 7 45000 40000
 A
@@ -1078,7 +1092,7 @@ the hammer Mjolnir~
 A large heavy looking hammer rests on the floor of this room.
 ~
 ~
-5 33554501 8193 134217961
+5 33554501 8193 134218473
 0 15 8 6
 40 75000 70000
 A
@@ -1091,7 +1105,7 @@ the Horn of Valhalla~
 A horn made from a walrus tusk is lying on the ground.
 ~
 ~
-3 33554449 16385 67109020
+3 33554449 16385 67109788
 50 100 100 1
 4 35000 30000
 L
@@ -1102,7 +1116,7 @@ the medallion of the Warrior~
 A medallion of large size lies hidden in the dirt.
 ~
 ~
-11 33554439 5 33554667
+11 33554439 5 33555179
 0 0 0 0
 5 45000 45000
 A
@@ -1132,7 +1146,7 @@ the sword of Odin~
 A very nice looking sword has been left on the ground.
 ~
 ~
-5 33554437 8193 134217833
+5 33554437 8193 134218345
 0 7 4 3
 20 100000 85000
 A

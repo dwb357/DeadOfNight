@@ -233,6 +233,8 @@ A key with some Scandinavian writing is lying in the dirt here.
 18 0 16385 0
 2 0 0 0
 1 0 -1
+L
+1
 #2529
 key brass~
 a brass key~
@@ -242,26 +244,32 @@ A small brass key lies hidden in the dirt.
 18 0 16385 0
 2 0 0 0
 1 0 -1
+L
+1
 #2530
 sword bastard~
 a large bastard sword~
 A large sword is leaning up against the wall.
 ~
 ~
-5 64 8193 16777321
+5 64 8193 16777833
 0 4 7 3
 10 12000 7500
 A
 40 3
+L
+25
 #2531
 staff~
 a staff with writing on it~
 A long staff with some writing on it has been left here.
 ~
 ~
-4 0 16385 205
+4 0 16385 973
 20 20 20 83
 5 15000 9000
+L
+20
 #2532
 brown fur cloak~
 a brown fur cloak~
@@ -273,6 +281,8 @@ A large brown animal skin has been left here.
 2 30000 25000
 A
 40 2
+L
+20
 #2533
 chest~
 a large chest~
@@ -282,6 +292,8 @@ A large treasure chest sits on the ground here.
 15 0 1 0
 200 15 2529 0
 16 1000 400
+L
+1
 #2534
 treasure coins~
 a huge treasure~
@@ -291,6 +303,8 @@ A huge treasure is in here.
 20 0 1 0
 100000 0 0 0
 100 0 0
+L
+1
 #2535
 jeweled crown~
 a crown covered in valuable jewels~
@@ -306,30 +320,36 @@ A
 5 1
 A
 40 1
+L
+30
 #2536
 beaded necklace black~
 a black beaded necklace~
 A black beaded necklace has been carelessly left here.
 ~
 ~
-11 104 16389 20
+11 104 16389 276
 0 0 0 0
 1 10000 6250
 A
 9 10
 A
 13 20
+L
+25
 #2537
 grey shawl~
 a large grey shawl~
 A large piece of grey cloth has been discarded in this room.
 ~
 ~
-9 0 1025 536871060
+9 0 1025 536871316
 20 20 0 0
 5 20000 14000
 A
 26 1
+L
+10
 #ROOMS
 #2528
 The Entrance To The Fjord~

@@ -185,6 +185,8 @@ A large, simple-looking iron key has been carelessly left here.
 18 0 16385 0
 8700 0 0 0
 1 1 -1
+L
+1
 #5201
 tower key~
 a mithril key~
@@ -194,6 +196,8 @@ A key made of the finest mithril has been left here.
 18 3 16385 0
 8701 0 0 0
 1 50 -1
+L
+1
 #5202
 stiehl dagger~
 the Stiehl~
@@ -217,7 +221,7 @@ the Sword of Shannara~
 A golden sword has been embedded in a block of stone.
 ~
 ~
-5 33554499 24577 1073741897
+5 33554499 24577 1073742409
 0 5 5 3
 12 80000 80000
 A
@@ -254,7 +258,7 @@ A black cloak with a red skull emblazoned on it has been discarded here.
 A
 17 -25
 L
-10
+20
 #5206
 helm skull bearers~
 a skull bearers' helm~
@@ -274,7 +278,7 @@ a druid's robe~
 A worn grey robe has been left lying on the floor.
 ~
 ~
-9 1 9 1073742604
+9 1 9 1073742748
 10 10 0 0
 3 7500 10000
 A
@@ -289,7 +293,7 @@ a druidic staff~
 A wooden staff carved with mystic runes lies here.
 ~
 ~
-5 259 8193 1073742604
+5 259 8193 1073742748
 0 3 7 4
 8 50000 50000
 A
@@ -302,7 +306,7 @@ a druid's ring~
 A ring of silver with gold runes is barely visible in the dust here.
 ~
 ~
-9 3 3 1073742604
+9 3 3 1073742748
 5 5 0 0
 1 15000 15000
 A
@@ -317,7 +321,7 @@ the book of druid history~
 A heavy leather-bound tome with mystic runes on it has been left here.
 ~
 ~
-8 33554817 16385 780
+8 33554817 16385 924
 0 0 0 0
 7 75000 75000
 A
@@ -336,7 +340,7 @@ a small blue flame~
 A small blue flame burns coolly on the ground.
 ~
 ~
-1 33620160 16385 1073742604
+1 33620160 16385 1073742748
 0 0 -1 0
 1 12000 12000
 A
@@ -353,7 +357,7 @@ a black bullwhip~
 A black coil of leather has been left behind.
 ~
 ~
-5 33554624 8193 2147483658
+5 33554624 8193 2147484202
 0 3 7 2
 6 35000 35000
 A
@@ -375,6 +379,8 @@ A
 40 -5
 A
 25 5
+L
+10
 #5214
 gate key iron~
 a gate key~

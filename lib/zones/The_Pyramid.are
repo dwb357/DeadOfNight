@@ -217,6 +217,8 @@ A roughly hewn stone key lies in the dust here.
 18 0 1 0
 0 0 0 0
 1 1000 -1
+L
+1
 #2295
 glowing key~
 a glowing key~
@@ -226,6 +228,8 @@ A glowing key emits a strange light.
 18 3 1 0
 0 0 0 0
 1 1000 -1
+L
+1
 #2296
 diamond key~
 a diamond key~
@@ -235,6 +239,8 @@ A diamond studded key has been left here.
 18 0 1 0
 0 0 0 0
 1 1000 -1
+L
+1
 #2297
 emerald key~
 an emerald key~
@@ -244,6 +250,8 @@ A gold key inlaid with emeralds has been left here.
 18 0 1 0
 0 0 0 0
 1 1000 -1
+L
+1
 #2298
 treasure gold coins~
 a huge treasure~
@@ -253,6 +261,8 @@ Your eyes fall upon a large mound of coins.
 20 0 1 0
 30000 0 0 0
 1 30000 0
+L
+1
 #2299
 bracers defense~
 a pair of bracers~
@@ -266,6 +276,8 @@ A
 17 -40
 A
 18 -1
+L
+30
 #2300
 akinra medallion~
 the medallion of Akinra~
@@ -279,6 +291,8 @@ A
 12 50
 A
 4 -1
+L
+40
 #2301
 mercury boots~
 mercury's boots~
@@ -292,6 +306,8 @@ A
 14 50
 A
 2 2
+L
+35
 #2302
 dagger slicing~
 a dagger of slicing~
@@ -307,6 +323,8 @@ A
 19 -3
 A
 57 3
+L
+5
 #2303
 coffin inner sarcophagus~
 the inner sarcophagus~
@@ -320,6 +338,8 @@ E
 coffin sarcophagus~
   Looking at Akinra's final resting place you see a small emerald lock.
 ~
+L
+1
 #2304
 coffin outer sarcophagus~
 the outer sarcophagus~
@@ -334,6 +354,8 @@ coffin sarcophagus~
   The beautiful design of this sarcophagus does not hide the small hidden
 diamond lock to your trained eye.
 ~
+L
+1
 #2305
 sapphire bracelet~
 a sapphire bracelet~
@@ -345,6 +367,8 @@ A sapphire bracelet sits here.
 10 5000 5000
 A
 25 -2
+L
+15
 #2306
 key~
 a nonexistant key~

@@ -597,7 +597,7 @@ A famous warrior's arm guards await you taking them.
 ~
 9 33554501 257 1207959651
 30 30 0 0
-20 200000 200000
+20 200000 80000
 A
 1 2
 A
@@ -612,7 +612,7 @@ the wing of Pegasus~
 The wing of Pegasus is flapping here on the ground.
 ~
 ~
-9 2 9 1107296264
+9 2 9 1107296776
 15 15 2 28
 13 66000 66000
 A
@@ -627,7 +627,7 @@ the belt of Orion~
 A glittering belt made from the stuff of stars is here.
 ~
 ~
-9 97 2049 351
+9 97 2049 863
 12 12 0 0
 18 10000 5500
 A
@@ -659,7 +659,7 @@ A fleece of Aries lies here, you can actually take it!
 ~
 9 33554753 1057 134218573
 15 15 0 0
-9 100000 75000
+9 100000 45000
 A
 13 20
 A
@@ -674,13 +674,13 @@ A horseshoe pried from a galactic bull is here.
 ~
 5 33554753 32833 65
 2 10 1 7
-20 100000 100000
+20 100000 30000
 A
 14 -15
 A
 19 6
 L
-52
+30
 #5757
 mask gemini galaxy sinister~
 the mask of Gemini~
@@ -689,22 +689,22 @@ A sinister mask woven of shadow is barely visible.
 ~
 9 33554497 17 2214592950
 10 10 0 0
-3 56444 56000
+3 56444 30000
 A
-35 40
+35 15
 A
 38 15
 A
 40 1
 L
-65
+42
 #5758
 cancer shell galaxy~
 a crab-like carapace~
 Cancer's hollow shell is resting here.
 ~
 ~
-9 67 9 33554505
+9 67 9 33555017
 30 30 0 0
 55 75000 75000
 A
@@ -715,6 +715,8 @@ A
 14 -40
 A
 47 -75
+L
+20
 #5759
 mane leo galaxy~
 leo's mane~
@@ -723,15 +725,15 @@ The mane of an immense lion is here.
 ~
 9 33554497 1037 1107296323
 15 15 0 0
-15 100000 100000
+15 100000 40000
 A
 17 -15
 A
 40 1
 A
-39 20
+39 15
 L
-45
+35
 #5760
 wig virgo galaxy blonde~
 a blonde wig of beautiful hair~
@@ -747,6 +749,8 @@ A
 27 1
 A
 3 -1
+L
+50
 #5761
 scales justice libra galaxy~
 the scales of justice~
@@ -763,7 +767,7 @@ A
 A
 5 -1
 L
-45
+30
 #5762
 sting scorpio tail galaxy~
 a wicked Scorpio's sting~
@@ -772,13 +776,13 @@ The tail of a scorpion is sitting here, deadly.
 ~
 5 33554497 24577 33554935
 0 4 4 10
-7 60000 60000
+7 60000 30000
 A
 40 3
 A
-32 35
+32 15
 L
-54
+37
 #5763
 arrow sagittarius galaxy~
 an arrow of Sagittarius~
@@ -815,7 +819,7 @@ a tremendous ram's horns~
 Capricorn's horns have been severed from the mighty ram and are here.
 ~
 ~
-9 33554497 17 16777289
+9 33554497 17 16777801
 15 15 0 0
 6 250000 250000
 A
@@ -837,6 +841,8 @@ A jug of cosmic proportions sits in a tidy corner.
 17 65 16385 16777216
 15 15 7 0
 16 1 1
+L
+1
 #5767
 tail pisces leggings galaxy~
 some leggings from Pisces~
@@ -913,7 +919,7 @@ the great dipper of the heavens~
 The great dipper is here, ready to maul things.
 ~
 ~
-5 536871168 8193 1107296329
+5 536871168 8193 1107296841
 0 3 7 7
 20 30000 20000
 A
@@ -931,6 +937,8 @@ A shoot grows here, covered with dew.
 18 0 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #5773
 summer flower key~
 a summer flower~
@@ -940,6 +948,8 @@ A flower grows here, waiting to be picked up.
 18 0 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #5774
 autumn leaf key~
 an autumn leaf~
@@ -949,6 +959,8 @@ A leaf lies here, freshly fallen from a tree.
 18 0 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #5775
 winter branch key~
 a winter branch~
@@ -958,6 +970,8 @@ A branch lies here, still covered with snow.
 18 0 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #5776
 chains andromeda galaxy~
 the chains of Andromeda~
@@ -967,6 +981,8 @@ Some chains lie on the floor.
 5 3 40961 0
 0 4 4 0
 12 75000 25000
+L
+20
 #ROOMS
 #5750
 On the Mystic Chains~

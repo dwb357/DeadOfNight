@@ -641,7 +641,7 @@ the sword of Shannara~
 An ordinary broadsword lies on the ground.
 ~
 ~
-5 33554693 8193 1140850795
+5 33554693 8193 1140851307
 0 5 6 3
 23 80000 140000
 A
@@ -663,6 +663,8 @@ A
 40 2
 A
 9 15
+L
+20
 #4652
 badge yellow fed~
 a yellow Federation badge~
@@ -674,17 +676,21 @@ A tattered piece of cloth lies in the dust.
 3 300 15000
 A
 2 2
+L
+20
 #4653
 shroud mirror~
 the Mirror Shroud~
 A black strip of cloth writhes on the ground!
 ~
 ~
-9 33554576 5 1073741832
+9 33554576 5 1073742344
 20 20 0 0
 5 2000 5000
 A
 19 3
+L
+15
 #4654
 badge red~
 a red Federation badge~
@@ -721,11 +727,13 @@ a crystal ball~
 A clear ball has been left here.
 ~
 ~
-4 0 16385 67109020
+4 0 16385 67109276
 50 20 20 66
 3 8000 16000
 A
 3 2
+L
+10
 #4657
 badge wolf fed~
 a Federation Seeker badge~
@@ -739,6 +747,8 @@ A
 13 15
 A
 12 50
+L
+60
 #4658
 sign tyrsis~
 the sign to Tyrsis~
@@ -758,6 +768,8 @@ sign~
   The sign points east towards the Federation held city of Tyrsis.  There
 is some graffiti on the sign as well.
 ~
+L
+1
 #4659
 key grate fed~
 a grate key~
@@ -767,6 +779,8 @@ A worn key lies here.
 18 65568 1 0
 1 0 0 0
 1 0 -1
+L
+1
 #4660
 key slender fed~
 a slender key~
@@ -776,6 +790,8 @@ A slender key lies here.
 18 65536 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #4661
 key translucent fed~
 a translucent key~
@@ -785,6 +801,8 @@ You think a key is nearby.
 18 65568 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #4662
 key city fed~
 the Tyrsis city key~
@@ -794,6 +812,8 @@ A very large key lies here.
 18 65536 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #4663
 key black fed~
 a twisted black key~
@@ -803,6 +823,8 @@ A twisted chunk of black metal lies here.
 18 65536 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #4664
 key rimmer fed federation~
 a mystical key~
@@ -812,6 +834,8 @@ A small chunk of metal lies here, fading in and out of existence.
 18 65536 1 0
 2 0 0 0
 1 0 -1
+L
+1
 #ROOMS
 #4653
 The Cobblestone Path~

@@ -370,6 +370,8 @@ A small golden potion rests here.
 10 64 16385 0
 12 15 -1 -1
 1 5500 950
+L
+1
 #4051
 potion healing silver~
 a silver potion~
@@ -379,6 +381,8 @@ A small silver vial rests here.
 10 64 16385 0
 12 83 -1 -1
 1 3300 500
+L
+1
 #4052
 potion healing blue~
 a blue potion~
@@ -388,6 +392,8 @@ A blue potion has been left here.
 10 64 1 0
 15 28 -1 -1
 1 1000 300
+L
+10
 #4053
 cloak purple~
 a purple cloak~
@@ -402,7 +408,7 @@ A
 A
 17 -10
 L
-30
+15
 #4054
 knife thief~
 a very sharp knife~
@@ -419,7 +425,7 @@ A
 A
 34 2
 L
-55
+30
 #4055
 hat wizard~
 a wizard's hat~
@@ -441,7 +447,7 @@ a pontiff's headdress~
 A white cone-shaped head ornament with religious symbols lies here.
 ~
 ~
-9 96 17 780
+9 96 17 924
 6 6 0 0
 5 60000 60000
 A
@@ -456,7 +462,7 @@ a black knight's visor~
 A black visor sits here.
 ~
 ~
-9 101 524289 107
+9 101 524289 619
 10 10 0 0
 5 40000 40000
 A
@@ -487,6 +493,8 @@ A bit of spider-web lies here
 13 0 16385 0
 0 0 0 0
 1 0 5
+L
+1
 #4060
 scepter iron~
 an iron scepter~
@@ -496,6 +504,8 @@ An iron scepter lies on the ground.
 1 64 81921 0
 0 0 -1 0
 10 500 150
+L
+1
 #ROOMS
 #4050
 Webbed Entrance~

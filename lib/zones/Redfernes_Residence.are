@@ -92,82 +92,98 @@ a huge bastard sword~
 There is a huge bastard sword here.
 ~
 ~
-5 69 8193 1610612843
+5 69 8193 1610613355
 0 2 8 3
 18 7000 2000
 A
 40 2
+L
+15
 #3851
 plate breast breastplate~
 a silvery breastplate~
 There is a silvery breastplate on the floor.
 ~
 ~
-9 325 9 1610612843
+9 325 9 1610613355
 15 15 0 0
 25 48000 48000
 A
 17 -20
 A
 25 -4
+L
+35
 #3852
 plates leg~
 some leg plates~
 On the floor you see some leg plates.
 ~
 ~
-9 325 33 1610612843
+9 325 33 1610613355
 15 15 0 0
 10 12500 5000
+L
+1
 #3853
 gloves paladin~
 a pair of gloves~
 You can see a pair of gloves on the floor.
 ~
 ~
-9 325 129 1610612843
+9 325 129 1610613355
 15 15 0 0
 8 4000 1000
 A
 18 1
+L
+5
 #3854
 helmet silver~
 a silvery helmet~
 The silvery helmet lies here.
 ~
 ~
-9 320 17 1610612809
+9 320 17 1610613321
 15 15 0 0
 5 9000 6000
+L
+1
 #3855
 shield rose~
 the shield of the rose~
 The shield of the rose rests on the floor.
 ~
 ~
-9 320 513 1610612809
+9 320 513 1610613321
 20 20 0 0
 10 15000 1000
 A
 25 -1
+L
+9
 #3856
 boots plated~
 a pair of heavy plated boots~
 A pair of heavy plated boots stand on the floor.
 ~
 ~
-9 320 65 1610612809
+9 320 65 1610613321
 15 15 0 0
 10 6000 4000
+L
+1
 #3857
 plates arm~
 some arm plates~
 On the floor you see some arm plates.
 ~
 ~
-9 320 257 1610612809
+9 320 257 1610613321
 15 15 0 0
 10 12500 7000
+L
+1
 #3858
 key copper~
 a copper key~

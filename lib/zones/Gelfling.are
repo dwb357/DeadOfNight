@@ -420,6 +420,8 @@ A sharpened pike made from ice lies here defrosting.
 8 3000 350
 A
 26 1
+L
+10
 #2737
 gelfling cloak~
 a gelfling cloak~
@@ -433,6 +435,8 @@ A
 25 -1
 A
 17 -5
+L
+15
 #2738
 yellow tulip~
 a yellow tulip~
@@ -444,6 +448,8 @@ A beautiful yellow tulip wilts on the ground.
 1 300 100
 A
 35 1
+L
+1
 #2739
 red tulip~
 a red tulip~
@@ -455,6 +461,8 @@ A beautiful red tulip wilts on the ground.
 1 300 100
 A
 33 1
+L
+1
 #2740
 blue tulip~
 a blue tulip~
@@ -466,6 +474,8 @@ A beautiful blue tulip wilts on the ground.
 1 300 100
 A
 36 1
+L
+1
 #2741
 black tulip~
 a black tulip~
@@ -477,17 +487,21 @@ A beautiful black tulip wilts on the ground.
 1 500 200
 A
 13 5
+L
+5
 #2742
 gelfling snow boots~
 a pair of gelfling snow boots~
 A sturdy pair of snow boots lean upon a nearby wall.
 ~
 ~
-9 0 65 8
+9 0 65 520
 5 5 0 0
 3 1200 600
 A
 17 -7
+L
+5
 #2743
 bechemel hide~
 a bechemel hide~
@@ -499,6 +513,8 @@ A tough hide with midnight striping lies in a pile on the floor.
 3 1700 375
 A
 17 -5
+L
+5
 #2744
 pied piper flute~
 Haag's Pied Piper flute~
@@ -508,15 +524,19 @@ A pristine silver flute skips around happily!
 25 4 16385 0
 2 4 4 0
 1 3000 2000
+L
+1
 #2745
 feathery body armor~
 a suit of feathery body armor~
 A suit of feathery body armor has been abandoned here.
 ~
 ~
-9 0 9 73
+9 0 9 585
 9 9 0 0
 10 3000 450
+L
+1
 #2746
 feathery trinket~
 a feathery trinket~
@@ -530,6 +550,8 @@ A
 17 -3
 A
 25 -1
+L
+12
 #ROOMS
 #2736
 A Huge Slide~

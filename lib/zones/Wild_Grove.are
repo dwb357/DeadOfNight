@@ -206,6 +206,8 @@ A recently eviscerated deer is here.
 15 0 1 0
 35 0 -1 0
 21 100 1
+L
+1
 #3030
 royal jelly potion~
 some royal jelly~
@@ -215,17 +217,21 @@ A lump of royal jelly sits here.   It looks good!
 10 0 16385 0
 30 15 15 39
 4 6000 6000
+L
+20
 #3031
 stag horn antler~
 the stag horn~
 The antler from a great stag lies here.
 ~
 ~
-5 256 8193 536871004
+5 256 8193 536871772
 0 3 6 11
 10 7500 6000
 A
 5 1
+L
+10
 #3032
 skin hide bear bearskin~
 a bear skin~
@@ -241,6 +247,8 @@ A
 3 -1
 A
 4 -1
+L
+1
 #3033
 belt mist band~
 a misty band~
@@ -250,6 +258,8 @@ Odd; there is a hoop of mist just hovering here.
 9 32 2049 0
 15 15 0 0
 1 15000 8500
+L
+1
 #ROOMS
 #3029
 On a Wooded Path~

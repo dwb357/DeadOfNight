@@ -804,6 +804,8 @@ ankh~
   This key has an unusual ankh shape.  You know it is for use in the
 skexie palace. It is pretty large and heavy.
 ~
+L
+1
 #2651
 skexie headdress~
 a Skexie Headdress~
@@ -843,13 +845,15 @@ A glorious pile of orange silk has been trampled into the mud
 5 10000 5500
 A
 17 -20
+L
+12
 #2654
 spiked helm~
 a spiked helm~
 A helm with a large spike in the top is abandoned here
 ~
 ~
-9 0 17 107
+9 0 17 619
 10 10 0 0
 8 3500 1000
 A
@@ -910,13 +914,15 @@ L
 20
 #2659
 skexie palace key~
-the Skexie Palace key~
+the skexie palace key~
 The key to the skexie palace is stuck in the mud.
 ~
 ~
 18 0 16385 0
 1 0 0 0
 5 3000 -1
+L
+1
 #ROOMS
 #2650
 On an Ancient Path~

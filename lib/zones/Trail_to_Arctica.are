@@ -413,6 +413,8 @@ A beer bottle has been left here.
 17 0 1 0
 8 8 1 0
 9 20 10
+L
+1
 #2451
 bread~
 a loaf of bread~
@@ -422,6 +424,8 @@ A loaf of bread has been left here.
 19 0 1 0
 12 0 0 0
 1 10 5
+L
+1
 #2452
 silver key~
 the silver key~
@@ -431,6 +435,8 @@ The silver key lies here shining brightly.
 18 1 1 0
 15 0 0 0
 4 0 -1
+L
+1
 #2453
 harpoon~
 a large harpoon~
@@ -440,6 +446,8 @@ The large harpoon has been left here.
 5 0 8193 0
 0 3 6 11
 20 500 200
+L
+15
 #2454
 chest silver~
 a silver chest~
@@ -449,6 +457,8 @@ A silver chest stands in the middle of the room.
 15 0 0 0
 100 15 2452 0
 18 100 3000
+L
+1
 #2455
 stole fox~
 a white fox stole~
@@ -458,6 +468,8 @@ A long flowing white fox stole.
 9 33554432 5 0
 1 1 0 0
 40 10000 50000
+L
+1
 #2456
 coronet~
 a diamond studded coronet~
@@ -467,15 +479,19 @@ A very ornate gold and diamond coronet.
 9 1 17 0
 1 1 0 0
 10 10000 10000
+L
+1
 #2457
 gown ice~
-an Icy Gown~
-A long, blue, Icy Gown.
+an icy gown~
+A long, blue, icy gown.
 ~
 ~
 9 1 9 0
 15 15 0 0
 20 10000 10000
+L
+1
 #2458
 coins gold~
 a big pile of gold coins~
@@ -485,6 +501,8 @@ A big pile of gold coins is lying here.
 20 0 1 0
 50000 0 0 0
 50 0 0
+L
+1
 #2459
 neon oakley blades~
 a pair of Oakley Blades~
@@ -494,6 +512,8 @@ A kickin' pair of Oakley sunglasses
 9 0 524289 0
 1 1 0 0
 5 100 1000
+L
+1
 #2460
 sword short~
 a short sword~
@@ -505,6 +525,8 @@ There lies a short sword.
 4 80 10
 A
 40 1
+L
+5
 #ROOMS
 #2450
 Forest Trail~

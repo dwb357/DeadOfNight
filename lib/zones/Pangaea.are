@@ -1076,7 +1076,7 @@ some bronze leggings~
 Bright shiny bronze leggings lie here.
 ~
 ~
-9 4 33 73
+9 4 33 585
 6 6 0 0
 5 100 0
 L
@@ -1087,7 +1087,7 @@ some bronze arms~
 Bright shiny bronze arms lie here.
 ~
 ~
-9 4 257 73
+9 4 257 585
 6 6 0 0
 5 100 0
 L
@@ -1098,7 +1098,7 @@ a bronze helm~
 A bright shiny bronze helm lies here.
 ~
 ~
-9 4 17 73
+9 4 17 585
 6 6 0 0
 5 100 0
 L
@@ -1109,7 +1109,7 @@ the bronze plate~
 Bright shiny bronze plate lies here.
 ~
 ~
-9 4 9 73
+9 4 9 585
 8 8 0 0
 25 500 0
 L
@@ -1276,9 +1276,11 @@ a pike~
 An 18' pike is leaning against the wall.
 ~
 ~
-5 536870916 8193 107
+5 536870916 8193 619
 0 3 8 11
 20 2000 0
+L
+1
 #3727
 pangaea map~
 a map of Pangaea~
@@ -1362,6 +1364,8 @@ A silver key worn with age lies on the ground.
 18 4 16385 0
 0 0 0 0
 1 0 0
+L
+1
 #3731
 harp lowbie~
 a small wooden harp~
@@ -1417,6 +1421,8 @@ Goddess Contest against Kyara and Stormy.  Her worthy followers were:
 Boom, Treg, Sielow, Peaches, Doren, Bhaal, Andy, Juke, Vaylnn, Predator,
 Nifty, Falco, Soloman, Bri, Kelyn, Mathias, Nyron, and Varkhohs."
 ~
+L
+1
 #ROOMS
 #3700
 The Main Pangaea Gate~

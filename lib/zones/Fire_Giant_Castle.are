@@ -172,6 +172,8 @@ Your eyes fall upon a large mound of coins.
 20 0 1 0
 30000 0 0 0
 1 30000 0
+L
+1
 #5601
 regal robe~
 a regal robe~
@@ -186,7 +188,7 @@ A
 A
 26 2
 L
-43
+25
 #5602
 crimson cloak~
 a crimson cloak~
@@ -231,7 +233,7 @@ A
 A
 40 1
 L
-23
+18
 #5605
 flaming greatsword~
 a flaming greatsword~
@@ -245,14 +247,16 @@ A
 40 2
 A
 1 -1
+L
+11
 #5606
 flaming two battle axe~
 a flaming, two-handed battle axe~
 A huge battle axe rests here.
 ~
 ~
-5 570425347 8193 107
-0 13 5 3
+5 570425347 8193 619
+0 4 5 3
 17 30000 45000
 A
 1 2
@@ -262,6 +266,8 @@ A
 57 2
 A
 57 32
+L
+15
 #5607
 skull ring~
 a skull ring~
@@ -276,7 +282,7 @@ A
 A
 17 10
 L
-34
+21
 #5608
 unholy mace~
 an unholy mace~
@@ -290,6 +296,8 @@ A
 40 2
 A
 4 -1
+L
+18
 #5609
 scarab death pendant~
 the scarab of death~
@@ -303,13 +311,15 @@ A
 40 -10
 A
 3 -8
+L
+1
 #5610
 great axe~
 a great axe~
 A very large axe lies here.
 ~
 ~
-5 0 8193 107
+5 0 8193 619
 0 1 12 5
 15 10000 7000
 A
@@ -318,6 +328,8 @@ A
 57 2
 A
 57 32
+L
+12
 #5611
 sword flame tongue~
 the Flame Tongue~
@@ -331,6 +343,8 @@ A
 40 1
 A
 3 -1
+L
+16
 #ROOMS
 #5600
 Charred Stairwell~

@@ -270,6 +270,8 @@ A small white potion rests here.
 10 64 16385 0
 12 43 -1 -1
 1 1800 950
+L
+1
 #3070
 potion healing golden~
 a golden potion~
@@ -279,6 +281,8 @@ A small golden potion rests here.
 10 64 16385 0
 12 15 -1 -1
 1 5500 950
+L
+1
 #3071
 potion healing silver~
 a silver potion~
@@ -288,6 +292,8 @@ A small silver vial rests here.
 10 64 16385 0
 12 83 -1 -1
 1 3300 500
+L
+1
 #3072
 potion strength hazel~
 a hazel potion~
@@ -297,6 +303,8 @@ A hazel potion has been left here.
 10 64 1 0
 15 39 -1 -1
 1 1000 300
+L
+1
 #3073
 scepter iron~
 an iron scepter~
@@ -306,6 +314,8 @@ An iron scepter lies on the ground.
 1 64 81921 0
 0 0 -1 0
 10 500 150
+L
+1
 #3074
 ring iron~
 an iron ring~
@@ -319,6 +329,8 @@ A
 25 1
 A
 17 -10
+L
+4
 #ROOMS
 #3069
 A Narrow Trail through the Deep, Dark Forest~

@@ -195,6 +195,8 @@ A wand has carelessly been left here.
 3 64 16385 958
 7 25 25 109
 2 31600 31600
+L
+15
 #2185
 cloak minor distortion~
 a cloak of minor distortion~
@@ -219,6 +221,8 @@ A bracelet barely catches your eye.
 1 8000 4000
 A
 40 1
+L
+8
 #2187
 potion white cure poison~
 a white potion~
@@ -228,6 +232,8 @@ A small white potion rests here.
 10 64 16385 0
 12 43 -1 -1
 1 1800 950
+L
+1
 #2188
 potion healing golden~
 a golden potion~
@@ -237,6 +243,8 @@ A small golden potion rests here.
 10 64 16385 0
 12 15 -1 -1
 1 5500 950
+L
+1
 #2189
 potion healing silver~
 a silver potion~
@@ -246,6 +254,8 @@ A small silver vial rests here.
 10 64 16385 0
 12 83 -1 -1
 1 3300 500
+L
+1
 #2190
 longsword commoner~
 a commoner's longsword~
@@ -263,6 +273,8 @@ A
 57 1
 A
 57 29
+L
+10
 #2191
 longsword noble~
 a noble's longsword~
@@ -278,6 +290,8 @@ A
 57 1
 A
 57 29
+L
+15
 #2192
 whip snake two-headed~
 a snake headed whip~
@@ -293,6 +307,8 @@ A
 19 1
 A
 57 29
+L
+12
 #2193
 whip snake three-headed~
 a snake headed whip~
@@ -306,6 +322,8 @@ A
 40 2
 A
 57 29
+L
+20
 #2194
 whip snake four-headed~
 a snake headed whip~
@@ -319,6 +337,8 @@ A
 40 2
 A
 57 29
+L
+25
 #2195
 longsword black~
 a black longsword~
@@ -326,7 +346,7 @@ A black longsword has been carelessly left here.
 ~
 slash~
 5 65 8193 65
-0 1 8 3
+0 3 8 3
 5 10250 5400
 A
 40 3
@@ -334,6 +354,8 @@ A
 57 29
 A
 57 1
+L
+25
 #2196
 whip snake five-headed~
 a snake headed whip~
@@ -349,6 +371,8 @@ A
 3 -1
 A
 57 29
+L
+20
 #2197
 whip snake six-headed~
 a snake headed whip~
@@ -364,28 +388,34 @@ A
 3 -2
 A
 57 29
+L
+25
 #2198
 bracers iron~
 a pair of bracers~
 A pair of bracers has been dropped here.
 ~
 ~
-9 65 257 73
+9 65 257 585
 1 1 0 0
 3 2000 500
 A
 17 -10
+L
+10
 #2199
 gauntlets iron~
 a pair of gauntlets~
 A pair of gauntlets has been dropped.
 ~
 ~
-9 70 129 107
+9 70 129 619
 5 5 0 0
 2 5000 2500
 A
 1 3
+L
+30
 #2200
 wand lightning blue silver~
 a silvery blue wand~
@@ -395,6 +425,8 @@ A silvery blue wand has been dropped in the dirt.
 3 33554497 16385 958
 6 10 10 25
 1 80000 40000
+L
+10
 #2201
 helmet helm~
 a small helmet~
@@ -406,6 +438,8 @@ A small helmet lies up against a rock.
 5 48000 48000
 A
 3 3
+L
+30
 #2202
 hat green~
 a small bright green hat~
@@ -419,6 +453,8 @@ A
 13 -5
 A
 17 -10
+L
+10
 #2203
 black onyx key~
 a black onyx key~
@@ -432,6 +468,8 @@ E
 black onyx key~
 It's just a black onyx key, you moron.
 ~
+L
+1
 #ROOMS
 #2184
 City Entrance~
@@ -1370,7 +1408,7 @@ S
 ~
 #ZONE
 #900
-Drow city~
+Drow City~
 2237 30 2
 M 0     2184     15     2206    goblin slave
 M 0     2184     15     2206    goblin slave

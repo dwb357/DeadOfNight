@@ -476,28 +476,32 @@ A silver holy symbol lies here on the ground.
 4 0 16385 0
 45 10 10 23
 1 0 5
+L
+35
 #5351
 staff red oak~
 a red oak staff~
 A staff has carelessly been left here.
 ~
 ~
-4 64 16385 780
+4 64 16385 924
 12 10 10 5
 5 8000 4000
+L
+1
 #5352
 cloak minor distortion~
 a cloak of minor distortion~
 A cloak of distortion shimmers in front of you.
 ~
 ~
-9 0 5 780
+9 0 5 924
 7 7 0 0
 2 48500 34200
 A
 17 -30
 L
-30
+20
 #5353
 mithril axe~
 a mithril axe~
@@ -524,15 +528,19 @@ A small golden potion rests here.
 10 64 16385 0
 12 15 -1 -1
 1 5500 950
+L
+1
 #5355
 plate leggings~
 a pair of plate leggings~
 A pair of plate leggings are lying here on the ground.
 ~
 ~
-9 0 33 73
+9 0 33 585
 7 7 0 0
 8 500 70
+L
+1
 #5356
 potion fly crystal clear~
 a crystal clear potion~
@@ -542,6 +550,8 @@ a crystal clear potion lies here.
 10 64 16385 0
 10 69 -1 -1
 1 3000 950
+L
+1
 #5357
 bone leg~
 a large leg bone~
@@ -551,6 +561,8 @@ crush~
 5 0 8193 0
 0 1 4 7
 5 150 60
+L
+1
 #5358
 wand lightning blue silver~
 a silvery blue wand~
@@ -560,6 +572,8 @@ A silvery blue wand has been dropped in the dirt.
 3 33554497 16385 958
 6 10 10 25
 1 80000 40000
+L
+1
 #5359
 arm rotted~
 a rotten arm~
@@ -569,6 +583,8 @@ A rotted arm floats lazily by your feet.
 19 0 1 0
 50 0 0 1
 20 0 0
+L
+1
 #5360
 potion blue~
 a blue potion~
@@ -578,15 +594,19 @@ A blue potion has been left here.
 10 64 1 0
 15 28 -1 -1
 1 1000 300
+L
+5
 #5361
 shield large~
 a large round shield~
 A large round shield has been left here.
 ~
 ~
-9 0 513 73
+9 0 513 585
 15 15 0 0
 10 100 8
+L
+5
 #5362
 skull white~
 a strange, white skull~
@@ -598,6 +618,8 @@ A strange, white skull lies on the floor looking at you.
 30 5000 2500
 A
 2 -4
+L
+1
 #5363
 bone glass~
 a bone~
@@ -607,6 +629,8 @@ There is a glass-like bone lying here.
 5 0 24577 0
 0 1 4 7
 5 2 300
+L
+1
 #5364
 body half eaten half-eaten~
 a half-eaten body~
@@ -616,6 +640,8 @@ A half-eaten body is here, looking very messy.
 15 0 1 0
 100 0 -1 0
 50 0 100
+L
+1
 #5365
 gem pulsing~
 a pulsing gem~
@@ -625,6 +651,8 @@ A gem pulsing with power lies here.
 1 67 81921 536870912
 0 0 -1 0
 1 8000 500
+L
+1
 #5366
 spear stone~
 a stone spear~
@@ -639,14 +667,14 @@ A
 A
 18 1
 L
-30
+15
 #5367
 stone sword~
 a stone sword~
 A sword crafted of stone lies here.
 ~
 ~
-5 0 8193 107
+5 0 8193 619
 0 2 8 3
 20 45004 45004
 A
@@ -656,14 +684,14 @@ A
 A
 18 -3
 L
-34
+18
 #5368
 crystal blade~
 the crystal blade~
 A blade made from sharp crystal lies here, unclaimed.
 ~
 ~
-5 33554498 8193 2147483755
+5 33554498 8193 2147484267
 0 3 6 3
 24 40000 40000
 A
@@ -673,14 +701,14 @@ A
 A
 13 15
 L
-55
+35
 #5369
 skull helm~
 the skull helm~
 A helmet fashioned from a human skull lies here.
 ~
 ~
-9 33554496 17 2684354633
+9 33554496 17 2684355145
 6 6 0 0
 2 12000 15000
 A
@@ -713,6 +741,8 @@ A vial of red slime rests on the ground here.
 10 0 16385 0
 15 83 85 -1
 1 2500 1000
+L
+1
 #5372
 mold dust~
 mold dust~
@@ -722,6 +752,8 @@ A small pile of mold dust sits here, waiting to be collected.
 4 32 16385 0
 20 1 1 38
 1 1000 1000
+L
+1
 #5373
 claws margoyle~
 the margoyle claws~
@@ -736,7 +768,7 @@ A
 A
 40 1
 L
-30
+10
 #5374
 potion shield stone skin smoky~
 a smoky potion~
@@ -746,15 +778,19 @@ A smoky potion sits here.
 10 64 16385 0
 40 1 73 92
 1 20000 5000
+L
+25
 #5375
 pain wand~
 the wand of pain~
 A wand engraved with runes of pain lies here.
 ~
 ~
-3 66 16385 2147484428
+3 66 16385 2147484572
 40 20 20 67
 1 40000 19000
+L
+25
 #5376
 potion sanc heal glowing~
 a glowing potion~
@@ -764,6 +800,8 @@ A glowing potion rests here.
 10 65601 16385 0
 20 36 28 -1
 1 25000 6000
+L
+10
 #5377
 armband mystic~
 the mystic armband~
@@ -788,6 +826,8 @@ An old, gnarled staff sits here.
 4 82 16385 536871870
 40 3 3 94
 1 20000 10000
+L
+25
 #5379
 potion fireshield blistering red~
 a blistering red-hot potion~
@@ -797,6 +837,8 @@ A vial of blistering red-hot liquid lies here, abandoned.
 10 33554496 1 0
 30 81 -1 -1
 1 40000 40000
+L
+25
 #5380
 ice pike~
 an ice pike~
@@ -809,7 +851,7 @@ A sharpened pike made from ice lies here defrosting.
 A
 26 1
 L
-32
+15
 #5381
 skull~
 a skull~
@@ -819,6 +861,8 @@ A skull lies on the ground here
 12 0 16385 0
 0 0 0 0
 5 0 0
+L
+1
 #5382
 drow long sword longsword~
 a drow longsword~
@@ -835,7 +879,7 @@ A
 A
 57 29
 L
-43
+22
 #5383
 drow chain shirt~
 a drow chain shirt~
@@ -858,6 +902,8 @@ A pair of drow chain gauntlets lies here
 9 64 129 65
 8 8 0 0
 5 6000 1500
+L
+3
 #5385
 crystal sword~
 the crystal sword~
@@ -871,6 +917,8 @@ A
 18 -2
 A
 19 2
+L
+10
 #5386
 flesh food~
 human flesh~
@@ -880,6 +928,8 @@ Some bits of human flesh are rotting on the floor here.
 19 0 1 0
 3 0 0 0
 1 0 0
+L
+1
 #5387
 bone sword~
 a bone sword~
@@ -889,15 +939,19 @@ A two-handed bone sword is lying on the ground.
 5 536870912 8193 99
 0 2 5 7
 17 4560 2355
+L
+6
 #5388
 helm metal~
 a metal helm~
 A metal helm is lying here on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 7 7 0 0
 8 500 70
+L
+1
 #5389
 ring opal~
 an opal ring~
@@ -920,6 +974,8 @@ An elven adventurer's corpse, covered with bite marks, is here.
 15 0 1 0
 200 0 -1 0
 100 23222 1565
+L
+1
 #5391
 skeleton troglodyte~
 the troglodyte skeleton~
@@ -929,6 +985,8 @@ A troglodyte skeleton is lying here.
 15 0 1 0
 60 0 0 0
 10 1 1
+L
+1
 #5392
 bones broken pile~
 a pile of broken bones~
@@ -938,6 +996,8 @@ A collection of broken bones from past meals lies here.
 15 0 0 0
 50 0 0 0
 20 1 1
+L
+1
 #5393
 potion cure critic chartreuse~
 a chartreuse potion~
@@ -947,6 +1007,8 @@ A chartreuse potion is sitting here.
 10 64 16385 0
 15 15 3 1
 2 7900 1000
+L
+1
 #5394
 corpses pile~
 a pile of corpses~
@@ -956,6 +1018,8 @@ A pile of bloody mutilated corpses lie here rotting.
 12 0 0 0
 0 0 0 0
 100 1 -1
+L
+1
 #ROOMS
 #5350
 Cavern Mouth~

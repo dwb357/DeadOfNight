@@ -1002,6 +1002,8 @@ A runed key of dwarven making lies in the dust here.
 18 65 16385 0
 2 0 0 0
 1 0 -1
+L
+1
 #3252
 eye raven~
 a raven's eye~
@@ -1013,6 +1015,8 @@ The raven eye has been discarded here.
 2 5000 5000
 A
 29 33554432
+L
+15
 #3253
 belt gold silver ~
 a gold and silver belt~
@@ -1024,6 +1028,8 @@ A fine belt has been carelessly left here.
 6 8000 1500
 A
 5 1
+L
+10
 #3254
 cloak sky blue~
 a sky blue cloak~
@@ -1045,11 +1051,13 @@ a strange orb~
 A strange glowing orb lies here.
 ~
 ~
-1 67 81921 260
+1 67 81921 404
 0 0 -1 0
 2 5000 1000
 A
 4 1
+L
+10
 #3256
 staff redwood~
 a polished redwood staff~
@@ -1061,6 +1069,8 @@ A polished redwood staff has been left lying on the ground.
 4 6000 2500
 A
 14 20
+L
+10
 #3257
 cloak dwarven~
 a dwarven cloak~
@@ -1072,6 +1082,8 @@ A dwarven cloak has been discarded here.
 5 5000 5000
 A
 17 -10
+L
+8
 #3258
 treasure coins gold~
 a small treasure~
@@ -1081,6 +1093,8 @@ A small treasure
 20 0 1 0
 40000 0 0 0
 5 0 0
+L
+1
 #3259
 boots leather~
 a pair of leather boots~
@@ -1092,6 +1106,8 @@ A well-crafted pair of leather boots are here.
 3 3000 1000
 A
 2 1
+L
+7
 #3260
 pitchfork~
 a pitchfork~
@@ -1103,6 +1119,8 @@ A rusty pitchfork lies on the ground here.
 5 2000 500
 A
 40 1
+L
+10
 #3261
 short dagger~
 a short dagger~
@@ -1116,6 +1134,8 @@ A
 40 1
 A
 57 3
+L
+10
 #3262
 beer keg~
 a keg of beer~
@@ -1125,6 +1145,8 @@ A keg of beer has been left here.
 17 0 1 0
 40 20 1 0
 30 500 50
+L
+1
 #3263
 barrel mead~
 a barrel of mead~
@@ -1134,6 +1156,8 @@ A barrel of mead has been left here.
 17 0 1 0
 35 15 3 0
 25 600 80
+L
+1
 #3264
 wineskin wine skin~
 a wineskin~
@@ -1143,6 +1167,8 @@ A wineskin has been left lying here.
 17 0 1 0
 10 10 2 0
 11 200 25
+L
+1
 #3265
 bread loaf ~
 a loaf of bread~
@@ -1152,6 +1178,8 @@ A loaf of bread has been dropped here.
 19 0 1 0
 12 0 0 0
 1 20 5
+L
+1
 #3266
 egg ~
 an egg~
@@ -1161,6 +1189,8 @@ An egg has been left here.
 19 0 1 0
 6 0 0 0
 1 20 5
+L
+1
 #3267
 seed cake~
 a seed cake~
@@ -1170,6 +1200,8 @@ A tasty seed cake has been left here.
 19 0 1 0
 12 0 0 0
 2 40 10
+L
+1
 #3268
 hoard coins gold~
 a hoard of gold~
@@ -1179,6 +1211,8 @@ A hoard of gold
 20 0 1 0
 50000 0 0 0
 10 0 0
+L
+1
 #3269
 orcrist sword~
 Orcrist the elven sword~
@@ -1226,6 +1260,8 @@ A large key of stone is lying in the dust here.
 18 0 16385 0
 2 0 0 0
 1 0 -1
+L
+1
 #3272
 ale barrel~
 a barrel of ale~
@@ -1235,6 +1271,8 @@ A barrel of ale sits on the floor in the corner.
 17 0 1 0
 40 20 3 0
 30 500 50
+L
+1
 #3273
 bread loaf~
 a loaf of bread~
@@ -1244,6 +1282,8 @@ A loaf of bread has been dropped here.
 19 0 1 0
 12 0 0 0
 1 20 5
+L
+1
 #3274
 cheese~
 a round of aged cheese~
@@ -1253,6 +1293,8 @@ A large round of well-aged cheese has been left here.
 19 0 1 0
 12 0 0 0
 1 20 5
+L
+1
 #3275
 gnarled staff~
 a gnarled staff~
@@ -1266,6 +1308,8 @@ A
 40 5
 A
 30 57
+L
+40
 #3276
 silver shirt~
 a woven shirt of silver~
@@ -1279,6 +1323,8 @@ A
 40 1
 A
 17 -10
+L
+20
 #3277
 electrum ring band~
 a band of electrum~
@@ -1292,6 +1338,8 @@ A
 3 2
 A
 4 2
+L
+30
 #3278
 amulet crystal~
 a crystal amulet~
@@ -1305,6 +1353,8 @@ A
 12 25
 A
 40 1
+L
+30
 #3279
 herb healing~
 a herb of healing~
@@ -1316,6 +1366,8 @@ A strange looking herb lies on the ground here.
 2 2000 1000
 A
 31 28
+L
+1
 #3280
 shield alloy~
 a grey alloy shield~
@@ -1329,6 +1381,8 @@ A
 17 -20
 A
 40 2
+L
+18
 #3281
 cloak resistance~
 a cloak of resistance~
@@ -1344,6 +1398,8 @@ A
 26 2
 A
 26 128
+L
+30
 #3282
 key wood~
 a key of carved wood~
@@ -1353,6 +1409,8 @@ An intricately carved key of wood lies in the dust here.
 18 32 16385 0
 2 0 0 0
 1 10 -1
+L
+1
 #ROOMS
 #3250
 A Road~

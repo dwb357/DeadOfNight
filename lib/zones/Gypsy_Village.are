@@ -572,7 +572,7 @@ a pair of bronze sleeves~
 A pair of bronze sleeves is lying on the ground.
 ~
 ~
-9 0 257 73
+9 0 257 585
 6 6 0 0
 4 100 16
 L
@@ -605,7 +605,7 @@ a suit of banded mail~
 A suit of banded mail lies here.
 ~
 ~
-9 0 9 73
+9 0 9 585
 8 8 0 0
 25 4000 800
 L
@@ -616,7 +616,7 @@ a suit of ringmail~
 A suit of ringmail lies here.
 ~
 ~
-9 0 9 73
+9 0 9 585
 5 5 0 0
 6 200 100
 A
@@ -752,13 +752,15 @@ slash~
 7 4000 1000
 A
 40 2
+L
+10
 #3225
 turban red glowing~
 a glowing red turban~
 A glowing red turban lies in a heap on the ground.
 ~
 ~
-9 65 17 12
+9 65 17 924
 10 0 0 0
 5 15000 20000
 A
@@ -771,7 +773,7 @@ a gypsy medallion~
 A medallion of gypsy origin has been discarded here.
 ~
 ~
-12 33554496 16389 107
+12 33554496 16389 619
 0 0 0 0
 1 10000 40000
 A
@@ -799,6 +801,8 @@ life.  Nothing can be seen through it but a swirling grey mist.
 ~
 P
 range_gate -in 9750 9821
+L
+1
 #ROOMS
 #3200
 Southern Entrance to the Gypsy Village~

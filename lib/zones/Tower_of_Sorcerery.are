@@ -1312,6 +1312,8 @@ An intricately carved key has been left here.
 1 10000 -1
 A
 24 -1
+L
+1
 #4951
 cloak brown~
 a brown cloak~
@@ -1325,6 +1327,8 @@ A
 17 -5
 A
 24 -1
+L
+10
 #4952
 chameleon poncho~
 a chameleon poncho~
@@ -1336,6 +1340,8 @@ Some multicolored cloth is on the ground here.
 4 15000 5000
 A
 35 5
+L
+5
 #4953
 boots worn~
 a pair of old boots~
@@ -1347,6 +1353,8 @@ A pair of old boots are here; they look very comfortable.
 2 3500 900
 A
 14 15
+L
+10
 #4954
 ring seashell~
 a seashell ring~
@@ -1358,6 +1366,8 @@ A small seashell has been left here.
 2 6500 1100
 A
 29 2048
+L
+25
 #4955
 backpack leather pack~
 a leather backpack~
@@ -1367,6 +1377,8 @@ A leather backpack is here.
 15 0 131073 0
 750 0 -1 0
 9 750 50
+L
+1
 #4956
 scroll blue~
 a scroll written on blue paper~
@@ -1376,6 +1388,8 @@ A blue scroll has been left here.
 2 64 1 0
 50 24 -1 -1
 1 20000 15000
+L
+30
 #4957
 staff black~
 a black staff~
@@ -1385,6 +1399,8 @@ A black staff is leaning against the wall here.
 4 64 16385 0
 18 2 2 2
 5 500 50
+L
+5
 #4958
 flute golden~
 a golden flute~
@@ -1394,6 +1410,8 @@ A golden flute has been left here.
 4 96 16385 0
 22 5 5 3
 4 15000 5000
+L
+10
 #4959
 figurine monsum~
 a small figurine~
@@ -1403,6 +1421,8 @@ A small figurine in here.
 4 64 16385 0
 21 6 6 26
 4 6000 3650
+L
+10
 #4960
 cowl dark~
 a dark cowl~
@@ -1416,6 +1436,8 @@ A
 17 -8
 A
 24 -2
+L
+20
 #4961
 wand ashen~
 an ashen wand~
@@ -1425,6 +1447,8 @@ An ashen wand is here.
 3 0 16385 2147483648
 20 4 4 63
 4 3000 1600
+L
+10
 #4962
 robe grey~
 a grey robe~
@@ -1438,6 +1462,8 @@ A
 17 -9
 A
 24 -1
+L
+10
 #4963
 cloak grey~
 a long grey cloak~
@@ -1451,6 +1477,8 @@ A
 17 -12
 A
 24 -3
+L
+15
 #4964
 bracelet silver~
 a glinting silver bracelet~
@@ -1462,6 +1490,8 @@ A glinting hoop of silvery metal is here.
 5 5000 1500
 A
 17 -5
+L
+3
 #4965
 staff~
 an iron shod staff~
@@ -1473,6 +1503,8 @@ A grey piece of wood has been left here.
 7 9000 6000
 A
 18 3
+L
+15
 #4966
 minor ward~
 a ward minor~
@@ -1484,6 +1516,8 @@ A small clear cube is sitting here.
 5 5000 2000
 A
 17 -5
+L
+1
 #4967
 robe black~
 a black robe~
@@ -1497,6 +1531,8 @@ A
 17 -9
 A
 24 -2
+L
+12
 #4968
 bracelet onyx~
 an onyx bracelet~
@@ -1508,6 +1544,8 @@ A hoop of black onyx is here.
 6 8500 4850
 A
 19 2
+L
+10
 #4969
 cloak black dark~
 a dark black cloak~
@@ -1521,6 +1559,8 @@ A
 17 -12
 A
 24 -2
+L
+15
 #4970
 shard black obsidian~
 a sharp shard of obsidian~
@@ -1532,6 +1572,8 @@ An obsidian shard of glass is here, it looks like a potential weapon.
 8 12000 6000
 A
 19 3
+L
+15
 #4971
 robe white~
 a white robe~
@@ -1545,6 +1587,8 @@ A
 17 -9
 A
 24 -2
+L
+11
 #4972
 bracelet white gold~
 a white gold bracelet~
@@ -1556,6 +1600,8 @@ A hoop of silvery metal is here.
 5 5000 3000
 A
 18 2
+L
+10
 #4973
 cloak white~
 a white cloak~
@@ -1569,6 +1615,8 @@ A
 17 -12
 A
 24 -2
+L
+15
 #4974
 ivory dagger~
 an ivory hilted dagger~
@@ -1584,6 +1632,8 @@ A
 19 2
 A
 57 3
+L
+16
 #4975
 collar spiked~
 a spiked collar~
@@ -1593,6 +1643,8 @@ A small spiked collar is here.
 9 64 5 0
 0 0 0 0
 9 100 10
+L
+1
 #4976
 emerald ring~
 a small emerald ring~
@@ -1604,6 +1656,8 @@ A small ring with a green gemstone is here.
 5 50000 10000
 A
 12 20
+L
+20
 #4977
 ward major~
 a ward major~
@@ -1617,6 +1671,8 @@ A
 17 -10
 A
 24 -2
+L
+12
 #4978
 ebony kris~
 the ebony kris~
@@ -1630,6 +1686,8 @@ A
 40 1
 A
 30 25
+L
+20
 #4979
 green scale shirt~
 a tight fitting green dragon scale shirt~
@@ -1643,6 +1701,8 @@ A
 2 3
 A
 17 -5
+L
+20
 #4980
 bread~
 a loaf of bread~
@@ -1652,6 +1712,8 @@ A loaf of bread has been left here.
 19 0 1 0
 12 0 0 0
 1 10 5
+L
+1
 #4981
 scroll identify~
 a scroll of identify~
@@ -1661,6 +1723,8 @@ A scroll has carelessly been left here.
 2 64 16385 0
 12 53 -1 -1
 1 2000 950
+L
+1
 #4982
 potion detect inv yellow~
 a yellow potion~
@@ -1670,6 +1734,8 @@ A small yellow potion has carelessly been left here.
 10 64 16385 0
 12 19 -1 -1
 1 600 350
+L
+1
 #4983
 wand invisibility~
 a wand of invisibility~
@@ -1679,6 +1745,8 @@ A wand has carelessly been left here.
 3 64 16385 0
 6 25 25 29
 2 9500 4000
+L
+1
 #4984
 tea cup~
 a cup~
@@ -1688,6 +1756,8 @@ A cup has been set here.
 17 0 1 0
 8 8 11 0
 9 5 1
+L
+1
 #4985
 water barrel~
 the barrel~
@@ -1697,6 +1767,8 @@ A water barrel has been left here.
 17 0 1 0
 50 50 0 0
 65 60 20
+L
+1
 #4986
 key old~
 an old key~
@@ -1706,6 +1778,8 @@ An old key is here.
 18 0 16385 0
 0 0 0 0
 1 1 -1
+L
+1
 #4987
 white ivory key~
 an ivory white key~
@@ -1715,6 +1789,8 @@ an ivory white key~
 18 0 1 0
 0 0 0 0
 1 0 -1
+L
+1
 #4988
 obsidian black key~
 an obsidian key~
@@ -1724,6 +1800,8 @@ an obsidian key~
 18 0 1 0
 0 0 0 0
 1 0 -1
+L
+1
 #4989
 grey metal key~
 a metallic grey key~
@@ -1733,6 +1811,8 @@ a grey key~
 18 0 1 0
 0 0 0 0
 1 0 -1
+L
+1
 #ROOMS
 #4950
 Entrance to the Shadow Grove~
