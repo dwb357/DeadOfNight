@@ -1,3 +1,112 @@
+#MOBILES
+#30900
+natural order warrior guard~
+natural guard ~
+A man stands here, melded with his surroundings.
+~
+A man dressed in forest green garbs gazes over you, judging you.  He
+looks to have been well trained in the ways of war.
+~
+65542 34865666 350 A 11
+127 -20 -20 127d9+13550 15d10+89
+-1 12 0 1
+7 7 4 139776 7168 0
+P
+generic_warrior
+P
+blocker clan north 20
+S
+
+~
+F
+
+~
+#30902
+natural order repair man~
+Meric~
+A man robed in forest green garbs is here tinkering.
+~
+  You look at a tall man with nimble fingers.  He is fixing someone's
+armor.
+~
+67 0 1000 A 4
+50 -29 -29 50d8+1721 5d8+28
+3214 1000000
+7 7 1
+P
+RepairGuy
+P
+generic_warrior
+S
+Do you have anything you need repaired?
+~
+F
+
+~
+#30903
+natural order receptionist~
+a nimble receptionist~
+A woman with skin tainted-green sits at a desk.
+~
+Tell the clan leader to write this.
+~
+66 0 0 A 1
+20 1 1 20d8+241 2d8+11
+0 0
+7 7 0
+P
+receptionist -limited=25
+S
+
+~
+F
+
+~
+#30904
+ewok natural order cleric caster~
+An Ewok cleric~
+An old Ewok rests here, helping the weak.
+~
+You see a small furry creature, standing here, helping those in need.  He
+reaches out a hand to help.
+~
+10 0 750 A 4
+50 -29 -29 50d8+1721 5d8+28
+-1 100 24000 3
+7 7 0
+P
+caster_for_hire
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#OBJECTS
+#30900
+board natural order~
+a bulletin board~
+A board hangs here on the wall.
+~
+~
+24 512 0 0
+0 0 0 0
+1 1 1
+P
+board -guild=20 -remove=6 -read=1 -write=1
+#30901
+natural order vine key~
+a vine key~
+A key made of vines and petrified wood lies on the floor
+~
+use~
+18 0 1 0
+0 0 0 0
+0 0 0
+L
+50
 #ROOMS
 #30900
 Main Entrance~
@@ -19,7 +128,7 @@ S
 Vine Bridge~
   You walk onto a bridge made of thick, intricately woven vines.  Bright
 flowers grow from the vines, providing a pleasent view.  You see springs
-bubbling to the east, and a pile of used equipment to the west.
+bubbling to the east, and a pile of used equipment to the west. 
 ~
 0 576 3
 D0
@@ -63,13 +172,17 @@ S
 The Bunker~
 You step into a room carved into the mess of tangled vines.  Rows of
 hammocks line the room, and you suddenly have an urge to lie down and
-relax in one of them.
+relax in one of them.You look down to see a vine ladder.
 ~
 0 752 3
 D4
 ~
 ~
 0 0 30901
+D5
+~
+~
+0 0 30908
 S
 #30904
 Donation Room~
@@ -124,109 +237,49 @@ D2
 ~
 0 0 30901
 S
-#MOBILES
-#30900
-natural order no guard ranger~
-a Guardian of the Natural Order~
-A man stands here, melded with his surroundings.
+#30908
+Inside the Huge Tree~
+As you climb down the ladder, you notice that you are inside a inmense
+tree that has been hollowed out and petrified to be rock solid.
 ~
-A man dressed in forest green garbs gazes over you, judging you.  He
-looks to have been well trained in the ways of war.
+0 576 0
+D4
 ~
-33619978 8650752 350 A 5
-100 -79 -79 100d8+7115 10d8+55
-22500 0
-7 7 1
-P
-generic_ranger
-P
-blocker clan north 20
-#30901
-natural order no guard druid~
-a Guardian of the Natural Order~
-A man stands here, melded with his surroundings.
 ~
-A man dressed in forest green garbs gazes over you, judging you.  He
-looks to have been well trained in the ways of war.
+0 0 30903
+D5
 ~
-33619978 42205184 350 A 5
-100 -79 -79 100d8+7115 10d8+55
-22500 0
-7 7 1
-P
-generic_druid
-P
-blocker clan north 20
-#30902
-natural order repair man~
-Meric~
-A man robed in forest green garbs is here tinkering.
-~
-  You look at a tall man with nimble fingers.  He is fixing someone's
-armor.
-~
-67 0 1000 A 4
-50 -29 -29 50d8+1721 5d8+28
-3214 1000000
-7 7 1
-P
-RepairGuy
-P
-generic_warrior
+trapdoor~
+63 30901 30909
 S
-Do you have anything you need repaired?~
-#30903
-natural order receptionist~
-a nimble receptionist~
-A woman with skin tainted-green sits at a desk.
+#30909
+Stone Cave~
+The secret door opens up to a huge room that contains discarded equipment
+for all clan members to take. The walls are made of solid stones with
+vines reenforcing the weak spots in the wall. It seems like there is no
+way to breach the walls from the outside.
 ~
-Tell the clan leader to write this.
+0 584 0
+D4
 ~
-66 0 0 A 1
-20 1 1 20d8+241 2d8+11
-0 0
-7 7 0
+trapdoor~
+63 30901 30908
 P
-receptionist -limited=25
-#30904
-ewok natural order cleric caster~
-An Ewok cleric~
-An old Ewok rests here, helping the weak.
-~
-You see a small furry creature, standing here, helping those in need.  He
-reaches out a hand to help.
-~
-10 0 750 A 4
-50 -29 -29 50d8+1721 5d8+28
--1 100 24000 3
-7 7 0
-P
-caster_for_hire
-P
-generic_cleric
-#OBJECTS
-#30900
-board natural order~
-a bulletin board~
-A board hangs here on the wall.
-~
-~
-24 512 0 0
-0 0 0 0
-1 1 1
-P
-board -guild=20 -remove=6 -read=1 -write=1
+room_saver
+S
 #ZONE
 #1
 Natural Order~
 30924 10 2
-* Natural order
-D 0 30900 5 1            ; from hall closed
-M 0 30904 1 30906		; ewok cleric caster 
-* M 0 30900 1 30900		; guard ranger
-* M 0 30901 1 30900		; guard druid
-O 0 30900 1 30901		; board
-M 0 30902 1 30907		; repair man
-M 0 30903 1 30903		; receptionist
-* All Done, All Through
+*                      Natural order
+D 0     30900     5     1    ; from hall closed
+M 0     30904     1     30906    ; ewok cleric caster 
+* M 0     30900     2     30900    ; guard
+* M 0     30900     2     30900    ; guard
+O 0     30900     1     30901    ; board
+M 0     30902     1     30907    ; repair man
+M 0     30903     1     30903    ; receptionist
+*                      All Done, All Through
+D 0     30908     5     2    close and lock vault
+D 0     30909     4     2    close and lock vault
 S
