@@ -1095,7 +1095,7 @@ Example:
 <helpentry>
 <keyword>SAVE</keyword>
 <syntax>save</syntax>
-<syntax gcmd_1="2048">save &lt;name&gt;</syntax&gt;
+<syntax gcmd_1="2048">save &lt;name&gt;</syntax>;
 <syntax gcmd_1="2048">save room</syntax>
 <syntax gcmd_1="2048">save all</syntax>
 <helpdesc>
