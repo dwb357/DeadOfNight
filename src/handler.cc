@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/15 06:10:46 $
-*  $Revision: 1.53 $
+*  $Date: 1998/08/15 17:51:24 $
+*  $Revision: 1.54 $
  ************************************************************************* */
 
 #include "config.h"
@@ -353,6 +353,8 @@ void bit_affect_from_char(struct char_data* ch, long bits)
 		break;
 	    }
     }
+
+    REMOVE_BIT(ch->affected_by, bits);
 }
 
 

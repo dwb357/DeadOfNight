@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/11 07:04:42 $
-*  $Revision: 1.42 $
+*  $Date: 1998/06/20 02:23:39 $
+*  $Revision: 1.43 $
  ************************************************************************* */
 
 #include "config.h"
@@ -1195,22 +1195,13 @@ void do_stand(struct char_data *ch, char *argument, int cmd)
 	act("You are already standing.",FALSE, ch,0,0,TO_CHAR);
     } break;
     case POSITION_SITTING	: { 
-	if(IS_AFFECTED(ch,AFF_MEDITATE))
-	{
-	    bit_affect_from_char(ch, AFF_MEDITATE);
-	    REMOVE_BIT(ch->affected_by, AFF_MEDITATE);
-	    send_to_char("You enter a more conscious state...\n\r", ch);
-	}
+	unmeditate(ch);
 	act("You stand up.", FALSE, ch,0,0,TO_CHAR);
 	act("$n clambers on $s feet.",TRUE, ch, 0, 0, TO_ROOM);
 	GET_POS(ch) = POSITION_STANDING;
     } break;
     case POSITION_RESTING	: { 
-	if(IS_AFFECTED(ch,AFF_MEDITATE)) {
-	    bit_affect_from_char(ch, AFF_MEDITATE);
-	    REMOVE_BIT(ch->affected_by, AFF_MEDITATE);
-	    send_to_char("You enter a more conscious state...\n\r", ch);
-	}
+	unmeditate(ch);
 	act("You stand up.", FALSE, ch,0,0,TO_CHAR);
 	act("$n clambers on $s feet.", TRUE, ch, 0, 0, TO_ROOM);
 	GET_POS(ch) = POSITION_STANDING;

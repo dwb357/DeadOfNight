@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:40 $
-*  $Revision: 1.41 $
+*  $Date: 1998/08/15 06:16:42 $
+*  $Revision: 1.42 $
  ************************************************************************* */
 
 #include "config.h"
@@ -276,26 +276,21 @@ void stop_follower(struct char_data *ch, bool expire)
 
     if (IS_AFFECTED(ch, AFF_CHARM)) 
     {
-	if(!IS_SET(ch->mob_act, ACT_TRAILING))
-	{
-	    act("$n no longer follows $N!",
-		FALSE, ch, 0, ch->master, TO_ROOM);
-	    act("$n no longer follows you!",
-		FALSE, ch, 0, ch->master, TO_VICT);
-	}
+	act("$n no longer follows $N!",
+	    FALSE, ch, 0, ch->master, TO_ROOM);
+	act("$n no longer follows you!",
+	    FALSE, ch, 0, ch->master, TO_VICT);
 
 	if(!expire)
 	    bit_affect_from_char(ch, AFF_CHARM);
     }
-    else if (!IS_SET(ch->flags, PLR_STEALTH)) 
+    else if (!IS_SET(ch->flags, PLR_STEALTH) &&
+	     !IS_SET(ch->mob_act, ACT_TRAILING))
     {
-	if(!IS_SET(ch->mob_act, ACT_TRAILING))
-	{
-	    act("$n stops following $N.", 
-		FALSE, ch, 0, ch->master, TO_NOTVICT);
-	    act("$n stops following you.",
-		FALSE, ch, 0, ch->master, TO_VICT);
-	}
+	act("$n stops following $N.", 
+	    FALSE, ch, 0, ch->master, TO_NOTVICT);
+	act("$n stops following you.",
+	    FALSE, ch, 0, ch->master, TO_VICT);
     }
   
     array_delete(ch->master->followers, ch);

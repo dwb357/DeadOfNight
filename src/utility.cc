@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/08/15 05:32:46 $						  *
-*  $Revision: 1.103 $							  *
+*  $Date: 1998/08/15 07:35:32 $						  *
+*  $Revision: 1.104 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2646,4 +2646,45 @@ int GetArmor(obj_data* armor, char_data* ch)
     }
 
     return ac;
+}
+
+void appear(char_data *ch)
+{
+    if(IS_AFFECTED(ch, AFF_INVISIBLE))
+    {
+	bit_affect_from_char(ch, AFF_INVISIBLE);
+	send_to_char("You fade into sight.\n\r", ch);
+	act("$n fades into sight.", TRUE, ch, NULL, 0, TO_ROOM);
+    }
+}
+
+void unmeditate(char_data* ch)
+{
+    if(IS_AFFECTED(ch, AFF_MEDITATE))
+    {
+	bit_affect_from_char(ch, AFF_MEDITATE);
+	send_to_char("You enter a more concious state.\n\r", ch);
+    }
+}
+
+void unsneak(char_data* ch)
+{
+    if(IS_AFFECTED(ch, AFF_SNEAK))
+    {
+	bit_affect_from_char(ch, AFF_SNEAK);
+	send_to_char("You stop sneaking around.\n\r", ch);
+    }
+}
+
+void unhide(char_data* ch)
+{
+    if(IS_AFFECTED(ch, AFF_HIDE))
+    {
+	bit_affect_from_char(ch, AFF_HIDE);
+
+	act("Your actions reveal you from hiding.",
+	    TRUE,ch,0,0,TO_CHAR);
+	act("You notice $n as they step from the shadows.",
+	    TRUE,ch,0,0,TO_ROOM);
+    }
 }

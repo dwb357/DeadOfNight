@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/04 05:07:09 $
-*  $Revision: 1.99 $
+*  $Date: 1998/08/15 07:28:17 $
+*  $Revision: 1.100 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1224,15 +1224,16 @@ void spell_remove_poison(byte level, struct char_data *ch, int type,
 void spell_remove_paralysis(byte level, struct char_data *ch, int type,
                             struct char_data *victim, struct obj_data *obj)
 {
-  assert(ch && victim);
+    assert(ch && victim);
 
-  if (!IS_AFFECTED(victim, AFF_PARALYSIS))
-    return;
+    if (!IS_AFFECTED(victim, AFF_PARALYSIS))
+	return;
 
-  bit_affect_from_char(victim, AFF_PARALYSIS);
+    bit_affect_from_char(victim, AFF_PARALYSIS);
 
-  send_to_char("A warm feeling penetrates your body and you are able to move again.", victim);
-  act("$n is able to move again.",TRUE,victim,0,0,TO_ROOM);
+    send_to_char(
+"A warm feeling penetrates your body and you are able to move again.", victim);
+    act("$n is able to move again.",TRUE,victim,0,0,TO_ROOM);
 }
 
 /*

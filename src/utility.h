@@ -2,9 +2,9 @@
 #define UTILITY_H
 
 /*
-*  $Author: dwbx $
-*  $Date: 1998/07/23 03:36:12 $
-*  $Revision: 1.27 $
+*  $Author: dwb $
+*  $Date: 1998/08/15 05:32:56 $
+*  $Revision: 1.28 $
 */
 
 void slog(const char* str);
@@ -135,5 +135,10 @@ int GetDamage(struct obj_data *w, struct char_data *ch);
 int GetArmor(struct obj_data *w, struct char_data *ch);
 int GetDamBonus(struct obj_data *w);
 int GetHandDamage(struct char_data *ch);
+
+void appear(char_data* ch);
+void unmeditate(char_data* ch);
+void unsneak(char_data* ch);
+void unhide(char_data* ch);
 
 #endif

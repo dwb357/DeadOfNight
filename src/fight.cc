@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/04 00:22:56 $
-*  $Revision: 1.148 $
+*  $Date: 1998/08/15 06:43:02 $
+*  $Revision: 1.149 $
 */
 
 #include "config.h"
@@ -86,17 +86,6 @@ char PeacefulFlag = 1;
 
 
 /* The Fight related routines */
-
-
-void appear(struct char_data *ch)
-{
-    bit_affect_from_char(ch, AFF_INVISIBLE);
-  
-    REMOVE_BIT(ch->affected_by, AFF_INVISIBLE);
-
-    act("$n suddenly fades into existence.", TRUE, ch,0,0,TO_ROOM);
-}
-
 
 
 void load_messages(void)
@@ -1593,16 +1582,11 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
     if (v->master == ch)
 	stop_follower(v, false);
 
-    if (IS_AFFECTED(ch, AFF_MEDITATE)) {
-	bit_affect_from_char(ch, AFF_MEDITATE);
-	REMOVE_BIT(ch->affected_by, AFF_MEDITATE);
-    }  
-
-    if (IS_AFFECTED(ch, AFF_INVISIBLE))
-	appear(ch);
-
+    unmeditate(ch);
+    appear(ch);
+    unsneak(ch);
     if (IS_AFFECTED(ch, AFF_SNEAK)) 
-	affect_from_char(ch, SKILL_SNEAK);
+	bit_affect_from_char(ch, AFF_SNEAK);
 
     if(can_parry(v))
     {

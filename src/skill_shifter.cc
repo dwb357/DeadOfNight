@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/02 03:57:04 $
-*  $Revision: 1.34 $
+*  $Date: 1998/08/02 04:09:17 $
+*  $Revision: 1.35 $
 */
 #include "config.h"
 
@@ -559,7 +559,7 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
 		 ch, &target, &corpse);
   
     // force 'em back visible in case they're camouflaged or chameleoned
-    bit_affect_from_char(ch, AFF_HIDE);
+    unhide(ch);
 
     if(!corpse && !target) 
     {

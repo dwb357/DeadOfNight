@@ -1,7 +1,7 @@
 /*
-*  $Author: dwbx $
-*  $Date: 1998/06/23 20:54:28 $
-*  $Revision: 1.73 $
+*  $Author: dwb $
+*  $Date: 1998/08/02 04:10:45 $
+*  $Revision: 1.74 $
 */
 
 #include "config.h"
@@ -138,11 +138,7 @@ void hide_test(struct char_data *ch, int cmd)
     x++;
   }
 
-  bit_affect_from_char(ch, AFF_HIDE);
-  REMOVE_BIT(ch->affected_by, AFF_HIDE);
-
-  act("Your actions reveal you from hiding.",TRUE,ch,0,0,TO_CHAR);
-  act("You notice $n as $s actions reveal $m from hiding.",TRUE,ch,0,0,TO_ROOM);
+  unhide(ch);
 }
 
 void command_interpreter(struct char_data *ch, char *argument, int expand)

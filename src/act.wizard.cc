@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/04 00:19:21 $
-*  $Revision: 1.136 $
+*  $Date: 1998/08/15 07:00:42 $
+*  $Revision: 1.137 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3834,8 +3834,7 @@ void do_invis(struct char_data *ch, char *argument, int cmd)
     if (cmd == 242 && !IS_GOD(ch)) return;
     
     if (cmd != 242) {
-	bit_affect_from_char(ch, AFF_INVISIBLE);
-	REMOVE_BIT(ch->affected_by, AFF_INVISIBLE);
+	appear(ch);
 	ch->invis_level = 0;
 	return;
     }
