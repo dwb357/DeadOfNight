@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:23 $
-*  $Revision: 1.15 $
+*  $Date: 1996/11/30 17:31:01 $
+*  $Revision: 1.16 $
 */
 #include "config.h"
 
@@ -414,42 +414,86 @@ int Fountain(struct obj_data* targ, struct char_data *ch,
     struct char_data *tmp_char;
     struct obj_data* obj;
     
-    if(type != occurCommand || cmd != 248)
+    if(type != occurCommand)
 	return FALSE;
     
-    one_argument((char *) arg, buf); /* buf = object */
-    bits = generic_find(buf, FIND_OBJ_INV | FIND_OBJ_ROOM |
-			FIND_OBJ_EQUIP, ch, &tmp_char, &obj);
-  
-    if (!bits) return(FALSE);
-
-    if (ITEM_TYPE(obj) !=ITEM_DRINKCON) 
+    if(cmd == 248)
     {
-	send_to_char("Thats not a drink container!\n\r", ch);
-	return(TRUE);
-    }
+	one_argument((char *) arg, buf); /* buf = object */
+	bits = generic_find(buf, FIND_OBJ_INV | FIND_OBJ_ROOM |
+			    FIND_OBJ_EQUIP, ch, &tmp_char, &obj);
   
-    /* Calculate water it can contain */
-    water = obj->value[0]-obj->value[1];
+	if (!bits) return(FALSE);
 
-    if (water > 0) 
-    {
-	if ((obj->value[2] != LIQ_WATER) && (obj->value[1] != 0)) 
+	if (ITEM_TYPE(obj) !=ITEM_DRINKCON) 
 	{
+	    send_to_char("Thats not a drink container!\n\r", ch);
+	    return(TRUE);
+	}
+  
+	/* Calculate water it can contain */
+	water = obj->value[0]-obj->value[1];
+
+	if (water > 0) 
+	{
+	    if ((obj->value[2] != LIQ_WATER) && (obj->value[1] != 0)) 
+	    {
+		name_from_drinkcon(obj);
+		obj->value[2] = LIQ_SLIME;
+		name_to_drinkcon(obj);
+	    }
+
 	    name_from_drinkcon(obj);
-	    obj->value[2] = LIQ_SLIME;
+	    obj->value[2] = LIQ_WATER;
+	    obj->value[1] += water;
+	    weight_change_object(obj, water);
 	    name_to_drinkcon(obj);
+	    act("$p is filled.", FALSE, ch,obj,0,TO_CHAR);
+	    act("$n fills $p with water.", FALSE, ch,obj,0,TO_ROOM);
+	}
+    }
+    else if(cmd == 11)
+    {
+	only_argument((char*) arg,buf);
+
+	if (str_cmp(buf, "fountain") && str_cmp(buf, "water")) 
+	{
+	    return(FALSE);
 	}
 
-	name_from_drinkcon(obj);
-	obj->value[2] = LIQ_WATER;
-	obj->value[1] += water;
-	weight_change_object(obj, water);
-	name_to_drinkcon(obj);
-	act("$p is filled.", FALSE, ch,obj,0,TO_CHAR);
-	act("$n fills $p with water.", FALSE, ch,obj,0,TO_ROOM);
+	if((GET_COND(ch,DRUNK)>15)&&(GET_COND(ch,THIRST)>0)) 
+	{
+	    /* The pig is drunk */
+	    act("You're just sloshed.", FALSE, ch, 0, 0, TO_CHAR);
+	    act("$n looks really drunk.", TRUE, ch, 0, 0, TO_ROOM);
+	    return TRUE;
+	}
+  
+	if((GET_COND(ch,FULL)>20)&&(GET_COND(ch,THIRST)>0)) /* Stomach full */
+	{
+	    act("Your stomach can't contain anymore!",FALSE,ch,0,0,TO_CHAR);
+	    return TRUE;
+	}
+    
+	send_to_char("You drink from the fountain\n\r", ch);
+
+	if (GET_COND(ch,THIRST) != -1)
+	    GET_COND(ch,THIRST) = 24;
+	if (GET_COND(ch,FULL) != -1)
+	    GET_COND(ch,FULL)+=12;
+
+	if (GET_COND(ch,FULL)>24)
+	    GET_COND(ch,FULL)=24;
+
+	if(GET_COND(ch,THIRST)>20)
+	    act("You do not feel thirsty.",FALSE,ch,0,0,TO_CHAR);
+	if(GET_COND(ch,FULL)>20)
+	    act("You are full.",FALSE,ch,0,0,TO_CHAR);
     }
-    return(TRUE);
+    else
+	return FALSE;
+
+    return TRUE;
 }
 
 int atm_machine(struct obj_data* rp, struct char_data *ch,
