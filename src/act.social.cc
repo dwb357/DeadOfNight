@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/13 21:56:18 $
-*  $Revision: 1.13 $
+*  $Author: smith $
+*  $Date: 2001/04/22 00:35:47 $
+*  $Revision: 1.14 $
 ************************************************************************* */
 
 #include "config.h"
@@ -239,10 +239,10 @@ void do_insult(COMMAND_ARGS)
 				FALSE, ch, 0, victim, TO_VICT);
 		    } else {	/* Ch == Woman */
 			if (GET_SEX(victim) == SEX_MALE)
-			    act("$n accuses you of having the smallest.... (brain?)",
+			    act("$n accuses you of having the smallest... (brain?)",
 				FALSE, ch, 0, victim, TO_VICT );
 			else
-			    act("$n tells you that you'd loose a beautycontest against a troll.",
+			    act("$n tells you that you'd loose a beauty contest against a troll.",
 				FALSE, ch, 0, victim, TO_VICT );
 		    }
 		} break;
