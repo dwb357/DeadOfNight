@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1998/07/06 23:56:15 $
-*  $Revision: 1.43 $
+*  $Author: dwbx $
+*  $Date: 1998/07/23 03:34:30 $
+*  $Revision: 1.44 $
 */
 
 #include "config.h"
@@ -509,7 +509,7 @@ public:
 	int everything;
 
 	// if (cmd != rent) ignore
-	if(cmd != 92 && cmd != 177 && cmd != 93 && mHome != targ->in_room)
+	if((mHome != targ->in_room) || (cmd != 92 && cmd != 177 && cmd != 93))
 	    return FALSE;
     
 	if (!AWAKE(targ))
