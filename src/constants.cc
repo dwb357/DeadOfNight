@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/24 00:27:19 $
-*  $Revision: 1.61 $
+*  $Date: 1998/08/15 20:21:43 $
+*  $Revision: 1.62 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1135,20 +1135,19 @@ const struct wis_app_type wis_app[MAX_STAT + 1] =
     { 8 }				/* 30 */
     };
 
-const int race_app[MAX_LEVEL_IND + 1][MAX_PC_RACE + 1] =
+const int race_app[NCLASS][MAX_PC_RACE + 1] =
 {// hum	 elf  dwa  hob  gno  lyc  
  /*  H    E    D    H    G    L   .5E  .5O     */
-    {0,  -5,  20,  25,  -5,   0,   0,   30  }, // mage
-    {0,  30,   0,   5,  -5,   0,  10,    5  }, // cleric
-    {0,  15,  -5,  10,  30,   0,  10,  -10  }, // warrior
-    {0,   5,  15,  -5,   5,   0,   5,   10  }, // thief
-    {0,  25,  15,  30,  25,   0,  15,   40  }, // paladin
-    {0,  -5,  20,   0,  20,   0,  -5,   20  }, // druid
-    {0,  -5,  20,  20,  -5,   0,  10,   30  }, // psi
-    {0,  -5,  20,   5,  25,   0,  -5,    0  }, // ranger
-    {0,   0,   0,   0,   0,   0,   0,    0  }, // shifter
-    {0, -10,  15,   0,   5,   0,  -5,   10  }  // thief
-
+    {0,  -5,  20,  25,  -5,   0,   0,   30  },	// mage
+    {0,  30,   0,   5,  -5,   0,  10,    5  },	// cleric
+    {0,  15,  -5,  10,  30,   0,  10,  -10  },	// warrior
+    {0,   5,  15,  -5,   5,   0,   5,   10  },	// thief
+    {0,  25,  15,  30,  25,   0,  15,   40  },	// paladin
+    {0,  -5,  20,   0,  20,   0,  -5,   20  },	// druid
+    {0,  -5,  20,  20,  -5,   0,  10,   30  },	// psi
+    {0,  -5,  20,   5,  25,   0,  -5,    0  },	// ranger
+    {0,   0,   0,   0,   0,   0,   0,    0  },	// shifter
+    {0,  10, -10,  10,  -5,   0,   5,  -20  }	// bard
 };
 
 const struct race_info race_info[] =
