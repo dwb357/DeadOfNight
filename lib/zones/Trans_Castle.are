@@ -1,0 +1,1345 @@
+#MOBILES
+#11693
+horse black stallion~
+a black stallion~
+A large hunting horse stamps nervously at you.
+~
+This massive stallion is the Count's personal steed, kept for the rare
+times he needs to leave the castle. It is pitch black, and very big, it's
+shoulder reaching upwards of six feet. It bares it's teeth and roll's its
+eyes.
+~
+2097162 0 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 0 0 14
+7 7 4 6144 0 0
+S
+
+~
+F
+
+~
+#11694
+guard vampire~
+a vampire~
+A streak of black grabs for your neck!
+~
+This....thing...looks a lot like the guards you saw before, but there are
+substantial differences. For one, he stands much taller. He is also pure
+white, with part of his face starting to rot off. From the way he
+casually tosses aside a table to reach you   , he's immensely strong.
+~
+32810 33554436 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 6000 0 25
+7 7 3 2 8 129
+P
+generic-warrior
+S
+
+~
+F
+
+~
+#11695
+polishing dracula guard~
+a guard~
+An off duty guard looks up from polishing his blade and stares at you.
+~
+He's half asleep already, but quickly wakes up and eyes you with
+contempt. He is thin and rather scrawny, and it looks like if you leave
+him alone, he will do the same.
+~
+2 32768 -1000 A 1
+20 1 1 20d8+241 2d8+11
+1000 0
+7 7 1
+S
+
+~
+F
+
+~
+#11696
+gate guard dracula~
+a gateguard~
+A frightened man urges you to leave, and bars you entry.
+~
+The gateguard is a a lot more impressively equipped than others you have
+seen around. He is among the elite, but still shares the fear of the
+Count Dracula. Maybe you should listen and leave.
+~
+65546 32768 100 A 2
+30 -9 -9 30d8+588 3d8+17
+4987 0
+7 7 1
+S
+
+~
+F
+
+~
+#11697
+dracula guard wanderer~
+a guard~
+This guard has been ordered to attack on sight....
+~
+She is one of the Chosen, the ones picked by the Count at birth to be
+raised as his personal guards. They are left human so they can guard in
+the day and night. Still not entirely human, she is quicker and stronger
+than a normal person.
+~
+64 32768 -1000 A 3
+35 -14 -14 35d8+816 4d8+17
+7985 0
+7 7 5 2048 0 0
+S
+
+~
+F
+
+~
+#11698
+dracula maid~
+a maid~
+A maid throws a shoe at you and screams to get out!
+~
+A very pretty, young girl, she has been sent here by her family to make a
+living.
+~
+2 0 0 A 1
+15 6 6 15d8+123 2d8+6
+598 0
+7 7 2
+S
+
+~
+F
+
+~
+#11699
+new vampire~
+a weak vampire~
+A newly made vampire stumbles toward you for it's first meal.
+~
+Just minutes ago this thing was a living, breathing human, but no more.
+There is a ragged hole in it's neck that is already healing, and at a
+gesture from the Moon Mage it comes toward you, eager to test it's new
+powers.
+~
+32770 33554436 -1000 A 1
+18 3 3 18d8+190 2d8+9
+-1 0 0 25
+7 7 3 524306 0 129
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11700
+dracula moon mage~
+Count Dracula~
+A dark being, illuminated by the light of the moon, calls you to it's cause.
+~
+Apparently, the Moon Mage council thought that a good place to start it's
+expansion would be Transylvania. The representative they sent did not
+count on the the powers of Dracula...and it is now a vampire, albeit a
+very strong one. It is in charge of pull ing new victims into the ranks,
+but still retains it's loyalty to the moon and it's power. You can hear
+it's voice in your head, calling for you to join it.
+~
+32778 33554436 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 12000 0 25
+7 7 4 262162 1580032 1
+P
+generic_mage
+P
+generic_psi
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11701
+gargoyle guard dracula~
+a guard~
+This huge gargoyle has been trained to kill on sight.
+~
+The only existance this being has known has been on this castle. It was
+hatched in a rookery nearby and immediately brought to the castle. A
+mightily trained and equipped thing, it prepares to follow out its one,
+ingrained rule. Kill all intruders.
+~
+32770 33554944 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 12345 0 35
+7 7 3 265216 1572864 65536
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11702
+jounhol~
+the jounhol~
+A furry red man-thing swings a clawed hand at you.
+~
+The jounhol is a thing of Ancient Times, used as tanks by the Mages of
+old who eventually brought about the Breaking. It is shaped much like a
+man, but is stockier with red curly hair all over its body. It's hands
+also wield fierce claws.
+~
+34 32768 -1000 A 2
+28 -7 -7 28d8+507 3d8+15
+-1 0 0 49
+7 7 3 0 786432 0
+S
+
+~
+F
+
+~
+#11703
+count dracula~
+Count Dracula~
+The ruler of the undead stands ready to welcome you to his ranks.
+~
+He's about 6'5", and rather thin. He shows enormous power, however, by
+embedding a steel knife where your head was moments ago inches into the
+stone. He is the ruler of the Castle, and these realms, and together with
+the Moon Mages intends to turn the surrounding lands into his personal
+Empire.
+~
+32770 33554564 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 29000 0 25
+7 7 4 4 18 1
+P
+generic_warrior
+P
+generic_psi
+S
+
+~
+F
+
+~
+#11704
+ancient guard~
+the ancient guard~
+You are attacked.
+~
+This guard is as old as Dracula himself, and is said to have been made a
+vampire the same night the Count himself was. He is forever loyal, and is
+more than strong enough to rip your head off of your shoulders with one
+swoop, if you aren't careful.
+~
+32770 33554436 -1000 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 20000 0 25
+7 7 4 20 2 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11705
+crucified prisoner~
+a prisoner~
+A prisoner is waiting her, on a crucifix, to become a vampire's meal.
+~
+With all four limbs nailed to the wood, and it's eye's gouged out, this
+poor soul can only pray for death.
+~
+2 1 0 A 1
+15 6 6 15d8+123 2d8+6
+0 0
+2 2 3 0 0 262144
+S
+
+~
+F
+
+~
+#11706
+howrang~
+Howrang~
+An old friend, his body racked with evil, puts out a hand toward you.
+~
+Although he has old wounds in his neck, and his clothes are by now
+ragged, there is no doubt that this is Howrang. You feel a tear at your
+eye as you think of the times you had together. You swear to yourself
+that Dracula will die for this.
+~
+34 33554436 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 7000 0 25
+7 7 4 20 2 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11707
+dracula torturer~
+a muscular torturer~
+A halforc smiles at you, and gets you ready for the rack.
+~
+A typical halforc, big, slow, and stupid. The big part you are going to
+have to worry about, though, because if you get caught by this guy your
+life will hit an abrupt stop.
+~
+34 0 -1000 A 3
+34 -13 -13 34d8+768 4d8+16
+-1 6000 0 7
+7 7 1
+P
+generic_thief
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11708
+dracula bartender~
+a bartender~
+A skinny bartender tells you to leave
+~
+This man is clearly scared out of his wits about something. Listen to
+him, and go.
+~
+2 0 250 A 1
+19 2 2 19d8+215 2d8+10
+3000 0
+7 7 1
+S
+
+~
+F
+
+~
+#11709
+vampire captain~
+a vampire~
+A vampire, higher in rank then the others, orders your death.
+~
+He was about to go get lunch, but with you here, it must be delivery.
+~
+34 33554436 -1000 A 4
+42 -20 -20 42d8+1197 5d8+20
+-1 5421 0 25
+7 7 4 20 2 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#11710
+timber wolf~
+a wolf~
+A fearfully unafraid wolf circles you, ready to strike.
+~
+When you look in this wolf's eyes, you are startled to see intelligence.
+A lot bigger than most others, it and it's packmates circle you for the
+kill.
+~
+38 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 13
+7 7 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#11693
+gate dracula key~
+a gatekey~
+A large metal key with the emblem of the Count Dracula is hidden away here.
+~
+use~
+18 70 1 0
+0 0 0 0
+2 0 -1
+L
+25
+#11694
+dracula leather boots~
+some smooth leather boots~
+A pair of leather boots,  well and recently made, are left on the ground.
+~
+use~
+9 268435600 65 2097300
+20 30 0 0
+5 10000 75000
+A
+2 2
+A
+40 3
+L
+40
+#11695
+polished sword~
+a shiny sword~
+A sword so well polished that you just have to pick it up.
+~
+use~
+5 4 8193 619
+0 3 8 3
+14 9000 10000
+L
+25
+#11696
+soft leather jacket~
+a leather jacket~
+A well weathered but soft leather jacket has been left here by it's owner.
+~
+use~
+9 16 9 67
+30 40 0 0
+12 0 5000
+A
+1 2
+L
+35
+#11697
+black dracula sword~
+a black sword~
+A pitch black sword has bloody streaks going down it's razor sharp blade.
+~
+use~
+5 33554502 8193 99
+0 5 8 3
+18 20000 70000
+A
+40 3
+A
+1 1
+L
+40
+#11698
+moon earrng~
+a moon shaped earring~
+A moon shaped earring reflects the light of the sun.
+~
+use~
+11 1 262145 0
+0 0 0 0
+0 30000 90000
+A
+9 -5
+L
+45
+#11699
+mage hat~
+a mage's hat~
+A hat of incredible magic abilities has been ripped off it's dead owner.
+~
+use~
+11 75 17 2097219
+0 0 0 0
+5 15000 50000
+A
+12 10
+L
+45
+#11700
+stone arm plates~
+some arm plates~
+A set of black stone armplates, here to be taken.
+~
+use~
+9 33554504 257 2097556
+40 40 0 0
+13 25000 50000
+A
+5 2
+A
+40 5
+L
+50
+#11701
+dracula cape~
+a horrific cape~
+You can feel the evil coming out of this red and black cape.
+~
+use~
+11 33554434 1025 2097556
+0 0 0 0
+5 12000 50000
+A
+40 3
+A
+25 -3
+A
+26 512
+L
+65
+#11702
+forsaken dagger~
+a long dagger~
+A dagger of the traitor, stolen from it's owner.
+~
+use~
+5 33554438 16385 2098076
+0 8 4 11
+7 4 80000
+A
+40 3
+L
+80
+#11703
+scale~
+a large scale~
+A reptilian scale, taken in a forgotten time.
+~
+use~
+11 16 16385 3758096384
+0 0 0 0
+18 0 20
+A
+9 100
+L
+45
+#11704
+rotting leggings~
+a rotted pair of leggings~
+Some moldy old leggings are rotting here.
+~
+use~
+11 65536 33 1073741824
+0 0 0 0
+3 0 50
+A
+55 -10
+L
+35
+#11705
+captains jacket~
+a jacket~
+A jacket with many many pockets.
+~
+use~
+15 0 131073 2097156
+250 0 0 0
+0 20000 50000
+A
+40 5
+L
+50
+#ROOMS
+#11693
+Castle Dracula's Gates~
+You reach the end of the Main Street and come up to the gates of the
+castle. The building is truely enormous, reaching such a height that you
+can't see the top of it. The cold black stone is chilling, and sends
+shivers up your spine, but the wind is growing worse and you have heard
+rumors of people freezing to death in this country at night. You go to
+the guards, who are nothing more than frightened villagers huddling
+around a fire, and ask to be let in. Immediately, they insist that you
+leave from this place and never come back. You're in a bind now....you
+can't feel your fingers.
+~
+0 0 0
+D0
+~
+~
+6 11693 11694
+D2
+~
+~
+0 0 11751
+S
+#11694
+At the Doors~
+Using your wits and getting past the guards wasn't easy, but you finally
+did it. As you get up close to the doors, you see a gargoyle's head, made
+of pure gold, nailed to the front of the eight foot tall door. You can
+easily get through the door, but do you really want to go in? Something
+suddenly snorts in the darkness, and you turn around with your weapon
+ready to bear. As soon as you see it's just the stable you are glad
+there's no-one about.
+~
+0 1 0
+D2
+~
+~
+0 0 11693
+D1
+~
+~
+0 0 11695
+D0
+~
+~
+7 11693 11696
+S
+#11695
+Stables~
+The Count Dracula is obviously a lover of horses....these are some of the
+finest animals you have ever seen. No-one is here this late at night, but
+the intense staring of a huge black stallion makes you uncomfortable.
+~
+0 1 0
+D3
+~
+~
+0 0 11694
+S
+#11696
+Hallway~
+A servant looks your way as you walk in, but since you look like quite a
+fearsome person, he doesn't bother you. The hallway ceiling lays many
+feet above your head, and the carpet under your feet is three inches
+thick. The incredible splendor here is accented by the many beautiful
+paintings, each worth millions of gold coins each. As big as it is, the
+hallway is pretty straightforward. The only open exit lays north.
+~
+0 1 0
+D2
+~
+~
+3 0 11694
+D1
+~
+~
+3 0 11697
+D3
+~
+~
+3 0 11702
+D0
+~
+~
+0 0 11707
+S
+#11697
+Darkened Hallway~
+This hallway, while no less decorative than the main hall, is a lot
+smaller. It is also pitch black, which makes you wonder a moment...could
+a Count as rich as this not afford to keep lights on all night? A guard
+stumbling out of the room north to you runs into you, mumbling an
+apology. This must be the servant's wing. 
+~
+0 1 0
+D3
+~
+~
+0 0 11696
+D0
+~
+~
+0 0 11698
+D1
+~
+~
+0 0 11699
+S
+#11698
+Sleeping Quarters~
+The three walls that face you when you walk in are covered floor to
+ceiling with bunk beds that are bolted to the face of the wall. There is
+one off duty guard here, sharpening his rather pitiful blade. Several
+people lay sleeping, all with armor and swor ds within easy reach. The
+guard's sleeping quarters are quiet, at least until one awake guard
+wields his sword and tells you to get out.
+~
+0 1 0
+D2
+~
+~
+0 0 11697
+S
+#11699
+Training Area~
+You walk into a small jousting area, where the local peasents are trained
+to be the Castle guards. A straw filled mat covers the entire middle area
+of the room, and cheap weapons cover the walls. The place is empty now,
+and you go over to a corner to lay  down and rest. All of a sudden,
+though, a figure clothed in black knocks you to the ground! As you slowly
+stand up, it circles you, and then strikes!
+~
+0 1 0
+D3
+~
+~
+0 0 11697
+D2
+~
+~
+0 0 11700
+D0
+~
+~
+0 0 11701
+S
+#11700
+Recreation Area~
+A small bar and a few tables take up most of the space in here. This
+small room is dedicated to the entertainment of the servants and the
+answering of alcholic urges. Two pairs of boxing gloves lay on the
+floor...evidently the Count doesn't like brawls in here ending with a
+knife in the back. A lone bartender is here cleaning the night's mess up.
+Looking up at you, he whispers "Hey, buddy, want some real advice?
+Freezing to death is better than staying here." He then turns away.
+~
+0 1 0
+D0
+~
+~
+0 0 11699
+S
+#11701
+Maid's Room~
+Walking in here brings upon you several shrieks. This is the maid's
+room., and several are standing around in states of undress. They don't
+care much for this dark stranger, and start pushing you out the door.
+~
+0 1 0
+D2
+~
+~
+0 0 11699
+S
+#11702
+Closet~
+Nothing more than a smallish closet, it has the wrappings and coats of
+the people hanging in it. You do notice one very beautiful cloak, and
+wonder if you could get away with taking it.
+~
+0 1 0
+D1
+~
+~
+0 0 11696
+D0
+Large fur cloak~
+~
+11 0 11703
+S
+#11703
+Secret Passage~
+You have opened a secret passage leading from the closet and walked into
+it. The space between the walls here is extremely narrow, and the walls
+themselves are sharp, uncovered rock. Unless there's some might good
+treasure up ahead, coming down this way just isn't worth it.
+~
+0 1 0
+D2
+~
+~
+0 0 11702
+D1
+~
+~
+0 0 11704
+S
+#11704
+Secret Passage~
+It only gets narrower as you keep going. Also, this part of the passage
+seems to have bats...it obviously hasn't been used in a long time, if it
+is infested with vermin. As you start walking backwards (there isn't
+enough room to turn about) you hear a fai nt mumbling coming from not far
+ahead.
+~
+0 257 0 1
+D3
+~
+~
+0 0 11703
+D1
+~
+~
+0 0 11705
+S
+#11705
+Closed Doors~
+A certain bat flies through the passage very fast, and you decide to
+follow it. Quickly, the passage widens out until you come out into a
+large space, where a set of double doors are closed. The doors are made
+of the same black stone as the castle, but the most disturbing aspect is
+the signet on it. Beyond those doors is a temple of the dreaded Moon
+Mages. Could you have made a life ending mistake just by entering the
+castle? Your thoughts are cut short as two pale guards rush you.
+~
+0 1 0
+D3
+~
+~
+0 0 11704
+D0
+~
+~
+3 0 11706
+S
+#11706
+Temple of the Moon~
+The first thing you see is blood. The second thing you see is the full
+moon, shining through a large window in the top of the room. This is the
+temple of the Moon, a place made by the Guild of the Moon Mages to
+worship and make sacrifices to the Moon to g ain it's power. You are
+shocked that the Count Dracula would allow something like this in his
+castle, but you no longer wonder of the people's fear. The only people in
+here are yourself and the Moon Mage. As you look closer you see it is
+drinking a body's
+ blood! This whole place is a hole of vampires...and it looks as if the
+undead Mage intends to make you one too!
+~
+0 1 0
+D2
+~
+~
+0 0 11705
+S
+#11707
+Hallway~
+Nothing much has changed here, there is as much luxury as before. You
+notice the wooden walls are enscribed with pictures well known for being
+made by the dwarven craftsman Howrang. He was a good friend of yours, and
+before his disappearance years ago he  never mentioned coming to
+Transylvania. Maybe if you can meet the Count he would talk about it.
+~
+0 1 0
+D2
+~
+~
+0 0 11696
+D0
+~
+~
+0 0 11708
+S
+#11708
+Stairs~
+At the end of the hallway lies a staircase. There are also several doors
+leading off to different places on this level of the castle. Your main
+concern, however, are the two huge guards rushing you, intent on killing
+the intruder.
+~
+0 1 0
+D2
+~
+~
+0 0 11707
+D1
+~
+~
+0 0 11709
+D3
+~
+~
+3 0 11712
+D5
+~
+~
+11 0 11713
+D4
+~
+~
+0 0 11721
+S
+#11709
+Parlor~
+This room, where Dracula keeps his guests, is truely magnificent. Large,
+luxorious couches lined with velvet are across the room from the one wall
+which has a window, showing the gardens and tonight's full moon. A large
+picture of whom you take to be the  Count is over the fireplace....he has
+the face of one who could be anywhere from age twenty to sixty. Although
+the room has no lights, the moon illuminates it enough to see. Taking a
+moment to look out the window at the estates's large gardens, you catcha
+fleeting movement of gray cross the edge of the Green. Was that a wolf?
+~
+0 0 0
+D3
+~
+~
+0 0 11708
+D1
+~
+~
+0 0 11710
+S
+#11710
+Dining Room~
+You have broken into the dining room, and if you are really in a
+plundering mood, you could probably lift a few pieces of silverware out
+of the cabinets. A large, rectangular oak table lies in the middle of the
+room, with a captain's chair laying at the head of it. The whole place
+looks as if it hasn't been used in quite a while, although the maid's
+have done their job well; not a speck of dust lays on anything.
+~
+0 1 0
+D1
+~
+~
+0 0 11711
+D3
+~
+~
+0 0 11709
+S
+#11711
+Kitchen~
+All the food for the castle is made here. Like most other rooms, it is
+dark and totally windowless. A large oven has been kept lit, providing
+warmth for anyone who wanders here for something to eat. A more distubing
+feature of the room is the sign, handpainted in red, that reads
+"Excellence is something achieved by fear. Only the best should come from
+here."
+~
+0 1 0
+D3
+~
+~
+0 0 11710
+S
+#11712
+Patio~
+A wooden patio is here, perfect for overlooking the garden. Ornate
+rocking chairs are kept here, and unlike other things in this creepy
+place they look as if they have been used quite a bit. You sit and rest
+your bones, taking in the breathtakingly beautiful sight of the moon-lit
+gardens. From edge to edge, the place must be at least two acres across.
+While small parts of it are used to grow food like corn and wheat, the
+vast majority is used to grow flowers. Taking all this in, you notice two
+strange things about the flowers...one, they haven't died from many days
+in the freeze, and two, they would be downright ugly in the sun.
+~
+0 0 0
+D1
+~
+~
+0 0 11708
+D3
+~
+~
+0 0 11714
+S
+#11713
+Pit~
+All the charm this place had to this moment slips out in the second it
+takes to jump down here. A damp, stinking, dreary pit, everywhere you
+look rats are jumping around. Faintly, you hear screams, and decide to
+get out of here. Looking up, however, you see that only someone with
+phenominal climbing skills or the ability to fly could get up there. 
+~
+0 1 0
+D4
+~
+~
+0 0 11708
+D0
+~
+~
+0 0 11718
+S
+#11714
+Middle of Garden~
+You stand in the garden, surrounded by thousands of flowers. None of them
+are yellow, or red, like most flowers, but are blue, black, and some a
+strange silver color. Normally drab colors, they reflect the moon like
+mirrors, and are enough to take your br eath away. The Count Dracula is
+definetely a creature of the night....
+~
+0 0 2
+D1
+~
+~
+0 0 11712
+D0
+~
+~
+0 0 11715
+S
+#11715
+Corn fields~
+Being a smart and experienced noble, the Count grows his own food instead
+of importing it. The plants growing here, like all the others, don't seem
+to be effected by the frost. The only other place you have seen that in
+is the King of Pangaea's fields, and it takes ten of the most powerful
+druids and mages to control the elements to that extent. Suddenly, with
+nothing more than an animal grunt to announce it's presence, a huge
+jounhol attacks from the left.
+~
+0 0 2
+D2
+~
+~
+0 0 11714
+D1
+~
+~
+0 0 11716
+D3
+~
+~
+0 0 11717
+S
+#11716
+The Green~
+This smallish part of the Garden is boarded on one side by the
+Transylvania forest and on the others by the food fields. It has been
+left entirely for grass to grow, and you guess it is used as an
+occasional pasture for the horses. A voice speaking direct ly behind you
+startles you, making you rush around like a first leveled Commoner.
+Standing there is a vampire, rather normal looking apart from the fact
+that his eyes glow bright yellow, like a wolves. Speaking of wolves, five
+large specimens detach thems elves from the shadows of the forest and at
+his command, leap for your throat with him.
+~
+0 0 0
+D3
+~
+~
+0 0 11715
+S
+#11717
+Bench~
+A lone bench sits in this part of the Garden, and to your surprise you
+see lover's intitials carved into it Apparently there were other owners
+of this castle before Dracula took over. Despite all that has gone on,
+this gives you a feeling of peace, and you feel like you could finally
+just rest for a few minutes, despite tonight's ongoing nightmare.
+~
+0 32784 0
+D1
+~
+~
+0 0 11715
+S
+#11718
+Pit~
+The pit continues on here. As disgusting as ever, you know for sure now
+that what you hear is distant screams. Not all of them sound human,
+either. A small stream runs beside you, and its not until you lean over
+to wash the sweat and dirt off of your face that you see it is blood. You
+look away, trying to quell the rising vomit in your throat.
+~
+0 1 0
+D2
+~
+~
+0 0 11713
+D3
+~
+~
+0 0 11719
+S
+#11719
+Torture Room~
+Walking at a quicker pace now, you burst into the room where the people
+are being tortured. Several racks lay around, more than half occupied
+with people. A large fire gives the room warmth as well as serving as a
+heating device for the brands and pokers. Everyone who is conscious
+screams at you for help, but most of your attention is focused on the
+huge halforc torturer standing in the middle of the room. He smiles and
+says "He usually sends guards along with fresh meat, but it makes no
+difference."
+~
+0 1 0
+D1
+~
+~
+0 0 11718
+D3
+~
+~
+0 0 11720
+S
+#11720
+Coffins~
+Coffins...nothing but what looks like dozens of coffins. This must be
+where the vampires currently roaming the castle sleep in the day, safely
+out of the way. Fortunetely for you, most are gone right now, but there
+are a few left and they are coming right at you!
+~
+0 1 0
+D1
+~
+~
+0 0 11719
+S
+#11721
+Curving Stairs~
+This staircase must go up at least thirty feet. It curves as it goes up,
+so by the time you reach this point you are starting to get slightly
+nautious. By this time you have plenty to talk to the Count about, and
+you intend on seeing him whether he wants to or not. A horrific scream
+almost makes you loose your balance and topple down the stairs...a man's
+voice then shouts out "GET OUT OF MY CASTLE, MORTAL!"
+~
+0 1 0
+D5
+~
+~
+0 0 11708
+D4
+~
+~
+0 0 11722
+S
+#11722
+Top of the Stairs~
+The top of the staircase doesn't come up all the way to level with the
+top floor. You have to jump from the nearest stair to grab hold of the
+edge and pull yourself up. What you see isn't pretty. Everywhere you look
+there are bloodstains, old and new. Right next to a guard corpse you see
+written in blood "Leave my castle and you live...do not, and join me for
+all eternity." You go to investigate the strange scratching heard from
+the room to the east, but a sudden rush of guards from the north and
+south do more to worry you.
+~
+0 0 0
+D5
+~
+~
+0 0 11721
+D0
+~
+~
+0 0 11723
+D2
+~
+~
+0 0 11724
+D1
+~
+~
+0 0 11725
+D3
+~
+~
+0 0 11726
+S
+#11723
+Guard Barracks~
+A number of undead guards look up in surprise when you walk in. Any
+normal person would have been felled by the sheer number of vampires
+between here and the front door. A vampire with Captain's stripes on his
+collar points at you and utters a gutteral snarl. At once you are
+attacked at all sides .
+~
+0 1 0
+D2
+~
+~
+0 0 11722
+S
+#11724
+Feeding Room~
+Your heart jumps into your throat when you walk in here. Attached to the
+walls are about two dozen crucifixes, each with a person nailed to it.
+Several have their throats town open. and you know that for each of those
+one vampire has eaten it's fill tonight. The only explanation you can
+think of is that at this point of his plan Dracula doesn't want vampires
+roaming the town and further, spreading more rumors than necessary. One
+of the people brings you out of your thoughts by groaning loudly. Maybe
+the best thing to do would be to end these people's misery?
+~
+0 1 0
+D0
+~
+~
+0 0 11722
+S
+#11725
+Unfinished Room~
+As you walk in here the scratching sound only gets louder. When you
+finally get a good look, you see that this room does not have the
+characteristic wall scrollings of the other rooms, and someone is right
+here finishing them. Wait...that figure looks familiar...could it by
+Howrang? You call his name and he turns around, but he is no longer as
+you knew him. He bares his canines and snarls, and an instant later 
+leaps for you.
+~
+0 1 0
+D3
+~
+~
+0 0 11722
+S
+#11726
+Black Corrider~
+The decorations end here. An incredible evil fills every inch of the air
+you breath, and some strange force seems to be trying to keep you from
+moving forward, but you manage to push through it. Even with the advanced
+vision your equipment loans you, you can't see more than two feet in
+front of you. Even if for some reason Dracula doesn't want to see you,
+the laugh he lets out as you reach the entryway into the next room almost
+makes you let loose your bowels.
+~
+0 16513 0
+D1
+~
+~
+0 0 11722
+D3
+~
+~
+0 0 11727
+S
+#11727
+Dracula's Suite~
+Hardly anything at all is in here, save the black onyx coffin in the
+middle of the room. Just as you walk in  you see a black shape jump
+through a square hole in the roof. All that is left to face you are two
+ancient looking guards, both eight feet tall and both moving so fast you
+can only make out the glint of teeth and the flap of a cloak.
+~
+0 1 0
+D1
+~
+~
+0 0 11726
+D4
+~
+~
+0 0 11728
+S
+#11728
+Moonlit Tower~
+This smallish tower has no roof, and is let open to allow the moonlight
+to flood the area. As you climb up,  a leather covered foot hits you
+directly below the chin, slamming you into a wall and almost knocking you
+unconcious. Shaking away the cobwebs, you turn to face the master of the
+manor. Count Dracula is almost normal looking, except for his outlandish
+clothes and the thick, bloody canines that show over his lips. Before he
+attacks, he utters these words, " A prophet told me a person would once
+storm the castle, kill the guards, and destroy me...before I killed her.
+I'm going to make sure that never comes true....welcome, to the Eternal
+Darkness."
+~
+0 1 0
+D5
+~
+~
+0 0 11727
+S
+#LAYOUT
+11693 1 1300 700 1350 750
+11694 1 1100 700 1150 750
+11695 1 1100 900 1150 950
+11696 1 900 700 950 750
+11697 1 900 900 950 950
+11698 1 700 900 750 950
+11699 1 900 1100 950 1150
+11700 1 1100 1100 1150 1150
+11701 1 700 1100 750 1150
+11702 1 900 500 950 550
+11703 1 700 500 750 550
+11704 1 700 700 750 750
+11705 1 700 900 750 950
+11706 1 500 900 550 950
+11707 1 700 700 750 750
+11708 1 501 700 551 750
+11709 1 500 900 550 950
+11710 1 500 1100 550 1150
+11711 1 500 1300 550 1350
+11712 1 500 500 550 550
+11713 0 600 600 650 650
+11714 1 500 300 550 350
+11715 1 300 300 350 350
+11716 1 300 500 350 550
+11717 1 300 100 350 150
+11718 0 400 600 450 650
+11719 0 400 400 450 450
+11720 0 400 200 450 250
+11721 2 400 800 450 850
+11722 3 300 899 350 949
+11723 3 100 900 150 950
+11724 3 500 900 550 950
+11725 3 300 1100 350 1150
+11726 3 300 700 350 750
+11727 3 300 500 350 550
+11728 4 200 600 250 650
+~
+#ZONE
+#11693
+Castle Dracula~
+11728 30 2
+* AUTHOR: David Quagliano. AKA Scouse email address Rainhill2@aol.com
+M 0     11693     1     11695    load black stallion
+M 0     11696     1     11693    load gate guard
+E 1     11696     1     5    load leather armor
+G 2     11693     1          load gate key
+M 0     11696     1     11693    load gate guard
+E 1     11696     1     5    load leather armor
+M 0     11694     1     11699    load vampire guard
+E 1     11694     1     8    load boots
+M 0     11697     1     11697    load wanderer guard
+E 1     11697     1     16    load black sword
+M 0     11697     1     11697    load wanderer guard
+M 0     11697     1     11703    load wanderer guard
+M 0     11697     1     11703    load wanderer guard
+M 0     11697     1     11709    load wanderer guard
+E 1     11697     1     16    load black sword
+M 0     11697     1     11709    load wanderer guard
+M 0     11697     1     11713    load wanderer guard
+M 0     11697     1     11713    load wanderer guard
+E 1     11697     1     16    load black sword
+M 0     11695     1     11698    load polishing guard
+E 1     11695     1     16    load polished sword
+M 0     11698     1     11701    load dracula maid
+M 0     11698     1     11701    load dracula maid
+M 0     11698     1     11701    load dracula maid
+M 0     11699     1     11706    load new vampire
+M 0     11700     1     11706    load dracula moon mage
+E 1     11698     1     19    load earring
+E 2     11699     1     6    load hat
+M 0     11701     1     11708    load gargoyle guard
+E 1     11700     1     10    load arm plates
+M 0     11701     1     11708    load gargoyle guard
+M 0     11702     1     11715    load joughol
+M 0     11703     1     11728    load count dracula
+E 1     11701     1     5    load cape
+E 2     11702     1     17    load dagger
+M 0     11704     1     11727    load ancient guard
+G 1     11703     1          load scale
+M 0     11704     1     11727    load ancient guard
+M 0     11705     5     11724    load crucifix prisoner
+M 0     11706     1     11725    load howrang
+E 1     11704     1     7    load leggings
+M 0     11707     1     11719    load dracula torturer
+M 0     11708     1     11700    load bartender
+M 0     11694     1     11705    load guard vampire
+M 0     11694     1     11705    load guard vampire
+M 0     11694     1     11720    load vampire guard
+E 1     11694     1     8    load leather boots
+M 0     11694     1     11720    load vampire guard
+M 0     11694     1     11723    load vampire guard
+M 0     11694     1     11723    load vampire guard
+M 0     11694     1     11716    load vampire guard
+M 0     11709     1     11723    load vampire captain
+E 1     11705     3     11    load stripes
+D 0     11693     0     2    close door north
+D 0     11708     5     1    close door down
+D 0     11708     3     1    close door west
+D 0     11702     0     1    close door north
+D 0     11705     0     1    close door north 1012
+M 0     11710     2     11716    load wolf
+M 0     11710     2     11716    load wolf
+S
