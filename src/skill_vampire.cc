@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/28 21:34:32 $
-*  $Revision: 1.8 $
+*  $Date: 1998/12/29 05:52:57 $
+*  $Revision: 1.9 $
 */
 #include "config.h"
 
@@ -396,7 +396,7 @@ public:
 	    redo = true;
 	}
 
-	if(what && DamageEpilog(ch, ch))
+	if(what && DamageEpilog(NULL, ch))
 	{
 	    descriptor_data* i;
 

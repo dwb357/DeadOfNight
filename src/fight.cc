@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/28 10:58:48 $
-*  $Revision: 1.167 $
+*  $Date: 1998/12/28 23:40:37 $
+*  $Revision: 1.168 $
 */
 
 #include "config.h"
@@ -1951,7 +1951,7 @@ int DamageEpilog(char_data *ch, char_data *victim)
     if(ch && GET_POS(ch) == POSITION_DEAD)
 	LifeSavers(ch);
 
-    if(ch && (ch != victim))
+    if(ch && (ch != victim) && victim)
     {
 	if(GET_POS(victim) == POSITION_DEAD)
 	{
@@ -1986,7 +1986,7 @@ int DamageEpilog(char_data *ch, char_data *victim)
 	dead = 1;
     }
     
-    if(ch && GET_POS(ch) == POSITION_DEAD)
+    if(ch && GET_POS(ch) == POSITION_DEAD && ch != victim)
 	die(ch);
 
     return dead;
