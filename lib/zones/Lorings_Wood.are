@@ -1359,7 +1359,7 @@ M 0     2353     11     2367    ; A myconoid warrior
 M 0     2353     11     2368    ; A myconoid warrior
 O 0     2352     0     2368    ; A cairn
 M 0     2350     1     2369    ; Silvanus, God of Forests and Nature
-E 1     2362     3     0    ; a moonbeam lantern
+E 1     2362     3     17    ; a moonbeam lantern
 E 2     2353     0     5    ; An oak leaf tunic
 M 0     2351     1     2369    ; A wolf
 D 0     2369     2     2    ; Silvanus's Cottage
