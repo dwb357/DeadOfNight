@@ -2,6 +2,7 @@
 #define __XMLTranscode__
 
 #include <xercesc/util/XMLString.hpp>
+#include <string>
 
 class XMLTranscode
 {
@@ -15,6 +16,11 @@ public:
     {
 	xmlstr = 0;
 	cstr = chars ? XMLString::replicate(chars) : 0;
+    }
+    XMLTranscode(const std::string& chars)
+    {
+	xmlstr = 0;
+	cstr = chars.size() ? XMLString::replicate(chars.c_str()) : 0;
     }
     ~XMLTranscode(void)
     {
