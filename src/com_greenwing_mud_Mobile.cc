@@ -2,8 +2,8 @@
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1999/03/05 06:56:04 $
- *  $Revision: 1.3 $
+ *  $Date: 1999/03/05 18:43:40 $
+ *  $Revision: 1.4 $
  */
 
 #include "config.h"
@@ -24,20 +24,24 @@
 // with .so's calling back into the main program so we have to do it
 // the manual way.
 JNINativeMethod gMobileNatives[] = {
-    {	"DoCommand",	"(Ljava/lang/String;)V",	MNAME(DoCommand) },
     {	"Name",		"()Ljava/lang/String;",		MNAME(Name) },
     {	"Title",	"()Ljava/lang/String;",		MNAME(Title) },
     {	"LongName",	"()Ljava/lang/String;",		MNAME(LongName) },
     {	"Description",	"()Ljava/lang/String;",		MNAME(Description) },
     {	"Keywords",	"()Ljava/lang/String;",		MNAME(Keywords) },
-    {	"Send",		"(Ljava/lang/String;)V",	MNAME(Send) }
+
+    {	"DoCommand",	"(Ljava/lang/String;)V",	MNAME(DoCommand) },
+    {	"Send",		"(Ljava/lang/String;)V",	MNAME(Send) },
+    {	"AddThing",	"(Lcom/greenwing/mud/Thing;)V",	MNAME(AddThing) },
+    
+    {	"Create",	"(I)Lcom/greenwing/mud/Mobile;",MNAME(Create) }
 };
 
 // how many methods there are
 int gMobileNativeCount = sizeof(gMobileNatives) / sizeof(gMobileNatives[0]);
 
 // given the mobile unique ID, fetch the internal char_data structure
-static char_data*	FindMobile(JNIEnv* env, jobject obj)
+char_data*	FindMobile(JNIEnv* env, jobject obj)
 {
     // lookup the ident field
     jfieldID	fld = env->GetFieldID(gMobileClass, "mIdent", "I");
@@ -270,4 +274,42 @@ int java_char(struct char_data* targ, struct char_data *ch,
 
     // return the result of the Handle method
     return rval;
+}
+
+
+void Java_com_greenwing_mud_Mobile_AddThing(JNIEnv* env, jobject mob, 
+					    jobject thing)
+{
+    char_data* cp = FindMobile(env, mob);	// find the room
+    if(!cp)	return;
+
+    obj_data* obj = FindThing(env, thing);	// find the object
+    if(!obj)	return;
+
+    // make sure the object isn't anywhere right now
+    if(obj->in_obj)
+	env->ThrowNew("com.greenwing.mud.MudException",
+		      "Mobile.AddThing: Object is contained");
+    else if(obj->carried_by)
+	env->ThrowNew("com.greenwing.mud.MudException",
+		      "Mobile.AddThing: Object is carried");
+    else if(obj->equipped_by)
+	env->ThrowNew("com.greenwing.mud.MudException",
+		      "Mobile.AddThing: Object is equipped");
+    else
+	obj_to_char(obj, cp);
+}
+
+jobject Java_com_greenwing_mud_Mobile_Create(JNIEnv* env, jclass cls, 
+					     jint vnum)
+{
+    char_data*	ch = make_mobile(vnum, VIRTUAL);
+    if(!ch)
+    {
+	env->ThrowNew("com.greenwing.mud.MudException",
+		      "Mobile.Create: non-existent vnum");
+	return NULL;
+    }
+    else
+	return JavaMobile(ch);
 }

@@ -2,8 +2,8 @@
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1999/03/05 06:56:10 $
- *  $Revision: 1.3 $
+ *  $Date: 1999/03/05 18:43:40 $
+ *  $Revision: 1.4 $
  */
 
 #ifndef __mudjava__
@@ -19,6 +19,13 @@ void print_exception(char_data* ch, JNIEnv* env);
 jobject		JavaMobile(char_data* ch);
 jobject		JavaInteger(int val);
 jobject		JavaThing(obj_data* obj);
+jobject		JavaRoom(room_data* rp);
+
+// undo the mapping above by returning the internal object which
+// corresponds to a java object
+char_data*	FindMobile(JNIEnv* jni, jobject mob);
+obj_data*	FindThing(JNIEnv* jni, jobject thing);
+room_data*	FindRoom(JNIEnv* jni, jobject room);
 
 // the basic interpreter object
 extern JNIEnv* gJNI;
@@ -32,6 +39,11 @@ extern jclass gMobileClass;
 extern JNINativeMethod gThingNatives[]; 
 extern int gThingNativeCount;
 extern jclass gThingClass;
+
+// table of native methods for Room's and it's size
+extern JNINativeMethod gRoomNatives[]; 
+extern int gRoomNativeCount;
+extern jclass gRoomClass;
 
 // table of native methods for Specials's and it's size
 extern JNINativeMethod gSpecialNatives[]; 

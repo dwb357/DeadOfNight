@@ -4,8 +4,8 @@
 *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:02 $
-*  $Revision: 1.3 $
+*  $Date: 1999/03/05 18:43:39 $
+*  $Revision: 1.4 $
 ************************************************************************* */
 
 #include "config.h"
@@ -30,6 +30,9 @@ jfieldID		gMobileInit;
 
 jclass			gThingClass;
 jfieldID		gThingInit;
+
+jclass			gRoomClass;
+jfieldID		gRoomInit;
 
 jclass			gSpecialClass;
 
@@ -85,6 +88,10 @@ void start_java(void)
     gThingClass = gJNI->FindClass("com.greenwing.mud.Thing");
     gJNI->RegisterNatives(gThingClass, gThingNatives, gThingNativeCount);
 
+    // define the Room call-backs
+    gRoomClass = gJNI->FindClass("com.greenwing.mud.Room");
+    gJNI->RegisterNatives(gRoomClass, gRoomNatives, gRoomNativeCount);
+
     // define the Special call-backs
     gSpecialClass = gJNI->FindClass("com.greenwing.mud.Special");
     gJNI->RegisterNatives(gSpecialClass, gSpecialNatives, gSpecialNativeCount);
@@ -92,6 +99,7 @@ void start_java(void)
     // prefetch a few key methods
     gMobileInit = gJNI->GetMethodID(gMobileClass, "<init>", "(I)V");
     gThingInit = gJNI->GetMethodID(gThingClass, "<init>", "(I)V");
+    gRoomInit = gJNI->GetMethodID(gRoomClass, "<init>", "(I)V");
 }
 
 void kill_java(void)
@@ -184,6 +192,15 @@ jobject JavaThing(obj_data* obj)
 	return NULL;
 
     return gJNI->NewObject(gThingClass, gThingInit, obj->Ident());
+}
+
+// create a java object corresponding to an object
+jobject JavaRoom(room_data* rp)
+{
+    if(!rp)
+	return NULL;
+
+    return gJNI->NewObject(gThingClass, gThingInit, rp->number);
 }
 
 // create a java integer object corresponding to a mobile

@@ -37,14 +37,10 @@ class Mobile extends MudData {
 		return "#c" + mIdent;
 	}
 
-	// send a message to this character
-	native public void			Send(String str);
-
-	// have this character execute a command
-	native public void			DoCommand(String str);
-
+	//
 	// accessors for some common fields, no sets for now, I'm really
 	// not sure how good an idea that is yet.
+	//
 
 	// the mobiles keywords
 	native public String		Keywords();
@@ -60,6 +56,22 @@ class Mobile extends MudData {
 	
 	// the description, used when somebody "look at <mobile>"
 	native public String		Description();
+
+	//
+	// actions
+	//
+
+	// send a message to this character
+	native public void			Send(String str);
+
+	// have this character execute a command
+	native public void			DoCommand(String str);
+
+	// give this character an item
+	native public void			AddThing(Thing item);
+
+	// create a new mobile given a vnum
+	native static public Mobile	Create(int vnum);
 
 	// our identifying key 
 	private int					mIdent;

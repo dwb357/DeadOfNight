@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/03/05 18:43:39 $
-#  $Revision: 1.86 $
+#  $Date: 1999/03/06 03:49:55 $
+#  $Revision: 1.87 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -287,11 +287,13 @@ MUDJAVA_java =	\
 		MudException.java \
 		MudData.java \
 		Mobile.java \
-		Thing.java \
+		Room.java \
 		Special.java \
+		Thing.java \
 		CharSpecial.java \
 		Slapper.java
 MUDJAVA_cc =	com_greenwing_mud_Mobile.cc \
+		com_greenwing_mud_Room.cc \
 		com_greenwing_mud_Special.cc \
 		com_greenwing_mud_Thing.cc
 MUDJAVA_class =	$(addprefix $(CLASSDIR)/, $(MUDJAVA_java:.java=.class))

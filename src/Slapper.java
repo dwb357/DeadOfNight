@@ -28,7 +28,9 @@ class Slapper extends CharSpecial {
 			return 0;
 
 		// Check for a Say command
-		if(iCmd == 17) {
+		switch(iCmd)
+		{
+		case 17:				// say
 			// mouth off
 			Owner().DoCommand("say WHO ASKED YOU?");
 
@@ -37,10 +39,24 @@ class Slapper extends CharSpecial {
 
 			// and don't let them continue
 			return 1;
-		}
 
-		// if it's not a say command go ahead and let them do it
-		return 0;
+		case 178:				// beg
+		{
+			// create a hero ring
+			Thing				gift = Thing.Create(435);
+
+			// give it to us so we can give it away
+			Owner().AddThing(gift);
+
+			// emote
+			Owner().DoCommand("give " + gift + " " + iActor);
+		}
+			return 1;
+
+		default:
+			// if it's not a say command go ahead and let them do it
+			return 0;
+		}
 	}
 
 	// if somebody gives us something mouth off and throw it on the floor
