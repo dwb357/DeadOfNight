@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/01/05 01:15:18 $
-*  $Revision: 1.4 $
+*  $Date: 1996/06/08 16:24:58 $
+*  $Revision: 1.5 $
 */
 
 #include "config.h"
@@ -16,7 +16,7 @@ void actor_died(game_data* data)
 {
     Actor*	actor;
     
-    ring_log(0, "actor_died(%lx)\n", (long) data);
+    ring_log(0, "actor_died(%lx)", (long) data);
     
     for(actor = curr_actor ; actor ; actor = actor->next)
     {
