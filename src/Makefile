@@ -1,9 +1,9 @@
 #
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
-#  $Author: thrytis $
-#  $Date: 1995/04/29 08:09:09 $
-#  $Revision: 2.30 $
+#  $Author: dwb $
+#  $Date: 1995/05/02 19:39:48 $
+#  $Revision: 1.4 $
 #
 
 C = cc
@@ -364,7 +364,7 @@ act.wizard.o: act.wizard.cc config.h system.h structs.h list.h sstring.h \
   events.h comm.h interp.h handler.h db.h array.h spells.h limits.h heap.h hash.h \
   race.h multiclass.h constants.h utility.h act.h modify.h fight.h spelltab.h \
   board.h magicutils.h spec.h recept.h util_str.h find.h sblock.h periodic.h \
-  spell_util.h hero.h vnum.h util_mem.h utils.h util_time.h
+  spell_util.h hero.h vnum.h util_mem.h utils.h util_time.h util_num.h
 actor.o: actor.cc config.h system.h structs.h list.h sstring.h events.h actor.h \
   utility.h ringlog.h
 array.o: array.cc config.h system.h array.h structs.h list.h sstring.h events.h \
