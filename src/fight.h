@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:52 $
-*  $Revision: 1.5.4.1 $
+*  $Date: 1997/09/30 01:33:57 $
+*  $Revision: 1.7 $
 */
 
 int MissileDamage(struct char_data *ch, struct char_data *victim,
@@ -26,6 +26,7 @@ int damage(struct char_data* ch, struct char_data* vict,
 int DamageOneItem(struct char_data* ch, int dam_type, struct obj_data* obj);
 void stop_fighting(struct char_data* ch);
 void set_fighting(struct char_data* ch, struct char_data* opp);
+void switch_fighting(struct char_data* ch, struct char_data* opp);
 void stop_opponents(struct char_data* ch, int was_room);
 int StartFight(struct char_data* ch, struct char_data* opp, int verbose);
 void shoot(struct char_data* ch, struct char_data* victim);

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:21 $
-*  $Revision: 1.112 $
+*  $Date: 1997/10/04 18:38:52 $
+*  $Revision: 1.113 $
 */
 
 #include "config.h"
@@ -766,6 +766,23 @@ void stop_opponents(struct char_data* ch, int was_room)
 	if(pers->fighting == ch->myIdent)
 	    stop_fighting(pers);
     }
+}
+
+void switch_fighting(char_data* ch, char_data* victim)
+{
+    char_data*	t = FindChar(ch->fighting);
+
+    if(t)
+    {
+	if (--t->attackers < 0)
+	{
+	    log("too few people attacking");
+	    t->attackers = 0;
+	}
+    }
+    ch->fighting = 0;
+
+    set_fighting(ch, victim);
 }
 
 /* remove a char from the list of fighting chars */

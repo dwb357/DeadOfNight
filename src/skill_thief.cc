@@ -325,6 +325,7 @@ void do_backstab(struct char_data *ch, char *argument, int cmd)
 		TRUE, ch, 0, victim, TO_NOTVICT);
 	    act("You are infuriated by $N's attack and turn to face them!",
 		FALSE, victim, 0, ch, TO_CHAR);
+	    switch_fighting(victim, ch);
 	}
 	AddHated(victim, ch);
     }
