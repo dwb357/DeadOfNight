@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/11 22:28:02 $
-*  $Revision: 1.138 $
+*  $Date: 1999/06/29 20:43:07 $
+*  $Revision: 1.139 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1105,7 +1105,7 @@ void do_look(char_data *ch, char *argument, int cmd)
 		    {
 			bool show = true;
 
-			if(cmd == 449 && can_do(ch, SKILL_SPY, false))
+			if(cmd == 449 && can_do(ch, SKILL_SPY, true))
 			{
 			    if(number(1, 100) < ch->skills[SKILL_SPY].learned)
 				show = false;
