@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2001/04/23 01:31:28 $						  *
-*  $Revision: 1.151 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2001/05/26 03:01:30 $						  *
+*  $Revision: 1.152 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2041,7 +2041,7 @@ void gain_exp(char_data *ch, int gain, bool quiet)
 	}
     }
 
-    if(!IS_NPC(ch)) 
+    if(IS_PC(ch)) 
     {
 	add_char_to_hero_list(ch);
 	equip_align_update(ch);
