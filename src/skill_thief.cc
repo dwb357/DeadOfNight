@@ -1007,8 +1007,10 @@ void do_dirt_throw(COMMAND_ARGS) {
             affect = new blinded_by_dirt(ch, opp);
         affect->requeue();
 
-        if(ch != opp)
+        if(ch != opp) {
+            player_attack(ch, opp);
             StartFight(opp, ch, FALSE, FALSE);
+        }
     }
 
     WAIT_STATE(ch, 4);
