@@ -223,8 +223,8 @@ Natural Order~
 * Natural order
 D 0 30900 5 1            ; from hall closed
 M 0 30904 1 30906		; ewok cleric caster 
-M 0 30900 1 30900		; guard ranger
-M 0 30901 1 30900		; guard druid
+* M 0 30900 1 30900		; guard ranger
+M*  0 30901 1 30900		; guard druid
 O 0 30900 1 30901		; board
 M 0 30902 1 30907		; repair man
 M 0 30903 1 30903		; receptionist
