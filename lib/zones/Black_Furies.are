@@ -859,7 +859,7 @@ floor is made of lanolium, and the walls are made of oak.  It is fully
 lighted and spacious.  As you stand there you can smell the wonderful
 cooking of a fellow sister. Please come in and join us at the table.
 ~
-0 576 0
+0 624 0
 D3
 ~
 ~
@@ -941,7 +941,7 @@ decoy vault~
 ~
 S
 #SHOPS
-#30652
+#30653
 30652
 30651
 0
@@ -963,14 +963,14 @@ S
 %s Here you go, I hope you like it.~
 1
 0
-30652
+30654
 0
-30671
+30653
 8
 20
 0
 0
-#30654
+#30678
 30650
 0
 0
@@ -992,9 +992,9 @@ S
 %s How pretty!~
 1
 0
-30654
+30652
 0
-30653
+30678
 8
 20
 0
@@ -1011,7 +1011,7 @@ M 0     30652     1     30678    Cook shopkeeper athor kitchen
 G 1     30651     25          Black Berry
 G 2     30652     25          Clear Blue Potion
 M 0     30653     1     30651    Healer blackfuries, level 30 cleric healer name diana
-M 0     30654     1     30651    Queen mab Shopkeeper lava chamber
+M 0     30654     1     30653    Queen mab Shopkeeper lava chamber
 G 1     30650     500          Black Rose
 O 0     30654     1     30651    Fountain lavachamber
 O 0     30655     1     30651    blackfuries board prattle lava chambre
