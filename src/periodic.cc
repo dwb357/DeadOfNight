@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/05 04:45:16 $
-*  $Revision: 1.36 $
+*  $Date: 1997/05/30 05:10:43 $
+*  $Revision: 1.37 $
 */
 
 #include "config.h"
@@ -65,14 +65,13 @@ int mana_gain(struct char_data *ch)
 	    break;
 	}
 
-	if(HasClass(ch, CLASS_CLERIC)     ||
-	   HasClass(ch, CLASS_DRUID)      ||
-	   HasClass(ch, CLASS_SHIFTER)    ||
+	if(HasClass(ch, CLASS_MAGIC_USER)      ||
 	   HasClass(ch, CLASS_PSI))
-	    gain *= 2;
-
-	if(HasClass(ch, CLASS_MAGIC_USER))
 	    gain *= 4;
+	else if(HasClass(ch, CLASS_CLERIC)     ||
+		HasClass(ch, CLASS_DRUID)      ||
+		HasClass(ch, CLASS_SHIFTER))
+	    gain *= 2;
     }
   
     /* poison is killer to regen */
@@ -89,7 +88,7 @@ int mana_gain(struct char_data *ch)
 	gain *= 4;
 
     /* rangers and druids do well in the wilderness */
-    else if(wilderness(ch))
+    if(wilderness(ch))
     {
 	if(HasClass(ch,CLASS_DRUID))
 	    gain = gain * 3 / 2;
@@ -168,7 +167,7 @@ int hit_gain(struct char_data *ch)
 
     if((rp = real_roomp(ch->in_room)) && IS_SET(rp->room_flags, HOSPITAL))
 	gain *= 4;
-    else if (wilderness(ch)) {
+    if (wilderness(ch)) {
 	if(HasClass(ch,CLASS_DRUID)) {
 	    gain = gain * 3 / 2;
 	    sender=1;
@@ -244,7 +243,8 @@ int move_gain(struct char_data *ch)
     
     if((rp = real_roomp(ch->in_room)) && IS_SET(rp->room_flags, HOSPITAL))
 	gain *= 4;
-    else if (wilderness(ch)) {
+
+    if (wilderness(ch)) {
 	if(HasClass(ch,CLASS_DRUID))
 	    gain = gain * 3 / 2;
 	if(HasClass(ch,CLASS_RANGER))

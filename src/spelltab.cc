@@ -1,9 +1,9 @@
 /*
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1997/03/08 09:08:04 $
-*  $Revision: 1.28 $
+*  $Author: dwb $
+*  $Date: 1997/06/20 06:56:03 $
+*  $Revision: 1.29.2.1 $
  */
 
 #include "config.h"
@@ -914,15 +914,15 @@ struct spell_info spell_list[] =
     { "consecrate", SKILL_CONSECRATE, 5, WHILE_STANDING, 10, 0,
       0, 0,
       TAR_SKILL,
-      { 0, 35, 0, 0, 0, 0, 0, 0, 0}},    
+      { 0, 35, 0, 0, 60, 0, 0, 0, 0}},    
     { "last rite", SKILL_LAST_RITE, 5, WHILE_STANDING, 10, 0,
       0, 0,
       TAR_SKILL,
-      { 0, 5, 0, 0, 0, 0, 0, 0, 0}},    
+      { 0, 5, 0, 0, 20, 0, 0, 0, 0}},    
     { "holy veil", SPELL_HOLY_VEIL, 5, WHILE_STANDING, 10, cast_holy_veil,
       0, 0,
       TAR_SELF_ONLY,
-      { 0, 7, 0, 0, 0, 0, 0, 0, 0}},    
+      { 0, 7, 0, 0, 20, 0, 0, 0, 0}},    
 
     { "sing", SKILL_SING, 5, WHILE_STANDING, 10, 0,
       0, 0,

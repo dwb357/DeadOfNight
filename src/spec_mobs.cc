@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:46 $
-*  $Revision: 1.57 $
+*  $Date: 1997/06/08 21:15:22 $
+*  $Revision: 1.58 $
 */
 
 #include "config.h"
@@ -4086,7 +4086,7 @@ int caster_for_hire(struct char_data* targ, struct char_data *ch,
     GET_GOLD(ch) -= cost;
 
     /* last but not least, cast it */
-    sprintf(buf, " '%s' #C%d", info->name, ch->myIdent);
+    sprintf(buf, " '%s' #C%ld", info->name, ch->myIdent);
     do_cast(targ, buf, 0);
 
     return TRUE;

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1995/11/14 07:37:08 $
-*  $Revision: 1.4 $
+*  $Date: 1997/06/20 23:16:06 $
+*  $Revision: 1.5.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -68,18 +68,18 @@ int mana_limit(struct char_data *ch)
     {
       if (HasClass(ch, CLASS_MAGIC_USER)) {
 	max += GET_LEVEL(ch, MAGE_LEVEL_IND) * 10;
+      } else if (HasClass(ch, CLASS_PSI)) {
+	max += GET_LEVEL(ch, PSI_LEVEL_IND) * 10;
       } else if (HasClass(ch, CLASS_CLERIC)) {
 	max += GET_LEVEL(ch, CLERIC_LEVEL_IND) * 8;
-      } else if (HasClass(ch, CLASS_PSI)) {
-	max += GET_LEVEL(ch, PSI_LEVEL_IND) * 8;
       } else if (HasClass(ch, CLASS_DRUID)) {
-	max += GET_LEVEL(ch, DRUID_LEVEL_IND) * 6;
+	max += GET_LEVEL(ch, DRUID_LEVEL_IND) * 8;
       } else if (HasClass(ch, CLASS_PALADIN)) {
-	max += GET_LEVEL(ch, PALADIN_LEVEL_IND) * 5;
+	max += GET_LEVEL(ch, PALADIN_LEVEL_IND) * 6;
       } else if (HasClass(ch, CLASS_RANGER)) {
-	max += GET_LEVEL(ch, RANGER_LEVEL_IND) * 4;
+	max += GET_LEVEL(ch, RANGER_LEVEL_IND) * 6;
       } else if (HasClass(ch, CLASS_SHIFTER)) {
-        max += GET_LEVEL(ch, SHIFTER_LEVEL_IND) * 6;
+        max += GET_LEVEL(ch, SHIFTER_LEVEL_IND) * 5;
       }  else { 
 	max = 100;
       }

@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/08 22:43:10 $
-*  $Revision: 1.24 $
+*  $Date: 1997/06/20 22:42:55 $
+*  $Revision: 1.25 $
 */
 
 /*  structures */
@@ -253,6 +253,8 @@ int rent_house(struct room_data* targ,  struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int room_saver(struct room_data* targ,  struct char_data* ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int diablo_gate(struct room_data* targ,  struct char_data* ch,
+		OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* for scripts */
 int script_special(game_data *targ, char_data *ch, OccurType type,
