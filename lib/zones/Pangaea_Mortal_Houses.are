@@ -153,7 +153,7 @@ use~
 0 0 0 0
 1 200000 1
 #7967
-mortal key 2160~
+mortal key elminister 2160~
 a Pangaean key~
 A key of Pangaean make lies here.
 ~
@@ -1071,6 +1071,8 @@ D0
 ~
 ~
 3 0 7978
+P
+house -limited=45 elminister
 S
 #7998
 A bedroom~
