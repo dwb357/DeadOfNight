@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2000/01/17 19:59:56 $						  *
-*  $Revision: 1.141 $							  *
+*  $Date: 2000/01/22 02:10:18 $						  *
+*  $Revision: 1.142 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -3159,7 +3159,9 @@ void count_spirit(obj_data* obj)
 	room_data*	rp = real_roomp(rm);
 	vector<mob_death>::iterator md;
 	
-	if(rp)
+	if(rp &&
+	   !IS_SET(rp->room_flags, SACRED) &&
+	   !IS_SET(rp->room_flags, CIVILIZED))
 	{
 	    if(rp->deaths.size() == 0)
 		death_rooms.push_back(rm);
