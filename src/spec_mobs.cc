@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/18 04:05:31 $
-*  $Revision: 1.94 $
+*  $Date: 1998/12/20 04:10:40 $
+*  $Revision: 1.95 $
 */
 
 #include "config.h"
@@ -3221,7 +3221,7 @@ int fire_elemental(char_data* targ, char_data *ch,
     act("$n draws upon its abilities and unleashes a lava storm!",
 	TRUE,targ,0,0,TO_ROOM);
     int level = GET_MOB_LEVEL(targ);
-    if(!IS_PC(targ))
+    if(!IS_PC(targ) && !IS_AFFECTED(targ, AFF_CHARM))
 	level += 20;
     cast_spell(SPELL_LAVA_STORM, level, targ, "", SPELL_TYPE_SPELL,
 	       FindChar(targ->fighting), 0);
@@ -3243,7 +3243,7 @@ int water_elemental(char_data* targ, char_data *ch,
     act("$n draws upon its abilities and unleashes a geyser!",
 	TRUE,targ,0,0,TO_ROOM);
     int level = GET_MOB_LEVEL(targ);
-    if(!IS_PC(targ))
+    if(!IS_PC(targ) && !IS_AFFECTED(targ, AFF_CHARM))
 	level += 20;
     cast_spell(SPELL_GEYSER, level, targ, "", SPELL_TYPE_SPELL,
 		FindChar(targ->fighting), 0);
@@ -3265,7 +3265,7 @@ int air_elemental(char_data* targ, char_data *ch,
     act("$n draws upon its abilities and unleashes a windstorm!",
 	TRUE,targ,0,0,TO_ROOM);
     int level = GET_MOB_LEVEL(targ);
-    if(!IS_PC(targ))
+    if(!IS_PC(targ) && !IS_AFFECTED(targ, AFF_CHARM))
 	level += 20;
     cast_spell(SPELL_WIND_STORM, level, targ, "", SPELL_TYPE_SPELL,
 	       FindChar(targ->fighting), 0);
@@ -3288,7 +3288,7 @@ int earth_elemental(char_data* targ, char_data *ch,
 	TRUE,targ,0,0,TO_ROOM);
     
     int level = GET_MOB_LEVEL(targ);
-    if(!IS_PC(targ))
+    if(!IS_PC(targ) && !IS_AFFECTED(targ, AFF_CHARM))
 	level += 20;
     cast_spell(SPELL_EARTHQUAKE, level, targ, "", SPELL_TYPE_SPELL,
 	       FindChar(targ->fighting), 0);
