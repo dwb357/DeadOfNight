@@ -3,16 +3,16 @@
 * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:45 $
-*  $Revision: 1.6 $
+*  $Date: 1999/03/05 06:56:10 $
+*  $Revision: 1.11 $
 ************************************************************************* */
 
 /*
 **  Levels:  int levels[8]
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:27 $
-*  $Revision: 1.10 $
+*  $Date: 1999/03/05 06:56:10 $
+*  $Revision: 1.11 $
 */
 
 /*
@@ -230,16 +230,6 @@ int GetTotLevel(struct char_data *ch)
 
   return (tot);
 }
-
-void StartLevels(struct char_data *ch)
-{
-    int i;
-    
-    for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
-	if(IS_SET(ch->clss, 1 << i))
-	    advance_level(ch, i);
-}
-
 
 int BestClass(struct char_data *ch)
 {

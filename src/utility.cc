@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/06/11 22:28:04 $						  *
-*  $Revision: 1.130 $							  *
+*  $Date: 1999/06/28 19:38:32 $						  *
+*  $Revision: 1.131 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -3019,3 +3019,117 @@ int get_raw_con(char_data* ch)
     return con;
 }
 
+/* Gain maximum in various points */
+void advance_level(char_data *ch, int clss)
+{
+    int add_hp, i;
+  
+    GET_LEVEL(ch, clss) += 1;
+
+    if(GET_LEVEL(ch, clss) > GET_HIGH_LEVEL(ch, clss))
+    {
+	GET_HIGH_LEVEL(ch, clss) = GET_LEVEL(ch, clss);
+	
+	add_hp = con_app[GET_CON(ch)].hitp;
+
+	switch(clss) {
+    
+	case MAGE_LEVEL_IND: 
+	case PSI_LEVEL_IND:
+	    {
+		if (GET_LEVEL(ch, clss) < 50)
+		    add_hp += number(1, 8);
+		else
+		    add_hp += 2;
+	    }
+	    break;
+    
+	case CLERIC_LEVEL_IND:
+	case DRUID_LEVEL_IND:
+	    {
+		if (GET_LEVEL(ch, clss) < 50)
+		    add_hp += number(1, 12);
+		else
+		    add_hp += 3;
+	    }
+	    break;
+    
+	case THIEF_LEVEL_IND:
+	case BARD_LEVEL_IND:
+	    {
+		if (GET_LEVEL(ch, clss) < 50)
+		    add_hp += number(1, 16);
+		else
+		    add_hp += 4;
+	    }
+	    break;
+    
+	case PALADIN_LEVEL_IND : 
+	case RANGER_LEVEL_IND :
+        case SHIFTER_LEVEL_IND :
+	    {
+		if(GET_LEVEL(ch, clss) < 50)
+		    add_hp += number(1, 20);
+		else
+		    add_hp += 5;			      
+	    }
+	    break;
+
+	case WARRIOR_LEVEL_IND : 
+	    {
+		if (GET_LEVEL(ch, clss) < 50)
+		    add_hp += number(1, 24);
+		else
+		    add_hp += 6;
+	    }
+	    break;
+	}
+
+	int cnt = HowManyClasses(ch);
+	add_hp = (add_hp + cnt / 2) / cnt;
+
+	if(get_raw_con(ch) >= 3)
+	    /* always gain hps if at least 3 real con (ie., never took
+	       advantage of the res below con 3 bug */
+	    ch->max_hit += max(1, add_hp);
+	else
+	{
+	    add_hp -= con_app[GET_CON(ch)].hitp;
+	    add_hp += con_app[get_raw_con(ch)].hitp;
+
+	    /* if they've taken advantage of the res with con below 3
+	       bug then let 'em lose hps, but log why */
+	    if(add_hp <= 0)
+	    {
+		print_log("%s con(%d) losing %d hps at level",
+			  GET_REAL_NAME(ch), get_raw_con(ch), add_hp);
+
+		/* let them know why */
+		send_to_char("Your health is rapidly failing you.\n\r", ch);
+	    }
+
+	    ch->max_hit += add_hp;
+	}
+
+	if (ch->spells_to_learn < 240)
+	    ch->spells_to_learn += max(2, wis_app[GET_WIS(ch)].bonus);
+  
+    }
+
+    SET_MAX_LEVEL(ch);
+    SET_MOB_LEVEL(ch);
+    SetClassAttribs(ch);
+
+    add_char_to_hero_list(ch);
+    
+    update_speed(ch);
+}
+
+void StartLevels(struct char_data *ch)
+{
+    int i;
+    
+    for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
+	if(IS_SET(ch->clss, 1 << i))
+	    advance_level(ch, i);
+}
