@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:42 $
-*  $Revision: 1.23 $
+*  $Date: 1999/03/05 06:56:03 $
+*  $Revision: 1.24 $
 */
 
 #include "config.h"
@@ -57,6 +57,7 @@ base_special_procedure::option_list	Board::mOptions[] = {
     BSP_OPTION("-read", opt_int, Board::mRead, 0),
     BSP_OPTION("-write", opt_int, Board::mWrite, 0),
     BSP_OPTION("-remove", opt_int, Board::mRemove, 1),
+    BSP_OPTION("-builder", opt_bool, Board::mBuilder, false),
     { NULL }
 };
 
@@ -69,6 +70,7 @@ Board::Board(obj_data* obj, char*& options)
     mHead = 0;			// ""
 
     mFlags = 0;			// nothing special
+    mBuilder = false;
 
     mWriter = 0;
 
@@ -501,9 +503,10 @@ bool Board::check_limits(char_data* ch, int min)
     else
 	level = GET_TRUST(ch);
 
-    if(level < min)
+    if((mBuilder && !IS_SET(ch->flags, PLR_BUILDER) && !IS_GOD(ch)) ||
+       (level < min))
     {
-	send_to_char("You don't have the authority to do that\n\r", ch);
+	send_to_char("You don't have the authority to do that.\n\r", ch);
 	return 0;
     }
 

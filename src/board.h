@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/07/06 23:56:13 $
-*  $Revision: 1.8 $
+*  $Date: 1999/03/05 06:56:03 $
+*  $Revision: 1.9 $
 */
 
 #ifndef BOARD_H
@@ -34,6 +34,7 @@ private:
 				// permission levels are based on clan
 				// level instead of trust level
     char *mGuildName;		// guild name
+    bool mBuilder;		// board can be read with PLR_BUILDER
 
     struct char_data* mWriter;	// person currently scribbling
 

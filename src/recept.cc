@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/05/13 06:54:19 $
-*  $Revision: 1.54 $
+*  $Date: 1999/06/06 19:35:52 $
+*  $Revision: 1.55 $
 */
 
 #include "config.h"
@@ -556,6 +556,7 @@ protected:
     int		mHome;
     char*	mGuildName;
     int		mGuild;
+    bool	mBuilder;
 
     static base_special_procedure::option_list	mOptions[];
     
@@ -625,6 +626,13 @@ public:
 		FALSE, targ, 0, 0, TO_ROOM);
 	    return TRUE;
 	}
+
+        if(mBuilder && !IS_SET(ch->flags, PLR_BUILDER))
+        {
+            act("$n says, 'You don't seem to be on the guest list!'",
+                FALSE, targ, 0, 0, TO_ROOM);
+            return TRUE;
+        }
 
 	if(mGuild >= 0 && ch->guild != mGuild)
 	{
@@ -783,6 +791,7 @@ base_special_procedure::option_list	receptionist_object::mOptions[] = {
     BSP_OPTION("-limit", opt_int, receptionist_object::mLimit, MAX_OBJ_SAVE),
     BSP_OPTION("-home", opt_int, receptionist_object::mHome, 0),
     BSP_OPTION("-guild", opt_str, receptionist_object::mGuildName, 0),
+    BSP_OPTION("-builder", opt_bool, receptionist_object::mBuilder, false),
     { NULL }
 };
 
