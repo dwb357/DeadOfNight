@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/11/24 06:52:50 $
-*  $Revision: 1.48 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.49 $
 */
 #include "config.h"
 
@@ -659,6 +659,7 @@ void do_steal(COMMAND_ARGS)
 
     if(NewSkillSave(ch, victim, SKILL_STEAL, percent, 0))
     {
+	unhide(ch);
 	if(obj)
 	    FailSteal(ch, victim, percent,
 		      "$n tried to steal something from you!",

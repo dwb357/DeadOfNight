@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/11/24 07:01:07 $
-*  $Revision: 1.95 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.96 $
 */
 
 #include "config.h"
@@ -114,26 +114,31 @@ void hide_test(char_data *ch, int cmd)
     static int legal[]={8 /*exits*/, 15 /*look*/, 16 /*score*/, 19 /*tell*/,
 			20 /*inventory*/, 38 /*help*/, 39 /*who*/,
 			54 /*news*/, 55 /*equipment*/, 62 /*weather*/,
-			65 /*last*/,
-			69 /*save*/, 76 /*time*/, 
+			65 /*last*/, 69 /*save*/, 76 /*time*/, 
 			80, 81, 82, /*idea, bug, typo*/
-			164 /* practise */,
-			168 /*info*/, 170 /*practice*/,
+			153 /*hide*/, 156 /* steal */,
+			164 /* practise */, 168 /*info*/, 170 /*practice*/,
 			174 /*levels*/, 189 /*reply*/,
-			199 /*brief*/, 200 /*wizlist*/,
-			201 /*consider*/, 212 /*credits*/, 213 /*compact*/,
-			215 /*deafen*/, 217 /*wimpy*/, 233 /*title*/,
+			193 /*set*/, 200 /*wizlist*/,
+			201 /*consider*/, 212 /*credits*/,
+			215 /*deafen*/, 234 /*whozone*/,
 			236 /*attribute*/, 237 /*world*/, 238 /*allspells*/,
+			247 /*chpwd*/, 253 /*leeches*/,
 			259 /*spells*/, 320 /*commands*/, 323 /*gtell*/,
-			324 /*alias*/, 325 /*unalias*/, 337 /*display*/,
-			338 /*aggressive*/, 341 /*color*/, 347 /*notell*/,
-			348 /*flags*/, 350 /*autoexit*/, 351 /*helptopics*/,
+			324 /*alias*/, 325 /*unalias*/, 335 /*cls*/,
+			348 /*flags*/, 351 /*helptopics*/,
 			400 /*motd*/, 404 /*page*/, 417 /*channels*/,
-			234 /*whozone*/, 153 /*hide*/, 41 /*echo*/,
-			253 /*leeches*/,
-			442 /*clans*/,
+			406 /*policy*/, 428 /* herolist */,
+			441 /* aclan */, 442 /*clans*/,
 			447 /*palm*/, 448 /*place*/,
-			449, 450,	// spy, trail
+			449 /*spy*/ , 450 /*trail*/,
+			461 /* legendlist */,
+			/* depreciated commands */
+			414 /*name*/, 233 /*title*/, 199 /*brief*/,
+			213 /*compact*/, 217 /*wimpy*/, 350 /*autoexit*/,
+			341 /*color*/, 41 /*echo*/, 210 /*noshout*/,
+			337 /*display*/, 222 /*nohassle*/, 338 /*aggressive*/,
+			347 /*notell*/,
 			0};  
   
 
