@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/02/25 06:34:12 $
-*  $Revision: 1.31 $
+*  $Author: smith $
+*  $Date: 2003/03/02 06:30:39 $
+*  $Revision: 1.32 $
 ************************************************************************ */
 
 #include "system.h"
@@ -145,7 +145,7 @@ void string_add(descriptor_data *d, char *str) {
     else 
 	buf += "\n\r";
 
-    int max = d->max_str - buf.size();
+    int max = d->max_str - buf.size() - (*d->sstr).size();
     if(max < 0)
     {
         char_data* tmp_char = FindChar(d->character);
@@ -154,7 +154,7 @@ void string_add(descriptor_data *d, char *str) {
         else
             print_log("Odd stuff in string_add");
 
-	buf.replace(d->max_str, string::npos, "");
+	buf.replace(max + buf.size(), string::npos, "");
 
 	terminator = true;
     }
@@ -210,7 +210,7 @@ void do_describe(COMMAND_ARGS) {
     ch->description = "";
     descriptor_data* tmp_desc = FindDescriptor(ch->desc);
     if (tmp_desc)
-	begin_editing(tmp_desc, &ch->description, 256);
+	begin_editing(tmp_desc, &ch->description, 1024);
     else
         print_log("do_describe having problems");
 }
