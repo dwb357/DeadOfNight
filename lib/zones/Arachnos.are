@@ -1338,10 +1338,10 @@ G 1 4050 100 		give him a golden potion
 M 0 4052 9 4077                        wolf spider
 D 0 4100 0 2
 D 0 4101 2 2
-M 0 4067 3 6133  Poisonous spider 1
-M 0 4067 3 6133                   2
-M 0 4067 3 6133                   3
-M 0 4068 1 6134                 Queen Spider
+M 0 4067 3 4104  Poisonous spider 1
+M 0 4067 3 4104                   2
+M 0 4067 3 4104                   3
+M 0 4068 1 4104                 Queen Spider
 G 1 4050 999
 G 1 4060 1                                      iron scepter
 S
