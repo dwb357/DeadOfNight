@@ -2488,7 +2488,7 @@ D4
 Through the grate you see a large throng of people.
 ~
 grate up~
-5 2796 4679
+5 4659 4679
 S
 #4752
 Sewers of Tyrsis~
@@ -2587,8 +2587,8 @@ secret~
 37 4660 4721
 D3
 ~
-secret~
-0 2803 4755
+~
+0 -1 4755
 S
 #4757
 Sewers of Tyrsis~
