@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:12 $
-*  $Revision: 1.10 $
+*  $Date: 1997/04/22 04:30:52 $
+*  $Revision: 1.11 $
 ************************************************************************ */
 
 #include "config.h"
@@ -237,6 +237,11 @@ void quad_arg(char *arg, int *type, char *name, int *field, char *string)
 	 
 void do_describe(struct char_data* ch, char* arg, int cmd)
 {
+    if(IS_NPC(ch))
+    {
+	send_to_char("You're just a mob!\n\r", ch);
+	return;
+    }
     send_to_char("Enter description, terminate with @\n\r", ch);
     if(ch->description)
     {
