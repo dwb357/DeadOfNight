@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/16 00:05:48 $
-*  $Revision: 1.43 $
+*  $Date: 1998/03/29 22:49:08 $
+*  $Revision: 1.44 $
 */
 #include "config.h"
 
@@ -613,6 +613,11 @@ void do_animal_friendship(struct char_data *ch, char *argument,int command)
   if (GET_MAX_LEVEL(ch)<GET_MAX_LEVEL(target)) {
     send_to_char ("This beast is too powerful for you to befriend!\n\r",ch);
     return;
+  }
+
+  if(IS_IMMORTAL(target)) {
+      send_to_char("Leave the gods alone\n\r", ch);
+      return;
   }
 
   if(check_peaceful(ch, "It's way to serene here for that.\n\r"))
