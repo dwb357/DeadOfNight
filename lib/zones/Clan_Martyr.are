@@ -1197,7 +1197,9 @@ MANY are now of the opinion, my dear Lorenzo, that no two things are more discor
 
 
 
+
 ompany, his air, his manner of speaking, and that he affects to throw off all appearances of anything that may look like ordinary life and conversation.  For a man wanting to be ready-equipped for any sort of violence despises the formal dress of a civili
+
 
 
 
@@ -1223,7 +1225,9 @@ an and thinks no dress fit for his purpose but a suit of armor.  And as to civil
 
 
 
+
 ly when he thinks it his duty, instead of talking and looking like other men, to frighten everyone he meets with a volley of oaths and a terrible pair of whiskers?  This indeed gives some countenance to such an opinion and makes people look upon a soldier
+
 
 
 
@@ -1252,7 +1256,9 @@ FABRIZIO.  Now that we are provided with men, it is time to arm them, I think.  
 
 
 
+
 e light-armed were called velites.  Under this name were included all those using slings, bows, and darts;  for their defense, the greater part of them wore helmets on their heads, and a sort of buckler on their left arm.  They fought outside of the ranks
+
 
 
 
@@ -1278,7 +1284,9 @@ e light-armed were called velites.  Under this name were included all those usin
 
 
 
+
 lated with an iron rim at the top to defend it against the edge of sharp weapons and another at the bottom to keep it from being damaged by frequent rubbing against the ground.  Their offensive weapons consisted of a sword, about a yard long, on their lef
+
 
 
 
@@ -1307,7 +1315,9 @@ THE greatest error, then, that a general can be guilty of, in drawing up an army
 
 
 
+
 g one line into another;  for those in the front can neither be supported nor relieved in time of action except by this method so admirably observed by the Romans.  Now to point out the method by which these things were effected, I must tell you that the 
+
 
 
 
@@ -1333,7 +1343,9 @@ Romans divided each legion into hastati, principes, and triarii;  the first were
 
 
 
+
  still larger intervals between the men in their ranks, into which they could admit both the principes and hastati when the occasion arose.  Besides these, they had their slingers, bowmen, and other light-armed soldiers who were not incorporated into thes
+
 
 
 
@@ -1359,7 +1371,9 @@ e ranks but posted in the front to the right and left between the cavalry and in
 
 
 
+
 ack, they retreated either along the flanks of the army, or through certain intervals in it left open for that purpose- to cover the sutlers and servants and other unarmed people that followed the camp.  After this, the hastati advanced against the enemy;
+
 
 
 
@@ -1385,6 +1399,7 @@ ack, they retreated either along the flanks of the army, or through certain inte
 
 
 
+
 r, attacked with greater vigor and strength than ever;  if that miscarried, the day was lost, because they had no other resource or means of relief left.  The cavalry was stationed on each side of the infrantry in the form of two wings.  As occasion requi
 
 
@@ -1398,7 +1413,9 @@ r, attacked with greater vigor and strength than ever;  if that miscarried, the 
 
 
 
+
 red, they sometimes engaged the enemy's cavalry and sometimes supported their own infantry.  This method of renewing the attack thrice can hardly be withstood, for then fortuna must abandon you thrice and the enemy must have enough virtu to defeat you thr
+
 
 
 
@@ -1443,62 +1460,62 @@ D4
 9 0 30331
 S
 #LAYOUT
-30300 1 300 100 350 150
-30301 1 300 100 400 200
-30302 1 100 100 200 200
-30303 1 100 100 450 250
-30304 1 100 100 500 300
-30305 1 100 100 550 350
-30306 1 100 100 600 400
-30307 1 100 100 650 450
-30308 1 100 100 700 500
-30309 1 100 100 750 550
-30310 1 100 100 800 600
-30311 1 100 100 850 650
-30312 1 100 100 900 700
-30313 1 100 100 950 750
-30314 1 100 100 1000 800
-30315 1 100 100 1050 850
-30316 1 100 100 1100 900
-30317 1 100 100 1150 950
-30318 1 100 100 1200 1000
-30319 1 100 100 1250 1050
-30320 1 100 100 1300 1100
-30321 1 100 100 1350 1150
-30322 1 100 100 1400 1200
-30323 1 100 100 1450 1250
-30324 1 100 100 1500 1300
-30325 1 100 100 1550 1350
-30326 1 100 100 1600 1400
-30327 1 100 100 1650 1450
-30328 1 100 100 1700 1500
-30329 1 100 100 1750 1550
-30330 1 100 100 1800 1600
-30331 1 100 100 1850 1650
-30332 1 100 100 1900 1700
-30333 1 100 100 1950 1750
-30334 1 100 100 2000 1800
-30335 1 100 100 2050 1850
-30336 1 100 100 2100 1900
-30337 1 100 100 2150 1950
-30338 1 100 100 2200 2000
-30339 1 100 100 2250 2050
-30340 1 100 100 2300 2100
-30341 1 100 100 2350 2150
-30342 1 100 100 2400 2200
-30343 1 100 100 2450 2250
-30344 1 100 100 2500 2300
-30345 1 100 100 2550 2350
-30346 1 100 100 2600 2400
-30347 1 100 100 2650 2450
-30348 1 100 100 2700 2500
-30349 1 100 100 2750 2550
-30350 1 100 100 2800 2600
-30351 1 100 100 2850 2650
-30352 1 100 100 2900 2700
-30353 1 100 100 2950 2750
-30354 1 100 100 3000 2800
-30355 1 100 100 3050 2850
+30300 1 2400 700 2450 750
+30301 1 2400 900 2450 950
+30302 1 2200 900 2250 950
+30303 1 2000 900 2050 950
+30304 0 2100 800 2150 850
+30305 -1 2200 700 2250 750
+30306 -1 2000 700 2050 750
+30307 -1 1800 700 1850 750
+30308 -1 1600 700 1650 750
+30309 -1 1800 500 1850 550
+30310 -1 1800 900 1850 950
+30311 -1 1600 500 1650 550
+30312 -1 1600 900 1650 950
+30313 -1 1800 1100 1850 1150
+30314 -1 1600 1100 1650 1150
+30315 -1 1600 900 1650 950
+30316 -1 1600 500 1650 550
+30317 -1 1400 500 1450 550
+30318 -1 1600 300 1650 350
+30319 -1 1400 300 1450 350
+30320 -1 1400 100 1450 150
+30321 -1 1800 300 1850 350
+30322 -1 1600 100 1650 150
+30323 -1 1800 1300 1850 1350
+30324 -1 1600 1300 1650 1350
+30325 -1 1400 1300 1450 1350
+30326 -1 1600 1500 1650 1550
+30327 -1 1800 1300 1850 1350
+30328 -1 1400 700 1450 750
+30329 -1 1400 900 1450 950
+30330 -1 1200 700 1250 750
+30331 -1 1000 700 1050 750
+30332 -1 1200 500 1250 550
+30333 -1 1200 900 1250 950
+30334 -1 1000 900 1050 950
+30335 -1 1000 500 1050 550
+30336 -1 1000 700 1050 750
+30337 -1 800 700 850 750
+30338 -1 800 500 850 550
+30339 -1 800 900 850 950
+30340 -1 800 700 850 750
+30341 0 1100 800 1150 850
+30342 0 900 800 950 850
+30343 0 900 1000 950 1050
+30344 1 800 1100 850 1150
+30345 2 700 1200 750 1250
+30346 0 700 800 750 850
+30347 0 700 600 750 650
+30348 0 700 1000 750 1050
+30349 0 500 800 550 850
+30350 0 300 800 350 850
+30351 0 300 600 350 650
+30352 0 100 600 150 650
+30353 0 1100 1000 1150 1050
+30354 -1 2000 500 2050 550
+30355 -2 1100 600 1150 650
 ~
 #SHOPS
 #30301
