@@ -75,7 +75,7 @@ how many people out of fear alone fled this inn.
 -1 0 0 7
 7 7 1
 P
-receptionist -limited=25
+receptionist -limited=25 -guild=8
 S
 
 ~
