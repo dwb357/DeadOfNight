@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 03:56:45 $
-*  $Revision: 1.33 $
+*  $Date: 1998/01/29 03:44:26 $
+*  $Revision: 1.34 $
  */
 
 #include "config.h"
@@ -465,11 +465,11 @@ struct spell_info spell_list[] =
 	  {  0, 0, 0, 0, 0, 0, 0, 0, 0 }},
     { "astral walk", 101, 12, WHILE_STANDING, 100, cast_astral_walk,
           0,0,
-	  TAR_CHAR_WORLD,
+	  TAR_CHAR_WORLD | TAR_SELF_NONO,
 	  { 28, 0, 0, 0, 0, 0, 0, 0, 0 }},
     { "nature walk", 129, 12, WHILE_STANDING, 100, cast_nature_walk,
           0,0,
-	  TAR_CHAR_WORLD,
+	  TAR_CHAR_WORLD | TAR_SELF_NONO,
 	  { 0, 0, 0, 0, 0, 28, 0, 0, 0 }},
     { "resurrection", 102, 12, WHILE_STANDING, 30, cast_resurrection,
           0,0,

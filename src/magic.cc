@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:08:57 $
-*  $Revision: 1.87 $
+*  $Date: 1998/02/16 00:05:43 $
+*  $Revision: 1.88 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2118,19 +2118,25 @@ void spell_empathic_heal(byte level, struct char_data *ch, int type,
 void spell_astral_walk(byte level, struct char_data *ch, int type,
   struct char_data *victim, struct obj_data *obj)
 {
-  assert(ch && victim);
+    assert(ch && victim);
 
-  if(!travel_check(ch, victim))
-  {
-    send_to_char("You failed.\n\r", ch);
-    return;
-  }
+    if(ch == victim)
+    {
+	send_to_char("POOF!  You're there!\n\r", ch);
+	return;
+    }
 
-  act("$n opens a rift in space and steps in!!",TRUE,ch,0,0,TO_ROOM);
-  char_from_room(ch);
-  char_to_room(ch, victim->in_room);
-  act("You are blinded for a moment as $n appears in a flash of light!",TRUE,ch,0,0,TO_ROOM);
-  do_look(ch, "",15);
+    if(!travel_check(ch, victim))
+    {
+	send_to_char("You failed.\n\r", ch);
+	return;
+    }
+
+    act("$n opens a rift in space and steps in!!",TRUE,ch,0,0,TO_ROOM);
+    char_from_room(ch);
+    char_to_room(ch, victim->in_room);
+    act("You are blinded for a moment as $n appears in a flash of light!",TRUE,ch,0,0,TO_ROOM);
+    do_look(ch, "",15);
 }
 
 void spell_word_of_recall(byte level, struct char_data *ch, int type,
@@ -2192,34 +2198,40 @@ void spell_word_of_recall(byte level, struct char_data *ch, int type,
 void spell_nature_walk(byte level, struct char_data *ch, int type,
                        struct char_data *victim, struct obj_data *obj)
 {
-  struct room_data *rp;
+    struct room_data *rp;
 
-  assert(ch && victim);
+    assert(ch && victim);
 
-  if (!wilderness(ch)) {
-    send_to_char("You must be outdoors to go on a nature walk.\n\r",ch);
-    return;
-  }
+    if(ch == victim)
+    {
+	send_to_char("POOF!  You're there!\n\r", ch);
+	return;
+    }
 
-  rp = real_roomp(victim->in_room);
-  if (!wilderness(victim)) {
-    send_to_char("You cannot walk there since it is not outdoors.\n\r",ch);
-    return;
-  }
+    if (!wilderness(ch)) {
+	send_to_char("You must be outdoors to go on a nature walk.\n\r",ch);
+	return;
+    }
 
-  if(!travel_check(ch, victim))
-  {
-    send_to_char("You failed.\n\r", ch);
-    return;
-  }
+    rp = real_roomp(victim->in_room);
+    if (!wilderness(victim)) {
+	send_to_char("You cannot walk there since it is not outdoors.\n\r",ch);
+	return;
+    }
 
-  act("Nature comes to the assistance of $n and whisks them away!",
-      TRUE,ch,0,0,TO_ROOM);
-  char_from_room(ch);
-  char_to_room(ch, victim->in_room);
+    if(!travel_check(ch, victim))
+    {
+	send_to_char("You failed.\n\r", ch);
+	return;
+    }
 
-  act("You feel a rush of wind as $n suddenly appears!",TRUE,ch,0,0,TO_ROOM);
-  do_look(ch, "",15);
+    act("Nature comes to the assistance of $n and whisks them away!",
+	TRUE,ch,0,0,TO_ROOM);
+    char_from_room(ch);
+    char_to_room(ch, victim->in_room);
+
+    act("You feel a rush of wind as $n suddenly appears!",TRUE,ch,0,0,TO_ROOM);
+    do_look(ch, "",15);
 }
 
 void spell_teleport(byte level, struct char_data *ch, int type,
