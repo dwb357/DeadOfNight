@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 07:28:19 $
-*  $Revision: 1.20 $
+*  $Date: 1998/08/15 19:25:01 $
+*  $Revision: 1.21 $
 */
 #include "config.h"
 
@@ -38,22 +38,16 @@
 #include "skills.h"
 #include "sblock.h"
 #include "fight.h"
-
 #include "skill_sorter.h"
 
-/* a macro to make declaring basic skills, right now none of these
-   are usable to smart mobs.  Eventually they'll need to be done
-   right, complete with logic and pre_call methods. */
+
+// all the meaningless empty skills of bards.  Songs come later, but
+// this gets the various skills into the registry so they can be
+// taught, etc.  Most of these eventually have separate commands to
+// activate them.  Those that do probably need to have logic and
+// pre_call methods added at some point.
 #define BARD_SKILL(name, skill, targets, level) \
 REGISTER_SKILL(name, skill, targets, 0, 0, 0, 0, 0, 0, 0, 0, 0, level)
-
-#define REGISTER_SONG(name, level) \
-byte SPELL_CLASS(name)::levels[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, level};\
-static SPELL_CLASS(name) name##_register;
-
-/* all the meaningless empty skills of bards.  Songs come later, but
-   this gets the various skills into the registry so they can be
-   taught, etc. */
 BARD_SKILL(sing, SKILL_SING, 0, 1);
 BARD_SKILL(play, SKILL_PLAY, 0, 1);
 BARD_SKILL(juggle, SKILL_JUGGLE, 0, 5);
@@ -68,7 +62,10 @@ BARD_SKILL(acappella, SKILL_ACAPPELLA, 0, 30);
 BARD_SKILL(dance, SKILL_DANCE, 0, 20);
 BARD_SKILL(return, SKILL_RETURN, 0, 25);
 
+
+// prototypes
 bool has_instrument(char_data* ch, int instrument);
+
 
 // the base class for all songs.  Has some extra info over spells in
 // that it records the lyrics, tempo, etc.
@@ -83,7 +80,8 @@ public:
 	      int iFlags,
 	      byte* iLevels)
 	: spell_info(iName, iNumber, 0, iMana, 
-		     WHILE_SITTING, (iFlags | TAR_SONG) & ~TAR_SKILL,
+		     WHILE_SITTING | whFighting,
+		     (iFlags | TAR_SONG) & ~TAR_SKILL,
 		     iLevels) {
 	    title = 0;
 	    flags = 0;
@@ -91,62 +89,15 @@ public:
 	    instrument = 0;
 	}
     
-    // do the dirty deed of singing the song
-    virtual bool sing(struct char_data* ch) {
-	int chance;
-	int alt = 0;
+    // basic interface for the sing command.  Once we've found the
+    // song we wind up in sing(...) for further processing.  This
+    // allows individual songs to add conditions.
+    virtual void sing(char_data* bard, char* args);
 
-	if(!(flags & SONG_INSTRUMENT))
-	{
-	    // song takes no accompaniment, success is song ability
-	    // modified by singing ability
-	    chance = (ch->skills[SKILL_SING].learned * 
-		      ch->skills[skill].learned *
-		      100);
-	}
-	else if(has_instrument(ch, instrument))
-	{
-	    // they have an appropriate instrument, success is song
-	    // ability modified by singing and instrument
-	    chance = (ch->skills[SKILL_SING].learned *
-		      ch->skills[skill].learned *
-		      ch->skills[SKILL_INSTRUMENT].learned);
-	    alt = SKILL_INSTRUMENT;
-	}
-	else if(can_do(ch, SKILL_ACAPPELLA, true))
-	{
-	    // they don't have the right instrument, but they've
-	    // figured out how to sing acappella, success is song
-	    // ability modified by singing and acappella, halved 
-	    chance = (ch->skills[SKILL_SING].learned *
-		      ch->skills[skill].learned *
-		      ch->skills[SKILL_ACAPPELLA].learned);
-	    alt = SKILL_ACAPPELLA;
-	    chance /= 2;
-	}
-	else
-	    chance = 0;
-
-	if(number(0, 1000000) >= chance)
-	{
-	    send_to_char("You flub your lines!\n\r", ch);
-
-	    // if they had no chance then they can't improve didly
-	    if(chance == 0)
-		return false;
-
-	    // give them a chance to improve one of the skills, but
-	    // they can't improve both from one attempt
-	    if(!alt || !LearnFromMistake(ch, alt, false))
-		LearnFromMistake(ch, SKILL_SING, false);
-
-	    return false;
-	}
-
-	cast(GET_MAX_LEVEL(ch), ch, NULL, SPELL_TYPE_SONG, NULL, NULL);
-
-	return true;
-    }
+    // we've reached a point in the song where the song should
+    // actually take affect, see if we've done it right and take
+    // affect on somebody
+    virtual bool affect(struct char_data* ch);
 
     // read in the lyrics and other bits of trivia from the data
     // file.  Not sure how truly useful this is, songs are initialized
@@ -166,6 +117,55 @@ public:
     int			duration;		// how long affect lasts
     vector<const char*>	lines;			// the 
 };
+
+
+// this is the periodic event that really does the work of having the
+// bard sing a song, line-by-line over time
+class bardic_event_t : public event_t
+{
+public:
+    // standard initialization type stuff, including copying flags
+    // into the mob_act flags if necessary.
+    bardic_event_t(char_data* singer, SongInfo* song, int line);
+
+    // destructor, mostly just make sure we haven't left the poor
+    // sucker unable to do anything else.
+    ~bardic_event_t(void);
+
+    // real periodic effort in singing.  Find the line to utter, utter
+    // it, and if it's an affecting line, ask the song to do the right
+    // thing.
+    void process(int now);
+
+protected:
+    SongInfo*		m_song;
+    unsigned		m_line;
+    CHARACTER		m_singer;
+};
+
+
+// Utility procs for bardic song affects.  Basically what we do is
+// every time the song activates (periodically for ongoing affects) we
+// update the event.  If the event ever fires, the affect gets
+// removed.
+class song_affect : public affected_type
+{
+public:
+    // all the normal initialization fun and games
+    song_affect(char_data* bard, char_data* victim,
+		      int duration, int skill, va_list args);
+
+    // oops, it timed out so we gotta nuke the affect
+    virtual void	process(int now);
+
+    // refresh by requeueing us an appropriate period of time later
+    virtual void	requeue(void);
+
+    // put a bardic affect onto a character.  It'll need to be
+    // periodically refreshed or it will expire.
+    static void		add(char_data* victim);
+};
+
 
 #define GETN(fld) \
 { \
@@ -249,6 +249,150 @@ void SongInfo::boot(const char* file)
     }
 }
 
+void SongInfo::sing(char_data* ch, char* args) 
+{
+    // can't sing in silence
+    if(apply_soundproof(ch))
+	return;
+    
+    // make sure we're sufficient level to sing it
+    if(min_level[BARD_LEVEL_IND] > GET_LEVEL(ch, BARD_LEVEL_IND))
+    {
+	send_to_char("You can't remember the words.\n\r", ch);
+	return;
+    }
+
+    // make sure we've learned it at least a little
+    if(!ch->skills  || !ch->skills[skill].learned)
+    {
+	send_to_char("You haven't learned it yet.\n\r", ch);
+	return;
+    }
+    
+    // violent action in peaceful room?
+    if(IS_SET(targets, TAR_VIOLENT) &&
+       check_peaceful(ch, "Impolite actions are banned here.\n\r"))
+    {
+	return;
+    }
+
+    // appropriate position?
+    if(!IS_SET(minimum_position, 1 << GET_POS(ch)))
+    {
+	switch(GET_POS(ch)) {
+	case POSITION_SLEEPING :
+	    send_to_char("You dream of being a great bard.\n\r", ch);
+	    break;
+	case POSITION_RESTING :
+	    send_to_char("You can't concentrate enough while resting.\n\r",ch);
+	    break;
+	case POSITION_SITTING :
+	    send_to_char("You can't do this sitting!\n\r", ch);
+	    break;
+	default:
+	    send_to_char("It seems like you're in pretty bad shape!\n\r",ch);
+	    break;
+	}
+	return;
+    }
+
+    if(MOUNTED(ch) && !IS_SET(minimum_position, whMounted))
+    {
+	send_to_char("You can't concentrate aboard this beast.\n\r",
+		     ch);
+	return;
+    }
+
+    if(FIGHTING(ch) && !IS_SET(minimum_position, whFighting))
+    {
+	send_to_char("You're a little busy right now.\n\r", ch);
+	return;
+    }
+
+    // if it needs an instrument they must have either the instrument
+    // or acappella skill
+    if(IS_SET(flags, SONG_INSTRUMENT) &&
+       !has_instrument(ch, instrument))
+    {
+	if(!can_do(ch, SKILL_ACAPPELLA, true))
+	{
+	    send_to_char(
+		"Hey Elvis, you don't have the right instrument!\n\r", ch);
+	    return;
+	}
+	else
+	    send_to_char(
+		"You do the best you can with no accompaniment\n\r", ch);
+    }
+
+    // tell the world ALL about it
+    send_to_char("You sing a bardic tale.\n\r", ch);
+    act("$n begins a bardic tale.", FALSE, ch, NULL, NULL, TO_ROOM);
+
+    // create the periodic event which will actually do the singing.
+    // Note that unlike normal events, we fire songs off with a
+    // process so that they immediately sing the first line
+    bardic_event_t* event = new bardic_event_t(ch, this, 0);
+    event->process(0);
+}
+
+bool SongInfo::affect(struct char_data* ch) 
+{
+    int chance;
+    int alt = 0;
+
+    if(!(flags & SONG_INSTRUMENT))
+    {
+	// song takes no accompaniment, success is song ability
+	// modified by singing ability
+	chance = (ch->skills[SKILL_SING].learned * 
+		  ch->skills[skill].learned *
+		  100);
+    }
+    else if(has_instrument(ch, instrument))
+    {
+	// they have an appropriate instrument, success is song
+	// ability modified by singing and instrument
+	chance = (ch->skills[SKILL_SING].learned *
+		  ch->skills[skill].learned *
+		  ch->skills[SKILL_INSTRUMENT].learned);
+	alt = SKILL_INSTRUMENT;
+    }
+    else if(can_do(ch, SKILL_ACAPPELLA, true))
+    {
+	// they don't have the right instrument, but they've
+	// figured out how to sing acappella, success is song
+	// ability modified by singing and acappella, halved 
+	chance = (ch->skills[SKILL_SING].learned *
+		  ch->skills[skill].learned *
+		  ch->skills[SKILL_ACAPPELLA].learned);
+	alt = SKILL_ACAPPELLA;
+	chance /= 2;
+    }
+    else
+	chance = 0;
+
+    if(number(0, 1000000) >= chance)
+    {
+	send_to_char("You flub your lines!\n\r", ch);
+
+	// if they had no chance then they can't improve didly
+	if(chance == 0)
+	    return false;
+
+	// give them a chance to improve one of the skills, but
+	// they can't improve both from one attempt
+	if(!alt || !LearnFromMistake(ch, alt, false))
+	    LearnFromMistake(ch, SKILL_SING, false);
+
+	return false;
+    }
+
+    cast(GET_MAX_LEVEL(ch), ch, NULL, SPELL_TYPE_SONG, NULL, NULL);
+
+    return true;
+}
+
 // glue routine so that SongInfo is a completely local class
 void boot_songs(const char* file)
 {
@@ -276,169 +420,174 @@ SongInfo* SongInfo::find(int num)
 }
 
 
-// this is the periodic event that really does the work of having the
-// bard sing a song, line-by-line over time
-class bardic_event_t : public event_t
+bardic_event_t::bardic_event_t(char_data* singer, SongInfo* song, int line)
+    : event_t("sing: %s %s", GET_NAME(singer), song->title)
 {
-public:
-    // standard initialization type stuff, including copying flags
-    // into the mob_act flags if necessary.
-    bardic_event_t(char_data* singer, SongInfo* song, int line)
-	: event_t("song: %s %s", GET_NAME(singer), song->title)
+    m_song = song;
+    m_line = line;
+    m_singer = singer->Ident();
+ 
+    singer->timers[SING_TIMER] = this;	// only one song at a time!
+ 
+    if(IS_SET(song->flags, SONG_INTERRUPTIBLE))
+	SET_BIT(singer->mob_act, ACT_INTERRUPTIBLE);
+ 
+    if(IS_SET(song->flags, SONG_IMMOBILE))
+	SET_BIT(singer->mob_act, ACT_IMMOBILE);
+}
+ 
+
+// destructor, mostly just make sure we haven't left the poor
+// sucker unable to do anything else.
+bardic_event_t::~bardic_event_t(void)
+{
+    char_data*	ch = FindChar(m_singer);
+ 
+    if(ch)
     {
-	m_song = song;
-	m_line = line;
-	m_singer = singer->Ident();
-
-	singer->timers[SING_TIMER] = this;	// only one song at a time!
-
-	if(IS_SET(song->flags, SONG_INTERRUPTIBLE))
-	    SET_BIT(singer->mob_act, ACT_INTERRUPTIBLE);
-
-	if(IS_SET(song->flags, SONG_IMMOBILE))
-	    SET_BIT(singer->mob_act, ACT_IMMOBILE);
+	REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
+	REMOVE_BIT(ch->mob_act, ACT_INTERRUPTIBLE);
+	ch->timers[SING_TIMER] = 0;
     }
+}
+ 
 
-    // destructor, mostly just make sure we haven't left the poor
-    // sucker unable to do anything else.
-    ~bardic_event_t(void)
+// real periodic effort in singing.  Find the line to utter, utter it,
+// and if it's an affecting line, ask the song to do the right thing.
+void bardic_event_t::process(int now)
+{
+    struct char_data*	ch = FindChar(m_singer);
+    int			doit = false;
+    const char*		line;
+ 
+    if(!ch)			// singer disappeared
+    {			// we better do likewise
+	delete this;
+	return;
+    }
+     
+    unhide(ch);		// can't perform AND hide...
+ 
+    // charge mana on the first line of each song
+    if(m_line == 0)
     {
-	char_data*	ch = FindChar(m_singer);
-
-	if(ch)
+	if(GET_MANA(ch) < m_song->min_usesmana)
 	{
-	    REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
-	    REMOVE_BIT(ch->mob_act, ACT_INTERRUPTIBLE);
-	    ch->timers[SING_TIMER] = 0;
-	}
-    }
-
-    // real periodic effort in singing.  Find the line to utter, utter
-    // it, and if it's an affecting line, ask the song to do the right
-    // thing.
-    void process(int now)
-    {
-	struct char_data*	ch = FindChar(m_singer);
-	int			doit = false;
-	const char*		line;
-
-	if(!ch)			// singer disappeared
-	{			// we better do likewise
+	    print_ch(ch, "You don't have enough mana.\n\r");
 	    delete this;
 	    return;
 	}
-    
-	unhide(ch);		// can't perform AND hide...
-
-	// charge mana on the first line of each song
-	if(m_line == 0)
+ 
+	use_mana(ch, m_song->min_usesmana);
+    }
+ 
+    // bards become visible when singing 3rd line
+    if(m_line >= 2)
+	appear(ch);
+ 
+    line = m_song->lines[m_line];		// find the right line
+    if(*line == '*')			// check for affecting line
+    {
+	doit++;
+	line++;
+    }
+     
+    // sing it baby!
+    act("You sing '$T'", FALSE, ch, NULL, (char*) line, TO_CHAR);
+    act("$n sings '$T'", FALSE, ch, NULL, (char*) line, TO_ROOM);
+ 
+    // take the affect if it's supposed to happen now, if they've
+    // blown singing it bail
+    if(doit && !m_song->affect(ch))
+    {
+	delete this;
+	return;
+    }
+ 
+    // see if it's all sung
+    if(++m_line >= m_song->lines.size())
+    {
+	// repeating song, set to play it over again from the
+	// start.  Probably should be a way to start a chorus in
+	// the middle, but oh well.
+	if(IS_SET(m_song->flags, SONG_REPEAT))
+	    m_line = 0;
+	else
 	{
-	    if(GET_MANA(ch) < m_song->min_usesmana)
-	    {
-		print_ch(ch, "You don't have enough mana.\n\r");
-		delete this;
-		return;
-	    }
-
-	    use_mana(ch, m_song->min_usesmana);
-	}
-
-	// bards become visible when singing 3rd line
-	if(m_line >= 2)
-	    appear(ch);
-
-	line = m_song->lines[m_line];		// find the right line
-	if(*line == '*')			// check for affecting line
-	{
-	    doit++;
-	    line++;
-	}
-    
-	// sing it baby!
-	act("You sing '$T'", FALSE, ch, NULL, (char*) line, TO_CHAR);
-	act("$n sings '$T'", FALSE, ch, NULL, (char*) line, TO_ROOM);
-
-	// take the affect if it's supposed to happen now, if they've
-	// blown singing it bail
-	if(doit && !m_song->sing(ch))
-	{
+	    // non-repeating, we're all done for now
 	    delete this;
 	    return;
 	}
-
-	// see if it's all sung
-	if(++m_line >= m_song->lines.size())
-	{
-	    // repeating song, set to play it over again from the
-	    // start.  Probably should be a way to start a chorus in
-	    // the middle, but oh well.
-	    if(IS_SET(m_song->flags, SONG_REPEAT))
-		m_line = 0;
-	    else
-	    {
-		// non-repeating, we're all done for now
-		delete this;
-		return;
-	    }
-	}
-
-	// if song takes concentration mark them busy so they can't do
-	// anything else until the next line is ready.  Note that this
-	// could make repeating concentration songs very bad?  Make
-	// sure they can at least abort at some point.
-	if(IS_SET(m_song->flags, SONG_CONCENTRATE))
-	    WAIT_STATE(ch, m_song->tempo);
-
-	// requeue to sing the next line
-	queue(next_pulse(m_song->tempo), TRUE);
     }
+ 
+    // if song takes concentration mark them busy so they can't do
+    // anything else until the next line is ready.  Note that this
+    // could make repeating concentration songs very bad?  Make
+    // sure they can at least abort at some point.
+    if(IS_SET(m_song->flags, SONG_CONCENTRATE))
+	WAIT_STATE(ch, m_song->tempo);
+ 
+    // requeue to sing the next line
+    queue(next_pulse(m_song->tempo), TRUE);
+}
 
-protected:
-    SongInfo*		m_song;
-    unsigned		m_line;
-    CHARACTER		m_singer;
-};
 
 
-/*
- * Utility procs for bardic song affects.  Basically what we do is
- * every time the song activates (periodically for ongoing affects)
- * we update the event.  If the event ever fires, the affect gets
- * removed.
- */
-class song_affect_event : public affected_type
+song_affect::song_affect(struct char_data* bard, struct char_data* victim,
+			 int duration, int skill, va_list args)
+    : affected_type(victim, bard, SPELL_TYPE_SONG, skill,
+		    duration, 0, args) 
 {
-public:
-    // all the normal initialization fun and games
-    song_affect_event(struct char_data* bard, struct char_data* victim,
-		     int duration, int skill, va_list args)
-	: affected_type(victim, bard, SPELL_TYPE_SONG, skill,
-			duration, 0, args) {
-	tag("song affect: vict(%s) skill(%s) bard(%s)",
-	    GET_NAME(victim), spell_name(skill), GET_NAME(bard));
-    }
+    tag("song: %s v(%s) b(%s)",
+	spell_name(skill), GET_NAME(victim), GET_NAME(bard));
+}
+ 
+// oops, it timed out so we gotta nuke the affect
+void song_affect::process(int now)
+{
+    expire();
+}
+ 
 
-    // oops, it timed out so we gotta nuke the affect
-    void	process(int now)
-    {
-	expire();
-    }
+// refresh by requeueing us an appropriate period of time later
+void song_affect::requeue(void)
+{
+    event_t::cancel();			// NOTE: bypass wearoff
+    queue(next_pulse(duration()), TRUE);
+}
 
-    // refresh by requeueing us an appropriate period of time later
-    void	requeue(void)
-    {
-	event_t::cancel();			// NOTE: bypass wearoff
-	queue(next_pulse(duration()), TRUE);
-    }
-};
+
+// create or update a song affect on a victim.  If the song is already
+// affecting the victim we just refresh it, otherwise we create a new
+// one and add it on.
+void add_song_affect(char_data* bard, char_data* victim,
+		      int duration, int song, ...)
+{
+    struct affected_type*	afp;
+    va_list			args;
+ 
+    // first see if we're just updating an existing affect
+    for (afp = victim->affected; afp; afp = afp->next())
+ 	if (afp->type() == song)
+ 	{
+ 	    // that's it, just reschedule expiration
+ 	    afp->requeue();
+ 	    return;
+ 	}
+  
+    va_start(args, song);
+    song_affect* e = new song_affect(bard, victim, duration, song, args);
+    va_end(args);
+ 
+    e->requeue();
+}
 
 
 // user interface to the "sing <song>" command
 void do_sing(struct char_data *ch, char *argument, int cmd)
 {
     char		title[MAX_STRING_LENGTH];
-    SongInfo*	song;
-    bardic_event_t*	event;
+    SongInfo*		song;
     
     // can they actually sing?
     if(!ch->skills || !ch->skills[SKILL_SING].learned)
@@ -447,10 +596,6 @@ void do_sing(struct char_data *ch, char *argument, int cmd)
 	do_action(ch, argument, 129);
 	return;
     }
-    
-    // can't sing in silence
-    if(apply_soundproof(ch))
-	return;
     
     // find out what to sing
     argument = get_quoted(argument, title);
@@ -470,53 +615,9 @@ void do_sing(struct char_data *ch, char *argument, int cmd)
 	return;
     }
 
-    // make sure we're sufficient level to sing it
-    if(song->min_level[BARD_LEVEL_IND] > GET_LEVEL(ch, BARD_LEVEL_IND))
-    {
-	send_to_char("You don't remember hearing of it.\n\r", ch);
-	return;
-    }
-
-    // make sure we've learned it at least a little
-    if(!ch->skills  || !ch->skills[song->skill].learned)
-    {
-	send_to_char("You haven't learned it yet.\n\r", ch);
-	return;
-    }
-    
-    // violent action in peaceful room?
-    if(IS_SET(song->targets, TAR_VIOLENT) &&
-       check_peaceful(ch, "Impolite actions are banned here.\n\r"))
-    {
-	return;
-    }
-
-    // if it needs an instrument they must have either the instrument
-    // or acappella skill
-    if(IS_SET(song->flags, SONG_INSTRUMENT) &&
-       !has_instrument(ch, song->instrument))
-    {
-	if(!can_do(ch, SKILL_ACAPPELLA, true))
-	{
-	    send_to_char(
-		"Hey Elvis, you don't have the right instrument!\n\r", ch);
-	    return;
-	}
-	else
-	    send_to_char(
-		"You do the best you can with no accompaniment\n\r", ch);
-    }
-
-    // tell the world ALL about it
-    send_to_char("You sing a bardic tale.\n\r", ch);
-    act("$n begins a bardic tale.", FALSE, ch, NULL, NULL, TO_ROOM);
-
-    // create the periodic event which will actually do the singing.
-    // Note that unlike normal events, we fire songs off with a
-    // process so that they immediately sing the first line
-    event = new bardic_event_t(ch, song, 0);
-    event->process(0);
+    song->sing(ch, argument);
 }
+
 
 // list out the songs known to the system, probably should skip the
 // ones that haven't been initialized, but we don't for now
@@ -545,33 +646,37 @@ void do_songs(struct char_data *ch, char *argument, int cmd)
     sb.page_string(ch);
 }
 
-/*
- * put a bardic affect onto a character.  It'll need to be
- * periodically refreshed or it will expire.
- */
-void add_song_affect(struct char_data* bard, struct char_data* victim,
-		     int duration, int song, ...)
+
+//
+// Determine if the bard is holding an appropriate instrument for the
+// given song.
+//
+bool is_instrument(obj_data* obj, int instrument)
 {
-    struct affected_type*	afp;
-    song_affect_event*		e;
-    va_list			args;
+    // does it exist and is it an instrument?
+    if(!obj || obj->type_flag != ITEM_INSTRUMENT)
+	return false;
 
-    // first see if we're just updating an existing affect
-    for (afp = victim->affected; afp; afp = afp->next())
-	if (afp->type() == song)
-	{
-	    // that's it, just reschedule expiration
-	    afp->requeue();
-	    return;
-	}
-
-    va_start(args, song);
-    e = new song_affect_event(bard, victim, duration, song, args);
-    va_end(args);
-
-    e->requeue();
+    return (instrument == 0 ||			// any instrument will do
+	    instrument == ObjVnum(obj) ||	// specific instrument
+	    instrument == obj->value[0]);	// instrument class
 }
 
+bool has_instrument(char_data* ch, int instrument)
+{
+    return (is_instrument(ch->equipment[WEAR_ONHAND], instrument) ||
+	    is_instrument(ch->equipment[WEAR_OFFHAND], instrument));
+}
+
+
+//
+// song implementations begin here, most of them are pretty straight-
+// forward since the majority of the work is done generically by the
+// various functions and events above.
+//
+#define REGISTER_SONG(name, level) \
+byte SPELL_CLASS(name)::levels[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, level};\
+static SPELL_CLASS(name) name##_register;
 
 #if 0
 class SPELL_CLASS(valor) : public SongInfo
@@ -585,7 +690,7 @@ class SPELL_CLASS(valor) : public SongInfo
 
     void spell(byte level, struct char_data* ch, int type,
 	       struct char_data* victim, obj_data* obj)	{
-	add_song_affect(ch, victim, duration, skill,
+	song_affect::add(ch, victim, duration, skill,
 			APPLY_HITNDAM, (level + 9) / 10, 0,
 			APPLY_LAST);
     }
@@ -593,12 +698,6 @@ class SPELL_CLASS(valor) : public SongInfo
 REGISTER_SONG(valor, 0);
 #endif
 
-
-//
-// song implementations begin here, most of them are pretty straight
-// forward since the majority of the work is done generically by the
-// various functions and events above.
-//
 
 class SPELL_CLASS(sugar_plum) : public SongInfo
 {
@@ -727,20 +826,37 @@ class SPELL_CLASS(sandman) : public SongInfo
 REGISTER_SONG(sandman, 5);
 
 
-bool is_instrument(obj_data* obj, int instrument)
+class SPELL_CLASS(brain_damage) : public SongInfo
 {
-    // does it exist and is it an instrument?
-    if(!obj || obj->type_flag != ITEM_INSTRUMENT)
-	return false;
+    static byte levels[NCLASS];
 
-    return (instrument == 0 ||			// any instrument will do
-	    instrument == ObjVnum(obj) ||	// specific instrument
-	    instrument == obj->value[0]);	// instrument class
-}
+ public:
+    SPELL_CLASS(brain_damage)(void)
+	: SongInfo("brain damage",  SONG_BRAIN_DAMAGE, 50,
+		   TAR_AREA | TAR_VIOLENT, levels) {
+	// can't do this if you're already fighting
+	minimum_position &= ~whFighting;
+    }
 
-bool has_instrument(char_data* ch, int instrument)
-{
-    return (is_instrument(ch->equipment[WEAR_ONHAND], instrument) ||
-	    is_instrument(ch->equipment[WEAR_OFFHAND], instrument));
-}
+    virtual void spell(byte level, char_data *ch,
+		       int type, char_data *victim,
+		       obj_data *tar_obj) {
+	if(affected_by_spell(victim, SONG_BRAIN_DAMAGE))
+	    return;
 
+	int hp = GET_HIT(victim);		// see if damaged
+	CHARACTER id = victim->Ident();		// in case they croak
+
+	damage(ch, victim, dice(level, 15), SONG_BRAIN_DAMAGE, NULL);
+
+	// if they still exist and they took some damage stupid 'em up
+	// for awhile.
+	if(FindChar(id) == victim && hp != GET_HIT(victim))
+	{
+	    MakeAffect(ch, victim, type, SONG_BRAIN_DAMAGE, 3, 0, 
+		       APPLY_INT, -(level + 9) / 10, 0,
+		       APPLY_LAST);
+	}
+    }
+};
+REGISTER_SONG(brain_damage, 40);
