@@ -1,858 +1,3 @@
-#MOBILES
-#6950
-pilferer~
-the pilferer~
-A rattly dressed pilferer is here trying to fit in.
-~
-This little guy looks like he really needs a bath. Also looks like he
-could use some cash.  He looks away timidly.
-~
-69 0 0 A 0
-3 18 18 3d6 1d6
-600 300
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#6951
-man chef~
-the guild chef~
-A large man covered with a layer of flour is here sipping some soup.
-~
-The guild chef looks back at you and yells, "Get out of my kitchen before
-I throw you out, dammit!".
-~
-2 0 0 A 0
-2 19 19 2d5 1d4
-400 200
--1 -1 1
-S
-
-~
-F
-
-~
-#6952
-trainer~
-the guild trainer~
-An aggravated guild trainer is here cursing the stupidity of his pupils.
-~
-The combat trainer looks quite peeved right now, maybe you should leave.
-~
-35 0 0 A 0
-5 16 16 20 1d8+1
-1000 500
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6953
-sneak~
-the sneak~
-A sneak creeps along in shadow, honing his ability to move silently.
-~
-Looks like the kind of guy that gets kicks sneaking up behind people and
-scaring them out of their skin.
-~
-69 1048576 0 A 0
-5 16 16 20 1d8+1
-1000 500
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#6954
-juggler~
-the juggler~
-A gaudily dressed juggler is here tossing sharp objects all about.
-~
-The juggler looks back at you nonchalantly as he deftly flips some very
-sharp looking knives from hand to hand.
-~
-64 0 0 A 0
-3 17 18 8 1d1+2
-600 300
--1 -1 1
-S
-
-~
-F
-
-~
-#6955
-clerk~
-the clerk~
-A shrewd looking clerk with beady eyes and a monstrous nose stands here.
-~
-Looks harmless.  Picture Father Guido Sarducci.
-~
-2 0 0 A 0
-5 16 16 20 1d1+3
-1000 500
--1 -1 1
-S
-
-~
-F
-
-~
-#6956
-legbreaker breaker~
-the legbreaker~
-A legbreaker, the hired muscle of the guild, stands here menacingly.
-~
-This mass of muscle moves toward you and flexes its arm under your nose.
-~
-35 0 0 A 0
-8 13 14 52 1d1+5
-1600 3000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6957
-rogue~
-the rogue~
-A rogue flashes you a charming smile and continues his game of dice.
-~
-It seems as if this lad has had some luck with his gaming skills.  He is
-dressed in flashy clothing and appears to be free with his money.
-~
-69 0 0 A 0
-6 15 16 29 1d1+4
-1200 1000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#6958
-vastin~
-Vastin~
-Vastin the rogue is standing here.
-~
-Vastin smiles at you and bows deeply, allowing you a good look at his
-fancy silk young nobleman's outfit.
-~
-7 0 0 A 0
-8 13 14 52 1d1+5
-1600 3000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#6959
-character shady~
-the shady character~
-A shady character is lurking about here, definitely up to no good.
-~
-His face is a hideous bulging mess of scars, warts, and boils.  No wonder
-he sticks to the shadows.
-~
-39 1048576 0 A 0
-7 14 15 40 1d1+5
-1400 2000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#6960
-lieutenant guard~
-the lieutenant cityguard~
-A lieutenant of the cityguard blushes and tries not to be noticed here.
-~
-The lieutenant cityguard futilely tries to keep his face hidden.
-~
-65 0 0 A 0
-10 12 12 80 2d2+6
-2000 5000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6961
-burglar~
-the burglar~
-A burglar sits fondly recalling some masterful second-story triumphs.
-~
-Wrapped in black, black, and black, he highly resembles a hunk of
-someone's shadow.
-~
-7 0 0 A 0
-10 12 12 80 2d2+6
-2000 5000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#6962
-merc~
-the merc~
-A merc is hanging around here, looking for trouble.
-~
-Scarred and weather-worn, he looks like he has survived many battles for
-his life.  He looks back at you fiercely.
-~
-35 0 -340 A 0
-10 12 12 80 2d2+6
-2000 5000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6963
-smuggler~
-the smuggler~
-A smuggler stuffs some glinting objects into his shirt and grins sheepishly.
-~
-"Move along, nutin ta see ere" he says, fidgeting with his sleeve.
-~
-69 0 0 A 0
-10 12 12 80 2d2+6
-2000 5000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#6965
-beardog~
-the beardog~
-A beardog, part of Guild security, snarls, and leaps at you.
-~
-Half dog, half bear, this is obviously not a creature with which to
-tangle. Saliva flows freely from its masticating maw... you don't want to
-know what it's masticating...
-~
-34 0 0 A 0
-12 10 11 116 2d2+8
--1 0 15000 13
--1 -1 0
-S
-
-~
-F
-
-~
-#6966
-knifer~
-a knifer~
-A knifer stalks carefully along the trail of its prey.
-~
-Maybe it would be best if you didn't distract him from his business right
-now.
-~
-65 1048576 0 A 0
-12 10 11 116 2d2+8
-2400 15000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#6967
-killer~
-a killer~
-A killer turns and looks at you with dangerous fire in his eyes.
-~
-He's obviously busy now.  Maybe you should return at a better time.
-~
-97 0 0 A 0
-15 8 8 180 2d2+9
-3000 30000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#6968
-assassin~
-the assassin~
-An assassin leans against the wall and picks his teeth with a dagger.
-~
-He snarls and spits in your direction.  Not a friendly looking fellow.
-~
-35 0 0 A 0
-15 8 8 180 2d2+9
-3000 30000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#6969
-dark bodyguard~
-the Dark Society bodyguard~
-A Dark Society bodyguard stands here looking very intimidating.
-~
-You guess he was hired for his brawn, towering at 7 feet and half as
-thick. He looks back at you and smirks.  "Shoo", he says.
-~
-97 0 0 A 1
-20 4 4 320 3d3+12
-4000 55000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#6970
-dark assassin~
-the Dark Society assassin~
-A Dark Society assassin slips in and out of the shadows.
-~
-It's impossible to see through all the shadows cloaking him.
-~
-97 1048576 0 A 1
-25 0 0 500 3d3+15
-5000 80000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#6971
-dark grandmaster master~
-the Grandmaster of the Dark Society~
-The Grandmaster of the Dark Society looks at you and says, "Can I help you?".
-~
-The Grandmaster looks back at you amusedly.  A short light beard covers
-his young face, and dark beckoning eyes nearly capture you in their
-charismatic stare.
-~
-35 8 0 A 1
-30 -4 -4 720 4d4+18
-6000 110000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#6972
-panther black~
-the huge snarling panther~
-An awesome illusionary black panther solidifies before you...
-~
-Standing a full four feet at the shoulder, this magnificent cat fades in
-and out of sight like a black cloud of fog.
-~
-35 0 0 A 1
-25 0 0 500 3d3+15
--1 0 80000 13
--1 -1 2
-P
-fido
-S
-
-~
-F
-
-~
-#OBJECTS
-#6950
-knife bone~
-a bone handle knife~
-A bone handle knife is lying here.
-~
-~
-5 0 24577 0
-0 1 3 11
-1 15 3
-#6951
-dagger bone~
-a bone handled dagger~
-A bone handled dagger is lying here.
-~
-~
-5 64 24577 0
-0 2 3 11
-2 80 20
-#6952
-dagger stone~
-a stone dagger~
-A stone dagger lies on the ground.
-~
-~
-5 0 24577 0
-0 3 2 11
-3 500 80
-#6953
-dagger ranseur~
-a ranseur dagger~
-A dagger shaped like a ranseur lies here.
-~
-~
-5 0 24577 0
-0 4 2 11
-3 600 80
-#6954
-cloak fiery red~
-a fiery red cloak~
-A fiery red cloak is lying here on the ground.
-~
-~
-9 64 5 0
-14 14 0 0
-3 20000 1750
-A
-17 -25
-#6955
-buskins soft boots~
-a pair of soft buskins~
-A pair of very soft looking buskins stands here.
-~
-~
-9 64 65 0
-15 15 0 0
-2 10000 1750
-A
-13 15
-A
-14 25
-#6956
-dagger spetum~
-a spetum dagger~
-A dagger shaped like a spetum lies here.
-~
-~
-5 64 24577 0
-0 2 6 11
-4 4500 450
-#6957
-sash crimson~
-a crimson sash~
-A fabulous crimson silk sash has been dropped here.
-~
-~
-15 66 19457 0
-999 0 -1 0
-1 20000 2000
-A
-1 -3
-A
-17 -20
-#6958
-gloves velvet black~
-a pair of black velvet gloves~
-A pair of black velvet gloves is lying here.
-~
-~
-9 64 129 0
-13 13 0 0
-3 20000 2000
-A
-40 2
-A
-13 10
-#6959
-cloak velvet black~
-a black velvet cloak~
-A black velvet cloak is lying here.
-~
-~
-9 64 5 0
-14 14 0 0
-3 20000 20000
-A
-13 5
-A
-17 -20
-#6960
-mace eog black~
-a black Eog mace~
-A black Eog mace is lying here.
-~
-~
-5 65 8193 16777216
-0 4 6 7
-20 50000 2000
-A
-18 1
-A
-19 2
-#6961
-neckchain sapphire~
-a sapphire neckchain~
-A neckchain with two small sapphires in it is lying here.
-~
-~
-12 66 5 0
-0 0 0 0
-4 5000 300
-A
-5 2
-A
-17 -5
-#6962
-kris writhing~
-a writhing kris~
-A wicked looking kris lies here writhing on the ground.
-~
-~
-5 33554496 8193 2717908992
-0 7 5 11
-5 45000 25000
-A
-40 3
-A
-32 35
-A
-17 -15
-#6963
-boots drow skin~
-a pair of Drow skin boots~
-A pair of bizarre Drow skin boots is lying here.
-~
-~
-9 33554528 65 2181038183
-25 25 0 0
-1 350000 350000
-A
-2 4
-A
-14 75
-A
-40 3
-A
-34 25
-A
-35 35
-E
-boots~
-They are made of a soft, supple leather and feel as if they'd let you walk silently.~
-#6964
-hood velvet black~
-a black velvet hood~
-A black velvet hood is lying here.
-~
-~
-9 67 17 16777216
-13 13 0 0
-2 20000 2000
-A
-17 -10
-#6965
-bracelet eog~
-a bejeweled Eog bracelet~
-A black Eog bracelet is lying here glinting in the light.
-~
-~
-9 64 4097 16777216
-15 15 0 0
-2 20000 2000
-A
-40 2
-A
-17 -10
-#6966
-eog neckchain~
-a bejeweled Eog neckchain~
-A black Eog neckchain is lying here glinting in the light.
-~
-~
-9 33554497 5 2684354663
-18 18 0 0
-2 200000 200000
-A
-17 -15
-A
-40 2
-A
-13 45
-#6967
-knife dagger morgul~
-a Morgul-knife~
-A dagger with a long, thin gleaming blade is lying here.
-~
-~
-5 33554528 24577 2214592582
-0 6 6 11
-5 150000 150000
-A
-40 4
-A
-32 35
-A
-37 25
-A
-38 25
-#6968
-cape cloak aquablue~
-an aquablue cape~
-A bright blue cape is lying here rumpled up.
-~
-~
-9 65600 1025 3221225472
-0 0 0 0
-2 20000 2000
-A
-1 -2
-A
-17 -20
-#6969
-armor dragon skin~
-some black dragon skin armor~
-A jacket of armor made from the skin of a black dragon is lying here.
-~
-~
-9 64 9 16777216
-25 25 0 0
-16 50000 2000
-A
-13 15
-#6970
-bracers eog~
-a pair of black eog bracers~
-A pair of black Eog bracers is lying here.
-~
-~
-9 64 257 16777216
-15 15 0 0
-10 20000 2000
-A
-19 1
-#6971
-greaves black eog~
-a pair of black eog greaves~
-A pair of black Eog greaves is lying here.
-~
-~
-9 64 33 16777216
-12 12 0 0
-10 20000 2000
-A
-40 2
-#6972
-shield eog~
-a huge Eog warshield~
-A huge warshield made of Eog stands here.
-~
-~
-9 64 513 0
-35 35 0 0
-17 20000 2000
-#6973
-cabinet~
-a sturdy cabinet~
-A large cabinet is here.
-~
-~
-15 0 0 0
-100 13 1482 0
-100 0 10000
-#6974
-epee silver dagger~
-a silver epee~
-There is a silver epee lying here.
-~
-~
-7 256 32769 0
-25 5 3 1
-5 100 30
-#6975
-spikes climbing~
-a wrap of climbing spikes~
-There are several climbing spikes lying here.
-~
-~
-7 0 32769 0
-25 5 5 1
-5 750 20
-#6976
-grappling iron~
-a grappling iron~
-There is a grappling iron lying here.
-~
-~
-8 0 1 0
-0 0 0 0
-10 750 20
-#6977
-housebreaker harness~
-a housebreaker harness~
-There is a housebreaker harness here.
-~
-~
-8 0 1 0
-0 0 0 0
-20 1500 40
-#6978
-pouch belt~
-a belt pouch~
-A belt pouch is lying here getting dirty.
-~
-~
-15 0 18433 0
-55 0 -1 0
-1 750 75
-#6979
-coins~
-a bunch of coins~
-A bunch of coins are here.
-~
-~
--1 0 1 0
-1500 0 0 0
-5 0 0
-#6981
-key onyx~
-an onyx key~
-An onyx key is lying here in the shadows.
-~
-~
-18 0 16385 0
-2 0 0 0
-5 0 -1
-#6982
-box chest teensy~
-a teensy little box~
-A very small container is lying on the ground.
-~
-~
-15 0 1 0
-100 0 -1 0
-4 25000 10000
-#6983
-liripipe hat~
-a colorful liripipe~
-A many-colored liripipe is lying here.
-~
-~
-9 0 17 0
-10 10 0 0
-5 3000 300
-#6984
-club studded~
-a metal-studded club~
-There is a mean looking metal-studded club lying here.
-~
-~
-5 64 8193 0
-0 3 3 7
-18 4000 500
-#6985
-band light ring~
-a band of light~
-There is what looks to be a small band of light lying here.
-~
-~
-9 66 3 3221225472
-15 15 0 0
-3 20000 2000
-A
-18 -4
-A
-17 -20
-#6986
-band shadow ring~
-a band of shadow~
-There is what looks to be a small band of shadow lying here.
-~
-~
-9 64 3 16777216
-15 15 0 0
-3 20000 2000
-A
-19 3
-A
-17 20
-#6987
-figurine panther~
-a panther figurine~
-A panther figure is lying here, looking small but life-like.
-~
-~
-3 64 16385 2164260864
-15 10 10 36
-5 20000 2000
-A
-17 -15
-#6988
-coins gold treasure~
-a whole helluva lot of gold coins~
-There is a humongous pile of gold coins here, spread across the room.
-~
-~
-20 4 1 0
-75000 0 0 0
-50 0 0
 #ROOMS
 #6950
 Foyer~
@@ -1091,10 +236,6 @@ You see the kitchen.
 ~
 ~
 0 -1 6960
-D3
-Here you see an garbage chute.~
-chute~
-1 -1 3030
 E
 chute~
 The chute is a one-way tunnel for trash leading into the dump.
@@ -2091,6 +1232,861 @@ D1
 ~
 0 -1 7018
 S
+#MOBILES
+#6950
+pilferer~
+the pilferer~
+A rattly dressed pilferer is here trying to fit in.
+~
+This little guy looks like he really needs a bath. Also looks like he
+could use some cash.  He looks away timidly.
+~
+69 0 0 A 0
+3 18 18 3d6 1d6
+600 300
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6951
+man chef~
+the guild chef~
+A large man covered with a layer of flour is here sipping some soup.
+~
+The guild chef looks back at you and yells, "Get out of my kitchen before
+I throw you out, dammit!".
+~
+2 0 0 A 0
+2 19 19 2d5 1d4
+400 200
+-1 -1 1
+S
+
+~
+F
+
+~
+#6952
+trainer~
+the guild trainer~
+An aggravated guild trainer is here cursing the stupidity of his pupils.
+~
+The combat trainer looks quite peeved right now, maybe you should leave.
+~
+35 0 0 A 0
+5 16 16 20 1d8+1
+1000 500
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6953
+sneak~
+the sneak~
+A sneak creeps along in shadow, honing his ability to move silently.
+~
+Looks like the kind of guy that gets kicks sneaking up behind people and
+scaring them out of their skin.
+~
+69 1048576 0 A 0
+5 16 16 20 1d8+1
+1000 500
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6954
+juggler~
+the juggler~
+A gaudily dressed juggler is here tossing sharp objects all about.
+~
+The juggler looks back at you nonchalantly as he deftly flips some very
+sharp looking knives from hand to hand.
+~
+64 0 0 A 0
+3 17 18 8 1d1+2
+600 300
+-1 -1 1
+S
+
+~
+F
+
+~
+#6955
+clerk~
+the clerk~
+A shrewd looking clerk with beady eyes and a monstrous nose stands here.
+~
+Looks harmless.  Picture Father Guido Sarducci.
+~
+2 0 0 A 0
+5 16 16 20 1d1+3
+1000 500
+-1 -1 1
+S
+
+~
+F
+
+~
+#6956
+legbreaker breaker~
+the legbreaker~
+A legbreaker, the hired muscle of the guild, stands here menacingly.
+~
+This mass of muscle moves toward you and flexes its arm under your nose.
+~
+35 0 0 A 0
+8 13 14 52 1d1+5
+1600 3000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6957
+rogue~
+the rogue~
+A rogue flashes you a charming smile and continues his game of dice.
+~
+It seems as if this lad has had some luck with his gaming skills.  He is
+dressed in flashy clothing and appears to be free with his money.
+~
+69 0 0 A 0
+6 15 16 29 1d1+4
+1200 1000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6958
+vastin~
+Vastin~
+Vastin the rogue is standing here.
+~
+Vastin smiles at you and bows deeply, allowing you a good look at his
+fancy silk young nobleman's outfit.
+~
+7 0 0 A 0
+8 13 14 52 1d1+5
+1600 3000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6959
+character shady~
+the shady character~
+A shady character is lurking about here, definitely up to no good.
+~
+His face is a hideous bulging mess of scars, warts, and boils.  No wonder
+he sticks to the shadows.
+~
+39 1048576 0 A 0
+7 14 15 40 1d1+5
+1400 2000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6960
+lieutenant guard~
+the lieutenant cityguard~
+A lieutenant of the cityguard blushes and tries not to be noticed here.
+~
+The lieutenant cityguard futilely tries to keep his face hidden.
+~
+65 0 0 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6961
+burglar~
+the burglar~
+A burglar sits fondly recalling some masterful second-story triumphs.
+~
+Wrapped in black, black, and black, he highly resembles a hunk of
+someone's shadow.
+~
+7 0 0 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6962
+merc~
+the merc~
+A merc is hanging around here, looking for trouble.
+~
+Scarred and weather-worn, he looks like he has survived many battles for
+his life.  He looks back at you fiercely.
+~
+35 0 -340 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6963
+smuggler~
+the smuggler~
+A smuggler stuffs some glinting objects into his shirt and grins sheepishly.
+~
+"Move along, nutin ta see ere" he says, fidgeting with his sleeve.
+~
+69 0 0 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6965
+beardog~
+the beardog~
+A beardog, part of Guild security, snarls, and leaps at you.
+~
+Half dog, half bear, this is obviously not a creature with which to
+tangle. Saliva flows freely from its masticating maw... you don't want to
+know what it's masticating...
+~
+34 0 0 A 0
+12 10 11 116 2d2+8
+-1 0 15000 13
+-1 -1 0
+S
+
+~
+F
+
+~
+#6966
+knifer~
+a knifer~
+A knifer stalks carefully along the trail of its prey.
+~
+Maybe it would be best if you didn't distract him from his business right
+now.
+~
+65 1048576 0 A 0
+12 10 11 116 2d2+8
+2400 15000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6967
+killer~
+a killer~
+A killer turns and looks at you with dangerous fire in his eyes.
+~
+He's obviously busy now.  Maybe you should return at a better time.
+~
+97 0 0 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6968
+assassin~
+the assassin~
+An assassin leans against the wall and picks his teeth with a dagger.
+~
+He snarls and spits in your direction.  Not a friendly looking fellow.
+~
+35 0 0 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6969
+dark bodyguard~
+the Dark Society bodyguard~
+A Dark Society bodyguard stands here looking very intimidating.
+~
+You guess he was hired for his brawn, towering at 7 feet and half as
+thick. He looks back at you and smirks.  "Shoo", he says.
+~
+97 0 0 A 1
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#6970
+dark assassin~
+the Dark Society assassin~
+A Dark Society assassin slips in and out of the shadows.
+~
+It's impossible to see through all the shadows cloaking him.
+~
+97 1048576 0 A 1
+25 0 0 500 3d3+15
+5000 80000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6971
+dark grandmaster master~
+the Grandmaster of the Dark Society~
+The Grandmaster of the Dark Society looks at you and says, "Can I help you?".
+~
+The Grandmaster looks back at you amusedly.  A short light beard covers
+his young face, and dark beckoning eyes nearly capture you in their
+charismatic stare.
+~
+35 8 0 A 1
+30 -4 -4 720 4d4+18
+6000 110000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#6972
+panther black~
+the huge snarling panther~
+An awesome illusionary black panther solidifies before you...
+~
+Standing a full four feet at the shoulder, this magnificent cat fades in
+and out of sight like a black cloud of fog.
+~
+35 0 0 A 1
+25 0 0 500 3d3+15
+-1 0 80000 13
+-1 -1 2
+P
+fido
+S
+
+~
+F
+
+~
+#OBJECTS
+#6950
+knife bone~
+a bone handle knife~
+A bone handle knife is lying here.
+~
+~
+5 0 24577 0
+0 1 3 11
+1 15 3
+#6951
+dagger bone~
+a bone handled dagger~
+A bone handled dagger is lying here.
+~
+~
+5 64 24577 0
+0 2 3 11
+2 80 20
+#6952
+dagger stone~
+a stone dagger~
+A stone dagger lies on the ground.
+~
+~
+5 0 24577 0
+0 3 2 11
+3 500 80
+#6953
+dagger ranseur~
+a ranseur dagger~
+A dagger shaped like a ranseur lies here.
+~
+~
+5 0 24577 0
+0 4 2 11
+3 600 80
+#6954
+cloak fiery red~
+a fiery red cloak~
+A fiery red cloak is lying here on the ground.
+~
+~
+9 64 5 0
+14 14 0 0
+3 20000 1750
+A
+17 -25
+#6955
+buskins soft boots~
+a pair of soft buskins~
+A pair of very soft looking buskins stands here.
+~
+~
+9 64 65 0
+15 15 0 0
+2 10000 1750
+A
+13 15
+A
+14 25
+#6956
+dagger spetum~
+a spetum dagger~
+A dagger shaped like a spetum lies here.
+~
+~
+5 64 24577 0
+0 2 6 11
+4 4500 450
+#6957
+sash crimson~
+a crimson sash~
+A fabulous crimson silk sash has been dropped here.
+~
+~
+15 66 19457 0
+999 0 -1 0
+1 20000 2000
+A
+1 -3
+A
+17 -20
+#6958
+gloves velvet black~
+a pair of black velvet gloves~
+A pair of black velvet gloves is lying here.
+~
+~
+9 64 129 0
+13 13 0 0
+3 20000 2000
+A
+40 2
+A
+13 10
+#6959
+cloak velvet black~
+a black velvet cloak~
+A black velvet cloak is lying here.
+~
+~
+9 64 5 0
+14 14 0 0
+3 20000 20000
+A
+13 5
+A
+17 -20
+#6960
+mace eog black~
+a black Eog mace~
+A black Eog mace is lying here.
+~
+~
+5 65 8193 16777216
+0 4 6 7
+20 50000 2000
+A
+18 1
+A
+19 2
+#6961
+neckchain sapphire~
+a sapphire neckchain~
+A neckchain with two small sapphires in it is lying here.
+~
+~
+12 66 5 0
+0 0 0 0
+4 5000 300
+A
+5 2
+A
+17 -5
+#6962
+kris writhing~
+a writhing kris~
+A wicked looking kris lies here writhing on the ground.
+~
+~
+5 33554496 8193 2717908992
+0 7 5 11
+5 45000 25000
+A
+40 3
+A
+32 35
+A
+17 -15
+#6963
+boots drow skin~
+a pair of Drow skin boots~
+A pair of bizarre Drow skin boots is lying here.
+~
+~
+9 33554528 65 2181038183
+25 25 0 0
+1 350000 350000
+A
+2 4
+A
+14 75
+A
+40 3
+A
+34 25
+A
+35 35
+E
+boots~
+They are made of a soft, supple leather and feel as if they'd let you walk silently.~
+#6964
+hood velvet black~
+a black velvet hood~
+A black velvet hood is lying here.
+~
+~
+9 67 17 16777216
+13 13 0 0
+2 20000 2000
+A
+17 -10
+#6965
+bracelet eog~
+a bejeweled Eog bracelet~
+A black Eog bracelet is lying here glinting in the light.
+~
+~
+9 64 4097 16777216
+15 15 0 0
+2 20000 2000
+A
+40 2
+A
+17 -10
+#6966
+eog neckchain~
+a bejeweled Eog neckchain~
+A black Eog neckchain is lying here glinting in the light.
+~
+~
+9 33554497 5 2684354663
+18 18 0 0
+2 200000 200000
+A
+17 -15
+A
+40 2
+A
+13 45
+#6967
+knife dagger morgul~
+a Morgul-knife~
+A dagger with a long, thin gleaming blade is lying here.
+~
+~
+5 33554528 24577 2214592582
+0 6 6 11
+5 150000 150000
+A
+40 4
+A
+32 35
+A
+37 25
+A
+38 25
+#6968
+cape cloak aquablue~
+an aquablue cape~
+A bright blue cape is lying here rumpled up.
+~
+~
+9 65600 1025 3221225472
+0 0 0 0
+2 20000 2000
+A
+1 -2
+A
+17 -20
+#6969
+armor dragon skin~
+some black dragon skin armor~
+A jacket of armor made from the skin of a black dragon is lying here.
+~
+~
+9 64 9 16777216
+25 25 0 0
+16 50000 2000
+A
+13 15
+#6970
+bracers eog~
+a pair of black eog bracers~
+A pair of black Eog bracers is lying here.
+~
+~
+9 64 257 16777216
+15 15 0 0
+10 20000 2000
+A
+19 1
+#6971
+greaves black eog~
+a pair of black eog greaves~
+A pair of black Eog greaves is lying here.
+~
+~
+9 64 33 16777216
+12 12 0 0
+10 20000 2000
+A
+40 2
+#6972
+shield eog~
+a huge Eog warshield~
+A huge warshield made of Eog stands here.
+~
+~
+9 64 513 0
+35 35 0 0
+17 20000 2000
+#6973
+cabinet~
+a sturdy cabinet~
+A large cabinet is here.
+~
+~
+15 0 0 0
+100 13 1482 0
+100 0 10000
+#6974
+epee silver dagger~
+a silver epee~
+There is a silver epee lying here.
+~
+~
+7 256 32769 0
+25 5 3 1
+5 100 30
+#6975
+spikes climbing~
+a wrap of climbing spikes~
+There are several climbing spikes lying here.
+~
+~
+7 0 32769 0
+25 5 5 1
+5 750 20
+#6976
+grappling iron~
+a grappling iron~
+There is a grappling iron lying here.
+~
+~
+8 0 1 0
+0 0 0 0
+10 750 20
+#6977
+housebreaker harness~
+a housebreaker harness~
+There is a housebreaker harness here.
+~
+~
+8 0 1 0
+0 0 0 0
+20 1500 40
+#6978
+pouch belt~
+a belt pouch~
+A belt pouch is lying here getting dirty.
+~
+~
+15 0 18433 0
+55 0 -1 0
+1 750 75
+#6979
+coins~
+a bunch of coins~
+A bunch of coins are here.
+~
+~
+20 0 1 0
+1500 0 0 0
+5 0 0
+#6981
+key onyx~
+an onyx key~
+An onyx key is lying here in the shadows.
+~
+~
+18 0 16385 0
+2 0 0 0
+5 0 -1
+#6982
+box chest teensy~
+a teensy little box~
+A very small container is lying on the ground.
+~
+~
+15 0 1 0
+100 0 -1 0
+4 25000 10000
+#6983
+liripipe hat~
+a colorful liripipe~
+A many-colored liripipe is lying here.
+~
+~
+9 0 17 0
+10 10 0 0
+5 3000 300
+#6984
+club studded~
+a metal-studded club~
+There is a mean looking metal-studded club lying here.
+~
+~
+5 64 8193 0
+0 3 3 7
+18 4000 500
+#6985
+band light ring~
+a band of light~
+There is what looks to be a small band of light lying here.
+~
+~
+9 66 3 3221225472
+15 15 0 0
+3 20000 2000
+A
+18 -4
+A
+17 -20
+#6986
+band shadow ring~
+a band of shadow~
+There is what looks to be a small band of shadow lying here.
+~
+~
+9 64 3 16777216
+15 15 0 0
+3 20000 2000
+A
+19 3
+A
+17 20
+#6987
+figurine panther~
+a panther figurine~
+A panther figure is lying here, looking small but life-like.
+~
+~
+3 64 16385 2164260864
+15 10 10 36
+5 20000 2000
+A
+17 -15
+#6988
+coins gold treasure~
+a whole helluva lot of gold coins~
+There is a humongous pile of gold coins here, spread across the room.
+~
+~
+20 4 1 0
+75000 0 0 0
+50 0 0
 #ZONE
 #1490
 Thieve's Guild~
@@ -2250,3 +2246,4 @@ E 6     6972     0     10    wears shield
 M 0     6972     1     7018    Panther
 E 1     6966     0     3    wears neckchain
 S
+#SHOPS
