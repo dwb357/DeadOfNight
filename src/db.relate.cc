@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/10 09:59:29 $
-*  $Revision: 1.71 $
+*  $Date: 2002/12/12 13:30:43 $
+*  $Revision: 1.72 $
  */
 
 #include "system.h"
@@ -453,7 +453,13 @@ void obj_from_char(obj_data *object) {
 
     if (!carrier) {
         print_log("%s object is not carried by anyone",OBJ_NAME(object).c_str());
-        abort();
+        object->carried_by = 0;
+        object->equipped_by = 0;	/* should be unnecessary, but, why risk it */
+        object->in_obj = 0;
+        object->in_room = NOWHERE;
+        // Aborting is pretty evil - lets be nicer.
+        print_log("Attempting to continue.");
+        return;
     }
 
     carrier->carrying.erase(object->Ident());

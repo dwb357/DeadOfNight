@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/19 20:09:46 $
-*  $Revision: 1.81 $
+*  $Author: smith $
+*  $Date: 2002/12/12 13:30:40 $
+*  $Revision: 1.82 $
 ************************************************************************* */
 
 #include "system.h"
@@ -609,6 +609,11 @@ void wear(char_data *ch, obj_data *obj_object, int keyword) {
     int BitMask;
     obj_data* tmp_obj;
 
+    if (FindChar(obj_object->carried_by)!=ch) {
+        print_log("Attempting to wear item not carried - bad!");
+        return;
+    }
+
     if((ObjVnum(obj_object) == 2278) && IS_AFFECTED(ch, AFF_CHARM)) {
         do_say(ch, "I've heard of these bedamned things", cmd_fake);
         bit_affect_from_char(ch, AFF_CHARM);
@@ -906,6 +911,7 @@ void do_wear(COMMAND_ARGS) {
     if (!*arg1)
         send_to_char("Wear what?\n\r", ch);
     else if (!strcmp(arg1,"all")) {
+        GAMEDATA backup = ch->Ident();
         OBJ_IN_GDLIST(obj_object2, ch->carrying) {
             keyword = -2;
 
@@ -946,7 +952,11 @@ void do_wear(COMMAND_ARGS) {
 
             if (keyword != -2) {
                 print_ch(ch,"%s :", OBJ_SHORT(obj_object2).c_str());
-               wear(ch, obj_object2, keyword);
+                wear(ch, obj_object2, keyword);
+                if (!FindChar(backup)) {
+                    print_log("Someone died in the middle of wear all - eek!");
+                    return;
+                }
             }
         } END;
     } else if((obj_object = get_obj_in_list_vis(ch, arg1, ch->carrying)) == NULL) {
