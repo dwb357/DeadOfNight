@@ -45,8 +45,6 @@ extern void	name_server_died(process_t* proc);
 extern void	name_server_input(process_t* proc, char* buf, int len);
 extern void	name_server_error(process_t* proc, char* buf, int len);
 extern void	finish_name_server(descriptor_data* desc);
-extern void	printhost(in_addr* addr, char* buf);
-extern void	printhostaddr(in_addr* addr, char* buf);
 
 extern descriptor_data*	find_ns_desc(process_t* proc);
 

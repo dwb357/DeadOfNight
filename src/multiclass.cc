@@ -2,17 +2,17 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:58:01 $
-*  $Revision: 1.22 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 /*
 **  Levels:  int levels[8]
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:58:01 $
-*  $Revision: 1.22 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 /*
@@ -225,41 +225,8 @@ int ParseSingleClass(const char_data *ch) {
 }
 
 int WhichClass(char abbr) {
-    int	clss = -1;
+    char* ptr = strchr(pc_class_abbrev, abbr);
 
-    switch(tolower(abbr)) {
-    case 'm':
-        clss=MAGE_LEVEL_IND;
-        break;
-    case 'c':
-        clss=CLERIC_LEVEL_IND;
-        break;
-    case 'w':
-        clss=WARRIOR_LEVEL_IND;
-        break;
-    case 't':
-        clss=THIEF_LEVEL_IND;
-        break;
-    case 'p':
-        clss=PALADIN_LEVEL_IND;
-        break;
-    case 'd':
-        clss=DRUID_LEVEL_IND;
-        break;
-    case 's':
-        clss=PSI_LEVEL_IND;
-        break;
-    case 'r':
-        clss=RANGER_LEVEL_IND;
-        break;
-    case 'h':
-        clss=SHIFTER_LEVEL_IND;
-        break;
-    case 'b':
-        clss=BARD_LEVEL_IND;
-        break;
-    }
-
-    return clss;
+    return (NULL == ptr) ? -1 : ptr - pc_class_abbrev;
 }
 

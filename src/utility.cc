@@ -2246,67 +2246,38 @@ string_block wizlist;
 
 void boot_players(const char* dir) {
     /* generate index table for the player file */
-#define GODS_PER_LEVEL 5
-    static struct wiz_info {
-        const char* title;
-        int number;
-        sstring_t members[GODS_PER_LEVEL];
-    }
-    wizards[] =
-        {
-            {	"Immortal" 	},
-            {	"Creator" 	},
-            {	"Saint" 	},
-            {	"Demi-God" 	},
-            {	"Lesser God" 	},
-            {	"God" 		},
-            {	"Greater God" 	},
-            {	"Lord" 		},
-            {	"Implementor" 	},
-            {	"Supreme Taco" 	},
-            {	(const char*) 0		}
-        };
-
+    std::vector<sstring_t> wizards[MAX_TRUST + 1];
     char_data* ch;
     PlayerDir* pd;
-    wiz_info* ptr;
     char buf[256];
-    int i, max;
+    int wiz_count;
     int count_by_version[PLAYER_VERSION + 1];
     extern long file_version;
 
-    for(i = 0 ; i <= PLAYER_VERSION ; ++i)
+    for(int i = 0 ; i <= PLAYER_VERSION ; ++i)
         count_by_version[i] = 0;
 
-    if(!(pd = OpenPlayers(dir))) {
+    if(!(pd = OpenPlayers(dir)))
+    {
         perror(dir);
         exit(1);
     }
 
-    while((ch = ReadPlayer(pd)) != 0) {
+    while((ch = ReadPlayer(pd)) != 0)
+    {
         player_count++;
         count_by_version[file_version]++;
 
-        if(IS_GOD(ch)) {
-            ptr = wizards + GET_TRUST(ch);
+        if(IS_GOD(ch))
+	{
+	    sstring_t	line(GET_NAME(ch));
 
-            if(ptr->number >= GODS_PER_LEVEL)
-                print_log("Too many gods at level %d", GET_TRUST(ch));
-            else {
-                char* line;
-                int len = strlen(GET_NAME(ch)) + strlen(GET_TITLE(ch)) + 4;
-
-                line = new char[len];
-
-#ifndef USE_GC
-                mm_perm(line, 1);
-#endif
-
-                snprintf(line, len, "%s %s\n\r", GET_NAME(ch).c_str(), GET_TITLE(ch).c_str());
-                ptr->members[ptr->number++] = line;
-                delete[] line;
-            }
-        } else {
+	    line += ' ';
+	    line += GET_TITLE(ch);
+	    wizards[GET_TRUST(ch)].push_back(line);
+        }
+	else
+	{
             add_char_to_hero_list(ch);
             add_char_to_legend_list(ch);
 	    CGuild::AddMember(ch);
@@ -2317,33 +2288,45 @@ void boot_players(const char* dir) {
 
     ClosePlayers(pd);
 
-    for(i = 0 ; i < PLAYER_VERSION + 1 ; ++i)
-        if(count_by_version[i]) {
+    for(int i = 0 ; i < PLAYER_VERSION + 1 ; ++i)
+        if(count_by_version[i])
+	{
             print_log("Version %d player files: %d",
                       i, count_by_version[i]);
         }
 
-    for(ptr = &wizards[MAX_TRUST] ; ptr >= wizards ; ptr--) {
-        if(ptr->number > 0) {
+    wiz_count = 0;
+    for(int i = MAX_TRUST ; i > 0 ; --i)
+    {
+	const std::vector<sstring_t>& lev(wizards[i]);
+
+        if(lev.size())
+	{
+            snprintf(buf, sizeof(buf),
+		     "%s%s (%d) [%d]",
+		     wizard_titles[i],
+		     (lev.size() > 1) ? "s" : "",
+		     i,
+		     (int) lev.size());
+            wizlist.center(buf, 78);
+	    wizlist.append("\n\r");
+
+	    std::vector<sstring_t>::const_iterator it;
+	    for(it = lev.begin() ; it != lev.end() ; ++it)
+	    {
+                wizlist.center((*it).c_str(), 78);
+		wizlist.append("\n\r");
+	    }
+
             wizlist.append("\n\r");
 
-            snprintf(buf, sizeof(buf),  "%s%s (%d) [%d]\n\r",
-                     (const char*) ptr->title, (ptr->number > 1) ? "s" : "",
-                     (int) (ptr - wizards), ptr->number);
-            wizlist.center(buf, 78);
-
-            for(i = 0 ; i < ptr->number ; ++i)
-                wizlist.center(ptr->members[i], 78);
+	    wiz_count += lev.size();
         }
     }
 
     wizlist.append("\n\r");
 
-    max = 0;
-    for(i = 0; i <= 9; i++)
-        max += wizards[i].number;
-
-    snprintf(buf, sizeof(buf),  "Total Immortals: %d\n\r", max);
+    snprintf(buf, sizeof(buf),  "Total Immortals: %d\n\r", wiz_count);
     wizlist.center(buf, 78);
 
     wizlist.append("\n\r");

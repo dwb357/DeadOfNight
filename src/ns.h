@@ -4,9 +4,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.7 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "structs.h"
@@ -15,5 +15,7 @@
 bool		start_name_server(descriptor_data* desc,
                         sockaddr_in* local,
                         sockaddr_in* remote);
+extern void	printhost(in_addr* addr, char* buf);
+extern void	printhostaddr(in_addr* addr, char* buf);
 
 #endif

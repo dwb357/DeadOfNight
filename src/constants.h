@@ -77,6 +77,7 @@ extern const char* immunity_names[];
 extern const char* apply_types[];
 extern const char* pc_class_types[];
 extern const char* pc_class_plurals[];
+extern const char* pc_class_abbrev;
 extern const char* action_bits[];
 extern const char* player_bits[];
 extern const char* position_types[];
@@ -100,5 +101,6 @@ extern const char* moon_stages[];
 extern const char* instrument_types[];
 extern const long damage_immunities[];
 extern const attack_hit_type attack_hit_text[];
+extern const char* wizard_titles[];
 
 #endif

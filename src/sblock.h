@@ -47,6 +47,9 @@ public:
     // status
     bool is_empty(void);
 
+    const char*		get_data(void) const { return data; }
+    int			get_size(void) const { return cur; }
+
 protected:
     int available(void) const {
         return (size - cur);
