@@ -1,7 +1,10 @@
 			 ** IMMORTAL MOTD **
-			     18 Oct 2000
+			     16 Apr 2001
 				   
 	      ** ALL PAGES MUST BE ANSWERED PROMPTLY **
+
+  Fixed a problem preventing "set home ." from working.  It should now
+set your home to the room you're currently in.
 
   Bad password attempt tracking has been implemented.  This could
 result in automatic site bans being created.  It is important to note

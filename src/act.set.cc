@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/13 21:56:18 $
-*  $Revision: 1.41 $
+*  $Author: smith $
+*  $Date: 2001/04/16 09:01:43 $
+*  $Revision: 1.42 $
 */
 
 #include "config.h"
@@ -25,6 +25,7 @@
 #include "find.h"
 #include "util_mem.h"
 #include "act.h"
+#include "db.h"
 
 #define MAX_NAME_LEN	20
 
@@ -593,7 +594,14 @@ static int var_home(struct char_data* ch,
 		     struct char_data* vict,
 		     Variable* var, const char* arg)
 {
-    return strcmp(arg, ".") ? atoi(arg) : ch->in_room;
+    int home = strcmp(".", arg) ? atoi(arg) : ch->in_room;
+
+    if((0 == home) || !real_roomp(home))
+	send_to_char("Not a valid room.\n\r", ch);
+    else
+        vict->hometown = home;
+
+    return 1;
 }
 
 static int var_flee(struct char_data* ch,
