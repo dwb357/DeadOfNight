@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/03/14 08:08:24 $
-*  $Revision: 1.17 $
+*  $Date: 1997/10/04 18:39:22 $
+*  $Revision: 1.18 $
 */
 
 void slog(const char* str);
@@ -129,5 +129,8 @@ void update_hostname(struct descriptor_data* desc);
 void check_hostname(struct descriptor_data* desc);
 
 int MultiScale(struct char_data* ch);
+
+int wilderness(struct char_data *ch);
+int underwater(struct char_data *ch);
 
 #endif

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1997/09/30 01:34:18 $						  *
-*  $Revision: 1.81 $							  *
+*  $Date: 1997/10/04 18:39:22 $						  *
+*  $Revision: 1.82 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2372,3 +2372,38 @@ void check_hostname(struct descriptor_data* d)
 	update_hostname(d);
     }
 }	
+
+int wilderness(struct char_data *ch) 
+{
+    room_data* rp = real_roomp(ch->in_room);
+
+    if(!rp)
+	return FALSE;
+
+    switch (rp->sector_type) {
+    case SECT_FIELD:
+    case SECT_FOREST:
+    case SECT_HILLS:
+    case SECT_MOUNTAIN:
+    case SECT_DESERT:
+	return (TRUE);
+    default:
+	return (FALSE);
+    }
+}
+
+int underwater(struct char_data *ch)
+{
+    room_data* rp = real_roomp(ch->in_room);
+
+    if(!rp)
+	return FALSE;
+
+    switch (rp->sector_type) {
+    case SECT_UNDERWATER:
+	return (TRUE);
+    default:
+	return (FALSE);
+    }
+}
+

@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 01:31:41 $
-*  $Revision: 1.75 $
+*  $Date: 1997/10/03 03:40:25 $
+*  $Revision: 1.76 $
 ************************************************************************* */
 
 #include "config.h"
@@ -140,40 +140,6 @@ void MakeCharmed(struct char_data* caster, struct char_data* victim,
 
     if(victim->fighting == caster->myIdent)
 	stop_fighting(victim);
-}
-
-int wilderness(struct char_data *ch) 
-{
-    room_data* rp = real_roomp(ch->in_room);
-
-    if(!rp)
-	return FALSE;
-
-    switch (rp->sector_type) {
-    case SECT_FIELD:
-    case SECT_FOREST:
-    case SECT_HILLS:
-    case SECT_MOUNTAIN:
-    case SECT_DESERT:
-	return (TRUE);
-    default:
-	return (FALSE);
-    }
-}
-
-int underwater(struct char_data *ch)
-{
-    room_data* rp = real_roomp(ch->in_room);
-
-    if(!rp)
-	return FALSE;
-
-    switch (rp->sector_type) {
-    case SECT_UNDERWATER:
-	return (TRUE);
-    default:
-	return (FALSE);
-    }
 }
 
 /*** all successful poison spells have the extra capacity of stunning ***/
@@ -1622,39 +1588,43 @@ void spell_heroes_feast(byte level, struct char_data *ch, int type,
 void spell_mount(byte level, struct char_data *ch, int type,
                  struct char_data *victim, struct obj_data *obj)
 {
-  int mount=MOUNT_ONE;
-  struct char_data *m;
+    int mount=MOUNT_ONE;
+    struct char_data *m;
 
-  assert(ch);
+    assert(ch);
     assert(level >= 0);
 
-  if (level < 30) {
+    if(summon_check(ch))
+	return;
+
     if (level < 12) 
-      mount++;
-    if (level < 18) 
-      mount++;
-    if (level < 24)
-      mount++;
-  } else if (IS_EVIL(ch)) {
-    mount = MOUNT_EVIL;
-  } else if (IS_GOOD(ch)) {
-    mount = MOUNT_GOOD;
-  } else {
-    mount = MOUNT_NEUT;
-  }
+	mount = MOUNT_ONE;
+    else if (level < 18) 
+	mount = MOUNT_ONE + 1;
+    else if (level < 24)
+	mount = MOUNT_ONE + 2;
+    else if(level < 30)
+	mount = MOUNT_ONE + 3;
+    else if (IS_EVIL(ch))
+	mount = MOUNT_EVIL;
+    else if (IS_GOOD(ch))
+	mount = MOUNT_GOOD;
+    else
+	mount = MOUNT_NEUT;
 
-  if (!(m=make_mobile(mount, VIRTUAL))) {
-    log("screwup in mount spell.");
-    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
-    return;
-  }
+    if (!(m=make_mobile(mount, VIRTUAL))) {
+	print_log("mount can't find mob #%d", mount);
+	send_to_char("This spell is experiencing technical difficulty.\n\r", 
+		     ch);
+	return;
+    }
 
-  char_to_room(m, ch->in_room);
-  act("In a flash of light, $n appears.", FALSE, m, 0, 0, TO_ROOM);
-  send_to_char("You hop on your mount's back.\n\r", ch);
+    char_to_room(m, ch->in_room);
+    act("In a flash of light, $n appears.", FALSE, m, 0, 0, TO_ROOM);
+    send_to_char("You hop on your mount's back.\n\r", ch);
 
-  MOUNTED(ch) = m;
-  RIDDEN(m)   = ch;
+    MOUNTED(ch) = m;
+    RIDDEN(m)   = ch;
 }
 
 /*******************/

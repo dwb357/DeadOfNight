@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:15 $
-*  $Revision: 1.31 $
+*  $Date: 1997/09/30 03:56:44 $
+*  $Revision: 1.32 $
 ************************************************************************* */
 
 #include "config.h"
@@ -830,6 +830,9 @@ void cast_monsum(byte level, struct char_data *ch, char *arg, int type,
     if(!CountFollowers(ch, NULL))
 	return;
 
+    if(summon_check(ch))
+	return;
+
     one_argument(arg, buffer);
 
     if(!(vnum = FindPoly(monsum_list, buffer, GET_MAX_LEVEL(ch))))
@@ -888,6 +891,9 @@ void cast_ansum(byte level, struct char_data *ch, char *arg, int type,
 	send_to_char ("You must be in the wilderness to summon your animals friends.\n\r",ch);
 	return;
     }
+
+    if(summon_check(ch))
+	return;
 
     one_argument(arg, buffer);
 
@@ -966,6 +972,10 @@ void cast_conjure_elemental(byte level, struct char_data *ch, char *arg,
         send_to_char("You must have the correct elemental stone to do this.\n\r",ch);
         return;
       }
+
+    if(summon_check(ch))
+	return;
+
       el = make_mobile(mob, VIRTUAL);
       if (!el) {
         send_to_char("There are no elementals of that type available.\n\r",ch);

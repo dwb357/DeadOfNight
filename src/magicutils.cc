@@ -2,8 +2,8 @@
 **  magicutils -- stuff that makes the magic files easier to read.
 *
 *  $Author: dwb $
-*  $Date: 1997/04/27 20:47:53 $
-*  $Revision: 1.11 $
+*  $Date: 1997/10/03 03:40:27 $
+*  $Revision: 1.12 $
 */
 
 #include "config.h"
@@ -158,5 +158,18 @@ void FailCalm(struct char_data *victim, struct char_data *ch)
     send_to_char("You feel happy and easygoing, but the effect soon fades.\n\r",victim);
     if (IS_NPC(victim))
 	StartFight(ch, victim, 0);
+}
+
+int summon_check(struct char_data* ch)
+{
+    room_data* rp = real_roomp(ch->in_room);
+
+    if(IS_SET(rp->room_flags, NO_SUMMON))
+    {
+	send_to_char("A mysterious force prevents your summoning\n\r", ch);
+	return 1;
+    }
+
+    return 0;
 }
 

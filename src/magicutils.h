@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:41 $
-*  $Revision: 1.3 $
+*  $Date: 1997/09/30 01:34:01 $
+*  $Revision: 1.5 $
 */
 
 #ifndef MAGICUTILS_H
@@ -13,7 +13,6 @@ void FailSleep(struct char_data* victim, struct char_data* ch);
 void FailPara(struct char_data* victim, struct char_data* ch);
 void FailCalm(struct char_data* victim, struct char_data* ch);
 void RawSummon(struct char_data* v, struct char_data* ch);
-int wilderness(struct char_data *ch);
 void MakeCharmed(struct char_data* caster, struct char_data* victim,
 		 int level, int spell_type, int bonus);
 affected_type* MakeAffect(struct char_data* caster,
@@ -22,6 +21,6 @@ affected_type* MakeAffect(struct char_data* caster,
 			  int duration, int mana_cost,
 			  ...);		// modifier, location, bitvector
 
-int underwater(struct char_data *ch);
+int summon_check(struct char_data* ch);
 
 #endif
