@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1995/10/23 15:11:23 $
-#  $Revision: 1.11 $
+#  $Date: 1995/10/24 04:12:46 $
+#  $Revision: 1.12 $
 #
 
 C = cc
@@ -34,7 +34,7 @@ RANLIB = ranlib
 ##
 OPTIMIZE = -O2
 SYMBOLS = -g
-LIBRARIES = -lm
+LIBRARIES =
 OTHER_CFLAGS =
 CFLAGS = $(OPTIMIZE) $(SYMBOLS) $(SYS_CFLAGS) $(OTHER_CFLAGS)
 CXXFLAGS = $(CFLAGS)
