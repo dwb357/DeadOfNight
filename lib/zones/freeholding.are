@@ -2855,10 +2855,6 @@ Freeholding~
 * AUTHOR: Stormy aka Sandy Spitz
 *                      Freeholding is a port city that connects via Seaside by sea
 *                      To a continent (see Kitiara for details)
-*                      Room #1096 should connect to an empty place on the
-*                      Seaside docks (going to Seaside)
-*                      Room #1101 should be connected to an empty place on the
-*                      Seaside docks (departing to Freeholding)
 M 0     15022     4     15000    Tourist
 E 1     15005     99     5    flower shirt
 E 2     15006     99     7    khaki shorts

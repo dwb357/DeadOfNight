@@ -727,6 +727,10 @@ D2
 ~
 ~
 0 0 15162
+D0
+~
+~
+0 0 15875
 S
 #15164
 Off the Beaten Path East~
@@ -860,6 +864,10 @@ D3
 ~
 ~
 0 0 15172
+D0
+~
+~
+0 0 15368
 S
 #15172
 Off the Beaten Path~
@@ -1356,7 +1364,6 @@ S
 Beaten Paths~
 15199 30 2
 * AUTHOR: the Kitmeister 
-*                      Rm 1000 connects south to Freeholding's Rm ( )
 M 0     15125     4     15131    travelling merchant
 M 0     15125     4     15141    travelling merchant
 M 0     15125     4     15148    travelling merchant

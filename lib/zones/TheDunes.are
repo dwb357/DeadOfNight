@@ -7,7 +7,7 @@ A large pile of sand lies here.
 The sandling is camouflaged quite well, appearing as a simple pile of
 sand and seeming like no threat at all.
 ~
-32 1572864 -600 A 4
+96 1572864 -600 A 4
 50 -20 -20 50d8+1721 5d8+28
 -1 0 0 17
 7 7 3 3072 0 0
@@ -25,7 +25,7 @@ A dark naga lies coiled here.
 A very evil-looking being, with a human-like face and a sting on the end
 of its tail. 
 ~
-32 0 -1000 A 4
+96 0 -1000 A 4
 50 -20 -20 50d8+1721 5d8+28
 -1 3147 0 8
 7 7 3 0 256 64
@@ -45,7 +45,7 @@ A half man, half scorpion monster stands before you.
 It is quite ugly, having the head and torso of a man and the backbone and
 10-foot tail of a scorpion.
 ~
-32 520 -800 A 4
+96 520 -800 A 4
 50 -20 -20 50d8+1721 5d8+28
 -1 4261 0 44
 7 7 4 0 256 1
@@ -142,7 +142,7 @@ A fatherly nomad stands guarding his camp.
 Short and stocky, ugly and smelly.  Huge nose, hairy face.  That about
 sums it up.
 ~
-0 0 0 A 6
+32 0 0 A 6
 70 -20 -20 70d8+3439 7d8+39
 -1 3945 0 4
 7 7 4 262146 0 524288
@@ -162,7 +162,7 @@ A nomad mother gathers her children behind her.
 Just as ugly as her husband, she stares at you behind reddish eyes.  The
 look may be of contempt or fear...
 ~
-128 0 0 A 5
+192 0 0 A 5
 60 -20 -20 60d8+2507 6d8+33
 -1 2368 0 4
 7 7 5 0 0 524288
@@ -182,7 +182,7 @@ A young lad steps from hiding to boldly confront you.
 Young in years, but obviously already well-trained in the dirty ways of
 his father.  He looks at you with detest.
 ~
-0 0 0 A 4
+64 0 0 A 4
 50 -20 -20 50d8+1721 5d8+28
 -1 0 0 4
 7 7 4 0 0 524288
@@ -339,7 +339,7 @@ A huge half man, half dragon breathes heavily upon you.
 ~
 Half-man, half-dragon, can't ya read?
 ~
-32 0 -400 A 3
+96 0 -400 A 3
 70 -20 -20 70d8+3439 7d8+39
 -1 4655 0 44
 7 7 1

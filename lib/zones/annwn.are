@@ -8,7 +8,7 @@ This animal is obviously of supernatural origin.  It has thick, pure
 white fur, bright red ears, and eyes that look too intelligent for an
 animal.  It looks at you and licks its lips.
 ~
-0 0 -500 A 4
+64 0 -500 A 4
 45 -20 -20 45d8+1383 5d8+23
 -1 0 0 13
 7 7 1
@@ -28,7 +28,7 @@ white fur, bright red ears, and eyes that look too intelligent for an
 animal.  It has huge pointy antlers on its head.  It looks at you and
 licks its lips.
 ~
-0 0 -500 A 4
+64 0 -500 A 4
 47 -20 -20 47d8+1513 5d8+25
 -1 0 0 13
 7 7 1
@@ -48,7 +48,7 @@ white fur, bright red ears, and eyes that look too intelligent for an
 animal.  It has a mouth full of long, sharp, almost cat-like teeth.  It
 looks at you and licks its lips.
 ~
-0 0 -500 A 4
+64 0 -500 A 4
 49 -20 -20 49d8+1650 5d8+27
 -1 0 0 13
 7 7 1
@@ -133,7 +133,7 @@ You see a weasel sneaking around in the undergrowth.
 This is a sneaky little weasel.  It is a Sidhe animal, with bright red
 ears and soft, pure-white fur.
 ~
-0 524290 0 A 4
+64 524290 0 A 4
 50 -20 -20 50d8+1721 5d8+28
 -1 0 0 46
 7 7 1
