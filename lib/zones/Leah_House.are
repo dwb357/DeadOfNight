@@ -1,0 +1,931 @@
+#MOBILES
+#10843
+spunky~
+spunky~
+Spunky the Leah's energetic pup.
+~
+An absolutely adorable little pup fidgets here, tail wagging vigorously! 
+He looks up at you with these sweet puppy eyes and whines trying to get
+your attention.  He has a bright neon collar around his neck with a small
+metal heart hanging from it.  On the front it reads "SPUNKY" when you
+turn it over you see "for my dearest love Lavendar" scrawled in fine
+print.
+~
+1 294912 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 13
+7 7 1
+S
+
+~
+F
+
+~
+#10844
+seagull~
+a small seagull~
+A small seagull scavenges the beach in search of food.
+~
+A small seagull bobs her head as she makes her way up the beach, she's
+probably heading toward 1 of the many bird feeders around the Leah house.
+~
+4 2048 0 A 0
+6 15 15 6d8+2 1d8+2
+-1 0 0 10
+7 7 2
+S
+
+~
+F
+
+~
+#10845
+kazul~
+Kazul~
+A seagull looks intently your way.
+~
+A rather large seagull looks you over.  his eyes gleam with intelligence,
+he's looking for Lavendar this is her seagull.  Since the Leah's moved
+into the house here he's never been far away, and visits Lav every chance
+he gets.  He has become thought of as another member of the family.
+~
+4 262144 0 A 4
+45 -20 -20 45d12+1383 8d8+32
+-1 0 0 10
+7 7 1
+S
+chirps contently
+~
+F
+
+~
+#10846
+caretaker~
+the caretaker~
+An old man with a kind smile.
+~
+The Leah's caretaker... a trustworthy old man that is always busy helping
+with the upkeep up the property.
+~
+4 262144 1000 A 3
+35 -14 -14 35d8+816 4d8+17
+8261 0
+7 7 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#10847
+oreo~
+Oreo~
+A young, adorable & cute, puppy named Oreo is here playing.
+~
+She is black with golden brown streaks on her legs with a some white
+speckles.  She is Lavendar's guard and companion. She looks right at you,
+and you can almost swear she just smiled at you. :)
+~
+4 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 13
+7 7 2
+S
+Ruff Ruff!
+~
+F
+You hear a dog barking in the distance.
+~
+#10848
+jacque gourmet chef~
+Gourmet Chef~
+Jacque, The Gourmet Chef is here preparing a feast! 
+~
+He's stirring a pot. He sees you and says, "Here have some!".
+~
+2 262152 200 A 4
+50 -20 -20 50d8+1721 5d8+28
+6795 0
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#10849
+housekeeper ~
+Housekeeper~
+A housekeeper is here cleaning up the room.
+~
+A young maiden wearing a cotton dress, she seems devoted to her work.
+~
+4 32776 400 A 3
+40 -19 -19 40d8+1081 4d8+22
+3525 0
+7 7 2
+P
+receptionist
+S
+
+~
+F
+
+~
+#10850
+mary~
+Mary~
+Mary, a old lady is here rocking on a chair.
+~
+She looks tired. But she manages to smile at you.
+~
+1216 0 500 A 4
+50 -20 -20 50d8+1721 5d8+28
+6850 0
+5 5 2
+S
+
+~
+F
+
+~
+#10851
+al~
+Al~
+Al, a nice old man is here trying to fix something.
+~
+He's trying to repair a item, he sees you and waves hello. 
+~
+68 0 400 A 6
+70 -20 -20 70d8+3439 7d8+39
+2525 0
+7 7 1
+P
+RepairGuy
+S
+
+~
+F
+
+~
+#10852
+buttercup~
+Buttercup~
+Buttercup, Lavendar's prize-winning white horse.
+~
+She has a silky white mane coat.
+~
+2097152 0 200 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#10853
+bud~
+Bud~
+Bud, Menion's horse is here watching over buttercup.
+~
+He's has a black mane. 
+~
+2162688 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#10843
+spunky's collar~
+a thick nylon collar~
+Spunky's bright neon collar!
+as you turn it in your hand.
+~
+a think nylon collar~
+9 64 5 0
+7 0 0 0
+1 25000 1000
+A
+40 5
+L
+50
+#10844
+feeder~
+a feeder~
+A large bird feeder sits here.
+~
+use~
+15 67108867 1 0
+200 0 0 0
+100 40000 10000
+#10845
+bird seed~
+some bird seed~
+Some bird seed has been tossed here.
+~
+use~
+19 0 0 0
+1 0 0 0
+1 50 10
+#10846
+grill~
+a large grill~
+A large grill sits here putting you in the mood for a cookout!
+~
+use~
+15 5 1 0
+80 0 0 0
+250 65000 5000
+#10847
+a large chest~
+a chest full of diving equipment~
+A large wooden chest contains some diving equipment.
+~
+use~
+15 16 1 0
+75 0 0 0
+50 5000 100
+#10848
+cabinet~
+a  cabinet~
+A decent size cabinet holds drinks of every variety.
+~
+use~
+15 0 0 0
+240 0 0 0
+250 0 0
+L
+40
+#10849
+leah mailbox~
+the Leah's mailbox~
+A large mailbox sits here awaiting letters.
+~
+use~
+15 134217799 0 0
+300 0 0 0
+250 15000 1000
+#10850
+diving goggles~
+a pair of goggles~
+A pair of goggles and snorkle rests here.
+~
+use~
+9 0 524289 0
+0 0 0 0
+2 5000 10000
+A
+29 0
+L
+35
+#10851
+white swing~
+a white swing~
+A white-wooden swing hangs here, with some fluffy, white pillows lying on it.
+~
+use~
+12 0 0 0
+0 0 0 0
+100 25000 0
+L
+45
+#10852
+a white birdcage~
+a birdcage~
+A white birdcage hangs here, with a blue robin chirping happily inside.
+~
+use~
+15 0 0 0
+10 0 0 0
+25 0 0
+L
+35
+#10853
+a leather journal~
+a  journal~
+A Small Leather Journal lies here tied shut with a soft-purple ribbon.
+~
+use~
+12 0 0 0
+0 0 0 0
+2 0 0
+E
+journal~
+Its a Journal of poems...
+It says: 
+To Menion,
+From Lavendar~
+P
+board
+L
+70
+#10854
+red rose ~
+a red rose~
+A single Red Rose lies here, taken from Lavendar's Garden.
+~
+use~
+12 0 16385 0
+0 0 0 0
+2 10000 0
+A
+13 10
+L
+70
+#10855
+wine~
+a bottle of wine~
+A sparkling bottle, of the finest most expensive wine in all of Pancea. 
+~
+use~
+17 0 1 0
+20 2 0 0
+2 2500 0
+L
+10
+#10856
+leah crystal glass key~
+a crystal glass key~
+A key, made of crystal glass, with M & L engraved on it lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 0 0
+L
+65
+#10857
+odie cookie jar~
+a cookie jar~
+A odie shaped, cookie jar sits here filled to the top with sweets.
+~
+use~
+15 0 16385 0
+50 0 0 0
+10 1000 0
+L
+20
+#10858
+fudge brownie~
+a fudge brownie~
+A home made brownie from Lavendar's kitchen lies here. 
+~
+use~
+19 0 1 0
+4 0 0 0
+1 100 0
+L
+15
+#10859
+apple pie~
+a apple pie~
+A piece of Jaque's Famous Apple Pie lies here.
+~
+use~
+19 0 1 0
+6 0 0 0
+2 1800 0
+L
+15
+#10860
+a cookie~
+a chocolate chip cookie~
+A chocolate chip cookie lies here. 
+~
+use~
+19 0 1 0
+5 0 0 0
+1 50 0
+L
+10
+#10861
+perfume~
+a bottle of perfume~
+A bottle of Lavendar's favorite & finest perfume lays on the counter.
+~
+use~
+8 0 1 0
+0 0 0 0
+3 50000 0
+#10862
+garfield cookie jar~
+a cookie jar~
+A garfield shaped, cookie jar sits here filled to the top with sweets.
+~
+use~
+15 0 16385 0
+250 0 0 0
+10 75000 0
+L
+20
+#ROOMS
+#10843
+A wooded path~
+You stand on a well kept path.  Absolutely beautiful red roses are in
+full bloom on both sides of the path, the tree's all around the path were
+all removed an in there place pink dogwoods have been planted as far as
+the eye can see.  Never have you seen something as breathtaking as this,
+someone has put a lot of work into the care of this path.
+~
+0 0 3
+D0
+~
+before the gates~
+0 0 10844
+D1
+~
+~
+0 0 7950
+E
+roses~
+Upon closer inspection the roses appear just too perfect.  They're not fake, 
+they're the real thing all right, but there seems to be magic at work here!~
+S
+#10844
+Before the gates~
+You stand in a small clearing, a sea of pink dogwoods is to the south,
+while to the north is a massive iron fence that has no end in sight.  The
+fence stands 20 feet high and has rather mean looking blades jutting out
+from the top that make scaling them look undesirable at best.  As you
+peer between the iron bars you don't see anything all that interesting, a
+well kept perfectly landscaped yard with the most perfect green grass
+surrounds a luxurious house nestled up to a cliff overlooking the ocean.
+~
+0 0 2
+D2
+~
+~
+0 0 10843
+D0
+~
+gate~
+67 513 10845
+E
+gate~
+This massive gate is in fact locked... but you can't seem to find a locking mechanism.~
+S
+#10845
+Inside the gates~
+You stand just within the gates, you hear the sound of the surf pounding
+at the cliff side off in the distance.  The air has a beautiful fragrance
+to it, as you glance around trying to find the source you notice a large
+patch of flowers to the east, just to the north stands a massive house. 
+A little east of the house stands a large beautiful gazebo.
+~
+0 262660 2
+D0
+~
+before the porch~
+0 0 10847
+D1
+~
+lavendar's garden~
+0 0 10846
+D2
+~
+~
+0 0 10844
+S
+#10846
+Lavendar's garden~
+The air here is filled with an absolutely enthralling scent, as you gaze
+about your mind is awash in a sea of brilliant color.  No plant here is
+even the slightest bit wilted, every one is absolutely perfect.  This is
+Lavendar's garden, this whole place is her creation.  Menion has had a
+small part in it, he brings her home new and rare flowers all the time. 
+His favorite part of the garden is Lavendar's smile every time she sees
+it.
+~
+0 330420 2
+D3
+~
+~
+0 0 10845
+S
+#10847
+In front of the porch~
+You're on the very end of the path, your right next to the porch.  The
+surf is no longer so distant sounding, although it's not very loud
+either.  It's very relaxing, Menion loves to lay out here at night look
+at the stars while listening to the waves...
+~
+0 66048 2
+D2
+~
+~
+0 0 10845
+D0
+~
+~
+0 0 10854
+D3
+~
+~
+0 0 10848
+S
+#10848
+Beside the house~
+The grass here is well cut this is the Leah's backyard.  A pleasant sea
+breeze is carried up the cliff side. To the west is a large white gazebo.
+~
+0 66048 2
+D3
+~
+~
+0 0 10849
+D1
+~
+~
+0 0 10847
+D0
+~
+~
+0 0 10851
+S
+#10849
+Before the gazebo~
+A large gazebo stands here cloaked in solemn silence, everything about
+you has a serene tranquility.  There's a grill here for cookouts.  A few
+pine trees have been planted about the gazebo and birds perch in them
+chirping happily.
+~
+0 330256 2
+D3
+~
+~
+0 0 10850
+D1
+~
+~
+0 0 10848
+S
+#10850
+Inside the gazebo~
+You stand within the gazebo, the floor and railings are made of solid oak
+and painted white, this place is very large for a gazebo, and as you gaze
+upward most of the ceiling is made of glass and has ornate patterns and
+white roses frosted into the glass.  A cool gentle breeze passes through
+making the cut glass chandelier throw small rainbows about the room.
+~
+0 789016 0
+D5
+~
+~
+39 513 10865
+D1
+~
+~
+0 0 10849
+S
+#10851
+Beside the deck~
+You stand looking over a 200 foot drop, beside you is a large wooden deck
+that comes right up to the cliff face, as you look down you watch the
+surf batter the rock wall, each time the water collides with the rock
+there is the sound of rushing water and water sprays high into the air
+sending shimmering rainbows briefly dancing up the wall with each wave. 
+A wooden set of steps has been built here going down over the side.
+~
+0 66048 2
+D2
+~
+~
+0 0 10848
+D5
+~
+~
+0 0 10852
+S
+#10852
+On the steps~
+You walk down the steps, the steps are built very solidly and anchored
+into the cliff side the whole way down.  The steps vibrate as the waves
+crash into them below, a heavy mist swirls about.
+~
+0 512 0
+D4
+~
+~
+0 0 10851
+D5
+~
+~
+0 0 10853
+S
+#10853
+On the beach~
+A gentle sea breeze drifts past you as waves crash into your feet.  The
+water is very warm and is kind of soothing.  Sea gulls scavenge the beach
+side for some invisible treasure, eventually giving up on licking at sand
+and seeking higher ground at one of the bird feeder's by the house.
+~
+0 66048 2
+D4
+~
+~
+0 0 10852
+S
+#10854
+The Porch~
+You walk up a small white wooden staircase and step onto the porch, there
+are a pair of doors with crystal-glass windows engraved with roses and  M
+& L on them. Around you notice some ivory vines & white roses grow 
+around the outside of the home. Standing from here you can see the path
+leading back to the gates, and the beautiful Gazebo. 
+~
+0 262656 0
+D0
+Leads to: The Foyer~
+north~
+39 513 10857
+D2
+Leads to: in front of the porch~
+south~
+0 0 10847
+S
+#10855
+The Bathroom~
+You notice in the middle of the room there is a expensive, over-sized, 
+white marble, spa. There's a glass shower, a white sink, a wooden oak
+cabinet filled with towels embroidered with M & L. A full length glass 
+mirror stands here. And on the counter lies Lavendar's make-up, nail 
+polishes, and other odds and ends of hers and Menion's. The walls are 
+covered with a floral print wallpaper. And the floor has a soft purple
+rug covering it.
+~
+0 262664 0
+D1
+Leads to: The master bedroom~
+east~
+0 0 10856
+D0
+leads to: the closet~
+north~
+0 0 10859
+S
+#10856
+The Master Bedroom~
+You walk into a room, with a heart shaped water bed. On the bed are some
+soft pillows and white silk  sheets, with rose petals thrown over the
+room. On a dresser nearby lies a string of pearls, and a  seductive
+soft-purple night gown. Through the window you see the night sky glitters
+with stars. The moonlight reflects off the ocean as the waves splash
+calmly. You silently make a wish on a shooting star...
+~
+0 262664 0
+D1
+Leads to: The foyer~
+east~
+39 513 10857
+D3
+Leads to: The Bathroom~
+West~
+0 0 10855
+S
+#10857
+The Large Foyer~
+You enter a large foyer with glass tiles covering the floor. There is a
+spacious ceiling and a crystal chandelier above you. There are entrance
+hallways with beautiful interior arches and architecture.
+~
+0 328200 0
+D2
+Leads to: The porch~
+south~
+39 513 10854
+D0
+Leads to: The Ballroom~
+north~
+0 0 10860
+D1
+leads to: the lounge~
+east~
+0 0 10858
+D3
+Leads to: The Master Bedroom~
+west~
+39 0 10856
+S
+#10858
+The Lounge~
+Sunshine feels this room and makes it fell extra cozy. There are dried
+flowers lying here. Some wicker baskets, filled with flowers, and a large
+wreathe hangs over the west archway. Also in the room are some soft green
+shaded, wicker chairs surrounding a glass table. On it you see a a lovely
+vase, filled with fresh cut flowers. Looking out the Windows you stare at
+the green pastures and can barley make out a small stable off in the
+distance. 
+~
+0 294936 0
+D0
+Leads to: The Banquet Room~
+north~
+0 0 10861
+D3
+leads to: the foyer~
+west~
+0 0 10857
+D1
+leads to: near the stables~
+east~
+3 0 5010
+S
+#10859
+The Closet~
+You enter a large walk in closet. Its sectioned in half, one has high
+heels, dresses, jewelry, and hats. Packed with boxes and all sorts of
+odds and inns. While the other half is cleaner with mans apparel. You
+notice a small calendar circled on, Aug 1st. 
+~
+0 328200 0
+D2
+Leads to: the bathroom~
+south~
+0 0 10855
+S
+#10860
+The Ball Room~
+You gaze upon a enormous ball room. The tile is made of marble, with a
+white and black checkered pattern. The ceiling is painted elegantly, and
+in between the windows are candles lighting the room. The walls have
+gigantic  windows, looking out you have a splendid view of the area. A
+band starts to play a soft love song and you decide to dance for the
+evening...
+~
+0 328200 0
+D1
+leads to: the banquet room~
+east~
+0 0 10861
+D2
+Leads to: the foyer~
+south~
+0 0 10857
+S
+#10861
+The Banquet Room~
+You walk through the archway and see a room glowing with candles and the
+scent of delicious foods. You estimate there are at least twenty circular
+tables with six chairs next to them. On each table sits a vase full of
+flowers, The decor is extravagant.
+~
+0 328200 0
+D1
+Leads to: The Kitchen~
+east~
+0 0 10862
+D3
+Leads to: The Ball Room~
+west~
+0 0 10860
+D2
+Leads to: The Lounge~
+south~
+0 0 10858
+S
+#10862
+The Kitchen ~
+There is a large island is the middle of the room. Lying on it are some
+ingredients and foods waiting to be prepared. Some Cooks are here, along 
+with Jacque Lavendar's Head Cook, They are always exchanging recipes and
+secrets with each other. There are counters, sinks and ovens all made of 
+steel. A shelf of Rare Cookbooks catches your eye. This is definitely a
+first class gourmet kitchen. You smell something tasty. Mmmm. Lavendar
+loves preparing Menion's meals in here. 
+~
+0 262664 0
+D3
+Leads to: the banquet room~
+west~
+0 0 10861
+D2
+leads to: near the stables~
+south~
+3 0 10863
+S
+#10863
+Near the Stables~
+You walk into a large spacious green pasture for as far as you can see.
+The  wind gently blows your hair, and flowers trees, shrubs, hedges, and
+topirays fill the landscape. A white fence surrounds the area and off the
+in the distance you see a brick red stable. 
+~
+0 328192 0
+D0
+leads to: the kitchen~
+north~
+3 0 10862
+D3
+leads to: the lounge~
+west~
+3 0 10858
+D2
+leads to: the stables~
+south~
+0 0 10864
+S
+#10864
+The Stables~
+You enter a small brick stable with black gates and horses in in there
+stalls. Two stand out over all the others, although there all radiant. A
+white horse, buttercup stand here beaming with kindness & love. Bud a
+deep black horse stands next to her. You try to saddle them, one after
+the other, but they both refuse to let anyone ride them but Lavendar and
+Menion.
+~
+0 328192 0
+D0
+leads to: near the stables~
+north~
+0 0 5010
+S
+#10865
+Under the gazebo~
+You're in what seems to be a small underground storage room, it's
+reasonably clean here despite the musty smell.
+~
+0 262656 0
+D4
+~
+inside the gazebo~
+39 513 10850
+S
+#SHOPS
+#10848
+10859
+10860
+10858
+10855
+10862
+0.25
+2
+19
+17
+15
+0
+0
+all out of that, try back later!~
+I'm sorry it sounds nice, but you don't seem to have one of those~
+I don't buy that kinda stuff~
+your a little short on money~
+sorry I'm a little broke now~
+enjoy!~
+thank you it's just what I was looking for!~
+1
+1
+10848
+0
+10862
+0
+0
+0
+0
+#ZONE
+#10843
+Leah house~
+10865 20 2
+* AUTHOR: Menion and Lavendar Leah
+M 0     10844     10     10853    sea gulls:)
+O 0     10847     1     10865    chest
+O 0     10851     1     10854    swing
+O 0     10861     1     10855    perfume
+O 0     10858     10     10862    brownies
+O 0     10857     1     10862    cookie jar!!
+P 0     10860     15     10857    cookies!
+O 0     10854     2     10856    rose
+O 0     10853     1     10856    journal
+O 0     10852     1     10854    cage
+P 0     10850     4     10847    goggles
+O 0     10849     1     10844    mailbox
+O 0     10848     1     10865    cabinet
+P 0     10855     8     10848    wine
+O 0     10846     1     10849    grill
+M 0     10843     1     10848    spunky
+E 1     10843     25     3    spunky's collar
+O 0     0     1     10844    mailbox
+M 0     10846     1     10849    caretaker
+M 0     10845     1     10853    kazul
+O 0     10844     1     10851    bird feeder
+P 0     10845     50     10844    bird seed
+M 0     10848     1     10862    jacque
+M 0     10849     1     10862    housekeeper
+M 0     10850     1     10854    mary
+M 0     10851     1     10854    al
+M 0     10852     1     10864    buttercup
+M 0     10853     1     10864    bud
+M 0     10847     1     10861    oreo!:)
+D 0     10844     1     1    Lock the gate
+D 0     10845     2     1    Lock the gate
+S
