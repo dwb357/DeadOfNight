@@ -2,8 +2,8 @@
  * Copr. 1994-7 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 11:11:46 $
-*  $Revision: 1.9 $
+*  $Date: 2002/05/20 22:20:26 $
+*  $Revision: 1.10 $
  */
 
 //
@@ -28,6 +28,7 @@
 #define HAVE_getdtablesize	1
 #if !defined(__GLIBC__) || (__GLIBC__ < 2)
 #define HAVE_sbrk		1
+#define HAVE_end		1
 #endif
 
 //

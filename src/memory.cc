@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.33 $
+*  $Date: 2002/05/20 22:20:25 $
+*  $Revision: 1.34 $
 */
 
 #include "system.h"
@@ -423,7 +423,7 @@ void __debug_check(void* ptr, const char* file, int line)
         return;
     }
 
-#if defined(HAVE_sbrk)
+#if defined(HAVE_sbrk) && defined(HAVE_end)
     {
 	extern void* end;
 	unsigned long addr = (unsigned long) ptr;

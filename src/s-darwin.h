@@ -2,8 +2,8 @@
  * Copr. 1994-7 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.7 $
+*  $Date: 2002/05/19 20:31:53 $
+*  $Revision: 1.1 $
  */
 
 //
@@ -14,7 +14,7 @@
 #define HAVE_STDLIB_H		1
 #define HAVE_UNISTD_H		1
 #define HAVE_ARPA_INET_H	1
-#define HAVE_FEATURES_H		1
+#undef HAVE_FEATURES_H		1
 #undef HAVE_MALLOC_H		1
 #undef HAVE_GETOPT_H		1
 #define	HAVE_ERRNO_H		1

@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/11 07:19:26 $
-*  $Revision: 1.38 $
+*  $Author: dwb $
+*  $Date: 2002/05/20 22:20:22 $
+*  $Revision: 1.39 $
  */
 
 #include "system.h"
@@ -149,11 +149,6 @@ experience_t MAX_EXP_REIMB = 100000l;
  * check for memory leaks when we shut it all down
  */
 int CHECK_MEMORY_LEAKS	= 1;
-
-/*
- * maximum objects to allow in save file
- */
-int MAX_OBJ_SAVE	= 50;
 
 // how well can skills and spells be learned
 int MaxSkill		= 90;

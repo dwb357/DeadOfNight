@@ -4,9 +4,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/11 07:19:26 $
-*  $Revision: 1.25 $
+*  $Author: dwb $
+*  $Date: 2002/05/20 22:20:22 $
+*  $Revision: 1.26 $
  */
 
 /*
@@ -157,11 +157,6 @@ extern experience_t MAX_EXP_REIMB;
  * check for memory leaks when we shut it all down
  */
 extern int	CHECK_MEMORY_LEAKS;
-
-/*
- * maximum objects to allow in save file
- */
-extern int	MAX_OBJ_SAVE;
 
 /*
  * timing and game speed things

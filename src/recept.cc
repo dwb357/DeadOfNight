@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.73 $
+*  $Date: 2002/05/20 22:20:26 $
+*  $Revision: 1.74 $
 */
 
 #include "system.h"
@@ -59,6 +59,8 @@ extern "C" {
  */
 #define DEFAULT_RENT_NORMAL	0
 #define DEFAULT_RENT_LIMITED	35
+#define MAX_OBJ_SAVE		50
+
 
 rent_info_t auto_rent_info =	{ 100, 100 };	// way high auto-rent rent
 rent_info_t crash_rent_info =	{ 0, 0 };	// no rent for crash saves
@@ -438,16 +440,16 @@ protected:
     }
 };
 
-base_special_procedure::option_list	player_house::mOptions[] = {
-            BSP_OPTION("-norent", opt_bool, player_house::mNoRent, 0),
-            BSP_OPTION("-normal", opt_int, player_house::mNormal, DEFAULT_RENT_NORMAL),
-            BSP_OPTION("-limited", opt_int,
-                       player_house::mLimited, DEFAULT_RENT_LIMITED),
-            BSP_OPTION("-rentcap", opt_int, player_house::mRentLimit, 1000000),
-            BSP_OPTION("-limitcap", opt_int, player_house::mLimitedLimit, 22),
-            BSP_OPTION("-limit", opt_int, player_house::mLimit, MAX_OBJ_SAVE),
-            { NULL }
-        };
+base_special_procedure::option_list	player_house::mOptions[] = 
+{
+    BSP_BOOL("-norent", player_house::mNoRent, 0),
+    BSP_INT("-normal", player_house::mNormal, DEFAULT_RENT_NORMAL),
+    BSP_INT("-limited", player_house::mLimited, DEFAULT_RENT_LIMITED),
+    BSP_INT("-rentcap", player_house::mRentLimit, 1000000),
+    BSP_INT("-limitcap", player_house::mLimitedLimit, 22),
+    BSP_INT("-limit", player_house::mLimit, MAX_OBJ_SAVE),
+    { NULL }
+};
 
 int House(room_data *targ, char_data *ch,
           OccurType type, int cmd, void const *arg, SpecialProc *sp) {
@@ -741,17 +743,16 @@ protected:
     }
 };
 
-base_special_procedure::option_list	receptionist_object::mOptions[] = {
-            BSP_OPTION("-normal", opt_int,
-                       receptionist_object::mNormal, DEFAULT_RENT_NORMAL),
-            BSP_OPTION("-limited", opt_int,
-                       receptionist_object::mLimited, DEFAULT_RENT_LIMITED),
-            BSP_OPTION("-limit", opt_int, receptionist_object::mLimit, MAX_OBJ_SAVE),
-            BSP_OPTION("-home", opt_int, receptionist_object::mHome, 0),
-            BSP_OPTION("-guild", opt_str, receptionist_object::mGuildName, 0),
-            BSP_OPTION("-builder", opt_bool, receptionist_object::mBuilder, false),
-            { NULL }
-        };
+base_special_procedure::option_list	receptionist_object::mOptions[] = 
+{
+    BSP_INT("-normal", receptionist_object::mNormal, DEFAULT_RENT_NORMAL),
+    BSP_INT("-limited", receptionist_object::mLimited, DEFAULT_RENT_LIMITED),
+    BSP_INT("-limit", receptionist_object::mLimit, MAX_OBJ_SAVE),
+    BSP_INT("-home", receptionist_object::mHome, 0),
+    BSP_STR("-guild", receptionist_object::mGuildName, 0),
+    BSP_BOOL("-builder", receptionist_object::mBuilder, false),
+    { NULL }
+};
 
 receptionist_object::receptionist_object(char_data* rp, const char*& options)
         : special_procedure<char_data>(rp) {

@@ -9,8 +9,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/08 13:13:20 $
-*  $Revision: 1.51 $
+*  $Date: 2002/01/18 15:54:51 $
+*  $Revision: 1.52 $
 */
 
 /*  structures */
@@ -313,11 +313,27 @@ protected:
         const char**	mCases;
     };
 
-#define BSP_OPTION(option, type, variable, default)	\
+#define BSP_INT(option, variable, default)		\
 {							\
     option,						\
-    base_special_procedure::type,			\
-    { (int base_special_procedure::*) &variable },	\
+    base_special_procedure::opt_int,			\
+    { (int base_special_procedure::*) & variable },	\
+    { (int) default }					\
+}
+
+#define BSP_BOOL(option, variable, default)		\
+{							\
+    option,						\
+    base_special_procedure::opt_bool,			\
+    { (int base_special_procedure::*) & variable },	\
+    { (int) default }					\
+}
+
+#define BSP_STR(option, variable, default)		\
+{							\
+    option,						\
+    base_special_procedure::opt_str,			\
+    { (int base_special_procedure::*) & variable },	\
     { (int) default }					\
 }
 

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:51 $
-*  $Revision: 1.37 $
+*  $Author: dwb $
+*  $Date: 2002/05/20 22:20:27 $
+*  $Revision: 1.38 $
 */
 #include "system.h"
 
@@ -818,8 +818,8 @@ public:
 };
 
 base_special_procedure::option_list	range_gate_proc::mOptions[] = {
-            BSP_OPTION("-in", opt_bool, range_gate_proc::mIn, false),
-            BSP_OPTION("-peace", opt_bool, range_gate_proc::mPeace, false),
+            BSP_BOOL("-in", range_gate_proc::mIn, false),
+            BSP_BOOL("-peace", range_gate_proc::mPeace, false),
             { NULL }
         };
 

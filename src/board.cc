@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.33 $
+*  $Date: 2002/05/20 22:20:22 $
+*  $Revision: 1.34 $
 */
 
 #include "system.h"
@@ -53,13 +53,13 @@ static vector<Board*, collectable> gBoardList;
 typedef vector<Board*, collectable>::iterator board_iter;
 
 base_special_procedure::option_list	Board::mOptions[] = {
-            BSP_OPTION("-max", opt_int, Board::mMax, MAX_MSGS),
-            BSP_OPTION("-file", opt_str, Board::mFilename, 0),
-            BSP_OPTION("-guild", opt_str, Board::mGuildName, 0),
-            BSP_OPTION("-read", opt_int, Board::mRead, 0),
-            BSP_OPTION("-write", opt_int, Board::mWrite, 0),
-            BSP_OPTION("-remove", opt_int, Board::mRemove, 1),
-            BSP_OPTION("-builder", opt_bool, Board::mBuilder, false),
+            BSP_INT("-max", Board::mMax, MAX_MSGS),
+            BSP_STR("-file", Board::mFilename, 0),
+            BSP_INT("-guild", Board::mGuildName, 0),
+            BSP_INT("-read", Board::mRead, 0),
+            BSP_INT("-write", Board::mWrite, 0),
+            BSP_INT("-remove", Board::mRemove, 1),
+            BSP_BOOL("-builder", Board::mBuilder, false),
             { 0 }
         };
 

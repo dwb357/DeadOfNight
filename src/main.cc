@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.44 $
+*  $Date: 2002/05/20 22:20:25 $
+*  $Revision: 1.45 $
 */
 
 #include "system.h"
@@ -245,11 +245,13 @@ int run_the_game(int port) {
 
     log("Entering game loop.");
 
+#if defined(HAVE_sbrk) && defined(HAVE_end)
     {
         extern int end;
         print_log("Final sbrk = %lx, size = %lx",
                   (long) sbrk(0), (long) sbrk(0) - (long) &end);
     }
+#endif
 
     game_loop(s);
 

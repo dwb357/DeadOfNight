@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 2002/05/19 07:49:15 $
-#  $Revision: 1.101 $
+#  $Date: 2002/05/19 11:29:02 $
+#  $Revision: 1.102 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -33,12 +33,12 @@ UNAME		= $(shell uname | tr \[:upper:\] \[:lower:\])
 
 SYS_HEADER	= s-$(UNAME).h
 SYS_LDFLAGS	=
-LIBRARIES	= -lcrypt
+LIBRARIES	=
 
 ## for PC running RedHat Linux 5.0 (with glibc2)
 ifeq ($(UNAME), linux)
 OTHER_CFLAGS	+= -mcpu=i586
-LIBRARIES	+= -lgdbm
+LIBRARIES	+= -lgdbm -lcrypt
 endif
 
 ## Apple OSX/Darwin

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.75 $
+*  $Date: 2002/05/20 22:20:27 $
+*  $Revision: 1.76 $
 */
 #include "system.h"
 
@@ -874,11 +874,11 @@ protected:
 };
 
 base_special_procedure::option_list	password_room::mOptions[] = {
-            BSP_OPTION("-reclose", opt_int, password_room::mReclose, 0),
-            BSP_OPTION("-class", opt_int, password_room::mClass, 0),
-            BSP_OPTION("-race", opt_int, password_room::mRace, -1),
-            BSP_OPTION("-gain", opt_bool, password_room::mGain, false),
-            BSP_OPTION("-hide", opt_bool, password_room::mHide, false),
+            BSP_INT("-reclose", password_room::mReclose, 0),
+            BSP_INT("-class", password_room::mClass, 0),
+            BSP_INT("-race", password_room::mRace, -1),
+            BSP_BOOL("-gain", password_room::mGain, false),
+            BSP_BOOL("-hide", password_room::mHide, false),
             { NULL }
         };
 
@@ -1077,9 +1077,9 @@ protected:
 };
 
 base_special_procedure::option_list	magic_path_room::mOptions[] = {
-    BSP_OPTION("-noisy", opt_bool, magic_path_room::mNoisy, false),
-    BSP_OPTION("-end", opt_int, magic_path_room::mTarget, -1),
-    BSP_OPTION("-exit", opt_int, magic_path_room::mDirect, -1),
+    BSP_BOOL("-noisy", magic_path_room::mNoisy, false),
+    BSP_INT("-end", magic_path_room::mTarget, -1),
+    BSP_INT("-exit", magic_path_room::mDirect, -1),
     { NULL }
 };
 
