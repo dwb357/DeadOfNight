@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1997/06/25 06:21:56 $
-*  $Revision: 1.55 $
+*  $Author: egreen $
+*  $Date: 1997/07/03 00:26:52 $
+*  $Revision: 1.56 $
 */
 
 #include "config.h"
@@ -408,6 +408,19 @@ int parse_name(const char *arg, char *name)
 }
 
 
+/* returns true if name is the name of a mob */
+int is_mobname(char *name)
+{
+    for (int i = 0; i <= top_of_mobt; i++)
+    {
+	if (mob_index[i].name && isname(name, ss_data(mob_index[i].name)))
+	    return TRUE;
+    }
+  
+    return FALSE;
+}
+
+
 /* deal with newcomers and other non-playing sockets */
 void nanny(struct descriptor_data *d, const char *arg)
 {
@@ -461,6 +474,13 @@ void nanny_name(struct descriptor_data* d, const char* arg)
 	    d->character->desc = d;
 	else
 	{
+	    /* new character */
+	    if (is_mobname(name))
+	    {
+		SEND_TO_Q("Illegal name, please try another.\n\r", d);
+		SEND_TO_Q("Name: ", d);
+		return;
+	    }
 	    ss_free(d->character->name);
 	    ss_free(d->character->short_descr);
 	    name[0] = toupper(name[0]);

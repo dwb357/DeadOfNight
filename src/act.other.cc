@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/14 05:35:02 $
-*  $Revision: 1.35.2.2 $
+*  $Date: 1997/06/25 06:21:51 $
+*  $Revision: 1.38 $
 ************************************************************************* */
 
 #include "config.h"
@@ -539,6 +539,10 @@ void do_tag(struct char_data *ch, char *argument, int cmd)
     }
     if (mob->in_room!=ch->in_room) {
 	send_to_char("You have to catch someone before you can tag them!\n\r",ch);
+	return;
+    }
+    if (!IS_PC(mob)) {
+	send_to_char("They aren't playing.\n\r", ch);
 	return;
     }
 
