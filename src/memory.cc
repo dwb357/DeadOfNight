@@ -1,13 +1,14 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/16 04:55:05 $
-*  $Revision: 1.20 $
+*  $Date: 1998/11/18 20:13:20 $
+*  $Revision: 1.21 $
 */
 
 #include <stdio.h>
 #include <malloc.h>
 #include <stdlib.h>
 #include <features.h>
+#include <errno.h>
 
 #include "config.h"
 #include "structs.h"
@@ -179,8 +180,6 @@ void* __debug_calloc(size_t size, int count, const char* file, int line)
     
     if(!(head = (mem_head*) malloc(sz + sizeof(mem_head) + sizeof(mem_tail))))
     {
-	extern int errno;
-
 	if(mem_log) rl_dump(mem_log);
 	
 	fprintf(stderr, "File \"%s\";Line %d # malloc(%d) failed: %s\n",
