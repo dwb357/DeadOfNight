@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/12/30 00:37:41 $						  *
-*  $Revision: 1.121 $							  *
+*  $Date: 1998/12/30 04:36:19 $						  *
+*  $Revision: 1.122 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2791,7 +2791,7 @@ bool is_mobname(const char *name)
     return mob_index.lookup(name) != -1;
 }
 
-#define ILLEGAL_NAMES	"bad.names"
+#define BLACKLIST	"blacklist"
 
 class string_sort
 {
@@ -2803,43 +2803,45 @@ public:
     }
 };
 
-class illegal_names_t : public map<const char*, const char*, 
+class blacklist_t : public map<const char*, long, 
 			           string_sort, collectable>
 {
 public:
-    typedef map<const char*, const char*, collectable>::iterator iterator;
+    typedef map<const char*, long>::iterator iterator;
 
-    illegal_names_t(void) {};
-    ~illegal_names_t(void) {
+    blacklist_t(void) {};
+    ~blacklist_t(void) {
 	Erase();
     }
 
     void Load(const char* file);
     void Save(const char* file);
 
-    void Add(const char* name, const char* comment);
+    void Add(const char* name, long deadline);
+    void Remove(const char* name);
     void Erase(void);
 };
 
-illegal_names_t		illegal_names;
+blacklist_t		blacklist;
 
-void MakeIllegalName(const char* name)
+void MakeIllegalName(const char* name, int days)
 {
-    char	buf[10];
-    long	ct = time(0);
-    tm*		tm = localtime(&ct);
-    
-    snprintf(buf, sizeof(buf), "%d/%d/%d",
-	     tm->tm_mon + 1, tm->tm_mday, tm->tm_year);
-    
-    illegal_names.Add(lower(name), buf);
+    if(days)
+	blacklist.Add(lower(name), time(0) + days * 24 * 60 * 60);
+    else
+	blacklist.Add(lower(name), 0);
+    blacklist.Save(BLACKLIST);
+}
 
-    illegal_names.Save(ILLEGAL_NAMES);
+void KillIllegalName(const char* name)
+{
+    blacklist.Remove(lower(name));
+    blacklist.Save(BLACKLIST);
 }
 
 void LoadIllegalNames(void)
 {
-    illegal_names.Load(ILLEGAL_NAMES);
+    blacklist.Load(BLACKLIST);
 }
 
 bool legal_name(const char* name)
@@ -2847,16 +2849,15 @@ bool legal_name(const char* name)
     if(is_mobname(name))
        return false;
 
-    illegal_names_t::iterator	it = illegal_names.find(lower(name));
+    blacklist_t::iterator	it = blacklist.find(lower(name));
 
-    return it == illegal_names.end();
+    return it == blacklist.end();
 }
 
-void illegal_names_t::Load(const char* file)	
+void blacklist_t::Load(const char* file)	
 {
-    char	name[256];
-    char	comment[256];
     ifstream	stream(file, ios::in);
+    long	now = time(0);
 
     if(!stream.is_open())
     {
@@ -2866,14 +2867,19 @@ void illegal_names_t::Load(const char* file)
 
     do
     {
-	stream >> name >> comment;
+	char	name[256];
+	long	deadline;
+
+	stream >> name >> deadline;
 	if(stream.eof())
 	    break;
-	Add(name, comment);
+
+	if(!deadline || now < deadline)
+	    Add(name, deadline);
     } while(1);
 }
 
-void illegal_names_t::Save(const char* file) 
+void blacklist_t::Save(const char* file) 
 {
     ofstream	stream(file, ios::out);
 
@@ -2887,25 +2893,72 @@ void illegal_names_t::Save(const char* file)
 	stream << (*it).first << "\t" << (*it).second << endl;
 }
 
-void illegal_names_t::Add(const char* name, const char* comment) 
+void blacklist_t::Add(const char* name, long deadline) 
 {
     iterator it = find(name);
 
-    if(it != end())
-    {
-	debug_free((char*) (*it).second);
-	(*it).second = str_dup(comment);
-    }
-    else
-	(*this)[str_dup(name)] = str_dup(comment);
+    (*this)[str_dup(name)] = deadline;
 }
 
-void illegal_names_t::Erase(void) 
+void blacklist_t::Remove(const char* name)
 {
-    while(!empty()) {
+    iterator it = find(lower(name));
+
+    if(it != end())
+    {
+	debug_free((char*) (*it).first);
+	erase(it);
+    }
+}
+
+void blacklist_t::Erase(void) 
+{
+    while(!empty()) 
+    {
 	iterator	it = begin();
 	debug_free((char*) (*it).first);
-	debug_free((char*) (*it).second);
 	erase(it);
+    }
+}
+
+void do_blacklist(char_data* ch, char* args, int cmd)
+{
+    char	com[MAX_STRING_LENGTH];
+
+    args = one_argument(args, com);
+    if(!*com)
+    {
+	string_block	sb;
+	blacklist_t::iterator it;
+
+	for(it = blacklist.begin() ; it != blacklist.end() ; ++it)
+	{
+	    if((*it).second)
+	    {
+		tm*	tm = localtime(&(*it).second);
+
+		sb.printf("%2d/%02d/%2d %s\n\r",
+			  tm->tm_mon + 1, tm->tm_mday, tm->tm_year, 
+			  (*it).first);
+	    }
+	    else
+		sb.printf("Forever  %s\n\r", (*it).first);
+	}
+
+	sb.page_string(ch);
+    }
+    else
+    {
+	char	buf[MAX_STRING_LENGTH];
+	int	duration = 30;
+
+	one_argument(args, buf);
+	if(*buf)
+	    duration = atoi(buf);
+
+	if(duration == -1)
+	    KillIllegalName(com);
+	else
+	    MakeIllegalName(com, duration);
     }
 }

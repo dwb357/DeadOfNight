@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:16 $
-*  $Revision: 1.34 $
+*  $Date: 1998/12/27 09:02:25 $
+*  $Revision: 1.35 $
 */
 
 int shifter_form_test(int position);
@@ -39,6 +39,7 @@ ADD_COMMAND(beep);
 ADD_COMMAND(berserk);
 ADD_COMMAND(bet);
 ADD_COMMAND(bind);
+ADD_COMMAND(blacklist);
 ADD_COMMAND(bleed);
 ADD_COMMAND(blessing);
 ADD_COMMAND(bowyery);

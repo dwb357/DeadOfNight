@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:32 $
-*  $Revision: 1.33 $
+*  $Date: 1998/12/30 04:36:19 $
+*  $Revision: 1.34 $
 */
 
 void slog(const char* str);
@@ -157,6 +157,6 @@ bool is_mobname(const char* name);
 bool legal_name(const char* name);
 
 void LoadIllegalNames(void);
-void MakeIllegalName(const char* name);
+void MakeIllegalName(const char* name, int days = 30);
 
 #endif
