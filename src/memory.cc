@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/29 16:22:53 $
-*  $Revision: 1.10.4.1 $
+*  $Date: 1997/09/30 01:34:02 $
+*  $Revision: 1.12 $
 */
 
 #include <stdio.h>
@@ -27,7 +27,9 @@ static ring_log_t*	mem_log;
 
 extern "C"
 {
+#if !defined(__GLIBC__) || (__GLIBC__ < 2)
     extern int		end;
+#endif
     extern int		sbrk(int);
 };
 
@@ -327,7 +329,6 @@ void __debug_check(void* ptr, const char* file, int line)
 {
 #if defined(DEBUG) && DEBUG > 0
   mem_head*		head;
-  long			addr;
   
   if(!ptr)
   {
@@ -336,13 +337,15 @@ void __debug_check(void* ptr, const char* file, int line)
     return;
   }
 
-  addr = (long) ptr;
+#if !defined(__GLIBC__) || (__GLIBC__ < 2)
+  unsigned long addr = (unsigned long) ptr;
   if((addr & 7) || (addr < end) || (addr > sbrk(0)))
   {
     fprintf(stderr, "File \"%s\";Line %d # invalid pointer (0x%lx)\n",
 	    file, line, addr);
   }
-  
+#endif
+
   head = ((mem_head*) ptr) - 1;
 
   check_head(head, "check", file, line);
