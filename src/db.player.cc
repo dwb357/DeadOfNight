@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/05/22 05:34:32 $
-*  $Revision: 1.43 $
+*  $Author: dwb $
+*  $Date: 1996/05/22 22:05:04 $
+*  $Revision: 1.44 $
  */
 
 
@@ -759,8 +759,6 @@ int getobject(struct obj_data** objP, struct obj_data* cont,
     dword weight;
     struct obj_data tmpl;
     
-    memset(&tmpl, 0, sizeof(tmpl));
-    
     if(file_version < 3)
     {
 	word	temp;
@@ -811,12 +809,6 @@ int getobject(struct obj_data** objP, struct obj_data* cont,
 	    ss_make("If a god sees this, confiscate it immediately\n");
 
     obj = object_from_data(ch, &tmpl);
-    
-    ss_free(tmpl.name);
-    ss_free(tmpl.short_description);
-    ss_free(tmpl.description);
-    if(tmpl.action_description)
-	ss_free(tmpl.action_description);
     
     obj->eq_pos = -1;
     obj->next_content = 0;
