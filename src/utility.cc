@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/10/22 02:00:20 $						  *
-*  $Revision: 1.180 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/10/23 13:38:32 $						  *
+*  $Revision: 1.181 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -2902,8 +2902,8 @@ void count_spirit(obj_data* obj) {
 
 #define	UNDEAD_SCALE	3 / 4
 
-void	CreateUndead(int room, int vnum) {
-    char		buf[256];
+void	CreateUndead(int room, int vnum) 
+{
     char_data*	mob = make_mobile(vnum, VIRTUAL);
 
     if(!mob) {
@@ -2922,15 +2922,13 @@ void	CreateUndead(int room, int vnum) {
         zombie->mult_att = 1;
 
     // fix up the strings
-    snprintf(buf, sizeof(buf), "the corpse of %s", mob->short_descr.c_str());
-    zombie->short_descr = buf;
+    zombie->short_descr = "the corpse of ";
+    zombie->short_descr += mob->short_descr;
 
-    snprintf(buf, sizeof(buf), "The corpse of %s", mob->short_descr.c_str());
-    strncat(buf, " is here, slowly animating\n\r", sizeof(buf));
-    zombie->long_descr = buf;
+    zombie->long_descr = zombie->short_descr.capitalize();
+    zombie->long_descr += " is here, slowly animating\n\r";
 
-    snprintf(buf, sizeof(buf), "corpse zombie %s", mob->name.c_str());
-    zombie->name = buf;
+    zombie->name.replace(0, 0, "corpse zombie ");
 
     // now tone 'em down a bit
     for(int i = 0 ; i < MAX_LEVEL_IND ; ++i) {

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/22 01:18:59 $
-*  $Revision: 1.275 $
+*  $Author: dwb $
+*  $Date: 2002/10/22 02:00:15 $
+*  $Revision: 1.276 $
 */
 
 #include "system.h"
@@ -833,7 +833,6 @@ public:
 void make_corpse(char_data *ch) {
     obj_data *corpse, *o;
     obj_data *money, *misc = NULL;
-    char buf[MAX_INPUT_LENGTH];
     int i;
 
     corpse = new obj_data;
@@ -853,14 +852,14 @@ void make_corpse(char_data *ch) {
 
         corpse->weight = 1;
     } else {
-        snprintf(buf, sizeof(buf), "corpse %s",GET_REAL_NAME(ch).c_str());
-        corpse->name = buf;
+	corpse->name = "corpse ";
+	corpse->name += GET_REAL_NAME(ch);
 
-        snprintf(buf, sizeof(buf), "The corpse of %s is lying here.\n\r", GET_NAME(ch).c_str());
-        corpse->description = buf;
+	corpse->short_description = "the corpse of ";
+	corpse->short_description += GET_NAME(ch);
 
-        snprintf(buf, sizeof(buf), "the corpse of %s", GET_NAME(ch).c_str());
-        corpse->short_description = buf;
+	corpse->description = corpse->short_description.capitalize();
+	corpse->description += " is lying here.\n\r";
 
         corpse->weight = GET_WEIGHT(ch);
 
@@ -906,7 +905,6 @@ void make_corpse(char_data *ch) {
     corpse->carried_by = 0;
     corpse->equipped_by = 0;
 
-    snprintf(buf, sizeof(buf), "corpse %s", OBJ_NAME(corpse).c_str());
     (new corpse_timer(corpse))->requeue();
 
     obj_to_world(corpse);
@@ -915,16 +913,15 @@ void make_corpse(char_data *ch) {
 }
 
 void make_head(char_data* ch) {
-    char buf[256];
     obj_data* o;
 
     if((o = make_object(OBJ_HEAD,VIRTUAL)) != NULL) {
-        snprintf(buf,sizeof(buf),"the bloody head of %s",GET_NAME(ch).c_str());
-        o->short_description = buf;
-        o->action_description = buf;
+	o->short_description = "the bloody head of ";
+	o->short_description += GET_NAME(ch);
+	o->action_description = o->short_description;
 
-        strn_cat(buf, " is lying on the ground.\n\r", sizeof(buf));
-        o->description = buf;
+	o->description = o->short_description.capitalize();
+	o->description += " is lying on the ground.\n\r";
 
         o->value[0] = 0;
         o->value[3] = 1;
@@ -2024,12 +2021,10 @@ void death_exp(char_data* ch, char_data* victim) {
 
 void death_cries(char_data* ch, char_data* victim, int death_type) {
     room_data* room = real_roomp(victim->in_room);
-    const char* name;
-    char namebuf[256];
+    sstring_t name;
     char* pkill;
     const char* where = room ? room->name.c_str() : "nowhere";
-    const char* vict;
-    char victbuf[256];
+    sstring_t vict;
     const char* message;
 
     static const char* death_messages[] =
@@ -2045,6 +2040,8 @@ void death_cries(char_data* ch, char_data* victim, int death_type) {
     if( !death_type ) {
         bool wanted = player_kill(victim, ch);
 
+	name = GET_NAME(ch);
+
         if( ch != victim && IS_PC(ch)) {
             if (wanted) 
                 pkill = " -- <Player kill> - Wanted";
@@ -2052,14 +2049,12 @@ void death_cries(char_data* ch, char_data* victim, int death_type) {
                 pkill = " -- <Player kill>";
 
             if(IS_NPC(ch)) {
-                snprintf(namebuf, sizeof(namebuf), "%s (%s)",
-                         GET_NAME(ch).c_str(), GET_REAL_NAME(ch).c_str());
-                name = namebuf;
-            } else
-                name = GET_NAME(ch);
+		name += " (";
+		name += GET_REAL_NAME(ch);
+		name += ")";
+            }
         } else {
             pkill = "";
-            name = GET_NAME(ch);
         }
     } else {
         pkill = "";
@@ -2085,16 +2080,16 @@ void death_cries(char_data* ch, char_data* victim, int death_type) {
     REMOVE_BIT(victim->flags, PLR_PKILLER);
     REMOVE_BIT(victim->flags, PLR_THIEF);
 
+    vict = GET_NAME(victim);
+
     if(IS_NPC(victim)) {
-        snprintf(victbuf, sizeof(victbuf), "%s (%s)",
-                 GET_NAME(victim).c_str(),
-                 GET_REAL_NAME(victim).c_str());
-        vict = victbuf;
-    } else
-        vict = GET_NAME(victim);
+	vict += " (";
+	vict += GET_REAL_NAME(victim);
+	vict += ")";
+    }
 
     print_log("%s killed by %s at %s(%d)%s",
-              vict, name, where, victim->in_room, pkill);
+              vict.c_str(), name.c_str(), where, victim->in_room, pkill);
 
     switch( death_type ) {
     case DEATH_NORMAL:

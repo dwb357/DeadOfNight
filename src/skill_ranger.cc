@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
+*  $Author: smith $
 */
 #include "system.h"
 
@@ -86,7 +86,6 @@ void do_thrust (COMMAND_ARGS) {
 void do_ration(COMMAND_ARGS) {
     char arg1[MAX_INPUT_LENGTH];
     char arg2[MAX_INPUT_LENGTH];
-    char buffer[MAX_STRING_LENGTH];
     obj_data *corpse;
     obj_data *food;
     int i;
@@ -122,12 +121,14 @@ void do_ration(COMMAND_ARGS) {
             return;
         }
 
-        snprintf(buffer,sizeof(buffer),"a ration%s",OBJ_SHORT(corpse).c_str()+10);
-        food->short_description = buffer;
-        food->action_description = buffer;
-        snprintf(buffer,sizeof(buffer),"ration%s",OBJ_SHORT(corpse).c_str()+10);
-        snprintf(arg2,sizeof(arg2),"A %s is lying on the ground.\n\r",buffer);
+	food->short_description = corpse->short_description;
+	food->short_description.replace(0, 10, "a ration");
+        food->action_description = food->short_description;
+
+	food->description = food->short_description.capitalize();
+	food->description += "is lying on the ground.\n\r";
         food->description = arg2;
+
         corpse->weight = corpse->weight-50;
         i=number(1,12);
         if(i==6)
