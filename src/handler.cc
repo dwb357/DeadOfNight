@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/13 08:56:47 $
-*  $Revision: 1.67.2.1 $
+*  $Date: 2001/12/26 09:55:04 $
+*  $Revision: 1.67.2.2 $
  ************************************************************************* */
 
 #include "config.h"
@@ -550,6 +550,10 @@ void extract_char(struct char_data *ch)
     while (!ch->carrying.empty())
         if ((item=FindObject(ch->carrying.back())))
 	    extract_obj(item);
+	else {
+	    print_log("Bad stuff happening with inventory in extract_char");
+	    ch->carrying.pop_back();
+	}
 
     /*
       equipment too

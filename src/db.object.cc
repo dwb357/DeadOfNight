@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:24 $
-*  $Revision: 1.59 $
+*  $Date: 2001/12/26 09:55:03 $
+*  $Revision: 1.59.2.1 $
 */
 
 #include "config.h"
@@ -395,8 +395,6 @@ void extract_obj(obj_data *obj)
 {
     count_spirit(obj);
     
-    obj_from_world(obj);
-    
     char_data* carrier;
     obj_data* container;
     if(obj->in_room != NOWHERE)
@@ -423,10 +421,16 @@ void extract_obj(obj_data *obj)
     while(!obj->contains.empty())
         if ((item=FindObject(obj->contains.back())))
 	    extract_obj(item);
+        else {
+            print_log("Bad stuff happening with object contents in extratct_obj");
+            obj->contains.pop_back();
+        }
 
     // put on the list to be deleted
     obj->kill();
-
+    // do this last - bad karma otherwise.
+    obj_from_world(obj);
+    
     actor_died(obj);
 }
 
