@@ -13,10 +13,6 @@
 #include "utils.h"
 
 void SwitchStuff(char_data* giver, char_data* taker);
-void FailCharm(char_data* victim, char_data* ch);
-void FailSleep(char_data* victim, char_data* ch);
-void FailPara(char_data* victim, char_data* ch);
-void FailCalm(char_data* victim, char_data* ch);
 void RawSummon(char_data* v, char_data* ch);
 
 void MakeCharmed(char_data* caster, char_data* victim,

@@ -164,8 +164,8 @@ void do_bleed(COMMAND_ARGS) {
 
     // if they're still here and it was an aggressive act start a fight
     if(vict && aggr) {
-        set_fighting(ch, vict);
-        StartFight(vict, ch, TRUE, FALSE);
+        set_fighting(ch, vict, ch);
+        StartFight(vict, ch, TRUE, FALSE, ch);
     }
 
     ch->alignment -= 25;

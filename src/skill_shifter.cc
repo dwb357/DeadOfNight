@@ -723,7 +723,7 @@ void do_bind (COMMAND_ARGS) {
         return;
     }
 
-    if(!StartFight(ch, victim, 1, true))
+    if(!StartFight(ch, victim, 1, true, ch))
         return;
 
     charge_mana(ch, SKILL_BIND, TRUE);

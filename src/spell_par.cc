@@ -661,10 +661,10 @@ void do_cast(COMMAND_ARGS) {
 
         if(IS_SET(spell->targets, TAR_VIOLENT) && tar_char && tar_char != ch) {
             if(!ch->fighting)
-                set_fighting(ch, tar_char);
+                set_fighting(ch, tar_char, ch);
 
             if(!tar_char->fighting)
-                set_fighting(tar_char, ch);
+                set_fighting(tar_char, ch, ch);
         }
 
         if (!success) {			/* 101% is failure */

@@ -620,7 +620,7 @@ void wear(char_data *ch, obj_data *obj_object, int keyword) {
         do_say(ch, "I've heard of these bedamned things", 0);
         bit_affect_from_char(ch, AFF_CHARM);
         if(ch->master)
-            StartFight(ch, FindChar(ch->master), false, true);
+            StartFight(ch, FindChar(ch->master), false, true, FindChar(ch->master));
         return;
     }
 

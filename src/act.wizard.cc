@@ -2203,7 +2203,7 @@ void trans_fights(char_data *old, char_data *to) {
     if (old->fighting) {
         tmp = FindChar(old->fighting);
         stop_fighting(old);
-        set_fighting(to, tmp);
+        set_fighting(to, tmp, to); // FIXME
     }
 }
 

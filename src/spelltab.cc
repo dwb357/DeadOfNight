@@ -219,7 +219,7 @@ staff:
             !IS_SET(targets, TAR_AREA) &&
             (ch != victim) &&
             victim &&
-            !StartFight(ch, victim, 1, false))
+            !StartFight(ch, victim, 1, false, ch))
         return;
 
     spell(level, ch, type, target);

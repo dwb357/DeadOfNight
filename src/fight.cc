@@ -75,8 +75,6 @@ int get_speed(char_data* ch);
 void deal_bound(char_data* attacker);
 void deal_binding(char_data* attacker);
 void set_charging(char_data* ch, char_data* targ, int dir);
-void player_attack(char_data* ch, char_data* vict);
-void player_kill(char_data* vict, char_data* killer);
 
 /* Structures */
 typedef int (*damage_func)(char_data *ch, char_data *v,
@@ -490,7 +488,7 @@ int thaco(char_data *ch) {
 
 
 int StartFight(char_data* ch, char_data* opp,
-               bool verbose, bool attack) {
+               bool verbose, bool attack, char_data* bad_guy) {
     room_data*	rp = real_roomp(ch->in_room);
 
     if(!rp || IS_SET(rp->room_flags, PEACEFUL)) {
@@ -525,10 +523,10 @@ int StartFight(char_data* ch, char_data* opp,
         stop_follower(opp, FALSE);
 
     if(!ch->fighting)
-        set_fighting(ch, opp);
+        set_fighting(ch, opp, bad_guy);
 
     if(!opp->fighting)
-        set_fighting(opp, ch);
+        set_fighting(opp, ch, bad_guy);
 
     if(attack && !IS_PC(ch) && ch->fighting == opp->Ident())
         do_attack(ch, opp);
@@ -537,7 +535,7 @@ int StartFight(char_data* ch, char_data* opp,
 }
 
 /* start one char fighting another (yes, it is horrible, I know... )  */
-void set_fighting(char_data *ch, char_data *vict) {
+void set_fighting(char_data *ch, char_data *vict, char_data* bad_guy) {
     if(!ch || !vict)
         return;
 
@@ -600,7 +598,6 @@ void set_fighting(char_data *ch, char_data *vict) {
         act("$n stops sneaking...",TRUE,vict,0,0,TO_ROOM);
     }
 
-    player_attack(ch, vict);
 
     // we and all our masters lose holy veil, presumably they ordered
     // to this unfriendly act
@@ -638,6 +635,8 @@ void set_fighting(char_data *ch, char_data *vict) {
         SET_POS(ch, POSITION_RESTING);
 
     ch->fighting = vict->Ident();
+
+    player_attack(ch, vict, bad_guy);
 
     if(!ch->timers[COMBAT_TIMER])
         ch->timers[COMBAT_TIMER] = new CombatEvent(ch);
@@ -722,7 +721,34 @@ void stop_opponents(char_data* ch, int was_room) {
     END;
 }
 
-void switch_fighting(char_data* ch, char_data* victim) {
+void stop_attacks(char_data* ch) {
+    list<ATTACKDATA>::iterator point2;
+    for (list<ATTACKDATA>::iterator point=ch->p_attacks.begin();point!=ch->p_attacks.end();point=point2) {
+        point2=point;
+        ++point2;
+        attack_data* temp = attack_data::FindAttack(*point);
+        if (temp) {
+            temp->stopped(ch->Ident());
+        } else 
+            ch->p_attacks.erase(point);
+    }
+
+}
+void died_attacks(char_data* ch) {
+    list<ATTACKDATA>::iterator point2;
+    for (list<ATTACKDATA>::iterator point=ch->p_attacks.begin();point!=ch->p_attacks.end();point=point2) {
+        point2=point;
+        ++point2;
+        attack_data* temp = attack_data::FindAttack(*point);
+        if (temp) {
+            temp->died(ch->Ident());
+        } else 
+            ch->p_attacks.erase(point);
+    }
+
+}
+
+void switch_fighting(char_data* ch, char_data* victim, char_data* bad_guy) {
     char_data*	t = FindChar(ch->fighting);
 
     if(t) {
@@ -732,8 +758,8 @@ void switch_fighting(char_data* ch, char_data* victim) {
         }
     }
     ch->fighting = 0;
-
-    set_fighting(ch, victim);
+    stop_attacks(ch);
+    set_fighting(ch, victim, bad_guy);
 }
 
 /* remove a char from the list of fighting chars */
@@ -756,6 +782,7 @@ void stop_fighting(char_data *ch) {
         }
     }
     ch->fighting = 0;
+    stop_attacks(ch);
 
     if((victim = FindChar(ch->binding))) {
         victim->binded_by=0;
@@ -1451,11 +1478,11 @@ int DamDetailsOk(char_data *ch, char_data *v, int dam, int type) {
 
 
 int SetCharFighting(char_data *ch, char_data *v) {
-    player_attack(ch, v);
+    player_attack(ch, v, ch);
 
     if(GET_POS(ch) > POSITION_STUNNED) {
         if(!(ch->fighting))
-            set_fighting(ch, v);
+            set_fighting(ch, v, ch);
         else
             return(FALSE);
     }
@@ -1465,7 +1492,7 @@ int SetCharFighting(char_data *ch, char_data *v) {
 
 
 int SetVictFighting(char_data *ch, char_data *v) {
-    player_attack(ch, v);
+    player_attack(v, ch, ch);
 
     if(v == ch ||
             GET_POS(v) <= POSITION_STUNNED ||
@@ -1474,7 +1501,7 @@ int SetVictFighting(char_data *ch, char_data *v) {
             ch->in_room != v->in_room)
         return FALSE;
 
-    set_fighting(v, ch);
+    set_fighting(v, ch, ch);
 
     return(TRUE);
 }
@@ -2046,11 +2073,11 @@ void death_cries(char_data* ch, char_data* victim, int death_type) {
             ACT_RED "### $N just became vitality impaired." ACT_NORMAL
         };
 
+    died_attacks(victim);
     REMOVE_BIT(victim->flags, PLR_PKILLER);
     REMOVE_BIT(victim->flags, PLR_THIEF);
 
     if( !death_type ) {
-        player_kill(victim, ch);
 
         if( ch != victim && IS_PC(ch)) {
             pkill = " -- <Player kill>";
@@ -2618,7 +2645,7 @@ void hit(char_data *ch, char_data *victim, int type) {
         thaco += CalcThaco(ch, wielded);
     }
 
-    StartFight(ch, victim, 0, false);
+    StartFight(ch, victim, 0, false, ch);
 
     switch (HitOrMiss(ch, victim, thaco)) {
     case 0:

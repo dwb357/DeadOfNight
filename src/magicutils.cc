@@ -153,37 +153,6 @@ void SwitchStuff( char_data *giver, char_data *taker) {
                       (giver->mob_act & PORT_FLAGS));
 }
 
-
-void FailCharm(char_data *victim, char_data *ch) {
-    if (IS_NPC(victim)) {
-        StartFight(ch, victim, 0, true);
-    } else {
-        send_to_char("You feel charmed, but the feeling fades.\n\r",victim);
-    }
-}
-
-void FailSleep(char_data *victim, char_data *ch) {
-
-    send_to_char("You feel sleepy for a moment,but then you recover\n\r",victim);
-    if (IS_NPC(victim))
-        if ((!victim->fighting) && (GET_POS(victim) > POSITION_SLEEPING))
-            StartFight(ch, victim, 0, true);
-}
-
-
-void FailPara(char_data *victim, char_data *ch) {
-    send_to_char("You feel frozen for a moment,but then you recover\n\r",victim);
-    if (IS_NPC(victim))
-        if ((!victim->fighting) && (GET_POS(victim) > POSITION_SLEEPING))
-            StartFight(ch, victim, 0, true);
-}
-
-void FailCalm(char_data *victim, char_data *ch) {
-    send_to_char("You feel happy and easygoing, but the effect soon fades.\n\r",victim);
-    if (IS_NPC(victim))
-        StartFight(ch, victim, 0, true);
-}
-
 int summon_check(char_data* ch) {
     room_data* rp = real_roomp(ch->in_room);
 

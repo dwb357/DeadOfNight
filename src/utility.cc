@@ -124,7 +124,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
         do_shout(targ,
                  "You vile lycanthropic freaks must be purged from the earth!",
                  0);
-        StartFight(targ, ch, false, true);
+        StartFight(targ, ch, false, true, ch);
         AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
         AddHated(targ, ch);
     } else if (shifted) {
@@ -140,7 +140,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
             do_action(targ,"",272);
             act("$N roars in rage and attacks $n!",TRUE,ch,0,targ,TO_ROOM);
             act("$N roars in rage at your act and attacks you!",TRUE,ch,0,targ,TO_CHAR);
-            StartFight(targ, ch, false, true);
+            StartFight(targ, ch, false, true, ch);
             AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
             AddHated(targ, ch);
         }
@@ -154,7 +154,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
         } else {
             if (number(1,2) == 1) {
                 act("$N says 'You jackass! What the hell are you trying to do?'",TRUE,ch,0,targ,TO_NOTVICT);
-                StartFight(targ, ch, false, true);
+                StartFight(targ, ch, false, true, ch);
                 AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
                 AddHated(targ, ch);
             } else

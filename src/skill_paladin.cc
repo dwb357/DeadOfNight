@@ -83,7 +83,7 @@ void do_heroic_rescue(COMMAND_ARGS) {
             act("$n rescues $N!",TRUE,ch,0,dude,TO_NOTVICT);
             stop_fighting(dude);
             stop_fighting(enemy);
-            StartFight(ch, enemy, 0, false);
+            StartFight(ch, enemy, 0, false, ch);
 
             /* figure relative alignments */
             align = GET_ALIGNMENT(dude) - GET_ALIGNMENT(enemy) / 2;
