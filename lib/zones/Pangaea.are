@@ -35,7 +35,11 @@ D2
 S
 #3703
 Temple Antechamber~
-  Put a healer here.
+  This holy place feels you with peace and serenity while you rest and
+compose your thoughts as to your next course of action.  The healer
+glances towards you with concern and you accept his restorative gift with
+a simple prayer of thanks.  You listen to the echo of your heart beating
+as it rings out against the high ceilings of this vast place.
 ~
 100 821368 0
 D0
@@ -163,13 +167,12 @@ D3
 0 -1 3708
 S
 #3710
-The Holy Temple of Pangaea~
-  The silence here is almost too much to bare.  High ceilings ornately
-decorated in shining, mosaic tiles echo the sounds of your shallow
-breathing.  You bend to your knees before the great healer in the hopes
-that his touch will restore you to your old self.  Candles cast their
-flickering shadows across the walls of the Temple, lighting upon the
-intricate, marble carvings around this sanctuary.
+Before the Holy Temple of Pangaea~
+to all that is holy.
+  As you continue your stroll down Brock street your eyes lift up to
+catch a glimpse of the towering Temple of Pangaea.  Huge marble steps
+wind thier way up to the grand Oak doors of this tribute to all that is
+holy.
 ~
 100 524288 1
 D0
