@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/09/26 23:24:08 $
-*  $Revision: 1.243 $
+*  $Author: sedmonds $
+*  $Date: 2001/09/27 04:04:57 $
+*  $Revision: 1.244 $
 */
 
 #include "config.h"
@@ -3451,7 +3451,7 @@ int WeaponCheck(char_data *ch, char_data *v,
     // immunity flag overrides resist or suscept
     // they get to do damage if the pluses are at least as much as the
     // immunity
-    return (total >= Immunity) ? dam : IMMUNE_DAMAGE(dam);
+    return (total > Immunity) ? dam : IMMUNE_DAMAGE(dam);
 }
 
 
