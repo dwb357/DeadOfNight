@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 06:35:39 $
-*  $Revision: 1.114 $
+*  $Date: 2002/10/23 09:54:52 $
+*  $Revision: 1.115 $
 */
 
 #include "system.h"
@@ -136,12 +136,7 @@ void hide_test(char_data *ch, int cmd) {
                         447 /*palm*/, 448 /*place*/,
                         449 /*spy*/ , 450 /*trail*/,
                         461 /* legendlist */,
-                        /* depreciated commands */
-                        414 /*name*/, 233 /*title*/, 199 /*brief*/,
-                        213 /*compact*/, 217 /*wimpy*/, 350 /*autoexit*/,
-                        341 /*color*/, 41 /*echo*/, 210 /*noshout*/,
-                        337 /*display*/, 222 /*nohassle*/, 338 /*aggressive*/,
-                        347 /*notell*/,
+			302 /* keywords */,
                         0};
     static int sneak_legal[] = {1,2,3,4,5,6, /*directions*/
                         7, /*enter*/
