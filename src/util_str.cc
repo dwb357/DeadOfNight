@@ -1,7 +1,7 @@
 /*
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 1996/05/09 03:15:17 $						  *
+*  $Author: egreen $							  *
+*  $Date: 1996/05/17 20:34:41 $						  *
 *  $Revision: 1.8 $							  *
 */
 
@@ -539,4 +539,30 @@ extern "C" char* strdup(const char* src)
 {
     log("Don't use strdup you doop");
     return str_dup(src);
+}
+
+char* get_quoted(const char* src, char* dst)
+{
+    while(isspace(*src))
+	src++;
+    
+    if(*src == '\'')
+    {
+	src++;
+
+	while(*src && *src != '\'')
+	    *dst++ = *src++;
+	
+	if(*src)
+	    src++;
+    }
+    else
+    {
+	while(*src && !isspace(*src))
+	    *dst++ = *src++;
+    }
+
+    *dst = 0;
+    
+    return dst;
 }

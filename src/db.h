@@ -5,8 +5,8 @@
 *  file: db.h , Database module.                          Part of DIKUMUD *
 *  Usage: Loading/Saving chars booting world.                             *
 *
-*  $Author: dwb $
-*  $Date: 1996/03/31 01:51:55 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:29 $
 *  $Revision: 1.17 $
 ************************************************************************* */
 
@@ -39,6 +39,7 @@
 #define POSEMESS_FILE     "poses"         /* for 'pose'-command         */
 #define BAN_FILE          "ban.list"      /* to save wizlock list       */
 #define GREETING	  "greeting"	  /* connection banner		*/
+#define	SONG_FILE	  "songs"	  /* bardic songs and lyrics    */
 
 #define WORLD_SIZE 50000
 
@@ -62,6 +63,8 @@ void boot_players(const char* dir);
 void boot_scripts(const char* file);
 void boot_world(const char* file);
 void boot_zones(const char* file);
+void boot_songs(const char* file);
+
 void kill_zones(void);
 int create_entry(char *name);
 void zone_update(void);

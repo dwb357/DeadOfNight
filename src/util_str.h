@@ -1,6 +1,6 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/05/09 03:15:18 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:41 $
 *  $Revision: 1.4 $
 */
 
@@ -22,6 +22,7 @@ int file_to_string(const char* file, char* buf, int max);
 void center(char* buf, char* str, int width);
 char* escape(const char* src);
 int get_number(char** name);
+char* get_quoted(const char* src, char* dst);
 int isname(const char *str, const char *namelist);
 char *fname(char *namelist);
 int split_string(char *str, char *sep, char **argv);

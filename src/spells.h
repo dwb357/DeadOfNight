@@ -2,9 +2,9 @@
 *  file: spells.h , Implementation of magic spells.       Part of DIKUMUD *
 *  Usage : Spells                                                         *
 *
-*  $Author: dwb $
-*  $Date: 1996/05/09 08:09:10 $
-*  $Revision: 1.7 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:39 $
+*  $Revision: 1.6 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -292,6 +292,7 @@
 #define SPELL_TYPE_WAND    2
 #define SPELL_TYPE_STAFF   3
 #define SPELL_TYPE_SCROLL  4
+#define SPELL_TYPE_SONG	   5
 
 /* Attacktypes with grammar */
 

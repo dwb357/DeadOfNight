@@ -3,9 +3,9 @@
  *  Usage : Interpreter of spells                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/04/18 23:18:46 $
-*  $Revision: 1.16 $
+*  $Author: egreen $
+*  $Date: 1996/04/19 05:47:12 $
+*  $Revision: 1.17 $
  ************************************************************************* */
 
 #include "config.h"
@@ -638,21 +638,8 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
 	return;
     }
   
-    if (*argument++ != '\'') {
-	send_to_char("Magic must always be enclosed by the holy magic symbols : '\n\r",ch);
-	return;
-    }
-  
-    /* Locate the last quote && lowercase the magic words (if any) */
-    for(ptr = buffer ; *argument && *argument != '\'' ; argument++)
-	*ptr++ = LOWER(*argument);
-    *ptr = 0;
-  
-    if(*argument++ != '\'')
-    {
-	send_to_char("Magic must always be enclosed by the holy magic symbols : '\n\r",ch);
-	return;
-    }
+    argument = get_quoted(argument, buffer);
+    
     argument = skip_spaces(argument);
   
     spell = locate_spell(buffer, 0);
