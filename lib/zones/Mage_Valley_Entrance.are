@@ -2502,7 +2502,6 @@ O 0 2070 0 2106		; fist
 P 1 2071 0 2070		; sapphire ring
 M 0 2078 7 2107    ; cave troll
 M 0 2073 1 2110    ; the cave wight
-D 0 2115 3 2        ; close and lock the plate
 M 0 2078 7 2130    ; cave troll
 M 0 2074 12 2140   ; blind fish
 M 0 2074 12 2142   ; blind fish
