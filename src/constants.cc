@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/15 20:21:43 $
-*  $Revision: 1.62 $
+*  $Date: 1998/08/16 00:24:07 $
+*  $Revision: 1.63 $
 ************************************************************************* */
 
 #include "config.h"
@@ -225,6 +225,37 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "!SLEIGHT!",
     "!SPY!",
     "!TRAIL!"						// 205
+    "FORGE",
+    "REPAIR",
+    "CHARGE",
+    "PLAY",
+    "TUNE",						// 210
+    "INSTRUMENT",
+    "ACAPPELLA",
+    "LORE",
+    "RIDDLE",
+    "TAUNT",						// 215
+    "JUGGLE",
+    "SWINDLE",
+    "HARMONY",
+    "DANCE",
+    "RETURN",						// 220
+    "WABBIT",
+    "LIFE",
+    "HIHO",
+    "SANDMAN",
+    "ERIK",						// 225
+    "DRINK",
+    "HOME",
+    "MASQUERADE",
+    "ANGEL",
+    "SILENCE",						// 230
+    "WAR",
+    "BLESS",
+    "BANSHEE",
+    "BRAIN_DAMAGE",
+    "You realize you've been manipulated!",		// 235
+    "DANCING",
     };
 
 
