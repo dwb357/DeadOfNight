@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.42 $
+*  $Date: 2001/12/13 08:56:47 $
+*  $Revision: 1.42.2.1 $
 */
 
 #include "config.h"
@@ -290,6 +290,11 @@ void queue_mobile_activity(struct char_data* ch)
 }
 
 struct char_data* FindChar(CHARACTER id)
+{
+    return 0;
+}
+
+struct obj_data* FindObject(CHARACTER id)
 {
     return 0;
 }
