@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/04/22 08:53:07 $
-*  $Revision: 1.49 $
+*  $Author: dwb $
+*  $Date: 2001/04/22 20:31:25 $
+*  $Revision: 1.50 $
 */
 #include "config.h"
 
@@ -751,11 +751,6 @@ void do_psi_attack (COMMAND_ARGS)
   if (number(1,101) > ch->skills[skill].learned) {
     LearnFromMistake(ch, skill, 0);
     dam=0;
-  }
-
-  if(IsMindless(victim)) {
-    send_to_char("Too bad they dont have a mind to attack..perhaps you dont either..\n\r",ch);
-    return;
   }
 
   WAIT_STATE(ch, 4);

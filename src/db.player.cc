@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/04/21 00:33:45 $
-*  $Revision: 1.116 $
+*  $Date: 2001/04/22 04:22:54 $
+*  $Revision: 1.117 $
  */
 
 
@@ -1786,6 +1786,7 @@ void SetRacialAttribs ( char_data *ch)
 	SET_BIT(ch->immune, IMM_HOLD);
 	SET_BIT(ch->immune, IMM_CHARM);
 	SET_BIT(ch->immune, IMM_SHIFT); 
+	SET_BIT(ch->immune, IMM_PSIONIC);
 	/* SET_BIT(ch->immune, IMM_SONIC); no reason so removed */
 	AddWeaponsImmunities(ch, IMM_NONMAG);
 	SET_BIT(ch->affected_by, AFF_SENSE_LIFE);
@@ -1821,6 +1822,7 @@ void SetRacialAttribs ( char_data *ch)
 	    SET_BIT(ch->resist, IMM_ELEC);
 	    SET_BIT(ch->resist, IMM_ACID);
 	}
+	SET_BIT(ch->immune, IMM_PSIONIC);
 	AddWeaponsImmunities(ch, IMM_NONMAG);
 	break;
     case RACE_ENFAN:
@@ -1863,6 +1865,7 @@ void SetRacialAttribs ( char_data *ch)
 	SET_BIT(ch->immune, IMM_CHARM);
 	SET_BIT(ch->immune, IMM_SLEEP);
 	SET_BIT(ch->immune, IMM_SHIFT);
+	SET_BIT(ch->immune, IMM_PSIONIC);
 	SET_BIT(ch->resist, IMM_HOLD);
 	break;
     case RACE_QUICKLING:

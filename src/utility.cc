@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2001/04/22 05:39:18 $						  *
-*  $Revision: 1.149 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2001/04/22 20:31:25 $						  *
+*  $Revision: 1.150 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1357,20 +1357,6 @@ int IsPerson(char_data *ch)
 
 }
 
-int IsMindless(char_data *ch)
-{
-  switch(GET_RACE(ch)) {
-  case RACE_GOLEM:
-  case RACE_UNDEAD:
-  case RACE_GHOST:
-  case RACE_SLIME:
-    return(TRUE);
-    break;
-  default:
-    return(FALSE);
-    break;
-  }
-}
 
 int IsFeathered(char_data *ch)
 {
