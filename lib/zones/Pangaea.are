@@ -3463,51 +3463,51 @@ M 0 3737 3 3770		Dog in park
 M 0 3737 3 3795		Dog near docks
 M 0 3737 3 3776		Dog in warehouse
 M 0 3738 6 3781		Guard wandering
-E 1 3726 9999 10		Equip a pike
-E 2 3710 9999 5			Equip bronze helm
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
 M 0 3738 6 3783		Guard wandering
-E 1 3726 9999 10		Equip a pike
-E 2 3710 9999 5			Equip bronze helm
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
 M 0 3738 6 3785		Guard wandering
-E 1 3726 9999 10		Equip a pike
-E 2 3710 9999 55		Equip bronze helm
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6 		Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
 M 0 3738 6 3787		Guard wandering
-E 1 3726 9999 10		Equip a pike
-E 2 3710 9999 5			Equip bronze helm
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
 M 0 3738 6 3789		Guard wandering
-E 1 3726 9999 10		Equip a pike
-E 2 3710 9999 5			Equip bronze helm
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6 		Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
 M 0 3738 6 3791		Guard wandering
 E 1 3726 9999 16		Equip a pike
 E 2 3710 9999 6			Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
 M 0 3739 6 3700		Guard at gate
-E 1 3726 9999 10		Equip a pike
-E 2 3710 9999 5			Equip bronze helm
-E 3 3711 9999 5			Equip bronze plate
-M 0 3739 6 3700		Guard at gate
-E 1 3726 9999 10		Equip a pike
-E 2 3710 9999 5			Equip bronze helm
-E 3 3711 9999 5			Equip bronze plate
-M 0 3739 6 3700		Guard at gate
-E 1 3726 9999 10		Equip a pike
+E 1 3726 9999 16		Equip a pike
 E 2 3710 9999 6			Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
 M 0 3739 6 3700		Guard at gate
-E 1 3726 9999 10		Equip a pike
+E 1 3726 9999 16		Equip a pike
 E 2 3710 9999 6			Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
-M 0 3739 6 3708		Guard at gate
-E 1 3726 9999 10		Equip a pike
+M 0 3739 6 3700		Guard at gate
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
+E 3 3711 9999 5			Equip bronze plate
+M 0 3739 6 3700		Guard at gate
+E 1 3726 9999 16		Equip a pike
 E 2 3710 9999 6			Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
 M 0 3739 6 3708		Guard at gate
-E 1 3726 9999 10		Equip a pike
+E 1 3726 9999 16		Equip a pike
+E 2 3710 9999 6			Equip bronze helm
+E 3 3711 9999 5			Equip bronze plate
+M 0 3739 6 3708		Guard at gate
+E 1 3726 9999 16		Equip a pike
 E 2 3710 9999 6			Equip bronze helm
 E 3 3711 9999 5			Equip bronze plate
 M 0 3740 1 3802		Pet Shop Owner

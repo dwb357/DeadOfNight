@@ -33,7 +33,7 @@ ancient trees whose grey trunks remind you of ancient pillars in a
 enormous, deserted hall.  To the south, a frail path leads away from
 the trail. 
 ~
-39 9 3
+39 1 3
 D1
 The narrow, dusty trail leads east through the forest.
 ~
@@ -73,7 +73,7 @@ A narrow trail through the deep, dark forest~
 ancient trees that stand close on all sides.  Not a sound is to be
 heard - everything is ominously quiet. 
 ~
-39 9 3
+39 1 3
 D1
 The narrow, dusty trail leads east through the forest.
 ~
@@ -105,10 +105,10 @@ S
 #3072
 A narrow trail through the deep, dark forest~
   You are where the dusty trail bends, as to avoid conflict with a
-colossal trunk to the west.  Not a sound is to be heard - everything
-is ominously quiet.  The trail leads to the east and south. 
+colossal trunk to the west.  Not a sound is to be heard - everything is
+ominously quiet.  The trail leads to the east and south. 
 ~
-39 9 3
+39 1 3
 D0
 ~
 ~
@@ -142,7 +142,7 @@ A small path in the deep, dark forest~
 You feel as if the ancient trees observe you in watchful silence.
 The path continues north and south. 
 ~
-39 9 3
+39 1 3
 D0
 The narrow path winds its way through the trees to the north.
 ~
@@ -173,7 +173,7 @@ A small path in the deep, dark forest~
 forest. Ancient grey trees loom all around you.  The path continues
 north and west. 
 ~
-39 9 3
+39 1 3
 D0
 ~
 ~
@@ -188,7 +188,7 @@ A junction in the deep, dark forest~
   You are by a junction where three paths meet.  Ancient grey trees
 tower above you on all sides.  Paths lead east, south and west. 
 ~
-39 9 3
+39 1 3
 D1
 The narrow path winds its way through the trees to the east.
 ~
@@ -220,7 +220,7 @@ A small path in the deep, dark forest~
 forest. Ancient grey trees loom all around you.  The path continues
 north and east. 
 ~
-39 9 3
+39 1 3
 D0
 The narrow path winds its way through the trees to the north.
 ~
@@ -247,7 +247,7 @@ A narrow trail through the deep, dark forest~
 trees standing close on all sides.  The trail leads north and west
 and to the south, a frail path leads away from the trail. 
 ~
-39 9 3
+39 1 3
 D0
 The narrow, dusty trail leads north through the forest.
 ~
@@ -288,7 +288,7 @@ A narrow trail through the deep, dark forest~
 ancient trees that stand close on all sides.  Not a sound is to be
 heard - everything is ominously quiet. 
 ~
-39 9 3
+39 1 3
 D1
 The narrow, dusty trail leads east through the forest.
 ~
@@ -318,7 +318,7 @@ A narrow trail through the deep, dark forest~
 trees that stand close on all sides.  The trail leads east and south.
 To the west, a narrow path leads away from the trail. 
 ~
-39 9 3
+39 1 3
 D1
 The narrow, dusty trail leads east through the forest.
 ~
@@ -357,7 +357,7 @@ A narrow trail through the deep, dark forest~
   You are on a dusty trail winding its way north-south between huge,
 ancient trees that loom ominously above you. 
 ~
-39 9 3
+39 1 3
 D0
 The narrow, dusty trail leads north through the forest.
 ~
@@ -387,7 +387,7 @@ A narrow trail through the deep, dark forest~
 trees standing close on all sides.  The trail leads north and west
 and to the east, a frail path leads away from the trail. 
 ~
-39 9 3
+39 1 3
 D0
 The narrow, dusty trail leads north through the forest.
 ~
@@ -427,7 +427,7 @@ A small path in the deep, dark forest~
 forest. Ancient grey trees loom in all directions.  The path continues
 south and west. 
 ~
-39 9 3
+39 1 3
 D2
 The narrow path winds its way through the trees to the south.
 ~
@@ -453,7 +453,7 @@ A junction in the deep, dark forest~
   You are by a junction where three paths meet.  Ancient grey trees
 tower above you on all sides.  Paths lead north, east and west. 
 ~
-39 9 3
+39 1 3
 D0
 The narrow path winds its way through the trees to the north.
 ~
@@ -485,7 +485,7 @@ A small path in the deep, dark forest~
 You feel as if the ancient trees observe you in watchful silence.
 The path continues north and west. 
 ~
-39 9 3
+39 1 3
 D0
 The narrow path winds its way through the trees to the north.
 ~
@@ -512,7 +512,7 @@ A small path in the deep, dark forest~
 forest. Giant, grey trees loom ominously on all sides.  The path
 continues east and south. 
 ~
-39 9 3
+39 1 3
 D0
 ~
 ~
@@ -543,7 +543,7 @@ A junction in the deep, dark forest~
 seem to observe you silently you from all sides.  Paths lead north,
 east and west. 
 ~
-39 9 3
+39 1 3
 D0
 The narrow path winds its way through the trees to the north.
 ~
@@ -575,7 +575,7 @@ A small path in the deep, dark forest~
 forest. Ancient, grey trees loom everywhere.  The path continues
 south and west. 
 ~
-39 9 3
+39 1 3
 D2
 The narrow path winds its way through the trees to the south.
 ~
@@ -606,7 +606,7 @@ A small path in the deep, dark forest~
 Huge, ancient trees are on all sides.  The path continues north and
 south. 
 ~
-39 9 3
+39 1 3
 D0
 The narrow path winds its way through the trees to the north.
 ~
@@ -658,7 +658,7 @@ A small path in the deep, dark forest~
 forest. Giant, grey trees loom ominously all around.  The path
 continues east and south. 
 ~
-39 9 3
+39 1 3
 D1
 The narrow path winds its way through the trees to the east.
 ~
@@ -689,7 +689,7 @@ A dark junction~
 to observe you silently you from all around.  Paths lead north, east and
 west. 
 ~
-39 9 3
+39 1 3
 D0
 The narrow path winds its way through the trees to the north.
 ~
@@ -717,7 +717,7 @@ A dead end path in the deep, dark forest~
 ancient trees stand so close that the path disappears between the dusty
 roots.  The only exit appears to be west. 
 ~
-39 9 3
+39 1 3
 D3
 The narrow path winds its way through the trees to the west.
 ~
@@ -734,7 +734,7 @@ A small path in the deep, dark forest~
   You are on a narrow path leading through the deep, dark forest. Ancient
 grey trees loom everywhere.  The path continues north and east.
 ~
-39 9 3
+39 1 3
 D0
 The narrow path winds its way through the trees to the north.
 ~
@@ -757,7 +757,7 @@ A narrow trail through the deep, dark forest~
 standing close on all sides.  The trail leads north and west, and to
 the south a frail path leads away from the trail. 
 ~
-39 9 3
+39 1 3
 D0
 The narrow, dusty trail leads north through the forest.
 ~
@@ -796,7 +796,7 @@ A narrow trail through the deep, dark forest~
   You are on a dusty trail winding its way between huge, ancient
 trees standing close on all sides.  The trail leads east and south. 
 ~
-39 9 3
+39 1 3
 D1
 The narrow, dusty trail leads east through the forest.
 ~
@@ -830,7 +830,7 @@ A narrow trail through the deep, dark forest~
 ancient trees that stand close on all sides.  Not a sound is to be
 heard - everything is ominously quiet. 
 ~
-39 9 3
+39 1 3
 D1
 The narrow, dusty trail leads east through the forest.
 ~
@@ -860,7 +860,7 @@ A narrow trail through the deep, dark forest~
 ancient trees that stand close on all sides.  Not a sound is to be
 heard - everything is ominously quiet. 
 ~
-39 9 3
+39 1 3
 D1
 The narrow, dusty trail leads east through the forest.
 ~
@@ -890,7 +890,7 @@ A narrow trail through the deep, dark forest~
 ancient trees that stand close on all sides.  The tree trunks seem
 to be covered in some sticky substance. 
 ~
-39 9 3
+39 1 3
 D1
 ~
 ~
@@ -907,7 +907,7 @@ a sticky substance.  Directly to the west is an immense spider web
 suspended between numerous of the giant trees including the one you
 are hanging on. 
 ~
-39 13 8
+39 5 8
 D3
 To the west is the immense spider web.  It seems to move softly.
 ~
@@ -931,7 +931,7 @@ the giant web in place.  To the east is a giant tree trunk and to the
 west is an entrance to a cave-like structure made from many layers
 of spider web. 
 ~
-39 9 8
+39 1 8
 D1
 To the east is the giant tree trunk.
 ~
@@ -959,7 +959,7 @@ from countless layers of spider web.  Temperature and humidity is
 very high making it hard to breathe the foul air that lingers here.
 The walls are covered with open cocoons. 
 ~
-39 9 8
+39 1 8
 D1
 Compared to this place the east exit looks inviting.
 ~
@@ -981,7 +981,7 @@ A a dusty trail in the deep, dark forest~
 forest. Ancient grey trees loom all around you.  The trail continues
 north and east. 
 ~
-39 9 3
+39 1 3
 D0
 The dusty trail leads north through the trees.
 ~
@@ -1004,7 +1004,7 @@ forest. Ancient, grey trees loom everywhere.  The trail continues
 south and west.  A broad irregular path leads eastwards away from
 the trail. 
 ~
-39 13 3
+39 5 3
 D1
 ~
 ~
@@ -1042,7 +1042,7 @@ At the end of the trail through the deep, dark forest~
 forest. Ancient grey trees loom all around you.  The only exit is
 east. 
 ~
-39 9 3
+39 1 3
 D1
 The dusty trail leads east through the trees.
 ~
@@ -1060,7 +1060,7 @@ very large ominous-looking cave opening.  The trees here have many
 marks as if something with huge claws has been tearing at them in
 rage. 
 ~
-39 9 3
+39 1 3
 D0
 The disgusting smell of a large reptile emanates from the cave.
 ~

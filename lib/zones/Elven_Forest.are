@@ -921,6 +921,17 @@ A large Ogre Bartender stands here serving drinks.
 9 12 12 9d8+29 1d8+5
 -1 2200 11000 19
 7 7 4 0 256 0
+#7815
+elf elven lady witch~
+the old witch~
+An old lady sits in a chair.
+~
+You look upon a frail old lady.  She has a crazy look in her eyes.
+~
+10 134217728 -200 A 0
+10 11 11 10d8+41 1d8+6
+-1 543 0 1
+6 6 2
 #OBJECTS
 #7800
 bloody battle axe~
@@ -998,6 +1009,15 @@ A small green potion sits here.~
 7 4200 0
 L
 5
+#7807
+treasure gold~
+a small treasure~
+A small treasure is here!
+~
+~
+20 0 0 0
+4098 0 0 0
+1 0 0
 #ZONE
 #780
 Elven_Forest~
@@ -1052,5 +1072,7 @@ M 0 7808 5 7834		An Orc Warrior to Poor Orc's Hovel
 G 1 7805 100			
 M 0 7812 1 7843		The Orc Shaman to Shaman's Hut
 G 1 7806 100			
+M 0 7815 1 7806		The Old Witch.
+O 0 7807 1 7837		The Treasure
 S
 #SHOPS

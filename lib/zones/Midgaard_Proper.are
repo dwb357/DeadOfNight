@@ -1879,7 +1879,7 @@ M 0 1206 1 1217          Town crooner
 M 0 1205 1 1208		Mulac
 E 1 1249 0 17		Grand Plan
 M 0 1236 4 1208       Honor Ft sq
-O 0 1209 0 1208		Fountain at Temple Square
+O 0 1209 1 1208		Fountain at Temple Square
 M 0 1236 4 1236       Honor west gate
 M 0 1236 4 1237       Honor east gate
 M 0 1237 1 1217       Honor Mk sq
@@ -1888,16 +1888,16 @@ M 0 1235 5 1242        Guard Royale  Alley
 M 0 1235 5 1217        Guard Royale  Mk sq
 M 0 1235 5 1217        Guard Royale  Mk sq
 M 0 1235 5 1228        Guard Royale  Tw sq
-M 0 1204 1 1228              Rigile
-M 0 1218 1 1220                 Akash - mage guildguard
-M 0 1219 1 1207                 Templar - cleric guildguard
-M 0 1220 1 1230                 Slythe - thief guildguard
-M 0 1221 1 1224                 Alavar - warrior guildguard
-M 0 1214 1 1222                 Nymara - mage guildmaster
-M 0 1215 1 1205                 Sylune - cleric guildmaster
-M 0 1216 1 1232                 Maaril - thief guildmaster
-M 0 1217 1 1226                 Wulfgar - warrior guildmaster
-M 0 1207 1 1234       The Wizard Shop Keeper
+M 0 1204 1 1228        Rigile
+M 0 1218 1 1220        Akash - mage guildguard
+M 0 1219 1 1207        Templar - cleric guildguard
+M 0 1220 1 1230        Slythe - thief guildguard
+M 0 1221 1 1224        Alavar - warrior guildguard
+M 0 1214 1 1222        Nymara - mage guildmaster
+M 0 1215 1 1205        Sylune - cleric guildmaster
+M 0 1216 1 1232        Maaril - thief guildmaster
+M 0 1217 1 1226        Wulfgar - warrior guildmaster
+M 0 1207 1 1234 	      The Wizard Shop Keeper
 G 1 1229 999 		Give scroll identify
 G 2 1230 999 		Give potion of see invisible.
 G 3 1231 999 		Give ...scroll recall
