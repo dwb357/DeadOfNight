@@ -630,29 +630,32 @@ void do_steal(struct char_data *ch, char *argument, int cmd)
 		      "$n tried to steal from $N.");
 	LearnFromMistake(ch, SKILL_STEAL, 0);
     }
-    else if(((IS_CARRYING_N(ch) + 1) >= CAN_CARRY_N(ch)) ||
-	    ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) >= CAN_CARRY_W(ch)))
-    {
-	send_to_char("You cannot carry that much.\n\r", ch);
-    }
     else if(obj)
     {
-	if(OccurToObj(obj, ch, occurSteal, 0, NULL))
-	    return;
-	if(eq_pos > -1)
-	    obj = unequip_char(victim, eq_pos);
-	else
-	    obj_from_char(obj);
-	obj_to_char(obj, ch);
-	send_to_char("Got it!\n\r", ch);
-	if(eq_pos==WEAR_ONHAND && victim->equipment[LOADED]) {
-	    obj=unequip_char(victim, LOADED);
-	    obj_to_char(obj, ch);
-	}
-	if(NODUPLICATES)
+	if(((IS_CARRYING_N(ch) + 1) >= CAN_CARRY_N(ch)) ||
+	   ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) >= CAN_CARRY_W(ch)))
 	{
-	    do_save(ch, "", 0);
-	    do_save(victim, "", 0);
+	    send_to_char("You cannot carry that much.\n\r", ch);
+	}
+	else
+	{
+	    if(OccurToObj(obj, ch, occurSteal, 0, NULL))
+		return;
+	    if(eq_pos > -1)
+		obj = unequip_char(victim, eq_pos);
+	    else
+		obj_from_char(obj);
+	    obj_to_char(obj, ch);
+	    send_to_char("Got it!\n\r", ch);
+	    if(eq_pos==WEAR_ONHAND && victim->equipment[LOADED]) {
+		obj=unequip_char(victim, LOADED);
+		obj_to_char(obj, ch);
+	    }
+	    if(NODUPLICATES)
+	    {
+		do_save(ch, "", 0);
+		do_save(victim, "", 0);
+	    }
 	}
     }
     else
