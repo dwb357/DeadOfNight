@@ -147,7 +147,7 @@ void help_data::AddHelp(help_data * hd)
     for (int i = 0; i < hd->keywordCount(); i++) {
         
 //	AddParseEntry(helpParseTable, hd->getKeyword(i), (void *) hd);
-        helpHashTree.add(hd->getKeywords(i), helpMatch((hd->getKeyword(i), hd));
+        helpHashTree.add(hd->getKeyword(i), helpMatch(hd->getKeyword(i), hd));
     }
 }
 
@@ -182,7 +182,7 @@ void help_data::FindHelpEntry( const char* key,
   int matched = 0;
   int hash;
   parse_entry* entry;
-  parse_table* ptable = helpParseTable;
+  parse_table* ptable = NULL;
   vector <helpMatch*> partial_matches;
 
 /*
@@ -317,17 +317,17 @@ void do_helpxml(COMMAND_ARGS) {
 
   vector<helpMatch> results;
   // returns true if the first entry is an exact match, but we dont care.
-  helpHashTree.get_all(arg, results);
+  helpHashTree.get_all(argument, results);
 
   vector<helpMatch*> trusted;
   for (unsigned int i = 0; i < results.size(); ++i)
   {
-    helpMatch* hm = &results[i];
+    helpMatch* hm = &(results[i]);
     help_data* helpentry = hm->getHelpData();
     if (helpentry->minTrust() > GET_TRUST(ch))
       continue;
     bool trustedmatch = false;
-    for (unsigned int tms = 0; tms < trusted.size(); tms++)
+    for (unsigned int tms = 0; !trustedmatch && tms < trusted.size(); tms++)
     {
       helpMatch* hmt = trusted[tms];
       if (hmt->getHelpData() == helpentry)

@@ -4,9 +4,9 @@
 /*
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:03:58 $
-*  $Revision: 1.10 $
+*  $Author: smith $
+*  $Date: 2003/03/04 08:00:09 $
+*  $Revision: 1.11 $
  */
 
 #include <vector>
@@ -36,7 +36,7 @@ public:
                 delete entries[i];
     }
     
-    bool empty() { return empty; }
+    bool is_empty() { return empty; }
 
     // returns true if it overwrote an existing element
     bool add(const sstring_t& label_in, const T& value_in)
@@ -44,7 +44,7 @@ public:
         if (empty) // nothing here - so this is simply the right place.
         {
             label = label_in;
-            content_node=true
+            content_node=true;
             value = value_in;
             empty = false;
             return false;
@@ -53,7 +53,7 @@ public:
         // find out how deep we match current.
         unsigned int i;
         for (i = depth; i < label.size() && i < label_in.size(); ++i)
-            if ((*hash)(label.at(i)) != (*(hash)(label_in.at(i)))
+            if ((*hash)(label.at(i)) != (*hash)(label_in.at(i)))
                 break;
                 
         if (i == label.size())
@@ -84,6 +84,7 @@ public:
         hash_tree* temp = new hash_tree(entries.size(), hash, i);
         temp->copy_entries(entries);
         temp->set_label(label);
+        temp->set_value(value);
         if (content_node)
             temp->set_content();
         
@@ -124,7 +125,7 @@ public:
         // determine match depth
         unsigned int i;
         for (i = depth; i < label.size() && i < label_in.size(); ++i)
-            if ((*hash)(label.at(i)) != (*(hash)(label_in.at(i)))
+            if ((*hash)(label.at(i)) != (*hash)(label_in.at(i)))
                 break;
         
         // matched all the input - lets get gready!
@@ -132,7 +133,7 @@ public:
         {
             if (i == label.size() && content_node)
             {
-                result = label
+                result = label;
                 return true;
             }
             if (exact)
@@ -146,7 +147,7 @@ public:
             int hash_val = (*hash)(label_in.at(i));
             if (entries[hash_val])
                 return entries[hash_val]->get(label_in, result, exact);
-            return false
+            return false;
         }
 
         // no match - nothing to return here.   
@@ -161,7 +162,7 @@ public:
         // determine match depth
         unsigned int i;
         for (i = depth; i < label.size() && i < label_in.size(); ++i)
-            if ((*hash)(label.at(i)) != (*(hash)(label_in.at(i)))
+            if ((*hash)(label.at(i)) != (*hash)(label_in.at(i)))
                 break;
         
         // matched all the input - lets get gready!
@@ -195,7 +196,12 @@ protected:
     {
         label = label_in;
     }
-    
+
+    void set_value(const T& value_in)
+    {
+        value = value_in;
+    }
+        
     void set_content()
     {
         content_node=true;
