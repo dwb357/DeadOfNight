@@ -4,8 +4,8 @@ novice druid~
 a novice druid~
 A Druid stands here watching you.
 ~
-He is rather bald, wears long-flowing brown robes, and sandals on his
-feet. 
+  He is rather bald, wears long-flowing brown robes, and sandals on
+his feet.
 ~
 2 34078736 0 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -24,8 +24,8 @@ roc bird~
 a roc bird~
 A roc bird stands here looking at you.
 ~
-A rather large bird, with very sharp claws and a powerful beak that hurts
-if it bites you.
+  A rather large bird, with very sharp claws and a powerful beak that
+hurts if it bites you.
 ~
 82 33556484 400 A 2
 25 -9 -9 30d8+588 3d8+17
@@ -44,8 +44,8 @@ butterfly~
 a butterfly~
 A giant butterfly flaps its wings in the wind.
 ~
-This butterfly is very colorful. Its wings are various shades of yellows
-and oranges.
+  This butterfly is very colorful. Its wings are various shades of
+yellows and oranges.
 ~
 2097344 2048 0 A 1
 15 6 6 15d8+123 2d8+6
@@ -62,10 +62,10 @@ pet rock~
 a rock~
 A pet rock rests here.
 ~
-Your normal run of the mill pet rock.... or is it?  If you watch it long
-enough, you might discover what else it can do besides lay there. Who
-knows it might be even dangerous to play with it. I wouldn't if I were
-you.
+  Your normal run of the mill pet rock.... or is it?  If you watch it
+long enough, you might discover what else it can do besides lay
+there. Who knows it might be even dangerous to play with it. I
+wouldn't if I were you.
 ~
 4194306 0 0 A 1
 20 1 1 20d8+241 2d8+11
@@ -82,7 +82,7 @@ great oak tree~
 an oak tree~
 An oak tree is here swaying in the breeze.
 ~
-This tree is very ancient. It has green leaves and its branches sway
+  This tree is very ancient. It has green leaves and its branches sway
 gently in the wind.
 ~
 18 0 1000 A 2
@@ -100,8 +100,9 @@ broom~
 a broom~
 A broom is here sweeping up.
 ~
-This  broom has been magically enhanced to sweep up any dust and dirt in
-its path. Better move quickly though or it just might sweep  you up too.
+  This broom has been magically enhanced to sweep up any dust and dirt
+in its path. Better move quickly though or it just might sweep you up
+too.
 ~
 68 0 0 A 1
 15 6 6 15d8+123 2d8+6
@@ -120,7 +121,7 @@ maid~
 a maid~
 You see a maid cleaning up here.
 ~
-This maid  is very young and has long blonde braids.  She is always
+  This maid is very young and has long blonde braids.  She is always
 cheerful though, no matter how tired or overworked she feels.
 ~
 192 524288 0 A 1
@@ -140,7 +141,7 @@ kiwi~
 a walking talking kiwi~
 A kiwi is here looking at you.
 ~
-It's a small brown fruit with eyes and a mouth. How odd!
+  It's a small brown fruit with eyes and a mouth. How odd!
 ~
 2 512 0 A 0
 10 11 11 10d8+41 1d8+6
@@ -157,7 +158,7 @@ insect lord~
 an insect lord~
 A large insect sits here.
 ~
-This is the largest insect you have ever seen. It must be one of the
+  This is the largest insect you have ever seen. It must be one of the
 Lords of the insect realm.
 ~
 4194310 266240 0 A 2
@@ -177,9 +178,9 @@ faerie~
 a faerie~
 A faerie sits here watching your every move.
 ~
-This faerie is very voluptuously developed. She is wearing a shimmering
-green dress and  soft green slippers. Her eyes  twinkle mischeouvously as
-she gazes at you.
+  This faerie is very voluptuously developed. She is wearing a
+shimmering green dress and soft green slippers. Her eyes twinkle
+mischeouvously as she gazes at you.
 ~
 82 2182096896 0 A 1
 20 1 1 20d8+241 2d8+11
@@ -198,8 +199,8 @@ swarm bee bees~
 a swarm of bees~
 You see a swarm of bees feeding on the flowers.
 ~
-This group of bees is busily going about their business of collecting
-pollen from the flowers to make honey with.
+  This group of bees is busily going about their business of
+collecting pollen from the flowers to make honey with.
 ~
 65 264192 0 A 1
 15 6 6 15d8+123 2d8+6
@@ -216,10 +217,10 @@ kilbey~
 Kilbey~
 A small man stands here tending the compost pile.
 ~
-Kilbey has been assigned an important, but disgusting job of taking care
-of the compost pile.  He takes his job quite seriously and doesn't like
-to be disturbed while he's burying the trash. If he is disturbed I'd hate
-to see what the consequences might be.  
+  Kilbey has been assigned an important, but disgusting job of taking
+care of the compost pile.  He takes his job quite seriously and
+doesn't like to be disturbed while he's burying the trash. If he is
+disturbed I'd hate to see what the consequences might be.
 ~
 386 512 0 A 1
 20 1 1 20d8+241 2d8+11
@@ -238,8 +239,8 @@ armor golem~
 an armor golem~
 An armor golem sits here watching you.
 ~
-This golem is very good at his job and takes unkindly to anyone messing
-with the displays that are here.
+  This golem is very good at his job and takes unkindly to anyone
+messing with the displays that are here.
 ~
 66 2147745792 0 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -258,7 +259,7 @@ F
 french maid uniform~
 a tiny french  maid uniform~
 A tiny french maid uniform lays on the ground here.~
-use~
+~
 9 0 9 4194304
 0 0 0 0
 1 1000 1000
@@ -271,7 +272,7 @@ stone disk~
 a stone disk~
 A stone disk lays on the ground here.
 ~
-use~
+~
 18 0 16385 0
 0 0 0 0
 0 0 0
@@ -280,7 +281,7 @@ law t-shirt~
 a law t-shirt~
 Its a nice law t-shirt that lays on the ground here.
 ~
-use~
+~
 9 0 9 0
 0 0 0 0
 2 2000 1000
@@ -964,7 +965,7 @@ Bannor's Tree house~
 10791 20 2
 M 0     10767     1     10789    armor golem
 M 0     10766     1     10771    Kelby
-E 0     10756     10     5    key
+E 1     10756     1     5    key
 M 0     10762     5     10790    kiwi
 M 0     10765     3     10767    swarm of Bees
 M 0     10765     3     10764    swarm of bees
