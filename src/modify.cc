@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2003/03/02 06:30:39 $
-*  $Revision: 1.32 $
+*  $Date: 2003/03/02 08:58:58 $
+*  $Revision: 1.33 $
 ************************************************************************ */
 
 #include "system.h"
@@ -221,7 +221,7 @@ void edit_string(char_data* ch, sstring_t* target, const char* source, unsigned 
         *target = source;
         if(strlen(source) > maxlen) {
             send_to_char("String too long: truncated\n\r", ch);
-            target->replace(maxlen, 1, "");
+            target->replace(maxlen, std::string::npos, "");
         }
 
 
