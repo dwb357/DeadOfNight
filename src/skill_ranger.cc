@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1995/11/21 05:08:49 $
-*  $Revision: 1.6 $
+*  $Author: egreen $
+*  $Date: 1995/11/21 05:15:54 $
+*  $Revision: 1.7 $
 */
 #include "config.h"
 
@@ -279,7 +279,7 @@ void do_fire(struct char_data *ch, char *argument, int cmd)
     return;
   }
 
-  weapon=ch->equipment[WIELD];
+  weapon=ch->equipment[WEAR_ONHAND];
   if (!weapon || weapon->type_flag!=ITEM_FIREWEAPON) {
     send_to_char("You must be using a projectile weapon to fire.\n\r",ch);
     return;
@@ -586,7 +586,7 @@ void do_fletchery(struct char_data *ch, char *argument, int command)
     }
 
     /* Let's force the people to have "components" for the arrow */
-    if (!(obj = ch->equipment[HOLD]) || ObjVnum(obj) != 6658)
+    if (!(obj = ch->equipment[WEAR_OFFHAND]) || ObjVnum(obj) != 6658)
     {
 	send_to_char("You need to hold some feathers to make arrows.\n\r",ch);
 	return;
@@ -722,15 +722,15 @@ void do_stun(struct char_data *ch, char *argument, int command)
   } else {
     x = number (1,3);
 
-    if (!ch->equipment[WIELD])
+    if (!ch->equipment[WEAR_ONHAND])
     {
        act("You drive your fists into $N's head, stunning $M!",TRUE,ch,0,target,TO_CHAR);
        act("$n drives $s fists into $N's head, stunning $M!",TRUE,ch,0,target,TO_ROOM);
        act("$n smashes your face in with a wicked blow to the head, stunning you!",TRUE,ch,0,target,TO_VICT);
     }
-    else if ( (ch->equipment[WIELD]->value[3]==11) ||
-              (ch->equipment[WIELD]->value[3]==1)  ||
-              (ch->equipment[WIELD]->value[3]==10)  )
+    else if ( (ch->equipment[WEAR_ONHAND]->value[3]==11) ||
+              (ch->equipment[WEAR_ONHAND]->value[3]==1)  ||
+              (ch->equipment[WEAR_ONHAND]->value[3]==10)  )
     {
       switch (x)
       {
@@ -758,11 +758,11 @@ void do_stun(struct char_data *ch, char *argument, int command)
           break;
       }
     }
-    else if ( (ch->equipment[WIELD]->value[3]==2) ||
-              (ch->equipment[WIELD]->value[3]==3) ||
-              (ch->equipment[WIELD]->value[3]==5) ||
-              (ch->equipment[WIELD]->value[3]==8) ||
-              (ch->equipment[WIELD]->value[3]==9) )
+    else if ( (ch->equipment[WEAR_ONHAND]->value[3]==2) ||
+              (ch->equipment[WEAR_ONHAND]->value[3]==3) ||
+              (ch->equipment[WEAR_ONHAND]->value[3]==5) ||
+              (ch->equipment[WEAR_ONHAND]->value[3]==8) ||
+              (ch->equipment[WEAR_ONHAND]->value[3]==9) )
     {
       switch (x)
       {
