@@ -2844,13 +2844,13 @@ D 0     30510     1     1    door to Kelyn's room, closed
 D 0     30506     3     1    door to Kelyn's room, closed.  10 million charge retroactively.
 L 0     30515     9999
 X 0     30516     30510
-O 0     30516     1     30510    research board to item research room
+O 0     30516     99     30510    research board to item research room
 X 0     30517     30500
-O 0     30517     1     30500    combat board to arena
+O 0     30517     99     30500    combat board to arena
 X 0     30518     30508
-O 0     30518     1     30508    exploration board to exploration room
+O 0     30518     99     30508    exploration board to exploration room
 X 0     30519     30507
-O 0     30519     1     30507    arcane magic board to arcane magic room
+O 0     30519     99     30507    arcane magic board to arcane magic room
 X 0     30520     30502
-O 0     30520     1     30502    elder board to leader's room
+O 0     30520     99     30502    elder board to leader's room
 S
