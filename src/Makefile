@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1996/01/05 01:15:18 $
-#  $Revision: 1.21 $
+#  $Date: 1996/01/27 05:41:17 $
+#  $Revision: 1.22 $
 #
 
 C = cc
@@ -92,6 +92,7 @@ DMS_C =  \
 	channels.$C \
 	cmdtab.$C \
 	comm.$C \
+	craft.$C \
 	editor.$C \
 	engine.$C \
 	enginit.$C \
@@ -162,6 +163,7 @@ HDRS =	\
 	comm.h \
 	config.h \
 	constants.h \
+	craft.h \
 	db.h \
 	editor.h \
 	eng_procs.h \

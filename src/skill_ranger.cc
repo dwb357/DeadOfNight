@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1995/12/15 03:46:57 $
-*  $Revision: 1.8 $
+*  $Date: 1996/01/05 01:15:18 $
+*  $Revision: 1.9 $
 */
 #include "config.h"
 
@@ -34,33 +34,9 @@
 #include "spell_util.h"
 #include "timers.h"
 #include "util_mem.h"
+#include "craft.h"
 
 /*** ranger skills ***/ 
-struct craft_stage
-{
-    int			duration;
-    int			skill;
-    int			mana;
-    char*		start_to_char;
-    char*		start_to_room;
-    char*		fail_to_char;
-    char*		fail_to_room;
-    char*		succ_to_char;
-    char*		succ_to_room;
-};
-
-struct craft_event
-{
-    event_t		event;
-    CHARACTER		player;
-    craft_stage*	stage;
-    struct obj_data*	result;
-};
-
-void start_craft(craft_event*	event,
-		 struct char_data* ch, 
-		 craft_stage* stage, 
-		 struct obj_data* result);
  
 void do_hunt (struct char_data *ch, char *argument, int command)
 {
@@ -458,87 +434,6 @@ void do_craft(struct char_data *ch, char *arg, int cmd)
   }
 
 }   
-
-
-
-void craft_proc(event_t* e, long now)
-{
-    craft_event*	event = (craft_event*) e;
-    craft_stage*	stage = event->stage;
-    struct char_data*	ch;
-
-    if(!(ch = FindChar(event->player)))
-    {
-	extract_obj(event->result);
-	event_free(e);
-	return;
-    }
-    
-    if(now)			// called from event code
-    {
-	if(number(1, 100) < ch->skills[stage->skill].learned)
-	{
-	    send_to_char(stage->succ_to_char, ch);
-	    act(stage->succ_to_room, TRUE, ch, 0, 0, TO_ROOM);
-
-	    stage = ++event->stage; // next stage
-	    
-	    if(!stage->skill)	// done?
-	    {
-		obj_to_char(event->result, ch);
-		return;
-	    }
-	}
-	else
-	{
-	    send_to_char(stage->fail_to_char, ch);
-	    act(stage->fail_to_room, TRUE, ch, 0, 0, TO_ROOM);
-	    LearnFromMistake(ch, stage->skill, 0);
-
-	    ch->timers[CRAFT_TIMER] = 0;
-	    extract_obj(event->result);
-	    event_free(e);
-	}
-    }
-
-    start_craft(event, ch, stage, event->result);
-}
-
-void start_craft(craft_event*	event,
-		 struct char_data* ch, 
-		 craft_stage* stage, 
-		 struct obj_data* result)
-{
-    if(!event)
-    {
-	CREATE(event, craft_event, 1);
-	event->player = ch->myIdent;
-	event->stage = stage;
-	event->result = result;
-	ch->timers[CRAFT_TIMER] = (event_t*) event;
-    }
-    
-    if(stage->mana)
-    {
-	if(stage->mana > GET_MANA(ch))
-	{
-	    send_to_char("You don't have the energy to finish", ch);
-
-	    ch->timers[CRAFT_TIMER] = 0;
-	    extract_obj(event->result);
-	    event_free((event_t*) event);
-	}
-	use_mana(ch, stage->mana);
-    }
-
-    send_to_char(stage->start_to_char, ch);
-    act(stage->start_to_room, TRUE, ch, 0, 0, TO_ROOM);
-    
-    WAIT_STATE(ch, stage->duration + 1);
-    event_queue_pulse((event_t*) event, next_pulse(stage->duration),
-		      craft_proc, NULL);
-}
-
 
 void do_fletchery(struct char_data *ch, char *argument, int command)
 {
