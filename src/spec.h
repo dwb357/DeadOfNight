@@ -8,9 +8,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:16:51 $
-*  $Revision: 1.46 $
+*  $Author: sedmonds $
+*  $Date: 2001/11/27 04:17:06 $
+*  $Revision: 1.47 $
 */
 
 /*  structures */
@@ -394,6 +394,7 @@ public:
 	HANDLER(Fume);
 	HANDLER(Abandon);
 	HANDLER(Damage);
+	HANDLER(TimeOut);
 
 	HANDLER(Give);
 	HANDLER(Steal);
@@ -433,6 +434,7 @@ virtual bool event(T* targ, char_data* ch,	\
 	HANDLER(Fume);
 	HANDLER(Abandon);
 	HANDLER(Damage);
+	HANDLER(TimeOut);
 
 	HANDLER(Give);
 	HANDLER(Steal);
