@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/21 05:48:37 $
-*  $Revision: 1.54 $
+*  $Date: 1998/01/22 03:31:09 $
+*  $Revision: 1.55 $
  */
 
 #include "config.h"
@@ -265,7 +265,7 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
     
 	ptr = fgets(buf, sizeof(buf), mob_f);
 	
-	mob->max_mana = 10;
+	mob->max_mana = 0;
 	GET_MANA(mob) = GET_MAX_MANA(mob);
     
 	mob->max_move = 150;
@@ -420,7 +420,7 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 		mob->damroll);
     
 	
-	mob->max_mana = 10;   
+	mob->max_mana = 0;   
 	GET_MANA(mob) = GET_MAX_MANA(mob);
 	
 	mob->max_move = 150;

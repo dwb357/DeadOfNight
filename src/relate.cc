@@ -875,6 +875,13 @@ void affected_type::unaffect(void)
 		      m_affs[i].m_bitvector, FALSE);
 }
 
+void affected_type::modifier(int i, dword nval)
+{
+    unaffect();
+    m_affs[i].m_modifier = nval;
+    affect();
+}
+
 void affected_type::abandon(void)
 {
     m_caster = 0;

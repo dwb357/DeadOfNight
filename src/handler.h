@@ -3,8 +3,8 @@
 *  Usage: Various routines for moving about objects/players               *
 *
 *  $Author: dwb $
-*  $Date: 1997/12/10 04:11:32 $
-*  $Revision: 1.12 $
+*  $Date: 1998/01/11 20:35:01 $
+*  $Revision: 1.13 $
 ************************************************************************* */
 
 #include "events.h"
@@ -78,6 +78,7 @@ public:
     int count(void) const	{ return m_count; }
     byte location(int i) const	{ return m_affs[i].m_location; }
     dword modifier(int i) const	{ return m_affs[i].m_modifier; }
+    void modifier(int i, dword nval);
     FLAGS bitvector(int i) const{ return m_affs[i].m_bitvector; }
     int mana_cost() const	{ return m_mana_cost; }
     char_data* caster() const	{ return FindChar(m_caster); }

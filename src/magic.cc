@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/28 04:21:41 $
-*  $Revision: 1.84 $
+*  $Date: 1998/01/29 03:24:01 $
+*  $Revision: 1.85 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1929,26 +1929,31 @@ void spell_web(byte level, struct char_data *ch, int type,
                struct char_data *victim, struct obj_data *obj)
 {
     int dam;
+    affected_type* aff;
 
     assert(ch && victim);
     assert(level >= 0);
 
-    dam = dice(level, 2);
-    if(dam < GET_MAX_MOVE(victim))
-	dam = GET_MAX_MOVE(victim);
+    dam = dice(level, 3);
 
     if (saves_spell(victim, SAVING_SPELL, IMM_HOLD))
 	dam /= 2;
 
-    MakeAffect(ch, victim, type, SPELL_WEB, level, 2,
-	       APPLY_MOVE, -dam, 0,
-	       APPLY_SUSC, IMM_FIRE, 0,
-	       APPLY_SPEED, -1, 0,
-	       APPLY_LAST);
+    if(affected_by_spell(victim, SPELL_WEB))
+    {
+	dam /= 2;
+	for(aff = victim->affected; aff; aff = aff->next())
+	    if(aff->type() == SPELL_WEB)
+		aff->modifier(0, aff->modifier(0) - dam / 2);
+    }
+    else
+	MakeAffect(ch, victim, type, SPELL_WEB, level, 2,
+		   APPLY_MOVE, -dam / 2, 0,
+		   APPLY_SUSC, IMM_FIRE, 0,
+		   APPLY_SPEED, -1, 0,
+		   APPLY_LAST);
 
-    if(GET_MOVE(victim) > GET_MAX_MOVE(victim))
-	GET_MOVE(victim) = GET_MAX_MOVE(victim);
-    update_regens(victim, updateMove);
+    use_move(victim, dam);
   
     send_to_char("You are encased in a sticky webbing!\n\r",victim);
     act("$n is encased in a sticky webbing!",TRUE,victim,0,0,TO_ROOM);

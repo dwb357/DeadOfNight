@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:23 $
-*  $Revision: 1.9 $
+*  $Date: 1998/01/29 03:23:59 $
+*  $Revision: 1.10 $
  ************************************************************************* */
 
 #include "config.h"
@@ -116,7 +116,7 @@ int move_limit(struct char_data *ch)
     if (IS_PC(ch))
 	max = 100 + age(ch).year + GET_MAX_LEVEL(ch);
     else
-	max = GET_MAX_LEVEL(ch);
+	max = 2 * GET_MAX_LEVEL(ch);
 
     if (IsRideable(ch))
 	max *= 2;

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/26 01:41:15 $
-*  $Revision: 1.48 $
+*  $Date: 1998/01/30 04:00:41 $
+*  $Revision: 1.49 $
  ************************************************************************* */
 
 #include "config.h"
@@ -159,14 +159,20 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
 	    
 	case APPLY_MANA:
 	    ch->max_mana += mod;
+	    if(ch->mana > GET_MAX_MANA(ch))
+		ch->mana = GET_MAX_MANA(ch);
 	    break;
 	    
 	case APPLY_HIT:
 	    ch->max_hit += mod;
+	    if(ch->hit > GET_MAX_HIT(ch))
+		ch->hit = GET_MAX_HIT(ch);
 	    break;
 	    
 	case APPLY_MOVE:
 	    ch->max_move += mod;
+	    if(ch->move > GET_MAX_MOVE(ch))
+		ch->move = GET_MAX_MOVE(ch);
 	    break;
 	    
 	case APPLY_AC:
