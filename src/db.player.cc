@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/04/18 18:43:05 $
-*  $Revision: 1.115 $
+*  $Author: smith $
+*  $Date: 2001/04/21 00:33:45 $
+*  $Revision: 1.116 $
  */
 
 
@@ -1785,8 +1785,8 @@ void SetRacialAttribs ( char_data *ch)
 	SET_BIT(ch->immune, IMM_SLEEP);
 	SET_BIT(ch->immune, IMM_HOLD);
 	SET_BIT(ch->immune, IMM_CHARM);
-	SET_BIT(ch->immune, IMM_SHIFT);
-	SET_BIT(ch->immune, IMM_SONIC);
+	SET_BIT(ch->immune, IMM_SHIFT); 
+	/* SET_BIT(ch->immune, IMM_SONIC); no reason so removed */
 	AddWeaponsImmunities(ch, IMM_NONMAG);
 	SET_BIT(ch->affected_by, AFF_SENSE_LIFE);
 	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
