@@ -350,7 +350,7 @@ D5
 0 0 3703
 S
 #365
-Lord Calibos and Lady Katelynn's office~
+Lord Calibos and Lady Katelynn's Office~
   You enter the office of Lord Calibos and Lady Katelynn. It's a place of
 comfortable elegance. A colorful prayer rug has been placed in front of a
 mahogany desk that is shared by them.  On both sides of the desk are
@@ -363,7 +363,7 @@ a bright red heart from Calibos to Kate with a simple inscription on it
 colorful parrot in it by the name Nemo. Book shelves line the wall,
 opposite the desk, filled with books read and enjoyed by both of them.  
 ~
-0 86624 0
+0 1131104 0
 D3
 ~
 ~
@@ -380,7 +380,7 @@ P
 bank
 S
 #366
-The bedroom (C&K)~
+The Bedroom ~
  This room is where Katelynn and Calibos take their rest. The center of
 the room is dominated by a cherry queen size bed. It has four posts and a
 light wooden frame supporting a sheer white canopy. The bed spread is a
@@ -408,9 +408,9 @@ book~
 ~
 S
 #367
-The gazebo (C&K)~
-An open room with two sets of glass doors. They have many small panes of
-glass. The room is white with a wood parkey floor. There are several
+The Gazebo~
+  An open room with two sets of glass doors. They have many small panes
+of glass. The room is white with a wood parkey floor. There are several
 comfortable wicker chairs scattered around the room, most of which are in
 a semi-circle facing the doors. The room has a small chandelier, but it
 is seldom used as sunlight floods in through the doors and lights it with
@@ -424,18 +424,18 @@ rests a mostly gray cat. Her fur has patches of lighter and darker gray,
 as well as some peach and cream. She studiously ignores your presence and
 continues sunning herself.
 ~
-0 86616 0
+0 82520 0
 D1
 ~
 ~
 0 0 365
 S
 #368
-The Artifact room~
+The Artifact Room~
 Many artifacts lay around this room.  This is where the immortals come to
 get them when it is quest time.
 ~
-0 16962 0
+0 21058 0
 D3
 ~
 ~
@@ -443,12 +443,12 @@ D3
 S
 #369
 Valasar's Room~
-This is the living quarters of Valasar.  In the corner is a bed that
+  This is the living quarters of Valasar.  In the corner is a bed that
 hasn't been made for a while.  There is also a big desk across from it. 
 There are blue prints and plans laying everywhere.  A few bags of
 Doritoes are laying on the ground as well.
 ~
-0 1311296 0
+0 1315392 0
 D1
 ~
 ~

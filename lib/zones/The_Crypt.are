@@ -1,0 +1,1220 @@
+#MOBILES
+#11578
+wight~
+a Wight~
+A strange wight lurks about in the darkness here.
+~
+This strange abomination is about the size of a human, and looks as if it
+used to be one as well. 
+~
+100 33554464 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 25
+7 7 3 4096 3074 1
+S
+
+~
+F
+
+~
+#11579
+leader wight~
+The Wight leader~
+Before you stands a very powerful looking Wight.
+~
+This Wight seems to be the leader of this whole clan. He looks very
+powerful, and even though he cannot see you, he seems to know your there.
+~
+33554532 33554464 0 A 4
+43 -20 -20 43d8+1258 5d8+21
+-1 0 0 25
+7 7 3 1052672 3074 1
+S
+
+~
+F
+
+~
+#11580
+wraith~
+a Wraith~
+A sinister looking black man-shaped cloud glides about here.
+~
+This evil spirit is looking to fulfill its hatred of all living things,
+and you seem to be the only "living" thing around here.
+~
+96 33554464 0 A 3
+38 -17 -17 38d8+971 4d8+20
+-1 0 0 25
+7 7 3 1048688 7168 0
+S
+
+~
+F
+
+~
+#11581
+greater mummy~
+action~
+Before you stands a very large mummy guarding its tomb.
+~
+This mummy stands about 6 feet tall and is draped in tattered raping. It
+appears to be guarding the tomb in which it was buried.
+~
+33554528 33554436 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 25
+7 7 3 1048576 3074 1
+S
+
+~
+F
+
+~
+#11582
+wraith large~
+A large Wraith~
+Before you is a huge and very powerful looking Wraith.
+~
+This Wraith appears to be the leader or the one in charge of this entire
+group of Wraiths.
+~
+96 33554468 0 A 4
+48 -20 -20 48d8+1581 5d8+26
+-1 0 0 25
+7 7 3 1048688 7168 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#11578
+thunderclap hammer~
+The Thunderclap~
+On the ground lays a hammer surging with electricity.
+~
+use~
+5 33554501 8193 75
+0 6 8 6
+14 70000 70000
+A
+1 1
+A
+30 25
+A
+40 3
+L
+50
+#11579
+anhktepot medallion~
+the Medallion of Anhktepot~
+On the ground you see a strange and very unholy looking medallion.
+~
+use~
+11 33554497 5 2684354586
+0 0 0 0
+2 27500 27500
+A
+5 -1
+A
+9 25
+A
+12 30
+L
+55
+#11580
+tomb book~
+the Tomb of the Zakreen~
+A large book sits here with glowing runes all about it.
+~
+use~
+16 1 16385 0
+0 0 0 0
+3 1000 500
+E
+book~
+Behold the ancient tomb of the Zakreen. An ancient civilization which made an evil  
+pact with a sinister being. Though they flourished for years due to it, they soon met their  
+doom since they all died of an ancient curse. This curse  has forced them to walk the earth forever as unholy slaves of the evil 
+being which tricked them. ~
+#11581
+gold ring bleeder~
+The Bleeder~
+A gold ring lays here in a mysterious pool of blood.
+~
+use~
+12 65 3 2147484054
+0 0 0 0
+1 50000 25000
+A
+5 -1
+A
+13 -30
+A
+29 56
+L
+50
+#ROOMS
+#11578
+A Winding Staircase~
+   Before you is a very large and gothic staircase. It seems to twist and
+wind its way down for many feet. All along the sides of the staircase are
+torches, which seem to have been lit for years. This place is very
+strange to you. All around you smell death and decay.
+~
+0 4 0
+D5
+~
+~
+0 0 11579
+S
+#11579
+A Winding Staircase~
+  Still this large gothic staircase descends. The torches on the walls
+give an eerie candle like glow as your shadow is cast upon the wall. Even
+your shadow does not seem right. This place is very old, and the smell of
+it would go along with that theory.
+~
+0 4 0
+D5
+~
+~
+0 0 11580
+D4
+~
+~
+0 0 11578
+S
+#11580
+A Winding Staircase ~
+  Finally, after going  about 40 feet down, you see where the staircase
+separates. It now  levels off to a hallway to your north, and still
+continue downwards. As you look down the hallway you see that it goes on
+for another 50 feet, then ends at a large oak door.
+~
+0 0 0
+D4
+~
+~
+0 0 11579
+D0
+~
+~
+0 0 11581
+D5
+~
+~
+0 0 11608
+S
+#11581
+Lit Hallway~
+  As you walk down the 50 foot hallway you reach the door. The door seems
+to be very thick and sturdy for its age, besides it being reinforced with
+steel. Something tells you if the door doesn’t open you shouldn't even
+try.
+~
+0 0 0
+D0
+~
+door~
+3 0 11582
+D2
+~
+~
+0 0 11580
+S
+#11582
+Lit Hallway~
+  Now that you have passed the huge door, you see in front of you a very
+large library. This must be the tombs entire history, all gathered
+together in one place. Everything you wanted to know about them seems to
+be right here. The library ahead seems darker, still visible,  yet
+darker. You think nothing of it and decide to continue walking.
+~
+0 0 0
+D2
+~
+~
+3 0 11581
+D0
+~
+~
+0 0 11583
+S
+#11583
+The Library~
+  You now stand in a huge library full of books, which seem to only stop
+at the ceiling of this place. All around you are diaries, dictionaries,
+and biographies. As you walk through the rows of books you think you just
+saw something. It appears that a strange humanoid figure just flashed by
+your vision.
+~
+0 0 0
+D2
+~
+~
+0 0 11582
+D1
+~
+~
+0 0 11584
+D3
+~
+~
+0 0 11596
+S
+#11584
+The Library~
+  Now you walk over and under mounds of books. They seem to be
+everywhere. This library is the history of whatever civilization use to
+be here. You see that strange dark blur wisp by again. This time you get
+a good look at it. It appears to be some type of undead creature. What,
+you don’t know.
+~
+0 0 0
+D3
+~
+~
+0 0 11583
+D1
+~
+~
+0 0 11585
+S
+#11585
+The Eastern Walkway~
+  You end your walk through the row of books. As you near the corner you
+see that there are many rows like this one. This place seems to have that
+hint of death again. Even though you see nothing but books, something
+else must be here.
+~
+0 0 0
+D3
+~
+~
+0 0 11584
+D0
+~
+~
+0 0 11586
+S
+#11586
+The Eastern Walkway~
+  The walkway seems to go on for about 40 feet. Hanging on the walls hang
+torches, which light the room; and to your left are rows of books. The
+rows seem to be about 15 feet high. Even though you are unable to see
+around them, you know there is something hiding in here.
+~
+0 0 0
+D2
+~
+~
+0 0 11585
+D0
+~
+~
+0 0 11587
+D3
+~
+~
+0 0 11597
+S
+#11587
+The Eastern Walkway~
+  The walkway seems to go on for about 20 feet. Hanging on the walls you
+can see torches, which still light the room; and to your left are rows of
+books. The rows seem to be about 15 feet high. Even though your unable to
+see around them,  you know there is something hiding in here.
+~
+0 0 0
+D2
+~
+~
+0 0 11586
+D0
+~
+~
+0 0 11588
+D3
+~
+~
+0 0 11600
+D1
+~
+~
+0 0 11603
+S
+#11588
+The Eastern Walkway~
+  Here the walkway seems to stop and take a sudden turn to the left.
+Hanging on  the walls you can see torches which  light the room, and to
+your left are rows of books. The rows seem to be around 15 feet high. 
+Even though your unable to see around them, you know there is something
+hiding in here.
+~
+0 0 0
+D2
+~
+~
+0 0 11587
+D3
+~
+~
+0 0 11589
+S
+#11589
+The Back Hall~
+  Now you seem to be at the back of the library. The hall seems to
+continue to the west, which leads to the other side of the library; and
+also  takes a sharp turn to the right up ahead. 
+~
+0 0 0
+D1
+~
+~
+0 0 11588
+D3
+~
+~
+0 0 11590
+S
+#11590
+The Back Hall~
+  You can now see that the hallway does split to the north. All around
+you is the smell of death. You can hardly stand it, but you gather
+strength and continue onward. You wonder what might have created such a
+stench of death.
+~
+0 0 0
+D1
+~
+~
+0 0 11589
+D3
+~
+~
+0 0 11591
+D0
+~
+~
+0 0 11605
+S
+#11591
+The Back Hall~
+  Now you are at the back of the library. The hall seems to continue to
+the west, which leads to the other side of the library; and also seems to
+take a sharp turn to the right up ahead. 
+~
+0 0 0
+D1
+~
+~
+0 0 11590
+D3
+~
+~
+0 0 11592
+S
+#11592
+The Western Walkway~
+  Here the walkway seems to stop and take a sudden turn to the right. 
+Hanging on the walls you can see torches which still light the room, and
+to your right are rows of books. The rows seem to be around 15 feet high.
+Even though you are unable to see around them, you know there is
+something hiding in here.
+~
+0 0 0
+D1
+~
+~
+0 0 11591
+D2
+~
+~
+0 0 11593
+S
+#11593
+The Western Walkway~
+  The walkway seems to go on for about 20 feet. Hanging on the walls  you
+can see torches, which still light the room; and to your right are rows
+of books. The rows seem to be around 15 feet high. Even though you are
+unable to see around them, you know there is something hiding in here.
+~
+0 0 0
+D0
+~
+~
+0 0 11592
+D2
+~
+~
+0 0 11594
+D1
+~
+~
+0 0 11602
+D3
+~
+~
+0 0 11604
+S
+#11594
+The Western Walkway~
+  The walkway seems to go on for about 40 feet. Hanging on the walls you
+can see torches which still light the room, and to your right are rows of
+books. The rows seem to be around 15 feet high. Even though you are
+unable to see around them, you know there is something hiding in here
+~
+0 0 0
+D0
+~
+~
+0 0 11593
+D2
+~
+~
+0 0 11595
+D1
+~
+~
+0 0 11599
+S
+#11595
+The Western Walkway~
+  You end your walk through the row of books. As you near the corner you
+see that there are many more rows like this.  This place now seems to
+have that hint of death again. Even though you see nothing but books,
+something else must be here.
+~
+0 0 0
+D0
+~
+~
+0 0 11594
+D1
+~
+~
+0 0 11596
+S
+#11596
+The Library~
+  Now you walk over and under mounds of books. They seem to be
+everywhere. It seems that this library is the history of whatever
+civilization was here. You see that strange dark blur wisp by again. This
+time you get a good look at it. It appears to by some type of undead
+creature. What, you don’t know.
+~
+0 0 0
+D3
+~
+~
+0 0 11595
+D1
+~
+~
+0 0 11583
+S
+#11597
+A Large Row of Books~
+  As you walk down this huge long hallway made of book shelves, you pass
+by what you thought to be human. Yet, when you look back it is gone. The
+light from the torches has grown dim, and it is becoming darker as you go
+onward.
+~
+0 0 0
+D1
+~
+~
+0 0 11586
+D3
+~
+~
+0 0 11598
+S
+#11598
+A Large Row of Books~
+  When you walk further down the hall you trip over a large book, which
+seem to have been left there recently. Now you know there is something in
+here. You’ve seen it and now you've seen  the things it has left around.
+~
+0 0 0
+D1
+~
+~
+0 0 11597
+D3
+~
+~
+0 0 11599
+S
+#11599
+A Large Row of Books~
+  As you continue your walk through the hallway made of book shelves, you
+find that your path is blocked by a stack of books that makes it almost
+impossible to reach the  other side. You decide to move the books out of
+the way. By doing so, you clear a small path through it and continue on.
+~
+0 0 0
+D1
+~
+~
+0 0 11598
+D3
+~
+~
+0 0 11594
+S
+#11600
+A Large Row of Books~
+  All along this hallway are the oldest books you have ever seem. Ancient
+tombs and books of magic are everywhere. The horrid undead creatures,
+which seem to have made this place there home, almost swarm the hallways.
+Their mere presence seems to drive you mad.
+~
+0 0 0
+D1
+~
+~
+0 0 11587
+D3
+~
+~
+0 0 11601
+S
+#11601
+A Large Row of Books~
+  As you walk through the hall, you sense that something strange is
+about. Looking around you see a strange book with mystic writings on it.
+You feel very compelled to read the book since it seems to almost stare
+at you.
+~
+0 0 0
+D1
+~
+~
+0 0 11600
+D3
+~
+~
+0 0 11602
+S
+#11602
+A Large Row of Books~
+  These creatures, which seem to be wights, swarm this place.They all
+appear to follow one will. You wonder what this one will is and debate on
+weather you should find out. Why not continue since you've come this far
+already. No sense in turning back now, is there?
+~
+0 0 0
+D1
+~
+~
+0 0 11601
+D3
+~
+~
+0 0 11593
+S
+#11603
+A Stairway~
+  Before you is a large stairway. It's not as gothic and huge as the one
+that use to be here, yet still very impressive. You sense a strange smell
+of death coming up from the stairway.
+~
+0 0 0
+D3
+~
+~
+0 0 11587
+D5
+~
+~
+0 0 11634
+S
+#11604
+A Stairway~
+  Before you is a large stairway. It's not as gothic and huge as the one
+that use to be here, yet still very impressive. You sense a strange smell
+of death coming up from the stairway.
+~
+0 0 0
+D1
+~
+~
+0 0 11593
+D5
+~
+~
+0 0 11633
+S
+#11605
+The Back Hallway~
+  As you turn to the left, you take a good look and see that the hallway
+is lit by torches, which are hanging on the walls.  About 30 feet ahead
+of you is a large door. The door appears to be closed at the moment. You
+wonder if you should leave it that way as you go onward.
+~
+0 0 0
+D2
+~
+~
+0 0 11590
+D0
+~
+~
+0 0 11606
+S
+#11606
+The Back Hallway~
+  You have come to the end of the hallway. To the north you see a very
+large oaken door blocking your path. You wonder if the door will be open,
+and do you want to know what is on the other side of it? Yet still
+something makes you seem to want to go onward, and you do.....
+~
+0 0 0
+D2
+~
+~
+0 0 11605
+D0
+~
+~
+0 0 11607
+S
+#11607
+The Leaders Room~
+  As you walk past the door, you step into a very large room with the
+smell of death all about it. You scan around for a while and then notice
+a strange figure in the darkness. As you peer more closely, the figure
+emerges from the darkness and rushes toward you.
+~
+0 0 0
+D2
+~
+~
+0 0 11606
+S
+#11608
+A Winding Staircase~
+  Here the staircase seems to turn off once more into a hallway. This
+seems to be the end of the staircase as it goes down no longer. You have
+a bad feeling about this floor.The stench of death is even worse here.
+~
+0 0 0
+D4
+~
+~
+0 0 11580
+D0
+~
+~
+0 0 11609
+S
+#11609
+A Rank Hallway~
+  As soon as you walked away from the stairs and into the hallway you are
+hit by a rank smell of death. The stench is so foul you almost lose
+consciousness. All around you torches are still lit from what seems like
+the beginning of time.
+~
+0 0 0
+D2
+~
+~
+0 0 11608
+D0
+~
+~
+0 0 11610
+S
+#11610
+A Rank Hallway~
+  Still walking through the horrible smelling hallway, you see up ahead
+there is an opening. You wonder what might be ahead which  could create
+such a rank smell of death.
+~
+0 0 0
+D2
+~
+~
+0 0 11609
+D0
+~
+~
+0 0 11611
+S
+#11611
+The Catacombs~
+  You now know what the terrible smell of death was coming from. All
+about you is a huge Catacomb. Dead bodies lay all about and have been
+nicely placed  on shelves that are all over . The stench of this place is
+overwhelming. You want to just run away as fast as you can, but you
+don’t.
+~
+0 0 0
+D2
+~
+~
+0 0 11610
+D1
+~
+~
+0 0 11612
+D3
+~
+~
+0 0 11626
+S
+#11612
+The Catacombs~
+  As you walk through this strange place, you notice strange black
+human-like figures moving about. You see one of the many rows of dead
+shelves to the north, and the small hallway you are now in seems to go on
+for a while longer.
+~
+0 0 0
+D3
+~
+~
+0 0 11611
+D1
+~
+~
+0 0 11613
+D0
+~
+~
+0 0 11630
+S
+#11613
+The Catacombs~
+  As you walk through this strange place you notice strange black
+human-like figures moving about. You see one of the many rows of dead
+shelves to the north, and the small hallway you are now in seems to stop
+very suddenly and turn to the north.
+~
+0 0 0
+D3
+~
+~
+0 0 11612
+D0
+~
+~
+0 0 11614
+S
+#11614
+Along The Eastern Wall~
+  You now seem to be walking along the wall that's outside  the
+catacombs. Nothing here seems normal and everything seems evil. "What are
+those things?" you wonder.
+~
+0 0 0
+D2
+~
+~
+0 0 11613
+D0
+~
+~
+0 0 11615
+S
+#11615
+Along The Eastern Wall~
+  Walking along  you see may rows of corpses all about. All of the rows
+seem to be the same.  This whole place seems to be decorated in strange
+Egyptian runes.
+~
+0 0 0
+D2
+~
+~
+0 0 11614
+D0
+~
+~
+0 0 11616
+S
+#11616
+Along The Eastern Wall~
+  Now all of the rows and walls seem to look alike. Never before have you
+ever seem so many dead bodies. Torches still give an eerie glow, and your
+shadow is cast upon walls in a very unnatural way.
+~
+0 0 0
+D2
+~
+~
+0 0 11615
+D0
+~
+~
+0 0 11617
+S
+#11617
+The Back of The Catacombs~
+  You have followed the wall all the way to the back of the catacombs, or
+at least you think it is the back. The whole place is rank with the smell
+of rotting death. You feel you must get out of hear before you go mad.
+~
+0 0 0
+D2
+~
+~
+0 0 11616
+D3
+~
+~
+0 0 11618
+S
+#11618
+The Back of The Catacombs~
+  You can now see that this is actually the back of the catacombs. You
+see another rank smelling row of dead bodies nicely put on shelves. 
+~
+0 0 0
+D1
+~
+~
+0 0 11617
+D3
+~
+~
+0 0 11619
+S
+#11619
+A Small Staircase ~
+  You have walked into a small place where there seems to be a small
+staircase leading down. How far down does it go and where does it lead
+to? You don’t know. You only hope it's out of this horrible place.
+~
+0 0 0
+D1
+~
+~
+0 0 11618
+D3
+~
+~
+0 0 11620
+D5
+~
+~
+0 0 11635
+S
+#11620
+The Back of The Catacombs~
+  You can now see that this is actually the back of the catacombs. You
+see another rank smelling row of dead bodies nicely put on shelves. 
+~
+0 0 0
+D1
+~
+~
+0 0 11619
+D3
+~
+~
+0 0 11621
+S
+#11621
+A Large Tomb~
+  Before you is a huge tomb covered in jewels and made of gold. A huge
+human like figure is standing next to the tomb, guarding it. "What the?"
+you wonder. Suddenly it yells in a hideous voice "Intruder!", and heads
+toward you.
+~
+0 0 0
+D1
+~
+~
+0 0 11620
+D2
+~
+~
+0 0 11622
+S
+#11622
+Along The Western Wall~
+  Walking along the western wall,  mold and huge spider webs are covering
+it. The human like figures seem to be everywhere. You hear a whisper of
+something so evil you feel as if you are going to run in terror that
+instant.
+~
+0 0 0
+D2
+~
+~
+0 0 11623
+D0
+~
+~
+0 0 11621
+S
+#11623
+Along The Western Wall~
+  Walking along the western wall, you see mold and huge spider webs all
+along it. The human like figures seem to be everywhere. You hear a
+whisper of something so evil you feel as if you are going to run in
+terror that instant.
+~
+0 0 0
+D2
+~
+~
+0 0 11624
+D0
+~
+~
+0 0 11622
+S
+#11624
+Along The Western Wall~
+  You are walking along the wall on the outside of the catacombs. Nothing
+here seems normal and everything seems evil.  "What are those things?"
+you wonder.
+~
+0 0 0
+D2
+~
+~
+0 0 11625
+D0
+~
+~
+0 0 11623
+S
+#11625
+The Catacombs~
+  You continue your walk through this desolate place. There is an aura of
+evil everywhere,  and nothing lives here. Even the human figures you see
+almost know they are not living, as their whisper seems to wrench your
+soul.
+~
+0 0 0
+D0
+~
+~
+0 0 11624
+D1
+~
+~
+0 0 11626
+S
+#11626
+The Catacombs~
+  Never before have you seen so many dead bodies. This place must have
+been the burial site for an entire city! Why is it down here and where
+did it come from? You ponder for quite some time and still are no closer
+to an answer.
+~
+0 0 0
+D3
+~
+~
+0 0 11625
+D1
+~
+~
+0 0 11611
+D0
+~
+~
+0 0 11627
+S
+#11627
+A Row of Tombs~
+  As you walk down a small hall made of shelves containing dead bodies,
+you stumble on something strange. As you look at it, it seems to be a
+small skull. The skull definitely isn’t human, and considering that all
+the corpses here appear to be human, that scares you.
+~
+0 0 0
+D2
+~
+~
+0 0 11626
+D0
+~
+~
+0 0 11628
+S
+#11628
+A Row of Tombs~
+  From what you can tell there are thousands of bodies laying all about
+on shelves. The things which you see must be from something that happened
+to this place long ago.
+~
+0 0 0
+D2
+~
+~
+0 0 11627
+D0
+~
+~
+0 0 11629
+S
+#11629
+A Row of Tombs~
+  This row seems to end up ahead. You are thankful somehow and are not
+sure why, but you are. Perhaps it is because of the closed up area or the
+whispers you hear. Either way you want it to end.
+~
+0 0 0
+D2
+~
+~
+0 0 11628
+D0
+~
+~
+0 0 11620
+S
+#11630
+A Row of Tombs~
+  All along the walls of this place are shelves with bodies placed neatly
+on them. The humanoid things you see all about must have been the result
+of some  horrible tragedy that happened to this place. You  do not know
+not what it was, but you hope it doesn’t happen to you.
+~
+0 0 0
+D2
+~
+~
+0 0 11612
+D0
+~
+~
+0 0 11631
+S
+#11631
+A Row of Tombs~
+  This place seems just like the rest of the catacomb, bodies inside the
+walls, torches lit giving a strange glow to the whole place.
+~
+0 0 0
+D0
+~
+~
+0 0 11632
+D2
+~
+~
+0 0 11630
+S
+#11632
+A Row of Tombs~
+  This place is terrible. Your only company is death, at least the Ankheg
+were alive. Here there is nothing but the silent whispers of coming doom.
+~
+0 0 0
+D2
+~
+~
+0 0 11631
+D0
+~
+~
+0 0 11618
+S
+#11633
+A Small Stairway~
+  Here the stairway ends and it only leads back up. You still wonder who
+made all of this, but are unable to think of any kind of answer.
+~
+0 0 0
+D1
+~
+~
+0 0 11623
+D4
+~
+~
+0 0 11604
+S
+#11634
+A Small Stairway~
+  Here the stairway ends, and it only leads back up. You still wonder who
+made all this, but are unable to think of any kind of answer.
+~
+0 0 0
+D3
+~
+~
+0 0 11615
+D4
+~
+~
+0 0 11603
+S
+#11635
+At The Base of The Stairs~
+  After walking down about 30 feet you reach the bottom. Now looking
+about, you spot a door about 50 feet to the north. Since there’s no place
+else for you  to go, you walk onward.
+~
+0 0 0
+D0
+~
+~
+0 0 11636
+D4
+~
+~
+0 0 11619
+S
+#11636
+The Entrance~
+  You now seem to be at the entrance of the catacombs. A large golden
+door blocks your way north. This room is better lit. Torches line the
+wall in an almost ceremonial way. The door is covered with strange runes
+of magical origin. This place was to never be found, yet you seem to have
+been the unfortunate one to do so. 
+~
+0 0 0
+D2
+~
+~
+0 0 11635
+S
+#ZONE
+#11578
+The Crypt~
+11636 30 2
+* AUTHOR: Jason Malcolm  Character= Cerberus        -the devoted one               cerberus@iag.net
+M 0     11582     1     11617    leader wraith
+G 1     11581     20          bleeder
+M 0     11580     21     11617    wraith 
+M 0     11580     21     11620    wraith
+M 0     11580     21     11613    wraith
+M 0     11580     21     11612    wraith
+M 0     11580     21     11626    wraith
+M 0     11580     21     11623    wraith
+M 0     11580     21     11629    wraith
+M 0     11580     21     11630    wraith
+M 0     11580     21     11611    wraith
+M 0     11580     21     11616    wraith
+M 0     11580     21     11619    wraith
+M 0     11580     21     11624    wraith
+M 0     11581     1     11621    mummy
+G 1     11579     1          Medallion
+M 0     11578     20     11592    wight
+M 0     11578     20     11590    wight
+M 0     11578     20     11588    wight
+M 0     11578     20     11586    wight
+M 0     11578     20     11594    wight
+M 0     11578     20     11601    wight
+M 0     11578     20     11605    wight
+M 0     11578     20     11585    wight
+M 0     11578     20     11596    wight
+M 0     11578     20     11583    wight
+M 0     11578     20     11606    wight
+M 0     11578     20     11606    wight
+M 0     11579     1     11607    wight leader
+E 1     11578     10     16    thunderclap
+X 0     11580     11598
+O 0     11580     99     11598    book
+S

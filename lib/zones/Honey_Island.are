@@ -280,8 +280,8 @@ L
 #ROOMS
 #10285
 Ground turns swampy~
-  The ground has started to become mushy and squishes when you walk.
-Mud starts to suck on your boots as you plod along the path.
+The ground has started to become mushy and squishes when you walk.  Mud
+starts to suck on your boots as you plod along the path.
 ~
 0 1 3
 D3
@@ -295,9 +295,7 @@ D2
 S
 #10286
 Honey Island Swamp~
-  You have wandered into the Honey Island Swamp.  Rumor has it that
-this swamp contains a monster, but no one who has seen it has
-survived.
+  You have wandered into the Honey Island Swamp.  Rumor has it that this swamp contains a monster, but no one who has seen it has survived.
 ~
 0 1 3
 D1
@@ -311,9 +309,7 @@ D2
 S
 #10287
 Honey Island Swamp~
-  The swamp is filled with the noises of many critters and a plethora
-of insects.  You think you hear a faint squishing noise, like that of
-something big walking through the swamp.....
+  The swamp is filled with the noises of many critters and a plethora of insects.  You think you hear a faint squishing noise, like that of something big walking through the swamp.....
 ~
 0 1 3
 D0
@@ -335,9 +331,7 @@ D2
 S
 #10288
 Honey Island Swamp~
-  The swamp is filled with the noises of many critters and a plethora
-of insects.  You think you hear a faint squishing noise, like that of
-something big walking through the swamp.....
+  The swamp is filled with the noises of many critters and a plethora of insects.  You think you hear a faint squishing noise, like that of something big walking through the swamp.....
 ~
 0 1 3
 D3
@@ -347,9 +341,7 @@ D3
 S
 #10289
 Honey Island Swamp~
-  The swamp is filled with the noises of many critters and a plethora
-of insects.  You think you hear a faint squishing noise, like that of
-something big walking through the swamp.....
+  The swamp is filled with the noises of many critters and a plethora of insects.  You think you hear a faint squishing noise, like that of something big walking through the swamp.....
 ~
 0 1 3
 D1
@@ -371,9 +363,7 @@ D0
 S
 #10290
 Honey Island Swamp~
-  The swamp is filled with the noises of many critters and a plethora
-of insects.  You think you hear a faint squishing noise, like that of
-something big walking through the swamp.....
+  The swamp is filled with the noises of many critters and a plethora of insects.  You think you hear a faint squishing noise, like that of something big walking through the swamp.....
 ~
 0 1 3
 D0
@@ -391,9 +381,7 @@ D1
 S
 #10291
 Honey Island Swamp~
-  The swamp is filled with the noises of many critters and a plethora
-of insects.  You think you hear a faint squishing noise, like that of
-something big walking through the swamp.....
+  The swamp is filled with the noises of many critters and a plethora of insects.  You think you hear a faint squishing noise, like that of something big walking through the swamp.....
 ~
 0 1 3
 D1
@@ -415,9 +403,7 @@ D3
 S
 #10292
 Honey Island Swamp~
-  The swamp is filled with the noises of many critters and a plethora
-of insects.  You think you hear a faint squishing noise, like that of
-something big walking through the swamp.....
+  The swamp is filled with the noises of many critters and a plethora of insects.  You think you hear a faint squishing noise, like that of something big walking through the swamp.....
 ~
 0 1 3
 D1
@@ -439,9 +425,7 @@ D2
 S
 #10293
 Honey Island Swamp~
-  The swamp is filled with the noises of many critters and a plethora
-of insects.  You think you hear a faint squishing noise, like that of
-something big walking through the swamp.....
+  The swamp is filled with the noises of many critters and a plethora of insects.  You think you hear a faint squishing noise, like that of something big walking through the swamp.....
 ~
 0 1 3
 D0
@@ -463,9 +447,7 @@ D2
 S
 #10294
 Swampy Edifice~
-  Before you stands a large tomb like structure.  It is covered in
-moss and lichen.  A gnarled wooden door hangs on rusty hinges.  A foul
-odor creeps around the door frame.
+  Before you stands a large tomb like structure.  It is covered in moss and lichen.  A gnarled wooden door hangs on rusty hinges.  A foul odor creeps around the door frame.
 ~
 0 5 3
 D1
@@ -479,10 +461,7 @@ D3
 S
 #10295
 Inside the edifice~
-  You stand inside the moldy edifice.  Brackish water drips forlornly
-from a cracked ceiling.  The stench you smelled outside looms ever
-thickening from the yawning portal of stairs leading down into the
-cold, dark ground.
+  You stand inside the moldy edifice.  Brackish water drips forlornly from a cracked ceiling.  The stench you smelled outside looms ever thickening from the yawning portal of stairs leading down into the cold, dark ground.
 ~
 0 1 0
 D1
@@ -496,10 +475,7 @@ D5
 S
 #10296
 At the bottom of the stairs~
-  The foul odor has destroyed your sense of smell.  Your nose has
-steadfastly refused to smell anything else.  The general condition of
-the walls and ceiling remains unchanged.  They are covered by mildew
-and assorted other nasty things.
+  The foul odor has destroyed your sense of smell.  Your nose has steadfastly refused to smell anything else.  The general condition of the walls and ceiling remains unchanged.  They are covered by mildew and assorted other nasty things.
 ~
 0 1 0
 D4
@@ -513,8 +489,7 @@ D3
 S
 #10297
 Moldy Tunnel~
-  A moldy tunnel leads you deeper into this incredibly foul pit.  You
-start to wonder if perhaps going home would be a good idea.
+  A moldy tunnel leads you deeper into this incredibly foul pit.  You start to wonder if perhaps going home would be a good idea.
 ~
 0 1 0
 D1
@@ -528,10 +503,7 @@ D3
 S
 #10298
 Watery Intersection~
-  You have reached an intersection in the run down hell hole you are
-tramping through.  The watery tunnel runs north and south, while the
-tunnel you are in runs west and east.  There seems to be some sort of
-noise coming from the north.
+  You have reached an intersection in the run down hell hole you are tramping through.  The watery tunnel runs north and south, while the tunnel you are in runs west and east.  There seems to be some sort of noise coming from the north.
 ~
 0 1 0
 D1
@@ -553,8 +525,7 @@ D2
 S
 #10299
 Watery Tunnel~
-  Wading knee deep in water, your legs start to grow numb.  There is a
-soft blue glow coming from around a corner ahead.
+  Wading knee deep in water, your legs start to grow numb.  There is a soft blue glow coming from around a corner ahead.
 ~
 0 1 0
 D2
@@ -568,8 +539,7 @@ D0
 S
 #10300
 Bend in the Tunnel~
-  Here the watery tunnel takes a plunge downward towards the west.
-The water starts to move faster.  The glow is much brighter up ahead.
+  Here the watery tunnel takes a plunge downward towards the west.  The water starts to move faster.  The glow is much brighter up ahead.
 ~
 0 1 0
 D2
@@ -583,22 +553,24 @@ D3
 S
 #10301
 A Grimy Lair~
-  You stand in a dead end.  The water flows out underneath the west
-wall.  Half of the room is dry, and seems to be where something has a
-bed.  Although your nose still is not functioning, you can almost see
-the odor in this room. The walls glow weirdly.
+You stand in a dead end.  The water flows out underneath the west wall. 
+Half of the room is dry, and seems to be where something has a bed. 
+Although your nose still is not functioning, you can almost see the odor
+in this room. The walls glow weirdly.
 ~
 0 0 0
 D1
 ~
 ~
 0 0 10300
+D3
+~
+~
+0 0 11509
 S
 #10302
 A Downward Tunnel~
-  The tunnel has taken a turn for the worse as it slants downwards.
-You hear a faint hissing not unlike that of gas escaping from a
-balloon.
+  The tunnel has taken a turn for the worse as it slants downwards.  You hear a faint hissing not unlike that of gas escaping from a balloon.
 ~
 0 1 0
 D1
@@ -612,9 +584,7 @@ D5
 S
 #10303
 A bend in the Tunnel~
-  The tunnel takes an abrupt turn towards the north here.  To your
-exquisite surprise, large balls of glowing gas light your way.  When
-you try to touch them, they move out of your way.
+  The tunnel takes an abrupt turn towards the north here.  To your exquisite surprise, large balls of glowing gas light  your way.  When you try to touch them, they move out of your way.
 ~
 0 0 0
 D4
@@ -628,10 +598,7 @@ D0
 S
 #10304
 Small Cavern~
-  You emerge from the tunnel into a small cavern filled with the
-multi-colored balls of light.  They seem to actually be playing a game
-of chase.  Stalagmites and Stalactites protrude from the floor and
-ceiling, making progress across the cavern slow.
+  You emerge from the tunnel into a small cavern filled with the multi-colored balls of light.  They seem to actually be playing a game of chase.  Stalagmites and Stalactites protrude from the floor and ceiling, making progress across the cavern slow.
 ~
 0 0 0
 D2
@@ -663,8 +630,7 @@ D0
 S
 #10306
 Tunnel Filled with Light~
-  This tunnel is filled with a brilliant light.  It seems to be coming
-from up ahead.
+  This tunnel is filled with a brilliant light.  It seems to be coming from up ahead.
 ~
 0 0 0
 D2
@@ -678,10 +644,15 @@ D0
 S
 #10307
 A Really Big Cavern~
-  You have just stepped into a truly gigantic cavern.  Hundreds of
-balls of light fly through this cavern.  You notice that this cavern
-is a perfect half-sphere.  In the middle of the cavern you see a huge
-glowing ball.  It must be twenty feet in diameter.
+  You have just stepped into a truly gigantic cavern.  Hundreds of balls of light fly through this cavern.  You notice that this cavern is a perfect half-sphere.  In the middle of the cavern you see a huge glowing ball.  It must be twenty feet in diameter
+
+
+
+
+
+
+
+.
 ~
 0 0 0
 D2
@@ -703,8 +674,7 @@ D0
 S
 #10308
 Big Cavern~
-  You were warned.  This is the grand daddy of all caverns.  You are
-now approaching the side of the cavern.
+  You were warned.  This is the grand daddy of all caverns.  You are now approaching the side of the cavern.
 ~
 0 0 0
 D1
@@ -718,8 +688,7 @@ D0
 S
 #10309
 Big Cavern~
-  You were warned.  This is the grand daddy of all caverns.  You are
-now approaching the side of the cavern.
+  You were warned.  This is the grand daddy of all caverns.  You are now approaching the side of the cavern.
 ~
 0 0 0
 D3
@@ -733,9 +702,7 @@ D0
 S
 #10310
 Big Cavern~
-  You are at the far east side of this cavern.  The huge ball of light
-is to the west.  You notice the small balls of light occasionally
-merge with the huge ball.
+  You are at the far east side of this cavern.  The huge ball of light is to the west.  You notice the small balls of light occasionally merge with the huge ball.
 ~
 0 0 0
 D2
@@ -749,8 +716,7 @@ D3
 S
 #10311
 Huge Ball~
-  In this room is a truly huge ball of light.  It seems to do nothing
-but float about ten feet off the ground.  It slowly bobs up and down.
+  In this room is a truly huge ball of light.  It seems to do nothing but float about ten feet off the ground.  It slowly bobs up and down.
 ~
 0 0 0
 D2
@@ -768,9 +734,7 @@ D3
 S
 #10312
 Big Cavern~
-  You are at the far west side of this cavern.  The huge ball of light
-is to the east.  You notice the small balls of light occasionally
-merge with the huge ball.
+  You are at the far west side of this cavern.  The huge ball of light is to the east.  You notice the small balls of light occasionally merge with the huge ball.
 ~
 0 0 0
 D2
@@ -784,8 +748,7 @@ D1
 S
 #10313
 Watery Tunnel~
-  This tunnel leads uphill.  Your entire body trembles at the thought
-of being out of this mud hole.
+  This tunnel leads uphill.  Your entire body trembles at the thought of being out of this mud hole.
 ~
 0 1 0
 D0
@@ -799,9 +762,7 @@ D2
 S
 #10314
 Underground Lake~
-  Well, you have discovered the source of the water running down the
-tunnel.  The lake is overflowing its walls and draining off down this
-tunnel.  The east wall looks like it caved in recently.
+  Well, you have discovered the source of the water running down the tunnel.  The lake is overflowing its walls and draining off down this tunnel.  The east wall looks like it caved in recently.
 ~
 0 1 0
 D0
@@ -815,10 +776,7 @@ D1
 S
 #10315
 Cave In~
-  You see a plethora of small footprints mixed with really big
-footprints leading up and over the cave in.  After close scrutiny, you
-decide this is no cave in, but rather a purposeful dam.  It appears
-the lake once drained this direction.
+  You see a plethora of small footprints mixed with really big footprints leading up and over the cave in.  After close scrutiny, you decide this is no cave in, but rather a purposeful dam.  It appears the lake once drained this direction.
 ~
 0 1 0
 D3
@@ -832,9 +790,7 @@ D4
 S
 #10316
 On Top of the Dam~
-  You stand on top of the dam.  You do not know who made it, but it
-does seem to be well made.  Both size footprints continue down the
-other side of the dam and towards the east.
+  You stand on top of the dam.  You do not know who made it, but it does seem to be well made.  Both size footprints continue down the other side of the dam and towards the east.
 ~
 0 1 0
 D5
@@ -848,10 +804,7 @@ D1
 S
 #10317
 Other Side of Dam~
-  You see a bend in the tunnel up ahead.  This tunnel seems to be well
-made, with smooth walls.  The footprints disappear as they cross the
-rock floor of the tunnel.  The dam is too steep to climb from this
-side.
+  You see a bend in the tunnel up ahead.  This tunnel seems to be well made, with smooth walls.  The footprints disappear as they cross the rock floor of the tunnel.  The dam is too steep to climb from this side.
 ~
 0 261 0 0
 D1
@@ -861,9 +814,7 @@ D1
 S
 #10318
 Bend in Tunnel~
-  As the tunnel takes a bend to the north, it becomes increasingly
-obvious this tunnel is artificial.  Torch light plays along the walls
-ahead.
+  As the tunnel takes a bend to the north, it becomes increasingly obvious this tunnel is artificial.  Torch light plays along the walls ahead.
 ~
 0 1 0
 D3
@@ -877,9 +828,7 @@ D0
 S
 #10319
 Goblin Tunnels~
-  You are in a series of well lit tunnels.  Goblins trot by you,
-oblivious to your presence.  They seem to be very agitated about
-something.
+  You are in a series of well lit tunnels.  Goblins trot by you, oblivious to your presence.  They seem to be very agitated about something.
 ~
 0 0 0
 D2
@@ -893,9 +842,7 @@ D0
 S
 #10320
 Goblin Tunnels~
-  You are in a series of well lit tunnels.  Goblins trot by you,
-oblivious to your presence.  They seem to be very agitated about
-something.
+  You are in a series of well lit tunnels.  Goblins trot by you, oblivious to your presence.  They seem to be very agitated about something.
 ~
 0 0 0
 D2
@@ -913,9 +860,7 @@ D3
 S
 #10321
 Goblin Tunnels~
-  You are in a series of well lit tunnels.  Goblins trot by you,
-oblivious to your presence.  They seem to be very agitated about
-something.
+  You are in a series of well lit tunnels.  Goblins trot by you, oblivious to your presence.  They seem to be very agitated about something.
 ~
 0 0 0
 D2
@@ -937,9 +882,7 @@ D0
 S
 #10322
 Goblin Home~
-  This home consists of a small cave carved out of the rock.  It is a
-cozy little home, and well designed.  Everything you might expect in a
-regular house is here.
+  This home consists of a small cave carved out of the rock.  It is a cozy little home, and well designed.  Everything you might expect in a regular house is here.
 ~
 0 0 0
 D1
@@ -949,9 +892,7 @@ D1
 S
 #10323
 Goblin Home~
-  This home consists of a small cave carved out of the rock.  It is a
-cozy little home, and well designed.  Everything you might expect in a
-regular house is here.
+  This home consists of a small cave carved out of the rock.  It is a cozy little home, and well designed.  Everything you might expect in a regular house is here.
 ~
 0 0 0
 D3
@@ -961,9 +902,7 @@ D3
 S
 #10324
 Goblin Home~
-  This home consists of a small cave carved out of the rock.  It is a
-cozy little home, and well designed.  Everything you might expect in a
-regular house is here.
+  This home consists of a small cave carved out of the rock.  It is a cozy little home, and well designed.  Everything you might expect in a regular house is here.
 ~
 0 0 0
 D1
@@ -973,9 +912,7 @@ D1
 S
 #10325
 Goblin Tunnels~
-  You are in a series of well lit tunnels.  Goblins trot by you,
-oblivious to your presence.  They seem to be very agitated about
-something.
+  You are in a series of well lit tunnels.  Goblins trot by you, oblivious to your presence.  They seem to be very agitated about something.
 ~
 0 0 0
 D2
@@ -993,9 +930,7 @@ D1
 S
 #10326
 Goblin Home~
-  This home consists of a small cave carved out of the rock.  It is a
-cozy little home, and well designed.  Everything you might expect in a
-regular house is here.
+  This home consists of a small cave carved out of the rock.  It is a cozy little home, and well designed.  Everything you might expect in a regular house is here.
 ~
 0 0 0
 D1
@@ -1005,9 +940,7 @@ D1
 S
 #10327
 Goblin Tunnels~
-  You are in a series of well lit tunnels.  Goblins trot by you,
-oblivious to your presence.  They seem to be very agitated about
-something.
+  You are in a series of well lit tunnels.  Goblins trot by you, oblivious to your presence.  They seem to be very agitated about something.
 ~
 0 0 0
 D3
@@ -1021,9 +954,7 @@ D2
 S
 #10328
 Goblin Tunnels~
-  You are in a series of well lit tunnels.  Goblins trot by you,
-oblivious to your presence.  They seem to be very agitated about
-something.
+  You are in a series of well lit tunnels.  Goblins trot by you, oblivious to your presence.  They seem to be very agitated about something.
 ~
 0 0 0
 D0
@@ -1037,9 +968,7 @@ D1
 S
 #10329
 Goblin Tunnels~
-  You are in a series of well lit tunnels.  Goblins trot by you,
-oblivious to your presence.  They seem to be very agitated about
-something.
+  You are in a series of well lit tunnels.  Goblins trot by you, oblivious to your presence.  They seem to be very agitated about something.
 ~
 0 0 0
 D3
@@ -1057,9 +986,7 @@ D2
 S
 #10330
 Goblin Armory~
-  Goblins are here, frantically trying to arm themselves.  After
-grabbing a sword they rush off in a panic.  You wonder what has gotten
-them into such an uproar.
+  Goblins are here, frantically trying to arm themselves.  After grabbing a sword they rush off in a panic.  You wonder what has gotten them into such an uproar.
 ~
 0 0 0
 D2
@@ -1069,9 +996,7 @@ D2
 S
 #10331
 Goblin Cavern~
-  There is a terrible fight in progress here.  A mass of goblins are
-trying to hold off a truly horrendous creature.  Unfortunately for the
-goblins, they seem to be losing.
+  There is a terrible fight in progress here.  A mass of goblins are trying to hold off a truly horrendous creature.  Unfortunately for the goblins, they seem to be losing.
 ~
 0 0 0
 D0
@@ -1162,7 +1087,7 @@ M 0     10287     10     10310    red balls
 M 0     10285     10     10311    green balls
 M 0     10287     10     10311    red balls
 M 0     10288     10     10311    blue balls (please, no obscene jokes...)
-M 0     10289      1     10311    big huge orange ball
+M 0     10289     2     10311    big huge orange ball
 *
 M 0     10285     10     10312    green balls
 M 0     10286     10     10312    yellow balls
@@ -1171,7 +1096,6 @@ M 0     10287     10     10312    red balls
 *                      Load goblins
 M 0     10293     4     10322    goblin woman
 M 0     10294     8     10322    goblin child
-
 M 0     10293     4     10323    goblin woman
 M 0     10294     4     10323    goblin child
 M 0     10293     4     10324    goblin woman

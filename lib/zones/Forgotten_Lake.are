@@ -1,0 +1,886 @@
+#MOBILES
+#11654
+dragon deep mother~
+The mother Deep Dragon ~
+A huge maroon colored dragon stands here.
+~
+This enormous specimen of dragon stands to be about the size of a couple
+of houses.
+~
+37748832 33554432 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 35000 0 24
+7 7 2
+S
+
+~
+F
+
+~
+#11655
+dragon deep ~
+A Deep Dragon~
+A rather large looking Deep Dragon stands here.
+~
+It's about the size of a house and looks as if it could easily destroy
+quit a few.
+~
+64 33554432 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 25000 0 24
+7 7 1
+S
+
+~
+F
+
+~
+#11656
+small deep dragon~
+A small Deep Dragon~
+A small Deep Dragon is here.
+~
+This Dragon appears to be about 30 feet long, and even though it is the
+smallest of the group, it looks to be able to put up a big fight.
+~
+64 33554432 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 10000 0 24
+7 7 0
+S
+
+~
+F
+
+~
+#11657
+hero slave~
+an enslaved hero~
+An enslaved hero works his heart out here.
+~
+This poor Hero seems to have once been a great explorer, but now seems to
+be just another slave for the Aboleths.
+~
+64 4521984 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+0 0
+7 7 1
+S
+
+~
+F
+
+~
+#11658
+female slave~
+a female slave~
+A female slave works here.
+~
+This poor person has fallen victim to these creatures, and now it seems
+she must serve them forever.
+~
+64 65792 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+0 0
+7 7 2
+S
+
+~
+F
+
+~
+#11659
+young slave~
+A young slave~
+A young slave works here.
+~
+This poor person seems to only be about 20 years old, yet it seems they
+must now devote their lives to these creatures.
+~
+64 65792 0 A 3
+35 -14 -14 35d8+816 4d8+17
+0 0
+7 7 1
+S
+
+~
+F
+
+~
+#11660
+aboleth fish~
+an Aboleth~
+A strange fish-like creature swims about here, guiding slaves about.
+~
+This fish-like creature is about 20 foot long and seems to be shrouded in a
+cloud of musk.
+~
+96 98304 0 A 4
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 11
+7 7 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#11654
+sword shadow hawk~
+Shadow Hawk~
+Before you hovers a massive black-bladed sword burning with a blue flame.
+~
+use~
+5 33554501 8193 2684355160
+0 8 8 3
+20 100000 40000
+A
+40 3
+A
+1 2
+A
+30 24
+A
+5 -1
+L
+70
+#11655
+treasure gold huge~
+A Huge Treasure~
+A huge treasure is here.
+~
+use~
+20 0 1 0
+100000 0 0 0
+0 0 0
+#11656
+tentacle~
+Huge tentacles~
+Before you lay the dangerous tentacles of an Aboleth.
+~
+use~
+5 16 8193 3770679296
+0 6 8 10
+0 0 0
+A
+19 28
+A
+30 7
+#ROOMS
+#11654
+A Large Cave~
+  After passing the huge golden door, you have entered into a large cave.
+The cave itself is ancient. The walls are solid and firm. This cave seems
+to have been dug by some type of digging equipment since the scratches
+and gash marks on the wall don’t appear natural.
+~
+0 8 0
+D0
+~
+north~
+0 0 11655
+S
+#11655
+A Large Cave~
+  The cave seems to go on for quite some time. You see in the distance a
+strange glowing light that lights the cave you are in now. You believe
+that the cave was dug by whatever race made the Crypt. Perhaps it was
+some sort of burial for the entire city.
+~
+0 8 0
+D2
+~
+~
+0 0 11654
+D0
+~
+~
+0 0 11656
+S
+#11656
+A Large Cave Turns~
+  Here the huge cave seems to curves to the east. You still see a large
+glow coming from somewhere in the cave. Perhaps if you explore further
+you will unlock the mystery of the strange glowing light.
+~
+0 8 0
+D2
+~
+~
+0 0 11655
+D1
+~
+~
+0 0 11657
+S
+#11657
+A Large Cave Turns~
+  Here the cave turns back to the north once again. The light in which
+you see grows more intense with every step. The light brightens your
+entire view. Even the torchlight you were finally getting used to did not
+brighten the area as much as this does.
+~
+0 8 0
+D3
+~
+~
+0 0 11656
+D0
+~
+~
+0 0 11658
+S
+#11658
+On A Large Cliff~
+  Walking through the cave you come to a sudden stop since there is no
+footing below you. You stand at the base of a large cliff, and  below you
+there is a huge underground lake. The lake shines with the mysterious
+glow you have seen all throughout the caves. 
+~
+0 8 0
+D2
+~
+~
+0 0 11657
+D1
+~
+~
+0 0 11659
+S
+#11659
+The Cliff Along The Lake~
+  The cliff seems to go down and around the left side of the lake. The
+lake's erie glow makes you shiver. The Cavern, in which this lake sets,
+is enormous. There is a small layer of fog above you, which  intensifies
+the shine of the lake. "Why does it shine so?" you wonder. Silence is
+your only answer.
+~
+0 8 0
+D3
+~
+~
+0 0 11658
+D1
+~
+~
+0 0 11660
+S
+#11660
+Along The Cliff~
+  As you walk along the cliff you notice it turns to the north to follow
+the outside of the cavern. About 40 feel below you is the strange
+shimmering lake. The cliff seems to always have a downward slope. At this
+rate you feel you will be at the bottom very soon.
+~
+0 8 0
+D3
+~
+~
+0 0 11659
+D0
+~
+~
+0 0 11661
+S
+#11661
+West side of The Cliff~
+  You now stand at the western side of the cavern. Here the trail leads
+to the north, and it still seems to have a downward slope. The lake,
+which is below you, still shimmers with a glowing light. You take a small
+glance at it and notice something move within it. "What was that?" you
+wonder, and hope to never see it again.
+~
+0 8 0
+D2
+~
+~
+0 0 11660
+D0
+~
+~
+0 0 11662
+S
+#11662
+The Cliff Turns~
+  As you walk along, glancing about, your footing gives! You realize you
+weren't watching where you were going. Struggling to catch something to
+save yourself as you fall, you just manage to catch the edge of the
+cliff. You pull yourself back up to safety. As you look around again to
+see what happened, you notice that the cliff turned rather suddenly to
+the east.
+~
+0 8 0
+D2
+~
+~
+0 0 11661
+D1
+~
+~
+0 0 11663
+S
+#11663
+The Cliff Turns~
+  Now the cliff turns once again back to the north. You look down, and
+notice the lake is only about 15 feet below you. As you glance about
+more, you notice that the path you are following stops up ahead and turns
+towards the lake, going over the lake, and finally reaches the other
+side.
+~
+0 8 0
+D3
+~
+~
+0 0 11662
+D0
+~
+~
+0 0 11664
+S
+#11664
+The Cliff Stops~
+  Here the cliff path, which you have been following for some time, has
+finally stopped. It seems to be one foot above the lake. It joins a small
+path which leads west across the lake. 
+~
+0 8 0
+D2
+~
+~
+0 0 11663
+D3
+~
+~
+0 0 11665
+S
+#11665
+A small Path Across The Lake~
+  You walk awhile on the path, which goes towards the center of the lake;
+and  start to cross over it. The lake is only a foot below you now. You
+feel you could jump into it if you wished, but why would you ever want to
+do that? The shimmer from the lake is more intense here than anywheres
+you have been before.
+~
+0 8 0
+D1
+~
+~
+0 0 11664
+D2
+~
+~
+0 0 11666
+S
+#11666
+The Path Curves~
+  Here the path across the lake takes its normal turn going straight
+west. It looks as though it should be an easy way across, yet something
+does not feel right. As soon as you think this, a huge tentacle flies
+from the water and vanishes in the same instant as it arose. 
+~
+0 8 0
+D0
+~
+~
+0 0 11665
+D3
+~
+~
+0 0 11667
+S
+#11667
+The Path Across The Lake~
+  As you walk along, you take note of small step-like ledges leading into
+the water. You think here, if any, would be the best place to go down
+into the lake, but after seeing that tentacle fly from it you may not
+want to. Perhaps you should just continue on your original course.
+~
+0 8 0
+D1
+~
+~
+0 0 11666
+D3
+~
+~
+0 0 11668
+D5
+~
+~
+0 0 11681
+S
+#11668
+The Path Across The Lake~
+  Continuing onward you see up ahead the end of this path. A feeling of
+relief hits you and you can't wait to get across before something bad
+happens.
+~
+0 8 0
+D1
+~
+~
+0 0 11667
+D3
+~
+~
+0 0 11669
+S
+#11669
+The Path Ends~
+  Here the path across the lake ends and turns northward along the cavern
+wall once more. Carefully looking northward, you see far away a strange
+cave. You cannot resist the mystery it holds and decide to go onward to
+see what is in it.
+~
+0 8 0
+D1
+~
+~
+0 0 11668
+D0
+~
+~
+0 0 11670
+S
+#11670
+Northward Cavern Wall~
+  You travel along the cavern wall heading northward. As you look about
+you notice that the lake is not nearly as deep here as it was on the
+other side. "Strange",  you think as you look into the lake and notice a
+bunch of bubbles which swirl up from the bottom. This, from what you can
+tell, is a spring, and would probably be the reason for this strange
+lake.
+~
+0 8 0
+D2
+~
+~
+0 0 11669
+D0
+~
+~
+0 0 11671
+S
+#11671
+The Mouth of A Huge Cave~
+  Before you is a huge cave which is about 60 feet tall. "What could have
+made such a cave?" you wonder. As you peer into the cave you notice that
+the lake's shimmering glow does not brighten it at all.
+~
+0 8 0
+D2
+~
+~
+0 0 11670
+D3
+~
+~
+0 0 11672
+S
+#11672
+Inside The Cave~
+  Now that you are inside the cave you notice that it is very dark. The
+cave seems to fork both west and south. It smells of rank death,  and
+there must be rotting corpses lying about. Perhaps you should turn back
+in hopes not to become one.
+~
+0 8 0
+D1
+~
+~
+0 0 11671
+D3
+~
+~
+0 0 11673
+D2
+~
+~
+0 0 11675
+S
+#11673
+Westward Cave~
+  This cave smells of dragon. You can tell they are all about you, small
+ones and large ones. Everyone one of them seems to see you as dinner. You
+feel it may be best to leave now... Hopefully you can.
+~
+0 8 0
+D1
+~
+~
+0 0 11672
+D3
+~
+~
+0 0 11674
+S
+#11674
+The Cave Ends~
+  You have come to the end of the cave and have found a nest.  In front
+of you is a ferocious maroon colored dragon. She's probably the mother of
+this group of newly hatched dragons and she doesn't look very happy to
+see you....
+~
+0 8 0
+D1
+~
+~
+0 0 11673
+D3
+~
+~
+11 0 11679
+S
+#11675
+A Large Cave~
+  Here many maroon colored dragons of all sizes walk about. All of them
+seem to want you for dinner. Perhaps this was a big mistake coming in
+here. I wonder if it's a mistake you can even fix.
+~
+0 8 0
+D0
+~
+~
+0 0 11672
+D3
+~
+~
+0 0 11676
+D2
+~
+~
+0 0 11677
+S
+#11676
+A Large Cave~
+  Strange maroon colored dragons walk all about here. You  have found a
+large nest. What are these creatures doing here? Better yet, what are you
+doing here?" Suddenly you shiver and feel that leaving while you can
+would probably be best.
+~
+0 8 0
+D1
+~
+~
+0 0 11675
+S
+#11677
+Turn In The Cave~
+  Here the cave seems to take a rather sudden turn to the west. The cave
+to the west is smaller yet, but still huge in size. The cave is about 40
+feet high.
+~
+0 8 0
+D0
+~
+~
+0 0 11675
+D3
+~
+~
+0 0 11678
+S
+#11678
+The Cave Ends~
+  As you walk through the cave you almost walk right into the wall since
+the cave seems to have ended. Rotting corpses of humans and other things
+lie all about. The smell makes you want to vomit on the spot.
+~
+0 8 0
+D1
+~
+~
+0 0 11677
+S
+#11679
+A Secret Entrance~
+  You have stumbled onto the Deep Dragon's horde! All around you is
+treasure unimaginable. Gold reaches almost to the ceiling. The treasure
+itself gives off enormous light.
+~
+0 12 0
+D1
+~
+~
+3 0 11674
+D0
+~
+~
+11 0 11680
+S
+#11680
+Another Secret~
+  You have stumbled onto another secret of the Deep Dragon's. This place
+is strange. The only thing here is a single sword hovering above a pillar
+of silver. "Why such a secret for one sword?" you wonder. The sword
+itself gives off a strange and unholy glow.
+~
+0 12 0
+D2
+~
+~
+0 0 11679
+S
+#11681
+Under The Lake~
+  As you step into the water you can see that the water is fairly clear.
+The strange shimmer of the lake surrounds you making it fairly well lit
+down here. Strangely though, there is nothing around you, not even a
+fish. Nothing seems to live in this lake.
+~
+0 8 9 0 0
+D2
+~
+~
+0 0 11682
+D4
+~
+~
+0 0 11667
+S
+#11682
+Under The Lake~
+  As you move slowly about in the water, you catch a glance of something
+before it disappears. You didn’t get a good look at it, but it sure was
+big. Could it be the thing you saw earlier? You just hope this is the
+last time you ever see it.
+~
+0 8 9 0 0
+D0
+~
+~
+0 0 11681
+D2
+~
+~
+0 0 11683
+D1
+~
+~
+0 0 11685
+D3
+~
+~
+0 0 11688
+S
+#11683
+Under The Lake~
+  You notice that swimming about you are strange fish-like creatures.
+These creatures are about 20 feet long. Some of these creatures have
+strange looking humanoids walking about with them.
+~
+0 8 9 0 0
+D0
+~
+~
+0 0 11682
+D2
+~
+~
+0 0 11684
+D1
+~
+~
+0 0 11686
+D3
+~
+~
+0 0 11689
+S
+#11684
+A Strange City~
+  It seems that these fish-like creatures have taken humans as slaves.
+These slaves are building an entire city for them, and have been building
+it for years. Where did they come from and why are they doing this?
+~
+0 8 9 0 0
+D0
+~
+~
+0 0 11683
+D1
+~
+~
+0 0 11687
+D3
+~
+~
+0 0 11690
+S
+#11685
+Under The Lake~
+  As you move slowly through the water you take note of a huge bed of
+weeds to your left. It looks like the weeds have been eaten recently.
+This means that even though you see nothing, there must be something down
+here.
+~
+0 8 9 0 0
+D2
+~
+~
+0 0 11686
+D3
+~
+~
+0 0 11682
+S
+#11686
+Under The Lake~
+  As you move slowly about in the water, you catch a glance of something
+as it disappears from sight. You didn’t get a good look at it, but it
+definitely was big. You wonder if it could have been the thing you saw
+earlier. You just hope that this is the last time you ever see it.
+~
+0 8 9 0 0
+D0
+~
+~
+0 0 11685
+D3
+~
+~
+0 0 11683
+D2
+~
+~
+0 0 11687
+S
+#11687
+Living Quarters~
+  You have walked into the living quarters of these strange things. Some
+are sleeping, others are moving about, and all of them want you as part
+of their slave drive.
+~
+0 8 9 0 0
+D3
+~
+~
+0 0 11684
+D0
+~
+~
+0 0 11686
+D1
+~
+~
+0 0 11692
+S
+#11688
+Under The Lake~
+  As you move slowly through the water you take note of a huge bed of
+weeds to your left. Looks as if these weeds have been eaten recently.
+This means that even though you see nothing, there must be something down
+here.
+~
+0 8 9 0 0
+D1
+~
+~
+0 0 11682
+D2
+~
+~
+0 0 11689
+S
+#11689
+A Weed Bed~
+  Here there is a large bed of weeds. They appear to have been chewed and
+eaten. What could have eaten them? Do you really want to know? Above you
+is a small ledge where the water runs off into some other place.
+~
+0 8 9 0 0
+D1
+~
+~
+0 0 11683
+D0
+~
+~
+0 0 11688
+D2
+~
+~
+0 0 11690
+S
+#11690
+The Slave Quarters~
+  Here are the quarters where the slaves rest. It doesn’t appear that
+they get much rest considering very few humans are here.
+~
+0 8 9 0 0
+D1
+~
+~
+0 0 11684
+D0
+~
+~
+0 0 11689
+D3
+~
+~
+0 0 11691
+S
+#11691
+The Slave Quarters~
+  Here seems to be the quarters where the slaves rest. It doesn’t appear
+that they get much rest considering very few humans are here.
+~
+0 8 9 0 0
+D1
+~
+~
+0 0 11690
+S
+#11692
+Living Quarters~
+  You have walked into the living quarters of these strange things. Some
+are sleeping, others are moving about, and all of them want you as part
+of their slave drive.
+~
+0 8 9 0 0
+D3
+~
+~
+0 0 11687
+S
+#ZONE
+#11654
+Forgotten Lake~
+11692 30 2
+* AUTHOR: Jason Malcolm       caricature= Cerberus  - The devoted one.           cerberus@iag.net
+M 0     11654     1     11674    Dragon Mother
+E 1     11654     20     16    flame
+M 0     11655     4     11671
+M 0     11655     4     11671
+M 0     11656     3     11675
+M 0     11655     4     11676
+M 0     11656     3     11676
+M 0     11655     4     11678
+M 0     11656     3     11677
+O 0     11655     1     11674    gold
+M 0     11659     14     11683    slave
+M 0     11659     14     11685    slave
+M 0     11659     14     11687    slave
+M 0     11659     14     11687    slave
+M 0     11659     14     11690    slave
+M 0     11659     14     11688    slave
+M 0     11659     14     11692    slave
+M 0     11658     10     11683    female slave
+M 0     11658     10     11690    female slave
+M 0     11658     10     11691    female slave
+M 0     11658     10     11685    female slave
+M 0     11658     10     11684    female slave
+M 0     11657     3     11684    hero
+M 0     11657     3     11690    hero
+M 0     11657     3     11686    hero
+M 0     11660     3     11689    Aboleth
+E 1     11656     20     16    tentacle
+M 0     11660     3     11684    Aboleth
+E 1     11656     20     16
+M 0     11660     3     11687    Aboleth
+E 1     11656     20     16
+M 0     11660     3     11690    Aboleth
+E 1     11656     20     16
+S

@@ -254,8 +254,8 @@ A
 #7900
 The Wine Cellar~
   You stand in a dark, dank, dusty room.  From the abundance of kegs,
-barrels, and other beverage containers cramming the room, you can
-only assume that this must be the villa wine cellar. 
+barrels, and other beverage containers cramming the room, you can only
+assume that this must be the villa wine cellar. 
 ~
 60 9 0
 D4
@@ -265,8 +265,8 @@ trapdoor up~
 S
 #7901
 Farm Clearing~
-  This is the poor homestead of some poor farmer.  The only apparent
-exit is back to the south. 
+  This is the poor homestead of some poor farmer.  The only apparent exit
+is back to the south. 
 ~
 60 0 2
 D2
@@ -275,15 +275,19 @@ D2
 0 -1 7904
 S
 #7902
-Farm Clearing~
-  This is the poor homestead of some poor farmer.  The only apparent
-exit is back to the south. 
+Northern Trail~
+  The trail continues to wind its way north and joins the main route  to
+the south. 
 ~
 60 0 2
 D2
 ~
 ~
 0 -1 7906
+D0
+~
+~
+0 0 11546
 S
 #7903
 Large Clearing~
@@ -318,8 +322,8 @@ the King of Pangaea.  Trespass here and face the wrath of both."
 S
 #7904
 Crossroads~
-  Here, trails to the north and south merge with the main route to
-the east and west. 
+  Here, trails to the north and south merge with the main route to the
+east and west. 
 ~
 60 0 3
 D0
@@ -341,8 +345,8 @@ D3
 S
 #7905
 Crossroads~
-  Here, trails to the north and south merge with the main route to
-the east and west. 
+  Here, trails to the north and south merge with the main route to the
+east and west. 
 ~
 60 4 3
 D0
@@ -364,8 +368,8 @@ D3
 S
 #7906
 Bend in the Road~
-  Here the main trail heads west and south, while smaller trails lead
-to the north and east. 
+  Here the main trail heads west and south, while smaller trails lead to
+the north and east. 
 ~
 60 0 3
 D0
@@ -387,8 +391,8 @@ D3
 S
 #7907
 Farm Clearing~
-  This is the poor homestead of some poor schmuck farmer.  The only
-path out is to the west. 
+  This is the poor homestead of some poor schmuck farmer.  The only path
+out is to the west. 
 ~
 60 0 2
 D3
@@ -398,8 +402,8 @@ D3
 S
 #7908
 Farm Clearing~
-  This is the poor homestead of some poor farmer.  The only path out
-of the clearing is back to the north. 
+  This is the poor homestead of some poor farmer.  The only path out of
+the clearing is back to the north. 
 ~
 60 0 2
 D0
