@@ -5758,5 +5758,21 @@ Syntax:  keywords
   A great way to determine the name of that unidentifiable object
 laying on the ground.  This command will list the keywords of all
 objects and mobiles in the room with you.
-#~
+#
+"BLACKLIST"
+Type:    immortal
+Syntax:  blacklist
+         blacklist <name> [<days>]
 
+  blacklist is used to display and/or update the list of blacklisted
+names.  New characters will not be able to create characters with
+names on the blacklist.  Any character that is "delete"d, whether by
+their own hand or an imms, will be automatically added to the
+blacklist for 30 days.
+  The first option will display the list of blacklisted names and
+their expiration dates.  The second option will add a name to the
+blacklist for the indicated number of days.  <days> has two special
+cases.  0 days will cause the blacklist to be permanent.  -1 days will
+remove the name from the blacklist.  Omitting <days> will cause the
+default blacklist duration of 30 days to be applied.
+#~
