@@ -1,8 +1,8 @@
 /*
 *
-*  $Author: dwb $
-*  $Date: 1996/03/31 21:12:03 $
-*  $Revision: 1.7 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:38 $
+*  $Revision: 1.6 $
 */
 #include "config.h"
 
@@ -269,25 +269,28 @@ int attack_convict(struct char_data* ch)
 	{
 	    act("$n screams 'Murder! Scum of the earth!'",
 		FALSE, ch, NULL, targ, TO_ROOM);
+	start_fighting:
 	    if(!IS_SET(rp->room_flags, PEACEFUL))
 		hit(ch, targ, TYPE_UNDEFINED);
-	    return TRUE;
+	    else
+	    {
+		act("$n spits on the floor and invites $N to step outside",
+		    FALSE, ch, NULL, targ, TO_ROOM);
+		act("$n spits on the floor and invites you to step outside",
+		    FALSE, ch, NULL, targ, TO_VICT);
+	    }
 	}
         if(IS_SET(targ->flags, PLR_THIEF))
 	{
             act("$n screams 'You pathetic thieving scumbag!'",
                  FALSE, ch, NULL, targ, TO_ROOM);
-	    if(!IS_SET(rp->room_flags, PEACEFUL))
-		hit(ch, targ, TYPE_UNDEFINED);
-            return TRUE;
+	    goto start_fighting;
 	}
         if(IS_SET(targ->flags, PLR_LOSER))
 	{
             act("$n says 'You LOSER! You don't deserve to liiive!'",
                  FALSE, ch, NULL, targ, TO_ROOM);
-	    if(!IS_SET(rp->room_flags, PEACEFUL))
-		hit(ch, targ, TYPE_UNDEFINED);
-            return TRUE;
+	    goto start_fighting;
 	}
     }
 
