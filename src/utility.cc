@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/04/07 20:59:50 $						  *
-*  $Revision: 1.54 $							  *
+*  $Date: 1996/04/07 23:28:20 $						  *
+*  $Revision: 1.55 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -548,6 +548,8 @@ int CAN_SEE_OBJ(struct char_data *ch, struct obj_data *obj)
 
 int CAN_SEE(struct char_data *s, struct char_data *o)
 {
+    if(s == o)
+	return TRUE;
 
     if(GET_INVIS_LEV(o) > GET_TRUST(s)) /* multiple */
 	return(FALSE);			  /* levels of invis */
