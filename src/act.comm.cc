@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 03:36:53 $
-*  $Revision: 1.22.2.1 $
+*  $Date: 2000/10/18 23:16:50 $
+*  $Revision: 1.23 $
  ************************************************************************* */
 
 #include "config.h"
@@ -221,7 +221,8 @@ void do_tell(COMMAND_ARGS)
 	} else if (!(vict = get_char_vis(ch, name))) {
 	    send_to_char("No-one by that name here..\n\r", ch);
 	} else {
-	    vict->reply_to = ch->Ident();
+	    if(ch != vict)
+		vict->reply_to = ch->Ident();
 	    tell_one(ch, vict, message, 0);
 	}
     }
