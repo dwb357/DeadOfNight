@@ -116,7 +116,7 @@ int Exit::EditString(int index)
     char*	title = 0;
     char**	str = 0;
     int		lines = 1;
-    int		cols = 78;
+    int		cols = COLS - 3;
     
     switch(index)
     {
@@ -128,7 +128,7 @@ int Exit::EditString(int index)
     case itemDesc:
 	str = &description;
 	title = "Description";
-	lines = 7;
+	lines = LINES - 3;
     }
 
     StringEditor	editor(str, title, lines, cols);

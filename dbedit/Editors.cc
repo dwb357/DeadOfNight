@@ -204,12 +204,17 @@ void ItemEditor::Undo(void)
 }
 
 
+inline int MIN(int a, int b)
+{
+    return (a < b) ? a : b;
+}
+
 StringEditor::StringEditor(char** val, const char* title, int l, int c)
-: Editor(title, l, c)
+: Editor(title, l, MIN(c, 74))
 {
     value = val;
     lines = l;
-    cols = c;
+    cols = MIN(c, 74);
     insert = 1;
     
     MakeBuffer();
@@ -218,11 +223,11 @@ StringEditor::StringEditor(char** val, const char* title, int l, int c)
 }
 
 StringEditor::StringEditor(const char* title, int l, int c)
-: Editor(title, l, c)
+: Editor(title, l, MIN(c, 74))
 {
     value = 0;
     lines = l;
-    cols = c;
+    cols = MIN(c, 74);
     insert = 1;
     
     MakeBuffer();

@@ -210,21 +210,18 @@ void ExtraDescEditor::EditItem(int item)
 {
     char**	text;
     char*	title;
-    int		l, c;
+    int		l = 1, c = COLS - 4;
     
     switch(item)
     {
     case 0:
 	title = "Keyword";
 	text = &extra->key;
-	l = 1;
-	c = 78;
 	break;
     case 1:
 	title = "Description";
 	text = &extra->desc;
-	l = 5;
-	c = 78;
+	l = LINES - 3;
 	break;
     default:
 	return;

@@ -306,8 +306,8 @@ int Mobile::EditString(int index)
     char*	title = MobileItems[index].label;
     char**	str = 0;
     int		lines = 1;
-    int		cols = 78;
-    
+    int		cols = COLS - 3;
+
     switch(index)
     {
     case itemName:	
@@ -322,13 +322,13 @@ int Mobile::EditString(int index)
 
     case itemView:
 	str = &view;
-	lines = 2;
+	lines = LINES - 3;
 	title = "View";
 	break;
 
     case itemDescription:
 	str = &description;
-	lines = 7;
+	lines = LINES - 3;
 	title = "Description";
 	break;
 

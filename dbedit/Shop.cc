@@ -212,7 +212,7 @@ int Shop::EditString(int index)
     char*	title = 0;
     char**	str = 0;
     int		lines = 1;
-    int		cols = 78;
+    int		cols = COLS - 3;
     
     switch(index)
     {
