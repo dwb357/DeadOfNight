@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/07 02:05:52 $
-*  $Revision: 1.193 $
+*  $Date: 1999/06/07 02:47:07 $
+*  $Revision: 1.194 $
 */
 
 #include "config.h"
@@ -2438,6 +2438,9 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco)
     if(IS_SET(victim->affected_by, AFF_BLIND))
 	calc_thaco -= 4;
   
+    // more attackers makes it much easier to hit
+    calc_thaco -= (victim->attackers - 1) * 4;
+
     diceroll  = number(1,40 /*30*/); /* a little more random */
     victim_ac = GET_AC(victim);
     victim_ac /= 10;
