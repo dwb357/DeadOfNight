@@ -617,7 +617,7 @@
     { "track", 180, 5, WHILE_STANDING, 0, 0,
 	  0, 0,
 	  TAR_SKILL,
-	  { 0, 0, 15, 10, 15, 0, 0, 10, 0, 43 }},
+	  { 0, 0, 15, 10, 15, 18, 0, 10, 0, 43 }},
     { "disarm", 183, 5, WHILE_STANDING, 0, 0,
 	  logic_disarm, pre_disarm,
 	  TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
