@@ -2,7 +2,7 @@
 			(guild+)
 >
 <!ATTLIST	guildlist
-			guildmaster	CDATA	#REQUIRED
+			clanmaster	CDATA	#REQUIRED
 >
 
 <!ELEMENT	guild		EMPTY>
@@ -16,4 +16,5 @@
 			eject		CDATA	"5"
 			level		CDATA	"5"
 			max		CDATA	"7"
+			abbrev		CDATA	#IMPLIED
 >
