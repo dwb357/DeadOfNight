@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/08/13 03:00:53 $
-*  $Revision: 1.41 $
+*  $Date: 1997/08/22 06:36:35 $
+*  $Revision: 1.42 $
 ************************************************************************* */
 
 #include "config.h"
@@ -210,7 +210,9 @@ void do_quit(struct char_data *ch, char *argument, int cmd)
 	return;
     }
   
-    if (GET_POS(ch) < POSITION_STUNNED) {
+    if (GET_POS(ch) < POSITION_STUNNED) 
+    {
+	GET_POS(ch) = POSITION_DEAD;
 	send_to_char("You die before your time!\n\r", ch);
 	DamageEpilog(NULL, ch);
 	return;
