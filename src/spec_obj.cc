@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/11/29 23:15:05 $
-*  $Revision: 1.33 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.34 $
 */
 #include "config.h"
 
@@ -47,7 +47,7 @@ int soap(obj_data* targ, char_data *ch,
 
     if (type != occurCommand || cmd != 172) return(FALSE);
   
-    if((obj = ch->equipment[WEAR_OFFHAND]) != targ)
+    if((obj = FindObject(ch->equipment[WEAR_OFFHAND])) != targ)
 	return FALSE;
     
     argument = one_argument((char *) arg, dummy);
@@ -120,7 +120,7 @@ int nodrop(obj_data* targ, char_data *ch,
     {
 	room_data* rp = real_roomp(ch->in_room);
 	j = 1;
-	OBJ_IN_LIST(i, rp->contents)
+	OBJ_IN_OBJLIST(i, rp->contents)
 	    if (i->item_number>=0)
 		if (do_all || isname(name, OBJ_NAME(i)))
 		    if(do_all || j == num) {
@@ -140,7 +140,7 @@ int nodrop(obj_data* targ, char_data *ch,
 	/* Don't bother with get anymore */
 	if(cmd == 10) return(FALSE);
 
-    OBJ_IN_LIST(i, ch->carrying)
+    OBJ_IN_OBJLIST(i, ch->carrying)
 	if (i->item_number>=0)
 	    if (do_all || isname(name, OBJ_NAME(i)))
 		if(do_all || j == num) {
@@ -148,18 +148,18 @@ int nodrop(obj_data* targ, char_data *ch,
 			obj = i;
 			break;
 		    }
-		    else if(!do_all) return(FALSE);
+		    else if(!do_all) return FALSE;
 		}
 		else ++j;
     END;
 
     /* Musta been something else */
-    if(!obj) return(FALSE);
+    if(!obj) return FALSE;
   
     if((cmd == 72) || (cmd == 156)) {
 	only_argument(argument, vict_name);
 	if((!*vict_name) || (!(t = get_char_room_vis(ch, vict_name))))
-	    return(FALSE);
+	    return FALSE;
     }
   
     switch(cmd) {
@@ -171,10 +171,10 @@ int nodrop(obj_data* targ, char_data *ch,
 	    act("$n tries to get $p, but it disintegrates in his hand!",
 		FALSE, ch, obj, 0, TO_ROOM);
 	    extract_obj(obj);
-	    if(do_all) return(FALSE);
-	    else return(TRUE);
+	    if(do_all) return FALSE;
+	    else return TRUE;
 	}
-	else return(FALSE);
+	else return FALSE;
 
     case 60:
 	if(!IS_SET(obj->extra_flags,ITEM_NODROP)) {
@@ -188,10 +188,10 @@ int nodrop(obj_data* targ, char_data *ch,
 	    obj_to_room(i, ch->in_room);
 	    obj_from_char(obj);
 	    extract_obj(obj);
-	    if(do_all) return(FALSE);
-	    else return(TRUE);
+	    if(do_all) return FALSE;
+	    else return TRUE;
 	}
-	else return(FALSE);
+	else return FALSE;
     
     case 72:
 	if(!IS_SET(obj->extra_flags,ITEM_NODROP)) {
@@ -275,7 +275,7 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
 	room_data* rp = real_roomp(ch->in_room);
 
 	j = 1;
-	OBJ_IN_LIST(i, rp->contents)
+	OBJ_IN_OBJLIST(i, rp->contents)
 	    if (i->item_number>=0)
 		if (do_all || isname(name, OBJ_NAME(i)))
 		    if(do_all || j == num) {
@@ -295,7 +295,7 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
 	if(cmd == 10) return(FALSE);
 
     j = 1;
-    OBJ_IN_LIST(i, ch->carrying)
+    OBJ_IN_OBJLIST(i, ch->carrying)
 	if (i->item_number>=0)
 	    if (do_all || isname(name, OBJ_NAME(i)))
 		if(do_all || j == num) {
@@ -315,7 +315,7 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
     if((cmd == 72) || (cmd == 156)) {
 	only_argument(argument, vict_name);
 	if((!*vict_name) || (!(t = get_char_room_vis(ch, vict_name))))
-	    return(FALSE);
+	    return FALSE;
     }
   
     switch(cmd) {
@@ -328,9 +328,9 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
 		FALSE, ch, obj, 0, TO_ROOM);
 	    extract_obj(obj);
 	    if(do_all) return(FALSE);
-	    else return(TRUE);
+	    else return TRUE;
 	}
-	else return(FALSE);
+	else return FALSE;
 
     case 60:
 	if (!IS_SET(obj->extra_flags,ITEM_NODROP)) 
@@ -346,9 +346,9 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
 	    obj_from_char(obj);
 	    extract_obj(obj);
 	    if(do_all) return(FALSE);
-	    else return(TRUE);
+	    else return TRUE;
 	}
-	else return(FALSE);
+	else return FALSE;
     
     case 72:
 	if (!IS_SET(obj->extra_flags,ITEM_NODROP))
@@ -362,11 +362,11 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
 		    FALSE, ch, obj, t, TO_ROOM);
 		extract_obj(obj);
 		if(do_all) return(FALSE);
-		else return(TRUE);
+		else return TRUE;
 	    }
-	    else return(FALSE);
+	    else return FALSE;
 	}
-	else return(FALSE);
+	else return FALSE;
     
     case 156:			/* Steal */
 	if(!IS_SET(obj->extra_flags,ITEM_NODROP)) {
@@ -374,16 +374,16 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
 		FALSE, ch, obj, t, TO_CHAR);
 	    act("$N tried to steal something from you!",FALSE,t,obj,ch,TO_CHAR);
 	    act("$N tried to steal something from $n!",FALSE,t,obj,ch,TO_ROOM);
-	    return(TRUE);
+	    return TRUE;
 	}
-	else return(FALSE);
+	else return FALSE;
 
     case 172:
 	/*
 	 *  If the ring is not being held, abort.
 	 */
 	
-	if(targ != ch->equipment[WEAR_OFFHAND]) return FALSE;
+	if(targ != FindObject(ch->equipment[WEAR_OFFHAND])) return FALSE;
 
 	if(GET_EXP(ch)<HERO_EXP_RESTORE)
 	    action=0;

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.60 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.61 $
  ************************************************************************* */
 
 #include "config.h"
@@ -366,7 +366,6 @@ void say_spell( char_data *ch, spell_info* spell)
   char buf2[MAX_STRING_LENGTH];
 
   int j, offs;
-  char_data *temp_char;
 
   struct syllable {
     char org[10];
@@ -424,7 +423,7 @@ void say_spell( char_data *ch, spell_info* spell)
   snprintf(buf2, sizeof(buf2), "$n utters the words, '%s'", buf);
   snprintf(buf, sizeof(buf), "$n utters the words, '%s'", spell->name);
 
-  CHAR_IN_LIST(temp_char, real_roomp(ch->in_room)->people)
+  CHAR_IN_CHARLIST(temp_char, real_roomp(ch->in_room)->people)
     if(temp_char != ch) {
       /*
        **  Remove-For-Multi-Class

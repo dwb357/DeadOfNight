@@ -2,9 +2,9 @@
   Opinions about things 
   * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/28 18:41:20 $
-*  $Revision: 1.13 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:23 $
+*  $Revision: 1.14 $
 */
 
 #include "config.h"
@@ -275,32 +275,28 @@ int Fears(char_data *ch, char_data *v)
 
 char_data *FindAHatee(char_data *ch) 
 {
-    char_data *tmp_ch;
-
     if (ch->in_room < 0)
-	return(0);
+	return 0;
 
-    CHAR_IN_LIST(tmp_ch, real_roomp(ch->in_room)->people)
+    CHAR_IN_CHARLIST(tmp_ch, real_roomp(ch->in_room)->people)
 	if (Hates(ch, tmp_ch) && CAN_SEE(ch, tmp_ch))
 	    return(tmp_ch);
     END;
 
-    return(0);
+    return 0;
 }
 
 char_data *FindAFearee(char_data *ch) 
 {
-   char_data *tmp_ch;
-
    if (ch->in_room < 0)
-     return(0);
+     return 0;
 
-   CHAR_IN_LIST(tmp_ch, real_roomp(ch->in_room)->people)
+   CHAR_IN_CHARLIST(tmp_ch, real_roomp(ch->in_room)->people)
        if (Fears(ch, tmp_ch) && (CAN_SEE(ch, tmp_ch)))
        {
 	   return(tmp_ch);
        }
    END;
 
-   return(0);
+   return 0;
 }

@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:23 $
-*  $Revision: 1.69 $
+*  $Date: 2001/12/13 08:56:46 $
+*  $Revision: 1.69.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -243,12 +243,10 @@ int RawMove(char_data *ch, int dir)
 	    }
 	    else if(!IS_AFFECTED(ch, AFF_FLYING))
 	    {
-		obj_data* obj;
-
 		has_boat = FALSE;
 		/* See if char is carrying a boat */
 		
-		OBJ_IN_LIST(obj, ch->carrying)
+		OBJ_IN_OBJLIST(obj, ch->carrying)
 		    if (obj->type_flag == ITEM_BOAT)
 			has_boat = TRUE;
 		END;
@@ -533,7 +531,6 @@ void do_move(COMMAND_ARGS)
 
 void liquid_move(char_data *ch, int was_in, int dir)
 {
-  char_data *tmp_ch;
   int flag;
 
   if (IS_SET((real_roomp(was_in)->dir_option[dir])->exit_info, EX_CLOSED))
@@ -541,7 +538,7 @@ void liquid_move(char_data *ch, int was_in, int dir)
   else
     flag=FALSE;
 
-  CHAR_IN_LIST(tmp_ch, real_roomp(was_in)->people)
+  CHAR_IN_CHARLIST(tmp_ch, real_roomp(was_in)->people)
     if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
       if (flag)
 	  print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
@@ -557,7 +554,7 @@ void liquid_move(char_data *ch, int was_in, int dir)
     }
   END;
 
-  CHAR_IN_LIST(tmp_ch, real_roomp(ch->in_room)->people)
+  CHAR_IN_CHARLIST(tmp_ch, real_roomp(ch->in_room)->people)
     if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
       if (flag)
 	  print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
@@ -581,7 +578,6 @@ void liquid_move(char_data *ch, int was_in, int dir)
 
 void DisplayMove(char_data *ch, int dir, int was_in, int total)
 {
-    char_data *tmp_ch;
     char_data* mount;
     char buf[4][256];
   
@@ -609,7 +605,7 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total)
 		capitalize(ch->short_descr.data()), dirs[dir]);
     }
 	      
-    CHAR_IN_LIST(tmp_ch, real_roomp(was_in)->people)
+    CHAR_IN_CHARLIST(tmp_ch, real_roomp(was_in)->people)
 	if (ch!=tmp_ch && AWAKE(tmp_ch) &&
 	    (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
 	    (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
@@ -643,7 +639,7 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total)
 		capitalize(ch->short_descr.data()), dir_from[dir]);
     }
 	      
-    CHAR_IN_LIST(tmp_ch, real_roomp(ch->in_room)->people)
+    CHAR_IN_CHARLIST(tmp_ch, real_roomp(ch->in_room)->people)
 	if (ch!=tmp_ch && AWAKE(tmp_ch) &&
 	    (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
 	    (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
@@ -725,12 +721,12 @@ void open_door(char_data *ch, int dir)
 	    if(back->keyword)	
 	    {
 		act("The $T is opened from the other side.\n\r",
-		    FALSE, rp->people.back(), 0, fname(back->keyword),
+		    FALSE, FindChar(rp->people.back()), 0, fname(back->keyword),
 		    ACT_TO_ROOM|ACT_TO_CHAR);
 	    }
 	    else
 		act("The door is opened from the other side.\n\r",
-		    FALSE, rp->people.back(), 0, 0, ACT_TO_ROOM|ACT_TO_CHAR);
+		    FALSE, FindChar(rp->people.back()), 0, 0, ACT_TO_ROOM|ACT_TO_CHAR);
 	}
     }				 
 }
@@ -992,14 +988,14 @@ int has_key(char_data *ch, int key)
 {
     obj_data* obj;
 
-    OBJ_IN_LIST(obj, ch->carrying)
+    OBJ_IN_OBJLIST(obj, ch->carrying)
 	if(ObjVnum(obj) == key)
-	    return(1);
+	    return 1;
     END;
 
-    if (ch->equipment[WEAR_OFFHAND])
-	if(ObjVnum(ch->equipment[WEAR_OFFHAND]) == key)
-	    return(1);
+    if ((obj=FindObject(ch->equipment[WEAR_OFFHAND])))
+	if(ObjVnum(obj) == key)
+	    return 1;
   
     return(0);
 }

@@ -3,8 +3,8 @@
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:23 $
-*  $Revision: 1.20 $
+*  $Date: 2001/12/13 08:56:46 $
+*  $Revision: 1.20.2.1 $
 */
 
 #include "config.h"
@@ -49,33 +49,30 @@ void do_settrap( char_data *, char *arg, int cmd)
 
 int CheckForMoveTrap(char_data *ch, int dir)
 {
-    obj_data *i;
     room_data* rp = real_roomp(ch->in_room);
 
-    OBJ_IN_LIST(i, rp->contents)
+    OBJ_IN_OBJLIST(i, rp->contents)
 	if ((ITEM_TYPE(i) == ITEM_TRAP) && 
 	    (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_MOVE)) &&
 	    (GET_TRAP_CHARGES(i) > 0))
 	    if (IS_SET(GET_TRAP_EFF(i), TrapDir[dir])) 
-		return(TriggerTrap(ch, i));
+		return TriggerTrap(ch, i);
     END;
 
-    return(FALSE);
+    return FALSE;
 }
 
 int CheckForInsideTrap(char_data *ch, obj_data *i)
 {
-    obj_data* t;
-
-    OBJ_IN_LIST(t, i->contains)
+    OBJ_IN_OBJLIST(t, i->contains)
 	if ((ITEM_TYPE(t) == ITEM_TRAP) && 
 	    (IS_SET(GET_TRAP_EFF(t),TRAP_EFF_OBJECT)) &&
 	    (GET_TRAP_CHARGES(t) > 0)) {
-	    return(TriggerTrap(ch, t));  
+	    return TriggerTrap(ch, t);  
 	}
     END;
 
-    return(FALSE);
+    return FALSE;
 }
 
 int CheckForAnyTrap(char_data *ch, obj_data *i)
@@ -104,7 +101,6 @@ int CheckForGetTrap(char_data *ch, obj_data *i)
 int TriggerTrap( char_data *ch, obj_data *i)
 {
   int adj, fireperc, roll;
-  char_data *v;
 
   if (ITEM_TYPE(i) == ITEM_TRAP) {
     if (i->value[TRAP_CHARGES]) {
@@ -117,7 +113,7 @@ int TriggerTrap( char_data *ch, obj_data *i)
 	act("You hear a strange noise...", TRUE, ch, 0, 0, TO_CHAR);
 	  GET_TRAP_CHARGES(i) -= 1;
 	  if (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_ROOM)) {
-	      CHAR_IN_LIST(v, real_roomp(ch->in_room)->people)
+	      CHAR_IN_CHARLIST(v, real_roomp(ch->in_room)->people)
 		  FindTrapDamage(v,i);
 	      END;
 	  } else {

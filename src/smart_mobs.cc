@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: sedmonds $
-*  $Date: 2001/11/24 10:03:01 $
-*  $Revision: 1.17 $
+*  $Date: 2001/11/27 04:17:06 $
+*  $Revision: 1.18 $
 */
 
 #include "config.h"
@@ -390,8 +390,8 @@ int retarded_bard(struct char_data *targ, struct char_data *ch,
     case occurIdle:
 	make_drum = FALSE;
 
-        if( (targ->equipment[WEAR_ONHAND]) == NULL &&
-            (targ->equipment[WEAR_OFFHAND]) == NULL )
+        if( (targ->equipment[WEAR_ONHAND]) == 0 &&
+            (targ->equipment[WEAR_OFFHAND]) == 0 )
               make_drum = TRUE;
 
         if( make_drum )
@@ -420,8 +420,8 @@ int retarded_bard(struct char_data *targ, struct char_data *ch,
 	  return do_abilities(targ, NULL, fight, peace);
 
     case occurTimeOut:
-        if( (targ->equipment[WEAR_ONHAND]) == NULL &&
-            (targ->equipment[WEAR_OFFHAND]) == NULL )
+        if( (targ->equipment[WEAR_ONHAND]) == 0 &&
+            (targ->equipment[WEAR_OFFHAND]) == 0 )
 	  if( (obj = get_obj_in_list_num(OBJ_DRUM, targ->carrying)))
 	    command_interpreter(targ, "hold drum", 1 );
 	return TRUE;

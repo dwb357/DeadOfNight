@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/12/20 21:07:25 $
-*  $Revision: 1.63 $
+*  $Author: smith $
+*  $Date: 2001/12/25 14:03:42 $
+*  $Revision: 1.62.2.1 $
 */
 #include "config.h"
 
@@ -218,7 +218,11 @@ void do_melt(COMMAND_ARGS)
     stop_fighting(ch);
 
   if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
-    temp_ch=ch->orig;
+    temp_ch=FindChar(ch->orig);
+    if (!temp_ch) {
+      print_log("BAD!! Melt skill called on %s with invalid original char",GET_NAME(ch));
+      abort();
+    }
     do_return(ch, "", -1);  /* cmd=-1 indicates no messages from do_return */
     ch=temp_ch;
   }
@@ -233,10 +237,12 @@ void do_melt(COMMAND_ARGS)
 
   while(!mob->carrying.empty())
   {
-      obj = mob->carrying.back();
-      obj_from_char(obj);
-      obj_to_room(obj, ch->in_room);
-      dropped_stuff = TRUE;
+      obj = FindObject(mob->carrying.back());
+      if (obj) {
+          obj_from_char(obj);
+          obj_to_room(obj, ch->in_room);
+          dropped_stuff = TRUE;
+      }
   }
 
   if (GET_GOLD(mob)>0) {
@@ -329,7 +335,11 @@ void do_cocoon(COMMAND_ARGS)
     stop_fighting(ch);
 
   if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
-    temp_ch=ch->orig;
+    temp_ch=FindChar(ch->orig);
+    if (!temp_ch) {
+      print_log("BAD!! Cocoon called on %s with invalid original character",GET_NAME(ch));
+      abort();
+    }
     do_return(ch, "", -1);
     ch=temp_ch;
   }

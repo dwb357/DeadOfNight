@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
+*  $Author: smith $
 */
 #include "config.h"
 
@@ -160,7 +160,7 @@ void do_fire(COMMAND_ARGS)
     return;
   }
 
-  weapon=ch->equipment[WEAR_ONHAND];
+  weapon=FindObject(ch->equipment[WEAR_ONHAND]);
   if (!weapon || weapon->type_flag!=ITEM_FIREWEAPON) {
     send_to_char("You must be using a projectile weapon to fire.\n\r",ch);
     return;
@@ -413,16 +413,17 @@ void do_stun(COMMAND_ARGS)
 	LearnFromMistake(ch, SKILL_STUN, 0);
     } else {
 	x = number (1,3);
-
-	if (!ch->equipment[WEAR_ONHAND])
+	
+	obj_data* item;
+	if (!(item=FindObject(ch->equipment[WEAR_ONHAND])))
 	{
 	    act("You drive your fists into $N's head, stunning $M!",TRUE,ch,0,target,TO_CHAR);
 	    act("$n drives $s fists into $N's head, stunning $M!",TRUE,ch,0,target,TO_ROOM);
 	    act("$n smashes your face in with a wicked blow to the head, stunning you!",TRUE,ch,0,target,TO_VICT);
 	}
-	else if ( (ch->equipment[WEAR_ONHAND]->value[3]==11) ||
-		  (ch->equipment[WEAR_ONHAND]->value[3]==1)  ||
-		  (ch->equipment[WEAR_ONHAND]->value[3]==10)  )
+	else if ( (item->value[3]==11) ||
+		  (item->value[3]==1)  ||
+		  (item->value[3]==10)  )
 	{
 	    switch (x)
 	    {
@@ -452,11 +453,11 @@ void do_stun(COMMAND_ARGS)
 		break;
 	    }
 	}
-	else if ( (ch->equipment[WEAR_ONHAND]->value[3]==2) ||
-		  (ch->equipment[WEAR_ONHAND]->value[3]==3) ||
-		  (ch->equipment[WEAR_ONHAND]->value[3]==5) ||
-		  (ch->equipment[WEAR_ONHAND]->value[3]==8) ||
-		  (ch->equipment[WEAR_ONHAND]->value[3]==9) )
+	else if ( (item->value[3]==2) ||
+		  (item->value[3]==3) ||
+		  (item->value[3]==5) ||
+		  (item->value[3]==8) ||
+		  (item->value[3]==9) )
 	{
 	    switch (x)
 	    {
@@ -859,7 +860,7 @@ void craft_arrow(char_data *ch, const craft_types_t* details)
     }
 
     /* Let's force the people to have "components" for the arrow */
-    if (!(obj = ch->equipment[WEAR_OFFHAND]) || ObjVnum(obj) != OBJ_FEATHERS)
+    if (!(obj = FindObject(ch->equipment[WEAR_OFFHAND])) || ObjVnum(obj) != OBJ_FEATHERS)
     {
 	send_to_char("You need to hold some feathers to make arrows.\n\r",ch);
 	return;

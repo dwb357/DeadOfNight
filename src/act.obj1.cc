@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/24 09:29:15 $
-*  $Revision: 1.40 $
+*  $Date: 2001/12/25 14:03:41 $
+*  $Revision: 1.39.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -163,6 +163,7 @@ void do_get(COMMAND_ARGS)
     char arg2[MAX_STRING_LENGTH];
     obj_data *sub;
     obj_data *obj;
+    char_data* carrier;
     bool found = FALSE;
     bool fail  = FALSE;
     int type   = 3;
@@ -181,11 +182,11 @@ void do_get(COMMAND_ARGS)
 	}
 
 	// find the top-level object
-	for(sub = obj ; sub->in_obj ; sub = sub->in_obj)
+	for(sub = obj ; FindObject(sub->in_obj) ; sub = FindObject(sub->in_obj))
 	    ;
 
 	// make sure it's not something bigger than we are
-	if(sub->carried_by && (GET_TRUST(sub->carried_by) > GET_TRUST(ch)))
+	if((carrier=FindChar(sub->carried_by)) && (GET_TRUST(carrier) > GET_TRUST(ch)))
 	{
 	    send_to_char("They'd probably be annoyed.\n\r", ch);
 	    return;
@@ -194,8 +195,8 @@ void do_get(COMMAND_ARGS)
 	// scarf it from wherever it is right now
 	if(obj->carried_by)
 	    obj_from_char(obj);
-	else if(obj->equipped_by)
-	    unequip_char(obj->equipped_by, obj->eq_pos);
+	else if((carrier=FindChar(obj->equipped_by)))
+	    unequip_char(carrier, obj->eq_pos);
 	else if(obj->in_obj)
 	    obj_from_obj(obj);
 	else if(obj->in_room >= 0)
@@ -247,12 +248,10 @@ void do_get(COMMAND_ARGS)
     } break;
 	/* get all */
     case 1:{ 
-	obj_data* obj;
-
 	sub = 0;
 	found = FALSE;
 	fail = FALSE;
-	OBJ_IN_LIST(obj, real_roomp(ch->in_room)->contents)
+	OBJ_IN_OBJLIST(obj, real_roomp(ch->in_room)->contents)
 	    if (CAN_SEE_OBJ(ch, obj)) {
 		found = TRUE;
 		fail = get_object(ch, obj, NULL, false);
@@ -314,7 +313,7 @@ void do_get(COMMAND_ARGS)
 		    fail = TRUE;
 		}
 		else {
-		    OBJ_IN_LIST(obj, sub->contains)
+		    OBJ_IN_OBJLIST(obj, sub->contains)
 			/* check for trap (jdb - 11/9) */
 			if(CAN_SEE_OBJ(ch, obj)){
 			    found = TRUE;
@@ -510,7 +509,7 @@ void do_drop(COMMAND_ARGS)
 	    if (ch->carrying.empty()) {
 		send_to_char("You do not seem to have anything.\n\r", ch);
 	    } else {
-		OBJ_IN_LIST(tmp, ch->carrying)
+		OBJ_IN_OBJLIST(tmp, ch->carrying)
 		    drop_object(ch, tmp, false);
 		END;
 
@@ -674,10 +673,12 @@ void throw_weapon(obj_data *o, int dir, char_data *targ,
                   char_data *ch, int att_type)
 {
     int range, maxrange, found, room;
-
+    obj_data* item;
+    
     maxrange=1;
     if (att_type==SKILL_ARCHERY) /* fired missile from weapon */
-      maxrange=ch->equipment[WEAR_ONHAND]->value[2];
+      if ((item=FindObject(ch->equipment[WEAR_ONHAND])))
+        maxrange=item->value[2];
 
     range=0;
     found=FALSE;
@@ -716,7 +717,7 @@ void do_load(COMMAND_ARGS)
    obj_data *fw, *ms;
    char arg1[MAX_INPUT_LENGTH], arg2[MAX_INPUT_LENGTH];
 
-   fw = ch->equipment[WEAR_ONHAND];
+   fw = FindObject(ch->equipment[WEAR_ONHAND]);
    if ((!fw)||(fw->type_flag!=ITEM_FIREWEAPON)) { 
       send_to_char("You must be wielding the projectile weapon you want to load.\n\r",ch);
       return;

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/12/20 21:07:25 $
-*  $Revision: 1.30 $
+*  $Author: smith $
+*  $Date: 2001/12/25 14:03:42 $
+*  $Revision: 1.29.2.1 $
 */
 #include "config.h"
 
@@ -272,10 +272,12 @@ void do_shapeshift(COMMAND_ARGS)
     {
 	while(!mob->carrying.empty())
 	{
-	    obj_data* obj = mob->carrying.back();
-	    obj_from_char(obj);
-	    obj_to_room(obj, ch->in_room);
-	    dropped_stuff = TRUE;
+	    obj_data* obj = FindObject(mob->carrying.back());
+	    if (obj) {
+	        obj_from_char(obj);
+	        obj_to_room(obj, ch->in_room);
+	        dropped_stuff = TRUE;
+	    }
 	}
 
 	if (GET_GOLD(mob)>0) 
@@ -467,9 +469,7 @@ void StartVampire(room_data* rp)
     if(!rp)
 	return;
 
-    char_data*	ch;
-
-    CHAR_IN_LIST(ch, rp->people) {
+    CHAR_IN_CHARLIST(ch, rp->people) {
 	StartVampire(ch);
     } END;
 }

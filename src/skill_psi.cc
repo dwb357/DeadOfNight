@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/10/07 08:40:46 $
-*  $Revision: 1.52 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.53 $
 */
 #include "config.h"
 
@@ -802,7 +802,6 @@ void do_psi_attack (COMMAND_ARGS)
 
 void do_brainstorm (COMMAND_ARGS)
 {
-    char_data *vict;
     room_data* rp;
   
     int dam;
@@ -826,7 +825,7 @@ void do_brainstorm (COMMAND_ARGS)
 	TRUE,ch,0,0,TO_ROOM);
 
     rp = real_roomp(ch->in_room);
-    CHAR_IN_LIST(vict, rp->people)
+    CHAR_IN_CHARLIST(vict, rp->people)
 	if(ch!=vict && !in_group(ch,vict)) {
 	    if(!CanHurt(ch, vict))
 		send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);

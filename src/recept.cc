@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/11/04 05:25:03 $
-*  $Revision: 1.67 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.68 $
 */
 
 #include "config.h"
@@ -65,14 +65,14 @@ rent_info_t crash_rent_info =	{ 0, 0 };	// no rent for crash saves
 rent_info_t default_rent_info = { DEFAULT_RENT_NORMAL, DEFAULT_RENT_LIMITED };
 
 static void drop_unrented_obj(char_data* ch, obj_data* obj);
-static void drop_unrented_obj(char_data* ch, obj_list& list);
+static void drop_unrented_obj(char_data* ch, OBJLIST& list);
 
 int SaveChar(char_data* recep, char_data* ch,
 	     int in_room, int get_offer)
 {
     int status = 0;
     char_data*	rch;
-    obj_data*	was_equip[MAX_WEAR];
+    obj_data* was_equip[MAX_WEAR];
     int	i;
     char file[256], new_file[256], bak_file[256];
     char *name;
@@ -98,7 +98,7 @@ int SaveChar(char_data* recep, char_data* ch,
     if(rch != ch)
     {
 	for(i = 1 ; i < MAX_WEAR ; ++i)
-	    was_equip[i] = ch->equipment[i];
+	    was_equip[i] = FindObject(ch->equipment[i]);
 	
 	SwitchStuff(ch, rch);
 	
@@ -223,12 +223,10 @@ void add_obj_cost(char_data *ch, char_data *re,
 		  int rent_reg, int rent_lim);
 
 void add_obj_cost(char_data *ch, char_data *re,
-                  obj_list& list, obj_cost *cost,
+                  OBJLIST& list, obj_cost *cost,
 		  int rent_reg, int rent_lim)
 {
-    obj_data* obj;
-
-    OBJ_IN_LIST(obj, list)
+    OBJ_IN_OBJLIST(obj, list)
 	add_obj_cost(ch, re, obj, cost, rent_reg, rent_lim);
     END;
 }
@@ -289,6 +287,7 @@ int OfferChar(char_data* recep, char_data* ch,
 {
     char buf[256];
     int i;
+    obj_data* item;
   
     cost->total_cost = 0;
     cost->no_carried = 0;
@@ -306,8 +305,8 @@ int OfferChar(char_data* recep, char_data* ch,
 
     for(i = 1 ; i < MAX_WEAR ; ++i)
     {
-	if(ch->equipment[i])
-	    add_obj_cost(ch, recep, ch->equipment[i], cost, 
+	if((item=FindObject(ch->equipment[i])))
+	    add_obj_cost(ch, recep, item, cost, 
 			 ri->normal, ri->limited);
     }
     
@@ -515,8 +514,7 @@ public:
 	if(!rp)		return;
 
 	{
-	    char_data*	mob;
-	    CHAR_IN_LIST(mob, rp->people) {
+	    CHAR_IN_CHARLIST(mob, rp->people) {
 		if(mob != ch && !IS_PC(mob) && !MobHasProc(mob, bounty_hunter))
 		{
 		    act("You shoo $N from the inn.", 
@@ -538,10 +536,9 @@ public:
 	    act("$n busily cleans up the inn.",
 		TRUE, ch, NULL, NULL, TO_ROOM);
 	    
-	    obj_data*	obj;
-	    OBJ_IN_LIST(obj, rp->contents) {
+	    OBJ_IN_OBJLIST(obj, rp->contents) 
 		extract_obj(obj);
-	    } END;
+	    END;
 	}
     }
 
@@ -851,21 +848,19 @@ int receptionist(char_data *targ, char_data *ch,
 void drop_unrented(char_data* ch)
 {
     int i;
-  
+    obj_data* item;
     drop_unrented_obj(ch, ch->carrying);
 
     for(i = 1 ; i < MAX_WEAR ; ++i)
     {
-	if(ch->equipment[i])
-	    drop_unrented_obj(ch, ch->equipment[i]);
+	if((item=FindObject(ch->equipment[i])))
+	    drop_unrented_obj(ch, item);
     }
 }
 
-static void drop_unrented_obj(char_data* ch, obj_list& list)
+static void drop_unrented_obj(char_data* ch, OBJLIST& list)
 {
-    obj_data* obj;
-
-    OBJ_IN_LIST(obj, list)
+    OBJ_IN_OBJLIST(obj, list)
 	drop_unrented_obj(ch, obj);
     END;
 }
@@ -875,12 +870,13 @@ static void drop_unrented_obj(char_data* ch, obj_data* obj)
 
     if(obj->cost_per_day < 0)
     {
+        char_data* carrier;
 	if(obj->in_obj)
 	    obj_from_obj(obj);
 	else if(obj->carried_by)
 	    obj_from_char(obj);
-	else if(obj->equipped_by)
-	    unequip_char(obj->equipped_by, obj->eq_pos);
+	else if((carrier=FindChar(obj->equipped_by)))
+	    unequip_char(carrier, obj->eq_pos);
 	obj_to_room(obj, ch->in_room);
     }
     else

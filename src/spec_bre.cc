@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/08/01 22:14:06 $
-*  $Revision: 1.12 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.13 $
 */
 #include "config.h"
 
@@ -39,7 +39,6 @@ static struct breaths bweapons[] = {    /* func, mana cost */
 
 void breath_weapon(struct char_data *ch, int mana_cost, int numb)
 {
-    struct char_data *tmp;
     spell_info*		spell;
 
     act("You rear back and inhale...", TRUE,ch,0,0,TO_CHAR);
@@ -48,7 +47,7 @@ void breath_weapon(struct char_data *ch, int mana_cost, int numb)
     if ((spell = spell_info::SpellByNumber(numb)) != NULL)
     {
         /* give the suckers a chance to get away */
-	CHAR_IN_LIST(tmp, real_roomp(ch->in_room)->people)
+	CHAR_IN_CHARLIST(tmp, real_roomp(ch->in_room)->people)
            if (tmp!=ch && !IS_IMMORTAL(tmp) && AWAKE(tmp) && !IsImmune(tmp, IMM_FEAR))
                do_flee(tmp, "", 0);
         END;

@@ -1,9 +1,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/09/24 20:43:39 $
-*  $Revision: 1.20 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.21 $
 */
 #include "config.h"
 
@@ -43,8 +43,8 @@ public:
 	name = ch->name;
 	char_data* cch=ch;
 	// real xp is on current shift - Smith
-	while(cch->curr)
-	    cch=cch->curr;
+	while(cch&&FindChar(cch->curr))
+	    cch=FindChar(cch->curr);
 	exp = GET_EXP(cch);
 	level = GET_MAX_LEVEL(ch);
 	clss = GET_CLASS(ch);

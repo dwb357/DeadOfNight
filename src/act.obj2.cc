@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.55 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:24 $
+*  $Revision: 1.56 $
 ************************************************************************* */
 
 #include "config.h"
@@ -56,10 +56,10 @@ void weight_change_object(obj_data *obj, int weight)
 
     obj->weight += weight;
     
-    if((tmp_ch = obj->carried_by) != 0)
+    if((tmp_ch = FindChar(obj->carried_by)) != 0)
 	IS_CARRYING_W(tmp_ch) += weight;
 
-    for(tmp_obj = obj->in_obj ; tmp_obj ; tmp_obj = tmp_obj->in_obj)
+    for(tmp_obj = FindObject(obj->in_obj) ; tmp_obj ; tmp_obj = FindObject(tmp_obj->in_obj))
 	tmp_obj->cont_weight += weight;
 }
 
@@ -718,7 +718,8 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
 	send_to_char("You can't use that while your skin is armor plating.\n\r", ch);
 	return;
     }
-
+    
+    obj_data* item;
     switch(keyword) {
     
     case WEAR_FINGER_R:
@@ -839,7 +840,7 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
 	else if(!StrCanWield(obj_object, ch, true))
 	    send_to_char("It is too heavy for you to use.\n\r",ch);
 	else if(IS_SET(obj_object->extra_flags, ITEM_TWO_HANDED) &&
-		(ch->equipment[WEAR_OFFHAND] != NULL))
+		(ch->equipment[WEAR_OFFHAND] != 0))
 	    send_to_char("You must have both hands free to use this.\n\r", ch);
 	else
 	    wear_object(ch, obj_object, keyword);
@@ -850,12 +851,12 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
 	    send_to_char("You can't hold this.\n\r", ch);
 	else if (ch->equipment[WEAR_OFFHAND])
 	    send_to_char("You are already holding something.\n\r", ch);
-	else if(!StrCanWield(obj_object, ch, false))
-	    send_to_char("It is too heavy for you to use.\n\r",ch);
-	else if((ch->equipment[WEAR_ONHAND] != NULL) &&
-		IS_SET(ch->equipment[WEAR_ONHAND]->extra_flags,
+	else if(((item=FindObject(ch->equipment[WEAR_ONHAND])) != NULL) &&
+		IS_SET(item->extra_flags,
 		       ITEM_TWO_HANDED))
 	    send_to_char("You don't have a free hand.\n\r", ch);
+	else if(!StrCanWield(obj_object, ch, false))
+	    send_to_char("It is too heavy for you to use.\n\r",ch);
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
@@ -948,7 +949,7 @@ void do_wear(COMMAND_ARGS)
 	send_to_char("Wear what?\n\r", ch);
     else if (!strcmp(arg1,"all"))
     {
-	OBJ_IN_LIST(obj_object, ch->carrying)
+	OBJ_IN_OBJLIST(obj_object, ch->carrying)
 	    keyword = -2;
 	
 	    if (CAN_WEAR(obj_object,ITEM_WEAR_FINGER)) keyword = WEAR_FINGER_R;
@@ -1155,9 +1156,9 @@ int remove_equip(char_data* ch, int index, int verbose)
     obj_data* obj_object;
     obj_data* missile;
 
-    missile = (index == WEAR_ONHAND) ? ch->equipment[LOADED] : 0;
+    missile = (index == WEAR_ONHAND) ? FindObject(ch->equipment[LOADED]) : 0;
   
-    if(!(obj_object = ch->equipment[index]))
+    if(!(obj_object = FindObject(ch->equipment[index])))
 	return 0;
   
     if (IS_OBJ_STAT(obj_object,ITEM_NODROP) && !IS_IMMORTAL(ch))
@@ -1236,10 +1237,11 @@ void do_empty(COMMAND_ARGS)
 
 	while(!container->contains.empty())
 	{
-	    obj_data*	item = container->contains.front();
-
-	    obj_from_obj(item);
-	    obj_to_room(item, ch->in_room);
+	    obj_data*	item = FindObject(container->contains.front());
+	    if (item) {
+	        obj_from_obj(item);
+	        obj_to_room(item, ch->in_room);
+	    }
 	}
     }
     else

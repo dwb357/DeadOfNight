@@ -3,9 +3,9 @@
 *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/04/18 23:36:55 $
-*  $Revision: 1.27 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.28 $
 */
 
 #include "config.h"
@@ -39,9 +39,11 @@ void SwitchStuff( char_data *giver, char_data *taker)
   
     while(!giver->carrying.empty())
     {
-	obj = giver->carrying.back();
-	obj_from_char(obj);
-	obj_to_char(obj, taker);
+	obj = FindObject(giver->carrying.back());
+	if (obj) {
+	    obj_from_char(obj);
+	    obj_to_char(obj, taker);
+	}
     }
   
     for (j = 1; j< MAX_WEAR; j++) {

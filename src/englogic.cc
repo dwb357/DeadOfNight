@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/11/27 04:17:05 $
-*  $Revision: 1.31 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.32 $
 */
 
 #include "config.h"
@@ -560,27 +560,27 @@ int logic_trip(char_data *ch, char_data *vict)
 
 int logic_dirt_throw( char_data *ch, char_data *vict)
 {
-    obj_data*   wpn = ch->equipment[WEAR_ONHAND];
+    obj_data*   wpn = FindObject(ch->equipment[WEAR_ONHAND]);
  
     if( GET_POS(ch) < POSITION_STANDING ||
 	!CAN_SEE(vict, ch ) ||
 	!wpn )
-	return(0);
+	return 0;
 
    if(wpn->value[3] != 11 &&
        wpn->value[3] != 1  &&
        wpn->value[3] != 10)
-      return (0);
+      return 0;
 
     return(logic_new_skill_saves(ch, vict, SKILL_DIRT_THROW, 5, 0));	
 }
 
 int logic_circle( char_data *ch, char_data *vict)
 {
-    obj_data*	wpn = ch->equipment[WEAR_ONHAND];
+    obj_data*	wpn = FindObject(ch->equipment[WEAR_ONHAND]);
 
     if(GET_POS(ch) < POSITION_STANDING)
-	return (0);
+	return 0;
 
     if( !wpn ||
 	CAN_SEE(vict, ch) ||
@@ -588,34 +588,34 @@ int logic_circle( char_data *ch, char_data *vict)
 	GET_MOVE(ch) < 15 ||
 	vict->attackers >= 3 ||
 	(IS_SET(vict->mob_act, ACT_HUGE) && !IS_AFFECTED(ch, AFF_FLYING)))
-	return(0);
+	return 0;
 
    if(wpn->value[3] != 11 &&
        wpn->value[3] != 1  &&
        wpn->value[3] != 10)
-      return (0);
+      return 0;
 
-   return (3);
+   return 3;
 }
 
 int logic_backstab(char_data *ch, char_data *vict)
 {
-    obj_data*	wpn = ch->equipment[WEAR_ONHAND];
+    obj_data*	wpn = FindObject(ch->equipment[WEAR_ONHAND]);
     
    if(GET_POS(ch)<POSITION_STANDING)
-      return (0);
+      return 0;
 
    if(IS_SET(vict->mob_act, ACT_HUGE) || !wpn ||
        ch->attackers || vict->attackers>=3 || ch->fighting ||
        MOUNTED (vict) || IsImmune(vict, IMM_PIERCE))
-      return (0);
+      return 0;
 
    if(wpn->value[3] != 11 &&
        wpn->value[3] != 1  &&
        wpn->value[3] != 10)
-      return (0);
+      return 0;
 
-   return (3);
+   return 3;
 }
 
 int logic_taunt( char_data *ch, char_data *vict )
@@ -890,9 +890,9 @@ int logic_disarm(char_data *ch, char_data *vict)
     obj_data* wpn = 0;
     
     if(ch->attackers>3 ||
-	!(wpn = vict->equipment[WEAR_ONHAND]) ||
+	!(wpn = FindObject(vict->equipment[WEAR_ONHAND])) ||
 	GET_ITEM_TYPE(wpn) != ITEM_WEAPON)
-	return (0);
+	return 0;
 
     mods = dex_app[GET_DEX(vict)].reaction - dex_app[GET_DEX(ch)].reaction;
 

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.123 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.124 $
  */
 
 
@@ -585,11 +585,10 @@ int getaffects(char_data* ch, FILE* fp)
 
 int putobject(obj_data* obj, int pos, int own, object_map* map, FILE* fp);
 
-int putobject(obj_list& list, int own, object_map* map, FILE* fp)
+int putobject(OBJLIST& list, int own, object_map* map, FILE* fp)
 {
-    obj_data* obj;
 
-    OBJ_IN_LIST(obj, list)
+    OBJ_IN_OBJLIST(obj, list)
 	if(putobject(obj, -1, own, map, fp))
 	    return 1;
     END;
@@ -771,8 +770,9 @@ int putobjects(char_data* ch, FILE* fp)
     
     for(i = 1 ; i < MAX_WEAR ; ++i)
     {
-	if(ch->equipment[i])
-	    if(putobject(ch->equipment[i], i, 0, map, fp))
+        obj_data* item;
+	if((item=FindObject(ch->equipment[i])))
+	    if(putobject(item, i, 0, map, fp))
 	    {
 		kill_object_map(map);
 		return 1;
@@ -1966,8 +1966,8 @@ char_data* real_character(char_data* ch)
     if(!ch)
 	return NULL;
     
-    while(ch->orig)
-	ch = ch->orig;
+    while(ch && ch->orig)
+	ch = FindChar(ch->orig);
 
     return ch;
 }
@@ -1977,8 +1977,8 @@ char_data* curr_character(char_data* ch)
     if(!ch)
 	return NULL;
 
-    while(ch->curr)
-	ch = ch->curr;
+    while(ch && ch->curr)
+	ch = FindChar(ch->curr);
 
     return ch;
 }

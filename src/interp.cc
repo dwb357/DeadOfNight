@@ -2,8 +2,8 @@
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/13 08:56:47 $
-*  $Revision: 1.96.2.1 $
+*  $Date: 2001/12/25 14:03:42 $
+*  $Revision: 1.96.2.2 $
 */
 
 #include "config.h"
@@ -434,7 +434,7 @@ void set_connected(descriptor_data* d, int state)
 	    SEND_TO_Q("Your site has been banned.\n\r", d);
 	    state = CON_DISCONNECT;
 	}
-	else if(AUTH_PLAYER == 0 || player_count <= 0)
+	else if((AUTH_PLAYER == 0 || player_count <= 0))
 	{
 	    create_player(d->character);
 	    return;
@@ -536,7 +536,6 @@ void nanny_name(descriptor_data* d, const char* arg)
 	    d->character = new char_data;
 	    set_descriptor(d->character, d);
 	}
-	    
 	if(LoadChar(d->character, name, READ_FIRST))
 	    d->character->desc = d;
 	else
@@ -663,8 +662,8 @@ void reconnect(descriptor_data* d, char_data* ch)
     char	buf[MAX_STRING_LENGTH];
     bool	overtake = false;
     
-    while(ch->curr)
-	ch = ch->curr;
+    while(ch&&FindChar(ch->curr))
+	ch = FindChar(ch->curr);
 
     if(ch->desc)
     {				// nuke old descriptor

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/12/12 01:25:57 $
-*  $Revision: 1.180 $
+*  $Author: smith $
+*  $Date: 2001/12/13 08:56:46 $
+*  $Revision: 1.180.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -253,7 +253,7 @@ void do_auth(COMMAND_ARGS)
     
     EACH_DESCRIPTOR(d)
     {
-	if(d->character && d->character->name &&
+	if((d->character) && d->character->name &&
 	   d->connected == CON_AUTH)
 	{
 	    if(!name[0] || !str_cmp(GET_IDENT(d->character), name))
@@ -406,8 +406,6 @@ void do_instazone(COMMAND_ARGS)
 {
     char com, c, buf[80];
     int i, start_room, end_room, j, arg1, arg2, arg3;
-    char_data *p;
-    obj_data *o;
     room_data *room;
     FILE *fp;
   
@@ -439,7 +437,7 @@ void do_instazone(COMMAND_ARGS)
 	    /*
 	     *  first write out monsters
 	     */
-	    CHAR_IN_LIST(p, room->people)
+	    CHAR_IN_CHARLIST(p, room->people)
 		if (IS_NPC(p)) {
 		    com = 'M';
 		    arg1 = MobVnum(p);
@@ -447,20 +445,21 @@ void do_instazone(COMMAND_ARGS)
 		    arg3 = i;
 		    Zwrite(fp, com, 0, arg1, arg2, arg3, GET_NAME(p));
 		    for (j = 1; j<MAX_WEAR; j++) {
-			if (p->equipment[j]) {
-			    if (p->equipment[j]->item_number >= 0) {
+		        obj_data* item;
+			if ((item=FindObject(p->equipment[j]))) {
+			    if (item->item_number >= 0) {
 				com = 'E'; 
-				arg1 = ObjVnum(p->equipment[j]);
-				arg2 = obj_index[p->equipment[j]->item_number].number;
+				arg1 = ObjVnum(item);
+				arg2 = obj_index[item->item_number].number;
 				arg3 = j;
-				strcpy(buf, OBJ_SHORT(p->equipment[j]));
+				strcpy(buf, OBJ_SHORT(item));
 				Zwrite(fp, com,1,arg1, arg2, arg3, 
 				       buf);
-				RecZwriteObj(fp, p->equipment[j]);
+				RecZwriteObj(fp, item);
 			    }
 			}
 		    }
-		    OBJ_IN_LIST(o, p->carrying)
+		    OBJ_IN_OBJLIST(o, p->carrying)
 			if (o->item_number >= 0) {
 			    com = 'G';
 			    arg1 = ObjVnum(o);
@@ -476,7 +475,7 @@ void do_instazone(COMMAND_ARGS)
 	    /*
 	     *  write out objects in rooms
 	     */
-	    OBJ_IN_LIST(o, room->contents)
+	    OBJ_IN_OBJLIST(o, room->contents)
 		if (o->item_number >= 0) {
 		    com = 'O';
 		    arg1 = ObjVnum(o);
@@ -819,7 +818,7 @@ void do_at(COMMAND_ARGS)
     command_interpreter(ch, command, 0);
   
     /* check if the guy's still there */
-    CHAR_IN_LIST(target_mob, real_roomp(location)->people)
+    CHAR_IN_CHARLIST(target_mob, real_roomp(location)->people)
 	if (ch == target_mob) {
 	    char_from_room(ch);
 	    char_to_room(ch, original_loc);
@@ -833,7 +832,7 @@ void do_goto(COMMAND_ARGS)
 {
     char buf[MAX_INPUT_LENGTH];
     int loc_nr, location;
-    char_data *target_mob, *v;
+    char_data *target_mob;
     obj_data *target_obj;
     room_data* rp;
     bool new_room = FALSE;
@@ -940,7 +939,7 @@ void do_goto(COMMAND_ARGS)
   
     if(IS_SET(ch->flags, PLR_STEALTH))
     {
-	CHAR_IN_LIST(v, real_roomp(ch->in_room)->people)
+	CHAR_IN_CHARLIST(v, real_roomp(ch->in_room)->people)
 	    if((ch != v) && !is_stealthy(v, ch))
 	    {
 		act("$n steps into the shadows.", FALSE, ch, 0, v, TO_VICT);
@@ -966,7 +965,7 @@ void do_goto(COMMAND_ARGS)
   
     if(IS_SET(ch->flags, PLR_STEALTH))
     {
-	CHAR_IN_LIST(v, real_roomp(ch->in_room)->people)
+	CHAR_IN_CHARLIST(v, real_roomp(ch->in_room)->people)
 	    if((ch != v) && !is_stealthy(v, ch))
 	    {
 		act("$n slowly fades into existence.", TRUE, ch, 0,v,TO_VICT);
@@ -1092,7 +1091,7 @@ void do_stat(COMMAND_ARGS)
 	}
       
 	sb.append("\n\r------- Chars present -------\n\r");
-	CHAR_IN_LIST(k, rm->people)
+	CHAR_IN_CHARLIST(k, rm->people)
 	    if(CAN_SEE(ch, k))
 	    {
 		sb.append(GET_NAME(k));
@@ -1112,18 +1111,17 @@ void do_stat(COMMAND_ARGS)
 	if(!rm->lurkers.empty())
 	{
 	    sb.append("\n\r------- Lurkers present -------\n\r");
-	    CHAR_IN_LIST(k, rm->lurkers)
+	    CHAR_IN_CHARLIST(k, rm->lurkers)
 		sb.append(GET_NAME(k));
-	    if(IS_NPC(k))
-	    {
-		if(IS_SET(k->mob_act, ACT_POLYSELF))
-		    sb.printf(" (%s) (PC)\n\r",
-			      GET_NAME(real_character(k)));
-		else
-		    sb.append("(MOB)\n\r");
-	    }
-	    else
-		sb.append("(PC)\n\r");
+	        if(IS_NPC(k)) {
+		    if(IS_SET(k->mob_act, ACT_POLYSELF))
+		        sb.printf(" (%s) (PC)\n\r",
+			          GET_NAME(real_character(k)));
+		    else
+		        sb.append("(MOB)\n\r");
+	        }
+	        else
+		    sb.append("(PC)\n\r");
 	    END;
 	}
 	
@@ -1141,7 +1139,7 @@ void do_stat(COMMAND_ARGS)
 	}
 	
 	sb.append("\n\r--------- Contents ----------\n\r");
-	OBJ_IN_LIST(j, rm->contents)
+	OBJ_IN_OBJLIST(j, rm->contents)
 	    sb.append(OBJ_NAME(j));
 	sb.append("\n\r");
 	END;
@@ -1349,7 +1347,7 @@ void do_stat(COMMAND_ARGS)
 	{
 	    obj_data* eq;
 	    
-	    if((eq = k->equipment[WEAR_ONHAND]) != NULL &&
+	    if((eq = FindObject(k->equipment[WEAR_ONHAND])) != NULL &&
 	       eq->type_flag == ITEM_WEAPON)
 	    {
 		sb.printf("  Weapon: %s for %ldd%ld ", 
@@ -1357,7 +1355,7 @@ void do_stat(COMMAND_ARGS)
 			  eq->value[1], eq->value[2]);
 	    }
 
-	    if((eq = k->equipment[WEAR_OFFHAND]) &&
+	    if((eq = FindObject(k->equipment[WEAR_OFFHAND])) &&
 	       eq->type_flag == ITEM_WEAPON &&
 	       k->skills && k->skills[SKILL_DUAL_WIELD].learned > 0)
 	    {
@@ -1564,14 +1562,16 @@ void do_stat(COMMAND_ARGS)
 	else
 	    sb.append("In room: NOWHERE");
 	
-	if(j->carried_by)
-	    sb.printf("  Carried by: %s", GET_NAME(j->carried_by));
+	char_data* carrier;
+	obj_data* container;
+	if((carrier=FindChar(j->carried_by)))
+	    sb.printf("  Carried by: %s", GET_NAME(carrier));
 
-	else if(j->equipped_by)
-	    sb.printf("  Equipped by: %s", GET_NAME(j->equipped_by));
+	else if((carrier=FindChar(j->equipped_by)))
+	    sb.printf("  Equipped by: %s", GET_NAME(carrier));
 
-	else if(j->in_obj)
-	    sb.printf("  In object: %s", fname(OBJ_NAME(j->in_obj)));
+	else if((container=FindObject(j->in_obj)))
+	    sb.printf("  In object: %s", fname(OBJ_NAME(container)));
 
 	else
 	    sb.append("  On floor");
@@ -1692,10 +1692,9 @@ void do_stat(COMMAND_ARGS)
       
 	if(!j->contains.empty())
 	{
-	    obj_data* obj;
 
 	    sb.append("Contains :\n\r");
-	    OBJ_IN_LIST(obj, j->contains) {
+	    OBJ_IN_OBJLIST(obj, j->contains) {
 		sb.append(fname(OBJ_NAME(obj)));
 	        sb.append("\n\r");
 	    } END;
@@ -2110,7 +2109,7 @@ public:
 
 	    EACH_DESCRIPTOR(d) 
 	    {
-		if (!d->connected && d->character)
+		if (!d->connected && (d->character))
 		{
 		    send_to_char("The demi-lich has forced you to 'wake'.\n\r",
 				 d->character);
@@ -2261,6 +2260,7 @@ void do_snoop(COMMAND_ARGS)
 {
   char targ[MAX_STRING_LENGTH];
   char_data *victim;
+  char_data* snoop_targ;
   
   if (!ch->desc)
     return;
@@ -2272,10 +2272,11 @@ void do_snoop(COMMAND_ARGS)
   
   if(!*targ)
   {
-      if(ch->desc && ch->desc->snoop.snooping)
+      char_data* snoop_targ;
+      if(ch->desc && (snoop_targ = FindChar(ch->desc->snoop.snooping)))
       {
 	  print_ch(ch, "You are snooping: %s\n\r",
-		   GET_NAME(ch->desc->snoop.snooping));
+		   GET_NAME(snoop_targ));
       }
       else
 	  send_to_char("You aren't nosy right now\n\r", ch);
@@ -2293,12 +2294,12 @@ void do_snoop(COMMAND_ARGS)
   }
   if(victim == ch)	{
     send_to_char("Ok, you just snoop yourself.\n\r",ch);
-    if(ch->desc->snoop.snooping) {
-      if (ch->desc->snoop.snooping->desc)
-	ch->desc->snoop.snooping->desc->snoop.snoop_by = 0;
+    if((snoop_targ=FindChar(ch->desc->snoop.snooping))) {
+      if (snoop_targ->desc)
+	snoop_targ->desc->snoop.snoop_by = 0;
       else {
 	print_see_log(ch, "caught %s snooping %s with no descriptor!",
-		      GET_REAL_NAME(ch), GET_NAME(ch->desc->snoop.snooping));
+		      GET_REAL_NAME(ch), GET_NAME(snoop_targ));
       }
       ch->desc->snoop.snooping = 0;
     }
@@ -2317,12 +2318,12 @@ void do_snoop(COMMAND_ARGS)
   
   send_to_char("Ok. \n\r",ch);
   
-  if(ch->desc->snoop.snooping)
-    if (ch->desc->snoop.snooping->desc)
-      ch->desc->snoop.snooping->desc->snoop.snoop_by = 0;
+  if((snoop_targ=FindChar(ch->desc->snoop.snooping)))
+    if (snoop_targ->desc)
+      snoop_targ->desc->snoop.snoop_by = 0;
   
-  ch->desc->snoop.snooping = victim;
-  victim->desc->snoop.snoop_by = ch;
+  ch->desc->snoop.snooping = victim->Ident();
+  victim->desc->snoop.snoop_by = ch->Ident();
   return;
 }
 
@@ -2474,7 +2475,7 @@ void do_force(COMMAND_ARGS)
 	    return;
 	}
 	
-	CHAR_IN_LIST(vict, rp->people)
+	CHAR_IN_CHARLIST(vict, rp->people)
 	    if(IS_PC(vict) && GET_TRUST(ch) > GET_TRUST(vict))
 	    {
 		act(buf, FALSE, ch, 0, vict, TO_VICT);
@@ -2573,7 +2574,7 @@ void do_csocket(COMMAND_ARGS)
 	{
 	    if (d->descriptor == i)
 	    {
-		if(d->character && GET_TRUST(ch) < GET_TRUST(d->character))
+		if((d->character) && GET_TRUST(ch) < GET_TRUST(d->character))
 		    send_to_char("No, that's violent.\n\r", ch);
 		else
 		{
@@ -2868,19 +2869,31 @@ static void purge_one_room(int rnum, room_data *rp, int *range)
     return;
 
   while(!rp->people.empty()) {
-    ch = rp->people.back();
-    send_to_char("A god strikes the heavens making the ground around you erupt into a\n\r", ch);
-    send_to_char("fluid fountain boiling into the ether.  All that's left is the Void\n\r.", ch);
-    char_from_room(ch);
-    char_to_room(ch, ROOM_NULL);	/* send character to the void */
-    do_look(ch, "", 15);
-    act("$n tumbles into the Void.", TRUE, ch, 0, 0, TO_ROOM);
+    ch = FindChar(rp->people.back());
+    if (ch) {
+        send_to_char("A god strikes the heavens making the ground around you erupt into a\n\r", ch);
+        send_to_char("fluid fountain boiling into the ether.  All that's left is the Void\n\r.", ch);
+        char_from_room(ch);
+        char_to_room(ch, ROOM_NULL);	/* send character to the void */
+        do_look(ch, "", 15);
+        act("$n tumbles into the Void.", TRUE, ch, 0, 0, TO_ROOM);
+    }
+    else {
+        print_log("Bad stuff happening in purge_one_room with people");
+        rp->people.pop_back();
+    }
   }
 
   while (!rp->contents.empty()) {
-    obj = rp->contents.back();
-    obj_from_room(obj);
-    obj_to_room(obj, ROOM_NULL);	/* send item to the void */
+    obj = FindObject(rp->contents.back());
+    if (obj) {
+      obj_from_room(obj);
+      obj_to_room(obj, ROOM_NULL);	/* send item to the void */
+    }
+    else {
+        print_log("Bad stuff happening in purge_one_room with contents");
+        rp->contents.pop_back();
+    }
   }
 
   completely_cleanout_room(rp); /* clear out the pointers */
@@ -3001,12 +3014,12 @@ void do_purge(COMMAND_ARGS)
 	    act("$n purges the room.\n\r",
 		FALSE, ch, 0, 0, TO_ROOM);
 
-	CHAR_IN_LIST(vict, real_roomp(ch->in_room)->people)
+	CHAR_IN_CHARLIST(vict, real_roomp(ch->in_room)->people)
 	    if(!IS_PC(vict))
 		purge_char(vict);
 	END;
       
-	OBJ_IN_LIST(obj, real_roomp(ch->in_room)->contents)
+	OBJ_IN_OBJLIST(obj, real_roomp(ch->in_room)->contents)
 	    if(!IS_OBJ_STAT(obj, ITEM_NOPURGE) || all)
 		extract_obj(obj);
 	END;
@@ -3420,7 +3433,7 @@ void do_restore(COMMAND_ARGS)
 	    return;
 	}
 	
-	CHAR_IN_LIST(victim, rp->people)
+	CHAR_IN_CHARLIST(victim, rp->people)
 	    if(IS_PC(victim))
 		restore_one(victim, ch);
 	END;

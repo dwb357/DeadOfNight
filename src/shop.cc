@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.37 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.38 $
 ************************************************************************* */
 
 #include "config.h"
@@ -411,7 +411,6 @@ void shopping_value( char *arg, char_data *ch,
 void shopping_list( char *arg, char_data *ch,
 		   char_data *keeper, shop_data* shop)
 {
-    obj_data* temp1;
     int found_obj = FALSE;
     
     if(!(is_ok(keeper,ch,shop)))
@@ -419,7 +418,7 @@ void shopping_list( char *arg, char_data *ch,
   
     send_to_char("You can buy:\n\r", ch);
     
-    OBJ_IN_LIST(temp1, keeper->carrying)
+    OBJ_IN_OBJLIST(temp1, keeper->carrying)
 	if((CAN_SEE_OBJ(ch,temp1)) && (temp1->cost>0))
 	{
 	    if(!found_obj)
@@ -700,10 +699,9 @@ void check_shops(char_data* ch)
 		{
 		    if(shop->producing[i] > 0)
 		    {
-			obj_data* obj;
 			bool found = false;
 
-			OBJ_IN_LIST(obj, mob->carrying)
+			OBJ_IN_OBJLIST(obj, mob->carrying)
 			    if(obj->item_number == shop->producing[i])
 			    {
 				found = true;

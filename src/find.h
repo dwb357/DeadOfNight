@@ -3,17 +3,17 @@
 
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:57 $
+*  $Revision: 1.11 $
 */
 
 
 #include "structs.h"
 
 /* objects */
-obj_data *get_obj_in_list(const char *name, obj_list& list);
-obj_data *get_obj_in_list_num(int num, obj_list& list);
+obj_data *get_obj_in_list(const char *name, OBJLIST& list);
+obj_data *get_obj_in_list_num(int num, OBJLIST& list);
 obj_data *get_obj(const char *name);
 obj_data *get_obj_by_room(room_data *room, const char *name);
 obj_data *get_obj_by_obj(obj_data *obj, const char *name);
@@ -32,7 +32,7 @@ char_data *get_char_by_obj(obj_data *obj, const char *name);
 char_data *get_char_room_vis(char_data *ch, const char *name);
 char_data *get_char_vis_world(char_data *ch, const char *name, int *count);
 char_data *get_char_vis(char_data *ch, const char *name);
-obj_data *get_obj_in_list_vis(char_data *ch, const char *name, obj_list& list);
+obj_data *get_obj_in_list_vis(char_data *ch, const char *name, OBJLIST& list);
 obj_data *get_obj_vis(char_data *ch, const char *name);
 obj_data *get_obj_vis_world(char_data *ch, const char *name, int *count);
 obj_data *get_obj_in_equip_vis(char_data* ch, const char* name);

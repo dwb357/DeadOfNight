@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/12/20 21:07:25 $
-*  $Revision: 1.126 $
+*  $Author: smith $
+*  $Date: 2001/12/25 14:03:42 $
+*  $Revision: 1.125.2.1 $
 */
 
 #include "config.h"
@@ -453,12 +453,11 @@ int geyser(char_data* targ, char_data *ch,
 int green_slime(char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    char_data *cons;
     int found = FALSE;
 
     if(type == occurIdle && AWAKE(targ))
     {
-	CHAR_IN_LIST(cons, real_roomp(targ->in_room)->people)
+	CHAR_IN_CHARLIST(cons, real_roomp(targ->in_room)->people)
 	    if((!IS_NPC(cons)) && !IS_IMMORTAL(cons))
 	    {
 		send_to_char(
@@ -476,11 +475,9 @@ int green_slime(char_data* targ, char_data *ch,
 int thief(char_data* targ, char_data *ch,
 	  OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    char_data *cons;
-
     if(type == occurIdle && AWAKE(targ) && GET_POS(targ) == POSITION_STANDING)
     {
-	CHAR_IN_LIST(cons, real_roomp(targ->in_room)->people)
+	CHAR_IN_CHARLIST(cons, real_roomp(targ->in_room)->people)
 	    if(!IS_NPC(cons) &&
 	       !IS_IMMORTAL(cons) &&
 	       (number(1,5)<=2) && CAN_SEE(targ, cons))
@@ -565,7 +562,6 @@ int replicant(char_data* targ,  char_data *ch,
 int fido(char_data* targ, char_data *ch,
 	 OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    register obj_data *i;
     register room_data *rp = 0;
 
     if (type != occurIdle ||
@@ -573,7 +569,7 @@ int fido(char_data* targ, char_data *ch,
 	(rp = real_roomp(targ->in_room)) == 0)
 	return(FALSE);
     
-    OBJ_IN_LIST(i, rp->contents)
+    OBJ_IN_OBJLIST(i, rp->contents)
 	if (GET_ITEM_TYPE(i)==ITEM_CONTAINER && i->value[3]) 
 	{
 	    obj_data* temp;
@@ -582,9 +578,11 @@ int fido(char_data* targ, char_data *ch,
 
 	    while(!i->contains.empty())
 	    {
-		temp = i->contains.back();
-		obj_from_obj(temp);
-		obj_to_room(temp, targ->in_room);
+		temp = FindObject(i->contains.back());
+		if (temp) {
+		    obj_from_obj(temp);
+		    obj_to_room(temp, targ->in_room);
+		}
 	    }
 
 	    extract_obj(i);
@@ -599,15 +597,13 @@ int fido(char_data* targ, char_data *ch,
 int janitor(char_data* targ, char_data *ch,
 	    OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    obj_data* i;
-
     room_data* rp;
 
     if(type != occurIdle || !AWAKE(targ))
         return(FALSE);
 
     rp = real_roomp(targ->in_room);
-    OBJ_IN_LIST(i, rp->contents)
+    OBJ_IN_OBJLIST(i, rp->contents)
         if (IS_SET(i->wear_flags, ITEM_TAKE) && 
             ((i->type_flag == ITEM_DRINKCON) ||
              (i->cost <= 10))) {
@@ -657,39 +653,33 @@ int RustMonster(char_data* targ, char_data *ch,
      **  helm
      */
 
-    if (ch->equipment[WEAR_ONHAND]) 
+    if ((t_item=FindObject(ch->equipment[WEAR_ONHAND]))) 
     {
-	t_item = ch->equipment[WEAR_ONHAND];
 	t_pos = WEAR_ONHAND;
     }
-    else if (ch->equipment[WEAR_OFFHAND]) 
+    else if ((t_item=FindObject(ch->equipment[WEAR_OFFHAND]))) 
     { 
-	t_item = ch->equipment[WEAR_OFFHAND];
 	t_pos = WEAR_OFFHAND;
     }
-    else if (ch->equipment[WEAR_BODY]) 
+    else if ((t_item=FindObject(ch->equipment[WEAR_BODY]))) 
     {
-	t_item = ch->equipment[WEAR_BODY];
 	t_pos = WEAR_BODY;
     }
-    else if (ch->equipment[WEAR_LEGS]) 
+    else if ((t_item=FindObject(ch->equipment[WEAR_LEGS]))) 
     {
-	t_item = ch->equipment[WEAR_LEGS];
 	t_pos = WEAR_LEGS;
     }
-    else if (ch->equipment[WEAR_ARMS]) 
+    else if ((t_item=FindObject(ch->equipment[WEAR_ARMS]))) 
     {
-	t_item = ch->equipment[WEAR_ARMS];
 	t_pos = WEAR_ARMS;
     }
-    else if (ch->equipment[WEAR_HEAD]) 
+    else if ((t_item=FindObject(ch->equipment[WEAR_HEAD]))) 
     {
-	t_item = ch->equipment[WEAR_HEAD];
 	t_pos = WEAR_HEAD;
     }
     else 
     {
-	return(FALSE);
+	return FALSE;
     }
 
     /*
@@ -737,14 +727,12 @@ int temple_labrynth_liar(char_data* targ, char_data *ch,
 int temple_labrynth_sentry(char_data* targ, char_data *ch,
 			   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    char_data *tch;
-  
     if(type != occurCombat || !AWAKE(targ) || check_soundproof(targ))
 	return FALSE;
     
     /* Find a dude to do very evil things upon ! */
   
-    CHAR_IN_LIST(tch, real_roomp(targ->in_room)->people)
+    CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
 	if( GET_MAX_LEVEL(tch)>10 && CAN_SEE(targ, tch)) 
 	{
 	    act("The sentry snaps out of his trance and ...", 
@@ -907,7 +895,7 @@ int citizen(char_data* targ, char_data *ch,
 int cityguard(char_data* targ, char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    char_data *tch, *evil;
+    char_data *evil;
     char_data* vict;
     int max_evil;
   
@@ -925,7 +913,7 @@ int cityguard(char_data* targ, char_data *ch,
   
 	if (!check_peaceful(targ, ""))
 	{
-	    CHAR_IN_LIST(tch, real_roomp(targ->in_room)->people)
+	    CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
 		if (IS_NPC(tch) &&
 		    IsUndead(tch) &&
 		    CAN_SEE(targ, tch) &&
@@ -1056,9 +1044,11 @@ int jugglernaut(char_data* targ, char_data *ch,
 	if (IS_CARRYING_N(targ) < 1) return FALSE;
     
 	i = number(0,IS_CARRYING_N(targ));
-	OBJ_IN_LIST(tmp_obj, targ->carrying)
-	    if(--i <= 0)
+	OBJ_IN_OBJLIST(obj, targ->carrying)
+	    if(--i <= 0) {
+	        tmp_obj=obj;
 		break;
+	    }
 	END;
 
 	if (number(0,6)) {
@@ -1490,7 +1480,7 @@ int NewThalosMayor(char_data* targ, char_data *ch,
 int SultanGuard(char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    char_data *tch, *evil;
+    char_data *evil;
     char_data* vict;
     int max_evil;
   
@@ -1520,7 +1510,7 @@ int SultanGuard(char_data* targ, char_data *ch,
 	if (check_peaceful(targ, ""))
 	    return FALSE;
   
-	CHAR_IN_LIST(tch, real_roomp(targ->in_room)->people)
+	CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
 	    if(IS_SET(tch->flags, PLR_PKILLER))
 	    {
 		if(!check_soundproof(targ))
@@ -1559,7 +1549,7 @@ int SultanGuard(char_data* targ, char_data *ch,
 int MordGuard(char_data* targ, char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    char_data *tch, *evil;
+    char_data *evil;
     int max_evil;
   
     if(!AWAKE(targ))
@@ -1588,7 +1578,7 @@ int MordGuard(char_data* targ, char_data *ch,
 	if (check_peaceful(targ, ""))
 	    break;
   
-	CHAR_IN_LIST(tch, real_roomp(targ->in_room)->people)
+	CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
 	    if(IS_SET(tch->flags, PLR_PKILLER))
 	    {
 		if(!check_soundproof(targ))
@@ -2163,12 +2153,12 @@ int trapper(char_data* targ, char_data *ch,
     {
     case occurIdle:
 	// attack anybody walking on us
-	CHAR_IN_LIST(tch, real_roomp(targ->in_room)->people)
+	CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
 	    if(targ != tch && !IS_IMMORTAL(tch) &&
 	       !IS_AFFECTED(tch,AFF_FLYING)) 
 	    {
 		set_fighting(targ,tch);
-		return(TRUE);
+		return TRUE;
 	    }
 	END;
 	return FALSE;
@@ -2187,7 +2177,7 @@ int trapper(char_data* targ, char_data *ch,
 	    tch = ch;
 	
 	if (IS_IMMORTAL(tch))
-	    return(FALSE);
+	    return FALSE;
     
 	/* Equipment must save against crush - will fail 25% of the time */
 	DamageStuff(tch,TYPE_CRUSH,number(0,7));
@@ -2212,7 +2202,7 @@ int trapper(char_data* targ, char_data *ch,
 	    SET_POS(tch, POSITION_DEAD);
 	    DamageEpilog(ch, tch, DEATH_NORMAL);
 	}
-	return(TRUE);
+	return TRUE;
     }
 
     return FALSE;
@@ -2221,7 +2211,6 @@ int trapper(char_data* targ, char_data *ch,
 int trogcook(char_data* targ, char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    char_data *tch;
     obj_data *corpse;
     char buf[MAX_INPUT_LENGTH];
 
@@ -2230,7 +2219,7 @@ int trogcook(char_data* targ, char_data *ch,
     if(type != occurIdle)
 	return FALSE;
 	
-    CHAR_IN_LIST(tch, real_roomp(targ->in_room)->people)
+    CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
 	if(IS_NPC(tch) && IsAnimal(tch) && CAN_SEE(targ, tch)) 
 	{
 	    if (!check_soundproof(targ))
@@ -2343,7 +2332,7 @@ int golgar(char_data* targ, char_data *ch,
 int troguard(char_data* targ, char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    char_data *tch, *good;
+    char_data *good;
     int max_good;
   
     if (!AWAKE(targ))
@@ -2365,7 +2354,7 @@ int troguard(char_data* targ, char_data *ch,
 	max_good = -1001;
 	good = 0;
   
-	CHAR_IN_LIST(tch, real_roomp(targ->in_room)->people)
+	CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
 	    if ((GET_ALIGNMENT(tch) > max_good) && !IS_IMMORTAL(tch) &&
 		(!IS_NPC(tch) || (IS_NPC(tch) && (GET_RACE(tch) != RACE_TROGLODYTE))))
 	    {
@@ -2517,7 +2506,6 @@ int ghostsoldier(char_data* targ, char_data *ch,
 int lone_troll (char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    obj_data *i, *temp;
     room_data* rp;
 
     if (type != occurIdle || !AWAKE(targ))
@@ -2525,13 +2513,13 @@ int lone_troll (char_data* targ, char_data *ch,
 
     /*** go through contents of room ***/   
     rp = real_roomp(targ->in_room);
-    OBJ_IN_LIST(i, rp->contents)
+    OBJ_IN_OBJLIST(i, rp->contents)
 	/*** check for a corpse ***/
 	if (GET_ITEM_TYPE(i)==ITEM_CONTAINER && i->value[3]) {
 	    act("$n plunders a corpse and then hungrily devours it!",
 		FALSE, targ, 0, 0, TO_ROOM);
 
-	    OBJ_IN_LIST(temp, i->contains)
+	    OBJ_IN_OBJLIST(temp, i->contains)
 		/*** take item from corpse if possible ***/
 		if (IS_SET(temp->wear_flags, ITEM_TAKE)) {
 		    obj_from_obj(temp);
@@ -2551,11 +2539,11 @@ int lone_troll (char_data* targ, char_data *ch,
 
 	    /*** destroy the corpse ***/
 	    extract_obj(i);
-	    return(TRUE);
+	    return TRUE;
 	}
     END;
 
-    return(FALSE);
+    return FALSE;
 }
 
 int tyrsis_magician (char_data* targ, char_data *ch,
@@ -2950,7 +2938,7 @@ int mindflayer(char_data* targ, char_data *ch,
 int attack_evil (char_data* targ, char_data *ch,
 		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    char_data *tempch, *evilch;
+    char_data *evilch;
     int evil_align=-350;
 
     /*** do nothing if asleep or fighting ***/
@@ -2959,7 +2947,7 @@ int attack_evil (char_data* targ, char_data *ch,
    
     /*** find the most evil pc or npc in the room (except for gods :) ***/
     evilch=NULL;
-    CHAR_IN_LIST(tempch, real_roomp(targ->in_room)->people)
+    CHAR_IN_CHARLIST(tempch, real_roomp(targ->in_room)->people)
 	if(IS_SET(tempch->flags, PLR_PKILLER))
 	{
 	    if(!check_soundproof(targ))
@@ -3015,7 +3003,6 @@ int attack_evil (char_data* targ, char_data *ch,
 int possession_mob (char_data* targ, char_data *ch,
 		    OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    char_data*	tempch;
     char_data*	vict = NULL;
 
     switch(type)
@@ -3023,7 +3010,7 @@ int possession_mob (char_data* targ, char_data *ch,
     case occurIdle:
 	// possession zombies can't abide the presence of other
 	//  undead, rather jealous chaps you might say...
-	CHAR_IN_LIST(tempch, real_roomp(targ->in_room)->people)
+	CHAR_IN_CHARLIST(tempch, real_roomp(targ->in_room)->people)
 	    if(targ != tempch && 
 	       tempch->race == RACE_UNDEAD &&
 	       !IS_IMMORTAL(tempch) &&
@@ -3063,7 +3050,6 @@ int possession_mob (char_data* targ, char_data *ch,
 int wild_undead(char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    char_data*	tempch;
     char_data*	vict = NULL;
     char_data*	boss = NULL;
     int		      	boss_level = GET_MAX_LEVEL(targ) - 1;
@@ -3074,7 +3060,7 @@ int wild_undead(char_data* targ, char_data *ch,
 	// search the room for both the highest level
 	//  similar undead in the room and the first
 	//  player.
-	CHAR_IN_LIST(tempch, real_roomp(targ->in_room)->people)
+	CHAR_IN_CHARLIST(tempch, real_roomp(targ->in_room)->people)
 	    if(CAN_SEE(targ, tempch) &&
 	       !IS_SET(tempch->flags, PLR_NOHASSLE))
 	    {
@@ -3980,12 +3966,13 @@ protected:
 
     virtual bool Take(char_data* taker, obj_data *obj) {
 	assert(taker && obj);
-  
+        
+        char_data* carrier;
 	// get the object from wherever it is
 	if (obj->carried_by)
 	    obj_from_char(obj);
-	else if (obj->equipped_by)
-	    unequip_char(obj->equipped_by, obj->eq_pos);
+	else if ((carrier=FindChar(obj->equipped_by)))
+	    unequip_char(carrier, obj->eq_pos);
 	else if (obj->in_obj)
 	    obj_from_obj(obj);
 	else if (obj->in_room > 0)
@@ -4062,7 +4049,7 @@ protected:
 	    return Go(targ, rnum);
 		
 	// if we get to here, the ring is in the same room
-
+        obj_data* container;
 	// does the hunter already have the ring
 	if (victim == targ) 
 	{
@@ -4078,9 +4065,9 @@ protected:
 	}
 
 	// is the ring in a container (on the ground presumably)
-	else if (obj->in_obj) 
+	else if ((container=FindObject(obj->in_obj))) 
 	{
-	    act("$n gets the $p from the $P.", FALSE, targ, obj, obj->in_obj,
+	    act("$n gets the $p from the $P.", FALSE, targ, obj, container,
 		TO_ROOM);
 	    obj_from_obj(obj);
 	    obj_to_char(obj, targ);

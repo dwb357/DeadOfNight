@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2001/12/09 14:23:28 $						  *
-*  $Revision: 1.164 $							  *
+*  $Date: 2001/12/13 08:56:47 $						  *
+*  $Revision: 1.164.2.1 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -183,11 +183,9 @@ void ShifterTargetReaction (char_data *ch, char_data *targ)
 
 void CountInvBits(char_data *ch, int flag, int fail, int *count)
 {
-    obj_data* o;
-  
     *count = 0;
 
-    OBJ_IN_LIST(o, ch->carrying)
+    OBJ_IN_OBJLIST(o, ch->carrying)
 	if(IS_SET(o->extra_flags, flag))
 	    *count += 1;
     END;
@@ -199,11 +197,12 @@ void CountInvBits(char_data *ch, int flag, int fail, int *count)
 void CountEqBits(char_data *ch, int flag, int fail, int *count)
 {
     int pos;
+    obj_data* item;
 
     *count = 0;
 
     for(pos = 1; pos < MAX_WEAR; pos++) {
-	if(ch->equipment[pos] && IS_SET(ch->equipment[pos]->extra_flags, flag))
+	if((item=FindObject(ch->equipment[pos])) && IS_SET(item->extra_flags, flag))
 	    *count +=1;
     }
 
@@ -1081,7 +1080,7 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname)
 		} else {
 		    if (!rp->people.empty()) {
 			act("$n reaches down and scrambles reality.",
-			    FALSE, ch, NULL, rp->people.back(), 
+			    FALSE, ch, NULL, FindChar(rp->people.back()), 
 			    ACT_TO_CHAR | TO_ROOM);
 		    }
 		    cleanout_room(rp);
@@ -1306,7 +1305,7 @@ int IsVampire(char_data* ch)
     {
 	if(GET_RACE(ch) == RACE_VAMPIRE)
 	    return true;
-	ch = ch->orig;
+	ch = FindChar(ch->orig);
     }
 
     return false;
@@ -1471,7 +1470,6 @@ void SetHunting(char_data *ch, char_data *tch)
 void CallForGuard(char_data *ch, char_data *vict,
 		  int lev, int area)
 {
-    char_data *i;
     int type1, type2;
 
     if(!vict)
@@ -1625,14 +1623,14 @@ int HasObject(char_data *ch, int ob_num)
     found = 0;
 
     for (j=1; j<MAX_WEAR; j++)
-	if (ch->equipment[j])
-	    found += RecCompObjNum(ch->equipment[j], ob_num);
+	if ((i=FindObject(ch->equipment[j])))
+	    found += RecCompObjNum(i, ob_num);
 
     if (found > 0)
 	return(TRUE);
 
 	/* carrying */
-    OBJ_IN_LIST(i, ch->carrying)
+    OBJ_IN_OBJLIST(i, ch->carrying)
 	found += RecCompObjNum(i, ob_num);
     END;
 
@@ -1642,14 +1640,16 @@ int HasObject(char_data *ch, int ob_num)
 
 char_data *char_holding(obj_data *obj)
 {
+    char_data* carrier;
+    obj_data* container;
     if(obj->in_room != NOWHERE)
 	return NULL;
-    else if (obj->carried_by)
-	return obj->carried_by;
-    else if (obj->equipped_by)
-	return obj->equipped_by;
-    else if (obj->in_obj)
-	return char_holding(obj->in_obj);
+    else if ((carrier=FindChar(obj->carried_by)))
+	return carrier;
+    else if ((carrier=FindChar(obj->equipped_by)))
+	return carrier;
+    else if ((container=FindObject(obj->in_obj)))
+	return char_holding(container);
     else
 	return NULL;
 }
@@ -1662,9 +1662,7 @@ int RecCompObjNum(obj_data *o, int obj_num)
 	total = 1;
 
     if (ITEM_TYPE(o) == ITEM_CONTAINER) {
-	obj_data* it;
-
-	OBJ_IN_LIST(it, o->contains)
+	OBJ_IN_OBJLIST(it, o->contains)
 	    total += RecCompObjNum(it, obj_num);
 	END;
     }
@@ -1904,18 +1902,18 @@ void push_character(char_data* ch, char_data* new_ch)
     {
 	ch->desc->character = new_ch;
     
-	if((god = ch->desc->snoop.snoop_by) != 0)
-	    god->desc->snoop.snooping = new_ch;
+	if((god = FindChar(ch->desc->snoop.snoop_by)) != 0)
+	    god->desc->snoop.snooping = new_ch->Ident();
 
 	if(ch->desc->snoop.snooping)
-	    ch->desc->snoop.snooping = new_ch;
+	    ch->desc->snoop.snooping = new_ch->Ident();
     }
     
     new_ch->desc = ch->desc;
     ch->desc = 0;
     
-    new_ch->orig = ch;
-    ch->curr = new_ch;
+    new_ch->orig = ch->Ident();
+    ch->curr = new_ch->Ident();
 
     // move the new character to the front of the list (it's probably
     // in the mob portion of the list right now
@@ -1928,15 +1926,15 @@ char_data* pop_character(char_data* ch)
     char_data* new_ch;
     char_data* god;
 
-    if((new_ch = ch->orig) != 0)
+    if((new_ch = FindChar(ch->orig)) != 0)
     {
 	if(ch->desc)
 	{
-	    if((god = ch->desc->snoop.snoop_by) != 0)
-		god->desc->snoop.snooping = new_ch;
+	    if((god = FindChar(ch->desc->snoop.snoop_by)) != 0)
+		god->desc->snoop.snooping = new_ch->Ident();
 
 	    if(ch->desc->snoop.snooping)
-		ch->desc->snoop.snooping = new_ch;
+		ch->desc->snoop.snooping = new_ch->Ident();
 
 	    ch->desc->character = new_ch;
 	}
@@ -1966,9 +1964,11 @@ void StuffToRoom(char_data* ch, int in_room)
 
     while(!ch->carrying.empty())
     {
-	obj = ch->carrying.back();
-	obj_from_char(obj);
-	obj_to_room(obj, in_room);
+	obj = FindObject(ch->carrying.back());
+	if (obj) {
+	    obj_from_char(obj);
+	    obj_to_room(obj, in_room);
+	}
     }
 }
 
@@ -1999,15 +1999,23 @@ void ObjFromCorpse(obj_data *c)
     {
 	while(!c->contains.empty())
 	{
-	    obj = c->contains.back();
-	    obj_from_obj(obj);
-
-	    if (c->in_obj)
-		obj_to_obj(obj, c->in_obj);
-	    else if (c->carried_by)
-		obj_to_room(obj, c->carried_by->in_room);
-	    else if (c->in_room != NOWHERE)
-		obj_to_room(obj, c->in_room);
+	    obj = FindObject(c->contains.back());
+	    if (obj) {
+	        obj_from_obj(obj);
+	    
+	        char_data* carrier;
+	        obj_data* container;
+	        if ((container=FindObject(c->in_obj)))
+		    obj_to_obj(obj, container);
+	        else if ((carrier=FindChar(c->carried_by)))
+		    obj_to_room(obj, carrier->in_room);
+	        else if (c->in_room != NOWHERE)
+		    obj_to_room(obj, c->in_room);
+            }
+            else {
+                print_log("really bad stuff going on with obj_from_corpse");
+                c->contains.pop_back();
+            }
 	}
     }
 
@@ -2773,7 +2781,7 @@ char_data* FindAnnoy(char_data* ch)
     
     /* count possibilities */
     count = 0;
-    CHAR_IN_LIST(tar, rp->people)
+    CHAR_IN_CHARLIST(tar, rp->people)
 	if(ch != tar && CAN_SEE(ch, tar) && !IS_NPC(tar) && !IS_IMMORTAL(tar))
 	    count++;
     END;
@@ -2785,9 +2793,10 @@ char_data* FindAnnoy(char_data* ch)
     // pick a random target
     count = number(1, count);
 
-    CHAR_IN_LIST(tar, rp->people)
-	if(ch != tar && CAN_SEE(ch, tar) && !IS_NPC(tar) && !IS_IMMORTAL(tar))
+    CHAR_IN_CHARLIST(tmp, rp->people)
+	if(ch != tmp && CAN_SEE(ch, tmp) && !IS_NPC(tmp) && !IS_IMMORTAL(tmp))
 	{
+	    tar=tmp;
 	    if(count-- >= 0)
 		break;
 	}

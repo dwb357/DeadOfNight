@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.63 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.64 $
 */
 #include "config.h"
 
@@ -757,17 +757,17 @@ bool is_instrument(obj_data* obj, int instrument)
 
 bool has_instrument(char_data* ch, int instrument)
 {
-    return (is_instrument(ch->equipment[WEAR_ONHAND], instrument) ||
-	    is_instrument(ch->equipment[WEAR_OFFHAND], instrument));
+    return (is_instrument(FindObject(ch->equipment[WEAR_ONHAND]), instrument) ||
+	    is_instrument(FindObject(ch->equipment[WEAR_OFFHAND]), instrument));
 }
 
 obj_data* find_instrument(char_data* ch, int instrument)
 {
-    if(is_instrument(ch->equipment[WEAR_ONHAND], instrument))
-	return ch->equipment[WEAR_ONHAND];
+    if(is_instrument(FindObject(ch->equipment[WEAR_ONHAND]), instrument))
+	return FindObject(ch->equipment[WEAR_ONHAND]);
 
-    if(is_instrument(ch->equipment[WEAR_OFFHAND], instrument))
-	return ch->equipment[WEAR_OFFHAND];
+    if(is_instrument(FindObject(ch->equipment[WEAR_OFFHAND]), instrument))
+	return FindObject(ch->equipment[WEAR_OFFHAND]);
     
     return NULL;
 }
@@ -1007,7 +1007,6 @@ bool can_attack(char_data* ch, char_data* victim)
 
 char_data*	RandomOpponent(char_data* ch, char_data* cont)
 {
-    char_data*	victim;
     int		points;
     room_data*	rp = real_roomp(ch->in_room);
 
@@ -1018,7 +1017,7 @@ char_data*	RandomOpponent(char_data* ch, char_data* cont)
 	return NULL;
 
     points = 0;
-    CHAR_IN_LIST(victim, rp->people)
+    CHAR_IN_CHARLIST(victim, rp->people)
 	if(!can_attack(ch, victim) ||
 	   victim == cont ||
 	   in_group(victim, cont))
@@ -1037,7 +1036,7 @@ char_data*	RandomOpponent(char_data* ch, char_data* cont)
     END;
 
     points = number(0, points);
-    CHAR_IN_LIST(victim, rp->people)
+    CHAR_IN_CHARLIST(victim, rp->people)
 	if(!can_attack(ch, victim) ||
 	   victim == cont ||
 	   in_group(victim, cont))

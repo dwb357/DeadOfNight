@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/10 06:28:09 $
-*  $Revision: 1.80 $
+*  $Date: 2001/12/13 08:56:47 $
+*  $Revision: 1.80.2.1 $
  */
 
 #include "config.h"
@@ -824,8 +824,8 @@ void char_data::clear(void)
     carrying.clear();
 
     desc = NULL;
-    orig = NULL;
-    curr = NULL;
+    orig = 0;
+    curr = 0;
     
     master = 0;
     
@@ -1055,10 +1055,11 @@ char_data::~char_data(void)
 	FREE(skills);
 
     while(!carrying.empty())
-	extract_obj(carrying.back());
+        if ((obj=FindObject(carrying.back())))
+	    extract_obj(obj);
 
     for(i = 1 ; i < MAX_WEAR ; ++i)
-	if((obj = equipment[i]) != 0)
+	if((obj = FindObject(equipment[i])) != 0)
 	    extract_obj(obj);
 
     while((aff = affected) != 0)

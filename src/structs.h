@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/13 08:56:47 $
-*  $Revision: 1.82.2.1 $
+*  $Date: 2001/12/25 14:03:43 $
+*  $Revision: 1.82.2.2 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -146,6 +146,44 @@ public:
     }
 };
 
+class OBJLIST : public list<OBJECT>
+{
+public:
+    typedef list<OBJECT>::iterator iterator;
+
+    void erase(iterator it) {
+	list<OBJECT>::erase(it);
+    }
+    void erase(OBJECT targ) {
+	iterator	it;
+
+	if((it = find(begin(), end(), targ)) != end())
+	    erase(it);
+    }
+    void push_front(OBJECT targ) {
+	list<OBJECT>::insert(begin(), targ);
+    }
+};
+
+class CHARLIST : public list<CHARACTER>
+{
+public:
+    typedef list<CHARACTER>::iterator iterator;
+
+    void erase(iterator it) {
+	list<CHARACTER>::erase(it);
+    }
+    void erase(CHARACTER targ) {
+	iterator	it;
+
+	if((it = find(begin(), end(), targ)) != end())
+	    erase(it);
+    }
+    void push_front(CHARACTER targ) {
+	list<CHARACTER>::insert(begin(), targ);
+    }
+};
+
 typedef game_list<obj_data*>	obj_list;
 typedef game_list<char_data*>	char_list;
 typedef std::vector<CHARACTER>	CHARACTERS;
@@ -173,6 +211,24 @@ typedef std::vector<CHARACTER>	CHARACTERS;
     {									\
 	char_data* follower = FindChar(*__it);				\
 	if (follower==NULL || follower->master!=__tempIdent)		\
+	    continue;							\
+
+#define CHAR_IN_CHARLIST(ch, list)					\
+{									\
+    CHARLIST	__list = list;					\
+    for(CHARLIST::iterator __it = __list.begin() ; __it != __list.end() ; ++__it) \
+    {									\
+	char_data* ch = FindChar(*__it);				\
+	if (ch==NULL || !ch->live())					\
+	    continue;							\
+
+#define OBJ_IN_OBJLIST(obj, list)					\
+{									\
+    OBJLIST	__list = list;					\
+    for(OBJLIST::iterator __it = __list.begin() ; __it != __list.end() ; ++__it) \
+    {									\
+	obj_data* obj = FindObject(*__it);				\
+	if (obj==NULL || !obj->live())					\
 	    continue;							\
 
 
@@ -251,11 +307,11 @@ public:
     sstring_t action_description; /* What to write when used          */
     sstring_t loader;		   // who originally loaded this object
     vector<extra_descr_data>	ex_descriptions;
-    char_data *carried_by;	/* Carried by :NULL in room/conta   */
-    char_data *equipped_by;     /* equipped by :NULL in room/conta  */
+    CHARACTER carried_by;	/* Carried by :0 in room/conta   */
+    CHARACTER equipped_by;     /* equipped by :0 in room/conta  */
     
-    obj_data *in_obj;		/* In what object NULL when none    */
-    obj_list contains;		/* Contains objects                 */
+    OBJECT in_obj;		/* In what object NULL when none    */
+    OBJLIST contains;		/* Contains objects                 */
     
     sstring_t char_name;
     event_t*   corpse_timer;
@@ -330,13 +386,13 @@ public:
 
     SpecialProc* specials;	// special proc list
 
-    obj_list contents;		/* List of items in room              */
-    char_list people;		/* List of NPC / PC in room           */
+    OBJLIST contents;		/* List of items in room              */
+    CHARLIST people;		/* List of NPC / PC in room           */
 
     int mob_count;		/* how many in room		       */
     int pcs_in_room;
     
-    char_list lurkers;		// list of mobs that will be back in the
+    CHARLIST lurkers;		// list of mobs that will be back in the
 				// room come nightfall
 
     vector<mob_death> deaths;	// record of who's died here lately
@@ -506,13 +562,13 @@ public:
     struct char_skill_data *skills; /* Skills                     */
     
     affected_type *affected; /* affected by what spells    */
-    obj_data *equipment[MAX_WEAR]; /* Equipment array            */
+    OBJECT equipment[MAX_WEAR]; /* Equipment array            */
     
-    obj_list carrying;
+    OBJLIST carrying;
 
     struct descriptor_data *desc; /* NULL for mobiles           */
-    char_data* orig;		/* Special for polymorph      */
-    char_data* curr;
+    CHARACTER orig;		/* Special for polymorph      */
+    CHARACTER curr;
     
     CHARACTER master;		// Who is char following?
     CHARACTERS followers;	// who's following us
@@ -595,9 +651,9 @@ struct txt_q
 
 struct snoop_data
 {
-    char_data *snooping;	
+    CHARACTER snooping;	
     /* Who is this char snooping */
-    char_data *snoop_by;
+    CHARACTER snoop_by;
     /* And who is snooping on this char */
 };
 
@@ -628,7 +684,12 @@ public:
     char last_input[MAX_INPUT_LENGTH]; /* the last input         */
     struct txt_q output;	       /* q of strings to send       */
     struct txt_q input;		       /* q of unprocessed input     */
-    char_data *character;       /* linked to char             */
+
+    // Cant change this to CHARACTER - because it is needed during the
+    // connection process, before char_to_world occurs!
+    // there is a 1-1 relationship anyway, so not so important.
+    char_data* character;       /* linked to char             */
+
     struct snoop_data snoop;	       /* to snoop people.	    */
     int pwd_attempt;
     int auth_state;		// how authorized are they

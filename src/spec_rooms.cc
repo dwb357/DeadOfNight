@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.64 $
+*  $Date: 2001/12/09 15:17:21 $
+*  $Revision: 1.65 $
 */
 #include "config.h"
 
@@ -64,7 +64,7 @@ int pet_shops(room_data* targ, char_data *ch,
   
     if (cmd==59) {		/* List */
 	send_to_char("Available pets are:\n\r", ch);
-	CHAR_IN_LIST(pet, real_roomp(pet_room)->people)
+	CHAR_IN_CHARLIST(pet, real_roomp(pet_room)->people)
 	    if(!IS_PC(pet) && (6 * GET_EXP(pet)) > 0)
 		print_ch(ch, "%8ld - %s\n\r", 6*GET_EXP(pet), GET_NAME(pet));
 	END;
@@ -166,11 +166,17 @@ int dump(room_data* rp, char_data *ch,
     /* clean up the room just in case trash got left around somehow */
     while(!rp->contents.empty())
     {
-	k = rp->contents.back();
-	if(!rp->people.empty())
-	    act("$p vanishes in a puff of smoke.", 
-		TRUE, rp->people.back(), k, NULL, ACT_TO_CHAR | TO_ROOM);
-	extract_obj(k);
+	k = FindObject(rp->contents.back());
+	if (k) {
+	    if(!rp->people.empty()) 
+	        act("$p vanishes in a puff of smoke.", 
+		    TRUE, FindChar(rp->people.back()), k, NULL, ACT_TO_CHAR | TO_ROOM);
+	    extract_obj(k);
+	}
+	else {
+	    print_log("Bad stuff happening with room contents in dump proc");
+	    rp->contents.pop_back();
+	}
     }
 
     if(type != occurCommand || cmd != 60)
@@ -182,17 +188,18 @@ int dump(room_data* rp, char_data *ch,
   
     while(!rp->contents.empty())
     {
-	k = rp->contents.back();
+	k = FindObject(rp->contents.back());
+	if (k) {
+	    act("$p vanishes in a puff of smoke.", 
+	        TRUE, ch, k, NULL, ACT_TO_ROOM | ACT_TO_CHAR);
 
-	act("$p vanishes in a puff of smoke.", 
-	    TRUE, ch, k, NULL, ACT_TO_ROOM | ACT_TO_CHAR);
+	    if((k->cost <= 0) || (k->type_flag == ITEM_SCROLL))
+	        value += 1;
+	    else
+	        value += bound(1, (int) k->cost / 4, 1000);
 
-	if((k->cost <= 0) || (k->type_flag == ITEM_SCROLL))
-	    value += 1;
-	else
-	    value += bound(1, (int) k->cost / 4, 1000);
-
-	extract_obj(k);
+	    extract_obj(k);
+	}
     }
   
     if (value) 	
@@ -241,11 +248,11 @@ obj_data *find_key(char_data *ch, int key)
 {
     obj_data* o;
 
-    if(ch->equipment[WEAR_OFFHAND])
-	if(ObjVnum(ch->equipment[WEAR_OFFHAND]) == key)
-	    return ch->equipment[WEAR_OFFHAND];
+    if((o=FindObject(ch->equipment[WEAR_OFFHAND])))
+	if(ObjVnum(o) == key)
+	    return o;
 
-    OBJ_IN_LIST(o, ch->carrying)
+    OBJ_IN_OBJLIST(o, ch->carrying)
 	if(ObjVnum(o) == key)
 	    return o;
     END;
@@ -276,7 +283,7 @@ int feed_lock(room_data* rp, char_data *ch,
 	act("The Lock says 'more food ..more food.. I'm still hungry'\n\r",
 	    TRUE,ch,obj,0,ACT_TO_ROOM|ACT_TO_CHAR); 
 
-	if (ch->equipment[WEAR_OFFHAND]==obj)
+	if (ch->equipment[WEAR_OFFHAND]==obj->Ident())
 	    unequip_char(ch, WEAR_OFFHAND);
 	extract_obj(obj); 
 	return TRUE;
@@ -299,7 +306,7 @@ int pray_for_items(room_data* rp, char_data *ch,
     char buf[256];
     int key_room, gold;
     bool found;
-    obj_data *tmp_obj, *obj;
+    obj_data *obj;
     vector<extra_descr_data>::iterator ext;
 
     if (type != occurCommand || cmd != 176) /* pray to get the stuff */
@@ -314,7 +321,7 @@ int pray_for_items(room_data* rp, char_data *ch,
     found = FALSE;
   
     rp = real_roomp(key_room);
-    OBJ_IN_LIST(tmp_obj, rp->contents)
+    OBJ_IN_OBJLIST(tmp_obj, rp->contents)
 	for(ext = tmp_obj->ex_descriptions.begin() ;
 	    ext != tmp_obj->ex_descriptions.end() ;
 	    ext++)
@@ -557,7 +564,6 @@ void SaveRoomObjects(room_data* rp)
 {    
     char	buf[256];
     CBitMap	map(mob_index.size());
-    obj_data*	obj;
 
     snprintf(buf, sizeof(buf),  "rooms/%ld", rp->number);
     
@@ -569,7 +575,7 @@ void SaveRoomObjects(room_data* rp)
     }
 
     
-    OBJ_IN_LIST(obj, rp->contents)
+    OBJ_IN_OBJLIST(obj, rp->contents)
 	if(!obj->cost || !obj->cost_per_day || 
 	   obj->type_flag == ITEM_KEY || obj->type_flag == ITEM_TRASH)
 	    extract_obj(obj);

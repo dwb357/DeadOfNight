@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/02/29 22:44:05 $
-*  $Revision: 1.59 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.60 $
  */
 
 #include "config.h"
@@ -89,26 +89,30 @@ void completely_cleanout_room(room_data *rp)
     
     while(!rp->people.empty())
     {
-	ch = rp->people.back();
+	ch = FindChar(rp->people.back());
 	rp->people.pop_back();
-
-	act("The hand of god sweeps across the land and you are swept into the Void.", FALSE, NULL, NULL, NULL, TO_VICT);
-	char_from_room(ch);
-	char_to_room(ch, ROOM_NULL);	/* send character to the void */
+	if (ch) {
+	    act("The hand of god sweeps across the land and you are swept into the Void.", FALSE, NULL, NULL, NULL, TO_VICT);
+	    char_from_room(ch);
+	    char_to_room(ch, ROOM_NULL);	/* send character to the void */
+	}
     }
     
     while(!rp->lurkers.empty())
     {
-	ch = rp->lurkers.back();
+	ch = FindChar(rp->lurkers.back());
 	rp->people.pop_back();
-	extract_char(ch);
+	if (ch) 
+	    extract_char(ch);
     }
 
     while(!rp->contents.empty())
     {
-	obj = rp->contents.back();
-	obj_from_room(obj);
-	obj_to_room(obj, ROOM_NULL);	/* send item to the void */
+	obj = FindObject(rp->contents.back());
+	if (obj) {
+	    obj_from_room(obj);
+	    obj_to_room(obj, ROOM_NULL);	/* send item to the void */
+	}
     }
     
     cleanout_room(rp);
@@ -874,9 +878,8 @@ void Zwrite (FILE *fp, char cmd, int tf, int arg1, int arg2, int arg3,
 void RecZwriteObj(FILE *fp, obj_data *o)
 {
     if (ITEM_TYPE(o) == ITEM_CONTAINER) {
-	obj_data* obj;
 
-	OBJ_IN_LIST(obj, o->contains)
+	OBJ_IN_OBJLIST(obj, o->contains)
 	    Zwrite(fp, 'P', 1,
 		   ObjVnum(obj),
 		   obj_index[obj->item_number].number,
@@ -1027,7 +1030,7 @@ void purge_rooms(void)
 	{
 	    while(!rp->people.empty())
 	    {
-		char_data*	ch = rp->people.back();
+		char_data*	ch = FindChar(rp->people.back());
 
 		BEGIN_ACTOR(ch)
 		{
@@ -1038,7 +1041,7 @@ void purge_rooms(void)
 	    
 	    while(!rp->lurkers.empty())
 	    {
-		char_data*	ch = rp->lurkers.back();
+		char_data*	ch = FindChar(rp->lurkers.back());
 
 		BEGIN_ACTOR(ch)
 		{
@@ -1046,9 +1049,10 @@ void purge_rooms(void)
 		}
 		END_ACTOR;
 	    }
-	    
+	    obj_data* item;
 	    while(!rp->contents.empty())
-		extract_obj(rp->contents.back());
+	        if ((item=FindObject(rp->contents.back())))
+		    extract_obj(item);
 
 	    rp->kill();
 
@@ -1131,15 +1135,19 @@ room_data::~room_data(void)
     /* release characters */
     while(!people.empty())
     {
-	extract_char(people.back());
-	people.pop_back();
+        char_data* temp=FindChar(people.back());
+        people.pop_back();
+        if (temp) 
+	    extract_char(temp);
     }
 
     /* and lurkers */
     while(!lurkers.empty())
     {
-	extract_char(lurkers.back());
+        char_data* temp=FindChar(lurkers.back());
 	lurkers.pop_back();
+	if (temp);
+	extract_char(temp);
     }
 
     /* free up memory */

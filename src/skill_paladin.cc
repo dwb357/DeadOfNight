@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/10/07 09:24:42 $
-*  $Revision: 1.18 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.19 $
 */
 #include "config.h"
 
@@ -32,13 +32,14 @@
 
 void do_heroic_rescue(COMMAND_ARGS)
 {
-    char_data *dude = 0, *enemy;
+    char_data *enemy;
+    char_data* dude;
 
     if (!can_do(ch, SKILL_HEROIC_RESCUE, FALSE))
       return;
 
     enemy = 0;
-    CHAR_IN_LIST(dude, real_roomp(ch->in_room)->people)
+    CHAR_IN_CHARLIST(dude, real_roomp(ch->in_room)->people)
 	if(dude->fighting && dude->fighting != ch->Ident())
 	{
 	    enemy = dude;
@@ -68,7 +69,7 @@ void do_heroic_rescue(COMMAND_ARGS)
 	act("$n leaps heroically to the front of the battle!",FALSE,ch,0,0,TO_ROOM);
 	send_to_char("You heroically leap to the front of the battle!\n\r", ch);
  
-	CHAR_IN_LIST(enemy, real_roomp(ch->in_room)->people)
+	CHAR_IN_CHARLIST(enemy, real_roomp(ch->in_room)->people)
 	    if(enemy != ch && 			/* if it isn't me */
 	       (dude = FindChar(enemy->fighting)) &&	/* is fighting */
 	       (dude != ch) &&			/* isn't fighting me */
