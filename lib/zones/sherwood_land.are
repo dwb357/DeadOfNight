@@ -5163,6 +5163,7 @@ and tasty. DINNER TIME!
 7 7 0
 S
 clack clack clack
+~
 #11185
 mud-man~
 the mud-man~
@@ -5660,6 +5661,7 @@ loudly.
 5 5 3 527360 0 0
 S
 rib bit rib bit rib bit
+~
 #11220
 bandit~
 a one-eyed bandit~
@@ -5669,7 +5671,7 @@ To look at him you think he was a mama's boy, but the truth of the matter
 is he's one of the worst boys around.  If he doesn't get your gold he'll
 cut you into many small pieces. Your mother won't even recognize you when
 he is done if you don't give him
- all your gold now!
+all your gold now!
 ~
 66 262400 -75 A 2
 24 -3 -3 24d8+363 3d8+11
@@ -6152,6 +6154,7 @@ it croaks loudly.
 5 5 3 527360 0 0
 S
 rib bit rib bit rib bit
+~
 #11255
 bull frog~
 a bull frog~
@@ -6167,6 +6170,7 @@ it croaks loudly.
 5 5 3 527360 0 0
 S
 rib bit rib bit rib bit
+~
 #11256
 spider widow~
 a black widow spider~
@@ -6248,6 +6252,7 @@ P
 janitor
 S
 shriekkkk  shriekkkkkkkk shriekkkkk
+~
 #11261
 mold brown~
 a brown mold~
