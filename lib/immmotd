@@ -1,12 +1,15 @@
 			 ** IMMORTAL MOTD **
-			     15 Dec 1998
+			     21 Dec 1998
 
 1.  Reminder, if you're seeing this it's changed, so READ it.
 
-2.  where #.keyword has been fixed.
+2.  New object flag, !LOCATE.  Only thing that has it right now is the
+    'quest baggie bag' for hiding quest objects from locate.
 
-3.  Site bans should now be working on numeric addresses, let me know
+3.  where #.keyword has been fixed.
+
+4.  Site bans should now be working on numeric addresses, let me know
     if you have any problems with them.
 
-4.  deadedit 0.20 is up now.
+5.  deadedit 0.20 is up now.
 

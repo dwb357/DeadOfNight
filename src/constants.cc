@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/10/09 15:23:16 $
-*  $Revision: 1.68 $
+*  $Date: 1998/11/20 01:53:16 $
+*  $Revision: 1.69 $
 ************************************************************************* */
 
 #include "config.h"
@@ -599,7 +599,7 @@ const char *extra_bits[] =
     "RARE",
     "RESISTANT",
     "IMMUNE",
-    "GREATER50",
+    "!LOCATE",
     "TWO-HANDED",
     "PLAYER-MADE",
     "\n"

@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:44 $
-*  $Revision: 1.112 $
+*  $Date: 1998/12/17 22:16:34 $
+*  $Revision: 1.113 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1652,7 +1652,9 @@ public:
 
 	EACH_OBJECT(i)
 	{
-	    if (isname(name, OBJ_NAME(i)) && CAN_SEE_OBJ(ch, i))
+	    if(isname(name, OBJ_NAME(i)) &&
+	       CAN_SEE_OBJ(ch, i) &&
+	       !IS_OBJ_STAT(i, ITEM_NO_LOCATE))
 	    {
 		if(i->carried_by) {
 		    if (strlen(PERS(i->carried_by, ch))>0) {

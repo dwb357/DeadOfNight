@@ -179,6 +179,7 @@
 #define ITEM_RARE	   (1<<25)
 #define ITEM_RESISTANT	   (1<<26)
 #define ITEM_IMMUNE	   (1<<27)
+#define ITEM_NO_LOCATE	   (1<<28)
 #define ITEM_TWO_HANDED	   (1<<29)
 #define ITEM_PLAYER_MADE   (1<<30) // don't update stats, they were 
 				// level based

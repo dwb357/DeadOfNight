@@ -1890,3 +1890,12 @@ You don't see a ball of darkness.
 1 64 16385 0
 0 0 -1 -100
 0 40 10
+#504
+quest bag baggie~
+a clear plastic baggie~
+A clear plastic baggie isn't lying here on the ground.
+~
+use~
+15 268435456 16385 0
+300 0 0 0
+0 0 -1
