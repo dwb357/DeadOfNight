@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/05/13 07:41:27 $
-*  $Revision: 1.156 $
+*  $Date: 1999/06/06 19:04:23 $
+*  $Revision: 1.157 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1395,12 +1395,12 @@ void do_stat(char_data *ch, char *argument, int cmd)
 	
 	/* immunities */
 	sb.append("\n\r\n\rImmune to:"); 
-	sprintbit(k->M_immune, immunity_names, buf);
+	sprintbit(k->immune, immunity_names, buf);
 	sb.append(buf);
 
 	/* resistances */
 	sb.append("\n\rResistant to:"); 
-	sprintbit(k->immune, immunity_names, buf);
+	sprintbit(k->resist, immunity_names, buf);
 	sb.append(buf);
 
 	/* Susceptible */
@@ -1457,9 +1457,9 @@ void do_stat(char_data *ch, char *argument, int cmd)
 		    case APPLY_NONE:
 			break;
 
-		    case APPLY_IMMUNE:
+		    case APPLY_RESIST:
 		    case APPLY_SUSC:
-		    case APPLY_M_IMMUNE:
+		    case APPLY_IMMUNE:
 			sprintbit(aff->modifier(i), immunity_names, buf2);
 			sb.printf("     %s to %s\n\r",
 				  apply_types[(int) aff->location(i)], buf2);
@@ -1705,8 +1705,8 @@ void do_stat(char_data *ch, char *argument, int cmd)
 		}
 		break;
 
+		case APPLY_RESIST:
 		case APPLY_IMMUNE:
-		case APPLY_M_IMMUNE:
 		case APPLY_SUSC:
 		{
 		    sprintbit(at->modifier, immunity_names, buf3);
@@ -1892,8 +1892,8 @@ void do_set(char_data *ch, char *argument, int cmd)
 		parm = RACE_RODENT;
 	    }
 	    GET_RACE(mob) = parm;
-	    mob->M_immune = 0;
-	    mob->immune = 0;	/* Remove imm's etc. for the race */
+	    mob->immune = 0;
+	    mob->resist = 0;	/* Remove imm's etc. for the race */
 	    mob->susc = 0;
 	    SetRacialAttribs(mob);
 	    send_to_char("Make sure you make your target rewear their eq to reset any affects from eq.\n\r",ch);

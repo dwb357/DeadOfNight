@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 21:58:56 $
-*  $Revision: 1.70 $
+*  $Date: 1999/03/05 06:56:05 $
+*  $Revision: 1.71 $
  */
 
 #include "config.h"
@@ -244,20 +244,20 @@ char_data* parse_mobile(FILE* mob_f, int nr)
 	    mob->default_pos = POSITION_STANDING;
 	GETN(mob->sex);
 	if (mob->sex < 3) {
+	    mob->resist = 0;
 	    mob->immune = 0;
-	    mob->M_immune = 0;
 	    mob->susc = 0;
 	} else if (mob->sex < 6) {
 	    mob->sex -= 3;
 	    if(!*ptr || *ptr == '\n')
 		ptr = fgets(buf, sizeof(buf), mob_f);
+	    GETN(mob->resist);
 	    GETN(mob->immune);
-	    GETN(mob->M_immune);
 	    GETN(mob->susc);
 	} else {
 	    mob->sex = 0;
+	    mob->resist = 0;
 	    mob->immune = 0;
-	    mob->M_immune = 0;
 	    mob->susc = 0;
 	}
     
@@ -416,20 +416,20 @@ char_data* parse_mobile(FILE* mob_f, int nr)
     
 	GETN(mob->sex);
 	if (mob->sex < 3) {
+	    mob->resist = 0;
 	    mob->immune = 0;
-	    mob->M_immune = 0;
 	    mob->susc = 0;
 	} else if (mob->sex < 6) {
 	    mob->sex -= 3;
 	    if(!*ptr || *ptr == '\n')
 		ptr = fgets(buf, sizeof(buf), mob_f);
+	    GETN(mob->resist);
 	    GETN(mob->immune);
-	    GETN(mob->M_immune);
 	    GETN(mob->susc);
 	} else {
 	    mob->sex = 0;
+	    mob->resist = 0;
 	    mob->immune = 0;
-	    mob->M_immune = 0;
 	    mob->susc = 0;
 	}
 
@@ -671,8 +671,8 @@ void ComputeExp(char_data* mob)
     
     // give a 2% bonus for each resist, 4% per immune
     // deduct 2% for each susc
-    bonus = (CountBitsSet(mob->immune) + 
-	     2 * CountBitsSet(mob->M_immune) -
+    bonus = (CountBitsSet(mob->resist) + 
+	     2 * CountBitsSet(mob->immune) -
 	     CountBitsSet(mob->susc));
     base *= (1.0 + (double) bonus * .02);
 
@@ -704,8 +704,8 @@ void char_data::clear(void)
     in_room = NOWHERE;
     board = NULL;
     
+    resist = 0;
     immune = 0;
-    M_immune = 0;
     susc = 0;
     
     nr = -1;
@@ -903,8 +903,8 @@ void char_data::CopyFields(char_data* ch)
     enable_affects(ch, false);
     disable_equipment(ch, char_eq);
 
+    resist = ch->resist;
     immune = ch->immune;
-    M_immune = ch->M_immune;
     susc = ch->susc;
     
     nr = ch->nr;

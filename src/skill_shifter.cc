@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/02/12 03:35:34 $
-*  $Revision: 1.46 $
+*  $Date: 1999/03/05 06:56:13 $
+*  $Revision: 1.47 $
 */
 #include "config.h"
 
@@ -491,8 +491,8 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 	return NULL;
     }
 
-    if(IS_SET(mob->M_immune, IMM_SHIFT) ||
-       (number(1, 100) > (IS_SET(mob->immune, IMM_SHIFT) ?
+    if(IS_SET(mob->immune, IMM_SHIFT) ||
+       (number(1, 100) > (IS_SET(mob->resist, IMM_SHIFT) ?
 			  ch->skills[SKILL_SHIFT].learned / 2 :
 			  ch->skills[SKILL_SHIFT].learned)))
     {

@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:07 $
-*  $Revision: 1.187 $
+*  $Date: 1999/04/17 22:54:55 $
+*  $Revision: 1.188 $
 */
 
 #include "config.h"
@@ -3191,19 +3191,19 @@ int WeaponCheck(char_data *ch, char_data *v,
   int Immunity, total, j;
   
   Immunity = -1;
-  if(IS_SET(v->M_immune, IMM_NONMAG)) {
+  if(IS_SET(v->immune, IMM_NONMAG)) {
     Immunity = 0;
   }
-  if(IS_SET(v->M_immune, IMM_PLUS1)) {
+  if(IS_SET(v->immune, IMM_PLUS1)) {
     Immunity = 1;
   }
-  if(IS_SET(v->M_immune, IMM_PLUS2)) {
+  if(IS_SET(v->immune, IMM_PLUS2)) {
     Immunity = 2;
   }
-  if(IS_SET(v->M_immune, IMM_PLUS3)) {
+  if(IS_SET(v->immune, IMM_PLUS3)) {
     Immunity = 3;
   }
-  if(IS_SET(v->M_immune, IMM_PLUS4)) {
+  if(IS_SET(v->immune, IMM_PLUS4)) {
     Immunity = 4;
   }
   

@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 21:58:57 $
-*  $Revision: 1.73 $
+*  $Date: 1999/03/05 06:56:17 $
+*  $Revision: 1.74 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -353,8 +353,8 @@ public:
     dword in_room;		/* Location                    */
     struct Board* board;
     
-    FLAGS immune;		/* Immunities                  */
-    FLAGS M_immune;		/* Meta Immunities             */
+    FLAGS resist;		/* Resistances                  */
+    FLAGS immune;		/* Meta Immunities             */
     FLAGS susc;			/* susceptibilities            */
     
     word nr;			/* monster nr (pos in file)    */

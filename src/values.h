@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:18 $
-*  $Revision: 1.39 $
+*  $Date: 1999/03/07 05:06:15 $
+*  $Revision: 1.40 $
 ************************************************************************* */
 
 #ifndef __VALUES_H
@@ -410,9 +410,9 @@
 #define APPLY_SAVING_BREATH    23
 #define APPLY_SAVING_SPELL     24
 #define APPLY_SAVE_ALL         25
-#define APPLY_IMMUNE           26
+#define APPLY_RESIST           26
 #define APPLY_SUSC             27
-#define APPLY_M_IMMUNE         28
+#define APPLY_IMMUNE           28
 #define APPLY_SPELL            29
 #define APPLY_WEAPON_SPELL     30
 #define APPLY_EAT_SPELL        31

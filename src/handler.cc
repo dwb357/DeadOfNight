@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:07 $
-*  $Revision: 1.60 $
+*  $Date: 1999/06/06 19:04:23 $
+*  $Revision: 1.61 $
  ************************************************************************* */
 
 #include "config.h"
@@ -50,11 +50,11 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
     
     switch(loc)
     {
-    case APPLY_IMMUNE:
+    case APPLY_RESIST:
 	if (add)
-	    SET_BIT(ch->immune, mod);
+	    SET_BIT(ch->resist, mod);
 	else
-	    REMOVE_BIT(ch->immune, mod);
+	    REMOVE_BIT(ch->resist, mod);
 	break;
 	
     case APPLY_SUSC:
@@ -64,11 +64,11 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
 	    REMOVE_BIT(ch->susc, mod);
 	break;
 	
-    case APPLY_M_IMMUNE:
+    case APPLY_IMMUNE:
 	if (add)
-	    SET_BIT(ch->M_immune, mod);
+	    SET_BIT(ch->immune, mod);
 	else
-	    REMOVE_BIT(ch->M_immune, mod);
+	    REMOVE_BIT(ch->immune, mod);
 	break;
 	
     case APPLY_SPELL:

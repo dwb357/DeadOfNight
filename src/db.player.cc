@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:05 $
-*  $Revision: 1.103 $
+*  $Date: 1999/06/06 19:04:23 $
+*  $Revision: 1.104 $
  */
 
 
@@ -84,8 +84,8 @@ void reset_char(char_data *ch)
     ch->master = 0;
     ch->carrying.clear();
   
+    ch->resist = 0;
     ch->immune = 0;
-    ch->M_immune = 0;
     ch->susc = 0;
     ch->mult_att = 0;
   
@@ -1656,9 +1656,9 @@ void SetClassAttribs(char_data* ch)
             SET_BIT(ch->affected_by, AFF_SENSE_AURA);
 
     if (HasClass(ch, CLASS_PALADIN) && GET_MAX_LEVEL(ch) < 25)
-        SET_BIT(ch->immune, IMM_FEAR);
+        SET_BIT(ch->resist, IMM_FEAR);
     else if(HasClass(ch, CLASS_PALADIN) && GET_MAX_LEVEL(ch) >= 25)
-        SET_BIT(ch->M_immune, IMM_FEAR);
+        SET_BIT(ch->immune, IMM_FEAR);
 }
 
 void SetRacialAttribs ( char_data *ch)
@@ -1668,8 +1668,8 @@ void SetRacialAttribs ( char_data *ch)
 	
     switch(GET_RACE(ch)) {
     case RACE_ELF:
-	SET_BIT(ch->M_immune, IMM_SLEEP);
-	SET_BIT(ch->M_immune, IMM_CHARM);
+	SET_BIT(ch->immune, IMM_SLEEP);
+	SET_BIT(ch->immune, IMM_CHARM);
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
 	if (IS_PC(ch) && HasClass(ch, CLASS_RANGER) && 
 	    ch->skills[SKILL_ARCHERY].learned == 0) 
@@ -1677,14 +1677,14 @@ void SetRacialAttribs ( char_data *ch)
 	break;
     case RACE_DWARF:
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
-	SET_BIT(ch->immune, IMM_POISON);
+	SET_BIT(ch->resist, IMM_POISON);
 	if(IS_PC(ch) && HasClass(ch, CLASS_WARRIOR) &&
 	   ch->skills[SKILL_FORGE].learned == 0)
 	    ch->skills[SKILL_FORGE].learned = 10;
 	break;
     case RACE_HOBBIT:
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
-	SET_BIT(ch->immune, IMM_POISON);
+	SET_BIT(ch->resist, IMM_POISON);
 	if (IS_PC(ch) && HasClass(ch, CLASS_THIEF) &&
 	    ch->skills[SKILL_THROW].learned == 0)
 	    ch->skills[SKILL_THROW].learned = 10;
@@ -1694,11 +1694,11 @@ void SetRacialAttribs ( char_data *ch)
 	break;
     case RACE_LYCANTH:
 	if (IS_NPC(ch))
-	    SET_BIT(ch->M_immune, IMM_NONMAG);
+	    SET_BIT(ch->immune, IMM_NONMAG);
 	break;
     case RACE_HALFELF:
-	SET_BIT(ch->immune, IMM_SLEEP);
-	SET_BIT(ch->immune, IMM_CHARM);
+	SET_BIT(ch->resist, IMM_SLEEP);
+	SET_BIT(ch->resist, IMM_CHARM);
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
 	break;
     case RACE_HALFORC:
@@ -1709,7 +1709,7 @@ void SetRacialAttribs ( char_data *ch)
 	break;
     case RACE_VAMPIRE:
 	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
-	SET_BIT(ch->M_immune, IMM_NONMAG | IMM_CHARM | IMM_SLEEP);
+	SET_BIT(ch->immune, IMM_NONMAG | IMM_CHARM | IMM_SLEEP);
 	if(ch->skills)
 	{
 	    if(ch->skills[SKILL_BLEED].learned == 0)
@@ -1719,12 +1719,12 @@ void SetRacialAttribs ( char_data *ch)
 	}
 	break;
     case RACE_REPTILE:
-	SET_BIT(ch->immune, IMM_FIRE);
+	SET_BIT(ch->resist, IMM_FIRE);
 	SET_BIT(ch->susc, IMM_COLD);
 	break;
     case RACE_INSECT:
 	SET_BIT(ch->affected_by, AFF_FLYING);
-	SET_BIT(ch->immune, IMM_CHARM);
+	SET_BIT(ch->resist, IMM_CHARM);
 	break;
     case RACE_AVIAN:
 	SET_BIT(ch->affected_by, AFF_FLYING);
@@ -1740,22 +1740,22 @@ void SetRacialAttribs ( char_data *ch)
 	ch->max_move -= 50;
 	break;
     case RACE_ELEMENTAL:
-	SET_BIT(ch->M_immune, IMM_NONMAG);
-	SET_BIT(ch->M_immune, IMM_PLUS1);
-	SET_BIT(ch->immune, IMM_SHIFT);
+	SET_BIT(ch->immune, IMM_NONMAG);
+	SET_BIT(ch->immune, IMM_PLUS1);
+	SET_BIT(ch->resist, IMM_SHIFT);
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
 	break;
     case RACE_OGRE:
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
-	SET_BIT(ch->immune, IMM_POISON);
+	SET_BIT(ch->resist, IMM_POISON);
 	break;
     case RACE_GIANT:
 	break;
     case RACE_TROLL:
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
 	SET_BIT(ch->affected_by, AFF_REGENERATE);
-	SET_BIT(ch->M_immune, IMM_POISON);
-	SET_BIT(ch->immune, IMM_COLD);
+	SET_BIT(ch->immune, IMM_POISON);
+	SET_BIT(ch->resist, IMM_COLD);
 	SET_BIT(ch->susc, IMM_ACID);
 	SET_BIT(ch->susc, IMM_FIRE);
 	break;
@@ -1768,24 +1768,24 @@ void SetRacialAttribs ( char_data *ch)
     case RACE_DRAGON:
 	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
 	SET_BIT(ch->affected_by, AFF_FLYING);
-	SET_BIT(ch->immune, IMM_NONMAG);
-	SET_BIT(ch->immune, IMM_CHARM);
-	SET_BIT(ch->M_immune, IMM_POISON);
+	SET_BIT(ch->resist, IMM_NONMAG);
+	SET_BIT(ch->resist, IMM_CHARM);
+	SET_BIT(ch->immune, IMM_POISON);
 	SET_BIT(ch->susc, IMM_SLEEP);
 	break;
     case RACE_GHOST:
 	ch->weight = number(1, 5);
-	SET_BIT(ch->immune, IMM_SLASH);
-	SET_BIT(ch->immune, IMM_PIERCE);
+	SET_BIT(ch->resist, IMM_SLASH);
+	SET_BIT(ch->resist, IMM_PIERCE);
 	// NOTE: Fall through
     case RACE_UNDEAD:
-	SET_BIT(ch->M_immune, IMM_DRAIN);
-	SET_BIT(ch->M_immune, IMM_SLEEP);
-	SET_BIT(ch->M_immune, IMM_HOLD);
-	SET_BIT(ch->M_immune, IMM_CHARM);
-	SET_BIT(ch->M_immune, IMM_SHIFT);
-	SET_BIT(ch->M_immune, IMM_SONIC);
-	SET_BIT(ch->immune, IMM_NONMAG);
+	SET_BIT(ch->immune, IMM_DRAIN);
+	SET_BIT(ch->immune, IMM_SLEEP);
+	SET_BIT(ch->immune, IMM_HOLD);
+	SET_BIT(ch->immune, IMM_CHARM);
+	SET_BIT(ch->immune, IMM_SHIFT);
+	SET_BIT(ch->immune, IMM_SONIC);
+	SET_BIT(ch->resist, IMM_NONMAG);
 	SET_BIT(ch->affected_by, AFF_SENSE_LIFE);
 	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
 	SET_BIT(ch->susc, IMM_FIRE);
@@ -1793,32 +1793,32 @@ void SetRacialAttribs ( char_data *ch)
     case RACE_UNDERWORLD:
     case RACE_HEAVEN:
     case RACE_PLANAR:
-	SET_BIT(ch->M_immune, IMM_SLEEP);
-	SET_BIT(ch->M_immune, IMM_CHARM);
-	SET_BIT(ch->M_immune, IMM_NONMAG);
-	SET_BIT(ch->M_immune, IMM_DRAIN);
-	SET_BIT(ch->immune, IMM_SHIFT);
-	SET_BIT(ch->immune, IMM_PLUS1);
+	SET_BIT(ch->immune, IMM_SLEEP);
+	SET_BIT(ch->immune, IMM_CHARM);
+	SET_BIT(ch->immune, IMM_NONMAG);
+	SET_BIT(ch->immune, IMM_DRAIN);
+	SET_BIT(ch->resist, IMM_SHIFT);
+	SET_BIT(ch->resist, IMM_PLUS1);
 	break;
     case RACE_DROW:
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
 	SET_BIT(ch->affected_by, AFF_DETECT_INVISIBLE);
 	SET_BIT(ch->affected_by, AFF_SENSE_LIFE);
-	SET_BIT(ch->M_immune, IMM_SLEEP);
-	SET_BIT(ch->M_immune, IMM_CHARM);
+	SET_BIT(ch->immune, IMM_SLEEP);
+	SET_BIT(ch->immune, IMM_CHARM);
 	break;
     case RACE_GOLEM:
 	if(GET_MAX_LEVEL(ch) > 15) 
 	{
-	    SET_BIT(ch->immune, IMM_CHARM);
-	    SET_BIT(ch->immune, IMM_HOLD);
-	    SET_BIT(ch->immune, IMM_SLEEP);
-	    SET_BIT(ch->immune, IMM_NONMAG);
-	    SET_BIT(ch->immune, IMM_FIRE);
-	    SET_BIT(ch->immune, IMM_COLD);
-	    SET_BIT(ch->immune, IMM_ENERGY);
-	    SET_BIT(ch->immune, IMM_ELEC);
-	    SET_BIT(ch->immune, IMM_ACID);
+	    SET_BIT(ch->resist, IMM_CHARM);
+	    SET_BIT(ch->resist, IMM_HOLD);
+	    SET_BIT(ch->resist, IMM_SLEEP);
+	    SET_BIT(ch->resist, IMM_NONMAG);
+	    SET_BIT(ch->resist, IMM_FIRE);
+	    SET_BIT(ch->resist, IMM_COLD);
+	    SET_BIT(ch->resist, IMM_ENERGY);
+	    SET_BIT(ch->resist, IMM_ELEC);
+	    SET_BIT(ch->resist, IMM_ACID);
 	}
 	break;
     case RACE_ENFAN:
@@ -1832,14 +1832,14 @@ void SetRacialAttribs ( char_data *ch)
     case RACE_MINDFLAYER:
 	if(GET_MAX_LEVEL(ch) >= 25)
 	    SET_BIT(ch->affected_by, AFF_ILLUSION);
-	SET_BIT(ch->M_immune, IMM_NONMAG);
-	SET_BIT(ch->M_immune, IMM_CHARM);
-	SET_BIT(ch->M_immune, IMM_SLEEP);
+	SET_BIT(ch->immune, IMM_NONMAG);
+	SET_BIT(ch->immune, IMM_CHARM);
+	SET_BIT(ch->immune, IMM_SLEEP);
 	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
 	break;
     case RACE_GARGOYLE:
-	SET_BIT(ch->immune, IMM_PIERCE);
-	SET_BIT(ch->M_immune, IMM_NONMAG);
+	SET_BIT(ch->resist, IMM_PIERCE);
+	SET_BIT(ch->immune, IMM_NONMAG);
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
 	break;
     case RACE_SKEXIE:
@@ -1855,17 +1855,17 @@ void SetRacialAttribs ( char_data *ch)
     case RACE_GNOLL:
 	break;
     case RACE_SLIME:
-	SET_BIT(ch->M_immune, IMM_BLUNT);
-	SET_BIT(ch->M_immune, IMM_PIERCE);
-	SET_BIT(ch->immune, IMM_SLASH);
-	SET_BIT(ch->M_immune, IMM_CHARM);
-	SET_BIT(ch->M_immune, IMM_SLEEP);
-	SET_BIT(ch->M_immune, IMM_SHIFT);
-	SET_BIT(ch->immune, IMM_HOLD);
+	SET_BIT(ch->immune, IMM_BLUNT);
+	SET_BIT(ch->immune, IMM_PIERCE);
+	SET_BIT(ch->resist, IMM_SLASH);
+	SET_BIT(ch->immune, IMM_CHARM);
+	SET_BIT(ch->immune, IMM_SLEEP);
+	SET_BIT(ch->immune, IMM_SHIFT);
+	SET_BIT(ch->resist, IMM_HOLD);
 	break;
     case RACE_QUICKLING:
 	SET_BIT(ch->affected_by, AFF_DODGE);
-	SET_BIT(ch->M_immune, IMM_HOLD);
+	SET_BIT(ch->immune, IMM_HOLD);
 	break;
     case RACE_TYTAN:
 	SET_BIT(ch->affected_by, AFF_REGENERATE);
@@ -1879,14 +1879,14 @@ void SetRacialAttribs ( char_data *ch)
     case RACE_TREANT:
 	SET_BIT(ch->affected_by, AFF_SENSE_LIFE);
 	SET_BIT(ch->susc, IMM_FIRE);
-	SET_BIT(ch->M_immune, IMM_NONMAG);
-	SET_BIT(ch->M_immune, IMM_PLUS1);
+	SET_BIT(ch->immune, IMM_NONMAG);
+	SET_BIT(ch->immune, IMM_PLUS1);
 	break;
     case RACE_HALFOGRE:
 	SET_BIT(ch->affected_by, AFF_REGENERATE);
 	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
-	SET_BIT(ch->immune, IMM_PIERCE);
-	SET_BIT(ch->immune, IMM_SLASH);
+	SET_BIT(ch->resist, IMM_PIERCE);
+	SET_BIT(ch->resist, IMM_SLASH);
 	break;  
 
     default:

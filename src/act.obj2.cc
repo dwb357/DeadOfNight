@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/02/12 03:35:33 $
-*  $Revision: 1.43 $
+*  $Date: 1999/03/05 06:56:02 $
+*  $Revision: 1.44 $
 ************************************************************************* */
 
 #include "config.h"
@@ -662,8 +662,11 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
     {
 	BitMask = GetItemClassRestrictions(obj_object);
 
+	// ONLY_CLASS changes the meaning of the !CLASS flags.  If
+	// ONLY_CLASS is given then the wearer must have only classes
+	// specified by the !CLASS flags.
 	if(IS_SET(obj_object->rest_flags, REST_ONLY_CLASS) ?
-	   ((BitMask & ch->clss) == 0) :
+	   ((BitMask & ch->clss) == ch->clss) :
 	   (IsRestricted(BitMask, ch->clss)))
 	{
 	    send_to_char("You are forbidden to do that.\n\r", ch);

@@ -2,8 +2,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/01/30 02:47:23 $
-*  $Revision: 1.31 $
+*  $Date: 1999/03/05 06:56:04 $
+*  $Revision: 1.32 $
  */
 
 #include "system.h"
@@ -69,7 +69,7 @@ int LOW_LOG_ALL		= 0;
 int HIGH_LOG_ALL	= 8;
 
 /*
-## how to deal with damage for M_immune (immunity)
+## how to deal with damage for immune (immunity)
 ## alternatives are (0) or (dam / 4)
 */
 int USE_real_immunity	= 1;

@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/17 04:25:22 $
-*  $Revision: 1.128 $
+*  $Date: 1999/05/13 07:41:28 $
+*  $Revision: 1.129 $
 ************************************************************************* */
 
 #include "config.h"
@@ -905,8 +905,8 @@ void spell_identify(byte level, char_data *ch, int type,
 			 spell_name(aff->modifier));
 		break;
 
+	    case APPLY_RESIST:
 	    case APPLY_IMMUNE:
-	    case APPLY_M_IMMUNE:
 	    case APPLY_SUSC:
 		sprintbit(aff->modifier, immunity_names, buf3);
 		print_ch(ch, "    Affects : %s By %s\n\r", buf2, buf3);
@@ -991,7 +991,7 @@ void spell_stone_skin(byte level, char_data *ch, int type,
 
   MakeAffect(ch, victim, type, SPELL_STONE_SKIN, 6, 4,
 	     APPLY_AC, -10 - level, 0,		/* improve armor class */
-	     APPLY_IMMUNE, IMM_PIERCE, 0,	/* resistance to pierce */
+	     APPLY_RESIST, IMM_PIERCE, 0,	/* resistance to pierce */
 	     APPLY_LAST);
   
   send_to_char("Your skin hardens into a stone like substance.\n\r",victim);
@@ -1009,7 +1009,7 @@ void spell_petrify(byte level, char_data *ch, int type,
 
   MakeAffect(ch, victim, type, SPELL_PETRIFY, 6, 4,
 	     APPLY_AC, -10 - level, 0,		// improve ac
-	     APPLY_IMMUNE, IMM_PIERCE, 0,	// resist pierce
+	     APPLY_RESIST, IMM_PIERCE, 0,	// resist pierce
 	     APPLY_LAST);
 
   send_to_char("Your skin becomes very hard and petrifies.\n\r",ch);
@@ -3772,12 +3772,12 @@ static void ward(char_data* ch, char_data* victim,
     if(affected_by_spell(victim, spell)) 
     {
 	affect_from_char(victim, spell);
-	apply = APPLY_M_IMMUNE;
+	apply = APPLY_IMMUNE;
 	leech = 40;
     } 
     else
     {
-	apply = APPLY_IMMUNE;
+	apply = APPLY_RESIST;
 	leech = 10;
     }
 

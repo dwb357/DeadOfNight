@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/01/30 02:47:24 $						  *
-*  $Revision: 1.127 $							  *
+*  $Date: 1999/03/05 06:56:18 $						  *
+*  $Revision: 1.128 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -650,11 +650,11 @@ bool CAN_GO_HUMAN(room_data* rp, int door)
 
 int WeaponImmune(char_data *ch)
 {
-    if (IS_SET(IMM_NONMAG, ch->M_immune) ||
-	IS_SET(IMM_PLUS1, ch->M_immune) ||
-	IS_SET(IMM_PLUS2, ch->M_immune) ||
-	IS_SET(IMM_PLUS3, ch->M_immune) ||
-	IS_SET(IMM_PLUS4, ch->M_immune))
+    if (IS_SET(IMM_NONMAG, ch->immune) ||
+	IS_SET(IMM_PLUS1, ch->immune) ||
+	IS_SET(IMM_PLUS2, ch->immune) ||
+	IS_SET(IMM_PLUS3, ch->immune) ||
+	IS_SET(IMM_PLUS4, ch->immune))
 	return(TRUE);
     return(FALSE);
 
@@ -662,12 +662,12 @@ int WeaponImmune(char_data *ch)
 
 int IsImmune(char_data *ch, int bit)
 {
-    return(IS_SET(bit, ch->M_immune));
+    return(IS_SET(bit, ch->immune));
 }
 
 int IsResist(char_data *ch, int bit)
 {
-    return(IS_SET(bit, ch->immune));
+    return(IS_SET(bit, ch->resist));
 }
 
 int IsSusc(char_data *ch, int bit)

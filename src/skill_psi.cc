@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:13 $
-*  $Revision: 1.32 $
+*  $Date: 1999/03/17 04:25:23 $
+*  $Revision: 1.33 $
 */
 #include "config.h"
 
@@ -170,7 +170,7 @@ void do_scry (struct char_data *ch, char *argument, int command)
 void do_thought_fortress (struct char_data *ch, char *argument, int commands)
 {
   int leech=10;
-  long apply=APPLY_IMMUNE;
+  long apply=APPLY_RESIST;
   struct char_data *target;
 
   if (!can_do(ch, SKILL_THOUGHT_FORTRESS, FALSE))
@@ -197,7 +197,7 @@ void do_thought_fortress (struct char_data *ch, char *argument, int commands)
         leech = 30;
       else
         leech = 40;
-      apply = APPLY_M_IMMUNE;
+      apply = APPLY_IMMUNE;
     } 
 
   act("$n concentrates intensely for a moment...",TRUE,ch,0,target,TO_NOTVICT);
@@ -556,7 +556,7 @@ void do_spell_shield (struct char_data *ch, char *argument, int command)
     act ("$n is suddenly surrounded by a transparent globe of mental force!",TRUE,ch,0,0,TO_ROOM);
 
     MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_SPELL_SHIELD, 0, 5,
-	       APPLY_IMMUNE,
+	       APPLY_RESIST,
 	       IMM_FIRE | IMM_ELEC | IMM_DRAIN | IMM_SLEEP | IMM_HOLD | 
 		IMM_COLD | IMM_ACID | IMM_ENERGY, 
 	       0,

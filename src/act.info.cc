@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:01 $
-*  $Revision: 1.131 $
+*  $Date: 1999/05/13 07:41:27 $
+*  $Revision: 1.132 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2737,12 +2737,12 @@ void do_attribute(char_data *ch, char *argument, int cmd)
   
     /* immunities */
     send_to_char("\n\rYou are immune to:  ",ch); 
-    sprintbit(ch->M_immune, immunity_names, buf);
+    sprintbit(ch->immune, immunity_names, buf);
     strcat(buf,".\n\r");
     send_to_char(buf,ch);
     /* resistances */
     send_to_char("You are resistant to:  ",ch); 
-    sprintbit(ch->immune, immunity_names, buf);
+    sprintbit(ch->resist, immunity_names, buf);
     strcat(buf,".\n\r");
     send_to_char(buf,ch);
     /* Susceptible */
