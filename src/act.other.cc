@@ -3,9 +3,9 @@
 *  Usage : Other commands.                                                *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1998/06/22 18:06:29 $
-*  $Revision: 1.53 $
+*  $Author: dwbx $
+*  $Date: 1998/06/23 03:03:32 $
+*  $Revision: 1.54 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1269,7 +1269,7 @@ void panic_save(int signo)
     }
     
     rl_dump(0);
-    fprintf(stderr, "In panic save...  signo %d", signo);
+    fprintf(stderr, "In panic save...  signo %d\n", signo);
 
     EACH_DESCRIPTOR(d_iter, i)
     {
