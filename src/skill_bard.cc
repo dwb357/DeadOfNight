@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.68 $
+*  $Date: 2002/05/20 22:20:26 $
+*  $Revision: 1.69 $
 */
 #include "system.h"
 
@@ -1018,6 +1018,8 @@ public:
             act("$n's eyes fill with rage as they attack $N.",
                 FALSE, victim, NULL, opp, TO_ROOM);
 
+            player_attack(ch, victim);
+            // PATTACK BUG
             StartFight(victim, opp, false, false);
         }
     }
@@ -1037,6 +1039,7 @@ public:
 
         if(victim->in_room == bard->in_room) {
             do_say(victim, "You foul, lying scum!  You'll die for that!", 0);
+            player_attack(ch, victim);
             StartFight(victim, caster(), false, false);
         } else {
             do_say(victim, "I'll kill that lying scum!", 0);
@@ -1074,6 +1077,8 @@ public:
             return;
 
         // start the fight immediately
+        player_attack(ch, victim);
+        // PATTACK BUG
         StartFight(victim, opp, false, false);
     }
 };
@@ -1291,6 +1296,7 @@ public:
                         APPLY_LAST);
 
         // start the fight immediately
+        player_attack(ch, victim);
         StartFight(victim, ch, false, false);
     }
 };
@@ -1458,6 +1464,7 @@ public:
 
         if(victim->in_room == bard->in_room) {
             do_say(victim, "You foul, lying scum!  You'll die for that!", 0);
+            player_attack(ch, victim);
             StartFight(victim, bard, false, false);
         } else {
             do_say(victim, "I'll moiderize the bum!", 0);
@@ -1796,6 +1803,7 @@ void MakeSwindler(char_data* ch, char_data* victim) {
         do_shout(victim, buf, 0);
 
         if(!check_peaceful(ch, NULL)) {
+            player_attack(ch, victim);
             StartFight(victim, ch, TRUE, TRUE);
         }
     }

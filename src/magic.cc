@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.159 $
+*  $Date: 2002/05/20 22:20:25 $
+*  $Revision: 1.160 $
 ************************************************************************* */
 
 #include "system.h"
@@ -3030,6 +3030,7 @@ void spell_poison_gas(byte level, char_data *ch, int type,
         else if( IS_SET(vict->mob_act, ACT_LIQUID ) )
             send_to_char( "You absorb some of the cloud, but escape harm.\n\r", vict );
         else {
+            player_attack(ch, vict);
             StartFight(vict, ch, false, false);
             poison_effect (level, ch, vict);
         }

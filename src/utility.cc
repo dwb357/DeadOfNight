@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/05/19 07:49:18 $						  *
-*  $Revision: 1.172 $							  *
+*  $Date: 2002/05/20 22:20:31 $						  *
+*  $Revision: 1.173 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -124,6 +124,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
         do_shout(targ,
                  "You vile lycanthropic freaks must be purged from the earth!",
                  0);
+        // safe - never called on targ=PC
         StartFight(targ, ch, false, true);
         AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
         AddHated(targ, ch);
@@ -140,6 +141,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
             do_action(targ,"",272);
             act("$N roars in rage and attacks $n!",TRUE,ch,0,targ,TO_ROOM);
             act("$N roars in rage at your act and attacks you!",TRUE,ch,0,targ,TO_CHAR);
+            // safe - never called on targ=PC
             StartFight(targ, ch, false, true);
             AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
             AddHated(targ, ch);
@@ -154,6 +156,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
         } else {
             if (number(1,2) == 1) {
                 act("$N says 'You jackass! What the hell are you trying to do?'",TRUE,ch,0,targ,TO_NOTVICT);
+                // safe - never called on targ=PC
                 StartFight(targ, ch, false, true);
                 AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
                 AddHated(targ, ch);

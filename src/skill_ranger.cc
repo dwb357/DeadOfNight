@@ -67,6 +67,7 @@ void do_thrust (COMMAND_ARGS) {
             act ("$n returns the attack!",TRUE,target,0,ch,TO_ROOM);
             w_type = GetWeaponType (target,&wielded);
             dam = GetWeaponDam (target,ch,wielded,w_type);
+            player_attack(ch, target);
             damage(target, ch, dam, w_type, wielded);
         }
         if(IS_PC(ch))
