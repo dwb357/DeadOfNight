@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/23 06:10:07 $
-*  $Revision: 1.33 $
+*  $Date: 1998/07/16 07:28:20 $
+*  $Revision: 1.34 $
 ************************************************************************* */
 
 #include "config.h"
@@ -822,6 +822,9 @@ void wear(struct char_data *ch, struct obj_data *obj_object, int keyword)
 	    send_to_char("You are already wielding something.\n\r", ch);
 	else if(!StrCanWield(obj_object, ch, true))
 	    send_to_char("It is too heavy for you to use.\n\r",ch);
+	else if(IS_SET(obj_object->extra_flags, ITEM_TWO_HANDED) &&
+		(ch->equipment[WEAR_OFFHAND] != NULL))
+	    send_to_char("You must have both hands free to use this.\n\r", ch);
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
@@ -833,6 +836,10 @@ void wear(struct char_data *ch, struct obj_data *obj_object, int keyword)
 	    send_to_char("You are already holding something.\n\r", ch);
 	else if(!StrCanWield(obj_object, ch, false))
 	    send_to_char("It is too heavy for you to use.\n\r",ch);
+	else if((ch->equipment[WEAR_ONHAND] != NULL) &&
+		IS_SET(ch->equipment[WEAR_ONHAND]->extra_flags,
+		       ITEM_TWO_HANDED))
+	    send_to_char("You don't have a free hand.\n\r", ch);
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
