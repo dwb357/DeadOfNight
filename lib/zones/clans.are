@@ -2388,7 +2388,7 @@ The solarian bulletin board dominates this silent room.
 0 0 0 0
 10000 0 0
 P
-board
+board -guild SOLARIAN -remove 6 -read 1 -write 1
 #7603
 solarian rulebook volume book~
 rulebook~
@@ -2603,7 +2603,7 @@ A board labelled Clan Leaders Board is on the wall.
 0 0 0 0
 10000 0 0
 P
-board
+board -guild Sherwood -remove 6 -read 1 -write 1
 #7620
 sherwood silky grey gloves~
 some silky grey gloves~
@@ -2665,7 +2665,7 @@ A board labelled clan member to clan member is here.
 0 0 0 0
 10000 0 0
 P
-board
+board -guild Sherwood -remove 6 -read 1 -write 1
 #7625
 sherwood atm strongbox~
 a strongbox~
@@ -2712,7 +2712,7 @@ tree~
 Feel free to add your message, we even take bad jokes here.  :)
 ~
 P
-board
+board -guild Sherwood -remove 6 -read 1 -write 1
 #7628
 sherwood earring~
 a dangling earring~
@@ -2825,7 +2825,7 @@ A large message board hangs on the wall.
 0 0 0 0
 10000 0 -1
 P
-board
+board -guild Mystics -remove 6 -read 1 -write 1
 #7639
 black hand board~
 a bulletin board~
@@ -2836,7 +2836,7 @@ use~
 0 0 0 0
 1 1 0
 P
-board
+board -guild 13 -remove 6 -read 1 -write 1
 #7640
 THUGS clan key~
 a small brass key~
@@ -2856,7 +2856,7 @@ board~
 0 0 0 0
 1000 -1 -1
 P
-board
+board -guild lunarians -remove 6 -read 1 -write 1
 #7642
 solarian entrance key~
 a key of silver and gold~
