@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1995/10/28 01:44:56 $
-*  $Revision: 1.17 $
+*  $Date: 1995/10/31 02:30:30 $
+*  $Revision: 1.1 $
 */
 #include "config.h"
 
@@ -644,20 +644,9 @@ void do_stun(struct char_data *ch, char *argument, int command)
     return;
   }
 
-  GET_MOVE(ch) -= 20;
+  use_move(ch, 20);
 
-  num = 13;
-  num -= GET_STR(target) - GET_STR(ch);
-
-  if(GET_RACE(ch) == RACE_HALFORC)
-    num += 2;    
-  if(IsUndead(target))
-    num = 1;
-  if(IsOoze(target))
-    num -= 5;
-  num = MAX(1, num);
-
-  if(NewSkillSave(ch, target, SKILL_STUN, GET_MAX_LEVEL(ch)/num, IMM_HOLD))    
+  if(NewSkillSave(ch, target, SKILL_STUN, 0, IMM_HOLD))
   {
     act("You fail to stun $N.",
 	TRUE,ch,0,target,TO_CHAR);
