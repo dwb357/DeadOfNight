@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2003/01/24 02:50:29 $
-*  $Revision: 1.300 $
+*  $Date: 2003/01/26 15:10:54 $
+*  $Revision: 1.301 $
 */
 
 #include "system.h"
@@ -1997,10 +1997,12 @@ bool DamageEpilog(char_data *ch, char_data *victim, int death_type) {
             stop_fighting(victim);
 
     if(GET_POS(victim) == POSITION_DEAD)
-        LifeSavers(victim);
+        if(LifeSavers(victim))
+            return true;
 
     if(ch && GET_POS(ch) == POSITION_DEAD)
-        LifeSavers(ch);
+        if(LifeSavers(ch))
+            return true;
 
     if(ch && (ch != victim) && victim) {
         if(GET_POS(victim) == POSITION_DEAD) {

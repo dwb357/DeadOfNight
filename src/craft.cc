@@ -3,8 +3,8 @@
  *
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:36 $
-*  $Revision: 1.33 $
+*  $Date: 2002/12/12 13:30:42 $
+*  $Revision: 1.34 $
 ************************************************************************* */
 
 #include "system.h"
@@ -29,6 +29,7 @@
 craft_event::craft_event(char_data* player_in, craft_stage* stage)
         : event_t("craft skill (%s)", GET_NAME(player_in).c_str()) {
     m_player = player_in->Ident();
+    player_in->timers[CRAFT_TIMER] = this->EventIdent();
     m_stage = stage;
 }
 
