@@ -1007,6 +1007,8 @@ D0
 ~
 ~
 3 0 7981
+P
+house -limited=35 sparky
 S
 #MOBILES
 #OBJECTS
@@ -1182,7 +1184,7 @@ use~
 0 0 0 0
 1 200000 1
 #7969
-mortal key 2162~
+sparky mortal key 2162~
 a Pangaean key~
 A key of Pangaean make lies here.
 ~
