@@ -2,8 +2,8 @@
 **  magicutils -- stuff that makes the magic files easier to read.
 *
 *  $Author: dwbx $
-*  $Date: 1998/07/16 21:10:03 $
-*  $Revision: 1.17 $
+*  $Date: 1998/07/16 22:49:01 $
+*  $Revision: 1.18 $
 */
 
 #include "config.h"
@@ -103,9 +103,9 @@ void SwitchStuff( struct char_data *giver, struct char_data *taker)
     /*
      *  transfer hunger/thirst conditions
      */
-    taker->conditions[FULL] = MAX(giver->conditions[FULL], 1);
-    taker->conditions[THIRST] = MAX(giver->conditions[THIRST], 1);
-    taker->conditions[DRUNK] = MAX(giver->conditions[DRUNK], 0);
+    taker->conditions[FULL] = max(giver->conditions[FULL], (byte) 1);
+    taker->conditions[THIRST] = max(giver->conditions[THIRST], (byte) 1);
+    taker->conditions[DRUNK] = max(giver->conditions[DRUNK], (byte) 0);
 
     /*
      *  set the timer to 0 to avoid any autorent timer conflictions...
