@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/04/19 04:34:41 $
-*  $Revision: 1.92 $
+*  $Date: 1997/05/30 05:10:40 $
+*  $Revision: 1.93 $
 */
 
 #include "config.h"
@@ -486,8 +486,8 @@ int first_combat(struct char_data* ch)
 {
     int	delay = number(1, PULSE_VIOLENCE) - dex_app[GET_DEX(ch)].reaction;
     
-    if(delay < 0)
-	delay = 0;
+    if(delay < 1)
+	delay = 1;
 
     if(delay > PULSE_VIOLENCE)
 	delay = PULSE_VIOLENCE;

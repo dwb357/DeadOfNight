@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1997/03/14 08:08:22 $
-*  $Revision: 1.26 $
+*  $Date: 1997/05/30 05:10:37 $
+*  $Revision: 1.27 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -370,16 +370,16 @@ public:
     object_event(obj_data* object, const char* type)
 	: event_t("%s: %s", type, OBJ_NAME(object))
     {
-	m_object = object->myIdent;
+	m_object = object;
     }
 
-    obj_data*			obj() const	{ return FindObject(m_object);}
-    OBJECT			obj_id() const	{ return m_object; }
+    obj_data*			obj() const	{ return m_object;}
+    OBJECT			obj_id() const	{ return m_object->myIdent; }
 
     void		requeue(void);
 
 private:
-    OBJECT m_object;
+    obj_data* m_object;
 };
 
 class mobile_event : public event_t
