@@ -708,12 +708,6 @@ void do_edit(COMMAND_ARGS) {
     }
 }
 
-/* db stuff *********************************************** */
-
-
-/* One_Word is like one_argument, execpt that words in quotes "" are */
-/* regarded as ONE word                                              */
-
 void page_string(descriptor_data *d, const char *str, int keep_internal) {
     if (!d)
         return;
@@ -733,8 +727,6 @@ void page_string(descriptor_data *d, const char *str, int keep_internal) {
 
     show_string(d, "");
 }
-
-
 
 void show_string(descriptor_data *d, const char *input) {
     register char *src;
