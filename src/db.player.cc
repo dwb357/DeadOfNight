@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1998/07/19 03:41:01 $
-*  $Revision: 1.85 $
+*  $Author: dwbx $
+*  $Date: 1998/07/24 00:18:50 $
+*  $Revision: 1.86 $
  */
 
 
@@ -1758,10 +1758,13 @@ void SetRacialAttribs ( struct char_data *ch)
 	SET_BIT(ch->susc, IMM_FIRE);
 	break;
     case RACE_UNDERWORLD:
+    case RACE_HEAVEN:
+    case RACE_PLANAR:
 	SET_BIT(ch->M_immune, IMM_SLEEP);
 	SET_BIT(ch->M_immune, IMM_CHARM);
 	SET_BIT(ch->M_immune, IMM_NONMAG);
 	SET_BIT(ch->M_immune, IMM_DRAIN);
+	SET_BIT(ch->immune, IMM_SHIFT);
 	SET_BIT(ch->immune, IMM_PLUS1);
 	break;
     case RACE_GHOST:
