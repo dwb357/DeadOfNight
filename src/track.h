@@ -4,17 +4,19 @@
 /*
  * Copr. 1994-6 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:19 $
-*  $Revision: 1.9 $
+*  $Author: smith $
+*  $Date: 2002/08/23 05:21:12 $
+*  $Revision: 1.9.2.1 $
  */
 
 class track_step {
+public:
     int			room_nr;
     int			dir;
 };
 
 class track_path {
+public:
     int			depth;
     int			flags;
     int			count;
