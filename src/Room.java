@@ -5,7 +5,7 @@
 package com.greenwing.mud;
 
 //
-// Rooms's correspond to obj_data, but Object is already taken...
+// Rooms's correspond to room_data
 //
 class Room extends MudData {
 	// Initialize a Mobile -- In reality I don't think Mobile's can

@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:45 $
-*  $Revision: 1.6 $
+*  $Date: 1999/03/05 06:56:18 $
+*  $Revision: 1.39 $
 ************************************************************************* */
 
 #ifndef __VALUES_H
@@ -620,8 +620,7 @@
 #define DATATYPE_OBJ	0
 #define DATATYPE_CHAR	1
 #define DATATYPE_ROOM	2
-#define DATATYPE_SCRIPT 3
-#define DATATYPE_DESC   4
+#define DATATYPE_DESC   3
 
 #define TRUE  1
 #define FALSE 0
@@ -631,7 +630,6 @@
 #define MOB_FILE          "tinyworld.mob" /* monster prototypes         */
 #define OBJ_FILE          "tinyworld.obj" /* object prototypes          */
 #define ZONE_FILE         "tinyworld.zon" /* zone defs & command tables */
-#define SCRIPT_FILE	  "tinyworld.scr" /* script prototypes		*/
 #define CREDITS_FILE      "credits"       /* for the 'credits' command  */
 #define NEWS_FILE         "news"          /* for the 'news' command     */
 #define POLICY_FILE	  "policy"	  /* for the 'policy' command   */

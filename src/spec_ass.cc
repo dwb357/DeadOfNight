@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:19:34 $
-*  $Revision: 1.67 $
+*  $Date: 1999/03/05 06:56:14 $
+*  $Revision: 1.68 $
 **************************************************************************/
 
 #include "config.h"
@@ -101,7 +101,7 @@ mob_proc_associations[] =
     MAKE_PROC(herohunter, interestIdle | interestDelete),
     MAKE_PROC(janitor, interestIdle),
 #ifdef JAVA
-    MAKE_PROC(java_char, interestCreate | interestInit),
+    MAKE_PROC(java, interestCreate | interestInit),
 #endif
     MAKE_PROC(jugglernaut, interestIdle),
 #ifdef TROG_SHAMAN
@@ -176,6 +176,9 @@ obj_proc_associations[] =
     MAKE_PROC(atm_machine, interestCommand),
     MAKE_PROC(board, interestCommand | interestInit),
     MAKE_PROC(book, interestCommand | interestCreate | interestDelete),
+#ifdef JAVA
+    MAKE_PROC(java, interestCreate | interestInit),
+#endif
     MAKE_PROC(nodrop, interestCommand),
     MAKE_PROC(obj_hero_ring, interestCommand),
     MAKE_PROC(soap, interestCommand),
@@ -199,6 +202,9 @@ room_proc_associations[] =
     MAKE_PROC(dump, interestCommand | interestLeft),
     MAKE_PROC(forge, interestHuh),
     MAKE_PROC(god_protected, 0),
+#ifdef JAVA
+    MAKE_PROC(java, interestCreate | interestInit),
+#endif
     MAKE_PROC(kill_shift, interestCommand),
     MAKE_PROC(password, interestInit | interestCommand | interestHuh | interestFree),
     MAKE_PROC(pawnshop, interestCommand),

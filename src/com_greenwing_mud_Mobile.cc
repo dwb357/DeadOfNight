@@ -2,8 +2,8 @@
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1999/03/05 18:43:40 $
- *  $Revision: 1.4 $
+ *  $Date: 1999/03/06 22:41:23 $
+ *  $Revision: 1.5 $
  */
 
 #include "config.h"
@@ -176,106 +176,6 @@ void Java_com_greenwing_mud_Mobile_DoCommand(JNIEnv* env, jobject obj,
     // actually execute the command
     command_interpreter(mob, buf, FALSE);
 }
-
-
-//
-// java_char - the actual special proc glue that passes the special
-// proc requests on to the java routine
-//
-
-// proto-type for the Handle routine
-#define HANDLE_PROTO \
-"(Lcom/greenwing/mud/MudData;Lcom/greenwing/mud/Mobile;IILjava/lang/Object;)I"
-
-// proto-type for the <init> (constructor) routine
-#define INIT_PROTO	"(Lcom/greenwing/mud/MudData;Ljava/lang/String;I)V"
-
-int java_char(struct char_data* targ, struct char_data *ch,
-	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
-{
-    // extract the actual java object
-    jobject	obj = (jobject) sp->extra;
-    jmethodID	method;
-    jclass	clazz;
-    char	buf[256];
-    int		rval = 0;
-    char*	argument = (char*) arg;
-    jobject	extra = NULL;
-
-    switch(type)
-    {
-    case occurInit:
-	// on an Init event we need to find and instantiate the java
-	// object itself
-
-	// get the class name
-	strcpy(buf, "com.greenwing.mud.");
-	argument = get_quoted((char*) arg, buf + strlen(buf));
-
-	// find the actual class
-	clazz = gJNI->FindClass(buf);
-	if(gJNI->ExceptionOccurred())
-	{
-	exception:
-	    print_exception(ch, gJNI);
-	    return rval;
-	}
-
-	// find the init method
-	method = gJNI->GetMethodID(clazz, "<init>", INIT_PROTO);
-	if(gJNI->ExceptionOccurred())
-	    goto exception;
-
-	// create and initialize the new object
-	obj = gJNI->NewObject(clazz, method, JavaMobile(targ),
-			      gJNI->NewStringUTF(argument), sp);
-	if(gJNI->ExceptionOccurred())
-	    goto exception;
-	
-	// save it away for future reference
-	sp->extra = (int) gJNI->NewGlobalRef(obj);
-	break;
-
-    case occurCommand:
-    case occurHuh:
-	// Command and Huh have a string argument to be passed
-	extra = gJNI->NewStringUTF(argument);
-	break;
-
-    case occurReceive:
-	// Receive has a java object to be passed.  We call JavaThing
-	// to create the java object and pass it on.
-	extra = JavaThing((obj_data*) arg);
-	break;
-
-    case occurPay:
-    case occurDamage:
-	// Pay and Damage have an extra integer parameter
-	extra = JavaInteger((int) arg);
-	break;
-    }
-
-    // get the class from the object
-    clazz = gJNI->GetObjectClass(obj);
-    if(gJNI->ExceptionOccurred())
-	goto exception;
-
-    // get it's Handle method
-    method = gJNI->GetMethodID(clazz, "Handle", HANDLE_PROTO);
-    if(gJNI->ExceptionOccurred())
-	goto exception;
-
-    // invoke the Handle method
-    rval = gJNI->CallIntMethod(obj, method,
-			       JavaMobile(targ), JavaMobile(ch),
-			       type, cmd, extra);
-    if(gJNI->ExceptionOccurred())
-	goto exception;
-
-    // return the result of the Handle method
-    return rval;
-}
-
 
 void Java_com_greenwing_mud_Mobile_AddThing(JNIEnv* env, jobject mob, 
 					    jobject thing)

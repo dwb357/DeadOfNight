@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/03/06 22:41:23 $
-#  $Revision: 1.88 $
+#  $Date: 1999/03/06 23:00:24 $
+#  $Revision: 1.89 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -300,7 +300,7 @@ MUDJAVA_class =	$(addprefix $(CLASSDIR)/, $(MUDJAVA_java:.java=.class))
 MUDJAVA_h =	$(MUDJAVA_cc:.cc=.h)
 MUDJAVA_o =	$(addprefix $(OBJDIR)/,$(MUDJAVA_cc:.cc=.o))
 MUDJAVA_zip =	classes.zip
-FILES_c +=	act.java.cc
+FILES_c +=	java.cc
 CXXFLAGS +=	-DJAVA -I/usr/local/include/kaffe
 LIBRARIES +=	-lkaffevm
 LIBDIR =	../lib

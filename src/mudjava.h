@@ -2,8 +2,8 @@
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1999/03/05 18:43:40 $
- *  $Revision: 1.4 $
+ *  $Date: 1999/03/06 22:41:24 $
+ *  $Revision: 1.5 $
  */
 
 #ifndef __mudjava__
@@ -16,10 +16,14 @@
 void print_exception(char_data* ch, JNIEnv* env);
 
 // create and return a java object for the given data structures
+jobject		JavaObject(game_data* gd);
 jobject		JavaMobile(char_data* ch);
-jobject		JavaInteger(int val);
 jobject		JavaThing(obj_data* obj);
 jobject		JavaRoom(room_data* rp);
+
+// wrap an integer in a java/lang/Integer so it can be passed as a
+// java/lang/Object
+jobject		JavaInteger(int val);
 
 // undo the mapping above by returning the internal object which
 // corresponds to a java object
@@ -51,7 +55,8 @@ extern int gSpecialNativeCount;
 extern jclass gSpecialClass;
 
 // interface for java special procs
-int java_char(char_data* targ, char_data *ch,
-	      OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int java(game_data* targ, char_data *ch,
+	 OccurType type, int cmd, const void *arg, 
+	 SpecialProc *sp);
 
 #endif
