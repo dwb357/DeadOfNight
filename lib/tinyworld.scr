@@ -28,4 +28,10 @@ on pay
       say Thank you Miss!
    end
 end pay
+#100
+object script test~
+object
+on huh snort
+   secho You hear something snorting nearby.
+end huh
 $~
