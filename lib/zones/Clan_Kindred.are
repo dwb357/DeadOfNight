@@ -69,7 +69,7 @@ a pair of dark tinted spectacles~
 A pair of tinted spectacles lie here.
 ~
 use~
-11 4 524288 2696937908
+11 4 524288 2684354992
 0 0 0 0
 1 25000 0
 A
@@ -174,17 +174,14 @@ D2
 D4
 ~
 ~
-3 0 30602
-D1
-~
-~
-0 0 30645
+0 0 30602
 S
 #30605
 Southern Wall~
-The southern wall of the fortress is covered with ornate tapestries. Huge
-marble stautes great warriors stand in front of the tapestries. Beneath
-each statue is a plaque telling the names and dates the warriors lived.
+The southern wall of the fortress is covered with ornate tapestries.
+Huge marble stautes great warriors stand in front of the tapestries.
+Beneath each statue is a plaque telling the names and dates the warriors
+lived.
 ~
 0 513 0
 D0
@@ -206,7 +203,7 @@ darkness.....you never hear it hit the bottom.
 0 513 0
 D4
 ~
-statue bottom~
+~
 3 0 30605
 D5
 ~
@@ -265,28 +262,16 @@ D4
 ~
 ~
 0 0 30608
-D1
-~
-~
-0 0 30655
-D5
-~
-~
-0 0 30656
 S
 #30610
 Kindred's Bank~
 A rather empty room with a small Vault in the corner.
 ~
-0 521 5
+0 521 0
 D1
 ~
 ~
 0 0 30609
-D4
-~
-trapdoor~
-11 0 30644
 P
 bank
 S
@@ -1228,215 +1213,6 @@ D2
 ~
 0 0 4760
 S
-#30644
-Grathuk's Treasure Room~
-You stand inside Grathuk's Treasure room.  The room is filled with gold,
-silver, weapons, and armor that only a king would have.
-~
-0 521 5
-D5
-~
-trapdoor~
-11 0 30610
-P
-room_saver
-S
-#30645
-The Begining Of A Dark Coradoor~
-You look down a long dark hallway... you hear the chilling sound of
-silance as you wonder what awaits you. Your steps seem to boom like
-lightning in your head with each step, even though your walking softly so
-as not to disturb whatever might be lurking about. As you step into the
-forbodeing darkness you wonder if you will ever walk out...
-~
-0 521 5
-D3
-~
-~
-0 0 30604
-D1
-~
-~
-0 0 30646
-S
-#30646
-The Dark Hallway Continues On...~
-You glance back from where you came and shiver... its all black. There is
-no real way of telling where you came from or where your going. As you
-stumble onwords you wonder if this was such a good idea... the silance
-has something far more frightning then even the darkness that surounds
-you. As you hurry on you hear something scratching at a door and hissing
-softly, you wonder if it would be wise to go on? or is the hissing
-comming from behind you? ... or both?
-~
-0 521 5
-D3
-~
-~
-0 0 30645
-D1
-~
-~
-0 0 30647
-S
-#30647
-You Reach A Heavy Black Oak Door~
-You see a faint light and as you get closer you see a elven skull with a
-bright green flame buring within it, hovering omonisly above a huge black
-door. As you aproach the door you hear that same scratching and
-hissing... its behind this door! you feel panic setting in, but quill
-your fears when you realize its traped behind the door. do you dare see
-whats on the other side? do you brave the unknown?
-~
-0 521 5
-D3
-~
-~
-0 0 30646
-D1
-A large oak door is closed.~
-oak door~
-3 0 30648
-S
-#30648
-A Fork In The Pass~
-There it is!The beast that was clawing at the door! ... Its simply a
-mutt! You feel rather foolish and a bit angry at the dog for causing you
-such stress so you kick it in the head, killing it instantly and you
-snicker slightly to yourself. You peer left and right and see that both
-ways are lit about the same... no light at all. there is a small plaque
-on the wall.
-~
-0 521 5
-D3
-A large oak door is closed.~
-oak door~
-3 0 30647
-D0
-~
-~
-0 0 30649
-D2
-~
-~
-0 0 30650
-S
-#30649
-The Northern Wing~
-You see doors lineing the walls and even a passage in the floor and roof.
-You dare not try and enter the rooms here, for if the owners ever caught
-you, they would surely kill you on the spot. There is a sign on the wall
-here.
-~
-0 521 5
-D2
-~
-~
-0 0 30648
-D3
-A sliding door is closed.~
-sliding door~
-3 0 30652
-E
-sign~
-BREAKING INTO ROOMS WILL NOT BE ALLOWED, AND IS PUNNISHABLE
-BY THE WILL OF THE OWNER! YOU HAVE BEEN WARNED!~
-S
-#30650
-The Southern Wing~
-You see doors lineing the walls and even a passage in the floor and roof.
-You dare not try and enter the rooms here, for if the owners ever caught
-you, they would surely kill you on the spot. There is a sign on the wall
-here.
-~
-0 521 5
-D0
-~
-~
-0 0 30648
-E
-sign~
-BREAKING INTO ROOMS WILL NOT BE ALLOWED, AND IS PUNNISHABLE
-BY THE WILL OF THE OWNER! YOU HAVE BEEN WARNED!~
-S
-#30652
-Training Room~
-  You step from solid rock to a hard wooden floor.  For a moment, you
-could almost believe you were back above ground.  There has clearly been
-a painstaking effort to recreate Onigami's old dojo.  Few traces of the
-rock walls remain, covered almost completely by the teachings of his
-forgotten masters, displayed on several large banners in parallel
-collumns.  A square area in the center of the floor is covered by a large
-mat marked by a strange symbol.  On the south wall, a brilliant katana is
-mounted above a small plaque.  Something is interesting is inscribed
-there.  A sliding door to the west exits to a smaller, darker room.
-~
-0 521 5
-D1
-A sliding door is closed.~
-sliding door~
-3 0 30649
-D3
-A sliding door is closed.~
-sliding door~
-3 0 30653
-E
-banner banners teachings teaching~
-Each collumn displays a lesson learned in his training.  The most prominent are two lines, roughly translated "True Samurai Spirit Never Dies" and "The Body Dies, The Heart Lives".  These words seem to have new meaning for Onigami.~
-E
-square mat floor symbol~
-You avoid stepping onto the mat as you examine the symbol.  It is the symbol for Night.  It would appear that night itself has become one of Onigami's most powerful influences.~
-E
-plaque~
-The inscription on the plaque roughly translates to "Our protector of many years, Your courage and strength are our salvation."  Above the plaque is a beautiful sword.~
-E
-sword katana~
-It is a stunning silver sword.  Judging by the plaque below, it would appear that the sword was a gift as a reward for some heroic act.~
-S
-#30653
-Onigami's Quarters~
-  The room is completely empty, save for a large coffin which at the
-moment could be occupied.  If Onigami's anger even compares to the
-rumors, you would not want to wake him.  You decide not to peek in the
-coffin.  You do notice that on the lid of the coffin are two more
-symbols.
-~
-0 521 5
-D1
-A sliding door is closed.~
-sliding door~
-3 0 30652
-E
-lid coffin symbols~
-The two symbols together stand for eternity.  A disturbing thing to see on the man's coffin.~
-P
-House
-S
-#30655
-Kindred's Scribe~
-A pale scribe sits at his desk carefully copying scrolls.  The room is
-filled with scrolls.  Some of the scrolls are glowing and some are
-humming softly, filling the air with a sweet vibrations that tickle your
-nose.
-~
-0 521 5
-D3
-~
-~
-0 0 30609
-S
-#30656
-Torture Chamber~
-Within these darkened walls lies the Kindred torture chamber.  Shackles
-and odd devices line the walls. Groans and screams of tortured souls echo
-from within the walls.
-~
-0 66057 5
-D4
-~
-~
-0 0 30609
-S
 #LAYOUT
 30600 1 759 332 809 382
 30601 1 671 332 721 382
@@ -1477,21 +1253,10 @@ S
 30641 1 131 532 181 582
 30642 1 207 453 257 503
 30643 1 834 332 884 382
-30644 1 1079 263 1129 313
-30645 1 774 755 824 805
-30646 1 774 827 824 877
-30647 1 775 899 825 949
-30648 1 775 974 825 1024
-30649 1 696 977 746 1027
-30650 1 847 976 897 1026
-30652 1 696 910 746 960
-30653 1 698 839 748 889
-30655 1 1150 451 1200 501
-30656 1 1222 307 1272 357
 ~
 #SHOPS
 #30601
-30600
+0
 0
 0
 0
@@ -1500,7 +1265,7 @@ S
 0.4
 2
 16
-0
+-1
 0
 0
 %s Check the price list bud.~
@@ -1516,58 +1281,24 @@ S
 0
 30655
 8
-8
+20
 0
 0
 #ZONE
 #30600
-kindred clan hall~
+Kindred Clan Hall~
 30699 30 2
-* AUTHOR: dracula
+* AUTHOR: Clan Administrator
 *                      Kindred clan hall
-D 0     30610     4     1    door state hidden 25mil
-D 0     30644     5     1    door state hidden 25mil
-D 0     30656     1     8
-D 0     30656     1     2
-D 0     30644     5     8
-D 0     30644     5     2
-D 0     30610     4     8
-D 0     30610     4     2
-D 0     30606     4     8
-D 0     30606     4     2
-D 0     30651     5     8
-D 0     30605     5     8
-D 0     30605     5     2
-D 0     30651     5     2
-D 0     30650     4     8
-D 0     30650     4     2
-D 0     30649     3     8
-D 0     30649     3     2
-D 0     30652     1     2
-D 0     30652     1     8
-D 0     30652     3     8
-D 0     30652     3     2
-D 0     30653     1     8
-D 0     30653     1     2
-D 0     30648     3     8
-D 0     30648     3     2
-D 0     30647     1     8
-D 0     30647     1     2
-D 0     30600     2     8
-D 0     30600     2     2
-D 0     30643     0     8
-D 0     30643     0     2    DOOR STATES STOP HERE
-M 0     30601     1     30655    load scribe
-G 1     30603     9999          give recall scribe
 M 0     30600     1     30613    Receptionist   COST: 10 mil + 40 mil (-20% rent)= 50 mil
 D 0     30600     2     1    S. Door; Clan hall entrance; Closed
 D 0     30643     0     1    N. Door; Clan hall entrance; Closed; Hidden; Cost 25 mil
 D 0     30605     5     1    Inner Statue door; Down; Closed; Hidden; Cost 25mil
 D 0     30606     4     1    Inner Statue door, Up; Closed
-X 0     30601     30609          remove old board
+X 0     30601     30609
 O 0     30601     99     30609    Kindred clan board;Cost 1Mil
+L 0     30600     999
 *                      Total cost: 76 mil at present time.
-X 0     30600     30608          erase clan charter
-O 0     30600     99     30608
-O 0     30600     99     30608
+M 0     30601     1     30610    Load Kindred scoll dude
+G 1     30603     0          load scroll on scroll guy!
 S
