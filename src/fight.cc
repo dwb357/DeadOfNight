@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/07/31 03:57:33 $
-*  $Revision: 1.100 $
+*  $Date: 1997/08/04 22:30:31 $
+*  $Revision: 1.101 $
 */
 
 #include "config.h"
@@ -1572,26 +1572,26 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
 	{
 	    int	location;
 	    
-	    GET_HIT(ch) = 1;
+	    GET_HIT(v) = 1;
 	    
 	    act("$n disappears in a searing burst of flame.",
-		TRUE, ch, NULL, NULL, TO_ROOM);
-	    send_to_char("Your world shifts in a burst of flame.\n\r", ch);
+		TRUE, v, NULL, NULL, TO_ROOM);
+	    send_to_char("Your world shifts in a burst of flame.\n\r", v);
 	    
-	    if(!(location = GET_HOME(ch)))
+	    if(!(location = GET_HOME(v)))
 		location = ROOM_RECALL;
 	    if(!real_roomp(location))
 	    {
 		print_log("NO_DEATH recall %s to %d\n",
-			  GET_NAME(ch), location);
+			  GET_NAME(v), location);
 	    }
 	    else
 	    {
-		char_from_room(ch);
-		char_to_room(ch, location);
+		char_from_room(v);
+		char_to_room(v, location);
 		act("$n suddenly appears in a puff of smoke!",
-		    TRUE, ch, 0, 0, TO_ROOM);
-		do_look(ch, "", 15);
+		    TRUE, v, 0, 0, TO_ROOM);
+		do_look(v, "", 15);
 	    }
 
 	    return 0;
