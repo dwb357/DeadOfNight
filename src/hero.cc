@@ -1,9 +1,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/13 21:56:19 $
-*  $Revision: 1.15 $
+*  $Author: smith $
+*  $Date: 2001/07/07 14:00:00 $
+*  $Revision: 1.16 $
 */
 #include "config.h"
 
@@ -151,7 +151,7 @@ void add_char_to_hero_list(char_data *ch)
     {
 	if(current != heroes.end())
 	{
-	    *current = hero_info(ch);
+	    *current = hero_info(rch);
 	    heroes_changed = 1;
 	}
 
