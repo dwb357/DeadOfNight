@@ -1,9 +1,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/08 14:38:20 $
-*  $Revision: 1.32 $
+*  $Author: sedmonds $
+*  $Date: 2003/02/11 19:51:44 $
+*  $Revision: 1.1 $
 */
 #include "system.h"
 
@@ -101,7 +101,7 @@ void add_char_to_clan_member_list(char_data *ch) {
         log("add_char_to_clan_member_list:  illegal character");
         return;
     }
-
+    print_log("%s , %d, %d",rch->name.c_str(),rch->guild,rch->guild_level);
     list<clan_member_info>::iterator	current = find(clanMembers.begin(),
                                         clanMembers.end(),
                                         rch);
@@ -120,9 +120,7 @@ void add_char_to_clan_member_list(char_data *ch) {
     // if we don't need to move on the list, just bail
     if(current == belong &&
             (current != clanMembers.end())) {
-        if(current != clanMembers.end()) {
             *current = clan_member_info(rch);
-        }
 
         return;
     }
