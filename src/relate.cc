@@ -774,8 +774,8 @@ void affected_type::init(
     m_type = aff_type;
     m_next = 0;
 
-    if((spell_type == SPELL_TYPE_SPELL ||
-       spell_type == SPELL_TYPE_SONG) &&
+    if(mana_cost &&
+       (spell_type == SPELL_TYPE_SPELL) &&
        (IS_PC(caster) || (holder == caster)))
     {
 	m_duration = 0;
