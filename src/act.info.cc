@@ -3,9 +3,9 @@
  *  Usage : Informative commands.                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1997/07/03 00:26:52 $
-*  $Revision: 1.91 $
+*  $Author: dwb $
+*  $Date: 1997/07/05 04:29:04 $
+*  $Revision: 1.92 $
  ***************************************************************************/
 
 #include "config.h"
@@ -3095,7 +3095,7 @@ void do_delete(struct char_data* ch, char* arg, int cmd)
 	send_to_char("You pretend the world disappears.", ch);
 	act("$n pretends the world disappears.",
 	    true, ch, NULL, NULL, TO_ROOM);
-	return false;
+	return;
     }
     
     while(isspace(*arg))
