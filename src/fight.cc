@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/02 06:42:39 $
-*  $Revision: 1.125 $
+*  $Date: 1998/02/02 08:08:52 $
+*  $Revision: 1.126 $
 */
 
 #include "config.h"
@@ -2518,6 +2518,9 @@ void root_hit(struct char_data *ch, struct char_data *victim, int type,
     {
     case 0:
 	MissVictim(ch, victim, type, w_type, wielded, dam_func);
+	break;
+
+    case 1:
 	break;
 
     default:
