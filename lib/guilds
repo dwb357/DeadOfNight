@@ -113,4 +113,10 @@ create CGuild
 	master		"Oberon"
 	entry		15
 end
+create CGuild
+	number		22
+	name		"Five Rings"
+	master		"Devoid"
+	entry		20
+end
 
