@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/12/19 01:49:46 $
-*  $Revision: 1.50 $
+*  $Date: 1998/01/10 06:50:42 $
+*  $Revision: 1.51 $
  */
 
 #include "config.h"
@@ -133,7 +133,7 @@ struct command_info cmd_list[] = {
   { "weather", 62, WHILE_RESTING | whMounted, do_weather, 0, 0 },
   { "read", 63, WHILE_RESTING | whMounted, do_read, 0, 0 },
   { "pour", 64, WHILE_STANDING | whMounted, do_pour, 0, 0 },
-  { "last", 65, WHILE_RESTING | whMounted | whFighting, do_last, 0, 0 },
+  { "last", 65, WHILE_DEAD, do_last, 0, 0 },
   { "remove", 66, WHILE_RESTING | whMounted | whFighting, do_remove, 1, 0 },
   { "put", 67, WHILE_RESTING | whMounted, do_put, 1, 0 },
   { "shutdow", 68, WHILE_DEAD, do_shutdow, 0, GCMD_SHUTDOWN },
@@ -322,7 +322,7 @@ struct command_info cmd_list[] = {
   { "songs", 250, WHILE_DEAD, do_songs, 1, 0 },
   { "path", 251, WHILE_DEAD, do_path, 1, GCMD_DEBUG },
   { "dispel", 252, WHILE_RESTING | whMounted, do_dispel, 1, 0 },
-  { "leeches", 253, WHILE_RESTING | whMounted, do_ongoing_mana, 1, 0 },
+  { "leeches", 253, WHILE_SLEEPING | whMounted, do_ongoing_mana, 1, 0 },
   { "create", 254, WHILE_STANDING | whMounted, do_create, 1, GCMD_EDIT },
   { "consecrate", 255, WHILE_STANDING, do_consecrate, 35, 0 },
   { "desecrate", 256, WHILE_STANDING, do_desecrate, 35, 0 },
