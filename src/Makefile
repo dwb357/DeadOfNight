@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/12/12 23:39:43 $
-#  $Revision: 1.70 $
+#  $Date: 1998/12/13 03:22:03 $
+#  $Revision: 1.71 $
 #
 
 # gc=true
@@ -59,7 +59,7 @@ LDFLAGS		:= $(SYM) $(PROF) $(LSYS)
 # target names
 #
 LIB		= db.a
-BINS		= $(OBJDIR)/dmserver
+BINS		= dmserver
 SCRS		= autorun
 PROGS		= $(BINS) $(SCRS)
 BINDIR		= ../bin/
@@ -292,8 +292,8 @@ $(LIB):	$(OBJDIR)/$(LIB)
 	install $(OBJDIR)/$(LIB) $(LIB)
 
 $(OBJDIR)/$(LIB) : $(DB_O)
-	rm -f $(LIB)
-	ar cq $(LIB) $(DB_O)
+	rm -f $@
+	ar cq $@ $(DB_O)
 
 clean : 
 	rm -rf obj gc
@@ -309,6 +309,7 @@ spell_glue.inc: MakeSpellGlue spell_list
 spell_glue.o: spell_glue.cc spell_glue.inc
 
 vpath %.o	$(OBJDIR)
+vpath %		$(OBJDIR)
 
 $(OBJDIR)/%.o:	%.cc system.h
 	$(CXX) -c -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
