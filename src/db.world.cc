@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:54 $
-*  $Revision: 1.37 $
+*  $Date: 1997/12/10 04:11:28 $
+*  $Revision: 1.38 $
  */
 
 #include "config.h"
@@ -1192,6 +1192,14 @@ room_data::~room_data(void)
     for(i = 0; i < 6; i++)
 	if(dir_option[i])
 	    free_dir(dir_option[i]);
+
+    /* release characters */
+    while(char_data* ch = people)
+	extract_char(ch);
+
+    /* and lurkers */
+    while(char_data* ch = lurkers)
+	extract_char(ch);
 
     /* free the special proc structures */
     while(SpecialProc* proc = specials)
