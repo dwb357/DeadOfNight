@@ -1,3 +1,549 @@
+#ROOMS
+#10250
+The Underwater Cliff~
+  Beyond this point you can see a partially ruined castle.  There are
+sharks all around it, and a few things come out of the gate.  They appear
+to be sentries looking for their arch-nemesis, the sea elves.
+~
+0 65537 9 0 0
+D0
+~
+~
+0 0 10251
+D2
+~
+~
+0 0 2008
+S
+#10251
+Nearing the Castle~
+  Nearing the castle, it is obvious that the Saughin are preparing for
+war.  Soldiers are preparing their steeds of sharks, and hopefully you
+can avoid them all.
+~
+0 65537 9 0 0
+D0
+~
+~
+0 0 10252
+D2
+~
+~
+0 0 10250
+S
+#10252
+At the gate of the Saughin castle~
+  The castle is made of crustacean, and skeletons.  Whoever made this
+castle must have a blood lust for anything.  The door to the castle is an
+orifice that has a small key hole right in the center of it.
+~
+0 1 9 0 0
+D0
+The door looks like a million insects swarm when it opens and closes.~
+orifice~
+7 10262 10253
+D2
+~
+~
+0 0 10251
+S
+#10253
+Doom Hall~
+  This whole castle must be made of living, or semi living things. There
+are guards everywhere.  A calamity is being made just to the north of
+here.
+~
+0 8 9 0 0
+D0
+~
+~
+0 0 10254
+D1
+~
+~
+0 0 10255
+D2
+~
+~
+3 0 10252
+D3
+~
+~
+0 0 10256
+S
+#10254
+The War Room~
+  Oops, a few guards and elite guards are here preparing for the upcoming
+war with the sea elves.  You also notice that a drow is here talking with
+the Saughin.  Hopefully the guards don't notice your presence.
+~
+0 8 9 0 0
+D2
+~
+~
+0 0 10253
+S
+#10255
+The Clear Tube~
+  This hall looks like a hamster tube.  You can see the beauty of the
+ocean, and at the same time the evil of the Saughin.  This must be the
+path that they make their air-breathing allies use.  There seem to be a
+lot of sharks just outside the tube.  Could it be that the Saughin also
+use this for killing their ex-allies?
+~
+0 265 0 0
+D1
+~
+~
+0 0 10265
+D3
+~
+~
+0 0 10253
+S
+#10256
+Whale Gut hall~
+  This hall is made of whale gut, the ground sinks with each step and
+it throbs in other places.  It is extremely warm here, and there is no
+natural light.  The Saughin must have some form of enhanced sight that
+allows them to see in the dark.
+~
+0 8 0
+D1
+~
+~
+0 0 10253
+D3
+~
+~
+0 0 10257
+S
+#10257
+End of the Whale Gut hall~
+  The whale gut hall ends here.  Guards lurk everywhere.  The next
+part of the hall seems to be made of sea bugs.  Billions of them.
+They move around, but seem to be a very steady support for walking on.
+You begin to wonder what keeps this place all together.
+~
+0 9 9 0 0
+D1
+~
+~
+0 0 10256
+D3
+~
+~
+0 0 10258
+S
+#10258
+Bug Hall~
+  This is disgusting.  Bugs crawling all over each other, millions
+upon millions.  Occasionally one runs up your leg. The whole hallway
+seems to throb, maybe you should just move along before the bugs
+decide that they are hungry.
+~
+0 9 9 0 0
+D0
+~
+~
+0 0 10259
+D1
+~
+~
+0 0 10257
+S
+#10259
+Bug Hall~
+  This hall just never ends.  The bugs open up occasionally to show a
+door that a guard uses coming in and out of the hall.  One of the
+Saughin grab a bug off the wall and shove it in his mouth.  Chewing,
+he turns and looks right at you, and CHARGES!!!!
+~
+0 9 9 0 0
+D0
+~
+~
+0 0 10260
+D2
+~
+~
+0 0 10258
+S
+#10260
+End of the bug hall~
+  Finally, the bug hall ends.  So far resistance hasn't been too bad,
+but guards seem to be around every corner.  The walls now have streaks
+of red in them, and they seem to throb also.  You touch one, and
+guards are on you almost instantly.
+~
+0 9 9 0 0
+D0
+~
+~
+0 0 10261
+D2
+~
+~
+0 0 10259
+S
+#10261
+Vein Hall~
+  The throbbing things on the walls must be veins, and you must have
+alerted the owner of those veins to your presence.  From now on, you
+think you should keep your hands to yourself.  The hall bends to the
+west here, and this seems to be heading towards a source of confusion.
+~
+0 9 9 0 0
+D1
+~
+~
+0 0 10262
+D2
+~
+~
+0 0 10260
+S
+#10262
+Back Hallway~
+  This is the back of the castle.  Everyone seems to be running down
+the hall trying to get to someone, or something.  Wonder what all the
+calamity is about?
+~
+0 9 9 0 0
+D1
+~
+~
+0 0 10263
+D3
+~
+~
+0 0 10261
+S
+#10263
+Back Hallway~
+  Now you can see what all the excitement was about.  You see the
+corpse of a were-dolphin, and a sea elf backed into the corner, teeth
+grinning, knowing not a lot can save him now.  Three Saughin are about
+to close in on him, with spears pointed.
+~
+0 9 9 0 0
+D1
+~
+~
+0 0 10264
+D3
+~
+~
+0 0 10262
+S
+#10264
+T Crossing~
+  There is a T crossing here, to the south is a stairwell.  To the east
+there are more and more guards.  The hallway is barely lit through this
+whole castle.  The guards are looking bigger and bigger as you get deeper
+in the castle.
+~
+0 9 9 0 0
+D1
+~
+~
+0 0 10269
+D2
+~
+~
+0 0 10270
+D3
+~
+~
+0 0 10263
+S
+#10265
+The Clear Tube~
+  Uh-oh, the sharks are really getting together outside, and the door to
+the east is gone.  This is their way of executing the air-breathers. You
+wonder how long till the sharks get to feed?? 
+  3...........2............1...........RUN!!!
+~
+0 264 -1 18 10282 1 0 1
+D1
+~
+~
+0 0 10266
+D3
+~
+~
+0 0 10255
+S
+#10266
+The bend in the Clear Tube~
+  The clear tube bends here.  There seem to be no sharks outside here.
+There is a light to the north, along with a lot more guards.  Maybe the
+sharks are easier to fight?
+~
+0 265 0 0
+D0
+~
+~
+0 0 10267
+D3
+~
+~
+0 0 10265
+S
+#10267
+Just another hallway in another castle.~
+  There isn't a lot of exciting things here, just some paintings of a
+few ugly Saughin, and a huge painting of something that looks like
+cthulhu.  This still seems like a rodent tube, but it seems to be
+getting bigger.
+~
+0 265 0 0
+D0
+~
+~
+0 0 10268
+D2
+~
+~
+0 0 10266
+S
+#10268
+Rounding the corner~
+  Something amazing is happening here.  To the west there is a wall of
+water.  It stands straight up, and seals the air in.  The path does
+continue to the west, but there is no way to go further without
+water breathing equipment.  Something with extreme power is keeping the
+water from flooding this tunnel, what has that kind of power?
+~
+0 9 0
+D2
+~
+~
+0 0 10267
+D3
+~
+~
+0 0 10269
+S
+#10269
+Entering the water~
+  Going through the water wall the air world seems much more pleasant.
+There are sharks and Saughin guards everywhere.  To the west there is
+a sea elf corpse slumped on the ground, and it looks like there is a
+skirmish about to happen.
+~
+0 9 9 0 0
+D1
+~
+~
+0 0 10268
+D3
+~
+~
+0 0 10264
+S
+#10270
+Nearing the Stairwell~
+  Just to the south there is a stairwell visible.  There are four
+guards waiting for someone to try to get past.  They all look a little
+bit angry, but at the same time, they look like there's something in
+their eyes, in their minds.
+~
+0 9 9 0 0
+D0
+~
+~
+0 0 10264
+D2
+~
+~
+0 0 10271
+S
+#10271
+The spiraling stairwell~
+  The stairs here spiral upwards.  There are more guards waiting here.
+They also look like they aren't in their own heads.  But just the
+same, any creature that has four arms, and fangs like a wolf is more
+than enough for most people.
+~
+0 9 9 0 0
+D0
+~
+~
+0 0 10270
+D4
+~
+~
+0 0 10272
+S
+#10272
+Second floor hallway~
+  The second floor looks just as scary as the first floor.  To the
+north there is a total silence.  There doesn't appear to be anyone in
+the hall, but this castle is so dangerous, to relax now would surely
+mean death.
+~
+0 9 9 0 0
+D0
+~
+~
+0 0 10273
+D5
+~
+~
+0 0 10271
+S
+#10273
+The first guard point~
+  To the east and the west guards are sitting on sea horses waiting
+for someone to try to get past.  Hopefully they are not paying
+attention.
+~
+0 9 9 0 0
+D0
+~
+~
+0 0 10274
+D1
+~
+~
+0 0 10275
+D2
+~
+~
+0 0 10272
+D3
+~
+~
+0 0 10276
+S
+#10274
+Royal Guard Post~
+  This is where the the stronger guards get posted.  They are more alert,
+and await the commands from their leader.  These Saughin each have four
+arms, and look mean.  Maybe speed would be a good thing right now.
+~
+0 9 9 0 0
+D0
+~
+~
+0 0 10277
+D1
+~
+~
+0 0 10278
+D2
+~
+~
+0 0 10273
+D3
+~
+~
+0 0 10279
+S
+#10275
+Guard Room~
+  There are a few Saughin here.  They look unconcerned with anything
+right now though.
+~
+0 9 9 0 0
+D3
+~
+~
+0 0 10273
+S
+#10276
+Guard Room~
+  Just a normal guard post.  There are a few Saughin here with spears,
+though they seem to have other things on their mind than their job.
+~
+0 9 9 0 0
+D1
+~
+~
+0 0 10273
+S
+#10277
+Lord's Guard Chamber~
+  This is where the lord's guards sit.  There are only two of them. This
+job is for the most powerful Saughin in the kingdom.  They are weeded out
+from the royal guards, and are more powerful than anything under the sea. 
+Their shark helpers are nothing to laugh at either.
+~
+0 65545 9 0 0
+D0
+~
+~
+0 0 10280
+D2
+~
+~
+0 0 10274
+S
+#10278
+Royal Guard Chamber~
+  These are BIG guys.  They are much more attentive than the guards
+earlier.  Some sharks are here also acting as guard dogs with their
+incredible smelling abilities.
+~
+0 9 9 0 0
+D3
+~
+~
+0 0 10274
+S
+#10279
+Royal Guard Chamber~
+  The royal guards are selected to go through a rigorous program to
+make them killers.  Considering how powerful the weak Saughin are,
+that is a scary thought.
+~
+0 9 9 0 0
+D1
+~
+~
+0 0 10274
+S
+#10280
+Avatars Chamber~
+  This is where Talonus' avatar awaits anyone who gets past the guards.
+One of the few Saughin trained in the ways of magic, this avatar
+decided to take on the form of a large octopi.  Its eight arms each
+wield something special to impale you with.
+~
+0 65545 0
+D2
+~
+~
+0 0 10277
+D4
+~
+~
+0 0 10281
+S
+#10281
+Chamber of the Lesser Deity Talos~
+  This is where the whole castle is run.  Talos is partially formed into
+the wall. This must be how he can control the whole castle,
+with mere thoughts.  This thing is the single scariest thing you have
+ever seen in your life.
+~
+0 65545 9 0 0
+D5
+~
+~
+0 0 10280
+S
+#10282
+oh no, SHARK!!!!!~
+  Well, guess time ran out, don't worry, only one shark to kill.
+~
+0 1 9 0 0
+D4
+~
+~
+0 0 10266
+S
 #MOBILES
 #10250
 talos~
@@ -405,587 +951,6 @@ A
 40 4
 L
 65
-#ROOMS
-#10250
-The Underwater Cliff~
-  Beyond this point you can see a partially ruined castle.  There are
-sharks all around it, and a few things come out of the gate.  They appear
-to be sentries looking for their arch-nemesis, the sea elves.
-~
-0 65537 9 0 0
-D2
-~
-~
-0 0 2008
-D0
-~
-~
-0 0 10251
-S
-#10251
-Nearing the Castle~
-  Nearing the castle, it is obvious that the Saughin are preparing for
-war.  Soldiers are preparing their steeds of sharks, and hopefully you
-can avoid them all.
-~
-0 65537 9 0 0
-D2
-~
-~
-0 0 10250
-D0
-~
-~
-0 0 10252
-S
-#10252
-At the gate of the Saughin castle~
-  The castle is made of crustacean, and skeletons.  Whoever made this
-castle must have a blood lust for anything.  The door to the castle is an
-orifice that has a small key hole right in the center of it.
-~
-0 1 9 0 0
-D2
-~
-~
-0 0 10251
-D0
-The door looks like a million insects swarm when it opens and closes.~
-orifice~
-7 10262 10253
-S
-#10253
-Doom Hall~
-  This whole castle must be made of living, or semi living things. There
-are guards everywhere.  A calamity is being made just to the north of
-here.
-~
-0 8 9 0 0
-D2
-~
-~
-3 0 10252
-D0
-~
-~
-0 0 10254
-D1
-~
-~
-0 0 10255
-D3
-~
-~
-0 0 10256
-S
-#10254
-The War Room~
-  Oops, a few guards and elite guards are here preparing for the upcoming
-war with the sea elves.  You also notice that a drow is here talking with
-the Saughin.  Hopefully the guards don't notice your presence.
-~
-0 8 9 0 0
-D2
-~
-~
-0 0 10253
-S
-#10255
-The Clear Tube~
-  This hall looks like a hamster tube.  You can see the beauty of the
-ocean, and at the same time the evil of the Saughin.  This must be the
-path that they make their air-breathing allies use.  There seem to be a
-lot of sharks just outside the tube.  Could it be that the Saughin also
-use this for killing their ex-allies?
-~
-0 265 0 0
-D3
-~
-~
-0 0 10253
-D1
-~
-~
-0 0 10265
-S
-#10256
-Whale Gut hall~
-  This hall is made of whale gut, the ground sinks with each step and
-it throbs in other places.  It is extremely warm here, and there is no
-natural light.  The Saughin must have some form of enhanced sight that
-allows them to see in the dark.
-~
-0 8 0
-D1
-~
-~
-0 0 10253
-D3
-~
-~
-0 0 10257
-S
-#10257
-End of the Whale Gut hall~
-  The whale gut hall ends here.  Guards lurk everywhere.  The next
-part of the hall seems to be made of sea bugs.  Billions of them.
-They move around, but seem to be a very steady support for walking on.
-You begin to wonder what keeps this place all together.
-~
-0 9 9 0 0
-D1
-~
-~
-0 0 10256
-D3
-~
-~
-0 0 10258
-S
-#10258
-Bug Hall~
-  This is disgusting.  Bugs crawling all over each other, millions
-upon millions.  Occasionally one runs up your leg. The whole hallway
-seems to throb, maybe you should just move along before the bugs
-decide that they are hungry.
-~
-0 9 9 0 0
-D1
-~
-~
-0 0 10257
-D0
-~
-~
-0 0 10259
-S
-#10259
-Bug Hall~
-  This hall just never ends.  The bugs open up occasionally to show a
-door that a guard uses coming in and out of the hall.  One of the
-Saughin grab a bug off the wall and shove it in his mouth.  Chewing,
-he turns and looks right at you, and CHARGES!!!!
-~
-0 9 9 0 0
-D0
-~
-~
-0 0 10260
-D2
-~
-~
-0 0 10258
-S
-#10260
-End of the bug hall~
-  Finally, the bug hall ends.  So far resistance hasn't been too bad,
-but guards seem to be around every corner.  The walls now have streaks
-of red in them, and they seem to throb also.  You touch one, and
-guards are on you almost instantly.
-~
-0 9 9 0 0
-D0
-~
-~
-0 0 10261
-D2
-~
-~
-0 0 10259
-S
-#10261
-Vein Hall~
-  The throbbing things on the walls must be veins, and you must have
-alerted the owner of those veins to your presence.  From now on, you
-think you should keep your hands to yourself.  The hall bends to the
-west here, and this seems to be heading towards a source of confusion.
-~
-0 9 9 0 0
-D2
-~
-~
-0 0 10260
-D1
-~
-~
-0 0 10262
-S
-#10262
-Back Hallway~
-  This is the back of the castle.  Everyone seems to be running down
-the hall trying to get to someone, or something.  Wonder what all the
-calamity is about?
-~
-0 9 9 0 0
-D3
-~
-~
-0 0 10261
-D1
-~
-~
-0 0 10263
-S
-#10263
-Back Hallway~
-  Now you can see what all the excitement was about.  You see the
-corpse of a were-dolphin, and a sea elf backed into the corner, teeth
-grinning, knowing not a lot can save him now.  Three Saughin are about
-to close in on him, with spears pointed.
-~
-0 9 9 0 0
-D1
-~
-~
-0 0 10264
-D3
-~
-~
-0 0 10262
-S
-#10264
-T Crossing~
-  There is a T crossing here, to the south is a stairwell.  To the east
-there are more and more guards.  The hallway is barely lit through this
-whole castle.  The guards are looking bigger and bigger as you get deeper
-in the castle.
-~
-0 9 9 0 0
-D2
-~
-~
-0 0 10270
-D3
-~
-~
-0 0 10263
-D1
-~
-~
-0 0 10269
-S
-#10265
-The Clear Tube~
-  Uh-oh, the sharks are really getting together outside, and the door to
-the east is gone.  This is their way of executing the air-breathers. You
-wonder how long till the sharks get to feed?? 
-  3...........2............1...........RUN!!!
-~
-0 264 -1 18 10282 2 0 0 1
-D1
-~
-~
-0 0 10266
-D3
-~
-~
-0 0 10255
-S
-#10266
-The bend in the Clear Tube~
-  The clear tube bends here.  There seem to be no sharks outside here.
-There is a light to the north, along with a lot more guards.  Maybe the
-sharks are easier to fight?
-~
-0 265 0 0
-D3
-~
-~
-0 0 10265
-D0
-~
-~
-0 0 10267
-S
-#10267
-Just another hallway in another castle.~
-  There isn't a lot of exciting things here, just some paintings of a
-few ugly Saughin, and a huge painting of something that looks like
-cthulhu.  This still seems like a rodent tube, but it seems to be
-getting bigger.
-~
-0 265 0 0
-D2
-~
-~
-0 0 10266
-D0
-~
-~
-0 0 10268
-S
-#10268
-Rounding the corner~
-  Something amazing is happening here.  To the west there is a wall of
-water.  It stands straight up, and seals the air in.  The path does
-continue to the west, but there is no way to go further without
-water breathing equipment.  Something with extreme power is keeping the
-water from flooding this tunnel, what has that kind of power?
-~
-0 9 0
-D2
-~
-~
-0 0 10267
-D3
-~
-~
-0 0 10269
-S
-#10269
-Entering the water~
-  Going through the water wall the air world seems much more pleasant.
-There are sharks and Saughin guards everywhere.  To the west there is
-a sea elf corpse slumped on the ground, and it looks like there is a
-skirmish about to happen.
-~
-0 9 9 0 0
-D1
-~
-~
-0 0 10268
-D3
-~
-~
-0 0 10264
-S
-#10270
-Nearing the Stairwell~
-  Just to the south there is a stairwell visible.  There are four
-guards waiting for someone to try to get past.  They all look a little
-bit angry, but at the same time, they look like there's something in
-their eyes, in their minds.
-~
-0 9 9 0 0
-D0
-~
-~
-0 0 10264
-D2
-~
-~
-0 0 10271
-S
-#10271
-The spiraling stairwell~
-  The stairs here spiral upwards.  There are more guards waiting here.
-They also look like they aren't in their own heads.  But just the
-same, any creature that has four arms, and fangs like a wolf is more
-than enough for most people.
-~
-0 9 9 0 0
-D0
-~
-~
-0 0 10270
-D4
-~
-~
-0 0 10272
-S
-#10272
-Second floor hallway~
-  The second floor looks just as scary as the first floor.  To the
-north there is a total silence.  There doesn't appear to be anyone in
-the hall, but this castle is so dangerous, to relax now would surely
-mean death.
-~
-0 9 9 0 0
-D5
-~
-~
-0 0 10271
-D0
-~
-~
-0 0 10273
-S
-#10273
-The first guard point~
-  To the east and the west guards are sitting on sea horses waiting
-for someone to try to get past.  Hopefully they are not paying
-attention.
-~
-0 9 9 0 0
-D2
-~
-~
-0 0 10272
-D0
-~
-~
-0 0 10274
-D1
-~
-~
-0 0 10275
-D3
-~
-~
-0 0 10276
-S
-#10274
-Royal Guard Post~
-  This is where the the stronger guards get posted.  They are more alert,
-and await the commands from their leader.  These Saughin each have four
-arms, and look mean.  Maybe speed would be a good thing right now.
-~
-0 9 9 0 0
-D0
-~
-~
-0 0 10277
-D2
-~
-~
-0 0 10273
-D1
-~
-~
-0 0 10278
-D3
-~
-~
-0 0 10279
-S
-#10275
-Guard Room~
-  There are a few Saughin here.  They look unconcerned with anything
-right now though.
-~
-0 9 9 0 0
-D3
-~
-~
-0 0 10273
-S
-#10276
-Guard Room~
-  Just a normal guard post.  There are a few Saughin here with spears,
-though they seem to have other things on their mind than their job.
-~
-0 9 9 0 0
-D1
-~
-~
-0 0 10273
-S
-#10277
-Lord's Guard Chamber~
-  This is where the lord's guards sit.  There are only two of them. This
-job is for the most powerful Saughin in the kingdom.  They are weeded out
-from the royal guards, and are more powerful than anything under the sea. 
-Their shark helpers are nothing to laugh at either.
-~
-0 65545 9 0 0
-D2
-~
-~
-0 0 10274
-D0
-~
-~
-0 0 10280
-S
-#10278
-Royal Guard Chamber~
-  These are BIG guys.  They are much more attentive than the guards
-earlier.  Some sharks are here also acting as guard dogs with their
-incredible smelling abilities.
-~
-0 9 9 0 0
-D3
-~
-~
-0 0 10274
-S
-#10279
-Royal Guard Chamber~
-  The royal guards are selected to go through a rigorous program to
-make them killers.  Considering how powerful the weak Saughin are,
-that is a scary thought.
-~
-0 9 9 0 0
-D1
-~
-~
-0 0 10274
-S
-#10280
-Avatars Chamber~
-  This is where Talonus' avatar awaits anyone who gets past the guards.
-One of the few Saughin trained in the ways of magic, this avatar
-decided to take on the form of a large octopi.  Its eight arms each
-wield something special to impale you with.
-~
-0 65545 0
-D4
-~
-~
-0 0 10281
-D2
-~
-~
-0 0 10277
-S
-#10281
-Chamber of the Lesser Deity Talos~
-  This is where the whole castle is run.  Talos is partially formed into
-the wall. This must be how he can control the whole castle,
-with mere thoughts.  This thing is the single scariest thing you have
-ever seen in your life.
-~
-0 65545 9 0 0
-D5
-~
-~
-0 0 10280
-S
-#10282
-oh no, SHARK!!!!!~
-  Well, guess time ran out, don't worry, only one shark to kill.
-~
-0 1 9 0 0
-D4
-~
-~
-0 0 10266
-S
-#LAYOUT
-10250 1 1901 700 1951 750
-10251 1 1701 700 1751 750
-10252 1 1501 700 1551 750
-10253 1 1301 700 1351 750
-10254 1 1101 700 1151 750
-10255 1 1301 900 1351 950
-10256 1 1301 500 1351 550
-10257 1 1301 300 1351 350
-10258 1 1301 100 1351 150
-10259 1 1101 100 1151 150
-10260 1 901 100 951 150
-10261 1 701 100 751 150
-10262 1 701 300 751 350
-10263 1 701 500 751 550
-10264 1 701 700 751 750
-10265 1 1101 900 1151 950
-10266 1 1101 1100 1151 1150
-10267 1 901 1100 951 1150
-10268 1 701 1100 751 1150
-10269 1 701 900 751 950
-10270 1 901 700 951 750
-10271 1 1101 700 1151 750
-10272 2 1001 800 1051 850
-10273 2 801 800 851 850
-10274 2 601 800 651 850
-10275 2 801 1000 851 1050
-10276 2 801 600 851 650
-10277 2 401 800 451 850
-10278 2 601 1000 651 1050
-10279 2 601 600 651 650
-10280 2 201 800 251 850
-10281 3 101 900 151 950
-10282 1 100 100 2000 1200
-~
 #ZONE
 #10250
 Saughin Palace~
@@ -1039,3 +1004,39 @@ E 1     10260     6     16
 E 2     10261     20     19
 O 0     10262     1     10252
 S
+#SHOPS
+#LAYOUT
+10250 1 1901 700 1951 750
+10251 1 1701 700 1751 750
+10252 1 1501 700 1551 750
+10253 1 1301 700 1351 750
+10254 1 1101 700 1151 750
+10255 1 1301 900 1351 950
+10256 1 1301 500 1351 550
+10257 1 1301 300 1351 350
+10258 1 1301 100 1351 150
+10259 1 1101 100 1151 150
+10260 1 901 100 951 150
+10261 1 701 100 751 150
+10262 1 701 300 751 350
+10263 1 701 500 751 550
+10264 1 701 700 751 750
+10265 1 1101 900 1151 950
+10266 1 1101 1100 1151 1150
+10267 1 901 1100 951 1150
+10268 1 701 1100 751 1150
+10269 1 701 900 751 950
+10270 1 901 700 951 750
+10271 1 1101 700 1151 750
+10272 2 1001 800 1051 850
+10273 2 801 800 851 850
+10274 2 601 800 651 850
+10275 2 801 1000 851 1050
+10276 2 801 600 851 650
+10277 2 401 800 451 850
+10278 2 601 1000 651 1050
+10279 2 601 600 651 650
+10280 2 201 800 251 850
+10281 3 101 900 151 950
+10282 1 100 100 2000 1200
+~
