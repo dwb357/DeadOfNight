@@ -2294,10 +2294,10 @@ S
 The turn in the swampy path~
   You come upon and bend in the swampy path.  The ground here is fairly
 sturdy, as this place is elevated above the rest of the swamp. Looking
-around, you see a dark, mist filled swamp.  Small paths lead south
-and west into the mist. 
+around, you see a dark, mist filled swamp.  Small paths lead south and
+west into the mist. 
 ~
-12 1601 3
+12 1605 3
 D2
 ~
 ~
@@ -2966,7 +2966,7 @@ of climbing down the cliff face.
 D2
 ~
 gates ice~
-1 -1 5914
+3 -1 5914
 D5
 ~
 ~
@@ -3269,7 +3269,7 @@ D0
 D1
 ~
 gates~
-37 5900 5929
+39 5900 5929
 D2
 ~
 ~
@@ -3309,7 +3309,7 @@ D1
 D3
 ~
 gate~
-37 5900 5927
+39 5900 5927
 S
 #5930
 The Hall~
@@ -3386,7 +3386,7 @@ and west into other parts of the keep.
 D1
 ~
 throne~
-9 0 5935
+11 0 5935
 D2
 ~
 ~
@@ -3427,7 +3427,7 @@ door.
 D1
 ~
 stone~
-37 5909 5936
+39 5909 5936
 D3
 ~
 gold secret~
@@ -3453,7 +3453,7 @@ D2
 D3
 ~
 door~
-37 5909 5935
+39 5909 5935
 S
 #5937
 The Guard Post~
@@ -3487,7 +3487,7 @@ D0
 D1
 ~
 yellow door~
-37 5905 5940
+39 5905 5940
 D2
 ~
 ~
@@ -3495,7 +3495,7 @@ D2
 D3
 ~
 red door~
-37 5901 5922
+39 5901 5922
 E
 yellow~
 You see a yellow door. It has the name "Sumaron" written on it.
@@ -3519,7 +3519,7 @@ D0
 D1
 ~
 maroon door~
-37 5906 5941
+39 5906 5941
 D2
 ~
 ~
@@ -3527,7 +3527,7 @@ D2
 D3
 ~
 black door~
-37 5902 5923
+39 5902 5923
 E
 maroon~
 You see a maroon door here. It has the name "Amyrok" written on it.
@@ -3577,7 +3577,7 @@ D0
 D1
 ~
 green door~
-37 5907 5944
+39 5907 5944
 D2
 ~
 ~
@@ -3585,7 +3585,7 @@ D2
 D3
 ~
 white door~
-37 5903 5924
+39 5903 5924
 E
 green~
 You see a green door here. It has the name "Nasturn" written on it.
@@ -3673,7 +3673,7 @@ D0
 D1
 ~
 grey door~
-37 5908 5948
+39 5908 5948
 D3
 ~
 brown door~
@@ -3698,7 +3698,7 @@ left again.  A GREY door leads west.
 D3
 ~
 grey door~
-37 5908 5947
+39 5908 5947
 S
 #5949
 Belrak's Green Room~
@@ -3894,7 +3894,7 @@ E 3     5862     0     4    Billowing White Cape
 E 4     5863     0     11    Huge Tower Shield
 E 5     5864     0     16    DawnBringer
 M 0     5879     1     5941    Amyrok (Minotaur Mage)
-E 1     5865     0     21   Gold Rimmed Specs
+E 1     5865     0     21    Gold Rimmed Specs
 E 2     5866     0     2    Banded Ring
 E 3     5867     0     12    Minor Globe of Invulnerability
 E 4     5868     0     16    Gnarled Magius Staff
