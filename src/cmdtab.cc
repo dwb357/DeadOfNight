@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/03/22 23:47:44 $
-*  $Revision: 1.56 $
+*  $Date: 1998/03/29 22:58:04 $
+*  $Revision: 1.57 $
  */
 
 #include "config.h"
@@ -340,6 +340,7 @@ struct command_info cmd_list[] = {
   { "flipoff", 268, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "froth", 269, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "gibber", 270, WHILE_RESTING | whMounted, do_action, 0, 0 },
+  { "gloat", 271, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "grimace", 272, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "grumble", 273, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "grunt", 274, WHILE_RESTING | whMounted, do_action, 0, 0 },
