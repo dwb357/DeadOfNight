@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:03:19 $
-*  $Revision: 1.28 $
+*  $Date: 2002/10/23 23:45:40 $
+*  $Revision: 1.29 $
 */
 #include "system.h"
 
@@ -41,8 +41,6 @@
 class hero_info {
 public:
     hero_info(char_data* ch) {
-        char buf[MAX_STRING_LENGTH];
-
         name = ch->name;
         char_data* cch=ch;
         // real xp is on current shift - Smith

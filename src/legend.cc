@@ -1,8 +1,8 @@
 /*
 *  Legend.cc - based off hero.cc - Gareth Pearce
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:03:21 $
-*  $Revision: 1.9 $
+*  $Date: 2002/10/23 23:45:11 $
+*  $Revision: 1.10 $
 */
 #include "system.h"
 
@@ -47,8 +47,6 @@ bool is_legend( char_data *ch) {
 class legend_info {
 public:
     legend_info(char_data* ch) {
-        char buf[MAX_STRING_LENGTH];
-
         name = ch->name;
         clss = GET_CLASS(ch);
         race = race_info[ch->race].name;
