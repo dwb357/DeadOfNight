@@ -5,9 +5,9 @@
 *
 *  Usage: Contains routines to handle separate processes
 *
-*  $Author: dwb $
-*  $Date: 2002/05/20 22:20:26 $
-*  $Revision: 1.18 $
+*  $Author: smith $
+*  $Date: 2002/08/10 09:59:45 $
+*  $Revision: 1.19 $
 ************************************************************************ */
 
 #include "system.h"
@@ -46,7 +46,7 @@ process_t*	process_list = 0;
 
 extern int avail_descs;
 
-char**		build_argv(char** args);
+char**		build_argv(va_list args);
 void		destroy_argv(char** argv);
 
 void		cleanup_kiddies(int i) {
@@ -165,7 +165,7 @@ process_t*	process_create(void* refcon,
         int		i;
 
         va_start(args, path);
-        argv = build_argv((char**) args);
+        argv = build_argv(args);
         va_end(args);
 
         /* close stdio */
@@ -225,19 +225,21 @@ void process_close(process_t* proc) {
     FREE(proc);
 }
 
-char** build_argv(char** args) {
+char** build_argv(va_list args) {
     int		argc;
     char**	argv;
-    char**	ptr;
+    char**	ptr2;
+    char*	temp;
+    va_list	ptr;
 
-    for(ptr = args, argc = 0 ; *ptr ; ptr++, argc++)
+    for(ptr = args, argc = 0 ; va_arg(ptr,char*);  argc++)
         ;
 
     CREATE(argv, char*, argc + 1);
 
-    for(ptr = argv ; *args ; ptr++, args++)
-        *ptr = str_dup(*args);
-    *ptr = 0;
+    for(ptr2 = argv ; (temp=va_arg(args, char*)) ; ptr2++)
+        *ptr2 = str_dup(temp);
+    *ptr2 = 0;
 
     return argv;
 }
