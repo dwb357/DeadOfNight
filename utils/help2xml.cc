@@ -55,46 +55,37 @@ public:
 
 std::vector<sListItem*> sList;
 
-std::vector<sListItem*> readSList(FILE* fp) {
-  int notdone=1;
-  int i=0;
-  sListItem* line;
-  std::vector<sListItem*> sLI;
-  sLI.clear();
-  char tbuf[512];
-  int a,b,c,d,e,f,g,h,x,y,z;
-  char *buf1;
-  char *buf2;
-  buf1=(char*)malloc(3*sizeof(char*));
-  buf2=(char*)malloc(30*sizeof(char*));
+std::vector<sListItem*> readSList(FILE* fp) 
+{
+    sListItem* line;
+    std::vector<sListItem*> sLI;
+    char tbuf[512];
+    char buf1[3];
+    char buf2[30];
 
-  while(notdone) {
-    //    line=new sListItem();
-    line=new sListItem();
-    if(feof(fp))
-      break;
-  if(fgets(tbuf,sizeof(tbuf),fp)) {
-      sscanf(tbuf,"%s%d%s%d%d%d%d%d%d%d%d%d%d",buf1,&a,buf2,&b,&c,&d,&e,&f,&g,&h,&x,&y,&z);
-      line->type.assign(buf1);
-      line->name.assign(buf2);
-      line->sId=a;
-      line->classlvl[0]=b;
-      line->classlvl[1]=c;
-      line->classlvl[2]=d;
-      line->classlvl[3]=e;
-      line->classlvl[4]=f;
-      line->classlvl[5]=g;
-      line->classlvl[6]=h;
-      line->classlvl[7]=x;
-      line->classlvl[8]=y;
-      line->classlvl[9]=z;
-      sLI.push_back(line);
-      i++;
-      continue;
+    while(NULL != fgets(tbuf,sizeof(tbuf),fp)) 
+    {
+	line=new sListItem();
+	sscanf(tbuf,
+	       "%s%d%s%d%d%d%d%d%d%d%d%d%d",
+	       buf1,
+	       &line->sId,
+	       buf2,
+	       &line->classlvl[0],
+	       &line->classlvl[1],
+	       &line->classlvl[2],
+	       &line->classlvl[3],
+	       &line->classlvl[4],
+	       &line->classlvl[5],
+	       &line->classlvl[6],
+	       &line->classlvl[7],
+	       &line->classlvl[8],
+	       &line->classlvl[9]);
+	line->type.assign(buf1);
+	line->name.assign(buf2);
+	sLI.push_back(line);
     }
-    notdone=0;
-  }
-  return sLI;
+    return sLI;
 }
 
 
@@ -122,18 +113,14 @@ void eatSpace( const char* src, char* dest ) {
 
 }
 
-void setAttribute(DOMDocument* document,
-		  DOMElement* element,
+void setAttribute(DOMElement* element,
 		  const char* name,
-		  const char* value) {
-  XMLTranscode        xName(name);
-  XMLTranscode        xValue(value);
-  DOMAttr*            attr;
+		  const char* value) 
+{
+    XMLTranscode        xName(name);
+    XMLTranscode        xValue(value);
   
-  attr = document->createAttribute(xName);
-  attr->setValue(xValue);
-  
-  element->setAttributeNode(attr);
+    element->setAttribute(xName, xValue);
 }
 
 DOMElement*	AddTextElement(DOMDocument* document,
@@ -335,7 +322,7 @@ DOMElement*	BuildDOMEntry(FILE* fp, DOMDocument* document)
 		  if((clvl=sLItem->classlvl[k])!=0){
 		    snprintf(valStr, sizeof(valStr), "%d", clvl);
 		    DOMElement* dome=AddTextElement(document, entry, gLevelElement, valStr);
-		    setAttribute(document,dome,"class",classes[k]);
+		    setAttribute(dome,"class",classes[k]);
 		  }
 		//crosscheck type.  hoorah!
 		XMLTranscode tig("type");
@@ -369,8 +356,8 @@ DOMElement*	BuildDOMEntry(FILE* fp, DOMDocument* document)
 		  }
 		  if(!typecheck) {
 		    eatSpace(stype,stype);
-		    //			setAttribute(document,dome,"type",stype);
-		    DOMElement* domf=AddTextElement(document,entry,gTypeElement, stype );
+		    //			setAttribute(dome,"type",stype);
+		    AddTextElement(document,entry,gTypeElement, stype);
 		  }
 		}
 	      }
