@@ -2,22 +2,23 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/11/05 01:33:15 $
-#  $Revision: 1.66 $
+#  $Date: 1998/12/02 21:24:32 $
+#  $Revision: 1.67 $
 #
 
 #
 # Basic Options
 #
-PROFILE		:=
-OPTIMIZE	:= -O2
-SYMBOLS		:= -g
+PROF		:=
+OPT		:= -O2
+SYM		:= -g
 OTHER_CFLAGS	:= -Wall -Wno-switch -Wno-unused -fexceptions
 JOBS		:= -pipe
-CFLAGS		:= $(OPTIMIZE) $(SYMBOLS) $(PROFILE) $(OTHER_CFLAGS) $(JOBS)
+INCS		:= 
+CFLAGS		:= $(INCS) $(OPT) $(SYM) $(PROF) $(OTHER_CFLAGS) $(JOBS)
 CXXFLAGS	:= $(CFLAGS)
 CPPFLAGS	:= 
-LDFLAGS		:= $(SYMBOLS) $(PROFILE)
+LDFLAGS		:= $(SYM) $(PROF)
 
 
 ## for PC running RedHat Linux 5.0 (with glibc2)

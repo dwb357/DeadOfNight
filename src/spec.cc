@@ -58,7 +58,7 @@ void base_special_procedure::set_defaults(option_list* options)
 	case opt_str:
 	    if(o->mDef.mStr)
 	    {
-		this->*o->mVar.mStr = (char*) malloc(strlen(o->mDef.mStr) + 1);
+		CREATE(this->*o->mVar.mStr, char, strlen(o->mDef.mStr) + 1);
 		strcpy(this->*o->mVar.mStr, o->mDef.mStr);
 	    }
 	    else
@@ -80,10 +80,7 @@ void base_special_procedure::kill_options(option_list* options)
     for(option_list* o = options ; o->mOption ; ++o)
     {
 	if(o->mType == opt_str && this->*o->mVar.mStr)
-	{
-	    free(this->*o->mVar.mStr);
-	    this->*o->mVar.mStr = 0;
-	}
+	    FREE(this->*o->mVar.mStr);
     }
 }
 
@@ -135,7 +132,7 @@ bool base_special_procedure::parse_int(char* option, char* arg, option_list* opt
 
 bool base_special_procedure::parse_str(char* option, char* arg, option_list* o)
 {
-    this->*o->mVar.mStr = (char*) malloc(strlen(arg) + 1);
+    CREATE(this->*o->mVar.mStr, char, strlen(arg) + 1);
     strcpy(this->*o->mVar.mStr, arg);
 
     return true;

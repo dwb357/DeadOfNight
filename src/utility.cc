@@ -4,14 +4,13 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/12/02 20:53:56 $						  *
-*  $Revision: 1.116 $							  *
+*  $Date: 1998/12/02 21:23:27 $						  *
+*  $Revision: 1.117 $							  *
 ************************************************************************* */
 
 #include "config.h"
 
 #include <stdio.h>
-#include <malloc.h>
 #include <assert.h>
 #include <ctype.h>
 #include <time.h>
