@@ -83,7 +83,7 @@ FortKalos			 7150-7185
 Astral_Plane			 7350-7449
 Orchard                          7450-7499
 Carnival                         7500-7549
-DeadClans			 7600-7799
+#DeadClans			 7600-7799
 Elven_Forest			 7800-7849
 #Hole				 7850-7899
 bart				 7900-7940
@@ -126,20 +126,7 @@ Baskerville                     11637-11653
 #Forgotten_Lake                 11654-11692
 Unallocated			11693-29999
 #Clan Halls			30000-30999
-Gaiahall			30550-30574
-Cavaliers			30575-30624
-Inner_Sanctum			30625-30649
-Black_Furies			30650-30699
-#ZHA                            30700-30724
-Watchers                        30725-30749
-Wanderers                       30750-30774
-#THUGS                          30775-30799
-Solarian                        30800-30849
-Sherwood                        30850-30899
-Natural_Order                   30900-30924
 Mystics                         30925-30949
-Lunarians                       30950-30974
-Black_Hand                      30975-30999
 Northern_Roads                  31000-31099
 Southern_Roads                  31100-33159
 #END OF ZONES

@@ -2984,6 +2984,25 @@ set name with no arguments will display what your current short name.
 
 See also: SET
 #
+"CLANS"
+
+  All existing clans have been removed fromt he game, along with their
+clan halls.  This was done to bring them more in line with the original
+intention, which was not possible previously.  Under the new system, clans
+will require an immortal sponsor.  In other words, if you have an idea for
+a clan, and the means to create one, you should try to convince one of the
+immortals to sponsor your clan.  They will have a part in the ongoing
+maintainence of the clan, insofar as they will have the authority to
+ensure that clans follow their path.
+
+  Until January 30th, only recreated clans will be allowed.  These will be
+done at a charge of 20 million coins, compared to the required 50 million
+for 'new' clans.  Recreated clans will have until February 28th to have
+their clan recreated at this lower rate.
+
+  We appreciate your understanding,
+       Sadis
+#
 "CHANNELS" "THINK" "LOG" "SHOUT" "AUCTION" "RUMOR" "CLAN" "OOC"
 Usage:  <channel>                   toggle whether you here the channel
         <channel> [message]         channel the message
@@ -5242,63 +5261,6 @@ appropriate command is "aclan resign"
 Your clan level is used to determine what aclan commands you have
 access to and may have other importance based on the clan itself.
 #
-"Solarian"
-
-   The Solarian path is one of the oldest paths here in the Dead of the
-Night.  While it is a path, it has definite military overtones.  The
-members are dedicated to the belief that Might is for the defense of
-Right.
- As such, they render aid and protection to those worthy individuals who
-desire such aid.  They further the cause of Good and Righteousness by
-slaying evil monsters in the Realms and showing tolerance towards those
-with other ways of thinking and beliefs.  Solarians can be from any walk
-of
-life, any race, any gender.  Members display qualities of Valor,
-Courteousness, Honor, Courage, Honesty, and the belief that Goodness is
-it's own best reward, although not necessarily free or even cheap.  Any
-worthy individual with the proper qualities can have the opportunity to
-join this illustrious path by speaking with any current Solarian member.
-#
-"Wanderers"
-        This clan has been formed with the intent of keeping peace in the
-realm of the mud.  We reach beyond what the hunters do.  We punish those
-who kill with malicious intent repeatedly.  This clan isn't all about
-being a player killer, it is about enjoying the peace on the mud, a peace
-recently lost.  When you join this clan, all your previous dislikes must
-be dropped.  This clan is not for people with personal agendas, nor with
-those that carry vendettas against others. This clan is all about
-protecting those weaker than us, and protecting basic human rights.  Class
-restrictions are none, along with alignment.  We do not wish to eradicate
-evil, some with a dark alignment may walk among our ranks, but we want the
-mud to be a safe place again.  Joining this clan may require you to put
-your life on the line against a long time friend, or risk a level for
-someone you don't even know, but that is what we do.  So understand this,
-if you kill outside of a town with malicious intent, you should watch your
-back, and pray for your soul, because we have arrived, and so has peace
-once again in our land.
-#
-"Inner Sanctum"
-  The Holy organization know as the Inner Sanctum is headed by a
-triumverate of three worthy and dedicated members.  The triumverate is
-composed of one high leader and two co-leaders that keep the peace within
-the clan.  This organization is a haven for those worthy clerics and
-paladins who EARN the right to join.  Once in, a member must serve for
-life and must understand that the cost of leaving is the stripping of all
-dignity, god given gifts (free clan items), and if necessary the loss of
-life.  This clan allows only those that are of  neutral or good alignment
-and frowns upon any evil actions taken against anyone (such things as
-p-killing) unless provoked and explained to the triumverate.  This clan is
-based on the philosophy of helping and giving.
-  We heal, aid the weak, and protect all from tyranny and unjustice. Also,
-in order to become a member, one must posses the necessary qualities and
-meet the following requirements:  Must be of lvl 20 or greater if a
-triclass, lv 25 or greater if duel class, and of lvl 30 or greater if
-single classed.
-  This holy clan is designed to help those in need by healing or other aid
-and so requires the powers of a paldin or cleric.  The Inner sanctum is
-bound together in a strong brotherhood that bears the strength of gods
-themselves, and will defend their brothers and use any means necessary.
-#
 "HOLY VEIL"
 Type:   cleric/paladin
 Level:  7/20
@@ -5308,75 +5270,6 @@ Syntax: cas 'holy veil'
   This spell imbues the caster with the very essence of her deity.
 The result is that undead can not concentrate on the caster enough to
 even see them.
-#
-"Defenders"
-
-    Legend says that once upon a time there were 5 heroes from different
-backgrounds joined together and fight for common causes. It was a time of
-chaos and evil and they swore to defend the values they cherished. These
-values were: faith, love, might, virtu and knowledge. A long peaceful
-time has passed and now the world witnesses another period of evil and
-chaos is coming..... A group of defenders inherited these legendary heroes
-are needed again.
-    The members of this clan will range from 1 to 5. The emphasis will be
-on brotherhood among the members so close relation is expected. The member
-will accept 1 of the 5 titles: Defenders of Faith, Love, Might, Virtu and
-Knowledge and each has different role to play. In order to join the clan,
-one must be at least level 35 and donate 1 million coins to show
-commitment to the world and the clan. Each member must be of good
-alignment, from different class and no multi class member will be
-accepted. The next 5 levels of a potential member will be a transitional
-period which both sides will decide if the person will join the clan.
-Since the ancient heroes are rather independent themselves, there will be
-no mentor for new members and they are expected to have no other mentors
-too. Because the stress is brotherhood *There will be no leader, only an
-organizer*.
-
-Preferable classes:
-Faith: Cleric/Paladin
-Love: Thief/Shifter, actually anyone who is a Don Quan type
-Might: Warrior/Paladin
-Virtues: anyone with +800-1000 alignment
-Knowledge: Mage/Psionist/Druid adventuresome type
-
-#
-"Watchers"
-
-     We are a clan with no alignment nor geographical
-boundary. We do not seek to change the ways of the
-world, but to observe it; be it good or evil. In the
-silent peace of fellowship and neutrality we take no
-sides, make no claims, but we exist in everything and
-everyone. We are the eyes and ears of men and Gods.
-We give aide if it so strikes us to do so and ask for
-nothing in return, for all things material are
-fleecing. We know more than we say, see more than can
-be hidden, and hear more than mouths can speak. We
-have no definition nor name beyond what we do. Seek
-us if you must, but do not always expect to find us.
-Yet should your eyes and ears deceive you, do not
-believe we are not there. We are everywhere...
-watching.
-#
-"Mystics"
-
-  In the age of chaos the Gods choose the wisest, most intelligent,
-and most holy of the races to restore order within the populous. This
-group, which became known as the Mystics, also were given the secrets
-of the Gods to guard and use them to further the development of the
-races.  Once the order was restored, the Mystics withdrew from society
-to study the secrets of the Gods in private.
-
-  As many centuries came to pass, ambitious men tried to take the
-secrets of the Mystics by force.  Had it not been for the valiant efforts
-of a small faction of knights who stumbled across the Mystics in their
-time of need, they would have been exterminated and the knowledge they
-guarded with them.  Since that lesson, the Mystics have carefully watched
-the world to fight back evil, while studying the mysteries of the world
-in their hidden fortress.
-
-  For more information about the Mystics, see the web page at
-http://dead.greenwing.com/clans/mystics. 
 #
 "STUN"
 
@@ -5392,100 +5285,6 @@ they cannot do it to more powerful creatures but the likelihood of
 that is slim.
 
 See also: MOVEMENT
-#
-"Natural-Order"
-
-  The Natural Order is an ancient clan concerned with one thing, the
-preservation of Gaia. Ruled by the High Druid, High Ranger, and the
-Counsel of Four, the clan faces problems concerning nature's balance,
-like the unnatural rebirth of un-dead, and the shrinking of wilderness
-for the growing cities. The clan has suffered along with nature it's
-numbers have dwindled to a few powerful druids and rangers.  Now in
-their time of need the clan is opening it's doors to other clans in
-the hopes that if they set an example the others will follow, and that
-this will help revive their shrinking numbers in the final showdown
-for nature lands.
-#
-"Cavaliers"
-Who is to say when legends of long-dead heroes fade into myth, when
-the myths become arcana, or when the great deeds of ages past come to
-be known only by the whispering winds?  There is every reason to honor
-any fragment of the wisdom of the ancients that is recovered.
-
-The writings of an ancient scribe have recently been recovered into a
-kingdom that has crumbled and been rebuilt countless times.  They tell
-the tale of a sage who became the ruler of a vast empire.  His name,
-having been lost to mortal tongues, is now only murmured in the minds
-of the gods.  His rise to power was unprecendented, and was owed to the
-maxim he formulated:  specialization is death.  Having survived the
-passage of time, this idea is the foundation for the otherwise formless
-Cavaliers.
-
-The criteria for membership is largely the demonstration of multiple
-disciplines.
-#
-"Bregan D'aerthe"
-
-Bregan D'aerthe, a band of mercenaries.  We're your average low lifes,
-trying to earn some money for what we do best -- fight.  Not to say we
-won't do other jobs, so long as the payment is sufficient.  Thievery
-will cost you, and murder may take time.  We live in secrecy and are
-bound like a brotherhood.  Our members are the most skilled spies and
-mercenaries in the land.  You must have attained level 30 in your
-profession, 25 in each if you are dually skilled, and 20 in each for
-those with more talents.  Any profession and alignment may be accepted.
-#
-"Black Furies"
-
-Black Furies is an order of women who seek to preserve order in the world.
-They are entirely women, and will allow no men into their clan.  Quite
-literally they right wrongs done to others, punishing player looters, and
-assassins in a manner similar to their crimes.  They accept members of all
-races, alignments, and walks of life, except men, whom they do not see fit
-to preserve the neutrality required to judge.
-#
-"Sherwood"
-
-  A clan of rogues.  These aren't necessarily thieves, just fun loving
-individualists who meet to share a good meal, a hearty laugh, and have
-a questionable attitude towards law or authority.  they dedicate them-
-selves to sharing with others less fortunate (having sword off 
-"auctioning" items) and just having fun.  A member of this band is not
-required to offer assistance but if they do you can know that they will
-do it for free.
-#
-"Black Hand"
-
-  In the darkness of night, in the shadows we lurk.  Preying on the
-innocent and those unlucky enough to cross our path.  We are hunters of
-the night, seeking to rob, harass, and murder.  Because of our deeds
-many despise us, yet we care not.  One day our wrath will come down on
-the powers of good, and crush them.  We are the secret society known as
-The Order of The Black Hand.
-#
-"Lunarians"
-
-  The Lunarians are an old organization.  They believe that good
-cannot exist without evil and that evil cannot exist without good. They 
-think that if either side wins the battle that they would destroy
-themselves. So the Lunarians make sure that neither side can win
-the battle thus keeping both in balance.  Anyone that wishes to maintain
-the Balance between Good and Evil may be chosen to join this group.
-#
-"Gaia's Path"
-
-  The Path of Gaia is a group of people dedicated to serving the
-goddess Gaia, nature, and all things Gaia protects.  The people in
-this path are not just a clan, but a family who care for each other
-and help people out.  Anyone can worship Gaia, and be a part of her
-path, and this path does not discriminate based on race or class.
-Just because you follow Gaia does not mean you can't live in the city,
-as long as you respect Gaia you will always have a home with the Path
-of Gaia.  You must be of level 25 to enter the clan.  The clan is
-composed of a leader, two second in commands, and a council who help
-rule the clan and keep morale and activities up.  The Path of Gaia is
-here to offer help to those in need.  Gaia will not fall as long as
-one person still follows the path.
 #
 "HASTE"
 Type:     cleric
@@ -5559,72 +5358,6 @@ this is equivalent to (and list will show:)
 The net affect is to deny all old and new characters (trust -1 is
 equivalent to new characters) and then explicitly allow already
 existing characters (trust 0).
-
-#
-"Crusaders"
- Formed to protect the good and evil alike,
-the Crusaders where the only group to allow equal treatment to all, 
-willing to give anyone the chance to prove oneself , the Crusaders 
-are dedicatied to protect and serve first the lord and lady , and then 
-secondly the people, known at first as secret bandits they grew fame as wars 
-and other acts of violence was  thrown back by the courage of the Crusaders... 
-
-We lead the Crusades to free most of the serfs and common people of today to 
-make it a more perfect world... To serve and protect we are the Crusaders...
-
-#
-Path of the Five Rings
-"The way of the Samurai is the resolute acceptance of death. The Samurai
-is different (than others) in that studying the Way of strategy is based
-on overcoming men.  By gaining victory gained in crossing swords with
-individuals, or enjoying battle with large numbers, we can attain power
-and fame for ourselves or our lord."
--Shinmen Musashi No Kami Fujiwara No Genshin
-(Kensi Miyamoto Musashi)
-
-Path description:  Five Rings were sent to the realms to be sought by
-those whose hearts best reflected the principals that each ring
-represents. The 5 rings: Ground, Wind, Water, Fire, and Void represent the
-Way-The Way of the Samurai.  Each a different aspect but only together do
-they create the Whole. Now we combine our knowledge and wisdom to overcome
-our opponents as we know how. Five Daimyos, one to command each ring, have
-been chosen to rule their respective sects.  The followers of this path
-fear not death nor fight dishonorably.  But each of the sects will follow
-a unique and different style.
-Ground Ring:  Solid, simplistic, the basic foundation.  Characteristics:
-Peaceful and not challenging.  Those that follow the Ground ring live a
-simplistic life and chose to live by wisdom.  They are solid foundations
-andcan be reliable to be peacemakers before instigators.  Good-natured,
-yet if invoked to fight they will without hesitation.  They have a vast
-knowledge of the world.
-Water Ring:  Spirit, calm, shifting in nature.  The spirit becomes like
-water.  Water adopts the shape of the receptacle. It is sometimes a
-trickle and sometimes a wild sea.  Characteristics:  Those that follow the
-water are constantly shifting, it's true nature is hard to be known.
-They can either be fierce as a raging storm or calm as a pond.  The
-followers of this sect by nature are sometimes helpful providers, but
-sometimes funnel their wrath upon those that instigate.
-Fire Ring: Fierce, dangerous, without heed.  The spirit of fire is fierce,
-whether the fire be  small or big; and so it is with battles.
-Characteristics: Quick and rash to make decisions but fierce warriors.
-Those that follow this sect are very volatile and rely on combat and
-enemies to fuel themselves.
-Wind Ring: Shaping, traditional, unseen force.  Wind is the unseen power
-which shapes other.  Moving the world about with it's decision.
-Characteristics: The unseen power provider to almost all things.  Those
-that follow the wind do not mind to live in obscurity while wielding the
-power to change what they see fit.  They can be helpful and chose to live
-traditionally upholding the laws.
-Void Ring: No beginning or end, heartless, without bias:  The void is the
-way of nature, it shows no favor or disfavor.  Characteristics: Neutral in
-aspect and is one with itself.  Those that follow the void make no rash
-decisions and see no black or white but just what is.
-
-*** Anyone joining this path is initially open to which sect he/she
-chooses but can only join ONE sect at a time. ie. A person can not choose
-to be of the Fire ring and Wind ring at the same time since views from
-different sects may be conflicting, but they may start in the Fire but
-later realize they belong with the Wind and therefore change sects.  ***
 
 #
 "@set"
