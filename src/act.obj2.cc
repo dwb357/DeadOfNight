@@ -3,9 +3,9 @@
 *  Usage : Commands mainly using objects.                                 *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:26 $
-*  $Revision: 1.20 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:00 $
+*  $Revision: 1.21 $
 ************************************************************************* */
 
 #include "config.h"
@@ -597,7 +597,7 @@ void perform_wear(struct char_data *ch, struct obj_data *obj_object,
 	}
 	else
 	{
-	    act("$n hold $p.",TRUE, ch, obj_object,0,TO_ROOM);
+	    act("$n holds $p.",TRUE, ch, obj_object,0,TO_ROOM);
 	    act("You hold $p.", TRUE, ch, obj_object, 0, TO_CHAR);
 	}
 	break;
@@ -610,7 +610,7 @@ void perform_wear(struct char_data *ch, struct obj_data *obj_object,
 	}
 	else
 	{
-	    act("$n hold $p.",TRUE, ch, obj_object,0,TO_ROOM);
+	    act("$n holds $p.",TRUE, ch, obj_object,0,TO_ROOM);
 	    act("You hold $p.", TRUE, ch, obj_object, 0, TO_CHAR);
 	}
 	break;
