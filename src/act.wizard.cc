@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/01 01:16:23 $
-*  $Revision: 1.65 $
+*  $Date: 1996/04/01 08:32:15 $
+*  $Revision: 1.66 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2962,6 +2962,10 @@ void do_start(struct char_data *ch)
     
     send_to_char("Welcome to the MUD.  Enjoy the game...\n\r",ch);
     
+    ch->birth = time(0);
+    ch->played = 0;
+    ch->logon = time(0);
+    
     if(player_count++ < 1)
     {
 	for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
@@ -2981,10 +2985,6 @@ void do_start(struct char_data *ch)
     roll_abilities(ch);
     
     ch->hometown = ROOM_RECALL;
-    
-    ch->birth = time(0);
-    ch->played = 0;
-    ch->logon = time(0);
     
     for (i = 0; i < MAX_TONGUE; i++)
 	ch->talks[i] = 0;
