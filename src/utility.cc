@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/07/19 03:41:09 $						  *
-*  $Revision: 1.99 $							  *
+*  $Date: 1998/07/23 04:17:31 $						  *
+*  $Revision: 1.100 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1819,14 +1819,14 @@ int check_soundproof(struct char_data *ch)
 
 int MobCountInRoom( struct char_data *list)
 {
-  int i;
-  struct char_data *tmp;
+    int i;
+    struct char_data *tmp;
 
-  for (i=0, tmp = list; tmp; tmp = tmp->next_in_room, i++)
-    ;
+    for (i=0, tmp = list; tmp; tmp = tmp->next_in_room)
+	if(!IS_SET(tmp->mob_act, ACT_LURKER))
+	    ++i;
 
-  return(i);
-
+    return(i);
 }
 
 /*
