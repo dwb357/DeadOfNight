@@ -2060,8 +2060,26 @@ Level:  Immortal Only!
 Syntax: echo <message>
 
   This command sends the text of its argument to everyone in the same
-room as the wizard.  The wizard gets no feedback and does not see the
-message.
+room as the wizard.  The message is only seen by the wizard if they have
+the echo variable set.
+
+See Also: SECHO
+#
+"SECHO"
+Level:  Immortal Only!
+Syntax: secho [<flags>] <target> <message>
+
+  This command sends the message to a collection of players.  The 
+targets will depend on the flags and target parameter.  Valid targets 
+are room, zone, world or a players name.  Valid flags are -i, -o, -d, 
+-s and -a.  
+  Flags i and o select inside or outside players respectively, if 
+neither are selected then inside/outside doesn't matter.  
+  Flags d, s and a select dead/stunned, sleeping and awake players 
+respectively, if none of these are selected then the targets position is 
+not considered.
+
+See Also: ECHO.
 #
 "FORCE"
 Level:  Immortal Only!
