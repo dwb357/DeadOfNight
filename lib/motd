@@ -1,17 +1,17 @@
-DEAD OF NIGHT NEWS                              Updated:  22 Mar 1998
+DEAD OF NIGHT NEWS                              Updated:  23 Mar 1998
 
 			   ** IMPORTANT **
 	  ONLY ONE CHARACTER ONLINE PER PLAYER AT ALL TIMES!
 
 			    ** Changes **
-1)  You can now emote and use socials in channels.  Help channel for info.
-2)  Fix bug in illusionary shroud.
-3)  Melt should no longer lose your equipment.
-4)  Fixed problems with paladin's sense aura.
-5)  Backstab can now be used with formed weapons.
-6)  Bumped up movement loss from web.
-7)  Fixed bug that made Pangaean map crash.
-8)  A long-standing armor bug was fixed, check the board.
+1)  Fixed a bug prevent upper-case chars in passwords.
+2)  You can now emote and use socials in channels.  Help channel for info.
+3)  Fix bug in illusionary shroud.
+4)  Melt should no longer lose your equipment.
+5)  Fixed problems with paladin's sense aura.
+6)  Backstab can now be used with formed weapons.
+7)  Bumped up movement loss from web.
+8)  Fixed bug that made Pangaean map crash.
 
 "Nothing's ever new in muds."
         -- Min (4 Mar 95)
