@@ -134,7 +134,7 @@ Persian cat, except for the wings.
 2 1074594338 0 A 9
 100 -20 -20 127d8+11550 13d8+69
 -1 0 0 35
-7 7 4 0 1318255 0
+7 7 4 0 1318255 16
 S
 
 ~
@@ -146,14 +146,14 @@ luhsi gargoyle~
 Luhsi~
 A small, sand-and-black colored stone gargoyle chews on a piece of wood.
 ~
-This tiny gargoyle is made of sand colored stone, except for its squashed
+This tiny gargoyle is made of sand-colored stone, except for its squashed
 face, ears and wings which are black as onyx.  Except for the wings, it
 sort of resembles a pug dog.
 ~
 2 1074596352 0 A 9
 110 -20 -20 127d8+11550 13d8+69
 -1 0 0 35
-7 7 5 0 1056103 0
+7 7 5 0 1056103 16
 S
 
 ~
@@ -743,8 +743,8 @@ is from a large fireplace in the center of the southern wall, which casts
 flickering light throughout the room.  A beautifully patterned oriental
 rug covers most of the hardwood floor, leading up to a carved mahogany
 desk behind which rests the only chair in the room.  By the side of the
-desk on the western wall is a door, standing open.  Bookshelves, filled
-with ancient volumes, line most of the remining walls, save one corner
+desk, on the western wall, is a door, standing open.  Bookshelves, filled
+with ancient volumes, line most of the remaining walls, save one corner
 where a large, black marble scrying pool rests on a wrought-iron stand. 
 Above the fireplace a blackened steel greatsword is hung, and on the
 mantle rests a strange helm.
@@ -795,7 +795,7 @@ though.
 ~
 E
 stand iron wrought~
-  The wrought-iron stand is molded into the shape of three caryatid,
+  The wrought-iron stand is molded into the shape of three caryatids,
 whose hands reach upward to hold the black marble bowl of the scrying
 pool.
 ~
