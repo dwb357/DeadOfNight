@@ -1,8 +1,9 @@
 			 ** IMMORTAL MOTD **
-			     22 Oct 2002
+			     27 Oct 2002
 				   
 	      ** ALL PAGES MUST BE ANSWERED PROMPTLY **
 
+  Pages should be working again now, deal with 'em.
   NEW COMMAND -- notes -- see the help page, KNOW IT, USE IT
   Fixed the bug preventing at 3 <command> from working if 3 was aliased.
   Judge should now properly clear hatred status as needed.
