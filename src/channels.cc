@@ -449,6 +449,7 @@ void Channel::Emote(char_data* ch, char_data* vict, char* tokens[], game_data* o
     sb.printf("[%s] ", mName.c_str());
     sb.append(name);
     sb.append(poly);
+    sb.append(' ');
 
     for (i = 0; tokens[i + 1]; i++) {
         sb.append(tokens[i]);
