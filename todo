@@ -3,7 +3,8 @@ TODO list - specified with file and routine, if known/not to many.
 -Resistance for nonmag +1 +2 +3 +4 - also suscept - not implemented
 fight.cc - int WeaponCheck
 
--Hide revealing commands - seems overly sensitive to me.
+-Hide revealing commands - seems overly sensitive to me. (probably some
+act function calls with true which should be false).
 
 -Natural Disaster Earthquake - white death message - no log.
 
@@ -43,14 +44,11 @@ sunrise.
 -motd is sent with the first room desc combined with some more stuff as a
 single paged lot, would make better sense to page seperately if possible.
 
--hero ring - give in bag to wraith if hes not currently hunting - crash
-	FIXED
-
 - forge giving void messages?
 
 -songs continue going into silence rooms?
 
--mobs fleeing while berserked. (specifically bee guards)
+-mobs fleeing while berserked. (wimpy mobs)
 
 -battle damage of items - change dependence to be not equal for all slots.
 
@@ -58,5 +56,3 @@ single paged lot, would make better sense to page seperately if possible.
 
 -Form does it count as magical weapon?
 
--DoPsiCheck - upper bound to success rate?
-	FIXED
