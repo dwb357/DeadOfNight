@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/06/05 03:40:34 $
-*  $Revision: 1.7 $
+*  $Date: 1996/06/07 03:08:56 $
+*  $Revision: 1.8 $
 **************************************************************************/
 
 
@@ -31,6 +31,7 @@
 #include "spec.h"
 #include "find.h"
 #include "constants.h"
+#include "sblock.h"
 
 
 int eval_lhs_op_rhs(char *expr, char *result, game_data *go,
@@ -157,6 +158,92 @@ void do_attach(char_data *ch, char *argument, int cmd)
     /* if it got this far, it failed */
     free_script(script);
     return;
+}
+
+
+SpecialProc *find_script_spec(SpecialProc *special)
+{
+    for (SpecialProc *sp = special; sp; sp = sp->next)
+	if (sp->proc == script_special)
+	    return sp;
+
+    return NULL;
+}
+
+
+void stat_script(struct script_data *script)
+{
+}
+
+
+void do_sstat(char_data *ch, char *argument, int cmd)
+{
+    char arg1[MAX_INPUT_LENGTH];
+    int is_mob = 0, is_obj = 0, found = 0;
+    char_data *mob = NULL;
+    obj_data *obj = NULL;
+    string_block sb;
+    SpecialProc *sp;
+    
+    argument = skip_spaces(one_argument(argument, arg1));
+
+    if (!*arg1)
+    {
+	send_to_char("Who or what would you like the script stats for?\n\r",
+		     ch);
+	return;
+    }
+
+    if (*argument)
+    {
+	is_mob = is_abbrev("mobile", arg1);
+	is_obj = is_abbrev("object", arg1);
+    }
+
+    else if (!str_cmp("room", arg1))
+    {
+	room_data *room = real_roomp(ch->in_room);
+
+	sb.printf(
+	  "Room name: %s, Of zone : %d. V-Number : %ld, In room : %ld\n\r\n\r",
+	  room->name, room->zone, room->number, ch->in_room);
+
+	for (sp = find_script_spec(room->specials); sp;
+	     sp = find_script_spec(sp))
+	{
+	    stat_script((struct script_data *) sp->extra);
+	    found = TRUE;
+	}
+    }
+
+    else if (is_mob || (!is_obj && (mob = get_char_vis_world(ch, arg1, NULL))))
+    {
+	if (!mob && !(mob = get_char_vis_world(ch, argument, NULL)))
+	{
+	    send_to_char("You can't find a mobile like that.\n\r", ch);
+	    return;
+	}
+    }
+
+    else if (is_obj || (obj = get_obj_vis_world(ch, arg1, NULL)))
+    {
+	if (!obj && !(obj = get_obj_vis_world(ch, argument, NULL)))
+	{
+	    send_to_char("You can't find an object like that.\n\r", ch);
+	    return;
+	}
+    }
+
+    else
+    {
+	send_to_char("There is no object or mobile by that name.\n\r", ch);
+	return;
+    }
+
+    if (!found)
+	sb.append("No scripts found.\n\r");
+
+    sb.page_string(ch);
 }
 
 

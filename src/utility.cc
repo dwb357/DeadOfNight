@@ -3,9 +3,9 @@
 *  Usage: Utility procedures                                              *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: egreen $							  *
-*  $Date: 1996/05/28 03:20:34 $						  *
-*  $Revision: 1.63 $							  *
+*  $Author: dwb $							  *
+*  $Date: 1996/06/06 03:19:10 $						  *
+*  $Revision: 1.64 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -49,7 +49,6 @@
 #include "timers.h"
 #include "periodic.h"
 #include "weather.h"
-#include "sblock.h"
 
 /* forward declarations */
 int RecCompObjNum(struct obj_data* o, int obj_num);
@@ -728,19 +727,6 @@ int print_ch(struct char_data* ch, const char* fmt, ...)
     return len;
 }
 
-int print_sb(struct string_block* sb, const char* fmt, ...)
-{
-    va_list	args;
-    int		len;
-    
-    va_start(args, fmt);
-    len = vsnprintf(print_buffer, sizeof(print_buffer), fmt, args);
-    va_end(args);
-    
-    append_to_string_block(sb, print_buffer);
-
-    return len;
-}
 
 /* writes a string to the log */
 void log(const char *str)

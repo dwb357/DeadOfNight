@@ -1,0 +1,77 @@
+/*
+*  $Author: dwb $
+*  $Date: 1995/05/02 19:39:48 $
+*  $Revision: 1.2 $
+*/
+
+#include "config.h"
+
+#include <string.h>
+#include <stdarg.h>
+
+#include "structs.h"
+#include "modify.h"
+#include "util_mem.h"
+#include "sblock.h"
+
+string_block::string_block(void)
+{
+    size = 50;
+    CREATE(data, char, size);
+    *data = '\0';
+    cur = 0;
+}
+
+void string_block::append(const char *str)
+{
+    int	len, slen;
+
+    slen = strlen(str);
+    len = cur + slen + 1;
+
+    if (len > size)
+    {
+	if (len > (size*=2))
+	    size = len;
+	RECREATE(data, char, size);
+    }
+
+    strcpy(data + cur, str);
+    cur += slen;
+}
+
+void string_block::page_string(char_data *ch)
+{
+    ::page_string(ch->desc, data, 1);
+}
+
+static	char	print_buffer[MAX_STRING_LENGTH];
+
+int string_block::printf(const char* fmt, ...)
+{
+    va_list	args;
+    int		len;
+    
+    va_start(args, fmt);
+    len = vsnprintf(print_buffer, sizeof(print_buffer), fmt, args);
+    va_end(args);
+    
+    append(print_buffer);
+
+    return len;
+}
+
+string_block::~string_block(void)
+{
+    if(data)
+    {
+	FREE(data);
+	data = NULL;
+    }
+}
+
+
+int string_block::is_empty(void)
+{
+    return !cur;
+}

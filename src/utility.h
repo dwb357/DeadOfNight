@@ -2,8 +2,8 @@
 #define UTILITY_H
 
 /*
-*  $Author: dwb $
-*  $Date: 1996/05/01 06:54:34 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:41 $
 *  $Revision: 1.13 $
 */
 
@@ -12,7 +12,6 @@ void log(const char* str);
 int print_log(const char* fmt, ...);
 int print_slog(const char* fmt, ...);
 int print_ch(struct char_data* ch, const char* fmt, ...);
-int print_sb(struct string_block* sb, const char* fmt, ...);
 void RiverPulseStuff(int pulse);
 void TeleportPulseStuff(int pulse);
 void WriteToImmort(const char* mesg, int invis_level);

@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: egreen $
-*  $Date: 1996/06/03 04:41:29 $
-*  $Revision: 1.44 $
+*  $Date: 1996/06/07 03:08:57 $
+*  $Revision: 1.45 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -30,13 +30,13 @@ typedef unsigned long	OBJECT;
 #define MAX_OBJ_AFFECT		5
 #define OBJ_NOTIMER    -7000000
 
-/*
-  my new stuff
-  */
-struct string_block
+
+/* class to link to memory debugging */
+class mem_debug
 {
-    int			size;
-    char*		data;
+public:
+    void *operator new(size_t size);
+    void operator delete(void *p, size_t size);
 };
 
 /* This structure is purely intended to be an easy way to transfer */
@@ -49,8 +49,8 @@ struct time_info_data
 
 
 /*
-  memory stuff 
-  */
+ * memory stuff 
+ */
 struct char_list
 {
     CHARACTER		who;
@@ -81,14 +81,11 @@ typedef struct SpecialProc
 
 /* ======================================================================= */
 /* class game_data: the base class for room_data, obj_data, and char_data  */
-class game_data
+class game_data : public mem_debug
 {
 public:
     game_data(void) {};
     virtual ~game_data(void) {};
-
-    void *operator new(size_t size);
-    void operator delete(void *p, size_t size);
 
     virtual int cmd_interp(char *arg) { return 0; };
     virtual byte type(void) = 0;

@@ -3,9 +3,9 @@
  *  Usage : Informative commands.                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/24 04:40:53 $
-*  $Revision: 1.64 $
+*  $Author: dwb $
+*  $Date: 1996/06/06 06:09:31 $
+*  $Revision: 1.65 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1620,31 +1620,21 @@ void do_weather(struct char_data *ch, char *argument, int)
 
 void do_helptopics(struct char_data *ch, char *, int)
 {
-  char	buf[256];
   int 	i;
-  struct string_block sb;
+  string_block sb;
     
   if (IS_NPC(ch))
     return;
 
-  init_string_block(&sb);
-    
-  append_to_string_block(&sb,
-		 "The following help topics are available to you:\n\r\n\r");
+  sb.append("The following help topics are available to you:\n\r\n\r");
 
   for (i = 0; i<top_of_helpt; i++)
-  {
-    sprintf(buf, "%-25s%s", help_index[i].keyword,
-	    (i%3) == 2 ? "\n\r" : "");
-    append_to_string_block(&sb, buf);
-  }
+    sb.printf("%-25s%s", help_index[i].keyword,
+	      (i%3) == 2 ? "\n\r" : "");
 
-  sprintf(buf, "\n\rTotal number of help topics on system: %d\n\r", i);
-  append_to_string_block(&sb, buf);
+  sb.printf("\n\rTotal number of help topics on system: %d\n\r", i);
 
-  page_string_block(&sb, ch);
-
-  destroy_string_block(&sb);
+  sb.page_string(ch);
 }
 
 void do_help(struct char_data *ch, char* argument, int)
@@ -1675,21 +1665,18 @@ void do_help(struct char_data *ch, char* argument, int)
 
 	if (!(chk = strn_cmp(argument, help_index[mid].keyword, minlen)))
 	{
-	    struct string_block sb;
+	    string_block sb;
 
-	    init_string_block(&sb);
-	
 	    fseek(help_fl, help_index[mid].pos, 0);
 	    for (;;)
 	    {
 		fgets(buf, 80, help_fl);
 		if (*buf == '#')
 		    break;
-		append_to_string_block(&sb, buf);
-		append_to_string_block(&sb, "\r");
+		sb.append(buf);
+		sb.append("\r");
 	    }
-	    page_string_block(&sb, ch);
-	    destroy_string_block(&sb);
+	    sb.page_string(ch);
 	    return;
 	}
 	else if (bot >= top)
@@ -2213,8 +2200,8 @@ void do_herolist(struct char_data *ch, char *argument, int cmd)
 {
   int i;
   char buf[MAX_STRING_LENGTH];
-  static struct string_block herolist;
-  static struct string_block immherolist;
+  static string_block *herolist = new string_block;
+  static string_block *immherolist = new string_block;
   struct hero_info *info;
   int days_off;
 
@@ -2222,41 +2209,39 @@ void do_herolist(struct char_data *ch, char *argument, int cmd)
   {
     herolist_changed=0;
 
-    destroy_string_block(&immherolist);
-    init_string_block(&immherolist);
+    delete immherolist;
+    immherolist = new string_block;
 
-    destroy_string_block(&herolist);
-    init_string_block(&herolist);
+    delete herolist;
+    herolist = new string_block;
     
     center(buf, "*** HEROES OF PANCEA ***\n\r", 41);
-    append_to_string_block(&immherolist, buf);
-    append_to_string_block(&herolist, buf);
+    immherolist->append(buf);
+    herolist->append(buf);
         
     for(i = 1, info = heroes ; info->name && i <= MAX_HEROES ; info++, i++)
     {
       days_off=(time(0) - info->logon) / (60*60*24);
 
-      sprintf(buf,"%2i  [%3i days] %2i %5.1f mil  %s the %s %s\n\r",
-	      i, days_off, info->level, info->exp / 1000000.,
-	      ss_data(info->name),info->race,info->titles);
-      append_to_string_block(&immherolist, buf);
+      immherolist->printf("%2i  [%3i days] %2i %5.1f mil  %s the %s %s\n\r",
+			   i, days_off, info->level, info->exp / 1000000.,
+			   ss_data(info->name),info->race,info->titles);
 
-      sprintf(buf,"%2i  %2i %5.1f mil  %s the %s %s\n\r",
+      herolist->printf("%2i  %2i %5.1f mil  %s the %s %s\n\r",
 	      i, info->level, info->exp / 1000000.,
 	      ss_data(info->name),
 	      info->race,info->titles);
-      append_to_string_block(&herolist, buf);
     }
 
     center(buf, "***** *****  ***** *****\n\r", 41);
-    append_to_string_block(&immherolist, buf);
-    append_to_string_block(&herolist, buf);
+    immherolist->append(buf);
+    herolist->append(buf);
   }
 
   if (IS_GOD(ch))
-    page_string_block(&immherolist, ch);
+    immherolist->page_string(ch);
   else
-    page_string_block(&herolist, ch);
+    herolist->page_string(ch);
 }
 
 
@@ -2294,51 +2279,42 @@ char *numbered_person(struct char_data *ch,
     return buf;
 }
 
-static void do_where_person(struct char_data *ch, struct char_data *person,
-			    struct string_block *sb)
+static void do_where_person(char_data *ch, char_data *person, string_block *sb)
 {
-    char buf[MAX_STRING_LENGTH];
-  
-    sprintf(buf, "%-30s- %s ", PERS(person, ch),
-	    (person->in_room > -1 ? real_roomp(person->in_room)->name : "Nowhere"));
+    sb->printf("%-30s- %s ", PERS(person, ch),
+       (person->in_room > -1 ? real_roomp(person->in_room)->name : "Nowhere"));
   
     if (IS_GOD(ch))
-	sprintf(buf+strlen(buf),"[%ld]", person->in_room);
+	sb->printf("[%ld]", person->in_room);
   
-    strcpy(buf+strlen(buf), "\n\r");
-  
-    append_to_string_block(sb, buf);
+    sb->append("\n\r");
 }
 
-static void do_where_object(struct char_data *ch, struct obj_data *obj,
-			    int recurse, struct string_block *sb)
+static void do_where_object(char_data *ch, obj_data *obj, int recurse,
+			    string_block *sb)
 {
   char buf[MAX_STRING_LENGTH];
-  char buf2[MAX_STRING_LENGTH];
 
   if (obj->in_room != NOWHERE) { /* object in a room */
-    sprintf(buf, "%-30s- %s [%d]\n\r",
-	    OBJ_SHORT(obj),
-	    real_roomp(obj->in_room)->name,
-	    obj->in_room);
+      sb->printf("%-30s- %s [%d]\n\r",
+		 OBJ_SHORT(obj),
+		 real_roomp(obj->in_room)->name,
+		 obj->in_room);
   } else if (obj->carried_by != NULL) { /* object carried by monster */
-    sprintf(buf, "%-30s- carried by %s\n\r",
-	    OBJ_SHORT(obj),
-	    numbered_person(ch, obj->carried_by, buf2));
+      sb->printf("%-30s- carried by %s\n\r",
+		 OBJ_SHORT(obj),
+		 numbered_person(ch, obj->carried_by, buf));
   } else if (obj->equipped_by != NULL) { /* object equipped by monster */
-    sprintf(buf, "%-30s- equipped by %s\n\r",
-	    OBJ_SHORT(obj),
-	    numbered_person(ch, obj->equipped_by, buf2));
+      sb->printf("%-30s- equipped by %s\n\r",
+		 OBJ_SHORT(obj),
+		 numbered_person(ch, obj->equipped_by, buf));
   } else if (obj->in_obj) { /* object in object */
-    sprintf(buf, "%-30s- in %s\n\r",
-	    OBJ_SHORT(obj),
-	    OBJ_SHORT(obj->in_obj));
+      sb->printf("%-30s- in %s\n\r",
+		 OBJ_SHORT(obj),
+		 OBJ_SHORT(obj->in_obj));
   } else {
-    sprintf(buf, "%-30s- god doesn't even know where...\n\r",
-	    OBJ_SHORT(obj));
+      sb->printf("%-30s- god doesn't even know where...\n\r", OBJ_SHORT(obj));
   }
-  if (*buf)
-    append_to_string_block(sb, buf);
   
   if (recurse) {
     if (obj->in_room != NOWHERE)
@@ -2354,13 +2330,13 @@ static void do_where_object(struct char_data *ch, struct obj_data *obj,
 
 void do_where(struct char_data *ch, char *argument, int cmd)
 {
-    char name[MAX_STRING_LENGTH], buf[MAX_STRING_LENGTH];
+    char name[MAX_STRING_LENGTH];
     char	*nameonly;
     register struct char_data *i;
     register struct obj_data *k;
     struct descriptor_data *d;
     int	number, count, vnum;
-    struct string_block	sb;
+    string_block sb;
   
     only_argument(argument, name);
   
@@ -2368,35 +2344,29 @@ void do_where(struct char_data *ch, char *argument, int cmd)
 	if (!IS_GOD(ch)) {
 	    send_to_char("Only gods can perform this action!\n\r", ch);
 	} else 	{
-	    init_string_block(&sb);
-	    append_to_string_block(&sb, "Players:\n\r--------\n\r");
+	    sb.append("Players:\n\r--------\n\r");
       
 	    EACH_DESCRIPTOR(d_iter, d)
 	    {
 		if (d->character && (d->connected == CON_PLAYING) && 
 		    (d->character->in_room != NOWHERE)) {
 		    if (d->character->orig) /* If switched */
-		    {
-			sprintf(buf, "%-20s - %s [%ld] In body of %s\n\r",
-				GET_REAL_NAME(d->character),
-				real_roomp(d->character->in_room)->name,
-				d->character->in_room,
-				fname(GET_IDENT(d->character)));
-			append_to_string_block(&sb, buf);
-		    }
+			sb.printf("%-20s - %s [%ld] In body of %s\n\r",
+				  GET_REAL_NAME(d->character),
+				  real_roomp(d->character->in_room)->name,
+				  d->character->in_room,
+				  fname(GET_IDENT(d->character)));
+
 		    else if (GET_TRUST(ch) >= d->character->invis_level)
-		    {
-			sprintf(buf, "%-20s - %s [%ld]\n\r",
-				GET_REAL_NAME(d->character),
-				real_roomp(d->character->in_room)->name,
-				d->character->in_room);
-			append_to_string_block(&sb, buf);
-		    }
+			sb.printf("%-20s - %s [%ld]\n\r",
+				  GET_REAL_NAME(d->character),
+				  real_roomp(d->character->in_room)->name,
+				  d->character->in_room);
+
 		}
 	    }
 	    END_ITER(d_iter);
-	    page_string_block(&sb,ch);
-	    destroy_string_block(&sb);
+	    sb.page_string(ch);
 	}
     }
     else
@@ -2414,8 +2384,6 @@ void do_where(struct char_data *ch, char *argument, int cmd)
 		vnum = atoi(name);
 	}
   
-	init_string_block(&sb);
-  
 	if(!vnum)
 	{
 	    EACH_CHARACTER(iter, i)
@@ -2428,10 +2396,9 @@ void do_where(struct char_data *ch, char *argument, int cmd)
 			  real_roomp(ch->in_room)->zone)))
 		    {
 			if (number==0 || (--count) == 0) {
-			    if (number==0) {
-				sprintf(buf, "[%2d] ", ++count);
-				append_to_string_block(&sb, buf);
-			    }
+			    if (number==0)
+				sb.printf("[%2d] ", ++count);
+
 			    do_where_person(ch, i, &sb);
 			    if (number!=0)
 				break;
@@ -2450,10 +2417,9 @@ void do_where(struct char_data *ch, char *argument, int cmd)
 		    if (isname(name, OBJ_NAME(k)) && CAN_SEE_OBJ(ch, k))
 		    {
 			if (number==0 || (--count)==0) {
-			    if (number==0) {
-				sprintf(buf, "[%2d] ", ++count);
-				append_to_string_block(&sb, buf);
-			    }
+			    if (number==0)
+				sb.printf("[%2d] ", ++count);
+
 			    do_where_object(ch, k, number!=0, &sb);
 			    if (number!=0)
 				break;
@@ -2475,11 +2441,10 @@ void do_where(struct char_data *ch, char *argument, int cmd)
 	    END_AITER(iter);
 	}
 	
-	if (!*sb.data)
+	if (sb.is_empty())
 	    send_to_char("Couldn't find any such thing.\n\r", ch);
 	else
-	    page_string_block(&sb, ch);
-	destroy_string_block(&sb);
+	    sb.page_string(ch);
     }
 }
 
@@ -2497,8 +2462,6 @@ void do_levels(struct char_data *ch, char *argument, int cmd)
 	return;
     }
   
-    init_string_block(&sb);
-    
     int	start = 0;
     int total = 0;
     int end = 50;
@@ -2529,16 +2492,13 @@ void do_levels(struct char_data *ch, char *argument, int cmd)
     {
 	total += EXP_TO_LEVEL(NULL, start);
 	if(GET_TRUST(ch))
-	    sprintf(buf, "[%2d] %9d %9d\n\r", 
-		    start, EXP_TO_LEVEL(NULL, start), total);
+	    sb.printf("[%2d] %9d %9d\n\r", 
+		      start, EXP_TO_LEVEL(NULL, start), total);
 	else
-	    sprintf(buf, "[%2d] %9d\n\r", start, EXP_TO_LEVEL(NULL, start));
-    
-	append_to_string_block(&sb, buf);
+	    sb.printf("[%2d] %9d\n\r", start, EXP_TO_LEVEL(NULL, start));
     }
 
-    page_string_block(&sb, ch);
-    destroy_string_block(&sb);
+    sb.page_string(ch);
 }
 
 
@@ -2674,7 +2634,7 @@ void do_spells(struct char_data *ch, char *argument, int cmd)
 {
     int i;
     struct spell_info* spell;
-    struct string_block	sb;
+    string_block sb;
   
     if (!IS_PC(ch))    
     {
@@ -2682,32 +2642,28 @@ void do_spells(struct char_data *ch, char *argument, int cmd)
 	return;
     }
 
-    init_string_block(&sb);
-  
-    print_sb(&sb, "     # %-25s  M  C  W  T Pa  D Ps  R  H\n\r", "Name");
+    sb.printf("     # %-25s  M  C  W  T Pa  D Ps  R  H\n\r", "Name");
   
     for (i = 1, spell = spell_list ; spell->name ; spell++, i++)
     {
 	if(IS_GOD(ch))
 	{
-	    print_sb(&sb,
-		     "S%c %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
-		     spell->targets & TAR_SKILL ? 'k' : 'p',
-		     spell->number, spell->name,
-		     spell->min_level[MAGE_LEVEL_IND],
-		     spell->min_level[CLERIC_LEVEL_IND], 
-		     spell->min_level[WARRIOR_LEVEL_IND],
-		     spell->min_level[THIEF_LEVEL_IND],
-		     spell->min_level[PALADIN_LEVEL_IND],
-		     spell->min_level[DRUID_LEVEL_IND],
-		     spell->min_level[PSI_LEVEL_IND],
-		     spell->min_level[RANGER_LEVEL_IND],
-		     spell->min_level[SHIFTER_LEVEL_IND]);
+	    sb.printf("S%c %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
+		      spell->targets & TAR_SKILL ? 'k' : 'p',
+		      spell->number, spell->name,
+		      spell->min_level[MAGE_LEVEL_IND],
+		      spell->min_level[CLERIC_LEVEL_IND], 
+		      spell->min_level[WARRIOR_LEVEL_IND],
+		      spell->min_level[THIEF_LEVEL_IND],
+		      spell->min_level[PALADIN_LEVEL_IND],
+		      spell->min_level[DRUID_LEVEL_IND],
+		      spell->min_level[PSI_LEVEL_IND],
+		      spell->min_level[RANGER_LEVEL_IND],
+		      spell->min_level[SHIFTER_LEVEL_IND]);
 	}
     }
 
-    page_string_block(&sb, ch);
-    destroy_string_block(&sb);
+    sb.page_string(ch);
 }
 
 void do_world(struct char_data *ch, char *argument, int cmd)

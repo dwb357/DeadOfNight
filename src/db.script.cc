@@ -3,9 +3,9 @@
 *                                                                         *
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
-*  $Author: dwb $
-*  $Date: 1996/05/19 00:04:33 $
-*  $Revision: 1.5 $
+*  $Author: egreen $
+*  $Date: 1996/06/07 03:08:50 $
+*  $Revision: 1.6 $
 **************************************************************************/
 
 #include "config.h"
@@ -49,7 +49,7 @@ struct trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc);
 
 
 /*
- * this struct needs serious wory, but it'll do until
+ * this struct needs serious work, but it'll do until
  * there are more than one script files to put stuff in
  */
 struct {
