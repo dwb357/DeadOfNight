@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/07/14 02:15:06 $
-*  $Revision: 1.14 $
+*  $Date: 1996/07/24 04:27:12 $
+*  $Revision: 1.15 $
 **************************************************************************/
 
 
@@ -1353,7 +1353,7 @@ int script_driver(game_data *go, struct script_data *script,
 		  struct trigger_data *trig, int mode)
 {
     static int depth = 0;
-    volatile int ret_val = 1;
+    volatile int ret_val = 1, early_return = FALSE;
     struct cmdlist_element *cl;
     char cmd[MAX_INPUT_LENGTH], died[MAX_INPUT_LENGTH + 60], *p;
 
@@ -1427,8 +1427,8 @@ int script_driver(game_data *go, struct script_data *script,
 		else if (!strn_cmp(cmd, "wait ", 5))
 		{
 		    process_wait(go, script, trig, cmd, cl);
-		    depth--;
-		    return ret_val;
+		    early_return = TRUE;
+		    break;
 		}
       
 		else if (!go->cmd_interp(cmd))
@@ -1439,14 +1439,16 @@ int script_driver(game_data *go, struct script_data *script,
     ACTOR_FAILED
     {
 	ring_log(0, died);
-	depth--;
-	return 1;
+	ret_val = 1;
     }
     END_ACTOR;
 
-    free_var_list(TRIG_VARS(trig));
-    TRIG_VARS(trig) = NULL;
-    TRIG_DEPTH(trig) = 0;
+    if (!early_return)
+    {
+	free_var_list(TRIG_VARS(trig));
+	TRIG_VARS(trig) = NULL;
+	TRIG_DEPTH(trig) = 0;
+    }
     
     depth--;
     return ret_val;
