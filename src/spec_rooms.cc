@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1999/01/23 23:16:47 $
-*  $Revision: 1.52 $
+*  $Date: 1999/01/25 02:53:53 $
+*  $Revision: 1.53 $
 */
 #include "config.h"
 
@@ -108,6 +108,8 @@ int pet_shops(room_data* targ, char_data *ch,
 	pet = make_mobile(pet->nr, REAL);
 	GET_EXP(pet) = 0;
 
+	char_to_room(pet, ch->in_room);
+    
 	MakeCharmed(ch, pet);
 
 	if (*pet_name) {
@@ -120,8 +122,6 @@ int pet_shops(room_data* targ, char_data *ch,
 	    ss_free(pet->description);
 	    pet->description = ss_make(buf);
 	}
-    
-	char_to_room(pet, ch->in_room);
     
 	IS_CARRYING_W(pet) = 0;
 	IS_CARRYING_N(pet) = 0;
