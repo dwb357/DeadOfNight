@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 02:00:16 $
-*  $Revision: 1.113 $
+*  $Date: 2002/10/23 06:35:39 $
+*  $Revision: 1.114 $
 */
 
 #include "system.h"
@@ -735,7 +735,7 @@ void create_player(char_data* ch) {
     END;
 
     print_log("%s(%s) New Character",
-              GET_IDENT(ch).c_str(), tmp_desc->hostname.c_str());
+              ch->name.c_str(), tmp_desc->hostname.c_str());
 
     ch->password = pwd;
 
