@@ -29,9 +29,10 @@ while(<>) {
     $base = $_;
     $base =~ s/\n//g;
     $base =~ s/[ \t].*//g;
-    $base = $zones . $base;
 
     if($base !~ /^\#/) {
+	$base = $zones . $base;
+
 	open AREA, $base . ".are" or die $base . ".are: $!\n";
 
 	print $base . ".are";
