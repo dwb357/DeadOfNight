@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/02/25 06:34:10 $
-*  $Revision: 1.163 $
+*  $Date: 2003/03/05 10:35:59 $
+*  $Revision: 1.164 $
  */
 
 
@@ -706,7 +706,7 @@ char_data* ReadPlayer(PlayerDir* pd) {
 		continue;
 	}
 
-	if(NULL != (ch = LoadChar(name, file)))
+	if(NULL == (ch = LoadChar(name, file)))
 	    continue;
 
         char_to_world(ch);
