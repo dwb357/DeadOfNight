@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/08 03:16:28 $
-*  $Revision: 1.199 $
+*  $Date: 1999/06/29 20:43:08 $
+*  $Revision: 1.200 $
 */
 
 #include "config.h"
@@ -580,9 +580,7 @@ int StartFight(char_data* ch, char_data* opp,
     }
     
     // break any charm when combat starts not when something get's hit
-    if(ch->master == opp)
-	stop_follower(opp, FALSE);
-    if(opp->master == ch)
+    if(in_group(ch, opp))
 	stop_follower(opp, FALSE);
 
     if(!ch->fighting)
