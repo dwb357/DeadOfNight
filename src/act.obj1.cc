@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/24 04:22:26 $
-*  $Revision: 1.17 $
+*  $Date: 1998/04/20 19:02:39 $
+*  $Revision: 1.18 $
 ************************************************************************* */
 
 #include "config.h"
@@ -36,8 +36,10 @@
 #include "occur.h"
 #include "vnum.h"
 
-int get(struct char_data *ch, struct obj_data *obj_object, 
-	struct obj_data *sub_object) 
+int get(struct char_data *ch,
+	struct obj_data *obj_object, 
+	struct obj_data *sub_object,
+	bool hide_from_others) 
 {
   if (sub_object) {
     if (!IS_SET(sub_object->value[1], CONT_CLOSED)) {
@@ -47,7 +49,8 @@ int get(struct char_data *ch, struct obj_data *obj_object,
 	obj_from_obj(obj_object);
         obj_to_char(obj_object, ch);
 	act("You get $p from $P.",0,ch,obj_object,sub_object,TO_CHAR);
-	act("$n gets $p from $P.",1,ch,obj_object,sub_object,TO_ROOM);
+	if(!hide_from_others)
+	    act("$n gets $p from $P.",1,ch,obj_object,sub_object,TO_ROOM);
         if(ScanAffects(ch,obj_object))
           act("$p disrupts your stealth...",0,ch,obj_object,0,TO_CHAR);
       } else {
@@ -70,7 +73,8 @@ int get(struct char_data *ch, struct obj_data *obj_object,
       obj_from_room(obj_object);
       obj_to_char(obj_object, ch);
       act("You get $p.", 0, ch, obj_object, 0, TO_CHAR);
-      act("$n gets $p.", 1, ch, obj_object, 0, TO_ROOM);
+      if(!hide_from_others)
+	  act("$n gets $p.", 1, ch, obj_object, 0, TO_ROOM);
       if(ScanAffects(ch, obj_object))
         act("$p disrupts your stealth...", 0,ch,obj_object,0,TO_CHAR);
     }
@@ -98,8 +102,10 @@ int get(struct char_data *ch, struct obj_data *obj_object,
   return 1;
 }
 
-int try_to_get(struct char_data* ch, struct obj_data* obj,
-		   struct obj_data* sub_object)
+int try_to_get(struct char_data* ch,
+	       struct obj_data* obj,
+	       struct obj_data* sub_object,
+	       bool hide_from_others)
 {
   /*
     check for a trap (traps fire often)
@@ -126,7 +132,7 @@ int try_to_get(struct char_data* ch, struct obj_data* obj,
     return FALSE;
   }
 
-  return get(ch, obj, sub_object);
+  return get(ch, obj, sub_object, hide_from_others);
 }
 
 void do_get(struct char_data *ch, char *argument, int cmd)
@@ -187,7 +193,7 @@ void do_get(struct char_data *ch, char *argument, int cmd)
 	    next_obj = obj_object->next_content;
 	    if (CAN_SEE_OBJ(ch,obj_object)) {
 		found = TRUE;
-		fail = try_to_get(ch, obj_object, NULL);
+		fail = try_to_get(ch, obj_object, NULL, false);
 	    }
 	}
 	if (found) {
@@ -216,7 +222,7 @@ void do_get(struct char_data *ch, char *argument, int cmd)
 					     real_roomp(ch->in_room)->contents);
 	    if (obj_object){
 		found = TRUE;
-		if(try_to_get(ch, obj_object, NULL)){
+		if(try_to_get(ch, obj_object, NULL, false)){
 		    if (num > 0) num--;
 		}else{
 		    num = 0;
@@ -253,7 +259,7 @@ void do_get(struct char_data *ch, char *argument, int cmd)
 			/* check for trap (jdb - 11/9) */
 			if(CAN_SEE_OBJ(ch, obj_object)){
 			    found = TRUE;
-			    fail = !try_to_get(ch, obj_object, sub_object);
+			    fail = !try_to_get(ch, obj_object, sub_object, false);
 			}
 		    }
 		}
@@ -307,7 +313,7 @@ void do_get(struct char_data *ch, char *argument, int cmd)
 						     sub_object->contains);
 		    if (obj_object){
 			found = TRUE;
-			if(try_to_get(ch, obj_object, sub_object)){
+			if(try_to_get(ch, obj_object, sub_object, false)){
 			    if(num>0) num--;
 			}else{
 			    fail = TRUE;
@@ -376,14 +382,15 @@ void do_donate(struct char_data *ch, char *argument, int cmd)
     obj_to_room(object, DONATION_ROOM);
 }
 
-bool drop_object(char_data* ch, obj_data* obj)
+bool drop_object(char_data* ch, obj_data* obj, bool hide_from_others)
 {
     if ((! IS_SET(obj->extra_flags, ITEM_NODROP)) ||
 	IS_IMMORTAL(ch)) {
 	if(OccurToObj(obj, ch, occurDrop, 0, NULL))
 	    return false;
 	act("You drop $p.", FALSE, ch, obj, 0, TO_CHAR);
-	act("$n drops $p.", FALSE, ch, obj, 0, TO_ROOM);
+	if(!hide_from_others)
+	    act("$n drops $p.", FALSE, ch, obj, 0, TO_ROOM);
 	obj_from_char(obj);
 	if(obj->type_flag == ITEM_TRASH) {
 	    act("$p disappears with a puff of greasy smoke",
@@ -445,7 +452,7 @@ void do_drop(struct char_data *ch, char *argument, int cmd)
 		    tmp_object;
 		    tmp_object = next_obj) {
 		    next_obj = tmp_object->next_content;
-		    drop_object(ch, tmp_object);
+		    drop_object(ch, tmp_object, false);
 		}
 		if(NODUPLICATES)
 		    do_save(ch, "", 0);
@@ -465,7 +472,7 @@ void do_drop(struct char_data *ch, char *argument, int cmd)
 	    while (num != 0) {
 		tmp_object = get_obj_in_list_vis(ch, arg, ch->carrying);
 		if (tmp_object) {
-		    if(!drop_object(ch, tmp_object))
+		    if(!drop_object(ch, tmp_object, false))
 			num = 0;
 		} else {
 		    if (num > 0)
