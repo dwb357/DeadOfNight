@@ -360,7 +360,7 @@ The Bakery~
   The smell of freshly baked bread accosts you.  In front of you is a
 large case filled with bakery items.
 ~
-0 33384 0
+0 33400 0
 D0
 ~
 ~
@@ -371,7 +371,7 @@ Kranar's Magic Shop~
   Kranar is here faithfully mixing potions.  You've heard that he is as
 old as the stone you stand on and wonder if his skills are still sharp.
 ~
-0 33352 0
+0 33368 0
 D2
 ~
 ~
@@ -477,7 +477,7 @@ The Devil's Brew~
   You've entered the local tavern.  Grab a stool and have a draft while
 you await your fellow clansmen.  To the west is Zifnab's office.
 ~
-0 33352 0
+0 33368 0
 D1
 ~
 ~
@@ -598,6 +598,10 @@ D1
 ~
 ~
 0 0 7636
+D4
+~
+~
+0 0 7707
 S
 #7638
 The Silver Rose~
@@ -605,7 +609,7 @@ The Silver Rose~
 have a brew and a fine meal.  The stairs in the corner would seem to
 promise available beds as well.
 ~
-0 520 0
+0 536 0
 D2
 ~
 ~
@@ -799,7 +803,7 @@ you could buy a spell from him.  There is a large sign to his customers
 on the wall.
 
 ~
-0 33352 0
+0 33368 0
 D0
 ~
 ~
@@ -1588,7 +1592,7 @@ man.   As the warrior monk leaps over the counter to give you a warm hug,
 he yells, "How ya doin?!".  You wonder how such a freak could get a job
 in the hall.  It must be one of Bannor's family members.
 ~
-0 584 0
+0 600 0
 D3
 ~
 ~
@@ -1602,6 +1606,10 @@ foamy carpet, which seems to absorb sound as it is emitted.  To the east
 you see a healing room, while the Guild Cleric rests to the west.
 ~
 0 584 0
+D0
+~
+~
+0 0 7701
 D1
 ~
 ~
@@ -1692,6 +1700,8 @@ rune runes~
 The meaning of the runes becomes obvious as you inspect them.  This place
 will survive even the moon striking the Earth.
 ~
+P
+room_saver
 S
 #7696
 Moonlight Inn~
@@ -1730,7 +1740,7 @@ coffee.  You quickly realize that this must be another of Bannors family.
 After all, who else would work these hours?  Well, only the insane, you
 suppose.
 ~
-0 584 0
+0 600 0
 D0
 ~
 ~
@@ -1755,6 +1765,120 @@ reach over, and pull you up into the craft.  Happy to be out of the
 water, you smile inwardly.
 ~
 0 576 -1 6 4780 1 1
+S
+#7701
+Meeting Room~
+This room is made of the same glowing materials as the hallways.  To the
+south is a passage, leading to the healing, and the clerics rooms.  The
+office of Calibos lies immediately to the west.  To the north is the
+passage to the mages room, and the holding floor, while a store lies to
+the east.  In the center of the room is a bulletin board, which contains
+the clan rules, and through which clan members may keep in contact.
+~
+0 584 0
+D0
+~
+~
+0 0 7704
+D1
+~
+~
+0 0 7703
+D2
+~
+~
+0 0 7689
+D3
+~
+~
+0 0 7702
+S
+#7702
+Calibos' Office~
+Here is where Calibos does his work.  There is a large teak desk with
+delicately carved animals on the front.  There is another board here,
+which is specifically for grievances against the clan, or clan members in
+particular.  The room is tastefully decorated, with Turkish carpets, and
+other items collected from around the world.
+~
+0 584 0
+D1
+~
+~
+0 0 7701
+S
+#7703
+The Clan Store~
+Here, clan members, or others who get by the guards, may purchase
+supplies for the dangerous road ahead.  ReTa'cha the storekeeper informs
+you that 'list' will tell you the items for sale, and to purchase an
+item, one must type 'buy <item name>'.
+~
+0 600 0
+D3
+~
+~
+0 0 7701
+S
+#7704
+North Hallway~
+This hallway leads to the mercenary mage to the west, and the holding
+room to the east.  The way south leads back into the meeting room.
+~
+0 584 0
+D1
+~
+~
+0 0 7706
+D2
+~
+~
+0 0 7701
+D3
+~
+~
+0 0 7705
+S
+#7705
+Mercenary Mage~
+In this room, the white mage Tim will cast spells to aid you on the
+trials ahead.  To the east lies the northern hallway.
+~
+0 584 0
+D1
+~
+~
+0 0 7704
+S
+#7706
+Holding Room~
+Here, clan members may leave items for the clans use, and any item left
+here is free for anyone who wants it.  I encourage you to leave helpful
+things for newbies.  No harmful items will be left here, the penalty for
+doing so is posted on the board.  To the west lies the north hallway.
+~
+0 584 0
+D3
+~
+~
+0 0 7704
+S
+#7707
+Talan's Shop of All that is Magical~
+Stepping into this brightly lit shop, you see an incredible display of
+unusual items.  Elaborate displays of glass decanters connected by slim
+glass piping simmer and glow, throwing rainbows onto the walls, and other
+displays in the room.  Jars with questionable contents line the walls,
+neatly labeled in an ornate foreign script.  It takes a moment for you to
+see the actual counter where business would be transacted.  An assuming
+young man with thick glasses stands behind the counter, pen upraised over
+a clean piece of parchment.
+~
+0 632 0
+D5
+~
+~
+0 0 7637
 S
 #MOBILES
 #7600
@@ -2125,6 +2249,22 @@ incredibly hyperactive.
 7 7 1
 P
 receptionist
+#7627
+solarian talan shopkeeper~
+Talan~
+An assuming young man concentrates intently on finishing the scroll.
+~
+A dark young man with tightly curled black hair eyes you suspiciously. 
+You can almost see him counting his inventory.
+~
+74 0 1000 A 1
+20 1 1 20d8+241 2d8+11
+-1 1250 25000 1
+7 7 1
+P
+generic_mage
+P
+shop_keeper
 #7661
 black hand thief guard~
 A Thief Guard~
@@ -2770,7 +2910,7 @@ use~
 24 24 0 2
 1000000 1 1
 #7653
-solarian red cross healing potion~
+potion heal solarian red cross~
 a potion of healing~
 A small potion with a red cross upon its side is here.
 ~
@@ -2779,7 +2919,7 @@ use~
 40 28 0 0
 1 10000 500
 #7654
-solarian greenish refresh potion~
+potion refresh solarian greenish~
 a greenish potion~
 A greenish potion lies here.
 ~
@@ -2788,14 +2928,14 @@ use~
 20 85 0 0
 1 6500 0
 #7655
-solarian silver blue true sight potion~
+potion true sight solarian silver blue~
 a silver-blue potion~
 A silver-blue potion lies here, collecting dust.
 ~
 use~
 10 0 16385 0
 20 94 0 0
-1 6800 0
+1 35000 0
 #7656
 lunarians coffee jug~
 jug of coffee~
@@ -2805,6 +2945,78 @@ use~
 17 0 1 0
 2 2 1 0
 10 150 0
+#7657
+thugs bulletin board~
+bulletin board~
+This board is made of the same materials as the walls and floors.  In
+fact, you cannot tell where one begins, and the other ends.  On it, you
+can write a note to the general clan population.
+~
+~
+24 0 0 0
+0 0 0 0
+10000 0 0
+P
+board
+#7658
+thugs complaint board~
+complaint board~
+This board is made of mahogany.  On it you can 'write <message title>' to
+leave me any problems/suggestions you have for the clan.
+~
+~
+24 0 0 0
+0 0 0 0
+10000 0 0
+P
+board
+#7659
+potion sanctuary sanc solarian glowing white~
+a glowing white potion~
+A small glowing white potion lies here.
+~
+~
+10 81 16385 0
+20 36 0 0
+1 37500 0
+#7660
+potion fly solarian cloudy blue~
+a cloudy blue potion~
+A cloudy-blue potion sits here, collecting dust.
+~
+~
+10 81 16385 0
+20 69 0 0
+1 8500 0
+#7661
+potion strength solarian red deep~
+a deep red potion~
+Beneath the dust, a deep red potion lies.
+~
+~
+10 81 16385 0
+20 39 0 0
+1 8500 0
+#7662
+potion invisibility solarian clear viscous~
+a clear, viscous potion~
+A clear, viscous potion lies here in a small glass container.
+~
+~
+10 81 16385 0
+20 69 0 0
+1 8500 0
+#7663
+scroll identify clans greyish~
+a greyish piece of parchment~
+A greyish scroll lies here in the dust.
+~
+~
+2 65616 1 0
+50 53 0 0
+1 4603 0
+L
+1
 #ZONE
 #1
 Clan Halls~
@@ -2823,15 +3035,16 @@ M 0 7620 2 7681		; fake guard
 M 0 7600 2 7678		; guard
 M 0 7600 2 7678		; clan guard
 M 0 7601 1 7637		; banfiz
-G 1 7653 25 7601	; heal potion
-G 2 7654 25 7601	; refresh potion
-G 3 7655 25 7601	; true sight potion
-*G 4
-*G 5
-*G 6
-*G 7
-*G 8
-*G 9
+M 0 7627 1 7707		; talan shopkeeper
+G 1 7653 25		; heal potion
+G 2 7654 25 		; refresh potion
+G 3 7655 25		; true sight potion
+G 4 7659 25		; sanc potion
+G 5 7660 1000		; fly potion
+G 6 7661 25		; strength potion
+G 7 7662 1000		; invis potion
+G 8 7663 1000		; identify scroll
+G 9 7617 1000		; recall scroll
 M 0 7602 1 7638		; tavern keeper
 G 1 7605 1000 7052	; ale
 G 2 7622 1000 7052	; pint
@@ -2899,6 +3112,8 @@ D 0 7659 0 1		; to secret closed
 * thugs
 D 0 7684 5 1		; to hall closed
 D 0 7665 4 1		; from hall closed
+O 0 7657 1 7701		; bulletin board
+O 0 7658 1 7702		; complaint board
 * black hand
 D 0 7661 4 1		; from hall closed
 O 0 7639 1 7664		; black hand board
@@ -3137,3 +3352,32 @@ Thank you, come again!~
 9
 21
 24
+#7627
+7659
+7654
+7653
+7655
+7660
+1.5
+0.5
+2
+10
+4
+0
+0
+I'm sorry, but I haven't got that in stock.~
+You need to have the item to sell it to me!~
+I'm not interested in that, sorry.~
+I'd love to add that to my collection, but I'm flat broke...~
+I do need to be payed for my goods!~
+Thank you for your patronage, please come again!~
+Thank you for your patronage, please come again!~
+0
+0
+7627
+0
+7707
+8
+20
+0
+0
