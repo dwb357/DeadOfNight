@@ -28,12 +28,6 @@ create CGuild
 	entry		15
 end
 create CGuild
-	number		6
-	name		"Natural Order"
-	master		"Essex"
-	entry		15
-end
-create CGuild
 	number		8
 	name		"BlOoDMaGeS"
 	master		"Venek"
@@ -42,7 +36,7 @@ end
 create CGuild
 	number		9
 	name		"T.H.U.G.S."
-	master		"Calibos"
+	master		"Thea"
 	entry		15
 	level		7
 	enlist		6
@@ -78,12 +72,6 @@ create CGuild
 	entry	15
 end
 create CGuild
-	number	16
-	name	"Solamnia"
-	master	"Paladine"
-	entry	15
-end
-create CGuild
 	number		17
 	name		"Watchers"
 	master		"Omega"
@@ -95,4 +83,15 @@ create CGuild
 	master		"Gionatello"
 	entry		35
 end
-
+create CGuild
+	number		19
+	name		"Wanderers"
+	master		"Valasar"
+	entry		15
+end
+create CGuild
+	number		20
+	name		"Natural Order"
+	master		"Hellion"
+	entry		15
+end
