@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/06/07 02:07:40 $
-*  $Revision: 1.44 $
+*  $Date: 1997/06/09 23:27:07 $
+*  $Revision: 1.45 $
  */
 
 #include "config.h"
@@ -1101,8 +1101,6 @@ void char_data::CopyFields(char_data* ch)
 	
 	*dest = n;
 	dest = &n->next;
-
-	n->extra = 0;
     }
     *dest = 0;
 }

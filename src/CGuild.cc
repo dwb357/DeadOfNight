@@ -33,6 +33,18 @@ CGuild* CGuild::FindGuild(char_data* ch)
     return guild;
 }
 
+CGuild* CGuild::FindGuild(const char* name)
+{
+    CGuild*	guild;
+    
+    for(guild = gGuildList ; 
+	guild && !is_abbrev(name, ss_data(guild->name)) ;
+	guild = guild->next)
+	;
+    
+    return guild;
+}
+
 void CGuild::Init(void)
 {
     fstream		stream("guilds", ios::in);

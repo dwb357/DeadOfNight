@@ -13,6 +13,7 @@ enum OccurType
     occurCreate,		// created
     occurDelete,		// deleted
     occurHuh,			// undefined command
+    occurInit,			// one-time initialization
 
 /* room specific selectors */
     occurEnter,			// somebody entered the room
@@ -44,6 +45,7 @@ enum InterestType
     interestCreate = 1 << occurCreate,
     interestDelete = 1 << occurDelete,
     interestHuh = 1 << occurHuh,
+    interestInit = 1 << occurInit,
 
 /* room specific selectors */
     interestEnter = 1 << occurEnter,

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/20 22:42:55 $
-*  $Revision: 1.40 $
+*  $Date: 1997/06/21 01:15:43 $
+*  $Revision: 1.41 $
 **************************************************************************/
 
 #include "config.h"
@@ -57,7 +57,7 @@ mob_proc_associations[] =
     MAKE_PROC(air_elemental, interestCombat),
     MAKE_PROC(astral_pool, interestCommand),
     MAKE_PROC(blink, interestCombat),
-    MAKE_PROC(blocker, interestCommand),
+    MAKE_PROC(blocker, interestCommand | interestInit),
     MAKE_PROC(bounty_hunter, interestIdle),
     MAKE_PROC(BreathWeapon, interestCombat | interestFume),
     MAKE_PROC(CarrionCrawler, interestCombat | interestFume),
@@ -244,9 +244,11 @@ int AddMobProc(struct char_data* mob, const char* name)
 {
     SpecialProc*	it;
     proc_assoc*		assoc;
-    
+    char		proc[80];
+
+    name = one_argument(name, proc);
     assoc = ProcByName((proc_assoc*) mob_proc_associations,
-		       mob_proc_count, name);
+		       mob_proc_count, proc);
     if(assoc == 0)
 	return 0;
     
@@ -259,6 +261,9 @@ int AddMobProc(struct char_data* mob, const char* name)
     
     mob->specials = it;
 
+    if(it->interest & interestInit)
+	((MobOccurHandler) it->proc)(mob, NULL, occurInit, 0, name, it);
+
     /* make sure the idle time bit is set correctly */
     REMOVE_BIT(mob->mob_act, ACT_IDLE);
     for(it = mob->specials ; it ; it = it->next)
@@ -267,7 +272,7 @@ int AddMobProc(struct char_data* mob, const char* name)
 	    SET_BIT(mob->mob_act, ACT_IDLE);
 	    break;
 	}
-    
+
     return 1;
 }
 
@@ -275,9 +280,12 @@ int AddObjProc(struct obj_data* obj, const char* name)
 {
     SpecialProc*	it;
     proc_assoc*		assoc;
-    
+    char		proc[80];
+
+    name = one_argument(name, proc);
+
     assoc = ProcByName((proc_assoc*) obj_proc_associations, 
-		       obj_proc_count, name);
+		       obj_proc_count, proc);
     if(assoc == 0)
 	return 0;
     
@@ -290,6 +298,9 @@ int AddObjProc(struct obj_data* obj, const char* name)
 	    
     obj->specials = it;
 
+    if(it->interest & interestInit)
+	((ObjOccurHandler) it->proc)(obj, NULL, occurInit, 0, name, it);
+
     return 1;
 }
 
@@ -298,9 +309,12 @@ int AddRoomProc(struct room_data* room, const char* name)
 {
     SpecialProc*	it;
     proc_assoc*		assoc;
-    
+    char		proc[80];
+
+    name = one_argument(name, proc);
+
     assoc = ProcByName((proc_assoc*) room_proc_associations,
-		       room_proc_count, name);
+		       room_proc_count, proc);
     if(assoc == 0)
 	return 0;
     
@@ -312,6 +326,9 @@ int AddRoomProc(struct room_data* room, const char* name)
     it->interest = assoc->interest;
 	    
     room->specials = it;
+
+    if(it->interest & interestInit)
+	((RoomOccurHandler) it->proc)(room, NULL, occurInit, 0, name, it);
 
     return 1;
 }

@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1996/02/24 08:44:43 $
-*  $Revision: 1.4 $
+*  $Date: 1997/06/24 00:48:04 $
+*  $Revision: 1.5.6.1 $
 */
 
 typedef int (*block_proc)(struct char_data *c, struct char_data *v);

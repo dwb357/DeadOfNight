@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/12/19 05:49:15 $
-*  $Revision: 1.13 $
+*  $Date: 1997/06/22 06:06:25 $
+*  $Revision: 1.14.2.1 $
 */
 
 #ifndef CONSTANTS_H
@@ -89,5 +89,6 @@ extern const char *tel_types[];
 extern const char *contain_bits[];
 extern const char* moon_stages[];
 extern const char* instrument_types[];
+extern const long damage_immunities[];
 
 #endif

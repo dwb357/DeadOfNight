@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1997/05/20 01:23:57 $
-#  $Revision: 1.43 $
+#  $Date: 1997/06/24 00:48:04 $
+#  $Revision: 1.44.2.1 $
 #
 
 C = cc
@@ -171,7 +171,6 @@ HDRS =	\
 	actor.h \
 	area.h \
 	array.h \
-	block.h \
 	board.h \
 	casino.h \
 	channels.h \

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/02 19:20:45 $
-*  $Revision: 1.94 $
+*  $Date: 1997/06/09 23:27:07 $
+*  $Revision: 1.95 $
 */
 
 #include "config.h"
@@ -60,7 +60,7 @@ int Getw_type(struct obj_data *wielded);
 void MakeScrap( struct char_data *ch, struct obj_data *obj, int dam_type);
 int WeaponSpell(struct char_data *c, struct char_data *v,
 		 int type, struct obj_data* w);
-int DamagedByAttack( struct obj_data *i, int dam_type);
+int DamagedByAttack(struct char_data* ch, struct obj_data *i, int dam_type);
 int DamageItem(struct char_data *ch, struct obj_data *o, int num);
 int GetItemDamageType(int type);
 void FireShieldCheck(struct char_data* ch, struct char_data* v,
@@ -2816,27 +2816,19 @@ int PreProcDam(struct char_data *ch, int type, int dam)
 
 int DamageOneItem( struct char_data *ch, int dam_type, struct obj_data *obj)
 {
-  int num;
+    int num;
   
-  num = DamagedByAttack(obj, dam_type);
-  if (num != 0) {
-    print_ch(ch, "%s is %s.\n\r",OBJ_SHORT(obj), 
-	    ItemDamType[dam_type-1]);
-    if (num == -1) {  /* destroy object*/
-
-#if 0
-      if (!ItemSave(obj, dam_type))
-#endif
-	  return(TRUE);
-
-
-    } else {   /* "damage item"  (armor), (weapon) */
-      if (DamageItem(ch, obj, num)) {
-	return(TRUE);
-      }
+    num = DamagedByAttack(ch, obj, dam_type);
+    if (num != 0) 
+    {
+	print_ch(ch, "%s is %s.\n\r",OBJ_SHORT(obj), 
+		 ItemDamType[dam_type-1]);
+	if (num == -1)		/* destroy object*/
+	    return(TRUE);
+	else if (DamageItem(ch, obj, num))
+	    return(TRUE);
     }
-  }
-  return(FALSE);
+    return(FALSE);
   
 }
 
@@ -2938,58 +2930,71 @@ int DamageItem(struct char_data *ch, struct obj_data *o, int num)
   return(FALSE);
 }
 
-int ItemSave( struct obj_data *i, int dam_type) 
+int ItemSave(struct char_data* ch, struct obj_data *i, int dam_type) 
 {
-  int num, j;
+    int num, j, tries;
 
-  if (IS_OBJ_STAT(i,ITEM_BRITTLE)) {
-    return(FALSE);
-  }
-  
-  num = number(1,20);
-  if (num <= 1) return(FALSE);
-  if (num >= 20) return(TRUE);
-  
-  for(j=0; j<MAX_OBJ_AFFECT; j++)
-    if ((i->affected[j].location == APPLY_SAVING_SPELL) || 
-	(i->affected[j].location == APPLY_SAVE_ALL)) {
-      num -= i->affected[j].modifier;
+    if(IsImmune(ch, damage_immunities[dam_type]))
+	return TRUE;
+
+    if (IS_OBJ_STAT(i,ITEM_BRITTLE)) {
+	return(FALSE);
     }
-  if (i->affected[j].location != APPLY_NONE) {
-    num += 1;
-  }
-  if (i->affected[j].location == APPLY_HITROLL) {
-    num += i->affected[j].modifier;
-  }
   
-  if (ITEM_TYPE(i) != ITEM_ARMOR)
-    num += 1;
+    tries = 1;
+    if(IsResist(ch, damage_immunities[dam_type]))
+	tries++;
+#if 0
+    if(IsSusc(ch, damage_immunities[dam_type]))
+	tries--;
+#endif
+
+    while(tries-- > 0) {
+	num = number(1,20);
+
+	if (num <= 1) continue;
+	if (num >= 20) return(TRUE);
   
-  if (num <= 1) return(FALSE);
-  if (num >= 20) return(TRUE);
+	for(j=0; j<MAX_OBJ_AFFECT; j++)
+	    if ((i->affected[j].location == APPLY_SAVING_SPELL) || 
+		(i->affected[j].location == APPLY_SAVE_ALL)) {
+		num -= i->affected[j].modifier;
+	    }
+	if (i->affected[j].location != APPLY_NONE) {
+	    num += 1;
+	}
+	if (i->affected[j].location == APPLY_HITROLL) {
+	    num += i->affected[j].modifier;
+	}
   
-  if (num >= ItemSaveThrows[(int)GET_ITEM_TYPE(i)-1][dam_type-1]) {
-    return(TRUE);
-  } else {
-    return(FALSE);
-  }
+	if (ITEM_TYPE(i) != ITEM_ARMOR)
+	    num += 1;
+  
+	if (num <= 1) continue;
+	if (num >= 20) return(TRUE);
+  
+	if (num >= ItemSaveThrows[(int)GET_ITEM_TYPE(i)-1][dam_type-1])
+	    return(TRUE);
+    }
+
+    return FALSE;
 }
 
 
 
-int DamagedByAttack( struct obj_data *i, int dam_type)
+int DamagedByAttack(struct char_data* ch, struct obj_data *i, int dam_type)
 {
   int num = 0;
   
   if ((ITEM_TYPE(i) == ITEM_ARMOR) || (ITEM_TYPE(i) == ITEM_WEAPON)){
-    while (!ItemSave(i,dam_type)) {
+    while (!ItemSave(ch, i, dam_type)) {
       num+=1;
       if (num > 75)
 	return(num);  /* 10+ ac points = !destroyed */ 
     }
     return(num);
   } else {
-    if (ItemSave(i, dam_type)) {
+    if (ItemSave(ch, i, dam_type)) {
       return(0);
     } else {
       return(-1);
@@ -3076,7 +3081,7 @@ void DamageStuff(struct char_data *v, int type, int dam)
   else
   {
     dam_type = GetItemDamageType(type);
-    if (dam_type) {
+    if (dam_type && !IsImmune(v, damage_immunities[dam_type])) {
       DamageAllStuff(v, dam_type);
     }
   }

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/25 03:49:17 $
-*  $Revision: 1.44 $
+*  $Date: 1997/06/22 06:06:25 $
+*  $Revision: 1.45.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1366,3 +1366,13 @@ const char* instrument_types[] =
     "PIANO",
     "\n"
     };
+
+const long damage_immunities[] =
+{
+    0,
+    IMM_FIRE,
+    IMM_COLD,
+    IMM_ELEC,
+    IMM_BLUNT,
+    IMM_ACID
+};

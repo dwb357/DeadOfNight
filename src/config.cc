@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/06/09 00:29:43 $
-*  $Revision: 1.21 $
+*  $Date: 1997/06/20 22:42:54 $
+*  $Revision: 1.22 $
  */
 
 #include "system.h"
@@ -71,7 +71,7 @@ int HIGH_LOG_ALL	= 8;
 ## how to deal with damage for M_immune (immunity)
 ## alternatives are (0) or (dam / 4)
 */
-int USE_real_immunity	= 0;
+int USE_real_immunity	= 1;
 
 int IMMUNE_DAMAGE(int dam)
 {
