@@ -1,5 +1,5 @@
 			       Vampires
-			       11/19/98
+			       12/27/98
 			    David W. Berry
 
   Vampires on the Dead of Night will follow the more or less
@@ -62,9 +62,11 @@ Bleed - The vampire sucks the blood from his target.  This is
   small and proportional to the level of the vampire (level d3?)
   Success of a bleed attack against a non-controlled target is
   determined by a level based skill roll.  A successful bleed will
-  increase the vampires food and drink by 1 per 2 hps drained.
-  Vampires gain no sustenence from normal food or beverages and must
-  bleed to satisfy hunger and thirst.
+  increase the vampires food and drink by 1, providing sustenance for
+  1 hour.  Vampires gain no sustenence from normal food or beverages and must
+  bleed to satisfy hunger and thirst.  Low level vamps can bleed
+  corpses but have it has significantly less affect than bleeding a
+  live victim.
 
 
 			  Racial Limitations
@@ -90,7 +92,8 @@ resurrection - A vampire is undead and hence turns to dust when
   killed.  As dust cannot be resurrected, neither can a vampire.
 
 healing magics - Vampires being creatures of evil and darkness get
-  half the normal benefit from healing magics and spells.
+  half the normal benefit from healing magics and spells.  Actually,
+  this is a generic attribute of all undead now.
 
 food and water - As mentioned above, vampires gain no sustenence from
   normal food and beverages and must drink the blood of a victim
