@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:37 $
-*  $Revision: 1.41.2.1 $
+*  $Date: 1999/12/08 08:57:18 $
+*  $Revision: 1.42 $
 */
 #include "config.h"
 
@@ -981,7 +981,7 @@ void christen_weapon(struct char_data *ch, const char* args)
 
     // make sure they made it
     if(!IS_SET(weapon->extra_flags, ITEM_PLAYER_MADE) ||
-       weapon->loader == real_character(ch)->name)
+       weapon->loader != real_character(ch)->name)
     {
 	send_to_char("You can only christen weapons you made.\n\r", ch);
 	return;
