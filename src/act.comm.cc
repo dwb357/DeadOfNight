@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:27 $
-*  $Revision: 1.20.2.1 $
+*  $Date: 1999/12/08 08:57:10 $
+*  $Revision: 1.21 $
  ************************************************************************* */
 
 #include "config.h"
@@ -353,7 +353,7 @@ void do_write(COMMAND_ARGS)
 	act("$p is no good for writing with.",FALSE,ch,pen,0,TO_CHAR);
     } else if (paper->type_flag != ITEM_NOTE)    {
 	act("You can't write on $p.", FALSE, ch, paper, 0, TO_CHAR);
-    } else if (paper->action_description.length()) {
+    } else if (paper->action_description) {
 	send_to_char("There's something written on it already.\n\r", ch);
 	return;
     } else {
