@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/16 02:37:03 $
-*  $Revision: 1.18 $
+*  $Date: 1998/07/16 03:29:47 $
+*  $Revision: 1.19 $
 */
 
 #include "config.h"
@@ -489,7 +489,12 @@ bool Board::check_limits(char_data* ch, int min)
 	return 1;
 
     if(mGuild)
-	level = (ch->guild == mGuild) ? ch->guild_level : 0;
+    {
+	if(GET_TRUST(ch))
+	    level = min;
+	else
+	    level = (ch->guild == mGuild) ? ch->guild_level : 0;
+    }
     else
 	level = GET_TRUST(ch);
 
