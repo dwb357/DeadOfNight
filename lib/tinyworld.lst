@@ -161,6 +161,7 @@ Plane_of_earth			17025-17149
 #Unallocated			17150-28999
 quest_zone			29000-29999
 #Clan Halls			30000-30999
+Clan_Haven                      30200-30299
 Clan_Martyr                     30300-30399
 Clan_Amazons			30400-30499
 #Clan_Watchers			30500-30599
