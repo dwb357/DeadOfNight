@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/01/02 02:44:35 $
-*  $Revision: 1.28 $
+*  $Date: 1997/01/16 03:41:17 $
+*  $Revision: 1.29 $
 ************************************************************************* */
 
 #include "config.h"
@@ -216,6 +216,14 @@ void do_quit(struct char_data *ch, char *argument, int cmd)
 	return;
     }
   
+    if(strcmp(argument, "yes"))
+    {
+	send_to_char("You might really want to rent at an inn.\n\r"
+		     "Use \"quit yes\" to quit and drop everything.\n\r",
+		     ch);
+	return;
+    }
+    
     act("Goodbye, friend.. Come back soon!", FALSE, ch, 0, 0, TO_CHAR);
     act("$n has left the game.", TRUE, ch,0,0,TO_ROOM);
 
