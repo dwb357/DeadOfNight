@@ -95,7 +95,7 @@ private:
 void Usage(void)
 {
     cerr << "usage: " << program_name << 
-	" [-o<ms>] [-m<ms>] [-r<ms>] [-s] [-z] [-v] <basename>\n";
+	" [-o<ms>] [-m<ms>] [-r<ms>] [-a<ms>] [-s] [-z] [-v] <basename>\n";
     cerr << "\twhere <ms> is: <to>[:<from_start>:<from_end]\n";
     exit(1);
 }
