@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:39 $
-*  $Revision: 1.85 $
+*  $Date: 2002/12/12 13:30:45 $
+*  $Revision: 1.86 $
 */
 
 #include "system.h"
@@ -39,6 +39,7 @@
 #include "utils.h"
 #include "periodic.h"
 #include "CGuild.h"
+#include "CGuildMember.h"
 
 /*
  * auto and default rent rates
@@ -134,6 +135,8 @@ cleanup:
     ch->hit = hit;
     ch->move = move;
     ch->mana = mana;
+
+    add_char_to_clan_member_list(ch);
 
     if(status)
         return status;

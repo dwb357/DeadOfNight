@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/12 13:30:43 $
-*  $Revision: 1.60 $
+*  $Author: dwb $
+*  $Date: 2003/02/11 05:57:19 $
+*  $Revision: 1.61 $
 */
 
 #include "system.h"
@@ -260,7 +260,7 @@ spell_info* spell_info::SpellByNumber(int iNumber) {
 
 void StartVampire(char_data* rp) {}
 
-void die(char_data* ch) {}
+//void die(char_data* ch, bool b) {}
 
 void SET_POS(char_data* ch, int pos) {
     ch->position = pos;

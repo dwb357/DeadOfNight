@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/12/09 16:59:28 $
-*  $Revision: 1.188 $
+*  $Date: 2002/12/12 13:30:39 $
+*  $Revision: 1.189 $
  ***************************************************************************/
 
 #include "system.h"
@@ -57,6 +57,7 @@
 #include <sys/time.h>
 #include "weather.h"
 #include "CGuild.h"
+#include "CGuildMember.h"
 #include "util_num.h"
 
 /* intern functions */
@@ -2772,6 +2773,7 @@ void delete_player(const char* name, char_data* ch) {
 
         remove_char_from_legend_list(ch);
         remove_char_from_hero_list(ch);
+        remove_char_from_clan_member_list(ch);
         extract_char(ch);
     }
 }

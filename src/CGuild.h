@@ -5,8 +5,8 @@
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:34 $
-*  $Revision: 1.24 $
+*  $Date: 2002/12/12 13:30:38 $
+*  $Revision: 1.25 $
  */
 
 #include "sstring.h"
@@ -70,6 +70,7 @@ public:
 
     // execute the "clan" command
     void		DoCommand(COMMAND_ARGS);
+    void		DoList(char_data* ch, const char* argument);
     void		DoEnlist(char_data* ch, const char* argument);
     void		DoEject(char_data* ch, const char* argument);
     void		DoResign(char_data* ch, const char* argument);
