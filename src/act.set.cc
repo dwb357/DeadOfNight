@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/23 05:48:11 $
-*  $Revision: 1.56 $
+*  $Date: 2002/10/23 05:58:39 $
+*  $Revision: 1.57 $
 */
 
 #include "system.h"
@@ -293,149 +293,144 @@ static void set_variable(char_data* ch,
 
     switch(var->type) {
     case vtString: {
-            char**	ptr = &(vict->*var->offset.mStr);
-            if(*ptr)
-                delete[] *ptr;
-            *ptr = str_dup(arg);
-        }
+	char**	ptr = &(vict->*var->offset.mStr);
+	if(*ptr)
+	    delete[] *ptr;
+	*ptr = str_dup(arg);
+    }
         break;
 
     case vtSString: {
-            if( ch == vict && IS_SET(vict->flags, PLR_NOTITLE ) &&
-                    GET_TRUST(vict) == 0 )
-                print_ch(vict, "You don't seem able to do that anymore.\n\r" );
-            else {
-                sstring_t* ptr = &(vict->*var->offset.mSStr);
-                *ptr = arg;
-            }
-        }
+	sstring_t* ptr = &(vict->*var->offset.mSStr);
+	*ptr = arg;
+    }
         break;
 
     case vtWord: {
-            word	val = atoi(arg);
-            word*	ptr = &(vict->*var->offset.mWord);
+	word	val = atoi(arg);
+	word*	ptr = &(vict->*var->offset.mWord);
 
-            if((var->max && val > var->max) ||
-                    (var->min && val < var->min)) {
-                if(var->max && var->min)
-                    print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
-                             (const char*) var->name, var->min, var->max);
-                else if(var->max)
-                    print_ch(ch, "%s must be less than %d.\n\r",
-                             (const char*) var->name, var->max);
-                else
-                    print_ch(ch, "%s must be greater than %d.\n\r",
-                             (const char*) var->name, var->max);
-                return;
-            }
+	if((var->max && val > var->max) ||
+	   (var->min && val < var->min)) {
+	    if(var->max && var->min)
+		print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
+			 (const char*) var->name, var->min, var->max);
+	    else if(var->max)
+		print_ch(ch, "%s must be less than %d.\n\r",
+			 (const char*) var->name, var->max);
+	    else
+		print_ch(ch, "%s must be greater than %d.\n\r",
+			 (const char*) var->name, var->max);
+	    return;
+	}
 
-            *ptr = val;
-        }
+	*ptr = val;
+    }
         break;
 
     case vtDWord: {
-            dword*	ptr = &(vict->*var->offset.mDWord);
-            dword	val = atoi(arg);
+	dword*	ptr = &(vict->*var->offset.mDWord);
+	dword	val = atoi(arg);
 
-            if((var->max && val > var->max) ||
-                    (var->min && val < var->min)) {
-                if(var->max && var->min)
-                    print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
-                             (const char*) var->name, var->min, var->max);
-                else if(var->max)
-                    print_ch(ch, "%s must be less than %d.\n\r",
-                             (const char*) var->name, var->max);
-                else
-                    print_ch(ch, "%s must be greater than %d.\n\r",
-                             (const char*) var->name, var->max);
-                return;
-            }
+	if((var->max && val > var->max) ||
+	   (var->min && val < var->min)) {
+	    if(var->max && var->min)
+		print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
+			 (const char*) var->name, var->min, var->max);
+	    else if(var->max)
+		print_ch(ch, "%s must be less than %d.\n\r",
+			 (const char*) var->name, var->max);
+	    else
+		print_ch(ch, "%s must be greater than %d.\n\r",
+			 (const char*) var->name, var->max);
+	    return;
+	}
 
-            *ptr = val;
-        }
+	*ptr = val;
+    }
         break;
 
     case vtFlag: {
-            FLAGS*	ptr = &(vict->*var->offset.mFlags);
+	FLAGS*	ptr = &(vict->*var->offset.mFlags);
 
-            if(!strcmp(arg, "off"))
-                *ptr &= ~var->extra;
-            else if(!strcmp(arg, "on"))
-                *ptr |= var->extra;
-            else
-                send_to_char("argument must be \"on\" or \"off\"\n\r", ch);
-        }
+	if(!strcmp(arg, "off"))
+	    *ptr &= ~var->extra;
+	else if(!strcmp(arg, "on"))
+	    *ptr |= var->extra;
+	else
+	    send_to_char("argument must be \"on\" or \"off\"\n\r", ch);
+    }
         break;
 
     case vtByte: {
-            byte*	ptr = &(vict->*var->offset.mByte);
-            byte	val = atoi(arg);
+	byte*	ptr = &(vict->*var->offset.mByte);
+	byte	val = atoi(arg);
 
-            if((var->max && val > var->max) ||
-                    (var->min && val < var->min)) {
-                if(var->max && var->min)
-                    print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
-                             (const char*) var->name, var->min, var->max);
-                else if(var->max)
-                    print_ch(ch, "%s must be less than %d.\n\r",
-                             (const char*) var->name, var->max);
-                else
-                    print_ch(ch, "%s must be greater than %d.\n\r",
-                             (const char*) var->name, var->max);
-                return;
-            }
+	if((var->max && val > var->max) ||
+	   (var->min && val < var->min)) {
+	    if(var->max && var->min)
+		print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
+			 (const char*) var->name, var->min, var->max);
+	    else if(var->max)
+		print_ch(ch, "%s must be less than %d.\n\r",
+			 (const char*) var->name, var->max);
+	    else
+		print_ch(ch, "%s must be greater than %d.\n\r",
+			 (const char*) var->name, var->max);
+	    return;
+	}
 
-            *ptr = val;
-        }
+	*ptr = val;
+    }
         break;
 
     case vtAbil: {
-            char_ability_data*	ptr2 = &(vict->*var->offset.mAbil);
-            byte	val = atoi(arg);
-            byte* ptr;
-            switch(var->extra) {
-            case APPLY_STR: {
-                    ptr=&ptr2->str;
-                }
-                break;
-            case APPLY_INT: {
-                    ptr=&ptr2->intel;
-                }
-                break;
-            case APPLY_WIS: {
-                    ptr=&ptr2->wis;
-                }
-                break;
-            case APPLY_DEX: {
-                    ptr=&ptr2->dex;
-                }
-                break;
-            case APPLY_CON: {
-                    ptr=&ptr2->con;
-                }
-                break;
-            default: {
-                    print_log("Invalid ability field accessed.");
-                    return;
-                }
-            }
+	char_ability_data*	ptr2 = &(vict->*var->offset.mAbil);
+	byte	val = atoi(arg);
+	byte* ptr;
+	switch(var->extra) {
+	case APPLY_STR: {
+	    ptr=&ptr2->str;
+	}
+	    break;
+	case APPLY_INT: {
+	    ptr=&ptr2->intel;
+	}
+	    break;
+	case APPLY_WIS: {
+	    ptr=&ptr2->wis;
+	}
+	    break;
+	case APPLY_DEX: {
+	    ptr=&ptr2->dex;
+	}
+	    break;
+	case APPLY_CON: {
+	    ptr=&ptr2->con;
+	}
+	    break;
+	default: {
+	    print_log("Invalid ability field accessed.");
+	    return;
+	}
+	}
 
-            if((var->max && val > var->max) ||
-                    (var->min && val < var->min)) {
-                if(var->max && var->min)
-                    print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
-                             (const char*) var->name, var->min, var->max);
-                else if(var->max)
-                    print_ch(ch, "%s must be less than %d.\n\r",
-                             (const char*) var->name, var->max);
-                else
-                    print_ch(ch, "%s must be greater than %d.\n\r",
-                             (const char*) var->name, var->max);
-                return;
-            }
+	if((var->max && val > var->max) ||
+	   (var->min && val < var->min)) {
+	    if(var->max && var->min)
+		print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
+			 (const char*) var->name, var->min, var->max);
+	    else if(var->max)
+		print_ch(ch, "%s must be less than %d.\n\r",
+			 (const char*) var->name, var->max);
+	    else
+		print_ch(ch, "%s must be greater than %d.\n\r",
+			 (const char*) var->name, var->max);
+	    return;
+	}
 
-            *ptr = val;
-        }
+	*ptr = val;
+    }
         break;
 
     }
