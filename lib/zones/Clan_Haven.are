@@ -97,7 +97,7 @@ A large scroll, attached to an elaborate carving.
 P
 board -guild=10 -write=1 -read=1 -remove=6
 #30201
-fountain~
+haven fountain~
 the fountain~
 A fountain sprays clear water into the air.
 ~
@@ -110,7 +110,7 @@ Fountain
 L
 1
 #30202
-atm~
+haven atm~
 the ATM~
 An ATM lurks here.
 ~
@@ -121,7 +121,7 @@ An ATM lurks here.
 P
 atm_machine
 #30203
-backpack~
+haven backpack~
 the backpack~
 A large sack with a strap lies here.
 ~
@@ -132,7 +132,7 @@ A large sack with a strap lies here.
 L
 1
 #30204
-lantern~
+haven lantern~
 the lantern~
 A lantern lights the way.
 ~
@@ -143,7 +143,7 @@ A lantern lights the way.
 L
 1
 #30205
-cookie sandwich~
+haven cookie sandwich~
 a sandwich cookie~
 Two chocolate cookies with icing between them lies here.
 ~
@@ -154,7 +154,7 @@ Two chocolate cookies with icing between them lies here.
 L
 1
 #30206
-blue potion heal~
+haven blue potion heal~
 a blue potion~
 A blue potion lays on its side.
 ~
@@ -165,7 +165,7 @@ A blue potion lays on its side.
 L
 20
 #30207
-translucent potion refresh~
+haven translucent potion refresh~
 a translucent potion~
 A translucent potion rests here on the ground.
 ~
@@ -176,7 +176,7 @@ A translucent potion rests here on the ground.
 L
 75
 #30209
-recall scroll~
+haven recall scroll~
 a recall scroll~
 A scroll with tiny writing on it lies here.
 ~
