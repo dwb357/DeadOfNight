@@ -38,6 +38,7 @@ create CGuild
 	name		"Watchers"
 	master		"Omega"
 	entry		15
+end
 create CGuild
 	number		8
 	name		"BlOoDMaGeS"
