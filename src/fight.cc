@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 23:20:51 $
-*  $Revision: 1.190 $
+*  $Date: 1999/06/06 23:44:43 $
+*  $Revision: 1.191 $
 */
 
 #include "config.h"
@@ -2868,7 +2868,7 @@ int BrittleCheck(char_data *ch, int dam)
 
 int PreProcDam(char_data *ch, int type, int dam)
 {
-    bool	can_save = false;  
+    int		saves = 0;
     unsigned	Our_Bit;
   
     /*
@@ -2888,7 +2888,7 @@ int PreProcDam(char_data *ch, int type, int dam)
     case SKILL_BRAINSTORM:
     case SKILL_THOUGHT_THROW:
 	Our_Bit = IMM_PSIONIC;
-	can_save = true;
+	saves = 1;
 	break;
 
     case SPELL_FIRESHIELD:
@@ -2899,7 +2899,7 @@ int PreProcDam(char_data *ch, int type, int dam)
     case SPELL_LAVA_STORM:
     case SPELL_FIRE_BREATH:
 	Our_Bit = IMM_FIRE;
-	can_save = true;
+	saves = 1;
 	break;
     
     case SPELL_CALL_LIGHTNING:
@@ -2909,7 +2909,7 @@ int PreProcDam(char_data *ch, int type, int dam)
     case SPELL_CHAIN_ELECTROCUTION:
     case SPELL_LIGHTNING_BREATH:
 	Our_Bit = IMM_ELEC;
-	can_save = true;
+	saves = 1;
 	break;
 
     case SPELL_CHILL_TOUCH: 
@@ -2917,7 +2917,7 @@ int PreProcDam(char_data *ch, int type, int dam)
     case SPELL_ICE_STORM:		     
     case SPELL_FROST_BREATH:
 	Our_Bit = IMM_COLD;
-	can_save = true;
+	saves = 1;
 	break;
     
     case SPELL_SUNRAY:
@@ -2927,25 +2927,25 @@ int PreProcDam(char_data *ch, int type, int dam)
     case SPELL_IMPLODE:
     case SPELL_DISINTEGRATE:
 	Our_Bit = IMM_ENERGY;
-	can_save = true;
+	saves = 1;
 	break;
     
     case SPELL_ENERGY_DRAIN:
     case SPELL_VAMPYRIC_TOUCH:
 	Our_Bit = IMM_DRAIN;
-	can_save = true;
+	saves = 1;
 	break;
     
     case SPELL_ACID_BLAST:
     case SPELL_ACID_RAIN:
     case SPELL_ACID_BREATH:
 	Our_Bit = IMM_ACID;
-	can_save = true;
+	saves = 1;
 	break;
 
     case SPELL_THORN:
     case SPELL_CREEPING_DOOM:
-	can_save = true;
+	saves = 1;
 	// fall through
 
     case SKILL_BACKSTAB:				     
@@ -2976,14 +2976,15 @@ int PreProcDam(char_data *ch, int type, int dam)
 
     case SPELL_POISON:
     case SPELL_POISON_GAS:
-	can_save = true;
+	saves = 1;
 	Our_Bit = IMM_POISON;
 	break;
 
     case SONG_BRAIN_DAMAGE:
     case SONG_WABBIT:
-	can_save = true;
 	Our_Bit = IMM_SONIC;
+	saves = 1;
+	break;
 
     default:
 	return(dam);
@@ -2991,27 +2992,22 @@ int PreProcDam(char_data *ch, int type, int dam)
     }
   
     if(IsSusc(ch, Our_Bit))
-    {
-	dam *= 2;
-	can_save = false;
-    }
+	saves--;
     
     if(IsResist(ch, Our_Bit))
-    {
-	can_save = false;
-	dam /= 2;
-    }
+	saves++;
   
     if(IsImmune(ch, Our_Bit))
     {
-	can_save = false;
+	saves = 0;
 	dam = IMMUNE_DAMAGE(dam);
     }
   
-    if(can_save && saves_spell(ch, SAVING_SPELL, Our_Bit))
-	dam /= 2;
-    
-    return(dam);
+    while(saves-- > 0)
+	if(saves_spell(ch, SAVING_SPELL, Our_Bit))
+	    return dam / 2;
+
+    return dam;
 }
 
 
