@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/04 17:38:31 $
-*  $Revision: 1.84 $
+*  $Date: 2002/11/05 18:07:50 $
+*  $Revision: 1.85 $
 */
 #include "system.h"
 
@@ -35,7 +35,6 @@
 #include "vnum.h"
 #include <fstream>
 #include "util_mem.h"
-#include "CBitMap.h"
 #include "constants.h"
 #include "spec.h"
 #include "cmdtab.h"

@@ -5,9 +5,11 @@
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:15 $
-*  $Revision: 1.10 $
+*  $Date: 2002/05/20 22:20:21 $
+*  $Revision: 1.11 $
  */
+
+// FIXME: - not used anywhere! - vector<bool> does this anyway.
 
 #ifdef HAVE_STDLIB_H
 #include <cstdlib>
