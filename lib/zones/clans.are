@@ -1,0 +1,209 @@
+#ROOMS
+#7050
+Brighly Lit Foyer~
+  You're in a brightly lit corridor.  The path board room is to the
+north, while a hallway to the west leads further into the path house. 
+The southern wall is filled with a massive mural.
+~
+0 520 0
+D0
+~
+~
+0 0 7051
+D1
+~
+~
+0 0 7057
+D3
+~
+~
+0 0 7052
+E
+mural~
+  The mural covers the southern wall with a collection of images.  Each
+image seems to depict some famous Solarian hero of the past.  You gaze at
+the wall and wonder if maybe someday you'll deserve the least corner of
+it.
+~
+S
+#7051
+Board Room~
+  Not a sound can be heard in this room.
+~
+0 1544 0
+D2
+~
+~
+0 0 7050
+S
+#7052
+Corridor~
+  This brightly lit corridor has doors to each direction.
+~
+0 520 0
+D0
+~
+~
+0 0 7053
+D1
+~
+~
+0 0 7050
+D2
+~
+~
+0 0 7055
+D3
+~
+~
+0 0 7054
+S
+#7053
+Hospital~
+  The smell of astringents fills the room.  None the less, the quiet,
+peaceful atmosphere makes you sure it's a wonderful place to relax.
+~
+0 819752 0
+D2
+~
+~
+0 0 7052
+S
+#7054
+An Office~
+  This ornate office must certainly belong to an important and impressive
+individual.
+~
+0 520 0
+D1
+~
+~
+0 0 7052
+D3
+~
+~
+41 7050 7056
+S
+#7055
+Storage Room~
+  This seems to be the guild main room for the storage of excess
+equipment.  You know from your internment lecture, that you should leave
+any unneeded equipment here and feel free to take what of it you need.
+~
+0 520 0
+D0
+~
+~
+0 0 7052
+P
+donation
+S
+#7056
+Vault~
+  This is the path's most secure vault.  Stored here are the most
+valuable of the path's belongings.
+~
+0 520 0
+D1
+~
+~
+33 7050 7054
+S
+#7057
+Rose Garden~
+  You stand in a beautiful rose garden.  Neatly trimmed rose bushes line
+the paths the meander through the garden.  A massive classical building
+stands to the west, it's roof support by corinthian columns.
+~
+0 0 2
+D1
+~
+~
+0 0 31039
+D3
+~
+~
+0 0 7050
+S
+#MOBILES
+#7050
+solarian guard~
+Guard~
+A Solarian Guard stands here, carefully checking credentials.~
+  Tall, handsome, and drop-deadly, you sure don't think you want to fight
+this guy just to get out of some lousy rose garden.
+~
+65562 33554564 1000 A 5
+60 -20 -20 60d12 60d8
+0 0
+7 7 4 0 526336 0
+P
+blocker
+#OBJECTS
+#7050
+solarian key tiny~
+The Solarian Key~
+A tiny key is here on the ground.
+~
+~
+18 0 0 0
+0 0 0 0
+0 1 1
+#7051
+fountain~
+fountain~
+  There's an ornate marble fountain here.
+~
+~
+8 0 0 0
+0 0 0 0
+0 0 0
+P
+fountain
+#7052
+board solarian~
+board~
+The solarian bulletin board dominates this silent room.
+~
+~
+24 0 0 0
+0 0 0 0
+10000 0 0
+P
+board
+#7053
+solarian rulebook volume book~
+rulebook~
+A large volume, bound in perfect, white leather rests on a stand.
+~
+~
+16 0 0 0
+0 0 0 0
+1000 0 0
+E
+book rulebook volume solarian~
+  As the Solarian path is dedicated to helping all individuals and
+furthering the cause of good in the world, the following requirements
+must be met at all times:
+  1.  Members are expected to tithe AT LEAST 20% of all income to the
+path to provide for the support and care of the path.
+  2.  Members are expected to fight evil, primarily the spread of
+undead at all times.  This means that clerics are expected to properly
+lay to rest the souls of any they happen to slay.
+  3.  Members are forbidden to slay any other players except under
+self-defense or the strictest of circumstances.  Examples of
+circumstances which MIGHT be ruled justifiable are the protection of
+other innocents being unjustly persecuted.
+~
+#ZONE
+#1
+Clan Halls~
+7149 0 1
+M 0 7050 1 7057		solarian clan guard
+O 0 7051 1 7050		solarian fountain
+O 0 7052 1 7051		solarian board
+O 0 7053 1 7051		solarian rulebook
+D 0 7056 1 2		lock vault door
+D 0 7054 3 2		lock vault door
+S
+#SHOPS

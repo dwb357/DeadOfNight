@@ -8,7 +8,7 @@ create CGuild
 	name		"Chaos Order"
 	master		"Kewl"
 	entry		15
-	maxlevel	10
+	max		10
 end
 create CGuild
 	number		3
