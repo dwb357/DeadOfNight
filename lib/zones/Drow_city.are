@@ -978,10 +978,10 @@ The drow weaponsmaster is here shadow boxing.
 ~
 He definitely know his way around in combat.
 ~
-39 32776 -1000 A 4
-50 -20 -20 2800 7d7+35
--1 40000 650000 29
-8 8 1
+39 32776 -1000 A 2
+25 0 0 340 4d4+15
+-1 4500 65000 29
+7 7 1
 P
 generic_warrior
 #2191
@@ -1017,9 +1017,9 @@ A yochlol forms out of a swirling mist.
 ~
 The yochlol is not in a good mood.
 ~
-35 32776 -1000 A 4
-55 -15 -15 3000 5d10+35
--1 50000 700000 17
+35 32776 -1000 A 2
+30 0 0 600 4d4+15
+-1 5000 70000 17
 8 8 3 0 4 0
 P
 generic_cleric
@@ -1238,7 +1238,7 @@ black onyx key~
 a black onyx key~
 A black onyx key rests here.~
 ~
-18 2688 1
+18 2688 1 0
 0 0 0 0
 1 0 0
 E
