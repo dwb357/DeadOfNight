@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:30 $
-*  $Revision: 1.67 $
+*  $Date: 2002/01/18 15:54:51 $
+*  $Revision: 1.68 $
 */
 #include "config.h"
 
@@ -906,8 +906,6 @@ private:
     int		mStart;
     int 	mPoint;
     bool	mNoisy;
-    bool	mEnd;
-    bool	mExit;
     int 	mDirect;
     int 	mTarget;
 
@@ -923,83 +921,96 @@ public:
     virtual bool Enter(room_data* targ, char_data* ch,
                        int cmd, const void* arg,
                        SpecialProc* sp) {
-        if (mValid) {
-            map<CHARACTER,int>& thisPath = mPaths[mStart];
-            map<CHARACTER,int>::iterator whatPoint;
-            if(targ->number==mStart) {
-                if((whatPoint=thisPath.find(ch->Ident()))!=thisPath.end()) {
-                    (*whatPoint).second=mPoint;
-                    if(mNoisy)
-                        send_to_char("You feel as if you have returned to the start of your path.\n\r",ch);
-                } else {
-                    thisPath.insert(make_pair(ch->Ident(),mPoint));
-                    if(mNoisy)
-                        send_to_char("You feel as if you have found the start of some kind of magic path.\n\r",ch);
-                }
-            } else {
-                if((whatPoint=thisPath.find(ch->Ident()))!=thisPath.end()) {
-                    if((*whatPoint).second==mPoint-1) {
-                        (*whatPoint).second=mPoint;
-                        if(mEnd&&!mExit) {
-                            room_data* test=real_roomp(mTarget);
-                            if (test!=NULL) {
-                                char_from_room(ch);
-                                char_to_room(ch, mTarget);
-                                thisPath.erase(whatPoint);
-                                if(mNoisy) {
-                                    send_to_char("A mysterious force transports you as you reach the end of the path.\n\r",ch);
-                                }
-                            } else
-                                mValid=false;
-                        } else if(mNoisy)
-                            send_to_char("Somehow, you just know you are on the right path.\n\r",ch);
-                    } else {
-                        thisPath.erase(whatPoint);
-                        if(mNoisy)
-                            send_to_char("You have this feeling that you have left the path.\n\r",ch);
-                    }
-                } else
-                    return false;
-            }
-            return true;
-        }
-        return false;
+        if (!mValid)
+	    return false;
+
+	map<CHARACTER,int>& thisPath = mPaths[mStart];
+	map<CHARACTER,int>::iterator whatPoint;
+	if(targ->number==mStart) {
+	    if((whatPoint=thisPath.find(ch->Ident()))!=thisPath.end()) {
+		(*whatPoint).second=mPoint;
+		if(mNoisy)
+		    send_to_char(
+"You feel as if you have returned to the start of your path.\n\r",ch);
+	    } else {
+		thisPath.insert(make_pair(ch->Ident(),mPoint));
+		if(mNoisy)
+		    send_to_char(
+"You feel as if you have found the start of some kind of magic path.\n\r",ch);
+	    }
+	} else if((whatPoint=thisPath.find(ch->Ident()))!=thisPath.end()) {
+	    if((*whatPoint).second==mPoint-1) {
+		(*whatPoint).second=mPoint;
+		if(IsEnd() && !IsExit()) {
+		    room_data* test=real_roomp(mTarget);
+		    if (test!=NULL) {
+			char_from_room(ch);
+			char_to_room(ch, mTarget);
+			thisPath.erase(whatPoint);
+			if(mNoisy) {
+			    send_to_char(
+"A mysterious force transports you as you reach the end of the path.\n\r",ch);
+			}
+		    } else {
+			error(targ, "Invalid Target Room", mTarget);
+			mValid = false;
+		    }
+		} else if(mNoisy)
+		    send_to_char(
+"Somehow, you just know you are on the right path.\n\r",ch);
+	    } else {
+		thisPath.erase(whatPoint);
+		if(mNoisy)
+		    send_to_char(
+"You have this feeling that you have left the path.\n\r",ch);
+	    }
+	} else
+		return false;
+        return true;
     }
 
     virtual bool Command(room_data* targ, char_data* ch,
                          int cmd, const void* arg,
                          SpecialProc* sp) {
-        if (mValid) {
-            if(!mEnd||!mExit)
-                return false;
-            if(cmd<1||cmd>6)
-                return false;
-            map<CHARACTER,int>& thisPath = mPaths[mStart];
-            map<CHARACTER,int>::iterator whatPoint;
-            if((whatPoint=thisPath.find(ch->Ident()))==thisPath.end() || (*whatPoint).second!=mPoint)
-                return false;
-            if (cmd-1==mDirect) {
-                room_data* test=real_roomp(mTarget);
-                if(test!=NULL) {
-                    char_from_room(ch);
-                    char_to_room(ch, mTarget);
-                    thisPath.erase(whatPoint);
-                    if (mNoisy)
-                        send_to_char("You dont seem to be going where you intended.\n\r",ch);
-                    do_look(ch, "",15);
-                    return true;
-                } else
-                    mValid=false;
-            }
-        }
-        return false;
+	if(!mValid)
+	    return false;
+
+	if(!IsExit())
+	    return false;
+
+	if(cmd<1||cmd>6)
+	    return false;
+
+	map<CHARACTER,int>& thisPath = mPaths[mStart];
+	map<CHARACTER,int>::iterator whatPoint;
+	if((whatPoint=thisPath.find(ch->Ident()))==thisPath.end() ||
+	   (*whatPoint).second!=mPoint)
+	    return false;
+
+	if (cmd-1==mDirect) {
+	    room_data* test = real_roomp(mTarget);
+	    if(test!=NULL) {
+		char_from_room(ch);
+		char_to_room(ch, mTarget);
+		thisPath.erase(whatPoint);
+		if (mNoisy)
+		    send_to_char(
+"You dont seem to be going where you intended.\n\r",ch);
+		do_look(ch, "",15);
+	    } else {
+		error(targ, "invalid target room", mTarget);
+		mValid = false;
+	    }
+	}
+
+	return true;
     }
 
 protected:
     void usage(room_data* rp) {
         mValid=false;
         print_log("magic_path(%d): usage "
-                  "\"magic_path <start> <point> [noisy] [end [exit <direction>] <toroom>]\"",
+"\"magic_path [-noisy] [-end <toroom> [-exit <direction>]] <start> <point>\"",
                   rp->number);
     }
 
@@ -1010,18 +1021,30 @@ protected:
     void error(room_data* rp, const char* error, int mesg) {
         print_log("magic_path(%d): %s: %d", rp->number, error, mesg);
     }
+
+    bool IsEnd(void) const {
+	return -1 != mTarget;
+    }
+
+    bool IsExit(void) const {
+	return -1 != mDirect;
+    }
 };
 
 base_special_procedure::option_list	magic_path_room::mOptions[] = {
-            { NULL }
-        };
+    BSP_OPTION("-noisy", opt_bool, magic_path_room::mNoisy, false),
+    BSP_OPTION("-end", opt_int, magic_path_room::mTarget, -1),
+    BSP_OPTION("-exit", opt_int, magic_path_room::mDirect, -1),
+    { NULL }
+};
 
 map<int, map<CHARACTER,int> > magic_path_room::mPaths;
 
 
 magic_path_room::magic_path_room(room_data* rp, const char*& options)
         : special_procedure<room_data>(rp) {
-    mValid=true;
+    mValid = true;
+
     if(!parse_options(options, mOptions))
         usage(rp);
 
@@ -1029,89 +1052,26 @@ magic_path_room::magic_path_room(room_data* rp, const char*& options)
 
     // get start num - unique identifier
     options = one_argument(options, buf);
-    if(!*buf) {
+    if(!*buf || !isdigit(buf[0])) {
         usage(rp);
         return;
     }
-    if(isdigit(buf[0])) {
-        mStart = atoi(buf);
-        map<CHARACTER,int> blah;
-        mPaths.insert(make_pair(mStart,blah));
-    } else {
-        usage(rp);
-        return;
-    }
+    mStart = atoi(buf);
+    map<CHARACTER,int> blah;
+    mPaths.insert(make_pair(mStart,blah));
 
     // get point num - distance along path
     options = one_argument(options, buf);
-    if(!*buf) {
+    if(!*buf || !isdigit(buf[0])) {
         usage(rp);
         return;
     }
-    if(isdigit(buf[0])) {
-        mPoint = atoi(buf);
-    } else {
-        usage(rp);
-        return;
-    }
-    // Noisy? - inform walker of stuff.
-    options = one_argument(options, buf);
-    if(!*buf) {
-        mNoisy = false;
-        mEnd = false;
-        mExit = false;
-        return;
-    }
-    if(!strcmp(buf,"noisy")) {
-        mNoisy = true;
-        options = one_argument(options, buf);
-    } else {
-        mNoisy = false;
-    }
-    // end? - has the path ended?
-    if(!*buf) {
-        mEnd = false;
-        mExit = false;
-        return;
-    }
-    if(!strcmp(buf,"end")) {
-        mEnd = true;
-        // Exit to finish?
-        options = one_argument(options, buf);
-        if(!*buf) {
-            usage(rp);
-            return;
-        }
-        if(!strcmp(buf,"exit")) {
-            mExit=true;
-            options = one_argument(options, buf);
-            if (!*buf) {
-                usage(rp);
-                return;
-            }
-            if (isdigit(buf[0])) {
-                mDirect=atoi(buf);
-                options = one_argument(options, buf);
-            } else {
-                usage(rp);
-                return;
-            }
-        } else {
-            mExit=false;
-        }
-        if (!*buf) {
-            usage(rp);
-            return;
-        }
-        if (isdigit(buf[0])) {
-            mTarget = atoi(buf);
-        } else {
-            usage(rp);
-            return;
-        }
-    } else {
-        usage(rp);
-        return;
+    mPoint = atoi(buf);
+
+    // -exit requires -end
+    if(IsExit() && !IsEnd()) {
+	usage(rp);
+	return;
     }
 }
 
