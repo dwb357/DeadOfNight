@@ -417,6 +417,8 @@ bool BanCheck(struct descriptor_data* desc, CheckBans check)
 
     if(!site)
 	site = ss_data(desc->hostname);
+    else
+	site++;			// skip the '@'
 
     return !SiteBan::allow(check, site, desc->character);
 }
