@@ -2755,17 +2755,6 @@ Type:   holds a problem player in place!
 Level:  Immortals Only!
 Syntax: freeze <player>
 #
-"RESTRICTIONS"
-
-There is only one restriction on the mud currently.
-1) There level restrictions on items...You may have to be a certain
-   level to be able to use an item.
-
-  These restrictions are subject to change so see the latest NEWS for
-current info.
-
-See also:  GROUP, EQUIPMENT, WEAR, WIELD, LEVELS, IDENTIFY
-#
 "BANK"
 
   Banks are located in Migaard, New Thalos and other towns; you may
@@ -4296,6 +4285,17 @@ Monsters: The spell costs 2,000 gold coins per level of monster.
 
 See also: CONSTITUTION, GROUP, ORDER
 
+#
+"RESTRICTIONS"
+
+There is only one restriction on the mud currently.
+1) There level restrictions on items...You may have to be a certain
+   level to be able to use an item.
+
+  These restrictions are subject to change so see the latest NEWS for
+current info.
+
+See also:  GROUP, EQUIPMENT, WEAR, WIELD, LEVELS, IDENTIFY
 #
 "HEROES FEAST"
 Type:   cleric
