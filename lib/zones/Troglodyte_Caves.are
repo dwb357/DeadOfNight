@@ -2597,9 +2597,9 @@ A pair of scalemail leggings.
 A
 14 -5
 #4419
-shield chartruese rose~
-the shield of the chartruese rose~
-The shield of the chartruese rose is collecting dust here.
+shield chartreuse rose~
+the shield of the chartreuse rose~
+The shield of the chartreuse rose is collecting dust here.
 ~
 ~
 9 0 513 2684354633
@@ -3252,7 +3252,7 @@ E 2 4412 100 6		; large helmet
 E 3 4406 100 7		; iron leggings
 E 4 4417 100 10		; scale mail sleeves
 E 5 4355 100 14		; silver bracelet
-E 6 4419 100 11		; shield of the chartruese rose
+E 6 4419 100 11		; shield of the chartreuse rose
 E 7 4420 100 16		; bone sword
 E 8 4443 1 17		; finger bone
 M 0 4362 1 4400    ; The troglodyte shaman

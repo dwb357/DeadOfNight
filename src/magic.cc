@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/07/26 04:26:04 $
-*  $Revision: 1.65 $
+*  $Date: 1997/08/07 19:15:33 $
+*  $Revision: 1.66 $
 ************************************************************************* */
 
 #include "config.h"
@@ -651,7 +651,7 @@ void spell_sense_life(byte level, struct char_data *ch, int type,
 	     SPELL_SENSE_LIFE, 0, APPLY_NONE, AFF_SENSE_LIFE,
 	     level / 2, 1, FALSE, FALSE, FALSE, NULL, NULL);
 
-  send_to_char("Your feel your awareness improve.\n\r", ch);
+  send_to_char("You feel your awareness improve.\n\r", ch);
   act("$n seems to be more aware.\n\r", FALSE, victim, 0, 0, TO_ROOM);
 }
 

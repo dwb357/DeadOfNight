@@ -1075,6 +1075,9 @@ and, IF there is a suitable exit nearby, and IF that exit does not
 simply take you out of the frying pan and into the fire... but then,
 who wants to live forever?
 
+NOTE:  fleeing is not guaranteed under any circumstances, and is, in
+       fact not particularly reliable.
+
 See also: HP, SET FLEE
 #
 "IMPLEMENTOR"
@@ -1388,13 +1391,30 @@ while non casting players will see only Hitpoints and Movement.
 See also: SET
 #
 "WIMP MODE" "WIMPY" "SET WIMPY"
-Usage: set wimpy <number>
+Usage: set wimpy < on | off >
+
+  By using this, you are enabling (or disabling) automatic fleeing once
+you have sustained a given amount of damage.  The amount of damage you
+take before automatically fleeing is given by your 'flee' setting.
+
+NOTE:  fleeing is not guaranteed under any circumstances, and is, in
+       fact not particularly reliable.
+
+See also: SET FLEE
+#
+"SET FLEE"
+Usage: set flee <number>
 
   If you are in wimp mode, you will automatically flee after you have
 lost all but <number> of your hit points.  In order for you to make use
-of this handy feature, you must also 'set flee on'.
+of this handy feature, you must also 'set flee on'.  If flee is 0 then
+you will flee at some game determined point.  For this setting to have
+any effect set wimpy must be on.
 
-See also: FLAGS, SET, SET FLEE
+NOTE:  fleeing is not guaranteed under any circumstances, and is, in
+       fact not particularly reliable.
+
+See also: FLAGS, SET, SET WIMPY
 #
 "EDIT"
 Level: Immortals Only!
@@ -3219,11 +3239,10 @@ Syntax: cas 'gey'
 Damage: levelD6 indoors, levelD8 outdoors
 
   Geyser creates a column of searing steam and water erupting from the
-ground. The affects hit everyone everyone in the room who is not
-grouped with the caster
+ground. The affects hit everyone in the room who is not grouped with
+the caster.
 
-See also: AREA AFFECT
-          WIND STORM, EARTHQUAKE, CREEPING DOOM, CALL LIGHTNING
+See also: AREA AFFECT, WIND STORM, EARTHQUAKE, CREEPING DOOM, CALL LIGHTNING
 #
 "EARTHQUAKE"
 Type:   druid
@@ -5050,15 +5069,6 @@ Usage: set echo < on | off >
 echoed to them or not.  This can be useful if you have a small display.
 
 See also: SET
-#
-"SET FLEE"
-Usage: set flee < on | off >
-
-  By using this, you are enabling (or disabling) automatic fleeing once
-you have sustained a given amount of damage.  The amount of damage you
-take before automatically fleeing is given by your 'wimp' setting.
-
-See also: FLEE, WIMP
 #
 "PAGE"
 Usage: page <immortal> <message>
