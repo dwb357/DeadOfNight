@@ -72,7 +72,7 @@ end
 create CGuild
 	number	20
 	name	"Natural Order"
-	master	"Rusty"
+        master  "Adon"
 	entry	15
 end
 create CGuild
@@ -96,4 +96,9 @@ create CGuild
         name    "Bregan D'aerthe"
         master  "Jarlaxle"
 end
-
+create CGuild
+        number  26
+        name    "Gaia's Path"
+        master  "Dyne"
+        entry   25
+end
