@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/16 06:36:07 $
-*  $Revision: 1.42 $
+*  $Date: 1998/07/06 23:56:15 $
+*  $Revision: 1.43 $
 */
 
 #include "config.h"
@@ -56,8 +56,8 @@ extern "C"
 #define DEFAULT_RENT_NORMAL	0
 #define DEFAULT_RENT_LIMITED	35
 
-rent_info_t auto_rent_info =  {	DEFAULT_RENT_NORMAL, 50 };
-rent_info_t default_rent_info = { DEFAULT_RENT_LIMITED, 35 };
+rent_info_t auto_rent_info =  {	DEFAULT_RENT_LIMITED, 50 };
+rent_info_t default_rent_info = { DEFAULT_RENT_NORMAL, DEFAULT_RENT_LIMITED };
 
 static void drop_unrented_obj(struct char_data* ch, struct obj_data* obj);
 
