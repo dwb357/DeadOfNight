@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2003/04/15 13:00:29 $
-*  $Revision: 1.57 $
+*  $Date: 2003/04/17 12:39:23 $
+*  $Revision: 1.58 $
 */
 
 #include "system.h"
@@ -551,7 +551,7 @@ sstring_t	Board::Message::Index(void) const
 
 void Board::Message::Edit(char_data* ch, const sstring_t& subject)
 {
-    mAuthor = ch->name.capitalize();
+    mAuthor = real_character(ch)->name.capitalize();
     mSubject = subject;
 
     {
