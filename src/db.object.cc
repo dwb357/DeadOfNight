@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:02:44 $
+*  $Revision: 1.72 $
 */
 
 #include "system.h"
@@ -338,15 +338,19 @@ int virt_object(int real) {
 }
 
 
-void object_iterate(obj_iterate_func func, void *cdata) {
+bool ObjectIterator::iterate(void)
+{
     index_table<obj_data*>::iterator it;
     register int i;
 
-    for(it = obj_index.begin(), i = 0  ; it != obj_index.end() ; ++it, ++i) {
+    for(it = obj_index.begin(), i = 0  ; it != obj_index.end() ; ++it, ++i) 
+    {
         obj_data *temp;
-        if((temp = (*it).proto) != 0)
-            (func)(i, temp, cdata);
+        if((temp = (*it).proto) != 0 && operator()(temp))
+	    return true;
     }
+
+    return false;
 }
 
 

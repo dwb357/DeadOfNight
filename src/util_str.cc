@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author$							  *
-*  $Date$						  *
-*  $Revision$							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/10/21 22:07:27 $						  *
+*  $Revision: 1.45 $							  *
 */
 
 #include "system.h"
@@ -134,7 +134,8 @@ char *str_str(char *cs, char *ct) {
 }
 
 
-void snprintbit(unsigned long vektor, const char* names[], char *result, int bufsize) {
+void snprintbit(unsigned long vektor, const char* names[], char *result, int bufsize)
+{
     long nr;
 
     *result = '\0';
@@ -156,10 +157,36 @@ void snprintbit(unsigned long vektor, const char* names[], char *result, int buf
     }
 
     if (!*result)
-        strncat(result, "NONE",bufsize); /* used to be "NOBITS" */
+        strncat(result, "NONE", bufsize); /* used to be NOBITS */
 }
 
+FLAGS getbit(const char* string, const char* names[])
+{
+    FLAGS	bits = 0;
+    char	buf[MAX_INPUT_LENGTH];
 
+    while(*string)
+    {
+	int i;
+
+	string = one_argument(string, buf);
+	if(!buf[0])
+	    break;
+
+	for(i = 0 ; *names[i] != '\n' ; ++i)
+	    if(!strcasecmp(buf, names[i]))
+	    {
+		bits |= 1 << i;
+		break;
+	    }
+
+	// word not in list
+	if(*names[i] == '\n')
+	    return (FLAGS) -1;
+    }
+    
+    return bits;
+}
 
 void snprinttype(int type, const char** names, char *result, int bufsize) {
     int nr;

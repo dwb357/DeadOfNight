@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 22:51:32 $
-*  $Revision: 1.211 $
+*  $Date: 2002/10/23 23:12:27 $
+*  $Revision: 1.212 $
 ************************************************************************* */
 
 #include "system.h"
@@ -2712,45 +2712,72 @@ void do_make(COMMAND_ARGS) {
     }
 }
 
-
-
-static void purge_one_room(int rnum, room_data *rp, int *range) {
-    char_data	*ch;
-    obj_data	*obj;
-
-    if (rnum==0 ||		/* purge the void?  I think not */
-	rnum < range[0] || rnum > range[1])
-	return;
-
-    while(!rp->people.empty()) {
-	ch = FindChar(rp->people.back());
-	if (ch) {
-	    send_to_char("A god strikes the heavens making the ground around you erupt into a\n\r", ch);
-	    send_to_char("fluid fountain boiling into the ether.  All that's left is the Void\n\r.", ch);
-	    char_from_room(ch);
-	    char_to_room(ch, ROOM_NULL);	/* send character to the void */
-	    do_look(ch, "", 15);
-	    act("$n tumbles into the Void.", TRUE, ch, 0, 0, TO_ROOM);
-	} else {
-	    print_log("Bad stuff happening in purge_one_room with people");
-	    rp->people.pop_back();
-	}
+class purge_one_room : public RoomIterator
+{
+public:
+    purge_one_room(int start, int end) 
+    {
+	mStart = start;
+	mEnd = end;
     }
 
-    while (!rp->contents.empty()) {
-	obj = FindObject(rp->contents.back());
-	if (obj) {
-	    obj_from_room(obj);
-	    obj_to_room(obj, ROOM_NULL);	/* send item to the void */
-	} else {
-	    print_log("Bad stuff happening in purge_one_room with contents");
-	    rp->contents.pop_back();
+    bool operator()(room_data* rp) 
+    {
+	char_data	*ch;
+	obj_data	*obj;
+
+	if (rp->number == 0 ||	/* purge the void?  I think not */
+	    rp->number < mStart || rp->number > mEnd)
+	    return false;
+
+	while(!rp->people.empty()) 
+	{
+	    ch = FindChar(rp->people.back());
+	    if (ch) 
+	    {
+		send_to_char(
+"A god strikes the heavens making the ground around you erupt into a\n\r", 
+			     ch);
+		send_to_char(
+"fluid fountain boiling into the ether.  All that's left is the Void\n\r.",
+			     ch);
+		char_from_room(ch);
+		char_to_room(ch, ROOM_NULL);	// send character to the void
+		do_look(ch, "", 15);
+		act("$n tumbles into the Void.", TRUE, ch, 0, 0, TO_ROOM);
+	    }
+	    else
+	    {
+		print_log("Bad stuff happening in purge_one_room with people");
+		rp->people.pop_back();
+	    }
 	}
+
+	while (!rp->contents.empty())
+	{
+	    obj = FindObject(rp->contents.back());
+	    if (obj)
+	    {
+		obj_from_room(obj);
+		obj_to_room(obj, ROOM_NULL);	/* send item to the void */
+	    }
+	    else 
+	    {
+		print_log(
+"Bad stuff happening in purge_one_room with contents");
+		rp->contents.pop_back();
+	    }
+	}
+
+	completely_cleanout_room(rp); /* clear out the pointers */
+	room_remove(rp->number);
+
+	return false;
     }
 
-    completely_cleanout_room(rp); /* clear out the pointers */
-    room_remove(rnum);
-}
+private:
+    int mStart, mEnd;
+};
 
 void purge_char(char_data* vict);
 
@@ -2797,28 +2824,32 @@ void do_purge(COMMAND_ARGS) {
         } else {
             argument = one_argument(argument, name);
             if (0==str_cmp("room", name)) {
-                int	range[2];
-                if (GET_TRUST(ch)<TRUST_IMP) {
+		int start, end;
+                if (GET_TRUST(ch)<TRUST_IMP) 
+		{
                     send_to_char("I'm sorry, Dave.  I can't let you do that.\n\r", ch);
                     return;
                 }
                 argument = one_argument(argument,name);
-                if (!isdigit(*name)) {
+                if (!isdigit(*name)) 
+		{
                     send_to_char("purge room start [end]\n\r",ch);
                     return;
                 }
-                range[0] = atoi(name);
+                start = atoi(name);
                 argument = one_argument(argument,name);
                 if (isdigit(*name))
-                    range[1] = atoi(name);
+                    end = atoi(name);
                 else
-                    range[1] = range[0];
+                    start = end;
 
-                if (range[0]==0 || range[1]==0) {
+                if (start==0 || end==0) 
+		{
                     send_to_char("usage: purge room start [end]\n\r", ch);
                     return;
                 }
-                room_iterate((room_iterate_func) purge_one_room, range);
+		purge_one_room purge(start, end);
+		purge.iterate();
             } else {
                 send_to_char("I don't see that here.\n\r", ch);
                 return;
@@ -3244,125 +3275,168 @@ void do_restore(COMMAND_ARGS) {
         restore_one(victim, ch);
 }
 
-static void print_room(int rnum, room_data *rp, string_block *sb) {
-    char buf2[MAX_STRING_LENGTH];
+class PrintRoom : public RoomIterator
+{
+public:
+    PrintRoom(string_block& sb) : mSB(sb)
+    {
+        sb.append("VNUM  rnum type         name [BITS]\n\r");
+    }
+    ~PrintRoom(void) {}
 
-    if ((rp->sector_type < 0) || (rp->sector_type > 9)) { /* non-optimal */
-        rp->sector_type = 0;
+    virtual bool operator()(room_data* rp) 
+    {
+	char buf2[MAX_STRING_LENGTH];
+
+	if ((rp->sector_type < 0) || (rp->sector_type > 9)) { /* non-optimal */
+	    rp->sector_type = 0;
+	}
+
+	snprintbit(rp->room_flags, room_bits, buf2, sizeof(buf2));
+
+	mSB.printf("%5ld %-12s %s [%s]\n\r", rp->number,
+		   sector_types[rp->sector_type], rp->name.c_str(), buf2);
+
+	return false;
     }
 
-    snprintbit(rp->room_flags, room_bits, buf2,sizeof(buf2));
-
-    sb->printf("%5ld %4d %-12s %s [%s]\n\r", rp->number, rnum,
-               (const char*) sector_types[rp->sector_type], rp->name.c_str(), buf2);
-}
-
-static void print_death_room(int rnum, room_data *rp, void *sb) {
-    if (rp && rp->room_flags&DEATH)
-        print_room(rnum, rp, (string_block*) sb);
-}
-
-static void print_nomagic_room(int rnum, room_data *rp, void *sb) {
-    if (rp && rp->room_flags&NO_MAGIC)
-        print_room(rnum, rp, (string_block*) sb);
-}
-
-class show_room_zone_struct {
-public:
-    int	blank;
-    int	startblank, lastblank;
-    int	bottom, top;
-    string_block *sb;
+private:
+    string_block&		mSB;
 };
 
-static void show_room_zone(int rnum, room_data *rp, void* data) {
-    show_room_zone_struct *srzs = (show_room_zone_struct*) data;
-
-    if (!rp || rp->number<srzs->bottom || rp->number>srzs->top)
-        return;			/* optimize later*/
-
-    if (srzs->blank && (srzs->lastblank+1 != rp->number) ) {
-        srzs->sb->printf("rooms %d-%d are blank\n\r",
-                         srzs->startblank, srzs->lastblank);
-        srzs->blank = 0;
-    }
-    if (1==sscanf(rp->name, "%d", &srzs->lastblank) &&
-	srzs->lastblank==rp->number) {
-        if (!srzs->blank) {
-            srzs->startblank = srzs->lastblank;
-            srzs->blank = 1;
-        }
-        return;
-    } else if (srzs->blank) {
-        srzs->sb->printf("rooms %d-%d are blank\n\r",
-                         srzs->startblank, srzs->lastblank);
-        srzs->blank = 0;
-    }
-
-    print_room(rnum, rp, srzs->sb);
-}
-
-
-static void show_room_errors(int rnum, room_data *rp, void* data) {
-    string_block *sb = (string_block *) data;
-    room_direction_data *exitp;
-    int i;
-
-    for (i = 0; i < 6; i++) {
-        if ((exitp = EXIT(rp, i))) {
-            if (real_roomp(exitp->to_room) == NULL)
-                sb->printf("  %d: invalid exit to room %d.\n\r",
-                           rp->number, exitp->to_room);
-            if (exitp->key > 0 && real_object(exitp->key) < 0)
-                sb->printf("  %d: missing key object %d.\n\r",
-                           rp->number, exitp->key);
-        }
-    }
-
-    if (rp->tele_time > 0 && real_roomp(rp->tele_targ) == NULL)
-        sb->printf("  %d: invalid teleport target %d.\n\r",
-                   rp->number, rp->tele_targ);
-}
-
-class show_int_struct {
+class PrintFlaggedRoom : public PrintRoom
+{
 public:
-    int num;
-    string_block *sb;
+    PrintFlaggedRoom(string_block& sb, FLAGS flags) 
+	: PrintRoom(sb), mFlags(flags)
+    {
+    }
+
+    bool operator()(room_data* rp)
+    {
+	if(rp->room_flags & mFlags)
+	    PrintRoom::operator()(rp);
+
+	return false;
+    }
+
+private:
+    FLAGS		mFlags;
 };
 
-
-static void show_room_exits(int rnum, room_data *rp, void *data) {
-    show_int_struct *sis = (show_int_struct *) data;
-    int i;
-
-    for (i = 0; i < 6; i++) {
-        if (EXIT(rp, i) && EXIT(rp, i)->to_room == sis->num)
-            sis->sb->printf("  %d:  %s exit.\n\r", rp->number, (const char*) dirs[i]);
+class ShowRoomZone : public PrintRoom
+{
+public:
+    ShowRoomZone(string_block& sb, int top, int bottom)
+	: PrintRoom(sb), mTop(top), mBottom(bottom)
+    {
+	if(mTop < mBottom)
+	    swap(mTop, mBottom);
     }
 
-    if (rp->tele_time > 0 && rp->tele_targ == sis->num)
-        sis->sb->printf("  %d:  teleports.\n\r", rp->number);
-}
+    bool operator()(room_data* rp)
+    {
+	if(rp->number >= mBottom && rp->number <= mTop)
+	    PrintRoom::operator()(rp);
 
-
-static void show_room_key(int rnum, room_data *rp, void *data) {
-    show_int_struct *sis = (show_int_struct *) data;
-    int i;
-
-    for (i = 0; i < 6; i++) {
-        if (EXIT(rp, i) && EXIT(rp, i)->key == sis->num)
-            sis->sb->printf("  %d: %s door.\n\r", rp->number, (const char*) dirs[i]);
+	return false;
     }
-}
 
+private:
+    int mTop, mBottom;
+};
 
-static void show_obj_key(int rnum, obj_data *obj, void *data) {
-    show_int_struct *sis = (show_int_struct *) data;
+class ShowRoomErrors : public RoomIterator
+{
+public:
+    ShowRoomErrors(string_block& sb) : mSB(sb) {}
 
-    if (obj->type_flag == ITEM_CONTAINER &&
-	obj->value[2] == sis->num)
-        sis->sb->printf("  Key to object %d.\n\r", ObjVnum(obj));
-}
+    bool operator()(room_data* rp)
+    {
+	room_direction_data *exitp;
+	int i;
+
+	for (i = 0; i < 6; i++) 
+	{
+	    if ((exitp = EXIT(rp, i))) 
+	    {
+		if (real_roomp(exitp->to_room) == NULL)
+		    mSB.printf("  %d: invalid exit to room %d.\n\r",
+			       rp->number, exitp->to_room);
+		if (exitp->key > 0 && real_object(exitp->key) < 0)
+		    mSB.printf("  %d: missing key object %d.\n\r",
+			       rp->number, exitp->key);
+	    }
+	}
+
+	if (rp->tele_time > 0 && real_roomp(rp->tele_targ) == NULL)
+	    mSB.printf("  %d: invalid teleport target %d.\n\r",
+		      rp->number, rp->tele_targ);
+	
+	return false;
+    }
+
+private:
+    string_block& mSB;
+};
+
+class ShowRoomExits : public RoomIterator
+{
+public:
+    ShowRoomExits(string_block& sb, int target) : mSB(sb), mTarget(target) {}
+
+    bool operator()(room_data* rp)
+    {
+	for (int i = 0; i < 6; i++) 
+	    if (EXIT(rp, i) && EXIT(rp, i)->to_room == mTarget)
+		mSB.printf("  %d:  %s exit.\n\r", rp->number, dirs[i]);
+	if (rp->tele_time > 0 && rp->tele_targ == mTarget)
+	    mSB.printf("  %d:  teleports.\n\r", rp->number);
+
+	return false;
+    }
+
+private:
+    string_block&	mSB;
+    int			mTarget;
+};
+
+class ShowRoomKey : public RoomIterator
+{
+public:
+    ShowRoomKey(string_block& sb, int target) : mSB(sb), mTarget(target) {}
+
+    bool operator()(room_data* rp)
+    {
+	for (int i = 0; i < 6; i++)
+	    if (EXIT(rp, i) && EXIT(rp, i)->key == mTarget)
+		mSB.printf("  %d: %s door.\n\r", rp->number, dirs[i]);
+
+	return false;
+    }
+
+private:
+    string_block&	mSB;
+    int			mTarget;
+};
+
+class ShowObjectKey : public ObjectIterator
+{
+public:
+    ShowObjectKey(string_block& sb, int target) : mSB(sb), mTarget(target) {}
+
+    bool operator()(obj_data* obj)
+    {
+	if (obj->type_flag == ITEM_CONTAINER &&
+	    obj->value[2] == mTarget)
+	    mSB.printf("  Key to object %d.\n\r", ObjVnum(obj));
+	return false;
+    }
+
+private:
+    string_block&	mSB;
+    int			mTarget;
+};
 
 
 void do_show(COMMAND_ARGS) {
@@ -3442,71 +3516,79 @@ void do_show(COMMAND_ARGS) {
                               (*it).name.c_str());
                 }
         }
-
-
-    } else if (is_abbrev(buf, "rooms")) {
+    }
+    else if (is_abbrev(buf, "rooms"))
+    {
         only_argument(argument, zonenum);
 
-        sb.append("VNUM  rnum type         name [BITS]\n\r");
-        if (is_abbrev(zonenum, "death")) {
-            room_iterate(print_death_room, &sb);
-        } else if (is_abbrev(zonenum, "nomagic")) {
-            room_iterate(print_nomagic_room, &sb);
-        } else if (1!=sscanf(zonenum,"%d", &zone) ||
-                   zone<0 || zone>(int) zone_table.size()) {
-            sb.append("I need a zone number with this command\n\r");
+	char* ptr;
+	zone = strtol(zonenum, &ptr, 10);
 
+	if(ptr == zonenum)
+	{
+	    FLAGS	flags = getbit(zonenum, room_bits);
 
-        } else {
-            show_room_zone_struct	srzs;
+	    if((FLAGS) -1 == flags)
+		print_ch(ch, "Unknown flags: %s\n", zonenum);
+	    else
+	    {
+		PrintFlaggedRoom iter(sb, flags);
+		iter.iterate();
+	    }
+	}
+	else if(zone < 0 || zone >= (int) zone_table.size())
+	{
+	    sb.printf("Illegal zone #%d\n\r", zone);
+        }
+	else 
+	{
+	    int bottom, top;
 
-            srzs.bottom = zone ? (zone_table[zone-1].top+1) : 0;
-            srzs.top = zone_table[zone].top;
+            bottom = zone ? (zone_table[zone-1].top+1) : 0;
+            top = zone_table[zone].top;
 
-            srzs.blank = 0;
-            srzs.sb = &sb;
-            room_iterate(show_room_zone, &srzs);
+	    ShowRoomZone	srzs(sb, bottom, top);
 
-            if (srzs.blank) {
-                sb.printf("rooms %d-%d are blank\n\r", srzs.startblank,
-                          srzs.lastblank);
-                srzs.blank = 0;
-            }
+	    srzs.iterate();
         }
 
     } else if (is_abbrev(buf, "errors")) {
         sb.printf("Room Errors\n\r-----------\n\r");
-        room_iterate(show_room_errors, &sb);
+	ShowRoomErrors	iter(sb);
+	iter.iterate();
     }
     else if (is_abbrev(buf, "exits")) {
-        show_int_struct sis;
-
         only_argument(argument, zonenum);
         if (!*zonenum || !isdigit(*zonenum) || !real_roomp(atoi(zonenum)))
             sb.append("That is not a valid room number.\n\r");
 
-        else {
-            sis.num = atoi(zonenum);
-            sis.sb = &sb;
-            sb.printf("Rooms with exit to room %d:\n\r", sis.num);
+        else
+	{
+	    int	number = atoi(zonenum);
 
-            room_iterate(show_room_exits, &sis);
+            sb.printf("Rooms with exit to room %d:\n\r", number);
+
+	    ShowRoomExits  iter(sb, number);
+
+	    iter.iterate();
         }
     }
     else if (is_abbrev(buf, "key")) {
-        show_int_struct sis;
-
         only_argument(argument, zonenum);
         if (!*zonenum || !isdigit(*zonenum))
             sb.append("That is not a valid key number.\n\r");
 
-        else {
-            sis.num = atoi(zonenum);
-            sis.sb = &sb;
-            sb.printf("Locks which fit key %d:\n\r", sis.num);
+        else
+	{
+	    int key = atoi(zonenum);
 
-            room_iterate(show_room_key, &sis);
-            object_iterate(show_obj_key, &sis);
+            sb.printf("Locks which fit key %d:\n\r", key);
+
+	    ShowRoomKey	rooms(sb, key);
+	    rooms.iterate();
+
+	    ShowObjectKey objects(sb, key);
+	    objects.iterate();
         }
     } else if(is_abbrev(buf, "shoperr")) {
         check_shops(ch);

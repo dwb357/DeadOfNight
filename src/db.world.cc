@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:02:58 $
+*  $Revision: 1.70 $
  */
 
 #include "system.h"
@@ -49,14 +49,20 @@ int is_empty(int zone_nr);
 void SetObjectLevel(obj_data* obj, int level);
 
 /* for setting zone flags */
-class zone_flag {
+class zone_flag : public RoomIterator 
+{
 public:
-    FLAGS	add_flags;	// flags to add
-    FLAGS	del_flags;	// flags to remove
-    word	zone;		// zone to operate
-};
-void zone_room_flags(int rnum, room_data *rp, void *data);
+    zone_flag(word zone, FLAGS add, FLAGS del)
+	: mZone(zone), mAddFlags(add), mDelFlags(del)
+    {
+    }
 
+    bool operator()(room_data* rp);
+
+private:
+    word	mZone;
+    FLAGS	mAddFlags, mDelFlags;
+};
 
 room_data*      FindRoom(GAMEDATA id) {
     return dynamic_cast<room_data*>(game_data::FindGame(id));
@@ -422,13 +428,10 @@ void renum_zone_table(void) {
                 (*comm).arg1 = rnum;
                 break;
             case 'Z':
-                zone_flag zflag;
-
-                zflag.add_flags = (*comm).arg1;
-                zflag.del_flags = (*comm).arg2;
-                zflag.zone = zone - zone_table.begin();
-
-                room_iterate((room_iterate_func) zone_room_flags, &zflag);
+                zone_flag zflag((*comm).arg1,
+				(*comm).arg2,
+				zone - zone_table.begin());
+		zflag.iterate();
                 break;
             }
         }
@@ -844,7 +847,6 @@ int room_enter(int key, room_data* rv) {
 #if HASH
     return hash_enter(&room_db, key, rv);
 #else
-
     if(room_db[key])
         return 0;
 
@@ -859,10 +861,8 @@ int room_remove(int key) {
     room_data *tmp;
 
 #if HASH
-
     tmp = hash_remove(&room_db, key);
 #else
-
     tmp = room_db[key];
     room_db[key] = 0;
 #endif
@@ -872,36 +872,43 @@ int room_remove(int key) {
     return(0);
 }
 
-void room_iterate(room_iterate_func func, void *cdata) {
+bool RoomIterator::iterate(void) 
+{
 #if HASH
     hash_iterate(&room_db, func, data);
 #else
-
     register int	i;
 
-    for (i=0; i<=top_of_world; i++) {
+    for(i = 0 ; i <= top_of_world ; i++) 
+    {
         room_data  *temp;
 
         if((temp = room_db[i]) != 0)
-            (func)(i, temp, cdata);
+	    if(operator()(temp))
+		return true;
     }
+
+    return false;
 #endif
 }
 
 
-void zone_room_flags(int rnum, room_data *rp, void *data) {
-    zone_flag *zflags = (zone_flag *) data;
-
-    if (zflags->zone == rp->zone) {
-        SET_BIT(rp->room_flags, zflags->add_flags);
-        REMOVE_BIT(rp->room_flags, zflags->del_flags);
+bool zone_flag::operator()(room_data* rp)
+{
+    if (mZone == rp->zone) 
+    {
+        SET_BIT(rp->room_flags, mAddFlags);
+        REMOVE_BIT(rp->room_flags, mDelFlags);
     }
+
+    return false;
 }
 
 /*
 **  this duplicates the code in room_find, because it is much quicker this way.
 */
-room_data *real_roomp(int virt) {
+room_data *real_roomp(int virt) 
+{
 #if HASH
     return hash_find(&room_db, virt);
 #else

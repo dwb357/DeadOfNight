@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:07:28 $
+*  $Revision: 1.24 $
 */
 namespace std {
 #define str_dup(str)	__strdup(str, __FILE__, __LINE__)
@@ -16,6 +16,7 @@ int str_cmp(const char*, const char*);
 int strn_cmp(const char*, const char*, int);
 char *str_str(char *cs, char *ct);
 void snprintbit(unsigned long vector, const char* names[], char* result, int bufsize);
+FLAGS getbit(const char* string, const char* names[]);
 void snprinttype(int type, const char* names[], char* result, int bufsize);
 bool getnall(const char* name, char* newname, int bufsize);
 int getabunch(const char* name, char* newname);

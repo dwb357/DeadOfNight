@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:52 $
-*  $Revision: 1.70 $
+*  $Author: dwb $
+*  $Date: 2002/10/20 02:18:28 $
+*  $Revision: 1.71 $
  ************************************************************************* */
 
 #include "system.h"
@@ -892,22 +892,38 @@ void do_dispel(COMMAND_ARGS) {
 
 void show_ongoing(char_data* ch, game_data* vict,
                   int type, int cost);
-class sum_struct {
+
+class RoomOngoingMana : public RoomIterator
+{
 public:
-    GAMEDATA ch;
-    int sum;
+    RoomOngoingMana(char_data* ch) : mChar(ch->GlobalIdent()), mSum(0) {}
+
+    bool operator()(room_data* rp)
+    {
+	list<affected_type*>::iterator	aff;
+	char_data* ch = FindChar(mChar);
+	for(aff = rp->affected.begin() ; aff !=rp->affected.end(); aff++)
+	{
+	    if(mChar == (*aff)->caster_id())
+	    {
+		show_ongoing(ch, (*aff)->holder(),
+			     (*aff)->type(), (*aff)->mana_cost());
+		mSum += (*aff)->mana_cost();
+	    }
+	}
+
+	return false;
+    }	
+
+    int GetSum(void) const { return mSum; }
+
+private:
+    GAMEDATA mChar;
+    int mSum;
 };
-void sum_costs(int num,room_data* rp, void* data) {
-    list<affected_type*>::iterator	aff;
-    char_data* ch = FindChar(((sum_struct*)data)->ch); 
-    for(aff = rp->affected.begin() ; aff !=rp->affected.end(); aff++) {
-        if(ch->GlobalIdent() == (*aff)->caster_id()) {
-            show_ongoing(ch, (*aff)->holder(), (*aff)->type(), (*aff)->mana_cost());
-            ((sum_struct*)data)->sum += (*aff)->mana_cost();
-        }
-    }
-}
-void do_ongoing_mana(COMMAND_ARGS) {
+
+void do_ongoing_mana(COMMAND_ARGS) 
+{
     int				total = 0;
     list<affected_type*>::iterator	aff;
     game_data*		targ;
@@ -930,11 +946,10 @@ void do_ongoing_mana(COMMAND_ARGS) {
         }
     }
     END;
-    sum_struct sumstr;
-    sumstr.ch=ch->Ident();
-    sumstr.sum=total;
-    room_iterate(sum_costs,(void*)&sumstr);
-    total=sumstr.sum;
+
+    RoomOngoingMana rooms(ch);
+
+    total += rooms.GetSum();
 
     print_ch(ch, "%-20s %3d\n\r", "Total:", total);
 }

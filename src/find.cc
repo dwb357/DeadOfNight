@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:15 $
+*  $Revision: 1.28 $
 */
 
 #include "system.h"
@@ -474,52 +474,59 @@ obj_data *get_obj_vis_world(char_data *ch, const char *name, int *count, game_te
     return NULL;
 }
 
-class search_data {
+class RoomNameSearch : public RoomIterator
+{
 public:
-    int j;
-    int number;
-    bool done;
-    sstring_t name;
-    GAMEDATA ch;
-    game_test_func func;
-    dword answer;
+    RoomNameSearch(char_data* ch,
+		   int count,
+		   const char* name,
+		   game_test_func func)
+	: mChar(ch), mCount(count), mFunc(func), mAnswer(0)
+    {
+	mIndex = get_number(&name);
+	mName = name;
+    }
+
+    bool operator()(room_data* rp)
+    {
+	if(mName == rp->name && mFunc(mChar, rp))
+	{
+	    if(++mCount == mIndex)
+	    {
+		mAnswer = rp->number;
+		return true;
+	    }
+	}
+
+	return false;
+    }
+
+    dword GetAnswer(void) const { return mAnswer; }
+    dword GetCount(void) const { return mCount; }
+
+private:
+    char_data* mChar;
+    int mCount;
+    game_test_func mFunc;
+    dword mAnswer;
+    int	mIndex;
+    sstring_t mName;
 };
 
-void room_name_search(int num,room_data* room, void* data) {
-    search_data* blah=(search_data*)data;
-    char_data* ch = FindChar(blah->ch);
-    if (!blah->done) 
-        if (!blah->name.compare(room->name) && (*(blah->func))(ch,
-room))
-            if (++(blah->j)==blah->number) {
-                blah->done=true;
-                blah->answer=room->number;
-                return;
-            }
-}
+room_data *get_room_vis_world(char_data *ch, const char *name, 
+			      int *count, game_test_func test) 
+{
+    RoomNameSearch	iter(ch, count ? *count : 0, name, test);
 
-room_data *get_room_vis_world(char_data *ch, const char *name, int *count, game_test_func test) {
-    int j, number;
+    if(iter.iterate())
+        return real_roomp(iter.GetAnswer());
 
-    number = get_number(&name);
-    j = count ? *count : 0;
-    search_data data;
-    data.j=j;
-    data.number=number;
-    data.name=name;
-    data.done=false;
-    data.answer=0;
-    data.func=test;
-    data.ch=ch->Ident();
-
-    room_iterate(room_name_search,&data);
-    if (data.done)
-        return real_roomp(data.answer);
     if (count)
-        *count = data.j;
+        *count = iter.GetCount();
 
     return NULL;
 }
+
 
 /*search the entire world for an object, and return a pointer  */
 obj_data *get_obj_vis(char_data *ch, const char *name, game_test_func test) {

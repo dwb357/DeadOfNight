@@ -8,9 +8,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:02:21 $
+*  $Revision: 1.62 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -224,8 +224,17 @@ int virt_script(int real);
 int real_object(int virt);
 int virt_object(int real);
 int ObjVnum(obj_data *o);
-typedef void (*obj_iterate_func)(int index, obj_data* obj, void *c_data);
-void object_iterate(obj_iterate_func func, void *cdata);
+
+class ObjectIterator
+{
+public:
+    ObjectIterator(void) {}
+    virtual ~ObjectIterator(void) {}
+
+    virtual bool	operator()(obj_data* obj) = 0;
+
+    bool	iterate(void);
+};
 
 int real_mobile(int virt);
 int virt_mobile(int real);
@@ -238,8 +247,18 @@ room_data *real_roomp(int virt);
 int room_enter(int key, room_data *rp);
 room_data *room_find_or_create(int key);
 int room_remove(int key);
-typedef void (*room_iterate_func)(int index, room_data* rd, void* c_data);
-void room_iterate(room_iterate_func func, void *cdata);
+
+class RoomIterator
+{
+public:
+    RoomIterator(void) {}
+    virtual ~RoomIterator(void) {}
+
+    virtual bool	operator()(room_data* rp) = 0;
+
+    virtual bool	iterate();
+};
+
 int same_zone(char_data* ch, char_data* vict);
 int room_of_object(obj_data* obj);
 
