@@ -4,13 +4,6 @@ create CGuild
 	master		"Malice"
 end
 create CGuild
-	number		2
-	name		"Chaos Order"
-	master		"Kewl"
-	entry		15
-	max		10
-end
-create CGuild
 	number		3
 	name		"SOLARIAN"
 	master		"Stormy"
@@ -36,7 +29,7 @@ create CGuild
 end
 create CGuild
 	number		7
-	name		"Diablo"
+	name		"Cult of the Ebony Flame"
 	master		"Harbinger"
 	entry		15
 end
