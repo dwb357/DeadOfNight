@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/14 05:45:54 $
-*  $Revision: 1.22 $
+*  $Date: 1998/06/18 20:15:31 $
+*  $Revision: 1.23 $
 */
 #include "config.h"
 
@@ -365,8 +365,7 @@ void do_canibalize (struct char_data *ch, char *argument, int command)
     send_to_char ("Please include a number after the command.\n\r",ch);
     return;
   }
-  sscanf (number,"%d",&hit_points);
-  if(hit_points < 0)
+  if((hit_points = atoi(number)) <= 0)
   {
     send_to_char("nice try bozo\n\r", ch);
     return;
