@@ -43,7 +43,7 @@ peg boy wirt~
 Wirt, the peg-legged boy~
 This short kid hobbles around with his peg leg.
 ~
-This small, scarred boy had an unfortunate run-in with monsters who ate
+This small, scarred boy had an unfortunate run-in with monsters that ate
 his leg.  He was left scarred emotionally and physically.
 ~
 2 262144 0 A 2
@@ -197,11 +197,11 @@ F
 #17160
 crazy asylum man~
 a crazy man~
-This lunatic invites you to hop onto his back for a piggy back ride.
+This lunatic invites you to hop onto his back for a piggyback ride.
 ~
 This poor soul is clearly delusional; his eyes roam back and forth across
 the room with a vacant look.  He seems obsessed with getting you to go on
-a piggy back ride.
+a piggyback ride.
 ~
 2097344 262144 0 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -338,9 +338,10 @@ D0
 ~
 0 0 17151
 D2
+
 ~
 ~
-0 0 1216
+0 0 6301
 S
 #17151
 Courtyard~
@@ -502,7 +503,7 @@ Darkened Hallway~
   This portion of the hall looks a lot like the section to the west, yet
 there are slight differences.  The walls are a bit cleaner and the
 pictures don't seem to be as grimy as before.  The floors look to have
-been travelled more often and as a result are in a little bit better
+been traveled more often and as a result are in a little bit better
 condition from use.  To the south you see the waiting chambers before the
 king's throne room.
 ~
@@ -554,7 +555,7 @@ S
 #17161
 Behind the Throne~
   As you squeeze behind the small throne, you find this small yet well
-kept room.  Upon clearing the entry way the small door behind you closes
+kept room.  Upon clearing the entryway the small door behind you closes
 shut!  In the small room there is a desk with a small glowing orb on it. 
 It emits a faint humming sound as you sit here in the room, wondering
 what to do.  The ground shifts beneath you and your soul is wrenched

@@ -58,8 +58,8 @@ F
 ~
 #6216
 guard~
-a graecian guard~
-A Graecian Guard cautiously watches his post.
+a Graecian guard~
+A Graecian guard cautiously watches his post.
 ~
 This man wears the insignia of the town of Graecia on his breastplate.
 Although, lightly armored, his battle scars indicate that this man REALLY
@@ -100,7 +100,7 @@ F
 #6218
 scholar~
 scholar~
-A Scholar, arguing over the future of Graecia is standing here.
+A scholar, arguing over the future of Graecia is standing here.
 ~
 This feeble old man represents the wisdom of Graecia.  He was taught by
 Aristotle and really is much wiser than you will ever be.  He is advising
@@ -121,7 +121,7 @@ thief assassin~
 an assassin~
 An assassin is hiding here, eager to place a dagger in your back.
 ~
-This cruel man is wearing a black cloak which conceals him very well. 
+This cruel man is wearing a black cloak, which conceals him very well. 
 Judging by the way he stalks you as you look around, it would be a good
 idea to leave before he attacks.
 ~
@@ -142,7 +142,7 @@ hercules~
 Hercules~
 Hercules is resting here, tired from his many labors.
 ~
-Hercules is wearing only a Large belt and shorts about his waist.  He is
+Hercules is wearing only a large belt and shorts about his waist.  He is
 definitely the largest man you have ever seen.  He is wielding a huge
 club that is made from the finest wood in all of Graecia.  His muscles
 are so huge that it looks like he could crush you by flexing.
@@ -204,7 +204,7 @@ The Pyro Hydra is stalking for prey
 ~
 Count them... 1, 2, 4, 8, 10!  Ten huge heads coming from all directions
 to eat you.  He has the body of a dragon, but his ten heads mean that he
-is no push-over.
+is no pushover.
 ~
 4194338 0 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -221,7 +221,7 @@ F
 #6224
 amazon guard~
 an amazon~
-A huge amazon warrior stands here, defending her home.
+A huge Amazon warrior stands here, defending her home.
 ~
 This woman is huge, considering she towers over you at nearly 7 feet in
 height.  Now you know why no one has attacked their secret village and
@@ -246,7 +246,7 @@ Queen Hippolyta, queen of the amazons, stands here.
 This fierce warrior is the queen of the amazons.  You can tell that she
 earned her position by battle.  Like her sisters she is only armed with a
 spear and shield, but her agility is amazing.  Around her waist is a
-Jeweled Girdle, which signifies her leadership over the amazon tribe.
+jeweled girdle, which signifies her leadership over the Amazon tribe.
 ~
 3 128 0 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -263,7 +263,7 @@ F
 #6226
 giant~
 a giant~
-A Huge Two-Headed Giant stands here guarding Geryon.
+A huge two-headed giant stands here guarding Geryon.
 ~
 The only strange thing you notice other than his huge size is his second
 head.  They say two heads are better than one.  As they grin you feel
@@ -302,13 +302,13 @@ F
 
 ~
 #6228
-oxen geryon~
+ox geryon~
 Geryon~
-Geryon, Nero's prized Oxen, stands here eating some grass.
+Geryon, Nero's prized ox, stands here eating some grass.
 ~
-This is the largest oxen you have ever seen.  You can see PRIME RIB
-written all over him in tiny letters.  He is flawless in all respects and
-his presence makes you the slightest bit hungry.
+This is the largest ox you have ever seen.  You can see PRIME RIB written
+all over him in tiny letters.  He is flawless in all respects and his
+presence makes you the slightest bit hungry.
 ~
 2 0 0 A 0
 10 11 11 10d8+41 1d8+6
@@ -360,8 +360,8 @@ F
 #OBJECTS
 #6209
 breast plate~
-a breast plate~
-A breast plate is lying on the ground.
+a breastplate~
+A breastplate is lying on the ground.
 ~
 ~
 9 0 9 73
@@ -379,7 +379,7 @@ a pair of plate sleeves is lying here.
 #6211
 two two-handed sword~
 a two-handed sword~
-A two-handed sword lies here
+A two-handed sword lies here.
 ~
 ~
 5 536870912 8193 65
@@ -388,7 +388,7 @@ A two-handed sword lies here
 #6212
 girdle jeweled~
 a jeweled girdle~
-A Black Girdle studded with rubies is lying here
+A black girdle studded with rubies is lying here.
 ~
 ~
 9 65 2049 0
@@ -401,7 +401,7 @@ A
 #6213
 skin lion~
 a lion skin~
-The Skin of the Nemean Lion is lying here
+The skin of the Nemean Lion is lying here.
 ~
 ~
 9 0 1025 0
@@ -414,7 +414,7 @@ A
 #6214
 green cloak scaly~
 a green cloak~
-The Scaly Green Dragon Cloak is lying here
+The scaly green dragon cloak is lying here.
 ~
 ~
 9 3 1025 2097160
@@ -429,7 +429,7 @@ L
 #6215
 ring scaly~
 a scaly ring~
-A Strange ring is lying here
+A strange ring is lying here.
 ~
 ~
 9 64 3 0
@@ -440,7 +440,7 @@ A
 #6216
 club hercules~
 a giant club~
-A giant two headed club lies here
+A giant two-headed club lies here.
 ~
 ~
 5 570425344 8193 0
@@ -460,16 +460,15 @@ L
 #ROOMS
 #6263
 Entrance to Greece~
-  You have arrived in a strange place indeed.  You are standing on
-the crest of of a huge hill.  The meadow at your feet is peaceful and
-calm, unlike the savage world that you are accustomed.  The meadow
-extends northward to a paved road which extends beyond the range
-of your vision. The view from this hill is awesome.  You have an
-excellent aerial view of this strange place.  To the northeast is
-gigantic mountain, extending above the clouds, that towers above the
-lands below.  To the northwest is vast ocean stretching out of sight.
-You can also make out a city at the end of the great paved road to
-the north. 
+  You have arrived in a strange place indeed.  You are standing on the
+crest of a huge hill.  The meadow at your feet is peaceful and calm,
+unlike the savage world that you are accustomed.  The meadow extends
+northward to a paved road which extends beyond the range of your vision.
+The view from this hill is awesome.  You have an excellent aerial view of
+this strange place.  To the northeast is gigantic mountain, extending
+above the clouds, that towers above the lands below.  To the northwest is
+vast ocean stretching out of sight.  You can also make out a city at the
+end of the great paved road to the north. 
 ~
 62 0 0
 D0
@@ -479,13 +478,13 @@ D0
 S
 #6264
 The Great Brick Road~
-  It is strange indeed to travel on such a straight and smoothly
-paved road.  You notice several deeply worn grooves that seem to run
-parallel to the direction of the road.  These ruts almost seem to be
-part of the road design, but you know better.  To the north the road
-extends northward to the great city on the horizon.  To your east you
-see the beginning of a great forest that makes Mirkwood seem feeble
-in comparison. 
+  It is strange indeed to travel on such a straight and smoothly paved
+road.  You notice several deeply worn grooves that seem to run parallel
+to the direction of the road.  These ruts almost seem to be part of the
+road design, but you know better.  To the north the road extends
+northward to the great city on the horizon.  To your east you see the
+beginning of a great forest that makes Mirkwood seem feeble in
+comparison. 
 ~
 62 0 0
 D0
@@ -499,15 +498,15 @@ D2
 S
 #6265
 On the Road to Graecia~
-  The road continues to the north and the city is slowly getting
-closer. The forest to the east seems even more ominous.  You get the
-feeling that someone is monitoring your progress.  To the west is a
-large building.  As you peer at the building the architecture seems
-quite foreign to you.  There are large columns with bas reliefs of
-great battles supporting the roof.  You hear the sound of laughter and
-cheering from inside the building.  There is also a large insignia
-of the arched entrance of a huge sword.  You are overwhelmed by the
-feeling of safety which issues forth from the building. 
+  The road continues to the north and the city is slowly getting closer.
+The forest to the east seems even more ominous.  You get the feeling that
+someone is monitoring your progress.  To the west is a large building. 
+As you peer at the building the architecture seems quite foreign to you. 
+There are large columns with bas reliefs of great battles supporting the
+roof.  You hear the sound of laughter and cheering from inside the
+building.  There is also a large insignia of the arched entrance of a
+huge sword.  You are overwhelmed by the feeling of safety that issues
+forth from the building. 
 ~
 62 0 0
 D0
@@ -525,15 +524,13 @@ D3
 S
 #6266
 Hall of Mercenaries~
-  Inside the building you notice a large hole in the ceiling
-which illuminates the entire room.  There is a small reflecting
-pool beneath the hole which serves as a basin for the rainwater.
-Inside the building are several armored men and women talking to each
-other, they all stare at you as you enter, then quickly return to
-the business.  Along the walls of this building are larger pictures of
-fabled monsters and fearless men fighting to the death.  You also can
-make out a smaller exit to the north that seems hidden.  To the north
-you can hear the the sounds of water splashing against great rocks. 
+  Inside the building you notice a large hole in the ceiling which
+illuminates the entire room.  There is a small reflecting pool beneath
+the hole, which serves as a basin for the rainwater.  Along the walls of
+this building are larger pictures of fabled monsters and fearless men
+fighting to the death.  You also can make out a smaller exit to the north
+that seems hidden.  To the north you can hear the sounds of water
+splashing against great rocks. 
 ~
 62 0 0
 D0
@@ -547,16 +544,13 @@ D1
 S
 #6267
 The Eastern Edge of the Great Ocean~
-  You have arrived at the eastern edge of the Great Ocean.  There are
-huge boulders scattered along the rocky coast.  As the ocean collides
-with boulders you feel uneasy.  It reminds you that the strange lands
-in which you have entered are filled with great mystery.  Looking out
-to sea you can make out several rocky islands.  Only great legends
-speak of what lies on those unexplored lands.  There are men here
-building sea faring vessels, and you can see a large man directing
-them.  These ships are unlike any you have seen before and they seem
-able to withstand the mighty ocean unlike the rafts and canoes in
-which you are so familiar. 
+  You have arrived at the eastern edge of the great ocean.  There are
+huge boulders scattered along the rocky coast.  Looking out to sea you
+can make out several rocky islands.  Only great legends speak of what
+lies on those unexplored lands.  There are men here building seafaring
+vessels, and you can see a large man directing them.  These ships are
+unlike any you have seen before and they seem able to withstand the
+mighty ocean unlike the rafts and canoes of which you are so familiar. 
 ~
 62 0 0
 D1
@@ -574,11 +568,11 @@ D3
 S
 #6268
 Intersection of the Great Road~
-  You are standing at the intersection of a paved road and a dusty
-trail.  The paved road goes north and south.  To the north is the city
-of Graecia, and to the south the road leads into the hills.  The dusty
-path goes to the east and west.  To the west, the path leads to the
-vast ocean and to the east the path twists into a mysterious forest. 
+  You are standing at the intersection of a paved road and a dusty trail. 
+The paved road goes north and south.  To the north is the city of
+Graecia, and to the south the road leads into the hills.  The dusty path
+goes to the east and west.  To the west, the path leads to the vast ocean
+and to the east the path twists into a mysterious forest. 
 ~
 62 0 0
 D0
@@ -601,10 +595,10 @@ S
 #6269
 Gateway to Greece~
   Unlike the city of Midgaard, this city does not need any walls to
-protect it.  The reputation of the Graecian soldiers is such that no
-army would consider an invasion upon this fabulous city.  Beyond the
-city entrance is the Main Plaza, which serves as the center of activity
-for Graecia. 
+protect it.  The reputation of the Graecian soldiers is such that no army
+would consider an invasion upon this fabulous city.  Beyond the city
+entrance is the main plaza, which serves as the center of activity for
+Graecia. 
 ~
 62 0 0
 D0
@@ -618,16 +612,16 @@ D2
 S
 #6270
 Main Plaza~
-  This is the center of activity for the town of Graecia.  You can
-see artisans showing their fine works and crafts, entertainers
-playing their instruments, and in a corner is a group engaged in a
-heated debate. Chariots are passing through at a such rapid pace,
-you almost have to actively dodge them.  To the north is the Palace
-and Grand Hall of the ruler of Graecia.  To the east and west, paved
-roads extend throughout the town.  As you look to the east you can
-see buildings built of fine materials such as marble and obsidian,
-while to the west the shadows make the road look a bit threatening.
-A paved road also extends to the south gate of town. 
+  This is the center of activity for the town of Graecia.  You can see
+artisans showing their fine works and crafts, entertainers playing their
+instruments, and in a corner is a group engaged in a heated debate.
+Chariots are passing through at a such rapid pace, you almost have to
+actively dodge them.  To the north is the palace and grand hall of the
+ruler of Graecia.  To the east and west, paved roads extend throughout
+the town.  As you look to the east you can see buildings built of fine
+materials such as marble and obsidian, while to the west the shadows make
+the road look a bit threatening.  A paved road also extends to the south
+gate of town. 
 ~
 62 0 0
 D0
@@ -650,19 +644,15 @@ S
 #6271
 Grand Hall of Agamemnon~
   Scholars and wise men make up the court of King Agamemnon.  You have
-intercepted a great debate.  As you enter the scholars recognize that
-you are foreigners and hail your arrival.  King Agamemnon welcomes you
-to the land of Graecia and bids you a safe journey.  He is seated on
-a throne of pure gold embedded with so many jewels that the sunlight
-reflected from them nearly blinds you.  You consider stealing some
-of the jewels, but you realize that Agamemnon could smite you if you
-angered him.  At his side, Clytemnestra, his wife, smiles with a glint
-of betrayal in her eyes.  After greeting you the court ignores you
-and returns to their discussion.  There are also large columns here
-providing tall deep shadows and occasionally you can see a figure
-dart in between them.  You realize that even the brave Agamemnon is
-not without enemies and this land of Graecia is not as peaceful as
-it seems. 
+intercepted a great debate.  As you enter the scholars recognize that you
+are foreigners and hail your arrival.  King Agamemnon welcomes you to the
+land of Graecia and bids you a safe journey.  He is seated on a throne of
+pure gold embedded with so many jewels that the sunlight reflected from
+them nearly blinds you.  At his side, Clytemnestra, his wife, smiles with
+a glint of betrayal in her eyes.  There are also large columns here
+providing tall deep shadows and occasionally you can see a figure dart in
+between them.  You realize that even the brave Agamemnon is not without
+enemies and this land of Graecia is not as peaceful as it seems. 
 ~
 62 0 0
 D2
@@ -676,16 +666,16 @@ D4
 S
 #6272
 The Dim Alley~
-  The paved road that you have been accustomed now takes on a
-different look.  The bricks are no longer neatly laid in place, and
-the buildings that you pass are progressively in worse condition.
-Occasionally you see a shadowy figure in the corner of your eyes.
-Whenever you try to catch a glimpse of the figure, it disappears into
-the shadows.  Your progress to the west is blocked by a wooden wall.
-You wonder why a wooden wall is in the middle of the street, then
-you see some movement behind the wall.  An arrow strikes the ground
-at your feet, and you realize that that was only a warning shot.
-Obviously, it would be a good idea to leave this area quickly. 
+  The paved road that you have been accustomed now takes on a different
+look.  The bricks are no longer neatly laid in place, and the buildings
+that you pass are progressively in worse condition.  Occasionally you see
+a shadowy figure in the corner of your eyes.  Whenever you try to catch a
+glimpse of the figure, it disappears into the shadows.  Your progress to
+the west is blocked by a wooden wall.  You wonder why a wooden wall is in
+the middle of the street, then you see some movement behind the wall.  An
+arrow strikes the ground at your feet, and you realize that that was only
+a warning shot.  Obviously, it would be a good idea to leave this area
+quickly. 
 ~
 62 0 0
 D3
@@ -695,14 +685,14 @@ D3
 S
 #6273
 Path of Gold~
-  The bricks on this portion of the road seem to be coated with
-gold! You can tell by the houses and ornately designed buildings
-that this area of town is where the scholars and merchants live.
-You can see mini fortresses with flowing fountains and beautiful
-gardens latently behind the walls of these buildings.  You would think
-that there would be a crime problem in this area, but the multitude
-of guards in the area suggests otherwise.  To the east is the Main
-Plaza and to the west the road continues. 
+  The bricks on this portion of the road seem to be coated with gold! 
+You can tell by the houses and ornately designed buildings that this area
+of town is where the scholars and merchants live.  You can see many
+fortresses with flowing fountains and beautiful gardens lying behind the
+gates surrounding them.  You would think that there would be a crime
+problem in this area, but the multitude of guards in the area suggests
+otherwise.  To the east is the main plaza and to the west the road
+continues. 
 ~
 62 0 0
 D1
@@ -717,15 +707,13 @@ S
 #6274
 Estate of Nero~
   You have entered the grand estate of Nero.  There are fountains,
-colliseums, statues, and many other fine sculptures in this area.
-There is a large horse seated on a throne here.  The horse prances
-proudly as you enter.  For such a large estate, it seems strange that
-there are not any workers scurrying around looking busy.  In fact it
-is rather quiet. Only the statues and the Horse are here to greet you.
-A man walks by and whispers that Hercules is the only worker employed
-by Nero.  It must be truly a Herculean task to keep this place in
-order.  Paths lead in all directions into the countryside, while to
-the east you can see the edges of town. 
+columns, statues, and many other fine sculptures in this area.  For such
+a large estate, it seems strange that there are not any workers scurrying
+around looking busy.  In fact it is rather quiet.  A man walks by and
+whispers that Hercules is the only worker employed by Nero.  It must be
+truly a Herculean task to keep this place in order.  Paths lead in all
+directions into the countryside, while to the east you can see the edges
+of town. 
 ~
 62 0 0
 D0
@@ -747,12 +735,12 @@ D3
 S
 #6275
 The Augean Stables~
-  You have arrived in a huge stable.  There must be hundreds of
-stalls, all of which are in poor condition.  You can see bales of hay
-waiting to be moved and the stench from the horses is tremendous.
-Poor Hercules will have his hands full keeping this place clean.
-To the west is a small stream that flows with a rapid torrent, and
-to the south is the courtyard of Nero. 
+  You have arrived in a huge stable.  There must be hundreds of stalls,
+all of which are in poor condition.  You can see bales of hay waiting to
+be moved and the stench from the horses is tremendous.  Poor Hercules
+will have his hands full keeping this place clean.  To the west is a
+small stream that flows with a rapid torrent, and to the south is the
+courtyard of Nero. 
 ~
 62 0 0
 D2
@@ -762,11 +750,11 @@ D2
 S
 #6276
 Westward Path on the Estate~
-  You are traveling on a path that leads west into the mountains
-and east towards the courtyard of Nero.  To the north you can see a
-small trail leading into an arbory and to the south the path twists
-into an area overgrown with bushes and tall grass.  The area to the
-south looks like it leads into a swamp. 
+  You are traveling on a path that leads west into the mountains and east
+towards the courtyard of Nero.  To the north you can see a small trail
+leading into an arbor and to the south the path twists into an area
+overgrown with bushes and tall grass.  The area to the south looks like
+it leads into a swamp. 
 ~
 62 0 0
 D0
@@ -788,14 +776,14 @@ D3
 S
 #6277
 End of the Path~
-  You have reached the end of a small path through the estate of
-Nero. All is quiet hear..  In fact all of the sounds that you are
-normally accustomed to are no longer present.  To the west you can
-see an area sheltered from the elements.  It seems to be a cave of a
-burrow of some sort.  A strong smell of death and decay comes from
-the mouth of the cave.  The wind begins to increase in force from
-the west and the stench becomes overpowering.  You realize whatever
-is making that horrid stench must be a formidable creature. 
+  You have reached the end of a small path through the estate of Nero. 
+All is quiet here.  In fact all of the sounds that you are normally
+accustomed to are no longer present.  To the west you can see an area
+sheltered from the elements.  It seems to be a cave of a burrow of some
+sort.  A strong smell of death and decay comes from the mouth of the
+cave.  The wind begins to increase in force from the west and the stench
+becomes overpowering.  Whatever is making that horrid stench must be a
+formidable creature. 
 ~
 62 0 0
 D1
@@ -809,13 +797,13 @@ D3
 S
 #6278
 Den of the Nemean Lions~
-  You have entered the home of the Nemean Lion.  You can tell that
-many a great warrior have perished here by the decoration of skulls
-and bones that are scattered throughout the den.  You also notice
-several bodies in different stages of decay, in fact you can even make
-out the insignia of the Graecian town guard on some of the corpses.
-You realize that whatever is powerful enough to destroy the Graecian
-guard is indeed a force to be reckoned. 
+  You have entered the home of the Nemean Lion.  You can tell that many a
+great warrior have perished here by the decoration of skulls and bones
+that are scattered throughout the den.  You also notice several bodies in
+different stages of decay, in fact you can even make out the insignia of
+the Graecian town guard on some of the corpses.  You realize that
+whatever is powerful enough to destroy the Graecian guard is indeed a
+force to be reckoned. 
 ~
 62 0 0
 D1
@@ -825,13 +813,12 @@ D1
 S
 #6279
 Hidden Swamp~
-  As you push your way through the overgrown area you realize
-that you have stumbled upon a small clearing.  As you look at your
-feet, you realize that you are standing in a small swamp or pond.
-The stench of the stagnant water is unbearable.  You feel a small
-current moving through the water as if SOMETHING were moving about
-your feet in the water.  Suddenly, a creature with ten large heads
-leaps from the swamp and rushes to attack! 
+  As you push your way through the overgrown area you realize that you
+have stumbled upon a small clearing.  As you look at your feet, you
+realize that you are standing in a small swamp or pond.  The stench of
+the stagnant water is unbearable.  You feel a small current moving
+through the water as if SOMETHING were moving about your feet in the
+water.
 ~
 62 0 0
 D0
@@ -840,15 +827,12 @@ D0
 0 -1 6276
 S
 #6280
-The Arbory~
-  This is an isolated arbory in the estate.  Beautiful trees and
-delicious apples grow here.  You are overcome by a sense of peace
-and content.  You start to feel sleepy and it becomes difficult to
-keep your eyes open.  Suddenly, you hear a scream from the north and
-you spring to your feet!  To the north you now see a gate, hidden by
-a large tree. You hear another scream, then the area is overcome by
-great silence.  As you get a better look of the area you also see a
-small stream to the west. 
+The Arbor~
+  This is an isolated arbor in the estate.  Beautiful trees and delicious
+apples grow here.  You are overcome by a sense of peace and content.  To
+the north you now see a gate, hidden by a large tree.  You hear another
+scream, then the area is overcome by great silence.  As you get a better
+look of the area you also see a small stream to the west. 
 ~
 62 0 0
 D0
@@ -862,15 +846,14 @@ D2
 S
 #6281
 Amazon Village~
-  Past the gates is a small community of Amazons living in a well
-concealed area of the estate.  All of the women are in excellent
+  Past the gates is a small community of Amazons living in a
+well-concealed area of the estate.  All of the women are in excellent
 physical condition and by the size of their arms, they look like
-formidable opponents.  As you enter the village they look at you
-with a blank and ominous stare.  You can see corpses of several
-ferocious creatures over a large fire in the center of the village.
-Obviously they know how to use their weapons quite well.  To the
-south you can see a hidden trail leading a small arbory, and to the
-north you can see what appears to be a combat area. 
+formidable opponents.  You can see corpses of several ferocious creatures
+over a large fire in the center of the village.  Obviously they know how
+to use their weapons quite well.  To the south you can see a hidden trail
+leading a small arbor, and to the north you can see what appears to be a
+combat area. 
 ~
 62 0 0
 D0
@@ -884,11 +867,10 @@ D2
 S
 #6282
 Sparring Ring~
-  This area was specifically designed for combat.  You can see an
-area marked by ropes and various implements for destruction lying
-around. You can see the Champion, Queen Hippolyta, practicing with
-several of her bravest warriors.  She invites you into the ring,
-grabs her spear, and prepares to meet your challenge. 
+  This area was specifically designed for combat.  You can see an area
+marked by ropes and various implements for destruction lying around.  You
+can see the champion, Queen Hippolyta, practicing with several of her
+bravest warriors.  
 ~
 62 0 0
 D2
@@ -898,13 +880,11 @@ D2
 S
 #6283
 The Pasture~
-  You have entered the pasture of Nero's Prize Oxen, Geryon.  This oxen
-is not like any mere cow that you have ever seen.  Nero's prize Oxen
-is carefully guarded by a huge, overbearing giant and his faithful
-two headed dog.  The giant grins as you enter and carefully clutches
-his club.  That club looks like it could smash boulders with a single
-blow. You can see that the path continues to the south leading upwards
-into the hills. 
+  You have entered the pasture of Nero's prize ox, Geryon.  This ox is
+not like any mere cow that you have ever seen.  Nero's prize ox is
+carefully guarded by a huge, overbearing giant and his faithful
+two-headed dog.  You can see that the path continues to the south leading
+upwards into the hills. 
 ~
 62 0 0
 D0
@@ -918,10 +898,10 @@ D2
 S
 #6284
 Forgotten Path in the Hills~
-  You are traveling on a deserted path that leads into the hills.
-To the west you can see a huge tree covered mound, which looks to be
-the home of some huge beast, and to the south the path continues its
-climb to a summit on the hills. 
+  You are traveling on a deserted path that leads into the hills.  To the
+west you can see a huge tree-covered mound, which looks to be the home of
+some huge beast, and to the south the path continues its climb to a
+summit on the hills. 
 ~
 62 0 0
 D0
@@ -939,14 +919,14 @@ D3
 S
 #6285
 The Great Mound~
-  You have finally made the climb on to the top of a huge mound.
-There is a single sapling on this hill.  Growing on the tree are
-some golden apples.  You remember that these apples were supposed
-to be guarded by some horrible beast, but there seems to be no sign
-of him now.  As you take a second glance at the mound you see a
-suspicious hole concealed by some debris.  The hole seems to be the
-home of some great monster, and judging by the scales scattered around
-it only one thing comes to mind. That must be the home of a DRAGON!!! 
+  You have finally made the climb on to the top of a huge mound.  There
+is a single sapling on this hill.  Growing on the tree are some golden
+apples.  These apples were supposed to be guarded by some horrible beast,
+but there seems to be no sign of him now.  As you take a second glance at
+the mound you see a suspicious hole concealed by some debris.  The hole
+seems to be the home of some great monster, and judging by the scales
+scattered around it only one thing comes to mind... this must be the home
+of a DRAGON!!! 
 ~
 62 0 0
 D1
@@ -960,11 +940,10 @@ D5
 S
 #6286
 Lair of the Watchful Dragon~
-  You cautiously sneak into this huge chamber.  Scattered throughout
-this chamber are scales, bones, and more coins than you have ever seen.
-But wait, where's the dragon?  This lair seems deserted....  On second
-thought, the stench is too overbearing.  Suddenly you hear a loud
-roar and before you can react, a Huge Dragon is upon you. 
+  You cautiously sneak into this huge chamber.  Scattered throughout this
+chamber are scales, bones, and more coins than you have ever seen.  But
+wait, where's the dragon?  This lair seems deserted... on second thought,
+the stench is too overbearing.
 ~
 62 0 0
 D4
@@ -974,14 +953,13 @@ D4
 S
 #6287
 Mount Aventine~
-  You have finally reached the summit of Mount Aventine.  You have
-a great view of the surrounding lands.  To the north you can see
-the fantastic estate of Nero.  To the east you can see the city of
-Graecia, and the great forest.  Finally, to the south and west you can
-see the vast ocean and islands along the coast.  Standing here are
-two giants. They look at each other and grin evilly.  One assumes a
-wrestling stance and the other grabs a huge club.  They move towards
-you with the intent of battle. 
+  You have finally reached the summit of Mount Aventine.  You have a
+great view of the surrounding lands.  To the north you can see the
+fantastic estate of Nero.  To the east you can see the city of Graecia,
+and the great forest.  Finally, to the south and west you can see the
+vast ocean and islands along the coast.  Standing here are two giants.
+They look at each other and grin evilly.  One assumes a wrestling stance
+and the other grabs a huge club.  
 ~
 62 0 0
 D0
@@ -991,13 +969,12 @@ D0
 S
 #6288
 Path into the Great Forest~
-  You are on a small and spooky path that leads into the Great
-Forest. The trees seem to reach towards you with their twisted and
-gnarled branches.  With closer inspection, you see some very strange
-tracks leading into the forest, reinforcing the rumors that the forest
-is haunted by strange creatures.  To the west a familiar path leads
-to the Great Paved Road and to the east the path winds into the dense
-forest. 
+  You are on a small and spooky path that leads into the great forest.
+The trees seem to reach towards you with their twisted and gnarled
+branches.  With closer inspection, you see some very strange tracks
+leading into the forest, reinforcing the rumors that the forest is
+haunted by strange creatures.  To the west a familiar path leads to the
+great paved road and to the east the path winds into the dense forest. 
 ~
 46 0 3
 D1
@@ -1011,11 +988,11 @@ D3
 S
 #6289
 Path into the Dark Forest~
-  The path twists and winds so much that it makes you lose your sense
-of direction.  The once ominous and active forest suddenly becomes
-still as if disturbed by some presence.  More tracks are here leading
-to the east.  The path leads to the Great Road to the west, and to
-the east the path enters into the mysterious forest. 
+  The path twists and winds so much that it makes you lose your sense of
+direction.  The once ominous and active forest suddenly becomes still as
+if disturbed by some presence.  More tracks are here leading to the east. 
+The path leads to the great road to the west, and to the east the path
+enters into the mysterious forest.
 ~
 46 0 3
 D0
@@ -1033,524 +1010,455 @@ D3
 S
 #6290
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6293
-D1
-~
-~
-0 -1 6292
 D2
 ~
 ~
-0 -1 6291
-D3
+0 0 6291
+D1
 ~
 ~
-0 -1 6289
+0 0 6292
+D0
+~
+~
+0 0 6293
 S
 #6291
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
+D1
+~
+~
+0 0 6304
 D0
 ~
 ~
-0 -1 6290
+0 0 6290
 D2
+
 ~
 ~
-0 -1 6292
+0 0 6291
+D3
+
+~
+~
+0 0 6291
 S
 #6292
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6293
-D1
-~
-~
-0 -1 6293
-D2
-~
-~
-0 -1 6291
 D3
 ~
 ~
-0 -1 6290
+0 0 6290
+D2
+~
+~
+0 0 6304
+D1
+~
+~
+0 0 6301
+D0
+~
+~
+0 0 6296
 S
 #6293
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6294
-D1
-~
-~
-0 -1 6292
 D2
 ~
 ~
-0 -1 6292
+0 0 6290
+D1
+~
+~
+0 0 6296
+D0
+
+~
+~
+0 0 6293
 D3
+
 ~
 ~
-0 -1 6290
+0 0 6293
 S
 #6294
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6294
-D1
-~
-~
-0 -1 6295
-D2
-~
-~
-0 -1 6293
-D3
-~
-~
-0 -1 6294
 S
 #6295
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6297
-D1
-~
-~
-0 -1 6298
-D2
-~
-~
-0 -1 6296
-D3
-~
-~
-0 -1 6294
 S
 #6296
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6295
-D1
-~
-~
-0 -1 6297
 D2
 ~
 ~
-0 -1 6300
+0 0 6292
 D3
 ~
 ~
-0 -1 6297
+0 0 6293
+D1
+~
+~
+0 0 6299
+D0
+
+~
+~
+0 0 6296
 S
 #6297
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6298
-D1
-~
-~
-0 -1 6299
-D2
-~
-~
-0 -1 6295
-D3
-~
-~
-0 -1 6296
 S
 #6298
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6297
-D1
-~
-~
-0 -1 6301
-D2
-~
-~
-0 -1 6296
-D3
-~
-~
-0 -1 6295
 S
 #6299
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6309
-D1
-~
-~
-0 -1 6310
-D2
-~
-~
-0 -1 6302
 D3
 ~
 ~
-0 -1 6297
-S
-#6300
-Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
-~
-46 1 3
-D0
-~
-~
-0 -1 6296
-D1
-~
-~
-0 -1 6301
+0 0 6296
 D2
 ~
 ~
-0 -1 6300
-D3
+0 0 6302
+D1
 ~
 ~
-0 -1 6300
+0 0 6310
+D0
+
+~
+~
+0 0 6299
 S
 #6301
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees.  An
+ancient building, mostly obscured by the forest's growth, lies to the
+north.
 ~
 46 1 3
-D0
-~
-~
-0 -1 6298
-D1
-~
-~
-0 -1 6302
-D2
-~
-~
-0 -1 6303
 D3
 ~
 ~
-0 -1 6300
+0 0 6292
+D2
+~
+~
+0 0 6303
+D1
+~
+~
+0 0 6302
+D0
+
+~
+~
+0 0 17150
 S
 #6302
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6299
-D1
-~
-~
-0 -1 6308
-D2
-~
-~
-0 -1 6303
 D3
 ~
 ~
-0 -1 6301
+0 0 6301
+D0
+~
+~
+0 0 6299
+D1
+~
+~
+0 0 6311
+D2
+
+~
+~
+0 0 6302
 S
 #6303
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6301
-D1
-~
-~
-0 -1 6302
-D2
-~
-~
-0 -1 6307
 D3
 ~
 ~
-0 -1 6304
+0 0 6304
+D2
+~
+~
+0 0 6307
+D0
+~
+~
+0 0 6301
+D1
+
+~
+~
+0 0 6303
 S
 #6304
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6303
-D1
-~
-~
-0 -1 6307
 D2
 ~
 ~
-0 -1 6305
+0 0 6305
+D1
+~
+~
+0 0 6303
 D3
 ~
 ~
-0 -1 6305
+0 0 6291
+D0
+~
+~
+0 0 6292
 S
 #6305
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6304
 D2
 ~
 ~
-0 -1 6306
+0 0 6306
+D1
+~
+~
+0 0 6307
+D0
+~
+~
+0 0 6304
 D3
+
 ~
 ~
-0 -1 6304
+0 0 6305
 S
 #6306
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees.  
 ~
 46 1 3
-D0
-~
-~
-0 -1 6307
-D1
-~
-~
-0 -1 6307
 D2
 ~
 ~
-0 -1 6308
+0 0 6308
+D0
+~
+~
+0 0 6305
+D1
+
+~
+~
+0 0 6306
 D3
+
 ~
 ~
-0 -1 6305
+0 0 6306
 S
 #6307
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6303
-D1
-~
-~
-0 -1 6306
-D2
-~
-~
-0 -1 6306
 D3
 ~
 ~
-0 -1 6304
+0 0 6305
+D0
+~
+~
+0 0 6303
+D1
+
+~
+~
+0 0 6307
+D2
+
+~
+~
+0 0 6307
 S
 #6308
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees.  The
+main path leads north.
 ~
 46 1 3
 D0
 ~
 ~
-0 -1 6302
+0 0 6306
 D1
+
 ~
 ~
-0 -1 6308
+0 0 6308
 D2
+
 ~
 ~
-0 -1 6306
+0 0 6308
 D3
+
 ~
 ~
-0 -1 6308
+0 0 6308
 S
 #6309
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6311
-D1
-~
-~
-0 -1 6310
-D2
-~
-~
-0 -1 6310
-D3
-~
-~
-0 -1 6299
 S
 #6310
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6309
-D1
-~
-~
-0 -1 6309
-D2
-~
-~
-0 -1 6311
 D3
 ~
 ~
-0 -1 6299
+0 0 6299
+D2
+~
+~
+0 0 6311
+D0
+
+~
+~
+0 0 6310
+D1
+
+~
+~
+0 0 6310
 S
 #6311
 Spooky Forest~
-  You have arrived at a small intersection in the forest.  The trees
-are very dense and unnatural-looking.  There are tracks leading in
-all directions along paths twisting in between the mysterious trees. 
+  You have arrived at a small intersection in the forest.  The trees are
+very dense and unnatural-looking.  There are tracks leading in all
+directions along paths twisting in between the mysterious trees. 
 ~
 46 1 3
-D0
-~
-~
-0 -1 6309
-D2
-~
-~
-0 -1 6311
 D3
 ~
 ~
-0 -1 6310
+0 0 6302
+D0
+~
+~
+0 0 6310
+D2
+
+~
+~
+0 0 6311
+D1
+
+~
+~
+0 0 6311
 S
 #6312
 Rocky Path~
   You have arrived at a two way intersection.  There are huge boulders
 stacked in a strange pattern.  A treacherous trail slowly winds towards
-the summit of Mt Olympus.  As you stare to the sky and the peak of
-Mount Olympus, you can see flickers of lightning in the background.
-Another trail leads into a dark cave and rapidly descends out of
-sight. 
+the summit of Mt. Olympus.  As you stare to the sky and the peak of Mount
+Olympus, you can see flickers of lightning in the background.  Another
+trail leads into a dark cave and rapidly descends out of sight. 
 ~
 46 0 4
 D2
@@ -1568,11 +1476,11 @@ D5
 S
 #6313
 Spiraling Trail to Hades~
-  The path becomes steeper and steeper as you descend.  The trail
-turns into a huge spiral staircase that descends out of sight into
-the abyss. Occasionally you see images of people and fire, but they
-vanish before you can get a better look.  You also notice that the
-temperature has begun to rise, and you feel quite uncomfortable. 
+  The path becomes steeper and steeper as you descend.  The trail turns
+into a huge spiral staircase that descends out of sight into the abyss.
+Occasionally you see images of people and fire, but they vanish before
+you can get a better look.  You also notice that the temperature has
+begun to rise, and it is quite uncomfortable. 
 ~
 46 0 4
 D4
@@ -1613,28 +1521,27 @@ S
 6288 1 1100 1300 1150 1350
 6289 1 1100 1500 1150 1550
 6290 1 1100 1700 1150 1750
-6291 1 1300 1700 1350 1750
-6292 1 1100 1900 1150 1950
+6291 1 1269 1700 1319 1750
+6292 1 1100 1839 1150 1889
 6293 1 900 1700 950 1750
-6294 1 700 1700 750 1750
-6295 1 700 1900 750 1950
-6296 1 900 1900 950 1950
-6297 1 500 1900 550 1950
-6298 1 700 2100 750 2150
-6299 1 900 2300 950 2350
-6300 1 1100 1900 1150 1950
-6301 1 1100 2100 1150 2150
-6302 1 1100 2300 1150 2350
-6303 1 1300 2100 1350 2150
-6304 1 1300 1900 1350 1950
-6305 1 1500 1900 1550 1950
-6306 1 1700 1900 1750 1950
-6307 1 1500 2100 1550 2150
-6308 1 1900 1900 1950 1950
-6309 1 700 2300 750 2350
-6310 1 900 2500 950 2550
-6311 1 1100 2500 1150 2550
-6312 1 900 1500 950 1550
+6294 1 1950 100 2000 150
+6295 1 2000 100 2050 150
+6296 1 900 1840 950 1890
+6297 1 2050 100 2100 150
+6298 1 2100 100 2150 150
+6299 1 900 2101 950 2151
+6301 1 1100 1952 1150 2002
+6302 1 1100 2100 1150 2150
+6303 1 1269 1952 1319 2002
+6304 1 1269 1839 1319 1889
+6305 1 1479 1840 1529 1890
+6306 1 1639 1839 1689 1889
+6307 1 1479 1952 1529 2002
+6308 1 1810 1839 1860 1889
+6309 1 2150 100 2200 150
+6310 1 900 2300 950 2350
+6311 1 1100 2300 1150 2350
+6312 1 899 1500 949 1550
 6313 0 1000 1400 1050 1450
 ~
 #SHOPS

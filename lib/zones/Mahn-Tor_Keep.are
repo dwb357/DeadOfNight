@@ -1,6 +1,6 @@
 #MOBILES
 #5850
-mule gibbous con dm~
+mule gibbous~
 Mule Gibbous~
 Mule Gibbous is here, picking squirrels from trees.
 ~
@@ -65,7 +65,7 @@ A slimy, gross creature is here munching on a corpse.
 ~
 The cave dweller looks like a mixture of several disgusting monsters.  It
 has a bird's beak, huge white eyes, a furry body, and long clawed hands
-and feet.  It sees you and snarls.
+and feet.
 ~
 100 32768 0 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -364,7 +364,7 @@ F
 #5869
 minotaur gatekeeper~
 the minotaur gatekeeper~
-A minotaur is here guarding the Keep of Mahn-Tor.
+A minotaur is here guarding the keep of Mahn-Tor.
 ~
 The minotaur stands rigidly before the gates of the keep.  It looks quite
 miserable standing in the driven snow and ice.
@@ -406,7 +406,7 @@ minotaur royal guard~
 the royal minotaur guard~
 The royal minotaur guard considers you an intruder and attacks!
 ~
-The royal guard is quite huge. He is dressed in heavy red armor and
+The royal guard is quite huge.  He is dressed in heavy red armor and
 wields a huge glaive.  He looks quite capable of protecting the keep.
 ~
 35 0 -1000 A 3
@@ -543,8 +543,8 @@ tyrgoth minotaur paladin master~
 Tyrgoth~
 Tyrgoth, the minotaur paladin, is here worshipping silently.
 ~
-Tyrgoth is the minotaur incarnation of good.  You feel safe and at ease
-in his presence.  He is the leader of the Mahn-Tor paladins.
+Tyrgoth is the minotaur incarnation of good.  He is the leader of the
+Mahn-Tor paladins.
 ~
 32803 0 1000 A 4
 46 -20 -20 46d8+1447 5d8+24
@@ -565,7 +565,7 @@ Amyrok, the minotaur arch mage, is here chanting arcane spells.
 ~
 Amyrok is a small minotaur.  He is clad in loose robes and emits an aura
 of power.  He appears quite dangerous, despite his size.  He is the
-leader of the mage's of Mahn-Tor.
+leader of the mages of Mahn-Tor.
 ~
 32803 8 300 A 4
 46 -20 -20 46d8+1447 5d8+24
@@ -605,7 +605,7 @@ Nasturn~
 Nasturn, the minotaur druid, is here studying the arts of nature.
 ~
 Nasturn is quite a natural looking minotaur.  He is dressed in leather
-and wears no metal of any type.  He looks at you and smiles.
+and wears no metal of any type. 
 ~
 32803 33554432 500 A 4
 46 -20 -20 46d8+1447 5d8+24
@@ -646,7 +646,7 @@ Drogar~
 Drogar, the minotaur thief, is here hiding in the shadows.
 ~
 Drogar is clad all in black.  He is tall and slender, unlike most
-minotaur's.  He appears to be quite a skilled thief.
+minotaurs.  He appears to be quite a skilled thief.
 ~
 32803 0 -500 A 4
 46 -20 -20 46d8+1447 5d8+24
@@ -665,9 +665,9 @@ mahn-tor minotaur grand master~
 Mahn-Tor~
 Mahn-Tor, the minotaur grand master, is looking warily at you.
 ~
-Mahn-Tor towers above you. He is simply huge.  Mahn-Tor is clad in the
+Mahn-Tor towers above you.  He is simply huge.  Mahn-Tor is clad in the
 best of armor and robes.  He wields the largest axe you have ever seen. 
-You can see why Mahn-Tor is the leader of the minotaur's.  He is
+You can see why Mahn-Tor is the leader of the minotaurs.  He is
 awe-inspiring.
 ~
 32803 128 -500 A 4
@@ -785,9 +785,9 @@ A
 L
 30
 #5859
-nightbringer sword shortsword~
-a shortsword named 'NightBringer'~
-A very evil looking shortsword lies here.
+nightbringer sword short sword~
+a short sword named 'NightBringer'~
+A very evil looking short sword lies here.
 ~
 ~
 5 0 8193 65
@@ -810,8 +810,8 @@ A
 3 1
 #5861
 breast golden plate~
-a golden breast plate~
-A golden breast plate lies here.
+a golden breastplate~
+A golden breastplate lies here.
 ~
 ~
 9 0 9 65
@@ -1111,9 +1111,9 @@ Some leather pants lie here.
 17 17 0 0
 5 15000 1500
 #5889
-sword shortsword~
-a wicked shortsword~
-A wicked looking shortsword lies here.
+sword short sword~
+a wicked short sword~
+A wicked looking short sword lies here.
 ~
 ~
 5 0 8193 65
@@ -1387,8 +1387,8 @@ A dangerous looking battle axe rests here.
 18 7500 1250
 #5916
 plate steel breast~
-a steel breast plate~
-A fine piece of armor, breast plate, lies here.
+a steel breastplate~
+A fine piece of armor, a breastplate, lies here.
 ~
 ~
 9 0 9 73
@@ -1529,7 +1529,7 @@ A huge mace rests here.
 A
 40 2
 #5931
-seste huge spiked brass knuckles~
+spiked brass knuckles~
 some huge spiked brass knuckles~
 A set of spiked brass knuckles lies here.
 ~
@@ -1647,7 +1647,7 @@ A thick pile of fur lies here.
 #5943
 tunic fur lined~
 a fur lined tunic~
-A fur lined tunic rests here.
+A fur-lined tunic rests here.
 ~
 ~
 9 0 9 0
@@ -1656,12 +1656,10 @@ A fur lined tunic rests here.
 #ROOMS
 #5850
 The Dark Woods~
-  You are travelling through woods that are as dark as night.  The trees
+  You are traveling through woods that are as dark as night.  The trees
 above block all light and wind.  The air is stagnant and smells of death
-and decay.  The lack of sounds and other signs of life make your skin
-crawl and you feel very much like turning back and heading for safer
-areas.  The path leads south into the darkness of the forest.  A
-sign-post stands by the path.
+and decay.  The path leads south into the darkness of the forest.  A
+signpost stands by the path.
 ~
 12 4 3
 D0
@@ -1701,7 +1699,7 @@ S
 #5852
 The Small Intersection in the Forest~
   The forest path splits here in three directions.  Small paths lead to
-the east, north, and south.  The trees above leave a gap which allows
+the east, north, and south.  The trees above leave a gap, which allows
 light to fill the intersection.  It is almost as though you are in a
 circle of light that provides sanctuary in this land of darkness.
 Something has been scrawled in the dirt in blood here. 
@@ -1729,7 +1727,7 @@ The Edge of the Forest and Hills~
   You stand at the edge of a dark forest.  A path leads north into the
 forest and its deadly darkness and silence.  Looking west, you see a path
 that leads up into a foothills region.  Standing here on the boundary
-between light and darkness, you feel very vulnerable and alone. 
+between light and darkness, it seems you are very vulnerable. 
 ~
 12 577 4
 D0
@@ -1763,7 +1761,7 @@ S
 The Dark Forest Path~
   You continue on through darkness and gloom.  The path below you has
 become a wet quagmire.  It is difficult to walk and you make squishing
-sounds as you move on.  Looking east, you see a swampy path. The main
+sounds as you move on.  Looking east, you see a swampy path.  The main
 path leads north and south into darkness. 
 ~
 12 577 3
@@ -1783,9 +1781,9 @@ S
 #5856
 A Turn in the Path~
   The forest path turns here towards the north and west.  To the north,
-you see that the ground has become dank and swampy.  While, the western
+you see that the ground has become dank and swampy, while the western
 path appears to be entering a hilly area.  You hear sounds of swamp
-creatures to the north east. 
+creatures to the northeast. 
 ~
 12 577 3
 D0
@@ -1823,7 +1821,7 @@ S
 #5858
 The Rocky Path~
   The path here winds among the low rocky hills.  The long trek up and
-down the hills begins to tire you greatly.  Looking east, you see a small
+down the hills begins is tiresome.  Looking east, you see a small
 clearing.  More hills are to the north of here. 
 ~
 12 577 4
@@ -1838,7 +1836,7 @@ D1
 S
 #5859
 The Rocky Path~
-  The path here is very rocky and treacherous.  The travelling is rough
+  The path here is very rocky and treacherous.  The traveling is rough
 and you slip and fall often.  Looking south, you see that the path
 continues into the hills.  Smoother ground is to the east, but the path
 seems to lead into a dark forest in that direction. 
@@ -1881,10 +1879,10 @@ S
 #5861
 The Sparse Foothills~
   You are in foothills that are sparsely covered by scraggly bushes and
-weather beaten trees.  There are little signs of life here.  Only bare
-rock and dry dirt can be seen.  Looking east, you see a small pass that
-will allow you to leave the foothills.  The foothills themselves extend
-to the south. 
+weather beaten trees.  There are few signs of life here.  Only bare rock
+and dry dirt can be seen.  Looking east, you see a small pass that will
+allow you to leave the foothills.  The foothills themselves extend to the
+south. 
 ~
 12 577 4
 D1
@@ -1899,7 +1897,7 @@ S
 #5862
 Standing on Level Ground~
   You are standing at the edge of a steep set of foothills.  Looking
-down, you see what appears to be a marshy, dark forest.  It wreaks of
+down, you see what appears to be a marshy, dark forest.  It reeks of
 death and decay.  Even here, you catch its scent on the winds.  From
 here, you can travel south deeper into the foothills or to the west where
 a small pass will allow you to climb down. 
@@ -1937,7 +1935,7 @@ S
 #5864
 Before the Huge Tree~
   You enter a large ring of boulders.  Sheltered by this wall of stones,
-a small cluster of plants have sprung up.  In the center of this group of
+a small cluster of plants has sprung up.  In the center of this group of
 trees and bushes, is a huge gnarled tree.  It appears to have been
 twisted and torn by the forces of nature.  It sways and moans as a strong
 wind from the south tears through its old feeble branches.  The hills
@@ -2003,7 +2001,7 @@ D3
 0 -1 5865
 E
 pile~
-It appears to be some sort of nest......
+  It appears to be some sort of nest...
 ~
 S
 #5867
@@ -2058,7 +2056,7 @@ D5
 0 -1 5871
 S
 #5869
-The Hills Above the Shoreline~
+The Hills above the Shoreline~
   You stand on a rocky summit overlooking a rough shoreline below.  The
 sea wind blows hard across the rocks here and they have been worn smooth
 with time.  Looking around, you notice that you can safely climb down
@@ -2127,7 +2125,7 @@ D4
 S
 #5872
 The Rocky Shore~
-  You stand at the base of some rocky hills, where they meet a rocky
+  You stand at the base of some rocky hills where they meet a rocky
 shore.  A vast sea is to your south.  Looking to the southwest, you see
 a small altar that glows with a eerie blue light.  The shore stretched
 out to the south and west.  It is possible to climb up into the hills
@@ -2171,7 +2169,7 @@ shore here.  Standing here, you can look out across the sea.  You can
 almost imagine that you see a far away island.  Dominating the altar is a
 small blue portal of light.  It is possible to walk south into the
 portal.  The shore itself extends to the north, east, and west.  There
-are SMALL INSCRIPTIONS on the rock at the base of the portal. 
+are small inscriptions on the rock at the base of the portal. 
 ~
 12 1616 3
 D0
@@ -2218,7 +2216,7 @@ Floating in Blue Light~
   You seem to be floating in blue weightlessness.  You tumble head over
 heals and finally right yourself.  Gaining your bearings, you notice that
 there are two "windows" in the sea of blue here.  One to the south shows
-an image of a snowy plain.  Another window the the north shows and image
+an image of a snowy plain.  Another window the north shows and image
 of a rocky shore. 
 ~
 12 1613 0
@@ -2286,8 +2284,8 @@ S
 #5880
 The Turn in the Swampy Path~
   You come upon and bend in the swampy path.  The ground here is fairly
-sturdy, as this place is elevated above the rest of the swamp. Looking
-around, you see a dark, mist filled swamp.  Small paths lead south and
+sturdy, as this place is elevated above the rest of the swamp.  Looking
+around, you see a dark, mist-filled swamp.  Small paths lead south and
 west into the mist. 
 ~
 12 1605 3
@@ -2367,9 +2365,9 @@ D3
 S
 #5884
 Lost in the Mist~
-  You try to peer through the mist...  You see nothing.  It swirls about
+  You try to peer through the mist, but you see nothing.  It swirls about
 you, covering you in a damp sheen.  There is no sound, all light is
-eagerly devoured by the mist.  You feel totally and hopelessly lost. 
+eagerly devoured by the mist.
 ~
 12 1601 4
 D0
@@ -2464,8 +2462,8 @@ D3
 S
 #5888
 Lost in the Mist~
-  You wander, lost, for what seems an eternity.  Then...  From nowhere...
-You see what appears to be trees and hills to the east.  The mist itself
+  You wander, lost, for what seems an eternity.  Then, from nowhere, you
+see what appear to be trees and hills to the east.  The mist itself
 thickens to the west, while it grows thin to the east. 
 ~
 12 1601 3
@@ -2481,7 +2479,7 @@ S
 #5889
 The Solid Path~
   A solid path rises out of the misty swamp.  It leads north, into what
-appears to be a forested area.  The trees, above, allow light and air to
+appears to be a forested area.  The trees above allow light and air to
 penetrate and you can see the sky above.  A thick bank of mist is to your
 west. 
 ~
@@ -2514,7 +2512,7 @@ D2
 0 -1 5889
 S
 #5891
-The Gate Before the Ogre Village~
+The Gate before the Ogre Village~
   You stand before a huge pair of crude, wooden gates.  They are thrown
 open.  Looking inside the gates, you see a crude village.  Large humanoid
 creatures are milling to and fro...  Ogres!  You can head north through
@@ -2576,9 +2574,8 @@ S
 Among the Crude Huts~
   You walk through the crude village.  Small huts made of wood and thatch
 surround you.  Every so often, you can hear grunts and snarls inside the
-huts.  The smell here is unbearable.  You wonder what type of creature
-could possibly live in such squalor.  Small paths lead west and north
-here. 
+huts.  The smell here is unbearable.  What type of creature could
+possibly live in such squalor?  Small paths lead west and north here. 
 ~
 12 576 1
 D0
@@ -2609,7 +2606,7 @@ D2
 0 -1 5892
 S
 #5896
-The Firepit Before the Lodge~
+The Firepit before the Lodge~
   You stand at the edge of a huge firepit.  The heat from the burning
 embers makes you sweat as you stand here.  Large spits above the pit are
 empty but they appear to be quite large enough to hold hapless
@@ -2636,7 +2633,7 @@ D3
 S
 #5897
 The Village Dump~
-  The smell here overpowers you.  All around you are the rotting remains
+  The smell here is overpowering.  All around you are the rotting remains
 of the village's refuse.  Partially eaten corpses, rotting food, and
 other truly disgusting things have been discarded here.  Paths lead south
 and west towards fresher air.
@@ -2671,9 +2668,9 @@ S
 #5899
 The Throne Room~
   You stand in a large, crudely decorated throne room.  A huge throne
-adorned with humanoid skulls sits against the west wall.  A crude, blood
-stained altar is against the east wall.  A doorway is directly to the
-north, long strands of beads block the view of the other side.  Crude
+adorned with humanoid skulls sits against the west wall.  A crude,
+blood-stained altar is against the east wall.  A doorway is directly to
+the north; long strands of beads block the view of the other side.  Crude
 torches light the hall and smoke clings to the ceiling. 
 ~
 12 584 0
@@ -2690,7 +2687,7 @@ S
 The Chieftain's Room~
   This appears to be the ogre chieftain's private quarters.  A huge pile
 of furs is in the far corner.  Large chests fill the room.  All of them
-have heavy pad locks.  The room is filled with trophies of dead enemies. 
+have heavy padlocks.  The room is filled with trophies of dead enemies. 
 It is quite lavishly decorated for such a crude inhabitant as an ogre.  A
 beaded doorway is to the south. 
 ~
@@ -2751,10 +2748,10 @@ S
 #5903
 The Glacier Temple~
   You are in a small temple.  It appears to be built entirely from ice.
-The ice walls are frosted and are opaque.  There is a small blue portal
-here.  You can go north, to enter the portal.  Looking south, you see a
-world of white outside the open doorway.  Swirling snow and bright light
-obscure your view. 
+The ice walls are frosted and opaque.  There is a small blue portal here. 
+You can go north, to enter the portal.  Looking south, you see a world of
+white outside the open doorway.  Swirling snow and bright light obscure
+your view. 
 ~
 12 585 0
 D0
@@ -2929,10 +2926,10 @@ D4
 S
 #5911
 On the Cliffside~
-  You are cling to the side of the cliff.  Looking down, you are
-terrified by the sheer distance to the ground below.  You can climb up
-higher into the cliffs, but the area above is obscured by clouds and you
-cannot tell what lies waiting above. 
+  You are cling to the side of the cliff.  Looking down, the sheer
+distance to the ground below is terrifying.  You can climb up higher into
+the cliffs, but the area above is obscured by clouds and you cannot tell
+what lies waiting above. 
 ~
 12 581 5
 D4
@@ -2948,8 +2945,8 @@ S
 Before the Gates of Mahn-Tor~
   You stand at the edge of a high cliff.  Directly south, set back off
 the cliff's edge, you see a huge pair of gates.  These gates appear to
-carved almost completely out of ICE.  A huge city and keep appear to be
-on the other side of these GATES.  There is also a possibility of
+carved almost completely out of ice.  A huge city and keep appear to be
+on the other side of these gates.  There is also a possibility of
 climbing down the cliff face. 
 ~
 12 577 5
@@ -2987,10 +2984,10 @@ D2
 S
 #5914
 Inside the Gates of Mahn-Tor~
-  You stand just inside the GATES to the city of Mahn-Tor.  The city
+  You stand just inside the gates to the city of Mahn-Tor.  The city
 itself spreads out in front of you.  The buildings are sturdy, as they
 appear to be made from the very rock of this mountain.  Snow falls all
-around and a fine sheet of ICE can be seen covering all but the most used
+around and a fine sheet of ice can be seen covering all but the most used
 walk ways.  Small city streets lead east and west, while a main road
 appears to lead south. 
 ~
@@ -3038,10 +3035,10 @@ D3
 S
 #5916
 The City Streets of Mahn-Tor~
-  You trudge through the snow covered streets.  The street itself is made
+  You trudge through the snow-covered streets.  The street itself is made
 of cobblestones and the footing is quite treacherous.  To the south, you
 see what appears to be a small tavern.  Bright lights shine through the
-windows.  Small streets also lead north and east.  A SMALL SIGN hangs
+windows.  Small streets also lead north and east.  A small sign hangs
 outside the tavern. 
 ~
 12 577 1
@@ -3074,7 +3071,7 @@ the center of the square, but the extreme cold has turned it into an ice
 sculpture.  The water has frozen in arcs through the air.  Snow and ice
 covers the square and small streets lead in all east and west.  To the
 north, you see the gates to the city.  You also notice a small store to
-the south.  A small SIGN hangs outside the store. 
+the south.  A small sign hangs outside the store. 
 ~
 12 577 1
 D0
@@ -3104,9 +3101,9 @@ S
 #5918
 The Streets of Mahn-Tor~
   You walk among the small stores and homes of Mahn-Tor.  The cobblestone
-streets are covered with ice and snow.  Small snow drifts have formed at
-the edges of the streets.  The wind blows fiercely. Small streets lead in
-all directions.  There appears to be a large building to the east, but
+streets are covered with ice and snow.  Small snowdrifts have formed at
+the edges of the streets.  The wind blows fiercely.  Small streets lead
+in all directions.  There appears to be a large building to the east, but
 the snow obscures your view. 
 ~
 12 577 1
@@ -3132,7 +3129,7 @@ The Inn of the Broken Horn~
   You enter a warm tavern.  The room is lit mainly by two huge fireplaces
 at each end of the room.  Small tables and a large bar furnish the room. 
 The inhabitants of the inn are all minotaurs of varying size and
-disposition.  Most seem to regard you with suspicion. But few approach
+disposition.  Most seem to regard you with suspicion, but a few approach
 you.  A large door leads north, out of the bar and back out into the
 cold. 
 ~
@@ -3173,7 +3170,7 @@ Gorak's Training Room~
   This room is full of all sorts of weapons and armors.  Pieces of old
 targets and practice dummies lie all around.  The walls are chipped and
 scored from weapon blows.  This is obviously the room of an avid warrior.
-A RED door leads east. 
+A red door leads east. 
 ~
 12 585 0
 D1
@@ -3188,9 +3185,9 @@ red~
 S
 #5923
 Darkoth's Dark Study~
-  This room is dark.  It wreaks of death and evil.  Arcane symbols and a
+  This room is dark.  It reeks of death and evil.  Arcane symbols and a
 small altar fill the room.  Blood runs from the altar.  It is evident
-that this room is used for unholy purposes.  A BLACK door leads west. 
+that this room is used for unholy purposes.  A black door leads west. 
 ~
 12 585 0
 D1
@@ -3206,7 +3203,7 @@ S
 Tyrgoth's Inner Sanctum~
   Idols to the gods of good fill the room.  White furniture and
 decorations give the room a holy appearance.  It is evident that some
-being of supreme goodness lives here.  A WHITE door leads east. 
+being of supreme goodness lives here.  A white door leads east. 
 ~
 12 585 0
 D1
@@ -3237,7 +3234,7 @@ D3
 S
 #5926
 A Small Guard House~
-  You enter a small guard house.  A huge fireplace lights and warms the
+  You enter a small guardhouse.  A huge fireplace lights and warms the
 room.  Looking around, you see that the room is fairly well furnished.
 Thick rugs and curtains help insulate the room and the beds themselves
 look quite warm.  A table in the center of the room has the remnants of a
@@ -3255,7 +3252,7 @@ Before the Keep of Mahn-Tor~
 mountain.  Huge wooden gates before you provide entrance to the keep.  It
 appears as though the cold here has convinced the guards to seek warmth
 inside.  You see the lights of the city to the west.  You also notice
-small guard houses to the north and south. 
+small guardhouses to the north and south. 
 ~
 12 577 1
 D0
@@ -3277,7 +3274,7 @@ D3
 S
 #5928
 A Small Guard House~
-  You enter a small, but warm, guard house.  Deep rugs and thick curtains
+  You enter a small, but warm, guardhouse.  Deep rugs and thick curtains
 insulate the room.  A huge fireplace lights and warms the room.  Outside,
 you hear the roar of the freezing wind.  A small door leads north out
 into the cold. 
@@ -3310,9 +3307,9 @@ S
 The Hall~
   You are in a huge hall.  Large tapestries line the walls and huge
 statues of various make and appearance are spread about.  The ceiling
-above supports huge candelabra, which light the room. To the east, you
-see a bright light and hear sounds of inhabitation. Looking west, you see
-the entry gates to the keep. 
+above supports huge candelabra, which light the room.  To the east, you
+see a bright light and hear sounds of inhabitation.  Looking west, you
+see the entry gates to the keep. 
 ~
 12 585 0
 D1
@@ -3326,9 +3323,9 @@ D3
 S
 #5931
 The Grand Hall~
-  You are in the main hall of the Keep of Mahn-Tor.  This hall is huge. 
-The wide floor of the hall is an expanse of marble.  Its shimmers in the
-light thrown off by the torches, that line the walls.  To the east, you
+  You are in the main hall of the keep of Mahn-Tor.  This hall is huge. 
+The wide floor of the hall is an expanse of marble.  It shimmers in the
+light thrown off by the torches that line the walls.  To the east, you
 see what appears to be a huge golden throne.  The hall itself stretches
 south and a smaller hall leads to the west. 
 ~
@@ -3349,9 +3346,9 @@ S
 #5932
 The Great Hall~
   You stand in the great hall of the keep.  Huge pillars rise up to the
-vaulted ceiling and torch light glimmers off the marble floor here.  You
-are amazed at the sheer size of the hall.  The hall itself leads north
-and east.  You notice a smaller hall leading south, deeper into the keep. 
+vaulted ceiling and torchlight glimmers off the marble floor here.  The
+sheer size of the hall is amazing.  The hall itself leads north and east. 
+You notice a smaller hall leading south, deeper into the keep. 
 ~
 12 585 0
 D0
@@ -3368,13 +3365,12 @@ D2
 0 -1 5937
 S
 #5933
-Standing Before the Throne~
-  You stand before the THRONE of Mahn-Tor.  This golden throne is so huge
+Standing before the Throne~
+  You stand before the throne of Mahn-Tor.  This golden throne is so huge
 that it takes up almost the entire wall, stretching far above the floor. 
-Sitting upon it, you feel small and feeble.  It is evident that this
-throne is more of a decoration than anything else.  Only the largest of
-kings could sit upon it.  The hall leads south and west into other parts
-of the keep. 
+It is evident that this throne is more of a decoration than anything
+else.  Only the largest of kings could sit upon it.  The hall leads south
+and west into other parts of the keep. 
 ~
 12 585 0
 D1
@@ -3468,8 +3464,8 @@ S
 The Guarded Hall~
   You walk down a torch lit hallway.  It has been carved out of pure
 stone.  It is very quiet in this hall.  You notice rows of colored doors
-on each wall.  To your east, you see a YELLOW door.  To your west, you
-see a RED door.  The hall itself leads south and north. 
+on each wall.  To your east, you see a yellow door.  To your west, you
+see a red door.  The hall itself leads south and north. 
 ~
 12 585 0
 D0
@@ -3500,8 +3496,8 @@ S
 #5939
 The Guarded Hall~
   You walk down a small, quiet, torch lit hallway.  Doors of different
-colors are in each wall.  To your east, you see a MAROON door.  To your
-west, you see a BLACK door.  The hall itself leads north and south. 
+colors are in each wall.  To your east, you see a maroon door.  To your
+west, you see a black door.  The hall itself leads north and south. 
 ~
 12 585 0
 D0
@@ -3544,7 +3540,7 @@ yellow door~
 S
 #5941
 Amyrok's Arcane Study~
-  This room is full of shelves which hold various spell components.  The
+  This room is full of shelves that hold various spell components.  The
 center of the room is occupied by a huge pentagram.  The entire room
 smells of smoke and incense.  The room is obviously used extensively by a
 practicing mage.  A maroon door leads west. 
@@ -3559,7 +3555,7 @@ S
 The Guarded Hall~
   You walk down a quiet hall.  The stone walls here are wet with
 moisture.  Colored doors can be seen in the walls here.  To your east,
-you see a GREEN door.  To your west, you see a WHITE door.  The hall
+you see a green door.  To your west, you see a white door.  The hall
 itself leads north and south. 
 ~
 12 585 0
@@ -3590,7 +3586,7 @@ white~
 S
 #5943
 The Harem Room~
-  This appears to be the harem room of the Keep.  Huge piles of furs and
+  This appears to be the harem room of the keep.  Huge piles of furs and
 beds fill the room.  The lighting is dim, but the room is very warm.  You
 can hear music playing quietly from somewhere.  Beaded doorways lead
 north and east. 
@@ -3654,7 +3650,7 @@ S
 #5947
 The End of the Guarded Hall~
   You are at the end of the hall.  Colored doors line the walls to the
-north.  To your west, you see a BROWN door.  To you east, you see a GREY
+north.  To your west, you see a brown door.  To you east, you see a grey
 door.  The hall itself leads north back along the rows of doors.
 ~
 12 585 0
@@ -3667,6 +3663,7 @@ D1
 grey door~
 39 5908 5948
 D3
+
 ~
 brown door~
 33 5904 5949
@@ -3681,8 +3678,8 @@ brown~
 S
 #5948
 Drogar's Dismal Domicile~
-  This room is dirty and unkept.  Odds and ends of different items lie
-all over.  It is apparent that some type of pack-rat lives here.  It
+  This room is dirty and unkempt.  Odds and ends of different items lie
+all over.  It is apparent that some type of pack rat lives here.  It
 appears as though nothing has ever entered this room and ever left again.
 A grey door leads west. 
 ~
@@ -4037,6 +4034,7 @@ D 0     5939     3     2
 D 0     5942     1     2
 D 0     5942     3     2
 D 0     5947     1     2
+D 0     5948     3     2
 D 0     5948     3     2
 D 0     5912     2     1
 S
