@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1995/10/18 15:07:49 $
-#  $Revision: 1.9 $
+#  $Date: 1995/10/18 22:35:52 $
+#  $Revision: 1.10 $
 #
 
 C = cc
@@ -58,7 +58,6 @@ DB_C = \
 	db.relate.$C \
 	db.utility.$C \
 	db.world.$C \
-	events.$C \
 	handler.$C \
 	hash.$C \
 	limits.$C \
