@@ -1,0 +1,1396 @@
+#MOBILES
+#12900
+dark warrior~
+a dark warrior~
+A dark warrior readies himself for attack.
+~
+This warrior's eyes glow with bloodlust.
+~
+96 33554720 -1000 A 4
+55 -20 -20 50d8+1721 5d8+28
+5000 0
+7 7 4 0 1318912 16
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#12901
+dark cook~
+a dark cook~
+A powerful dark warrior covered with splattered food is here.
+~
+He looks like an incredibly powerful and intelligent dark warrior. 
+That's probably why he was sentenced to serve in the kitchen.
+~
+34 33554944 -1000 A 5
+60 -20 -20 55d8+2095 6d8+28
+8000 0
+7 7 4 0 262144 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#12902
+sleeping dark warrior~
+a dark warrior~
+A dark warrior lounges around, off-duty.
+~
+Clad in armor and weapons of dark obsidian, even when sleeping.
+~
+96 33554720 -1000 A 4
+55 -20 -20 50d8+1721 5d8+28
+5000 0
+4 4 4 0 1318912 16
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#12903
+were-giant were giant~
+a were-giant~
+A were-giant is here looking like a part giant part animal.
+~
+This giant is covered with tangled, matted fur and has long sharp fangs.  
+Hmmmmmm... maybe it isn't a were giant.  It might be a relative of Elmo.
+~
+4194338 512 -500 A 5
+65 -20 -20 60d8+2507 6d8+33
+-1 2576 0 20
+4 4 4 0 264192 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#12904
+elite dark warrior killer~
+a vicious killer~
+A dark warrior stands here with madness in her eyes.
+~
+This muscular warrior is obviously a crazed killer.  No wonder she is
+considered one of the elite.
+~
+32864 33554432 -1000 A 5
+70 -20 -20 60d8+2507 6d8+33
+10020 0
+7 7 5 0 1317888 0
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#12905
+hovering cushion~
+a hovering cushion~
+A soft comfy looking cushion floats here.
+~
+This is a very comfy looking cushion.  It floats and bobs in the air
+almost as if it were alive.
+~
+2097154 268765188 0 A 0
+10 20 20 1d4 1d3
+-1 0 0 18
+7 7 3 0 3940122 233
+S
+
+~
+F
+
+~
+#12906
+spirit guardian~
+a spirit guardian~
+A spirit summoned from a distant plane hovers here.
+~
+It's a ghost, but saying so is akin to saying that a dragon is a lizard. 
+~
+4194306 1073750016 0 A 4
+65 -20 -20 50d8+1721 8d8+50
+-1 0 0 28
+7 7 3 0 3932162 8
+S
+
+~
+F
+
+~
+#12907
+psionist mad estran~
+a crazy, mad, and insane psionist~
+A mad psionist hovers here.  Just looking at him makes your head throb.
+~
+It is unlikely that you have ever seen such madness and evil reflected in
+one person's eyes.
+~
+34 262144 -1000 A 6
+70 -20 -20 65d8+2954 7d8+34
+-1 20007 0 4
+7 7 4 0 1056512 0
+P
+generic_psi
+S
+
+~
+F
+
+~
+#12908
+beast~
+a dangerous beast~
+A drooling, ravenous, hairy, sweaty, smelly, stupid creature crouches here.
+~
+   This has got to be the most dangerous creature you've ever seen, at
+least in the last five minutes.  It looks as though it could rip anything
+apart with its bare hands.
+~
+32806 34341380 0 A 6
+80 -20 -20 70d8+3439 7d8+39
+-1 0 0 13
+7 7 3 0 1374208 524288
+P
+fido
+S
+
+~
+F
+
+~
+#12909
+turtle warrior~
+an anthropomorphic turtle~
+A turtleish thing is here.
+~
+If you were to cross a turtle with a humanoid it might look like this.
+~
+2 327808 0 A 2
+70 -20 -20 60d8+2507 6d8+33
+-1 0 0 12
+7 7 3 112 1316864 1
+P
+generic_warrior
+P
+blocker all up
+S
+
+~
+F
+
+~
+#12910
+spider man~
+a spider man~
+A man with six arms stands here.
+~
+He looks like what you would get if you crossed a man with a spider.
+~
+2 0 0 A 5
+70 -20 -20 60d8+2507 6d8+33
+-1 0 0 9
+7 7 4 0 1317888 0
+P
+generic_ranger
+P
+blocker all up
+S
+
+~
+F
+
+~
+#12911
+dog woman~
+a dog woman~
+A dog woman is here.
+~
+This is a sort of were-dog.  The lack of clothing makes it obvious she is
+a bitch.
+~
+2 0 0 A 5
+70 -20 -20 60d8+2507 6d8+33
+-1 0 0 13
+7 7 5 0 1317888 0
+P
+blocker all up
+P
+generic_thief
+S
+
+~
+F
+
+~
+#12912
+blobby thingy~
+a blobby thingy~
+A blobby thingy stands here looking... well... blobby.
+~
+It looks sort of like jelly.  Red jelly, with stuff floating around in
+it.
+~
+4718594 1074004096 0 A 5
+80 -20 -20 60d8+2507 6d8+33
+-1 30000 0 39
+7 7 3 0 1314144 2
+P
+blocker up
+P
+RustMonster
+S
+
+~
+F
+
+~
+#12913
+pirranahgator~
+a fishy lizard~
+A fishy-looking lizard bares hundreds of razor-sharp teeth hungrily.
+~
+A fish-faced lizard with lots and lots of teeth stands here chomping away
+at anybody within reach.
+~
+96 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 8
+7 7 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#12900
+lion helm~
+a lion helm~
+The golden head of a lion, mouth open in a perpetual roar, lies here.
+~
+use~
+9 100663621 17 1610613743
+10 10 0 0
+10 100000 200000
+A
+17 -15
+A
+45 9699363
+E
+lion helm~
+  This exquisitely crafted helm looks like a majestic lion, its jaws
+gaping wide in a silent roar.
+~
+L
+40
+#12901
+eagle helm~
+an eagle helm~
+A silvery eagle's head lies here.
+~
+use~
+9 100663364 17 1610613355
+5 5 0 0
+1 50000 200000
+A
+17 -25
+A
+39 25
+E
+eagle helm~
+  This helm is crafted from the lightest and hardest of mithrils.  It
+almost seems to stare at you from silvery eyes.
+~
+L
+40
+#12902
+owl helm~
+an owl helm~
+A helm resembling the head of an owl lies here.
+~
+use~
+9 100663364 17 1610613148
+5 5 0 0
+10 100000 200000
+A
+3 1
+A
+4 1
+A
+12 20
+E
+owl helm~
+  It looks exactly like the head of an owl.  A huge owl admittedly but an
+owl nonetheless.
+~
+L
+60
+#12903
+gauntlets wrath holy~
+gauntlets of holy wrath~
+A pair of golden gauntlets engraved with holy symbols lie here.
+~
+use~
+9 100663623 129 1612709906
+10 10 0 0
+10 50000 100000
+A
+40 5
+L
+60
+#12904
+shield striking~
+a shield of striking~
+A small shield lies here glowing with a holy light.
+~
+use~
+5 167772487 24577 1610613739
+0 8 8 14
+12 50000 200000
+A
+40 4
+A
+17 -20
+A
+45 11665418
+E
+small shield~
+  The razor sharp edges on this shield would probably make it a good
+weapon as well as defense.
+~
+L
+70
+#12905
+obsidian armor~
+some obsidian armor~
+Some impressive but brittle looking black armor lies here.
+~
+use~
+9 65736 9 2149581204
+50 50 0 0
+30 3500 3500
+A
+25 -3
+E
+obsidian armor~
+  This glassy black armor looks ready to shatter at any moment.
+~
+L
+30
+#12906
+obsidian helm~
+an obsidian helm~
+An obsidian helm lies here looking ready to break.
+~
+use~
+9 65736 17 2149581204
+25 25 0 0
+20 3500 3500
+A
+25 -3
+E
+obsidian helm~
+  This glassy black helm looks ready to shatter at any moment.
+~
+L
+30
+#12907
+obsidian leggings~
+some obsidian leggings~
+Some obsidian leggings lie here looking ready to break.
+~
+use~
+9 65736 33 2149581204
+20 20 0 0
+30 3500 3500
+A
+25 -3
+E
+obsidian leggings~
+  This glassy black armor looks ready to shatter at any moment.
+~
+L
+30
+#12908
+obsidian arms~
+some obsidian arms~
+Some obsidian arms lie here looking ready to break.
+~
+use~
+9 65736 257 2149581204
+20 20 0 0
+20 3500 3500
+A
+25 -3
+E
+obsidian arms~
+  This glassy black armor looks ready to shatter at any moment.
+~
+L
+30
+#12909
+obsidian sword~
+an obsidian sword~
+A brittle but beautiful looking blade lies here.
+~
+use~
+5 65736 8193 2149581204
+0 6 6 3
+10 45000 90000
+A
+30 8
+A
+30 74
+A
+40 4
+L
+30
+#12910
+spirit blade~
+a blade crafted of holy light~
+A glowing blade of holy light projects from the hilt lying here.
+~
+use~
+5 33554785 8193 1610613743
+0 8 8 11
+5 50000 200000
+A
+40 5
+A
+49 0
+E
+spirit blade~
+  There is an inscription on the hilt: "No darkness will stand before me. 
+No light need fear me."
+~
+L
+65
+#12911
+obsidian chest~
+an obsidian chest~
+An obsidian chest sits here having flowed upward from the floor itself.
+~
+use~
+15 8 0 0
+20 15 12912 0
+10000 0 -1
+#12912
+obsidian key~
+an obsidian key~
+An obsidian key lies here on a necklace of silver wire.
+~
+use~
+18 65544 5 0
+0 0 0 0
+0 0 -1
+E
+key~
+  The key is crudely formed.  It doesn't look so much like it was carved
+out of the stone as it does molded.
+~
+E
+necklace silver~
+  The wire necklace isn't strung through the key but actually grows out
+of it.
+~
+#12913
+soul gem~
+a soul gem~
+A soul gem lies here looking valuable beyond comprehension.
+~
+use~
+14 9 1064961 0
+6 2 100 10
+2 10000 5000
+L
+30
+#12914
+food garbage~
+some mess hall mess~
+A pile of food that smells like garbage lies here rotting.
+~
+use~
+19 16 1 0
+20 0 0 0
+20 0 0
+A
+31 33
+A
+31 59
+A
+53 20
+#12915
+rusty ladle~
+a rusty ladle~
+A rusty ladle encrusted with ages worth of dark warrior dinners.
+~
+use~
+5 570425348 8193 2147484267
+0 8 10 6
+20 10000 50000
+A
+1 2
+A
+40 3
+A
+30 33
+E
+ladle rusty~
+  Ick!
+~
+L
+80
+#12916
+claws beast~
+razor sharp claws~
+Some dangerous looking claws lie here.
+~
+use~
+11 33554448 129 3770679296
+0 0 0 0
+5 50000 150000
+A
+41 5
+L
+50
+#12917
+nunchaku~
+some sticks tied together~
+A pair of short sticks lie here tied together at the ends.
+~
+use~
+5 33554448 8193 371
+0 8 5 4
+10 5000 50000
+A
+2 2
+A
+18 3
+L
+65
+#12918
+orange domino mask~
+an orange domino mask~
+An orange rag lies on the floor.
+~
+use~
+13 134217728 524289 14680068
+0 0 0 0
+0 1000 100
+A
+46 4
+L
+50
+#12919
+blue red tights~
+some blue and red tights~
+A garish pile of blue and red cloth lies here.
+~
+use~
+11 100663296 9 2098047
+0 0 0 0
+0 10000 50000
+A
+25 5
+A
+45 10092594
+E
+blue red tights~
+  They have a styilized spider and web on the front.
+~
+L
+50
+#12920
+katar~
+a katar~
+A sharp pointed weapon of some sort lies here.
+~
+use~
+5 36 24577 2097160
+0 6 6 11
+5 50000 75000
+A
+32 20
+A
+40 2
+E
+katar~
+  It has a horizontal bar to grip, twin bars running the length of the
+forearm for protection, and a sharp piercing blade jutting directly
+forward from the clenched fist.
+~
+L
+60
+#ROOMS
+#12900
+A Horrid Place~
+  You are in a horrible, evil, nasty, rotten, terrible icky place - the
+Dark Warriors' mess hall.  There are tables piled high with trash, or
+food, it's hard to tell which is which.
+~
+0 584 0
+D0
+~
+~
+0 0 12903
+D3
+~
+~
+0 0 12901
+D1
+~
+~
+0 0 12904
+D2
+~
+~
+0 0 12932
+E
+table~
+  It's big and smelly and sags under the weight of the garbage.
+~
+S
+#12901
+Kitchen~
+  Well, this is the kitchen, sort of.  Most kitchens involve the
+preparing of food in some way.  This one pretty much seems a place to
+scoop something out of a trough and ladle it onto plates.  The stuff
+bubbles in the trough, its level slowly rising.
+~
+0 588 0
+D1
+~
+~
+0 0 12900
+E
+stuff trough~
+  You can barely control your stomach.  You've seen a lot of gore in your
+life but this stuff is more disgusting than pink bunny slippers.
+~
+S
+#12902
+The Hallway of Death!~
+  You are in the hallway of death.  If you don't believe it just read the
+sign. Doors line both sides of the hallway as it runs to the east.  At
+the far, far end is a huge set of double doors.
+~
+0 588 0
+D1
+~
+~
+0 0 12905
+D5
+~
+~
+0 0 12931
+E
+sign~
+  This is the hallway of death.  Step out of line or make a mistake and
+you will be marched down it to talk to Estran.
+~
+S
+#12903
+Portal Room~
+  There is a sign on the north wall that reads "Unauthorized personel get
+out of here or else.  Love, Estran".    Below the sign is a large, ugly,
+swirling portal that leads to someplace that is quite likely to be nicer
+than here.
+~
+0 844 0 4
+D2
+~
+~
+0 0 12900
+D0
+
+~
+~
+0 0 12890
+S
+#12904
+Weapons Locker~
+  This is where the off duty dark warriors keep their armor and weapons. 
+The paranoid ones wear them at all times or keep them under their bunks. 
+The room seems to be fairly empty of armor and weapons.
+~
+0 584 0
+D3
+~
+~
+0 0 12900
+S
+#12905
+The Hallway of Death!~
+  The hallway runs to the east and west and there are barracks rooms to
+the north and south.  The floors bear the stains of blood that has so
+permeated the stone that it can withstand any amount of scrubbing.
+~
+0 584 0
+D3
+~
+~
+0 0 12902
+D1
+~
+~
+0 0 12906
+D0
+~
+~
+0 0 12910
+D2
+~
+~
+0 0 12911
+S
+#12906
+The Hallway of Death!~
+  The hallway runs to the east and west and there are barracks rooms to
+the north and south.  The floors bear the stains of blood that has so
+permeated the stone that it can withstand any amount of scrubbing.
+~
+0 584 0
+D3
+~
+~
+0 0 12905
+D1
+~
+~
+0 0 12907
+D0
+~
+~
+0 0 12912
+D2
+~
+~
+0 0 12913
+S
+#12907
+The Hallway of Death!~
+  The hallway runs to the east and west and there are barracks rooms to
+the north and south.  The floors bear the stains of blood that has so
+permeated the stone that it can withstand any amount of scrubbing.
+~
+0 584 0
+D3
+~
+~
+0 0 12906
+D1
+~
+~
+0 0 12908
+D0
+~
+~
+0 0 12914
+D2
+~
+~
+0 0 12915
+S
+#12908
+The Hallway of Death!~
+  The hallway runs to the east and west and there are barracks rooms to
+the north and south.  To the east are the huge double doors leading to
+Estran's throne room.  In contrast to the rest of the hallway the floor
+here appears to be nice and clean.  Apparently not much has lived long
+enough to shed blood here.
+~
+0 584 0
+D3
+~
+~
+0 0 12907
+D1
+
+~
+~
+3 0 12909
+D0
+~
+~
+0 0 12916
+D2
+~
+~
+0 0 12917
+S
+#12909
+Throne Room~
+  This is the throne room of Estran.  I'm not sure it should be
+considered a throne room.  It is completely bare of anything that could
+distract Estran from his meditations.  Only a fanatic and insane psionist
+would live in a place like this.  Then again, trying to take over the
+world could be a pretty good indication that he is fanatic and insane.
+~
+0 66124 0
+D3
+
+~
+~
+3 0 12908
+D1
+These thick bars are bent and seem as though they barely managed to
+contain the creature inside.
+~
+cage~
+3 0 12918
+S
+#12910
+Dark Warrior Barracks~
+  This room is crammed full of tiny smelly little bunks.  I guess the
+dark warriors don't get luxury accommodations.
+~
+0 584 0
+D2
+~
+~
+0 0 12905
+E
+bunks~
+  These bunks are crammed full of tiny biting little bugs.  I guess the
+insects do get luxury accomodations.
+~
+S
+#12911
+Dark Warrior Barracks~
+  This room is crammed full of tiny smelly little bunks.  I guess the
+dark warriors don't get luxury accommodations.
+~
+0 584 0
+D0
+~
+~
+0 0 12905
+E
+bunks~
+  These bunks are crammed full of tiny biting little bugs.  I guess the
+insects do get luxury accomodations.
+~
+S
+#12912
+Were-Giant Barracks~
+  There are only four huge beds in this room.  Looks like the giants get
+better treatment than the dark warriors.
+~
+0 588 0
+D2
+~
+~
+0 0 12906
+S
+#12913
+Were-Giant Barracks~
+  There are only four huge beds in this room.  Looks like the giants get
+better treatment than the dark warriors.
+~
+0 588 0
+D0
+~
+~
+0 0 12906
+S
+#12914
+Elite Dark Warrior Barracks~
+  This is a barracks room of dark warriors, but there are only 4 beds in
+here and everything about the room says that the occupants can kick some
+serious butt.
+~
+0 584 0
+D2
+~
+~
+0 0 12907
+S
+#12915
+Elite Dark Warrior Barracks~
+  This is a barracks room of dark warriors, but there are only 4 beds in
+here and everything about the room says that the occupants can kick some
+serious butt.
+~
+0 584 0
+D0
+~
+~
+0 0 12907
+S
+#12916
+Elite Dark Warrior Barracks~
+  This is a barracks room of dark warriors, but there are only 4 beds in
+here and everything about the room says that the occupants can kick some
+serious butt.
+~
+0 584 0
+D2
+~
+~
+0 0 12908
+S
+#12917
+Elite Dark Warrior Barracks~
+  This is a barracks room of dark warriors, but there are only 4 beds in
+here and everything about the room says that the occupants can kick some
+serious butt.
+~
+0 584 0
+D0
+~
+~
+0 0 12908
+S
+#12918
+A Smelly Cage~
+  This disgusting cage is not fit for man nor beast.  Well, I suppose it
+is fit for beast since one has lived here for many years.  Lets try this
+again, not really fit as such for your ordinary beast, one that prefers
+to live in relative comfort.  However for a ravening bloodthirsty beast
+that lives only to rend and kill it is quite suitable.
+~
+0 841 0 2
+D3
+
+~
+~
+3 0 12909
+S
+#12919
+The Arena~
+  You are in the northwest corner of the arena.  The sand is a little
+less bloody here.  It's probably only about 75 percent saturated.
+~
+0 66120 0
+D1
+~
+~
+0 0 12920
+D2
+~
+~
+0 0 12922
+S
+#12920
+The Arena~
+  You stand at the north end of a huge arena.  The sand is completely
+soaked with blood.  Looks like most people don't get very far into the
+room before they are killed.
+~
+0 66120 0
+D0
+~
+~
+0 0 12932
+D3
+~
+~
+0 0 12919
+D1
+~
+~
+0 0 12921
+D2
+~
+~
+0 0 12923
+S
+#12921
+The Arena~
+  You are in the northeast corner of the arena.  The sand is a little
+less bloody here.  It's probably only about 75 percent saturated.
+~
+0 66120 0
+D3
+~
+~
+0 0 12920
+D2
+~
+~
+0 0 12924
+S
+#12922
+The Arena~
+  You are on the west side of the arena.  The sand is a little less
+bloody here.  It's probably only about 75 percent saturated.
+~
+0 66120 0
+D0
+~
+~
+0 0 12919
+D2
+~
+~
+0 0 12925
+D1
+~
+~
+0 0 12923
+S
+#12923
+The Arena~
+  You are in the middle of the arena.  The sand is a little less bloody
+here.  It's probably only about 75 percent saturated.
+~
+0 66120 0
+D3
+~
+~
+0 0 12922
+D1
+~
+~
+0 0 12924
+D0
+~
+~
+0 0 12920
+D2
+~
+~
+0 0 12926
+S
+#12924
+The Arena~
+  You are on the east side of the arena.  The sand is a little less
+bloody here.  It's probably only about 75 percent saturated.
+~
+0 66120 0
+D3
+~
+~
+0 0 12923
+D0
+~
+~
+0 0 12921
+D2
+~
+~
+0 0 12927
+S
+#12925
+The Arena~
+  You are in the southwest corner of the arena.  The sand is almost
+spotless here.  It's probably only about 25 percent saturated with blood.
+~
+0 66120 0
+D0
+~
+~
+0 0 12922
+D1
+~
+~
+0 0 12926
+S
+#12926
+The Arena~
+  You are on the south end of the arena.  The sand is almost spotless
+here.  It's probably only about 25 percent saturated with blood.
+~
+0 66120 0
+D3
+~
+~
+0 0 12925
+D1
+~
+~
+0 0 12927
+D0
+~
+~
+0 0 12923
+S
+#12927
+The Arena~
+  You are in the southeast corner of the arena.  The sand is almost
+spotless here.  It's probably only about 25 percent saturated with blood.
+~
+0 66120 0
+D3
+~
+~
+0 0 12926
+D0
+~
+~
+0 0 12924
+D1
+~
+~
+0 0 12933
+S
+#12928
+Room at the End of the Tunnel~
+  You stand at level one of the tower of challenge.  Apparently you will
+have to fight your way up to the very top.  This is of course if all the
+guardians are there and alive.  If they aren't, I suppose you could just
+casually walk up.  A tunnel leaves the room to the east then curves
+north.
+~
+0 588 0
+D4
+~
+~
+0 0 12929
+D1
+~
+~
+0 0 12933
+S
+#12929
+Tower of Challenge~
+  This is level two of the tower of challenge.  Here you you are supposed
+to face yet another challenger to your ascention of the tower.
+~
+0 584 0
+D5
+~
+~
+0 0 12928
+D4
+~
+~
+0 0 12930
+S
+#12930
+Tower of Challenge~
+  This is level three of the tower of challenge.  If you are wounded by
+now and the remaining challengers survive you might want to consider
+leaving.
+~
+0 584 0
+D5
+~
+~
+0 0 12929
+D4
+~
+~
+0 0 12931
+S
+#12931
+Tower of Challenge~
+  This is level four of the tower of challenge.  Believe it or not, this
+is the top level.  No more challenges after this... well, not official
+challenges, that is.  If you haven't yet faced Estran and his personal
+guards then they might present a challenge.
+~
+0 66120 0
+D5
+~
+~
+0 0 12930
+D4
+~
+~
+0 0 12902
+S
+#12932
+A Corridor~
+  The coridor itself is unamazing but the smell of blood coming from the
+south is overwhelming.  It's almost as foul as the smell of food coming
+from the north.
+~
+0 588 0
+D0
+~
+~
+0 0 12900
+D2
+~
+~
+0 0 12920
+S
+#12933
+A Dark Tunnel~
+  This tunnel leads out of the arena which is to the west and curves back
+southwest to some place which can't be seen from here.
+~
+0 589 0
+D3
+~
+~
+0 0 12927
+D2
+~
+~
+0 0 12928
+S
+#LAYOUT
+12900 1 155 235 205 285
+12901 1 155 175 205 225
+12902 1 546 266 596 316
+12903 1 100 237 136 280
+12904 1 161 296 200 335
+12905 1 551 343 601 393
+12906 1 551 424 601 474
+12907 1 551 502 601 552
+12908 1 551 571 601 621
+12909 1 524 642 629 744
+12910 1 494 345 544 395
+12911 1 606 342 656 392
+12912 1 491 425 541 475
+12913 1 607 424 657 474
+12914 1 490 503 540 553
+12915 1 610 505 660 555
+12916 1 491 569 541 619
+12917 1 610 574 660 624
+12918 1 551 757 601 807
+12919 1 280 170 330 220
+12920 1 282 223 332 273
+12921 1 280 277 330 327
+12922 1 332 171 382 221
+12923 1 334 224 384 274
+12924 1 333 277 383 327
+12925 1 383 171 433 221
+12926 1 385 225 435 275
+12927 1 385 278 435 328
+12928 1 451 278 501 328
+12929 1 452 219 502 269
+12930 1 452 159 502 209
+12931 1 452 100 502 150
+12932 1 215 229 265 279
+12933 1 385 335 435 385
+~
+#ZONE
+#12900
+Estrans Realm~
+12949 30 2
+* AUTHOR: Todd Hawkins          toddjhawkins@hotmail.com
+*                      The north door in room 1003 currently leads to 5000.  It should lead to room 1065 of Estran1
+*
+*
+*                      SETTING DOOR STATES
+D 0     12908     1     1
+D 0     12909     3     1
+D 0     12909     1     1
+D 0     12918     3     1
+*
+*
+*                      LOADING MOBS
+*
+M 0     12909     1     12928    Turtle Warrior
+E 1     12917     10     16    Equiping warrior with nunchaku
+E 2     12918     10     21    Equiping warrior with mask
+M 0     12912     1     12931    blobby thing on top of tower
+M 0     12910     1     12929    Spider Man
+E 1     12919     20     5    Equiping with tights
+M 0     12911     1     12930    Dog Woman
+E 1     12920     10     16    Equiping with katar
+E 2     12920     10     17    Offhand Katar
+M 0     12913     10     12923    Pirranahgator
+M 0     12913     10     12923    Pirranahgator
+M 0     12913     10     12923    Pirranahgator
+M 0     12913     10     12923    Pirranahgator
+M 0     12913     10     12923    Pirranahgator
+M 0     12913     10     12923    Pirranahgator
+M 0     12913     10     12923    Pirranahgator
+M 0     12913     10     12923    Pirranahgator
+M 0     12913     10     12923    Pirranahgator
+M 0     12913     10     12923    Pirranahgator
+M 0     12900     10     12900    Dark Warriors
+M 0     12900     10     12900    Dark Warriors
+M 0     12900     10     12900    Dark Warriors
+M 0     12900     10     12900    Dark Warriors
+M 0     12900     10     12900    Dark Warriors
+M 0     12902     5     12910    Sleeping Dark Warrior
+M 0     12902     5     12911    Sleeping Dark Warrior
+M 0     12904     8     12914    Elite Dark Warriors
+E 1     12909     50     16    Sword
+E 2     12908     50     10    Arms
+E 3     12907     50     7    Legs
+E 4     12906     50     6    Helm
+E 5     12905     50     5    Body
+M 0     12904     8     12915    Elite Dark Warriors
+E 1     12909     50     16    Sword
+E 2     12908     50     10    Arms
+E 3     12907     50     7    Legs
+E 4     12906     50     6    Helm
+E 5     12905     50     5    Body
+M 0     12904     8     12916    Elite Dark Warriors
+E 1     12909     50     16    Sword
+E 2     12908     50     10    Arms
+E 3     12907     50     7    Legs
+E 4     12906     50     6    Helm
+E 5     12905     50     5    Body
+M 0     12904     8     12917    Elite Dark Warriors
+E 1     12909     50     16    Sword
+E 2     12908     50     10    Arms
+E 3     12907     50     7    Legs
+E 4     12906     50     6    Helm
+E 5     12905     50     5    Body
+M 0     12901     1     12901    Dark Cook
+E 1     12915     15     16    Equipping dark cook with ladle
+M 0     12903     8     12912    Sleeping Were Giant
+M 0     12903     8     12913    Sleeping Were Giant
+M 0     12907     1     12909    Estran
+E 1     12912     1     3    Equipping with key
+C 2     12906     2     65536    Spirit Guardian
+C 3     12906     2     65536    Spirit Guardian
+M 0     12905     1     12909    Hovering Cushion
+M 0     12908     2     12918    Vicious beast
+E 1     12916     15     9    Claws of the beast.
+*
+*
+*                      LOADING OBJECTS
+*
+X 0     12914     12901          remove food
+O 0     12914     100     12901    Putting food in kitchen
+X 0     12914     12901          remove food
+O 0     12914     100     12901    Putting food in kitchen
+X 0     12914     12901          remove food
+O 0     12914     100     12901    Putting food in kitchen
+X 0     12914     12901          remove food
+O 0     12914     100     12901    Putting food in kitchen
+X 0     12914     12901          remove food
+O 0     12914     100     12901    Putting food in kitchen
+X 0     12911     12918          remove chest
+O 0     12911     1     12918    loading obsidian chest
+P 1     12913     99     12911    Loading soul gem in chest
+P 2     12903     3     12911    Loading gauntlets of wrath in chest
+P 3     12904     3     12911    Loading shield of striking in chest
+P 4     12910     3     12911    Loading spirit blade in chest
+P 5     12900     10     12911    Loading lion helm in chest
+P 6     12901     10     12911    Loading eagle helm in chest
+P 7     12902     10     12911    Loading owl helm in chest
+*
+*                      ORANGE DOMINO MASK  Don't worry about how powerful it is.  It is Warrior only class and  !MEN !WOMEN no player can wear it.
+*
+*                      SPIDER TIGHTS They add +50 to stun but aren't useable by rangers.  I'm mean.
+*
+*                      SOUL GEM The soul Gem actually functions as a way out of the room.  It is a trap item that does area teleport.
+*
+*                      GAUNTLETS OF  HOLY WRATH Yes +5 bhd is powerful.  But note that it is Paladin and Cleric only class so stone fist can not be used with it.
+*
+*                      SHIELD OF STRIKING is actually a weapon, and adds +10 parry
+*
+*                      SPIRIT BLADE is paladin only and is evil slayer (2xdam vs evil)
+*
+*                      LION HELM gives +35 to warcry.  Same adds as morgul gives to backstab.
+*
+*                      OBSIDIAN BLADE The weapon spells are chill touch and vampyric touch.
+*
+*                      RUSTY LADLE The weapon spell is poison because it is coated with foul food
+*
+*                      GUARDS FOOD The eat spells on the food are POISON and WEAKNESS
+S
