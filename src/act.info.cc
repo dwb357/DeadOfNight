@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/04/10 10:58:06 $
-*  $Revision: 1.192 $
+*  $Date: 2003/04/10 12:32:19 $
+*  $Revision: 1.193 $
  ***************************************************************************/
 
 #include "system.h"
@@ -2528,6 +2528,7 @@ void do_world(COMMAND_ARGS) {
                  DISASTER, DISASTERNUM);
         print_ch(ch, "Amount of gold given at womb: %d\n\r", START_GOLD);
         print_ch(ch, "Amount of levels given at womb: %d\n\r", START_LEVEL);
+        print_ch(ch, "Current unique id max: %ld\n\r", game_data::currentMax);
     }
 }
 
