@@ -1,8 +1,8 @@
 /*
 *									  *
-*  $Author: egreen $							  *
-*  $Date: 1996/07/23 02:08:12 $						  *
-*  $Revision: 1.14 $							  *
+*  $Author: dwb $							  *
+*  $Date: 1996/11/30 06:02:27 $						  *
+*  $Revision: 1.15 $							  *
 */
 
 #include "config.h"
@@ -369,7 +369,7 @@ int split_string(char *str, char *sep, char **argv)
 
 void split_last(const char* src, char* first, char* last)
 {
-    char*	ptr;
+    const char*	ptr;
 
     if(!(ptr = strrchr(src, ' ')))
     {

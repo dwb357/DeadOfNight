@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/11/20 00:03:22 $						  *
-*  $Revision: 1.67 $							  *
+*  $Date: 1996/11/30 06:02:27 $						  *
+*  $Revision: 1.68 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2350,8 +2350,6 @@ void update_hostname(struct descriptor_data* desc)
     if(!(ch = real_character(desc->character)))
 	return;
     
-    if(ch->hostname)
-	FREE(ch->hostname);
-    
-    ch->hostname = str_dup(desc->host);
+    ss_free(ch->hostname);
+    ch->hostname = ss_share(desc->hostname);
 }

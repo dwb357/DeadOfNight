@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: egreen $
-*  $Date: 1996/12/04 04:46:55 $
-*  $Revision: 1.85 $
+*  $Date: 1996/12/13 05:45:21 $
+*  $Revision: 1.86 $
 ************************************************************************* */
 
 #include "config.h"
@@ -295,7 +295,7 @@ void do_auth(struct char_data *ch, char *argument, int cmd)
 		{
 		    print_ch(ch, "%-20s: %s\n",
 			     GET_REAL_NAME(d->character),
-			     d->host);
+			     d->hostname);
 		}
 		else if(flag == -1)
 		{
@@ -409,9 +409,8 @@ void do_passwd(struct char_data *ch, char *argument, int cmdnum)
        return;
    }
 
-   if(player->pwd)
-       FREE(player->pwd);
-   player->pwd = str_dup(crypt(npasswd, GET_NAME(ch)));
+   ss_free(player->password);
+   player->password = ss_make(crypt(npasswd, GET_NAME(ch)));
 
    if(player != ch)
    {
@@ -1300,8 +1299,8 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 
 	    sb.append("  From: ");
 	    sb.append("Connected from: ");
-	    if(k->desc->host)
-		sb.append(k->desc->host); 
+	    if(k->desc->hostname)
+		sb.append(ss_data(k->desc->hostname)); 
 	    else
 		sb.append("nowhere!!");
 	    sb.append("\n\r");
@@ -4061,7 +4060,7 @@ void do_finger(struct char_data *ch, char *argument, int cmd)
 	return;
     }
     
-    arg = victim->hostname;
+    arg = ss_data(victim->hostname);
     while(*arg == '?')
 	arg++;
 

@@ -3,9 +3,9 @@
 *
 *  Usage: contains functions ns lookup and ident
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:34 $
-*  $Revision: 1.9 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:13 $
+*  $Revision: 1.10 $
 **************************************************************************/
 
 #include "config.h"
@@ -73,7 +73,7 @@ bool start_name_server(struct descriptor_data* desc, struct sockaddr_in* peer)
     sprintf(myPort, "%d", port);
     sprintf(hisPort, "%d", ntohs(peer->sin_port));
     
-    desc->host = str_dup(inet_ntoa(peer->sin_addr));
+    desc->hostname = ss_make(inet_ntoa(peer->sin_addr));
 
     if(BanCheck(desc))
 	return true;
@@ -83,7 +83,8 @@ bool start_name_server(struct descriptor_data* desc, struct sockaddr_in* peer)
 				  &name_server_input,
 				  &name_server_error,
 				  IDENT, "ident",
-				  myPort, desc->host, hisPort, NULL)) == NULL)
+				  myPort, ss_data(desc->hostname), 
+				  hisPort, NULL)) == NULL)
     {
 	log("Couldn't launch name server");
     }
@@ -115,9 +116,8 @@ int name_server_input(process_t* proc, char* buf, int len)
 	
     if((d = find_ns_desc(proc)) != NULL)
     {
-	if(d->host)
-	    FREE(d->host);
-	d->host = str_dup(buf);
+	ss_free(d->hostname);
+	d->hostname = ss_make(buf);
 
 	finish_name_server(d);
     }

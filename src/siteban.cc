@@ -228,17 +228,17 @@ bool BanCheck(struct descriptor_data* desc)
     /* determine if the site is banned */
     if(SITELOCK)
     {
-	char*	temphost = strchr(desc->host, '@');
+	char*	temphost;
 	char	tempbuf[256];
 	
 	int	a;
 	
-	if(!temphost)
-	    temphost = desc->host;
+	if(!(temphost = strchr(ss_data(desc->hostname), '@')))
+	    temphost = ss_data(desc->hostname);
 
 	for(a = 0 ; a < numberhosts ; a++)
 	{
-	    if (wildcmp(hostlist[a],temphost)) 
+	    if (wildcmp(hostlist[a], temphost)) 
 	    {
 		write_to_descriptor(desc->descriptor,
 				    "Your site has been banned.\n\r");

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/05/19 05:06:26 $
-*  $Revision: 1.10 $
+*  $Date: 1996/11/30 06:02:07 $
+*  $Revision: 1.11 $
 */
 
 #include "config.h"
@@ -135,7 +135,7 @@ void log_syntax(const char* file, int ident,
     char* ptr;
     
     print_log("Syntax Error at Identifier: %d in File: %s", ident, file);
-    if((ptr = strchr(found, '\n')) != 0)
+    if((ptr = strchr((char*) found, '\n')) != 0)
 	*ptr = 0;
     print_log("%s: at text \"%s\"", message, found);
 }

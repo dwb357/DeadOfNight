@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:04 $
-*  $Revision: 1.38 $
+*  $Date: 1996/12/09 19:12:47 $
+*  $Revision: 1.39 $
  */
 
 #include "config.h"
@@ -771,7 +771,7 @@ void char_data::clear(void)
     
     myIdent = 0;
     
-    pwd = NULL;
+    password = NULL;
     
     in_room = NOWHERE;
     board = NULL;
@@ -1071,7 +1071,7 @@ void char_data::CopyFields(char_data* ch)
     
     prompt_delay = ch->prompt_delay;
     if(ch->prompt)
-	prompt = str_dup(ch->prompt);
+	prompt = ss_share(ch->prompt);
     
     if(ch->skills)
     {
@@ -1142,8 +1142,7 @@ char_data::~char_data(void)
     if(hostname)
 	FREE(hostname);
 
-    if(pwd)
-	FREE(pwd);
+    ss_free(password);
 
     while((obj = carrying) != 0)
 	extract_obj(obj);

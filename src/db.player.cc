@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/11/16 07:15:32 $
-*  $Revision: 1.50 $
+*  $Date: 1996/11/30 06:02:05 $
+*  $Revision: 1.51 $
  */
 
 
@@ -921,7 +921,7 @@ int write_player(struct char_data* ch, FILE* fp)
        putsstring(ch->description, fp) ||
        putsstring(ch->title, fp) ||
        putbytearray(ch->talks, MAX_TONGUE, fp) ||
-       putstring(ch->pwd, fp) ||
+       putsstring(ch->password, fp) ||
        putdword(ch->birth, fp) ||
        putdword(ch->played, fp) ||
        putdword(ch->logon, fp) ||
@@ -960,9 +960,9 @@ int write_player(struct char_data* ch, FILE* fp)
        putbytearray(ch->conditions, 3, fp) ||
        putaffects(ch->affected, fp) ||
        putword(ch->delete_flag, fp) ||
-       putstring(ch->prompt, fp) ||
+       putsstring(ch->prompt, fp) ||
        putdword(ch->channels, fp) ||
-       putstring(ch->hostname, fp) ||
+       putsstring(ch->hostname, fp) ||
        putbyte(ch->res_info.valid, fp) ||
        (ch->res_info.valid &&
 	(putbyte(ch->res_info.clss, fp) ||
@@ -1049,7 +1049,7 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
        getsstring(&ch->description, fp) ||
        getsstring(&ch->title, fp) ||
        getbytearray(ch->talks, MAX_TONGUE, fp) ||
-       getstring(&ch->pwd, fp) ||
+       getsstring(&ch->password, fp) ||
        getdword(&ch->birth, fp) ||
        getdword(&ch->played, fp) ||
        getdword(&ch->logon, fp) ||
@@ -1089,9 +1089,9 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
        getbytearray(ch->conditions, 3, fp) ||
        getaffects(ch, fp) ||
        getword(&ch->delete_flag, fp) ||
-       getstring(&ch->prompt, fp) ||
+       getsstring(&ch->prompt, fp) ||
        getdword(&ch->channels, fp) ||
-       getstring(&ch->hostname, fp) ||
+       getsstring(&ch->hostname, fp) ||
        getbyte(&ch->res_info.valid, fp) ||
        (ch->res_info.valid &&
 	(getbyte(&ch->res_info.clss, fp) ||

@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:26 $
-*  $Revision: 1.50 $
+*  $Date: 1996/12/09 19:12:48 $
+*  $Revision: 1.51 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -314,7 +314,7 @@ public:
     
     CHARACTER		myIdent;
     
-    char *pwd;
+    sstring_t*	password;
     
     dword in_room;		/* Location                    */
     struct Board* board;
@@ -428,9 +428,8 @@ public:
     word apply_saving_throw[5]; /* Saving throw (Bonuses)             */
     
     word	prompt_delay;
-    char* prompt;
-    
-    char* hostname;
+    sstring_t*	prompt;
+    sstring_t*	hostname;
     
     struct char_skill_data *skills; /* Skills                     */
     
@@ -534,7 +533,7 @@ struct descriptor_data
 {
     list_element link;
     int descriptor;		/* file descriptor for socket */
-    char *host;
+    sstring_t*	hostname;
     int connected;		/* mode of 'connectedness'    */
     int wait;			/* wait for how many loops    */
     char *showstr_head;		/* for paging through texts   */
@@ -545,7 +544,6 @@ struct descriptor_data
     void (*input_fun)(struct char_data *, char *);
     /* for editors etc.           */
     short prompt_timer;	/* control of prompt-printing */
-    int prompt_mode;
     char buf[MAX_STRING_LENGTH]; /* buffer for raw input       */
     char last_input[MAX_INPUT_LENGTH]; /* the last input         */
     struct txt_q output;	       /* q of strings to send       */

@@ -7,8 +7,8 @@
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/02/22 03:28:45 $						  *
-*  $Revision: 1.5 $							  *
+*  $Date: 1996/11/30 06:02:28 $						  *
+*  $Revision: 1.6 $							  *
 \************************************************************************/
 
 #include "config.h"
@@ -244,11 +244,11 @@ void close_whod (void)
 void whod_loop(void)
 {
     int	  nfound, size, players = 0, gods = 0;
-    size_t	i;
+    int		i;
     fd_set  in;
     u_long  hostlong;
     long    plyr_class;
-    size_t  spaces;
+    int	    spaces;
     struct  timeval timeout;
     struct  sockaddr_in newaddr;
     char    buf[MAX_STRING_LENGTH], tmp[80], tmpbuf[80];
@@ -299,7 +299,7 @@ void whod_loop(void)
             {
               printhost(&newaddr.sin_addr, temphost);
               printhostaddr(&newaddr.sin_addr, temphostaddr);
-	      for(i = 0 ; i < (int) numberhosts ; i++)
+	      for(i = 0 ; i < numberhosts ; i++)
 	      {
                   if (wildcmp(hostlist[i],temphost))
                   {
@@ -373,7 +373,7 @@ void whod_loop(void)
 				}
 			    }
 			    spaces=(8-strlen(tmp))/2;
-         		    for(i=1;i<(8-spaces-strlen(tmp));i++)
+         		    for(i=1;i<(8-spaces-(int)strlen(tmp));i++)
 			      strcat(buf," ");
 			    strcat(buf,tmp);
 			    for(i=1;i<spaces;i++)
@@ -397,8 +397,8 @@ void whod_loop(void)
 			if (IS_SET(SHOW_SITE,whod_mode))
 			{
 			  if (ch->desc)
-			    if (ch->desc->host) {
-			      sprintf(tmp," [%s]",ch->desc->host);
+			    if (ch->desc->hostname) {
+			      sprintf(tmp," [%s]",ss_data(ch->desc->hostname));
 			    }
 			    else
 			      sprintf(tmp," [ ** Unknown ** ]");

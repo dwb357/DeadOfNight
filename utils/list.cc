@@ -271,7 +271,7 @@ void list(struct char_data *ch)
 
     if(flags & DoHostname)
 	printf("%s",
-	       ch->hostname ? ch->hostname : "**UNKNOWN**");
+	       ch->hostname ? ss_data(ch->hostname) : "**UNKNOWN**");
 
     if(flags & DoExperience)
 	printf(" %9d", ch->exp);

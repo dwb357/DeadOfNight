@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/11/16 07:15:30 $
-*  $Revision: 1.68 $
+*  $Date: 1996/12/06 07:21:10 $
+*  $Revision: 1.69 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2139,8 +2139,8 @@ void do_users(struct char_data *ch, char *argument, int)
 	else
 	    info->name = "[UNKNOWN]";
 	
-	if (d->host)
-	    info->host = d->host;
+	if (d->hostname)
+	    info->host = ss_data(d->hostname);
 	else
 	    info->host = "[UNKNOWN]";
 

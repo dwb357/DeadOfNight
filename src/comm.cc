@@ -6,9 +6,9 @@
 *  Using *any* part of DikuMud without having read license.doc is         *
 *  violating our copyright.                                               *
 *
-*  $Author: egreen $
-*  $Date: 1996/07/23 04:33:32 $
-*  $Revision: 1.26 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:04 $
+*  $Revision: 1.27 $
 ************************************************************************* */
 
 #include "config.h"
@@ -422,7 +422,7 @@ int new_descriptor(int s)
     newd->character = 0;
     newd->snoop.snooping = 0;
     newd->snoop.snoop_by = 0;
-    newd->host = 0;
+    newd->hostname = 0;
     
     if(start_name_server(newd, &sock))
 	return 0;
@@ -672,8 +672,7 @@ void close_socket(struct descriptor_data *d)
     if (d->showstr_head)
 	FREE(d->showstr_head);
     
-    if(d->host)
-	FREE(d->host);
+    ss_free(d->hostname);
 
     FREE(d);
 }

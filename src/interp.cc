@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:11 $
-*  $Revision: 1.48 $
+*  $Date: 1996/11/30 21:32:28 $
+*  $Revision: 1.49 $
 */
 
 #include "config.h"
@@ -480,7 +480,7 @@ void nanny_password(struct descriptor_data* d, const char* arg)
     if (!*arg)
 	close_socket(d);
     
-    else if(!d->character->pwd)
+    else if(!d->character->password)
     {				// new character
 	if(AUTH_PLAYER == -1 || WizLock)
 	{
@@ -491,12 +491,13 @@ void nanny_password(struct descriptor_data* d, const char* arg)
 	    close_socket(d);
 	}
 
-	d->character->pwd = str_dup(arg);
+	d->character->password = ss_make(arg);
 	SEND_TO_Q(echo_off, d);
 	SEND_TO_Q("Again: ", d);
 	STATE(d) = CON_CONFIRM;
     }
-    else if(strcmp(d->character->pwd, crypt(arg, d->character->pwd)))
+    else if(strcmp(ss_data(d->character->password),
+		   crypt(arg, ss_data(d->character->password))))
     {				// password mismatch
 	SEND_TO_Q(echo_off, d);
 	SEND_TO_Q("Password: ", d);
@@ -511,10 +512,12 @@ void nanny_password(struct descriptor_data* d, const char* arg)
     }
     else
     {
-	if(d->character->hostname)
+	if(!ss_match(d->character->hostname, d->hostname, false))
+	{
 	    print_ch(d->character, "\n\rLast connected from: %s\n\r", 
-		     d->character->hostname);
-	update_hostname(d);
+		     ss_data(d->character->hostname));
+	    update_hostname(d);
+	}
 	
 	if(!check_reconnect(d))
 	{				// enter game
@@ -541,9 +544,10 @@ void nanny_imotd(struct descriptor_data* d, const char* arg)
 
 void nanny_confirm(struct descriptor_data* d, const char* arg)
 {
-    if(strcmp(d->character->pwd, arg))
+    if(strcmp(ss_data(d->character->password), arg))
     {				// mismatch, start over
-	FREE(d->character->pwd);
+	ss_free(d->character->password);
+	d->character->password = 0;
 	STATE(d) = CON_NAME;
 	SEND_TO_Q("Name: ", d);
     }
@@ -645,7 +649,7 @@ void reconnect(struct descriptor_data* d, struct char_data* ch)
 	TRUE, ch, 0, 0, TO_ROOM);
 
     sprintf(buf, "%s(%s) has reconnected.",
-	    GET_REAL_NAME(ch), d->host);
+	    GET_REAL_NAME(ch), ss_data(d->hostname));
     slog(buf);
     WriteToImmort(buf, ch->invis_level);
     
@@ -659,10 +663,10 @@ void reconnect(struct descriptor_data* d, struct char_data* ch)
 
 void create_player(struct char_data* ch)
 {
-    char*	pwd = crypt(ch->pwd, GET_NAME(ch));
+    char*	pwd = crypt(ss_data(ch->password), GET_NAME(ch));
 
-    FREE(ch->pwd);
-    ch->pwd = str_dup(pwd);
+    ss_free(ch->password);
+    ch->password = ss_make(pwd);
 
     STATE(ch->desc) = CON_PLAYING;
     
