@@ -20,7 +20,7 @@ void EquipAllPlayers(void);
 void EquipPlayer(char* name);
 void Usage(const char* name);
 void equip(char_data* ch);
-void show_equip(char_data* ch, const OBJLIST& obj, int indent);
+void show_equip(char_data* ch, const GDLIST& obj, int indent);
 void show_equip(char_data* ch, const obj_data* obj, int indent);
 
 bool		show_loader = FALSE;
@@ -119,9 +119,9 @@ void equip(char_data* ch)
     show_equip(ch, ch->carrying, 0);
 }
 
-void show_equip(char_data* ch, const OBJLIST& obj, int indent)
+void show_equip(char_data* ch, const GDLIST& obj, int indent)
 {
-    OBJLIST::const_iterator	it;
+    GDLIST::const_iterator	it;
 
     for(it = obj.begin() ; it != obj.end() ; ++it)
 	show_equip(ch, FindObject(*it), indent);
