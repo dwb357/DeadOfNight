@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 21:59:41 $
+*  $Revision: 1.36 $
 ************************************************************************* */
 
 #include "system.h"
@@ -238,8 +238,8 @@ void CGuild::DoEnlist(char_data* ch, const char* argument) {
         send_to_char("You don't want a monster in your guild.\n\r", ch);
     else {
         print_log("%s enlists %s in %s",
-                  GET_IDENT(ch).c_str(),
-                  GET_IDENT(vict).c_str(),
+                  GET_REAL_NAME(ch).c_str(),
+                  GET_REAL_NAME(vict).c_str(),
                   Name().c_str());
         print_ch(ch, "You enlist %s\n\r", GET_NAME(vict).c_str());
         print_ch(vict, "%s enlists you in %s\n\r",
@@ -263,8 +263,8 @@ void CGuild::DoEject(char_data* ch, const char* argument) {
         send_to_char("They're more important than you are.\n\r", ch);
     else {
         print_log("%s ejects %s from %s",
-                  GET_IDENT(ch).c_str(),
-                  GET_IDENT(vict).c_str(),
+                  GET_REAL_NAME(ch).c_str(),
+                  GET_REAL_NAME(vict).c_str(),
                   Name().c_str());
         print_ch(ch, "You ejects %s\n\r", GET_NAME(vict).c_str());
         print_ch(vict, "%s ejects you from %s\n\r",
@@ -304,8 +304,8 @@ void CGuild::DoLevel(char_data* ch, const char* argument) {
         send_to_char("Stick to your limits buddy!\n\r", ch);
     else {
         print_log("%s levels %s to %d",
-                  GET_IDENT(ch).c_str(),
-                  GET_IDENT(vict).c_str(),
+                  GET_REAL_NAME(ch).c_str(),
+                  GET_REAL_NAME(vict).c_str(),
                   lev);
         print_ch(ch, "You level %s to %d\n\r", GET_NAME(vict).c_str(), lev);
         print_ch(vict, "%s sets your level to %d\n\r",
@@ -316,7 +316,8 @@ void CGuild::DoLevel(char_data* ch, const char* argument) {
 }
 
 void CGuild::DoResign(char_data* ch, const char* argument) {
-    print_log("%s has resigned from %s", GET_IDENT(ch).c_str(), Name().c_str());
+    print_log("%s has resigned from %s", 
+	      GET_REAL_NAME(ch).c_str(), Name().c_str());
 
     print_ch(ch, "You resign from %s\n\r", Name().c_str());
 
