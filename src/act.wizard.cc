@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/03/26 22:53:33 $
-*  $Revision: 1.95 $
+*  $Date: 1997/04/01 05:46:36 $
+*  $Revision: 1.96 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2006,18 +2006,33 @@ void do_set(struct char_data *ch, char *argument, int cmd)
 	    send_to_char("You can't do that!\n\r", ch);
 	else
 	{
+	    long long bits = 0;
+
 	    while (isspace(*argument)) argument++;
-	    on = !strn_cmp(argument, "on", 2);
-	    command = lookup_command(parmstr, 0);
-	    if (command && command->godcmd)
-		on ? SET_BIT(mob->god_cmds, command->godcmd)
-		    : REMOVE_BIT(mob->god_cmds, command->godcmd);
-	    else if (is_abbrev(parmstr, "all"))
-		on ? SET_BIT(mob->god_cmds, ~GCMD_CMDSET)
-		    : (mob->god_cmds = 0);
+	    if (is_abbrev(parmstr, "all"))
+		bits = ~GCMD_SET;
 	    else if (is_abbrev(parmstr, "cmdset"))
-		on ? SET_BIT(mob->god_cmds, GCMD_CMDSET)
-		    : REMOVE_BIT(mob->god_cmds, GCMD_CMDSET);
+		bits = GCMD_SET;
+	    else if ((command = lookup_command(parmstr, 0)) == NULL)
+	    {
+		send_to_char("Never heard of that one\n\r", ch);
+		return;
+	    }
+	    else if (!command->godcmd)
+	    {
+		send_to_char("That ain't no god cmd!\n\r", ch);
+		return;
+	    }
+	    else
+		bits = command->godcmd;
+
+	    if(!str_cmp(argument, "on"))
+		mob->god_cmds |= bits;
+	    else
+		mob->god_cmds &= ~bits;
+
+	    if(mob == ch && GCMD_SET != bits)
+		mob->god_cmds |= GCMD_SET;
 	}
 	
     } else {
