@@ -3,9 +3,9 @@
 *  Usage: For constants used by the game.                                 *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/09/20 05:42:06 $
-*  $Revision: 1.37 $
+*  $Author: dwb $
+*  $Date: 1996/12/19 01:14:55 $
+*  $Revision: 1.38 $
 ************************************************************************* */
 
 #include "config.h"
@@ -370,7 +370,7 @@ const char *where[] =
     "<worn over eyes>   "
     };
 
-const char *drinks[]=
+const char *drinknames[]=
 {
     "water",
     "beer",

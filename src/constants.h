@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/06/03 04:41:26 $
-*  $Revision: 1.11 $
+*  $Author: dwb $
+*  $Date: 1996/06/04 21:33:19 $
+*  $Revision: 1.12 $
 */
 
 #ifndef CONSTANTS_H
@@ -53,7 +53,6 @@ extern const char* weekdays[];
 extern const char* month_name[];
 extern const int sharp[];
 extern const char* where[];
-extern const char* drinks[];
 extern const char* drinknames[];
 extern const int ItemSaveThrows[25][5];
 extern const int drink_aff[][3];

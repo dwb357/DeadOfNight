@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:00 $
-*  $Revision: 1.21 $
+*  $Date: 1996/12/06 06:46:15 $
+*  $Revision: 1.22 $
 ************************************************************************* */
 
 #include "config.h"
@@ -136,8 +136,8 @@ void do_drink(struct char_data *ch, char *argument, int cmd)
   if (temp->type_flag==ITEM_DRINKCON){
     if (temp->value[1]>0)  /* Not empty */ {
       act("$n drinks $T from $p",
-	  TRUE, ch, temp, (void*) drinks[temp->value[2]], TO_ROOM);
-      print_ch(ch,"You drink the %s.\n\r",drinks[temp->value[2]]);
+	  TRUE, ch, temp, (void*) drinknames[temp->value[2]], TO_ROOM);
+      print_ch(ch,"You drink the %s.\n\r",drinknames[temp->value[2]]);
       
       if (drink_aff[temp->value[2]][DRUNK] > 0 )
 	amount = (25-GET_COND(ch,THIRST))/
@@ -359,7 +359,7 @@ void do_pour(struct char_data *ch, char *argument, int cmd)
     }
     
     print_ch(ch,"You pour the %s into the %s.",
-	     drinks[from_obj->value[2]],arg2);
+	     drinknames[from_obj->value[2]],arg2);
   
     /* New alias */
     if (to_obj->value[1]==0) 
@@ -426,7 +426,7 @@ void do_sip(struct char_data *ch, char *argument, int cmd)
     }
   
   act("$n sips from the $o",TRUE,ch,temp,0,TO_ROOM);
-  print_ch(ch,"It tastes like %s.\n\r",drinks[temp->value[2]]);
+  print_ch(ch,"It tastes like %s.\n\r",drinknames[temp->value[2]]);
   
   gain_condition(ch,DRUNK,(int)(drink_aff[temp->value[2]][DRUNK]/4));
   

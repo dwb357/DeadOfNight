@@ -3,9 +3,9 @@
 *  Usage: Procedures handling shops and shopkeepers.                      *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:36 $
-*  $Revision: 1.11 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:17 $
+*  $Revision: 1.12 $
 ************************************************************************* */
 
 #include "config.h"
@@ -431,7 +431,7 @@ void shopping_list( char *arg, struct char_data *ch,
 	    }
 	    else
 	    {
-		sprinttype(temp1->value[2], drinks, buf2);
+		sprinttype(temp1->value[2], drinknames, buf2);
 		sprintf(buf, "%s of %s for %d gold coins.\n\r",
 			OBJ_SHORT(temp1), buf2, (int) cost);
 	    }

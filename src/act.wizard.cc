@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/15 08:00:26 $
-*  $Revision: 1.87 $
+*  $Date: 1996/12/17 03:21:06 $
+*  $Revision: 1.88 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1600,7 +1600,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		      j->value[3]?"Yes":"No");
 	    break;
 	case ITEM_DRINKCON :
-	    sprinttype(j->value[2],drinks,buf2);
+	    sprinttype(j->value[2],drinknames,buf2);
 	    sb.printf(
        "Max-contains : %ld\n\rContains : %ld\n\rPoisoned : %ld\n\rLiquid: %s",
 	 	      j->value[0],
