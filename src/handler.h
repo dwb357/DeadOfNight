@@ -3,8 +3,8 @@
 *  Usage: Various routines for moving about objects/players               *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:41 $
-*  $Revision: 1.6 $
+*  $Date: 1997/05/30 06:58:54 $
+*  $Revision: 1.7 $
 ************************************************************************* */
 
 #include "events.h"
@@ -83,9 +83,9 @@ public:
     FLAGS bitvector(int i) const{ return m_affs[i].m_bitvector; }
     int mana_cost() const	{ return m_mana_cost; }
     char_data* caster() const	{ return FindChar(m_caster); }
-    char_data* holder() const	{ return FindChar(m_holder); }
+    char_data* holder() const	{ return m_holder; }
     CHARACTER caster_id() const	{ return m_caster; }
-    CHARACTER holder_id() const	{ return m_holder; }
+    CHARACTER holder_id() const	{ return m_holder->myIdent; }
 
 protected:
     affected_type* m_next;	// should use a list<affected_type*>...
@@ -96,7 +96,7 @@ protected:
     raw_affect* m_affs;		// real affects
     int m_mana_cost;		/* cost per tick to maintain */
     CHARACTER m_caster;		/* payer of said mana... */
-    CHARACTER m_holder;		/* who the affect is on */
+    char_data* m_holder;	/* who the affect is on */
 };
 
 /* ******** objects *********** */

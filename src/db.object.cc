@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1997/02/25 04:35:35 $
-*  $Revision: 1.35 $
+*  $Author: dwb $
+*  $Date: 1997/05/30 05:10:38 $
+*  $Revision: 1.36 $
 */
 
 #include "config.h"
@@ -918,7 +918,8 @@ corpse_timer::~corpse_timer(void)
 {
     obj_data* c = obj();
 
-    c->corpse_timer = 0;
+    if(c)
+	c->corpse_timer = 0;
 }
 
 void corpse_timer::requeue(void)

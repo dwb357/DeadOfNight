@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:10 $
-*  $Revision: 1.36 $
+*  $Date: 1997/05/30 05:10:40 $
+*  $Revision: 1.37 $
  ************************************************************************* */
 
 #include "config.h"
@@ -463,7 +463,7 @@ void affected_type::apply(char_data* ch)
     m_next = ch->affected;
     ch->affected = this;
 
-    m_holder = ch->myIdent;
+    m_holder = ch;
 
     affect();
 }
@@ -472,6 +472,9 @@ void affected_type::remove(void)
 {
     char_data*		ch = holder();
     affected_type**	ptr;
+
+    if(!ch)
+	return;
 
     assert(ch->affected);
   
