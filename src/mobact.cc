@@ -4,8 +4,8 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:34 $
-*  $Revision: 1.33 $
+*  $Date: 1998/11/09 06:46:14 $
+*  $Revision: 1.34 $
  ************************************************************************* */
 
 #include "config.h"
@@ -247,7 +247,7 @@ void mobile_activity(char_data *ch)
     char_data *tmp_ch = 0;
  
     // has the mob croaked already and it got missed?
-    if(ch->myIdent == -1)
+    if(ch->Ident() == -1)
     {
 	print_log("mobile_activity: %s says, \"But I'm dead!\"",
 		  GET_NAME(ch));
