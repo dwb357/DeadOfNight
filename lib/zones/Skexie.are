@@ -817,6 +817,8 @@ A
 17 -20
 A
 29 2056
+L
+30
 #2652
 magic feather~
 a magical Skexie feather~
@@ -827,6 +829,8 @@ A beautiful feather lies here, among some trash
 0 0 -1 0
 1 3000 500
 A
+L
+10
 29 2048
 #2653
 fiery orange cloak~
@@ -850,6 +854,8 @@ A helm with a large spike in the top is abandoned here
 8 3500 1000
 A
 19 1
+L
+10
 #2655
 champions halberd~
 a champions halberd~
@@ -863,6 +869,8 @@ A
 40 5
 A
 30 106
+L
+45
 #2656
 feather feathered belt~
 a feathered belt~
@@ -876,6 +884,8 @@ A
 17 -10
 A
 29 2056
+L
+25
 #2657
 potion heal sky blue~
 a sky blue potion~
@@ -885,6 +895,8 @@ A vial with a sky blue liquid lies here, leaking its contents.
 10 64 1 0
 20 28 15 -1
 1 2000 1000
+L
+20
 #2658
 potion fireshield blistering red hot~
 a blistering red hot potion~
@@ -893,6 +905,8 @@ A vial of blistering red hot liquid lies here, abandoned.
 ~
 10 33554496 1 0
 30 81 -1 -1
+L
+20
 1 40000 40000
 #2659
 skexie palace key~
