@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:12 $
-*  $Revision: 1.37 $
+*  $Date: 1999/03/17 04:25:23 $
+*  $Revision: 1.38 $
 */
 #include "config.h"
 
@@ -43,6 +43,7 @@
 #include "skill_sorter.h"
 #include "opinion.h"
 #include "newsaves.h"
+#include "find.h"
 
 // all the meaningless empty skills of bards.  Songs come later, but
 // this gets the various skills into the registry so they can be
@@ -1335,3 +1336,26 @@ void craft_instrument(char_data *ch, const craft_types_t* details)
     (new instrument(ch, details->object))->process(0);
 }
 
+void do_lore(char_data* ch, char* argument, int cmd)
+{
+    obj_data*	obj;
+
+    if(!can_do(ch, SKILL_LORE, false))
+	return;
+
+    if(NULL == (obj = get_obj_vis(ch, argument)))
+    {
+	send_to_char("I can't find it!\n\r", ch);
+    }
+    else if(number(1, 100) >= GET_SKILL(ch, SKILL_LORE))
+    {
+	send_to_char("You remember nothing significant.\n\r", ch);
+	LearnFromMistake(ch, SKILL_LORE, false);
+	WAIT_STATE(ch, PULSE_VIOLENCE);
+    }
+    else
+    {
+	identify(ch, obj);
+	WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+    }
+}

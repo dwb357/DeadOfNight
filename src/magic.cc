@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/09/25 03:42:12 $
-*  $Revision: 1.135 $
+*  $Date: 1999/10/25 15:06:03 $
+*  $Revision: 1.136 $
 ************************************************************************* */
 
 #include "config.h"
@@ -835,13 +835,6 @@ void spell_detect_poison(byte level, char_data *ch, int type,
 void spell_identify(byte level, char_data *ch, int type,
                     char_data *victim, obj_data *obj)
 {
-    char buf[MAX_STRING_LENGTH], buf2[MAX_STRING_LENGTH],
-	buf3[MAX_STRING_LENGTH];
-    int i;
-    bool found;
-    obj_affected_type *aff;
-    time_info_data age(char_data *ch);
- 
     assert(ch);
 
     if (!obj) {
@@ -849,126 +842,7 @@ void spell_identify(byte level, char_data *ch, int type,
 	return;
     }
  
-    send_to_char("You feel informed:\n\r", ch);
-   
-    print_ch(ch, "Object '%s', Item type: ", OBJ_NAME(obj));
-    sprinttype(GET_ITEM_TYPE(obj),item_types,buf);
-    send_to_char(buf, ch);
-    send_to_char("\n\r", ch);
-   
-    send_to_char("Item is: ", ch);
-    sprintbit( obj->extra_flags,extra_bits,buf);
-    send_to_char(buf, ch);
-    send_to_char("\n\r", ch);
-
-    print_ch(ch, "Level: %d  Rest: ", obj->level);
-    if(!obj->rest_flags)
-	send_to_char("NONE\n\r", ch);
-    else
-    {
-	sprintbit(obj->rest_flags, rest_bits, buf);
-	send_to_char(buf, ch);
-	send_to_char("\n\r", ch);
-    }
-  
-    print_ch(ch,"Weight: %ld, Value: %ld, Rent cost: %ld\n\r",
-	     obj->weight, obj->cost,
-	     obj->cost_per_day);
-
-    switch (GET_ITEM_TYPE(obj)) {
-    case ITEM_SCROLL :
-    case ITEM_POTION :
-	print_ch(ch, "Level %ld spells of:\n\r",   obj->value[0]);
-	if (obj->value[1] >= 1) {
-	    print_ch(ch, "  %s\n\r", spell_name(obj->value[1]));
-	}
-	if (obj->value[2] >= 1) {
-	    print_ch(ch, "  %s\n\r", spell_name(obj->value[2]));
-	}
-	if (obj->value[3] >= 1) {
-	    print_ch(ch, "  %s\n\r", spell_name(obj->value[3]));
-	}
-	break;
-
-    case ITEM_WAND  :
-    case ITEM_STAFF :
-	print_ch(ch, "Has %ld charges, with %ld charges left.\n\r",
-		 obj->value[1],
-		 obj->value[2]);
-
-	print_ch(ch, "Level %ld spell of:\n\r",    obj->value[0]);
-
-	if (obj->value[3] >= 1) {
-	    print_ch(ch, "  %s\n\r", spell_name(obj->value[3]));
-	}
-	break;
-
-    case ITEM_WEAPON :
-	print_ch(ch, "Damage: %s for %ldd%ld\n\r", 
-		 attack_hit_text[obj->value[3]].plural,
-		 obj->value[1], obj->value[2]);
-	break;
-
-    case ITEM_FIREWEAPON :
-	print_ch(ch, "Max range is %ld rooms\n\rType of bow [must match arrow type #] is %ld\n\r",
-		 obj->value[2],
-		 obj->value[3]);
-	break;
-
-    case ITEM_MISSILE :
-	print_ch(ch,
-		 "Change of breaking on impact is %ld%%\n\r"
-		 "Damage is %ldD%ld\n\r"
-		 "Type of arrow [must match bow type #] is %ld\n\r",
-		 obj->value[0],
-		 obj->value[1],
-		 obj->value[2],
-		 obj->value[3]);
-	break;
-
-    case ITEM_ARMOR :
-	print_ch(ch, "AC-apply is %ld\n\r", obj->value[0]);
-	break;
-
-    case ITEM_INSTRUMENT:
-	sprinttype(obj->value[0], instrument_types, buf);
-	print_ch(ch, "Instrument type is: %s\n\r", buf);
-	break;
-    }
-
-    found = FALSE;
-    for (aff = obj->affected, i=0 ; i<MAX_OBJ_AFFECT ; aff++, i++) {
-	if((aff->location != APPLY_NONE) && (aff->modifier != 0)) {
-	    if (!found) {
-		send_to_char("Can affect you as :\n\r", ch);
-		found = TRUE;
-	    }
-
-	    sprinttype(aff->location,apply_types,buf2);
-	    switch(aff->location) {
-	    case APPLY_SPELL:
-		sprintbit(aff->modifier, affected_bits, buf3);
-		print_ch(ch, "    Affects : %s By %s\n\r", buf2, buf3);
-		break;
-
-	    case APPLY_WEAPON_SPELL:
-	    case APPLY_EAT_SPELL:
-		print_ch(ch, "    Affects : %s By %s\n\r", buf2,
-			 spell_name(aff->modifier));
-		break;
-
-	    case APPLY_RESIST:
-	    case APPLY_IMMUNE:
-	    case APPLY_SUSC:
-		sprintbit(aff->modifier, immunity_names, buf3);
-		print_ch(ch, "    Affects : %s By %s\n\r", buf2, buf3);
-		break;
-
-	    default:
-		print_ch(ch, "    Affects : %s By %ld\n\r", buf2,aff->modifier);
-	    }
-	}
-    }
+    identify(ch, obj);
 }
 
 void spell_mana(byte level, char_data *ch, int type,

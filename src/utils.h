@@ -8,8 +8,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:18 $
-*  $Revision: 1.34 $
+*  $Date: 1999/06/06 19:04:23 $
+*  $Revision: 1.35 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -306,5 +306,17 @@ extern int EXP_TO_LEVEL(struct char_data* ch, int level);
 #define IS_UID_OBJ(str)		((str)[0] == '#' && (str)[1] == 'o')
 
 #include "regen.h"
-    
+
+inline int GET_SKILL(char_data* ch, int skill_no)
+{
+    if(!ch->skills)
+    {
+	if(!IS_PC(ch))
+	    return GET_MAX_LEVEL(ch);
+	return 0;
+    }
+
+    return ch->skills[skill_no].learned;
+}
+
 #endif
