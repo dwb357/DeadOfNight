@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/04/10 11:02:31 $
-*  $Revision: 1.35 $
+*  $Date: 2003/04/15 13:00:13 $
+*  $Revision: 1.36 $
 ************************************************************************ */
 
 #include "system.h"
@@ -289,15 +289,15 @@ void do_string(COMMAND_ARGS) {
                                  ch);
                     return;
                 }
-#if 0
-                if(find_name(string) != -1) {
-                    send_to_char("There is already a player by that name.",
-                                 ch);
+		if(CharExists(string))
+		{
+                    send_to_char(
+"There is already a character by that name.\n\r", ch);
                     return;
                 }
-#endif
-                if(parse_name(string, string)) {
-                    send_to_char("That's not a legal character name!", ch);
+                if(parse_name(string, string) || !legal_name(string))
+		{
+                    send_to_char("That's not a legal character name!\n\r", ch);
                     return;
                 }
                 mob->name = string;

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2003/04/05 18:01:10 $
-*  $Revision: 1.82 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 10:59:42 $
+*  $Revision: 1.83 $
 ************************************************************************* */
 
 #include "system.h"
@@ -70,7 +70,6 @@
 #include "sblock.h"
 #include "textfiles.h"
 
-#define MAX_NAME_LENGTH 15
 #define MAX_HOSTNAME   256
 
 #define STATE(d) ((d)->connected)
@@ -98,7 +97,6 @@ int tics = 0;        /* for extern checkpointing */
 /* forward declarations */
 void flush_queues(descriptor_data *d);
 void nonblock(int s);
-void parse_name(descriptor_data *desc, char *arg);
 void mobile_prompt(descriptor_data* point);
 void mortal_prompt(descriptor_data* point);
 void immortal_prompt(descriptor_data* point);

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2003/02/25 06:34:10 $
-*  $Revision: 1.77 $
+*  $Date: 2003/04/10 10:58:52 $
+*  $Revision: 1.78 $
 */
 
 #include "system.h"
@@ -32,8 +32,6 @@
 #include "legend.h"
 #include "hero.h"
 #include "CGuild.h"
-
-#define MAX_NAME_LEN	20
 
 enum VariableType
 {
@@ -706,10 +704,19 @@ static bool var_name(char_data* ch,
 	name += real_character(vict)->name.capitalize();
     }
 
-    if(name.size() > MAX_NAME_LEN && GET_TRUST(ch) < 1)
+    if(GET_TRUST(ch) < 1)
     {
-	print_ch(ch, "'%s' is too long\n\r", name.c_str());
-	return true;
+	if(name.size() > MAX_SHORT_LEN)
+	{
+	    print_ch(ch, "'%s' is too long\n\r", name.c_str());
+	    return true;
+	}
+
+	if(name.size() < MIN_SHORT_LEN)
+	{
+	    print_ch(ch, "'%s' is too short\n\r", name.c_str());
+	    return true;
+	}
     }
 
     vict->short_descr = name;
@@ -727,7 +734,7 @@ static bool var_title(char_data* ch,
         return true;
     }
 
-    if(strlen(arg) > (72 - MAX_NAME_LEN) && GET_TRUST(ch) < 1)
+    if(strlen(arg) > (72 - MAX_SHORT_LEN) && GET_TRUST(ch) < 1)
     {
 	print_ch(ch, "'%s' is too long.\n\r", arg);
 	return true;

@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/02/25 06:34:10 $
-*  $Revision: 1.72 $
+*  $Date: 2003/04/10 10:59:47 $
+*  $Revision: 1.73 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -441,5 +441,6 @@ int GetObjectLevel(const obj_data* obj);
 void SetPlayerDatabase(const sstring_t& dir);
 char_data* LoadChar(sstring_t name, sstring_t file = "");
 int SaveChar(char_data* ch, int in_room, bool force = false);
+bool CharExists(sstring_t name);
 
 #endif

@@ -4,9 +4,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:10 $
+*  $Revision: 1.31 $
  */
 
 /*
@@ -196,5 +196,13 @@ extern bool	ALLOW_RES_NOT_PLAYING;
  * Maximum Queue length for comm.cc
  */
 extern int MAX_QUEUE_LENGTH;
+
+/*
+ * name size restrictions
+ */
+#define		MAX_NAME_LEN	10
+#define		MIN_NAME_LEN	4
+#define		MAX_SHORT_LEN	20
+#define		MIN_SHORT_LEN	MIN_NAME_LEN
 
 #endif /* CONFIG_H */

@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2003/02/25 06:34:13 $						  *
-*  $Revision: 1.205 $							  *
+*  $Date: 2003/04/10 11:05:13 $						  *
+*  $Revision: 1.206 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -2581,6 +2581,9 @@ bool legal_name(const char* name) {
     if(is_mobname(name))
         return false;
 
+    if(strlen(name) < MIN_NAME_LEN || strlen(name) > MAX_NAME_LEN)
+	return false;
+
     blacklist_t::iterator	it = blacklist.find(lower(name));
 
     return it == blacklist.end();
@@ -2602,6 +2605,10 @@ void blacklist_t::Load(const char* file) {
         stream >> name >> deadline;
         if(stream.eof())
             break;
+
+	// don't bother adding illegal names
+	if(strlen(name) < MIN_NAME_LEN || strlen(name) > MAX_NAME_LEN)
+	    continue;
 
         if(!deadline || now < deadline)
             Add(name, deadline);

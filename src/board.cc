@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2003/04/14 21:00:06 $
-*  $Revision: 1.56 $
+*  $Date: 2003/04/15 13:00:29 $
+*  $Revision: 1.57 $
 */
 
 #include "system.h"
@@ -540,7 +540,7 @@ sstring_t	Board::Message::Index(void) const
     
     index += mAuthor;
     index += " ";
-    for(size_t i = mAuthor.size() ; i < 10 ; ++i)
+    for(size_t i = mAuthor.size() ; i <= MAX_NAME_LEN ; ++i)
 	index += " ";
     index += mDate;
     index += "  ";

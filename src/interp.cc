@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/03/02 20:46:30 $
-*  $Revision: 1.126 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 11:00:44 $
+*  $Revision: 1.127 $
 */
 
 #include "system.h"
@@ -57,8 +57,6 @@
 inline int STATE(descriptor_data* d) {
     return d->connected;
 }
-
-#define	MAX_NAME_LEN	15
 
 /* forward declarations */
 bool do_huh(char_data *ch, const char *arg);
@@ -368,16 +366,13 @@ bool parse_name(const char *arg, char *name) {
 
     for(i = 0 ; *arg ; i++) {
         if(!isalpha(*arg) || i >= MAX_NAME_LEN)
-            return 1;
+            return true;
         *name++ = *arg++;
     }
 
     *name = 0;
 
-    if (!i)
-        return true;
-
-    return false;
+    return strlen(name) >= MIN_NAME_LEN;
 }
 
 
@@ -486,24 +481,12 @@ void nanny(descriptor_data *d, const char *arg) {
         log("Nanny called while CON_PLAYING");
         break;
 
-    case CON_NAME:
-        nanny_name(d, arg);
-        break;
-    case CON_PASSWORD:
-        nanny_password(d, arg);
-        break;
-    case CON_CONFIRM:
-        nanny_confirm(d, arg);
-        break;
-    case CON_AUTH:
-        nanny_auth(d, arg);
-        break;
-    case CON_MOTD:
-        nanny_motd(d, arg);
-        break;
-    case CON_IMOTD:
-        nanny_imotd(d, arg);
-        break;
+    case CON_NAME:      nanny_name(d, arg);     break;
+    case CON_PASSWORD:	nanny_password(d, arg);	break;
+    case CON_CONFIRM:   nanny_confirm(d, arg);  break;
+    case CON_AUTH:      nanny_auth(d, arg);     break;
+    case CON_MOTD:      nanny_motd(d, arg);     break;
+    case CON_IMOTD:     nanny_imotd(d, arg);    break;
 
     default:
         log("Nanny: illegal state of con'ness");

@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/03/18 08:12:49 $
-*  $Revision: 1.166 $
+*  $Date: 2003/04/10 10:59:52 $
+*  $Revision: 1.167 $
  */
 
 
@@ -1520,4 +1520,23 @@ char_data* LoadChar(sstring_t name, sstring_t file)
     }
 
     return ch;
+}
+
+bool CharExists(sstring_t name)
+{
+    sstring_t	dir(gPlayerDatabase);
+    dir += *name.c_str();
+    dir += '/';
+
+    name.make_lower();
+    name.replace(0, 0, dir);
+    name += ".xml";
+    if(0 == access(name, R_OK))
+	return true;
+
+    name.replace(name.size() - 4, 4, "");
+    if(0 == access(name, R_OK))
+	return true;
+
+    return false;
 }
