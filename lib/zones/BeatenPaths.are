@@ -8,7 +8,7 @@ He has a dishonest look in his eyes, and seems a little too eager to make
 a deal.  Pulling out all sorts of junk from the back of his wagon, he
 eyes your purse greedily.
 ~
-128 0 -200 A 3
+192 0 -200 A 3
 35 -14 -14 35d8+816 4d8+17
 -1 4605 0 2
 7 7 1
@@ -894,6 +894,10 @@ D0
 ~
 ~
 0 0 15191
+D1
+~
+~
+0 0 15172
 E
 sign old~
 Of  th   e ten Pa       SE/
@@ -1025,7 +1029,7 @@ Off the Beaten Path~
 forest surrounds you, with hardly any undergrowth.  The place seems
 alive, with constant chirping of birds overhead and squirrels squabbling
 over the slightest discomfort.  On the north side of the road, you see
-what quite possiblyused to be a trail, but appears to be long since
+what quite possibly used to be a trail, but appears to be long since
 forgotten.
 ~
 0 0 2

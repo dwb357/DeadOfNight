@@ -103,15 +103,15 @@ F
 
 ~
 #15380
-gladiator~
-Gladiator~
+gladiator champion~
+a gladiator~
 The champion gladiator thinks that you're his next opponent and attacks!
 ~
 He wears a crude light helm which hides his face. His light armor doesn't
 seem to do much to protect him, casting a bit of curiosity as to the
 extent of his fighting skill.
 ~
-36 0 -500 A 4
+38 0 -500 A 4
 45 -20 -20 45d8+1383 5d8+23
 0 0
 7 7 4 262144 0 0
@@ -124,8 +124,8 @@ F
 
 ~
 #15381
-cult member male~
-cult member~
+cult member man~
+a cult member~
 A cult member peers at you with suspicion.
 ~
 Mostly unkempt, they wear a simple robe of white and are usually chanting
@@ -144,8 +144,8 @@ F
 
 ~
 #15382
-pilgrim of set~
 pilgrim~
+a pilgrim~
 A pilgrim trudges toward the Mountain of Power.
 ~
 This person is carrying nothing but the clothes on their back and a
@@ -164,14 +164,14 @@ F
 
 ~
 #15383
-wolf witch~
-succubus~
+wolf witch woman~
+a succubus~
 An alluring woman crawls around the room as if stalking something!
 ~
 She has black hair, dark eyes, and dresses so that she exposes herself
 invitingly to you as she moves about!
 ~
-38 2359296 -1000 A 2
+38 262144 -1000 A 2
 45 -20 -20 45d8+1383 5d8+23
 5600 0
 7 7 3 1 262144 4
@@ -184,14 +184,14 @@ F
 
 ~
 #15384
-orgy patron~
-orgy patron~
+orgy patron nude~
+an orgy patron~
 A nude or nearly nude person slithers about like a snake!
 ~
 Surprised at your presence, the relaxed patron becomes alarmed and tries
 to awaken from the stupor they were enjoying!
 ~
-132 262144 0 A 3
+134 262144 0 A 3
 40 -19 -19 40d8+1081 4d8+22
 0 0
 7 7 0
@@ -203,7 +203,7 @@ F
 ~
 #15385
 tough horse~
-tough horse~
+a tough horse~
 A horse is here, toughened by the rough environment it lives in.
 ~
 The steed is very strong and sturdy, a result of acclimating to the cold
@@ -221,7 +221,7 @@ F
 ~
 #15386
 cannibal cook~
-cannibal cook~
+the cannibal cook~
 The cook here is mixing a brew containing human body parts!
 ~
 The cook is wearing a leather face covering and a loincloth. He is a
@@ -239,7 +239,7 @@ F
 ~
 #15387
 slave guard~
-slave guard~
+a slave guard~
 The young guard assigned to watch these slaves considers you a threat!
 ~
 He doesn't look like much, perhaps he was left behind because he is an
@@ -290,6 +290,8 @@ battlefield, but his eyes tell you those days are over!
 35 -14 -14 35d8+816 4d8+17
 -1 5000 0 2
 7 7 4 0 262144 0
+P
+shop_keeper
 S
 
 ~
@@ -297,14 +299,14 @@ F
 
 ~
 #15390
-thorgrim's snake~
+thorgrims snake~
 Thorgrim's snake~
 A gigantic snake is here, coiled about the room four or five times!
 ~
 The snake looks pretty much like a python or boa constrictor, but you
 know it isn't because it is ungodly in size!
 ~
-4194306 16384 -1000 A 3
+4194306 0 -1000 A 3
 55 -20 -20 55d8+2095 6d8+28
 -1 0 0 8
 5 5 3 272 262144 96
@@ -318,7 +320,7 @@ F
 ~
 #15391
 canach villager male~
-Canach villager~
+a Canach villager~
 A hearty villager works hard preparing for the winter.
 ~
 Most of these Cimmerian people look alike in build, eye color, and hair
@@ -339,7 +341,7 @@ F
 ~
 #15392
 canach villager female~
-Canach villager~
+a Canach villager~
 A beautiful Cimmerian maiden is walking about, tending her duties.
 ~
 She has an atheletic build, like all Cimmerians, with the standard blue
@@ -359,7 +361,7 @@ F
 ~
 #15393
 succubus wolf~
-succubus wolf~
+the succubus wolf~
 A mad wolf is here, foaming at the mouth!
 ~
 This dirty, scraggly-looking wolf is obviously a part of something
@@ -376,8 +378,8 @@ F
 
 ~
 #15394
-cimmerian furrier~
-Cimmerian furrier~
+cimmerian furrier man~
+the Cimmerian furrier~
 An old man is fashioning something useful out of furs.
 ~
 He has a twinkle in his eye and a slight grin but shares it only for a
@@ -396,8 +398,8 @@ F
 
 ~
 #15395
-guard of the field~
-guard of the field~
+cimmerian warrior guard ~
+a guard of the field~
 A Cimmerian warrior is guarding the field when he sees you and attacks!
 ~
 He is a fine specimen of the Canach Cimmerians if you ever did see one!
@@ -416,7 +418,7 @@ F
 
 ~
 #15396
-akiro~
+akiro man~
 Akiro~
 A small man in tattered robes eyes you suspiciously!
 ~
@@ -436,8 +438,8 @@ F
 
 ~
 #15397
-cult member female~
-cult member~
+cult member woman~
+a cult member~
 A cult member peers at you with suspicion.
 ~
 Mostly unkempt, they wear a simple robe of white and are usually chanting
@@ -477,7 +479,7 @@ F
 
 ~
 #15399
-canach chief~
+canach chief leader~
 the Canach chief~
 The leader of the Canach clan Cimmerians is forging a new blade here.
 ~
@@ -496,7 +498,7 @@ F
 
 ~
 #15400
-chief's wife~
+cimmerian woman wife~
 the chief's wife~
 A beautiful Cimmerian woman wraps a leather strip around a sword handle.
 ~
@@ -539,8 +541,8 @@ F
 
 ~
 #15402
-royal guardsman~
-royal guardsman~
+royal guardsman man~
+a royal guardsman~
 A serious man in armor scans the area for trouble.
 ~
   His chestplate bears the royal crest of Osric, King of Aquilonia. The
@@ -560,7 +562,7 @@ F
 
 ~
 #15403
-the dealer~
+dealer man seller~
 the dealer~
 A man posing as a fruit seller is sitting here.
 ~
@@ -582,7 +584,7 @@ F
 
 ~
 #15404
-osric's champion~
+champion man hulk~
 Osric's champion~
 An intimidating hulk of a man stands ready to protect King Osric.
 ~
@@ -605,11 +607,11 @@ F
 #OBJECTS
 #15375
 sword atlantean~
-Atlantean Sword~
+the Atlantean Sword~
 The sword of a dead Atlantean king is propped up here!
 ~
 use~
-5 100663300 8193 99
+5 100663300 8193 107
 0 6 8 3
 20 150000 60000
 A
@@ -627,7 +629,7 @@ L
 50
 #15376
 falchion war masters~
-War Master's Falchion~
+the War Master's Falchion~
 A fine falchion is here for you!
 ~
 use~
@@ -648,7 +650,7 @@ L
 45
 #15377
 wolf cloak~
-wolf's hide cloak~
+a wolf's hide cloak~
 A crude cloak fashioned of wolves' hides waits to be worn.
 ~
 use~
@@ -661,18 +663,18 @@ L
 25
 #15378
 wineskin skin large~
-large wineskin~
+a large wineskin~
 This wineskin has a sholder strap and looks to hold plenty of drink!
 ~
 use~
 17 16 1 0
-5 0 0 0
+5 1 3 0
 3 2500 500
 L
 25
 #15379
 wrist sheath~
-wrist sheath~
+a wrist sheath~
 A peculiar looking sheath of black leather waits to be used. 
 ~
 use~
@@ -685,7 +687,7 @@ L
 25
 #15380
 hickory torch~
-hickory torch~
+a hickory torch~
 A thick torch made of heavy, dried hickory is burning slowly.
 ~
 use~
@@ -696,7 +698,7 @@ L
 25
 #15381
 camouflage body paint~
-camouflage body paint~
+some camouflage body paint~
 A bowl of gooey black paint glistens in the light.
 ~
 use~
@@ -715,7 +717,7 @@ the Eye of the Serpent~
 A beautiful red jewel laced in leather is ready to hang upon your neck!
 ~
 use~
-11 9 5 268435809
+11 9 5 268435521
 0 0 0 0
 3 10000 12000
 A
@@ -726,11 +728,11 @@ L
 50
 #15383
 canach sword~
-Canach sword~
+the Canach sword~
 This finely crafted bastard sword has a bloody blade!
 ~
 use~
-5 4 8193 134217833
+5 4 8193 134217835
 0 5 6 3
 18 130000 26000
 A
@@ -758,7 +760,7 @@ Thorgrim's Hammer~
 A heavy hammer of hard wood lies here.
 ~
 use~
-5 603979856 8193 134218347
+5 603979856 8193 134217835
 0 5 5 6
 19 90000 9000
 A
@@ -773,7 +775,7 @@ Rexor's Axe~
 A large, double- headed axe is waiting to be picked up and used!
 ~
 use~
-5 637534276 8193 134218347
+5 637534276 8193 134217835
 0 4 6 5
 18 80000 30000
 A
@@ -789,7 +791,7 @@ A bottle of beer with three frogs on the label is dripping with condensation.
 ~
 use~
 17 65536 1 0
-3 2 5 0
+3 2 1 0
 0 25 0
 #15388
 lizard lager~
@@ -798,7 +800,7 @@ A nice bottle of beer with a lizard on the label is sweating in the heat!
 ~
 use~
 17 65552 1 0
-3 2 5 0
+3 2 1 0
 0 25 0
 #15389
 warthog whiskey~
@@ -807,7 +809,7 @@ Here is a nifty metal flask with a carved hog's head for a cap.
 ~
 use~
 17 4 1 0
-6 1 4 0
+6 1 5 0
 0 40 0
 #15390
 wolfgangs brew~
@@ -833,7 +835,7 @@ an antique war helm~
 This  well-used war helm has lost its luster after many a battle.
 ~
 use~
-9 4 17 65
+9 4 17 0
 10 10 0 0
 7 7000 4500
 A
@@ -845,13 +847,13 @@ L
 10
 #15393
 serpent fangs~
-Fangs of the Serpent~
+the Fangs of the Serpent~
 There is a dagger fashioned in the image of two snakes twisted together.
 ~
 use~
-5 33554436 24577 2281701472
+5 33554436 24577 2281701475
 0 4 8 1
-2 150000 25000
+2 150000 55000
 A
 30 33
 A
@@ -867,7 +869,7 @@ L
 50
 #15394
 black lotus~
-black lotus~
+some black lotus~
 You see a dried fruit believed to induce a dreamy languor!
 ~
 use~
@@ -876,11 +878,9 @@ use~
 1 1000 1000
 A
 55 20
-A
-29 59
 #15395
 aquilonian platemail~
-Aquilonian platemail~
+the Aquilonian platemail~
 The armor worn by an Aquilonian guardsman lies here.
 ~
 use~
@@ -895,7 +895,7 @@ L
 30
 #15396
 massive flail~
-massive flail~
+a massive flail~
 A very cumbersome looking flail awaits a strong arm to wield it.
 ~
 use~
@@ -920,7 +920,7 @@ retreating.  This is where Akiro, the wizard of the Mounds, meditates. A
 rowboat waits along the north end of the beach to take you back to
 Shaddath. 
 ~
-0 16 2
+0 20 2
 D1
 ~
 ~
@@ -4730,7 +4730,7 @@ for breakfast this morning. As you climb in, they sort of grin and
 chuckle quietly to one another, as if they agree that you have no idea
 what you're getting into!
 ~
-0 0 -1 40 15581 3 0 0
+0 4 -1 40 15581 3 40 0
 D2
 ~
 ~
@@ -4745,7 +4745,7 @@ look around, the ship is underway. None of the crew look or smell any
 better than the two in the rowboat, and they seem to be avoiding you just
 the same. 
 ~
-0 0 -1 40 15582 3 0 0
+0 0 -1 40 15582 3 40 0
 S
 #15582
 The Captain's Greeting~
@@ -4758,7 +4758,7 @@ snooping around the ship, or the Naughty Mistress will become REALLY
 naughty! The deckhands join in his sinister grin as he says this, then
 they all turn and walk away.
 ~
-0 0 -1 40 15583 3 0 0
+0 0 -1 40 15583 3 40 0
 S
 #15583
 Curiosity Killed the Cat?~
@@ -4769,7 +4769,7 @@ Then something catches your eye-the first mate comes up from below but
 fails to shut the door all the way! You might get away with sneaking down
 for a bit and having a look around!
 ~
-0 0 -1 40 15584 3 0 0
+0 0 -1 40 15584 3 40 0
 D5
 ~
 ~
@@ -4783,7 +4783,7 @@ the open sea! Although all you have been able to do is stare around at
 the ocean and the ugly crewmen, things could have been worse. You could
 have done something to make the captain mad and get thrown overboard!
 ~
-0 0 -1 40 15585 3 0 0
+0 0 -1 40 15585 3 40 0
 S
 #15585
 Approaching Shaddath~
@@ -4792,7 +4792,7 @@ for being a good passenger and staying out of trouble. He considers you a
 good omen and welcomes you aboard anytime you wish. The ship approaches
 the dock at Shaddath and the crew prepares to throw out the moorings. 
 ~
-0 0 -1 32 15190 3 0 0
+0 0 -1 32 15190 3 32 0
 S
 #15586
 Rowboat Ride~
@@ -4803,7 +4803,7 @@ in, they sort of grin and chuckle quietly to one another, as if they
 agree that you have no idea what you're getting into!  The short trip to
 shore passes uneventfully, however, smelly though it might have been.
 ~
-0 0 -1 40 15375 3 0 0
+0 0 -1 40 15375 3 40 0
 S
 #15587
 Coral Reef~
@@ -4811,7 +4811,7 @@ Coral Reef~
 the way to the shoreline.  The crew lowers a small rowboat to the water,
 and you climb aboard to be taken to shore.
 ~
-0 0 -1 40 15586 3 0 0
+0 0 -1 40 15586 3 40 0
 S
 #15588
 Lookout's Report~
@@ -4821,7 +4821,7 @@ giggles and pats you on the shoulder, saying that it's a good thing you
 turned when you did!  "Those pirates are too far away to catch us before
 we reach Hyborea!"  
 ~
-0 0 -1 40 15587 3 0 0
+0 0 -1 40 15587 3 40 0
 S
 #15589
 Cries from the Crow's Nest~
@@ -4831,7 +4831,7 @@ The captain turns and glares at you, but has no time for reprimands.  The
 crewmen scatter about, preparing for the worst.  Perhaps you should've
 turned south a little sooner!
 ~
-0 0 -1 40 15597 3 0 0
+0 0 -1 40 15597 3 40 0
 S
 #15590
 You're a Sailor now!~
@@ -4841,7 +4841,7 @@ sure exactly how much time has passed.  Remembering the captain's
 instructions, you wonder if now might be the time to turn south.  In any
 event, the captain will see to it that you get there eventually.
 ~
-0 0 -1 40 15589 3 0 0
+0 0 -1 40 15589 3 40 0
 D2
 ~
 ~
@@ -4859,7 +4859,7 @@ to stay due west for an hour or so, and then turn south.  He assures you
 that following this course is the most direct route to Hyborea and will
 avoid any confrontation with pirates.
 ~
-0 0 -1 40 15590 3 0 0
+0 0 -1 40 15590 3 40 0
 S
 #15592
 Below Decks~
@@ -4887,7 +4887,7 @@ food all over the place, and even catch sight of a huge rat carrying some
 off. The captain sleeps in a hammock full of nasty pillows and keeps a
 footlocker under it.
 ~
-0 576 -1 32 15594 3 0 0
+0 576 -1 32 15594 3 32 0
 S
 #15594
 Busted!~
@@ -4898,7 +4898,7 @@ standing there. He screams for his crewmen and they quickly apprehend you
 and take you back to the main deck, where the captain orders you to walk
 the plank!
 ~
-0 576 -1 32 15595 3 0 0
+0 576 -1 32 15595 3 32 0
 S
 #15595
 Walking the Plank~
@@ -4918,7 +4918,7 @@ The captain finally has time to take over for you, and after looking at
 his charts commends you for a job well done.  All is well, and the ship
 is right on course.
 ~
-0 0 -1 32 15588 3 0 0
+0 0 -1 32 15588 3 32 0
 S
 #15597
 Battle at Sea~
@@ -4928,7 +4928,7 @@ A swarm of pirates rush aboard and swordfights galore ensue!  The Naughty
 Mistress finally begins firing back, and you can feel the ship rocking
 violently beneath you. 
 ~
-0 0 -1 32 15598 3 0 0
+0 0 -1 32 15598 3 32 0
 S
 #15598
 Victory!~
@@ -4941,7 +4941,7 @@ crewmen.  As the captain takes the wheel and turns sharply south, he
 barks at you to go make yourself useful!  The ship steadily begins to
 pull away, as The Laughing Skull sees daylight for the last time.
 ~
-0 0 -1 40 15587 3 0 0
+0 0 -1 40 15587 3 40 0
 S
 #LAYOUT
 15375 1 4900 701 4950 751
@@ -5149,7 +5149,7 @@ S
 15577 1 4700 3700 4750 3750
 15578 1 4900 3700 4950 3750
 15579 1 4500 3300 4550 3350
-15580 1 4794 748 4844 798
+15580 1 4793 748 4843 798
 15581 1 4685 792 4735 842
 15582 1 4582 833 4632 883
 15583 1 4484 865 4534 915
@@ -5206,7 +5206,7 @@ S
 15390
 15391
 1.2
-0
+0.8
 17
 17
 17
@@ -5217,8 +5217,8 @@ S
 %s Do I look like a junk collector to you?~
 %s No money!? Must have been the local thieves! HWA HWA HWAAAH!~
 %s Heh, just threw a party last night on the house! I'm broke!~
+%s Thanks, just don't mess with it!~
 %s Hey, this is a tavern, not a pawn shop!~
-%s Thanks, just don't make a mess with it!~
 1
 1
 15389
@@ -5235,7 +5235,7 @@ S
 0
 0
 1.2
-0
+0.8
 19
 0
 0
@@ -5246,8 +5246,8 @@ S
 %s Do I really look like I'm in that sort of business!?~
 %s Don't force me to have you tracked down and beaten! Pay up!~
 %s You should know by now how my business works!~
-%s No, no, no- I sell, you buy!~
 %s Enjoy, and not a word about where you got it!~
+%s No, no, no- I sell, you buy!~
 0
 1
 15403
@@ -5352,9 +5352,7 @@ G 1     15377     999          wolf cloak
 M 0     15400     1     15412    chief's wife
 M 0     15399     1     15412    canach chief
 M 0     15398     1     15579    john
-X 0     15375     15514          atlantean sword
 O 0     15375     0     15514    atlantean sword
-X 0     15376     15555          war master's falchion
 O 0     15376     0     15555    war master's falchion
 M 0     15401     1     15553    king osric
 G 1     15393     0          fangs 

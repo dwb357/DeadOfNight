@@ -1,8 +1,8 @@
 #MOBILES
 #15200
 sandling~
-sandling~
-A large pile of sand lies here
+a sandling~
+A large pile of sand lies here.
 ~
 The sandling is camouflaged quite well, appearing as a simple pile of
 sand and seeming like no threat at all.
@@ -19,13 +19,13 @@ F
 ~
 #15201
 naga~
-naga~
-A dark naga lies coiled here
+a naga~
+A dark naga lies coiled here.
 ~
 A very evil-looking being, with a human-like face and a sting on the end
 of its tail. 
 ~
-32 4096 -1000 A 4
+32 0 -1000 A 4
 50 -20 -20 50d8+1721 5d8+28
 -1 3147 0 8
 7 7 3 0 256 64
@@ -39,8 +39,8 @@ F
 ~
 #15202
 manscorpion~
-manscorpion~
-A half man, half scorpion monster stands before you
+a manscorpion~
+A half man, half scorpion monster stands before you.
 ~
 It is quite ugly, having the head and torso of a man and the backbone and
 10-foot tail of a scorpion.
@@ -57,14 +57,14 @@ F
 ~
 #15203
 manscorpion sorcerer~
-manscorpion sorcerer~
+the manscorpion sorcerer~
 A small manscorpion stares icily at you with glowing red eyes.
 ~
 A smaller version of the larger manscorpions you have encountered, and
 particularly old.  His evil yet calm demeanor warn you not to
 underestimate the small size!
 ~
-34 33558528 -1000 A 3
+34 33554432 -1000 A 3
 55 -20 -20 55d8+2095 6d8+28
 -1 16564 0 44
 7 7 4 1024 1310976 0
@@ -78,7 +78,7 @@ F
 ~
 #15204
 manscorpion priest~
-manscorpion priest~
+the manscorpion priest~
 A tall, especially kempt manscorpion looks straight through you.
 ~
 Just as ugly as the rest, but somehow... cleaner?  And quite
@@ -98,13 +98,13 @@ F
 ~
 #15205
 manscorpion king~
-manscorpion king~
+the manscorpion king~
 A very kingly manscorpion jumps from his throne and attacks!
 ~
 He holds his head up high and peers down his nose at you, then decidedly
 ascertains that you are disposable!
 ~
-34 33558528 -1000 A 5
+34 33554432 -1000 A 5
 60 -20 -20 60d8+2507 6d8+33
 -1 19760 0 44
 7 7 4 0 1048832 0
@@ -118,13 +118,13 @@ F
 ~
 #15206
 manscorpion queen~
-manscorpion queen~
+the manscorpion queen~
 A very protective manscorpion stands ready to defend her young!
 ~
 She stands quite tall, and you quickly recognize that this is one mad
 mommy!
 ~
-34 33558656 -1000 A 5
+34 33554560 -1000 A 5
 60 -20 -20 60d8+2507 6d8+33
 -1 26250 0 44
 7 7 5 0 1048832 0
@@ -136,7 +136,7 @@ F
 ~
 #15207
 nomad guardian~
-nomad guardian~
+a nomad guardian~
 A fatherly nomad stands guarding his camp.
 ~
 Short and stocky, ugly and smelly.  Huge nose, hairy face.  That about
@@ -156,8 +156,8 @@ F
 ~
 #15208
 nomad mother~
-nomad mother~
-A nomad mother gathers her children behind her
+a nomad mother~
+A nomad mother gathers her children behind her.
 ~
 Just as ugly as her husband, she stares at you behind reddish eyes.  The
 look may be of contempt or fear...
@@ -176,7 +176,7 @@ F
 ~
 #15209
 nomad lad~
-nomad lad~
+a nomad lad~
 A young lad steps from hiding to boldly confront you.
 ~
 Young in years, but obviously already well-trained in the dirty ways of
@@ -195,8 +195,8 @@ F
 
 ~
 #15210
-bodyguard of the leader~
-bodyguard of the leader~
+bodyguard leader~
+the bodyguard of the leader~
 A stout bodyguard stands ready to defend his leader.
 ~
 Yep, it's another smelly gnome!
@@ -215,8 +215,8 @@ F
 ~
 #15211
 nomad mage~
-nomad mage~
-A mage stands here, looking like a storybook picture
+the nomad mage~
+A mage stands here, looking like a storybook picture.
 ~
 With long grey hair and a wizard's cap, he looks like a character
 straight out of a storybook!  Except more smelly...
@@ -235,8 +235,8 @@ F
 ~
 #15212
 nomad priestess~
-nomad priestess~
-An ugly young priestess stands here praying
+the nomad priestess~
+An ugly young priestess stands here praying.
 ~
 Just as ugly, but appearing to have at least seen a bath in the past
 weeks!  She silently prays to her gods, uninterrupted by your presence.
@@ -255,8 +255,8 @@ F
 ~
 #15213
 harem girl~
-harem girl~
-A young nude girl sits here
+a harem girl~
+A young nude girl sits here.
 ~
 Yep, she's naked!  Not necessarily attractive, but who cares.. she's
 naked!
@@ -273,7 +273,7 @@ F
 ~
 #15214
 nomad leader~
-nomad leader~
+the nomad leader~
 The camp leader stands here.
 ~
 Quite modest-looking to be a leader, but by far the hairiest, dirtiest,
@@ -293,7 +293,7 @@ F
 ~
 #15215
 tempest~
-Tempest~
+the tempest~
 A dark tempest brews before you.
 ~
 Looking somewhat like a small black clouds, with lightning for veins and
@@ -314,7 +314,7 @@ F
 ~
 #15216
 skriaxit~
-Skriaxit~
+the skriaxit~
 A monstrous skriaxit looms before you.
 ~
 Fiery eyes peer at you from this monstrous blackstorm of ferociousness,
@@ -334,8 +334,8 @@ F
 ~
 #15217
 dragoon~
-dragoon~
-A huge half- man, half- dragon breathes heavily upon you.
+a dragoon~
+A huge half man, half dragon breathes heavily upon you.
 ~
 Half-man, half-dragon, can't ya read?
 ~
@@ -354,9 +354,9 @@ F
 
 ~
 #15218
-nomad trader~
-nomad trader~
-A nomad merchant stands ready to make a deal
+nomad trader merchant~
+a nomad trader~
+A nomad merchant stands ready to make a deal.
 ~
 Well, if he's depending on his looks to charm you, it might be awhile!
 ~
@@ -374,8 +374,8 @@ F
 ~
 #15219
 nomad herdsman~
-nomad herdsman~
-A herdsman stands here tending to a sick animal
+a nomad herdsman~
+A herdsman stands here tending to a sick animal.
 ~
 If that ugly face would be capable of a tender expression, you imagine it
 would be displayed on this face.  He looks at you with almost sad eyes
@@ -395,8 +395,8 @@ F
 ~
 #15220
 nomad armorer~
-nomad armorer~
-An armorer stands here at his forge
+the nomad armorer~
+An armorer stands here at his forge.
 ~
 Hunched over from years of hammering away at his forge, he hardly looks
 up from his work at your intrusion.
@@ -414,8 +414,8 @@ F
 
 ~
 #15221
-clay golem~
-clay golem~
+clay golem statue~
+a clay golem~
 A statue formed from clay stands solemnly here.
 ~
 Yep, it's a clay statue...
@@ -452,7 +452,7 @@ F
 ~
 #15223
 manscorpion~
-manscorpion~
+a manscorpion~
 A half man, half scorpion monster stands before you.
 ~
 It is quite ugly, having the head and torso of a man and the backbone and
@@ -470,7 +470,7 @@ F
 ~
 #15224
 manscorpion~
-manscorpion~
+a manscorpion~
 A half man, half scorpion monster stands before you.
 ~
 It is quite ugly, having the head and torso of a man and the backbone and
@@ -488,7 +488,7 @@ F
 ~
 #15225
 manscorpion~
-manscorpion~
+a manscorpion~
 A half man, half scorpion monster stands before you.
 ~
 It is quite ugly, having the head and torso of a man and the backbone and
@@ -506,7 +506,7 @@ F
 ~
 #15226
 nomad guardian~
-nomad guardian~
+a nomad guardian~
 A fatherly nomad stands guarding his camp.
 ~
 Short and stocky, ugly and smelly.  Huge nose, hairy face.  That about
@@ -526,7 +526,7 @@ F
 ~
 #15227
 nomad guardian~
-nomad guardian~
+a nomad guardian~
 A fatherly nomad stands guarding his camp.
 ~
 Short and stocky, ugly and smelly.  Huge nose, hairy face.  That about
@@ -545,8 +545,8 @@ F
 
 ~
 #15228
-nomad trader~
-nomad trader~
+nomad trader merchant~
+a nomad trader~
 A nomad merchant stands ready to make a deal.
 ~
 Well, if he's depending on his looks to charm you, it might be awhile!
@@ -564,8 +564,8 @@ F
 
 ~
 #15229
-bodyguard of the leader~
-bodyguard of the leader~
+bodyguard leader~
+the bodyguard of the leader~
 A stout bodyguard stands ready to defend his leader.
 ~
 Yep, it's another smelly gnome!
@@ -584,7 +584,7 @@ F
 ~
 #15230
 harem girl~
-harem girl~
+a harem girl~
 A young nude girl sits here.
 ~
 Yep, she's naked!  Not necessarily attractive, but who cares.. she's
@@ -603,7 +603,7 @@ F
 #OBJECTS
 #15200
 garnet glowing~
-glowing garnet~
+a glowing garnet~
 A reddish stone lies here glistening.
 ~
 use~
@@ -620,7 +620,7 @@ L
 50
 #15201
 leggings lustrous~
-lustrous leggings~
+a pait of lustrous leggings~
 A lustrous pair of leggings lies here.
 ~
 use~
@@ -637,7 +637,7 @@ L
 70
 #15202
 sleeves lustrous~
-lustrous sleeves~
+a set of lustrous sleeves~
 A pair of lustrous sleeves lies here.
 ~
 use~
@@ -656,7 +656,7 @@ L
 70
 #15203
 helm lustrous.~
-lustrous helm~
+a lustrous helm~
 A lustrous helm lies here.
 ~
 use~
@@ -673,7 +673,7 @@ L
 70
 #15204
 sting manscorpion~
-manscorpion sting~
+the manscorpion sting~
 The huge tail of a manscorpion is propped here.
 ~
 use~
@@ -688,7 +688,7 @@ L
 40
 #15205
 bola~
-bola~
+a bola~
 A tangled bola lies here.
 ~
 use~
@@ -699,7 +699,7 @@ L
 30
 #15206
 key chiseled~
-chiseled key~
+a chiseled key~
 A chiseled key lies here.
 ~
 use~
@@ -708,7 +708,7 @@ use~
 1 0 -1
 #15207
 chest ivory~
-ivory chest~
+the ivory chest~
 A nice ivory chest sits here.
 ~
 use~
@@ -719,7 +719,7 @@ L
 50
 #15208
 key ivory~
-ivory key~
+an ivory key~
 A key carved from ivory lies here.
 ~
 use~
@@ -730,7 +730,7 @@ L
 40
 #15209
 chest hewn roughly~
-roughly hewn chest~
+a roughly hewn chest~
 A roughly hewn chest sits awkwardly against the wall.
 ~
 use~
@@ -741,7 +741,7 @@ L
 50
 #15210
 chest wooden solid~
-solid wooden chest~
+a solid wooden chest~
 A solid wooden chest sits here.
 ~
 use~
@@ -752,7 +752,7 @@ L
 50
 #15211
 key skeleton~
-skeleton key~
+a skeleton key~
 An old rusty skeleton key lies here.
 ~
 use~
@@ -2907,7 +2907,7 @@ Hallway~
 Downright terrifying to one who hs ever been claustrophobic, although
 much of this is enough to bring out the worst of phobias in anyone!
 ~
-0 269 0 0
+0 269 0 3
 D1
 ~
 ~
@@ -2924,7 +2924,7 @@ is the hallway leading into the depths of this one!  But what was it that
 was housed in those depths?  If you continue, will you return with a tale
 to tell?  Or will you return at all?
 ~
-0 269 0 0
+0 269 0 3
 D1
 ~
 ~
@@ -3379,7 +3379,7 @@ Along the sides are makeshift shelves with various shiny shapes.  Some
 sort of metal, perhaps meant to be used for weapons or armor, but nothing
 recognizable from any other part of the realms. 
 ~
-0 0 0
+0 8 0
 D3
 ~
 ~
@@ -4206,7 +4206,7 @@ life-sucking grip, turning and twisting you into flips and throwing you
 about.  The very walls seem to shout your demise into the darkness,
 urging you to turn tail and flee if you are able!
 ~
-0 82497 0
+0 82505 0
 D0
 ~
 ~
@@ -4221,7 +4221,7 @@ A Small Alcove~
   To the side of the monstrous domain, a small trunk sits quietly.  A
 breath of refreshing air comes from above.
 ~
-0 268 0 0
+0 268 0 3
 D0
 ~
 ~
@@ -4237,7 +4237,7 @@ Climbing Up~
 warmth filling your lungs and the light from above to guide your careful
 steps.
 ~
-0 268 0 0
+0 268 0 3
 D4
 ~
 ~
@@ -4549,19 +4549,22 @@ M 0     15225     2     15290    msg
 M 0     15225     2     15290    msg
 M 0     15203     1     15284    ms sorc
 G 1     15206     1          chiseled key
+X 0     15207     15293          -1 chest
 O 0     15207     1     15293    ivory chest
 P 1     15200     0     15207    glowing garnet
 M 0     15204     1     15294    ms priest
-G 1     15204     999          manscorpion sting
+G 1     15204     0          manscorpion sting
 M 0     15205     1     15295    ms king
 G 1     15205     999          bola
 M 0     15206     1     15296    ms queen
 G 1     15208     1          ivory key
+X 0     15210     15365          -1 chest
 O 0     15210     1     15365    swchest
-P 1     15203     0     1165    lustrous helm
+P 1     15203     0     15210    lustrous helm
+X 0     15209     15358          -1 chest
 O 0     15209     1     15358    rhchest
-P 1     15201     0     1158    lustrous leggings
-P 2     15202     0     1158    lustrous sleeves
+P 1     15201     0     15209    lustrous leggings
+P 2     15202     0     15209    lustrous sleeves
 M 0     15226     2     15297    ng
 M 0     15226     2     15297    ng
 M 0     15207     6     15317    ng
@@ -4579,7 +4582,7 @@ M 0     15209     6     15309    nl
 M 0     15209     6     15308    nl
 M 0     15209     6     15301    nl
 M 0     15209     6     15299    nl
-M 0     1128     1     15301    ntrader
+M 0     15228     1     15301    ntrader
 M 0     15222     1     15367    xavier
 M 0     15218     1     15317    ntrader
 M 0     15219     1     15302    nherdsman

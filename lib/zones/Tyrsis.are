@@ -719,7 +719,7 @@ a crystal ball~
 A clear ball has been left here.
 ~
 ~
-4 0 16385 67109788
+4 0 16385 67109020
 50 20 20 66
 3 8000 16000
 A
@@ -2362,8 +2362,8 @@ S
 #4711
 Checkpoint~
   You have reached the checkpoint where the Federation guards and the
-Seekers will decide if you can leave the city or if you are a traitor
-and incarcerate you or worse.  There is still time to turn back. 
+Seekers will decide if you can leave the city or if you are a traitor and
+incarcerate you or worse.  There is still time to turn back. 
 ~
 16 4 -1 1990 4712 3 20 0
 D1
@@ -3761,7 +3761,7 @@ and call out a final departure warning.  The gentle breeze shall make for
 an uneventful journey, and you notice other passengers like yourself
 settling down for a pleasant ride.
 ~
-6 0 -1 60 4773 1 0
+6 0 -1 40 4773 1 0
 D1
 ~
 ~
@@ -3957,7 +3957,7 @@ ship starts to pull away from the dock.  The deck is clean and offers a
 nice vantage point for the voyage, and most of the other passengers
 decide to sit here and enjoy the ride.
 ~
-0 0 -1 40 4790 3 0 0
+0 0 -1 40 4790 3 40 0
 D0
 ~
 ~
@@ -3971,7 +3971,7 @@ notice a dark cloud just to the north and feel a drop of rain from above.
 Probably just a shower, though, is the word that passes through the
 crowd, so no worries.
 ~
-0 0 -1 40 4791 3 0 0
+0 0 -1 40 4791 3 40 0
 S
 #4791
 A Storm At Sea~
@@ -3982,7 +3982,7 @@ the crew is forced to struggle to pull in the sails before the wind rips
 them to shreds!  The captain has a panicky look on his face, as he
 endeavors to regain control of the ship.
 ~
-0 0 -1 40 4792 3 0 0
+0 0 -1 40 4792 3 40 0
 S
 #4792
 Capsize!~
@@ -4006,7 +4006,7 @@ down a bit and the rain stops.  Floating now on the surface, alone and
 weary from the fight, you are greeted by a merciful sun.  Cries for help
 are futile, and you are forced to await the will of the sea.
 ~
-0 0 -1 40 4794 3 0 0
+0 0 -1 40 4794 3 40 0
 S
 #4794
 Pulled Aboard~
@@ -4017,7 +4017,7 @@ you there and are amazed to find that was your destination from the
 beginning!  They offer you warm blankets with which to dry off, and hot
 tea to revive your energy.  Land is not far away!
 ~
-0 0 -1 40 4795 3 0 0
+0 0 -1 40 4795 3 40 0
 S
 #4795
 Nearing the Seaside Dock~
@@ -4026,12 +4026,7 @@ nonetheless you can rest with the knowledge that you have overcome
 superhuman odds on this journey!  The boat sidles up the the dock, and
 the fishermen bid you a last farewell and good luck.
 ~
-0 0 -1 40 12113 3 0 0
-S
-#4796
-unnamed~
-~
-0 0 0
+0 0 -1 40 12113 3 40 0
 S
 #LAYOUT
 4653 1 700 792 750 842
@@ -4176,7 +4171,6 @@ S
 4793 1 1494 330 1544 380
 4794 1 1611 305 1661 355
 4795 1 1729 288 1779 338
-4796 1 1902 2831 1952 2881
 ~
 #ZONE
 #695

@@ -2124,7 +2124,7 @@ above in their splendor.  A thin mist begins to cover the ground, and
 surrounding noise ceases in an instant.  Beautiful though it is, there is
 something eerie about this place.
 ~
-0 0 3
+0 4 3
 D2
 ~
 ~
@@ -2160,7 +2160,7 @@ known to man fills the forests, and their endless variety is fascinating.
 The path appears unused for quite some time.  Apparently it has gone
 unnoticed by the passers-by on the road.
 ~
-0 0 3
+0 4 3
 D2
 ~
 ~
@@ -2312,14 +2312,14 @@ M 0     15752     8     15798    bear
 M 0     15752     8     15799    bear
 M 0     15752     8     15799    bear
 *
-M 0     15757     8     15808    weasel
-M 0     15757     8     15808    weasel
+M 0     15757     6     15808    weasel
+M 0     15757     6     15808    weasel
 *
-M 0     15757     8     15809    weasel
-M 0     15757     8     15809    weasel
+M 0     15757     6     15809    weasel
+M 0     15757     6     15809    weasel
 *
-M 0     15757     8     15818    weasel
-M 0     15757     8     15818    weasel
+M 0     15757     6     15818    weasel
+M 0     15757     6     15818    weasel
 *
 M 0     15758     3     15829    tree-tender
 M 0     15758     3     15829    tree-tender

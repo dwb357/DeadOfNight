@@ -183,6 +183,8 @@ use~
 17 27 0 0
 24 24 0 2
 20000 0 0
+P
+Fountain
 #ROOMS
 #15700
 Stone Stairs~
@@ -758,12 +760,12 @@ S
 15716 3 250 550 300 600
 15717 3 250 625 300 675
 15718 3 175 625 225 675
-15719 3 325 625 375 675
+15719 3 325 624 375 674
 15720 3 400 625 450 675
 15721 3 250 700 300 750
 15722 3 175 700 225 750
 15723 3 325 700 375 750
-15724 3 400 700 450 750
+15724 3 400 701 450 751
 15725 3 250 775 300 825
 15726 4 100 250 150 300
 15727 0 400 250 450 300
@@ -782,8 +784,8 @@ S
 15704
 1.1
 0.9
-0
-0
+19
+17
 0
 0
 0
@@ -792,8 +794,8 @@ S
 %s We do not deal in those things.~
 %s I'm sorry but I cannot buy that.~
 %s You must be able to pay for your food in gold coins.~
-%s Here is %d gold for the item.~
 %s That will be %d gold, have a nice day!~
+%s Here is %d gold for the item.~
 1
 0
 15700
@@ -826,11 +828,11 @@ M 0     15703     3     15704    snake
 M 0     15703     3     15710    snake
 M 0     15703     3     15728    snake
 *                      Items
-O 0     15705                -1     1029    tarnished key north
-O 0     15706                -1     1030    small key south
-O 0     15707                -1     1025    blue glass key
-X 0     15708     15723          waterfall
-O 0     15708                -1     1023    waterfall
+O 0     15705     1     15729    tarnished key north
+O 0     15706     1     15730    small key south
+O 0     15707     1     15732    blue glass key
+X 0     15708     15723          -1 waterfall
+O 0     15708     1     15723    waterfall
 *                      Doors
 D 0     15715     1     1    lodge entrance
 D 0     15716     3     1    lodge exit

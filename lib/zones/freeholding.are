@@ -165,9 +165,9 @@ F
 
 ~
 #15009
-giant pigmy dwarf~
+ pigmy dwarf~
 the dwarf~
-A giant pigmy dwarf stands here, brandishing a spear.
+A pigmy dwarf stands here, brandishing a spear.
 ~
 Talk about going native!  This dwarf has bits of foliage in its hair and
 beard and wears nothing more complicated than a loincloth.
@@ -333,8 +333,6 @@ all the flesh that is showing.
 7 7 2
 P
 generic_ranger
-P
-generic_warrior
 S
 
 ~
@@ -620,7 +618,7 @@ An ornate dagger gleams at you from the ground.
 ~
 use~
 5 65540 24577 0
-0 1 6 11
+0 1 6 1
 3 10000 10000
 L
 30
@@ -830,7 +828,7 @@ stairs leading into the hold of this small boat.  The docks continue to
 the west.  You can see some more docks across the water to the east.  The
 boat appears to be ready to cast off, the destination will be Seaside.
 ~
-0 4 -1 32 15093 3 0 1
+0 4 -1 32 15093 3 32 1
 D3
 ~
 docks~
@@ -2649,21 +2647,21 @@ S
 Out to Sea~
   As the boat leaves the bay, it picks up speed, and you are on your way!
 ~
-0 0 -1 30 15094 3 0 1
+0 0 -1 30 15094 3 30 1
 S
 #15094
 On the Sea~
   The boat fairly skims across the water as the land falls away and you
 are surrounded by water as far as the eye can see.
 ~
-0 0 -1 30 15095 3 0 1
+0 0 -1 30 15095 3 30 1
 S
 #15095
 Nearing Land~
   The boat starts to slow as you sight land up ahead.  The cry of 'Land
 Ho!' is passed among the crew.
 ~
-0 0 -1 30 15096 3 0 1
+0 0 -1 30 15096 3 30 1
 S
 #15096
 Into the Bay~
@@ -2671,14 +2669,14 @@ Into the Bay~
 docks are already filled with ships.  Your boat slowly sidles up to an
 empty slot and docks.
 ~
-0 0 -1 30 12110 3 0 1
+0 0 -1 30 12110 3 30 1
 S
 #15097
 Docking Maneuvers~
   The boat slides up to an empty dock to deposit its passengers before
 another run.
 ~
-0 0 -1 32 15001 3 0 1
+0 0 -1 32 15001 3 32 1
 S
 #15098
 Nearing Land~
@@ -2686,7 +2684,7 @@ Nearing Land~
 horizon has grown and grown, you now see that it is a full continent, not
 just a tiny island.
 ~
-0 0 -1 32 15097 3 0 1
+0 0 -1 32 15097 3 32 1
 S
 #15099
 Out to Sea~
@@ -2694,7 +2692,7 @@ Out to Sea~
 water, no land in sight in any direction.  Good thing no one has tampered
 with the compass...you haven't tampered with the compass have you?
 ~
-0 0 -1 32 15098 3 0 1
+0 0 -1 32 15098 3 32 1
 S
 #15100
 Leaving the Bay~
@@ -2702,7 +2700,7 @@ Leaving the Bay~
 monsters abound, it seems several have been sighted on the way to this
 mystical new continent.
 ~
-0 0 -1 32 15099 3 0 1
+0 0 -1 32 15099 3 32 1
 S
 #15101
 Small Boat~
@@ -2710,7 +2708,7 @@ Small Boat~
 talking about Freeholding.  If you don't wish to go, you better step off
 quick before being stranded on the boat...
 ~
-0 4 -1 32 15100 3 0 1
+0 4 -1 32 15100 3 32 1
 D1
 ~
 ~
@@ -2825,7 +2823,7 @@ S
 15008
 15009
 15010
-15012
+15011
 0
 1.2
 0.8
@@ -2839,8 +2837,8 @@ S
 %s Try somebody who cares.~
 %s Sorry, but I just can't afford it right now.~
 %s Be nice if you had the cash, freak.~
-%s Here's %d gold for your trouble.~
 %s That'll be %d gold.~
+%s Here's %d gold for your trouble.~
 0
 0
 15027
@@ -2960,6 +2958,10 @@ M 0     15012     2     15053    High Priestess
 E 1     15003     99     16    spear
 E 2     15004     99     17    shield
 M 0     15027     1     15054    Bob, the shopkeeper
+G 1     15008     999
+G 2     15009     999
+G 3     15010     999
+G 4     15011     999
 M 0     15026     3     15054    Petitioner
 M 0     15006     2     15055    Snake
 M 0     15004     3     15055    Howler Monkey

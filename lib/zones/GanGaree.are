@@ -1510,7 +1510,7 @@ pool through which you entered.  You push with your arms and you legs as
 well as you can, through this tunnel.  You feel as if you're clawing for
 the surface...
 ~
-0 0 -1 28 15617 3 0 9 0 0
+0 0 -1 28 15617 3 28 9 0 0
 S
 #15684
 A Tiny Underwater Cave~
@@ -1535,7 +1535,7 @@ Beneath the Surface~
 trying to push you down into the tunnels.  You swim with strong strokes
 towards the surface, and find yourself in bright daylight.
 ~
-0 0 -1 28 15615 3 0 9 0 0
+0 0 -1 28 15615 3 28 9 0 0
 D5
 ~
 ~
@@ -1563,7 +1563,7 @@ Over the Cliffs~
   You are weightless once more, as the Gan Garee River gushes out over a
 rocky cliff.  It's quite a long way down.  Have a nice day.
 ~
-0 0 -1 30 15688 3 0 7 0 0
+0 0 -1 20 15688 3 20 7 0 0
 S
 #15688
 Falling~
@@ -1572,13 +1572,13 @@ acceleration of approximately 9.8 meters per second.  Water falls with
 you, but it does not seem to be pressing on you at all.  You note how
 beautiful the cliffs are.
 ~
-0 0 -1 30 15689 3 0 7 0 0
+0 0 -1 30 15689 3 30 7 0 0
 S
 #15689
 Still Falling~
   You're...still falling.
 ~
-0 0 -1 30 15690 3 0 7 0 0
+0 0 -1 30 15690 3 30 7 0 0
 S
 #15690
 Splash!~
@@ -1698,7 +1698,7 @@ S
 15687 1 1118 328 1168 378
 15688 1 1187 328 1237 378
 15689 1 1187 398 1237 448
-15690 1 1118 398 1168 448
+15690 1 1117 398 1167 448
 15691 1 100 320 150 370
 ~
 #SHOPS
@@ -1706,10 +1706,10 @@ S
 15600
 15601
 15602
-15603
 0
-1.4
+0
 0.8
+1.4
 2
 10
 3
@@ -1720,8 +1720,8 @@ S
 %s My apologies; I do not carry that item.~
 %s I cannot afford to buy that.~
 %s It seems you cannot afford that.~
-%s Here is %d gold for this item.~
 %s I will part with it for %d gold.~
+%s Here is %d gold for this item.~
 1
 0
 15600
