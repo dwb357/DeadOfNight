@@ -22,7 +22,7 @@ embroidered into it.
 14 8 -1000 A 3
 35 -14 -14 35d8+816 4d8+17
 1287 0
-7 7 4 0 0 0
+7 7 1
 P
 generic_mage
 P
@@ -37,7 +37,7 @@ He is a portly man who obviously enjoys his work immensely.
 10 0 -500 A 2
 23 -2 -2 23d8+330 3d8+10
 1098 0
-7 7 4 0 0 0
+7 7 1
 #8003
 servant woman~
 a servant~
@@ -50,7 +50,7 @@ task.
 12 0 -500 A 1
 15 6 6 15d8+123 2d8+6
 298 0
-7 7 5 0 0 0
+7 7 2
 #8004
 castle maid~
 a maid~
@@ -62,7 +62,7 @@ very much.
 12 0 0 A 1
 20 1 1 20d8+241 2d8+11
 392 0
-7 7 5 0 0 0
+7 7 2
 #8005
 cellar rat~
 a large rat~
@@ -73,7 +73,7 @@ A large rat with menacing eyes stares back at you and bares its teeth.
 10 0 -23 A 1
 17 4 4 17d8+166 2d8+8
 -1 0 0 13
-7 7 3 0 0 0
+7 7 0
 #8006
 castle guard~
 the burly guard~
@@ -84,7 +84,7 @@ This guard is definitely one tough customer.
 14 8 -50 A 3
 35 -14 -14 35d8+816 4d8+17
 765 0
-7 7 4 0 0 0
+7 7 1
 P
 generic_mage
 P
@@ -105,13 +105,13 @@ zifnab's tome magic book~
 a large leather bound book~
 A large leather bound book sits on the shelf.~
 ~
-1 1 16385 2684355582
+12 1 16385 2684355582
 0 0 0 0
-10 100000 12000
+5 250000 65000
 A
-12 50
+12 100
 A
-9 5
+9 10
 A
 4 2
 A
@@ -123,7 +123,7 @@ You see a book entitled "Sorcerer Zifnab's Tome of Magic".
 L
 75
 #8002
-castle greyskull key~
+castle soirse key~
 a key ~
 A large key with a dragon embazoned on it lies here.
 ~
@@ -285,7 +285,7 @@ D3
 0 0 8021
 S
 #8004
-The Entrance to Castle Greyskull~
+The Entrance to Castle Soirse~
   You stand in the entrance to the castle.  Above you is inscribed the
 word Zifnab in the stone.  You gaze around at the wonderful stonework and
 marvel at the thickness of the stone walls
@@ -1000,43 +1000,43 @@ S
 Castle Greyskull~
 8049 20 2
 *
-M 0 8001    2 8004    ;Gate Guard
-E 1 8008    2   16    ;Wield Dragon Axe
-G 2 8002    1 8001    ;Give them the gate key
-M 0 8001    2 8004    ;Gate Guard
-E 1 8008    2   16    ;Wield Dragon Axe
-M 0 8000    6 8011    ;Moat Snake
-M 0 8000   10 8013    ;Moat Snake
-M 0 8000    6 8015    ;Moat Snake
-M 0 8000    6 8017    ;Moat Snake
-M 0 8000    6 8019    ;Moat Snake
-M 0 8000    6 8021    ;Moat Snake
-M 0 8006    6 8031    ;Guard
-E 1 8000    4   16    ;Wield elven bow
-E 2 8005    4    9    ;Wear archer's gloves
-M 0 8006    6 8031    ;Guard
-E 1 8000    4   16    ;Wield elven bow
-E 2 8005    4    9    ;Wear archer's gloves
-M 0 8006    6 8048    ;Guard
-E 1 8000    4   16    ;Wield elven bow
-E 2 8005    4    9    ;Wear archer's gloves
-M 0 8006    6 8048    ;Guard
-E 1 8000    4   16    ;Wield elven bow
-E 2 8005    4    9    ;Wear archer's gloves
-M 0 8006    6 8008    ;Guard
-E 1 8007    2   16    ;Wield Dragon Sword
-M 0 8006    6 8008    ;Guard
-E 1 8007    2   16    ;Wield Dragon Sword
-M 0 8005    1 8038    ;Rat
-M 0 8002    1 8006    ;Cook
-M 0 8003    2 8007    ;Servant
-G 1 8004    4 8003    ;Give dried meat to the servant
-M 0 8004    2 8005    ;Maid
-X 0 8001 8032         ;remove the tome if it's there
-O 0 8001  100 8032    ;Tome of magic
-O 0 8004    4 8027    ;Stick of meat
-D 0 8004    0    2
-D 0 8005    2    2
-D 0 8008    3    2
-D 0 8010    1    2
+M 0     8001     2     8004    ;Gate Guard
+E 1     8008     2     16    ;Wield Dragon Axe
+G 2     8002     1     8001    ;Give them the gate key
+M 0     8001     2     8004    ;Gate Guard
+E 1     8008     2     16    ;Wield Dragon Axe
+M 0     8000     6     8011    ;Moat Snake
+M 0     8000     10     8013    ;Moat Snake
+M 0     8000     6     8015    ;Moat Snake
+M 0     8000     6     8017    ;Moat Snake
+M 0     8000     6     8019    ;Moat Snake
+M 0     8000     6     8021    ;Moat Snake
+M 0     8006     6     8031    ;Guard
+E 1     8000     4     16    ;Wield elven bow
+E 2     8005     4     9    ;Wear archer's gloves
+M 0     8006     6     8031    ;Guard
+E 1     8000     4     16    ;Wield elven bow
+E 2     8005     4     9    ;Wear archer's gloves
+M 0     8006     6     8048    ;Guard
+E 1     8000     4     16    ;Wield elven bow
+E 2     8005     4     9    ;Wear archer's gloves
+M 0     8006     6     8048    ;Guard
+E 1     8000     4     16    ;Wield elven bow
+E 2     8005     4     9    ;Wear archer's gloves
+M 0     8006     6     8008    ;Guard
+E 1     8007     2     16    ;Wield Dragon Sword
+M 0     8006     6     8008    ;Guard
+E 1     8007     2     16    ;Wield Dragon Sword
+M 0     8005     1     8038    ;Rat
+M 0     8002     1     8006    ;Cook
+M 0     8003     2     8007    ;Servant
+G 1     8004     4     8003    ;Give dried meat to the servant
+M 0     8004     2     8005    ;Maid
+X 0     8001     8032          ;remove the tome if it's there
+O 0     8001     100     8032    ;Tome of magic
+O 0     8004     4     8027    ;Stick of meat
+D 0     8004     0     2
+D 0     8005     2     2
+D 0     8008     3     2
+D 0     8010     1     2
 S
