@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/01 02:18:13 $
-*  $Revision: 1.69 $
+*  $Date: 1996/04/01 08:33:38 $
+*  $Revision: 1.70 $
 */
 
 #include "config.h"
@@ -368,6 +368,13 @@ int next_combat(struct char_data* ch)
     
     return delay;
 }
+
+
+byte backstab_mult(int level)
+{
+    return MAX(2, MIN(12, level / 5));
+}
+
 
 /* start one char fighting another (yes, it is horrible, I know... )  */
 void set_fighting(struct char_data *ch, struct char_data *vict)
@@ -2264,7 +2271,7 @@ void HitVictim(struct char_data *ch, struct char_data *v, int dam,
     if (type == SKILL_BACKSTAB)
     {
         dam -= GET_DAMROLL(ch);
-        dam *= backstab_mult[GET_LEVEL(ch, THIEF_LEVEL_IND)];
+        dam *= backstab_mult(GET_LEVEL(ch, THIEF_LEVEL_IND));
         dam += GET_DAMROLL(ch);
 	dead = (*dam_func)(ch, v, dam, type, w);
     }

@@ -3,9 +3,9 @@
 *  Usage: For constants used by the game.                                 *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/03/26 05:10:15 $
-*  $Revision: 1.27 $
+*  $Author: dwb $
+*  $Date: 1996/04/01 01:16:24 $
+*  $Revision: 1.28 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1028,71 +1028,6 @@ const struct dex_skill_type dex_app_skill[MAX_STAT + 1] =
     
 };
 
-/* [level] backstab multiplyer (thieves only) */
-const byte backstab_mult[MAX_LEVEL + 1] =
-{
-    1,				/* 0 */
-    2,				/* 1 */
-    2,
-    2,
-    2,
-    2,				/* 5 */
-    2,
-    2,
-    3,
-    3,
-    3,				/* 10 */
-    3,
-    3,
-    3,
-    3,
-    4,				/* 15 */
-    4,
-    4,
-    4,
-    4,
-    4,				/* 20 */
-    4,
-    5,
-    5,
-    5,
-    5,				/* 25 */
-    5,
-    5,
-    5,
-    6,
-    6,				/* 30 */
-    6,
-    6,
-    6,
-    6,
-    6,				/* 35 */
-    7,
-    7,
-    7,
-    7,
-    8,				/* 40 */
-    8,
-    8,
-    8,
-    9,
-    9,				/* 45 */
-    9,
-    10,
-    10,
-    10,
-    12,				/* 50? */
-    12,
-    12,
-    12,
-    12,
-    12,				/* 55 */
-    12,
-    12,
-    12,
-    12,
-    12,				/* 60 */
-    };
 
 /* [dex] apply (all) */
 const struct dex_app_type dex_app[MAX_STAT + 1] =

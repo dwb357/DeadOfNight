@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/03/26 05:10:16 $
-*  $Revision: 1.6 $
+*  $Author: dwb $
+*  $Date: 1996/04/01 01:16:24 $
+*  $Revision: 1.7 $
 */
 
 #ifndef CONSTANTS_H
@@ -80,7 +80,6 @@ extern const struct race_info race_info[];
 extern const int race_app[9][8];
 extern const struct str_app_type str_app[];
 extern const struct dex_skill_type dex_app_skill[];
-extern const byte backstab_mult[];
 extern const struct dex_app_type dex_app[];
 extern const struct con_app_type con_app[];
 extern const struct int_app_type int_app[];
