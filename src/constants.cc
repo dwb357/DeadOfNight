@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/03/31 05:15:49 $
-*  $Revision: 1.42 $
+*  $Date: 1997/04/09 01:55:01 $
+*  $Revision: 1.43 $
 ************************************************************************* */
 
 #include "config.h"
@@ -140,7 +140,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "!Group Waterbreath!",
     "!Group Recall!",
     "!Sunray!",
-    "!Windwalk!",
+    "The breeze supporting you fails and allows you to float to the ground.",
     "!Moonbeam!",
     "!Goodberry!",
     "!Tree!",
