@@ -99,24 +99,6 @@ void help_data::setType(const sstring_t& typ)
     type = typ;
 }
 
-static vector < help_data *, collectable > hTable;
-typedef vector < help_data *, collectable >::iterator hTableIterator;
-static sstring_t hTableMaster;
-
-//hashtable
-static parse_table *helpParseTable;
-
-void help_data::AddHelp(help_data * hd)
-{
-    //add it to vector
-    hTable.push_back(hd);
-    //for each keyword, add it to hash
-    for (int i = 0; i < hd->keywordCount(); i++) {
-	AddParseEntry(helpParseTable, hd->getKeyword(i), (void *) hd);
-    }
-}
-
-#define HELP_XML_FILE "help_table.xml"
 int help_hash(char data)
 {
     if (data == 0)
@@ -146,6 +128,30 @@ int help_hash(char data)
 	return 42;
     }
 }
+
+static vector < help_data *, collectable > hTable;
+typedef vector < help_data *, collectable >::iterator hTableIterator;
+static sstring_t hTableMaster;
+
+//hashtable
+//static parse_table *helpParseTable;
+
+// hash_tree - range is 44 since help_hash can return 0-43
+static hash_tree<helpMatch> helpHashTree(44, help_hash);
+
+void help_data::AddHelp(help_data * hd)
+{
+    //add it to vector
+    hTable.push_back(hd);
+    //for each keyword, add it to hash
+    for (int i = 0; i < hd->keywordCount(); i++) {
+        
+//	AddParseEntry(helpParseTable, hd->getKeyword(i), (void *) hd);
+        helpHashTree.add(hd->getKeywords(i), helpMatch((hd->getKeyword(i), hd));
+    }
+}
+
+#define HELP_XML_FILE "help_table.xml"
 
 void help_data::RetrievePartials( vector <helpMatch*>& partials,
                                   parse_table* ptable) {
@@ -216,18 +222,18 @@ void help_data::FindHelpEntry( const char* key,
 
 void do_helpxml(COMMAND_ARGS) {
   char buf[MAX_STRING_LENGTH];
-  char arg[MAX_STRING_LENGTH];
+//  char arg[MAX_STRING_LENGTH];
   
-  bool exact_match = false;
-  unsigned int num_partial = 0;
+//  bool exact_match = false;
+//  unsigned int num_partial = 0;
 
   if( !ch->desc )
     return;
 
-  if ( helpParseTable == NULL ) {
-    send_to_char("The help table is currently unavailable.",ch);
-    return;
-  }
+//  if ( helpParseTable == NULL ) {
+//    send_to_char("The help table is currently unavailable.",ch);
+//    return;
+//  }
 
   for( ; isspace(*argument) ; argument ++ )
     ;
@@ -235,26 +241,32 @@ void do_helpxml(COMMAND_ARGS) {
   if( !*argument )
     argument = "help";
 
+/* not needed anymore
   unsigned int u;
   unsigned int arglen = strlen(argument);
   for( u = 0 ; u < arglen ; u++ )
     arg[u] = toupper(argument[u]);
 
   arg[u] = '\0';
+*/
 
+/*
   help_data* exact = NULL;
   vector <helpMatch*> partials;
-  exact->FindHelpEntry( arg, exact , partials );
+*/
+// this is evil - should use a static member function rather then 
+// dereferencing a NULL pointer.
+//  exact->FindHelpEntry( arg, exact , partials );
 
 /*
   cases:
-  0 matches exact == NULL
+  0 matches exact == NULL && partials.size() == 0
   1 match  exact != NULL && partials.size() == 0
-  1 match  exact != NULL && partials.size() == 1
+  1 match  exact == NULL && partials.size() == 1
   2+ matches exact == NULL && partials.size() > 1
-  2+ matches exact != NULL && partials.size() > 1
+  2+ matches exact != NULL && partials.size() >= 1
  */
-
+#if 0
   exact_match = (exact != NULL);
   num_partial = partials.size();
 
@@ -298,6 +310,35 @@ void do_helpxml(COMMAND_ARGS) {
       trusted.push_back(hm);
     }
   }
+
+#endif
+
+  // begin new code - this code doesnt leak a stack of memory like the old.
+
+  vector<helpMatch> results;
+  // returns true if the first entry is an exact match, but we dont care.
+  helpHashTree.get_all(arg, results);
+
+  vector<helpMatch*> trusted;
+  for (unsigned int i = 0; i < results.size(); ++i)
+  {
+    helpMatch* hm = &results[i];
+    help_data* helpentry = hm->getHelpData();
+    if (helpentry->minTrust() > GET_TRUST(ch))
+      continue;
+    bool trustedmatch = false;
+    for (unsigned int tms = 0; tms < trusted.size(); tms++)
+    {
+      helpMatch* hmt = trusted[tms];
+      if (hmt->getHelpData() == helpentry)
+        trustedmatch = true;
+    }
+    if( trustedmatch )
+      continue;
+    trusted.push_back(hm);    
+  }
+
+  // old code.
 
   help_data* help;
   helpMatch* helpm;
@@ -441,7 +482,7 @@ void help_data::InitHelp(void)
 {
   Kill();
 
-  helpParseTable = MakeParseTable(help_hash(0),help_hash);
+//  helpParseTable = MakeParseTable(help_hash(0),help_hash);
   XMLFile parser;
   DOMDocument *doc = parser.parse(HELP_XML_FILE,"helptable");
 
@@ -715,5 +756,5 @@ void help_data::Kill(void)
     // get rid of the hash tree
     // this should happen after Kill() in kill_help_table() or somesuch
     //KillParseTable(helpParseTable);
-    helpParseTable = 0;
+//    helpParseTable = 0;
 }
