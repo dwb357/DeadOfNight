@@ -1135,26 +1135,24 @@ D0
 0 0 7662
 S
 #7665
-Secret Entrance
-~
+Secret Entrance~
   This room is the entrance to the lair of the T.H.U.G.S. To enter you
 must pass 5 tests. The first is the guild Guardian Mad Max. In each room
-you must leave immediatly to the next or you shall be teleported back to
+you must leave immediately to the next or you shall be teleported back to
 the entry way. 
 ~
 0 0 0
 D4
 ~
 ~
-11 0 31052
+15 7640 31052
 D5
 ~
 ~
 0 0 7666
 S
 #7666
-Guild Hall
-~
+Guild Hall~
   As you enter the room you notice thats all sounds are muffled and die
 quickly. You look around and notice a healer in the center of the room,
 she is tending to those members in need and she comforts your wounds with
@@ -1168,9 +1166,9 @@ D4
 S
 #7667
 Main Entrance~
-As you step out into this lush area of leaves and branches, you discover
-the canopy to be as hard as the ground.  You look up and see an archway
-made of fine Birch trees.
+  As you step out into this lush area of leaves and branches, you
+discover the canopy to be as hard as the ground.  You look up and see an
+archway made of fine Birch trees.
 ~
 0 576 3
 D0
@@ -1184,7 +1182,7 @@ D5
 S
 #7668
 Vine Bridge~
-You walk onto a bridge made of thick, intricately woven vines.  Bright
+  You walk onto a bridge made of thick, intricately woven vines.  Bright
 flowers grow from the vines, providing a pleasent view.  You see springs
 bubbling to the east, and a pile of used equipment to the west.
 ~
@@ -1212,7 +1210,7 @@ D5
 S
 #7669
 The Hanging Gardens~
-Gazing around, you notice many Ewoks running about the gardens, picking
+  Gazing around, you notice many Ewoks running about the gardens, picking
 herbs and reagents for their druidic masters.  Several Ewoks gather
 around one man.
 ~
@@ -1240,8 +1238,8 @@ D4
 S
 #7671
 Donation Room~
-A room has been constructed here, by weaving thick, strong vines together
-to form the walls and floor.  It seems to have been made to hold
+  A room has been constructed here, by weaving thick, strong vines
+together to form the walls and floor.  It seems to have been made to hold
 equipment left by those fortunate to have extra.
 ~
 0 576 3
@@ -1252,7 +1250,7 @@ D1
 S
 #7672
 The Healing Springs~
-Srpings from deep in the heart of Pancaea erupt from the earth here. 
+  Springs from deep in the heart of Pancaea erupt from the earth here. 
 Pools of the refreshing springs are formed in the floor.  You slip into
 one of the pools, and smile as your worries and wounds slip away.
 ~
@@ -1268,9 +1266,9 @@ D3
 S
 #7673
 Sacntuary of the Cleric~
-An ancient Ewok stands here, one of the last of his kind, learned in the
-ways of the healing arts.  He leans forward, and whispers to you " type
-'buy <spell>' and I will cast it upon you."
+  An ancient Ewok stands here, one of the last of his kind, learned in
+the ways of the healing arts.  He leans forward, and whispers to you "
+type 'buy <spell>' and I will cast it upon you."
 ~
 0 576 3
 D0
@@ -2059,6 +2057,15 @@ use~
 1 1 0
 P
 board
+#7640
+THUGS clan key~
+a small brass key~
+A small brass key with THUGS stamped into it balances on its edge.
+~
+a small brass key~
+18 0 1 0
+0 0 0 0
+1 0 0
 #ZONE
 #1
 Clan Halls~
@@ -2094,15 +2101,15 @@ O 0 7638 1 7614		mystic board
 * diablos
 M 0 7606 1 7627
 M 0 7607 1 7622
-*G 1 7611 1000 7111
-*G 2 7615 1000 7111
-*G 3 7616 1000 7111
-*G 4 7617 1000 7111
-*G 5 7620 1000 7111
-*M 0 7608 1 7621
-*G 1 7612 1000 7112
-*G 2 7613 1000 7112
-*G 3 7614 1000 7112
+G 1 7611 1000 7111
+G 2 7615 1000 7111
+G 3 7616 1000 7111
+G 4 7617 1000 7111
+G 5 7620 1000 7111
+M 0 7608 1 7621
+G 1 7612 1000 7112
+G 2 7613 1000 7112
+G 3 7614 1000 7112
 M 0 7609 1 7630
 M 0 7610 1 7629         ; Diablo Bartender
 G 1 7621 1000 7124      ; Diablo pint
@@ -2110,22 +2117,16 @@ G 2 7622 1000 7124      ; Diablo shot
 O 0 7624 1 7635         ; Diablo player board.
 O 0 7619 1 7633         ; Diablo clan board.
 M 0 7618 1 7650 	; Diablo cleric.
-*M 0 7611 2 7619
-*E 1 7620 1000 9
-*M 0 7611 2 7619
-*E 1 7620 1000 9
-*M 0 7612 4 7623
-*E 1 7620 1000 9
-*M 0 7612 4 7626
-*E 1 7620 1000 9
-*M 0 7612 4 7626
-*E 1 7620 1000 9
+M 0 7611 2 7619		; Diablo Guard
+E 1 7620 1000 9
+M 0 7612 4 7623		; Diablo Watchman
+E 1 7620 1000 9
+M 0 7612 4 7626
+E 1 7620 1000 9
+M 0 7612 4 7626
+E 1 7620 1000 9
 M 0 7613 1 7626
 O 0 7618 1 7623			fountain
-M 0 7614 1 7643
-M 0 7615 1 7644
-M 0 7616 1 7645
-O 0 7637 1 7650 	; Sign in pindars shop
 * Sherwood
 M 0 7617 1 7646
 E 1 7630 1000 16
@@ -2135,7 +2136,8 @@ O 0 7627 1 7647
 O 0 7629 1 7647
 * Mortals
 D 0 7659 5 2 
-* going to Pangaea D 0 1211 4 2
+* going to Pangaea 
+D 0 1211 4 2
 D 0 7660 2 1
 D 0 7659 0 1
 * thugs
