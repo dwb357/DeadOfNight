@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:03 $
-*  $Revision: 1.25 $
+*  $Date: 1999/05/13 07:41:28 $
+*  $Revision: 1.26 $
 */
 
 #include "config.h"
@@ -494,6 +494,35 @@ public:
     }
 };
 
+//
+// Builder - goes to all the builders
+//
+class Builders : public Channel
+{
+public:
+    Builders(void) :
+	Channel("builders", 456, 0, "%s%s (builder): %s\n\r",
+		false, COM_BUILDERS)
+    {
+    }
+
+    virtual void	Use(char_data* sender, const char* args, int key)
+    {
+	if(!IS_SET(sender->flags, PLR_BUILDER))
+	    send_to_char("But you aren't a builder!\n\r", sender);
+	else
+	    Channel::Use(sender, args, key);
+    }
+
+    bool Filter(char_data *ch, char_data *vict, const char* mess) const
+    {
+	if(!Channel::Filter(ch, vict, mess))
+	    return false;
+
+	return IS_SET(vict->flags, PLR_BUILDER);
+    }
+};
+
 
 //
 // Shout - goes to everybody, costs mana, only channel available
@@ -631,6 +660,7 @@ ChannelList::ChannelList(void)
     new Log;
     new Clan;
     new Gossip;
+    new Builders;
 };
 
 //

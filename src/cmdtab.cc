@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:04 $
-*  $Revision: 1.76 $
+*  $Date: 1999/11/22 22:37:33 $
+*  $Revision: 1.77 $
  */
 
 #include "config.h"
@@ -533,6 +533,7 @@ struct command_info cmd_list[] = {
 #endif
 
   { "lore", 455, WHILE_SITTING, do_lore, 1, 0 },
+  { "builder", 456, WHILE_DEAD, do_comm, 1, 0 },
 
   { 0 }
 };
