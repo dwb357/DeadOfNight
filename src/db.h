@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1996/03/09 05:55:12 $
-*  $Revision: 1.11 $
+*  $Date: 1996/03/09 17:20:02 $
+*  $Revision: 1.12 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -19,6 +19,7 @@
 #define MOB_FILE          "tinyworld.mob" /* monster prototypes         */
 #define OBJ_FILE          "tinyworld.obj" /* object prototypes          */
 #define ZONE_FILE         "tinyworld.zon" /* zone defs & command tables */
+#define SCRIPT_FILE	  "tinyworld.scr" /* script prototypes		*/
 #define CREDITS_FILE      "credits"       /* for the 'credits' command  */
 #define NEWS_FILE         "news"          /* for the 'news' command     */
 #define POLICY_FILE	  "policy"	  /* for the 'policy' command   */
@@ -58,6 +59,7 @@ void boot_db(void);
 void boot_objects(const char* file);
 void boot_mobiles(const char* file);
 void boot_players(const char* dir);
+void boot_scripts(const char* file);
 void boot_world(const char* file);
 void boot_zones(const char* file);
 void kill_zones(void);
@@ -90,6 +92,9 @@ struct obj_data* create_object(void);
 struct obj_data *create_money( int amount );
 struct obj_data* make_object(int nr, int type);
 struct obj_data* clone_object(struct obj_data* obj);
+
+struct script_data* make_script(int nr, int type);
+void free_script(struct script_data *script);
 
 void obj_to_room(struct obj_data *object, int room);
 void obj_from_room(struct obj_data *object);
@@ -208,8 +213,10 @@ void RoomSave(struct char_data* ch, int start, int end, const char* fname);
 
 int real_object(int virt);
 int real_mobile(int virt);
+int real_script(int virt);
 int virt_object(int real);
 int virt_mobile(int real);
+int virt_script(int real);
 int ObjVnum(struct obj_data *o);
 int MobVnum(struct mob_data *m);
 
