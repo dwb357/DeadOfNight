@@ -168,9 +168,15 @@ int purge(struct char_data *ch)
     if(del)
     {
 	char* l = lower(name);
-	
-	fprintf(sfp, "mv %s/%c/%s %s\n",
-	       player_dir.c_str(), *l, l, backup_dir.c_str());
+	char	src[256];
+
+	snprintf(src, sizeof(src),
+		 "%s/%c/%s.xml", player_dir.c_str(), *l, l);
+	if(access(src, F_OK) != 0)
+	    snprintf(src, sizeof(src),
+		     "%s/%c/%s", player_dir.c_str(), *l, l);
+	    
+	fprintf(sfp, "mv %s %s\n", src, backup_dir.c_str());
     }
 
     return del;
