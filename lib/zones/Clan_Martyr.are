@@ -1,0 +1,19 @@
+#OBJECTS
+#30400
+martyr faq charter~
+the Martyrs charter~
+A grand text, enscribed with the names of past people of importance.
+~
+use~
+12 0 1 0
+0 0 0 0
+5 1 1
+P
+book
+#ZONE
+#30300
+Amazons Clan Hall~
+30399 10 2
+* AUTHOR: Clan Administrator
+L 0 30300 999
+S
