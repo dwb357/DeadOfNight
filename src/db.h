@@ -8,9 +8,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/03 00:31:13 $
+*  $Revision: 1.65 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -328,7 +328,7 @@ extern message_list fight_messages[];
 
 /* if true, object counting should be done by extract_obj and
    make_object */
-extern int count_objects;
+extern bool count_objects;
 
 time_info_data age(char_data *ch);
 

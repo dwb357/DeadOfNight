@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:05:17 $
-*  $Revision: 1.38 $
+*  $Author: sedmonds $
+*  $Date: 2002/11/03 04:24:29 $
+*  $Revision: 1.39 $
 */
 #include "system.h"
 
@@ -141,7 +141,7 @@ void do_bleed(COMMAND_ARGS) {
         act("$n nibbles daintily on your neck.",
             FALSE, ch, NULL, vict, TO_VICT);
 
-        aggr = TRUE;
+        aggr = true;
     } else if(!parry_check(ch, vict, SKILL_BLEED)) {
         int	bleed = dice(GET_MAX_LEVEL(ch), 6);
 
@@ -178,7 +178,7 @@ void do_bleed(COMMAND_ARGS) {
 
 void do_shapeshift(COMMAND_ARGS) {
     int vnum;
-    bool dropped_stuff = FALSE;
+    bool dropped_stuff = false;
 
     if(!can_do(ch, SKILL_SHAPESHIFT, FALSE))
         return;
@@ -245,7 +245,8 @@ void do_shapeshift(COMMAND_ARGS) {
     if (ch->master) {
         stop_follower(ch, false);
     }
-   stop_all_followers(ch);
+
+    stop_all_followers(ch);
     char_to_room(mob, room);
 
     if(vnum == VAMPIRE_MIST) {
@@ -254,7 +255,7 @@ void do_shapeshift(COMMAND_ARGS) {
             if (obj) {
                 obj_from_char(obj);
                 obj_to_room(obj, ch->in_room);
-                dropped_stuff = TRUE;
+                dropped_stuff = true;
             } else {
                 print_log("Bad stuff happening in do_shapeshift with mob inventory");
                 mob->carrying.pop_back();
@@ -264,7 +265,7 @@ void do_shapeshift(COMMAND_ARGS) {
         if (GET_GOLD(mob)>0) {
             obj_to_room(create_money(GET_GOLD(mob)), ch->in_room);
             GET_GOLD(mob)=0;
-            dropped_stuff = TRUE;
+            dropped_stuff = true;
         }
     }
 

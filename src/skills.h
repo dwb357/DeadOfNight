@@ -4,15 +4,15 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.9.4.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:17 $
+*  $Revision: 1.10 $
 */
 
 int go_direction(char_data* ch, int dir, int tracking);
 
 bool SkillSave (int clss,char_data *ch,char_data *target);
-int can_do(char_data* ch, int skill, bool quiet, bool concentration = true);
+bool can_do(char_data* ch, int skill, bool quiet, bool concentration = true);
 char_data *set_target(char_data *ch, const char *arg, int skill);
 void fix_mob_bits(char_data *mob);
 void stun_opponent(char_data* ch,

@@ -2,8 +2,8 @@
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/28 08:36:20 $
-*  $Revision: 1.73 $
+*  $Date: 2002/10/28 15:08:56 $
+*  $Revision: 1.74 $
 */
 #include "system.h"
 
@@ -246,7 +246,7 @@ void do_melt(COMMAND_ARGS) {
         if (obj) {
             obj_from_char(obj);
             obj_to_room(obj, ch->in_room);
-            dropped_stuff = TRUE;
+            dropped_stuff = true;
         } else {
             print_log("Bad stuff happening with mob inventory in do_melt");
             mob->carrying.pop_back();
@@ -256,7 +256,7 @@ void do_melt(COMMAND_ARGS) {
     if (GET_GOLD(mob)>0) {
         obj_to_room(create_money(GET_GOLD(mob)), ch->in_room);
         GET_GOLD(mob)=0;
-        dropped_stuff = TRUE;
+        dropped_stuff = true;
     }
 
     /* put the char's original form in storage */

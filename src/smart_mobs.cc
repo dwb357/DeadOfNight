@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.22.2.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:18 $
+*  $Revision: 1.23 $
 */
 
 #include "system.h"
@@ -367,27 +367,27 @@ int generic_bard(char_data *targ, char_data *ch,
         return TRUE;
 
     case occurIdle:
-        make_drum = FALSE;
+        make_drum = false;
 
         if( (targ->equipment[WEAR_ONHAND]) == 0 &&
                 (targ->equipment[WEAR_OFFHAND]) == 0 )
-            make_drum = TRUE;
+            make_drum = true;
 
         if( make_drum )
             if( has_instrument( targ, INSTRUMENT_PERCUSSION ) )
-                make_drum = FALSE;
+                make_drum = false;
 
         if( make_drum )
             if( !(rp = real_roomp( targ->in_room ) ) )
-                make_drum = FALSE;
+                make_drum = false;
 
         if( make_drum )
             if( rp->sector_type != SECT_FOREST )
-                make_drum = FALSE;
+                make_drum = false;
 
         if( IS_SET(targ->mob_act, ACT_INTER) ||
                 targ->timers[CRAFT_TIMER] ) {
-            make_drum = FALSE;
+            make_drum = false;
             return (0);
         }
 

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/03 00:31:17 $
+*  $Revision: 1.153 $
  */
 
 
@@ -1123,12 +1123,12 @@ int read_player(char_data* ch, FILE* fp, int flags) {
             return 11;
 
         if(!(flags & READ_DO_COUNT))
-            count_objects = FALSE;
+            count_objects = false;
 
         if(getobjects(ch, fp))
             return 12;
 
-        count_objects = TRUE;
+        count_objects = true;
     }
 
     // fix up old multi's hit points

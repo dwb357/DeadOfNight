@@ -4,9 +4,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:05 $
+*  $Revision: 1.21 $
  */
 
 #include "util_mem.h"
@@ -24,7 +24,7 @@ public:
     virtual	~event_t(void);
 
     // add/remove this event to/from the queue
-    virtual void	queue(long when, bool pulse = TRUE);
+    virtual void	queue(long when, bool pulse = true);
     virtual void	cancel(void);
     virtual void	kill_me();
     bool        live(bool iLive) {
@@ -83,7 +83,7 @@ public:
     // static functions to initialize the lists, process event queues
     static void	init(void);
     static void	kill(void);
-    static void	process_all(long when, bool pulse = TRUE);
+    static void	process_all(long when, bool pulse = true);
 
 protected:
     bool	m_abort;	// flag we should go away asap

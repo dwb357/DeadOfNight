@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/06/07 22:01:49 $
-*  $Revision: 1.15.2.3 $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.16 $
 */
 
 #include "structs.h"
@@ -29,13 +29,13 @@ inline int  CHARM_COST(char_data* vict, char_data* cast) {
 
 inline void MakeCharmed(char_data* caster, char_data* victim,
                         int level, int spell_type, int bonus,
-                        bool summoned = TRUE) {
+                        bool summoned = true) {
     MakeCharmed(caster, victim, level, spell_type,
                 bonus, CHARM_COST(victim, caster), summoned);
 }
 
 inline void MakeCharmed(char_data* caster, char_data* victim,
-                        bool summoned = TRUE) {
+                        bool summoned = true) {
     MakeCharmed(caster, victim, GET_MAX_LEVEL(caster),
                 0, 0, 0, summoned);
 }

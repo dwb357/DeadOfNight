@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 02:00:19 $
-*  $Revision: 1.138 $
+*  $Date: 2002/10/27 13:40:09 $
+*  $Revision: 1.139 $
 */
 
 #include "system.h"
@@ -64,18 +64,18 @@ int mayor(char_data* targ, char_data *ch,
 
     static char *path;
     static int index;
-    static bool move = FALSE;
+    static bool move = false;
 
     if(type != occurIdle)
         return FALSE;
 
     if (!move) {
         if (time_info.hours == 6) {
-            move = TRUE;
+            move = true;
             path = open_path;
             index = 0;
         } else if (time_info.hours == 20) {
-            move = TRUE;
+            move = true;
             path = close_path;
             index = 0;
         } else
@@ -144,7 +144,7 @@ int mayor(char_data* targ, char_data *ch,
         break;
 
     case '.' :
-        move = FALSE;
+        move = false;
         break;
 
     }
@@ -415,7 +415,7 @@ int geyser(char_data* targ, char_data *ch,
 
 int green_slime(char_data* targ, char_data *ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    int found = FALSE;
+    bool found = false;
 
     if(type == occurIdle && AWAKE(targ)) {
         CHAR_IN_GDLIST(cons, real_roomp(targ->in_room)->people)
@@ -424,7 +424,7 @@ int green_slime(char_data* targ, char_data *ch,
                 "A mass of slime erupts, covering your body!", cons);
             cast_spell(SPELL_ACID_BLAST, GET_MAX_LEVEL(targ), targ,
                        "", SPELL_TYPE_SPELL, cons);
-            found = TRUE;
+            found = true;
         }
         END;
     }
@@ -1148,7 +1148,8 @@ int delivery_beast(char_data* targ, char_data *ch,
  */
 int Keftab(char_data* targ, char_data *ch,
            OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    int found = FALSE, targ_item;
+    bool found = false;
+    int  targ_item;
     char_data *i;
 
     if(type != occurIdle)
@@ -1157,7 +1158,7 @@ int Keftab(char_data* targ, char_data *ch,
     if (!targ->hunt_info) {
         /* find a victim */
 
-        found = FALSE;
+        found = false;
         EACH_CHARACTER(i) {
             if (!IS_NPC(targ)) {
                 for(targ_item = SWORD_ANCIENTS ;
@@ -1167,12 +1168,12 @@ int Keftab(char_data* targ, char_data *ch,
 			&&(GET_MAX_LEVEL(i) < 30)) {
                         AddHated(targ, i);
                         SetHunting(targ, i);
-                        found = TRUE;
+                        found = true;
                     }
                 }
             }
-        }
-        END;
+        } END;
+
     } else {
 
         /* check to make sure that the victim still has an item */
@@ -1182,7 +1183,7 @@ int Keftab(char_data* targ, char_data *ch,
             char_data* tmp_ch = FindChar(targ->hunt_info->victim);
             if (tmp_ch && (0 != HasObject(tmp_ch, targ_item))
                     && (GET_MAX_LEVEL(tmp_ch) < 30))
-                found = TRUE;
+                found = true;
         }
         if(!found)
             ClearHunt(targ);
@@ -2715,7 +2716,8 @@ int web_slinger(char_data* targ, char_data *ch,
 
 int mindflayer(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    int real_mana, flag=FALSE;
+    int real_mana; 
+    bool flag=false;
 
     if (type != occurCombat || !AWAKE(targ))
         return (FALSE);
@@ -2730,7 +2732,7 @@ int mindflayer(char_data* targ, char_data *ch,
         targ->clss += CLASS_PSI;	   /* will do it just to be safe  */
         targ->level[PSI_LEVEL_IND]=GET_MAX_LEVEL(targ);
 	SET_SKILL(targ, SKILL_PSIONIC_BLAST, 101, true);
-        flag=TRUE;
+        flag=true;
     }
 
     real_mana=targ->mana;

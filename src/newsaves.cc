@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.29 $
+*  $Author: dwb $
+*  $Date: 2002/10/20 02:17:45 $
+*  $Revision: 1.30 $
  */
 
 #include "system.h"
@@ -22,23 +22,23 @@
 /* positive extraMods makes the save easier, decreasing
    the chance of successful skill usage */
 
-int NewSkillSave(char_data* ch, char_data* vic,
+bool NewSkillSave(char_data* ch, char_data* vic,
                  int skillNo, int extraMods, long immunes) {
     double skill = 100.;	// default to a scaling factor of 1.0
     double chance;		// chance of NOT saving, ie., chance
     // of the spell or whatever succeeding
 
     if(GET_TRUST(ch) < GET_TRUST(vic))
-        return TRUE;
+        return true;
     if(GET_TRUST(ch) > GET_TRUST(vic))
-        return FALSE;
+        return false;
 
     if(IsImmune(vic, immunes))	/* if victim is immune don't bother */
-        return TRUE;		/* with anything more... */
+        return true;		/* with anything more... */
 
     if(skillNo &&
             (ch->skills.empty() || !(skill = (double) GET_SKILL(ch, skillNo))))
-        return TRUE;		/* if they don't have the skill yet */
+        return true;		/* if they don't have the skill yet */
     /* they automatically fail */
 
     // positive extra mods reduce the chance of the spell succeeding
@@ -75,14 +75,14 @@ int NewSkillSave(char_data* ch, char_data* vic,
         tries--;
 
     // give them the proper number of attempts at saving
-    bool succ = FALSE;
+    bool succ = false;
     while(tries-- > 0)
         if (number(1,100) <= chance) {
             // if they've saved flag the momentous occasion and
             // terminate the loop.  We could just return here but
             // sometimes we want to spam the log with debugging
             // messages.
-            succ = TRUE;
+            succ = true;
             break;
         }
 

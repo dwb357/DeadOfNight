@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:04:56 $
-*  $Revision: 1.46 $
+*  $Date: 2002/10/27 13:40:05 $
+*  $Revision: 1.47 $
 ************************************************************************* */
 
 #include "system.h"
@@ -464,7 +464,7 @@ void shopping_value( char *arg, char_data *ch,
 
 void shopping_list( char *arg, char_data *ch,
                     char_data *keeper, shop_data* shop) {
-    int found_obj = FALSE;
+    bool found_obj = false;
 
     if(!(is_ok(keeper,ch,shop)))
         return;
@@ -472,17 +472,17 @@ void shopping_list( char *arg, char_data *ch,
     send_to_char("You can buy:\n\r", ch);
 
     OBJ_IN_GDLIST(temp1, keeper->carrying)
-    if((CAN_SEE_OBJ(ch,temp1)) && (temp1->cost>0)) {
-        if(!found_obj)
-            print_ch(ch, "Lev  Gold Item\n\r");
+        if((CAN_SEE_OBJ(ch,temp1)) && (temp1->cost>0)) {
+            if(!found_obj)
+                print_ch(ch, "Lev  Gold Item\n\r");
 
-        found_obj = TRUE;
+            found_obj = true;
 
-        int cost = int(double(temp1->cost) * shop->profit_buy);
+            int cost = int(double(temp1->cost) * shop->profit_buy);
 
-        print_ch(ch, "%3d %5d %s\n\r",
-                 GetObjectLevel(temp1), cost, OBJ_SHORT(temp1).c_str());
-    }
+            print_ch(ch, "%3d %5d %s\n\r",
+                     GetObjectLevel(temp1), cost, OBJ_SHORT(temp1).c_str());
+        }
     END;
 
     if(!found_obj)

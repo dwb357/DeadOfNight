@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:07:17 $
-*  $Revision: 1.42 $
+*  $Date: 2002/10/22 02:00:20 $
+*  $Revision: 1.43 $
 */
 #include "system.h"
 
@@ -98,24 +98,24 @@ int nodrop(obj_data* targ, char_data *ch,
     case 156:			/* Steal */
         break;
     default:
-        return(FALSE);
+        return FALSE;
     }
 
     argument = one_argument((char *) arg, obj_name);
     if (!*obj_name)
-        return(FALSE);
+        return FALSE;
 
     obj = NULL;
-    do_all = FALSE;
+    do_all = false;
 
     if(!(strncmp(obj_name,"all",3))) {
-        do_all = TRUE;
+        do_all = true;
         num = IS_CARRYING_N(ch);
     } else {
         strncpy(buf,obj_name, sizeof(buf));
         name = buf;
         if(!(num = get_number(&name)))
-            return(FALSE);
+            return FALSE;
     }
 
     /* Look in the room first, in get case */
@@ -123,15 +123,15 @@ int nodrop(obj_data* targ, char_data *ch,
         room_data* rp = real_roomp(ch->in_room);
         j = 1;
         OBJ_IN_GDLIST(i, rp->contents)
-        if (i->item_number>=0)
-            if (do_all || isname(name, OBJ_NAME(i)))
-                if(do_all || j == num) {
-                    if(ObjHasProc(i, nodrop)) {
-                        obj = i;
-                        break;
-                    }
-                } else
-                    ++j;
+            if (i->item_number>=0)
+                if (do_all || isname(name, OBJ_NAME(i)))
+                    if(do_all || j == num) {
+                        if(ObjHasProc(i, nodrop)) {
+                            obj = i;
+                            break;
+                        }
+                    } else
+                        ++j;
         END;
     }
 
@@ -210,13 +210,13 @@ int nodrop(obj_data* targ, char_data *ch,
                     FALSE, ch, obj, t, TO_ROOM);
                 extract_obj(obj);
                 if(do_all)
-                    return(FALSE);
+                    return FALSE;
                 else
-                    return(TRUE);
+                    return TRUE;
             } else
-                return(FALSE);
+                return FALSE;
         } else
-            return(FALSE);
+            return FALSE;
 
     case 156:			/* Steal */
         if(!IS_SET(obj->extra_flags,ITEM_NODROP)) {
@@ -224,15 +224,15 @@ int nodrop(obj_data* targ, char_data *ch,
                 FALSE, ch, obj, t, TO_CHAR);
             act("$N tried to steal something from you!",FALSE,t,obj,ch,TO_CHAR);
             act("$N tried to steal something from $n!",FALSE,t,obj,ch,TO_ROOM);
-            return(TRUE);
+            return TRUE;
         } else
-            return(FALSE);
+            return FALSE;
 
     default:
-        return(FALSE);
+        return FALSE;
     }
 
-    return(FALSE);
+    return FALSE;
 }
 
 #define HERO_EXP_RESTORE 20000000l
@@ -257,24 +257,24 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
     case 172:			/* Use */
         break;
     default:
-        return(FALSE);
+        return FALSE;
     }
 
     argument = one_argument((char *) arg, obj_name);
     if (!*obj_name)
-        return(FALSE);
+        return FALSE;
 
     obj = 0x0;
-    do_all = FALSE;
+    do_all = false;
 
     if(!(strncmp(obj_name,"all",3))) {
-        do_all = TRUE;
+        do_all = true;
         num = IS_CARRYING_N(ch);
     } else {
         strncpy(buf,obj_name,sizeof(buf));
         name = buf;
         if(!(num = get_number(&name)))
-            return(FALSE);
+            return FALSE;
     }
 
     /* Look in the room first, in get case */
@@ -283,15 +283,15 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
 
         j = 1;
         OBJ_IN_GDLIST(i, rp->contents)
-        if (i->item_number>=0)
-            if (do_all || isname(name, OBJ_NAME(i)))
-                if(do_all || j == num) {
-                    if (ObjHasProc(i, obj_hero_ring)) {
-                        obj = i;
-                        break;
-                    }
-                } else
-                    ++j;
+            if (i->item_number>=0)
+                if (do_all || isname(name, OBJ_NAME(i)))
+                    if(do_all || j == num) {
+                        if (ObjHasProc(i, obj_hero_ring)) {
+                            obj = i;
+                            break;
+                        }
+                    } else
+                        ++j;
         END;
     }
 
@@ -303,21 +303,21 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
 
     j = 1;
     OBJ_IN_GDLIST(i, ch->carrying)
-    if (i->item_number>=0)
-        if (do_all || isname(name, OBJ_NAME(i)))
-            if(do_all || j == num) {
-                if (ObjHasProc(i, obj_hero_ring)) {
-                    obj = i;
-                    break;
-                } else if(!do_all)
-                    return(FALSE);
-            } else
-                ++j;
+        if (i->item_number>=0)
+            if (do_all || isname(name, OBJ_NAME(i)))
+                if(do_all || j == num) {
+                    if (ObjHasProc(i, obj_hero_ring)) {
+                        obj = i;
+                        break;
+                    } else if(!do_all)
+                        return FALSE;
+                } else
+                    ++j;
     END;
 
     /* Musta been something else unless cmd==USE of course.*/
     if( (!obj) && (cmd!=172) )
-        return(FALSE);
+        return FALSE;
 
     if((cmd == 72) || (cmd == 156)) {
         only_argument(argument, vict_name);
@@ -335,7 +335,7 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
                 FALSE, ch, obj, 0, TO_ROOM);
             extract_obj(obj);
             if(do_all)
-                return(FALSE);
+                return FALSE;
             else
                 return TRUE;
         } else
@@ -354,7 +354,7 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
             obj_from_char(obj);
             extract_obj(obj);
             if(do_all)
-                return(FALSE);
+                return FALSE;
             else
                 return TRUE;
         } else
@@ -371,7 +371,7 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
                     FALSE, ch, obj, t, TO_ROOM);
                 extract_obj(obj);
                 if(do_all)
-                    return(FALSE);
+                    return FALSE;
                 else
                     return TRUE;
             } else
@@ -436,9 +436,9 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
             add_char_to_hero_list(ch);
             break;
         }
-        return(TRUE);
+        return TRUE;
     default:
-        return(FALSE);
+        return FALSE;
     }
 }
 

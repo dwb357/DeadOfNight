@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/03 00:31:14 $
+*  $Revision: 1.96 $
  */
 
 #include "system.h"
@@ -587,7 +587,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         }
     }
 
-    return(mob);
+    return mob;
 }
 
 /* returns the real number of the monster with given virtual number */
@@ -601,9 +601,9 @@ int virt_mobile(int real) {
 
 int MobVnum(char_data *c) {
     if (IS_NPC(c)) {
-        return(virt_mobile(c->nr));
+        return virt_mobile(c->nr);
     }
-    return(0);
+    return 0;
 }
 
 
@@ -1046,17 +1046,4 @@ void SetAttributes(char_data* mob) {
         mob->abilities.con  = 30;
     }
 }
-
-#if defined(__GLIBC_MINOR__) && (__GLIBC_MINOR__ < 1)
-/*
- * explicit template instantiations for the string class
- */
-#include <std/bastring.cc>
-
-template class basic_string<char>
-;
-template class string_char_traits<char>
-;
-template istream& operator>>(istream&, basic_string<char>);
-#endif
 

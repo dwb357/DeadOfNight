@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/06 13:28:02 $
-*  $Revision: 1.86 $
+*  $Author: dwb $
+*  $Date: 2002/11/06 19:24:23 $
+*  $Revision: 1.87 $
 */
 #include "system.h"
 
@@ -311,29 +311,29 @@ int pray_for_items(room_data* rp, char_data *ch,
     strncat(buf, GET_NAME(ch),sizeof(buf));
 
     gold = 0;
-    found = FALSE;
+    found = false;
 
     rp = real_roomp(key_room);
     OBJ_IN_GDLIST(tmp_obj, rp->contents)
-    for(ext = tmp_obj->ex_descriptions.begin() ;
-            ext != tmp_obj->ex_descriptions.end() ;
-            ext++)
-        if (isname(buf, (*ext).keyword)) {
-            if (gold == 0) {
-                gold = 1;
-                act("$n kneels and at the altar and chants a prayer to Odin.",
-                    FALSE, ch, 0, 0, TO_ROOM);
-                act("You notice a faint light in Odin's eye.",
-                    FALSE, ch, 0, 0, TO_CHAR);
+        for(ext = tmp_obj->ex_descriptions.begin() ;
+                ext != tmp_obj->ex_descriptions.end() ;
+                ext++)
+            if (isname(buf, (*ext).keyword)) {
+                if (gold == 0) {
+                    gold = 1;
+                    act("$n kneels and at the altar and chants a prayer to Odin.",
+                        FALSE, ch, 0, 0, TO_ROOM);
+                    act("You notice a faint light in Odin's eye.",
+                        FALSE, ch, 0, 0, TO_CHAR);
+                }
+                if(!(obj = make_object(tmp_obj->item_number, REAL)))
+                    return TRUE;
+                obj_to_room(obj, ch->in_room);
+                act("$p slowly fades into existence.",TRUE,ch,obj,0,TO_ROOM);
+                act("$p slowly fades into existence.",TRUE,ch,obj,0,TO_CHAR);
+                gold += obj->cost;
+                found = true;
             }
-            if(!(obj = make_object(tmp_obj->item_number, REAL)))
-                return TRUE;
-            obj_to_room(obj, ch->in_room);
-            act("$p slowly fades into existence.",TRUE,ch,obj,0,TO_ROOM);
-            act("$p slowly fades into existence.",TRUE,ch,obj,0,TO_CHAR);
-            gold += obj->cost;
-            found = TRUE;
-        }
     END;
 
 
@@ -349,7 +349,7 @@ int pray_for_items(room_data* rp, char_data *ch,
 int kings_hall(room_data* rp, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if (type != occurCommand || cmd != 176)
-        return(0);
+        return 0;
 
     do_action(ch, (char *) arg, 176);
 
@@ -359,7 +359,7 @@ int kings_hall(room_data* rp, char_data *ch,
     char_from_room(ch);
     char_to_room(ch, ROOM_ASTRAL_ENTRY);
     do_look(ch, "", 15);
-    return(1);
+    return 1;
 }
 
 int bank (room_data* rp, char_data *ch,

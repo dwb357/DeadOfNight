@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.14 $
+*  $Author: dwb $
+*  $Date: 2002/10/20 02:18:20 $
+*  $Revision: 1.15 $
 */
 #include "system.h"
 
@@ -58,9 +58,10 @@ bool SkillSave (int clss,char_data *ch,char_data *target) {
         return (FALSE);
 }
 
-int can_do(char_data *ch, int skill, bool quiet, bool concentration) {
+bool can_do(char_data *ch, int skill, bool quiet, bool concentration) {
     spell_info *ability;
-    int x, flag=FALSE;
+    int x; 
+    bool flag=false;
 
     if(concentration && ch->timers[CRAFT_TIMER]) {
         if(!quiet)
@@ -71,41 +72,41 @@ int can_do(char_data *ch, int skill, bool quiet, bool concentration) {
     if (IS_AFFECTED(ch, AFF_CHARM) && (skill != SKILL_DUAL_WIELD)) {
         if(!quiet)
             send_to_char("You are too indecisive to do it.\n\r",ch);
-        return(FALSE);
+        return false;
     }
 
     if (ch->skills.empty() || !GET_SKILL(ch, skill)) {
         if(!quiet)
             send_to_char("You lack the training to do it.\n\r",ch);
-        return(FALSE);
+        return false;
     }
 
     ability=spell_by_number(skill);
     for (x=0; x<=MAX_LEVEL_IND && !flag; x++) {
         if (ability->min_level[x] &&
                 (GET_LEVEL(ch, x)>=ability->min_level[x]))
-            flag=TRUE;
+            flag=true;
     }
 
     if (!flag) {
         if(!quiet)
             send_to_char("You've lost the ability to do this skill.\n\r", ch);
-        return (FALSE);
+        return false;
     }
 
     if (IS_SET(ability->targets,TAR_VIOLENT) && check_peaceful(ch,"")) {
         if(!quiet)
             send_to_char("It is too peaceful here for such an action.\n\r", ch);
-        return (FALSE);
+        return false;
     }
 
     if (GET_MANA(ch) < ability->min_usesmana) {
         if(!quiet)
             send_to_char("You don't have the mental strength to do it.\n\r",ch);
-        return (FALSE);
+        return false;
     }
 
-    return(TRUE);
+    return true;
 }
 
 char_data *set_target(char_data *ch, const char *arg, int skill) {

@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/03 00:31:28 $
+*  $Revision: 1.169 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1807,7 +1807,7 @@ void spell_faerie_fire (SPELL_ARGS) {
 }
 
 void spell_faerie_fog (SPELL_ARGS) {
-    int found;
+    bool found;
 
     assert(ch);
     assert(level >= 0);
@@ -1819,43 +1819,43 @@ void spell_faerie_fog (SPELL_ARGS) {
     act("A redish glowing fog envelops the area.",FALSE,ch,0,0,TO_ROOM);
 
     CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
-    if (!in_group(tch, ch) && !IS_IMMORTAL(tch)) {
-        found=FALSE;
-        if (affected_by_spell(tch,SPELL_INVISIBLE)) {
-            affect_from_char(tch,SPELL_INVISIBLE);
-            found=TRUE;
+        if (!in_group(tch, ch) && !IS_IMMORTAL(tch)) {
+            found=false;
+            if (affected_by_spell(tch,SPELL_INVISIBLE)) {
+                affect_from_char(tch,SPELL_INVISIBLE);
+                found=true;
+            }
+            if (IS_AFFECTED(tch, AFF_INVISIBLE)) {
+                REMOVE_BIT(tch->affected_by, AFF_INVISIBLE);
+                REMOVE_BIT(tch->i_affected_by, AFF_INVISIBLE);
+                found=true;
+            }
+            if (affected_by_spell(tch,SKILL_CHAMELEON)) {
+                affect_from_char(tch,SKILL_CHAMELEON);
+                found=true;
+            }
+            if (affected_by_spell(tch,SKILL_CAMOUFLAGE)) {
+                affect_from_char(tch,SKILL_CAMOUFLAGE);
+                found=true;
+            }
+            if (IS_AFFECTED(tch, AFF_HIDE)) {
+                REMOVE_BIT(tch->affected_by, AFF_HIDE);
+                REMOVE_BIT(tch->i_affected_by, AFF_HIDE);
+                found=true;
+            }
+            if (affected_by_spell(tch,SKILL_SNEAK)) {
+                affect_from_char(tch,SKILL_SNEAK);
+                found=true;
+            }
+            if (IS_AFFECTED(tch, AFF_SNEAK)) {
+                REMOVE_BIT(tch->affected_by, AFF_SNEAK);
+                REMOVE_BIT(tch->i_affected_by, AFF_SNEAK);
+                found=true;
+            }
+            if (found)
+                send_to_char("You are revealed!\n\r", tch);
+            act("$n is revealed!",TRUE,tch,0,0,TO_ROOM);
         }
-        if (IS_AFFECTED(tch, AFF_INVISIBLE)) {
-            REMOVE_BIT(tch->affected_by, AFF_INVISIBLE);
-            REMOVE_BIT(tch->i_affected_by, AFF_INVISIBLE);
-            found=TRUE;
-        }
-        if (affected_by_spell(tch,SKILL_CHAMELEON)) {
-            affect_from_char(tch,SKILL_CHAMELEON);
-            found=TRUE;
-        }
-        if (affected_by_spell(tch,SKILL_CAMOUFLAGE)) {
-            affect_from_char(tch,SKILL_CAMOUFLAGE);
-            found=TRUE;
-        }
-        if (IS_AFFECTED(tch, AFF_HIDE)) {
-            REMOVE_BIT(tch->affected_by, AFF_HIDE);
-            REMOVE_BIT(tch->i_affected_by, AFF_HIDE);
-            found=TRUE;
-        }
-        if (affected_by_spell(tch,SKILL_SNEAK)) {
-            affect_from_char(tch,SKILL_SNEAK);
-            found=TRUE;
-        }
-        if (IS_AFFECTED(tch, AFF_SNEAK)) {
-            REMOVE_BIT(tch->affected_by, AFF_SNEAK);
-            REMOVE_BIT(tch->i_affected_by, AFF_SNEAK);
-            found=TRUE;
-        }
-        if (found)
-            send_to_char("You are revealed!\n\r", tch);
-        act("$n is revealed!",TRUE,tch,0,0,TO_ROOM);
-    }
     END;
 }
 
@@ -3428,12 +3428,13 @@ void spell_dispel_magic(SPELL_ARGS) {
                        SPELL_HASTE, SPELL_SLOW,
                        0};
     list<affected_type*>::iterator af, naf;
-    int i, flag, agg;
+    int i, flag;
+    bool agg;
     char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(victim);
 
-    agg = FALSE;
+    agg = false;
 
     if(!IS_PC(victim) &&
             check_peaceful(ch, "Impolite magic is banned here.\n\r"))
@@ -3457,7 +3458,7 @@ void spell_dispel_magic(SPELL_ARGS) {
             if(!remove[i])
                 continue;
             if((*af)->type()==SPELL_SANCTUARY || (*af)->type()==SPELL_FIRESHIELD)
-                agg = TRUE;
+                agg = true;
         }
 
         if (flag || !saves_spell(victim, SAVING_SPELL, 0))
@@ -3472,7 +3473,7 @@ void spell_dispel_magic(SPELL_ARGS) {
             act("The white glow around $n's body fades.",
                 FALSE,victim,0,0,TO_ROOM);
         }
-        agg=TRUE;
+        agg=true;
     }
 
     if (IS_AFFECTED(victim, AFF_FIRESHIELD)) {
@@ -3483,7 +3484,7 @@ void spell_dispel_magic(SPELL_ARGS) {
             act("The red glow around $n's body fades.",
                 FALSE,victim,0,0,TO_ROOM);
         }
-        agg=TRUE;
+        agg=true;
     }
 
     if (agg && !IS_PC(victim) && !victim->fighting)

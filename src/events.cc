@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:03:04 $
-*  $Revision: 1.37 $
+*  $Author: smith $
+*  $Date: 2002/11/07 23:06:59 $
+*  $Revision: 1.38 $
  */
 
 #include "system.h"
@@ -61,7 +61,7 @@ event_t::event_t(const char* t, ...) {
     mLive = true;
 
     m_when = 0;
-    m_pulse = TRUE;
+    m_pulse = true;
     m_queue = 0;
     m_tag = "";
     m_abort = false;

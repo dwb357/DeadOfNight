@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/03 00:31:21 $
+*  $Revision: 1.286 $
 */
 
 #include "system.h"
@@ -2809,7 +2809,8 @@ int get_speed(char_data* ch) {
 
 void BreakLifeSaverObj(char_data *ch) {
 
-    int found=FALSE, i;
+    int found=0;
+    int i;
     obj_data *o;
     int location;
 

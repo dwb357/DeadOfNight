@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author$							  *
-*  $Date$						  *
-*  $Revision$							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/11/03 00:31:43 $						  *
+*  $Revision: 1.192 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -107,9 +107,9 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
     }
 
     if (IS_SET(ch->mob_act, ACT_SHIFTER))
-        shifted = TRUE;
+        shifted = true;
     else
-        shifted = FALSE;
+        shifted = false;
 
     /* Different reactions if the shift has happened or not, lets do it
        all in here rather then in do_shift  */
@@ -956,7 +956,8 @@ void RoomSave(char_data *ch, int start, int end, const char *fname) {
 
 void RoomLoad(char_data *ch, int start, int end, const char *fname) {
     FILE *fp;
-    int found = FALSE, x;
+    bool found = false;
+    int x;
     long vnum;
     char buf[256], *ptr;
     room_data *rp, *dummy;
@@ -984,7 +985,7 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname) {
 
             if ((vnum >= start) && (vnum <= end)) {
                 if (vnum == end)
-                    found = TRUE;
+                    found = true;
 
                 if ((rp=real_roomp(vnum)) == 0) { /* empty room */
                     rp = new room_data;
@@ -1063,11 +1064,11 @@ int IsHumanoid(char_data *ch) {
     case RACE_GITHYANKI:
     case RACE_HALFOGRE:
     case RACE_VAMPIRE:
-        return(TRUE);
+        return TRUE;
         break;
 
     default:
-        return(FALSE);
+        return FALSE;
         break;
     }
 
@@ -1085,10 +1086,10 @@ int IsAnimal(char_data *ch) {
     case RACE_HERBIVORE:
     case RACE_OMNIVORE:
     case RACE_RODENT:
-        return(TRUE);
+        return TRUE;
         break;
     default:
-        return(FALSE);
+        return FALSE;
         break;
     }
 
@@ -1096,15 +1097,15 @@ int IsAnimal(char_data *ch) {
 
 int IsLarge(char_data *ch) {
     if(IsGiantish(ch))
-        return(TRUE);
+        return TRUE;
 
     switch(GET_RACE(ch)) {
     case RACE_OGRE:
     case RACE_TROLL:
-        return(TRUE);
+        return TRUE;
         break;
     default:
-        return(FALSE);
+        return FALSE;
         break;
     }
 }
@@ -1118,10 +1119,10 @@ int IsGiantish(char_data *ch) {
     case RACE_TYTAN:
     case RACE_CYCLOPS:
     case RACE_HEAVEN:
-        return(TRUE);
+        return TRUE;
         break;
     default:
-        return(FALSE);
+        return FALSE;
         break;
     }
 
@@ -1133,7 +1134,7 @@ int IsUndead(char_data *ch) {
     case RACE_GHOST:
     case RACE_UNDEAD:
     case RACE_VAMPIRE:
-        return(TRUE);
+        return TRUE;
         break;
     default:
 	return IsVampire(ch);
@@ -1145,10 +1146,10 @@ int IsUndead(char_data *ch) {
 int IsOoze(char_data *ch) {
     switch (GET_RACE(ch)) {
     case RACE_SLIME:
-        return(TRUE);
+        return TRUE;
         break;
     default:
-        return(FALSE);
+        return FALSE;
         break;
     }
 
@@ -1160,7 +1161,7 @@ int IsLycanthrope(char_data *ch) {
         return(TRUE);
         break;
     default:
-        return(FALSE);
+        return FALSE;
         break;
     }
 
@@ -1171,10 +1172,10 @@ int IsDiabolic(char_data *ch) {
     switch(GET_RACE(ch)) {
     case RACE_PLANAR:
     case RACE_UNDERWORLD:
-        return(TRUE);
+        return TRUE;
         break;
     default:
-        return(FALSE);
+        return FALSE;
         break;
     }
 
@@ -1185,10 +1186,10 @@ int IsReptile(char_data *ch) {
     case RACE_AMPHIBIAN:
     case RACE_REPTILE:
     case RACE_DRAGON:
-        return(TRUE);
+        return TRUE;
         break;
     default:
-        return(FALSE);
+        return FALSE;
         break;
     }
 }
@@ -1206,11 +1207,11 @@ int IsVampire(char_data* ch) {
 
 int HasHands(char_data *ch) {
     if (IsHumanoid(ch))
-        return(TRUE);
+        return TRUE;
     if (IsLycanthrope(ch))
-        return(TRUE);
+        return TRUE;
     if (IsDiabolic(ch))
-        return(TRUE);
+        return TRUE;
     // IsUndead is not used, since this is the one case where vampire form
     // is relevant.  All other cases should include vampires alternate forms.
     switch(GET_RACE(ch)) {
@@ -1218,13 +1219,13 @@ int HasHands(char_data *ch) {
     case RACE_GHOST:
     case RACE_UNDEAD:
     case RACE_VAMPIRE:
-        return(TRUE);
+        return TRUE;
         break;
     default:
-        return(FALSE);
+        return FALSE;
         break;
     }
-    return(FALSE);
+    return FALSE;
 }
 
 int IsPerson(char_data *ch) {
@@ -1242,11 +1243,11 @@ int IsPerson(char_data *ch) {
     case RACE_TROLL:
     case RACE_DRAGON:
     case RACE_HALFOGRE:
-        return(TRUE);
+        return TRUE;
         break;
 
     default:
-        return(FALSE);
+        return FALSE;
         break;
 
     }
@@ -1258,10 +1259,10 @@ int IsFeathered(char_data *ch) {
     switch(GET_RACE(ch)) {
     case RACE_SKEXIE:
     case RACE_AVIAN:
-        return(TRUE);
+        return TRUE;
         break;
     default:
-        return(FALSE);
+        return FALSE;
         break;
     }
 }
@@ -1272,10 +1273,10 @@ int IsExtraPlanar(char_data *ch) {
     case RACE_UNDERWORLD:
     case RACE_HEAVEN:
     case RACE_ELEMENTAL:
-        return(TRUE);
+        return TRUE;
         break;
     default:
-        return(FALSE);
+        return FALSE;
         break;
     }
 }
@@ -1291,24 +1292,24 @@ int IsRacialEnviro(char_data *ch, room_data *from_here,
     case SECT_MOUNTAIN:
         if(GET_RACE(ch) == RACE_DWARF && from_here->sector_type == sect
                 && to_here->sector_type == sect)
-            return(TRUE);
+            return TRUE;
     case SECT_FOREST:
         if((GET_RACE(ch) == RACE_ELF || GET_RACE(ch) == RACE_HALFELF) &&
                 from_here->sector_type == sect && to_here->sector_type == sect)
-            return(TRUE);
+            return TRUE;
     default:
-        return(FALSE);
+        return FALSE;
     }
-    return(FALSE);
+    return FALSE;
 }
 
 int IsEncumbered(char_data *ch, int *encamt) {
 
     if(IS_CARRYING_W(ch) > CAN_CARRY_W(ch)) {
         *encamt = IS_CARRYING_W(ch) / CAN_CARRY_W(ch);
-        return(TRUE);
+        return TRUE;
     } else
-        return(FALSE);
+        return FALSE;
 }
 
 void SetHunting(char_data *ch, char_data *tch) {

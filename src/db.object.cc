@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/03 00:31:16 $
-*  $Revision: 1.77 $
+*  $Date: 2002/11/06 17:42:35 $
+*  $Revision: 1.78 $
 */
 
 #include "system.h"
@@ -53,7 +53,7 @@ index_table<obj_data*> obj_index;
 long obj_count = 0;
 long unique_obj = 0;
 FILE *obj_f;			/* file containing mob prototypes  */
-int count_objects = TRUE;
+bool count_objects = true;
 
 /* forward declarations */
 obj_data* read_object(int nr);

@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/31 17:30:44 $
-*  $Revision: 1.7 $
+*  $Date: 2002/11/01 16:02:32 $
+*  $Revision: 1.8 $
 */
 
 #include "system.h"
@@ -142,21 +142,21 @@ int main (int argc, char **argv) {
     avail_descs = 127;
 #endif
 
-    WizLock = FALSE;
-    CHAOS = FALSE;
+    WizLock = 0;
+    CHAOS = 0;
 
     while((opt = getopt(argc, argv, "lwxd:sf")) != EOF) {
         switch(opt) {
         case 'l':
-            lawful = 1;
+            lawful = true;
             log("Lawful mode selected.");
             break;
         case 'w':
-            WizLock = TRUE;
+            WizLock = 1;
             log("WizLock engaged");
             break;
         case 'x':
-            CHAOS = TRUE;
+            CHAOS = 1;
             log("CHAOS engaged");
             break;
         case 'd':

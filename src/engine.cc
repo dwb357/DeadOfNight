@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:50 $
-*  $Revision: 1.29 $
+*  $Author: dwb $
+*  $Date: 2002/10/20 02:17:32 $
+*  $Revision: 1.30 $
 */
 
 #include "system.h"
@@ -311,7 +311,7 @@ int ability_routine (char_data *ch, char_data* opp,
 int ability_engine (char_data *ch, char_data* opp,
                     int abilities[][MAX_SET_SIZE]) {
     int x=0;
-    int flag=FALSE;
+    bool flag=false;
 
     if(!abilities)
         return FALSE;

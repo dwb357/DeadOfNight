@@ -5,8 +5,8 @@
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/03 00:31:26 $
-*  $Revision: 1.83 $
+*  $Date: 2002/11/03 01:11:49 $
+*  $Revision: 1.84 $
  ************************************************************************* */
 
 #include "system.h"
@@ -619,7 +619,7 @@ void extract_char(char_data *ch) {
         char_from_room(ch);
 
     if(IS_PC(ch))
-        count_objects = FALSE;
+        count_objects = false;
 
     /* purge carried objects */
     obj_data* item;
@@ -643,7 +643,7 @@ void extract_char(char_data *ch) {
     affect_remove_all(ch);
 
     if(IS_PC(ch))
-        count_objects = TRUE;
+        count_objects = true;
 
     stop_fighting(ch);
     stop_charging(ch);
