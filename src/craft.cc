@@ -157,6 +157,8 @@ public:
 	    obj->cost = GET_MAX_LEVEL(ch);
 	    obj->value[0] = 70 - 
 		GET_MAX_LEVEL(ch) * ch->skills[SKILL_FLETCHERY].learned / 100;
+	    if(obj->value[0] < 5)
+		obj->value[0] = 5;
 	    obj->value[1] = 3 +
 		GET_MAX_LEVEL(ch) * ch->skills[SKILL_FLETCHERY].learned / 1000;
 	    obj->value[2] = obj->value[1];
@@ -263,6 +265,8 @@ public:
 				GET_MAX_LEVEL(ch) *
 				ch->skills[SKILL_BOWYERY].learned
 				/ 500);
+	    if(obj->value[1] > 10)
+		obj->value[1] = 10;
 	    obj->value[2] = obj->value[1];
 	    obj->value[3] = 1;
 
