@@ -311,7 +311,7 @@ string_block help_data::display_help( char_data *ch ) {
         sprintf(tbuf,"%12s","");
         sb.append(tbuf);
       }
-      if( trust <= GET_TRUST(ch) ) {
+      if( trust <= GET_TRUST(ch) && trust) {
         unsigned int trust = si.getMinTrust();
         char tbuf[8];
         sprintf(tbuf,"[%d] ",trust);
@@ -638,8 +638,6 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       {
         int t = 0;
         setFromAttribute(t, (DOMElement *) entryChild, "mintrust");
-        if( t >= 1 )
-	  print_log("Trust %d >= 1 on help file", t);
         sstring_t desc = "";
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
           DOMText *text = (DOMText *) node;
