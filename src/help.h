@@ -8,6 +8,7 @@
 #include "system.h"
 #include "sstring.h"
 #include "values.h"
+#include "parse.h"
 
 #include <vector>
 
@@ -44,9 +45,13 @@ public:
 
     int minTrust(void) const;
 
-    void FindHelpEntry( const char* key,
-                               help_data* exact_match,
-                               vector <help_data*> partial_matches );
+    void FindHelpEntry( const char*,
+                        help_data*&,
+                        vector <help_data*>&);
+
+    void RetrievePartials( vector <help_data*>&,
+                           parse_table*);
+
 
     static void InitHelp(void);
     static void Kill(void);
@@ -217,6 +222,32 @@ inline const sstring_t& help_data::getDuration(void) const
 inline const sstring_t& help_data::getDamage(void) const
 {
     return damage;
+}
+
+inline int help_data::minTrust(void) const
+{
+  int _syntax = 0;
+  int _desc = 0;
+
+  for( int _minTrustSyntax = 0 ;
+       _minTrustSyntax < syntaxCount() ;
+       _minTrustSyntax++ )
+    if( _syntax < getSyntaxItem(_minTrustSyntax).getMinTrust() )
+      _syntax = getSyntaxItem(_minTrustSyntax).getMinTrust();
+
+  for( int _minTrustDesc = 0 ;
+       _minTrustDesc < descCount();
+       _minTrustDesc++ )
+    if( _desc < getTrustDesc(_minTrustDesc).getMinTrust() )
+      _desc = getTrustDesc(_minTrustDesc).getMinTrust();
+
+  if( syntaxCount() == 0 ) _syntax = MAX_TRUST;
+  if( descCount() == 0 ) _desc = MAX_TRUST;
+
+  if( _desc <= _syntax )
+    return _desc;
+  else
+    return _syntax;
 }
 
 #define ELEMENT_KEYWORD 0

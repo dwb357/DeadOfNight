@@ -146,14 +146,34 @@ int help_hash(char data)
     }
 }
 
+void help_data::RetrievePartials( vector <help_data*>& partials,
+                                  parse_table* ptable) {
+  int i;
+  parse_entry* entry;
+
+  if( !ptable )
+    return;
+
+  for(i=0,entry = ptable->entries ; i < ptable->range ; ++i, ++entry ) {
+    if(entry->key) {
+      partials.push_back((help_data*)(entry->data));
+      if( entry->next ) {
+        RetrievePartials( partials, entry->next );
+      }
+    }
+  }
+}
+
 void help_data::FindHelpEntry( const char* key,
-                               help_data* exact_match,
-                               vector <help_data*> partial_matches ) {
+                               help_data*& exact_match,
+                               vector <help_data*>& partial_matches ) {
 
   int match_exact = 0;
   int matched = 0;
   int hash;
   parse_entry* entry;
+  parse_table* ptable = helpParseTable;
+
 /*
  * go through the parse table checking all the while if we have an exact 
  * match. if we have an exact match, point exact_match at it
@@ -161,12 +181,12 @@ void help_data::FindHelpEntry( const char* key,
  * partial matches.. put all of these into partial_matches
  */
 
-  while( helpParseTable ) {
-    hash = (helpParseTable->hash)(key[matched]);
+  while( ptable ) {
+    hash = (ptable->hash)(key[matched]);
     /* out of range hash means somethins broke */
-    if( (hash < 0 ) || (hash >= helpParseTable->range))
+    if( (hash < 0 ) || (hash >= ptable->range))
       return;
-    entry = &helpParseTable->entries[hash];
+    entry = &ptable->entries[hash];
 
     /*
      * empty key is something we don't care about .. move outside of 
@@ -176,7 +196,7 @@ void help_data::FindHelpEntry( const char* key,
       return;
 
     while( ( matched < entry->same_len) &&
-           ( key[matched] == entry->key[matched])) {
+           ( toupper(key[matched]) == toupper(entry->key[matched]))) {
       /* this is an exact match? */
       if( key[matched] == 0 ) {
         exact_match = (help_data*) entry->data;
@@ -186,11 +206,12 @@ void help_data::FindHelpEntry( const char* key,
     }
 
     /* if its a partial match, put it on the vector */
-    if( !key[matched] )
-//      partial_matches.push_back( entry->data );
-      ;
+    if( !key[matched] ) {
+      RetrievePartials( partial_matches, entry->next );
+//      partial_matches.push_back( (help_data*)(entry->data) );
+    }
 
-    helpParseTable = entry->next;
+    ptable = entry->next;
   }
   return;
 }
@@ -198,6 +219,9 @@ void help_data::FindHelpEntry( const char* key,
 void do_help(COMMAND_ARGS) {
   char buf[MAX_STRING_LENGTH];
   
+  int exact_match = 0;
+  int num_partial = 0;
+
   if( !ch->desc )
     return;
 
@@ -216,13 +240,22 @@ void do_help(COMMAND_ARGS) {
   vector <help_data*> partials;
   exact->FindHelpEntry( argument, exact , partials );
 
-  if( NULL != exact ) {
-    send_to_char("There is an exact match.",ch);
+  exact_match = exact->keywordCount();
+  num_partial = partials.size();
+
+  vector <help_data*> trusted;
+  if( exact_match > 0 ) 
+    if( exact->minTrust() <= GET_TRUST(ch) )
+      trusted.push_back(exact);
+
+  for( unsigned int i = 0 ; i < partials.size() ; i++ ) {
+    help_data* hentry = partials[i];
+    if( hentry->minTrust() > GET_TRUST(ch) )
+      continue;
+    trusted.push_back(hentry);
   }
-  if( partials.size() >= 1 ) {
-    sprintf(buf,"There are %d partial matches.",partials.size());
-    send_to_char(buf,ch);
-  }
+  sprintf(buf,"You have sufficient trust to view %d help files.\n",trusted.size());
+  send_to_char(buf, ch);
 }
 
 void help_data::InitHelp(void)
