@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/07/07 01:36:31 $
-*  $Revision: 1.65 $
+*  $Author: sedmonds $
+*  $Date: 2001/10/05 06:33:24 $
+*  $Revision: 1.66 $
  ************************************************************************* */
 
 #include "config.h"
@@ -545,9 +545,14 @@ void liquid_move(char_data *ch, int was_in, int dir)
       if (flag)
 	  print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
 		   PERS(ch, tmp_ch), dir_desc[dir]);
-      else
+      else {
+	if( MobVnum(ch) != VAMPIRE_MIST )
 	  print_ch(tmp_ch, "%s slithers off %s.\n\r",
 		   PERS(ch, tmp_ch), dir_desc[dir]);
+	else
+	  print_ch( tmp_ch, "%s drifts off %s.\n\r",
+		   PERS(ch, tmp_ch), dir_desc[dir]);
+      }
     }
   END;
 
@@ -556,9 +561,14 @@ void liquid_move(char_data *ch, int was_in, int dir)
       if (flag)
 	  print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
 		   PERS(ch, tmp_ch), dir_from[dir]);
-      else
-	  print_ch(tmp_ch, "%s slithers in %s.\n\r",
+      else {
+        if( MobVnum(ch) != VAMPIRE_MIST )
+          print_ch(tmp_ch, "%s slithers in %s.\n\r",
 		   PERS(ch, tmp_ch), dir_from[dir]);
+	else
+	  print_ch(tmp_ch, "%s drifts in %s.\n\r",
+		   PERS(ch, tmp_ch), dir_from[dir]);
+      }
     }
   END;
 }
