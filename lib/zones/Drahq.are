@@ -87,7 +87,7 @@ druid druidic aura endurance~
 a druidic aura of endurance~
 A strange, glowing green cloud of pure energy hovers here.
 ~
-use~
+~
 11 167772195 1049601 69206048
 0 0 0 0
 1 0 100000
@@ -105,7 +105,7 @@ druid druidic aura focus blue~
 a druidic aura of focus~
 A strange, glowing blue cloud of pure energy hovers here.
 ~
-use~
+~
 11 167772195 1049601 69206048
 0 0 0 0
 0 0 100000
@@ -123,7 +123,7 @@ ring druidic spell focus~
 ring of druidic spell focus~
 A strange, glowing green band of pure energy hovers here.
 ~
-use~
+~
 11 167772195 3 67109855
 0 0 0 0
 0 0 100000
@@ -143,7 +143,7 @@ ring animal friendship~
 ring of animal friendship~
 A strange ring, made of pure energy, hovers here.
 ~
-use~
+~
 11 167772195 3 67109855
 0 0 0 0
 0 0 100000
