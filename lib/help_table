@@ -3542,7 +3542,7 @@ The enchantment will modify the weapon as:
 
 	< 21      +1        +1
 	< 41      +2        +2
-	< 51      +3        +3
+	>=41      +3        +3
 	Immort    +4        +4
 
 *note* Enchant Weapon also alters the alignment inclination by that of
