@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/17 04:25:23 $
-*  $Revision: 1.58 $
+*  $Date: 1999/06/06 19:29:54 $
+*  $Revision: 1.59 $
 */
 #include "config.h"
 
@@ -705,12 +705,11 @@ void do_track(struct char_data *ch, char *argument, int cmd)
 	dist = GET_MAX_LEVEL(ch) * 50;
     else if (affected_by_spell(ch, SPELL_MAJOR_TRACK))
 	dist = GET_MAX_LEVEL(ch) * 100;
+    else if(!can_do(ch, SKILL_HUNT, false))
+	return;
     else
     {
-	if (!ch->skills)
-	    dist = 10;
-	else
-	    dist = ch->skills[SKILL_HUNT].learned;
+	dist = 100;
 
 	if (IS_SET(ch->clss, CLASS_THIEF))
 	    dist *= 3;
@@ -762,14 +761,21 @@ void do_track(struct char_data *ch, char *argument, int cmd)
     ch->hunt_info =
 	path_to_name(ch->in_room, name, dist, flags | HUNT_THRU_DOORS);
 
-    if (ch->hunt_info && IS_AFFECTED(ch->hunt_info->victim, AFF_SNEAK) &&
+    if(ch->hunt_info && IS_AFFECTED(ch->hunt_info->victim, AFF_SNEAK) &&
        !IS_IMMORTAL(ch))
 	ClearHunt(ch);
 
     if(!ch->hunt_info)
     {
 	send_to_char("You are unable to find traces of one.\n\r", ch);
-	LearnFromMistake(ch, SKILL_HUNT, 0);
+    }
+    else if(can_do(ch, SKILL_HUNT, false) &&
+	    ch->skills &&
+	    number(1, 100) > ch->skills[SKILL_HUNT].learned)
+    {
+	send_to_char("You are unable to find traces of one.\n\r", ch);
+	LearnFromMistake(ch, SKILL_HUNT, false);
+	ClearHunt(ch);
     }
     else
     {
