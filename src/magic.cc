@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/28 19:38:51 $
-*  $Revision: 1.133 $
+*  $Date: 1999/06/29 20:43:09 $
+*  $Revision: 1.134 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1327,25 +1327,32 @@ void spell_remove_curse(byte level, char_data *ch, int type,
 void spell_remove_poison(byte level, char_data *ch, int type,
                          char_data *victim, obj_data *obj)
 {
-  assert(ch && (victim || obj));
+    assert(ch && (victim || obj));
 
-  if (obj) {
-    if ((obj->type_flag == ITEM_DRINKCON) ||
-        (obj->type_flag == ITEM_FOOD)) {
-      obj->value[3] = 0;
-      act("$p steams briefly.",FALSE,ch,obj,0,TO_CHAR);
-      act("$p steams briefly.",FALSE,ch,obj,0,TO_ROOM);
+    if (obj) {
+	if ((obj->type_flag == ITEM_DRINKCON) ||
+	    (obj->type_flag == ITEM_FOOD)) {
+	    obj->value[3] = 0;
+	    act("$p steams briefly.",FALSE,ch,obj,0,TO_CHAR);
+	    act("$p steams briefly.",FALSE,ch,obj,0,TO_ROOM);
+	}
+	return;
     }
-    return;
-  }
 
-  if (!IS_AFFECTED(victim,AFF_POISON))
-    return;
+    if(IS_AFFECTED(victim,AFF_POISON))
+    {
+	affect_from_char(victim,SPELL_POISON);
 
-  affect_from_char(victim,SPELL_POISON);
+	send_to_char("A pleasant feeling runs through your body.\n\r",victim);
+	act("$n looks much healthier.",TRUE, victim, 0, 0, TO_ROOM);
+    }
 
-  send_to_char("A pleasant feeling runs through your body.\n\r",victim);
-  act("$n looks much healthier.",TRUE, victim, 0, 0, TO_ROOM);
+    if(IsDrunk(victim))
+    {
+	victim->conditions[DRUNK] = 0;
+	send_to_char("You are no longer drunk.\n\r", victim);
+	act("$n stops stumbling around.", TRUE, victim, 0, 0, TO_ROOM);
+    }
 }
 
 void spell_remove_paralysis(byte level, char_data *ch, int type,
