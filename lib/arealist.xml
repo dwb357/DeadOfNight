@@ -237,9 +237,6 @@
 		filename="zones/Thieves_Guild.are"
 	/>
 	<area
-		filename="zones/Unallocated3.are"
-	/>
-	<area
 		filename="zones/FortKalos.are"
 	/>
 	<area
@@ -283,9 +280,6 @@
 	/>
 	<area
 		filename="zones/Pangaean_Stadium.are"
-	/>
-	<area
-		filename="zones/Un_allocated.are"
 	/>
 	<area
 		filename="zones/Amils_Castle.are"
@@ -477,9 +471,6 @@
 		filename="zones/LightMenagerie.are"
 	/>
 	<area
-		filename="zones/Unallocated2.are"
-	/>
-	<area
 		filename="zones/freeholding.are"
 	/>
 	<area
@@ -528,9 +519,6 @@
 		filename="zones/ToyBox.are"
 	/>
 	<area
-		filename="zones/Free_Space2.are"
-	/>
-	<area
 		filename="zones/ElvenCourt.are"
 	/>
 	<area
@@ -549,22 +537,13 @@
 		filename="zones/Monastery.are"
 	/>
 	<area
-		filename="zones/Unallocated.are"
-	/>
-	<area
 		filename="zones/Abandoned_Rebels_Hall.are"
 	/>
 	<area
 		filename="zones/quest_zone.are"
 	/>
 	<area
-		filename="zones/Clan_30000.are"
-	/>
-	<area
 		filename="zones/Clan_Haven.are"
-	/>
-	<area
-		filename="zones/Clan_30300.are"
 	/>
 	<area
 		filename="zones/Clan_Amazons.are"
@@ -574,12 +553,6 @@
 	/>
 	<area
 		filename="zones/Clan_Kindred.are"
-	/>
-	<area
-		filename="zones/Clan_30700.are"
-	/>
-	<area
-		filename="zones/Clan_30800.are"
 	/>
 	<area
 		filename="zones/Clan_LCN.are"
