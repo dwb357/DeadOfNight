@@ -5396,9 +5396,20 @@ See Also: AC
 #
 "HEROLIST" "HERO"
 
-  Lists the top twenty Panceans based on accumulated experience.
-Members of this list are praised far and wide.  This is the stuff of
-which legends are made.
+  Lists the top twenty Panceans based on accumulated experience, unless 
+they have achieved legend status.  Members of this list are praised far
+and wide.  However, this is not the stuff of which legends are made.
+For that, see the legendlist.
+
+See Also: LEGENDLIST
+#
+"LEGENDLIST" "LEGEND"
+
+  Lists the true legends of Pancea based on immortal selection.  Members
+of this list are praised far and wide.  This is the stuff of which
+legends are made, obviously.
+
+See Also: HEROLIST
 #
 "WINGS"
 Type:     skill
