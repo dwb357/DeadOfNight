@@ -1,3 +1,4 @@
+#
 "RACE"
 Syntax: race <chosen race>
 
@@ -5479,7 +5480,8 @@ number, or all letters, common words or phrases, and dates are not
 advised, as these are the easiest to 'hack'.
 
 See chpwd
-# "CHPWD"
+# 
+"CHPWD"
 
 Syntax:	  chpwd newpassword
 
