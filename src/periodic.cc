@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/10/02 02:19:04 $
-*  $Revision: 1.66 $
+*  $Author: dwb $
+*  $Date: 2001/10/03 00:09:43 $
+*  $Revision: 1.67 $
 */
 
 #include "config.h"
@@ -117,30 +117,32 @@ int hit_gain(struct char_data *ch)
     if(FIGHTING(ch))
 	return 0;
 
-    if(IS_NPC(ch))
+    if(!IS_PC(ch))
     {
-	/* based on mob levels now bh */
-	gain = GET_MAX_LEVEL(ch) / 10;
-
-	if( MobVnum( ch ) == MOB_COCOON )
-	    gain = gain * 3 / 2;
-
-	/* non-charmed, non-polies heal FAST */
-	if(!IS_AFFECTED(ch, AFF_CHARM) &&
-	   !IS_SET(ch->mob_act, ACT_POLYSELF))
-	    gain *= 2 * gain;
+      gain = 1 + GET_MAX_LEVEL(ch)/10;
+      if(!IS_AFFECTED(ch, AFF_CHARM))
+	gain *= 2 * gain;
     }
     else
     {
 	gain = graf(age(ch).year, 2,5,10,18,6,4,2);
-    
+
+// shifters and polies have a lower regen graf
+// except when the shifter is a cocoon
+	if((IS_NPC(ch) || IS_AFFECTED(ch, AFF_CHARM))&&
+		!(MobVnum(ch) == MOB_COCOON ) )
+	  gain = graf(age(ch).year, 1,2,3,5,2,2,1 );
+
 	/* Class/Level calculations */
     
 	/* Skill/Spell calculations */
 	gain += ch->regen_hit;
 	
 	/* Position calculations    */
-    
+
+	if( MobVnum(ch) == MOB_COCOON )
+	  gain = gain * 3 / 2;
+
 	switch (GET_POS(ch)) {
 	case POSITION_SLEEPING:
 	    gain = gain * 2;
@@ -152,9 +154,8 @@ int hit_gain(struct char_data *ch)
 	    gain = gain * 5 / 4;
 	    break;
 	}
-    
     }
-  
+
     if (GET_RACE(ch) == RACE_DWARF)
 	gain += 3;
   
