@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:23 $
-*  $Revision: 1.49 $
+*  $Date: 1996/12/07 04:53:21 $
+*  $Revision: 1.50 $
 */
 
 #include "config.h"
@@ -414,12 +414,8 @@ int MidgaardCitizen(struct char_data* targ, struct char_data *ch,
 	if(!AWAKE(targ) && check_soundproof(targ))
 	{
 	    if (number(0,18) == 0)
-	    {
-		print_log("%s screaming for help in room %d",
-			  GET_NAME(targ), targ->in_room);
 		act("$n shouts 'Guards! Help me! Please!'", 
 		    TRUE, targ, 0, 0, ACT_TO_ZONE);
-	    }
 	    else
 		act("$n shouts 'Guards!  Help me! Please!'",
 		    TRUE, targ, 0, 0, TO_ROOM);
