@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1995/10/24 04:12:46 $
-#  $Revision: 1.12 $
+#  $Date: 1995/10/26 06:21:06 $
+#  $Revision: 1.13 $
 #
 
 C = cc
@@ -321,9 +321,7 @@ db.utility.o: db.utility.cc config.h system.h structs.h list.h sstring.h \
   events.h db.h array.h utility.h comm.h multiclass.h util_mem.h utils.h limits.h
 db.world.o: db.world.cc config.h system.h structs.h list.h sstring.h events.h \
   db.h array.h comm.h hash.h handler.h find.h utility.h opinion.h spell_util.h \
-  actor.h util_mem.h utils.h limits.h
-events.o: events.cc config.h system.h structs.h list.h sstring.h events.h comm.h \
-  utility.h util_str.h ringlog.h util_mem.h
+  actor.h util_mem.h utils.h limits.h util_str.h
 handler.o: handler.cc config.h system.h structs.h list.h sstring.h events.h \
   comm.h db.h array.h handler.h spells.h utility.h modify.h multiclass.h \
   constants.h spell_util.h act.h fight.h opinion.h race.h track.h interp.h \
@@ -341,7 +339,7 @@ multiclass.o: multiclass.cc config.h system.h structs.h list.h sstring.h \
   array.h utils.h
 ringlog.o: ringlog.cc config.h system.h ringlog.h
 sstring.o: sstring.cc config.h system.h structs.h list.h sstring.h events.h \
-  util_str.h util_mem.h
+  util_str.h util_mem.h utility.h comm.h
 util_num.o: util_num.cc config.h system.h structs.h list.h sstring.h events.h \
   utility.h
 util_str.o: util_str.cc config.h system.h structs.h list.h sstring.h events.h \
@@ -384,7 +382,7 @@ act.off.o: act.off.cc config.h system.h structs.h list.h sstring.h events.h \
 act.other.o: act.other.cc config.h system.h structs.h list.h sstring.h events.h \
   comm.h handler.h db.h array.h spells.h limits.h act.h utility.h recept.h \
   constants.h multiclass.h fight.h modify.h spec.h spelltab.h cmdtab.h util_str.h \
-  find.h interp.h ringlog.h race.h util_mem.h utils.h
+  find.h interp.h ringlog.h race.h util_mem.h utils.h /usr/include/unistd.h
 act.set.o: act.set.cc config.h system.h structs.h list.h sstring.h events.h \
   comm.h util_str.h multiclass.h utility.h find.h util_mem.h utils.h limits.h
 act.social.o: act.social.cc config.h system.h structs.h list.h sstring.h \
@@ -424,6 +422,8 @@ englogic.o: englogic.cc config.h system.h constants.h structs.h list.h sstring.h
 engprecall.o: engprecall.cc config.h system.h structs.h list.h sstring.h \
   events.h fight.h spells.h comm.h engine.h spelltab.h utility.h spell_proc.h \
   multiclass.h act.h handler.h magicutils.h utils.h limits.h
+events.o: events.cc config.h system.h structs.h list.h sstring.h events.h comm.h \
+  utility.h util_str.h ringlog.h util_mem.h
 fight.o: fight.cc config.h system.h structs.h list.h sstring.h events.h comm.h \
   handler.h db.h array.h spells.h fight.h utility.h recept.h magicutils.h \
   opinion.h multiclass.h limits.h act.h spec.h spell_util.h constants.h mobact.h \
@@ -456,7 +456,7 @@ modify.o: modify.cc config.h system.h structs.h list.h sstring.h events.h \
 occur.o: occur.cc config.h system.h structs.h list.h sstring.h events.h occur.h \
   utils.h limits.h db.h array.h
 newsaves.o: newsaves.cc config.h system.h structs.h list.h sstring.h events.h \
-  newsaves.h utility.h multiclass.h utils.h limits.h
+  newsaves.h utility.h multiclass.h utils.h limits.h spelltab.h
 page.o: page.cc config.h system.h structs.h list.h sstring.h events.h comm.h \
   utility.h multiclass.h db.h array.h recept.h util_str.h util_mem.h utils.h \
   limits.h
@@ -496,7 +496,8 @@ spec_dm.o: spec_dm.cc config.h system.h structs.h list.h sstring.h events.h db.h
   multiclass.h act.h util_num.h utils.h limits.h util_mem.h
 spec_gm.o: spec_gm.cc config.h system.h structs.h list.h sstring.h events.h db.h \
   array.h comm.h find.h spec.h spells.h util_str.h constants.h utility.h \
-  multiclass.h act.h util_num.h utils.h limits.h util_mem.h engine.h spelltab.h
+  multiclass.h act.h util_num.h utils.h limits.h util_mem.h engine.h spelltab.h \
+  hero.h vnum.h
 spec_mobs.o: spec_mobs.cc config.h system.h structs.h list.h sstring.h events.h \
   comm.h db.h array.h find.h spells.h constants.h spec.h interp.h area.h opinion.h \
   fight.h race.h spelltab.h utility.h act.h spell_proc.h multiclass.h util_str.h \
