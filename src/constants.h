@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/28 06:24:58 $
-*  $Revision: 1.15.2.1 $
+*  $Date: 1997/09/30 01:33:49 $
+*  $Revision: 1.17 $
 */
 
 #ifndef CONSTANTS_H
@@ -32,6 +32,14 @@ struct race_info
     struct char_ability_data	stat_min;
     struct char_ability_data	stat_adjust;
     struct size_info		size_info[3];
+};
+
+/* Attacktypes with grammar */
+
+struct attack_hit_type 
+{
+    char *singular;
+    char *plural;
 };
 
 #define NORTH	0
@@ -90,5 +98,6 @@ extern const char *contain_bits[];
 extern const char* moon_stages[];
 extern const char* instrument_types[];
 extern const long damage_immunities[];
+extern const struct attack_hit_type attack_hit_text[];
 
 #endif

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:14 $
-*  $Revision: 1.130 $
+*  $Date: 1998/07/06 23:56:11 $
+*  $Revision: 1.131 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1337,16 +1337,18 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	    if((eq = k->equipment[WEAR_ONHAND]) != NULL &&
 	       eq->type_flag == ITEM_WEAPON)
 	    {
-		sb.append("  Weapon: ");
-		sb.printf("%ldd%ld ", eq->value[1], eq->value[2]);
+		sb.printf("  Weapon: %s for %ldd%ld ", 
+			  attack_hit_text[eq->value[3]].plural,
+			  eq->value[1], eq->value[2]);
 	    }
 
 	    if((eq = k->equipment[WEAR_OFFHAND]) &&
 	       eq->type_flag == ITEM_WEAPON &&
 	       k->skills && k->skills[SKILL_DUAL_WIELD].learned > 0)
 	    {
-		sb.append("  Offhand: ");
-		sb.printf("%ldd%ld ", eq->value[1], eq->value[2]);
+		sb.printf("  Offhand: %s for %ldd%ld ", 
+			  attack_hit_text[eq->value[3]].plural,
+			  eq->value[1], eq->value[2]);
 	    }
 	}
 	
@@ -1566,10 +1568,9 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		      j->value[1]);
 	    break;
 	case ITEM_WEAPON :
-	    sb.printf("Damage: %ldD%ld\n\rType : %ld",
-		      j->value[1],
-		      j->value[2],
-		      j->value[3]);
+	    sb.printf("Damage: %s for %ldd%ld ", 
+		      attack_hit_text[j->value[3]].plural,
+		      j->value[1], j->value[2]);
 	    break;
 	case ITEM_FIREWEAPON : 
 	    sb.printf("Strength to draw: %ld\n\rMax range/Todam: %ld\n\rType: %ld",

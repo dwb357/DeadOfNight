@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/15 21:05:44 $
-*  $Revision: 1.139 $
+*  $Date: 1998/07/16 03:32:20 $
+*  $Revision: 1.140 $
 */
 
 #include "config.h"
@@ -56,7 +56,8 @@ void DamageStuff(struct char_data *v, int type, int dam);
 void BreakLifeSaverObj( struct char_data *ch);
 int BrittleCheck(struct char_data *ch, int dam);
 int SkipImmortals(struct char_data *v, int amnt);
-int Getw_type(struct obj_data *wielded);
+int Getw_type(int type);
+int Getw_type(obj_data* obj);
 void MakeScrap( struct char_data *ch, struct obj_data *obj, int dam_type);
 int WeaponSpell(struct char_data *c, struct char_data *v,
 		 int type, struct obj_data* w);
@@ -80,25 +81,6 @@ typedef int (*damage_func)(struct char_data *ch, struct char_data *v,
 			   int dam, int type, struct obj_data* wpn);
 
 char PeacefulFlag = 1;
-
-/* Weapon attack texts */
-struct attack_hit_type attack_hit_text[] =
-{
-  {"punch",  "punches"},         /* TYPE_HIT      */
-  {"pound",  "pounds"},          /* TYPE_BLUDGEON */
-  {"pierce", "pierces"},         /* TYPE_PIERCE   */
-  {"slash",  "slashes"},         /* TYPE_SLASH    */
-  {"whip",   "whips"},           /* TYPE_WHIP     */
-  {"claw",   "claws"},           /* TYPE_CLAW     */
-  {"bite",   "bites"},           /* TYPE_BITE     */
-  {"sting",  "stings"},          /* TYPE_STING    */
-  {"crush",  "crushes"},         /* TYPE_CRUSH    */
-  {"cleave", "cleaves"},
-  {"stab",   "stabs"},
-  {"smash",  "smashes"},
-  {"smite",  "smites"},
-  {"impale", "impales"}          /* TYPE_RANGEWEAPON */
-};
 
 
 
@@ -2119,52 +2101,86 @@ int damage(struct char_data *ch, struct char_data *victim,
 
 int GetWeaponType(struct char_data *ch, struct obj_data **wielded) 
 {
-  int w_type;
+    int w_type;
 
-  if (ch->equipment[WEAR_ONHAND] &&
-      (ch->equipment[WEAR_ONHAND]->type_flag == ITEM_WEAPON)) {
+    if (ch->equipment[WEAR_ONHAND] &&
+	(ch->equipment[WEAR_ONHAND]->type_flag == ITEM_WEAPON)) 
+    {
 
-    *wielded = ch->equipment[WEAR_ONHAND];
-    w_type = Getw_type(*wielded);
+	*wielded = ch->equipment[WEAR_ONHAND];
+	w_type = Getw_type(*wielded);
 
-  } else {
-    if (ch->attack_type > TYPE_HIT)
-      w_type = ch->attack_type;
-    else
-      w_type = RacialAttackType(ch);
+    }
+    else 
+    {
+	if (ch->attack_type > TYPE_HIT)
+	    w_type = ch->attack_type;
+	else
+	    w_type = RacialAttackType(ch);
 
-    *wielded = 0;  /* no weapon */
+	*wielded = 0;  /* no weapon */
+    }
 
-  }
-  return(w_type);
-
+    return(w_type);
 }
 
-int Getw_type(struct obj_data *wielded) 
+int Getw_type(obj_data* obj)
 {
-  int w_type;
+    if(!obj)
+	return TYPE_HIT;
 
-  if(!wielded)
-      return TYPE_HIT;
-  
-  switch (wielded->value[3]) {
-    case 0  : w_type = TYPE_SMITE; break;
-    case 1  : w_type = TYPE_STAB;  break;
-    case 2  : w_type = TYPE_WHIP; break;
-    case 3  : w_type = TYPE_SLASH; break;
-    case 4  : w_type = TYPE_SMASH; break;
-    case 5  : w_type = TYPE_CLEAVE; break;
-    case 6  : w_type = TYPE_CRUSH; break;
-    case 7  : w_type = TYPE_BLUDGEON; break;
-    case 8  : w_type = TYPE_CLAW; break;
-    case 9  : w_type = TYPE_BITE; break;
-    case 10 : w_type = TYPE_STING; break;
-    case 11 : w_type = TYPE_PIERCE; break;
-    case 12 : w_type = TYPE_RANGEWEAPON; break;
-      
-    default : w_type = TYPE_HIT; break;
-  }
-  return(w_type);
+    return Getw_type(obj->value[3]);
+}
+
+bool IsPiercing(obj_data* weapon)
+{
+    if(!weapon || weapon->type_flag != ITEM_WEAPON)
+	return false;
+
+    return IsPiercing(Getw_type(weapon));
+}
+
+bool IsPiercing(int dam_type)
+{
+    switch(dam_type)
+    {
+    case TYPE_STAB:
+    case TYPE_STING:
+    case TYPE_PIERCE:
+    case TYPE_SPEAR:
+	return true;
+    }
+
+    return false;
+}
+
+int Getw_type(int type)
+{
+    int w_type;
+
+    if(type >= FIRST_WEAPON_DAMAGE && type <= LAST_WEAPON_DAMAGE)
+	return type;
+
+    switch (type) 
+    {
+    case WEAPON_SMITE:		w_type = TYPE_SMITE;	break;
+    case WEAPON_STAB:		w_type = TYPE_STAB;	break;
+    case WEAPON_WHIP:		w_type = TYPE_WHIP;	break;
+    case WEAPON_SLASH:		w_type = TYPE_SLASH;	break;
+    case WEAPON_SMASH:		w_type = TYPE_SMASH;	break;
+    case WEAPON_CLEAVE:		w_type = TYPE_CLEAVE;	break;
+    case WEAPON_CRUSH:		w_type = TYPE_CRUSH;	break;
+    case WEAPON_BLUDGEON:	w_type = TYPE_BLUDGEON;	break;
+    case WEAPON_CLAW:		w_type = TYPE_CLAW;	break;
+    case WEAPON_BITE:		w_type = TYPE_BITE;	break;
+    case WEAPON_STING:		w_type = TYPE_STING;	break;
+    case WEAPON_PIERCE:		w_type = TYPE_PIERCE;	break;
+    case WEAPON_RANGED:		w_type = TYPE_RANGEWEAPON;break;
+    case WEAPON_SPEAR:		w_type = TYPE_SPEAR;	break;
+    default:			w_type = TYPE_HIT;	break;
+    }
+
+    return(w_type);
 }
 
 int HitCheckDeny(struct char_data *ch, struct char_data *victim, int type)
@@ -2849,6 +2865,7 @@ int PreProcDam(struct char_data *ch, int type, int dam)
     case TYPE_STING:
     case TYPE_RANGEWEAPON:
     case TYPE_STAB:
+    case TYPE_SPEAR:
 	Our_Bit = IMM_PIERCE;
 	break;
 

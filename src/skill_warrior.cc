@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/16 03:32:24 $
-*  $Revision: 1.22 $
+*  $Date: 1998/07/16 05:38:54 $
+*  $Revision: 1.23 $
 */
 #include "config.h"
 
@@ -601,5 +601,40 @@ void do_disarm(struct char_data *ch, char *argument, int cmd)
 	set_fighting(victim, ch);
 
     WAIT_STATE(ch, 4);
+}
+
+void do_joust(struct char_data *ch, char *argument, int cmd)
+{
+    int range, dir;
+    char_data* targ;
+
+    if(!can_do(ch, SKILL_JOUST, false))
+	return;
+
+    if(!MOUNTED(ch))
+    {
+	send_to_char("You must be mounted to joust.\n\r", ch);
+	return;
+    }
+
+    if(Getw_type(ch->equipment[WEAR_ONHAND]) != WEAPON_SPEAR)
+    {
+	send_to_char("You need a spear or lance for this.\n\r", ch);
+	return;
+    }
+
+    if(!(targ = get_char_linear(ch, argument, &range, &dir)))
+    {
+	send_to_char("There's nobody around by that name.\n\r", ch);
+	return;
+    }
+
+    if(range != 1)
+    {
+	send_to_char("You can only charge into adjacent rooms.\n\r", ch);
+	return;
+    }
+
+
 }
 

@@ -3364,7 +3364,7 @@ A huge war lance is stuck in the ground.
 ~
 ~
 5 33554496 8193 67108971
-0 6 6 4
+0 6 6 13
 10 100000 45000
 A
 14 -25
@@ -3853,7 +3853,7 @@ A giant spear lies here
 ~
 ~
 5 67 1 0
-0 3 6 3
+0 3 6 13
 20 0 0
 #9449
 map~
@@ -5215,7 +5215,7 @@ A battered footman's lance.
 ~
 ~
 5 0 8193 0
-0 2 5 4
+0 2 5 13
 18 700 225
 A
 19 2

@@ -3,8 +3,8 @@
 *  Usage : Spells                                                         *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 03:56:44 $
-*  $Revision: 1.15 $
+*  $Date: 1998/06/16 06:40:48 $
+*  $Revision: 1.16 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -236,12 +236,17 @@
 #define SKILL_SPY                    204
 #define SKILL_TRAIL                  205
 
+// warrior skills added 7/16/98
+#define SKILL_FORGE		     206
+#define SKILL_REPAIR		     207
+#define SKILL_JOUST		     208
+
 #define MAX_SKILLS		     300
 
 /* from here down doesn't get stored in player stuff or other places
    because they're above MAX_SKILLS */
 
-#define FIRST_BREATH_WEAPON	     MAX_SKILLS
+#define FIRST_BREATH_WEAPON	     310
 #define SPELL_FIRE_BREATH            (FIRST_BREATH_WEAPON + 0)
 #define SPELL_POISON_GAS_BREATH      (FIRST_BREATH_WEAPON + 1)
 #define SPELL_FROST_BREATH           (FIRST_BREATH_WEAPON + 2)
@@ -250,7 +255,7 @@
 #define LAST_BREATH_WEAPON	     (FIRST_BREATH_WEAPON + 4)
 
 
-#define FIRST_WEAPON_DAMAGE	     (LAST_BREATH_WEAPON + 1)
+#define FIRST_WEAPON_DAMAGE	     330
 #define TYPE_HIT                     (FIRST_WEAPON_DAMAGE + 0)
 #define TYPE_BLUDGEON                (FIRST_WEAPON_DAMAGE + 1)
 #define TYPE_PIERCE                  (FIRST_WEAPON_DAMAGE + 2)
@@ -265,9 +270,10 @@
 #define TYPE_SMASH                   (FIRST_WEAPON_DAMAGE + 11)
 #define TYPE_SMITE                   (FIRST_WEAPON_DAMAGE + 12)
 #define TYPE_RANGEWEAPON             (FIRST_WEAPON_DAMAGE + 13)
-#define TYPE_SUFFERING               (FIRST_WEAPON_DAMAGE + 14)
-#define TYPE_MELEE		     (FIRST_WEAPON_DAMAGE + 15)
-
+#define TYPE_SPEAR		     (FIRST_WEAPON_DAMAGE + 14)
+#define TYPE_SUFFERING               (FIRST_WEAPON_DAMAGE + 15)
+#define TYPE_MELEE		     (FIRST_WEAPON_DAMAGE + 16)
+#define LAST_WEAPON_DAMAGE	     (TYPE_MELEE)
 
 /* More anything but spells and weapontypes can be insterted here! */
 
@@ -308,11 +314,4 @@
 #define SPELL_TYPE_STAFF   3
 #define SPELL_TYPE_SCROLL  4
 #define SPELL_TYPE_SONG	   5
-
-/* Attacktypes with grammar */
-
-struct attack_hit_type {
-  char *singular;
-  char *plural;
-};
 

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/16 06:40:47 $
-*  $Revision: 1.55 $
+*  $Date: 1998/06/20 02:23:40 $
+*  $Revision: 1.56 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1384,3 +1384,24 @@ const long damage_immunities[] =
     IMM_BLUNT,
     IMM_ACID
 };
+
+/* Weapon attack texts */
+const struct attack_hit_type attack_hit_text[] =
+{
+    {"smite",  "smites"},
+    {"stab",   "stabs"},
+    {"whip",   "whips"},	/* TYPE_WHIP     */
+    {"slash",  "slashes"},	/* TYPE_SLASH    */
+    {"smash",  "smashes"},
+    {"cleave", "cleaves"},
+    {"crush",  "crushes"},	/* TYPE_CRUSH    */
+    {"pound",  "pounds"},	/* TYPE_BLUDGEON */
+    {"claw",   "claws"},	/* TYPE_CLAW     */
+    {"bite",   "bites"},	/* TYPE_BITE     */
+    {"sting",  "stings"},	/* TYPE_STING    */
+    {"pierce", "pierces"},	/* TYPE_PIERCE   */
+    {"impale", "impales"},	/* TYPE_RANGEWEAPON */
+    {"spear", "spears"},	// TYPE_SPEAR
+    {"punch",  "punches"}	/* TYPE_HIT      */
+};
+

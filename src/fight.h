@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/30 04:00:41 $
-*  $Revision: 1.9 $
+*  $Date: 1998/07/16 03:32:20 $
+*  $Revision: 1.10 $
 */
 
 int MissileDamage(struct char_data *ch, struct char_data *victim,
@@ -55,6 +55,8 @@ void set_charging(struct char_data* ch, struct char_data* targ, int dir);
 int next_combat(struct char_data* ch);
 int get_speed(struct char_data* ch);
 int Getw_type(struct obj_data *wielded);
+bool IsPiercing(struct obj_data* weapon);
+bool IsPiercing(int dam_type);
 
 extern char PeacefulFlag;
 

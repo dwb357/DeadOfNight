@@ -244,9 +244,7 @@ void do_backstab(struct char_data *ch, char *argument, int cmd)
 	    TRUE,ch,0,victim,TO_VICT);
 	return;
     }
-    else if(w_type != TYPE_PIERCE &&
-	    w_type != TYPE_STAB &&
-	    w_type != TYPE_STING)
+    else if(!IsPiercing(w_type))
     {
         send_to_char("Only piercing or stabbing weapons can be used to backstab.\n\r", ch);
         return;

@@ -6,8 +6,8 @@
 *  Usage: Utility macros                                                  *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/16 00:05:57 $
-*  $Revision: 1.27 $
+*  $Date: 1998/06/11 06:58:49 $
+*  $Revision: 1.28 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -112,24 +112,21 @@ inline int GET_MOB_LEVEL(char_data* ch) { return ch->mob_level; }
 
 #define IS_GOD(ch)	(IS_PC(ch) && (ch)->god_cmds)
 
-#if 0
-template <class T>
-inline T min(T a, T b)
-{
-    return a < b ? a : b;
-}
+#define DO_INLINES(type)					\
+    inline type min(type a, type b) { return a < b ? a : b; }	\
+    inline type max(type a, type b) { return a > b ? a : b; }
+
+DO_INLINES(byte)
+DO_INLINES(ubyte)
+DO_INLINES(word)
+DO_INLINES(uword)
+DO_INLINES(dword)
+DO_INLINES(udword)
+
+#undef DO_INLINES
 
 template <class T>
-inline T max(T a, T b)
-{
-    return a > b ? a : b;
-}
-#endif
-
-#include <algobase.h>
-
-template <class T>
-inline const T& bound(const T& lo, const T& val, const T& hi)
+inline T bound(T lo, T val, T hi)
 {
     return (lo > val ? lo : (hi < val ? hi : val));
 }

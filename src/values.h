@@ -635,4 +635,20 @@
 #define	SONG_FILE	  "songs"	  /* bardic songs and lyrics    */
 #define CLAN_FILE	  "clan"	  /* clan definitions		*/
 
+#define WEAPON_SMITE	0
+#define WEAPON_STAB	1
+#define WEAPON_WHIP	2
+#define WEAPON_SLASH	3
+#define WEAPON_SMASH	4
+#define WEAPON_CLEAVE	5
+#define WEAPON_CRUSH	6
+#define WEAPON_BLUDGEON	7
+#define WEAPON_CLAW	8
+#define WEAPON_BITE	9
+#define WEAPON_STING	10
+#define WEAPON_PIERCE	11
+#define WEAPON_RANGED	12
+#define WEAPON_SPEAR	13
+#define WEAPON_HIT	14
+
 #endif

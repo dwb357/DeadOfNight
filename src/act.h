@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/16 23:02:06 $
-*  $Revision: 1.27 $
+*  $Date: 1998/06/20 02:23:38 $
+*  $Revision: 1.28 $
 */
 
 int shifter_form_test(int position);
@@ -137,6 +137,7 @@ ADD_COMMAND(inventory);
 ADD_COMMAND(invis);
 ADD_COMMAND(invisibility);
 ADD_COMMAND(invoke);
+ADD_COMMAND(joust);
 ADD_COMMAND(judge);
 ADD_COMMAND(junk);
 ADD_COMMAND(kick);

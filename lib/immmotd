@@ -3,12 +3,13 @@
 
 1.  Reminder, if you're seeing this it's changed, so READ it.
 
-2.  New version of deadedit (0.18) is available, readme notes are on
-    the builder board.
+2.  All weapon damage types (value 3) should be checked against the
+    following:
+       0 smite         1 stab          2 whip          3 slash
+       4 smash         5 cleave        6 crush         7 pound
+       8 claw          9 bite         10 sting        11 pierce
+      13 spear (new)  14 punch
 
-3.  All procs that took arguments (house and receptionist) have been
-    updated and a new proc 'password' has been implemented.  Password
-    should be used for things like the diablo "kneel" command and the
-    lunatics "jump ship" commands.  For examples of password look in
-    the clans.are zone.  This means you should all do a cvs update
-    before making any more changes.
+3.  New special proc password for diablo kneel and lunatics jump ship
+
+4.  Argument passing for special procs reworked.

@@ -1,9 +1,9 @@
 /*
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwbx $
-*  $Date: 1998/06/23 03:02:42 $
-*  $Revision: 1.40 $
+*  $Author: dwb $
+*  $Date: 1998/06/28 00:49:09 $
+*  $Revision: 1.41 $
  */
 
 #include "config.h"
@@ -975,6 +975,16 @@ struct spell_info spell_list[] =
     { "trail", SKILL_TRAIL, 3, WHILE_STANDING, 0,
           NULL, NULL, NULL, TAR_SKILL,
           { 0, 0, 0, 20, 0, 0, 0, 0, 0 }},
+
+    { "forge", SKILL_FORGE, 3, WHILE_STANDING, 0,
+          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          { 0, 0, 50, 0, 0, 0, 0, 0, 0 }},
+    { "repair", SKILL_REPAIR, 3, WHILE_STANDING, 0,
+          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          { 0, 0, 60, 0, 0, 0, 0, 0, 0 }},
+    { "joust", SKILL_JOUST, 3, whMounted, 0,
+          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          { 0, 0, 30, 0, 0, 0, 0, 0, 0 }},
 
     { NULL }
 };

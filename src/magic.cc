@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/20 02:23:42 $
-*  $Revision: 1.94 $
+*  $Date: 1998/07/16 03:32:21 $
+*  $Revision: 1.95 $
 ************************************************************************* */
 
 #include "config.h"
@@ -708,135 +708,135 @@ void spell_detect_poison(byte level, struct char_data *ch, int type,
 void spell_identify(byte level, struct char_data *ch, int type,
                     struct char_data *victim, struct obj_data *obj)
 {
-  char buf[MAX_STRING_LENGTH], buf2[MAX_STRING_LENGTH],
-       buf3[MAX_STRING_LENGTH];
-  int i;
-  bool found;
-  struct obj_affected_type *aff;
-  struct time_info_data age(struct char_data *ch);
+    char buf[MAX_STRING_LENGTH], buf2[MAX_STRING_LENGTH],
+	buf3[MAX_STRING_LENGTH];
+    int i;
+    bool found;
+    struct obj_affected_type *aff;
+    struct time_info_data age(struct char_data *ch);
  
-  assert(ch);
+    assert(ch);
 
-  if (!obj) {
-    send_to_char("This spell requires and object to identify.\n\r", ch);
-    return;
-  }
+    if (!obj) {
+	send_to_char("This spell requires and object to identify.\n\r", ch);
+	return;
+    }
  
-  send_to_char("You feel informed:\n\r", ch);
+    send_to_char("You feel informed:\n\r", ch);
    
-  print_ch(ch, "Object '%s', Item type: ", OBJ_NAME(obj));
-  sprinttype(GET_ITEM_TYPE(obj),item_types,buf);
-  send_to_char(buf, ch);
-  send_to_char("\n\r", ch);
+    print_ch(ch, "Object '%s', Item type: ", OBJ_NAME(obj));
+    sprinttype(GET_ITEM_TYPE(obj),item_types,buf);
+    send_to_char(buf, ch);
+    send_to_char("\n\r", ch);
    
-  send_to_char("Item is: ", ch);
-  sprintbit( obj->extra_flags,extra_bits,buf);
-  send_to_char(buf, ch);
-  send_to_char("\n\r", ch);
+    send_to_char("Item is: ", ch);
+    sprintbit( obj->extra_flags,extra_bits,buf);
+    send_to_char(buf, ch);
+    send_to_char("\n\r", ch);
 
-  print_ch(ch, "Level: %d  Rest: ", obj->level);
-  if(!obj->rest_flags)
-      send_to_char("NONE\n\r", ch);
-  else
-  {
-      sprintbit(obj->rest_flags, rest_bits, buf);
-      send_to_char(buf, ch);
-      send_to_char("\n\r", ch);
-  }
+    print_ch(ch, "Level: %d  Rest: ", obj->level);
+    if(!obj->rest_flags)
+	send_to_char("NONE\n\r", ch);
+    else
+    {
+	sprintbit(obj->rest_flags, rest_bits, buf);
+	send_to_char(buf, ch);
+	send_to_char("\n\r", ch);
+    }
   
-  print_ch(ch,"Weight: %ld, Value: %ld, Rent cost: %ld\n\r",
-          obj->weight, obj->cost,
-          obj->cost_per_day);
+    print_ch(ch,"Weight: %ld, Value: %ld, Rent cost: %ld\n\r",
+	     obj->weight, obj->cost,
+	     obj->cost_per_day);
 
-  switch (GET_ITEM_TYPE(obj)) {
+    switch (GET_ITEM_TYPE(obj)) {
     case ITEM_SCROLL :
     case ITEM_POTION :
-      print_ch(ch, "Level %ld spells of:\n\r",   obj->value[0]);
-      if (obj->value[1] >= 1) {
-	  print_ch(ch, "  %s\n\r", spell_name(obj->value[1]));
-      }
-      if (obj->value[2] >= 1) {
-	  print_ch(ch, "  %s\n\r", spell_name(obj->value[2]));
-      }
-      if (obj->value[3] >= 1) {
-	  print_ch(ch, "  %s\n\r", spell_name(obj->value[3]));
-      }
-      break;
+	print_ch(ch, "Level %ld spells of:\n\r",   obj->value[0]);
+	if (obj->value[1] >= 1) {
+	    print_ch(ch, "  %s\n\r", spell_name(obj->value[1]));
+	}
+	if (obj->value[2] >= 1) {
+	    print_ch(ch, "  %s\n\r", spell_name(obj->value[2]));
+	}
+	if (obj->value[3] >= 1) {
+	    print_ch(ch, "  %s\n\r", spell_name(obj->value[3]));
+	}
+	break;
 
     case ITEM_WAND  :
     case ITEM_STAFF :
-      print_ch(ch, "Has %ld charges, with %ld charges left.\n\r",
-              obj->value[1],
-              obj->value[2]);
+	print_ch(ch, "Has %ld charges, with %ld charges left.\n\r",
+		 obj->value[1],
+		 obj->value[2]);
 
-      print_ch(ch, "Level %ld spell of:\n\r",    obj->value[0]);
+	print_ch(ch, "Level %ld spell of:\n\r",    obj->value[0]);
 
-      if (obj->value[3] >= 1) {
-	  print_ch(ch, "  %s\n\r", spell_name(obj->value[3]));
-      }
-      break;
+	if (obj->value[3] >= 1) {
+	    print_ch(ch, "  %s\n\r", spell_name(obj->value[3]));
+	}
+	break;
 
     case ITEM_WEAPON :
-      print_ch(ch, "Damage is %ldD%ld\n\r",
-              obj->value[1],
-              obj->value[2]);
-      break;
+	print_ch(ch, "Damage: %s for %ldd%ld ", 
+		 attack_hit_text[obj->value[3]].plural,
+		 obj->value[1], obj->value[2]);
+	break;
 
     case ITEM_FIREWEAPON :
-      print_ch(ch, "Max range is %ld rooms\n\rType of bow [must match arrow type #] is %ld\n\r",
-              obj->value[2],
-              obj->value[3]);
-      break;
+	print_ch(ch, "Max range is %ld rooms\n\rType of bow [must match arrow type #] is %ld\n\r",
+		 obj->value[2],
+		 obj->value[3]);
+	break;
 
     case ITEM_MISSILE :
-      print_ch(ch,
-	      "Change of breaking on impact is %ld%%\n\r"
-	      "Damage is %ldD%ld\n\r"
-	      "Type of arrow [must match bow type #] is %ld\n\r",
-              obj->value[0],
-              obj->value[1],
-              obj->value[2],
-              obj->value[3]);
-      break;
+	print_ch(ch,
+		 "Change of breaking on impact is %ld%%\n\r"
+		 "Damage is %ldD%ld\n\r"
+		 "Type of arrow [must match bow type #] is %ld\n\r",
+		 obj->value[0],
+		 obj->value[1],
+		 obj->value[2],
+		 obj->value[3]);
+	break;
 
     case ITEM_ARMOR :
-      print_ch(ch, "AC-apply is %ld\n\r", obj->value[0]);
-      break;
-  }
-
-  found = FALSE;
-  for (aff = obj->affected, i=0 ; i<MAX_OBJ_AFFECT ; aff++, i++) {
-    if((aff->location != APPLY_NONE) && (aff->modifier != 0)) {
-      if (!found) {
-        send_to_char("Can affect you as :\n\r", ch);
-        found = TRUE;
-      }
-
-      sprinttype(aff->location,apply_types,buf2);
-      switch(aff->location) {
-        case APPLY_SPELL:
-          sprintbit(aff->modifier, affected_bits, buf3);
-          print_ch(ch, "    Affects : %s By %s\n\r", buf2, buf3);
-          break;
-
-        case APPLY_WEAPON_SPELL:
-        case APPLY_EAT_SPELL:
-          print_ch(ch, "    Affects : %s By %s\n\r", buf2,
-                  spell_name(aff->modifier));
-          break;
-
-        case APPLY_IMMUNE:
-        case APPLY_M_IMMUNE:
-        case APPLY_SUSC:
-          sprintbit(aff->modifier, immunity_names, buf3);
-          print_ch(ch, "    Affects : %s By %s\n\r", buf2, buf3);
-          break;
-
-        default:
-          print_ch(ch, "    Affects : %s By %ld\n\r", buf2,aff->modifier);
-      }
+	print_ch(ch, "AC-apply is %ld\n\r", obj->value[0]);
+	break;
     }
-  }
+
+    found = FALSE;
+    for (aff = obj->affected, i=0 ; i<MAX_OBJ_AFFECT ; aff++, i++) {
+	if((aff->location != APPLY_NONE) && (aff->modifier != 0)) {
+	    if (!found) {
+		send_to_char("Can affect you as :\n\r", ch);
+		found = TRUE;
+	    }
+
+	    sprinttype(aff->location,apply_types,buf2);
+	    switch(aff->location) {
+	    case APPLY_SPELL:
+		sprintbit(aff->modifier, affected_bits, buf3);
+		print_ch(ch, "    Affects : %s By %s\n\r", buf2, buf3);
+		break;
+
+	    case APPLY_WEAPON_SPELL:
+	    case APPLY_EAT_SPELL:
+		print_ch(ch, "    Affects : %s By %s\n\r", buf2,
+			 spell_name(aff->modifier));
+		break;
+
+	    case APPLY_IMMUNE:
+	    case APPLY_M_IMMUNE:
+	    case APPLY_SUSC:
+		sprintbit(aff->modifier, immunity_names, buf3);
+		print_ch(ch, "    Affects : %s By %s\n\r", buf2, buf3);
+		break;
+
+	    default:
+		print_ch(ch, "    Affects : %s By %ld\n\r", buf2,aff->modifier);
+	    }
+	}
+    }
 }
 
 void spell_mana(byte level, struct char_data *ch, int type,
@@ -1982,7 +1982,7 @@ void spell_sleep(byte level, struct char_data *ch, int type,
     return;
   }
 
-  MakeAffect(ch, victim, type, SPELL_SLEEP, min((byte) 5, level), 0, 
+  MakeAffect(ch, victim, type, SPELL_SLEEP, min(5, level), 0, 
 	     APPLY_NONE, 0, AFF_SLEEP, APPLY_LAST);
 
   send_to_char("You suddenly feel very sleepy... zzz...\n\r",victim);
@@ -2523,7 +2523,7 @@ void spell_possession(byte level, struct char_data *ch, int type,
   ss_free(mob->long_descr);
   mob->long_descr = ss_make(buf);
 
-  mob->alignment = min(mob->alignment, (word) -750);
+  mob->alignment = min(mob->alignment, -750);
   mob->max_hit = dice((level+1),16);
   mob->hit = mob->max_hit/2; /* one half hp to start */
   mob->hitroll=mob->damroll=GET_MAX_LEVEL(ch)/5;
