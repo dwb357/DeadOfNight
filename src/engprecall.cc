@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:28 $
-*  $Revision: 1.10 $
+*  $Date: 1998/12/20 04:10:40 $
+*  $Revision: 1.11 $
 */
 
 #include <stdio.h>
@@ -21,6 +21,7 @@
 #include "magicutils.h"
 #include "utils.h"
 #include "interp.h"
+#include "channels.h"
 
 /*** ----------------------------- SPELLS ----------------------------- ***/
 
@@ -360,19 +361,33 @@ void pre_faerie_fire (char_data *ch, char_data *vict)
 
 void pre_astral_walk(char_data* ch, char_data* vict)
 {
+    char buf[256];
+
+    snprintf(buf, sizeof(buf), "%s, your ass is mine!", GET_NAME(vict));
+    do_comm(ch, buf, 416);
+
     spell_astral_walk(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, vict, 0);
+
     StartFight(ch, vict, true, true);
 }
 
 void pre_nature_walk(char_data* ch, char_data* vict)
 {
+    char buf[256];
+
+    snprintf(buf, sizeof(buf), "%s, your ass is mine!", GET_NAME(vict));
+    do_comm(ch, buf, 416);
+
     spell_nature_walk(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, vict, 0);
     StartFight(ch, vict, true, true);
 }
 
 void pre_lesser_gate(char_data* ch, char_data* vict)
 {
-    char	buf[256];
+    char buf[256];
+
+    snprintf(buf, sizeof(buf), "%s, your ass is mine!", GET_NAME(vict));
+    do_comm(ch, buf, 416);
 
     sprintf(buf, " #c%ld", vict->Ident());
     do_gateway(ch, buf, 383);
