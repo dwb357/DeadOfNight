@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/01 23:10:10 $
-*  $Revision: 1.173 $
+*  $Date: 1999/01/02 07:40:20 $
+*  $Revision: 1.174 $
 */
 
 #include "config.h"
@@ -1481,20 +1481,20 @@ void dam_message(int dam, char_data *ch, char_data *victim,
 
 int DamCheckDeny(char_data *ch, char_data *victim, int type)
 {
-  room_data *rp;
+    room_data *rp;
 
-  rp = real_roomp(ch->in_room);
-  if(rp &&
-      (rp->room_flags&PEACEFUL) && 
-      type != SPELL_POISON &&
-      type != TYPE_SUFFERING)
-  {
-    print_log("damage(%d) to %s from %s called in PEACEFUL room", 
-	      type, GET_REAL_NAME(victim), GET_REAL_NAME(ch));
-    return(TRUE); /* true, they are denied from fighting */
-  }
-  return(FALSE);
+    if((ch != victim) &&
+       (rp = real_roomp(ch->in_room)) &&
+       (rp->room_flags & PEACEFUL) && 
+       type != SPELL_POISON &&
+       type != TYPE_SUFFERING)
+    {
+	print_log("damage(%d) to %s from %s called in PEACEFUL room", 
+		  type, GET_REAL_NAME(victim), GET_REAL_NAME(ch));
+	return(TRUE); /* true, they are denied from fighting */
+    }
 
+    return(FALSE);
 }
 
 int DamDetailsOk(char_data *ch, char_data *v, int dam, int type)
