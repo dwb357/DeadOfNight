@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/04/18 22:57:02 $
-*  $Revision: 1.228 $
+*  $Date: 2001/04/18 23:15:39 $
+*  $Revision: 1.229 $
 */
 
 #include "config.h"
@@ -3379,7 +3379,7 @@ int WeaponCheck(char_data *ch, char_data *v,
 
     // they get to do damage if the pluses are at least as much as the
     // immunity
-    return (total >= Immunity) ? IMMUNE_DAMAGE(dam) : dam;
+    return (total >= Immunity) ? dam : IMMUNE_DAMAGE(dam);
 }
 
 
