@@ -3,9 +3,9 @@
  *  Usage : Interpreter of spells                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/03/31 21:12:03 $
-*  $Revision: 1.13 $
+*  $Author: egreen $
+*  $Date: 1996/04/01 09:35:49 $
+*  $Revision: 1.14 $
  ************************************************************************* */
 
 #include "config.h"
@@ -692,7 +692,7 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
     }
     else if(MOUNTED(ch) && !IS_SET(spell->minimum_position, whMounted))
     {
-	send_to_char("You concentrate aboard this beast.\n\r", ch);
+	send_to_char("You can't concentrate aboard this beast.\n\r", ch);
     }
     else if(FIGHTING(ch) && !IS_SET(spell->minimum_position, whFighting))
     {
