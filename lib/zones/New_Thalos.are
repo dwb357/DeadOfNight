@@ -2505,7 +2505,7 @@ E 2 1565 4 16
 M 0 1567 2 1606   ; the taxcollector
 G 1 1551 1 		; The palace key of New Thalos
 M 0 1570 1 1606   ; Raistlin
-O 0 1552 0 1606		; The large central fountain
+O 0 1552 1 1606		; fountain
 M 0 1550 7 1609   ; the bodyguard
 M 0 1564 20 1609   ; A nomad merchant
 M 0 1572 20 1610   ; the wandering prophet
