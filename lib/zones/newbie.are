@@ -1,3 +1,246 @@
+#MOBILES
+#9250
+wimpy monster~
+A Wimpy Monster~
+A Wimpy Monster hides in the corner wimpering.
+~
+You see a small ugly monster hiding in the corner.
+~
+130 0 0 A 0
+1 20 20 1d4 1d3
+-1 200 0 30
+7 7 0
+S
+
+~
+F
+
+~
+#9251
+a wimpy aggressive monster~
+A Wimpy Aggressive Monster~
+An aggressive monster sits here wimpering.
+~
+You look at a mean monster.
+~
+162 0 0 A 0
+1 20 20 1d4 1d3
+-1 200 0 30
+7 7 0
+S
+
+~
+F
+
+~
+#9252
+an aggressive monster~
+An Aggressive Monster~
+An aggressive monster is here growling.
+~
+You look at a mean monster that growls at you.
+~
+34 0 0 A 0
+1 20 20 1d4 1d3
+-1 65 100 30
+7 7 3 0 0 112
+S
+
+~
+F
+
+~
+#9253
+a monster~
+A Monster~
+A Monster is here.
+~
+You see a small monster.
+~
+2 0 0 A 0
+1 20 20 1d4 1d3
+-1 105 65 30
+7 7 3 0 0 112
+S
+
+~
+F
+
+~
+#9254
+newbie shopkeeper~
+The Newbie Shopkeeper~
+A shopkeeper is here keeping shop.
+~
+You see a shopkeeper.
+~
+2 0 0 A 0
+1 20 20 1d4 1d3
+100 100
+7 7 3 0 2048 0
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#9255
+immortal monster~
+An Immortal monster~
+An immortal monster sits here waiting for you to kill it.
+~
+You see a monster that doesn't look like it can be killed.
+~
+2050 0 0 A 0
+1 20 20 2000 1d1
+-1 100 100 13
+7 7 3 0 3072 0
+S
+
+~
+F
+
+~
+#9256
+healen~
+Healen~
+Healen wanders here checking on newbies.
+~
+You look at a wise old man.  He nods to you as his eyes pass over you.
+~
+74 228 1000 A 9
+127 -20 -20 127d8+11550 13d8+69
+34 500000
+7 7 4 0 802815 0
+P
+blocker sisyphus up <5
+S
+
+~
+F
+
+~
+#OBJECTS
+#9250
+Newbie Key~
+The newbie key 
+~
+A Large Key marked "GET ME" is on the ground.
+~
+You unlock the door.
+~
+18 0 0 0
+0 0 0 0
+0 0 0
+#9251
+newbie potpie food chicken~
+a chicken potpie~
+A large chickin potpie is here, waiting to be eaten.
+~
+use~
+19 0 1 0
+8 0 0 0
+1 10 0
+#9252
+newbie cloak neck cloth~
+a light cloth cloak~
+A pile of cloth cut into the shape of a cloak lies here.
+~
+use~
+13 0 5 0
+0 0 0 0
+1 0 0
+A
+17 -3
+#9253
+newbie potion healing curelight~
+a healing potion~
+A small curative potion is here.
+~
+use~
+10 64 16385 0
+15 16 0 0
+1 250 0
+#9254
+newbie torch light~
+a small torch~
+A small branch, resembling a torch sits here.
+~
+use~
+1 0 81921 0
+0 0 12 100
+1 10 0
+#9255
+newbie robe about cloth~
+a light cloth robe~
+A pile of cloth tailored into a light robe lies here.
+~
+use~
+13 0 1025 0
+0 0 0 0
+1 0 0
+A
+17 -3
+#9256
+newbie bracer leather~
+a leather bracer~
+A bracer crafted from soft leather is here collecting dust.
+~
+use~
+13 0 4097 0
+0 0 0 0
+1 0 0
+A
+17 -3
+#9257
+newbie leather jacket soft~
+a soft leather jacket~
+A soft leather jacket lies here in the dust.
+~
+use~
+13 0 9 0
+0 0 0 0
+10 0 0
+A
+17 -5
+#9258
+newbie leather pants soft~
+a pair of soft leather pants~
+A pair of soft leather leggings lie on the ground.
+~
+use~
+13 0 33 0
+0 0 0 0
+10 0 0
+A
+17 -3
+#9259
+newbie soft leather sleeves~
+leather sleeves~
+A pair of soft leather sleeves lies here.
+~
+use~
+13 0 257 0
+0 0 0 0
+10 0 0
+A
+17 -3
+#9260
+newbie statue large granite~
+a large granite statue~
+A large granite statue stands before you, waiting to be looked at.
+~
+use~
+13 0 0 0
+0 0 0 0
+0 0 0
+E
+statue large granite~
+You look in awe at a finely crafted granite statue of Malice, Lord of the
+Dead of Night.
+~
 #ROOMS
 #9250
 Newbie Help Room~
@@ -344,233 +587,6 @@ D3
 ~
 0 0 9257
 S
-#MOBILES
-#9250
-Wimpy Monster~
-A Wimpy Monster~
-A Wimpy Monster hides in the corner wimpering.
-~
-You see a small ugly monster hiding in the corner.
-~
-130 0 0 A 0
-2 19 19 4 1d4
--1 200 0 30
-7 7 0
-#9251
-A Wimpy Aggressive Monster~
-A Wimpy Aggressive Monster~
-An aggressive monster sits here wimpering.~
-You look at a mean monster.
-~
-162 0 0 A 0
-2 19 19 4 1d4
--1 200 0 30
-7 7 0
-#9252
-An Aggressive Monster~
-An Aggressive Monster~
-An aggressive monster is here growling.
-~
-You look at a mean monster that growls at you.
-~
-34 0 0 A 0
-2 19 19 3 1d4
--1 65 100 30
-7 7 3 0 0 112
-#9253
-A Monster~
-A Monster~
-A Monster is here.
-~
-You see a small monster.
-~
-2 0 0 A 0
-2 19 19 4 1d4
--1 105 65 30
-7 7 3 0 0 112
-#9254
-Newbie Shopkeeper~
-The Newbie Shopkeeper~
-A shopkeeper is here keeping shop.
-~
-You see a shopkeeper.
-~
-2 0 0 A 5
-1 -79 -79 100d8+7115 10d8+55
-100 100
-7 7 0
-P
-shop_keeper
-#9255
-Immortal Monster~
-An Immortal monster~
-An immortal monster sits here waiting for you to kill it.
-~
-You see a monster that doesn't look like it can be killed.
-~
-2050 0 0 A 0
-1 20 20 2000 1d1
--1 100 100 13
-7 7 3 0 3072 0
-S
-~
-F
-~
-#9256
-Healen~
-Healen~
-Healen wanders here checking on newbies.
-~
-You look at a wise old man.  He nods to you as his eyes pass over you.
-~
-74 228 1000 A 7
-100 -79 -79 100d8+7115 10d8+55
-34 500000
-7 7 4 0 802815 0
-P
-blocker sisyphus up <5
-#OBJECTS
-#9250
-Newbie Key~
-The newbie key 
-~
-A Large Key marked "GET ME" is on the ground.
-~
-You unlock the door.
-~
-18 0 0 0
-0 0 0 0
-0 0 0
-#9251
-newbie potpie food chicken~
-a chicken potpie~
-A large chickin potpie is here, waiting to be eaten.
-~
-use~
-19 0 1 0
-8 0 0 0
-1 10 0
-#9252
-newbie cloak neck cloth~
-a light cloth cloak~
-A pile of cloth cut into the shape of a cloak lies here.
-~
-use~
-13 0 5 0
-0 0 0 0
-1 0 0
-A
-17 -3
-#9253
-newbie potion healing curelight~
-a healing potion~
-A small curative potion is here.
-~
-use~
-10 64 16385 0
-15 16 0 0
-1 250 0
-#9254
-newbie torch light~
-a small torch~
-A small branch, resembling a torch sits here.
-~
-use~
-1 0 81921 0
-0 0 12 100
-1 10 0
-#9255
-newbie robe about cloth~
-a light cloth robe~
-A pile of cloth tailored into a light robe lies here.
-~
-use~
-13 0 1025 0
-0 0 0 0
-1 0 0
-A
-17 -3
-#9256
-newbie bracer leather~
-a leather bracer~
-A bracer crafted from soft leather is here collecting dust.
-~
-use~
-13 0 4097 0
-0 0 0 0
-1 0 0
-A
-17 -3
-#9257
-newbie leather jacket soft~
-a soft leather jacket~
-A soft leather jacket lies here in the dust.
-~
-use~
-13 0 9 0
-0 0 0 0
-10 0 0
-A
-17 -5
-#9258
-newbie leather pants soft~
-a pair of soft leather pants~
-A pair of soft leather leggings lie on the ground.
-~
-use~
-13 0 33 0
-0 0 0 0
-10 0 0
-A
-17 -3
-#9259
-newbie soft leather sleeves~
-leather sleeves~
-A pair of soft leather sleeves lies here.
-~
-use~
-13 0 257 0
-0 0 0 0
-10 0 0
-A
-17 -3
-#9260
-newbie statue large granite~
-a large granite statue~
-A large granite statue stands before you, waiting to be looked at.
-~
-use~
-13 0 0 0
-0 0 0 0
-0 0 0
-E
-statue large granite~
-You look in awe at a finely crafted granite statue of Malice, Lord of the
-Dead of Night.
-~
-#ZONE
-#1
-newbie~
-9269 6 2
-M 0 9250 1 9260
-E 1 9252 1000 3
-M 0 9251 1 9262
-E 1 9255 1000 12
-M 0 9252 1 9259
-E 1 9256 1000 14
-E 1 9258 1000 7
-M 0 9253 1 9261
-E 1 9257 1000 5
-E 1 9259 1000 10
-M 0 9255 1 9266
-M 0 9256 1 9250
-M 0 9254 1 9265
-G 1 9254 100
-G 2 9251 1000
-G 3 9253 1000
-O 0 9260 1 9252
-* All Done, All Through
-S
 #SHOPS
 #9254
 9251
@@ -601,3 +617,26 @@ Thank you, come again!~
 24
 0
 0
+#ZONE
+#1
+newbie~
+9269 6 2
+M 0     9250     1     9260
+E 1     9252     1000     3
+M 0     9251     1     9262
+E 1     9255     1000     12
+M 0     9252     1     9259
+E 1     9256     1000     14
+E 1     9258     1000     7
+M 0     9253     1     9261
+E 1     9257     1000     5
+E 1     9259     1000     10
+M 0     9255     1     9266
+M 0     9256     1     9250
+M 0     9254     1     9265
+G 1     9254     100
+G 2     9251     1000
+G 3     9253     1000
+O 0     9260     1     9252
+*                      All Done, All Through
+S

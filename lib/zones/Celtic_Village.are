@@ -189,7 +189,7 @@ bosum bounces as she moves about the room.
 2 0 0 A 4
 50 -20 -20 50d8+1721 5d8+28
 10000 0
-7 7 1
+7 7 4 0 2048 0
 P
 shop_keeper
 P
@@ -212,7 +212,7 @@ mischeviousness that makes you wonder what she's thinking.
 2 0 1000 A 4
 50 -20 -20 50d8+1721 5d8+28
 10000 0
-7 7 1
+7 7 4 0 2048 0
 P
 shop_keeper
 S
@@ -231,7 +231,7 @@ She is tall and lovely with dark hair and vibrant green eyes.
 2 0 0 A 4
 50 -20 -20 50d8+1721 5d8+28
 10000 0
-7 7 1
+7 7 4 0 2048 0
 P
 shop_keeper
 S
@@ -251,7 +251,7 @@ were a feather.
 2 0 0 A 4
 50 -20 -20 50d8+1721 5d8+28
 10000 0
-7 7 2
+7 7 5 0 2048 0
 P
 shop_keeper
 P

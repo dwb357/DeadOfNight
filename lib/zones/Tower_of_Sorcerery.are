@@ -1,3 +1,1736 @@
+#MOBILES
+#4950
+master wizard ~
+the master wizard~
+The master wizard is here, ready to teach you.
+~
+This great sorceress has devoted her life to the study of magic.  She is
+possibly one of the most intelligent beings in Pancea.  Perhaps she will
+tutor you... for the right price of course.
+~
+2049 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 2
+P
+dungeon_master
+S
+
+~
+F
+
+~
+#4951
+shaanril high mage guildmaster~
+Shaanril the mage~
+Shaanril, the mage guildmaster, leafs through a large ancient tome.
+~
+Even though your guildmaster looks old and tired, you can clearly see the
+vast amount of knowledge she possesses.  She is wearing fine magic
+clothing and is surrounded by a blue shimmering aura.
+~
+3 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 2
+P
+mage_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#4952
+shadow shade guardian~
+a shadow guardian~
+A shadow guardian screams a challenge and attacks.
+~
+It seems to made of nothing more than darkness...
+~
+96 1048576 -500 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 26
+-1 -1 1
+P
+shadow
+S
+
+~
+F
+
+~
+#4953
+diamond golem~
+the golem~
+A huge diamond golem is standing guard here.
+~
+It looks quite strong.
+~
+2 0 500 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 30
+-1 -1 0
+S
+
+~
+F
+
+~
+#4954
+mage young~
+a young mage~
+A young mage wanders about, oblivious to all.
+~
+He seems to be contemplating life, love and the mysteries of the
+universe, then again, he may just have a headache.
+~
+193 8 450 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4955
+strick bartender~
+Strick the bartender~
+Strick is here levitating drinks to his customers.
+~
+He looks rather harmless, but then again so does a sleeping dragon.
+~
+3 8 750 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 4 0 2048 0
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#4956
+tatorious wizard~
+Tatorious~
+Tatorious the wizard is here counting his earnings.
+~
+Tatorious winks at you mischievously.
+~
+3 8 900 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 4 0 2048 0
+P
+shop_keeper
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4957
+ezmerelda cook witch~
+Ezmerelda the witch~
+Ezmerelda the cook is here stirring a large pot of something.
+~
+She's attractive in a piggish sort of way.
+~
+3 8 -500 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4958
+assistant mage~
+the cook's assistant~
+The cook's assistant is here assisting the cook.
+~
+He looks tired from working.
+~
+131 8 -200 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4959
+prisoner mage~
+the prisoner~
+A prisoner is chained to the wall here.
+~
+Though his clothes are all in rags, you can see that at one time they
+must have been fine garments.  A metal muzzle has been fitted over the
+poor wretch's mouth, wether to keep him from screaming, or to silence his
+spell casting you cannot tell.  He looks quite mad, no doubt he's been
+mistreated horribly.
+~
+2 8 100 A 1
+15 6 6 15d8+123 2d8+6
+0 30000
+-1 -1 1
+S
+
+~
+F
+
+~
+#4960
+jailor mage~
+the Jailor~
+The Jailor is here enjoying a comfortable nap.
+~
+He looks rather dirty.
+~
+3 8 100 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+4 4 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4961
+lesser guardian hands~
+a pair of disembodied hands~
+A pair of disembodied hands floats in the air here.
+~
+The hands twitch in anticipation of strangling someone.
+~
+96 2048 -400 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 5000 25
+-1 -1 0
+S
+
+~
+F
+
+~
+#4962
+guardian greater eyes~
+a pair of disembodied eyes~
+A pair of disembodied eyes floats here glaring at you.
+~
+The eyes smolder with hatred.
+~
+96 1073743872 -600 A 1
+15 6 6 15d8+123 2d8+6
+-1 0 30000 25
+-1 -1 0
+S
+
+~
+F
+
+~
+#4963
+mage visitor~
+the mage~
+A visiting mage is here snoring away in peaceful slumber.
+~
+He looks quite sleepy.
+~
+131 8 250 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+4 4 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4964
+apprentice young~
+a young apprentice magic user~
+A young apprentice magic user is here doing magical studies.
+~
+She looks quite intent on her studies.
+~
+131 8 400 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+6 6 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4965
+apprentice young~
+a young apprentice~
+A young apprentice is here mumbling words of magic to himself.
+~
+He looks to be oblivious to all but the spell he is memorizing.
+~
+131 8 380 A 0
+7 14 14 7d8+10 1d8+3
+1400 2000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4966
+apprentice young~
+a young apprentice~
+A young apprentice is sleeping here.
+~
+He seems to be dreaming.
+~
+131 8 350 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+4 4 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4967
+apprentice young~
+a young apprentice~
+A young apprentice is here teasing a cornered kitten.
+~
+He looks like a mischievous youth.
+~
+131 8 -200 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4968
+student~
+a student~
+A student of spells is here looking quite bored.
+~
+The student yawns.
+~
+131 8 350 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+6 6 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4969
+instructor teacher mage~
+an instructor of magic~
+The instructor screams at your interruption and attacks you.
+~
+He looks quite angry at your interruption.
+~
+35 8 300 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4970
+student~
+a student of spells~
+A student of spells is here trying to master invisibility.
+~
+He blinks in and out of existence, trying to master the spell.
+~
+131 10 400 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4971
+teacher mage~
+a spell teacher~
+A spell teacher screams at your interruption and attacks.
+~
+He's angry at your intrusion... whoa, is that a fireball?
+~
+35 10 300 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4972
+student~
+a student of spells~
+A student of spells has fallen asleep at her desk here.
+~
+She looks to have collapsed from sheer boredom.
+~
+131 8 400 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+4 4 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4973
+wizard speaker mage~
+a wizard~
+An old wizard is here making a speech.
+~
+You start feeling sleepy as you listen to the mage drone on.
+~
+131 8 400 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4974
+mage young~
+a young mage~
+A young mage is here learning hand to hand combat.
+~
+He's quite young still, but becoming quite proficient.
+~
+131 8 300 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+5 5 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4975
+mistress battle~
+the battle mistress~
+The battle mistress is here teaching the fine uses of a dagger.
+~
+She looks quite rugged.  In fact, she more resembles a warrior than a
+magic user.
+~
+35 8 200 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4976
+mage teacher~
+a spell teacher~
+A spell teacher is here relaxing.
+~
+He hardly pays attention to you as you gaze him over.
+~
+3 8 200 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+5 5 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4977
+wizard~
+an aged wizard~
+An aged wizard is sleeping here.
+~
+He's asleep after a long day of spell casting.
+~
+131 8 350 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+4 4 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4978
+scribe mage~
+a scribe~
+A scribe is here working on some manuscripts.
+~
+The scribe flexes the cramps out of his hands and resumes writing.
+~
+131 8 400 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4979
+scribe mage~
+a scribe~
+A scribe is here working diligently on some translations.
+~
+She looks quite cute, too bad her only interest seems to be the words of
+lore she is translating.
+~
+131 8 500 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4980
+master scribe~
+the master scribe~
+The master scribe is here looking a little upset.
+~
+He seems to be so old, his skin has become nothing but a giant wrinkle.
+The master scribe screams "How dare you interrupt my important work!".
+~
+35 8 500 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4981
+assistant scribe~
+the scribe's assistant~
+The scribe's assistant is here folding parchments.
+~
+The scribes hands are full of paper cuts, but he keeps on working.
+~
+131 8 100 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4982
+master enchanter mage~
+the enchanter~
+The enchanter is here placing a dweomer upon well made sword.
+~
+With a quick incantation, the sword glows blue for a brief moment.  
+~
+35 8 -200 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4983
+sword dancing~
+a dancing sword~
+A well crafted sword lies on the work table here.
+~
+It looks quite sharp.
+~
+34 0 -500 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 30
+-1 -1 0
+S
+
+~
+F
+
+~
+#4984
+alchemist~
+the mad alchemist~
+The mad alchemist babbles something un-comprehensible and attacks
+~
+He looks like he's been quaffing too many potions. His eyes dart around
+wildly, and he starts to drool.  The mad alchemist throws back his head
+and cackles with insane glee!
+~
+163 8 150 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4985
+master summoner~
+the master summoner~
+The master summoner is here holding gateways open to other planes.
+~
+There is a flash of light as the master summoner attempts to bring forth
+a being from another plane.
+~
+163 8 -200 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4986
+master charmer~
+the master charmer~
+The master charmer utters the words, "uuuzzldctz".
+~
+The master charmer sizes you up, always looking for a new pet.
+~
+35 8 -400 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4987
+golem wooden~
+a wooden golem~
+A wooden golem stands a silent vigil here, guarding the stairs.
+~
+He looks flammable.
+~
+34 0 100 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 30
+-1 -1 3 0 0 1
+S
+
+~
+F
+
+~
+#4988
+master binder~
+the master spell binder~
+The master spell binder is here re-charging a blackened wand.
+~
+The master spell binder snarls at you and attacks.
+~
+35 0 -500 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4989
+master maker~
+the golem maker~
+The golem maker is here chiseling some stone.
+~
+He's concentrating very hard on his work.
+~
+35 0 300 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4990
+golem granite~
+a granite golem~
+A granite golem stands here waiting to do its master's bidding.
+~
+It looks like a statue, until you see it shamble towards you.
+~
+34 0 300 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 30
+-1 -1 3 16 0 0
+S
+
+~
+F
+
+~
+#4991
+golem bronze~
+a bronze golem~
+A bronze golem stands here shining in the light.
+~
+He looks rather dim witted.
+~
+2 0 350 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 30
+-1 -1 0
+S
+
+~
+F
+
+~
+#4992
+golem flesh~
+a flesh golem~
+A flesh golem stands guard here.
+~
+It looks to be made of a mix match of different body parts, some don't
+even resemble anything human.
+~
+162 0 200 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 30
+-1 -1 0
+S
+
+~
+F
+
+~
+#4993
+golem cloth~
+a cloth golem~
+A cloth golem wanders around here.
+~
+It looks like a bunch of old rags, quite surprising that it can actually
+walk.
+~
+2 0 350 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 30
+-1 -1 3 0 0 133
+S
+
+~
+F
+
+~
+#4994
+golem adamantine~
+an adamantine golem~
+An adamantine golem stands here looking very dangerous.
+~
+It seems to be forged of dark metal.  It looks both incredibly strong,
+and durable, but somewhat un-intelligent.
+~
+34 0 350 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 30
+-1 -1 3 112 0 0
+S
+
+~
+F
+
+~
+#4995
+golem clay~
+a clay golem~
+A clay golem stands guard here.
+~
+It's a pile of hardened mud.
+~
+2 0 200 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 30
+-1 -1 0
+S
+
+~
+F
+
+~
+#4996
+master illusionist mage~
+the master of illusions~
+An enormous multi-colored three-headed dragon growls at you.
+~
+The image of an ugly dragon flickers slightly, and where the dragon was
+now stands a small harmless looking old man.
+~
+131 8 150 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4997
+necromancer master~
+the necromancer~
+The necromancer is here raising undead servants.
+~
+Attired all in black, the necromancer is tall and gangly, but still quite
+an imposing figure.  A dark cowl shrouds most of his face, but two
+blazing embers which must serve as eyes can be seen through the shadow.
+The necromancer shrieks some obscenities and orders his minions to
+attack.
+~
+35 8 -950 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4998
+skeleton undead~
+an animated skeleton~
+An animated skeleton screams silently and attacks.
+~
+It seems to feel no pain, and hacks at you ruthlessly.
+~
+34 0 -500 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 25
+-1 -1 1
+S
+
+~
+F
+
+~
+#4999
+witch hag~
+an ugly witch~
+An ugly witch is here scrying out secrets.
+~
+She has no face at all, just blank skin, rather disturbing.  From about
+where her mouth should be, comes a disgusting giggling sound that makes
+your skin crawl with revulsion.
+~
+35 8 -450 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#5000
+librarian mage~
+the Librarian~
+The Librarian has fallen asleep at his desk here.
+~
+He looks like a rather peaceful old man.
+~
+131 8 450 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+4 4 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#5001
+apprentice~
+the master's apprentice~
+The master's apprentice leaps to halt your passage.
+~
+A powerful wizard in his own right, the apprentice of the master of
+balance has given up his station in the mage guild hierarchy in order to
+serve the great master in hopes of gleaning secrets one could never hope
+to uncover alone.
+~
+35 8 0 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#5002
+cat grey familiar~
+a grey cat~
+A grey cat is lounging lazily here
+~
+The grey cat cocks an ear towards you, sensing your scrutiny, then purrs
+contentedly.  It looks rather harmless, until you notice its very large
+claws.
+~
+34 32768 0 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 5000 13
+-1 -1 2
+S
+
+~
+F
+
+~
+#5003
+master grey~
+the master of neutrality~
+The master of neutrality is here contemplating the balance of the universe.
+~
+He looks quite peaceful.
+~
+3 136 0 A 2
+30 -9 -9 30d8+588 3d8+17
+6000 110000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#5004
+apprentice black~
+a black robed apprentice~
+A black robed apprentice jumps from the shadows and attacks.
+~
+She bears a wicked looking scar down the side of her face, though once
+she must have been beautiful, now the scar combined with what seems to be
+a permanent scowl make her looks quite fearsome.
+~
+35 8 -750 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#5005
+cat black familiar~
+a black cat~
+A black cat with its fur up hisses at you
+~
+It looks both mean and dangerous, petting seems to be completely out of
+the question.
+~
+34 32768 -800 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 5000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#5006
+master black~
+the master of the black robes~
+The master of the black robes is here plotting vile deeds.
+~
+The master glares at you.
+~
+3 136 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
+6000 110000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#5007
+apprentice white~
+a white robed apprentice~
+A white robed apprentice screams at your desecration of goodness.
+~
+He looks like a fanatic.  The apprentice screams "Thou art unworthy of
+this honor!".
+~
+35 8 750 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#5008
+cat white familiar~
+a white cat~
+A white cat is here preening its fur
+~
+It seems to be nothing more than a large ball of fluff with claws.
+~
+34 32768 800 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 5000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#5009
+master white~
+the master of goodness~
+The master of goodness is here frowning at your intrusion.
+~
+He looks like a self righteous bastard.
+~
+3 136 1000 A 2
+30 -9 -9 30d8+588 3d8+17
+6000 110000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#5010
+cat calico familiar~
+a calico cat~
+A large calico cat is here
+~
+It looks incredibly large for a cat, no doubt a giant of its species.  A
+beautiful jewel encrusted collar about its neck is its only adornments.
+~
+34 32768 800 A 1
+15 6 6 15d8+123 2d8+6
+-1 0 30000 13
+-1 -1 2
+S
+
+~
+F
+
+~
+#5011
+grand master~
+the grand master~
+The grand master of magic is sitting here
+~
+She looks quite comfortable on her emerald throne.  Amazingly young and 
+pretty for one of such stature in the mage guild, no doubt she has kept
+her youthful appearance through the use of strong magic.  The grand
+master pets her familiar and smiles at you in confidence.
+~
+3 136 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+6 6 2
+P
+generic_mage
+S
+
+~
+F
+
+~
+#5012
+cityguard guard~
+a cityguard~
+A cityguard stands here.
+~
+A big, strong, helpful, trustworthy guard.
+~
+65 0 1000 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 1
+P
+cityguard
+S
+
+~
+F
+
+~
+#5013
+wolf~
+a wolf~
+A large, trained wolf is here.
+~
+The wolf looks like a strong, fearless fighter.
+~
+2 0 0 A 0
+5 16 16 20 1d8+1
+-1 0 500 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#5014
+snake~
+the snake~
+A large dreadful snake.
+~
+It looks hungry.
+~
+34 0 -200 A 0
+2 19 19 2d5 1d4
+-1 0 200 8
+-1 -1 2
+P
+snake
+S
+
+~
+F
+
+~
+#5015
+kobold~
+the kobold~
+A ugly kobold.
+~
+It looks ugly.
+~
+100 32768 -100 A 0
+4 17 17 13 1d8+0
+-1 800 400 45
+-1 -1 1
+S
+
+~
+F
+
+~
+#5016
+warrior~
+the warrior~
+A tall dangerous warrior. He has more scars than anyone you have seen before.
+~
+Well he looks like a strong, brainless fighter.
+~
+39 0 -300 A 0
+8 13 13 8d8+19 1d8+4
+1600 3000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#5017
+guildguard high level mage jhanriil~
+Jhanriil~
+Jhanriil, the mage guildguard, sits at a desk quietly staring at you.
+~
+This man is well built for a member of a physically weak profession.  His
+eyes are a strange greenish color and seem to read your thoughts.  He
+looks like he could beat you in mortal combat, so imagine the arcane
+prowess at his command.
+~
+3 8 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 1
+P
+blocker guild down mage
+P
+generic_mage
+S
+
+~
+F
+
+~
+#OBJECTS
+#4950
+key intricate~
+an intricately carved key~
+an intricately carved key has been left here
+~
+~
+18 65 16385 0
+0 0 0 0
+1 10000 -1
+A
+24 -1
+#4951
+cloak brown~
+a brown cloak~
+a travel worn cloak has carelessly been left here
+~
+~
+9 0 5 0
+0 0 0 0
+5 2000 1750
+A
+17 -5
+A
+24 -1
+#4952
+chameleon poncho~
+a chameleon poncho~
+some multicolored cloth is on the ground here
+~
+~
+9 64 1025 0
+0 0 0 0
+4 15000 5000
+A
+35 5
+#4953
+boots worn~
+a pair of old boots~
+a pair of old boots is here, they look very comfortable
+~
+~
+9 64 65 0
+12 12 0 0
+2 3500 900
+A
+14 15
+#4954
+ring seashell~
+a seashell ring~
+a small seashell has been left here
+~
+~
+9 64 3 0
+0 0 0 0
+2 6500 1100
+A
+29 2048
+#4955
+backpack leather~
+a leather backpack~
+a leather backpack is here
+~
+~
+15 0 131073 0
+750 0 -1 0
+9 750 50
+#4956
+scroll blue~
+a scroll written on blue paper~
+a blue scroll has been left here
+~
+~
+2 64 1 0
+50 24 -1 -1
+5 20000 15000
+#4957
+staff black~
+a black staff~
+a black staff is leaning against the wall here
+~
+~
+4 64 16385 0
+18 2 2 2
+5 500 50
+#4958
+flute golden~
+a golden flute~
+a golden flute has been left here
+~
+~
+4 96 16385 0
+22 5 5 3
+4 15000 5000
+#4959
+figurine monsum~
+a small figurine~
+a small figurine in here
+~
+~
+4 64 16385 0
+21 6 6 26
+4 6000 3650
+#4960
+cowl dark~
+a dark cowl~
+a dark cowl is here
+~
+~
+9 64 5 2147483648
+0 0 0 0
+5 4200 2400
+A
+17 -8
+A
+24 -2
+#4961
+wand ashen~
+an ashen wand~
+an ashen wand is here
+~
+~
+3 0 16385 2147483648
+20 4 4 63
+4 3000 1600
+#4962
+robe grey~
+a grey robe~
+a pile of grey cloth has been left here
+~
+~
+15 64 1025 3221225472
+50 0 -1 0
+8 5000 1750
+A
+17 -9
+A
+24 -1
+#4963
+cloak grey~
+a long grey cloak~
+a pile of grey cloth has been left here
+~
+~
+9 64 5 3221225472
+0 0 0 0
+7 12000 12000
+A
+17 -12
+A
+24 -3
+#4964
+bracelet silver~
+a glinting silver bracelet~
+a glinting hoop of silvery metal is here
+~
+~
+9 64 4097 0
+0 0 0 0
+5 5000 1500
+A
+17 -5
+#4965
+staff~
+an iron shod staff~
+a grey piece of wood has been left here
+~
+~
+5 64 8193 0
+0 2 7 0
+7 9000 6000
+A
+18 3
+#4966
+minor ward~
+a ward minor~
+a small clear cube is sitting here
+~
+~
+9 65 16385 0
+0 0 0 0
+5 5000 2000
+A
+17 -5
+#4967
+robe black~
+a black robe~
+a pile of black cloth is on the ground here
+~
+~
+15 64 1025 2684354560
+50 0 -1 0
+8 5000 2750
+A
+17 -9
+A
+24 -2
+#4968
+bracelet onyx~
+an onyx bracelet~
+a hoop of black onyx is here
+~
+~
+9 64 4097 0
+0 0 0 0
+6 8500 4850
+A
+19 2
+#4969
+cloak black dark~
+a dark black cloak~
+a pile of black cloth is on the ground here
+~
+~
+9 64 5 2684354560
+0 0 0 0
+8 9000 5950
+A
+17 -12
+A
+24 -2
+#4970
+shard black obsidian~
+a sharp shard of obsidian~
+An obsidian shard of glass is here, looks like a potential weapon.
+~
+~
+5 0 8193 2147483648
+0 2 7 1
+8 12000 6000
+A
+19 3
+#4971
+robe white~
+a white robe~
+a pile of white cloth is on the ground here
+~
+~
+15 64 1025 1610612736
+50 0 -1 0
+7 7500 3750
+A
+17 -9
+A
+24 -2
+#4972
+bracelet white gold~
+a white gold bracelet~
+a hoop of silvery metal is here
+~
+~
+9 64 4097 0
+0 0 0 0
+5 5000 3000
+A
+18 2
+#4973
+cloak white~
+a white cloak~
+a pile of white cloth is on the ground here
+~
+~
+9 320 5 1610612736
+0 0 0 0
+7 9000 5500
+A
+17 -12
+A
+24 -2
+#4974
+ivory dagger~
+an ivory hilted dagger~
+an ivory hilted dagger has been left here
+~
+~
+5 320 24577 1073741824
+0 2 6 11
+8 12000 7500
+A
+18 1
+A
+19 2
+#4975
+collar spiked~
+a spiked collar~
+a small spiked collar is here
+~
+~
+9 64 5 0
+0 0 0 0
+9 100 10
+#4976
+emerald ring~
+a small emerald ring~
+a small ring with a green gemstone is here
+~
+~
+9 64 3 0
+0 0 0 0
+5 50000 10000
+A
+12 20
+#4977
+ward major~
+a ward major~
+a large clear crystal cube is here
+~
+~
+9 65 16385 0
+0 0 0 0
+6 20000 8000
+A
+17 -10
+A
+24 -2
+#4978
+ebony kris~
+the ebony kris~
+a wavy bladed knife made of ebony is here
+~
+~
+5 33554496 8193 0
+0 3 4 11
+9 160000 160000
+A
+40 1
+A
+30 25
+#4979
+green scale shirt~
+a tight fitting green dragon scale shirt~
+some green dragon scale which have been sewn together are here
+~
+~
+9 64 9 0
+8 0 0 0
+9 10000 1000
+A
+2 3
+A
+17 -5
+#4980
+bread~
+a loaf of bread~
+A loaf of bread has been left here.
+~
+~
+19 0 1 0
+12 0 0 0
+1 10 5
+#4981
+scroll identify~
+a scroll of identify~
+A scroll has carelessly been left here.
+~
+~
+2 64 16385 0
+12 53 -1 -1
+1 2000 950
+#4982
+potion detect inv yellow~
+a yellow potion~
+A small yellow potion has carelessly been left here.
+~
+~
+10 64 16385 0
+12 19 -1 -1
+1 600 350
+#4983
+wand invisibility~
+a wand of invisibility~
+A wand has carelessly been left here.
+~
+~
+3 64 16385 0
+6 25 25 29
+2 9500 4000
+#4984
+tea cup~
+a cup~
+A cup has been set here.
+~
+~
+17 0 1 0
+8 8 11 0
+1 5 1
+#4985
+water barrel~
+the barrel~
+A water barrel has been left here.
+~
+~
+17 0 1 0
+50 50 0 0
+65 60 20
+#4986
+key old~
+an old key~
+an old key is here
+~
+~
+18 0 1 0
+0 0 0 0
+1 1 -1
+#4987
+white ivory key~
+an ivory white key~
+A small key made from the purest of white ivory is here.
+~
+an ivory white key~
+18 0 1 0
+0 0 0 0
+1 0 -1
+#4988
+obsidian black key~
+an obsidian key~
+A key made from flawlessly black obsidian is here.
+~
+an obsidian key~
+18 0 1 0
+0 0 0 0
+1 0 -1
+#4989
+grey metal key~
+a metallic grey key~
+A perfectly grey metal key lies here.
+~
+a grey key~
+18 0 1 0
+0 0 0 0
+1 0 -1
 #ROOMS
 #4950
 Entrance to the Shadow Grove~
@@ -3309,1739 +5042,65 @@ D4
 ~
 0 -1 5135
 S
-#MOBILES
-#4950
-master wizard ~
-the master wizard~
-The master wizard is here, ready to teach you.
-~
-This great sorceress has devoted her life to the study of magic.  She is
-possibly one of the most intelligent beings in Pancea.  Perhaps she will
-tutor you... for the right price of course.
-~
-2049 0 0 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
--1 -1 2
-P
-dungeon_master
-S
-
-~
-F
-
-~
-#4951
-shaanril high mage guildmaster~
-Shaanril the mage~
-Shaanril, the mage guildmaster, leafs through a large ancient tome.
-~
-Even though your guildmaster looks old and tired, you can clearly see the
-vast amount of knowledge she possesses.  She is wearing fine magic
-clothing and is surrounded by a blue shimmering aura.
-~
-3 0 0 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
--1 -1 2
-P
-mage_guildmasters
-P
-death_knell
-S
-
-~
-F
-
-~
-#4952
-shadow shade guardian~
-a shadow guardian~
-A shadow guardian screams a challenge and attacks.
-~
-It seems to made of nothing more than darkness...
-~
-96 1048576 -500 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 26
--1 -1 1
-P
-shadow
-S
-
-~
-F
-
-~
-#4953
-diamond golem~
-the golem~
-A huge diamond golem is standing guard here.
-~
-It looks quite strong.
-~
-2 0 500 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 30
--1 -1 0
-S
-
-~
-F
-
-~
-#4954
-mage young~
-a young mage~
-A young mage wanders about, oblivious to all.
-~
-He seems to be contemplating life, love and the mysteries of the
-universe, then again, he may just have a headache.
-~
-193 8 450 A 0
-10 11 11 10d8+41 1d8+6
-2000 5000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
+#SHOPS
 #4955
-strick bartender~
-Strick the bartender~
-Strick is here levitating drinks to his customers.
-~
-He looks rather harmless, but then again so does a sleeping dragon.
-~
-3 8 750 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 -1 1
-P
-shop_keeper
-S
-
-~
-F
-
-~
+4980
+4984
+4985
+0
+0
+2.1
+0.5
+0
+0
+0
+0
+0
+%s Haven't got that in stock.~
+%s You can't sell what you don't have.~
+%s Sorry, I'm not a fence.~
+%s I'd love it, if I just weren't broke.~
+%s Come back when you aren't broke.~
+%s Here!  Take it!~
+%s I'll give you %d for it.~
+0
+1
+4955
+0
+4968
+17
+19
+0
+0
 #4956
-tatorious wizard~
-Tatorious~
-Tatorious the wizard is here counting his earnings.
-~
-Tatorious winks at you mischievously.
-~
-3 8 900 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 1
-P
-shop_keeper
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4957
-ezmerelda cook witch~
-Ezmerelda the witch~
-Ezmerelda the cook is here stirring a large pot of something.
-~
-She's attractive in a piggish sort of way.
-~
-3 8 -500 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 -1 2
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4958
-assistant mage~
-the cook's assistant~
-The cook's assistant is here assisting the cook.
-~
-He looks tired from working.
-~
-131 8 -200 A 0
-10 11 11 10d8+41 1d8+6
-2000 5000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4959
-prisoner mage~
-the prisoner~
-A prisoner is chained to the wall here.
-~
-Though his clothes are all in rags, you can see that at one time they
-must have been fine garments.  A metal muzzle has been fitted over the
-poor wretch's mouth, wether to keep him from screaming, or to silence his
-spell casting you cannot tell.  He looks quite mad, no doubt he's been
-mistreated horribly.
-~
-2 8 100 A 1
-15 6 6 15d8+123 2d8+6
-0 30000
--1 -1 1
-S
-
-~
-F
-
-~
-#4960
-jailor mage~
-the Jailor~
-The Jailor is here enjoying a comfortable nap.
-~
-He looks rather dirty.
-~
-3 8 100 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
-4 4 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4961
-lesser guardian hands~
-a pair of disembodied hands~
-A pair of disembodied hands floats in the air here.
-~
-The hands twitch in anticipation of strangling someone.
-~
-96 2048 -400 A 0
-10 11 11 10d8+41 1d8+6
--1 0 5000 25
--1 -1 0
-S
-
-~
-F
-
-~
-#4962
-guardian greater eyes~
-a pair of disembodied eyes~
-A pair of disembodied eyes floats here glaring at you.
-~
-The eyes smolder with hatred.
-~
-96 1073743872 -600 A 1
-15 6 6 15d8+123 2d8+6
--1 0 30000 25
--1 -1 0
-S
-
-~
-F
-
-~
-#4963
-mage visitor~
-the mage~
-A visiting mage is here snoring away in peaceful slumber.
-~
-He looks quite sleepy.
-~
-131 8 250 A 1
-15 6 6 15d8+123 2d8+6
-3000 30000
-4 4 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4964
-apprentice young~
-a young apprentice magic user~
-A young apprentice magic user is here doing magical studies.
-~
-She looks quite intent on her studies.
-~
-131 8 400 A 0
-10 11 11 10d8+41 1d8+6
-2000 5000
-6 6 2
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4965
-apprentice young~
-a young apprentice~
-A young apprentice is here mumbling words of magic to himself.
-~
-He looks to be oblivious to all but the spell he is memorizing.
-~
-131 8 380 A 0
-7 14 14 7d8+10 1d8+3
-1400 2000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4966
-apprentice young~
-a young apprentice~
-A young apprentice is sleeping here.
-~
-He seems to be dreaming.
-~
-131 8 350 A 0
-10 11 11 10d8+41 1d8+6
-2000 5000
-4 4 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4967
-apprentice young~
-a young apprentice~
-A young apprentice is here teasing a cornered kitten.
-~
-He looks like a mischievous youth.
-~
-131 8 -200 A 0
-10 11 11 10d8+41 1d8+6
-2000 5000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4968
-student~
-a student~
-A student of spells is here looking quite bored.
-~
-The student yawns.
-~
-131 8 350 A 1
-15 6 6 15d8+123 2d8+6
-3000 30000
-6 6 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4969
-instructor teacher mage~
-an instructor of magic~
-The instructor screams at your interruption and attacks you.
-~
-He looks quite angry at your interruption.
-~
-35 8 300 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4970
-student~
-a student of spells~
-A student of spells is here trying to master invisibility.
-~
-He blinks in and out of existence, trying to master the spell.
-~
-131 10 400 A 1
-15 6 6 15d8+123 2d8+6
-3000 30000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4971
-teacher mage~
-a spell teacher~
-A spell teacher screams at your interruption and attacks.
-~
-He's angry at your intrusion... whoa, is that a fireball?
-~
-35 10 300 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4972
-student~
-a student of spells~
-A student of spells has fallen asleep at her desk here.
-~
-She looks to have collapsed from sheer boredom.
-~
-131 8 400 A 1
-15 6 6 15d8+123 2d8+6
-3000 30000
-4 4 2
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4973
-wizard speaker mage~
-a wizard~
-An old wizard is here making a speech.
-~
-You start feeling sleepy as you listen to the mage drone on.
-~
-131 8 400 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4974
-mage young~
-a young mage~
-A young mage is here learning hand to hand combat.
-~
-He's quite young still, but becoming quite proficient.
-~
-131 8 300 A 1
-15 6 6 15d8+123 2d8+6
-3000 30000
-5 5 2
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4975
-mistress battle~
-the battle mistress~
-The battle mistress is here teaching the fine uses of a dagger.
-~
-She looks quite rugged.  In fact, she more resembles a warrior than a
-magic user.
-~
-35 8 200 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 -1 2
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4976
-mage teacher~
-a spell teacher~
-A spell teacher is here relaxing.
-~
-He hardly pays attention to you as you gaze him over.
-~
-3 8 200 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
-5 5 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4977
-wizard~
-an aged wizard~
-An aged wizard is sleeping here.
-~
-He's asleep after a long day of spell casting.
-~
-131 8 350 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
-4 4 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4978
-scribe mage~
-a scribe~
-A scribe is here working on some manuscripts.
-~
-The scribe flexes the cramps out of his hands and resumes writing.
-~
-131 8 400 A 1
-15 6 6 15d8+123 2d8+6
-3000 30000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4979
-scribe mage~
-a scribe~
-A scribe is here working diligently on some translations.
-~
-She looks quite cute, too bad her only interest seems to be the words of
-lore she is translating.
-~
-131 8 500 A 1
-15 6 6 15d8+123 2d8+6
-3000 30000
--1 -1 2
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4980
-master scribe~
-the master scribe~
-The master scribe is here looking a little upset.
-~
-He seems to be so old, his skin has become nothing but a giant wrinkle.
-The master scribe screams "How dare you interrupt my important work!".
-~
-35 8 500 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4981
-assistant scribe~
-the scribe's assistant~
-The scribe's assistant is here folding parchments.
-~
-The scribes hands are full of paper cuts, but he keeps on working.
-~
-131 8 100 A 1
-15 6 6 15d8+123 2d8+6
-3000 30000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4982
-master enchanter mage~
-the enchanter~
-The enchanter is here placing a dweomer upon well made sword.
-~
-With a quick incantation, the sword glows blue for a brief moment.  
-~
-35 8 -200 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4983
-sword dancing~
-a dancing sword~
-A well crafted sword lies on the work table here.
-~
-It looks quite sharp.
-~
-34 0 -500 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 30
--1 -1 0
-S
-
-~
-F
-
-~
-#4984
-alchemist~
-the mad alchemist~
-The mad alchemist babbles something un-comprehensible and attacks
-~
-He looks like he's been quaffing too many potions. His eyes dart around
-wildly, and he starts to drool.  The mad alchemist throws back his head
-and cackles with insane glee!
-~
-163 8 150 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4985
-master summoner~
-the master summoner~
-The master summoner is here holding gateways open to other planes.
-~
-There is a flash of light as the master summoner attempts to bring forth
-a being from another plane.
-~
-163 8 -200 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4986
-master charmer~
-the master charmer~
-The master charmer utters the words, "uuuzzldctz".
-~
-The master charmer sizes you up, always looking for a new pet.
-~
-35 8 -400 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4987
-golem wooden~
-a wooden golem~
-A wooden golem stands a silent vigil here, guarding the stairs.
-~
-He looks flammable.
-~
-34 0 100 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 30
--1 -1 3 0 0 1
-S
-
-~
-F
-
-~
-#4988
-master binder~
-the master spell binder~
-The master spell binder is here re-charging a blackened wand.
-~
-The master spell binder snarls at you and attacks.
-~
-35 0 -500 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4989
-master maker~
-the golem maker~
-The golem maker is here chiseling some stone.
-~
-He's concentrating very hard on his work.
-~
-35 0 300 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4990
-golem granite~
-a granite golem~
-A granite golem stands here waiting to do its master's bidding.
-~
-It looks like a statue, until you see it shamble towards you.
-~
-34 0 300 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 30
--1 -1 3 16 0 0
-S
-
-~
-F
-
-~
-#4991
-golem bronze~
-a bronze golem~
-A bronze golem stands here shining in the light.
-~
-He looks rather dim witted.
-~
-2 0 350 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 30
--1 -1 0
-S
-
-~
-F
-
-~
-#4992
-golem flesh~
-a flesh golem~
-A flesh golem stands guard here.
-~
-It looks to be made of a mix match of different body parts, some don't
-even resemble anything human.
-~
-162 0 200 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 30
--1 -1 0
-S
-
-~
-F
-
-~
-#4993
-golem cloth~
-a cloth golem~
-A cloth golem wanders around here.
-~
-It looks like a bunch of old rags, quite surprising that it can actually
-walk.
-~
-2 0 350 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 30
--1 -1 3 0 0 133
-S
-
-~
-F
-
-~
-#4994
-golem adamantine~
-an adamantine golem~
-An adamantine golem stands here looking very dangerous.
-~
-It seems to be forged of dark metal.  It looks both incredibly strong,
-and durable, but somewhat un-intelligent.
-~
-34 0 350 A 2
-25 -4 -4 25d8+396 3d8+12
--1 5000 80000 30
--1 -1 3 112 0 0
-S
-
-~
-F
-
-~
-#4995
-golem clay~
-a clay golem~
-A clay golem stands guard here.
-~
-It's a pile of hardened mud.
-~
-2 0 200 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 30
--1 -1 0
-S
-
-~
-F
-
-~
-#4996
-master illusionist mage~
-the master of illusions~
-An enormous multi-colored three-headed dragon growls at you.
-~
-The image of an ugly dragon flickers slightly, and where the dragon was
-now stands a small harmless looking old man.
-~
-131 8 150 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4997
-necromancer master~
-the necromancer~
-The necromancer is here raising undead servants.
-~
-Attired all in black, the necromancer is tall and gangly, but still quite
-an imposing figure.  A dark cowl shrouds most of his face, but two
-blazing embers which must serve as eyes can be seen through the shadow.
-The necromancer shrieks some obscenities and orders his minions to
-attack.
-~
-35 8 -950 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4998
-skeleton undead~
-an animated skeleton~
-An animated skeleton screams silently and attacks.
-~
-It seems to feel no pain, and hacks at you ruthlessly.
-~
-34 0 -500 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 25
--1 -1 1
-S
-
-~
-F
-
-~
-#4999
-witch hag~
-an ugly witch~
-An ugly witch is here scrying out secrets.
-~
-She has no face at all, just blank skin, rather disturbing.  From about
-where her mouth should be, comes a disgusting giggling sound that makes
-your skin crawl with revulsion.
-~
-35 8 -450 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 -1 2
-P
-generic_mage
-S
-
-~
-F
-
-~
-#5000
-librarian mage~
-the Librarian~
-The Librarian has fallen asleep at his desk here.
-~
-He looks like a rather peaceful old man.
-~
-131 8 450 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
-4 4 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#5001
-apprentice~
-the master's apprentice~
-The master's apprentice leaps to halt your passage.
-~
-A powerful wizard in his own right, the apprentice of the master of
-balance has given up his station in the mage guild hierarchy in order to
-serve the great master in hopes of gleaning secrets one could never hope
-to uncover alone.
-~
-35 8 0 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#5002
-cat grey familiar~
-a grey cat~
-A grey cat is lounging lazily here
-~
-The grey cat cocks an ear towards you, sensing your scrutiny, then purrs
-contentedly.  It looks rather harmless, until you notice its very large
-claws.
-~
-34 32768 0 A 0
-10 11 11 10d8+41 1d8+6
--1 0 5000 13
--1 -1 2
-S
-
-~
-F
-
-~
-#5003
-master grey~
-the master of neutrality~
-The master of neutrality is here contemplating the balance of the universe.
-~
-He looks quite peaceful.
-~
-3 136 0 A 2
-30 -9 -9 30d8+588 3d8+17
-6000 110000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#5004
-apprentice black~
-a black robed apprentice~
-A black robed apprentice jumps from the shadows and attacks.
-~
-She bears a wicked looking scar down the side of her face, though once
-she must have been beautiful, now the scar combined with what seems to be
-a permanent scowl make her looks quite fearsome.
-~
-35 8 -750 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 2
-P
-generic_mage
-S
-
-~
-F
-
-~
-#5005
-cat black familiar~
-a black cat~
-A black cat with its fur up hisses at you
-~
-It looks both mean and dangerous, petting seems to be completely out of
-the question.
-~
-34 32768 -800 A 0
-10 11 11 10d8+41 1d8+6
--1 0 5000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#5006
-master black~
-the master of the black robes~
-The master of the black robes is here plotting vile deeds.
-~
-The master glares at you.
-~
-3 136 -1000 A 2
-30 -9 -9 30d8+588 3d8+17
-6000 110000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#5007
-apprentice white~
-a white robed apprentice~
-A white robed apprentice screams at your desecration of goodness.
-~
-He looks like a fanatic.  The apprentice screams "Thou art unworthy of
-this honor!".
-~
-35 8 750 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#5008
-cat white familiar~
-a white cat~
-A white cat is here preening its fur
-~
-It seems to be nothing more than a large ball of fluff with claws.
-~
-34 32768 800 A 0
-10 11 11 10d8+41 1d8+6
--1 0 5000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#5009
-master white~
-the master of goodness~
-The master of goodness is here frowning at your intrusion.
-~
-He looks like a self righteous bastard.
-~
-3 136 1000 A 2
-30 -9 -9 30d8+588 3d8+17
-6000 110000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#5010
-cat calico familiar~
-a calico cat~
-A large calico cat is here
-~
-It looks incredibly large for a cat, no doubt a giant of its species.  A
-beautiful jewel encrusted collar about its neck is its only adornments.
-~
-34 32768 800 A 1
-15 6 6 15d8+123 2d8+6
--1 0 30000 13
--1 -1 2
-S
-
-~
-F
-
-~
-#5011
-grand master~
-the grand master~
-The grand master of magic is sitting here
-~
-She looks quite comfortable on her emerald throne.  Amazingly young and 
-pretty for one of such stature in the mage guild, no doubt she has kept
-her youthful appearance through the use of strong magic.  The grand
-master pets her familiar and smiles at you in confidence.
-~
-3 136 0 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
-6 6 2
-P
-generic_mage
-S
-
-~
-F
-
-~
-#5012
-cityguard guard~
-a cityguard~
-A cityguard stands here.
-~
-A big, strong, helpful, trustworthy guard.
-~
-65 0 1000 A 1
-15 6 6 15d8+123 2d8+6
-3000 30000
--1 -1 1
-P
-cityguard
-S
-
-~
-F
-
-~
-#5013
-wolf~
-a wolf~
-A large, trained wolf is here.
-~
-The wolf looks like a strong, fearless fighter.
-~
-2 0 0 A 0
-5 16 16 20 1d8+1
--1 0 500 13
--1 -1 1
-S
-
-~
-F
-
-~
-#5014
-snake~
-the snake~
-A large dreadful snake.
-~
-It looks hungry.
-~
-34 0 -200 A 0
-2 19 19 2d5 1d4
--1 0 200 8
--1 -1 2
-P
-snake
-S
-
-~
-F
-
-~
-#5015
-kobold~
-the kobold~
-A ugly kobold.
-~
-It looks ugly.
-~
-100 32768 -100 A 0
-4 17 17 13 1d8+0
--1 800 400 45
--1 -1 1
-S
-
-~
-F
-
-~
-#5016
-warrior~
-the warrior~
-A tall dangerous warrior. He has more scars than anyone you have seen before.
-~
-Well he looks like a strong, brainless fighter.
-~
-39 0 -300 A 0
-8 13 13 8d8+19 1d8+4
-1600 3000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#5017
-guildguard high level mage jhanriil~
-Jhanriil~
-Jhanriil, the mage guildguard, sits at a desk quietly staring at you.
-~
-This man is well built for a member of a physically weak profession.  His
-eyes are a strange greenish color and seem to read your thoughts.  He
-looks like he could beat you in mortal combat, so imagine the arcane
-prowess at his command.
-~
-3 8 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
--1 -1 1
-P
-blocker guild down mage
-P
-generic_mage
-S
-
-~
-F
-
-~
-#OBJECTS
-#4950
-key intricate~
-an intricately carved key~
-an intricately carved key has been left here
-~
-~
-18 65 16385 0
-0 0 0 0
-1 10000 -1
-A
-24 -1
-#4951
-cloak brown~
-a brown cloak~
-a travel worn cloak has carelessly been left here
-~
-~
-9 0 5 0
-0 0 0 0
-5 2000 1750
-A
-17 -5
-A
-24 -1
-#4952
-chameleon poncho~
-a chameleon poncho~
-some multicolored cloth is on the ground here
-~
-~
-9 64 1025 0
-0 0 0 0
-4 15000 5000
-A
-35 5
-#4953
-boots worn~
-a pair of old boots~
-a pair of old boots is here, they look very comfortable
-~
-~
-9 64 65 0
-12 12 0 0
-2 3500 900
-A
-14 15
-#4954
-ring seashell~
-a seashell ring~
-a small seashell has been left here
-~
-~
-9 64 3 0
-0 0 0 0
-2 6500 1100
-A
-29 2048
-#4955
-backpack leather~
-a leather backpack~
-a leather backpack is here
-~
-~
-15 0 131073 0
-750 0 -1 0
-9 750 50
-#4956
-scroll blue~
-a scroll written on blue paper~
-a blue scroll has been left here
-~
-~
-2 64 1 0
-50 24 -1 -1
-5 20000 15000
-#4957
-staff black~
-a black staff~
-a black staff is leaning against the wall here
-~
-~
-4 64 16385 0
-18 2 2 2
-5 500 50
-#4958
-flute golden~
-a golden flute~
-a golden flute has been left here
-~
-~
-4 96 16385 0
-22 5 5 3
-4 15000 5000
-#4959
-figurine monsum~
-a small figurine~
-a small figurine in here
-~
-~
-4 64 16385 0
-21 6 6 26
-4 6000 3650
-#4960
-cowl dark~
-a dark cowl~
-a dark cowl is here
-~
-~
-9 64 5 2147483648
-0 0 0 0
-5 4200 2400
-A
-17 -8
-A
-24 -2
-#4961
-wand ashen~
-an ashen wand~
-an ashen wand is here
-~
-~
-3 0 16385 2147483648
-20 4 4 63
-4 3000 1600
-#4962
-robe grey~
-a grey robe~
-a pile of grey cloth has been left here
-~
-~
-15 64 1025 3221225472
-50 0 -1 0
-8 5000 1750
-A
-17 -9
-A
-24 -1
-#4963
-cloak grey~
-a long grey cloak~
-a pile of grey cloth has been left here
-~
-~
-9 64 5 3221225472
-0 0 0 0
-7 12000 12000
-A
-17 -12
-A
-24 -3
-#4964
-bracelet silver~
-a glinting silver bracelet~
-a glinting hoop of silvery metal is here
-~
-~
-9 64 4097 0
-0 0 0 0
-5 5000 1500
-A
-17 -5
-#4965
-staff~
-an iron shod staff~
-a grey piece of wood has been left here
-~
-~
-5 64 8193 0
-0 2 7 0
-7 9000 6000
-A
-18 3
-#4966
-minor ward~
-a ward minor~
-a small clear cube is sitting here
-~
-~
-9 65 16385 0
-0 0 0 0
-5 5000 2000
-A
-17 -5
-#4967
-robe black~
-a black robe~
-a pile of black cloth is on the ground here
-~
-~
-15 64 1025 2684354560
-50 0 -1 0
-8 5000 2750
-A
-17 -9
-A
-24 -2
-#4968
-bracelet onyx~
-an onyx bracelet~
-a hoop of black onyx is here
-~
-~
-9 64 4097 0
-0 0 0 0
-6 8500 4850
-A
-19 2
-#4969
-cloak black dark~
-a dark black cloak~
-a pile of black cloth is on the ground here
-~
-~
-9 64 5 2684354560
-0 0 0 0
-8 9000 5950
-A
-17 -12
-A
-24 -2
-#4970
-shard black obsidian~
-a sharp shard of obsidian~
-An obsidian shard of glass is here, looks like a potential weapon.
-~
-~
-5 0 8193 2147483648
-0 2 7 1
-8 12000 6000
-A
-19 3
-#4971
-robe white~
-a white robe~
-a pile of white cloth is on the ground here
-~
-~
-15 64 1025 1610612736
-50 0 -1 0
-7 7500 3750
-A
-17 -9
-A
-24 -2
-#4972
-bracelet white gold~
-a white gold bracelet~
-a hoop of silvery metal is here
-~
-~
-9 64 4097 0
-0 0 0 0
-5 5000 3000
-A
-18 2
-#4973
-cloak white~
-a white cloak~
-a pile of white cloth is on the ground here
-~
-~
-9 320 5 1610612736
-0 0 0 0
-7 9000 5500
-A
-17 -12
-A
-24 -2
-#4974
-ivory dagger~
-an ivory hilted dagger~
-an ivory hilted dagger has been left here
-~
-~
-5 320 24577 1073741824
-0 2 6 11
-8 12000 7500
-A
-18 1
-A
-19 2
-#4975
-collar spiked~
-a spiked collar~
-a small spiked collar is here
-~
-~
-9 64 5 0
-0 0 0 0
-9 100 10
-#4976
-emerald ring~
-a small emerald ring~
-a small ring with a green gemstone is here
-~
-~
-9 64 3 0
-0 0 0 0
-5 50000 10000
-A
-12 20
-#4977
-ward major~
-a ward major~
-a large clear crystal cube is here
-~
-~
-9 65 16385 0
-0 0 0 0
-6 20000 8000
-A
-17 -10
-A
-24 -2
-#4978
-ebony kris~
-the ebony kris~
-a wavy bladed knife made of ebony is here
-~
-~
-5 33554496 8193 0
-0 3 4 11
-9 160000 160000
-A
-40 1
-A
-30 25
-#4979
-green scale shirt~
-a tight fitting green dragon scale shirt~
-some green dragon scale which have been sewn together are here
-~
-~
-9 64 9 0
-8 0 0 0
-9 10000 1000
-A
-2 3
-A
-17 -5
-#4980
-bread~
-a loaf of bread~
-A loaf of bread has been left here.
-~
-~
-19 0 1 0
-12 0 0 0
-1 10 5
-#4981
-scroll identify~
-a scroll of identify~
-A scroll has carelessly been left here.
-~
-~
-2 64 16385 0
-12 53 -1 -1
-1 2000 950
-#4982
-potion detect inv yellow~
-a yellow potion~
-A small yellow potion has carelessly been left here.
-~
-~
-10 64 16385 0
-12 19 -1 -1
-1 600 350
-#4983
-wand invisibility~
-a wand of invisibility~
-A wand has carelessly been left here.
-~
-~
-3 64 16385 0
-6 25 25 29
-2 9500 4000
-#4984
-tea cup~
-a cup~
-A cup has been set here.
-~
-~
-17 0 1 0
-8 8 11 0
-1 5 1
-#4985
-water barrel~
-the barrel~
-A water barrel has been left here.
-~
-~
-17 0 1 0
-50 50 0 0
-65 60 20
-#4986
-key old~
-an old key~
-an old key is here
-~
-~
-18 0 1 0
-0 0 0 0
-1 1 -1
-#4987
-white ivory key~
-an ivory white key~
-A small key made from the purest of white ivory is here.
-~
-an ivory white key~
-18 0 1 0
-0 0 0 0
-1 0 -1
-#4988
-obsidian black key~
-an obsidian key~
-A key made from flawlessly black obsidian is here.
-~
-an obsidian key~
-18 0 1 0
-0 0 0 0
-1 0 -1
-#4989
-grey metal key~
-a metallic grey key~
-A perfectly grey metal key lies here.
-~
-a grey key~
-18 0 1 0
-0 0 0 0
-1 0 -1
+4981
+4982
+4983
+0
+0
+2.5
+0.3
+2
+3
+4
+10
+0
+%s Say again?~
+%s You don't have it!~
+%s Sorry, I'm not a fence.~
+%s Do I look rich to you?~
+%s Get some money, and try again.~
+%s Such a bargain at only %d.~
+%s I can spring for %d for it.~
+0
+1
+4956
+0
+4969
+0
+28
+0
+0
 #ZONE
 #550
 Tower of Sorcerery~
@@ -5263,7 +5322,7 @@ M 0     5003     1     5104    Neutral Guildmaster
 E 1     4963     0     3    wear cloak
 E 2     4965     0     16    wield staff
 E 3     4966     0     17    hold ward
-G 4	4989	 1	     give grey key
+G 4     4989     1          give grey key
 D 0     5110     1     1
 D 0     5111     3     1
 M 0     5004     1     5111    Evil Apprentice
@@ -5274,7 +5333,7 @@ M 0     5006     1     5114    Evil Guildmaster
 E 1     4969     0     3    wear cloak
 E 2     4970     0     16    wield shard
 E 3     4966     0     17    hold ward
-G 4 	4988	 1	     give black key
+G 4     4988     1          give black key
 D 0     5116     3     1
 D 0     5117     1     1
 M 0     5007     1     5117    Good Apprentice
@@ -5285,7 +5344,7 @@ M 0     5009     1     5118    Good Guildmaster
 E 1     4973     0     3    wear cloak
 E 2     4974     0     16    wield dagger
 E 3     4966     0     17    hold ward
-G 4	4987	 1 	     give white key
+G 4     4987     1          give white key
 D 0     5122     0     1
 D 0     5123     0     1
 D 0     5123     2     1
@@ -5316,62 +5375,3 @@ M 0     4951     1     5136    - mage guildmaster
 M 0     5017     1     5135    - mage guildguard
 M 0     4952     1     4954    - mage guardian
 S
-#SHOPS
-#4955
-4980
-4984
-4985
-0
-0
-2.1
-0.5
-0
-0
-0
-0
-0
-%s Haven't got that in stock.~
-%s You can't sell what you don't have.~
-%s Sorry, I'm not a fence.~
-%s I'd love it, if I just weren't broke.~
-%s Come back when you aren't broke.~
-%s Here!  Take it!~
-%s I'll give you %d for it.~
-0
-1
-4955
-0
-4968
-17
-19
-0
-0
-#4956
-4981
-4982
-4983
-0
-0
-2.5
-0.3
-2
-3
-4
-10
-0
-%s Say again?~
-%s You don't have it!~
-%s Sorry, I'm not a fence.~
-%s Do I look rich to you?~
-%s Get some money, and try again.~
-%s Such a bargain at only %d.~
-%s I can spring for %d for it.~
-0
-1
-4956
-0
-4969
-0
-28
-0
-0

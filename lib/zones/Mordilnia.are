@@ -194,7 +194,7 @@ undiscovered bewilderment.
 3 8 1000 L 1
 20 4 4 320 3d3+12
 4000 55000
--1 -1 1
+-1 -1 4 0 2048 0
 Emilither says "Hrm...healing potions require belladonna, no?".
 ~
 Off in the distance, someone babbles random confusions.
@@ -219,7 +219,7 @@ He looks like a fink.
 6 0 900 A 1
 23 1 2 424 3d3+14
 4600 70000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 S
@@ -238,7 +238,7 @@ A tall, brooding man.  He looks around, then smiles at you.
 6 0 900 A 1
 23 1 2 424 3d3+14
 4600 70000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 S
@@ -259,7 +259,7 @@ at you, inspecting your manner.
 7 0 900 A 1
 23 1 2 424 3d3+14
 4600 70000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 generic_warrior
 P
@@ -510,7 +510,7 @@ obscured by an ornate red eye patch.
 3 0 900 A 1
 23 1 2 424 3d3+14
 4600 70000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 generic_warrior
 P

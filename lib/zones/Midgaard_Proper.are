@@ -67,7 +67,7 @@ floor.  All the more disturbing because the floor occasionally answers.
 3 8 1000 A 4
 50 -20 -20 50d8+1721 5d8+28
 10000 500000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -89,7 +89,7 @@ body.
 3 0 900 A 4
 50 -20 -20 50d8+1721 5d8+28
 10000 500000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 S
@@ -109,7 +109,7 @@ shoulders.
 3 0 900 A 4
 50 -20 -20 50d8+1721 5d8+28
 10000 500000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 S
@@ -128,7 +128,7 @@ A young weaponsmith, who still has lots to learn.
 3 0 900 A 4
 50 -20 -20 50d8+1721 5d8+28
 10000 500000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -150,7 +150,7 @@ than you have ever seen.
 3 0 900 A 4
 50 -20 -20 50d8+1721 5d8+28
 10000 500000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -192,7 +192,7 @@ This captain has eaten more sharks than you have killed peas.
 3 0 900 A 3
 35 -14 -14 35d8+816 4d8+17
 7000 160000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 S
@@ -395,7 +395,7 @@ right price.
 3 0 800 A 4
 50 -20 -20 50d8+1721 5d8+28
 10000 500000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 generic_ranger
 P
@@ -416,7 +416,7 @@ A tired looking bartender who hates trouble in his bar.
 3 0 900 A 2
 25 -4 -4 25d8+396 3d8+12
 5000 80000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -438,7 +438,7 @@ peaceful life as a waiter.
 3 8 600 A 1
 20 1 1 20d8+241 2d8+11
 4000 55000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -459,7 +459,7 @@ A waiter who seems to have reached contact with his God.
 3 0 600 A 1
 20 1 1 20d8+241 2d8+11
 4000 55000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -480,7 +480,7 @@ A waiter who knows where all his costumers has their money.
 3 0 600 A 1
 20 1 1 20d8+241 2d8+11
 4000 55000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -502,7 +502,7 @@ firebreathers.
 3 0 600 A 1
 20 1 1 20d8+241 2d8+11
 4000 55000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -524,7 +524,7 @@ don't mess with him or else he'll get upset.
 3 0 600 A 2
 25 -4 -4 25d8+396 3d8+12
 5000 80000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 S

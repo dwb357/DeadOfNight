@@ -1,3 +1,435 @@
+#MOBILES
+#10843
+spunky~
+spunky~
+Spunky, the Leah's energetic pup.
+~
+An absolutely adorable little pup fidgets here, tail wagging vigorously! 
+He looks up at you with these sweet puppy eyes and whines trying to get
+your attention.  He has a bright neon collar around his neck with a small
+metal heart hanging from it.  On the front it reads "SPUNKY" when you
+turn it over you see "for my dearest love Lavendar" scrawled in fine
+print.
+~
+1 294912 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 13
+7 7 1
+S
+
+~
+F
+
+~
+#10844
+seagull~
+a small seagull~
+A small seagull scavenges the beach in search of food.
+~
+A small seagull bobs her head as she makes her way up the beach, she's
+probably heading toward 1 of the many bird feeders around the Leah house.
+~
+4 2048 0 A 0
+6 15 15 6d8+2 1d8+2
+-1 0 0 10
+7 7 2
+S
+
+~
+F
+
+~
+#10845
+kazul~
+Kazul~
+A seagull looks intently your way.
+~
+A rather large seagull looks you over.  His eyes gleam with intelligence,
+he's looking for Lavendar.  This is her seagull.  Since the Leah's moved
+into the house here he's never been far away, and visits Lav every chance
+he gets.  He has become thought of as another member of the family.
+~
+4 262144 0 A 4
+45 -20 -20 45d12+1383 8d8+32
+-1 0 0 10
+7 7 1
+S
+chirps contently
+~
+F
+
+~
+#10846
+caretaker~
+the caretaker~
+An old man with a kind smile.
+~
+The Leah's caretaker... a trustworthy old man that is always busy helping
+with the upkeep up the property.
+~
+4 262144 1000 A 3
+35 -14 -14 35d8+816 4d8+17
+8261 0
+7 7 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#10847
+oreo~
+Oreo~
+A young, adorable & cute, puppy named Oreo is here playing.
+~
+She is black with golden brown streaks on her legs with a some white
+speckles.  She is Lavendar's guard and companion. She looks right at you,
+and you can almost swear she just smiled at you. :)
+~
+4 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 13
+7 7 2
+S
+Ruff Ruff!
+~
+F
+You hear a dog barking in the distance.
+~
+#10848
+jacque gourmet chef~
+Gourmet Chef~
+Jacque, The Gourmet Chef is here preparing a feast! 
+~
+He's stirring a pot. He sees you and says, "Here have some!".
+~
+2 262152 200 A 4
+50 -20 -20 50d8+1721 5d8+28
+6795 0
+7 7 4 0 2048 0
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#10849
+housekeeper ~
+Housekeeper~
+A housekeeper is here cleaning up the room.
+~
+A young maiden wearing a cotton dress, she seems devoted to her work.
+~
+4 32776 400 A 3
+40 -19 -19 40d8+1081 4d8+22
+3525 0
+7 7 2
+P
+receptionist
+S
+
+~
+F
+
+~
+#10850
+mary~
+Mary~
+Mary, a old lady is here rocking on a chair.
+~
+She looks tired. But she manages to smile at you.
+~
+1216 0 500 A 4
+50 -20 -20 50d8+1721 5d8+28
+6850 0
+5 5 2
+S
+
+~
+F
+
+~
+#10851
+al~
+Al~
+Al, a nice old man is here trying to fix something.
+~
+He's trying to repair a item, he sees you and waves hello. 
+~
+68 0 400 A 6
+70 -20 -20 70d8+3439 7d8+39
+2525 0
+7 7 1
+P
+RepairGuy
+S
+
+~
+F
+
+~
+#10852
+buttercup~
+Buttercup~
+Buttercup, Lavendar's prize-winning white horse.
+~
+She has a silky white mane coat.
+~
+2097152 0 200 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#10853
+bud~
+Bud~
+Bud, Menion's horse is here watching over buttercup.
+~
+He's has a black mane. 
+~
+2162688 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#10843
+spunky's collar~
+a thick nylon collar~
+Spunky's bright neon collar!
+as you turn it in your hand.
+~
+a think nylon collar~
+9 64 5 0
+7 0 0 0
+1 25000 1000
+A
+40 5
+L
+50
+#10844
+feeder~
+a feeder~
+A large bird feeder sits here.
+~
+use~
+15 67108867 1 0
+200 0 0 0
+100 40000 10000
+#10845
+bird seed~
+some bird seed~
+Some bird seed has been tossed here.
+~
+use~
+19 0 0 0
+1 0 0 0
+1 50 10
+#10846
+grill~
+a large grill~
+A large grill sits here putting you in the mood for a cookout!
+~
+use~
+15 5 1 0
+80 0 0 0
+250 65000 5000
+#10847
+a large chest~
+a chest full of diving equipment~
+A large wooden chest contains some diving equipment.
+~
+use~
+15 16 1 0
+75 0 0 0
+50 5000 100
+#10848
+cabinet~
+a  cabinet~
+A decent size cabinet holds drinks of every variety.
+~
+use~
+15 0 0 0
+240 0 0 0
+250 0 0
+L
+40
+#10849
+leah mailbox~
+the Leah's mailbox~
+A large mailbox sits here awaiting letters.
+~
+use~
+15 134217799 0 0
+300 0 0 0
+250 15000 1000
+#10850
+diving goggles~
+a pair of goggles~
+A pair of goggles and snorkle rests here.
+~
+use~
+9 0 524289 0
+0 0 0 0
+2 5000 10000
+A
+29 0
+L
+35
+#10851
+white swing~
+a white swing~
+A white-wooden swing hangs here, with some fluffy, white pillows lying on it.
+~
+use~
+12 0 0 0
+0 0 0 0
+100 25000 0
+L
+45
+#10852
+a white birdcage~
+a birdcage~
+A white birdcage hangs here, with a blue robin chirping happily inside.
+~
+use~
+15 0 0 0
+10 0 0 0
+25 0 0
+L
+35
+#10853
+a leather journal~
+a  journal~
+A Small Leather Journal lies here tied shut with a soft-purple ribbon.
+~
+use~
+12 0 0 0
+0 0 0 0
+2 0 0
+E
+journal~
+Its a Journal of poems...
+It says: 
+To Menion,
+From Lavendar~
+P
+board
+L
+70
+#10854
+red rose ~
+a red rose~
+A single Red Rose lies here, taken from Lavendar's Garden.
+~
+use~
+12 0 16385 0
+0 0 0 0
+2 10000 0
+A
+13 10
+L
+70
+#10855
+wine~
+a bottle of wine~
+A sparkling bottle, of the finest most expensive wine in all of Pancea. 
+~
+use~
+17 0 1 0
+20 2 0 0
+2 2500 0
+L
+10
+#10856
+leah crystal glass key~
+a crystal glass key~
+A key, made of crystal glass, with M & L engraved on it lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 0 0
+L
+65
+#10857
+odie cookie jar~
+a cookie jar~
+A odie shaped, cookie jar sits here filled to the top with sweets.
+~
+use~
+15 0 16385 0
+50 0 0 0
+10 1000 0
+L
+20
+#10858
+fudge brownie~
+a fudge brownie~
+A home made brownie from Lavendar's kitchen lies here. 
+~
+use~
+19 0 1 0
+4 0 0 0
+1 100 0
+L
+15
+#10859
+apple pie~
+a apple pie~
+A piece of Jaque's Famous Apple Pie lies here.
+~
+use~
+19 0 1 0
+6 0 0 0
+2 1800 0
+L
+15
+#10860
+a cookie~
+a chocolate chip cookie~
+A chocolate chip cookie lies here. 
+~
+use~
+19 0 1 0
+5 0 0 0
+1 50 0
+L
+10
+#10861
+perfume~
+a bottle of perfume~
+A bottle of Lavendar's favorite & finest perfume lays on the counter.
+~
+use~
+8 0 1 0
+0 0 0 0
+3 50000 0
+#10862
+garfield cookie jar~
+a cookie jar~
+A garfield shaped, cookie jar sits here filled to the top with sweets.
+~
+use~
+15 0 16385 0
+250 0 0 0
+10 75000 0
+L
+20
 #ROOMS
 #10843
 A wooded path~
@@ -430,438 +862,36 @@ D4
 inside the gazebo~
 9 0 10850
 S
-#MOBILES
-#10843
-spunky~
-spunky~
-Spunky, the Leah's energetic pup.
-~
-An absolutely adorable little pup fidgets here, tail wagging vigorously! 
-He looks up at you with these sweet puppy eyes and whines trying to get
-your attention.  He has a bright neon collar around his neck with a small
-metal heart hanging from it.  On the front it reads "SPUNKY" when you
-turn it over you see "for my dearest love Lavendar" scrawled in fine
-print.
-~
-1 294912 0 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 0 0 13
-7 7 1
-S
-
-~
-F
-
-~
-#10844
-seagull~
-a small seagull~
-A small seagull scavenges the beach in search of food.
-~
-A small seagull bobs her head as she makes her way up the beach, she's
-probably heading toward 1 of the many bird feeders around the Leah house.
-~
-4 2048 0 A 0
-6 15 15 6d8+2 1d8+2
--1 0 0 10
-7 7 2
-S
-
-~
-F
-
-~
-#10845
-kazul~
-Kazul~
-A seagull looks intently your way.
-~
-A rather large seagull looks you over.  His eyes gleam with intelligence,
-he's looking for Lavendar.  This is her seagull.  Since the Leah's moved
-into the house here he's never been far away, and visits Lav every chance
-he gets.  He has become thought of as another member of the family.
-~
-4 262144 0 A 4
-45 -20 -20 45d12+1383 8d8+32
--1 0 0 10
-7 7 1
-S
-chirps contently
-~
-F
-
-~
-#10846
-caretaker~
-the caretaker~
-An old man with a kind smile.
-~
-The Leah's caretaker... a trustworthy old man that is always busy helping
-with the upkeep up the property.
-~
-4 262144 1000 A 3
-35 -14 -14 35d8+816 4d8+17
-8261 0
-7 7 1
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#10847
-oreo~
-Oreo~
-A young, adorable & cute, puppy named Oreo is here playing.
-~
-She is black with golden brown streaks on her legs with a some white
-speckles.  She is Lavendar's guard and companion. She looks right at you,
-and you can almost swear she just smiled at you. :)
-~
-4 0 0 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 0 13
-7 7 2
-S
-Ruff Ruff!
-~
-F
-You hear a dog barking in the distance.
-~
+#SHOPS
 #10848
-jacque gourmet chef~
-Gourmet Chef~
-Jacque, The Gourmet Chef is here preparing a feast! 
-~
-He's stirring a pot. He sees you and says, "Here have some!".
-~
-2 262152 200 A 4
-50 -20 -20 50d8+1721 5d8+28
-6795 0
-7 7 1
-P
-shop_keeper
-S
-
-~
-F
-
-~
-#10849
-housekeeper ~
-Housekeeper~
-A housekeeper is here cleaning up the room.
-~
-A young maiden wearing a cotton dress, she seems devoted to her work.
-~
-4 32776 400 A 3
-40 -19 -19 40d8+1081 4d8+22
-3525 0
-7 7 2
-P
-receptionist
-S
-
-~
-F
-
-~
-#10850
-mary~
-Mary~
-Mary, a old lady is here rocking on a chair.
-~
-She looks tired. But she manages to smile at you.
-~
-1216 0 500 A 4
-50 -20 -20 50d8+1721 5d8+28
-6850 0
-5 5 2
-S
-
-~
-F
-
-~
-#10851
-al~
-Al~
-Al, a nice old man is here trying to fix something.
-~
-He's trying to repair a item, he sees you and waves hello. 
-~
-68 0 400 A 6
-70 -20 -20 70d8+3439 7d8+39
-2525 0
-7 7 1
-P
-RepairGuy
-S
-
-~
-F
-
-~
-#10852
-buttercup~
-Buttercup~
-Buttercup, Lavendar's prize-winning white horse.
-~
-She has a silky white mane coat.
-~
-2097152 0 200 A 5
-60 -20 -20 60d8+2507 6d8+33
--1 0 0 14
-7 7 2
-S
-
-~
-F
-
-~
-#10853
-bud~
-Bud~
-Bud, Menion's horse is here watching over buttercup.
-~
-He's has a black mane. 
-~
-2162688 0 0 A 5
-60 -20 -20 60d8+2507 6d8+33
--1 0 0 14
-7 7 1
-S
-
-~
-F
-
-~
-#OBJECTS
-#10843
-spunky's collar~
-a thick nylon collar~
-Spunky's bright neon collar!
-as you turn it in your hand.
-~
-a think nylon collar~
-9 64 5 0
-7 0 0 0
-1 25000 1000
-A
-40 5
-L
-50
-#10844
-feeder~
-a feeder~
-A large bird feeder sits here.
-~
-use~
-15 67108867 1 0
-200 0 0 0
-100 40000 10000
-#10845
-bird seed~
-some bird seed~
-Some bird seed has been tossed here.
-~
-use~
-19 0 0 0
-1 0 0 0
-1 50 10
-#10846
-grill~
-a large grill~
-A large grill sits here putting you in the mood for a cookout!
-~
-use~
-15 5 1 0
-80 0 0 0
-250 65000 5000
-#10847
-a large chest~
-a chest full of diving equipment~
-A large wooden chest contains some diving equipment.
-~
-use~
-15 16 1 0
-75 0 0 0
-50 5000 100
-#10848
-cabinet~
-a  cabinet~
-A decent size cabinet holds drinks of every variety.
-~
-use~
-15 0 0 0
-240 0 0 0
-250 0 0
-L
-40
-#10849
-leah mailbox~
-the Leah's mailbox~
-A large mailbox sits here awaiting letters.
-~
-use~
-15 134217799 0 0
-300 0 0 0
-250 15000 1000
-#10850
-diving goggles~
-a pair of goggles~
-A pair of goggles and snorkle rests here.
-~
-use~
-9 0 524289 0
-0 0 0 0
-2 5000 10000
-A
-29 0
-L
-35
-#10851
-white swing~
-a white swing~
-A white-wooden swing hangs here, with some fluffy, white pillows lying on it.
-~
-use~
-12 0 0 0
-0 0 0 0
-100 25000 0
-L
-45
-#10852
-a white birdcage~
-a birdcage~
-A white birdcage hangs here, with a blue robin chirping happily inside.
-~
-use~
-15 0 0 0
-10 0 0 0
-25 0 0
-L
-35
-#10853
-a leather journal~
-a  journal~
-A Small Leather Journal lies here tied shut with a soft-purple ribbon.
-~
-use~
-12 0 0 0
-0 0 0 0
-2 0 0
-E
-journal~
-Its a Journal of poems...
-It says: 
-To Menion,
-From Lavendar~
-P
-board
-L
-70
-#10854
-red rose ~
-a red rose~
-A single Red Rose lies here, taken from Lavendar's Garden.
-~
-use~
-12 0 16385 0
-0 0 0 0
-2 10000 0
-A
-13 10
-L
-70
-#10855
-wine~
-a bottle of wine~
-A sparkling bottle, of the finest most expensive wine in all of Pancea. 
-~
-use~
-17 0 1 0
-20 2 0 0
-2 2500 0
-L
-10
-#10856
-leah crystal glass key~
-a crystal glass key~
-A key, made of crystal glass, with M & L engraved on it lies here.
-~
-use~
-18 0 1 0
-0 0 0 0
-1 0 0
-L
-65
-#10857
-odie cookie jar~
-a cookie jar~
-A odie shaped, cookie jar sits here filled to the top with sweets.
-~
-use~
-15 0 16385 0
-50 0 0 0
-10 1000 0
-L
-20
-#10858
-fudge brownie~
-a fudge brownie~
-A home made brownie from Lavendar's kitchen lies here. 
-~
-use~
-19 0 1 0
-4 0 0 0
-1 100 0
-L
+10859
+10860
+10858
+10855
+10862
+0.25
+2
+19
+17
 15
-#10859
-apple pie~
-a apple pie~
-A piece of Jaque's Famous Apple Pie lies here.
-~
-use~
-19 0 1 0
-6 0 0 0
-2 1800 0
-L
-15
-#10860
-a cookie~
-a chocolate chip cookie~
-A chocolate chip cookie lies here. 
-~
-use~
-19 0 1 0
-5 0 0 0
-1 50 0
-L
-10
-#10861
-perfume~
-a bottle of perfume~
-A bottle of Lavendar's favorite & finest perfume lays on the counter.
-~
-use~
-8 0 1 0
-0 0 0 0
-3 50000 0
-#10862
-garfield cookie jar~
-a cookie jar~
-A garfield shaped, cookie jar sits here filled to the top with sweets.
-~
-use~
-15 0 16385 0
-250 0 0 0
-10 75000 0
-L
-20
+0
+0
+all out of that, try back later!~
+I'm sorry it sounds nice, but you don't seem to have one of those~
+I don't buy that kinda stuff~
+your a little short on money~
+sorry I'm a little broke now~
+enjoy!~
+thank you it's just what I was looking for!~
+1
+1
+10848
+0
+10862
+0
+0
+0
+0
 #ZONE
 #10843
 Leah house~
@@ -904,33 +934,3 @@ M 0     10847     1     10861    oreo!:)
 D 0     10844     0     1    Close the gate
 D 0     10845     2     1    Close the gate
 S
-#SHOPS
-#10848
-10859
-10860
-10858
-10855
-10862
-0.25
-2
-19
-17
-15
-0
-0
-all out of that, try back later!~
-I'm sorry it sounds nice, but you don't seem to have one of those~
-I don't buy that kinda stuff~
-your a little short on money~
-sorry I'm a little broke now~
-enjoy!~
-thank you it's just what I was looking for!~
-1
-1
-10848
-0
-10862
-0
-0
-0
-0

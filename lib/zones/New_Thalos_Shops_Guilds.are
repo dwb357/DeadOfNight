@@ -134,7 +134,7 @@ You see a large man in a white apron covered in flour from head to toe.
 3 0 100 A 1
 25 0 0 500 3d3+15
 5000 80000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -155,7 +155,7 @@ You see a half-elf sitting on a stool behind his counter.
 3 0 100 A 1
 25 0 0 500 3d3+15
 -1 5000 80000 1
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -177,7 +177,7 @@ new wardrobe.
 3 0 0 A 1
 25 0 0 500 3d3+15
 5000 80000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -198,7 +198,7 @@ A tall slender elf stands before you smiling broadly.
 3 0 0 A 1
 25 0 0 500 3d3+15
 -1 5000 80000 1
--1 -1 2
+-1 -1 5 0 2048 0
 P
 shop_keeper
 P
@@ -220,7 +220,7 @@ carelessly into the air.
 3 32768 0 A 1
 25 0 0 500 3d3+15
 -1 5000 80000 2
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -242,7 +242,7 @@ his cold stare and place your order.
 3 0 0 A 1
 25 0 0 500 3d3+15
 5000 80000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -263,7 +263,7 @@ You see a small dwarf with a large hump on his left shoulder.
 3 32768 0 A 1
 25 0 0 500 3d3+15
 -1 5000 80000 2
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -641,7 +641,7 @@ beams a smile at you through his beard as you walk in.
 3 0 0 A 1
 25 0 0 500 3d3+15
 5000 80000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -663,7 +663,7 @@ a break from his sweltering work to bid you welcome.
 3 0 0 A 1
 25 0 0 500 3d3+15
 5000 80000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -862,7 +862,7 @@ match her outfit.
 3 0 0 A 1
 25 0 0 500 3d3+15
 5000 80000
--1 -1 2
+-1 -1 5 0 2048 0
 P
 shop_keeper
 P
@@ -883,7 +883,7 @@ You see a powerful but slightly insane mage.
 3 0 0 A 1
 20 4 4 320 3d3+12
 4000 55000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -924,7 +924,7 @@ or another.
 3 0 -500 A 1
 25 0 0 500 3d3+15
 5000 80000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P
@@ -946,7 +946,7 @@ some sucker, um, customer to walk in his store.
 3 0 -500 A 1
 25 0 0 500 3d3+15
 5000 80000
--1 -1 1
+-1 -1 4 0 2048 0
 P
 shop_keeper
 P

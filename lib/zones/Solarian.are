@@ -55,7 +55,7 @@ about him, you feel it best if you didn't cause much of a scene tonight.
 2 0 1000 A 4
 50 -20 -20 50d8+1721 5d8+28
 10000 0
-7 7 1
+7 7 4 0 2048 0
 P
 shop_keeper
 P
@@ -144,7 +144,7 @@ You can almost see him counting his inventory.
 74 0 1000 A 1
 20 1 1 20d8+241 2d8+11
 -1 1250 25000 1
-7 7 1
+7 7 4 0 2048 0
 P
 generic_mage
 P
