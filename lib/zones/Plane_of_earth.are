@@ -1,6 +1,6 @@
 #MOBILES
 #17025
-crystal spider earth~
+crystal spider~
 a crystal spider~
 An enormous spider made entirely of crystal is standing here
 ~
@@ -22,7 +22,7 @@ F
 
 ~
 #17026
-crystal spider earth small~
+crystal spider small~
 a small crystal spider~
 A fairly large spider that looks like glass is standing here
 ~
@@ -41,7 +41,7 @@ F
 
 ~
 #17027
-xorn earth angry~
+xorn angry~
 a small, angry xorn~
 A small, angry xorn glares at you.
 ~
@@ -63,7 +63,7 @@ F
 
 ~
 #17028
-pech earth man~
+pech man~
 an odd dwarf-like man~
 A small, dirty little man curses you in an incomprehensible language.
 ~
@@ -82,7 +82,7 @@ F
 
 ~
 #17029
-rockbiter earth~
+rockbiter rock stone~
 a big stone critter~
 A big, vaguely humanoid stone stands here grinding its teeth
 ~
@@ -104,7 +104,7 @@ F
 
 ~
 #17030
-animated boulder earth~
+animated boulder~
 a big animated boulder~
 A huge boulder rolls around, squashing anything smaller that's in its path.
 ~
@@ -2203,7 +2203,7 @@ S
 ~
 #ZONE
 #17025
-Elemental Plane of Earth~
+Plane of Earth~
 17149 60 2
 * AUTHOR: Odo pfinsjj@yahoo.com
 *                      Crystal Spiders*******************************************************

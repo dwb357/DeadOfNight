@@ -221,7 +221,7 @@ F
 
 ~
 #9510
-pirate assistant young~
+pirate assistant young man~
 a young pirate~
 A young man runs around here, helping the cook.
 ~
@@ -1572,11 +1572,6 @@ D1
 ~
 1 0 9502
 E
-sign~
-My first is in catch, but not in cache.
-My second in runt, and also in rash
-~
-E
 lamp shuttered~
   This lantern has a cover, which allows it to be opened and closed in
 inclement weather.  It is currently mounted on a chain attached to the
@@ -1700,7 +1695,7 @@ D5
 
 ~
 trapdoor wooden~
-9 0 9510
+41 0 9510
 E
 conch shell~
   The conch shell bears some spiraling lines of inscribed markings.
@@ -1708,6 +1703,11 @@ conch shell~
 E
 inscription markings ~
   It reads, "Pirates' treasure opens many doors."
+~
+E
+statue~
+  The statue is very well-made, but the conch shell is really what draws
+the eye.  Especially the markings spiraling along its surface.
 ~
 P
 password -reclose=20 down say "treasure" The trapdoor swings silently open.
@@ -1724,12 +1724,12 @@ with some force straight into a rock face.  A veil of thin smoke drifts
 lazily through the air, accompanied by the smell of food evolving.  A
 sign has been crudely nailed to the wall.
 ~
-0 8 0
+0 520 0
 D4
 
 ~
 trapdoor wooden~
-9 0 9509
+41 0 9509
 D2
 ~
 ~
@@ -1757,7 +1757,7 @@ wall, a variety of signs pilfered from random places hang, warning of
 side of the door a large pile of empty flagons and bottles is heaped,
 seeping different colored liquid onto the sand.
 ~
-0 8 0
+0 520 0
 D0
 
 ~
@@ -1777,7 +1777,7 @@ on the floor, half-eaten away by dripping grog.  To the north a large
 door bars the way, while to the south the tunnel opens up into a brightly
 lit cavern.
 ~
-0 8 0
+0 520 0
 D0
 
 ~
@@ -1801,7 +1801,7 @@ lies behind it.  To the west and south, two corridors lead off, the sign
 above the western tunnel is marked 'Pryvat', while the southern is
 labeled, 'SlePE Rums'.
 ~
-0 8 0
+0 520 0
 D0
 ~
 ~
@@ -1828,7 +1828,7 @@ are bubbling substances unknown.  Leaves, hunks of meat and the odd
 finger are strewn around, giving the room a tasteful air.  Sunk into the
 southern wall, a huge iron door guards whatever lies beyond.
 ~
-0 8 0
+0 520 0
 D3
 ~
 ~
@@ -1847,7 +1847,7 @@ On the shelves, glass bottles stand neatly:  some brown, some green, all
 full.  The torches that light up the room throw a light onto the bottles,
 which bend the light, giving way to some very strange shapes and shadows.
 ~
-0 8 0
+0 520 0
 D0
 
 ~
@@ -1863,7 +1863,7 @@ hang from the western door, as if it hadn't been used in a while.  The
 tunnel continues to the north and also to the east, back to the dining
 hall.
 ~
-0 8 0
+0 520 0
 D1
 
 ~
@@ -1891,7 +1891,7 @@ the walls.  The torches that hang on the walls appear to have burnt out a
 long time ago.  On the northern wall an array of shelves stand empty,
 with nothing but dust occupying their space now.
 ~
-0 9 0
+0 521 0
 D1
 
 ~
@@ -1908,7 +1908,7 @@ books and leaflets have been left on a shelf to the side of the seat, all
 with pages torn out.  Hanging on the door is a sign stating, 'We Aim To
 Please.  Would You Aim Too, Please?'
 ~
-0 8 0
+0 520 0
 D0
 ~
 ~
@@ -1922,7 +1922,7 @@ the western door is marked, 'First Mate', the northern door, 'Captain'.
 High above in the cavern roof a large iron chandelier has been hung.  It
 casts a bright light over the room.
 ~
-0 8 0
+0 520 0
 D2
 
 ~
@@ -1949,7 +1949,7 @@ alongside grappling hooks and various flags.  Standing in the
 northwestern corner of the room a small shrine to the gods of the sea has
 been erected, its hands filled with scraps of food.
 ~
-0 8 0
+0 520 0
 D1
 
 ~
@@ -1966,7 +1966,7 @@ sea-chest lies, bound with iron bands and chained to the wall.  A statue
 stands next to the chest with small, white candles burning on each side
 of the figure.
 ~
-0 8 0
+0 520 0
 D2
 
 ~
@@ -1988,7 +1988,7 @@ grime, with moss and mold growing between the cracks.  Spiderwebs arch
 between the roof and the walls in the corners, dew-like damp gathered on
 the strands, giving them the impression of a long strand of spittle.
 ~
-0 8 0
+0 520 0
 D1
 
 ~
@@ -2010,12 +2010,13 @@ semi-metal state over time.  It seems to be firmly shut.  Through the
 window, the crash of the waves can be heard as they break onto the sand
 of the shore.
 ~
-0 8 0
+0 524 0
 D5
 ~
 ~
 0 0 9522
 D3
+
 ~
 ~
 39 0 9524
@@ -2031,7 +2032,7 @@ the barrels.  The overflow of liquid seeps between the stones on the
 floor and into the earth.  Onto each barrel stand a knockhammer has been
 chained, used to place the tap into the barrel.
 ~
-0 9 0
+0 521 0
 D1
 
 ~
@@ -2052,7 +2053,7 @@ enough light for someone to see the handle.  The passage continues both
 north and south; the north being well-lit, while the southern way seems
 darker and quieter.
 ~
-0 8 0
+0 520 0
 D0
 ~
 ~
@@ -2080,7 +2081,7 @@ in the corner form a rudimentary, if itchy, bed, while other furnishings
 seem to be absent.  The light in the room comes from the fire as well as
 a torch held in the hand of a statue in the corner of the room.
 ~
-0 8 0
+0 520 0
 D1
 ~
 ~
@@ -2096,7 +2097,7 @@ ceiling and contain around ten shelves, each holding ten books.  A small,
 wooden box has been pushed underneath the bed, disturbing the sand of the
 floor.
 ~
-0 8 0
+0 520 0
 D3
 ~
 ~
@@ -2109,7 +2110,7 @@ southern door has a better-made look about it, while the two other doors
 look plain as the other doors have.  On either side of the southern door
 two torches have been mounted on the wall, but are not lit.
 ~
-0 8 0
+0 520 0
 D0
 
 ~
@@ -2142,7 +2143,7 @@ of which bear large bloodstains on the blade.  Next to the door a medical
 chart, which seems to be showing the body as having two hearts, has been
 nailed to the wall.
 ~
-0 8 0
+0 520 0
 D1
 ~
 ~
@@ -2157,7 +2158,7 @@ coals long since extinguished.  Hanging from out of it, a set of poker
 irons have rusted onto the metal.  The skeleton sitting under the irons
 is clothed in a set of rags which have been slashed to tatters.
 ~
-0 8 0
+0 520 0
 D3
 ~
 ~
@@ -2174,7 +2175,7 @@ seems to be one of terrible anger.  Red curtains cover the walls of this
 room, obscuring every surface but the door.  Various items, gold coins
 and coin-purses, have been placed in a dish at the feet of the icon.
 ~
-0 8 0
+0 520 0
 D0
 ~
 ~
@@ -2235,7 +2236,7 @@ E 2     9515     5     16    Equips shining dagger
 M 0     9508     1     9513    Loads drunk pirate in Rm 4313, L1
 E 1     9528     30     7    Equips trousers
 G 2     9533     999          Equips bottle of ale
-M 0     9516     1     9525    Loads furious pirate in Rm 4325, L1
+M 0     9516     1     9523    Loads furious pirate in Rm 4325, L1
 G 1     9509     999          Equips mug
 E 2     9528     30     7    Equips trousers
 E 3     9527     5     16    Equips cutlass
