@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.31.2.2 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.32 $
 ************************************************************************* */
 
 #include "system.h"
@@ -181,14 +181,14 @@ bool SiteBan::allow(CheckBans check,
 
     if(check == checkConnect) {
         for(it = gAllows.begin() ; it != gAllows.end() ; ++it)
-            if(wildcmp((**it).mSite, site)) {
+            if(wildcmp((**it).mSite, lower(site))) {
                 print_log("connection(%s) allowed by %s",
                           site, (**it).mSite);
                 return true;
             }
 
         for(it = gDenies.begin() ; it != gDenies.end() ; ++it) {
-            if(wildcmp((**it).mSite, site) &&
+            if(wildcmp((**it).mSite, lower(site)) &&
                     (**it).mName == NULL &&
                     (**it).mTrust == -1) {
                 print_log("connection(%s) denied by %s",
