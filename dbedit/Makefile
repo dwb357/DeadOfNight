@@ -1,4 +1,4 @@
-BIN=	/usr/local/bin
+BIN=	../bin
 
 SRCS =	main.cc ListEditor.cc 				\
 	Object.cc ObjectAffect.cc ExtraDesc.cc		\
