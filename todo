@@ -41,3 +41,10 @@ without stuffing up how it was just fixed.
 shifted/polymorphed, without giving shifters good regen.
 
 -Fix bard track.
+
+- Fix how effects get removed with unpoly - to stop negative bhd and
+stuff.
+
+- Fix checkin charge - to scale upwards from 1times to 3 times.  And not
+let you checkin if you dont have enough to cover it maybe?
+
