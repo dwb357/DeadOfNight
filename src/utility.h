@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/01 01:16:26 $
-*  $Revision: 1.7 $
+*  $Date: 1996/04/02 03:13:52 $
+*  $Revision: 1.8 $
 */
 
 void slog(const char* str);
@@ -12,6 +12,7 @@ void log(const char* str);
 int print_log(const char* fmt, ...);
 int print_slog(const char* fmt, ...);
 int print_ch(struct char_data* ch, const char* fmt, ...);
+int print_sb(struct string_block* sb, const char* fmt, ...);
 void RiverPulseStuff(int pulse);
 void TeleportPulseStuff(int pulse);
 void WriteToImmort(const char* mesg, int invis_level);

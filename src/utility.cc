@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/04/01 02:18:14 $						  *
-*  $Revision: 1.52 $							  *
+*  $Date: 1996/04/02 03:13:51 $						  *
+*  $Revision: 1.53 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -49,6 +49,7 @@
 #include "timers.h"
 #include "periodic.h"
 #include "weather.h"
+#include "sblock.h"
 
 /* forward declarations */
 int RecCompObjNum(struct obj_data* o, int obj_num);
@@ -698,6 +699,20 @@ int print_ch(struct char_data* ch, const char* fmt, ...)
     va_end(args);
     
     send_to_char(print_buffer, ch);
+
+    return len;
+}
+
+int print_sb(struct string_block* sb, const char* fmt, ...)
+{
+    va_list	args;
+    int		len;
+    
+    va_start(args, fmt);
+    len = vsnprintf(print_buffer, sizeof(print_buffer), fmt, args);
+    va_end(args);
+    
+    append_to_string_block(sb, print_buffer);
 
     return len;
 }
