@@ -1992,6 +1992,10 @@ int LearnModifier(const char_data *ch, int skillno) {
 
 int SkillCap(char_data* ch, int sknum) {
     spell_info*	info = spell_by_number(sknum);
+    
+    if(IS_SET(info->targets, TAR_NOCAP))
+	return 100;
+
     int		cap = IS_SET(info->targets, TAR_SKILL) ? MaxSkill : MaxSpell;
 
     cap -= LearnModifier(ch, sknum);
