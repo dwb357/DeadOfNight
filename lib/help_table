@@ -5620,7 +5620,7 @@ Syntax:  blacklist
 names.  New characters will not be able to create characters with
 names on the blacklist.  Any character that is "delete"d, whether by
 their own hand or an imms, will be automatically added to the
-blacklist for 30 days.
+blacklist for 15 days.
   The first option will display the list of blacklisted names and
 their expiration dates.  The second option will add a name to the
 blacklist for the indicated number of days.  <days> has two special
