@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwbx $
-*  $Date: 1998/07/24 00:20:43 $
-*  $Revision: 1.87 $
+*  $Author: dwb $
+*  $Date: 1998/08/16 20:35:18 $
+*  $Revision: 1.88 $
  */
 
 
@@ -1423,6 +1423,14 @@ struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl)
 {
     struct obj_data* obj = 0;
   
+    if(IS_SET(tmpl->extra_flags, ITEM_PLAYER_MADE))
+    {
+	obj = new obj_data(tmpl);
+	obj->item_number = -1;
+	obj_to_world(obj);
+	return obj;
+    }
+
     if((tmpl->item_number < 0) ||
        !(obj = make_object(tmpl->item_number, VIRTUAL)))
     {
@@ -1431,6 +1439,7 @@ struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl)
 	obj_to_world(obj);
 	print_see_log(ch, "%s: Made %s from whole cloth!",
 		      GET_IDENT(ch), OBJ_NAME(obj));
+	return obj;
     }
 
     UPDATE_STRING(obj->name, tmpl->name);
