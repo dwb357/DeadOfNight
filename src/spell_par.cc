@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/01/01 22:23:30 $
-*  $Revision: 1.23 $
+*  $Date: 1997/04/01 05:46:37 $
+*  $Revision: 1.24 $
  ************************************************************************* */
 
 #include "config.h"
@@ -612,12 +612,6 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
     char	buffer[256];
     char	*ptr;
   
-    if (IS_NPC(ch) && (!IS_SET(ch->mob_act, ACT_POLYSELF)))
-    {
-	send_to_char("You're not even a monkey!\n\r", ch);
-	return;
-    }
-
     if (!IsHumanoid(ch) && !IS_IMMORTAL(ch) &&
 	!(GET_RACE(ch) == RACE_TREANT && IS_SET(ch->mob_act, ACT_POLYSELF)))
     {
@@ -743,8 +737,9 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
 
 	if(!check_nomagic(ch))
 	{
+	    int type = cmd == 0 ? SPELL_TYPE_PAYSPELL : SPELL_TYPE_SPELL;
 	    (*spell->spell_pointer)(GET_LEVEL(ch, BestMagicClass(ch)), ch,
-				    argument, SPELL_TYPE_SPELL, tar_char, tar_obj);
+				    argument, type, tar_char, tar_obj);
 	}
     
 	use_mana(ch, USE_MANA(ch, spell));

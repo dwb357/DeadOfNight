@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/02 05:11:17 $
-*  $Revision: 1.57 $
+*  $Date: 1997/05/13 23:38:01 $
+*  $Revision: 1.58 $
 ************************************************************************* */
 
 #include "config.h"
@@ -61,6 +61,9 @@ struct affected_type* MakeAffect(struct char_data* caster,
 			       expire_proc exp_func, event_func ev_func)
 {
     struct affected_type af;
+
+    if(spell_type == SPELL_TYPE_PAYSPELL)
+	mana_cost = 0;
 
     af.timer = 0;
     af.type = aff_type;
