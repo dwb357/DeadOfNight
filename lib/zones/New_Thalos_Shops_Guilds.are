@@ -1848,10 +1848,6 @@ D2
 ~
 ~
 0 -1 1946
-D5
-~
-~
-0 -1 1986
 S
 #1946
 The River of Lost Souls~
@@ -1991,10 +1987,6 @@ Ishtar River~
 the north where you can gain access to the shore. 
 ~
 61 0 7 30 1
-D0
-~
-~
-0 -1 1924
 D1
 ~
 ~
@@ -2053,13 +2045,8 @@ S
 #1958
 Ishtar River~
   The river slows as it widens and meanders through the lowlands.
-A small dock give access to the north shore. 
 ~
 61 0 7 30 1
-D0
-~
-~
-0 -1 1942
 D1
 ~
 ~
@@ -4619,11 +4606,6 @@ M 0 1731 1 1912   ; the spotted lion
 D 0 1912 0 2   ; Cell
 M 0 1729 1 1913   ; the minotaur lizard
 D 0 1913 0 2   ; Cell
-M 0 1710 14 1926   ; the alley cat
-M 0 1694 14 1940   ; the bodyguard
-M 0 1709 21 1940   ; the wandering prophet
-M 0 1709 21 1940   ; the wandering prophet
-M 0 1694 14 1941   ; the bodyguard
 M 0 1749 15 1959    ; an Efreet
 M 0 1749 15 1959    ; an Efreet
 M 0 1749 15 1959    ; an Efreet

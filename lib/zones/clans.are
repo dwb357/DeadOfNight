@@ -308,7 +308,7 @@ atm_machine
 #7090
 fountain marble drink~
 a marble fountain~
-A marble dragon rests in a fountain, spiting water into the air.~
+A marble dragon rests in a fountain, spitting water into the air.~
 ~
 17 0 0 0
 1000 1000 0 0
@@ -341,7 +341,7 @@ O 0 7053 1 7051		solarian rulebook
 O 0 7054 1 7050		solarian atm machine
 D 0 7056 1 2		lock vault door
 D 0 7054 3 2		lock vault door
-O 0 7090 2 7091		Mystic fountain
+O 0 7090 1 7091		Mystic fountain
 O 0 7091 1 7095		Mystic atm machine
 S
 #SHOPS
