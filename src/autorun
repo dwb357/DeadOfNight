@@ -1,15 +1,5 @@
 #!/bin/csh
 #
-# CircleMUD 2.0 autorun script
-# Originally by Fred C. Merkel
-# Copyright (c) 1993 The Trustees of The Johns Hopkins University
-# All Rights Reserved
-# See license.doc for more information
-
-# If .fastboot exists, the script will sleep for only 5 seconds between reboot
-# attempts.  If .killscript exists, the script commit suicide (and remove
-# .killscript).  If pause exists, the script will repeatedly sleep for
-# 60 seconds and will not restart the mud until pause is removed.
 
 # we want coredumps
 limit	coredumpsize	unlimited
@@ -18,14 +8,22 @@ limit	datasize	32M
 # let other's in group read files too
 umask	2
 
-# bin/sign 5000 bin/brb.sign
-
-# basic options
+# default options
 set PORT=5000
 set FLAGS=''
 
+# process arguments?
+while ($#argv > 0)
+  if (X$argv[1] == X"-port") then
+    shift argv
+    set PORT = $argv[1]
+    shift argv
+  endif
+end
+
 while (1)
 
+  # log file shuffle
   if ( -f syslog ) then
     rm -f log/syslog.1.gz
     mv -f log/syslog.2.gz log/syslog.1.gz
@@ -37,8 +35,12 @@ while (1)
     gzip                  log/syslog.6
   endif
 
-  echo "autoscript starting game `date`" >> syslog
+  echo "autoscript starting game `date`" >& syslog
 
+  # make sure tinyworld.* files are up to date   
+  make -C lib >>& syslog
+
+  # give the mud server a shot
   bin/dmserver $FLAGS $PORT >>& syslog
   set ret = $status
 
@@ -52,5 +54,3 @@ while (1)
   end
 
 end
-
-

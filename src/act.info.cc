@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/02 05:48:44 $
-*  $Revision: 1.80 $
+*  $Date: 1997/05/13 19:56:32 $
+*  $Revision: 1.81 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1457,13 +1457,14 @@ void do_score(struct char_data *ch, char *argument, int)
 	     GET_MOVE(ch),GET_MAX_MOVE(ch));
   
     print_ch(ch, "Your alignment (-1000 : +1000): %d.\n\r", GET_ALIGNMENT(ch));
+#if 0
     if(GET_CHOSEN_ALIGNMENT(ch) > 350)
 	send_to_char("You have chosen to be a minion of goodness.\n\r", ch);
     else if (GET_CHOSEN_ALIGNMENT(ch) < -350)
 	send_to_char("You have chosen to be a minion of evil.\n\r", ch);
     else
 	send_to_char("You have chosen to be a minion of neutrality.\n\r", ch);
-
+#endif
     print_ch(ch, "You have scored %ld exp, and have %ld gold coins.\n\r",
 	     GET_EXP(ch),GET_GOLD(ch));
 
