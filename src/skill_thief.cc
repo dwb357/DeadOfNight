@@ -1151,7 +1151,7 @@ void do_place(struct char_data* ch, char* arg, int cmd)
 	return;
     }
 
-    if(!(targ = get_obj_vis_accessible(ch, arg1)))
+    if(!(targ = get_obj_in_list_vis(ch, arg1, ch->carrying)))
     {
 	send_to_char("You can't seem to find it.\n\r", ch);
 	return;
