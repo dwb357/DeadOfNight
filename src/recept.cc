@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/12/09 07:28:04 $
-*  $Revision: 1.22 $
+*  $Date: 1996/12/09 07:30:42 $
+*  $Revision: 1.23 $
 */
 
 #include "config.h"
@@ -261,7 +261,7 @@ void add_obj_cost(struct char_data *ch, struct char_data *re,
 	    cost->total_cost += temp;
 	    if (re && temp > 0)
 	    {
-		print_ch(ch, "%30s : %6.6d coins/day%s\n\r",
+		print_ch(ch, "%30s : %6d coins/day%s\n\r",
 			 OBJ_SHORT(obj), temp,
 			 IS_SET(obj->extra_flags, ITEM_RARE) ?
 			 "    (limited item)" : "");
@@ -312,7 +312,7 @@ int OfferChar(struct char_data* recep, struct char_data* ch,
     
   ch->rent_cost = cost->total_cost;
     
-  everything = GET_GOLD(ch) + PLUNDER_BANK ? GET_BANK(ch) : 0;
+  everything = GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0);
   if (cost->total_cost > everything)
   {
     if (!IS_GOD(ch))
