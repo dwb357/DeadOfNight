@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/04/18 02:51:43 $
-*  $Revision: 1.223 $
+*  $Date: 2001/04/18 18:23:33 $
+*  $Revision: 1.224 $
 */
 
 #include "config.h"
@@ -3345,9 +3345,9 @@ int WeaponCheck(char_data *ch, char_data *v,
     // npcs get to pretend they have a magic weapon, they can hit
     // non-magic at level 10, and then they get a further +1 for each
     // 10 levels they advance
-    if(IS_NPC(ch))
-	return (GET_MAX_LEVEL(ch) >= (10 * (Immunity + 1)))
-	    ? dam : IMMUNE_DAMAGE(dam);
+    int total = 0;
+    if(IS_NPC(ch) && ((total = GET_MAX_LEVEL(ch) / 10) >= Immunity))
+       return IMMUNE_DAMAGE(dam);
 
     // no weapon, obviously it's not magic
     if(0 == wpn)
@@ -3360,7 +3360,6 @@ int WeaponCheck(char_data *ch, char_data *v,
 	return IMMUNE_DAMAGE(dam);
 
     // add up all the plusses to hit on the weapon
-    int total = 0;
     for(int j = 0 ; j < MAX_OBJ_AFFECT ; j++)
 	if((wpn->affected[j].location == APPLY_HITROLL) ||
 	   (wpn->affected[j].location == APPLY_HITNDAM)) 
