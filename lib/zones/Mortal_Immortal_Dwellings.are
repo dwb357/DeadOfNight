@@ -936,6 +936,7 @@ L 0     360     20          ; builders board
 X 0     381     370
 O 0     381     20     370    ; imm quest board
 M 0     358     1     358    ; builders receptionist
+X 0     367     363
 O 0     367     20     363    ;builders forum board
 M 0     359     1     361    Putting Snuffleupagus in Mbuna's Office
 X 0     369     365          remove board
