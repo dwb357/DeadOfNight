@@ -572,51 +572,50 @@ D3
 0 -1 2739
 E
 kills~
-    The sign reads:
+  The sign reads:
 
                               K I L L S
-    I killed a Skexie Guard today! Hooray!
-                              Thrack
 
-    I slashed a Mantern while he waited on the Balcony!
-                              Gilkey
+  I killed a skexie guard today!  Hooray!
+  ***Thrack***
 
-    I massacred a Skexie maiden in the powder room! Blood
-    everywhere!
-                              Haag
+  I slashed a mantern while he waited on the balcony!
+  ***Gilkey***
+
+  I massacred a skexie maiden in the powder room!  Blood everywhere!
+  ***Haag***
 ~
 E
 traps~
   The sign reads:
 
                              T R A P S
-  A new trap has been set in the Skexie Hallway. Clawed toed   opponents
-can no longer travel easily there. I laid down     some tiny spikes.  We
-can walk there freely, so it won't     effect us at all.  Kill those
-bastards!
-                          Feuq    
+  
+  A new trap has been set in the Skexie Hallway.  Clawed toed opponents
+can no longer travel easily there.  I laid down some tiny spikes.  We can
+walk there freely, so it won't affect us at all.  Kill those bastards!
+  ***Feuq***
 
-  I set a trap for Skexie children in the Maiden's Quarters.   Best to
-get them while they're young!                                               
-Thrack
+  I set a trap for skexie children in the maidens' quarters.  Best to get
+them while they're young!               ***Thrack***
 
-  I set it up so that the Skexies'll get caught if they slide   down the
-slide. No more surprises!
-                          Butternut
+  I set it up so that the skexies'll get caught if they slide down the
+slide.  No more surprises!
+  ***Butternut***
 ~
 E
 notes~
    The sign reads:
   
                              N O T E S
+  
   Dasillea should know that I wont be coming home for dinner.
-                             Thrack
+  ***Thrack***
 
   I learned to carve ice spikes today!
-                             Gilkey
+  ***Gilkey***
 
-  It's hard to be humble when you are perfect in every way!                               
-Haag
+  It's hard to be humble when you are perfect in every way!    ***Haag***
 ~
 S
 #2739
@@ -687,8 +686,7 @@ D5
 0 -1 2742
 E
 drawing drawings~
-   These drawings show a gelfling  massacring skexies right and left.
-
+   These drawings show a gelfling massacring skexies right and left.
 ~
 E
 white~
@@ -940,7 +938,7 @@ sign~
    The sign reads:
 
    The northern slide leads to the Skexie Intersection.
-   The western slide leads to the Skexie Maiden's Quarters.
+   The western slide leads to the Skexie Maidens' Quarters.
    The down slide leads to the Domed Skexie Chamber.
 ~
 S

@@ -199,7 +199,7 @@ F
 #2660
 maiden skexie~
 the skexie maiden~
-An ugly Skexie maiden winks at you suggestively.
+An ugly skexie maiden winks at you suggestively.
 ~
 Wow! Is she ugly! 
 ~
@@ -771,7 +771,7 @@ F
 #2688
 skexie reject~
 the Skexie Reject~
-A Skexie Reject makes his home in this pit.
+A skexie reject makes his home in this pit.
 ~
    This skexie is a gnarled old codger.  His beak is horribly crooked.
 ~
@@ -897,7 +897,7 @@ A vial of blistering red hot liquid lies here, abandoned.
 #2659
 skexie palace key~
 the Skexie Palace key~
-The key to the Skexie palace is stuck in the mud.
+The key to the skexie palace is stuck in the mud.
 ~
 ~
 18 0 16385 0
@@ -1566,9 +1566,9 @@ west wood~
 S
 #2677
 Alastair's Chamber~
-  This is the chamber of Alastair, the leader of the skexies.
-Several nests lie about for his many maidens.  Three large tusks protrude
-from the northern wall.  A sash of fine red silk streams across the tusks
+  This is the chamber of Alastair, the leader of the skexies.  Several
+nests lie about for his many maidens.  Three large tusks protrude from
+the northern wall.  A sash of fine red silk streams across the tusks
 forming a canopy over the largest nest in the room. 
 ~
 64 0 0
@@ -1626,10 +1626,10 @@ D3
 S
 #2680
 A Cacophony of Voices~
-  This room has an expansive high ceiling and really loud
-echos.  Apparently the room is still echoing from previous
-conversations here - the noise is deafening!  You move your hands to
-cover your ears.  Best return east to discuss anything. 
+  This room has an expansive high ceiling and really loud echos. 
+Apparently the room is still echoing from previous conversations here -
+the noise is deafening!  You move your hands to cover your ears.  Best
+return east to discuss anything. 
 ~
 64 0 0
 D1
@@ -1687,10 +1687,10 @@ D1
 S
 #2684
 Eastern Skexie Passage~
-  This passage leads to the general quarters for the skexies.
-Normally, skexie men who are not in power are slaves to those who are. 
-The skexie culture is hardly monogamous, and the skexie maidens are
-public domain.  Skexie children are left to caretakers. 
+  This passage leads to the general quarters for the skexies.  Normally,
+skexie men who are not in power are slaves to those who are.  The skexie
+culture is hardly monogamous, and the skexie maidens are public domain. 
+Skexie children are left to caretakers. 
 ~
 64 0 0
 D1
@@ -2204,9 +2204,9 @@ door~
 S
 #2705
 A Skexie Quarters Hallway~
-  This hallway is rather messy.  There is trash and secrant
-droppings everywhere.  There are feathers lying all around the floor. 
-The hallway continues north and south. 
+  This hallway is rather messy.  There is trash and secrant droppings
+everywhere.  There are feathers lying all around the floor.  The hallway
+continues north and south. 
 ~
 64 0 0
 D0
@@ -2220,9 +2220,9 @@ D2
 S
 #2706
 A Skexie Quarters Hallway~
-  This hallway is rather messy.  There is trash and secrant
-droppings everywhere.  There are feathers lying all around the floor. 
-The hallway continues north and south. 
+  This hallway is rather messy.  There is trash and secrant droppings
+everywhere.  There are feathers lying all around the floor.  The hallway
+continues north and south. 
 ~
 64 0 0
 D0
@@ -2236,9 +2236,9 @@ D2
 S
 #2707
 A Skexie Quarters Hallway~
-  This hallway is rather messy.  There is trash and secrant
-droppings everywhere.  There are feathers lying all around the floor. 
-The hallway continues west and east. 
+  This hallway is rather messy.  There is trash and secrant droppings
+everywhere.  There are feathers lying all around the floor.  The hallway
+continues west and east. 
 ~
 64 0 0
 D1
@@ -2252,11 +2252,10 @@ D3
 S
 #2708
 A Skexie Quarters Hallway~
-  This hallway is rather messy.  There are trash and secrant
-droppings everywhere.  There are feathers lying all around the floor. 
-The hallway has an iron door to the north and a wood door to the south,
-there is a swinging door to the east, and a ladder leading up to the
-storage room. 
+  This hallway is rather messy.  There are trash and secrant droppings
+everywhere.  There are feathers lying all around the floor.  The hallway
+has an iron door to the north and a wood door to the south, there is a
+swinging door to the east, and a ladder leading up to the storage room. 
 ~
 64 0 0
 D0
@@ -2420,10 +2419,10 @@ have ever seen before.
 S
 #2714
 A Skexie Quarters Hallway~
-  This hallway is rather messy.  There is trash and secrant
-droppings everywhere.  There are feathers lying all around the floor. 
-The hallway has a wood door to the west and an iron door to the east, the
-hallway continues to the south. 
+  This hallway is rather messy.  There is trash and secrant droppings
+everywhere.  There are feathers lying all around the floor.  The hallway
+has a wood door to the west and an iron door to the east, the hallway
+continues to the south. 
 ~
 64 0 0
 D0
@@ -2469,10 +2468,10 @@ door~
 S
 #2717
 A Skexie Quarters Hallway~
-  This hallway is rather messy.  There is trash and secrant
-droppings everywhere.  There are feathers lying all around the floor. The
-hallway has a wood door to the west and an iron door to the east, the
-hallway continues to the south. 
+  This hallway is rather messy.  There is trash and secrant droppings
+everywhere.  There are feathers lying all around the floor. The hallway
+has a wood door to the west and an iron door to the east, the hallway
+continues to the south. 
 ~
 64 0 0
 D0
@@ -2568,9 +2567,9 @@ door~
 S
 #2723
 A Skexie Quarters Hallway~
-  This hallway is rather messy.  There are trash and secrant
-droppings everywhere.  There are feathers lying all around the floor. 
-The hallway continues north and south. 
+  This hallway is rather messy.  There are trash and secrant droppings
+everywhere.  There are feathers lying all around the floor.  The hallway
+continues north and south. 
 ~
 64 0 0
 D0
@@ -2667,9 +2666,9 @@ the Skexies.
 S
 #2727
 The Skexie Maidens' Chambers Entryway~
-  This is the entrance to the chambers of the skexie maidens.
-The passages west and east lead to the chambers.  There is a picture on
-the wall here with some poorly done embroidery. 
+  This is the entrance to the chambers of the skexie maidens.  The
+passages west and east lead to the chambers.  There is a picture on the
+wall here with some poorly done embroidery. 
 ~
 64 0 0
 D1
@@ -2869,10 +2868,9 @@ murky waters.  From below, you hear the stirring of a hungry beast!
 S
 #2735
 Inside a Skexie Fireplace~
-  This is the inside of a huge fireplace.  Tucked deep in one
-corner, not visible from the outside, is a small hole about two feet in
-diameter.  In the soot you see the tracks of a humanoid.  Someone lives
-down there! 
+  This is the inside of a huge fireplace.  Tucked deep in one corner, not
+visible from the outside, is a small hole about two feet in diameter.  In
+the soot you see the tracks of a humanoid.  Someone lives down there! 
 ~
 64 0 0
 D1
