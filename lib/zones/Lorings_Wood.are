@@ -44,9 +44,8 @@ black dragon~
 a black dragon~
 A large black dragon grins at you devilishly. 
 ~
-You have the sudden urge to run screaming in terror.  His black scales
-are dulled with age and dirt but his eyes glow with an inner flame that
-makes your knees knock. 
+His black scales are dulled with age and dirt but his eyes glow with an
+inner flame that makes your knees knock. 
 ~
 4194338 32768 -500 A 1
 20 1 1 20d8+241 2d8+11
@@ -83,7 +82,7 @@ F
 #2354
 guard manor~
 Loring's guard~
-Loring's guard stand's here before the door. 
+Loring's guard stands here before the door. 
 ~
 This guard has a crazed look in his eye.  Underneath the mud and grime
 you see the coat of arms of Loring Manor, a black panther.
@@ -160,10 +159,10 @@ F
 #2358
 treant tree~
 a treant~
-A majestic oak tree stands here as if it were guarding the river.
+A majestic oak tree stands here, as if it were guarding the river.
 ~
 A majestic oak stands here tall and proud.  You don't know how you are
-going to get around it. It is massive! 
+going to get around it.  It is massive! 
 ~
 4194307 0 -300 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -182,8 +181,8 @@ wolf white~
 a huge white wolf~
 A huge white wolf jumps up and pounces on you!
 ~
-It's drooling at you.. better not let it get what it wants, would ruin
-your whole day.
+It's drooling at you... better not let it get what it wants, it would
+ruin your whole day.
 ~
 96 0 -1000 A 0
 4 17 17 13 1d8+0
@@ -200,7 +199,7 @@ yellow mold~
 the yellow mold~
 There is a spotted yellow-colored mold flourishing here. 
 ~
-What did you expect? It's spores galore!
+What did you expect?  It's spores galore!
 ~
 34 0 0 A 0
 3 18 18 3d6 1d6
@@ -239,7 +238,7 @@ A stone cairn sits here.
 ~
 17 0 0 0
 1000 1000 0 0
-1000 0 1
+1000 0 -1
 P
 Fountain
 #2353
@@ -283,11 +282,11 @@ A large fountain sits in the center of the garden.
 ~
 17 0 0 0
 5000 5000 0 0
-5000 1000000 10
+5000 1000000 -1
 P
 Fountain
 #2356
-treasure gold dru~
+treasure gold~
 a pile of gold~
 A sack of gold sits in the corner gathering dust.
 ~
@@ -334,7 +333,7 @@ A grey potion has been placed here.
 #2361
 plate armor~
 a suit of full platemail~
-A suit of full platemail.
+A suit of full platemail sits here rusting.
 ~
 ~
 9 0 9 73
@@ -393,8 +392,8 @@ S
 #2351
 Entrance to Loring's Wood~
   As you walk along the forest path you notice that the atmosphere has
-gotten much darker.  You feel a sense of foreboding and you want to turn
-and run.  You see a sign on your left. 
+gotten much darker.  You feel a sense of foreboding and that is enough to
+make you want to turn and run.  You see a sign on your left. 
 ~
 14 512 3
 D1
@@ -457,10 +456,10 @@ S
 #2354
 Left Path~
   The left path leads deeper into the forest.  The foliage is quite
-thick, completely blocking sunlight and the air is still and
-musty-smelling.  On all sides huge, ropy vines hang from the trees, some
-tightly stretched.  A vague feeling of uneasiness hangs over you, as if
-you were being watched. 
+thick, completely blocking sunlight, and the air is still and musty.  On
+all sides huge, ropy vines hang from the trees, some tightly stretched. 
+A vague feeling of uneasiness hangs over you, as if you were being
+watched. 
 ~
 14 1 3
 D1
@@ -473,7 +472,7 @@ D3
 0 -1 2353
 S
 #2355
-Path Through the Forest~
+Path through the Forest~
   The forest path twists and turns, rises and falls as it negotiates
 increasingly rougher terrain.  The forest growth is thick, though it is
 not difficult to see clearly some distance into it. 
@@ -489,7 +488,7 @@ D3
 0 -1 2354
 S
 #2356
-Path Through the Forest~
+Path through the Forest~
   The forest path leads deeper and deeper into the forest.  The growth is
 thick and the air is still.  You feel as if you are being watched by a
 demented, twisted evil force. 
@@ -509,7 +508,7 @@ D3
 0 -1 2355
 S
 #2357
-Path Through the Forest~
+Path through the Forest~
   The forest path twists and turns, rises and falls as it negotiates
 increasingly rougher terrain.  The forest growth is thick, though it is
 not difficult to see clearly some distance into it. 
@@ -525,12 +524,11 @@ D2
 0 -1 2356
 S
 #2358
-Path Through the Forest~
+Path through the Forest~
   The forest path leads deeper and deeper into the forest.  The growth is
 thick and the air is still.  You feel as if you are being watched by a
 demented, twisted evil force.  A small parting of otherwise impenetrable
-growth to the north opens out to an entrance of a very different kind of
-forest.
+growth to the north opens out to  a very different kind of forest.
 ~
 14 1 3
 D1
@@ -548,7 +546,7 @@ D0
 0 0 16168
 S
 #2359
-Path Through the Forest~
+Path through the Forest~
   The forest path twists and turns, rises and falls as it negotiates
 increasingly rougher terrain.  The forest growth is thick, though it is
 not difficult to see clearly some distance into it. 
@@ -617,7 +615,7 @@ D2
 0 -1 2363
 S
 #2363
-Path Through the Forest~
+Path through the Forest~
   The forest path twists and turns, rises and falls as it negotiates
 increasingly rougher terrain.  The forest growth is thick, though it is
 not difficult to see clearly some distance into it. 
@@ -637,7 +635,7 @@ D2
 0 0 10616
 S
 #2364
-Path Through the Forest~
+Path through the Forest~
   The forest path leads deeper and deeper into the forest.  The growth is
 thick and the air is still.  You feel as if you are being watched by a
 demented, twisted evil force. 
@@ -657,7 +655,7 @@ D3
 0 -1 2363
 S
 #2365
-Path Through the Forest~
+Path through the Forest~
   The forest path twists and turns, rises and falls as it negotiates
 increasingly rougher terrain.  The forest growth is thick, though it is
 not difficult to see clearly some distance into it. 
@@ -682,7 +680,7 @@ crescent.
 ~
 S
 #2366
-Path Through the Forest~
+Path through the Forest~
   The forest path leads deeper and deeper into the forest.  The growth is
 thick and the air is still.  You feel as if you are being watched by a
 demented, twisted evil force. 
@@ -698,7 +696,7 @@ D3
 0 -1 2365
 S
 #2367
-Path Through the Forest~
+Path through the Forest~
   The forest path twists and turns, rises and falls as it negotiates
 increasingly rougher terrain.  The forest growth is thick, though it is
 not difficult to see clearly some distance into it. 
@@ -766,7 +764,7 @@ them or if they need to be restored to full life.  You feel an
 overwhelming sense of peace, as if no one could ever harm you in this
 place. 
 ~
-14 2625 2
+14 35393 2
 D1
 ~
 ~
@@ -812,8 +810,8 @@ you are inside, the rock opens its eyes and, with a bemused expression on
 its stone lips, it speaks.  'You have done well to make it this far.  I
 have but three simple questions to ask, and if all are answered
 correctly, you will be allowed to enter Loring's Manor.  There is but one
-problem, if your answer is incorrect you will be sent back to the Creek
-Crossing.' 
+problem, if your answer is incorrect you will be sent back to the creek
+crossing.' 
 ~
 14 8 -1 60 2373 1 0
 D3
@@ -956,12 +954,13 @@ door wood wooden east~
 5 2362 2392
 E
 door wood wooden~
-There is a large wooden door the the east. On it is painted a silver crescent.
+  There is a large wooden door the east. On it is painted a silver
+crescent.
 ~
 S
 #2386
 Hallway~
-  This simple hallway leading from the Foyer to the Mess Hall has been
+  This simple hallway leading from the foyer to the mess hall has been
 neglected for quite some time.  The floor and walls are covered in a
 green blanket of moss. 
 ~
@@ -1011,7 +1010,7 @@ S
 Kitchen~
   All of the cooking was once done in the two large fireplaces on the
 east wall.  Now the only life thriving here is the fungus and mold near
-the pantrys and sinks. 
+the pantries and sinks. 
 ~
 14 520 2
 D2
@@ -1025,7 +1024,7 @@ D3
 S
 #2390
 Great Hall~
-  This is the northeast end of Loring's Great Hall.  Old, faded standards
+  This is the northeast end of Loring's great hall.  Old, faded standards
 line the walls.  Thick vegetation sprouts from the floor and on the large
 oak table in the center of the hall.  The kitchen lies to the north and
 to the south and west lies the remainder of the hall. 
@@ -1046,7 +1045,7 @@ D3
 S
 #2391
 Great Hall~
-  This is the northwest end of Loring's Great Hall.  Old, faded standards
+  This is the northwest end of Loring's great hall.  Old, faded standards
 line the walls.  Thick vegetation sprouts from the floor and on the large
 oak table in the center of the hall.  The remainder of the hall lies to
 the south and east. 
@@ -1063,7 +1062,7 @@ D2
 S
 #2392
 Great Hall~
-  This is the southwest end of Loring's Great Hall.  Old, faded standards
+  This is the southwest end of Loring's great hall.  Old, faded standards
 line the walls.  Thick vegetation sprouts from the floor and on the large
 oak table in the center of the hall.  The remainder of the hall lies to
 the north and east. 
@@ -1087,12 +1086,13 @@ door wood wooden~
 5 -1 2385
 E
 door wood wooden~
-There is a large wooden door to the west. On it is painted a silver crescent.
+  There is a large wooden door to the west.  On it is painted a silver
+crescent.
 ~
 S
 #2393
 Great Hall~
-  This is the southeast end of Loring's Great Hall.  Old, faded standards
+  This is the southeast end of Loring's great hall.  Old, faded standards
 line the walls.  Thick vegetation sprouts from the floor and on the large
 oak table in the center of the hall.  The remainder of the hall lies to
 the north and west. 
@@ -1116,7 +1116,8 @@ D3
 0 -1 2392
 E
 door wood south~
-There is a large wooden door to the south. On it is painted a silver crescent.
+  There is a large wooden door to the south.  On it is painted a silver
+crescent.
 ~
 S
 #2394
@@ -1135,8 +1136,8 @@ S
 #2395
 Stairwell~
   This stairwell leads up to the sleeping quarters.  To the east is a
-steel door leading to Loring's Study.  Through the wooden door on the
-north wall is the Great Hall 
+steel door leading to Loring's study.  Through the wooden door on the
+north wall is the great hall 
 ~
 14 520 2
 D0
@@ -1157,7 +1158,7 @@ Loring's Study~
   This is Loring's private study.  It appears to be untouched by the
 overgrowth in the rest of the manor.  A large crimson carpet covers the
 floor.  In the center of the carpet is the emblem of a black panther.
-Near the east wall sits an oaken desk and chair of fine workmanship. The
+Near the east wall sits an oaken desk and chair of fine workmanship.  The
 north and south walls are lined with bookshelves, packed with bound
 volumes and scrolls. 
 ~
@@ -1168,8 +1169,8 @@ door steel~
 1 -1 2395
 E
 book bookshelves shelves~
-These tall bookshelves are old and dusty. Some of the higher shelves appear
-to have been untouched for years.
+  These tall bookshelves are old and dusty.  Some of the higher shelves
+appear to have been untouched for years.
 ~
 S
 #2397
@@ -1188,7 +1189,8 @@ door wood west~
 5 2362 2398
 E
 door wood west~
-There is a wooden door to the west. On it is painted a silver crescent.
+  There is a wooden door to the west.  On it is painted a silver
+crescent.
 ~
 S
 #2398
@@ -1204,7 +1206,8 @@ door wood east~
 5 2362 2397
 E
 door wood east~
-There is a wooden door to the east. On it is painted a silver crescent.
+  There is a wooden door to the east.  On it is painted a silver
+crescent.
 ~
 S
 #2399
@@ -1232,10 +1235,11 @@ D5
 0 -1 2395
 S
 #2400
-Guest room~
+Guest Room~
   This room was once used for visiting kings, but through the years it
-has fallen to disrepair.  Under the overgrown weed can be seen an ornate
-carpet.  There is a comfortable, four-poster bed on the north wall. 
+has fallen into disrepair.  Under the overgrown weeds can be seen an
+ornate carpet.  There is a comfortable, four-poster bed on the north
+wall. 
 ~
 14 520 3
 D3

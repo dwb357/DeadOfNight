@@ -329,7 +329,7 @@ Resting here you see a huge coffin with the image of the great Akinra.
 500 50000 -1
 E
 coffin sarcophagus~
-The beautiful design of this sarcophagus does not hide the small hidden
+  The beautiful design of this sarcophagus does not hide the small hidden
 diamond lock to your trained eye.
 ~
 #2305
@@ -475,8 +475,8 @@ up~
 ~
 S
 #2299
-North Face of Pryamid~
-  Guess what... you see sand. 
+North Face of Pyramid~
+  Guess what?  You see sand. 
 ~
 36 0 0
 D1
@@ -550,7 +550,7 @@ D5
 S
 #2304
 Storage Room~
-  This room is filled with religious artifacts...  candles, robes,
+  This room is filled with religious artifacts... candles, robes,
 incense, and small stone daggers (too small to be useful). 
 ~
 36 9 0
@@ -584,8 +584,8 @@ D4
 S
 #2306
 East Face of Pyramid~
-  Sand, sand, and more sand...  off into the distance you see a
-sandstorm.  Is it heading this way? 
+  Sand, sand, and more sand... off into the distance you see a sandstorm. 
+Is it heading this way? 
 ~
 36 0 0
 D0
@@ -719,7 +719,7 @@ D0
 ~
 0 -1 2305
 D5
-The iron door looks unopenable without the proper key.
+The iron door looks un-openable without the proper key.
 The eyes of the horned devil glow slightly.
 ~
 iron~
@@ -760,7 +760,7 @@ D1
 ~
 0 -1 2318
 D3
-The maze continues. You hear chanting and the sounds of slithering.
+The maze continues.  You hear chanting and the sounds of slithering.
 ~
 ~
 0 -1 2316
@@ -771,14 +771,17 @@ Maze?~
 ~
 36 9 0
 D1
+
 ~
 ~
 0 -1 2319
 D2
+
 ~
 ~
 0 -1 2324
 D3
+
 ~
 ~
 0 -1 2317
@@ -789,7 +792,7 @@ Maze?~
 ~
 36 9 0
 D2
-The maze continues. You hear a guttural moaning from this direction.
+The maze continues.  You hear a guttural moaning from this direction.
 ~
 ~
 0 -1 2325
@@ -881,8 +884,8 @@ S
 #2325
 Dead End~
   This corridor ends here, but a lonely spectre looks up as you enter. 
-He is carrying a sapphire bracelet.   He looks into your eyes almost as
-if too say, "I'm sorry, but I have to kill you."
+He is carrying a sapphire bracelet.  He looks into your eyes almost as if
+too say, "I'm sorry, but I have to kill you."
 ~
 36 9 0
 D0
@@ -1008,7 +1011,7 @@ The maze continues to the north.
 ~
 0 -1 2326
 D2
-The maze continues south. You hear sounds from this direction.
+The maze continues south.  You hear sounds from this direction.
 ~
 ~
 0 -1 2338

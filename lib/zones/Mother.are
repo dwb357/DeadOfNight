@@ -1,8 +1,8 @@
 #MOBILES
 #7600
 low grove guard~
-the Grove guard~
-The trainee Grove guard lurks here ready to stop unwelcome visitors.
+the Grove Guard~
+The trainee Grove Guard lurks here ready to stop unwelcome visitors.
 ~
 A young trainee grove guard is still learning this guarding business. 
 Even so he manages to show the marks of several fights.
@@ -23,10 +23,10 @@ F
 ~
 #7601
 mid grove guard~
-the Grove guard~
-The Grove guard lurks here ready to stop unwelcome visitors.
+the Grove Guard~
+The Grove Guard lurks here ready to stop unwelcome visitors.
 ~
-Tall and astute, the Grove guard has faced many challengers in her day. 
+Tall and astute, the Grove Guard has faced many challengers in her day. 
 She protects the Grove from attack with a ferocity matched by few.
 ~
 66 34603066 0 A 2
@@ -45,7 +45,7 @@ F
 ~
 #7602
 high grove guard~
-the Grove guard~
+the Grove Guard~
 The Master Grove Guard lurks here ready to stop unwelcome visitors.
 ~
 Seemingly oddly placed, the Master Grove Guard is a woman of unmatched
@@ -130,7 +130,7 @@ F
 #7606
 stag~
 a stag~
-A tall intelligent Stag examines his surrounds.
+A tall intelligent stag examines his surrounds.
 ~
 This tall stag's eyes glow with deep, powerful intelligence.  In these
 troubled times, the King and Queen often consult with the stags for
@@ -446,7 +446,7 @@ L
 #7600
 A Forest Path~
   The forest path winds off to the north; a dim area of trees, shrubs and
-animals.  The tracks on the ground show that many have travelled along
+animals.  The tracks on the ground show that many have traveled along
 the path deeper into the forest but few have returned.  The small tree
 close by looks like the branches would be relatively easy to climb.  A
 small deer comes meandering into view in the distance for a split second.
@@ -469,7 +469,7 @@ S
 #7601
 The Path Continues~
   The narrowing path seems to be getting crowded by trees, small shrubs
-grow in all the wrong places for travelling, with the way to the north
+grow in all the wrong places for traveling, with the way to the north
 seeming almost blocked by a large tree.  Footmarks heading north make up
 the majority; the lone set that make their way south appears to have made
 by someone dragging their right foot.  The noises of whip birds and the
@@ -491,8 +491,8 @@ A Small Clearing~
 tree in existence in the very center.  From this area a few choices
 present themselves, with tracks splitting off to the east and west.  Both
 tracks are much wider and well worn then the meager track vanishing into
-the bush to the north.  A confluence of sound; birds, trees rustling, and
-quiet lapping of water; are audible at this place.
+the bush to the north.  A confluence of sound - birds, trees rustling,
+and quiet lapping of water - are audible at this place.
 ~
 0 0 3
 D2
@@ -599,7 +599,7 @@ S
 #7609
 The West Path~
   The forest seems different in this area, a little nicer to the
-traveller.  The number of animals that can be seen in the forest seems to
+traveler.  The number of animals that can be seen in the forest seems to
 increase as the path continues to the west - and they look more
 intelligent.  The trees appear to be attempting to form a canopy that
 causes mottled sunlight when the sun is up, while not blocking the path.
@@ -769,7 +769,7 @@ D0
 S
 #7619
 The East Path~
-  As the path heads east a sense of tranquillity envelops the fine trees
+  As the path heads east a sense of tranquility envelops the fine trees
 and picturesque flowers.  There is what seems to be a wonderfully
 arranged flower garden to one side of the path; however it appears to
 have grown that way on its own.
