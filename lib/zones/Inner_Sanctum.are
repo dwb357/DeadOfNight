@@ -104,7 +104,7 @@ D4
 ~
 0 0 1418
 P
-password -reclose=12 -hide 5 salute statue $n snaps a firm salute at the statue.
+password -reclose=12 -hide down salute statue $n snaps a firm salute at the statue.
 S
 #30626
 Entrance to the Inner Sanctum~
