@@ -849,8 +849,9 @@ Syntax: attribute
   This command shows various information about your character such as,
 Armor class, Stats, Hit and Damage, etc...  You see more and more
 information as your levels increase.  You should be able to see your
-stats at level 12 and Hit and Damage by 14th level, after which no
-more information will be concealed.
+stats at level 12 and Hit and Damage by 14th level, 20th finally 
+brings the immunities, reistances and susceptabilities.  After that
+no more details should be revealed.
 
 See Also: TOHIT, DAMAGE, RESISTANCES, IMMUNITIES, ARMOR CLASS,
                    SAVING THROWS, ALIGNMENT, WISDOM, INTELLIGENCE, 
