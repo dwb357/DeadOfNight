@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2000/01/22 02:10:18 $						  *
-*  $Revision: 1.142 $							  *
+*  $Date: 2000/01/23 21:15:58 $						  *
+*  $Revision: 1.143 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -3288,7 +3288,7 @@ void	RaiseUndead(void)
 	}
     }
 
-    if(corpses != 0)
+    if(corpses == 0)
 	print_log("Created 0 zombies from 0 deaths (0%%/%d%%)", chance);
     else
 	print_log("Created %d zombies from %d deaths (%d%%/%d%%)",
