@@ -1971,6 +1971,16 @@ M 0 1232 3 1210       A Happy Drunk (at Inn)
 M 0 1233 2 1240       A Beggar in poor alley
 M 0 1233 2 1244       A Beggar in Grubby Inn
 M 0 1230 10 1228       The Janitor
+M 0 446 3 1228	      bounty 10
+M 0 447 3 1228	      bounty 20
+M 0 448 3 1228	      bounty 30
+M 0 449 3 1228	      bounty 40
+M 0 450 3 1228	      bounty 50
+M 0 451 3 1228	      bounty 60
+M 0 452 3 1228	      bounty 70
+M 0 453 3 1228	      bounty 80
+M 0 454 3 1228	      bounty 90
+M 0 455 3 1228	      bounty 100
 S
 #SHOPS
 #1207
