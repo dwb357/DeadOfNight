@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:49 $
-*  $Revision: 1.17 $
+*  $Date: 1998/07/17 00:28:56 $
+*  $Revision: 1.18 $
 */
 
 #ifndef CONSTANTS_H
@@ -83,7 +83,7 @@ extern const char* player_bits[];
 extern const char* position_types[];
 extern const char* connected_types[];
 extern const struct race_info race_info[];
-extern const int race_app[MAX_LEVEL_IND + 1][MAX_PC_RACE + 1];
+extern const int race_app[NCLASS][MAX_PC_RACE + 1];
 extern const struct str_app_type str_app[];
 extern const struct dex_skill_type dex_app_skill[];
 extern const struct dex_app_type dex_app[];

@@ -2,8 +2,8 @@
 **  magicutils -- stuff that makes the magic files easier to read.
 *
 *  $Author: dwbx $
-*  $Date: 1998/07/16 22:49:01 $
-*  $Revision: 1.18 $
+*  $Date: 1998/07/16 22:56:39 $
+*  $Revision: 1.19 $
 */
 
 #include "config.h"
@@ -89,6 +89,7 @@ void SwitchStuff( struct char_data *giver, struct char_data *taker)
 	}
 	for (j = 0;j<=MAX_LEVEL_IND;j++) {
 	    taker->level[j] = giver->level[j];
+	    taker->high_level[j] = giver->high_level[j];
 	}
     }
 

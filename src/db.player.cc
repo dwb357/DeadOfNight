@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/08/16 20:35:18 $
-*  $Revision: 1.88 $
+*  $Date: 1998/08/17 03:53:00 $
+*  $Revision: 1.89 $
  */
 
 
@@ -1951,7 +1951,7 @@ int RacialLearnModifier(struct char_data *ch, int skillno)
 	return 0;
     
     /* find the most appropriate class */
-    for(i = 0 ; i < MAX_CLASS ; ++i)
+    for(i = 0 ; i < NCLASS ; ++i)
     {
 	if(info->min_level[i] > 0 &&
 	   (GET_HIGH_LEVEL(ch, i) >= info->min_level[i]) &&
@@ -1963,7 +1963,7 @@ int RacialLearnModifier(struct char_data *ch, int skillno)
     
     /* multi's don't do anything as well as singles :) */
     if(HowManyClasses(ch) > 1) 
-	mod -= 10;
+	mod += 10;
     
     return mod;
 }
