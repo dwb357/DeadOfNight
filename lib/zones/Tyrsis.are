@@ -5,7 +5,7 @@ a peddler~
 A peddler is here working his way towards town to sell his goods.
 ~
 Scruffy clothes and oily hair mark this peddler as unsuccessful at his
-trade. It is unlikely that he will be selling anything worthwhile.
+trade.  It is unlikely that he will be selling anything worthwhile.
 ~
 192 0 25 A 0
 10 11 11 10d8+41 1d8+6
@@ -40,7 +40,7 @@ farmer tyrsis~
 a farmer~
 A farmer is here working his way towards town to sell his goods.
 ~
-This tough looking guy is driving his cart to the market in Tyrsis.
+This tough-looking guy is driving his cart to the market in Tyrsis.
 ~
 192 0 25 A 0
 10 11 11 10d8+41 1d8+6
@@ -78,8 +78,8 @@ a federation guard~
 A federation guard is standing here watching all travelers carefully.
 ~
 A Federation guard is here checking everyone attempting to leave the
-city.  A large portion of those are being denied to leave.  You wonder
-who they are looking for and hope it isn't you.
+city.  A large portion of those are being denied.  You wonder who they
+are looking for and hope it isn't you.
 ~
 3 0 -25 A 1
 20 1 1 20d8+241 2d8+11
@@ -99,8 +99,8 @@ a federation seeker~
 A federation seeker is standing here aiding the guards in their work.
 ~
 This man is wearing dark hooded robes.  Only the most basic facial
-features can be discerned but it is clear from the wolf's head badge that
-he is one of the dreaded seekers of the federation.
+features can be discerned, but it is clear from the wolf's head badge
+that he is one of the dreaded seekers of the federation.
 ~
 3 32896 -25 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -121,8 +121,8 @@ A federation guard is standing here guarding things and keeping the peace.
 ~
 A federation guard is here trying to look inconspicuous in the crowd but
 obviously carefully watching everything that is going on.  The federation
-guards are known for their efficiency and brutality.  They are a close
-knit group.
+guards are known for their efficiency and brutality.  They are a
+close-knit group.
 ~
 3 0 -25 A 1
 20 1 1 20d8+241 2d8+11
@@ -143,7 +143,7 @@ A federation trainee is here training to be a guard.
 ~
 This guy looks a lot like the federation guards you've seen all over the
 place but something is a little different about him.  At first you can't
-figure it out but then it becomes apparent as he starts to spar with
+figure it, out but then it becomes apparent as he starts to spar with
 another of his kin.  He is green.  He obviously has very little knowledge
 of real fighting techniques.
 ~
@@ -162,7 +162,7 @@ F
 #4658
 federation sergeant training~
 a federation sergeant~
-A federation Sergeant is here training new recruits.
+A federation sergeant is here training new recruits.
 ~
 After watching this man spar with the trainees for only a short time it
 is apparent that he is in excellent shape and is fully trained in the
@@ -188,8 +188,8 @@ a federation seeker~
 A federation seeker is standing here aiding the sergeant in his work.
 ~
 This man is wearing dark hooded robes.  Only the most basic facial
-features can be discerned but it is clear from the wolf's head badge that
-he is one of the dreaded seekers of the federation.
+features can be discerned, but it is clear from the wolf's head badge
+that he is one of the dreaded seekers of the federation.
 ~
 3 32896 -25 A 0
 25 0 0 500 3d3+15
@@ -230,8 +230,8 @@ A federation guard is standing here guarding things and keeping the peace.
 ~
 A federation guard is here trying to look inconspicuous in the crowd but
 obviously carefully watching everything that is going on.  The federation
-guards are known for their efficiency and brutality.  They are a close
-knit group.
+guards are known for their efficiency and brutality.  They are a
+close-knit group.
 ~
 65 0 -25 A 1
 20 4 4 320 3d3+12
@@ -292,8 +292,8 @@ a beggar~
 A beggar sidles up to you and tries to talk some small change out of you.
 ~
 A disgusting street vermin sidles up to you and petitions you for a
-handout. He wants money of course so he can buy booze at the local bar. 
-It's always wise to give these guys food instead of money otherwise its
+handout.  He wants money of course so he can buy booze at the local bar. 
+It's always wise to give these guys food instead of money, otherwise its
 just wasted.
 ~
 192 0 25 A 0
@@ -309,7 +309,7 @@ F
 #4665
 citizen~
 a citizen~
-A citizen walks though the crowd minding his own business.
+A citizen walks though the crowd, minding his own business.
 ~
 This guy doesn't look like a traveler.  He probably lives here somewhere
 off the main Tyrsian Way.  Nothing particularly interesting about him
@@ -328,7 +328,7 @@ F
 #4666
 street magician~
 a street magician~
-A magician is here entertaining the crowd with his slight of hand.
+A magician is here, entertaining the crowd with his slight of hand.
 ~
 Obviously not a real magician but quite successful at entertaining
 chicanery.  He seems to be making quite a name for himself here.
@@ -406,10 +406,10 @@ shadowen type1~
 a shadowen~
 A dark, humanoid creature shuffles toward you.
 ~
-This creature looks humanoid but just barely.  It looks DEAD but
-obviously is not because its coming toward you at a frightening pace. 
+This creature looks humanoid but just barely.  It looks dead but
+obviously is not, because its coming toward you at a frightening pace. 
 Its clothes are in rags and even its flesh is ragged or just missing in
-places.  The most unnerving feature is its glowing red eyes which leave
+places.  The most unnerving feature is its glowing red eyes, which leave
 you someone entranced...
 ~
 193 32896 -1000 A 2
@@ -429,10 +429,10 @@ shadowen type2~
 a shadowen~
 A dark, humanoid creature shuffles toward you.
 ~
-This creature looks humanoid but just barely.  It looks DEAD but
+This creature looks humanoid but just barely.  It looks dead but
 obviously is not because its coming toward you at a frightening pace. 
 Its clothes are in rags and even its flesh is ragged or just missing in
-places.  The most unnerving feature is its glowing red eyes which leave
+places.  The most unnerving feature is its glowing red eyes, which leave
 you someone entranced...
 ~
 193 32896 -1000 A 2
@@ -452,10 +452,10 @@ shadowen type3~
 a shadowen~
 A dark, humanoid creature shuffles toward you.
 ~
-This creature looks humanoid but just barely.  It looks DEAD but
+This creature looks humanoid but just barely.  It looks dead but
 obviously is not because its coming toward you at a frightening pace. 
 Its clothes are in rags and even its flesh is ragged or just missing in
-places.  The most unnerving feature is its glowing red eyes which leave
+places.  The most unnerving feature is its glowing red eyes, which leave
 you someone entranced...
 ~
 193 32896 -1000 A 2
@@ -475,10 +475,10 @@ shadowen type4~
 a shadowen~
 A dark, humanoid creature shuffles toward you.
 ~
-This creature looks humanoid but just barely.  It looks DEAD but
+This creature looks humanoid but just barely.  It looks dead but
 obviously is not because its coming toward you at a frightening pace. 
 Its clothes are in rags and even its flesh is ragged or just missing in
-places.  The most unnerving feature is its glowing red eyes which leave
+places.  The most unnerving feature is its glowing red eyes, which leave
 you someone entranced...
 ~
 193 32896 -1000 A 3
@@ -498,10 +498,10 @@ shadowen type5~
 a shadowen~
 A dark, humanoid creature shuffles toward you.
 ~
-This creature looks humanoid but just barely.  It looks DEAD but
+This creature looks humanoid but just barely.  It looks dead but
 obviously is not because its coming toward you at a frightening pace. 
 Its clothes are in rags and even its flesh is ragged or just missing in
-places.  The most unnerving feature is its glowing red eyes which leave
+places.  The most unnerving feature is its glowing red eyes, which leave
 you someone entranced...
 ~
 193 32896 -1000 A 0
@@ -521,7 +521,7 @@ rimmer dall~
 Rimmer Dall~
 Rimmer Dall, the First Seeker stands before you and he doesn't look happy.
 ~
->From the special wolf's head badge you can tell that this is Rimmer Dall,
+From the special wolf's head badge you can tell that this is Rimmer Dall,
 the First Seeker.  He did not rise to that rank, he really is the first
 to take up the Seeker name and is rumored to be the real leader of the
 federation itself.  The utterance of his name leaves Freeborn quaking in
@@ -545,10 +545,10 @@ the creeper~
 A creature the size of a barn and composed of both flesh and metal is here.
 ~
 This creature is huge!  On top of what look like 8 tiny ant legs compared
-to its body is an iron-clad horror!  Not just clad in iron, but composed
+to its body is an ironclad horror!  Not just clad in iron, but composed
 of it as well, intermixed with flesh and bone.  They are dark creatures
 created by corrupt elven magic of ages past for the purpose of defeating
-entire armies. It will have no problem defeating you.  Your best choice
+entire armies.  It will have no problem defeating you.  Your best choice
 would be to FLEE!
 ~
 4194338 32896 0 L 6
@@ -570,10 +570,10 @@ shadowen sewer~
 a shadowen~
 A dark, humanoid creature shuffles toward you.
 ~
-This creature looks humanoid but just barely.  It looks DEAD but
+This creature looks humanoid but just barely.  It looks dead but
 obviously is not because its coming toward you at a frightening pace. 
 Its clothes are in rags and even its flesh is ragged or just missing in
-places.  The most unnerving feature is its glowing red eyes which leave
+places.  The most unnerving feature is its glowing red eyes, which leave
 you someone entranced...
 ~
 193 32896 -1000 A 2
@@ -600,15 +600,13 @@ successfully.
 2 0 1000 L 2
 25 -4 -4 25d8+396 3d8+12
 5000 80000
-8 8 1
-The mole whispers "West is freedom. East is shadowen who offer you things
-worse than death".
+-1 -1 1
+
 ~
 You hear some shuffling from nearby.
 ~
 S
-The mole whispers "West is freedom. East is shadowen who offer you things
-worse than death".
+
 ~
 F
 You hear some shuffling from nearby.
@@ -616,13 +614,13 @@ You hear some shuffling from nearby.
 #4679
 lewie broker pawn~
 Lewie~
-Lewie the pawn broker is here polishing some of his wares.
+Lewie the pawnbroker is here polishing some of his wares.
 ~
-Lewie is your typical business man in this part of the city.  His greasy
+Lewie is your typical businessman in this part of the city.  His greasy
 hair has been chopped haphazardly, which matches the style of his greying
 beard.  His clothes probably came from his shop... perhaps once fine
-garments, they are miss fitted and rather worn.  He has a pleasant look
-on his face, as if he had just successfully swindled someone.
+garments, they are mis-fitted and rather worn.  He has a pleasant look on
+his face, as if he had just successfully swindled someone.
 ~
 6 8 0 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -639,7 +637,7 @@ F
 #OBJECTS
 #4650
 sword shannara fed~
-the Sword of Shannara~
+the sword of Shannara~
 An ordinary broadsword lies on the ground.
 ~
 ~
@@ -739,7 +737,7 @@ A
 12 50
 #4658
 sign tyrsis~
-the Sign to Tyrsis~
+the sign to Tyrsis~
 There is a sign here pointing towards Tyrsis.
 ~
 ~
@@ -748,13 +746,13 @@ There is a sign here pointing towards Tyrsis.
 25 1 1
 E
 graffiti~
-Federation SUX! Down with the Tyrants! Death to the Seekers!
+  Federation SUX! Down with the Tyrants! Death to the Seekers!
   --Freeborn
 ~
 E
 sign~
-The sign points east towards the Federation held city of Tyrsis.
-There is some graffiti on the sign as well.
+  The sign points east towards the Federation held city of Tyrsis.  There
+is some graffiti on the sign as well.
 ~
 #4659
 key grate fed~
@@ -828,9 +826,9 @@ D3
 S
 #4654
 The Cobblestone Path~
-  You are approaching the city gates of Tyrsis.  There is a constant
-flow of merchants and peddlers and just basic miscreants passing by
-here on their way to the market. 
+  You are approaching the city gates of Tyrsis.  There is a constant flow
+of merchants and peddlers and just basic miscreants passing by here on
+their way to the market. 
 ~
 16 0 2
 D1
@@ -847,7 +845,7 @@ S
 #4655
 Outside West Gate of Tyrsis~
   You are outside the city gates of Tyrsis.  Several federation guards
-are here supposedly to watch out for miscreants but they don't seem
+are here, supposedly to watch out for miscreants, but they don't seem
 too interested in their job.  Even if you were up to no good it would
 be easy to get in. 
 ~
@@ -869,27 +867,27 @@ gate~
 E
 gate~
   It is a set of very big double doors made from hard wood.  They have
-been reinforced with large iron bands to make them even more sturdy.
-These gates have only failed once and that was against the awesome
-armies of the Warlock Lord in ages past.
+been reinforced with large iron bands to make them even sturdier.  These
+gates have only failed once and that was against the awesome armies of
+the Warlock Lord in ages past.
 ~
 E
 wall~
-  The Outer Wall is built from large gray rocks that have been
-fastened to each other with some kind of mortar.  It is a full 100
-feet high.  They have only been breached once and that was by the
-awesome army of the Warlock Lord in ages past.
+  The outer wall is built from large gray rocks that have been fastened
+to each other with some kind of mortar.  It is a full 100 feet high. 
+They have only been breached once and that was by the awesome army of the
+Warlock Lord in ages past.
 ~
 S
 #4656
 Inside West Gate of Tyrsis~
-  You are inside the city gates of Tyrsis.  Several federation guards
-are here inspecting everyone seeking to leave the city.  It seems that
-it is easier to get into Tyrsis than it is to get out.  There are a
-few of the dreaded seekers aiding in the search as well.  If you are
-planning on leaving any time soon, better find another way out.  You
-can see the beginning of the Tyrsian Way to the east.  On either side
-of you are guard towers and a catwalk above connecting them.
+  You are inside the city gates of Tyrsis.  Several federation guards are
+here inspecting everyone seeking to leave the city.  It seems that it is
+easier to get into Tyrsis than it is to get out.  There are a few of the
+dreaded seekers aiding in the search as well.  If you are planning on
+leaving any time soon, better find another way out.  You can see the
+beginning of the Tyrsian Way to the east.  On either side of you are
+guard towers and a catwalk above connecting them.
 ~
 16 0 1
 D0
@@ -914,16 +912,16 @@ D3
 E
 gate~
   It is a set of very big double doors made from hard wood.  They have
-been reinforced with large iron bands to make them even more sturdy.
-These gates have only failed once and that was against the awesome
-armies of the Warlock Lord in ages past.
+been reinforced with large iron bands to make them even sturdier.  These
+gates have only failed once and that was against the awesome armies of
+the Warlock Lord in ages past.
 ~
 E
 wall~
-  The Outer Wall is built from large gray rocks that have been
-fastened to each other with some kind of mortar.  It is a full 100
-feet high.  They have only been breached once and that was by the
-awesome army of the Warlock Lord in ages past.
+  The outer wall is built from large gray rocks that have been fastened
+to each other with some kind of mortar.  It is a full 100 feet high. 
+They have only been breached once and that was by the awesome army of the
+Warlock Lord in ages past.
 ~
 E
 catwalk~
@@ -932,9 +930,9 @@ across it from one tower to the other.
 ~
 E
 tower towers~
-  Both of the guard towers are built from large gray rocks that have
-been fastened to each other with some kind of mortar, just like the
-outer wall.
+  Both of the guard towers are built from large gray rocks that have been
+fastened to each other with some kind of mortar, just like the outer
+wall.
 ~
 S
 #4657
@@ -1003,7 +1001,7 @@ S
 #4660
 The Tyrsian Way~
   You are on the Tyrsian Way.  To the east is the courtyard and beyond
-that the People's Park.  To the west is the entrance to the city. Side
+that the People's Park.  To the west is the entrance to the city.  Side
 streets branch off into a maze of residential areas to the north and
 south. 
 ~
@@ -1048,10 +1046,10 @@ gate~
 S
 #4662
 Western Courtyard~
-  You are in a Courtyard.  Merchants, and entertainers usually come
-here to ply their trade and today is no exception.  There are a few
-Federation guards here to ensure safety and order.  To the east is
-the People's Park.  To the west is the entrance to the city. 
+  You are in a Courtyard.  Merchants, and entertainers usually come here
+to ply their trade and today is no exception.  There are a few Federation
+guards here to ensure safety and order.  To the east is the People's
+Park.  To the west is the entrance to the city. 
 ~
 16 0 1
 D0
@@ -1074,10 +1072,10 @@ gate~
 S
 #4663
 Central Courtyard~
-  You are in a Courtyard.  Merchants, and entertainers usually come
-here to ply their trade and today is no exception.  There are a few
-Federation guards here to ensure safety and order.  To the east is
-the People's Park.  To the west is the entrance to the city. 
+  You are in a Courtyard.  Merchants, and entertainers usually come here
+to ply their trade and today is no exception.  There are a few Federation
+guards here to ensure safety and order.  To the east is the People's
+Park.  To the west is the entrance to the city. 
 ~
 16 0 1
 D0
@@ -1099,10 +1097,10 @@ gate~
 S
 #4664
 Eastern Courtyard~
-  You are in a Courtyard.  Merchants, and entertainers usually come
-here to ply their trade and today is no exception.  There are a few
-Federation guards here to ensure safety and order.  To the east is
-the People's Park.  To the west is the entrance to the city. 
+  You are in a Courtyard.  Merchants, and entertainers usually come here
+to ply their trade and today is no exception.  There are a few Federation
+guards here to ensure safety and order.  To the east is the People's
+Park.  To the west is the entrance to the city. 
 ~
 16 0 1
 D0
@@ -1158,9 +1156,8 @@ S
 #4667
 The Tyrsian Way~
   You are on the Tyrsian Way.  To the west is the courtyard and beyond
-that the entrance to the city.  To the east is the People's Park.
-The Bridge of Sendic which is the only link from the outer city to
-the Palace or the Kings comes to ground here. 
+that the entrance to the city.  To the east is the People's Park.  The
+Bridge of Sendic comes to ground here. 
 ~
 16 0 1
 D1
@@ -1180,12 +1177,11 @@ D4
 S
 #4668
 Western People's Park~
-  You are in the People's park.  The Bridge of Sendic lifts high
-overhead stretching east over a wide ravine and to the Palace of the
-Kings of Tyrsis.  The park is a carefully trimmed stretch of lawn with
-broad-leafed trees that spread away towards a low wall to the east and
-a cluster of buildings.  Beyond that a forest threatens to rise up out
-of the ravine and beyond that lies the Palace of the Kings of Tyrsis. 
+  You are in the People's park.  The Bridge of Sendic lifts high overhead
+stretching east over a wide ravine.  The park is a carefully trimmed
+stretch of lawn with broad-leafed trees that spread away towards a low
+wall to the east and a cluster of buildings.  Beyond that a forest
+threatens to rise up out of the ravine.
 ~
 16 0 2
 D0
@@ -1209,22 +1205,21 @@ E
 park people people's~
   The People's Park was built long ago before the Federation came.  It
 was a tribute to the freedom of the people.  Now, under the tyranny of
-Federation rule, it is a ludicrously outdated symbol which hardly
-anyone still remembers.
+Federation rule, it is a ludicrously outdated symbol which hardly anyone
+still remembers.
 ~
 E
 vault shannara~
-The vault can clearly be seen to the east.
+  The vault can clearly be seen to the east.
 ~
 S
 #4669
 Central People's Park~
   You are in the People's park.  The Bridge of Sendic lifts high overhead
-stretching east over a wide ravine and to the Palace of the Kings of
-Tyrsis.  The park is a carefully trimmed stretch of lawn with
-broad-leafed trees that spread away towards a low wall to the east and a
-cluster of buildings.  Beyond that a forest threatens to rise up out of
-the ravine and beyond that lies the Palace of the Kings of Tyrsis.
+stretching east over a wide ravine.  The park is a carefully trimmed
+stretch of lawn with broad-leafed trees that spread away towards a low
+wall to the east and a cluster of buildings.  Beyond that a forest
+threatens to rise up out of the ravine.
 ~
 16 0 2
 D0
@@ -1253,26 +1248,25 @@ park people people's~
 was a tribute to the freedom of the people.  Now, under the tyranny of
 Federation rule, it is a ludicrously outdated symbol which hardly
 anyone still remembers.
-  The Vault of the Shannarra's is here.
+  The Vault of Shannara's is here.
 ~
 E
 vault shannara~
-  The vault of the Shannarra is something of a national monument.  It
+  The vault of the Shannara is something of a national monument.  It
 symbolizes the combined strength of the four races, human, elf, dwarf,
-and troll.  It is a white marble construction. A stone door leads into
-it. There is nothing inside really.  Not even artwork or carved
-stonework. Even the Sword of Shannarra disappeared from here ages ago.
+and troll.  It is a white marble construction.  A stone door leads into
+it.  There is nothing inside really.  Not even artwork or carved
+stonework.  Even the Sword of Shannara disappeared from here ages ago.
 ~
 S
 #4670
 Eastern People's Park~
   You are in the People's park.  The Bridge of Sendic lifts high overhead
-stretching east over a wide ravine and to the Palace of the Kings of
-Tyrsis.  The park is a carefully trimmed stretch of lawn with
-broad-leafed trees that spread away towards a low wall to the east and a
-cluster of buildings.  Far to the east, a forest threatens to rise up out
-of a ravine and beyond that lies the Palace of the Kings of Tyrsis.  A
-guard tower looms above you to the south.
+stretching east over a wide ravine.  The park is a carefully trimmed
+stretch of lawn with broad-leafed trees that spread away towards a low
+wall to the east and a cluster of buildings.  Far to the east, a forest
+threatens to rise up out of a ravine.  A guard tower looms above you to
+the south.
 ~
 16 0 2
 D0
@@ -1295,12 +1289,12 @@ E
 park people people's~
   The People's Park was built long ago before the Federation came.  It
 was a tribute to the freedom of the people.  Now, under the tyranny of
-Federation rule, it is a ludicrously outdated symbol which hardly
-anyone still remembers.
+Federation rule, it is a ludicrously outdated symbol which hardly anyone
+still remembers.
 ~
 E
 vault shannara~
-The vault can clearly be seen to the west.
+  The vault can clearly be seen to the west.
 ~
 E
 ravine pit~
@@ -1316,9 +1310,9 @@ see. perhaps you should look closer.
 E
 closer~
   As you take a closer look you see something just below the Federation
-gate house which wards the Bridge of Sendic you see a scattering of
+gatehouse, which wards the Bridge of Sendic.  You see a scattering of
 huge stone blocks just barely peeking out of the forest.  Can it be?
-Is that the remains of the Bridge of Sendic which was collapsed during
+Is that the remains of the Bridge of Sendic that was collapsed during
 the assault of the Warlock Lord so many years ago?  And if it is, that
 means the real People's Park is down there.  And that means, the real
 Vault of the Shannarra is down there too!  Could the Sword of the
@@ -1326,23 +1320,14 @@ Shannarra still be inside?  You can only hope.  What an insidious
 propaganda campaign the Federation must have made to keep this a
 secret!
 ~
-E
-palace~
-  The palace looms just across the ravine.  All its doors and windows
-are shuttered.  The stones of the palace are scared and dirty, and the
-whole of it has the look of something that has not been in use for
-decades.  Yet ever since the Federation took over the city they have
-occupied the Palace of the Kings of Tyrsis but no one seems to know
-what they use it for.
-~
 S
 #4671
 Guard House~
-  You are in a guard house.  Naturally several federation guards are here
+  You are in a guardhouse.  Naturally several federation guards are here
 doing what they do best...  nothing.  Outside there is a training field
-where lots a veritable federation army is training under the watchful eye
-of several sergeants and seekers.  There is a stairway leading to the
-tower and the city walls. 
+where a veritable federation army is training under the watchful eye of
+several sergeants and seekers.  There is a stairway leading to the tower
+and the city walls. 
 ~
 16 0 0
 D0
@@ -1363,11 +1348,11 @@ You see a guard tower.
 S
 #4672
 Guard House~
-  You are in a guard house.  Naturally several federation guards are here
+  You are in a guardhouse.  Naturally several federation guards are here
 doing what they do best...  nothing.  Outside there is a training field
-where lots a veritable federation army is training under the watchful eye
-of several sergeants and seekers.  There is a stairway leading to the
-tower and the city walls. 
+where a veritable federation army is training under the watchful eye of
+several sergeants and seekers.  There is a stairway leading to the tower
+and the city walls. 
 ~
 16 8 0
 D0
@@ -1388,33 +1373,33 @@ You see a guard tower.
 S
 #4673
 Training Grounds~
-  You are standing on one of the Federation army's training grounds.
-  There are a lot of soldiers here training under the close supervision
-of their sergeants and a few Seekers.  A guard house is south of here. 
+  You are standing on one of the Federation army's training grounds.  
+There are a lot of soldiers here training under the close supervision of
+their sergeants and a few Seekers.  A guardhouse is south of here. 
 ~
 16 0 2
 D2
-You see a guard house.
+You see a guardhouse.
 ~
 door south~
 0 -1 4671
 S
 #4674
 Training Grounds~
-  You are standing on one of the Federation army's training grounds.
-  There are a lot of soldiers here training under the close supervision
-of their sergeants and a few Seekers.  A guard house is north of here. 
+  You are standing on one of the Federation army's training grounds.   
+There are a lot of soldiers here training under the close supervision of
+their sergeants and a few Seekers.  A guardhouse is north of here. 
 ~
 16 0 2
 D0
-You see a guard house.
+You see a guardhouse.
 ~
 ~
 0 -1 4672
 S
 #4675
 Side Street~
-  You are on a side street.  Lots of commoners milling about going here
+  You are on a side street.  Lots of commoners milling about, going here
 and there.  Mostly residential homes here.  To the south is the Tyrsian
 Way. 
 ~
@@ -1431,13 +1416,13 @@ You see the Tyrsian Way.
 0 -1 4658
 E
 home resident residential~
-  Its just a normal house.  Nothing of interest.  Surely you don't
-want to rob some poor guys home do you?!?
+  It's just a normal house.  Nothing of interest.  Surely you don't
+want to rob some poor guys home, do you?!?
 ~
 S
 #4676
 Side Street~
-  You are on a side street.  Lots of commoners milling about going here
+  You are on a side street.  Lots of commoners milling about, going here
 and there.  Mostly residential homes here.  To the north is the Tyrsian
 Way. 
 ~
@@ -1453,13 +1438,13 @@ D2
 0 -1 4697
 E
 home resident residential~
-  Its just a normal house.  Nothing of interest.  Surely you don't
-want to rob some poor guys home do you?!?
+  It's just a normal house.  Nothing of interest.  Surely you don't
+want to rob some poor guys home, do you?!?
 ~
 S
 #4677
 Side Street~
-  You are on a side street.  Lots of commoners milling about going here
+  You are on a side street.  Lots of commoners milling about, going here
 and there.  Mostly residential homes here.  To the north is the Tyrsian
 Way. 
 ~
@@ -1475,13 +1460,13 @@ D2
 0 -1 4738
 E
 home resident residential~
-  Its just a normal house.  Nothing of interest.  Surely you don't
-want to rob some poor guys home do you?!?
+  It's just a normal house.  Nothing of interest.  Surely you don't
+want to rob some poor guys home, do you?!?
 ~
 S
 #4678
 Side Street~
-  You are on a side street.  Lots of commoners milling about going here
+  You are on a side street.  Lots of commoners milling about, going here
 and there.  Mostly residential homes here.  To the north is the Tyrsian
 Way. 
 ~
@@ -1497,8 +1482,8 @@ You see the Tyrsian Way.
 0 -1 4660
 E
 home resident residential~
-  Its just a normal house.  Nothing of interest.  Surely you don't
-want to rob some poor guys home do you?!?
+  It's just a normal house.  Nothing of interest.  Surely you don't
+want to rob some poor guys home, do you?!?
 ~
 S
 #4679
@@ -1607,7 +1592,7 @@ D3
 S
 #4685
 Guard Tower~
-  You are in a Guard tower which overlooks the outer walls.  There are a
+  You are in a guard tower that overlooks the outer walls.  There are a
 few Federation guards here.  A door to the east leads to the parapet
 above and a catwalk leads south to the adjacent guard tower. 
 ~
@@ -1623,14 +1608,14 @@ You see a parapet.
 ~
 0 -1 4689
 D5
-You see a guard house.
+You see a guardhouse.
 ~
 ~
 0 -1 4671
 S
 #4686
 Guard Tower~
-  You are in a Guard tower which overlooks the outer walls.  There are a
+  You are in a guard tower that overlooks the outer walls.  There are a
 few Federation guards here.  A door to the west leads to the parapet
 above and a catwalk leads north to the adjacent guard tower. 
 ~
@@ -1646,7 +1631,7 @@ You see a parapet.
 ~
 0 -1 4688
 D5
-You see a guard house.
+You see a guardhouse.
 ~
 ~
 0 -1 4672
@@ -1670,21 +1655,21 @@ You see a guard tower.
 E
 gate~
   It is a set of very big double doors made from hard wood.  They have
-been reinforced with large iron bands to make them even more sturdy.
-These gates have only failed once and that was against the awesome
-armies of the Warlock Lord in ages past.
+been reinforced with large iron bands to make them even sturdier.  These
+gates have only failed once and that was against the awesome armies of
+the Warlock Lord in ages past.
 ~
 E
 wall~
-  The Outer Wall is built from large gray rocks that have been
-fastened to each other with some kind of mortar.  It is a full 100
-feet high.  They have only been breached once and that was by the
-awesome army of the Warlock Lord in ages past.
+  The outer wall is built from large gray rocks that have been fastened
+to each other with some kind of mortar.  It is a full 100 feet high. 
+They have only been breached once and that was by the awesome army of the
+Warlock Lord in ages past.
 ~
 S
 #4688
 Parapet~
-  You are standing on top of the outer wall which extends to the north
+  You are standing on top of the outer wall, which extends to the north
 and south.  Directly below you are the city gates.  Federation guards are
 placed along the wall.  Usually only they are allowed up here. 
 ~
@@ -1701,22 +1686,22 @@ You see a guard tower.
 0 -1 4686
 E
 wall~
-  The Outer Wall is built from large gray rocks that have been
-fastened to each other with some kind of mortar.  It is a full 100
-feet high.  They have only been breached once and that was by the
-awesome army of the Warlock Lord in ages past.
+  The outer wall is built from large gray rocks that have been fastened
+to each other with some kind of mortar.  It is a full 100 feet high. 
+They have only been breached once and that was by the awesome army of the
+Warlock Lord in ages past.
 ~
 E
 gate~
   It is a set of very big double doors made from hard wood.  They have
-been reinforced with large iron bands to make them even more sturdy.
-These gates have only failed once and that was against the awesome
-armies of the Warlock Lord in ages past.
+been reinforced with large iron bands to make them even sturdier.  These
+gates have only failed once and that was against the awesome armies of
+the Warlock Lord in ages past.
 ~
 S
 #4689
 Parapet~
-  You are standing on top of the outer wall which extends to the north
+  You are standing on top of the outer wall, which extends to the north
 and south.  Directly below you are the city gates.  Federation guards are
 placed along the wall.  Usually only they are allowed up here. 
 ~
@@ -1733,24 +1718,24 @@ You see a parapet.
 0 -1 4690
 E
 wall~
-  The Outer Wall is built from large gray rocks that have been
-fastened to each other with some kind of mortar.  It is a full 100
-feet high.  They have only been breached once and that was by the
-awesome army of the Warlock Lord in ages past.
+  The outer wall is built from large gray rocks that have been fastened
+to each other with some kind of mortar.  It is a full 100 feet high. 
+They have only been breached once and that was by the awesome army of the
+Warlock Lord in ages past.
 ~
 E
 gate~
   It is a set of very big double doors made from hard wood.  They have
-been reinforced with large iron bands to make them even more sturdy.
-These gates have only failed once and that was against the awesome
-armies of the Warlock Lord in ages past.
+been reinforced with large iron bands to make them even sturdier.  These
+gates have only failed once and that was against the awesome armies of
+the Warlock Lord in ages past.
 ~
 S
 #4690
 Parapet~
-  You are standing on top of the outer wall which extends to the north
+  You are standing on top of the outer wall, which extends to the north
 and south.  Directly below you are the city gates.  Federation guards are
-placed along the wall.  Usually only they are allowed up here. You are
+placed along the wall.  Usually only they are allowed up here.  You are
 directly above the city gates now. 
 ~
 16 64 1
@@ -1766,21 +1751,21 @@ You see a parapet.
 0 -1 4688
 E
 wall~
-  The Outer Wall is built from large gray rocks that have been
-fastened to each other with some kind of mortar.  It is a full 100
-feet high.  They have only been breached once and that was by the
-awesome army of the Warlock Lord in ages past.
+  The outer wall is built from large gray rocks that have been fastened
+to each other with some kind of mortar.  It is a full 100 feet high. 
+They have only been breached once and that was by the awesome army of the
+Warlock Lord in ages past.
 ~
 E
 gate~
   It is a set of very big double doors made from hard wood.  They have
-been reinforced with large iron bands to make them even more sturdy.
-These gates have only failed once and that was against the awesome
-armies of the Warlock Lord in ages past.
+been reinforced with large iron bands to make them even sturdier.  These
+gates have only failed once and that was against the awesome armies of
+the Warlock Lord in ages past.
 ~
 S
 #4691
-A maze of side Streets~
+A Maze of Side Streets~
   You have entered a maze of side streets.  You are uncertain which way
 to go. 
 ~
@@ -1807,7 +1792,7 @@ You see a maze of side streets.
 0 -1 4692
 S
 #4692
-A maze of side Streets~
+A Maze of Side Streets~
   You have entered a maze of side streets.  You are uncertain which way
 to go. 
 ~
@@ -1834,9 +1819,9 @@ You see a maze of side streets.
 0 -1 4694
 S
 #4693
-A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+A Maze of Side Streets~
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -1861,9 +1846,9 @@ You see a maze of side streets.
 0 -1 4693
 S
 #4694
-A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+A Maze of Side Streets~
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -1889,9 +1874,8 @@ You see a maze of side streets.
 S
 #4695
 An Empty Warehouse~
-  You are inside an empty warehouse.  From the water drains in
-the floor it was probably used to store frozen fish or other wet
-products. 
+  You are inside an empty warehouse.  From the water drains in the floor
+it was probably used to store frozen fish or other wet products. 
 ~
 16 0 0
 D3
@@ -1906,10 +1890,9 @@ grate down~
 S
 #4696
 Sewers of Tyrsis~
-  This is a dank and dark place.  Only a small amount of light filters
-in from above though tiny slits in the grates.  You hear the sounds
-of rats, bugs and other creepy crawly things scurrying about just
-out of sight. 
+  This is a dank and dark place.  Only a small amount of light filters in
+from above though tiny slits in the grates.  You hear the sounds of rats,
+bugs and other creepy crawly things scurrying about just out of sight. 
 ~
 16 4 0
 D3
@@ -1923,9 +1906,9 @@ grate up~
 5 4659 4695
 S
 #4697
-A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+A Maze of Side Streets~
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -1950,9 +1933,9 @@ You see a maze of side streets.
 0 -1 4698
 S
 #4698
-A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+A Maze of Side Streets~
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -1977,9 +1960,9 @@ You see a maze of side streets.
 0 -1 4698
 S
 #4699
-A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+A Maze of Side Streets~
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -2004,9 +1987,9 @@ You see a maze of side streets.
 0 -1 4697
 S
 #4700
-A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+A Maze of Side Streets~
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -2031,9 +2014,9 @@ You see a maze of side streets.
 0 -1 4698
 S
 #4701
-A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+A Maze of Side Streets~
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -2058,9 +2041,9 @@ You see a side street.
 0 -1 4702
 S
 #4702
-A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+A Maze of Side Streets~
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -2085,9 +2068,9 @@ You see a side street.
 0 -1 4704
 S
 #4703
-A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+A Maze of Side Streets~
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -2112,9 +2095,9 @@ You see a side street.
 0 -1 4703
 S
 #4704
-A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+A Maze of Side Streets~
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -2140,8 +2123,8 @@ You see a maze of side streets.
 S
 #4705
 The Bridge of Sendic~
-  You are on the western end of the Bridge of Sendic which leads east
-to the Palace of the Kings of Tyrsis or down to the Tyrsian Way. 
+  You are on the western end of the Bridge of Sendic, which leads east or
+down to the Tyrsian Way. 
 ~
 16 0 1
 D1
@@ -2156,20 +2139,16 @@ You see the Tyrsian way not far below.
 0 -1 4667
 E
 bridge sendic~
-  The Bridge of Sendic is as much artistic as it is defensive.  Its curving
-arch is beautiful and great care has been taken placing the stones and
-polishing them.  However, if it happens that the outer wall is breached, the
-bridge can be toppled to make the palace practically invulnerable.
-~
-E
-palace~
-You can't see much detail from this far away.
+  The Bridge of Sendic is as much artistic as it is defensive.  Its
+curving arch is beautiful and great care has been taken placing the
+stones and polishing them.  However, if it happens that the outer wall is
+breached, the bridge can be toppled to make the palace practically
+invulnerable.
 ~
 S
 #4706
 The Bridge of Sendic~
-  You are on the Bridge of Sendic.  Below you can see the People's
-Park. 
+  You are on the Bridge of Sendic.  Below you can see the People's Park. 
 ~
 16 0 1
 D1
@@ -2188,15 +2167,11 @@ arch is beautiful and great care has been taken placing the stones and
 polishing them.  However, if it happens that the outer wall is breached, the
 bridge can be toppled to make the palace practically invulnerable.
 ~
-E
-palace~
-You can't see much detail from this far away.
-~
 S
 #4707
 The Bridge of Sendic~
-  You are on the Bridge of Sendic.  Below you can see the People's
-Park and the Vault of the Shannara's. 
+  You are on the Bridge of Sendic.  Below you can see the People's Park
+and the Vault of Shannara. 
 ~
 16 0 1
 D1
@@ -2209,27 +2184,24 @@ D3
 0 -1 4706
 E
 bridge sendic~
-  The Bridge of Sendic is as much artistic as it is defensive.  Its curving
-arch is beautiful and great care has been taken placing the stones and
-polishing them.  However, if it happens that the outer wall is breached, the
-bridge can be toppled to make the palace practically invulnerable.
+  The Bridge of Sendic is as much artistic as it is defensive.  Its
+curving arch is beautiful and great care has been taken placing the
+stones and polishing them.  However, if it happens that the outer wall is
+breached, the bridge can be toppled to make the palace practically
+invulnerable.
 ~
 E
 vault shannara~
-The vault lies below in the People's Park.  It is a small and simple white
-marble construction.  There is nothing inside really.  Not even artwork or
-carved stonework.  Even the Sword of Shannara disappeared from there ages ago.
-~
-E
-palace~
-You can't see much detail from this far away.
+  The vault lies below in the People's Park.  It is a small and simple
+white marble construction.  There is nothing inside really.  Not even
+artwork or carved stonework.  Even the Sword of Shannara disappeared from
+there ages ago.
 ~
 S
 #4708
 The Bridge of Sendic Guard Post~
-  You are on the Bridge of Sendic.  Below you can see the People's
-Park.
-  A guard tower looms to the south. 
+  You are on the Bridge of Sendic.  Below you can see the People's Park. 
+A guard tower looms to the south. 
 ~
 16 64 1
 D1
@@ -2247,14 +2219,15 @@ D3
 0 -1 4707
 E
 bridge sendic~
-  The Bridge of Sendic is as much artistic as it is defensive.  Its curving
-arch is beautiful and great care has been taken placing the stones and
-polishing them.  However, if it happens that the outer wall is breached, the
-bridge can be toppled to make the palace practically invulnerable.
+  The Bridge of Sendic is as much artistic as it is defensive.  Its
+curving arch is beautiful and great care has been taken placing the
+stones and polishing them.  However, if it happens that the outer wall is
+breached, the bridge can be toppled to make the palace practically
+invulnerable.
 ~
 E
 palace~
-You can't see much detail from this far away.
+  You can't see much detail from this far away.
 ~
 S
 #4709
@@ -2272,40 +2245,33 @@ D3
 0 -1 4708
 E
 bridge sendic~
-  The Bridge of Sendic is as much artistic as it is defensive.  Its curving
-arch is beautiful and great care has been taken placing the stones and
-polishing them.  However, if it happens that the outer wall is breached, the
-bridge can be toppled to make the palace practically invulnerable.
+  The Bridge of Sendic is as much artistic as it is defensive.  Its
+curving arch is beautiful and great care has been taken placing the
+stones and polishing them.  However, if it happens that the outer wall is
+breached, the bridge can be toppled to make the palace practically
+invulnerable.
 ~
 E
 ravine pit~
-  The ravine below drops away sharply into a mass of trees and scrub that have
-grown so thick it seems to be choking on itself.  Mist curls through the
-wilderness with an insistence that is unsettling, clinging to even the
-uppermost reaches of the trees.  The ravine stretches away for perhaps a mile
-on either side and a quarter of that distance to where the palace stands.
-  There seems to be something else just beyond the mist hard to see. perhaps
-you should look closer.
+  The ravine below drops away sharply into a mass of trees and scrub that
+have grown so thick it seems to be choking on itself.  Mist curls through
+the wilderness with an insistence that is unsettling, clinging to even
+the uppermost reaches of the trees.  The ravine stretches away for
+perhaps a mile on either side and a quarter of that distance to where the
+palace stands.  There seems to be something else just beyond the mist
+hard to see. perhaps you should look closer.
 ~
 E
 closer~
   As you take a closer look you see something just below the Federation
-gate house which wards the Bridge of Sendic you see a scattering of huge stone
-blocks just barely peeking out of the forest.  Can it be?  Is that the remains
-of the Bridge of Sendic which was collapsed during the assault of the Warlock
-Lord so many years ago?  And if it is,  that means the real People's Park is
-down there.  And that means, the real Vault of the Shannara is down there too!
-Could the Sword of the Shannara still be inside?  You can only hope.  What an
-insidious propaganda campaign the Federation must have made to keep this a
-secret!
-~
-E
-palace~
-  The palace looms just across the ravine.  All its doors and windows are
-shuttered.  The stones of the palace are scared and dirty, and the whole of it
-has the look of something that has not been in use for decades.  Yet ever
-since the Federation took over the city they have occupied the Palace of the
-Kings of Tyrsis but no one seems to know what they use it for.
+gatehouse, which wards the Bridge of Sendic.  You see a scattering of
+huge stone blocks just barely peeking out of the forest.  Can it be?  Is
+that the remains of the Bridge of Sendic which was collapsed during the
+assault of the Warlock Lord so many years ago?  And if it is, that means
+the real People's Park is down there.  And that means, the real Vault of
+the Shannara is down there too!  Could the Sword of the Shannara still be
+inside?  You can only hope.  What an insidious propaganda campaign the
+Federation must have made to keep this a secret!
 ~
 S
 #4710
@@ -2341,22 +2307,14 @@ you should look closer.
 E
 closer~
   As you take a closer look you see something just below the Federation
-gate house which wards the Bridge of Sendic you see a scattering of huge stone
-blocks just barely peeking out of the forest.  Can it be?  Is that the remains
-of the Bridge of Sendic which was collapsed during the assault of the Warlock
-Lord so many years ago?  And if it is,  that means the real People's Park is
-down there.  And that means, the real Vault of the Shannara is down there too!
-Could the Sword of the Shannara still be inside?  You can only hope.  What an
-insidious propaganda campaign the Federation must have made to keep this a
-secret!
-~
-E
-palace~
-  The palace looms just across the ravine.  All its doors and windows are
-shuttered.  The stones of the palace are scared and dirty, and the whole of it
-has the look of something that has not been in use for decades.  Yet ever
-since the Federation took over the city they have occupied the Palace of the
-Kings of Tyrsis but no one seems to know what they use it for.
+gatehouse, which wards the Bridge of Sendic.  You see a scattering of
+huge stone blocks just barely peeking out of the forest.  Can it be?  Is
+that the remains of the Bridge of Sendic which was collapsed during the
+assault of the Warlock Lord so many years ago?  And if it is, that means
+the real People's Park is down there.  And that means, the real Vault of
+the Shannara is down there too!  Could the Sword of the Shannara still be
+inside?  You can only hope.  What an insidious propaganda campaign the
+Federation must have made to keep this a secret!
 ~
 S
 #4711
@@ -2378,24 +2336,23 @@ D3
 S
 #4712
 Discovered!~
-  A Federation guard asks you to step out of line and begins asking
- questions like where you are going, how long you have been in the
- city, and what you have been doing.  You notice two of the Seekers
- are talking in hushed voices and pointing in your general direction
- when suddenly...  you feel a sharp pain in your back!  You've been
- stabbed!  Apparently the Seekers decided to make an example of you.
- No one will dare to threaten the Federation for quite a while to
- come after seeing this display. 
+  A Federation guard asks you to step out of line and begins asking 
+questions like where you are going, how long you have been in the city,
+and what you have been doing.  You notice two of the Seekers are talking
+in hushed voices and pointing in your general direction when suddenly... 
+you feel a sharp pain in your back!  You've been stabbed!  Apparently the
+Seekers decided to make an example of you.  No one will dare to threaten
+the Federation for quite a while to come after seeing this display. 
 ~
 16 4 1
 S
 #4713
 Guard House~
-  You are in a guard house.  Naturally several federation guards
-are here doing what they do best...  nothing.  Outside there is a
-training field where lots a veritable federation army is training
-under the watchful eye of several sergeants and seekers.  There is
-a stairway leading to the tower and the city walls. 
+  You are in a guardhouse.  Naturally several federation guards are here
+doing what they do best...  nothing.  Outside there is a training field
+where lots a veritable federation army is training under the watchful eye
+of several sergeants and seekers.  There is a stairway leading to the
+tower and the city walls. 
 ~
 16 520 0
 D0
@@ -2415,9 +2372,9 @@ D5
 S
 #4714
 Guard Tower~
-  You are in a Guard tower which overlooks the Bridge of Sendic.
-There are a few Federation guards here.  A door to the north leads
-to the bridge guard post. 
+  You are in a guard tower that overlooks the Bridge of Sendic.  There
+are a few Federation guards here.  A door to the north leads to the
+bridge guard post. 
 ~
 16 520 0
 D0
@@ -2432,20 +2389,20 @@ You see a guard tower.
 0 -1 4713
 E
 bridge sendic~
-  The Bridge of Sendic is as much artistic as it is defensive.  Its curving
-arch is beautiful and great care has been taken placing the stones and
-polishing them.  However, if it happens that the outer wall is breached, the
-bridge can be toppled to make the palace practically invulnerable.
+  The Bridge of Sendic is as much artistic as it is defensive.  Its
+curving arch is beautiful and great care has been taken placing the
+stones and polishing them.  However, if it happens that the outer wall is
+breached, the bridge can be toppled to make the palace practically
+invulnerable.
 ~
 S
 #4715
 Western People's Park~
-  You are in the People's park.  The Bridge of Sendic lifts high
-overhead stretching east over a wide ravine and to the Palace of the
-Kings of Tyrsis.  The park is a carefully trimmed stretch of lawn with
-broad-leafed trees that spread away towards a low wall to the east and
-a cluster of buildings.  Beyond that a forest threatens to rise up out
-of the ravine and beyond that lies the Palace of the Kings of Tyrsis. 
+  You are in the People's Park.  The Bridge of Sendic lifts high
+overhead stretching east over a wide ravine.  The park is a carefully
+trimmed stretch of lawn with broad-leafed trees that spread away towards
+a low wall to the east and a cluster of buildings.  Beyond that a forest
+threatens to rise up out of the ravine. 
 ~
 16 0 2
 D0
@@ -2458,23 +2415,23 @@ gate~
 0 -1 4716
 E
 park people people's~
-  The People's Park was built long ago before the Federation came.  It was a
-tribute to the freedom of the people.  Now, under the tyranny of Federation
-rule, it is a ludicrously outdated symbol which hardly anyone still remembers.
+  The People's Park was built long ago before the Federation came.  It
+was a tribute to the freedom of the people.  Now, under the tyranny of
+Federation rule, it is a ludicrously outdated symbol that hardly anyone
+still remembers.
 ~
 E
 vault shannara~
-The vault can clearly be seen to the north.
+  The vault can clearly be seen to the north.
 ~
 S
 #4716
 Western People's Park~
-  You are in the People's park.  The Bridge of Sendic lifts high
-overhead stretching east over a wide ravine and to the Palace of the
-Kings of Tyrsis.  The park is a carefully trimmed stretch of lawn with
-broad-leafed trees that spread away towards a low wall to the east and
-a cluster of buildings.  Beyond that a forest threatens to rise up out
-of the ravine and beyond that lies the Palace of the Kings of Tyrsis. 
+  You are in the People's Park.  The Bridge of Sendic lifts high
+overhead stretching east over a wide ravine.  The park is a carefully
+trimmed stretch of lawn with broad-leafed trees that spread away towards
+a low wall to the east and a cluster of buildings.  Beyond that a forest
+threatens to rise up out of the ravine. 
 ~
 16 0 2
 D0
@@ -2487,24 +2444,24 @@ D1
 0 -1 4715
 E
 park people people's~
-  The People's Park was built long ago before the Federation came.  It was a
-tribute to the freedom of the people.  Now, under the tyranny of Federation
-rule, it is a ludicrously outdated symbol which hardly anyone still remembers.
+  The People's Park was built long ago before the Federation came.  It
+was a tribute to the freedom of the people.  Now, under the tyranny of
+Federation rule, it is a ludicrously outdated symbol that hardly anyone
+still remembers.
 ~
 E
 vault shannara~
-The vault can clearly be seen to the northeast.
+  The vault can clearly be seen to the northeast.
 ~
 S
 #4717
 Western People's Park~
-  You are in the People's park.  The Bridge of Sendic lifts high overhead
-stretching east over a wide ravine and to the Palace of the Kings of
-Tyrsis.  The park is a carefully trimmed stretch of lawn with
-broad-leafed trees that spread away towards a low wall to the east and a
-cluster of buildings.  Beyond that a forest threatens to rise up out of
-the ravine and beyond that lies the Palace of the Kings of Tyrsis.  To
-the north is an entrance to Tyrsis' bank.
+  You are in the People's Park.  The Bridge of Sendic lifts high overhead
+stretching east over a wide ravine.  The park is a carefully trimmed
+stretch of lawn with broad-leafed trees that spread away towards a low
+wall to the east and a cluster of buildings.  Beyond that a forest
+threatens to rise up out of the ravine.  To the north is an entrance to
+Tyrsis' bank.
 ~
 16 0 2
 D0
@@ -2521,23 +2478,23 @@ D2
 0 -1 4668
 E
 park people people's~
-  The People's Park was built long ago before the Federation came.  It was a
-tribute to the freedom of the people.  Now, under the tyranny of Federation
-rule, it is a ludicrously outdated symbol which hardly anyone still remembers.
+  The People's Park was built long ago before the Federation came.  It
+was a tribute to the freedom of the people.  Now, under the tyranny of
+Federation rule, it is a ludicrously outdated symbol that hardly anyone
+still remembers.
 ~
 E
 vault shannara~
-The vault can clearly be seen to the southeast.
+  The vault can clearly be seen to the southeast.
 ~
 S
 #4718
 Western People's Park~
-  You are in the People's park.  The Bridge of Sendic lifts high
-overhead stretching east over a wide ravine and to the Palace of the
-Kings of Tyrsis.  The park is a carefully trimmed stretch of lawn with
-broad-leafed trees that spread away towards a low wall to the east and
-a cluster of buildings.  Beyond that a forest threatens to rise up out
-of the ravine and beyond that lies the Palace of the Kings of Tyrsis. 
+  You are in the People's Park.  The Bridge of Sendic lifts high
+overhead stretching east over a wide ravine.  The park is a carefully
+trimmed stretch of lawn with broad-leafed trees that spread away towards
+a low wall to the east and a cluster of buildings.  Beyond that a forest
+threatens to rise up out of the ravine. 
 ~
 16 0 2
 D1
@@ -2556,22 +2513,20 @@ E
 park people people's~
   The People's Park was built long ago before the Federation came.  It was a
 tribute to the freedom of the people.  Now, under the tyranny of Federation
-rule, it is a ludicrously outdated symbol which hardly anyone still remembers.
+rule, it is a ludicrously outdated symbol that hardly anyone still remembers.
 ~
 E
 vault shannara~
-The vault can clearly be seen to the south.
+  The vault can clearly be seen to the south.
 ~
 S
 #4719
 Eastern People's Park~
-  You are in the People's park.  The Bridge of Sendic lifts high
-overhead stretching east over a wide ravine and to the Palace of the
-Kings of Tyrsis.  The park is a carefully trimmed stretch of lawn with
-broad-leafed trees that spread away towards a low wall to the east and
-a cluster of buildings.  Immediately to the east a forest threatens
-to rise up out of the ravine and beyond that lies the Palace of the
-Kings of Tyrsis. 
+  You are in the People's Park.  The Bridge of Sendic lifts high
+overhead stretching east over a wide ravine.  The park is a carefully
+trimmed stretch of lawn with broad-leafed trees that spread away towards
+a low wall to the east and a cluster of buildings.  Beyond that a forest
+threatens to rise up out of the ravine. 
 ~
 16 0 2
 D2
@@ -2584,13 +2539,14 @@ gate~
 0 -1 4718
 E
 park people people's~
-  The People's Park was built long ago before the Federation came.  It was a
-tribute to the freedom of the people.  Now, under the tyranny of Federation
-rule, it is a ludicrously outdated symbol which hardly anyone still remembers.
+  The People's Park was built long ago before the Federation came.  It
+was a tribute to the freedom of the people.  Now, under the tyranny of
+Federation rule, it is a ludicrously outdated symbol that hardly anyone
+still remembers.
 ~
 E
 vault shannara~
-The vault can clearly be seen to the southwest.
+  The vault can clearly be seen to the southwest.
 ~
 E
 ravine pit~
@@ -2605,29 +2561,21 @@ you should look closer.
 E
 closer~
   As you take a closer look you see something just below the Federation
-gate house which wards the Bridge of Sendic you see a scattering of huge stone
-blocks just barely peeking out of the forest.  Can it be?  Is that the remains
-of the Bridge of Sendic which was collapsed during the assault of the Warlock
-Lord so many years ago?  And if it is,  that means the real People's Park is
-down there.  And that means, the real Vault of the Shannara is down there too!
-Could the Sword of the Shannara still be inside?  You can only hope.  What an
-insidious propaganda campaign the Federation must have made to keep this a
-secret!
-~
-E
-palace~
-  The palace looms just across the ravine.  All its doors and windows are
-shuttered.  The stones of the palace are scared and dirty, and the whole of it
-has the look of something that has not been in use for decades.  Yet ever
-since the Federation took over the city they have occupied the Palace of the
-Kings of Tyrsis but no one seems to know what they use it for.
+gatehouse, which wards the Bridge of Sendic.  You see a scattering of
+huge stone blocks just barely peeking out of the forest.  Can it be?  Is
+that the remains of the Bridge of Sendic which was collapsed during the
+assault of the Warlock Lord so many years ago?  And if it is, that means
+the real People's Park is down there.  And that means, the real Vault of
+the Shannara is down there too!  Could the Sword of the Shannara still be
+inside?  You can only hope.  What an insidious propaganda campaign the
+Federation must have made to keep this a secret!
 ~
 S
 #4720
 Guard House Basement~
-  You are in the basement of the guard house.  There is a storage room
-to the west where the Federation keeps a stock pile or weapons and
-armor.  Strange, the floor creaks really bad when you walk around. 
+  You are in the basement of the guardhouse.  There is a storage room to
+the west where the Federation keeps a stock pile or weapons and armor. 
+Strange, the floor creaks really badly when you walk around. 
 ~
 16 517 0
 D3
@@ -2645,13 +2593,13 @@ trapdoor concealed conceal trap~
 E
 floor~
   After closer examination of the floor you find that there is a trapdoor
-concealed t one side.
+concealed to one side.
 ~
 S
 #4721
 Storage Room~
-  This is a storage room where the Federation keeps extra weapons
-and armor. 
+  This is a storage room where the Federation keeps extra weapons and
+armor. 
 ~
 16 521 0
 D1
@@ -2665,10 +2613,9 @@ secret~
 S
 #4722
 Guard Tower Sub-Basement~
-  You are in the sub-basement of the guard house.  The floor and
-walls are covered with dust and cobwebs.  Its apparent that this room
-hasn't been used in a very long time.  There is a boarded up door to
-the east. 
+  You are in the sub-basement of the guardhouse.  The floor and walls are
+covered with dust and cobwebs.  Its apparent that this room hasn't been
+used in a very long time.  There is a boarded up door to the east. 
 ~
 16 13 0
 D1
@@ -2681,14 +2628,13 @@ trapdoor concealed conceal trap~
 5 4661 4720
 S
 #4723
-In the mist~
-  You are in the ravine.  A strange mist covers everything and clings
-to you as if it was alive.  You are unable to see much more than an
-arms reach away in any direction.  You have a very strange feeling,
-like someone or something, perhaps even something's are watching you.
-Then you hear it, a low moaning, hungry and horrible all at once.
-There is a door to your west here.  Perhaps you should use it,
-quickly. 
+In the Mist~
+  You are in the ravine.  A strange mist covers everything and clings to
+you as if it was alive.  You are unable to see much more than an arms
+reach away in any direction.  You have a very strange feeling, like
+someone or something, perhaps even something's are watching you. Then you
+hear it, a low moaning, hungry and horrible all at once.  There is a door
+to your west here.  Perhaps you should use it, quickly. 
 ~
 16 577 3
 D0
@@ -2706,9 +2652,7 @@ door west~
 S
 #4724
 The Bridge of Sendic~
-  You are on the Bridge of Sendic.  Below you can see a wide
-ravine. Immediately to the east are the gates to the Palace of the
-Kings of Tyrsis. 
+  You are on the Bridge of Sendic.  Below you can see a wide ravine.  
 ~
 16 0 1
 D1
@@ -2739,32 +2683,24 @@ you should look closer.
 E
 closer~
   As you take a closer look you see something just below the Federation
-gate house which wards the Bridge of Sendic you see a scattering of huge stone
-blocks just barely peeking out of the forest.  Can it be?  Is that the remains
-of the Bridge of Sendic which was collapsed during the assault of the Warlock
-Lord so many years ago?  And if it is,  that means the real People's Park is
-down there.  And that means, the real Vault of the Shannara is down there too!
-Could the Sword of the Shannara still be inside?  You can only hope.  What an
-insidious propaganda campaign the Federation must have made to keep this a
-secret!
-~
-E
-palace~
-  The palace looms just across the ravine.  All its doors and windows are
-shuttered.  The stones of the palace are scared and dirty, and the whole of it
-has the look of something that has not been in use for decades.  Yet ever
-since the Federation took over the city they have occupied the Palace of the
-Kings of Tyrsis but no one seems to know what they use it for.
+gatehouse, which wards the Bridge of Sendic.  You see a scattering of
+huge stone blocks just barely peeking out of the forest.  Can it be?  Is
+that the remains of the Bridge of Sendic which was collapsed during the
+assault of the Warlock Lord so many years ago?  And if it is, that means
+the real People's Park is down there.  And that means, the real Vault of
+the Shannara is down there too!  Could the Sword of the Shannara still be
+inside?  You can only hope.  What an insidious propaganda campaign the
+Federation must have made to keep this a secret!
 ~
 S
 #4725
 The Vault of the Shannara~
   This is the vault of the Shannara.  It is something of a national
-monument symbolizing the combined strength of the four races and
-the lands.  It is really all but forgotten now in the wake of the
-Federation tyranny.  Even the legendary Sword of Shannara which
-defeated the Warlock Lord so many years ago has disappeared entirely.
-Perhaps there is no hope left, only the Federation. 
+monument symbolizing the combined strength of the four races and the
+lands.  It is really all but forgotten now in the wake of the Federation
+tyranny.  Even the legendary Sword of Shannara which defeated the Warlock
+Lord so many years ago has disappeared entirely.  Perhaps there is no
+hope left, only the Federation. 
 ~
 16 4 0
 D4
@@ -2773,12 +2709,12 @@ door up~
 1 -1 4669
 S
 #4726
-In the mist~
-  You are in the ravine.  A strange mist covers everything and clings
-to you as if it was alive.  You are unable to see much more than an
-arms reach away in any direction.  You have a very strange feeling,
-like someone or something, perhaps even something's are watching you.
-Then you hear it, a low moaning, hungry and horrible all at once. 
+In the Mist~
+  You are in the ravine.  A strange mist covers everything and clings to
+you as if it was alive.  You are unable to see much more than an arms
+reach away in any direction.  You have a very strange feeling, like
+someone or something, perhaps even something's are watching you.  Then
+you hear it, a low moaning, hungry and horrible all at once. 
 ~
 16 577 3
 D0
@@ -2795,15 +2731,13 @@ door west magicdoor~
 0 -1 4723
 S
 #4727
-In the mist~
-  You are in the ravine.  A strange mist covers everything and clings
-to you as if it was alive.  You are unable to see much more than an
-arms reach away in any direction.  You have a very strange feeling,
-like someone or something, perhaps even something's are watching you.
-Then you hear it, a low moaning, hungry and horrible all at once.
-You hear something very strange from the south, like a scraping
-on rock.  It seems you've heard this sound before...  Yes!  At the
-Jut with Padishar Creel!  That is the sound of a Creeper approaching! 
+In the Mist~
+  You are in the ravine.  A strange mist covers everything and clings to
+you as if it was alive.  You are unable to see much more than an arms
+reach away in any direction.  You have a very strange feeling, like
+someone or something, perhaps even something's are watching you.  Then
+you hear it, a low moaning, hungry and horrible all at once.  You hear
+something very strange from the south, like a scraping on rock.
 ~
 16 577 3
 D0
@@ -2820,12 +2754,12 @@ door west magicdoor~
 0 -1 4726
 S
 #4728
-In the mist~
-  You are in the ravine.  A strange mist covers everything and clings
-to you as if it was alive.  You are unable to see much more than an
-arms reach away in any direction.  You have a very strange feeling,
-like someone or something, perhaps even something's are watching you.
-Then you hear it, a low moaning, hungry and horrible all at once. 
+In the Mist~
+  You are in the ravine.  A strange mist covers everything and clings to
+you as if it was alive.  You are unable to see much more than an arms
+reach away in any direction.  You have a very strange feeling, like
+someone or something, perhaps even something's are watching you.  Then
+you hear it, a low moaning, hungry and horrible all at once. 
 ~
 16 577 3
 D0
@@ -2842,11 +2776,11 @@ door west magicdoor~
 0 -1 4729
 S
 #4729
-In the mist~
-  You are in the ravine.  A strange mist covers everything and clings
-to you as if it was alive.  You are unable to see much more than an
-arms reach away in any direction.  You have a very strange feeling,
-like someone or something, perhaps even something's are watching you.
+In the Mist~
+  You are i  You are in the ravine.  A strange mist covers everything and
+clings to you as if it was alive.  You are unable to see much more than
+an arms reach away in any direction.  You have a very strange feeling,
+like someone or something, perhaps even something's are watching you. 
 Then you hear it, a low moaning, hungry and horrible all at once. 
 ~
 16 577 3
@@ -2868,12 +2802,12 @@ door west magicdoor~
 0 -1 4730
 S
 #4730
-In the mist~
-  You are in the ravine.  A strange mist covers everything and clings
-to you as if it was alive.  You are unable to see much more than an
-arms reach away in any direction.  You have a very strange feeling,
-like someone or something, perhaps even something's are watching you.
-Then you hear it, a low moaning, hungry and horrible all at once. 
+In the Mist~
+  You are in the ravine.  A strange mist covers everything and clings to
+you as if it was alive.  You are unable to see much more than an arms
+reach away in any direction.  You have a very strange feeling, like
+someone or something, perhaps even something's are watching you.  Then
+you hear it, a low moaning, hungry and horrible all at once. 
 ~
 16 577 3
 D0
@@ -2890,12 +2824,12 @@ D2
 0 -1 4723
 S
 #4731
-In the mist~
-  You are in the ravine.  A strange mist covers everything and clings
-to you as if it was alive.  You are unable to see much more than an
-arms reach away in any direction.  You have a very strange feeling,
-like someone or something, perhaps even something's are watching you.
-Then you hear it, a low moaning, hungry and horrible all at once. 
+In the Mist~
+  You are in the ravine.  A strange mist covers everything and clings to
+you as if it was alive.  You are unable to see much more than an arms
+reach away in any direction.  You have a very strange feeling, like
+someone or something, perhaps even something's are watching you.  Then
+you hear it, a low moaning, hungry and horrible all at once. 
 ~
 16 577 3
 D1
@@ -2908,15 +2842,15 @@ D2
 0 -1 4730
 S
 #4732
-In the mist~
-  You are in the ravine.  A strange mist covers everything and clings
-to you as if it was alive.  You are unable to see much more than an
-arms reach away in any direction.  You have a very strange feeling,
-like someone or something, perhaps even something's are watching you.
-Then you hear it, a low moaning, hungry and horrible all at once.
-A large stone structure lies here nestled amongst the trees.
-Could it be?  Is this the real Vault of the Shannara?  After all
-these years, could the Sword of Shannara still lie within? 
+In the Mist~
+  You are in the ravine.  A strange mist covers everything and clings to
+you as if it was alive.  You are unable to see much more than an arms
+reach away in any direction.  You have a very strange feeling, like
+someone or something, perhaps even something's are watching you.  Then
+you hear it, a low moaning, hungry and horrible all at once.  A large
+stone structure lies here nestled amongst the trees.  Could it be?  Is
+this the real Vault of the Shannara?  After all these years, could the
+Sword of Shannara still lie within? 
 ~
 16 577 3
 D1
@@ -2937,16 +2871,16 @@ door stone down~
 33 4664 4735
 E
 door~
-The stone door is quite thick and has an intricate locking system.
+  The stone door is quite thick and has an intricate locking system.
 ~
 S
 #4733
-In the mist~
-  You are in the ravine.  A strange mist covers everything and clings
-to you as if it was alive.  You are unable to see much more than an
-arms reach away in any direction.  You have a very strange feeling,
-like someone or something, perhaps even something's are watching you.
-Then you hear it, a low moaning, hungry and horrible all at once. 
+In the Mist~
+  You are in the ravine.  A strange mist covers everything and clings to
+you as if it was alive.  You are unable to see much more than an arms
+reach away in any direction.  You have a very strange feeling, like
+someone or something, perhaps even something's are watching you.  Then
+you hear it, a low moaning, hungry and horrible all at once.  
 ~
 16 577 3
 D2
@@ -2959,10 +2893,10 @@ door west magicdoor~
 0 -1 4732
 S
 #4734
-In the mist with a Creeper!~
-  Uhoh.  Although you can only see a few feet, that's enough to
-tell that there is a creeper right next to you.  Its as large as a
-house! Perhaps if you sneak out really quietly it won't notice you. 
+In the Mist with a Creeper!~
+  Uh-oh.  Although you can only see a few feet, that's enough to tell
+that there is a creeper right next to you.  It's as large as a house!
+Perhaps if you sneak out really quietly it won't notice you. 
 ~
 16 580 3
 D0
@@ -2973,10 +2907,10 @@ S
 #4735
 The Vault of the Shannara~
   This is the REAL vault of the Shannara.  You can only hope that the
-sword is still here, after all these years.  The Federation really
-tried to pull one over on this one.  Apparently they created a whole
-new People's Park and Vault of the Shannara and hid the real ones,
-for what purpose you can only guess. 
+sword is still here, after all these years.  The Federation really tried
+to pull one over on this one.  Apparently they created a whole new
+People's Park and Vault of the Shannara and hid the real ones, for what
+purpose you can only guess. 
 ~
 16 580 0
 D4
@@ -2985,18 +2919,19 @@ door stone up~
 33 -1 4732
 E
 door~
-The stone door is quite thick and... uhoh... there is no keyhole on this side!
+  The stone door is quite thick and... uh-oh... there is no keyhole on
+this side!
 ~
 S
 #4737
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D1
@@ -3009,9 +2944,9 @@ D2
 0 -1 4743
 S
 #4738
-A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+A Maze of Side Streets~
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -3032,9 +2967,9 @@ D3
 0 -1 4740
 S
 #4739
-A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+A Maze of Side Streets~
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -3055,9 +2990,9 @@ D3
 0 -1 4738
 S
 #4740
-A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+A Maze of Side Streets~
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -3078,9 +3013,9 @@ D3
 0 -1 4741
 S
 #4741
-A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+A Maze of Side Streets~
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -3101,9 +3036,9 @@ D3
 0 -1 10000
 S
 #4742
-A maze of side Streets~
-  You have entered a maze of side streets.  You are uncertain which
-way to go. 
+A Maze of Side Streets~
+  You have entered a maze of side streets.  You are uncertain which way
+to go. 
 ~
 16 0 1
 D0
@@ -3125,13 +3060,13 @@ D3
 S
 #4743
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D0
@@ -3145,13 +3080,13 @@ D2
 S
 #4744
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D0
@@ -3169,13 +3104,13 @@ D5
 S
 #4745
 Intersection in Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D0
@@ -3193,13 +3128,13 @@ D3
 S
 #4746
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D1
@@ -3213,13 +3148,13 @@ D3
 S
 #4747
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 5 0
 D1
@@ -3233,13 +3168,13 @@ D3
 S
 #4748
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D1
@@ -3253,13 +3188,13 @@ D3
 S
 #4749
 Intersection in Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D0
@@ -3277,13 +3212,13 @@ D3
 S
 #4750
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D0
@@ -3297,10 +3232,9 @@ D2
 S
 #4751
 Sewers of Tyrsis~
-  This is a dank and dark place.  Only a small amount of light filters
-in from above though tiny slits in the grates.  You hear the sounds
-of rats, bugs and other creepy crawly things scurrying about just
-out of sight. 
+  This is a dank and dark place.  Only a small amount of light filters in
+from above though tiny slits in the grates.  You hear the sounds of rats,
+bugs and other creepy crawly things scurrying about just out of sight. 
 ~
 16 4 0
 D2
@@ -3315,13 +3249,13 @@ grate up~
 S
 #4752
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D1
@@ -3335,13 +3269,13 @@ D3
 S
 #4753
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D1
@@ -3355,13 +3289,13 @@ D3
 S
 #4754
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D1
@@ -3375,13 +3309,13 @@ D3
 S
 #4755
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D1
@@ -3395,13 +3329,13 @@ D3
 S
 #4756
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 517 0
 D1
@@ -3415,13 +3349,13 @@ D3
 S
 #4757
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D1
@@ -3435,13 +3369,13 @@ D3
 S
 #4758
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D1
@@ -3455,13 +3389,13 @@ D2
 S
 #4759
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D0
@@ -3475,13 +3409,13 @@ D3
 S
 #4760
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D0
@@ -3499,13 +3433,13 @@ D3
 S
 #4761
 Intersection in Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D0
@@ -3527,13 +3461,13 @@ D3
 S
 #4762
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D0
@@ -3547,13 +3481,13 @@ D2
 S
 #4763
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D0
@@ -3575,13 +3509,13 @@ D3
 S
 #4764
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D1
@@ -3595,13 +3529,13 @@ D3
 S
 #4765
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D0
@@ -3623,13 +3557,13 @@ D3
 S
 #4766
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D0
@@ -3643,13 +3577,13 @@ D2
 S
 #4767
 Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D0
@@ -3671,13 +3605,13 @@ D3
 S
 #4768
 Intersection in Sewers of Tyrsis~
-  This is the sewer system of Tyrsis.  From history you know that
-the sewer is an intricate construction that was used both as a sewer
-system, an underground fortification, and a last ditch escape route.
-It doesn't look like it has been used in ages though.  The torches
-which line the tunnels are all but burned away and some are quite
-moldy.  You hear the sounds of rats, bugs and other creepy crawly
-things scurrying about just out of sight. 
+  This is the sewer system of Tyrsis.  From history you know that the
+sewer is an intricate construction that was used both as a sewer system,
+an underground fortification, and a last ditch escape route.  It doesn't
+look like it has been used in ages though.  The torches which line the
+tunnels are all but burned away and some are quite moldy.  You hear the
+sounds of rats, bugs and other creepy crawly things scurrying about just
+out of sight. 
 ~
 16 1 0
 D0
@@ -3699,10 +3633,9 @@ D3
 S
 #4769
 Sewers of Tyrsis~
-  This is a dank and dark place.  Only a small amount of light filters
-in from above though tiny slits in the grates.  You hear the sounds
-of rats, bugs and other creepy crawly things scurrying about just
-out of sight. 
+  This is a dank and dark place.  Only a small amount of light filters in
+from above though tiny slits in the grates.  You hear the sounds of rats,
+bugs and other creepy crawly things scurrying about just out of sight. 
 ~
 16 4 0
 D2
@@ -3716,8 +3649,8 @@ grate up~
 7 4659 4783
 S
 #4770
-By the docks~
-You are standing at the shore of the ocean, the busy docks of Tyrsis
+By the Docks~
+  You are standing at the shore of the ocean, the busy docks of Tyrsis
 immediately to your west.  The air is filled with the sounds of drunken
 sailors, shouting insults to one another and swapping their vulgar
 stories.  
@@ -3758,12 +3691,12 @@ D2
 0 0 4787
 S
 #4772
-A boat to the north~
-You stand upon the deck of a ship bearing the sign "Pangean Transport" on
-its bow.  The crew noisily makes last-minute preparations for the cruise,
-and call out a final departure warning.  The gentle breeze shall make for
-an uneventful journey, and you notice other passengers like yourself
-settling down for a pleasant ride.
+A Boat to the North~
+  You stand upon the deck of a ship bearing the sign "Pangean Transport"
+on its bow.  The crew noisily makes last-minute preparations for the
+cruise, and call out a final departure warning.  The gentle breeze shall
+make for an uneventful journey, and you notice other passengers like
+yourself settling down for a pleasant ride.
 ~
 6 0 -1 40 4773 1 0
 D1
@@ -3772,9 +3705,9 @@ D1
 0 0 4786
 S
 #4773
-The boat pulls away from the docks~
-The boat has commenced its departure, you are now bound for the northern
-lands.
+The Boat Pulls Away from the Docks~
+  The boat has commenced its departure, you are now bound for the
+northern lands.
 ~
 6 0 -1 20 4774 1 0
 S
@@ -3785,26 +3718,27 @@ Sailing~
 6 0 -1 30 4775 1 0
 S
 #4775
-The wind catches the sails~
-Your boat is fairly flying over the water!
+The Wind Catches the Sails~
+  Your boat is fairly flying over the water!
 ~
 6 0 -1 10 4776 1 0
 S
 #4776
-Land ho!~
-You catch sight of the Northern Continent.
+Land Ho!~
+  You catch sight of the Northern Continent.
 ~
 6 0 -1 30 4777 1 0
 S
 #4777
-Pulling up to the dock~
-Your boat maneuvers itself into landing.
+Pulling up to the Dock~
+  Your boat maneuvers itself into landing.
 ~
 6 0 -1 30 3794 1 0
 S
 #4778
-The boat to Tyrsis~
-You stand upon a boat that will take you to the famous seaport of Tyrsis.
+The Boat to Tyrsis~
+  You stand upon a boat that will take you to the famous seaport of
+Tyrsis.
 ~
 6 0 -1 30 4779 1 0
 D1
@@ -3813,29 +3747,29 @@ D1
 0 0 3794
 S
 #4779
-The boat sets sail~
-You have embarked on an incredible journey.  The tales warriors tell
-(those that survive) of this land all speak of incredible danger.   Have
+The Boat Sets Sail~
+  You have embarked on an incredible journey.  The tales warriors tell
+(those that survive) of this land all speak of incredible danger.  Have
 fun.
 ~
 6 0 -1 30 4780 1 0
 S
 #4780
-On the open seas~
-You lose sight of land and you realize that there is no turning back.
+On the Open Seas~
+  You lose sight of land and you realize that there is no turning back.
 ~
 6 0 -1 30 4781 1 0
 S
 #4781
-Land sighted!~
-You come within sight of the Southern Continent, the skyline of Tyrsis
+Land Sighted!~
+  You come within sight of the Southern Continent, the skyline of Tyrsis
 is just barely visible.
 ~
 6 0 -1 30 4782 1 0
 S
 #4782
-Nearing the docks of Tyrsis~
-Your boat pulls alongside the docks, preparing to land.
+Nearing the Docks of Tyrsis~
+  Your boat pulls alongside the docks, preparing to land.
 ~
 6 0 -1 30 4786 1 0
 S
@@ -3857,13 +3791,14 @@ grate down~
 15 4659 4769
 E
 grate~
-A rusty grate covers the sewers that run beneath the city.  There is a
-small keyhole in the grate.~
+  A rusty grate covers the sewers that run beneath the city.  There is a
+small keyhole in the grate.
+~
 S
 #4784
 The People's Bank~
   The customer area of the bank is small.  A marble counter separates the
-tellers from the front.  Behind the tellers you can see a walk in vault,
+tellers from the front.  Behind the tellers you can see a walk-in vault,
 protected by a very heavy steel door.  Several guards stand alert, making
 sure business goes as usual.
 ~
@@ -3877,12 +3812,12 @@ P
 bank
 S
 #4785
-Pawn shop~
+Pawn Shop~
   This small shop is cluttered with items of all kinds.  In the front
 window is a plush chair, its bright colors now faded to ugly mustards and
-oranges.  A rack of swords hang on one wall, with a range from rusty to
+oranges.  A rack of swords hangs on one wall, with a range from rusty to
 gem studded.  A full suit of knight's armor stands in a back corner, in
-perfect condition except for the large gash in the breast plate.  Other
+perfect condition except for the large gash in the breastplate.  Other
 curious and exotic items fill the other parts of the store, making it
 difficult to move about.
 ~
@@ -3893,23 +3828,26 @@ The door leads back to the maze of Tyrsis side streets.~
 0 -1 4739
 E
 armor knight~
-It looks like a spear or lance was driven through the unfortunate
-knight's heart.~
+  It looks like a spear or lance was driven through the unfortunate
+knight's heart.
+~
 E
 sword swords rack~
-There is an amazing selection of swords, including several swords which
+  There is an amazing selection of swords, including several swords which
 look very much like your first sword, to a sword fit for a king (were it
-not quite so rusty).~
+not quite so rusty).
+~
 E
 chair~
-On closer examination, it looks as if something has made a home in the
-cushions of this chair.~
+  On closer examination, it looks as if something has made a home in the
+cushions of this chair.
+~
 S
 #4786
-The Dock to Pangea~
+The Dock to Pangaea~
   It is difficult to squeeze through all the people on this noisy, narrow
 dock.  The largest ship at the docks is moored just to the west, and is
-preparing for departure.  On her bow, a sign reads "Pangean Transport". 
+preparing for departure.  On her bow, a sign reads "Pangaean Transport". 
 The crew throws a few last-minute cargo items aboard, and makes one last
 boarding call.
 ~
@@ -3978,7 +3916,7 @@ crowd, so no worries.
 0 0 -1 40 4791 3 40 0
 S
 #4791
-A Storm At Sea~
+A Storm at Sea~
   The black cloud you saw quickly grows in size and practically envelopes
 the surrounding sea!  Rain begins to pour down hard, and the wind picks
 up to gale-force.  Without warning, everything on deck is drenched, and
@@ -4027,15 +3965,10 @@ S
 Nearing the Seaside Dock~
   What a tale you will have to tell!  They'll never believe you, but
 nonetheless you can rest with the knowledge that you have overcome
-superhuman odds on this journey!  The boat sidles up the the dock, and
-the fishermen bid you a last farewell and good luck.
+superhuman odds on this journey!  The boat sidles up the dock, and the
+fishermen bid you a last farewell and good luck.
 ~
 0 0 -1 40 12113 3 40 0
-S
-#4796
-unnamed~
-~
-0 0 0
 S
 #LAYOUT
 4653 1 700 900 750 950
@@ -4180,7 +4113,6 @@ S
 4793 1 2350 100 2400 150
 4794 1 2400 100 2450 150
 4795 1 2450 100 2500 150
-4796 1 2500 100 2550 150
 ~
 #ZONE
 #695
