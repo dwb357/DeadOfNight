@@ -9,6 +9,7 @@ create CGuild
 	name	"Builders"
 	master	"Mbuna"
 	sponsor	"Mbuna"
+	abbrev	"BLDR"
 end
 create CGuild
 	number	3
