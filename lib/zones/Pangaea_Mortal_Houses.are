@@ -179,7 +179,7 @@ D2
 ~
 55 7954 7956
 P
-house -limited=45 edge
+house -limited=45 callisto
 S
 #7958
 2148 Vilas Road~
@@ -973,7 +973,7 @@ use~
 0 0 0 0
 1 200000 1
 #7954
-edge mortal key 2147~
+callisto mortal key 2147~
 a Pangaean key~
 A key of Pangaean make lies here.
 ~
