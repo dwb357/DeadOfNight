@@ -749,7 +749,7 @@ See Also: RULES
 Type:   warrior/paladin
 Level:  1/1
 Syntax: kick <victim>
-Move:	5
+Move:	10
 
   The success of a kick depends upon how well you are learned. The
 higher level you reach the harder you kick.
@@ -955,15 +955,15 @@ Commands mainly for social interaction:
  applaud    | daydream  | grovel   | peer    | smirk    | whine  
  beep       | die       | growl    | cheer   | smile    | whistle  
  beg        | disagree  | grumble  | point   | snap     | wiggle  
- bite       | duck      | grunt    | poke r  | snarl    | wink  
- bleed      | duh       | guffaw   | ponder  | sneeze   | worship  
+ bite       | duck      | grunt    | poke    | snarl    | wink  
+ bleed      | duh       | guffaw   | ponder  | sneeze   |   
  blush      | fart      | hiccup   | pout    | snicker  | suck  
  boggle     | flash     | hop      |         | sniff    |   
  bored      | flex      | howl     | puke    | snore    |  
  bounce     | flip      | hug      | salute  | snuggle  | rkick   
- bow        | flipoff   | hum      | puke    | spank    | compose  
+ bow        | flipoff   | hum      |         | spank    | compose  
  burp       | fondle    | ignore   | purr    | spit     | yuck  
- cackle     | french    | insult   | putz e  | squeeze  | scratch  
+ cackle     | french    | insult   | putz    | squeeze  | scratch  
  caress     | frown     | jump     | puzzle  | stare    | anvil 
  chuckle    | froth     | kiss     | recoil  | massage  | rock
  clap       | fume      | laugh    | roll    | startle  | slurp 
@@ -2618,9 +2618,9 @@ Syntax: bef <target>
   Knowing the ways of animals, Druids and Rangers can often befriend
 animals and make them pets. Befriended animals are loyal to the death.
 Only animals of equal or lesser level can be befriended. Even if the
-ranger is of a higher level, that does not guarantee success. Some
-animals do not like to be taken out on adventures and they will bite
-if provoked.
+druid/ranger is of a higher level, that does not guarantee success. 
+Some animals do not like to be taken out on adventures and they will 
+bite if provoked.
 #
 "THRUST"
 Class:  ranger
@@ -2805,7 +2805,7 @@ See Also: SHOP, SELL, VALUE, BANK
 "CSOCKET"
 Type:   Used to cut the links of players and kick them off the game
 Level:  Immortals Only!
-Syntax: cscoket <number of player>
+Syntax: csocket <number of player>
 
   This command is used in conjunction with the Users command.  Type
 users and in the left hand side of the user's name is a number. That
@@ -2873,7 +2873,7 @@ file before you can instazone again!
 
 See Also: REDIT, RSAVE, RLOAD, ROOMTELEPORT, ROOMSECOTR, ROOMFLAGS
 #
-"AREA AFFECT" "AREAAFFECT"
+"AREA AFFECT" "AREAAFFECT" "FX"
 
   Area affects are weapons/spells/skills that will affect EVERYONE in
 the room you are in when you utilize them. Offensive area affects are
@@ -2921,16 +2921,16 @@ you interest on your deposits :)
   The age of your char plays an important role in gameplay.  Age
 determines how fast you will recover mana and hit points and how
 much movement you have.  Generally the older you are the faster
-you will regain mana but the slower you're hit points will recover.
+you will regain mana but the slower your hit points will recover.
 
 See Also: SCORE, MANA, MOVEMENT
 #
 "IDENTIFY"
 
-  Identify, specifically identify scroll are extremely useful by
-typing recite identify <object> you can find out all the information
-on the item in question. Including damage, tohit, rent cost, ac,
-etc.
+  Identify, specifically the identify scroll, is extremely useful. 
+By typing recite identify <object> you can find out all the 
+information on the item in question.  Including damage, tohit, 
+rent cost, ac, etc.
 
 See Also: KNOWLEDGE, RECITE, SCROLLS, SHOPS, INVENTORY
 #
@@ -3339,7 +3339,7 @@ See Also: AREA AFFECT, EQUIPMENT, REPAIR
 Type:   mage
 Level:  15
 Mana:   15
-Syntax: cas 'energy' <victim>
+Syntax: cas 'energy d' <victim>
 Damage: levelD8
 
   Energy drain directly attacks the life force of the victim,
@@ -5129,7 +5129,7 @@ See Also: FLY
 #
 "GILLS"
 Class:    shapeshifter
-Level:    6
+Level:    7
 Mana:     5+2/hr
 Syntax:   gills
 Duration: type "gills" again to return to normal
@@ -5339,11 +5339,11 @@ Syntax: class <chosen class>
   This command is used to set your class.  When you create your character,
 you must select a class.  Your class is chosen from:
         warrior, paladin, ranger, mage, druid, cleric, thief,
-        shapeshifter (shifter) or psionist (psi)
+        shapeshifter (shifter), bard or psionist (psi)
 Each class has its special abilities, which define what you will become.
 
 See Also: WARRIOR, PALADIN, RANGER, MAGE, DRUID, CLERIC, THIEF
-            SHIFTER, PSI, RACE, RACES, SEX, CREATION
+            SHIFTER, BARD, PSI, RACE, RACES, SEX, CREATION
 #
 "ACLAN"
 
@@ -5516,7 +5516,7 @@ Class:  Thief
 Level:  8
 Syntax: palm <item> [<container>]
   The thief attempts to surreptiously take an item from the floor or a
-container.  Any container must be either on the thiefs person or on
+container.  Any container must be either on the thief's person or on
 the floor.
   Palm and place use the same skill, sleight.
 
@@ -5612,7 +5612,7 @@ it can be repaired.
 equipment at a forge by using the "repair" command.
   Non-warriors must rely on the services of the local Repair or Super
 Repair Guy to fix your armor and weapons for a fee.  Be warned that the
-Repair is not as reliable as the Super Repair Guy!
+Repair Guy is not as reliable as the Super Repair Guy!
 #
 "KEYWORDS"
 Type:    any
@@ -5649,7 +5649,7 @@ syntax:	sing <song name>
 bard.  After 3 lines of singing you become visible to monsters and
 players can track you by the sound of your voice.
 
-See Also:  play
+See Also: PLAY
 #
 "PLAY"
 Class:  bard
@@ -5660,7 +5660,7 @@ accompaniment to his singing.  Some songs require no instrument,
 others require any instrument, and still others require a specific
 type of instrument or even a specific instrument.
 
-See Also:  sing
+See Also: SING
 #
 "INSTRUMENT"
 Class:  bard
@@ -5671,7 +5671,7 @@ Syntax: craft <instrument>
 instrument suitable for his magical songs.  Instrument may be one of:
 violin, lute, flute, pipes, harp, or drum.
 
-See Also:  craft
+See Also: CRAFT
 #
 "TUNE"
 Class:  bard
@@ -5683,20 +5683,20 @@ this skill a bard is able to repair and tune an instrument that has
 been damaged.  Failure to repair an instrument in time may result in
 the instrument becoming permanently damaged.
 
-See Also:  instrument, craft
+See Also: INSTRUMENT, CRAFT
 #
 "SWINDLE"
 Syntax:  swindle <object> <name> [<amount>]
 Class:   bard
 Level:   35
 
-  Attempts to sell a item to a character.  The liklihood of success is
+  Attempts to sell a item to a character.  The likelihood of success is 
 based on a wide variety of factors including the bard's intelligence,
 the victim's intelligence, the actual value of the item, and the item
 value as claimed by the bard.  If no value is claimed, the bard will
 attempt to sell the item for its full face value.
 
-See Also:  sell, buy
+See Also: SELL, BUY
 #
 "LORE"
 Class:   bard
@@ -5707,7 +5707,7 @@ Syntax:  lore <item>
 attempts to determine specific information about the usage and
 capabilities of an item.
 
-See Also:  identify
+See Also: IDENTIFY
 #
 "ACAPPELLA"
 Class:   bard
@@ -5718,7 +5718,7 @@ Syntax:  automatic
 requiring an instrument even without an instrument.  The effectiveness
 of the song is greatly reduced when sung acappella.
 
-See Also:  sing
+See Also: SING
 #
 "KILL THE WABBIT" "WABBIT"
 Type:    song
@@ -5787,7 +5787,7 @@ Level:   3
 Syntax:  sing sug
 Inst:    any
 
-  With this song, the bard summons a small sprite to lite his path.
+  With this song, the bard summons a small sprite to light his path.
 #
 "LUMBERJACK"
 Type:    song
@@ -5800,7 +5800,7 @@ Inst:    none
 singer are slowed.  This song is continuous so the abort command must
 be used to terminate it.
 
-See Also:  abort
+See Also: ABORT
 #
 "ANGEL OF MUSIC" "ANGEL"
 Type:    song
@@ -5844,7 +5844,7 @@ Inst:    any
 the bard.  This is a continuous song and hence must be stopped with
 abort.
 
-See Also: abort
+See Also: ABORT
 #
 "DRINK WITH ME"
 Type:    song
@@ -6012,7 +6012,7 @@ unfolds the history of the Kindred.
 
 
 Kindred Clan Requirements:
-1.  Must role-plays an evil character at all times. 
+1.  Must role-play an evil character at all times. 
 2.  Must be at least a level 30 vampire to apply for membership (Other
 evil-aligned characters do have the opportunity to join, but can not
 gain past aclan level 4.)
