@@ -1,3 +1,378 @@
+#MOBILES
+#10250
+talos~
+Talos~
+Mighty Talos is glaring at you, wanting to rip your lungs out.
+~
+  Talos is the most horrific thing that has ever been seen.  He is part
+Saughin, part man.  He has one angel's wing, and where the other should
+be is formed into the wall.  His face is formed out of part brick, part
+flesh.  He has webbed hand, one clawed.
+  My god, what could create such a thing?
+~
+37782050 33882126 -1000 A 7
+82 -20 -20 82d8+4751 9d8+42
+-1 0 0 11
+7 7 1
+P
+water_elemental
+S
+
+~
+F
+
+~
+#10251
+talos avatar~
+the avatar~
+The avatar is waiting to protect its master.
+~
+  This is one big octopus.  It is a Saughin that shape shifted something
+that it thought would be useful.  It only has one goal in life, to
+protect Talos.
+~
+32802 1208025088 -1000 A 7
+85 -20 -20 85d8+5112 9d8+45
+-1 0 0 12
+7 7 0
+S
+
+~
+F
+
+~
+#10252
+lord guard~
+lord guard~
+The Lords Guard is here with all four arms waiting for you.
+~
+  These Saughin are the top of the line.  They are killers, born and
+bred. So, prepare to fight, or die.
+~
+34 33554434 -1000 A 6
+76 -20 -20 76d8+4069 8d8+40
+-1 0 0 11
+7 7 2
+S
+
+~
+F
+
+~
+#10253
+royal guard saughin~
+Royal guard~
+The Royal Guard is awaiting a visit from high command.
+~
+  These Saughin are very high on the sea food chain.  They all have four
+arms, and razor-sharp teeth.
+~
+546 33554468 -1000 A 6
+71 -20 -20 71d8+3540 8d8+35
+-1 0 0 11
+7 7 1
+S
+
+~
+F
+
+~
+#10254
+saughin guard~
+Saughin guard~
+The Saughin Guard is here, not paying attention to his post.
+~
+  These Saughin have two arms, which makes them average in their race.
+Their scales are painted so that they are defined as guards to there
+lord.
+~
+34 262188 -1000 A 6
+66 -20 -20 66d8+3048 7d8+35
+-1 0 0 11
+7 7 1
+S
+
+~
+F
+
+~
+#10255
+great white shark~
+great white shark~
+The great white is working with the Saughin to capture intruders.
+~
+  This puts the Great white shark in the shark reef to shame.  This is a
+large large creature, with lots of teeth.
+~
+34 294912 -1000 A 6
+66 -20 -20 66d8+3048 7d8+35
+-1 0 0 11
+7 7 0
+S
+
+~
+F
+
+~
+#10256
+lord's shark~
+Lord's shark~
+A Lord's Shark is awaiting commands from Talos.
+~
+This is the top of the line shark, bred just for being a help to the
+lord's guards.
+~
+34 819200 -1000 A 6
+79 -20 -20 79d8+4403 8d8+43
+-1 0 0 11
+7 7 0
+S
+
+~
+F
+
+~
+#10257
+octopus guard~
+Octopus guard~
+Octopus guards wander looking for someone to blind with ink.
+~
+  This is just a medium sized octopus that is trained to attack anyone
+but Saughin and sharks.
+~
+34 262152 -1000 A 6
+62 -20 -20 62d8+2681 7d8+31
+-1 0 0 11
+7 7 0
+S
+
+~
+F
+
+~
+#10258
+holy elf~
+Holy Elf~
+The Holy Elf is here, sword drawn, ready to battle.
+~
+  This is the most heroic elf you have ever seen.  He is apparently a
+great knight of the undersea elf kingdom.  His sword is a true work of
+art.
+~
+2 852020 1000 A 6
+80 -20 -20 80d8+4518 8d8+44
+-1 0 0 1
+7 7 1
+S
+
+~
+F
+
+~
+#10259
+demon shark~
+the demon shark~
+The demon shark has a huge mouth, looking to inhale you in one try.
+~
+  This shark has a shark body, with human arms and legs.  It is about 16
+feet tall, and looks like it is kinda hungry.
+~
+610 8 -1000 A 6
+80 -20 -20 80d8+4518 8d8+44
+-1 0 0 11
+7 7 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#10250
+holy sword~
+Holy Sword~
+A holy sword is hovering in the air.
+~
+~
+5 33554432 8193 1879049007
+0 8 7 3
+10 400000 400000
+A
+30 57
+A
+46 1
+L
+75
+#10251
+holy ring~
+the holy ring~
+A small band of silver with green and blue writings lies here in the mud.
+~
+~
+11 33554432 3 1350566287
+0 0 0 0
+2 600000 600000
+A
+9 7
+A
+13 10
+A
+12 20
+A
+26 4096
+L
+70
+#10252
+pyramid~
+Pyramid~
+A small pyramid sits on the ground here.
+~
+~
+11 0 1048577 1342178074
+0 0 0 0
+0 150000 150000
+L
+70
+#10253
+lords sword~
+the sword of the lords guards~
+An odd looking part sword part hammer lies in the corner of the room.
+~
+~
+5 0 8193 2415919979
+0 8 8 3
+18 400000 400000
+A
+40 3
+L
+75
+#10254
+talos claw~
+Talos claw~
+An odd looking claw is here on the ground gathering dust.
+~
+~
+5 33554432 8193 805307292
+0 4 8 8
+12 150000 150000
+A
+26 512
+A
+40 2
+L
+80
+#10255
+splash mace~
+Splash~
+You see a mace dancing in front of you.
+~
+~
+5 33554560 8193 536871933
+0 8 7 4
+6 240000 240000
+A
+30 55
+A
+40 2
+L
+75
+#10256
+achem bracelet~
+an Achem bracelet.~
+An odd looking bracelet is hung on the rack.
+~
+~
+11 33554560 4097 805307324
+0 0 0 0
+2 600000 600000
+A
+40 1
+A
+9 5
+A
+26 4096
+L
+75
+#10257
+life shard~
+Life Shard~
+A shard from the legendary life crystal is here, impaled into the earth.
+~
+~
+11 0 16385 805307160
+0 0 0 0
+4 600000 600000
+A
+13 70
+L
+75
+#10258
+death shard~
+Death Shard~
+The extraordinary death shard is here, waiting to be held.
+~
+~
+11 33554560 16385 805306368
+0 0 0 0
+15 130000 130000
+A
+13 -250
+A
+5 -4
+A
+40 10
+L
+80
+#10259
+pale blue stone~
+Pale Blue Stone~
+A small beautiful stone lies gathering moss.
+~
+~
+12 128 1048577 0
+0 0 0 0
+3 0 0
+A
+17 -30
+L
+60
+#10260
+giant hammer~
+Giant Hammer~
+A giant hammer looks way too big to wielded by anyone but a god.
+~
+~
+5 536870912 8193 8389355
+0 12 12 4
+41 0 0
+A
+42 12
+A
+43 12
+L
+65
+#10261
+shark tooth earring~
+the sharks tooth earring.~
+A sharks tooth lays here with a small hook in it.
+~
+~
+11 33554432 262145 276824105
+0 0 0 0
+0 2000 2000
+A
+29 65536
+L
+20
+#10262
+saughin key~
+a small key~
+You see a small key.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 10000 0
 #ROOMS
 #10250
 The Underwater Cliff~
@@ -538,381 +913,6 @@ oh no, SHARK!!!!!~
 ~
 0 1 9 0 0
 S
-#MOBILES
-#10250
-talos~
-Talos~
-Mighty Talos is glaring at you, wanting to rip your lungs out.
-~
-  Talos is the most horrific thing that has ever been seen.  He is part
-Saughin, part man.  He has one angel's wing, and where the other should
-be is formed into the wall.  His face is formed out of part brick, part
-flesh.  He has webbed hand, one clawed.
-  My god, what could create such a thing?
-~
-37782050 33882126 -1000 A 7
-82 -20 -20 82d8+4751 9d8+42
--1 0 0 11
-7 7 1
-P
-water_elemental
-S
-
-~
-F
-
-~
-#10251
-talos avatar~
-the avatar~
-The avatar is waiting to protect its master.
-~
-  This is one big octopus.  It is a Saughin that shape shifted something
-that it thought would be useful.  It only has one goal in life, to
-protect Talos.
-~
-32802 1208025088 -1000 A 7
-85 -20 -20 85d8+5112 9d8+45
--1 0 0 12
-7 7 0
-S
-
-~
-F
-
-~
-#10252
-lord guard~
-lord guard~
-The Lords Guard is here with all four arms waiting for you.
-~
-  These Saughin are the top of the line.  They are killers, born and
-bred. So, prepare to fight, or die.
-~
-34 33554434 -1000 A 6
-76 -20 -20 76d8+4069 8d8+40
--1 0 0 11
-7 7 2
-S
-
-~
-F
-
-~
-#10253
-royal guard saughin~
-Royal guard~
-The Royal Guard is awaiting a visit from high command.
-~
-  These Saughin are very high on the sea food chain.  They all have four
-arms, and razor-sharp teeth.
-~
-546 33554468 -1000 A 6
-71 -20 -20 71d8+3540 8d8+35
--1 0 0 11
-7 7 1
-S
-
-~
-F
-
-~
-#10254
-saughin guard~
-Saughin guard~
-The Saughin Guard is here, not paying attention to his post.
-~
-  These Saughin have two arms, which makes them average in their race.
-Their scales are painted so that they are defined as guards to there
-lord.
-~
-34 262188 -1000 A 6
-66 -20 -20 66d8+3048 7d8+35
--1 0 0 11
-7 7 1
-S
-
-~
-F
-
-~
-#10255
-great white shark~
-great white shark~
-The great white is working with the Saughin to capture intruders.
-~
-  This puts the Great white shark in the shark reef to shame.  This is a
-large large creature, with lots of teeth.
-~
-34 294912 -1000 A 6
-66 -20 -20 66d8+3048 7d8+35
--1 0 0 11
-7 7 0
-S
-
-~
-F
-
-~
-#10256
-lord's shark~
-Lord's shark~
-A Lord's Shark is awaiting commands from Talos.
-~
-This is the top of the line shark, bred just for being a help to the
-lord's guards.
-~
-34 819200 -1000 A 6
-79 -20 -20 79d8+4403 8d8+43
--1 0 0 11
-7 7 0
-S
-
-~
-F
-
-~
-#10257
-octopus guard~
-Octopus guard~
-Octopus guards wander looking for someone to blind with ink.
-~
-  This is just a medium sized octopus that is trained to attack anyone
-but Saughin and sharks.
-~
-34 262152 -1000 A 6
-62 -20 -20 62d8+2681 7d8+31
--1 0 0 11
-7 7 0
-S
-
-~
-F
-
-~
-#10258
-holy elf~
-Holy Elf~
-The Holy Elf is here, sword drawn, ready to battle.
-~
-  This is the most heroic elf you have ever seen.  He is apparently a
-great knight of the undersea elf kingdom.  His sword is a true work of
-art.
-~
-2 852020 1000 A 6
-80 -20 -20 80d8+4518 8d8+44
--1 0 0 1
-7 7 1
-S
-
-~
-F
-
-~
-#10259
-demon shark~
-the demon shark~
-The demon shark has a huge mouth, looking to inhale you in one try.
-~
-  This shark has a shark body, with human arms and legs.  It is about 16
-feet tall, and looks like it is kinda hungry.
-~
-610 8 -1000 A 6
-80 -20 -20 80d8+4518 8d8+44
--1 0 0 11
-7 7 0
-S
-
-~
-F
-
-~
-#OBJECTS
-#10250
-holy sword~
-Holy Sword~
-A holy sword is hovering in the air.
-~
-~
-5 33554432 8193 1879049007
-0 8 7 3
-10 400000 400000
-A
-30 57
-A
-46 1
-L
-75
-#10251
-holy ring~
-the holy ring~
-A small band of silver with green and blue writings lies here in the mud.
-~
-~
-11 33554432 3 1350566287
-0 0 0 0
-2 600000 600000
-A
-9 7
-A
-13 10
-A
-12 20
-A
-26 4096
-L
-70
-#10252
-pyramid~
-Pyramid~
-A small pyramid sits on the ground here.
-~
-~
-11 0 1048577 1342178074
-0 0 0 0
-0 150000 150000
-L
-70
-#10253
-lords sword~
-the sword of the lords guards~
-An odd looking part sword part hammer lies in the corner of the room.
-~
-~
-5 0 8193 2415919979
-0 8 8 3
-18 400000 400000
-A
-40 3
-L
-75
-#10254
-talos claw~
-Talos claw~
-An odd looking claw is here on the ground gathering dust.
-~
-~
-5 33554432 8193 805307292
-0 4 8 8
-12 150000 150000
-A
-28 512
-A
-40 2
-L
-80
-#10255
-splash mace~
-Splash~
-You see a mace dancing in front of you.
-~
-~
-5 33554560 8193 536871933
-0 8 7 4
-6 240000 240000
-A
-30 55
-A
-40 2
-L
-75
-#10256
-achem bracelet~
-an Achem bracelet.~
-An odd looking bracelet is hung on the rack.
-~
-~
-11 33554560 4097 805307324
-0 0 0 0
-2 600000 600000
-A
-40 1
-A
-9 5
-A
-26 4096
-L
-75
-#10257
-life shard~
-Life Shard~
-A shard from the legendary life crystal is here, impaled into the earth.
-~
-~
-11 0 16385 805307160
-0 0 0 0
-4 600000 600000
-A
-13 70
-L
-75
-#10258
-death shard~
-Death Shard~
-The extraordinary death shard is here, waiting to be held.
-~
-~
-11 33554560 16385 805306368
-0 0 0 0
-15 130000 130000
-A
-13 -250
-A
-5 -4
-A
-40 10
-L
-80
-#10259
-pale blue stone~
-Pale Blue Stone~
-A small beautiful stone lies gathering moss.
-~
-~
-12 128 1048577 0
-0 0 0 0
-3 0 0
-A
-17 -30
-L
-60
-#10260
-giant hammer~
-Giant Hammer~
-A giant hammer looks way too big to wielded by anyone but a god.
-~
-~
-5 536870912 8193 8389355
-0 12 12 4
-41 0 0
-A
-42 12
-A
-43 12
-L
-65
-#10261
-shark tooth earring~
-the sharks tooth earring.~
-A sharks tooth lays here with a small hook in it.
-~
-~
-11 33554432 262145 276824105
-0 0 0 0
-0 2000 2000
-A
-29 68
-L
-65
-#10262
-saughin key~
-a small key~
-You see a small key.
-~
-use~
-18 0 1 0
-0 0 0 0
-1 10000 0
 #ZONE
 #10250
 Saughin Palace~
@@ -967,4 +967,3 @@ M 0     10259     1     10282
 E 1     10260     6     16
 E 2     10261     20     19
 S
-#SHOPS
