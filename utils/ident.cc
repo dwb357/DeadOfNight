@@ -4,8 +4,8 @@
 *  Usage: utility used by the MUD to resolve host names and user names    *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 2002/05/21 22:18:25 $
-*  $Revision: 1.8 $
+*  $Date: 2003/04/10 11:05:21 $
+*  $Revision: 1.9 $
 ************************************************************************ */
 
 #include "system.h"
@@ -97,9 +97,11 @@ void getremoteuser(
     }
 
     // bind to the appropriate local host address, use any port
+    bzero(&sa, sizeof(sa));
     sa.sin_family = AF_INET;
-    sa.sin_port = 0;
+    sa.sin_port = INADDR_ANY;
     sa.sin_addr.s_addr = s_host;
+
     if(bind(sock, reinterpret_cast<struct sockaddr*>(&sa), sizeof(sa)) != 0)
     {
 	perror("ident: bind");
@@ -120,6 +122,7 @@ void getremoteuser(
     fcntl(sock, F_SETFL, flags |O_NONBLOCK);
 
     // connect to the ident at the remote address
+    bzero(&sa, sizeof(sa));
     sa.sin_family = AF_INET;
     sa.sin_port = sp->s_port;
     sa.sin_addr.s_addr = d_host;
