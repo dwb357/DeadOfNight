@@ -11,11 +11,17 @@ private:
 
     void		Allocate(size_t iBits)
     {
-	Free();
-
 	longs = (iBits + bits_per_entry - 1) / bits_per_entry;
-	map = new unsigned long(longs);
 	bits = iBits;
+	map = new unsigned long(longs);
+    }
+    
+    void		Free(void)
+    {
+	if(map)	       	delete[] map;
+	map = 0;
+	bits = 0;
+	longs = 0;
     }
     
     void		Zero(void)
@@ -24,25 +30,15 @@ private:
 	    map[i] = 0;
     }
 
-    void		Free(void)
-    {
-	if(map)	       	delete map;
-	map = 0;
-	bits = 0;
-	longs = 0;
-    }
-    
 public:
     CBitMap(size_t iBits)
     {
-	map = 0;
 	Allocate(iBits);
 	Zero();
     }
     
     CBitMap(CBitMap& iMap)
     {
-	map = 0;
 	Allocate(iMap.bits);
 	for(int i = longs ; --i > 0 ; )
 	    map[i] = iMap.map[i];
@@ -61,7 +57,7 @@ public:
     
     bool		Tst(size_t offset)
     {
-	if(offset > bits)
+	if(offset >= bits)
 	    return FALSE;
 	
 	return (map[offset / bits_per_entry] &
@@ -75,33 +71,30 @@ public:
     
     bool		Set(size_t offset)
     {
-	if(offset > bits)
+	if(offset >= bits)
 	    return FALSE;
 	
-	map[offset / bits_per_entry] |=
-	    (1 << (offset % bits_per_entry));
+	map[offset / bits_per_entry] |= (1 << (offset % bits_per_entry));
 	
 	return TRUE;
     }
     
     bool		Clr(size_t offset)
     {
-	if(offset > bits)
+	if(offset >= bits)
 	    return FALSE;
 	
-	map[offset / bits_per_entry] &=
-	    ~(1 << (offset % bits_per_entry));
+	map[offset / bits_per_entry] &= ~(1 << (offset % bits_per_entry));
 	
 	return FALSE;
     }
     
     bool		Flip(size_t offset)
     {
-	if(offset > bits)
+	if(offset >= bits)
 	    return FALSE;
 	
-	map[offset / bits_per_entry] ^=
-	    ~(1 << (offset % bits_per_entry));
+	map[offset / bits_per_entry] ^= (1 << (offset % bits_per_entry));
 	
 	return Tst(offset);
     }
