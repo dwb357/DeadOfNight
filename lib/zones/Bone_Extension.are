@@ -1186,7 +1186,7 @@ F
 #10144
 necromancer halforc man~
 The furious necromancer~
-A block clothed man is digging up the rotted remains of some poor creature
+A black clothed man is digging up the rotted remains of some poor creature
 ~
 You can barely make out the face of this man.  With teeth that large, he
 is almost certainly part Orc . He is draped in a single-piece black cloak
@@ -1500,7 +1500,7 @@ A long sliver of rock is discarded here
 ~
 use~
 3 0 16385 0
-115 60 3 3
+115 3 3 60
 5 50000 1000000
 E
 sliver wand~
