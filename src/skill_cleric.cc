@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:30 $
-*  $Revision: 1.16 $
+*  $Date: 1998/08/15 06:47:46 $
+*  $Revision: 1.17 $
 */
 #include "config.h"
 
@@ -146,8 +146,8 @@ static craft_stage desecrate_stages[] =
     {
 	PULSE_VIOLENCE,		SKILL_CONSECRATE,	10,
 
-	"You shit and piss on everything in sight.\n\r",
-	"$n shits and pisses on everything in sight.",
+	"You defecate on everything in sight.\n\r",
+	"$n defecates on everything in sight.",
 
 	"You just can't go through with it.\n\r",
 	"$n sighs in disgust.",
@@ -211,6 +211,8 @@ void do_consecrate(char_data* ch, char* args, int cmd)
     {
 	send_to_char("This is already holy ground.\n\r", ch);
     }
+    else if(!can_do(ch, SKILL_CONSECRATE, false))
+	;
     else
     {
 	consecrate*	e = new consecrate(ch, false);
@@ -232,6 +234,8 @@ void do_desecrate(char_data* ch, char* args, int cmd)
     {
 	send_to_char("This is not holy ground.\n\r", ch);
     }
+    else if(!can_do(ch, SKILL_CONSECRATE, false))
+	;
     else
     {
 	consecrate*	e = new consecrate(ch, true);
