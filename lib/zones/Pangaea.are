@@ -1,7 +1,7 @@
 #MOBILES
 #3700
 mage guildmaster low~
-The Guildmaster~
+the guildmaster~
 The mage guildmaster is here, studying his scrolls.
 ~
 
@@ -22,7 +22,7 @@ F
 ~
 #3701
 cleric guildmaster low~
-The Guildmaster~
+the guildmaster~
 The cleric guildmaster is here, saying his devotions.
 ~
 
@@ -43,7 +43,7 @@ F
 ~
 #3702
 warrior guildmaster low~
-The Guildmaster~
+the guildmaster~
 The warrior guildmaster is here, fencing with shadows.
 ~
 
@@ -64,7 +64,7 @@ F
 ~
 #3703
 thief guildmaster low~
-The Guildmaster~
+the guildmaster~
 The thief guildmaster is here, you think.
 ~
 
@@ -85,7 +85,7 @@ F
 ~
 #3704
 paladin guildmaster low~
-The Guildmaster~
+the guildmaster~
 The paladin guildmaster is here, saying her prayers.
 ~
 
@@ -106,7 +106,7 @@ F
 ~
 #3705
 druid guildmaster low~
-The Guildmaster~
+the guildmaster~
 The druid guildmaster is here, kissing a frog.
 ~
 
@@ -127,7 +127,7 @@ F
 ~
 #3706
 psi guildmaster low~
-The Guildmaster~
+the guildmaster~
 The psi guildmaster is here, staring into space.
 ~
 
@@ -148,7 +148,7 @@ F
 ~
 #3707
 ranger guildmaster low~
-The Guildmaster~
+the guildmaster~
 The ranger guildmaster is here, munching on leaves and squirrels.
 ~
 
@@ -169,7 +169,7 @@ F
 ~
 #3708
 shifter guildmaster low~
-The Guildmaster~
+the guildmaster~
 The shifter guildmaster is here, braiding her legs.
 ~
 
@@ -190,7 +190,7 @@ F
 ~
 #3710
 mage guard low~
-The guildguard~
+the guild guard~
 The guild guard stands here looking stern.
 ~
 
@@ -211,7 +211,7 @@ F
 ~
 #3711
 cleric guard low~
-The guildguard~
+the guild guard~
 The guild guard stands here looking stern.
 ~
 
@@ -232,7 +232,7 @@ F
 ~
 #3712
 warrior guard low~
-The guildguard~
+the guild guard~
 The guild guard stands here looking stern.
 ~
 
@@ -253,7 +253,7 @@ F
 ~
 #3713
 thief guard low~
-The guildguard~
+The guild guard~
 The guild guard stands here looking stern.
 ~
 
@@ -274,7 +274,7 @@ F
 ~
 #3714
 paladin guard low~
-The guildguard~
+the guild guard~
 The guild guard stands here looking stern.
 ~
 
@@ -295,7 +295,7 @@ F
 ~
 #3715
 druid guard low~
-The guildguard~
+the guild guard~
 The guild guard stands here looking stern.
 ~
 
@@ -316,7 +316,7 @@ F
 ~
 #3716
 psi guard low~
-The guildguard~
+the guild guard~
 The guild guard stands here looking stern.
 ~
 
@@ -337,7 +337,7 @@ F
 ~
 #3717
 ranger guard low~
-The guildguard~
+the guild guard~
 The guild guard stands here looking stern.
 ~
 
@@ -358,7 +358,7 @@ F
 ~
 #3718
 shifter guard low~
-The guildguard~
+the guild guard~
 The guild guard stands here looking stern.
 ~
 
@@ -379,7 +379,7 @@ F
 ~
 #3719
 grocer~
-The grocer~
+the grocer~
 The grocer is here, a fat jolly man.
 ~
 
@@ -402,8 +402,8 @@ F
 ~
 #3720
 weaponsmith~
-The weaponsmith~
-The weapon smith stands here, working over his anvil and forge.
+the weaponsmith~
+The weaponsmith stands here, working over his anvil and forge.
 ~
 
 ~
@@ -425,8 +425,8 @@ F
 ~
 #3721
 armorer~
-The armorer~
-The armorer stands here pounding out some plate armour.
+the armorer~
+The armorer stands here pounding out some plate armor.
 ~
 
 ~
@@ -448,7 +448,7 @@ F
 ~
 #3722
 alchemist~
-The alchemist~
+the alchemist~
 The alchemist mixes volatiles here.  You certainly hope he gets it right.
 ~
 
@@ -469,7 +469,7 @@ F
 ~
 #3723
 scribe~
-The scribe~
+the scribe~
 The scribe is here, carefully copying scrolls.
 ~
 
@@ -490,7 +490,7 @@ F
 ~
 #3724
 leathersmith~
-The leathersmith~
+the leathersmith~
 The leathersmith is here stirring a new vat.
 ~
 
@@ -513,7 +513,7 @@ F
 ~
 #3725
 bartender~
-The bartender~
+the bartender~
 The bartender is here pouring drinks for one and all.
 ~
 
@@ -536,7 +536,7 @@ F
 ~
 #3726
 pangaea mayor~
-The Mayor~
+the Mayor~
 The Mayor is here, twirling a key on a chain.
 ~
 
@@ -652,10 +652,10 @@ F
 ~
 #3732
 bartender~
-The bartender~
+the bartender~
 A dirty bartender serves you a dirtier glass.
 ~
-  A bartender, so dirty and slimy it makes your skin crawl just to think
+A bartender, so dirty and slimy it makes your skin crawl just to think
 about it, is here pouring drinks to a crowd that's not much better.
 ~
 2 0 0 A 2
@@ -676,7 +676,7 @@ F
 ~
 #3733
 receptionist pangaea~
-The receptionist~
+the receptionist~
 The receptionist is here, doing her nails.
 ~
 
@@ -791,7 +791,7 @@ F
 #3739
 guard cityguard~
 a cityguard~
-A cityguard stands here pike in hand.
+A cityguard stands here, pike in hand.
 ~
 
 ~
@@ -922,7 +922,7 @@ bard guildmaster low leanna~
 Leanna~
 Leanna, the bard guildmaster stands here.
 ~
-Dressed in a flowing dress and carrying a golden harp, Leanna looks very
+Dressed in a flowing gown and carrying a golden harp, Leanna looks every
 inch a performer.
 ~
 2 0 0 A 2
@@ -964,10 +964,10 @@ F
 #3749
 instrument shop bronwin~
 Bronwin~
-Bronwin stands here waiting for you to purchase something.
+Bronwin stands here, waiting for you to purchase something.
 ~
-A fairly plain young lady, Bronwin is an accomplished bard, but has
-turned to selling her instruments to make ends meet.
+A fairly plain young lady, Bronwin is an accomplished bard but has turned
+to selling her instruments to make ends meet.
 ~
 2 0 900 A 2
 21 0 0 21d8+270 3d8+8
@@ -1006,7 +1006,7 @@ L
 1
 #3702
 potion healing~
-a Potion of Healing~
+a potion of healing~
 A vial with an international white and red label is here.
 ~
 ~
@@ -1262,7 +1262,7 @@ L
 #3725
 whiskey shot~
 a shot~
-A shot of whiskey.
+A shot of whiskey has been left here.
 ~
 ~
 17 0 1 0
@@ -1417,7 +1417,7 @@ S
 #3702
 Ruth's House~
   This meager dwelling is home for Ruth Benson and her four children.
-Having lost her husband to the Great Plague some years before, Ruth has
+Having lost her husband to the great plague some years before, Ruth has
 managed to hold her family together in this simple wood structure.
 Pretty wild flowers grow freely at the foot of the steps and there are
 warm smells of juicy chicken eminating from the depths of her kitchen.
@@ -1432,11 +1432,12 @@ D2
 S
 #3703
 Temple Antechamber~
-  This sanctuary fills you with peace and serenity while you rest and
-compose your thoughts as to your next course of action.  The healer
-glances towards you with concern and you accept his restorative gift with
-a simple prayer of thanks.  You listen to the echo of your heart beating
-as it rings out against the high ceilings of this vast place.
+  This sanctuary is filled with an aura of peace and serenity; here you
+can rest and compose your thoughts as to your next course of action.  The
+healer glances towards you with concern and murmurs a prayer of
+restoration and healing on your behalf.  You can hear the echo of your
+heart beating as it rings out against the high ceilings of this vast
+place.
 ~
 100 821884 0
 D0
@@ -1457,10 +1458,10 @@ S
 #3704
 The Estate of Dr. and Mrs. Kippler~
   You have entered the fine home of Dr. and Mrs. Benjamin Kippler.
-Gleaming mahogany wood envelops you in its warmth and from the moment you
-step inside you at once feel like a member of the family.  Peering into
-the parlor you notice the family cat asleep in the crooked paws of
-Hamish, the Kippler's old Retriever.  The fire crackles and dances its
+Gleaming mahogany wood envelops you in its warmth, and from the moment
+you step inside you at once feel like a member of the family.  Peering
+into the parlor you notice the family cat asleep in the crooked paws of
+Hamish, the Kippler's old retriever.  The fire crackles and dances its
 light around the room as you make your way across to the settee to enjoy
 an evening of friendly conversation and hospitality.
 ~
@@ -1476,9 +1477,9 @@ Easton House~
 Jeremy, the butler for the Easton family, gives you the official once
 over, as if pondering whether or not your admittance is acceptable.  The
 huge oak doors swing open, beckoning you forth into the marble foyer.
-Glancing around, you are awestruck by the heavy attention to detail
-displayed here.  Each artifact is placed seemingly with purpose, allowing
-a privileged few the joy of such a visual feast.
+Glancing around, you notice the heavy attention to detail displayed here
+- each artifact is placed seemingly with purpose, allowing a privileged
+few the joy of such a visual feast.
 ~
 100 524296 0
 D2
@@ -1490,9 +1491,9 @@ S
 Gentry's Solitude~
   Since the passing of his wife, Jonathon Diamond has remained, for all
 intents and purposes, a recluse within the walls of this enormous
-mansion.  For it's,  size, very little is used.  Instead this widower
-sits idly by the fire lost in the sweet memories of Lily's voice and the
-sound of her laughter.  It is a lonely desolate place now.  He is merely
+mansion.  For its size, very little is used.  Instead, this widower sits
+idly by the fire lost in the sweet memories of Lily's voice and the sound
+of her laughter.  It is a lonely, desolate place now.  He is merely
 biding his time until that day when he and his love will be reunited for
 always.
 ~
@@ -1504,11 +1505,11 @@ D2
 S
 #3707
 City Hall~
-  You are instantly awed by the impressive architecture that is reflected
-in the design for Pangaea's City Hall.  The roof and trim are the milky
+  The impressive architecture that is reflected in the design for
+Pangaea's city hall is awe-inspiring.  The roof and trim are the milky
 green of ionized copper, complimenting the rust colored stone used to
-structure such a magestic place.  Many travelers come merely to gaze up
-at its sheer size.  It is here that all important decisions for the
+structure this magestic place.  Many travelers come merely to gaze up at
+its sheer size.  It is here that all important decisions for the
 community must be reviewed with much thought and caution.
 ~
 100 524296 0
@@ -1520,11 +1521,11 @@ S
 #3708
 Brock Street~
   This long road is one of the main tributaries for Pangaea.  It
-stretches from east to west beginning at the City hall and ending at the
-entrance to Rambler's Park.  Huge trees arch overhead providing a canopy
-of sorts from the harsh noonday sun.  Citizens and visitors alike amble
-quietly along this road marvelling at the various sights Pangaea has to
-offer.
+stretches from east to west beginning at the city hall and ending at the
+entrance to Rambler's Haven.  Huge trees arch overhead, providing a
+canopy of sorts from the harsh noonday sun.  Citizens and visitors alike
+amble quietly along this road, marvelling at the various sights Pangaea
+has to offer.
 ~
 100 524288 1
 D0
@@ -1548,9 +1549,9 @@ S
 Intersection of Brock and Cartier~
   You have arrived at the intersection of Brock Street and Cartier
 Boulevard.  Continuing west will bring you to the town's city hall.  The
-south strikes you as being less clearly defined as you watch Cartier bend
-and twist towards the harbor.  To the north is a small stable where you
-may board your pets.
+south strikes you as being less clearly defined, as you watch Cartier
+bend and twist towards the harbor.  To the north is a small stable where
+you may board your pets.
 ~
 100 524288 1
 D0
@@ -1572,11 +1573,10 @@ D3
 S
 #3710
 Before the Holy Temple of Pangaea~
-   As you continue your stroll down Brock street your eyes lift up to
-catch a glimpse of the towering Temple of Pangaea.  Huge marble steps
-wind their way up to the grand oak doors of this tribute to all that
-is holy.  To the south lies Tyranny Road, extending all the way down
-to the dockyards.
+  As you stroll down Brock Street, your eyes cannot help but be drawn to
+the towering Temple of Pangaea.  Huge marble steps wind their way up to
+the grand oak doors of this tribute to all that is holy.  To the south
+lies Tyranny Road, extending all the way down to the dockyards.
 ~
 100 524288 1
 D0
@@ -1600,8 +1600,7 @@ S
 Intersection of Brock and Amundsen~
   You have arrived at the corners of Brock and Amundsen.  North from here
 you catch a glimpse of the magnificent entry gates that beckon travelers
-to explore Pangaea.  Amunsden trails south towards Fisherman's Wharf. 
-You press on anxious to learn the secrets of this town.
+to explore Pangaea.  Amunsden trails south towards Fisherman's Wharf.  
 ~
 100 524288 1
 D0
@@ -1624,10 +1623,10 @@ S
 #3712
 Intersection of Brock and Charlotte~
   Charlotte marks the entry into one of Pangaea's higher class
-neighbourhoods.  Huge mansions dot the streets and you wonder what living
-life like that would actually be like.  You decide to investigate this
-area more out of curiosity than any other purpose.  Your feet amble
-forward picking their own direction for you.
+neighborhoods.  Huge mansions dot the streets, making poorer folk look
+with envy and wonder what that kind of life would actually be like.  A
+few citizens wander around, investigating this area seemingly more out of
+curiosity than any other purpose.
 ~
 100 524288 1
 D0
@@ -1650,10 +1649,10 @@ S
 #3713
 Brock Street~
   Looking around you realize you have wandered towards a more residential
-district.  Grand mansions meet your gaze and leave you pondering the
-inhabitants and the lives they must lead.  Straining to hear, you listen
-to the faint sounds of children laughing to the west and you recollect
-the directions to Rambler's Haven, the local parkland.
+district.  Grand mansions meet your gaze, their inhabitants leading lives
+filled with riches and splendor.  In the distance you can hear the faint
+sounds of children laughing.  The sound comes from the east, possibly as
+far away as Rambler's Haven, the local parkland.
 ~
 100 524288 1
 D0
@@ -1671,12 +1670,11 @@ D3
 S
 #3714
 Intersection of Brock and Barnardo~
-  Glancing to the west you see the huge park that many of the townsfolk
-have directed you towards.  You peer down Baranardo Street pondering
-whether or not you are up to exploring some of the nastier sections of
-town that lie further to the south near Achren Road.  For the time being
-the tall trees and peaceful tranquility of this residential area bring
-you comfort.
+  Glancing to the east you see the huge park that many of the townsfolk
+speak of.  As you peer down Barnardo Street, you notice the buildings
+toward the south are seedier; it looks like a nastier section of town. 
+Here, though, the tall trees and peaceful tranquility of this residential
+area give off a sense of comfort and serenity.
 ~
 100 524288 1
 D0
@@ -1699,12 +1697,13 @@ S
 #3715
 Rambler's Haven~
   The sense of peace and serenity permeate your being as you stroll
-quietly along a well trodden path to nowhere in particular.  Birds chirp
-happily to one another from high atop the massive maples that sway in the
-gentle breeze.  The color green envelopes you in its hold, urging you to
-take the time to enjoy your surroundings.  A family of ducks waddles by
-on its way for a quick dip in the pond and you are suddenly overcome by
-the sweet aroma of fresh lilac and cherry blossoms that hangs in the air.
+quietly along a well trodden path that leads to nowhere in particular. 
+Birds chirp happily to one another from high atop the massive maples that
+sway in the gentle breeze.  The color green envelops you in its hold,
+urging you to take the time to enjoy your surroundings.  A family of
+ducks waddles by on its way for a quick dip in the pond and you are
+suddenly overcome by the sweet aroma of fresh lilac and cherry blossoms
+that hangs in the air.
 ~
 100 524288 3
 D1
@@ -1722,13 +1721,13 @@ D3
 S
 #3716
 Rambler's Haven~
-  Weeping willows line the edges of this lush haven.  The sound of
-children laughing captures your attention so you slow to have a look at
-their source of amusement.  Dozens of frogs hopping in frenzied fashion
-in the boggy wetlands seem to have captivated the fascination of old and
-young alike.  You decide to kick your shoes off, sinking your toes into
-the cool, moist grass as you continue on your journey, breathing deeply
-the clean crisp air that fills this retreat.
+  Weeping willows line the edges of this lush haven.  You hear the sound
+of children laughing and identify the source of their amusement - dozens
+of frogs hopping in frenzied fashion in the boggy wetlands seem to have
+captivated the fascination of old and young alike.  It might be pleasant
+to kick your shoes off, sink your toes into the cool, moist grass as you
+continue on your journey, and breathe deeply of the clean crisp air that
+fills this retreat.
 ~
 100 524288 3
 D1
@@ -1746,11 +1745,11 @@ D3
 S
 #3717
 Rambler's Haven~
-  Glancing upwards you sigh to yourself as you watch the clouds lazily
-pass overhead.  Time no longer seems important.  Instead local citizens
-are simply out to enjoy the splendor of the day and the beauty of the
-lush surroundings here.  Humming a tune to yourself, you ramble on
-further to explore the nooks and crannies a place like this has to offer.
+  Glancing upwards you can see the clouds lazily pass overhead.  Time no
+longer seems important to the local citizens, who are simply out to enjoy
+the splendor of the day and the beauty of the lush surroundings here.  If
+you continue on further you can explore all the nooks and crannies a
+place like this has to offer.
 ~
 100 524288 3
 D1
@@ -1765,10 +1764,10 @@ S
 #3718
 Rambler's Haven~
   Tulips and daffodils dot the landscape with their brightly colored
-petals.  You smile happily to yourself as you spot two squirrels chasing
-each other up and down a massive oak tree.  They seem to chatter back and
-forth in sheer delight leaving you marvelling at the simplicity of their
-existence.
+petals.  Nearby, you can see two squirrels chasing each other up and down
+a massive oak tree.  They seem to chatter back and forth in sheer delight
+- a marvellous simplicity of existance at odds with the bustle of the
+city nearby.
 ~
 100 524288 3
 D2
@@ -1786,24 +1785,22 @@ Sparrow's Crossing~
 thatched roof cottage, tending to the roses and clamatis that intertwine
 with each other on their climb along the walls.  Breaking pieces of day
 old bread, this jolly woman settles herself into her rocking chair to
-feed her hungry sparrows.  You marvel at the spectacle of such simple
-happiness and find yourself reflecting on the last time you did something
-so peaceful.
+feed her hungry sparrows.  
 ~
 100 524296 0
 D2
+
 ~
 ~
 0 -1 3727
 S
 #3720
 Mage Guildhall~
-  You glance about the room as young mages wait in anxious anticipation
-to practice and train within the walls of the Mages' Library to the west.
-Huge leatherbound books lie on the tables around the room begging to be
-read.  The most motivated of you may in fact become wizards one day.
-How you practice and train now will set forth the course for your destiny
-as a Mage.
+  Young mages wait here in anxious anticipation to practice and train
+within the walls of the mages' library to the west.  Huge leatherbound
+books lie on the tables around the room begging to be read.  The most
+motivated apprentice mages may in fact become wizards one day.  How they
+practice and train now will set forth the course for their destiny.
 ~
 100 524296 0
 D1
@@ -1820,8 +1817,8 @@ Cartier Boulevard~
   Wandering down Cartier Boulevard, you discover a series of curious
 looking structures.  To the west you realize is the training area for all
 young mages to go and refine their skill.  Glancing east you spot the
-guild for Psionists.  You ponder whether or not further investigation is
-needed.  Perhaps you should just continue on your way.
+guild for psionists.  If you like, you can investigate further - or
+perhaps you should just continue on your way.
 ~
 100 524288 1
 D0
@@ -1844,11 +1841,11 @@ S
 #3722
 Psionist Guildhall~
   You instantly feel your mind begin to hum as you enter this sacred
-training ground for the Psionists.  While you are not yet a master of
-mind control, you realize the importance of daily practicing to refine
-the skills you have.  You wait patiently for your turn with your master.
-He is in the library to the east with one of his more promising students.
-Soon you will make him proud.
+training ground for the psionists.  Those who seek to become masters of
+mind control realize the importance of daily practicing to refine the
+skills they already have.  Young psionists wait patiently for their turn
+with their master.  She is in the library to the east with one of her
+more promising students.
 ~
 100 524296 0
 D1
@@ -1862,11 +1859,11 @@ D3
 S
 #3723
 Alchemist's Shop~
-  Sitting in the corner you notice a small, wirey, wizard brewing up a
+  Sitting in the corner you notice a small, wiry, wizard brewing up a
 nasty potion.  There is a dusty, damp odor that permeates the atmosphere,
-making you want to buy what you came for and return to the fresh outdoors
-again.  The wizard's black cat rubs herself against your legs as if to
-encourage your purchase.  You do so quickly and continue on your journey.
+prompting most customers to buy what they came for and return to the
+fresh outdoors again as quickly as possible.  The wizard's black cat rubs
+herself against your legs as if to encourage your purchase.
 ~
 100 524440 0
 D2
@@ -1891,13 +1888,11 @@ D2
 S
 #3725
 Weaponsmith~
-  Looking around the room your eyes fixate on the most enormous man you
-have ever seen.  Eteff, the local weaponsmith, glances menacingly at you
+  Looking around the room, your eyes fixate on the most enormous man you
+have ever seen.  Eteff, the local weaponsmith, glances menacingly around
 as he finishes sharpening his newest jewelled dagger.  Weapons of all
 kinds hang from the walls and are shown off in the various display cases
-around the room.  You know instinctively that this man could pummel you
-with one blow, so you decide to purchase what you came for quickly and
-continue on your way.
+around the room.
 ~
 100 524440 0
 D2
@@ -1907,12 +1902,11 @@ D2
 S
 #3726
 The Orphanage~
-  As you glance up at the windows of this towering home you feel your
-heartstrings give a little pull.  There, with squeaky clean faces pressed
-to the window, are the young orphans of Pangaea.  After the Great Plague
-many of these children were left to fend for themselves, but thanks to
-the Vicar and his wife, this building was erected in an attempt to
-provide them with a safe place to grow up.
+  As you glance up at the windows of this towering home you see squeaky
+clean faces pressed to the glass - the young orphans of Pangaea.  After
+the great plague many of these children were left to fend for themselves,
+but thanks to the Vicar and his wife, this building was erected in an
+attempt to provide them with a safe place to grow up.
 ~
 100 524296 0
 D1
@@ -1923,7 +1917,7 @@ S
 #3727
 Intersection of Hopewell and Farrier's Lane~
   While this area of town is not particularily affluent it is not without
-its sense of peace and harmony.  To the west you can see the Orphange of
+its sense of peace and harmony.  To the west you can see the orphange of
 Pangaea where many children are protected from the trials of life without
 a family.  Hopewell stretches far to the east eventually ending at
 Rambler's Haven, while Farrier's Lane unites this residential pocket of
@@ -1949,7 +1943,7 @@ D3
 S
 #3728
 Intersection of Cartier and Hopewell~
-  Cartier Boulevard extends in a north south direction from here while
+  Cartier Boulevard extends in a north south direction from here, while
 Hopewell flows to the east and west.
 ~
 100 524288 1
@@ -1972,11 +1966,9 @@ D3
 S
 #3729
 Hopewell Avenue~
-  Ambling down Hopewell you begin to notice a series of strong warriors
-appearing from the south.  You assume their training area must be
-somewhere near.  Having been told about the Market area that lies further
-on to the east, you stop and wonder what your best course of action would
-be for now.
+  As you amble down Hopewell you begin to notice a series of strong
+warriors appearing from the south - their training area must be somewhere
+near.  The market area lies further on to the east.
 ~
 100 524288 1
 D1
@@ -1994,12 +1986,10 @@ D3
 S
 #3730
 Intersection of Hopewell and Tyranny~
-  Tyranny Road extends south to the Dockyards crossing through a fairly
-rough part of town.  You glance east and west down Hopewell to try to
-make sense of your bearings.  The main shopping district is not far from
-here to the east.  Busy people bustle by you in an anxious effort to meet
-their destination.  As you are a mere visitor to this city, time does not
-have the same hold on you as it's inhabitants.
+  Tyranny Road extends south to the dockyards, crossing through a fairly
+rough part of town.  The main shopping district is not far from here to
+the east.  Busy people bustle by you in an anxious effort to meet their
+appointments.  
 ~
 100 524288 1
 D0
@@ -2021,9 +2011,9 @@ D3
 S
 #3731
 Hopewell Avenue~
-  To the east you can see the vague beginings of Pangaea's Market area.
-You have been told it is one of the best in this part of the world.  A
-few shops surround you as you ponder which direction is best for your
+  To the east you can see the vague beginings of Pangaea's market area.
+You may have been told it is one of the best in this part of the world. 
+A few shops surround you as you decide which direction is best for your
 purposes.
 ~
 100 524288 1
@@ -2041,8 +2031,8 @@ D3
 0 -1 3730
 S
 #3732
-NW Market Square~
-  A man and his Collie drive their small flock of sheep into the auction
+Northwest Market Square~
+  A man and his collie drive their small flock of sheep into the auction
 arena.  It is here that farmers can come to purchase new stock for their
 land.  There is the hum of the caller as he shouts out the latest bid and
 then a dead silence that falls as the price is left to hang.  This flock
@@ -2067,14 +2057,14 @@ D3
 0 -1 3731
 S
 #3733
-N Market Square~
+North Market Square~
   Smells of fresh stew ravage your nostrils as you walk by an old woman
 with a huge black pot simmering over an open flame.  Vera has set up in
-this spot of the market for over 30 years now.  She sits with a wistful
-eye as she sells the odd bowl of stew to patrons of this local market. 
-In her time she has seen a good many things and always has a story or two
-to tell to those who are willing to listen.  She is a fixture here and
-knows the people who operate around her.
+this spot of the market for over thirty years now.  She sits with a
+wistful eye as she sells the odd bowl of stew to patrons of this local
+market.  In her time she has seen a good many things and always has a
+story or two to tell to those who are willing to listen.  She is a
+fixture here and knows the people who operate around her.
 ~
 100 524288 1
 D0
@@ -2095,13 +2085,12 @@ D3
 0 -1 3732
 S
 #3734
-NE Market Square~
+Northeast Market Square~
   Huge handwoven rugs are set out along the side of the street for you to
 admire.  They are made from beautiful wools and cottons that have been
-painstakingly dyed by hand.  You bend to run your fingers along the
-varried ridges and bumps of color that make up the rugs and are struck by
-how soft they are beneath your fingers.  You wish now that you had a home
-to use such a lovely item.
+painstakingly dyed by hand.  The rugs have varied ridges and bumps of
+color, and shoppers remark on how soft they are beneath their fingers. 
+These would be lovely - but expensive! - items for a fine home.
 ~
 100 524288 1
 D0
@@ -2124,10 +2113,9 @@ S
 #3735
 Hopewell Avenue~
   To the west you spot the general activity that is emanating from the
-local market.  You decide to wander around, stopping to peek in a store
-window from time to time.  You feel your pockets and wonder just how much
-shopping you are really capable of doing.  Perhaps a walk in the park is
-more your speed...
+local market.  You notice shoppers wandering around, stopping to peek in
+a store window from time to time.  You could explore the market if you
+feel like shopping - or perhaps a walk in the park is more your speed...
 ~
 100 524288 1
 D0
@@ -2149,10 +2137,10 @@ D3
 S
 #3736
 Intersection of Hopewell and Barnardo~
-  Barnardo overlooks the outer edge of Rambler's Haven and as such offers
-a peaceful street for a stroll.  Glancing west you see Hopewell as it
-winds it's way through the central region of Pangaea.  You sit down on
-the grass to ponder your next course of action.
+  Barnardo overlooks the outer edge of Rambler's Haven and as such is a
+peaceful street for a stroll.  Glancing west, you see Hopewell as it
+winds its way through the central region of Pangaea.  There is a patch of
+grass here, if you want to sit down to ponder your next course of action.
 ~
 100 524288 1
 D0
@@ -2170,13 +2158,11 @@ D3
 S
 #3737
 Rambler's Haven~
-  The well trodden path pulls you deeper into the heart of this vast
-parkland.  You find yourself whistling quietly as you stroll forward.
-Glancing around at the trees and hedges you feel certain they would have
-many stories to tell of ancient times when this place was the main
-battleground to protect Pangaea from outsiders' strikes.  To the East you
-catch a glimpse of the Ranger's Guild area and make a mental note for
-future reference.
+  The well-trodden path pulls you deeper into the heart of this vast
+parkland.  In ancient times this place was the main battleground to
+protect Pangaea from outsiders' strikes, and if the trees and hedges
+could talk they would have incredible stories to tell.  To the east you
+can catch a glimpse of the rangers' guild area.
 ~
 100 524288 3
 D0
@@ -2194,12 +2180,11 @@ D2
 S
 #3738
 Ranger Glen~
-  Hidden deep within the foliage you find youself at the Rangers training
-center.  You arent really sure if you should be here or not, but
-curiosity keeps you hanging around.  You glance at some of the others who
-are standing here and listen as they tell each other tales of the things
-that happen in the training glade beyond.  It is there that one may find
-true direction and lessons from the old Ranger master that lies within.
+  Hidden deep within the foliage you find youself at the rangers training
+center.  You see some young rangers standing here and hear them tell each
+other tales of the things that happen in the training glade beyond.  It
+is there that one may find true direction and lessons from the old ranger
+master who waits within.
 ~
 100 524288 3
 D0
@@ -2213,12 +2198,11 @@ D3
 S
 #3739
 Rambler's Haven~
-  For once your wandering seems to lack a given purpose.  You make your
-way through the meandering forest in an effort to competely explore this
-huge park.  You find yourself startled by the odd rustling sounds of
-woodland creatures as they set about their daily task of searching and
-gathering food.  A gentle light peeks through the canopy of trees
-overhead and dances its glow across the earthen floor.
+  You make your way through the meandering forest, finding yourself aware
+of the odd rustling sounds of woodland creatures as they set about their
+daily task of searching out and gathering food.  A gentle light peeks
+through the canopy of trees overhead and dances its glow across the
+earthen floor.
 ~
 100 524288 3
 D0
@@ -2232,9 +2216,8 @@ D1
 S
 #3740
 Rambler's Haven~
-  Rumor has it Redferne's residence lies just beyond this point.
-Struggling through the foliage, you decide to go have a look for
-yourself.
+  Rumor has it Redferne's residence lies just beyond this point.  If you
+struggle through the foliage, you can go have a look for yourself.
 ~
 100 524288 3
 D2
@@ -2252,11 +2235,10 @@ D4
 S
 #3741
 Rambler's Haven~
-  Clean air fills your lungs as you inhale deeply.  You are aware of how
-dense the forest around you has become, the lack of light filtering
-through the trees and a noticeable drop in the temperature has brought
-goosebumps to your arms.  You venture on, determined to explore this land
-fully.
+  Clean air fills your lungs as you inhale deeply.  You can see how dense
+the forest around you has become, the lack of light filtering through the
+trees and a noticeable drop in the temperature bringing goosebumps to
+your arms.
 ~
 100 524288 3
 D0
@@ -2270,10 +2252,10 @@ D2
 S
 #3742
 Druid Glade~
-  Very quietly you enter this meditative paradise.  You glance about in
-awe as old druids chant wordlessly back and forth to one another.  There
-is a resonating harmony here as both old and young alike wait for the
-Druid master to allow them insight within the walls of the cove.
+  Very quietly you enter this meditative paradise.  As you glance about
+you see old druids chanting wordlessly back and forth to one another. 
+There is a resonating harmony here as both old and young alike wait for
+the druid master to share her insight within the privacy of the glade.
 ~
 100 524288 3
 D1
@@ -2287,8 +2269,8 @@ D2
 S
 #3743
 Warrior Guildhall~
-  Enormous warriors are gathered here sparring with one another in the
-hope of proving their militant prowess.  They are all at different
+  Enormous warriors are gathered here, sparring with one another in the
+hope of proving their military prowess.  They are all at different
 levels, but have come to achieve the same basic goal, that of being the
 best they can be.  Long hours of hard training and practice are the only
 way to refine their skills.  They wait for the guidance of their
@@ -2306,9 +2288,9 @@ D2
 S
 #3744
 Armory~
-  A massive Akita sniffs at you with disdain as you enter the Armory in
-search of some protective gear.  She watches you warily as you allow your
-eyes to wander over the various articles found here.  Riad calls his dog
+  A massive akita sniffs with disdain as you enter the armory and watches
+you warily.  Various types of protective gear are distributed for sale on
+the shelves and table for customers to look over.  Riad calls his dog
 away and allows you to meander in peace through all the items he has to
 offer.
 ~
@@ -2320,12 +2302,12 @@ D0
 S
 #3745
 Mariah's House~
-  You are instantly struck by the number of cats that seem to inhabit the
-grounds of this home.  You look up and catch sight of Mariah at the
-window with a feline perched precariously on her shoulder.  She is known
-to the residents of this town as simply the "cat lady".  Any wayward
-creature in need of shelter and food may wind up here under the
-protective care of Miss Mariah.
+  One cannot help but be struck by the number of cats that seem to
+inhabit the grounds of this home.  Mariah is at the window, with a feline
+perched precariously on her shoulder.  She is known to the residents of
+this town as simply the "cat lady".  Any wayward creature in need of
+shelter and food may wind up here under the protective care of Miss
+Mariah.
 ~
 100 524296 0
 D1
@@ -2337,7 +2319,7 @@ S
 Farrier's Lane~
   Farrier's Lane is one of the older sectors of town.  Homes are badly in
 need of some attention here, but few receive it.  The homes are removed
-from this narrow lane forcing visitors to hunt out the homes they seek. 
+from this narrow lane, forcing visitors to hunt out the places they seek. 
 Huge trees that have resided here longer than any of the locals tower
 over the street like night watchmen out to protect their territory.
 ~
@@ -2364,10 +2346,10 @@ Patterson House~
   The Pattersons live a simple life here in this old brick home.  Their
 children are constantly out stirring up trouble in the streets of
 Pangaea, trying to raise pocket change by hassling the upper class.  They
-have never gone without however, Mrs. Patterson has seen to that.  Always
-clothed in homemade designs of the finest quality and sent off to school
-with a proper meal, the Patterson children were somewhat of an enigma in
-this section of town.
+have never gone without, however; Mrs. Patterson has seen to that. 
+Always clothed in homemade designs of the finest quality and sent off to
+school with a proper meal, the Patterson children are somewhat of an
+enigma in this section of town.
 ~
 100 524296 0
 D3
@@ -2377,12 +2359,13 @@ D3
 S
 #3748
 Stornaway Inn~
-  Huge maple trees surround this charming stone Inn.  You feel tired and
-in need of a good night's sleep and this seems to be the perfect spot to
-stop your travels for the time being.  You see a few travelers rocking
-on the porch with a light drink in their hands and think how lovely it
-would be to just sit and relax for a little while.  You enter and have a
-word with the Innkeeper about his rates for the evening.
+  Huge maple trees surround this charming stone inn.  If you are tired
+and in need of a good night's sleep, this seems to be the perfect spot to
+stop your travels for the time being.  You see a few travelers rocking on
+the porch with a light drink in their hands.  Wouldn't it be lovely to
+just sit and relax for a little while?  You could enter the reception
+area and have a word with the innkeeper about his rates for the
+evening...
 ~
 100 526584 0
 D0
@@ -2403,13 +2386,11 @@ D3
 0 0 3815
 S
 #3749
-W Market Sq~
-  Strolling along you wander into the fruit and vegetable section of the
+West Market Square~
+  Strolling along, you wander into the fruit and vegetable section of the
 market.  Here you can smell the succulent scent of fresh peaches, apples
-and oranges.  You feel your hunger start to gnaw at the inside of your
-stomach and decide it is probably time to have a bite to eat.  You bite
-into a peach and giggle to yourself as the juice streams down your face
-and neck.  Satiated, you decide to further investigate this area.
+and oranges.  A passing child bites into a peach and giggles to herself
+as the juice streams down her face and neck.
 ~
 100 524288 1
 D0
@@ -2430,13 +2411,12 @@ D3
 0 -1 3748
 S
 #3750
-E Market Sq~
-  Hand made items line the stands of the local market.  Travelers voyage
+East Market Square~
+  Handmade items line the stands of the local market.  Travelers voyage
 from near and far for the quality one can find at the Pangaean market. 
-You peek and ponder as your eyes scan over an assortment things ranging
-from pottery to linens.  As nice as they are these things will only weigh
-you down on your journey, so you decide to keep hold of the few coins you
-have.
+There are many different things for sale here - a fine assortment ranging
+from pottery to linens.  As nice as they are, these things will only
+weigh you down on your travels.
 ~
 100 524288 1
 D0
@@ -2458,12 +2438,10 @@ D3
 S
 #3751
 Leather Shop~
-  Breathing deeply, the heavy scent of rich leathers fill your nostrils.
-You reach your hands out to trail your fingers over the various items
-that are hanging in the shop.  Bruno, the shop's owner, bounds towards
-you eagerly anticipating his first sale of the day.  You check through
-your pockets for a few gold coins, wondering if the piece of leather you
-hold in your hands is worth it.
+  The heavy scent of rich leathers fills your nostrils.  Customers are
+encouraged to reach out and trail their fingers over the various items
+that are hanging in the shop.  Bruno, the shop's owner, looks up
+hopefully, eagerly anticipating his first sale of the day.  
 ~
 100 524440 0
 D3
@@ -2474,11 +2452,9 @@ S
 #3752
 Rambler's Haven~
   You hear laughter coming from deep within the woods.  The sounds of
-peaceful chatter and happiness are like music to your ears after such an
-arduous journey, and you find yourself wondering when the last time you
-packed up a picnic and just escaped with your loved ones for the day. 
-You make a mental note to do that if and when your adventuring days come
-to an end.
+peaceful chatter and happiness ring like music in the distance.  It might
+be nice to just pack up a picnic and just escape with your loved ones for
+the day.
 ~
 100 524288 3
 D0
@@ -2496,11 +2472,11 @@ D2
 S
 #3753
 Rambler's Haven~
-  The path seems to narrow here slightly, and you find yourself drawn to
-the north by the sounds of peaceful chanting.  Peering through the thick
-hedges you spot a number of druids deep in meditation and you ponder the
-likelihood of your presence being embraced by them.  Curious about what
-other secrets lay hidden in this parkland you press on.
+  The path seems to narrow here slightly, and you find yourself noticing
+to the north the sounds of peaceful chanting.  Peering through the thick
+hedges you spot a number of druids deep in meditation.  If you are
+curious about what other secrets lay hidden in this parkland you can
+press on.
 ~
 100 524288 3
 D0
@@ -2518,12 +2494,12 @@ D3
 S
 #3754
 Rambler's Haven~
-  You stroll by a sparkling pond and notice the ducks quacking happily as
-they dive down for krill.  A pair of swans lie resting on the bank baked
-in a soft glow of light reflected from the white of their feathers.  You
-casually pick up a stone and skip it across the still water, watching it
-skip once... twice... three times before it sinks lazily to the bottom of
-it.
+  You stroll by a sparkling pond and see ducks quacking happily as they
+dive down for krill.  A pair of swans lie resting on the bank baked in a
+soft glow of light reflected from the white of their feathers.  A young
+woman, watching the swans, casually picks up a stone and skips it across
+the still water, watching it skip once... twice... three times before it
+sinks lazily to the bottom.
 ~
 100 524288 3
 D2
@@ -2540,10 +2516,9 @@ Rambler's Haven~
   Huge wide-leafed ferns border the narrowing pathway as you trundle
 along.  Suddenly your nostrils are met with a most delicious aroma.  You
 hear the sounds of a crackling fire and an odd shuffling of tired feet.
-Peering through the folliage you notice an old man stirring a pot of
+Peering through the folliage you can see an old man stirring a pot of
 thick rabbit stew over an open flame.  He catches your eye and invites
-you to dine with him in this open kitchen.  Your mouth watering, you
-accept in hungry anticipation.
+you to dine with him in this open kitchen.
 ~
 100 524288 3
 D0
@@ -2557,12 +2532,10 @@ D2
 S
 #3756
 Rambler's Haven~
-  Suddenly, you feel watchful eyes upon you.  You glance around in a vain
-attempt to discern who is hiding in the shadows, but are unable to detect
-anything or anyone.  A brief rustling sound snaps your head around, yet
-still you are unable to make out a form.  From all appearances it is
-simply the trees shifting in the gentle breeze but you decide not to hang
-around to find out.
+  Suddenly, you feel watchful eyes upon you.  A brief rustling sound
+meets your ears, yet still there seems to be nothing unsusual in the
+shadows.  From all appearances it is simply the trees shifting in the
+gentle breeze but it may be better not to hang around to find out.
 ~
 100 524288 3
 D0
@@ -2577,31 +2550,31 @@ S
 #3757
 The Heart and Crown Tavern~
   It takes a moment for your eyes to adjust to these dark surroundings.
-Looking around you think to yourself perhaps coming here was not such a
-good idea.  Seedy characters sit in smoky alcoves engrossed in seemingly
-suspicious conversation.  Empty bottles and full ashtrays clutter the
-tables.  You try to blend into the woodwork but it is a vain attempt at
-best.  The bartender spots you and slams down a whiskey... it would
-seem choice is not an option here.
+Perhaps coming here was not such a good idea - seedy characters sit in
+smoky alcoves engrossed in seemingly suspicious conversation.  Empty
+bottles and full ashtrays clutter the tables.  Some of the more
+suspicious characters try to blend into the woodwork but it is a vain
+attempt at best.  The bartender spots you and slams down a whiskey... it
+would seem choice is not an option here.
 ~
 100 524296 0
 D0
-  This panel subtly slides to reveal a passage beyond.
+This panel subtly slides to reveal a passage beyond.
 ~
 panel~
 8 0 3810
 D2
+
 ~
 ~
 0 -1 3762
 S
 #3758
 Grocer~
-  Grenville Potts, a rather enormous, happy man, ambles towards you as
-you look through his selection of fine produce.  Brilliant colors of
-fruits and vegetables meet your gaze as you peer around the grocery store
-for something to eat.  Quickly you make your choice and set off on your
-trek once again.
+  Grenville Potts, a rather enormous, happy man, ambles towards the front
+of his selection of fine produce.  Brilliant colors of fruits and
+vegetables are displayed, and this grocery store seems like a good place
+to find something to eat.  
 ~
 100 524440 0
 D2
@@ -2611,13 +2584,12 @@ D2
 S
 #3759
 Intersection of Roth and Farrier's Lane~
-  Glancing to the east you see Roth street extend out before you, winding
+  Glancing to the east you see Roth Street extend out before you, winding
 its way through a nasty section of town to the southern market area.  The
-west proves to lead to the famous Ivory Tower as it stands proud in its
-solitude.  This region is not safe to remain in one spot for very
-extended periods of time.  The dreggs of society have long since made
-this area their own and they protect it with a vigor that is
-unparalelled.
+west proves to lead to the famous Ivory Tower as it stands proudly in its
+solitude.  This region is not safe to remain in for very periods of time
+- the dregs of society have long since made this area their own and they
+protect it with a vigor that is unparalleled.
 ~
 100 524292 1
 D0
@@ -2639,12 +2611,11 @@ D3
 S
 #3760
 Roth Street~
-  From the corner of your eye you notice a gang of thugs carefully
-watching your every move.  You look around, hoping to spot a policeman or
-some form of help, but alas there isnt anyone around to offer you
-assistance.  You pick up the pace anxiously trying to avoid a
-confrontation, making note of the run down old shacks that are home to
-many in this area.
+  Off on a corner, a gang of thugs carefully watches everyone around
+them.  Policeman and guards are rare in this area, so it might be best to
+avoid a confrontation since there may be no one around to offer you
+assistance.  Here and there you see the run down old shacks that are home
+to many in this area.
 ~
 100 524288 1
 D1
@@ -2658,10 +2629,9 @@ D3
 S
 #3761
 Intersection of Roth and Cartier~
-  Dust whirls up into your face as you stand at this crossroads trying to
-make a choice for your continued journey.  To the north flows Cartier,
-leading you off into a nicer section of town.  The south beckons you on
-towards the dockyards and Fisherman's Wharf.
+  Dust whirls up into your face as you stand at this crossroads.  To the
+north flows Cartier, leading you off into a nicer section of town.  The
+south beckons you on towards the dockyards and Fisherman's Wharf.
 ~
 100 524288 1
 D0
@@ -2684,12 +2654,12 @@ S
 #3762
 Roth Street~
   A smelly drunk practically knocks you over with his breath as he
-emerges from the Heart and Crown to the north.  Shady characters perched
-on the side of Roth street, begging for change for yet another shot of
-whiskey.  Stray dogs and cats poke through the garbage in the hopes of
-finding some dinner, while all around you people eye each other
-skeptically, as if vying for some kind of social position in this run
-down old area.
+emerges from the Heart and Crown to the north.  Shady characters are
+perched on the side of Roth Street, begging change from passersby for yet
+another shot of whiskey.  Stray dogs and cats poke through the garbage in
+the hopes of finding some dinner, while all around you people eye each
+other skeptically, as if vying for some kind of social position in this
+run down old area.
 ~
 100 524288 1
 D0
@@ -2707,11 +2677,10 @@ D3
 S
 #3763
 Intersection of Roth and Tyranny~
-  Tyranny extends to the north, leading you out of this dirty, dismal
-setting to much brighter places.  Your good sense tells you to follow
-that road but your curiosity makes you wonder what lies further down Roth
-Street.  You have heard the tales of the squatters paradise that lurks in
-this area but are skeptical to go see for yourself.
+  Tyranny extends to the north and south, leading from the dirty, dismal
+southern slums to much brighter places northward.  If you have good sense
+you will follow that road but rumor has it there is a squatter's paradise
+down Roth Street.  If you are curious, you could go look for yourself.
 ~
 100 524288 1
 D0
@@ -2734,11 +2703,9 @@ S
 #3764
 Roth Street~
   The smells of raw sewage waft into your nostrils, piercing your senses
-with a sickening intensity.  You peer at the run down old homes that seem
-to have overtaken this area and think to yourself how lucky you are to
-not have to live in one of them.  Broken glass and garbage lay strewn at
-your feet, as you crunch over top of it to explore this region more
-fully.
+with a sickening intensity.  You can see run down old homes that seem to
+have overtaken this area, the residences of the poor and downtrodden. 
+Broken glass and garbage lay strewn about at your feet
 ~
 100 524288 1
 D1
@@ -2751,7 +2718,7 @@ D3
 0 -1 3763
 S
 #3765
-SW Market Sq~
+Southwest Market Square~
   Makeshift laundry lines hang loosely from the balconies, allowing a few
 meager belongings to dry in the soft breeze.  Dirty faced children run up
 and down the street, their bare feet grazing over pieces of glass and
@@ -2777,13 +2744,13 @@ D3
 0 -1 3764
 S
 #3766
-S Market Sq~
-  Young flower girls approach you in an effort to sell you an assortment
-of beautiful cuttings from their selections. You breathe in the scent of
-lavender, rose and lilac and marvel at the brilliant colours that abound
-on all the stands nearby.  The day is long for those who come to market
-to sell their goods, but any of them will tell you it is the most
-profitable way to sell what they have to offer.
+South Market Square~
+  Young flower girls approach those entering the market in an effort to
+sell an assortment of beautiful cuttings from their selections.  You
+breathe in the scent of lavender, rose and lilac and can see the
+brilliant colours that abound on all the stands nearby.  The day is long
+for those who come to market to sell their goods, but any of them will
+tell you it is the most profitable way to sell what they have to offer.
 ~
 100 524288 1
 D0
@@ -2804,12 +2771,12 @@ D3
 0 -1 3765
 S
 #3767
-SE Market Sq~
+Southeast Market Square~
   You stand at the edge of the local market district.  You can see and
 hear the general excitement in the air as people bring their wares to
 town to sell.  This area is filled with all kinds of shops and
-interesting people so you decide to go and get a better feel for the folk
-that inhabit the city of Pangaea.
+interesting people so this would be a good place to go to get a better
+feel for the folk that inhabit the city of Pangaea.
 ~
 100 524288 1
 D0
@@ -2831,12 +2798,13 @@ D3
 S
 #3768
 Roth Street~
-  To the north you spot the local grocery store.  This area seems to bit
-a bit brighter than some further to the west.  The people walking past
+  To the north you spot the local grocery store.  This area seems to be a
+bit brighter than it is further to the west.  The people walking past
 seem somewhat more at ease with their surroundings as they all offer a
 nod or smile in their effort to be friendly towards a stranger. 
-Everything seems alive here, the trees in full bloom, the hustle and
-bustle of activity, it all makes you want to poke about a bit more.
+Everything seems alive here: the trees in full bloom, the hustle and
+bustle of activity; it all encourages travellers to poke about a bit
+more.
 ~
 100 524288 1
 D0
@@ -2858,10 +2826,10 @@ D3
 S
 #3769
 Intersection of Roth and Barnardo~
-  To the east you see the magestic Rambler's Haven and wonder if you have
-time for a stroll through the wooded sections you've heard so much about.
-The west draws you into the general shopping and market districts, but as
-you pat your pockets you aren't too sure how good an idea that would be.
+  To the east you see the magestic Rambler's Haven.  If you have time, it
+would be pleasant to take a stroll through the wooded park that marks
+Pangaea's eastern border.  The west draws you into the general shopping
+and market districts. 
 ~
 100 524288 1
 D0
@@ -2880,12 +2848,11 @@ S
 #3770
 Rambler's Haven~
   Your entry into this massive park is made somewhat unsettling as
-several hooligans on horseback gallop past you on jet black steeds.  You
-ponder where they are off to in such a hurry on such a glorious day.
-Soon they are merely a dot through the trees and you find yourself begin
-to relax once again into the peace that envelops you here.  Vibrant
-greens stimulate your senses in every direction, so you follow your heart
-to where you feel you should venture first.
+several hooligans on horseback gallop past you on jet black steeds. 
+Where could they be off to in such a hurry?  Soon they are merely a dot
+through the trees and you find yourself enveloped in the peaceful
+parkland.  Vibrant greens stimulate your senses in every direction, so
+follow your heart to where you feel you should venture first.
 ~
 100 524288 3
 D0
@@ -2904,12 +2871,12 @@ S
 #3771
 Rambler's Haven~
   As if puzzled by your presence, small woodland animals make their way
-out to investigate you more fully.  As you stroll down a mossy path you
-pass by a hedgehog, a pair of rabbits, and an inquisitive deer.  They all
-stare at you with the same blank expression, only allowing themselves to
-continue their own tasks once you are well out of sight.  Sounds of
-crickets and bees buzzing echo in your ears as you continue your journey
-forward.
+out to investigate more fully.  As you stroll down a mossy path you pass
+by a hedgehog, a pair of rabbits, and an inquisitive deer.  They all
+stare with the same blank expression, only allowing themselves to
+continue their own tasks once you are well out of their senses.  Sounds
+of crickets and bees buzzing echo in your ears as you continue your
+journey.
 ~
 100 524288 3
 D0
@@ -2931,13 +2898,11 @@ D3
 S
 #3772
 Rambler's Haven~
-  Your meandering has led you to a clearing in the park, so you decide to
-rest your weary bones on an old log.  You stoop to touch the earth,
-wondering what tales it holds within its particles.  Many wild herbs and
-flowers are known to grow in this region which would add welcome
-additions to your medicinal bag.  Lavender, echinachea, euculyptys, sage
-and rosemary are all within a hands grasp so you nip small portions of
-each for future use.
+  Your meandering has led you to a clearing in the park, where you can
+rest your weary bones on an old log if you so choose.  Many wild herbs
+and flowers are known to grow in this region which would add welcome
+additions to an herbalist's medicinal bag.  Lavender, echinachea,
+euculyptys, sage and rosemary are all within a hands grasp, growing wild.
 ~
 100 524288 3
 D0
@@ -2955,11 +2920,11 @@ D3
 S
 #3773
 Rambler's Haven~
-  There is evil lurking here.  Rainsoaked cobwebs cling to your face as
-you force drooping branches out of your way.  You can't put your finger
-on the hideous feeling welling up inside... all you know is to move along
-as quickly as possible.  Yanking the spider's web from your face you slam
-through foliage and on to a better part of the park.
+  There is a sense of evil in this place.  Rainsoaked cobwebs cling to
+your face as drooping branches seem to move into your path.  It is not
+apparent exactly WHAT is amiss here, but every shadow seems ominous and
+even the slightest noise carries a feeling of foreboding.  It may be best
+to move along as quickly as possible, to a safer part of the park.
 ~
 100 524292 3
 D0
@@ -2983,12 +2948,11 @@ S
 An Abandoned Warehouse~
   You carefully creep along the exterior of this crumbling, rundown
 building.  There is a haunting prescence here that is hard to pinpoint,
-but being the curious sort that you are you decide to investigate
-further.  All around you is a stark grey, from the stone work of the
-building to the dust on the road beneath your feet.  You notice a series
-of crates leaning against the wall, and are stunned to discover an arm
-poking out from one of them.  Quietly you retreat to continue on your
-way.
+but if you are the curious sort, feel free to investigate further.  All
+around you is a stark grey, from the stone work of the building to the
+dust on the road beneath your feet.  You notice a series of crates
+leaning against the wall, and upon careful observation you discover an
+arm poking out from one of them.
 ~
 100 524296 0
 D2
@@ -2998,13 +2962,13 @@ D2
 S
 #3775
 The Fisherman's Warehouse~
-  Balancing on several crates you peer through the grimey windows of the
-local fish plant, carefully making note of the frenzied activity going on
-within.  Tired looking old women, expertly clean and manipulate the fish
-for their best appearance for market.  Flies buzz by your face in search
-of the food treasures that fall to the floor of this huge building and 
-you feel sickened by the sight, as the entrails that lie on the floor
-have been there for more than just a few days.
+  The windows of the local fish plant are grimy, hiding from outside view
+the frenzied activity going on within.  Tired looking old women expertly
+clean and manipulate the fish for their best appearance for market. 
+Flies buzz by your face in search of the food treasures that fall to the
+floor of this huge building.  The sight is sickening - it is obvious that
+the entrails that lie on the floor have been there for more than just a
+few days.
 ~
 100 524296 0
 D2
@@ -3015,12 +2979,12 @@ S
 #3776
 Boat Maker~
   Retired Captain Harrison sits on a stool in the corner of this dimly
-lit shop diligently stitching a patch onto a massive sail.  It seems you
-may require a boat for your journey and this is the best shop in town to
-find one.  Old fishing nets and lobster traps line the walls and bring
-with them each a story of the one that got away.  Harrison pops the pipe
-into his mouth and begins to regale you with stories of enormous, three
-clawed lobsters.
+lit shop diligently stitching a patch onto a massive sail.  If you
+require a boat for your journey, this is the best shop in town to find
+one.  Old fishing nets and lobster traps line the walls and bring with
+them each a story of the one that got away.  Harrison pops the pipe into
+his mouth and begins to regale you with stories of enormous, three clawed
+lobsters.
 ~
 100 524296 0
 D2
@@ -3032,9 +2996,9 @@ S
 An Old Warehouse~
   From your vantage point you are able to watch massive dockworkers roll
 huge barrels of rum and port into this old rundown building for storage.
-The cool stone makes this building a wonderful place to keep vast
-quantities of the liquid gold and amber temperate for resale to local
-pubs and taverns.
+The chilly stone makes this building a wonderful place to keep vast
+quantities of the liquid gold and amber at a cool temperature, for resale
+to local pubs and taverns.
 ~
 100 524296 0
 D2
@@ -3046,10 +3010,9 @@ S
 The Brothel~
   You hear the sounds of loud moaning and laughter echoing from within
 the walls of the local brothel.  This is not a place you want your
-loved ones to discover you've been visiting regularly.  You peer in the
-window of one of the rooms as the voyeur in you decides to take over. 
-You stand, jaw agape at the sight that greets your eyes and you
-vascillate between wanting to participate and wanting to run.
+loved ones to discover you've been visiting regularly!  Through an open
+door you can catch a glimpse of movement and bare flesh, before someone
+inside slams the door shut.
 ~
 100 524296 0
 D2
@@ -3059,13 +3022,13 @@ D2
 S
 #3779
 A Suspicious Warehouse~
-  You creep through the entry way into this deserted looking building in
-the hopes of discovering the secrets that lie within it's walls.  Voices
-speaking a strange tongue drift up from the lower depths of the building.
-You are struck by a dense smoke that rises up from the bowels in an
-enticing fashion; seductively it reaches for you, urging you forward to
-inhale it's intoxicating fragrance.  For a moment you are lost in the
-blinding images the smoke creates for your mind.
+  From the entry way into this deserted looking building it seems there
+may be secrets lying within its walls.  Voices speaking a strange tongue
+drift up from the lower depths of the building.  You are struck by a
+dense smoke that rises up from the bowels in an enticing fashion;
+seductively it reaches for you, urging you forward to inhale its
+intoxicating fragrance.  For a moment you are lost in the blinding images
+the smoke creates in your mind.
 ~
 100 524296 0
 D2
@@ -3075,13 +3038,11 @@ D2
 S
 #3780
 City Dump~
-  The stench of rotting flesh and vegetation makes you grab quickly for a
-handkerchief to cover your mouth and nostrils with.  Rats and maggots
-feed in frenzied fashion from the town's decomposing garbage, making you
-feel hard pressed to remain here for very long.  From the corner of your
-eye you spot an old beggar quietly feasting on a discarded chicken
-carcass as if this were a fine banquet hall.  Repulsed, you move quickly
-forward in search of a more desirable section of town.
+  The stench of rotting flesh and vegetation is nauseating here.  Rats
+and maggots feed in frenzied fashion from the town's decomposing garbage,
+making most folk hard pressed to remain here for very long.  From the
+corner of your eye you spot an old beggar quietly feasting on a discarded
+chicken carcass as if this were a fine banquet hall.  
 ~
 100 524292 1
 D1
@@ -3097,13 +3058,11 @@ dump
 S
 #3781
 Fisherman's Wharf~
-  You feel the tension begin to rise as you walk quickly down this
-cluttered road.  Old crates stacked high against the warehouse to the
-north make a perfect shelter for the derelicts of society in need of a
-temporary home.  You sense the eyes upon you but can't pinpoint the
-direction from where they are peering.  Rats scurry by in search of an
-easy meal, stopping now and then to nibble from the barrels of
-overflowing garbage.
+  Old crates stacked high against the warehouse to the north make a
+perfect shelter for the derelicts of society in need of a temporary home. 
+You sense the eyes upon you but can't pinpoint the direction from where
+they are peering.  Rats scurry by in search of an easy meal, stopping now
+and then to nibble from the barrels of overflowing garbage.
 ~
 100 524288 1
 D0
@@ -3125,12 +3084,12 @@ D3
 S
 #3782
 Intersection of Fisherman's Wharf & Farrier's Lane~
-  To the north lies Farrier's Lane, as it winds it's way through some of
-the nastier areas of town.  You peer around you, feeling as if you are
-being followed.  The wind howls in your ears in agony as it gusts from
-the untamed ocean.  This area is nothing but grey and bleak, as the
-stench of rotting fish floods your nostrils, so you force yourself to
-quicken the pace in an effort to find more peacful surroundings.
+  To the north lies Farrier's Lane, as it winds its way through some of
+the nastier areas of town.  The wind howls in your ears in agony as it
+gusts from the untamed ocean.  This area is nothing but grey and bleak,
+and the stench of rotting fish floods your nostrils.  You might want to
+quicken your pace, and find more peaceful and pleasant surroundings
+elsewhere.
 ~
 100 524288 1
 D0
@@ -3148,10 +3107,10 @@ D3
 S
 #3783
 Fisherman's Wharf~
-  To the south you catch a glimpse of the weathered fishermen as they
-unload their day's catch.  Glancing around you are struck by the amount
-of activity for such a desolate area.  Huge men wander by to various
-docks and the ships that lay in rest there.
+  To the south you catch a glimpse of weathered fishermen as they unload
+their day's catch.  There is a enormous amount of activity here for such
+a desolate area.  Huge men wander by, to various docks and the ships that
+lay in rest there.
 ~
 100 524288 1
 D0
@@ -3173,13 +3132,10 @@ D3
 S
 #3784
 Intersection of Fisherman's Wharf and Cartier~
-  You peer around yourself wondering where you are, realizing that this
-would not be the best neighbourhood to get lost in.  It feels like a long
-time since you've seen the green of grass and trees, for all that is down
-here is immersed in a grey of dust and grime.  Shady looking characters
-seem to meet you at every turn.  You try to be as inconspicuous as
-possible as you pick your way down the wharf, carefully avoiding eye
-contact with those that roam this region.
+  This would not be the best neighbourhood to get lost in.  There is no
+green of grass and trees, for all that is down here is immersed in a grey
+of dust and grime.  Shady looking characters seem to meet you at every
+turn.  
 ~
 100 524288 1
 D0
@@ -3223,11 +3179,10 @@ S
 #3786
 Intersection of Fisherman's Wharf and Tyranny~
   You spot a dirty, old man passed out drunk in the middle of the
-intersection.  Passers by seem oblivious to his condition, they each have
+intersection.  Passersby seem oblivious to his condition, they each have
 troubles of their own to attend to.  There is an air of complete
 depression in this area of town, the feeling that residents barely manage
-to keep their heads above water.  You shake the feeling as it tries to
-pull you under and continue your jaunt.
+to keep their heads above water.
 ~
 100 524288 1
 D0
@@ -3245,11 +3200,11 @@ D3
 S
 #3787
 Fisherman's Wharf~
-  You are nearly knocked down by the burly dockworkers as they roll their
-massive barrells from the dock to the warehouse for storage.  You smell
-fine rum on the breath of one of them and your craving develops. 
-Glancing around you spot the warehouse to the north and wonder if they
-are handing out some free samples today.
+  It would be easy to get knocked down by the burly dockworkers as they
+roll their massive barrells from the dock to the warehouse for storage. 
+You smell fine rum on the breath of one of them.  Glancing around you
+spot the warehouse to the north.  Maybe they are handing out some free
+samples today?
 ~
 100 524288 1
 D0
@@ -3273,9 +3228,9 @@ S
 Intersection of Fisherman's Wharf and Amunsden~
   To the north flows Amunsden, the main tributary for the market area of
 Pangaea.  Most of the goods stored in the warehouses along Fisherman's
-Wharf will use this road to transport their goods come market day.  It
-winds through some rough neighbourhoods so one must be wary to protect
-themselves from bandits and thieves in this region.
+Wharf will be brought along this road by transport come market day.  It
+winds through some rough neighbourhoods, so one must be wary to protect
+oneself from bandits and thieves in this region.
 ~
 100 524288 1
 D0
@@ -3293,9 +3248,9 @@ D3
 S
 #3789
 Fisherman's Wharf~
-  You aimlessly wander trying to discover the secrets that lurk within
-this turbulent area.  You hear the sound of voices yelling from the
-dockyards, shouting out various orders to one another.
+  This area is turbulent and grim, the sort of place that dark secrets
+lurk within.  You hear the sound of voices yelling from the dockyards,
+shouting out various orders to one another.
 ~
 100 524288 1
 D0
@@ -3318,11 +3273,11 @@ S
 #3790
 Intersection of Fisherman's Wharf and Charlotte~
   Huge run down old buildings rise up out of the sea of grey that
-surrounds you.  Glazed, empty eyes of the almost dead stare back at you
-in pain, alive in their turmoil of having to exsist in this barren
-sector.  No money, no food; each day becomes a chore in mere survival. 
-There are no rules down here... it is simply survival of the fittest,
-each soul is left to fend for itself.
+surrounds the wharf.  Glazed, empty eyes of the almost dead stare in
+pain, alive in their turmoil of having to exsist in this barren sector. 
+No money, no food; each day becomes a chore in mere survival.  There are
+no rules down here... it is simply survival of the fittest, each soul is
+left to fend for itself.
 ~
 100 524288 1
 D0
@@ -3340,11 +3295,10 @@ D3
 S
 #3791
 Fisherman's Wharf~
-  Your eyes scan the area, resting for a moment on a curious looking
-warehouse that lies to the north.  From all appearances it is deserted,
-but you notice several shady characters appearing from inside.  Glancing
-to the south, you spot an unstable looking vessel tied to the dock and
-you wonder if it is worth investigating or not.
+  There is a curious looking warehouse lying to the north.  From all
+appearances it is deserted, but you notice several shady characters
+appearing from inside.  Glancing to the south, you spot an unstable
+looking vessel tied to the dock.
 ~
 100 524288 1
 D0
@@ -3362,13 +3316,11 @@ D3
 S
 #3792
 The Dockyard~
-  You stand alone on this empty dock, staring out to sea as all the
-mighty ships pull into the harbor laden with their wares.  Smells of
-rotting fish and smoke fill your nostrils.  You sit down, swinging your
-legs over the side of the pier to quietly observe the activity on some of
-the other loading docks, the hustle and bustle of laborers at work.  You
-think back on a time when you performed such tasks to afford your
-exsistance.
+  You stand on this empty dock, with the crash of the sea to the south,
+as all the mighty ships pull into the harbor laden with their wares. 
+Smells of rotting fish and smoke fill your nostrils.  In the distance you
+can watch the activity on some of the other loading docks, the hustle and
+bustle of laborers at work.
 ~
 100 524288 1
 D0
@@ -3432,12 +3384,12 @@ D3
 S
 #3795
 The Dockyard~
-  You watch in fascination as crate after crate of fine teas are unloaded
-onto the dock area.  Finest blends such as Jasmine and Selong are stamped
-across the enormous, wooden containers.  The dockworkers move in a slow,
-steady rythym, as they regale old stories of their younger days in the
-shipyards.  Soon it will be time for the next generation to move forward
-and carry on the family tradition.
+  Here, crate after crate of fine teas are unloaded onto the dock area. 
+Finest blends such as Jasmine and Ceylon are stamped across the enormous,
+wooden containers.  The dockworkers move in a slow, steady rhythm, as
+they tell old stories of their younger days in the shipyards.  Soon it
+will be time for the next generation to move forward and carry on the
+family tradition.
 ~
 100 524288 1
 D0
@@ -3453,10 +3405,10 @@ S
 The Dockyard~
   A rickety old ship is docked here and you notice the seedy crew aboard
 as they laugh and joke with one another.  Huge barrels of rum are rolled
-down the planks and onto the pier.  You wonder to yourself just how much
-of their own product the ship's crew has consumed on their journey.  You
-giggle to yourself as as you watch a young fool lose his footing over the
-side of the ship and plunge heavily into the sea.
+down the planks and onto the pier.  It is evident that the ship's crew
+has been sampling their cargo during their journey - as as you watch a
+young fool loses his footing over the side of the ship and plunges
+heavily into the sea.
 ~
 100 524288 1
 D0
@@ -3488,8 +3440,8 @@ D2
 S
 #3798
 Goodwill~
-  The proverbial "donation" room where more worldly travelers have been
-known to leave items for those less fortunate than themselves.
+  This is the proverbial "donation" room, where more worldly travelers
+have been known to leave items for those less fortunate than themselves.
 ~
 0 526908 0
 D0
@@ -3503,10 +3455,9 @@ S
 Altar Room~
   Deep in the heart of the temple you stumble into the altar room.  A
 quiet like you have never experienced before shrouds this sanctuary in a
-holy warmth.  You bend your knees in prayer as you ask the Gods to
-restore you to your former health.  The walls bounce the reflecting
-shadows of candlelight back and forth before your eyes, having an almost
-hypnotic effect on you as you sit here quietly gathering your thoughts.
+holy warmth.  The walls bounce the reflecting shadows of candlelight back
+and forth before your eyes, having an almost hypnotic effect.
+
   There is a sign where there used to be a bulletin board.
 ~
 0 265980 0
@@ -3530,13 +3481,13 @@ boardroom just north of the receptionist.
 S
 #3801
 Central Market Square~
-  All around you merchants are hustling by with their wares.  You stop to
-peek at the various displays that line the cobblestone streets and are
-overwhelmed by the various selections offered here.  Everything from
-fresh chickens to hand woven rugs may be purchased at this open market.
-You find it difficult to concentrate over the hum of bleating goats,
-quacking ducks, children, merchants... the noise is simply deafening.
-You decide to make a few quick purchases and continue on your trek.
+  All around you merchants are hustling by with their wares.  As you peek
+at the various displays that line the cobblestone streets, it is easy to
+be overwhelmed by the number and variety of selections offered here. 
+Everything from fresh chickens to hand woven rugs may be purchased at
+this open market. It is difficult to concentrate over the hum of bleating
+goats, quacking ducks, children, merchants... the noise is simply
+deafening.
 ~
 0 524288 1
 D0
@@ -3563,8 +3514,8 @@ you enter this dreary place.  Sad eyes look up at you from their small
 cages begging to be taken out of this hell.  Judging by the stench of the
 store, the cleaning of the animals cages has not been a high priority. 
 You look inside at a small puppy and notice its ribs protruding through
-its coat of golden fur, but its eyes are bright and alert so you ponder
-buying him for some company and protection for your travels.
+its coat of golden fur, but its eyes are bright and alert.  It might be
+good for some company and protection for your travels.
 ~
 0 156 0
 D0
@@ -3576,20 +3527,19 @@ pet_shops
 S
 #3803
 Pet Shop Storeroom~
-  You explore the contents of the Storeroom and wonder what creature
-would best suit your purposes.  Steely eyes peer at you as you look from
-one to another, trying to make up your mind.  The odour is positively
-acrid here, as your eyes begin to water and you begin to gag back against
-the smell, you find the one pet you'd been looking for and make your
-escape to fresh air.
+  You explore the contents of the storeroom - there are many creatures
+heree that might suit your purposes.  Steely eyes peer at you as you look
+from one to another.  The odor is positively acrid here, and your eyes
+begin to water and you begin to gag against the smell.  It might be best
+to find the pet you're looking for and make your escape to fresh air.
 ~
 0 734 0
 S
 #3804
 Psionist Library~
-  You open your mind to the thoughts of your trainer.  He is here to pass
-along the wisdom he has gathered through the tests of time.  Perhaps one
-day you will find yourself in his position.
+  Here young psionists open their minds to the thoughts of their trainer. 
+She is here to pass along the wisdom she has gathered through the tests
+of time.  Perhaps one day you will find yourself in a similar position.
 ~
 0 524344 0
 D3
@@ -3599,9 +3549,9 @@ D3
 S
 #3805
 Mage Library~
-  You bow to your trainer, allowing your mind to clear for the benefits
-of his wisdom.  With solid practice you may one day be in his position to
-train those around you.
+  Here mages in training bow to their trainer, allowing their minds to
+clear for the benefits of his wisdom.  With solid practice you too may
+one day be in position to train those around you.
 ~
 0 524296 0
 D1
@@ -3615,8 +3565,8 @@ Cleric Guildhall~
 from the training room that lies beyond, each attempting to better
 themselves in the search for true curative powers.  You notice huge,
 leatherbound books lying on one of the tables near by.  Spells of every
-kind imaginable are written here and you wonder to yourself which you
-should focus your attention on for your training session.
+kind imaginable are written here.  Perhaps one of them would help you in
+your training?
 ~
 0 786952 0
 D0
@@ -3631,8 +3581,9 @@ S
 #3807
 Inner Sanctum~
   You are instantly met by the most awesome force that appears to eminate
-from your trainer.  A feeling of harmony and peace overtakes you as you
-turn your mind to the practicing of your various skills and spells.
+from the cleric guildmaster.  There is a feeling of harmony and peace in
+this room, and novice clerics turn their minds to the practicing of their
+various skills and spells.
 ~
 0 786952 0
 D2
@@ -3642,11 +3593,11 @@ D2
 S
 #3808
 Paladin Guildhall~
-  A gathering of Paladin warriors are here to seek the knowledge of their
+  A gathering of paladin warriors are here to seek the knowledge of their
 mighty master.  They are a reserved group, happy to lend a hand to one
 another should the need arise.  On the walls are portraits of highly
-revered Paladins, you reach out to touch them one by one in awe as you
-recollect tales of their accomplishments.
+revered paladins, whose accomplishments are the stuff of tales and
+legends. 
 ~
 0 786952 0
 D0
@@ -3660,10 +3611,10 @@ D1
 S
 #3809
 Paladin Training Grounds~
-  Your trainer eyes you happily as he realizes just how much progress yu
-have made since the last time you were here.  You bow before him,
-encouraged by his praise, as you set your mind to the training session at
-hand.
+  Your trainer eyes her protogees happily as she realizes just how much
+progress they have made since the last time she saw them.  A young
+paladin bows before her, encouraged by her praise, as he sets his mind to
+the training session at hand.
 ~
 0 786952 0
 D2
@@ -3673,13 +3624,12 @@ D2
 S
 #3810
 Secret Back Room~
-  You creep through the door to this secret room, careful to be very
-quiet not to disturb anyone who might be here.  You hear a soft moan echo
-from the far end of the room and your eyes focus on a pair deeply
-engrossed in passionate love making.  They are oblivious to your
+  As you move through the door to this secret room, it might be best to
+be very quiet to avoid disturbing anyone who might be here.  You hear a
+soft moan echo from the far end of the room and your eyes focus on a pair
+deeply engrossed in passionate love making.  They are oblivious to your
 presence, continuing to bite and claw at one another in an animalstic
-frenzy of excitement.  You turn to head out, glancing back at them for
-one last wistful peek.
+frenzy of excitement.
 ~
 0 524296 0
 D2
@@ -3689,9 +3639,9 @@ D2
 S
 #3811
 Sheltered Cove~
-  A wisened Druid master sits in lotus position deep in meditation.  You
-bow before him and wait for his wisdom to help you in your training
-efforts.
+  A wizened druid master sits in lotus position deep in meditation.  A
+young druid bows before her and waits for her wisdom to help in his
+training efforts.
 ~
 0 524288 3
 D3
@@ -3701,9 +3651,9 @@ D3
 S
 #3812
 Hidden Cove~
-  Your eyes rest upon the Trainer for the Rangers and you know it is your
-duty to listen to what he teaches in the hope that you can better serve
-those around you.
+  New rangers gather about, their eyes resting upon their trainer.  They
+know it is their duty to listen to what he teaches in the hope that they
+can better serve those around them.
 ~
 0 524288 3
 D2
@@ -3717,8 +3667,8 @@ The Parlor at the Stornaway Inn~
 common room for the inn.  Several travelers are here gathered in small
 groups as they each pass along tales of their own personal journeys
 through Pangaea.  There is much to be learned from those who have
-explored the area more fully, so you pull up a chair and involve yourself
-in pleasant conversation.
+explored the area more fully, so pull up a chair and involve yourself in
+pleasant conversation!
 ~
 0 527548 0
 D2
@@ -3729,11 +3679,10 @@ S
 #3814
 The Fox and Hound Pub~
   Gleaming brass and plush red velvet seats are the first things that
-meet your eyes as you enter the Fox and Hound Pub.  The spotless mahogany
+meet your eyes as you enter the Fox and Hound pub.  The spotless mahogany
 bar with its golden brass fixtures looks like a pleasant spot to rest
 your weary bones for a few to consume a rich pint of dark ale.  Sam pours
-you a frothy one and you begin to regale him with tales of your
-adventures.
+a frothy one, and asks you for tales of your adventures.
 ~
 0 524296 0
 D0
@@ -3743,12 +3692,11 @@ D0
 S
 #3815
 A Room in the Inn~
-  The Innkeeper sets your bags down inside this most comfortable room.  A
-toasty fire crackles happily in the hearth as you allow yourself the
-luxury of laying your weary bones against the plush down comforter that
-covers the lovely bed.  Your mission long forgotten, you find yourself
-entrapped in the arms of such warmth, as you slowly drift off into a deep
-slumber.
+  The innkeeper sets your bags down inside this most comfortable room.  A
+toasty fire crackles happily in the hearth, and the luxury of laying your
+weary bones against the plush down comforter that cover the Inn's lovely
+beds will be heaven itself.  Here you can forget your mission, relax into
+the warmth and softness, and drift off into peaceful slumber.
 ~
 0 543484 0
 D0
@@ -3771,7 +3719,8 @@ S
 #3816
 Warrior Training Ground~
   It is here that a warrior's patience and perseverence will begin to pay
-off.  You bow to your trainer and follow his instructions carefully.
+off.  Young warriors bow to their trainer and follow his instructions
+carefully.
 ~
 0 524296 0
 D0
@@ -3781,8 +3730,8 @@ D0
 S
 #3817
 1st National Bank of Pangaea~
-  This definitely looks like a good place to keep your excess funds. 
-Unless of course somebody were to rob it...  The sign on the wall looks
+  This definitely looks like a good place to keep your excess funds - 
+unless of course somebody were to rob it.  The sign on the wall looks
 helpful.
 ~
 0 524316 0
@@ -3801,9 +3750,9 @@ bank
 S
 #3818
 Aramith's Stables~
-  You stand in a large penned in area.  There appears to be only one
-break in an otherwise solid fence.  The entranceway, to the south,
-designed such that animals may only pass in or out with the aid of the
+  You stand in a large penned-in area.  There appears to be only one
+break in an otherwise solid fence.  The entranceway, to the south, is
+designed so that animals may only pass in or out with the aid of the
 shepherd.  Aramith stands in the center of the pen, mysteriously tending
 his flock without moving.
 ~
@@ -3814,8 +3763,8 @@ D2
 0 0 3819
 S
 #3819
-Entrance to the stables~
-  You enter a small walkway leading to Aramith's Stables.  There is a
+Entrance to the Stables~
+  You enter a small walkway leading to Aramith's stables.  There is a
 wooden fence running the length of the walkway to keep your pets from
 wandering away.
 ~
@@ -3831,7 +3780,7 @@ D2
 S
 #3820
 Brock Street~
-  Brock street continues east and west of here.  To the north you see a
+  Brock Street continues east and west of here.  To the north you see a
 small house typical of Pangaean style homes.  To the south is a grand
 stadium large enough to hold the most entertaining games.
 ~
@@ -3871,9 +3820,9 @@ S
 #3822
 The Pangaea Construction Company~
   There's a energy about this place as builders and apprentices hustle
-and bustle about the place.  This is the foyer to what looks like a very
-large company.  You see an ornate oak staircase leading to the second
-floor.  There is a large sign on the wall.
+and bustle about.  This is the foyer to what looks like a very large
+company.  You see an ornate oak staircase leading to the second floor. 
+There is a large sign on the wall.
 ~
 0 1575676 0
 D1
@@ -3889,7 +3838,8 @@ D3
 ~
 0 0 3824
 D4
-You see a large stairwell with dragons carved into the oak banisters.~
+You see a large stairwell with dragons carved into the oak bannisters.
+~
 stairs~
 0 0 358
 E
@@ -3900,7 +3850,7 @@ at http://dead.greenwing.com and fill out the builder's application.
 S
 #3823
 The Boardroom~
-  A nice quite place to sit and leave messages for the immortals and read
+  A nice quiet place to sit and leave messages for the immortals and read
 their responses.  This board is only for communications with the
 immortals.  If you want to send messages to other mortals use the board
 in the parlor.
@@ -3941,7 +3891,7 @@ The Pangaea Halls of Music~
 you see hundreds of passersby moving into the various concert rooms that
 lead off from this main entrance hallway.  Off to the south, you spot
 what appears to be an instrument shop, and off to the east you see the
-main concert hall.  In front of that door, are several large and angry
+main concert hall.  In front of that door are several large and angry
 looking bouncers, asking to see everyone's tickets before they can go in.
 ~
 0 524296 0
@@ -3960,7 +3910,7 @@ D3
 S
 #3827
 A Small Music Shop~
-  Instruments of all types that you recognise and a few that you are not
+  Instruments of all types that you recognize and a few that you are not
 too sure about line the walls of this shop.  A young woman looks up from
 fixing a small violin and smiles at you as you approach.  On the wall you
 spot a helpful looking sign.
@@ -3975,7 +3925,8 @@ sign~
 List shows you what I have in stock
 Buy obviously buys something
 and I wonder if you can figure out what sell does?
-- Bronwin~
+- Bronwin
+~
 S
 #3828
 The Main Concert Hall~
@@ -3983,7 +3934,8 @@ The Main Concert Hall~
 to the works of the master bard, Leanna.  She seems to be just finishing
 a performance, as you enter the room, and as you approach the stage, she
 reaches the climax of her song.  She curtseys to the audience, and as
-they file out, walks over to you to begin your training.
+they file out, walks over to you see if you are ready to begin your
+training.
 ~
 0 524312 0
 D1
