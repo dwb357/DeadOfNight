@@ -5383,7 +5383,7 @@ sharp claws. Just think it can crush rock in one hand. Smelling the air
 it roars in anger, looks around warily, and sees you. Gee, you look nice
 and tasty. DINNER TIME! 
 ~
-98 278528 -50 A 3
+98 262144 -50 A 3
 35 -14 -14 35d8+816 4d8+17
 -1 0 137553 13
 7 7 0
@@ -5420,7 +5420,7 @@ The mist surrounds you with its soft touching tendrils.
 Its form is misty like, with long purplish-blue vaporous tendrils that
 touch you in a reverent embrace as it drains you of all your blood.
 ~
-64 4096 -50 A 3
+64 0 -50 A 3
 32 -11 -11 32d8+675 4d8+14
 -1 0 108199 18
 7 7 3 0 3072 0
