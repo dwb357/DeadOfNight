@@ -447,7 +447,7 @@ $N is amused by your feeble psychic attack.~
 You are amused by $n's feeble psychic attack.~
 $N is amused by $n's feeble psychic attack.~
 M
- 201
+300
 $N is killed by your fiery breath!~
 You are burned to ash, as $n breathes on you!~
 $n turns $N into a small pile ashes!~
@@ -461,7 +461,7 @@ $N is immortal, and ignores your fire breath.~
 $n warms you.~
 $n warms $N.~
 M
- 203
+302
 $N is frozen to death by your frost breath!~
 You are frozen to ice, as $n breathes on you!~
 $n turns $N into a large icicle!~
@@ -475,7 +475,7 @@ $N is immortal and ignores your attack.~
 $n supplies you with air conditioning.~
 $n supplies $N with air conditioning.~
 M
- 204
+303
 $N melts into a puddle of sticky ooze before your eyes!~
 You are corroded to nothing, as $n breathes on you!~
 $n corrodes $N to nothing!~
@@ -489,7 +489,7 @@ $N is immortal, and ignores your acid.~
 $n helps you clean your hands with a little acid.~
 $n helps $N clean away the dirt under $S fingernails.~
 M
- 205
+304
 $N is killed by your lightning breath!~
 You are killed by $n lightning breath!~
 $n kills $N with a lightning breath!~
