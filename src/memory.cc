@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:13 $
-*  $Revision: 1.36 $
+*  $Author: smith $
+*  $Date: 2002/08/11 07:31:49 $
+*  $Revision: 1.37 $
 */
 
 #include "system.h"
@@ -224,15 +224,21 @@ static void check_tail(mem_tail* tail, const char* when,
 }
 #endif
 
+#if DEBUG >= 4
+static bool mem_log_created=false;
+#endif
+
 void* __debug_calloc(size_t size, int count, const char* file, int line) 
 {
 #if !defined(DEBUG) || (DEBUG <= 0)
     return calloc(size, count);
 #else
 #if DEBUG >= 4
-
-    if(!mem_log)
+    if(!mem_log && !mem_log_created) {
+        mem_log_created=true;
 	mem_log = ring_create(32768);
+        mem_log_created=false;
+    }
 #endif
 
     mem_head*	head;
