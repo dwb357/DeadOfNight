@@ -1527,7 +1527,7 @@ You are standing on a desert island.  Inface, it looks exactly as a
 desert island should.  There is a small palm tree in the center with
 exactly 2 coconuts on it.
 ~
-0 512 3
+0 512 2
 D0
 ~
 ~
@@ -3379,6 +3379,63 @@ A
 29 8
 L
 10
+#7666
+lunarians moon fragment~
+a fragment of the moon~
+A glowing fragment of the moon is here.
+~
+~
+1 128 0 0
+0 0 0 100
+1 1 1
+#7667
+lunarians dark tinted glasses~
+dark tinted glasses~
+A pair of translucent black glasses lie here.
+~
+glasses~
+9 65 524289 3355443200
+0 0 0 0
+3 250000 120000
+A
+29 33554488
+L
+45
+#7668
+lunarians silver crescent youth~
+a silver crescent ring~
+An emblazoned silver ring is here.
+~
+~
+9 7 3 0
+0 0 0 0
+2 200000 0
+A
+9 -20
+L
+20
+#7669
+lunarians silver crescent mana~
+a silver crescent ring~
+A silver ring emblazoned with a silver crescent lies here in the dust.
+~
+~
+9 7 3 134217728
+0 0 0 0
+3 200000 80000
+A
+12 40
+L
+45
+#7670
+lunarians dragon earring~
+a dragon claw earring~
+The claw of a baby dragon lies here in a clenched fist.
+~
+~
+9 80 262145 0
+0 0 0 0
+2 50000 0
 #ZONE
 #1
 Clan Halls~
@@ -3518,6 +3575,7 @@ E 1 7665 25 21		; glasses detect invis
 M 0 7628 2 7685		; guard warrior
 E 1 7665 25 21		; glasses detect invis
 M 0 7631 1 7718		; merc cleric adon
+O 0 7666 1 7685		; glowing coconut thing
 * watchers
 D 0 7709 4 1		; close entrance outside
 D 0 7708 5 1		; close entrance inside
