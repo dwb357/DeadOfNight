@@ -256,6 +256,7 @@ public:
 
 bool same_zone(const char_data* ch, const char_data* vict);
 int room_of_object(const obj_data* obj);
+char_data* get_obj_owner(const obj_data* obj);
 
 void SetClassAttribs(char_data* ch);
 void SetRacialAttribs(char_data *ch);

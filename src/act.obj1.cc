@@ -123,11 +123,13 @@ bool get_object(char_data* ch,
             return false;
         }
 
-        if ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) > CAN_CARRY_W(ch)) {
-            print_ch(ch,"%s : You can't carry that much weight.\n\r",
-                     OBJ_SHORT(obj).c_str());
-            return false;
-        }
+	if((get_obj_owner(obj) != ch) &&
+	   ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) > CAN_CARRY_W(ch)))
+	{
+	    print_ch(ch,"%s : You can't carry that much weight.\n\r",
+		     OBJ_SHORT(obj).c_str());
+	    return false;
+	}
     }
 
     if (!CAN_WEAR(obj,ITEM_TAKE) && (GET_TRUST(ch)<=TRUST_SAINT)) {
@@ -159,12 +161,10 @@ void do_get(COMMAND_ARGS) {
             return;
         }
 
-        // find the top-level object
-        for(sub = obj ; FindObject(sub->in_obj) ; sub = FindObject(sub->in_obj))
-            ;
-
         // make sure it's not something bigger than we are
-        if((carrier=FindChar(sub->carried_by)) && (GET_TRUST(carrier) > GET_TRUST(ch))) {
+	if((NULL != (carrier = get_obj_owner(obj))) &&
+	   (GET_TRUST(carrier) > GET_TRUST(ch)))
+	{
             send_to_char("They'd probably be annoyed.\n\r", ch);
             return;
         }

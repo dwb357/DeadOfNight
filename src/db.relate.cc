@@ -520,6 +520,19 @@ int room_of_object(const obj_data *obj) {
         return NOWHERE;
 }
 
+char_data* get_obj_owner(const obj_data* obj)
+{
+    while(obj->in_obj)
+	obj = FindObject(obj->in_obj);
+
+    if(obj->carried_by)
+	return FindChar(obj->carried_by);
+    else if(obj->equipped_by)
+	return FindChar(obj->equipped_by);
+    else
+	return NULL;
+}
+
 /* Search a given list for an object number, and return a ptr to that obj */
 obj_data *get_obj_in_list_num(int num, const GDLIST& list) {
     OBJ_IN_GDLIST(i, list) {
