@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/04/16 02:32:55 $
-*  $Revision: 1.14 $
+*  $Author: dwb $
+*  $Date: 1996/06/04 06:56:26 $
+*  $Revision: 1.15 $
 */
 
 #ifndef VNUM_H
@@ -140,8 +140,8 @@
 
 #define FIRE_ELEMENTAL  	400
 #define WATER_ELEMENTAL 	401
-#define AIR_ELEMENTAL   	402
-#define EARTH_ELEMENTAL 	403
+#define EARTH_ELEMENTAL		402
+#define AIR_ELEMENTAL   	403
 #define RED_STONE       	2267
 #define PALE_BLUE_STONE 	2264
 #define CLEAR_STONE     	2277
