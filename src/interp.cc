@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/30 04:36:18 $
-*  $Revision: 1.81 $
+*  $Date: 1999/01/01 02:41:35 $
+*  $Revision: 1.82 $
 */
 
 #include "config.h"
@@ -746,7 +746,7 @@ void create_player(char_data* ch)
 {
     char*	pwd = crypt(ss_data(ch->password), GET_NAME(ch));
     char_data*	tch = 0;
-    
+
     // do one last check for player dupping before entering the game
     // We can't just use the check reconnect, because the passwds might
     // be different (different people creating same char at same time)
@@ -761,9 +761,14 @@ void create_player(char_data* ch)
 	    SEND_TO_Q("Someone just stole your name!  Try again.\n\rName: ",
 		      ch->desc);
 	    set_connected(ch->desc, CON_NAME);
+	    ch = NULL;
+	    break;
 	}
     }
     END;
+
+    if(!ch)
+	return;
 
     print_log("%s(%s) New Character", 
 	      GET_IDENT(ch), ss_data(ch->desc->hostname));
