@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/05/24 04:40:58 $
-*  $Revision: 1.14 $
+*  $Author: dwb $
+*  $Date: 1996/11/20 17:15:17 $
+*  $Revision: 1.15 $
 */
 
 #include "config.h"
@@ -406,6 +406,8 @@ int House(struct room_data *targ, struct char_data *ch,
 	cost.total_cost = 0;
 
     ch->rent_cost = cost.total_cost;
+    
+    ch->hometown = ch->in_room;
     
     if(SaveChar(NULL, ch, targ->number, FALSE))
 	return TRUE;
