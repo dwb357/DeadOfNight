@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2003/03/05 04:46:54 $
-*  $Revision: 1.247 $
+*  $Author: smith $
+*  $Date: 2003/03/05 06:03:26 $
+*  $Revision: 1.248 $
 ************************************************************************* */
 
 #include "system.h"
@@ -2918,15 +2918,20 @@ void do_make(COMMAND_ARGS) {
 	    imotd.load(IMOTD_FILE);
 	    imotd_time = file_mtime(IMOTD_FILE);
 	    send_to_char("IMOTD re-loaded.\n\r", ch);
+/*
 	} else if(is_abbrev(num, "help")) {
 	    help.load(HELP_PAGE_FILE);
 	    send_to_char("Help re-loaded.\n\r", ch);
-        } else if( is_abbrev(num, "helpxml")) {
+*/
+        } else if( is_abbrev(num, "help")) {
             help_data::InitHelp();
+            send_to_char("Help re-loaded\n\r", ch);
+/*
 	} else if(is_abbrev(num, "helptable")) {
 	    delete_help_index();
 	    build_help_index();
 	    send_to_char("Help Table Reloaded\n\r", ch);
+*/
 	} else if(is_abbrev(num, "credits")) {
 	    credits.load(CREDITS_FILE);
 	    send_to_char("Credits re-loaded.\n\r", ch);

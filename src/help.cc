@@ -147,7 +147,7 @@ void help_data::AddHelp(help_data * hd)
 }
 
 #define HELP_XML_FILE "help_table.xml"
-void do_helptopicsxml(COMMAND_ARGS) {
+void do_helptopics(COMMAND_ARGS) {
   char buf[MAX_STRING_LENGTH];
   string_block sb;
 
@@ -201,9 +201,9 @@ void do_helptopicsxml(COMMAND_ARGS) {
   }
 }
 
-void do_helpxml(COMMAND_ARGS) {
+void do_help(COMMAND_ARGS) {
   char buf[MAX_STRING_LENGTH];
-
+  buf[0]='\0';
   if( !ch->desc )
     return;
 
@@ -246,8 +246,13 @@ void do_helpxml(COMMAND_ARGS) {
     helpm = trusted[0];
     help = helpm->getHelpData();
     string_block sb = help->display_help(ch);
-    sprintf(buf,"%16sThere %s %d other matching help files.\n\r%10s",
-		"",(trusted.size() == 2)?"is":"are",trusted.size()-1,"");
+    unsigned int prepad = (37 - strlen(argument)) / 2;
+    for( unsigned int i = 0 ; i < prepad ; i++ ) {
+      sprintf(buf,"%s ", buf );
+    }
+    sprintf(buf,"%sThere %s %d other help files matching '%s'.\n\r%10s",
+                buf,(trusted.size() == 2)?"is":"are",
+                trusted.size()-1,argument,"" );
     sb.append(buf);
     unsigned int tsize = trusted.size();
     for( unsigned int i = 1 ; i < tsize ; i++ ) {

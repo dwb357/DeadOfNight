@@ -1,9 +1,9 @@
 /*************************************************************************
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:52 $
-*  $Revision: 1.13 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 07:00:17 $
+*  $Revision: 1.14 $
  ************************************************************************* */
 
 #include "system.h"
@@ -186,7 +186,7 @@ static int start_match(const char* a, help_index_element& pb) {
 static int exact_match(const char* a, help_index_element& pb) {
     return strcasecmp(a, pb.keyword);
 }
-
+/*
 void do_help(COMMAND_ARGS) {
     char buf[MAX_STRING_LENGTH];
     help_index_element* it = 0;
@@ -254,3 +254,4 @@ void do_helptopics(COMMAND_ARGS) {
     sb.page_string(ch);
 }
 
+*/
