@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/08/12 12:48:05 $
-*  $Revision: 1.195 $
+*  $Date: 2002/08/17 12:48:04 $
+*  $Revision: 1.196 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1020,6 +1020,7 @@ void do_stat(COMMAND_ARGS) {
 
         sb.append("\n\rRoom flags: ");
         snprintbit((unsigned long) rm->room_flags,room_bits,buf,sizeof(buf));
+        sb.append(buf);
         sb.printf("  light: %d", rm->light);
         if(!IS_SET(rm->room_flags, INDOORS))
             sb.printf("+%d\n\r", ambient_light);
