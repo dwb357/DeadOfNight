@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/25 14:31:38 $
-*  $Revision: 1.14 $
+*  $Date: 2002/01/25 14:59:07 $
+*  $Revision: 1.15 $
 */
 
 #include "config.h"
@@ -226,11 +226,11 @@ void editor_list_lines(struct descriptor_data* d,
     if(withPause) {
         ptr = bigbuf;
         bufsize = sizeof(bigbuf);
-        ptr='\0';
+        *ptr='\0';
     } else {
         ptr = buf;
         bufsize = sizeof(buf);
-        ptr='\0';
+        *ptr='\0';
     }
     char tempbuf[bufsize];
 
@@ -245,7 +245,7 @@ void editor_list_lines(struct descriptor_data* d,
         if(withPause) {
         } else if(d_char) {
             send_to_char(ptr, d_char);
-            ptr='\0';
+            *ptr='\0';
         }
     }
 
