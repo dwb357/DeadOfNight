@@ -627,8 +627,8 @@ Syntax: kick <victim>
 higher level you reach the harder you kick.
 #
 "BASH"
-Type:   warrior/paladin
-Level:  2/2
+Type:   warrior/paladin/shifter
+Level:  2/2/30
 Syntax: bash <victim>
 
   The success of a bash depends upon how well you are learned. To bash
@@ -639,8 +639,8 @@ unable cast or perform any other special skills until they stand up.
 See Also : TRIP
 #
 "RESCUE"
-Type:   warrior/paladin
-Level:  8/8
+Type:   warrior
+Level:  8
 Move:   10
 Syntax: rescue <victim>
 
@@ -2319,7 +2319,7 @@ to use this.
 See also: TRUE SIGHT, DETECT INVISIBLE, SENSE LIFE, SENSE AURA,
                  INFRAVISION
 #
-"SPELLSHIELD"
+"SPELL SHIELD"
 Class:  psionist
 Level:  18
 Mana:   50
@@ -3272,8 +3272,8 @@ forces, directing all its fury at a single victim.
 See also: WIND STORM, GEYSER, EARTHQUAKE, CONTROL WEATHER, SUNRAY
 #
 "ARMOR"
-Type:     cleric/paladin
-Level:    2/4
+Type:     mage/cleric/paladin
+Level:    2/2/4
 Mana:     2+2/hr
 Syntax:   cast 'armor' <target>
 Duration: level hours (min of 10)
@@ -3482,8 +3482,8 @@ equipped with or in inventory will be thrown to the ground.
 See also: CURSE, BLESS
 #
 "DETECT INVISIBILITY"
-Type:     mage/shapeshifter
-Level:    6/6
+Type:     mage
+Level:    6
 Mana:     3+1/hr
 Syntax:   cas 'detect inv' <target>
 
@@ -3751,8 +3751,8 @@ See also: RECITE, SCROLLS, SHOPS, INVENTORY
           KNOWLEDGE
 #
 "INFRAVISION"
-Type:     mage/druid/ranger/shapeshifter
-Level:    1/1/1/1
+Type:     mage/druid/ranger
+Level:    1/1/1
 Mana:     3+1/hr
 Syntax:   cas 'infra' <target>
 
@@ -3800,8 +3800,8 @@ object to become unlocked.
 See also: PICK
 #
 "SENSE AURA"
-Type:   cleric
-Level:  1
+Type:   cleric/psionist
+Level:  1/3
 Mana:   3+1/hr
 Syntax: cas 'sense aura' <target>
 
@@ -3859,8 +3859,8 @@ paralyzed subject.
 See also: REMOVE PARALYSIS
 #
 "REMOVE PARALYSIS"
-Type:   cleric
-Level:  16/20
+Type:   cleric/paladin
+Level:  16/26
 Mana:   10
 Syntax: cas 'remove para' <target>
 
@@ -4100,8 +4100,8 @@ to the level of the caster.
 See also: GROUP, ORDER
 #
 "TRUE SIGHT"
-Type:     cleric/druid
-Level:    24/24
+Type:     cleric/druid/paladin
+Level:    24/24/26
 Mana:     5+2/hr
 Syntax:   cas 'true' <target>
 
@@ -4525,8 +4525,8 @@ See also: BACKSTAB
           ATTRIBUTES, DEXTERITY
 #
 "DUAL WIELD"
-Type:   ranger/thief
-Level:  5/15
+Type:   ranger/thief/warrior/shifter
+Level:  5/15/10/20
 Syntax: hold <weapon>
 
   It is possible for rangers and thieves to wield two weapons at the
