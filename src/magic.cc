@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/01 07:52:28 $
-*  $Revision: 1.140 $
+*  $Date: 2000/01/14 18:49:38 $
+*  $Revision: 1.141 $
 ************************************************************************* */
 
 #include "config.h"
@@ -148,7 +148,7 @@ public:
 		    break;
 
 		default:
-		    act("With a load POP! $n disappears.",
+		    act("With a loud POP! $n disappears.",
 			FALSE, h, NULL, NULL, TO_ROOM);
 		    break;
 		}

@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:12 $
-*  $Revision: 1.32 $
+*  $Date: 1999/12/13 21:56:18 $
+*  $Revision: 1.33 $
 ************************************************************************* */
 
 #include "config.h"
@@ -620,7 +620,7 @@ bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide)
 	}
 
 	if(!hide)
-	    act("$n puts $p in $P",TRUE, ch, obj, cont, TO_ROOM);
+	    act("$n puts $p in $P.",TRUE, ch, obj, cont, TO_ROOM);
     }
 
     return true;

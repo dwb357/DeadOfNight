@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/30 18:09:48 $
-*  $Revision: 1.43.4.1 $
+*  $Date: 2000/01/14 18:49:41 $
+*  $Revision: 1.44 $
 */
 #include "config.h"
 
@@ -286,7 +286,7 @@ void do_adrenalize (COMMAND_ARGS)
     } else {
       act ("You adrenalize $N!",TRUE,ch,0,target,TO_CHAR);
       act ("$n concentrates and looks at $N...",TRUE,ch,0,target,TO_NOTVICT);
-      act ("$N suddenly gets a wild look in $s eyes!",TRUE,ch,0,target,TO_NOTVICT);
+      act ("$N suddenly gets a wild look in $S eyes!",TRUE,ch,0,target,TO_NOTVICT);
       act ("$n adrenalizes you!",TRUE,ch,0,target,TO_VICT);
     }
   }

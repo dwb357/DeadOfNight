@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/02/01 19:12:46 $
-*  $Revision: 1.146 $
+*  $Date: 2000/07/30 22:55:40 $
+*  $Revision: 1.147 $
  ***************************************************************************/
 
 #include "config.h"
@@ -651,7 +651,10 @@ void show_char_to_char(char_data *i,
     
 	send_to_char(buffer, ch);
     
-        act("$n is using:", FALSE, i, 0, ch, TO_VICT);
+	if(i == ch)
+	    send_to_char(ch, "You are using:");
+	else
+	    act("$n is using:", FALSE, i, 0, ch, TO_VICT);
         show_equiped(ch, i);
 	if (IS_IMMORTAL(ch)) 
 	{

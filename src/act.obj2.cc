@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:00:52 $
-*  $Revision: 1.50 $
+*  $Date: 1999/12/13 21:56:18 $
+*  $Revision: 1.51 $
 ************************************************************************* */
 
 #include "config.h"
@@ -237,7 +237,7 @@ void do_eat(COMMAND_ARGS)
     }
 
     act("$n eats $p.",TRUE,ch,temp,0,TO_ROOM);
-    act("You eat the $p.",FALSE,ch,temp,0,TO_CHAR);
+    act("You eat $p.",FALSE,ch,temp,0,TO_CHAR);
 
     if(GET_COND(ch, FULL) != -1 && !IsVampire(ch))
 	gain_condition(ch,FULL,temp->value[0]);

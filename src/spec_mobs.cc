@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/14 18:49:48 $
-*  $Revision: 1.112 $
+*  $Date: 2000/01/23 18:07:59 $
+*  $Revision: 1.113 $
 */
 
 #include "config.h"
@@ -4152,7 +4152,7 @@ public:
 	    mShout = options;
 	else
 	    mShout =
-		"$n screams 'I have been slain by $N, the vilainous cur!'";
+		"$n screams 'I have been slain by $N, the villainous cur!'";
     }
 
     ~death_knell_object(void) {

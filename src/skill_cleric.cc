@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:18 $
-*  $Revision: 1.32 $
+*  $Date: 1999/12/13 21:56:20 $
+*  $Revision: 1.33 $
 */
 #include "config.h"
 
@@ -296,7 +296,7 @@ static craft_stage last_rite_stages[] =
 	"$n mutters as $s shovel hits a rock.",
 
 	"You finish your hole and plant the corpse.\n\r",
-	"$n finishs the grave and says a few words over the corpse."
+	"$n finishes the grave and says a few words over the corpse."
 	},
 
     {

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/02/29 00:50:47 $
-*  $Revision: 1.46 $
+*  $Date: 2000/08/01 22:19:13 $
+*  $Revision: 1.47 $
 */
 #include "config.h"
 
@@ -501,7 +501,7 @@ void do_doorbash(COMMAND_ARGS)
 	act("$n slams into the $T, and it bursts open!",
 	    FALSE, ch, 0, (void*) fname(exitp->keyword), TO_ROOM);
 	print_ch(ch, "You slam into the %s, and it bursts open!\n\r", 
-		 fname(exitp->keyword));
+		 exitp->keyword ? fname(exitp->keyword) : "door");
 	raw_unlock_door(ch, exitp, dir);
 	raw_open_door(ch, dir);
 	use_hp(ch, number(1, 5));
