@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/30 20:27:15 $
-*  $Revision: 1.14 $
+*  $Date: 1998/04/07 04:37:42 $
+*  $Revision: 1.15 $
 */
 
 #include "config.h"
@@ -190,10 +190,12 @@ bool Board::read(obj_data* obj, char_data* ch,
 
     ring_log(NULL, "board %d: body ptr = 0x%x\n",
 	     ObjVnum(obj), mMsgs[msg - 1]);
-    ring_log(NULL, "board %d: body len = %d\n",
-	     ObjVnum(obj), strlen(mMsgs[msg- 1]));
     if(mMsgs[msg - 1])
+    {
+	ring_log(NULL, "board %d: body len = %d\n",
+		 ObjVnum(obj), strlen(mMsgs[msg- 1]));
 	sb.append(mMsgs[msg - 1]);
+    }
 
     ring_log(NULL, "board %d: page\n", ObjVnum(obj));
     sb.page_string(ch);
