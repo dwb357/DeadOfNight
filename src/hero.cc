@@ -1,9 +1,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/09/07 11:51:57 $
-*  $Revision: 1.18 $
+*  $Author: dwb $
+*  $Date: 2001/09/24 20:22:16 $
+*  $Revision: 1.19 $
 */
 #include "config.h"
 
@@ -32,7 +32,8 @@
 #include "act.h"
 #include "legend.h"
 
-#define MAX_HEROES 20
+#define MAX_HEROES	40
+#define SHOW_HEROES	20
 
 struct hero_info {
 public:
@@ -224,7 +225,9 @@ void do_herolist(COMMAND_ARGS)
 	immherolist.center("*** HEROES OF PANCEA ***\n\r", 41);
 	herolist.center("*** HEROES OF PANCEA ***\n\r", 41);
         
-	for(i = 1, it = heroes.begin() ; it != heroes.end() ; ++it, ++i)
+	for(i = 1, it = heroes.begin() ; 
+	    it != heroes.end(), i <= SHOW_HEROES ;
+	    ++it, ++i)
 	{
 	    hero_info&	info = *it;
 
