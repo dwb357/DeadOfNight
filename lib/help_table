@@ -1,18 +1,15 @@
 "RACE"
-
 Syntax: race <chosen race>
 
   During your character creation, you must select a race for yourself.
-Chosing your race defines qualities ranging from physical to the mental
-attributes of your character.  Your chosen race can be:
-        human, elf, dwarf, hobbit, gnome, lycanthrope,
-        half-elf, and half-orc
+Chosing your race defines qualities ranging from physical to the
+mental attributes of your character.  Your chosen race can be one of
+human, elf, dwarf, hobbit, gnome, lycanthrope, half-elf, and half-orc.
 
 See also:  HUMAN, ELF, DWARF, HOBBIT, GNOME, LYCANTHROPE, HALF-ELF
            HALF-ORC, RACES, CREATION, CLASS, SEX
 #
 "SEX"
-
 Syntax: sex <chosen sex>
 
   When you create your character, it helps if you select a gender for
@@ -169,10 +166,10 @@ into the void.
 
 #
 "ROOM" "TELEPORT"
-
 Type:   Command for room editing -- see help edit for info.
 Level:  Immortals ONLY!!!
 Syntax: edit tele <time> <room> <FLAGS> [<countdown>]
+
 FLAGS = 
 1    LOOK       (do a look when you get teleported
 2    COUNT      (this is a countdown room)
@@ -193,7 +190,6 @@ EXAMPLES:
 See also: EDIT, ROOMSECTOR, ROOMFLAGS, RSAVE, RLOAD, INSTAZONE
 #
 "AUTHORIZE" "AUTH"
-
 Type:   Command for admitting players into game.
 Level:  Immortals ONLY!!!
 Syntax: auth Newbie yes         (lets Newbie in game)
@@ -206,7 +202,6 @@ Special Syntax for 56+
 
 #
 "HOUSE"
-
 Type:   GENERAL INFORMATION
 Duration:       permanant to highest bidder at a house auction.
 
@@ -263,7 +258,6 @@ See also: MANA, AREAAFFECT, CAST,
           RULES, PRACTICE
 #
 "ROOM" "SECTOR"
-
 Type:   Command for room editing -- see help edit for info.
 Level:  Immortals ONLY!!!
 Syntax: edit fs <roomflags> <ROOMSECTOR>
@@ -283,18 +277,7 @@ ie... tree, waterbreath,fly are viable pc alternatives.
 
 See also: REDIT, ROOMTELEPORT, ROOMFLAGS, RSAVE, RLOAD, INSTAZONE
 #
-"RACES"
-
-Type:   GENERAL INFORMATION
-
-   Current races for characters include:
-        Human, Elf, Dwarf, Gnome, Hobbit, Half Orc, Half Elf
-
-See also: GAIN, LEVELS, RESTRICTIONS, ATTRIBUTES, RULES
-          HUMAN, ELF, DWARF, GNOME, HOBBIT, HALFELF, HALFORC
-#
 "HUMAN"
-
 Type:   RACIAL INFORMATION
    
   This race of people are by far the most common on the continent.
@@ -306,7 +289,6 @@ See Also: RACES, ATTRIBUTES
           ELF, DWARF, GNOME, HOBBIT, HALFELF, HALFORC, LYCANTHROPE
 #
 "ELF"
-
 TYPE:   RACIAL INFORMATION
     
   Elves tend to be quick and agile, both in mind and in body.  Their
@@ -320,7 +302,6 @@ See Also: RACES, ATTRIBUTES
           HUMAN, DWARF, GNOME, HOBBIT, HALFELF, HALFORC
 #
 "DWARF"
-
 Type:   RACIAL INFORMATION
 
   These stocky, sturdy folk are especially at home in the mountains.
@@ -342,7 +323,6 @@ See Also: RACES, ATTRIBUTES
           HUMAN, ELF, GNOME, HOBBIT, HALFELF, HALFORC
 #
 "GNOME"
-
 Type:   RACIAL INFORMATION
     
   These short, jolly people are distant cousins of the dwarven people.
@@ -358,7 +338,6 @@ See Also: RACES, ATTRIBUTES
           HUMAN, ELF, DWARF, HOBBIT, HALFELF, HALFORC
 #
 "HOBBIT"
-
 Type:   RACIAL INFORMATION
     
   These small people are quite literally tiny humans. They are very
@@ -378,7 +357,6 @@ See Also: RACES, ATTRIBUTES
           HUMAN, ELF, DWARF, GNOME, HALFELF, HALFORC
 #
 "HALFELF"
-
 Type:   RACIAL INFORMATION
 
   This race consists of essentially halfbred humans & elves. This race
@@ -399,7 +377,6 @@ See Also: RACES, ATTRIBUTES
           HUMAN, ELF, DWARF, GNOME, HOBBIT, HALFORC
 #
 "HALFORC"
-
 Type:   RACIAL INFORMATION
 
   This stocky, powerful race is a crossbreed of the orcish and human
@@ -433,7 +410,6 @@ become far more noticable.
 See Also: SNEAK, HIDE, CAMOUFLAGE, CHAMELEON SKIN
 #
 "SNEAK"
-
 Type:     thief
 Level:    12
 Syntax:   sneak
@@ -449,7 +425,6 @@ are trying to sneak, otherwise it will be very difficult to succeed!
 See also:  HIDE, CAMOUFLAGE, CHAMELEON SKIN, STEALTH
 #
 "HIDE"
-
 Type:   thief
 Level:  1
 Syntax: hide
@@ -465,19 +440,18 @@ See also:  SNEAK, STEALTH
            SENSE LIFE, FAERIE FOG
 #
 "LOOK"
-
 Type:   GENERAL INFORMATION
 Syntax: look at/in/direction  character, mob, or item/container/udnews
 
   Use this command to study your surroundings.
 
 Examples:
-look                                      
-look AT the angel
-look IN the bag
-look to the south   (or just: look south)
+  look                                      
+  look AT the angel
+  look IN the bag
+  look to the south   (or just: look south)
 
-*Note* if you LOOK AT CORPSE you will not see its inventory.  To see
+  *Note* if you LOOK AT CORPSE you will not see its inventory.  To see
 what is inside a container (e.i. Corpse) use LOOK IN <OBJECT>.
 
 See also: EXAMINE, READ
@@ -571,12 +545,12 @@ characters. The format is:
 
 Type is either 'obj' or 'char'.
 Field is one of the following(the names may be abbreviated):
-Name                  The keyword for look,kill,give, etc..
-Short                 (for inventory lists (objs) and actions (chars))
-Long                  (for when obj/character is seen in room)
-Title                 (for players)
-Description           (For look at. For objs, must be followed by a keyword)
-Delete-description    (only for objs. Must be followed by keyword)
+ Name                  The keyword for look,kill,give, etc..
+ Short                 (for inventory lists (objs) and actions (chars))
+ Long                  (for when obj/character is seen in room)
+ Title                 (for players)
+ Description           (For look at. For objs, must be followed by a keyword)
+ Delete-description    (only for objs. Must be followed by keyword)
 
   Where a string is expected as the last argument, a newline will make
 you enter a string mode, and the game will prompt you for new lines to
@@ -649,7 +623,6 @@ You can use ' as a shorthand for say. ie: ' hello there.
 See also: RULES
 #
 "KICK"
-
 Type:   warrior/paladin
 Level:  1/1
 Syntax: kick <victim>
@@ -658,7 +631,6 @@ Syntax: kick <victim>
 higher level you reach the harder you kick.
 #
 "BASH"
-
 Type:   warrior/paladin
 Level:  2/2
 Syntax: bash <victim>
@@ -671,7 +643,6 @@ unable cast or perform any other special skills until they stand up.
 See Also : TRIP
 #
 "RESCUE"
-
 Type:   warrior/paladin
 Level:  8/8
 Move:   10
@@ -684,7 +655,6 @@ attempt. This is highly useful when playing in groups.
 See Also: HRESCUE
 #
 "STEAL"
-
 Type:   thief
 Level:  2
 Move:   10
@@ -709,7 +679,6 @@ See also: TOHIT, DAMAGE, RESISTANCES, IMMUNITIES, ARMOR CLASS,
                    DEXTERITY, CONSTITUTION, LEVELS
 #
 "PICK"
-
 Type:   thief
 Level:  3
 Syntax: pick <object>
@@ -720,7 +689,6 @@ necessary key.
 See also: KNOCK, DOORBASH
 #
 "BACKSTAB"
-
 Type:   thief
 Level:  5
 Move:   10
@@ -780,7 +748,6 @@ See also: GET, GIVE
   purge <object>                Figure this one out yourself.
 #
 "STAT"
-
 Type:   Gives all statistics of a player/mob/obj
 Level:  Immortals Only!
 Syntax: stat <obj/pc/mob>
@@ -850,34 +817,35 @@ can shoot through schools).
 See also: BUY, SELL, LIST, VALUE, PAWN, BANK, IDENTIFY
 #
 "SOCIALS"
+
 Commands mainly for social interaction:
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-ack        | curtsey   | groan    | pant    | sing     | twiddle   
-apologize  | dance     | grope    | pat     | slap     | wave  
-applaud    | daydream  | grovel   | peer    | smirk    | whine  
-beep       | die       | growl    | peer    | smile    | whistle  
-beg        | disagree  | grumble  | point   | snap     | wiggle  
-bite       | duck      | grunt    | poke r  | snarl    | wink  
-bleed      | duh       | guffaw   | ponder  | sneeze   | worship  
-blush      | fart      | hiccup   | pout    | snicker  | suck  
-boggle     | flash     | hop      | piss    | sniff    | shit  
-bored      | flex      | howl     | puke    | snore    | ejaculate 
-bounce     | flip      | hug      | salute  | snuggle  | rkick   
-bow        | flipoff   | hum      | puke    | spank    | compose  
-burp       | fondle    | ignore   | purr    | spit     | yuck  
-cackle     | french    | insult   | putz e  | squeeze  | scratch  
-caress     | frown     | jump     | puzzle  | stare    | anvil 
-chuckle    | froth     | kiss     | recoil  | steam    | bullshit 
-clap       | fume      | laugh    | roll    | startle  | slurp 
-comfort    | gasp      | lick     | ruffle  | strut    | strip
-cough      | gibber    | love     | scream  | sulk     | sad
-cringe     | gloat     | moan     | shake   | thank    | die
-crumple    | grin      | mock     | shiver  | tap      | nuzzle
-cry        | grimace   | nod      | shrug   | tackle   | sad
-cuddle     | bum       | nudge    | sigh    | taunt    | sit
-accuse     | tickle    | whistle  | wonder  | compose  | pose
-curse      | glare     | thank    | flirt   | comb     | yodel
-cheer      | rock      | massage
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ ack        | curtsey   | groan    | pant    | sing     | twiddle   
+ apologize  | dance     | grope    | pat     | slap     | wave  
+ applaud    | daydream  | grovel   | peer    | smirk    | whine  
+ beep       | die       | growl    | peer    | smile    | whistle  
+ beg        | disagree  | grumble  | point   | snap     | wiggle  
+ bite       | duck      | grunt    | poke r  | snarl    | wink  
+ bleed      | duh       | guffaw   | ponder  | sneeze   | worship  
+ blush      | fart      | hiccup   | pout    | snicker  | suck  
+ boggle     | flash     | hop      | piss    | sniff    | shit  
+ bored      | flex      | howl     | puke    | snore    | ejaculate 
+ bounce     | flip      | hug      | salute  | snuggle  | rkick   
+ bow        | flipoff   | hum      | puke    | spank    | compose  
+ burp       | fondle    | ignore   | purr    | spit     | yuck  
+ cackle     | french    | insult   | putz e  | squeeze  | scratch  
+ caress     | frown     | jump     | puzzle  | stare    | anvil 
+ chuckle    | froth     | kiss     | recoil  | steam    | bullshit 
+ clap       | fume      | laugh    | roll    | startle  | slurp 
+ comfort    | gasp      | lick     | ruffle  | strut    | strip
+ cough      | gibber    | love     | scream  | sulk     | sad
+ cringe     | gloat     | moan     | shake   | thank    | die
+ crumple    | grin      | mock     | shiver  | tap      | nuzzle
+ cry        | grimace   | nod      | shrug   | tackle   | sad
+ cuddle     | bum       | nudge    | sigh    | taunt    | sit
+ accuse     | tickle    | whistle  | wonder  | compose  | pose
+ curse      | glare     | thank    | flirt   | comb     | yodel
+ cheer      | rock      | massage
 
   All of these social commands DO work, if you notice any typo's or
 errors please notify your nearest God ASAP!
@@ -1007,6 +975,7 @@ a room.
 See also: INNS
 #
 "INNS"
+
   Inns are places where the weary traveler may rest while the
 innkeeper looks after his equipment and treasure. Specifically, you
 may use inns to store your gathered equipment while you are not
@@ -1047,10 +1016,10 @@ See also: DROP, PUT
 
   For putting stuff in containers.
 
-ie: put dagger bag
-    put all.bread in bag
-    put 9*bread in bag
-    put 2.bread in bag (will put the 2nd bread in inventory into the bag)
+ ie: put dagger bag
+     put all.bread in bag
+     put 9*bread in bag
+     put 2.bread in bag (will put the 2nd bread in inventory into the bag)
 
 See also: GET
 #
@@ -1143,9 +1112,9 @@ object.
 
 Examples:
 
-where torch
-where dragon
-where 4.ring       (gives you the container traceback so you can find
+ where torch
+ where dragon
+ where 4.ring       (gives you the container traceback so you can find
                     out WHO has that One Ring)
 
   Mortals can no longer use the where command due to its function.
@@ -1223,7 +1192,6 @@ See also: COMPACT, FLAGS, SET
   Repeat the last command typed at the keyboard.
 #
 "CONSIDER"
-
 Syntax: con <monster>
 
   This command will compare your level with the <monsters> level.  It
@@ -1243,7 +1211,6 @@ get you any experience.
 See Also: GROUP, RESTRICTIONS, LEVELS
 #
 "GROUP"
-
 Syntax: group <player>
 
   If you are a group member, then you will share experience points for
@@ -1266,12 +1233,12 @@ Example:
 
   Quifael and Redferne wishes to group with Dragon.
 
-Quifael : "follow dragon"
-Redferne: "follow dragon"
-(Dragon must be following no one but himself)
-Dragon  : "group dragon"
-Dragon  : "group redferne"
-Dragon  : "group quifael"
+ Quifael : "follow dragon"
+ Redferne: "follow dragon"
+ (Dragon must be following no one but himself)
+ Dragon  : "group dragon"
+ Dragon  : "group redferne"
+ Dragon  : "group quifael"
 
   Later when Dragon gets upset at Quifael (because he is sleeping all
 the time) he types : "group Quifael" to kick Quifael out of the group.
@@ -1287,7 +1254,6 @@ by group members.  The Format for its use is tell group (message) or
 gt (message).
 #
 "QUAFF POTIONS"
-
 Syntax: quaff <potion>
 
   Quaff is used to "drink" a (magical) potion. Use caution when using
@@ -1297,7 +1263,6 @@ can quaff them!
 See also: BREATH
 #
 "RECITE SCROLLS"
-
 Syntax: recite <scroll> <target>
 
   Is used to "read" a magical scroll. Target can be an object,
@@ -1306,7 +1271,6 @@ character or nothing (which may be yourself).
 See also: RECALL, IDENTIFY
 #
 "USE" "STAFF STAVES" "WANDS" "RODS"
-
 Syntax: use <staff>
         use <wand> <target>
 
@@ -1348,7 +1312,6 @@ level.
 See also: BUG, IDEA, TYPO, PAGE
 #
 "ADVANCE"
-
 Level:  Immortals Only!
 Syntax: advance <player> <amt to advance>
 
@@ -1357,7 +1320,6 @@ to advance him one level. A level 0 player (Man/Woman) is always only
 advanced by one level.
 #
 "NOSHOUT"
-
 Type:   Stops annoying people from shouting
 Level:  Immortals Only!
 Syntax: noshout <player>
@@ -1368,7 +1330,6 @@ more powerful beings.
 
 #
 "RESTORE"
-
 Type:   resets players
 Level:  Immortals Only!
 Syntax: restore <player>
@@ -1434,7 +1395,6 @@ of this handy feature, you must also 'set flee on'.
 See also: FLAGS, SET, SET FLEE
 #
 "EDIT"
-
 Level: Immortals Only!
 
   Edit allows you to edit rooms.  The room you are currently in is the
@@ -1444,9 +1404,9 @@ save your changes into a file, and reload them later into the game,
 (if it crashes, for example).
 
 NOTE: If you are confused by this, and try it anyway, you may crash
-    the game.  Please be very sure that you know what you are doing.
-    Also, try to avoid making too many changes to the existent areas
-    for the moment.
+the game.  Please be very sure that you know what you are doing.
+Also, try to avoid making too many changes to the existent areas for
+the moment.
 
   Also note: You need to have an area, before you start editing it.
 this does not create rooms, only edits them.  Contact Malice if you
@@ -1481,22 +1441,21 @@ editing.
         tele  <time> <to_room> <look-flag>
         tunn  <mob_lim>
 
-<dir>  0 = n, 1 = e, 2 = s, 3 = w, 4 = u, 5= d.
-<door flags> type help doorflags
-<key> item # that opens door, (if no door, use -1)
-<to_room>  The room # that the exit goes to.
-<flags>   type help roomflags.
-<sector_type>  Type help sector_type
-<time> The time interval between teleports.  Must be a multiple of 10
+ <dir>  0 = n, 1 = e, 2 = s, 3 = w, 4 = u, 5= d.
+ <door flags> type help doorflags
+ <key> item # that opens door, (if no door, use -1)
+ <to_room>  The room # that the exit goes to.
+ <flags>   type help roomflags.
+ <sector_type>  Type help sector_type
+ <time> The time interval between teleports.  Must be a multiple of 10
        10 is very fast.  60 is much slower.  
-<look-flag> whether to do a look when the characters are teleported.
+ <look-flag> whether to do a look when the characters are teleported.
             if this number is 0, they won't konw they've been teleported
             unless they look on their own.  if the number is not 0, each 
             time they are teleported, they are forced to look.
 
-<keywords> which things will trigger info.. for example if the keyword is
-        case
-        then if you type look at case, the text will be displayed.
+ <keywords> which things will trigger info.. for example if the keyword is
+        case then if you type look at case, the text will be displayed.
 
 <speed>  must be a multiple of 15. if you do not want the river to flow, 
         speed should be 0.  
@@ -1604,7 +1563,6 @@ See also: RESCUE, HRESCUE
           KILL, RULES
 #
 "ECHO"
-
 Type: Immortals Only!
 
   This command sends the text of its argument to everyone in the same
@@ -1612,7 +1570,6 @@ room as the wizard.  The wizard gets no feedback and does not see the
 message.
 #
 "FORCE"
-
 Type:   Used test/coerce player/mobiles
 Level:  Immortals Only!
 Syntax: force <player/mobile>
@@ -1622,7 +1579,6 @@ Immortal to do something. This command is usally employed on problem
 players that will not comply to Immortal request.
 #
 "TRANSFER"
-
 Type:   Moves player/mobiles
 Level:  Immortals Only!
 Syntax: use as directed below
@@ -1649,7 +1605,6 @@ See also: SELL, PAWN
 with prices.
 #
 "GOTO"
-
 Type:   Lets you go to any room/creature/player in game w/ exception
 Level:  Immortals Only!
 Syntax: go <rnum/player/mobile>
@@ -1701,7 +1656,6 @@ fighting.
 See also: SCORE, ATTRIBUTES
 #
 "DODGE"
- 
 Type:   warrior/thief/paladin/ranger
 Level:  4/7/8/8
 Syntax: None, it works automatically in battle.
@@ -1713,7 +1667,6 @@ dexterity.
 See also: ATTRIBUTES, DEXTERITY
 #
 "BERSERK"
-
 Type:   warrior
 Level:  6
 Mana:   10
@@ -1744,8 +1697,8 @@ variety of situations.
 maximum of 20, and they are stored WHEN YOU RENT.
 
 For example:
-alias km kill monster
-alias gc get all corpse
+  alias km kill monster
+  alias gc get all corpse
  
   For then on, when you type km it will execute the command kill
 monster, and gc will execute the command get all corpse... kind of
@@ -1753,8 +1706,8 @@ like macros.
  
    To remove an alias just type unalias (alias).
 For example:
-unalias km
-unalias gc
+  unalias km
+  unalias gc
 
   will get rid of the two aliases listed above, making room for more
 (since you can only have a maximum of 20).
@@ -1765,7 +1718,6 @@ unalias gc
           will be given for misaliases.
 #
 "PUSH"
-
 Type:   warrior/paladin
 Level:  5/5
 Move:   10
@@ -1801,7 +1753,6 @@ example: Stone, bag, tulip and other small items you can wear.
 See also: GRAB, RESTRICTIONS, LEVELS, IDENTIFY
 #
 "DISARM"
-
 Type:   warrior/thief/paladin/ranger
 Level:  10/15/10/15
 Move:   10
@@ -1815,7 +1766,6 @@ level, and your dexterity.
        you are succesful or not.
 #
 "TRACK"
-
 Type:   warrior/thief/paladin/ranger
 Level:  15/10/15/10
 Syntax: track <target>
@@ -1831,7 +1781,6 @@ Your ability to track is also affected by weather.
 See also: MINOR TRACK, MAJOR TRACK
 #
 "MINOR TRACK"
-
 Type:   mage/druid
 Level:  17/18
 Syntax: cas 'minor tr' <target>
@@ -1846,7 +1795,6 @@ See also: TRACK
           MAJOR TRACK
 #
 "MAJOR TRACK"
-
 Type:   mage/druid
 Level:  37/38
 Syntax: cas 'major tr' <target>
@@ -1963,7 +1911,6 @@ Usage: notch <missile> after wielding the bow or other range weapon type.
 See also: ARCHERY, THROW
 #
 "THROW"
-
 Class:  thief
 Level:  9
 Syntax: throw <throw object> <target>
@@ -2116,7 +2063,6 @@ See also: PRACTICE, GAIN, ATTRIBUTES, RESTRCITIONS, LEVELS,
                    CAST, SPELLS, RULES, ATTACKS
 #
 "SHIFT"
-
 Class:    shapeshifter
 Level:    8
 Mana:     20+10/hr
@@ -2150,7 +2096,6 @@ See also: PRACTICE, GAIN, RESTRICTIONS, RULES, ATTRIBUTES,
                    SPELLS, CAST, ATTACKS
 #
 "BRAINSTORM"
-
 Class:  psionist
 Level:  40
 Mana:   50
@@ -2165,7 +2110,6 @@ See also: AREA AFFECT
           MINDBLAST, COMBUST, THOUGHT THROW, CONSTRICT
 #
 "BLAST" "MINDBLAST"
-
 Class:  psionist
 Level:  30
 Mana:   25
@@ -2177,13 +2121,12 @@ ability to project devastating psychic power enables him to literally
 blow an opponents head apart.
 
 *note* The effects of mindblast are said to include a mental paralysis
-       of the victim.  The paralysis can be lifted only through time,
-       or the curative powers of a healing spell.
+of the victim.  The paralysis can be lifted only through time, or the
+curative powers of a healing spell.
 
 See also: BRAINSTORM, COMBUST, THOUGHT THROW, CONSTRICT
 #
 "COMBUST" "SPONTANEOUS COMBUSTION"
-
 Class:  psionist
 Level:  20
 Mana:   20
@@ -2197,7 +2140,6 @@ flames.
 See also: BRAINSTORM, MINDBLAST, THOUGHT THROW, CONSTRICT
 #
 "THOUGHT THROW"
-
 Class:  psionist
 Level:  10
 Mana:   15
@@ -2211,7 +2153,6 @@ wall or some other obstruction in the room.
 See also: BRAINSTORM, MINDBLAST, COMBUST, CONSTRICT
 #
 "CONSTRICT"
-
 Class:  psionist
 Level:  1
 Mana:   10
@@ -2224,7 +2165,6 @@ throat, cutting off their air and strangling them.
 See also: BRAINSTORM, MINDBLAST, COMBUST, THOUGHT THROW
 #
 "DRAIN MANA"
-
 Class:  psionist
 Level:  23
 Mana:   0
@@ -2235,7 +2175,6 @@ energy. The psionist will receive part of the drained mana for
 himself, based on his level and the level of the victim.
 #
 "HYPNOSIS"
-
 Class:  psionist
 Level:  5
 Mana:   25
@@ -2253,7 +2192,6 @@ See also: CHARM
           GROUP
 #
 "LEVITATE"
-
 Class:  psionist
 Level:  6
 Mana:   5+1/hr
@@ -2265,7 +2203,6 @@ levitate himself and others above the ground.
 See also: FLY
 #
 "MEDITATE MEDITATION"
-
 Class:  psionist
 Level:  9
 Mana:   0
@@ -2276,7 +2213,6 @@ world around him. While in this meditative state, the Psionist will
 regenerate his powers back more quickly.
 #
 "SCRY"
-
 Class:  psionist
 Level:  7
 Mana:   20
@@ -2287,7 +2223,6 @@ mind of a person who is far distant and look through his eyes as if he
 were there himself.
 #
 "ADRENALIZE"
-
 Class:  psionist
 Level:  22
 Mana:   15+4/hr
@@ -2300,7 +2235,6 @@ adrenalin puts the target in a frenzy causing them to fight fiercly.
 See also: STRENGTH, TOHIT, DAMAGE
 #
 "LESSER GATEWAY"
-
 Class:  psionist
 Level:  8
 Mana:   100
@@ -2323,7 +2257,6 @@ leads.
 See also: GREATER GATEWAY
 #
 "GREATER GATEWAY"
-
 Class:  psionist
 Level:  28
 Mana:   120
@@ -2341,7 +2274,6 @@ utilize the gateway.
 See also: LESSER GATEWAY
 #
 "VANISH"
-
 Class:  psionist
 Level:  1
 Mana:   5+1/hr
@@ -2352,7 +2284,6 @@ skills, Vanish, sets up a mental block in the minds of those around
 him, causing the Psionist to vanish from sight.
 #
 "CANIBALIZE"
-
 Class:  psionist
 Level:  17
 Mana:   0
@@ -2363,7 +2294,6 @@ reserves he has to augment his mental skills. In a time of need it
 could be either your savior or your death.
 #
 "PHANTASMAL KILLER" 
-
 Class:  psionist
 Level:  13
 Mana:   25
@@ -2377,7 +2307,6 @@ aparition to fight for the summoner.
 See also: GROUP, ORDER
 #
 "GREAT SIGHT"
-
 Class:  psionist
 Level:  12
 Mana:   10+5/hr
@@ -2393,7 +2322,6 @@ See also: TRUE SIGHT, DETECT INVISIBLE, SENSE LIFE, SENSE AURA,
                  INFRAVISION
 #
 "SPELLSHIELD"
-
 Class:  psionist
 Level:  18
 Mana:   50
@@ -2404,7 +2332,6 @@ skill, deflecting fire, cold, and many other forms of attacks. The
 shield is lost if the Psionist moves.
 #
 "HRESCUE"
-
 Class:  paladin
 Level:  8
 Move:   10
@@ -2421,7 +2348,6 @@ See also: RESCUE
           ALIGNMENT
 #
 "BLESSING"
-
 Class:  paladin
 Level:  30
 Mana :  level
@@ -2438,7 +2364,6 @@ skills that a paladin has.
 See also: ALIGNMENT
 #
 "LAY HANDS" 
-
 Class:  paladin
 Level:  40
 Mana:   35
@@ -2453,7 +2378,6 @@ nature.
 See also: ALIGNMENT
 #
 "WARCRY"
-
 Class:  paladin
 Level:  5
 Mana:   5
@@ -2493,7 +2417,6 @@ See also: PRACTICE, GAIN, ATTRIBUTES, RESTRICTIONS, RULES,
                    LEVELS, CAST, SPELLS, ATTACKS
 #
 "RATION"
-
 Class:  ranger
 Level:  2
 Mana:   10
@@ -2508,7 +2431,6 @@ Despite their best intentions, this food will occasionally spoil.
 See also: EAT, TASTE
 #
 "ARCHERY"
-
 Class:  ranger
 Level:  10
 Syntax: fire <victim>
@@ -2521,7 +2443,6 @@ enjoys being showered with lethal missiles and will charge the source.
 See also: NOTCH, THROW
 #
 "BEFRIEND"
-
 Class:  druid/ranger
 Level:  2/3
 Mana:   15
@@ -2535,7 +2456,6 @@ animals do not like to be taken out on adventures and they will bite
 if provoked.
 #
 "THRUST"
-
 Class:  ranger
 Level:  1
 Syntax: thrust <victim>
@@ -2548,7 +2468,6 @@ Perhaps this is why the other fighters haven't adopted this method of
 attack.
 #
 "BREW"
-
 Type:   druid
 Level:  0
 Mana:   10
@@ -2591,7 +2510,6 @@ heal            little is known of this mysterious reagent, except that
 See also: BREW
 #
 "TAN"
-
 Class:  druid/ranger
 Level:  21/5
 Mana:   15
@@ -2718,7 +2636,6 @@ BUY anything which you wish to sell. Just type sell <object>.
 See also: SHOP, SELL, VALUE, BANK
 #
 "CSOCKET"
-
 Type:   Used to cut the links of players and kick them off the game
 Level:  Immortals Only!
 Syntax: cscoket <number of player>
@@ -2731,7 +2648,6 @@ number is the players socket. To cut the players link type csocket
 See also: USERS, LINK, CHOMP, PURGE, FORCE
 #
 "ZRESET"
-
 Type:   Used to restart and existing zone with all of its mobs/objs
 Level:  Immortals Only!
 Syntax: zreset <zone number>
@@ -2742,7 +2658,6 @@ that number obviously is the number of that particular zone.  Type
 zreset <zone number> to restart that zone.
 #
 "EXP"
-
 Type:   Used in reimbursing players experience points
 Level:  Immortals Only!
 Syntax: exp <player> [amt of exps]
@@ -2761,7 +2676,6 @@ fix your armor and weapons for a fee. be warned that the Repair is not
 as reliable as the Super Repair Guy!
 #
 "RSAVE"
-
 Type:    Saves a block of rooms you are editing
 Level:   Immortals Only!
 Syntax:  rsave <beginning room number of block> <end room number of block>
@@ -2773,7 +2687,6 @@ Syntax:  rsave <beginning room number of block> <end room number of block>
 See also: REDIT, RLOAD, ROOMTELEPORT, ROOMFLAGS, ROOMSECTOR, INSTAZONE
 #
 "RLOAD"
-
 Type:   Loads a block rooms you have RSAVED
 Level:  Immortals Only!
 Syntax: rload <beginning room number of block> <end room number of block>
@@ -2787,7 +2700,6 @@ after crash/reboots and must rload them to access them.
 See also: REDIT, RLOAD, ROOMTELEPORT, ROOMSECTOR, ROOMFLAGS, INSTAZONE
 #
 "INSTAZONE"
-
 Type:   Used to create the actual zone file for the area your are working on.
 Level:  Immortals Only!
 Syntax: instazone <begin room number> <end room number>
@@ -2811,7 +2723,6 @@ prohibited in pc populated areas ie.... Migaard.
 See also: RULES, CAST, SPELLS
 #
 "DOORBASH"
-
 Type:   warrior/paladin
 Level:  8/12
 Move:   10
@@ -2823,7 +2734,6 @@ Be warned that a failed attempt will temporarily stun the player.
 See also: STRENGTH
 #
 "FREEZE"
-
 Type:   holds a problem player in place!
 Level:  Immortals Only!
 Syntax: freeze <player>
@@ -2897,12 +2807,11 @@ after you die.  This way the gods can keep an eye out for suicide
 characters.
 #
 "SHOW"
-
-  Type:   used to display the vnums of mobs, objs, and zones
-  Level:  Immortals Only!
-  Syntax: show m <mob keyword>, show o <obj keyword>, show zones
-          show o <zone number to see all the objs for a certain zone>
-          show m <zone number to see all the mobs for a certain zone>
+Type:   used to display the vnums of mobs, objs, and zones
+Level:  Immortals Only!
+Syntax: show m <mob keyword>, show o <obj keyword>, show zones
+        show o <zone number to see all the objs for a certain zone>
+        show m <zone number to see all the mobs for a certain zone>
 #
 "ATTACKS"
 
@@ -2962,18 +2871,21 @@ implemented channels, more may be coming later:
    clan      Private to your can if you're in one.
 
 - To toggle whether or not you hear a channel just type the name of
-  the channel.
+the channel.
+
 - To use the channel type the name of the channel followed by your
-  message.
+message.
+
 - To get a list of all channels and whether or not your listening to each
-  of them, type "channels"
+of them, type "channels"
+
 - To find out who's listening to a give channel, type the channel name
-  followed by who, for ex, "auction who"
+followed by who, for ex, "auction who"
+
 - To disable or enable all mortal channels at the same time, you can
-  use the "deafen" command.
+use the "deafen" command.
 #
 "BURNING HANDS"
-
 Type:   mage
 Level:  10
 Mana:   15
@@ -2986,7 +2898,6 @@ the victim with the summoned flames eminating from his hands.
 See also: FIRE WIND, FLAMESTRIKE, FIREBALL, LAVA STORM
 #
 "FIRE WIND"
-
 Type:   mage
 Level:  20
 Mana:   15
@@ -2999,7 +2910,6 @@ victim in searing fire.
 See also: BURNING HANDS, FLAMESTRIKE, FIREBALL, LAVA STORM
 #
 "FLAMESTRIKE"
-
 Type:   mage
 Level:  30
 Mana:   15
@@ -3012,7 +2922,6 @@ flames.
 See also: BURNING HANDS, FIRE WIND, FIREBALL, LAVA STORM
 #
 "FIREBALL"
-
 Type:   mage
 Level:  40
 Mana:   15
@@ -3025,7 +2934,6 @@ creating a great mass of flames to be hurled at the victim.
 See also: BURNING HANDS, FIRE WIND, FLAMESTRIKE, LAVA STORM
 #
 "LAVA STORM"
-
 Type:   mage
 Level:  50
 Mana:   30
@@ -3038,7 +2946,6 @@ the room not grouped with the caster.
 See also: AREA AFFECT, BURNING HANDS, FIRE WIND, FLAMESTRIKE, FIREBALL
 #
 "SHOCKING GRASP"
-
 Type:   mage
 Level:  2
 Mana:   15
@@ -3051,7 +2958,6 @@ an electrical shock to the victim.
 See also: ELECTROCUTE, ELECTRIC FIRE, CHAIN ELECTROCUTION
 #
 "ELECTROCUTE"
-
 Type:   mage
 Level:  13
 Mana:   15
@@ -3064,7 +2970,6 @@ victim, electrocuting them.
 See also: SHOCKING GRASP, ELECTRIC FIRE, CHAIN ELECTROCUTION
 #
 "ELECTRIC FIRE"
-
 Type:   mage
 Level:  21
 Mana:   15
@@ -3077,7 +2982,6 @@ electrical fire, shocking and burning them.
 See also: SHOCKING GRASP, ELECTROCUTE, CHAIN ELECTROCUTION
 #
 "CHAIN ELECTROCUTION"
-
 Type:   mage
 Level:  31
 Mana:   30
@@ -3090,7 +2994,6 @@ everyone in the room not grouped with the caster.
 See also: AREA AFFECT, SHOCKING GRASP, ELECTROCUTE, ELECTRIC FIRE
 #
 "CHILL TOUCH"
-
 Type:   mage
 Level:  1
 Mana:   15
@@ -3106,7 +3009,6 @@ victim.
 See also: FROST CLOUD, ICE STORM, WEAKNESS
 #
 "FROST CLOUD"
-
 Type:   mage
 Level:  9
 Mana:   15
@@ -3122,7 +3024,6 @@ and frost.
 See also: CHILL TOUCH, ICE STORM, WEAKNESS
 #
 "ICE STORM"
-
 Type:   mage
 Level:  19
 Mana:   30
@@ -3139,7 +3040,6 @@ See also: AREA AFFECT
           CHILL TOUCH, FROST CLOUD, WEAKNESS
 #
 "ACID BLAST"
-
 Type:   mage
 Level:  11
 Mana:   15
@@ -3157,7 +3057,6 @@ See also: ACID RAIN
           EQUIPMENT, REPAIR
 #
 "ACID RAIN"
-
 Type:   mage
 Level:  41
 Mana:   30
@@ -3174,7 +3073,6 @@ See also: AREA AFFECT, EQUIPMENT, REPAIR
           ACID BLAST
 #
 "ENERGY DRAIN"
-
 Type:   mage
 Level:  15
 Mana:   15
@@ -3190,7 +3088,6 @@ literally draining their energy away.
 See also: VAMPYRIC TOUCH
 #
 "VAMPYRIC TOUCH"
-
 Type:   mage
 Level:  45
 Mana:   15
@@ -3208,7 +3105,6 @@ See also: ENERGY DRAIN
           ALIGNMENT
 #
 "POISON"
-
 Type:     cleric
 Level:    9
 Mana:     15
@@ -3227,7 +3123,6 @@ See also: POISON GAS, DETECT POISON, REMOVE POISON, PARALYZE,
           STRENGTH
 #
 "POISON GAS"
-
 Type:     cleric
 Level:    45
 Mana:     30
@@ -3245,7 +3140,6 @@ See also: AREA AFFECT, STRENGTH
           POISON, DETECT POISON, REMOVE POISON, PARALYZE,
 #
 "HARMFUL TOUCH"
-
 Type:   cleric
 Level:  5
 Mana:   15
@@ -3258,7 +3152,6 @@ victim, having dire consequences on it.
 See also: WITHER, RUPTURE, IMPLODE, DISINTEGRATE
 #
 "WITHER"
-
 Type:   cleric
 Level:  15
 Mana:   20
@@ -3271,7 +3164,6 @@ victims body, which can result in an agonizing death.
 See also: HARMFUL TOUCH, RUPTURE, IMPLODE, DISINTEGRATE
 #
 "RUPTURE"
-
 Type:   cleric
 Level:  25
 Mana:   30
@@ -3284,7 +3176,6 @@ them to literally explode.
 See also: HARMFUL TOUCH, WITHER, IMPLODE, DISINTEGRATE
 #
 "IMPLODE"
-
 Type:   cleric
 Level:  35
 Mana:   40
@@ -3297,7 +3188,6 @@ crush the life out of the victim.
 See also: HARMFUL TOUCH, WITHER, RUPTURE, DISINTEGRATE
 #
 "DISINTEGRATE"
-
 Type:   cleric
 Level:  45
 Mana:   50
@@ -3310,7 +3200,6 @@ victims molecules apart.
 See also: HARMFUL TOUCH, WITHER, RUPTURE, IMPLODE
 #
 "WIND STORM"
-
 Type:   druid
 Level:  10
 Mana:   15
@@ -3324,7 +3213,6 @@ See also: AREA AFFECT
           GEYSER, EARTHQUAKE, CREEPING DOOM, CALL LIGHTNING
 #
 "GEYSER"
-
 Type:   druid
 Level:  20
 Mana:   30
@@ -3339,7 +3227,6 @@ See also: AREA AFFECT
           WIND STORM, EARTHQUAKE, CREEPING DOOM, CALL LIGHTNING
 #
 "EARTHQUAKE"
-
 Type:   druid
 Level:  30
 Mana:   30
@@ -3354,7 +3241,6 @@ See also: AREA AFFECT
           WIND STORM, GEYSER, CREEPING DOOM, CALL LIGHTNING
 #
 "CREEPING DOOM"
-
 Type:   druid
 Level:  40
 Mana:   30
@@ -3373,7 +3259,6 @@ See also: AREA AFFECT
           WIND STORM, GEYSER, EARTHQUAKE, CALL LIGHTNING
 #
 "CALL LIGHTNING"
-
 Type:   druid
 Level:  15
 Mana:   15
@@ -3389,7 +3274,6 @@ forces, directing all its fury at a single victim.
 See also: WIND STORM, GEYSER, EARTHQUAKE, CONTROL WEATHER, SUNRAY
 #
 "ARMOR"
-
 Type:     cleric/paladin
 Level:    2/4
 Mana:     2+2/hr
@@ -3402,7 +3286,6 @@ proportional to the level of the caster.
 See Also: AC, GROUP ARMOR
 #
 "GROUP ARMOR"
-
 Type:     cleric
 Level:    47
 Mana:     50
@@ -3427,7 +3310,6 @@ of landing in a fatal location.  It can also be used as a combat spell
 to teleport your attacker or yourself away.
 #
 "BLESS"
-
 Type:     cleric/paladin
 Level:    13/15
 Mana:     2+1/hr
@@ -3441,7 +3323,6 @@ See also: SAVING THROWS
           CURSE
 #
 "BLINDNESS"
-
 Type:     cleric
 Level:    4
 Mana:     10+1/hr
@@ -3456,7 +3337,6 @@ See Also: CURE BLIND
           TOHIT
 #
 "CHARM"
-
 Type:   mage
 Level:  5
 Mana:   15+(1/10 lvls of victim)/hr
@@ -3472,7 +3352,6 @@ the caster can pay the mana.
 See also: GROUP, ORDER
 #
 "CLONE"
-
 Type:   mage
 Level:  35
 Mana:   20
@@ -3489,7 +3368,6 @@ health may cast it.  Even then, it will permanently reduce the casters
 stamina every time it is cast.
 #
 "CONTROL WEATHER"
-
 Type:   druid
 Level:  25
 Mana:   20
@@ -3501,7 +3379,6 @@ that which is specified by the caster. ie: cast 'control' worse
 See also: CALL LIGHTNING, SUNRAY
 #
 "CREATE FOOD"
-
 Type:   cleric
 Level:  8
 Mana:   5
@@ -3514,7 +3391,6 @@ the level of the caster.
 See also: CREATE WATER, GOODBERRY
 #
 "CREATE WATER"
-
 Type:   cleric/druid
 Level:  7/8
 Mana:   5
@@ -3526,7 +3402,6 @@ best to be found anywhere.
 See also: CREATE FOOD, GOODBERRY
 #
 "CURE BLIND"
-
 Type:   cleric/paladin
 Level:  4/14
 Mana:   5
@@ -3538,7 +3413,6 @@ cannot remove blindness caused as an affect by equipped items.
 See also: BLINDNESS
 #
 "CURE CRITIC"
-
 Type:   cleric/paladin
 Level:  20/30
 Mana:   25
@@ -3550,7 +3424,6 @@ See Also: CURE LIGHT, CURE SERIOUS, HEAL, EMPATHIC HEAL, LAY HANDS,
                  HP, GROUP CURE LIGHT
 #
 "CURE SERIOUS"
-
 Type:   cleric/paladin
 Level:  10/20
 Mana:   13
@@ -3562,7 +3435,6 @@ See Also: CURE LIGHT, CURE CRITIC, HEAL, EMPATHIC HEAL, LAY HANDS,
                  HP, GROUP CURE LIGHT
 #
 "CURE LIGHT"
-
 Type:   cleric/paladin
 Level:  1/10
 Mana:   5
@@ -3574,7 +3446,6 @@ See Also: CURE SERIOUS, CURE CRITIC, HEAL, EMPATHIC HEAL, LAY HANDS,
                  HP, GROUP CURE LIGHT
 #
 "GROUP CURE LIGHT"
-
 Type:   cleric
 Level:  46
 Mana:   30
@@ -3587,7 +3458,6 @@ See Also: CURE LIGHT, CURE SERIOUS, CURE CRITIC, HEAL, EMPATHIC HEAL,
                  LAY HANDS, HP
 #
 "CURSE"
-
 Type:     cleric
 Level:    14
 Mana:     10+1/hr
@@ -3601,7 +3471,6 @@ See also: REMOVE CURSE, BLESS
           SAVING THROWS 
 #
 "REMOVE CURSE"
-
 Type:   cleric
 Level:  14
 Mana:   10
@@ -3614,7 +3483,6 @@ the room.
 See also: CURSE, BLESS
 #
 "DETECT INVISIBILITY"
-
 Type:     mage/shapeshifter
 Level:    6/6
 Mana:     3+1/hr
@@ -3626,7 +3494,6 @@ See also: INFRAVISION, TRUE SIGHT, GROUP DETECT INVISIBILITY,
                  GROUP SIGHT, SENSE LIFE, SENSE AURA
 #
 "GROUP DETECT INVISIBILITY"
-
 Type:     mage
 Level:    48
 Mana:     50
@@ -3640,7 +3507,6 @@ See also: INFRAVISION, DETECT INVISIBILITY, TRUE SIGHT, GROUP SIGHT
                  SENSE LIFE, SENSE AURA
 #
 "DETECT POISON"
-
 Type:   cleric
 Level:  9
 Mana:   10
@@ -3656,7 +3522,6 @@ See also: POISON, REMOVE POISON
           TASTE, SIP
 #
 "ENCHANT WEAPON"
-
 Type:     mage
 Level:    16
 Mana:     100
@@ -3686,7 +3551,6 @@ The enchantment will modify the weapon as:
 See also: TOHIT, DAMAGE, IDENTIFY
 #
 "HEAL"
-
 Type:   cleric
 Level:  30
 Mana:   50
@@ -3702,7 +3566,6 @@ See Also: CURE LIGHT, CURE SERIOUS, CURE CRITIC, EMPATHIC HEAL,
           LAY HANDS
 #
 "REGENERATE"
-
 Type:   cleric
 Level:  25
 Mana:   50+15/hr
@@ -3717,7 +3580,6 @@ See also: CURE LIGHT, CURE SERIOUS, CURE CRITIC, EMPATHIC HEAL,
           LAY HANDS
 #
 "EMPATHIC HEAL"
-
 Type:   cleric
 Level:  40
 Mana:   50
@@ -3737,7 +3599,6 @@ See Also: CURE LIGHT, CURE SERIOUS, CURE CRITIC, HEAL,
           LAY HANDS
 #
 "INVISIBILITY"
-
 Type:     mage
 Level:    6
 Mana:     3+1/hr
@@ -3751,7 +3612,6 @@ who are unable to detect invisibility.
 See Also: DETECT INVISIBILITY, GROUP INVISIBLE
 #
 "GROUP INVISIBILITY"
-
 Type:     mage
 Level:    48
 Mana:     50
@@ -3767,7 +3627,6 @@ the room who is grouped with the caster.
 See Also: DETECT INVISIBILITY, INVISIBLE
 #
 "LOCATE OBJECT"
-
 Type:   cleric
 Level:  36
 Mana:   20
@@ -3785,7 +3644,6 @@ level.
 See also: INFRAVISION, DETECT INVISIBILITY, TRUE SIGHT
 #
 "SANCTUARY"
-
 Type:     cleric
 Level:    41
 Mana:     30+10/hr
@@ -3799,7 +3657,6 @@ equipment.
 See Also: DAMAGE, EQUIPMENT, REPAIR
 #
 "FIRESHIELD"
-
 Type:     mage
 Level:    35
 Mana:     20+10/hr
@@ -3813,7 +3670,6 @@ combat.
 See Also: DAMAGE, EQUIPMENT, REPAIR
 #
 "SLEEP"
-
 Type:     mage/psionist
 Level:    4/4
 Mana:     15
@@ -3826,7 +3682,6 @@ A person who is affected by sleep can only be awakened if attacked.
 See also: SAVING THROWS
 #
 "STRENGTH SPELL"  "SPELL STRENGTH"
-
 Type:     cleric
 Level:    18
 Mana:     2+1/hr
@@ -3839,7 +3694,6 @@ See also: WEAKNESS
           STRENGTH
 #
 "WORD OF RECALL"
-
 Type:   cleric/paladin
 Level:  17/34
 Mana:   20
@@ -3851,7 +3705,6 @@ last rented or quit from the game.
 See Also: RECALL, GROUP RECALL, SUCCOR
 #
 "GROUP RECALL"
-
 Type:   cleric
 Level:  49
 Mana:   50
@@ -3864,7 +3717,6 @@ room who is grouped with the caster.
 See Also: RECALL, WORD OF RECALL, SUCCOR
 #
 "REMOVE POISON"
-
 Type:   cleric/paladin
 Level:  9/19
 Mana    10
@@ -3877,7 +3729,6 @@ player in the room.
 See Also: POISON, DETECT POISON
 #
 "SENSE LIFE"
-
 Type:     cleric
 Level:    12
 Mana:     3+1/hr
@@ -3901,7 +3752,6 @@ See also: RECITE, SCROLLS, SHOPS, INVENTORY
           KNOWLEDGE
 #
 "INFRAVISION"
-
 Type:     mage/druid/ranger/shapeshifter
 Level:    1/1/1/1
 Mana:     3+1/hr
@@ -3914,7 +3764,6 @@ heat may cause temporary blindness in infravision affected creatures.
 See also: DETECT INVISIBILITY, TRUE SIGHT, SENSE LIFE
 #
 "WEAKNESS"
-
 Type:     cleric
 Level:    18
 Mana:     10+1/hr
@@ -3928,7 +3777,6 @@ level of the caster.
 See also: STRENGTH, DAMAGE 
 #
 "DISPEL MAGIC"
-
 Type:   mage
 Level:  26
 Mana:   20
@@ -3942,7 +3790,6 @@ the same affects.
        and will likely result in a fight.
 #
 "KNOCK"
- 
 Type:   mage
 Level:  22
 Mana:   10
@@ -3954,7 +3801,6 @@ object to become unlocked.
 See also: PICK
 #
 "SENSE AURA"
- 
 Type:   cleric
 Level:  1
 Mana:   3+1/hr
@@ -3969,7 +3815,6 @@ See also: ALIGNMENT
           ENCHANT WEAPON
 #
 "ANIMATE DEAD"
-
 Type:   cleric
 Level:  11
 Mana:   10
@@ -3983,7 +3828,6 @@ See also: GROUP, ORDER
           POSSESSION
 #
 "POSSESSION"
-
 Type:   cleric
 Level:  31
 Mana:   40
@@ -4002,7 +3846,6 @@ See also: GROUP, ORDER
           ANIMATE DEAD
 #
 "PARALYZE"
-
 Type:     cleric
 Level:    16
 Mana:     15
@@ -4017,7 +3860,6 @@ paralyzed subject.
 See also: REMOVE PARALYSIS
 #
 "REMOVE PARALYSIS"
-
 Type:   cleric
 Level:  16/20
 Mana:   10
@@ -4031,7 +3873,6 @@ Syntax: cas 'remove para' <target>
 See Also: PARALYSIS
 #
 "FEAR"
- 
 Type:   mage/psionist
 Level:  5/2
 Mana:   15
@@ -4045,7 +3886,6 @@ afraid of you and fleeing from the area.
 See Also: TURN
 #
 "TURN"
-
 Type:   cleric
 Level:  11
 Mana:   15
@@ -4059,7 +3899,6 @@ from the area.
 See also: FEAR
 #
 "WATERBREATH"
- 
 Type:     mage/druid
 Level:    23/23
 Mana:     3+1/hr
@@ -4071,7 +3910,6 @@ a limited amount of time.
 See Also: GROUP WATERBREATH
 #
 "GROUP WATERBREATH"
- 
 Type:     mage/druid
 Level:    49/50
 Mana:     50
@@ -4085,7 +3923,6 @@ who is grouped with the caster.
 See Also: WATERBREATH
 #
 "FLY"
-
 Type:     mage
 Level:    7
 Mana:     3+2/hr
@@ -4098,7 +3935,6 @@ See also: GROUP FLY
           MOVEMENT
 #
 "GROUP FLY"
- 
 Type:     mage
 Level:    47
 Mana:     50
@@ -4113,7 +3949,6 @@ See also: FLY
           GROUP SPELLS
 #
 "SHIELD"
-
 Type:     mage
 Level:    3
 Mana:     3+1/hr
@@ -4126,7 +3961,6 @@ caster.
 See also: AC, ATTRIBUTES
 #
 "MONSUM"
-
 Type:     mage
 Level:    5
 Mana:     20
@@ -4150,7 +3984,6 @@ maintains charm (see LEECH).
 See also: GROUP, ORDER
 #
 "ANSUM"
-
 Type:     druid
 Level:    5
 Mana:     25
@@ -4174,7 +4007,6 @@ maintains charm (see LEECH).
 See also: GROUP, ORDER
 #
 "REFRESH"
-
 Type:   cleric
 Level:  19
 Mana:   10
@@ -4187,7 +4019,6 @@ the caster.
 See also: MOVEMENT
 #
 "SUCCOR"
-
 Type:   cleric
 Level:  29
 Mana:   20   
@@ -4199,7 +4030,6 @@ return to the users home room.
 See also: RECALL, WORD OF RECALL, GROUP RECALL
 #
 "CREATE LIGHT"
-
 Type:   mage/cleric
 Level:  6/6
 Mana:   5
@@ -4210,7 +4040,6 @@ Syntax: cast 'create light'
 See Also: MINOR CREATION, MOONBEAM
 #
 "CALM"
-
 Type:   druid/ranger
 Level:  1/3
 Mana:   15
@@ -4221,7 +4050,6 @@ However, this spell will fail to calm those creatures which are
 hostile to everything.
 #
 "STONE SKIN"
-
 Type:     mage
 Level:    25
 Mana:     10+4/hr
@@ -4236,7 +4064,6 @@ See also: AC, RESISTANCES
           PETRIFY
 #
 "PETRIFY"
-
 Type:     druid/ranger
 Level:    26/31
 Mana:     10+4/hr
@@ -4251,7 +4078,6 @@ See also: AC, RESISTANCES
           STONE SKIN
 #
 "CONJURE ELEMENTAL"
-
 Type:   mage/druid
 Level:  12/24
 Mana:   20
@@ -4275,7 +4101,6 @@ to the level of the caster.
 See also: GROUP, ORDER
 #
 "TRUE SIGHT"
-
 Type:     cleric/druid
 Level:    24/24
 Mana:     5+2/hr
@@ -4289,7 +4114,6 @@ See also: INFRAVISION, DETECT INVISIBILITY, SENSE LIFE, SENSE AURA,
                  GROUP SIGHT, GROUP DETECT INVISIBILITY
 #
 "GROUP SIGHT"
-
 Type:     cleric
 Level:    48
 Mana:     50
@@ -4306,7 +4130,6 @@ See also: INFRAVISION, DETECT INVISIBILITY, TRUE SIGHT, SENSE LIFE,
                  SENSE AURA, GROUP DETECT INVISIBILITY
 #
 "MINOR CREATION"
-
 Type:   mage
 Level:  18
 Mana:   20
@@ -4319,7 +4142,6 @@ barrel, food.
 See Also: CREATE LIGHT, CREATE FOOD, CREATE WATER, GOODBERRY, MOONBEAM
 #
 "FAERIE FIRE"
-
 Type:     druid/ranger
 Level:    14/19
 Mana:     15
@@ -4333,7 +4155,6 @@ proportional to the level of the caster.
 See also: AC, ATTRIBUTES
 #
 "FAERIE FOG"
-
 Type:   druid/ranger
 Level:  16/21
 Mana:   30
@@ -4349,7 +4170,6 @@ them. Invisible creatures are also considered hidden.
 See also: AREAAFFECT
 #
 "POLYMORPH"
-
 Type:     mage
 Level:    8
 Mana:     30
@@ -4386,7 +4206,6 @@ See also: AREAAFFECT
           TREE
 #
 "TREE"
-
 Type:     druid
 Level:    8
 Mana:     30
@@ -4403,7 +4222,6 @@ the tree is determined by the hit points and level of the druid.
 See also: POLYMORPH
 #
 "ASTRAL WALK"
-
 Type:   mage
 Level:  28
 Mana:   100
@@ -4424,7 +4242,6 @@ See also: RULES
           NATURE WALK
 #
 "NATURE WALK"
-
 Type:   druid
 Level:  28
 Mana:   100
@@ -4448,7 +4265,6 @@ See also: RULES
           ASTRAL WALK
 #
 "RESURRECTION"
-
 Type:   cleric
 Level:  21
 Mana;   30
@@ -4485,7 +4301,6 @@ See also: REFRESH, CURE LIGHT
 
 #
 "WEB"
-
 Type:     druid/ranger
 Level:    11/16
 Mana:     15
@@ -4500,7 +4315,6 @@ immobilizing the victim.
 See also: MOVEMENT
 #
 "KNOWLEDGE"
-
 Type:   mage
 Level:  38
 Mana:   30
@@ -4512,7 +4326,6 @@ properties of objects.
 See also: IDENTIFY
 #
 "GOLEM"
-
 Type:   druid
 Level:  17
 Mana:   30
@@ -4530,7 +4343,6 @@ creation must be called upon and used.
 See also: GROUP, ORDER, EQUIPMENT
 #
 "RIDE"
-
 Type:   mage/cleric/warrior/thief/paladin/druid/psionist/ranger/shapeshifter
 Level:  22/22/17/17/17/7/22/12/22
 Syntax: mount <steed name> or dismount <steed name>
@@ -4544,7 +4356,6 @@ death traps.
 See also: MOUNT
 #
 "MOUNT"
-
 Type:   druid/ranger
 Level:  9/14
 Mana:   25
@@ -4556,7 +4367,6 @@ alignment. You will automatically be saddled in.
 See also: RIDE
 #
 "SUNRAY"
-
 Type:   druid
 Level:  4
 Mana:   15
@@ -4573,7 +4383,6 @@ enemies.
 See also: BLINDNESS, CONTROL WEATHER
 #
 "WINDWALK"
-
 Type:   druid
 Level:  7
 Mana:   10
@@ -4587,7 +4396,6 @@ certain time.
 See also: FLY
 #
 "MOONBEAM"
-
 Type:   druid
 Level:  6
 Mana:   5
@@ -4601,7 +4409,6 @@ lantern.  Since it requires moonlight, this can only be done at night.
 See also: CREATE LIGHT
 #
 "GOODBERRY"
-
 Type:   druid
 Level:  5
 Mana:   5
@@ -4616,7 +4423,6 @@ to offer their best berries.
 See also: CREATE FOOD
 #
 "THORN"
-
 Type:   druid
 Level:  1
 Mana:   15
@@ -4633,7 +4439,6 @@ used outside.
 See also: VINE, CREEPING DOOM
 #
 "VINE"
-
 Type:   druid
 Level:  8
 Mana:   15
@@ -4649,7 +4454,6 @@ opponent's ability to fight well by constraining their movements.
 See also: THORN, CREEPING DOOM
 #
 "CAMOUFLAGE"
-
 Type:     druid/ranger
 Level:    13/18
 Mana:     10+4/hr
@@ -4668,7 +4472,6 @@ humming objects have less effect on this ability then do glowing ones.
 See also: HIDE
 #
 "DISPEL"
-
 Type:   spell casters
 Level:  1
 Syntax: dispel <char | char spell>
@@ -4683,7 +4486,6 @@ must be in the same room.
 See also:  LEECH, ONGOING MANA
 #
 "LEECH"
-
 Type:   Casters
 Level:  1
 Syntax: leech
@@ -4706,7 +4508,6 @@ maintain the spell.
 See also:  LEECHES, DISPEL
 #
 "CIRCLE"
-
 Type:   thief
 Level:  26
 Move:   10
@@ -4726,7 +4527,6 @@ See also: BACKSTAB
           ATTRIBUTES, DEXTERITY
 #
 "DUAL WIELD"
-
 Type:   ranger/thief
 Level:  5/15
 Syntax: hold <weapon>
@@ -4745,7 +4545,6 @@ grab it.
 See also: ATTRIBUTES, DEXTERITY
 #
 "TRIP"
-
 Type:   thief
 Level:  9
 Move:   10
@@ -4759,7 +4558,6 @@ consequences.
 See also: BASH
 #
 "QUICK DRAW"
-
 Type:   thief
 Level:  18
 Syntax: quick <weapon>
@@ -4771,7 +4569,6 @@ unsuccessful, the character will be left weaponless for 2 rounds of
 combat.
 #
 "SEARCH"
-
 Type:   thief
 Level:  22
 Mana:   10
@@ -4784,7 +4581,6 @@ chances of success are much better if you search a specific direction
 or object than if you just search the whole room.
 #
 "DONATE"
-
 Syntax: donate <item name>
 
   Use this command to generously donate any items you wish. The items
@@ -4792,14 +4588,12 @@ will be taken automatically from your inventory and dropped off in the
 donation room of Midgaard regardless of your current location.
 #
 "^" "CARET"
-
 Syntax: ^<old_text>^<new_text>
 
   Use this if you made a typo in the last line you typed.  Similar to
 the unix usage of the caret.
 #
 "RETREAT"
-
 Type:   warrior
 Level:  3
 Move:   as per move
@@ -4812,7 +4606,6 @@ potentially lethal situation.
 See also: FLEE
 #
 "ILLUSIONARY SHROUD"
-
 Class:  psionist
 Level:  15
 Mana:   5+10/hr
@@ -4826,7 +4619,6 @@ appear to be in several places at once, confusing any attackers.
        the psionist. 
 #
 "JUDGE"
-
 Level:  54
 Syntax: judge <who> <guilty|notguilty|loser|noloser|thief|nothief|innocent>
 
@@ -4837,7 +4629,6 @@ Innocent will clear all the p-agression flags.
 
 #
 "TERRAIN"
-
 Syntax: terrain
 
   The terrain command provides information on whether the room you are
@@ -4847,7 +4638,6 @@ for determining if certain spells will work in the room (ie: druid
 wilderness spells).
 #
 "FIRE WARD"
-
 Class:  mage
 Level:  50
 Mana:   10+10/hr
@@ -4864,7 +4654,6 @@ See also: RESISTANCES
           COLD WARD, ELECTRIC WARD, ENERGY WARD, ACID WARD
 #
 "COLD WARD"
-
 Class:  mage
 Level:  19
 Mana:   10+10/hr
@@ -4881,7 +4670,6 @@ See also: RESISTANCES
           FIRE WARD, ELECTRIC WARD, ENERGY WARD, ACID WARD
 #
 "ELECTRIC WARD"
-
 Class:  mage
 Level:  31
 Mana:   10+10/hr
@@ -4898,7 +4686,6 @@ See also: RESISTANCES
           FIRE WARD, COLD WARD, ENERGY WARD, ACID WARD
 #
 "ENERGY WARD"
-
 Class:  mage
 Level:  11
 Mana:   10+10/hr
@@ -4915,7 +4702,6 @@ See also: RESISTANCES
           FIRE WARD, COLD WARD, ELECTRIC WARD, ACID WARD
 #
 "ACID WARD"
-
 Class:  mage
 Level:  41
 Mana:   10+10/hr
@@ -4932,7 +4718,6 @@ See also: RESISTANCES
           FIRE WARD, COLD WARD, ELECTRIC WARD, ENERGY WARD
 #
 "STONE FIST"
-
 Class:  mage
 Level:  20
 Mana:   10+10/hr
@@ -4951,7 +4736,6 @@ less by this spell then that of higher level monsters.
 See also: ATTRIBUTES
 #
 "FORM"
-
 Class:    shapeshifter
 Level:    3
 Mana:     5+5/hr
@@ -4970,7 +4754,6 @@ is shown as bare hand damage.
 See also: ATTRIBUTES
 #
 "CHAMELEON SKIN"
-
 Class:    shapeshifter
 Level:    10
 Mana:     5+5/hr
@@ -4986,7 +4769,6 @@ or inventory is particularly noticable or loud.
        fight.
 #
 "MELT"
-
 Class:    shapeshifter
 Level:    1
 Mana:     10
@@ -5003,7 +4785,6 @@ of doors and emerge on the other side.
        Movement is also very expensive in this state.
 #
 "COCOON"
-
 Class:    shapeshifter
 Level:    15
 Mana:     0
@@ -5043,7 +4824,6 @@ following criteria:
     b.  Under level 51 and more than 30 days idle
 #
 "BIND"
-
 Class:    shapeshifter
 Level:    20
 Mana:     5
@@ -5061,7 +4841,6 @@ attacks.
 See also: CONTRACT
 #
 "CONTRACT"
-
 Class:  shapeshifter
 Level:  25
 Mana:   5
@@ -5075,7 +4854,6 @@ constriction method employed by certain reptilian hunters in the wild.
 See also: BIND
 #
 "PLATE"
-
 Class:    shapeshifter
 Level:    5
 Mana:     5+5/hr
@@ -5092,13 +4870,12 @@ the shifter.
 See also: AC
 #
 "HEROLIST" "HERO"
-  
+
   Lists the top twenty Panceans based on accumulated experience.
 Members of this list are praised far and wide.  This is the stuff of
 which legends are made.
 #
 "WINGS"
-
 Class:    shapeshifter
 Level:    7
 Mana:     5+2/hr
@@ -5111,7 +4888,6 @@ wings out of their backs.
 See also: FLY
 #
 "GILLS"
-
 Class:    shapeshifter
 Level:    6
 Mana:     5+2/hr
@@ -5124,7 +4900,6 @@ gills in the sides of their neck.
 See also: WATERBREATH
 #
 "PRAYER"
-
 Class:    cleric/paladin
 Level:    1/1
 Mana:     0
@@ -5160,7 +4935,6 @@ Syntax:   motd
 way in.
 #
 "THOUGHT FORTRESS"
-
 Class: psionist
 Level: 20
 Mana: for caster: 5/30, for others: 10/40
@@ -5176,7 +4950,6 @@ See also: PSIONIC BLAST, DRAIN MANA, CONSTRICT, THOUGHT THROW
                  BRAINSTORM, COMBUST
 #
 "PARRY"
-
 Class: warrior
 Level: 10
 Syntax: automatic skill
@@ -5188,7 +4961,6 @@ the dexterity of the warrior and the strength and integrity of their
 shield. A shield is required for use of this skill.
 #
 "BOWYERY"
-
 Class: ranger
 Level: 26
 Syntax: craft <bow>
@@ -5207,7 +4979,6 @@ See also: FLETCHERY
           CRAFT
 #
 "FLETCHERY"
-
 Class: ranger
 Level: 16
 Syntax: craft <arrow>
@@ -5234,7 +5005,6 @@ See also: FLETCHERY
           BOWYERY
 #
 "CONSECRATE" "DESECRATE"
-
 Syntax: consecrate | desecrate
 Class:  cleric
 
@@ -5245,7 +5015,6 @@ either bless the current room or remove it's blessing.
 See also: LASTRITE
 #
 "LAST RITE" "LASTRITE"
-
 Syntax: lastrite <corpse>
 Class:  cleric
 
@@ -5309,7 +5078,6 @@ IMMORTALS:  The page answer command is used to aknowledge a page sent
           ABOUT THIS COMMAND FOR IMMORTALS!
 #
 "DIAGNOSE"
-
 Syntax: diagnose <person>
 
   This handy command tells you the condition that someone is in, without
