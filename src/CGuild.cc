@@ -243,6 +243,8 @@ void CGuild::AddToList(char_data* ch)
 {
     assert(abs(ch->guild) == number);
 
+    RemoveFromList(ch);
+
     if(IS_IMMORTAL(ch))
 	return;
 
@@ -285,7 +287,7 @@ void CGuild::DoList(char_data* ch, const char* argument)
     {
         int days_off=(time(0) - (*it).logon) / (60*60*24);
  
-        clanMemberList.printf("[%3i days]     %3i     %s\n\r",
+        clanMemberList.printf("[%3d days]     %3d     %s\n\r",
              days_off, (*it).level, (*it).name.c_str());
     }
     clanMemberList.center("*** *** *** *** *** ***",41);
@@ -424,7 +426,7 @@ CGuild::Member::Member(const Member& info)
     : name(info.name)
 {
     level = info.level;
-    logon = info.level;
+    logon = info.logon;
 }
 
 CGuild::Member::~Member(void)
