@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:44 $
-*  $Revision: 1.145 $
+*  $Date: 1998/12/15 22:13:42 $
+*  $Revision: 1.146 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3346,6 +3346,12 @@ void do_restore(char_data *ch, char *argument, int cmd)
  	send_to_char("Who do you wish to restore?\n\r",ch);
     else if(!strcmp(buf, "all"))
     {
+	if(GET_TRUST(ch) < 7)
+	{
+	    send_to_char("Not yet shorty.\n\r", ch);
+	    return;
+	}
+
 	EACH_CHARACTER(victim)
 	{
 	    if(IS_PC(victim))
@@ -3357,6 +3363,12 @@ void do_restore(char_data *ch, char *argument, int cmd)
     {
 	room_data*	rp = real_roomp(ch->in_room);
 	
+	if(GET_TRUST(ch) < 4)
+	{
+	    send_to_char("Not yet shorty.\n\r", ch);
+	    return;
+	}
+
 	if(!rp)
 	{
 	    send_to_char("I haven't a clue where you are.\n\r", ch);
