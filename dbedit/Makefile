@@ -1,58 +1,77 @@
-BIN=	../bin
-BINSTALL_FLAGS = -m 0775
+BIN =		../bin
+INSTALL_FLAGS =	-m 0775
 
-SRCS =	main.cc ListEditor.cc 				\
-	Object.cc ObjectAffect.cc ExtraDesc.cc		\
-	Room.cc Exit.cc					\
-	Mobile.cc					\
-	Shop.cc						\
-	Editors.cc Flags.cc Select.cc			\
-	Simulator.cc					\
-	YNDialog.cc					\
-	diku.cc constants.cc misc.cc			\
-	CursesW.cc
+FILES_cc =	main.cc			\
+		ListEditor.cc 		\
+		Object.cc		\
+		ObjectAffect.cc		\
+		ExtraDesc.cc		\
+		Room.cc			\
+		Exit.cc			\
+		Mobile.cc		\
+		Shop.cc			\
+		Editors.cc		\
+		Flags.cc		\
+		Select.cc		\
+		Simulator.cc		\
+		YNDialog.cc		\
+		diku.cc			\
+		constants.cc		\
+		misc.cc			\
+		CursesW.cc
 
-HDRS =	edit.h			\
-	diku.h			\
-	Object.h		\
-	Room.h			\
-	Mobile.h		\
-	Shop.h			\
-	ExtraDesc.h		\
-	Exit.h			\
-	Editors.h		\
-	Flags.h			\
-	Select.h		\
-	ListEditor.h		\
-	ObjectAffect.h		\
-	Simulator.h		\
-	YNDialog.h		\
-	constants.h 		\
-	misc.h
+FILES_h =	edit.h			\
+		diku.h			\
+		Object.h		\
+		Room.h			\
+		Mobile.h		\
+		Shop.h			\
+		ExtraDesc.h		\
+		Exit.h			\
+		Editors.h		\
+		Flags.h			\
+		Select.h		\
+		ListEditor.h		\
+		ObjectAffect.h		\
+		Simulator.h		\
+		YNDialog.h		\
+		constants.h 		\
+		misc.h
 	
-OBJS =	$(SRCS:.cc=.o)
+FILES_o =	$(FILES_cc:.cc=.o)
+FILES_d =	$(addprefix ., $(FILES_cc:.cc=.d))
 
-OPT =	-O2 -m486
-SYMS =	-g
+OPT =		-O2 -m486
+SYMS =		-g
+CPPFLAGS =	
 CXXFLAGS =	$(OPT) $(SYMS) -Wall -fexternal-templates
 LINKFLAGS =	$(OPT) $(SYMS)
+LIBS =		-lg++
+ifdef STATIC
+CXXFLAGS +=	-static
+LIBS +=		-lncurses
+else
+LIBS +=		-lncurses -ltermcap
+endif
 
-dbedit:	$(OBJS)
-	g++ $(CXXFLAGS) $(LINKFLAGS) -o $@ $(OBJS) -lg++ -lncurses -ltermcap
+dbedit:	$(FILES_o)
+	g++ $(LINKFLAGS) $(CXXFLAGS) -o $@ $(FILES_o) $(LIBS)
 
 clean:
-	-rm -f edit *.o Depends *~
-
-Depends:$(SRCS) $(HDRS)
-	-g++ -M $(SRCS) > Depends
+	-rm -f dbedit *.o .*.d *~
 
 TAGS:	$(SRCS) $(HDRS)
 	etags $(SRCS) $(HDRS)
+
+%.o: %.cc
+	$(CXX) -c $(CPPFLAGS) $(CXXFLAGS) $< -o $@
+	$(CXX) -MM $(CPPFLAGS) $(CXXFLAGS) $< -o .$*.d
 
 install:$(BIN)/dbedit
 
 $(BIN)/dbedit:	dbedit
 	install $(BINSTALL_FLAGS) -s dbedit $(BIN)/dbedit
 
--include Depends
+-include $(FILES_d)
+
 
