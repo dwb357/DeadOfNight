@@ -966,7 +966,7 @@ A key with some scandinavian writing is lying in the dirt here.
 ~
 18 0 16385 0
 2 0 0 0
-0 0 -1
+1 0 -1
 #2529
 key brass~
 a brass key~
@@ -975,7 +975,7 @@ A small brass key lies hidden in the dirt.
 ~
 18 0 16385 0
 2 0 0 0
-0 0 -1
+1 0 -1
 #2530
 sword bastard~
 a large bastard sword~
@@ -1024,7 +1024,7 @@ A huge treasure is in here.
 ~
 20 0 1 0
 100000 0 0 0
-0 0 0
+100 0 0
 #2535
 jeweled crown~
 a crown covered in valuable jewels~
