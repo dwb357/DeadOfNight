@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1998/07/16 03:29:47 $
-*  $Revision: 1.19 $
+*  $Author: dwbx $
+*  $Date: 1998/07/16 20:37:33 $
+*  $Revision: 1.20 $
 */
 
 #include "config.h"
@@ -475,7 +475,7 @@ void Board::name_file(void)
     if(!mFilename)
     {
 	char	buf[256];
-	sprintf(buf, "%d.messages", ObjVnum(mData));
+	sprintf(buf, "board/%d", ObjVnum(mData));
 	mFilename = str_dup(buf);
     }
 }
