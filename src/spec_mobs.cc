@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1998/07/16 05:38:56 $
-*  $Revision: 1.79 $
+*  $Author: dwbx $
+*  $Date: 1998/07/16 07:37:08 $
+*  $Revision: 1.80 $
 */
 
 #include "config.h"
@@ -179,7 +179,8 @@ int RepairGuy(struct char_data* targ,  struct char_data *ch,
     
     if(ITEM_TYPE(obj) != ITEM_ARMOR ||
        obj->value[1] <= 0 ||
-       obj->level > GET_MAX_LEVEL(ch))
+       obj->level > GET_MAX_LEVEL(ch) ||
+       IS_SET(obj->extra_flags, ITEM_PLAYER_MADE))
     {
 	if (check_soundproof(targ))
 	    act("$N shakes $S head.\n\r", 
@@ -294,7 +295,9 @@ int WeaponGuy(struct char_data* targ,  struct char_data *ch,
 
     obj = (struct obj_data*) cmd;
     
-    if(ITEM_TYPE(obj) != ITEM_WEAPON || obj->level > GET_MAX_LEVEL(ch))
+    if(ITEM_TYPE(obj) != ITEM_WEAPON ||
+       obj->level > GET_MAX_LEVEL(ch) ||
+       IS_SET(obj->extra_flags, ITEM_PLAYER_MADE))
     {
 	if (check_soundproof(targ))
 	    act("$N shakes $S head.\n\r", 

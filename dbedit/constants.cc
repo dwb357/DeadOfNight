@@ -127,7 +127,8 @@ const char *extra_bits[] =
     "RESISTANT",
     "IMMUNE",
     "deprecated",
-    "TWO-HANDED"
+    "TWO-HANDED",
+    "PLAYER-MADE"
     };
 TABLE_SIZE(extra_bits);
 

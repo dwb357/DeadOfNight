@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/06/07 04:54:04 $
-*  $Revision: 1.82 $
+*  $Date: 1998/07/16 07:28:50 $
+*  $Revision: 1.83 $
  */
 
 
@@ -1421,120 +1421,138 @@ if(!ss_match(sa, sb, 1))	\
    
 struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl)
 {
-  struct obj_data* obj = 0;
+    struct obj_data* obj = 0;
   
-  if((tmpl->item_number < 0) ||
-     !(obj = make_object(tmpl->item_number, VIRTUAL)))
-  {
-    obj = new obj_data(tmpl);
-    obj->item_number = -1;
-    obj_to_world(obj);
-    print_see_log(ch, "%s: Made %s from whole cloth!",
-		  GET_IDENT(ch), OBJ_NAME(obj));
-  }
-
-  UPDATE_STRING(obj->name, tmpl->name);
-  UPDATE_STRING(obj->description, tmpl->description);
-  UPDATE_STRING(obj->short_description, tmpl->short_description);
-  UPDATE_STRING(obj->action_description, tmpl->action_description);
-  UPDATE_STRING(obj->loader, tmpl->loader);
-  
-  /* if the old one and the new one aren't the same type, punt it all */
-  if(tmpl->type_flag != obj->type_flag)
-  {
-    print_see_log(ch, "%s: Object changed type?  %s",
-		  GET_IDENT(ch), OBJ_NAME(obj));
-    return obj;
-  }
-  
-  if(tmpl->level)
-      obj->level = tmpl->level;
-  
-  /* copy the NODROP flag from the template to save state of
-     curse/remove curse */
-  obj->extra_flags = ((obj->extra_flags & ~ITEM_NODROP) | 
-		      (tmpl->extra_flags & ITEM_NODROP));
-
-  switch(obj->type_flag)
-  {
-  case ITEM_WEAPON:
-    obj->value[0]=tmpl->value[0];
-
-    if(ObjVnum(obj) != TANNED_GEAR_WEAPON)
-    /* maintain damage */
-    obj->value[2] = min(obj->value[2],
-				  tmpl->value[2]);
-
-    /* if the weapon has been enchanted, find the last
-       HND apply and copy it over */
-    if(!IS_SET(obj->extra_flags, ITEM_MAGIC) &&
-       IS_SET(tmpl->extra_flags, ITEM_MAGIC))
+    if((tmpl->item_number < 0) ||
+       !(obj = make_object(tmpl->item_number, VIRTUAL)))
     {
-      int i, aff = 0;
-      for(i = MAX_OBJ_AFFECT - 1 ; i >= 0 ; --i)
-	if((tmpl->affected[i].location == APPLY_HITNDAM) &&
-	   ((aff = getFreeAffSlot(obj)) >= 0))
+	obj = new obj_data(tmpl);
+	obj->item_number = -1;
+	obj_to_world(obj);
+	print_see_log(ch, "%s: Made %s from whole cloth!",
+		      GET_IDENT(ch), OBJ_NAME(obj));
+    }
+
+    UPDATE_STRING(obj->name, tmpl->name);
+    UPDATE_STRING(obj->description, tmpl->description);
+    UPDATE_STRING(obj->short_description, tmpl->short_description);
+    UPDATE_STRING(obj->action_description, tmpl->action_description);
+    UPDATE_STRING(obj->loader, tmpl->loader);
+  
+    /* if the old one and the new one aren't the same type, punt it all */
+    if(tmpl->type_flag != obj->type_flag)
+    {
+	print_see_log(ch, "%s: Object changed type?  %s",
+		      GET_IDENT(ch), OBJ_NAME(obj));
+	return obj;
+    }
+  
+    if(tmpl->level)
+	obj->level = tmpl->level;
+  
+    /* copy the NODROP flag from the template to save state of
+       curse/remove curse */
+    obj->extra_flags = ((obj->extra_flags & ~ITEM_NODROP) | 
+			(tmpl->extra_flags & ITEM_NODROP));
+
+    switch(obj->type_flag)
+    {
+    case ITEM_WEAPON:
+	obj->value[0] = tmpl->value[0];
+
+	if(ObjVnum(obj) == OBJ_TANNED_WHIP)
+	    SET_BIT(obj->extra_flags, ITEM_PLAYER_MADE);
+
+	if(IS_SET(obj->extra_flags, ITEM_PLAYER_MADE))
 	{
-	  obj->affected[aff] = tmpl->affected[i];
-	  /* also copy over the magic, and any gained
-	     alignment flags */
-	  obj->extra_flags |= tmpl->extra_flags & ITEM_MAGIC;
-	  obj->rest_flags |=
-	    tmpl->rest_flags & (REST_ANTI_GOOD | REST_ANTI_EVIL);
-	  break;
+	    /* maintain damage and type */
+	    obj->value[1] = tmpl->value[1];
+	    obj->value[2] = tmpl->value[2];
+	    obj->value[3] = tmpl->value[3];
+
+	    /* maintain damage bonus */
+	    if(tmpl->affected[0].location == APPLY_HITNDAM &&
+	       obj->affected[0].location == APPLY_HITNDAM)
+		obj->affected[0].modifier = tmpl->affected[0].modifier;
+		
 	}
-    }
-    break;
 
-  case ITEM_ARMOR:
-    /* maintain armor damage on BOTH fields (to support regular repair man) */
-    obj->value[0] = min(obj->value[0],
-				  tmpl->value[0]);
-    obj->value[1] = min(obj->value[1],
-                                  tmpl->value[1]);
-    break;
+	/* if the weapon has been enchanted, find the last
+	   HND apply and copy it over */
+	if(!IS_SET(obj->extra_flags, ITEM_MAGIC) &&
+	   IS_SET(tmpl->extra_flags, ITEM_MAGIC))
+	{
+	    int i, aff = 0;
+	    for(i = MAX_OBJ_AFFECT - 1 ; i >= 0 ; --i)
+		if((tmpl->affected[i].location == APPLY_HITNDAM) &&
+		   ((aff = getFreeAffSlot(obj)) >= 0))
+		{
+		    obj->affected[aff] = tmpl->affected[i];
+		    /* also copy over the magic, and any gained
+		       alignment flags */
+		    obj->extra_flags |= tmpl->extra_flags & ITEM_MAGIC;
+		    obj->rest_flags |=
+			tmpl->rest_flags & (REST_ANTI_GOOD | REST_ANTI_EVIL);
+		    break;
+		}
+	}
+	break;
 
-  case ITEM_STAFF:
-  case ITEM_WAND:
-    /* wand and staff charges */
-    obj->value[2] = min(obj->value[2],
-				  tmpl->value[2]);
-    break;
+    case ITEM_ARMOR:
+/* maintain armor damage on BOTH fields (to support regular repair man) */
+	if(IS_SET(obj->extra_flags, ITEM_PLAYER_MADE))
+	{
+	    obj->value[0] = tmpl->value[0];
+	    obj->value[1] = tmpl->value[1];
+	}
+	else
+	{
+	    obj->value[0] = min(obj->value[0], tmpl->value[0]);
+	    obj->value[1] = min(obj->value[1], tmpl->value[1]);
+	}
+	break;
 
-  case ITEM_LIGHT:
-    /* remaining light duration */
-    obj->value[2] = tmpl->value[2];
-    break;
+    case ITEM_STAFF:
+    case ITEM_WAND:
+	/* wand and staff charges */
+	obj->value[2] = min(obj->value[2],
+			    tmpl->value[2]);
+	break;
+
+    case ITEM_LIGHT:
+	/* remaining light duration */
+	obj->value[2] = tmpl->value[2];
+	break;
     
-  case ITEM_MISSILE:
-  case ITEM_FIREWEAPON:
-    if (ObjVnum(obj) == OBJ_BOW ||
-        ObjVnum(obj) == OBJ_ARROW) {
-      obj->value[0] = tmpl->value[0];
-      obj->value[1] = tmpl->value[1];
-      obj->value[2] = tmpl->value[2];
-      obj->value[3] = tmpl->value[3];
-      obj->weight = tmpl->weight;
-      obj->cost = tmpl->cost;
-      obj->cost_per_day = tmpl->cost_per_day;
+    case ITEM_MISSILE:
+    case ITEM_FIREWEAPON:
+	if (ObjVnum(obj) == OBJ_BOW ||
+	    ObjVnum(obj) == OBJ_ARROW) {
+	    obj->value[0] = tmpl->value[0];
+	    obj->value[1] = tmpl->value[1];
+	    obj->value[2] = tmpl->value[2];
+	    obj->value[3] = tmpl->value[3];
+	    obj->weight = tmpl->weight;
+	    obj->cost = tmpl->cost;
+	    obj->cost_per_day = tmpl->cost_per_day;
+	}
+	break;
+    case ITEM_DRINKCON:
+    case ITEM_FOOD:
+	/* contents and quantity */
+	obj->value[0] = tmpl->value[0];
+	obj->value[1] = tmpl->value[1];
+	obj->value[2] = tmpl->value[2];
+	obj->value[3] = tmpl->value[3];
+	break;
+
+    case ITEM_CONTAINER:
+	/* save locked state */
+	obj->value[1] = tmpl->value[1];
+	break;
     }
-    break;
-  case ITEM_DRINKCON:
-  case ITEM_FOOD:
-    /* contents and quantity */
-    obj->value[0] = tmpl->value[0];
-    obj->value[1] = tmpl->value[1];
-    obj->value[2] = tmpl->value[2];
-    obj->value[3] = tmpl->value[3];
-    break;
 
-  case ITEM_CONTAINER:
-    /* save locked state */
-    obj->value[1] = tmpl->value[1];
-    break;
-  }
-
-  return obj;
+    return obj;
 }
 
 int RacialAttackType ( struct char_data *ch)
