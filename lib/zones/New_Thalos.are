@@ -6,7 +6,7 @@ Inn. Chrome plated stairs spiral up to the reception area.  To the
 south you hear the sounds of merriment and drinking and from the west
 you hear the bustling activity of New Thalos. 
 ~
-26 8 0
+26 524296 0
 D2
 You see people dancing and drinking.
 ~
@@ -32,7 +32,7 @@ from the rugged paths you are used to travelling.  A chrome stairway
 spirals downstairs to the tavern of the Dancing Daemon Inn, and your
 future adventures in New Thalos. 
 ~
-26 124 0
+26 524412 0
 D5
 The stairs lead down to the Daemon.
 ~
@@ -54,7 +54,7 @@ gig on the stage.  The large booths along the all are filled with
 people drinking and having a grand time.  You feel like partying here.
 The only obvious exit is to the north. 
 ~
-26 8 0
+26 524296 0
 D0
 You see the entrance to the Daemon.
 ~
@@ -73,7 +73,7 @@ Thalos. People walk to and fro carrying on their day to day business.
 The Common Square of the people opens up to the south and the Medina
 continues north. 
 ~
-26 0 1
+26 524288 1
 D0
 You see medina.
 ~
@@ -93,7 +93,7 @@ such riff- raff wander about hoping to catch those few who with open
 hearts.  The medina continues to the south and the market spreads
 out to the north. 
 ~
-26 0 1
+26 524288 1
 D0
 You see the market.
 ~
@@ -113,7 +113,7 @@ senses.  The only hope of making any sense of what's going on here
 is to wander around.  The Market continues north, west, and east,
 with the Medina trailing off south. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -137,7 +137,7 @@ The Center of Market Square~
 of New Thalos.  A large, peculiar looking statue is standing in the
 middle of the square.  The square extends in every direction. 
 ~
-26 0 0
+26 524288 0
 D0
 ~
 ~
@@ -168,7 +168,7 @@ land tower over you.  It's easy to understand why they hangout here
 once you notice the weapon shop and the armory close by.  Perhaps you
 might stop in and take a look at the wares these shops have to offer. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -193,7 +193,7 @@ banter of the shopkeeps attempting to lure you into their stores.
 South you see the bread stand and west is the entrance to the general
 store. The market's sprawl continues east and north of here. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -221,7 +221,7 @@ southern end of the market, while the townfolk seem to keep their
 business in the northern end.  West Main street begins here and heads
 for the gate, the market's expanse fills the other directions. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -247,7 +247,7 @@ south of you as it passes through the city.  Ishtar drive heads east
 and west from here and the medinais to the north.  South lies the
 Ishtar River bridge and the southern gate. 
 ~
-26 0 1
+26 524288 1
 D0
 You see the medina.
 ~
@@ -274,7 +274,7 @@ heard many tales of the Great Pyramid, the Lost city of Thalos and
 the friendly brass dragon the lies under the desert.  To the south
 lies the desert and the city of New Thalos is to the north. 
 ~
-26 0 1
+26 524292 1
 D0
 ~
 gate~
@@ -290,7 +290,7 @@ The Southern Bridge~
 River.  To the south you see the Southern Gate of New Thalos and the
 Common Square stretches out to the north 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -312,7 +312,7 @@ crest of New Thalos.  The makers of the city spared no expense in
 rebuilding the defenses or their home.  The Ishtar River bridge lies
 to the north and wilderness to the south. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -329,7 +329,7 @@ in New Thalos.  To the north lies the humble store of the merchant
 Ahkeem, his weavings known to be the best in the city.  West of here
 is the entrance to the First Royal Bank of New Thalos. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -353,7 +353,7 @@ The Northern Market Square~
 north lies the Palace of New Thalos and the Casbah, east west and
 south of here the busy market thrives with life. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -379,7 +379,7 @@ seems quiet enough so you have to assume the noise comes from the
 Butchery. You have to think for a while before you muster the will
 to enter this shop.  The market continues to the south and west. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -404,7 +404,7 @@ The market is the hub of the city, all trade and commerce of any
 significance is carried on here.  The market spreads out in all
 directions save east, here Main Street heads for the eastern gate. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -428,7 +428,7 @@ Sultan's Walk~
 north will take you by the palace and the Dancing Daemon Inn, and
 south will put you on the market square. 
 ~
-26 0 0
+26 524288 0
 D0
 ~
 ~
@@ -446,7 +446,7 @@ small window into the Daemon, seeing many people dancing and drinking.
 After you tend to your other chores you plan on visiting the Daemon.
 The walk continues north and south from here. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -465,7 +465,7 @@ some duke or duchess to the palace.  Safe haven awaits you to the
 east in the halls of the Daemon, and Sultan's Walk continues north
 and south. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -489,7 +489,7 @@ Sultan's Walk~
 the walls of the palace and the Boar.  To the north you see the heavily
 guarded gate and can make out faint sounds of trade to the south. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -508,7 +508,7 @@ in rebuilding the defenses of their home.  Sultan's Walk runs to the
 south and the Casbah stretches out east and west.  To the north lay
 wilderness. 
 ~
-26 0 0
+26 524288 0
 D0
 ~
 gate~
@@ -535,7 +535,7 @@ this city spared no expense in protecting their home.  Main street
 heads towards the market eastward and the wilderness beckons from
 the west. To the south lies the entrance the warriors guild. 
 ~
-26 0 1
+26 524288 1
 D1
 ~
 ~
@@ -556,7 +556,7 @@ hear the hammering of the repair shop and to the north is the grassy
 field known as the temple square.  Main street continues east and
 west. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -580,7 +580,7 @@ West Main Street~
 the stores of the market.  The main street continues east and west
 from here.
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -605,7 +605,7 @@ store. To the West you hear a roadcrew at work and to the East, the
 sounds of commerce taking place.  The air is filled with the smell
 of gold and riches.  On the wall of the store is a poster. 
 ~
-26 0 1
+26 524288 1
 D1
 ~
 ~
@@ -628,7 +628,7 @@ East Main Street~
 and, hear the pounding of new metal from the armory.  The Square is
 to the west and a junction is to the East. 
 ~
-26 0 1
+26 524288 1
 D1
 ~
 ~
@@ -645,7 +645,7 @@ Guildsman Row.  To the South is a dark alley.  The road also continues
 to the East.  There is a small sign on a wire hanging across the
 junction. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -679,7 +679,7 @@ To the north you see the open doors of the apothecary shop where one
 may buy many magical livations.  Main Street continues east and west
 from here. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -703,7 +703,7 @@ East Main Street~
 westward towards the marketplace.  One of the main gates can be seen to
 the east and Braheem's Magic Shop awaits your business to the north. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -726,7 +726,7 @@ this city spared no expense in protecting their home.  Main street
 heads towards the market westward and the wilderness beckons from
 the east. To the north lies the entrance to the mages guild. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -746,7 +746,7 @@ Cassandra's Catch of the Day~
 your lungs.  Not wanting to offend the beautiful shopkeeper you hold
 your tongue and quietly look over her selection. 
 ~
-26 56 0
+26 524344 0
 D2
 ~
 ~
@@ -759,7 +759,7 @@ and forth from the docks to the warehouse carrying large crates loading
 and unloading the boats as they sail down the river.  To the north
 is one of the entrances of the warehouse and West Ishtar leads east. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -776,7 +776,7 @@ their business of loading and unloading the boats.  An entrance to
 the huge warehouses of New Thalos is to the north and the Ishtar River
 quietly flows by to the south.  Ishtar Drive continues east and west. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -798,7 +798,7 @@ slick pavement you grab on to the handrail someone has conveniently
 placed here.  To the north is the Shipwright and Ishtar Drive continues
 east and west. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -823,7 +823,7 @@ present on you skin.  Orders and sometimes curses can be heard from
 the west in the direction of the warehouses.  The common square opens
 up to the east and Ishtar Drive continues west. 
 ~
-26 0 1
+26 524288 1
 D1
 ~
 ~
@@ -841,7 +841,7 @@ boy runs up to you with big eyes and as you return his gaze runs off
 down the road. The common square can be seen to the west and Ishtar
 Drive continues to the east. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -861,7 +861,7 @@ East Ishtar Drive~
 west here, bordered only by the hay-loft to the north and the Ishtar
 River to the south. 
 ~
-26 0 1
+26 524288 1
 D1
 ~
 ~
@@ -878,7 +878,7 @@ fact that you have reached the stables.  Arabian stallions as well
 as many other fine breeds of horses can be purchased for a price.
 Ishtar road continues east and west. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -899,7 +899,7 @@ begins here and heads north.  Sounds of loud drunken folk and the
 occasional screaming cat emanate from the direction.  Luckily you
 have the choice of going east or west down the drive as well. 
 ~
-26 0 1
+26 524288 1
 D0
 You see murky darkness.
 ~
@@ -922,7 +922,7 @@ and wide selection of aquaria delicacies you wonder how much longer
 you can endure the smell!  The Ishtar River flows alongside to the
 south with the drive running along side it east to west. 
 ~
-26 0 0
+26 524288 0
 D0
 ~
 ~
@@ -943,7 +943,7 @@ you a hint of your location.  The Ishtar River flows south of you, but
 looks crystal clear, so it cannot be the source of this putrid smell.
 Looking north you notice a small sign hanging over the dump. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -970,7 +970,7 @@ Ishtar. Boats are moored to the docks here awaiting their masters to
 return from the warehouses and the pubs.  The waters of the Ishtar
 lap at your feet to the south and Ishtar Drive is to the north. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -988,7 +988,7 @@ structure from the inside.  The northwest tower stands here with a
 spiral staircase leading up.  The avenue ends here, only exiting to
 the east. 
 ~
-26 0 1
+26 524288 1
 D1
 ~
 ~
@@ -1011,7 +1011,7 @@ Looking south marble stairs rise towards the entrance of city hall
 surrounded by massive white pillars.  The avenue continues west and
 south from here. 
 ~
-26 0 1
+26 524288 1
 D1
 ~
 ~
@@ -1032,7 +1032,7 @@ runs along it in that direction.  West of here you see the steps
 of the city hall and notice the increase in the number of guards.
 To the east the avenue continues. 
 ~
-26 0 1
+26 524288 1
 D1
 ~
 ~
@@ -1053,7 +1053,7 @@ up at the guards walking along the wall keeping watch.  South of you
 stands the great walls of the palace and the avenue goes east and
 west. 
 ~
-26 0 1
+26 524288 1
 D1
 ~
 ~
@@ -1069,7 +1069,7 @@ The Casbah~
 you stand the great walls of the palace and the avenue goes east and
 west. 
 ~
-26 0 1
+26 524288 1
 D1
 ~
 ~
@@ -1086,7 +1086,7 @@ run to and fro with stern intent, and older gentleman swagger down
 the street towards the library.  To the west you can see the tall
 towers of the northern gate, and the avenue continues east. 
 ~
-26 0 1
+26 524288 1
 D1
 ~
 ~
@@ -1104,7 +1104,7 @@ on stone and look up to see a large, strong guard looking out to the
 north. To the east lies the intersection on Guildsman's Row and the
 northern gate is a short walk to the west. 
 ~
-26 0 1
+26 524288 1
 D1
 ~
 ~
@@ -1121,7 +1121,7 @@ intersection, the sound of hammering, the smell of tanned leather,
 and the smoke rising from the smithy all rush up to greet you.
 The avenue continues east and west form here and the row leads south. 
 ~
-26 0 1
+26 524288 1
 D1
 ~
 ~
@@ -1141,7 +1141,7 @@ The Casbah~
 Mason's guild.  Young children on their nanny's walk around enjoying
 the safety of the city.  The avenue runs east and west from here. 
 ~
-26 0 1
+26 524288 1
 D1
 ~
 ~
@@ -1160,7 +1160,7 @@ A few old men hobbling on canes and young men intent on studies are
 the only travelers of the path to the library on a regular basis.
 The avenue continues east and west from here 
 ~
-26 0 1
+26 524288 1
 D1
 ~
 ~
@@ -1177,7 +1177,7 @@ that direction will take you to the library and the grand dance hall
 of the city.  The Northeast Tower of the wall is accessible here up
 a spiral staircase. 
 ~
-26 0 1
+26 524288 1
 D2
 ~
 ~
@@ -1198,7 +1198,7 @@ library can be entered through the door to the west and The Casbah
 begins it's journey a little ways north of here.  The row and the
 entrance to the dancehall is to the south. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -1218,7 +1218,7 @@ Kali Row~
 of New Thalos.  The entrance to the hall is to the west and the row
 continues northward. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -1281,7 +1281,7 @@ are made. Along this particular stretch of the row lie the Boyer/
 Fletcher to the west and the Mason's to the east.  The row leads off
 to the south and East Casbah is to the north. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -1305,7 +1305,7 @@ Guildsman's Row~
 the east stands the Craftsman's Guild.  The row of guilds continues
 north and south from here. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -1330,7 +1330,7 @@ Tanner's Guild, to the west.  To the east is a beautifully sculpted
 marble door allowing entrance to the Museum of the Greater Gods.
 The row of Guilds leads north and south. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -1355,7 +1355,7 @@ extra space to erect a shrine to their patron saints.  The result of
 this labor became the Museum of the greater gods.  You may enter the
 sacred hall to the east. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
@@ -1376,7 +1376,7 @@ guilds run merchandise from the guildhouses to the shops on market
 square.  The guildhouses lie to the north and Main street is to the
 south. 
 ~
-26 0 1
+26 524288 1
 D0
 ~
 ~
