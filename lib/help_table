@@ -2973,37 +2973,25 @@ Syntax: show m <mob keyword>, show o <obj keyword>, show zones
         show m <zone number to see all the mobs for a certain zone>
 #
 "ATTACKS"
-
-             Here is a list of # of attacks for each class
+  Here is a list of # of attacks for each class
 
      Warriors:
         11+  2 attacks/ round.
         22+  3 attacks/ round.
         33+  4 attacks/ round.
         50+  5 attacks/ round.
+     Paladins, Rangers, Shapeshifters, Bards:
+        16+  2 attacks/ round.   
+        32+  3 attacks/ round.
+        50+  4 attacks/ round.
      Thieves:
         25+  2 attacks/ round.
         50+  3 attacks/ round.
-     Clerics:
+     Clerics, Druids:
         1+   1 attack/ round.
-     Mages:
+	50+  2 attacks/ round.
+     Mages, Psionicists:
         1+   1 attack/ round.
-     Paladins:
-        16+  2 attacks/ round.   
-        32+  3 attacks/ round.
-        50+  4 attacks/ round.
-     Rangers:
-        16+  2 attacks/ round.   
-        32+  3 attacks/ round.
-        50+  4 attacks/ round.
-     Druids:
-        1+   1 attack/ round.
-     Psionicists:
-        1+   1 attack/ round.
-     Shapeshifters:
-        16+  2 attacks/ round.
-        32+  3 attacks/ round.
-        50+  4 attacks/ round.
 #
 "SET NAME" "NAME"
 Syntax:  set name [<new name>]
