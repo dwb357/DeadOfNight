@@ -345,7 +345,22 @@ string_block help_data::display_help( char_data *ch ) {
 /*
  * Level
  */
-
+  synt = 0;
+  for( counter = 0 ; counter < NCLASS ; counter++ ) {
+    char buf[MAX_STRING_LENGTH];
+    buf[0]='\0';
+    if( minLevel[counter] != 0 ) {
+      if( synt == 0 ) {
+        sb.append("Level:      ");
+        synt++;
+      } else {
+        sprintf(buf,"%12s","");
+      }
+      sprintf(buf,"%s(%d)%s",buf,minLevel[counter],pc_class_types[counter]);
+      sb.append(buf);
+      sb.append("\n\r");
+    }
+  }
 /*
  * Race
  */
