@@ -36,7 +36,7 @@ F
 
 ~
 #9952
-shopkeeper~
+shopkeeper keeper~
 the shopkeeper~
 The shopkeeper stands here ready to wait on you.
 ~
@@ -63,7 +63,7 @@ It is a large banana slug.
 ~
 64 0 0 A 0
 1 20 20 1d4 1d3
--1 0 0 9
+-1 0 0 14
 7 7 0
 S
 
@@ -115,7 +115,7 @@ F
 
 ~
 #9956
-candy shop keeper~
+candy shopkeeper keeper~
 the candy shop keeper~
 The candy shop keeper stands here ready to wait on you.
 ~
@@ -266,7 +266,7 @@ F
 
 ~
 #9964
-pet shop keeper~
+pet shopkeeper keeper~
 a shop keeper~
 The shop keeper stands here ready to wait on you.
 ~

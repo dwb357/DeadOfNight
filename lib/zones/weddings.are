@@ -159,7 +159,7 @@ A tarnished key makes you want to look at it.
 ~
 18 4 16385 0
 0 0 0 0
-1 100 -1
+1 0 -1
 E
 tarnished key~
   This is the key to the north guest room.  Please leave it in the room
@@ -175,7 +175,7 @@ A small key makes you want to look at it.
 ~
 18 4 16385 0
 0 0 0 0
-1 100 -1
+1 0 -1
 E
 small key~
   This is the key to the south guest room.  Please leave it in the room
@@ -191,7 +191,7 @@ A tiny glass key lies here shimmering blue.
 ~
 18 42 16385 0
 0 0 0 0
-1 100 -1
+1 0 -1
 L
 1
 #15708
