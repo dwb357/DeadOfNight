@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:45 $
-*  $Revision: 1.6 $
+*  $Date: 1999/03/05 06:56:00 $
+*  $Revision: 1.24 $
 ************************************************************************* */
 
 #include "config.h"
@@ -327,7 +327,7 @@ void CGuild::DoLevel(char_data* ch, char* argument)
 		  GET_IDENT(ch),
 		  GET_IDENT(vict),
 		  lev);
-	print_ch(ch, "You %s level to %d\n\r", GET_IDENT(vict), lev);
+	print_ch(ch, "You level %s to %d\n\r", GET_IDENT(vict), lev);
 	print_ch(vict, "%s sets your level to %d\n\r",
 		 GET_IDENT(ch), lev);
 	
