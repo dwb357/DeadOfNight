@@ -294,7 +294,7 @@ void do_backstab(struct char_data *ch, char *argument, int cmd)
         mods -= 4;
 
     if ((cmd != 376) ||
-	!NewSkillSave(ch, victim, SKILL_CIRCLE,2+victim->attackers, 0))
+	!NewSkillSave(ch, victim, SKILL_CIRCLE,2 - victim->attackers, 0))
     {
 	if (ch->skills && ch->skills[SKILL_BACKSTAB].learned &&
 	    (!AWAKE(victim) || !NewSkillSave(ch,victim,SKILL_BACKSTAB,mods,0))) {
