@@ -1302,7 +1302,7 @@ Here is a list of possible fields for 'set':
    display      | set your prompt with this
    aggressive   | toggle whether you are aggressive to aggressive mobs
    color        | toggle whether you use ANSI color
-   notell       | toggle whether or not you will here tells
+   notell       | toggle whether or not you will hear tells
    autoexit     | toggle whether or not you are shown the exits from
                 | rooms when you enter
    --------------------------------------------------------------------
