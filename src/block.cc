@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/10/18 05:38:14 $
-*  $Revision: 1.16 $
+*  $Author: dwb $
+*  $Date: 1996/11/16 07:15:30 $
+*  $Revision: 1.17 $
 */
 #include "config.h"
 
@@ -42,9 +42,15 @@ int mage_block(struct char_data *c, struct char_data *v)
 
 int clan_block(struct char_data *c, struct char_data *v)
 {
-    CGuild*	guild = CGuild::FindGuild(c);
+    int		guild;
     
-    if(guild && !guild->IsMember(v))
+    switch(MobVnum(c))
+    {
+    case 7050:	guild = 3;		break;
+    default:	guild = 0;		break;
+    }
+    
+    if(v->guild != guild)
     {
 	act("$n steps forward and refuses to let you pass.",
 	    FALSE,c,0,v,TO_VICT);
@@ -219,6 +225,9 @@ int blocker(struct char_data *targ, struct char_data* ch,
 	{ 5516,  5500,  DOWN,  abyss_block },
 	{ 1126,  1173,  WEST,  sisyphus_block },
 	{ 6663,  6669,  NORTH, camelot_block },
+
+	/* clan blockers */
+	{ 7050,  7057,  WEST,  clan_block },
 
 	{ 0, 0, 0, NULL }
     };
