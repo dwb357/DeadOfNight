@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/09/06 02:38:11 $
-*  $Revision: 1.58 $
+*  $Date: 2002/09/07 22:24:00 $
+*  $Revision: 1.59 $
  */
 
 #include "system.h"
@@ -44,7 +44,7 @@ void obj_to_obj(obj_data *obj, obj_data *obj_to) {
     obj->carried_by = 0;
     obj->equipped_by = 0;
 
-    weight_change_object(obj_to, GET_OBJ_WEIGHT(obj));
+    obj_to->cont_weight += GET_OBJ_WEIGHT(obj);
 
     if(obj->loader.length() == 0)
         obj->loader = obj_to->loader;
@@ -62,7 +62,15 @@ void obj_from_obj(obj_data *obj) {
         obj_from = container;
         obj_from->contains.erase(obj->Ident());
 
-	weight_change_object(obj_from, -GET_OBJ_WEIGHT(obj));
+	obj_from->cont_weight -= GET_OBJ_WEIGHT(obj);
+	if(obj_from->cont_weight <= 0)
+	{
+	    obj_from->cont_weight = 0;
+	    print_log("Bad cont_weight change on an object %s #%d #o%d",
+		      obj_from->GetName(), 
+		      ObjVnum(obj_from),
+		      obj_from->GlobalIdent());
+	}
 
         obj->in_obj = 0;
     } else {

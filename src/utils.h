@@ -7,9 +7,9 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:24 $
-*  $Revision: 1.43.2.2 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:19 $
+*  $Revision: 1.44 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -221,8 +221,7 @@ void WAIT_STATE(char_data* ch, int cycle);
 
 #define CAN_WEAR(obj, part) (IS_SET((obj)->wear_flags,part))
 
-#define GET_OBJ_WEIGHT(obj) ((obj)->weight + \
-			     (obj)->cont_weight)
+#define GET_OBJ_WEIGHT(obj) ((obj)->weight + (obj)->cont_weight)
 
 #define CAN_CARRY_W(ch) (str_app[GET_STR(ch)].carry_w)
 

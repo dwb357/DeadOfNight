@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/09/07 10:05:07 $
-*  $Revision: 1.66 $
+*  $Date: 2002/09/18 20:23:06 $
+*  $Revision: 1.67 $
 */
 
 #include "system.h"
@@ -752,14 +752,13 @@ void weight_change_object(obj_data *obj, int weight)
     obj_data *tmp_obj;
     char_data *tmp_ch;
 
-    if((obj->weight + weight) < 1) 
+    obj->weight += weight;
+    if(obj->weight < 1)
     {
-        weight = 1 - obj->weight;
+	obj->weight = 1;
         print_log("Bad weight change on an object %s #%d #o%d",
 		  obj->GetName(), ObjVnum(obj), obj->GlobalIdent());
     }
-
-    obj->weight += weight;
 
     if(NULL != (tmp_obj = FindObject(obj->in_obj)))
 	weight_change_object(tmp_obj, weight);

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/08/31 05:32:22 $
-*  $Revision: 1.133 $
+*  $Date: 2002/08/31 06:24:06 $
+*  $Revision: 1.134 $
  */
 
 
@@ -46,7 +46,7 @@
 #include "comm.h"
 #include "CGuild.h"
 
-const int PLAYER_VERSION	= 20;
+const int PLAYER_VERSION	= 21;
 
 #define TANNED_GEAR_WEAPON      6648
 
@@ -559,8 +559,6 @@ int putobject(obj_data* obj, int pos, int own,
     int me;
 
     if(obj->cost_per_day >= 0) {
-        weight = obj->weight;
-
         me = map_add_object(map, obj);
 
         if(putdword(virt_object(obj->item_number), fp) ||
@@ -573,7 +571,7 @@ int putobject(obj_data* obj, int pos, int own,
                 putdword(obj->extra_flags, fp) ||
                 putdword(obj->rest_flags, fp) ||
                 putbyte(obj->level, fp) ||
-                putdword(weight, fp) ||
+                putdword(obj->weight, fp) ||
                 putdword(obj->timer, fp) ||
                 putdword(obj->cost_per_day, fp) ||
                 putsstring(obj->name, fp) ||
@@ -650,6 +648,9 @@ int getobject(obj_data** objP, obj_data* cont,
             getword(&me, fp) ||
             (file_version >= 7 && getsstring(tmpl.loader, fp)))
         return 1;
+
+    if(file_version >= 21)
+	tmpl.weight = weight;
 
     if(file_version < 2)
         split_object_flags(&tmpl);
@@ -1333,6 +1334,15 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl) {
     obj->extra_flags &= ~(ITEM_NODROP | ITEM_GLOW);
     obj->extra_flags |= tmpl->extra_flags & (ITEM_NODROP | ITEM_GLOW);
 
+    // assume correct weight for reasonably new file versions
+    if(file_version >= 21)
+	obj->weight = tmpl->weight;
+
+    // it's also correct if it's not a container or drink container
+    else if(obj->type_flag != ITEM_CONTAINER &&
+	    obj->type_flag != ITEM_DRINKCON)
+	obj->weight = tmpl->weight;
+
     switch(obj->type_flag) {
     case ITEM_WEAPON:
         obj->value[0] = tmpl->value[0];
@@ -1406,7 +1416,6 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl) {
             obj->value[1] = tmpl->value[1];
             obj->value[2] = tmpl->value[2];
             obj->value[3] = tmpl->value[3];
-            obj->weight = tmpl->weight;
             obj->cost = tmpl->cost;
             obj->cost_per_day = tmpl->cost_per_day;
         }
