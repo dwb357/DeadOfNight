@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/07/08 04:25:55 $
-*  $Revision: 1.45 $
+*  $Date: 2002/07/08 12:52:27 $
+*  $Revision: 1.46 $
 */
 #include "system.h"
 
@@ -79,7 +79,7 @@ void do_prayer (COMMAND_ARGS) {
         act ("$n kneels, lowering $s head, and begins praying to $s deity.",TRUE,ch,0,0,TO_ROOM);
         prayer_event* ev = new prayer_event(ch);
         ev->requeue();
-        update_regens(ch, updateALL);
+        update_regens(ch, updateAll);
     }
 
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
