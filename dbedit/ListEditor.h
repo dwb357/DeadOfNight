@@ -110,12 +110,15 @@ template <class T> ListEditor<T>::ListEditor(const char* t, int m)
 
 template <class T> int ListEditor<T>::Read(void)
 {
+    extern int gVerbose;
+
     ifstream	stream(file);
     
     if(!stream.is_open())
 	return -1;
     
-    cerr << file << "\n";
+    if(gVerbose)
+	cerr << file << "\n\r";
     
     while(!stream.eof())
     {
@@ -139,7 +142,7 @@ template <class T> int ListEditor<T>::Read(void)
 	    char	buf[256];
 	    buf[0] = cmd;
 	    stream.getline(buf, sizeof(buf));
-	    cerr << "Error: " << buf << "\n";
+	    cerr << "Error: " << buf << "\n\r";
 	}
 
 	if(items >= max)

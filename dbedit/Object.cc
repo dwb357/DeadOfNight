@@ -559,9 +559,13 @@ istream&		operator>>(istream& s, Object& o)
 {
     char	buf[256];
     int		i;
-    
+    extern int gVerbose;
+
     s >> o.number;
-    
+
+    if(gVerbose)
+	cerr << o.number << "\r";
+
     s.getline(buf, sizeof(buf));
     
     if(o.name)		free(o.name);

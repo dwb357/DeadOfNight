@@ -486,11 +486,13 @@ istream& operator>>(istream& str, Room& r)
     int	i;
     char cmd;
     char buf[256];
-    
+    extern int gVerbose;
+
     str.getline(buf, sizeof(buf));
     r.number = strtol(buf, NULL, 10);
     
-    cerr << r.number << '\r';
+    if(gVerbose)
+	cerr << r.number << '\r';
     
     if(r.name)		free(r.name);
     if(r.description)	free(r.description);

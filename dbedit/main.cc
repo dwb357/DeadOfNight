@@ -109,18 +109,33 @@ inline void catch_signal(int signo, __sighandler_t handler)
     sigaction(signo, &action, NULL);
 }
 
+int gVerbose = 0;
+
 void suspend(int signo);
 void terminate(int signo);
 
 main(int argc, char** argv)
 {
+    int	opt;
+
+    while((opt = getopt(argc, argv, "v")) != EOF)
+    {
+	switch(opt) {
+	case 'v':	gVerbose++;	break;
+	default:
+	    fprintf(stderr, "%s: unknown option '%c'\n", argv[0], opt);
+	    return -1;
+	}
+    }
+
     initscr();
 	    
     catch_signal(SIGTSTP, suspend);	// catch ^Z
     catch_signal(SIGINT, terminate);	// catch interrupts
     
     {
-	FileList		files(argc, argv);
+	optind--;
+	FileList		files(argc - optind, argv + optind);
 
 	if(files.Items() > 0)
 	    files.Edit();

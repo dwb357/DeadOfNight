@@ -603,8 +603,13 @@ istream& operator>>(istream& str, Mobile& mob)
 {
     char	buf[256];
     int		i;
-    
+    extern int gVerbose;
+
     str >> mob.number;
+
+    if(gVerbose)
+	cerr << mob.number << "\r";
+
     str.getline(buf, sizeof(buf));
     
     mob.Name(diku_read_string(str));

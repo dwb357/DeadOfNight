@@ -513,8 +513,12 @@ void Shop::TellBuy(const char* msg)
 istream& operator>>(istream& str, Shop& shop)
 {
     char	buf[256];
-    
+    extern int gVerbose;
+
     str.getline(buf, sizeof(buf));		// ignore shop #
+
+    if(gVerbose)
+	cerr << buf << '\r';
     
     for(int i = 0 ; i < Shop::MAX_SHOP_PROD ; ++i)
 	str >> shop.producing[i];
