@@ -4,8 +4,8 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/09 06:47:23 $
-*  $Revision: 1.35 $
+*  $Date: 1999/01/01 02:06:04 $
+*  $Revision: 1.36 $
  ************************************************************************* */
 
 #include "config.h"
@@ -372,7 +372,7 @@ void mobile_activity(char_data *ch)
 			{
 			    act("$n fumes with rage and attacks $N for no reason!",
 				TRUE,tmp_ch,0,ch,TO_ROOM);
-			    act("You fume with rage and heroiclaly attack $N!",
+			    act("You fume with rage and heroically attack $N!",
 				FALSE,tmp_ch,0,ch,TO_CHAR);
 			    hit(tmp_ch, ch, 0);
 			    return;
