@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/04/16 09:01:44 $
-*  $Revision: 1.57 $
+*  $Author: sedmonds $
+*  $Date: 2001/10/07 08:40:46 $
+*  $Revision: 1.58 $
 */
 #include "config.h"
 
@@ -836,8 +836,10 @@ void do_plate(COMMAND_ARGS)
 void do_wings(COMMAND_ARGS)
 {
   if (!argument || affected_by_spell(ch, SKILL_WINGS)) {
-    send_to_char("You settle back to the ground as your wings meld away.\n\r", ch);
-    act("$n settles back to the ground as $s wings meld away.",TRUE,ch,0,0,TO_ROOM);
+    send_to_char("You settle back to the ground as your wings melt away.\n\r",
+		 ch);
+    act("$n settles back to the ground as $s wings melt away.",
+	TRUE,ch,0,0,TO_ROOM);
     affect_from_char(ch, SKILL_WINGS);
     return;
   }
