@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:27 $
-*  $Revision: 1.46.2.1 $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.47 $
  */
 
 #include "system.h"
@@ -705,6 +705,7 @@ affected_type::affected_type(
 
 affected_type::~affected_type(void) {
     remove();
+    delete m_affs;
 }
 
 void affected_type::init(
