@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/06/22 12:07:50 $
-*  $Revision: 1.43 $
+*  $Date: 2002/06/22 14:10:35 $
+*  $Revision: 1.44 $
 */
 
 #include "system.h"
@@ -26,6 +26,7 @@
 #include "act.h"
 #include "find.h"
 #include "util_mem.h"
+#include "sblock.h"
 
 #include <functional>
 #include <map>
@@ -257,17 +258,16 @@ void Channel::TellAll(char_data* ch, const char* mesg) {
 // send a message to everybody listening in on the channel
 //
 void Channel::EmoteAll(char_data* ch, const char* mesg) {
-    descriptor_data* i;
     char_data* vict = 0;
     char str[MAX_INPUT_LENGTH * 2];
     char type[MAX_INPUT_LENGTH], name[MAX_INPUT_LENGTH];
     char *tokens[MAX_INPUT_LENGTH], *s, *p;
     game_data *otokens[MAX_INPUT_LENGTH];
-    int i, tmp;
+    int i;
 
     tokens[0] = str;
 
-    for (i = 0, p = mesg, s = str; *p;) {
+    for (i = 0, p = (char*) mesg, s = str; *p;) {
         switch (*p) {
         case '~':
         case '@':
@@ -303,9 +303,11 @@ void Channel::EmoteAll(char_data* ch, const char* mesg) {
     *s = '\0';
     tokens[++i] = NULL;
 
-    EACH_DESCRIPTOR(i) {
-        if (i->connected == CON_PLAYING &&
-                (vict = FindChar(i->character)) &&
+    descriptor_data* id;
+
+    EACH_DESCRIPTOR(id) {
+        if (id->connected == CON_PLAYING &&
+                (vict = FindChar(id->character)) &&
                 !Blocking(vict) &&
                 Filter(ch, vict, mesg)) {
             Emote(ch, vict, tokens, otokens, type);
@@ -357,12 +359,13 @@ char_data* Channel::ActionTarget(char_data* ch, char* buf) {
 }
 
 // chose a valid object target for emotes
-obj_data* Channel::ActionTargetObj(char_data* ch, char* buf) {
-    obj_data* obj =
-((obj = get_obj_in_list_vis(ch, name, 
+obj_data* Channel::ActionTargetObj(char_data* ch, char* name) {
+    int tmp;
+    obj_data* obj = ((obj = get_obj_in_list_vis(ch, name, 
                                             real_roomp(ch->in_room)->contents)) ? obj :
                  (obj = get_object_in_equip_vis(ch, name,
-                                                ch->equipment, &tmp)) ? obj :
+                                                ch->equipment, &tmp)) ?
+obj :
                  (obj = get_obj_in_list_vis(ch, name, ch->carrying)));
     return obj;
 }
@@ -417,7 +420,7 @@ void Channel::Tell(char_data* ch, char_data* vict, const char* mesg) {
 //
 // send the channel message to a single target player
 //
-void Channel::Emote(char_data* ch, char_data* vict, char* tokens[], game_data* otokens[], char[] type) {
+void Channel::Emote(char_data* ch, char_data* vict, char* tokens[], game_data* otokens[], char type[]) {
     const char* name;
     char poly[256] = " ";
     string_block sb;
@@ -433,7 +436,7 @@ void Channel::Emote(char_data* ch, char_data* vict, char* tokens[], game_data* o
         name = capitalize(GET_NAME(ch));
         snprintf(poly, sizeof(poly), " (%s) ", GET_REAL_NAME(ch));
     }
-    
+    sb.printf("[%s] ",mName);    
     sb.append(name);
     sb.append(poly);
 
@@ -735,27 +738,9 @@ public:
     // send the channel message to a single target player
     //
     void Tell(char_data* ch, char_data* vict, const char* mesg) {
-        const char* name;
-        char poly[256] = "";
-
-        if(ch == vict)
-            name = "You";
-        else if(!CAN_SEE(vict, ch))
-            name = "Someone";
-        else if(!IS_IMMORTAL(vict) || !IS_SET(ch->mob_act, ACT_POLYSELF))
-            name = capitalize(GET_NAME(ch));
-        else {
-            name = capitalize(GET_NAME(ch));
-            snprintf(poly, sizeof(poly), " (%s)", GET_REAL_NAME(ch));
-        }
-
-        if (vict->guild>=0)
-            print_ch(vict, mMesgFormat, name, poly, mesg);
-        else {
-            char preMesg[MAX_STRING_LENGTH] ="";
-            snprintf(preMesg, sizeof(preMesg),"#%d-%s",ch->guild,mMesgFormat);
-            print_ch(vict, preMesg, name, poly, mesg);
-        }
+        if (vict->guild<0)
+            print_ch(vict, "#%d",ch->guild);
+        Channel::Tell(ch, vict, mesg);
     }
 
     //
@@ -764,7 +749,6 @@ public:
     void Emote(char_data* ch, char_data* vict, char* tokens[], game_data* otokens[], char type[]) {
         if (vict->guild<0)
             print_ch(vict, "#%d",ch->guild);
-        }
         Channel::Emote(ch, vict, tokens, otokens, type);
     }
 
@@ -773,31 +757,9 @@ public:
     //
     void Action(char_data* ch, char_data* vict,
                 social_messg* action, char_data* target) {
-        const char* format;
-        char buf[MAX_STRING_LENGTH];
-
-        if(action->hide && !CAN_SEE(vict, ch))
-            return;
-
-        if(!target)
-            format = (ch == vict) ? action->char_no_arg : action->others_no_arg;
-        else if(target == ch)
-            format = (ch == vict) ? action->char_auto : action->others_auto;
-        else if(target == vict)
-            format = action->vict_found;
-        else
-            format = (ch == vict) ? action->char_found : action->others_found;
-
-        if(!format)
-            return;
-
-        expand_act(vict, format, buf, sizeof(buf), ch, NULL, target);
-
-        if (vict->guild>=0)
-            print_ch(vict, "[%s] %s\n\r", mName, buf);
-        else {
-            print_ch(vict, "#%d-[%s] %s\n\r",ch->guild, mName, buf);
-        }
+        if (vict->guild<0)
+            print_ch(vict, "#%d",ch->guild);
+        Channel::Action(ch, vict, action, target);
     }
 
 };
