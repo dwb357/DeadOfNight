@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/06/23 02:54:32 $
-*  $Revision: 1.26 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -37,13 +37,13 @@ string_block::string_block(void) {
 
 string_block::~string_block(void) {
     if(data)
-        FREE(data);
+        delete[] data;
 }
 
 void string_block::empty(void) {
     if(data)
-        FREE(data);
-
+        delete[] data;
+    data = 0;
     size = 0;
     cur = 0;
 }
@@ -116,7 +116,7 @@ void string_block::require(int need) {
         data = (char*) GC_debug_malloc_atomic(size, __FILE__, __LINE__);
 #else
 
-        CREATE(data, char, size);
+        data = new char[size];
 #endif
 
     } else if (need > size) {
@@ -174,7 +174,7 @@ void string_block::load(const char* filename) {
     data = (char*) GC_debug_malloc_atomic(size + 1, __FILE__, __LINE__);
 #else
 
-    CREATE(data, char, size + 1);
+    data = new char[size + 1];
 #endif
 
     if((length = read(fd, data, size)) != size)

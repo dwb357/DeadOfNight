@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/07 22:01:49 $
-*  $Revision: 1.58.2.4 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -171,12 +171,12 @@ void push_message(char_data *ch, char_data *victim, int cmd, bool succeed) {
     char buf[MAX_STRING_LENGTH];
     if (succeed) {
         snprintf(buf, sizeof(buf), "$n throws $mself against you, pushing you %s!",
-                 dir_desc[cmd]);
+                 (const char*) dir_desc[cmd]);
         act(buf,FALSE,ch,0,victim,TO_VICT);
         snprintf(buf, sizeof(buf), "You throw yourself against $N and push $M %s!",
-                 dir_desc[cmd]);
+                 (const char*) dir_desc[cmd]);
         act(buf,FALSE,ch,0,victim,TO_CHAR);
-        snprintf(buf, sizeof(buf), "$n throws $mself against $N and pushes $M out of the room %s!",dir_desc[cmd]);
+        snprintf(buf, sizeof(buf), "$n throws $mself against $N and pushes $M out of the room %s!", (const char*) dir_desc[cmd]);
         act(buf,FALSE,ch,0,victim,TO_NOTVICT);
     } else {
         snprintf(buf, sizeof(buf), "$n throws $mself against you, but fails to accomplish anything.");
@@ -446,8 +446,8 @@ void do_doorbash(COMMAND_ARGS) {
         }
     }
 
-    act("$n charges $Twards.", FALSE, ch, 0, (void*) dirs[dir], TO_ROOM);
-    print_ch(ch, "You charge %swards.\n\r", dirs[dir]);
+    act("$n charges $Twards.", FALSE, ch, 0, (const void*) dirs[dir], TO_ROOM);
+    print_ch(ch, "You charge %swards.\n\r", (const char*) dirs[dir]);
 
     WAIT_STATE(ch, PULSE_VIOLENCE*3);
 
@@ -468,7 +468,7 @@ void do_doorbash(COMMAND_ARGS) {
     /*
       now we've checked for failures, time to check for success;
     */
-    if (!ch->skills) {
+    if (ch->skills.empty()) {
         send_to_char("You're just a goofy mob.\n\r", ch);
     } else if (!ch->skills[SKILL_DOORBASH].learned) {
         send_to_char("You just don't know the nuances of door-bashing.\n\r",
@@ -625,8 +625,8 @@ void do_charge(COMMAND_ARGS) {
         char_to_room(ch, was_in);
 
         act("$n charges $T.",
-            TRUE, ch, NULL, (void*) dirs[dir], TO_ROOM);
-        print_ch(ch, "You charge %s.\n\r", dirs[dir]);
+            TRUE, ch, NULL, (const void*) dirs[dir], TO_ROOM);
+        print_ch(ch, "You charge %s.\n\r", (const char*) dirs[dir]);
 
         char_from_room(ch);
         char_to_room(ch, now_in);
@@ -634,10 +634,10 @@ void do_charge(COMMAND_ARGS) {
         do_look(ch, "", 0);
 
         char buf[80];
-        snprintf(buf, sizeof(buf),  "$n charges $N from the %s.", dirs[rev_dir[dir]]);
+        snprintf(buf, sizeof(buf),  "$n charges $N from the %s.", (const char*) dirs[rev_dir[dir]]);
         act(buf, TRUE, ch, NULL, targ, TO_ROOM);
 
-        snprintf(buf, sizeof(buf),  "$n charges you from the %s.", dirs[rev_dir[dir]]);
+        snprintf(buf, sizeof(buf),  "$n charges you from the %s.", (const char*) dirs[rev_dir[dir]]);
         act(buf, TRUE, ch, NULL, targ, TO_VICT);
     }
 
@@ -692,8 +692,8 @@ void do_charge(COMMAND_ARGS) {
             char_to_room(ch, was_in);
 
             act("$n charges $T.",
-                TRUE, ch, NULL, (void*) dirs[dir], TO_ROOM);
-            print_ch(ch, "Your momentum carries you %s.\n\r", dirs[dir]);
+                TRUE, ch, NULL, (const void*) dirs[dir], TO_ROOM);
+            print_ch(ch, "Your momentum carries you %s.\n\r", (const char*) dirs[dir]);
 
             char_from_room(ch);
             char_to_room(ch, now_in);
@@ -701,7 +701,7 @@ void do_charge(COMMAND_ARGS) {
             do_look(ch, "", 0);
 
             act("$n charges in from the $T.",
-                TRUE, ch, NULL, (void*) dirs[rev_dir[dir]], TO_ROOM);
+                TRUE, ch, NULL, (const void*) dirs[rev_dir[dir]], TO_ROOM);
 
             set_charging(targ, ch, dir);
             WAIT_STATE(ch, PULSE_VIOLENCE * 2);
@@ -827,8 +827,9 @@ craft_stage	forge_craft::stages[] =
         }
     };
 
-struct forge_info_t {
-    const char*	keyword;
+class forge_info_t {
+public:
+    sstring_t	keyword;
     int		vnum;
     int		ore;
 };
@@ -840,7 +841,7 @@ const forge_info_t forge_info[] = {
                                       { "sword",	VNUM_FORGE_SWORD,	2 },
                                       { "spear",	VNUM_FORGE_SPEAR,	3 },
                                       { "axe",	VNUM_FORGE_AXE,		3 },
-                                      { NULL }
+                                      { (const char*) NULL }
                                   };
 
 void forge_weapon(char_data *ch, char* args) {

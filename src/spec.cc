@@ -1,9 +1,9 @@
 /*************************************************************************
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.8 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -62,7 +62,7 @@ void base_special_procedure::set_defaults(option_list* options) {
 
         case opt_str:
             if(o->mDef.mStr) {
-                CREATE(this->*o->mVar.mStr, char, strlen(o->mDef.mStr) + 1);
+                this->*o->mVar.mStr = new char[strlen(o->mDef.mStr) + 1];
                 strncpy(this->*o->mVar.mStr, o->mDef.mStr, strlen(o->mDef.mStr) + 1);
             } else
                 this->*o->mVar.mStr = 0;
@@ -102,6 +102,8 @@ bool base_special_procedure::parse_option(const char* option, option_list* optio
         return parse_int(option, arg, opt);
     case opt_str:
         return parse_str(option, arg, opt);
+    case opt_sstr:
+        return parse_sstr(option, arg, opt);
     }
 
     return false;
@@ -130,8 +132,13 @@ bool base_special_procedure::parse_int(const char* option, const char* arg, opti
 }
 
 bool base_special_procedure::parse_str(const char* option, const char* arg, option_list* o) {
-    CREATE(this->*o->mVar.mStr, char, strlen(arg) + 1);
+    this->*o->mVar.mStr = new char[strlen(arg) + 1];
     strncpy(this->*o->mVar.mStr, arg, strlen(arg) + 1);
+
+    return true;
+}
+bool base_special_procedure::parse_sstr(const char* option, const char* arg, option_list* o) {
+    this->*o->mVar.mSStr = arg;
 
     return true;
 }

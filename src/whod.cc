@@ -6,9 +6,9 @@
 *		      robert@diku.dk (Robert Martin-Legene),             *
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/05/24 14:58:24 $						  *
-*  $Revision: 1.18.2.2 $							  *
+*  $Author$							  *
+*  $Date$						  *
+*  $Revision$							  *
 \************************************************************************/
 
 #include "system.h"
@@ -119,7 +119,8 @@ void do_whod (char_data *ch, const char *arg, int cmd) {
     char tmp [MAX_STRING_LENGTH];
     int  bit;
 
-    static const char *modes[] = {
+booted=false;
+    static const sstring_t modes[] = {
                                      "name",
                                      "class",
                                      "level",
@@ -131,6 +132,7 @@ void do_whod (char_data *ch, const char *arg, int cmd) {
                                      "off",
                                      "\n"
                                  };
+booted=true;
 
     if(!USE_whod)
         return;
@@ -182,19 +184,19 @@ void do_whod (char_data *ch, const char *arg, int cmd) {
             }
         } else {
             if (IS_SET(whod_mode,1<<bit)) {
-                snprintf(buf, sizeof(buf), "%s will not be shown on WHOD.\n\r",modes[bit]);
+                snprintf(buf, sizeof(buf), "%s will not be shown on WHOD.\n\r", (const char*) modes[bit]);
                 *buf = toupper(*buf);
                 send_to_char(buf,ch);
-                snprintf(buf, sizeof(buf),  "%s removed from WHOD by %s.", modes [bit],GET_NAME(ch));
+                snprintf(buf, sizeof(buf),  "%s removed from WHOD by %s.", (const char*) modes [bit],GET_NAME(ch));
                 *buf = toupper(*buf);
                 LOG(buf);
                 REMOVE_BIT(whod_mode,1<<bit);
                 return;
             } else {
-                snprintf(buf, sizeof(buf), "%s will now be shown on WHOD.\n\r",modes[bit]);
+                snprintf(buf, sizeof(buf), "%s will now be shown on WHOD.\n\r", (const char*) modes[bit]);
                 *buf = toupper(*buf);
                 send_to_char(buf, ch);
-                snprintf(buf, sizeof(buf), "%s added to WHOD by %s.",modes[bit],GET_NAME(ch));
+                snprintf(buf, sizeof(buf), "%s added to WHOD by %s.", (const char*) modes[bit],GET_NAME(ch));
                 *buf = toupper(*buf);
                 LOG(buf);
                 SET_BIT(whod_mode,1<<bit);

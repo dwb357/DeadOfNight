@@ -4,9 +4,9 @@
 *         Controls earthquakes now too.                                   *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/05/24 14:58:24 $						  *
-*  $Revision: 1.32.2.1 $							  *
+*  $Author$							  *
+*  $Date$						  *
+*  $Revision$							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -304,25 +304,25 @@ static void GetMonth( int month) {
         return;
 
     if (month <= 1)
-        send_to_outdoor(" It is bitterly cold outside\n\r");
+        send_to_outdoor("It is bitterly cold outside.\n\r");
     else if (month <=2)
-        send_to_outdoor(" It is very cold \n\r");
+        send_to_outdoor("It is very cold.\n\r");
     else if (month <=4)
-        send_to_outdoor(" It is chilly outside \n\r");
+        send_to_outdoor("It is chilly outside.\n\r");
     else if (month <= 5)
-        send_to_outdoor(" The flowers start to bloom \n\r");
+        send_to_outdoor("The flowers start to bloom.\n\r");
     else if (month <= 11)
-        send_to_outdoor(" It is warm and humid. \n\r");
+        send_to_outdoor("It is warm and humid.\n\r");
     else if (month <= 12)
-        send_to_outdoor(" It starts to get a little windy \n\r");
+        send_to_outdoor("It starts to get a little windy.\n\r");
     else if (month <= 13)
-        send_to_outdoor(" The air is getting chilly \n\r");
+        send_to_outdoor("The air is getting chilly.\n\r");
     else if (month <= 14)
-        send_to_outdoor(" The leaves start to change colors. \n\r");
+        send_to_outdoor("The leaves start to change colors.\n\r");
     else if (month <= 15)
-        send_to_outdoor(" It starts to get cold \n\r");
+        send_to_outdoor("It starts to get cold.\n\r");
     else if (month <= 16)
-        send_to_outdoor(" It is bitterly cold outside \n\r");
+        send_to_outdoor("It is bitterly cold outside.\n\r");
 
 }
 

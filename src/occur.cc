@@ -2,9 +2,9 @@
  *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.13.2.2 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -77,14 +77,13 @@ bool OccurToMob(char_data* targ,
                 OccurType type,
                 long subType,
                 const char* argument) {
-    SpecialProc*	special;
     MobOccurHandler	proc;
     InterestType	interest = (InterestType) (1 << type);
 
-    for(special = targ->specials ; special ; special = special->next) {
-        if((proc = (MobOccurHandler) special->proc) != NULL &&
-                (special->interest & interest) &&
-                (*proc)(targ, sender, type, subType, argument, special))
+    for(unsigned int i=0;i< targ->specials.size() ;++i) {
+        if((proc = (MobOccurHandler) targ->specials[i].proc) != NULL &&
+                (targ->specials[i].interest & interest) &&
+                (*proc)(targ, sender, type, subType, argument, &targ->specials[i]))
             return TRUE;
     }
 
@@ -96,14 +95,13 @@ bool OccurToObj(obj_data* targ,
                 OccurType type,
                 long subType,
                 const char* argument) {
-    SpecialProc*	special;
     ObjOccurHandler	proc;
     InterestType	interest = (InterestType) (1 << type);
 
-    for(special = targ->specials ; special ; special = special->next) {
-        if((proc = (ObjOccurHandler) special->proc) != NULL &&
-                (special->interest & interest) &&
-                (*proc)(targ, sender, type, subType, argument, special))
+    for(unsigned int i=0;i< targ->specials.size() ;++i) {
+        if((proc = (ObjOccurHandler) targ->specials[i].proc) != NULL &&
+                (targ->specials[i].interest & interest) &&
+                (*proc)(targ, sender, type, subType, argument, &targ->specials[i]))
             return TRUE;
     }
 
@@ -115,14 +113,13 @@ bool OccurToRoom(room_data* targ,
                  OccurType type,
                  long subType,
                  const char* argument) {
-    SpecialProc*	special;
     RoomOccurHandler	proc;
     InterestType	interest = (InterestType) (1 << type);
 
-    for(special = targ->specials ; special ; special = special->next) {
-        if((proc = (RoomOccurHandler) special->proc) != NULL &&
-                (special->interest & interest) &&
-                (*proc)(targ, sender, type, subType, argument, special))
+    for(unsigned int i=0;i< targ->specials.size() ;++i) {
+        if((proc = (RoomOccurHandler) targ->specials[i].proc) != NULL &&
+                (targ->specials[i].interest & interest) &&
+                (*proc)(targ, sender, type, subType, argument, &targ->specials[i]))
             return TRUE;
     }
 

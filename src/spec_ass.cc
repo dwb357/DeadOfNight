@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:18 $
-*  $Revision: 1.85 $
+*  $Author$
+*  $Date$
+*  $Revision$
 **************************************************************************/
 
 #include "system.h"
@@ -39,8 +39,9 @@ ObjOccurHandler		ObjProcByName(const char* name);
 
 #define MAKE_PROC(x, i)	{ #x, x, i }
 
-struct proc_assoc {
-    const char*		name;
+class proc_assoc {
+public:
+    sstring_t		name;
     void*		proc;
     unsigned long	interest;
 };
@@ -53,8 +54,9 @@ enum
     interestGlue = (interestInit | interestClone | interestFree)
 };
 
-struct mob_proc_assoc {
-    const char*		name;
+class mob_proc_assoc {
+public:
+    sstring_t		name;
     MobOccurHandler	proc;
     unsigned long	interest;
 }
@@ -170,8 +172,9 @@ const int	mob_proc_count = (sizeof(mob_proc_associations) /
                             sizeof(*mob_proc_associations));
 
 
-struct obj_proc_assoc {
-    const char*		name;
+class obj_proc_assoc {
+public:
+    sstring_t		name;
     ObjOccurHandler	proc;
     unsigned long	interest;
 }
@@ -194,8 +197,9 @@ obj_proc_associations[] =
 const int	obj_proc_count = (sizeof(obj_proc_associations) /
                             sizeof(*obj_proc_associations));
 
-struct room_proc_assoc {
-    const char*		name;
+class room_proc_assoc {
+public:
+    sstring_t		name;
     RoomOccurHandler	proc;
     unsigned long	interest;
 }
@@ -271,18 +275,17 @@ int AddMobProc(char_data* mob, const char* full) {
     if(assoc == 0)
         return 0;
 
-    SpecialProc* it = new SpecialProc(full, assoc->interest, 0, assoc->proc);
+    mob->specials.push_back(SpecialProc(full, assoc->interest, 0, assoc->proc));
 
-    it->next = mob->specials;
-    mob->specials = it;
+    SpecialProc* it = &mob->specials.back();
 
     if(it->interest & interestInit)
         ((MobOccurHandler) it->proc)(mob, NULL, occurInit, 0, name, it);
 
     /* make sure the idle time bit is set correctly */
     REMOVE_BIT(mob->mob_act, ACT_IDLE);
-    for(it = mob->specials ; it ; it = it->next)
-        if(it->interest & interestIdle) {
+    for(unsigned int i=0;i<mob->specials.size() ; ++i)
+        if(mob->specials[i].interest & interestIdle) {
             SET_BIT(mob->mob_act, ACT_IDLE);
             break;
         }
@@ -302,10 +305,9 @@ int AddObjProc(obj_data* obj, const char* full) {
     if(assoc == 0)
         return 0;
 
-    SpecialProc* it = new SpecialProc(full, assoc->interest, 0, assoc->proc);
+    obj->specials.push_back(SpecialProc(full, assoc->interest, 0, assoc->proc));
 
-    it->next = obj->specials;
-    obj->specials = it;
+    SpecialProc* it = &obj->specials.back();
 
     if(it->interest & interestInit)
         ((ObjOccurHandler) it->proc)(obj, NULL, occurInit, 0, name, it);
@@ -326,10 +328,9 @@ int AddRoomProc(room_data* room, const char* full) {
     if(assoc == 0)
         return 0;
 
-    SpecialProc* it = new SpecialProc(full, assoc->interest, 0, assoc->proc);
+    room->specials.push_back(SpecialProc(full, assoc->interest, 0, assoc->proc));
 
-    it->next = room->specials;
-    room->specials = it;
+    SpecialProc* it = &room->specials.back();
 
     if(it->interest & interestInit)
         ((RoomOccurHandler) it->proc)(room, NULL, occurInit, 0, name, it);
@@ -338,37 +339,33 @@ int AddRoomProc(room_data* room, const char* full) {
 }
 
 int MobHasProc(char_data* mob, MobOccurHandler proc) {
-    SpecialProc*	spec;
-
-    for(spec = mob->specials ; spec ; spec = spec->next)
-        if(spec->proc == (void*) proc)
+    for(unsigned int i=0;i<mob->specials.size() ;++i)
+        if(mob->specials[i].proc == (void*) proc)
             return 1;
     return 0;
 }
 
 int ObjHasProc(obj_data* obj, ObjOccurHandler proc) {
-    SpecialProc*	spec;
-
-    for(spec = obj->specials ; spec ; spec = spec->next)
-        if(spec->proc == (void*) proc)
+    for(unsigned int i=0;i<obj->specials.size() ;++i)
+        if(obj->specials[i].proc == (void*) proc)
             return 1;
     return 0;
 }
 
 int RoomHasProc(room_data* room, RoomOccurHandler proc) {
-    SpecialProc*	spec;
-
-    for(spec = room->specials ; spec ; spec = spec->next)
-        if(spec->proc == (void*) proc)
+    for(unsigned int i=0;i<room->specials.size() ;++i)
+        if(room->specials[i].proc == (void*) proc)
             return 1;
     return 0;
 }
 
-SpecialProc* ProcInList(SpecialProc* list, void* proc) {
-    while(list && (list->proc != proc))
-        list = list->next;
-
-    return list;
+SpecialProc* ProcInList(vector<SpecialProc>& list, void* proc) {
+    unsigned int i=0;
+    while(i<list.size() && (list[i].proc != proc))
+        ++i;
+    if (i<list.size())
+        return &list[i];
+    return NULL;
 }
 
 void do_proc(COMMAND_ARGS) {

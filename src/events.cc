@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:18 $
-*  $Revision: 1.34.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -35,6 +35,10 @@ static event_t::event_queue_t*	real_events;
 static event_t::event_queue_t*	pulse_events;
 static int			pulse_hash;
 
+game_list<event_t*>		delete_event_list;
+long event_t::currentMax = 1;
+map<EVENTDATA, event_t*> event_t::event_hash;
+
 /* external static routines */
 void event_t::init(void) {
     pulse_hash = PULSE_PER_MUD_HOUR * 4;
@@ -51,6 +55,11 @@ void event_t::kill(void) {
 event_t::event_t(const char* t, ...) {
     va_list	args;
 
+    event_hash.insert(pair<long,event_t*>(currentMax,this));
+    mEventIdent=currentMax;
+    currentMax++;
+    mLive = true;
+
     m_when = 0;
     m_pulse = TRUE;
     m_queue = 0;
@@ -63,6 +72,11 @@ event_t::event_t(const char* t, ...) {
 }
 
 event_t::event_t(const event_t& src) {
+    event_hash.insert(pair<long,event_t*>(currentMax,this));
+    mEventIdent=currentMax;
+    currentMax++;
+    mLive = true;
+
     m_when = src.m_when;
     m_pulse = src.m_pulse;
     m_queue = 0;
@@ -76,7 +90,16 @@ event_t::event_t(const event_t& src) {
 
 event_t::~event_t(void) {
     cancel();
-    FREE(m_tag);
+    event_hash.erase(mEventIdent);
+    if (!mLive)
+        delete_event_list.erase(this);
+}
+
+void event_t::kill_me() {
+    if (mLive) {
+        mLive=false;
+        delete_event_list.push_back(this);
+    }
 }
 
 void event_t::process_all(long when, bool pulse) {
@@ -88,12 +111,13 @@ void event_t::process_all(long when, bool pulse) {
         list = real_events;
 
     while(!list->empty()) {
-        event_t*	event = *list->begin();
+        event_t*	event;
+        FindTypedEvent(*list->begin(), event);
 
-        if(event->m_tag == (char*) 0xfeedfeed) {
+        if(!event) {
             log("Freed event still in queue.");
             list->pop_front();
-            event->m_queue = 0;
+            continue;
         }
 
         if(event->m_when > when)
@@ -128,17 +152,18 @@ void event_t::queue(long when, bool pulse) {
         list = real_events;
 
     event_queue_t::iterator i;
-
+    event_t* temp;
     if(list->end() == list->begin())
-        list->push_back(this);
-    else if(list->end()[-1]->m_when <= when)
-        list->push_back(this);
+        list->push_back(EventIdent());
+    else if(FindTypedEvent(list->end()[-1],temp) && temp && temp->m_when <= when)
+        list->push_back(EventIdent());
     else {
         for(i = list->begin() ; i != list->end() ; ++i) {
-            if((*i)->m_when > when)
+            FindTypedEvent(*i,temp);
+            if(temp && temp->m_when > when)
                 break;
         }
-        list->insert(i, this);
+        list->insert(i, this->EventIdent());
     }
 
     m_queue = list;
@@ -150,7 +175,7 @@ void event_t::cancel(void) {
     if(m_queue) {
         event_queue_t::iterator it = find(m_queue->begin(),
                                           m_queue->end(),
-                                          this);
+                                          this->EventIdent());
 
         if(it != m_queue->end())
             m_queue->erase(it);
@@ -161,7 +186,7 @@ void event_t::cancel(void) {
 
 void event_t::describe(char* buf, int max) const {
     snprintf(buf, max, "%08lx %10.10ld %s\n\r",
-             (long) this, m_when, m_tag ? m_tag : "no tag");
+             (long) this, m_when, m_tag ? (const char*) m_tag : "no tag");
 }
 
 void event_t::tag(const char* fmt, ...) {
@@ -177,10 +202,8 @@ void event_t::tag(const char* fmt, va_list args) {
 
     vsnprintf(buf, sizeof(buf), fmt, args);
 
-    if(m_tag)
-        FREE(m_tag);
 
-    m_tag = str_dup(buf);
+    m_tag = buf;
 }
 
 void do_events(COMMAND_ARGS) {
@@ -201,9 +224,10 @@ void do_events(COMMAND_ARGS) {
         for(i = 0 ; i < pulse_hash ; ++i) {
             event_t::event_queue_t* list = &pulse_events[i];
             event_t::event_queue_t::iterator it;
-            for(it = list->begin() ; it < list->end() ; it++) {
-                event_t*	ev = *it;
-                if(!strncmp(ev->tag(), mask, mask_len)) {
+            for(it = list->begin() ; it != list->end() ; it++) {
+                event_t*	ev;
+                FindTypedEvent(*it,ev);
+                if(ev && !strncmp(ev->tag(), mask, mask_len)) {
                     ev->describe(line, sizeof(line));
                     sb.append(line);
                 }
@@ -217,8 +241,9 @@ void do_events(COMMAND_ARGS) {
         print_ch(ch, "Real Events:\n\r");
 
         for(it = real_events->begin() ; it < real_events->end() ; it++) {
-            event_t*	ev = *it;
-            if(!strncmp(ev->tag(), mask, mask_len)) {
+            event_t*	ev;
+            FindTypedEvent(*it,ev);
+            if(ev && !strncmp(ev->tag(), mask, mask_len)) {
                 ev->describe(line, sizeof(line));
                 sb.append(line);
             }
@@ -238,7 +263,7 @@ void do_events(COMMAND_ARGS) {
         for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i) {
             event_t*	event;
 
-            if((event = mob->timers[i]) != NULL) {
+            if((event = FindTypedEvent(mob->timers[i],event)) != NULL) {
                 event->describe(line, sizeof(line));
                 sb.append(line);
             }

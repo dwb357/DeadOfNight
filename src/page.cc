@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:27 $
-*  $Revision: 1.23.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -29,7 +29,8 @@
 #include <list>
 
 /* internal data structures */
-struct page_t {
+class page_t {
+public:
     sstring_t		pager;
     sstring_t		pagee;
     sstring_t		message;

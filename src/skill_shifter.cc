@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/07 22:01:49 $
-*  $Revision: 1.67.2.3 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -39,8 +39,10 @@
 /*** shapeshifter skills ***/
 
 void do_form(COMMAND_ARGS) {
-    static struct form_stuff {
-        char *name;
+booted=false;
+    static class form_stuff {
+    public:
+        sstring_t name;
         int att_type;
     }
     forms[] =
@@ -51,8 +53,10 @@ void do_form(COMMAND_ARGS) {
             { "claws",   TYPE_CLAW },
             { "axes",    TYPE_CLEAVE },
             { "whips",   TYPE_WHIP },
-            { 0,         0 }
+            { (const char*) 0,         0 }
         };
+booted=true;
+
     int i;
     char name[MAX_INPUT_LENGTH];
     form_stuff* ptr;
@@ -73,7 +77,7 @@ void do_form(COMMAND_ARGS) {
     if(is_abbrev(name, "help")) {
         send_to_char("The following forms are possible:\n\r",ch);
         for(ptr = forms ; ptr->name ; ptr++) {
-            print_ch(ch, "%s\n\r", ptr->name);
+            print_ch(ch, "%s\n\r", (const char*) ptr->name);
         }
         return;
     }
@@ -120,7 +124,7 @@ void do_form(COMMAND_ARGS) {
                APPLY_ATTACK_TYPE, ptr->att_type, 0,
                APPLY_LAST);
 
-    print_ch(ch, "Your arms and hands melt and shift, reforming as deadly %s!\n\r", ptr->name);
+    print_ch(ch, "Your arms and hands melt and shift, reforming as deadly %s!\n\r", (const char*) ptr->name);
     act("$n's arms and hands melt and shift, reforming as deadly $T!",
         TRUE,ch,0,ptr->name,TO_ROOM);
 
@@ -516,9 +520,11 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse) {
 
         LearnFromMistake(ch, SKILL_SHIFT, 0);
 
-        if(corpse->corpse_timer)
-            corpse->corpse_timer->process(pulse);
-        else
+        if(corpse->corpse_timer) {
+            event_t* temp;
+            if (FindTypedEvent(corpse->corpse_timer, temp))
+                temp->process(pulse);
+        } else
             extract_obj(corpse);
 
         extract_char(mob);

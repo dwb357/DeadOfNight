@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/14 21:46:17 $
-*  $Revision: 1.3 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -106,6 +106,9 @@ int main (int argc, char **argv) {
 
     GC_enable_incremental();
 #endif
+
+    // let the sstring routine know that global init is done.
+    booted=true; 
 
     ring_init();
 

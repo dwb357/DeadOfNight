@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/05/22 06:23:28 $						  *
-*  $Revision: 1.15.2.1 $							  *
+*  $Author$							  *
+*  $Date$						  *
+*  $Revision$							  *
  */
 
 #include "system.h"
@@ -21,9 +21,10 @@
 #include <map>
 
 /* build a path to the nearest character answering to name */
-struct ncir_data {
-    char*	name;
-    char_data*	victim;
+class ncir_data {
+public:
+    sstring_t	name;
+    GAMEDATA	victim;
 };
 
 static int named_char_in_room(int room_nr, void* c_data) {
@@ -33,7 +34,7 @@ static int named_char_in_room(int room_nr, void* c_data) {
     if((roomp = real_roomp(room_nr)) != 0) {
         CHAR_IN_GDLIST(ch, roomp->people)
         if(isname(ncir->name, GET_IDENT(ch))) {
-            ncir->victim = ch;
+            ncir->victim = ch->Ident();
             return 1;
         }
         END;
@@ -48,16 +49,17 @@ track_path* path_to_name(int in_room, char* name, int depth, int flags) {
 
     if((path = path_build(in_room, named_char_in_room,
                           &ncir, depth, flags)) != 0)
-        path->victim = ncir.victim->Ident();
+        path->victim = ncir.victim;
 
     return path;
 }
 
 
 /* build a path to the nearest character with the exact name */
-struct fnir_data {
+class fnir_data {
+public:
     sstring_t	name;
-    char_data*	victim;
+    GAMEDATA	victim;
 };
 
 static int full_name_in_room(int room_nr, void* c_data) {
@@ -67,7 +69,7 @@ static int full_name_in_room(int room_nr, void* c_data) {
     if((roomp = real_roomp(room_nr)) != 0) {
         CHAR_IN_GDLIST(ch, roomp->people)
         if(ch->name == fnir->name) {
-            fnir->victim = ch;
+            fnir->victim = ch->Ident();
             return 1;
         }
         END;
@@ -86,7 +88,7 @@ track_path* path_to_full_name(int in_room, char* name,
 
     if((path = path_build(in_room, full_name_in_room, &fnir,
                           depth, flags)) != 0)
-        path->victim = fnir.victim->Ident();
+        path->victim = fnir.victim;
 
     return path;
 }
@@ -129,7 +131,7 @@ track_path* path_to_room(int in_room, int to_room, int depth, int flags) {
 /* return the next step to take to get us to the target room */
 int path_dir(int room_nr, track_path* path) {
     int		i, retry;
-    track_step	*move;
+
     char_data* tmp_ch = FindChar(path->victim);
     if(tmp_ch) {
         if(tmp_ch->mob_act & ACT_LURKER)
@@ -139,8 +141,8 @@ int path_dir(int room_nr, track_path* path) {
             return -1;
 
         if(tmp_ch->in_room != path->dest) {			/* make sure victim hasn't moved */
-            for(move = path->moves, i = 0 ; i < path->count ; ++i, ++move)
-                if(move->room_nr == tmp_ch->in_room)
+            for(i = 0 ; i < path->count ; ++i)
+                if(path->moves[i].room_nr == tmp_ch->in_room)
                     break;	/* it's ok, they're still on our path */
 
             if((i >= path->count) && !path_rebuild(room_nr, path))
@@ -149,9 +151,9 @@ int path_dir(int room_nr, track_path* path) {
     }
 
     for(retry = 1 ; retry > 0 ; retry--) {
-        for(move = path->moves, i = 0 ; i < path->count ; ++i, ++move)
-            if(move->room_nr == room_nr)
-                return move->dir;
+        for(i = 0 ; i < path->count ; ++i)
+            if(path->moves[i].room_nr == room_nr)
+                return path->moves[i].dir;
 
         /* we aren't on the path any more, build it again if possible */
         if(!tmp_ch || !path_rebuild(room_nr, path))
@@ -165,9 +167,9 @@ int path_dir(int room_nr, track_path* path) {
 /* kill a path and associated */
 void path_kill(track_path* path) {
     if(path) {
-        if(path->moves)
-            FREE(path->moves);
-        FREE(path);
+        if(!path->moves.empty())
+            path->moves.erase(path->moves.begin(),path->moves.end());
+        delete path;
     }
 }
 
@@ -179,7 +181,8 @@ void path_kill(track_path* path) {
 #define GO_OK_SMARTER(exit)  (!IS_SET(exit->exit_info,EX_LOCKED)\
                  && (exit->to_room != NOWHERE))
 
-struct bp_elem {
+class bp_elem {
+public:
     bp_elem(void) {
         room_nr = -1;
         dir = -1;
@@ -239,8 +242,8 @@ track_path* path_build(int in_room, build_path_func predicate,
                 /* next room */
                 if((predicate)(tmp_room, c_data)) {
                     /* create the path itself */
-                    CREATE(path, track_path, 1);
-                    CREATE(path->moves, track_step, count + 1);
+                    path = new track_path;
+                    path->moves.resize(count + 1);
                     path->dest = tmp_room;
                     path->flags = flags;
                     path->depth = depth;
@@ -276,7 +279,7 @@ track_path* path_build(int in_room, build_path_func predicate,
 
 track_path* path_rebuild(int from_room, track_path* path) {
     track_path*	new_path;
-    track_step*	temp;
+
     if(!path)
         return NULL;
     char_data* tmp_ch = FindChar(path->victim);
@@ -287,9 +290,7 @@ track_path* path_rebuild(int from_room, track_path* path) {
     if(!new_path)
         return NULL;
 
-    temp = path->moves;
     path->moves = new_path->moves;
-    new_path->moves = temp;
 
     path->count = new_path->count;
 

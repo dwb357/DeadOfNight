@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/28 21:27:48 $
-*  $Revision: 1.17 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -24,7 +24,8 @@
 #include "spelltab.h"
 #include "fight.h"
 
-struct breaths {
+class breaths {
+public:
     int number;
     int mana_cost;
 };

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/08/10 07:08:48 $
-*  $Revision: 1.269 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -93,7 +93,6 @@ char PeacefulFlag = 1;
 void load_messages(void) {
     FILE *f1;
     int i,type;
-    message_type *messages;
     char chk[100];
 
     if(!(f1 = fopen(MESS_FILE, "r"))) {
@@ -108,7 +107,6 @@ void load_messages(void) {
     for (i = 0; i < MAX_MESSAGES; i++)	{
         fight_messages[i].a_type = 0;
         fight_messages[i].number_of_attacks=0;
-        fight_messages[i].msg = 0;
     }
 
     fscanf(f1, " %s \n", chk);
@@ -123,24 +121,24 @@ void load_messages(void) {
             exit(0);
         }
 
-        CREATE(messages,message_type,1);
         fight_messages[i].number_of_attacks++;
         fight_messages[i].a_type=type;
-        messages->next=fight_messages[i].msg;
-        fight_messages[i].msg=messages;
+        fight_messages[i].msg.push_back(message_type());
+        message_type* messages =  &fight_messages[i].msg.back();
 
-        messages->die_msg.attacker_msg      = fread_string(f1);
-        messages->die_msg.victim_msg        = fread_string(f1);
-        messages->die_msg.room_msg          = fread_string(f1);
-        messages->miss_msg.attacker_msg     = fread_string(f1);
-        messages->miss_msg.victim_msg       = fread_string(f1);
-        messages->miss_msg.room_msg         = fread_string(f1);
-        messages->hit_msg.attacker_msg      = fread_string(f1);
-        messages->hit_msg.victim_msg        = fread_string(f1);
-        messages->hit_msg.room_msg          = fread_string(f1);
-        messages->god_msg.attacker_msg      = fread_string(f1);
-        messages->god_msg.victim_msg        = fread_string(f1);
-        messages->god_msg.room_msg          = fread_string(f1);
+        messages->die_msg.attacker_msg.fread(f1);
+        messages->die_msg.victim_msg.fread(f1);
+        messages->die_msg.room_msg.fread(f1);
+        messages->miss_msg.attacker_msg.fread(f1);
+        messages->miss_msg.victim_msg.fread(f1);
+        messages->miss_msg.room_msg.fread(f1);
+        messages->hit_msg.attacker_msg.fread(f1);
+        messages->hit_msg.victim_msg.fread(f1);
+        messages->hit_msg.room_msg.fread(f1);
+        messages->god_msg.attacker_msg.fread(f1);
+        messages->god_msg.victim_msg.fread(f1);
+        messages->god_msg.room_msg.fread(f1);
+
         fscanf(f1, " %s \n", chk);
         i++;
     }
@@ -150,25 +148,11 @@ void load_messages(void) {
 
 void kill_messages(void) {
     int				i;
-    message_list*	list;
 
-    for(list = fight_messages, i = MAX_MESSAGES ; i > 0 ; --i, ++list) {
-        message_type*	msg = list->msg;
-
-        if(msg) {
-            FREE(msg->die_msg.attacker_msg);
-            FREE(msg->die_msg.victim_msg);
-            FREE(msg->die_msg.room_msg);
-            FREE(msg->miss_msg.attacker_msg);
-            FREE(msg->miss_msg.victim_msg);
-            FREE(msg->miss_msg.room_msg);
-            FREE(msg->hit_msg.attacker_msg);
-            FREE(msg->hit_msg.victim_msg);
-            FREE(msg->hit_msg.room_msg);
-            FREE(msg->god_msg.attacker_msg);
-            FREE(msg->god_msg.victim_msg);
-            FREE(msg->god_msg.room_msg);
-            FREE(list->msg);
+    for(i = MAX_MESSAGES - 1 ; i >= 0 ; --i) {
+        if(!fight_messages[i].msg.empty()) {
+            fight_messages[i].msg.erase(fight_messages[i].msg.begin(),
+                                        fight_messages[i].msg.end());
         }
     }
 }
@@ -178,7 +162,7 @@ public:
     CombatEvent(char_data* ch)
             : event_t("combat: %s", GET_NAME(ch)) {
         m_char = ch->Ident();
-        ch->timers[COMBAT_TIMER] = this;
+        ch->timers[COMBAT_TIMER] = this->EventIdent();
     }
     ~CombatEvent(void) {
         char_data* ch = FindChar(m_char);
@@ -258,8 +242,10 @@ public:
             
             /* really annoying that we need to do this but - theres no 
                guarantee that this is actually the attackers timer anymore */
-            if(!(attacker->timers[COMBAT_TIMER]->queued()))
-                attacker->timers[COMBAT_TIMER]->queue(next_pulse(next), TRUE);
+            event_t* temp;
+            FindTypedEvent(attacker->timers[COMBAT_TIMER],temp);
+            if(temp && !(temp->queued()))
+                temp->queue(next_pulse(next), TRUE);
         }
     }
 
@@ -274,7 +260,7 @@ public:
         m_charger = charger->Ident();
         m_chargee = chargee->Ident();
         m_dir = dir;
-        charger->timers[CHARGE_TIMER] = this;
+        charger->timers[CHARGE_TIMER] = this->EventIdent();
     }
     ~ChargeEvent(void) {
         char_data* ch = FindChar(m_charger);
@@ -334,7 +320,7 @@ public:
     suffer_event(char_data* target)
             : event_t("suffer: %s", GET_NAME(target)) {
         m_target = target->Ident();
-        target->timers[SUFFER_TIMER] = this;
+        target->timers[SUFFER_TIMER] = this->EventIdent();
     }
 
     ~suffer_event(void) {
@@ -388,8 +374,12 @@ void update_pos(char_data *victim ) {
     if(suffering) {
         if(!victim->timers[SUFFER_TIMER])
             new suffer_event(victim);
-    } else if(victim->timers[SUFFER_TIMER])
-        delete victim->timers[SUFFER_TIMER];
+    } else if(victim->timers[SUFFER_TIMER]) {
+        event_t* temp;
+        FindTypedEvent(victim->timers[SUFFER_TIMER], temp);
+        if (temp)
+            delete temp;
+    }
 }
 
 
@@ -640,15 +630,17 @@ void set_fighting(char_data *ch, char_data *vict) {
     ch->fighting = vict->Ident();
 
     if(!ch->timers[COMBAT_TIMER])
-        ch->timers[COMBAT_TIMER] = new CombatEvent(ch);
-
-    if(!ch->timers[COMBAT_TIMER]->queued()) {
+        ch->timers[COMBAT_TIMER] = (new CombatEvent(ch))->EventIdent();
+    
+    event_t* temp;
+    FindTypedEvent(ch->timers[COMBAT_TIMER],temp);
+    if(temp && !temp->queued()) {
         int wait = first_combat(ch);
         descriptor_data* tmp_desc = FindDescriptor(ch->desc);
         if(tmp_desc)
             tmp_desc->wait = wait;
 
-        ch->timers[COMBAT_TIMER]->queue(next_pulse(wait), TRUE);
+        temp->queue(next_pulse(wait), TRUE);
     }
 
     update_regens(ch, updateAll);
@@ -769,7 +761,10 @@ void stop_fighting(char_data *ch) {
     }
 
     if(ch->timers[COMBAT_TIMER]) {
-        delete ch->timers[COMBAT_TIMER];
+        event_t* temp;
+        FindTypedEvent(ch->timers[COMBAT_TIMER], temp);
+        if (temp)
+            delete temp;
         ch->timers[COMBAT_TIMER] = 0;
     }
 
@@ -798,7 +793,7 @@ class corpse_timer : public object_event {
 public:
     corpse_timer(obj_data* object)
             : object_event(object, "corpse") {
-        object->corpse_timer = this;
+        object->corpse_timer = this->EventIdent();
     }
 
     ~corpse_timer(void) {
@@ -1226,13 +1221,13 @@ void group_gain(char_data *ch, char_data *victim) {
     END;
 }
 
-char *replace_string(char *str, char *weapon, char *weapon_s) {
+char *replace_string(const char *str, const char *weapon, const char *weapon_s) {
     static char buf[256];
     char *cp;
 
     cp = buf;
 
-    for (; *str; str++) {
+    for (; *str && (cp-buf)<256; str++) {
         if(*str == '#') {
             switch(*(++str)) {
             case 'W' :
@@ -1264,12 +1259,13 @@ void dam_message(int dam, char_data *ch, char_data *victim,
     obj_data *wield;
     char *buf;
     int factor;
-
-    static struct dam_weapon_type {
+booted=false;
+    static class dam_weapon_type {
+    public:
         int max_dam;		/* max damage for which to use this message */
-        char *to_room;
-        char *to_char;
-        char *to_victim;
+        sstring_t to_room;
+        sstring_t to_char;
+        sstring_t to_victim;
     }
     dam_weapons[] = {
 
@@ -1378,8 +1374,7 @@ void dam_message(int dam, char_data *ch, char_data *victim,
                                               "You try to #w $N, but just miss $M.",
                                               "You feel a slight breeze as $n barely misses you."    }
 
-                                      }
-                                      ;
+                                      };
     dam_weapon_type *ptr;
 
     w_type -= FIRST_WEAPON_DAMAGE; /* Change to base of table with text */
@@ -1796,7 +1791,7 @@ void FireShieldCheck(char_data* ch, char_data* v,
 
 void DamageMessages(char_data *ch, char_data *v, int dam,
                     int attacktype) {
-    int nr, max_hit, i, j;
+    int nr, max_hit, i;
     message_type *messages;
 
     if(attacktype == 0)
@@ -1817,9 +1812,10 @@ void DamageMessages(char_data *ch, char_data *v, int dam,
 
             nr = number(0, fight_messages[i].number_of_attacks - 1);
 
-            for(j=1,messages=fight_messages[i].msg;(j<nr)&&(messages);j++)
-                messages=messages->next;
-
+            if (nr<(int)fight_messages[i].msg.size())
+                messages=&fight_messages[i].msg[nr];
+            else
+                messages=&fight_messages[i].msg.back();
 
             if(!CanHurt(ch, v)) {
                 if(v != ch)
@@ -2038,7 +2034,8 @@ void death_cries(char_data* ch, char_data* victim, int death_type) {
     char victbuf[256];
     const char* message;
 
-    static char* death_messages[] =
+booted=false;
+    static sstring_t death_messages[] =
         {
             ACT_RED "### $N was just killed by $n in cold blood." ACT_NORMAL,
             ACT_RED "### $N was just killed by $n mercilessly." ACT_NORMAL,
@@ -2047,6 +2044,7 @@ void death_cries(char_data* ch, char_data* victim, int death_type) {
             ACT_RED "### $N was just massacred to death by $n." ACT_NORMAL,
             ACT_RED "### $N just became vitality impaired." ACT_NORMAL
         };
+booted=true;
 
     REMOVE_BIT(victim->flags, PLR_PKILLER);
     REMOVE_BIT(victim->flags, PLR_THIEF);
@@ -2437,7 +2435,7 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco) {
             dodge = (double) MaxSkill / 100.;
 
         // if they have skills, use their dodge skill
-        else if(0 != victim->skills)
+        else if(!victim->skills.empty())
             dodge = (double) victim->skills[SKILL_DODGE].learned / 100.;
 
         // if they have no dodge skill, they get hit
@@ -2537,7 +2535,7 @@ int GetWeaponDam(char_data *ch, char_data *v,
         }
     }
 
-    if(IS_AFFECTED(ch, AFF_BERSERK) && ch->skills)
+    if(IS_AFFECTED(ch, AFF_BERSERK) && !ch->skills.empty())
         dam += dam * ch->skills[SKILL_BERSERK].learned / 250;
     /* Gimhael made the above / 100 at first, this could mean DOUBLE damage! */
 
@@ -2662,9 +2660,9 @@ void range_hit(char_data *ch, char_data *targ,
         obj_to_room(missile, targ->in_room);
         act("You missed $N!", TRUE,ch,0,targ,TO_CHAR);
         act("$n narrowly misses $N!", TRUE,ch,0,targ,TO_ROOM);
-        snprintf(buf,sizeof(buf),"$p from %s narrowly misses you!\n\r",dir_from[dir]);
+        snprintf(buf,sizeof(buf),"$p from %s narrowly misses you!\n\r", (const char*) dir_from[dir]);
         act(buf, TRUE,targ,missile,0,TO_CHAR);
-        snprintf(buf,sizeof(buf),"$p from %s narrowly misses $n!",dir_from[dir]);
+        snprintf(buf,sizeof(buf),"$p from %s narrowly misses $n!", (const char*) dir_from[dir]);
         act(buf, TRUE,targ,missile,0,TO_ROOM);
 
         if(!IS_PC(targ)) {
@@ -2681,9 +2679,9 @@ void range_hit(char_data *ch, char_data *targ,
 
     obj_to_char(missile, targ);
     dam = dice(missile->value[1],missile->value[2]);
-    snprintf(buf,sizeof(buf),"$p %s hits you!\n\r",dir_from[dir]);
+    snprintf(buf,sizeof(buf),"$p %s hits you!\n\r", (const char*)dir_from[dir]);
     act(buf, TRUE,targ,missile,0,TO_CHAR);
-    snprintf(buf,sizeof(buf),"$p %s hits $n!",dir_from[dir]);
+    snprintf(buf,sizeof(buf),"$p %s hits $n!", (const char*) dir_from[dir]);
     act(buf, TRUE,targ,missile,0,TO_ROOM);
     snprintf(buf, sizeof(buf), "%s is dead! R.I.P.\n\r", GET_NAME(targ));
 
@@ -2712,8 +2710,13 @@ void set_charging(char_data* ch, char_data* targ, int dir) {
 }
 
 void stop_charging(char_data* charger) {
-    if(charger->timers[CHARGE_TIMER])
-        delete charger->timers[CHARGE_TIMER];
+    if(charger->timers[CHARGE_TIMER]) {
+        event_t* temp;
+        FindTypedEvent(charger->timers[CHARGE_TIMER],temp);
+        if (temp)
+            delete temp;
+        charger->timers[CHARGE_TIMER]=0;
+    }
 }
 
 int is_charging(char_data* charger, char_data* chargee) {
@@ -2722,7 +2725,8 @@ int is_charging(char_data* charger, char_data* chargee) {
 }
 
 /* control the fights going on */
-struct attack_counts_t {
+class attack_counts_t {
+public:
     int clss, level, count;
 }
 attack_counts[] =
@@ -3016,7 +3020,7 @@ int DamageOneItem(char_data *ch, int dam_type, obj_data *obj) {
     num = DamagedByAttack(ch, obj, dam_type);
     if(num != 0) {
         print_ch(ch, "%s is %s.\n\r",OBJS(obj, ch),
-                 ItemDamType[dam_type-1]);
+                 (const char*) ItemDamType[dam_type-1]);
         if(num == -1)		/* destroy object*/
             return(TRUE);
         else if(DamageItem(ch, obj, num))
@@ -3502,7 +3506,7 @@ int sneak_test (char_data *looker, char_data *ch) {
     if(IS_AFFECTED(looker, AFF_GREAT_SIGHT))
         return (FALSE);
 
-    if(!ch->skills)
+    if(ch->skills.empty())
         i = number (50, 90);
     else
         i = ch->skills[SKILL_SNEAK].learned;

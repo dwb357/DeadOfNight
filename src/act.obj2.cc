@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/09/06 02:38:06 $
-*  $Revision: 1.67 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -69,7 +69,7 @@ void name_from_drinkcon(obj_data *obj) {
 void name_to_drinkcon(obj_data *obj) {
     char buf[256];
 
-    snprintf(buf, sizeof(buf), "%s %s", drinknames[obj->value[2]], OBJ_NAME(obj));
+    snprintf(buf, sizeof(buf), "%s %s", (const char*) drinknames[obj->value[2]], OBJ_NAME(obj));
     obj->name = buf;
 }
 
@@ -110,8 +110,8 @@ void do_drink(COMMAND_ARGS) {
         if (temp->value[1]>0)  /* Not empty */
         {
             act("$n drinks $T from $p.",
-                TRUE, ch, temp, (void*) drinknames[temp->value[2]], TO_ROOM);
-            print_ch(ch,"You drink the %s.\n\r",drinknames[temp->value[2]]);
+                TRUE, ch, temp, (const void*) drinknames[temp->value[2]], TO_ROOM);
+            print_ch(ch,"You drink the %s.\n\r", (const char*) drinknames[temp->value[2]]);
 
             if (drink_aff[temp->value[2]][DRUNK] > 0 )
                 amount = (25-GET_COND(ch,THIRST))/
@@ -332,7 +332,7 @@ void do_pour(COMMAND_ARGS) {
     }
 
     print_ch(ch,"You pour the %s into the %s.\n\r",
-             drinknames[from_obj->value[2]],arg2);
+             (const char*) drinknames[from_obj->value[2]],arg2);
 
     /* New alias */
     if (to_obj->value[1]==0) {
@@ -395,7 +395,7 @@ void do_sip(COMMAND_ARGS) {
     }
 
     act("$n sips from the $o",TRUE,ch,temp,0,TO_ROOM);
-    print_ch(ch,"It tastes like %s.\n\r",drinknames[temp->value[2]]);
+    print_ch(ch,"It tastes like %s.\n\r", (const char*) drinknames[temp->value[2]]);
 
     gain_condition(ch,DRUNK,(int)(drink_aff[temp->value[2]][DRUNK]/4));
 
@@ -557,7 +557,7 @@ void perform_wear(char_data *ch, obj_data *obj_object,
         break;
     case WEAR_OFFHAND:
         if(IS_WEAPON(obj_object) &&
-                ch->skills && ch->skills[SKILL_DUAL_WIELD].learned) {
+                !ch->skills.empty() && ch->skills[SKILL_DUAL_WIELD].learned) {
             act("$n wields $p offhand.", TRUE, ch, obj_object, 0, TO_ROOM);
             act("You wield $p offhand.", TRUE, ch, obj_object, 0, TO_CHAR);
         } else {
@@ -870,7 +870,9 @@ void do_wear(COMMAND_ARGS) {
     char arg2[MAX_INPUT_LENGTH];
     obj_data *obj_object;
     int keyword;
-    static const char *keywords[] = {
+
+booted=false;
+    static const sstring_t keywords[] = {
                                         "light",
                                         "finger", "finger",
                                         "neck", "neck",
@@ -892,6 +894,7 @@ void do_wear(COMMAND_ARGS) {
                                         "hover",
                                         "\n"
                                     };
+booted=true;
 
     argument_interpreter(argument, arg1, arg2);
     if (!*arg1)
@@ -1023,7 +1026,7 @@ void do_quick_draw(COMMAND_ARGS) {
     } else if(obj->type_flag != ITEM_WEAPON &&
               obj->type_flag != ITEM_FIREWEAPON) {
         act("You can't wield $o.", FALSE, ch, obj, NULL, TO_CHAR);
-    } else if(!ch->skills ||
+    } else if(ch->skills.empty() ||
               (number(1,101) > (GET_DEX(ch) *
                                 ch->skills[SKILL_QUICK_DRAW].learned /
                                 MAX_STAT))) {

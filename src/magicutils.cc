@@ -3,9 +3,9 @@
 *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:13 $
-*  $Revision: 1.33 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -106,7 +106,7 @@ void SwitchStuff( char_data *giver, char_data *taker) {
         SetRacialAttribs(taker);
 
         // copy skills
-        if (!taker->skills)
+        if (taker->skills.empty())
             SpaceForSkills(taker);
         for (j = 0; j< MAX_SKILLS; j++) {
             taker->skills[j].learned = giver->skills[j].learned;
@@ -118,7 +118,6 @@ void SwitchStuff( char_data *giver, char_data *taker) {
      *  aliases
      */
     taker->aliases = giver->aliases;
-    giver->aliases = 0;
 
     /*
      *  transfer hunger/thirst conditions
@@ -260,7 +259,7 @@ void identify(char_data* ch, obj_data* obj) {
 
     case ITEM_WEAPON:
         print_ch(ch, "Damage: %s for %ldd%ld\n\r",
-                 attack_hit_text[obj->value[3]].plural,
+                 (const char*) attack_hit_text[obj->value[3]].plural,
                  obj->value[1], obj->value[2]);
         break;
 
@@ -320,7 +319,7 @@ void identify(char_data* ch, obj_data* obj) {
             case APPLY_SKILL:
                 applyspell=spell_by_number((aff->modifier>>16) & 0xffff);
                 if (applyspell)
-                    print_ch(ch, "    Affects: %s %s by %d\n\r", buf2, applyspell->name, aff->modifier & 0xffff);
+                    print_ch(ch, "    Affects: %s %s by %d\n\r", buf2, (const char*) applyspell->name, aff->modifier & 0xffff);
                 else 
                     print_ch(ch, "    Affects: %s no. %d by %d\n\r", buf2, (aff->modifier >> 16) & 0xffff, aff->modifier & 0xffff);
                 break;

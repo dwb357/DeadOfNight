@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.8.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -42,6 +42,30 @@ void game_data::kill(void) {
     }
 }
 
+
+descriptor_data::descriptor_data(bool stack)
+        : game_data(stack) {
+    /* init desc data */
+    connected  = CON_NAME;
+    wait = 1;
+    prompt_timer = 0;
+    *buf = '\0';
+    sstr = NULL;
+    input_fun = NULL;
+    showstr_head = 0;
+    showstr_point = 0;
+    *last_input= '\0';
+    character = 0;
+    snoop.snooping = 0;
+    snoop.snoop_by = 0;
+    hostname = 0;
+    pwd_attempt = 0;
+}
+
+descriptor_data::~descriptor_data(void) {}  
+
+
+
 // not sure where else to put this really.
 descriptor_data*      FindDescriptor(GAMEDATA id) {
     game_data* temp = game_data::FindGame(id);
@@ -52,16 +76,3 @@ descriptor_data*      FindDescriptor(GAMEDATA id) {
 
 
 
-#if 0
-void *game_data::operator new(size_t size) {
-    void *p;
-
-    CREATE(p, byte, size);
-
-    return p;
-}
-
-void game_data::operator delete(void *p, size_t size) {
-    FREE(p);
-}
-#endif

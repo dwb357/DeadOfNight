@@ -4,12 +4,18 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.12 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include <cstdio>
+#include <list>
+
+#define SS_HASH         8197
+
+
+extern bool booted;
 
 class sstring_ref;
 
@@ -63,7 +69,7 @@ public:
     }
 
     static void	stats(FILE* fp);
-
+    void lcase();
 private:
     sstring_ref* mData;
 };

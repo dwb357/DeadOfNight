@@ -4,12 +4,13 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:15 $
-*  $Revision: 1.11.4.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "util_mem.h"
+#include "sstring.h"
 #include <map>
 
 #include <cstdio>
@@ -21,26 +22,30 @@ public:
     CAliases(void);
     ~CAliases(void);
 
-    void Add(const char* pattern, const char* alias);
+    void Add(sstring_t& pattern, sstring_t& alias);
     char* Expand(const char* pattern, char* destination, int max) const;
-    const char* Find(const char* pattern) const;
-    void Delete(const char* pattern);
+    const char* Find(const char*) const;
+    void Delete(sstring_t& pattern);
+    void erase();
     bool Aliased(const char* pattern) const;
 
     void List(char_data* ch) const;
     int Size() const;
+
+    bool empty() const;
+
 
     bool Read(FILE* fp);
     bool Write(FILE* fp) const;
 
     class order {
     public:
-        bool operator()(const char* a, const char* b) const {
-            return strcmp(a, b) < 0;
+        bool operator()(const sstring_t& a, const sstring_t& b) const {
+            return a.compare(b) < 0;
         }
     };
 
-    typedef map<const char*, const char*, order, collectable>	alias_map;
+    typedef map<sstring_t, sstring_t, order, collectable> alias_map;
     typedef alias_map::iterator				iterator;
     typedef alias_map::const_iterator			const_iterator;
 

@@ -1,9 +1,9 @@
 /*************************************************************************
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:21 $
-*  $Revision: 1.11.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -47,7 +47,7 @@ string_block imotd;
 time_t imotd_time;
 
 FILE     *help_fl;		/* file for help texts (HELP <kwd>)*/
-help_index_element *help_index = 0;
+vector<help_index_element> help_index;
 int top_of_helpt;		/* top of help index table         */
 
 void boot_text_files(void) {
@@ -74,17 +74,19 @@ void kill_text_files(void) {
     greeting.empty();
 }
 
-int help_compare(const void* a, const void* b) {
-    return strcasecmp(((help_index_element*) a)->keyword,
-                      ((help_index_element*) b)->keyword);
+
+int help_compare(const help_index_element& a, const help_index_element& b) {
+    return strcasecmp(a.keyword, b.keyword);
+}
+bool operator<(const help_index_element& a, const help_index_element& b) {
+     return help_compare(a,b) < 0;
 }
 
 void build_help_index(void) {
-    help_index_element *list = 0;
     char buf[81], tmp[81];
     const char *scan;
     long pos;
-    int nr = 0, max = 0;
+    int nr = 0;
 
     if(!(help_fl = fopen(HELP_KWRD_FILE, "r"))) {
         log("  Could not open help file.");
@@ -103,17 +105,10 @@ void build_help_index(void) {
             if (!*tmp)
                 break;
 
-            if(nr >= max) {
-                max += 16;
-                if (!list) {
-                    CREATE(list, help_index_element, max);
-                } else  {
-                    RECREATE(list, help_index_element, max);
-                }
-            }
-
-            list[nr].pos = pos;
-            list[nr].keyword = str_dup(tmp);
+            help_index_element temp;
+            temp.pos = pos;
+            temp.keyword = tmp;
+            help_index.push_back(temp);
 
             nr++;
         }
@@ -126,21 +121,16 @@ void build_help_index(void) {
     }
 
     /* we might as well sort the stuff */
-    qsort(list, nr, sizeof(*list), help_compare);
-
-    help_index = list;
+    sort(help_index.begin(),help_index.end());
+   
     top_of_helpt = nr - 1;
 }
 
 void delete_help_index(void) {
-    int i;
 
-    for(i = 0 ; i <= top_of_helpt ; ++i)
-        if(help_index[i].keyword)
-            FREE(help_index[i].keyword);
-    FREE(help_index);
+    while(!help_index.empty())
+        help_index.pop_back();
 
-    help_index = 0;
     top_of_helpt = 0;
 
     fclose(help_fl);
@@ -177,10 +167,7 @@ void do_imotd(COMMAND_ARGS) {
     ch->imotd = imotd_time;
 }
 
-static int start_match(const void* pa, const void* pb) {
-    const char* a = (const char*) pa;
-    const help_index_element* el = (const help_index_element*) pb;
-
+static int start_match(const char* a, help_index_element& pb) {
     static const char* key = 0;
     static int len;
 
@@ -193,24 +180,21 @@ static int start_match(const void* pa, const void* pb) {
     if(!a)
         return 0;
 
-    return strncasecmp(a, el->keyword, len);
+    return strncasecmp(a, pb.keyword, len);
 }
 
-static int exact_match(const void* pa, const void* pb) {
-    const char* a = (const char*) pa;
-    const help_index_element* el = (const help_index_element*) pb;
-
-    return strcasecmp(a, el->keyword);
+static int exact_match(const char* a, help_index_element& pb) {
+    return strcasecmp(a, pb.keyword);
 }
 
 void do_help(COMMAND_ARGS) {
     char buf[MAX_STRING_LENGTH];
-    help_index_element* it;
+    help_index_element* it = 0;
 
     if (!ch->desc)
         return;
 
-    if (!help_index) {
+    if (help_index.empty()) {
         send_to_char("The help table is currently not available.", ch);
         return;
     }
@@ -221,16 +205,19 @@ void do_help(COMMAND_ARGS) {
     if (!*argument)
         argument = "help";
 
-    start_match(0, 0);
-
-    if((it = (help_index_element*) bsearch(argument, help_index,
-                                           top_of_helpt + 1,
-                                           sizeof(*help_index),
-                                           exact_match)) == 0)
-        it = (help_index_element*) bsearch(argument, help_index,
-                                           top_of_helpt + 1,
-                                           sizeof(*help_index),
-                                           start_match);
+    start_match(0, help_index[0]);
+    for (unsigned int i=0;i<help_index.size();i++) {
+         if (!exact_match(argument, help_index[i])) {
+             it=&help_index[i];
+             break;
+         }
+    }
+    for (unsigned int i=0;it==0 && i<help_index.size();i++) {
+         if (!start_match(argument, help_index[i])) {
+             it=&help_index[i];
+             break;
+         }
+    }
 
     if(it) {
         string_block sb;
@@ -259,7 +246,7 @@ void do_helptopics(COMMAND_ARGS) {
     sb.append("The following help topics are available to you:\n\r\n\r");
 
     for (i = 0; i<top_of_helpt; i++)
-        sb.printf("%-25s%s", help_index[i].keyword,
+        sb.printf("%-25s%s", (const char*) help_index[i].keyword,
                   (i%3) == 2 ? "\n\r" : "");
 
     sb.printf("\n\rTotal number of help topics on system: %d\n\r", i);

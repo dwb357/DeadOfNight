@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/07 22:01:49 $
-*  $Revision: 1.133.2.3 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -48,11 +48,6 @@
 #include "smart_mobs.h"
 #include "util_num.h"
 #include "newsaves.h"
-/* Data declarations */
-struct social_type {
-    char *cmd;
-    int next_line;
-};
 
 /* forward declarations */
 int attack_convict(char_data* ch);
@@ -894,7 +889,7 @@ int cityguard(char_data* targ, char_data *ch,
                             act("$n yells 'There's no need to fear!  A Cityguard is here!'",
                                 FALSE, targ, 0, 0, TO_ROOM);
 
-                        if (!targ->skills)
+                        if (targ->skills.empty())
                             SpaceForSkills(targ);
 
                         if (!targ->skills[SKILL_RESCUE].learned)
@@ -1603,7 +1598,7 @@ int ThrowChar(char_data *ch, char_data *v, int dir) {
             stop_fighting(v);
         }
         print_ch(ch, "%s picks you up and throws you %s\n\r",
-                 GET_NAME(ch), dirs[dir]);
+                 GET_NAME(ch), (const char*) dirs[dir]);
         old_room = v->in_room;
         char_from_room(v);
         char_to_room(v,(real_roomp(old_room))->dir_option[dir]->to_room);
@@ -1663,8 +1658,8 @@ int affect_status(memory *mem, char_data *ch,
         RECREATE(mem->names, char*, mem->c);
         RECREATE(mem->status, int, mem->c);
     } else {
-        CREATE(mem->names, char*, 1);
-        CREATE(mem->status, int, 1);
+        mem->names = new char*;
+        mem->status = new int;
     }
 
     mem->names[mem->c] = str_dup(GET_NAME(t));
@@ -1701,13 +1696,13 @@ int lattimore(char_data* targ, char_data *ch,
     switch(type) {
     case occurDelete:
         if(sp->extra)
-            FREE((void*) sp->extra);
+            delete (void*) sp->extra;
         break;
 
     case occurIdle:
         if (!targ->hunt_info) {
             if(!sp->extra) {
-                CREATE(mem, memory, 1);
+                mem = new memory;
                 mem->pointer = mem->c = mem->index = 0;
                 sp->extra = (int) mem;
             } else
@@ -1944,7 +1939,7 @@ int lattimore(char_data* targ, char_data *ch,
 
     case occurReceive:
         if(!sp->extra) {
-            CREATE(mem, memory, 1);
+            mem = new  memory;
             sp->extra = (int) mem;
             mem->pointer = mem->c = mem->index = 0;
         } else
@@ -2726,7 +2721,7 @@ int mindflayer(char_data* targ, char_data *ch,
     if(!FIGHTING(targ))
         return (FALSE);
 
-    if (!targ->skills)
+    if (targ->skills.empty())
         SpaceForSkills(targ);
 
     if (!(targ->clss & CLASS_PSI)) { /* should'nt be necessary, but */
@@ -3560,7 +3555,7 @@ int caster_for_hire(char_data* targ, char_data *ch,
     GET_GOLD(ch) -= cost;
 
     /* last but not least, cast it */
-    snprintf(buf, sizeof(buf),  " '%s' #c%ld", info->name, ch->Ident());
+    snprintf(buf, sizeof(buf),  " '%s' #c%ld", (const char*) info->name, ch->Ident());
     do_cast(targ, buf, 0);
 
     return TRUE;

@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/06/28 02:46:46 $
-*  $Revision: 1.91 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -20,6 +20,7 @@ typedef ubyte bool;
 #endif
 
 typedef long	GAMEDATA;
+typedef long 	EVENTDATA;
 typedef dword	experience_t;
 
 #include <cstdio>
@@ -34,6 +35,8 @@ typedef dword	experience_t;
 #include <list>
 #include <deque>
 #include <map>
+#include "CAliases.h"
+
 
 #define MAX_STRING_LENGTH   4096
 #define MAX_INPUT_LENGTH     160
@@ -45,7 +48,8 @@ class event_t;
 
 /* This structure is purely intended to be an easy way to transfer */
 /* and return information about time (real or mudwise).            */
-struct time_info_data {
+class time_info_data {
+public:
     word hours, day, month;
     word year;
 };
@@ -53,7 +57,8 @@ struct time_info_data {
 /*
  * memory stuff 
  */
-typedef struct {
+class Opinion {
+public:
     vector<GAMEDATA, ptrfree>	clist;
     int    		sex;	/*number 1=male,2=female,3=both,
     				  4=neut,5=m&n,6=f&n,7=all*/
@@ -62,21 +67,19 @@ typedef struct {
     dword    		vnum;	/* # */
     int    		evil;	/* align < evil = attack */
     int    		good;	/* align > good = attack */
-}
-Opinion;
+};
 
 
-struct SpecialProc {
+class SpecialProc {
+public:
     SpecialProc(const char* iName, dword iInterest,
                 dword iExtra, void* iProc) {
-        next = NULL;
         name = iName;
         proc = iProc;
         interest = iInterest;
         extra = iExtra;
     }
     SpecialProc(const SpecialProc& iSrc) {
-        next = NULL;
         name = iSrc.name;
         proc = iSrc.proc;
         interest = iSrc.interest;
@@ -84,7 +87,6 @@ struct SpecialProc {
     }
     ~SpecialProc(void) {}
 
-    SpecialProc*	next;
     sstring_t		name;
     void*		proc;	// type checked BEFORE we create
     dword		interest;
@@ -131,6 +133,7 @@ public:
     static long currentMax;
     static map<GAMEDATA, game_data*> game_hash; 
     static game_data* FindGame(GAMEDATA in) {
+         if (in==0) return NULL;
          map<GAMEDATA, game_data*>::iterator temp = game_hash.find(in);
          if (temp!=game_hash.end())
              return (*temp).second;
@@ -235,9 +238,11 @@ typedef std::vector<GAMEDATA>	GAMEDATAS;
 
 
 extern game_list<game_data*>		delete_list;
+extern game_list<event_t*>		delete_event_list;
 
 /* ======================== Structure for object ========================= */
-struct extra_descr_data {
+class extra_descr_data {
+public:
     sstring_t keyword;		/* Keyword in look/examine          */
     sstring_t description;	/* What to see                      */
 
@@ -258,7 +263,8 @@ struct extra_descr_data {
     }
 };
 
-struct obj_affected_type {
+class obj_affected_type {
+public:
     short location;		/* Which ability to change (APPLY_XXX) */
     long modifier;		/* How much it changes by              */
 };
@@ -315,10 +321,10 @@ public:
     GDLIST contains;		/* Contains objects                 */
 
     sstring_t char_name;
-    event_t*   corpse_timer;
-    event_t*   sound_timer;
+    EVENTDATA   corpse_timer;
+    EVENTDATA   sound_timer;
 
-    SpecialProc*	specials;
+    vector<SpecialProc>	specials;
 
     GAMEDATA		Ident(void);
 
@@ -328,7 +334,8 @@ private:
 
 /* ============  Auxilliary structures for rooms =====================*/
 
-struct room_direction_data {
+class room_direction_data {
+public:
     sstring_t general_description;	/* When look DIR.                  */
     sstring_t keyword;		/* for open/close                  */
     word exit_info;		/* Exit info                       */
@@ -336,7 +343,8 @@ struct room_direction_data {
     dword to_room;		/* Where direction leeds (NOWHERE) */
 };
 
-struct mob_death {
+class mob_death {
+public:
     mob_death(dword mob) {
         this->mob = mob;
         this->count = 1;
@@ -379,8 +387,8 @@ public:
     int  tele_time;		/* time to a teleport                 */
     int  tele_targ;		/* target room of a teleport          */
     int  tele_cnt;		/* countdown teleports                */
-    event_t* tele_event;	/* event trigger for timed teleports  */
-    event_t* river_event;	/* event trigger for river drifting   */
+    EVENTDATA tele_event;	/* event trigger for timed teleports  */
+    EVENTDATA river_event;	/* event trigger for river drifting   */
 
     sstring_t name;		/* Rooms name 'You are ...'           */
     sstring_t description;	/* Shown when entered                 */
@@ -388,10 +396,11 @@ public:
     room_direction_data *dir_option[6]; /* Directions           */
     FLAGS room_flags;		/* DEATH,DARK ... etc                 */
 
-    SpecialProc* specials;	// special proc list
+    vector<SpecialProc> specials;	// special proc list
 
     GDLIST contents;		/* List of items in room              */
-    GDLIST people;		/* List of NPC / PC in room           */
+    GDLIST people;	
+/* List of NPC / PC in room           */
 
     int mob_count;		/* how many in room		       */
     int pcs_in_room;
@@ -409,7 +418,8 @@ public:
 #define MAX_TONGUE  3
 #define MAX_AFFECT  25
 
-struct char_ability_data {
+class char_ability_data {
+public:
     byte str;
     byte intel;
     byte wis;
@@ -418,7 +428,8 @@ struct char_ability_data {
 };
 #define MAX_STAT	30
 
-struct char_skill_data {
+class char_skill_data {
+public:
 word learned :
     15;		/* % chance for success 0 = not learned   */
 bool recognize :
@@ -428,7 +439,7 @@ bool recognize :
 /* ================== Structure for player/non-player ===================== */
 class CAliases;
 class Board;
-struct track_path;
+class track_path;
 
 class char_data : public game_data, virtual public MTaggedObject {
 public:
@@ -569,7 +580,7 @@ public:
     sstring_t	prompt;
     sstring_t	hostname;
 
-    char_skill_data *skills; /* Skills                     */
+    vector<char_skill_data> skills; /* Skills                     */
 
     GAMEDATA equipment[MAX_WEAR]; /* Equipment array            */
 
@@ -585,14 +596,15 @@ public:
 
     dword rent_cost;		/* cost of last offer... */
 
-    CAliases *aliases;
+    CAliases aliases;
     int freeze;			/* char cant do anything      */
 
     FLAGS channels;		/* channels this character has blocked */
     word guild;			// guild membership
     word guild_level;		// guild level
 
-    struct {
+    class {
+    public:
         byte			valid;
         byte			clss;
         byte			level;
@@ -602,7 +614,7 @@ public:
 
 #define	MAX_CHAR_TIMERS		20
 
-    event_t*			timers[MAX_CHAR_TIMERS];
+    EVENTDATA			timers[MAX_CHAR_TIMERS];
 
     track_path*		hunt_info;
 
@@ -610,7 +622,7 @@ public:
 
     GAMEDATA			reply_to;
 
-    SpecialProc*		specials;
+    vector<SpecialProc>		specials;
 
     GAMEDATA			Ident(void);
 
@@ -621,15 +633,17 @@ private:
 
 /* ======================================================================== */
 
-struct weather_data {
+class weather_data {
+public:
     int pressure;		/* How is the pressure ( Mb ) */
     int change;			/* How fast and what way does it change. */
     int sky;			/* How is the sky. */
     int sunlight;		/* And how much sun. */
 };
 
-struct obj_cost		/* used in act.other.c:do_save as
+class obj_cost		/* used in act.other.c:do_save as
     			   well as in reception2.c */ {
+public:
     int total_cost;
     int no_carried;
     int lims;
@@ -642,21 +656,23 @@ struct obj_cost		/* used in act.other.c:do_save as
 
 
 
-struct txt_block {
-    char *text;
+class txt_block {
+public:
+    sstring_t text;
     int	start;
 };
 
 typedef deque<txt_block*> txt_q;
 
-struct snoop_data {
+class snoop_data {
+public:
     GAMEDATA snooping;
     /* Who is this char snooping */
     GAMEDATA snoop_by;
     /* And who is snooping on this char */
 };
 
-struct process_t;
+class process_t;
 
 class descriptor_data : public game_data {
 public:
@@ -675,8 +691,8 @@ public:
     sstring_t	hostname;
     int connected;		/* mode of 'connectedness'    */
     int wait;			/* wait for how many loops    */
-    char *showstr_head;		/* for paging through texts   */
-    char *showstr_point;	/*       -                    */
+    sstring_t showstr_head;		/* for paging through texts   */
+    int showstr_point;	/*       -                    */
     int max_str;		/* -                          */
     sstring_t* sstr;		/* alternate form...		*/
     void (*input_fun)(char_data *, char *);
@@ -700,28 +716,31 @@ public:
 
 };
 
-struct msg_type {
-    char *attacker_msg;		/* message to attacker */
-    char *victim_msg;		/* message to victim   */
-    char *room_msg;		/* message to room     */
+class msg_type {
+public:
+    sstring_t attacker_msg;		/* message to attacker */
+    sstring_t victim_msg;		/* message to victim   */
+    sstring_t room_msg;		/* message to room     */
 };
 
-struct message_type {
+class message_type {
+public:
     msg_type die_msg;	/* messages when death            */
     msg_type miss_msg;	/* messages when miss             */
     msg_type hit_msg;	/* messages when hit              */
     msg_type sanctuary_msg; /* messages when hit on sanctuary */
     msg_type god_msg;	   /* messages when hit on god       */
-    message_type *next;	   /* to next messages of this kind.*/
 };
 
-struct message_list {
+class message_list {
+public:
     int a_type;			/* Attack type */
     int number_of_attacks;	/* How many attack messages to chose from. */
-    message_type *msg;	/* List of messages. */
+    vector<message_type> msg;	/* List of messages. */
 };
 
-struct dex_skill_type {
+class dex_skill_type {
+public:
     byte	p_pocket;
     byte	p_locks;
     byte	traps;
@@ -729,34 +748,40 @@ struct dex_skill_type {
     byte	hide;
 };
 
-struct dex_app_type {
+class dex_app_type {
+public:
     byte	reaction;
     byte	miss_att;
     byte	defensive;
 };
 
-struct str_app_type {
+class str_app_type {
+public:
     byte	tohit;		/* To Hit (THAC0) Bonus/Penalty        */
     byte	todam;		/* Damage Bonus/Penalty                */
     word	carry_w;	/* Maximum weight that can be carrried */
     word	wield_w;	/* Maximum weight that can be wielded  */
 };
 
-struct wis_app_type {
+class wis_app_type {
+public:
     int bonus;			/* how many bonus skills a player can */
     /* practice pr. level                 */
 };
 
-struct int_app_type {
+class int_app_type {
+public:
     byte learn;			/* how many % a player learns a spell/skill */
 };
 
-struct con_app_type {
+class con_app_type {
+public:
     byte	hitp;
     byte	shock;
 };
 
-struct stat_cap_type {
+class stat_cap_type {
+public:
     byte	str;
     byte	intel;
     byte	wis;
@@ -767,26 +792,28 @@ struct stat_cap_type {
 
 /************************************************************/
 
-struct social_messg {
+class social_messg {
+public:
     int act_nr;
     int hide;
     int min_victim_position;	/* Position of victim */
 
     /* No argument was supplied */
-    char *char_no_arg;
-    char *others_no_arg;
-
+    sstring_t char_no_arg;
+    sstring_t others_no_arg;
+    
+    bool short_version;
     /* An argument was there, and a victim was found */
-    char *char_found;		/* if NULL, read no further, ignore args */
-    char *others_found;
-    char *vict_found;
+    sstring_t char_found;		/* if NULL, read no further, ignore args */
+    sstring_t others_found;
+    sstring_t vict_found;
 
     /* An argument was there, but no victim was found */
-    char *not_found;
+    sstring_t not_found;
 
     /* The victim turned out to be the character */
-    char *char_auto;
-    char *others_auto;
+    sstring_t char_auto;
+    sstring_t others_auto;
 };
 
 

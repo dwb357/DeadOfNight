@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/07/28 02:01:35 $
-*  $Revision: 1.68 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -134,20 +134,21 @@ int get_from_q(txt_q *queue, char *dest, int max) {
     if (queue->empty())
         return 0;
     tmp = queue->front();
+    len=0;
+    if (tmp->text) {
+        if((len = strlen(((const char*)tmp->text) + tmp->start)) > (max - 1)) {
+            len = max - 1;
+            all = false;
+        }
 
-    if((len = strlen(tmp->text + tmp->start)) > (max - 1)) {
-        len = max - 1;
-        all = false;
+        strncpy(dest, ((const char*) tmp->text) + tmp->start, len);
     }
-
-    strncpy(dest, tmp->text + tmp->start, len);
     dest[len] = 0;
 
     if(all) {
         queue->pop_front();
 
-        FREE(tmp->text);
-        FREE(tmp);
+        delete tmp;
     } else
         tmp->start += len;
 
@@ -166,11 +167,13 @@ void write_to_q(const char *txt, txt_q *queue) {
         return;
     if (queue->size()>(unsigned long)MAX_QUEUE_LENGTH) {
         fprintf(stderr, "Queue length exceeded, dropping txt_blocks\n");
+        if (txt)
+            fprintf(stderr, "%s\n",txt);
         return;
     }
 
-    CREATE(n, txt_block, 1);
-    n->text = str_dup(txt);
+    n = new txt_block;
+    n->text = txt;
     n->start = 0;
 
     /* Q empty? */
@@ -465,12 +468,12 @@ int process_input(descriptor_data *t) {
             if (thisround < 0)
                 if(errno != EWOULDBLOCK && errno != EAGAIN) {
                     perror("Read1 - ERROR");
-                    return(-1);
+                    return -1;
                 } else
                     break;
             else {
                 slog ("EOF encountered - read() returned 0 bytes.");
-                return (-1);
+                return -1;
             }
     } while (!ISNEWL(t->buf[begin + sofar - 1]));
 
@@ -479,7 +482,7 @@ int process_input(descriptor_data *t) {
     /* if no newline is contained in input, return without proc'ing */
     for (i = begin; !ISNEWL(t->buf[i]); i++)
         if (!t->buf[i])
-            return(0);
+            return 0;
 
     /* input contains 1 or more newlines; process the stuff */
     for (i = 0, k = 0; t->buf[i];) {
@@ -512,10 +515,10 @@ int process_input(descriptor_data *t) {
                 snprintf(buffer, sizeof(buffer),
                          "Line too long. Truncated to:\n\r%s\n\r", tmp);
                 if (write_to_descriptor(t->descriptor, buffer) < 0)
-                    return(-1);
+                    return -1;
 
-                /* skip the rest of the line */
-                for (; !ISNEWL(*(t->buf + i)); i++)
+                /* skip the rest of the line - null check for safety */
+                for (; !ISNEWL(*(t->buf + i)) && (*(t->buf+i) != '\0'); i++)
                     ;
             }
 
@@ -527,6 +530,12 @@ int process_input(descriptor_data *t) {
                 if ((*(t->buf + squelch) =
                             *(t->buf + i + squelch)) == '\0')
                     break;
+
+            /* if no newline is contained in input anymore, return without proc'ing */
+            for (i = 0; !ISNEWL(t->buf[i]); i++)
+                if (!t->buf[i])
+                    return 0;
+
             k = 0;
             i = 0;
         }
@@ -1278,27 +1287,4 @@ void check_idling(char_data *ch) {
         }
     }
 }
-
-descriptor_data::descriptor_data(bool stack)
-        : game_data(stack) {
-    /* init desc data */
-    connected  = CON_NAME;
-    wait = 1;
-    prompt_timer = 0;
-    *buf = '\0';
-    sstr = NULL;
-    input_fun = NULL;
-    showstr_head = 0;
-    showstr_point = 0;
-    *last_input= '\0';
-    character = 0;
-    snoop.snooping = 0;
-    snoop.snoop_by = 0;
-    hostname = 0;
-    pwd_attempt = 0;
-}
-
-descriptor_data::~descriptor_data(void) {}
-
-
 

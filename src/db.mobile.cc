@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:11 $
-*  $Revision: 1.87 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -774,8 +774,6 @@ void char_data::clear(void) {
 
     hostname = NULL;
 
-    skills = NULL;
-
     for(i = 0; i < MAX_WEAR; i++)
         equipment[i] = 0;
 
@@ -790,7 +788,6 @@ void char_data::clear(void) {
 
     rent_cost = 0;
 
-    aliases = NULL;
     freeze = 0;
 
     channels = 0;
@@ -798,7 +795,7 @@ void char_data::clear(void) {
     memset(&res_info, 0, sizeof(res_info));
 
     for(i = 0; i < MAX_CHAR_TIMERS; i++)
-        timers[i] = NULL;
+        timers[i] = 0;
 
     hunt_info = NULL;
 
@@ -806,7 +803,7 @@ void char_data::clear(void) {
 
     reply_to = 0;
 
-    specials = NULL;
+    specials.erase(specials.begin(),specials.end());
 }
 
 
@@ -952,10 +949,9 @@ void char_data::CopyFields(char_data* ch) {
     prompt_delay = ch->prompt_delay;
     prompt = ch->prompt;
 
-    if(ch->skills) {
-        CREATE(skills, char_skill_data, MAX_SKILLS);
-        memcpy(skills, ch->skills,
-               MAX_SKILLS * sizeof(char_skill_data));
+    if(!ch->skills.empty()) {
+        for(unsigned int i=0;i<ch->skills.size();++i) 
+            skills.push_back(ch->skills[i]);
     }
 
     freeze = ch->freeze;
@@ -964,18 +960,14 @@ void char_data::CopyFields(char_data* ch) {
 
     res_info = ch->res_info;
 
-    SpecialProc** dest = &specials;
-    for(SpecialProc* p = ch->specials ; p ; p = p->next) {
-        SpecialProc* n = new SpecialProc(*p);
+    for(unsigned int i=0;i< ch->specials.size();++i) {
+        specials.push_back(SpecialProc(ch->specials[i]));
 
-        n->next = p->next;
-        *dest = n;
-        dest = &n->next;
+        SpecialProc* n=&specials.back();
 
         if(n->interest & interestClone)
             ((MobOccurHandler) n->proc)(this, NULL, occurClone, 0, 0, n);
     }
-    *dest = 0;
 
     enable_equipment(ch, char_eq);
     enable_affects(ch, true);
@@ -993,15 +985,7 @@ char_data::~char_data(void) {
     FreeHates(this);
     FreeFears(this);
 
-    if(aliases) {
-        delete aliases;
-        aliases = 0;
-    }
-
     followers.clear();
-
-    if(skills)
-        FREE(skills);
 
     while(!carrying.empty())
         if ((obj=FindObject(carrying.back())))
@@ -1022,19 +1006,17 @@ char_data::~char_data(void) {
     /* make sure we don't leave events dangling around */
     for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i)
         if(timers[i]) {
-            delete timers[i];
+            event_t* temp = FindTypedEvent(timers[i],temp);
+            if (temp) 
+                delete temp;
             timers[i] = 0;
         }
 
     /* free up memory */
-    if(specials)
+    if(!specials.empty())
         OccurToMob(this, NULL, occurFree, 0, NULL);
 
-    /* free the special proc structures */
-    while(SpecialProc* proc = specials) {
-        specials = proc->next;
-        delete proc;
-    }
+    specials.erase(specials.begin(),specials.end());
 }
 
 int char_data::SetField(const string& iField, CTaggedFile* iFile) {

@@ -8,23 +8,27 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.53.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
+#ifdef LATTIMORE
 /*  structures */
-struct memory {
+//FIXME: this struct needs more work.
+class memory {
+public:
     short pointer;
     char **names;
     int *status;
     short index;
     short c;
 };
-
-char* how_good(int percent);
 int affect_status(memory *mem, char_data* ch,
                   char_data* t, int aff_status);
+#endif
+
+char* how_good(int percent);
 int GuildMaster(char_data* ch, int cmd, char* arg,
                 int clss, char_data* mast);
 
@@ -294,7 +298,8 @@ protected:
         opt_str,
         opt_sstr
     };
-    struct option_list {
+    class option_list {
+    public:
         char*		mOption;
         option_type	mType;
         union
@@ -333,6 +338,13 @@ protected:
 {							\
     option,						\
     base_special_procedure::opt_str,			\
+    { (int base_special_procedure::*) & variable },	\
+    { (int) default }					\
+}
+#define BSP_SSTR(option, variable, default)		\
+{							\
+    option,						\
+    base_special_procedure::opt_sstr,			\
     { (int base_special_procedure::*) & variable },	\
     { (int) default }					\
 }

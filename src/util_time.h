@@ -4,9 +4,9 @@
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:22 $
-*  $Revision: 1.8.4.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include <sys/time.h>
@@ -16,7 +16,8 @@ timeval timediff(timeval a, timeval b);
 timeval timeadd(timeval a, timeval b);
 double tv_double(timeval a);
 
-struct time_record {
+class time_record {
+public:
     timeval	time;
     timeval	start;
     int			count;

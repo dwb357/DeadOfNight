@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.27.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -85,7 +85,7 @@ int need_move_rest (char_data *ch) {
 void need_to_rest (char_data *ch) {
     if (!IS_AFFECTED(ch,AFF_MEDITATE) && GET_POS(ch)==POSITION_STANDING) {
         if ((ch->clss & CLASS_PSI) &&
-                ch->skills && ch->skills[SKILL_MEDITATE].learned)
+                !ch->skills.empty() && ch->skills[SKILL_MEDITATE].learned)
             do_meditation (ch, "", 0);
         else
             do_rest(ch, "", 0);

@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/06/23 02:41:42 $
-*  $Revision: 1.14 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "structs.h"
@@ -49,6 +49,7 @@ protected:
 private:
     int			size;
     int			cur;
+    //FIXME: change to sstring_t
     char*		data;
 };
 

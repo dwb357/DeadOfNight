@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/06/12 08:32:19 $						  *
-*  $Revision: 1.175 $							  *
+*  $Author$							  *
+*  $Date$						  *
+*  $Revision$							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -306,7 +306,7 @@ int CountFollowers(char_data *ch, char_data* victim) {
 int LearnFromMistake(char_data *ch, int sknum, int silent) {
     int		max = SkillCap(ch, sknum);
 
-    if (!ch->skills)
+    if (ch->skills.empty())
         return false;
 
     if (!IS_PC(ch))
@@ -340,7 +340,8 @@ int LearnFromMistake(char_data *ch, int sknum, int silent) {
 
 void GrowPlants(int nothing) {
     obj_data *obj;
-    struct {
+    class {
+    public:
         int plant, room, chance;
     }
     *plant,
@@ -399,7 +400,7 @@ int CheckMeditating(char_data *s) {
     if((GET_POS(s)!=POSITION_RESTING) && (GET_POS(s)!=POSITION_SITTING))
         return(0);
 
-    if (!s->skills)
+    if (s->skills.empty())
         return (0);
 
     if (s->skills[SKILL_MEDITATE].learned &&
@@ -413,7 +414,7 @@ int MountEgoCheck(char_data *ch, char_data *horse) {
     int ride_ego, drag_ego, align, check;
 
     if (GET_RACE(horse) == RACE_DRAGON) {
-        if (ch->skills) {
+        if (!ch->skills.empty()) {
             drag_ego = GET_MAX_LEVEL(horse)*2;
             if (IS_SET(horse->mob_act, ACT_AGGRESSIVE) ||
                     IS_SET(horse->mob_act, ACT_META_AGG)) {
@@ -444,7 +445,7 @@ int MountEgoCheck(char_data *ch, char_data *horse) {
             return(-GET_MAX_LEVEL(horse));
         }
     } else {
-        if (!ch->skills)
+        if (ch->skills.empty())
             return(-GET_MAX_LEVEL(horse));
 
         drag_ego = GET_MAX_LEVEL(horse);
@@ -462,7 +463,7 @@ int MountEgoCheck(char_data *ch, char_data *horse) {
 }
 
 int RideCheck(char_data *ch, int mod) {
-    if (ch->skills) {
+    if (!ch->skills.empty()) {
         if (number(1, 101) > ch->skills[SKILL_RIDE].learned+mod) {
             LearnFromMistake(ch, SKILL_RIDE, 0);
             return(FALSE);
@@ -1427,7 +1428,7 @@ void FighterMove(char_data *ch) {
     int num;
     char_data* vict = FindChar(ch->fighting);
 
-    if (!ch->skills)
+    if (ch->skills.empty())
         SpaceForSkills(ch);
     num = number(1,4);
     if (num == 2) {
@@ -1834,6 +1835,8 @@ void StuffToRoom(char_data* ch, int in_room) {
     }
 }
 
+namespace std {
+
 char* escape(const char* str) {
     static char buf[512];
     char* dst, *end = buf + sizeof(buf) - 2;
@@ -1849,6 +1852,7 @@ char* escape(const char* str) {
     return buf;
 }
 
+}
 
 void ObjFromCorpse(obj_data *c) {
     obj_data *obj;
@@ -1974,7 +1978,8 @@ int check_convict(char_data* ch, char_data* keeper) {
 }
 
 void launch_hunter(int level) {
-    struct hunter_info {
+    class hunter_info {
+    public:
         int		level;
         int		vnum;
     };
@@ -2093,7 +2098,7 @@ experience_t EXP_TO_LEVEL(char_data* ch, int level) {
     if(max_cache == 0) {
         int	max = 128;
 
-        CREATE(cache, experience_t, max);
+        cache = new experience_t[max];
 
         while(max_cache < max) {
             cache[max_cache] = (max_cache * max_cache *
@@ -2224,11 +2229,14 @@ void WAIT_STATE(char_data* ch, int cycle) {
             tmp_desc->wait = next;
 
         // if queued already, unqueue it
-        if(ch->timers[COMBAT_TIMER]->queued())
-            ch->timers[COMBAT_TIMER]->cancel();
+        event_t* temp;
+        FindTypedEvent(ch->timers[COMBAT_TIMER], temp);
+        if(temp && temp->queued())
+            temp->cancel();
 
         // requeue it at an appropriate time
-        ch->timers[COMBAT_TIMER]->queue(next_pulse(next));
+        if (temp)
+            temp->queue(next_pulse(next));
     }
 }
 
@@ -2307,10 +2315,11 @@ string_block wizlist;
 void boot_players(const char* dir) {
     /* generate index table for the player file */
 #define GODS_PER_LEVEL 5
+booted=false;
     static struct wiz_info {
-        char* title;
+        sstring_t title;
         int number;
-        char* members[GODS_PER_LEVEL];
+        sstring_t members[GODS_PER_LEVEL];
     }
     wizards[] =
         {
@@ -2324,8 +2333,10 @@ void boot_players(const char* dir) {
             {	"Lord" 		},
             {	"Implementor" 	},
             {	"Supreme Taco" 	},
-            {	0		}
+            {	(const char*) 0		}
         };
+booted=true;
+
     char_data* ch;
     PlayerDir* pd;
     wiz_info* ptr;
@@ -2356,14 +2367,17 @@ void boot_players(const char* dir) {
                     char* line;
                     int len = strlen(GET_NAME(ch)) + strlen(GET_TITLE(ch)) + 4;
 
-                    CREATE(line, char, len);
+                    line = new char[len];
 #ifndef USE_GC
 
                     mm_perm(line, 1);
 #endif
 
                     snprintf(line, len, "%s %s\n\r", GET_NAME(ch), GET_TITLE(ch));
+booted=false;
                     ptr->members[ptr->number++] = line;
+booted=true;
+                    delete[] line;
                 }
             } else {
                 add_char_to_hero_list(ch);
@@ -2388,7 +2402,7 @@ void boot_players(const char* dir) {
             wizlist.append("\n\r");
 
             snprintf(buf, sizeof(buf),  "%s%s (%d) [%d]\n\r",
-                     ptr->title, (ptr->number > 1) ? "s" : "",
+                     (const char*) ptr->title, (ptr->number > 1) ? "s" : "",
                      (ptr - wizards), ptr->number);
             wizlist.center(buf, 78);
 
@@ -2610,10 +2624,10 @@ public:
     }
 };
 
-class blacklist_t : public map<const char*, time_t,
+class blacklist_t : public map<sstring_t, time_t,
     string_sort, collectable> {
 public:
-    typedef map<const char*, time_t>::iterator iterator;
+    typedef map<sstring_t, time_t>::iterator iterator;
 
     blacklist_t(void) {}
     ;
@@ -2646,6 +2660,9 @@ void KillIllegalName(const char* name) {
 
 void LoadIllegalNames(void) {
     blacklist.Load(BLACKLIST);
+}
+void UnLoadIllegalNames(void) {
+    blacklist.Erase();
 }
 
 bool legal_name(const char* name) {
@@ -2688,18 +2705,17 @@ void blacklist_t::Save(const char* file) {
     }
 
     for(iterator it = begin() ; it != end() ; ++it)
-        stream << (*it).first << "\t" << (*it).second << endl;
+        stream << (const char*) (*it).first << "\t" << (*it).second << endl;
 }
 
 void blacklist_t::Add(const char* name, long deadline) {
-    (*this)[str_dup(name)] = deadline;
+    (*this)[name] = deadline;
 }
 
 void blacklist_t::Remove(const char* name) {
     iterator it = find(lower(name));
 
     if(it != end()) {
-        debug_free((char*) (*it).first);
         erase(it);
     }
 }
@@ -2707,7 +2723,6 @@ void blacklist_t::Remove(const char* name) {
 void blacklist_t::Erase(void) {
     while(!empty()) {
         iterator	it = begin();
-        debug_free((char*) (*it).first);
         erase(it);
     }
 }
@@ -2727,9 +2742,9 @@ void do_blacklist(COMMAND_ARGS) {
 
                 sb.printf("%2d/%02d/%2d %-15.15s ",
                           tm->tm_mon + 1, tm->tm_mday, tm->tm_year % 100,
-                          (*it).first);
+                          (const char*) (*it).first);
             } else
-                sb.printf(" Forever %-15.15s ", (*it).first);
+                sb.printf(" Forever %-15.15s ", (const char*)(*it).first);
 
             if(++col == 3) {
                 sb.printf("\n\r");

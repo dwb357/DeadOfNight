@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:09 $
-*  $Revision: 1.171 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ***************************************************************************/
 
 #include "system.h"
@@ -107,7 +107,7 @@ int shifter_plate_test(int position) {
 }
 
 void show_form(char_data *looker, char_data *lookee) {
-    print_ch(looker, "[%2d] %s", WEAR_ONHAND, where[WEAR_ONHAND]);
+    print_ch(looker, "[%2d] %s", WEAR_ONHAND, (const char*) where[WEAR_ONHAND]);
     switch(lookee->attack_type) {
     case TYPE_PIERCE:
         send_to_char("two huge formed lances\n\r", looker);
@@ -141,14 +141,14 @@ void show_equiped(char_data *looker, char_data *lookee) {
             show_form(looker, lookee);
         } else if (shifter_plate_test(i) && affected_by_spell(lookee, SKILL_PLATE)) {
             found=TRUE;
-            print_ch(looker, "[%2d] %sformed armor plating\n\r", i, where[i]);
+            print_ch(looker, "[%2d] %sformed armor plating\n\r", i, (const char*) where[i]);
         } else if ((item=FindObject(lookee->equipment[i])) &&
                    ((lookee == looker) ||
                     (CAN_SEE_OBJ(looker, item)))) {
             found=TRUE;
             if (i==WEAR_OFFHAND) {
                 if(item->type_flag == ITEM_WEAPON &&
-                        lookee->skills &&
+                        !lookee->skills.empty() &&
                         lookee->skills[SKILL_DUAL_WIELD].learned > 0)
                     print_ch(looker, "[%2d] <wielded offhand>  ", i);
                 else
@@ -159,7 +159,7 @@ void show_equiped(char_data *looker, char_data *lookee) {
                 else
                     print_ch(looker, "[%2d] <held onhand>      ", i);
             } else
-                print_ch(looker, "[%2d] %s", i, where[i]);
+                print_ch(looker, "[%2d] %s", i, (const char*) where[i]);
 
             if (CAN_SEE_OBJ(looker, item)) {
                 show_obj_to_char(item, looker,1);
@@ -367,7 +367,7 @@ void list_obj_in_room(GDLIST& list, char_data *ch) {
         } else {
             if ((ITEM_TYPE(i) == ITEM_TRAP) || (GET_TRAP_CHARGES(i) > 0)) {
                 num = number(1,100);
-                if (ch->skills && num < ch->skills[SKILL_SEARCH].learned/10)
+                if (!ch->skills.empty() && num < ch->skills[SKILL_SEARCH].learned/10)
                     show_obj_to_char(i,ch,0);
             } else {
                 show_obj_to_char(i,ch,0);
@@ -381,7 +381,7 @@ void list_obj_in_room(GDLIST& list, char_data *ch) {
             if ((ITEM_TYPE(cond_ptr[k]) == ITEM_TRAP) &&
                     (GET_TRAP_CHARGES(cond_ptr[k]) > 0)) {
                 num = number(1,100);
-                if (ch->skills && num < ch->skills[SKILL_SEARCH].learned/10)
+                if (!ch->skills.empty() && num < ch->skills[SKILL_SEARCH].learned/10)
                     if (cond_tot[k] > 1) {
                         print_ch(ch, "[%2d] ",Inventory_Num++);
                         show_mult_obj_to_char(cond_ptr[k],ch,0,cond_tot[k]);
@@ -790,7 +790,8 @@ char_data *get_char_linear(char_data *ch, const char *arg,
 }
 
 void do_scan(COMMAND_ARGS) {
-    char *rng_desc[] = {
+booted=false;
+    static sstring_t rng_desc[] = {
                            "right here",
                            "immediately",
                            "nearby",
@@ -800,6 +801,8 @@ void do_scan(COMMAND_ARGS) {
                            "far",
                            "very far",
                            "over yonder"};
+booted=true;
+
     char arg1[MAX_STRING_LENGTH], arg2[MAX_STRING_LENGTH];
     int sd, smin, smax, swt, i, max_range = 6, range, rm, nfnd;
 
@@ -816,8 +819,8 @@ void do_scan(COMMAND_ARGS) {
         smax = sd;
         swt = 1;
         act("$n peers intently $T.",
-            FALSE, ch, 0, (void*) dir_desc[sd], TO_ROOM);
-        print_ch(ch, "You peer intently %s, and see :\n\r", dir_desc[sd]);
+            FALSE, ch, 0, (const void*) dir_desc[sd], TO_ROOM);
+        print_ch(ch, "You peer intently %s, and see :\n\r", (const char*) dir_desc[sd]);
     }
 
     nfnd = 0;
@@ -839,7 +842,7 @@ void do_scan(COMMAND_ARGS) {
                 CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
                 if (spud!=ch && CAN_SEE(ch, spud)) {
                     print_ch(ch,"%30s : %s %s\n\r",
-                             GET_NAME(spud),rng_desc[range],dir_desc[i]);
+                             GET_NAME(spud), (const char*) rng_desc[range], (const char*) dir_desc[i]);
                     nfnd++;
                 }
                 END;
@@ -856,7 +859,8 @@ void do_scan(COMMAND_ARGS) {
 void do_farlook(COMMAND_ARGS) {
     char_data *targ;
     char arg1[MAX_STRING_LENGTH];
-    char *rng_desc[] = {
+booted=false;
+    static sstring_t rng_desc[] = {
                            "Immediately",
                            "Immediately",
                            "Nearby",
@@ -866,6 +870,8 @@ void do_farlook(COMMAND_ARGS) {
                            "Far",
                            "Very far",
                            "Farther then a breadbox"};
+booted=true;
+
     int rng, dr;
 
     only_argument(argument,arg1);
@@ -881,7 +887,7 @@ void do_farlook(COMMAND_ARGS) {
                  GET_NAME(targ));
     else
         print_ch(ch, "%s %s, you spot %s.\n\r",
-                 rng_desc[rng],dir_desc[dr],GET_NAME(targ));
+                 (const char*) rng_desc[rng], (const char*)dir_desc[dr],GET_NAME(targ));
 }
 
 void do_look(COMMAND_ARGS) {
@@ -946,7 +952,7 @@ void do_look(COMMAND_ARGS) {
         case 5: {
                 exitdata = EXIT(rp, keyword_no);
                 if (IS_IMMORTAL(ch) || IS_AFFECTED(ch, AFF_GREAT_SIGHT)) {
-                    print_ch(ch, "You look %swards.\n\r", dirs[keyword_no]);
+                    print_ch(ch, "You look %swards.\n\r", (const char*) dirs[keyword_no]);
                     if (!exitdata || !exitdata->to_room) {
                         send_to_char("You see nothing special.",ch);
                     } else if(!(rp = real_roomp(exitdata->to_room))) {
@@ -990,7 +996,7 @@ void do_look(COMMAND_ARGS) {
                             } else {
                                 temp=max(min(((tmp_object->value[1]*3)/tmp_object->value[0]),3),0);
                                 print_ch(ch,"It's %sfull of a %s liquid.\n\r",
-                                         fullness[temp],color_liquid[tmp_object->value[2]]);
+                                         (const char*) fullness[temp], (const char*) color_liquid[tmp_object->value[2]]);
                             }
                         } else if (GET_ITEM_TYPE(tmp_object) == ITEM_CONTAINER) {
                             if (!IS_SET(tmp_object->value[1],CONT_CLOSED)) {
@@ -1173,7 +1179,7 @@ void look_room(char_data* ch, room_data* rp) {
     send_to_char(rp->name, ch);
     if (IS_IMMORTAL(ch)) {
         print_ch(ch, " [%d]\n\r", rp->number); /* rm #'s */
-        print_ch(ch, "Sector: %s\n\r", sector_types[rp->sector_type]);
+        print_ch(ch, "Sector: %s\n\r", (const char*) sector_types[rp->sector_type]);
         send_to_char("Roomflags: ",ch);
         snprintbit((long) rp->room_flags, room_bits, buf, sizeof(buf));
         send_to_char(buf, ch);
@@ -1194,7 +1200,7 @@ void look_room(char_data* ch, room_data* rp) {
                         print_ch(ch, "%sExits:", UseColor(ch, ANSI_ORANGE));
 
                     print_ch(ch, "  %s%s",
-                             dirs[door],
+                             (const char*) dirs[door],
                              IS_SET(exitdata->exit_info, EX_CLOSED)
                              ? " (closed)" : "");
                 }
@@ -1299,7 +1305,7 @@ void do_exits(COMMAND_ARGS) {
                     int len = strlen(buf);
                     snprintf(buf + len, sizeof(buf) - len,
                              "%s - swirling chaos of #%ld\n\r",
-                             dirs[door], exitdata->to_room);
+                             (const char*) dirs[door], exitdata->to_room);
                 }
             } else if (exitdata->to_room != NOWHERE) {
                 if (!IS_IMMORTAL(ch)) {
@@ -1309,17 +1315,17 @@ void do_exits(COMMAND_ARGS) {
                         if (IS_SET(exitdata->exit_info, EX_CLOSED)) {
                             int len = strlen(buf);
                             snprintf(buf + len, sizeof(buf) - len,
-                                     "%s - A closed door", dirs[door]);
+                                     "%s - A closed door", (const char*) dirs[door]);
                         } else {
                             int len = strlen(buf);
                             if (IS_DARK(exitdata->to_room) &&
                                     !IS_AFFECTED(ch, AFF_GREAT_SIGHT) &&
                                     !IS_AFFECTED(ch, AFF_TRUE_SIGHT))
                                 snprintf(buf + len, sizeof(buf) - len,
-                                         "%s - Too dark to tell", dirs[door]);
+                                         "%s - Too dark to tell", (const char*) dirs[door]);
                             else
                                 snprintf(buf + len, sizeof(buf) - len,
-                                         "%s - %s", dirs[door],
+                                         "%s - %s", (const char*) dirs[door],
                                          to->name.data());
                             if(IS_SET(exitdata->exit_info, EX_ISDOOR))
                                 strncat(buf, " (door)",sizeof(buf));
@@ -1329,7 +1335,7 @@ void do_exits(COMMAND_ARGS) {
                 } else if (IS_IMMORTAL(ch)) {
                     int len = strlen(buf);
                     snprintf(buf + len, sizeof(buf) - len,
-                             "%s - %s [%ld]", dirs[door],
+                             "%s - %s [%ld]", (const char*) dirs[door],
                              to->name.data(), exitdata->to_room);
                     if (IS_SET(exitdata->exit_info, EX_CLOSED))
                         strncat(buf, " (closed)",sizeof(buf));
@@ -1388,7 +1394,7 @@ void do_score(COMMAND_ARGS) {
 
     if(!IS_NPC(ch) || !IS_SET(ch->mob_act, ACT_POLYSELF)) {
         print_ch(ch, "You are a member of the %s race.\n\r",
-                 race_info[GET_RACE(ch)].name);
+                 (const char*) race_info[GET_RACE(ch)].name);
     }
 
     send_to_char("Levels:  ", ch);
@@ -1518,7 +1524,7 @@ void do_time(COMMAND_ARGS) {
     print_ch(ch, "It is %d o'clock %s, on %s\n\r",
              ((time_info.hours % 12 == 0) ? 12 : ((time_info.hours) % 12)),
              ((time_info.hours >= 12) ? "pm" : "am"),
-             weekdays[weekday]);
+             (const char*) weekdays[weekday]);
 
     day = time_info.day + 1;	/* day in [1..35] */
 
@@ -1540,18 +1546,18 @@ void do_time(COMMAND_ARGS) {
         suf = "th";
 
     print_ch(ch, "The %d%s Day of the %s, Year %d.\n\r",
-             day, suf, month_name[time_info.month], time_info.year);
+             day, suf, (const char*) month_name[time_info.month], time_info.year);
 
     if(IS_IMMORTAL(ch))
         print_ch(ch, "Tonight should show %s (%d)\n\r",
-                 moon_stages[moontype], moontype);
+                 (const char*) moon_stages[moontype], moontype);
     else
-        print_ch(ch, "Tonight should show %s\n\r", moon_stages[moontype]);
+        print_ch(ch, "Tonight should show %s\n\r", (const char*) moon_stages[moontype]);
 }
 
 
 void do_weather(COMMAND_ARGS) {
-    static char *sky_look[4]= {
+    static char* sky_look[4]= {
                                   "cloudless",
                                   "cloudy",
                                   "rainy",
@@ -1603,7 +1609,7 @@ void do_wizhelp(COMMAND_ARGS) {
 
     for(no = 1, c = cmd_list ; c->name ; c++)
         if (c->godcmd && IS_SET(vict->god_cmds, c->godcmd)) {
-            sb.printf("%-10s", c->name);
+            sb.printf("%-10s", (const char*) c->name);
             if (!(no++ % 7))
                 sb.append("\n\r");
         }
@@ -1930,7 +1936,8 @@ void do_who(COMMAND_ARGS) {
     sb.page_string(ch);
 }
 
-struct user_info {
+class user_info {
+public:
     int		socket;
     int		connected;
     sstring_t	name;
@@ -2393,13 +2400,11 @@ void do_consider(COMMAND_ARGS) {
     else if (diff > 25)
         send_to_char("This mobile's average damage blows you away!\n\r", ch);
 
-    if(victim->specials)
+    if(!victim->specials.empty())
         send_to_char("This mobile has special powers, and you might proceed with caution.\n\r", ch);
 
 
 }
-
-int putsstring(const sstring_t& string, FILE* fp);
 
 void write_spell_list(void) {
     FILE* fp;
@@ -2419,7 +2424,7 @@ void write_spell_list(void) {
         if(spell)
             fprintf(fp,
                     "%-2.2s %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d %2d\n",
-                    spell->stype(), spell->skill, spell->name,
+                    spell->stype(), spell->skill, (const char*) spell->name,
                     spell->min_level[MAGE_LEVEL_IND],
                     spell->min_level[CLERIC_LEVEL_IND],
                     spell->min_level[WARRIOR_LEVEL_IND],
@@ -2447,7 +2452,7 @@ void do_spells(COMMAND_ARGS) {
         if(spell)
             sb.printf(
                 "%-2.2s %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
-                spell->stype(), spell->skill, spell->name,
+                spell->stype(), spell->skill, (const char*) spell->name,
                 spell->min_level[MAGE_LEVEL_IND],
                 spell->min_level[CLERIC_LEVEL_IND],
                 spell->min_level[WARRIOR_LEVEL_IND],

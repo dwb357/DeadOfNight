@@ -5,16 +5,17 @@
 *  Usage: Contains protos and structs used in handling separate processes *
 * Copyright 1996 - David W. Berry - All Rights Reserved
 *                                                                         *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.7.4.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************ */
 
 #include <sys/types.h>
 
-struct process_t {
+class process_t {
+public:
     int		fds[3];		/* fd to read, write, error */
-int		valid :
+    int		valid :
     1;	/* flag, whether or not it's still running */
     int		status;		/* exit status */
     pid_t	pid;		/* pid of sub-process */

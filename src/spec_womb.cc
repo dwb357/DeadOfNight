@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:21 $
-*  $Revision: 1.36.2.2 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -49,7 +49,7 @@ enum
     need_start = need_class | need_race | need_sex
 };
 
-static const char* state_names[] = {
+static sstring_t state_names[] = {
                                        "class",
                                        "race",
                                        "sex",
@@ -219,7 +219,7 @@ void	womb_class(char_data* ch, const char* cmd) {
         ch->clss = GET_RACE(ch) == RACE_LYCANTH ? CLASS_SHIFTER : 0;
 
         do {
-            const char**	names;
+            const sstring_t*	names;
 
             cmd = one_argument(cmd, buf);
 
@@ -234,7 +234,7 @@ void	womb_class(char_data* ch, const char* cmd) {
                 print_ch(ch, "%s is not a valid class\n\r", buf);
                 print_ch(ch, "Please use one of:\n\r");
                 for(names = pc_class_types ; **names != '\n' ; names++)
-                    print_ch(ch, "    %s\n\r", *names);
+                    print_ch(ch, "    %s\n\r", (const char*) *names);
             } else {
                 if(clss == SHIFTER_LEVEL_IND) {
                     GET_RACE(ch) = RACE_LYCANTH;
@@ -262,7 +262,7 @@ void	womb_race(char_data* ch, const char* cmd) {
             print_ch(ch, "You have not yet chosen a race\n\r");
         } else {
             print_ch(ch, "Your race is: %s\n\r",
-                     race_info[GET_RACE(ch)].name);
+                     (const char*) race_info[GET_RACE(ch)].name);
         }
     } else {
         const race_info_struct*	info;
@@ -278,7 +278,7 @@ void	womb_race(char_data* ch, const char* cmd) {
             print_ch(ch, "Please use one of:\n\r");
             for(cnt = MAX_RACE, info = race_info ; cnt >= 0 ; cnt--, info++)
                 if(info->pc)
-                    print_ch(ch, "    %s\n\r", info->name);
+                    print_ch(ch, "    %s\n\r", (const char*) info->name);
         } else {
             int		race = (info - race_info);
 
@@ -311,7 +311,7 @@ void	womb_sex(char_data* ch, const char* cmd) {
         if(womb_states[ch->Ident()] & need_sex) {
             print_ch(ch, "You have not yet chosen a sex.\n\r");
         } else {
-            print_ch(ch, "Your sex is: %s\n\r", sex_types[GET_SEX(ch)]);
+            print_ch(ch, "Your sex is: %s\n\r", (const char*) sex_types[GET_SEX(ch)]);
         }
     } else if(is_abbrev(cmd, "male")) {
         GET_SEX(ch) = SEX_MALE;

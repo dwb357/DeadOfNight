@@ -4,9 +4,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.18 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "util_mem.h"
@@ -14,6 +14,7 @@
 #include <cstdarg>
 
 #include "values.h"
+
 
 class event_t {
 public:
@@ -25,6 +26,28 @@ public:
     // add/remove this event to/from the queue
     virtual void	queue(long when, bool pulse = TRUE);
     virtual void	cancel(void);
+    virtual void	kill_me();
+    bool        live(bool iLive) {
+        return mLive = iLive;
+    }
+
+    bool        live(void) {
+        return mLive;
+    }
+    EVENTDATA EventIdent() const{
+        return mEventIdent;
+    }
+    static long currentMax;
+    static map<EVENTDATA, event_t*> event_hash;
+    static event_t* FindEvent(EVENTDATA in) {
+         if (in==0) return NULL;
+         map<EVENTDATA, event_t*>::iterator temp = event_hash.find(in);
+         if (temp!=event_hash.end())
+             return (*temp).second;
+         else
+             return NULL;
+    }
+    
 
     // abort this event, this routine may wind up getting called while
     // the event is active...
@@ -66,14 +89,23 @@ protected:
     bool	m_abort;	// flag we should go away asap
 
 public:
-    typedef deque<event_t*, collectable>	event_queue_t;
+    typedef deque<EVENTDATA, collectable>	event_queue_t;
 
 private:
-    char*		m_tag;	// ascii description of the event
+    sstring_t		m_tag;	// ascii description of the event
     long		m_when;	// virtual or real time we should fire
     bool		m_pulse;// TRUE = fire in virtual time
     event_queue_t*	m_queue;
+    bool		mLive;
+    EVENTDATA		mEventIdent;
 };
+
+template<class T>
+T* FindTypedEvent(EVENTDATA id, T*& eve) {
+    event_t* temp = event_t::FindEvent(id);
+    eve=dynamic_cast<T*>(temp);
+    return eve;
+}
 
 int	next_pulse(int delta);
 

@@ -4,27 +4,29 @@
 /*
  * Copr. 1994-6 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:22 $
-*  $Revision: 1.8.4.2 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
-typedef struct track_step {
+#include <vector>
+
+class track_step {
+public:
     int			room_nr;
     int			dir;
-}
-track_step;
+};
 
-typedef struct track_path {
+class track_path {
+public:
     int			depth;
     int			flags;
     int			count;
     GAMEDATA		victim;
     int			dest;
-    track_step*		moves;
+    vector<track_step>	moves;
     int			search;
-}
-track_path;
+};
 
 #define	HUNT_GLOBAL	1
 #define	HUNT_THRU_DOORS	2

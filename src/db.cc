@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:11 $
-*  $Revision: 1.47 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ***************************************************************************/
 
 #include "system.h"
@@ -129,7 +129,7 @@ void boot_db(void) {
     boot_songs(SONG_FILE);
 
     for (i = 0; i < (int) zone_table.size(); i++) {
-        char	*s;
+        const char	*s;
         int	d,e;
         s = zone_table[i].name;
         d = (i ? (zone_table[i - 1].top + 1) : 0);
@@ -186,7 +186,9 @@ void close_world(void) {
     log("kill guilds");
     CGuild::Kill();
     log("kill songs");
-    unload_songs();
+    unload_songs(SONG_FILE); // this is a wierd one.
+    log("kill illegal names.");
+    UnLoadIllegalNames();
     log("kill bans");
     kill_bans();
     log("kill text files");
@@ -303,6 +305,14 @@ void purge_deleted(void) {
     while(!delete_list.empty()) {
         game_data*	foo = delete_list.front();
         delete_list.pop_front();
+
+        foo->live(true);
+
+        delete foo;
+    }
+    while(!delete_event_list.empty()) {
+        event_t*	foo = delete_event_list.front();
+        delete_event_list.pop_front();
 
         foo->live(true);
 

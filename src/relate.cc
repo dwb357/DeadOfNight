@@ -1,9 +1,9 @@
 /*
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/08/10 14:37:21 $
-*  $Revision: 1.48 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -70,7 +70,7 @@ class mob_sound_proc : public mobile_event {
 public:
     mob_sound_proc(char_data* mob)
             : mobile_event(mob, "sound") {
-        mob->timers[SOUND_TIMER] = this;
+        mob->timers[SOUND_TIMER] = this->EventIdent();
     }
     ~mob_sound_proc(void) {
         char_data* ch = mob();
@@ -114,7 +114,7 @@ class mobact : public mobile_event {
 public:
     mobact(char_data* mob) :
     mobile_event(mob, "mobact") {
-        mob->timers[ACTIVITY_TIMER] = this;
+        mob->timers[ACTIVITY_TIMER] = this->EventIdent();
     }
     ~mobact(void) {
         char_data*	ch = mob();
@@ -147,7 +147,7 @@ class obj_sound_event : public object_event {
 public:
     obj_sound_event(obj_data* obj)
             : object_event(obj, "obj_sound") {
-        obj->sound_timer = this;
+        obj->sound_timer = this->EventIdent();
     }
     ~obj_sound_event(void) {
         obj_data*	o = obj();
@@ -209,12 +209,12 @@ void obj_from_world(obj_data* obj) {
     OccurToObj(obj, 0, occurDelete, 0, NULL);
 
     object_list.erase(obj);
+    event_t* temp;
+    if(obj->corpse_timer && FindTypedEvent(obj->corpse_timer,temp)) 
+        delete temp;
 
-    if(obj->corpse_timer)
-        delete obj->corpse_timer;
-
-    if(obj->sound_timer)
-        delete obj->sound_timer;
+    if(obj->sound_timer && FindTypedEvent(obj->sound_timer,temp))
+        delete temp;
 
     if(count_objects && (obj->item_number > 0))
         obj_index[obj->item_number].number--;
@@ -273,7 +273,9 @@ void char_from_world(char_data* ch) {
 
     for(int i = 0 ; i < MAX_MISC_TIMER ; ++i)
         if(ch->timers[i]) {
-            delete ch->timers[i];
+            event_t* temp;
+            if (FindTypedEvent(ch->timers[i], temp))
+                delete temp;
             ch->timers[i] = 0;
         }
 
@@ -321,7 +323,7 @@ int next_mobile_activity(char_data* mob) {
         return -1;
 
     /* if there's a special proc and it gets idles */
-    if(IS_SET(mob->mob_act, ACT_IDLE) && mob->specials)
+    if(IS_SET(mob->mob_act, ACT_IDLE) && !mob->specials.empty())
         return MOBILE_TIME;
 
     /* stuff that always get's time */
@@ -355,7 +357,7 @@ int next_mobile_activity(char_data* mob) {
     if(!IS_SET(mob->mob_act, ACT_SENTINEL))
         return MOBILE_TIME;
 
-    if(mob->fighting && mob->specials)
+    if(mob->fighting && !mob->specials.empty())
         return MOBILE_TIME;
 
     return -1;
@@ -384,15 +386,20 @@ void queue_mobile_activity(char_data* mob) {
         new mobact(mob);
         when = number(1, when + 1);
     }
-
+    event_t* temp;
+    FindTypedEvent(mob->timers[ACTIVITY_TIMER], temp);
     /* if we're not queued, go ahead and queue it */
-    if(!mob->timers[ACTIVITY_TIMER]->queued())
-        mob->timers[ACTIVITY_TIMER]->queue(next_pulse(when), TRUE);
+    if(temp && !temp->queued())
+        temp->queue(next_pulse(when), TRUE);
 }
 
 void cancel_mobile_activity(char_data* mobile) {
-    if(mobile->timers[ACTIVITY_TIMER])
-        delete mobile->timers[ACTIVITY_TIMER];
+    if(mobile->timers[ACTIVITY_TIMER]) {
+        event_t* temp;
+        FindTypedEvent(mobile->timers[ACTIVITY_TIMER], temp);
+        if (temp)
+            delete temp;
+    }
 }
 
 
@@ -521,7 +528,7 @@ clear_river:
 
             }
 
-            snprintf(buf, sizeof(buf),  "You drift %s\n\r", dirs[rd]);
+            snprintf(buf, sizeof(buf),  "You drift %s\n\r", (const char*) dirs[rd]);
 
             CHAR_IN_GDLIST(ch, rp->people)
             if(MOUNTED(ch) ||	/* wait for mount */
@@ -546,7 +553,7 @@ clear_river:
         else {
 kill_event:
             delete this;
-            rp->river_event = NULL;
+            rp->river_event = 0;
         }
     }
 
@@ -565,8 +572,9 @@ void queue_teleports(room_data* rp, char_data* ch) {
             else
                 when = next_pulse(rp->tele_time);
 
-            rp->tele_event = new tele_event_t(rp->number);
-            rp->tele_event->queue(when, TRUE);
+            event_t* temp = new tele_event_t(rp->number);
+            rp->tele_event = temp->EventIdent();
+            temp->queue(when, TRUE);
         }
 
         if(!rp->river_event &&
@@ -575,8 +583,9 @@ void queue_teleports(room_data* rp, char_data* ch) {
                 rp->river_speed) {
             when = next_pulse(rp->river_speed);
 
-            rp->river_event = new river_event_t(rp->number);
-            rp->river_event->queue(when, TRUE);
+            event_t* temp = new river_event_t(rp->number);
+            rp->river_event = temp->EventIdent();
+            temp->queue(when, TRUE);
         }
     }
 }
@@ -591,9 +600,9 @@ void queue_teleports(room_data* rp, obj_data* obj) {
                 when = next_pulse(rp->tele_cnt);
             else
                 when = next_pulse(rp->tele_time);
-
-            rp->tele_event = new tele_event_t(rp->number);
-            rp->tele_event->queue(when, TRUE);
+            event_t* temp = new tele_event_t(rp->number); 
+            rp->tele_event = temp->EventIdent();
+            temp->queue(when, TRUE);
         }
 
         if(!rp->river_event &&
@@ -601,9 +610,9 @@ void queue_teleports(room_data* rp, obj_data* obj) {
                  (rp->sector_type == SECT_UNDERWATER)) &&
                 rp->river_speed) {
             when = next_pulse(rp->river_speed);
-
-            rp->river_event = new river_event_t(rp->number);
-            rp->river_event->queue(when, TRUE);
+            event_t* temp = new river_event_t(rp->number);
+            rp->river_event = temp->EventIdent();
+            temp->queue(when, TRUE);
         }
     }
 }
@@ -848,7 +857,7 @@ void affected_type::show_expire(void) {
             (m_type > 0) &&
             (m_type <= MAX_SKILLS) &&
             (*spell_wear_off_msg[m_type]))
-        print_ch(h, "%s\n\r", spell_wear_off_msg[m_type]);
+        print_ch(h, "%s\n\r", (const char*) spell_wear_off_msg[m_type]);
 }
 
 void affected_type::do_expire(void) {}

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/09/28 19:45:22 $
-*  $Revision: 1.69 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -122,7 +122,8 @@ obj_data *read_object(int nr) {
     fld = tmp; \
 }
 
-struct bit_fix {
+class bit_fix {
+public:
     FLAGS	oldbit;
     FLAGS	newbit;
 };
@@ -522,10 +523,9 @@ void obj_data::clear(void) {
     in_obj = 0;
 
     char_name = NULL;
-    corpse_timer = NULL;
-    sound_timer = NULL;
+    corpse_timer = 0;
+    sound_timer = 0;
 
-    specials = NULL;
 }
 
 
@@ -594,19 +594,14 @@ void obj_data::CopyFields(obj_data* obj) {
     // copy extra descriptions
     ex_descriptions = obj->ex_descriptions;
 
-    /* copy the special procs */
-    SpecialProc** dest = &specials;
-    for(SpecialProc* p = obj->specials ; p ; p = p->next) {
-        SpecialProc* n = new SpecialProc(*p);
+    for(unsigned int i=0;i< obj->specials.size();++i) {
+        specials.push_back(SpecialProc(obj->specials[i]));
 
-        n->next = p->next;
-        *dest = n;
-        dest = &n->next;
+        SpecialProc* n=&specials.back();
 
         if(n->interest & interestClone)
             ((ObjOccurHandler) n->proc)(this, NULL, occurClone, 0, 0, n);
     }
-    *dest = 0;
 }
 
 
@@ -614,20 +609,22 @@ obj_data::~obj_data(void) {
     obj_count--;
 
 
-    if(sound_timer)
-        delete sound_timer;
-    if(corpse_timer)
-        delete corpse_timer;
+    if(sound_timer) {
+        event_t* temp = FindTypedEvent(sound_timer, temp);
+        if (temp)
+            delete temp;
+    }
+    if(corpse_timer) {
+        event_t* temp = FindTypedEvent(corpse_timer, temp);
+        if (temp)
+            delete temp;
+    }
 
     /* free up memory */
-    if(specials)
+    if(!specials.empty())
         OccurToObj(this, NULL, occurFree, 0, NULL);
 
-    /* free the special proc structures */
-    while(SpecialProc* proc = specials) {
-        specials = proc->next;
-        delete proc;
-    }
+    specials.erase(specials.begin(),specials.end());
 }
 
 int obj_data::SetField(const string& iField, CTaggedFile* iFile) {
@@ -739,9 +736,9 @@ void obj_data::WriteFields(CTaggedFile& oFile) {
             oFile << "\naffect " << int(affected[i].location) <<
             ' ' << affected[i].modifier;
 
-    for(SpecialProc* proc = specials ; proc ; proc = proc->next) {
+    for(unsigned int i=0;i< specials.size();++i) {
         oFile << "\nspecial ";
-        oFile.WriteString(proc->name);
+        oFile.WriteString(specials[i].name);
     }
 
     oFile << '\n';

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:17 $
-*  $Revision: 1.48.2.2 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -34,6 +34,11 @@ extern "C" {
 #ifdef __cplusplus
 }
 #endif
+
+game_list<event_t*>             delete_event_list;
+long event_t::currentMax = 1;
+map<EVENTDATA, event_t*> event_t::event_hash;
+
 
 int spell_count = 0;
 int pulse = 0;

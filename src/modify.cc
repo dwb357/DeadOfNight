@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:19 $
-*  $Revision: 1.22.2.2 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************ */
 
 #include "system.h"
@@ -48,7 +48,7 @@
 /* globals */
 room_data *world;              /* dyn alloc'ed array of rooms     */
 
-const char *string_fields[] = {
+const sstring_t string_fields[] = {
                                   "name",
                                   "short",
                                   "long",
@@ -60,7 +60,7 @@ const char *string_fields[] = {
                                   "\n"
                               };
 
-const char *room_fields[] = {
+const sstring_t room_fields[] = {
                                 "name",		/* 1 */
                                 "description",
                                 "fs",
@@ -97,7 +97,7 @@ size_t room_length[] =
         50
     };
 
-char *skill_fields[] =
+const sstring_t skill_fields[] =
     {
         "learned",
         "affected",
@@ -581,7 +581,7 @@ void do_edit(COMMAND_ARGS) {
             return;
         } else {
             send_to_char("New exit.\n\r",ch);
-            CREATE(rp->dir_option[dir], room_direction_data, 1);
+            rp->dir_option[dir] = new room_direction_data;
             rp->dir_option[dir]->exit_info = dflags;
             rp->dir_option[dir]->key = dkey;
             rp->dir_option[dir]->to_room = exroom;
@@ -607,7 +607,7 @@ void do_edit(COMMAND_ARGS) {
         }
         string[0] = 0;
         if (!rp->dir_option[dir])
-            CREATE(rp->dir_option[dir], room_direction_data, 1);
+            rp->dir_option[dir] = new room_direction_data;
 
         edit_string(ch, &rp->dir_option[dir]->general_description,
                     string, room_length[field - 1]);
@@ -736,11 +736,11 @@ void page_string(descriptor_data *d, const char *str, int keep_internal) {
     }
 
     if (keep_internal) {
-        d->showstr_head = str_dup(str);
-        d->showstr_point = d->showstr_head;
+        d->showstr_head = str;
+        d->showstr_point = 0;
     } else {
         d->showstr_head = 0;
-        d->showstr_point = (char*) str;
+        d->showstr_point = 0;
     }
 
     show_string(d, "");
@@ -757,7 +757,6 @@ void show_string(descriptor_data *d, const char *input) {
 
     if (*input) {
         if (d->showstr_head) {
-            FREE(d->showstr_head);
             d->showstr_head = 0;
         }
         d->showstr_point = 0;
@@ -766,18 +765,20 @@ void show_string(descriptor_data *d, const char *input) {
 
     /* find a pages worth */
     lines = 0;
-    for(src = d->showstr_point ; *src ; src++) {
+    int i=0;
+    // FIXME: THIS IS A CLUDGE - should fix someday.
+    for(src = (char*) ((const char*)d->showstr_head) + d->showstr_point; *src ; src++, i++) {
         if(src[0] == '\n') {
             lines++;
             if(src[1] == '\r')
-                src++;
+                src++, i++;
 
             if(lines >= 22)
                 break;
         } else if(src[0] == '\r') {
             lines++;
             if(src[1] == '\n')
-                src++;
+                src++, i++;
 
             if(lines >= 22)
                 break;
@@ -787,11 +788,11 @@ void show_string(descriptor_data *d, const char *input) {
     /* display the page we found */
     char saved = *src;
     *src = 0;
-    SEND_TO_Q(d->showstr_point, d);
+    SEND_TO_Q((const char*)d->showstr_head + d->showstr_point, d);
     *src = saved;
 
     /* update pointer for next stuff to show */
-    d->showstr_point = src;
+    d->showstr_point += i;
 
     /* look for next none-white to see if we're close enough to done */
     while(isspace(*src))
@@ -800,7 +801,6 @@ void show_string(descriptor_data *d, const char *input) {
     /* done! */
     if(!*src) {
         if(d->showstr_head) {
-            FREE(d->showstr_head);
             d->showstr_head = 0;
         }
         d->showstr_point = 0;

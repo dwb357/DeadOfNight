@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/20 22:20:26 $
-*  $Revision: 1.22 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -32,12 +32,14 @@
 /*** druid skills ***/
 
 void do_brew(COMMAND_ARGS) {
-    static struct brew_stuff {
-        char *name;
+booted=false;
+    static class brew_stuff {
+    public:
+        sstring_t name;
         int index;
         int reagent;
         int level;
-        char* desc;
+        sstring_t desc;
     }
     brews[] =
         {
@@ -49,8 +51,10 @@ void do_brew(COMMAND_ARGS) {
             { "blind",    OBJ_POTION_CB,   OBJ_REAGENT_CB,   4,  "cure blindness" },
             { "strength", OBJ_POTION_STR,  OBJ_REAGENT_STR,  18, "strength" },
             { "refresh",  OBJ_POTION_REFR, OBJ_REAGENT_REFR, 19, "refresh" },
-            { 0,	    0,	0,	0,      0 }
+            { (const char*) 0,	    0,	0,	0,      (const char*) 0 }
         };
+booted=true;
+
     int compnum;
     obj_data *obj, *reagent;
     char name[MAX_INPUT_LENGTH];
@@ -65,7 +69,7 @@ void do_brew(COMMAND_ARGS) {
         send_to_char("The following brews are available at listed levels:\n\r",
                      ch);
         for(ptr = brews ; ptr->name ; ptr++)
-            print_ch(ch, "%2d %8s  %s\n\r", ptr->level, ptr->name, ptr->desc);
+            print_ch(ch, "%2d %8s  %s\n\r", ptr->level, (const char*) ptr->name, (const char*) ptr->desc);
         return;
     }
 
@@ -137,10 +141,12 @@ void do_tan(COMMAND_ARGS) {
     char buffer[MAX_STRING_LENGTH];
     char buffer2[MAX_STRING_LENGTH];
     int level;
-    struct tan_type_t {
-        const char*	name;
+    class tan_type_t {
+    public:
+        sstring_t	name;
         int		vnum;
     };
+
     const tan_type_t tan_types[]= 
 	{
 	    { "leggings",	OBJ_TANNED_LEGGINGS },
@@ -154,8 +160,9 @@ void do_tan(COMMAND_ARGS) {
 	    { "backpack",	OBJ_TANNED_BACKPACK },
 	    { "bracer",		OBJ_TANNED_BRACER },
 	    { "gorget",		OBJ_TANNED_GORGET },
-	    { NULL }
+	    { (const char*) NULL }
 	};
+
     const tan_type_t* type;
 
     if(!can_do(ch, SKILL_TAN, FALSE))
@@ -174,7 +181,7 @@ void do_tan(COMMAND_ARGS) {
     if(!type->name) {
         send_to_char("The following are your choices:\n\r", ch);
         for(type = tan_types ; type->name ; ++type)
-            print_ch(ch, "\t%s\n\r", type->name);
+            print_ch(ch, "\t%s\n\r", (const char*) type->name);
         return;
     }
 
@@ -186,9 +193,9 @@ void do_tan(COMMAND_ARGS) {
         return;
     }
 
-    snprintf(buffer, sizeof(buffer), "a %s made out of %s hide", type->name, OBJ_SHORT(corpse)+14);
+    snprintf(buffer, sizeof(buffer), "a %s made out of %s hide", (const char*) type->name, OBJ_SHORT(corpse)+14);
     snprintf(buffer2, sizeof(buffer2), "A %s made of %s hide is lying on the ground.\n\r",
-             type->name, OBJ_SHORT(corpse)+14);
+             (const char*) type->name, OBJ_SHORT(corpse)+14);
 
     ObjFromCorpse(corpse);	/* loot the corpse 920306 - DWB */
 

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:19 $
-*  $Revision: 1.27.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -37,7 +37,7 @@ int NewSkillSave(char_data* ch, char_data* vic,
         return TRUE;		/* with anything more... */
 
     if(skillNo &&
-            (!ch->skills || !(skill = (double) ch->skills[skillNo].learned)))
+            (ch->skills.empty() || !(skill = (double) ch->skills[skillNo].learned)))
         return TRUE;		/* if they don't have the skill yet */
     /* they automatically fail */
 

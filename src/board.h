@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.13.4.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #ifndef OCCUR_H
@@ -18,11 +18,11 @@
 
 class Board : public special_procedure<obj_data> {
 private:
-    sstring_t* mMsgs;		// array of actual messages
-    char **mHead;		// array of message headers
+    vector<sstring_t> mMsgs;		// array of actual messages
+    vector<sstring_t> mHead;		// array of message headers
     int mCount;			// count of messages
     int mMax;			// max # of messages
-    char *mFilename;		// file in which to store messages
+    sstring_t mFilename;		// file in which to store messages
 
     int mFlags;
     enum {			// bits of mFlags
@@ -32,7 +32,7 @@ private:
     int mGuild;			// guild this board belongs to, if non-zero
     // permission levels are based on clan
     // level instead of trust level
-    char *mGuildName;		// guild name
+    sstring_t mGuildName;		// guild name
     bool mBuilder;		// board can be read with PLR_BUILDER
 
     GAMEDATA mWriter;	// person currently scribbling
