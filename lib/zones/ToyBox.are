@@ -62,7 +62,7 @@ It's missing fur here and there, and seems to be a little worn down.
 ~
 1344 262144 20 A 0
 1 20 20 1d4 1d3
--1 300 0 15
+-1 300 0 30
 7 7 3 0 0 3088
 S
 BAM! BAM! BAM!
@@ -80,7 +80,7 @@ menacing.
 ~
 320 262144 -100 A 0
 3 18 18 3d6 1d6
--1 550 0 13
+-1 550 0 30
 7 7 3 0 0 97
 S
 
@@ -98,7 +98,7 @@ claws.
 ~
 100 262144 -351 A 0
 6 15 15 6d8+2 1d8+2
--1 285 0 13
+-1 285 0 30
 7 7 4 3072 0 97
 S
 
@@ -296,7 +296,7 @@ lights blink and a beeping noise is emitted.
 ~
 100 262144 -600 A 1
 12 9 9 12d8+70 2d8+3
--1 550 0 15
+-1 550 0 30
 7 7 0
 S
 

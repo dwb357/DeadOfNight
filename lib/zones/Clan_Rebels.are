@@ -479,7 +479,7 @@ D3
 ~
 0 0 30114
 P
-House -limited=25% Tahir
+House -limited=25 tahir
 S
 #30116
 Hallway~
@@ -944,7 +944,7 @@ D2
 ~
 0 0 30114
 P
-House -limited=25% Lysaer
+House -limited=25 lysaer
 S
 #30135
 The Chambers of the Bearer of the Leopard's Crest~
@@ -960,7 +960,7 @@ D0
 ~
 0 0 30114
 P
-House -limited=25% Rallis
+House -limited=25 rallis
 S
 #30136
 An Underground Catacomb of Rivers~
