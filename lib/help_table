@@ -2436,6 +2436,8 @@ Syntax: vanish
   The mental skills of the Psionist are many and diverse, one of these
 skills, Vanish, sets up a mental block in the minds of those around
 him, causing the Psionist to vanish from sight.
+
+See also:  VISIBLE
 #
 "CANIBALIZE"
 Class:  psionist
@@ -3829,7 +3831,7 @@ who are unable to detect invisibility.
 
 *note* Attacking while invisible will remove the invisibility affect.
 
-See Also: DETECT INVISIBILITY, GROUP INVISIBLE
+See Also: DETECT INVISIBILITY, GROUP INVISIBLE, VISIBLE
 #
 "GROUP INVISIBILITY"
 Type:     mage
@@ -3844,7 +3846,7 @@ the room who is grouped with the caster.
 
 *note* Attacking while invisible will remove the invisibility affect.
 
-See Also: DETECT INVISIBILITY, INVISIBLE
+See Also: DETECT INVISIBILITY, INVISIBLE, VISIBLE
 #
 "LOCATE OBJECT"
 Type:   cleric
@@ -5629,6 +5631,13 @@ blacklist for the indicated number of days.  <days> has two special
 cases.  0 days will cause the blacklist to be permanent.  -1 days will
 remove the name from the blacklist.  Omitting <days> will cause the
 default blacklist duration of 30 days to be applied.
+#
+"VISIBLE"
+Type:    mortal
+Syntax:  vis
+
+  Visible cancels the affect of a previous vanish, invisibility, or
+other skill which makes you invisible to others.
 #
 "Kindred History"
 
