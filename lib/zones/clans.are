@@ -5,7 +5,7 @@ Brighly Lit Foyer~
 north, while a hallway to the west leads further into the path house. 
 Most of the southern wall is filled with a massive mural.
 ~
-0 524808 0
+0 520 0
 D0
 ~
 ~
@@ -30,7 +30,7 @@ S
 Board Room~
   Not a sound can be heard in this room.
 ~
-0 525832 0
+0 1544 0
 D2
 ~
 ~
@@ -40,7 +40,7 @@ S
 Corridor~
   This brightly lit corridor has doors to each direction.
 ~
-0 524808 0
+0 520 0
 D0
 ~
 ~
@@ -63,7 +63,7 @@ Hospital~
   The smell of astringents fills the room.  None the less, the quiet,
 peaceful atmosphere makes you sure it's a wonderful place to relax.
 ~
-0 819752 0
+0 295464 0
 D1
 ~
 ~
@@ -74,7 +74,7 @@ Jaymes' Office~
   This ornate office must certainly belong to an important and impressive
 individual.
 ~
-0 524808 0
+0 520 0
 D1
 ~
 ~
@@ -92,7 +92,7 @@ Storage Room~
 equipment.  You know from your internment lecture, that you should leave
 any unneeded equipment here and feel free to take what of it you need.
 ~
-0 524808 0
+0 520 0
 D0
 ~
 ~
@@ -107,7 +107,7 @@ Vault~
   This is the path's most secure vault.  Stored here are the most
 valuable of the path's belongings.
 ~
-0 524808 0
+0 520 0
 D1
 ~
 ~
@@ -123,7 +123,7 @@ stands to the west, it's roof is supported by corinthian columns.
 Between the columns, a marble wall has been constructed.  A sign lies at
 its foot.
 ~
-0 0 2
+0 576 2
 D1
 ~
 ~
@@ -163,7 +163,7 @@ As your gaze wonders around the room you notice many paintings of high
 quality.  The Guildmaster is rumored to have a fine taste in the arts,
 but don't let him hear you say that.
 ~
-0 524872 0
+0 584 0
 D0
 ~
 ~
@@ -179,7 +179,7 @@ Donation Room~
 carrying around.  Also, this are is percieved as a donation room for
 those who need it.
 ~
-0 0 0
+0 576 0
 D1
 ~
 ~
@@ -189,7 +189,7 @@ S
 A Shaded Grove~
 description
 ~
-0 524808 3
+0 520 3
 D0
 ~
 ~
@@ -203,7 +203,7 @@ S
 Mystic Courtyard~
 description
 ~
-0 524808 1
+0 520 1
 D0
 ~
 ~
@@ -229,7 +229,7 @@ S
 Barracks of the Mystic Knights~
 description
 ~
-0 524808 0
+0 520 0
 D1
 ~
 ~
@@ -239,7 +239,7 @@ S
 A Quiet Lounge~
 description
 ~
-0 557576 0
+0 33288 0
 D3
 ~
 ~
@@ -249,7 +249,7 @@ S
 Library of the Mystics~
 description
 ~
-0 524808 0
+0 520 0
 D5
 ~
 ~
@@ -259,7 +259,7 @@ S
 A Vault~
 description
 ~
-0 524808 0
+0 520 0
 D4
 ~
 ~
@@ -563,7 +563,7 @@ Hall of Commerce~
   This narrow corridor is packed with tiny shops.  The rush of varying
 sights, smells, and sounds is truly dizzying.
 ~
-0 524872 0
+0 584 0
 D0
 ~
 ~
@@ -585,7 +585,7 @@ S
 Banfiz's Shop of Horrors~
   This small shop is dark and musty.  Musty old books line the shelves.
 ~
-0 524808 0
+0 520 0
 D1
 ~
 ~
@@ -597,7 +597,7 @@ The Silver Rose~
 have a brew and a fine meal.  The stairs in the corner would seem to
 promise available beds as well.
 ~
-0 524808 0
+0 520 0
 D2
 ~
 ~
@@ -616,7 +616,7 @@ The Silver Rose Inn~
   As promised, this would seem to be a fine place to rent a bed and stay
 the night.
 ~
-0 524856 0
+0 568 0
 D5
 ~
 ~
@@ -627,7 +627,7 @@ Chapel~
   This is a quiet and serene room, a quiet place to just take a break and
 contemplate the meaning of life and the vows you have taken.
 ~
-0 525836 0
+0 1548 0
 D1
 ~
 ~
@@ -646,7 +646,7 @@ Alcove~
   You stand in a small brightly lit alcove.  Out the colored window you
 can vaguely spy the rose garden.
 ~
-0 524808 0
+0 520 0
 D3
 ~
 ~
@@ -1292,7 +1292,7 @@ Beach of a Desert Island~
 You stand on the shore of a desert island.  Facing southward, you see a
 sign, and beyond it, a coconut tree.
 ~
-0 524800 2
+0 512 2
 D2
 ~
 ~
