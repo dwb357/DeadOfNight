@@ -1,0 +1,551 @@
+#MOBILES
+#30575
+cavaliers guard~
+a Cavalier guard~
+The gruff figure of a Cavalier stoically stands guard.
+~
+He quickly appraises your abilities.  You better have a good reason to be
+here.
+~
+65606 0 0 A 7
+100 -20 -20 100d8+7115 10d8+55
+0 0
+7 7 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#30576
+cavaliers receptionist penny~
+Penny~
+Penny Pretty watches over the portal.
+~
+She is a fairly attractive young woman.  Her duties include the careful
+inspection of your material possesions.
+~
+0 0 0 A 0
+1 20 20 1d4 1d3
+0 0
+7 7 2
+P
+receptionist -limited=25
+S
+
+~
+F
+
+~
+#OBJECTS
+#30575
+cavaliers guards vest ~
+An odd vest~
+A odd vest lays here, waiting for someone to use it.
+~
+use~
+11 0 1033 0
+0 0 0 0
+8 20000 5000
+L
+50
+#30576
+cavaliers board parchment ~
+cavalier board~
+An enormous, glimmering sheet of parchment hovers here.
+~
+use~
+24 3 0 0
+0 0 0 0
+300 1 -1
+P
+board
+#30577
+cavaliers atm ~
+cavaliers atm~
+A magical money-changer is affixed to the wall.
+~
+use~
+12 7 0 0
+0 0 0 0
+300 0 0
+P
+atm_machine
+#30578
+cavaliers fountain cooler~
+a water cooler~
+A water cooler rests here, full of rejuvinating mineral water.
+~
+use~
+17 0 0 0
+0 0 0 0
+300 1 -1
+P
+Fountain
+#30579
+cavaliers vault key~
+the Cavaliers key~
+A bright, shiny key lies here with an inscription:  reward for return.
+~
+use~
+18 103 16384 0
+0 0 0 0
+1 1 1
+L
+50
+#ROOMS
+#30575
+In the Thick of It~
+The thick underbrush is filled with razor sharp brambles, and the thought
+of stumbling makes you feel uncomfortable.  There are no signs of
+wildlife here.  It is deathly quiet but for the muffled sounds of the
+dark river to the east and the beating of your heart.
+~
+0 512 5
+D1
+~
+east~
+0 0 31072
+D5
+~
+down~
+11 0 30576
+S
+#30576
+Under The Tree Stump~
+A wooden ladder allows access between the forest above and the dirt floor
+below.  The walls are hard-packed earth reinforced with high-grade
+timber.  Tangling tree roots have sprouted between the wooden beams, and
+you hear the crunch of a crawling thing with each step.
+~
+0 520 0
+D3
+~
+west~
+0 0 30577
+D4
+~
+up~
+11 0 30575
+S
+#30577
+Walls of Earth~
+The soil is held in place by an intricate system of wooden beams, forming
+sturdy walls of earth.  Standing before are two powerful figures, who
+cause even the hardiest of adventureres to perspire.  If you do not
+belong here, the feeling of trepidation could be replaced with the
+feeling of savage blows that will shatter your mortal frame.
+~
+0 520 0
+D0
+~
+north~
+0 0 30578
+D1
+~
+east~
+0 0 30576
+S
+#30578
+A Tunnel of Polished Granite~
+This narrow tunnel has a steep grade.  You are surrounded by carefully
+sculpted granite that has been polished until it gleams.  The private
+chambers of the high Cavaliers can be found here in the upper hall. 
+Please do not enter them unless you have an invitation.
+~
+0 520 0
+D0
+~
+north~
+0 0 30579
+D1
+~
+east~
+3 0 30585
+D2
+~
+south~
+0 0 30577
+D3
+~
+west~
+3 0 30584
+S
+#30579
+A Tunnel of Polished Granite~
+The steep grade here gives you shin splints.  You are surrounded by
+carefully sculpted granite that has been polished until it gleams.  The
+private chambers of the high Cavaliers can be found here in the upper
+hall.  Please do not enter them unless you have an invitation.
+~
+0 520 0
+D0
+~
+north~
+0 0 30580
+D1
+~
+east~
+3 0 30600
+D2
+~
+south~
+0 0 30578
+D3
+~
+west~
+3 0 30586
+S
+#30580
+A Polished Granite Entryway~
+Above, below, and to each side is highly polished granite that almost
+glows.  Two greatshields hang on the walls beneath sconces holding
+brightly burning torches.  To the north, the walls fall away before you
+giving proper passage to the central hall of the Cavaliers.
+~
+0 520 0
+D0
+~
+south~
+0 0 30581
+D2
+~
+south~
+0 0 30579
+S
+#30581
+The Grand Chamber~
+The large chamber affords plenty of room for gatherings of any size.  A
+large water cooler rests against a wall next to an ATM machine.  In the
+center of the chamber is a large circle painted on the floor.  Inside the
+circle is a large sigil that is the mark of healing and regeneration.
+~
+0 35384 0
+D0
+~
+north~
+0 0 30587
+D1
+~
+east~
+0 0 30583
+D2
+~
+south~
+0 0 30580
+D3
+~
+west~
+0 0 30582
+S
+#30582
+A Shining Portal~
+A large gateway is here, pulsing with energy.  It awaits your entry into
+another dimension.  You sense that no magics of this land have a place
+here.
+~
+0 664 0
+D1
+~
+east~
+0 0 30581
+S
+#30583
+Shrine of the Ancient Scribe~
+This is a shrine that does not serve to worship, but rather honor, the
+ancient, unnamed scribe whose writings brought wisdom to the Cavaliers. 
+The scroll is magically encased in crystal, and it adorns an onyx dais. 
+Also, the shrine is the place for the writing and leaving of messages
+between Cavaliers.  A large sheet of enchanted parchment hovers here,
+waiting for your attention.
+~
+0 1544 0
+D3
+~
+west~
+0 0 30581
+S
+#30584
+Bahamut's Room~
+This fine chamber is reserved for Bahamut, a noble member of the
+Cavaliers.  Given time he will come to claim his room and give it his
+personal touch.  The gentle murmur of the river can just be heard through
+the stone walls of this underground habitat.  The soft sound soothes your
+soul.
+~
+0 520 0
+D1
+~
+east~
+3 0 30578
+S
+#30585
+Nebuchadrezzar's Room~
+This fine chamber is reserved for Nebuchadrezzar III, a noble member of
+the Cavaliers.  Given time he will come to claim his room and give it a
+personal touch.  The gentle murmur of the river can be heard through the
+stone walls of this underground habitat.  The soft sound soothes your
+soul.
+~
+0 520 0
+D3
+~
+west~
+3 0 30578
+S
+#30586
+Scouse's Room~
+This fine chamber is reserved for Scouse, a noble member of the
+Cavaliers.  Given time he will come to claim his room and give it a
+personal touch.  The gentle murmur of the river can be heard through the
+stone walls of this underground habitat.  The soft sound soothes your
+soul.
+~
+0 520 0
+D1
+~
+east~
+3 0 30579
+S
+#30587
+On The Edge of Nothingness~
+A large hole gapes beneath you, and you stare down into utter darkness. 
+A narrow path leads off the edge of the abyss.  It appears that many of
+the brave have faced the ominous dark.
+~
+0 520 0
+D2
+~
+south~
+0 0 30581
+D5
+~
+down~
+0 0 30588
+S
+#30588
+Plunging into the Great Deep~
+Just as you carefully step into the hole, an unseen force that could
+overpower even the strongest of floating magics pulls you down into the
+darkness.  A shrill cry reaches your ears, and you realize that it is
+your own voice!  As you direct your thoughts to a safe landing, you
+realize that you do not feel the the buffeting of air.  A monotone voice
+fills your mind, whispering, 'Continue, mortal one.  I grant you safe
+passage to that which is below.'
+~
+0 520 0
+D5
+~
+down~
+0 0 30589
+S
+#30589
+Inside a Column of Stone~
+You slowly settle to the ground in the softly glowing surroundings of a
+great hollow pillar.  Your feet are inside a large circle in which a rune
+has been painted.  A similar circle with a different rune is adjacent. 
+Perhaps it will reverse your transport.  The wall to the west ripples
+like a liquid in the shape of a large, concave door.
+~
+0 520 0
+D3
+~
+west~
+0 0 30590
+D4
+~
+up~
+0 0 30599
+S
+#30590
+A Vast Cavern~
+This cavern is lit by the gentle glow of a column of stone that reaches
+up to and beyond the ceiling.  Resting in a large crater in the center of
+the carvern is a half-crumpled mass of steel.  The air is damp  and
+veritably sizzles with an unknown energy.
+~
+0 520 5
+D1
+~
+east~
+0 0 30598
+D5
+~
+down~
+0 0 30591
+S
+#30591
+In the crater~
+This monstrocity must have taken scores of blacksmiths a year to forge. 
+It seems to have formed the crater in which it rests, having almost been
+destroyed as it landed.  It boggles your mind wondering how it got here. 
+It's shape is a rectangular box, and there is a tall, narrow door in it's
+side.
+~
+0 520 5
+D3
+~
+west~
+3 0 30592
+D4
+~
+up~
+0 0 30590
+S
+#30592
+Inside~
+There are the remains of chairs that have been bolted to the floor. 
+Rocks jut through the metal floor, apparently from the forceful impact of
+this thing's fall.  To the south is a wall of twisted metal, making
+passage difficult.
+~
+0 520 0
+D1
+~
+east~
+3 0 30591
+D2
+~
+south~
+0 0 30593
+D5
+~
+down~
+0 0 30596
+S
+#30593
+A Passage Through the Debris~
+The wreckage shows that the greatest devastation happened here, in the
+center of this metal bulk.  The passage of time has caused the twisted
+hulk of metal to rust, and the structure sheds brown flakes at your
+touch.  Very careful of the jagged edges os steel, you make your way
+through.
+~
+0 520 0
+D0
+~
+north~
+0 0 30592
+D2
+~
+south~
+3 0 30595
+D5
+~
+down~
+7 1010 30594
+S
+#30594
+A Large Pit~
+A crude ladder provides access to and from this primitive cellar.  Upon
+close inspection, you see lying in this dank pit several oddities of some
+worth.  The sound of rushing water comes from all directions, and you
+hope the walls around you are sturdy and sound.
+~
+0 520 0
+D4
+~
+up~
+7 1010 30593
+P
+room_saver
+S
+#30595
+Banzai's Room~
+This place is lit by a softly glowing orb that hovers near the ceiling. 
+There is a cot and a few shelves that hold some momentos.  A gilded rack
+of rare wood and precious metals holds a gleaming katana.
+~
+0 520 0
+D0
+~
+north~
+3 0 30593
+S
+#30596
+Above the Flow~
+A crude ladder leads down to a small branch of a deep water-flow.  The
+flow is a set of strong underground rapids leading for who knows when to
+who knows where.  You can jump in if you want...
+~
+0 520 0
+D4
+~
+up~
+0 0 30592
+D5
+~
+down~
+0 0 30597
+S
+#30597
+In the Rushing Waters~
+You are literally being piped up to the surface by the strong current of
+this underground river.  The pressure of the water squeezes your mortal
+frame.  You swim furiously with the current hoping to make it through
+before your aching lungs burst.
+~
+0 512 0
+D4
+~
+up~
+0 0 9998
+S
+#30598
+In the Pillar of Stone~
+You stand inside the base of the enourmous stone pillar.  Passage to the
+upper hall is provided by powerful magics that are beyond your
+comprehension.  The way up is marked by a circumscribed rune.
+~
+0 520 0
+D3
+~
+west~
+0 0 30590
+D4
+~
+up~
+0 0 30599
+S
+#30599
+Rising~
+You are whisked upwards but the power of air.  The return voyage, to that
+which is above, seems pleasant in comparison to the descent.  You feel a
+strange sensation in your ears, and your arrival awaits the focus of your
+own mind.
+~
+0 520 0
+D4
+~
+up~
+0 0 30587
+S
+#30600
+Xzar's Room~
+This fine chamber is reserved for Xzar, a noble member of the Cavaliers. 
+Given time he will come to claim his room and give it a personal touch. 
+The gentle murmur of the river can be heard through the stone walls of
+this underground habitat.  The soft sound soothes your soul.
+~
+0 520 0
+D3
+~
+west~
+3 0 30579
+S
+#ZONE
+#30575
+Hall of Cavaliers~
+30600 30 2
+* AUTHOR: Banzai
+O 0     30576     1     30583    load board
+O 0     30577     1     30581    load atm
+O 0     30578     1     30581    load fountain
+M 0     30576     1     30582    load penny pretty
+M 0     30575     2     30577    load guard
+E 1     30575     100     5    equip guard vest
+M 0     30575     2     30577    load guard
+E 1     30575     100     5    equip guard vest
+S

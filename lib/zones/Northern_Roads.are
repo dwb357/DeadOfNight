@@ -150,14 +150,14 @@ Plains Road~
 To the west you see what looks like the beginnings of a sea port.
 ~
 0 0 1
-D1
-~
-~
-0 0 31009
 D0
 ~
 ~
 0 0 11392
+D1
+~
+~
+0 0 31009
 S
 #31011
 Inland Sea Road East of Midgaard~
@@ -1130,6 +1130,10 @@ D2
 ~
 ~
 0 0 31070
+D3
+~
+~
+0 0 30575
 S
 #31073
 Dark River~
@@ -1290,8 +1294,11 @@ D3
 ~
 0 0 31055
 S
+#MOBILES
+#OBJECTS
 #ZONE
 #310
 Northern Roads~
 31099 0 0
 S
+#SHOPS
