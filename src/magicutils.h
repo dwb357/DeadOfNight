@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.13 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:49 $
+*  $Revision: 1.14 $
 */
 
 #include "structs.h"
@@ -45,6 +45,14 @@ affected_type* MakeAffect(char_data* caster,
                           int spell_type, int aff_type,
                           int duration, int mana_cost,
                           ...);		// modifier, location, bitvector
+affected_type* MakeAffect(char_data* caster,
+			  char_data* target,
+			  int spell_type,
+			  int aff_type,
+			  int duration,
+			  int mana_cost,
+			  int affect_count,
+			  affected_type::raw_affect* affects);
 
 int summon_check(char_data* ch);
 void identify(char_data* ch, obj_data* obj);

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/05/07 10:55:52 $
-*  $Revision: 1.72 $
+*  $Date: 2002/05/11 00:59:29 $
+*  $Revision: 1.73 $
 */
 #include "config.h"
 
@@ -40,6 +40,7 @@
 #include "constants.h"
 #include "spec.h"
 #include "cmdtab.h"
+#include "handler.h"
 #include "magicutils.h"
 
 /* ********************************************************************

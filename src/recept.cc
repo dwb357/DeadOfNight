@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:29 $
-*  $Revision: 1.70 $
+*  $Date: 2002/01/18 15:54:49 $
+*  $Revision: 1.71 $
 */
 
 #include "config.h"
@@ -28,9 +28,9 @@
 #include "spec.h"
 #include "race.h"
 #include "util_str.h"
+#include "handler.h"
 #include "magicutils.h"
 #include "multiclass.h"
-#include "handler.h"
 #include "act.h"
 #include "interp.h"
 #include "hero.h"

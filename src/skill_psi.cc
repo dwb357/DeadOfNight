@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:35 $
-*  $Revision: 1.54 $
+*  $Date: 2002/01/18 15:54:50 $
+*  $Revision: 1.55 $
 */
 #include "config.h"
 
@@ -23,12 +23,12 @@
 #include "newsaves.h"
 #include "opinion.h"
 #include "fight.h"
+#include "handler.h"
 #include "magicutils.h"
 #include "util_str.h"
 #include "find.h"
 #include "db.h"
 #include "spelltab.h"
-#include "handler.h"
 #include "vnum.h"
 #include "act.h"
 #include "constants.h"

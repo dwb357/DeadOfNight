@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:48 $
-*  $Revision: 1.155 $
+*  $Date: 2002/05/11 07:19:26 $
+*  $Revision: 1.156 $
 ************************************************************************* */
 
 #include "config.h"
@@ -56,11 +56,34 @@ void fix_mob_bits(char_data *mob);
 int fire_affect(char_data *ch, char_data *target, int dam);
 
 affected_type* MakeAffect(char_data* caster,
+			  char_data* target,
+			  int spell_type,
+			  int aff_type,
+			  int duration,
+			  int mana_cost,
+			  int affect_count,
+			  affected_type::raw_affect* affects)
+{
+    affected_type*	aff;
+
+    aff = new affected_type(target, caster, spell_type,
+                            aff_type,  duration, mana_cost,
+			    affect_count, affects);
+
+    aff->requeue();
+
+    return aff;
+}
+
+affected_type* MakeAffect(char_data* caster,
                           char_data* target,
-                          int spell_type, int aff_type,
-                          int duration, int mana_cost,
+                          int spell_type,
+			  int aff_type,
+                          int duration,
+			  int mana_cost,
                           // int location, int modifier, int bitvector,
-                          ...) {
+                          ...) 
+{
     affected_type*	aff;
     va_list		args;
 
