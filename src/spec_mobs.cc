@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:19:34 $
-*  $Revision: 1.101 $
+*  $Date: 1999/03/05 06:56:14 $
+*  $Revision: 1.102 $
 */
 
 #include "config.h"
@@ -520,8 +520,7 @@ int Summoner(char_data* targ, char_data *ch,
     if(!vict)
 	return FALSE;
     
-    act("$n utters the words 'Your ass is mine!'.", 
-	1, targ, 0, 0, TO_ROOM);
+    act("$n utters the words 'Your history!'.", 1, targ, 0, 0, TO_ROOM);
     spell_summon(GET_MAX_LEVEL(targ), targ, SPELL_TYPE_SPELL, vict, 0);
 
     if (targ->in_room == vict->in_room) 

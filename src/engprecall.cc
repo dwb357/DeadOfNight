@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/01/03 08:40:28 $
-*  $Revision: 1.13 $
+*  $Date: 1999/03/05 06:56:06 $
+*  $Revision: 1.14 $
 */
 
 #include <stdio.h>
@@ -365,7 +365,7 @@ void pre_astral_walk(char_data* ch, char_data* vict)
 {
     char buf[256];
 
-    snprintf(buf, sizeof(buf), "%s, your ass is mine!", GET_NAME(vict));
+    snprintf(buf, sizeof(buf), "%s, YOU are history!", GET_NAME(vict));
     do_comm(ch, buf, 416);
 
     spell_astral_walk(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, vict, 0);
@@ -377,7 +377,8 @@ void pre_nature_walk(char_data* ch, char_data* vict)
 {
     char buf[256];
 
-    snprintf(buf, sizeof(buf), "%s, your ass is mine!", GET_NAME(vict));
+    snprintf(buf, sizeof(buf), "%s, you shall return the dirt!",
+	     GET_NAME(vict));
     do_comm(ch, buf, 416);
 
     spell_nature_walk(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, vict, 0);
@@ -388,7 +389,8 @@ void pre_lesser_gate(char_data* ch, char_data* vict)
 {
     char buf[256];
 
-    snprintf(buf, sizeof(buf), "%s, your ass is mine!", GET_NAME(vict));
+    snprintf(buf, sizeof(buf), "%s, prepare to meet your maker!",
+	     GET_NAME(vict));
     do_comm(ch, buf, 416);
 
     sprintf(buf, " #c%ld", vict->Ident());
