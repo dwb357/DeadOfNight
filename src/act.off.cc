@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:44 $
-*  $Revision: 1.17 $
+*  $Date: 1997/10/03 03:40:11 $
+*  $Revision: 1.18 $
  ************************************************************************* */
 
 #include "config.h"
@@ -202,7 +202,8 @@ void do_order(struct char_data *ch, char *argument, int cmd)
 
 void do_flee(struct char_data *ch, char *argument, int cmd)
 {
-  int i, attempt, loose, die, percent, was_room;
+  int i, attempt, die, percent, was_room;
+  dword loose;
   struct room_data*	rp;
  
   if (!ch->fighting)
@@ -265,7 +266,7 @@ void do_flee(struct char_data *ch, char *argument, int cmd)
 	if(opp)
 	{
 	  loose = GET_MAX_LEVEL(ch) * GET_MAX_LEVEL(opp);
-	  loose = MIN(loose, GET_EXP(ch));
+	  loose = min(loose, GET_EXP(ch));
 	
 	  if(!IS_PC(ch))
 	  {
@@ -392,7 +393,7 @@ bool use_breath(struct char_data* ch, char* argument, int cmd)
     }
 
     /* choose best of the 5 breath weapons based on level */
-    index = MAX(MIN(GET_MAX_LEVEL(ch)/10, 4), 0); /* 0 - 4 */
+    index = bound(0, GET_MAX_LEVEL(ch) / 10, 4);
 
     /* if we don't have the mana for it, then try next lower one */
     for (i=index; i>=0; i--) {

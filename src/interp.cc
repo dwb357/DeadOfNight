@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/22 03:31:12 $
-*  $Revision: 1.63 $
+*  $Date: 1998/01/28 06:46:37 $
+*  $Revision: 1.64 $
 */
 
 #include "config.h"
@@ -763,7 +763,7 @@ void enter_game(struct descriptor_data* d, int to_room)
 	limit = mana_limit(ch);
 	if(GET_MANA(ch) != limit)
 	{
-	    GET_MANA(ch) = MIN(limit, gain);
+	    GET_MANA(ch) = min(limit, gain);
 	    gained = 1;
 	}
 	
@@ -771,7 +771,7 @@ void enter_game(struct descriptor_data* d, int to_room)
 	limit = hit_limit(ch);
 	if(GET_HIT(ch) != limit)
 	{
-	    GET_HIT(ch) = MIN(limit, gain);
+	    GET_HIT(ch) = min(limit, gain);
 	    gained = 1;
 	}
 	
@@ -779,7 +779,7 @@ void enter_game(struct descriptor_data* d, int to_room)
 	limit = move_limit(ch);
 	if(GET_MOVE(ch) != limit)
 	{
-	    GET_MOVE(ch) = MIN(limit, gain);
+	    GET_MOVE(ch) = min(limit, gain);
 	    gained = 1;
 	}
 	

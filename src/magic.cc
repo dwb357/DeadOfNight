@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/29 03:24:01 $
-*  $Revision: 1.85 $
+*  $Date: 1998/01/30 06:21:13 $
+*  $Revision: 1.86 $
 ************************************************************************* */
 
 #include "config.h"
@@ -307,7 +307,7 @@ void spell_create_food(byte level, struct char_data *ch, int type,
     return;
   }
 
-  tmp_obj->value[0]=MAX(10, level/2); /* 5 to 25 hours */
+  tmp_obj->value[0]=max(10, level/2); /* 5 to 25 hours */
   tmp_obj->value[3]=0; /* not poisoned */
   obj_to_char(tmp_obj,ch); 
 
@@ -334,7 +334,7 @@ void spell_goodberry(byte level, struct char_data *ch, int type,
     return;
   }
 
-  tmp_obj->value[0]=MAX(5, level); /* 5 to 50 hours */
+  tmp_obj->value[0]=max((byte) 5, level); /* 5 to 50 hours */
   tmp_obj->value[3]=0; /* not poisoned */
   obj_to_char(tmp_obj,ch);
 
@@ -1066,7 +1066,7 @@ void spell_bless(byte level, struct char_data *ch, int type,
     return;
 
   MakeAffect(ch, victim, type, SPELL_BLESS, level, 1,
-	     APPLY_SAVING_SPELL, -(MAX(1, level/10)), 0, APPLY_LAST);
+	     APPLY_SAVING_SPELL, -(max(1, level/10)), 0, APPLY_LAST);
 
   send_to_char("You feel truly blessed.\n\r", victim);
   act("$n is truly blessed.", TRUE, victim, 0, 0, TO_ROOM);
@@ -1088,11 +1088,11 @@ void spell_strength(byte level, struct char_data *ch, int type,
     if (HasClass(victim, CLASS_WARRIOR) ||
 	HasClass(victim, CLASS_PALADIN) ||
 	HasClass(victim, CLASS_RANGER))
-	mod = MAX(level/6,1);
+	mod = max(level/6,1);
     else
-	mod = MAX(level/11,1);
+	mod = max(level/11,1);
 
-    MakeAffect(ch, victim, type, SPELL_STRENGTH, MAX(level, 10), 1,
+    MakeAffect(ch, victim, type, SPELL_STRENGTH, max(level, (byte) 10), 1,
 	       APPLY_STR, mod, 0, APPLY_LAST);
 
     act("You feel stronger.", FALSE, victim,0,0,TO_CHAR);
@@ -1432,7 +1432,7 @@ void spell_refresh(byte level, struct char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  dam = 50 * MAX(1, level/10);
+  dam = 50 * max(1, level/10);
 
   use_move(victim, -dam);
 
@@ -1546,9 +1546,10 @@ void spell_poly_self(byte level, struct char_data *ch, int type,
     GET_POS(mob)=POSITION_STANDING;
 
     /* set new hp proportional to old */
-    mob->hit = (mob->max_hit * GET_HIT(ch)) /
-	(GET_MAX_HIT(ch) ? GET_MAX_HIT(ch) : 1);
-    mob->hit = MIN(mob->max_hit, MAX(1, mob->hit));
+    mob->hit = bound(1,
+		     ((mob->max_hit * GET_HIT(ch)) /
+		      (GET_MAX_HIT(ch) ? GET_MAX_HIT(ch) : 1)), 
+		     (int) mob->max_hit);
   
     use_mana(mob, 30);
 
@@ -1752,7 +1753,7 @@ void spell_blindness(byte level, struct char_data *ch, int type,
     return;
 
   MakeAffect(ch, victim, type, SPELL_BLINDNESS, 10, 1,
-	     APPLY_HITROLL, -MAX(level/10, 1), AFF_BLIND, APPLY_LAST);
+	     APPLY_HITROLL, -max(level/10, 1), AFF_BLIND, APPLY_LAST);
 
   send_to_char("You have been blinded!\n\r", victim);
   act("$n seems to be blinded!", TRUE, victim, 0, 0, TO_ROOM);
@@ -1828,7 +1829,7 @@ void spell_curse(byte level, struct char_data *ch, int type,
     return;
 
   MakeAffect(ch, victim, type, SPELL_CURSE, 10, 1,
-	     APPLY_SAVING_SPELL, MAX(level/10, 1), 0, APPLY_LAST);
+	     APPLY_SAVING_SPELL, max(level/10, 1), 0, APPLY_LAST);
 
   send_to_char("You feel very uncomfortable!\n\r", victim);
   act("$n is cursed!", TRUE, victim, 0, 0, TO_ROOM);
@@ -1919,7 +1920,7 @@ void spell_weakness(byte level, struct char_data *ch, int type,
     return;
 
   MakeAffect(ch, victim, type, SPELL_WEAKNESS, 10, 1,
-	     APPLY_STR, -MAX(1, level / 10), 0, APPLY_LAST);
+	     APPLY_STR, -max(1, level / 10), 0, APPLY_LAST);
 
   send_to_char("You feel weakend!\n\r",victim);
   act("$n is weakened!",TRUE, victim, 0, 0, TO_ROOM);
@@ -1972,7 +1973,7 @@ void spell_sleep(byte level, struct char_data *ch, int type,
     return;
   }
 
-  MakeAffect(ch, victim, type, SPELL_SLEEP, MIN(5, level), 0, 
+  MakeAffect(ch, victim, type, SPELL_SLEEP, min((byte) 5, level), 0, 
 	     APPLY_NONE, 0, AFF_SLEEP, APPLY_LAST);
 
   send_to_char("You suddenly feel very sleepy... zzz...\n\r",victim);
@@ -2104,7 +2105,7 @@ void spell_empathic_heal(byte level, struct char_data *ch, int type,
 	}
     }
     
-    GET_ALIGNMENT(ch) = MIN(1000, GET_ALIGNMENT(ch)+20);
+    GET_ALIGNMENT(ch) = min(1000, GET_ALIGNMENT(ch)+20);
 }
 
 /****************************************/
@@ -2497,12 +2498,12 @@ void spell_possession(byte level, struct char_data *ch, int type,
   ss_free(mob->long_descr);
   mob->long_descr = ss_make(buf);
 
-  mob->alignment = MIN(mob->alignment, -750);
+  mob->alignment = min(mob->alignment, (word) -750);
   mob->max_hit = dice((level+1),16);
   mob->hit = mob->max_hit/2; /* one half hp to start */
   mob->hitroll=mob->damroll=GET_MAX_LEVEL(ch)/5;
   mob->damnodice=mob->damsizedice=GET_MAX_LEVEL(ch)/10;
-  mob->mult_att=MAX(1, GET_MAX_LEVEL(ch)/10);
+  mob->mult_att=max(1, GET_MAX_LEVEL(ch)/10);
   mob->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
   mob->exp = 0;
   
@@ -2637,7 +2638,7 @@ void spell_golem(byte level, struct char_data *ch, int type,
   gol->max_hit=gol->hit=dice(armor/5, GET_MAX_LEVEL(ch));
   gol->hitroll=gol->damroll=armor/10;
   gol->damnodice=gol->damsizedice=GET_MAX_LEVEL(ch)/10;
-  gol->mult_att=MAX(1, GET_MAX_LEVEL(ch)/15);
+  gol->mult_att=max(1, GET_MAX_LEVEL(ch)/15);
   gol->level[WARRIOR_LEVEL_IND]=GET_MAX_LEVEL(ch);
   gol->exp = 0;
   
@@ -3047,11 +3048,11 @@ void spell_vampyric_touch(byte level, struct char_data *ch, int type,
   else
       hp_after = 0;
 
-  hp_gain=MIN(GET_MAX_LEVEL(victim), (hp_before-hp_after)/2);
+  hp_gain=min((int) GET_MAX_LEVEL(victim), (hp_before-hp_after)/2);
   if (hp_gain <= 0)
     return;
 
-  GET_ALIGNMENT(ch) = MAX(-1000, GET_ALIGNMENT(ch)-20);
+  GET_ALIGNMENT(ch) = max(-1000, GET_ALIGNMENT(ch)-20);
   equip_align_update(ch);
   use_hp(ch, -hp_gain);
 }
@@ -3254,7 +3255,7 @@ void spell_creep(byte level, struct char_data *ch, int type,
       return;
   }
 
-  dam=MAX(100, GET_HIT(ch));
+  dam=max((word) 100, GET_HIT(ch));
   if(!OUTSIDE(ch))
       dam /= 2;
   
@@ -3728,8 +3729,8 @@ void spell_stone_fist(byte level, struct char_data *ch, int type,
     return;
   }
 
-  mod_amt = MIN(GET_MAX_LEVEL(victim)/10,GET_MAX_LEVEL(ch)/10);
-  mod_amt = MAX(1,(mod_amt - 1));
+  mod_amt = min(GET_MAX_LEVEL(victim)/10,GET_MAX_LEVEL(ch)/10);
+  mod_amt = max(1,(mod_amt - 1));
 
   MakeAffect(ch, victim, type, SPELL_STONE_FIST, 3, 10,
 	     APPLY_BHD, mod_amt, 0, APPLY_LAST);

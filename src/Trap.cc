@@ -2,8 +2,8 @@
   Various utilities for handling traps
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:41 $
-*  $Revision: 1.11 $
+*  $Date: 1997/10/03 01:57:19 $
+*  $Revision: 1.12 $
 */
 
 #include "config.h"
@@ -148,16 +148,16 @@ void TrapDamage(struct char_data *v, int damtype, int amnt, struct obj_data *t)
     }
 
     if (IS_AFFECTED(v, AFF_SANCTUARY))
-	amnt = MAX((int)(amnt/2), 0); /* Max 1/2 damage when sanct'd */
+	amnt = max((int)(amnt/2), 0); /* Max 1/2 damage when sanct'd */
         
     amnt = PreProcDam(v, damtype, amnt);
 
     if (saves_spell(v, SAVING_PETRI, 0))
-	amnt = MAX((int)(amnt/2),0);
+	amnt = max((int)(amnt/2),0);
 
     DamageStuff(v, damtype, amnt);
 
-    amnt=MAX(amnt,0);
+    amnt=max(amnt,0);
 
     use_hp(v, amnt);
 

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:18 $
-*  $Revision: 1.5 $
+*  $Date: 1997/04/25 04:21:00 $
+*  $Revision: 1.6 $
 */
 #include "config.h"
 
@@ -211,7 +211,7 @@ void do_tan (struct char_data *ch, char *argument, int cmd)
     obj->cost_per_day = level*100;
     if (item==OBJ_TANNED_WHIP) {
         obj->value[1]=3;
-        obj->value[2]=MIN(( (int) (level/2)-2),4);
+        obj->value[2]=min(( (int) (level/2)-2),4);
     } else {
 	obj->value[0]=level;
 	obj->value[1]=level;

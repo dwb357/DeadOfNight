@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/12/19 20:50:35 $
-*  $Revision: 1.33 $
+*  $Date: 1998/01/30 05:35:48 $
+*  $Revision: 1.34 $
 ************************************************************************* */
 
 #include "config.h"
@@ -615,19 +615,21 @@ void cast_tree(byte level, struct char_data *ch, char *arg, int type,
     }
 
     /* give 'em appropriate hit pts. */
-    mob->max_hit = dice(MIN(GET_MAX_LEVEL(ch), 25), 8) + GET_MAX_LEVEL(ch) * 4;
+    int lev = GET_MAX_LEVEL(ch);
+
+    mob->max_hit = dice(min(lev, 25), 8) + lev * 4;
 
     spell_poly_self(level, ch, type, mob, 0, SPELL_TREE);
 
     /* this has to be done >after< the poly because poly resets it to 200 */
     mob->hit = GET_MAX_HIT(mob);
-    mob->abilities.str = MIN(25, 10 + GET_MAX_LEVEL(ch) / 5);
-    mob->mult_att = MIN(5, MAX(1, (GET_MAX_LEVEL(ch)/12)+1));
-    mob->damnodice = MIN(5, (GET_MAX_LEVEL(ch) / 10) + 1);
-    mob->damsizedice = MIN(6, (GET_MAX_LEVEL(ch) / 10) + 2);
-    mob->hitroll = MIN(50, GET_MAX_LEVEL(ch)) + number(0, 4);
-    mob->damroll = MIN(50, GET_MAX_LEVEL(ch)) + number(0, 4);
-    mob->armor = MAX(-200, 200 - (GET_MAX_LEVEL(ch) * 6));
+    mob->abilities.str = min(25, 10 + lev / 5);
+    mob->mult_att = bound(1, lev / 12 + 1, 5);
+    mob->damnodice = min(5, (lev / 10) + 1);
+    mob->damsizedice = min(6, (lev / 10) + 2);
+    mob->hitroll = min(50, lev) + number(0, 4);
+    mob->damroll = min(50, lev) + number(0, 4);
+    mob->armor = max(-200, 200 - (lev * 6));
 }
 
 void cast_heroes_feast(byte level, struct char_data *ch, char *arg, int type,

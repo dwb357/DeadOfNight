@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 20:34:58 $
-*  $Revision: 1.71 $
+*  $Date: 1998/01/22 03:31:10 $
+*  $Revision: 1.72 $
  */
 
 
@@ -1468,10 +1468,10 @@ void advance_level(struct char_data *ch, int clss)
 
 	add_hp /= HowManyClasses(ch);
 
-	ch->max_hit += MAX(1, add_hp);
+	ch->max_hit += max(1, add_hp);
 
 	if (ch->spells_to_learn < 240)
-	    ch->spells_to_learn += MAX(2, wis_app[GET_WIS(ch)].bonus);
+	    ch->spells_to_learn += max(2, wis_app[GET_WIS(ch)].bonus);
   
     }
 
@@ -1585,7 +1585,7 @@ struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl)
 
     if(ObjVnum(obj) != TANNED_GEAR_WEAPON)
     /* maintain damage */
-    obj->value[2] = MIN(obj->value[2],
+    obj->value[2] = min(obj->value[2],
 				  tmpl->value[2]);
 
     /* if the weapon has been enchanted, find the last
@@ -1611,16 +1611,16 @@ struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl)
 
   case ITEM_ARMOR:
     /* maintain armor damage on BOTH fields (to support regular repair man) */
-    obj->value[0] = MIN(obj->value[0],
+    obj->value[0] = min(obj->value[0],
 				  tmpl->value[0]);
-    obj->value[1] = MIN(obj->value[1],
+    obj->value[1] = min(obj->value[1],
                                   tmpl->value[1]);
     break;
 
   case ITEM_STAFF:
   case ITEM_WAND:
     /* wand and staff charges */
-    obj->value[2] = MIN(obj->value[2],
+    obj->value[2] = min(obj->value[2],
 				  tmpl->value[2]);
     break;
 

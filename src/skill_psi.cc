@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:06 $
-*  $Revision: 1.18 $
+*  $Date: 1997/09/30 15:06:46 $
+*  $Revision: 1.19 $
 */
 #include "config.h"
 
@@ -455,9 +455,11 @@ void do_phantasmal_killer (struct char_data *ch, char *argument, int command)
 
     MakeCharmed(ch, killer, GET_MAX_LEVEL(ch), SKILL_PHANTASMAL, -4);
 
-    killer->hitroll=killer->damroll=GET_MAX_LEVEL(ch)/5;
-    killer->damnodice=killer->damsizedice=GET_MAX_LEVEL(ch)/10;
-    killer->mult_att=1;
+    killer->hitroll = 
+	killer->damroll = (GET_MAX_LEVEL(ch) + 4) / 5;
+    killer->damnodice =
+	killer->damsizedice = min(10, (GET_MAX_LEVEL(ch) + 9) / 10);
+    killer->mult_att = min((GET_MAX_LEVEL(ch) + 9) / 10, 6);
     killer->exp = 0;
     killer->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
   }

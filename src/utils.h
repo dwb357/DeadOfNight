@@ -6,8 +6,8 @@
 *  Usage: Utility macros                                                  *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/10 05:36:56 $
-*  $Revision: 1.24 $
+*  $Date: 1998/01/11 00:34:05 $
+*  $Revision: 1.25 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -110,10 +110,26 @@ bool is_light(struct room_data* rp);
 
 #define IS_GOD(ch)	(IS_PC(ch) && (ch)->god_cmds)
 
+#if 0
 template <class T>
-inline T bound(T lo, T val, T hi)
+inline T min(T a, T b)
 {
-    return (val < lo) ? lo : (val > hi) ? hi : val;
+    return a < b ? a : b;
+}
+
+template <class T>
+inline T max(T a, T b)
+{
+    return a > b ? a : b;
+}
+#endif
+
+#include <algobase.h>
+
+template <class T>
+inline const T& bound(const T& lo, const T& val, const T& hi)
+{
+    return (lo > val ? lo : (hi < val ? hi : val));
 }
 
 #define STAT_BOUND(ch, st)						\

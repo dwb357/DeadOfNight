@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:31:33 $
-*  $Revision: 1.22 $
+*  $Date: 1998/01/12 00:16:37 $
+*  $Revision: 1.23 $
 */
 #include "config.h"
 
@@ -109,8 +109,8 @@ void do_form(struct char_data *ch, char *argument, int cmd)
   }
 
   MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_FORM, 0, 5,
-	     APPLY_BHD, MAX(1, GET_MAX_LEVEL(ch)/10), 0,
-	     APPLY_HITNDAM, MAX(1, GET_MAX_LEVEL(ch)/10), 0,
+	     APPLY_BHD, max(1, GET_MAX_LEVEL(ch)/10), 0,
+	     APPLY_HITNDAM, max(1, GET_MAX_LEVEL(ch)/10), 0,
 	     APPLY_ATTACK_TYPE, ptr->att_type, 0,
 	     APPLY_LAST);
 
@@ -746,7 +746,7 @@ void do_plate(struct char_data *ch, char *arg, int cmd)
   }
 
   MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_PLATE, 0, 5,
-	     APPLY_AC, -25*MAX(1, (GET_MAX_LEVEL(ch)/10)), 0,
+	     APPLY_AC, -25*max(1, (GET_MAX_LEVEL(ch)/10)), 0,
 	     APPLY_LAST);
 
   send_to_char("You form your skin into defensive armor plating.\n\r", ch);

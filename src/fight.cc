@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/29 05:36:46 $
-*  $Revision: 1.124 $
+*  $Date: 1998/02/02 06:42:39 $
+*  $Revision: 1.125 $
 */
 
 #include "config.h"
@@ -522,7 +522,7 @@ int next_combat(struct char_data* ch)
     int speed = ch->mult_att;
     int	delay;
 
-    speed = MIN(MAX(speed, 1), PULSE_VIOLENCE) - 1;
+    speed = bound(1, speed, PULSE_VIOLENCE) - 1;
     delay = pulse % PULSE_VIOLENCE;
     delay = delays[speed][delay];
 
@@ -537,7 +537,7 @@ int next_combat(struct char_data* ch)
 
 byte backstab_mult(int level)
 {
-    return MAX(2, MIN(12, level / 5));
+    return bound(2, level / 5, 12);
 }
 
 
@@ -546,25 +546,25 @@ int thaco(struct char_data *ch)
     int thaco = 35;
 
     if (HasClass(ch, CLASS_MAGIC_USER))
-	thaco = MIN(thaco, 35 - ((2 * GET_LEVEL(ch, CLASS_MAGIC_USER)) / 9));
+	thaco = min(thaco, 35 - ((2 * GET_LEVEL(ch, CLASS_MAGIC_USER)) / 9));
     if (HasClass(ch, CLASS_CLERIC))
-	thaco = MIN(thaco, 35 - (GET_LEVEL(ch, CLASS_CLERIC) / 3));
+	thaco = min(thaco, 35 - (GET_LEVEL(ch, CLASS_CLERIC) / 3));
     if (HasClass(ch, CLASS_WARRIOR))
-	thaco = MIN(thaco, 35 - ((2 * GET_LEVEL(ch, CLASS_WARRIOR)) / 3));
+	thaco = min(thaco, 35 - ((2 * GET_LEVEL(ch, CLASS_WARRIOR)) / 3));
     if (HasClass(ch, CLASS_THIEF))
-	thaco = MIN(thaco, 35 - ((4 * GET_LEVEL(ch, CLASS_THIEF)) / 9));
+	thaco = min(thaco, 35 - ((4 * GET_LEVEL(ch, CLASS_THIEF)) / 9));
     if (HasClass(ch, CLASS_PALADIN))
-	thaco = MIN(thaco, 35 - (GET_LEVEL(ch, CLASS_PALADIN) / 2));
+	thaco = min(thaco, 35 - (GET_LEVEL(ch, CLASS_PALADIN) / 2));
     if (HasClass(ch, CLASS_DRUID))
-	thaco = MIN(thaco, 35 - (GET_LEVEL(ch, CLASS_DRUID) / 3));
+	thaco = min(thaco, 35 - (GET_LEVEL(ch, CLASS_DRUID) / 3));
     if (HasClass(ch, CLASS_PSI))
-	thaco = MIN(thaco, 35 - ((2 * GET_LEVEL(ch, CLASS_PSI)) / 9));
+	thaco = min(thaco, 35 - ((2 * GET_LEVEL(ch, CLASS_PSI)) / 9));
     if (HasClass(ch, CLASS_RANGER))
-	thaco = MIN(thaco, 35 - (GET_LEVEL(ch, CLASS_RANGER) / 2));
+	thaco = min(thaco, 35 - (GET_LEVEL(ch, CLASS_RANGER) / 2));
     if (HasClass(ch, CLASS_SHIFTER))
-	thaco = MIN(thaco, 35 - (GET_LEVEL(ch, CLASS_SHIFTER) / 2));
+	thaco = min(thaco, 35 - (GET_LEVEL(ch, CLASS_SHIFTER) / 2));
 
-    return MAX(0, thaco);
+    return max(0, thaco);
 }
 
 
@@ -1474,7 +1474,7 @@ void dam_message(int dam, struct char_data *ch, struct char_data *victim,
       else if (GET_HIT(victim) <= 0)
          factor = 100;
       else
-         factor = MIN(100, dam * 100/GET_HIT(victim));
+         factor = min(100, dam * 100/GET_HIT(victim));
       ptr=dam_weapons;
       while (factor > ptr->max_dam)
         ptr++;
@@ -1615,10 +1615,10 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
     }
    
     if (IS_AFFECTED(v, AFF_SANCTUARY))
-	dam = MAX((int)(dam/2), 0); /* sanc = 1/2 damage */
+	dam = max((int)(dam/2), 0); /* sanc = 1/2 damage */
 
     if(IsWeaponTooHeavy(ch, wpn))
-	dam = MAX((int)(dam * 2 / 3), 0); 
+	dam = max((int)(dam * 2 / 3), 0); 
 
     if (GET_MOVE(ch)<(GET_MAX_MOVE(ch)*15/100)) {
 	dam = dam * 2 / 3;	/* low mv = 2/3's normal damage */
@@ -1656,7 +1656,7 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
 
     DamageStuff(v, type, dam);
   
-    dam=MAX(dam,0);
+    dam = max(dam,0);
   
     if (MOUNTED(v)) {
 	if (!RideCheck(v, -(dam/2))) {
@@ -1984,11 +1984,8 @@ int DamageEpilog(struct char_data *ch, struct char_data *victim)
 
 void death_exp(struct char_data* ch, struct char_data* victim)
 {
-    int exp;
-    
-    if (IS_PC(victim)) {
+    if (IS_PC(victim)) 
 	return;
-    }
 
     if (IS_AFFECTED(ch, AFF_GROUP))
     {
@@ -1997,10 +1994,8 @@ void death_exp(struct char_data* ch, struct char_data* victim)
     else
     {
 	/* Calculate level-difference bonus */
-	exp = GET_EXP(victim) / 2;
-	
-	exp = MAX(exp, 1);
-	exp = MIN(exp, MaxExpPerKill);
+	int exp = bound(1, (int) GET_EXP(victim) / 2, MaxExpPerKill);
+
 	/*
 	   exp = LevelMod(ch, victim);
 	   */
@@ -2451,7 +2446,7 @@ int GetWeaponDam(struct char_data *ch, struct char_data *v,
     if (GET_POS(v) <= POSITION_DEAD)
       return(0);
     
-    dam = MAX(1, dam);  /* Not less than 0 damage */
+    dam = max(1, dam);  /* Not less than 0 damage */
  
     return(dam);
     

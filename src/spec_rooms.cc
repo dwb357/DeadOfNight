@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/01/01 09:43:26 $
-*  $Revision: 1.39 $
+*  $Date: 1998/01/29 06:34:54 $
+*  $Revision: 1.40 $
 */
 #include "config.h"
 
@@ -170,7 +170,7 @@ int dump(struct room_data* rp, struct char_data *ch,
 	if((k->cost <= 0) || (k->type_flag == ITEM_SCROLL))
 	    value += 1;
 	else
-	    value += MIN(1000, MAX(k->cost/4, 1));
+	    value += bound(1, (int) k->cost / 4, 1000);
 
 	extract_obj(k);
     }
@@ -183,7 +183,7 @@ int dump(struct room_data* rp, struct char_data *ch,
 	    TRUE, ch, 0,0, TO_ROOM);
     
 	if (GET_MAX_LEVEL(ch) < 3)
-	    gain_exp(ch, MIN(100, value), TRUE);
+	    gain_exp(ch, min(100, value), TRUE);
 	else
 	    GET_GOLD(ch) += value;
     }
@@ -314,7 +314,7 @@ int pray_for_items(struct room_data* rp, struct char_data *ch,
   
     if (found) {
 	GET_GOLD(ch) -= gold;
-	GET_GOLD(ch) = MAX(0, GET_GOLD(ch));
+	GET_GOLD(ch) = max((dword) 0, GET_GOLD(ch));
 	return TRUE;
     }
   

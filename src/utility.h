@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/10 06:06:40 $
-*  $Revision: 1.20 $
+*  $Date: 1998/01/10 06:33:51 $
+*  $Revision: 1.21 $
 */
 
 void slog(const char* str);
@@ -29,12 +29,6 @@ void FallOffMount(struct char_data* ch, struct char_data* vict);
 int CountFollowers(struct char_data* ch, struct char_data* target);
 int get_average_level(struct char_data* ch);
 int IsLevelOk(struct char_data* ch, struct obj_data* obj);
-#ifndef MIN
-int MIN(int a, int b);
-#endif
-#ifndef MAX
-int MAX(int a, int b);
-#endif
 int GetItemClassRestrictions(struct obj_data* obj);
 int IsPerson(struct char_data* ch);
 int IsHumanoid(struct char_data* ch);

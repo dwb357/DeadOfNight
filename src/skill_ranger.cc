@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/10 23:58:39 $
-*  $Revision: 1.39 $
+*  $Date: 1998/01/11 00:31:12 $
+*  $Revision: 1.40 $
 */
 #include "config.h"
 
@@ -915,7 +915,7 @@ public:
 
 	    obj->cost_per_day = GET_MAX_LEVEL(ch) * 100;
 	    obj->value[0] = GET_STR(ch);
-	    obj->value[1] = MIN(GET_STR(ch),
+	    obj->value[1] = min(GET_STR(ch),
 				GET_MAX_LEVEL(ch) *
 				ch->skills[SKILL_BOWYERY].learned
 				/ 500);

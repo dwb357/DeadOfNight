@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:27 $
-*  $Revision: 1.49 $
+*  $Date: 1998/01/28 06:46:38 $
+*  $Revision: 1.50 $
 */
 
 #include "config.h"
@@ -183,7 +183,7 @@ int hit_gain(struct char_data *ch)
     if(IS_AFFECTED(ch, AFF_REGENERATE))
     {
 	if(IS_NPC(ch))
-	    gain *= MAX(2, GET_CON(ch) / 4);
+	    gain *= max(2, GET_CON(ch) / 4);
 	else
 	    gain *= 2;
     }
@@ -271,8 +271,8 @@ void gain_condition(struct char_data *ch,int condition,int value)
   
     GET_COND(ch, condition)  += value;
   
-    GET_COND(ch,condition) = MAX(0,GET_COND(ch,condition));
-    GET_COND(ch,condition) = MIN(24,GET_COND(ch,condition));
+    GET_COND(ch,condition) = max((byte) 0, GET_COND(ch,condition));
+    GET_COND(ch,condition) = min((byte) 24, GET_COND(ch,condition));
   
     if(IS_NPC(ch))
     {
@@ -494,7 +494,7 @@ void update_one_regen(struct char_data* ch, int index,
 	if(gain)
 	{
 	    gain = (PULSE_PER_MUD_HOUR + gain - 1) / gain;
-	    gain = MIN(MAX(gain, 0), PULSE_PER_MUD_HOUR);
+	    gain = bound(0, gain, PULSE_PER_MUD_HOUR);
 	}
 	else
 	    gain = PULSE_PER_MUD_HOUR;
@@ -510,7 +510,7 @@ void update_one_regen(struct char_data* ch, int index,
 	{			// already healing, update when
 	    int next = gain - (pulse - (event->when() - event->rate()));
 	    
-	    next = MIN(MAX(next, 0), gain);
+	    next = bound(0, gain, next);
 
 	    event->rate(gain);
 	    event->cancel();

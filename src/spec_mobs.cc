@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:31:55 $
-*  $Revision: 1.68 $
+*  $Date: 1998/01/26 01:48:10 $
+*  $Revision: 1.69 $
 */
 
 #include "config.h"
@@ -246,7 +246,7 @@ int RepairGuy(struct char_data* targ,  struct char_data *ch,
 	obj->value[0] = obj->value[1];
     else
     {
-	ave = MAX(obj->value[0], 
+	ave = max(obj->value[0], 
 		  (obj->value[0] + 
 		   obj->value[1] ) /2);
 	obj->value[0] = ave;
@@ -373,7 +373,7 @@ int WeaponGuy(struct char_data* targ,  struct char_data *ch,
 	obj->value[2] = nw->value[2];
     else
     {
-	ave = MAX(nw->value[2], 
+	ave = max(nw->value[2], 
 		  (obj->value[2] +
 		   nw->value[2]) / 2);
 	obj->value[2] = ave;

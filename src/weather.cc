@@ -6,8 +6,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1997/08/24 04:05:01 $						  *
-*  $Revision: 1.14.4.1 $							  *
+*  $Date: 1997/09/30 01:34:20 $						  *
+*  $Revision: 1.16 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -325,13 +325,13 @@ void weather_change(void)
 
     weather_info.change += (dice(1,4)*diff+dice(2,6)-dice(2,6));
 
-    weather_info.change = MIN(weather_info.change,12);
-    weather_info.change = MAX(weather_info.change,-12);
+    weather_info.change = min(weather_info.change,12);
+    weather_info.change = max(weather_info.change,-12);
 
     weather_info.pressure += weather_info.change;
 
-    weather_info.pressure = MIN(weather_info.pressure,1040);
-    weather_info.pressure = MAX(weather_info.pressure,960);
+    weather_info.pressure = min(weather_info.pressure,1040);
+    weather_info.pressure = max(weather_info.pressure,960);
 
     change = 0;
 

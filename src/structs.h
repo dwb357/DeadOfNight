@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1997/12/10 00:45:31 $
-*  $Revision: 1.57 $
+*  $Date: 1998/01/22 03:31:14 $
+*  $Revision: 1.58 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -583,7 +583,7 @@ struct str_app_type
 
 struct wis_app_type
 {
-    byte bonus;			/* how many bonus skills a player can */
+    int bonus;			/* how many bonus skills a player can */
     /* practice pr. level                 */
 };
 

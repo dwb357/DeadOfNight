@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/27 07:13:03 $
-*  $Revision: 1.35 $
+*  $Date: 1998/01/28 02:41:56 $
+*  $Revision: 1.36 $
  ************************************************************************* */
 
 #include "config.h"
@@ -55,23 +55,23 @@ int saving_para(struct char_data *ch)
     int save = 100;
 
     if (HasClass(ch, CLASS_MAGIC_USER))
-	save = MIN(save, 70 - GET_LEVEL(ch, CLASS_MAGIC_USER));
+	save = min(save, 70 - GET_LEVEL(ch, CLASS_MAGIC_USER));
     if (HasClass(ch, CLASS_CLERIC))
-	save = MIN(save, 75 - GET_LEVEL(ch, CLASS_CLERIC));
+	save = min(save, 75 - GET_LEVEL(ch, CLASS_CLERIC));
     if (HasClass(ch, CLASS_WARRIOR))
-	save = MIN(save, 80 - GET_LEVEL(ch, CLASS_WARRIOR));
+	save = min(save, 80 - GET_LEVEL(ch, CLASS_WARRIOR));
     if (HasClass(ch, CLASS_THIEF))
-	save = MIN(save, 75 - GET_LEVEL(ch, CLASS_THIEF));
+	save = min(save, 75 - GET_LEVEL(ch, CLASS_THIEF));
     if (HasClass(ch, CLASS_PALADIN))
-	save = MIN(save, 80 - GET_LEVEL(ch, CLASS_PALADIN));
+	save = min(save, 80 - GET_LEVEL(ch, CLASS_PALADIN));
     if (HasClass(ch, CLASS_DRUID))
-	save = MIN(save, 70 - GET_LEVEL(ch, CLASS_DRUID));
+	save = min(save, 70 - GET_LEVEL(ch, CLASS_DRUID));
     if (HasClass(ch, CLASS_PSI))
-	save = MIN(save, 70 - GET_LEVEL(ch, CLASS_PSI));
+	save = min(save, 70 - GET_LEVEL(ch, CLASS_PSI));
     if (HasClass(ch, CLASS_RANGER))
-	save = MIN(save, 80 - GET_LEVEL(ch, CLASS_RANGER));
+	save = min(save, 80 - GET_LEVEL(ch, CLASS_RANGER));
     if (HasClass(ch, CLASS_SHIFTER))
-	save = MIN(save, 75 - GET_LEVEL(ch, CLASS_SHIFTER));
+	save = min(save, 75 - GET_LEVEL(ch, CLASS_SHIFTER));
 
     return save;
 }
@@ -82,23 +82,23 @@ int saving_rod(struct char_data *ch)
     int save = 100;
 
     if (HasClass(ch, CLASS_MAGIC_USER))
-	save = MIN(save, 80 - GET_LEVEL(ch, CLASS_MAGIC_USER));
+	save = min(save, 80 - GET_LEVEL(ch, CLASS_MAGIC_USER));
     if (HasClass(ch, CLASS_CLERIC))
-	save = MIN(save, 80 - GET_LEVEL(ch, CLASS_CLERIC));
+	save = min(save, 80 - GET_LEVEL(ch, CLASS_CLERIC));
     if (HasClass(ch, CLASS_WARRIOR))
-	save = MIN(save, 80 - GET_LEVEL(ch, CLASS_WARRIOR));
+	save = min(save, 80 - GET_LEVEL(ch, CLASS_WARRIOR));
     if (HasClass(ch, CLASS_THIEF))
-	save = MIN(save, 80 - GET_LEVEL(ch, CLASS_THIEF));
+	save = min(save, 80 - GET_LEVEL(ch, CLASS_THIEF));
     if (HasClass(ch, CLASS_PALADIN))
-	save = MIN(save, 80 - GET_LEVEL(ch, CLASS_PALADIN));
+	save = min(save, 80 - GET_LEVEL(ch, CLASS_PALADIN));
     if (HasClass(ch, CLASS_DRUID))
-	save = MIN(save, 80 - GET_LEVEL(ch, CLASS_DRUID));
+	save = min(save, 80 - GET_LEVEL(ch, CLASS_DRUID));
     if (HasClass(ch, CLASS_PSI))
-	save = MIN(save, 80 - GET_LEVEL(ch, CLASS_PSI));
+	save = min(save, 80 - GET_LEVEL(ch, CLASS_PSI));
     if (HasClass(ch, CLASS_RANGER))
-	save = MIN(save, 80 - GET_LEVEL(ch, CLASS_RANGER));
+	save = min(save, 80 - GET_LEVEL(ch, CLASS_RANGER));
     if (HasClass(ch, CLASS_SHIFTER))
-	save = MIN(save, 80 - GET_LEVEL(ch, CLASS_SHIFTER));
+	save = min(save, 80 - GET_LEVEL(ch, CLASS_SHIFTER));
 
     return save;
 }
@@ -109,23 +109,23 @@ int saving_petri(struct char_data *ch)
     int save = 100;
 
     if (HasClass(ch, CLASS_MAGIC_USER))
-	save = MIN(save, 80 - GET_LEVEL(ch, CLASS_MAGIC_USER));
+	save = min(save, 80 - GET_LEVEL(ch, CLASS_MAGIC_USER));
     if (HasClass(ch, CLASS_CLERIC))
-	save = MIN(save, 75 - GET_LEVEL(ch, CLASS_CLERIC));
+	save = min(save, 75 - GET_LEVEL(ch, CLASS_CLERIC));
     if (HasClass(ch, CLASS_WARRIOR))
-	save = MIN(save, 70 - GET_LEVEL(ch, CLASS_WARRIOR));
+	save = min(save, 70 - GET_LEVEL(ch, CLASS_WARRIOR));
     if (HasClass(ch, CLASS_THIEF))
-	save = MIN(save, 75 - GET_LEVEL(ch, CLASS_THIEF));
+	save = min(save, 75 - GET_LEVEL(ch, CLASS_THIEF));
     if (HasClass(ch, CLASS_PALADIN))
-	save = MIN(save, 70 - GET_LEVEL(ch, CLASS_PALADIN));
+	save = min(save, 70 - GET_LEVEL(ch, CLASS_PALADIN));
     if (HasClass(ch, CLASS_DRUID))
-	save = MIN(save, 80 - GET_LEVEL(ch, CLASS_DRUID));
+	save = min(save, 80 - GET_LEVEL(ch, CLASS_DRUID));
     if (HasClass(ch, CLASS_PSI))
-	save = MIN(save, 80 - GET_LEVEL(ch, CLASS_PSI));
+	save = min(save, 80 - GET_LEVEL(ch, CLASS_PSI));
     if (HasClass(ch, CLASS_RANGER))
-	save = MIN(save, 70 - GET_LEVEL(ch, CLASS_RANGER));
+	save = min(save, 70 - GET_LEVEL(ch, CLASS_RANGER));
     if (HasClass(ch, CLASS_SHIFTER))
-	save = MIN(save, 75 - GET_LEVEL(ch, CLASS_SHIFTER));
+	save = min(save, 75 - GET_LEVEL(ch, CLASS_SHIFTER));
 
     return save;
 }
@@ -136,23 +136,23 @@ int saving_breath(struct char_data *ch)
     int save = 100;
 
     if (HasClass(ch, CLASS_MAGIC_USER))
-	save = MIN(save, 75 - (GET_LEVEL(ch, CLASS_MAGIC_USER) >> 1));
+	save = min(save, 75 - (GET_LEVEL(ch, CLASS_MAGIC_USER) >> 1));
     if (HasClass(ch, CLASS_CLERIC))
-	save = MIN(save, 75 - GET_LEVEL(ch, CLASS_CLERIC));
+	save = min(save, 75 - GET_LEVEL(ch, CLASS_CLERIC));
     if (HasClass(ch, CLASS_WARRIOR))
-	save = MIN(save, 70 - (3 * (GET_LEVEL(ch, CLASS_WARRIOR) >> 1)));
+	save = min(save, 70 - (3 * (GET_LEVEL(ch, CLASS_WARRIOR) >> 1)));
     if (HasClass(ch, CLASS_THIEF))
-	save = MIN(save, 75 - GET_LEVEL(ch, CLASS_THIEF));
+	save = min(save, 75 - GET_LEVEL(ch, CLASS_THIEF));
     if (HasClass(ch, CLASS_PALADIN))
-	save = MIN(save, 70 - (3 * (GET_LEVEL(ch, CLASS_PALADIN) >> 1)));
+	save = min(save, 70 - (3 * (GET_LEVEL(ch, CLASS_PALADIN) >> 1)));
     if (HasClass(ch, CLASS_DRUID))
-	save = MIN(save, 80 - (GET_LEVEL(ch, CLASS_DRUID) >> 1));
+	save = min(save, 80 - (GET_LEVEL(ch, CLASS_DRUID) >> 1));
     if (HasClass(ch, CLASS_PSI))
-	save = MIN(save, 80 - (GET_LEVEL(ch, CLASS_PSI) >> 1));
+	save = min(save, 80 - (GET_LEVEL(ch, CLASS_PSI) >> 1));
     if (HasClass(ch, CLASS_RANGER))
-	save = MIN(save, 70 - (3 * (GET_LEVEL(ch, CLASS_RANGER) >> 1)));
+	save = min(save, 70 - (3 * (GET_LEVEL(ch, CLASS_RANGER) >> 1)));
     if (HasClass(ch, CLASS_SHIFTER))
-	save = MIN(save, 75 - GET_LEVEL(ch, CLASS_SHIFTER));
+	save = min(save, 75 - GET_LEVEL(ch, CLASS_SHIFTER));
 
     return save;
 }
@@ -163,23 +163,23 @@ int saving_spell(struct char_data *ch)
     int save = 100;
 
     if (HasClass(ch, CLASS_MAGIC_USER))
-	save = MIN(save, 75 - (3 * (GET_LEVEL(ch, CLASS_MAGIC_USER) >> 1)));
+	save = min(save, 75 - (3 * (GET_LEVEL(ch, CLASS_MAGIC_USER) >> 1)));
     if (HasClass(ch, CLASS_CLERIC))
-	save = MIN(save, 75 - (3 * (GET_LEVEL(ch, CLASS_CLERIC) >> 1)));
+	save = min(save, 75 - (3 * (GET_LEVEL(ch, CLASS_CLERIC) >> 1)));
     if (HasClass(ch, CLASS_WARRIOR))
-	save = MIN(save, 75 - (GET_LEVEL(ch, CLASS_WARRIOR) >> 1));
+	save = min(save, 75 - (GET_LEVEL(ch, CLASS_WARRIOR) >> 1));
     if (HasClass(ch, CLASS_THIEF))
-	save = MIN(save, 75 - (GET_LEVEL(ch, CLASS_THIEF) >> 1));
+	save = min(save, 75 - (GET_LEVEL(ch, CLASS_THIEF) >> 1));
     if (HasClass(ch, CLASS_PALADIN))
-	save = MIN(save, 75 - GET_LEVEL(ch, CLASS_PALADIN));
+	save = min(save, 75 - GET_LEVEL(ch, CLASS_PALADIN));
     if (HasClass(ch, CLASS_DRUID))
-	save = MIN(save, 75 - (3 * (GET_LEVEL(ch, CLASS_DRUID) >> 1)));
+	save = min(save, 75 - (3 * (GET_LEVEL(ch, CLASS_DRUID) >> 1)));
     if (HasClass(ch, CLASS_PSI))
-	save = MIN(save, 75 - (3 * (GET_LEVEL(ch, CLASS_PSI) >> 1)));
+	save = min(save, 75 - (3 * (GET_LEVEL(ch, CLASS_PSI) >> 1)));
     if (HasClass(ch, CLASS_RANGER))
-	save = MIN(save, 75 - GET_LEVEL(ch, CLASS_RANGER));
+	save = min(save, 75 - GET_LEVEL(ch, CLASS_RANGER));
     if (HasClass(ch, CLASS_SHIFTER))
-	save = MIN(save, 75 - GET_LEVEL(ch, CLASS_SHIFTER));
+	save = min(save, 75 - GET_LEVEL(ch, CLASS_SHIFTER));
 
     return save;
 }
@@ -232,7 +232,7 @@ byte saving_throws(struct char_data *ch, byte type)
     if (GET_POS(ch) < POSITION_RESTING)
 	save += 20;
 
-    return MAX(1, save);
+    return max(1, save);
 }
 
 
@@ -453,7 +453,7 @@ bool saves_spell(struct char_data *ch,
       return(TRUE);
   }
 
-  save = MAX(1, save);
+  save = max(1, save);
   
   while(tries-- > 0)
   {
@@ -496,7 +496,7 @@ bool ImpSaveSpell(struct char_data *ch, word save_type,
       return(TRUE);
   }
 
-  save = MAX(1, save);
+  save = max(1, save);
   
   while(tries-- > 0)
   {

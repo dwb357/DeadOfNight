@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:44 $
-*  $Revision: 1.30 $
+*  $Date: 1997/10/03 03:40:11 $
+*  $Revision: 1.31 $
 ************************************************************************* */
 
 #include "config.h"
@@ -104,7 +104,7 @@ void do_drink(struct char_data *ch, char *argument, int cmd)
 {
   char buf[MAX_INPUT_LENGTH];
   struct obj_data *temp;
-  int amount;
+  dword amount;
   
   
   only_argument(argument,buf);
@@ -144,7 +144,7 @@ void do_drink(struct char_data *ch, char *argument, int cmd)
       else
 	amount = number(3,10);
       
-      amount = MIN(amount,temp->value[1]);
+      amount = min(amount,temp->value[1]);
 
       /* Subtract weight if not a never-emptying container */
       if (!IS_SET(temp->value[3],DRINK_PERM))

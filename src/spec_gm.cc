@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1997/08/24 04:04:58 $
- *  $Revision: 1.16.4.1 $
+ *  $Date: 1997/09/30 01:34:11 $
+ *  $Revision: 1.18 $
  */
 
 #include "config.h"
@@ -235,7 +235,7 @@ void PracSpell(struct char_data* ch, int max, int clss, char* arg)
     ch->spells_to_learn--;
 
     percent = ch->skills[number].learned + int_app[GET_INT(ch)].learn;
-    ch->skills[number].learned = MIN(max, percent);
+    ch->skills[number].learned = min(max, percent);
     
     if (ch->skills[number].learned >= max)
 	send_to_char("You are now learned in this area.\n\r", ch);

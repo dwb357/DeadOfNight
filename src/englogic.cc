@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1997/03/08 09:08:03 $
-*  $Revision: 1.16 $
+*  $Author: dwb $
+*  $Date: 1997/05/04 05:23:35 $
+*  $Revision: 1.17 $
 */
 
 #include "config.h"
@@ -103,7 +103,7 @@ int logic_new_skill_saves (struct char_data *ch, struct char_data *vict,
     chance = GET_MAX_LEVEL(ch) - (extra + GET_MAX_LEVEL(vict));
     chance = chance * 90 / 20 + 50;
     chance = chance * ch->skills[skill].learned / 100;
-    chance = MAX(MIN(chance, 95), 5);
+    chance = bound(5, chance, 95);
 
     return (chance/25);
 }
@@ -495,7 +495,7 @@ int logic_trip (struct char_data *ch, struct char_data *vict)
    if (GET_MAX_LEVEL(vict)>12)
       val += ((GET_MAX_LEVEL(vict)-10)*5);
 
-   val=MIN(75,100-val);
+   val=min(75,100-val);
    return (val/25);
 }
 
@@ -529,7 +529,7 @@ int logic_kick (struct char_data *ch, struct char_data *vict)
       return (0);
 
    val=((10-(GET_AC(vict)/10))<<1)+50;
-   val=MIN(75,100-val);
+   val=min(75,100-val);
 
    return (val/25)+1;
 }
@@ -550,7 +550,7 @@ int logic_bash (struct char_data *ch, struct char_data *vict)
    if (GET_MAX_LEVEL(vict)>12)
       val += ((GET_MAX_LEVEL(vict)-10)*5);
 
-   val=MIN(75,100-val);
+   val=min(75,100-val);
    return (val/25);
 }
 
@@ -701,8 +701,7 @@ int logic_holy_warcry (struct char_data *ch, struct char_data *vict)
       diff=-1;
 
    diff += logic_skill_saves(PALADIN_LEVEL_IND, ch, vict);
-   diff=MIN(3,diff);
-   diff=MAX(0,diff);
+   diff = bound(0, diff, 3);
    
    if(IS_GOOD(vict) && diff > 0)
        diff -= 1;

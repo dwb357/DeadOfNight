@@ -324,7 +324,7 @@ void do_backstab(struct char_data *ch, char *argument, int cmd)
     {
 	if (!victim->binded_by &&
 	    AWAKE(victim) &&
-	    number(1,99) <= (100/MAX(1, victim->attackers)))
+	    number(1,99) <= (100/max((byte) 1, victim->attackers)))
 	{
 	    act("$N is infuriated by your attack and turns to face you!",
 		FALSE, ch, 0, victim, TO_CHAR);

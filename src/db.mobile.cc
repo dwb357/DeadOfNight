@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/22 03:31:09 $
-*  $Revision: 1.55 $
+*  $Date: 1998/01/30 06:21:10 $
+*  $Revision: 1.56 $
  */
 
 #include "config.h"
@@ -322,7 +322,7 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 	    GET_COND(mob, i) = -1;
     
 	for (i = 0; i < 5; i++)
-	    mob->apply_saving_throw[i] = MAX(50-GET_LEVEL(mob, WARRIOR_LEVEL_IND), 2);
+	    mob->apply_saving_throw[i] = max(50-GET_LEVEL(mob, WARRIOR_LEVEL_IND), 2);
     
     } else if ((letter == 'A') || (letter == 'N') || (letter == 'B') ||
 	       (letter == 'L')) {
@@ -503,7 +503,7 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 	    GET_COND(mob, i) = -1;
     
 	for (i = 0; i < 5; i++)
-	    mob->apply_saving_throw[i] = MAX(50-GET_LEVEL(mob, WARRIOR_LEVEL_IND), 2);
+	    mob->apply_saving_throw[i] = max(50-GET_LEVEL(mob, WARRIOR_LEVEL_IND), 2);
     
     } else {			/* The old monsters are down below here */
     
@@ -579,7 +579,7 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 	mob->damsizedice = 6;
     
 	/* Calculate THAC0 as a formular of Level */
-	mob->hitroll = MAX(1, GET_LEVEL(mob,WARRIOR_LEVEL_IND)-3);
+	mob->hitroll = max(1, GET_LEVEL(mob,WARRIOR_LEVEL_IND)-3);
     }
   
     for (i = 0; i < MAX_WEAR; i++) /* Initialisering Ok */

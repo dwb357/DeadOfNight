@@ -2,7 +2,7 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: egreen $
-*  $Date: 1996/03/26 05:10:25 $
+*  $Date: 1996/05/17 20:34:38 $
 *  $Revision: 1.10 $
  */
 
@@ -340,7 +340,7 @@ static int dm_do_idle(struct char_data* dm, SpecialProc *sp)
     return TRUE;
 }
 
-#define INC_STAT(stat, amt)	(stat = MIN(MAX_STAT, stat + amt))
+#define INC_STAT(stat, amt)	(stat = min(MAX_STAT, stat + amt))
 
 static void dm_do_change(struct char_data* ch, dm_info* info, int rnum)
 {
@@ -425,7 +425,7 @@ static int dm_scale_buy(struct char_data* ch, dm_info* info,
     
     buy = buy * mult / (2 * info->min_affect);
 
-    return MAX(buy, 1);
+    return max(buy, 1);
 }
 
 static void dm_setup_items(dm_info* info)

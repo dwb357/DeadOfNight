@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/18 23:18:43 $
-*  $Revision: 1.6 $
+*  $Date: 1996/11/30 06:02:18 $
+*  $Revision: 1.7 $
 */
 #include "config.h"
 
@@ -73,8 +73,9 @@ void do_heroic_rescue(struct char_data *ch, char *arguement, int command)
 
 		/* figure relative alignments */
 		align = GET_ALIGNMENT(dude) - GET_ALIGNMENT(enemy) / 2;
-		GET_ALIGNMENT(ch) =
-		    MAX(-1000, MIN(1000, GET_ALIGNMENT(ch) + (align / 50)));
+		GET_ALIGNMENT(ch) = bound(-1000,
+					  GET_ALIGNMENT(ch) + (align / 50),
+					  1000);
 
 		WAIT_STATE (dude,PULSE_VIOLENCE);
 	    }
@@ -111,7 +112,7 @@ void do_blessing(struct char_data *ch, char *argument, int cmd)
 
     level = GET_MAX_LEVEL(ch);
     rating = level * ch->alignment / 1000;
-    rating = MIN(MAX(0, rating), 50);
+    rating = bound(0, rating, 50);
 
     if (number(1,101)>ch->skills[SKILL_BLESSING].learned || rating == 0)
     {
@@ -254,7 +255,7 @@ void do_holy_warcry (struct char_data *ch, char *argument, int cmd)
 	/* dam has a range of 0 to 200 depending on level and aligns */
 	dam = GET_MAX_LEVEL(ch) * 2 * GET_ALIGNMENT(ch) / 1000;
 	dam -= GET_ALIGNMENT(dude) / 10;
-	dam =  MAX(0, dam);
+	dam =  max(0, dam);
 
 	act ("You are blasted by $n's warcry!",TRUE,ch,0,dude,TO_VICT);
 	act ("$n hammers $N with a tremendous war cry!",
