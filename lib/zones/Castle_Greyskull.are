@@ -786,8 +786,8 @@ A large gate guard stands here blocking your way.
 You look at a large man wearing a vibrant purple vest with a noble dragon
 embroidered into it.
 ~
-14 8 -1000 A 2
-25 -4 -4 25d8+396 3d8+12
+14 8 -1000 A 3
+35 -14 -14 35d8+816 4d8+17
 1287 0
 7 7 1
 P
@@ -963,15 +963,15 @@ the Dragon Axe~
 A large two headed axe with a dragon's head etched in it is here.
 ~
 ~
-5 4 8193 0
-0 8 8 5
-10 8120 0
+5 4 8193 803
+0 6 8 5
+24 8120 0
 A
-18 -2
+18 -5
 A
 19 1
 L
-25
+35
 #ZONE
 #85
 Castle Greyskull~
