@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/25 03:58:02 $
-*  $Revision: 1.39 $
+*  $Date: 1998/10/25 04:11:48 $
+*  $Revision: 1.40 $
 */
 #include "config.h"
 
@@ -484,8 +484,7 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 	    TRUE,ch,0,0,TO_ROOM);
 	charge_mana(ch, SKILL_SHIFT, FALSE);
 	extract_char(mob);
-	mob = 0;
-	goto done;
+	return NULL;
     }
 
     if(IS_SET(mob->M_immune, IMM_SHIFT) ||
@@ -503,9 +502,10 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 	LearnFromMistake(ch, SKILL_SHIFT, 0);
 
 	extract_char(mob);
-	mob = 0;
 
-	goto done;
+	corpse->corpse_timer->process(pulse);
+
+	return NULL;
     }
 
     act("You liquify and flow over $p, absorbing and reforming!",
@@ -513,7 +513,6 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
     act("$n liquifies and flows over $p, absorbing and reforming!",
 	TRUE,ch,corpse,0,TO_ROOM);
 
- done:
     extract_obj(corpse);
 
     return mob;
