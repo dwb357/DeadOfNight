@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1995/10/18 22:35:52 $
-#  $Revision: 1.10 $
+#  $Date: 1995/10/23 15:11:23 $
+#  $Revision: 1.11 $
 #
 
 C = cc
@@ -96,6 +96,7 @@ DMS_C =  \
 	enginit.$C \
 	englogic.$C \
 	engprecall.$C \
+	events.$C \
 	fight.$C \
 	find.$C \
 	hero.$C \
