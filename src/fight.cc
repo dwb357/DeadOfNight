@@ -1,7 +1,7 @@
 /*
-*  $Author: dwbx $
-*  $Date: 1998/06/23 20:53:26 $
-*  $Revision: 1.137 $
+*  $Author: dwb $
+*  $Date: 1998/07/06 20:15:47 $
+*  $Revision: 1.138 $
 */
 
 #include "config.h"
@@ -1613,7 +1613,7 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
 	else if(number(1, 6) == 1)
 	    LearnFromMistake(v, SKILL_PARRY, 1);
 
-	v->parry = pulse + ParryLag;
+	v->parry = next_pulse(next_combat(v));
     }
    
     if (IS_AFFECTED(v, AFF_SANCTUARY))
