@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/09/30 23:53:54 $
-*  $Revision: 1.59 $
+*  $Date: 2001/11/25 02:05:48 $
+*  $Revision: 1.60 $
 */
 #include "config.h"
 
@@ -44,6 +44,7 @@
 #include "opinion.h"
 #include "newsaves.h"
 #include "find.h"
+#include "occur.h"
 
 // all the meaningless empty skills of bards.  Songs come later, but
 // this gets the various skills into the registry so they can be
@@ -520,7 +521,7 @@ bardic_event_t::~bardic_event_t(void)
 	REMOVE_BIT(ch->mob_act, ACT_INTER);
 	REMOVE_BIT(ch->mob_act, ACT_CONCEN);
 	ch->timers[SING_TIMER] = 0;
-        OccurToMob(ch, NULL, OccurTimeOut, 0, NULL);
+        OccurToMob(ch, NULL, occurTimeOut, 0, NULL);
     }
 }
  

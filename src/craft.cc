@@ -3,8 +3,8 @@
  *
 *
 *  $Author: smith $
-*  $Date: 2001/04/16 09:01:43 $
-*  $Revision: 1.22 $
+*  $Date: 2001/11/25 02:05:48 $
+*  $Revision: 1.23 $
 ************************************************************************* */
 
 #include "config.h"
@@ -23,6 +23,7 @@
 #include "util_str.h"
 #include "skills.h"
 #include "act.h"
+#include "occur.h"
 
 craft_event::craft_event(char_data* player, craft_stage* stage)
     : event_t("craft skill (%s)", GET_NAME(player))
@@ -41,7 +42,7 @@ craft_event::~craft_event(void)
 	REMOVE_BIT(ch->mob_act, ACT_INTER);
 	REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
 	REMOVE_BIT(ch->mob_act, ACT_CONCEN);
-        OccurToMob(ch, NULL, OccurTimeOut, 0, NULL);
+        OccurToMob(ch, NULL, occurTimeOut, 0, NULL);
     }
 }
 
