@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/06/28 06:25:01 $
-*  $Revision: 1.30.2.1 $
+*  $Date: 1997/09/30 01:34:16 $
+*  $Revision: 1.32 $
  */
 
 #include "config.h"
@@ -923,6 +923,14 @@ struct spell_info spell_list[] =
       0, 0,
       TAR_SELF_ONLY,
       { 0, 7, 0, 0, 20, 0, 0, 0, 0}},    
+    { "haste", SPELL_HASTE, 5, WHILE_STANDING, 20, cast_haste,
+      0, 0,
+      TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
+      { 0, 10, 0, 0, 00, 0, 0, 0, 0}},    
+    { "slow", SPELL_SLOW, 5, WHILE_STANDING, 20, cast_slow,
+      0, 0,
+      TAR_CHAR_ROOM | TAR_VIOLENT | TAR_SELF_NONO | TAR_FIGHT_VICT,
+      { 0, 20, 0, 0, 0, 0, 0, 0, 0}},    
 
     { "sing", SKILL_SING, 5, WHILE_STANDING, 10, 0,
       0, 0,

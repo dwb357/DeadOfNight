@@ -3869,12 +3869,12 @@ Type:     cleric
 Level:    16
 Mana:     15
 Syntax:   cast 'para' <victim>
-Duration: 1 hour
+Duration: variable
  
   Casting this spell on a monster or player will paralyze them, making
 them unable to move or fight back effectively making them stunned
-until either it is killed, or remove paralysis is cast on the
-paralyzed subject.
+until either it is either killed, the target of a remove paralysis or
+manages to free itself from the spell.
 
 See also: REMOVE PARALYSIS
 #
@@ -5166,11 +5166,11 @@ http://dead.greenwing.com/clans/mystics.
 
 Class:  ranger
 Level:  5
-Move:   30
+Move:   10
 Syntax: stun <victim>
 
    As woodland dwellers, the ranger has grown up with the animals and
-has learned a brute fighting syle. Through any means necessary, they
+has learned a brutal fighting syle. Through any means necessary, they
 can stun oponents of lesser or equal strength. This does not mean that
 they cannot do it to more powerful creatures but the likelyhood of
 that is slim.
@@ -5307,4 +5307,26 @@ fade away.  It will all happen at time.
 
   The Doomguard is bound together by this philosophy and will do anything 
 to defend their belief.
+#
+"HASTE"
+Type:     cleric
+Level:    10
+Mana:     20+10/hr
+Syntax:   cast 'haste' <target>
+
+  The haste spell increases the number of actions <target> gets in a
+combat round.
+
+See Also: slow
+#
+"SLOW"
+Type:     cleric
+Level:    20
+Mana:     20+10/hr
+Syntax:   cast 'slow' <target>
+
+  The slow spell decreases the number of actions <target> gets in a
+combat round.
+
+See Also: haste
 #~

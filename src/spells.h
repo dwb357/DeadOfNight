@@ -3,8 +3,8 @@
 *  Usage : Spells                                                         *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:47 $
-*  $Revision: 1.12 $
+*  $Date: 1997/09/30 01:34:16 $
+*  $Revision: 1.14 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -224,6 +224,9 @@
 
 #define	SKILL_SING		     196
 #define	SONG_SUGAR_PLUM		     197
+
+#define	SPELL_HASTE		     198
+#define SPELL_SLOW		     199
 
 /* from here down doesn't get stored in player stuff or other places
    because they're above MAX_SPELLS */

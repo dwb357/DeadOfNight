@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/29 17:14:57 $
-*  $Revision: 1.62.2.4 $
+*  $Date: 1997/09/30 01:34:01 $
+*  $Revision: 1.69 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1956,6 +1956,7 @@ void spell_web(byte level, struct char_data *ch, int type,
   MakeAffect(ch, victim, type, SPELL_WEB, level, 2,
 	     APPLY_MOVE, -level, 0,
 	     APPLY_SUSC, IMM_FIRE, 0,
+	     APPLY_SPEED, -1, 0,
 	     APPLY_LAST);
 
   if(GET_MOVE(victim) > GET_MAX_MOVE(victim))
@@ -3556,6 +3557,7 @@ void spell_dispel_magic(byte level, struct char_data *ch, int type,
 	SPELL_SHIELD, SPELL_FLY, SPELL_WARD_FIRE, SPELL_WARD_COLD,
         SPELL_WARD_ELEC, SPELL_WARD_ENERGY, SPELL_WARD_ACID,
         SPELL_REGEN, SPELL_STONE_FIST,
+	SPELL_HASTE, SPELL_SLOW,
 	0};
     struct affected_type *af, *naf;
     int i, flag, agg, trust;
@@ -3741,3 +3743,37 @@ void spell_stone_fist(byte level, struct char_data *ch, int type,
   send_to_char("Your fists become lethally hard and stone like.\n\r", victim);
   act("$n's fists become lethally hard and stone like.",TRUE,victim,0,0,TO_ROOM);
 }
+
+void spell_haste(byte level, struct char_data *ch, int type,
+		 struct char_data *victim, struct obj_data *obj)
+{
+    if(affected_by_spell(victim, SPELL_HASTE))
+	return;
+
+    MakeAffect(ch, victim, type, SPELL_HASTE, 3, 10,
+	       APPLY_SPEED, 1, 0,
+	       APPLY_LAST);
+
+    send_to_char("Your nerves get all jittery\n\r", victim);
+    act("$n's eyes momentarily glaze over and $s hands begin to shake",
+	TRUE, victim, 0, 0, TO_ROOM);
+}
+
+void spell_slow(byte level, struct char_data *ch, int type,
+		 struct char_data *victim, struct obj_data *obj)
+{
+    if(affected_by_spell(victim, SPELL_SLOW))
+	return;
+
+    MakeAffect(ch, victim, type, SPELL_SLOW, 3, 10,
+	       APPLY_SPEED, -1, 0,
+	       APPLY_LAST);
+
+    send_to_char("You feel like your limbs are encased in stone\n\r", victim);
+    act("$n's eyes glaze over, it looks like they're really happy.",
+	TRUE, victim, 0, 0, TO_ROOM);
+
+    if (!victim->fighting)
+	set_fighting(victim, ch);
+}
+

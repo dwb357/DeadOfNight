@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/28 06:24:57 $
-*  $Revision: 1.46.2.1 $
+*  $Date: 1997/09/30 01:33:49 $
+*  $Revision: 1.48 $
 ************************************************************************* */
 
 #include "config.h"
@@ -217,8 +217,8 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "Your veil of holy light subsides.",
     "spell 196 please report.",
     "spell 197 please report.",
-    "spell 198 please report.",
-    "spell 199 please report."
+    "Your nerves calm as you slow down.",
+    "The feeling of being encased in jello subsides."
     };
 
 

@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:05:00 $
-*  $Revision: 1.28.2.1 $
+*  $Date: 1997/09/30 01:34:15 $
+*  $Revision: 1.31 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1419,4 +1419,15 @@ void cast_stone_fist(byte level, struct char_data *ch, char *arg, int type,
            tar_ch, tar_obj, spell_stone_fist);
 }
 
+void cast_haste(byte level, struct char_data *ch, char *arg, int type,
+                    struct char_data *tar_ch, struct obj_data *tar_obj)
+{
+    do_spell(level, ch, type, SPELL_HASTE, tar_ch, tar_obj, spell_haste);
+}
+
+void cast_slow(byte level, struct char_data *ch, char *arg, int type,
+                    struct char_data *tar_ch, struct obj_data *tar_obj)
+{
+    do_spell(level, ch, type, SPELL_SLOW, tar_ch, tar_obj, spell_slow);
+}
 

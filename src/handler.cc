@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/31 04:44:06 $
-*  $Revision: 1.38 $
+*  $Date: 1997/09/30 01:33:58 $
+*  $Revision: 1.40 $
  ************************************************************************* */
 
 #include "config.h"
@@ -272,33 +272,21 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
             break;
 
 	case APPLY_SPEED:
-	    if(add)
-		ch->mult_att += mod;
-	    else
-		ch->mult_att -= mod;
+	    ch->mult_att += mod;
 	    break;
 
 	case APPLY_MANA_REGEN:
-	    if(add)
-		ch->regen_mana += mod;
-	    else
-		ch->regen_mana -= mod;
+	    ch->regen_mana += mod;
 	    update_regens(ch, updateMana);
 	    break;
 	    
 	case APPLY_HIT_REGEN:
-	    if(add)
-		ch->regen_hit += mod;
-	    else
-		ch->regen_hit -= mod;
+	    ch->regen_hit += mod;
 	    update_regens(ch, updateHP);
 	    break;
 	    
 	case APPLY_MOVE_REGEN:
-	    if(add)
-		ch->regen_move += mod;
-	    else
-		ch->regen_move -= mod;
+	    ch->regen_move += mod;
 	    update_regens(ch, updateMove);
 	    break;
 	    

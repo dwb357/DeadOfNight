@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1996/05/22 05:01:53 $
-*  $Revision: 1.6 $
+*  $Date: 1996/06/04 06:56:24 $
+*  $Revision: 1.7 $
 */
 
 void spell_poly_self(byte level, struct char_data *ch, int type,
@@ -78,6 +78,7 @@ MAKE_SPELL(geyser)
 MAKE_SPELL(golem)
 MAKE_SPELL(goodberry)
 MAKE_SPELL(harmful_touch)
+MAKE_SPELL(haste)
 MAKE_SPELL(heal)
 MAKE_SPELL(heat_metal)
 MAKE_SPELL(heroes_feast)
@@ -121,6 +122,7 @@ MAKE_SPELL(sense_life)
 MAKE_SPELL(shield)
 MAKE_SPELL(shocking_grasp)
 MAKE_SPELL(sleep)
+MAKE_SPELL(slow)
 MAKE_SPELL(stone_fist)
 MAKE_SPELL(stone_skin)
 MAKE_SPELL(strength)

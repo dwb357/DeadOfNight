@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/29 17:15:00 $
-*  $Revision: 1.26.2.4 $
+*  $Date: 1997/09/30 01:34:07 $
+*  $Revision: 1.35 $
 */
 #include "config.h"
 
@@ -429,13 +429,14 @@ void do_stun(struct char_data *ch, char *argument, int command)
     if(!StartFight(ch, target, 1))
 	return;
   
-    if (GET_MOVE(ch) < 20)
+#define MOVE_STUN	10
+    if (GET_MOVE(ch) < MOVE_STUN)
     {
 	send_to_char ("You're too exhausted to attempt stunning anyone.\n\r",ch);
 	return;
     }
 
-    use_move(ch, 20);
+    use_move(ch, MOVE_STUN);
 
     if(NewSkillSave(ch, target, SKILL_STUN, 0, IMM_HOLD))
     {
@@ -536,8 +537,6 @@ void do_stun(struct char_data *ch, char *argument, int command)
 	}
 
 	stop_fighting(target);
-	if(!IS_PC(target))
-	    AddHated(target, ch);
 	stun_opponent(ch, target, SKILL_STUN, -4);
 	GET_POS(target) = POSITION_STUNNED;
     }
