@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1997/06/29 22:15:41 $
-*  $Revision: 1.31 $
+*  $Author: dwb $
+*  $Date: 1997/09/16 02:46:15 $
+*  $Revision: 1.32 $
 */
 
 #include "config.h"
@@ -391,7 +391,7 @@ public:
 		    break;
 		}
 	    }
-	    else
+	    else if(*arg)
 	    {
 		if(mOwner)
 		    ss_free(mOwner);
