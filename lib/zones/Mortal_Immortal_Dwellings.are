@@ -19,24 +19,6 @@ S
 F
 
 ~
-#359
-snuffleupagus~
-Snuffleupagus~
-You see a large shuffling, furry creature, wandering about the room.
-~
-You look at this large creature and wonder how his fur can be such an odd
-color.
-~
-2 0 0 A 7
-100 -20 -20 100d8+7115 10d8+55
--1 0 0 15
-5 5 1
-S
-
-~
-F
-
-~
 #365
 sady cat~
 Sady~
@@ -181,15 +163,6 @@ A board labeled "Builders Exchange" is on the wall.
 1000 0 0
 P
 board -builder -remove=1 -read=0 -write=0
-#368
-gold wedding ring~
-a gold wedding band~
-A sparkling gold wedding band is here.
-~
-an emerald ring~
-11 5 3 0
-0 0 0 0
-2 45678 45678
 #369
 dry-erase board dry erase~
 the dry-erase board~
@@ -234,26 +207,6 @@ A board labeled "Imm Quest" is on the wall.
 1000 0 0
 P
 board -read=1 -write=1
-#386
-banzai key~
-A skeleton key~
-A large key made of bone.
-~
-use~
-18 268435456 16385 0
-0 0 0 0
-1 0 0
-L
-122
-#387
-angel apple~
-an apple for an angel~
-An exceptional apple fit for an angel's consumption lies here, misplaced.
-~
-use~
-19 0 16385 0
-4 4 0 0
-0 0 0
 #ROOMS
 #357
 Malice's Office~
@@ -317,21 +270,6 @@ D1
 ~
 0 0 363
 S
-#361
-Mbuna's Office~
-  You walk into a small but elegantly decorated office.  It is dominated
-by a large oak desk that must have come from trees in the old forest
-north of Pangaea.  Behind the desk is a large leather chair that looks
-plush and soft.  On the wall behind the desk is a large portrait of Lord
-Malice.  His evil stare appears to be keeping an eye on the builders of
-the world.
-~
-0 8796 0
-D5
-~
-~
-0 0 3703
-S
 #363
 The Lounge~
   You've entered a cozy lounge with a nice leather sofa and matching
@@ -343,21 +281,6 @@ D3
 ~
 ~
 0 0 360
-S
-#364
-Orff's Office~
-  This room seems to stretch into infinity.  Surely no room could be this
-large... yet you don't feel like trying to walk to a wall.  The floor is
-a shiny obsidian black, yet feels exactly like plush carpeting.  A huge
-black oak desk occupies the immediate floor space.  It is stack high with
-what looks like piles of black papers, but on closer examination, the
-piles are a single piece.  They just look like many different papers.
-~
-0 1165864 0
-D5
-~
-~
-0 0 2
 S
 #365
 Lord Calibos and Lady Katelynn's Office~
@@ -441,38 +364,6 @@ D1
 ~
 0 0 365
 S
-#368
-The Artifact Room~
-  Many artifacts lay around this room.  This is where the immortals come
-to get them when it is quest time.
-~
-0 21058 0
-D3
-~
-~
-0 0 369
-S
-#369
-Valasar's Room~
-  This is the living quarters of Valasar.  In the corner is a bed that
-hasn't been made for a while.  There is also a big desk across from it. 
-There are blue prints and plans laying everywhere.  A few bags of
-Doritoes are laying on the ground as well.
-~
-0 1315392 0
-D1
-~
-~
-0 0 368
-D4
-~
-~
-0 0 7158
-D5
-~
-~
-0 0 3703
-S
 #370
 Sensi's Room~
   As you enter Sensi's office your sense of smell is assaulted by the
@@ -496,42 +387,6 @@ D5
 0 0 3703
 P
 bank
-S
-#371
-Deschamp's Office~
-  This is a spartan office.  There are not many decorations in this room.
-There's only a portrait of cavalry men wearing scarlet jackets and blue
-trousers on the wall.  At the bottom of the portrait, written in golden
-calligraphy, are the words "The Mounties".  In a corner stands a desk and
-a chair, both wooden and worn out.  The beauty of the craftsmanship on
-them indicates that no one but a sophisticated carpenter can produce such
-wonder.  On the desk there is an oil lamp, burning and flickering
-forever.  A yellow candle is also burning on the desk, releasing a
-relaxing fragrance of musk.  Laying along side the lamp and the candle is
-some papyri and an ink pen with a long feather.  Barely legible
-handwritings are on one of the papyri.  At the other end of the room is a
-bookshelf that is stuffed neatly with various books about animals, plants
-and geography.
-~
-0 1053276 0
-E
-portrait mounties~
-  This picture depicts a troop of fine looking young men riding on
-horses, fighting fiercely against the monstrous enemies.  All of them are
-in the same uniform: a low, brimmed hat, a scarlet jacket with large
-golden buttons and tassels, trousers with a yellow stripe on the side,
-and brown mud-stained boots.
-~
-E
-desk~
-  This old wooden desk looks like at least one hundred years old.
-However, the passage of time does not wash away its fineness.  The legs
-of the desk are crafted in the image of four serpents.  Each one has
-different features, and each one looks like it is alive.  On one side of
-the desk, an insignia "Deschamp" is crafted with deliberate delicacy and
-on the top of it, to the right is crafted a pegasus and to the left, a
-unicorn.
-~
 S
 #372
 The Loft of Lady Kitiara~
@@ -578,34 +433,6 @@ D3
 ~
 ~
 0 0 372
-S
-#374
-Seth's Office~
-  You feel very warm and safe in this room. Many different suits of armor
-line the walls, along with many swords.  You see a large wooden desk with
-many papers on it.  On the other side of the room you see a bookshelf
-with a variety of books to read.  On Seth's desk there is a picture of
-his beloved wife, Stormy.  The room is filled with a holy light and you
-can almost hear angels singing.  You think to yourself, "Wow, this guy
-sure is a weirdo". 
-~
-0 53952 0
-D0
-~
-~
-0 0 381
-D1
-~
-~
-0 0 380
-D2
-~
-~
-0 0 379
-D5
-~
-~
-0 0 3703
 S
 #375
 Lobby~
@@ -704,43 +531,6 @@ diagram~
   A large chalk layout of some obscure rite...  No wait... this doesn't
 look right... is that a shopping list in the left hand corner?
 ~
-S
-#379
-The Armory~
-  As you gaze around you notice the fabulous swords and armors which
-adorn the walls.  A man sits in the center of the room making various
-things.  You think to yourself, "Wow, Seth must really like his
-weaponry".
-~
-0 4672 0
-D0
-~
-~
-0 -1 374
-S
-#380
-Training Room~
-  You have entered a rather plain room with nothing in it but a large
-dummy.  This is where Seth works to make himself a better warrior and
-magician. 
-~
-0 135744 0
-D3
-~
-~
-0 -1 374
-S
-#381
-Seth's Forest~
-  You see a glade with numerous trees in it.  You know this is here
-because Seth is a nature lover.  You see a fountain in the middle of the
-forest.  Maybe it would be nice to take a drink. 
-~
-0 545360 0
-D2
-~
-~
-0 -1 374
 S
 #382
 Alicia's Office~
@@ -959,7 +749,6 @@ O 0     381     20     370    ; imm quest board
 M 0     358     1     358    ; builders receptionist
 X 0     367     363
 O 0     367     20     363    ;builders forum board
-M 0     359     1     361    Putting Snuffleupagus in Mbuna's Office
 X 0     369     365          remove board
 O 0     369     20     365    calibos and katelynns dry-erase board
 M 0     365     1     367    Sady 
