@@ -413,7 +413,10 @@ void do_siteban(struct char_data *ch, char *argument, int cmdno)
 
 bool BanCheck(struct descriptor_data* desc, CheckBans check)
 {
-    return !SiteBan::allow(check, 
-			   index(ss_data(desc->hostname), '@') + 1,
-			   desc->character);
+    const char* site = index(ss_data(desc->hostname), '@');
+
+    if(!site)
+	site = ss_data(desc->hostname);
+
+    return !SiteBan::allow(check, site, desc->character);
 }
