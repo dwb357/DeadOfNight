@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 19:25:38 $
-*  $Revision: 1.150 $
+*  $Date: 1998/08/15 20:23:54 $
+*  $Revision: 1.151 $
 */
 
 #include "config.h"
@@ -924,16 +924,15 @@ void make_corpse(struct char_data *ch)
 	corpse->short_description = ss_make("a pile of goopy ooze");
     }
   
-    if(GET_GOLD(ch)>0) {
-	money = create_money(GET_GOLD(ch));
+    if(GET_GOLD(ch)>0 &&
+       ((money = create_money(GET_GOLD(ch))) != NULL)) {
 	GET_GOLD(ch)=0;
 	obj_to_obj(money,corpse);
     }
   
-    if(IsFeathered(ch)) {
-	misc = make_object(OBJ_FEATHERS, VIRTUAL);
+    if(IsFeathered(ch) &&
+       ((misc = make_object(OBJ_FEATHERS, VIRTUAL))) != NULL) {
 	obj_to_obj(misc, corpse);
-    }
 
     corpse->type_flag = ITEM_CONTAINER;
     corpse->wear_flags = ITEM_TAKE;
