@@ -1607,8 +1607,14 @@ P
 dump
 S
 #3781
-Street~
-This description is yet unfinished...
+Fisherman's Warf~
+  You feel the tension begin to rise as you walk quickly down this
+cluttered road.  Old crates stacked high against the warehouse to the
+north make a perfect shelter for the derelicts of society in need of a
+temporary home.  You sense the eyes upon you but cant pinpoint the
+direction from where they are peering.  Rats scurry by in search of an
+easy meal, stopping now and then to nibble from the barrels of
+overflowing garbage.
 ~
 100 524288 1
 D0
@@ -1629,8 +1635,14 @@ D3
 0 0 3780
 S
 #3782
-Intersection~
-This description is yet unfinished...
+Intersection of Fisherman's Warf & Farrier's Lane
+~
+  To the north lies Farrier's Lane, as it winds it's way through some of
+the nastier areas of town.  You peer around you, feeling as if you are
+being followed.  The wind howls in your ears in agony as it gusts from
+the untamed ocean.  This area is nothing but grey and bleak, as the
+stench of rotting fish floods your nostrils, so you force yourself to
+quicken the pace in an effort to find more peacful surroundings.
 ~
 100 524288 1
 D0
@@ -1647,9 +1659,10 @@ D3
 0 -1 3781
 S
 #3783
-Street~
-This description is yet unfinished...
-~
+Fisherman's Warf~
+  To the south you catch a glimpse of the weathered fishermen as they
+unload there day's catch.  Glancing around you are struck by the amount
+of activity for such a desolate area.  ~
 100 524288 1
 D0
 ~
