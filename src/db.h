@@ -5,9 +5,9 @@
 *  file: db.h , Database module.                          Part of DIKUMUD *
 *  Usage: Loading/Saving chars booting world.                             *
 *
-*  $Author: egreen $
-*  $Date: 1996/03/18 00:19:00 $
-*  $Revision: 1.13 $
+*  $Author: dwb $
+*  $Date: 1996/03/18 01:43:11 $
+*  $Revision: 1.14 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -79,7 +79,7 @@ void set_title(struct char_data* ch);
 void reset_zone(int zone, int init);
 void free_obj(struct obj_data* obj);
 int load_one_room(FILE* fl, struct room_data* p);
-struct index_data* generate_indices(FILE* fl, int* top);
+struct index_data* generate_indices(FILE* fl, int* top, const char* type);
 void kill_index(struct index_data* index, int top);
 int UnderLimit(int rnum, int most, int init);
 void extract_obj(struct obj_data *obj);
