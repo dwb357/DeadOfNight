@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:24 $
-*  $Revision: 1.17 $
+*  $Date: 1998/12/20 04:10:39 $
+*  $Revision: 1.18 $
 */
 
 #include "config.h"
@@ -327,31 +327,34 @@ int ability_engine (char_data *ch, char_data* opp,
 int do_abilities (char_data *ch, char_data* opp,
 		  int fight[][MAX_SET_SIZE], int peace[][MAX_SET_SIZE])
 {
-   if(IS_AFFECTED(ch, AFF_CHARM))
-       return (FALSE);
+    if(IS_PC(ch))
+	return FALSE;
+
+    if(IS_AFFECTED(ch, AFF_CHARM))
+	return (FALSE);
    
-   if (!can_perform(ch))
-      return (FALSE);
+    if (!can_perform(ch))
+	return (FALSE);
 
-   if (opp || FindVictim(ch)) {
-      if (need_to_stand(ch))
-	 return (TRUE); 
-      return (ability_engine(ch, opp, fight));
-   }
+    if (opp || FindVictim(ch)) {
+	if (need_to_stand(ch))
+	    return (TRUE); 
+	return (ability_engine(ch, opp, fight));
+    }
 
-   if(ch->hunt_info)
-      return (FALSE);
+    if(ch->hunt_info)
+	return (FALSE);
 
-   if (ability_engine(ch, opp, peace))
-      return (TRUE);
+    if (ability_engine(ch, opp, peace))
+	return (TRUE);
 /*
-   if (need_hp_rest(ch) || need_mana_rest(ch) || need_move_rest(ch)) {
-      if (GET_POS(ch)!=POSITION_RESTING) {
-        need_to_rest(ch);
-        return (TRUE);
-      }
-      return (FALSE);
-   }
+  if (need_hp_rest(ch) || need_mana_rest(ch) || need_move_rest(ch)) {
+  if (GET_POS(ch)!=POSITION_RESTING) {
+  need_to_rest(ch);
+  return (TRUE);
+  }
+  return (FALSE);
+  }
 */
-   return (need_to_stand(ch));
+    return (need_to_stand(ch));
 }
