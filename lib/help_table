@@ -409,7 +409,7 @@ but are their physical stature has rendered them poor warriors.
 See Also: RACES, ATTRIBUTE
           HUMAN, ELF, DWARF, GNOME, HALFELF, HALFORC
 #
-"HALFELF"
+"HALFELF" "HALF-ELF"
 Type:   RACIAL INFORMATION
 
   This race consists of essentially halfbred humans & elves.  This race
@@ -496,7 +496,7 @@ affects of sunlight.
 
 See Also:  VAMPIRE
 #
-"HALFORC"
+"HALFORC" "HALF-ORC"
 Type:   RACIAL INFORMATION
 
   This stocky, powerful race is a crossbreed of the orcish and human
@@ -6447,10 +6447,11 @@ Together these factions make up Haven, started by three individuals with
 very different lifestyles who treated each other with respect and as
 equals in hopes others would follow their lead...
 
-Written by a scribe, member of the order of wisdom, whom wished to remain
-nameless to prove she was not above others in fame for her writings.
+  Written by a scribe, member of the order of wisdom, whom wished to
+remain nameless to prove she was not above others in fame for her
+writings.
 
-On the Requirements...
+On the Requirements:
   - Once you leave the clan, you cannot return to it as a member, though
     refuge is still offered.  This is because by leaving, you are
     renouncing that which the other members believe in.
