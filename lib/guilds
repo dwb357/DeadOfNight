@@ -37,5 +37,8 @@ create CGuild
 	sponsor	"Seth"
 	entry	40
 	max	8
+	enlist	5
+	eject	6
+	level	6
 	abbrev	"Mag"
 end
