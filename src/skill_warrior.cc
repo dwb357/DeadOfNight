@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/01/14 18:49:46 $
-*  $Revision: 1.45 $
+*  $Date: 2000/02/29 00:50:47 $
+*  $Revision: 1.46 $
 */
 #include "config.h"
 
@@ -512,8 +512,6 @@ void do_doorbash(COMMAND_ARGS)
 	roll = number(1, MAX_STAT);
 	if (roll > GET_DEX(ch) && RawMove(ch, dir))
 	    use_move(ch, 10);
-	else
-	    use_move(ch, 5);
     }
 }
 
