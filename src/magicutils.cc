@@ -4,8 +4,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 02:00:18 $
-*  $Revision: 1.38 $
+*  $Date: 2002/10/22 22:24:14 $
+*  $Revision: 1.39 $
 */
 
 #include "system.h"
@@ -142,9 +142,12 @@ void SwitchStuff( char_data *giver, char_data *taker) {
      * transfer some ACT_* flags
      */
 #define PORT_FLAGS	ACT_IT
-
     taker->mob_act = ((taker->mob_act & ~PORT_FLAGS) |
                       (giver->mob_act & PORT_FLAGS));
+
+    // save home room
+    if(IS_NPC(taker))
+	taker->hometown = giver->hometown;
 }
 
 
