@@ -2259,16 +2259,16 @@ E 1 5512 0 15		; A Flaming Bracelet
 E 2 5512 0 14		; A Flaming Bracelet
 E 3 5515 0 16		; A Flaming Two-Handed Sword
 D 0 5570 1 0                      ; Crimson's Death Room
-M 0 5504 4 5571            ; a Black Slayer
-M 0 5504 4 5571            ; a Black Slayer
-M 0 5504 4 5571            ; a Black Slayer
-M 0 5504 4 5571            ; a Black Slayer
-M 0 5504 4 5571            ; a Black Slayer
+M 0 5504 8 5571            ; a Black Slayer
+M 0 5504 8 5571            ; a Black Slayer
+M 0 5504 8 5571            ; a Black Slayer
+M 0 5504 8 5571            ; a Black Slayer
+M 0 5504 8 5571            ; a Black Slayer
 E 1 5500 0 17		; a bag
 P 1 5514 0 5500		; the Shadowshiv
-M 0 5504 4 5571            ; a Black Slayer
-M 0 5504 4 5571            ; a Black Slayer
-M 0 5504 4 5571            ; a Black Slayer
+M 0 5504 8 5571            ; a Black Slayer
+M 0 5504 8 5571            ; a Black Slayer
+M 0 5504 8 5571            ; a Black Slayer
 D 0 5571 2 0                      ; The Sanctuary
 D 0 5571 3 0                     ; The Sanctuary
 D 0 5572 1 0                     ; The Sanctuary
