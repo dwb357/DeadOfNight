@@ -4,7 +4,7 @@ Petting Zoo~
   Lots of soft and furry animals live here!  You can leave to the
 west. 
 ~
-20 0 1
+20 524288 1
 D3
 ~
 ~
@@ -17,7 +17,7 @@ left and right you can see cute (and not so cute) little animals.
 To the east is the petting zoo, to the west the Nursery, and to the
 north the zoo entrance.  To the south the path continues. 
 ~
-20 0 1
+20 524288 1
 D0
 ~
 ~
@@ -39,7 +39,7 @@ S
 Nursery~
   A nursery for all the little animals!  They are so cute! 
 ~
-20 0 1
+20 524288 1
 D1
 ~
 ~
@@ -51,7 +51,7 @@ Zoo path~
 Zoo. To the east you can see the Aviary, and to the west you can see
 the Canine exhibit. 
 ~
-20 0 2
+20 524288 2
 D0
 ~
 ~
@@ -74,7 +74,7 @@ Aviary~
   A large Aviary is here, containing birds of all sorts.  They can
 be dangerous in groups, so watch out!. 
 ~
-20 0 1
+20 524288 1
 D1
 ~
 ~
@@ -89,7 +89,7 @@ Aviary~
   An Aviary is being built here.  Looks like it will be a wonderful
 place.  They haven't finished yet, but you can go east and west. 
 ~
-20 0 1
+20 524288 1
 D1
 ~
 ~
@@ -105,7 +105,7 @@ Aviary~
   An Aviary is being built here.  Looks like it will be a wonderful
 place.  They haven't finished yet, you can go west. 
 ~
-20 0 1
+20 524288 1
 D3
 ~
 ~
@@ -116,7 +116,7 @@ Canine Exhibit~
   This is where the canines are.  You can almost the loud barks.
 You can go east and west from here. 
 ~
-20 0 1
+20 524288 1
 D1
 ~
 ~
@@ -132,7 +132,7 @@ Canine Exhibit~
   This is where the canines will go.  You can almost hear the
 barks. You can go east or west. 
 ~
-20 0 1
+20 524288 1
 D1
 ~
 ~
@@ -147,7 +147,7 @@ Canine Exhibit~
   This is where the canines will go.  You can almost hear the
 barks. You can go east. 
 ~
-20 0 1
+20 524288 1
 D1
 ~
 ~
@@ -159,7 +159,7 @@ New Annex Path~
 and the path continues to the west.  You note that some of it is
 still under construction. 
 ~
-20 0 1
+20 524288 1
 D0
 ~
 ~
@@ -182,7 +182,7 @@ Insect Exhibit~
   This is where the fascinating insect exhibit is.  Truly amazing.
 You can go east or west. 
 ~
-20 0 1
+20 524288 1
 D1
 ~
 ~
@@ -197,7 +197,7 @@ Insect Exhibit~
   This is where the fascinating insect exhibit is.  Truly
 amazing... You can go east or west. 
 ~
-20 0 1
+20 524288 1
 D1
 ~
 ~
@@ -212,7 +212,7 @@ Insect Exhibit~
   This is where the fascinating insect exhibit is.  Truly
 amazing... You can go west. 
 ~
-20 4 1
+20 524292 1
 D3
 ~
 ~
@@ -223,7 +223,7 @@ Primate Exhibit~
   Monkeys, baboons, gorillas, a bit of everything.  You can go north
 or south. 
 ~
-20 0 1
+20 524288 1
 D0
 ~
 ~
@@ -238,7 +238,7 @@ Primate Exhibit~
   Monkeys, baboons, gorillas, a bit of everything.  You can go north
 or south. 
 ~
-20 0 1
+20 524288 1
 D0
 ~
 ~
@@ -252,7 +252,7 @@ S
 Primate Exhibit~
   Monkeys, baboons, gorillas, a bit of everything.  You can go north. 
 ~
-20 0 1
+20 524288 1
 D0
 ~
 ~
@@ -263,7 +263,7 @@ E-W Path~
   The path goes east and west, and to the south is the reptile
 exhibit. To the north, you can see the wall of the canine exhibit. 
 ~
-20 0 1
+20 524288 1
 D1
 ~
 ~
@@ -281,7 +281,7 @@ S
 Reptile Exhibit~
   This is where the reptiles are kept.  You can go north or south. 
 ~
-20 0 1
+20 524288 1
 D0
 ~
 ~
@@ -295,7 +295,7 @@ S
 Reptile Exhibit~
   This is where the reptiles are kept.  You can go north or south. 
 ~
-20 0 1
+20 524288 1
 D0
 ~
 ~
@@ -309,7 +309,7 @@ S
 Reptile Exhibit~
   This is where the reptiles are kept.  You can go north. 
 ~
-20 0 1
+20 524288 1
 D0
 ~
 ~
@@ -320,7 +320,7 @@ E-W path~
   To the south you see the Bear exhibit.  To the east and west you
 see paths. 
 ~
-20 0 1
+20 524288 1
 D1
 ~
 ~
@@ -338,7 +338,7 @@ S
 Bear Exhibit~
   There are bears here.  You can north or south. 
 ~
-20 0 1
+20 524288 1
 D0
 ~
 ~
@@ -352,7 +352,7 @@ S
 Bear Exhibit~
   There are bears here.  You can north or south. 
 ~
-20 0 1
+20 524288 1
 D0
 ~
 ~
@@ -366,7 +366,7 @@ S
 Bear Exhibit~
   There are bears here.  You can north. 
 ~
-20 0 1
+20 524288 1
 D0
 ~
 ~
@@ -377,7 +377,7 @@ E-W path~
   The Feline exhibit is to the south.  To the north, you can hear
 the yapping of dogs.  The path goes east to west 
 ~
-20 0 1
+20 524288 1
 D1
 ~
 ~
@@ -396,7 +396,7 @@ Feline Exhibit~
   This is where the great cats are.  They are fierce, and mighty
 fighters.  The only exits are north, and south. 
 ~
-20 0 1
+20 524288 1
 D0
 ~
 ~
@@ -411,7 +411,7 @@ Feline Exhibit~
   This is where the great cats are.  They are fierce, and mighty
 fighters.  You can go north, or south. 
 ~
-20 0 1
+20 524288 1
 D0
 ~
 ~
@@ -426,7 +426,7 @@ Feline Exhibit~
   This is where the great cats are.  They are fierce, and mighty
 fighters.  The only exit is north. 
 ~
-20 0 1
+20 524288 1
 D0
 ~
 ~
@@ -439,7 +439,7 @@ see a bolted and barred door.  A sign on the door reads:
   WARNING: Proceeding into the Dangerous Creatures Exhibit WE MEAN IT.
 ZOO WILL NOT BE HELD LIABLE FOR ANY DEATHS OR DISMEMBERMENTS 
 ~
-20 0 1
+20 524288 1
 D1
 ~
 ~
