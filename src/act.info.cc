@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/04 05:07:04 $
-*  $Revision: 1.113 $
+*  $Date: 1998/08/16 00:04:30 $
+*  $Revision: 1.114 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2720,10 +2720,11 @@ void do_attribute(struct char_data *ch, char *argument, int cmd)
 	send_to_char("\n\rAffecting Spells/Skills:\n\r------------------------\n\r", ch);
 	for(aff = ch->affected; aff; aff = aff->next())
 	{
-	    if (IS_SET(spell_by_number(aff->type())->targets, TAR_SKILL))
-		print_ch(ch, "Skill : '%s'\n\r", spell_name(aff->type()));
-	    else
-		print_ch(ch, "Spell : '%s'\n\r", spell_name(aff->type()));
+	    spell_info*	spell = spell_by_number(aff->type());
+
+	    print_ch(ch, "%-5.5s : '%s'\n\r",
+		     spell ? spell->stype() : "Unknown", 
+		     spell_name(aff->type()));
 	}
     }
 
