@@ -1,8 +1,12 @@
 			 ** IMMORTAL MOTD **
-			     11 Dec 1999
+			     13 Dec 1999
 				   
 Reminder, if you're seeing this it's changed, so READ it.
 
++  Fix bug that showed immortals names when they were invisible and
+   involved in deaths.
++  Modified "act" to allow color specification.
++  can't wear alignment restricted things and then throw them down.
 +  crash fixed to prevent "order all write hi" from crashing
 +  dance skill is now working.
 +  taunt skill is in now.
