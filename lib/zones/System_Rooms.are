@@ -126,9 +126,5 @@ tormentor
 System Rooms~
 99 0 1
 M 0 0 1 2              ; Tormentor
-X 0 495 100		remove token
-O 0 495 9992 100		quest token 1
-X 0 496 100		remove token
-O 0 496 9992 100		quest token 5
 S
 #SHOPS
