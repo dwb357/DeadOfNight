@@ -1657,12 +1657,12 @@ blocker clan north solarian
 P
 generic_paladin
 #7601
-banfiz solarian~
+solarian banfiz~
 Banfiz~
 The mage Banfiz cheerily greets you.
 ~
   This withered old man appears to be at least a hundred years old.  By
-the hauned look in his eyes you feel certain he has an evil twin
+the haunted look in his eyes you feel certain he has an evil twin
 somewhere in the realms.
 ~
 2 0 1000 A 4
@@ -1723,7 +1723,7 @@ most patient and helpful chap.
 P
 receptionist
 #7605
-guard zha van helsing~
+zha guard van helsing~
 Van Helsing~
 Van Helsing stands here guarding the ZHA's from intruders.
 ~
@@ -1744,7 +1744,7 @@ skull on it to help himself around the room.
 2 134217728 -1000 A 4
 50 -29 -29 50d8+1721 5d8+28
 5400 65003
-7 7 4 0 2048 0
+7 7 1
 P
 caster_for_hire
 P
@@ -1761,7 +1761,7 @@ A withered old man wanders about.~
 2 134217728 -1000 A 1
 20 1 1 20d8+241 2d8+11
 -1 2312 143002 1
-7 7 4 0 2048 0
+7 7 1
 P
 shop_keeper
 #7608
@@ -1773,7 +1773,7 @@ The Baker Stands here baking.~
 2 0 -1000 A 0
 10 11 11 10d8+41 1d8+6
 1832 56000
-7 7 4 0 2048 0
+7 7 1
 P
 shop_keeper
 #7609
@@ -1810,8 +1810,8 @@ A huge Guard stands here asking for your identification.
 ~
   You see a huge man towering over you.  He is asking you for your papers
 and you feel that you had better oblige him.~
-6 33816580 -1000 A 5
-75 -54 -54 75d8+3960 8d8+39
+6 33816580 -1000 A 3
+38 -17 -17 38d8+971 4d8+20
 5400 1000000
 7 7 3 0 527360 0
 P
@@ -1851,7 +1851,7 @@ generic_warrior
 S
 Do you have anything you need repaired?~
 #7617
-large man little john guard merry men~
+sherwood guard man large john~
 a large man~
 A large man stands here twirling a staff.
 ~
@@ -1881,7 +1881,7 @@ caster_for_hire
 P
 generic_cleric
 #7619
-knight mystic~
+mystic knight~
 a mystic knight~
 A Mystic Knight in gleaming armor stands on guard.~
 A large knight stands at attention here, carefully inspecting everyone as
@@ -1943,11 +1943,11 @@ generic_paladin
 P
 blocker clan down lunarians
 #7623
+lunarian kung pow~
 Kung Pow~
-Kung Pow~
-A hyperactive man~
-Send all complaints about this description to Bannor.  I do not want to
-hear them.
+A hyperactive man paces the room.
+~
+You look at a short thin fellow who is constantly fidgeting.
 ~
 0 0 0 A 1
 20 1 1 20d8+241 2d8+11
@@ -1955,6 +1955,8 @@ hear them.
 7 7 1
 P
 generic_cleric
+P
+shop_keeper
 #7661
 black hand thief guard~
 A Thief Guard~
@@ -1968,7 +1970,7 @@ chill down your spine.~
 100 99
 7 7 1
 #7662
-ewok natural order cleric caster~
+natural order cleric ewok caster~
 An Ewok cleric~
 An old Ewok rests here, helping the weak.
 ~
@@ -1984,7 +1986,7 @@ caster_for_hire
 P
 generic_cleric
 #7665
-Mad Max~
+thugs mad max~
 action~
 view~
 Maf Max has a strange look in his eyes. When he catches sight of you he
@@ -2234,7 +2236,7 @@ A large fountain is here.
 P
 fountain
 #7619
-diablo clan board~
+board diablo clan~
 a bulletin board~
 A board labelled Clan Leaders Board is on the wall.
 ~
@@ -2296,7 +2298,7 @@ A
 L
 15
 #7624
-diablo member board~
+board diablo memeber~
 a bulletin board~
 A board labelled clan member to clan member is here.
 ~
@@ -2339,7 +2341,7 @@ downstream!).
 P
 fountain
 #7627
-sherwood tree board ~
+board sherwood tree~
 a bulletin board~
 A tree is here with messages posted to it.
 ~
@@ -2467,7 +2469,7 @@ A large message board hangs on the wall.
 P
 board
 #7639
-black hand board~
+board black hand~
 a bulletin board~
 A large board sits here, emblazoned with a black hand.
 ~
@@ -2527,16 +2529,16 @@ This piece of chicken looks to be quite tasty, and spicy.
 L
 1
 #7645
-essence of light lunarian sanc potion~
+potion sanc essence light lunarian~
 a phial of the very essence of light~
 This potion looks to contain the very essence of light itself.
 ~
 ~
 10 81 16385 0
 20 36 0 0
-1 5000 0
+1 67432 0
 #7646
-diana touch lunarian healing potion~
+potion healing lunarian diana touch~
 a potion of healing~
 A small phial is here, waiting to be used.
 ~
@@ -2545,7 +2547,7 @@ A small phial is here, waiting to be used.
 20 15 0 0
 1 6800 0
 #7647
-sea breeze lunarian fly potion~
+potion fly sea breeze lunarian~
 a phial of the sea's breeze~
 A small potion, smelling of the sea breeze is here.
 ~
@@ -2554,14 +2556,14 @@ A small potion, smelling of the sea breeze is here.
 20 69 0 0
 1 6800 0
 #7648
-moonbeam lunarian true sight potion~
+potion true site moonbeam lunarian~
 a phials of the moons beams~
 A potion sits here, looking to be trapped moonbeams.
 ~
 ~
 10 81 16385 0
 20 94 0 0
-1 6800 0
+1 87342 0
 #7649
 mystic key vault~
 a mystical key~
@@ -2880,7 +2882,7 @@ Thanks.~
 7646
 7647
 7648
-0.2
+0.5
 1
 19
 2
