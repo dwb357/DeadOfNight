@@ -674,7 +674,7 @@ A board labeled "Builders Exchange" is on the wall.
 0 0 0 0
 1000 0 0
 P
-board -guild=2 -remove=2 -read=1 -write=1
+board -builder -remove=2 -read=1 -write=1
 #368
 gold wedding ring~
 a gold wedding band~
