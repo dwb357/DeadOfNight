@@ -4,8 +4,8 @@
 *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/06 22:41:23 $
-*  $Revision: 1.5 $
+*  $Date: 1999/03/07 05:06:15 $
+*  $Revision: 1.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -244,17 +244,16 @@ int java(game_data* targ, char_data *ch,
 	 SpecialProc *sp)
 {
     // extract the actual java object
-    jobject	obj = (jobject) sp->extra;
     jmethodID	method;
     jclass	clazz;
     char	buf[256];
     int		rval = 0;
     char*	argument = (char*) arg;
+    jobject	obj = (jobject) sp->extra;
     jobject	extra = NULL;
 
-    switch(type)
+    if(type == occurInit)
     {
-    case occurInit:
 	// on an Init event we need to find and instantiate the java
 	// object itself
 
@@ -268,6 +267,7 @@ int java(game_data* targ, char_data *ch,
 	{
 	exception:
 	    print_exception(ch, gJNI);
+	    sp->extra = 0;
 	    return rval;
 	}
 
@@ -284,8 +284,18 @@ int java(game_data* targ, char_data *ch,
 	
 	// save it away for future reference
 	sp->extra = (int) gJNI->NewGlobalRef(obj);
-	break;
+    }
 
+    // if there's no attached object (probably because the class
+    // wasn't found) then don't try anything else.  What we should
+    // really do is nuke the special proc so we don't keep getting
+    // called.
+    if(!sp->extra)
+	return 0;
+
+    // handle events which have extra arguments
+    switch(type)
+    {
     case occurCommand:
     case occurHuh:
 	// Command and Huh have a string argument to be passed
