@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/10/23 13:38:32 $						  *
-*  $Revision: 1.181 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/10/23 20:16:23 $						  *
+*  $Revision: 1.182 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -3059,25 +3059,6 @@ bool IsPhysicalDamage(int type) {
            );
 }
 
-char *ClassNames( char_data *ch, char* buf) {
-    int i;
-    char*	dst = buf;
-    const char*	src;
-
-    for(i = 0; i <= MAX_LEVEL_IND; i++) {
-        if(GET_LEVEL(ch, i)) {
-            if(dst != buf)
-                *dst++ = '/';
-            for(src = pc_class_types[i] ; *src ; src++)
-                *dst++ = *src;
-        }
-    }
-
-    *dst = 0;
-
-    return(buf);
-}
-
 bool	can_carry_gold(char_data* ch, char_data* giver, int gold, bool verbose) {
     if(!HARD_CARRY_LIMIT)
         gold = 0;
@@ -3105,3 +3086,21 @@ experience_t MaxExpPerKill(char_data*)
     return 300000l;
 }
 
+
+sstring_t ClassTitles(char_data *ch) 
+{
+    int i;
+    sstring_t	buf;
+
+    for(i = 0 ; i <= MAX_LEVEL_IND ; i++) 
+    {
+        if (GET_LEVEL(ch, i)) 
+	{
+	    if(buf.size())
+		buf += '/';
+	    buf += pc_class_types[i];
+        }
+    }
+
+    return buf;
+}

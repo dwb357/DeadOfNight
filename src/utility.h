@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:52 $
+*  $Revision: 1.58 $
 */
 
 #include "structs.h"
@@ -202,7 +202,7 @@ void	count_spirit(obj_data* obj);
 
 bool	IsPhysicalDamage(int type);
 
-char*	ClassNames( char_data *ch, char* buf);
+sstring_t ClassTitles(char_data *ch);
 
 bool	can_carry_gold(char_data* ch, char_data* giver, int gold, bool verbose);
 

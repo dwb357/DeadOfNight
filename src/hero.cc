@@ -1,9 +1,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:19 $
+*  $Revision: 1.28 $
 */
 #include "system.h"
 
@@ -52,7 +52,7 @@ public:
         level = GET_MAX_LEVEL(ch);
         clss = GET_CLASS(ch);
         race = race_info[ch->race].name;
-        titles = ClassNames(ch, buf);
+        titles = ClassTitles(ch);
         logon = ch->logon;
     }
 

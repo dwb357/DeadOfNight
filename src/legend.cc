@@ -1,8 +1,8 @@
 /*
 *  Legend.cc - based off hero.cc - Gareth Pearce
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:21 $
+*  $Revision: 1.9 $
 */
 #include "system.h"
 
@@ -52,7 +52,7 @@ public:
         name = ch->name;
         clss = GET_CLASS(ch);
         race = race_info[ch->race].name;
-        titles = ClassNames(ch, buf);
+        titles = ClassTitles(ch);
         logon = ch->logon;
     }
 

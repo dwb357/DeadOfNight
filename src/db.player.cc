@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 06:35:39 $
-*  $Revision: 1.145 $
+*  $Date: 2002/10/23 23:12:17 $
+*  $Revision: 1.146 $
  */
 
 
@@ -1238,30 +1238,14 @@ void set_title(char_data *ch) {
     ch->title = "the ";
     ch->title += GET_RACE_NAME(ch);
     
+    // add the noobs classes to his title... this has been broken for
+    // a long time so not sure we really want it back now or not...
     sstring_t	classes = ClassTitles(ch);
     if(classes.size())
     {
 	ch->title += ' ';
 	ch->title += classes;
     }
-}
-
-sstring_t ClassTitles(char_data *ch) 
-{
-    int i;
-    sstring_t	buf;
-
-    for(i = 0 ; i <= MAX_LEVEL_IND ; i++) 
-    {
-        if (GET_LEVEL(ch, i)) 
-	{
-	    if(buf.size())
-		buf += '/';
-	    buf += pc_class_types[i];
-        }
-    }
-
-    return buf;
 }
 
 object_map* new_object_map(void) {
