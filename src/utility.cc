@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/10/24 11:06:40 $						  *
-*  $Revision: 1.184 $							  *
+*  $Date: 2002/10/24 11:39:25 $						  *
+*  $Revision: 1.185 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -1134,9 +1134,7 @@ int IsUndead(char_data *ch) {
         return(TRUE);
         break;
     default:
-        if( GET_RACE(real_character(ch)) == RACE_VAMPIRE )
-            return(TRUE);
-        return(FALSE);
+	return IsVampire(ch);
         break;
     }
 
