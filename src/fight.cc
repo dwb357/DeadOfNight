@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/07 03:12:29 $
-*  $Revision: 1.195 $
+*  $Date: 1999/06/07 06:24:48 $
+*  $Revision: 1.196 $
 */
 
 #include "config.h"
@@ -2464,24 +2464,21 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco)
 	    if(victim->skills && !IS_AFFECTED(victim, AFF_DODGE))
 		return 2;
 
-	    dodge = 1.0;
+	    dodge = (double) MaxSkill / 100.;
 	}
 
 	// if they're bound or sleeping they can't dodge
-	if(victim->binded_by || GET_POS(victim) <= POSITION_SLEEPING)
+	if(victim->binded_by || GET_POS(victim) <= POSITION_SITTING)
 	    return 2;
 
 	dodge = (double)(GET_DEX(victim)-GET_DEX(ch)+15) * dodge;
 
 	if(number(1, 40) < (int)(dodge)) 
 	{
-	    if(GET_POS(victim)>POSITION_SITTING) 
-	    {
-		act("$n dodges $N's blow.", FALSE, victim, 0, ch, TO_NOTVICT);
-		act("You dodge $N's blow.", FALSE, victim, 0, ch, TO_CHAR);
-		act("$n dodges your blow.", FALSE, victim, 0, ch, TO_VICT);
-		return(1);
-	    }
+	    act("$n dodges $N's blow.", FALSE, victim, 0, ch, TO_NOTVICT);
+	    act("You dodge $N's blow.", FALSE, victim, 0, ch, TO_CHAR);
+	    act("$n dodges your blow.", FALSE, victim, 0, ch, TO_VICT);
+	    return(1);
 	}
 	else if(number(1,10) <= 3)
 	    LearnFromMistake(victim, SKILL_DODGE, 0);
