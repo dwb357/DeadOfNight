@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.24 $
+*  $Date: 2002/05/20 22:20:25 $
+*  $Revision: 1.25 $
 */
 #include "system.h"
 
@@ -219,7 +219,7 @@ void do_herolist(COMMAND_ARGS) {
         herolist.center("*** HEROES OF PANCEA ***\n\r", 41);
 
         for(i = 1, it = heroes.begin() ;
-                it != heroes.end(), i <= SHOW_HEROES ;
+                it != heroes.end() && i <= SHOW_HEROES ;
                 ++it, ++i) {
             hero_info&	info = *it;
 
