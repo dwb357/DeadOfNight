@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/04/12 00:27:59 $
-*  $Revision: 1.16 $
+*  $Date: 1998/07/06 23:56:13 $
+*  $Revision: 1.17 $
 */
 
 #include "config.h"
@@ -499,25 +499,6 @@ bool Board::check_limits(char_data* ch, int min)
 
     return 1;
 }
-
-const struct board_limit
-{
-    int		board;
-    int		read;
-    int		write;
-    int		remove;
-}
-board_limits[] =
-{ 
-    /* -1 means read/write/removable by mortals */
-    /* #		read        write       remove  */
-    { BOARD_IMP,	TRUST_LORD, TRUST_LORD, TRUST_LORD}, /* imp board    */
-    { BOARD_PC,		-1,		-1,	    0},	     /* pc board     */
-    { BOARD_QUEST,	-1,		-1,	    0},	     /* quest board  */
-    { BOARD_WIZ,	 0,        	 0,         0},	     /* wiz board    */
-    { BOARD_MORTAL,	-1,         	-1,         0},	     /* mortal board */
-    { -1 }
-};
 
 void InitBoards(void)
 {
