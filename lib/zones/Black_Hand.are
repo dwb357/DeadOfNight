@@ -1,0 +1,88 @@
+#ROOMS
+#30975
+Dark Passage~
+  You climb down the trapdoor and enter a dark passage.  Small torches
+set into the rough hewn walls light the way.  To the east you see some
+light and hear some talking.  Bodies of those who have tried to enter and
+have been unworthy litter the ground.
+~
+0 584 0
+D1
+~
+~
+0 0 30976
+D4
+~
+~
+3 0 1847
+S
+#30976
+Main Room~
+  You walk into a dimly lit room, it is filled with smoke and you smell
+cheap wine.  Many people walk back and fourth, talking and laughing. 
+This is the main room of The Order of the Black Hand guildhall.  To the
+north you see a large vault, and to the south is the room in which the
+higher ranking members meet and discuss guild matters.
+~
+0 33352 0
+D0
+~
+~
+0 0 30977
+D2
+~
+~
+0 0 30978
+D3
+~
+~
+0 0 30975
+S
+#30977
+Black Hand Vault~
+  You stand in a vast steel vault.  Here the members of The Order of the
+Black Hand can come and donate equipment for fellow members.  
+~
+0 584 0
+D2
+~
+~
+0 0 30976
+S
+#30978
+Council Room~
+  You stand in a large room with a large oak table and chairs in its
+center.  Symbols of protection and power are carved into the top of the
+table.  Many scrolls and parchment litter the table, they depict maps of 
+cities, names of bribed officials, and names of the people the Order is
+currently hunting.  This room is used by the high ranking members of the
+guild as a council room where they can discuss guild matters.
+~
+0 584 0
+D0
+~
+~
+0 0 30976
+S
+#MOBILES
+#OBJECTS
+#30975
+board black hand~
+a bulletin board~
+A large board sits here, emblazoned with a black hand.
+~
+use~
+24 512 0 0
+0 0 0 0
+1 1 0
+P
+board -guild 13 -remove 6 -read 1 -write 1
+#ZONE
+#1
+Black Hand~
+30999 10 2
+* black hand
+D 0 30975 4 1           ; from hall closed
+O 0 30975 1 30978       ; black hand board
+* All Done, All Through
+S

@@ -1,0 +1,85 @@
+#ROOMS
+#30700
+Zombie Haters Anonymous Guild Hall~
+  The Hall inspires a feeling of peace and tranquility in all who enter. 
+As your gaze wonders around the room you notice many paintings of high
+quality.  The Guildmaster is rumored to have a fine taste in the arts,
+but don't let him hear you say that.
+~
+0 584 0
+D0
+~
+~
+0 0 1227
+D3
+~
+~
+0 0 30701
+S
+#30701
+Donation Room~
+  This is where members can leave equipment they would like to not be
+carrying around.  Also, this are is percieved as a donation room for
+those who need it.
+~
+0 576 0
+D1
+~
+~
+0 0 30700
+S
+#MOBILES
+#30700
+zha guard van helsing~
+Van Helsing~
+Van Helsing stands here guarding the ZHA's from intruders.
+~
+~
+3 0 0 A 0
+10 11 11 10d8+41 1d8+6
+0 0
+7 7 1
+P
+blocker clan west zha
+#OBJECTS
+#30700
+zha fountain~
+the fountain~
+An ornate fountain gushes merrily here.
+~
+~
+17 73 0 0
+0 0 0 0
+10000 0 0
+E
+fountain~
+  This fountain is a large and costly addition to the Guild Hall. 
+Donation will allow more items like it to be added.
+~
+P
+fountain
+#30701
+zha atm~
+the atm machine~
+An atm machine awaits your transaction.
+~
+~
+13 68 0 0
+0 0 0 0
+10000 0 0
+E
+atm machine~
+  The atm blinks at you with patience.
+~
+P
+atm_machine
+#ZONE
+#1
+ZHA~
+30724 10 2
+* zha
+M 0 30700 1 30700		; zha guard
+O 0 30700 1 30700		; zha fountain
+O 0 30701 1 30700		; zha atm machine
+* All Done, All Through
+S
