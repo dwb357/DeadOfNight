@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/03/03 23:59:13 $						  *
-*  $Revision: 1.92 $							  *
+*  $Date: 1998/04/20 19:02:51 $						  *
+*  $Revision: 1.93 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -114,7 +114,9 @@ void ShifterTargetReaction (struct char_data *ch, struct char_data *targ)
 	TRUE,ch,0,targ,TO_ROOM);
        
     /* The super brilliant or wise know EXACTLY what is going on */
-    if ((GET_INT(targ) > 18) || (GET_WIS(targ) > 18)) 
+    if ((GET_INT(targ) > 18) || 
+	(GET_WIS(targ) > 18) ||
+	(GET_MAX_LEVEL(targ) > (GET_MAX_LEVEL(ch) + 20))
     {
 	do_shout(targ, 
 		 "You vile lycanthropic freaks must be purged from the earth!",
@@ -143,6 +145,8 @@ void ShifterTargetReaction (struct char_data *ch, struct char_data *targ)
 	    act("$N roars in rage and attacks $n!",TRUE,ch,0,targ,TO_ROOM);
 	    act("$N roars in rage at your act and attacks you!",TRUE,ch,0,targ,TO_CHAR);
 	    StartFight(ch, targ, 0);
+	    AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
+	    AddHated(targ, ch);
 	}
     }
     else
@@ -163,6 +167,7 @@ void ShifterTargetReaction (struct char_data *ch, struct char_data *targ)
 	    {
 		act("$N says 'You jackass! What the hell are you trying to do?'",TRUE,ch,0,targ,TO_NOTVICT);
 		StartFight(ch, targ, 0);
+		AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
 		AddHated(targ, ch);
 	    } 
 	    else
