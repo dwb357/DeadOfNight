@@ -1,324 +1,3 @@
-#MOBILES
-#3450
-goblin humanoid~
-a goblin~
-A goblin is here, arguing over a few coins on the floor.
-~
-He looks scrawny, hungry perhaps?
-~
-38 32768 -500 A 0
-1 20 20 1d4 1d3
--1 200 100 23
--1 -1 1
-S
-
-~
-F
-
-~
-#3451
-trader man~
-a trader~
-You see a man lying on a bed peacefully.
-~
-Not much to look at really.
-~
-2 0 -100 A 0
-3 18 18 3d6 1d6
--1 600 300 1
-4 5 1
-S
-
-~
-F
-
-~
-#3452
-stirge~
-a stirge~
-A stirge flies towards you at great speed and attacks!
-~
-It does NOT look happy about you being here.
-~
-34 2048 -700 A 0
-3 18 18 3d6 1d6
--1 0 300 10
--1 -1 1
-S
-
-~
-F
-
-~
-#3453
-kobold~
-a large kobold~
-A large, rust-brown kobold stands here, eyeing you suspiciously.
-~
-He doesn't know whether to trust you or not.
-~
-34 32768 -200 A 0
-5 16 16 20 1d8+1
--1 1000 500 45
--1 -1 1
-S
-
-~
-F
-
-~
-#3454
-wolf white~
-a huge white wolf~
-A huge white wolf jumps up and pounces on you!
-~
-It's drooling at you.. better not let it get what it wants, would ruin
-your whole day.
-~
-96 0 -1000 A 0
-4 17 17 13 1d8+0
--1 0 400 13
--1 -1 1
-S
-
-~
-F
-
-~
-#3455
-cleric evil priestess~
-the evil priestess~
-A priestess of Set kneels at the altar here.
-~
-She looks at you through blackened eyes.. you can tell she's been through
-a lot in her life.
-~
-35 0 -1000 A 0
-9 12 12 9d8+29 1d8+5
-1800 4000
-6 6 2
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#3456
-beetle fire~
-the fire beetle~
-A huge beetle sits on a dusty carpet here.
-~
-Funny, he seems to be glowing.
-~
-34 0 -200 A 0
-1 20 20 1d4 1d3
--1 0 100 9
--1 -1 4 0 1 0
-S
-
-~
-F
-
-~
-#3457
-cobra spitting snake~
-a spitting cobra~
-A spitting cobra slithers out of a sack on the floor and attacks!
-~
-It's one nasty looking snake.
-~
-34 0 -200 A 0
-3 18 18 3d6 1d6
--1 0 300 8
--1 -1 1
-P
-snake
-S
-
-~
-F
-
-~
-#3458
-bandit man~
-the bandit~
-A bandit is here, eyeing you suspiciously.
-~
-He has obviously made this room a hideout, and doesn't like you
-intruding.
-~
-39 0 -750 A 0
-5 16 16 20 1d8+1
-1000 500
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#3459
-bandit leader man~
-the bandit leader~
-The bandit leader is here, giving you an icy glare.
-~
-He has the bandits under his control and will do anything to get you out
-of here.
-~
-7 0 -750 A 0
-8 13 13 8d8+19 1d8+4
-1600 3000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#3460
-goblin~
-a wandering goblin~
-A goblin is here, wandering through the hallways.
-~
-Your typical smelly goblin.
-~
-64 32768 -500 A 0
-3 18 18 3d6 1d6
--1 600 300 23
--1 -1 1
-S
-
-~
-F
-
-~
-#OBJECTS
-#3450
-sword short~
-a short sword~
-A short sword lies here.
-~
-~
-5 0 8193 0
-0 1 6 11
-4 2432 1065
-A
-40 1
-L
-10
-#3451
-statue shepherd~
-the statue of a shepherd~
-A huge statue of a shepherd stands in the middle of the room.
-~
-~
-12 1 0 0
-0 0 0 0
-500 0 0
-E
-STATUE SHEPHERD~
-The statue of a shepherd says 'Beware of the trapdoor in the locked room...'
-~
-#3452
-a glowing gland~
-a glowing gland~
-There is something half covered in dirt here, its giving off light..
-~
-~
-1 0 81921 0
-0 0 168 0
-2 50 100
-#3453
-axe large~
-a large axe~
-A large axe lies on the ground here.
-~
-~
-5 64 8193 0
-0 1 10 3
-20 3000 3300
-A
-18 1
-A
-19 1
-L
-18
-#3454
-gem moonstone~
-a small moonstone~
-A moonstone lies at your feet, its white with a pale blue aura..
-~
-~
-8 0 1 0
-0 0 0 0
-1 500 500
-#3455
-gem jasper~
-a small jasper stone~
-A small stone has been set here, its pitch black with streaks of dark
-blue..
-~
-~
-8 0 1 0
-0 0 0 0
-1 1000 1000
-#3456
-altar large~
-a large altar of Set~
-An altar is here, above it on the wall is an invocation to Set
-~
-~
-15 0 0 0
-400 5 -1 0
-500 0 0
-#3457
-potion cure critic black~
-a small black vial~
-A small black vial stands here at your feet.
-~
-~
-10 0 1 0
-10 15 1 -1
-2 1362 900
-#3458
-sword short~
-a short sword~
-There is a short sword here.
-~
-~
-5 64 8193 0
-0 2 4 11
-15 1200 3000
-A
-18 -1
-A
-19 -1
-L
-23
-#3459
-spear long~
-a long spear~
-A spear lies thrown on the ground here..
-~
-~
-5 0 8193 0
-0 2 5 13
-10 300 980
-#3460
-key large rusted~
-a large rusted key~
-a rusted key is lying on the ground..
-~
-~
-18 0 16385 0
-0 0 0 0
-1 0 -1
 #ROOMS
 #3450
 The rolling hills~
@@ -372,6 +51,10 @@ D1
 ~
 ~
 0 -1 3451
+D5
+~
+~
+0 0 30550
 S
 #3453
 On the entrance slope to Castle Mistamere~
@@ -1351,6 +1034,327 @@ The hallway lies south..
 door oak heavy~
 0 -1 3468
 S
+#MOBILES
+#3450
+goblin humanoid~
+a goblin~
+A goblin is here, arguing over a few coins on the floor.
+~
+He looks scrawny, hungry perhaps?
+~
+38 32768 -500 A 0
+1 20 20 1d4 1d3
+-1 200 100 23
+-1 -1 1
+S
+
+~
+F
+
+~
+#3451
+trader man~
+a trader~
+You see a man lying on a bed peacefully.
+~
+Not much to look at really.
+~
+2 0 -100 A 0
+3 18 18 3d6 1d6
+-1 600 300 1
+4 5 1
+S
+
+~
+F
+
+~
+#3452
+stirge~
+a stirge~
+A stirge flies towards you at great speed and attacks!
+~
+It does NOT look happy about you being here.
+~
+34 2048 -700 A 0
+3 18 18 3d6 1d6
+-1 0 300 10
+-1 -1 1
+S
+
+~
+F
+
+~
+#3453
+kobold~
+a large kobold~
+A large, rust-brown kobold stands here, eyeing you suspiciously.
+~
+He doesn't know whether to trust you or not.
+~
+34 32768 -200 A 0
+5 16 16 20 1d8+1
+-1 1000 500 45
+-1 -1 1
+S
+
+~
+F
+
+~
+#3454
+wolf white~
+a huge white wolf~
+A huge white wolf jumps up and pounces on you!
+~
+It's drooling at you.. better not let it get what it wants, would ruin
+your whole day.
+~
+96 0 -1000 A 0
+4 17 17 13 1d8+0
+-1 0 400 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#3455
+cleric evil priestess~
+the evil priestess~
+A priestess of Set kneels at the altar here.
+~
+She looks at you through blackened eyes.. you can tell she's been through
+a lot in her life.
+~
+35 0 -1000 A 0
+9 12 12 9d8+29 1d8+5
+1800 4000
+6 6 2
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#3456
+beetle fire~
+the fire beetle~
+A huge beetle sits on a dusty carpet here.
+~
+Funny, he seems to be glowing.
+~
+34 0 -200 A 0
+1 20 20 1d4 1d3
+-1 0 100 9
+-1 -1 4 0 1 0
+S
+
+~
+F
+
+~
+#3457
+cobra spitting snake~
+a spitting cobra~
+A spitting cobra slithers out of a sack on the floor and attacks!
+~
+It's one nasty looking snake.
+~
+34 0 -200 A 0
+3 18 18 3d6 1d6
+-1 0 300 8
+-1 -1 1
+P
+snake
+S
+
+~
+F
+
+~
+#3458
+bandit man~
+the bandit~
+A bandit is here, eyeing you suspiciously.
+~
+He has obviously made this room a hideout, and doesn't like you
+intruding.
+~
+39 0 -750 A 0
+5 16 16 20 1d8+1
+1000 500
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#3459
+bandit leader man~
+the bandit leader~
+The bandit leader is here, giving you an icy glare.
+~
+He has the bandits under his control and will do anything to get you out
+of here.
+~
+7 0 -750 A 0
+8 13 13 8d8+19 1d8+4
+1600 3000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#3460
+goblin~
+a wandering goblin~
+A goblin is here, wandering through the hallways.
+~
+Your typical smelly goblin.
+~
+64 32768 -500 A 0
+3 18 18 3d6 1d6
+-1 600 300 23
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#3450
+sword short~
+a short sword~
+A short sword lies here.
+~
+~
+5 0 8193 0
+0 1 6 11
+4 2432 1065
+A
+40 1
+L
+10
+#3451
+statue shepherd~
+the statue of a shepherd~
+A huge statue of a shepherd stands in the middle of the room.
+~
+~
+12 1 0 0
+0 0 0 0
+500 0 0
+E
+STATUE SHEPHERD~
+The statue of a shepherd says 'Beware of the trapdoor in the locked room...'
+~
+#3452
+a glowing gland~
+a glowing gland~
+There is something half covered in dirt here, its giving off light..
+~
+~
+1 0 81921 0
+0 0 168 0
+2 50 100
+#3453
+axe large~
+a large axe~
+A large axe lies on the ground here.
+~
+~
+5 64 8193 0
+0 1 10 3
+20 3000 3300
+A
+18 1
+A
+19 1
+L
+18
+#3454
+gem moonstone~
+a small moonstone~
+A moonstone lies at your feet, its white with a pale blue aura..
+~
+~
+8 0 1 0
+0 0 0 0
+1 500 500
+#3455
+gem jasper~
+a small jasper stone~
+A small stone has been set here, its pitch black with streaks of dark
+blue..
+~
+~
+8 0 1 0
+0 0 0 0
+1 1000 1000
+#3456
+altar large~
+a large altar of Set~
+An altar is here, above it on the wall is an invocation to Set
+~
+~
+15 0 0 0
+400 5 -1 0
+500 0 0
+#3457
+potion cure critic black~
+a small black vial~
+A small black vial stands here at your feet.
+~
+~
+10 0 1 0
+10 15 1 -1
+2 1362 900
+#3458
+sword short~
+a short sword~
+There is a short sword here.
+~
+~
+5 64 8193 0
+0 2 4 11
+15 1200 3000
+A
+18 -1
+A
+19 -1
+L
+23
+#3459
+spear long~
+a long spear~
+A spear lies thrown on the ground here..
+~
+~
+5 0 8193 0
+0 2 5 13
+10 300 980
+#3460
+key large rusted~
+a large rusted key~
+a rusted key is lying on the ground..
+~
+~
+18 0 16385 0
+0 0 0 0
+1 0 -1
 #ZONE
 #192
 Castle Mistamere~
@@ -1423,3 +1427,4 @@ M 0     3460     8     3480
 M 0     3460     8     3476
 M 0     3460     8     3461
 S
+#SHOPS
