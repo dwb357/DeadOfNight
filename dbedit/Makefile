@@ -8,7 +8,7 @@ SRCS =	main.cc ListEditor.cc 				\
 	Editors.cc Flags.cc Select.cc			\
 	Simulator.cc					\
 	YNDialog.cc					\
-	diku.cc constants.cc
+	diku.cc constants.cc CursesW.cc
 
 HDRS =	edit.h			\
 	diku.h			\
@@ -25,7 +25,8 @@ HDRS =	edit.h			\
 	ObjectAffect.h		\
 	Simulator.h		\
 	YNDialog.h		\
-	constants.h 
+	constants.h 		\
+	CursesW.h
 	
 OBJS =	$(SRCS:.cc=.o)
 
@@ -35,7 +36,7 @@ CXXFLAGS =	$(OPT) $(SYMS) -Wall -fexternal-templates
 LINKFLAGS =	$(OPT) $(SYMS)
 
 dbedit:	$(OBJS)
-	g++ $(CXXFLAGS) $(LINKFLAGS) -o $@ $(OBJS) -lg++ -lcurses -ltermcap
+	g++ $(CXXFLAGS) $(LINKFLAGS) -o $@ $(OBJS) -lg++ -lncurses -ltermcap
 
 clean:
 	-rm -f edit *.o Depends *~

@@ -34,6 +34,8 @@ int YNDialog::Ask(const char* question, ...)
     vsnprintf(buf, COLS - 1, question, args);
     va_end(args);
     
+    cbreak();
+    
     do
     {
 	erase();

@@ -4,7 +4,7 @@
 #include "ItemDescEditor.h"
 
 #include <linux/termios.h>
-#include <CursesW.h>
+#include "CursesW.h"
 #include <string.h>
 #include <stdlib.h>
 

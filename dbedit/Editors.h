@@ -6,7 +6,7 @@
 #endif
 #include <linux/termios.h>
 #ifndef _CursesWindow_h
-#include <CursesW.h>
+#include "CursesW.h"
 #endif
 
 class Editor : public CursesWindow
