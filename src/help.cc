@@ -193,15 +193,25 @@ void do_helpxml(COMMAND_ARGS) {
     helpm = trusted[0];
     help = helpm->getHelpData();
     string_block sb = help->display_help(ch);
-    sprintf(buf,"There are %d other matching help files.\n\r",trusted.size()-1);
+    sprintf(buf,"%16sThere %s %d other matching help files.\n\r%10s",
+		"",(trusted.size() == 2)?"is":"are",trusted.size()-1,"");
     sb.append(buf);
-    for( unsigned int i = 1 ; i < trusted.size() ; i++ ) {
+    unsigned int tsize = trusted.size();
+    for( unsigned int i = 1 ; i < tsize ; i++ ) {
       helpMatch* helm = trusted[i];
+      char tbuf[MAX_STRING_LENGTH];
       sstring_t keyw = helm->getKeyword();
-      sb.append("\t");
-      sb.append(keyw.c_str());
-      sb.append("\n\r");
+      if( tsize == (i + 1) && (tsize%2) )
+        sprintf(tbuf,"%25s","");
+      sprintf(tbuf,"%4s%-26s","",keyw.c_str());
+      sb.append(tbuf);
+      if( !(i%2) ) {
+        char tbuf2[MAX_STRING_LENGTH];
+        sprintf(tbuf2,"\n\r%10s","");
+        sb.append(tbuf2);
+      }
     }
+    sb.append("\n\r");
     sb.page_string(ch);
   }
 }
@@ -236,13 +246,16 @@ string_block help_data::display_help( char_data *ch ) {
  * Syntaxes
  */
   if( syntaxCount() > 0 )
-    sb.append("Syntax:\t");
+    sb.append("Syntax:     ");
 
   for( counter = 0 ; counter < syntaxCount() ; counter++ ) {
     syntaxItem si = getSyntaxItem(counter);
     if( si.getMinTrust() <= GET_TRUST(ch) ) {
-      if( counter != 0 )
-        sb.append("\t\t");
+      if( counter != 0 ) {
+        char tbuf[MAX_STRING_LENGTH];
+        sprintf(tbuf,"%12s","");
+        sb.append(tbuf);
+      }
       sb.append(si.getSyntax().c_str());
       sb.append("\n\r");
     }
@@ -256,7 +269,7 @@ string_block help_data::display_help( char_data *ch ) {
  * Race
  */
   for( counter = 0 ; counter < raceCount() ; counter++ ) {
-    sb.append("Race:\t\t");
+    sb.append("Race:       ");
     sb.append(getRace(counter).c_str());
     sb.append("\n\r");
   }
@@ -264,7 +277,7 @@ string_block help_data::display_help( char_data *ch ) {
  * Mana Cost
  */
   if( strlen( getMana().c_str() ) != 0 ) {
-    sb.append("Mana Cost:\t");
+    sb.append("Mana Cost:  ");
     sb.append(getMana().c_str() );
     sb.append("\n\r");
   }
@@ -273,7 +286,7 @@ string_block help_data::display_help( char_data *ch ) {
  * Move Cost
  */
   if( strlen( getMove().c_str() ) != 0 ) {
-    sb.append("Move Cost:\t");
+    sb.append("Move Cost:  ");
     sb.append(getMove().c_str() );
     sb.append("\n\r");
   }
@@ -281,7 +294,7 @@ string_block help_data::display_help( char_data *ch ) {
  * Damage
  */
   if( strlen( getDamage().c_str() ) != 0 ) {
-    sb.append("Damage:\t");
+    sb.append("Damage:     ");
     sb.append(getDamage().c_str() );
     sb.append("\n\r");
   }
@@ -289,7 +302,7 @@ string_block help_data::display_help( char_data *ch ) {
  * Duration
  */
   if( strlen( getDuration().c_str() ) != 0 ) {
-    sb.append("Duration:\t");
+    sb.append("Duration:   ");
     sb.append(getDuration().c_str() );
     sb.append("\n\r");
   }
@@ -297,23 +310,43 @@ string_block help_data::display_help( char_data *ch ) {
 /*
  * Trust based descriptions
  */
+  unsigned int chtrust = GET_TRUST(ch);
   for( counter = 0 ; counter < descCount() ; counter ++ ) {
     trustDesc td = getTrustDesc(counter);
-    if( td.getMinTrust() <= GET_TRUST(ch) ) {
+    unsigned int trust = td.getMinTrust();
+    char tbuf[MAX_STRING_LENGTH];
+    sprintf(tbuf,"*** Segment limited to trust %d ***",trust);
+    if( trust <= chtrust ) {
+      if( trust )
+        sb.append(tbuf);
       sb.append( td.getDescription() );
       sb.append("\n\r");
+      if( trust )
+        sb.append("*** End limited trust segment ***");
     }
   }
 
 /*
  * See Also
  */
-  if( seeAlsoCount() > 0 )
-    sb.append("\n\r<----------  See Also ---------->\n\r");
+  if( seeAlsoCount() > 0 ) {
+    char tbuf[MAX_STRING_LENGTH];
+    sprintf(tbuf,"%16s<-------------  See Also ------------->\n\r%10s",
+            "","");
+    sb.append(tbuf);
+  }
 
-  for( counter = 0 ; counter < seeAlsoCount() ; counter++ ) {
-    sb.append(getSeealso(counter));
-    sb.append("\t");
+  for( int i = 1 ; i < seeAlsoCount() ; i++ ) {
+    char tbuf[MAX_STRING_LENGTH];
+    if( seeAlsoCount() == (i + 1) && !(seeAlsoCount()%2) )
+      sprintf(tbuf,"%25s","");
+    sprintf(tbuf,"%4s%-26s","",getSeealso(i).c_str());
+    sb.append(tbuf);
+    if( !(i%2) ) {
+      char tbuf2[MAX_STRING_LENGTH];
+      sprintf(tbuf2,"\n\r%10s","");
+      sb.append(tbuf2);
+    }
   }
   sb.append("\n\r");
 
