@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:58 $
-*  $Revision: 1.30 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:58:20 $
+*  $Revision: 1.31 $
 */
 #include "system.h"
 
@@ -189,6 +189,12 @@ void do_tan(COMMAND_ARGS) {
     else if(!(corpse = get_obj_in_list_vis(ch, "corpse", ch->carrying))) {
         send_to_char("You need a corpse to tan hides, bub.\n\r",ch);
         return;
+    }
+
+/* kludge until I figure out what the real problem is */
+    if( !(corpse->value[3]) ) {
+      send_to_char("That doesn't look like something you'd want to tan.\n\r",ch);
+      return;
     }
 
     ObjFromCorpse(corpse);	/* loot the corpse 920306 - DWB */
