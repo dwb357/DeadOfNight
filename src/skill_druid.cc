@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/04/03 07:23:59 $
-*  $Revision: 1.4 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:18 $
+*  $Revision: 1.5 $
 */
 #include "config.h"
 
@@ -106,6 +106,7 @@ void do_brew (struct char_data *ch, char *argument, int cmd)
         update_pos(ch);
     }
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
+    return;
   }
 
   charge_mana(ch, SKILL_BREW, TRUE);
