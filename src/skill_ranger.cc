@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/29 22:49:08 $
-*  $Revision: 1.44 $
+*  $Date: 1998/05/09 01:08:54 $
+*  $Revision: 1.45 $
 */
 #include "config.h"
 
@@ -856,7 +856,9 @@ public:
 		GET_MAX_LEVEL(ch) * ch->skills[SKILL_FLETCHERY].learned / 1000;
 	    obj->value[2] = obj->value[1];
 	    obj->value[3] = 1;
-
+	    obj->level = GET_MAX_LEVEL(ch) - 10;
+	    if(obj->level < 1)
+		obj->level = 1;
 	    obj_to_char(obj, ch);
 	}
 	else
