@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/01 03:05:08 $
-*  $Revision: 1.72 $
+*  $Date: 1997/10/02 03:41:08 $
+*  $Revision: 1.73 $
 ************************************************************************* */
 
 #include "config.h"
@@ -78,12 +78,13 @@ public:
     charm_affect(char_data* caster, char_data* victim,
 		 int level, int spell_type, int bonus)
 	: affected_type(victim, caster, SPELL_TYPE_SPELL, spell_type,
-			(GET_MAX_LEVEL(caster) + GET_INT(caster)) -
-			(GET_MAX_LEVEL(victim) + GET_INT(victim)) - bonus,
-			CHARM_COST(victim, caster),
-			APPLY_NONE, 0, AFF_CHARM, APPLY_LAST)
+			0, CHARM_COST(victim, caster),
+			APPLY_NONE, 0, AFF_CHARM,
+			APPLY_LAST)
     {
 	m_save_bonus = bonus;
+	m_duration = ((GET_MAX_LEVEL(caster) + GET_INT(caster)) -
+		      (GET_MAX_LEVEL(victim) + GET_INT(victim)) - bonus);
     }
 
     void	process(int)
