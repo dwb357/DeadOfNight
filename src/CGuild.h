@@ -18,7 +18,8 @@ private:
     int		maxlevel;
     sstring_t*	name;
     sstring_t*	master;
-    
+    sstring_t*	abbrev;
+
 public:
     // constructor/destructor
     CGuild(CTaggedFile* iFile);
@@ -34,6 +35,7 @@ public:
 
     // accessors
     int			Number(void)		{ return number; }
+    sstring_t*		Abbrev(void)		{ return abbrev; }
     sstring_t*		Name(void)		{ return name; }
     sstring_t*		Master(void)		{ return master; }
 

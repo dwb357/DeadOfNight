@@ -3,16 +3,10 @@
 #include "MTaggedObject.h"
 #include <stdlib.h>
 
-CTaggedFile::CTaggedFile(fstream* iStream, CTaggedFactory* iFactory)
+CTaggedFile::CTaggedFile(const char* name, int mode, CTaggedFactory* iFactory)
+    : fstream(name, mode)
 {
-    stream = iStream;
     factory = iFactory;
-}
-
-CTaggedFile::CTaggedFile(fstream* oStream)
-{
-    stream = oStream;
-    factory = 0;
 }
 
 MTaggedObject* CTaggedFile::ReadObject(void)
@@ -47,7 +41,7 @@ MTaggedObject* CTaggedFile::ReadObject(void)
 
 	SkipLine();
     }
-    else if(stream->good())
+    else if(good())
     {
 	cerr << "CTaggedFile: expected create, found " << token << "\n";
 	return NULL;
@@ -60,7 +54,7 @@ string CTaggedFile::ReadToken(void)
 {
     SkipWhite();
     
-    char c = stream->peek();
+    char c = peek();
 
     if(c == '"')
 	return ReadQuoted();
@@ -69,7 +63,7 @@ string CTaggedFile::ReadToken(void)
     else
     {
 	string	tok;
-	*stream >> tok;
+	*this >> tok;
 	return tok;
     }
 }
@@ -77,10 +71,10 @@ string CTaggedFile::ReadToken(void)
 string CTaggedFile::ReadQuoted(void)
 {
     string	value;
-    char	quote = stream->get();
+    char	quote = get();
     int		ch;
     
-    while((ch = stream->get()) != EOF && ch != quote)
+    while((ch = get()) != EOF && ch != quote)
 	value += ch;
     
     return value;
@@ -92,17 +86,17 @@ string CTaggedFile::ReadBlock(void)
     string	terminator;
     char	buf[256];
     
-    stream->get();		// drop the <
+    get();		// drop the <
     
-    *stream >> terminator;
+    *this >> terminator;
     SkipLine();
 
-    while(stream->get(buf, sizeof(buf), '\n'), stream->good())
+    while(get(buf, sizeof(buf), '\n'), good())
     {
 	if(buf == terminator)
 	    break;
 	value += buf;
-	value += stream->get();
+	value += get();
 	value += '\r';
     }
     
@@ -113,30 +107,30 @@ void CTaggedFile::WriteBlock(const char* str)
 {
     const char*		ptr;
     
-    (*stream) << " <EOF\n";
+    (*this) << " <EOF\n";
     while(*str && (ptr = index(str, '\r')) != 0)
     {
-	stream->write(str, ptr - str);
+	write(str, ptr - str);
 	str = ptr + 1;
     }
 
     if(*str)
-	(*stream) << str;
+	(*this) << str;
 	    
-    (*stream) << "EOF";
+    (*this) << "EOF";
 }
 
 void CTaggedFile::SkipLine(void)
 {
-    while(stream->peek() != '\n' && stream->good())
-	stream->get();
-    stream->get();
+    while(peek() != '\n' && good())
+	get();
+    get();
 }
 
 void CTaggedFile::SkipWhite(void)
 {
-    while(isspace(stream->peek()) && stream->good())
-	stream->get();
+    while(isspace(peek()) && good())
+	get();
 }
 
 string CTaggedFile::ReadString(void)
@@ -163,7 +157,7 @@ void CTaggedFile::WriteString(const char* str)
     if(index(str, '\n'))
 	WriteBlock(str);
     else if(index(str, ' '))
-	(*stream) << '\"' << str << '\"';
+	(*this) << '\"' << str << '\"';
     else
-	(*stream) << str;
+	(*this) << str;
 }

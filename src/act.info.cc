@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:41 $
-*  $Revision: 1.124 $
+*  $Date: 1998/12/16 05:08:22 $
+*  $Revision: 1.125 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1834,8 +1834,8 @@ void do_who(char_data *ch, char *argument, int cmd)
     else if(cmd == 234)
 	sb.append("Players\n\r---------\n\r");
     else
-	sb.append("Clan       Players\n\r"
-		  "------     ---------\n\r");
+	sb.append("Clan Players\n\r"
+		  "---- ---------\n\r");
 
     EACH_CHARACTER(person)
     {
@@ -1917,8 +1917,8 @@ void do_who(char_data *ch, char *argument, int cmd)
 
 	    CGuild* guild = CGuild::FindGuild(player);
 	    
-	    sprintf(buf, "%-10.10s %s %s",
-		    guild ? ss_data(guild->Name()) : "",
+	    sprintf(buf, "%-4.4s %s %s",
+		    guild ? ss_data(guild->Abbrev()) : "",
 		    GET_NAME(player),
 		    ss_data(player->title));
 

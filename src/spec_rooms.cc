@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:44 $
-*  $Revision: 1.48 $
+*  $Date: 1998/12/12 23:39:48 $
+*  $Revision: 1.49 $
 */
 #include "config.h"
 
@@ -542,14 +542,13 @@ void SaveRoomObjects(room_data* rp)
 
     sprintf(buf, "rooms/%ld", rp->number);
     
-    fstream	stream(buf, ios::out);
-    if(!stream.is_open())
+    CTaggedFile	file(buf, ios::out);
+    if(!file.is_open())
     {
 	print_log("SaveRoomObjects: %s: %s", buf, strerror(errno));
 	return;
     }
 
-    CTaggedFile	file(&stream);
     
     OBJ_IN_LIST(obj, rp->contents)
 	if(!obj->cost || !obj->cost_per_day || 
@@ -570,15 +569,13 @@ void LoadRoomObjects(room_data* rp)
     
     sprintf(buf, "rooms/%ld", rp->number);
     
-    fstream	stream(buf, ios::in);
-    if(!stream.is_open())
+    CTaggedFile	file(buf, ios::in, CTaggedFactory::gFactory);
+    if(!file.is_open())
     {
 	print_log("LoadRoomObjects: %s: %s", buf, strerror(errno));
 	return;
     }
 
-    CTaggedFile	file(&stream, CTaggedFactory::gFactory);
-    
     while((tag = file.ReadObject()) != NULL)
     {
 	if(tag->GetClass() != "obj_data")
