@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/15 19:25:46 $
-*  $Revision: 1.43 $
+*  $Date: 1998/11/05 01:33:45 $
+*  $Revision: 1.44 $
  ************************************************************************* */
 
 #include "config.h"
@@ -684,30 +684,37 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
     {
 	say_spell(ch, spell);
 	
+	bool success = IS_IMMORTAL(ch) ? true :
+	    number(1,101) <= ch->skills[spell->skill].learned;
+
 	if (!IS_IMMORTAL(ch))
-	{
 	    WAIT_STATE(ch, spell->beats);
       
-	    if (number(1,101)>ch->skills[spell->skill].learned &&
-                !IS_IMMORTAL(ch))
-	    {			/* 101% is failure */
-		send_to_char("You lost your concentration!\n\r", ch);
-		use_mana(ch, USE_MANA(ch, spell) / 2);
-                LearnFromMistake(ch, spell->skill, 0);
-		return;
-	    }
+	if (!success)
+	{			/* 101% is failure */
+	    send_to_char("You lost your concentration!\n\r", ch);
+	    use_mana(ch, USE_MANA(ch, spell) / 2);
+	    LearnFromMistake(ch, spell->skill, 0);
 	}
-    
-	send_to_char("Ok.\n\r",ch);
-
-	if(!check_nomagic(ch))
+	else if(!check_nomagic(ch))
 	{
+	    send_to_char("Ok.\n\r",ch);
+
 	    spell->cast(GET_LEVEL(ch, BestMagicClass(ch)), ch,
 			argument, SPELL_TYPE_SPELL,
 			tar_char, tar_obj);
+
+	    use_mana(ch, USE_MANA(ch, spell));
 	}
     
-	use_mana(ch, USE_MANA(ch, spell));
+	if(IS_SET(spell->targets, TAR_VIOLENT) && tar_char)
+	{
+	    if(!ch->fighting)
+		set_fighting(ch, tar_char);
+    
+	    if(!tar_char->fighting)
+		set_fighting(tar_char, ch);
+	}
     }
 }
 

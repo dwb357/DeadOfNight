@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:29 $
-*  $Revision: 1.160 $
+*  $Date: 1998/11/09 05:45:21 $
+*  $Revision: 1.161 $
 */
 
 #include "config.h"
@@ -636,6 +636,8 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
       act("$n stops sneaking...",TRUE,vict,0,0,TO_ROOM);
     }
 
+    player_attack(ch, vict);
+    
     if(IS_SET(ch->mob_act, ACT_INTER))
     {
 	send_to_char("Your concentration is broken.\n\r", ch);
@@ -654,8 +656,6 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
 	return;
     }
   
-    player_attack(ch, vict);
-    
     if(vict->attackers > 5)
 	return;
     vict->attackers++;
@@ -3606,7 +3606,10 @@ struct char_data *FindAnAttacker(struct char_data *ch)
 
 void player_attack(char_data* ch, char_data* vict)
 {
-    if(IS_PC(vict) && !IS_SET(vict->mob_act, ACT_PATTACK))
+    if(IS_PC(vict) && !(IS_SET(vict->mob_act, ACT_PATTACK) ||
+			IS_SET(vict->flags, PLR_PKILLER) ||
+			IS_SET(vict->flags, PLR_LOSER) ||
+			IS_SET(vict->flags, PLR_THIEF)))
     {
 	if(IS_PC(ch))
 	    SET_BIT(ch->mob_act, ACT_PATTACK);
