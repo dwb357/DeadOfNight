@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1996/06/02 02:51:12 $
-*  $Revision: 1.46 $
+*  $Date: 1996/07/20 02:44:13 $
+*  $Revision: 1.47 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3510,7 +3510,7 @@ void spell_dispel_magic(byte level, struct char_data *ch, int type,
         SPELL_REGEN, SPELL_STONE_FIST,
 	0};
     struct affected_type *af, *naf;
-    int i, flag, agg;
+    int i, flag, agg, trust;
 
     assert(victim);
 
@@ -3520,13 +3520,19 @@ void spell_dispel_magic(byte level, struct char_data *ch, int type,
        check_peaceful(ch, "Impolite magic is banned here.\n\r"))
 	return;
     
-    flag = GET_MAX_LEVEL(victim)<=level;
+    if(GET_TRUST(victim) > GET_TRUST(ch))
+    {
+	send_to_char("They probably wouldn't approve.\n\r", ch);
+	return;
+    }
+    
+    flag = GET_MAX_LEVEL(victim) <= level;
 
     for (af=victim->affected; af; af=naf) {
 	for(naf = af->next ; naf && naf->type == af->type ; naf = naf->next)
 	    ;
 	
-	if(level < LEVEL_RESERVED)
+	if(GET_TRUST(victim) < TRUST_LORD)
 	{
 	    for(i = 0 ; remove[i] ; ++i)
 		if (af->type==remove[i])
@@ -3556,15 +3562,18 @@ void spell_dispel_magic(byte level, struct char_data *ch, int type,
 	if (flag || !saves_spell(victim, SAVING_SPELL, 0)) {
 	    REMOVE_BIT(victim->affected_by, AFF_SANCTUARY);
 	    send_to_char("You don't feel so invulnerable anymore.\n\r",victim);
-	    act("The white glow around $n's body fades.",FALSE,victim,0,0,TO_ROOM);
+	    act("The white glow around $n's body fades.",
+		FALSE,victim,0,0,TO_ROOM);
 	}
 	agg=TRUE;
     }
+
     if (IS_AFFECTED(victim, AFF_FIRESHIELD)) {
 	if (flag || !saves_spell(victim, SAVING_SPELL, 0) ) {
 	    REMOVE_BIT(victim->affected_by, AFF_FIRESHIELD);
 	    send_to_char("You don't feel so fiery anymore.\n\r",victim);
-	    act("The red glow around $n's body fades.",FALSE,victim,0,0,TO_ROOM);
+	    act("The red glow around $n's body fades.",
+		FALSE,victim,0,0,TO_ROOM);
 	}
 	agg=TRUE;
     }
