@@ -36,7 +36,7 @@ I'll see you on the dark side of the moon...
 ~
 #
 enter sandman~
-7 0 10
+7 0 10 0
 Exit light
 Enter night
 Take my hand
@@ -108,7 +108,7 @@ Bring him home
 ~
 #
 masquerade~
-36 0 16
+36 0 16 0
 Masquerade
 Paper faces on parade
 Masquerade
@@ -146,3 +146,5 @@ I'm feeling weak now, but I can't show my weakness
 I sometimes wonder where do we go from here
 ~
 $
+
+
