@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Date: 1999/03/05 06:56:10 $
+*  $Revision: 1.13 $
  */
 #ifndef OCCUR_H
 #define OCCUR_H
@@ -23,12 +23,12 @@ enum OccurType
     occurInit,			// one-time initialization
     occurFree,			// released from memory
     occurClone,			// copied
-
-/* room specific selectors */
     occurEnter,			// somebody entered the room
     occurLeft,			// somebody left the room
     occurDropped,		// something dropped
     occurPicked,		// something picked up
+
+/* room specific selectors */
 
 /* mob specific selectors */
     occurIdle,			// twiddle your thumbs dood

@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/30 00:37:39 $
-*  $Revision: 1.37 $
+*  $Date: 1999/03/05 06:56:05 $
+*  $Revision: 1.38 $
  */
 
 #include "config.h"
@@ -121,6 +121,19 @@ void obj_to_room(obj_data *object, int room)
 
     // notify the room
     OccurToRoom(roomp, NULL, occurDropped, 0, (char*) object);
+
+    // notify the room occupants
+    // start up any mobs in the room
+    char_data*	mob;
+    CHAR_IN_LIST(mob, roomp->people)
+	OccurToMob(mob, NULL, occurDropped, 0, (char*) object);
+    END;
+
+    // notify any objects in the room
+    obj_data*	obj;
+    OBJ_IN_LIST(obj, roomp->contents)
+	OccurToObj(obj, NULL, occurDropped, 0, (char*) object);
+    END;
 }
 
 
@@ -155,6 +168,19 @@ void obj_from_room(obj_data *object)
 
     // notify the room
     OccurToRoom(rp, NULL, occurPicked, 0, (char*) object);
+
+    // notify the room occupants
+    // start up any mobs in the room
+    char_data*	mob;
+    CHAR_IN_LIST(mob, rp->people)
+	OccurToMob(mob, NULL, occurPicked, 0, (char*) object);
+    END;
+
+    // notify any objects in the room
+    obj_data*	obj;
+    OBJ_IN_LIST(obj, rp->contents)
+	OccurToObj(obj, NULL, occurPicked, 0, (char*) object);
+    END;
 }
 
 
@@ -391,11 +417,11 @@ void char_to_room(char_data *ch, int room)
     
     // start up any mobs in the room
     CHAR_IN_LIST(mob, rp->people)
-	if(!mob->timers[ACTIVITY_TIMER])
-	{
+	if(mob != ch)
 	    OccurToMob(mob, ch, occurEnter, 0, NULL);
+
+	if(!mob->timers[ACTIVITY_TIMER])
 	    queue_mobile_activity(mob);
-	}
     END;
 
     // notify any objects in the room

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/02/24 03:57:15 $
-*  $Revision: 1.51 $
+*  $Date: 1999/03/05 06:56:11 $
+*  $Revision: 1.52 $
 */
 
 #include "config.h"
@@ -497,6 +497,56 @@ int House(room_data *targ, char_data *ch,
 /*
   receptionist object
   */
+class receptionist_purge_timer : public event_t
+{
+public:
+    receptionist_purge_timer(char_data* recept)
+	: event_t("receptionist purge: %s", GET_NAME(recept)) {
+	mRecept = recept->Ident();
+    }
+
+    virtual void process(int pulse) {
+	char_data*	ch = FindChar(mRecept);
+	if(!ch)		return;
+
+	room_data*	rp = real_roomp(ch->in_room);
+	if(!rp)		return;
+
+	{
+	    char_data*	mob;
+	    CHAR_IN_LIST(mob, rp->people) {
+		if(!IS_PC(mob) && mob != ch)
+		{
+		    act("You shoo $N from the inn.", 
+			TRUE, ch, NULL, mob, TO_CHAR);
+		    act("$n shoos you from the inn.",
+			TRUE, ch, NULL, mob, TO_VICT);
+		    act("$n shoos $N from the inn.",
+			TRUE, ch, NULL, mob, TO_ROOM);
+
+		    extract_char(mob);
+		}
+	    } END;
+	}
+
+	if(rp->contents.size() != 0)
+	{
+	    act("$n you clean up the inn.",
+		TRUE, ch, NULL, NULL, TO_CHAR);
+	    act("$n busily cleans up the inn.",
+		TRUE, ch, NULL, NULL, TO_ROOM);
+	    
+	    obj_data*	obj;
+	    OBJ_IN_LIST(obj, rp->contents) {
+		extract_obj(obj);
+	    } END;
+	}
+    }
+
+private:
+    CHARACTER	mRecept;
+};
+
 class receptionist_object : public special_procedure<char_data>
 {
 protected:
@@ -519,8 +569,21 @@ public:
 		       int cmd, const void* arg,
 		       SpecialProc* sp)
     {
-	if(!mHome)
-	    mHome = targ->in_room;
+	if(!ch)
+	{
+	    if(!mHome)
+		mHome = targ->in_room;
+	}
+	else if(!IS_PC(ch))
+	    (new receptionist_purge_timer(targ))->queue(next_pulse(1), TRUE);
+
+	return false;
+    }
+
+    virtual bool Dropped(char_data* targ, char_data* ch,
+			 int cmd, const void* arg,
+			 SpecialProc* sp) {
+	(new receptionist_purge_timer(targ))->queue(next_pulse(1), TRUE);
 
 	return false;
     }

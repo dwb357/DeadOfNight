@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:14 $
-*  $Revision: 1.68 $
+*  $Date: 1999/03/07 05:06:15 $
+*  $Revision: 1.69 $
 **************************************************************************/
 
 #include "config.h"
@@ -125,7 +125,9 @@ mob_proc_associations[] =
     MAKE_PROC(psi_guildmasters, interestGM),
     MAKE_PROC(punching_bag, interestDamage),
     MAKE_PROC(ranger_guildmasters, interestGM),
-    MAKE_PROC(receptionist, interestCommand | interestInit | interestEnter),
+    MAKE_PROC(receptionist,
+	      interestCommand | interestInit |
+	      interestEnter | interestDropped),
     MAKE_PROC(RepairGuy, interestReceive),
     MAKE_PROC(replicant, interestIdle),
     MAKE_PROC(Ringwraith, interestIdle | interestDelete),

@@ -44,12 +44,14 @@ abstract class Special {
     static final int occurInit = 4;			// one-time initialization
     static final int occurFree = 5;			// released from memory
     static final int occurClone = 6;		// copied
-
-	// room specific selectors
     static final int occurEnter = 7;		// somebody entered the room
     static final int occurLeft = 8;			// somebody left the room
     static final int occurDropped = 9;		// something dropped
-    static final int occurPicked = 10;		// something picked up
+											// something in the room
+    static final int occurPicked = 10;		// something picked up in
+											// the room
+
+	// room specific selectors
 
 	// mob specific selectors
     static final int occurIdle = 11;		// twiddle your thumbs dood
@@ -91,8 +93,6 @@ abstract class Special {
 		case occurInit:	    return Init(iTarg, iActor, iCmd, iArg);
 		case occurFree:	    return Free(iTarg, iActor, iCmd, iArg);
 		case occurClone:	return Clone(iTarg, iActor, iCmd, iArg);
-
-			// room specific events
 		case occurEnter:	return Enter(iTarg, iActor, iCmd, iArg);
 		case occurLeft:	    return Left(iTarg, iActor, iCmd, iArg);
 		case occurDropped:	return Dropped(iTarg, iActor, iCmd, iArg);
