@@ -3222,28 +3222,30 @@ A map of Pangaea is curled up here on the floor.
 ~
                         The City of Pangaea
 
-	C       H       T       E       M   M   M
-        |       |       |       |       |   |   |
-    B---A-------R-------R-------R-------R---A---R--P----P--P--P
-                |       |       |       |       |  |    |     |
-        H   G1--A---G2  |   S1  |   S2  |   S3  |  |    |     |
-        |       |       |   |   |   |   |   |   |  |    |     |
-    H---R-------R---A---R---A---R---A---R---A---R  P-G3 P--P  P
-        |       |   |   |       |   |   |   |   |  |       |  |
-        |       |   |   |       |   |   |   |   |  |  G4   |  |
-        |       |   G5  |       |   |   |   S4  |  |  |    |  |
-    H---A---H   |       |   N---A---Q---A---S5  |  P--P-P  P  P
-        |       |   G6  |       |   |   |   S6  |  |    |  |  |
-        |       |   |   |       |   |   |   |   |  |    |  |  |
-    I---R---A---R---A---R---A---R---A---R---A---R--P----P--P--P
-        |       |       |       |   |   |                     |
-        |       |       |       |   S7  |                     |
-        |       |       |       |       |                     |
-    W   |   W   |   S8  |   W   |   W   |   W                 Z
+
+        C       H       T       E       M   M   M     RAMBLERS
+        |       |       |       |       |   |   |      HAVEN
+      B-+-------+-------+ BROCK +-------+---+---+--+----+--+--+
+                C       |       |       |       B  |    |     |
+        H    G1-A-G2    |   S1  |   S2  |   S3  A  |    |     |
+        |       R       |   |   |   |   |   |   R  |    |     |
+      H-+-------T---+-- HOPEWELL ---+---+---+---N  +-G3 +--+  +
+        F       I   |   |       |   |   C   |   A  |       |  |
+        A       E   G5  T       A   |   H   S4  R  |  G4   |  |
+      H-R-H     R       Y     N-M---Q---A-S5    D  |  |    |  |
+        R       |   G6  R       U   |   R   S6  O  +--+-+  +  +
+        I       |   |   A       N   |   L   |   |  |    |  |  |
+      I-E---+- ROTH +---N---+---D---+---O---+---+--+----+--+--+
+        R       |       Y       S   |   T                     |
+        |       |       |       E   S7  T                     Z
+        |       |       |       N       E
+    W   |   W   |   S8  |   W   |   W   |   W                 
     |   |   |   |   |   |   |   |   |   |   |
- X--A---R---A---R---A---R---A---R---A---R---A
+ X--+---+---+-- FISHERMAN'S WHARF --+---+---+
     |       |       |       |       |       |
     D       D       D       D       D       D
+
+
 
 Stores          Guilds
 S1--Potions     G1--Mage                        C Castle
@@ -3252,11 +3254,11 @@ S3--Weapons     G3--Ranger                      N Inn
 S4--Armor       G4--Druid                       I Ivory Tower
 S5--Leather     G5--Warrior                     W Warehouse
 S6--Grocer      G6--Thief                       D Dock
-S7--Pet Store   G7--Paladin (in temple)         P Park
-S8--Boat Maker  G8--Cleric (in temple)          E Gate
-                G9--Shifter (in ivory tower)    Z Zoo
-                                                B City Hall
-                                                X Dump
+S7--Pet Store   G7--Paladin (in temple)         E Gate
+S8--Boat Maker  G8--Cleric (in temple)          Z Zoo
+                G9--Shifter (in ivory tower)    B City Hall
+                                                X Dump      
+                                                Q Market Square
 ~
 16 0 1 0
 0 0 0 0
