@@ -2,9 +2,9 @@
   Various utilities for handling traps
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.24.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -51,11 +51,11 @@ int CheckForMoveTrap(char_data *ch, int dir) {
     room_data* rp = real_roomp(ch->in_room);
 
     OBJ_IN_GDLIST(i, rp->contents)
-    if ((ITEM_TYPE(i) == ITEM_TRAP) &&
-            (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_MOVE)) &&
-            (GET_TRAP_CHARGES(i) > 0))
-        if (IS_SET(GET_TRAP_EFF(i), TrapDir[dir]))
-            return TriggerTrap(ch, i);
+        if ((ITEM_TYPE(i) == ITEM_TRAP) &&
+                (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_MOVE)) &&
+                (GET_TRAP_CHARGES(i) > 0))
+            if (IS_SET(GET_TRAP_EFF(i), TrapDir[dir]))
+                return TriggerTrap(ch, i);
     END;
 
     return FALSE;
@@ -63,11 +63,11 @@ int CheckForMoveTrap(char_data *ch, int dir) {
 
 int CheckForInsideTrap(char_data *ch, obj_data *i) {
     OBJ_IN_GDLIST(t, i->contains)
-    if ((ITEM_TYPE(t) == ITEM_TRAP) &&
-            (IS_SET(GET_TRAP_EFF(t),TRAP_EFF_OBJECT)) &&
-            (GET_TRAP_CHARGES(t) > 0)) {
-        return TriggerTrap(ch, t);
-    }
+        if ((ITEM_TYPE(t) == ITEM_TRAP) &&
+                 (IS_SET(GET_TRAP_EFF(t),TRAP_EFF_OBJECT)) &&
+                 (GET_TRAP_CHARGES(t) > 0)) {
+            return TriggerTrap(ch, t);
+        }
     END;
 
     return FALSE;
@@ -109,7 +109,7 @@ int TriggerTrap( char_data *ch, obj_data *i) {
                 GET_TRAP_CHARGES(i) -= 1;
                 if (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_ROOM)) {
                     CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people)
-                    FindTrapDamage(v,i);
+                        FindTrapDamage(v,i);
                     END;
                 } else {
                     FindTrapDamage(ch,i);
@@ -136,9 +136,14 @@ void FindTrapDamage( char_data *v, obj_data *i) {
 
 void TrapDamage(char_data *v, int damtype, int amnt, obj_data *t) {
     amnt = SkipImmortals(v, NULL, amnt);
-    if (amnt == -1) {
+    rp = real_roomp(v->in_room);
+    if(rp && IS_SET(rp->room_flags, PEACEFUL)) 
+        amnt=0;
+    if (amnt == 0) {
         return;
     }
+    if(rp && IS_SET(rp->room_flags, CIVILIZED)) 
+        print_log("Trap firing in civilised room %d.",v->in_room);
 
     if (IS_AFFECTED(v, AFF_SANCTUARY))
         amnt = max((int)(amnt/2), 0); /* Max 1/2 damage when sanct'd */
