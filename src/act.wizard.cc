@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/27 05:47:49 $
-*  $Revision: 1.213 $
+*  $Date: 2002/10/27 05:49:46 $
+*  $Revision: 1.214 $
 ************************************************************************* */
 
 #include "system.h"
@@ -2838,10 +2838,7 @@ void do_purge(COMMAND_ARGS) {
                 }
                 start = atoi(name);
                 argument = one_argument(argument,name);
-                if (isdigit(*name))
-                    end = atoi(name);
-                else
-                    start = end;
+		end = isdigit(*name) ? atoi(name) : start;
 
                 if (start==0 || end==0) 
 		{
