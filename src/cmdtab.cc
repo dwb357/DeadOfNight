@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/11/16 07:15:31 $
-*  $Revision: 1.40 $
+*  $Date: 1996/12/04 05:58:23 $
+*  $Revision: 1.41 $
  */
 
 #include "config.h"
@@ -205,7 +205,7 @@ struct command_info cmd_list[] = {
   { "snicker", 134, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "sniff", 135, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "snore", 136, WHILE_SLEEPING | whMounted | whFighting, do_action, 0, 0 },
-  { "spit", 137, WHILE_STANDING | whMounted, do_action, 0, 0 },
+  { "spit", 137, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "squeeze", 138, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "stare", 139, WHILE_RESTING | whMounted | whFighting, do_action, 0, 0 },
   { "strut", 140, WHILE_STANDING, do_action, 0, 0 },
