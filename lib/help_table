@@ -4066,8 +4066,7 @@ Mana:   10
 Syntax: cas 'animate' <corpse>
 
   This spell creates a zombie servant, from a corpse in the same room,
-to serve as a follower. The zombie will have levelD8 hit points and is
-resistant to some forms of attack.
+to serve as a follower.
 
 See Also: GROUP, ORDER
           POSSESSION
@@ -4079,8 +4078,7 @@ Mana:   40
 Syntax: cas 'possess' <corpse name>
 
   This spell creates a powerful zombie servant, from a corpse in the
-same room, to serve as a follower. The zombie will have levelD16 hit
-points and is immune to pierce attacks.
+same room, to serve as a follower.
 
 *note* The zombie is animated by the summoning of an extra planar
        spirit to inhabit the corpse. The nature of these spirits is
