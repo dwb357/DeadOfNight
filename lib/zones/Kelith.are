@@ -2252,7 +2252,7 @@ A large sign proclaiming the Bank of Ke'lith hangs over the door.  A small
 sign on the door states the banks hours are between 8 AM and 6 PM.
 ~
 door~
-0 24 7221
+0 -1 7221
 D2
 The road leads towards an intersection with King's Highway.
 ~
