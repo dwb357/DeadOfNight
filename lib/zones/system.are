@@ -9,9 +9,9 @@ It is a searing mass of animated flame.  The fire elemental burns like
 an inferno as it moves about.
 ~
 2 134217728 0 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 0 0 17
-8 8 3 0 1 0
+8 8 3 0 1 2
 P
 fire_elemental
 #401
@@ -23,7 +23,7 @@ It is a sloshing mass of animated water.  The water elemental leaves a
 wet trail as it flows about.
 ~
 2 65536 0 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 0 0 17
 8 8 3 0 0 2
 P
@@ -37,9 +37,9 @@ It is a hulking mass of animated earth.  The earth elemental seems to
 rise up out of the ground.
 ~
 2 0 0 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 0 0 17
-8 8 3 16 0 0
+8 8 3 16 0 8192
 P
 earth_elemental
 #403
@@ -51,9 +51,9 @@ It is a swirling mass of animated air.  The air elemental blows debris
 around as it quickly whips about.
 ~
 2 264192 0 A 1
-20 4 4 320 3d3+12
+20 1 1 20d8+241 2d8+11
 -1 0 0 17
-8 8 3 32 0 0
+8 8 3 32 0 2
 P
 air_elemental
 #404

@@ -2289,10 +2289,10 @@ A rok man blends in with the cave wall here.
 This is a larger version of the earth elemental, with the form of a large
 man or giant.  It has limited intelligence, though.  It looks powerful.
 ~
-64 0 0 A 2
-35 -8 -8 980 4d4+21
--1 7000 160000 17
-8 8 4 16 0 0
+64 0 0 A 4
+50 -29 -29 50d8+1721 5d8+28
+-1 3402 160000 17
+8 8 4 16 0 8192
 P
 earth_elemental
 #5367

@@ -150,11 +150,11 @@ D1
 D2
 ~
 ~
-0 -1 7506
+0 -1 7545
 D3
 ~
 ~
-0 -1 7506
+0 -1 7538
 S
 #7508
 Hall of Mirrors~
@@ -166,7 +166,7 @@ to find.
 D0
 ~
 ~
-0 -1 7506
+0 -1 7541
 D1
 ~
 ~
@@ -174,7 +174,7 @@ D1
 D2
 ~
 ~
-0 -1 7505
+0 -1 7539
 D3
 ~
 ~
@@ -572,7 +572,7 @@ D2
 D3
 ~
 ~
-0 0 7506
+0 0 7542
 S
 #7532
 Hall of Mirrors~
@@ -582,7 +582,7 @@ Mirrors, Mirrors everywhere.  This house isn't so much fun anymore.
 D0
 ~
 ~
-0 0 7531
+0 0 7544
 D1
 ~
 ~
@@ -590,7 +590,7 @@ D1
 D2
 ~
 ~
-0 0 7532
+0 0 7543
 D3
 ~
 ~
@@ -686,6 +686,198 @@ D0
 ~
 ~
 0 0 7535
+S
+#7538
+Hall of Mirrors~
+  You feel a little disoriented, and get a strange sense of
+deja-vu. All the exits look the same and you can't seem to find your
+way out. 
+~
+0 8 0
+D0
+~
+~
+0 -1 7534
+D1
+~
+~
+0 -1 7533
+D2
+~
+~
+0 -1 7505
+D3
+~
+~
+0 -1 7506
+S
+#7539
+Hall of Mirrors~
+  You feel a little disoriented, and get a strange sense of
+deja-vu. All the exits look the same and you can't seem to find your
+way out. 
+~
+0 8 0
+D0
+~
+~
+0 -1 7534
+D1
+~
+~
+0 -1 7533
+D2
+~
+~
+0 -1 7539
+D3
+~
+~
+0 -1 7541
+S
+#7540
+Hall of Mirrors~
+  You feel a little disoriented, and get a strange sense of
+deja-vu. All the exits look the same and you can't seem to find your
+way out. 
+~
+0 8 0
+D0
+~
+~
+0 -1 7544
+D1
+~
+~
+0 -1 7533
+D2
+~
+~
+0 -1 7540
+D3
+~
+~
+0 -1 7538
+S
+#7541
+Hall of Mirrors~
+  You feel a little disoriented, and get a strange sense of
+deja-vu. All the exits look the same and you can't seem to find your
+way out. 
+~
+0 8 0
+D0
+~
+~
+0 -1 7534
+D1
+~
+~
+0 -1 7533
+D2
+~
+~
+0 -1 7540
+D3
+~
+~
+0 -1 7506
+S
+#7542
+Hall of Mirrors~
+  You feel a little disoriented, and get a strange sense of
+deja-vu. All the exits look the same and you can't seem to find your
+way out. 
+~
+0 8 0
+D0
+~
+~
+0 -1 7534
+D1
+~
+~
+0 -1 7533
+D2
+~
+~
+0 -1 7540
+D3
+~
+~
+0 -1 7508
+S
+#7543
+Hall of Mirrors~
+  You feel a little disoriented, and get a strange sense of
+deja-vu. All the exits look the same and you can't seem to find your
+way out. 
+~
+0 8 0
+D0
+~
+~
+0 -1 7534
+D1
+~
+~
+0 -1 7533
+D2
+~
+~
+0 -1 7539
+D3
+~
+~
+0 -1 7542
+S
+#7544
+Hall of Mirrors~
+  You feel a little disoriented, and get a strange sense of
+deja-vu. All the exits look the same and you can't seem to find your
+way out. 
+~
+0 8 0
+D0
+~
+~
+0 -1 7534
+D1
+~
+~
+0 -1 7532
+D2
+~
+~
+0 -1 7543
+D3
+~
+~
+0 -1 7506
+S
+#7545
+Hall of Mirrors~
+  You feel a little disoriented, and get a strange sense of
+deja-vu. All the exits look the same and you can't seem to find your
+way out. 
+~
+0 8 0
+D0
+~
+~
+0 -1 7534
+D1
+~
+~
+0 -1 7533
+D2
+~
+~
+0 -1 7506
+D3
+~
+~
+0 -1 7505
 S
 #MOBILES
 #7500
@@ -1288,17 +1480,33 @@ M 0 7507 20 7507          ; A reflection of you
 M 0 7500 15 7508          ; A carnival worker
 M 0 7500 3 7531          ; A carnival worker
 M 0 7500 3 7532           ; A carnival worker
-M 0 7507 20 7531          ; A reflection of you
-M 0 7507 20 7531          ; A reflection of you
-M 0 7507 20 7531          ; A reflection of you
-M 0 7507 20 7532          ; A reflection of you
-M 0 7507 20 7532          ; A reflection of you
-M 0 7507 20 7533          ; A reflection of you
-M 0 7507 20 7533          ; A reflection of you
-M 0 7507 20 7534          ; A reflection of you
-M 0 7507 20 7534          ; A reflection of you
-M 0 7507 20 7508          ; A reflection of you
-M 0 7507 20 7508          ; A reflection of you
+M 0 7507 30 7531          ; A reflection of you
+M 0 7507 30 7531          ; A reflection of you
+M 0 7507 30 7531          ; A reflection of you
+M 0 7507 30 7532          ; A reflection of you
+M 0 7507 30 7532          ; A reflection of you
+M 0 7507 30 7533          ; A reflection of you
+M 0 7507 30 7533          ; A reflection of you
+M 0 7507 30 7534          ; A reflection of you
+M 0 7507 30 7534          ; A reflection of you
+M 0 7507 30 7508          ; A reflection of you
+M 0 7507 30 7508          ; A reflection of you
+M 0 7507 30 7538          ; A reflection of you
+M 0 7507 30 7538          ; A reflection of you
+M 0 7507 30 7539          ; A reflection of you
+M 0 7507 30 7539          ; A reflection of you
+M 0 7507 30 7540          ; A reflection of you
+M 0 7507 30 7540          ; A reflection of you
+M 0 7507 30 7541          ; A reflection of you
+M 0 7507 30 7541          ; A reflection of you
+M 0 7507 30 7542          ; A reflection of you
+M 0 7507 30 7542          ; A reflection of you
+M 0 7507 30 7543          ; A reflection of you
+M 0 7507 30 7543          ; A reflection of you
+M 0 7507 30 7544          ; A reflection of you
+M 0 7507 30 7544          ; A reflection of you
+M 0 7507 30 7545          ; A reflection of you
+M 0 7507 30 7545          ; A reflection of you
 M 0 7520 1 7509           ; The strong man
 M 0 7502 20 7509          ; An excited child
 M 0 7500 15 7510          ; A carnival worker
@@ -1375,6 +1583,7 @@ M 0 7531 5 7537           ; a knife throwers' target
 M 0 7531 5 7537           ; a knife thrower's target
 M 0 7532 10 7535          ; a merchant
 M 0 7532 10 7500          ; a merchant
+M 0 7532 10 7543          ; a merchant
 M 0 7532 10 7531          ; a merchant
 M 0 7532 10 7524          ; a merchant
 S
