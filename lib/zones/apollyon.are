@@ -921,7 +921,7 @@ D 0 10136 0 1		; close cabin inside door (inside)
 D 0 10125 2 1		; close cabin inside door (outside)
 M 0 10104 2 10108	; bone rabbit
 M 0 10105 3 10114	; bone fox
-G 1 10103 20		; bone ring
+*G 1 10103 20		; bone ring
 M 0 10106 3 10116	; bone wolf
 G 1 10102 20		; bone dagger
 M 0 10102 4 10107	; kodiak bear (cubs)
