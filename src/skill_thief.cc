@@ -249,6 +249,11 @@ void do_backstab(char_data *ch, char *argument, int cmd)
         send_to_char("Only piercing or stabbing weapons can be used to backstab.\n\r", ch);
         return;
     }
+    else if(wielded && IS_SET(wielded->extra_flags, ITEM_TWO_HANDED))
+    {
+	send_to_char("This thing is too big and unwieldy to finesse.\n\r", ch);
+	return;
+    }
 
     if(!StartFight(ch, victim, 1, false))
 	return;
