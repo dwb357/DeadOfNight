@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/01/26 10:23:36 $						  *
-*  $Revision: 1.38 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/05/20 22:20:31 $						  *
+*  $Revision: 1.39 $							  *
 */
 
 #include "system.h"
@@ -575,6 +575,26 @@ int wildcmp(const char *s1, const char *s2) {
 
     return !*s2;		// match if we're at the end of string
 } /* end wildcmp */
+
+int wild_cmp(const char *s1, const char *s2) {
+    while(0 != *s1)		/* while we have both strings */
+    {
+        if(*s1 == '*')		/* wildcard? */
+        {
+            if(s1[1] == 0)	/* end of string matches everything else */
+                return 1;
+
+            s1++;		/* skip the * */
+            while(*s2 && (LOWER(*s2) != LOWER(*s1))) /* skip the source chars */
+                s2++;
+        } else if(LOWER(*s1) != LOWER(*s2))
+            return 0;
+        else
+            s1++, s2++;
+    }
+
+    return !*s2;		// match if we're at the end of string
+} /* end wild_cmp */
 
 const char* get_quoted(const char* src, char* dst) {
     char	quote = 0;

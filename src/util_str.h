@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:52 $
-*  $Revision: 1.19 $
+*  $Date: 2002/01/26 10:23:36 $
+*  $Revision: 1.20 $
 */
 
 #define str_dup(str)	__strdup(str, __FILE__, __LINE__)
@@ -43,6 +43,7 @@ int search_block(const char *arg, const char **list, bool exact);
 int old_search_block(const char *argument,int begin,int length,
                      const char **list,int mode);
 int wildcmp(const char *s1, const char *s2);
+int wild_cmp(const char *s1, const char *s2);
 int newstrlen(const char* str);
 char* strn_cat(char* dest, const char* src, int max);
 void strip_pad(char* buffer);
