@@ -48,3 +48,16 @@ create CGuild
 	entry	40	
 	abbrev	"LCN"
 end
+create CGuild
+	number 10
+	name	"Haven"
+	master	"Bhaal"
+	sponsor	"Onigami"
+	max	7
+	enlist	4
+	level	5
+	eject	5
+	entry	50	
+	abbrev	"Hav"
+end
+
