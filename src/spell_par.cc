@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/18 21:54:11 $
-*  $Revision: 1.46 $
+*  $Date: 1998/12/28 08:01:20 $
+*  $Revision: 1.47 $
  ************************************************************************* */
 
 #include "config.h"
@@ -545,9 +545,10 @@ void do_myspells(struct char_data *ch, char *argument, int cmd)
   
     for(i = spell_info::begin() ; i != spell_info::end() ; ++i)
     {
-	spell_info* spell = (*i).second;
+	spell_info* spell = *i;
 
-	if (CanLearn(ch, spell) &&
+	if (spell &&
+	    CanLearn(ch, spell) &&
 	    (ch->skills[spell->skill].learned > 0) &&
 	    spell->type() == SPELL_TYPE_SPELL)
 	    sb.printf("%-20s  Mana: %3d, %s\n\r",

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/12/12 23:39:49 $						  *
-*  $Revision: 1.119 $							  *
+*  $Date: 1998/12/27 09:02:32 $						  *
+*  $Revision: 1.120 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1146,22 +1146,6 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname)
     }
   
 }    
-
-void fake_setup_dir(FILE *fl, int room, int dir)
-{
-	int tmp;
-	char buf[256], *temp;
-
-	temp = (char *)buf;
-
-	temp =	fread_string(fl); /* descr */
-	temp =	fread_string(fl); /* key */
-
-	fscanf(fl, " %d ", &tmp); 
-	fscanf(fl, " %d ", &tmp);
-	fscanf(fl, " %d ", &tmp);
-}
-
 
 int IsHumanoid(char_data *ch)
 {

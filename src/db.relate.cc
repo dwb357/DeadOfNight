@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:45 $
-*  $Revision: 1.35 $
+*  $Date: 1998/12/27 09:02:27 $
+*  $Revision: 1.36 $
  */
 
 #include "config.h"
@@ -129,7 +129,7 @@ void obj_from_room(obj_data *object)
 {
     obj_data *i;
     room_data* rp;
-    
+
     /* remove object from room */
 
     if (!(rp = real_roomp(object->in_room)))
@@ -248,7 +248,8 @@ void char_from_room(char_data *ch)
     room_data *rp;
     obj_data*	obj;
     int	j;
-    char_data* tch = 0;
+    char_data*		tch;
+    char_list::iterator	it;
 
     if (ch->in_room == NOWHERE) 
     {
@@ -268,12 +269,7 @@ void char_from_room(char_data *ch)
     else
 	i = &rp->lurkers;
     
-    CHAR_IN_LIST(tch, *i)
-	if(tch == ch)
-	    break;
-    END;
-    
-    if(tch != ch)
+    if((it = find(i->begin(), i->end(), ch)) == i->end())
     {
 	print_log("char_from_room: char (%s) not in room #%d",
 		  GET_NAME(ch), ch->in_room);
@@ -324,7 +320,7 @@ void char_from_room(char_data *ch)
 	REMOVE_BIT(ch->mob_act, ACT_LURKER);
     
     /* remove from the list */
-    i->erase(ch);
+    i->erase(it);
 
     ch->in_room = NOWHERE;
 }

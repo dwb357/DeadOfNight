@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:46 $
-*  $Revision: 1.10 $
+*  $Date: 1998/12/27 09:02:32 $
+*  $Revision: 1.11 $
 */
 
 #include <map>
@@ -76,7 +76,7 @@ public:
 	    ((targets & TAR_SONG) ? SPELL_TYPE_SONG : SPELL_TYPE_SPELL);
     }
 
-    typedef map<int, spell_info*, less<int>, collectable>	spell_list_t;
+    typedef vector<spell_info*, collectable>	spell_list_t;
     typedef spell_list_t::iterator		iterator;
     typedef spell_list_t::const_iterator	const_iterator;
 
@@ -86,6 +86,7 @@ public:
 private:
     static void Register(spell_info* iSkill);
     static void Unregister(spell_info* iSkill);
+    static void MakeList(void);
 
 public:
     const char*	name;

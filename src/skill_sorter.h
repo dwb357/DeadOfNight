@@ -50,7 +50,7 @@ public:
 
 	for(it = spell_info::begin() ; it != spell_info::end() ; ++it)
 	{
-	    spell = (*it).second;
+	    spell = *it;
 	
 	    if(!spell->min_level[clss])
 		continue;

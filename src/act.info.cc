@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/16 05:08:22 $
-*  $Revision: 1.125 $
+*  $Date: 1998/12/26 22:02:52 $
+*  $Revision: 1.126 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2566,19 +2566,21 @@ void do_spells(char_data *ch, char *argument, int cmd)
   
     for(i = 1, it = spell_info::begin() ; it != spell_info::end() ; ++it, ++i)
     {
-	spell_info*	spell = (*it).second;
+	spell_info*	spell = *it;
 	
-	sb.printf("%-2.2s %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
-		  spell->stype(), spell->skill, spell->name,
-		  spell->min_level[MAGE_LEVEL_IND],
-		  spell->min_level[CLERIC_LEVEL_IND], 
-		  spell->min_level[WARRIOR_LEVEL_IND],
-		  spell->min_level[THIEF_LEVEL_IND],
-		  spell->min_level[PALADIN_LEVEL_IND],
-		  spell->min_level[DRUID_LEVEL_IND],
-		  spell->min_level[PSI_LEVEL_IND],
-		  spell->min_level[RANGER_LEVEL_IND],
-		  spell->min_level[SHIFTER_LEVEL_IND]);
+	if(spell)
+	    sb.printf(
+"%-2.2s %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
+		      spell->stype(), spell->skill, spell->name,
+		      spell->min_level[MAGE_LEVEL_IND],
+		      spell->min_level[CLERIC_LEVEL_IND], 
+		      spell->min_level[WARRIOR_LEVEL_IND],
+		      spell->min_level[THIEF_LEVEL_IND],
+		      spell->min_level[PALADIN_LEVEL_IND],
+		      spell->min_level[DRUID_LEVEL_IND],
+		      spell->min_level[PSI_LEVEL_IND],
+		      spell->min_level[RANGER_LEVEL_IND],
+		      spell->min_level[SHIFTER_LEVEL_IND]);
     }
 
     sb.page_string(ch);

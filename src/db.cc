@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/13 03:22:03 $
-*  $Revision: 1.31 $
+*  $Date: 1998/12/28 10:52:30 $
+*  $Revision: 1.32 $
 ***************************************************************************/
 
 #include "config.h"
@@ -176,11 +176,7 @@ void close_world(void)
     purge_mobiles();
 
     // kill everything in the delete list
-    while(!delete_list.empty())
-    {
-	delete delete_list.back();
-	delete_list.pop_back();
-    }
+    purge_deleted();
 
     log("kill events");
     event_t::kill();
@@ -312,9 +308,10 @@ void purge_deleted(void)
 {
     while(!delete_list.empty())
     {
-	game_data*	foo = delete_list.back();
+	game_data*	foo = delete_list.front();
+	delete_list.pop_front();
 
-	delete_list.pop_back();
+	foo->live(true);
 
 	delete foo;
     }
@@ -322,5 +319,15 @@ void purge_deleted(void)
 
 game_data::~game_data(void)
 {
-    delete_list.erase(this);
+    if(!mLive)
+	delete_list.erase(this);
+}
+
+void game_data::kill(void)
+{
+    if(mLive && !mStack)
+    {
+	delete_list.push_back(this);
+	mLive = false;
+    }
 }

@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/09 04:20:25 $
-*  $Revision: 1.42 $
+*  $Date: 1998/12/28 01:05:12 $
+*  $Revision: 1.43 $
 ************************************************************************* */
 
 #include "config.h"
@@ -655,7 +655,7 @@ void close_socket(descriptor_data *d)
 
     descriptor_list.erase(d);
 
-    delete_list.push_back(d);
+    d->kill();
 }
 
 
@@ -1385,7 +1385,8 @@ void check_idling(char_data *ch)
     }
 }
 
-descriptor_data::descriptor_data(void)
+descriptor_data::descriptor_data(bool stack)
+    : game_data(stack)
 {
     /* init desc data */
     connected  = CON_NAME;

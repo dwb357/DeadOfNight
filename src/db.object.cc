@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/03 20:35:26 $
-*  $Revision: 1.48 $
+*  $Date: 1998/12/12 23:39:45 $
+*  $Revision: 1.49 $
 */
 
 #include "config.h"
@@ -229,7 +229,8 @@ obj_data* parse_object(FILE* obj_f, int nr)
     int aff_cnt;
     int virt;
 
-    obj = new obj_data;
+    obj = new obj_data();
+
     bc = sizeof(obj_data);
     
     virt = virt_object(nr);
@@ -467,11 +468,8 @@ void extract_obj(obj_data *obj)
     while(!obj->contains.empty())
 	extract_obj(obj->contains.back());
 
-    // flag for later deletion
-    obj->Ident(-1);
-
     // put on the list to be deleted
-    delete_list.push_back(obj);
+    obj->kill();
 
     actor_died(obj);
 }
@@ -614,16 +612,18 @@ void obj_data::clear(void)
 }
 
 
-obj_data::obj_data(void)
-    : MTaggedObject("obj_data", this)
+obj_data::obj_data(bool stack)
+    : game_data(stack),
+      MTaggedObject("obj_data", this)
 {
     clear();
     
     obj_count++;
 }
 
-obj_data::obj_data(CTaggedFile* iFile)
-    : MTaggedObject("obj_data", this)
+obj_data::obj_data(CTaggedFile* iFile, bool stack)
+    : game_data(stack),
+      MTaggedObject("obj_data", this)
 {
     int		vnum;
     obj_data*	proto;
@@ -642,8 +642,9 @@ obj_data::obj_data(CTaggedFile* iFile)
 }
 
 
-obj_data::obj_data(obj_data *obj)
-    : MTaggedObject("obj_data", this)
+obj_data::obj_data(obj_data *obj, bool stack)
+    : game_data(stack),
+      MTaggedObject("obj_data", this)
 {
     clear();
     

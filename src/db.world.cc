@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:12:01 $
-*  $Revision: 1.48 $
+*  $Date: 1998/12/15 22:13:43 $
+*  $Revision: 1.49 $
  */
 
 #include "config.h"
@@ -42,7 +42,7 @@ vector<zone_data, collectable>	zone_table;
 
 long room_count=0;
 
-int setup_dir(FILE *fl, int room, int dir);
+int setup_dir(FILE *fl, room_data* rp, int dir);
 int is_empty(int zone_nr);
 void SetObjectLevel(obj_data* obj, int level);
 
@@ -233,7 +233,7 @@ int load_one_room(FILE *fl, room_data *rp)
 	{
 	case 'D':
 	    GETN(dir);
-	    setup_dir(fl, rp->number, dir);
+	    setup_dir(fl, rp, dir);
 	    break;
 	    
 	case 'E':		/* extra description field */
@@ -315,22 +315,12 @@ void boot_world(const char* file)
 }
 
 /* read direction data */
-int setup_dir(FILE *fl, int room, int dir)
+int setup_dir(FILE *fl, room_data* rp, int dir)
 {
-    room_data	*rp, dummy;
     char* ptr;
     char buf[256];
-    room_direction_data*	exit;
+    room_direction_data* exit;
     
-    rp = real_roomp(room);
-
-    if (!rp) {
-	print_log("setup_dir(%d, %d): no such room!\n", room, dir);
-	
-	rp = &dummy;            /* this is a quick fix to make the game */
-	dummy.number = room;	/* stop crashing   */
-    }
-
     CREATE(exit, room_direction_data, 1);
     rp->dir_option[dir] = exit;
 
@@ -1059,7 +1049,10 @@ void purge_rooms(void)
 	    
 	    while(!rp->contents.empty())
 		extract_obj(rp->contents.back());
-	    delete rp;
+
+	    rp->kill();
+
+	    room_db[i] = 0;
 	}
     }
 }
@@ -1103,7 +1096,8 @@ void free_extra_descr(extra_descr_data *extra)
 }
 
 
-room_data::room_data(void)
+room_data::room_data(bool stack)
+    : game_data(stack)
 {
     int i;
 

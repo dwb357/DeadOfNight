@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/02 03:33:59 $
-*  $Revision: 1.66 $
+*  $Date: 1998/12/12 23:39:44 $
+*  $Revision: 1.67 $
  */
 
 #include "config.h"
@@ -161,8 +161,8 @@ char_data* parse_mobile(FILE* mob_f, int nr)
     
     fseek(mob_f, mob_index[nr].pos, 0);
 
-    mob = new char_data;
-    
+    mob = new char_data();
+
     /***** String data *** */
   
     mob->name = ss_fread(mob_f);
@@ -909,22 +909,25 @@ void char_data::clear(void)
 }
 
 
-char_data::char_data(void)
-    : MTaggedObject("char_data", this)
+char_data::char_data(bool stack)
+    : game_data(stack), 
+      MTaggedObject("char_data", this)
 {
     clear();
 }
 
 
-char_data::char_data(char_data *ch)
-    : MTaggedObject("char_data", this)
+char_data::char_data(char_data *ch, bool stack)
+    : game_data(stack),
+      MTaggedObject("char_data", this)
 {
     clear();
     CopyFields(ch);
 }
 
-char_data::char_data(CTaggedFile* iFile)
-    : MTaggedObject("char_data", this)
+char_data::char_data(CTaggedFile* iFile, bool stack)
+    : game_data(stack),
+      MTaggedObject("char_data", this)
 {
     int		vnum;
     char_data*	proto;

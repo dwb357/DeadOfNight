@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:43 $
-*  $Revision: 1.97 $
+*  $Date: 1998/12/27 09:02:27 $
+*  $Revision: 1.98 $
  */
 
 
@@ -658,7 +658,7 @@ int getobject(obj_data** objP, obj_data* cont,
     obj_data* obj;
     short pos, own, me;
     dword weight;
-    obj_data tmpl;
+    obj_data tmpl(true);
     
     if(file_version < 3)
     {

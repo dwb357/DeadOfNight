@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:46 $
-*  $Revision: 1.70 $
+*  $Date: 1998/12/28 10:51:54 $
+*  $Revision: 1.71 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -76,13 +76,30 @@ typedef struct SpecialProc
 /* class game_data: the base class for room_data, obj_data, and char_data  */
 class game_data
 {
+protected:
+    game_data(bool iStack = false) {
+	mLive = true;
+	mStack = iStack;
+    };
+
+
 public:
-    game_data(void) {};
     virtual ~game_data(void);
+
+    virtual void kill(void);
 
     virtual int cmd_interp(char *arg) { return 0; };
     virtual byte type(void) = 0;
     virtual char *GetName(void) = 0;
+
+    bool	live(bool iLive) { return mLive = iLive; }
+
+    bool	live(void) { return mLive; }
+    bool	stack(void) { return mStack; }
+
+private:
+    bool	mLive;
+    bool	mStack;
 };
 
 class obj_data;
@@ -93,11 +110,14 @@ template <class T, class Alloc = collectable>
 class game_list : public list<T, Alloc>
 {
 public:
+    void erase(iterator it) {
+	list<T, Alloc>::erase(it);
+    }
     void erase(T targ) {
 	iterator	it;
 
-	while((it = find(begin(), end(), targ)) != end())
-	    list<T, Alloc>::erase(it);
+	if((it = find(begin(), end(), targ)) != end())
+	    erase(it);
     }
     void push_front(T& targ) {
 	list<T, Alloc>::insert(begin(), targ);
@@ -113,7 +133,7 @@ typedef game_list<char_data*>	char_list;
     game_list<type*>::iterator	__it;					\
 									\
     for(__it = __list.begin() ; __it != __list.end() ; ++__it)		\
-	if((*__it)->Ident() != -1)					\
+	if((*__it)->live())						\
 	{								\
 	    obj = *__it;
 									    
@@ -141,9 +161,9 @@ struct obj_affected_type
 class obj_data : public game_data, virtual public MTaggedObject
 {
 public:
-    obj_data(void);
-    obj_data(CTaggedFile* iFile);
-    obj_data(obj_data *obj);
+    obj_data(bool stack = false);
+    obj_data(CTaggedFile* iFile, bool stack = false);
+    obj_data(obj_data *obj, bool stack = false);
     virtual ~obj_data(void);
 
     virtual int		cmd_interp(char *arg);
@@ -222,7 +242,7 @@ struct mob_death
 class room_data : public game_data
 {
 public:
-    room_data(void);
+    room_data(bool stack = false);
     ~room_data(void);
 
     virtual int cmd_interp(char *arg);
@@ -297,9 +317,9 @@ class CAliases;
 class char_data : public game_data, virtual public MTaggedObject
 {
 public:
-    char_data(void);
-    char_data(CTaggedFile* iFile);
-    char_data(char_data *ch);
+    char_data(bool stack = false);
+    char_data(CTaggedFile* iFile, bool stack = false);
+    char_data(char_data *ch, bool stack = false);
     ~char_data(void);
 
     virtual int cmd_interp(char *arg);
@@ -533,7 +553,7 @@ struct process_t;
 class descriptor_data : public game_data
 {
 public:
-    descriptor_data(void);
+    descriptor_data(bool stack = false);
     ~descriptor_data(void);
 
     byte		type(void)		{ return DATATYPE_DESC; };

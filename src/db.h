@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:44 $
-*  $Revision: 1.41 $
+*  $Date: 1998/12/15 22:13:43 $
+*  $Revision: 1.42 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -395,7 +395,7 @@ void index_table<T>::kill(void)
 	if((*it).name)
 	    ss_free((*it).name);
 	if((*it).proto)
-	    delete (*it).proto;
+	    (*it).proto->kill();
     }
 
     erase(begin(), end());

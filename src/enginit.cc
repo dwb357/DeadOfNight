@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1995/11/14 07:37:08 $
-*  $Revision: 1.4 $
+*  $Date: 1998/08/02 21:12:25 $
+*  $Revision: 1.5 $
 */
 
 #include "config.h"
@@ -33,8 +33,9 @@ void init_skills(struct char_data *ch, int clss)
 
 	for(it = spell_info::begin() ; it != spell_info::end() ; ++it)
 	{
-	    struct spell_info	*spell = (*it).second;
-	    if(level >= spell->min_level[clss])
+	    struct spell_info	*spell = *it;
+
+	    if(spell && level >= spell->min_level[clss])
 	    {
 		ch->skills[spell->skill].learned =
 		    IS_SET(spell->targets, TAR_SKILL) ? 95 : 90;

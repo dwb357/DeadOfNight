@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:46 $
-*  $Revision: 1.47 $
+*  $Date: 1998/12/27 09:02:31 $
+*  $Revision: 1.48 $
  */
 
 #include "config.h"
@@ -56,17 +56,31 @@ spell_info::~spell_info(void)
     Unregister(this);
 }
 
-void spell_info::Register(spell_info* spell)
+void spell_info::MakeList(void)
 {
     if(!spell_list)
+    {
 	spell_list = new spell_list_t;
+	spell_list->resize(FIRST_WEAPON_DAMAGE, 0);
+    }
+}
 
-    iterator	it = spell_list->find(spell->skill);
+void spell_info::Register(spell_info* spell)
+{
+    MakeList();
 
-    if(it != spell_list->end())
+    if(spell->skill < 0 || spell->skill >= (int) spell_list->size())
+    {
+	print_log("Illegal spell #%d: %s", spell->skill, spell->name);
+	return;
+    }
+
+    spell_list_t::iterator it = &(*spell_list)[spell->skill];
+
+    if(*it && (*it != spell))
     {
 	print_log("Duplicate spell #%d: %s != %s",
-		  spell->skill, spell->name, (*it).second->name);
+		  spell->skill, spell->name, (*it)->name);
     }
 
     (*spell_list)[spell->skill] = spell;
@@ -80,24 +94,29 @@ void spell_info::Unregister(spell_info* spell)
     if(!spell_list)
 	return;
     
-    iterator	it = spell_list->find(spell->skill);
+    if(spell->skill < 0 || spell->skill >= (int) spell_list->size())
+    {
+	print_log("Illegal spell #%d: %s", spell->skill, spell->name);
+	return;
+    }
 
-    if(it != spell_list->end() && (*it).second == spell)
-	spell_list->erase(it);
+    spell_list_t::iterator it = &(*spell_list)[spell->skill];
+
+    if(*it == spell)
+	*it = 0;
 }
 
 spell_info::iterator	spell_info::begin(void)
 {
-    if(!spell_list)
-	spell_list = new spell_list_t;
+    MakeList();
 
     return spell_list->begin();
 }
 
 spell_info::iterator	spell_info::end(void)
 {
-    if(!spell_list)
-	spell_list = new spell_list_t;
+    MakeList();
+
 
     return spell_list->end();
 }
@@ -108,8 +127,8 @@ spell_info* spell_info::SpellByNumber(int iNumber)
 
     if(!spell_list)
 	return NULL;
-    else if((it = spell_list->find(iNumber)) != spell_list->end())
-	return (*it).second;
+    else if(iNumber >= 0 && iNumber < (int) spell_list->size())
+	return (*spell_list)[iNumber];
     else
 	return NULL;
 }
@@ -124,7 +143,7 @@ spell_info* spell_info::SpellByName(const char* name, bool* oAmbig)
 
     for(it = spell_list->begin() ; it != spell_list->end() ; ++it)
     {
-	spell_info*	info = (*it).second;
+	spell_info*	info = *it;
 	int		match;
 
 	/* check for exact, full match */
