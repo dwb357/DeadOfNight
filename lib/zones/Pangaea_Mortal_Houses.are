@@ -1,6 +1,6 @@
 #OBJECTS
 #7950
-mortal key 2143~
+cyprian mortal key 2143~
 a Pangaean key~
 A key of Pangaean make lies here.
 ~
@@ -153,7 +153,7 @@ use~
 0 0 0 0
 1 200000 1
 #7967
-mortal key elminister 2160~
+elminister mortal key 2160~
 a Pangaean key~
 A key of Pangaean make lies here.
 ~
@@ -506,6 +506,8 @@ D2
 ~
 ~
 3 0 7952
+P
+house -limited=45 cyprian
 S
 #7965
 A bedroom~
