@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/03/26 22:13:00 $
-*  $Revision: 1.35 $
+*  $Date: 1997/05/21 07:12:48 $
+*  $Revision: 1.36 $
 **************************************************************************/
 
 #include "config.h"
@@ -192,7 +192,8 @@ room_proc_associations[] =
     MAKE_PROC(womb, interestCommand | interestHuh | interestEnter |
 	            interestCreate | interestLeft),
     MAKE_PROC(room_saver, interestDropped | interestPicked | 
-	                  interestDelete | interestCreate)
+	                  interestDelete | interestCreate),
+    MAKE_PROC(diablo_gate, interestHuh)
     };
 const int	room_proc_count = (sizeof(room_proc_associations) /
 				   sizeof(*room_proc_associations));

@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1996/12/06 17:50:32 $
-*  $Revision: 1.21 $
+*  $Date: 1997/03/14 08:08:23 $
+*  $Revision: 1.22 $
 */
 #include "config.h"
 
@@ -31,6 +31,7 @@
 #include <fstream.h>
 #include "util_mem.h"
 #include "CBitMap.h"
+#include "constants.h"
 
 /* ********************************************************************
 *  Special procedures for rooms                                       *
@@ -578,6 +579,8 @@ void rs_eventproc(event_t* theEvent, long now)
 	SaveRoomObjects(rp);
 	ev->proc->extra = 0;
     }
+
+    event_free(theEvent);
 }
 
 int room_saver(struct room_data* rp, struct char_data *ch,
@@ -606,7 +609,7 @@ int room_saver(struct room_data* rp, struct char_data *ch,
 	if(!loading && !sp->extra)
 	{
 	    rs_event_t*	event;
-	    char		buf[256];
+	    char	buf[256];
 	
 	    CREATE(event, rs_event_t, 1);
 	    event->room = rp->number;
@@ -623,3 +626,83 @@ int room_saver(struct room_data* rp, struct char_data *ch,
 
     return FALSE;
 }
+
+struct reclose_event_t
+{
+    event_t	event;
+    dword	room;
+    int		dir;
+};
+
+void reclose_proc(event_t* theEvent, long now)
+{
+    reclose_event_t*		ev = (reclose_event_t*) theEvent;
+    room_data*			rp = real_roomp(ev->room);
+    room_direction_data*	exit;
+
+    if(rp &&
+       (exit = rp->dir_option[ev->dir]) && 
+       !IS_SET(exit->exit_info, EX_CLOSED))
+    {
+	char			mesg[256];
+
+	sprintf(mesg, "The %s closes.\n\r", exit->keyword);
+	SET_BIT(exit->exit_info, EX_CLOSED);
+	send_to_room(mesg, rp->number);
+
+	if((rp = real_roomp(exit->to_room)) &&
+	   (exit = rp->dir_option[rev_dir[ev->dir]]))
+	{
+	    SET_BIT(exit->exit_info, EX_CLOSED);
+	    send_to_room(mesg, rp->number);
+	}
+    }
+
+    event_free(theEvent);
+}
+
+int diablo_gate(struct room_data* rp, struct char_data *ch,
+		OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    if(type == occurHuh && !strcmp((char*) arg, "kneel"))
+    {
+	reclose_event_t*	ev;
+	char			buf[256];
+	room_direction_data*	exit;
+
+	send_to_char("You kneel before the statue.\n\r", ch);
+	act("$n kneels before the statue.",
+	    TRUE, ch, 0, 0, TO_ROOM);
+
+	if(((exit = rp->dir_option[DOWN]) != 0) &&
+	   IS_SET(exit->exit_info, EX_CLOSED))
+	{
+	    room_data*		r;
+	    char		mesg[256];
+
+	    sprintf(mesg, "The %s opens.\n\r", exit->keyword);
+	    REMOVE_BIT(exit->exit_info, EX_CLOSED);
+	    send_to_room(mesg, rp->number);
+
+	    if((r = real_roomp(exit->to_room)) &&
+	       (exit = r->dir_option[rev_dir[DOWN]]))
+	    {
+		REMOVE_BIT(exit->exit_info, EX_CLOSED);
+		send_to_room(mesg, r->number);
+	    }
+
+	    CREATE(ev, reclose_event_t, 1);
+	    ev->room = rp->number;
+	    ev->dir = DOWN;
+
+	    sprintf(buf, "reclose: %ld %d", rp->number, DOWN);
+	    event_queue_pulse(&ev->event, next_pulse(12),
+			      reclose_proc, buf);
+	}
+
+	return TRUE;
+    }
+
+	return FALSE;
+    }
+
