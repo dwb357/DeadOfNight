@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:55 $
-*  $Revision: 1.15.2.2 $
+*  $Date: 1997/09/30 01:34:06 $
+*  $Revision: 1.18 $
 */
 #include "config.h"
 
@@ -524,7 +524,7 @@ void do_great_sight(struct char_data *ch, char *argument, int command)
     act("$n's eyes flare brightly for a moment!",TRUE,ch,0,0,TO_ROOM);
     MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_GREAT_SIGHT, 
 	       GET_MAX_LEVEL(ch)/2, 5,
-	       APPLY_NONE, 0, AFF_GREAT_SIGHT, APPLY_NONE);
+	       APPLY_NONE, 0, AFF_GREAT_SIGHT, APPLY_LAST);
   }
 
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
