@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.178 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:24 $
+*  $Revision: 1.179 $
 ************************************************************************* */
 
 #include "config.h"
@@ -59,6 +59,7 @@
 #include "shop.h"
 #include "find.h"
 #include "textfiles.h"
+#include "opinion.h"
 
 #ifdef __cplusplus
 extern "C"
@@ -3996,6 +3997,8 @@ void do_judge(COMMAND_ARGS)
 	{ NULL }
     };
     flag_table	*the_flag;
+    int	tflag;
+    char_data *i;
     
     argument = one_argument(argument, buf);
     
@@ -4010,7 +4013,7 @@ void do_judge(COMMAND_ARGS)
 	send_to_char("Can't find that person.\n\r", ch);
 	return;
     }
-    
+
     if(!IS_PC(victim))
     {
 	send_to_char("That's just a foolish mob!\n\r", ch);
@@ -4024,7 +4027,7 @@ void do_judge(COMMAND_ARGS)
     }
     
     one_argument(argument, buf);
-    
+    tflag = victim->flags;    
     if(!*buf)
     {
 	int guilty = 0;
@@ -4069,8 +4072,22 @@ void do_judge(COMMAND_ARGS)
 	}
 	snprintf(buf, sizeof(buf), "$n has judged $N %s", the_flag->mesg);
 	act(buf, FALSE, ch, NULL, victim, TO_WORLD_NOTVICT);
-    }
-}
+
+	if( (IS_SET( tflag, PLR_PKILLER) || IS_SET( tflag, PLR_LOSER) ||
+		IS_SET( tflag, PLR_THIEF) ) && 
+		!(IS_SET(victim->flags, PLR_PKILLER) ||
+		 IS_SET(victim->flags, PLR_LOSER) ||
+		 IS_SET(victim->flags, PLR_THIEF) ) ) {
+
+	    EACH_CHARACTER(i) {
+		if( i->specials )
+		  for(SpecialProc* sp = i->specials ; sp ; sp = sp->next)
+		    if( sp->name == "bounty_hunter" )
+			RemHated(i, ch );
+	    } END;
+	}//end bigass iff
+    }//end long else
+}//end func
 
 int finger_input(process_t* proc, char* line, int len)
 {

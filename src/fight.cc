@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.252 $
+*  $Date: 2001/12/10 06:28:09 $
+*  $Revision: 1.253 $
 */
 
 #include "config.h"
@@ -2288,7 +2288,7 @@ void death_cries(char_data* ch, char_data* victim, int death_type)
 	break;
    }
     act(message,
-	FALSE, ch, NULL, NULL, TO_WORLD | ACT_TO_ROOM ); 
+	FALSE, ch, NULL, victim, TO_WORLD | ACT_TO_ROOM ); 
 }
 
 int damage(char_data *ch, char_data *victim,
