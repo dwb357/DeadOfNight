@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:14 $
-*  $Revision: 1.18 $
+*  $Date: 1999/03/16 06:15:29 $
+*  $Revision: 1.19 $
 */
 #include "config.h"
 
@@ -28,7 +28,7 @@
 #include "vnum.h"
 #include "trap.h"
 
-int astral_pool(struct char_data *targ, struct char_data *ch,
+int astral_pool(char_data *targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     int x, index, exit;
@@ -111,7 +111,7 @@ int astral_pool(struct char_data *targ, struct char_data *ch,
 }
 
 		/* Smart mobs for astral plane */
-int githyanki_knight(struct char_data *targ, struct char_data *ch,
+int githyanki_knight(char_data *targ, char_data *ch,
 		     OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     static int fight[][MAX_SET_SIZE] = { 
@@ -149,7 +149,7 @@ int githyanki_knight(struct char_data *targ, struct char_data *ch,
 }
 
 
-int astral_cleric(struct char_data *targ, struct char_data *ch,
+int astral_cleric(char_data *targ, char_data *ch,
 		  OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     static int fight[][MAX_SET_SIZE] = { 
@@ -181,7 +181,7 @@ int astral_cleric(struct char_data *targ, struct char_data *ch,
     return FALSE;
 }
 
-int astral_psionist (struct char_data* targ, struct char_data *ch,
+int astral_psionist (char_data* targ, char_data *ch,
 		     OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     static int fight[][MAX_SET_SIZE] = {
@@ -214,7 +214,7 @@ int astral_psionist (struct char_data* targ, struct char_data *ch,
 }
 
 
-int githyanki_mage (struct char_data* targ, struct char_data *ch,
+int githyanki_mage (char_data* targ, char_data *ch,
 		    OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     static int fight[][MAX_SET_SIZE] = { 
@@ -248,7 +248,7 @@ int githyanki_mage (struct char_data* targ, struct char_data *ch,
     return FALSE;
 }
 
-int astral_beholder (struct char_data* targ, struct char_data *ch,
+int astral_beholder (char_data* targ, char_data *ch,
 		     OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     static int fight[][MAX_SET_SIZE] = {
@@ -293,7 +293,7 @@ int astral_beholder (struct char_data* targ, struct char_data *ch,
    of course). however, we'll give them disarm for now.
 */
 
-int astral_spy (struct char_data* targ, struct char_data *ch,
+int astral_spy (char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     static int fight[][MAX_SET_SIZE] = {
@@ -325,7 +325,7 @@ int astral_spy (struct char_data* targ, struct char_data *ch,
 
 
 
-int astral_ranger (struct char_data* targ, struct char_data *ch,
+int astral_ranger (char_data* targ, char_data *ch,
 		   OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     static int fight[][MAX_SET_SIZE] = {
@@ -378,31 +378,37 @@ $n IS GONE!!!\n\r"
 #define BERRY_SHOUT \
 "AARRRGGGGHHH, I'm being sucked in...."
 
-int astral_berry(struct obj_data* targ, struct char_data *ch,
+int astral_berry(obj_data* targ, char_data *ch,
 		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    char check[MAX_INPUT_LENGTH], *tmp;
+    obj_data* berry;
 
     if (type != occurCommand || cmd != 12)
-	return(0);
+	return false;
 
-    tmp = one_argument((char *) arg, check);
-    if (!*check ||
-	strncmp(check, "berry", 5) != 0)
-	return FALSE;
-    
+    if(!(berry = get_obj_in_list_vis(ch, (char*) arg, ch->carrying))) 
+    {
+	send_to_char("You can't find it!\n\r", ch);
+	return true;
+    }
+
+    if(!ObjHasProc(berry, astral_berry))
+	return false;
+
     if(FIGHTING(ch))
     {
 	send_to_char("You're much to busy for that.\n", ch);
 	return TRUE;
     }
 
-    if(GET_COND(ch,FULL)>20)	/* Stomach full */	{	
-	send_to_char("You are too full to eat more!\n\r", ch);
-	return TRUE;
-    }
-
     do_eat(ch, (char *) arg, 12);
+
+    /* now let's see if they still have the object, if they do, for
+       some reason they couldn't eat it */
+    if(get_obj_in_list_vis(ch, (char*) arg, ch->carrying) == berry)
+	return TRUE;
+
+    /* looks like they managed to eat it, go ahead and transport them */
     send_to_char(BERRY_CHAR, ch);
     do_shout(ch, BERRY_SHOUT, 0);
     act(BERRY_ROOM, TRUE, ch, 0, 0, TO_ROOM);
@@ -413,7 +419,7 @@ int astral_berry(struct obj_data* targ, struct char_data *ch,
     return TRUE;
 }
 
-int mana_regen(struct char_data* targ, struct char_data *ch,
+int mana_regen(char_data* targ, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if(type == occurIdle)
@@ -429,9 +435,9 @@ int mana_regen(struct char_data* targ, struct char_data *ch,
     return FALSE;
 }
 
-void destroy_gate(struct char_data *gate)
+void destroy_gate(char_data *gate)
 {
-    struct char_data*	ch;
+    char_data*	ch;
     
     if((ch = FindChar(gate->other_gate)) != NULL)
     {
@@ -445,12 +451,12 @@ void destroy_gate(struct char_data *gate)
     extract_char(gate);
 }
 
-int gate_proc(struct char_data* targ, struct char_data *ch,
+int gate_proc(char_data* targ, char_data *ch,
 	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     int old_room, tar_room;
     char buf[256];
-    struct char_data* other;
+    char_data* other;
     
     switch(type)
     {
