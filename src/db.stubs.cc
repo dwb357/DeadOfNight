@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:02:57 $
-*  $Revision: 1.52 $
+*  $Date: 2002/10/24 00:18:50 $
+*  $Revision: 1.53 $
 */
 
 #include "system.h"
@@ -276,4 +276,8 @@ int wilderness(char_data* in) {
 sstring_t ClassTitles(char_data *ch) 
 {
     return sstring_t("");
+}
+
+void randomize_mob(char_data*)
+{
 }

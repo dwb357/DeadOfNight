@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 01:17:19 $
-*  $Revision: 1.39 $
+*  $Date: 2002/10/27 13:39:57 $
+*  $Revision: 1.40 $
 */
 
 #include "system.h"
@@ -210,4 +210,3 @@ int can_wear_pos(obj_data* obj,int pos) {
         return FALSE;
     }
 }
-

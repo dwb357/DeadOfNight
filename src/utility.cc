@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/10/26 05:21:39 $						  *
-*  $Revision: 1.186 $							  *
+*  $Date: 2002/10/30 20:57:46 $						  *
+*  $Revision: 1.187 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -58,6 +58,8 @@
 #include "util_num.h"
 #include "act.h"
 #include "craft.h"
+#include "smart_mobs.h"
+#include "spec.h"
 
 /* forward declarations */
 obj_data* ObjectInTree(obj_data* obj, int obj_num);
@@ -3100,4 +3102,42 @@ sstring_t ClassTitles(char_data *ch)
     }
 
     return buf;
+}
+
+void randomize_mob(char_data* mob)
+{
+    /* randomize attributes 10% so everything isn't the same */
+    int random = number(90, 110);
+
+    // a few mobs shouldn't have their levels tweaked, probably should
+    // add a flag for this or something
+    if(!MobHasProc(mob, mage_guildmasters) &&
+       !MobHasProc(mob, cleric_guildmasters) &&
+       !MobHasProc(mob, thief_guildmasters) &&
+       !MobHasProc(mob, warrior_guildmasters) &&
+       !MobHasProc(mob, paladin_guildmasters) &&
+       !MobHasProc(mob, druid_guildmasters) &&
+       !MobHasProc(mob, psi_guildmasters) &&
+       !MobHasProc(mob, ranger_guildmasters) &&
+       !MobHasProc(mob, shifter_guildmasters) &&
+       !MobHasProc(mob, bard_guildmasters) &&
+       !MobHasProc(mob, RepairGuy) &&
+       !MobHasProc(mob, WeaponGuy))
+    {
+	SET_LEVEL(mob, WARRIOR_LEVEL_IND,
+		  max(GET_LEVEL(mob, WARRIOR_LEVEL_IND) * random / 100, 1));
+
+	SetRacialAttribs(mob);
+	SetAttributes(mob);
+    }
+
+    mob->max_hit = max(mob->max_hit * random / 100, 1);
+    mob->hit = mob->max_hit;
+
+    mob->gold = mob->gold * random / 100;
+
+    mob->armor -= 10 * random / 100;
+    mob->hitroll = mob->hitroll * random / 100;
+    mob->damroll = mob->damroll * random / 100;
+    ComputeExp(mob);
 }

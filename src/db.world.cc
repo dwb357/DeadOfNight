@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/29 17:44:11 $
-*  $Revision: 1.75 $
+*  $Date: 2002/10/30 20:56:40 $
+*  $Revision: 1.76 $
  */
 
 #include "system.h"
@@ -1057,42 +1057,4 @@ room_data::~room_data(void) {
     specials.erase(specials.begin(),specials.end());
 
     room_count--;
-}
-
-void randomize_mob(char_data* mob)
-{
-    /* randomize attributes 10% so everything isn't the same */
-    int random = number(90, 110);
-
-    // a few mobs shouldn't have their levels tweaked, probably should
-    // add a flag for this or something
-    if(!MobHasProc(mob, mage_guildmasters) &&
-       !MobHasProc(mob, cleric_guildmasters) &&
-       !MobHasProc(mob, thief_guildmasters) &&
-       !MobHasProc(mob, warrior_guildmasters) &&
-       !MobHasProc(mob, paladin_guildmasters) &&
-       !MobHasProc(mob, druid_guildmasters) &&
-       !MobHasProc(mob, psi_guildmasters) &&
-       !MobHasProc(mob, ranger_guildmasters) &&
-       !MobHasProc(mob, shifter_guildmasters) &&
-       !MobHasProc(mob, bard_guildmasters) &&
-       !MobHasProc(mob, RepairGuy) &&
-       !MobHasProc(mob, WeaponGuy))
-    {
-	SET_LEVEL(mob, WARRIOR_LEVEL_IND,
-		  max(GET_LEVEL(mob, WARRIOR_LEVEL_IND) * random / 100, 1));
-
-	SetRacialAttribs(mob);
-	SetAttributes(mob);
-    }
-
-    mob->max_hit = max(mob->max_hit * random / 100, 1);
-    mob->hit = mob->max_hit;
-
-    mob->gold = mob->gold * random / 100;
-
-    mob->armor -= 10 * random / 100;
-    mob->hitroll = mob->hitroll * random / 100;
-    mob->damroll = mob->damroll * random / 100;
-    ComputeExp(mob);
 }
