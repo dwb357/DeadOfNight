@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: sedmonds $
-*  $Date: 2001/12/12 01:25:56 $
-*  $Revision: 1.254 $
+*  $Date: 2001/12/20 21:07:24 $
+*  $Revision: 1.255 $
 */
 
 #include "config.h"
@@ -2142,8 +2142,8 @@ int DamageEpilog(char_data *ch, char_data *victim, int death_type)
 	    
 		death_exp(ch, victim);
 	    }
-	    else
-		death_cries(ch, victim, death_type);
+//	    else
+//		death_cries(ch, victim, death_type);
 	}
 
 	if(GET_POS(ch) == POSITION_DEAD)
@@ -2162,8 +2162,11 @@ int DamageEpilog(char_data *ch, char_data *victim, int death_type)
 
     if(victim && GET_POS(victim) == POSITION_DEAD)
     {
-	if( IS_PC( victim ) )
-	  death_cries( victim, victim, death_type);
+	if(IS_PC( victim ))
+	  if(ch && ch != victim)
+	    death_cries(ch, victim, death_type);
+	  else
+            death_cries( victim, victim, death_type);
 	die(victim);
 	dead = 1;
     }
@@ -2302,7 +2305,7 @@ void death_cries(char_data* ch, char_data* victim, int death_type)
 	break;
    }
     act(message,
-	FALSE, ch, NULL, victim, TO_WORLD | ACT_TO_ROOM ); 
+	FALSE, ch, NULL, victim, TO_WORLD | ACT_TO_ROOM | TO_CHAR); 
 }
 
 int damage(char_data *ch, char_data *victim,
