@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:47 $
-*  $Revision: 1.48 $
+*  $Date: 1997/10/04 18:40:21 $
+*  $Revision: 1.49 $
  */
 
 #include "config.h"
@@ -370,8 +370,7 @@ struct command_info cmd_list[] = {
   { "yuck", 298, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "compose", 299, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "proc", 300, WHILE_DEAD, do_proc, 1, GCMD_PROC },
-  { "piss", 301, WHILE_RESTING | whMounted, do_action, 0, 0 },
-  { "shit", 302, WHILE_RESTING, do_action, 0, 0 },
+/* hole */
   { "rock", 303, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "raise", 304, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "drool", 305, WHILE_RESTING | whMounted, do_action, 0, 0 },
@@ -425,7 +424,7 @@ struct command_info cmd_list[] = {
   { "tag", 353, WHILE_RESTING | whMounted, do_tag, 1, 0 },
   { "viewfile", 354, WHILE_DEAD, do_viewfile, 1, GCMD_VIEWFILE },
   { "anvil", 355, WHILE_STANDING | whMounted, do_action, 0, 0 },
-  { "bullshit", 356, WHILE_RESTING | whMounted, do_action, 0, 0 },
+/* hole */
   { "slurp", 357, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "strip", 358, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "sad", 359, WHILE_RESTING | whMounted, do_action, 0, 0 },
