@@ -2297,6 +2297,24 @@ P
 generic_ranger
 P
 blocker clan north natural order
+#7630
+solarian repair man~
+The Solarian repair man~
+A man dressed in light garbs stands here, tinkering.
+~
+  You look at a tall man with nimble fingers.  He is fixing someone's
+armor.
+~
+67 0 1000 A 4
+50 -29 -29 50d8+1721 5d8+28
+3214 1000000
+7 7 1
+P
+RepairGuy
+P
+generic_warrior
+S
+Do you have anything you need repaired?~
 #7661
 black hand thief guard~
 A Thief Guard~
@@ -3088,6 +3106,7 @@ G 6 7661 25		; strength potion
 G 7 7662 1000		; invis potion
 G 8 7663 1000		; identify scroll
 G 9 7617 1000		; recall scroll
+M 0 7630 1 7600		; repair guy
 M 0 7602 1 7638		; tavern keeper
 G 1 7605 1000 7052	; ale
 G 2 7622 1000 7052	; pint
