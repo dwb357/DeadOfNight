@@ -2124,6 +2124,58 @@ Wait those are dragons. Much like the one that Bannor got to guard the
 bank. You wonder how Bannor ever got to the moon?
 ~
 S
+#7719
+Healing Room~
+This room was provided by the clan as a sanctuary for weary travelers.
+Feel free to use it, but please leave all minions outside.  Also, please
+dont drop anything in this room, we try to keep a clean house here.
+~
+0 32888 0
+S
+#7720
+Foyer~
+This is the foyer to the October guild clan house.  You look around you
+and notice this clan house is very simple.  Exits go in all cardinal
+directions, except east.
+~
+0 584 0
+D0
+~
+~
+0 0 7721
+D2
+~
+~
+0 0 7722
+D3
+~
+~
+0 0 7719
+S
+#7721
+Clan R and R Room~
+This room has a large sofa and recliners all around it.  In one corner
+you see a dart board, in another you see Playboy Pinball!!! There is a
+fountain in a 3rd corner of this room
+~
+0 584 0
+D2
+~
+~
+0 0 7720
+S
+#7722
+Nature Room~
+This room is for those nature lovers.  There are plants everywhere, and a
+small spring runs through here.  You see a small squirrel, and he runs in
+fear of you.
+~
+0 576 2
+D0
+~
+~
+0 0 7720
+S
 #MOBILES
 #7600
 solarian guard~
@@ -3310,6 +3362,19 @@ A board hangs here on the wall.
 1 1 1
 P
 board -guild 6 -remove 6 -read 1 -write 1
+#7665
+lunarians glasses dark tinted~
+A pair of dark tinted glasses~
+A pair of dark, tinted glasses are here, covered in dust.
+~
+~
+12 64 524288 0
+0 0 0 0
+1 10000 0
+A
+29 8
+L
+10
 #ZONE
 #1
 Clan Halls~
@@ -3445,11 +3510,15 @@ G 5 7645 25 7625	; sanc potion
 M 0 7624 1 7697		; repair guy
 M 0 7626 1 7696		; receptionist
 M 0 7628 2 7685		; guard warrior
+E 1 7665 25 21		; glasses detect invis
 M 0 7628 2 7685		; guard warrior
+E 1 7665 25 21		; glasses detect invis
 M 0 7631 1 7718		; merc cleric adon
 * watchers
 D 0 7709 4 1		; close entrance outside
 D 0 7708 5 1		; close entrance inside
+* wanderers
+D 0 7720 3 1		; close entrance inside
 * All Done, All Through
 S
 #SHOPS
