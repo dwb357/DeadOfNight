@@ -1166,6 +1166,9 @@ char_data::char_data(DOMElement* node)
 	}
 	else if(name == "skill")
 	{
+	    if(0 == skills.size())
+		SpaceForSkills(this);
+
 	    int	i = getIntAttribute(e, "index", -1);
 	    int l = getIntAttribute(e, "learned", -1);
 
