@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:21 $
-*  $Revision: 1.17 $
+*  $Date: 1996/11/30 17:31:00 $
+*  $Revision: 1.18 $
 */
 
 /*  structures */
@@ -186,6 +186,9 @@ int sugar_plum(struct char_data* targ, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int punching_bag(struct char_data* targ, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int pawn_owner (char_data* owner, char_data *ch,
+		OccurType type, int cmd, const void *arg, SpecialProc *sp);
+
 
 /* generic smart mobs */
 int generic_mage(struct char_data* targ, struct char_data* ch,

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/06/02 02:48:34 $
-*  $Revision: 1.14 $
+*  $Date: 1996/06/02 03:48:22 $
+*  $Revision: 1.15 $
 */
 
 #include "config.h"
@@ -449,6 +449,15 @@ int logic_lava_storm (struct char_data *ch, struct char_data *vict)
    if (ch->attackers<2)
       return(0);
    return(logic_damage(vict, IMM_FIRE));
+}
+
+int logic_true_sight (struct char_data *ch, struct char_data *vict)
+{
+   if (GET_POS(ch)>=POSITION_STANDING &&
+       !affected_by_spell(ch, SPELL_TRUE_SIGHT) &&
+       !IS_AFFECTED(ch,AFF_TRUE_SIGHT))
+       return (3);
+   return (0);
 }
 
 /* ------------------------------------------------------------------ */

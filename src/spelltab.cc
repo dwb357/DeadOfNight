@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/12/03 20:36:19 $
-*  $Revision: 1.26 $
+*  $Date: 1997/01/01 22:23:31 $
+*  $Revision: 1.27 $
  */
 
 #include "config.h"
@@ -435,7 +435,7 @@ struct spell_info spell_list[] =
 	  TAR_IGNORE,
 	  { 12, 0, 0, 0, 0, 24, 0, 0, 0 }},
     { "true sight", 94, 12, WHILE_STANDING, 10, cast_true_seeing,
-          0,0,
+          logic_true_sight, pre_true_sight,
 	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
 	  { 0, 24, 0, 0, 26, 24, 0, 0, 0 }},
     { "minor creation", 95, 12, WHILE_STANDING, 20, cast_creation,

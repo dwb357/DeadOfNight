@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1997/02/20 07:37:00 $
-*  $Revision: 1.52 $
+*  $Author: egreen $
+*  $Date: 1997/03/07 05:07:46 $
+*  $Revision: 1.53 $
 */
 
 #include "config.h"
@@ -3858,3 +3858,147 @@ int punching_bag(struct char_data* targ, struct char_data *ch,
     return FALSE;
 }
 
+int pawn_owner (char_data* owner, char_data *ch,
+		OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    obj_data *obj;
+    int cost, discount, vone, vtwo;
+    char argm[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH];
+
+    if (type != occurCommand || (cmd != 56) && (cmd != 57) && (cmd != 58))
+	return(FALSE);
+
+    if(!(CAN_SEE(owner, ch)))
+    {
+	do_say(owner, "I don't trade with someone I can't see!", 17);
+	return(TRUE);
+    };
+
+    switch(cmd)
+    {
+    case 56:
+	sprintf(buf, "%s Sorry bud, I only BUY stuff!!", GET_REAL_NAME(ch));
+	do_tell(owner, buf, 19);
+	break;
+
+    case 58:
+	only_argument((char *) arg, argm);
+	if(!(*argm))	
+	{
+	    sprintf(buf, "%s What do you want to value??", GET_REAL_NAME(ch));
+	    do_tell(owner, buf, 19);
+	    return TRUE;
+	}
+  
+	if (!( obj = get_obj_in_list_vis(ch, argm ,ch->carrying)))
+	{
+	    sprintf(buf, "%s You are not carrying that item!",
+		    GET_REAL_NAME(ch));
+	    do_tell(owner, buf, 19);
+	    return TRUE;
+	}
+  
+	if (IS_OBJ_STAT(obj, ITEM_NODROP)) 
+	{
+	    send_to_char("You can't let go of it, it must be CURSED!\n\r", ch);
+	    return TRUE;
+	}
+
+	if (obj->contains)
+	{
+	    sprintf(buf,
+		    "%s Perhaps you would like to empty it before selling it?",
+		    GET_REAL_NAME(ch));
+	    do_tell(owner, buf, 19);
+	    return TRUE;
+	}
+
+	cost = obj->cost;
+	vone = (int)(cost * 0.15);
+	vtwo = (int)(cost * 0.31);
+
+	if(vtwo > 100000)
+	    vtwo = 100000;	/* max of 100k for any single item */
+
+	/* stop people from selling scrolls they create for too much */
+	if(obj->type_flag == ITEM_SCROLL) 
+	{
+	    vone = 1;
+	    vtwo = 50;
+	}
+
+	sprintf(buf, "%s I value this item at %d to %d coins.",
+		GET_REAL_NAME(ch), vone, vtwo);
+	do_tell(owner, buf, 19);
+	break;
+	
+    case 57:
+	only_argument((char *) arg, argm);
+  
+	if(!(*argm))	
+	{
+	    sprintf(buf, "%s What do you want to pawn??", GET_REAL_NAME(ch));
+	    do_tell(owner, buf, 19);
+	    return TRUE;
+	}
+  
+	if (!( obj = get_obj_in_list_vis(ch, argm, ch->carrying))) 
+	{
+	    sprintf(buf, "%s You are not carrying that item!",
+		    GET_REAL_NAME(ch));
+	    do_tell(owner, buf, 19);
+	    return TRUE;
+	}
+  
+	if (IS_OBJ_STAT(obj, ITEM_NODROP)) 
+	{
+	    send_to_char("You can't let go of it, it must be CURSED!\n\r", ch);
+	    return TRUE;
+	}
+
+	if (obj->contains)
+	{
+	    sprintf(buf,
+		    "%s Perhaps you would like to empty it before selling it?",
+		    GET_REAL_NAME(ch));
+	    do_tell(owner, buf, 19);
+	    return TRUE;
+	}
+
+	if (GET_GOLD(ch)>2000000) 
+	{
+	    sprintf(buf, "%s My, your pouch is full.  Visit a bank!",
+		    GET_REAL_NAME(ch));
+	    do_tell(owner, buf, 19);
+	    return TRUE;
+	}
+
+	cost = obj->cost;
+	discount = 7 + number(7,24);
+	cost = cost * discount / 100;
+	if(obj->type_flag == ITEM_SCROLL)
+	    cost = number(1, 50);
+
+	if(cost > 100000)
+	    cost = 100000;
+
+	sprintf(buf, "$N gives you %d coins for $p.", cost);
+	act(buf, FALSE, ch, obj, owner, TO_CHAR);
+	act("$n pawns $p.", FALSE, ch, obj, 0, TO_ROOM);
+
+	GET_GOLD(ch) += cost;
+	PAWN_SHOP += cost;	/* keep track of all this money,
+				   make sure nothing goes out of control */ 
+	obj_from_char(obj);
+	if (obj == NULL) 
+	{
+	    send_to_char("As far as I am concerned, you are out..\n\r", ch);
+	    return TRUE;
+	}
+
+	extract_obj(obj);
+	break;
+    }
+    
+    return TRUE;
+}

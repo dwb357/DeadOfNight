@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:22 $
-*  $Revision: 1.32 $
+*  $Date: 1996/11/30 17:31:00 $
+*  $Revision: 1.33 $
 **************************************************************************/
 
 #include "config.h"
@@ -111,6 +111,7 @@ mob_proc_associations[] =
     MAKE_PROC(NewThalosMayor, interestIdle),
     MAKE_PROC(NudgeNudge, interestIdle),
     MAKE_PROC(paladin_guildmasters, interestGM),
+    MAKE_PROC(pawn_owner, interestCommand),
     MAKE_PROC(possession_mob, interestIdle | interestCombat),
     MAKE_PROC(psi_guildmasters, interestGM),
     MAKE_PROC(punching_bag, interestDamage),
