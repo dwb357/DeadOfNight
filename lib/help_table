@@ -5919,7 +5919,7 @@ affect dissipates.
 Type:    song
 Class:   bard
 Level:   17
-Syntax:  sing hi
+Syntax:  sing 'hi ho'
 Inst:    any
 
   This song provides a refreshing interlude to all those grouped with
