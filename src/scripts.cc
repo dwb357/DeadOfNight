@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/06/08 22:42:01 $
-*  $Revision: 1.9 $
+*  $Date: 1996/06/09 07:44:28 $
+*  $Revision: 1.10 $
 **************************************************************************/
 
 
@@ -32,6 +32,8 @@
 #include "find.h"
 #include "constants.h"
 #include "sblock.h"
+#include "actor.h"
+#include "ringlog.h"
 
 
 int eval_lhs_op_rhs(char *expr, char *result, game_data *go,
@@ -45,6 +47,8 @@ room_data *get_room(char *arg) { return NULL; }
 char_data *get_char_by_obj(obj_data *obj, char *arg) { return NULL; }
 char_data *get_char_by_room(room_data *room, char *arg) { return NULL; }
 
+int obj_data::cmd_interp(char *arg) { log(arg); return 1; }
+int room_data::cmd_interp(char *arg) { log(arg); return 1; }
 
 /* local structures */
 struct wait_event_t {
@@ -224,7 +228,7 @@ void stat_script(struct script_data *script, string_block *sb)
 	    sb->printf("    %15s:  %s\n\r", VAR_NAME(tv), VAR_VALUE(tv));
 
 	if (TRIG_WAIT(trg))
-	    sb->printf("Wait: %ld, Current line: %s\r\n",
+	    sb->printf("\n\rWait: %ld, Current line: %s\n\r",
 		    TRIG_WAIT(trg)->when - next_pulse(0),
 		    trg->curr_state ? ss_data(trg->curr_state->cmd) : "None!");
 	
@@ -1332,7 +1336,8 @@ int script_driver(game_data *go, struct script_data *script,
     static int depth = 0;
     int ret_val = 1;
     struct cmdlist_element *cl;
-    char cmd[MAX_INPUT_LENGTH], *p;
+    char cmd[MAX_INPUT_LENGTH], died[MAX_INPUT_LENGTH + 60], *p;
+
 
     if (depth > MAX_SCRIPT_DEPTH)
     {
@@ -1344,68 +1349,81 @@ int script_driver(game_data *go, struct script_data *script,
 
     if (mode == TRIG_NEW)
 	TRIG_DEPTH(trig) = 1;
-  
-    for (cl = (mode == TRIG_NEW) ? trig->cmdlist : trig->curr_state;
-	 cl && TRIG_DEPTH(trig); cl = cl->next)
+
+    sprintf(died, "actor: %s: died in script: %s\n",
+	    go->GetName(), SCRIPT_NAME(script));
+
+    BEGIN_ACTOR(go)
     {
-
-	for (p = ss_data(cl->cmd); *p && isspace(*p); p++);
-
-	if (*p == '*')
-	    continue;
-
-	else if (!strn_cmp(p, "if ", 3))
+	for (cl = (mode == TRIG_NEW) ? trig->cmdlist : trig->curr_state;
+	     cl && TRIG_DEPTH(trig); cl = cl->next)
 	{
-	    if (process_if(p + 3, go, script, trig))
-		TRIG_DEPTH(trig)++;
-	    else
-		cl = find_else_end(cl, go, script, trig);
-	}
-    
-	else if (!strn_cmp("elseif ", p, 7) ||
-		 !strn_cmp("else", p, 4))
-	{
-	    cl = find_end(cl);
-	    TRIG_DEPTH(trig)--;
-	}
-    
-	else if (!strn_cmp("end", p, 3)) 
-	    TRIG_DEPTH(trig)--;
-      
-	else
-	{
-      
-	    var_subst(go, script, trig, p, cmd);
 
-	    if (!strn_cmp(cmd, "eval ", 5))
-		process_eval(go, script, trig, cmd);
-      
-	    else if (!strn_cmp(cmd, "halt", 4))
-		break;
-      
-	    else if (!strn_cmp(cmd, "global ", 7))
-		process_global(script, trig, cmd);
-      
-	    else if (!strn_cmp(cmd, "return ", 7))
-		ret_val = process_return(script, cmd);
-      
-	    else if (!strn_cmp(cmd, "set ", 4))
-		process_set(script, trig, cmd);
-      
-	    else if (!strn_cmp(cmd, "unset ", 6))
-		process_unset(script, trig, cmd);
-      
-	    else if (!strn_cmp(cmd, "wait ", 5))
+	    for (p = ss_data(cl->cmd); *p && isspace(*p); p++);
+
+	    if (*p == '*')
+		continue;
+
+	    else if (!strn_cmp(p, "if ", 3))
 	    {
-		process_wait(go, script, trig, cmd, cl);
-		depth--;
-		return ret_val;
+		if (process_if(p + 3, go, script, trig))
+		    TRIG_DEPTH(trig)++;
+		else
+		    cl = find_else_end(cl, go, script, trig);
 	    }
+    
+	    else if (!strn_cmp("elseif ", p, 7) ||
+		     !strn_cmp("else", p, 4))
+	    {
+		cl = find_end(cl);
+		TRIG_DEPTH(trig)--;
+	    }
+    
+	    else if (!strn_cmp("end", p, 3)) 
+		TRIG_DEPTH(trig)--;
       
-	    else if (!go->cmd_interp(cmd))
-		script_log(script, "Unknown script command %s", cmd);
+	    else
+	    {
+      
+		var_subst(go, script, trig, p, cmd);
+
+		if (!strn_cmp(cmd, "eval ", 5))
+		    process_eval(go, script, trig, cmd);
+      
+		else if (!strn_cmp(cmd, "halt", 4))
+		    break;
+      
+		else if (!strn_cmp(cmd, "global ", 7))
+		    process_global(script, trig, cmd);
+      
+		else if (!strn_cmp(cmd, "return ", 7))
+		    ret_val = process_return(script, cmd);
+      
+		else if (!strn_cmp(cmd, "set ", 4))
+		    process_set(script, trig, cmd);
+      
+		else if (!strn_cmp(cmd, "unset ", 6))
+		    process_unset(script, trig, cmd);
+      
+		else if (!strn_cmp(cmd, "wait ", 5))
+		{
+		    process_wait(go, script, trig, cmd, cl);
+		    depth--;
+		    return ret_val;
+		}
+      
+		else if (!go->cmd_interp(cmd))
+		    script_log(script, "Unknown script command %s", cmd);
+	    }
 	}
     }
+    ACTOR_FAILED
+    {
+	ring_log(0, died);
+	depth--;
+	return 1;
+    }
+    END_ACTOR;
 
     free_var_list(TRIG_VARS(trig));
     TRIG_VARS(trig) = NULL;

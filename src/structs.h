@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: egreen $
-*  $Date: 1996/06/07 03:08:57 $
-*  $Revision: 1.45 $
+*  $Date: 1996/06/08 22:42:02 $
+*  $Revision: 1.46 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -89,6 +89,7 @@ public:
 
     virtual int cmd_interp(char *arg) { return 0; };
     virtual byte type(void) = 0;
+    virtual char *GetName(void) = 0;
 };
 
 
@@ -117,7 +118,9 @@ public:
     obj_data(obj_data *obj);
     ~obj_data(void);
 
+    virtual int cmd_interp(char *arg);
     byte type(void) { return DATATYPE_OBJ; };
+    char *GetName(void) { return ss_data(name); };
     
     OBJECT myIdent;		// unique identifier
     dword item_number;		/* Where in data-base               */
@@ -144,16 +147,16 @@ public:
     sstring_t* short_description; /* when worn/carry/in cont.         */
     sstring_t* action_description; /* What to write when used          */
     struct extra_descr_data *ex_description; /* extra descriptions     */
-    struct char_data *carried_by;     /* Carried by :NULL in room/conta   */
-    struct char_data *equipped_by;     /* equipped by :NULL in room/conta  */
+    char_data *carried_by;	/* Carried by :NULL in room/conta   */
+    char_data *equipped_by;     /* equipped by :NULL in room/conta  */
     
-    struct obj_data *in_obj;	/* In what object NULL when none    */
-    struct obj_data *contains;	/* Contains objects                 */
+    obj_data *in_obj;		/* In what object NULL when none    */
+    obj_data *contains;		/* Contains objects                 */
     
-    struct obj_data *next_content; /* For 'contains' lists             */
+    obj_data*  next_content;	/* For 'contains' lists             */
     sstring_t* char_name;
-    event_t*	corpse_timer;
-    event_t*	sound_timer;
+    event_t*   corpse_timer;
+    event_t*   sound_timer;
 
     SpecialProc*	specials;
 
@@ -186,7 +189,9 @@ public:
     room_data(void);
     ~room_data(void);
 
+    virtual int cmd_interp(char *arg);
     byte type(void) { return DATATYPE_ROOM; };
+    char *GetName(void) { return name; };
     
     dword number;               /* Rooms number                       */
     word zone;			/* Room zone (for resetting)          */
@@ -215,12 +220,12 @@ public:
 
     SpecialProc* specials;	// special proc list
 
-    struct obj_data *contents;	/* List of items in room              */
-    struct char_data *people;	/* List of NPC / PC in room           */
+    obj_data *contents;		/* List of items in room              */
+    char_data *people;		/* List of NPC / PC in room           */
     int mob_count;		/* how many in room		       */
     int pcs_in_room;
     
-    struct char_data *lurkers;	// list of mobs that will be back in the
+    char_data *lurkers;		// list of mobs that will be back in the
 				// room come nightfall
     mob_death* deaths;		// record of who's died here lately
 };
@@ -261,7 +266,7 @@ struct affected_type
     int mana_cost;		/* cost per tick to maintain */
     int save_bonus;		/* some affects get a periodic save */
     CHARACTER	caster;		/* payer of said mana... */
-    struct char_data* holder;	/* who the affect is on */
+    char_data* holder;		/* who the affect is on */
     
     struct affected_type *next;
     
@@ -270,7 +275,7 @@ struct affected_type
 
 struct follow_type
 {
-    struct char_data *follower;
+    char_data *follower;
     struct follow_type *next;
 };
 
@@ -292,6 +297,7 @@ public:
 
     virtual int cmd_interp(char *arg);
     byte type(void) { return DATATYPE_CHAR; };
+    char *GetName(void) { return ss_data(name); };
     
     CHARACTER		myIdent;
     
@@ -394,10 +400,10 @@ public:
     CHARACTER	fighting;	/* Opponent                             */
     CHARACTER	hunting;	/* Hunting person..                     */
     
-    struct char_data*	binding; /* binding shapeshifter */
-    struct char_data*	binded_by; /* bound */
-    struct char_data*	ridden_by;
-    struct char_data*	mounted_on;
+    char_data*	binding;	/* binding shapeshifter */
+    char_data*	binded_by;	/* bound */
+    char_data*	ridden_by;
+    char_data*	mounted_on;
 
     uqword god_cmds;		/* Bitvector of god commands               */
     
@@ -416,17 +422,17 @@ public:
     struct char_skill_data *skills; /* Skills                     */
     
     struct affected_type *affected; /* affected by what spells    */
-    struct obj_data *equipment[MAX_WEAR]; /* Equipment array            */
+    obj_data *equipment[MAX_WEAR]; /* Equipment array            */
     
-    struct obj_data *carrying;	/* Head of list               */
+    obj_data *carrying;		/* Head of list               */
     struct descriptor_data *desc; /* NULL for mobiles           */
-    struct char_data* orig;	  /* Special for polymorph      */
-    struct char_data* curr;
+    char_data* orig;		/* Special for polymorph      */
+    char_data* curr;
     
-    struct char_data *next_in_room; /* For room->people - list      */
+    char_data *next_in_room;	/* For room->people - list      */
     
     struct follow_type *followers; /* List of chars followers    */
-    struct char_data *master;	   /* Who is char following?     */
+    char_data *master;		/* Who is char following?     */
     
     dword rent_cost;		/* cost of last offer... */
     
@@ -500,9 +506,9 @@ struct txt_q
 
 struct snoop_data
 {
-    struct char_data *snooping;	
+    char_data *snooping;	
     /* Who is this char snooping */
-    struct char_data *snoop_by;
+    char_data *snoop_by;
     /* And who is snooping on this char */
 };
 
@@ -528,7 +534,7 @@ struct descriptor_data
     char last_input[MAX_INPUT_LENGTH]; /* the last input         */
     struct txt_q output;	       /* q of strings to send       */
     struct txt_q input;		       /* q of unprocessed input     */
-    struct char_data *character;       /* linked to char             */
+    char_data *character;       /* linked to char             */
     struct snoop_data snoop;	       /* to snoop people.	    */
     int pwd_attempt;
     int auth_state;		// how authorized are they
@@ -612,12 +618,12 @@ struct stat_cap_type
 
 /************************************************************/
 
-typedef void (*breath_func)(byte level, struct char_data *ch, char *arg,
-			    int type, struct char_data *tar,
-			    struct obj_data *tar_o);
-			    struct breaths {
-				breath_func	func;
-				int mana_cost;
-			    };
+typedef void (*breath_func)(byte level, char_data *ch, char *arg,
+			    int type, char_data *tar, obj_data *tar_o);
+
+struct breaths {
+    breath_func	func;
+    int mana_cost;
+};
 
 #endif

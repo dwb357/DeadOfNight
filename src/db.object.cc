@@ -1,7 +1,7 @@
 /*
 *  $Author: egreen $
-*  $Date: 1996/05/22 05:34:32 $
-*  $Revision: 1.27 $
+*  $Date: 1996/05/28 03:20:33 $
+*  $Revision: 1.28 $
 */
 
 #include "config.h"
@@ -40,6 +40,7 @@
 #include "sound.h"
 #include "util_mem.h"
 #include "utils.h"
+#include "actor.h"
 
 /* globals */
 struct index_data *obj_index;	/* index table for object file     */
@@ -490,6 +491,8 @@ void extract_obj(struct obj_data *obj)
     /* leaves nothing ! */
   
     delete obj;
+
+    actor_died(obj);
 }
 
 struct obj_data *create_money( int amount )

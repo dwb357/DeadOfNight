@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/06/08 22:42:00 $
-*  $Revision: 1.7 $
+*  $Date: 1996/06/09 07:44:28 $
+*  $Revision: 1.8 $
 **************************************************************************/
 
 #include "config.h"
@@ -49,9 +49,9 @@ struct trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc);
 
 
 struct trig_type_table trig_types[] = {
-    { "command"	, 0, 0 },
+    { "command"	, 0, 1 },
     { "create"	, 0, 0 },
-    { "delete"	, 0, 0 },
+    { ""	, 0, 0 },
     { "enter"	, 0, 0 },
     { "left"	, 0, 0 },
     { "huh"	, 0, 1 },
