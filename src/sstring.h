@@ -5,8 +5,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/03 00:31:41 $
-*  $Revision: 1.19 $
+*  $Date: 2002/11/12 11:18:16 $
+*  $Revision: 1.19.2.1 $
  */
 
 #include "system.h"
@@ -37,6 +37,10 @@ public:
     sstring_t& operator=(const sstring_t& src);
     sstring_t& operator=(const XMLCh* src);
     sstring_t& operator=(const string& src);
+
+    bool	endsWith(const char* src) {
+	return rfind(src) == (size() - strlen(src));
+    }
 
     operator const char*(void) const {
 	return c_str();

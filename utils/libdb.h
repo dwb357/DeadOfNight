@@ -12,6 +12,8 @@ void			db_boot_spells(void);
 struct char_data*	db_load_player(const char* name);
 PlayerDir*		db_open_players(void);
 
+#define	DBARGS		"L:d:fo:m:w:z:"
+
 extern std::string	lib_dir;
 extern std::string	player_dir;
 extern std::string	obj_file;

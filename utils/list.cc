@@ -88,7 +88,7 @@ int main(int argc, char **argv)
     extern int optind;
     extern char* optarg;
     
-    while((opt = getopt(argc, argv, "d:f?claxhrvepmC:gb")) != EOF)
+    while((opt = getopt(argc, argv, DBARGS "claxhrvepmC:gb")) != EOF)
     {
 	switch(opt)
 	{

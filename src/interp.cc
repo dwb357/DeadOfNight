@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/12 11:16:13 $
-*  $Revision: 1.123.2.1 $
+*  $Date: 2002/11/12 21:06:07 $
+*  $Revision: 1.123.2.2 $
 */
 
 #include "system.h"
@@ -859,7 +859,8 @@ void enter_game(descriptor_data* d, int to_room) {
     }
 
     /* save to make sure everything's still consistent */
-    SaveChar(NULL, ch, AUTO_RENT, true);
+    OfferChar(ch, AUTO_RENT);
+    SaveChar(ch, AUTO_RENT);
 
     char_to_world(ch);
 

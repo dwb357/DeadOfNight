@@ -49,7 +49,7 @@ int main(int argc, char**argv)
     extern char* optarg;
     int opt;
 
-    while((opt = getopt(argc, argv, "d:p:")) != EOF)
+    while((opt = getopt(argc, argv, DBARGS "d:p:")) != EOF)
     {
 	switch(opt)
 	{

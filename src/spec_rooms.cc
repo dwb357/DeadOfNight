@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/10 01:29:57 $
-*  $Revision: 1.92 $
+*  $Author: dwb $
+*  $Date: 2002/11/12 11:18:12 $
+*  $Revision: 1.92.2.1 $
 */
 #include "system.h"
 
@@ -407,7 +407,8 @@ bool bank (room_data* rp, char_data *ch,
             GET_GOLD(ch) = GET_GOLD(ch) - money;
             GET_BANK(ch) = GET_BANK(ch) + money;
             print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
-            SaveChar(NULL, ch, ch->in_room, false);
+	    OfferChar(ch, AUTO_RENT);
+            SaveChar(ch, AUTO_RENT);
             return true;
         }
         /*withdraw*/

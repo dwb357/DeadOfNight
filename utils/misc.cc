@@ -14,6 +14,8 @@
 
 #include <string>
 
+#include <xercesc/util/PlatformUtils.hpp>
+
 std::string	lib_dir;
 std::string	player_dir;
 std::string	obj_file;
@@ -28,7 +30,7 @@ int db_arg(int opt)
     
     switch(opt)
     {
-    case 'l':	lib_dir = optarg;		break;
+    case 'L':	lib_dir = optarg;		break;
     case 'd':	player_dir = optarg;		break;
     case 'f':	by_file = true;			break;
     case 'o':	obj_file = optarg;		break;
@@ -49,6 +51,18 @@ void db_init(void)
     if(inited)
 	return;
     
+    try
+    {
+	XMLPlatformUtils::Initialize();
+    }
+    catch (const XMLException& toCatch)
+    {
+	char* message = XMLString::transcode(toCatch.getMessage());
+	fprintf(stderr, "Error during XML initialization: %s\n", message);
+	delete [] message;
+	return;
+    }
+ 	
     if(lib_dir == "")
     {
 	char*	dir = getenv("DIKULIB");
@@ -61,6 +75,8 @@ void db_init(void)
     db_path(obj_file, lib_dir, OBJ_FILE);
     db_path(wld_file, lib_dir, WORLD_FILE);
     db_path(zon_file, lib_dir, ZONE_FILE);
+
+    SetPlayerDatabase(player_dir);
 
     inited = 1;
 }
@@ -104,45 +120,22 @@ void db_boot_mobiles(void)
 struct char_data* db_load_player(const char* name)
 {
     std::string		path(name);
-    FILE		*fp;
     struct char_data*	ch;
-    
-    db_init();
     
     db_boot_objects();
 
-    if(!by_file)
-    {
-	path = player_dir;
-	path += '/';
-	path += name[0];
-	path += '/';
-	path += name;
-    }
+    if(by_file)
+	ch = LoadChar(name, path);
+    else
+	ch = LoadChar(name);
 
-    if(!(fp = fopen(path.c_str(), "r")))
-    {
-	perror(name);
-	return NULL;
-    }
-
-    ch = new char_data;
-    SpaceForSkills(ch);
-
-    if(read_player(ch, fp))
-    {
-	fprintf(stderr, "Error reading %s\n", path.c_str());
-	fclose(fp);
-	delete ch;
-	return NULL;
-    }
-    
     return ch;
 }
 
 PlayerDir* db_open_players(void)
 {
-    db_init();
+    db_boot_objects();
+
     return OpenPlayers(player_dir.c_str());
 }
 

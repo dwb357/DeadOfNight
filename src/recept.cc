@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/11/12 21:04:39 $
-*  $Revision: 1.85.2.3 $
+*  $Date: 2002/11/12 21:11:11 $
+*  $Revision: 1.85.2.4 $
 */
 
 #include "system.h"
@@ -40,12 +40,6 @@
 #include "periodic.h"
 #include "CGuild.h"
 
-#include <xercesc/dom/DOMDocument.hpp>
-#include <xercesc/dom/DOMElement.hpp>
-
-#include "XMLFile.h"
-#include "XMLUtils.h"
-
 /*
  * auto and default rent rates
  */
@@ -61,205 +55,6 @@ rent_info_t default_rent_info = { DEFAULT_RENT_NORMAL, DEFAULT_RENT_LIMITED };
 
 static void drop_unrented_obj(char_data* ch, obj_data* obj);
 static void drop_unrented_obj(char_data* ch, GDLIST& list);
-
-int SaveChar(char_data* recep, char_data* ch,
-             int in_room, int get_offer) {
-    int status = 0;
-    char_data*	rch;
-    obj_data* was_equip[MAX_WEAR];
-    int	i;
-    char file[256], new_file[256], bak_file[256];
-#ifdef NUKE_OLD_PFILES
-    char old_file[256];
-#endif
-    char *name;
-    int hit, mana, move, old_room;
-
-    if(!IS_PC(ch))
-        return 1;
-
-    rch = real_character(ch);
-    hit = GET_HIT(ch);
-    mana = GET_MANA(ch);
-    move = GET_MOVE(ch);
-    old_room = ch->in_room;
-
-    if(get_offer) {
-        obj_cost cost;
-
-        OfferChar(recep, ch, &cost, in_room);
-    }
-
-    if(rch != ch) {
-        for(i = 1 ; i < MAX_WEAR ; ++i)
-            was_equip[i] = FindObject(ch->equipment[i]);
-
-        SwitchStuff(ch, rch);
-
-        rch->desc = ch->desc;
-    }
-
-    name = lower(GET_IDENT(rch));
-    snprintf(file, sizeof(file), "players.d/%c/%s.xml", *name, name);
-    snprintf(new_file, sizeof(new_file), "players.d/%c/%s.tmp", *name, name);
-    snprintf(bak_file, sizeof(bak_file), "players.d/%c/%s.bak", *name, name);
-
-#ifdef NUKE_OLD_PFILES
-    snprintf(old_file, sizeof(old_file), "players.d/%c/%s", *name, name);
-#endif
-
-    errno = 0;
-
-    try
-    {
-	XMLFile	writer;
-	DOMDocument*document = writer.createDocument("player",
-						     "-//dead.greenwing.com//Area File 1.0//EN",
-						     "DeadOfNight.dtd");
-	
-	ch->in_room = in_room;
-
-	DOMElement*	docElt = document->getDocumentElement();
-	document->removeChild(docElt);
-
-	DOMElement*	element = rch->buildDOM(document);
-	document->appendChild(element);
-
-	if(!writer.write(new_file))
-	{
-	    print_log("%s", writer.GetError().c_str());
-	    throw -1;
-	}
-
-	if(!access(bak_file, F_OK) && unlink(bak_file)) 
-	{
-	    print_log("%s: Can't unlink %s", strerror(errno), bak_file);
-	    throw -1;
-	}
-
-	if(!access(file, F_OK) && rename(file, bak_file)) 
-	{
-	    print_log("%s: Can't rename(%s,%s)",
-		      strerror(errno), file, bak_file);
-	    throw -1;
-	}
-
-	if(rename(new_file, file)) 
-	{
-	    print_log("%s: Can't rename(%s, %s)",
-		      strerror(errno), new_file, file);
-	    throw -1;
-	}
-
-	if(!access(bak_file, F_OK) && unlink(bak_file)) 
-	{
-	    print_log("%s: Can't unlink(%s) after save",
-		      strerror(errno), bak_file);
-	}
-
-#ifdef NUKE_OLD_PFILES
-	if(!access(old_file, F_OK) && unlink(old_file))
-	{
-	    print_log("%s: Can't unlink(%s) after save",
-		      strerror(errno), bak_file);
-	}
-#endif
-    }
-    catch(...)
-    {
-	status = -1;
-    }
-
-    ch->in_room = old_room;
-
-    if(rch != ch) {
-        SwitchStuff(rch, ch);
-        rch->desc = 0;
-
-        for(i = 1 ; i < MAX_WEAR ; ++i) {
-            if(was_equip[i]) {
-                obj_from_char(was_equip[i]);
-                raw_equip(ch, was_equip[i], i);
-            }
-        }
-    }
-
-    ch->hit = hit;
-    ch->move = move;
-    ch->mana = mana;
-
-    return status;
-}
-
-static char_data* OldLoadChar(const char* file, const char* name) 
-{
-    FILE*	fp;
-    bool	good = true;
-    char_data*	ch = NULL;
-
-    if(!(fp = fopen(file, "r")))
-        return NULL;
-
-    setvbuf(fp, 0, _IOFBF, 8192);
-
-    ch = new char_data;
-
-    if(ch->skills.empty())
-        SpaceForSkills(ch);
-
-    good = 0 == read_player(ch, fp);
-
-    fclose(fp);
-
-    if(!good)
-    {
-        print_log("%s: Error reading char %s", strerror(errno), name);
-	delete ch;
-	return NULL;
-    }
-
-    return ch;
-}
-
-static char_data* NewLoadChar(const char* file, const char* name)
-{
-    XMLFile		parser;
-
-    DOMDocument*	doc = parser.parse(file, "player");
-    if(NULL == doc)
-    {
-	print_log("%s: %s", file, parser.GetError().c_str());
-	return NULL;
-    }
-
-    DOMElement*		elt = doc->getDocumentElement();
-	
-    char_data*		ch = new char_data(elt);
-
-    return ch;
-}
-
-char_data* LoadChar(const char* name)
-{
-    char	file[256];
-    char*	ln = lower(name);
-    char_data*	ch = NULL;
-
-    snprintf(file, sizeof(file), "players.d/%c/%s.xml", *ln, ln);
-    if(0 == access(file, R_OK))
-	ch = NewLoadChar(file, name);
-    else
-    {
-	snprintf(file, sizeof(file), "players.d/%c/%s", *ln, ln);
-	if(0 == access(file, R_OK))
-	    ch = OldLoadChar(file, name);
-    }
-
-    if(ch && !IS_NPC(ch))
-        add_char_to_hero_list(ch);
-
-    return ch;
-}
 
 void add_obj_cost(char_data *ch, char_data *re,
                   obj_data *obj, obj_cost *cost,
@@ -314,17 +109,26 @@ void add_obj_cost(char_data *ch, char_data *re,
     }
 }
 
-void OfferChar(char_data* recep, char_data* ch,
-              obj_cost* cost, int room, rent_info_t* ri) {
+void OfferChar(char_data* ch,
+	       int room,
+	       char_data* recep, 
+	       obj_cost* cost,
+	       rent_info_t* ri)
+{
     char buf[256];
     int i;
     obj_data* item;
+    obj_cost def_cost;
+
+    if(NULL == cost)
+	cost = &def_cost;
 
     cost->total_cost = 0;
     cost->no_carried = 0;
     cost->lims = 0;
 
-    if(!ri) {
+    if(NULL == ri)
+    {
         switch(room) {
         case AUTO_RENT:
             ri = &auto_rent_info;
@@ -433,7 +237,7 @@ public:
 
         // figure out how much it'll be
         rent_info_t	mRate = { mNormal, mLimited };
-        OfferChar(NULL, ch, &cost, targ->number, &mRate);
+        OfferChar(ch, targ->number, NULL, &cost, &mRate);
 
         if (cost.no_carried > mLimit) {
             print_ch(ch, "You can only store %d items but have %d items.",
@@ -467,7 +271,7 @@ public:
         if(!IS_GOD(ch))
             ch->hometown = ch->in_room;
 
-        if(SaveChar(NULL, ch, ch->in_room, false))
+        if(SaveChar(ch, ch->in_room))
             return true;
 
         connected--;
@@ -669,7 +473,7 @@ public:
             // figure out how much it'll be
             {
                 rent_info_t	mRate = { mNormal, mLimited };
-                OfferChar(targ, ch, &cost, ch->in_room, &mRate);
+                OfferChar(ch, ch->in_room, targ, &cost, &mRate);
             }
 
             everything = GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0);
@@ -702,7 +506,7 @@ public:
             if(!IS_GOD(ch))
                 ch->hometown = ch->in_room;
 
-            if(SaveChar(targ, ch, ch->in_room, false))
+            if(SaveChar(ch, ch->in_room))
                 return true;
 
             connected--;
@@ -727,7 +531,7 @@ public:
 
             {
                 rent_info_t	mRate = { mNormal, mLimited };
-                OfferChar(targ, ch, &cost, ch->in_room, &mRate);
+                OfferChar(ch, ch->in_room, targ, &cost, &mRate);
             }
 
             cost.total_cost *= LONG_TERM_MULT;
@@ -763,7 +567,7 @@ public:
             if(!IS_GOD(ch))
                 ch->hometown = ch->in_room;
 
-            if(SaveChar(targ, ch, ch->in_room, false))
+            if(SaveChar(ch, ch->in_room))
                 return true;
 
             connected--;
@@ -781,7 +585,7 @@ public:
 
         case 93: {
                 rent_info_t	mRate = { mNormal, mLimited };
-                OfferChar(targ, ch, &cost, ch->in_room, &mRate);
+                OfferChar(ch, ch->in_room, targ, &cost, &mRate);
             }
             act("$N gives $n an offer.", false, ch, 0, targ, TO_ROOM);
             break;

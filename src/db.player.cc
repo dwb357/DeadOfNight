@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/11 09:53:18 $
-*  $Revision: 1.159.2.1 $
+*  $Date: 2002/11/12 11:16:09 $
+*  $Revision: 1.159.2.2 $
  */
 
 
@@ -44,6 +44,13 @@
 #include "sblock.h"
 #include "comm.h"
 #include "CGuild.h"
+#include "recept.h"
+#include "XMLFile.h"
+#include "XMLUtils.h"
+#include "magicutils.h"
+
+#include <xercesc/dom/DOMDocument.hpp>
+#include <xercesc/dom/DOMElement.hpp>
 
 const int PLAYER_VERSION	= 25;
 
@@ -414,19 +421,19 @@ int getabilities(char_ability_data* abil, FILE* fp) {
     return ret;
 }
 
-int putskills(vector<char_skill_data>& p, FILE* fp) {
+int putskills(vector<word>& p, FILE* fp) {
     word	i, cnt = 0;
 
     if(!p.empty())
         for(i = 0 ; i < MAX_SKILLS ; ++i)
-            if(p[i].learned || p[i].recognize)
+            if(p[i])
                 cnt = i + 1;
 
     if(putword(cnt, fp))
         return 1;
 
     for(i = 0 ; i < cnt ; ++i) {
-        word	data = (p[i].learned << 1) | p[i].recognize;
+        word	data = (p[i] << 1);
         if(putword(data, fp))
             return 1;
     }
@@ -445,11 +452,11 @@ int getskills(char_data* ch, FILE* fp) {
         word tmp;
         if(getword(&tmp, fp))
             return 1;
-	SET_SKILL(ch, i, tmp >> 1, tmp & 1);
+	SET_SKILL(ch, i, tmp >> 1);
     }
 
     while(i++ < MAX_SKILLS)
-	SET_SKILL(ch, i, 0, false);
+	SET_SKILL(ch, i, 0);
 
     if(spell_count > 0 && !IS_GOD(ch)) {
         for(i = 0; i < MAX_SKILLS ; ++i) {
@@ -1168,10 +1175,6 @@ char_data* ReadPlayer(PlayerDir* pd) {
 #else
     dirent*	dir;
 #endif
-    FILE*		fp;
-    char		buf[256];
-    int			status;
-    char*		p;
 
     do {
         while(!pd->dirfd && (pd->subdir < 'z'))
@@ -1186,43 +1189,41 @@ char_data* ReadPlayer(PlayerDir* pd) {
             continue;
         }
 
-        if(!strcmp(dir->d_name, ".") || !strcmp(dir->d_name, ".."))
+	if(dir->d_name[0] == '.')
             continue;
 
-        if((p = strrchr(dir->d_name, '.')) && !strcmp(p, ".bak"))
-            continue;
+	sstring_t	file(pd->dirName);
+	file += '/';
+	file += pd->subdir;
+	file += '/';
+	file += dir->d_name;
 
-        snprintf(buf, sizeof(buf), "%s/%c/%s", (const char*) pd->dirName, pd->subdir, dir->d_name);
+	if(file.endsWith(".bak") ||
+	   file.endsWith(".tmp") ||
+	   file.endsWith(".dtd") ||
+	   file.endsWith("~"))
+	    continue;
 
-        if(!(fp = fopen(buf, "r"))) {
-            perror(buf);
-            continue;
-        }
+	sstring_t	name(dir->d_name);
 
-        setvbuf(fp, 0, _IOFBF, 8196);
+	if(file.endsWith(".xml"))
+	{
+	    // strip .xml extension from character name
+	    name.replace(name.size() - 4, 4, "");
+	}
+	else
+	{
+	    sstring_t	xml(file);
+	    xml += ".xml";
 
-        ch = new char_data;
-        SpaceForSkills(ch);
+	    // if there's a .xml file, skip the old file
+	    if(!access(xml, F_OK))
+		continue;
+	}
 
-        status = read_player(ch, fp);
+	ch = LoadChar(name, file);
+
         char_to_world(ch);
-        fclose(fp);
-
-        if((status == 8) || (status == 15)) {
-            print_log("%s: is not a player file", buf);
-            extract_char(ch);
-            fclose(fp);
-            continue;
-        } else if(status) {
-            print_log("%s: error %d parsing player file", buf, status);
-            extract_char(ch);
-            continue;
-        } else if(str_cmp(GET_IDENT(ch), dir->d_name)) {
-            print_log("%s: file contains wrong player (%s)", buf,
-                      GET_IDENT(ch).c_str());
-            extract_char(ch);
-            continue;
-        }
 
         return ch;
     } while (1);
@@ -1835,4 +1836,223 @@ void set_descriptor(char_data* ch, descriptor_data* desc) {
     }
     else
         ch->desc = 0;
+}
+
+static sstring_t	gPlayerDatabase("players.d/");
+
+void SetPlayerDatabase(const sstring_t& dir)
+{
+    gPlayerDatabase = dir;
+    if(!gPlayerDatabase.endsWith("/"))
+	gPlayerDatabase += '/';
+}
+
+int SaveChar(char_data* ch, int in_room) 
+{
+    int status = 0;
+    char_data*	rch;
+    obj_data* was_equip[MAX_WEAR];
+    int	i;
+    char file[256], new_file[256], bak_file[256];
+#ifdef NUKE_OLD_PFILES
+    char old_file[256];
+#endif
+    char *name;
+    int hit, mana, move, old_room;
+
+    if(!IS_PC(ch))
+        return 1;
+
+    rch = real_character(ch);
+    hit = GET_HIT(ch);
+    mana = GET_MANA(ch);
+    move = GET_MOVE(ch);
+    old_room = ch->in_room;
+
+    if(rch != ch) 
+    {
+        for(i = 1 ; i < MAX_WEAR ; ++i)
+            was_equip[i] = FindObject(ch->equipment[i]);
+
+        SwitchStuff(ch, rch);
+
+        rch->desc = ch->desc;
+    }
+
+    name = lower(GET_IDENT(rch));
+    snprintf(file, sizeof(file), "%s%c/%s.xml", 
+	     gPlayerDatabase.c_str(), *name, name);
+    snprintf(new_file, sizeof(new_file), "%s%c/%s.tmp",
+	     gPlayerDatabase.c_str(), *name, name);
+    snprintf(bak_file, sizeof(bak_file), "%s%c/%s.bak",
+	     gPlayerDatabase.c_str(), *name, name);
+
+#ifdef NUKE_OLD_PFILES
+    snprintf(old_file, sizeof(old_file), "%s%c/%s",
+	     gPlayerDatabase.c_str(), *name, name);
+#endif
+
+    errno = 0;
+
+    try
+    {
+	XMLFile	writer;
+	DOMDocument*document = writer.createDocument("player",
+						     "-//dead.greenwing.com//Area File 1.0//EN",
+						     "DeadOfNight.dtd");
+	
+	ch->in_room = in_room;
+
+	DOMElement*	docElt = document->getDocumentElement();
+	document->removeChild(docElt);
+
+	DOMElement*	element = rch->buildDOM(document);
+	document->appendChild(element);
+
+	if(!writer.write(new_file))
+	{
+	    print_log("%s", writer.GetError().c_str());
+	    throw -1;
+	}
+
+	if(!access(bak_file, F_OK) && unlink(bak_file)) 
+	{
+	    print_log("%s: Can't unlink %s", strerror(errno), bak_file);
+	    throw -1;
+	}
+
+	if(!access(file, F_OK) && rename(file, bak_file)) 
+	{
+	    print_log("%s: Can't rename(%s,%s)",
+		      strerror(errno), file, bak_file);
+	    throw -1;
+	}
+
+	if(rename(new_file, file)) 
+	{
+	    print_log("%s: Can't rename(%s, %s)",
+		      strerror(errno), new_file, file);
+	    throw -1;
+	}
+
+	if(!access(bak_file, F_OK) && unlink(bak_file)) 
+	{
+	    print_log("%s: Can't unlink(%s) after save",
+		      strerror(errno), bak_file);
+	}
+
+#ifdef NUKE_OLD_PFILES
+	if(!access(old_file, F_OK) && unlink(old_file))
+	{
+	    print_log("%s: Can't unlink(%s) after save",
+		      strerror(errno), bak_file);
+	}
+#endif
+    }
+    catch(...)
+    {
+	status = -1;
+    }
+
+    ch->in_room = old_room;
+
+    if(rch != ch) {
+        SwitchStuff(rch, ch);
+        rch->desc = 0;
+
+        for(i = 1 ; i < MAX_WEAR ; ++i) {
+            if(was_equip[i]) {
+                obj_from_char(was_equip[i]);
+                raw_equip(ch, was_equip[i], i);
+            }
+        }
+    }
+
+    ch->hit = hit;
+    ch->move = move;
+    ch->mana = mana;
+
+    return status;
+}
+
+static char_data* OldLoadChar(const char* file, const char* name) 
+{
+    FILE*	fp;
+    bool	good = true;
+    char_data*	ch = NULL;
+
+    if(!(fp = fopen(file, "r")))
+        return NULL;
+
+    setvbuf(fp, 0, _IOFBF, 8192);
+
+    ch = new char_data;
+
+    if(ch->skills.empty())
+        SpaceForSkills(ch);
+
+    good = 0 == read_player(ch, fp);
+
+    fclose(fp);
+
+    if(!good)
+    {
+        print_log("%s: Error reading char %s", strerror(errno), name);
+	delete ch;
+	return NULL;
+    }
+
+    return ch;
+}
+
+static char_data* NewLoadChar(const char* file, const char* name)
+{
+    XMLFile		parser;
+
+    DOMDocument*	doc = parser.parse(file, "player");
+    if(NULL == doc)
+    {
+	print_log("%s: %s", file, parser.GetError().c_str());
+	return NULL;
+    }
+
+    DOMElement*		elt = doc->getDocumentElement();
+    if(NULL == elt)
+    {
+	print_log("%s: %s", file, "No document element");
+	return NULL;
+    }
+
+    char_data*		ch = new char_data(elt);
+
+    return ch;
+}
+
+char_data* LoadChar(sstring_t name, sstring_t file)
+{
+    char_data*	ch;
+
+    name.make_lower();
+
+    if(file == "")
+    {
+	file = gPlayerDatabase;
+	file += *name;
+	file += '/';
+	file += name;
+	file += ".xml";
+	
+	if(access(file, R_OK))
+	    file.replace(file.size() - 4, 4, "");
+    }
+
+    if(file.endsWith(".xml"))
+	ch = NewLoadChar(file, name);
+    else
+	ch = OldLoadChar(file, name);
+
+    if(ch && !IS_NPC(ch))
+        add_char_to_hero_list(ch);
+
+    return ch;
 }

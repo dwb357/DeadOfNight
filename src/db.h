@@ -8,9 +8,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/10 09:59:28 $
-*  $Revision: 1.69 $
+*  $Author: dwb $
+*  $Date: 2002/11/12 11:16:03 $
+*  $Revision: 1.69.2.1 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -427,5 +427,9 @@ dword index_table<T>::lookup(const char* name) {
 
 void SetObjectLevel(obj_data* obj, int level);
 int GetObjectLevel(const obj_data* obj);
+
+void SetPlayerDatabase(const sstring_t& dir);
+char_data* LoadChar(sstring_t name, sstring_t file = "");
+int SaveChar(char_data* ch, int in_room);
 
 #endif

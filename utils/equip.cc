@@ -36,11 +36,11 @@ int main(int argc, char** argv)
     extern int optind;
     extern char* optarg;
     
-    while((opt = getopt(argc, argv, "l:d:o:fLF:")) != EOF)
+    while((opt = getopt(argc, argv, DBARGS "lF:")) != EOF)
     {
 	switch(opt)
 	{
-	case 'L':
+	case 'l':
 	    show_loader = !show_loader;
 	    break;
 	    

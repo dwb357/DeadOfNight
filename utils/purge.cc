@@ -18,8 +18,8 @@
 #include "libdb.h"
 #include "multiclass.h"
 
-char* script = "purge.list";
-char* backup_dir = NULL;
+string script("purge.list");
+string backup_dir;
 
 FILE* sfp;
 
@@ -47,7 +47,7 @@ int main(int argc, char **argv)
     time_t now;
     struct tm* tm;
     
-    while((opt = getopt(argc, argv, "l:d:b:s:?")) != EOF)
+    while((opt = getopt(argc, argv, DBARGS "b:s:")) != EOF)
     {
 	switch(opt)
 	{
@@ -71,23 +71,23 @@ int main(int argc, char **argv)
 
     db_init();
     
-    if(!backup_dir)
+    if(backup_dir == "")
     {
-	static char buf[256];
-	sprintf(backup_dir = buf, "%s/back", player_dir);
+	backup_dir = player_dir;
+	backup_dir += "/back";
     }
 
-    if(!(sfp = fopen(script, "w")))
+    if(!(sfp = fopen(script.c_str(), "w")))
     {
-	perror(script);
+	perror(script.c_str());
 	exit(1);
     }
     
     fprintf(sfp, "find %s -type f -name \\*.bak -print | xargs rm -f\n",
-	    player_dir);
+	    player_dir.c_str());
     
-    if(access(backup_dir, W_OK))
-	fprintf(sfp, "mkdir %s\n", backup_dir);
+    if(access(backup_dir.c_str(), W_OK))
+	fprintf(sfp, "mkdir %s\n", backup_dir.c_str());
 
     PurgeDirectory();
 
@@ -96,9 +96,9 @@ int main(int argc, char **argv)
     
     fprintf(sfp, "tar czf purged/purged-%04d%02d%02d.tar.gz %s %s\n",
 	    1900 + tm->tm_year, tm->tm_mon + 1, tm->tm_mday,
-	    script, backup_dir);
-    fprintf(sfp, "rm -rf %s\n", backup_dir);
-    fprintf(sfp, "mkdir %s\n", backup_dir);
+	    script.c_str(), backup_dir.c_str());
+    fprintf(sfp, "rm -rf %s\n", backup_dir.c_str());
+    fprintf(sfp, "mkdir %s\n", backup_dir.c_str());
 
     return 0;
 }
@@ -170,7 +170,7 @@ int purge(struct char_data *ch)
 	char* l = lower(name);
 	
 	fprintf(sfp, "mv %s/%c/%s %s\n",
-	       player_dir, *l, l, backup_dir);
+	       player_dir.c_str(), *l, l, backup_dir.c_str());
     }
 
     return del;

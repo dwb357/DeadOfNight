@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/12 11:16:04 $
-*  $Revision: 1.102.2.2 $
+*  $Date: 2002/11/12 21:07:52 $
+*  $Revision: 1.102.2.3 $
  */
 
 #include "system.h"
@@ -1166,14 +1166,12 @@ char_data::char_data(DOMElement* node)
 	{
 	    int	i = getIntAttribute(e, "index", -1);
 	    int l = getIntAttribute(e, "learned", -1);
-	    int r = getIntAttribute(e, "recognize", 0);
 
 	    if(i > 0 && l > 0)
 	    {
 		if(i >= (int) skills.size())
 		    skills.resize(i + 1);
-		skills[i].learned = l;
-		skills[i].recognize = r;
+		skills[i] = l;
 	    }
 	}
 	else if(name == "worn")
@@ -1331,14 +1329,12 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
 
 	for(unsigned int i = 0 ; i < skills.size() ; ++i)
 	{
-	    if(skills[i].learned)
+	    if(skills[i])
 	    {
 		DOMElement* sElt = doc->createElement(gSkillName);
 
 		setAttribute(doc, sElt, "index", i);
-		setAttribute(doc, sElt, "learned", skills[i].learned);
-		if(skills[i].recognize)
-		    setAttribute(doc, sElt, "recognize", skills[i].recognize);
+		setAttribute(doc, sElt, "learned", skills[i]);
 
 		element->appendChild(sElt);
 		element->appendChild(doc->createTextNode(gLF));

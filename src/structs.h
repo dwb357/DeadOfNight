@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/11 09:53:25 $
-*  $Revision: 1.103.2.1 $
+*  $Date: 2002/11/12 11:18:17 $
+*  $Revision: 1.103.2.2 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -486,12 +486,6 @@ public:
 };
 #define MAX_STAT	30
 
-class char_skill_data {
-public:
-    word learned :   15;  /* % chance for success 0 = not learned   */
-    bool recognize : 1;	  /* If you can recognise the scroll etc.   */
-};
-
 /* ================== Structure for player/non-player ===================== */
 class CAliases;
 class Board;
@@ -640,7 +634,7 @@ public:
     sstring_t	prompt;
     sstring_t	hostname;
 
-    vector<char_skill_data> skills; /* Skills                     */
+    vector<word> skills;	/* Skills                     */
 
     GAMEDATA equipment[MAX_WEAR]; /* Equipment array            */
 

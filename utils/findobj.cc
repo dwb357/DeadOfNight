@@ -36,16 +36,16 @@ int main(int argc, char** argv)
 {
     int opt;
 
-    while((opt = getopt(argc, argv, "d:o:l:L")) != EOF)
+    while((opt = getopt(argc, argv, DBARGS "l")) != EOF)
     {
 	switch(opt)
 	{
+	case 'l':
+	    show_long = !show_long;
+	    break;
 	default:
 	    if(db_arg(opt))
 		continue;
-	case 'L':
-	    show_long = !show_long;
-	    break;
 	case '?':
 	    Usage(argv[0]);
 	    break;
