@@ -80,7 +80,7 @@ F
 ~
 #1208
 baker~
-the midgaard baker~
+the Midgaard baker~
 The baker looks at you calmly, wiping flour from his face with one hand.
 ~
 A fat, nice looking baker.  But you can see that he has many scars on his
@@ -100,7 +100,7 @@ F
 ~
 #1209
 grocer~
-the midgaard grocer~
+the Midgaard grocer~
 The grocer stands at the counter, with a slightly impatient look on his face.
 ~
 A tall grocer, who moves two 200 pounds bag of flour around on his
@@ -120,7 +120,7 @@ F
 ~
 #1210
 weaponsmith~
-the midgaard weaponsmith~
+the Midgaard weaponsmith~
 The weaponsmith stands here.
 ~
 A young weaponsmith, who still has lots to learn.
@@ -141,7 +141,7 @@ F
 ~
 #1211
 armorer~
-the midgaard armorer~
+the Midgaard armorer~
 The armorer stands here.
 ~
 An old but very strong armorer, he has made more armor in his lifetime
@@ -163,7 +163,7 @@ F
 ~
 #1212
 midgaard receptionist~
-the midgaard receptionist~
+the Midgaard receptionist~
 A petite receptionist is here, expertly filing papers.
 ~
 She seems very good at her job.
@@ -298,7 +298,7 @@ Akash the mage guildguard~
 Akash, the mage guildguard, gives you a thorough look.
 ~
 He is an experienced mage who has specialized in combat magic.  He is
-here to guard the Mage's guild and his superior knowledge of offensive as
+here to guard the Mages' guild and his superior knowledge of offensive as
 well as defensive spells make him a formidable opponent.
 ~
 3 0 800 A 2
@@ -320,7 +320,7 @@ templar low cleric guildguard~
 Templar the cleric guildguard~
 Templar, the cleric guildguard, stands here quietly.
 ~
-He is specially trained to guard the Cleric's guild from outsiders.  His
+He is specially trained to guard the Clerics' guild from outsiders.  His
 offensive and defensive magical abilities make him a formidable opponent.
 ~
 3 0 800 A 2
@@ -343,7 +343,7 @@ Slythe the thief guildguard~
 Slythe, the thief guildguard, stands guard in the shadows.
 ~
 He is a thief who is trained in assassination.  His superior knowledge of
-weak points, combined with his extraordinary stealth, makes him a deadly
+weak points, combined with his extraordinary stealth, make him a deadly
 opponent.
 ~
 3 0 800 A 2
@@ -475,7 +475,7 @@ waiter~
 the waiter~
 The waiter hurries about the room.
 ~
-A waiter who knows where all his costumers has their money.
+A waiter who knows where all his customers have their money.
 ~
 3 0 600 A 1
 20 1 1 20d8+241 2d8+11
@@ -557,7 +557,7 @@ janitor~
 a janitor~
 A janitor is walking around, cleaning up.
 ~
-He looks anal retentive.
+He looks anal-retentive.
 ~
 1 0 900 A 0
 5 16 16 20 1d8+1
@@ -808,8 +808,8 @@ L
 1
 #1212
 firebreather bottle~
-a firebreather~
-A firebreather has been left here.
+a bottle of firebreather~
+A bottle of firebreather has been left here.
 ~
 ~
 17 0 1 0
@@ -908,7 +908,7 @@ L
 #1221
 torch~
 a torch~
-A large torch.
+A large torch sheds light upon the area.
 ~
 ~
 1 0 65537 0
@@ -919,7 +919,7 @@ L
 #1222
 lantern brass hooded~
 a lantern~
-A hooded brass lantern.
+A hooded brass lantern lights up the area.
 ~
 ~
 1 0 65537 0
@@ -930,7 +930,7 @@ L
 #1223
 bag~
 a bag~
-A small bag.
+A small bag has been abandoned here.
 ~
 ~
 15 0 16385 0
@@ -939,9 +939,9 @@ A small bag.
 L
 1
 #1224
-breast plate~
-a breast plate~
-A breast plate is lying on the ground.
+breast plate breastplate~
+a breastplate~
+A breastplate is lying on the ground.
 ~
 ~
 9 0 9 73
@@ -950,9 +950,9 @@ A breast plate is lying on the ground.
 L
 1
 #1225
-chain mail shirt~
-a chain mail shirt~
-A chain mail shirt is lying on the ground.
+chainmail shirt~
+a chainmail shirt~
+A chainmail shirt is lying on the ground.
 ~
 ~
 9 0 9 73
@@ -983,9 +983,9 @@ A scale mail jacket is lying on the ground.
 L
 1
 #1228
-bronze breast plate~
-a bronze breast plate~
-A bronze breast plate is lying on the ground.
+bronze breastplate~
+a bronze breastplate~
+A bronze breastplate is lying on the ground.
 ~
 ~
 9 0 9 73
@@ -1084,7 +1084,7 @@ L
 #1237
 gauntlets bronze~
 a pair of bronze gauntlets~
-A pair of bronze gauntlets is lying on the ground.
+A pair of bronze gauntlets are lying on the ground.
 ~
 ~
 9 0 129 73
@@ -1095,7 +1095,7 @@ L
 #1238
 gauntlets chain~
 a pair of chain gauntlets~
-A pair of chain gauntlets is lying on the ground.
+A pair of chain gauntlets are lying on the ground.
 ~
 ~
 9 0 129 73
@@ -1106,7 +1106,7 @@ L
 #1239
 gauntlets plate~
 a pair of plate gauntlets~
-A pair of plate gauntlets is lying on the ground.
+A pair of plate gauntlets are lying on the ground.
 ~
 ~
 9 0 129 73
@@ -1150,7 +1150,7 @@ L
 #1243
 leggings bronze~
 a pair of bronze leggings~
-A pair of bronze leggings is lying on the ground.
+A pair of bronze leggings are lying on the ground.
 ~
 ~
 9 0 33 73
@@ -1161,7 +1161,7 @@ L
 #1244
 plate leggings~
 a pair of plate leggings~
-A pair of plate leggings is lying here on the ground.
+A pair of plate leggings are lying here on the ground.
 ~
 ~
 9 0 33 73
@@ -1172,7 +1172,7 @@ L
 #1245
 chain leggings~
 a pair of chain leggings~
-A pair of chain leggings is lying here on the ground.
+A pair of chain leggings are lying here on the ground.
 ~
 ~
 9 0 33 73
@@ -1183,7 +1183,7 @@ L
 #1246
 sleeves bronze~
 a pair of bronze sleeves~
-A pair of bronze sleeves is lying on the ground.
+A pair of bronze sleeves are lying on the ground.
 ~
 ~
 9 0 257 73
@@ -1194,7 +1194,7 @@ L
 #1247
 sleeves chain~
 a pair of chain sleeves~
-A pair of chain sleeves is lying on the ground.
+A pair of chain sleeves are lying on the ground.
 ~
 ~
 9 0 257 73
@@ -1205,7 +1205,7 @@ L
 #1248
 sleeves plate~
 a pair of plate sleeves~
-A pair of plate sleeves is lying here.
+A pair of plate sleeves are lying here.
 ~
 ~
 9 0 257 73
@@ -1287,7 +1287,7 @@ Fountain Square~
   You are standing on the temple square.  Huge marble steps lead up to
 the entrance to the paladin guild.  The entrance to the Clerics' Guild is
 to the west, and the Druids' Guild to the east.  Stairs lead down to the
-rangers guild.  Just south of here you see the market square, the center
+Rangers' Guild.  Just south of here you see the market square, the center
 of Midgaard.  A large fountain bubble and froths here, producing thirst
 quenching liquid for the entire town. 
 ~
@@ -1298,7 +1298,7 @@ Guild square is this way.
 ~
 0 -1 1187
 D1
-Druid's guild is this way.
+Druids' guild is this way.
 ~
 ~
 0 -1 1182
@@ -1308,17 +1308,17 @@ Market square is this way.
 ~
 0 -1 1217
 D3
-Cleric's guild is this way.
+Clerics' guild is this way.
 ~
 ~
 0 -1 1207
 D4
-Paladin's guild is this way.
+Paladins' guild is this way.
 ~
 ~
 0 -1 1178
 D5
-Ranger's guild is this way.
+Rangers' guild is this way.
 ~
 ~
 0 -1 1180
@@ -1391,8 +1391,8 @@ Rooms are expensive but good!  You may:
 S
 #1212
 The Bakery~
-  You are standing inside the bakery.  A sweet scent of Danish and fine
-bread fills the room.  The bread and Danish are arranged in order on the
+  You are standing inside the bakery.  A sweet scent of danish and fine
+bread fills the room.  The bread and danish are arranged in order on the
 shelves, and seem to be of the finest quality.  There is a small sign on
 the counter.
 ~
@@ -1452,6 +1452,8 @@ S
 Main Street~
   You are at the end of the main street of Midgaard.  The street
 continues east towards the market square.  To the west is the city gate. 
+To the north a faint trail leads to the weed-choked ruins of a huge,
+ancient building.
 ~
 19 524296 1
 D1
@@ -1462,10 +1464,15 @@ D3
 ~
 ~
 0 -1 1236
+D0
+
+~
+~
+0 0 17150
 S
 #1216
 Main Street~
-  You are on the main street passing through the City of Midgaard.  East
+  You are on the main street passing through the city of Midgaard.  East
 of here is the market square. 
 ~
 19 524296 1
@@ -1480,9 +1487,9 @@ D3
 S
 #1217
 Market Square~
-  You are standing on the market square, the famous Square of Midgaard.
-Roads lead in every direction, north to fountain square, south to tower
-keep square and east and westbound on the main street. 
+  You are standing on the market square, the famous Market Square of
+Midgaard.  Roads lead in every direction, north to fountain square, south
+to tower keep square and east and westbound on the main street. 
 ~
 19 524296 1
 D0
@@ -1504,8 +1511,8 @@ D3
 S
 #1218
 The Main Street~
-  You are on main street crossing E/W through town.  The main street
-continues east.  To the west you see and hear the market place. 
+  You are on main street crossing east/west through town.  The main
+street continues east.  To the west you see and hear the market place. 
 ~
 19 524296 1
 D1
@@ -1519,7 +1526,7 @@ D3
 S
 #1219
 The Main Street~
-  Main street is busy here, with the bustle of traffic coming into town. 
+  Main Street is busy here, with the bustle of traffic coming into town. 
 To the east is the city gate, heading towards the Inland Sea Road. 
 Further to the west is market square.
 ~
@@ -1569,7 +1576,7 @@ arch over numerous huge oaken tables, most of these cluttered with
 strange looking pipes and flasks.  The floor is covered with half-erased
 pentagrams and even weirder symbols, and a blackboard in a dark corner
 has only been partially cleaned, some painful-looking letters faintly
-visible.  A well in the middle of the floor leads down into darkness. 
+visible.  
 ~
 19 524908 0
 D3
@@ -1581,7 +1588,7 @@ S
 The Armory~
   The armory with all kinds of armors on the walls and in the window. 
 You see helmets, shields and chain mails.  To the north is the main
-street.  On the wall is a small NOTE. 
+street.  On the wall is a small note. 
 ~
 19 524924 0
 D3
@@ -1643,7 +1650,7 @@ D1
 S
 #1227
 Eastern End of Poor Alley~
-  You are at the poor alley.  The alley continues E/W. 
+  You are at the poor alley.  The alley continues east and west. 
 ~
 19 524296 1
 D1
@@ -1658,7 +1665,7 @@ S
 #1228
 The Tower Square~
   This is the base to the Midgaard Tower Keep.  All your needs may be met
-in this tower To the west is the poor alley and to the east is the dark
+in this tower.  To the west is the poor alley and to the east is the dark
 alley.  To the north is connected the market square. 
 ~
 19 524296 1
@@ -1686,7 +1693,7 @@ S
 #1229
 The Dark Alley~
   The dark alley, to the west is the tower square.  The alley continues
-E/W. 
+east and west. 
 ~
 19 524288 1
 D1
@@ -1700,7 +1707,7 @@ D3
 S
 #1230
 Entrance Hall to the Guild of Thieves~
-  The entrance hall to the Thieves' Guild.  A place where you can lose
+  The entrance hall to the Thieves' Guild - a place where you can lose
 both your life and your money, if you're not careful.  To the east is the
 Thieves' Bar. 
 ~
@@ -1736,8 +1743,8 @@ D5
 S
 #1232
 Maaril's Quarters -- Lower Thief Guildmaster~
-  This is the secret practice yard of thieves.  To the north is the
-bar.  The guildmaster may be lurking about here somewhere. 
+  This is the secret practice yard of thieves.  To the north is the bar. 
+The guildmaster may be lurking about here somewhere. 
 ~
 19 524908 0
 D0
@@ -1771,9 +1778,9 @@ S
 #1235
 Archery Supplies~
   As you enter this quaint little shop, you notice the fine bows and
-arrows mounted on the hollow wooden walls.  Although the selection
-is limited, you are still quite impressed with the fine workmanship
-of these weapons.  The only exit is up.
+arrows mounted on the hollow wooden walls.  Although the selection is
+limited, you are still quite impressed with the fine workmanship of these
+weapons.  The only exit is up.
 ~
 19 524924 0
 D4
@@ -1868,7 +1875,7 @@ D3
 S
 #1241
 Alley at Levee~
-  You are standing in the alley which continues east and west.  South of
+  You are standing in the alley, which continues east and west.  South of
 here you see the levee. 
 ~
 19 524288 1
@@ -1930,7 +1937,7 @@ S
 #1245
 Levee~
   You are at the levee.  South of here you see the river gently flowing
-west.  The river bank is very low making it possible to enter the river. 
+west.  The riverbank is very low making it possible to enter the river. 
 ~
 19 524304 1
 D0
@@ -1955,7 +1962,7 @@ D0
 S
 #1247
 On the Bridge~
-  You are standing a stone bridge which crosses the river.  The bridge
+  You are standing a stone bridge, which crosses the river.  The bridge
 is built out from the western city wall and the river flows west through
 an opening in the wall ten feet below the bridge. 
 ~
@@ -1989,7 +1996,7 @@ S
 Outside the East Gate of Midgaard~
   You are by two small towers that have been built into the city wall and
 connected with a footbridge across the heavy wooden gate.  To the east
-the plains stretch out in the distance.  A small path leads west.
+the plains stretch out in the distance.  A small path leads west. 
 ~
 19 0 1
 D1
@@ -2087,7 +2094,7 @@ S
 1246 1 900 1700 950 1750
 1247 1 1300 500 1350 550
 1248 1 500 300 550 350
-1249 1 500 1900 550 1950
+1249 1 500 1902 550 1952
 1250 1 2150 100 2200 150
 1251 1 142 1243 192 1293
 1252 1 2250 100 2300 150

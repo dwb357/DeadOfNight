@@ -341,7 +341,7 @@ D2
 
 ~
 ~
-0 0 6301
+0 0 1215
 S
 #17151
 Courtyard~
@@ -430,11 +430,11 @@ S
 High Priest's Reading Chambers~
   This small room looks perfect for reading late at night.  A window sits
 along the eastern wall to allow the light of day or some shallow
-moonlight in.   A burnt candle sits upon a rotted desk, the wax long
-since dried upon the books littering the table.  A strange feeling that
-you are not alone pervades your senses as you explore this room.  The
-only exits are the trapdoor that leads to the library or the window,
-should you choose to jump.
+moonlight in.  A burnt candle sits upon a rotted desk, the wax long since
+dried upon the books littering the table.  A strange feeling that you are
+not alone pervades your senses as you explore this room.  The only exits
+are the trapdoor that leads to the library or the window, should you
+choose to jump.
 ~
 0 585 0
 D5
@@ -462,11 +462,11 @@ D2
 0 0 17153
 E
 sign~
-Wirt's Pawn Shop
-Welcome to Wirt's.  We buy what you don't want;
-one man's junk is another man's treasure, or so
-the saying goes.  Don't try to swindle us.  If you do,
-you will burn in the wrath of the King behind the Throne.
+  Wirt's Pawn Shop
+
+  Welcome to Wirt's.  We buy what you don't want; one man's junk is
+another man's treasure, or so the saying goes.  Don't try to swindle us. 
+If you do, you will burn in the wrath of the King behind the Throne.
 ~
 P
 pawnshop
@@ -564,7 +564,7 @@ through some form of dimensional gateway!
 0 17096 -1 30 17162 3 30 0
 S
 #17162
-Floating Through the Walls?!?~
+Floating through the Walls?!?~
   What's this?  It seems your form has lost its substance and you are
 slipping through the floors of the keep!  Guess there's nothing else to
 do but wait and see where you stop.
@@ -657,7 +657,7 @@ Jailor's Room~
   In this room sits a rotted desk and some grime-covered plates.  It is
 obvious prisoners here were not treated with even the smallest of
 niceties.  Upon the desk sits some worn papers and an overturned bottle
-of Absolut Vodka.  To the west lay the dungeons and up leads back to the
+of Absolut vodka.  To the west lay the dungeons and up leads back to the
 main part of the monastery.
 ~
 0 8 0
@@ -722,7 +722,7 @@ D0
 S
 #LAYOUT
 17150 1 448 352 498 402
-17151 1 384 349 434 399
+17151 1 385 353 435 403
 17152 1 314 351 364 401
 17153 1 251 356 301 406
 17154 1 249 252 299 302
