@@ -1,7 +1,7 @@
 /*
 *  $Author: egreen $
-*  $Date: 1996/04/01 10:26:39 $
-*  $Revision: 1.71 $
+*  $Date: 1996/04/03 03:39:20 $
+*  $Revision: 1.72 $
 */
 
 #include "config.h"
@@ -1001,6 +1001,18 @@ void raw_kill(struct char_data *ch)
   
     death_cry(ch);
 
+    if(IS_PC(ch))
+    {
+	struct char_data*	pud;
+    
+	EACH_CHARACTER(iter, pud)
+	{
+	    RemHated(pud, ch);
+	    RemFeared(pud, ch);
+	}
+	END_AITER(iter);
+    }
+    
     /*
       remove the problem with poison, and other spells
       */
