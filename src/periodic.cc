@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:03 $
-*  $Revision: 1.40 $
+*  $Date: 1997/10/01 02:49:04 $
+*  $Revision: 1.41 $
 */
 
 #include "config.h"
@@ -279,8 +279,9 @@ void gain_condition(struct char_data *ch,int condition,int value)
     {
 	if(GET_COND(ch, condition) < 1)
 	    GET_COND(ch, condition) = 1;
-	return;
     }
+
+    update_regens(ch, updateAll);
 
     if(GET_COND(ch,condition))
 	return;
@@ -364,14 +365,6 @@ public:
 		gain_condition(ch,DRUNK,-1);
 		gain_condition(ch,THIRST,-1);
 	    }
-	}
-
-	if(IS_NPC(ch))
-	{
-	    if(GET_COND(ch, FULL) == 0)
-		GET_COND(ch, FULL) = 1;
-	    if(GET_COND(ch, THIRST) == 0)
-		GET_COND(ch, THIRST) = 1;
 	}
 
 	queue(next_pulse(PULSE_PER_MUD_HOUR - 20 + number(0, 40)), TRUE);
@@ -481,11 +474,14 @@ void update_one_regen(struct char_data* ch, int index,
     {				// need healing
 	regen_event*	event;
 	
-	if(gain < PULSE_PER_MUD_HOUR)
+	if(gain)
+	{
 	    gain = (PULSE_PER_MUD_HOUR + gain - 1) / gain;
+	    gain = MIN(MAX(gain, 0), PULSE_PER_MUD_HOUR);
+	}
 	else
-	    gain = 1;
-	
+	    gain = PULSE_PER_MUD_HOUR;
+
 	if(!(event = (regen_event*) ch->timers[index]))
 	{			// not yet healing, queue new event
 	    char	buf[256];
@@ -495,14 +491,12 @@ void update_one_regen(struct char_data* ch, int index,
 	}
 	else if(event->rate() != gain)
 	{			// already healing, update when
-	    int		used = pulse - event->when() - event->rate();
-	    int		next = gain - used;
+	    int		next = gain - (pulse - event->when() - event->rate());
 	    
 	    event->rate(gain);
 	    event->cancel();
 	    
-	    if(next < 0)		// already should have happened?
-		next = 0;
+	    next = MIN(MAX(next, 0), PULSE_PER_MUD_HOUR);
 
 	    event->queue(next_pulse(next), TRUE);
 	}

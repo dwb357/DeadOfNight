@@ -136,8 +136,6 @@ public:
 
 	if(m)
 	    queue_mobile_activity(m);
-	else
-	    delete this;
     }
 };
 
