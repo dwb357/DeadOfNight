@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/08 03:52:10 $
-*  $Revision: 1.159 $
+*  $Date: 1999/06/29 16:09:29 $
+*  $Revision: 1.160 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2410,41 +2410,25 @@ void do_return(char_data *ch, char *argument, int cmd)
   WAIT_STATE(per, 18);
 }
 
-
 void do_force(char_data *ch, char *argument, int cmd)
 {
     descriptor_data *i;
     char_data *vict;
-    char name[MAX_INPUT_LENGTH], to_force[MAX_INPUT_LENGTH],buf[MAX_INPUT_LENGTH + 100]; 
+    char name[MAX_INPUT_LENGTH], to_force[MAX_INPUT_LENGTH];
+    char buf[MAX_INPUT_LENGTH];
   
     if (IS_NPC(ch) && (cmd != 0))
 	return;
   
     half_chop(argument, name, to_force);
   
+    sprintf(buf, "$n has forced you to '%s'.", to_force); 
+
     if (!*name || !*to_force)
 	send_to_char("Who do you wish to force to do what?\n\r", ch);
     else if (*(to_force) == '!') 
 	send_to_char("You can't force someone to do that!\n\r", ch);
-    else if (str_cmp("all", name))
-    {
-	if (!(vict = get_char_vis(ch, name)) ||
-	    (!IS_NPC(vict) && (!CAN_SEE(ch,vict)))) 
-	    send_to_char("No-one by that name here..\n\r", ch);
-	else
-	{
-	    if ((GET_TRUST(ch) <= GET_TRUST(vict)))
-		send_to_char("Oh no you don't!!\n\r", ch);
-	    else
-	    {
-		sprintf(buf, "$n has forced you to '%s'.", to_force);
-		act(buf, FALSE, ch, 0, vict, TO_VICT);
-		send_to_char("Ok.\n\r", ch);
-		command_interpreter(vict, to_force, 1);
-	    }
-	}
-    }
-    else			/* force all */
+    else if (!str_cmp("all", name))	// force all
     {
 	EACH_DESCRIPTOR(i)
 	{
@@ -2453,7 +2437,6 @@ void do_force(char_data *ch, char *argument, int cmd)
 		vict = i->character;
 		if ((GET_TRUST(ch) > GET_TRUST(vict)))
 		{
-		    sprintf(buf, "$n has forced you to '%s'.", to_force);
 		    act(buf, FALSE, ch, 0, vict, TO_VICT);
 		    command_interpreter(vict, to_force, 1);
 		}
@@ -2461,6 +2444,39 @@ void do_force(char_data *ch, char *argument, int cmd)
 	}
 	END;
 	send_to_char("Ok.\n\r", ch);
+    }
+    else if(!str_cmp("room", name))	// force room
+    {
+	room_data*	rp = real_roomp(ch->in_room);
+	
+	if(!rp)
+	{
+	    send_to_char("I haven't a clue where you are.\n\r", ch);
+	    return;
+	}
+	
+	CHAR_IN_LIST(vict, rp->people)
+	    if(IS_PC(vict) && GET_TRUST(ch) > GET_TRUST(vict))
+	    {
+		act(buf, FALSE, ch, 0, vict, TO_VICT);
+		command_interpreter(vict, to_force, 1);
+	    }
+	END;
+	send_to_char("Ok.\n\r", ch);
+    }
+    else				// force <name>
+    {
+	if (!(vict = get_char_vis(ch, name)) ||
+	    (!IS_NPC(vict) && (!CAN_SEE(ch,vict)))) 
+	    send_to_char("No-one by that name here..\n\r", ch);
+	else if ((GET_TRUST(ch) <= GET_TRUST(vict)))
+	    send_to_char("Oh no you don't!!\n\r", ch);
+	else
+	{
+	    act(buf, FALSE, ch, 0, vict, TO_VICT);
+	    command_interpreter(vict, to_force, 1);
+	    send_to_char("Ok.\n\r", ch);
+	}
     }
 }
 
