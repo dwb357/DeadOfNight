@@ -1,8 +1,8 @@
 /*
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/05/20 19:37:13 $						  *
-*  $Revision: 1.10 $							  *
+*  $Date: 1996/05/22 05:01:58 $						  *
+*  $Revision: 1.11 $							  *
 */
 
 #include "config.h"
@@ -105,6 +105,37 @@ int strn_cmp(const char *arg1, const char *arg2, int n)
   return 0;
 }
 
+
+/* Return pointer to first occurrence in string ct in */
+/* cs, or NULL if not present.  Case insensitive */
+char *str_str(char *cs, char *ct)
+{
+    char *s, *t;
+
+    if (!cs || !ct)
+	return NULL;
+
+    while (*cs)
+    {
+	t = ct;
+
+	while (*cs && (LOWER(*cs) != LOWER(*t)))
+	    cs++;
+
+	s = cs;
+
+	while (*t && *cs && (LOWER(*cs) == LOWER(*t)))
+	{
+	    t++;
+	    cs++;
+	}
+    
+	if (!*t)
+	    return s;
+    }
+
+    return NULL;
+}
 
 
 void sprintbit(unsigned long vektor, const char *names[], char *result)
@@ -376,6 +407,23 @@ char *one_argument(const char *argument, char *first_arg )
 }
  
  
+/* same as one_argument except that it doesn't ignore fill words */
+char *any_one_arg(char *argument, char *first_arg)
+{
+    char* arg;
+  
+    /* Find first non blank */
+    while(isspace(*argument))
+	argument++;
+    
+    /* Find length of first word */
+    for(arg = first_arg ; *argument && !isspace(*argument) ; arg++, argument++)
+	*arg = LOWER(*argument);
+    *arg = '\0';
+
+    return argument;
+}
+
  
 void only_argument(const char *argument, char *dest)
 {
@@ -385,7 +433,8 @@ void only_argument(const char *argument, char *dest)
     argument++;
   strcpy(dest, argument);
 }
- 
+
+
 int 
 is_number (char *str)
 {

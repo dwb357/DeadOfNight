@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/24 04:40:55 $
-*  $Revision: 1.20 $
+*  $Date: 1996/05/28 03:20:32 $
+*  $Revision: 1.21 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -91,6 +91,7 @@ struct obj_data *create_money( int amount );
 struct obj_data* make_object(int nr, int type);
 
 struct script_data* make_script(int nr, int type);
+void free_var_list(struct trig_var_data *var_list);
 void free_script(struct script_data *script);
 int script_rnum_from_name(char *name);
 

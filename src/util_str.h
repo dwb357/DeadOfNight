@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/05/20 07:10:15 $
-*  $Revision: 1.5 $
+*  $Date: 1996/05/22 05:01:59 $
+*  $Revision: 1.6 $
 */
 
 #ifndef UTIL_STR
@@ -12,6 +12,7 @@ char* __strdup(const char* str, char* file, int line);
 int scan_number(const char* text, int* rval);
 int str_cmp(const char*, const char*);
 int strn_cmp(const char*, const char*, int);
+char *str_str(char *cs, char *ct);
 void sprintbit(unsigned long vector, const char* names[], char* result);
 void sprinttype(int type, const char* names[], char* result);
 bool getall(const char* name, char* newname);
@@ -28,6 +29,7 @@ char *fname(char *namelist);
 int split_string(char *str, char *sep, char **argv);
 void split_last(const char* src, char* first, char* last);
 char* one_argument(const char* src, char* buffer);
+char *any_one_arg(char *argument, char *first_arg);
 void only_argument(const char *argument,char *first_arg);
 int fill_word(const char *argument);
 void half_chop(const char *string, char *arg1, char *arg2);
