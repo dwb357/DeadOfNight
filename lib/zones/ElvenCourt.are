@@ -988,7 +988,7 @@ A small bush grows here.
 ~
 15 16 0 0
 20 0 0 0
-0 0 0
+30 0 0
 #16645
 berries red heal~
 red berries~
@@ -997,7 +997,7 @@ A bunch of red berries lies here.
 ~
 19 16 1 33554432
 2 0 0 0
-0 0 0
+1 0 0
 A
 31 28
 L
