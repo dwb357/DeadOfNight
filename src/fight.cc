@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/23 20:15:51 $
-*  $Revision: 1.277 $
+*  $Date: 2002/10/24 12:21:33 $
+*  $Revision: 1.278 $
 */
 
 #include "system.h"
@@ -618,9 +618,9 @@ void set_fighting(char_data *ch, char_data *vict) {
 
     // break any charm when combat starts not when something get's hit
     if(ch->master == vict->Ident())
-        stop_follower(vict, FALSE);
-    if(vict->master == ch->Ident())
         stop_follower(ch, FALSE);
+    if(vict->master == ch->Ident())
+        stop_follower(vict, FALSE);
 
     if(IS_AFFECTED(ch,AFF_SLEEP))
         affect_from_char(ch,SPELL_SLEEP);
