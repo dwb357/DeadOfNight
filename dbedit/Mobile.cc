@@ -130,7 +130,7 @@ Mobile::Mobile(void)
     
     alignment = 0;
     
-    speed = 0;
+    speed = 1;
     
     level = 1;
     max_hit = 0;
@@ -747,6 +747,7 @@ istream& operator>>(istream& str, Mobile& mob)
     case 'B':
     case 'L':
 	str >> mob.speed;
+	mob.speed++;
 	// fall through
 
     case 'S':
@@ -845,7 +846,7 @@ ostream& operator<<(ostream& str, Mobile& mob)
     str << mob.mob_act << ' ' << mob.affects << ' '
 	<< mob.alignment << ' ' << mob.type;
     if(mob.type == 'A' || mob.type == 'B' || mob.type == 'L')
-	str << ' ' << mob.speed << '\n';
+	str << ' ' << (mob.speed - 1) << '\n';
     else
 	str << '\n';
 
