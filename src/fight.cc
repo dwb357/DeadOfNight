@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:40 $
-*  $Revision: 1.93 $
+*  $Date: 1997/06/02 19:20:45 $
+*  $Revision: 1.94 $
 */
 
 #include "config.h"
@@ -774,8 +774,6 @@ void stop_fighting(struct char_data *ch)
 {
     struct char_data*	victim;
     
-    REMOVE_BIT(ch->mob_act, ACT_PATTACK);
-    
     if(IS_AFFECTED(ch, AFF_BERSERK))
     {
 	REMOVE_BIT(ch->affected_by, AFF_BERSERK);
@@ -822,6 +820,9 @@ void stop_fighting(struct char_data *ch)
     
     update_pos(ch);
 
+    if(GET_POS(ch) != POSITION_DEAD)
+	REMOVE_BIT(ch->mob_act, ACT_PATTACK);
+    
     update_regens(ch, updateAll);
 }
 
@@ -1103,6 +1104,7 @@ void raw_kill(struct char_data *ch)
 	char_to_room(ch, ROOM_PORTAL);
 	act("$n appears in a puff of greasy smoke.", TRUE, ch, 0, 0, TO_ROOM);
 	send_to_char("Your soul is wrenched away as reality shifts.\n\r", ch);
+	REMOVE_BIT(ch->mob_act, ACT_PATTACK);
     }
     else
 	extract_char(ch);

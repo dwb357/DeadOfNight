@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/06/03 00:10:10 $
-*  $Revision: 1.43 $
+*  $Date: 1997/06/07 02:07:40 $
+*  $Revision: 1.44 $
  */
 
 #include "config.h"
@@ -207,6 +207,7 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
     
 	GETN(lev);
 	GET_LEVEL(mob, WARRIOR_LEVEL_IND) = lev;
+	mob->max_level = lev;
 
 	/* lets give these guys some random stats to make things interesting */
 	if(lev<10) 
@@ -551,7 +552,8 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 	mob->clss = 0;
 	
 	GETN(GET_LEVEL(mob, WARRIOR_LEVEL_IND));
-    
+	mob->max_level = GET_LEVEL(mob, WARRIOR_LEVEL_IND);
+
 	GETN(cnt);
 	mob->birth = time(0);
 	mob->played	= 0;
