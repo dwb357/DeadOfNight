@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:40 $
-*  $Revision: 1.39 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -366,17 +366,14 @@ void do_siteban(COMMAND_ARGS) {
     } else if(GET_TRUST(ch) < 5) {
         send_to_char("Not yet shorty.\n\r", ch);
     } else if(is_abbrev(com, "new")) {
-        char	comment[100];
-
-        comment[sizeof(comment)-1] = 0;
-        strncpy(comment, GET_REAL_NAME(ch), sizeof(comment));
+	sstring_t	comment(GET_REAL_NAME(ch));
 
         if(0 != *argument) {
             char buf[256];
-
-            strncat(comment, ": ", sizeof(comment));
             argument = get_quoted(argument, buf);
-            strncat(comment, buf, sizeof(comment));
+
+	    comment += ": ";
+	    comment += buf;
         }
 
         SiteBan::add(new SiteBan(true, site, NULL, 0, comment));
@@ -386,15 +383,11 @@ void do_siteban(COMMAND_ARGS) {
         SiteBan::remove(site);
         SiteBan::write();
     } else {
-        char	name[MAX_STRING_LENGTH];
-        bool	allow;
-        int	trust;
-        char	comment[100];
+	sstring_t	name;
+	sstring_t	comment(GET_REAL_NAME(ch));
+        bool		allow;
+        int		trust;
 
-        comment[sizeof(comment)-1] = 0;
-        strncpy(comment, GET_REAL_NAME(ch), sizeof(comment));
-
-        name[0] = 0;
         trust = -1;
 
         if(is_abbrev(com, "allow"))
@@ -413,19 +406,21 @@ void do_siteban(COMMAND_ARGS) {
         }
 
         do {
+	    char	buf[MAX_INPUT_LENGTH];
+
             while(isspace(*argument))
                 argument++;
 
             if(isdigit(*argument)) {
-                argument = one_argument(argument, com);
+                argument = one_argument(argument, buf);
                 trust = strtol(com, NULL, 0);
             } else if(*argument == '"') {
-                argument = get_quoted(argument, com);
-                strncat(comment, ": ", sizeof(comment));
-                strncat(comment, com, sizeof(comment));
+                argument = get_quoted(argument, buf);
+		comment += ": ";
+		comment += buf;
             } else if(isalpha(*argument)) {
                 argument = one_argument( argument, com );
-                strncpy(name, com, sizeof(name));
+		name = buf;
             } else
                 break;
         } while(1);
