@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/10/18 03:36:54 $
-*  $Revision: 1.53.2.1 $
+*  $Date: 2000/10/18 23:16:51 $
+*  $Revision: 1.54 $
 */
 #include "config.h"
 
@@ -400,7 +400,7 @@ bool SongInfo::affect(char_data* ch)
 		  ch->skills[SKILL_PLAY].learned);
 	alt = SKILL_PLAY;
     }
-    else if(can_do(ch, SKILL_ACAPPELLA, true))
+    else if(can_do(ch, SKILL_ACAPPELLA, true, false))
     {
 	// they don't have the right instrument, but they've
 	// figured out how to sing acappella, success is song
