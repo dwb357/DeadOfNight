@@ -2855,7 +2855,7 @@ A pile of bloody mutilated corpses lay here rotting.
 #ZONE
 #1650
 Cavernous descent~
-5499 130 2
+5499  60 2
 M 0 5353 1 5353   ; Living Mold
 G 1 5372 0 		; mold dust
 M 0 5354 1 5354   ; A Giant Mushroom

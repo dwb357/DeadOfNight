@@ -1092,7 +1092,7 @@ A
 #ZONE
 #2750
 Fire Giant Castle~
-5699 20 2
+5699 30 2
 D 0 5600 4 0                   ; Charred Stairwell
 M 0 5606 15 5606         ; A Giant Salamander
 G 1 5609 0 		; The Scarab of Death

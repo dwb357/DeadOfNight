@@ -1629,7 +1629,7 @@ A simmering crimson potion has been left here.
 #ZONE
 #576
 Monk Monastary~
-6949 60 2
+6949 30 2
 M 0 6930 1 6902   ; the Grand Master of Monks
 E 1 6906 9 12		; a saffron colored robe
 G 2 6911 0 		; the monastary's money pouch

@@ -870,7 +870,7 @@ A strange wand lies here glowing.
 #ZONE
 #1460
 Xanth Lower~
-6431 120 2
+6431 67  2
 M 0 6404 1 6407   ; tangle tree
 E 1 6412 0 6		; melted crown
 E 2 6400 0 1		; ruby ring

@@ -288,7 +288,7 @@ A
 #ZONE
 #1200
 Dwarven Kingdom~
-6510 40 2
+6510 30 2
 M 0 6500 4 6505    guard
 E 1 6504 100 16
 E 2 6505 100 5		eq plate

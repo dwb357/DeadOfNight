@@ -993,7 +993,7 @@ A large round shield has been left here.
 #ZONE
 #630
 Midgaard South~
-1326 10 2
+1326 20 2
 D 0 1295 1 2          Lock door from HQ to road
 D 0 1296 3 2          Lock door from road to HQ
 O 0 1293 3 1286		Bench 1 at promenade

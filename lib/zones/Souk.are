@@ -2579,7 +2579,7 @@ A
 #ZONE
 #1150
 Souk~
-6899 125 2
+6899 45  2
 M 0 6757 1 6802   ; A warehouse guard
 E 1 6755 1 17		; warehouse key
 M 0 6750 10 6803   ; the Mercenary

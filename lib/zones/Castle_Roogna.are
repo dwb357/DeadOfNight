@@ -1421,7 +1421,7 @@ A
 #ZONE
 #976
 Castle Roogna~
-6599 120 2
+6599  60 2
 D 0 6498 1 2   ; In Front of Castle Roogna
 D 0 6499 3 2   ; On The Drawbridge
 M 0 6430 9 6500   ; a revenant

@@ -1720,7 +1720,7 @@ A scroll which reads "ysafg", it looks very fragile and quite old.
 #ZONE
 #750
 Moria levels 1-4~
-4350 45 2
+4350 30 2
 M 0 4250 1 4273     The large snake
 G 1 4256 0 		Carry a goblin corpse
 G 2 4253 100 		white potion
