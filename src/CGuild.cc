@@ -117,6 +117,7 @@ CGuild::CGuild(CTaggedFile*)
     name = ss_make("unnamed guild");
     abbrev = NULL;
     master = 0;
+    sponsor = 0;
     level = 5;
     enlist = 5;
     eject = 5;
@@ -129,6 +130,7 @@ CGuild::~CGuild(void)
     ss_free(name);
     ss_free(master);
     ss_free(abbrev);
+    ss_free(sponsor);
 
     for(GuildListIterator it = gGuilds.begin() ; it < gGuilds.end() ; it++)
 	if(*it == this)
@@ -168,6 +170,11 @@ int CGuild::SetField(const string& iName, CTaggedFile* iFile)
 	ss_free(abbrev);
 	abbrev = ss_make(iFile->ReadString().c_str());
     }
+    else if(iName == "sponsor")
+    {
+	ss_free(sponsor);
+	sponsor = ss_make(iFile->ReadString().c_str());
+    }
     else if(iName == "max")	maxlevel = iFile->ReadNumber();
     else			return 0;
     return 1;
@@ -176,13 +183,14 @@ int CGuild::SetField(const string& iName, CTaggedFile* iFile)
 void CGuild::WriteFields(CTaggedFile& oFile)
 {
     oFile << "number " << number << endl;
+    oFile << "master \"" << ss_data(master) << "\"" << endl;
+    oFile << "sponsor \"" << ss_data(sponsor) << "\"" << endl;
+    oFile << "abbrev \"" << ss_data(abbrev) << "\"" << endl;
     oFile << "level " << level << endl;
     oFile << "enlist " << enlist << endl;
     oFile << "eject " << eject << endl;
     oFile << "name \"" << ss_data(name) << "\"" << endl;
-    oFile << "master \"" << ss_data(master) << "\"" << endl;
     oFile << "max " << maxlevel << endl;
-    oFile << "abbrev \"" << ss_data(abbrev) << "\"" << endl;
 }
 
 int CGuild::DoCommand(char_data* ch, char* argument, int cmd)
@@ -328,10 +336,11 @@ void do_clans(struct char_data* ch, char* arg, int cmd)
 {
     for(GuildListIterator it = gGuilds.begin() ; it != gGuilds.end() ; it++)
     {
-	print_ch(ch, "%4d %-4s %-20.20s %s\n\r",
+	print_ch(ch, "%4d %-4s %-20.20s %-20.20s %s\n\r",
 		 (*it)->Number(),
 		 ss_data((*it)->Abbrev()),
+		 ss_data((*it)->Name()),
 		 ss_data((*it)->Master()),
-		 ss_data((*it)->Name()));
+		 ss_data((*it)->Sponsor()));
     }
 }    

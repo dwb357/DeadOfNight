@@ -18,6 +18,7 @@ private:
     int		maxlevel;
     sstring_t*	name;
     sstring_t*	master;
+    sstring_t*	sponsor;
     sstring_t*	abbrev;
 
 public:
@@ -38,6 +39,7 @@ public:
     sstring_t*		Abbrev(void)		{ return abbrev; }
     sstring_t*		Name(void)		{ return name; }
     sstring_t*		Master(void)		{ return master; }
+    sstring_t*		Sponsor(void)		{ return sponsor; }
 
     // guild membership management
     int			IsMember(char_data* ch);

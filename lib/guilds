@@ -2,17 +2,19 @@ create CGuild
 	number	1
 	name	"Immortals"
 	master	"Malice"
+	sponsor	"Malice"
 end
 create CGuild
 	number 	2
 	name	"Builders"
 	master	"Mbuna"
+	sponsor	"Mbuna"
 end
 create CGuild
 	number	3
 	name	"Solarians"
-	master	"Henry -> Stormy"
+	master	"Henry"
+	sponsor	"Stormy"
 	entry	30
-	max	7
 end
 
