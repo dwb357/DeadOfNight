@@ -1,6 +1,6 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/11 04:06:35 $
+*  $Date: 1997/12/12 03:26:13 $
 *  $Revision: 1.10 $
 */
 
@@ -441,19 +441,16 @@ bool Board::check_limits(char_data* ch, int min)
 {
     int level = GET_TRUST(ch);
 
-    if(mGuild)
-    {
-	if(level)
-	    return 1;
+    // min = 0 means anybody can do it
+    if(min == 0)
+	return 1;
 
-	if(ch->guild != mGuild ||
-	   ch->guild_level < mGuild)
-	{
-	    send_to_char("You don't have the authority to do that\n\r", ch);
-	    return 0;
-	}
-    }
-    else if(level < min)
+    if(mGuild 
+       // if it's a guild board any IMM has permission, but others must
+       // be in clan and of the right guild level
+       ? (level == 0 && (ch->guild != mGuild || ch->guild_level < min))
+       // non-guild board just check the level
+       : (level < min))
     {
 	send_to_char("You don't have the authority to do that\n\r", ch);
 	return 0;
