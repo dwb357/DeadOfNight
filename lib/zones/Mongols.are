@@ -121,7 +121,7 @@ A tall mongolian guard is here.
 ~
 You see nothing special about him.
 ~
-38 0 -200 A 3
+38 0 -500 A 3
 35 -14 -14 35d8+816 4d8+17
 7000 160000
 -1 -1 2
@@ -649,9 +649,9 @@ D2
 S
 #5164
 The Intersection ~
-  You have some to a four-way intersection.  To the north is a large
-spacial chamber.  and to the east and west are smailler chambers.
-you hear someone speaking to the north. 
+  You have come to a four-way intersection.  To the north is a large
+spacial chamber, and to the east and west are smaller chambers.  You hear
+someone speaking to the north. 
 ~
 29 520 1
 D0

@@ -1996,7 +1996,7 @@ S
 Outside the East Gate of Midgaard~
   You are by two small towers that have been built into the city wall and
 connected with a footbridge across the heavy wooden gate. To the east the
-plains stretch out in the distance.  A small path leads north 
+plains stretch out in the distance.  A small path leads west.
 ~
 19 0 1
 D1
@@ -2498,7 +2498,7 @@ G 3     1206     9999
 G 4     1207     9999
 G 5     1208     9999
 M 0     1212     1     1211    The receptionist
-*D 0     1211     4     2    Mortals clan hall, up from receptionist
+*                      D 0     1211     4     2    Mortals clan hall, up from receptionist
 M 0     1213     1     1245    A Captain (selling boats) at Levee
 G 1     1235     9999          Give a raft to the captain
 G 2     1236     9999          Give canoe to Captain

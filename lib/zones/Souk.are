@@ -878,11 +878,11 @@ A
 #ROOMS
 #6750
 The Dock~
-  You take a second to get your legs firmly underneath you after the
-long journey.  The brine in the air and the trash in the water are
-enough to make you nauseous.  You barely hold on to your lunch as
-you feel the stifling heat and humidity.  Through the haze, you see
-a large, open air building to the south. 
+You take a second to get your legs firmly underneath you after the long
+journey.  The brine in the air and the trash in the water are enough to
+make you nauseous.  You barely hold on to your lunch as you feel the
+stifling heat and humidity.  Through the haze, you see a large, open air
+building to the south.
 ~
 41 12 2
 D0
@@ -896,10 +896,10 @@ D2
 S
 #6751
 Siamese Customs~
-  Siamese officials hustle around the room, amidst a clamor of
-screaming and flying paperwork.  It's incredible that they have so
-much energy in such a horrible environment.  You plow your way through
-the crowd and subject yourself to a quick search. 
+Siamese officials hustle around the room, amidst a clamor of screaming
+and flying paperwork.  It's incredible that they have so much energy in
+such a horrible environment.  You plow your way through the crowd and
+subject yourself to a quick search. 
 ~
 41 8 0
 D0
@@ -921,11 +921,10 @@ D3
 S
 #6752
 Custom Security~
-  This is not the room you want to come in.  This is the office
-of the chief of Siamese Customs.  The only items in the room are
-his desk, a chair and a rack of massive weapons and whips along the
-walls. Interrogation is not a pleasant process in this corner of the
-world. 
+This is not the room you want to come in.  This is the office of the
+chief of Siamese Customs.  The only items in the room are his desk, a
+chair and a rack of massive weapons and whips along the walls.
+Interrogation is not a pleasant process in this corner of the world. 
 ~
 41 8 0
 D1
@@ -935,11 +934,11 @@ D1
 S
 #6753
 Impound Storage~
-  This is nothing like the clutter and mayhem in the office.
-One sedate guard sits at a desk, shuffling through a neat stack of
-paperwork. The roof runs for a long distance off to the east, and
-underneath it all is row upon row of boxes of all sizes and shapes.
-Each aisle is marked in some system that you can't figure out. 
+This is nothing like the clutter and mayhem in the office. One sedate
+guard sits at a desk, shuffling through a neat stack of paperwork. The
+roof runs for a long distance off to the east, and underneath it all is
+row upon row of boxes of all sizes and shapes. Each aisle is marked in
+some system that you can't figure out. 
 ~
 41 8 0
 D3
@@ -949,10 +948,10 @@ D3
 S
 #6754
 The Path to Market~
-  You hesitate to call this well travelled way a road.  Along both
-sides of you are towering banyan trees, finally providing a little
-shade. Hawkers from the stores on both sides shout to every passerby
-they see. The huge din of the market is readily apparent from here. 
+You hesitate to call this well travelled way a road.  Along both sides of
+you are towering banyan trees, finally providing a little shade. Hawkers
+from the stores on both sides shout to every passerby they see. The huge
+din of the market is readily apparent from here. 
 ~
 41 0 1
 D0
@@ -974,11 +973,10 @@ D3
 S
 #6755
 The Money Changer~
-  Siam considers itself a port of the world, and is prepared to deal
-with any trader, as long as they have coin.  For the right amount,
-this office will convert whatever foreign currency you have to the
-local system.  Of course, as in any other banking office, the walls
-are lined by guards. 
+Siam considers itself a port of the world, and is prepared to deal with
+any trader, as long as they have coin.  For the right amount, this office
+will convert whatever foreign currency you have to the local system.  Of
+course, as in any other banking office, the walls are lined by guards. 
 ~
 41 0 1
 D1
@@ -988,12 +986,12 @@ D1
 S
 #6756
 Bolo's Rickshaws~
-  Men of all ages run around the place, sit in corners smoking, and
-entertain themselves with some game involving dice, leaves and a lot
-of screaming.  The figure you notice is massive.  He sits behind a
-desk and greets you calmly in the confusion.  You can't quite figure
-out what you'd need a rickshaw for, but not only will he sell you
-one, but he'll also rent a driver too. 
+Men of all ages run around the place, sit in corners smoking, and
+entertain themselves with some game involving dice, leaves and a lot of
+screaming.  The figure you notice is massive.  He sits behind a desk and
+greets you calmly in the confusion.  You can't quite figure out what
+you'd need a rickshaw for, but not only will he sell you one, but he'll
+also rent a driver too. 
 ~
 41 0 1
 D3
@@ -1003,12 +1001,11 @@ D3
 S
 #6757
 Siamese Market~
-  This is the most incredible market you have ever seen.  Vendors from
-all over the world ply their wares, ranging from the common to the
-most extraordinary things you have ever seen.  Any item you could
-imagine is being bought and sold at one of the carts that pack this
-area.  The scents are so varied and powerful that you begin to feel
-intoxicated. 
+This is the most incredible market you have ever seen.  Vendors from all
+over the world ply their wares, ranging from the common to the most
+extraordinary things you have ever seen.  Any item you could imagine is
+being bought and sold at one of the carts that pack this area.  The
+scents are so varied and powerful that you begin to feel intoxicated. 
 ~
 41 0 1
 D0
@@ -1030,10 +1027,9 @@ D3
 S
 #6758
 Faroukh's Apothecary~
-  Siam caters to foreigners, and Faroukh caters to sick foreigners.
-He has medicines to heal the ills of the natives and visitors who have
-gotten sick for some reason or other.  Usually eating each other's
-food. 
+Siam caters to foreigners, and Faroukh caters to sick foreigners. He has
+medicines to heal the ills of the natives and visitors who have gotten
+sick for some reason or other.  Usually eating each other's food. 
 ~
 41 8 0
 D1
@@ -1047,11 +1043,11 @@ D3
 S
 #6759
 Paresh's Cuisine~
-  This small, quiet restaurant offers a much needed solace from the
+This small, quiet restaurant offers a much needed solace from the
 insanity going on in the market.  Paresh rushes about furiously,
-attending to his patrons.  The tables are lit by candles, and paper
-walls divide the dining room.  Some sort of racket is coming out of
-the kitchen. 
+attending to his patrons.  The tables are lit by candles, and paper walls
+divide the dining room.  Some sort of racket is coming out of the
+kitchen. 
 ~
 41 8 0
 D1
@@ -1065,11 +1061,10 @@ D3
 S
 #6760
 The Kitchen~
-  A huge cook stands amid a disgusting kitchen.  Dogs and cats run
-about, prying at whatever they can get into.  A butcher chases after
-them, hacking them up on the kitchen floor and tossing the bits to
-the cook.  Anything you ate earlier quickly becomes a part of the
-mess on the floor. 
+A huge cook stands amid a disgusting kitchen.  Dogs and cats run about,
+prying at whatever they can get into.  A butcher chases after them,
+hacking them up on the kitchen floor and tossing the bits to the cook. 
+Anything you ate earlier quickly becomes a part of the mess on the floor. 
 ~
 41 8 0
 D3
@@ -1079,12 +1074,12 @@ D3
 S
 #6761
 The Temple~
-  The Siamese believe that the gods have smiled on them and blessed
-them with exceptional trading ability.  This is where they come to pay
-thanks and give homage.  It is a massive edifice.  The roof soars above
-you made of the purest white and pink marble.  Columns supporting the
-roof are decorated with the most intricate gold.  Monks and citizens
-walk slowly about, mumbling in prayer or passing through on business. 
+The Siamese believe that the gods have smiled on them and blessed them
+with exceptional trading ability.  This is where they come to pay thanks
+and give homage.  It is a massive edifice.  The roof soars above you made
+of the purest white and pink marble.  Columns supporting the roof are
+decorated with the most intricate gold.  Monks and citizens walk slowly
+about, mumbling in prayer or passing through on business. 
 ~
 41 8 0
 D0
@@ -1106,12 +1101,11 @@ D3
 S
 #6762
 Southern Market~
-  A marble fountain sits at the center of the furious trading.
-It spews forth a column of water which occasionally cools the air.
-The trading seems to be even more furious here than to the north, as
-this is more of a local center.  The courtesy shown to foreigners is
-lacking here, and you are constantly fighting your way through the
-crowd. 
+A marble fountain sits at the center of the furious trading. It spews
+forth a column of water which occasionally cools the air. The trading
+seems to be even more furious here than to the north, as this is more of
+a local center.  The courtesy shown to foreigners is lacking here, and
+you are constantly fighting your way through the crowd. 
 ~
 41 8 0
 D0
@@ -1129,11 +1123,11 @@ D3
 S
 #6763
 Gateway to the Temple~
-  A massive gate, wrought entirely in burnished gold, marks the
-entrance to the palace.  The King is a devout man and requires close
-access to the temple.  The finest of his guards protect this gate, so
-that only his chosen guests and visitors may meet him.  Through the
-gates you see a massive palace gleaming. 
+A massive gate, wrought entirely in burnished gold, marks the entrance to
+the palace.  The King is a devout man and requires close access to the
+temple.  The finest of his guards protect this gate, so that only his
+chosen guests and visitors may meet him.  Through the gates you see a
+massive palace gleaming. 
 ~
 41 8 0
 D1
@@ -1147,12 +1141,12 @@ D3
 S
 #6764
 Along the Golden Path~
-  The King has seen fit to pave his path to the temple in solid
-gold. It is the most opulent display of wealth you have ever seen.
-Guards are spaced at perfect intervals along the way, standing as
-erect as the trees that line the path.  It is quiet here, except
-for the chirping of some exotic bird.  The eyes of the guards remain
-constantly vigilant on all who pass this way. 
+The King has seen fit to pave his path to the temple in solid gold. It is
+the most opulent display of wealth you have ever seen. Guards are spaced
+at perfect intervals along the way, standing as erect as the trees that
+line the path.  It is quiet here, except for the chirping of some exotic
+bird.  The eyes of the guards remain constantly vigilant on all who pass
+this way. 
 ~
 41 8 0
 D1
@@ -1170,11 +1164,11 @@ D3
 S
 #6765
 Before the Palace~
-  The spires of the palace are now clearly visible.  The area is lit
-up day or night in order that the jewels and metals that adorn this
-palace can be constantly seen.  Surely, Siam is the most wealthy
-land you have seen.  The ever present guards take their duties most
-seriously and scrutinize all passers by. 
+The spires of the palace are now clearly visible.  The area is lit up day
+or night in order that the jewels and metals that adorn this palace can
+be constantly seen.  Surely, Siam is the most wealthy land you have seen. 
+The ever present guards take their duties most seriously and scrutinize
+all passers by. 
 ~
 41 8 0
 D1
@@ -1188,11 +1182,11 @@ D3
 S
 #6766
 Entrance to the Palace~
-  You have entered the palace of the King of Siam.  The floor is made
-of well worn, but highly polished marble.  More columns decorate the
-area, and support the high roof.  The area is open, with fountains
-and trees standing just outside the columns.  Servants rush quietly
-along the walls, dressed in simple gowns. 
+You have entered the palace of the King of Siam.  The floor is made of
+well worn, but highly polished marble.  More columns decorate the area,
+and support the high roof.  The area is open, with fountains and trees
+standing just outside the columns.  Servants rush quietly along the
+walls, dressed in simple gowns. 
 ~
 41 8 0
 D1
@@ -1206,9 +1200,9 @@ D3
 S
 #6767
 Hidden Passage~
-  This narrow path is made up by the wooden supports for the marble
-walls.  Apparently, the King has need for some hidden route out of
-his room.  There is no telling where it ends. 
+This narrow path is made up by the wooden supports for the marble walls. 
+Apparently, the King has need for some hidden route out of his room. 
+There is no telling where it ends. 
 ~
 41 9 0
 D1
@@ -1222,11 +1216,11 @@ D2
 S
 #6768
 Entrance to the Monks' Quarters~
-  Here the yellow-robed monks speak amongst themselves.  They are both
-the spiritual leaders of the people, and the guards of the temple.
-In this room they rest and train.  The sound of bodies falling to
-the straw mats constantly echoes through this room.  Although they
-never bear arms, these monks are powerful opponents. 
+Here the yellow-robed monks speak amongst themselves.  They are both the
+spiritual leaders of the people, and the guards of the temple. In this
+room they rest and train.  The sound of bodies falling to the straw mats
+constantly echoes through this room.  Although they never bear arms,
+these monks are powerful opponents. 
 ~
 41 8 0
 D1
@@ -1240,9 +1234,9 @@ D3
 S
 #6769
 Monks' Quarters~
-  Still more monks fill this room.  Here however, they are in
-various stages of dress, many wear only the silk undergarments of
-the robes. All turn and glare at the foreigners who have entered. 
+Still more monks fill this room.  Here however, they are in various
+stages of dress, many wear only the silk undergarments of the robes. All
+turn and glare at the foreigners who have entered. 
 ~
 41 8 0
 D1
@@ -1252,9 +1246,9 @@ D1
 S
 #6770
 Back Alley~
-  You manage to pick your way amidst the trash and rubble.  This is
-the most disgusting place you have ever seen.  Some sort of animal
-must have a den here, and the smell is overpowering. 
+You manage to pick your way amidst the trash and rubble.  This is the
+most disgusting place you have ever seen.  Some sort of animal must have
+a den here, and the smell is overpowering. 
 ~
 41 1 4
 D1
@@ -1268,10 +1262,10 @@ D2
 S
 #6771
 Back Alley~
-  You manage to pick your way amidst the trash and rubble.  This is
-the most disgusting place you have ever seen.  Some sort of animal
-must have a den here, and the smell is overpowering.  Rats scurry
-off through holes to the south and east. 
+You manage to pick your way amidst the trash and rubble.  This is the
+most disgusting place you have ever seen.  Some sort of animal must have
+a den here, and the smell is overpowering.  Rats scurry off through holes
+to the south and east. 
 ~
 41 1 4
 D0
@@ -1293,12 +1287,12 @@ D3
 S
 #6772
 Storage Shed~
-  Apparently this room was once used as a storage shed of some
-kind. The packaging has all decayed and the contents have fallen
-out onto the ground.  Apparently it was rotten foodstuff, and the
-scavengers have taken over.  Maggots swarm over piles in the corner
-and rats stroll about, picking away at the trash.  You catch a glimpse
-of movement to the west. 
+Apparently this room was once used as a storage shed of some kind. The
+packaging has all decayed and the contents have fallen out onto the
+ground.  Apparently it was rotten foodstuff, and the scavengers have
+taken over.  Maggots swarm over piles in the corner and rats stroll
+about, picking away at the trash.  You catch a glimpse of movement to the
+west. 
 ~
 41 1 4
 D0
@@ -2702,20 +2696,20 @@ D1
 S
 #6858
 Cast Off!~
-  "Cast Off!  " Yells the Captain.  You are on your way! 
+"Cast Off!"  yells the Captain.  You are on your way!
 ~
 41 4 -1 60 6859 1 0
 S
 #6859
 Sailing~
-  It's a gentle, smooth ride as you relax in anticipation of arrival. 
+It's a gentle, smooth ride as you relax in anticipation of arrival.
 ~
 41 4 -1 60 6860 1 0
 S
 #6860
 Malacca Sighted!~
-  You spot Malacca!  It's just a short distance more to the fabled
-trading port! 
+You spot Malacca!  It's just a short distance more to the fabled trading
+port!
 ~
 41 4 -1 60 6800 1 0
 S

@@ -391,9 +391,9 @@ The once tyrannical King of Corinth has been consigned to barring
 unqualified characters from entering the Tower.  A Sisyphean task indeed.
 ~
 3 0 1000 A 4
-45 -20 -20 45d8+1383 5d8+23
+50 -20 -20 50d8+1721 5d8+28
 6000 110000
--1 -1 1
+-1 -1 4 0 1048576 0
 P
 blocker sisyphus west <10
 P
@@ -406,7 +406,7 @@ F
 ~
 #OBJECTS
 #1106
-bread~
+bread loaf~
 a bread~
 A loaf of bread has been left here.
 ~
@@ -424,7 +424,7 @@ A cup has been set here.
 16 16 0 0
 1 2 1
 #1108
-loaf~
+loaf french bread~
 a french loaf~
 A loaf of french bread has been left here
 ~
@@ -433,7 +433,7 @@ A loaf of french bread has been left here
 12 0 0 0
 1 8 1
 #1109
-biscuit~
+biscuit bread~
 a biscuit~
 A biscuit is here.
 ~
