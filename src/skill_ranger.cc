@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1995/11/11 20:09:47 $
-*  $Revision: 1.2 $
+*  $Date: 1995/11/13 18:59:12 $
+*  $Revision: 1.3 $
 */
 #include "config.h"
 
@@ -378,11 +378,6 @@ void do_camouflage(struct char_data *ch, char *argument, int cmd)
       return;
   }
   
-  if(MOUNTED(ch)) {
-    send_to_char("Your mount is too big for you to camouflage.\n\r", ch);
-    return;
-  }
-
   if (!can_do(ch, SKILL_CAMOUFLAGE, FALSE))
     return;
 
@@ -449,11 +444,6 @@ void do_fletchery(struct char_data *ch, char *argument, int command)
 
   if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) {
     send_to_char("Yeah, and while your at it go play a nice merc MUD...try a forest dope.\n\r", ch);
-    return;
-  }
-
-  if(MOUNTED(ch)) {
-    send_to_char("You don't want to try that while mounted...it would play havoc with the construction of a long, straight shaft.\n\r", ch);
     return;
   }
 
@@ -539,11 +529,6 @@ void do_bowyery(struct char_data *ch, char *argument, int command)
 
   if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) {
     send_to_char("What are you going to do, make a bow out of stone?\n\r", ch);
-    return;
-  }
-
-  if (MOUNTED(ch)) {
-    send_to_char("Boy, that would be some bow you would make bouncing around on that beast.\n\r",ch);
     return;
   }
 
