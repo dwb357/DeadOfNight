@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/28 18:41:20 $
-*  $Revision: 1.80 $
+*  $Author: smith $
+*  $Date: 2001/04/15 12:57:56 $
+*  $Revision: 1.81 $
 ************************************************************************* */
 
 #include "config.h"
@@ -895,6 +895,7 @@ const char *action_bits[] =
     "IMMOBILE",
     "TRAILING",
     "CONCENTRATING",
+    "SWINDLER",
     "\n"
     };
 
