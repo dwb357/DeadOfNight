@@ -6,7 +6,7 @@ A ticket collector stands here, looking alert.
 ~
 Standing a full 6'5" tall, and seemingly built of muscle, the ticket
 collector seems more like a bouncer than the sort of person you'd expect
-to be working in an Opera house.
+to be working in an opera house.
 ~
 2 33816624 0 A 4
 45 -20 -20 45d8+1383 5d8+23
@@ -29,7 +29,7 @@ A ticket collector stands here, looking alert.
 ~
 Standing a full 6'5" tall, and seemingly built of muscle, the ticket
 collector seems more like a bouncer than the sort of person you'd expect
-to be working in an Opera house.
+to be working in an opera house.
 ~
 2 33816624 0 A 4
 45 -20 -20 45d8+1383 5d8+23
@@ -109,7 +109,7 @@ guard high bard janice~
 Janice, the Bard Guildguard~
 A small looking woman stands here, tapping on a drum.
 ~
-Diminutive in stature, Janice is still one of the Realms' greatest bards,
+Diminutive in stature, Janice is still one of the realm's greatest bards,
 and has chosen to protect these halls.
 ~
 2 33816736 0 A 4
@@ -129,7 +129,7 @@ F
 #16206
 noble woman~
 A noble woman~
-A finely dressed noble woman sits here, watching the Opera.
+A finely dressed noble woman sits here, watching the opera.
 ~
 Dressed in one of the most exquisite ballgowns you have ever seen, this
 noble woman is intent on watching the opera.
@@ -166,7 +166,7 @@ F
 #16200
 opera glasses~
 a set of opera glasses~
-a small set of opera glasses lie here
+A small set of opera glasses lies here.
 ~
 use~
 11 68 524289 511
@@ -203,7 +203,7 @@ L
 #16203
 drum~
 a simple drum~
-a simple drum lies here.
+A simple drum lies here.
 ~
 use~
 25 16 16385 0
@@ -214,7 +214,7 @@ L
 #16204
 flute~
 a simple flute~
-a simple flute lies here.
+A simple flute lies here.
 ~
 use~
 25 16 16385 0
@@ -225,7 +225,7 @@ L
 #16205
 harp~
 a simple harp~
-a simple harp lies here.
+A simple harp lies here.
 ~
 use~
 25 16 16385 0
@@ -238,7 +238,7 @@ L
 The Royal Opera House~
   Off to the north lies the fabulous Royal Opera House, home of fine arts
 and legendarily the current workplace of some of the most talented bards
-in the Realms.  The amazing architecture looms out of the surrounding
+in the realms.  The amazing architecture looms out of the surrounding
 city like some giant bird had landed and spread its wings in triumph and
 then been frozen in place by colossal magic.
 ~
@@ -276,7 +276,7 @@ S
 #16202
 Stairs to the Balcony~
   A vast staircase winds upwards towards the first balconies and the
-private boxes of the Opera House.  Fewer people seem to be heading up the
+private boxes of the opera house.  Fewer people seem to be heading up the
 stairs here, perhaps because of the cost of the tickets for these seats.
 ~
 0 524296 0
@@ -291,7 +291,7 @@ D4
 S
 #16203
 Entrance to the Stalls~
-  The vast majority of the patrons of the Opera House seem to be heading
+  The vast majority of the patrons of the opera house seem to be heading
 this way towards the stalls.  These, although still giving an excellent
 view of the performances, are significantly cheaper to purchase than
 those in the balconies.
@@ -329,7 +329,7 @@ D3
 S
 #16205
 Backstage Access~
-  Away from the crowds outside, the Opera House sounds peaceful, mainly
+  Away from the crowds outside, the opera house sounds peaceful, mainly
 due to the faint strains of beautiful music wafting in your direction
 from along this corridor.
 ~
@@ -391,7 +391,7 @@ S
 #16209
 Entrance to the Balcony~
   A large man stands at the top of the stairs, blocking the way north
-into the balcony and west into the private boxes, collecting tickets.
+into the balcony and west into the private boxes, and collecting tickets.
 ~
 0 524296 0
 D5
@@ -409,9 +409,9 @@ D3
 S
 #16210
 The Balcony~
-  As you enter the balcony, the lights go down, and the performance below
-starts.  Beautiful music and song wafts up towards you, and from your
-seats, you have a wonderful view of the dancing and actors on the stage
+  As you enter the balcony the lights go down and the performance below
+starts.  Beautiful music and song wafts up towards you and, from your
+seat, you have a wonderful view of the dancing and actors on the stage
 below.
 ~
 0 524296 0
@@ -449,9 +449,12 @@ S
 #16213
 !!!!!!! UH  OH!!!!!!!~
   WOW!!!  Its dark.  You know the high level bard guildmaster is around
-here somewhere, but where?  This room looks simple enough... WAIT... what
-was that...
-  ... CLICK CLICK ...  WHOOSH!!! 
+here somewhere, but where?  This room looks simple enough... 
+WAIT... 
+
+what was that??
+
+... CLICK CLICK ... WHOOSH!!! 
 ~
 0 524873 -1 16 16200 3 16 0
 D3
@@ -467,8 +470,8 @@ S
 A Long Corridor~
   Lining the walls of this huge corridor are examples of every type of
 instrument you could possibly imagine.  Drums, cymbals, flutes, harps,
-lutes, and several that you have no idea of the name for.  Off to the
-north, you can hear the sounds of harp music.
+lutes, and several whose names you do not even know.  Off to the north,
+you can hear the sounds of harp music.
 ~
 0 524872 0
 D2

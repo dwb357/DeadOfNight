@@ -25,7 +25,7 @@ F
 #2172
 dragon brass~
 the brass dragon~
-A very large brass dragon steps out of the darkness and says 'Hello'.
+A very large brass dragon steps out of the darkness and says, 'Hello'.
 ~
 This is a very large lizard like creature.  Its burnished brass scales
 gleam in the light from your torch.
@@ -202,7 +202,7 @@ A fiery green emerald sits here.
 The Rickety Rope Bridge~
   You carefully begin to walk across the bridge, but suddenly your foot
 slips down in between the ropes and get stuck!  Then the rope breaks and
-you fall... ... and fall and fall and fall... to your DEATH on the rocks
+you fall... and fall and fall and fall... to your DEATH on the rocks
 below. 
 ~
 33 4 5
@@ -244,7 +244,7 @@ S
 The Mysterious Lair~
   You have stumbled upon the home of something.  From the treasure
 haphazardly strewn about and the rotting carcasses, you would guess
-that this is a dragon's lair.  As to what type, you can't really say.
+that this is a dragon's lair... but what type, you can't really say.
 The cave narrows out into a tunnel to the west. 
 ~
 33 137 5
@@ -289,7 +289,7 @@ D2
 S
 #2177
 A Narrow Crack~
-  This part of the tunnel is the hardest to move through as the walls
+  This part of the tunnel is the hardest to move through, as the walls
 move in to meet you. 
 ~
 33 9 5
@@ -333,11 +333,14 @@ D4
 0 0 2018
 S
 #2180
-!!!!!!!  UH O  !!!!!!!!~
+!!!!!!!  UH OH  !!!!!!!!~
   WOW!!!  Its dark.  You know the high level thief guildmaster is around
-here somewhere, but where?  This room looks simple enough...  WAIT...
-what was that...
-  ... CLICK CLICK ...  WHOOSH!!! 
+here somewhere, but where?  This room looks simple enough... 
+WAIT... 
+
+what was that??
+
+... CLICK CLICK ... WHOOSH!!! 
 ~
 33 589 -1 6 2172 1 0
 D0
@@ -352,7 +355,7 @@ S
 #2181
 A TIGHT SQUEEZE!!!~
   The walls seems to encase you in a tomb of rock.  It is very tight in
-here.  Wait was that a movement?  You can see a glowing light below. 
+here.  Wait, was that a movement?  You can see a glowing light below. 
 ~
 33 589 1
 D2
@@ -366,7 +369,7 @@ D5
 S
 #2182
 Entrance to the Thieves' Guild~
-  You hear the familiar chant of the thieves cant resounding throughout
+  You hear the familiar chant of the thieves' cant resounding throughout
 this oblong shaped chamber.  There is a large man cloaked in a glowing
 suit of leather armor standing before you!! 
 ~
@@ -386,7 +389,7 @@ Thieves Society Treasure Room!!~
 the mother load.  Actually, this is the treasure chamber for the thieves
 society of Pancea.  You feel a breeze rustle your hair as you turn to see
 what caused it you think you see someone.  Must be your imagination?!? 
-'DO YOU WISH TO TRAIN OR NOT?', a soft voice speaks from nowhere. 
+'DO YOU WISH TO TRAIN OR NOT?' a soft voice speaks from nowhere. 
 ~
 33 589 0
 D4
