@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/04/18 22:33:58 $
-*  $Revision: 1.227 $
+*  $Date: 2001/04/18 22:57:02 $
+*  $Revision: 1.228 $
 */
 
 #include "config.h"
@@ -3358,7 +3358,7 @@ int WeaponCheck(char_data *ch, char_data *v,
     // non-magic at level 10, and then they get a further +1 for each
     // 10 levels they advance
     int total = 0;
-    if(IS_NPC(ch) && ((total = GET_MAX_LEVEL(ch) / 10) >= Immunity))
+    if(IS_NPC(ch) && ((total = (GET_MAX_LEVEL(ch) / 10)) > Immunity))
        return dam;
 
     // no weapon, obviously it's not magic
