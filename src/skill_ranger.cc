@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:07 $
-*  $Revision: 1.35 $
+*  $Date: 1997/09/30 03:56:43 $
+*  $Revision: 1.36 $
 */
 #include "config.h"
 
@@ -540,8 +540,6 @@ void do_stun(struct char_data *ch, char *argument, int command)
 	stun_opponent(ch, target, SKILL_STUN, -4);
 	GET_POS(target) = POSITION_STUNNED;
     }
-
-    set_fighting (ch,target);
 }  
 
 void do_animal_friendship(struct char_data *ch, char *argument,int command)
