@@ -906,11 +906,14 @@ void affected_type::expire(void)
 
 void affected_type::show_expire(void)
 {
-    if((m_type > 0) && 
+    char_data* h = holder();
+
+    if(h &&
+       (m_type > 0) && 
        (m_type <= MAX_SKILLS) &&
        (!m_next || (m_next->m_type != m_type)) &&
        (*spell_wear_off_msg[m_type]))
-	print_ch(holder(), "%s\n\r", spell_wear_off_msg[m_type]);
+	print_ch(h, "%s\n\r", spell_wear_off_msg[m_type]);
 }
 
 void affected_type::do_expire(void)

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:16 $
-*  $Revision: 1.51 $
+*  $Date: 1997/12/19 20:45:25 $
+*  $Revision: 1.52 $
 ************************************************************************* */
 
 #include "config.h"
@@ -172,7 +172,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "spell 151 please report.",
     "spell 152 please report.",
     "spell 153 please report.",
-    "Your stunned state wears off.",
+    "spell 154 please report.",
     "spell 155 please report.",
     "spell 156 please report.",
     "spell 157 please report.",

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/06 01:47:33 $
-*  $Revision: 1.42 $
+*  $Date: 1998/02/16 00:05:48 $
+*  $Revision: 1.43 $
 */
 #include "config.h"
 
@@ -331,6 +331,15 @@ public:
 	queue(next_pulse(PULSE_VIOLENCE), TRUE);
     }
 	    
+    // override so that all causes of stunning show this message
+    void show_expire(void)
+    {
+	char_data*	stunee = holder();
+
+	if(stunee)
+	    send_to_char("You shake off your inaction.\n\r", stunee);
+    }
+
     void do_expire(void)
     {
 	char_data*	stuner = caster();
@@ -339,7 +348,6 @@ public:
 
 	if(stunee)
 	{
-	    send_to_char("You shake off your inaction.\n\r", stunee);
 	    act("$n shakes $s head and looks around furiously.",
 		TRUE, stunee, NULL, NULL, TO_ROOM);
 
