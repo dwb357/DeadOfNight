@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:56:19 $
-*  $Revision: 1.112 $
+*  $Date: 2000/07/31 02:06:26 $
+*  $Revision: 1.113 $
  */
 
 
@@ -1683,7 +1683,9 @@ void SetRacialAttribs ( char_data *ch)
 	break;
     case RACE_VAMPIRE:
 	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
-	SET_BIT(ch->immune, IMM_NONMAG | IMM_CHARM | IMM_SLEEP);
+	SET_BIT(ch->immune, IMM_CHARM | IMM_SLEEP);
+	if(!IS_PC(ch) || GET_MAX_LEVEL(ch) >= 25)
+	    SET_BIT(ch->immune, IMM_NONMAG);
 	if(ch->skills)
 	{
 	    if(ch->skills[SKILL_BLEED].learned == 0)
