@@ -2,8 +2,8 @@
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/30 18:09:17 $
-*  $Revision: 1.33.2.1 $
+*  $Date: 2000/01/14 18:49:25 $
+*  $Revision: 1.34 $
 */
 #include "config.h"
 
@@ -262,13 +262,24 @@ public:
 
     void fail(char_data* c, char_data* v)
     {
-	act("$n grabs you and easily tosses you onto the street.",
-	    FALSE,c,0,v,TO_VICT);
-	act("$n grabs $N roughly and throws $M onto the street.",
-	    FALSE,c,0,v,TO_ROOM);
-	act("You grab $N and throw him onto the street.",
-	    FALSE,c,0,v,TO_CHAR);
-	SET_POS(v, POSITION_SITTING);
+	if(!MOUNTED(v)) {
+	    act("$n grabs you and easily tosses you onto the street.",
+		FALSE,c,0,v,TO_VICT);
+	    act("$n grabs $N roughly and throws $M onto the street.",
+		FALSE,c,0,v,TO_ROOM);
+	    act("You grab $N and throw him onto the street.",
+		FALSE,c,0,v,TO_CHAR);
+	    SET_POS(v, POSITION_SITTING);
+	}
+	else {
+	    act("$n grabs you off your mount and easily tosses you onto the street.",
+		FALSE,c,0,v,TO_VICT);
+	    act("$n grabs $N roughly off $S mount and throws $M onto the street.",
+		FALSE,c,0,v,TO_ROOM);
+	    act("You grab $N off his mount and throw him onto the street.",
+		FALSE,c,0,v,TO_CHAR);
+	    Dismount(v, v->mounted_on, POSITION_SITTING);
+	}
     }
 };
 
