@@ -1,12 +1,13 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/07 04:13:00 $
-*  $Revision: 1.11 $
+*  $Date: 1998/01/10 06:50:40 $
+*  $Revision: 1.12 $
 */
 
 #include "config.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "structs.h"
 #include "channels.h"
@@ -22,8 +23,9 @@
 typedef struct
 {
     int  cmd_no;
-    int  (*filter_proc)(struct char_data* sender, 
-			struct char_data* receiver);
+    int  (*filter_proc)(char_data* sender, 
+			char_data* receiver,
+			const char* message);
     int  mana_cost;
     char *mess_fmt;
     char *channel_name;
@@ -32,15 +34,15 @@ typedef struct
 } channel_info;
 
 /* forward declarations */
-static int flt_think(struct char_data* sender, struct char_data* receiver);
-static int flt_imp(struct char_data* sender, struct char_data* receiver);
-static int flt_shout(struct char_data* sender, struct char_data* receiver);
-static int flt_auction(struct char_data* sender, struct char_data* receiver);
-static int flt_clan(struct char_data* sender, struct char_data* receiver);
-static void tell_channel(struct char_data* ch,
+static int flt_think(char_data* sender, char_data* receiver, const char* msg);
+static int flt_imp(char_data* sender, char_data* receiver, const char* msg);
+static int flt_shout(char_data* sender, char_data* receiver, const char* msg);
+static int flt_auction(char_data* sender, char_data* receiver, const char* msg);
+static int flt_clan(char_data* sender, char_data* receiver, const char* msg);
+static void tell_channel(char_data* ch,
 			 channel_info* channel,
 			 char* argument);
-static void who_channel(struct char_data* ch, channel_info* channel);
+static void who_channel(char_data* ch, channel_info* channel);
 
 static channel_info channels[] =
 {
@@ -74,17 +76,20 @@ channel_info *find_channel (int cmd)
     return NULL;
 }
 
-int flt_think (struct char_data *ch, struct char_data *vict)
+int flt_think (char_data *ch, char_data *vict, const char* mess)
 {
-    return (IS_GOD(vict));
+    if(!IS_GOD(vict))
+	return false;
+
+    return (*mess != '#') || (GET_TRUST(vict) >= atoi(mess + 1));
 }
 
-int flt_imp (struct char_data *ch, struct char_data *vict)
+int flt_imp (char_data *ch, char_data *vict, const char* mess)
 {
     return (GET_TRUST(vict) > TRUST_LORD);
 }
 
-int flt_shout (struct char_data *ch, struct char_data *vict)
+int flt_shout (char_data *ch, char_data *vict, const char* mess)
 {
     struct room_data* rp = 0;
     
@@ -94,7 +99,7 @@ int flt_shout (struct char_data *ch, struct char_data *vict)
 	   (GET_POS(vict) >= POSITION_RESTING));
 }
 
-int flt_auction (struct char_data *ch, struct char_data *vict)
+int flt_auction (char_data *ch, char_data *vict, const char* mess)
 {
     struct room_data* rp = 0;
     
@@ -103,7 +108,7 @@ int flt_auction (struct char_data *ch, struct char_data *vict)
 	   !IS_SET(rp->room_flags, SILENCE));
 }
 
-int flt_clan (struct char_data *ch, struct char_data *vict)
+int flt_clan (char_data *ch, char_data *vict, const char* mess)
 {
     struct room_data* rp = 0;
     struct CGuild* guild;
@@ -118,7 +123,7 @@ int flt_clan (struct char_data *ch, struct char_data *vict)
 	    guild->IsMember(ch)));
 }
 
-void do_comm(struct char_data *ch, char *argument, int cmd)
+void do_comm(char_data *ch, char *argument, int cmd)
 {
     channel_info *channel;
     
@@ -137,7 +142,8 @@ void do_comm(struct char_data *ch, char *argument, int cmd)
 	return;
     }
 
-    for (; *argument==' '; argument++);
+    while(isspace(*argument))
+	argument++;
 
     if(IS_SET(ch->channels, channel->flag))
     {
@@ -153,11 +159,8 @@ void do_comm(struct char_data *ch, char *argument, int cmd)
 	    print_ch(ch, "You will not hear the %s channel anymore.\n\r",
 		     channel->channel_name);
 	}
-
-	return;
     }
-
-    if(!strcmp(argument, "who"))
+    else if(!strcmp(argument, "who"))
     {
 	who_channel(ch, channel);
     }
@@ -173,7 +176,7 @@ void do_comm(struct char_data *ch, char *argument, int cmd)
     }
 }
 
-static void tell_channel(struct char_data* ch,
+static void tell_channel(char_data* ch,
 			 channel_info* channel,
 			 char* argument)
 {
@@ -182,7 +185,7 @@ static void tell_channel(struct char_data* ch,
   char some_buf[MAX_STRING_LENGTH];
   char poly_buf[50];
   struct descriptor_data* i;
-  struct char_data* vict;
+  char_data* vict;
 
   if (channel->noisy && !IS_IMMORTAL(ch) && apply_soundproof(ch))
     return;
@@ -215,7 +218,7 @@ static void tell_channel(struct char_data* ch,
   {
     vict = i->character;
     if (vict != ch && i->connected == CON_PLAYING &&
-	(*channel->filter_proc)(ch, vict) &&
+	(*channel->filter_proc)(ch, vict, argument) &&
 	!IS_SET(vict->channels, channel->flag))
     {
       if(!CAN_SEE(vict, ch))
@@ -229,10 +232,10 @@ static void tell_channel(struct char_data* ch,
   END_ITER(d_iter);
 }
 
-static void who_channel(struct char_data* ch, channel_info* channel)
+static void who_channel(char_data* ch, channel_info* channel)
 {
   struct descriptor_data* i;
-  struct char_data* vict;
+  char_data* vict;
   int	god_flag = IS_GOD(ch);
   
   EACH_DESCRIPTOR(d_iter, i)
@@ -240,7 +243,7 @@ static void who_channel(struct char_data* ch, channel_info* channel)
     vict = i->character;
     if (i->connected == CON_PLAYING &&
 	!IS_SET(vict->channels, channel->flag) &&
-	(*channel->filter_proc)(ch, vict) &&
+	(*channel->filter_proc)(ch, vict, "") &&
 	CAN_SEE(ch, vict))
     {
       if(IS_NPC(vict))
@@ -257,13 +260,13 @@ static void who_channel(struct char_data* ch, channel_info* channel)
   END_ITER(d_iter);
 }
 
-void do_channels(struct char_data* ch, char* argument, int cmd)
+void do_channels(char_data* ch, char* argument, int cmd)
 {
     channel_info*	channel;
 
     for(channel = channels ; channel->cmd_no ; channel++)
     {
-	if(channel->filter_proc(0, ch))
+	if(channel->filter_proc(0, ch, ""))
 	{
 	    print_ch(ch, "%-15s %s\n\r", channel->channel_name,
 		    IS_SET(ch->channels, channel->flag) ? "blocked" : "heard");
@@ -271,7 +274,7 @@ void do_channels(struct char_data* ch, char* argument, int cmd)
     }
 }
 
-void do_deafen(struct char_data* ch, char* argument, int cmd)
+void do_deafen(char_data* ch, char* argument, int cmd)
 {
     if(ch->channels & COM_DEAF_MASK)
     {
@@ -285,7 +288,7 @@ void do_deafen(struct char_data* ch, char* argument, int cmd)
     }
 }
 
-void do_shout(struct char_data* ch, char* arg, int cmd)
+void do_shout(char_data* ch, char* arg, int cmd)
 {
     do_comm(ch, arg, 18);
 }
