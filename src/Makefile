@@ -1,9 +1,9 @@
 #
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
-#  $Author: egreen $
-#  $Date: 1996/03/17 23:58:38 $
-#  $Revision: 1.29 $
+#  $Author: dwb $
+#  $Date: 1996/03/19 23:34:24 $
+#  $Revision: 1.30 $
 #
 
 C = cc
@@ -117,6 +117,7 @@ DMS_C =  \
 	process.$C \
 	recept.$C \
 	sblock.$C \
+	scripts.$C \
 	shop.$C \
 	signals.$C \
 	skill_cleric.$C \
@@ -145,6 +146,7 @@ DMS_C =  \
 	stats.$C \
 	strstr.$C \
 	track.$C \
+	triggers.$C \
 	util_time.$C \
 	utility.$C \
 	weather.$C \
