@@ -1,3 +1,311 @@
+#MOBILES
+#2350
+Silvanus~
+Silvanus, god of forests and nature~
+The great forest god is here.
+~
+You see a god of great strength and stature.
+~
+71 33554560 1000 A 2
+30 -4 -4 720 4d4+18
+-1 6000 110000 28
+8 8 1
+P
+generic_druid
+P
+generic_ranger
+#2351
+wolf~
+a wolf~
+A large, grey wolf sits at Silvanus' side. 
+~
+This wolf is roughly about four feet tall.  Its fur is grey and black in
+some spots.  He is extremely loyal to his master and will defend him to the
+death. 
+~
+66 0 900 A 1
+20 4 4 320 3d3+12
+-1 0 55000 13
+8 6 1
+#2352
+black dragon~
+a black dragon~
+A large black dragon grins at you devilishly. 
+~
+You have the sudden urge to run, screaming in terror.  His black scales
+are dulled with age and dirt but his eyes glow with an inner flame that
+makes your knees knock. 
+~
+4194338 32768 -500 A 1
+20 4 4 320 3d3+12
+-1 20000 55000 24
+8 8 1
+P
+BreathWeapon
+#2353
+myconoid warrior~
+a myconoid warrior~
+A myconoid warrior stands here. 
+~
+This myconoid warrior resembles a walking toadstool in humanoid form.  His
+flesh is bloated and spongy and varies in color from purple to gray. 
+~
+69 1048576 -300 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 16
+8 8 1
+P
+generic_warrior
+#2354
+guard manor~
+Loring's guard~
+Loring's guard stand's here before the door. 
+~
+This guard has a crazed look in his eye.  Underneath the mud and grime
+you see the coat of arms of Loring Manor, a black panther.
+~
+2 0 -300 A 1
+25 0 0 500 3d3+15
+5000 80000
+8 8 1
+#2355
+venus flytrap~
+a flytrap~
+A large plant sits here on the crushed bed. 
+~
+You see an eight foot tall plant sitting here.  Inside its blooming bud
+you catch a glimpse of razor-sharp teeth dripping with blood.  It snaps
+its bloodthirsty jaws at you. 
+~
+32802 0 -500 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 16
+8 8 2
+#2356
+krell~
+Krell, master at arms~
+Krell, master at arms, stands here guarding the way to his lord. 
+~
+Krell is a large man clad in once fine armor.  He looks haggard and
+doesn't fight with the same vigor he once had... 
+~
+35 0 -400 A 1
+29 -4 -3 673 3d3+18
+5800 100000
+8 8 1
+P
+generic_warrior
+#2357
+loring~
+Loring, the mad druid~
+Loring, the mad druid, is here meditating. 
+~
+Loring is an old haggard druid.  He is thin and sallow but he gathers 
+energy and vitality from the plants around him.
+~
+3 33554432 -800 A 0
+35 -8 -8 980 4d4+21
+7000 160000
+8 8 1
+P
+generic_druid
+#2358
+treant tree~
+a treant~
+A majestic oak tree stands here as if it were guarding the river.
+~
+A majestic oak stands here tall and proud.  You don't know how you are
+going to get around it. It is massive! 
+~
+4194307 0 -300 A 0
+25 0 0 500 3d3+15
+-1 5000 80000 48
+8 8 1
+P
+generic_druid
+#2359
+wolf white~
+a huge white wolf~
+A huge white wolf jumps up and pounces on you!
+~
+It's drooling at you.. better not let it get what it wants, would ruin your
+whole day.
+~
+96 0 -1000 A 0
+4 16 17 13 1d1+3
+-1 0 400 13
+8 8 1
+#2360
+yellow mold~
+the yellow mold~
+There is a spotted yellow-colored mold flourishing here. 
+~
+What did you expect? It's spores galore!
+~
+34 0 0 A 0
+3 17 18 8 1d1+2
+-1 0 300 16
+8 8 0
+#OBJECTS
+#2350
+treasure coins gold shire~
+a small treasure~
+A small treasure has been forgotten.
+
+~
+~
+20 0 1 0
+40000 0 0 0
+5 0 0
+#2351
+scroll old~
+an old scroll~
+An old scroll has been left here.
+
+~
+~
+2 0 1 0
+10 12 -1 -1
+2 500 100
+#2352
+cairn fountain dru~
+a cairn~
+A stone cairn sits here.
+~
+~
+17 0 0 0
+1000 1000 0 0
+1000 0 1
+P
+Fountain
+#2353
+tunic oak~
+an oak leaf tunic~
+A tunic made of oak leaves has been left here.
+~
+
+~
+9 321 9 223
+20 0 0 0
+5 10000 8000
+A
+9 5
+A
+12 20
+A
+8 1
+A
+40 5
+#2354
+whip leather~
+a leather whip~
+A leather whip lies in the dirt here.
+~
+~
+5 323 8193 223
+0 10 5 2
+3 80000 20000
+A
+40 5
+A
+1 2
+#2355
+fountain~
+a fountain~
+A large fountain sits in the center of the garden.
+~
+~
+17 0 0 0
+5000 5000 0 0
+5000 1000000 10
+P
+Fountain
+#2356
+treasure gold dru~
+a pile of gold~
+A sack of gold sits in the corner gathering dust.
+~
+~
+20 0 1 0
+100000 0 0 0
+5 1 1
+#2357
+sword long~
+a long sword~
+A long sword has been left here.
+~
+~
+5 0 8193 0
+0 1 8 3
+6 250 35
+#2358
+desk curved~
+the desk~
+A curved desk sits here.
+~
+~
+15 0 0 0
+100 13 2364 0
+0 0 0
+#2359
+potion mana ochre~
+an ochre potion~
+An ochre potion is on the ground.
+~
+~
+10 0 1 0
+50 100 -1 -1
+1 9543 25
+#2360
+potion energy drain sanc grey~
+a grey potion~
+A grey potion has been placed here.
+~
+~
+10 64 1 0
+18 1 25 36
+1 900 450
+#2361
+plate armor~
+a suit of full platemail~
+A suit of full platemail.
+~
+~
+9 0 9 73
+10 10 0 0
+50 11000 9575
+A
+14 -40
+#2362
+moon lantern moonlantern~
+a moonbeam lantern~
+A lantern made of woven moonbeams lies here.
+~
+~
+1 65 81921 0
+0 0 -1 0
+1 10 60
+#2363
+black onyx stone~
+a black onyx stone~
+A black onyx stone lies here.
+~
+~
+12 0 16385 14
+0 0 0 0
+2 25000 10000
+A
+40 1
+A
+12 10
+#2364
+key ebony~
+an engraved ebony key~
+A small, engraved ebony key is here.~
+~
+18 0 16385 0
+30 0 0 0
+2 500 -1
 #ROOMS
 #2350
 On a sandy bank~
@@ -237,8 +545,8 @@ S
 #2363
 Path through the forest~
   The forest path twists and turns, rises and falls as it negotiates
-increasingly rougher terrain.  The forest growth is thick, though it
-is not difficult to see clearly some distance into it. 
+increasingly rougher terrain.  The forest growth is thick, though it is
+not difficult to see clearly some distance into it. 
 ~
 14 1 3
 D0
@@ -249,6 +557,10 @@ D1
 ~
 ~
 0 -1 2364
+D2
+~
+~
+0 0 10616
 S
 #2364
 Path through the forest~
@@ -960,402 +1272,93 @@ D1
 door east~
 5 2362 2405
 S
-#MOBILES
-#2350
-Silvanus~
-Silvanus, god of forests and nature~
-The great forest god is here.
-~
-You see a god of great strength and stature.
-~
-71 33554560 1000 A 2
-30 -4 -4 720 4d4+18
--1 6000 110000 28
-8 8 1
-P
-generic_druid
-P
-generic_ranger
-#2351
-wolf~
-a wolf~
-A large, grey wolf sits at Silvanus' side. 
-~
-This wolf is roughly about four feet tall.  Its fur is grey and black in
-some spots.  He is extremely loyal to his master and will defend him to the
-death. 
-~
-66 0 900 A 1
-20 4 4 320 3d3+12
--1 0 55000 13
-8 6 1
-#2352
-black dragon~
-a black dragon~
-A large black dragon grins at you devilishly. 
-~
-You have the sudden urge to run, screaming in terror.  His black scales
-are dulled with age and dirt but his eyes glow with an inner flame that
-makes your knees knock. 
-~
-4194338 32768 -500 A 1
-20 4 4 320 3d3+12
--1 20000 55000 24
-8 8 1
-P
-BreathWeapon
-#2353
-myconoid warrior~
-a myconoid warrior~
-A myconoid warrior stands here. 
-~
-This myconoid warrior resembles a walking toadstool in humanoid form.  His
-flesh is bloated and spongy and varies in color from purple to gray. 
-~
-69 1048576 -300 A 1
-20 4 4 320 3d3+12
--1 4000 55000 16
-8 8 1
-P
-generic_warrior
-#2354
-guard manor~
-Loring's guard~
-Loring's guard stand's here before the door. 
-~
-This guard has a crazed look in his eye.  Underneath the mud and grime
-you see the coat of arms of Loring Manor, a black panther.
-~
-2 0 -300 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 1
-#2355
-venus flytrap~
-a flytrap~
-A large plant sits here on the crushed bed. 
-~
-You see an eight foot tall plant sitting here.  Inside its blooming bud
-you catch a glimpse of razor-sharp teeth dripping with blood.  It snaps
-its bloodthirsty jaws at you. 
-~
-32802 0 -500 A 1
-20 4 4 320 3d3+12
--1 4000 55000 16
-8 8 2
-#2356
-krell~
-Krell, master at arms~
-Krell, master at arms, stands here guarding the way to his lord. 
-~
-Krell is a large man clad in once fine armor.  He looks haggard and
-doesn't fight with the same vigor he once had... 
-~
-35 0 -400 A 1
-29 -4 -3 673 3d3+18
-5800 100000
-8 8 1
-P
-generic_warrior
-#2357
-loring~
-Loring, the mad druid~
-Loring, the mad druid, is here meditating. 
-~
-Loring is an old haggard druid.  He is thin and sallow but he gathers 
-energy and vitality from the plants around him.
-~
-3 33554432 -800 A 0
-35 -8 -8 980 4d4+21
-7000 160000
-8 8 1
-P
-generic_druid
-#2358
-treant tree~
-a treant~
-A majestic oak tree stands here as if it were guarding the river.
-~
-A majestic oak stands here tall and proud.  You don't know how you are
-going to get around it. It is massive! 
-~
-4194307 0 -300 A 0
-25 0 0 500 3d3+15
--1 5000 80000 48
-8 8 1
-P
-generic_druid
-#2359
-wolf white~
-a huge white wolf~
-A huge white wolf jumps up and pounces on you!
-~
-It's drooling at you.. better not let it get what it wants, would ruin your
-whole day.
-~
-96 0 -1000 A 0
-4 16 17 13 1d1+3
--1 0 400 13
-8 8 1
-#2360
-yellow mold~
-the yellow mold~
-There is a spotted yellow-colored mold flourishing here. 
-~
-What did you expect? It's spores galore!
-~
-34 0 0 A 0
-3 17 18 8 1d1+2
--1 0 300 16
-8 8 0
-#OBJECTS
-#2350
-treasure coins gold shire~
-a small treasure~
-A small treasure has been forgotten.
-
-~
-~
-20 0 1 0
-40000 0 0 0
-5 0 0
-#2351
-scroll old~
-an old scroll~
-An old scroll has been left here.
-
-~
-~
-2 0 1 0
-10 12 -1 -1
-2 500 100
-#2352
-cairn fountain dru~
-a cairn~
-A stone cairn sits here.
-~
-~
-17 0 0 0
-1000 1000 0 0
-1000 0 1
-P
-Fountain
-#2353
-tunic oak~
-an oak leaf tunic~
-A tunic made of oak leaves has been left here.
-~
-
-~
-9 321 9 223
-20 0 0 0
-5 10000 8000
-A
-9 5
-A
-12 20
-A
-8 1
-A
-40 5
-#2354
-whip leather~
-a leather whip~
-A leather whip lies in the dirt here.
-~
-~
-5 323 8193 223
-0 10 5 2
-3 80000 20000
-A
-40 5
-A
-1 2
-#2355
-fountain~
-a fountain~
-A large fountain sits in the center of the garden.
-~
-~
-17 0 0 0
-5000 5000 0 0
-5000 1000000 10
-P
-Fountain
-#2356
-treasure gold dru~
-a pile of gold~
-A sack of gold sits in the corner gathering dust.
-~
-~
-20 0 1 0
-100000 0 0 0
-5 1 1
-#2357
-sword long~
-a long sword~
-A long sword has been left here.
-~
-~
-5 0 8193 0
-0 1 8 3
-6 250 35
-#2358
-desk curved~
-the desk~
-A curved desk sits here.
-~
-~
-15 0 0 0
-100 13 2364 0
-0 0 0
-#2359
-potion mana ochre~
-an ochre potion~
-An ochre potion is on the ground.
-~
-~
-10 0 1 0
-50 100 -1 -1
-1 9543 25
-#2360
-potion energy drain sanc grey~
-a grey potion~
-A grey potion has been placed here.
-~
-~
-10 64 1 0
-18 1 25 36
-1 900 450
-#2361
-plate armor~
-a suit of full platemail~
-A suit of full platemail.
-~
-~
-9 0 9 73
-10 10 0 0
-50 11000 9575
-A
-14 -40
-#2362
-moon lantern moonlantern~
-a moonbeam lantern~
-A lantern made of woven moonbeams lies here.
-~
-~
-1 65 81921 0
-0 0 -1 0
-1 10 60
-#2363
-black onyx stone~
-a black onyx stone~
-A black onyx stone lies here.
-~
-~
-12 0 16385 14
-0 0 0 0
-2 25000 10000
-A
-40 1
-A
-12 10
-#2364
-key ebony~
-an engraved ebony key~
-A small, engraved ebony key is here.~
-~
-18 0 16385 0
-30 0 0 0
-2 500 -1
 #ZONE
 #691
 Loring's Wood~
-2449 42  2
-M 0 2358 2 2352   ; A treant
-M 0 2358 2 2352   ; A treant
-M 0 2353 11 2355   ; A myconoid warrior
-M 0 2353 11 2358   ; A myconoid warrior
-M 0 2352 1 2361   ; Black Dragon
-G 1 2363 0 		; A Black Onyx Stone
-G 2 2350 4 		; a small treasure
-G 3 2356 3 		; A pile of gold
-D 0 2361 1 1   ; Inside a mountain cave
-M 0 2353 11 2362   ; A myconoid warrior
-M 0 2359 1 2365   ; A huge white wolf
-D 0 2365 0 2   ; Path through the forest
-M 0 2353 11 2367   ; A myconoid warrior
-M 0 2353 11 2368   ; A myconoid warrior
-O 0 2352 0 2368		; A cairn
-M 0 2350 1 2369   ; Silvanus, God of Forests and Nature
-E 1 2362 3 0		; a moonbeam lantern
-E 2 2353 0 5		; An oak leaf tunic
-M 0 2351 1 2369   ; A wolf
-D 0 2369 2 2   ; Silvanus's Cottage
-D 0 2371 1 1   ; A Circle of Stone
-D 0 2371 3 1   ; A Circle of Stone
-D 0 2372 3 1   ; Entrance to Loring's Manor
-M 0 2354 8 2385   ; Loring's Guard
-E 1 2357 44 16		; a long sword
-M 0 2354 8 2385   ; Loring's Guard
-E 1 2357 44 16		; a long sword
-D 0 2385 1 2   ; Loring's Manor
-M 0 2360 5 2387   ; the yellow mold
-M 0 2353 11 2389   ; A myconoid warrior
-M 0 2360 5 2389   ; the yellow mold
-M 0 2354 8 2390   ; Loring's Guard
-M 0 2353 11 2391   ; A myconoid warrior
-M 0 2353 11 2391   ; A myconoid warrior
-M 0 2353 11 2392   ; A myconoid warrior
-D 0 2392 2 2   ; Great Hall
-D 0 2392 3 2   ; Great Hall
-M 0 2353 11 2393   ; A myconoid warrior
-M 0 2360 5 2393   ; the yellow mold
-D 0 2393 2 0   ; Great Hall
-O 0 2355 0 2394		; A fountain
-D 0 2395 0 0   ; Stairwell
-D 0 2395 1 1   ; Stairwell
-X 0 2358 2396
-O 0 2358 1 2396		; the desk
-P 1 2360 0 2358		; a grey potion
-P 2 2351 0 2358		; an old scroll
-P 3 2359 39 2358		; a potion of mana and other good things
-P 4 2359 39 2358		; a potion of mana and other good things
-D 0 2396 3 1   ; Loring's Study
-M 0 2354 8 2397   ; Loring's Guard
-G 1 2357 44 		; a long sword
-M 0 2354 8 2397   ; Loring's Guard
-G 1 2357 44 		; a long sword
-M 0 2354 8 2397   ; Loring's Guard
-G 1 2357 44 		; a long sword
-M 0 2354 8 2397   ; Loring's Guard
-G 1 2357 44 		; a long sword
-M 0 2354 8 2397   ; Loring's Guard
-G 1 2357 44 		; a long sword
-D 0 2397 0 2   ; Guard's Quarters
-D 0 2397 3 2   ; Guard's Quarters
-O 0 2356 3 2398		; A pile of gold
-O 0 2356 3 2398		; A pile of gold
-D 0 2398 1 2   ; Treasure Room
-M 0 2353 11 2399   ; A myconoid warrior
-D 0 2399 1 0   ; Stairwell
-D 0 2399 2 0   ; Stairwell
-M 0 2360 5 2400   ; the yellow mold
-D 0 2400 3 0   ; Guest room
-M 0 2355 1 2401   ; A Flytrap
-D 0 2401 0 0   ; Krell's Bedroom
-D 0 2402 0 0   ; Hallway
-D 0 2402 2 0   ; Hallway
-M 0 2360 5 2403   ; the yellow mold
-D 0 2403 0 0   ; Loring's Bedroom
-D 0 2404 2 0   ; Laboratory
-M 0 2356 1 2405   ; Krell, Master at Arms
-E 1 2361 0 5		; a suit of full platemail
-E 2 2357 44 16		; a long sword
-D 0 2405 3 2   ; Chapel Antechamber
-M 0 2357 1 2407   ; Loring, the Mad Druid
-E 1 2354 0 16		; A leather whip
-E 2 2364 1 17
-D 0 2407 1 2   ; Chapel
+2449 42 2
+M 0     2358     2     2352    ; A treant
+M 0     2358     2     2352    ; A treant
+M 0     2353     11     2355    ; A myconoid warrior
+M 0     2353     11     2358    ; A myconoid warrior
+M 0     2352     1     2361    ; Black Dragon
+G 1     2363     0          ; A Black Onyx Stone
+G 2     2350     4          ; a small treasure
+G 3     2356     3          ; A pile of gold
+D 0     2361     1     1    ; Inside a mountain cave
+M 0     2353     11     2362    ; A myconoid warrior
+M 0     2359     1     2365    ; A huge white wolf
+D 0     2365     0     2    ; Path through the forest
+M 0     2353     11     2367    ; A myconoid warrior
+M 0     2353     11     2368    ; A myconoid warrior
+O 0     2352     0     2368    ; A cairn
+M 0     2350     1     2369    ; Silvanus, God of Forests and Nature
+E 1     2362     3     0    ; a moonbeam lantern
+E 2     2353     0     5    ; An oak leaf tunic
+M 0     2351     1     2369    ; A wolf
+D 0     2369     2     2    ; Silvanus's Cottage
+D 0     2371     1     1    ; A Circle of Stone
+D 0     2371     3     1    ; A Circle of Stone
+D 0     2372     3     1    ; Entrance to Loring's Manor
+M 0     2354     8     2385    ; Loring's Guard
+E 1     2357     44     16    ; a long sword
+M 0     2354     8     2385    ; Loring's Guard
+E 1     2357     44     16    ; a long sword
+D 0     2385     1     2    ; Loring's Manor
+M 0     2360     5     2387    ; the yellow mold
+M 0     2353     11     2389    ; A myconoid warrior
+M 0     2360     5     2389    ; the yellow mold
+M 0     2354     8     2390    ; Loring's Guard
+M 0     2353     11     2391    ; A myconoid warrior
+M 0     2353     11     2391    ; A myconoid warrior
+M 0     2353     11     2392    ; A myconoid warrior
+D 0     2392     2     2    ; Great Hall
+D 0     2392     3     2    ; Great Hall
+M 0     2353     11     2393    ; A myconoid warrior
+M 0     2360     5     2393    ; the yellow mold
+D 0     2393     2     0    ; Great Hall
+O 0     2355     0     2394    ; A fountain
+D 0     2395     0     0    ; Stairwell
+D 0     2395     1     1    ; Stairwell
+X 0     2358     2396
+O 0     2358     1     2396    ; the desk
+P 1     2360     0     2358    ; a grey potion
+P 2     2351     0     2358    ; an old scroll
+P 3     2359     39     2358    ; a potion of mana and other good things
+P 4     2359     39     2358    ; a potion of mana and other good things
+D 0     2396     3     1    ; Loring's Study
+M 0     2354     8     2397    ; Loring's Guard
+G 1     2357     44          ; a long sword
+M 0     2354     8     2397    ; Loring's Guard
+G 1     2357     44          ; a long sword
+M 0     2354     8     2397    ; Loring's Guard
+G 1     2357     44          ; a long sword
+M 0     2354     8     2397    ; Loring's Guard
+G 1     2357     44          ; a long sword
+M 0     2354     8     2397    ; Loring's Guard
+G 1     2357     44          ; a long sword
+D 0     2397     0     2    ; Guard's Quarters
+D 0     2397     3     2    ; Guard's Quarters
+O 0     2356     3     2398    ; A pile of gold
+O 0     2356     3     2398    ; A pile of gold
+D 0     2398     1     2    ; Treasure Room
+M 0     2353     11     2399    ; A myconoid warrior
+D 0     2399     1     0    ; Stairwell
+D 0     2399     2     0    ; Stairwell
+M 0     2360     5     2400    ; the yellow mold
+D 0     2400     3     0    ; Guest room
+M 0     2355     1     2401    ; A Flytrap
+D 0     2401     0     0    ; Krell's Bedroom
+D 0     2402     0     0    ; Hallway
+D 0     2402     2     0    ; Hallway
+M 0     2360     5     2403    ; the yellow mold
+D 0     2403     0     0    ; Loring's Bedroom
+D 0     2404     2     0    ; Laboratory
+M 0     2356     1     2405    ; Krell, Master at Arms
+E 1     2361     0     5    ; a suit of full platemail
+E 2     2357     44     16    ; a long sword
+D 0     2405     3     2    ; Chapel Antechamber
+M 0     2357     1     2407    ; Loring, the Mad Druid
+E 1     2354     0     16    ; A leather whip
+E 2     2364     1     17
+D 0     2407     1     2    ; Chapel
 S
-#SHOPS

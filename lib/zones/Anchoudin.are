@@ -7,8 +7,8 @@ Asha, The General. He looks at you and sighs. Then attacks!!
 Asha the Paladin. This man is huge! He has commanded armies to victory,
 all in the name of his God.
 ~
-34 100663460 -1000 A 6
-62 -20 -20 62d8+2681 7d8+31
+98 100663460 -1000 A 6
+65 -20 -20 65d8+2954 7d8+34
 12054 0
 7 7 4 0 262160 128
 P
@@ -29,8 +29,8 @@ You see a hard beaten man... hired to train these recruits.
 This man looks like he has been to hell and back(and survived). His job
 is to train the young recruits into becoming great warriors, like himself
 ~
-2 67371520 1000 A 6
-76 -20 -20 76d8+4069 8d8+40
+98 67371520 1000 A 6
+66 -20 -20 66d8+3048 7d8+35
 4505 0
 7 7 4 0 262144 0
 P
@@ -50,8 +50,8 @@ You see a small man, beaten by time, who has devoted his life to god. He
 will do anything for his god. That includes purging all evil from the
 world.
 ~
-2 67109040 1000 A 5
-60 -20 -20 60d8+2507 6d8+33
+2 67109040 1000 A 4
+45 -20 -20 45d8+1383 5d8+23
 3000 0
 7 7 4 262144 0 32
 P
@@ -70,8 +70,8 @@ A small beaten zombie, here for the recruits to train on.
 He seems scared of you. The Paladins have created him for their own
 pleasure and training.
 ~
-96 1025 -800 A 5
-55 -20 -20 55d8+2095 6d8+28
+1088 1025 -800 A 4
+50 -20 -20 50d8+1721 5d8+28
 -1 0 0 25
 6 6 3 512 0 1
 P
@@ -91,9 +91,9 @@ Kasi the Priest. This is obviously a great man. He has reached the peak
 of spiritualness. Protected by his god in many forms, he has no fear of
 any man.
 ~
-67 603979952 1000 A 6
+99 603979952 1000 A 6
 67 -20 -20 67d8+3144 7d8+36
-8000 0
+80000 0
 6 6 4 0 262144 0
 P
 generic_cleric
@@ -110,7 +110,7 @@ A young woman stands here greeting people.
 ~
 She is very attractive and smiles warmly at you.
 ~
-0 136 500 A 4
+64 136 500 A 4
 50 -20 -20 50d8+1721 5d8+28
 4000 0
 7 7 5 0 262145 0
@@ -129,10 +129,12 @@ You see a small man, beaten by time, who has devoted his life to god. He
 will do anything for his god. That includes purging all evil from the
 world.
 ~
-2 67109040 1000 A 4
+66 67109040 1000 A 4
 50 -20 -20 50d8+1721 5d8+28
 3000 0
 7 7 4 262144 0 32
+P
+generic_cleric
 S
 
 ~
@@ -225,8 +227,8 @@ A small boy saved by faith.
 He is a young boy, learning the clerical ways. He was "given" to the
 congregation at a very young age.
 ~
-130 0 500 A 5
-60 -20 -20 60d8+2507 6d8+33
+194 0 500 A 2
+25 -4 -4 25d8+396 3d8+12
 208 0
 7 7 1
 S
@@ -243,8 +245,8 @@ A small boy saved by faith.
 He is a young boy, learning the clerical ways. He was "given" to the
 congregation at a very young age.
 ~
-130 0 500 A 5
-60 -20 -20 60d8+2507 6d8+33
+194 0 500 A 2
+30 -9 -9 30d8+588 3d8+17
 208 0
 7 7 1
 S
@@ -261,8 +263,8 @@ A small boy saved by faith.
 He is a young boy, learning the clerical ways. He was "given" to the
 congregation at a very young age.
 ~
-130 0 500 A 4
-45 -20 -20 45d8+1383 5d8+23
+194 0 500 A 3
+34 -13 -13 34d8+768 4d8+16
 208 0
 7 7 1
 S
@@ -279,8 +281,8 @@ A Small beaten zombie, here for the recruits to train on.
 He seems scared of you. The Paladins have created him for their own
 pleasure and training.
 ~
-96 1025 -800 A 6
-67 -20 -20 67d8+3144 7d8+36
+96 1025 -800 A 3
+40 -19 -19 40d8+1081 4d8+22
 -1 0 0 25
 6 6 3 512 0 1
 P
@@ -299,8 +301,8 @@ a young recruit
 This young man is here training to be a Paladin. He looks bruised and
 beaten.
 ~
-2 262144 950 A 6
-65 -20 -20 65d8+2954 7d8+34
+66 262144 950 A 3
+36 -15 -15 36d8+866 4d8+18
 1007 0
 7 7 1
 P
@@ -343,7 +345,7 @@ A small knobby old man. He is hurrying to get all the cooking done.
 ~
 You look at the old man and notice that his hands are old and cramped.
 ~
-1026 0 750 A 6
+66 0 750 A 6
 70 -20 -20 70d8+3439 7d8+39
 -1 3508 0 2
 7 7 1
@@ -363,8 +365,8 @@ a young recruit
 This young man is here training to be a Paladin. He looks bruised and
 beaten.
 ~
-2 262144 950 A 1
-15 6 6 15d8+123 2d8+6
+66 262144 950 A 3
+32 -11 -11 32d8+675 4d8+14
 1007 0
 7 7 4 0 0 262144
 P
@@ -402,18 +404,17 @@ boots~
 A pair of razor tipped boots lay on the floor.
 ~
 use~
-9 0 65 1207959651
+9 33554721 65 1744830957
 15 15 0 0
-4 15000 45000
+4 150000 150000
 A
 2 1
 A
 33 20
-E
-rare~
-~
+A
+29 198
 L
-40
+60
 #10418
 pile gold treasure~
 gold~
@@ -429,9 +430,9 @@ sword~
  It is a razor sharp blade, with a golden hilt, lays here.
 ~
 use~
-5 33554433 24577 1073742153
+5 33554465 24577 1073742153
 0 8 7 5
-18 300000 300000
+18 150000 150000
 A
 13 25
 A
@@ -447,7 +448,7 @@ It's just a small sword with the crest of the temple on the hilt.
 ~
 use~
 5 0 24577 1073741824
-0 3 4 3
+0 4 4 3
 15 53000 53000
 A
 28 66
@@ -461,7 +462,7 @@ You see a small knife used to carve fruits.
 use~
 5 33554432 24577 0
 0 5 5 11
-2 5000 50000
+2 50000 50000
 A
 32 20
 A
@@ -493,9 +494,9 @@ wand~
 You see a small wand vibrating rapidly.
 ~
 use~
-3 0 16385 0
+3 33554432 16385 0
 40 198 9 9
-2 22233 45667
+2 45667 45667
 A
 2 2
 L
@@ -506,9 +507,9 @@ potion~
 You see a small green and gold speckled potion.
 ~
 use~
-10 0 16385 0
+10 33554432 16385 0
 35 56 100 39
-2 0 0
+2 100000 10000
 L
 20
 #10425
@@ -519,7 +520,7 @@ You see a small rod. It has crests and jewels imbedded in its side.
 use~
 4 33554432 16385 0
 41 36 5 5
-8 10000 250000
+8 155000 155000
 A
 9 10
 A
@@ -538,7 +539,7 @@ This collar seems to fluctuate on the ground.
 use~
 9 33554432 5 1073741824
 20 20 0 0
-4 10000 120000
+4 120000 120000
 A
 1 1
 A
@@ -558,7 +559,7 @@ You see a small rusty knife.
 use~
 5 33554433 24577 134217876
 0 5 7 11
-9 275000 275000
+9 150000 150000
 A
 1 1
 A
@@ -573,11 +574,13 @@ A small pair of goggles, they seem to be changing color.
 use~
 11 33554432 524289 0
 0 0 0 0
-0 15000 20000
+0 90000 80000
 A
 3 1
 A
 12 30
+A
+29 56
 E
 rare~
 ~
@@ -588,8 +591,8 @@ It's just a small sword with the crest of the temple on the hilt.
 ~
 use~
 5 0 24577 1073741824
-0 3 4 3
-15 1200 3400
+0 4 4 3
+15 3400 3400
 A
 28 66
 L
@@ -602,22 +605,22 @@ It's just a little pear.
 use~
 19 0 49153 0
 5 0 0 0
-0 0 0
+0 15 15
 #10431
 shield of asha~
 shield~
 A large dish laced with gold and silver.
 ~
 use~
-9 33554433 16897 1073742155
+9 33554465 16897 1073742155
 45 45 0 0
-0 25000 250000
+10 250000 250000
 A
 36 20
 A
 14 50
 A
-46 -1
+29 195
 L
 70
 #ROOMS
@@ -631,11 +634,11 @@ barely notice you as you pass by.
 D0
 Close to the altar~
 the altar~
-0 -1 10424
+0 0 10424
 D2
 Heading back towards reception.~
-heading back~
-0 -1 10423
+front door~
+0 0 10423
 S
 #10416
 The Secret Guard~
@@ -649,7 +652,7 @@ situation. Maybe you should Leave...... Quickly!!!
 D2
 Back to the altar~
 the altar~
-0 0 10424
+8 0 10424
 S
 #10417
 Training Arena~
@@ -661,20 +664,20 @@ recruits around, do you think you can show him up???
 0 0 0
 D3
 ~
-~
-0 0 10427
+training arena~
+0 0 10428
 D2
 ~
-~
-0 0 10425
+training arena~
+0 0 10427
 D1
 ~
-~
-0 0 10418
+training arena~
+0 0 10433
 D0
 ~
-~
-0 0 10432
+training arena~
+0 0 10434
 S
 #10418
 Training Arena~
@@ -686,12 +689,12 @@ recruits around, do you think you can show him up???
 0 0 0
 D2
 ~
-~
+training arena~
 0 0 10429
 D3
 ~
-~
-0 0 10431
+training arena~
+0 0 10438
 S
 #10419
 Entering the throne.~
@@ -703,12 +706,12 @@ the ceiling have started to corrode.
 0 0 0
 D0
 ~
-~
-36 0 10435
+asha's throne~
+0 0 10440
 D2
 ~
-~
-0 0 10433
+before a great throne room.~
+0 0 10439
 S
 #10420
 A room in the Barracks~
@@ -717,14 +720,14 @@ order and all the foot lockers and cabinets are cleaned spotless.
 Actually, this seems to be a really dull room.
 ~
 0 0 0
-D1
+D0
 ~
 a room in the barracks~
-0 0 10441
+0 0 10436
 D2
 ~
 a room in the barracks~
-0 0 10438
+0 0 10441
 S
 #10421
 Cookery~
@@ -735,7 +738,7 @@ stinks....
 0 0 0
 D3
 ~
-cafeterias~
+cafeteria~
 0 0 10443
 S
 #10422
@@ -750,11 +753,11 @@ Apparently, this stream and the south are the only exits.
 D3
 ~
 a small stream.~
-0 -1 10430
-D2
+0 0 10430
+D1
 ~
 ~
-0 0 31113
+0 0 30000
 S
 #10423
 Front door~
@@ -767,7 +770,7 @@ west, and a small door to the east.
 D0
 Towards the altar~
 towards the altar~
-0 -1 10415
+0 0 10415
 D1
 in the Barracks~
 to the barracks~
@@ -775,11 +778,11 @@ to the barracks~
 D2
 back to the front of the temple~
 back to front door.~
-0 -1 10430
+0 0 10430
 D3
 Entering the arena~
 entering the arena~
-0 1 10426
+0 0 10435
 S
 #10424
 The Altar~
@@ -793,11 +796,11 @@ south. Maybe your wrong though.
 D5
 High Priests Personal room~
 high priests personal room~
-4 1 10431
+0 0 10431
 D2
 Before the Altar~
 before the altar~
-0 -1 10415
+0 0 10415
 D0
 The Guard of the Temple~
 the temple guard~
@@ -813,15 +816,11 @@ seems clean.
 D3
 The front door~
 the front door~
-0 1 10436
+0 0 10423
 D1
 ~
 ~
-0 0 10426
-D2
-~
-~
-0 0 10429
+0 0 10441
 S
 #10426
 Training Arena~
@@ -833,16 +832,16 @@ recruits around, do you think you can show him  up???
 0 0 0
 D3
 ~
-~
-0 0 10428
+training arena~
+0 0 10427
 D1
 ~
-~
-0 0 10436
+training arena~
+0 0 10432
 D0
 ~
-~
-0 0 10429
+training arena~
+0 0 10433
 S
 #10427
 Training Arena~
@@ -854,12 +853,12 @@ recruits around, do you think you can show him up???
 0 0 0
 D1
 ~
-~
-0 0 10424
+training arena~
+0 0 10426
 D0
 ~
-~
-0 0 10426
+training arena~
+0 0 10417
 S
 #10428
 Zombie pen~
@@ -870,12 +869,8 @@ recruits to train on.
 0 0 0
 D1
 ~
-~
-0 0 10426
-D0
-~
-~
-0 0 10438
+training arena~
+0 0 10417
 S
 #10429
 Training Arena~
@@ -887,16 +882,16 @@ recruits around, do you think you can show him up???
 0 0 0
 D0
 ~
-~
-0 0 10425
+training arena~
+0 0 10418
 D3
 ~
-~
-0 0 10428
+training arena~
+0 0 10433
 D2
 ~
-~
-0 0 10426
+training arena~
+0 0 10432
 S
 #10430
 End of the stream~
@@ -911,11 +906,11 @@ not.. it is too small.
 D0
 ~
 the door of the temple~
-2 -1 10423
+0 0 10423
 D1
 ~
 back down the stream~
-0 -1 10422
+0 0 10422
 S
 #10431
 High Priests Room~
@@ -930,7 +925,7 @@ Here is your chance... Repent for your sins.. or be forever doomed!!
 D4
 The Altar~
 the altar~
-0 -1 10424
+0 0 10424
 S
 #10432
 Training Arena~
@@ -942,16 +937,16 @@ recruits around, do you think you can show him up???
 0 0 0
 D1
 ~
-~
-0 0 14023
+to the entrance of the training arena~
+0 0 10435
 D3
 ~
-~
-0 0 10438
+training arena~
+0 0 10426
 D0
 ~
-~
-0 0 10439
+training arena~
+0 0 10429
 S
 #10433
 Training Arena~
@@ -963,20 +958,20 @@ recruits around, do you think you can show him up???
 0 0 0
 D3
 ~
-~
-0 0 10420
+training arena~
+0 0 10417
 D1
 ~
-~
-0 0 10419
+training arena~
+0 0 10429
 D2
 ~
-~
-0 0 10432
+training arena~
+0 0 10426
 D0
 ~
-~
-0 0 10431
+training arena~
+0 0 10438
 S
 #10434
 Training Arena~
@@ -988,12 +983,12 @@ recruits around, do you think you can show him up???
 0 0 0
 D1
 ~
-~
-0 0 10431
+training arena~
+0 0 10438
 D2
 ~
-~
-0 0 10420
+training arena~
+0 0 10417
 S
 #10435
 Entrance to the Training Arena~
@@ -1003,12 +998,12 @@ wonder what you could be getting yourself into.
 0 0 0
 D3
 ~
-~
-0 0 10423
+training arena~
+0 0 10432
 D1
 ~
-~
-0 0 10417
+back to the front door~
+0 0 10423
 S
 #10436
 A room in the Barracks~
@@ -1025,10 +1020,6 @@ D2
 ~
 a room in the barracks ~
 0 0 10441
-D1
-~
-a room in the barracks~
-0 0 10425
 S
 #10437
 Treasure room~
@@ -1052,20 +1043,20 @@ recruits around, do you think you can show him up???
 0 0 0
 D2
 ~
-~
-0 0 10428
+training arena~
+0 0 10433
 D0
 ~
-~
+before a great throne~
 0 0 10439
 D1
 ~
-~
-0 0 10425
+training arena~
+0 0 10418
 D3
 ~
-~
-0 0 10432
+training arena~
+0 0 10434
 S
 #10439
 Before a HUGE throne room.~
@@ -1076,11 +1067,11 @@ at a throne.
 0 0 0
 D0
 ~
-~
-0 0 10440
+closer to the throne~
+0 0 10419
 D2
 ~
-~
+training arena~
 0 0 10438
 S
 #10440
@@ -1091,8 +1082,8 @@ should either Flee... or fight... What do you choose.
 0 2560 0
 D2
 ~
-~
-0 0 10439
+closer to the throne~
+0 0 10419
 S
 #10441
 A room in the Barracks~
@@ -1101,10 +1092,6 @@ order and all the foot lockers and cabinets are cleaned spotless.
 Actually, this seems to be a really dull room.
 ~
 0 0 0
-D1
-~
-a room in the barracks~
-0 0 10442
 D0
 ~
 a room in the barracks~
@@ -1112,23 +1099,7 @@ a room in the barracks~
 D3
 ~
 the entrance to the barracks~
-0 0 10436
-S
-#10442
-A room in the Barracks~
-  This room is set neatly in order. It seems that all the beds are in
-order and all the foot lockers and cabinets are cleaned spotless.
-Actually, this seems to be a real dull room.
-~
-0 0 0
-D0
-~
-a room in the barracks~
-0 0 10441
-D3
-~
-a room in the barracks~
-0 0 10420
+0 0 10425
 S
 #10443
 Cafeteria ~
@@ -1152,7 +1123,7 @@ treasure room~
 D1
 ~
 the cookery~
-0 0 10442
+0 0 10421
 S
 #10444
 Priest casting room~
@@ -1164,100 +1135,55 @@ their destructive spells.
 D1
 ~
 cafeteria~
-0 0 10444
-S
-#10445
-10428~
-~
-0 0 0
-D0
-~
-~
-0 0 10438
+0 0 10443
 S
 #ZONE
 #10415
 Achuindoun~
-10444 43 2
+10444 40 2
 * AUTHOR: David Young  (AKA>Phaeton)
-M 0     10418     1     10432
-M 0     10427     1     10422
-E 1     10421     1     7
-M 0     10419     2     10434
-E 1     10423     1     17
-M 0     10422     2     10434
-M 0     10422     1     10434
-M 0     10423     1     10420
-E 1     10422     1     3
-E 2     10420     1     17
-G 3     10416     1
-M 4     10420     1     10431
-O 0     10415     1     10420
-P 1     10416     1     10415
-P 2     10424     2     10415
-P 3     10424     1     10415
-M 0     10416     1     10424
-E 1     10425     1     17
-M 0     10424     1     10424
-M 0     10422     2     10424
-M 0     10421     1     10418
-M 0     10421     1     10418
-M 0     10423     1     10418
-M 0     10423     1     10418
-M 0     10421     1     10432
-M 0     10421     1     10432
-M 0     10423     1     10432
-M 0     10426     1     10432
-M 0     10417     1     10431
-M 0     10422     1     10424
-E 1     10425     1     17
-M 0     10416     1     10435
-M 0     10416     1     10435
-E 1     10425     1     17
-M 0     10416     1     10435
-E 1     10425     1     17
-M 0     10422     1     10435
-M 0     10422     1     10435
-M 0     10422     1     10435
-M 0     10422     1     10435
-E 1     10425     1     17
-M 0     10422     1     10435
-E 1     10425     1     17
-M 0     10422     1     10426
-M 0     10422     1     10426
-E 1     10425     1     17
-M 0     10422     1     10426
-M 0     10422     1     10428
-E 1     10425     1     17
-M 0     10422     1     10428
-M 0     10422     1     10437
-E 1     10425     1     17
-M 0     10422     1     10437
-M 0     10425     1     10437
-E 1     10425     1     17
-M 0     10416     1     10428
-M 0     10425     1     10439
-E 1     10425     1     17
-M 0     10416     1     10432
-E 1     10425     1     17
-M 0     10422     1     10432
-E 1     10425     1     17
-M 0     10425     1     10432
-E 1     10425     1     17
-M 0     10425     1     10430
-E 1     10425     1     17
-M 0     10425     1     10438
-M 1     9074     1     10430
-M 0     10418     1     10436
-M 0     10422     1     10436
-M 0     10426     1     10436
-M 0     10426     1     10436
-M 0     10426     1     10436
-M 0     10426     1     10436
-M 0     10426     1     10436
-M 0     10426     1     10442    COOK
+M 0     10418     2     10428    zombie
+M 0     10427     2     10415    altar boy
+M 0     10419     1     10431    high priest
+E 1     10427     1     17    rusty knife
+E 2     10422     1     3    amulet
+M 0     10422     2     10434    captain
+M 0     10423     2     10433    sergeant
+O 0     10415     1     10431    cabinet
+P 1     10424     2     10415    potion
+P 2     10423     1     10415    wand
+P 3     10425     1     10415    staff
+M 0     10416     1     10426    sergeant
+E 1     10420     1     17    sword
+M 0     10424     1     10418    captain
+M 0     10422     2     10417    captain
+M 0     10433     3     10418    recruit
+M 0     10423     2     10418    sergeant
+M 0     10423     1     10432    sergeant
+M 0     10417     1     10424    priest
+M 0     10422     1     10426    captain
+E 1     10420     1     17    sword
+M 0     10416     2     10441    sergeant
+E 1     10420     1     17    sword
+M 0     10416     1     10420    sergeant
+E 1     10420     1     17    sword
+M 0     10422     1     10435    captain
+M 0     10422     1     10419    captain
+E 1     10420     1     17    sword
+M 0     10425     1     10428    zombie
+M 0     10416     1     10418    sergeant
+M 0     10425     2     10428    zombie
+M 0     10418     2     10428    zombie
+M 0     10426     1     10421    COOK
 E 1     10421     1     17    PARING KNIFE
 O 0     10424     4     10442    PEAR
-O 0     10418     2     10444    gold
-O 0     10426     1     10444    GOGGLES
+O 0     10418     2     10437    gold
+O 0     10426     1     10437    GOGGLES
+M 0     10431     1     10416    Temple Guard
+G 1     10426     1
+M 0     10415     1     10440    asha
+G 1     10417     1          boots
+E 2     10431     1     18    shield
+E 3     10419     1     17    sword_asha
+M 0     10420     1     10423    receptionist
 S

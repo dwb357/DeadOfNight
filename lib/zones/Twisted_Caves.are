@@ -601,18 +601,17 @@ S
 A glowing throne~
   A huge throne carved from the glowing stone occupies the east wall. 
 From the size of this chair, you would not want to run into the owner in
-a dark alley.  A sign is here.
+a dark alley. 
 ~
 0 65544 0
 D3
 ~
 ~
 0 0 10528
-E
-sign~
-Coming soon to a cavern near you!!  Underdark!
-
-D~
+D5
+~
+~
+8 0 10575
 S
 #ZONE
 #10500

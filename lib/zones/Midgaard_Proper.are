@@ -1541,9 +1541,9 @@ D4
 S
 #1231
 The Thieves Bar~
-  Once upon a time this place must have been beautifully furnished,
-but now it seems almost empty.  To the south is the yard, and to the
-west is the entrance hall. 
+  Once upon a time this place must have been beautifully furnished, but
+now it seems almost empty.  To the south is the yard, and to the west is
+the entrance hall. 
 ~
 19 524908 0
 D2
@@ -1554,6 +1554,10 @@ D3
 ~
 ~
 0 -1 1230
+D5
+~
+~
+11 0 10550
 S
 #1232
 Maaril's quarters -- Lower Thief Guildmaster~

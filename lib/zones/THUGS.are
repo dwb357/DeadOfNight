@@ -1,3 +1,46 @@
+#OBJECTS
+#30775
+thugs clan key~
+a small brass key~
+A small brass key with THUGS stamped into it balances on its edge.
+~
+a small brass key~
+18 0 1 0
+0 0 0 0
+1 0 0
+#30776
+board thugs bulletin~
+bulletin board~
+This board is made of the same materials as the walls and floors.
+~
+~
+-1 512 0 0
+0 0 0 0
+10000 0 0
+P
+board -guild T.H.U.G.S -remove 6 -read 1 -write 1
+#30777
+board thugs complaint~
+complaint board~
+This board is made of mahogany.  
+~
+~
+-1 512 0 0
+0 0 0 0
+10000 0 0
+P
+board -guild T.H.U.G.S -remove 6
+#30778
+scroll identify lunarians greyish~
+a greyish piece of parchment~
+A greyish scroll lies here in the dust.
+~
+~
+2 65616 1 0
+50 53 0 0
+1 4603 0
+L
+1
 #ROOMS
 #30775
 Secret Entrance~
@@ -48,9 +91,9 @@ D1
 ~
 0 0 7903
 D2
-~
-~
-0 0 3700
+You see a tall gate protecting the City of Pangaea.~
+gate~
+65 3730 3700
 D3
 ~
 ~
@@ -206,62 +249,15 @@ D3
 ~
 0 0 30784
 S
-#MOBILES
-#OBJECTS
-#30775
-THUGS clan key~
-a small brass key~
-A small brass key with THUGS stamped into it balances on its edge.
-~
-a small brass key~
-18 0 1 0
-0 0 0 0
-1 0 0
-#30776
-board thugs bulletin~
-bulletin board~
-This board is made of the same materials as the walls and floors.  In
-fact, you cannot tell where one begins, and the other ends.  On it, you
-can write a note to the general clan population.
-~
-~
-24 512 0 0
-0 0 0 0
-10000 0 0
-P
-board -guild T.H.U.G.S -remove 6 -read 1 -write 1
-#30777
-board thugs complaint~
-complaint board~
-This board is made of mahogany.  On it you can 'write <message title>' to
-leave me any problems/suggestions you have for the clan.
-~
-~
-24 512 0 0
-0 0 0 0
-10000 0 0
-P
-board -guild T.H.U.G.S -remove 6
-#30778
-scroll identify lunarians greyish~
-a greyish piece of parchment~
-A greyish scroll lies here in the dust.
-~
-~
-2 65616 1 0
-50 53 0 0
-1 4603 0
-L
-1
 #ZONE
 #1
 Clan Halls~
 30787 10 2
-* thugs
-D 0 30777 5 1		; to entrance closed
-D 0 30775 4 1		; from entrance closed
-D 0 30775 0 1		; to hall closed
-D 0 30776 2 1		; from hall closed
-O 0 30776 1 30781		; bulletin board
-O 0 30777 1 30782		; complaint board
+*                      thugs
+D 0     30777     5     1    ; to entrance closed
+D 0     30775     4     1    ; from entrance closed
+D 0     30775     0     1    ; to hall closed
+D 0     30776     2     1    ; from hall closed
+O 0     30776     1     30781    ; bulletin board
+O 0     30777     1     30782    ; complaint board
 S
