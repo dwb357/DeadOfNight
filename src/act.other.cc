@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/29 23:35:44 $
-*  $Revision: 1.62 $
+*  $Date: 1999/01/01 20:38:46 $
+*  $Revision: 1.63 $
 ************************************************************************* */
 
 #include "config.h"
@@ -389,10 +389,16 @@ void do_afk(char_data *ch, char *argument, int cmd)
     char_data *v;
     int stealth;
     
+    if(!IS_PC(ch))
+    {
+	send_to_char("You're just a crazy mob.\n\r", ch);
+	return;
+    }
+
     if (IS_SET(ch->flags, PLR_STEALTH))
         stealth = 1;
     else
-        stealth = 0;
+n        stealth = 0;
     
     if(!IS_AFK(ch))
     {
