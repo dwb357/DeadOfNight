@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/11 11:47:56 $
-*  $Revision: 1.231 $
+*  $Date: 2002/11/11 13:25:13 $
+*  $Revision: 1.232 $
 ************************************************************************* */
 
 #include "system.h"
@@ -633,7 +633,7 @@ void do_echo(COMMAND_ARGS)
             argument++;
                 
         char_data* victim;
-        if ((*buf != '\0') && ((victim = get_char(buf))!=NULL)) {
+        if ((*buf != '\0') && ((victim = get_char_vis(ch, buf))!=NULL)) {
             snprintf(buf,sizeof(buf),"%s\n\r", argument);
             echo_expand(buf,outbuf,sizeof(outbuf));
             send_to_char(outbuf, victim);
