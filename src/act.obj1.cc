@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:19 $
-*  $Revision: 1.24 $
+*  $Date: 1998/12/03 23:39:21 $
+*  $Revision: 1.25 $
 ************************************************************************* */
 
 #include "config.h"
@@ -41,65 +41,104 @@ int get(struct char_data *ch,
 	struct obj_data *sub_object,
 	bool hide_from_others) 
 {
-  if (sub_object) {
-    if (!IS_SET(sub_object->value[1], CONT_CLOSED)) {
-      if((obj_object->type_flag == ITEM_MONEY &&
-	  ((GET_GOLD(ch)<2000000) || (GET_TRUST(ch)>TRUST_SAINT))) ||
-	 (obj_object->type_flag != ITEM_MONEY)) {
-	obj_from_obj(obj_object);
-        obj_to_char(obj_object, ch);
-	act("You get $p from $P.",0,ch,obj_object,sub_object,TO_CHAR);
-	if(!hide_from_others)
-	    act("$n gets $p from $P.",1,ch,obj_object,sub_object,TO_ROOM);
-        if(ScanAffects(ch,obj_object))
-          act("$p disrupts your stealth...",0,ch,obj_object,0,TO_CHAR);
-      } else {
-	send_to_char("You can not possibly carry any more coins!  Visit the bank.\n\r", ch);
-	return 0;
-      }
-    } else {
-      act("$P must be opened first.",1,ch,0,sub_object,TO_CHAR);
-      return 0;
-    }
-  } else {
-    /*  jdb -- 11-9 */
-    if (obj_object->in_room == NOWHERE) {
-      obj_object->in_room = ch->in_room;
+    if (sub_object) 
+    {
+	if (!IS_SET(sub_object->value[1], CONT_CLOSED)) 
+	{
+	    if((obj_object->type_flag == ITEM_MONEY &&
+		((GET_GOLD(ch) < CARRY_GOLD) || 
+		 (GET_TRUST(ch)>TRUST_SAINT))) ||
+	       (obj_object->type_flag != ITEM_MONEY)) 
+	    {
+		obj_from_obj(obj_object);
+		obj_to_char(obj_object, ch);
+		act("You get $p from $P.",0,ch,obj_object,sub_object,TO_CHAR);
+		if(!hide_from_others)
+		    act("$n gets $p from $P.",1,ch,obj_object,sub_object,TO_ROOM);
+		if(ScanAffects(ch,obj_object))
+		    act("$p disrupts your stealth...",0,ch,obj_object,0,TO_CHAR);
+	    }
+	    else 
+	    {
+		send_to_char(
+"You can not possibly carry any more coins!  Visit the bank.\n\r", ch);
+		return 0;
+	    }
+	}
+	else 
+	{
+	    act("$P must be opened first.",1,ch,0,sub_object,TO_CHAR);
+	    return 0;
+	}
+    } 
+    else 
+    {
+	/*  jdb -- 11-9 */
+	if (obj_object->in_room == NOWHERE) 
+	    obj_object->in_room = ch->in_room;
+
+	if((obj_object->type_flag == ITEM_MONEY &&
+	    ((GET_GOLD(ch)<CARRY_GOLD) || (GET_TRUST(ch)>TRUST_SAINT))) ||
+	   (obj_object->type_flag != ITEM_MONEY)) 
+	{
+	    obj_from_room(obj_object);
+	    obj_to_char(obj_object, ch);
+	    act("You get $p.", 0, ch, obj_object, 0, TO_CHAR);
+	    if(!hide_from_others)
+		act("$n gets $p.", 1, ch, obj_object, 0, TO_ROOM);
+	    if(ScanAffects(ch, obj_object))
+		act("$p disrupts your stealth...", 0,ch,obj_object,0,TO_CHAR);
+	}
+	else 
+	{
+	    send_to_char(
+"You can not possibly carry any more coins!  Visit the bank.\n\r", ch);
+	    return 0;
+	}
     }
 
-    if((obj_object->type_flag == ITEM_MONEY &&
-	((GET_GOLD(ch)<2000000) || (GET_TRUST(ch)>TRUST_SAINT))) ||
-       (obj_object->type_flag != ITEM_MONEY)) {
-      obj_from_room(obj_object);
-      obj_to_char(obj_object, ch);
-      act("You get $p.", 0, ch, obj_object, 0, TO_CHAR);
-      if(!hide_from_others)
-	  act("$n gets $p.", 1, ch, obj_object, 0, TO_ROOM);
-      if(ScanAffects(ch, obj_object))
-        act("$p disrupts your stealth...", 0,ch,obj_object,0,TO_CHAR);
+    if((obj_object->type_flag == ITEM_MONEY) && 
+       (obj_object->value[0]>=1))
+    {
+	obj_from_char(obj_object);
+	if(obj_object->value[0] == 1)
+	    print_ch(ch, "There was a single lousy coin.\n\r");
+	else
+	    print_ch(ch, "There were %d coins.\n\r", obj_object->value[0]);
+
+	if(HARD_CARRY_LIMIT &&
+	   (GET_GOLD(ch) + obj_object->value[0]) > CARRY_GOLD &&
+	   (GET_TRUST(ch) <= TRUST_SAINT))
+	{
+	    int	more = CARRY_GOLD - GET_GOLD(ch);
+	    obj_data* money = create_money(obj_object->value[0] - more);
+
+	    GET_GOLD(ch) += more;
+	    obj_object->value[0] = more;
+
+	    print_ch(ch, "You get %d coins and drop the rest.\n\r", more);
+
+	    act("$n drops $p on the ground.", 
+		TRUE, ch, money, NULL, TO_ROOM);
+
+	    obj_to_room(money, ch->in_room);
+	}
+	else
+	{
+	    GET_GOLD(ch) += obj_object->value[0];
+	}
+
+	if(GET_GOLD(ch) > 500000 &&
+	   obj_object->value[0] > 100000 &&
+	   (GET_TRUST(ch) < TRUST_IMP)) 
+	{
+	    print_log("%s just got %ld coins",
+		      GET_REAL_NAME(ch),obj_object->value[0]);
+	}
+
+	extract_obj(obj_object);
     }
-    else {
-      send_to_char("You can not possibly carry any more coins!  Visit the bank.\n\r", ch);
-      return 0;
-    }
-  }
-  if((obj_object->type_flag == ITEM_MONEY) && 
-     (obj_object->value[0]>=1))
-  {
-    obj_from_char(obj_object);
-    if(obj_object->value[0] == 1)
-	print_ch(ch, "There was a single lousy coin.\n\r");
-    else
-	print_ch(ch, "There were %d coins.\n\r", obj_object->value[0]);
-    GET_GOLD(ch) += obj_object->value[0];
-    if (GET_GOLD(ch) > 500000 && obj_object->value[0] > 100000 &&
-	(GET_TRUST(ch) < TRUST_IMP)) {
-      print_log("%s just got %ld coins",
-		GET_REAL_NAME(ch),obj_object->value[0]);
-    }
-    extract_obj(obj_object);
-  }
-  return 1;
+    return 1;
 }
 
 bool get_object(struct char_data* ch,
@@ -829,12 +868,14 @@ void do_give(struct char_data *ch, char *argument, int cmd)
 	    return;
         }
 
-	if (ch == vict) {
-	    send_to_char("Why would you want to give something to yourself?!\n\r", ch);
+	if (ch == vict) 
+	{
+	    send_to_char(
+"Why would you want to give something to yourself?!\n\r", ch);
 	    return;
 	}
 
-	if((GET_GOLD(vict)<2000000) ||
+	if((GET_GOLD(vict) + (HARD_CARRY_LIMIT ? amount : 0) < CARRY_GOLD) ||
 	   (GET_TRUST(vict)>TRUST_SAINT) ||
 	   (GET_TRUST(ch)>TRUST_SAINT))
 	{
@@ -860,8 +901,10 @@ void do_give(struct char_data *ch, char *argument, int cmd)
 	}
 	else
 	{
-	    send_to_char("That person can not possibly hold any more coins.\n\r",ch);
-	    send_to_char("You can not possibly hold any more coins!  Visit a bank.\n\r", vict);
+	    send_to_char(
+"That person can not possibly hold that many more coins.\n\r",ch);
+	    send_to_char(
+"You can not possibly hold that many more coins!  Visit a bank.\n\r", vict);
 	}
     }
     else
@@ -875,21 +918,27 @@ void do_give(struct char_data *ch, char *argument, int cmd)
 	    return;
 	}
 	/* &&&& */
-	if (getall(obj_name,newarg)) {
+	if (getall(obj_name,newarg)) 
+	{
 	    num = -1;
 	    strcpy(obj_name,newarg);
-	} else if ((p = getabunch(obj_name,newarg)) != 0) {
+	}
+	else if ((p = getabunch(obj_name,newarg)) != 0) 
+	{
 	    num = p;                     
 	    strcpy(obj_name,newarg);
-	} else {
-	    num = 1;  
 	}
+	else
+	    num = 1;  
     
-	if (!(vict = get_char_room_vis(ch, vict_name)))	{
+	if (!(vict = get_char_room_vis(ch, vict_name)))	
+	{
 	    send_to_char("No one by that name around here.\n\r", ch);
 	    return;
 	}
-	if (IS_SET(vict->mob_act, ACT_LIQUID)) {
+
+	if (IS_SET(vict->mob_act, ACT_LIQUID)) 
+	{
 	    send_to_char("You can't give anything to that.\n\r", ch);
 	    return;
 	}

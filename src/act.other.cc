@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:42 $
-*  $Revision: 1.61 $
+*  $Date: 1998/12/29 23:35:44 $
+*  $Revision: 1.62 $
 ************************************************************************* */
 
 #include "config.h"
@@ -801,14 +801,15 @@ void do_split(char_data *ch, char *argument, int cmd)
 	   dude->in_room == ch->in_room &&
 	   IS_PC(dude))
 	{
-	    if((GET_GOLD(dude)<2000000) || (GET_TRUST(ch)>TRUST_SAINT) ||
+	    if((GET_GOLD(dude)<CARRY_GOLD) || (GET_TRUST(ch)>TRUST_SAINT) ||
 	       (GET_TRUST(dude)>TRUST_SAINT)) {
 		GET_GOLD(dude) += split;
 		GET_GOLD(ch) -= split;
 		if(ch != dude)
 		    send_to_char(buf, dude);
 	    } else {
-		send_to_char("You can not possibly carry any more coins!  Visit a bank.\n\r", dude);
+		send_to_char(
+"You can not possibly carry any more coins!  Visit a bank.\n\r", dude);
 
 		if(ch!=dude)
 		    print_ch(ch,"%s can not possibly carry any more coins!\n\r",

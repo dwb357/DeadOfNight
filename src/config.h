@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:48 $
-*  $Revision: 1.13 $
+*  $Date: 1998/12/31 22:51:42 $
+*  $Revision: 1.14 $
  */
 
 #include "system.h"
@@ -189,3 +189,5 @@ extern int	OBJ_LEVEL_SLOP;
 
 // how much gold a player can carry
 extern int	CARRY_GOLD;
+extern bool	HARD_CARRY_LIMIT;
+
