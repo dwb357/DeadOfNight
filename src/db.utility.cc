@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/10 06:33:49 $
-*  $Revision: 1.18 $
+*  $Date: 1998/01/11 00:29:49 $
+*  $Revision: 1.19 $
 */
 
 #include "config.h"
@@ -204,30 +204,32 @@ int parse_dice(const char* file, int ident,
     return 1;
 }
 
-int IsLevelOk(struct char_data* ch, struct obj_data* obj)
+int IsLevelOk(struct char_data* ch, struct obj_data* obj, bool quiet)
 {
     int		minlev;
   
     if(IS_SET(obj->rest_flags, REST_GREATER50))
-      minlev = 50;
+	minlev = 50;
     else if(IS_SET(obj->rest_flags, REST_GREATER40))
-      minlev = 40;
+	minlev = 40;
     else if(IS_SET(obj->rest_flags, REST_GREATER30))
-      minlev = 30;
+	minlev = 30;
     else if(IS_SET(obj->rest_flags, REST_GREATER20))
-      minlev = 20;
+	minlev = 20;
     else if(IS_SET(obj->rest_flags, REST_GREATER20))
-      minlev = 10;
+	minlev = 10;
     else
-      minlev = 0;
+	minlev = 0;
     
     if(minlev < (obj->level - OBJ_LEVEL_SLOP))
 	minlev = obj->level - OBJ_LEVEL_SLOP;
     
     if(GET_MAX_LEVEL(ch) < minlev)
     {
-      act("You feel far too puny to use $p.", FALSE, ch, obj, 0, TO_CHAR);
-      return 0;
+	if(!quiet)
+	    act("You feel far too puny to use $p.",
+		FALSE, ch, obj, 0, TO_CHAR);
+	return 0;
     }
 
     return 1;

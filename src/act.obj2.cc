@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:11 $
-*  $Revision: 1.31 $
+*  $Date: 1998/02/02 08:08:47 $
+*  $Revision: 1.32 $
 ************************************************************************* */
 
 #include "config.h"
@@ -680,7 +680,7 @@ void wear(struct char_data *ch, struct obj_data *obj_object, int keyword)
     }
     
        
-    if(!IsLevelOk(ch, obj_object))
+    if(!IsLevelOk(ch, obj_object, false))
 	return;
 
     if (affected_by_spell(ch, SKILL_FORM) && shifter_form_test(keyword)) {

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/30 04:00:41 $
-*  $Revision: 1.49 $
+*  $Date: 1998/01/30 06:21:11 $
+*  $Revision: 1.50 $
  ************************************************************************* */
 
 #include "config.h"
@@ -414,7 +414,7 @@ void equip_align_update(struct char_data *ch)
        act("$n scowls in disgust, removes $p and throws it to the ground!",FALSE, ch, ch->equipment[pos], 0, TO_ROOM);
        obj_to_room(unequip_char(ch, pos), ch->in_room);
       } else 
-       if (!IsLevelOk(ch, ch->equipment[pos])) 
+       if (!IsLevelOk(ch, ch->equipment[pos], false)) 
          if (ch->in_room != NOWHERE ) {
            act("You hear insane laughter in your mind as $p is filled with the spirit of Loki and falls from your grasp!", FALSE, ch, ch->equipment[pos], 0, TO_CHAR);
            act("$n suddenly looks very sheepish and insecure...\n\r$n removes $p and stowes it away.", FALSE, ch, ch->equipment[pos], 0, TO_ROOM);

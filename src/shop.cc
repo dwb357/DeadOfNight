@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/07 00:54:30 $
-*  $Revision: 1.18 $
+*  $Date: 1998/06/11 06:57:30 $
+*  $Revision: 1.19 $
 ************************************************************************* */
 
 #include "config.h"
@@ -185,7 +185,7 @@ void shopping_buy( char *arg, struct char_data *ch,
 	    continue;
 	}
 
-	if(!IsLevelOk(ch, it))
+	if(!IsLevelOk(ch, it, false))
 	    break;
 
 	if(last && (it != last))

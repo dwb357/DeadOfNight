@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/06 02:37:32 $
-*  $Revision: 1.23 $
+*  $Date: 1998/04/20 19:02:53 $
+*  $Revision: 1.24 $
 */
 
 void slog(const char* str);
@@ -29,7 +29,7 @@ int MountEgoCheck(struct char_data* ch, struct char_data* horse);
 void FallOffMount(struct char_data* ch, struct char_data* vict);
 int CountFollowers(struct char_data* ch, struct char_data* target);
 int get_average_level(struct char_data* ch);
-int IsLevelOk(struct char_data* ch, struct obj_data* obj);
+int IsLevelOk(struct char_data* ch, struct obj_data* obj, bool quiet);
 int GetItemClassRestrictions(struct obj_data* obj);
 int IsPerson(struct char_data* ch);
 int IsHumanoid(struct char_data* ch);

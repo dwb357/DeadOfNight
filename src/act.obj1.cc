@@ -3,9 +3,9 @@
 *  Usage : Commands mainly moving around objects.                         *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1998/06/16 22:06:01 $
-*  $Revision: 1.21 $
+*  $Author: dwbx $
+*  $Date: 1998/06/23 02:16:14 $
+*  $Revision: 1.22 $
 ************************************************************************* */
 
 #include "config.h"
@@ -110,7 +110,7 @@ bool get_object(struct char_data* ch,
   /*
     check for a trap (traps fire often)
     */
-  if(!IsLevelOk(ch, obj))
+  if(!IsLevelOk(ch, obj, false))
     return FALSE;
   
   if (CheckForAnyTrap(ch, obj)) 
@@ -743,7 +743,7 @@ bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide)
 	return false;
     }
 
-    if(!IsLevelOk(vict, obj))
+    if(!IsLevelOk(vict, obj, hide))
     {
 	act("$N is too much of a wimp.", 0, ch, 0, vict, TO_CHAR);
 	return false;
