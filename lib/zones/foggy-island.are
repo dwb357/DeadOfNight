@@ -1,0 +1,848 @@
+#MOBILES
+#13450
+pellervoinen~
+the odd little man~
+An odd little man is busy planting seeds.
+~
+This strange little man ignores you while he busily plants seeds.  He
+looks like a gnome, except that his skin has a slight greenish tinge.  
+~
+2 262276 0 A 6
+80 -20 -20 80d8+4518 8d8+44
+-1 0 0 4
+7 7 1
+S
+
+~
+F
+
+~
+#13451
+oak treant~
+an oak tree~
+A large oak tree is standing here.
+~
+You see a large, thick oak tree standing here.  Its leaves are large and
+green.  Its bark is thick and gnarled.  
+~
+64 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 48
+7 7 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#13452
+willow treant~
+a willow tree~
+A thin, wispy willow tree is standing here.
+~
+You see a tall, thin willow tree.  Its branches spread out overhead into
+a large canopy, then hang down almost all the way to the ground.  
+~
+64 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 48
+7 7 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#13453
+juniper treant~
+a juniper tree~
+A surprisingly large juniper tree is standing here.
+~
+You see a large juniper tree standing in front of you.  Its branches are
+twisted, bent, and very massive.  A blow from a branch like that would
+probably be fatal.
+~
+64 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 48
+7 7 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#13454
+sea maiden~
+a sea maiden~
+You see a mermaid in front of you.
+~
+This creature is half fish, half human.  Her hair is long and green.  Her
+arms and legs are covered with scales, while her hands and feet end in
+large webbed flippers.  She can swim very quickly through the water, and
+surprisingly, she gets around on land pretty well too!
+~
+64 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 12
+7 7 2
+S
+
+~
+F
+
+~
+#13455
+tursas~
+Tursas~
+A man, busy burning cut grass and leaves, is working here.
+~
+This man is about six feet tall.  His hair is light blonde and his eyes
+are light blue.  He is busy burning the grass that was left by the
+mowers.  He looks quite strong and you don't think you want to take him
+on in a fight.
+~
+2 128 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+0 0
+7 7 4 1 0 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#13456
+huge oak~
+a huge oak~
+A huge oak tree is standing here.
+~
+This is an ENORMOUS tree.  It stands so tall that you have difficulty
+seeing the top.  It blocks out the sun from all who are nearby.  A hint
+of evil permeates the air.  
+~
+4194306 0 0 A 7
+85 -20 -20 85d8+5112 9d8+45
+-1 0 0 48
+7 7 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#13457
+little maiden pohjala~
+the little maiden~
+A tiny woman is working here.
+~
+You see a little three-foot tall woman, busily working here.  Her little
+hands move so fast you can barely see them.  You can feel magic in the
+air and realize that she is quite powerful.
+~
+2 262144 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+0 0
+7 7 5 0 0 5
+S
+
+~
+F
+
+~
+#13458
+cuckoo~
+a cuckoo~
+A cuckoo bird is singing his heart out.
+~
+A little cuckoo bird is flying around, singing happily and brightly.  His
+feathers shimmer in the sunlight.  You realize that sometimes you can see
+him, while other times he's only a blur.
+~
+64 270336 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 0 0 10
+7 7 4 0 0 5
+S
+
+~
+F
+
+~
+#13459
+eagle~
+an eagle~
+An eagle soars high overhead.
+~
+You see a large, powerful eagle soaring overhead.  Its wingspan must be
+at least as wide as the height of two full-grown men.  Its claws are as
+long as your hand, and its beak is as long as a large dagger or short
+sword.  This is a very powerful bird.
+~
+64 262148 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 10
+7 7 3 0 0 5
+S
+
+~
+F
+
+~
+#13460
+baby eagle~
+a baby eagle~
+A large eagle sits here begging for food.
+~
+This eagle stands at least as tall as a dwarf, but it's covered with
+down.  He's a baby, just recently hatched.  He looks just like baby birds
+you have seen before, except that he probably weighs as much as a
+full-grown halfling!
+~
+2 262148 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 10
+7 7 4 0 0 5
+S
+
+~
+F
+
+~
+#ROOMS
+#13450
+The Shore of an Island~
+  You are standing on the rocky shore of an island.  A cold wind blows
+quietly by, chilling you to the bone.  In the distance you think you can
+see some trees.  A small dock leads off to the south.
+~
+60 0 2
+D0
+~
+~
+0 0 13451
+D2
+~
+~
+0 0 13475
+S
+#13451
+An Odd Forest~
+  You see several trees growing out of the broken, jagged rocks.  As
+inhospitable as this shore is, the trees must have had help from someone
+to grow.  However, there is no other sign of habitation.
+~
+0 0 3
+D2
+~
+~
+0 0 13450
+D0
+~
+~
+0 0 13452
+S
+#13452
+An Odd Forest~
+  You see several trees growing out of the broken, jagged rocks.  Oaks,
+willows, and junipers all grow here.  Some of them are quite large.  
+It's quite puzzling how they could grow straight out of the rock like
+they do.
+~
+0 0 3
+D2
+~
+~
+0 0 13451
+D0
+~
+~
+0 0 13453
+S
+#13453
+An Odd Forest~
+  You see several trees growing out of the broken, jagged rocks.  It is
+amazing that large, healthy trees can grow out of solid rock.  You see a
+few scattered tools laying around, perhaps someone does live on this
+little island.
+~
+0 0 3
+D2
+~
+~
+0 0 13452
+D0
+~
+~
+0 0 13454
+S
+#13454
+An Odd Forest~
+  You see several trees growing out of the broken, jagged rocks.  A cold
+breeze whistles through their branches.  You can see little bags of
+seeds, carefully piled up under some of the trees.  Before you can pick
+one up, the bags mysteriously disappear, as if snatched from your grasp.
+~
+0 0 3
+D2
+~
+~
+0 0 13453
+D0
+~
+~
+0 0 13455
+S
+#13455
+The Edge of the Forest~
+  You are standing on the edge of the forest.  To the south, you can see
+large, healthy trees sprouting up out of solid rocks and poor, rocky
+soil.  To the east is a field, covered with a carpet of bright-green
+grass, scattered trees are sprouting up all through it.  Most of the
+trees appear very healthy.
+~
+0 0 2
+D1
+~
+~
+0 0 13456
+D2
+~
+~
+0 0 13454
+S
+#13456
+A Grassy Field with Scattered Trees~
+  This field is green, bright, and sunny.  You can see birds singing in
+the trees, and you can see healthy saplings sprouting up all over the
+field.  The grass looks like it has been carefully cultivated and cut to
+an even height.
+~
+0 0 2
+D3
+~
+~
+0 0 13455
+D1
+~
+~
+0 0 13457
+D0
+~
+~
+0 0 13473
+S
+#13457
+A Grassy Field with Scattered Trees~
+  This field is green, bright, and sunny.  You can see birds singing in
+the trees, and you can see healthy saplings sprouting up all over the
+field.  The grass looks like it has been carefully cultivated and cut to
+an even height.
+~
+0 0 2
+D3
+~
+~
+0 0 13456
+D1
+~
+~
+0 0 13458
+S
+#13458
+Enormous Trees~
+  There are several huge trees standing here.  One of them, an enormous
+oak, commands your attention.  It is so tall you can't see the top.  It
+blocks out the light of the sun.  There is also a large birch tree to the
+south and a birch willow tree to the north.
+~
+0 1 3
+D3
+~
+~
+0 0 13457
+D0
+~
+~
+0 0 13459
+D2
+~
+~
+0 0 13470
+S
+#13459
+An Enormous Birch Tree~
+  You stand at the foot of a huge birch tree.  Its thick, white bark is
+quite stunning in its beauty.  It is so wide that ten warriors with their
+arms spread wide couldn't hope to reach around it. 
+~
+0 0 3
+D2
+~
+~
+0 0 13458
+D4
+~
+~
+0 0 13460
+S
+#13460
+Climbing a Huge Birch Tree~
+  This is an enormous tree!  You can climb up the tree by holding onto
+the cracks in the thick bark.  Above you, you can hear the sound of
+enormous wings and deep, low-pitched cries of huge birds.  
+~
+0 0 3
+D4
+~
+~
+0 0 13461
+D5
+~
+~
+0 0 13459
+S
+#13461
+Climbing a Huge Birch Tree~
+  This is an enormous tree!  You can climb up the tree by holding onto
+the cracks in the thick bark.  Above you, you can hear the sound of
+enormous wings and deep, low-pitched cries of huge birds.  Below you
+everything is getting smaller and smaller as you ascend the tree.
+~
+0 0 3
+D4
+~
+~
+0 0 13462
+D5
+~
+~
+0 0 13460
+S
+#13462
+Climbing a Huge Birch Tree~
+  This is an enormous tree!  You can climb up the tree by holding onto
+the cracks in the thick bark.  Above you, you can hear the sound of
+enormous wings and deep, low-pitched cries of huge birds.  You can see
+the top of the tree above you soaring high overhead - even at this
+altitude.
+~
+0 0 3
+D4
+~
+~
+0 0 13469
+D5
+~
+~
+0 0 13461
+D3
+~
+~
+0 0 13463
+D1
+~
+~
+0 0 13467
+S
+#13463
+A Huge Branch Extending to the West~
+  You are on a huge branch of this enormous tree.  It is wide enough to
+comfortably drive a chariot across, without rolling off.  It extends
+quite a ways to the west and east.
+~
+0 0 3
+D1
+~
+~
+0 0 13462
+D3
+~
+~
+0 0 13464
+S
+#13464
+A Huge Branch Extending to the West~
+  You are on a huge branch of this enormous tree.  It is wide enough to
+comfortably drive a chariot across, without rolling off.  It extends
+quite a ways to the west and east.
+~
+0 0 3
+D1
+~
+~
+0 0 13463
+D3
+~
+~
+0 0 13465
+S
+#13465
+The End of the Branch~
+  This is the end of this enormous branch.  You can jump down, maybe not
+the best idea, considering the distance to the ground.  Or of course, you
+can go eastward, to the main trunk of the tree.
+~
+0 0 3
+D1
+~
+~
+0 0 13464
+D5
+~
+~
+0 0 13466
+S
+#13466
+Falling~
+  Lucky for you, the branches partially block your fall so while you're
+still falling down the tree, at least you aren't falling QUITE so
+quickly.
+~
+0 0 -1 40 13459 0 8
+S
+#13467
+A Thick, Twisted Branch Running Eastward~
+  This is a very thick branch, not as long as the one heading west, but
+much thicker.  A pair of elephants could dance here and not worry about
+falling off.  The bark is white, very thick, and cracked.  The branch
+extends a little bit further to the east.
+~
+0 0 3
+D3
+~
+~
+0 0 13462
+D1
+~
+~
+0 0 13468
+S
+#13468
+The End of the Eastward-running Branch~
+  This branch stops abruptly, and you can see that it was broken off by
+something pretty powerful.  You can either go back to the main trunk to
+the west, or jump off the branch.
+~
+0 0 3
+D3
+~
+~
+0 0 13467
+D5
+~
+~
+0 0 13466
+S
+#13469
+The Eagles' Nest~
+  You have reached the top of the tree.  The entire top of the tree is
+taken up by a huge nest.  Enormous eagles, at least as tall as you with a
+wingspan maybe three times your height, live here.  Their babies are
+always hungry...
+~
+0 0 3
+D5
+~
+~
+0 0 13462
+S
+#13470
+A Slender Birch Tree~
+  This is a slender, yet very tall birch tree.  It is almost invisible
+when compared with the enormous tree to the north.  You can hear the
+songs of birds, much more pleasant than the loud screeching of the giant
+eagles to the north.   
+~
+0 0 3
+D0
+~
+~
+0 0 13458
+D4
+~
+~
+0 0 13471
+S
+#13471
+A Slender Birch Tree~
+  This is a slender, yet very tall birch tree.  It is almost invisible
+when compared with the enormous tree to the north.  You can hear the
+songs of birds, much more pleasant than the loud screeching of the giant
+eagles to the north.   
+~
+0 0 3
+D5
+~
+~
+0 0 13470
+D4
+~
+~
+0 0 13472
+S
+#13472
+The Top of the Slender Birch Tree~
+  You have climbed all the way to the top of the tree.  The view of the
+island is quite good from here, but nothing like from the top of the huge
+tree to the north.  You can see a nest of cuckoos right in front of you. 
+Their songs are quite pleasant, and they seem to be happy to see you.  
+~
+0 0 3
+D5
+~
+~
+0 0 13471
+S
+#13473
+A Grassy Field with Scattered Trees~
+  This field is green, bright, and sunny.  You can see birds singing in
+the trees, and you can see healthy saplings sprouting up all over the
+field.  The grass looks like it has been carefully cultivated and cut to
+an even height.
+~
+0 0 2
+D2
+~
+~
+0 0 13456
+D0
+~
+~
+0 0 13474
+S
+#13474
+A Grassy Field with Scattered Trees~
+  This field is green, bright, and sunny.  You can see birds singing in
+the trees, and you can see healthy saplings sprouting up all over the
+field.  The grass looks like it has been carefully cultivated and cut to
+an even height.
+~
+0 0 2
+D2
+~
+~
+0 0 13473
+S
+#13475
+Dock~
+  This small, rickety dock has an even smaller, ricketier raft tied to
+it.  It is just big enough for two or three people, and looks as if it
+might sink at any moment.  However, it is also the only way back to the
+mainland unless you can use magical methods of returning.
+~
+0 256 2 0
+D0
+~
+~
+0 0 13450
+D1
+~
+~
+0 0 13482
+S
+#13476
+On a Raft at a Dock~
+  The porpoises make strange, high-pitched chittering noises as one of
+them nudges a loop of rope up onto the dock to secure the raft.  Having
+performed their duty, they slip off the harnesses and swim off into the
+distance.  A dock is visible to the west, which is apparently the only
+way you can walk since it doesn't look like your transportation is coming
+back immediately.
+~
+0 256 2 3
+D3
+
+~
+~
+0 0 13475
+S
+#13477
+On a Raft, Nearing an Island~
+  The porpoises pulling your raft slow down, either because of the dense
+fog or because you are getting fairly close to an island.  Well - it is
+probably an island, at least - with fog this thick it is very possible
+that it is actually a spur of the mainland.  It is impossible to see far
+enough to be certain.
+~
+0 256 -1 40 13476 1 2 3
+S
+#13478
+On a Raft, on the Sea~
+  You are on a raft, being pulled by harnessed porpoises into the middle
+of the sea.  The mainland is barely visible, far to the east.  The sea is
+calm here, with only a the barest breeze ruffling the surface of the
+water.
+~
+0 256 -1 40 13477 1 2 3
+S
+#13479
+On a Raft, Leaving the Mainland~
+  Apparently deciding you mean to stay on the raft, the largest of the
+porpoises nudges loose the rope tethering the raft to the pier.  With a
+jerk the raft begins to move through the ocean, leaving the Vale to
+recede in the distance to the east.  Nothing at all besides open sea is
+visible in any other direction.  You'd better hope these creatures know
+where they're going!
+~
+0 256 -1 40 13478 1 2 3
+S
+#13480
+On a Raft~
+  As you step onto the raft, a trio of porpoises surface at its far edge. 
+As they bob up and down in the calm water, you can see that they have
+been fitted with woven kelp harnesses and are actually attached to the
+raft!  They look at you as if wondering whether or not you will change
+your mind about your trip.
+~
+0 256 -1 40 13479 1 2 3
+D1
+
+~
+~
+0 0 13481
+S
+#13481
+Dock~
+  An old, much-weathered dock extends a few feet out onto the water.  On
+the end of it is tied an even older raft, big enough to hold two or three
+people.
+~
+0 0 2
+D1
+
+~
+~
+0 0 13078
+D3
+
+~
+~
+0 0 13480
+S
+#13482
+On a Raft~
+  As you step onto the raft, a trio of porpoises surface at its far edge. 
+As they bob up and down in the calm water, you can see that they have
+been fitted with woven kelp harnesses and are actually attached to the
+raft!  They chitter to one another, and after a moment or two one of them
+pops further out of the water to nudge the raft's rope loose from the
+pier.
+~
+0 256 -1 40 13483 1 2 3
+D3
+~
+~
+0 0 13475
+S
+#13483
+On a Raft, Leaving an Island~
+  The fog is thick to the northwest - so much that the island itself is
+barely visible even a few feet from the dock.  The porpoises strain
+against their harnesses, pulling the raft away from the island in a
+northeastish direction.  The fog seems to dissipate in that direction.
+~
+0 256 -1 40 13484 1 2 3
+S
+#13484
+On a Raft, on the Sea~
+  You are on a raft, being pulled by harnessed porpoises.  Hopefully
+>they< know where they're going, because you can't see anything besides
+ocean in any direction.  The porpoises head determinedly in a
+northeastish direction, tugging the raft along in their wake.
+~
+0 256 -1 40 13485 1 2 3
+S
+#13485
+On a Raft, Nearing the Mainland~
+  In the distance to the east a large land mass is visible.  As you are
+drawn nearer, you can make out the peaks of the DragonSpine Mountains
+towering off to the northeast.  The porpoises seem to be pulling you even
+faster than before - either they've hit an eastern current or they are
+eager to reach their destination.
+~
+0 256 -1 40 13486 1 2 3
+S
+#13486
+On a Raft, by a Dock~
+  You arrive at a dock extending eastward onto the mainland.  One of the
+porpoises gives a tremendous leap, jumping all the way over the dock
+while simultaneously shedding its harness and dropping a tether-rope onto
+the pier.  The other two porpoises bob to the surface, chittering in
+their strange, high-pitched voices, before also shedding their harnesses
+and swimming off into the distance.
+~
+0 256 2 3
+D1
+~
+~
+0 0 13481
+S
+#LAYOUT
+13450 1 767 100 817 150
+13451 1 708 100 758 150
+13452 1 647 100 697 150
+13453 1 574 102 624 152
+13454 1 511 101 561 151
+13455 1 444 100 494 150
+13456 1 446 166 496 216
+13457 1 445 233 495 283
+13458 1 442 300 492 350
+13459 1 380 301 430 351
+13460 2 297 371 347 421
+13461 3 231 434 281 484
+13462 4 171 500 221 550
+13463 4 171 437 221 487
+13464 4 170 370 220 420
+13465 4 172 298 222 348
+13466 3 294 473 344 523
+13467 4 171 563 221 613
+13468 4 169 634 219 684
+13469 5 100 563 150 613
+13470 1 512 300 562 350
+13471 2 444 365 494 415
+13472 3 378 431 428 481
+13473 1 374 169 424 219
+13474 1 301 170 351 220
+13475 1 834 102 884 152
+13476 1 811 184 861 234
+13477 1 812 249 862 299
+13478 1 814 311 864 361
+13479 1 813 365 863 415
+13480 1 812 429 862 479
+13481 1 831 496 881 546
+13482 1 863 186 913 236
+13483 1 866 249 916 299
+13484 1 869 312 919 362
+13485 1 870 371 920 421
+13486 1 867 429 917 479
+~
+#ZONE
+#13450
+Foggy Island~
+13499 60 2
+* AUTHOR: Odo
+M 0     13450     1     13452    Pellervoinen
+M 0     13451     2     13453    oak treant
+M 0     13452     2     13454    willow treant
+M 0     13453     3     13455    juniper treant
+M 0     13454     6     13456    sea maid
+M 0     13454     6     13474    sea maid
+M 0     13455     1     13457    Tursas
+M 0     13456     1     13458    HUGE oak
+M 0     13457     1     13458    maid of Pohjala
+M 0     13459     5     13462    adult eagle
+M 0     13459     5     13469    adult eagle
+M 0     13460     5     13469    baby eagle
+M 0     13458     5     13472    cuckoo
+S

@@ -1,0 +1,7070 @@
+#MOBILES
+#13000
+korr unicorn~
+Korr~
+Korr, the unicorn prince, stands here with a wild look in his eyes.
+~
+Black as the night, this unicorn displays a great build and muscle.  He
+is the Prince of the Unicorns, and has no problem with using his
+influential powers.
+~
+2 33817088 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#13001
+aljan unicorn firebringer~
+Aljan~
+Aljan stands here, his body as black as a weasel's eye.
+~
+Aljan, called Jan by most, is a jet black unicorn like his father. 
+However, Jan has a white moon upon his brown head.  A fleck of white
+behind his heel marks where he was stunned by a wyvern, but was saved by
+being laid in the Mirror of the Moon.
+~
+2 33817088 0 A 6
+78 -20 -20 72d8+3643 8d8+36
+-1 0 0 14
+7 7 4 524288 1048833 0
+P
+generic_mage
+S
+
+~
+F
+
+~
+#13002
+ses unicorn~
+Ses~
+A pale cream mare with a flame red mane stands here.
+~
+Pale cream with a flame-red mane, this unicorn is a proud mother.  She is
+noble and honorable, yet one big secret hides within her in shame.
+~
+2 33817088 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#13003
+tek unicorn~
+Tek~
+A pied rose and black half-grown warrior mare stands here, observing the sky.
+~
+Black like the color of her true father and rose like the color of her
+mother Jah-lila, Tek is one of the top warriors within the Ring. 
+Telke'lla was the name given to her, known by no other unicorn but her
+mother, as is the tradition of the unicorns.
+~
+2 33817088 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#13004
+teki unicorn~
+Teki~
+Teki, the herd's healer, stands here looking over some herbs.
+~
+A mostly white unicorn, Teki is frail in comparison to the other unicorns
+of the Vale.  It is his knowledge of herbs and magic that makes him the
+herd's healer.
+~
+2 33554564 0 A 6
+70 -20 -20 68d8+3241 7d8+37
+-1 0 0 14
+7 7 4 0 256 0
+S
+
+~
+F
+
+~
+#13005
+dagg unicorn~
+Dagg~
+A black and green colored stallion stands here, guarding the caverns.
+~
+Dagg is dark black but looks as though he had bright green paint poured
+over his back and head.  He is a tall and handsome half-grown warrior of
+the Ring.
+~
+2 33817088 0 A 6
+71 -20 -20 71d8+3540 8d8+35
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#13006
+rhyenna da~
+Rhyenna~
+A tawny brown da, much like the others, stands here chewing on some grass.
+~
+Tawny brown hair covers her body.  She lacks the lustrous colors of the
+unicorns, along with their beautiful horn, cloven hooves, and silky
+beards.
+~
+2 33554432 0 A 6
+67 -20 -20 67d8+3144 7d8+36
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#13007
+illishar gryphon tercel~
+Illishar~
+A green and gold tercel crouches here in his nest, ready to pounce.
+~
+Only a tercel, smaller than the females, Illishar has wings covered in
+gold and green feathers, sharp bird-like claws, and the head of a lion.
+~
+2 33819136 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 10
+7 7 4 2112 0 1
+S
+
+~
+F
+
+~
+#13008
+lynex wyvern~
+Lynex~
+A huge, ugly and pale wyvern with seven heads drools over some fresh meat.
+~
+A massive seven-headed wyvern, Lynex is centuries old.  He has a tail
+ending in a large barb filled with venom.  Each of his heads are filled
+with sharp, stinking teeth.
+~
+4194338 33816576 -1000 A 6
+72 -20 -20 72d8+3643 8d8+36
+-1 8000 0 50
+7 7 4 0 262176 3
+S
+
+~
+F
+
+~
+#13009
+wysukistan dragon~
+Wysukistan~
+The largest red dragon, the Queen, rests here while meditating.
+~
+Crowned in jewels, Wysukistan is covered in lustrous, smooth red scales. 
+There is a small dip in her forehead, filled with the dragonsip that is
+rumored to have magical powers.
+~
+4194306 704913920 0 A 6
+77 -20 -20 72d8+3643 8d8+36
+-1 8000 0 24
+5 7 5 64 1310721 2
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#13010
+jah-lila unicorn~
+Jah-lila~
+A fiery red mare stands here, shrouded in mystery.
+~
+Although Jah-lila bears a horn upon her head, she is missing the silky
+beard that the unicorns wear along with having solid hooves instead of
+split hooves.  At one time Jah-lila was a da from the City of Fire, but
+she became a unicorn after drinking from the magical Mirror of the Moon,
+shown to her by Korr.  Her coat is an emblazoned fire-red, and her
+mystery runs deep.
+~
+64 35398144 0 A 6
+72 -20 -20 70d8+3439 7d8+39
+-1 0 0 14
+7 7 5 1 1835008 0
+S
+
+~
+F
+
+~
+#13011
+sisammonat pan child goat~
+Sisammonat~
+A half-goat child stands here, mixing herbs.
+~
+With short black hair curling around little goat horns and the legs and
+tail of a goat, but upper body of a human, pans are still a mysterious
+breed.
+~
+2 33816576 0 A 6
+68 -20 -20 68d8+3241 7d8+37
+-1 5000 0 44
+7 7 2
+S
+
+~
+F
+
+~
+#13012
+pitapak pan goat child~
+Pitapak~
+A half-goat child stands here, sorting through some plants.
+~
+With short black hair curling around little goat horns and the legs and
+tail of a goat, but upper body of a human, pans are still a mysterious
+breed.
+~
+2 33816576 0 A 6
+68 -20 -20 68d8+3241 7d8+37
+-1 4000 0 44
+7 7 2
+S
+
+~
+F
+
+~
+#13013
+male pan goat~
+a male pan~
+A male half-goat dances here with an instrument in his hands.
+~
+With short black hair curling around goat horns and the legs and tail of
+a goat, but upper body of a human, pans are still a mysterious breed.
+~
+64 33816576 0 A 6
+69 -20 -20 69d8+3339 7d8+38
+-1 6000 0 44
+7 7 1
+S
+
+~
+F
+
+~
+#13014
+female pan~
+a female pan~
+A female half-goat dances tirelessly.
+~
+With short black hair curling around goat horns and the legs and tail of
+a goat, but upper body of a human, pans are still a mysterious breed.
+~
+64 33816576 0 A 6
+68 -20 -20 68d8+3241 7d8+37
+-1 3000 0 44
+7 7 2
+S
+
+~
+F
+
+~
+#13015
+child pan~
+a pan child~
+A giggling half-goat child tries to dance, seemingly for the first time.
+~
+With short black hair curling around little goat horns and the legs and
+tail of a goat, but upper body of a human, pans are still a mysterious
+breed.
+~
+64 33816576 0 A 6
+67 -20 -20 67d8+3144 7d8+36
+-1 1000 0 44
+7 7 1
+S
+
+~
+F
+
+~
+#13016
+queen wyvern~
+the Queen~
+A three-headed wyvern is here, ready to attack any who come near her eggs.
+~
+Pale white in color with a shield of bone inside protecting their vital
+organs, wyverns have lots of sharp teeth and a barbed tail with poison
+inside.
+~
+34 33816576 -1000 A 6
+71 -20 -20 71d8+3540 8d8+35
+-1 8000 0 50
+7 7 5 0 262176 3
+S
+
+~
+F
+
+~
+#13017
+bodyguard wyvern~
+a bodyguard~
+An ugly three-headed wyvern smiles, revealing his pointed teeth.
+~
+Pale white in color with a shield of bone inside protecting their vital
+organs, wyverns have lots of sharp teeth and a barbed tail with poison
+inside.
+~
+34 33816576 -1000 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 3000 0 50
+7 7 4 0 262176 3
+S
+
+~
+F
+
+~
+#13018
+adult wyvern~
+a wyvern~
+An adult wyvern slithers here.
+~
+Pale white in color with a shield of bone inside protecting their vital
+organs, wyverns have lots of sharp teeth and a barbed tail with poison
+inside.
+~
+64 33816576 -1000 A 6
+69 -20 -20 69d8+3339 7d8+38
+-1 2000 0 50
+7 7 4 0 262176 3
+S
+
+~
+F
+
+~
+#13019
+small wyvern~
+a small wyvern~
+A small wyvern slithers here.
+~
+Pale white in color with a shield of bone inside protecting their vital
+organs, wyverns have lots of sharp teeth and a barbed tail with poison
+inside.
+~
+64 33816576 -1000 A 6
+68 -20 -20 68d8+3241 7d8+37
+-1 1000 0 50
+7 7 5 0 262176 3
+S
+
+~
+F
+
+~
+#13020
+malar gryphon~
+Malar~
+The gryphon queen, brightly colored in green and gold, is perched here.
+~
+Bigger than the male tercels, Malar has wings covered in gold and green
+feathers, sharp bird-like claws, and the head of a lion.
+~
+2 33819136 0 A 6
+71 -20 -20 71d8+3540 8d8+35
+-1 0 0 10
+7 7 5 2080 0 1
+S
+
+~
+F
+
+~
+#13021
+male dragon black~
+a black dragon~
+A small black dragon with folded wings rests here.
+~
+This young beast is the only black male dragon of the land, and he waits
+for the day that he is old enough to fly out of the mountain and mate. 
+~
+4194306 33816576 0 A 6
+73 -20 -20 70d8+3439 7d8+39
+-1 6000 0 50
+7 7 4 2048 1048641 2
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#13022
+tlat queen heron~
+Tlat~
+A big and bright blue heron squawks away here.
+~
+Never seeming to be quiet, Tlat goes on and on about her newly hatched
+children and the fight to save their homelands from the sea gulls - as
+they do year after year, even though there is enough room on the cliff
+for all of them to nest.
+~
+2 33818624 0 A 6
+69 -20 -20 69d8+3339 7d8+38
+-1 0 0 10
+7 7 5 64 0 1
+S
+
+~
+F
+
+~
+#13023
+male heron~
+a male heron~
+A male heron stands watch here, looking quite devoted to his duty.
+~
+Smaller than the females, the male herons serve their queen by taking
+care of the young and sitting on the eggs before they are hatched.  At
+least one species got it right...
+~
+2 33818624 0 A 6
+68 -20 -20 68d8+3241 7d8+37
+-1 0 0 10
+7 7 4 64 0 1
+S
+
+~
+F
+
+~
+#13024
+baby heron~
+a baby heron~
+A ball of feathers with a beak and two beady eyes squats here.
+~
+A small blue ball of feathers, this young heron squawks loudly with its
+mother, creating annoying sounds for miles around.
+~
+2 33818624 0 A 6
+67 -20 -20 67d8+3144 7d8+36
+-1 0 0 10
+7 7 5 64 0 1
+S
+
+~
+F
+
+~
+#13025
+red dragon female~
+a red dragon~
+A large red dragon sleeps here.
+~
+Beautiful, lustrous red scales cover this beast's entire body.  Her eyes
+are like never-ending pits into another world.  A small dip in her
+forehead is filled with the legendary dragonsip.
+~
+4194306 33817088 0 A 6
+69 -20 -20 69d8+3339 7d8+38
+-1 5000 0 24
+4 4 5 64 1310721 2
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#13026
+calydor renegade unicorn~
+Calydor~
+Calydor, the renegade's seer and singer, stands here.
+~
+Calydor, meaning stars in summer, is a dark blue stallion with stars
+painted upon his backside.  His true love, one of the Vale, resides with
+her mate and Calydor's unproclaimed son.
+~
+2 33824896 0 A 6
+71 -20 -20 71d8+3540 8d8+35
+-1 0 0 14
+7 7 4 2048 1572864 0
+P
+generic_psi
+S
+
+~
+F
+
+~
+#13027
+renegade unicorn female~
+a renegade mare~
+A renegade mare watches out for pards here.
+~
+Although renegades are rumored to have no horn, cloven hooves, or beard,
+this unicorn certainly does not match that description.  She is quite
+beautiful and lives her own way of life on the Plains.
+~
+64 33817088 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#13028
+renegade male unicorn~
+a renegade stallion~
+A renegade stallion grazes here.
+~
+Though a renegade, this unicorn still resembles the Unicorns of the Vale
+in that he has remarkably odd colors along with the beard, cloven hooves,
+and horn of a true unicorn.  
+~
+64 33817088 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#13029
+renegade unicorn foal~
+a renegade foal~
+A little renegade foal stands here, exploring the place.
+~
+This little unicorn does not yet have its horn, only a nub upon its
+forehead.  However, the foal is still painted with brightly exotic
+colors.
+~
+64 33817088 0 A 6
+68 -20 -20 68d8+3241 7d8+37
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#13030
+tas unicorn~
+Tas~
+Tas, an older unicorn warrior, stands here.
+~
+Tas was once a great warrior and now has a son, Dagg, who is following in
+his footsteps.  Tas is the eternal mate of Leerah.  He is much like the
+other unicorns, with a unique display of exotic colors on his hide.
+~
+2 33817088 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#13031
+leerah unicorn~
+Leerah~
+Leerah, a beautiful mare, stands here.
+~
+Leerah has long been a shoulder mate of the Korr's, the Prince.  She is
+also Dagg's mother and Tas's mate.
+~
+2 33817088 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#13032
+khraa unicorn~
+Khraa~
+Khraa, the King of the Unicorns, stands here.
+~
+The regal King of the Unicorns of the Vale stands before you.  Though he
+is king, in times of war the prince leads the herd.  Khraa is very old,
+and he spends his last years grazing peacefully with his mate, Sa.
+~
+2 33817088 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#13033
+sa unicorn~
+Sa~
+Sa, the beautiful mate of Khraa, stands here.
+~
+An older mare, Sa is the King Khraa's eternal mate.  She is wise,
+practical, and very gentle.  
+~
+2 33816576 0 A 6
+69 -20 -20 69d8+3339 7d8+38
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#13034
+lell unicorn~
+Lell~
+A dark amber unicorn with a pale mane is resting here.
+~
+Lell's true name is A'lell, meaning wings.  Her coat is a dark amber
+color, and she is full of spunk.  Her future is yet unclear, but the
+stars show great things for her. 
+~
+2 33817088 0 A 6
+69 -20 -20 69d8+3339 7d8+38
+-1 0 0 14
+5 5 2
+S
+
+~
+F
+
+~
+#13035
+kite~
+a kite~
+A kite circles here, looking to scavenge carcasses.
+~
+With bat-like wings and dark colors, kites are quite ugly and keep to
+their own flock.  They are too weak to hunt on their own and so must rely
+on other creatures to kill their food for them.
+~
+68 2048 0 A 6
+67 -20 -20 67d8+3144 7d8+36
+-1 0 0 10
+7 7 0
+S
+
+~
+F
+
+~
+#13036
+pard female~
+a female pard~
+A female pard hunts for prey here.
+~
+Darkly colored, pards hide themselves in the long grasses waiting for an
+unsuspecting creature to come within their grasp.
+~
+96 35129344 0 A 6
+69 -20 -20 69d8+3339 7d8+38
+-1 0 0 13
+7 7 5 0 1048576 262144
+S
+
+~
+F
+
+~
+#13037
+vale unicorn female~
+a unicorn warrior~
+An exotic looking mare stands here.
+~
+An older mare of the Vale, this unicorn most likely has a mate and
+children somewhere in the herd.  Older yet wiser, this unicorn could
+still prove to be a challenge in combat.
+~
+64 33817088 0 A 6
+69 -20 -20 69d8+3339 7d8+38
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#13038
+vale unicorn half female~
+a half-grown unicorn~
+A half-grown mare is here scouting the area.
+~
+A half-grown, this elegant mare is much like the other unicorns.  Her
+exotic colored coat is splashed with some unimaginable color.
+~
+64 33817088 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#13039
+vale unicorn male~
+a unicorn warrior~
+A gallant stallion stands here.
+~
+An older stallion of the Vale, this unicorn most likely has a mate and
+children somewhere in the herd.  Older yet wiser, this unicorn could
+still prove to be a challenge in combat.
+~
+64 33817088 0 A 6
+69 -20 -20 69d8+3339 7d8+38
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#13040
+vale unicorn colt~
+a colt~
+A young colt is here, grazing on the young grass shoots.
+~
+A young colt of the Vale, this unicorn has nothing but a small nub on his
+forehead where his future horn will be.
+~
+64 33817088 0 A 6
+67 -20 -20 67d8+3144 7d8+36
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#13041
+vale unicorn filly~
+a filly~
+A young filly grazes here.
+~
+A young filly of the vale, this unicorn has nothing but a small nub on
+her forehead where her future horn will be.
+~
+64 33817088 0 A 6
+67 -20 -20 67d8+3144 7d8+36
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#13042
+vale unicorn half male~
+a half-grown unicorn~
+A half-grown unicorn warrior stands here.
+~
+A half-grown, this elegant stallion is much like the other unicorns.  His
+exotic colored coat is splashed with some unimaginable color.
+~
+64 33817088 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#13043
+pard male~
+a male pard~
+A male pard crouches here, ready to attack.
+~
+Darkly colored, pards hide themselves in the long grasses waiting for an
+unsuspecting creature to come within their grasp.
+~
+96 34605056 0 A 6
+69 -20 -20 69d8+3339 7d8+38
+-1 0 0 13
+7 7 4 0 1048576 262144
+S
+
+~
+F
+
+~
+#13044
+stallion da~
+a stallion~
+A large brown stallion stands here, his eyes filled with hatred.
+~
+Tawny brown, this stallion has to fight for his place in the stables. 
+Unlike the unicorns, the da stallions are vicious toward any other males
+of their kind.  The da stallions have a set goal to have as many females
+as possible, but never for love.
+~
+2 33816576 0 A 6
+69 -20 -20 69d8+3339 7d8+38
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#13045
+mare da~
+a mare~
+A tawny brown mare stands here.
+~
+Tawny brown like all the other da, this mare can hardly be told apart
+from the others except for the color of the bridle she wears.
+~
+2 33816576 0 A 6
+68 -20 -20 68d8+3241 7d8+37
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#13046
+filly da~
+a filly~
+A small brown filly stands here.
+~
+Tawny brown like her mother and father, this da is one of the mares that
+will be used for future breeding purposes.
+~
+2 33816576 0 A 6
+67 -20 -20 67d8+3144 7d8+36
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#13047
+chon~
+the Chon~
+The Chon, ruler of the City of Fire, is here muttering.
+~
+Dressed in fancy regal clothes, the Chon is an evil self-centered man. 
+He seems to pay no particular attention to you, but instead, barks orders
+at his servants.
+~
+2 33824768 -1000 A 6
+70 -20 -20 70d8+3439 7d8+39
+10000 0
+7 7 1
+S
+
+~
+F
+
+~
+#13048
+stable boy~
+a stable boy~
+A stable boy is here mucking out stalls.
+~
+Even though this boy works for the Chon, he is still dressed in dull
+brown rags and is barely fed enough to keep him alive.
+~
+2 33816576 0 A 6
+68 -20 -20 68d8+3241 7d8+37
+500 0
+7 7 1
+S
+
+~
+F
+
+~
+#13049
+dai-chon~
+the Dai-chon~
+The Dai-chon stands here taking in the few beauties the land offers.
+~
+Dressed in beautiful garments, this lady is elderly but wears a soft
+smile on her face.  She is warm-hearted, but is unable to help others
+because of the Chon's powerful rule.
+~
+2 33824768 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+8000 0
+7 7 2
+S
+
+~
+F
+
+~
+#13050
+peasant female~
+a female peasant~
+A peasant woman stands here selling fresh food.
+~
+This peasant woman has a ragged face from years of hard work.  Her torn
+clothes are a dull brown and her feet have never known any type of
+footwear.
+~
+64 33816576 0 A 6
+68 -20 -20 68d8+3241 7d8+37
+500 0
+7 7 2
+S
+
+~
+F
+
+~
+#13051
+peasant child~
+a peasant child~
+A peasant child sells small objects here.
+~
+Even children cannot play, they must all be put to work.  Dressed in a
+few rags, this child has long brown hair.
+~
+64 33816576 0 A 6
+67 -20 -20 67d8+3144 7d8+36
+100 0
+7 7 0
+S
+
+~
+F
+
+~
+#13052
+peasant male~
+a male peasant~
+A male peasant slaves over his work here.
+~
+Dressed in rags, this peasant slaves over his work without complaint. 
+Born under the Chon's rule and knowing nothing but his trade, he will
+forever remain in this city.
+~
+64 33816576 0 A 6
+69 -20 -20 69d8+3339 7d8+38
+500 0
+7 7 1
+S
+
+~
+F
+
+~
+#13053
+guard city~
+a guard~
+A guard stands here, his eyes half-closed.
+~
+Dressed in the attire of a Chon's guard, this man is large and
+inattentive.
+~
+2 33817088 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+1000 0
+7 7 1
+S
+
+~
+F
+
+~
+#13054
+male gryphon tercel~
+a male tercel~
+A male tercel is perched here upon a limb.
+~
+Smaller than the female gryphons, this gryphon has wings covered in gold
+and green feathers, sharp bird-like claws, and the head of a lion.
+~
+2 33818624 0 A 6
+69 -20 -20 69d8+3339 7d8+38
+-1 0 0 10
+7 7 4 2112 0 1
+S
+
+~
+F
+
+~
+#13055
+female gryphon~
+a female gryphon~
+A green and gold female gryphon is perched here.
+~
+Bigger than the male tercels, females have wings covered in gold and
+green feathers, sharp bird-like claws, and the head of a lion.
+~
+2 33818624 0 A 6
+69 -20 -20 69d8+3339 7d8+38
+-1 0 0 10
+7 7 5 2112 0 1
+S
+
+~
+F
+
+~
+#13056
+baby gryphon~
+a baby gryphon~
+A baby gryphon sits perched here.
+~
+Smaller than the other gryphons, this baby has wings covered in gold and
+green feathers, sharp bird-like claws, and the head of a lion.
+~
+2 33818624 0 A 6
+67 -20 -20 67d8+3144 7d8+36
+-1 0 0 10
+7 7 5 2080 0 1
+S
+
+~
+F
+
+~
+#13057
+halla scout unicorn male~
+the unicorn~
+A legendary scout of Halla stands here.
+~
+This stallion is much like the other scouts; their hair is more shaggy
+and their horns are a little curly, perhaps because the whole breed
+originated from only two unicorns.
+~
+2 33817088 0 A 6
+71 -20 -20 71d8+3540 8d8+35
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#13058
+scout halla unicorn mare~
+a scout~
+A scout of Halla stands watch.
+~
+This mare is much like the other scouts; their hair is more shaggy and
+their horns are a little curly, perhaps because the breed originated from
+only two unicorns.
+~
+2 33817088 0 A 6
+71 -20 -20 71d8+3540 8d8+35
+-1 0 0 14
+7 7 2
+S
+
+~
+F
+
+~
+#13059
+servant chon~
+the servant~
+A servant of the Chon, dressed in regal green robes, stands here.
+~
+Clothed in heavy robes that are far too hot for the heat of the city,
+this servant of the Chon does his duties without question.
+~
+64 33816576 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+4000 0
+7 7 1
+S
+
+~
+F
+
+~
+#13060
+servant dai-chon~
+the servant~
+A servant of the Dai-chon stands here, dressed in beautiful purple robes.
+~
+Clothed in robes that are far too heavy for the heat of the city, this
+servant of the Chon does his duties without question.
+~
+64 33816576 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+4000 0
+7 7 1
+S
+
+~
+F
+
+~
+#13061
+narwhale male~
+a narwhale~
+A beautiful narwhale is here, singing the songs of the sea.
+~
+Although much like the other whales of the ocean, this narwhale also has
+a protruding horn from the front.  The horn is silver and like a
+unicorn's, but much longer.  These whales spend most of their time
+singing and playing.
+~
+64 33884160 0 A 6
+71 -20 -20 71d8+3540 8d8+35
+-1 0 0 11
+7 7 1
+S
+
+~
+F
+
+~
+#13062
+narwhale female~
+a female narwhale~
+An elegant narwhale is here, singing for her mate.
+~
+Although much like the other whales of the ocean, this narwhale also has
+a protruding horn from the front.  The horn is silver and like a
+unicorn's, but much longer.  These whales spend most of their time
+singing and playing.
+~
+64 33884160 0 A 6
+71 -20 -20 71d8+3540 8d8+35
+-1 0 0 11
+7 7 2
+S
+
+~
+F
+
+~
+#OBJECTS
+#13000
+dragon wings~
+a pair of dragon wings~
+A pair of large red dragon wings lie here, glinting in the light.
+~
+use~
+11 33554432 131073 99
+0 0 0 0
+5 30000 250000
+A
+29 2048
+A
+2 2
+A
+26 1
+E
+wings dragon~
+  These large red wings came from the legendary fire dragon queen of the
+Smoking Hills.
+~
+L
+50
+#13001
+skeletal breastplate~
+a skeletal breastplate~
+A breastplate formed from wyvern bones lies here.
+~
+use~
+11 167772160 9 1015
+20 20 0 0
+10 40000 75000
+A
+40 4
+A
+1 2
+A
+17 -10
+E
+bony palate~
+  This palate is made from the extremely sturdy and tough bony palate of
+the Wyverns.
+~
+L
+65
+#13002
+lute mahogany~
+a mahogany lute~
+A lute made of beautiful mahogany lies here.
+~
+use~
+25 2 16385 511
+1 5 5 0
+2 5000 0
+L
+40
+#13003
+unicorn horn~
+a unicorn horn~
+A silver horn made of moonstuff lies here.
+~
+use~
+11 33554437 17 0
+0 0 0 0
+2 40000 95000
+A
+50 1
+A
+40 2
+L
+65
+#13004
+gryphon talon~
+a gryphon talon~
+A black talon from a gryphon lies here.
+~
+use~
+5 100663312 24577 1073742679
+0 7 7 8
+5 10000 150000
+A
+40 1
+L
+70
+#13005
+treasure gold~
+a pile of gold~
+A large pile of gold coins is here on the ground.
+~
+use~
+20 9 1 0
+30000 0 0 0
+1 0 0
+#ROOMS
+#13000
+Tas and Leerah's Chambers~
+  These are the chambers of Tas and Leerah, rumored to be eternal mates
+and the parents of Dagg.  There is a smoke-filled mirror upon a pedestal
+here, beckoning you to peer into it.  Their den is cozy, and the smell of
+forage fills the air.
+~
+0 9 0
+D2
+~
+~
+0 0 13001
+E
+mirror~
+  As you look into this mirror, two beautiful unicorns vaporize, the
+male's head slung over the female's neck.  These are Tas and Leerah, with
+their son in the background, named Dagg.  Shoulder-mates of Korr, they
+are often near his side.
+~
+S
+#13001
+Dagg's Chamber~
+  Dagg's chamber, situated not far from his parents' chambers, is much
+like the other caves of the unicorns.  It is dark, but smells of sweet,
+moist grasses.  There is a smoke-filled mirror upon a pedestal here,
+beckoning you to peer into it.
+~
+0 9 0
+D0
+~
+~
+0 0 13000
+D1
+~
+~
+0 0 13002
+E
+mirror~
+  A beautiful black and bright green unicorn materializes.  He is the
+best friend and shoulder-mate of Jan, son of the Prince of Unicorns,
+Korr.  Dagg is a spunky half-grown, and is often seen with Jan getting
+into mischief, or trying to distract from her careful watch.  Dagg has no
+mate yet, but future foretells of one who is not so like himself...
+~
+S
+#13002
+Tek's Chambers~
+  These chambers are much like the other chambers, with the small
+exception that it is almost always vacated.  Forage lies here on the
+floor, untouched.  There is a smoke-filled mirror upon a pedestal here,
+beckoning you to peer into it.
+~
+0 9 0
+D0
+~
+~
+0 0 13006
+D3
+~
+~
+0 0 13001
+D1
+~
+~
+0 0 13005
+D2
+~
+~
+0 0 13008
+E
+mirror~
+  A beautiful pied rose mare materializes, a strong and courageous
+half-grown initiated warrior of the Ring - Tek.  She can usually be found
+at the cliffside where the sunset is beautiful - but also where the
+gryphon enemies are best spotted.  Tek is the daughter of Teki, the
+healer.  Although Teki is her adopted father, she is unaware of it.  Her
+mother, on the other hoof, is the mysterious and beautiful Jah-lila, who
+does not reside here in the Vale.
+~
+S
+#13003
+Cavern Tunnel~
+  The dark tunnel is filled with smells of freshly cut grasses.  This
+tunnel leads to the east, where it ends after a few chambers.  It also
+leads to the south where there are more chambers and an exit from the
+tunnels.
+~
+0 9 0
+D2
+~
+~
+0 0 13004
+D1
+~
+~
+0 0 13016
+S
+#13004
+Cavern Tunnel~
+  The dark tunnel is filled with smells of freshly cut grasses.  This
+tunnel leads to the north, where it ends after a few chambers, and to the
+west where there are more chambers and an exit from the tunnels.
+~
+0 9 0
+D0
+~
+~
+0 0 13003
+D3
+~
+~
+0 0 13005
+S
+#13005
+Cavern Tunnel~
+  The tunnel splits in all directions save to the south.  To the north is
+Khraa and Sa's chambers, to the west is Tek's chamber, and to the east
+are more tunnels leading to the Prince's and Aljan's chambers.
+~
+0 9 0
+D0
+~
+~
+0 0 13007
+D3
+~
+~
+0 0 13002
+D1
+~
+~
+0 0 13004
+S
+#13006
+Healer's Chambers~
+  Many herbs lie strewn about the chamber, each arranged in some odd
+fashion that only the healer himself could ever know.  A small pile of
+untouched forage lies in the southeast corner, seemingly not important
+enough to eat yet.  There is a smoke-filled mirror upon a pedestal here,
+beckoning you to peer into it.  
+~
+0 9 0
+D2
+~
+~
+0 0 13002
+E
+mirror~
+  Teki, the herd's leader, materializes in the mirror.  To the others of
+the Ring, he is the eternal mate of Jah-lila, who chose to live the life
+of the renegade rather than live within the Ring of Law.  She comes to
+the Vale rarely, only to speak with Teki, but never speaks with her
+daughter, Tek.  Although Teki is Jah-lila's mate, it is only to appease
+the Ring of Law...  Jah-lila's reasons run far deeper than her will to be
+a renegade.
+~
+S
+#13007
+Khraa and Sa's Chambers~
+  This chamber, although dark, is quite comforting with its piles of soft
+straw.  There is a smoke-filled mirror upon a pedestal here, beckoning
+you to peer into it.  The only exit is to the south.
+~
+0 9 0
+D2
+~
+~
+0 0 13005
+E
+mirror~
+  Khraa and Sa are the King and Queen, parents to the hot-headed Prince
+of Unicorns, Korr.  Although in peaceful times the King and Queen would
+lead the herd, this is no such time and has not been since the unicorns
+were driven from their true homeland by the wyverns.
+~
+S
+#13008
+Before the Unicorns' Dwelling Place~
+  To the north are vast caverns leading into the side of a mountain. 
+There, the unicorns make their shelter from predators and the weather. 
+In the distance can be seen a cliffside with an extraordinary view of the
+landscape and the sky.
+~
+0 0 4
+D0
+~
+~
+0 0 13002
+D2
+~
+~
+0 0 13009
+D1
+~
+~
+0 0 13178
+S
+#13009
+Vale of the Unicorns~
+  To the north are vast caverns leading into the side of a mountain. 
+There, the unicorns make their shelter from predators and the weather. 
+In the distance can be seen a cliffside with an extraordinary view of the
+landscape and the sky.
+~
+0 0 4
+D0
+~
+~
+0 0 13008
+D2
+~
+~
+0 0 13010
+S
+#13010
+Vale of the Unicorns~
+  Beautiful land covered in lush green grasses and rolling hills
+dominates this area.  A large mountain with caverns in the side can be
+seen in the distance, while a cliffside can also be seen in another
+direction.  Unicorns with a wide array of unimaginable colors and
+patterns can often be seen here, grazing with their relatives on the
+tender shoots of grass.
+~
+0 0 4
+D0
+~
+~
+0 0 13009
+D2
+~
+~
+0 0 13015
+D1
+~
+~
+0 0 13011
+S
+#13011
+Vale of the Unicorns~
+  Beautiful land covered in lush green grasses and rolling hills covers
+this area.  A large mountain with caverns in the side can be seen in the
+distance, while a cliffside can also be seen in another direction. 
+Unicorns with a wide array of unimaginable colors and patterns can often
+be seen here, grazing with their relatives on the tender shoots of grass.
+~
+0 0 4
+D3
+~
+~
+0 0 13010
+D1
+~
+~
+0 0 13012
+S
+#13012
+Vale of the Unicorns~
+  Beautiful land covered in lush green grasses and rolling hills
+dominates this area.  A large mountain with caverns in the side can be
+seen in the distance, while a cliffside can also be seen in another
+direction.  Unicorns with a wide array of unimaginable colors and
+patterns can often be seen here, grazing with their relatives on the
+tender shoots of grass.
+~
+0 0 4
+D3
+~
+~
+0 0 13011
+D1
+~
+~
+0 0 13013
+S
+#13013
+Vale of the Unicorns~
+  Beautiful land covered in lush green grasses and rolling hills
+dominates this area.  A large mountain with caverns in the side can be
+seen in the distance, while a cliffside can also be seen in another
+direction.  Unicorns with a wide array of unimaginable colors and
+patterns can often be seen here, grazing with their relatives on the
+tender shoots of grass.
+~
+0 0 4
+D3
+~
+~
+0 0 13012
+D1
+~
+~
+0 0 13014
+S
+#13014
+Cliff Overhang~
+  This cliff is quite steep, overlooking a vast gully.  It is the perfect
+place for looking at the sunset, watching the stars, or keeping guard for
+enemies.  There is a smoke-filled mirror upon a pedestal here, beckoning
+you to peer into it.
+~
+0 0 4
+D3
+~
+~
+0 0 13013
+E
+mirror~
+  Gryphons are known to hunt the newly born unicorns, therefore
+half-grown initiated Warriors of the Ring stand guard throughout the Vale
+to sound their battle cry if a gryphon is spotted, and then engage in
+battle.  Tek, daughter of Teki the healer and the outcast Jah-lila, is an
+initiated half-grown warrior and often stands watch upon this cliff.
+~
+S
+#13015
+Vale of the Unicorns~
+  Beautiful land covered in lush green grasses and rolling hills
+dominates this area.  A large mountain with caverns in the side can be
+seen in the distance, while a cliffside can also be seen in another
+direction.  Unicorns with a wide array of unimaginable colors and
+patterns can often be seen here, grazing with their relatives on the
+tender shoots of grass.
+~
+0 0 4
+D0
+~
+~
+0 0 13010
+D2
+~
+~
+0 0 13019
+S
+#13016
+Cavern Tunnel~
+  This dark tunnel is filled with smells of freshly cut straw.  The
+tunnel leads to the east where it ends after a few chambers, to the west
+there are more chambers and an exit from the tunnels.
+~
+0 9 0
+D3
+~
+~
+0 0 13003
+D1
+~
+~
+0 0 13017
+S
+#13017
+Cavern Tunnel~
+  Dark, yet cool and filled with the smell of fresh straw, this cavern
+extends to the north into a large hollow that belongs to the Prince of
+Unicorns and his mate.  To the east is a hollow that belongs to Aljan,
+son of the Prince and the legendary Firebringer.
+~
+0 9 0
+D3
+~
+~
+0 0 13016
+D1
+~
+~
+0 0 13018
+D0
+~
+~
+0 0 13087
+S
+#13018
+Firebringer's Chambers~
+  The cavern is dark but spacious, the smell of fresh grasses is faint
+here.  There is a smoke-filled mirror upon a pedestal here, beckoning you
+to peer into it.  The only exit is to the west.
+~
+0 521 0
+D3
+~
+~
+0 0 13017
+E
+mirror~
+  This is the chamber of Aljan, meaning Dark Moon, who was born under a
+new moon.  His father is Korr, Prince of the Unicorns.  Aljan will one
+day take up the title of Prince of Unicorns of the Vale, and lead his
+herd.  Aljan is called Jan, as by the Ring of Law, only the mother, the
+sibling, and Alma (true name Alm'harat, goddess of all the Earth), to
+know their true name.  Although many unicorns thought Korr, his father,
+was perhaps the legendary Firebringer destined to lead them back to their
+homelands, it is Jan whose coat is destined to become pitch black after
+his initiation, and he will become Prince. 
+~
+S
+#13019
+End of the Vale~
+  This is the boundary of a lush green vale.  To the north lies the Vale
+of the Unicorns, their home for the last several hundred years before the
+wyverns deceived them and violently seized their true home.  To the south
+are the plains and the Pan Forest while to the west are the Smoking Hills
+and an undiscovered city.
+~
+0 4 2
+D0
+~
+~
+0 0 13015
+D3
+~
+~
+0 0 13020
+D2
+~
+~
+0 0 13053
+S
+#13020
+Forest~
+  Dense forest surrounds this dirt path.  Fallen branches and even trees
+barricade the way.  This path leads to the legendary Hallow Hills and
+also to the Smoking Hills.  Rumors have it this path is also taken by
+some of the unicorns of the Vale, venturing to the Summer Shores.
+~
+0 4 3
+D1
+~
+~
+0 0 13019
+D3
+~
+~
+0 0 13021
+S
+#13021
+Forest~
+  Dense forest surrounds this dirt path.  Fallen branches and even trees
+barricade the way.  This path leads to the legendary Hallow Hills and
+also to the Smoking Hills.  Rumors have it this path is also taken by
+some of the unicorns of the Vale, venturing to the Summer Shores.
+~
+0 0 3
+D1
+~
+~
+0 0 13020
+D0
+~
+~
+0 0 13022
+D3
+~
+~
+0 0 13037
+D2
+~
+~
+0 0 13073
+S
+#13022
+Forest~
+  Dense forest surrounds this dirt path.  Fallen branches and even trees
+barricade the way.  To the north lie the legendary Hallow Hills and to
+the south is denser forest.
+~
+0 0 4
+D2
+~
+~
+0 0 13021
+D0
+~
+~
+0 0 13023
+S
+#13023
+Forest~
+  Dense forest surrounds this dirt path.  Fallen branches and even trees
+barricade the way.  To the north lie the legendary Hallow Hills and to
+the south is denser forest.
+~
+0 0 4
+D2
+~
+~
+0 0 13022
+D0
+~
+~
+0 0 13024
+S
+#13024
+The Hallow Hills~
+  The Hallow Hills are the sacred grounds originally belonging to the
+unicorns of the Vale.  The beaten path here goes both to the west toward
+the evil wyvern caverns and to the south where more forest can be seen.
+~
+0 0 4
+D2
+~
+~
+0 0 13023
+D3
+~
+~
+0 0 13025
+S
+#13025
+The Hallow Hills~
+  The Hallow Hills are the sacred grounds originally belonging to the
+unicorns of the Vale.  The beaten path here goes both to the west toward
+the evil wyvern caverns and to east into more forest.
+~
+0 0 4
+D1
+~
+~
+0 0 13024
+D3
+~
+~
+0 0 13026
+S
+#13026
+The Hallow Hills~
+  These hills are the Unicorns of the Vale's original home.  To the east
+lies the sacred Mirror of the Moon while to the north are caverns
+infested with the deceitful wyverns.  There is a smoke-filled mirror upon
+a pedestal here, beckoning you to peer into it.
+~
+0 4 4
+D1
+~
+~
+0 0 13025
+D3
+~
+~
+0 0 13027
+D0
+~
+~
+0 0 13028
+D4
+~
+~
+0 0 13257
+E
+mirror~
+  According to a legend thousands of years old, foretold by a great seer,
+a great unicorn, black as a weasel's eye, will drive out the wyverns from
+the sacred Hallow Hills - the unicorns' true home - and he will be known
+as the Firebringer.
+~
+S
+#13027
+Mirror of the Moon~
+  Surrounded by forest, this large lake reflects the image of the moon in
+perfect clarity on a cloudless night.  There is a smoke-filled mirror
+upon a pedestal here, beckoning you to peer into it.
+~
+0 0 3
+D1
+~
+~
+0 0 13026
+E
+mirror~
+  Before the seizure of the land by the wyverns, the unicorns drank from
+this pool whenever they pleased.  Only now, during the spring months
+before the wyverns awake from their winter slumber, do the initiates of
+the unicorns come once in their lifetime to undergo the rites of becoming
+a warrior by sipping from the Mirror of the Moon, which shows them a
+glimpse of their destiny during their one night vigil.
+~
+S
+#13028
+Before the Wyvern Caves~
+  A large cavern, with many entrances, looms tall overhead.  The chirping
+and other noises made by woodland animals is absent here, and there is
+not one creature in sight.  There is a smoke-filled mirror upon a
+pedestal here, beckoning you to peer into it.
+~
+0 4 4
+D2
+~
+~
+0 0 13026
+D0
+~
+~
+0 0 13030
+E
+mirror~
+  These caves once belonged to the unicorns of the Vale before Lynex,
+king of the wyverns, deceived them into thinking they would only spend a
+few years there while their band could regenerate.  Halla, princess of
+the unicorns at that time, was the only one that suspected the deceit of
+the wyverns and sent scouts to the fire dragons that had supposedly tried
+to destroy the wyverns to begin with.
+~
+S
+#13029
+Wyvern Chambers~
+  Unlit by a bowl of fire as the queen and king's chambers are, this
+chamber is rather dark and usually filled with huddling bodies of
+wyverns.  Even though baby wyverns are quite small, those with stings at
+the end of their tails are just as deadly as the adults.
+~
+0 521 0
+D2
+~
+~
+0 0 13030
+S
+#13030
+Wyvern Tunnels~
+  Slick with the coating left by the wyverns, these tunnels have been
+crystallized and are very dangerous because of the coating's exceptional
+ability to light afire.  Only the queen and king now have bowls of fire
+in their rooms so that brooding can take place all year round.
+~
+0 521 0
+D2
+~
+~
+0 0 13028
+D0
+~
+~
+0 0 13029
+D3
+~
+~
+0 0 13032
+D1
+~
+~
+0 0 13136
+S
+#13031
+Wyvern Chambers~
+  Unlit by a bowl of fire as the queen and king's chambers are, this
+chamber is rather dark and usually filled with huddling bodies of
+wyverns.  The number of heads a wyvern will have is said to be dependent
+upon how old the creature is.
+~
+0 521 0
+D2
+~
+~
+0 0 13032
+S
+#13032
+Wyvern Tunnels~
+  Slick with the coating left by the wyverns, these tunnels have been
+crystallized and are very dangerous because of the coating's exceptional
+ability to light afire.  Only the queen and king now have bowls of fire
+in their rooms so that brooding can take place all year round.
+~
+0 521 0
+D0
+~
+~
+0 0 13031
+D1
+~
+~
+0 0 13030
+D3
+~
+~
+0 0 13034
+S
+#13033
+Wyvern Tunnels~
+  Slick with the coating left by the wyverns, these tunnels have been
+crystallized and are very dangerous because of the coating's exceptional
+ability to light afire.  Only the queen and king now have bowls of fire
+in their rooms so that brooding can take place all year round.
+~
+0 521 0
+D2
+~
+~
+0 0 13034
+D0
+~
+~
+0 0 13083
+S
+#13034
+Wyvern Tunnels~
+  Slick with the coating left by the wyverns, these tunnels have been
+crystallized and are very dangerous because of the coating's exceptional
+ability to light afire.  Only the queen and king now have bowls of fire
+in their rooms so that brooding can take place all year round.
+~
+0 521 0
+D0
+~
+~
+0 0 13033
+D1
+~
+~
+0 0 13032
+D3
+~
+~
+0 0 13036
+S
+#13035
+Wyvern Chambers~
+  Unlit by a bowl of fire as the queen and king's chambers are, this
+chamber is rather dark and usually filled with huddling bodies of
+wyverns.  The number of heads a wyvern will have is said to be dependent
+upon how old the creature is.
+~
+0 521 0
+D2
+~
+~
+0 0 13036
+S
+#13036
+Wyvern Tunnels~
+  Slick with the coating left by the wyverns, these tunnels have been
+crystallized and are very dangerous because of the coating's exceptional
+ability to light afire.  Only the queen and king now have bowls of fire
+in their rooms so that brooding can take place all year round.
+~
+0 521 0
+D0
+~
+~
+0 0 13035
+D1
+~
+~
+0 0 13034
+D3
+~
+~
+0 0 13130
+S
+#13037
+Path to the Smoking Hills~
+  This is the path that leads to westward toward the fire dragons, who
+live at the 'edge of the world' in the Smoking Hills among the midst of
+fire - ever-meditating, rarely ever seen, but always heard; a long-lived,
+proud and ancient race.
+~
+0 0 3
+D3
+~
+~
+0 0 13038
+D1
+~
+~
+0 0 13021
+S
+#13038
+Path to the Smoking Hills~
+  To the west loom giant mountains, smoke billowing out of their tops
+though no fire is ever seen.  These mountains belong to the legendary
+fire dragons - heard and often dreamt about, but never seen.  To the east
+is a dense green forest.
+~
+0 0 2
+D3
+~
+~
+0 0 13039
+D1
+~
+~
+0 0 13037
+S
+#13039
+Path to the Smoking Hills~
+  To the west loom giant mountains, smoke billowing out of their tops
+though no fire is ever seen.  These mountains belong to the legendary
+fire dragons - heard and often dreamt about, but never seen.  To the east
+is a dense green forest.
+~
+0 0 2
+D3
+~
+~
+0 0 13040
+D1
+~
+~
+0 0 13038
+S
+#13040
+Path to the Smoking Hills~
+  To the west loom giant mountains, smoke billowing out of their tops
+though no fire is ever seen.  These mountains belong to the legendary
+fire dragons - heard and often dreamt about, but never seen.  To the east
+is a dense green forest.
+~
+0 0 2
+D3
+~
+~
+0 0 13041
+D1
+~
+~
+0 0 13039
+S
+#13041
+Entrance into the Smoking Hills~
+  This is the path that leads to northward toward the fire dragons, who
+live at the 'edge of the world' in the Smoking Hills among the midst of
+fire - ever-meditating, rarely ever seen, but always heard; a long-lived,
+proud and ancient race.  Not many venture here, and a large dark entrance
+to the north leads into the oblivion.  To the south is a small path.
+~
+0 65540 2
+D0
+~
+~
+0 0 13042
+D1
+~
+~
+0 0 13040
+S
+#13042
+Smoking Hills~
+  Blistering hot, the walls inside this gigantic mountain seem to be made
+of hardened lava.  Heat rises from the lower depths of the mountain; soft
+chanting can be heard echoing throughout the tunnels, but the source
+cannot be located.
+~
+0 65545 0
+D3
+~
+~
+0 0 13047
+D2
+~
+~
+0 0 13041
+D0
+~
+~
+0 0 13043
+S
+#13043
+Smoking Hills~
+  Blistering hot, the walls inside this gigantic mountain seem to be made
+of hardened lava.  Heat rises from the lower depths of the mountain; soft
+chanting can be heard echoing throughout the tunnels, but the source
+cannot be located.
+~
+0 65545 0
+D3
+~
+~
+0 0 13046
+D2
+~
+~
+0 0 13042
+D0
+~
+~
+0 0 13044
+S
+#13044
+Scouts of Halla~
+  Much like the rest of this place, it is dark but very warm and humid. 
+Stone walls rise high into a never-ending oblivion.  There is a
+smoke-filled mirror upon a pedestal here, beckoning you to peer into it.
+~
+0 65545 0
+D3
+~
+~
+0 0 13045
+D2
+~
+~
+0 0 13043
+E
+mirror~
+  Legend says that Halla, Princess of the Unicorns at the time of their
+banishment from their homelands, sent scouts out to speak with the fire
+dragons.  The fire dragons told them of the wyvern's own deceit against
+the dragons, and then allowed the unicorns to stay until Halla sent for
+them.  Unfortunately, Halla was never able to send for them.
+~
+S
+#13045
+Scouts of Halla~
+  Much like the rest of this place, here it is dark but very warm and
+humid.  Stone walls rise high into a never-ending oblivion.  There is a
+smoke-filled mirror upon a pedestal here, beckoning you to peer into it.
+~
+0 65545 0
+D3
+~
+~
+0 0 13048
+D1
+~
+~
+0 0 13044
+E
+mirror~
+  Over the years, the original three scouts of Halla reproduced, forming
+a small band of unicorns that reside here, still awaiting their call to
+come home.  They are more tawny colored, having lost their exotic color
+patterns, and their horns are slightly curled.
+~
+S
+#13046
+Smoking Hills~
+  Blistering hot, the walls inside this gigantic mountain seem to be made
+of hardened lava.  Heat rises from the lower depths of the mountain; soft
+chanting can be heard echoing throughout the tunnels, but the source
+cannot be located.
+~
+0 65545 0
+D1
+~
+~
+0 0 13043
+D3
+~
+~
+0 0 13049
+S
+#13047
+Smoking Hills~
+  Blistering hot, the walls inside this gigantic mountain seem to be made
+of hardened lava.  Heat rises from the lower depths of the mountain; soft
+chanting can be heard echoing throughout the tunnels, but the source
+cannot be located.  To the west are the chambers of the young, black,
+winged male dragon.
+~
+0 65545 0
+D3
+~
+~
+0 0 13050
+D1
+~
+~
+0 0 13042
+S
+#13048
+Scouts of Halla~
+  Much like the rest of this place, here it is dark but very warm and
+humid.  Stone walls rise high into a never-ending oblivion.  There is a
+smoke-filled mirror upon a pedestal here, beckoning you to peer into it.
+~
+0 65545 0
+D1
+~
+~
+0 0 13045
+E
+mirror~
+  Although the dragons are rather solitary creatures, they are rumored to
+sleep much of their lives and dream of what has come, what is occurring
+now, and what is to be.  The dragons adore the chanting and tales of the
+unicorns as they dance and sing, filling the caves and reaching into the
+dreams of the dragons.
+~
+S
+#13049
+Smoking Hills~
+  Blistering hot, the walls inside this gigantic mountain seem to be made
+of hardened lava.  Heat rises from the lower depths of the mountain; soft
+chanting can be heard echoing throughout the tunnels, but the source
+cannot be located.  To the west lies the chambers of Wysukistan, the
+dragon queen.
+~
+0 65545 0
+D1
+~
+~
+0 0 13046
+D3
+~
+~
+0 0 13051
+S
+#13050
+Home of the Black Dragon~
+  This extremely large stone cavern could house many gnomes - when it is
+not being used.  There is a smoke-filled mirror upon a pedestal here,
+beckoning you to peer into it.
+~
+0 66057 0
+D1
+~
+~
+0 0 13047
+E
+mirror~
+  Only one egg out of the thousands that the queen of the fire dragons
+will lay will be a male, and he will be the future mate to the future
+queen.  No other dragon can mate or lay eggs.  The young male who is
+rumored to reside in this cave sleeps most of his life until he is ready
+to fly out and mate.  After the one-time mating, he will likely leave the
+Smoking Hills, never to be seen again.
+~
+S
+#13051
+Smoking Hills~
+  Blistering hot, the walls inside this gigantic mountain seem to be made
+of hardened lava.  Heat rises from the lower depths of the mountain; soft
+chanting can be heard echoing throughout the tunnels, but the source
+cannot be located.  To the west lies the chambers of the Wysukistan, the
+dragon queen.
+~
+0 65545 0
+D1
+~
+~
+0 0 13049
+D3
+~
+~
+0 0 13052
+D0
+~
+~
+0 0 13198
+D2
+~
+~
+0 0 13197
+S
+#13052
+Queen of the Fire Dragons~
+  This extremely large stone cavern could house many gnomes - when it is
+not being used.  There is a smoke-filled mirror upon a pedestal here,
+beckoning you to peer into it.
+~
+0 66057 0
+D1
+~
+~
+0 0 13051
+E
+mirror~
+  Legends tell that the Queen of the fire dragons, Wysukistan, survived
+her mother who lived when Lynex first betrayed them.  She still has
+wings, but after she mates for her one and only time, they will fade. 
+Before her mother died, she bore the one and only egg that would become a
+black winged dragon - the male.
+~
+S
+#13053
+Light Forest~
+  This light forest seems to be uninhabited by anything but small forest
+creatures.  There are many trails though, suggesting this is part of a
+route to other places.  To the east are the plains of the renegades,
+kites, and pards.  To the south the Pan Woods can be found, while to the
+north lies the Vale of the Unicorns.
+~
+0 0 3
+D0
+~
+~
+0 0 13019
+D1
+~
+~
+0 0 13054
+D2
+~
+~
+0 0 13096
+S
+#13054
+Path to the Plains~
+  Overrun with weeds and other tall grasses, this path is only rarely
+used.  There is a smoke-filled mirror upon a pedestal here, beckoning you
+to peer into it.
+~
+0 4 2
+D3
+~
+~
+0 0 13053
+D1
+~
+~
+0 0 13055
+E
+mirror~
+  Renegades, also known as the Plainsdwellers or the People (as they call
+themselves) are unicorns who live outside the Ring of Law.  They do not
+follow the ways of the Circle like such vale-dwellers.  Free and wild are
+their lives, and they follow their own path.  The plains are filled with
+renegades and deadly pards, both enemies of the unicorns that dwell
+within the Ring of Law.
+~
+S
+#13055
+Plains~
+  Long grasses fill the wide open plain.  Grazing renegades seen in small
+bands keep mostly to themselves.  The pards also dwell amongst them. 
+Long, sharp teeth, harrowing claws and ferocious disposition make them an
+ever present danger to Plainsdwellers.  They hide deep in the long,
+sun-washed, yellow-green grass of the land, unseen to an unwary passerby. 
+~
+0 4 2
+D3
+~
+~
+0 0 13054
+D2
+~
+~
+0 0 13061
+D0
+~
+~
+0 0 13056
+S
+#13056
+Plains~
+  Unicorns of the Vale are taught that renegades are those unicorns that
+chose to leave the Ring or were banished, then losing their horn and
+beard along with their cloven hooves.  Many renegades are born upon the
+plain, and all have features that resemble closely the features of the
+unicorns of the Vale.
+~
+0 0 2
+D2
+~
+~
+0 0 13055
+D0
+~
+~
+0 0 13057
+S
+#13057
+Plains~
+  Rolling hills covered in long grasses extend for miles in all
+directions.  Pards sometimes attack out of the long grasses, hoping to
+feast upon a unicorn, while kites circle above waiting to scavenge for
+the remains.
+~
+0 0 2
+D2
+~
+~
+0 0 13056
+D1
+~
+~
+0 0 13058
+S
+#13058
+Plains~
+  Rolling hills covered in long grasses extend for miles in all
+directions.  Pards sometimes attack out of the long grasses, hoping to
+feast upon a unicorn, while kites circle above waiting to scavenge for
+the remains.
+~
+0 0 2
+D3
+~
+~
+0 0 13057
+D2
+~
+~
+0 0 13069
+D1
+~
+~
+0 0 13059
+S
+#13059
+Plains~
+  Rolling hills covered in long grasses extend for miles in all
+directions.  Pards sometimes attack out of the long grasses, hoping to
+feast upon a unicorn, while kites circle above waiting to scavenge for
+the remains. 
+~
+0 0 2
+D2
+~
+~
+0 0 13067
+D3
+~
+~
+0 0 13058
+D1
+~
+~
+0 0 13060
+S
+#13060
+Plains~
+  Rolling hills covered in long grasses extend for miles in all
+directions.  Pards sometimes attack out of the long grasses, hoping to
+feast upon a unicorn, while kites circle above waiting to scavenge for
+the remains.
+~
+0 0 2
+D2
+~
+~
+0 0 13065
+D3
+~
+~
+0 0 13059
+S
+#13061
+Plains~
+  Grasses cover the land for miles in each direction.  Carcasses, once
+beautiful Renegades of the Plain, are picked at by the grounded kites. 
+The wind is the only thing that makes any noise when it rustles against
+the long grass.
+~
+0 0 2
+D0
+~
+~
+0 0 13055
+D1
+~
+~
+0 0 13062
+D2
+~
+~
+0 0 13141
+S
+#13062
+Plains~
+  Rolling hills covered in long grasses extend for miles in all
+directions.  Pards sometimes attack out of the long grasses, hoping to
+feast upon a unicorn, while kites circle above waiting to scavenge for
+the remains. 
+~
+0 0 2
+D3
+~
+~
+0 0 13061
+D0
+~
+~
+0 0 13072
+D1
+~
+~
+0 0 13063
+S
+#13063
+Plains~
+  Rolling hills covered in long grasses extend for miles in all
+directions.  Pards sometimes attack out of the long grasses, hoping to
+feast upon a unicorn, while kites circle above waiting to scavenge for
+the remains.
+~
+0 0 2
+D0
+~
+~
+0 0 13068
+D3
+~
+~
+0 0 13062
+D1
+~
+~
+0 0 13064
+D2
+~
+~
+0 0 13139
+S
+#13064
+Plains~
+  Rolling hills covered in long grasses extend for miles in all
+directions.  Pards sometimes attack out of the long grasses, hoping to
+feast upon a unicorn, while kites circle above waiting to scavenge for
+the remains.
+~
+0 0 2
+D0
+~
+~
+0 0 13066
+D3
+~
+~
+0 0 13063
+D1
+~
+~
+0 0 13142
+S
+#13065
+Plains~
+  Rolling hills still seem to cover the area, but off to the east lies a
+cave rumored to shelter a great and highly respected unicorn of the
+Plainsdwellers.  A flock of kites fly off in the distance to the south.
+~
+0 0 2
+D2
+~
+~
+0 0 13066
+D0
+~
+~
+0 0 13060
+D1
+~
+~
+0 0 13070
+S
+#13066
+Plains~
+  Rolling hills covered in long grasses extend for miles in all
+directions.  Pards sometimes attack out of the long grasses, hoping to
+feast upon a unicorn, while kites circle above waiting to scavenge for
+the remains.
+~
+0 0 2
+D2
+~
+~
+0 0 13064
+D0
+~
+~
+0 0 13065
+S
+#13067
+Plains~
+  Rolling hills covered in long grasses extend for miles in all
+directions.  Pards sometimes attack out of the long grasses, hoping to
+feast upon a unicorn, while kites circle above waiting to scavenge for
+the remains.
+~
+0 0 2
+D0
+~
+~
+0 0 13059
+D2
+~
+~
+0 0 13068
+S
+#13068
+Plains~
+  Rolling hills covered in long grasses extend for miles in all
+directions.  Pards sometimes attack out of the long grasses, hoping to
+feast upon a unicorn, while kites circle above waiting to scavenge for
+the remains.
+~
+0 0 2
+D0
+~
+~
+0 0 13067
+D2
+~
+~
+0 0 13063
+S
+#13069
+Plains~
+  Rolling hills covered in long grasses extend for miles in all
+directions.  Pards sometimes attack out of the long grasses, hoping to
+feast upon a unicorn, while kites circle above waiting to scavenge for
+the remains.
+~
+0 0 2
+D2
+~
+~
+0 0 13072
+D0
+~
+~
+0 0 13058
+S
+#13070
+Entrance to Calydor's Chamber~
+  A large entrance to a cave is here, weeds and other grasses working to
+camouflage the entrance.  The cave entrance slops down, the cave itself
+being somewhat underground.  There is a smoke-filled mirror upon a
+pedestal here, beckoning you to peer into it.
+~
+0 4 2
+D3
+~
+~
+0 0 13065
+D1
+~
+~
+0 0 13071
+E
+mirror~
+  Calydor is known as the Seer and Singer of the Plainsdwellers.  The
+Plainsdwellers take no lifelong mate as do the Unicorns of the Vale. 
+However, Calydor sorely misses his first and only love, who returned to
+the Vale of Unicorns after one love-filled night with him.
+~
+S
+#13071
+Calydor's Chamber~
+  This is a large chamber filled with many items found strewn about the
+plains.  It has a soft bed of grasses for sleeping.  There is a
+smoke-filled mirror upon a pedestal here, beckoning you to peer into it.
+~
+0 9 0
+D3
+~
+~
+0 0 13070
+E
+mirror~
+  According to the tales told, Calydor has no children that he is aware
+of, though his one-time love did bear his child though she was mated to
+the Prince of Unicorns, Korr.  At the time, it was thought that the colt
+had come early, but the secret was kept from all but the mother and
+Jah-lila, the midwife and outcast.
+~
+S
+#13072
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn, while kites circle
+above waiting to scavenge for the remains.
+~
+0 0 2
+D2
+~
+~
+0 0 13062
+D0
+~
+~
+0 0 13069
+S
+#13073
+Oak Forest~
+  This area is surrounded by forest with a path to the east and west.  To
+the east lie the Summer Shores, and beyond that is the Isle of the
+Gryphons.  To the north are more trees, but it turns from an oak forest
+into a coniferous one.
+~
+0 0 3
+D0
+~
+~
+0 0 13021
+D3
+~
+~
+0 0 13074
+S
+#13074
+Oak Forest~
+  This area is surrounded by forest with a path to the east and west.  To
+the east lie the Summer Shores, and beyond that is the Isle of the
+Gryphons.  To the east is only more oak forest.
+~
+0 0 3
+D1
+~
+~
+0 0 13073
+D3
+~
+~
+0 0 13075
+S
+#13075
+Oak Forest~
+  This area is surrounded by forest with a path to the east and west.  To
+the east lie the Summer Shores, and beyond that is the Isle of the
+Gryphons.  To the east is only more oak forest.
+~
+0 0 3
+D1
+~
+~
+0 0 13074
+D3
+~
+~
+0 0 13076
+S
+#13076
+Oak Forest~
+  This area is surrounded by forest with a path to the east and west.  To
+the east lie the Summer Shores, and beyond that is the Isle of the
+Gryphons.  To the east is only more oak forest.
+~
+0 0 3
+D1
+~
+~
+0 0 13075
+D3
+~
+~
+0 0 13077
+S
+#13077
+Oak Forest~
+  This area is surrounded by forest with a path to the east and west.  To
+the east lie the Summer Shores, and beyond that is the Isle of the
+Gryphons.  To the east is only more oak forest.
+~
+0 4 3
+D1
+~
+~
+0 0 13076
+D3
+~
+~
+0 0 13078
+S
+#13078
+Summer Shores~
+  These beaches overlook a vast blue ocean.  Beaten paths in the sand
+tell stories of ring dances performed years before by the unicorns.  A
+small dock extends to the west.  There is a smoke-filled mirror upon a
+pedestal here, beckoning you to peer into it.
+~
+0 0 3
+D1
+~
+~
+0 0 13077
+D2
+~
+~
+0 0 13079
+D3
+
+~
+~
+0 0 13481
+E
+mirror~
+  This is the place where young warriors are sent for a few weeks in the
+summer to seek out their mates and pledge their oath to each other under
+the Goddess' watchful eyes.  The pledge is eternal, and cannot be broken.
+~
+S
+#13079
+Heron Shoreline~
+  Sandy beaches overlook a vast blue ocean.  In the distance can be seen
+an island where the herons nest, and off in the distance the home of the
+gryphons.  There is a smoke-filled mirror upon a pedestal here, beckoning
+you to peer into it.
+~
+0 0 3
+D0
+~
+~
+0 0 13078
+D2
+~
+~
+0 0 13080
+D1
+~
+~
+0 0 13081
+D3
+~
+~
+0 0 13088
+E
+mirror~
+  Tlat, queen of the herons, often comes here to bring news to her
+allies, the unicorns of the Vale.  She is most concerned, however, with
+preening herself and boasting about her large nest of eggs.  Her
+continuous squawking makes it hard to get in a single word.
+~
+S
+#13080
+Summer Shores~
+  Sandy beaches are vacant, used but one time out of the entire year
+cycle.  There is a smoke-filled mirror upon a pedestal here, beckoning
+you to peer into it.
+~
+0 0 3
+D0
+~
+~
+0 0 13079
+E
+mirror~
+  This is the place where young warriors are sent for a few weeks in the
+summer to seek out their mate and pledge their oath to each other under
+the Goddess' watchful eyes.  The pledge is eternal, and cannot be broken. 
+Beaten paths in the sand tell stories of ring dances performed years
+before by the Unicorns.
+~
+S
+#13081
+Forest of the Summer Shores~
+  Nearing the edges of the beaches is a woody, lush green forest.  Paths
+leading into the forest have been trampled down by past unicorns.  There
+is a smoke-filled mirror upon a pedestal here, beckoning you to peer into
+it.
+~
+0 4 3
+D3
+~
+~
+0 0 13079
+D1
+~
+~
+0 0 13082
+E
+mirror~
+  Those unicorns that found their mates this year at the annual rituals
+by the Summer Shores come into this forest to speak their vows to each
+other before their Goddess.  Their vows are eternal, and can never be
+broken.  Small beds of grass can be seen where the unicorns lie together
+during the ceremony.
+~
+S
+#13082
+Forest of the Summer Shores~
+  This place is lush with grasses to make a soft bed.  Heavily wooded,
+the forest is a great place to spend time with another in privacy.  There
+is a smoke-filled mirror upon a pedestal here, beckoning you to peer into
+it.
+~
+0 0 3
+D3
+~
+~
+0 0 13081
+E
+mirror~
+  Those unicorns that found their mates this year at the annual rituals
+by the Summer Shores come into this forest to speak their vows to each
+other before their Goddess.  Their vows are eternal, and can never be
+broken.  Small beds of grass can be seen where unicorns lie together
+during the ceremony.
+~
+S
+#13083
+Tunnel Intersection~
+  This tunnel is coated by a shiny substance deposited by wyverns moving
+throughout the place.  Rumors have it that the substance is highly
+flammable.  To the north is the entrance to the queen's chambers while to
+the east is the entrance to the king's chambers.  To the south are the
+main tunnels.
+~
+0 521 0
+D2
+~
+~
+0 0 13033
+D1
+~
+~
+0 0 13085
+D0
+~
+~
+0 0 13084
+S
+#13084
+Queen of the Wyverns~
+  Much larger than the other caves, this chamber is slick with the smooth
+substance that the caverns are coated with.  A bowl of glowing embers
+burns softly in the corner of the room near a nest filled with pale eggs. 
+There is a smoke-filled mirror upon a pedestal here, beckoning you to
+peer into it.
+~
+0 525 0
+D2
+~
+~
+0 0 13083
+E
+mirror~
+  The queen is said to be a vicious wyvern; she often complains about the
+king becoming too soft and letting the wyrms (those born without stinging
+tails) live.  She frequently rampages through the tunnels, killing and
+eating any young that she deems unfit.
+~
+S
+#13085
+Room of Bodyguards~
+  This room is known to often contain some of the biggest, ugliest
+three-headed wyverns - guards of the entrance to the king's chambers. 
+They are extremely ferocious, and will attack any creature upon sight.
+~
+0 521 0
+D3
+~
+~
+0 0 13083
+D0
+~
+~
+0 0 13086
+S
+#13086
+King of the Wyverns~
+  Larger than most of the other caves, this chamber is slick with the
+substance that the tunnels are coated with.  A bowl of glowing embers
+burns softly in the corner of the room.  There is a smoke-filled mirror
+upon a pedestal here, beckoning you to peer into it.
+~
+0 66057 0
+D2
+~
+~
+0 0 13085
+E
+mirror~
+  These are the chambers of Lynex, the King of the Wyverns.  Legends say
+that Lynex has lived through many centuries; he was the original wyvern
+who led the rest of the wyverns on their attack against the unicorns of
+the Vale.  Only he and his queen have a bowl of fire in their chambers -
+their secret to power.
+~
+S
+#13087
+Ses and Korr's Chamber~
+  Fresh grasses lay in a pile near the northeastern corner.  The place is
+dark, but has a sense of comfort.  The chamber has but one exit to the
+south.  There is a smoke-filled mirror upon a pedestal here, beckoning
+you to peer into it.
+~
+0 9 0
+D2
+~
+~
+0 0 13017
+E
+mirror~
+  Legends say that Korr, the Prince of the Unicorns, and his eternal mate
+Ses make their home in this cave.  Korr is often mistaken to be the long
+awaited Firebringer that the prophesies promise, while Ses has her own
+hidden secrets.  They also are the parents of Aljan and a newly born
+filly named Lell.
+~
+S
+#13088
+An Open Body of Water~
+  This vast body of blue water has a small, but tall island off to the
+west - the Gryphon Isle.  To the east lie the Summer Shores.  There is a
+smoke-filled mirror upon a pedestal here, beckoning you to peer into it.
+~
+0 4 7 50 1
+D1
+~
+~
+0 0 13079
+D3
+~
+~
+0 0 13089
+D2
+~
+~
+0 0 13213
+E
+mirror~
+  The gryphons are the foes of the unicorns of the Vale that arrived
+several centuries ago.  Without knowing that it was the Vale of Issha, a
+gift from the gryphon goddess that served as a premier hunting ground,
+the unicorns claimed the vale and made it their home.
+~
+S
+#13089
+An Open Body of Water~
+  This vast blue body of water has a small, but tall island off to the
+west - the Gryphon Isle.  To the east lie the Summer Shores.
+~
+0 4 7 50 1
+D1
+~
+~
+0 0 13088
+D3
+~
+~
+0 0 13093
+S
+#13090
+Illishar's Nest~
+  This is a rather large nest, perched near the Queen's, which can only
+mean that one of power resides here.  There is a smoke-filled mirror upon
+a pedestal here, beckoning you to peer into it.
+~
+0 512 8
+D2
+~
+~
+0 0 13093
+E
+mirror~
+  This is the nest of Illishar, whose parents Kilkeelahr and Shreel were
+sent to kill Korr when he was very young.  When his parents failed in
+their attempt, Illishar became an orphan.  To prove his worth later in
+life, Illishar set out to kill the future prince, Aljan.  However, the
+future foretells Illishar becoming a great peace-maker between the
+gryphons and unicorns rather than their enemy.
+~
+S
+#13091
+Malar's Nest~
+  This is an extremely large nest, big enough for several dwarves to sit
+happily within, drinking merrily.  It has been meticulously crafted of
+strong, but small, twigs.  There is a smoke-filled mirror upon a pedestal
+here, beckoning you to peer into it.
+~
+0 4 8
+D2
+~
+~
+0 0 13092
+E
+mirror~
+  This is the nest of Malar, Queen of the gryphons.  Legend says that she
+will fight off attacks of rebellion from her own nest-mates when she
+decides she will accept the unicorns' offer of peace, and only return to
+the gryphon's original vale once their Firebringer leads them back to
+their own homeland.  
+~
+S
+#13092
+Gryphons' Nests~
+  The gryphons are the unicorns' archenemies.  Part lion and part eagle,
+they are temperamental, dangerous and unpredictable.  They invade the
+Vale territory every season, and the unicorns must always be on their
+guard.  A lasting hate, not completely understood, exists between the two
+kinds.
+~
+0 0 8
+D2
+~
+~
+0 0 13094
+D0
+~
+~
+0 0 13091
+S
+#13093
+Gryphons' Nests~
+  The gryphons are the unicorns' archenemies.  Part lion and part eagle,
+they are temperamental, dangerous and unpredictable.  They invade the
+Vale territory every season, and the unicorns must always be on their
+guard.  A lasting hate, not completely understood, exists between the two
+kinds.
+~
+0 0 8
+D1
+~
+~
+0 0 13089
+D0
+~
+~
+0 0 13090
+D2
+~
+~
+0 0 13095
+S
+#13094
+Gryphons' Nests~
+  The gryphons are the unicorns' archenemies.  Part lion and part eagle,
+they are temperamental, dangerous and unpredictable.  They invade the
+Vale territory every season, and the unicorns must always be on their
+guard.  A lasting hate, not completely understood, exists between the two
+kinds.
+~
+0 0 8
+D1
+~
+~
+0 0 13095
+D0
+~
+~
+0 0 13092
+D2
+~
+~
+0 0 13157
+D3
+~
+~
+0 0 13155
+S
+#13095
+Gryphons' Nests~
+  Bones of unicorn foals are embedded in some of the nests.  The unicorns
+became the gryphons' prime source of meat after the unicorns took over
+the Vale of Issha.  Although gryphons eat the unicorns, they would much
+rather eat the more tender deer and other wildlife that once filled the
+Vale.
+~
+0 0 8
+D0
+~
+~
+0 0 13093
+D3
+~
+~
+0 0 13094
+D1
+~
+~
+0 0 13159
+D2
+~
+~
+0 0 13158
+S
+#13096
+Light Forest~
+  This light forest seems to be uninhabited by anything but small forest
+creatures.  There are many trails though, suggesting this is part of a
+route to other places.  To the north lies the plains of the renegades,
+kites, and pards - and also the Vale of the Unicorns.  To the south lies
+the Pan Woods.
+~
+0 4 3
+D0
+~
+~
+0 0 13053
+D2
+~
+~
+0 0 13097
+S
+#13097
+Before the Pan Woods~
+  A large forest, enshrouded with a great many mysteries, looms to the
+south.  There is a smoke-filled mirror upon a pedestal here, beckoning
+you to peer into it.
+~
+0 4 3
+D0
+~
+~
+0 0 13096
+D2
+~
+~
+0 0 13098
+E
+mirror~
+  The pans are a cautious, mysterious woodland folk.  Small, very
+skeptical, quiet and stealthy, they are feared by the unicorns who
+venture into the heart of the forests.  Just as the unicorns regard the
+gryphons, a mutual hatred between the pans and the unicorns is apparent. 
+The Unicorn Prince, Korr, upholds this hate of the gryphons and the pans
+throughout the years without a second thought.
+~
+S
+#13098
+Into the Pan Woods~
+  Noises come from every direction, mysterious sounds are heard arising
+from everywhere.  There is a smoke-filled mirror upon a pedestal here,
+beckoning you to peer into it.
+~
+0 0 3
+D0
+~
+~
+0 0 13097
+D1
+~
+~
+0 0 13099
+D2
+~
+~
+0 0 13103
+D3
+~
+~
+0 0 13100
+E
+mirror~
+  The pans look to be somewhat like a half-goatling, half-human type of
+creature.  The unicorns of the Vale are taught that the pans cannot speak
+and are mere beasts that like to throw spears at traveling unicorns. 
+However, the unicorn Jan found that the pans can talk, and have a unique
+culture all their own.
+~
+S
+#13099
+The Pan Woods~
+  A trail, used both by the pans and unicorns on their travels, is beaten
+through the woods.  Dense forest surrounds the path, making it easier for
+pans to hide from their enemies.  Screeches and hoots come from high
+above in the forest canopy.
+~
+0 0 3
+D3
+~
+~
+0 0 13098
+D1
+~
+~
+0 0 13107
+S
+#13100
+The Pan Woods~
+  A trail, used both by the pans and unicorns on their travels, is beaten
+through the woods.  Dense forest surrounds the path, making it easier for
+pans to hide from their enemies.  Screeches and hoots come from high
+above in the forest canopy.
+~
+0 4 3
+D1
+~
+~
+0 0 13098
+D3
+~
+~
+0 0 13101
+D0
+~
+~
+0 0 13212
+S
+#13101
+The Pan Woods~
+  A trail, used both by the pans and unicorns on their travels, is beaten
+through the woods.  Dense forest surrounds the path, making it easier for
+pans to hide from their enemies.  Screeches and hoots come from high
+above in the forest canopy.
+~
+0 0 3
+D1
+~
+~
+0 0 13100
+D2
+~
+~
+0 0 13105
+D0
+~
+~
+0 0 13211
+S
+#13102
+The Pan Woods~
+  A trail, used both by the pans and unicorns on their travels, is beaten
+through the woods.  Dense forest surrounds the path, making it easier for
+pans to hide from their enemies.  Screeches and hoots come from high
+above in the forest canopy.  To the south is a camouflaged entrance to a
+cave.
+~
+0 0 3
+D3
+~
+~
+0 0 13103
+D1
+~
+~
+0 0 13106
+D2
+
+~
+~
+0 0 13128
+S
+#13103
+The Pan Woods~
+  A trail, used both by the pans and unicorns on their travels, is beaten
+through the woods.  Dense forest surrounds the path, making it easier for
+pans to hide from their enemies.  Screeches and hoots come from high
+above in the forest canopy.
+~
+0 0 3
+D1
+~
+~
+0 0 13102
+D0
+~
+~
+0 0 13098
+D3
+~
+~
+0 0 13104
+D2
+~
+~
+0 0 13207
+S
+#13104
+The Pan Woods~
+  A trail, used both by the pans and unicorns on their travels, is beaten
+through the woods.  Dense forest surrounds the path, making it easier for
+pans to hide from their enemies.  Screeches and hoots come from high
+above in the forest canopy.
+~
+0 0 3
+D3
+~
+~
+0 0 13105
+D1
+~
+~
+0 0 13103
+S
+#13105
+The Pan Woods~
+  A trail, used both by the pans and unicorns on their travels, is beaten
+through the woods.  Dense forest surrounds the path, making it easier for
+pans to hide from their enemies.  Screeches and hoots come from high
+above in the forest canopy.
+~
+0 0 3
+D0
+~
+~
+0 0 13101
+D1
+~
+~
+0 0 13104
+D3
+~
+~
+0 0 13108
+D2
+~
+~
+0 0 13209
+S
+#13106
+The Pan Woods~
+  A trail, used both by the pans and unicorns on their travels, is beaten
+through the woods.  Dense forest surrounds the path, making it easier for
+pans to hide from their enemies.  Screeches and hoots come from high
+above in the forest canopy.
+~
+0 0 3
+D3
+~
+~
+0 0 13102
+D0
+~
+~
+0 0 13107
+D2
+~
+~
+0 0 13206
+S
+#13107
+The Pan Woods~
+  Bands of pans often come here to dance by the fire and play upon their
+lutes.  Some of them sing while others dance or play an instrument. 
+Little pans often stay nestled next to their parents.
+~
+0 0 3
+D3
+~
+~
+0 0 13099
+D2
+~
+~
+0 0 13106
+S
+#13108
+The Pan Woods~
+  Only dense forest can be seen and felt now.  There is no trail nor road
+or any other means to make traveling easier.  This is the wild and
+untamed part of the forest, ventured into by neither the pans nor
+unicorns.
+~
+0 0 3
+D1
+~
+~
+0 0 13105
+D3
+~
+~
+0 0 13109
+S
+#13109
+The Pan Woods~
+  Only dense forest can be seen and felt now.  There is no trail nor road
+or any other means to make traveling easier.  This is the wild and
+untamed part of the forest, ventured into by neither the pans nor
+unicorns.
+~
+0 0 3
+D1
+~
+~
+0 0 13108
+D3
+~
+~
+0 0 13110
+S
+#13110
+Beginning of a Forest~
+  To the east lie fewer and fewer trees, while to the west a vast, very
+beautiful forest can be seen.  The forest to the east seems filled with
+the everyday ruckus of birds and other creatures, while the west seems
+completely desolate.
+~
+0 4 3
+D1
+~
+~
+0 0 13109
+D3
+~
+~
+0 0 13112
+S
+#13111
+City of Fire~
+  Roads are busy with the hustle and bustle of everyday city life.  Shops
+line the streets while carriages pulled by beaten old nags travel up one
+street and down the other.  All the common peasants are dressed in rags,
+some begging for a gold coin or two.
+~
+0 4 1
+D3
+~
+~
+0 0 13117
+D2
+~
+~
+0 0 13118
+D1
+~
+~
+0 0 13177
+S
+#13112
+Diminishing Forest~
+  To the east lie fewer and fewer trees, while to the west a vast, very
+beautiful forest can be seen.  The forest to the west seems filled with
+the everyday ruckus of birds and other creatures, while the east seems
+completely desolate.
+~
+0 4 2
+D1
+~
+~
+0 0 13110
+D3
+~
+~
+0 0 13113
+S
+#13113
+Gates of the Fire City~
+  Large golden gates rise up toward the heavens.  To the west lies the
+City of Fire, named so because of the city's magical use of fire - a use
+unheard of by the unicorns, pans, pards, kites, and other beasts that
+dwell to the north.  To the east is open grassland and a few trees.
+~
+0 0 1
+D1
+~
+~
+0 0 13112
+D3
+~
+~
+0 0 13114
+S
+#13114
+City of Fire~
+  Roads are busy with the hustle and bustle of everyday city life.  Shops
+line the streets while carriages pulled by beaten old nags travel up one
+street and down the other.  All the common peasants are dressed in rags,
+some begging for a gold coin or two.
+~
+0 0 1
+D1
+~
+~
+0 0 13113
+D2
+~
+~
+0 0 13115
+S
+#13115
+City of Fire~
+  Roads are busy with the hustle and bustle of everyday city life.  Shops
+line the streets while carriages pulled by beaten old nags travel up one
+street and down the other.  All the common peasants are dressed in rags,
+some begging for a gold coin or two.
+~
+0 0 1
+D0
+~
+~
+0 0 13114
+D1
+~
+~
+0 0 13116
+D2
+~
+~
+0 0 13175
+S
+#13116
+City of Fire~
+  Roads are busy with the hustle and bustle of everyday city life.  Shops
+line the streets while carriages pulled by beaten old nags travel up one
+street and down the other.  All the common peasants are dressed in rags,
+some begging for a gold coin or two.
+~
+0 4 1
+D3
+~
+~
+0 0 13115
+D1
+~
+~
+0 0 13117
+D2
+~
+~
+0 0 13171
+S
+#13117
+City of Fire~
+  Roads are busy with the hustle and bustle of everyday city life.  Shops
+line the streets while carriages pulled by beaten old nags travel up one
+street and down the other.  All the common peasants are dressed in rags,
+some begging for a gold coin or two.
+~
+0 0 1
+D3
+~
+~
+0 0 13116
+D1
+~
+~
+0 0 13111
+D2
+~
+~
+0 0 13172
+S
+#13118
+City of Fire~
+  Roads are busy with the hustle and bustle of everyday city life.  Shops
+line the streets while carriages pulled by beaten old nags travel up one
+street and down the other.  All the common peasants are dressed in rags,
+some begging for a gold coin or two.
+~
+0 0 1
+D0
+~
+~
+0 0 13111
+D1
+~
+~
+0 0 13119
+D2
+~
+~
+0 0 13122
+D3
+~
+~
+0 0 13172
+S
+#13119
+City of Fire~
+  Roads are busy with the hustle and bustle of everyday city life.  Shops
+line the streets while carriages pulled by beaten old nags travel up one
+street and down the other.  All the common peasants are dressed in rags,
+some begging for a gold coin or two.
+~
+0 0 1
+D3
+~
+~
+0 0 13118
+D1
+~
+~
+0 0 13120
+D2
+~
+~
+0 0 13123
+S
+#13120
+City of Fire~
+  Roads are busy with the hustle and bustle of everyday city life.  Shops
+line the streets while carriages pulled by beaten old nags travel up one
+street and down the other.  All the common peasants are dressed in rags,
+some begging for a gold coin or two.
+~
+0 0 1
+D3
+~
+~
+0 0 13119
+D1
+~
+~
+0 0 13121
+D2
+~
+~
+0 0 13124
+S
+#13121
+The Stables~
+  This large brown stable houses many horses, or Da.  To the west are the
+city streets.  There is a smoke-filled mirror upon a pedestal here,
+beckoning you to peer into it.
+~
+0 12 0
+D3
+~
+~
+0 0 13120
+D2
+~
+~
+0 0 13125
+E
+mirror~
+  This is the entrance to the stables of Chon, the ruler of the city of
+fire.  His hornless horses, called da, are his prize animals.  They are
+kept bridled and used for breeding until the Chon no longer deems them
+worthy to serve him; he then sacrifices the da by running them over a
+cliff.
+~
+S
+#13122
+Home for the Servants of the Chon and Dai-chon~
+  This large place contains beds for those who serve the royalty in the
+City of Fire.  There is a smoke-filled mirror upon a pedestal here,
+beckoning you to peer into it.
+~
+0 8 0
+D0
+~
+~
+0 0 13118
+E
+mirror~
+  The servants of the Chon, the rule of the City of Fire, wear heavy
+green robes with matching headdresses even though the weather is almost
+always unbearably hot.  The Dai-chon, the Chon's first woman, dresses her
+servants in the same style outfits, yet they are purple instead of green.
+~
+S
+#13123
+Temple of the Dai-chon~
+  This vast temple is made of light grey stone, created from the labor of
+the slaves.  There are but a few stained glass windows letting a small
+amount of light in, making the place rather dim and musty.  Incense fills
+the room from a bowl upon an alter to the north.  There is a smoke-filled
+mirror upon a pedestal here, beckoning you to peer into it.
+~
+0 8 0
+D0
+~
+~
+0 0 13119
+E
+mirror~
+  The Dai-chon is the Chon's first lady.  She is very calm and loving,
+though the Chon is not.  The Dai-chon takes an extreme amount of interest
+in the da at the Chon's stables.  When Jan becomes captured here, it is
+she that is destined to help set him free.
+~
+S
+#13124
+Temple of the Chon~
+  This vast temple is made of light grey stone, created from the labor of
+the slaves.  There are but a few stained glass windows letting a small
+amount of light in, making the place rather dim and musty.  Incense fills
+the room from a bowl upon an alter to the north.  There is a smoke-filled
+mirror upon a pedestal here, beckoning you to peer into it.
+~
+0 12 0
+D0
+~
+~
+0 0 13120
+E
+mirror~
+  The Chon is the ruler of the City of Fire.  He has no love of his
+women, no love of his servants, nor any love for the people of the city. 
+He lets starve any who cannot work, and has his da, the horses in his
+stable, broken in any cruel manner plausible.  
+~
+S
+#13125
+The Stables~
+  Pens line the aisles, and soft neighing is heard from behind closed
+doors.  The stable has a few stable boys to tend to the da, working for
+enough food to feed them for the day.  To the south is the pasture for
+the da.
+~
+0 9 0
+D0
+~
+~
+0 0 13121
+D1
+~
+~
+0 0 13126
+D2
+~
+~
+0 0 13244
+S
+#13126
+Stables~
+  On either side of the aisle there are pens holding mares, a filly or
+two, and a stallion.  Any colts born in the Chon's stables are quickly
+sent out to the common people to be gelded and sold for ridiculous
+prices.
+~
+0 9 0
+D3
+~
+~
+0 0 13125
+D1
+~
+~
+0 0 13127
+S
+#13127
+Rhyenna's Stall~
+  Much like the other stalls, this stall is filled with yellow straw, a
+bucket of grain, and a tub of water.  There is a smoke-filled mirror upon
+a pedestal here, beckoning you to peer into it.
+~
+0 9 0
+D3
+~
+~
+0 0 13126
+E
+mirror~
+  This stall houses Rhyenna, who is unlike any of the other Chon's da,
+although same in color.  Rhyenna is destined to help Jan escape the City
+of Fire and drink from the Mirror of the Moon, as did Jah-lila.  Her
+tawny brown hair will turn into a beautiful bronze and she will grow upon
+her forehead a silver horn.  She is the destined mate of Dagg, Jan's
+shoulder-mate.  
+~
+S
+#13128
+Jah-lila's Dwelling~
+  An overwhelming sense of enchanted magic lingers in the air here. 
+There are millions of articles strewn about the chamber, along with many
+dried plants that all have very different purposes.  There is a
+smoke-filled mirror upon a pedestal here, beckoning you to peer into it.
+~
+0 9 0
+D0
+~
+~
+0 0 13102
+D2
+~
+~
+0 0 13129
+E
+mirror~
+  This is the home of Jah-lila - it is said that she was not born a
+unicorn, rather she came from the City of Fire where she was once a
+hornless da.  After drinking from the Mirror of the Moon shown to her by
+Korr, she grew a horn but still had no beard nor cloven hooves.  Jah-lila
+took a mate named Teki and bore a daughter named Tek.  Jah-lila left the
+Ring but sent her daughter, the true father unrevealed, to be raised by
+the Unicorns of the Vale.  
+~
+S
+#13129
+Back of Jah-lila's Cave~
+  Here, mosses and plants of all species grow on the ceiling and surround
+a small pond formed from water dripping through the rocks.  There is a
+smoke-filled mirror upon a pedestal here, beckoning you to peer into it.
+~
+0 9 0
+D0
+~
+~
+0 0 13128
+E
+mirror~
+  According to the stories told, the pan sisters, Sisammonat and Pitapak,
+were orphaned and taken in by Jah-lila when they were very young. 
+Jah-lila taught them to be midwives and healers.  
+~
+S
+#13130
+Wyvern Tunnels~
+  Slick with the coating left by the wyverns, these tunnels have been
+crystallized and are very dangerous because of the coating's exceptional
+ability to light afire.  Only the queen and king now have bowls of fire
+in their rooms so that brooding can take place all year round.
+~
+0 521 0
+D0
+~
+~
+0 0 13135
+D1
+~
+~
+0 0 13036
+D3
+~
+~
+0 0 13131
+S
+#13131
+Wyvern Tunnels~
+  Slick with the coating left by the wyverns, these tunnels have been
+crystallized and are very dangerous because of the coating's exceptional
+ability to light afire.  Only the queen and king now have bowls of fire
+in their rooms so that brooding can take place all year round.
+~
+0 521 0
+D0
+~
+~
+0 0 13134
+D3
+~
+~
+0 0 13132
+D1
+~
+~
+0 0 13130
+S
+#13132
+Wyvern Tunnels~
+  Slick with the coating left by the wyverns, these tunnels have been
+crystallized and are very dangerous because of the coating's exceptional
+ability to light afire.  Only the queen and king now have bowls of fire
+in their rooms so that brooding can take place all year round.
+~
+0 521 0
+D0
+~
+~
+0 0 13133
+D1
+~
+~
+0 0 13131
+S
+#13133
+Wyvern Chambers~
+  Unlit by a bowl of fire as the queen and king's chambers are, this
+chamber is rather dark and usually filled with huddling bodies of
+wyverns.  Even though baby wyverns are quite small, those with stings at
+the end of their tails are just as deadly as the adults.
+~
+0 521 0
+D2
+~
+~
+0 0 13132
+S
+#13134
+Wyvern Chambers~
+  Unlit by a bowl of fire as the queen and king's chambers are, this
+chamber is rather dark and usually filled with huddling bodies of
+wyverns.  Even though baby wyverns are quite small, those with stings at
+the end of their tails are just as deadly as the adults.
+~
+0 521 0
+D2
+~
+~
+0 0 13131
+S
+#13135
+Wyvern Chambers~
+  Unlit by a bowl of fire as the queen and king's chambers are, this
+chamber is rather dark and usually filled with huddling bodies of
+wyverns.  Even though baby wyverns are quite small, those with stings at
+the end of their tails are just as deadly as the adults.
+~
+0 521 0
+D2
+~
+~
+0 0 13130
+S
+#13136
+Wyvern Tunnels~
+  Unlit by a bowl of fire as the queen and king's chambers are, this
+chamber is rather dark and usually filled with huddling bodies of
+wyverns.  Even though baby wyverns are quite small, those with stings at
+the end of their tails are just as deadly as the adults.
+~
+0 521 0
+D3
+~
+~
+0 0 13030
+D0
+~
+~
+0 0 13137
+S
+#13137
+Wyvern Chambers~
+  Unlit by a bowl of fire as the queen and king's chambers are, this
+chamber is rather dark and usually filled with huddling bodies of
+wyverns.  Even though baby wyverns are quite small, those with stings at
+the end of their tails are just as deadly as the adults.
+~
+0 521 0
+D2
+~
+~
+0 0 13136
+S
+#13138
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D1
+~
+~
+0 0 13144
+D3
+~
+~
+0 0 13139
+S
+#13139
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D3
+~
+~
+0 0 13140
+D1
+~
+~
+0 0 13138
+D0
+~
+~
+0 0 13063
+D2
+~
+~
+0 0 13146
+S
+#13140
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D3
+~
+~
+0 0 13141
+D1
+~
+~
+0 0 13139
+S
+#13141
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D0
+~
+~
+0 0 13061
+D1
+~
+~
+0 0 13140
+S
+#13142
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D3
+~
+~
+0 0 13064
+D1
+~
+~
+0 0 13143
+S
+#13143
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D3
+~
+~
+0 0 13142
+D2
+~
+~
+0 0 13145
+S
+#13144
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D3
+~
+~
+0 0 13138
+D1
+~
+~
+0 0 13145
+S
+#13145
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D0
+~
+~
+0 0 13143
+D3
+~
+~
+0 0 13144
+D2
+~
+~
+0 0 13149
+S
+#13146
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D0
+~
+~
+0 0 13139
+D1
+~
+~
+0 0 13147
+D2
+~
+~
+0 0 13150
+S
+#13147
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D3
+~
+~
+0 0 13146
+D1
+~
+~
+0 0 13148
+S
+#13148
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D3
+~
+~
+0 0 13147
+D1
+~
+~
+0 0 13149
+S
+#13149
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D3
+~
+~
+0 0 13148
+D0
+~
+~
+0 0 13145
+D2
+~
+~
+0 0 13153
+S
+#13150
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D0
+~
+~
+0 0 13146
+D1
+~
+~
+0 0 13151
+S
+#13151
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D1
+~
+~
+0 0 13152
+D3
+~
+~
+0 0 13150
+S
+#13152
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D1
+~
+~
+0 0 13153
+D3
+~
+~
+0 0 13151
+S
+#13153
+Plains~
+  Rolling hills covered in the long grasses that the Plainsdwellers graze
+upon extend for miles in all directions.  Pards sometimes attack out of
+the long grasses, hoping to feast upon a unicorn.  Meanwhile kites circle
+above, waiting to scavenge for the remains.
+~
+0 0 2
+D3
+~
+~
+0 0 13152
+D0
+~
+~
+0 0 13149
+S
+#13154
+Gryphons' Nests~
+  Bones of unicorn foals are embedded in some of the nests.  The unicorns
+became the gryphons' prime source of meat after they took over the Vale
+of Issha.  Although gryphons eat the unicorns, they would much rather eat
+the more tender deer and other wildlife that once filled the Vale.
+~
+0 0 8
+D3
+~
+~
+0 0 13163
+D0
+~
+~
+0 0 13161
+S
+#13155
+Gryphons' Nests~
+  Bones of unicorn foals are embedded in some of the nests.  The unicorns
+became the gryphons' prime source of meat after they took over the Vale
+of Issha.  Although gryphons eat the unicorns, they would much rather eat
+the more tender deer and other wildlife that once filled the Vale.
+~
+0 0 8
+D2
+~
+~
+0 0 13156
+D3
+~
+~
+0 0 13164
+D1
+~
+~
+0 0 13094
+S
+#13156
+Gryphons' Nests~
+  These nests are filled with baby gryphons at the beginning of spring. 
+Their parents hunt for a few hours during the day to bring them back
+freshly killed meat.  The gryphons work as a family, and while one
+hunting party goes out to catch their prey, the others take care of the
+young.
+~
+0 0 8
+D0
+~
+~
+0 0 13155
+D2
+~
+~
+0 0 13167
+S
+#13157
+Gryphons' Nests~
+  These nests are filled with baby gryphons at the beginning of spring. 
+Their parents hunt for a few hours during the day to bring them back
+freshly killed meat.  The gryphons work as a family, and while one
+hunting party goes out to catch their prey, the others take care of the
+young.
+~
+0 0 8
+D0
+~
+~
+0 0 13094
+D2
+~
+~
+0 0 13168
+S
+#13158
+Gryphons' Nests~
+  Bones of unicorn foals are embedded in some of the nests.  The unicorns
+became the gryphons' prime source of meat after they took over the Vale
+of Issha.  Although gryphons eat the unicorns, they would much rather eat
+the more tender deer and other wildlife that once filled the Vale.
+~
+0 0 8
+D0
+~
+~
+0 0 13095
+D2
+~
+~
+0 0 13169
+S
+#13159
+Gryphons' Nests~
+  Bones of unicorn foals are embedded in some of the nests.  The unicorns
+became the gryphons' prime source of meat after they took over the Vale
+of Issha.  Although gryphons eat the unicorns, they would much rather eat
+the more tender deer and other wildlife that once filled the Vale.
+~
+0 0 8
+D3
+~
+~
+0 0 13095
+D2
+~
+~
+0 0 13160
+S
+#13160
+Gryphons' Nests~
+  Bones of unicorn foals are embedded in some of the nests.  The unicorns
+became the gryphons' prime source of meat after they took over the Vale
+of Issha.  Although gryphons eat the unicorns, they would much rather eat
+the more tender deer and other wildlife that once filled the Vale.
+~
+0 0 8
+D0
+~
+~
+0 0 13159
+D2
+~
+~
+0 0 13170
+S
+#13161
+Gryphons' Nests~
+  These nests are filled with baby gryphons at the beginning of spring. 
+Their parents hunt for a few hours during the day to bring them back
+freshly killed meat.  The gryphons work as a family, and while one
+hunting party goes out to catch their prey, the others take care of the
+young.
+~
+0 0 8
+D2
+~
+~
+0 0 13154
+S
+#13162
+Gryphons' Nests~
+  These nests are filled with baby gryphons at the beginning of spring. 
+Their parents hunt for a few hours during the day to bring them back
+freshly killed meat.  The gryphons work as a family, and while one
+hunting party goes out to catch their prey, the others take care of the
+young.
+~
+0 0 8
+D2
+~
+~
+0 0 13163
+S
+#13163
+Gryphons' Nests~
+  Bones of unicorn foals are embedded in some of the nests.  The unicorns
+became the gryphons' prime source of meat after they took over the Vale
+of Issha.  Although gryphons eat the unicorns, they would much rather eat
+the more tender deer and other wildlife that once filled the Vale.
+~
+0 0 8
+D2
+~
+~
+0 0 13164
+D0
+~
+~
+0 0 13162
+D1
+~
+~
+0 0 13154
+S
+#13164
+Gryphons' Nests~
+  These nests are filled with baby gryphons at the beginning of spring. 
+Their parents hunt for a few hours during the day to bring them back
+freshly killed meat.  The gryphons work as a family, and while one
+hunting party goes out to catch their prey, the others take care of the
+young.
+~
+0 0 8
+D2
+~
+~
+0 0 13165
+D1
+~
+~
+0 0 13155
+D0
+~
+~
+0 0 13163
+S
+#13165
+Gryphons' Nests~
+  Bones of unicorn foals are embedded in some of the nests.  The unicorns
+became the gryphons' prime source of meat after they took over the Vale
+of Issha.  Although gryphons eat the unicorns, they would much rather eat
+the more tender deer and other wildlife that once filled the Vale.
+~
+0 0 8
+D0
+~
+~
+0 0 13164
+D2
+~
+~
+0 0 13166
+S
+#13166
+Gryphons' Nests~
+  These nests are filled with baby gryphons at the beginning of spring. 
+Their parents hunt for a few hours during the day to bring them back
+freshly killed meat.  The gryphons work as a family, and while one
+hunting party goes out to catch their prey, the others take care of the
+young.
+~
+0 0 8
+D0
+~
+~
+0 0 13165
+S
+#13167
+Gryphons' Nests~
+  Bones of unicorn foals are embedded in some of the nests.  The unicorns
+became the gryphons' prime source of meat after they took over the Vale
+of Issha.  Although gryphons eat the unicorns, they would much rather eat
+the more tender deer and other wildlife that once filled the Vale.
+~
+0 0 8
+D0
+~
+~
+0 0 13156
+S
+#13168
+Gryphons' Nests~
+  These nests are filled with baby gryphons at the beginning of spring. 
+Their parents hunt for a few hours during the day to bring them back
+freshly killed meat.  The gryphons work as a family, and while one
+hunting party goes out to catch their prey, the others take care of the
+young.
+~
+0 0 8
+D0
+~
+~
+0 0 13157
+S
+#13169
+Gryphons' Nests~
+  Bones of unicorn foals are embedded in some of the nests.  The unicorns
+became the gryphons' prime source of meat after they took over the Vale
+of Issha.  Although gryphons eat the unicorns, they would much rather eat
+the more tender deer and other wildlife that once filled the Vale.
+~
+0 0 8
+D0
+~
+~
+0 0 13158
+S
+#13170
+Gryphons' Nests~
+  These nests are filled with baby gryphons at the beginning of spring. 
+Their parents hunt for a few hours during the day to bring them back
+freshly killed meat.  The gryphons work as a family, and while one
+hunting party goes out to catch their prey, the others take care of the
+young.
+~
+0 0 8
+D0
+~
+~
+0 0 13160
+S
+#13171
+City of Fire~
+  Roads are busy with the hustle and bustle of everyday city life.  Shops
+line the streets while carriages pulled by beaten old nags travel up one
+street and down the other.  All the common peasants are dressed in rags,
+some begging for a gold coin or two.
+~
+0 0 1
+D0
+~
+~
+0 0 13116
+D2
+~
+~
+0 0 13174
+D3
+~
+~
+0 0 13175
+D1
+~
+~
+0 0 13172
+S
+#13172
+City of Fire~
+  Roads are busy with the hustle and bustle of everyday city life.  Shops
+line the streets while carriages pulled by beaten old nags travel up one
+street and down the other.  All the common peasants are dressed in rags,
+some begging for a gold coin or two.
+~
+0 0 1
+D0
+~
+~
+0 0 13117
+D2
+~
+~
+0 0 13173
+D3
+~
+~
+0 0 13171
+D1
+~
+~
+0 0 13118
+S
+#13173
+City of Fire~
+  Roads are busy with the hustle and bustle of everyday city life.  Shops
+line the streets while carriages pulled by beaten old nags travel up one
+street and down the other.  All the common peasants are dressed in rags,
+some begging for a gold coin or two.
+~
+0 0 1
+D0
+~
+~
+0 0 13172
+S
+#13174
+City of Fire~
+  Roads are busy with the hustle and bustle of everyday city life.  Shops
+line the streets while carriages pulled by beaten old nags travel up one
+street and down the other.  All the common peasants are dressed in rags,
+some begging for a gold coin or two.
+~
+0 0 1
+D0
+~
+~
+0 0 13171
+S
+#13175
+City of Fire~
+  Roads are busy with the hustle and bustle of everyday city life.  Shops
+line the streets while carriages pulled by beaten old nags travel up one
+street and down the other.  All the common peasants are dressed in rags,
+some begging for a gold coin or two.
+~
+0 0 1
+D0
+~
+~
+0 0 13115
+D2
+~
+~
+0 0 13176
+D1
+~
+~
+0 0 13171
+S
+#13176
+City of Fire~
+  Roads are busy with the hustle and bustle of everyday city life.  Shops
+line the streets while carriages pulled by beaten old nags travel up one
+street and down the other.  All the common peasants are dressed in rags,
+some begging for a gold coin or two.
+~
+0 0 1
+D0
+~
+~
+0 0 13175
+S
+#13177
+City of Fire~
+  Roads are busy with the hustle and bustle of everyday city life.  Shops
+line the streets while carriages pulled by beaten old nags travel up one
+street and down the other.  All the common peasants are dressed in rags,
+some begging for a gold coin or two.
+~
+0 0 1
+D3
+~
+~
+0 0 13111
+S
+#13178
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D3
+~
+~
+0 0 13008
+D2
+~
+~
+0 0 13179
+D1
+~
+~
+0 0 13180
+S
+#13179
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D0
+~
+~
+0 0 13178
+D1
+~
+~
+0 0 13181
+S
+#13180
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D2
+~
+~
+0 0 13181
+D3
+~
+~
+0 0 13178
+D1
+~
+~
+0 0 13182
+S
+#13181
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D0
+~
+~
+0 0 13180
+D3
+~
+~
+0 0 13179
+D1
+~
+~
+0 0 13183
+S
+#13182
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D3
+~
+~
+0 0 13180
+D0
+~
+~
+0 0 13186
+D2
+~
+~
+0 0 13183
+D1
+~
+~
+0 0 13184
+S
+#13183
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D0
+~
+~
+0 0 13182
+D3
+~
+~
+0 0 13181
+D1
+~
+~
+0 0 13185
+S
+#13184
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D3
+~
+~
+0 0 13182
+D1
+~
+~
+0 0 13189
+D0
+~
+~
+0 0 13187
+D2
+~
+~
+0 0 13185
+S
+#13185
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D3
+~
+~
+0 0 13183
+D1
+~
+~
+0 0 13190
+D0
+~
+~
+0 0 13184
+S
+#13186
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D2
+~
+~
+0 0 13182
+D1
+~
+~
+0 0 13187
+S
+#13187
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D3
+~
+~
+0 0 13186
+D1
+~
+~
+0 0 13188
+D2
+~
+~
+0 0 13184
+S
+#13188
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D3
+~
+~
+0 0 13187
+D1
+~
+~
+0 0 13191
+D2
+~
+~
+0 0 13189
+S
+#13189
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D3
+~
+~
+0 0 13184
+D1
+~
+~
+0 0 13193
+D0
+~
+~
+0 0 13188
+D2
+~
+~
+0 0 13190
+S
+#13190
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D3
+~
+~
+0 0 13185
+D1
+~
+~
+0 0 13195
+D0
+~
+~
+0 0 13189
+S
+#13191
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D3
+~
+~
+0 0 13188
+D1
+~
+~
+0 0 13192
+D2
+~
+~
+0 0 13193
+S
+#13192
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D3
+~
+~
+0 0 13191
+D2
+~
+~
+0 0 13194
+S
+#13193
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D3
+~
+~
+0 0 13189
+D0
+~
+~
+0 0 13191
+D2
+~
+~
+0 0 13195
+D1
+~
+~
+0 0 13194
+S
+#13194
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D2
+~
+~
+0 0 13196
+D0
+~
+~
+0 0 13192
+D3
+~
+~
+0 0 13193
+S
+#13195
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D3
+~
+~
+0 0 13190
+D1
+~
+~
+0 0 13196
+D0
+~
+~
+0 0 13193
+S
+#13196
+Rolling Hills~
+  These rolling hills are lush with green grasses during the summer and
+provide sufficient sustenance beneath the snow during the winter.  These
+are the primary grazing grounds for the unicorns of the Vale, and they
+are protected very well from most predators.
+~
+0 0 2
+D3
+~
+~
+0 0 13195
+D0
+~
+~
+0 0 13194
+S
+#13197
+Smoking Hills~
+  Blistering hot, the walls inside this gigantic mountain seem to be made
+of hardened lava.  Heat rises from the lower depths of the mountain. 
+Soft chanting can be heard echoing throughout the tunnels, but the source
+cannot be located.
+~
+0 65545 0
+D0
+~
+~
+0 0 13051
+D3
+~
+~
+0 0 13200
+S
+#13198
+Smoking Hills~
+  Blistering hot, the walls inside this gigantic mountain seem to be made
+of hardened  lava.  Heat rises from the lower depths of the mountain. 
+Soft chanting can be heard echoing throughout the tunnels, but the source
+cannot be located.
+~
+0 65545 0
+D2
+~
+~
+0 0 13051
+D3
+~
+~
+0 0 13199
+S
+#13199
+Smoking Hills~
+  Blistering hot, the walls inside this gigantic mountain seem to be made
+of hardened lava.  Heat rises from the lower depths of the mountain. 
+Soft chanting can be heard echoing throughout the tunnels, but the source
+cannot be located.
+~
+0 65545 0
+D3
+~
+~
+0 0 13205
+D1
+~
+~
+0 0 13198
+S
+#13200
+Smoking Hills~
+  Blistering hot, the walls inside this gigantic mountain seem to be made
+of hardened lava.  Heat rises from the lower depths of the mountain. 
+Soft chanting can be heard echoing throughout the tunnels, but the source
+cannot be located.
+~
+0 65545 0
+D1
+~
+~
+0 0 13197
+D3
+~
+~
+0 0 13201
+S
+#13201
+Smoking Hills~
+  Blistering hot, the walls inside this gigantic mountain seem to be made
+of hardened lava.  Heat rises from the lower depths of the mountain. 
+Soft chanting can be heard echoing throughout the tunnels, but the source
+cannot be located.
+~
+0 65545 0
+D1
+~
+~
+0 0 13200
+D3
+~
+~
+0 0 13202
+S
+#13202
+Smoking Hills~
+  Blistering hot, the walls inside this gigantic mountain seem to be made
+of hardened lava.  Heat rises from the lower depths of the mountain. 
+Soft chanting can be heard echoing throughout the tunnels, but the source
+cannot be located.
+~
+0 65545 0
+D1
+~
+~
+0 0 13201
+D0
+~
+~
+0 0 13203
+S
+#13203
+Smoking Hills~
+  Blistering hot, the walls inside this gigantic mountain seem to be made
+of hardened lava.  Heat rises from the lower depths of the mountain. 
+Soft chanting can be heard echoing throughout the tunnels, but the source
+cannot be located.
+~
+0 65545 0
+D2
+~
+~
+0 0 13202
+D0
+~
+~
+0 0 13204
+S
+#13204
+Smoking Hills~
+  Blistering hot, the walls inside this gigantic mountain seem to be made
+of hardened lava.  Heat rises from the lower depths of the mountain. 
+Soft chanting can be heard echoing throughout the tunnels, but the source
+cannot be located.
+~
+0 65545 0
+D2
+~
+~
+0 0 13203
+D1
+~
+~
+0 0 13205
+S
+#13205
+Smoking Hills~
+  Blistering hot, the walls inside this gigantic mountain seem to be made
+of hardened lava.  Heat rises from the lower depths of the mountain. 
+Soft chanting can be heard echoing throughout the tunnels, but the source
+cannot be located.
+~
+0 65545 0
+D3
+~
+~
+0 0 13204
+D1
+~
+~
+0 0 13199
+S
+#13206
+The Pan Woods~
+  A trail, used both by the pans and unicorns on their travels, is beaten
+through the woods.  Dense forest surrounds the path, making it easier for
+pans to hide from their enemies.  Screeches and hoots come from high
+above in the forest canopy.
+~
+0 0 3
+D0
+~
+~
+0 0 13106
+D2
+~
+~
+0 0 13210
+S
+#13207
+The Pan Woods~
+  A trail, used both by the pans and unicorns on their travels, is beaten
+through the woods.  Dense forest surrounds the path, making it easier for
+pans to hide from their enemies.  Screeches and hoots come from high
+above in the forest canopy.
+~
+0 0 3
+D3
+~
+~
+0 0 13208
+D0
+~
+~
+0 0 13103
+S
+#13208
+The Pan Woods~
+  A trail, used both by the pans and unicorns on their travels, is beaten
+through the woods.  Dense forest surrounds the path, making it easier for
+pans to hide from their enemies.  Screeches and hoots come from high
+above in the forest canopy.
+~
+0 0 3
+D3
+~
+~
+0 0 13209
+D1
+~
+~
+0 0 13207
+S
+#13209
+The Pan Woods~
+  A trail, used both by the pans and unicorns on their travels, is beaten
+through the woods.  Dense forest surrounds the path, making it easier for
+pans to hide from their enemies.  Screeches and hoots come from high
+above in the forest canopy.
+~
+0 0 3
+D0
+~
+~
+0 0 13105
+D1
+~
+~
+0 0 13208
+S
+#13210
+The Pan Woods~
+  A trail, used both by the pans and unicorns on their travels, is beaten
+through the woods.  Dense forest surrounds the path, making it easier for
+pans to hide from their enemies.  Screeches and hoots come from high
+above in the forest canopy..
+~
+0 0 3
+D0
+~
+~
+0 0 13206
+S
+#13211
+The Pan Woods~
+  A trail, used both by the pans and unicorns on their travels, is beaten
+through the woods.  Dense forest surrounds the path, making it easier for
+pans to hide from their enemies.  Screeches and hoots come from high
+above in the forest canopy.
+~
+0 0 3
+D2
+~
+~
+0 0 13101
+S
+#13212
+The Pan Woods~
+  A trail, used both by the pans and unicorns on their travels, is beaten
+through the woods.  Dense forest surrounds the path, making it easier for
+pans to hide from their enemies.  Screeches and hoots come from high
+above in the forest canopy.
+~
+0 0 3
+D2
+~
+~
+0 0 13100
+S
+#13213
+An Open Body of Water~
+  Hills partly surround this body of water.  Flying birds can be seen at
+almost all islands and off the shorelines where their nests are located. 
+To the north is more of the open body of water, but downward is something
+totally different.  Though also water, through the downward tunnel you
+can hear the roar of a great ocean.
+~
+0 4 6
+D0
+~
+~
+0 0 13088
+D5
+
+~
+~
+0 0 13217
+S
+#13214
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 4 9 40 1
+D3
+~
+~
+0 0 13230
+D2
+~
+~
+0 0 13218
+D1
+
+~
+~
+0 0 13215
+S
+#13215
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the Narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the Narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D3
+~
+~
+0 0 13214
+D2
+~
+~
+0 0 13219
+D1
+
+~
+~
+0 0 13216
+S
+#13216
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D2
+~
+~
+0 0 13220
+D3
+~
+~
+0 0 13215
+D1
+
+~
+~
+0 0 13217
+S
+#13217
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 4
+D2
+
+~
+~
+0 0 13221
+D3
+~
+~
+0 0 13216
+D4
+
+~
+~
+0 0 13213
+S
+#13218
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D2
+~
+~
+0 0 13222
+D0
+~
+~
+0 0 13214
+D3
+~
+~
+0 0 13231
+D1
+~
+~
+0 0 13219
+S
+#13219
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D0
+~
+~
+0 0 13215
+D2
+
+~
+~
+0 0 13223
+D3
+~
+~
+0 0 13218
+D1
+~
+~
+0 0 13220
+S
+#13220
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D2
+
+~
+~
+0 0 13224
+D0
+~
+~
+0 0 13216
+D3
+~
+~
+0 0 13219
+D1
+~
+~
+0 0 13221
+S
+#13221
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 0
+D2
+~
+~
+0 0 13225
+D0
+~
+~
+0 0 13217
+D3
+~
+~
+0 0 13220
+S
+#13222
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D2
+~
+~
+0 0 13226
+D0
+~
+~
+0 0 13218
+D3
+~
+~
+0 0 13232
+D1
+~
+~
+0 0 13223
+S
+#13223
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D0
+~
+~
+0 0 13219
+D2
+~
+~
+0 0 13227
+D3
+~
+~
+0 0 13222
+D1
+~
+~
+0 0 13224
+S
+#13224
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D2
+~
+~
+0 0 13228
+D0
+~
+~
+0 0 13220
+D3
+~
+~
+0 0 13223
+D1
+~
+~
+0 0 13225
+S
+#13225
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 0
+D2
+~
+~
+0 0 13229
+D0
+~
+~
+0 0 13221
+D3
+~
+~
+0 0 13224
+S
+#13226
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D2
+~
+~
+0 0 13235
+D0
+~
+~
+0 0 13222
+D3
+~
+~
+0 0 13233
+D1
+~
+~
+0 0 13227
+S
+#13227
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D0
+~
+~
+0 0 13223
+D2
+~
+~
+0 0 13236
+D3
+~
+~
+0 0 13226
+D1
+~
+~
+0 0 13228
+S
+#13228
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D2
+~
+~
+0 0 13237
+D0
+~
+~
+0 0 13224
+D3
+~
+~
+0 0 13227
+D1
+~
+~
+0 0 13229
+S
+#13229
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 0
+D2
+~
+~
+0 0 13238
+D0
+~
+~
+0 0 13225
+D3
+~
+~
+0 0 13228
+S
+#13230
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D3
+~
+~
+0 0 13239
+D2
+~
+~
+0 0 13231
+D1
+~
+~
+0 0 13214
+S
+#13231
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D0
+~
+~
+0 0 13230
+D2
+~
+~
+0 0 13232
+D3
+~
+~
+0 0 13240
+D1
+~
+~
+0 0 13218
+S
+#13232
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D0
+~
+~
+0 0 13231
+D2
+~
+~
+0 0 13233
+D3
+~
+~
+0 0 13241
+D1
+~
+~
+0 0 13222
+S
+#13233
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D0
+~
+~
+0 0 13232
+D2
+~
+~
+0 0 13234
+D3
+~
+~
+0 0 13242
+D1
+~
+~
+0 0 13226
+S
+#13234
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D3
+~
+~
+0 0 13243
+D1
+~
+~
+0 0 13235
+D0
+~
+~
+0 0 13233
+S
+#13235
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D3
+~
+~
+0 0 13234
+D1
+~
+~
+0 0 13236
+D0
+~
+~
+0 0 13226
+S
+#13236
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D3
+~
+~
+0 0 13235
+D1
+~
+~
+0 0 13237
+D0
+~
+~
+0 0 13227
+S
+#13237
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D3
+~
+~
+0 0 13236
+D1
+~
+~
+0 0 13238
+D0
+~
+~
+0 0 13228
+S
+#13238
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 0
+D3
+~
+~
+0 0 13237
+D0
+~
+~
+0 0 13229
+S
+#13239
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D2
+~
+~
+0 0 13240
+D1
+~
+~
+0 0 13230
+S
+#13240
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D0
+~
+~
+0 0 13239
+D2
+~
+~
+0 0 13241
+D1
+~
+~
+0 0 13231
+S
+#13241
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D0
+~
+~
+0 0 13240
+D2
+~
+~
+0 0 13242
+D1
+~
+~
+0 0 13232
+S
+#13242
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D0
+~
+~
+0 0 13241
+D2
+~
+~
+0 0 13243
+D1
+~
+~
+0 0 13233
+S
+#13243
+Narwhale Ocean~
+  A vast, beautiful blue ocean this is.  When the sun shines brightly
+above, it creates a warm underwater glow.  It belongs to the narwhales, a
+creature so beautiful, yet a mystery to most.  Living in peace and
+harmony, the narwhales have dwelt in this ocean since its creation.
+~
+0 0 9 40 1
+D0
+~
+~
+0 0 13242
+D1
+~
+~
+0 0 13234
+S
+#13244
+Before the Da Pastures~
+  This is the pasture the Chon has set aside for his prized da.  Though
+it is the best pasture in the city, it is still filled with rather coarse
+grasses that taste quite sour in the mouth of the da.  Large fences
+surround the pasture, and no da would ever dream of jumping over.
+~
+0 4 2
+D0
+~
+~
+0 0 13125
+D2
+~
+~
+0 0 13245
+S
+#13245
+Pasture~
+  Brownish-green grasses fill this pasture.  The pasture is surrounded by
+brown wooden fences that are too high for normal da to jump over.  This
+area is filled with da mares and their foals during most of the days.
+~
+0 0 2
+D0
+~
+~
+0 0 13244
+D3
+~
+~
+0 0 13246
+D1
+~
+~
+0 0 13247
+D2
+~
+~
+0 0 13250
+S
+#13246
+Pasture~
+  Brownish-green grasses fill this pasture.  The pasture is surrounded by
+brown wooden fences that are too high for normal da to jump over.  This
+area is filled with da mares and their foals during most of the days.
+~
+0 0 2
+D1
+~
+~
+0 0 13245
+D2
+~
+~
+0 0 13249
+S
+#13247
+Pasture~
+  Brownish-green grasses fill this pasture.  The pasture is surrounded by
+brown wooden fences that are too high for normal da to jump over.  This
+area is filled with da mares and their foals during most of the days.
+~
+0 4 2
+D3
+~
+~
+0 0 13245
+D1
+~
+~
+0 0 13248
+D2
+~
+~
+0 0 13251
+S
+#13248
+Pasture~
+  Brownish-green grasses fill this pasture.  The pasture is surrounded by
+brown wooden fences that are too high for normal da to jump over.  This
+area is filled with da mares and their foals during most of the days.
+~
+0 0 2
+D3
+~
+~
+0 0 13247
+D2
+~
+~
+0 0 13252
+S
+#13249
+Pasture~
+  Brownish-green grasses fill this pasture.  The pasture is surrounded by
+brown wooden fences that are too high for normal da to jump over.  This
+area is filled with da mares and their foals during most of the days.
+~
+0 0 2
+D0
+~
+~
+0 0 13246
+D2
+~
+~
+0 0 13253
+S
+#13250
+Pasture~
+  Brownish-green grasses fill this pasture.  The pasture is surrounded by
+brown wooden fences that are too high for normal da to jump over.  This
+area is filled with da mares and their foals during most of the days.
+~
+0 0 2
+D2
+~
+~
+0 0 13254
+D0
+~
+~
+0 0 13245
+S
+#13251
+Pasture~
+  Brownish-green grasses fill this pasture.  The pasture is surrounded by
+brown wooden fences that are too high for normal da to jump over.  This
+area is filled with da mares and their foals during most of the days.
+~
+0 0 2
+D0
+~
+~
+0 0 13247
+D2
+~
+~
+0 0 13255
+S
+#13252
+Pasture~
+  Brownish-green grasses fill this pasture.  The pasture is surrounded by
+brown wooden fences that are too high for normal da to jump over.  This
+area is filled with da mares and their foals during most of the days.
+~
+0 0 2
+D2
+~
+~
+0 0 13256
+D0
+~
+~
+0 0 13248
+S
+#13253
+Pasture~
+  Brownish-green grasses fill this pasture.  The pasture is surrounded by
+brown wooden fences that are too high for normal da to jump over.  This
+area is filled with da mares and their foals during most of the days.
+~
+0 0 2
+D0
+~
+~
+0 0 13249
+D1
+~
+~
+0 0 13254
+S
+#13254
+Pasture~
+  Brownish-green grasses fill this pasture.  The pasture is surrounded by
+brown wooden fences that are too high for normal da to jump over.  This
+area is filled with da mares and their foals during most of the days.
+~
+0 0 2
+D3
+~
+~
+0 0 13253
+D0
+~
+~
+0 0 13250
+D1
+~
+~
+0 0 13255
+S
+#13255
+Pasture~
+  Brownish-green grasses fill this pasture.  The pasture is surrounded by
+brown wooden fences that are too high for normal da to jump over.  This
+area is filled with da mares and their foals during most of the days.
+~
+0 0 2
+D0
+~
+~
+0 0 13251
+D3
+~
+~
+0 0 13254
+D1
+~
+~
+0 0 13256
+S
+#13256
+Pasture~
+  Brownish-green grasses fill this pasture.  The pasture is surrounded by
+brown wooden fences that are too high for normal da to jump over.  This
+area is filled with da mares and their foals during most of the days.
+~
+0 0 2
+D3
+~
+~
+0 0 13255
+D0
+~
+~
+0 0 13252
+S
+#13257
+Path on the Hillside~
+  Here the path descends into rolling foothills and rich forestland, or
+ascends (depending on what direction you're heading) into the craggy
+peaks of the Dragonspine Mountains.  Over the trees to the south you can
+see a haze of smoke rising from the hills.
+~
+0 0 0
+D5
+~
+~
+0 0 13026
+D3
+~
+~
+0 0 13258
+S
+#13258
+Path on the Mountainside~
+  Whether you're actually on the Dragon Spine mountains or on one of
+their many foothills, only a cartographer could say.  The rocky trail is
+steep and it would be easy to lose one's way, if one could stray off the
+path.  Luckily, between the steep drop-offs and thick brush, it is
+impossible to leave the path.
+~
+0 0 0
+D1
+~
+~
+0 0 13257
+D4
+~
+~
+0 0 13259
+S
+#13259
+Path on the Mountainside~
+  Whether you're actually on the Dragon Spine mountains or on one of
+their many foothills, only a cartographer could say.  The rocky trail is
+steep and it would be easy to lose one's way, if one could stray off the
+path.  Luckily, between the steep drop-offs and thick brush, it is
+impossible to leave the path.
+~
+0 0 0
+D5
+~
+~
+0 0 13258
+D3
+~
+~
+0 0 13260
+S
+#13260
+Twisted Trail~
+  You walk the foothills of the Dragon Spine mountains for what seems
+like ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 0
+D1
+~
+~
+0 0 13259
+D4
+~
+~
+0 0 13261
+S
+#13261
+Twisted Trail~
+  You walk the foothills of the Dragon Spine mountains for what seems
+like ages.  The same tall, smooth, green hills all around you, the same
+gravelly trail, and the same craggy peaks looming before you.  You begin
+to wonder if you haven't passed that same boulder more than once...
+~
+0 0 0
+D5
+~
+~
+0 0 13260
+D4
+
+~
+~
+0 0 16412
+S
+#LAYOUT
+13000 1 249 1064 299 1114
+13001 1 324 1064 374 1114
+13002 1 324 1148 374 1198
+13003 1 249 1290 299 1340
+13004 1 324 1290 374 1340
+13005 1 324 1219 374 1269
+13006 1 249 1148 299 1198
+13007 1 250 1219 300 1269
+13008 1 394 1148 444 1198
+13009 1 462 1148 512 1198
+13010 1 527 1148 577 1198
+13011 1 527 1225 577 1275
+13012 1 527 1299 577 1349
+13013 1 527 1371 577 1421
+13014 1 527 1442 577 1492
+13015 1 598 1148 648 1198
+13016 1 249 1374 299 1424
+13017 1 249 1447 299 1497
+13018 1 249 1517 299 1567
+13019 1 666 1148 716 1198
+13020 1 666 1084 716 1134
+13021 1 666 1021 716 1071
+13022 1 605 1023 655 1073
+13023 1 544 1023 594 1073
+13024 1 479 1023 529 1073
+13025 1 478 962 528 1012
+13026 1 478 888 528 938
+13027 1 479 811 529 861
+13028 1 396 902 446 952
+13029 1 246 902 296 952
+13030 1 313 902 363 952
+13031 1 247 838 297 888
+13032 1 311 838 361 888
+13033 1 245 770 295 820
+13034 1 311 770 361 820
+13035 1 241 705 291 755
+13036 1 311 705 361 755
+13037 1 666 953 716 1003
+13038 1 666 881 716 931
+13039 1 666 816 716 866
+13040 1 666 752 716 802
+13041 1 666 695 716 745
+13042 1 611 695 661 745
+13043 1 550 702 600 752
+13044 1 486 702 536 752
+13045 1 486 634 536 684
+13046 1 550 640 600 690
+13047 1 611 636 661 686
+13048 1 486 570 536 620
+13049 1 550 580 600 630
+13050 1 611 572 661 622
+13051 1 550 515 600 565
+13052 1 550 405 600 455
+13053 1 732 1148 782 1198
+13054 1 732 1215 782 1265
+13055 1 732 1279 782 1329
+13056 1 665 1279 715 1329
+13057 1 598 1279 648 1329
+13058 1 598 1348 648 1398
+13059 1 598 1415 648 1465
+13060 1 598 1494 648 1544
+13061 1 799 1279 849 1329
+13062 1 799 1348 849 1398
+13063 1 799 1415 849 1465
+13064 1 799 1494 849 1544
+13065 1 664 1494 714 1544
+13066 1 732 1494 782 1544
+13067 1 667 1415 717 1465
+13068 1 735 1415 785 1465
+13069 1 666 1348 716 1398
+13070 1 664 1571 714 1621
+13071 1 664 1643 714 1693
+13072 1 736 1348 786 1398
+13073 1 738 1021 788 1071
+13074 1 738 953 788 1003
+13075 1 738 878 788 928
+13076 1 739 812 789 862
+13077 1 738 746 788 796
+13078 1 738 679 788 729
+13079 1 803 680 853 730
+13080 1 868 680 918 730
+13081 1 803 762 853 812
+13082 1 803 830 853 880
+13083 1 170 770 220 820
+13084 1 100 770 150 820
+13085 1 170 848 220 898
+13086 1 100 848 150 898
+13087 1 177 1447 227 1497
+13088 1 803 594 853 644
+13089 1 803 522 853 572
+13090 1 719 453 769 503
+13091 1 716 380 766 430
+13092 1 790 380 840 430
+13093 1 803 453 853 503
+13094 1 873 380 923 430
+13095 1 873 453 923 503
+13096 1 801 1149 851 1199
+13097 1 868 1149 918 1199
+13098 1 934 1149 984 1199
+13099 1 934 1219 984 1269
+13100 1 934 1083 984 1133
+13101 1 934 1016 984 1066
+13102 1 997 1221 1047 1271
+13103 1 997 1149 1047 1199
+13104 1 997 1084 1047 1134
+13105 1 997 1016 1047 1066
+13106 1 997 1287 1047 1337
+13107 1 934 1287 984 1337
+13108 1 997 945 1047 995
+13109 1 997 882 1047 932
+13110 1 997 813 1047 863
+13111 1 1059 821 1109 871
+13112 1 997 749 1047 799
+13113 1 997 683 1047 733
+13114 1 997 617 1047 667
+13115 1 1059 617 1109 667
+13116 1 1059 694 1109 744
+13117 1 1059 758 1109 808
+13118 1 1125 821 1175 871
+13119 1 1125 887 1175 937
+13120 1 1125 952 1175 1002
+13121 1 1125 1022 1175 1072
+13122 1 1192 821 1242 871
+13123 1 1190 887 1240 937
+13124 1 1188 952 1238 1002
+13125 1 1189 1022 1239 1072
+13126 1 1189 1085 1239 1135
+13127 1 1189 1155 1239 1205
+13128 1 1069 1221 1119 1271
+13129 1 1142 1221 1192 1271
+13130 1 311 632 361 682
+13131 1 311 560 361 610
+13132 1 311 493 361 543
+13133 1 243 493 293 543
+13134 1 242 560 292 610
+13135 1 245 632 295 682
+13136 1 313 969 363 1019
+13137 1 246 969 296 1019
+13138 1 867 1494 917 1544
+13139 1 867 1415 917 1465
+13140 1 867 1350 917 1400
+13141 1 867 1279 917 1329
+13142 1 799 1567 849 1617
+13143 1 799 1639 849 1689
+13144 1 867 1570 917 1620
+13145 1 867 1639 917 1689
+13146 1 936 1415 986 1465
+13147 1 936 1494 986 1544
+13148 1 936 1573 986 1623
+13149 1 936 1639 986 1689
+13150 1 1004 1415 1054 1465
+13151 1 1004 1499 1054 1549
+13152 1 1004 1576 1054 1626
+13153 1 1004 1639 1054 1689
+13154 1 789 313 839 363
+13155 1 873 306 923 356
+13156 1 954 306 1004 356
+13157 1 952 380 1002 430
+13158 1 951 453 1001 503
+13159 1 873 523 923 573
+13160 1 953 523 1003 573
+13161 1 716 313 766 363
+13162 1 714 240 764 290
+13163 1 789 240 839 290
+13164 1 873 240 923 290
+13165 1 954 240 1004 290
+13166 1 1025 240 1075 290
+13167 1 1023 306 1073 356
+13168 1 1022 380 1072 430
+13169 1 1022 453 1072 503
+13170 1 1021 523 1071 573
+13171 1 1125 694 1175 744
+13172 1 1125 758 1175 808
+13173 1 1191 758 1241 808
+13174 1 1192 694 1242 744
+13175 1 1125 617 1175 667
+13176 1 1192 617 1242 667
+13177 1 1059 888 1109 938
+13178 1 394 1225 444 1275
+13179 1 464 1225 514 1275
+13180 1 394 1295 444 1345
+13181 1 464 1295 514 1345
+13182 1 394 1367 444 1417
+13183 1 464 1367 514 1417
+13184 1 394 1440 444 1490
+13185 1 464 1440 514 1490
+13186 1 324 1367 374 1417
+13187 1 324 1440 374 1490
+13188 1 324 1509 374 1559
+13189 1 394 1509 444 1559
+13190 1 464 1509 514 1559
+13191 1 324 1577 374 1627
+13192 1 324 1651 374 1701
+13193 1 394 1577 444 1627
+13194 1 394 1651 444 1701
+13195 1 464 1577 514 1627
+13196 1 464 1651 514 1701
+13197 1 614 513 664 563
+13198 1 479 515 529 565
+13199 1 479 447 529 497
+13200 1 614 438 664 488
+13201 1 614 368 664 418
+13202 1 614 291 664 341
+13203 1 546 291 596 341
+13204 1 479 291 529 341
+13205 1 479 375 529 425
+13206 1 1067 1287 1117 1337
+13207 1 1068 1149 1118 1199
+13208 1 1068 1086 1118 1136
+13209 1 1068 1016 1118 1066
+13210 1 1137 1287 1187 1337
+13211 1 867 1016 917 1066
+13212 1 867 1083 917 1133
+13213 1 1087 557 1137 607
+13214 1 1123 231 1173 281
+13215 1 1123 298 1173 348
+13216 1 1123 369 1173 419
+13217 1 1123 435 1173 485
+13218 1 1189 231 1239 281
+13219 1 1188 298 1238 348
+13220 1 1189 369 1239 419
+13221 1 1186 435 1236 485
+13222 1 1255 231 1305 281
+13223 1 1252 298 1302 348
+13224 1 1253 369 1303 419
+13225 1 1252 435 1302 485
+13226 1 1320 231 1370 281
+13227 1 1318 298 1368 348
+13228 1 1321 369 1371 419
+13229 1 1317 435 1367 485
+13230 1 1123 165 1173 215
+13231 1 1188 165 1238 215
+13232 1 1254 164 1304 214
+13233 1 1320 165 1370 215
+13234 1 1387 165 1437 215
+13235 1 1387 231 1437 281
+13236 1 1387 298 1437 348
+13237 1 1387 369 1437 419
+13238 1 1387 435 1437 485
+13239 1 1123 102 1173 152
+13240 1 1191 102 1241 152
+13241 1 1257 100 1307 150
+13242 1 1321 102 1371 152
+13243 1 1387 102 1437 152
+13244 1 1258 1022 1308 1072
+13245 1 1318 1022 1368 1072
+13246 1 1318 961 1368 1011
+13247 1 1318 1089 1368 1139
+13248 1 1318 1155 1368 1205
+13249 1 1380 961 1430 1011
+13250 1 1381 1022 1431 1072
+13251 1 1379 1089 1429 1139
+13252 1 1379 1155 1429 1205
+13253 1 1445 961 1495 1011
+13254 1 1445 1022 1495 1072
+13255 1 1445 1089 1495 1139
+13256 1 1445 1155 1495 1205
+13257 1 344 334 394 384
+13258 1 344 254 394 304
+13259 1 271 313 321 363
+13260 1 275 238 325 288
+13261 1 210 301 260 351
+~
+#ZONE
+#13000
+Unicorn Vale~
+13299 60 2
+* AUTHOR: Alexis - schoenrj@uwec.edu
+M 0     13000     1     13087    loads Korr
+M 0     13001     1     13018    loads Aljan
+E 1     13003     5     6    loads Unicorn horn
+M 0     13002     1     13087    loads Ses
+M 0     13003     1     13014    loads Tek
+M 0     13004     1     13006    loads Teki
+M 0     13005     1     13001    loads Dagg
+M 0     13006     1     13127    loads Rhyenna
+M 0     13007     1     13090    loads Illishar
+E 1     13004     5     16    loads Rare Talon on Illishar
+M 0     13008     1     13086    loads Lynex
+E 1     13001     5     5    loads Bony Palate
+M 0     13009     1     13052    loads Wysukistan
+E 1     13000     10     11    loads Dragon Wings
+M 0     13010     1     13128    loads Jah-lila
+M 0     13011     1     13129    loads Sisammonat 
+M 0     13012     1     13129    loads Pitapak
+M 0     13013     20     13101    loads Pan Male
+E 1     13002     99     17    loads Lute
+M 0     13013     20     13099    loads Pan Male
+E 1     13002     99     17    loads Lute
+M 0     13013     20     13106    loads Pan Male
+E 1     13002     99     17    loads Lute
+M 0     13013     20     13103    loads Pan Male
+E 1     13002     99     17    loads Lute
+M 0     13013     20     13105    loads Pan Male
+E 1     13002     99     17    loads Lute
+M 0     13013     20     13209    loads Pan Male
+E 1     13002     99     17    loads Lute
+M 0     13013     20     13108    loads Pan Male
+E 1     13002     99     17    loads Lute
+M 0     13013     20     13207    loads Pan Male
+E 1     13002     99     17    loads Lute
+M 0     13013     20     13211    loads Pan Male
+E 1     13002     99     17    loads Lute
+M 0     13013     20     13212    loads Pan Male
+E 1     13002     99     17    loads Lute
+M 0     13013     20     13210    loads Pan Male
+E 1     13002     99     17    loads Lute
+M 0     13013     20     13208    loads Pan Male
+E 1     13002     99     17    loads Lute
+M 0     13014     12     13101    loads Pan Female
+M 0     13014     12     13099    loads Pan Female
+M 0     13014     12     13101    loads Pan Female
+M 0     13014     12     13101    loads Pan Female
+M 0     13014     12     13106    loads Pan Female
+M 0     13014     12     13103    loads Pan Female
+M 0     13014     12     13105    loads Pan Female
+M 0     13014     12     13108    loads Pan Female
+M 0     13014     12     13209    loads Pan Female
+M 0     13014     12     13207    loads Pan Female
+M 0     13014     12     13211    loads Pan Female
+M 0     13014     12     13212    loads Pan Female
+M 0     13015     9     13101    loads Pan Child
+M 0     13015     9     13099    loads Pan Child
+M 0     13015     9     13106    loads Pan Child
+M 0     13015     9     13103    loads Pan Child
+M 0     13015     9     13105    loads Pan Child
+M 0     13015     9     13108    loads Pan Child
+M 0     13016     1     13084    loads queen wyvern
+M 0     13017     6     13085    loads bodyguard
+M 0     13017     6     13085    loads bodyguard
+M 0     13017     6     13085    loads bodyguard
+M 0     13018     15     13130    loads Adult Wyvern
+M 0     13019     15     13130    loads Small Wyvern
+M 0     13018     15     13132    loads Adult Wyvern
+M 0     13019     15     13132    loads Small Wyvern
+M 0     13018     15     13134    loads Adult Wyvern
+M 0     13019     15     13134    loads Small Wyvern
+M 0     13018     15     13135    loads Adult Wyvern
+M 0     13019     15     13135    loads Small Wyvern
+M 0     13018     15     13137    loads Adult Wyvern
+M 0     13019     15     13137    loads Small Wyvern
+M 0     13018     15     13029    loads Adult Wyvern
+M 0     13019     15     13029    loads Small Wyvern
+M 0     13018     15     13030    loads Adult Wyvern
+M 0     13019     15     13030    loads Small Wyvern
+M 0     13018     15     13031    loads Adult Wyvern
+M 0     13019     15     13031    loads Small Wyvern
+M 0     13018     15     13033    loads Adult Wyvern
+M 0     13019     15     13033    loads Small Wyvern
+M 0     13018     15     13034    loads Adult Wyvern
+M 0     13019     15     13034    loads Small Wyvern
+M 0     13018     15     13035    loads Adult Wyvern
+M 0     13019     15     13035    loads Small Wyvern
+M 0     13018     15     13133    loads Adult Wyvern
+M 0     13019     15     13133    loads Small Wyvern
+M 0     13020     1     13091    loads Malar
+M 0     13021     1     13050    loads black dragon
+M 0     13022     1     13079    loads Tlat
+M 0     13023     4     13080    loads Male Heron
+M 0     13023     4     13078    loads Male Heron
+M 0     13023     4     13078    loads Male Heron
+M 0     13023     4     13079    loads Male Heron
+M 0     13024     10     13078    loads Baby Heron
+M 0     13024     10     13080    loads Baby Heron
+M 0     13024     10     13080    loads Baby Heron
+M 0     13024     10     13080    loads Baby Heron
+M 0     13024     10     13078    loads Baby Heron
+M 0     13024     10     13079    loads Baby Heron
+M 0     13024     10     13078    loads Baby Heron
+M 0     13024     10     13079    loads Baby Heron
+M 0     13024     10     13079    loads Baby Heron
+M 0     13024     10     13079    loads Baby Heron
+M 0     13025     15     13042    loads Red Dragon
+M 0     13025     15     13043    loads Red Dragon
+M 0     13025     15     13198    loads Red Dragon
+M 0     13025     15     13051    loads Red Dragon
+M 0     13025     15     13047    loads Red Dragon
+M 0     13025     15     13049    loads Red Dragon
+M 0     13025     15     13046    loads Red Dragon
+M 0     13025     15     13199    loads Red Dragon
+M 0     13025     15     13205    loads Red Dragon
+M 0     13025     15     13204    loads Red Dragon
+M 0     13025     15     13203    loads Red Dragon
+M 0     13025     15     13202    loads Red Dragon
+M 0     13025     15     13201    loads Red Dragon
+M 0     13025     15     13200    loads Red Dragon
+M 0     13025     15     13197    loads Red Dragon
+M 0     13026     1     13071    loads Calydor
+M 0     13027     20     13057    loads Renegade Female
+M 0     13027     20     13059    loads Renegade Female
+M 0     13027     20     13069    loads Renegade Female
+M 0     13027     20     13065    loads Renegade Female
+M 0     13027     20     13055    loads Renegade Female
+M 0     13027     20     13068    loads Renegade Female
+M 0     13027     20     13062    loads Renegade Female
+M 0     13027     20     13064    loads Renegade Female
+M 0     13027     20     13143    loads Renegade Female
+M 0     13027     20     13141    loads Renegade Female
+M 0     13027     20     13138    loads Renegade Female
+M 0     13027     20     13145    loads Renegade Female
+M 0     13027     20     13148    loads Renegade Female
+M 0     13027     20     13146    loads Renegade Female
+M 0     13027     20     13151    loads Renegade Female
+M 0     13027     20     13153    loads Renegade Female
+M 0     13028     20     13057    loads Renegade Male
+M 0     13028     20     13059    loads Renegade Male
+M 0     13028     20     13069    loads Renegade Male
+M 0     13028     20     13065    loads Renegade Male
+M 0     13028     20     13055    loads Renegade Male
+M 0     13028     20     13068    loads Renegade Male
+M 0     13028     20     13062    loads Renegade Male
+M 0     13028     20     13064    loads Renegade Male
+M 0     13028     20     13143    loads Renegade Male
+M 0     13028     20     13141    loads Renegade Male
+M 0     13028     20     13138    loads Renegade Male
+M 0     13028     20     13145    loads Renegade Male
+M 0     13028     20     13148    loads Renegade Male
+M 0     13028     20     13146    loads Renegade Male
+M 0     13028     20     13151    loads Renegade Male
+M 0     13028     20     13153    loads Renegade Male
+M 0     13029     15     13057    loads Renegade Foal
+M 0     13029     15     13059    loads Renegade Foal
+M 0     13029     15     13065    loads Renegade Foal
+M 0     13029     15     13068    loads Renegade Foal
+M 0     13029     15     13064    loads Renegade Foal
+M 0     13029     15     13143    loads Renegade Foal
+M 0     13029     15     13138    loads Renegade Foal
+M 0     13029     15     13148    loads Renegade Foal
+M 0     13029     15     13151    loads Renegade Foal
+M 0     13029     15     13153    loads Renegade Foal
+M 0     13030     1     13000    loads Tas
+M 0     13031     1     13000    loads Leerah
+M 0     13032     1     13007    loads Khraa
+M 0     13033     1     13007    loads Sa
+M 0     13034     1     13087    loads Lell
+M 0     13035     24     13069    loads Kite
+M 0     13035     24     13069    loads Kite
+M 0     13035     24     13069    loads Kite
+M 0     13035     24     13064    loads Kite
+M 0     13035     24     13064    loads Kite
+M 0     13035     24     13064    loads Kite
+M 0     13035     24     13140    loads Kite
+M 0     13035     24     13140    loads Kite
+M 0     13035     24     13140    loads Kite
+M 0     13035     24     13143    loads Kite
+M 0     13035     24     13143    loads Kite
+M 0     13035     24     13143    loads Kite
+M 0     13035     24     13146    loads Kite
+M 0     13035     24     13146    loads Kite
+M 0     13035     24     13146    loads Kite
+M 0     13035     24     13148    loads Kite
+M 0     13035     24     13148    loads Kite
+M 0     13035     24     13148    loads Kite
+M 0     13035     24     13153    loads Kite
+M 0     13035     24     13153    loads Kite
+M 0     13035     24     13153    loads Kite
+M 0     13035     24     13150    loads Kite
+M 0     13035     24     13150    loads Kite
+M 0     13035     24     13150    loads Kite
+M 0     13036     10     13150    loads Pard Female
+M 0     13036     10     13152    loads Pard Female
+M 0     13036     10     13061    loads Pard Female
+M 0     13036     10     13060    loads Pard Female
+M 0     13036     10     13056    loads Pard Female
+M 0     13036     10     13066    loads Pard Female
+M 0     13036     10     13144    loads Pard Female
+M 0     13036     10     13141    loads Pard Female
+M 0     13037     12     13179    loads Vale Female 2
+M 0     13037     12     13013    loads Vale Female 2
+M 0     13037     12     13015    loads Vale Female 2
+M 0     13037     12     13192    loads Vale Female 2
+M 0     13037     12     13011    loads Vale Female 2
+M 0     13037     12     13196    loads Vale Female 2
+M 0     13037     12     13194    loads Vale Female 2
+M 0     13037     12     13009    loads Vale Female 2
+M 0     13038     12     13082    loads Vale Female
+M 0     13038     12     13012    loads Vale Female
+M 0     13038     12     13010    loads Vale Female
+M 0     13038     12     13008    loads Vale Female
+M 0     13038     12     13005    loads Vale Female
+M 0     13038     12     13015    loads Vale Female
+M 0     13038     12     13027    loads Vale Female
+M 0     13038     12     13180    loads Vale Female
+M 0     13038     12     13183    loads Vale Female
+M 0     13038     12     13187    loads Vale Female
+M 0     13038     12     13190    loads Vale Female
+M 0     13038     12     13193    loads Vale Female
+M 0     13039     12     13009    loads Vale Male 2
+M 0     13039     12     13011    loads Vale Male 2
+M 0     13039     12     13013    loads Vale Male 2
+M 0     13039     12     13181    loads Vale Male 2
+M 0     13039     12     13190    loads Vale Male 2
+M 0     13039     12     13183    loads Vale Male 2
+M 0     13039     12     13015    loads Vale Male 2
+M 0     13039     12     13189    loads Vale Male 2
+M 0     13040     4     13009    loads Vale Colt
+M 0     13041     3     13011    loads Vale Filly
+M 0     13040     4     13015    loads Vale Colt
+M 0     13041     3     13184    loads Vale Filly
+M 0     13040     4     13193    loads Vale Colt
+M 0     13041     3     13183    loads Vale Filly
+M 0     13040     4     13013    loads Vale Colt
+M 0     13042     12     13012    loads Vale Male
+M 0     13042     12     13082    loads Vale Male
+M 0     13042     12     13010    loads Vale Male
+M 0     13042     12     13015    loads Vale Male
+M 0     13042     12     13008    loads Vale Male
+M 0     13042     12     13186    loads Vale Male
+M 0     13042     12     13179    loads Vale Male
+M 0     13042     12     13192    loads Vale Male
+M 0     13042     12     13191    loads Vale Male
+M 0     13042     12     13195    loads Vale Male
+M 0     13042     12     13027    loads Vale Male
+M 0     13042     12     13005    loads Vale Male
+M 0     13043     10     13150    loads Pard Male
+M 0     13043     10     13141    loads Pard Male
+M 0     13043     10     13061    loads Pard Male
+M 0     13043     10     13060    loads Pard Male
+M 0     13043     10     13056    loads Pard Male
+M 0     13043     10     13066    loads Pard Male
+M 0     13043     10     13144    loads Pard Male
+M 0     13043     10     13141    loads Pard Male
+M 0     13044     1     13126    loads Da Stallion
+M 0     13045     15     13125    loads Da Mare
+M 0     13045     15     13246    loads Da Mare
+M 0     13045     15     13247    loads Da Mare
+M 0     13045     15     13250    loads Da Mare
+M 0     13045     15     13251    loads Da Mare
+M 0     13045     15     13253    loads Da Mare
+M 0     13045     15     13255    loads Da Mare
+M 0     13046     15     13125    loads Da Filly
+M 0     13046     15     13246    loads Da Filly
+M 0     13046     15     13247    loads Da Filly
+M 0     13046     15     13250    loads Da Filly
+M 0     13046     15     13252    loads Da Filly
+M 0     13046     15     13253    loads Da Filly
+M 0     13046     15     13255    loads Da Filly
+M 0     13047     1     13124    loads Chon
+M 0     13048     1     13119    loads Stable Boy
+M 0     13049     1     13123    loads Dai-chon
+M 0     13050     15     13115    loads Peasant Female
+M 0     13050     15     13117    loads Peasant Female
+M 0     13050     15     13111    loads Peasant Female
+M 0     13050     15     13119    loads Peasant Female
+M 0     13050     15     13120    loads Peasant Female
+M 0     13050     15     13175    loads Peasant Female
+M 0     13050     15     13171    loads Peasant Female
+M 0     13050     15     13172    loads Peasant Female
+M 0     13051     15     13115    loads Peasant Child
+M 0     13051     15     13117    loads Peasant Child
+M 0     13051     15     13111    loads Peasant Child
+M 0     13051     15     13119    loads Peasant Child
+M 0     13051     15     13120    loads Peasant Child
+M 0     13051     15     13175    loads Peasant Child
+M 0     13051     15     13171    loads Peasant Child
+M 0     13051     15     13173    loads Peasant Child
+M 0     13052     15     13115    loads Peasant Male
+M 0     13052     15     13176    loads Peasant Male
+M 0     13052     15     13174    loads Peasant Male
+M 0     13052     15     13173    loads Peasant Male
+M 0     13052     15     13117    loads Peasant Male
+M 0     13052     15     13111    loads Peasant Male
+M 0     13052     15     13119    loads Peasant Male
+M 0     13052     15     13120    loads Peasant Male
+M 0     13053     4     13113    loads Guard
+M 0     13053     4     13113    loads Guard
+M 0     13054     15     13092    loads Male Gryphon
+M 0     13054     15     13094    loads Male Gryphon
+M 0     13054     15     13095    loads Male Gryphon
+M 0     13054     15     13158    loads Male Gryphon
+M 0     13054     15     13162    loads Male Gryphon
+M 0     13054     15     13161    loads Male Gryphon
+M 0     13054     15     13164    loads Male Gryphon
+M 0     13054     15     13166    loads Male Gryphon
+M 0     13054     15     13167    loads Male Gryphon
+M 0     13054     15     13168    loads Male Gryphon
+M 0     13054     15     13169    loads Male Gryphon
+M 0     13054     15     13170    loads Male Gryphon
+M 0     13055     15     13092    loads Female Gryphon
+M 0     13055     15     13094    loads Female Gryphon
+M 0     13055     15     13095    loads Female Gryphon
+M 0     13055     15     13158    loads Female Gryphon
+M 0     13055     15     13162    loads Female Gryphon
+M 0     13055     15     13161    loads Female Gryphon
+M 0     13055     15     13166    loads Female Gryphon
+M 0     13055     15     13167    loads Female Gryphon
+M 0     13055     15     13168    loads Female Gryphon
+M 0     13055     15     13169    loads Female Gryphon
+M 0     13055     15     13170    loads Female Gryphon
+M 0     13055     15     13164    loads Female Gryphon
+M 0     13056     8     13092    loads Baby Gryphon
+M 0     13056     8     13094    loads Baby Gryphon
+M 0     13056     8     13095    loads Baby Gryphon
+M 0     13056     8     13158    loads Baby Gryphon
+M 0     13056     8     13162    loads Baby Gryphon
+M 0     13056     8     13161    loads Baby Gryphon
+M 0     13056     8     13166    loads Baby Gryphon
+M 0     13056     8     13169    loads Baby Gryphon
+M 0     13057     14     13048    loads Halla Scout
+M 0     13057     14     13045    loads Halla Scout
+M 0     13057     14     13044    loads Halla Scout
+M 0     13058     14     13045    loads 2nd Halla Scout
+M 0     13058     14     13044    loads 2nd Halla Scout
+M 0     13058     14     13048    loads 2nd Halla Scout
+M 0     13059     6     13122    loads Servant Chon
+M 0     13059     6     13122    loads Servant Chon
+M 0     13059     6     13124    loads Servant Chon
+M 0     13060     6     13123    loads Servant Dai-chon
+M 0     13060     6     13123    loads Servant Dai-chon
+M 0     13060     6     13122    loads Servant Dai-chon
+M 0     13061     20     13239    loads Narwhale Male
+M 0     13061     20     13214    loads Narwhale Male
+M 0     13061     20     13216    loads Narwhale Male
+M 0     13061     20     13231    loads Narwhale Male
+M 0     13061     20     13219    loads Narwhale Male
+M 0     13061     20     13221    loads Narwhale Male
+M 0     13061     20     13241    loads Narwhale Male
+M 0     13061     20     13222    loads Narwhale Male
+M 0     13061     20     13224    loads Narwhale Male
+M 0     13061     20     13233    loads Narwhale Male
+M 0     13061     20     13227    loads Narwhale Male
+M 0     13061     20     13229    loads Narwhale Male
+M 0     13061     20     13243    loads Narwhale Male
+M 0     13061     20     13235    loads Narwhale Male
+M 0     13061     20     13237    loads Narwhale Male
+M 0     13062     20     13230    loads Narwhale Female
+M 0     13062     20     13215    loads Narwhale Female
+M 0     13062     20     13217    loads Narwhale Female
+M 0     13062     20     13240    loads Narwhale Female
+M 0     13062     20     13218    loads Narwhale Female
+M 0     13062     20     13220    loads Narwhale Female
+M 0     13062     20     13232    loads Narwhale Female
+M 0     13062     20     13223    loads Narwhale Female
+M 0     13062     20     13225    loads Narwhale Female
+M 0     13062     20     13228    loads Narwhale Female
+M 0     13062     20     13242    loads Narwhale Female
+M 0     13062     20     13226    loads Narwhale Female
+M 0     13062     20     13228    loads Narwhale Female
+M 0     13062     20     13234    loads Narwhale Female
+M 0     13062     20     13236    loads Narwhale Female
+M 0     13062     20     13238    loads Narwhale Female
+*
+O 0     13005     8     13124    loads Gold
+S
