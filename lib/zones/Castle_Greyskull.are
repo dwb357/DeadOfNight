@@ -50,6 +50,8 @@ D2
 ~
 0 0 8001
 D5
+You see murky waters far below you.  There's a slight ripple in the water
+as some creature's head briefly breaks the surface.
 ~
 ~
 0 0 8003
@@ -64,10 +66,6 @@ D1
 ~
 ~
 0 0 8011
-D2
-~
-~
-11 0 8001
 D3
 ~
 ~
@@ -81,8 +79,10 @@ marvel at the thickness of the stone walls
 ~
 0 4 0
 D0
+The gate to the castle is carved from a solid piece of wood.  You don't
+recognize this type of wood and it appears to wriggle as you look at it.
 ~
-~
+The Castle Gate~
 7 8002 8005
 D2
 ~
@@ -193,14 +193,14 @@ D3
 0 0 8008
 S
 #8010
-The Bedroom~
+Zifnab's Bedroom~
   You walk into what must be a bedroom.  There's a large fireplace in the
 corner burning fiercely.  In the middle of the room is a large bed.  You
 touch the bed and feel a fabric of the softest material you've ever felt. 
 It looks like some sort of grass, but you've never seen a grass so fine. 
 You notice that there are no mirrors anywhere in the room.  
 ~
-0 0 0
+0 524 0
 D1
 ~
 ~
@@ -774,7 +774,7 @@ Something glides past your legs.
 You barely have time to see a snakelike creature with incredibly large
 teeth.
 ~
-32 524296 -675 A 3
+32864 524296 -675 A 3
 35 -14 -14 35d8+816 4d8+17
 -1 0 0 8
 7 7 0
@@ -983,7 +983,7 @@ G 2 8002 1 8001    ;Give them the gate key
 M 0 8001 2 8004    ;Gate Guard
 E 1 8008 2 16      ;Wield Dragon Axe
 M 0 8000 6 8011    ;Moat Snake
-M 0 8000 6 8013    ;Moat Snake
+M 0 8000 10 8013    ;Moat Snake
 M 0 8000 6 8015    ;Moat Snake
 M 0 8000 6 8017    ;Moat Snake
 M 0 8000 6 8019    ;Moat Snake
@@ -1007,7 +1007,7 @@ E 1 8007 2 16      ;Wield Dragon Sword
 M 0 8005 1 8038    ;Rat
 M 0 8002 1 8006    ;Cook
 M 0 8003 2 8007    ;Servant
-G 0 8004 4 8003    ;Give dried meat to the servant
+G 1 8004 4 8003    ;Give dried meat to the servant
 M 0 8004 2 8005    ;Maid
 O 0 8001 1 8032    ;Tome of magic
 O 0 8004 4 8027    ;Stick of meat
