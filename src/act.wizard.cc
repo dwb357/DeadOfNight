@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/03/31 03:39:08 $
-*  $Revision: 1.64 $
+*  $Date: 1996/04/01 01:16:23 $
+*  $Revision: 1.65 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2926,6 +2926,7 @@ void equip_newbie(struct char_data* ch)
     int start_objs[] = { NEWBIE_BREAD, NEWBIE_BREAD,
 			 NEWBIE_CUP, NEWBIE_CUP,
 			 NEWBIE_HELM, NEWBIE_LANTERN, 
+			 PANGAEA_MAP,
 			 0 };
     int class_objs[MAX_LEVEL_IND + 1][MAX_CLASS_OBJ] = {
 	{ NEWBIE_DAGGER, 0 },					// mage
@@ -3145,64 +3146,93 @@ void do_reroll(struct char_data *ch, char *argument, int cmd)
 }
 
 
+void restore_one(struct char_data* victim, struct char_data* ch)
+{
+    int	i;
+    
+    GET_MANA(victim) = GET_MAX_MANA(victim);
+    GET_HIT(victim) = GET_MAX_HIT(victim);
+    GET_MOVE(victim) = GET_MAX_MOVE(victim);
+
+    update_regens(victim, updateAll);
+	
+    if (IS_PC(victim))
+    {
+	if (!IS_GOD(victim)) 
+	{
+	    if (GET_COND(victim,THIRST) != -1)
+		GET_COND(victim,THIRST) = 24;
+	    if (GET_COND(victim,FULL) != -1)
+		GET_COND(victim,FULL) = 24;
+	} else 
+	{
+	    GET_COND(victim,THIRST) = -1;
+	    GET_COND(victim,FULL) = -1;
+	}
+	    
+	if (GET_TRUST(victim) >= TRUST_CREATOR) 
+	{
+	    for (i = 0; i < MAX_SKILLS; i++) 
+	    {
+		victim->skills[i].learned = 100;
+		victim->skills[i].recognize = TRUE;
+	    }
+		
+	    if (GET_TRUST(victim) >= TRUST_GOD)
+	    {
+		victim->abilities.intel = MAX_STAT;
+		victim->abilities.wis = MAX_STAT;
+		victim->abilities.dex = MAX_STAT;
+		victim->abilities.str = MAX_STAT;
+		victim->abilities.con = MAX_STAT;
+	    }
+	}
+    }
+	
+    update_pos( victim );
+    act("You have been fully healed by $N!",
+	FALSE, victim, 0, ch, TO_CHAR);
+}
+
 void do_restore(struct char_data *ch, char *argument, int cmd)
 {
     struct char_data *victim;
     char buf[MAX_INPUT_LENGTH];
-    int i;
-    
+     
     if (cmd == 0) return;
-    
+     
     only_argument(argument,buf);
-    
+     
     if (!*buf)
-	send_to_char("Who do you wish to restore?\n\r",ch);
-    else if(!(victim = get_char(buf)) || !CAN_SEE(ch, victim))
-	send_to_char("No-one by that name in the world.\n\r",ch);
-    else
+ 	send_to_char("Who do you wish to restore?\n\r",ch);
+    else if(!strcmp(buf, "all"))
     {
-	GET_MANA(victim) = GET_MAX_MANA(victim);
-	GET_HIT(victim) = GET_MAX_HIT(victim);
-	GET_MOVE(victim) = GET_MAX_MOVE(victim);
-
-	update_regens(victim, updateAll);
-	
-	if (IS_PC(victim))
+	EACH_CHARACTER(iter, victim)
 	{
-	    if (!IS_GOD(victim)) {
-		if (GET_COND(victim,THIRST) != -1)
-		    GET_COND(victim,THIRST) = 24;
-		if (GET_COND(victim,FULL) != -1)
-		    GET_COND(victim,FULL) = 24;
-	    } else {
-		GET_COND(victim,THIRST) = -1;
-		GET_COND(victim,FULL) = -1;
-	    }
-	    
-	    if (GET_TRUST(victim) >= TRUST_CREATOR) {
-		for (i = 0; i < MAX_SKILLS; i++) {
-		    victim->skills[i].learned = 100;
-		    victim->skills[i].recognize = TRUE;
-		}
-		
-		if (GET_TRUST(victim) >= TRUST_GOD)
-		{
-		    victim->abilities.intel = MAX_STAT;
-		    victim->abilities.wis = MAX_STAT;
-		    victim->abilities.dex = MAX_STAT;
-		    victim->abilities.str = MAX_STAT;
-		    victim->abilities.con = MAX_STAT;
-		}
-	    }
+	    if(IS_PC(victim))
+		restore_one(victim, ch);
+	}
+	END_AITER(iter);
+    }
+    else if(!strcmp(buf, "room"))
+    {
+	struct room_data*	rp = real_roomp(ch->in_room);
+	
+	if(!rp)
+	{
+	    send_to_char("I haven't a clue where you are.\n\r", ch);
+	    return;
 	}
 	
-	update_pos( victim );
-	send_to_char("Done.\n\r", ch);
-	act("You have been fully healed by $N!",
-	    FALSE, victim, 0, ch, TO_CHAR);
+	for(victim = rp->people ; victim ; victim = victim->next_in_room)
+	    if(IS_PC(victim))
+		restore_one(victim, ch);
     }
+    else if(!(victim = get_char(buf)) || !CAN_SEE(ch, victim))
+ 	send_to_char("No-one by that name in the world.\n\r",ch);
+    else
+	restore_one(victim, ch);
 }
-
 
 void do_noshout(struct char_data *ch, char *argument, int cmd)
 {
