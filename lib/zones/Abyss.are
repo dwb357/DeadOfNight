@@ -2,20 +2,20 @@
 #5500
 demi lich~
 the demi-lich~
-The demi-lich leaps from his throne as you enter the room, his evil eyes fixed dead upon you!
+The demi-lich leaps from his throne, his evil eyes fixed dead upon you!
 ~
 The demi-lich is, perhaps, the single most powerful undead creature known
-to exist.  Greatly resembling a wight or mummy, and being gaunt and
-skeletal in form. It is, nevertheless a being of foreboding might.  Its
-eye sockets are black and empty, save for the fierce pinpoints of light
-which serve as eyes.  An aura of cold and darkness radiates from it,
-which makes it an ominous and fearsome sight.  Despite the wasted, rotten
-flesh it is garbed in the rich clothes of nobility.
+to exist.  Greatly resembling a wight or mummy, it is gaunt and skeletal
+in form. It is, nevertheless, a being of foreboding might.  Its eye
+sockets are black and empty, save for the fierce pinpoints of light which
+serve as eyes.  An aura of cold and darkness radiates from it, which
+makes it an ominous and fearsome sight.  Despite the wasted, rotten flesh
+it is garbed in the rich clothes of nobility.
 ~
 32803 136 -1000 A 4
 50 -20 -20 50d8+1721 5d8+28
 -1 10000 500000 25
-8 8 1
+-1 -1 1
 P
 generic_mage
 S
@@ -31,12 +31,12 @@ Keftab, the ancient one stands here, calmly searching ceaselessly.
 ~
 A writhing, quivering mass of horrific, unspeakable flesh-like material,
 this ancient one stares coldly about through its many multifaceted eyes.
-Vicious, vile smelling liquid seeps through its flesh in many places,
-originating from the ghastly, crater like pores which pepper his body.
-Disgustingly, large portions of its flesh seem to bubble with an alien
+Vicious, vile-smelling liquid seeps through its flesh in many places,
+originating from the ghastly, crater-like pores which pepper its body.
+Disgustingly large portions of its flesh seem to bubble with an alien
 life of their own.  The surface of its body, where not oozing, is covered
 with mottled, grey, mossy protrusions, like some strange malignant
-blemishes.  It emits low, guttural mewling from its fanged, quivering
+blemishes.  It emits a low, guttural mewling from its fanged, quivering
 orifice.
 ~
 65 0 -1000 A 4
@@ -56,9 +56,9 @@ death crimson~
 a crimson death~
 A crimson death materializes from a dense patch of red mist.
 ~
-Its skeletal form is garbed in a robe of crimson, the blood of its many
+Its skeletal form is garbed in a robe of crimson - the blood of its many
 victims stain the robe.  Its skeletal figure resembles that of the angel
-of death.  Its eyes glow with a furious fire to kill.
+of death.  Its eyes glow with a furious desire to kill.
 ~
 34 0 -1000 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -77,8 +77,8 @@ mist daemon~
 a mist daemon~
 A mist daemon stands here, in a cloud of grey mist.
 ~
-A large demon like creature hovers above you, in a cloud of grey mist.
-Its winged form stares down at you in utter hatred.
+A large demon like creature hovers above you in a cloud of grey mist. Its
+winged form stares down at you in utter hatred.
 ~
 34 0 -1000 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -95,8 +95,8 @@ black slayer~
 a black slayer~
 A huge, shadowy figure materializes from the shadows around you.
 ~
-The black slayer is a shadowy figure, about 7 feet in height.  Garbed in
-a heavy, black cloak, in his right hand, he wields a wicked dagger.
+The black slayer is a shadowy figure, about seven feet in height.  Garbed
+in a heavy, black cloak, in his right hand he wields a wicked dagger.
 ~
 39 1048576 -1000 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -132,8 +132,9 @@ storm giant~
 a storm giant~
 A storm giant stands here, angered by your presence.
 ~
-This huge creature is approximately 8 feet tall.  He grasps a huge bolt
-of lightning it his right hand...  He doesn't look happy to see you.
+This huge creature is approximately eight feet tall.  He grasps a huge
+bolt of lightning it his right hand... and he doesn't look happy to see
+you.
 ~
 34 0 -1000 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -154,9 +155,9 @@ white gold manticore~
 a white gold manticore~
 A statuesque manticore stands here, crafted entirely of white gold.
 ~
-The statue is beautifully crafted, the whole statue is formed entirely of
+The statue is beautifully crafted, the whole thing formed entirely of
 white gold.  Its eyes seem to watch your every move... they almost appear
-is if they were alive.
+as if they were alive.
 ~
 34 0 0 A 1
 20 1 1 20d8+241 2d8+11
@@ -173,8 +174,7 @@ flaming efreet~
 an efreet~
 A huge flaming figure stands here, with a glint of evil in his eyes.
 ~
-The creature is formed entirely of flames.  The creature gives off an
-intense heat.
+The creature is formed entirely of flames and gives off an intense heat.
 ~
 32806 134217728 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -193,7 +193,7 @@ hydra~
 the hydra~
 A huge eight headed hydra is sleeping here.
 ~
-The huge, scaled creature has eight heads... each capable of breathing a
+The huge, scaled creature has eight heads - each capable of breathing a
 dangerous stream of fire.
 ~
 4194339 0 -1000 A 2
@@ -213,7 +213,7 @@ kraken~
 the kraken~
 A large squid-like creature erupts from the waters beneath you!
 ~
-This large creature is a close relative of the squid but a much larger
+This large creature is a close relative of the squid but of much larger
 size.  Its huge tentacles grasp something... though you can not make out
 what the object is.
 ~
@@ -250,16 +250,16 @@ F
 #5512
 githyanki~
 a githyanki~
-A disgusting creature of ethereal nature stands here, its body completely wrapped in bandages.
+A disgusting ethereal creature stands here, its body wrapped in bandages.
 ~
 This man sized creature has bandages wrapped all about its body.  Its
-eyes glow with a brilliant red fire, in its right hand he grasps a an
+eyes glow with a brilliant red fire and in its right hand it grasps an
 extremely sharp blade of magical nature.
 ~
 96 0 -1000 A 1
 20 1 1 20d8+241 2d8+11
 -1 4000 55000 47
-8 8 1
+-1 -1 1
 S
 
 ~
@@ -269,15 +269,15 @@ F
 #5513
 kalas~
 kalas~
-Kalas, the guardian and knight of the castle stands here preparing himself for battle.
+Kalas, the guardian of the castle, stands preparing himself for battle.
 ~
-He is a large, muscular man of undead nature.  He is clad in rather
+He is a large, muscular man of undead nature.  He is clad in a rather
 magical looking suit of armor, his sword burning fiercely.
 ~
 35 33554560 -1000 A 4
 45 -20 -20 45d8+1383 5d8+23
 -1 9000 330000 25
-8 8 1
+-1 -1 1
 P
 generic_warrior
 S
@@ -292,8 +292,8 @@ the death knight~
 The death knight stands here, preparing to do you in.
 ~
 This creature is the result of a powerful mage animating the dead remains
-of a once mighty warrior.  Its eyes are fixed coldly upon you,
-unsheathing its sword, he charges for battle.
+of a once mighty warrior.  Its eyes are fixed coldly upon you;
+unsheathing its sword, it charges for battle.
 ~
 35 0 -1000 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -312,7 +312,7 @@ shadow daemon~
 a shadow daemon~
 A shadowy figure stands here, looking you over with greed.
 ~
-This creature has almost no form, it looks like some sort of shadow with
+This creature has almost no form - it looks like some sort of shadow with
 wings.
 ~
 96 0 -1000 A 1
@@ -330,8 +330,8 @@ gatekeeper gate keeper~
 the gatekeeper~
 A huge warrior stands here guarding the portal beyond.
 ~
-He is a huge man, his strong, muscular body stands about 8 feet tall.  He
-guards the portal beyond him angrily.
+He is a huge man; his strong, muscular body stands about eight feet tall. 
+He guards the portal beyond him angrily.
 ~
 35 0 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -377,7 +377,7 @@ F
 #5500
 bag~
 a bag~
-A small bag.
+A small bag lies on the floor.
 ~
 ~
 15 0 16385 0
@@ -430,7 +430,7 @@ L
 42
 #5504
 rune covered belt~
-a Rune Covered Belt~
+a rune covered belt~
 An ornate looking belt lies here.
 ~
 ~
@@ -470,7 +470,7 @@ A
 #5507
 silver shield~
 a silver shield~
-A Sturdy looking shield of silver rests against a nearby wall.
+A sturdy looking shield of silver rests against a nearby wall.
 ~
 ~
 9 33554432 513 73
@@ -483,7 +483,7 @@ L
 #5508
 black silver cloak~
 a black and silver cloak~
-A Black and silver Cloak lies crumpled in a corner.
+A black and silver cloak lies crumpled in a corner.
 ~
 ~
 9 33554560 5 0
@@ -646,7 +646,7 @@ L
 #5519
 jewelled dagger~
 a jewelled dagger~
-A small dagger, encrusted with jewels lies here.
+A small dagger, encrusted with jewels, lies here.
 ~
 ~
 5 33554496 24577 67109012
@@ -659,7 +659,7 @@ L
 #5520
 small medallion~
 a small medallion~
-A small medallion lies here among the dirt.
+A small medallion lies here among the debris.
 ~
 ~
 9 33554432 5 0
@@ -728,10 +728,6 @@ A small rune covered key lies here in the dirt.
 18 0 16385 0
 5525 0 0 0
 1 0 -1
-E
-runed key~
-You see nothing special.
-~
 #5526
 runed key~
 a runed key~
@@ -741,10 +737,6 @@ A small runed key lies here in the dirt.
 18 0 16385 0
 5526 0 0 0
 1 0 -1
-E
-runed key~
-You see nothing special.
-~
 #5527
 runed key~
 a runed key~
@@ -754,10 +746,6 @@ A rune covered key lies here in the dirt.
 18 0 16385 0
 5527 0 0 0
 1 0 -1
-E
-runed key~
-You see nothing special.
-~
 #ROOMS
 #5500
 Gateway to the Abyss~
@@ -780,7 +768,7 @@ S
 Into the Dark~
   Here, the feeling of heat starts to engulf your soul.  The intensity is
 almost unbearable.  The walls around you have a glow of faint red. 
-Thoughts of turning back start creeping into your mind.  But, you feel a
+Thoughts of turning back start creeping into your mind, but you feel a
 strange force pulling you... pulling you deeper and deeper into the pits
 of hell!
 ~
@@ -797,9 +785,9 @@ S
 #5502
 Cavern of Lost Souls~
   You wander into a dimly lit, cavernous room.  You are overpowered by a
-strong sense of death, here.  The darkness seems to come alive at your
-presence.  Visions of gruesome death, dance before your eyes... so
-real... as if they were alive...  The souls of evil, banished from their
+strong sense of death.  The darkness seems to come alive at your
+presence.  Visions of gruesome death dance before your eyes... so real...
+as if they were alive...  The souls of evil, banished from their
 bodies... trapped here, seeking revenge...  You feel your body being
 ravaged by the souls of adventurers long past.
 ~
@@ -815,7 +803,7 @@ D2
 S
 #5503
 Into the Caverns~
-  From here, caverns branch off in all directions.  You here waves coming
+  From here, caverns branch off in all directions.  You hear waves coming
 from a cavern to the east, while to the west the cavern has been
 enveloped in a glowing mist.
 ~
@@ -840,8 +828,8 @@ S
 #5504
 Damp Cavern~
   Here you find yourself in a large, cavernous passageway.  The walls and
-floor of the cave are rather damp, and a musty smell feels the air. A
-familiar crashing sound continues to come from beyond the east
+floor of the cave are rather damp, and a musty smell fills the air.  A
+familiar crashing sound continues to come from beyond the eastern
 passageway.
 ~
 77 1 3
@@ -852,10 +840,9 @@ D1
 S
 #5505
 Misty Cavern~
-  As you enter the cavern you are surrounded by a strange mist filling
-the cavern.  You are overpowered by the feeling of death and despair.
-Through the mist you can just barely make out what looks like a door to
-the west.
+  As you enter the cavern you are surrounded by a strange mist.  You are
+overpowered by the feeling of death and despair.  Through the mist you
+can just barely make out what looks like a door to the west.
 ~
 77 1 3
 D3
@@ -866,8 +853,8 @@ S
 #5506
 On the Ocean of Despair~
   As you go farther and farther out onto the sea you lose sight of all
-land.  You faintly hear cries for help and you cringe as you discover
-that the cries are from the Lost Souls pleading for your help.
+land.  You faintly hear voices and you cringe as you discover that the
+cries are from lost souls, pleading for your help.
 ~
 77 0 2
 D0
@@ -890,11 +877,10 @@ S
 #5507
 The Gate~
   As you enter this room, your eyes become fixed upon a large black
-object, in the center of the room.  After careful observation, you find
-that it resembles some sort of window.  The sounds you have been hearing
-appear to be coming from inside you start to recall the crashing sounds
-of the waves... and suddenly you realize you have stumbled upon there
-source.
+object in the very center.  After careful observation, you find that it
+resembles some sort of window.  The sounds you have been hearing appear
+to be coming from inside.  You start to recall the crashing sounds of the
+waves... and suddenly you realize you have stumbled upon the source.
 ~
 77 1 3
 D0
@@ -905,9 +891,9 @@ S
 #5508
 Realm of the Dead~
   This room appears to be a room of great riches.  A large chest sits at
-the back of the room, you notice a pair of eyes staring at you from a
-dark corner of the room.  You are suddenly overcome by an overwhelming
-feeling of uneasiness.
+the back of the room and you notice a pair of eyes staring at you from a
+dark corner.  You are suddenly overcome by an overwhelming feeling of
+uneasiness.
 ~
 77 1 3
 D0
@@ -937,9 +923,10 @@ D0
 S
 #5510
 Ocean Shore~
-  Here, though you are underground (or so you believe) there seems to be
-a sky of some sort, it is dark, and above you are black, constantly
-moving clouds, as black as the waves of the ocean which flows before you.
+  Here, though you are underground (or so you believe), there seems to be
+a sky of some sort.  It is dark, and above you are black, constantly
+moving clouds - as black as the waves of the ocean which flows before
+you.
 ~
 77 0 3
 D0
@@ -986,7 +973,7 @@ D3
 S
 #5512
 On the Ocean of Despair~
-  As you go farther and farther out into the see you lose sight of all
+  As you go farther and farther out into the sea you lose sight of all
 land.  The thing that was back toward the shore appears to be following
 you.  You begin to wonder what lies ahead.
 ~
@@ -1010,15 +997,17 @@ D3
 S
 #5513
 On the Ocean of Despair~
-  After you have been on the ocean for what seems like days... you notice
-what may be land to the north, at last land!
+  After you have been on the ocean for what seems like days you notice
+what may be land to the north - at last, land!
 ~
 77 0 3
 D0
+
 ~
 ~
 0 -1 5514
 D1
+
 ~
 ~
 0 -1 5506
@@ -1034,8 +1023,8 @@ S
 #5514
 Ocean Shore~
   The shore is covered with the dead remains of many strange creatures.
-Bones line the shore, hundreds of them, every wave seems to bring more of
-the eerie, decayed debris.
+Bones line the shore, hundreds of them, and every wave seems to bring
+more of the eerie, decayed debris.
 ~
 77 0 0
 D1
@@ -1053,9 +1042,9 @@ D3
 S
 #5515
 A Wooded Path~
-  As you enter these woods you feel an ever growing sense of evil.  The
+  As you enter these woods you feel an ever-growing sense of evil.  The
 trees are twisted and bent, and you notice many plants that have long
-since died, there is a small path branching off to east.
+since died.  There is a small path branching off to east.
 ~
 77 0 0
 D1
@@ -1070,9 +1059,9 @@ S
 #5516
 A Small Path in the Twisted Forest~
   This faint path appears to have been neglected.  You get the feeling
-that this path has not been treaded upon for quite some time.  As you
-continue down the path a large, twisted tree blocks the northern path.
-After taking a closer look you are able to make out what appears to be a
+that this path has not been trod upon for quite some time.  As you
+continue down the path a large, twisted tree blocks passage to the north.
+After taking a closer look, you are able to make out what appears to be a
 flat clear land to the south.
 ~
 77 0 0
@@ -1087,10 +1076,9 @@ D3
 S
 #5517
 The Abyssial Plains~
-  Here the land is free of all trees.  You actually see some plant life
-here.  The plains are vast, and endless as far as the eye can see.
-Besides the woods from which you have just come there is nothing but flat
-land as far as the eye can see.
+  Here the land is free of all trees - you actually see some plant life! 
+The plains are vast, and endless as far as the eye can see.  Besides the
+woods from which you have just come, there is nothing but flat land.
 ~
 77 0 0
 D0
@@ -1126,7 +1114,7 @@ S
 Along a Well Worn Path~
   As you come closer to the trail, you realize that it has not been worn
 at all, but has been burned into the very ground on which you stand.
-Whatever made this trail could not be far ahead, for the trail is still
+Whatever made this trail must not be far ahead, for the trail is still
 smoldering.
 ~
 77 0 0
@@ -1155,9 +1143,9 @@ D3
 0 -1 5521
 S
 #5521
-The Smouldering Trail~
-  Looking around you notice that you are no longer is sight of the forest
-from which you came.  The trail continues to smolder at your feet.
+The Smoldering Trail~
+  Looking around you notice that you are no longer in sight of anything
+recognizeable.  The trail continues to smolder at your feet.
 ~
 77 0 0
 D1
@@ -1170,10 +1158,9 @@ D3
 0 -1 5522
 S
 #5522
-The Smouldering Trail~
+The Smoldering Trail~
   The sky seems to get darker and darker with every step.  You start to
-wonder why you are hunting the creature which lies at the end of this
-flaming trail.
+wonder why you are walking along this flaming trail.
 ~
 77 0 0
 D1
@@ -1186,8 +1173,8 @@ D3
 0 -1 5523
 S
 #5523
-The Smouldering Trail~
-  It continues to grow darker, the only thing you can see are the flames
+The Smoldering Trail~
+  It continues to grow darker - the only thing you can see are the flames
 lighting your way along the trail on which you now walk.
 ~
 77 0 0
@@ -1201,10 +1188,9 @@ D3
 0 -1 5524
 S
 #5524
-The Smouldering Trail~
+The Smoldering Trail~
   You must be nearing the end of the trail, for here the heat gets more
-intense.  Flames are all about the trail, you must be nearing your quarry
-also.
+intense.  Flames are all about the trail.
 ~
 77 0 0
 D1
@@ -1217,10 +1203,10 @@ D3
 0 -1 5525
 S
 #5525
-The Smouldering Trail~
-  Just ahead you see the end of the trail, the very end appears to be
-burning heavily.  You can make out anything else ahead for the flames are
-too bright.
+The Smoldering Trail~
+  Just ahead you see the end of the trail, which appears to be burning
+heavily.  You can't make out anything else ahead, for the flames are too
+bright.
 ~
 77 2112 0
 D1
@@ -1235,9 +1221,9 @@ S
 #5526
 The Flaming Gates~
   As you approach the flames you realize it was not the trail itself that
-was burning so brightly ahead.  Suddenly you stand face to face with a
-huge, flaming efreet!  You cringe in terror as you see two large gates
-that seem to glowing with a faint aura of red.
+was burning so brightly.  Suddenly you stand face to face with a huge,
+flaming efreet!  You cringe in terror as you see two large gates that
+seem to glowing with a faint aura of red.
 ~
 77 4 0
 D0
@@ -1252,8 +1238,8 @@ S
 #5527
 Inside the Flaming Gates~
   As you open the huge gates and step inside, you notice a large
-courtyard just to the north of you.  On the far side of the courtyard you
-can just barely make out what appears to be a large castle of some sort.
+courtyard just to the north.  On the far side of the courtyard you can
+just barely make out what appears to be a large castle of some sort.
 ~
 77 2624 0
 D0
@@ -1267,7 +1253,7 @@ D2
 S
 #5528
 The Castle Courtyard~
-  Strange, the courtyard is very quiet, nothing appears to be around. 
+  Strange - the courtyard is very quiet.  Nothing appears to be around. 
 Off to the west you notice a small structure.  Closer to the castle, you
 can now make out some sort of statues on each side of the entrance.
 ~
@@ -1287,9 +1273,9 @@ D3
 S
 #5529
 Western End of the Courtyard~
-  Upon nearing the building you notice that it looks rather ruined, you
-hear a strange sound come from within.  You find here, what appears to be
-the remains of some sort of creature, bones are strewn all about the
+  Upon nearing the building you notice that it looks rather ruined and
+you hear a strange sound come from within.  You find here what appears to
+be the remains of some sort of creature - bones are strewn all about the
 ground.
 ~
 77 576 0
@@ -1298,20 +1284,20 @@ D1
 ~
 0 -1 5528
 D3
+
 ~
 door ruined~
 1 5524 5530
 S
 #5530
 Inside a Small Stone Building~
-  As you enter the room you see several weapons hung upon the walls, just
-as you start to take some of the weaponry you notice that is has long
-since rusted and is of no use to you.  At the far end of the room you
-notice a small table, a closer look reveals the remains of what may have
-been a knight.  The corpse, resting in a chair just behind the table
-appears to be grasping something.  Moving closer to the corpse you notice
-a sword held tightly in the clutch on the skeletal figure, looking at the
-sword you realize it is unlike the rest of the decayed weaponry...  The
+  As you enter the room you see several weapons hung upon the walls, all
+of which have long since rusted and are of no use to you.  At the far end
+of the room you notice a small table; a closer look reveals the remains
+of what may have been a knight.  The corpse, resting in a chair just
+behind the table, appears to be grasping something.  Moving closer to the
+corpse you notice a sword held tightly in its clutch.  Looking at the
+sword you realize it is unlike the rest of the decayed weaponry... the
 blade appears to be razor sharp, and the metal untarnished.
 ~
 77 576 0
@@ -1326,7 +1312,7 @@ D5
 S
 #5531
 A Small Hill~
-  As you climb the hill you notice something at the top, however it is
+  As you climb the hill you notice something at the top - however it is
 too dark to make out exactly what the shape is.
 ~
 77 0 0
@@ -1342,8 +1328,8 @@ S
 #5532
 Entrance to a Small Building~
   As you come to the top of the hill, you can see that that the shape you
-seen from below was a small building.  The building appears empty, for
-the door lies open, revealing a stair well within.
+saw from below was a small building.  The building appears empty, for the
+door lies open, revealing a stair well within.
 ~
 77 0 0
 D3
@@ -1356,10 +1342,9 @@ D5
 0 -1 5531
 S
 #5533
-Top of the Stair Well~
-  You step inside the building to find that you were correct, you find
-nothing within the small room.  There is a stair well descending downward
-into the darkness below.
+Top of the Stairwell~
+  You step inside the building to find nothing within the small room. 
+There is a stairwell descending downward into the darkness below.
 ~
 77 0 0
 D1
@@ -1372,10 +1357,10 @@ D5
 0 -1 5534
 S
 #5534
-The Stair Well~
+The Stairwell~
   You set foot down the descending passage.  The stairs are made of stone
 and appear to be quite solid.  There is a strong stench coming from
-below, you begin to feel sick as you continue to descend the stairs.
+below, and you begin to feel sick as you continue to descend.
 ~
 77 0 0
 D4
@@ -1390,9 +1375,9 @@ S
 #5535
 A Large Room~
   Upon entering, you discover that this may have been once been a small
-crypt of some sort.  What looks to be the remains of several
-adventures... perhaps a large party...  You wonder what could have done
-away with them.  A strange feeling comes over you, you sense you are not
+crypt of some sort.  You see what looks to be the remains of several
+adventures, perhaps a large party... you wonder what could have done away
+with them.  A strange feeling comes over you, you sense you are not
 alone.
 ~
 77 576 0
@@ -1408,9 +1393,9 @@ S
 #5536
 The Central Courtyard~
   As you come to the center of the courtyard, you notice a large
-fountain... it looks very old and weathered, but a constant stream of
-clear liquid continues to flow from a small statue in the center of the
-fountain.  The castle drawbridge lies just to the north of you.
+fountain.  It looks very old and weathered, but a constant stream of
+clear liquid continues to flow from a small statue in its center.  The
+castle drawbridge lies just to the north of you.
 ~
 77 576 0
 D0
@@ -1445,31 +1430,27 @@ D5
 0 -1 5538
 S
 #5538
-In The Bottomless Pit~
-  As you begin to climb down the side of the pit, you begin to lose your
+In the Bottomless Pit~
+  As you begin to climb down the side of the pit, you start to lose your
 footing.  Desperately you try to regain any hold you can, but
-unfortunately you can not find any and you begin to fall!  After several
+unfortunately you cannot find any and you begin to fall!  After several
 minutes, you begin to wonder if there is any end to this seemingly
 bottomless pit into which you have fallen.  You wish you could fly but
-your equipment is so heavy and gravity is bringing you down too fast!
-Just as you wonder how to get out of this and decide that there must be
+your equipment is so heavy and gravity is bringing you down too fast! 
+You wonder how to get out of this.  Just as you decide that there must be
 no end and that you will fall eternally, you notice a bed of very large
-steel spikes fast approaching you.  Alas there is no escape.  You cry out
+steel spikes fast approaching you.  Alas there is no escape!  You cry out
 in agony as the spikes pierce your flesh!
 ~
 77 576 1
-D4
-~
-~
-0 -1 5537
 S
 #5539
 Inside the Entrance to the Castle~
-  As you step inside the castle, you are overpowered by the darkness, the
-shadows seem to come alive at your presence.  The whole castle is pitch
-black, as your light cuts through the darkness you notice a large banner
-hanging upon the wall.  There are exits in nearly every direction, to the
-north a large staircase ascends upwards into the darkness.
+  As you step inside the castle, you are overpowered by the darkness -
+the shadows seem to come alive at your presence.  The whole castle is
+pitch black.  As you peer through the darkness you notice a large banner
+hanging upon the wall.  There are exits in nearly every direction and to
+the north a large staircase ascends into the darkness.
 ~
 77 576 0
 D0
@@ -1489,8 +1470,7 @@ S
 At the Base of the Spiral Staircase~
   As you come to the base of the staircase, you hear a faint roaring
 sound from somewhere above you.  The staircase is old, but still looks
-quite sturdy.  Strange symbols are engraved into the railings of the
-staircase.
+quite sturdy.  Strange symbols are engraved into its railings.
 ~
 77 576 0
 D2
@@ -1505,9 +1485,9 @@ S
 #5541
 On the Spiral Staircase~
   As you begin to climb the staircase, you start to hear strange noises
-from further up.  The stairs creak as you set foot upon them, you see the
-outline of something up ahead.  Your light just barely penetrates the
-darkness, you can only see about three feet in any direction.
+from further up.  The stairs creak as you set foot upon them.  You see
+the outline of something up ahead.  The darkness is so intense you can
+only see about three feet in any direction.
 ~
 77 576 0
 D4
@@ -1521,11 +1501,11 @@ D5
 S
 #5542
 On the Spiral Staircase~
-  You approach the figure... you hear a loud roar and the darkness is lit
+  You approach a figure... you hear a loud roar, and the darkness is lit
 by a stream of fire coming from some kind of three-headed beast.  The
-creature is winged, neither of the three heads appear to be of the same
-species.  Worn around the central neck of the creature is an amulet of
-some kind.
+creature is winged, and neither of the three heads appear to be of the
+same species.  Worn around the central neck of the creature is an amulet
+of some kind.
 ~
 77 576 0
 D4
@@ -1539,8 +1519,8 @@ D5
 S
 #5543
 The Top of the Spiral Staircase~
-  You find the top floor of the castle is much cleaner than the previous
-level.  The floor is richly carpeted, several pictures line the walls.
+  You find the top level of the castle is much cleaner than the previous
+one.  The floor is richly carpeted, and several pictures line the walls. 
 The figure in the paintings is a skeletal, and dressed in a richly
 tailored robe.
 ~
@@ -1556,7 +1536,7 @@ D5
 S
 #5544
 A Corridor~
-  You step into a rather long hallway, there appears to be a door or two
+  You step into a rather long hallway; there appears to be a door or two
 further down the hall.  There seems to be a strange glow at the southern
 end of the hall.
 ~
@@ -1571,12 +1551,12 @@ D3
 0 -1 5543
 S
 #5545
-Southern End of Corridor~
-  At this end of the hall, you come to a huge door, made entirely of gold
+Southern End of the Corridor~
+  At this end of the hall, you come to a huge door made entirely of gold
 and silver.  A small keyhole is set into the left side of the door.  The
-air seems to crackle with magical energy, the door resists all of your
+air seems to crackle with magical energy and the door resists all of your
 attempts to enter without the proper key.  As you reach out to touch the
-door, you feel a sharp pain run through your body, thoughts of death and
+door, you feel a sharp pain run through your body - thoughts of death and
 great evil race through your mind.  You hear an evil laugh from beyond
 the door.
 ~
@@ -1594,14 +1574,14 @@ S
 Castle Throne Room~
   As you enter the room you notice several symbols and markings of unholy
 nature.  The room is light enough to see, but rather dim.  A huge
-pentacle is inscribed upon the floor, the feeling of evil magic is in the
+pentacle is inscribed upon the floor; the feeling of evil magic is in the
 air.  At the far back of the room, you see a brilliant throne of crystal,
-strange runes of gold are set into the throne.  Your heart stops for a
-moment as you notice the decayed, skeletal form of a lich seated in the
-throne, the red glow of its eyes fixed dead upon you.  With a quick
-motion of its hand, the door from which you entered, magically forms into
-a stone wall. the only exit is an ornate door set into the wall behind
-the throne of the lich!  An evil laugh echoes through the air.
+into which strange runes of gold are set.  Your heart stops for a moment
+as you notice the decayed, skeletal form of a lich seated in the throne,
+the red glow of its eyes fixed dead upon you.  With a quick motion of its
+hand, the door from which you entered magically forms into a stone wall.
+The only exit is an ornate door set into the wall behind the throne of
+the lich!  An evil laugh echoes through the air.
 ~
 77 2624 3
 D2
@@ -1611,10 +1591,10 @@ door~
 S
 #5547
 The Vault~
-  You now stand within the lich's treasure vault, a huge treasure lies in
-the center of the room.  The room is decorated with many marble columns,
-in the far corner you can make out a shimmering portal... through which
-you can see a path along a vast mountain range. 
+  You now stand within the lich's treasure vault; a huge treasure lies in
+the center of the room.  The room is decorated with many marble columns
+and in the far corner you can make out a shimmering portal.  Through the
+portal you can see a path along a vast mountain range. 
 ~
 77 580 0
 D0
@@ -1625,9 +1605,9 @@ S
 #5548
 The Grand Hallway~
   You stand just to the east of the castle entrance.  Many statues of
-gargoyles and other strange creatures line each side of the hall a little
-farther down the hall, you can make our a huge set of double doors, you
-hear a strange sound to the east. 
+gargoyles and other strange creatures line each side of the hall.  A
+little farther down the hall, you can make our a huge set of double
+doors.  You hear a strange sound to the east. 
 ~
 77 576 0
 D1
@@ -1641,12 +1621,12 @@ D3
 S
 #5549
 The Grand Hallway~
-  This part of the hall is lined with the same sort of statues.  The
-statues in the part of the hall to the east look a little more life
-like... they almost look real.  A large statue of a wizard of some sort
-stands at one side of the room, the statue is not like the others, it
-seems to be newly made.  No dust or cracks are visible on the statue, it
-almost appears as if it were staring directly at you! 
+  This part of the hall is lined with some sort of statues.  The statues
+in the part of the hall to the east look a little more life like... they
+almost look real.  A large statue of a wizard of some sort stands at one
+side of the room.  Unlike the others, it seems to be newly made.  No dust
+or cracks are visible on the statue, and it almost appears as if it were
+staring directly at you! 
 ~
 77 576 0
 D1
@@ -1660,7 +1640,7 @@ D3
 S
 #5550
 End of the Grand Hallway~
-  A huge set of doors are set into the wall to the east, the doors are
+  A huge set of doors are set into the wall to the east; the doors are
 bound of iron and are very sturdy.  The statues in this end of the hall
 look as though they are watching you!  As you reach for the doors the
 statues suddenly spring to life and attack! 
@@ -1677,11 +1657,10 @@ D3
 S
 #5551
 A Large Room~
-  This rooms appears to be the room where the owner of the castle comes
-to dine.  A large feast is inscribed out upon a table in the center of
-the room, a voice echoes through the room 'I have been expecting you' the
-voice says.  You look all about the room for the speaker, but fail to
-find one. 
+  This room appears to be where the owner of the castle comes to dine.  A
+large feast is laid out upon a table in the center of the room.  A voice
+echoes, 'I have been expecting you.'  You look all about the room for the
+speaker, but fail to find one. 
 ~
 77 576 0
 D1
@@ -1695,7 +1674,7 @@ double door~
 S
 #5552
 The Castle Pantry~
-  Shelves line the walls, many different goods lay in piles on top of
+  Shelves line the walls; many different goods lay in piles on top of
 them.  The floors are covered with the remains of broken shelves and
 other various items which were once stored on them.  There are exits to
 the west and south. 
@@ -1712,9 +1691,9 @@ D3
 S
 #5553
 The Castle Store Room~
-  The room is dark and very damp, dust covers the goods stored here.
-There are many boxes and crates here, however most are empty, but you
-manage to find an old bag with a few remaining goods stored inside. 
+  The room is dark and very damp; dust covers the goods stored here.
+There are many boxes and crates.  Most are empty, but you manage to find
+an old bag with a few remaining goods stored inside. 
 ~
 77 576 0
 D0
@@ -1730,7 +1709,7 @@ S
 Castle Barracks~
   Upon entering this room, you see several figures laying all about the
 room.  Suddenly you realize you have entered the guards barracks!  Just
-as you are about to leave the figures begin to move, angry that you have
+as you are about to leave the figures begin to move.  Angry that you have
 awakened them, they charge you! 
 ~
 77 576 0
@@ -1745,7 +1724,7 @@ door~
 S
 #5555
 Guest Room~
-  This room is richly decorated, may fine tapestries line the walls.  A
+  This room is richly decorated; many fine tapestries line the walls.  A
 large bed lies in the southwest corner of the room.  There are also many
 chests in the room, but you look through them and find nothing of value.
 There is a large metal door to the east. 
@@ -1762,9 +1741,9 @@ metal large door~
 S
 #5556
 Base of the Tower~
-  This room appears to be the base of a large watch tower, stairs ascend
-upward towards the top of the tower...  Several strange runes are etched
-into each stair, the feeling of evil is strong in the air.  You hear
+  This room appears to be the base of a large watch tower; stairs ascend
+upward towards the top of the tower.  Several strange runes are etched
+into each stair - the feeling of evil is strong in the air.  You hear
 footsteps behind you as the door suddenly slams shut!  The only exits,
 now that the door has been sealed, are a set of stairs going up to the
 top of the tower and a set of stairs going downward into the darkness. 
@@ -1782,7 +1761,7 @@ S
 #5557
 The Tower Staircase~
   As you climb the staircase, you feel the presence of something watching
-you.  You feel a slight draft, there must be an opening somewhere up the
+you.  You feel a slight draft - there must be an opening somewhere up the
 tower.  You hear the movement of something above you. 
 ~
 77 576 0
@@ -1802,8 +1781,8 @@ S
 #5558
 The Tower Staircase~
   You have entered a small room near the top of the tower.  Stairs
-continue upward to the top of the tower, the room is deathly quiet, you
-wander what could have made the strange sounds which you heard from
+continue upward to the top of the tower.  The room is deathly quiet; you
+wonder what could have made the strange sounds which you heard from
 below. 
 ~
 77 576 0
@@ -1829,11 +1808,11 @@ D5
 0 -1 5558
 S
 #5560
-In The Light~
-  You are wandering through a very bright light, it blinds you and forces
+In the Light~
+  You are wandering through a very bright light; it blinds you and forces
 you to keep your eyes shut.  You feel heat all around you and you break
 out with beads of sweat.  You feel a little disoriented as you seem to
-free-fall you feel the air rushing up your nostrils.  You awake to find
+free-fall - you feel the air rushing up your nostrils.  You awake to find
 you are once again safe at home. 
 ~
 77 580 -1 30 3815 1 0
@@ -1841,8 +1820,8 @@ S
 #5561
 Dungeon Entrance~
   You are at the entrance to a peculiar looking dungeon.  You feel very
-frightened but not too sure why.  The stench wafts from below and turns
-your stomach inside out. 
+frightened but are not too sure why.  The stench wafts from below and
+turns your stomach inside out. 
 ~
 77 576 0
 D4
@@ -1857,10 +1836,10 @@ S
 #5562
 Castle Dungeon~
   You are in the legendary Abyssial dungeon, no one has ever entered
-here and lived to tell about it.  The Elders always speak of the horrors
-unleashed under these depths by the gods for the punishment of there
-souls.  You notice that most of the dungeon is barred by the Gods, yet
-you see a small passage leading into darkness. 
+here and lived to tell about it.  The elders always speak of the horrors
+unleashed under these depths by the gods, for the punishment of those who
+have displeased them.  You notice that most of the dungeon is barred by
+the gods, yet you see a small passage leading into darkness. 
 ~
 77 576 0
 D3
@@ -1875,7 +1854,7 @@ S
 #5563
 Lost in the Mountains~
   Numerous craggy mountains surround you.  Twisted, deadened trees stare
-at you from all around.  A neglected path, at your feet.  You get an
+at you from all around.  A neglected path winds at your feet.  You get an
 uneasy feeling of deja-vu. 
 ~
 77 0 0
@@ -1890,9 +1869,10 @@ D1
 S
 #5564
 The Central Chamber~
-  You are in a large chamber, from the looks of the room, it appears that
-this is the place where the prisoners are killed.  A large pit lies in
-the center of the room, huge flames erupt upwards from its fiery depths. 
+  You are in a large chamber - from the looks of the room, it appears
+that this is the place where the prisoners are killed.  A large pit lies
+in the center of the room and huge flames erupt upwards from its fiery
+depths. 
 ~
 77 2048 0
 D4
@@ -1955,7 +1935,7 @@ S
 #5568
 The Sanctuary~
   As you approach the altar, you notice the blood upon it is fresh. 
-There are several exits to this room, the door to the north is slightly
+There are several exits to this room - the door to the north is slightly
 ajar, while the door to the west remains closed.  The altar seems to glow
 with a sort of inner light... 
 ~
@@ -1984,9 +1964,9 @@ S
 #5569
 The Sanctuary~
   As you enter this room, you get a feeling of safety.  A large, ornate
-door lies directly to the west of you, a feeling of great evil radiates
-from it.  As you begin to look around the room, a strange red mist begins
-to seep from a crack beneath the door...
+door lies directly to the west of you, with a feeling of great evil
+radiating from it.  As you begin to look around the room, a strange red
+mist begins to seep from a crack beneath the door...
 ~
 77 576 0
 D1
@@ -1999,9 +1979,9 @@ ornate door~
 1 -1 5570
 S
 #5570
-Crimson's Death Room~
+Crimson Death Room~
   This oddly shaped room gives off a feeling of great power.  Dimly lit,
-and vast in size, you eyes focus on an eerie, demonic throne at the far
+and vast in size, your eyes focus on an eerie, demonic throne at the far
 end of the chamber.  The throne is etched with many twisted, grotesque
 carvings that give off a faint aura of crimson. 
 ~
@@ -2013,9 +1993,9 @@ large ornate door~
 S
 #5571
 The Sanctuary~
-  You are in a small chamber, upon entering the room you notice a lone
+  You are in a small chamber; upon entering the room you notice a lone
 knight clad in armor run through the door to the west, perhaps the same
-one you seen earlier.  Suddenly, without warning, several shadowy
+one you saw earlier.  Suddenly, without warning, several shadowy
 figures materialize before you!
 ~
 77 576 0
@@ -2046,9 +2026,9 @@ D2
 S
 #5573
 Sanctuary Guard Post~
-  You have entered the guard post of the sanctuary, several guards snarl
-at you entry.  The knight quickly orders them to dispose of the and takes
-off through the south door. 
+  You have entered the guard post of the sanctuary; several guards snarl
+at you entry.  The knight quickly orders, 'Dispose of the damned
+intruder!' and takes off through the south door. 
 ~
 77 576 0
 D0
@@ -2062,9 +2042,9 @@ door~
 S
 #5574
 Chamber of Kalas~
-  You have entered the chambers of Kalas, the knight, and defender of
-this castle.  Upon entering, Kalas begins to speak, 'You must leave, do
-not force me to destroy you.'  The is a glint of evil in his eyes as he
+  You have entered the chambers of Kalas, the knight and defender of this
+castle.  Upon entering, Kalas begins to speak, 'You must leave, do not
+force me to destroy you.'  There is a glint of evil in his eyes as he
 prepares for battle. 
 ~
 77 576 0
@@ -2080,8 +2060,8 @@ S
 #5575
 A Narrow Passage~
   You stand within a narrow passage deep below the castle.  You see no
-other exits other than the one you have just come from except for the
-passage to the west. 
+exits other than the the passage to the north and the passage to the
+west. 
 ~
 77 576 0
 D0
@@ -2095,9 +2075,9 @@ D3
 S
 #5576
 A Narrow Passage~
-  As you walk a little further down the passage, you see a door a little
-further to the west.  A thick mist fills this portion of the passage, it
-appears to get even thicker to the west. 
+  As you walk a little further down the passage you see a door off to the
+west.  A thick mist fills this portion of the passage; it appears to get
+even thicker to the west. 
 ~
 77 576 0
 D1
@@ -2111,8 +2091,8 @@ D3
 S
 #5577
 End of a Narrow Passage~
-  At this end of the passage, the mist gets very thick, and you can just
-barely make out the door to the west.  You hear a faint, ghost like voice
+  At this end of the passage the mist gets very thick, and you can just
+barely make out the door to the west.  You hear a faint, ghost-like voice
 float through the air, but you can't make out the words that are spoken. 
 ~
 77 576 0
@@ -2128,7 +2108,7 @@ S
 #5578
 The Mist~
   Upon entering this room, you are assaulted by a dense patch of mist.
-The mist seems to glow with an inner light, its almost as if it were
+The mist seems to glow with an inner light; it's almost as if it were
 alive.  The ghostly voice grows louder, speaking in a language unknown to
 you. 
 ~
@@ -2141,8 +2121,9 @@ S
 #5579
 The Castle Dungeon~
   You find yourself in a small room near the Dungeon entrance.  The room
-is deathly quiet, a large doorway lies to the south.  The words "Beware
-of the Ancient One" are inscribed into the wall next to the doorway. 
+is deathly quiet and a large doorway lies to the south.  The words
+"Beware of the Ancient One" are inscribed into the wall next to the
+doorway. 
 ~
 77 576 0
 D1
@@ -2156,7 +2137,7 @@ D2
 S
 #5580
 The Castle Dungeon~
-  You stand in a small torture chamber, like the rest of the dungeon,
+  You stand in a small torture chamber; like the rest of the dungeon,
 bones lie strewn about the room.  The only exit from this room is to the
 south.  The wall to the west has a small split down the middle... it
 appears as if it could be opened. 
@@ -2173,7 +2154,7 @@ wall split~
 S
 #5581
 Secret Passage~
-  This room is clean, the walls here are of marble, and are a spectacular
+  This room is clean; the walls here are of marble, and are a spectacular
 sight.  Many fine tapestries line the walls.  The room is quiet, almost
 too quiet...  You see a solid iron door to the south. 
 ~
@@ -2189,10 +2170,10 @@ iron solid door~
 S
 #5582
 Hall of Ancients~
-  This room is amazingly beautiful, there is the throne made entirely of
+  This room is amazingly beautiful; there is a throne made entirely of
 silver set against the south wall.  A gruesome thing lies in the center
-of the room, some disgusting green liquid oozes from many small bubbles
-on the creatures flesh.  The sight of the horrible creature nearly makes
+of the room.  Some disgusting green liquid oozes from many small bubbles
+on the creature's flesh.  The sight of the horrible creature nearly makes
 you sick.  The creature slowly begins to make its way toward you... 
 ~
 77 576 0
@@ -2226,10 +2207,12 @@ long way.  No doors are visible save for the wall you just shifted.
 ~
 77 0 0
 D1
+
 ~
 wall~
 1 -1 5583
 D3
+
 ~
 ~
 0 -1 5585
@@ -2238,7 +2221,7 @@ S
 A Narrow Tunnel~
   As you come around a small corner in the tunnel, you see a faint light
 to the south.  The southern part of the tunnel is lit by a dim light of
-some kind at the far end of the tunnel. 
+some kind at the far end. 
 ~
 77 0 0
 D1
