@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/04/20 19:02:49 $
-*  $Revision: 1.71 $
+*  $Date: 1998/06/06 03:26:18 $
+*  $Revision: 1.72 $
 */
 
 #include "config.h"
@@ -43,6 +43,8 @@
 #include "CAliases.h"
 #include "textfiles.h"
 #include "siteban.h"
+#include "mobact.h"
+#include "opinion.h"
 
 inline int STATE(descriptor_data* d)
 {
@@ -724,6 +726,31 @@ void reconnect(struct descriptor_data* d, struct char_data* ch)
     connected++;
 
     set_connected(ch->desc, CON_RECONNECT);
+
+    char_data* target;
+
+    // if they lost link while fighting give them a chance
+    // to finish what they started.
+    if(ch->was_fighting &&
+       (target = FindChar(ch->was_fighting)) &&
+       !target->fighting)
+    {
+	if(target->in_room == ch->in_room)
+	{			// mob's in same room, attack the loser
+	    act("$n says, 'I've been looking for you!'",
+		FALSE, target, NULL, NULL, TO_ROOM);
+	    act("You say, 'I've been looking for you!'",
+		FALSE, target, NULL, NULL, TO_CHAR);
+	    do_attack(target, ch);
+	}
+	else
+	{			// mob's elsewhere, track him down
+	    AddHated(target, ch);
+	    SetHunting(target, ch);
+	}
+    }
+
+    ch->was_fighting = 0;
 }
 
 void create_player(struct char_data* ch)
