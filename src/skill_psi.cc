@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 20:38:08 $
-*  $Revision: 1.36 $
+*  $Date: 1999/06/06 23:00:08 $
+*  $Revision: 1.37 $
 */
 #include "config.h"
 
@@ -103,31 +103,40 @@ void do_hypnosis (char_data *ch, char *argument, int command)
  
 void do_meditation (char_data *ch, char *argument, int command)
 {
-  if (!can_do(ch, SKILL_MEDITATE, FALSE))
-    return;
+    if (!can_do(ch, SKILL_MEDITATE, FALSE))
+	return;
 
-  if ( ch->skills[SKILL_MEDITATE].learned < dice (1,101) ) {
-    send_to_char ("You can't clear your mind at this time.\n\r",ch);
-    LearnFromMistake(ch, SKILL_MEDITATE, 0);
-  } else {
-    if (  ch->conditions[1] == 0/*hungry or*/
-	| ch->conditions[2] == 0/*thirsty or*/
-	| ch->conditions[0] > 7)/*alcohol in blood*/
+    if(GET_COND(ch, THIRST) == 0 ||
+       (GET_RACE(ch) != RACE_VAMPIRE && GET_COND(ch, FULL) == 0) ||
+       ch->conditions[DRUNK] > 7)
     {
-      send_to_char("You cannot meditate while your body needs sustenance.\n\r",ch);
-      return;
+	send_to_char(
+	    "You cannot meditate while your body needs sustenance.\n\r",ch);
     }
-    if(IS_AFFECTED(ch,AFF_MEDITATE)) {
-      send_to_char("You are already in a meditative state of mind.\n\r", ch);
-      return;
+    else if(IS_AFFECTED(ch,AFF_MEDITATE))
+    {
+	send_to_char(
+	    "You are already in a meditative state of mind.\n\r", ch);
     }
-    ch->position=POSITION_RESTING;/* is meditating */
-    send_to_char ("You sit down and start resting and clear your mind of all thoughts.\n\r",ch);
-    act ("$n sits down and starts chanting relaxing mantras.",TRUE,ch,0,0,TO_ROOM);
-    MakeAffect(ch, ch, SPELL_TYPE_SCROLL, SKILL_MEDITATE, 2, 0,
-	       APPLY_NONE, 0, AFF_MEDITATE, APPLY_LAST);
-  }
-  WAIT_STATE(ch,PULSE_VIOLENCE*2);
+    else if( ch->skills[SKILL_MEDITATE].learned < dice (1,101) ) 
+    {
+	send_to_char("You can't clear your mind at this time.\n\r",ch);
+	LearnFromMistake(ch, SKILL_MEDITATE, 0);
+    }
+    else
+    {
+	ch->position=POSITION_RESTING;/* is meditating */
+
+	send_to_char(
+	    "You sit down and start resting and clear your mind of all thoughts.\n\r",ch);
+	act("$n sits down and starts chanting relaxing mantras.",
+	    TRUE,ch,0,0,TO_ROOM);
+
+	MakeAffect(ch, ch, SPELL_TYPE_SCROLL, SKILL_MEDITATE, 2, 0,
+		   APPLY_NONE, 0, AFF_MEDITATE, APPLY_LAST);
+    }
+
+    WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
  
 void do_scry (char_data *ch, char *argument, int command)
