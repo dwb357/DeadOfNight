@@ -34,6 +34,10 @@ D5
 ~
 ~
 0 -1 3703
+D2
+~
+~
+0 0 107
 S
 #101
 Valhalla~
@@ -176,6 +180,10 @@ the bull about their guilds.  Sitting in the corner is a bulletin board,
 for leaving message.
 ~
 0 17096 0
+D0
+~
+~
+0 0 100
 S
 #LAYOUT
 100 1 600 100 650 150
@@ -185,7 +193,7 @@ S
 104 1 300 400 350 450
 105 1 200 500 250 550
 106 1 100 600 150 650
-107 0 0 0 0 0
+107 1 650 100 700 150
 ~
 #ZONE
 #100
@@ -193,6 +201,6 @@ Immortal Asgard~
 299 20 2
 X 0     100     100
 O 0     100     99     100    Immortal Board
-X 0     403     107           remove sponsor board
+X 0     403     107          remove sponsor board
 O 0     403     999     107    sponsor board
 S
