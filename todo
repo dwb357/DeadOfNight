@@ -11,6 +11,7 @@ fight.cc - int WeaponCheck
 -track/trail - works at inappropriate times.
 
 -keywords - works while asleep.
+-- commited 9/26/2001
 
 -group spell targeting - should require to be master or actually grouped/
 not just following.
