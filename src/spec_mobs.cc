@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:36 $
-*  $Revision: 1.86 $
+*  $Date: 1998/08/03 07:40:19 $
+*  $Revision: 1.87 $
 */
 
 #include "config.h"
@@ -546,6 +546,8 @@ int replicant(struct char_data* targ,  struct char_data *ch,
 	    TRUE, targ, 0, 0, TO_ROOM);
 	GET_HIT(targ) = GET_MAX_HIT(targ);
 	update_regens(targ, updateHP);
+	GET_POS(targ) = POSITION_STANDING;
+	GET_POS(mob) = POSITION_STANDING;
 	AddHated(targ, ch);
 	AddHated(mob, ch);
 	StartFight(mob, ch, false, true);
