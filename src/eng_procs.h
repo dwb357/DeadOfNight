@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Author: egreen $
+*  $Date: 1997/03/08 09:08:02 $
+*  $Revision: 1.3 $
 */
 
 #ifndef ENG_PROCS_H
@@ -15,6 +15,7 @@
 MAKE_ENG_PROC(acid_blast)
 MAKE_ENG_PROC(acid_rain)
 MAKE_ENG_PROC(ansum)
+MAKE_ENG_PROC(astral_walk)
 MAKE_ENG_PROC(blindness)
 MAKE_ENG_PROC(burning_hands)
 MAKE_ENG_PROC(call_lightning)
@@ -49,6 +50,7 @@ MAKE_ENG_PROC(implode)
 MAKE_ENG_PROC(invisibility)
 MAKE_ENG_PROC(lava_storm)
 MAKE_ENG_PROC(monsum)
+MAKE_ENG_PROC(nature_walk)
 MAKE_ENG_PROC(paralyze)
 MAKE_ENG_PROC(poison)
 MAKE_ENG_PROC(poison_gas)
@@ -74,14 +76,14 @@ MAKE_ENG_PROC(wind_storm)
 /* skills */
 MAKE_ENG_PROC(backstab)
 MAKE_ENG_PROC(bash)
-MAKE_ENG_PROC(trip)
 MAKE_ENG_PROC(berserk)
 MAKE_ENG_PROC(disarm)
-MAKE_ENG_PROC(illusionary_shroud)
 MAKE_ENG_PROC(hide)
 MAKE_ENG_PROC(holy_warcry)
+MAKE_ENG_PROC(illusionary_shroud)
 MAKE_ENG_PROC(kick)
 MAKE_ENG_PROC(lay_on_hands)
+MAKE_ENG_PROC(lesser_gate)
 MAKE_ENG_PROC(phantasmal)
 MAKE_ENG_PROC(psionic_blast)
 MAKE_ENG_PROC(sneak)
@@ -89,6 +91,7 @@ MAKE_ENG_PROC(spell_shield)
 MAKE_ENG_PROC(stun)
 MAKE_ENG_PROC(thought_fortress)
 MAKE_ENG_PROC(thrust)
+MAKE_ENG_PROC(trip)
 MAKE_ENG_PROC(vanish)
 
 #endif

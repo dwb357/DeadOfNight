@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:20 $
-*  $Revision: 1.16 $
+*  $Date: 1998/08/02 21:12:24 $
+*  $Revision: 1.17 $
 */
 
 #include "config.h"
@@ -21,11 +21,13 @@
 #include "util_num.h"
 #include "skills.h"
 #include "utils.h"
+#include "db.h"
+#include "opinion.h"
 
 /*------------------------- SUPPORT ROUTINES  ------------------------*/
  
 /*** test to see if npc is able to perform an ability ***/
-int can_perform (struct char_data *ch)
+int can_perform (char_data *ch)
 {
    if (GET_POS(ch)<POSITION_RESTING || IS_AFFECTED(ch,AFF_PARALYSIS))
       return (FALSE);
@@ -33,7 +35,7 @@ int can_perform (struct char_data *ch)
 }
 
 /*** test if npc needs to stand up ***/
-int need_to_stand (struct char_data *ch)
+int need_to_stand (char_data *ch)
 {
    if (GET_POS(ch)<POSITION_STANDING) {
        StandUp(ch);
@@ -43,7 +45,7 @@ int need_to_stand (struct char_data *ch)
 }
 
 /*** test to see if npc needs to rest up for mana ***/
-int need_mana_rest (struct char_data *ch)
+int need_mana_rest (char_data *ch)
 {
    int div=1;
 
@@ -56,7 +58,7 @@ int need_mana_rest (struct char_data *ch)
 }
 
 /*** test to see if npc needs to rest up for hp ***/
-int need_hp_rest (struct char_data *ch)
+int need_hp_rest (char_data *ch)
 {
    int div=1;
 
@@ -69,7 +71,7 @@ int need_hp_rest (struct char_data *ch)
 }
 
 /*** test to see if npc needs to rest up for move ***/
-int need_move_rest (struct char_data *ch)
+int need_move_rest (char_data *ch)
 {
    int div=1;
 
@@ -82,7 +84,7 @@ int need_move_rest (struct char_data *ch)
 }
 
 /*** sit and rest, or meditate if npc is a psi and has that skill ***/
-void need_to_rest (struct char_data *ch)
+void need_to_rest (char_data *ch)
 {
    if (!IS_AFFECTED(ch,AFF_MEDITATE) && GET_POS(ch)==POSITION_STANDING) {
       if ((ch->clss & CLASS_PSI) &&
@@ -94,7 +96,7 @@ void need_to_rest (struct char_data *ch)
 }
 
 /*** test to see if ability is a spell or a skill ***/
-int is_spell (struct spell_info *ability)
+int is_spell (spell_info *ability)
 {
    if (IS_SET(ability->targets,TAR_SKILL))
       return (FALSE);
@@ -102,7 +104,7 @@ int is_spell (struct spell_info *ability)
 }
 
 /*** test to see if the npc has enough mana/move to perform the ability   ***/
-int enough_mana_move (struct char_data *ch, struct spell_info *ability)
+int enough_mana_move (char_data *ch, spell_info *ability)
 {
     int	move = 0;
     
@@ -128,7 +130,7 @@ int enough_mana_move (struct char_data *ch, struct spell_info *ability)
 }
 
 /*** test to see if ability can be done in the room the npc is in ***/
-int can_do_ability_in_room (struct char_data *ch, struct spell_info *ability)
+int can_do_ability_in_room (char_data *ch, spell_info *ability)
 {
    if (is_spell(ability)) {
       if ((IS_SET(ability->targets,TAR_VIOLENT) && check_peaceful(ch,"")) ||
@@ -147,16 +149,40 @@ int can_do_ability_in_room (struct char_data *ch, struct spell_info *ability)
 /*** violent, the victim is whoever the npc is fighting or can fight,  ***/
 /*** otherwise we assume it is a helpful ability and the npc wants to  ***/
 /*** do it to itself ie: heal or restore sanctuary.                    ***/
-struct char_data *get_a_victim (struct char_data *ch, struct spell_info *ability)
+char_data *get_a_victim (char_data *ch, spell_info *ability)
 {
    if (IS_SET(ability->targets,TAR_VIOLENT) ||
        ability->skill==SPELL_DISPEL_MAGIC)  /* assuming skills are   */
       return (FindVictim(ch));               /* defined in spell_list */
+
+   // if the skill is nature walk or astral walk find somebody we hate
+   // and can get to
+   if(ability->skill == SPELL_NATURE_WALK ||
+      ability->skill == SPELL_ASTRAL_WALK ||
+      ability->skill == SKILL_LESSER_GATE)
+   {
+       vector<CHARACTER>::iterator	it;
+
+       for(it = ch->hates.clist.begin() ; it != ch->hates.clist.end() ; ++it)
+       {
+	   char_data*	targ = FindChar(*it);
+
+	   if(targ && Hates(ch, targ) && travel_check(ch, targ))
+	   {
+	       if(ability->skill != SPELL_NATURE_WALK ||
+		  (wilderness(ch) && wilderness(targ)))
+		   return targ;
+	   }
+       }
+
+       return NULL;
+   }
+
    return (ch);
 }
 
 /*** charges the npc the appropriate amount of mana ***/
-void ability_cost (struct char_data *ch, struct spell_info *ability, int pass)
+void ability_cost (char_data *ch, spell_info *ability, int pass)
 {
    if (is_spell(ability)) {
       if (pass)
@@ -172,7 +198,7 @@ void ability_cost (struct char_data *ch, struct spell_info *ability, int pass)
 int bestlevel (int spellno)
 {
    int x, lvl = INT_MAX;
-   struct spell_info *ability;
+   spell_info *ability;
 
    ability=spell_by_number(spellno);
 
@@ -215,7 +241,7 @@ int best_ability (int size, int rank[MAX_SET_SIZE], int storage[MAX_SET_SIZE])
     return (stemp[number(0,tindex-1)]);
 }
 
-int pass_concentration (struct char_data *ch, struct spell_info *ability)
+int pass_concentration (char_data *ch, spell_info *ability)
 {
    if (is_spell(ability))
       if (number(1,101) > ch->skills[ability->skill].learned)
@@ -228,12 +254,12 @@ int pass_concentration (struct char_data *ch, struct spell_info *ability)
 /*** takes the selected ability set and determines which ability in the ***/
 /*** set is the best in the current situation, checking for enough mana ***/
 /*** and/or move at the same time.                                      ***/ 
-int ability_routine (struct char_data *ch, struct char_data* opp,
+int ability_routine (char_data *ch, char_data* opp,
 		     int ability_set[MAX_SET_SIZE])
 {
     int x, index, num, val, storage[MAX_SET_SIZE], rank[MAX_SET_SIZE];
-    struct char_data  *vict;
-    struct spell_info *ability;
+    char_data  *vict;
+    spell_info *ability;
 
     x=index=0;
     while (ability_set[x]) {
@@ -278,7 +304,7 @@ int ability_routine (struct char_data *ch, struct char_data* opp,
 
 /*** goes through the sets of abilities, selecting until an ability has ***/
 /*** been performed, or no abilities are left to select from            ***/
-int ability_engine (struct char_data *ch, struct char_data* opp,
+int ability_engine (char_data *ch, char_data* opp,
 		    int abilities[][MAX_SET_SIZE])
 {
    int x=0;
@@ -298,7 +324,7 @@ int ability_engine (struct char_data *ch, struct char_data* opp,
 /*** (ie: not immobilized). tt also calls the ability_engine with the   ***/
 /*** correct set of spells if the npc is fighting or not. and as a last ***/
 /*** feature, it sets the npc resting if mana or hp are below max       ***/
-int do_abilities (struct char_data *ch, struct char_data* opp,
+int do_abilities (char_data *ch, char_data* opp,
 		  int fight[][MAX_SET_SIZE], int peace[][MAX_SET_SIZE])
 {
    if(IS_AFFECTED(ch, AFF_CHARM))

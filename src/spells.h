@@ -3,8 +3,8 @@
 *  Usage : Spells                                                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/15 06:10:12 $
-*  $Revision: 1.21 $
+*  $Date: 1998/11/18 20:42:26 $
+*  $Revision: 1.22 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -145,7 +145,7 @@
 #define SPELL_THORN         126
 #define SPELL_CREEPING_DOOM 127
 #define SPELL_VINE          128
-#define NATURE_WALK         129
+#define SPELL_NATURE_WALK   129
 
 #define SKILL_HYPNOSIS      130
 #define SKILL_MEDITATE      131

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/15 21:06:13 $
-*  $Revision: 1.11 $
+*  $Date: 1998/10/10 05:50:14 $
+*  $Revision: 1.12 $
 */
 #include "config.h"
 #include "structs.h"
@@ -202,6 +202,7 @@ int generic_mage(struct char_data *targ, struct char_data *ch,
     };
     static int peace[][MAX_SET_SIZE] = {
 	{SPELL_FIRESHIELD, SPELL_STONE_FIST, SPELL_INVISIBLE, 0},
+	{SPELL_ASTRAL_WALK, 0},
 	{0}
     };
 
@@ -292,6 +293,7 @@ int generic_druid(struct char_data *targ, struct char_data *ch,
     };
     static int peace[][MAX_SET_SIZE] = {
 	{SKILL_CAMOUFLAGE, SPELL_TRUE_SIGHT, 0},
+	{SPELL_NATURE_WALK, 0},
 	{0}
     };
 
@@ -308,6 +310,7 @@ int generic_psi(struct char_data *targ, struct char_data *ch,
     static int peace[][MAX_SET_SIZE] = {
 	{SKILL_THOUGHT_FORTRESS, SKILL_SPELL_SHIELD, SKILL_INVIS,
 	 SKILL_ILLUSIONARY_SHROUD, 0},
+	{SKILL_LESSER_GATE, 0},
 	{0}
     };
 

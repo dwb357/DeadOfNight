@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:43 $
-*  $Revision: 1.93 $
+*  $Date: 1998/11/18 04:05:31 $
+*  $Revision: 1.94 $
 */
 
 #include "config.h"
@@ -3337,6 +3337,12 @@ int bounty_hunter(char_data* targ, char_data* ch,
 			TRUE, targ, NULL, ch, TO_ROOM);
 		    break;
 		}
+
+		// if they can astral walk or nature walk just add the
+		// hated, the smart mob proc will take care of the rest
+		if(can_do(targ, SPELL_ASTRAL_WALK, true) ||
+		   can_do(targ, SPELL_NATURE_WALK, true))
+		    AddHated(targ, ch);
 	    }
 	}
 	END;
