@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:45 $
-*  $Revision: 1.59 $
+*  $Date: 2002/04/28 14:25:54 $
+*  $Revision: 1.60 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1177,7 +1177,7 @@ void do_empty(COMMAND_ARGS) {
     } else if(container->type_flag == ITEM_CONTAINER) {
         if (IS_SET(container->value[1], CONT_CLOSED)) {
             send_to_char("You can't empty that, its closed.\n\r", ch);
-            break;
+            return;
         }
                    
         act("$n empties $p", TRUE, ch, container, 0, TO_ROOM);
