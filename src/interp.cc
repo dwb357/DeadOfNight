@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:53 $
-*  $Revision: 1.54.2.2 $
+*  $Date: 1997/09/30 01:33:59 $
+*  $Revision: 1.59 $
 */
 
 #include "config.h"
@@ -296,10 +296,6 @@ void command_interpreter(struct char_data *ch, char *argument, int expand)
 			(GET_TRUST(ch)<=HIGH_LOG_ALL))
 		{
 		    print_slog("%s:%s (std log)",GET_REAL_NAME(ch),argument);
-		}
-		else if (GET_GOLD(ch) > 3000000)
-		{
-		    print_slog("%s:%s (gold > 3mil)",GET_REAL_NAME(ch),argument);
 		}
 	    }
 	    
