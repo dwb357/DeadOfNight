@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/27 20:56:37 $
-*  $Revision: 1.2 $
+*  $Date: 1998/12/27 22:24:18 $
+*  $Revision: 1.3 $
 */
 #include "config.h"
 
@@ -32,6 +32,7 @@
 #include "periodic.h"
 #include "timers.h"
 #include "vnum.h"
+#include "channels.h"
 
 void do_bleed(char_data *ch, char* args, int cmdNo)
 {
@@ -331,7 +332,9 @@ public:
     void process(int now) {
 	char_data*	ch;
 	room_data*	rp;
-	bool		damaged = true;
+	const char*	what = NULL;
+	char		buf[MAX_STRING_LENGTH];
+	bool		redo = false;
 
 	if((ch = FindChar(m_player)) == NULL)
 	{
@@ -353,26 +356,63 @@ public:
 		TRUE, ch, NULL, NULL, TO_ROOM);
 	    use_hp(ch, dice(GET_MAX_LEVEL(ch), 3));
 	    update_pos(ch);
-	    damaged = true;
+	    what = "a SACRED room";
+	    snprintf(buf, sizeof(buf),
+		     "### %s was just burned to death by holy power.",
+		     GET_NAME(ch));
+
+	    redo = true;
 	}
 
-	if(!indoors(ch) &&
-	   (time_info.hours > 5 && time_info.hours < 20) &&
-	   is_light(rp))
+	if(!indoors(ch))
 	{
-	    act("The sun burns your flesh away!",
-		TRUE, ch, NULL, NULL, TO_CHAR);
-	    act("The sun burns the flesh from $n's body.",
-		TRUE, ch, NULL, NULL, TO_ROOM);
-	    use_hp(ch, dice(GET_MAX_LEVEL(ch), 3));
-	    update_pos(ch);
-	    damaged = true;
+	    if((time_info.hours > 5 && time_info.hours < 20) && is_light(rp))
+	    {
+		act("The sun burns your flesh away!",
+		    TRUE, ch, NULL, NULL, TO_CHAR);
+		act("The sun burns the flesh from $n's body.",
+		    TRUE, ch, NULL, NULL, TO_ROOM);
+		use_hp(ch, dice(GET_MAX_LEVEL(ch), 3));
+		update_pos(ch);
+		what = "the sun";
+		snprintf(buf, sizeof(buf),
+			 "### %s was just burned to a crisp by the sun.",
+			 GET_NAME(ch));
+	    }
+
+	    redo = true;
 	}
 
-	if(damaged)
+	if(what && DamageEpilog(ch, ch))
 	{
-	    if(!DamageEpilog(ch, ch))
+	    descriptor_data* i;
+
+	    print_log("%s killed by %s at %s",
+		      GET_REAL_NAME(ch), what, rp->name);
+
+	    EACH_DESCRIPTOR(i) {
+		if(i->character != ch &&
+		   i->connected == CON_PLAYING &&
+		   !IS_SET(i->character->channels, COM_SHOUT) &&
+		   !check_soundproof(i->character)) 
+		{
+		    if(CheckColor(i->character))
+			send_to_char(ANSI_RED, i->character);
+		    send_to_char(buf, i->character);
+		    if(CheckColor(i->character))
+			send_to_char(ANSI_NORMAL, i->character);
+		}
+	    } END;
+
+	    redo = false;
+	}
+
+	if(this == ch->timers[VAMPIRE_TIMER])
+	{
+	    if(redo)
 		requeue();
+	    else
+		delete this;
 	}
     }
 
