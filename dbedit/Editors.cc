@@ -2,6 +2,7 @@
 
 #include <ctype.h>
 #include <string.h>
+#include <stdlib.h>
 
 Editor::Editor(const char* t, int l, int c)
 : CursesWindow(l + 2, c + 2, (LINES - l - 2) / 2, (COLS - c - 2) / 2 )
@@ -656,7 +657,7 @@ NumberEditor::NumberEditor(long* v, const char* title)
 
 NumberEditor::~NumberEditor(void)
 {
-    *value = atoi(buffer);
+    *value = strtol(buffer, NULL, 10);
 }
 
 

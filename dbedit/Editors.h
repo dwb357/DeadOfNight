@@ -4,7 +4,6 @@
 #ifndef EDIT_H
 #include "edit.h"
 #endif
-#include <linux/termios.h>
 #include "CursesW.h"
 
 class Editor : public CursesWindow

@@ -2,6 +2,7 @@
 
 #include <string.h>
 #include <stdarg.h>
+#include <stdlib.h>
 
 YNDialog::YNDialog(const char* iTitle, ...)
 : CursesWindow(3, COLS - 8, 2, 4)

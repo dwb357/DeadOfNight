@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 #include "misc.h"
 
 // parse a aDy+z expression, if average is true return average expression

@@ -7,6 +7,7 @@
 #include "constants.h"
 
 #include <string.h>
+#include <stdlib.h>
 
 #define	EDIT_COLS	78
 #define EDIT_LINES	13
