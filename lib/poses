@@ -54,7 +54,7 @@ $n kneels to keep vigil.
 You make your skin bark like and impenetrable.
 $n gets lots of wrinkles.
 You commune with unseen spirits.
-$n talks to $mself
+$n talks to $mself.
 You carefully craft an arrow shaft.
 $n whittles a pointed stick.
 You enlarge your ears so you can catch the most minute of sounds.
@@ -85,7 +85,7 @@ $n does the Macarena.
 17
 A slimy green monster appears before you and bows.
 $n conjures a slimy green monster - truly bad taste.
-You show off your paralization abilities.
+You show off your paralyzation abilities.
 $n shouts, 'Nobody move!' and then looks extremely pleased with $mself.  Odd.
 You munch on a bottle to prove the strength of your teeth.
 $n consumes a bottle to prove $s strength - but not $s brains!!
@@ -117,7 +117,7 @@ $n stares at everyone in the room with a look of disapproval.
 You summon an army of plants to terrify everyone in the room.
 $n throws some leaves at you and shouts, "BOO!"
 You stare at everyone in the room, mesmerizing them with a glance.
-$n tries to hypnotize ~s own reflection in a mirror.
+$n tries to hypnotize $s own reflection in a mirror.
 You skillfully craft a bowstring from the materials in the area.
 $n plays cat's cradle with a piece of string.
 You demonstrate the superior dexterity of lycanthropes by juggling ten balls simultaneously.
@@ -230,8 +230,8 @@ $n looks into a mirror and admires $s reflection.
 You sing a note so high the gods themselves take notice.
 $n opens $s mouth wide and dogs begin to howl.
 38
-You aim a fireball at the sky. The sky whimpers in terror.
-$n lets a fireball explode in the sky. The sky whimpers in terror.
+You aim a fireball at the sky.  The sky whimpers in terror.
+$n lets a fireball explode in the sky.  The sky whimpers in terror.
 You part the great ocean...
 $n parts a shallow pool and wades across with dry feet.
 You split a tree into two parts and grin broadly.
@@ -364,7 +364,7 @@ You lift the world on your little finger and spin it around.
 $n sends the whole world spinning.
 You steal the universe, but have problems fitting it into your pocket.
 $n steals the universe and tries to fit it into $s pocket.
-There is  a mouse squeaking loudly nearby.  Why is everyone looking at you?
+There is a mouse squeaking loudly nearby.  Why is everyone looking at you?
 You hear the sound of a mouse squeaking nearby.  $n must be practicing $s warcry again.
 You take the form of a fruit tree and offer everyone in the room an apple.
 Taking the form of a fruit tree, $n offers you an apple.
@@ -445,3 +445,5 @@ As $e hums an airy tune, a tiny green bird alights on $n's shoulder and begins s
 -1
 -1
 -1
+
+
