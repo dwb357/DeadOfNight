@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:56 $
-*  $Revision: 1.6 $
+*  $Date: 1998/01/09 03:23:46 $
+*  $Revision: 1.7 $
  */
 
 #ifndef __EVENTS__
@@ -22,8 +22,15 @@ public:
     virtual	~event_t(void);
 
     // add/remove this event to/from the queue
-    void	queue(long when, bool pulse = TRUE);
-    void	cancel(void);
+    virtual void	queue(long when, bool pulse = TRUE);
+    virtual void	cancel(void);
+
+    // abort this event, this routine may wind up getting called while
+    // the event is active...
+    void	abort(void) { m_abort = true; }
+
+    // check to see if we've been aborted, if we have let's punt
+    virtual void handle(int pulse);
 
     // actual work routine of the event
     virtual void process(int pulse) = 0;
@@ -43,6 +50,9 @@ public:
     static void	init(void);
     static void	kill(void);
     static void	process_all(long when, bool pulse = TRUE);
+
+protected:
+    bool	m_abort;	// flag we should go away asap
 
 private:
     char*	m_tag;		// ascii description of the event

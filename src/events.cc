@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/10/02 15:32:41 $
-*  $Revision: 1.23 $
+*  $Date: 1998/01/09 03:22:22 $
+*  $Revision: 1.24 $
  */
 
 #include "config.h"
@@ -104,8 +104,16 @@ void event_t::process_all(long when, bool pulse)
 
 	list->pop_front();
 	event->m_queue = 0;
-	event->process(when);
+	event->handle(when);
     }
+}
+
+void event_t::handle(int pulse)
+{
+    if(m_abort)
+	delete this;
+    else
+	process(pulse);
 }
 
 void event_t::queue(long when, bool pulse)
@@ -113,6 +121,12 @@ void event_t::queue(long when, bool pulse)
     cancel();
 
     deque<event_t*>*	list;
+
+    if(m_abort)
+    {
+	pulse = true;
+	when = next_pulse(1);
+    }
 
     if(pulse)
 	list = &pulse_events[when % pulse_hash];
