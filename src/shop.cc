@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:36 $
-*  $Revision: 1.29.2.1 $
+*  $Date: 1999/12/10 00:20:39 $
+*  $Revision: 1.30.4.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -97,6 +97,12 @@ int is_ok(char_data *keeper, char_data *ch, int shop_nr)
     if(check_convict(ch, keeper))
 	return FALSE;
 	
+    if(IS_SET(ch->mob_act, ACT_SWINDLER))
+    {
+	do_say(keeper, "I don't deal with swindling thieves!", 0);
+	return FALSE;
+    }
+
     switch(shop->with_who){
     case 0 : return(TRUE);
     case 1 : return(TRUE);

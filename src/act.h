@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:27 $
-*  $Revision: 1.41.2.1 $
+*  $Date: 1999/12/10 00:20:36 $
+*  $Revision: 1.42.4.2 $
 */
 
 int shifter_form_test(int position);
@@ -262,6 +262,7 @@ ADD_COMMAND(stealth);
 ADD_COMMAND(string);
 ADD_COMMAND(stun);
 ADD_COMMAND(sunray);
+ADD_COMMAND(swindle);
 ADD_COMMAND(switch);
 ADD_COMMAND(system);
 ADD_COMMAND(tag);
@@ -279,6 +280,7 @@ ADD_COMMAND(title);
 ADD_COMMAND(track);
 ADD_COMMAND(trans);
 ADD_COMMAND(trip);
+ADD_COMMAND(tune);
 ADD_COMMAND(typo);
 ADD_COMMAND(unalias);
 ADD_COMMAND(ungroup);

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:31 $
-*  $Revision: 1.33.2.1 $
+*  $Date: 1999/12/10 00:20:37 $
+*  $Revision: 1.34.4.1 $
 */
 
 #include "config.h"
@@ -86,8 +86,8 @@ void InitABoard(struct obj_data* obj)
 {
 }
 
-void act(const char *str, int hide_invisible, struct char_data *ch,
-	 struct obj_data *obj, void *vict_obj, int type)
+void act(const char *str, int hide_invisible, char_data *ch,
+	 obj_data *obj, const void *vict_obj, int type)
 {
 }
 

@@ -38,7 +38,7 @@ Choosing your race defines qualities ranging from physical to the
 mental attributes of your character.  Your chosen race can be one of
 human, elf, dwarf, hobbit, gnome, lycanthrope, half-elf, and half-orc.
 
-See also:  HUMAN, ELF, DWARF, HOBBIT, GNOME, LYCANTHROPE, HALF-ELF
+See Also:  HUMAN, ELF, DWARF, HOBBIT, GNOME, LYCANTHROPE, HALF-ELF
            HALF-ORC, RACES, CREATION, CLASS, SEX
 #
 "RACES"
@@ -54,7 +54,7 @@ Dead of Night currently has 9 separate races.
   Lycanthrope
   Vampire ** In testing, may be removed at any time without warning **
 
-SEE ALSO:  ELF, DWARF, GNOME, HALF-ELF, HALF-ORC, HOBBIT, HUMAN,
+See Also:  ELF, DWARF, GNOME, HALF-ELF, HALF-ORC, HOBBIT, HUMAN,
            LYCANTHROPE, VAMPIRE, RACE
 #
 "SEX"
@@ -63,7 +63,7 @@ Syntax: sex <chosen sex>
   When you create your character, it helps if you select a gender for
 yourself.  You can chose to be either: male, or female.
 
-See also:  CLASS, RACE, CREATION
+See Also:  CLASS, RACE, CREATION
 #
 "CREATION"
 
@@ -78,7 +78,7 @@ some things that you might want to customize, such as your prompt.
 
   Remember to have fun, and again, welcome to The Dead of Night.
 
-See also:  RACE, CLASS, SEX, SET
+See Also:  RACE, CLASS, SEX, SET
 #
 "LINEEDITOR"
 
@@ -235,7 +235,7 @@ EXAMPLES:
            30 ticks after entering room, teleported to 1000, and NO look
                 random time range = 10 to 100 ticks (.75 to. 75)
 
-See also: EDIT, ROOMSECTOR, ROOMFLAGS, RSAVE, RLOAD, INSTAZONE
+See Also: EDIT, ROOMSECTOR, ROOMFLAGS, RSAVE, RLOAD, INSTAZONE
 #
 "AUTHORIZE" "AUTH"
 Type:   Command for admitting players into game.
@@ -314,7 +314,7 @@ list of all the current game spells and skills. In addition, the
 "practice" command will list all the spells/skills of an individual
 class if provided with a class name as an argument.
 
-See also: MANA, AREAAFFECT, CAST, 
+See Also: MANA, AREAAFFECT, CAST, 
           RULES, PRACTICE
 #
 "ROOM" "SECTOR"
@@ -335,7 +335,7 @@ These are the current ROOMSECTOR flags:
 walking through the room and also determine whether certain spells
 ie... tree, waterbreath,fly are viable pc alternatives.
 
-See also: REDIT, ROOMTELEPORT, ROOMFLAGS, RSAVE, RLOAD, INSTAZONE
+See Also: REDIT, ROOMTELEPORT, ROOMFLAGS, RSAVE, RLOAD, INSTAZONE
 #
 "HUMAN"
 Type:   RACIAL INFORMATION
@@ -544,7 +544,7 @@ not notice you, allowing you to explore with less risk. Remember that
 it is very important to suppress as much noise as possible when you
 are trying to sneak, otherwise it will be very difficult to succeed!
 
-See also:  HIDE, CAMOUFLAGE, CHAMELEON SKIN, STEALTH
+See Also:  HIDE, CAMOUFLAGE, CHAMELEON SKIN, STEALTH
 #
 "HIDE"
 Type:   thief
@@ -559,7 +559,7 @@ number of commands you may perform and still stay hidden. Remember that it
 is very important to suppress as much noise as possible when trying to
 hide yourself, otherwise people may hear you!
 
-See also:  SNEAK, STEALTH 
+See Also:  SNEAK, STEALTH 
            SENSE LIFE, FAERIE FOG
 #
 "LOOK"
@@ -577,7 +577,7 @@ Examples:
   *Note* if you LOOK AT CORPSE you will not see its inventory.  To see
 what is inside a container (e.i. Corpse) use LOOK IN <OBJECT>.
 
-See also: EXAMINE, READ
+See Also: EXAMINE, READ
 #
 "AC" "ARMOR CLASS"
 
@@ -588,7 +588,7 @@ opponent will be in hitting you. AC is roughly defined as follows:
    0  A well armored person (eg: plate mail, shield, etc).
  -200 An armored tank.
 
-See also: ATTRIBUTE, EQUIPMENT
+See Also: ATTRIBUTE, EQUIPMENT
 #
 "OPEN" "CLOSE" "LOCK" "UNLOCK"
 
@@ -617,7 +617,7 @@ liquids also by using the "sip" command i.e.: sip <liquid>
 *note* If you are poisoned by eating or drinking something you
        will regain mana/movement/hps very slowly!
 
-See also: POISON
+See Also: POISON
 #
 "WHO"
 
@@ -629,7 +629,7 @@ visible) players whose name matches your argument.
 
 i.e.: who B (to look for all people online whose name starts with B).
 
-See also: WHOZONE
+See Also: WHOZONE
 #
 "WHOZONE"
 
@@ -643,21 +643,21 @@ immortal.
   WHOZONE (ARGUMENT) lists all players in the current zone whose name
 matches your argument.
 
-See also: WHO
+See Also: WHO
 #
 "GIVE"
 
   If you feel benevolent, you may give items to someone in who is
 in need. i.e.: give bread beggar.
 
-See also: TAKE, PUT, DROP
+See Also: TAKE, PUT, DROP
 #
 "SAVE"
 
   Save your persona. This includes experience points, strength, gold,
 etc.  It also saves your equipment, up to the first 200 items.
 
-See also: REIMB
+See Also: REIMB
 #
 "STRING"
 
@@ -683,14 +683,14 @@ end a line with a '@'.
   To find out the keyword of item place it on the ground and stat
 room.
 
-See also: REIMB
+See Also: REIMB
 #
 "INVENTORY"
 
   If you are uncertain about what you are carrying, or simply want to
 check that no thieves have pilfered from your backpack.
 
-See also: EQUIPMENT, RESTRICTIONS, REPAIR, LEVELS, IDENTIFY, REIMB
+See Also: EQUIPMENT, RESTRICTIONS, REPAIR, LEVELS, IDENTIFY, REIMB
 #
 "EQUIPMENT"
 
@@ -705,20 +705,20 @@ regularly to see when you need to repair it!
 This means that it is rare and that there won't be too many of this
 item in the game. So take care of your equipment accordingly!
 
-See also: INVENTORY, REPAIR, RESTRICTIONS, LEVELS, IDENTIFY, REIMB
+See Also: INVENTORY, REPAIR, RESTRICTIONS, LEVELS, IDENTIFY, REIMB
 #
 "WEAR"
 
   If you want to wear some clothes, armor or the likes.  i.e.: wear boots
 
-See also: REMOVE, EQUIPMENT, RESTRICTIONS, LEVELS, IDENTIFY, REIMB
+See Also: REMOVE, EQUIPMENT, RESTRICTIONS, LEVELS, IDENTIFY, REIMB
 #
 "WIELD"
 
   When you get tired of bashing monsters with your fists, you might
 consider wielding a weapon. i.e.: wield sword
 
-See also: REMOVE, EQUIPMENT, RESTRICTIONS, LEVELS, 
+See Also: REMOVE, EQUIPMENT, RESTRICTIONS, LEVELS, 
                    AREAAFFECT, IDENTIFY, REIMB
 #
 "SCORE"
@@ -726,7 +726,7 @@ See also: REMOVE, EQUIPMENT, RESTRICTIONS, LEVELS,
   Whenever you want to check whether you are still alive and healthy
 or simply want to see how much money you have left.
 
-See also: ATTRIBUTE, HP, MOVEMENT, MANA, AGE
+See Also: ATTRIBUTE, HP, MOVEMENT, MANA, AGE
 #
 "SAY" "TELL" "WHISPER" "ASK"
 
@@ -743,7 +743,7 @@ You can use ' as a shorthand for say. i.e.: ' hello there.
 
   Probably the most likely way to get someone mad and start a fight.
 
-See also: RULES
+See Also: RULES
 #
 "KICK"
 Type:   warrior/paladin
@@ -789,7 +789,7 @@ Syntax: steal gold <victim>, steal <item> <victim>
 getting caught depends on how well you have practiced steal, and if
 the person is asleep or awake and alert.
 
-See also: RULES
+See Also: RULES
 #
 "ATTRIBUTE"
 
@@ -799,7 +799,7 @@ information as your levels increase. You should be able to see your
 stats at level 12. Hit and Damage by 14th level which should be the
 highest level from which information is concealed.
 
-See also: TOHIT, DAMAGE, RESISTANCES, IMMUNITIES, ARMOR CLASS,
+See Also: TOHIT, DAMAGE, RESISTANCES, IMMUNITIES, ARMOR CLASS,
                    SAVING THROWS, ALIGNMENT, WISDOM, INTELLIGENCE, 
                    DEXTERITY, CONSTITUTION, LEVELS
 #
@@ -811,7 +811,7 @@ Syntax: pick <object>
   Picking locks enables a thief to open objects or doors without the
 necessary key.
 
-See also: KNOCK, DOORBASH
+See Also: KNOCK, DOORBASH
 #
 "BACKSTAB"
 Type:   thief
@@ -832,7 +832,7 @@ you have practiced backstab at your guild, as well as your dexterity.
 *note* Any attempt to backstab an opponent will incur his full wrath, and
        result in his undivided attention.
 
-See also: CIRCLE
+See Also: CIRCLE
 #
 "CAST"
 
@@ -846,7 +846,7 @@ For help on each individual spell try for example:
   > help fireball
   > help energy drain
 
-See also: MANA, AREAAFFECT, RULES, SPELLS
+See Also: MANA, AREAAFFECT, RULES, SPELLS
 #
 "DROP"
 
@@ -860,7 +860,7 @@ bottles, but leave the rest in your hands.
  Some items through the realm have been cursed, and cannot be dropped
 until the curse has been lifted.
 
-See also: GET, GIVE
+See Also: GET, GIVE
           REMOVE CURSE
 #
 "PURGE"
@@ -902,21 +902,21 @@ Examples: order all bounce
           order all.monkey climb tree
           order malice at zifnab slay zifnab
 
-See also: GROUP
+See Also: GROUP
           TRUE SIGHT, INFRAVISION, DETECT INVISIBLE
 #
 "BUY" "SELL" "LIST"
 
   Commands for the shops - very useful too !
 
-See also: PAWN, VALUE, BANK, IDENTIFY
+See Also: PAWN, VALUE, BANK, IDENTIFY, SWINDLE
 #
 "WEATHER"
 
   If you are uncertain whether the sun is shining or the rain is
 pouring down.
 
-See also: CONTROL WEATHER, CALL LIGHTNING, SUNRAY
+See Also: CONTROL WEATHER, CALL LIGHTNING, SUNRAY
 #
 "READ"
 
@@ -944,7 +944,7 @@ trading and, indeed, surviving in a world where the only safe prospect
 is death in the end.  (They usually have a few thousand hitpoints and
 can shoot through schools).
 
-See also: BUY, SELL, LIST, VALUE, PAWN, BANK, IDENTIFY
+See Also: BUY, SELL, LIST, VALUE, PAWN, BANK, IDENTIFY
 #
 "SOCIALS"
 
@@ -979,7 +979,7 @@ Commands mainly for social interaction:
   All of these social commands DO work, if you notice any typo's or
 errors please notify your nearest God ASAP!
 
-See also: PAGE, WRITE
+See Also: PAGE, WRITE
 #
 "WIZHELP"
 
@@ -999,7 +999,7 @@ However, they lack the ability to use magic of any sort. You can
 improve your skills by using the practice command, in the room of the
 swordspeople's guild with the guildmaster (usually the last room)
 
-See also: BASH, KICK, DODGE, BERSERK, PARRY, RESCUE
+See Also: BASH, KICK, DODGE, BERSERK, PARRY, RESCUE
 #
 "THIEF"
 
@@ -1012,7 +1012,7 @@ avoiding monsters, detecting and removing traps and selling and buying
 items at the black market. You can improve you skills by using the
 practice command.
 
-See also: HIDE, STEAL, PICK, BACKSTAB, DODGE, TRIP, SNEAK,
+See Also: HIDE, STEAL, PICK, BACKSTAB, DODGE, TRIP, SNEAK,
                  DUAL WIELD, QUICK DRAW, SEARCH, CIRCLE
 #
 "SPLIT"
@@ -1021,7 +1021,7 @@ See also: HIDE, STEAL, PICK, BACKSTAB, DODGE, TRIP, SNEAK,
 i.e.: split 5000, if there are 2 members in the group each will receive
 2500 coins and so on.
 
-See also: GROUP, RESTRICTIONS, BANK
+See Also: GROUP, RESTRICTIONS, BANK
 #
 "CLERIC"
 
@@ -1029,7 +1029,7 @@ See also: GROUP, RESTRICTIONS, BANK
 though it is possible to learn more violent spells.  You can improve
 your spells by using the practice command.
 
-See also: PRACTICE, RESTRICTIONS, LEVELS, CAST, SPELLS, RULES,
+See Also: PRACTICE, RESTRICTIONS, LEVELS, CAST, SPELLS, RULES,
                    ATTACKS
 #
 "MAGE" "MAGIC USER"
@@ -1038,7 +1038,7 @@ See also: PRACTICE, RESTRICTIONS, LEVELS, CAST, SPELLS, RULES,
 does not control the nature, and can therefore not bless and such. You
 can improve your spells by using the practice command.
 
-See also: PRACTICE, RESTRICTIONS, LEVELS, CAST, SPELLS, RULES,
+See Also: PRACTICE, RESTRICTIONS, LEVELS, CAST, SPELLS, RULES,
                    ATTACKS
 #
 "PRACTICE" 
@@ -1056,7 +1056,7 @@ and experience.
        command in the following format "prac <class name>" to get a
        listing of spells/skills of a particular class.
 
-See also: GAIN, WISDOM, INTELLIGENCE, ATTRIBUTE, LEARNING
+See Also: GAIN, WISDOM, INTELLIGENCE, ATTRIBUTE, LEARNING
 #
 "EXITS"
 
@@ -1091,7 +1091,7 @@ i.e.: bug the entire game crashes when I type 'put bag in bag'
     idea make a restaurant in Midgaard
     typo 'sence' should be spelled 'sense'
 
-See also: PAGE, WRITE
+See Also: PAGE, WRITE
 #
 "QUIT"
 
@@ -1101,7 +1101,7 @@ simply left on the ground. If you wish to have your equipment put away
 until you are able to come back, you will have to find an inn and rent
 a room.
 
-See also: INNS
+See Also: INNS
 #
 "INNS"
 
@@ -1111,7 +1111,7 @@ may use inns to store your gathered equipment while you are not
 playing the game (we all have to sleep sometimes, there is no shame in
 that).
 
-See also: OFFER, RENT, CHECKIN
+See Also: OFFER, RENT, CHECKIN
 #
 "OFFER" "RENT" "CHECKIN"
 
@@ -1124,7 +1124,7 @@ will store your items as long as you have the gold to pay the rent.
 the daily rent charges.  Characters that have been rented with
 check-in are also safe from purges for longer.
 
-See also: INN, PURGE
+See Also: INN, PURGE
 #
 "GET" "TAKE"
 
@@ -1139,7 +1139,7 @@ i.e.: get dagger bag"
     get all from corpse
     get 2.bread (will get the 2nd bread on the floor)
 
-See also: DROP, PUT
+See Also: DROP, PUT
 #
 "PUT"
 
@@ -1150,13 +1150,13 @@ See also: DROP, PUT
      put 9*bread in bag
      put 2.bread in bag (will put the 2nd bread in inventory into the bag)
 
-See also: GET
+See Also: GET
 #
 "EXAMINE"
 
   May give you some valuable information about an item, or a monster.
 
-See also: LOOK
+See Also: LOOK
 #
 "WRITE"
 
@@ -1164,7 +1164,7 @@ See also: LOOK
 your message and when you are done use the @ to save it.  You can use
 paper and pens to write also.
 
-See also: LINEEDITOR
+See Also: LINEEDITOR
 #
 "NEWS"
 
@@ -1180,7 +1180,7 @@ idea to sit and rest for awhile; or maybe even take a nap.  Caution
 don’t sleep in open areas of town. Creatures like wombats and fidos
 like to attack sleeping players!
 
-See also: CONSTITUTION, MANA, HP, MOVEMENT
+See Also: CONSTITUTION, MANA, HP, MOVEMENT
 #
 "POUR"
 
@@ -1193,7 +1193,7 @@ not simply follow that person? For example: "Follow joe". If you are
 following someone and you wish to stop doing that, then all you have
 to do is follow yourself: "follow <your name>".
 
-See also: GROUP, RESTRICTIONS, LEVELS
+See Also: GROUP, RESTRICTIONS, LEVELS
 #
 "FLEE"
 
@@ -1207,7 +1207,7 @@ who wants to live forever?
 NOTE:  fleeing is not guaranteed under any circumstances, and is, in
        fact not particularly reliable.
 
-See also: HP, SET FLEE
+See Also: HP, SET FLEE
 #
 "IMPLEMENTOR"
 
@@ -1217,7 +1217,7 @@ may incur their wrath or benevolent gifts. If you have a severe game
 problem or a problem with another immortal, these are the people to
 see.
 
-See also: PAGE, BUG, IDEA, TYPO, WRITE
+See Also: PAGE, BUG, IDEA, TYPO, WRITE
           EDIT
 #
 "GUILD"
@@ -1230,7 +1230,7 @@ your increase in powers your local guildmaster will not be able to
 help you anymore and you must search for a new guildmaster to study
 under.
 
-See also: PRACTICE, GAIN, ATTRIBUTE, RESTRICTIONS
+See Also: PRACTICE, GAIN, ATTRIBUTE, RESTRICTIONS
                    LEVELS, ATTACKS
 #
 "INFO"
@@ -1260,13 +1260,13 @@ Type: Immortals Only!
 
   Tells you who is logged on to the game, and where they are playing from.
 
-See also: IMMWHO
+See Also: IMMWHO
 #
 "LEVELS"
 
   Lists the levels of your class. 
 
-See also: RESTRICTIONS, ATTACKS
+See Also: RESTRICTIONS, ATTACKS
 #
 "SET"
 Usage: set <field> <value>
@@ -1300,7 +1300,7 @@ Here is a list of possible fields for 'set':
   By omitting the <value> segment of this command, you will be shown
 the current setting for that particular <field>.
 
-See also: SET NAME, SET TITLE, SET DELAY, SET BRIEF, SET CONTINUOUS,
+See Also: SET NAME, SET TITLE, SET DELAY, SET BRIEF, SET CONTINUOUS,
                 SET COMPACT, SET ECHO, SET WIMPY, SET FLEE,
                 SET DISPLAY, SET AGGRESSIVE, SET COLOR, SET NOTELL,
                 SET AUTOEXIT
@@ -1317,7 +1317,7 @@ mean the difference between life and death!
 
 Usage: set brief < on | off >
 
-See also: COMPACT, FLAGS, SET
+See Also: COMPACT, FLAGS, SET
 #
 "!"
 
@@ -1394,7 +1394,7 @@ Syntax: quaff <potion>
 potions in battle there is a chance that they will break before you
 can quaff them!
 
-See also: BREATH
+See Also: BREATH
 #
 "RECITE SCROLLS"
 Syntax: recite <scroll> <target>
@@ -1402,7 +1402,7 @@ Syntax: recite <scroll> <target>
   Is used to "read" a magical scroll. Target can be an object,
 character or nothing (which may be yourself).
 
-See also: RECALL, IDENTIFY
+See Also: RECALL, IDENTIFY
 #
 "USE" "STAFF STAVES" "WANDS" "RODS"
 Syntax: use <staff>
@@ -1420,7 +1420,7 @@ either a character or an object.
 the grab or hold commands). You must still supply the name of the
 staff or wand to avoid confusion.
 
-See also: AREAAFFECT, HOLD
+See Also: AREAAFFECT, HOLD
 #
 "HELP"
 
@@ -1434,7 +1434,7 @@ help sneak
 help fireball
 help warrior
 
-  The end of many help files contains a see also: section.
+  The end of many help files contains a See Also: section.
 
     See Also: <topic 1> <topic 2> <topic 3>
 
@@ -1443,7 +1443,7 @@ system.  It should prove easy to use once you are familiar with the
 format and will allow you access to any topic accessible at your
 level.
 
-See also: BUG, IDEA, TYPO, PAGE
+See Also: BUG, IDEA, TYPO, PAGE
 #
 "ADVANCE"
 Level:  Immortals Only!
@@ -1499,7 +1499,7 @@ Usage: set compact < on | off >
   If you have a small display you might want to use this command. It
 turns off (or on) the extra newline after output to your screen.
 
-See also: BRIEF, FLAGS, SET
+See Also: BRIEF, FLAGS, SET
 #
 "DEAFEN"
   Type deafen and all shouts and player death messages and other
@@ -1507,7 +1507,7 @@ mortal channels are no longer heard.
   Type deafen once again and shouts and player death messages can once
 again be heard.
 
-See also: CHANNELS
+See Also: CHANNELS
 #
 "DISPLAY" "SET DISPLAY"
 Usage: set display < on | off >
@@ -1517,7 +1517,7 @@ will display Hitpoints, Mana and Movement (H M V) according to your
 class.  Players who are able to cast spells will see all three,
 while non casting players will see only Hitpoints and Movement.
 
-See also: SET
+See Also: SET
 #
 "WIMP MODE" "WIMPY" "SET WIMPY"
 Usage: set wimpy < on | off >
@@ -1529,7 +1529,7 @@ take before automatically fleeing is given by your 'flee' setting.
 NOTE:  fleeing is not guaranteed under any circumstances, and is, in
        fact not particularly reliable.
 
-See also: SET FLEE
+See Also: SET FLEE
 #
 "SET FLEE"
 Usage: set flee <number>
@@ -1543,7 +1543,7 @@ any effect set wimpy must be on.
 NOTE:  fleeing is not guaranteed under any circumstances, and is, in
        fact not particularly reliable.
 
-See also: FLAGS, SET, SET WIMPY
+See Also: FLAGS, SET, SET WIMPY
 #
 "EDIT"
 Level: Immortals Only!
@@ -1615,7 +1615,7 @@ editing.
            room at one time.  The TUNNEL roomflag must be set, although
            use of edit tunn X  automatically sets the flag.           
 
-See also: ROOMFLAGS, ROOMSECTOR, ROOMTELEPORT, RSAVE, RLOAD, INSTAZONE
+See Also: ROOMFLAGS, ROOMSECTOR, ROOMTELEPORT, RSAVE, RLOAD, INSTAZONE
 #
 "DOORFLAGS"
 Syntax: edit ex <dir> <doorflags> <key> <to_room>
@@ -1628,7 +1628,7 @@ Syntax: edit ex <dir> <doorflags> <key> <to_room>
   So a visible pickproof door would have flags of 33.  If door isn't
 set then the rest of the flags are meaningless.
 
-See also: EDIT
+See Also: EDIT
 #
 "ROOMFLAGS"
 Syntax: edit fs (ROOMFLAGS) (SECTORFLAGS)
@@ -1655,7 +1655,7 @@ NO_MOB and INDOORS you would add the flag's together i.e.... edit fs 12
    GOD_RM      8192 /* This room is for IMPs only
    NO_RECALL  16384 /* Does not allow you to recall out of the room */
 
-See also: REDIT, ROOMSECTOR, ROOMFLAGS, ROOMTELEPORT, RSAVE 
+See Also: REDIT, ROOMSECTOR, ROOMFLAGS, ROOMTELEPORT, RSAVE 
                RLOAD, INSTAZONE
 #
 "BREATH"
@@ -1697,7 +1697,7 @@ weapons exceed the CON restriction and even a 50th level monster can
 do full damage.  Since most huge monsters have huge hitpoints, this
 can be a LOT of damage.  Do not ever fight a titanium dragon.
 
-See also: KILL, QUAFF, AREAAFFECT, RULES
+See Also: KILL, QUAFF, AREAAFFECT, RULES
 #
 "ASSIST"
 
@@ -1710,7 +1710,7 @@ between 1.golem and 2.golem (or 1.lamia that just entered the room).
 Even though monsters of the same type assist each other in combat,
 ASSIST is better because you will eliminate one aggressor much faster.
 
-See also: RESCUE, HRESCUE
+See Also: RESCUE, HRESCUE
           KILL, RULES
 #
 "ECHO"
@@ -1748,7 +1748,7 @@ player killed is NOT good form.
   In a shop, this command will tell you what the shopkeeper is willing
 to pay for the item.
 
-See also: SELL, PAWN
+See Also: SELL, PAWN
 #
 "LIST"
 
@@ -1769,7 +1769,7 @@ disappear and reappear in the target room.
 it, additional people will not be able to GOTO there.  Get an
 inhabitant to TRANSFER you in.
 
-See also: TRANSFER
+See Also: TRANSFER
 #
 "FOOD"
 
@@ -1778,7 +1778,7 @@ can find bakers, and various other shops to buy food....  Pls note
 that you can be poisoned by the wrong food! So be careful what you
 pick up for food!
 
-See also: BUY, TASTE
+See Also: BUY, TASTE
 #
 "GAIN"
 
@@ -1791,7 +1791,7 @@ needed to place you one away from the next highest level.
   When you gain, the experience necessary for the level will be
 deducted, as if spent.
 
-See also:  GUILD, ATTRIBUTE, CONSTITUTION, WISDOM, INTELLIGENCE
+See Also:  GUILD, ATTRIBUTE, CONSTITUTION, WISDOM, INTELLIGENCE
                     LEVELS, SPELLS, CAST, ATTACKS, DEATH
 #
 "ALIGNMENT"
@@ -1804,7 +1804,7 @@ use them if you are the improper alignment. Your alignment changes
 based on your level, class and the level and alignment of what you are
 fighting.
 
-See also: SCORE, ATTRIBUTE
+See Also: SCORE, ATTRIBUTE
 #
 "DODGE"
 Type:   warrior/thief/paladin/ranger
@@ -1815,7 +1815,7 @@ Syntax: None, it works automatically in battle.
 (i.e.: it's automatic).  Whether you dodge a blow or not depends on your
 dexterity.
 
-See also: ATTRIBUTE, DEXTERITY
+See Also: ATTRIBUTE, DEXTERITY
 #
 "BERSERK"
 Type:   warrior
@@ -1829,11 +1829,11 @@ Doing this will make it where you do MUCH greater damage to the
 monster you are fighting because of your great adrenaline rush.
 However, you can not flee while in the BERSERK mode of combat.
 
-See also: MANA
+See Also: MANA
 #
 "GROUP SPELLS"
 
-See also: GROUP ARMOR, GROUP SIGHT , GROUP INVISIBLE, 
+See Also: GROUP ARMOR, GROUP SIGHT , GROUP INVISIBLE, 
                  GROUP CURE LIGHT, GROUP FLY, GROUP DETECT INVISIBILITY,
                  GROUP WATERBREATH, GROUP RECALL
 #
@@ -1881,7 +1881,7 @@ skill.
 *note* Nobody enjoys being pushed around, and doing so risks an
        attack by your victim.
  
-See also: STRENGTH
+See Also: STRENGTH
 #        
 "RUN"
 
@@ -1893,14 +1893,14 @@ going, because you might run into a death trap...
  
 Usage: RUN <DIRECTION>
  
-SEE ALSO: MOVEMENT
+See Also: MOVEMENT
 #
 "HOLD"
 
   This command will let you hold an item that is holdable.  For
 example: Stone, bag, tulip and other small items you can wear.
 
-See also: GRAB, RESTRICTIONS, LEVELS, IDENTIFY
+See Also: GRAB, RESTRICTIONS, LEVELS, IDENTIFY
 #
 "DISARM"
 Type:   warrior/thief/paladin/ranger
@@ -1928,7 +1928,7 @@ Your ability to track is also affected by weather.
 *note* Players who are using track via the minor/major track spells,
        minor track is zone sensitive and major track is across zones.
 
-See also: MINOR TRACK, MAJOR TRACK
+See Also: MINOR TRACK, MAJOR TRACK
 #
 "MINOR TRACK"
 Type:   mage/druid
@@ -1941,7 +1941,7 @@ and seek out mobs or players.
 *note* Once affected by the minor track spell, use the "track"
        command to begin seeking your target.
 
-See also: TRACK
+See Also: TRACK
           MAJOR TRACK
 #
 "MAJOR TRACK"
@@ -1956,7 +1956,7 @@ spell MINOR TRACK.
 *note* Once affected by the major track spell, use the "track"
        command to begin seeking your target.
 
-See also: TRACK
+See Also: TRACK
           MINOR TRACK
 #
 "SET TITLE" "TITLE"
@@ -1969,7 +1969,7 @@ Usage: set title <new title>
 *note* Please keep in mind that people of all ages are welcome at
        The Dead of Night.
 
-See also: WHO, SET
+See Also: WHO, SET
 #
 "MANA"
 
@@ -1980,7 +1980,7 @@ faster by resting or sleeping. Remember to eat and drink in order to
 regain Mana faster! AGE also plays a part in mana recovery.
 
 
-See also: ATTRIBUTE, CONSTITUTION, SLEEP, REST, AGE
+See Also: ATTRIBUTE, CONSTITUTION, SLEEP, REST, AGE
 
 #
 "HIT POINTS" "HP"
@@ -1989,7 +1989,7 @@ See also: ATTRIBUTE, CONSTITUTION, SLEEP, REST, AGE
 health.  When your hits get to 0 or below, you most likely will die,
 unless you get healed by a player. Keep an eye on these points carefully!
 
-See also: WIMPY, FLEE, HEAL
+See Also: WIMPY, FLEE, HEAL
 #
 "MOVEMENT POINTS"  
 
@@ -2000,7 +2000,7 @@ move points get to 0, you can't move until you rest or sleep to regain
 them.  Wait a while, and you will regain your hits, mana and moves,
 based on your constitution stat.
 
-See also: ATTRIBUTE, CONSTITUTION, SLEEP, REST, AGE, REFRESH
+See Also: ATTRIBUTE, CONSTITUTION, SLEEP, REST, AGE, REFRESH
 #
 "DAMAGE"
 
@@ -2010,7 +2010,7 @@ or even wield.  The higher the damage you have the harder you hit.
 The message you see is based on the % damage that you are doing
 relative to the current hitpoints of your target.
 
-See also: ATTRIBUTE, TOHIT, IDENTIFY, ENCHANT WEAPON
+See Also: ATTRIBUTE, TOHIT, IDENTIFY, ENCHANT WEAPON
 #
 "TOHIT"
 
@@ -2018,7 +2018,7 @@ See also: ATTRIBUTE, TOHIT, IDENTIFY, ENCHANT WEAPON
 on your to-hit to the opponents thaco or ac(armor class).  It is affected
 by your attributes, equipment you wear or hold, or even by magical spells.
 
-See also: ATTRIBUTE, DAMAGE, IDENTIFY, ENCHANT WEAPON
+See Also: ATTRIBUTE, DAMAGE, IDENTIFY, ENCHANT WEAPON
 #
 "FILET"
 
@@ -2026,7 +2026,7 @@ See also: ATTRIBUTE, DAMAGE, IDENTIFY, ENCHANT WEAPON
 is a maximum amount of filets for each corpse according to the weight
 of the corpse and how much meat is on it.
 
-See also: TASTE, EAT
+See Also: TASTE, EAT
 #
 "RULES"
 
@@ -2055,7 +2055,7 @@ See also: TASTE, EAT
   Punishment can be very harsh from, keeping you in hell to banning
 your site from the game.
 
-See also:  AREAAFFECT, PAGE, WRITE, PASSWORD, CHPWD
+See Also:  AREAAFFECT, PAGE, WRITE, PASSWORD, CHPWD
 #            
 "NOTCH"
  
@@ -2065,7 +2065,7 @@ at a creature.
  
 Usage: notch <missile> after wielding the bow or other range weapon type.
  
-See also: ARCHERY, THROW
+See Also: ARCHERY, THROW
 #
 "THROW"
 Class:  thief
@@ -2077,7 +2077,7 @@ target in an adjacent room. Your victim will likely be enraged and
 charge, but this is useful for facing one opponent at a time rather
 than several in the same room.
 
-See also: ARCHERY
+See Also: ARCHERY
 #
 "FARLOOK"
  
@@ -2098,7 +2098,7 @@ that can be fired at, or thrown at.
  
 Usage: scan <direction - not required>
  
-SEE ALSO: NOTCH, FARLOOK, TRUE SIGHT, GREAT SIGHT, ARCHERY, THROW
+See Also: NOTCH, FARLOOK, TRUE SIGHT, GREAT SIGHT, ARCHERY, THROW
 #
 "CLS"
  
@@ -2116,7 +2116,7 @@ Be careful this is a dangerous command if you don’t know what area you
 are going into! No reimbursements will be given for a misused
 aggressive command.
 
-See also: FLAGS, SET
+See Also: FLAGS, SET
 #
 "SET COLOR" "COLOR"
 Usage: set color < on | off >
@@ -2128,13 +2128,13 @@ easier to see your hitpoints in your prompt when they are being
 displayed in red).  You must be in VT100 or ANSI mode to toggle this
 feature.
 
-See also: FLAGS, SET
+See Also: FLAGS, SET
 #
 "FLAGS"
  
   This command will list your currently active player-selected flags.
 
-See also: BRIEF, COMPACT, NOTELL, NOSHOUT, AGGRESSIVE, COLOR
+See Also: BRIEF, COMPACT, NOTELL, NOSHOUT, AGGRESSIVE, COLOR
                    AUTOEXIT, SET
 #
 "SET NOTELL" "NOTELL"
@@ -2144,7 +2144,7 @@ Usage: set notell < on | off >
 from immortals.  This is a good command for you anti-social people out
 there.
 
-See also: FLAGS, SET
+See Also: FLAGS, SET
 #
 "SET AUTOEXIT" "AUTOEXIT"
 Usage: set autoexit < on | off >
@@ -2171,7 +2171,7 @@ certain spells, and you also get hitpoint, mana, and movement points
 back much slower.  All you have to do is tag someone while you are
 it...
 
-See also: MANA, HPS, MOVEMENT
+See Also: MANA, HPS, MOVEMENT
 #
 "DRUID"
 
@@ -2192,7 +2192,7 @@ use some magic.
   Druids also gain mana, hitpoints and movement faster while in their
 natural environment - the wilderness.
 
-See also: PRACTICE, GAIN, RESTRICTIONS, RULES, ATTRIBUTE, 
+See Also: PRACTICE, GAIN, RESTRICTIONS, RULES, ATTRIBUTE, 
                    SPELLS, CAST, ATTACKS
 #
 "PALADIN"
@@ -2203,7 +2203,7 @@ will rarely deny a call for aid. All in all they are more highly
 trained than normal warriors, have more skills and have some use of
 minor magic.
 
-See also: PRACTICE, GAIN, RESTRICTIONS, ATTRIBUTE, RULES,
+See Also: PRACTICE, GAIN, RESTRICTIONS, ATTRIBUTE, RULES,
                    LEVELS, SPELLS, CAST, ATTACKS
 #
 "PSIONIST"
@@ -2214,7 +2214,7 @@ prowess they almost more than make up for in their mental powers. In
 addition to their psychic powers the Psionist also has some mastery of
 minor magic.
 
-See also: PRACTICE, GAIN, ATTRIBUTE, RESTRICTIONS, LEVELS,
+See Also: PRACTICE, GAIN, ATTRIBUTE, RESTRICTIONS, LEVELS,
                    CAST, SPELLS, RULES, ATTACKS
 #
 "SHIFT"
@@ -2234,7 +2234,7 @@ any special affects, but not the skills or abilities of that creature.
        Also, the shifter is limited by his level as to what he may
        shift into.
 
-See also: ATTRIBUTE
+See Also: ATTRIBUTE
 #
 "SHAPESHIFTER" "SHIFTER" "LYCANTHROPE"
 
@@ -2247,7 +2247,7 @@ their evolutionary descendants.
 they may change form at will and that they also possess some magical
 abilities.
 
-See also: PRACTICE, GAIN, RESTRICTIONS, RULES, ATTRIBUTE, 
+See Also: PRACTICE, GAIN, RESTRICTIONS, RULES, ATTRIBUTE, 
                    SPELLS, CAST, ATTACKS
 #
 "BRAINSTORM"
@@ -2261,7 +2261,7 @@ Damage: levelD9
 extremely painful mind tremors in the heads of everyone who is not
 grouped with the psionist.
 
-See also: AREA AFFECT
+See Also: AREA AFFECT
           MINDBLAST, COMBUST, THOUGHT THROW, CONSTRICT
 #
 "BLAST" "MINDBLAST"
@@ -2279,7 +2279,7 @@ blow an opponents head apart.
 of the victim.  The paralysis can be lifted only through time, or the
 curative powers of a healing spell.
 
-See also: BRAINSTORM, COMBUST, THOUGHT THROW, CONSTRICT
+See Also: BRAINSTORM, COMBUST, THOUGHT THROW, CONSTRICT
 #
 "COMBUST" "SPONTANEOUS COMBUSTION"
 Class:  psionist
@@ -2292,7 +2292,7 @@ Damage: levelD7
 spontaneously combust, literally causing the victim to erupt in
 flames.
 
-See also: BRAINSTORM, MINDBLAST, THOUGHT THROW, CONSTRICT
+See Also: BRAINSTORM, MINDBLAST, THOUGHT THROW, CONSTRICT
 #
 "THOUGHT THROW"
 Class:  psionist
@@ -2305,7 +2305,7 @@ Damage: levelD5
 devastating psychic force at his victim, often crushing them against a
 wall or some other obstruction in the room.
 
-See also: BRAINSTORM, MINDBLAST, COMBUST, CONSTRICT
+See Also: BRAINSTORM, MINDBLAST, COMBUST, CONSTRICT
 #
 "CONSTRICT"
 Class:  psionist
@@ -2317,7 +2317,7 @@ Damage: levelD3
   With focused psychic power, the psionist can constrict a victims
 throat, cutting off their air and strangling them.
 
-See also: BRAINSTORM, MINDBLAST, COMBUST, THOUGHT THROW
+See Also: BRAINSTORM, MINDBLAST, COMBUST, THOUGHT THROW
 #
 "DRAIN MANA"
 Class:  psionist
@@ -2343,7 +2343,7 @@ to be hypnotized.
 
 *note* A failed attempt at hypnosis may enrage the victim!
 
-See also: CHARM
+See Also: CHARM
           GROUP
 #
 "LEVITATE"
@@ -2355,7 +2355,7 @@ Syntax: levi <target>
   Through the power of the mind, the psionist may defy gravity and
 levitate himself and others above the ground.
 
-See also: FLY
+See Also: FLY
 #
 "MEDITATE MEDITATION"
 Class:  psionist
@@ -2387,7 +2387,7 @@ Syntax: adren <target>
 way that adrenaline is released into the their system. The rush of
 adrenaline puts the target in a frenzy causing them to fight fiercely.
 
-See also: STRENGTH, TOHIT, DAMAGE
+See Also: STRENGTH, TOHIT, DAMAGE
 #
 "LESSER GATEWAY"
 Class:  psionist
@@ -2409,7 +2409,7 @@ leads.
           You take your life into your own hands if you step through a
           gateway without looking at what's on the other side.
 
-See also: GREATER GATEWAY
+See Also: GREATER GATEWAY
 #
 "GREATER GATEWAY"
 Class:  psionist
@@ -2426,7 +2426,7 @@ utilize the gateway.
           You take your life into your own hands if you step through a
           gateway without looking at what's on the other side.
 
-See also: LESSER GATEWAY
+See Also: LESSER GATEWAY
 #
 "VANISH"
 Class:  psionist
@@ -2438,7 +2438,7 @@ Syntax: vanish
 skills, Vanish, sets up a mental block in the minds of those around
 him, causing the Psionist to vanish from sight.
 
-See also:  VISIBLE
+See Also:  VISIBLE
 #
 "CANIBALIZE"
 Class:  psionist
@@ -2461,7 +2461,7 @@ are not afraid to let it loose every now and again. This skill delves
 deep into the human Psyche and brings forth an evil nightmare of an
 apparition to fight for the summoner.
 
-See also: GROUP, ORDER
+See Also: GROUP, ORDER
 #
 "GREAT SIGHT"
 Class:  psionist
@@ -2475,7 +2475,7 @@ Psionist's watchful eyes. This skill will also allow the psionist to
 look into adjoining rooms and see what they look like. Type look <dir>
 to use this.
 
-See also: TRUE SIGHT, DETECT INVISIBLE, SENSE LIFE, SENSE AURA,
+See Also: TRUE SIGHT, DETECT INVISIBLE, SENSE LIFE, SENSE AURA,
                  INFRAVISION
 #
 "SPELL SHIELD"
@@ -2501,7 +2501,7 @@ performing the heroic rescue frees all of his friends from combat,
 while he valiantly takes on all of the foes that were fighting his
 allies.
 
-See also: RESCUE 
+See Also: RESCUE 
           ALIGNMENT
 #
 "BLESSING"
@@ -2518,7 +2518,7 @@ note the more pure and powerful the Paladin is the more power is
 bestowed by the blessing. This is truly the one of the most powerful
 skills that a paladin has.
 
-See also: ALIGNMENT
+See Also: ALIGNMENT
 #
 "LAY HANDS" 
 Class:  paladin
@@ -2532,7 +2532,7 @@ Paladins choice. The power of the healing is drawn from the Purity and
 Power of the Paladin, and cannot be used upon creatures evil in
 nature.
 
-See also: ALIGNMENT
+See Also: ALIGNMENT
 #
 "WARCRY"
 Class:  paladin
@@ -2552,7 +2552,7 @@ as the power of the enemy he is fighting.
        good alignment, while the opposite is true for those who are
        evil in nature.
 
-See also: ALIGNMENT
+See Also: ALIGNMENT
 #
 "RANGER"
 
@@ -2570,7 +2570,7 @@ capability.
   Rangers also gain mana, hitpoints and movement faster while in their
 natural environment - the wilderness.
 
-See also: PRACTICE, GAIN, ATTRIBUTE, RESTRICTIONS, RULES,
+See Also: PRACTICE, GAIN, ATTRIBUTE, RESTRICTIONS, RULES,
                    LEVELS, CAST, SPELLS, ATTACKS
 #
 "RATION"
@@ -2585,7 +2585,7 @@ developed into some of the best cooks in the realms. Their food is so
 good that one eating their food will be cured of minor ailments.
 Despite their best intentions, this food will occasionally spoil.
 
-See also: EAT, TASTE
+See Also: EAT, TASTE
 #
 "ARCHERY"
 Class:  ranger
@@ -2597,7 +2597,7 @@ skill of archery. With a bow and a supply of arrows, the ranger can
 inflict mortal wounds from varied distances. But beware, no creature
 enjoys being showered with lethal missiles and will charge the source.
 
-See also: NOTCH, THROW
+See Also: NOTCH, THROW
 #
 "BEFRIEND"
 Class:  druid/ranger
@@ -2637,7 +2637,7 @@ potions.
   Some of the reagents are well known, others are shrouded in mystery
 and riddles.
 
-See also: REAGENTS
+See Also: REAGENTS
 #
 "REAGENTS"
 
@@ -2664,7 +2664,7 @@ cure critic     a strange plant who's leaves have a distinct and pungent
 heal            little is known of this mysterious reagent, except that
                 it is some type of dark berry.
 
-See also: BREW
+See Also: BREW
 #
 "TAN"
 Class:  druid/ranger
@@ -2702,25 +2702,25 @@ blackjack.
 
   the ghostly casino dealer
 
-See also: BANK
+See Also: BANK
 #
 "RECALL"
 
   Recall allows a person to either transport oneself back to the place
-he/she rented (See also: WORD OF RECALL, SUCCOR) or to send SOMEONE
-else to the place of the caster's place of rent. (See also: SUCCOR)
+he/she rented (See Also: WORD OF RECALL, SUCCOR) or to send SOMEONE
+else to the place of the caster's place of rent. (See Also: SUCCOR)
 Note that you cannot recall polymorph players or tree players.  Laron
 carries an extensive supply of recall scrolls for those who can not
 acquire them through arcane means.
 
-See also: SUCCOR, WORD OF RECALL, POLY, TREE
+See Also: SUCCOR, WORD OF RECALL, POLY, TREE
 #
 "WISDOM"
 
   Wisdom is the attribute of the player that mainly deals with how
 many chances he/she may learn new skills/spells.
 
-See also: GAIN, ATTRIBUTE, INTELLIGENCE
+See Also: GAIN, ATTRIBUTE, INTELLIGENCE
 #
 "INTELLIGENCE"
 
@@ -2729,7 +2729,7 @@ how well and how quickly he/she may learn a skill/spell. Intelligence
 also is used in certain spells such as charm, and it is also used in
 conjunction with track.
 
-See also: ATTRIBUTE, WISDOM, TRACK
+See Also: ATTRIBUTE, WISDOM, TRACK
           CHARM
 #
 "CONSTITUTION"
@@ -2738,14 +2738,14 @@ See also: ATTRIBUTE, WISDOM, TRACK
 how many hit points a person may get while gaining and how fast a player
 will recover hit points, mana and movement.
 
-See also: HP, MOVEMENT, MANA, GAIN
+See Also: HP, MOVEMENT, MANA, GAIN
 #
 "DEXTERITY"
 
   Dexterity is the attribute of the player that works with AC and
 DODGE.  The higher your Dexterity the more effective dodge is.
 
-See also: ATTRIBUTES, DODGE, AC
+See Also: ATTRIBUTES, DODGE, AC
 #
 "STRENGTH"
 
@@ -2753,7 +2753,7 @@ See also: ATTRIBUTES, DODGE, AC
 abilities: how heavy a weapon you can wield, how much equipment you
 can carry, and with great strength a damage bonus in battles.
 
-See also: ATTRIBUTE, WIELD
+See Also: ATTRIBUTE, WIELD
 #
 "RESISTANCES"
 
@@ -2763,7 +2763,7 @@ receive HALF the damage normally done back that attack,
   NOTE - some creatures are naturally resistant to certain attacks
 it's up to you to find out which!
 
-See also: ATTRIBUTE, IMMUNITIES, SAVING THROWS
+See Also: ATTRIBUTE, IMMUNITIES, SAVING THROWS
           STONE SKIN, PETRIFY
 #
 "IMMUNITIES"
@@ -2773,7 +2773,7 @@ damage that would normally be done by that attack. Certain equipment
 can provide immunities. Unfortunately, many creatures are naturally
 immune to certain attacks!
 
-See also: ATTRIBUTE, RESISTANCES, SAVING THROWS, IDENTIFY
+See Also: ATTRIBUTE, RESISTANCES, SAVING THROWS, IDENTIFY
 #
 "SAVING THROWS"
 
@@ -2782,7 +2782,7 @@ chance of avoiding magical attacks and breath weapons. The LOWER the
 saving throws the better! Equipment and certain spells can improve
 saving throws.
 
-See also: ATTRIBUTE, IDENTIFY
+See Also: ATTRIBUTE, IDENTIFY
           BLESS
 #
 "PAWN"
@@ -2790,7 +2790,7 @@ See also: ATTRIBUTE, IDENTIFY
   Slick Willy's shop which is located on Penny Lane in Migaard will
 BUY anything which you wish to sell. Just type sell <object>.
 
-See also: SHOP, SELL, VALUE, BANK
+See Also: SHOP, SELL, VALUE, BANK
 #
 "CSOCKET"
 Type:   Used to cut the links of players and kick them off the game
@@ -2802,7 +2802,7 @@ users and in the left hand side of the user's name is a number. That
 number is the players socket. To cut the players link type csocket
 <socket number>.
 
-See also: USERS, LINK, CHOMP, PURGE, FORCE
+See Also: USERS, LINK, CHOMP, PURGE, FORCE
 #
 "ZRESET"
 Type:   Used to restart and existing zone with all of its mobs/objs
@@ -2833,7 +2833,7 @@ Syntax:  rsave <beginning room number of block> <end room number of block>
 
   AND PLEASE RSAVE REGULARLY!!!!!!!
 
-See also: REDIT, RLOAD, ROOMTELEPORT, ROOMFLAGS, ROOMSECTOR, INSTAZONE
+See Also: REDIT, RLOAD, ROOMTELEPORT, ROOMFLAGS, ROOMSECTOR, INSTAZONE
 #
 "RLOAD"
 Type:   Loads a block rooms you have RSAVED
@@ -2846,7 +2846,7 @@ after crash/reboots and must rload them to access them.
 
    PLEASE RSAVE REGULARLY!!!!!!!!!!!
 
-See also: REDIT, RLOAD, ROOMTELEPORT, ROOMSECTOR, ROOMFLAGS, INSTAZONE
+See Also: REDIT, RLOAD, ROOMTELEPORT, ROOMSECTOR, ROOMFLAGS, INSTAZONE
 #
 "INSTAZONE"
 Type:   Used to create the actual zone file for the area your are working on.
@@ -2861,7 +2861,7 @@ instazone. NOTE that this can only be done once! You can not
 continually instazone if you screw up an IMP must delete your old zone
 file before you can instazone again!
 
-See also: REDIT, RSAVE, RLOAD, ROOMTELEPORT, ROOMSECOTR, ROOMFLAGS
+See Also: REDIT, RSAVE, RLOAD, ROOMTELEPORT, ROOMSECOTR, ROOMFLAGS
 #
 "AREA AFFECT" "AREAAFFECT"
 
@@ -2869,7 +2869,7 @@ See also: REDIT, RSAVE, RLOAD, ROOMTELEPORT, ROOMSECOTR, ROOMFLAGS
 the room you are in when you utilize them. Offensive area affects are
 prohibited in pc populated areas i.e..... Migaard.
 
-See also: RULES, CAST, SPELLS
+See Also: RULES, CAST, SPELLS
 #
 "DOORBASH"
 Type:   warrior/paladin
@@ -2880,7 +2880,7 @@ Syntax: doorb <direction | door name>
   This skill allows you to use brute force in opening a locked exit.
 Be warned that a failed attempt will temporarily stun the player.
 
-See also: STRENGTH
+See Also: STRENGTH
 #
 "FREEZE"
 Type:   holds a problem player in place!
@@ -2896,7 +2896,7 @@ There is only one restriction on the mud currently.
   These restrictions are subject to change so see the latest NEWS for
 current info.
 
-See also:  GROUP, EQUIPMENT, WEAR, WIELD, LEVELS, IDENTIFY
+See Also:  GROUP, EQUIPMENT, WEAR, WIELD, LEVELS, IDENTIFY
 #
 "BANK"
 
@@ -2913,7 +2913,7 @@ determines how fast you will recover mana and hit points and how
 much movement you have.  Generally the older you are the faster
 you will regain mana but the slower you're hit points will recover.
 
-See also: SCORE, MANA, MOVEMENT
+See Also: SCORE, MANA, MOVEMENT
 #
 "IDENTIFY"
 
@@ -2922,7 +2922,7 @@ typing recite identify <object> you can find out all the information
 on the item in question. Including damage, tohit, rent cost, ac,
 etc.
 
-See also: KNOWLEDGE, RECITE, SCROLLS, SHOPS, INVENTORY
+See Also: KNOWLEDGE, RECITE, SCROLLS, SHOPS, INVENTORY
 #
 "REIMB"
 
@@ -3007,7 +3007,7 @@ given string.  If it isn't present, it will be appended to whatever
 you did specify.
 set name with no arguments will display what your current short name.
 
-See also: SET
+See Also: SET
 #
 "CLANS"
 
@@ -3030,7 +3030,7 @@ Valasar or Sadis, either on the mud, or through:
   We appreciate your understanding,
        Sadis
 
-See also:  CLAN REQUIREMENTS
+See Also:  CLAN REQUIREMENTS
 #
 "Martyrs"
 
@@ -3181,7 +3181,7 @@ channels, more may be coming later:
    shout     This channel is only here so that true newbies can
 	     'shout help' and have it do something productive.
 
-See also: DEAFEN
+See Also: DEAFEN
 #
 "CLAN REQUIREMENTS"
   Each clan must go through a process after a sponsor is found who
@@ -3218,7 +3218,7 @@ Damage: levelD6
   Burning hands is an attack where by the caster attempts to scorch
 the victim with the summoned flames emanating from his hands.
 
-See also: FIRE WIND, FLAMESTRIKE, FIREBALL, LAVA STORM
+See Also: FIRE WIND, FLAMESTRIKE, FIREBALL, LAVA STORM
 #
 "FIRE WIND"
 Type:   mage
@@ -3230,7 +3230,7 @@ Damage: levelD9
   The caster conjures up a blast of flames to viciously engulf the
 victim in searing fire.
 
-See also: BURNING HANDS, FLAMESTRIKE, FIREBALL, LAVA STORM
+See Also: BURNING HANDS, FLAMESTRIKE, FIREBALL, LAVA STORM
 #
 "FLAMESTRIKE"
 Type:   mage
@@ -3242,7 +3242,7 @@ Damage: levelD12
   Flamestrike envelops the victim in a controlled column of searing
 flames.
 
-See also: BURNING HANDS, FIRE WIND, FIREBALL, LAVA STORM
+See Also: BURNING HANDS, FIRE WIND, FIREBALL, LAVA STORM
 #
 "FIREBALL"
 Type:   mage
@@ -3254,7 +3254,7 @@ Damage: levelD15
   Fireball is the most powerful controlled spell in the mages arsenal,
 creating a great mass of flames to be hurled at the victim.
 
-See also: BURNING HANDS, FIRE WIND, FLAMESTRIKE, LAVA STORM
+See Also: BURNING HANDS, FIRE WIND, FLAMESTRIKE, LAVA STORM
 #
 "LAVA STORM"
 Type:   mage
@@ -3266,7 +3266,7 @@ Damage: levelD15
   Lava storm creates a downpour of molten rock, hitting everyone in
 the room not grouped with the caster.
 
-See also: AREA AFFECT, BURNING HANDS, FIRE WIND, FLAMESTRIKE, FIREBALL
+See Also: AREA AFFECT, BURNING HANDS, FIRE WIND, FLAMESTRIKE, FIREBALL
 #
 "SHOCKING GRASP"
 Type:   mage
@@ -3278,7 +3278,7 @@ Damage: level + D8
   Shocking grasp is an attack where by the caster attempts to deliver
 an electrical shock to the victim.
 
-See also: ELECTROCUTE, ELECTRIC FIRE, CHAIN ELECTROCUTION
+See Also: ELECTROCUTE, ELECTRIC FIRE, CHAIN ELECTROCUTION
 #
 "ELECTROCUTE"
 Type:   mage
@@ -3290,7 +3290,7 @@ Damage: levelD6
   The caster attempts to deliver a powerful electric charge to the
 victim, electrocuting them.
 
-See also: SHOCKING GRASP, ELECTRIC FIRE, CHAIN ELECTROCUTION
+See Also: SHOCKING GRASP, ELECTRIC FIRE, CHAIN ELECTROCUTION
 #
 "ELECTRIC FIRE"
 Type:   mage
@@ -3302,7 +3302,7 @@ Damage: levelD9
   Electric fire surrounds the victim with a crackling mass of
 electrical fire, shocking and burning them.
 
-See also: SHOCKING GRASP, ELECTROCUTE, CHAIN ELECTROCUTION
+See Also: SHOCKING GRASP, ELECTROCUTE, CHAIN ELECTROCUTION
 #
 "CHAIN ELECTROCUTION"
 Type:   mage
@@ -3314,7 +3314,7 @@ Damage: levelD9
   Chain electrocution unleashes violent waves of electricity, hitting
 everyone in the room not grouped with the caster.
 
-See also: AREA AFFECT, SHOCKING GRASP, ELECTROCUTE, ELECTRIC FIRE
+See Also: AREA AFFECT, SHOCKING GRASP, ELECTROCUTE, ELECTRIC FIRE
 #
 "CHILL TOUCH"
 Type:   mage
@@ -3329,7 +3329,7 @@ victim.
 *note* All cold spells have a chance of weakening the victim due to the
        freezing affects of the spell.
 
-See also: FROST CLOUD, ICE STORM, WEAKNESS
+See Also: FROST CLOUD, ICE STORM, WEAKNESS
 #
 "FROST CLOUD"
 Type:   mage
@@ -3344,7 +3344,7 @@ and frost.
 *note* All cold spells have a chance of weakening the victim due to the
        freezing affects of the spell.
 
-See also: CHILL TOUCH, ICE STORM, WEAKNESS
+See Also: CHILL TOUCH, ICE STORM, WEAKNESS
 #
 "ICE STORM"
 Type:   mage
@@ -3359,7 +3359,7 @@ everyone in the room not grouped with the caster.
 *note* All cold spells have a chance of weakening the victim due to the
        freezing affects of the spell.
 
-See also: AREA AFFECT
+See Also: AREA AFFECT
           CHILL TOUCH, FROST CLOUD, WEAKNESS
 #
 "ACID BLAST"
@@ -3376,7 +3376,7 @@ creatures are immune to acid.
 *note* There is a greater chance of scrapping the equipment of a victim
        with this spell.
 
-See also: ACID RAIN
+See Also: ACID RAIN
           EQUIPMENT, REPAIR
 #
 "ACID RAIN"
@@ -3392,7 +3392,7 @@ in the room who is not grouped with the caster.
 *note* There is a greater chance of scrapping the equipment of a victim
        with this spell.
 
-See also: AREA AFFECT, EQUIPMENT, REPAIR
+See Also: AREA AFFECT, EQUIPMENT, REPAIR
           ACID BLAST
 #
 "ENERGY DRAIN"
@@ -3408,7 +3408,7 @@ literally draining their energy away.
 *note* There is a greater chance of scrapping the equipment of a victim
        with this spell.
 
-See also: VAMPYRIC TOUCH
+See Also: VAMPYRIC TOUCH
 #
 "VAMPYRIC TOUCH"
 Type:   mage
@@ -3424,7 +3424,7 @@ caster.
 *note* Due to the particularly dark nature of this spell, the alignment
        of the caster drops with each success.
 
-See also: ENERGY DRAIN
+See Also: ENERGY DRAIN
           ALIGNMENT
 #
 "POISON"
@@ -3442,7 +3442,7 @@ so repeated poisonings can be deadly.
        poison courses through their veins. Poison also affects the
        strength of the victim, reducing it with each poisoning.
 
-See also: POISON GAS, DETECT POISON, REMOVE POISON, PARALYZE, 
+See Also: POISON GAS, DETECT POISON, REMOVE POISON, PARALYZE, 
           STRENGTH
 #
 "POISON GAS"
@@ -3459,7 +3459,7 @@ the room who is not grouped with the caster.
        poison courses through their veins. Poison also affects the
        strength of the victim, reducing it with each poisoning.
 
-See also: AREA AFFECT, STRENGTH
+See Also: AREA AFFECT, STRENGTH
           POISON, DETECT POISON, REMOVE POISON, PARALYZE,
 #
 "HARMFUL TOUCH"
@@ -3472,7 +3472,7 @@ Damage: levelD3
   Harmful touch is a direct attack on the physical health of the
 victim, having dire consequences on it.
 
-See also: WITHER, RUPTURE, IMPLODE, DISINTEGRATE
+See Also: WITHER, RUPTURE, IMPLODE, DISINTEGRATE
 #
 "WITHER"
 Type:   cleric
@@ -3484,7 +3484,7 @@ Damage: levelD5
   This spell causes rapid aging and decay of certain areas of the
 victims body, which can result in an agonizing death.
 
-See also: HARMFUL TOUCH, RUPTURE, IMPLODE, DISINTEGRATE
+See Also: HARMFUL TOUCH, RUPTURE, IMPLODE, DISINTEGRATE
 #
 "RUPTURE"
 Type:   cleric
@@ -3496,7 +3496,7 @@ Damage: levelD7
   This spell directly attacks the vital organs of a victim causing
 them to literally explode.
 
-See also: HARMFUL TOUCH, WITHER, IMPLODE, DISINTEGRATE
+See Also: HARMFUL TOUCH, WITHER, IMPLODE, DISINTEGRATE
 #
 "IMPLODE"
 Type:   cleric
@@ -3508,7 +3508,7 @@ Damage: levelD9
   This spell attacks the entire body, using divine forces to literally
 crush the life out of the victim.
 
-See also: HARMFUL TOUCH, WITHER, RUPTURE, DISINTEGRATE
+See Also: HARMFUL TOUCH, WITHER, RUPTURE, DISINTEGRATE
 #
 "DISINTEGRATE"
 Type:   cleric
@@ -3520,7 +3520,7 @@ Damage: levelD11
   The most powerful damage spell in the clerics arsenal, ripping the
 victims molecules apart.
 
-See also: HARMFUL TOUCH, WITHER, RUPTURE, IMPLODE
+See Also: HARMFUL TOUCH, WITHER, RUPTURE, IMPLODE
 #
 "WIND STORM"
 Type:   druid
@@ -3532,7 +3532,7 @@ Damage: levelD3
   Being intimate friends of nature, druids are able to call upon the
 winds to unleash their fury against the enemies of the druid.
 
-See also: AREA AFFECT
+See Also: AREA AFFECT
           GEYSER, EARTHQUAKE, CREEPING DOOM, CALL LIGHTNING
 #
 "GEYSER"
@@ -3546,7 +3546,7 @@ Damage: levelD6 indoors, levelD8 outdoors
 ground. The affects hit everyone in the room who is not grouped with
 the caster.
 
-See also: AREA AFFECT, WIND STORM, EARTHQUAKE, CREEPING DOOM, CALL LIGHTNING
+See Also: AREA AFFECT, WIND STORM, EARTHQUAKE, CREEPING DOOM, CALL LIGHTNING
 #
 "EARTHQUAKE"
 Type:   druid
@@ -3559,7 +3559,7 @@ Damage: levelD9 indoors, (level+5)D9 outdoors
 destruction of nearby structures. The affects hit everyone in the room
 who is not grouped with the caster.
 
-See also: AREA AFFECT
+See Also: AREA AFFECT
           WIND STORM, GEYSER, CREEPING DOOM, CALL LIGHTNING
 #
 "CREEPING DOOM"
@@ -3577,7 +3577,7 @@ enemies flesh is literally cleaned off their bones.
 
 *note* This spell may only be performed in wilderness areas.
 
-See also: AREA AFFECT
+See Also: AREA AFFECT
           WIND STORM, GEYSER, EARTHQUAKE, CALL LIGHTNING
 #
 "CALL LIGHTNING"
@@ -3593,7 +3593,7 @@ forces, directing all its fury at a single victim.
 
 *note* This spell may only be performed at poor weather condition times.
 
-See also: WIND STORM, GEYSER, EARTHQUAKE, CONTROL WEATHER, SUNRAY
+See Also: WIND STORM, GEYSER, EARTHQUAKE, CONTROL WEATHER, SUNRAY
 #
 "ARMOR"
 Type:     mage/cleric/paladin
@@ -3618,7 +3618,7 @@ Duration: level (min 10 hours)
 proportional to the level of the caster. Affects everyone who is
 grouped with the caster.
 
-See also: ARMOR, AC
+See Also: ARMOR, AC
 #
 "TELEPORT"
 Type:        mage
@@ -3641,7 +3641,7 @@ Duration: level hours (min of 10)
   Bless on a victim will improve the targets saving throws by an
 amount proportional to the level of the caster.
 
-See also: SAVING THROWS
+See Also: SAVING THROWS
           CURSE
 #
 "BLINDNESS"
@@ -3671,7 +3671,7 @@ the caster can pay the mana.
 *note* Use caution, if the spell fails the victim will likely be
        enraged and attack.
 
-See also: GROUP, ORDER
+See Also: GROUP, ORDER
 #
 "CLONE"
 Type:   mage
@@ -3698,7 +3698,7 @@ Syntax: cas 'control' <better | worse>
   This spell will change the course of the current weather patterns to
 that which is specified by the caster. i.e.: cast 'control' worse
 
-See also: CALL LIGHTNING, SUNRAY
+See Also: CALL LIGHTNING, SUNRAY
 #
 "CREATE FOOD"
 Type:   cleric
@@ -3710,7 +3710,7 @@ Syntax: cas 'create fo'
 will be filling for a certain number of hours which is proportional to
 the level of the caster.
 
-See also: CREATE WATER, GOODBERRY
+See Also: CREATE WATER, GOODBERRY
 #
 "CREATE WATER"
 Type:   cleric/druid
@@ -3721,7 +3721,7 @@ Syntax: cas 'create wa'
   This spell instantly creates a barrel of crystal clear waters, the
 best to be found anywhere.
 
-See also: CREATE FOOD, GOODBERRY
+See Also: CREATE FOOD, GOODBERRY
 #
 "CURE BLIND"
 Type:   cleric/paladin
@@ -3732,7 +3732,7 @@ Syntax: cas 'cure bl' <target>
   This spell will cure a person affected by the "blindness" spell, it
 cannot remove blindness caused as an affect by equipped items.
 
-See also: BLINDNESS
+See Also: BLINDNESS
 #
 "CURE CRITIC"
 Type:   cleric/paladin
@@ -3789,7 +3789,7 @@ Duration: level hours (min of 10)
   Curse on a victim will reduce the victims saving throws by an amount
 proportional to the level of the caster.
 
-See also: REMOVE CURSE, BLESS
+See Also: REMOVE CURSE, BLESS
           SAVING THROWS 
 #
 "REMOVE CURSE"
@@ -3803,7 +3803,7 @@ in the room. Can also be used to remove the curse from a persons in
 the room.  If cast on a player all cursed objects the player is
 equipped with or in inventory will be thrown to the ground.
 
-See also: CURSE, BLESS
+See Also: CURSE, BLESS
 #
 "DETECT INVISIBILITY"
 Type:     mage
@@ -3813,7 +3813,7 @@ Syntax:   cas 'detect inv' <target>
 
   This spell enables the target to see invisible items and players.
 
-See also: INFRAVISION, TRUE SIGHT, GROUP DETECT INVISIBILITY,
+See Also: INFRAVISION, TRUE SIGHT, GROUP DETECT INVISIBILITY,
                  GROUP SIGHT, SENSE LIFE, SENSE AURA
 #
 "GROUP DETECT INVISIBILITY"
@@ -3826,7 +3826,7 @@ Duration: 4*level hours (max of 100)
   This spell enables the target to see invisible items and players.
 The spell affects everyone in the room who is grouped with the caster.
 
-See also: INFRAVISION, DETECT INVISIBILITY, TRUE SIGHT, GROUP SIGHT
+See Also: INFRAVISION, DETECT INVISIBILITY, TRUE SIGHT, GROUP SIGHT
                  SENSE LIFE, SENSE AURA
 #
 "DETECT POISON"
@@ -3841,7 +3841,7 @@ poisoned.
   Cast on a person you will be able to see if that person is affected
 by poison.
 
-See also: POISON, REMOVE POISON
+See Also: POISON, REMOVE POISON
           TASTE, SIP
 #
 "ENCHANT WEAPON"
@@ -3871,7 +3871,7 @@ The enchantment will modify the weapon as:
        are the best alternative so that the weapon is wieldable by both
        good and evil aligned players.
 
-See also: TOHIT, DAMAGE, IDENTIFY
+See Also: TOHIT, DAMAGE, IDENTIFY
 #
 "HEAL"
 Type:   cleric
@@ -3897,7 +3897,7 @@ Syntax: cas 'regen' <target>
   This spell imbues the target with powerful regenerative forces which
 allow the target to regenerate hitpoints at an astounding rate.
 
-See also: CURE LIGHT, CURE SERIOUS, CURE CRITIC, EMPATHIC HEAL,
+See Also: CURE LIGHT, CURE SERIOUS, CURE CRITIC, EMPATHIC HEAL,
                  GROUP CURE LIGHT
           HP
           LAY HANDS
@@ -3964,7 +3964,7 @@ level.
 *note* Items may exist in the game but you may be unable to "see"
        them and thus they will not show up with locate.
 
-See also: INFRAVISION, DETECT INVISIBILITY, TRUE SIGHT
+See Also: INFRAVISION, DETECT INVISIBILITY, TRUE SIGHT
 #
 "SANCTUARY"
 Type:     cleric
@@ -4002,7 +4002,7 @@ Duration: 5 hours
   If failing saving throw versus spell, the victim will fall asleep.
 A person who is affected by sleep can only be awakened if attacked.
 
-See also: SAVING THROWS
+See Also: SAVING THROWS
 #
 "STRENGTH SPELL"  "SPELL STRENGTH"
 Type:     cleric
@@ -4013,7 +4013,7 @@ Syntax:   cas 'str' <target>
   The benefactor of this spell will gain strength points in proportion
 to the level of the caster.
 
-See also: WEAKNESS
+See Also: WEAKNESS
           STRENGTH
 #
 "WORD OF RECALL"
@@ -4071,7 +4071,7 @@ all the information on the item in question, including damage, tohit,
 value, ac, etc... The Migaard magic shop sells these scrolls or you
 may seek out a mage to aid you.
 
-See also: RECITE, SCROLLS, SHOPS, INVENTORY
+See Also: RECITE, SCROLLS, SHOPS, INVENTORY
           KNOWLEDGE
 #
 "INFRAVISION"
@@ -4084,7 +4084,7 @@ Syntax:   cas 'infra' <target>
 conditions. In addition, usage of spells which create large amounts of
 heat may cause temporary blindness in infravision affected creatures.
 
-See also: DETECT INVISIBILITY, TRUE SIGHT, SENSE LIFE
+See Also: DETECT INVISIBILITY, TRUE SIGHT, SENSE LIFE
 #
 "WEAKNESS"
 Type:     cleric
@@ -4097,7 +4097,7 @@ Duration: level hours
 slightly less and taking away strength points in proportion to the
 level of the caster.
 
-See also: STRENGTH, DAMAGE 
+See Also: STRENGTH, DAMAGE 
 #
 "DISPEL MAGIC"
 Type:   mage
@@ -4121,7 +4121,7 @@ Syntax: cas 'knock' <object>
   Casting this spell on some locked objects (doors, etc.) causes the
 object to become unlocked.
 
-See also: PICK
+See Also: PICK
 #
 "SENSE AURA"
 Type:   cleric/psionist
@@ -4134,7 +4134,7 @@ alignment of the creatures around them, as well as noticing magical
 properties of objects. Paladins of greater the level 20 are said to
 have this ability innately.
 
-See also: ALIGNMENT
+See Also: ALIGNMENT
           ENCHANT WEAPON
 #
 "ANIMATE DEAD"
@@ -4147,7 +4147,7 @@ Syntax: cas 'animate' <corpse>
 to serve as a follower. The zombie will have levelD8 hit points and is
 resistant to some forms of attack.
 
-See also: GROUP, ORDER
+See Also: GROUP, ORDER
           POSSESSION
 #
 "POSSESSION"
@@ -4165,7 +4165,7 @@ points and is immune to pierce attacks.
        very violent, and they will refuse to share their existence
        in our world with other undead.
 
-See also: GROUP, ORDER
+See Also: GROUP, ORDER
           ANIMATE DEAD
 #
 "PARALYZE"
@@ -4180,7 +4180,7 @@ them unable to move or fight back effectively making them stunned
 until either it is either killed, the target of a remove paralysis or
 manages to free itself from the spell.
 
-See also: REMOVE PARALYSIS
+See Also: REMOVE PARALYSIS
 #
 "REMOVE PARALYSIS"
 Type:   cleric/paladin
@@ -4219,7 +4219,7 @@ from the area.
 
 *note* This spell has no affect on the living.
 
-See also: FEAR
+See Also: FEAR
 #
 "WATERBREATH"
 Type:     mage/druid
@@ -4254,7 +4254,7 @@ Syntax:   cas 'fly' <target>
   This spell enables the benefactor to hover above water or in
 mid-air.  It also reduces movement costs.
 
-See also: GROUP FLY
+See Also: GROUP FLY
           MOVEMENT
 #
 "GROUP FLY"
@@ -4268,7 +4268,7 @@ Duration: level hours (min of 10)
 mid-air.  It also reduces movement costs. The spell will affect
 everyone in the room who is grouped with the caster.
 
-See also: FLY
+See Also: FLY
           GROUP SPELLS
 #
 "SHIELD"
@@ -4281,7 +4281,7 @@ Syntax:   cas 'shield' <target>
 resulting in armor class benefits proportional to the level of the
 caster.
 
-See also: AC, ATTRIBUTE
+See Also: AC, ATTRIBUTE
 #
 "MONSUM"
 Type:     mage
@@ -4304,7 +4304,7 @@ maintains charm (see LEECH).
        loyal, this is reflected in the mana they consume while
        following the caster.
 
-See also: GROUP, ORDER
+See Also: GROUP, ORDER
 #
 "ANSUM"
 Type:     druid
@@ -4327,7 +4327,7 @@ maintains charm (see LEECH).
        loyal, this is reflected in the mana they consume while
        following the caster.
 
-See also: GROUP, ORDER
+See Also: GROUP, ORDER
 #
 "REFRESH"
 Type:   cleric
@@ -4339,7 +4339,7 @@ Syntax: cas 'refresh' <victim>
 restores a targets movement by an amount proportional to the level of
 the caster.
 
-See also: MOVEMENT
+See Also: MOVEMENT
 #
 "SUCCOR"
 Type:   cleric
@@ -4350,7 +4350,7 @@ Syntax: cas 'succor'
   This prayer creates a scroll of recall. This scroll can be used to
 return to the users home room.
 
-See also: RECALL, WORD OF RECALL, GROUP RECALL
+See Also: RECALL, WORD OF RECALL, GROUP RECALL
 #
 "CREATE LIGHT"
 Type:   mage/cleric
@@ -4394,7 +4394,7 @@ Duration: level hours (min of 10)
 improving the armor class as well as making the target resistant to
 pierce attacks.
 
-See also: AC, RESISTANCES
+See Also: AC, RESISTANCES
           PETRIFY
 #
 "PETRIFY"
@@ -4408,7 +4408,7 @@ Duration: level (min 10 hours)
 Moderately better than stone skin, petrify improves the armor class as
 well as giving resistance to pierce attacks.
 
-See also: AC, RESISTANCES
+See Also: AC, RESISTANCES
           STONE SKIN
 #
 "CONJURE ELEMENTAL"
@@ -4432,7 +4432,7 @@ to the level of the caster.
        you wish to conjure. the elemental will remain loyal for as
        long as the caster maintains charm (see LEECH).
 
-See also: GROUP, ORDER
+See Also: GROUP, ORDER
 #
 "TRUE SIGHT"
 Type:     cleric/druid/paladin
@@ -4444,7 +4444,7 @@ Syntax:   cas 'true' <target>
 creatures. While true sight allows you to see invisible creatures it
 will not allow you to see hidden ones.
 
-See also: INFRAVISION, DETECT INVISIBILITY, SENSE LIFE, SENSE AURA,
+See Also: INFRAVISION, DETECT INVISIBILITY, SENSE LIFE, SENSE AURA,
                  GROUP SIGHT, GROUP DETECT INVISIBILITY
 #
 "GROUP SIGHT"
@@ -4460,7 +4460,7 @@ will not allow you to see hidden ones, the sense life spell is needed
 for this. The spell will affect everyone in the room who is grouped
 with the caster.
 
-See also: INFRAVISION, DETECT INVISIBILITY, TRUE SIGHT, SENSE LIFE,
+See Also: INFRAVISION, DETECT INVISIBILITY, TRUE SIGHT, SENSE LIFE,
                  SENSE AURA, GROUP DETECT INVISIBILITY
 #
 "MINOR CREATION"
@@ -4486,7 +4486,7 @@ Duration: level (min 10 hours)
 this spell has its armor class reduced by faerie magic. The amount is
 proportional to the level of the caster.
 
-See also: AC, ATTRIBUTE
+See Also: AC, ATTRIBUTE
 #
 "FAERIE FOG"
 Type:   druid/ranger
@@ -4501,7 +4501,7 @@ them. Invisible creatures are also considered hidden.
 *note* This spell is not aggressive and thus a safe way to bring
        hidden creatures into view.
 
-See also: AREAAFFECT
+See Also: AREAAFFECT
 #
 "POLYMORPH"
 Type:     mage
@@ -4535,7 +4535,7 @@ equip you are wearing will be put into your inventory and you have to
  stone GOLEM            45
  master MINDFLAYER      50
 
-See also: AREAAFFECT
+See Also: AREAAFFECT
           TREE
 #
 "TREE"
@@ -4552,7 +4552,7 @@ the tree is determined by the hit points and level of the druid.
 *note* You must be in the wilds to attempt a transformation into a
        tree.
 
-See also: POLYMORPH
+See Also: POLYMORPH
 #
 "ASTRAL WALK"
 Type:   mage
@@ -4571,7 +4571,7 @@ because you just failed and need to try again.
        difference. We make no warranties or guarantees, it is at 
        your own risk that you use this spell!
 
-See also: RULES
+See Also: RULES
           NATURE WALK
 #
 "NATURE WALK"
@@ -4594,7 +4594,7 @@ because you just failed and need to try again.
        affect that you unfortunately walked into does not make a
        difference.
 
-See also: RULES
+See Also: RULES
           ASTRAL WALK
 #
 "RESURRECTION"
@@ -4617,7 +4617,7 @@ Monsters: The spell costs 2,000 gold coins per level of monster.
 	  the charm. There is no guarantee the resurrected monster
           will follow you, it may just thank you.
 
-See also: CONSTITUTION, GROUP, ORDER
+See Also: CONSTITUTION, GROUP, ORDER
 
 #
 "HEROES FEAST"
@@ -4630,7 +4630,7 @@ Syntax: cas 'hero'
 meal of food and drink to relieve your hunger and thirst.  There are
 also the benefits of refreshment and curing of light wounds.
 
-See also: REFRESH, CURE LIGHT
+See Also: REFRESH, CURE LIGHT
 
 #
 "WEB"
@@ -4645,7 +4645,7 @@ duration of the spell. Affects are cumulative if the victim is hit
 several times with web, so there is a possibility of completely
 immobilizing the victim.
 
-See also: MOVEMENT
+See Also: MOVEMENT
 #
 "KNOWLEDGE"
 Type:   mage
@@ -4656,7 +4656,7 @@ Syntax: cas 'know'
   This spell creates a scroll of identify for the use of identifying
 properties of objects.
 
-See also: IDENTIFY
+See Also: IDENTIFY
 #
 "GOLEM"
 Type:   druid
@@ -4673,7 +4673,7 @@ armor golem that mystically pieces itself together.  This spell can
 only be cast in the wilderness, for all of Mother Nature's power of
 creation must be called upon and used.
 
-See also: GROUP, ORDER, EQUIPMENT
+See Also: GROUP, ORDER, EQUIPMENT
 #
 "RIDE"
 Type:   mage/cleric/warrior/thief/paladin/druid/psionist/ranger/shapeshifter
@@ -4686,7 +4686,7 @@ death traps.
 
 *note* A failed attempt at riding a beast may cause them to attack.
 
-See also: MOUNT
+See Also: MOUNT
 #
 "MOUNT"
 Type:   druid/ranger
@@ -4697,7 +4697,7 @@ Syntax: cas 'mount'
   The mount spell creates a mount dependent on your level and your
 alignment. You will automatically be saddled in.
 
-See also: RIDE
+See Also: RIDE
 #
 "SUNRAY"
 Type:   druid
@@ -4713,7 +4713,7 @@ enemies.
 *note* This spell may only be performed outdoors and when the weather
        is agreeable.
 
-See also: BLINDNESS, CONTROL WEATHER
+See Also: BLINDNESS, CONTROL WEATHER
 #
 "WINDWALK"
 Type:   druid
@@ -4726,7 +4726,7 @@ certain time.
 
 *note* This spell may only be performed outdoors.
 
-See also: FLY
+See Also: FLY
 #
 "MOONBEAM"
 Type:   druid
@@ -4739,7 +4739,7 @@ lantern.  Since it requires moonlight, this can only be done at night.
 
 *note* This spell may only be performed outdoors.
 
-See also: CREATE LIGHT
+See Also: CREATE LIGHT
 #
 "GOODBERRY"
 Type:   druid
@@ -4753,7 +4753,7 @@ to offer their best berries.
 
 *note* This spell may only be performed in wilderness areas.
 
-See also: CREATE FOOD
+See Also: CREATE FOOD
 #
 "THORN"
 Type:   druid
@@ -4769,7 +4769,7 @@ used outside.
 
 *note* This spell may only be performed in wilderness areas.
 
-See also: VINE, CREEPING DOOM
+See Also: VINE, CREEPING DOOM
 #
 "VINE"
 Type:   druid
@@ -4784,7 +4784,7 @@ opponent's ability to fight well by constraining their movements.
 
 *note* This spell may only be performed in wilderness areas.
 
-See also: THORN, CREEPING DOOM
+See Also: THORN, CREEPING DOOM
 #
 "CAMOUFLAGE"
 Type:     druid/ranger
@@ -4802,7 +4802,7 @@ humming objects have less effect on this ability then do glowing ones.
 
 *note* This skill may only be performed in wilderness areas.
 
-See also: HIDE
+See Also: HIDE
 #
 "DISPEL"
 Type:   spell casters
@@ -4816,7 +4816,7 @@ character using dispel. You must be able to see the character whose
 enchantments you wish to stop paying for.  This does not mean that they
 must be in the same room.
 
-See also:  LEECH, ONGOING MANA
+See Also:  LEECH, ONGOING MANA
 #
 "LEECH"
 Type:   Casters
@@ -4826,7 +4826,7 @@ Syntax: leech
   Leech will display a list of the spells with ongoing mana you are
 currently maintaining, as well as totaling the mana you are spending.
 
-See also:  ONGOING MANA, DISPEL
+See Also:  ONGOING MANA, DISPEL
 #
 "ONGOING MANA"
 
@@ -4838,7 +4838,7 @@ maintain the spell.
 "dispel" can be used to stop paying the ongoing mana charges and
 "leech" can be used to determine what your current charges are.
 
-See also:  LEECHES, DISPEL
+See Also:  LEECHES, DISPEL
 #
 "CIRCLE"
 Type:   thief
@@ -4856,7 +4856,7 @@ attacking you. Your chance of success is proportional to the number of
 opponents your victim is fighting (distracting his attention while you
 circle around), as well as your dexterity.
 
-See also: BACKSTAB
+See Also: BACKSTAB
           ATTRIBUTE, DEXTERITY
 #
 "DUAL WIELD"
@@ -4875,7 +4875,7 @@ grab it.
        will reveal this knowledge to you. Also, weapons which are only
        flagged hold may also be wielded.
 
-See also: ATTRIBUTE, DEXTERITY
+See Also: ATTRIBUTE, DEXTERITY
 #
 "TRIP"
 Type:   thief
@@ -4888,7 +4888,7 @@ victim will be unable to cast or perform any other skills until they
 stand up. Missing the attempt will result in you suffering similar
 consequences.
 
-See also: BASH
+See Also: BASH
 #
 "QUICK DRAW"
 Type:   thief
@@ -4936,7 +4936,7 @@ Syntax: retreat <direction>
 of fighting, has the ability to make a strategic withdrawal from a
 potentially lethal situation.
 
-See also: FLEE
+See Also: FLEE
 #
 "ILLUSIONARY SHROUD"
 Class:  psionist
@@ -4983,7 +4983,7 @@ as 'burning hands' and 'lava storm'.
 *note* By casting the ward spell again on a target, you will increase the
        resistance of the spell to immunity, but at an expensive cost.
 
-See also: RESISTANCES
+See Also: RESISTANCES
           COLD WARD, ELECTRIC WARD, ENERGY WARD, ACID WARD
 #
 "COLD WARD"
@@ -4999,7 +4999,7 @@ as 'chill touch' and 'ice storm'.
 *note* By casting the ward spell again on a target, you will increase the
        resistance of the spell to immunity, but at an expensive cost.
 
-See also: RESISTANCES
+See Also: RESISTANCES
           FIRE WARD, ELECTRIC WARD, ENERGY WARD, ACID WARD
 #
 "ELECTRIC WARD"
@@ -5015,7 +5015,7 @@ spells as 'shocking grasp' and 'chain electrocution'.
 *note* By casting the ward spell again on a target, you will increase the
        resistance of the spell to immunity, but at an expensive cost.
 
-See also: RESISTANCES
+See Also: RESISTANCES
           FIRE WARD, COLD WARD, ENERGY WARD, ACID WARD
 #
 "ENERGY WARD"
@@ -5031,7 +5031,7 @@ spells as 'harmful touch' and 'disintegrate'.
 *note* By casting the ward spell again on a target, you will increase the
        resistance of the spell to immunity, but at an expensive cost.
 
-See also: RESISTANCES
+See Also: RESISTANCES
           FIRE WARD, COLD WARD, ELECTRIC WARD, ACID WARD
 #
 "ACID WARD"
@@ -5047,7 +5047,7 @@ as 'acid blast' and 'acid rain'.
 *note* By casting the ward spell again on a target, you will increase the
        resistance of the spell to immunity, but at an expensive cost.
 
-See also: RESISTANCES
+See Also: RESISTANCES
           FIRE WARD, COLD WARD, ELECTRIC WARD, ENERGY WARD
 #
 "STONE FIST"
@@ -5067,7 +5067,7 @@ works on the caster.
 *note* this spell only affects the barehand attacks of monsters and has
        no effect on other attack forms.
 
-See also: ATTRIBUTE
+See Also: ATTRIBUTE
 #
 "FORM"
 Class:    shapeshifter
@@ -5085,7 +5085,7 @@ is shown as bare hand damage.
 *note* While the Shapeshifters arms and hands are formed into weapons,
        arm and hand items cannot be used.
 
-See also: ATTRIBUTE
+See Also: ATTRIBUTE
 #
 "CHAMELEON SKIN"
 Class:    shapeshifter
@@ -5144,7 +5144,7 @@ not, you will have 0 exp after you die.
 
   In either case, a "resurrection" will undo the effects of dying.
 
-See also: GAIN, RESURRECTION
+See Also: GAIN, RESURRECTION
 #
 "PURGES"
 
@@ -5172,7 +5172,7 @@ attacks.
 *note* While the shifter is binding the victim he cannot do any
        damage himself, other than by contracting.
 
-See also: CONTRACT
+See Also: CONTRACT
 #
 "CONTRACT"
 Class:  shapeshifter
@@ -5185,7 +5185,7 @@ Syntax: contract
 the life out of their victim. This type of attack is similar to the
 constriction method employed by certain reptilian hunters in the wild.
 
-See also: BIND
+See Also: BIND
 #
 "PLATE"
 Class:    shapeshifter
@@ -5201,7 +5201,7 @@ the shifter.
 *note* While the shifter is utilizing armor plating,  he will
        be unable to wear certain armor equipment.
 
-See also: AC
+See Also: AC
 #
 "HEROLIST" "HERO"
 
@@ -5219,7 +5219,7 @@ Duration: type "wings" again to return to normal
   Shapeshifters have the ability to take flight by forming powerful
 wings out of their backs.
 
-See also: FLY
+See Also: FLY
 #
 "GILLS"
 Class:    shapeshifter
@@ -5231,7 +5231,7 @@ Duration: type "gills" again to return to normal
   Shapeshifters may gain the ability to breathe underwater by forming
 gills in the sides of their neck.
 
-See also: WATERBREATH
+See Also: WATERBREATH
 #
 "PRAYER"
 Class:    cleric/paladin
@@ -5280,7 +5280,7 @@ effects of this skill are cumulative with itself but not with items as
 the fortress must be reinforced twice in order to provide total
 immunity.
 
-See also: PSIONIC BLAST, DRAIN MANA, CONSTRICT, THOUGHT THROW
+See Also: PSIONIC BLAST, DRAIN MANA, CONSTRICT, THOUGHT THROW
                  BRAINSTORM, COMBUST
 #
 "PARRY"
@@ -5309,7 +5309,7 @@ skill level and level of the ranger, as well as their strength.
 *note* This skill may only be done in the forest where the materials are
        readily available.
 
-See also: FLETCHERY
+See Also: FLETCHERY
           CRAFT
 #
 "FLETCHERY"
@@ -5327,7 +5327,7 @@ proficiency level in the skill.
 
 *note* This skill may only be done in the forest.
 
-See also: BOWYERY
+See Also: BOWYERY
           CRAFT
 #
 "CRAFT"
@@ -5335,7 +5335,7 @@ See also: BOWYERY
   This command allows rangers to create bows and arrows. The proper
 usage is either craft <bow> or craft <arrow>.
 
-See also: FLETCHERY
+See Also: FLETCHERY
           BOWYERY
 #
 "DESECRATE"
@@ -5347,7 +5347,7 @@ Mana:   30
   The counterpart to consecration, desecration can be used by any
 character to desecrate holy ground.
 
-See also: LASTRITE, CONSECRATE
+See Also: LASTRITE, CONSECRATE
 #
 "CONSECRATE"
 Syntax: consecrate
@@ -5359,7 +5359,7 @@ Mana:   300
 countenance the presence of sacred soil.  With this skill a cleric can
 bless the current room.
 
-See also: LASTRITE, DESECRATE
+See Also: LASTRITE, DESECRATE
 #
 "LAST RITE" "LASTRITE"
 Syntax: lastrite <corpse>
@@ -5369,7 +5369,7 @@ Level:  5/20
   This skill can be used to lay a soul to rest, thus ensuring its
 long and peaceful slumber.
 
-See also:  CONSECRATE, DESECRATE
+See Also:  CONSECRATE, DESECRATE
 #
 "SET DELAY"
 Usage: set delay <time>
@@ -5380,7 +5380,7 @@ and when your prompt will appear again.
 *note* time is measured in quarter seconds of real time.  A value of 3
        hence denotes 0.75 seconds of real time.
 
-See also: SET
+See Also: SET
 #
 "SET CONTINUOUS"
 Usage: set continuous < on | off >
@@ -5388,7 +5388,7 @@ Usage: set continuous < on | off >
   This command is used to toggle between paging, and no paging.  Using
 paging, scrolling stops after 20 lines of text.
 
-See also: SET
+See Also: SET
 #
 "SET ECHO"
 Usage: set echo < on | off >
@@ -5396,7 +5396,7 @@ Usage: set echo < on | off >
   This command enables the player to toggle whether their commands are
 echoed to them or not.  This can be useful if you have a small display.
 
-See also: SET
+See Also: SET
 #
 "PAGE"
 Usage: page <immortal> <message>
@@ -5424,7 +5424,7 @@ the extra spam of 'look'.  If you are in battle, <person> is not required
 if you wish to determine the condition of the creature you happen to be
 battling.
 
-See also: LOOK
+See Also: LOOK
 #
 "CLASS"
 
@@ -5436,7 +5436,7 @@ you must select a class.  Your class is chosen from:
         shapeshifter (shifter) or psionist (psi)
 Each class has its special abilities, which define what you will become.
 
-See also: WARRIOR, PALADIN, RANGER, MAGE, DRUID, CLERIC, THIEF
+See Also: WARRIOR, PALADIN, RANGER, MAGE, DRUID, CLERIC, THIEF
             SHIFTER, PSI, RACE, RACES, SEX, CREATION
 #
 "ACLAN"
@@ -5476,7 +5476,7 @@ can stun opponents of lesser or equal strength. This does not mean that
 they cannot do it to more powerful creatures but the likelihood of
 that is slim.
 
-See also: MOVEMENT
+See Also: MOVEMENT
 #
 "HASTE"
 Type:     cleric
@@ -5732,6 +5732,240 @@ blacklist for the indicated number of days.  <days> has two special
 cases.  0 days will cause the blacklist to be permanent.  -1 days will
 remove the name from the blacklist.  Omitting <days> will cause the
 default blacklist duration of 30 days to be applied.
+#
+"SING"
+Class:  bard
+Level:  1
+Cost:	per song
+syntax:	sing <song name>
+
+  Beginning skill in singing.  Allows you to sing the songs for
+bard.  After 3 lines of singing you become visible as monsters and
+players can track you by the sound of your voice.
+
+See Also:  play
+#
+"PLAY"
+Class:  bard
+Level:  2
+
+  With this automatic skill a bard learns to play an instrument in
+accompaniment to his singing.  Some songs require no instrument,
+others require any instrument, and still others require a specific
+type of instrument or even a specific instrument.
+
+See Also:  sing
+#
+"INSTRUMENT"
+Class:  bard
+Level:  2
+Syntax: craft <instrument>
+
+  With this skill a bard is able to go into the woodlands and carve an
+instrument suitable for his magical songs.  Instrument may be one of:
+violin, lute, flute, pipes, harp, or drum.
+
+See Also:  craft
+#
+"TUNE"
+Class:  bard
+Level:  2
+Syntax: tune <instrument>
+
+  As an instrument is used, it slowly drifts out of condition.  With
+this skill a bard is able to repair and tune an instrument that has
+been damaged.  Failure to repair an instrument in time may result in
+the instrument becoming permanently damaged.
+
+See Also:  instrument, craft
+#
+"SWINDLE"
+Syntax:  swindle <object> <name> [<amount>]
+Class:   bard
+Level:   6
+
+  Attempts to sell a item to a character.  The liklihood of success is
+based on a wide variety of factors including the bard's intelligence,
+the victim's intelligence, the actual value of the item, and the item
+value as claimed by the bard.  If no value is claimed, the bard will
+attempt to sell the item for its full face value.
+
+See Also:  sell, buy
+#
+"LORE"
+Class:   bard
+Level:   15
+Syntax:  lore <item>
+
+  The bard delves through his vast knowledge of stories and tales and
+attempts to determine specific information about the usage and
+capabilities of an item.
+
+See Also:  identify
+#
+"ACAPPELLA"
+Class:   bard
+Level:   30
+Syntax:  automatic
+
+  Once a bard learns this skill she may attempt to sing songs
+requiring an instrument even without an instrument.  The effectiveness
+of the song is greatly reduced when sung acappella.
+
+See Also:  sing
+#
+"KILL THE WABBIT"
+Type:    song
+Class:   bard
+Level:   1
+Syntax:  sing wabbit
+Inst:    any
+  This obnoxious little ditty harms the ears of all those not grouped
+with the bard.
+#
+"OFF WE GO TO WAR"
+Type:    song
+Class:   bard
+Level:   2
+Syntax:  sing off
+Inst:    percussion
+
+  This song is the bard's basic warchant and provides a short-term
+bonus to armor class and ability to hit and damage an opponent.  This
+bonus is provided to all those grouped with the bard.
+#
+"WAIL OF THE BANSHEE"
+Type:    song
+Class:   bard
+Level:   4
+Syntax:  sing wail
+Inst:    none
+
+  The sheer horror of this song causes all those within hearing to
+flee from the bard.
+#
+"ENTER SANDMAN"
+Type:    song
+Class:   bard
+Level:   5
+Syntax:  sing enter
+Inst:    string
+
+  This quiet lullaby entices all those within hearing into a deep
+slumber.
+#
+"MASQUERADE"
+Type:    song
+Class:   bard
+Level:   7
+Syntax:  sing masq
+
+  This disguise song allows a neutral bard and party members to travel
+unmoleted through the lands.
+#
+"ERIK THE AWFUL"
+Type:    song
+Class:   bard
+Level:   8
+Syntax:  sing erik
+
+  Those grouped with the bard are driven into a frenzy, attacking all
+those around them with astonishing ferocity.
+#
+"SUGAR PLUM"
+Type:    song
+Class:   bard
+Level:   10
+Syntax:  sing sug
+
+  With this song, the bard summons a small sprite to lite his path.
+#
+"LUMBERJACK"
+Type:    song
+Class:   bard
+Level:   11
+Syntax:  sing lum
+
+  This song is so annoying and repetitive that all thos around the
+singer are slowed.  This song is continuous so the abort command must
+be used to terminate it.
+
+See Also:  abort
+#
+"ANGEL OF MUSIC"
+Type:    song
+Class:   bard
+Level:   13
+Syntax:  sing ang
+
+  This song slowly heals all those grouped with the bard.
+#
+"JUDAS"
+Type:    song
+Class:   bard
+Level:   14
+Syntax:  sing jud
+
+  With this song the bard drives those around him into such a frenzy
+that they attack those around them.  Those grouped with the bard are
+immune to this powerful affect.
+#
+"KEEP HIM TALKING"
+Type:    song
+Class:   bard
+Level:   21
+Syntax:  sing keep
+
+  This song throws a pall of silence upon those around the bard.
+Those affected by the silence may neither talk, nor cast until the
+affect dissipates.
+#
+"HI HO"
+Type:    song
+Class:   bard
+Level:   23
+Syntax:  sing hi
+
+  This song provides a refreshing interlude to all those grouped with
+the bard.  This is a continuous song and hence must be stopped with
+abort.
+
+See Also: abort
+#
+"DRINK WITH ME"
+Type:    song
+Class:   bard
+Level:   29
+Syntax:  sing drink
+
+  This song provides a rousing good party for all those grouped with
+the bard.  The party comes complete with food, beverage, and alcohol.
+#
+"BRAIN DAMAGE"
+Type:    song
+Class:   bard
+Level:   35
+Syntax:  sing brain
+
+  This attack song causes intense pain and agony to those surrounding
+the bard.  The blinding headache suffered by the survivers severely
+impedes their thought processes.
+#
+"BRING HIM HOME"
+Type:    song
+Class:   bard
+Level:   40
+Syntax:  sing bring
+
+  This song immediately takes the bard and those grouped him to the
+bard's recall point.
+#
+"ABORT"
+Type:    command
+Syntax:  abort
+
+  This command allows the player to abort a long-running action such
+as a song which plays continuously.
 #
 "VISIBLE"
 Type:    mortal

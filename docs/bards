@@ -1,6 +1,6 @@
 
 
-			    BARD (12/2/99)
+			    BARD (12/8/99)
 
 
 				 TBD
@@ -8,8 +8,6 @@
 2.  Make sure all instruments are available somewhere OR keep the
 craft instrument at level 2 instead of level 15.  The level 2 song "Off
 We Go To War" requires a drum.
-3.  Instrument usage in combat.
-4.  Song failure has a chance of damaging the instrument.
 
 
 			      STATISTICS
@@ -50,7 +48,7 @@ Instrument -- learn the rudimentary knowledge of instrument play.
 Level:  2
 
 
-Tune -- TBD
+Tune
 Level 2
 syntax: tune <instrument>
 

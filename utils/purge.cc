@@ -129,7 +129,7 @@ void PurgeDirectory(void)
 int purge(struct char_data *ch)
 {
     int prot, maxlevel, del, days, bound;
-    char* name = ss_data(ch->name);
+    const char* name = ch->name.data();
     
     if(IS_SET(ch->delete_flag, PROTECT))
 	return 0;

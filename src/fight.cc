@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 23:22:18 $
-*  $Revision: 1.209.2.2 $
+*  $Date: 1999/12/10 00:20:37 $
+*  $Revision: 1.210.4.1 $
 */
 
 #include "config.h"
@@ -451,7 +451,8 @@ int check_peaceful(char_data *ch, const char *msg)
     if(!PeacefulFlag) return 0;
     rp = real_roomp(ch->in_room);
     if(rp && rp->room_flags&PEACEFUL) {
-	send_to_char(msg, ch);
+	if(msg)
+	    send_to_char(msg, ch);
 	return 1;
     }
     return 0;

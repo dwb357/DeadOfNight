@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:41 $
-*  $Revision: 1.6.2.1 $
+*  $Date: 1999/12/10 00:20:40 $
+*  $Revision: 1.7.4.1 $
 ************************************************************************* */
 
 #ifndef __TIMERS__
@@ -22,6 +22,7 @@
 #define SING_TIMER		CRAFT_TIMER
 #define VAMPIRE_TIMER		10
 #define	MISC_TIMER		11
+#define SWINDLE_TIMER		12
 #define	MAX_MISC_TIMER		19
 
 #endif __TIMERS__

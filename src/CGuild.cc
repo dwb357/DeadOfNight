@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:25 $
-*  $Revision: 1.26.2.1 $
+*  $Date: 1999/12/10 03:20:10 $
+*  $Revision: 1.27.4.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -201,13 +201,13 @@ int CGuild::SetField(const string& iName, CTaggedFile* iFile)
 void CGuild::WriteFields(CTaggedFile& oFile)
 {
     oFile << "number " << number << endl;
-    oFile << "master \"" << master << "\"" << endl;
-    oFile << "sponsor \"" << sponsor << "\"" << endl;
-    oFile << "abbrev \"" << abbrev << "\"" << endl;
+    oFile << "master \"" << master.data() << "\"" << endl;
+    oFile << "sponsor \"" << sponsor.data() << "\"" << endl;
+    oFile << "abbrev \"" << abbrev.data() << "\"" << endl;
     oFile << "level " << level << endl;
     oFile << "enlist " << enlist << endl;
     oFile << "eject " << eject << endl;
-    oFile << "name \"" << name << "\"" << endl;
+    oFile << "name \"" << name.data() << "\"" << endl;
     oFile << "max " << maxlevel << endl;
 }
 

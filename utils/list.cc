@@ -176,7 +176,7 @@ void show(char_data *ch)
     if(flags & DoVersion)
 	printf("(%2d) ", ch->file_version);
     
-    printf("%-15s ", ss_data(ch->name));
+    printf("%-15s ", ch->name.data());
 
     if(flags & DoLevels)
     {
@@ -280,7 +280,7 @@ void show(char_data *ch)
 
     if(flags & DoHostname)
 	printf("%s",
-	       ch->hostname ? ss_data(ch->hostname) : "**UNKNOWN**");
+	       ch->hostname ? ch->hostname.data() : "**UNKNOWN**");
 
     if(flags & DoExperience)
 	printf(" %9d", ch->exp);

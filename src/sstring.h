@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/01 18:20:42 $
-*  $Revision: 1.7.2.2 $
+*  $Date: 1999/12/10 03:20:38 $
+*  $Revision: 1.8.4.1 $
  */
 
 #ifndef __sstring_h
@@ -29,6 +29,14 @@ public:
 
     int		compare(const char* src) const;
     int		compare(const sstring_t& src) const;
+
+    bool	operator!(void) const {
+	return length() == 0;
+    }
+
+    operator bool(void) const {
+	return length() != 0;
+    }
 
     bool	operator==(const char* src) const;
     bool	operator==(const sstring_t& src) const;

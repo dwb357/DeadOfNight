@@ -21,7 +21,7 @@ void show_equip(char_data* ch, const obj_list& obj, int indent);
 void show_equip(char_data* ch, const obj_data* obj, int indent);
 
 bool		show_loader = FALSE;
-sstring_t*	find_loader = 0;
+sstring_t	find_loader;
 bool		loader_found = true;
 
 int main(int argc, char** argv)
@@ -39,7 +39,7 @@ int main(int argc, char** argv)
 	    break;
 	    
 	case 'F':
-	    find_loader = ss_make(optarg);
+	    find_loader = optarg;
 	    break;
 	    
 	default:
@@ -57,7 +57,7 @@ int main(int argc, char** argv)
     if(optind < argc)
 	while(optind < argc)
 	    EquipPlayer(argv[optind++]);
-    else if(find_loader)
+    else if(find_loader.length() != 0)
 	EquipAllPlayers();
     else
 	Usage(argv[0]);
@@ -105,7 +105,7 @@ void equip(char_data* ch)
     if(find_loader == 0)
     {
 	loader_found = TRUE;
-	printf("%s\n", ss_data(ch->name));
+	printf("%s\n", ch->name.data());
     }	    
     else
 	loader_found = FALSE;
@@ -132,19 +132,19 @@ void show_equip(char_data* ch, const obj_data* obj, int indent)
     if(!obj)
 	return;
 
-    if(find_loader == 0 || ss_match(find_loader, obj->loader, true))
+    if(find_loader == 0 || find_loader == obj->loader)
     {
 	if(!loader_found)
 	{
-	    printf("%s:\n", ss_data(ch->name));
+	    printf("%s:\n", ch->name.data());
 	    loader_found = TRUE;
 	}
 	    
 	printf("%.*s%-5d %-40.40s",
-	       indent * 2, spaces, obj->item_number, ss_data(obj->name));
+	       indent * 2, spaces, obj->item_number, obj->name.data());
 
 	if(show_loader)
-	    printf(" %s", ss_data(obj->loader));
+	    printf(" %s", obj->loader.data());
 
 	printf("\n");
     }

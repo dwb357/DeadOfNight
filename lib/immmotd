@@ -1,12 +1,16 @@
 			 ** IMMORTAL MOTD **
-			      8 Dec 1999
+			      9 Dec 1999
 				   
 Reminder, if you're seeing this it's changed, so READ it.
 
-Many code changes, including the following:
-
-+  Working on extra descriptions and string, please beat up on string
-   and edit extra descriptions for room and objects.
++  sandman now requires a stringed instrument.
++  help files should be in for all implemented skills and songs.
++  swindle is now in.
++  Wail of the Banshee is now in.
++  Bard instruments now have a chance of being damaged if you flub the
+   song.  The tune skill will undo the damage.
 +  Masquerade now requires a woodwind.
 +  Fairly major core work under way.  Please stress the string and
-   online editing commands.
+   online editing commands.  Stress extra descriptions particularly.
+   They should survive rent now.
+

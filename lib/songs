@@ -42,7 +42,7 @@ He paid us well,
 ~
 #224
 Enter the Sandman~
-8 300 19 0
+8 300 19 1
 Exit light
 Enter night
 Take my hand
@@ -79,7 +79,7 @@ Ravage! Pillage! Plunder! Maim!
 Judas~
 6 36 18 0
 Is simplicity best, or simply the easist?
-The narrowset path is always the holiest.
+The narrowest path is always the holiest.
 *So walk barefoot for me.
 Suffer some misery.
 If you want my love.
@@ -141,7 +141,7 @@ Yearning for my guidance.
 Have you forgotten your angel?
 Too long you've wandered in winter.
 Far from my far-reaching gaze.
-Get you soul away.
+*Get you soul away.
 Angel of music light beside me.
 Turning the true beauty.
 Angel of music, dark seducer,
@@ -172,5 +172,16 @@ We wield the sword
 and kill the hoard.
 Off we go to war.
 *Hurrah!
+~
+#233
+Wail of the Banshee~
+4 120 2 0
+Banshees in their mist like forms,
+Hiding in the darkest night.
+When you hear a keening wail,
+That definitely is a banshees hail.
+It'll rip your soul out, eat your heart,
+Be afraid...  run...  hide...
+*If you are smart.
 ~
 $

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/01 18:20:41 $
-*  $Revision: 1.109.2.2 $
+*  $Date: 1999/12/08 18:31:53 $
+*  $Revision: 1.110.4.1 $
  */
 
 
@@ -1525,6 +1525,10 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl)
 	obj->weight = (obj->value[0] + 99) / 100;
 	break;
 
+    case ITEM_INSTRUMENT:
+	// restore damage status of instrument
+	obj->value[1] = min(tmpl->value[1], obj->value[2]);
+	break;
     }
 
     return obj;

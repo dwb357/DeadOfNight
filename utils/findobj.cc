@@ -107,10 +107,10 @@ void search_object(char_data* ch, const obj_list& obj)
 
 void search_object(char_data* ch, const obj_data* obj)
 {
-    if(name ? isname(name, ss_data(obj->name)) : obj->item_number == rnum)
+    if(name ? isname(name, obj->name) : obj->item_number == rnum)
 	printf("%-20.20s %s\n",
-	       ss_data(ch->name),
-	       ss_data(obj->name));
+	       ch->name.data(),
+	       obj->name.data());
 
     search_object(ch, obj->contains);
 }

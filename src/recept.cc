@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:36 $
-*  $Revision: 1.56.2.1 $
+*  $Date: 1999/12/10 03:18:28 $
+*  $Revision: 1.57.4.1 $
 */
 
 #include "config.h"
@@ -637,6 +637,12 @@ public:
 	{
 	    act("$n says, 'I can't seem to find your membership!'",
 		FALSE, targ, 0, 0, TO_ROOM);
+	    return TRUE;
+	}
+
+	if(IS_SET(ch->mob_act, ACT_SWINDLER))
+	{
+	    do_say(targ, "I don't deal with swindling thieves.", 0);
 	    return TRUE;
 	}
 

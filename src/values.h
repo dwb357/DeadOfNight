@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/30 02:48:10 $
-*  $Revision: 1.41.2.2 $
+*  $Date: 1999/12/10 00:20:40 $
+*  $Revision: 1.42.4.1 $
 ************************************************************************* */
 
 #ifndef __VALUES_H
@@ -508,6 +508,7 @@
 #define ACT_IMMOBILE  (1<<25)  /* we don't move for NOBODY */
 #define ACT_TRAILING  (1<<26)  // trailing, not following
 #define ACT_CONCEN    (1<<27)  // concentrating, limit action selection
+#define ACT_SWINDLER  (1<<28)	// been caught swindling lately?
 
 /* For players : flags */
 #define PLR_BRIEF     (1<<0)

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/02 16:53:11 $
-*  $Revision: 1.42.2.4 $
+*  $Date: 1999/12/10 03:19:36 $
+*  $Revision: 1.43.4.4 $
 */
 #include "config.h"
 
@@ -62,13 +62,14 @@ BARD_SKILL(lore, SKILL_LORE, 0, 15);
 BARD_SKILL(instrument, SKILL_INSTRUMENT, 0, 15);
 BARD_SKILL(taunt, SKILL_TAUNT, 0, 18);
 // BARD_SKILL(harmony, SKILL_HARMONY, 0, 19);
-BARD_SKILL(acappella, SKILL_ACAPPELLA, 0, 30);
 BARD_SKILL(dance, SKILL_DANCE, 0, 20);
 BARD_SKILL(return, SKILL_RETURN, 0, 25);
+BARD_SKILL(acappella, SKILL_ACAPPELLA, 0, 30);
 
 
 // prototypes
 bool has_instrument(char_data* ch, int instrument);
+obj_data* find_instrument(char_data* ch, int instrument);
 
 
 // the base class for all songs.  Has some extra info over spells in
@@ -352,8 +353,9 @@ void SongInfo::sing(char_data* ch, const char* args)
 
 bool SongInfo::affect(char_data* ch) 
 {
-    int chance;
+    int chance = 0;
     int alt = 0;
+    int roll = 0;
 
     if(!(flags & SONG_INSTRUMENT))
     {
@@ -383,12 +385,32 @@ bool SongInfo::affect(char_data* ch)
 	alt = SKILL_ACAPPELLA;
 	chance /= 2;
     }
-    else
-	chance = 0;
 
-    if(number(0, 1000000) >= chance)
+    if((roll = number(0, 1000000)) >= chance)
     {
+	obj_data*	object;
+
 	send_to_char("You flub your lines!\n\r", ch);
+	
+	// see if they break it
+	if((object = find_instrument(ch, instrument)) != NULL)
+	{
+	    chance += (1000000 - chance) * 90 / 100;
+	    if(roll >= chance)
+	    {
+		if(object->value[1] > 1)
+		{
+		    send_to_char("You damage your instrument.\n\r", ch);
+		    object->value[1]--;
+		}
+		else
+		{
+		    send_to_char("You break your instrument.\n\r", ch);
+		    MakeScrap(ch, object, 0);
+		}
+	    }
+	}
+
 
 	// if they had no chance then they can't improve didly
 	if(chance == 0)
@@ -617,70 +639,6 @@ void add_song_affect(char_data* bard, char_data* victim,
 }
 
 
-// user interface to the "sing <song>" command
-void do_sing(COMMAND_ARGS)
-{
-    char		title[MAX_STRING_LENGTH];
-    SongInfo*		song;
-    
-    // can they actually sing?
-    if(!ch->skills || !ch->skills[SKILL_SING].learned)
-    {
-	// if not fall back to the old emote
-	do_action(ch, argument, 129);
-	return;
-    }
-    
-    // find out what to sing
-    argument = get_quoted(argument, title);
-    if(!*title)
-    {
-	send_to_char("If sing we must then we must have something to sing\n\r",
-		     ch);
-	return;
-    }
-
-    // locate the song itself
-    if(!(song = SongInfo::find(title)) || !song->title)
-    {
-	send_to_char("You babble incoherently\n\r", ch);
-	act("$n babbles incoherently.",
-	    FALSE, ch, NULL, NULL, TO_ROOM);
-	return;
-    }
-
-    song->sing(ch, argument);
-}
-
-
-// list out the songs known to the system, probably should skip the
-// ones that haven't been initialized, but we don't for now
-void do_songs(COMMAND_ARGS)
-{
-    string_block sb;
-    sorted_skills	skills(BARD_LEVEL_IND,
-			       GET_LEVEL(ch, BARD_LEVEL_IND),
-			       false);
-    spell_info*		spell;
-
-    sb.printf("Level Name            Title\n\r");
-  
-    while(!skills.empty())
-    {
-	SongInfo*	song = (SongInfo*) skills.top();
-	skills.pop();
-
-	if(song->type() == SPELL_TYPE_SONG && song->title)
-	    sb.printf(" %3d  %-15s %s\n\r", 
-		      song->min_level[BARD_LEVEL_IND],
-		      song->name, 
-		      song->title);
-    }
-
-    sb.page_string(ch);
-}
-
-
 //
 // Determine if the bard is holding an appropriate instrument for the
 // given song.
@@ -700,6 +658,17 @@ bool has_instrument(char_data* ch, int instrument)
 {
     return (is_instrument(ch->equipment[WEAR_ONHAND], instrument) ||
 	    is_instrument(ch->equipment[WEAR_OFFHAND], instrument));
+}
+
+obj_data* find_instrument(char_data* ch, int instrument)
+{
+    if(is_instrument(ch->equipment[WEAR_ONHAND], instrument))
+	return ch->equipment[WEAR_ONHAND];
+
+    if(is_instrument(ch->equipment[WEAR_OFFHAND], instrument))
+	return ch->equipment[WEAR_OFFHAND];
+    
+    return NULL;
 }
 
 
@@ -1276,6 +1245,25 @@ class SPELL_CLASS(off_to_war) : public SongInfo
 REGISTER_SONG(off_to_war, 2);
 
 
+class SPELL_CLASS(banshee) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(banshee)(void)
+	: SongInfo("wail of the banshee",
+		   SONG_BANSHEE, 15, TAR_AREA | TAR_VIOLENT, levels) {
+    }
+
+    virtual void spell(byte level, char_data *ch,
+		       int type, char_data *victim,
+		       obj_data *tar_obj) {
+	spell_fear(level, ch, type, victim, tar_obj);
+    }
+};
+REGISTER_SONG(banshee, 4);
+
+
 class instrument : public craft_event
 {
     static craft_stage	stages[];
@@ -1364,6 +1352,70 @@ void craft_instrument(char_data *ch, const craft_types_t* details)
     (new instrument(ch, details->object))->process(0);
 }
 
+// user interface to the "sing <song>" command
+void do_sing(COMMAND_ARGS)
+{
+    char		title[MAX_STRING_LENGTH];
+    SongInfo*		song;
+    
+    // can they actually sing?
+    if(!ch->skills || !ch->skills[SKILL_SING].learned)
+    {
+	// if not fall back to the old emote
+	do_action(ch, argument, 129);
+	return;
+    }
+    
+    // find out what to sing
+    argument = get_quoted(argument, title);
+    if(!*title)
+    {
+	send_to_char("If sing we must then we must have something to sing\n\r",
+		     ch);
+	return;
+    }
+
+    // locate the song itself
+    if(!(song = SongInfo::find(title)) || !song->title)
+    {
+	send_to_char("You babble incoherently\n\r", ch);
+	act("$n babbles incoherently.",
+	    FALSE, ch, NULL, NULL, TO_ROOM);
+	return;
+    }
+
+    song->sing(ch, argument);
+}
+
+
+// list out the songs known to the system, probably should skip the
+// ones that haven't been initialized, but we don't for now
+void do_songs(COMMAND_ARGS)
+{
+    string_block sb;
+    sorted_skills	skills(BARD_LEVEL_IND,
+			       GET_LEVEL(ch, BARD_LEVEL_IND),
+			       false);
+    spell_info*		spell;
+
+    sb.printf("Level Name            Title\n\r");
+  
+    while(!skills.empty())
+    {
+	SongInfo*	song = (SongInfo*) skills.top();
+	skills.pop();
+
+	if(song->type() == SPELL_TYPE_SONG && song->title)
+	    sb.printf(" %3d  %-15s %s\n\r", 
+		      song->min_level[BARD_LEVEL_IND],
+		      song->name, 
+		      song->title);
+    }
+
+    sb.page_string(ch);
+}
+
+
 void do_lore(COMMAND_ARGS)
 {
     obj_data*	obj;
@@ -1386,4 +1438,176 @@ void do_lore(COMMAND_ARGS)
 	identify(ch, obj);
 	WAIT_STATE(ch, PULSE_VIOLENCE * 2);
     }
+}
+
+void do_tune(COMMAND_ARGS)
+{
+    obj_data*	obj;
+
+    if(!can_do(ch, SKILL_TUNE, false))
+	return;
+
+    if(NULL == (obj = get_obj_vis(ch, argument)))
+	send_to_char("I can't find it!\n\r", ch);
+    else if(obj->value[1] == obj->value[2])
+	send_to_char("It seems to be fine already.\n\r", ch);
+    else if(number(1, 100) >= GET_SKILL(ch, SKILL_TUNE))
+    {
+	send_to_char("You can't seem to get it right.\n\r", ch);
+	LearnFromMistake(ch, SKILL_TUNE, false);
+	WAIT_STATE(ch, PULSE_VIOLENCE);
+    }
+    else
+    {
+	act("$n retunes $p.", false, ch, obj, NULL, TO_ROOM);
+	act("You retune $p.", false, ch, obj, NULL, TO_CHAR);
+	obj->value[1] = obj->value[2];
+	WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+    }
+}
+
+class swindle_event : public event_t
+{
+public:
+    swindle_event(char_data* ch) : event_t("swindler: %s", GET_NAME(ch)) {
+	mIdent = ch->Ident();
+	SET_BIT(ch->mob_act, ACT_SWINDLER);
+	ch->timers[SWINDLE_TIMER] = this;
+    }
+
+    ~swindle_event(void) {
+	char_data*	ch = FindChar(mIdent);
+
+	if(ch)
+	{
+	    REMOVE_BIT(ch->mob_act, ACT_SWINDLER);
+	    ch->timers[SWINDLE_TIMER] = NULL;
+	}
+    }
+
+    virtual void process(int pulse) {
+	delete this;
+    }
+
+private:
+    CHARACTER mIdent;
+};
+
+
+void MakeSwindler(char_data* ch, char_data* victim)
+{
+    char buf[MAX_STRING_LENGTH];
+
+    if(victim)
+    {
+	snprintf(buf, sizeof(buf),
+		 "%s is a lying, swindling, thief!", GET_NAME(ch));
+	do_shout(victim, buf, 0);
+
+	if(!check_peaceful(ch, NULL))
+	{
+	    StartFight(victim, ch, TRUE, TRUE);
+	}
+    }
+
+    if(!ch->timers[SWINDLE_TIMER])
+	new swindle_event(ch);
+
+    ch->timers[SWINDLE_TIMER]->queue(next_pulse(PULSE_PER_MUD_HOUR * 24),
+				     true);
+}
+
+
+void do_swindle(COMMAND_ARGS)
+{
+    obj_data*	obj;
+    char_data*	victim;
+    int		amount;
+    int		chance;
+    int		cost;
+    char	name[MAX_STRING_LENGTH];
+
+    // is the skill available?
+    if(!can_do(ch, SKILL_SWINDLE, false))
+	return;
+
+    // what to sell
+    argument = one_argument(argument, name);
+    if(!name[0] || NULL == (obj = get_obj_vis(ch, name)))
+    {
+	send_to_char("Sell what?\n\r", ch);
+	return;
+    }
+
+    // who to sell it to
+    argument = one_argument(argument, name);
+    if(!name[0] || NULL == (victim = get_char_room_vis(ch, name)))
+    {
+	send_to_char("Swindle who?\n\r", ch);
+	return;
+    }
+
+    // can't swindle pc's
+    if(IS_PC(victim))
+    {
+	act("$e looks much to smart to fall for your stupid tricks.\n\r",
+	    false, ch, NULL, victim, TO_CHAR);
+	return;
+    }
+
+    cost = max(obj->cost, 1);
+
+    // amount to sell it for
+    argument = one_argument(argument, name);
+    if(0 == (amount = atoi(argument)))
+	amount = cost;
+
+    // if this is a peace room, flag them as a swindler and punt.
+    // Cheaters never prosper!
+    if(check_peaceful(ch, NULL))
+    {
+	MakeSwindler(ch, victim);
+	return;
+    }
+
+    // basic chance of selling is skill
+    chance = GET_SKILL(ch, SKILL_SWINDLE);
+
+    // modify by intelligence difference
+    chance += 5 * (GET_INT(ch) - GET_INT(victim));
+
+    // modify by greed factor
+    chance -= amount * 25 / cost;
+
+    // modify by how much of the victim's money it takes
+    chance -= amount * 25 / max(GET_GOLD(victim), 1);
+
+    // delay them a bit
+    WAIT_STATE(ch, PULSE_VIOLENCE);
+
+    // see if they succeed
+    if(number(1, 100) > chance)
+    {
+	MakeSwindler(ch, victim);
+	LearnFromMistake(ch, SKILL_SWINDLE, false);
+	return;
+    }
+
+    // see if the victim has enough cash
+    if(amount > GET_GOLD(victim))
+    {
+	do_say(victim, "I can't afford it, even at such a bargain.\n\r", 0);
+	return;
+    }
+
+    // transfer the object
+    if(give_object(ch, obj, victim, false))
+    {
+	// transfer the gold
+	ch->gold += amount;
+	victim->gold -= amount;
+    }
+
+    // delay them a bit
+    WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 }
