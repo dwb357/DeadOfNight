@@ -5426,8 +5426,8 @@ See Also: haste
 Type:     immortal
 Syntax:   siteban list
           siteban remove <site>
-          siteban new <site>
-          siteban deny|allow <site> [<trust>|<cname>]
+          siteban new <site> ["<comment>"]
+          siteban deny|allow <site> [<trust>|<cname>|"<comment>"]
 
   The siteban command is used to maintain the site ban list.  The list
 itself has 2 primary types of entries, deny and allow.  "deny" entries

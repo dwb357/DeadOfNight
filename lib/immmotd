@@ -1,5 +1,10 @@
 			 ** IMMORTAL MOTD **
-			      1 Aug 2000
+			     17 Oct 2000
 				   
 	      ** ALL PAGES MUST BE ANSWERED PROMPTLY **
 
+  siteban has undergone some changes.  You can now (in fact SHOULD)
+comment your bans with the syntax:
+	site deny <site> "<comment>"
+	site allow <site> "<comment>"
+	site new <site> "<comment>"
