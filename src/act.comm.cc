@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:16 $
-*  $Revision: 1.18 $
+*  $Date: 1999/03/05 06:56:01 $
+*  $Revision: 1.19 $
  ************************************************************************* */
 
 #include "config.h"
@@ -127,6 +127,17 @@ void tell_one(struct char_data *ch, struct char_data *vict,
   }
   else if (IS_SET(ch->flags, PLR_ECHO) && !groupflag) { 
       print_ch(ch, "You tell %s '%s'\n\r", GET_NAME(vict), message);
+  }
+
+  if(IS_SET(ch->flags, PLR_NOTELL))
+  {
+      if(!IS_GOD(ch))
+      {
+	  send_to_char("Your NOTELL has been disabled.\n\r", ch);
+	  REMOVE_BIT(ch->flags, PLR_NOTELL);
+      }
+      else
+	  send_to_char("Your NOTELL is still on.\n\r", ch);
   }
 }
 
