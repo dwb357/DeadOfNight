@@ -1,18 +1,16 @@
-DEAD OF NIGHT NEWS                              Updated:  4 November 1998
+DEAD OF NIGHT NEWS                              Updated:  5 November 1998
 
 			    ** Changes **
-1)  Two new areas added: Baskerville, Farmers Market.
-2)  Remember, balance changes are constant.  Be careful out there.
-3)  A bug that added restrictions to some objects in guild halls was
-    fixed.
-4)  Holy veil goes away if you attack undead.
-5)  New command: keywords -- lists keywords of all objects and mobiles
-    in the room with you.
-6)  Despite complaints, multi's have been significantly reworked.  Try
++  Remember, balance changes are constant.  Be careful out there.
++  A crash when cancel or answering pages has been fixed.
++  Two new areas added: Baskerville, Farmers Market.
++  A bug that added restrictions to some objects in guild halls was
+   fixed.
++  Holy veil goes away if you attack undead.
++  New command: keywords -- lists keywords of all objects and mobiles
+   in the room with you.
++  Despite complaints, multi's have been significantly reworked.  Try
     help multiclass for more details.
-7)  Fixed several bugs with skill advancement.
-8)  New Areas added: Amils Castle, The Pit, Nameless Castle.
-9)  Three new areas added: Sherwood Ferry, Sherwood Land, Hell/Limbo.
 
 "Nothing's ever new in muds."
         -- Min (4 Mar 95)
