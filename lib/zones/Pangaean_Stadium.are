@@ -7,7 +7,7 @@ A large sign proclaiming ALL COMBATANTS MUST READ THIS! is here.
 ~
 16 0 0 0
 0 0 0 0
-1000 0 0
+1000 0 -1
 E
 sign~
 NOTICE: All battles waged in this arena shall be kept in this arena. Once
@@ -26,7 +26,7 @@ A glowing gateway stands here.
 use~
 12 0 0 0
 0 0 0 0
-1000 0 0
+1000 0 -1
 E
 arena gateway~
 This magical gate will transport you into the arena, where combat may be joined.~

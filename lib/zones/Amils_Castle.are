@@ -1604,7 +1604,7 @@ A moat sign is stuck in the ground here.  There are words written on it.
 ~
 16 0 0 0
 0 0 0 0
-0 0 0
+0 0 -1
 E
 moat sign~
 Do not enter moat.  A moat monster will kill you.  
@@ -1811,7 +1811,7 @@ A prybar lays here.
 ~
 18 0 16385 0
 0 0 0 0
-1 0 0
+1 0 -1
 E
 prybar~
 A prybar - rusted and pitted from it's time underwater.  This is the

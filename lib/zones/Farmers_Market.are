@@ -616,9 +616,9 @@ a case~
 A display case for gemstones sits here.
 ~
 use~
-13 4 1 0
+13 4 0 0
 0 0 0 0
-750 0 0
+750 0 -1
 #ROOMS
 #11546
 In Front of the Farmer's Market~

@@ -533,7 +533,7 @@ The Fountain of Fire here is dedicated to tournament fighters.
 use~
 17 134218261 0 0
 24 24 0 2
-10000 0 0
+10000 0 -1
 P
 Fountain
 L
@@ -1150,7 +1150,7 @@ S
 16765 1 100 404 150 454
 16766 1 480 405 530 455
 16767 1 284 100 334 150
-16768 0 0 0 0 0
+16768 1 530 100 580 150
 ~
 #SHOPS
 #16750
