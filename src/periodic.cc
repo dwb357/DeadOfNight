@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/02 04:49:49 $
-*  $Revision: 1.46 $
+*  $Date: 1997/10/02 16:00:05 $
+*  $Revision: 1.47 $
 */
 
 #include "config.h"
@@ -508,10 +508,6 @@ void update_one_regen(struct char_data* ch, int index,
 	    int next = gain - (pulse - (event->when() - event->rate()));
 	    
 	    next = MIN(MAX(next, 0), gain);
-
-	    print_log("gain: %s(%d) %d - (%d - (%d - %d)) = %d",
-		      GET_REAL_NAME(ch), index,
-		      gain, pulse, event->when(), event->rate(), next);
 
 	    event->rate(gain);
 	    event->cancel();
