@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/13 03:22:04 $
-*  $Revision: 1.34 $
+*  $Date: 1998/12/15 22:13:44 $
+*  $Revision: 1.35 $
 */
 
 #include "config.h"
@@ -224,6 +224,9 @@ int main (int argc, char **argv)
 /* Init sockets, run game, and cleanup sockets */
 int run_the_game(int port)
 {
+    extern void start_java(void);
+    extern void kill_java(void);
+
     int s; 
     
     log("Signal trapping.");
@@ -232,6 +235,10 @@ int run_the_game(int port)
     log("Opening mother connection.");
     s = init_socket(port);
   
+#ifdef JAVA
+    start_java();
+#endif
+
     boot_db();
 
     if(USE_whod)
@@ -274,6 +281,10 @@ int run_the_game(int port)
     
 	log("remaining allocations");
 	dump_allocs(stderr);
+	
+#ifdef JAVA
+	kill_java();
+#endif
     }
 #endif
 

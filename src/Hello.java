@@ -1,0 +1,16 @@
+package com.greenwing.mud;
+
+class Hello {
+	public static void main(Mobile mob, String argv[]) {
+		int		i;
+
+		mob.Send("Keywords: " + mob.Keywords() + "\n");
+		mob.Send("Name: " + mob.Name() + "\n");
+		mob.Send("Title: " + mob.Title() + "\n");
+		mob.Send("Short: " + mob.ShortDesc() + "\n");
+		if(mob.LongDesc() != null)
+			mob.Send("Long: " + mob.LongDesc() + "\n");
+		else
+			mob.Send("Long: <NONE>\n");
+	}
+}

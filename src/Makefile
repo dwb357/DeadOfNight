@@ -2,13 +2,14 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/01/31 06:04:39 $
-#  $Revision: 1.77 $
+#  $Date: 1999/02/08 01:17:32 $
+#  $Revision: 1.78 $
 #
 
 #gc=true
 #prof=true
 #leaks=true
+#mudjava=true
 
 #
 # Basic Options
@@ -70,7 +71,7 @@ BINS		= dmserver
 SCRS		= autorun
 PROGS		= $(BINS) $(SCRS)
 BINDIR		= ../bin/
-INST_BIN = $(addprefix $(BINDIR), $(PROGS))
+INST_BIN	= $(addprefix $(BINDIR), $(PROGS))
 
 #
 # source files
@@ -278,17 +279,51 @@ SYS_HDRS = \
 DB_O =	$(addprefix $(OBJDIR)/,$(DB_C:.cc=.o) db.stubs.o)
 
 FILES_d = $(addprefix $(OBJDIR)/,$(FILES_c:.cc=.d) db.stubs.d)
+ifeq ($(mudjava),true)
+endif
+
 FILES_o = $(addprefix $(OBJDIR)/,$(FILES_c:.cc=.o))
 
-all : $(OBJDIR) $(OBJDIR)/dmserver $(LIB)
+ifeq ($(mudjava),true)
+CLASSDIR	= com/greenwing/mud
+CLASSES_zip	= /usr/local/jdk/lib/classes.zip
+MUDJAVA_java =	\
+		MudData.java \
+		Mobile.java \
+		MudException.java \
+		Hello.java
+MUDJAVA_cc =	com_greenwing_mud_Mobile.cc
+MUDJAVA_class =	$(addprefix $(CLASSDIR)/, $(MUDJAVA_java:.java=.class))
+MUDJAVA_h =	$(addprefix com_greenwing_mud_, $(MUDJAVA_java:.java=.h))
+MUDJAVA_o =	$(addprefix $(OBJDIR)/,$(MUDJAVA_cc:.cc=.o))
+MUDJAVA_lib =	$(OBJDIR)/libmudjava.so
+MUDJAVA_zip =	classes.zip
+FILES_c +=	act.java.cc
+CXXFLAGS +=	-DJAVA -fPIC -I/usr/local/include/kaffe
+LIBRARIES +=	-lkaffevm
+LIBDIR =	../lib
+FILES_o +=	$(addprefix $(OBJDIR)/,$(MUDJAVA_cc:.cc=.o))
+FILES_d +=	$(addprefix $(OBJDIR)/,$(MUDJAVA_cc:.cc=.d))
+INSTALLJAVA =	$(LIBDIR) $(LIBDIR)/classes.zip
+endif
 
-install: $(INST_BIN) $(LIB)
+all: $(OBJDIR) $(OBJDIR)/dmserver $(LIB) $(MUDJAVA_zip) $(MUDJAVA_lib)
 
-$(OBJDIR):
+java: $(MUDJAVA_zip) $(MUDJAVA_h) $(MUDJAVA_lib)
+
+install: $(INST_BIN) $(LIB) $(INSTALLJAVA)
+
+$(OBJDIR) $(LIBDIR):
 	install -d $(OBJDIR)
 
 $(BINDIR)% : %.sh
 	install $(BINSTALL_FLAGS) $< $@
+
+$(LIBDIR)/classes.zip: classes.zip
+	install classes.zip $(LIBDIR)
+
+$(LIBDIR)/libmudjava.so: $(MUDJAVA_lib)
+	install $(MUDJAVA_lib) $(LIBDIR)
 
 $(BINDIR)% : %
 	strip $< -o $@
@@ -304,6 +339,7 @@ $(LIB) : $(DB_O)
 clean : 
 	rm -rf obj gc
 	rm -f dmserver $(LIB) system.h
+	rm -rf $(MUDJAVA_zip) com
 
 system.h :  $(SYS_HEADER)
 	rm -f system.h
@@ -316,11 +352,27 @@ spell_glue.o: spell_glue.cc spell_glue.inc
 
 vpath %.o	$(OBJDIR)
 vpath %		$(OBJDIR)
+vpath %.java	.
+vpath %.class	$(CLASSDIR)
 
 $(OBJDIR)/%.o:	%.cc system.h
 	$(CXX) -c -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
 	@$(CXX) -MM $(CPPFLAGS) $(CXXFLAGS) $< | \
 		sed -e 's/\(.*:\)/$(OBJDIR)\/&/' > $(OBJDIR)/$*.d
+
+$(MUDJAVA_zip):	$(MUDJAVA_class)
+	rm -f $(MUDJAVA_zip)
+	zip -0 $(MUDJAVA_zip) $(MUDJAVA_class)
+
+$(MUDJAVA_lib): $(MUDJAVA_o)
+	rm -f $(MUDJAVA_lib)
+	ld -r -o $(MUDJAVA_lib) $(MUDJAVA_o)
+
+$(CLASSDIR)/%.class: %.java
+	guavac -d . -classpath .:$(CLASSES_zip) $<
+
+com_greenwing_mud_%.h:	$(CLASSDIR)/%.class
+	kaffeh -jni -classpath .:/usr/local/share/kaffe/Klasses.jar $(<:.class=)
 
 TAGS:	system.h $(FILES_c) $(FILES_h)
 	etags $(FILES_c) $(FILES_h)

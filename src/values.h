@@ -592,6 +592,7 @@
 #define GCMD_VIEWFILE 	((uqword) 1 << 32)
 #define GCMD_WIZLOCK 	((uqword) 1 << 33)
 #define GCMD_ZRESET 	((uqword) 1 << 34)
+#define GCMD_JAVA	((uqword) 1 << 35)
 
 /* song flags */
 #define	SONG_CONCENTRATE	1	// can't do anything else
