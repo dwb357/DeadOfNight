@@ -750,7 +750,7 @@ A
 #4180
 metal plate breast~
 a metal breast plate~
-A metal breast plate is lying on the ground.
+A metal breastplate is lying on the ground.
 ~
 ~
 9 0 9 73
@@ -1025,7 +1025,7 @@ A
 #4203
 flaming bracelet~
 a flaming bracelet~
-A diamond studded bracelet lies here, burning fiercely.
+A diamond-studded bracelet lies here, burning fiercely.
 ~
 ~
 9 33554432 4097 73
@@ -1477,7 +1477,7 @@ A junction~
 S
 #4171
 On a Road~
-  You stand on a road which, though covered in bodies and rubble, seems
+  You stand on a road, which, though covered in bodies and rubble, seems
 to lead both east and west from here.  To the north is a mystic temple,
 strangely intact. 
 ~
@@ -1497,7 +1497,7 @@ A junction~
 S
 #4172
 On a Road~
-  You stand on a road which leads both east and west from here.  To the
+  You stand on a road, which leads both east and west from here.  To the
 north is a broken down, old building. 
 ~
 74 0 1
@@ -1591,7 +1591,7 @@ D1
 S
 #4177
 On a Road~
-  You stand at a corner of a road which follows the city wall around.
+  You stand at a corner of a road that follows the city wall around.
 Through huge amounts of rubble you see that the road leads north and west
 from here. 
 ~
@@ -1639,7 +1639,7 @@ S
 Armory~
   This ransacked shop once was an armory and there are many pieces of
 ancient armor all rusting on the floor.  There is a locked cabinet on the
-floor which seems to have been overlooked.  Doors lead to the north and
+floor that seems to have been overlooked.  Doors lead to the north and
 south. 
 ~
 74 8 0
@@ -1654,7 +1654,7 @@ Road~
 S
 #4181
 A Small Foyer~
-  This is a small room which connects three shops: The Armory, Weaponry
+  This is a small room that connects three shops: The Armory, Weaponry
 and Jewelry.  These lie to the south, west and north respectively. 
 ~
 74 8 0
@@ -1663,7 +1663,7 @@ The Jewelry~
 ~
 0 -1 4191
 D2
-The Armoury~
+The Armory~
 ~
 0 -1 4180
 D3
@@ -1997,7 +1997,7 @@ S
 #4201
 On a Road~
   The road turns here and leads south and east.  To the north the city
-wall lies in complete ruin and all the city which was beyond it is now
+wall lies in complete ruin and all the city that was beyond it is now
 just wasteland.  You get a strange sense of fear as you get closer to the
 wall.  There is no way through all the rubble, luckily. 
 ~
@@ -2048,7 +2048,7 @@ S
 #4204
 On a Road~
   The road turns here and leads south and west.  To the north the city
-wall lies in complete ruin and all the city which was beyond it is now
+wall lies in complete ruin and all the city that was beyond it is now
 just wasteland.  You get a strange sense of fear as you get closer to the
 wall.  There is a path leading northwards through the rubble. 
 ~
