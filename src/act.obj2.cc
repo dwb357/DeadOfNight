@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:19 $
-*  $Revision: 1.37 $
+*  $Date: 1998/11/18 02:33:52 $
+*  $Revision: 1.38 $
 ************************************************************************* */
 
 #include "config.h"
@@ -238,8 +238,8 @@ void do_eat(struct char_data *ch, char *argument, int cmd)
 	return;
     }
 
-    act("$n eats $p",TRUE,ch,temp,0,TO_ROOM);
-    act("You eat the $o.",FALSE,ch,temp,0,TO_CHAR);
+    act("$n eats $p.",TRUE,ch,temp,0,TO_ROOM);
+    act("You eat the $p.",FALSE,ch,temp,0,TO_CHAR);
 
     if(GET_COND(ch, FULL) != -1)
 	gain_condition(ch,FULL,temp->value[0]);
