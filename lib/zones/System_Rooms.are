@@ -1,0 +1,122 @@
+#ROOMS
+#0
+Void~
+  You are floating in nothing!!! 
+~
+0 536 0
+D4
+~
+~
+0 -1 3801
+S
+#1
+Limbo~
+  You are floating in a formless void, detached from all sensation of
+physical matter, surrounded by swirling glowing lights, which fade into
+the relative darkness around you without any trace of edge or shadow. 
+~
+0 28 0
+D4
+~
+~
+0 -1 3801
+P
+dump
+S
+#2
+Hell~
+  You can feel a very warm heat radiating from all directions in this
+resting place of the damned! 
+~
+0 72 0
+D0
+~
+~
+0 -1 2
+D1
+~
+~
+0 -1 2
+D2
+~
+~
+0 -1 2
+D3
+~
+~
+0 -1 2
+S
+#3
+Storage~
+  This room is where polymorphed mage's bodies are stored. 
+~
+0 600 0
+D4
+~
+~
+0 -1 3801
+P
+dump
+S
+#4
+Storage~
+  This is where link-dead characters equip USED to be kept. 
+~
+0 600 0
+D4
+~
+~
+0 -1 3801
+P
+dump
+S
+#5
+Portal of Creation~
+  Welcome to the MUD!  May you become a great hero in this strange
+and wonderful land!  Watch your back and have fun. 
+~
+19 524924 0
+D5
+~
+~
+0 -1 3801
+S
+#6
+The Womb~
+  Welcome to The Dead of Night.  At this point your character is still a
+lifeless blob in an anonymous womb.  In order to make your character more
+real, please use the following commands:
+  class <class> -  where class is one of mage, cleric, warrior, thief,
+ranger, paladin, druid, psi, or shifter
+  race <race> - where race is one of human, elf, dwarf, hobbit, gnome,
+lycanthrope, half-elf, or half-orc
+  sex <sex> - where sex is one of male or female
+  done - enter the real world
+  help
+~
+0 458492 0
+P
+womb
+S
+#MOBILES
+#0
+tormentor~
+the Tormentor~
+The Tormentor stands here.
+~
+He sneers at you.
+~
+0 0 -1000 A 3
+50 -20 -20 2000 6d6+30
+10000 500000
+8 8 1
+P
+tormentor
+#OBJECTS
+#ZONE
+#1
+System Rooms~
+99 0 1
+M 0 0 1 2              ; Tormentor
+S
+#SHOPS

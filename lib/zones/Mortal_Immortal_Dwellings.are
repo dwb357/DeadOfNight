@@ -1,0 +1,26 @@
+#ROOMS
+#357
+Malice's Office~
+  You stand in a finely furnished room.  At least, you think that if
+you dug down deep enough under all of the books, papers, and computers
+stacked all over, you'd find a finely furnished room. 
+~
+2 8956 2
+D1
+~
+~
+33 -1 1208
+S
+#MOBILES
+#OBJECTS
+#ZONE
+#200
+Mortal/Immortal Dwellings~
+999 120 2
+L 0 400 20		; pc board
+L 0 401 20		; quest board
+L 0 402 20		; wiz board
+L 0 403 20		; pc-imm board
+L 0 404 20		; fledit board
+S
+#SHOPS
