@@ -1,9 +1,9 @@
 /*
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:16 $
-*  $Revision: 1.41.2.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:10 $
+*  $Revision: 1.42 $
 */
 #include "system.h"
 
@@ -27,16 +27,16 @@
 #include "util_str.h"
 #include "constants.h"
 
-class block_proc {
+class block_proc : public special_procedure<char_data>{
 public:
-    block_proc(char*& options,
+    block_proc(char_data* ch, const char*& options,
                const char* to_vict =
                    "$n steps forward and refuses to let you pass.",
                const char* to_room =
                    "$n steps forward and refuses to let $N pass.",
                const char* to_char =
                    "You step forward and bar $N's passage."
-              ) {
+              ) : special_procedure<char_data>(ch) {
         char dir[32];
 
         options = one_argument(options, dir);
@@ -63,20 +63,7 @@ public:
         m_inroom = 0;
     };
 
-    virtual bool handle_occur(char_data *targ, char_data* ch,
-                              OccurType type, int cmd, const void *arg,
-                              SpecialProc *sp) {
-        switch(type) {
-        case occurCommand:
-            return do_command(targ, ch, type, cmd, arg, sp);
-
-        case occurEnter:
-            return do_enter(targ, ch, type, cmd, arg, sp);
-        }
-        return false;
-    }
-
-    virtual bool do_command(char_data *targ, char_data* ch,
+    virtual bool Command(char_data *targ, char_data* ch,
                             OccurType type, int cmd, const void *arg,
                             SpecialProc *sp) {
         /* this is an intercepted command,
@@ -103,7 +90,7 @@ public:
             return false;
     }
 
-    virtual bool do_enter(char_data* targ, char_data* ch,
+    virtual bool Enter(char_data* targ, char_data* ch,
                           OccurType type, int cmd, const void* arg,
                           SpecialProc* sp) {
         if(ch == NULL && !m_inroom)
@@ -131,8 +118,8 @@ protected:
 
 class guild_blocker : public block_proc {
 public:
-    guild_blocker(char*& args)
-            : block_proc(args) {
+    guild_blocker(char_data* ch, const char*& args)
+            : block_proc(ch, args) {
         char clss[80];
 
         args = one_argument(args, clss);
@@ -163,8 +150,8 @@ protected:
 
 class builder_blocker : public block_proc {
 public:
-    builder_blocker(char*& args)
-            : block_proc(args,
+    builder_blocker(char_data* ch, const char*& args)
+            : block_proc(ch, args,
                          "$n tells you 'You're not on the guest list.'",
                          "$n says '$N, you're not on the guest list.'",
                  "You check and $N isn't on your guest list.") {}
@@ -179,8 +166,8 @@ protected:
 
 class clan_blocker : public block_proc {
 public:
-    clan_blocker(char*& args)
-            : block_proc(args) {
+    clan_blocker(char_data* ch, const char*& args)
+            : block_proc(ch, args) {
         char clan[80];
         CGuild* guild = 0;
 
@@ -204,13 +191,14 @@ protected:
 
 class alignment_blocker : public block_proc {
 public:
-    alignment_blocker(char*& args)
-            : block_proc(args) {
+    alignment_blocker(char_data* ch, const char*& args)
+            : block_proc(ch, args) {
         while(isspace(*args))
             args++;
 
         m_relate = *args++;
-        m_align = strtol(args, &args, 10);
+        char*& argsnc= (char*&) args;
+        m_align = strtol(argsnc, &argsnc, 10);
     }
 
     bool test(char_data* c, char_data* v) {
@@ -232,13 +220,14 @@ protected:
 
 class level_blocker : public block_proc {
 public:
-    level_blocker(char*& args)
-            : block_proc(args) {
+    level_blocker(char_data* ch, const char*& args)
+            : block_proc(ch, args) {
         while(isspace(*args))
             args++;
 
         m_relate = *args++;
-        m_level = strtol(args, &args, 10);
+        char*& argsnc= (char*&) args;
+        m_level = strtol(argsnc, &argsnc, 10);
     }
 
     bool test(char_data* c, char_data* v) {
@@ -260,8 +249,8 @@ protected:
 
 class sisyphus_blocker : public level_blocker {
 public:
-    sisyphus_blocker(char*& args)
-            : level_blocker(args) {}
+    sisyphus_blocker(char_data* ch, const char*& args)
+            : level_blocker(ch, args) {}
 
     bool test(char_data* c, char_data* v) {
         return (MobVnum(v) == 1124) ? false : level_blocker::test(c, v);
@@ -290,8 +279,8 @@ public:
 
 class abyss_blocker : public block_proc {
 public:
-    abyss_blocker(char*& args)
-            : block_proc(args,
+    abyss_blocker(char_data* ch, const char*& args)
+            : block_proc(ch, args,
                          "$n snarls angrily and bars your passage.",
                          "$n snarls angrily and bars $N's passage.",
                  "You snarl angrily and bar $N's passage.") {}
@@ -300,8 +289,8 @@ public:
 
 class camelot_blocker : public block_proc {
 public:
-    camelot_blocker(char*& args)
-            : block_proc(args,
+    camelot_blocker(char_data* ch, const char*& args)
+            : block_proc(ch, args,
                          "$n says 'I'm not dead yet!'",
                          "$n says 'I'm not dead yet!'",
                  "You say 'I'm not dead yet!'") {}
@@ -313,31 +302,31 @@ int blocker(char_data *targ, char_data* ch,
     block_proc*	proc = (block_proc*) sp->extra;
 
     if(proc)
-        return proc->handle_occur(targ, ch, type, cmd, arg, sp);
+        return special_glue(targ, ch, type, cmd, arg, sp, proc);
     else if(type == occurInit) {
-        char* args = (char*) arg;
+        const char* args = (char*) arg;
         char name[80];
 
         args = one_argument(args, name);
 
         if(!strcmp(name, "guild"))
-            sp->extra = (dword) new guild_blocker(args);
+            sp->extra = (dword) new guild_blocker(targ, args);
         else if(!strcmp(name, "clan"))
-            sp->extra = (dword) new clan_blocker(args);
+            sp->extra = (dword) new clan_blocker(targ, args);
         else if(!strcmp(name, "level"))
-            sp->extra = (dword) new level_blocker(args);
+            sp->extra = (dword) new level_blocker(targ, args);
         else if(!strcmp(name, "sisyphus"))
-            sp->extra = (dword) new sisyphus_blocker(args);
+            sp->extra = (dword) new sisyphus_blocker(targ, args);
         else if(!strcmp(name, "abyss"))
-            sp->extra = (dword) new abyss_blocker(args);
+            sp->extra = (dword) new abyss_blocker(targ, args);
         else if(!strcmp(name, "blackknight"))
-            sp->extra = (dword) new camelot_blocker(args);
+            sp->extra = (dword) new camelot_blocker(targ, args);
         else if(!strcmp(name, "builder"))
-            sp->extra = (dword) new builder_blocker(args);
+            sp->extra = (dword) new builder_blocker(targ, args);
         else if(!strcmp(name, "alignment"))
-            sp->extra = (dword) new alignment_blocker(args);
+            sp->extra = (dword) new alignment_blocker(targ, args);
         else if(!strcmp(name, "all"))
-            sp->extra = (dword) new block_proc(args);
+            sp->extra = (dword) new block_proc(targ, args);
         else
             print_log("blocker: unknown type: %s", name);
     }

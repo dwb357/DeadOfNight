@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:21 $
-*  $Revision: 1.84.2.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:18 $
+*  $Revision: 1.85 $
 **************************************************************************/
 
 #include "system.h"
@@ -65,7 +65,7 @@ mob_proc_associations[] =
         MAKE_PROC(banana, interestCommand),
         MAKE_PROC(bard_guildmasters, interestGM),
         MAKE_PROC(blink, interestCombat),
-        MAKE_PROC(blocker, interestCommand | interestInit | interestEnter),
+        MAKE_PROC(blocker, interestCommand | interestGlue | interestEnter),
         MAKE_PROC(bounty_hunter, interestIdle),
         MAKE_PROC(BreathWeapon, interestCombat | interestFume),
         MAKE_PROC(CarrionCrawler, interestCombat | interestFume),
