@@ -350,12 +350,11 @@ D3
 S
 #4365
 Many Tunnels~
-  This is a twisty underground tunnel with many exits and
-entrances. The ground is more or less even, but the passage walls
-are so similar in kind that it is impossible to differentiate one
-passage from another by them.  There are exits leading in all four
-compass directions.  The tunnel floor has been worn smooth by the
-passage of many feet.  There is a small hole in the floor here. 
+  This is a twisty underground tunnel with many exits and entrances. The
+ground is more or less even, but the passage walls are so similar in kind
+that it is impossible to differentiate one passage from another by them. 
+There are exits leading in all four compass directions.  The tunnel floor
+has been worn smooth by the passage of many feet.
 ~
 63 9 1
 D0
@@ -374,10 +373,6 @@ D3
 ~
 ~
 0 -1 4364
-D5
-~
-~
-0 -1 21163
 S
 #4366
 Many Tunnels~
@@ -751,10 +746,6 @@ D0
 ~
 ~
 0 -1 4381
-D1
-~
-~
-0 -1 21182
 D2
 ~
 ~
@@ -971,22 +962,6 @@ D1
 ~
 ~
 0 -1 4389
-D2
-There is a sign carved in the south wall. It reads:
-
-       _____
-      /     \
-      | O O |
-       \uuu/
-       /nnn\
-       \___/
-    O____ ____O
-     ____X____
-    O         O
-
-~
-~
-0 -1 21319
 D3
 ~
 ~
@@ -1462,14 +1437,12 @@ S
 #4410
 Valley Trail~
   The valley here is much greener than that to the north, and looking
-that way you are a bit surprised by the vast difference in temperature
-as well.  The gentle hills to the west become steeper to the east,
-which is the way the trail continues, in addition to it's sojourn
-through the dryer valley to the north.  You can see the great eastern
-desert stretching off to the northwest from here, as you look in
-that direction a pyramidical shape is evident.  To the west you can
-just make out the outlines of rectangular object of impressive size.
-Probably a city or something. 
+that way you are a bit surprised by the vast difference in temperature as
+well.  The gentle hills to the west become steeper to the east, which is
+the way the trail continues, in addition to it's sojourn through the
+dryer valley to the north.  You can see the great eastern desert
+stretching off to the northwest from here, as you look in that direction
+a pyramidical shape is evident.
 ~
 63 512 4
 D0
