@@ -165,7 +165,7 @@ and idle. "Therefore", don't stay away too long, or you may be pulled
 into the void.
 
 #
-"ROOM" "TELEPORT"
+"ROOMTELEPORT"
 Type:   Command for room editing -- see help edit for info.
 Level:  Immortals ONLY!!!
 Syntax: edit tele <time> <room> <FLAGS> [<countdown>]
@@ -2056,7 +2056,7 @@ minor magic.
 See also: PRACTICE, GAIN, ATTRIBUTES, RESTRCITIONS, LEVELS,
                    CAST, SPELLS, RULES, ATTACKS
 #
-"SHIFT"
+"SHIFT" "SHIFT SKILL" "SKILL SHIFT"
 Class:    shapeshifter
 Level:    8
 Mana:     20+10/hr
@@ -3663,7 +3663,7 @@ combat.
 
 See Also: DAMAGE, EQUIPMENT, REPAIR
 #
-"SLEEP"
+"SLEEP" "SPELL SLEEP" "SLEEP SPELL"
 Type:     mage/psionist
 Level:    4/4
 Mana:     15
