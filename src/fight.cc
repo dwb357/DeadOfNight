@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/11 23:21:40 $
-*  $Revision: 1.119 $
+*  $Date: 1998/01/22 05:12:43 $
+*  $Revision: 1.120 $
 */
 
 #include "config.h"
@@ -1477,15 +1477,6 @@ int DamCheckDeny(struct char_data *ch, struct char_data *victim, int type)
 {
   struct room_data *rp;
 
-#if 0
-  if(GET_POS(victim) <= POSITION_DEAD)
-  {
-      print_log("DamCheckDeny called for dead victim: %s",
-	    GET_NAME(victim));
-    return(TRUE);
-  }
-#endif
-  
   rp = real_roomp(ch->in_room);
   if (rp &&
       (rp->room_flags&PEACEFUL) && 
@@ -1560,6 +1551,12 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
 		 int dam, int type, struct obj_data* wpn)
 {
     int exp, lvls;
+
+    if(ch->in_room == v->in_room)
+    {
+	SetVictFighting(ch, v);
+	SetCharFighting(ch, v);
+    }
 
     if (v->master == ch)
 	stop_follower(v, false);
@@ -2112,11 +2109,6 @@ int damage(struct char_data *ch, struct char_data *victim,
     
     if (DamageEpilog(ch, victim)) return(TRUE);
 
-    if (attacktype != TYPE_RANGEWEAPON) {
-	SetVictFighting(ch, victim);
-	SetCharFighting(ch, victim);
-    }
-
     return(FALSE);		/* not dead */
 }
 
@@ -2504,14 +2496,14 @@ void root_hit(struct char_data *ch, struct char_data *victim, int type,
 	thaco += CalcThaco(ch, wielded);
     }
 
+    StartFight(ch, victim, 0);
+
     switch (HitOrMiss(ch, victim, thaco))
     {
     case 0:
 	MissVictim(ch, victim, type, w_type, wielded, dam_func);
 	break;
-    case 1:
-	StartFight(ch, victim, 0);
-	break;
+
     default:
 	if ((dam = GetWeaponDam(ch, victim, wielded, w_type)) > 0) {
 	    HitVictim(ch, victim, dam, type, w_type, wielded, dam_func);

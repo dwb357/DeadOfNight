@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:32:12 $
-*  $Revision: 1.34 $
+*  $Date: 1998/01/27 07:13:03 $
+*  $Revision: 1.35 $
  ************************************************************************* */
 
 #include "config.h"
@@ -702,20 +702,13 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
 	    }
 	}
     
-/*
-	if(tar_char && (GET_POS(tar_char) == POSITION_DEAD))
-	{
-	    send_to_char("The magic fizzles against the dead body\n", ch);
-	    return;
-	}
-	*/
-
 	send_to_char("Ok.\n\r",ch);
 
 	if(!check_nomagic(ch))
 	{
 	    (*spell->spell_pointer)(GET_LEVEL(ch, BestMagicClass(ch)), ch,
-				    argument, SPELL_TYPE_SPELL, tar_char, tar_obj);
+				    argument, SPELL_TYPE_SPELL,
+				    tar_char, tar_obj);
 	}
     
 	use_mana(ch, USE_MANA(ch, spell));
