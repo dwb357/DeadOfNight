@@ -142,6 +142,7 @@
 #define ITEM_BOAT      		22
 #define ITEM_AUDIO     		23
 #define ITEM_BOARD     		24
+#define ITEM_INSTRUMENT		25
 
 /* Bitvector For 'wear_flags' */
 

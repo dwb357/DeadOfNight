@@ -3,9 +3,9 @@
 *  Usage: For constants used by the game.                                 *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:29 $
-*  $Revision: 1.33 $
+*  $Author: dwb $
+*  $Date: 1996/05/22 05:01:48 $
+*  $Revision: 1.34 $
 ************************************************************************* */
 
 #include "config.h"
@@ -438,7 +438,8 @@ const int ItemSaveThrows[24][5] =
     {5,   2,  5,  2,  10}, /* pen */
     {3,   1,  3,  3,  6 }, /* boat */
     {1,   1,  1,  1,  1 }, /* audio */
-    {1,   1,  1,  1,  1 }  /* board */
+    {1,   1,  1,  1,  1 }, /* board */
+    {3,   1,  3,  1,  6 }  /* instrument */
 };
 
 
@@ -519,6 +520,7 @@ const char *item_types[] =
     "BOAT",
     "AUDIO",
     "BOARD",
+    "INSTRUMENT",
     "\n"
     };
 
