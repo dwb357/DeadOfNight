@@ -1183,7 +1183,8 @@ D 0     30600     2     1    S. Door; Clan hall entrance; Closed
 D 0     30643     0     1    N. Door; Clan hall entrance; Closed; Hidden; Cost 25 mil
 D 0     30605     5     1    Inner Statue door; Down; Closed; Hidden; Cost 25mil
 D 0     30606     4     1    Inner Statue door, Up; Closed
-O 0     30601     1     30609    Kindred clan board;Cost 1Mil
+X 0	30601	  30609
+O 0     30601     99     30609    Kindred clan board;Cost 1Mil
 L 0	30600	  999
 *                      Total cost: 76 mil at present time.
 S
