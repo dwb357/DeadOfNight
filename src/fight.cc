@@ -3429,7 +3429,7 @@ int GetItemDamageType(int type) {
 }
 
 int SkipImmortals(char_data *v, char_data* ch, int amnt) {
-    return (ch ? CanHurt(ch, v) : IS_IMMORTAL(v)) ? amnt : 0;
+    return (ch ? CanHurt(ch, v) : !IS_IMMORTAL(v)) ? amnt : 0;
 }
 
 
