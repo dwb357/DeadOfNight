@@ -392,7 +392,8 @@ Solarian Hall~
 M 0     30801     1     30800    load the Pal guard:Buncha million
 M 0     30800     1     30802    load receptionist;COST 10 Mil + 40 Mil (20% lowered) = 50 mil
 O 0     30801     1     30803    load atm; COST 500K
-O 0     30802     1     30804    load board; COST 4Mil
+X 0	30802 30804		 remove board
+O 0     30802     99     30804    load board; COST 4Mil
 O 0     30803     1     30803    load fountain;COST 500K
 D 0     30800     3     1    close and do that stuff to the door west
 D 0     30805     1     1    close and do that stuff to the door east; Hidden; Cost 25 mil
