@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/03/27 00:26:16 $
-*  $Revision: 1.19 $
+*  $Date: 1998/11/05 01:33:44 $
+*  $Revision: 1.20 $
 */
 #include "config.h"
 
@@ -587,7 +587,8 @@ int atm_machine(obj_data* rp, char_data *ch,
     return TRUE;
 }
 
-class book_data : public mem_debug {
+class book_data
+{
 public:
     book_data(int vnum);
     ~book_data(void);

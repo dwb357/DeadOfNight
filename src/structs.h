@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:46 $
-*  $Revision: 1.67 $
+*  $Date: 1998/12/02 03:34:01 $
+*  $Revision: 1.68 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -34,14 +34,6 @@ typedef long	OBJECT;
 #define OBJ_NOTIMER    -7000000
 
 class event_t;
-
-/* class to link to memory debugging */
-class mem_debug
-{
-public:
-    void *operator new(size_t size);
-    void operator delete(void *p, size_t size);
-};
 
 /* This structure is purely intended to be an easy way to transfer */
 /* and return information about time (real or mudwise).            */
@@ -79,7 +71,7 @@ typedef struct SpecialProc
 
 /* ======================================================================= */
 /* class game_data: the base class for room_data, obj_data, and char_data  */
-class game_data : public mem_debug
+class game_data
 {
 public:
     game_data(void) {};

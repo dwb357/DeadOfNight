@@ -3,12 +3,12 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/02 03:32:01 $
-*  $Revision: 1.7 $
+*  $Date: 1998/03/13 04:41:32 $
+*  $Revision: 1.8 $
 */
 
 /* string blocks */
-class string_block : public mem_debug
+class string_block
 {
 public:
     // creation/destruction

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/18 20:13:20 $
-*  $Revision: 1.21 $
+*  $Date: 1998/11/18 20:33:27 $
+*  $Revision: 1.22 $
 */
 
 #include <stdio.h>
@@ -429,7 +429,7 @@ void __malloc_debug(int level, const char* file, int line)
 }
 
 
-void *mem_debug::operator new(size_t size)
+void *operator new(size_t size)
 {
     void *p;
 
@@ -439,7 +439,12 @@ void *mem_debug::operator new(size_t size)
 }
 
 
-void mem_debug::operator delete(void *p, size_t size)
+void operator delete(void *p)
+{
+    FREE(p);
+}
+
+void operator delete(void *p, size_t size)
 {
     FREE(p);
 }

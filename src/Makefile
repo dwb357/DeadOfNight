@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/12/02 21:24:32 $
-#  $Revision: 1.67 $
+#  $Date: 1998/12/12 01:12:23 $
+#  $Revision: 1.68 $
 #
 
 #
@@ -12,12 +12,13 @@
 PROF		:=
 OPT		:= -O2
 SYM		:= -g
-OTHER_CFLAGS	:= -Wall -Wno-switch -Wno-unused -fexceptions
+SYS		:= -Wall -Wno-switch -Wno-unused -fexceptions
 JOBS		:= -pipe
 INCS		:= 
-CFLAGS		:= $(INCS) $(OPT) $(SYM) $(PROF) $(OTHER_CFLAGS) $(JOBS)
+DEFS		:=
+CFLAGS		:= $(INCS) $(OPT) $(SYM) $(PROF) $(SYS) $(DEFS) $(JOBS)
 CXXFLAGS	:= $(CFLAGS)
-CPPFLAGS	:= 
+CPPFLAGS	:= $(DEFS)
 LDFLAGS		:= $(SYM) $(PROF)
 
 
@@ -31,6 +32,11 @@ BINSTALL_FLAGS	= -m 0775
 
 ifeq ($(efence), true)
 LIBRARIES	+= -lefence
+endif
+
+ifeq ($(gc), true)
+LIBRARIES	+= -lgc
+DEFS		+= -DUSE_GC
 endif
 
 #

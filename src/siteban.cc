@@ -18,7 +18,7 @@
 #include <fstream.h>
 #include <strstream.h>
 
-class SiteBan : public mem_debug
+class SiteBan
 {
 public:
     SiteBan(bool allow, const char* site, const char* name, int trust)

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/09 02:51:58 $
-*  $Revision: 1.142 $
+*  $Date: 1998/12/02 03:33:58 $
+*  $Revision: 1.143 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3803,7 +3803,7 @@ void do_debug(char_data *ch, char *argument, int cmd)
 	for(int i = 0 ; i < busy_count ; ++i)
 	    tr_reset(busy_times + i, NULL);
 	send_to_char("Busy Times reset\n\r", ch);
-	new pulse_timer(ch, pulse);
+	new pulse_timer(ch, next_pulse(300));
 	send_to_char("Pulse Timer Started\n\r", ch);
 	break;
 	

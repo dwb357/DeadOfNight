@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/08/15 06:08:24 $
-*  $Revision: 1.8 $
+*  $Date: 1998/10/16 04:55:05 $
+*  $Revision: 1.9 $
  */
 
 #ifndef __EVENTS__
@@ -14,7 +14,7 @@
 #include <deque>
 #include <stdarg.h>
 
-class event_t : public mem_debug
+class event_t
 {
 public:
     // generic constructor/destructor
