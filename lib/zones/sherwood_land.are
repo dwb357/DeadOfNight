@@ -3747,7 +3747,7 @@ a scarecrow hat~
 A yellow straw hat lays here on the ground.
 ~
 use~
-11 17 17 322
+13 17 17 322
 0 0 0 0
 5 0 -1
 A
@@ -3757,7 +3757,7 @@ A
 A
 9 15
 L
-30
+60
 #11164
 scarecrow fork~
 a scarecrows fork~
@@ -3793,7 +3793,7 @@ a metal dagger~
 A metal dagger lays here.
 ~
 use~
-5 1 49152 0
+5 1 49153 0
 0 3 3 0
 2 25 1
 L
@@ -4165,7 +4165,7 @@ death's scythe~
 A gleaming scythe sickle lays here radiating with destructive power.
 ~
 use~
-5 33554496 24576 361
+5 33554496 24577 361
 0 4 12 0
 12 100000 50000
 A
@@ -4575,7 +4575,7 @@ an arrow~
 A wooden arrow with green feathers lays here.
 ~
 use~
-7 0 0 0
+7 16 1 0
 50 3 5 1
 5 1200 600
 A
@@ -8660,7 +8660,7 @@ rough stone walls into indentations in the stone floor.  Small
 stalagmites and stalactites are forming making you suck in your tummy so
 that you can get by them at times. Aren't your glad your not overly fat!
 ~
-0 65793 0 0
+0 65793 0 10
 D0
 ~
 ~
@@ -8677,7 +8677,7 @@ places puddles of water have formed from the moisture that flows down the
 rough stone walls into indentations in the stone floor.  Small
 stalagmites and stalactites are forming on the roof and floor.
 ~
-0 65793 0 0
+0 65793 0 10
 D1
 ~
 ~
@@ -8715,7 +8715,7 @@ into indentations in the stone ground.  Small stalagmites and stalactites
 are forming on the roof and floor causing you to suck in that tummy or
 ducking your head to get around them.
 ~
-0 65793 0 0
+0 65793 0 10
 D0
 ~
 ~
@@ -8737,7 +8737,7 @@ stone walls into indentations in the stone ground.  Small stalagmites and
 stalactites are forming on the roof and floor causing you to suck in that
 tummy or ducking your head to get around them.
 ~
-0 65793 0 0
+0 65793 0 10
 D0
 ~
 ~
@@ -8801,7 +8801,7 @@ stalagmites and stalactites are forming on the roof and floor causing you
 to suck in your tummy or ducking your head in your attempts to get around
 them.
 ~
-0 65793 0 0
+0 65793 0 10
 D1
 ~
 ~
@@ -8821,7 +8821,7 @@ Tunnel End~
 downwards forcing you to bend over. The small opening at the end has
 light coming through it.
 ~
-0 65793 0 0
+0 65793 0 10
 D1
 ~
 ~
@@ -9572,94 +9572,97 @@ Sherwood Forest~
 11373 30 2
 * AUTHOR: katelynn
 M 0     11147     1     11148    sheriffs man
-E 1     11148     5     5    shirt
-E 2     11149     5     16    sword
-E 3     11150     5     4    5 point star
+E 1     11148     25     5    shirt
+E 2     11149     25     16    sword
+E 3     11150     15     4    5 point star
 M 0     11148     1     11148    sheriffs man
-E 1     11147     5     8    boots
-E 2     11148     5     5    shirt
-E 3     11149     5     16    sword
-E 4     11150     5     4    5 point star
+E 1     11147     25     8    boots
+E 2     11148     25     5    shirt
+E 3     11149     25     16    sword
+E 4     11150     15     4    5 point star
 M 0     11149     1     11151    sheriffs flunky
-E 1     11151     5     16    zee great seal
-E 2     11152     5     17    zee letter
-G 3     11153     5          scroll of sanctuary
+E 1     11151     15     16    zee great seal
+E 2     11152     20     17    zee letter
+G 3     11153     50          scroll of sanctuary
 M 0     11175     1     11190    lord
-G 1     11189     1          give pouch to lord
+G 1     11189     20          give pouch to lord
 G 2     11173     1          gold coins in lord
 M 0     11176     1     11190    lady
-E 1     11188     5     1    blinking ring
+E 1     11188     10     1    blinking ring
 M 0     11177     1     11190    red haired bandit
 E 1     11192     50     16    iron sword
 M 0     11178     1     11190    black haired bandit
-E 1     11183     3     16    beezlebubs dagger
+E 1     11183     15     16    beezlebubs dagger
 M 0     11220     1     11190    ONE EYED BANDIT
 E 1     11192     50     16    IRON SWORD
 M 0     11221     1     11190    BALD HEADED BANDIT
 E 1     11192     50     16    IRON SWORD
 M 0     11181     1     11197    FRIAR
-E 1     11185     3     12    BROWN ROBE
-E 2     11186     3     13    ROPE BELT
-E 3     11187     5     16    ELM STAFF
+E 1     11185     20     12    BROWN ROBE
+E 2     11186     20     13    ROPE BELT
+E 3     11187     20     16    ELM STAFF
 M 0     11182     1     11197    DONKEY
 E 1     11184     20     17    WINE BARREL
-E 2     11218     3     6    hat of stupidity
+E 2     11218     10     6    hat of stupidity
 M 0     11183     1     11204    HAG
 M 0     11222     1     11204    BLACK CAT
 M 0     11234     1     11210    SHAMBLING MOUND
 M 0     11179     1     11194    shadow night
-E 1     11232     1     3    shadow neckguard
-E 2     11233     1     6    shadow helm
-E 3     11234     1     5    shadow plate
-E 4     11235     1     7    shadow leg plates
-E 5     11236     1     8    shadow boots
-E 6     11237     1     9    shadow gloves
-E 7     11238     1     12    cloak of shadows
-E 8     11239     1     10    shadow armguards
-E 9     11240     1     16    shadow sword
+E 1     11232     10     3    shadow neckguard
+E 2     11233     10     6    shadow helm
+E 3     11234     10     5    shadow plate
+E 4     11235     10     7    shadow leg plates
+E 5     11236     10     8    shadow boots
+E 6     11237     10     9    shadow gloves
+E 7     11238     10     12    cloak of shadows
+E 8     11239     10     10    shadow armguards
+E 9     11240     10     16    shadow sword
 M 0     11235     1     11208    oblivox
 M 0     11180     1     11194    white knight
-E 1     11223     1     9    silver plate gauntlets
-E 2     11224     1     10    silver plate sleeves
-E 3     11225     1     8    silver plate boots
-E 4     11226     1     7    silver plate legs
-E 5     11227     1     6    silver plate helm
-E 6     11228     1     5    silver plate breastplate
-E 7     11229     1     3    silverplate neckguard
-E 8     11230     1     21    silver plate visor
-E 9     11231     1     14    silver plate wristguard
-E 10     11241     1     16    silver broadsword
+E 1     11223     10     9    silver plate gauntlets
+E 2     11224     10     10    silver plate sleeves
+E 3     11225     10     8    silver plate boots
+E 4     11226     10     7    silver plate legs
+E 5     11227     10     6    silver plate helm
+E 6     11228     10     5    silver plate breastplate
+E 7     11229     10     3    silverplate neckguard
+E 8     11230     10     21    silver plate visor
+E 9     11231     10     14    silver plate wristguard
+E 10     11241     10     16    silver broadsword
 M 0     11269     1     11193    badger
 M 0     11270     1     11206    black porcupine
 M 0     11271     1     11206    brown porcupine
 M 0     11277     1     11199    bee swarm
-O 0     11217     1     11372    telescope
-O 0     11221     1     11372    crossbow
-O 0     11222     1     11372    arrow
+X 0     11217     11372
+X 0     11221     11372
+X 0     11222     11372
+O 0     11217     15     11372    telescope
+O 0     11221     15     11372    crossbow
+O 0     11222     15     11372    arrow
 *                      white cottage
 M 0     11150     1     11159    hollis
 G 1     11155     99          pops corn whisky
 E 2     11154     1     17    banjo
 M 0     11152     1     11162    bingo
-E 1     11157     10     3    red and white bandanna
+E 1     11157     20     3    red and white bandanna
 M 0     11151     1     11160    hannah
-E 1     11156     5     12    grape stained apron
+E 1     11156     20     12    grape stained apron
 E 2     11158     99     17    ma's grape wine
 M 0     11153     1     11164    tobi
-E 1     11159     10     17    sheriffs picture
-E 2     11160     2     16    sting
+E 1     11159     50     17    sheriffs picture
+E 2     11160     15     16    sting
 *                      blacksmith
 M 0     11165     1     11181    terl
-E 1     11170     3     7    buckskin leggings
-E 2     11171     3     8    buckskin boot
-E 3     11172     3     5    buckskin hauberk
+E 1     11170     15     7    buckskin leggings
+E 2     11171     15     8    buckskin boot
+E 3     11172     15     5    buckskin hauberk
 M 0     11166     1     11181    carriage horse
 M 0     11167     1     11182    squeezet
 *                      grape field
 M 0     11156     4     11351    fire ant
 M 0     11155     3     11172    fire ant
 M 0     11154     1     11171    fire ant queen
-E 1     11161     1     16    scepter
+E 1     11161     10     16    scepter
 M 0     11157     1     11171    fire ant guard
 M 0     11158     1     11171    fire ant guard
 *                      corn field
@@ -9670,32 +9673,32 @@ M 0     11161     5     11175    black crow
 E 1     11165     99     17    corn
 M 0     11160     1     11356    scarecrow
 E 1     11163     1     6    scarecrow hat
-E 2     11164     1     16    scarecrow fork
+E 2     11164     10     16    scarecrow fork
 *                      contest area
 M 0     11168     1     11178    bothan
-E 1     11167     3     16    silver dirk
+E 1     11167     15     16    silver dirk
 M 0     11169     1     11178    corran
-E 1     11168     3     16    mithril dirk
+E 1     11168     15     16    mithril dirk
 M 0     11170     1     11178    wedge
-E 1     11169     3     16    iron dagger
+E 1     11169     20     16    iron dagger
 M 0     11171     1     11180    silverlock
-E 1     11166     3     16    metal dirk
+E 1     11166     15     16    metal dirk
 M 0     11174     1     11180    protector (body guard)
 M 0     11172     1     11180    sheriff of nottingham
-E 1     11174     1     5    black silk shirt
-E 2     11175     1     7    black breeches
-E 3     11176     1     13    silver belt
-E 4     11177     1     3    black and gold cloak
+E 1     11174     15     5    black silk shirt
+E 2     11175     15     7    black breeches
+E 3     11176     20     13    silver belt
+E 4     11177     15     3    black and gold cloak
 M 0     11162     2     11177    sheriff guard
-E 1     11192     20     16    iron sword
+E 1     11192     30     16    iron sword
 M 0     11162     2     11345    sheriff guard
-E 1     11192     20     16    iron sword
+E 1     11192     30     16    iron sword
 M 0     11173     1     11180    maid marion
-E 1     11178     1     5    satin gown
-E 2     11179     2     19    BLUE TOPAZ EARRING
-E 3     11180     1     2    BLUE TOPAZ RING
-E 4     11181     3     6    SILVER CIRCLET
-E 5     11182     1     16    GOLDEN DAGGER
+E 1     11178     10     5    satin gown
+E 2     11179     20     19    BLUE TOPAZ EARRING
+E 3     11180     15     2    BLUE TOPAZ RING
+E 4     11181     15     6    SILVER CIRCLET
+E 5     11182     10     16    GOLDEN DAGGER
 M 0     11163     1     11179    small peasant girl 
 E 1     11190     99     17    pie
 M 0     11164     1     11179    fat peasant girl
@@ -9753,11 +9756,11 @@ M 0     11281     1     11215    green ooze
 M 0     11205     1     11255    death
 E 1     11193     1     16    silver sickle
 X 0     11242     11255          black coffin
-O 0     11242     1     11255    black box
-P 0     11243     1     11242    puts green wreath in black box
+O 0     11242     20     11255    black box
+P 0     11243     20     11242    puts green wreath in black box
 *
 M 0     11206     1     11235    old man
-E 1     11194     1     17    tin cup
+E 1     11194     30     17    tin cup
 *
 M 0     11280     1     11221    green ooze
 *
@@ -9839,27 +9842,27 @@ M 0     11243     1     11323    wren
 M 0     11278     1     11325    cougar
 *                      heaven
 M 0     11223     1     11341    archangel
-E 1     11195     1     16    flaming rod
+E 1     11195     5     16    flaming rod
 E 2     11196     9     11    wings of flame
-E 3     11197     3     17    scales of justice
-E 4     11198     1     12    red robe
+E 3     11197     10     17    scales of justice
+E 4     11198     10     12    red robe
 *
 M 0     11227     1     11342    archangel
-E 1     11209     3     5    robes of energy
+E 1     11209     10     5    robes of energy
 *
 M 0     11224     1     11343    archangel
-E 1     11200     1     12    white robe
-E 2     11204     1     11    iridescent wings
+E 1     11200     10     12    white robe
+E 2     11204     10     11    iridescent wings
 E 3     11201     20     17    golden trumpet
 *
 M 0     11225     1     11344    archangel
-E 1     11202     3     12    emerald green robes
+E 1     11202     10     12    emerald green robes
 E 2     11203     20     17    white lily
-E 3     11206     1     16    dawn
-E 4     11199     10     11    wings of flight
+E 3     11206     5     16    dawn
+E 4     11199     15     11    wings of flight
 M 0     11226     1     11344    archangel
-E 1     11207     5     11    sky blue wings
-E 2     11208     5     5    robes of powerlessness
+E 1     11207     10     11    sky blue wings
+E 2     11208     20     5    robes of powerlessness
 *
 M 0     11230     1     11314    angel
 E 1     11211     5     5    white robe
@@ -9881,7 +9884,7 @@ E 3     11212     20     11    golden wings
 E 4     11213     20     17    harp
 *
 M 0     11233     1     11317    st peter
-E 1     11216     5     5    patched brown robes
+E 1     11216     10     5    patched brown robes
 *                      caves
 M 0     11275     1     11308    dinicthys (water dinosaur)
 *
@@ -9925,18 +9928,18 @@ O 0     11205     25     11335    crystal shard
 *
 *                      birch grove
 M 0     11267     1     11362    cupid
-E 1     11220     1     16    cupids bow
-E 2     11219     1     17    cupids arrow
+E 1     11220     10     16    cupids bow
+E 2     11219     10     17    cupids arrow
 M 0     11268     1     11362    pan
 E 1     11214     30     17    pans flute
 *
 M 0     11272     1     11371    diana
 M 0     11273     1     11371    nymph
-E 1     11215     1     12    robe of rainbow hues
+E 1     11215     5     12    robe of rainbow hues
 M 0     11306     1     11371    nymph
-E 1     11215     0     12    robe of rainbow hues
+E 1     11215     5     12    robe of rainbow hues
 M 0     11307     1     11371    nymph
-E 1     11215     0     12    robe of rainbow hues
+E 1     11215     5     12    robe of rainbow hues
 *
 M 0     11274     3     11365    spriggan
 *

@@ -35,7 +35,7 @@ F
 #360
 board bulletin builders imm~
 a board~
-A board labelled "Imm/Builders" is on the wall.
+A board labeled "Imm/Builders" is on the wall.
 ~
 ~
 -1 0 1 0
@@ -124,14 +124,12 @@ use~
 #367
 board bulletin builders~
 a board~
-A board labelled "Builders Exchange" is on the wall.
+A board labeled "Builders Exchange" is on the wall.
 ~
 ~
 -1 0 1 0
 0 0 0 0
 1000 0 0
-P
-board
 #368
 gold wedding ring~
 a gold wedding band~
@@ -141,6 +139,29 @@ an emerald ring~
 11 5 3 0
 0 0 0 0
 2 45678 45678
+#369
+dry-erase board dry erase~
+the dry-erase board~
+A white dry erase board with a black marker hangs from this wall.
+~
+use~
+24 0 0 0
+0 0 0 0
+0 0 0
+P
+board
+#370
+large oak desk~
+A large oak desk~
+A large oak desk sits here. It looks old, but is still in good shape.
+~
+use~
+15 528 0 0
+500 0 0 0
+0 0 0
+E
+desk oak large~
+This large oak desk is smooth and polished by years of use. Its opt is cluttered with small nick-knacks and mementos as well as lots of projects still needing to be done.~
 #ROOMS
 #357
 Malice's Office~
@@ -191,8 +212,8 @@ D2
 S
 #360
 The Board Room~
-You've entered a room with a large bulletin board on the wall.  There are messages from 
-the boss posted on the board.
+You've entered a room with a large bulletin board on the wall.  There are
+messages from  the boss posted on the board.
 ~
 0 20220 0
 D0
@@ -246,8 +267,9 @@ D5
 S
 #363
 The Lounge~
-You've entered a cozy lounge with a nice leather sofa and matching recliners.  There's a solid 
-oak coffee table to put your feet up on and a large message board labelled "For Builder Exchange".
+You've entered a cozy lounge with a nice leather sofa and matching
+recliners.  There's a solid  oak coffee table to put your feet up on and
+a large message board labeled "For Builder Exchange".
 ~
 0 524348 0
 D3
@@ -270,6 +292,87 @@ D5
 ~
 0 0 3703
 S
+#365
+Lord Calibos and Lady Katelynn's office~
+  You enter the office of Lord Calibos and Lady Katelynn. It's a place of
+comfortable elegance. A colorful prayer rug has been placed in front of a
+mahogany desk that is shared by them.  On both sides of the desk are
+comfortable  dark green leather chairs. On the top of the desk is a 
+picture of Calibos and Kate smiling happily at each other. There is a
+bobby pin, gold letter opener and miscellaneous  papers they have been
+working on in a neat stack on the corner of the desk. Also on the desk is
+a bright red heart from Calibos to Kate with a simple inscription on it
+"To the light of my life, I love you." In a corner is a bird cage with a
+colorful parrot in it by the name Nemo. Book shelves line the wall,
+opposite the desk, filled with books read and enjoyed by both of them.  
+~
+0 86624 0
+D3
+~
+~
+0 0 367
+D2
+~
+~
+0 0 366
+D5
+~
+~
+0 0 100
+P
+bank
+S
+#366
+The bedroom (C&K)~
+ This room is where Katelynn and Calibos take their rest. The center of
+the room is dominated by a cherry queen size bed. It has four posts and a
+light wooden frame supporting a sheer white canopy. The bed spread is a
+layer of cream silk on white cotton. The sheets and blankets, which are
+exposed by the turned up corner of one side of the bed, are also cream
+colored.  Along one wall is a bureau with a large mirror. On the bureau
+is a sandalwood jewelry box. It is open and some light tinkling music is
+heard.  Against the far wall is a large free-standing wardrobe. Its oaken
+doors are slightly ajar.  There is an open window with a wonderful view
+of a natural pool and an ancient forest. This pool is surrounded by
+smooth rock shelves, some just below the waterline. On either side of the
+bed are matching nightstands with gold touch-lamps on them. They have
+darken shades so either side can be on without disturbing the other
+sleeper. Under each lamp is a book with a bookmark placed somewhere in
+it. One of the books is open and you peer closer trying to make out the
+words.
+~
+0 21056 0
+D0
+~
+~
+0 0 365
+E
+book~
+~
+S
+#367
+The gazebo (C&K)~
+An open room with two sets of glass doors. They have many small panes of
+glass. The room is white with a wood parkey floor. There are several
+comfortable wicker chairs scattered around the room, most of which are in
+a semi-circle facing the doors. The room has a small chandelier, but it
+is seldom used as sunlight floods in through the doors and lights it with
+a cheerful glow. There are some rubber plant between the two doors, their
+broad leaves creating interesting interplays of shadows on the floor. The
+large window opposite the door to the office is framed in a climbing rose
+bush. The roses are a delicate shell pink just turning white at the tip
+of the petals. The fresh scent from them fills the room. Other plants are
+placed in decorous locations about the room. In a warm square of sunlight
+rests a mostly gray cat. Her fur has patches of lighter and darker gray,
+as well as some peach and cream. She studiously ignores your presence and
+continues sunning herself.
+~
+0 86616 0
+D1
+~
+~
+0 0 365
+S
 #ZONE
 #200
 Mortal/Immortal Dwellings~
@@ -284,4 +387,8 @@ L 0     360     20          ; builders board
 M 0     358     1     358    ; builders receptionist
 O 0     367     1     363    ;builders forum board
 M 0     359     1     361    Putting Snuffleupagus in Mbuna's Office
+X 0     369     365          remove board
+O 0     369     20     365    calibos and katelynns dry-erase board
+X 0     370     365          remove desk
+O 0     370     1     365    c & k desk
 S

@@ -1594,7 +1594,7 @@ S
 Nameless Castle~
 11508 30 2
 M 0     11428     1     11508    Roxanne Loads
-G 1     11428     1          Roxanne has egg.
+O 0     11428     10     11508    Roxanne has egg.
 M 0     11429     5     11494
 M 0     11429     5     11494
 M 0     11429     5     11493
