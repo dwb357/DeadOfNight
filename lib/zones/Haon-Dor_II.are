@@ -1,243 +1,3 @@
-#MOBILES
-#3069
-tristan high ranger guildmaster~
-Tristan the ranger~
-Tristan, the ranger guildmaster, slips behind a nearby tree.
-~
-Here stands Tristan, leader of a small but fiercely devoted following
-of rangers.  He is rarely seen, for he is a master of camouflage and
-prefers not to reveal himself to city dwellers.
-~
-3 0 0 A 2
-50 -20 -20 2000 6d6+30
-10000 500000
-8 8 1
-P
-ranger_guildmasters
-P
-death_knell
-#3070
-ranger guardian Onoye~
-Onoye the ranger guardian~
-A powerful looking figure is standing guard.
-~
-He looks quite adept.
-~
-3 0 500 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-generic_ranger
-#3071
-warg vicious~
-the vicious warg~
-A vicious warg is here, snarling angrily at you.
-~
-It is an exceptionally large wolf with thick, black fur.  Saliva is dripping
-quickly from its long, white fangs.  It looks quite dangerous and very angry.
-~
-96 0 -350 A 0
-15 8 8 180 2d2+9
--1 0 30000 13
-8 8 1
-#3072
-warg ferocious~
-the ferocious warg~
-A ferocious warg is here, snarling angrily at you.
-~
-It is an exceptionally large wolf with thick, black fur.  Saliva is dripping
-quickly from its long, white fangs.  It looks quite dangerous and very angry.
-~
-96 0 -350 A 0
-15 8 8 180 2d2+9
--1 0 30000 13
-8 8 1
-#3073
-wolf grey~
-the large, grey wolf~
-A large, grey wolf is here, glaring hungrily at you.
-~
-The large, grey wolf eyes you with interest while licking its lips.
-~
-96 0 -150 A 0
-8 13 14 52 1d1+5
--1 0 3000 13
-8 8 1
-#3074
-wolf black~
-the large, black wolf~
-A large, black wolf is here, glaring hungrily at you.
-~
-The large, black wolf eyes you with interest while licking its lips.
-~
-96 0 -150 A 0
-9 12 13 65 1d1+6
--1 0 4000 13
-8 8 1
-#3075
-tree ancient tree~
-a huge ancient tree~
-A huge, ancient tree towers above you.
-~
-Its roots are extremely big and large parts of them are above ground.  The
-enormous grey trunk shivers slightly, as if sighing deeply.
-~
-4194307 0 0 A 1
-20 4 4 320 3d3+12
--1 4000 55000 16
-8 8 1
-P
-generic_druid
-#3076
-tree ancient tree~
-a huge ancient tree~
-A huge, ancient tree towers above you.
-~
-Its roots are extremely big and large parts of them are above ground.  The
-enormous grey trunk emits a deep, moaning sound.
-~
-4194307 0 -500 A 1
-20 4 4 320 3d3+12
--1 4000 55000 16
-8 8 1
-P
-generic_druid
-#3077
-dragon green~
-the huge, green dragon~
-A huge green dragon is here, its narrow yellow eyes glowing with rage.
-~
-This enormous winged serpent has dark green scales covering most of its
-colossal body.  Numerous holes in its heavy wings tell of many fights as
-does the nicks in the horns on its head.  It smells as disgusting as only
-dragons do.
-~
-4194338 32768 -1000 A 1
-20 4 4 320 3d3+12
--1 20000 55000 24
-8 8 1
-P
-BreathWeapon
-#3078
-spider huge poisonous~
-the huge, poisonous spider~
-A huge, poisonous spider is here.
-~
-This disgusting creature is at the size of a human crawling on all four.  It
-has eight hairy legs that gives it a tremendous speed on almost any surface
-and sharp poisonous fangs to paralyze or kill its prey.
-~
-2 0 -350 A 0
-5 16 16 20 1d1+3
--1 0 500 9
-8 8 1
-P
-snake
-#3079
-queen spider~
-the Queen spider~
-The huge, bulky Queen spider is here.
-~
-This disgusting creature is at the size of a small elephant.  It has eight
-huge, hairy legs that would give it a tremendous speed on almost any surface
-if it wasn't so immensely fat.  Its large, bulbous eyes stare back at you.
-~
-2 0 -1000 A 0
-8 13 14 52 1d1+5
--1 0 3000 9
-8 8 2
-P
-snake
-#3080
-shargugh brownie~
-Shargugh~
-Shargugh the forest brownie is here, grinning broadly at you.
-~
-This little fellow is only three foot tall with wild matted brown hair and long
-tangled brown beard.  He wears ragged brown and green clothing and looks as if
-he is having great fun.
-~
-196 2 1000 A 0
-10 12 12 80 2d2+6
--1 2000 5000 4
-8 8 1
-#3081
-guildguard high level ranger Cyric~
-Cyric~
-Cyric, the ranger guildguard, dangles from a tree smiling at you.
-~
-Now here is a man who knows how to have a bit of fun.  Looking up at him you
-notice rippling muscles beneath his green tunic.  He smiles at you, "Allo
-there friend, Greenpeace to you!".
-~
-3 0 1000 A 2
-50 -20 -20 2000 6d6+30
-10000 500000
-8 8 1
-P
-blocker guild down ranger
-P
-generic_ranger
-#OBJECTS
-#3069
-potion cure poison white~
-a white potion~
-A small white potion rests here.
-~
-~
-10 64 16385 0
-12 43 -1 -1
-1 1800 950
-#3070
-potion healing golden~
-a golden potion~
-A small golden potion rests here.
-~
-~
-10 64 16385 0
-12 15 -1 -1
-1 5500 950
-#3071
-potion healing silver~
-a silver potion~
-A small silver vial rests here.
-~
-~
-10 64 16385 0
-12 83 -1 -1
-1 3300 500
-#3072
-potion strength hazel~
-a hazel potion~
-A hazel potion has been left here.
-~
-~
-10 64 1 0
-15 39 -1 -1
-1 1000 300
-#3073
-scepter iron~
-an iron scepter~
-An iron scepter lies on the ground.
-~
-~
-1 64 81921 0
-0 0 -1 0
-10 500 150
-#3074
-ring iron~
-an iron ring~
-An iron ring has been left here.
-~
-~
-9 64 3 0
-1 1 0 0
-1 10000 1500
-A
-25 1
-A
-17 -10
 #ROOMS
 #3069
 A narrow trail through the deep, dark forest~
@@ -815,6 +575,10 @@ A small path in the deep, dark forest~
 Ancient, grey trees loom everywhere.  The path continues south and west. 
 ~
 39 1 3
+D0
+~
+~
+0 -1 10285
 D2
 The narrow path winds its way through the trees to the south.~
 ~
@@ -823,10 +587,6 @@ D3
 The narrow path winds its way through the trees to the west.~
 ~
 0 -1 3086
-D0
-~
-~
-0 -1 10285
 E
 path~
 The path seems all too frail.  One of the giant roots could
@@ -1213,7 +973,7 @@ The sticky walls are covered with open cocoons.
 ~
 S
 #3103
-A a dusty trail in the deep, dark forest~
+A dusty trail in the deep, dark forest~
   You are on a dusty trail leading through the deep, dark
 forest. Ancient grey trees loom all around you.  The trail continues
 north and east. 
@@ -1396,6 +1156,289 @@ D4
 ~
 0 -1 3121
 S
+#MOBILES
+#3069
+tristan high ranger guildmaster~
+Tristan the ranger~
+Tristan, the ranger guildmaster, slips behind a nearby tree.
+~
+Here stands Tristan, leader of a small but fiercely devoted following
+of rangers.  He is rarely seen, for he is a master of camouflage and
+prefers not to reveal himself to city dwellers.
+~
+3 0 0 A 2
+50 -20 -20 2000 6d6+30
+10000 500000
+8 8 1
+P
+ranger_guildmasters
+P
+death_knell
+#3070
+ranger guardian Onoye~
+Onoye the ranger guardian~
+A powerful looking figure is standing guard.
+~
+He looks quite adept.
+~
+3 0 500 A 1
+20 4 4 320 3d3+12
+4000 55000
+8 8 1
+P
+generic_ranger
+#3071
+warg vicious~
+the vicious warg~
+A vicious warg is here, snarling angrily at you.
+~
+It is an exceptionally large wolf with thick, black fur.  Saliva is dripping
+quickly from its long, white fangs.  It looks quite dangerous and very angry.
+~
+96 0 -350 A 0
+15 8 8 180 2d2+9
+-1 0 30000 13
+8 8 1
+#3072
+warg ferocious~
+the ferocious warg~
+A ferocious warg is here, snarling angrily at you.
+~
+It is an exceptionally large wolf with thick, black fur.  Saliva is dripping
+quickly from its long, white fangs.  It looks quite dangerous and very angry.
+~
+96 0 -350 A 0
+15 8 8 180 2d2+9
+-1 0 30000 13
+8 8 1
+#3073
+wolf grey~
+the large, grey wolf~
+A large, grey wolf is here, glaring hungrily at you.
+~
+The large, grey wolf eyes you with interest while licking its lips.
+~
+96 0 -150 A 0
+8 13 14 52 1d1+5
+-1 0 3000 13
+8 8 1
+#3074
+wolf black~
+the large, black wolf~
+A large, black wolf is here, glaring hungrily at you.
+~
+The large, black wolf eyes you with interest while licking its lips.
+~
+96 0 -150 A 0
+9 12 13 65 1d1+6
+-1 0 4000 13
+8 8 1
+#3075
+tree ancient tree~
+a huge ancient tree~
+A huge, ancient tree towers above you.
+~
+Its roots are extremely big and large parts of them are above ground.  The
+enormous grey trunk shivers slightly, as if sighing deeply.
+~
+4194307 0 0 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 16
+8 8 1
+P
+generic_druid
+#3076
+tree ancient tree~
+a huge ancient tree~
+A huge, ancient tree towers above you.
+~
+Its roots are extremely big and large parts of them are above ground.  The
+enormous grey trunk emits a deep, moaning sound.
+~
+4194307 0 -500 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 16
+8 8 1
+P
+generic_druid
+#3077
+dragon green~
+the huge, green dragon~
+A huge green dragon is here, its narrow yellow eyes glowing with rage.
+~
+This enormous winged serpent has dark green scales covering most of its
+colossal body.  Numerous holes in its heavy wings tell of many fights as
+does the nicks in the horns on its head.  It smells as disgusting as only
+dragons do.
+~
+4194338 32768 -1000 A 1
+20 4 4 320 3d3+12
+-1 20000 55000 24
+8 8 1
+P
+BreathWeapon
+#3078
+spider huge poisonous~
+the huge, poisonous spider~
+A huge, poisonous spider is here.
+~
+This disgusting creature is at the size of a human crawling on all four.  It
+has eight hairy legs that gives it a tremendous speed on almost any surface
+and sharp poisonous fangs to paralyze or kill its prey.
+~
+2 0 -350 A 0
+5 16 16 20 1d1+3
+-1 0 500 9
+8 8 1
+P
+snake
+#3079
+queen spider~
+the Queen spider~
+The huge, bulky Queen spider is here.
+~
+This disgusting creature is at the size of a small elephant.  It has eight
+huge, hairy legs that would give it a tremendous speed on almost any surface
+if it wasn't so immensely fat.  Its large, bulbous eyes stare back at you.
+~
+2 0 -1000 A 0
+8 13 14 52 1d1+5
+-1 0 3000 9
+8 8 2
+P
+snake
+#3080
+shargugh brownie~
+Shargugh~
+Shargugh the forest brownie is here, grinning broadly at you.
+~
+This little fellow is only three foot tall with wild matted brown hair and long
+tangled brown beard.  He wears ragged brown and green clothing and looks as if
+he is having great fun.
+~
+196 2 1000 A 0
+10 12 12 80 2d2+6
+-1 2000 5000 4
+8 8 1
+#3081
+guildguard high level ranger Cyric~
+Cyric~
+Cyric, the ranger guildguard, dangles from a tree smiling at you.
+~
+Now here is a man who knows how to have a bit of fun.  Looking up at him you
+notice rippling muscles beneath his green tunic.  He smiles at you, "Allo
+there friend, Greenpeace to you!".
+~
+3 0 1000 A 2
+50 -20 -20 2000 6d6+30
+10000 500000
+8 8 1
+P
+blocker guild down ranger
+P
+generic_ranger
+#OBJECTS
+#3069
+potion cure poison white~
+a white potion~
+A small white potion rests here.
+~
+~
+10 64 16385 0
+12 43 -1 -1
+1 1800 950
+#3070
+potion healing golden~
+a golden potion~
+A small golden potion rests here.
+~
+~
+10 64 16385 0
+12 15 -1 -1
+1 5500 950
+#3071
+potion healing silver~
+a silver potion~
+A small silver vial rests here.
+~
+~
+10 64 16385 0
+12 83 -1 -1
+1 3300 500
+#3072
+potion strength hazel~
+a hazel potion~
+A hazel potion has been left here.
+~
+~
+10 64 1 0
+15 39 -1 -1
+1 1000 300
+#3073
+scepter iron~
+an iron scepter~
+An iron scepter lies on the ground.
+~
+~
+1 64 81921 0
+0 0 -1 0
+10 500 150
+#3074
+ring iron~
+an iron ring~
+An iron ring has been left here.
+~
+~
+9 64 3 0
+1 1 0 0
+1 10000 1500
+A
+25 1
+A
+17 -10
+#ZONE
+#1095
+Haon-Dor II~
+3122 45 2
+M 0     3071     2     3085    Vicious warg
+M 0     3071     2     3085    Vicious warg
+G 1     3071     0
+M 0     3072     2     3096    Ferocious warg
+M 0     3072     2     3096    Ferocious warg
+G 1     3069     100          white potion
+G 2     3071     0
+M 0     3073     4     3077    Grey wolf 1
+M 0     3073     4     3077    Grey wolf 1
+M 0     3073     4     3073    2
+M 0     3073     4     3073    2
+M 0     3074     4     3081    Black wolf 1
+M 0     3074     4     3081    Black wolf 1
+M 0     3074     4     3087    2
+M 0     3074     4     3087    2
+M 0     3075     4     3089    Tree 1.1
+G 1     3071     0
+M 0     3075     4     3092    1.2
+M 0     3076     4     3078    2.1
+G 1     3071     0
+M 0     3076     4     3074    2.2
+M 0     3077     1     3107    Green dragon
+G 1     3069     0          white potion
+G 2     3072     0          Strength potion (Carried)
+G 3     3071     0
+M 0     3078     3     3101    Poisonous spider 1
+M 0     3078     3     3101    2
+M 0     3078     3     3101    3
+M 0     3079     1     3102    Queen Spider
+G 1     3070     100
+G 2     3073     0          iron scepter
+M 0     3080     1     3069    Shargugh, forest brownie
+E 1     3074     0     1    iron ring
+G 2     3069     0
+M 0     3069     1     3122    - ranger guildmaster
+M 0     3081     1     3121    - ranger guildguard
+M 0     3070     1     3120    ; ranger guardian
+S
+#SHOPS
 #LAYOUT
 3069 1 100 2100 150 2150
 3070 1 100 1900 150 1950
@@ -1440,45 +1483,3 @@ S
 3121 1 100 300 150 350
 3122 1 200 200 250 250
 ~
-#ZONE
-#1095
-Haon-Dor II~
-3122 45 2
-M 0     3071     2     3085    Vicious warg
-M 0     3071     2     3085    Vicious warg
-G 1     3071     0
-M 0     3072     2     3096    Ferocious warg
-M 0     3072     2     3096    Ferocious warg
-G 1     3069     100          white potion
-G 2     3071     0
-M 0     3073     4     3077    Grey wolf 1
-M 0     3073     4     3077    Grey wolf 1
-M 0     3073     4     3073    2
-M 0     3073     4     3073    2
-M 0     3074     4     3081    Black wolf 1
-M 0     3074     4     3081    Black wolf 1
-M 0     3074     4     3087    2
-M 0     3074     4     3087    2
-M 0     3075     4     3089    Tree 1.1
-G 1     3071     0
-M 0     3075     4     3092    1.2
-M 0     3076     4     3078    2.1
-G 1     3071     0
-M 0     3076     4     3074    2.2
-M 0     3077     1     3107    Green dragon
-G 1     3069     0          white potion
-G 2     3072     0          Strength potion (Carried)
-G 3     3071     0
-M 0     3078     3     3101    Poisonous spider 1
-M 0     3078     3     3101    2
-M 0     3078     3     3101    3
-M 0     3079     1     3102    Queen Spider
-G 1     3070     100
-G 2     3073     0          iron scepter
-M 0     3080     1     3069    Shargugh, forest brownie
-E 1     3074     0     1    iron ring
-G 2     3069     0
-M 0     3069     1     3122    - ranger guildmaster
-M 0     3081     1     3121    - ranger guildguard
-M 0     3070     1     3120    ; ranger guardian
-S

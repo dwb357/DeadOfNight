@@ -1,338 +1,3 @@
-#MOBILES
-#2528
-viking youth~
-a viking youth~
-A viking youth is walking around trying here.
-~
-This is a spirited young person. It looks as though he is just beginning
-to learn the art of fighting.
-~
-196 0 0 A 0
-10 11 11 10d8+41 1d8+6
-2000 5000
--1 -1 1
-S
-
-~
-F
-
-~
-#2529
-viking female~
-a viking female~
-A viking female is scurrying around getting items for the boat.
-~
-This woman seems to be distracted with her work, so she doesn't even
-recognize the fact that you stand before her.  You see that she is
-extremely tired because of the work she has been doing before the boat
-leaves.
-~
-196 0 250 A 1
-15 6 6 15d8+123 2d8+6
-3000 30000
--1 -1 2
-S
-
-~
-F
-
-~
-#2530
-viking warrior~
-a viking warrior~
-A large man with a beard stands before you ordering the women around.
-~
-This man looks like he has seen many battles over the years.  Scars are
-apparent over his entire body. He also looks prepared for battle with his
-animal skin armor and horned helmet. This man looks as though he could
-put up quite a fight against you.
-~
-69 0 0 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#2531
-viking blacksmith~
-the viking blacksmith~
-A huge, strong weaponsmith stands before you.
-~
-This man looks incredibly powerful. He has huge muscles and is quite
-tall. The sweat running over his body due to the heat of the forge
-glistens off his muscles to emphasize them even more. This man is someone
-that you do not want to mess with.
-~
-7 0 0 A 2
-30 -9 -9 30d8+588 3d8+17
-6000 110000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#2532
-viking shopkeeper~
-the viking shopkeeper~
-An elderly gentleman sits behind the counter.
-~
-This man looks as though he has seen many great battles over his many
-years.  He looks very tired, and seems to care less that you have entered
-his establishment.  He seems preoccupied with the leather satchel he is
-working on, but you think that this man senses that you are here.
-~
-134 0 0 A 1
-20 1 1 20d8+241 2d8+11
-4000 55000
--1 6 1
-S
-
-~
-F
-
-~
-#2533
-viking butcher~
-the viking butcher~
-An elderly gentleman is cutting away the fat on a piece of meat.
-~
-This man seems to have been watching you walk in, but once you are
-standing in front of him, he no longer wants anything to do with you. 
-You notice that this man handles his knife quite skillfully, so you
-expect that he would be quite a fighter.
-~
-6 0 0 A 2
-25 -4 -4 25d8+396 3d8+12
-5000 80000
--1 -1 1
-S
-
-~
-F
-
-~
-#2534
-viking healer~
-the viking healer~
-A beautiful woman is crouched over a sick person in the corner.
-~
-This woman looks quite beautiful. She has long red hair, and a smile that
-could put anyone in a trance. She approaches you as if trying to help you
-with your injuries, and she doesn't seem to see that you are not a
-viking.
-~
-7 0 500 A 2
-30 -9 -9 30d8+588 3d8+17
-6000 110000
--1 -1 2
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#2535
-viking bodyguard~
-the leader's bodyguard~
-A huge man stands here guarding the door.
-~
-This man is quite large and looks very mean.  He is not too happy with
-your presence before him.  He is so angered with you trying to get to the
-leader behind the door that he attacks shouting, "Get out of here!".
-~
-39 0 -500 A 2
-30 -9 -9 30d8+588 3d8+17
-6000 110000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#2536
-viking leader~
-the viking leader~
-A large man with greying hair stands before you.
-~
-This man looks well traveled, and he also looks as though he has seen his
-share of difficult battles.  This man seems almost regal in nature, and
-he appears to command the respect of all the vikings of the village. 
-This man also seems to be strong enough to defeat the biggest viking of
-the village, so he would give you quite the battle.
-~
-7 0 0 A 3
-35 -14 -14 35d8+816 4d8+17
-7000 160000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#2537
-gunther reptile~
-Gunther~
-You are able to make out the faint outline of a reptile in the water.
-~
-This is a huge snakelike creature that likes to swim in the water.  This
-creature strikes fear in your heart with its appearance, and you sense
-that it could put up quite a battle against you.
-~
-34 1081344 -500 A 2
-25 -4 -4 25d8+396 3d8+12
--1 0 80000 8
--1 -1 1
-S
-
-~
-F
-
-~
-#2538
-vendra~
-Vendra~
-A beautiful blonde haired woman is sitting in the corner.
-~
-This woman is very young, but somehow you know that she is also
-dangerous. Her smile makes you weak in the knees, and her face puts all
-other women to shame.  You can see that she is preoccupied with her
-knitting, so you might be well advised to get out now.
-~
-134 0 250 A 1
-15 6 6 15d8+123 2d8+6
-3000 30000
--1 6 2
-S
-
-~
-F
-
-~
-#OBJECTS
-#2528
-key quarters~
-a small key~
-A key with some scandinavian writing is lying in the dirt here.
-~
-~
-18 0 16385 0
-2 0 0 0
-0 0 -1
-#2529
-key brass~
-a brass key~
-A small brass key lies hidden in the dirt.
-~
-~
-18 0 16385 0
-2 0 0 0
-0 0 -1
-#2530
-sword bastard~
-a large bastard sword~
-A large sword is leaning up against the wall.
-~
-~
-5 64 8193 16777321
-0 4 7 3
-10 12000 7500
-A
-40 3
-#2531
-staff~
-a staff with writing on it~
-A long staff with some writing on it has been left here.
-~
-~
-4 0 16385 205
-20 20 20 83
-5 15000 9000
-#2532
-brown fur cloak~
-a brown fur cloak~
-A large brown animal skin has been left here.
-~
-~
-9 0 5 67
-10 10 0 0
-2 30000 25000
-A
-40 2
-#2533
-chest~
-a large chest~
-A large treasure chest sits on the ground here.
-~
-~
-15 0 1 0
-200 15 2529 0
-16 1000 400
-#2534
-treasure coins~
-a huge treasure~
-A huge treasure is in here.
-~
-~
-20 0 1 0
-100000 0 0 0
-0 0 0
-#2535
-jeweled crown~
-a crown covered in valuable jewels~
-A crown of gold encrusted with valuable jewels lies here.
-~
-~
-9 33620020 17 0
-35 35 0 0
-7 75000 62000
-A
-1 1
-A
-5 1
-A
-40 1
-#2536
-beaded necklace black~
-a black beaded necklace~
-A black beaded necklace has been carelessly left here.
-~
-~
-11 104 16389 20
-0 0 0 0
-1 10000 6250
-A
-9 10
-A
-13 20
-#2537
-grey shawl~
-a large grey shawl~
-A large piece of grey cloth has been discarded in this room.
-~
-~
-9 0 1025 536871060
-20 20 0 0
-5 20000 14000
-A
-26 1
 #ROOMS
 #2528
 The Entrance To The Fjord~
@@ -952,7 +617,7 @@ The Small Cave~
 small, you have to crawl, and even when you are crawling there is
 still hardly enough room to move. 
 ~
-17 581 5
+17 589 5
 D0
 ~
 bars~
@@ -970,7 +635,7 @@ Continue to the east or follow the branch to the south, you must
 decide now or possibly be crushed.  If you could run you would like
 to, this is not the place to get caught in a cave in. 
 ~
-17 581 5
+17 589 5
 D1
 ~
 ~
@@ -992,7 +657,7 @@ move. You are running short of breath now, and everything is becoming
 dark. Slowly you feel each piece of your equipment getting crushed,
 and then finally so are you. 
 ~
-17 581 5
+17 589 5
 S
 #2565
 The Very Small Tunnel~
@@ -1002,7 +667,7 @@ move. You should turn back now, or you might not be able to get out
 later! Better hurry up and move, there is no telling when the walls
 might collapse. 
 ~
-17 581 5
+17 589 5
 D0
 ~
 ~
@@ -1019,7 +684,7 @@ surroundings.  Guess it was not such a bad decision after all.
 You have no time to sit and gloat about your choice now, this place
 could still come down.  The tunnel continues to the east. 
 ~
-17 581 5
+17 589 5
 D1
 ~
 ~
@@ -1037,7 +702,7 @@ you can not see it.  This was the worst pathway for anyone to travel,
 but you are coming close to the exit, so you are pleased that you
 are finished with this area. 
 ~
-17 581 5
+17 589 5
 D0
 ~
 ~
@@ -1054,7 +719,7 @@ look around, you notice that the only other exit than the one you
 just came from is blocked by bars.  Upon closer inspection however
 you see that these bars are old, and the sea air has corroded them. 
 ~
-17 581 5
+17 589 5
 D0
 ~
 bars~
@@ -1064,6 +729,341 @@ D2
 ~
 0 -1 2567
 S
+#MOBILES
+#2528
+viking youth~
+a viking youth~
+A viking youth is walking around trying here.
+~
+This is a spirited young person. It looks as though he is just beginning
+to learn the art of fighting.
+~
+196 0 0 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 1
+S
+
+~
+F
+
+~
+#2529
+viking female~
+a viking female~
+A viking female is scurrying around getting items for the boat.
+~
+This woman seems to be distracted with her work, so she doesn't even
+recognize the fact that you stand before her.  You see that she is
+extremely tired because of the work she has been doing before the boat
+leaves.
+~
+196 0 250 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 -1 2
+S
+
+~
+F
+
+~
+#2530
+viking warrior~
+a viking warrior~
+A large man with a beard stands before you ordering the women around.
+~
+This man looks like he has seen many battles over the years.  Scars are
+apparent over his entire body. He also looks prepared for battle with his
+animal skin armor and horned helmet. This man looks as though he could
+put up quite a fight against you.
+~
+69 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2531
+viking blacksmith~
+the viking blacksmith~
+A huge, strong weaponsmith stands before you.
+~
+This man looks incredibly powerful. He has huge muscles and is quite
+tall. The sweat running over his body due to the heat of the forge
+glistens off his muscles to emphasize them even more. This man is someone
+that you do not want to mess with.
+~
+7 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+6000 110000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2532
+viking shopkeeper~
+the viking shopkeeper~
+An elderly gentleman sits behind the counter.
+~
+This man looks as though he has seen many great battles over his many
+years.  He looks very tired, and seems to care less that you have entered
+his establishment.  He seems preoccupied with the leather satchel he is
+working on, but you think that this man senses that you are here.
+~
+134 0 0 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 6 1
+S
+
+~
+F
+
+~
+#2533
+viking butcher~
+the viking butcher~
+An elderly gentleman is cutting away the fat on a piece of meat.
+~
+This man seems to have been watching you walk in, but once you are
+standing in front of him, he no longer wants anything to do with you. 
+You notice that this man handles his knife quite skillfully, so you
+expect that he would be quite a fighter.
+~
+6 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+5000 80000
+-1 -1 1
+S
+
+~
+F
+
+~
+#2534
+viking healer~
+the viking healer~
+A beautiful woman is crouched over a sick person in the corner.
+~
+This woman looks quite beautiful. She has long red hair, and a smile that
+could put anyone in a trance. She approaches you as if trying to help you
+with your injuries, and she doesn't seem to see that you are not a
+viking.
+~
+7 0 500 A 2
+30 -9 -9 30d8+588 3d8+17
+6000 110000
+-1 -1 2
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#2535
+viking bodyguard~
+the leader's bodyguard~
+A huge man stands here guarding the door.
+~
+This man is quite large and looks very mean.  He is not too happy with
+your presence before him.  He is so angered with you trying to get to the
+leader behind the door that he attacks shouting, "Get out of here!".
+~
+39 0 -500 A 2
+30 -9 -9 30d8+588 3d8+17
+6000 110000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2536
+viking leader~
+the viking leader~
+A large man with greying hair stands before you.
+~
+This man looks well traveled, and he also looks as though he has seen his
+share of difficult battles.  This man seems almost regal in nature, and
+he appears to command the respect of all the vikings of the village. 
+This man also seems to be strong enough to defeat the biggest viking of
+the village, so he would give you quite the battle.
+~
+7 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+7000 160000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2537
+gunther reptile~
+Gunther~
+You are able to make out the faint outline of a reptile in the water.
+~
+This is a huge snakelike creature that likes to swim in the water.  This
+creature strikes fear in your heart with its appearance, and you sense
+that it could put up quite a battle against you.
+~
+34 1081344 -500 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 80000 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#2538
+vendra~
+Vendra~
+A beautiful blonde haired woman is sitting in the corner.
+~
+This woman is very young, but somehow you know that she is also
+dangerous. Her smile makes you weak in the knees, and her face puts all
+other women to shame.  You can see that she is preoccupied with her
+knitting, so you might be well advised to get out now.
+~
+134 0 250 A 1
+15 6 6 15d8+123 2d8+6
+3000 30000
+-1 6 2
+S
+
+~
+F
+
+~
+#OBJECTS
+#2528
+key quarters~
+a small key~
+A key with some scandinavian writing is lying in the dirt here.
+~
+~
+18 0 16385 0
+2 0 0 0
+0 0 -1
+#2529
+key brass~
+a brass key~
+A small brass key lies hidden in the dirt.
+~
+~
+18 0 16385 0
+2 0 0 0
+0 0 -1
+#2530
+sword bastard~
+a large bastard sword~
+A large sword is leaning up against the wall.
+~
+~
+5 64 8193 16777321
+0 4 7 3
+10 12000 7500
+A
+40 3
+#2531
+staff~
+a staff with writing on it~
+A long staff with some writing on it has been left here.
+~
+~
+4 0 16385 205
+20 20 20 83
+5 15000 9000
+#2532
+brown fur cloak~
+a brown fur cloak~
+A large brown animal skin has been left here.
+~
+~
+9 0 5 67
+10 10 0 0
+2 30000 25000
+A
+40 2
+#2533
+chest~
+a large chest~
+A large treasure chest sits on the ground here.
+~
+~
+15 0 1 0
+200 15 2529 0
+16 1000 400
+#2534
+treasure coins~
+a huge treasure~
+A huge treasure is in here.
+~
+~
+20 0 1 0
+100000 0 0 0
+0 0 0
+#2535
+jeweled crown~
+a crown covered in valuable jewels~
+A crown of gold encrusted with valuable jewels lies here.
+~
+~
+9 33620020 17 0
+35 35 0 0
+7 75000 62000
+A
+1 1
+A
+5 1
+A
+40 1
+#2536
+beaded necklace black~
+a black beaded necklace~
+A black beaded necklace has been carelessly left here.
+~
+~
+11 104 16389 20
+0 0 0 0
+1 10000 6250
+A
+9 10
+A
+13 20
+#2537
+grey shawl~
+a large grey shawl~
+A large piece of grey cloth has been discarded in this room.
+~
+~
+9 0 1025 536871060
+20 20 0 0
+5 20000 14000
+A
+26 1
 #ZONE
 #698
 Viking Homlet~
@@ -1136,3 +1136,4 @@ D 0     2546     5     2
 D 0     2561     2     1
 D 0     2568     0     1
 S
+#SHOPS

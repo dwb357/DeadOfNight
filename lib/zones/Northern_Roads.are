@@ -610,6 +610,10 @@ D0
 ~
 ~
 0 -1 31018
+D1
+~
+~
+0 0 7844
 D2
 ~
 ~
@@ -618,10 +622,6 @@ D3
 ~
 ~
 0 0 3667
-D1
-~
-~
-0 0 7844
 S
 #31036
 Great Inland Sea~
@@ -799,14 +799,14 @@ D0
 ~
 ~
 0 0 31035
-D2
-~
-~
-0 0 31048
 D1
 ~
 ~
 0 0 10389
+D2
+~
+~
+0 0 31048
 S
 #31047
 Big River~
@@ -954,7 +954,7 @@ Wagon Trail through Lighter Forest~
   You follow a wagon trail into the forest.  It's narrow ruts make it
 hard to walk on.
 ~
-0 0 0
+0 0 4
 D1
 ~
 ~
@@ -967,7 +967,7 @@ S
 #31059
 Central Highway~
 ~
-0 0 0
+0 0 1
 D1
 ~
 ~
@@ -984,7 +984,7 @@ S
 #31060
 Central Highway~
 ~
-0 0 0
+0 0 1
 D1
 ~
 ~
@@ -1016,7 +1016,7 @@ S
 #31062
 Central Highway~
 ~
-0 0 0
+0 0 1
 D2
 ~
 ~
@@ -1029,7 +1029,7 @@ S
 #31063
 Central Highway~
 ~
-0 0 0
+0 0 1
 D0
 ~
 ~
@@ -1042,7 +1042,7 @@ S
 #31064
 Central Highway~
 ~
-0 0 0
+0 0 1
 D1
 ~
 ~
@@ -1239,7 +1239,7 @@ the south and heading deeper into the woods to the north.  The air is
 filled with the sounds of the wildlife, of birds chirping from their hidden
 nests and small animals rustling the dry underbrush.
 ~
-0 0 0
+0 0 2
 D2
 The trail leads back to the Central Highway.~
 ~
@@ -1255,7 +1255,7 @@ Narrow Trail~
 towards the hills and mountains, and east back towards the Central
 Highway and civilization.
 ~
-0 0 0
+0 0 2
 D0
 The trail heads deeper into the forest.~
 ~
@@ -1274,7 +1274,7 @@ Narrow Trail~
   The trail continues to the east.  Looking in that direction you see the
 outlines of a forest.
 ~
-0 0 0
+0 0 2
 D1
 ~
 ~
@@ -1289,7 +1289,7 @@ Narrow Trail~
   The trail curves towards the north.  The forest is looming ahead of you
 and you see that you will need a light.
 ~
-0 0 0
+0 0 2
 D0
 ~
 ~
@@ -1303,7 +1303,7 @@ S
 Narrow Trail~
   You've reached the end of the trail.  To the north is a great forest.
 ~
-0 0 0
+0 0 2
 D0
 ~
 ~
@@ -1318,7 +1318,7 @@ Pangaea Harbor~
 You've entered the small harbor.  Off in the distance you see a boat
 sailing southwards.
 ~
-0 0 0
+0 0 1
 D0
 ~
 ~
@@ -1328,6 +1328,14 @@ D3
 ~
 0 0 31055
 S
+#MOBILES
+#OBJECTS
+#ZONE
+#310
+Northern Roads~
+31099 0 0
+S
+#SHOPS
 #LAYOUT
 31001 1 150 1412 200 1462
 31002 1 150 1300 200 1350
@@ -1410,8 +1418,3 @@ S
 31082 1 200 2100 250 2150
 31084 1 2100 2800 2150 2850
 ~
-#ZONE
-#310
-Northern Roads~
-31099 0 0
-S
