@@ -1,6 +1,6 @@
 #MOBILES
 #16100
-blackwater alligator~
+alligator~
 a huge, hungry alligator~
 A large alligator drools while considering having you over for dinner.  
 ~
@@ -20,7 +20,7 @@ F
 
 ~
 #16101
-blackwater giant frog~
+giant frog~
 a huge, hungry frog~
 A gigantic frog drools and croaks ominously.
 ~
@@ -39,7 +39,7 @@ F
 
 ~
 #16102
-blackwater moss treant ball~
+moss treant ball~
 a mammoth ball of moss~
 An odd ball of green and brown moss rolls around.
 ~
@@ -60,7 +60,7 @@ F
 
 ~
 #16103
-blackwater will-o-wisp wisp ball~
+will-o-wisp wisp ball light~
 an odd, glowing ball of light~
 An odd ball of yellow light hovers silently.
 ~
@@ -81,7 +81,7 @@ F
 
 ~
 #16104
-blackwater vine treant vines~
+vine treant vines~
 a tangled mass of vines~
 A tangled mass of vines shambles toward you.
 ~
@@ -102,7 +102,7 @@ F
 
 ~
 #16105
-blackwater green slime puddle~
+green slime puddle~
 blackwater green slime~
 A disgusting puddle of green slime oozes by slowly.
 ~
@@ -122,7 +122,7 @@ F
 
 ~
 #16106
-blackwater purple ooze puddle~
+purple ooze puddle~
 blackwater purple ooze~
 A disgusting puddle of purple ooze slimes by.
 ~
@@ -141,7 +141,7 @@ F
 ~
 #OBJECTS
 #16100
-blackwater glowing ball~
+glowing ball~
 a glowing ball~
 A strange, glowing ball hovers just above the ground
 ~
@@ -156,7 +156,7 @@ A
 L
 50
 #16101
-sassafras tea blackwater~
+sassafras tea~
 a cup of sassafras tea~
 A cup of herb tea rests on the ground.  It smells wonderful!
 ~

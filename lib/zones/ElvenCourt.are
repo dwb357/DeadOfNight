@@ -741,9 +741,9 @@ a Kiira Gem~
 A glittering black gemstone lies here, humming slightly.
 ~
 ~
-11 33554762 24577 805307326
+11 33554762 16401 805307326
 0 0 0 0
-5 300000 500000
+5 300000 400000
 A
 3 2
 A
@@ -3351,7 +3351,7 @@ M 0     16634     2     16655    elf armanthor
 E 1     16625     20     16    Elven blade
 E 2     16627     20     5    Elven chain armor
 M 0     16635     1     16686    the Shrinshee
-E 1     16626     10     22    Kiira gem
+E 1     16626     10     6    Kiira gem
 G 2     16630     1          Spindle rune key
 M 0     16636     1     16665    the Coronal
 E 1     16632     10     6    Crown

@@ -22,7 +22,7 @@ F
 
 ~
 #3251
-pig shire~
+pig~
 a pig~
 A pig is here, happily wallowing in the mud.
 ~
@@ -43,7 +43,7 @@ F
 You hear an "oink" from nearby.
 ~
 #3252
-pony shire~
+pony~
 a pony~
 A pony is here, contentedly munching on oats.
 ~
@@ -60,7 +60,7 @@ F
 
 ~
 #3253
-cow shire~
+cow~
 a cow~
 A cow is sleeping here, hoping nobody tips her over.
 ~
@@ -77,7 +77,7 @@ F
 
 ~
 #3254
-chicken shire~
+chicken~
 a chicken~
 A chicken is here, looking for seeds on the ground.
 ~
@@ -94,7 +94,7 @@ F
 
 ~
 #3255
-rabbit shire~
+rabbit~
 a rabbit~
 A rabbit is here, nibbling on wild grasses and clover.
 ~
@@ -111,7 +111,7 @@ F
 
 ~
 #3256
-sheep shire~
+sheep~
 a sheep~
 A sheep is here, grazing in the lush pasture.
 ~
@@ -132,7 +132,7 @@ F
 You here the sound of sheep nearby.
 ~
 #3257
-raven shire~
+raven~
 the raven~
 A large black raven is here glaring at you with very keen eyes.
 ~
@@ -154,7 +154,7 @@ F
 You hear loud angry "caws" from nearby.
 ~
 #3258
-millworker hobbit shire~
+millworker hobbit~
 a millworker~
 A millworker is here, busily working away.
 ~
@@ -171,7 +171,7 @@ F
 
 ~
 #3259
-foreman hobbit shire~
+foreman hobbit~
 the foreman~
 The mill foreman is here, pushing paper.
 ~
@@ -189,7 +189,7 @@ F
 
 ~
 #3260
-shepherd hobbit shire~
+shepherd hobbit~
 a shepherd~
 A hobbit shepherd stands here, watching over his flock.
 ~
@@ -206,7 +206,7 @@ F
 
 ~
 #3261
-craftsman hobbit shire~
+craftsman hobbit~
 a craftsman~
 A hobbit craftsman tries to interest passersby in his wares.
 ~
@@ -227,7 +227,7 @@ F
 You hear a merchants call from nearby.
 ~
 #3262
-artisan hobbit shire~
+artisan hobbit~
 an artisan~
 A hobbit artisan tries to interest passersby in his wares.
 ~
@@ -244,7 +244,7 @@ F
 
 ~
 #3263
-weaver hobbit shire~
+weaver hobbit~
 a weaver~
 A hobbit weaver tries to interest passersby in her wares.
 ~
@@ -261,7 +261,7 @@ F
 
 ~
 #3264
-tinker hobbit shire~
+tinker hobbit~
 a tinker~
 A hobbit tinker tries to interest passersby in his inventions.
 ~
@@ -282,7 +282,7 @@ F
 You hear a merchants call from nearby.
 ~
 #3265
-tanner hobbit shire~
+tanner hobbit~
 a tanner~
 A hobbit tanner tries to interest passersby in his leather goods.
 ~
@@ -299,7 +299,7 @@ F
 
 ~
 #3266
-potter hobbit shire~
+potter hobbit~
 a potter~
 A hobbit potter tries to interest passersby in her ceramic goods.
 ~
@@ -316,7 +316,7 @@ F
 
 ~
 #3267
-farmer hobbit shire~
+farmer hobbit~
 a farmer~
 A hobbit farmer is here, tending to his animals.
 ~
@@ -333,7 +333,7 @@ F
 
 ~
 #3268
-fisherman hobbit shire~
+fisherman hobbit~
 a fisherman~
 A hobbit fisherman is sitting here, fishing for river trout off the bridge.
 ~
@@ -350,7 +350,7 @@ F
 
 ~
 #3269
-youth hobbit shire~
+youth hobbit ~
 a hobbit youth~
 A hobbit youth is playing here.
 ~
@@ -367,7 +367,7 @@ F
 
 ~
 #3270
-hobbit shire~
+hobbit~
 a hobbit~
 A hobbit is here, going about her business.
 ~
@@ -384,7 +384,7 @@ F
 
 ~
 #3271
-hobbit shire~
+hobbit~
 a hobbit~
 A hobbit is here, going about his business.
 ~
@@ -402,7 +402,7 @@ F
 
 ~
 #3272
-bilbo baggins hobbit shire~
+bilbo baggins hobbit~
 Bilbo Baggins~
 Bilbo Baggins is resting here, quite flustered by all his recent visitors.
 ~
@@ -426,7 +426,7 @@ F
 You hear a disgruntled hobbit nearby.
 ~
 #3273
-thorin dwarf shire~
+thorin dwarf~
 Thorin~
 Thorin the dwarf is here, making final plans for an adventure.
 ~
@@ -446,7 +446,7 @@ F
 
 ~
 #3274
-dwarf shire~
+dwarf~
 a dwarf~
 A dwarf is here, making preparations for an expedition.
 ~
@@ -464,7 +464,7 @@ F
 
 ~
 #3275
-innkeeper hobbit shire~
+innkeeper hobbit~
 the innkeeper~
 The innkeeper is here, busily going over the inn's reservations.
 ~
@@ -486,7 +486,7 @@ F
 You hear mumbling nearby.
 ~
 #3276
-barkeep hobbit shire~
+barkeep hobbit~
 the barkeep~
 The barkeep stands here, ready to serve you.
 ~
@@ -506,7 +506,7 @@ F
 
 ~
 #3277
-patron hobbit shire~
+patron hobbit~
 a patron~
 A patron sits here enjoying a drink with his fellow hobbits.
 ~
@@ -523,7 +523,7 @@ F
 
 ~
 #3278
-bert troll lone~
+bert troll~
 Bert the Troll~
 Bert the Troll is looking for something, or somebody, to eat.
 ~
@@ -548,7 +548,7 @@ F
 You hear large footsteps thumping nearby.
 ~
 #3279
-tom troll lone~
+tom troll~
 Tom the Troll~
 Tom the Troll is looking for something, or somebody, to eat.
 ~
@@ -573,7 +573,7 @@ F
 You hear large footsteps thumping nearby.
 ~
 #3280
-william bill troll lone~
+william bill troll~
 William the Troll~
 William the Troll is looking for something, or somebody, to eat.
 ~
@@ -598,7 +598,7 @@ F
 You hear large footsteps thumping nearby.
 ~
 #3281
-elf elven traveler lone~
+elf elven traveler~
 an elven traveler~
 An elven traveler sits here resting.
 ~
@@ -621,7 +621,7 @@ F
 You hear some quiet voices nearby.
 ~
 #3282
-elf elven traveler lone~
+elf elven traveler~
 an elven traveler~
 An elven traveler sits here resting.
 ~
@@ -644,7 +644,7 @@ F
 You hear some quiet voices nearby.
 ~
 #3283
-elf rivendell~
+elf~
 an elf~
 An elf greets you, welcoming you to Rivendell.
 ~
@@ -666,7 +666,7 @@ F
 You here the cheerful voices of elves nearby.
 ~
 #3284
-elf guard rivendell~
+elf guard~
 an elven guard~
 A strong looking elf stands on watch here.
 ~
@@ -687,7 +687,7 @@ F
 
 ~
 #3285
-elf rivendell~
+elf~
 an elf~
 An elf smiles at you as you approach.
 ~
@@ -705,7 +705,7 @@ F
 
 ~
 #3286
-elf rivendell~
+elf~
 an elf~
 An elf is wandering about here.
 ~
@@ -723,7 +723,7 @@ F
 
 ~
 #3287
-elf assistant rivendell~
+elf assistant~
 an elven assistant~
 An assistant is here, busily carrying out his master's orders.
 ~
@@ -741,7 +741,7 @@ F
 
 ~
 #3288
-elf gardener rivendell~
+elf gardener ~
 the elven gardener~
 The gardener is here, tending to the grounds.
 ~
@@ -761,7 +761,7 @@ F
 
 ~
 #3289
-elf bard rivendell~
+elf bard~
 an elven bard~
 A bard is here, leading the elves in song.
 ~
@@ -783,7 +783,7 @@ F
 You hear singing nearby.
 ~
 #3290
-elf cook rivendell~
+elf cook~
 an elven cook~
 The cook stands here, preparing the evening feast.
 ~
@@ -805,7 +805,7 @@ F
 You hear a loud voice nearby.
 ~
 #3291
-elf alchemist rivendell~
+elf alchemist ~
 the alchemist~
 The alchemist stands here, conducting strange experiments.
 ~
@@ -827,7 +827,7 @@ F
 You hear some mumbling nearby.
 ~
 #3292
-elf metallurgist rivendell~
+elf metallurgist~
 the metallurgist~
 The metallurgist stands here, stoking more fuel into the forge.
 ~
@@ -846,7 +846,7 @@ F
 
 ~
 #3293
-elf herbalist rivendell~
+elf herbalist~
 the herbalist~
 The herbalist stands here, concocting smelly brews and mixtures.
 ~
@@ -865,7 +865,7 @@ F
 
 ~
 #3294
-elf loremaster rivendell~
+elf loremaster~
 the loremaster~
 The loremaster is here, studying ancient runed texts.
 ~
@@ -886,7 +886,7 @@ F
 
 ~
 #3295
-elf soothsayer rivendell~
+elf soothsayer~
 the soothsayer~
 The soothsayer is here, meditating with nature and contemplating reality.
 ~
@@ -907,7 +907,7 @@ F
 
 ~
 #3296
-elf wood emissary rivendell~
+elf wood emissary~
 the wood-elf emissary~
 An emissary from the wood-elves is here, awaiting counsel with Elrond.
 ~
@@ -927,7 +927,7 @@ F
 
 ~
 #3297
-lake emissary rivendell~
+lake emissary~
 the lake-men emissary~
 An emissary from the lake-men is here, awaiting counsel with Elrond.
 ~
@@ -946,7 +946,7 @@ F
 
 ~
 #3298
-elf elrond rivendell~
+elf elrond~
 Elrond~
 Elrond the half-elf stands here, looking noble and wise.
 ~
@@ -970,7 +970,7 @@ F
 
 ~
 #3299
-gandalf rivendell~
+gandalf~
 Gandalf~
 Gandalf the wizard stands here, blowing smoke rings and looking sorcerous.
 ~
@@ -994,7 +994,7 @@ F
 ~
 #OBJECTS
 #3251
-key runed shire~
+key runed~
 a runed key~
 A runed key of dwarven making lies in the dust here.
 ~
@@ -1003,7 +1003,7 @@ A runed key of dwarven making lies in the dust here.
 2 0 0 0
 1 0 -1
 #3252
-eye raven shire~
+eye raven~
 a raven's eye~
 The raven eye has been discarded here.
 ~
@@ -1014,7 +1014,7 @@ The raven eye has been discarded here.
 A
 29 33554432
 #3253
-belt gold silver shire~
+belt gold silver ~
 a gold and silver belt~
 A fine belt has been carelessly left here.
 ~
@@ -1025,7 +1025,7 @@ A fine belt has been carelessly left here.
 A
 5 1
 #3254
-cloak sky blue shire~
+cloak sky blue~
 a sky blue cloak~
 A sky blue cloak has been dropped here.
 ~
@@ -1040,7 +1040,7 @@ A
 L
 10
 #3255
-orb strange shire~
+orb strange~
 a strange orb~
 A strange glowing orb lies here.
 ~
@@ -1051,7 +1051,7 @@ A strange glowing orb lies here.
 A
 4 1
 #3256
-staff redwood shire~
+staff redwood~
 a polished redwood staff~
 A polished redwood staff has been left lying on the ground.
 ~
@@ -1062,7 +1062,7 @@ A polished redwood staff has been left lying on the ground.
 A
 14 20
 #3257
-cloak dwarven shire~
+cloak dwarven~
 a dwarven cloak~
 A dwarven cloak has been discarded here.
 ~
@@ -1073,7 +1073,7 @@ A dwarven cloak has been discarded here.
 A
 17 -10
 #3258
-treasure coins gold shire~
+treasure coins gold~
 a small treasure~
 A small treasure
 ~
@@ -1082,7 +1082,7 @@ A small treasure
 40000 0 0 0
 5 0 0
 #3259
-boots leather shire~
+boots leather~
 a pair of leather boots~
 A well-crafted pair of leather boots are here.
 ~
@@ -1093,7 +1093,7 @@ A well-crafted pair of leather boots are here.
 A
 2 1
 #3260
-pitchfork shire~
+pitchfork~
 a pitchfork~
 A rusty pitchfork lies on the ground here.
 ~
@@ -1104,7 +1104,7 @@ A rusty pitchfork lies on the ground here.
 A
 40 1
 #3261
-short dagger shire~
+short dagger~
 a short dagger~
 A short dagger has been left to rust here.
 ~
@@ -1117,7 +1117,7 @@ A
 A
 57 3
 #3262
-beer keg shire~
+beer keg~
 a keg of beer~
 A keg of beer has been left here.
 ~
@@ -1126,7 +1126,7 @@ A keg of beer has been left here.
 40 20 1 0
 30 500 50
 #3263
-barrel mead shire~
+barrel mead~
 a barrel of mead~
 A barrel of mead has been left here.
 ~
@@ -1135,7 +1135,7 @@ A barrel of mead has been left here.
 35 15 3 0
 25 600 80
 #3264
-wineskin wine skin shire~
+wineskin wine skin~
 a wineskin~
 A wineskin has been left lying here.
 ~
@@ -1144,7 +1144,7 @@ A wineskin has been left lying here.
 10 10 2 0
 11 200 25
 #3265
-bread loaf shire~
+bread loaf ~
 a loaf of bread~
 A loaf of bread has been dropped here.
 ~
@@ -1153,7 +1153,7 @@ A loaf of bread has been dropped here.
 12 0 0 0
 1 20 5
 #3266
-egg shire~
+egg ~
 an egg~
 An egg has been left here.
 ~
@@ -1162,7 +1162,7 @@ An egg has been left here.
 6 0 0 0
 1 20 5
 #3267
-seed cake shire~
+seed cake~
 a seed cake~
 A tasty seed cake has been left here.
 ~
@@ -1171,7 +1171,7 @@ A tasty seed cake has been left here.
 12 0 0 0
 2 40 10
 #3268
-hoard coins gold lone~
+hoard coins gold~
 a hoard of gold~
 A hoard of gold
 ~
@@ -1180,7 +1180,7 @@ A hoard of gold
 50000 0 0 0
 10 0 0
 #3269
-orcrist sword lone~
+orcrist sword~
 Orcrist the elven sword~
 A finely crafted sword with a beautiful scabbard has been left here.
 ~
@@ -1199,7 +1199,7 @@ A
 L
 23
 #3270
-glamdring sword lone~
+glamdring sword~
 Glamdring the elven sword~
 A finely crafted sword with a jeweled hilt lies on the ground here.
 ~
@@ -1218,7 +1218,7 @@ A
 L
 22
 #3271
-large key lone~
+large key~
 a large key~
 A large key of stone is lying in the dust here.
 ~
@@ -1227,7 +1227,7 @@ A large key of stone is lying in the dust here.
 2 0 0 0
 1 0 -1
 #3272
-ale barrel lone~
+ale barrel~
 a barrel of ale~
 A barrel of ale sits on the floor in the corner.
 ~
@@ -1236,7 +1236,7 @@ A barrel of ale sits on the floor in the corner.
 40 20 3 0
 30 500 50
 #3273
-bread loaf lone~
+bread loaf~
 a loaf of bread~
 A loaf of bread has been dropped here.
 ~
@@ -1245,7 +1245,7 @@ A loaf of bread has been dropped here.
 12 0 0 0
 1 20 5
 #3274
-cheese lone~
+cheese~
 a round of aged cheese~
 A large round of well-aged cheese has been left here.
 ~
@@ -1254,7 +1254,7 @@ A large round of well-aged cheese has been left here.
 12 0 0 0
 1 20 5
 #3275
-gnarled staff rivendell~
+gnarled staff~
 a gnarled staff~
 A staff of gnarled oak lays here.
 ~
@@ -1267,7 +1267,7 @@ A
 A
 30 57
 #3276
-silver shirt rivendell~
+silver shirt~
 a woven shirt of silver~
 A woven shirt of fine silver strands lies on the ground.
 ~
@@ -1280,7 +1280,7 @@ A
 A
 17 -10
 #3277
-electrum ring band rivendell~
+electrum ring band~
 a band of electrum~
 A circlet of electrum has been left lying here.
 ~
@@ -1293,7 +1293,7 @@ A
 A
 4 2
 #3278
-amulet crystal rivendell~
+amulet crystal~
 a crystal amulet~
 An amulet made of a small crystal has been dropped here.
 ~
@@ -1306,7 +1306,7 @@ A
 A
 40 1
 #3279
-herb healing rivendell~
+herb healing~
 a herb of healing~
 A strange looking herb lies on the ground here.
 ~
@@ -1317,7 +1317,7 @@ A strange looking herb lies on the ground here.
 A
 31 28
 #3280
-shield alloy rivendell~
+shield alloy~
 a grey alloy shield~
 A shield made of a strange alloy has been left here.
 ~
@@ -1330,7 +1330,7 @@ A
 A
 40 2
 #3281
-cloak resistance rivendell~
+cloak resistance~
 a cloak of resistance~
 A stained and scorched cloak has been discarded here.
 ~
@@ -1345,7 +1345,7 @@ A
 A
 26 128
 #3282
-key wood rivendell~
+key wood~
 a key of carved wood~
 An intricately carved key of wood lies in the dust here.
 ~
@@ -5184,6 +5184,14 @@ X 0     3273     3318
 O 0     3273     0     3318    ;bread
 X 0     3274     3318
 O 0     3274     0     3318    ;cheese
+X 0     3279     3341          remove herb
+O 0     3279     99     3341    herb
+X 0     3279     3379
+O 0     3279     99     3379
+X 0     3279     3379
+O 0     3279     99     3379
+X 0     3279     3379
+O 0     3279     99     3379
 M 0     3281     1     3304    ;elven traveler one
 M 0     3282     1     3304    ;elven traveler two
 D 0     3345     1     1    ;outer gate closed

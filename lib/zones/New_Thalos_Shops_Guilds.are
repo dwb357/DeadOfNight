@@ -2505,6 +2505,11 @@ D3
 ~
 ~
 0 -1 1667
+D5
+
+~
+~
+9 0 9524
 S
 #1848
 The Filthy Unicorn~
@@ -2969,14 +2974,19 @@ S
 #1879
 Outside the Wall~
   You are in a small clearing outside the east wall of the city.  The
-ground seems well trodden but you can see no apparent exit save that
-north. 
+ground seems well trodden and the path leads north around the wall back
+toward the city and south up a small hill.
 ~
 61 0 2
 D0
 ~
 ~
 0 -1 1877
+D2
+
+~
+~
+0 0 9500
 S
 #1880
 Grand Dining Hall~
@@ -4375,4 +4385,5 @@ R 0     100     10
 X 1     1769     1959
 O 2     1769     7     1959    ; The Daemon Claw
 D 0     1959     4     2    ; Igor's Secret Chamber
+D 0     1847     5     1    secret door down to basement in Corsairs
 S

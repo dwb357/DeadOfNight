@@ -43,7 +43,7 @@ F
 
 ~
 #12227
-kelt woman~
+woman~
 a Keltic woman~
 A lady screams as she lunges at you!
 ~
@@ -64,7 +64,7 @@ F
 
 ~
 #12228
-kelt warrior~
+warrior man~
 a Keltic warrior~
 A huge man lunges at you, screaming!
 ~
@@ -84,7 +84,7 @@ F
 
 ~
 #12229
-kelt bodyguard~
+bodyguard man~
 the Kelt bodyguard~
 A rather large man stands here, guarding the door.
 ~
@@ -104,7 +104,7 @@ F
 
 ~
 #12230
-kelt leader~
+leader man~
 the Kelt leader~
 The leader of all the Kelts stands here, preparing to charge you!
 ~
@@ -124,7 +124,7 @@ F
 
 ~
 #12231
-kelt shaman~
+shaman man~
 the Kelt shaman~
 The Keltic shaman stands here, throwing things into a pot and chanting.
 ~
@@ -145,12 +145,12 @@ F
 
 ~
 #12232
-kelt harlot~
+harlot whore girl~
 the Kelt harlot~
 An almost naked girl stands here, looking at you in fear and surprise
 ~
-A lovely woman, having curves in all the right places, stands here,
-almost naked.  Her blue eyes glitter at you both in surprise and fear.
+A lovely woman, having curves in all the right places, stands here almost
+naked.  Her blue eyes glitter at you both in surprise and fear.
 ~
 64 262148 -740 A 4
 50 -20 -20 50d8+1721 5d8+28

@@ -2582,7 +2582,7 @@ D 0     3575     5     1    secret exit down from bathtub
 D 0     3589     4     1    one way door up to main temple.
 D 0     3589     0     1    one way door from sanctuary to temple
 D 0     3627     0     1    door north set closed
-D 0     3593     5     2    door to tower closed and locked - one way door
+D 0     3593     4     2    door to tower closed and locked - one way door
 D 0     3625     2     1    door south set closed
 D 0     3627     0     1    door at mystic magician set closed
 D 0     3626     2     3    door south set closed/locked.  Key on drow

@@ -1,6 +1,6 @@
 #MOBILES
 #7500
-carnival worker~
+worker man~
 a carnival worker~
 A carnival worker stands here, looking rather bored.
 ~
@@ -19,7 +19,7 @@ F
 
 ~
 #7501
-carnival visitor~
+visitor man~
 a carnival visitor~
 A carnival visitor is here excitedly eyeing the sights.
 ~
@@ -37,7 +37,7 @@ F
 
 ~
 #7502
-kid child carnival~
+kid child ~
 an excited child~
 A child is running around looking very excited.
 ~
@@ -55,7 +55,7 @@ F
 
 ~
 #7503
-jorge musician carnival~
+jorge musician man~
 Jorge the musician~
 Jorge the musician is rocking the house on his mandolin.
 ~
@@ -78,7 +78,7 @@ F
 You hear singing nearby that sounds familiar.
 ~
 #7504
-fan carnival chick~
+fan chick girl~
 a music fan~
 A fan of Jorge's stands here, excitedly awaiting an autograph.
 ~
@@ -100,7 +100,7 @@ F
 You hear crowds cheering and singing nearby.
 ~
 #7505
-hungry slob carnival~
+slob man~
 a hungry slob~
 A hungry slob stands here with food running down his chin.
 ~
@@ -118,7 +118,7 @@ F
 
 ~
 #7506
-willy cook chef carnival~
+willy cook chef man~
 Willy the cook~
 Willy the cook is sweating profusely as he cooks his greasy foods.
 ~
@@ -141,7 +141,7 @@ F
 You hear the sound of grease frying nearby.
 ~
 #7507
-reflection you carnival~
+reflection you ~
 a reflection of you~
 A reflection sneers at you from inside the mirror.
 ~
@@ -158,7 +158,7 @@ F
 
 ~
 #7508
-bertha fat lady carnival~
+bertha fat lady woman~
 Bertha the fat lady~
 Bertha the fat lady stands here with boards creaking beneath her.
 ~
@@ -180,7 +180,7 @@ F
 The earth trembles beneath your feet!  There must be someone huge nearby.
 ~
 #7509
-fat man billy carnival~
+fat man billy~
 Billy the fat man~
 Billy the fat man stands here causing a shift in the gravitational pull.
 ~
@@ -202,7 +202,7 @@ F
 The earth trembles beneath your feet!  There must be someone huge nearby.
 ~
 #7510
-deformed dwarf carnival~
+deformed dwarf~
 the deformed dwarf~
 A deformed dwarf hides his head in shame.
 ~
@@ -221,7 +221,7 @@ F
 
 ~
 #7511
-odd goat unicorn carnival~
+odd goat unicorn ~
 the fake unicorn~
 A unicorn is here, but it resembles a goat with a horn tied to its head.
 ~
@@ -239,7 +239,7 @@ F
 
 ~
 #7512
-odd animal carnival~
+odd animal ~
 the odd animal~
 An odd animal is crawling around here.
 ~
@@ -257,7 +257,7 @@ F
 
 ~
 #7513
-half breed freak carnival~
+half breed freak~
 the half-breed~
 The half-breed stands here, half something or other.
 ~
@@ -275,7 +275,7 @@ F
 
 ~
 #7514
-jester carnival~
+jester man~
 the carnival jester~
 The jester is here telling jokes.
 ~
@@ -297,7 +297,7 @@ F
 You hear laughter nearby.
 ~
 #7515
-clown carnival~
+clown man~
 the carnival clown~
 The clown stands here telling jokes and smoking on a cigarette.
 ~
@@ -318,7 +318,7 @@ F
 You hear the faint sound of a SPLAT!
 ~
 #7516
-knight carnival~
+knight~
 the knight~
 A knight rides on a horse, sneering at you.
 ~
@@ -340,7 +340,7 @@ F
 You hear the sounds of lances clashing together.
 ~
 #7517
-spectator carnival~
+spectator~
 a spectator~
 A spectator is here, cheering loudly.
 ~
@@ -362,7 +362,7 @@ F
 You hear cheering nearby.
 ~
 #7518
-presto copperfield magician carnival~
+presto copperfield magician~
 Presto Copperfield the magician~
 Presto Copperfield the magician urges you to join him on stage.
 ~
@@ -385,7 +385,7 @@ F
 You hear someone say "Presto Chango Abra Kazulu" nearby.
 ~
 #7519
-assistant carnival~
+assistant girl woman~
 the voluptuous assistant~
 Presto's beautiful assistant stands here, assisting.
 ~
@@ -407,7 +407,7 @@ F
 You hear giggling nearby.
 ~
 #7520
-strong man carnival~
+strong man~
 the strong man~
 The strong man stands here, lifting heavy objects.
 ~
@@ -430,7 +430,7 @@ F
 You hear the sound of weights crashing to the ground nearby.
 ~
 #7521
-fan two carnival chick~
+fan girl~
 a music fan~
 A fan of Jorge's stands here, excitedly awaiting an autograph.
 ~
@@ -491,7 +491,7 @@ F
 
 ~
 #7524
-child toddler carnival~
+child toddler~
 a toddler~
 A young toddler is crawling around here, looking for something to chew on.
 ~
@@ -508,7 +508,7 @@ F
 
 ~
 #7525
-horse carnival~
+horse ~
 a horse~
 A horse stands here quietly.
 ~
@@ -525,7 +525,7 @@ F
 
 ~
 #7526
-kid thief carnival~
+kid thief~
 a skinny kid~
 A skinny kid wanders around.
 ~
@@ -544,7 +544,7 @@ F
 
 ~
 #7527
-stallion horse carnival~
+stallion horse~
 a large stallion~
 A large stallion runs freely in the tall grass.
 ~
@@ -562,7 +562,7 @@ F
 
 ~
 #7528
-lost kid carnival~
+lost kid child~
 a crying child~
 A child is here, crying for his mommy.
 ~
@@ -580,7 +580,7 @@ F
 
 ~
 #7529
-fire eater carnival man~
+fire eater man~
 a fire eater~
 A strange man stands here holding a torch.
 ~
@@ -598,7 +598,7 @@ F
 
 ~
 #7530
-knife thrower carnival man~
+knife thrower man~
 a man holding a thin knife~
 A man stands here tossing a knife at a board.
 ~
@@ -616,7 +616,7 @@ F
 
 ~
 #7531
-knife target carnival girl woman~
+knife target girl woman~
 the knife thrower's target~
 A young woman stands against a board.
 ~
@@ -634,7 +634,7 @@ F
 
 ~
 #7532
-merchant carnival man~
+merchant man~
 a scruffy looking merchant~
 A scruffy looking merchant tries to hawk you his wares.
 ~

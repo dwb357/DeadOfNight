@@ -42,7 +42,7 @@ F
 
 ~
 #11695
-polishing dracula guard~
+guard~
 a guard~
 An off duty guard looks up from polishing his blade and stares at you.
 ~
@@ -61,7 +61,7 @@ F
 
 ~
 #11696
-gate guard dracula~
+gate guard~
 a gateguard~
 A frightened man urges you to leave, and bars you entry.
 ~
@@ -80,7 +80,7 @@ F
 
 ~
 #11697
-dracula guard wanderer~
+guard wanderer~
 a guard~
 This guard has been ordered to attack on sight...
 ~
@@ -100,7 +100,7 @@ F
 
 ~
 #11698
-dracula maid~
+maid girl~
 a maid~
 A maid throws a shoe at you and screams to get out!
 ~
@@ -168,7 +168,7 @@ F
 
 ~
 #11701
-gargoyle guard dracula~
+gargoyle guard~
 a guard~
 This huge gargoyle has been trained to kill on sight.
 ~
@@ -297,7 +297,7 @@ F
 
 ~
 #11707
-dracula torturer~
+torturer orc half half-orc halforc~
 a muscular torturer~
 A half-orc smiles at you, and gets you ready for the rack.
 ~
@@ -320,7 +320,7 @@ F
 
 ~
 #11708
-dracula bartender~
+bartender~
 a bartender~
 A skinny bartender tells you to leave.
 ~
@@ -377,7 +377,7 @@ F
 ~
 #OBJECTS
 #11693
-gate dracula key~
+gate key~
 a gate key~
 A large metal key with the emblem of the Count Dracula is hidden away here.
 ~
@@ -388,7 +388,7 @@ A large metal key with the emblem of the Count Dracula is hidden away here.
 L
 25
 #11694
-dracula leather boots~
+leather boots~
 some smooth leather boots~
 A pair of leather boots,  well and recently made, are left on the ground.
 ~
@@ -427,7 +427,7 @@ A
 L
 20
 #11697
-black dracula sword~
+black sword~
 a black sword~
 A pitch black sword has bloody streaks going down its razor-sharp blade.
 ~
@@ -483,7 +483,7 @@ A
 L
 70
 #11701
-dracula cape~
+cape horrific~
 a horrific cape~
 You can feel the evil coming out of this red and black cape.
 ~

@@ -1,6 +1,6 @@
 #MOBILES
 #10000
-celtic duck~
+duck~
 a large duck~
 A large duck waddles about the park.
 ~
@@ -18,7 +18,7 @@ F
 
 ~
 #10001
-celtic pigeon~
+pigeon~
 a small pigeon~
 A small pigeon hops about looking for food.
 ~
@@ -36,7 +36,7 @@ F
 
 ~
 #10002
-celtic bar patron man~
+bar patron man~
 a bar patron~
 A man sits at the bar drinking a pint.
 ~
@@ -53,7 +53,7 @@ F
 
 ~
 #10003
-celtic bar patron woman~
+bar patron woman~
 a bar patron~
 A woman sits at the table waiting for her beer.
 ~
@@ -70,7 +70,7 @@ F
 
 ~
 #10004
-celtic bar-maid~
+bar maid barmaid~
 a pretty barmaid~
 A barmaid scurries about bringing fresh pints to the patrons.
 ~
@@ -87,7 +87,7 @@ F
 
 ~
 #10005
-celtic wandering merchant~
+merchant man~
 a wandering merchant~
 A wandering merchant asks you if you'd like to buy a chicken.
 ~
@@ -105,7 +105,7 @@ F
 
 ~
 #10006
-celtic mage eamon~
+mage eamon~
 Eamon~
 Eamon the celtic mage stands here deep in thought.
 ~
@@ -124,7 +124,7 @@ F
 
 ~
 #10007
-celtic guard man~
+guard man~
 a guard~
 A large man stands here keeping an eye on things.
 ~
@@ -143,7 +143,7 @@ F
 
 ~
 #10008
-celtic horse~
+horse~
 a horse~
 A horse stands here.
 ~
@@ -160,7 +160,7 @@ F
 
 ~
 #10009
-celtic bouncer man~
+bouncer man~
 the bouncer~
 A large man stands here watching the door.
 ~
@@ -179,7 +179,7 @@ F
 
 ~
 #10010
-celtic grocer maureen~
+grocer maureen woman~
 the grocer~
 The grocer is here flitting about the shop straightening out stuff. 
 ~
@@ -189,7 +189,7 @@ bosom bounces as she moves about the room.
 2 0 0 A 4
 50 -20 -20 50d8+1721 5d8+28
 10000 0
-7 7 4 0 2048 0
+7 7 5 0 2048 0
 P
 shop_keeper
 P
@@ -201,7 +201,7 @@ F
 
 ~
 #10011
-celtic alchemist kari~
+alchemist kari woman~
 the alchemist~
 The alchemist is here mixing up some unknown potion.
 ~
@@ -212,7 +212,7 @@ mischievousness that makes you wonder what she's thinking.
 2 0 1000 A 4
 50 -20 -20 50d8+1721 5d8+28
 10000 0
-7 7 4 0 2048 0
+7 7 5 0 2048 0
 P
 shop_keeper
 S
@@ -222,7 +222,7 @@ F
 
 ~
 #10012
-celtic scribe kathleen~
+scribe kathleen woman~
 the scribe~
 The scribe is here putting ink to a new scroll.
 ~
@@ -241,7 +241,7 @@ F
 
 ~
 #10013
-celtic bartender ellen~
+bartender ellen woman~
 the bartender~
 The bartender is here pouring drinks for one and all.
 ~
@@ -263,7 +263,7 @@ F
 
 ~
 #10014
-celtic high council~
+high council member~
 a member of the High Council~
 A member of the High Council is here acting important.
 ~
@@ -280,7 +280,7 @@ F
 
 ~
 #10015
-celtic maiden woman~
+maiden woman girl~
 a celtic maiden~
 A fair maiden walks about.
 ~
@@ -297,7 +297,7 @@ F
 
 ~
 #10016
-celtic lad boy~
+lad boy~
 a wee lad~
 A wee lad scrambles about.
 ~
@@ -314,7 +314,7 @@ F
 
 ~
 #10017
-celtic lass girl~
+lass girl~
 a pretty lass~
 A pretty lass idles down the street singing a song.
 ~
@@ -331,7 +331,7 @@ F
 
 ~
 #10018
-celtic mother woman~
+mother woman~
 a mother-to-be~
 A woman who is obviously with child stands here.
 ~
@@ -348,7 +348,7 @@ F
 
 ~
 #10019
-celtic lad man~
+lad man~
 a large man~
 A large man pushes a cart of coal up the street.
 ~
@@ -365,7 +365,7 @@ F
 
 ~
 #10020
-celtic beggar~
+beggar man~
 a beggar~
 A beggar is here asking you to spare one small coin.
 ~
@@ -382,7 +382,7 @@ F
 
 ~
 #10021
-celtic cleaner~
+celtic cleaner man~
 a cleaner~
 A street cleaner goes about his job.
 ~
@@ -536,7 +536,7 @@ Fountain
 L
 1
 #10012
-celtic work gloves~
+work gloves~
 a pair of work gloves~
 A pair of worn work gloves are on the ground.
 ~
@@ -566,7 +566,7 @@ A
 L
 50
 #10014
-celtic sword fine~
+sword fine celtic~
 a fine sword~
 A sword with celtic knotwork engraved in the blade is here.
 ~
@@ -583,7 +583,7 @@ A
 L
 60
 #10015
-celtic body armor~
+celtic armor silver~
 some silver armor~
 Some silver armor with celtic knotwork engraved on it is here.
 ~
@@ -633,7 +633,7 @@ An old ratty bag lies in a crumple.
 L
 1
 #10019
-celtic light ball~
+light ball~
 a bright ball of light~
 A ball of light hovers here.
 ~

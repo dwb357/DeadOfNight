@@ -40,7 +40,7 @@ F
 You hear someone talking nearby.
 ~
 #6752
-merchant chinese malacca~
+merchant chinese~
 a Chinese merchant~
 A Chinese merchant is here haggling over prices
 ~
@@ -59,7 +59,7 @@ F
 
 ~
 #6753
-merchant arab malacca~
+merchant arab~
 an Arab merchant~
 An Arab merchant haggles heatedly over prices.
 ~
@@ -77,7 +77,7 @@ F
 
 ~
 #6754
-siamese rogue malacca~
+siamese rogue~
 a Siamese rogue~
 A Siamese rogue is skulking around here.
 ~
@@ -96,7 +96,7 @@ F
 
 ~
 #6755
-foreign trader malacca~
+foreign trader~
 a foreign trader~
 A foreign trader stands here, arguing over prices with other merchants.
 ~
@@ -114,7 +114,7 @@ F
 
 ~
 #6756
-harbor guard malacca~
+harbor guard~
 a harbor guard~
 A harbor guard walks around idly, not paying much attention to the crowd.
 ~
@@ -134,7 +134,7 @@ F
 
 ~
 #6757
-warehouse guard malacca~
+warehouse guard~
 a warehouse guard~
 A warehouse guard stands here, guarding the warehouse
 ~
@@ -155,7 +155,7 @@ F
 
 ~
 #6758
-chinese bodyguard guard malacca~
+chinese bodyguard guard ~
 a chieftain's bodyguard~
 A powerful bodyguard stands here, protecting his chief.
 ~
@@ -176,7 +176,7 @@ F
 
 ~
 #6759
-chinese chieftain malacca~
+chinese chieftain~
 the Chinese chieftain~
 The mighty chieftain of the Chinese traders stands here counting his money.
 ~
@@ -197,7 +197,7 @@ F
 
 ~
 #6760
-arab chieftain malacca~
+arab chieftain ~
 the Arab chieftain~
 The mighty Arab chieftain stands here going through the accounts.
 ~
@@ -218,7 +218,7 @@ F
 
 ~
 #6761
-temenggung malacca~
+temenggung~
 the Temenggung~
 The Temenggung is here conspiring to make more money.
 ~
@@ -240,7 +240,7 @@ F
 
 ~
 #6762
-smuggler malacca~
+smuggler~
 a smuggler~
 A smuggler is here, conspiring with the Temenggung.
 ~
@@ -261,7 +261,7 @@ F
 
 ~
 #6763
-nazlan malacca~
+nazlan~
 Nazlan~
 Nazlan, armorer extraordinaire, stands here ready to serve you.
 ~
@@ -285,7 +285,7 @@ F
 
 ~
 #6764
-muhammad malacca~
+muhammad~
 Muhammad~
 Muhammad waits to sell you his weapons.
 ~
@@ -309,7 +309,7 @@ F
 
 ~
 #6765
-norhani malacca~
+norhani~
 Norhani~
 Norhani stands here ready to sell you her potions
 ~
@@ -337,7 +337,7 @@ F
 You hear a beautiful female voice nearby.
 ~
 #6766
-malacca elite guard~
+elite guard~
 a palace guard~
 A palace guard glowers at you.
 ~
@@ -357,7 +357,7 @@ F
 
 ~
 #6767
-palace guard malacca~
+palace guard~
 a palace guard~
 A palace guard is angered by your intrusion into the palace!
 ~
@@ -378,7 +378,7 @@ F
 
 ~
 #6768
-guard harem malacca~
+guard harem~
 a harem guard~
 A harem guard is here to make sure you do not disturb the Sultan's property.
 ~
@@ -395,7 +395,7 @@ F
 
 ~
 #6769
-li po princess malacca~
+li po princess ~
 Princess Li Po~
 Princess Li Po is here, absolutely stunning in her beauty.
 ~
@@ -419,7 +419,7 @@ F
 You hear some hauntingly familiar oriental music.
 ~
 #6770
-hang tuah malacca~
+hang tuah~
 Hang Tuah~
 Hang Tuah, the supreme warrior of Malacca ponders whether he should slay you.
 ~
@@ -443,7 +443,7 @@ F
 
 ~
 #6771
-sultan mansur shah malacca~
+sultan mansur shah~
 Sultan Mansur Shah~
 Sultan Mansur Shah sits here, governing over his subjects.
 ~
@@ -463,7 +463,7 @@ F
 
 ~
 #6772
-bendahara tun perak malacca~
+bendahara tun perak~
 Tun Perak~
 Tun Perak, the Bendahara of Malacca, stands here.
 ~
@@ -482,7 +482,7 @@ F
 
 ~
 #6773
-black crawler malacca~
+black crawler~
 a black crawler~
 A black crawler rears back and attacks!
 ~
@@ -503,7 +503,7 @@ F
 
 ~
 #6774
-portuguese sailor malacca~
+portuguese sailor~
 a Portuguese sailor~
 A Portuguese sailor attempts to drive you off the ship!
 ~
@@ -522,7 +522,7 @@ F
 
 ~
 #6775
-captain portuguese malacca~
+captain portuguese~
 the Portuguese captain~
 The Portuguese captain stands here, furious at your boarding of his ship!
 ~
