@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/12/12 13:30:41 $
-*  $Revision: 1.18 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 10:59:36 $
+*  $Revision: 1.19 $
 */
 
 #ifndef OCCUR_H
@@ -16,31 +16,8 @@
 #include "spec.h"
 #endif
 
-class Board : public special_procedure<obj_data> {
-private:
-    vector<sstring_t> mMsgs;		// array of actual messages
-    vector<sstring_t> mHead;		// array of message headers
-    int mCount;			// count of messages
-    int mMax;			// max # of messages
-    sstring_t mFilename;		// file in which to store messages
-
-    int mFlags;
-    enum {			// bits of mFlags
-        loaded = 1		// board has been read or init'ed
-    };
-
-    int mGuild;			// guild this board belongs to, if non-zero
-    // permission levels are based on clan
-    // level instead of trust level
-    sstring_t mGuildName;		// guild name
-    bool mBuilder;		// board can be read with PLR_BUILDER
-
-    GAMEDATA mWriter;	// person currently scribbling
-
-    static base_special_procedure::option_list	mOptions[];
-
-    int mRead, mWrite, mRemove;	// level required to access board
-
+class Board : public special_procedure<obj_data> 
+{
 public:
     // standard constructor and destructor for special procedures
     Board(obj_data* obj, const char*& args);
@@ -50,11 +27,11 @@ public:
     bool Command(SPEC_CLASS_OBJ_ARGS);
     void usage(obj_data* obj);
 
-    // the 3 commands we actually implement
-    bool read(obj_data* obj, char_data* ch, const char* arg, SpecialProc<obj_data>* sp);
-    bool write(obj_data* obj, char_data* ch, const char* arg, SpecialProc<obj_data>* sp);
-    bool look(obj_data* obj, char_data* ch, const char* arg, SpecialProc<obj_data>* sp);
-    bool remove(obj_data* obj, char_data* ch, const char* arg, SpecialProc<obj_data>* sp);
+    // the 4 commands we actually implement
+    bool read(obj_data* obj, char_data* ch, const char* arg);
+    bool write(obj_data* obj, char_data* ch, const char* arg);
+    bool look(obj_data* obj, char_data* ch, const char* arg);
+    bool remove(obj_data* obj, char_data* ch, const char* arg);
 
     // let command interpreter tell us when yo-yo's through writing
     void done();
@@ -64,14 +41,60 @@ protected:
     void load(void);
     void save(void);
 
-    // fix long description
-    void fix_long(void);
-
     // check to see if this person can use the board
     bool check_limits(char_data* ch, int min);
 
     // set up default file name
     void name_file(void);
+
+private:
+    class Message
+    {
+    public:
+	Message(void);
+	Message(const DOMElement*);
+	Message(const Message& src);
+	~Message(void);
+
+	bool			IsOwner(const char_data* ch) const;
+	const sstring_t&	Subject(void) const {
+	    return mSubject;
+	}
+	sstring_t		Index(void) const;
+	const sstring_t&	Body(void) const {
+	    return mBody;
+	}
+
+	void			Edit(char_data* ch, const sstring_t& subj);
+
+	DOMElement*		BuildDOM(DOMDocument* doc) const;
+
+    private:
+	sstring_t		mAuthor;
+	sstring_t		mDate;
+	sstring_t		mSubject;
+	sstring_t		mBody;
+    };
+    vector<Message> mMessages;	// actual messages
+    size_t mMax;		// max # of messages
+    sstring_t mFilename;	// file in which to store messages
+
+    int mFlags;
+    enum {			// bits of mFlags
+        loaded = 1		// board has been read or init'ed
+    };
+
+    int mGuild;			// guild this board belongs to, if non-zero
+				// permission levels are based on clan
+				// level instead of trust level
+    sstring_t mGuildName;	// guild name
+    bool mBuilder;		// board can be read with PLR_BUILDER
+
+    GAMEDATA mWriter;		// person currently scribbling
+
+    static base_special_procedure::option_list	mOptions[];
+
+    int mRead, mWrite, mRemove;	// level required to access board
 };
 
 void InitBoards(void);
