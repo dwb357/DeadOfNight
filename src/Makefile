@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: smith $
-#  $Date: 2002/08/10 14:54:53 $
-#  $Revision: 1.107 $
+#  $Date: 2002/08/11 07:31:49 $
+#  $Revision: 1.108 $
 #
 
 ifndef gcc3
@@ -294,7 +294,7 @@ system.h :  $(SYS_HEADER)
 	ln -s $(SYS_HEADER) system.h
 
 spell_glue.inc: MakeSpellGlue spell_list
-	./MakeSpellGlue spell_list > spell_glue.inc
+	$(PERL) ./MakeSpellGlue spell_list > spell_glue.inc
 
 $(OBJDIR)spell_glue.o: spell_glue.cc spell_glue.inc
 
