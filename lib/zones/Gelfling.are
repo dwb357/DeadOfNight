@@ -4,7 +4,7 @@ child gelfling~
 the gelfling child~
 A gelfling child throws a big snowball at you.
 ~
-Fun and frolicking all the time. All fun, and no work.  He points his
+Fun and frolicking all the time.  All fun, and no work.   He points his
 finger and laughs at your appearance.
 ~
 64 0 0 L 0
@@ -26,7 +26,7 @@ blink dog~
 the blink dog~
 A blink dog flashes into phase nearby.
 ~
-This is no regular dog. He can travel ethereally. The gelfling's feed
+This is no regular dog.  He can travel ethereally.  The gelflings feed
 them and keep them as pets.
 ~
 64 0 600 A 0
@@ -65,11 +65,11 @@ You hear something walking nearby.
 ~
 #2739
 bechemel polkadotted~
-the polkadotted bechemel~
-A polkadotted bechemel smiles cutely at you.
+the polka-dotted bechemel~
+A polka-dotted bechemel smiles cutely at you.
 ~
 A friend of the gelfling, the bechemel come in all colors.  This one
-happens to be polkadotted.
+happens to be polka-dotted.
 ~
 64 0 600 L 0
 3 18 18 3d6 1d6
@@ -134,8 +134,8 @@ guardsman gelfling~
 the gelfling guardsman~
 A gelfling guardsman smiles broadly.
 ~
-He is very happy to see you. He's glad that you will some day destroy the
-skexies!
+He is very happy to see you.  He's glad that you will some day destroy
+the skexies!
 ~
 68 0 0 A 0
 10 11 11 10d8+41 1d8+6
@@ -150,9 +150,9 @@ F
 #2743
 cleric gelfling~
 the gelfling cleric~
-The gelfling cleric sits here meditating.
+The gelfling cleric sits here praying.
 ~
-This gelfling is dressed in white robes. His face is a pale color. His
+This gelfling is dressed in white robes.  His face is a pale color.  His
 robes are lined with a golden silk.
 ~
 3 0 0 L 1
@@ -176,7 +176,7 @@ gilkey gelfling~
 Gilkey~
 Gilkey the gelfling is here sharpening his knives.
 ~
-Gilkey is highly respected among gelfling. He is bearded and a bit
+Gilkey is highly respected among the gelflings.  He is bearded and a bit
 portly.
 ~
 2 0 0 L 0
@@ -198,7 +198,7 @@ weaponsmaster gelfling~
 the gelfling weaponsmaster~
 The gelfling weaponsmaster is here pounding away at some metal.
 ~
-He is a very strong gelfling. His muscles ripple, and he sweats, even in
+He is a very strong gelfling.  His muscles ripple, and he sweats even in
 this cold environment.
 ~
 3 0 0 L 1
@@ -222,7 +222,7 @@ mad gelfling~
 the mad gelfling~
 The mad gelfling stands here acting like a skexie.
 ~
-Except for looking like a gelfling, he acts like a skexie.
+Though he looks like a gelfling, he acts like a skexie.
 ~
 35 0 0 L 1
 20 1 1 20d8+241 2d8+11
@@ -245,7 +245,7 @@ warrior gelfling~
 the warrior gelfling~
 A gelfling warrior is here socializing.
 ~
-He is a more muscular gelfling, and has more experience with fighting the
+He is a more muscular gelfling and has more experience with fighting the
 skexies.
 ~
 65 0 0 L 1
@@ -269,7 +269,7 @@ woman gelfling~
 the beautiful gelfling~
 A beautiful gelfling woman smiles at you.
 ~
-She is quite attractive. She has a wondrous body and lovely long dark
+She is quite attractive.  She has a wondrous body and lovely long dark
 hair.
 ~
 64 0 0 A 0
@@ -287,7 +287,8 @@ porgi~
 the porgi~
 A porgi waddles around happily.
 ~
-This is a penguin type creature with extra long feet. She is really cute.
+This is a penguin type creature with extra long feet.  She is really
+cute.
 ~
 64 0 0 L 0
 2 19 19 2d5 1d4
@@ -308,7 +309,7 @@ feuq gelfling~
 Feuq the gelfling~
 Feuq the gelfling is here working on some new traps for the skexies.
 ~
-Feuq is a very popular gelfling. He makes the best traps among all the
+Feuq is a very popular gelfling.  He makes the best traps among all the
 gelfling.
 ~
 64 0 0 A 0
@@ -326,7 +327,7 @@ dasillea gelfling~
 Dasillea the gelfling~
 Dasillea the gelfling is wandering around searching for troublemakers.
 ~
-Dasillea the gelfling is a rather beautiful young woman. She is quite
+Dasillea the gelfling is a rather beautiful young woman.  She is quite
 busty in fact!
 ~
 3 0 0 A 1
@@ -344,9 +345,9 @@ F
 #2752
 thrack gelfling~
 Thrack the gelfling~
-Thrack the gelfling stands here. He smiles. Then gives you the bird!
+Thrack the gelfling stands here.  He smiles.  Then gives you the bird!
 ~
-Thrack is a really well known warrior. He also has a bit of a sense of
+Thrack is a really well known warrior.  He also has a bit of a sense of
 humor.
 ~
 64 0 0 L 0
@@ -387,14 +388,14 @@ You hear someone cheerful nearby.
 #2754
 butternut gelfling~
 Butternut the gelfling~
-Butternut the gelfling gentleman shakes your hand. He's really glad to see you.
+Butternut, the gelfling gentleman, shakes your hand.
 ~
-Butternut is very much a gentleman. Too bad you have to kill him.
+Butternut is very much a gentleman.  Too bad you have to kill him.
 ~
 64 0 0 L 0
 10 11 11 10d8+41 1d8+6
 -1 2000 5000 4
-8 8 1
+-1 -1 1
 Butternut the gelfling says, "Wow! We haven't seen one another in so
 long!".
 ~
@@ -421,8 +422,8 @@ A
 26 1
 #2737
 gelfling cloak~
-a Gelfling Cloak~
-A small handsome cloak lies trampled in the dirt
+a gelfling cloak~
+A small handsome cloak lies trampled in the dirt.
 ~
 ~
 9 64 5 0
@@ -478,8 +479,8 @@ A
 13 5
 #2742
 gelfling snow boots~
-a pair of Gelfling snow boots~
-A sturdy pair of snow boots lean upon a nearby wall
+a pair of gelfling snow boots~
+A sturdy pair of snow boots lean upon a nearby wall.
 ~
 ~
 9 0 65 8
@@ -490,7 +491,7 @@ A
 #2743
 bechemel hide~
 a bechemel hide~
-A tough hide with with midnight striping lies in a pile on the floor
+A tough hide with with midnight striping lies in a pile on the floor.
 ~
 ~
 9 0 1025 0
@@ -510,7 +511,7 @@ A pristine silver flute skips around happily!
 #2745
 feathery body armor~
 a suit of feathery body armor~
-A suit of feathery body armor has been abandoned here
+A suit of feathery body armor has been abandoned here.
 ~
 ~
 9 0 9 73
@@ -519,7 +520,7 @@ A suit of feathery body armor has been abandoned here
 #2746
 feathery trinket~
 a feathery trinket~
-a cute little feathery trinket lies beneath your feet
+A cute little feathery trinket lies beneath your feet.
 ~
 ~
 9 64 4099 0
@@ -532,10 +533,10 @@ A
 #ROOMS
 #2736
 A Huge Slide~
-  You found your way to a large slide and took the plunge down into
-the darkness.  The slide is small, barely enough for your derriere,
-it is smooth and cold.  It is made of a strong metal, and is of
-sturdy construction.  This was definitely not built by the Skexies. 
+  You found your way to a large slide and took the plunge down into the
+darkness.  The slide is small, barely large enough for your derriere, and
+is smooth and cold.  It is made of a strong metal and is of sturdy
+construction.  This was definitely not built by the skexies. 
 ~
 65 0 -1 30 2737 1 0
 D5
@@ -544,9 +545,8 @@ D5
 0 -1 2737
 S
 #2737
-On A Huge Slide~
-  You are approaching the end of the slide.  Brace yourself for
-impact! 
+On a Huge Slide~
+  You are approaching the end of the slide.  Brace yourself for impact! 
 ~
 65 0 -1 30 2738 1 0
 D5
@@ -556,15 +556,14 @@ D5
 S
 #2738
 The Bottom of the Slide~
-  THUD!  You have reached the bottom of the slide.  Your butt hurts
-a bit.  The smell of the Skexie Palace has dissipated.  You are in
-a large cavern.  You shiver with cold.  The temperature has easily
-dropped 50 degrees.  There is the sound of socializing and talking
-to the west. There are also three signs on the wall.  The first
-is labeled "Notes", the second is labeled "Traps", and the last
-is labeled "Kills".  The slide you traveled down has springs which
-caused the slide to recede back up into the ceiling.  Too bad......
-You're stuck. 
+  THUD!  You have reached the bottom of the slide.  Your butt hurts a
+bit.  The smell of the skexie palace has dissipated.  You are in a large
+cavern.  You shiver with cold, as the temperature has easily dropped 50
+degrees.  There is the sound of socializing and talking to the west.
+There are also three signs on the wall.  The first is labeled "Notes",
+the second is labeled "Traps", and the last is labeled "Kills".  The
+slide you traveled down has springs which caused it to recede back up
+into the ceiling.  Too bad... you're stuck. 
 ~
 65 0 0
 D3
@@ -574,55 +573,58 @@ D3
 E
 kills~
     The sign reads:
-                              K I L L S
 
+                              K I L L S
     I killed a Skexie Guard today! Hooray!
-                                                   Thrack
+                              Thrack
 
     I slashed a Mantern while he waited on the Balcony!
-                                                   Gilkey
+                              Gilkey
 
     I massacred a Skexie maiden in the powder room! Blood
-everywhere!
-                                                   Haag
+    everywhere!
+                              Haag
 ~
 E
 traps~
   The sign reads:
 
-                              T R A P S
+                             T R A P S
+  A new trap has been set in the Skexie Hallway. Clawed toed   opponents
+can no longer travel easily there. I laid down     some tiny spikes.  We
+can walk there freely, so it won't     effect us at all.  Kill those
+bastards!
+                          Feuq    
 
-  A new trap has been set in the Skexie Hallway. Clawed toed opponents
-can no longer travel easily there. I laid down some tiny spikes.  We
-can walk there freely, so it won't effect us at all.  Kill those
-Bastards!
-  I set a trap for Skexie children in the Maiden's Quarters. I hope we
-catch a few! Best to get them while they're young!
-  I set it up so that the Skexies'll get caught if they slide down
-the slide. No more surprises!
+  I set a trap for Skexie children in the Maiden's Quarters.   Best to
+get them while they're young!                                               
+Thrack
+
+  I set it up so that the Skexies'll get caught if they slide   down the
+slide. No more surprises!
+                          Butternut
 ~
 E
 notes~
    The sign reads:
+  
+                             N O T E S
+  Dasillea should know that I wont be coming home for dinner.
+                             Thrack
 
-                                          N O T E S
+  I learned to carve ice spikes today!
+                             Gilkey
 
-         Dasillea should know that I wont be coming home for dinner.
-                                                        Thrack
-
-                             I learned to carve ice spikes today!
-                                                        Gilkey
-
-                      It's hard to be humble when you are perfect in every way!
-                                                        Haag
+  It's hard to be humble when you are perfect in every way!                               
+Haag
 ~
 S
 #2739
 The Gelfling Meeting Room~
-  This room is large.  The walls are entirely natural.  You are in
-a damp cave environment.  There are tables and chairs everywhere.
-There is a board here with a large diagram on it.  There are exits
-in all directions. 
+  This room is large.  The walls are entirely natural.  You are in a damp
+cave environment.  There are tables and chairs everywhere.  There is a
+board here with a large diagram on it.  There are exits in all
+directions. 
 ~
 65 0 0
 D0
@@ -644,10 +646,10 @@ D3
 S
 #2740
 The Gelfling Cleric's Abode~
-  A Gelfling cleric lives in this room.  The rough cave walls are
-lined with ritualistic symbols, and other artifacts.  A mat lies in
-one corner, presumably where the cleric sleeps.  The Gelfling visit
-the cleric to seek counsel and healing. 
+  A gelfling cleric lives in this room.  The rough cave walls are lined
+with ritualistic symbols and other artifacts.  A mat lies in one corner,
+presumably where the cleric sleeps.  The gelflings visit the cleric to
+seek counsel and healing. 
 ~
 65 0 0
 D1
@@ -661,10 +663,10 @@ D3
 S
 #2741
 An Unused Gelfling Cave~
-  This room has not been cleared of stalactites or stalagmites.
-The ground is muddy and the room is especially cold.  Drawings decorate
-the small cave area.  This room seems to get little use.  A white line
-is drawn on the floor.  Beyond which you are not recommended to go. 
+  This room has not been cleared of stalactites or stalagmites.  The
+ground is muddy and the room is especially cold.  Drawings decorate the
+small cave area.  This room seems to get little use.  A white line is
+drawn on the floor, beyond which it is not recommended that you go. 
 ~
 65 0 0
 D0
@@ -684,38 +686,27 @@ D5
 ~
 0 -1 2742
 E
-drawing~
-   These drawings show a Gelfling  massacring Skexies right and left.
-   There is also a message on the wall:
-
-   Leave Mehkar alone. Do not cross the white line.
+drawing drawings~
+   These drawings show a gelfling  massacring skexies right and left.
 
 ~
 E
 white~
-   You think it would be best not to close the line. Someone might get upset.
-
+   You think it would be best not to get close to the line.  Someone
+might get upset. 
 ~
 E
 line~
-   You think it would be best not to close the line. Someone might get upset.
-
-~
-E
-drawings~
-   These drawings show a Gelfling  massacring Skexies right and left.
-   There is also a message on the wall:
-
-   Leave Mehkar alone. Do not cross  the white line.
-
+   You think it would be best not to get close to the line.  Someone
+might get upset. 
 ~
 S
 #2742
 The Mad Gelfling's Lair~
-  One mean, crazy Gelfling lives here.  There is a huge mess.
-Nothing like you have ever seen.  The walls have been sanded down.
-Straw padding lines the wall.  You have a sudden urge to throw yourself
-against the wall.  You change your mind just in time. 
+  One mean, crazy gelfling lives here.  There is a huge mess, like
+nothing you have ever seen.  The walls have been sanded down.  Straw
+padding lines the wall.  You have a sudden urge to throw yourself against
+the wall.  You change your mind just in time. 
 ~
 65 0 0
 D4
@@ -725,11 +716,11 @@ D4
 S
 #2743
 The Home of Gilkey the Gelfling~
-  This is the home of Gilkey.  Gilkey is a well known warrior among
-the Gelfling.  The cave has been decorated with an unusual rug.
-Braziers light the room to a dim level.  White silk covers the ceiling.
-Water drips from the silk cover into a large bowl.  It makes for an
-interesting waterfall of sorts. 
+  This is the home of Gilkey.  Gilkey is a well known warrior among the
+gelflings.  The cave has been decorated with an unusual rug.  Braziers
+light the room to a dim level.  White silk covers the ceiling.  Water
+drips from the silk cover into a large bowl.  It makes for an interesting
+waterfall of sorts. 
 ~
 65 0 0
 D2
@@ -739,11 +730,11 @@ D2
 S
 #2744
 The Gelfling Weapons Factory~
-  This is where all the Gelfling weapons and traps are made.
-Various projects in various stages of completion are being worked on.
-Several look quite dangerous (spikes and wires etc.  ) There are metal
-working instruments about, and a large forge with attached billows
-for crafting weapons.  The heat makes for a comfortable environment. 
+  This is where all the gelflings' weapons and traps are made.  Various
+projects in various stages of completion are being worked on.  Several
+look quite dangerous (spikes and wires etc.).  There are metal working
+instruments about, and a large forge with attached bellows for crafting
+weapons.  The heat makes for a comfortable environment. 
 ~
 65 0 0
 D0
@@ -753,10 +744,10 @@ D0
 S
 #2745
 A Gelfling Hallway~
-  To the west you see the start of various slides.  That is the
-must be the transportation system for the Gelfling.  A cave hallway
-continues to the south.  There is little or nothing of consequence
-in the nearby area. 
+  To the west you see the start of various slides.  That is the must be
+the transportation system for the Gelfling.  A cave hallway continues to
+the south, but there is little or nothing of consequence in the nearby
+area. 
 ~
 65 0 0
 D0
@@ -778,11 +769,10 @@ D3
 S
 #2746
 The Gelfling Playroom~
-  Toys of fake weapons are scattered about the room.  There are
-ugly Skexie dolls, and beautiful Gelfling warrior dolls.  There is
-an old tree stump in the room, where young Gelfling often stand and
-practicing their balancing.  The cave walls are sanded.  Straw mats
-cover the rooms floor. 
+  Toys of fake weapons are scattered about the room.  There are ugly
+skexie dolls, and beautiful gelfling warrior dolls.  There is an old tree
+stump in the room, where young gelflings often stand and practice their
+balancing.  The cave walls are sanded.  Straw mats cover the rooms floor. 
 ~
 65 0 0
 D3
@@ -792,9 +782,9 @@ D3
 S
 #2747
 The Gelfling Armory~
-  This is where all the Gelfling protective gear is made.  A huge forge
-and billows heats metal to white-hot, then the blacksmith pounds and
-shapes the armor.  A massive anvil is near the forge, as well as a
+  This is where all the gelfling protective gear is made.  A huge forge
+and bellows heats metal to white-hot, then the blacksmith pounds and
+shapes it into armor.  A massive anvil is near the forge, as well as a
 large barrel of water for cooling finished products. 
 ~
 65 0 0
@@ -805,11 +795,10 @@ D1
 S
 #2748
 The Gelfling Leather Shop~
-  This is where all the Gelfling leather gear is made.  The items
-include boots, caps, gloves, bags, and other leather products.
-The Gelfling secret is to use the cold treated hide of a
-Skexie. Unfortunately, the Gelfling do not sell their goods to
-outsiders. 
+  This is where all the gelflings' leather gear is made.  The items
+include boots, caps, gloves, bags, and other leather products.  The
+gelfling secret is to use the cold treated hide of a skexie. 
+Unfortunately, the gelflings do not sell their goods to outsiders. 
 ~
 65 0 0
 D3
@@ -819,9 +808,9 @@ D3
 S
 #2749
 A Gelfling Hallway~
-  The hallway ends here with small passages to the East and West.
-The smell of leather emanates from the East, and clanking sounds can
-be heard to the West. 
+  The hallway ends here with small passages to the east and west.  The
+smell of leather emanates from the east, and clanking sounds can be heard
+to the west. 
 ~
 65 0 0
 D0
@@ -838,11 +827,11 @@ D3
 0 -1 2747
 S
 #2750
-The Gelfling Warrior's Guild~
-  This is the meeting place for the Gelfling Warrior's.  There are
-diagrams on the wall.  There are braziers maintaining dim light in
-the cave atmosphere.  Several cases line the walls filled with weapons
-of many types. 
+The Gelfling Warriors' Guild~
+  This is the meeting place for the Gelfling Warriors.  There are
+diagrams on the wall.  There are braziers maintaining dim light in the
+cave atmosphere.  Several cases line the walls filled with weapons of
+many types. 
 ~
 65 0 0
 D0
@@ -855,21 +844,16 @@ D2
 0 -1 2739
 E
 diagram~
-These diagrams show the weak spots in the Skexie anatomy. The
-Gelfling are apparently learning the best way to kill Skexie.
-
-ed ext diagrams
-These diagrams show the weak spots in the Skexie anatomy. The Gelfling
-are apparently learning the best way to kill Skexie.
+These diagrams show the weak spots in the skexie anatomy. The gelflings
+are apparently learning the best way to kill skexies.
 ~
 S
 #2751
 A Gelfling Cave~
-  This is a huge cave.  The walls are lined with bunk beds.  This is
-the group sleeping area for the Gelfling.  There is a large pit in
-the center which harbors a fire.  The fire has burnt down to only
-the embers.  The chamber is warm by Gelfling standards....  a blazing
-40 degrees F. 
+  This is a huge cave.  The walls are lined with bunk beds.  This is the
+group sleeping area for the gelflings.  There is a large pit in the
+center in which a fire has burnt down to only embers.  The chamber is
+warm by gelfling standards...  a blazing 40 degrees F. 
 ~
 65 0 0
 D0
@@ -892,9 +876,9 @@ S
 #2752
 A Gelfling Ice Pool~
   Yikes!  You have wandered into a cold subterranean pool.  This is the
-bathing room for the Gelfling.  The pool is a wonderfully refreshing 35
-degrees F!  You feel sick as the cold water splashes against your skin.
-You scream out in pain....  No sound comes out. 
+bathing room for the gelflings.  The pool is a wonderfully refreshing 35
+degrees F!   You feel sick as the cold water splashes against your skin. 
+You scream out in pain...  no sound comes out. 
 ~
 65 0 0
 D1
@@ -904,10 +888,10 @@ D1
 S
 #2753
 The Gelfling Kitchen~
-  This room is small.  There is a hearth which warms the room to
-a refreshing 70 degrees F.  Finally, a break from the harsh cold.
-This is where food is prepared.  The Gelfling do their best to avoid
-the room when possible.  The heat is dreadful! 
+  This room is small.  There is a hearth which warms the room to a
+refreshing 70 degrees F - finally, a break from the harsh cold!  This is
+where food is prepared.  The gelfling do their best to avoid the room
+when possible.  The heat is dreadful! 
 ~
 65 0 0
 D3
@@ -917,9 +901,9 @@ D3
 S
 #2754
 The Gelfling Cold Chamber~
-  This is where the Gelfling choose to relax.  The room is a relaxing
-10 degrees.  Fans blow to cool the room.  Tables lie nearby where
-games can be played. 
+  This is where the gelflings choose to relax.  The room is a comfortable
+10 degrees.  Fans blow to cool the room.  Tables lie nearby where games
+can be played. 
 ~
 65 0 0
 D2
@@ -929,11 +913,10 @@ D2
 S
 #2755
 The Gelfling Slide System~
-  This room has slides which lead to various places in the Palace of
-the Skexies.  These slides are used by the Gelfling when preparing
-traps, and going on killing missions.  For you, it seems to be the
-only viable exit from the Gelfling Cave area.  There is a sign on
-the wall. 
+  This room has slides which lead to various places in the palace of the
+skexies.  These slides are used by the gelfling when preparing traps and
+going on killing missions.  For you, it seems to be the only viable exit
+from the gelflings' cave area.  There is a sign on the wall. 
 ~
 65 0 0
 D0
@@ -957,9 +940,8 @@ sign~
    The sign reads:
 
    The northern slide leads to the Skexie Intersection.
-   The western  slide leads to the Skexie Maiden's Quarters.
-   The down     slide leads to the Domed Skexie Chamber.
-
+   The western slide leads to the Skexie Maiden's Quarters.
+   The down slide leads to the Domed Skexie Chamber.
 ~
 S
 #LAYOUT
