@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: sedmonds $
-*  $Date: 2001/09/26 08:20:00 $
-*  $Revision: 1.239 $
+*  $Date: 2001/09/26 18:01:48 $
+*  $Revision: 1.240 $
 */
 
 #include "config.h"
@@ -3409,19 +3409,20 @@ int WeaponCheck(char_data *ch, char_data *v,
     // 10 levels they advance
     int total = 0;
     if(IS_NPC(ch) && ((total = (GET_MAX_LEVEL(ch) / 10)) > Immunity))
-       return dam;
-
+    {
     // npcs get to pretend they have magic weapons as above
     // they do half damage if they aren't magical enough (resistance)
     // double damage if they aren't magical enough (susceptability)
     // 9/26/2001
-    if(IS_NPC(ch) && (total < Resist ) )
+      if(IS_NPC(ch) && (total < Resist ) )
 	return dam/2;
-    if(IS_NPC(ch) && (total < Suscept ))
-	return dam*2;
+      if(IS_NPC(ch) && (total < Suscept ))
+        return dam*2;
+      return dam;
+    }
 
     // no weapon, obviously it's not magic
-    if(0 == wpn)
+    if(0 == wpn && Immunity  != -1 )
 	return IMMUNE_DAMAGE(dam);
 
     // if they are immune to non-magic, then the item must have
