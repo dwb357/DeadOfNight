@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/05/22 05:01:52 $
-*  $Revision: 1.3 $
+*  $Date: 1996/05/22 05:30:10 $
+*  $Revision: 1.4 $
 */
 #include "config.h"
 
@@ -322,23 +322,6 @@ void do_songs(struct char_data *ch, char *argument, int cmd)
 	print_ch(ch, "%2d  %-20.20s  %s\n\r",
 		 song->level, song->title, spell_name(song->skill));
     }
-}
-
-void do_abort(struct char_data *ch, char *arg, int cmd)
-{
-    if(!ch->timers[CRAFT_TIMER])
-    {
-	send_to_char("Yeah right...\n", ch);
-	return;
-    }
-    
-    event_cancel(ch->timers[CRAFT_TIMER], 1);
-    ch->timers[CRAFT_TIMER] = 0;
-    
-    REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
-    REMOVE_BIT(ch->mob_act, ACT_INTERRUPTIBLE);
-
-    send_to_char("OK\n", ch);
 }
 
 

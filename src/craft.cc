@@ -104,3 +104,25 @@ void start_craft(craft_event*	event,
 }
 
 
+
+void abort_craft(struct char_data* ch)
+{
+    event_cancel(ch->timers[CRAFT_TIMER], 1);
+    ch->timers[CRAFT_TIMER] = 0;
+    
+    REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
+    REMOVE_BIT(ch->mob_act, ACT_INTERRUPTIBLE);
+}
+
+void do_abort(struct char_data *ch, char *arg, int cmd)
+{
+    if(!ch->timers[CRAFT_TIMER])
+    {
+	send_to_char("Yeah right...\n", ch);
+	return;
+    }
+
+    abort_craft(ch);
+    
+    send_to_char("OK\n", ch);
+}

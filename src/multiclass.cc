@@ -1,9 +1,9 @@
 /*
 **  Levels:  int levels[8]
 *
-*  $Author: dwb $
-*  $Date: 1996/04/27 05:41:43 $
-*  $Revision: 1.8 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:34 $
+*  $Revision: 1.7 $
 */
 
 /*
@@ -50,17 +50,13 @@ int GetClassLevel(struct char_data *ch, int clss)
 
 int ClassIndex(int clss)
 {
-    if (clss & 1) return(0);
-    if (clss & 2) return(1);
-    if (clss & 4) return(2);
-    if (clss & 8) return(3);
-    if (clss & 16) return(4);
-    if (clss & 32) return(5);
-    if (clss & 64) return(6);
-    if (clss & 128) return(7);
-    if (clss & 256) return(8);
-
-    print_log("CountBits: Bad Class: %d", clss);
+    int		i;
+    
+    for(i = 0 ; i < MAX_LEVEL_IND ; ++i)
+	if(clss & (1 << i))
+	    return i;
+    
+    print_log("CountIndex: Bad Class: %d", clss);
     return -1;
 }
 
@@ -230,34 +226,11 @@ int GetTotLevel(struct char_data *ch)
 
 void StartLevels(struct char_data *ch)
 {
-
-  if (IS_SET(ch->clss, CLASS_MAGIC_USER)) {
-    advance_level(ch, MAGE_LEVEL_IND);
-  }
-  if (IS_SET(ch->clss, CLASS_CLERIC)) {
-    advance_level(ch, CLERIC_LEVEL_IND);
-  }
-  if (IS_SET(ch->clss, CLASS_WARRIOR)) {
-    advance_level(ch, WARRIOR_LEVEL_IND);
-  }
-  if (IS_SET(ch->clss, CLASS_THIEF)) {
-    advance_level(ch, THIEF_LEVEL_IND);
-  }
-  if (IS_SET(ch->clss, CLASS_PALADIN)) {
-    advance_level(ch, PALADIN_LEVEL_IND);
-  }
-  if (IS_SET(ch->clss, CLASS_DRUID)) {
-    advance_level(ch, DRUID_LEVEL_IND);
-  }
-  if (IS_SET(ch->clss, CLASS_PSI)) {
-    advance_level(ch, PSI_LEVEL_IND);
-  }
-  if (IS_SET(ch->clss, CLASS_RANGER)) {
-    advance_level(ch, RANGER_LEVEL_IND);
-  }
-  if (IS_SET(ch->clss, CLASS_SHIFTER)) {
-    advance_level(ch, SHIFTER_LEVEL_IND);
-  }
+    int i;
+    
+    for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
+	if(IS_SET(ch->clss, 1 << i))
+	    advance_level(ch, i);
 }
 
 
@@ -281,23 +254,12 @@ int BestClass(struct char_data *ch)
 
 int ParseSingleClass(struct char_data *ch)
 {
-    if(HasClass(ch, CLASS_MAGIC_USER))
-      return(0); 
-    if(HasClass(ch, CLASS_CLERIC))
-      return(1);
-    if(HasClass(ch, CLASS_WARRIOR))
-      return(2);
-    if(HasClass(ch, CLASS_THIEF))
-      return(3);
-    if(HasClass(ch, CLASS_PALADIN))
-      return(4);
-    if(HasClass(ch, CLASS_DRUID))
-      return(5);
-    if(HasClass(ch, CLASS_PSI))
-      return(6);
-    if(HasClass(ch, CLASS_RANGER))
-      return(7);
-  
+    int	i;
+    
+    for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
+	if(HasClass(ch, 1 << i))
+	    return i;
+    
     return(2); /* Default to warrior */   
 }
 
@@ -316,6 +278,7 @@ int WhichClass(char abbr)
     case 's':	clss=PSI_LEVEL_IND;	break;
     case 'r':	clss=RANGER_LEVEL_IND;	break;
     case 'h':	clss=SHIFTER_LEVEL_IND;	break;
+    case 'b':	clss=BARD_LEVEL_IND;	break;
     }
 
     return clss;

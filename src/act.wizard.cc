@@ -3,9 +3,9 @@
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/05/09 08:09:07 $
-*  $Revision: 1.78 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:27 $
+*  $Revision: 1.71 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1256,7 +1256,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		k->level[2], k->level[3], 
 		k->level[4], k->level[5],
 		k->level[6], k->level[7],
-                k->level[8], k->level[8],
+                k->level[8], k->level[9],
 		GET_ALIGNMENT(k),
                 GET_CHOSEN_ALIGNMENT(k), k->spells_to_learn);
 	append_to_string_block(&sb, buf);
@@ -3057,7 +3057,7 @@ void roll_abilities(struct char_data *ch)
     ch->abilities.intel = GET_INT(ch);
 }
 
-#define MAX_CLASS_OBJ		6
+#define MAX_CLASS_OBJ		4
 
 void equip_newbie(struct char_data* ch)
 {
@@ -3075,7 +3075,8 @@ void equip_newbie(struct char_data* ch)
 	{ NEWBIE_CLUB, NEWBIE_JACKET, 0 },			// druid
 	{ NEWBIE_DAGGER, 0 },					// psi
 	{ NEWBIE_L_SWORD, NEWBIE_JACKET, NEWBIE_SHIELD, 0 },	// ranger
-	{ NEWBIE_S_SWORD, 0 }					// shifter
+	{ NEWBIE_S_SWORD, 0 },					// shifter
+	{ NEWBIE_L_SWORD, NEWBIE_JACKET, NEWBIE_SHIELD, 0 }	// bard
     };
     int*		ptr;
     struct obj_data*	obj;

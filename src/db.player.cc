@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1996/05/19 05:06:25 $
-*  $Revision: 1.42 $
+*  $Author: egreen $
+*  $Date: 1996/05/22 05:34:32 $
+*  $Revision: 1.43 $
  */
 
 
@@ -1539,7 +1539,8 @@ void advance_level(struct char_data *ch, int clss)
 	    }
 	    break;
     
-	case THIEF_LEVEL_IND : 
+	case THIEF_LEVEL_IND:
+	case BARD_LEVEL_IND:
 	    {
 		if (GET_LEVEL(ch, clss) < 25)
 		    add_hp += number(3,10);

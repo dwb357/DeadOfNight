@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/04/22 01:31:03 $
-*  $Revision: 1.82 $
+*  $Author: egreen $
+*  $Date: 1996/05/22 05:34:33 $
+*  $Revision: 1.83 $
 */
 
 #include "config.h"
@@ -50,6 +50,7 @@
 #include "periodic.h"
 #include "newsaves.h"
 #include "vnum.h"
+#include "craft.h"
 
 typedef struct
 {
@@ -495,6 +496,12 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
       act("$n stops sneaking...",TRUE,vict,0,0,TO_ROOM);
     }
 
+    if(IS_SET(ch->mob_act, ACT_INTERRUPTIBLE))
+    {
+	send_to_char("Your concentration is broken.\n\r", ch);
+	abort_craft(ch);
+    }
+	
     if (ch->fighting) {
 	print_log("Fighting %s set to fighting another.",
 		GET_NAME(ch));
