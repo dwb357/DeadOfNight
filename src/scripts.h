@@ -4,8 +4,8 @@
 *         function prototypes for scripts.c                               *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1997/06/03 00:10:12 $
-*  $Revision: 1.6 $
+*  $Date: 1997/09/30 01:34:05 $
+*  $Revision: 1.8 $
 **************************************************************************/
 
 
@@ -97,5 +97,6 @@ int script_driver(game_data *go, struct script_data *script,
 
 void assign_script_cmd_ptrs(void);
 void assign_obj_cmd_ptrs(void);
+void kill_obj_cmd_ptrs(void);
 
 extern struct trig_type_table trig_types[];

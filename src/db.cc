@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:50 $
-*  $Revision: 1.18 $
+*  $Date: 1997/10/03 03:40:16 $
+*  $Revision: 1.19 $
 ***************************************************************************/
 
 #include "config.h"
@@ -173,6 +173,8 @@ void close_world(void)
     kill_hero_list();
     log("kill command pointers");
     kill_command_pointers();
+    log("kill object command pointers");
+    kill_obj_cmd_ptrs();
     log("kill spell pointers");
     kill_spell_pointers();
     log("kill shops");
