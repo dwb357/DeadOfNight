@@ -60,8 +60,8 @@ void AddMessage(DOMDocument* doc,
 
     string		str(message);
     {
-	sstring_t::size_type	index;
-	while(sstring_t::npos != (index = str.find('\r')))
+	string::size_type	index;
+	while(string::npos != (index = str.find('\r')))
 	    str.replace(index, 1, "");
 	str.replace(0, 0, "\n");
     }
