@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: sedmonds $
-*  $Date: 2001/09/26 22:33:56 $
-*  $Revision: 1.241 $
+*  $Date: 2001/09/26 22:57:56 $
+*  $Revision: 1.242 $
 */
 
 #include "config.h"
@@ -3414,19 +3414,21 @@ int WeaponCheck(char_data *ch, char_data *v,
 	  dam = dam*2;
 	if( total < Resist )
 	  dam = dam/2;
-	if( total > Immunity )
+	if( total >= Immunity )
 	  return dam;
-	return dam;
+        return IMMUNE_DAMAGE(dam);
     }
 
     // no weapon, obviously it's not magic
-    if(0 == wpn && Immunity  != -1 )
-	return IMMUNE_DAMAGE(dam);
-    else if(0==wpn && Resist != -1 )
-	return dam/2;
-    else if(0==wpn && Suscept != -1 )
-	return dam*2;
-
+    if(0 == wpn) {
+        if(Resist > -1)
+	  dam=dam/2;
+        if(Suscept > -1)
+	  dam=dam*2;
+        if (Immunity > -1)
+	  dam=IMMUNE_DAMAGE(dam);
+        return dam;
+    }
     // if they are immune to non-magic, then the item must have
     // a MAGIC flag
     if(IS_SET(v->immune, IMM_NONMAG) &&
