@@ -1,0 +1,1425 @@
+#OBJECTS
+#20000
+rebel pond~
+the pond~
+A small pond, formed by the waterfall, is here sparkling.
+~
+~
+17 24 0 0
+24 24 0 2
+10000 0 0
+P
+Fountain
+#20001
+tree~
+the tree~
+A hole pierces the bark of the tree.
+~
+use~
+15 134217744 0 0
+10 0 0 0
+0 0 0
+E
+hole tree~
+  The hole is about the size of a clenched ogre fist and opens into a
+slightly larger area.  This must be the lucky coin holder rumors tell of. 
+The truth is it looks more like someplace a squirrel would nest.
+~
+#ROOMS
+#20000
+In the Clouds~
+  Billowing white clouds fill the sky.  Off to the east is a mystical
+waterfall, its derivation being somewhere from the very heavens above. 
+Looking down at it, the waterfall seems to continue its plummet toward
+the earth, but the cessation cannot be seen from this location.  The
+water is a pure, crystalline blue - a gift from the Gods.
+~
+0 0 8
+D5
+~
+~
+0 0 20001
+S
+#20001
+Near the Top~
+  The tree is narrower here than below, and one could almost see the top
+- if it had not been surrounded by soft, billowing white clouds.  The
+long, outstretched limbs of the tree seem to sing out a haunting melody
+every time the wind blows even a little.  There is a rope bridge here,
+leading to a wooden hut to the east.
+~
+0 0 3
+D4
+~
+~
+0 0 20000
+D5
+~
+~
+0 0 20002
+D1
+~
+~
+0 0 20013
+S
+#20002
+Middle of the Tree~
+  It sure is a long climb, and this is only the half-way mark, as stated
+by a carving in the tree's trunk, done with a small paring knife.  The
+branches below and above all look similar, and woodland animals scurry to
+and fro from one branch to the next.  The branches also block out most of
+the sunlight, making this place a small, shaded hollow.
+~
+0 0 3
+D4
+~
+~
+0 0 20001
+D5
+~
+~
+0 0 20003
+E
+carving~
+  This is the halfway point in the climb.  Don't despair, you're halfway
+there.
+~
+S
+#20003
+Before an Ancient Tree~
+  Being one of the oldest trees on Pancea, this ancient redwood tree
+stands over one hundred and ten meters.  The tree itself tells a tale of
+more than fifteen centuries.  Looking more observantly at it, a rope
+ladder can be seen hanging down nearly to the ground.  The ladder extends
+far up into the tree, its exact destination unknown.
+~
+0 0 3
+D4
+~
+~
+0 0 20002
+D3
+~
+~
+0 0 20004
+S
+#20004
+Middle of the Old Rope Bridge~
+  The boards creak with each step upon them, but a fresh, cool breeze
+rejuvenates the soul.  In the gully below runs a beautiful, snaking
+river.  As far as the eye can see, the land is covered in ancient, but
+stunningly majestic trees.  The rope bridge goes both to the east and
+west.  To the west is a beaten path while to the east lies an enormous
+redwood tree.
+~
+0 0 3
+D1
+~
+~
+0 0 20003
+D3
+~
+~
+0 0 20005
+S
+#20005
+An Old Bridge~
+  To the east lies a steep gully; to venture down in it to the other side
+and then back up would take days, so a rope bridge was built long ago to
+facilitate traveling.  The bridge looks almost as ancient as the trees
+that surround it.  To the west is a small trail leading into the forest.
+~
+0 0 3
+D1
+~
+~
+0 0 20004
+D3
+~
+~
+0 0 20006
+S
+#20006
+Path through the Forest~
+  A small beaten path leads both to the east and to the north.  The
+forest is dense, surrounding the path on both sides.  Dark green,
+beautiful ferns grow on either side of the path.  To the east there seems
+to be a clearing, while to the north only more trees can be seen.
+~
+0 0 3
+D1
+~
+~
+0 0 20005
+D0
+~
+~
+0 0 20007
+S
+#20007
+Path through the Forest~
+  The sounds of birds chirping, animals rustling about, and the insects
+buzzing surrounds this part of the forest.  Above the tree tops in the
+distance is a beautiful waterfall coming from the very heavens.  To the
+south there is only more trees, while to the west is the faint outline of
+some structure.
+~
+0 0 3
+D2
+~
+~
+0 0 20006
+D3
+~
+~
+0 0 20008
+S
+#20008
+Small Shack~
+  A small shack, crudely built, leans up against a large redwood tree.
+Inside, rock stairs lead downward into the darkness.  While looking out
+to the east there is a small, beaten path that heads into the forest.
+~
+0 8 0
+D1
+~
+~
+0 0 20007
+D5
+~
+~
+0 0 20009
+S
+#20009
+Dark Stairway~
+  The soot on the walls show that torches once hung along the western
+side of the stairway, but now nothing is here to relieve the darkness. 
+The stone steps are cold, and small cracks can be seen in them from wear. 
+The walls are also lined with stones that have been smoothed out to make
+them one solid wall.  Upwards, there is light shining from the exit,
+while downwards nothing can be seen.
+~
+0 9 0
+D5
+~
+~
+0 0 20010
+D4
+~
+~
+0 0 20008
+S
+#20010
+Bottom of the Steps~
+  To the east is a hallway, while upwards there is staircase carved from
+rock leading toward the surface. To the south lies the chambers where
+Paladins once practiced their skills.  Though this is underground, the
+air is still filled with the smell of trees and nature.
+~
+0 9 0
+D4
+~
+~
+0 0 20009
+D1
+~
+~
+0 0 20011
+D2
+~
+~
+0 0 20055
+S
+#20011
+Hallway~
+  The stone hallway runs both to the east and to the west.  To the south
+is a short hallway leading to the Thieves' Den.  A small shrine sits
+against the wall here.
+~
+0 9 0
+D3
+~
+~
+0 0 20010
+D1
+~
+~
+0 0 20016
+D2
+~
+~
+0 0 20054
+E
+shrine~
+  This shrine of the Lion was made by the Rebels and dedicated to all the
+Gods of the Light.
+~
+S
+#20012
+Hallway~
+  The stone hallway leads to the north, south, and west from here.  To
+the west is a long stone hallway, while to the south is a shop of some
+sort.  To the north, a glimmer of water can be seen.  A small shrine sits
+against the northern wall.
+~
+0 9 0
+D3
+~
+~
+0 0 20017
+D1
+~
+~
+0 0 20022
+D2
+~
+~
+0 0 20021
+D0
+~
+~
+0 0 20019
+E
+shrine~
+  This shrine of the Leopard was designed by the Rebels and dedicated to
+all those who are pure of heart.
+~
+S
+#20013
+A Wooden Hut in the Trees~
+  This is a rather large tree house, built using sticks bound together by
+the careful craftsmanship of rangers.  There are a few windows, making
+the hut cool and breezy within.  Off to one side of the room it is
+obvious that many sleeping pallets once lay on the floor. There is a
+small exit to the east leading to a rope bridge.  Another bridge to the
+south connects directly to a small hut.
+~
+0 65544 0
+D3
+~
+~
+0 0 20001
+D1
+~
+~
+0 0 20014
+D2
+~
+~
+0 0 20051
+S
+#20014
+Bridge Intersection~
+  The bridge now intersects in all four directions.  To the west is the
+main resting chambers of the Rebels.  To north lies the resting chamber
+of the Bearer of the Wolf's Crest, while to the south lies the resting
+chamber of the Bearer of the Leopard's Crest.  To the east is the Bearer
+of the Lion's Crest's chambers.
+~
+0 0 3
+D3
+~
+~
+0 0 20013
+D1
+~
+~
+0 0 20015
+D0
+~
+~
+0 0 20034
+D2
+~
+~
+0 0 20035
+S
+#20015
+The Chamber of the Bearer of the Lion's Crest~
+  The barren room is dominated by a large window in the eastern wall. 
+The wooden floor shows slightly less wear in some areas.  Obviously there
+was once a bed and other furnishings here.  The sunbleached walls show
+darker patches where once perhaps were hung pictures and maps.
+~
+0 8 0
+D3
+~
+~
+0 0 20014
+S
+#20016
+Hallway~
+  The stone hallway runs both to the east and to the west.  To the south
+is a small hallway.  A small shrine sits against the wall here.
+~
+0 9 0
+D3
+~
+~
+0 0 20011
+D1
+~
+~
+0 0 20017
+D2
+~
+~
+0 0 20053
+E
+shrine~
+  This shrine of the Lioness was designed by the Rebels and dedicated to
+all the Goddesses of the Light.
+~
+S
+#20017
+Hallway~
+  The stone hallway runs to the east and west, and also a short hallway
+to the south. A small shrine sits against the wall here.
+~
+0 9 0
+D3
+~
+~
+0 0 20016
+D1
+~
+~
+0 0 20012
+D2
+~
+~
+0 0 20052
+E
+shrine~
+  This shrine of the Wolf was designed by the Rebels and dedicated to all
+the past warriors of the Rebels.
+~
+S
+#20018
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D0
+
+~
+~
+0 0 20049
+D1
+
+~
+~
+0 0 20049
+D2
+
+~
+~
+0 0 20049
+D3
+
+~
+~
+0 0 20050
+S
+#20019
+End of the Waterfall~
+  The mystical waterfall that fell from the heavens finally makes its
+destination here, forming a small pond.  The water looks very refreshing. 
+The room is filled with enchanting sounds from the waterfall.  The stone
+hallway goes off to the south and east from here.
+~
+0 0 0
+D1
+~
+~
+0 0 20029
+D2
+~
+~
+0 0 20012
+E
+pond~
+  This pond was naturally carved into the earth here; pebbles outline its
+edges.
+~
+S
+#20020
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D1
+~
+~
+0 0 20028
+D0
+
+~
+~
+0 0 20026
+D3
+
+~
+~
+0 0 20028
+D2
+
+~
+~
+0 0 20040
+S
+#20021
+Underground Shop~
+  This shop was built by the Rebels.  The shelves now lie empty and
+already a musty smell is making itself evident.  To the north is the
+hallway while to the east is a short hallway.
+~
+0 9 0
+D0
+~
+~
+0 0 20012
+D1
+~
+~
+0 0 20027
+S
+#20022
+Middle of the Underground Fortress~
+  A small hole is carved into the ceiling, allowing the sunlight or the
+rain to cascade down upon a bare spot upon the floor.  Obviously
+something of importance once stood here.
+~
+0 0 0
+D3
+~
+~
+0 0 20012
+D1
+~
+~
+0 0 20023
+S
+#20023
+Hallway~
+  To the east is a door carved into the side of the rock.  To the south
+and north are fairly large rooms.
+~
+0 9 0
+D3
+~
+~
+0 0 20022
+D2
+~
+~
+0 0 20027
+D0
+~
+~
+0 0 20029
+D1
+
+~
+~
+3 0 20024
+S
+#20024
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 8 7 20 1
+D3
+
+~
+~
+0 0 20028
+D2
+~
+~
+0 0 20032
+D0
+~
+~
+0 0 20033
+D1
+
+~
+~
+0 0 20041
+D5
+
+~
+~
+11 0 20056
+S
+#20025
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D0
+~
+~
+0 0 20030
+D2
+~
+~
+0 0 20031
+D1
+~
+~
+0 0 20028
+D3
+
+~
+~
+0 0 20028
+S
+#20026
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D3
+
+~
+~
+0 0 20028
+D2
+
+~
+~
+0 0 20025
+D1
+
+~
+~
+0 0 20031
+D0
+
+~
+~
+0 0 20018
+S
+#20027
+Archery Room~
+  Many tanned hides filled with straw are lined up against the back wall.
+Each hide has differently colored circles upon them, and the colors look
+as though they have been applied using plants from the woods.  To the
+west is a shop, while to the north is a long stone hallway.
+~
+0 9 0
+D3
+~
+~
+0 0 20021
+D0
+~
+~
+0 0 20023
+S
+#20028
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D3
+
+~
+~
+0 0 20020
+D1
+
+~
+~
+0 0 2133
+S
+#20029
+Recreational Room~
+  This is a large room.  The floor has been covered with dirt, packed
+down softly by dances held in the room's center.  Small wooden tables are
+strewn about the edges of the room. There is an exit to the south and
+west.
+~
+0 9 0
+D2
+~
+~
+0 0 20023
+D3
+~
+~
+0 0 20019
+E
+torch~
+  This torch burns very slowly giving off a beautiful glow that does not
+illuminate the room sufficiently to aide with seeing.
+~
+E
+table~
+  This old table is made out of oak tree.  Several small words and
+symbols have been carved into it, giving the table a ragged look.
+~
+S
+#20030
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D1
+~
+~
+0 0 20026
+D2
+
+~
+~
+0 0 20045
+D0
+
+~
+~
+0 0 20026
+D3
+
+~
+~
+0 0 20041
+S
+#20031
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D0
+~
+~
+0 0 20025
+D3
+
+~
+~
+0 0 20032
+D1
+~
+~
+0 0 20028
+D2
+~
+~
+0 0 20026
+S
+#20032
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D1
+
+~
+~
+0 0 20028
+D0
+
+~
+~
+0 0 20028
+D2
+~
+~
+0 0 20036
+D3
+
+~
+~
+0 0 20037
+S
+#20033
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D1
+~
+~
+0 0 20030
+D0
+
+~
+~
+0 0 20020
+D2
+
+~
+~
+0 0 20031
+D3
+
+~
+~
+0 0 20031
+S
+#20034
+The Chambers of the Bearer of the Wolf's Crest~
+  A large wooden bed with the tanned hide of a wolf lying upon it sits
+near the northeast corner, below a small window.  The walls of bamboo are
+adorned with many hides and sacred symbols.  Chests for personal
+belongings sit near the northern wall.  The only exit is to the south,
+where a rope bridge can be seen.
+~
+0 8 0
+D2
+~
+~
+0 0 20014
+S
+#20035
+The Chambers of the Bearer of the Leopard's Crest~
+  A large wooden bed with the tanned hide of a leopard lying upon it
+sits near the northeast corner, below a small window.  The walls of
+bamboo are adorned with many hides and sacred symbols.  Chests for
+personal belongings sit near the southern wall.  The only exit is to the
+north, where a rope bridge can be seen.
+~
+0 8 0
+D0
+~
+~
+0 0 20014
+S
+#20036
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D0
+~
+~
+0 0 20032
+D1
+~
+~
+0 0 20028
+D2
+
+~
+~
+0 0 20028
+D3
+
+~
+~
+0 0 20028
+S
+#20037
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D0
+
+~
+~
+0 0 20038
+D2
+
+~
+~
+0 0 20038
+D1
+
+~
+~
+0 0 20038
+D3
+
+~
+~
+0 0 20038
+S
+#20038
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D0
+
+~
+~
+0 0 20049
+D1
+
+~
+~
+0 0 20049
+D3
+
+~
+~
+0 0 20049
+D2
+
+~
+~
+0 0 20049
+S
+#20039
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D0
+
+~
+~
+0 0 20038
+D1
+
+~
+~
+0 0 20038
+D2
+
+~
+~
+0 0 20042
+D3
+
+~
+~
+0 0 20038
+S
+#20040
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D0
+
+~
+~
+0 0 20020
+D1
+
+~
+~
+0 0 20020
+D2
+
+~
+~
+0 0 20028
+D3
+
+~
+~
+0 0 20020
+S
+#20041
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D0
+
+~
+~
+0 0 20039
+D1
+
+~
+~
+0 0 20039
+D3
+
+~
+~
+0 0 20039
+D2
+
+~
+~
+0 0 20039
+S
+#20042
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D0
+
+~
+~
+0 0 20041
+D2
+
+~
+~
+0 0 20041
+D1
+
+~
+~
+0 0 20050
+D3
+
+~
+~
+0 0 20041
+S
+#20043
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D0
+
+~
+~
+0 0 20049
+D1
+
+~
+~
+0 0 20049
+D2
+
+~
+~
+0 0 20049
+D3
+
+~
+~
+0 0 20049
+S
+#20044
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D1
+~
+~
+0 0 20045
+D0
+~
+~
+0 0 20048
+D3
+
+~
+~
+0 0 20040
+D2
+
+~
+~
+0 0 20040
+S
+#20045
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D0
+
+~
+~
+0 0 20028
+D3
+~
+~
+0 0 20044
+D1
+~
+~
+0 0 20046
+D2
+
+~
+~
+0 0 20040
+S
+#20046
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D3
+
+~
+~
+0 0 20040
+D0
+
+~
+~
+0 0 20040
+D1
+
+~
+~
+0 0 20040
+D2
+
+~
+~
+0 0 20040
+S
+#20047
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D1
+
+~
+~
+0 0 20024
+D0
+
+~
+~
+0 0 20028
+D2
+
+~
+~
+0 0 20050
+D3
+
+~
+~
+0 0 20040
+S
+#20048
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D2
+
+~
+~
+0 0 20049
+D3
+~
+~
+0 0 20047
+D0
+
+~
+~
+0 0 20050
+D1
+
+~
+~
+0 0 20049
+S
+#20049
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.
+~
+0 9 7 20 1
+D0
+
+~
+~
+0 0 20040
+D1
+
+~
+~
+0 0 20040
+D3
+
+~
+~
+0 0 20040
+D2
+
+~
+~
+0 0 20040
+S
+#20050
+An Underground Catacomb of Rivers~
+  This river seems to lead every which way, all directions leading to
+similar looking places - the same as this place.  The walls are a light
+brown, and the water is crystal clear.  There is a small crack in the
+ceiling.
+~
+0 9 0
+D0
+
+~
+~
+0 0 20050
+D1
+
+~
+~
+0 0 20050
+D3
+
+~
+~
+0 0 20050
+D2
+
+~
+~
+0 0 20050
+E
+crack ceiling~
+  The crack seems to lead nowhere except beneath the forest floor above. 
+A small trickle of dirt spills out as you watch.
+~
+S
+#20051
+A Small Hut~
+  This is a small hut, but nonetheless, it was built around a large,
+rather exotic looking tree.  It is rumored that if you place your coins
+within the tree, good fortune will come your way.  A large scroll made of
+birch bark is pinned to the southern wall.  The wall is made out of
+golden colored shoots of bamboo.  The only exit a small rope bridge to
+the north.
+~
+0 9 0
+D0
+~
+~
+0 0 20013
+E
+scroll~
+  There is a message posted upon it.
+~
+E
+message~
+  To those who now roam these halls.  If you wish to make a home here
+feel free, the Rebels shall not return.
+  -Tahir, last leader of the Rebels.
+~
+S
+#20052
+Warrior Battleground Arena~
+  Once great warriors used to test their skills here.  The floor is still
+stained with the blood of many fierce battles.  There is a feeling of
+magic in the air, as if this room had special spells woven within its
+walls.  The only exit from this room is a short hallway to the north.
+~
+0 196617 0
+D0
+~
+~
+0 0 20017
+S
+#20053
+Bard's Song~
+  This room was crafted carefully for the bards to sing and write their
+songs.  A few desks line the walls but nothing more remains.
+~
+0 9 0
+D0
+~
+~
+0 0 20016
+E
+desk desks~
+  These desks are built into the walls themselves.  Very fine
+craftsmanship indeed, too bad it is going to waste.
+~
+S
+#20054
+Thieves' Den~
+  This room has targets lined up against the back wall for dagger
+throwing.
+~
+0 9 0
+D0
+~
+~
+0 0 20011
+S
+#20055
+Paladins' Chamber~
+  A shield, with two swords crossed below it, hangs on the southern wall. 
+The only exit from this room is a short hallway to the north.
+~
+0 262153 0
+D0
+~
+~
+0 0 20010
+E
+shield~
+  This shield is a radiant silver, bearing the Lion's crest upon it.  It
+is anchored solidly to the wall, perhaps by magic.
+~
+E
+sword swords~
+  These two swords cross each other below the shield.  On the hilt of one
+blade there is the crest of the Leopard, while the other bears the crest
+of the Wolf.
+~
+S
+#20056
+Underwater~
+  The tunnel suddenly drops here, putting you below water.  Upwards
+returns you to where you came, while the other four directions are
+unknown.
+~
+0 9 9 0 0
+D4
+
+~
+~
+1 0 20023
+D5
+
+~
+~
+0 0 20032
+D0
+
+~
+~
+0 0 20032
+D2
+
+~
+~
+0 0 20032
+D1
+
+~
+~
+0 0 20032
+D3
+
+~
+~
+0 0 20032
+S
+#LAYOUT
+20000 1 100 750 150 800
+20001 1 230 699 278 750
+20002 1 377 649 427 699
+20003 1 505 598 555 648
+20004 1 502 456 552 506
+20005 1 501 322 551 372
+20006 1 473 227 523 277
+20007 1 337 226 387 276
+20008 1 337 100 387 150
+20009 1 458 106 508 156
+20010 1 593 115 643 165
+20011 1 593 247 643 297
+20012 1 593 773 643 823
+20013 1 229 793 279 843
+20014 1 243 880 293 930
+20015 1 223 963 273 1013
+20016 1 593 411 643 461
+20017 1 592 574 642 624
+20018 1 274 1455 324 1505
+20019 1 377 773 427 823
+20020 1 591 1319 641 1369
+20021 1 775 773 825 823
+20022 1 593 869 643 919
+20023 1 593 956 643 1006
+20024 1 593 1046 643 1096
+20025 1 586 1176 636 1226
+20026 1 482 1319 532 1369
+20027 1 775 956 825 1006
+20028 1 589 1456 639 1506
+20029 1 377 956 427 1006
+20030 1 482 1175 532 1225
+20031 1 690 1176 743 1226
+20032 1 691 1046 741 1096
+20033 1 482 1046 532 1096
+20034 1 155 880 205 930
+20035 1 322 880 372 930
+20036 1 809 1046 859 1096
+20037 1 811 1175 861 1225
+20038 1 700 1315 750 1365
+20039 1 699 1452 749 1502
+20040 1 480 1456 530 1506
+20041 1 815 1314 865 1364
+20042 1 815 1454 865 1504
+20043 1 372 1045 422 1095
+20044 1 368 1172 418 1222
+20045 1 368 1312 418 1362
+20046 1 368 1459 418 1509
+20047 1 272 1043 322 1093
+20048 1 270 1172 320 1222
+20049 1 272 1306 322 1356
+20050 1 168 1456 218 1506
+20051 1 304 793 354 843
+20052 1 762 574 812 624
+20053 1 765 411 815 461
+20054 1 764 247 814 297
+20055 1 767 115 817 165
+20056 1 679 878 729 928
+~
+#ZONE
+#20000
+Abandoned Rebel's Hall~
+20099 30 2
+* AUTHOR: Alexis Sedai  -  rachelschoen@hotmail.com
+X 0     20000     20019          remove fountain
+O 0     20000     99     20019    fountain
+X 0     20001     20051          remove hole
+O 0     20001     20     20051    load hole
+D 0     20024     5     1    door down
+D 0     20056     4     1    door up
+S

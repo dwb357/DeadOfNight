@@ -54,18 +54,7 @@
 		eject="5"
 		entry="25"
 	/>
-	<guild
-		number="11"
-		name="The Rebels"
-		master="Tahir"
-		sponsor="Smith"
-		max="6"
-		enlist="4"
-		level="4"
-		eject="5"
-		entry="40"
-		abbrev="Reb"
-	/>
+<!-- 11 was The Rebels -->
 	<guild
 		number="12"
 		name="Order of Magic"

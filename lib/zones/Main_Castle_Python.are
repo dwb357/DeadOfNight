@@ -226,51 +226,63 @@ A
 57 1
 A
 57 29
+L
+1
 #3651
-breast plate~
-a breast plate~
-A breast plate is lying on the ground.
+plate breastplate~
+a breastplate~
+A breastplate is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 7 7 0 0
 32 2000 250
+L
+1
 #3652
 gauntlets plate~
 a pair of plate gauntlets~
 A pair of plate gauntlets is lying on the ground.
 ~
 ~
-9 0 129 73
+9 0 129 585
 7 7 0 0
 8 500 70
+L
+1
 #3653
 steel helm~
 a steel helm~
 A steel helm is lying here on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 7 7 0 0
 8 500 70
+L
+1
 #3654
 plate leggings~
 a pair of plate leggings~
 A pair of plate leggings are lying here on the ground.
 ~
 ~
-9 0 33 73
+9 0 33 585
 7 7 0 0
 8 500 70
+L
+1
 #3655
 sleeves plate~
 a pair of plate sleeves~
 a pair of plate sleeves are lying here.
 ~
 ~
-9 0 257 73
+9 0 257 585
 7 7 0 0
 8 500 70
+L
+1
 #3656
 mushroom~
 a mushroom~
@@ -280,6 +292,8 @@ A small mushroom grows nearby.
 19 0 1 0
 6 0 0 0
 1 10 10
+L
+1
 #ROOMS
 #3650
 Throne Room~
@@ -518,7 +532,7 @@ than to stand too close to the ale.
 S
 #3659
 Dungeon Entrance~
-  This room is dark, dank, and small.  A small note is taped to the wall.
+  This room is dark, dank and small.  A small note is taped to the wall.
 ~
 59 8 0
 D3
@@ -527,10 +541,14 @@ it would be safer to stand on the other side of the door.
 ~
 ominous iron door~
 1 -1 3658
+D5
+
+~
+~
+0 0 9950
 E
-note sign~
-The note reads:
-The dungeon is still under construction.  Sorry.
+note~
+  The dungeon is no longer under construction.  Sorry.
 ~
 S
 #3660

@@ -1,0 +1,1620 @@
+#MOBILES
+#9950
+abuse man~
+an abusive man~
+A man in a rumpled suit stands here glaring.
+~
+His suit is rumpled and a bit of drool runs down his chin as he reels off
+insult after insult, or tries to at any rate.  I think he's so determined
+to abuse you perfectly that he can't think up any adequate insults.
+~
+2 33554432 0 A 2
+25 -4 -4 25d8+396 3d8+12
+0 0
+7 7 1
+S
+
+~
+F
+
+~
+#9951
+assault man~
+a violent man~
+A friendly looking man who is attempting to kill you is here.
+~
+He smiles, says "Here for assault are you?", and attacks.
+~
+514 0 0 A 1
+20 1 1 20d8+241 2d8+11
+0 0
+7 7 1
+S
+
+~
+F
+
+~
+#9952
+shopkeeper~
+the shopkeeper~
+The shopkeeper stands here ready to wait on you.
+~
+He looks like amazingly like the cheeser.  They must be brothers.
+~
+2 0 0 A 0
+10 11 11 10d8+41 1d8+6
+0 0
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#9953
+slug~
+a slug~
+A yellow slug oozes here.
+~
+It is a large banana slug.
+~
+64 0 0 A 0
+1 20 20 1d4 1d3
+-1 0 0 9
+7 7 0
+S
+
+~
+F
+
+~
+#9954
+black knight warrior~
+the black knight~
+A fearsome looking warrior stands here.
+~
+Awe inspiring in his black armor and wielding a huge sword the black
+knight looks at you and declares 'None shall pass!'
+~
+2 512 0 A 2
+25 -4 -4 25d8+396 3d8+12
+0 0
+7 7 1
+P
+generic_warrior
+P
+blocker all east
+S
+
+~
+F
+
+~
+#9955
+pummeling~
+a nasty pummeling~
+A pummeling is here.
+~
+ The pummeling rocks back and forth, shuffling its... well whatever it is
+that pummelings stand or rest on.  Boy is it nasty looking too - all oozy
+and such.
+~
+6 786432 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 1000 0 39
+7 7 3 0 267264 0
+P
+fido
+S
+
+~
+F
+
+~
+#9956
+candy shop keeper~
+the candy shop keeper~
+The candy shop keeper stands here ready to wait on you.
+~
+He looks like amazingly like the cheeser.  They must be brothers.
+~
+2 0 0 A 0
+10 11 11 10d8+41 1d8+6
+0 0
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#9957
+dennis moore brigand~
+a flashy brigand~
+A flashy brigand stands here demanding lupines.
+~
+Ooooooh!  He's a fancy boy all right.  All dressed up in flashy brigand
+clothes.
+~
+2 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+0 0
+7 7 1
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#9958
+gang member~
+a gang member~
+A gang member stands here trying to look tough.
+~
+He looks like he might be pretty tough, then again it might all be for
+show.
+~
+96 0 -200 A 1
+15 6 6 15d8+123 2d8+6
+500 0
+7 7 1
+S
+
+~
+F
+
+~
+#9959
+barkeep bartender~
+the barkeep~
+A barkeep stands here looking nervous.
+~
+He's a fellow who obviously spends a lot of time in dark dingy bars.
+~
+2 0 0 A 1
+20 1 1 20d8+241 2d8+11
+0 0
+7 7 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#9960
+doug~
+Doug~
+Doug Pirranah stands here looking mean.
+~
+He looks like the kind of thug who would happily nail your head to the
+floor then wish you a pleasant day.
+~
+2 786436 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
+5000 0
+7 7 1
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#9961
+dinsdale~
+Dinsdale~
+Dinsdale Pirranah stands here looking mean.
+~
+He looks like the kind of thug who would happily torture you with sarcasm
+and irony then wish you a pleasant day.
+~
+2 786436 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
+5000 0
+7 7 1
+P
+generic_psi
+S
+
+~
+F
+
+~
+#9962
+lady gardener woman~
+a dirty lady~
+A dirty lady looks like she's just come from a gardening session.
+~
+Covered with dirt, grass stains and plant bits, she looks like she's been
+gardening.
+~
+208 262144 0 A 1
+15 6 6 15d8+123 2d8+6
+500 0
+7 7 2
+S
+
+~
+F
+
+~
+#9963
+sheep~
+a sheep~
+A sheep flaps its front legs as though trying to fly.
+~
+The sheep squats on its hind legs as though it were a bird perching.
+~
+130 0 0 A 0
+5 16 16 1d4 1d8+1
+-1 0 0 14
+7 7 5 18 0 0
+S
+
+~
+F
+
+~
+#9964
+pet shop keeper~
+a shop keeper~
+The shop keeper stands here ready to wait on you.
+~
+He looks like amazingly like the cheeser.  They must be brothers.
+~
+2 0 0 A 0
+10 11 11 10d8+41 1d8+6
+0 0
+7 7 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#9950
+parrot~
+parrot in a cage~
+Here is a parrot in a cage.
+~
+use~
+8 20 0 0
+0 0 0 0
+1 5000 1000
+E
+cage~
+  This is a cheap cage, in fact it doesn't even have a door.  Well, at
+least you have your parrot now.
+~
+E
+parrot~
+  He doesn't seem to be too lively.  It also seems like he's got
+something wrong with his feet.
+~
+E
+feet~
+  Good grief!  The parrots feet are nailed to the perch.  It's a stuffed
+parrot.
+~
+L
+1
+#9951
+truncheon~
+truncheon~
+A black rubber club lies here.
+~
+use~
+5 128 8193 0
+0 2 10 7
+5 10 10
+A
+4 -2
+E
+truncheon rubber club~
+  It's a black rubber club.  What did you expect?  Oh, I suppose you
+wanted fancy inscriptions and all sorts of doodads and nifty stuff.  Well
+forget it!  You get a plain rubber club.
+~
+L
+10
+#9952
+safe key~
+safe key~
+The key to the pet shop safe lies here.
+~
+use~
+18 7 16385 0
+0 0 0 0
+0 0 -1
+L
+1
+#9953
+treasure~
+treasure~
+Thousands of coins lie here.
+~
+use~
+20 0 0 0
+0 0 0 0
+0 0 0
+L
+1
+#9954
+a huge sword~
+huge sword~
+A huge sword lies here.  Shame on it for lying.
+~
+use~
+5 4 8193 33555051
+0 3 8 3
+50 5000 5000
+A
+18 2
+A
+1 1
+L
+25
+#9955
+herring fish~
+herring~
+A very pointy fish lies here.
+~
+use~
+5 33554448 24577 35651988
+0 4 5 11
+5 10000 10000
+A
+2 2
+A
+40 3
+E
+herring fish~
+  It is a very pointy and sharp fish.  If you were determined enough you
+could probably cut down a tree with it.
+~
+L
+25
+#9956
+whizzo assortment box~
+a candy box~
+A fancy candy box lies here proclaiming Whizzo Quality Assortment.
+~
+use~
+15 65552 16385 0
+6 5 0 0
+0 1000 100
+L
+1
+#9957
+rams bladder cup candy~
+a piece of ram's bladder candy~
+A lovely swirly chocolate-coated candy of some sort lies here.
+~
+use~
+19 16 1 0
+1 0 0 0
+0 10 10
+E
+rams bladder cup candy~
+  It has a little squiggly design on the top which may or may not mean
+something.  It has also been lovingly garnished with something that
+resembles lark's vomit.
+~
+L
+1
+#9958
+spring surprise candy~
+a piece of spring surprise candy~
+A lovely swirly chocolate-coated candy of some sort lies here.
+~
+use~
+19 4 1 0
+1 0 0 1
+0 10 10
+E
+spring surprise candy~
+  It has a little squiggly design on the top which may or may not mean
+something.
+~
+L
+1
+#9959
+cherry fondue candy~
+a piece of cherry fondue candy~
+A lovely swirly chocolate-coated candy of some sort lies here.
+~
+use~
+19 0 1 0
+1 0 0 0
+0 10 10
+E
+cherry fondue candy~
+  It has a little squiggly design on the top which may or may not mean
+something.
+~
+L
+1
+#9960
+crunchy frog candy~
+a piece of crunchy frog candy~
+A lovely swirly chocolate coated candy of some sort lies here.
+~
+use~
+19 0 1 0
+1 0 0 0
+0 10 10
+E
+crunchy frog candy~
+  It has a little squiggly design on the top which may or may not mean
+something.
+~
+L
+1
+#9961
+black leather jacket~
+a black leather jacket~
+A black leather jacket lies here just waiting for a hoodlum to wear it.
+~
+use~
+9 16 9 0
+10 10 0 0
+10 500 500
+A
+3 -3
+E
+jacket black leather~
+  There is stitching across the back that spells out "THE GANG"
+~
+L
+10
+#9962
+chair~
+a chair~
+A chair is here waiting for somebody to sit down.
+~
+use~
+5 536870928 8193 0
+0 4 7 4
+20 50 50
+A
+40 3
+E
+chair~
+  This chair is made of heavy oak and would probably make a nice bludgeon
+in a pinch.
+~
+L
+20
+#9963
+table~
+a marble table~
+A marble topped table sits here very properly.
+~
+use~
+5 536870984 8193 0
+0 8 10 6
+50 1000 1000
+A
+46 -1
+E
+marble table~
+  This table looks very sturdy, and has a lovely inlaid marble top.
+~
+L
+30
+#9964
+flag pole~
+a flag on a pole~
+A flag bearing the number 18 waves on a pole.
+~
+use~
+12 0 16385 0
+0 0 0 0
+0 100 100
+E
+flag pole~
+  This looks like a marker flag of some sort.
+~
+L
+1
+#9965
+ball dimpled~
+a dimpled ball~
+A white dimpled ball lies here.
+~
+use~
+5 67108864 32769 0
+0 4 2 7
+1 100 100
+E
+ball dimpled~
+  This ball is hard and white and probably about 4cm in diameter.  It is
+covered with little dimples.
+~
+L
+1
+#9966
+hole~
+a small hole~
+There is a small hole in the ground here.
+~
+use~
+15 4 0 0
+1 0 0 0
+0 0 0
+L
+1
+#9967
+flag pole~
+a flag on a pole~
+A flag bearing the number 1 waves on a pole.
+~
+use~
+12 0 16385 0
+0 0 0 0
+0 0 0
+E
+flag pole~
+  This looks like a marker flag of some sort.
+~
+L
+1
+#9968
+lupines flowers~
+a bunch of lupines~
+A festive bunch of lupines lies here.
+~
+use~
+19 16 24577 0
+10 0 0 0
+1 10 10
+E
+lupines flowers~
+  A lovely and festive bunch of flowers bursting with the colors of
+white, rose, yellow, and blue.
+~
+L
+1
+#9969
+shrubbery~
+a shrubbery~
+A lovely shrubbery sits here.
+~
+use~
+15 16 1 0
+10 0 0 0
+20 20 20
+E
+shrubbery~
+  It's a lovely shrubbery, nice and green.  It's neither too large nor
+too small.  If placed with others in a garden properly it would most
+likely produce a wonderful cascading effect.
+~
+L
+1
+#9970
+strange berry~
+a strange berry~
+A strange looking berry lies here.  Most likely it's poisonous.
+~
+use~
+19 16 1 0
+20 0 0 0
+0 0 0
+A
+31 59
+A
+31 4
+A
+31 42
+A
+31 103
+E
+strange berry~
+  This wierd sparkling, flowing, pulsing berry makes the legendary astral
+berry look like an ordinary snack.  Eat it at your own risk.
+~
+L
+20
+#9971
+dangerous gate~
+a dangerous gate~
+A gate stands here leading to somewhere dangerous.
+~
+use~
+11 0 0 0
+0 0 0 0
+0 0 -1
+P
+range_gate -in 9963-9965
+L
+1
+#ROOMS
+#9950
+Dungeon Antechamber~
+  You stand in a cramped, wet, slimy, fetid, cold, dank, depressing,
+suppressing, impressing, pressing your clothes with a hot iron...
+  WE APOLOGIZE, THE PERSON RESPONSIBLE FOR THE DESCRIPTION HAS JUST BEEN
+SACKED.  WE NOW RETURN TO THE  REAL DESCRIPTION.
+  In the floor of the room there is a hole and a wooden ladder leading
+downward.  Above you is the blessed sanctuary of the merely fetid dungeon
+entrance.
+~
+0 8 0
+D5
+~
+~
+0 0 9951
+D4
+
+~
+~
+0 0 3659
+S
+#9951
+Bottom of the Ladder~
+  The corridor down here is even more miserable and dank and dark and...
+well, it's worse than the room above, that's for sure.  There seem to be
+cells to the east.
+~
+0 8 0
+D4
+~
+~
+0 0 9950
+D1
+~
+~
+0 0 9952
+S
+#9952
+Dungeon Corridor~
+  It is a dungeon corridor, apparently, but something doesn't seem to be
+quite right.  Maybe it's the walls.  There are cells or something to the
+east and the bottom of the ladder is to the west.
+~
+0 8 0
+D3
+~
+~
+0 0 9951
+D1
+~
+~
+0 0 9953
+E
+wall walls~
+  Wait a minute!  These aren't real walls, not real stone walls at any
+rate.  It's just painted onto the plasterboard.  What is plasterboard
+anyway?
+~
+S
+#9953
+A Well-Lit Hallway~
+  This appears to be a very well lit dungeon indeed.  There are flat
+glowing things overhead that make the whole area as bright as day.  There
+are doors to the north and south with signs above each of them.
+~
+0 8 0
+D3
+~
+~
+0 0 9952
+D1
+~
+~
+0 0 9954
+D0
+~
+~
+3 0 9955
+D2
+~
+~
+3 0 9956
+E
+sign~
+  Which sign, stupid?  The brass one to the north or the black one to the
+south?
+~
+E
+brass~
+ It's an odd little sign that reads 'ABUSE'.
+~
+E
+black~
+ It's a dark black sign with tiny white letters reading 'ASSAULT'.
+~
+E
+thing things~
+  They are flat and glowing and for some reason they remind you of the
+corporate bureaucracy.
+~
+S
+#9954
+End of the Corridor~
+  Well here you are at the end of the corridor.  Kind of a letdown, eh? 
+No parade, no welcoming committee, not even complimentary drinks.  There
+does seem to be a clear lock hovering in midair though.  How strange.
+~
+0 8 0
+D3
+~
+~
+0 0 9953
+D2
+~
+~
+3 0 9958
+D0
+~
+~
+3 0 9957
+D1
+
+~
+~
+9 0 9961
+E
+lock clear air~
+  It's an air lock of course.
+~
+S
+#9955
+Abuse~
+  It's a well ordered, though small, room with a small desk.
+~
+0 8 0
+D2
+~
+~
+3 0 9953
+S
+#9956
+Assault~
+  It's a small room with a small desk.  It is very untidy.
+~
+0 0 0
+D0
+~
+~
+3 0 9953
+S
+#9957
+Pet Shop~
+  "What kind of blithering idiot puts a pet shop in a dungeon?  What kind
+of complete twit could believe that a subterranean cellblock would be an
+effective point of commerce?"  
+  No, you don't think this to yourself, it's what the pet shop proprietor
+asks as you enter the room.  There are all sorts of pets to be seen.
+There is a picture on the east wall which is prominently labeled with a
+sign.
+~
+0 24 0
+D2
+
+~
+~
+3 0 9954
+D1
+
+~
+~
+11 9952 9960
+E
+pets~
+  Well, there's a slug, and a parrot that is probably dead, and a slug
+and...  Well, maybe there aren't all that many pets after all.
+~
+E
+picture~
+  It's a lovely picture of two frumpy looking women watching a
+penguin which is sitting on top of some sort of glowing box.
+~
+E
+penguin~
+  The penguin seems to be in the process of exploding.  Perhaps it
+has some religious significance.
+~
+E
+sign~
+  There is not a safe behind this picture.  No way, not a chance.  You
+might as well just forget such silly thoughts and go about your
+business.
+~
+E
+box~
+  Only the front of the box appears to be glowing, really.  It
+bears the image of a man in a suit.
+~
+S
+#9958
+Pet Shoppe~
+  "What kind of blithering idiot puts a pet shop in a dungeon?  What kind
+of complete twit could believe that a subterranean cellblock would be an
+effective point of commerce?"  
+  No, you don't think this to yourself, it's what the pet shop proprietor
+asks as you enter the room.  There are all sorts of pets to be seen.
+~
+0 8 0
+D0
+
+~
+~
+3 0 9954
+E
+pet pets~
+  The shop keeper shouts at you "Stop that!  No looking without buying!"
+~
+P
+pet_shops
+S
+#9959
+Pet Shoppe Back Room~
+  Hey, the only way you could be looking in here is by scrying.  Now cut
+that out immediately or else I'll report you to the management...  Well? 
+You heard me!  Hmph!  Some people have no respect for a person's privacy.
+~
+0 1196748 0
+S
+#9960
+Pet Shop Safe~
+  This is a tiny little box but it contains a huge amount of gold.  More
+than you have ever seen in one place before.
+~
+0 4872 0 0
+D3
+~
+~
+7 9952 9957
+S
+#9961
+Anti Chamber~
+  This is definitely an anti-chamber.  Everything you consider proper in
+a chamber is sorely lacking.  Why this is nothing more than a small
+bubble in the bedrock of blandness.  It is probably far better to go back
+the way you came rather than forge onward into potential humdrum.
+  Well, actually there is actually something that breaks the monotony of
+the surroundings.  A small sign or plaque or thingy is on the eastern
+wall.
+~
+0 256 0 2
+D3
+
+~
+~
+9 0 9954
+D1
+~
+~
+0 0 9962
+E
+sign~
+  Nope, apparently it's not a sign.
+~
+E
+plaque~
+  You whip out a mirror and check your teeth carefully.  Yeah, lots of
+plaque there.
+~
+E
+thingy~
+  Warning, to go any further is to court danger.  This passage (the one
+directly beneath this thingy) leads to certain death, or at the very
+least to immediate danger and a very nasty pummeling.
+~
+S
+#9962
+Aargh!~
+  It's like some hallucinogenic trip (not that you have ever taken
+hallucinogens before eh?  *nudge nudge*) The light and colors of the room
+are changing in a blur before your eyes.  You can faintly make out a gate
+on the eastern wall but really there is no way of telling what is on the
+other side since it's a swirling chaos.  
+  Chances are you are going to die if you enter the gate.  Of course
+chances are you are going to die if you don't enter the gate.  Pancea is
+a dangerous realm.
+   If you really wanted to, you could ENTER the GATE... but turning back
+would probably be a better idea.
+~
+0 8 0
+D3
+~
+~
+0 0 9961
+S
+#9963
+Certain Death~
+  You are on a flashy soundstage (whatever that is) and bright klieg
+lights (whatever they are) shine down on you, as you find yourself
+transfixed by the lens of the camera (whatever those are).
+~
+0 1032 -1 40 9966 3 0 0
+S
+#9964
+The Void~
+  Hmmmm... somehow you managed to step into the doorway right when it was
+between locations.  Now you are floating here in a void, a temporal
+anomaly, a place that isn't, a nowhere, a nowhen, a forgotten corner of
+reality, a metaphor that I can't think of, a simile that I shouldn't
+think of, the blank spot in your head where you try to remember the
+difference between a metaphor and a simile, that's the signpost back
+there, you've already entered a twilight zone.
+  Strangely enough you're not alone here.  There appears to be a creature
+floating here with you.
+~
+0 24 0
+D3
+
+~
+~
+0 0 9962
+E
+creature  floating~
+  This strange grey creature floats here spinning slowly and majestically
+(not bad for a grey creature eh?) in the void that is it's home.  A
+memory springs unbidden to your mind as though somebody just forced it in
+there with the aid of a crowbar and barely sufficient grease.  This
+creature is the legendary nulln and this is his void.
+~
+E
+nulln~
+  You take a closer look at the drifting nulln and realize that amazingly
+enough it looks the same as it did at first glance.  Tell me what the
+chances of that are and I'll guarantee you a win in the triple crown.
+  Oh yeah, almost forgot.  He looks like a grey gnome.  A majestically
+rotating and somewhat underclothed grey gnome.
+~
+S
+#9965
+Immediate Danger~
+  You may be in immediate danger here.  In fact there is probably a
+pummeling just waiting for you here, and a nasty one at that.  In fact
+I'm almost certain there is a nasty pummeling waiting for you here.  Of
+course I could be wrong.
+  Other than the immediate danger, and the nasty pummeling that most
+likely awaits, this is a pretty spiffy little hut.
+~
+0 520 0
+D1
+~
+~
+0 0 9972
+S
+#9966
+Question~
+  A voice suddenly booms 
+
+"ARE YOU READY TO PLAY CERTAIN DEATH?"
+~
+0 1544 -1 1 9967 2 0 0
+S
+#9967
+Certain Death~
+  You are on a flashy soundstage (whatever that is) and bright klieg
+lights (whatever they are) shine down on you, as you find yourself
+transfixed by the lens of the camera (whatever those are).
+~
+0 1544 -1 40 9968 3 0 0
+S
+#9968
+A Statement~
+  The voice booms again
+
+"THAT'S RIGHT!  I SAID CERTAIN DEATH!"
+"ARE YOU READY TO PLAY?!?!?!"
+~
+0 1544 -1 1 9969 2 0 0
+S
+#9969
+Certain Death~
+  You are on a flashy soundstage (whatever that is) and bright klieg
+lights (whatever they are) shine down on you, as you find yourself
+transfixed by the lens of the camera (whatever those are).
+~
+0 1544 -1 80 9970 3 0 0
+S
+#9970
+A Decision~
+  The voice mutters
+
+"Fine, if you're not going to answer then you bloody well don't get to
+play the game."
+~
+0 1544 -1 1 9971 2 0 0
+S
+#9971
+A Painful Death.~
+  Your sole is wrenched away as reality shifts.  Fortunately while
+reality is shifting a very small but very talented shoe gnome quickly
+repairs the damaged footwear.
+~
+0 1544 -1 16 9962 3 0 0
+E
+gnome~
+  He smiles at you as he finishes up the repair.
+~
+E
+sole~
+  It's as good as new.  That's some fine craftsmanship!
+~
+S
+#9972
+The Larch~
+  There is a beautiful branchy tree here.  I can't be positive, mind you,
+but I would have to guess that it's a larch.  To the west is a small but
+tidy looking hut.  To the north and south and east are beautiful expanses
+of emerald green lawn.
+~
+0 65536 3
+D3
+~
+~
+0 0 9965
+D0
+~
+~
+0 0 9973
+D2
+~
+~
+0 0 9974
+D1
+~
+~
+0 0 9976
+D4
+~
+~
+0 0 9980
+E
+larch tree~
+  There seem to be quite a few crossbow bolts deeply imbedded in the
+trunk of the tree.
+~
+E
+bolt bolts~
+  They are very deeply imbedded, too deep to even grab hold of.
+~
+S
+#9973
+In Front of a Candy Shop~
+  You stand in the grassy area in front of a candy shop.  There is a
+large sign on the front of the shop.  To the east is... umm something or
+other.
+~
+0 0 2
+D2
+
+~
+~
+0 0 9972
+D1
+~
+~
+0 0 9975
+D0
+~
+~
+0 0 9978
+E
+sign~
+  WHIZZO CHOCOLATE FACTORY
+~
+S
+#9974
+The Forest~
+  The trees are so closely packed that you can go no further.  It would
+take either an army of rabid beavers or perhaps a very determined
+gardener armed with a sharp herring to get through these trees.
+~
+0 0 3
+D0
+
+~
+~
+0 0 9972
+D1
+~
+~
+0 0 9977
+S
+#9975
+In Front of the Bar~
+  You stand in front of a bar, likely the hangout of thugs, hoodlums, and
+wielders of sarcasm.  You should feel right at home in there.
+~
+0 0 2
+D3
+~
+~
+0 0 9973
+D2
+~
+~
+0 0 9976
+D0
+~
+~
+0 0 9979
+D1
+~
+~
+0 0 9981
+S
+#9976
+The Lawn~
+  You stand on a neatly trimmed lawn, or perhaps it's a game field of
+some sort.
+~
+0 0 2
+D3
+
+~
+~
+0 0 9972
+D2
+~
+~
+0 0 9977
+D0
+~
+~
+0 0 9975
+D1
+~
+~
+0 0 9982
+S
+#9977
+The Lawn~
+  You stand on a neatly trimmed lawn, or perhaps it's a game field of
+some sort.
+~
+0 0 2
+D3
+~
+~
+0 0 9974
+D0
+~
+~
+0 0 9976
+D1
+~
+~
+0 0 9983
+D2
+~
+~
+0 0 9989
+S
+#9978
+Whizzo~
+  This seems to be a very nice chocolate factory, or at least a very nice
+little shop placed here to sell the chocolates of the factory behind it. 
+There are a few chairs in which to sit at tables, and tables at which you
+can snack on the candies you are about to buy.
+~
+0 24 0
+D2
+~
+~
+0 0 9973
+S
+#9979
+Bar~
+  This dark and dingy place is obviously the home of lowlife scum and the
+ladies gardening club.
+~
+0 8 0
+D2
+~
+~
+0 0 9975
+S
+#9980
+In the Tree~
+  You are in the spreading branches of the larch.
+  The Larch.
+  The Larch.
+~
+0 0 3
+D5
+~
+~
+0 0 9972
+S
+#9981
+A Brushy Area~
+  This is where the neatly trimmed lawn gives way to the impenetrable
+forest.  It looks like somebody has been busily at work gardening their
+way through here and slowly transforming the area from forest to lawn.
+~
+0 0 2
+D3
+~
+~
+0 0 9975
+D1
+~
+~
+0 0 9984
+D0
+~
+~
+0 0 9987
+D2
+~
+~
+0 0 9982
+S
+#9982
+A Brushy Area~
+  This is where the neatly trimmed lawn gives way to the impenetrable
+forest.  It looks like somebody has been busily at work gardening their
+way through here and slowly transforming the area from forest to lawn.
+~
+0 0 2
+D0
+~
+~
+0 0 9981
+D2
+~
+~
+0 0 9983
+D1
+~
+~
+0 0 9985
+D3
+~
+~
+0 0 9976
+S
+#9983
+The Forest~
+  The trees are so closely packed that you can go no further.  It would
+take either an army of rabid beavers or perhaps a very determined
+gardener armed with a sharp herring to get through these trees.
+~
+0 0 0
+D0
+~
+~
+0 0 9982
+D1
+~
+~
+0 0 9986
+D3
+~
+~
+0 0 9977
+S
+#9984
+The Forest~
+  The trees are so closely packed that you can go no further.  It would
+take either an army of rabid beavers or perhaps a very determined
+gardener armed with a sharp herring to get through these trees.
+~
+0 0 3
+D3
+~
+~
+0 0 9981
+D0
+~
+~
+0 0 9988
+D2
+~
+~
+0 0 9985
+S
+#9985
+The Forest~
+  The trees are so closely packed that you can go no further.  It would
+take either an army of rabid beavers or perhaps a very determined
+gardener armed with a sharp herring to get through these trees.
+~
+0 0 3
+D0
+~
+~
+0 0 9984
+D2
+~
+~
+0 0 9986
+D3
+~
+~
+0 0 9982
+S
+#9986
+The Forest~
+  The trees are so closely packed that you can go no further.  It would
+take either an army of rabid beavers or perhaps a very determined
+gardener armed with a sharp herring to get through these trees.
+~
+0 0 3
+D0
+~
+~
+0 0 9985
+D3
+~
+~
+0 0 9983
+S
+#9987
+The Forest~
+  The trees are so closely packed that you can go no further.  It would
+take either an army of rabid beavers or perhaps a very determined
+gardener armed with a sharp herring to get through these trees.
+~
+0 0 3
+D2
+~
+~
+0 0 9981
+D1
+~
+~
+0 0 9988
+S
+#9988
+The Forest~
+  The trees are so closely packed that you can go no further.  It would
+take either an army of rabid beavers or perhaps a very determined
+gardener armed with a sharp herring to get through these trees.
+~
+0 0 3
+D2
+~
+~
+0 0 9984
+D3
+~
+~
+0 0 9987
+S
+#9989
+The Forest~
+  The trees are so closely packed that you can go no further.  It would
+take either an army of rabid beavers or perhaps a very determined
+gardener armed with a sharp herring to get through these trees.
+~
+0 0 0
+D0
+~
+~
+0 0 9977
+S
+#LAYOUT
+9950 1 125 100 175 150
+9951 1 195 220 245 270
+9952 1 195 280 245 330
+9953 1 195 340 245 390
+9954 1 195 390 245 440
+9955 1 135 330 185 380
+9956 1 259 340 309 390
+9957 1 135 390 185 440
+9958 1 255 396 305 446
+9959 1 255 450 305 500
+9960 1 135 450 185 500
+9961 1 195 450 245 500
+9962 1 193 508 243 558
+9963 1 102 941 152 991
+9964 1 194 577 244 627
+9965 1 425 645 475 695
+9966 1 101 875 151 925
+9967 1 100 813 150 863
+9968 1 101 737 151 787
+9969 1 100 657 150 707
+9970 1 103 589 153 639
+9971 1 103 516 153 566
+9972 1 426 712 476 762
+9973 1 355 710 405 760
+9974 1 496 715 546 765
+9975 1 356 786 406 836
+9976 1 423 788 473 838
+9977 1 496 789 546 839
+9978 1 293 709 343 759
+9979 1 293 784 343 834
+9980 1 495 640 545 690
+9981 1 354 858 404 908
+9982 1 426 859 476 909
+9983 1 496 857 546 907
+9984 1 353 926 403 976
+9985 1 424 923 474 973
+9986 1 494 924 544 974
+9987 1 294 854 344 904
+9988 1 292 925 342 975
+9989 1 555 789 605 839
+~
+#SHOPS
+#9952
+9950
+0
+0
+0
+0
+1
+1
+0
+0
+0
+0
+0
+%s Sorry, fresh out.~
+%s Do I look like the bloody emperor buying new clothes?~
+%s This is a pet shot.  Not a bloody whatever you want to sell shop.~
+%s Sorry, but absolutely no refunds or exchanges at this time.~
+%s Sorry, free items are only available on Saint Spiffins day.~
+%s That'll be %d gold.~
+%s What part of "No refund or exchange" don't you understand.~
+1
+0
+9952
+0
+9957
+8
+20
+0
+0
+#9956
+9956
+9957
+9958
+9959
+9960
+1
+1
+0
+0
+0
+0
+0
+%s Sorry, fresh out.~
+%s We sell, we don't buy.  Even if we did, you haven't got one.~
+%s We sell, we don't buy.  Even if we did we wouldn't buy that.~
+%s Sorry, but absolutely no refunds or exchanges at this time.~
+%s Sorry, free items are only available on Saint Spiffins day.~
+%s Thank you, I hope you enjoy your candy.~
+%s Sod off.~
+1
+0
+9956
+0
+9978
+8
+20
+0
+0
+#9959
+0
+0
+0
+0
+0
+1
+1
+0
+0
+0
+0
+0
+%s Sorry, Doug won't let me buy anything.~
+%s Sorry, Dinsdale won't let me sell anything.~
+%s Sorry, Doug won't let me buy anything.~
+%s Sorry, Doug won't let me buy anything.~
+%s Sorry, Dinsdale won't let me sell anything.~
+%s That'll be %d gold.~
+%s Here's %d gold for your trouble.~
+0
+0
+9959
+0
+9979
+8
+20
+0
+0
+#ZONE
+#9950
+Python Dungeon~
+9999 30 2
+* AUTHOR: Scialania            Scialania@hotmail.com
+M 0     9953     1     9959
+O 0     9953     50     9960    This treasure is never meant to be gotten to, just to drive great sight types crazy.
+*                      Since the safe has a mob limit of 0 nobody can enter it to get the treasure.
+M 0     9950     1     9955    loading abuse man
+M 0     9951     1     9956    loading injury man
+E 1     9951     50     16    Equip with Truncheon
+M 0     9952     1     9957    loading shop keeper
+G 1     9950     1          giving shopkeeper parrot
+M 0     9954     1     9951    Loads the black knight to block entry to the dungeons.
+G 1     9952     1          Gives the safe key to the black knight.
+E 2     9955     10     17    Equips black knight with herring
+E 3     9954     50     16    Equips black knight with sword
+M 0     9964     1     9958    pet shop keeper
+M 0     9953     1     9959    putting slug in pet shop
+M 0     9955     1     9965    loading pummeling
+M 0     9963     4     9980    loading sheep
+M 0     9963     4     9980    loading sheep
+M 0     9963     4     9980    loading sheep
+M 0     9963     4     9980    loading sheep
+M 0     9957     1     9973    loading Dennis
+G 1     9968     500          giving lupines to Dennis
+M 0     9962     8     9979    gardener
+M 0     9962     8     9979    gardener
+M 0     9959     1     9979    barkeep
+M 0     9961     1     9979    Dinsdale
+E 1     9961     100     5    equipping with gang jacket
+M 0     9960     1     9979    Doug
+E 1     9961     100     5    equipping with gang jacket
+E 2     9962     500     16    equipping with chair
+M 0     9956     1     9978    candy shop keeper
+G 1     9957     500
+G 2     9959     500
+G 3     9960     500
+G 4     9958     500
+G 5     9956     500
+P 1     9957     500     9956    loading candies
+P 2     9958     500     9956    loading candies
+P 3     9959     500     9956    loading candies
+P 4     9960     500     9956    loading candies
+M 0     9958     10     9981    gang member
+E 1     9961     100     5    equipping with gang jacket
+M 0     9958     10     9981    gang member
+E 1     9961     100     5    equipping with gang jacket
+X 0     9962     9979          removing chairs
+X 0     9962     9979          removing chairs
+X 0     9962     9979          removing chairs
+X 0     9962     9979          removing chairs
+O 0     9962     500     9979    adding chairs
+O 0     9962     500     9979    adding chairs
+O 0     9962     500     9979    adding chairs
+O 0     9962     500     9979    adding chairs
+X 0     9963     9979          removing tables
+X 0     9963     9979          removing tables
+O 0     9963     250     9979    loading tables
+O 0     9963     250     9979    loading tables
+D 0     9953     0     1
+X 0     9966     9976          removing hole
+X 0     9966     9977          removing hole
+O 0     9966     2     9976    loading hole
+P 1     9965     500     9966    putting ball in hole
+O 0     9966     2     9977    loading hole
+X 0     9964     9976          removing flag
+X 0     9967     9977          removing flag
+O 0     9964     500     9976    loading flag
+O 0     9967     500     9977    loading flag
+O 0     9971     1     9962    placing gate
+O 0     9969     0     9989    placing shrubbery
+P 1     9970     5     9969    putting berry in shrubbery
+*                      This berry does heroes feast, adrenalize, weakness
+*                      poison and recall.  But it will be very rare because it
+*                      can only load in the very rare bush.
+*
+D 0     9953     2     1
+D 0     9954     0     1
+D 0     9954     2     1
+D 0     9957     1     1
+D 0     9954     1     1    end of corridor east closed
+D 0     9961     3     1    door west closed/hidden
+S
