@@ -403,7 +403,7 @@ void bit_affect_from_char(char_data* ch, long bits) {
     }
 
     ch->affected_by &= ~bits;
-    ch->affected_by |= ch->i_affected_by;
+    ch->i_affected_by &= ~bits;
 }
 
 void bit_affect_from_room(room_data* ch, long bits) {

@@ -543,30 +543,35 @@ void set_fighting(char_data *ch, char_data *vict)
     }
  
     if(IS_AFFECTED(ch, AFF_HIDE)) {
-	REMOVE_BIT(ch->affected_by, AFF_HIDE);
+	bit_affect_from_char(ch, AFF_HIDE);
 	send_to_char("You come out of hiding...\n\r", ch);
 	act("$n comes out of hiding...",true,ch,0,0,TO_ROOM);
     }
  
-    if(affected_by_spell(vict, SONG_DANCING)) {
-	REMOVE_BIT(vict->affected_by, AFF_DANCING);
-	act("$n stops dancing.", true, vict, 0, 0, TO_ROOM);
-    }
- 
     if(IS_AFFECTED(vict, AFF_HIDE)) {
-	REMOVE_BIT(vict->affected_by, AFF_HIDE);
+	bit_affect_from_char(vict, AFF_HIDE);
 	send_to_char("You come out of hiding...\n\r", vict);
 	act("$n comes out of hiding...",true,vict,0,0,TO_ROOM);
     }
  
+    if(affected_by_spell(ch, SONG_DANCING)) {
+	bit_affect_from_char(ch, AFF_DANCING);
+	act("$n stops dancing.", true, ch, 0, 0, TO_ROOM);
+    }
+ 
+    if(affected_by_spell(vict, SONG_DANCING)) {
+	bit_affect_from_char(vict, AFF_DANCING);
+	act("$n stops dancing.", true, vict, 0, 0, TO_ROOM);
+    }
+ 
     if(IS_AFFECTED(ch, AFF_SNEAK)) {
-	REMOVE_BIT(ch->affected_by, AFF_SNEAK);
+	bit_affect_from_char(ch, AFF_SNEAK);
 	send_to_char("You stop sneaking...\n\r", ch);
 	act("$n stops sneaking...",true,ch,0,0,TO_ROOM);
     }
  
     if(IS_AFFECTED(vict, AFF_SNEAK)) {
-	REMOVE_BIT(vict->affected_by, AFF_SNEAK);
+	bit_affect_from_char(vict, AFF_SNEAK);
 	send_to_char("You stop sneaking...\n\r", vict);
 	act("$n stops sneaking...",true,vict,0,0,TO_ROOM);
     }
