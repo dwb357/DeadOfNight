@@ -5,9 +5,9 @@
 *  file: db.h , Database module.                          Part of DIKUMUD *
 *  Usage: Loading/Saving chars booting world.                             *
 *
-*  $Author: egreen $
-*  $Date: 1996/12/13 05:45:22 $
-*  $Revision: 1.24 $
+*  $Author: dwb $
+*  $Date: 1997/01/02 02:44:36 $
+*  $Revision: 1.25 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -242,7 +242,7 @@ int getFreeAffSlot(struct obj_data* obj);
 
 void SetClassAttribs(struct char_data* ch);
 void SetRacialAttribs(struct char_data *ch);
-int RacialLearnModifier(struct char_data *ch);
+int RacialLearnModifier(struct char_data *ch, int skillno);
 bool IsRacialWeapon(struct char_data *ch, struct obj_data *weapon);
 int RacialAttackType ( struct char_data *ch);
 

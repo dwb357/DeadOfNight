@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/22 00:29:04 $
-*  $Revision: 1.10 $
+*  $Date: 1996/11/30 06:02:01 $
+*  $Revision: 1.11 $
  ************************************************************************* */
 
 #include "config.h"
@@ -283,7 +283,7 @@ void do_flee(struct char_data *ch, char *argument, int cmd)
 	    }
 	  }
 	  else
-	    gain_exp(ch, -loose);
+	    gain_exp(ch, -loose, TRUE);
 	}
 	
 	send_to_char("You flee head over heels.\n\r", ch);

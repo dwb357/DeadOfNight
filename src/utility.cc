@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/12/17 03:21:08 $						  *
-*  $Revision: 1.70 $							  *
+*  $Date: 1997/03/08 04:47:34 $						  *
+*  $Revision: 1.71 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -361,12 +361,12 @@ void LearnFromMistake(struct char_data *ch, int sknum, int silent)
 
     if (!IS_PC(ch)) return;
 
-    max -= RacialLearnModifier(ch);
+    max -= RacialLearnModifier(ch, sknum);
     
     if (ch->skills[sknum].learned < max && ch->skills[sknum].learned > 0) 
     {
 	if (number(1, 101) > (ch->skills[sknum].learned 
-                              + RacialLearnModifier(ch)))
+                              + RacialLearnModifier(ch, sknum)))
 	{
 	    if (!silent)
 		send_to_char("You suddenly feel more insightful.\n\r",ch);
@@ -2011,7 +2011,7 @@ void ObjFromCorpse( struct obj_data *c)
   extract_obj(c);
 }
 
-void gain_exp(struct char_data *ch, int gain)
+void gain_exp(struct char_data *ch, int gain, bool quiet)
 {
     int i;
     int maxed = 0, next, exp;
@@ -2022,7 +2022,7 @@ void gain_exp(struct char_data *ch, int gain)
 	{
 	    gain = MIN(MaxExpPerKill, gain);
   
-	    if (GET_MAX_LEVEL(ch) == 1)
+	    if (GET_MAX_LEVEL(ch) <= 10)
 		gain *= 2;
 
 	    exp = GET_EXP(ch);
@@ -2030,11 +2030,9 @@ void gain_exp(struct char_data *ch, int gain)
       
 	    if(IS_PC(ch))
 	    {
-		if(IS_AFFECTED(ch, AFF_GROUP))
-		{
+		if(!quiet)
 		    print_ch(ch, "You get your share of %d experience.\n\r", 
 			     gain);
-		}
       
 		for (i = 0; i <= MAX_LEVEL_IND; i++)
 		{
@@ -2050,8 +2048,11 @@ void gain_exp(struct char_data *ch, int gain)
 		}
 
 		if(maxed)
-		    send_to_char(
+		{
+		    if(!quiet)
+			send_to_char(
 "You must go gain before you can gain any more experience.\n\r", ch);
+		}
 		else
 		{
 		    for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)

@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:24 $
-*  $Revision: 1.20 $
+*  $Date: 1996/12/06 17:50:32 $
+*  $Revision: 1.21 $
 */
 #include "config.h"
 
@@ -169,7 +169,7 @@ int dump(struct room_data* rp, struct char_data *ch,
 	    TRUE, ch, 0,0, TO_ROOM);
     
 	if (GET_MAX_LEVEL(ch) < 3)
-	    gain_exp(ch, MIN(100, value));
+	    gain_exp(ch, MIN(100, value), TRUE);
 	else
 	    GET_GOLD(ch) += value;
     }

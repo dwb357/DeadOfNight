@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/12/15 08:00:28 $
-*  $Revision: 1.52 $
+*  $Date: 1997/03/14 05:43:13 $
+*  $Revision: 1.53 $
  */
 
 
@@ -521,7 +521,7 @@ int getskills(struct char_data* ch, FILE* fp)
 		if((info = spell_by_number(i)) != 0)
 		{
 		    max = (info->targets & TAR_SKILL) ? MaxSkill : MaxSpell;
-		    max -= RacialLearnModifier(ch);
+		    max -= RacialLearnModifier(ch, i);
 		    if(p->learned > max)
 		    {
 			print_log("%s skill has illegal value: %s (%d)",
@@ -1489,10 +1489,6 @@ void advance_level(struct char_data *ch, int clss)
     GET_MAX_LEVEL(ch) = GetMaxLevel(ch);
     add_char_to_hero_list(ch);
     
-    if (IS_GOD(ch))
-	for (i = 0; i < 3; i++)
-	    ch->conditions[i] = -1;
-
     update_speed(ch);
 }
 
@@ -2043,22 +2039,31 @@ bool IsRacialWeapon(struct char_data *ch, struct obj_data *weapon)
 
 }
 
-int RacialLearnModifier(struct char_data *ch)
+int RacialLearnModifier(struct char_data *ch, int skillno)
 {
-    int x=0;
-
-  /* Assumes that we do not have multi classing */
+    int		i;
+    spell_info*	info;
+    int		mod = 100;
+    
+    if(!(info = spell_by_number(skillno)))
+	return 0;
+    
+    /* find the most appropriate class */
+    for(i = 0 ; i < MAX_CLASS ; ++i)
+    {
+	if(info->min_level[i] > 0 &&
+	   (GET_LEVEL(ch, i) > info->min_level[i]) &&
+	   race_app[i][GET_RACE(ch)] < mod)
+	{
+	    mod = race_app[i][GET_RACE(ch)];
+	}
+    }
+    
+    /* multi's don't do anything as well as singles :) */
     if(HowManyClasses(ch) > 1) 
-      return(10);
-
-    if(GET_CLASS(ch) >= CLASS_SHIFTER)
-      return(0);
-   
-    if(GET_RACE(ch) > RACE_HALFORC)
-      return(0);
- 
-    x = (race_app[ParseSingleClass(ch)][GET_RACE(ch)]);
-    return(x);
+	mod -= 10;
+    
+    return mod;
 }
 
 struct char_data* real_character(struct char_data* ch)

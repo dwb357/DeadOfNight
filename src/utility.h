@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1996/12/17 03:21:08 $
-*  $Revision: 1.15 $
+*  $Date: 1997/03/08 04:47:34 $
+*  $Revision: 1.16 $
 */
 
 void slog(const char* str);
@@ -75,7 +75,7 @@ void FighterMove(struct char_data* ch);
 struct time_info_data mud_time_passed(time_t t2, time_t t1);
 int can_wear_test(struct char_data *ch, struct obj_data *obj);
 void ObjFromCorpse(struct obj_data* c);
-void gain_exp(struct char_data* ch, int gain);
+void gain_exp(struct char_data* ch, int gain, bool quiet);
 void drop_level(struct char_data* ch, int clss);
 int IsOoze(struct char_data *ch);
 int IsFeathered( struct char_data *ch);

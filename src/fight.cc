@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/02/18 06:04:17 $
-*  $Revision: 1.88 $
+*  $Date: 1997/02/18 07:29:51 $
+*  $Revision: 1.89 $
 */
 
 #include "config.h"
@@ -1179,14 +1179,15 @@ void group_gain(struct char_data *ch, struct char_data *victim)
 		GET_MAX_LEVEL(f->follower);
   
     if (no_members >= 1)
-	share = (double) GET_EXP(victim) / (double) no_members;
+	share = (double) GET_EXP(victim) / (double) no_members / 2.;
     else
 	share = 0.;
   
     if (IS_AFFECTED(k, AFF_GROUP) && (k->in_room == ch->in_room))
     {
 	gain_exp(k, (int)
-		 ((double) (GET_MAX_LEVEL(k) * GET_MAX_LEVEL(k)) * share));
+		 ((double) (GET_MAX_LEVEL(k) * GET_MAX_LEVEL(k)) * share),
+		 FALSE);
 	
 	change_alignment(k, victim);
     }
@@ -1198,7 +1199,8 @@ void group_gain(struct char_data *ch, struct char_data *victim)
 	{
 	    gain_exp(f->follower, (int)
 		     ((double) (GET_MAX_LEVEL(f->follower) *
-			       GET_MAX_LEVEL(f->follower)) * share));
+			       GET_MAX_LEVEL(f->follower)) * share),
+		     FALSE);
 	    change_alignment(f->follower, victim);
 	}
     }
@@ -1614,8 +1616,12 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
 
 int DoDamage(struct char_data *ch, struct char_data *v, int dam, int type)
 {
+    double	exp;
+    
     if((number(1, 20) == 20) && dam > 0)
 	dam *= 2;
+
+    gain_exp(ch, GET_EXP(v) * dam / 2 / GET_MAX_HIT(v), TRUE);
 
     use_hp(v, dam);
     update_pos(v); 
@@ -1879,14 +1885,14 @@ void death_exp(struct char_data* ch, struct char_data* victim)
     else
     {
 	/* Calculate level-difference bonus */
-	exp = GET_EXP(victim);
+	exp = GET_EXP(victim) / 2;
 	
 	exp = MAX(exp, 1);
 	exp = MIN(exp, MaxExpPerKill);
 	/*
 	   exp = LevelMod(ch, victim);
 	   */
-	gain_exp(ch, exp);
+	gain_exp(ch, exp, FALSE);
 	change_alignment(ch, victim);
     }
 }
