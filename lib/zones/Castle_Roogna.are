@@ -1062,7 +1062,7 @@ The Guard Royale bandages your wounds and gives you food and water.~
 50 4 -1 10 6563 1 0
 S
 #6563
-The Guard Royale says 'My name is Jeroth, I think you will be ok.~
+The Guard Royale says 'My name is Geroth, I think you will be ok.~
   
 ~
 50 4 -1 10 6564 1 0
@@ -1074,10 +1074,10 @@ Geroth waves goodbye to you.  You will remember him forever.~
 50 4 -1 10 6565 1 0
 S
 #6565
-Geroth walks towards Midgaard!!~
-  
+Geroth walks towards Pangaea!!~
+  Geroth disappears into the hustle and bustle of every big town.
 ~
-50 4 -1 10 6566 1 0
+50 4 -1 10 31084 1 0
 S
 #6566
 A small field~
@@ -1090,7 +1090,7 @@ was real.
 D3
 ~
 ~
-0 -1 8663
+0 -1 3503
 S
 #MOBILES
 #6429
