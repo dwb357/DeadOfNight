@@ -1,7 +1,7 @@
 /*
 *  $Author: egreen $
-*  $Date: 1996/05/17 20:34:29 $
-*  $Revision: 1.10 $
+*  $Date: 1996/06/03 04:41:26 $
+*  $Revision: 1.11 $
 */
 
 #ifndef CONSTANTS_H
@@ -55,7 +55,7 @@ extern const int sharp[];
 extern const char* where[];
 extern const char* drinks[];
 extern const char* drinknames[];
-extern const int ItemSaveThrows[24][5];
+extern const int ItemSaveThrows[25][5];
 extern const int drink_aff[][3];
 extern const char* color_liquid[];
 extern const char* fullness[];

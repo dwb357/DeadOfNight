@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/05/22 05:01:48 $
-*  $Revision: 1.34 $
+*  $Date: 1996/06/04 21:00:50 $
+*  $Revision: 1.35 $
 ************************************************************************* */
 
 #include "config.h"
@@ -413,7 +413,7 @@ const char *drinknames[]=
     };
 
 /*  fire cold elec blow acid */
-const int ItemSaveThrows[24][5] =
+const int ItemSaveThrows[25][5] =
 {
     {3,   1,  3,  3,  6 }, /* light */
     {10,  1,  5,  1,  10}, /* scroll */
