@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/04/24 06:02:04 $
-*  $Revision: 1.21 $
+*  $Date: 1997/04/25 05:45:39 $
+*  $Revision: 1.22 $
 */
 #include "config.h"
 
@@ -301,7 +301,7 @@ int stun_event(AffectTimer* timer, int now)
     struct char_data *t;
     struct char_data*	caster = FindChar(aff->caster);
     
-    if(!aff->caster ||
+    if(!caster ||
        NewSkillSave(caster, aff->holder, aff->type,
 		    aff->save_bonus, IMM_HOLD))
     {
