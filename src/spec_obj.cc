@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:48 $
-*  $Revision: 1.22 $
+*  $Date: 1998/12/15 22:13:45 $
+*  $Revision: 1.23 $
 */
 #include "config.h"
 
@@ -498,13 +498,16 @@ int Fountain(obj_data* targ, char_data *ch,
     
 	send_to_char("You drink from the fountain\n\r", ch);
 
-	if (GET_COND(ch,THIRST) != -1)
-	    GET_COND(ch,THIRST) = 24;
-	if (GET_COND(ch,FULL) != -1)
-	    GET_COND(ch,FULL)+=12;
+	if(!IsVampire(ch))
+	{
+	    if (GET_COND(ch,THIRST) != -1)
+		GET_COND(ch,THIRST) = 24;
+	    if (GET_COND(ch,FULL) != -1)
+		GET_COND(ch,FULL)+=12;
 
-	if (GET_COND(ch,FULL)>24)
-	    GET_COND(ch,FULL)=24;
+	    if (GET_COND(ch,FULL)>24)
+		GET_COND(ch,FULL)=24;
+	}
 
 	if(GET_COND(ch,THIRST)>20)
 	    act("You do not feel thirsty.",FALSE,ch,0,0,TO_CHAR);
