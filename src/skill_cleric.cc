@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.43.2.2 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.44 $
 */
 #include "system.h"
 
@@ -77,7 +77,7 @@ void do_prayer (COMMAND_ARGS) {
         ch->position = POSITION_RESTING; /* is meditating */
         send_to_char("You kneel, lowering your head, and begin praying to your deity.\n\r",ch);
         act ("$n kneels, lowering $s head, and begins praying to $s deity.",TRUE,ch,0,0,TO_ROOM);
-
+        update_regens(ch, updateALL);
         prayer_event* ev = new prayer_event(ch);
         ev->requeue();
     }
