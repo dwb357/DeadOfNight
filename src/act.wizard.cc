@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 12:18:27 $
-*  $Revision: 1.205 $
+*  $Date: 2002/10/22 12:52:08 $
+*  $Revision: 1.206 $
 ************************************************************************* */
 
 #include "system.h"
@@ -4009,7 +4009,7 @@ void bolt_target(char_data* ch, char_data* victim) {
         act("$n strikes you down with a lighting bolt.",
             FALSE, ch, NULL, victim, TO_VICT);
 
-	ch->hit = ch->mana = ch->move = 1;
+	victim->hit = victim->mana = victim->move = 1;
     }
 }
 
