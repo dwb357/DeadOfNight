@@ -1978,7 +1978,7 @@ M 0     3562     6     3634    ; minotaur -> The Bottom of The Dark Pit
 M 0     3572     2     3634    ; shadow daemon -> The Bottom of the Dark Pit
 D 0     3635     0     1    ; Office of Evil  CLOSED to the NORTH
 D 0     3642     0     2    ; Office of Misconception LOCKED TO NORTH
-D 0     3643     0     2    ; Office of Misconception LOCKED TO NORTH
+D 0     3643     2     2    ; Office of Misconception LOCKED TO NORTH
 M 0     3561     1     3644    ; Talonus -> Talonus J Karpathos
 E 1     3550     2     16    ; talonus sword
 S
