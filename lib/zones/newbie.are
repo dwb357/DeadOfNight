@@ -1,0 +1,607 @@
+#ROOMS
+#9250
+Newbie Help Room~
+Getting help in this world is as simple as typing 'help'.  The help
+command works by typing 'help command' where 'command' is the command you
+want help on.  Try typing 'help help' to get the help file on the help
+command.  For multi word commands you simply type out both words.  For
+example type 'help cure light' now.
+~
+0 512 0
+D4
+~
+~
+0 0 9251
+D5
+~
+~
+0 0 5
+S
+#9251
+Newbie Movement Room~
+As you've found moving around in the game is very easy.  Simply type the
+direction you want to go.  You may shorten the direction to the first
+character of the word.  For example you may use both 'north' and 'n' to
+go to the north.  Not every exit may be this easy.  Some may be doors
+that you need to unlock or open.  Some exits may be hidden and you have
+to look for them.  Try going to each of the rooms connected to this room. 
+When you are done go "up" to the next training room.
+~
+0 0 0
+D0
+~
+~
+0 0 9252
+D1
+~
+~
+0 1 9254
+D2
+~
+~
+0 0 9253
+D3
+~
+~
+0 0 9255
+D4
+~
+~
+0 0 9256
+D5
+~
+~
+0 0 9250
+S
+#9252
+Newbie North Room~
+You are just north of the Newbie Movement Room.  You look around, and see
+a plaque on the wall.  Type 'look plaque' to look at it, and read its
+inscription.
+~
+0 0 0
+D2
+~
+~
+0 0 9251
+E
+plaque~
+As you venture through the game, you will come across a wide variety of
+monsters, items, and other players.  To look at any of these, type 'look
+<keyword>'.  By doing this, you will look, and see the mobile, item, or
+player.
+~
+S
+#9253
+Newbie South Room~
+Just south of the Newbie Movement Room, you glance around, and see a
+plaque upon the wall.  Type 'look plaque' to read its inscription.
+~
+0 0 0
+D0
+~
+~
+0 0 9251
+E
+plaque~
+Throughout your life here at the Dead of Night, you will encounter many
+different mobiles.  Before you attempt to kill them, 'consider' them. 
+This will give you a general idea of how you may fare in the battle.
+~
+S
+#9254
+Newbie East Room~
+You have entered a small alcove east of the Newbie Movement Room.  Upon
+the wall, you see a plaque.  Type 'look plaque' to read its inscription.
+~
+0 0 0
+D3
+~
+~
+0 0 9251
+E
+plaque~
+As you venture through the realm, and lay waste to your opposition, you
+will gain 'experience'.  When you gain enough experience to level, you
+must visit your guildmaster.  For each class, there are several
+guildmasters located throughout the world.
+~
+S
+#9255
+Newbie West Room~
+You have entered a small alcove just west of the Newbie Movement Room. 
+Upon the wall, you see a plaque.  Type 'look plaque' to read its
+inscription.
+~
+0 0 0
+D1
+~
+~
+0 0 9251
+E
+plaque~
+Throughout your life, you will undoubtedly gain enough experience to
+level.  When you do find your guildmaster and gain, you will gain
+additions to your 'hit points', 'mana', and 'movement'.  You will also
+gain 'practice' sessions.  While at your guildmaster, type 'prac' to see
+a list of skills you can practice.
+~
+S
+#9256
+Newbie Command Room~
+There are literally hundreds of commands that you can use.  Type
+"commands" now to see a list of them.  Some useful ones are get, wear,
+drink, eat, buy, list, consider, look, and quaff.  Have a look at the
+help file for each of these commands to see what they do.  There are also
+social commands, that allow you to socialize with others.  Type "help
+socials" to see a list of them.
+~
+0 0 0
+D0
+~
+~
+0 0 9257
+D4
+~
+~
+0 0 9258
+D5
+~
+~
+0 0 9251
+S
+#9257
+Newbie Flee Room~
+An important part of the game is knowing how to get out of a battle.  the
+command to do this is "flee".  When you type flee you will try to escape
+from a battle.  Sometimes this will not work and you will have to flee
+again.  In combination with flee is the 'wimpy' attribute.  When this is
+turned on you will flee automatically when you drop below your set hp
+level.  Type "set wimpy on" to turn on your wimpy mode.  To set the
+minimum number of hp's before fleeing type "set flee nn" where nn is the
+number of hit points you want to automatically flee at.  Turn your wimpy
+on, and set your flee to half of your total hit points.  Then go east,
+and try to kill the monster there.  When you have learned how this works,
+come back here, and go up to continue your training.
+~
+0 0 0
+D1
+~
+~
+0 0 9266
+D2
+~
+~
+0 0 9256
+S
+#9258
+Newbie Battle Ground~
+An important part of the world is battling other creatures and players. 
+To start a fight you use the "kill" command or another aggressive skill
+that you may have.  These skills include kick, bash, backstab, or any
+number of magical spells.  Some monsters are wimpy and will flee from you
+when they can.  Others are aggressive and will attack you when they see
+you.  Go to each of the rooms attached to this room and kill the monsters
+in them.  Be sure to "get all" from the corpses as there will be items
+you will need in the world on the corpses.
+~
+0 0 0
+D0
+~
+~
+0 0 9259
+D1
+~
+~
+0 0 9262
+D2
+~
+~
+0 0 9260
+D3
+~
+~
+0 0 9261
+D4
+~
+~
+0 0 9264
+D5
+~
+~
+0 0 9256
+S
+#9259
+Newbie Aggressive Room~
+This monster is aggressive and will attack you if you don't attack him
+first.  Be sure to loot the corpse when you kill him.
+~
+0 0 0
+D2
+~
+~
+0 0 9258
+S
+#9260
+Newbie Wimpy Room~
+This monster is wimpy and may flee if you don't kill him first.
+~
+0 0 0
+D0
+~
+~
+0 0 9258
+S
+#9261
+Newbie Monster Room~
+This is your normal mob or mobile in the world.  He is neither aggressive
+nor wimpy.
+~
+0 0 0
+D1
+~
+~
+0 0 9258
+S
+#9262
+Newbie Aggressive Wimpy Room~
+This monster is both aggressive and wimpy.  He will attack you but may
+flee when he gets hurt.
+~
+0 0 0
+D3
+~
+~
+0 0 9258
+S
+#9263
+Newbie Shop Room~
+description
+~
+0 0 0
+D5
+~
+~
+0 0 9258
+S
+#9264
+Newbie communication Room~
+There are a number of ways to communicate with other players, and
+immortals in the game.  Some are private channels, which are heard only
+by the intended recipient, while others can be heard by all other players
+in the game.  Still others can only be heard by other players in the same
+room.  The main method of private communication is 'tell'.  To send a
+message to a single player in the game, 'tell <player name> <message>'.
+If you wish to send a message to all other players in the game, there are
+three main methods.  Type 'look public' for more help with these forms of
+communication.  Finally, type 'look immortal' for information on
+contacting the immortals of the Dead of Night.
+~
+0 0 0
+D4
+~
+~
+0 0 9265
+D5
+~
+~
+0 0 9258
+E
+public~
+The three main public channels are segmented.  Each has its own use,
+please use these channels appropriately.
+'Rumor' -- This channel is intended for all public 'in character'
+           messages.
+'Shout' -- This channel is intended for all public 'out of character'
+           messages.  This includes contacting immortals.
+'Auction' -- This channel is intended for publicly auctioning off items.
+             Please use this only for advertising, or bidding on items.
+~
+E
+immortal~
+There are two methods of contacting immortals.  The best way to catch the
+attention of the immortal staff is 'page'.  Help is available with the
+command 'help page'.  The alternate method is through the 'shout'
+channel.
+~
+S
+#9265
+Newbie Shop Room~
+You have entered a small shop.  The shopkeeper stands before you,
+shuffling about the shop ordering his stock.  There is a sign on the
+wall, outlining the stores policies.  Up a small set of stairs, you may
+enter the real world.
+~
+0 788664 0
+D4
+~
+~
+0 0 9250
+D5
+~
+~
+0 0 9264
+E
+sign plaque~
+<--------------------------->
+< To see a list of my wares >
+< type 'list'               >
+< To purchase an item, type >
+< 'buy <item>'              >
+< To sell me an item you    >
+< have, type 'sell <item>'  >
+< Thank you,                >
+< The Management            >
+<--------------------------->
+~
+S
+#9266
+Newbie Flee Arena~
+Make sure you have set your wimpy on and set your flee at half your total
+hp's.  Typing score will show you your total hp's.  Now try to kill this
+monster.  He cannot die so make sure you test out the flee command to see
+how it works.
+~
+0 0 0
+D3
+~
+~
+0 0 9257
+S
+#MOBILES
+#9250
+Wimpy Monster~
+A Wimpy Monster~
+A Wimpy Monster hides in the corner wimpering.
+~
+You see a small ugly monster hiding in the corner.
+~
+130 0 0 A 0
+1 20 20 3d8 1d2
+-1 100 100 13
+7 7 0
+#9251
+A Wimpy Aggressive Monster~
+A Wimpy Aggressive Monster~
+An aggressive monster sits here wimpering.~
+You look at a mean monster.
+~
+162 0 0 A 0
+1 20 20 3d8 1d2
+-1 102 100 13
+7 7 0
+#9252
+An Aggressive Monster~
+An Aggressive Monster~
+An aggressive monster is here growling.
+~
+You look at a mean monster that growls at you.
+~
+34 0 0 A 0
+1 20 20 3d8 1d2
+-1 65 100 13
+7 7 0
+#9253
+A Monster~
+A Monster~
+A Monster is here.
+~
+You see a small monster.
+~
+2 0 0 A 0
+1 20 20 3d8 1d2
+-1 105 65 13
+7 7 0
+#9254
+Newbie Shopkeeper~
+The Newbie Shopkeeper~
+A shopkeeper is here keeping shop.
+~
+You see a shopkeeper.
+~
+2 0 0 A 5
+1 -79 -79 100d8+7115 10d8+55
+100 100
+7 7 0
+P
+shop_keeper
+#9255
+Immortal Monster~
+An Immortal monster~
+An immortal monster sits here waiting for you to kill it.
+~
+You see a monster that doesn't look like it can be killed.
+~
+2 0 0 A -1
+50 0 0 50d8+1721 1d2
+100 100
+7 7 3 0 1048575 0
+S
+~
+F
+~
+#9256
+Healen~
+Healen~
+Healen wanders here checking on newbies.
+~
+You look at a wise old man.  He nods to you as his eyes pass over you.
+~
+74 228 1000 A 7
+100 -79 -79 100d8+7115 10d8+55
+34 500000
+7 7 4 0 802815 0
+P
+blocker sisyphus up <5
+#OBJECTS
+#9250
+Newbie Key~
+The newbie key 
+~
+A Large Key marked "GET ME" is on the ground.
+~
+You unlock the door.
+~
+18 0 0 0
+0 0 0 0
+0 0 0
+#9251
+potpie food chicken~
+a chicken potpie~
+A large chickin potpie is here, waiting to be eaten.
+~
+use~
+19 0 1 0
+8 0 0 0
+1 10 0
+#9252
+newbie cloak neck cloth~
+a light cloth cloak~
+A pile of cloth cut into the shape of a cloak lies here.
+~
+use~
+13 0 5 0
+0 0 0 0
+1 0 0
+A
+17 -3
+#9253
+newbie potion healing curelight~
+a healing potion~
+A small curative potion is here.
+~
+use~
+10 64 16385 0
+15 16 0 0
+1 250 0
+#9254
+torch newbie light~
+a small torch~
+A small branch, resembling a torch sits here.
+~
+use~
+1 0 81921 0
+0 0 12 100
+1 10 0
+#9255
+newbie robe about cloth~
+a light cloth robe~
+A pile of cloth tailored into a light robe lies here.
+~
+use~
+13 0 1025 0
+0 0 0 0
+1 0 0
+A
+17 -3
+#9256
+bracer leather newbie~
+a leather bracer~
+A bracer crafted from soft leather is here collecting dust.
+~
+use~
+13 0 4097 0
+0 0 0 0
+1 0 0
+A
+17 -3
+#9257
+leather jacket soft newbie~
+a soft leather jacket~
+A soft leather jacket lies here in the dust.
+~
+use~
+13 0 9 0
+0 0 0 0
+10 0 0
+A
+17 -5
+#9258
+leather pants soft newbie~
+a pair of soft leather pants~
+A pair of soft leather leggings lie on the ground.
+~
+use~
+13 0 33 0
+0 0 0 0
+10 0 0
+A
+17 -3
+#9259
+soft leather newbie sleeves~
+leather sleeves~
+A pair of soft leather sleeves lies here.
+~
+use~
+13 0 257 0
+0 0 0 0
+10 0 0
+A
+17 -3
+#9260
+newbie statue large granite~
+a large granite statue~
+A large granite statue stands before you, waiting to be looked at.
+~
+use~
+13 0 0 0
+0 0 0 0
+0 0 0
+E
+statue large granite~
+You look in awe at a finely crafted granite statue of Malice, Lord of the
+Dead of Night.
+~
+#ZONE
+#1
+newbie~
+9269 10 2
+M 0 9250 1 9260
+E 0 9252 1000 3
+M 0 9251 1 9262
+E 0 9255 1000 12
+M 0 9252 1 9259
+E 0 9256 1000 14
+E 0 9258 1000 7
+M 0 9253 1 9261
+E 0 9257 1000 5
+E 0 9259 1000 10
+M 0 9255 1 9266
+M 0 9256 1 9250
+M 0 9254 1 9265
+G 0 9254 100
+G 0 9251 1000
+G 0 9253 1000
+O 0 9260 1 9252
+* All Done, All Through
+S
+#SHOPS
+#9254
+9251
+9254
+9253
+0
+0
+1
+1
+1
+19
+0
+0
+0
+I'm sorry, but I don't have that to sell.~
+Are you trying to con me? You don't even have that!~
+I'm not interested in such goods.~
+If only I had more coins!~
+And how do you plan on paying for that?~
+Thank you, come again!~
+Thank you, come again!~
+0
+0
+9254
+0
+9265
+0
+24
+0
+0
