@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/20 22:20:26 $
-*  $Revision: 1.69 $
+*  $Author: smith $
+*  $Date: 2002/05/29 06:41:21 $
+*  $Revision: 1.70 $
 */
 #include "system.h"
 
@@ -1039,7 +1039,7 @@ public:
 
         if(victim->in_room == bard->in_room) {
             do_say(victim, "You foul, lying scum!  You'll die for that!", 0);
-            player_attack(ch, victim);
+            player_attack(bard, victim);
             StartFight(victim, caster(), false, false);
         } else {
             do_say(victim, "I'll kill that lying scum!", 0);
@@ -1464,7 +1464,7 @@ public:
 
         if(victim->in_room == bard->in_room) {
             do_say(victim, "You foul, lying scum!  You'll die for that!", 0);
-            player_attack(ch, victim);
+            player_attack(bard, victim);
             StartFight(victim, bard, false, false);
         } else {
             do_say(victim, "I'll moiderize the bum!", 0);
