@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:46 $
-*  $Revision: 1.52 $
+*  $Date: 2002/05/09 04:21:47 $
+*  $Revision: 1.53 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -337,6 +337,8 @@ SpecialProc*	ProcInList(SpecialProc* head, void* proc);
 
 int getstring(char** string, FILE* fp);
 int putstring(const char* string, FILE* fp);
+
+void ComputeExp(char_data* mob);
 
 extern const int PLAYER_VERSION;
 
