@@ -1,11 +1,11 @@
 #ROOMS
 #31100
 The Bridge of Sendic~
-  The Bridge descends to the ground east of here and connects with a major
-roadway, and is the only way to access the southern continent from
-Tyrsis. Back to the west is the Bridge, and Tyrsis.  Going north or south
-would mean leaping off the Bridge to your bloody death, therefore causing
-yourself to DT, but if you really want to do that, be my guest.
+  The Bridge descends to the ground east of here and connects with a
+major roadway, and is the only way to access the southern continent from
+Tyrsis.  Back to the west is the Bridge, and Tyrsis.  Going north or
+south would mean leaping off the Bridge to your bloody death, therefore
+causing yourself to DT, but if you really want to do that, be my guest.
 ~
 91 0 1
 D0
@@ -26,7 +26,7 @@ D3
 0 0 4724
 S
 #31101
-Leaping off the Bridge to your bloody death~
+Leaping Off the Bridge to Your Bloody Death~
   Greetings, Taco Lovers.  This is Tanis Half-Elven, God of Moonlight
 and Shadows, and today I shall be bringing you the first Death Trap of
 the southern continent.  I would like to thank you for stepping into
@@ -40,11 +40,11 @@ the prompt, and have a NICE day.
 91 0 1
 S
 #31102
-On the roadway~
+On the Roadway~
   You stand at the origin of the road system of the southern continent. 
 The road leads east along the coast, and south towards a mountain range. 
 A worn path leads off northward and to the west is the Bridge of Sendic. 
-You will find that most roadways on this  continent follow the coast, for
+You will find that most roadways on this continent follow the coast, for
 all construction crews that ventured into the heart of the continent were
 either missing or their remains were found in the fecal matter of wild
 beasts.  Needless to say, you're in for a hell of a ride.
@@ -64,7 +64,7 @@ D0
 0 0 11729
 S
 #31103
-On the roadway~
+On the Roadway~
   The roadway leads east and west, and forks off to the southeast.  The
 ocean lies to the north.
 ~
@@ -83,7 +83,7 @@ D3
 0 -1 31102
 S
 #31104
-On the roadway~
+On the Roadway~
   The roadway leads east and west.
 ~
 91 0 2
@@ -97,7 +97,7 @@ D3
 0 -1 31103
 S
 #31105
-On the roadway~
+On the Roadway~
   The roadway leads east and west.
 ~
 91 0 2
@@ -111,7 +111,7 @@ D3
 0 -1 31104
 S
 #31106
-On the roadway~
+On the Roadway~
   The roadway leads east and west.
 ~
 91 0 2
@@ -125,7 +125,7 @@ D3
 0 -1 31105
 S
 #31107
-On the roadway~
+On the Roadway~
   The roadway continues east and west.  To the east at the edge of a bay
 is a small recently built fort.  A thin trail of smoke over the palisade
 can be seen, giving proof that someone lives there.
@@ -143,11 +143,12 @@ D3
 0 -1 31106
 E
 sign~
-A small sign on the gate proudly proclaims "Kalos' Wilderness
-Outfitters."~
+  A small sign on the gate proudly proclaims "Kalos' Wilderness
+Outfitters."
+~
 S
 #31108
-At the shore~
+At the Shore~
   You are standing on the shore of a bay.  To the west is a small, newly
 built palisade with a small sign on the gate.  Beyond the wall you can
 see a small stream of smoke rising from a building on the other side of
@@ -166,11 +167,12 @@ gate~
 0 0 7150
 E
 sign~
-A small sign on the gate proudly proclaims "Kalos' Wilderness Outfitters."
+  A small sign on the gate proudly proclaims "Kalos' Wilderness
+Outfitters."
 ~
 S
 #31109
-On a pontoon bridge~
+On a Pontoon Bridge~
   The pontoons vibrate and sway alarmingly with your motion, but don't
 worry, in actuality these kind of bridges are very safe.  To the west is
 the shore, and the bridge continues the east, leading to a small island.
@@ -186,7 +188,7 @@ D3
 0 -1 31108
 S
 #31110
-On a pontoon bridge over the bay~
+On a Pontoon Bridge Over the Bay~
   You are now halfway across the pontoon bridge.  The bridge continues
 west to the shore, and east to the island.
 ~
@@ -201,7 +203,7 @@ D3
 0 -1 31109
 S
 #31111
-On the pontoon bridge~
+On the Pontoon Bridge~
   The bridge has brought you to a small island in the bay.  The pontoons
 lie to the west.
 ~
@@ -216,7 +218,7 @@ D3
 0 -1 31110
 S
 #31112
-The shore of the island~
+The Shore of the Island~
   There is a path leading east along the island, or you could head north
 into a wooded area.  The pontoon bridge is west of here, and to the south
 is the bay.
@@ -240,9 +242,9 @@ D2
 0 0 10500
 S
 #31113
-A path on the island~
+A Path on the Island~
   Who woulda thunk it, you're on a path on the island.  You can go east
-or west. Have a nice day.
+or west.  As a bonus there is an exit to the north.  Have a nice day.
 ~
 91 0 2
 D1
@@ -259,7 +261,7 @@ D0
 0 0 10422
 S
 #31114
-On the path~
+On the Path~
   A large fork is sticking out of the dirt of the path.  There is
 something written on it.
 ~
@@ -278,14 +280,12 @@ D3
 0 -1 31113
 E
 fork path~
-The land to the north of this fork is ruled by the mighty King Tephanis.
-~
-E
-fork~
+  "The land to the north of this fork is ruled by the mighty King
+Tephanis."
 ~
 S
 #31115
-On the island path~
+On the Island Path~
   The path leads west over the island and east to the shore.  North of
 you the woods are far to thick to penetrate, and if you can believe it,
 the bay is still to the south.
@@ -301,7 +301,7 @@ D3
 0 0 31228
 S
 #31116
-The eastern shore of the island~
+The Eastern Shore of the Island~
   The island lies off to the west, and the mainland is to your east over
 a pontoon bridge.
 ~
@@ -316,7 +316,7 @@ D3
 0 -1 31115
 S
 #31117
-Entering the woods~
+Entering the Woods~
   You can catch a glimpse of a tower over the treetops to the northeast. 
 The trail you are following leads north into the woods, and south to the
 beach.
@@ -332,9 +332,9 @@ D2
 0 -1 31112
 S
 #31118
-In the woods~
+In the Woods~
   The path curves off to the east through the woods, and south towards
-the beach. You notice that there seems to be no mammalian life here, all
+the beach.  You notice that there seems to be no mammalian life here, all
 you can see is reptilian.
 ~
 91 0 3
@@ -352,7 +352,7 @@ D0
 0 0 10655
 S
 #31119
-The forest clears~
+The Forest Clears~
   You have come across a sudden clearing in the forest.  To the north
 stands a dark and dangerous-looking tower.  The trail leads west into the
 woods.
@@ -368,7 +368,7 @@ D3
 0 -1 31118
 S
 #31120
-On the pontoon bridge~
+On the Pontoon Bridge~
   You stand at one end of a pontoon bridge.  An island is west of you,
 and the bridge stretches east over the bay, leading to the mainland.
 ~
@@ -383,7 +383,7 @@ D3
 0 -1 31116
 S
 #31121
-On the pontoon bridge~
+On the Pontoon Bridge~
   As you walk along the bridge, the sky darkens.  A storm is brewing.  If
 you don't wish for a wave to wash you under the sea, I would hurry along.
 ~
@@ -398,14 +398,14 @@ D3
 0 -1 31120
 S
 #31122
-A wave sweeps you from the bridge.~
+A Wave Sweeps You From the Bridge~
   As the water swirls around you, you panic, in fear for your life and
 perhaps your immortal soul.
 ~
 91 0 -1 30 6051 1 9 0 0
 S
 #31123
-On the pontoon bridge~
+On the Pontoon Bridge~
   The storm has abated.  The mainland lies to the east, while the bridge
 to the island continues west.
 ~
@@ -420,7 +420,7 @@ D3
 0 -1 31121
 S
 #31124
-On the eastern shore of the bay~
+On the Eastern Shore of the Bay~
   You stand at the edge of the bay.  The ocean lies to the north in all
 its majestic glory.  A pontoon bridge leads over the bay to an island. 
 There is a mountain range to the southeast, and the roadway returns,
@@ -437,7 +437,7 @@ D3
 0 -1 31123
 S
 #31125
-On the roadway~
+On the Roadway~
   You are on the northern roadway of this continent.  A bay is to the
 west, the roadway leads to the east, and a small path runs south towards
 the mountains.
@@ -457,7 +457,7 @@ D3
 0 -1 31124
 S
 #31126
-On the roadway~
+On the Roadway~
   You are walking along the roadway, which leads east and west.
 ~
 91 0 2
@@ -471,7 +471,7 @@ D3
 0 -1 31125
 S
 #31127
-On the roadway~
+On the Roadway~
   You are on the roadway which leads east and has turned south to follow
 the contour of the continent.
 ~
@@ -486,7 +486,7 @@ D3
 0 -1 31126
 S
 #31128
-On the roadway~
+On the Roadway~
   The roadway runs north and south.
 ~
 91 0 2
@@ -500,7 +500,7 @@ D2
 0 -1 31129
 S
 #31129
-On the roadway~
+On the Roadway~
   The roadway turns east to follow the shore.  It also runs north.  To
 the south and the west is a dense forest.  You catch a glimpse of a tower
 over the treetops, but then it disappears.  Perhaps it was your
@@ -521,7 +521,7 @@ D2
 0 0 31162
 S
 #31130
-On the roadway~
+On the Roadway~
   The roadway runs east and west.  There is a cliff to the east.
 ~
 91 0 2
@@ -535,9 +535,9 @@ D3
 0 -1 31129
 S
 #31131
-On the roadway at the base of a cliff~
+On the Roadway at the Base of a Cliff~
   To the east is a very tall cliff that stretches south as far as you can
-see. The roadway leads back west, and turns south to run along the base
+see.  The roadway leads back west, and turns south to run along the base
 of the cliff.
 ~
 91 0 2
@@ -555,8 +555,8 @@ D4
 0 -1 31132
 S
 #31132
-Going up the cliff~
-  Congratulations! You, my dear mortal, have discovered the elusive art
+Going up the Cliff~
+  Congratulations!  You, my dear mortal, have discovered the elusive art
 of flying.  To reward you for your ever-vigilant levitation, you can
 continue up the side of this cliff.  Runner-ups will receive the home
 version of the Dead of Night for their computer.  Some members of our
@@ -573,7 +573,7 @@ D5
 0 -1 31131
 S
 #31133
-Nearing the top of the cliff~
+Nearing the Top of the Cliff~
   Um... well.. you're... uh... nearing the top of the cliff.
 ~
 91 0 8
@@ -587,7 +587,7 @@ D5
 0 -1 31132
 S
 #31134
-At the top of the cliff~
+At the Top of the Cliff~
   You stand at the top of the cliff.  Don't ask me how you came to stand
 on the rock by going straight up the side and not moving east to be on
 the brink, thats your problem.  As it is, there is a desert to your east,
@@ -611,7 +611,7 @@ D5
 0 -1 31133
 S
 #31135
-Entering the desert~
+Entering the Desert~
   You are in the desert.
 ~
 91 0 2
@@ -625,7 +625,7 @@ D3
 0 -1 31134
 S
 #31136
-In the desert~
+In the Desert~
   You are in the desert.
 ~
 91 0 2
@@ -647,7 +647,7 @@ D3
 0 -1 31135
 S
 #31137
-In the desert~
+In the Desert~
   You are in the desert.
 ~
 91 0 2
@@ -669,7 +669,7 @@ D3
 0 0 31137
 S
 #31138
-In the desert~
+In the Desert~
   You are in the desert.
 ~
 91 0 2
@@ -691,7 +691,7 @@ D3
 0 -1 31139
 S
 #31139
-In the desert~
+In the Desert~
   You are in the desert.
 ~
 91 0 2
@@ -713,7 +713,7 @@ D3
 0 0 31140
 S
 #31140
-In the desert~
+In the Desert~
   You are in the desert.
 ~
 91 0 2
@@ -735,7 +735,7 @@ D3
 0 0 31141
 S
 #31141
-In the desert~
+In the Desert~
   You are in the desert.
 ~
 91 0 2
@@ -757,7 +757,7 @@ D3
 0 0 31141
 S
 #31142
-In the desert~
+In the Desert~
   You are in the desert.
 ~
 91 0 2
@@ -779,7 +779,7 @@ D3
 0 0 31141
 S
 #31143
-The beginning of a small path~
+The Beginning of a Small Path~
   To the north is a recently built palisade, the sharpened tops of the
 the logs discouraging unwanted visitors.  A small gate is set in the
 wall, providing limited access into the fort.
@@ -801,9 +801,9 @@ A faint path leads towards a foreboding swamp.
 0 -1 31144
 S
 #31144
-On a small path~
+On a Small Path~
   The small path leads north to the roadway, and south to a
-dangerous-looking swamp. The path does not lead south very far, it cuts
+dangerous-looking swamp.  The path does not lead south very far, it cuts
 off just up ahead.
 ~
 91 0 2
@@ -817,7 +817,7 @@ D2
 0 -1 31145
 S
 #31145
-The end of the path~
+The End of the Path~
   Your path has terminated, and from the look of things, so have the
 people who were assigned to work on it.  Numerous human and dwarven
 skeletons lie here, most likely killed by some big nasty monster living
@@ -839,15 +839,15 @@ D3
 0 0 11976
 E
 note bloodstained blood stained stain~
-Hey guys, look at this!  I can write with my own blood!  Neat, huh?
+  "Hey guys, look at this!  I can write with my own blood!  Neat, huh?"
 ~
 S
 #31146
-At the edge of the swamp~
-  The murky, foul-smelling, and all around just plain nasty swamp lies south
-of you.  Sunshine and lollypops lie along the safe and happy small path to
-the roadway (tm) that is in a somewhat northernly direction.  You can choose
-either one, or go for the mystery prize in a box.
+At the Edge of the Swamp~
+  The murky, foul-smelling, and all around just plain nasty swamp lies
+south of you.  Sunshine and lollypops lie along the safe and happy small
+path to the roadway (tm) that is in a somewhat northernly direction.  You
+can choose either one, or go for the mystery prize in a box.
 ~
 91 0 2
 D0
@@ -860,10 +860,10 @@ D2
 0 -1 31147
 S
 #31147
-A murky swamp~
+A Murky Swamp~
   The air around you is dank and humid, smelling of rotting flesh.  Mist
-swirls all about, reducing visibility to zero.  The ground is mucky and seems
-to seek to drag you under.
+swirls all about, reducing visibility to zero.  The ground is mucky and
+seems to seek to drag you under.
 ~
 91 1 6
 D0
@@ -884,7 +884,7 @@ D3
 0 -1 31236
 S
 #31148
-In the mist~
+In the Mist~
   You are stumbling blindly through the mist.
 ~
 91 1 6
@@ -906,9 +906,9 @@ D3
 0 0 31149
 S
 #31149
-A murky swamp~
-  The air around you is dank and humid, smelling of rotting flesh.  You totally
-lose your sense of direction, and it seems impossible to leave.
+A Murky Swamp~
+  The air around you is dank and humid, smelling of rotting flesh.  You
+totally lose your sense of direction, and it seems impossible to leave.
 ~
 91 1 -1 40 31150 1 6
 D0
@@ -929,7 +929,7 @@ D3
 0 0 31149
 S
 #31150
-The ground opens up at your feet~
+The Ground Opens Up at Your Feet~
   You are being pulled into a sinkhole in the swamp!
 ~
 91 0 -1 30 31151 1 3
@@ -958,7 +958,7 @@ incredible rate of speed to infinity... and beyond!
 91 0 -1 20 6037 1 0
 S
 #31152
-On a small path~
+On a Small Path~
   You are on a small dirt path leading southward towards the mountains.
 ~
 91 0 2
@@ -972,7 +972,7 @@ D2
 0 0 31153
 S
 #31153
-On a small path~
+On a Small Path~
   The mountains are growing closer.
 ~
 91 0 4
@@ -986,7 +986,7 @@ D2
 0 0 31154
 S
 #31154
-A small path in the mountains~
+A Small Path in the Mountains~
   The path leads up the side of one of the mountains, curving east
 slightly as to make the ascent not quite so steep.
 ~
@@ -1001,7 +1001,7 @@ D1
 0 0 31155
 S
 #31155
-A small path in the mountains~
+A Small Path in the Mountains~
   The path leads up the mountain.
 ~
 91 0 5
@@ -1015,7 +1015,7 @@ D4
 0 0 31156
 S
 #31156
-A small path in the mountains~
+A Small Path in the Mountains~
 
 ~
 91 0 5
@@ -1033,10 +1033,10 @@ D1
 0 0 10792
 S
 #31157
-At a small gorge in the mountain~
+At a Small Gorge in the Mountain~
   A small gorge (or a large crack, or a very petite canyon) lies directly
-before you. If you can fly, you can move on, if not you have no choice to
-climb down the side.
+before you.  If you can fly, you can move on, if not you have no choice
+to climb down the side.
 ~
 91 0 5
 D0
@@ -1053,7 +1053,7 @@ D5
 0 0 31158
 S
 #31158
-Descending the gorge~
+Descending the Gorge~
   You are climbing down the side.  Sunlight filters out, and soon shall
 be gone totally.
 ~
@@ -1082,7 +1082,7 @@ D4
 0 0 31158
 S
 #31160
-The trail continues to the south~
+The Trail Continues to the South~
   The trail continues to the south.
 ~
 91 0 -1 300 31161 1 8
@@ -1096,13 +1096,13 @@ D2
 0 0 31226
 S
 #31161
-A gust of wind pulls you down~
+A Gust of Wind Pulls You Down~
   The wind sucks you into the gorge!
 ~
 91 0 -1 10 5404 1 8
 S
 #31162
-At the edge of a forest~
+At the Edge of a Forest~
   You stand on the outskirts of a lush green forest.  Again, you catch a
 glimpse of what appears to be a tower over the treetops, but it is gone
 before you can be sure, and you can't find it again.
@@ -1118,10 +1118,10 @@ D2
 0 0 31163
 S
 #31163
-In the forest~
+In the Forest~
   As you enter the forest, the trees part before you, leaving a very
-obvious path. However, they also close up behind you, leaving you with no
-escape. A sign stands in the dirt here.
+obvious path.  However, they also close up behind you, leaving you with
+no escape.  A sign stands in the dirt here.
 ~
 91 0 3
 D2
@@ -1134,11 +1134,11 @@ D4
 0 0 10101
 E
 sign~
-Welcome, ye traveler, to Wayreth.
+  "Welcome, ye traveler, to Wayreth."
 ~
 S
 #31164
-In the forest~
+In the Forest~
   The trees still part before you, and they still close in behind you.
 ~
 91 0 3
@@ -1148,7 +1148,7 @@ D3
 0 0 31165
 S
 #31165
-In the forest~
+In the Forest~
   The trees still part before you, and they still close in behind you.
 ~
 91 0 3
@@ -1158,8 +1158,8 @@ D2
 0 0 31166
 S
 #31166
-In the forest~
-  You know the deal... The forest seems endless.
+In the Forest~
+  You know the deal...  The forest seems endless.
 ~
 91 0 3
 D1
@@ -1168,7 +1168,7 @@ D1
 0 0 4950
 S
 #31167
-On the roadway at the base of the cliff~
+On the Roadway at the Base of the Cliff~
   The roadway runs along the base of the cliff, descending into a crevice
 which prevents movement in any direction other than north or south.
 ~
@@ -1183,7 +1183,8 @@ D2
 0 0 31168
 S
 #31168
-On the road through the crevice~
+On the Road Through the Crevice~
+
 ~
 91 0 5
 D0
@@ -1196,7 +1197,7 @@ D2
 0 0 31169
 S
 #31169
-On the road through the crevice~
+On the Road Through the Crevice~
 
 ~
 91 0 5
@@ -1210,10 +1211,10 @@ D2
 0 0 31170
 S
 #31170
-The crevice levels out~
+The Crevice Levels Out~
   The crevice surfaces, leaving you fully aboveground.  You find yourself
 at the east coast of the continent, the ocean stretching as far as the
-eye can see. The roadway still continues south.
+eye can see.  The roadway still continues south.
 ~
 91 0 2
 D0
@@ -1226,7 +1227,7 @@ D2
 0 0 31171
 S
 #31171
-On the roadway~
+On the Roadway~
   The ocean lies east of you, and you can see it a ways to the south as
 well. The roadway runs north and south.
 ~
@@ -1241,7 +1242,7 @@ D2
 0 0 31172
 S
 #31172
-On the roadway~
+On the Roadway~
   The road turns, leading north and west.  A small pier extends south
 into the ocean, and a boat is docked there.
 ~
@@ -1260,7 +1261,7 @@ D3
 0 0 31174
 S
 #31173
-On a small pier~
+On a Small Pier~
   There is a small boat to the east.  The word 'Xanth' is engraved on the
 planks at your feet.
 ~
@@ -1275,7 +1276,7 @@ D1
 0 0 31178
 S
 #31174
-On the roadway~
+On the Roadway~
   The roadway leads east and west.  The ocean rages to the south, and
 there is a forest to the north.
 ~
@@ -1290,7 +1291,7 @@ D3
 0 0 31175
 S
 #31175
-On the roadway~
+On the Roadway~
   A small path leads north into the forest.
 ~
 91 0 2
@@ -1308,7 +1309,7 @@ D3
 0 0 31182
 S
 #31176
-A small path~
+A Small Path~
   You are on a small path, leading into the forest.
 ~
 91 0 3
@@ -1322,7 +1323,7 @@ D2
 0 0 31175
 S
 #31177
-In the woods~
+In the Woods~
   The trees are instantly all around you.
 ~
 91 0 3
@@ -1342,25 +1343,29 @@ On the ship to Xanth~
 91 0 -1 30 31179 1 1
 S
 #31179
-The boat pulls away from the dock~
+The Boat Pulls Away From the Dock~
   The boat begins moving and picks up speed.
 ~
 91 0 -1 30 31180 1 1
 S
 #31180
-The boat fairly flys over the water~
+The Boat Fairly Flys Over the Water~
   You are moving very, very fast.  This is not like the old boat to
 Xanth, I don't have the time to build a huge string of rooms 8-)
 ~
 91 0 -1 30 31181 1 1
 S
 #31181
-Xanth sighted!~
-Empty~
+Xanth Sighted!~
+  The strange place called Xanth appears on the horizon as the boat
+rapidly continues on its way.  The boat makes no signs of slowing down
+either, plowing onwards straight towards the shoreline which shows no
+signs of an easy landing.
+~
 91 0 -1 30 6432 1 1
 S
 #31182
-On the roadway~
+On the Roadway~
 
 ~
 91 0 2
@@ -1374,7 +1379,8 @@ D3
 0 0 31183
 S
 #31183
-On the roadway~
+On the Roadway~
+
 ~
 91 0 2
 D1
@@ -1387,7 +1393,8 @@ D3
 0 0 31184
 S
 #31184
-On the roadway~
+On the Roadway~
+
 ~
 91 0 2
 D1
@@ -1400,8 +1407,8 @@ D3
 0 0 31185
 S
 #31185
-On the roadway~
-How blah.
+On the Roadway~
+  How blah.
 ~
 91 0 2
 D1
@@ -1414,7 +1421,7 @@ D3
 0 0 31186
 S
 #31186
-A small boathouse extends from the roadway~
+A Small Boathouse Extends From the Roadway~
   The roadway leads east and west, and a small, ramshackle boathouse
 stands on the oceans shore to the south.
 ~
@@ -1433,7 +1440,7 @@ D3
 0 0 31187
 S
 #31187
-On the roadway~
+On the Roadway~
   The roadway leads east and west.
 ~
 91 0 2
@@ -1447,11 +1454,11 @@ D3
 0 0 31188
 S
 #31188
-The banks of a large river~
+The Banks of a Large River~
   There is a large, raging river to the west, any attempts by the
 construction crews to cross it were met with bloody death and
-dismemberment.  Due to these unfortunate occurrences, the workers named it
-the River of the Dead.  The roadway leads due north, away from the river,
+dismemberment.  Due to these unfortunate occurrences, the workers named
+it the River of Death.  The roadway leads due north, away from the river,
 which leads north-west.
 ~
 91 0 2
@@ -1469,7 +1476,7 @@ D3
 0 0 31206
 S
 #31189
-On the roadway~
+On the Roadway~
   The roadway leads into a small grove to the north.
 ~
 91 0 2
@@ -1483,7 +1490,7 @@ D2
 0 0 31188
 S
 #31190
-On the roadway in a small grove~
+On The Roadway in a Small Grove~
   Don't you read room titles?  This is the roadway, and it is in a small
 grove.
 ~
@@ -1498,7 +1505,7 @@ D2
 0 0 31189
 S
 #31191
-On the roadway in a small grove~
+On the Roadway in a Small Grove~
   The roadway leads through a small, very peaceful grove.  It is really
 very beautiful here.
 ~
@@ -1517,7 +1524,7 @@ D2
 0 0 31190
 S
 #31192
-On the roadway at the edge of a grove~
+On the Roadway at the Edge of a Grove~
   You stand at the edge of a small grove.  To the north of you, you can
 see dark clouds gathered in the sky.
 ~
@@ -1532,7 +1539,7 @@ D2
 0 0 31191
 S
 #31193
-On the roadway in bright darkness~
+On the Roadway in Bright Darkness~
   The darkness here is not absolute, but it is still pretty damned dark.
 ~
 91 1 3
@@ -1546,7 +1553,7 @@ D2
 0 0 31192
 S
 #31194
-Total darkness~
+Total Darkness~
   You are surrounded by complete and total darkness.  A feeling of
 incredible evil seems to seep from the very ground on which you stand.
 ~
@@ -1565,7 +1572,7 @@ D5
 0 0 5300
 S
 #31195
-On the roadway in bright darkness~
+On the Roadway in Bright Darkness~
   The darkness here is not absolute, but its still pretty damned dark.
 ~
 91 1 2
@@ -1579,9 +1586,9 @@ D2
 0 0 31194
 S
 #31196
-On the roadway~
- The roadway leads northwest and south.  Black clouds fill the sky to the
-south.
+On the Roadway~
+  The roadway leads northwest and south.  Black clouds fill the sky to
+the south.
 ~
 91 0 2
 D2
@@ -1594,7 +1601,7 @@ D3
 0 0 31197
 S
 #31197
-On the roadway~
+On the Roadway~
   The roadway leads northwest and southeast.
 ~
 91 0 2
@@ -1608,7 +1615,7 @@ D1
 0 0 31196
 S
 #31198
-On the roadway~
+On the Roadway~
   The roadway leads northwest and southeast.
 ~
 91 0 2
@@ -1622,7 +1629,7 @@ D3
 0 0 31199
 S
 #31199
-The banks of a large river~
+The Banks of a Large River~
   There is a large, raging river to the west, any attempts by the
 construction  crews to cross it were met with bloody death and
 dismemberment.  The roadway leads northwest and southeast.
@@ -1642,7 +1649,7 @@ D3
 0 0 31202
 S
 #31200
-On the roadway~
+On the Roadway~
   The roadway leads northwest and southeast.
 ~
 91 0 2
@@ -1656,7 +1663,7 @@ D3
 0 0 31201
 S
 #31201
-On the roadway~
+On the Roadway~
   The roadway leads northwest and southeast.
 ~
 91 0 2
@@ -1702,7 +1709,7 @@ D2
 0 0 31205
 S
 #31205
-Down a waterfall~
+Down a Waterfall~
   You can see very little due to the spray.
 ~
 91 0 -1 10 31209 1 7 0 0
@@ -1759,13 +1766,13 @@ depths.
 91 0 -1 10 31212 1 9 0 0
 S
 #31212
-You frantically swim upward~
+You Frantically Swim Upward~
   You strive to reach the air... the surface is just above you.
 ~
 91 0 -1 30 6207 1 9 0 0
 S
 #31213
-In a small boathouse~
+In a Small Boathouse~
   Everything is covered with dust.  A boat is tied to a small dock to the
 south.
 ~
@@ -1780,7 +1787,7 @@ D2
 0 0 31214
 S
 #31214
-On a rickety dock~
+On a Rickety Dock~
   The boathouse stands to the north, and a boat is tied to the south.
 ~
 91 0 1
@@ -1794,7 +1801,7 @@ D2
 0 0 31215
 S
 #31215
-On a boat~
+On a Boat~
   You're in a small boat that rocks and sways below you.
 ~
 91 0 -1 30 31216 1 1
@@ -1804,13 +1811,13 @@ D0
 0 0 31214
 S
 #31216
-The rope snaps!~
- The boat is carried away by a surprisingly strong current.
+The Rope Snaps!~
+  The boat is carried away by a surprisingly strong current.
 ~
 91 0 -1 10 31217 1 1
 S
 #31217
-The boat is pulled by the current~
+The Boat is Pulled by the Current~
   An amazingly strong current rushes your small craft south.
 ~
 91 0 -1 10 31218 1 1
@@ -1831,7 +1838,7 @@ life.
 91 1024 -1 10 31220 1 1
 S
 #31220
-You see the end~
+You See the End~
   You realize now what the roaring sound is.  You have come to the Edge
 Of The World, and the sound is that of water plunging into the void. 
 Soon you too will fall off the edge.
@@ -1902,9 +1909,9 @@ D3
 0 0 31227
 S
 #31227
-On a stairway carved into the mountain~
-'Where do those stairs go?'
-'Up.'
+On a Stairway Carved into the Mountain~
+  'Where do those stairs go?'
+  'Up.'
 ~
 91 0 5
 D1
@@ -1917,9 +1924,9 @@ D4
 0 0 4850
 S
 #31228
-A fork in the path~
-  A large fork is sticking out of the dirt of the path.  There is something
-written on it.
+A Fork in the Path~
+  A large fork is sticking out of the dirt of the path.  There is
+something written on it.
 ~
 91 0 5
 D1
@@ -1934,9 +1941,15 @@ D3
 ~
 ~
 0 0 31113
+E
+fork large~
+  There is something written here.
+
+  "There is nothing written on this fork."
+~
 S
 #31229
-In a small grove~
+In a Small Grove~
   Gee, this sure is a bright and cheery grove.  Kinda makes you want to
 vomit.
 ~
@@ -1951,7 +1964,7 @@ D3
 0 0 31191
 S
 #31230
-At the edge of the grove~
+At the Edge of the Grove~
   You stand at the edge of the grove, naturally.  To the north is a nice,
 cheery, grassy field full of sunshine and love.
 ~
@@ -1966,10 +1979,10 @@ D3
 0 0 31229
 S
 #31231
-A murky swamp~
+A Murky Swamp~
   The air around you is dank and humid, smelling of rotting flesh.  Mist
-swirls all about, reducing visibility to zero.  The ground is mucky and seems
-to seek to drag you under.
+swirls all about, reducing visibility to zero.  The ground is mucky and
+seems to seek to drag you under.
 ~
 81 1 6
 D0
@@ -1990,10 +2003,10 @@ D3
 0 -1 31231
 S
 #31232
-A murky swamp~
+A Murky Swamp~
   The air around you is dank and humid, smelling of rotting flesh.  Mist
-swirls all about, reducing visibility to zero.  The ground is mucky and seems
-to seek to drag you under.
+swirls all about, reducing visibility to zero.  The ground is mucky and
+seems to seek to drag you under.
 ~
 81 1 6
 D0
@@ -2014,10 +2027,10 @@ D3
 0 -1 31231
 S
 #31233
-A murky swamp~
+A Murky Swamp~
   The air around you is dank and humid, smelling of rotting flesh.  Mist
-swirls all about, reducing visibility to zero.  The ground is mucky and seems
-to seek to drag you under.
+swirls all about, reducing visibility to zero.  The ground is mucky and
+seems to seek to drag you under.
 ~
 81 1 6
 D0
@@ -2038,10 +2051,10 @@ D3
 0 -1 31149
 S
 #31234
-A murky swamp~
+A Murky Swamp~
   The air around you is dank and humid, smelling of rotting flesh.  Mist
-swirls all about, reducing visibility to zero.  The ground is mucky and seems
-to seek to drag you under.
+swirls all about, reducing visibility to zero.  The ground is mucky and
+seems to seek to drag you under.
 ~
 81 1 -1 0 31237 2 35 6
 D0
@@ -2062,11 +2075,11 @@ D3
 0 -1 31149
 S
 #31235
-At the edge of the swamp~
-  To the south a tower peeks over the trees, its twisting dark design seeming
-to be just another ancient tree breaking through the thick canopy for a
-share of sunshine.  To the north, the ground softens and the swamp waters
-hide unknown secrets.
+At the Edge of the Swamp~
+  To the south a tower peeks over the trees, its twisting dark design
+seeming to be just another ancient tree breaking through the thick canopy
+for a share of sunshine.  To the north, the ground softens and the swamp
+waters hide unknown secrets.
 ~
 81 0 3
 D0
@@ -2079,10 +2092,10 @@ D2
 0 -1 30926
 S
 #31236
-A murky swamp~
+A Murky Swamp~
   The air around you is dank and humid, smelling of rotting flesh.  Mist
-swirls all about, reducing visibility to zero.  The ground is mucky and seems
-to seek to drag you under.
+swirls all about, reducing visibility to zero.  The ground is mucky and
+seems to seek to drag you under.
 ~
 81 1 6
 D0
@@ -2103,7 +2116,7 @@ D3
 0 -1 31231
 S
 #31237
-A murky swamp~
+A Murky Swamp~
   The air around you is dank and humid, smelling of rotting flesh.  Mist
 swirls all about, reducing visibility to zero.  The ground is mucky and
 seems to seek to drag you under.  Through the trees you catch glimpses of
