@@ -2,8 +2,8 @@
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/08/10 14:36:26 $
-*  $Revision: 1.43 $
+*  $Date: 2002/08/18 22:43:49 $
+*  $Revision: 1.43.2.1 $
 */
 #include "system.h"
 
@@ -64,7 +64,7 @@ public:
     };
 
     virtual bool Command(char_data *targ, char_data* ch,
-                            OccurType type, int cmd, const void *arg,
+                            int cmd, const void *arg,
                             SpecialProc *sp) {
         /* this is an intercepted command,
            let's first see if it's a direction */
@@ -91,7 +91,7 @@ public:
     }
 
     virtual bool Enter(char_data* targ, char_data* ch,
-                          OccurType type, int cmd, const void* arg,
+                          int cmd, const void* arg,
                           SpecialProc* sp) {
         if(ch == NULL && !m_inroom)
             m_inroom = targ->in_room;
