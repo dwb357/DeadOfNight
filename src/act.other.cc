@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.76 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:24 $
+*  $Revision: 1.77 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1124,7 +1124,8 @@ void do_mount(COMMAND_ARGS)
 	    }
 
 	    check = MountEgoCheck(ch, horse);
-	    if (check > 5) {
+	    room_data* rp = real_roomp(ch->in_room);
+	    if (check > 5 && (!rp || !IS_SET(rp->room_flags, PEACEFUL))) {
 		act("$N snarls and attacks!", 
 		    FALSE, ch, 0, horse, TO_CHAR);
 		act("as $n tries to mount $N, $N attacks $n!",
