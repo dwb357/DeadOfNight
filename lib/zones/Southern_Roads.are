@@ -806,7 +806,7 @@ Hey guys, look at this!  I can write with my own blood!  Neat, huh?
 S
 #31146
 At the edge of the swamp~
-The murky, foul-smelling, and all around just plain nasty swamp lies south
+  The murky, foul-smelling, and all around just plain nasty swamp lies south
 of you.  Sunshine and lollypops lie along the safe and happy small path to
 the roadway (tm) that is in a somewhat northernly direction.  You can choose
 either one, or go for the mystery prize in a box.
@@ -823,7 +823,7 @@ D2
 S
 #31147
 A murky swamp~
-The air around you is dank and humid, smelling of rotting flesh.  Mist
+  The air around you is dank and humid, smelling of rotting flesh.  Mist
 swirls all about, reducing visibility to zero.  The ground is mucky and seems
 to seek to drag you under.
 ~
@@ -831,7 +831,7 @@ to seek to drag you under.
 D0
 ~
 ~
-0 -1 31146
+0 -1 31147
 D1
 ~
 ~
@@ -843,11 +843,11 @@ D2
 D3
 ~
 ~
-0 -1 31148
+0 -1 31236
 S
 #31148
 In the mist~
-You are stumbling blindly through the mist.
+  You are stumbling blindly through the mist.
 ~
 91 1 6
 D0
@@ -857,11 +857,11 @@ D0
 D1
 ~
 ~
-0 0 31149
+0 0 31147
 D2
 ~
 ~
-0 0 31149
+0 0 31148
 D3
 ~
 ~
@@ -869,7 +869,7 @@ D3
 S
 #31149
 A murky swamp~
-The air around you is dank and humid, smelling of rotting flesh.  You totally
+  The air around you is dank and humid, smelling of rotting flesh.  You totally
 lose your sense of direction, and it seems impossible to leave.
 ~
 91 1 -1 40 31150 1 6
@@ -1841,8 +1841,8 @@ D5
 S
 #31226
 A trail along the mountain~
-You are still on a trail, still on a mountain.  Strangely, there is a staircase 
-to the west.
+  You are still on a trail, still on a mountain.  Strangely, there is a
+staircase to the west.
 ~
 91 0 0
 D0
@@ -1871,7 +1871,7 @@ D4
 S
 #31228
 A fork in the path~
-A large fork is sticking out of the dirt of the path.  There is something
+  A large fork is sticking out of the dirt of the path.  There is something
 written on it.
 ~
 91 0 0
@@ -1896,7 +1896,7 @@ S
 In a small grove~
 Gee, this sure is a bright and cheery grove.  Kinda makes you want to vomit.
 ~
-76 0 0
+76 0 3
 D1
 ~
 ~
@@ -1908,10 +1908,10 @@ D3
 S
 #31230
 At the edge of the grove~
-You stand at the edge of the grove, naturally.  To the north is a nice, cheery,
-grassy field full of sunshine and love.
+  You stand at the edge of the grove, naturally.  To the north is a nice,
+cheery, grassy field full of sunshine and love.
 ~
-76 0 0
+76 0 3
 D0
 ~
 ~
@@ -1920,6 +1920,143 @@ D3
 ~
 ~
 0 0 31229
+S
+#31231
+A murky swamp~
+  The air around you is dank and humid, smelling of rotting flesh.  Mist
+swirls all about, reducing visibility to zero.  The ground is mucky and seems
+to seek to drag you under.
+~
+81 1 6
+D0
+~
+~
+0 -1 31148
+D1
+~
+~
+0 -1 31232
+D2
+~
+~
+0 -1 31148
+D3
+~
+~
+0 -1 31231
+S
+#31232
+A murky swamp~
+  The air around you is dank and humid, smelling of rotting flesh.  Mist
+swirls all about, reducing visibility to zero.  The ground is mucky and seems
+to seek to drag you under.
+~
+81 1 6
+D0
+~
+~
+0 -1 31148
+D1
+~
+~
+0 -1 31233
+D2
+~
+~
+0 -1 31232
+D3
+~
+~
+0 -1 31231
+S
+#31233
+A murky swamp~
+  The air around you is dank and humid, smelling of rotting flesh.  Mist
+swirls all about, reducing visibility to zero.  The ground is mucky and seems
+to seek to drag you under.
+~
+81 1 6
+D0
+~
+~
+0 -1 31233
+D1
+~
+~
+0 -1 31234
+D2
+~
+~
+0 -1 31148
+D3
+~
+~
+0 -1 31149
+S
+#31234
+A murky swamp~
+  The air around you is dank and humid, smelling of rotting flesh.  Mist
+swirls all about, reducing visibility to zero.  The ground is mucky and seems
+to seek to drag you under.
+~
+81 1 6
+D0
+~
+~
+0 -1 31148
+D1
+~
+~
+0 -1 31148
+D2
+~
+~
+0 -1 31235
+D3
+~
+~
+0 -1 31149
+S
+#31235
+At the edge of the swamp~
+  To the south a tower peeks over the trees, its twisting dark design seeming
+to be just another ancient tree breaking through the thick canopy for a
+share of sunshine.  To the north, the ground softens and the swamp waters
+hide unknown secrets.
+~
+81 0 3
+D0
+~
+~
+0 -1 31234
+D2
+~
+~
+0 -1 7090
+S
+#31236
+A murky swamp~
+  The air around you is dank and humid, smelling of rotting flesh.  Mist
+swirls all about, reducing visibility to zero.  The ground is mucky and seems
+to seek to drag you under.
+~
+81 1 6
+D0
+~
+~
+0 -1 31147
+D1
+~
+~
+0 -1 31231
+D2
+~
+~
+0 -1 31148
+D3
+~
+~
+0 -1 31231
 S
 #MOBILES
 #OBJECTS

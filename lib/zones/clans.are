@@ -145,6 +145,86 @@ D0
 ~
 0 0 31083
 S
+#7090
+A Shaded Grove~
+description
+~
+0 524808 3
+D0
+~
+~
+0 -1 31235
+D2
+~
+~
+0 -1 7091
+S
+#7091
+Mystic Courtyard~
+description
+~
+0 524808 1
+D0
+~
+~
+0 -1 7090
+D1
+~
+~
+0 -1 7093
+D3
+~
+~
+0 -1 7092
+D4
+~
+~
+0 -1 7094
+D5
+~
+~
+0 -1 7095
+S
+#7092
+Mystic Knights~
+description
+~
+0 524808 0
+D1
+~
+~
+0 -1 7091
+S
+#7093
+A Quiet Lounge~
+description
+~
+0 557576 0
+D3
+~
+~
+0 -1 7091
+S
+#7094
+Mystic~
+description
+~
+0 524808 0
+D5
+~
+~
+0 -1 7091
+S
+#7095
+A Vault~
+description
+~
+0 524808 0
+D4
+~
+~
+0 -1 7091
+S
 #MOBILES
 #7050
 solarian guard~
@@ -225,6 +305,31 @@ An ATM Machine is here, property of the Solarians.
 1000 0 0
 P
 atm_machine
+#7090
+fountain marble drink~
+a marble fountain~
+A marble dragon rests in a fountain, spiting water into the air.~
+~
+17 0 0 0
+1000 1000 0 0
+0 0 0
+E
+dragon fountain~
+The dragon must have some sort of enchantment which pulls water from the
+pool and ejects it through the mouth of the dragon.~
+P
+fountain
+#7091
+atm machine slots~
+ATM machine~
+A magical device is mounted on the way here, with slots to accept and
+deliver coins.~
+~
+13 0 0 0
+0 0 0 0
+0 0 0
+P
+atm_machine
 #ZONE
 #1
 Clan Halls~
@@ -236,5 +341,7 @@ O 0 7053 1 7051		solarian rulebook
 O 0 7054 1 7050		solarian atm machine
 D 0 7056 1 2		lock vault door
 D 0 7054 3 2		lock vault door
+O 0 7090 2 7091		Mystic fountain
+O 0 7091 1 7095		Mystic atm machine
 S
 #SHOPS
