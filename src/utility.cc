@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/04/28 08:27:46 $						  *
-*  $Revision: 1.168 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/05/15 23:25:39 $						  *
+*  $Revision: 1.169 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1501,7 +1501,7 @@ obj_data* HasObject(char_data *ch, int obj_num)
 
 obj_data* ObjectInTree(obj_data* parent, int obj_vnum)
 {
-    obj_data* obj;
+    obj_data* obj = 0;
 
     if(0 == parent)
 	return 0;
@@ -2985,6 +2985,8 @@ void	CreateUndead(int room, int vnum) {
 
     zombie->exp = mob->exp * UNDEAD_SCALE;
     zombie->gold = 0;
+
+    zombie->alignment = min(mob->alignment, MAX_EVIL + 1);
 
     char_lurk_room(zombie, room);
 
