@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/04/21 17:13:41 $
-*  $Revision: 1.252 $
+*  $Author: dwb $
+*  $Date: 2003/04/28 12:12:29 $
+*  $Revision: 1.253 $
 ************************************************************************* */
 
 #include "system.h"
@@ -279,6 +279,19 @@ void do_auth(COMMAND_ARGS) {
         send_to_char("That player was not found.\n\r", ch);
 }
 
+const char* salt(void)
+{
+    const char encode[] =
+	"./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    static char str[3];
+
+    str[0] = encode[rand() & 0x3f];
+    str[1] = encode[rand() & 0x3f];
+    str[2] = 0;
+
+    return str;
+}
+
 void do_passwd(COMMAND_ARGS) {
     char name[MAX_INPUT_LENGTH], npasswd[MAX_INPUT_LENGTH];
     char_data* player;
@@ -347,7 +360,7 @@ void do_passwd(COMMAND_ARGS) {
         return;
     }
 
-    player->password = crypt(npasswd, player->name);
+    player->password = crypt(npasswd, salt());
 
     /*
      *   save char to file
