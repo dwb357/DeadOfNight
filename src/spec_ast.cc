@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/03/03 07:12:56 $
-*  $Revision: 1.15 $
+*  $Date: 1998/06/07 04:55:54 $
+*  $Revision: 1.16 $
 */
 #include "config.h"
 
@@ -24,6 +24,7 @@
 #include "act.h"
 #include "utils.h"
 #include "vnum.h"
+#include "trap.h"
 
 int astral_pool(struct char_data *targ, struct char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
@@ -503,6 +504,11 @@ int gate_proc(struct char_data* targ, struct char_data *ch,
 		destroy_gate(targ);
 	    do_look(ch, "", 0);
 	}
+
+	if (IS_SET(real_roomp(ch->in_room)->room_flags, DEATH) &&
+	    !IS_IMMORTAL(ch)) 
+	    do_death_trap(ch);
+
 	return TRUE;
     }
     
