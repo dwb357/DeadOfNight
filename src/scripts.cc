@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/06/13 20:17:01 $
-*  $Revision: 1.13 $
+*  $Date: 1996/07/14 02:15:06 $
+*  $Revision: 1.14 $
 **************************************************************************/
 
 
@@ -734,7 +734,8 @@ void find_replacement(game_data *go, struct script_data *sc,
     else
     {
 	if (vd)
-	    tar = find_var_object(VAR_VALUE(vd), go);
+	    if (!(tar = find_var_object(VAR_VALUE(vd), go)))
+		return;
 
        	// no var found, try "built-in" ones
 	else if (!str_cmp(var, "self"))
