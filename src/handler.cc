@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/06/22 06:40:46 $
-*  $Revision: 1.73 $
+*  $Date: 2002/06/28 02:46:46 $
+*  $Revision: 1.74 $
  ************************************************************************* */
 
 #include "system.h"
@@ -619,8 +619,10 @@ void extract_char(char_data *ch) {
     stop_fighting(ch);
     stop_charging(ch);
 
+    // we dont really want to change the position of the character
+    // at this time.
     if (MOUNTED(ch))
-        Dismount(ch, POSITION_STANDING);
+        Dismount(ch, GET_POS(ch));
 
     if (RIDDEN(ch))
         ThrowRider(ch, POSITION_STANDING);
