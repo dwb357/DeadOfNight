@@ -1,0 +1,640 @@
+#ROOMS
+#8050
+Entrance to the Pangaean Stadium.~
+You enter the large stadium.  This appears to be the walkway into the
+stadium itself.  Ahead of you are the rows and rows of seats for the
+spectators of the events.
+~
+0 720896 2
+D0
+~
+~
+0 0 3820
+D2
+~
+~
+0 0 8051
+S
+#8051
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.  The
+entrance to the stadium is to the north.
+~
+0 720896 2
+D0
+~
+~
+0 0 8050
+D1
+~
+~
+0 0 8052
+D2
+~
+~
+0 0 8054
+D3
+~
+~
+0 0 8053
+S
+#8052
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D1
+~
+~
+0 0 8071
+D2
+~
+~
+0 0 8055
+D3
+~
+~
+0 0 8051
+S
+#8053
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D1
+~
+~
+0 0 8051
+D2
+~
+~
+0 0 8056
+D3
+~
+~
+0 0 8070
+S
+#8054
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8069
+D1
+~
+~
+0 0 8055
+D2
+~
+~
+0 0 8073
+D3
+~
+~
+0 0 8056
+S
+#8055
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8052
+D1
+~
+~
+0 0 8072
+D2
+~
+~
+0 0 8057
+D3
+~
+~
+0 0 8054
+S
+#8056
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8053
+D1
+~
+~
+0 0 8054
+D2
+~
+~
+0 0 8058
+D3
+~
+~
+0 0 8069
+S
+#8057
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8055
+D1
+~
+~
+0 0 8055
+D2
+~
+~
+0 0 8073
+D3
+~
+~
+0 0 8056
+S
+#8058
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8071
+D1
+~
+~
+0 0 8059
+D2
+~
+~
+0 0 8064
+D3
+~
+~
+0 0 8060
+S
+#8059
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8062
+D1
+~
+~
+0 0 8053
+D2
+~
+~
+0 0 8063
+D3
+~
+~
+0 0 8058
+S
+#8060
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8061
+D1
+~
+~
+0 0 8058
+D2
+~
+~
+0 0 8061
+D3
+~
+~
+0 0 8068
+S
+#8061
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8055
+D1
+~
+~
+0 0 8073
+D2
+~
+~
+0 0 8060
+D3
+~
+~
+0 0 8072
+S
+#8062
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8069
+D1
+~
+~
+0 0 8057
+D2
+~
+~
+0 0 8059
+D3
+~
+~
+0 0 8062
+S
+#8063
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8059
+D1
+~
+~
+0 0 8062
+D2
+~
+~
+0 0 8071
+D3
+~
+~
+0 0 8070
+S
+#8064
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8058
+D1
+~
+~
+0 0 8065
+D2
+~
+~
+0 0 8074
+D3
+~
+~
+0 0 8066
+S
+#8065
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8054
+D1
+~
+~
+0 0 8061
+D2
+~
+~
+0 0 8067
+D3
+~
+~
+0 0 8064
+S
+#8066
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8066
+D1
+~
+~
+0 0 8064
+D2
+~
+~
+0 0 8053
+D3
+~
+~
+0 0 8067
+S
+#8067
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8061
+D1
+~
+~
+0 0 8066
+D2
+~
+~
+0 0 8073
+D3
+~
+~
+0 0 8074
+S
+#8068
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8074
+D1
+~
+~
+0 0 8060
+D2
+~
+~
+0 0 8074
+D3
+~
+~
+0 0 8068
+S
+#8069
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8070
+D1
+~
+~
+0 0 8056
+D2
+~
+~
+0 0 8054
+D3
+~
+~
+0 0 8069
+S
+#8070
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8071
+D1
+~
+~
+0 0 8053
+D2
+~
+~
+0 0 8069
+D3
+~
+~
+0 0 8070
+S
+#8071
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8065
+D1
+~
+~
+0 0 8072
+D2
+~
+~
+0 0 8058
+D3
+~
+~
+0 0 8052
+S
+#8072
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8063
+D1
+~
+~
+0 0 8072
+D2
+~
+~
+0 0 8057
+D3
+~
+~
+0 0 8055
+S
+#8073
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8054
+D1
+~
+~
+0 0 8054
+D2
+~
+~
+0 0 8070
+D3
+~
+~
+0 0 8067
+S
+#8074
+The Arena~
+The arena is very large stretching at least 20 rods across.  It's dirt
+surface has been neatly groomed but you can still see the faint stains of
+slain foes.  Even with the stands empty you feel your blood begin to pump
+harder and the shouts of previous competitions ring in your ears.
+~
+0 720896 2
+D0
+~
+~
+0 0 8065
+D1
+~
+~
+0 0 8067
+D2
+~
+~
+0 0 8072
+D3
+~
+~
+0 0 8068
+S
+#MOBILES
+#OBJECTS
+#8050
+pangaean stadium sign~
+the sign~
+A large sign proclaiming ALL COMBATANTS MUST READ THIS! is here.
+~
+~
+16 0 0 0
+0 0 0 0
+1000 0 0
+E
+sign~
+NOTICE:  All battles waged in this arena shall be kept in this arena. 
+Once a combatant has fled the arena you shall NOT pursue into the
+streets.  Failure to abide by this rule shall result in notification of
+the bounty hunters as to your identity.  
+
+NOTICE:  All battles waged in this arena are done so ONLY with agreement
+of both parties.  The combatants assume all risks and responsibilities
+and will NOT be reimbursed for any damages incurred during battle.
+
+~
+#ZONE
+#370
+Pangaea~
+8052 60 2
+O 0 8050 1 8050 	Pangaean Stadium Board
+S
+#SHOPS
