@@ -1187,6 +1187,10 @@ flowers grow from the vines, providing a pleasent view.  You see springs
 bubbling to the east, and a pile of used equipment to the west.
 ~
 0 576 3
+D0
+~
+~
+0 0 7669
 D1
 ~
 ~
@@ -1261,7 +1265,7 @@ D3
 0 0 7668
 S
 #7673
-Sanctuary of the Cleric~
+Sacntuary of the Cleric~
   An ancient Ewok stands here, one of the last of his kind, learned in
 the ways of the healing arts.  He leans forward, and whispers to you "
 type 'buy <spell>' and I will cast it upon you."
@@ -1521,7 +1525,7 @@ A large knight stands at attention here, carefully inspecting everyone as
 they walk by.  His armor, covered in the markings of the Mystics, sparkle
 in the sunlight.  His hand remains close to his sword, prepared for
 action at any moment.~
-0 0 1000 A 5
+64 0 1000 A 5
 80 -59 -59 80d8+4518 8d8+44
 0 0
 7 7 1
@@ -2133,18 +2137,17 @@ O 0 7629 1 7647
 * Mortals
 D 0 7659 5 2 
 * going to Pangaea 
-D 0 1211 4 2
 D 0 7660 2 1
 D 0 7659 0 1
 * thugs
 D 0 7665 4 1
 *black hand
-D 0 7661 4 2
+D 0 7661 4 1
 O 0 7639 1 7664		; board
 O 0 7601 1 7665
 *natural order
 M 0 7662 1 7673		; ewok cleric caster 
-D 0 7667 5 1
+D 0 7667 4 1
 * All Done, All Through
 S
 #SHOPS
