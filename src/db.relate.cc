@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/03/02 03:04:01 $
-*  $Revision: 1.16 $
+*  $Date: 1996/04/18 20:24:43 $
+*  $Revision: 1.17 $
  */
 
 #include "config.h"
@@ -297,6 +297,9 @@ void char_from_room(struct char_data *ch)
 	return;
     }
     
+    stop_fighting(ch);
+    stop_opponents(ch, ch->in_room);
+
     if(!IS_SET(ch->mob_act, ACT_LURKER))
     {
 	if(IS_PC(ch))
@@ -317,9 +320,6 @@ void char_from_room(struct char_data *ch)
 	    
 	rp->mob_count--;
     
-	stop_fighting(ch);
-	stop_opponents(ch, ch->in_room);
-
 	for(j = 0 ; j < MAX_WEAR ; ++j)
 	{
 	    struct obj_data*	obj = ch->equipment[j];

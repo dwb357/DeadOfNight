@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/03/26 05:10:17 $
-*  $Revision: 1.10 $
+*  $Author: dwb $
+*  $Date: 1996/04/02 03:13:51 $
+*  $Revision: 1.11 $
 */
 
 #include "config.h"
@@ -176,10 +176,11 @@ int bestlevel (int spellno)
 
    ability=spell_by_number(spellno);
 
-   lvl=ability->min_level[0];
+   lvl = LEVEL_RESERVED;
 
    for (x=1; x<MAX_LEVEL_IND; x++)
-      lvl=MIN(ability->min_level[x], lvl);
+       if(ability->min_level[x] && ability->min_level[x] < lvl)
+	   lvl = ability->min_level[x];
 
    return (lvl);
 }

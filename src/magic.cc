@@ -2,9 +2,9 @@
 *  file: newmagic.c , Implementation of spells.           Forbidden Lands *
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
-*  $Author: egreen $
-*  $Date: 1996/04/19 08:14:04 $
-*  $Revision: 1.40 $
+*  $Author: dwb $
+*  $Date: 1996/04/19 20:57:56 $
+*  $Revision: 1.41 $
 ************************************************************************* */
 
 #include "config.h"
@@ -100,7 +100,7 @@ void MakeCharmed(struct char_data* caster, struct char_data* victim,
     MakeAffect(caster, victim, SPELL_TYPE_SPELL,
 	       spell_type, 0, 0, AFF_CHARM,
 	       (GET_MAX_LEVEL(caster) + GET_INT(caster)) -
-	       (GET_MAX_LEVEL(victim) + GET_INT(victim)),
+	       (GET_MAX_LEVEL(victim) + GET_INT(victim)) - bonus,
 	       CHARM_COST(victim, caster),
 	       FALSE, FALSE, FALSE,
 	       (expire_proc) stop_follower, NULL);
