@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/02/06 08:08:32 $
-*  $Revision: 1.10 $
+*  $Date: 1996/02/06 18:20:44 $
+*  $Revision: 1.11 $
 */
 #include "config.h"
 
@@ -415,7 +415,7 @@ void do_camouflage(struct char_data *ch, char *argument, int cmd)
 
 void do_craft(struct char_data *ch, char *arg, int cmd)
 {
-  char buf[40];
+  char buf[MAX_INPUT_LENGTH];
 
   one_argument(arg,buf);
 
