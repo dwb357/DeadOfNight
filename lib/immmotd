@@ -1,22 +1,18 @@
 			 ** IMMORTAL MOTD **
-			     21 Dec 1998
+			     29 Dec 1998
 
 1.  Reminder, if you're seeing this it's changed, so READ it.
 
-2.  All clan zones are on hold until further notice, as well as the
+2.  Read the mortal motd (motd command).  With auto-rent
+    being... umm... strongly discouraged we can expect a sharp rise in
+    players using storage characters.  Please be on the lookout for
+    anybody transferring equipment between characters.  Penalty for
+    getting caught is forfeiture of ALL equipment, on both characters
+    if it's flagrant.
+
+3.  All clan zones are on hold until further notice, as well as the
     following: New_Thalos_Shops_Guilds.are, Northern_Roads.are,
     Tyrsis.are, Dark_Forest.are, Carnival.are, bart.are, Pangaea.are,
     Pancea_Manor.are, Haon-Dor_II.are, New_Shire.are, Southern_Roads.are.
     help_table, guilds also.  Please notify Sadis if any of these zones
     are changed.
-
-3.  New object flag, !LOCATE.  Only thing that has it right now is the
-    'quest baggie bag' for hiding quest objects from locate.
-
-4.  where #.keyword has been fixed.
-
-5.  Site bans should now be working on numeric addresses, let me know
-    if you have any problems with them.
-
-6.  deadedit 0.20 is up now.
-
