@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/20 04:10:40 $
-*  $Revision: 1.95 $
+*  $Date: 1998/12/26 05:25:41 $
+*  $Revision: 1.96 $
 */
 
 #include "config.h"
@@ -3122,7 +3122,7 @@ int possession_mob (char_data* targ, char_data *ch,
 
     act ("$n laughs insanely and reaches out with a clawed black hand!",
         TRUE, targ, 0, 0, TO_ROOM);
-    cast_spell(SPELL_VAMPYRIC_TOUCH, GET_MOB_LEVEL(targ), targ, "", 
+    cast_spell(SPELL_VAMPYRIC_TOUCH, GET_MAX_LEVEL(targ), targ, "", 
 	       SPELL_TYPE_SPELL, vict, 0);
 
     return (TRUE);
