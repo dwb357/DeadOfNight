@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/12/12 00:38:34 $
-*  $Revision: 1.24 $
+*  $Date: 1996/12/12 03:40:46 $
+*  $Revision: 1.25 $
 */
 
 #include "config.h"
@@ -616,7 +616,7 @@ int ChargeRent(struct char_data* ch)
     
     if(total_rent > gold)
     {
-	send_to_char("You dead beat!  You stiffed me on my rent!\n\r", ch);
+	send_to_char("\007\007You dead beat!  You stiffed me on my rent!\n\r", ch);
 	slog("Char ran out of money in rent");
 	WriteToImmort("Char ran out of money in rent", ch->invis_level);
 
