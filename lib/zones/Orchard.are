@@ -19,7 +19,7 @@ F
 #7451
 picker apple mike~
 Mike the apple picker~
-Tired and dirty the apple picker seems to hate his job.
+Tired and dirty, the apple picker seems to hate his job.
 ~
 The apple picker spends most of his time daydreaming.
 ~
@@ -72,7 +72,7 @@ beetle black large~
 the black beetle~
 A large black beetle slowly walks across the path.
 ~
-If you bother it, the beetle warns you away with a hisses.
+If you bother it, the beetle warns you away with a hiss.
 ~
 64 0 -300 S
 5 16 16 3d6+5 1d8+1
@@ -86,10 +86,10 @@ F
 ~
 #7455
 snake garter~
-the gartersnake~
-A cute little gartersnake slithers by.
+the garter snake~
+A cute little garter snake slithers by.
 ~
-The greenish gartersnake has a slight attitude.
+The greenish garter snake has a slight attitude.
 ~
 64 0 10 S
 4 17 17 4d2+11 1d8+0
@@ -136,11 +136,11 @@ F
 
 ~
 #7458
-fireant ant fire~
-the fireant~
-A red fireant wanders by.
+fire ant fire~
+the fire ant~
+A red fire ant wanders by.
 ~
-The fireant is thinking about attacking you.
+The fire ant is thinking about attacking you.
 ~
 64 0 -350 S
 6 15 15 6d8+2 1d8+2
@@ -172,8 +172,8 @@ F
 #OBJECTS
 #7450
 apple red~
-the Red Apple~
-A Red Apple looks delicious.
+the red apple~
+A red apple looks delicious.
 ~
 ~
 19 0 1 0
@@ -189,9 +189,9 @@ An old well draws your attention.
 100 0 -1 0
 10000 1 0
 #7453
-rusty machette~
-the rusty machette~
-A rusty machette lays on the ground.
+rusty machete~
+the rusty machete~
+A rusty machete lies on the ground.
 ~
 ~
 5 0 24577 65
@@ -200,7 +200,7 @@ A rusty machette lays on the ground.
 #7454
 swingblade wicked~
 the swingblade~
-A wicked looking swingblade lays on the ground.
+A wicked looking swingblade lies on the ground.
 ~
 ~
 5 0 8193 65
@@ -218,7 +218,7 @@ This wooden bench is under a shade branch.
 #7456
 bucket water~
 the water bucket~
-A sloping full water bucket sits here.
+A slopping full water bucket sits here.
 ~
 ~
 17 0 1 0
@@ -272,16 +272,16 @@ A rope belt is thrown carelessly on the ground.
 #7462
 shirt cotton~
 a cotton shirt~
-A white, hand woven shirt lays here.
+A white, hand-woven shirt lays here.
 ~
 ~
 9 0 9 0
 10 10 0 0
 2 1 0
 #7463
-sting wasps~
-a wasps sting~
-A wasps sting lies here ** Careful ** it's sharp.
+sting wasp~
+a wasp's sting~
+A wasp's sting lies here ** careful ** it's sharp.
 ~
 ~
 5 33554432 8193 0
@@ -296,14 +296,12 @@ A
 #ROOMS
 #7450
 New Orchard Entrance~
-**** SNIFF **** What is that smell?  To the North you see waving
+  **** SNIFF **** What is that smell?  To the north you see waving
 branches of large fruit bearing trees.
 
-****  AAAAHHHHHHHH ****   The freshness of country surroundings.
-You are surprised to find this orchard in the big city.
+  ****  AAAAHHHHHHHH ****   The freshness of country surroundings.  It is
+surprising that you would find an orchard in the big city.
 
-As you step forward, your mind returns to pleasant times from your
-youth.  With a light step you enter the Orchard.
 ~
 0 0 2
 D0
@@ -316,9 +314,9 @@ D3
 0 0 1400
 S
 #7451
-A brown pebble path.~
-The path you are on is no longer white.  Brown stains have turned
-the beautiful gravel path a dirty, unhealthy color.
+A Brown Pebble Path~
+  The path you are on is no longer white.  Brown stains have turned the
+beautiful gravel path a dirty, unhealthy color.
 ~
 0 0 2
 D0
@@ -331,10 +329,10 @@ D1
 0 -1 7453
 S
 #7452
-Another apple tree.~
-You are standing under the branches of a large apple tree.
-The tree has obviously received the very best of care from
-an experienced gardener.
+Another Apple Tree~
+  You are standing under the branches of a large apple tree.  The tree
+has obviously received the very best of care from an experienced
+gardener.
 ~
 0 0 2
 D1
@@ -348,11 +346,11 @@ D3
 S
 #7453
 Main Orchard Path~
-The white gravel path you are on continues to the West, North, and East.
-In those directions you see waving trees, signs of wildlife and you 
-think you can detect the red color of a ripe apple.
+  The white gravel path you are on continues to the west, north, and
+east.  In those directions you see waving trees, signs of wildlife and
+you think you can detect the red color of a ripe apple.
 
-Beyond the trees you can barely detect the sounds of a bustling city.
+  Beyond the trees you can barely detect the sounds of a bustling city. 
 The peace of this place is broken only by the sounds of insects and
 laborers picking the fruit.
 ~
@@ -375,9 +373,9 @@ D3
 0 -1 7451
 S
 #7454
-A freshly pruned tree.~
-The apple tree you are under has the fresh clip marks of a master
-gardener.  It seems to be quite healthy and responding well to it's
+A Freshly Pruned Tree~
+  The apple tree you are under has the fresh clip marks of a master
+gardener.  It seems to be quite healthy and responding well to its
 surgery.
 ~
 0 0 0
@@ -391,10 +389,9 @@ D3
 0 -1 7452
 S
 #7455
-A dirt path.~
-You are standing upon a dirt path many yards from the 
-Orchard Entrance.   Slight sounds of the city can be
-heard from this end of the Orchard.
+A Dirt Path~
+  You are standing upon a dirt path many yards from the orchard entrance.  
+Slight sounds of the city can be heard from this end of the orchard.
 ~
 0 0 0
 D0
@@ -407,10 +404,9 @@ D2
 0 -1 7454
 S
 #7456
-A busy tree.~
-This tree is busy with insects and other garden creatures.
-If the apples are still on the limbs then the insects are
-feasting.
+A Busy Tree~
+  This tree is busy with insects and other garden creatures.  If the
+apples are still on the limbs then the insects are feasting.
 ~
 0 0 2
 D0
@@ -428,15 +424,15 @@ D3
 S
 #7457
 Gardener's Shack~
-The old wooden door hangs precariously on thin leather straps.
-An ancient bell sits on a stool near the door...to summon the
-apple pickers obviously.
+  The old wooden door hangs precariously on thin leather straps.  An
+ancient bell sits on a stool near the door... to summon the apple pickers
+obviously.
 
-Few are the furnishings.  A bed, several blankets and stools 
-are along the far wall.  A wash basin and a three drawer
-dresser are in the Western corner of the tiny room.
+  Few are the furnishings.  A bed, several blankets and stools are along
+the far wall.  A wash basin and a three drawer dresser are in the Western
+corner of the tiny room.
 
-Near the old wood stove is a stack of kindling and a few pots.
+  Near the old wood stove is a stack of kindling and a few pots.
 ~
 0 0 0
 D1
@@ -445,12 +441,12 @@ D1
 0 -1 7456
 S
 #7458
-A huge apple tree.~
-The tree you are standing under is the biggest apple tree you have
-ever seen.  It more closely resembles an oak tree because of the 
-size of it's trunk and limbs.
+A Huge Apple Tree~
+  The tree you are standing under is the biggest apple tree you have ever
+seen.  It more closely resembles an oak tree because of the size of its
+trunk and limbs.
 
-Although old, this tree still has the vibrance of life that a much
+  Although old, this tree still has the vibrancy of life that a much
 younger tree would exhibit.
 ~
 0 0 0
@@ -468,12 +464,12 @@ D4
 0 -1 7459
 S
 #7459
-A small treehouse.~
-The young apple pickers have been very busy.  They have created a
-secret retreat for themselves from the rigors of work and the 
-insects and creatures of the Orchard.
+A Small Tree House~
+  The young apple pickers have been very busy.  They have created a
+secret retreat for themselves from the rigors of work and the insects and
+creatures of the orchard.
 
-Heck, I bet even the Gardener hasn't found this place.
+  Heck, I bet even the gardener hasn't found this place.
 ~
 0 0 0
 D5
@@ -483,11 +479,11 @@ D5
 S
 #7460
 An Orchard Clearing~
-You have found a very quiet, special place here in the center
-of the busy orchard.
+  You have found a very quiet, special place here in the center of the
+busy orchard.
 
-An ancient well dominates the clearing and it shows sign of 
-recent use.  A rope is coiled for use near the well's edge.
+  An ancient well dominates the clearing and it shows sign of recent use. 
+A rope is coiled for use near the well's edge.
 ~
 0 0 2
 D0
@@ -500,12 +496,12 @@ D2
 0 -1 7458
 S
 #7461
-A large apple tree.~
-Yellow ribbons have been tied around several of the branches of this
-young tree.  If you look closely you will see two branches on
-the ground which also have yellow ribbons on them.
+A Large Apple Tree~
+  Yellow ribbons have been tied around several of the branches of this
+young tree.  If you look closely you will see two branches on the ground
+which also have yellow ribbons on them.
 
-For some reason the gardener has decided to clip off the marked limbs.
+  For some reason the gardener has decided to clip off the marked limbs.
 ~
 0 0 2
 D0
@@ -519,11 +515,11 @@ D2
 S
 #7462
 The Western Path~
-This is the westernmost path of the orchard.  You can detect
-sounds from the city at this point and the trees are slightly
-smaller than the trees on the Eastern side.
+  This is the westernmost path of the orchard.  You can detect sounds
+from the city at this point and the trees are slightly smaller than the
+trees on the eastern side.
 
-Ahead and behind you are apple trees with fresh fruit ripening.
+  Ahead and behind you are apple trees with fresh fruit ripening.
 ~
 0 0 2
 D0
@@ -536,17 +532,16 @@ D2
 0 -1 7461
 S
 #7463
-A central path.~
-You are standing in the center of the Orchard.  This path
-is an ideal place to capture all of the sights and sounds
-of the orchard.
+A Central Path~
+  You are standing in the center of the orchard.  This path is an ideal
+place to capture all of the sights and sounds of the orchard.
 
-Apple pickers are moving about the trees, choosing only the
-best of the ripe apples.
+  Apple pickers are moving about the trees, choosing only the best of the
+ripe apples.
 
-Sounds of nature are everywhere.  Chirping of birds, squeaking 
-of field mice, the buzzing of flying insects..all combine
-to form the music of nature.
+  Sounds of nature are everywhere.  Chirping of birds, squeaking of field
+mice, the buzzing of flying insects all combine to form the music of
+nature.
 ~
 0 0 2
 D0
@@ -563,10 +558,10 @@ D2
 0 -1 7460
 S
 #7464
-A quiet path~
-Wild flowers are growing on both sides of this path.  The apple
-trees before and behind you, with their red apples, compliments
-the colors of the flowers.
+A Quiet Path~
+  Wild flowers are growing on both sides of this path.  The apple trees
+before and behind you, with their red apples, compliment the colors of
+the flowers.
 ~
 0 0 2
 D1
@@ -580,9 +575,9 @@ D3
 S
 #7465
 The Western Corner~
-This is the Western corner of the orchard.  The trees are younger
-than those on the East side of the orchard and produce less fruit.
-However, they still get the same attention as the other trees.
+  This is the western corner of the orchard.  The trees are younger than
+those on the east side of the orchard and produce less fruit.  However,
+they still get the same attention as the other trees.
 ~
 0 0 2
 D1
@@ -596,12 +591,12 @@ D2
 S
 #7466
 The North Path~
-This path meanders along the rear of the property line.  Dozens
-of apple trees can be seen as well as the apple pickers going
-about their business.
+  This path meanders along the rear of the property line.  Dozens of
+apple trees can be seen as well as the apple pickers going about their
+business.
 
-The city noise can only be slightly heard as you wander through
-this piece of country within a city.
+  The city noise can only be slightly heard as you wander through this
+piece of country within a city.
 ~
 0 0 2
 D0
@@ -614,12 +609,12 @@ D2
 0 -1 7455
 S
 #7467
-The staging area~
-Large apple crates have been stacked here at the back of 
-the orchard.  There must be dozens of them.
+The Staging Area~
+  Large apple crates have been stacked here at the back of the orchard. 
+There must be dozens of them.
 
-Birds are everywhere, catching and eating the insects 
-feeding on apple parts littered around the crates.
+  Birds are everywhere, catching and eating the insects feeding on apple
+parts littered around the crates.
 ~
 0 0 2
 D2
@@ -632,12 +627,12 @@ D3
 0 -1 7469
 S
 #7468
-A weedy path.~
-This path is seldom traveled as evidenced by it being overgrown
-with weeds.
+A Weedy Path~
+  This path is seldom traveled as evidenced by it being overgrown with
+weeds.
 
-Small rodents have built nests in the weeds and birds are
-chasing small insects.
+  Small rodents have built nests in the weeds and birds are chasing small
+insects.
 ~
 0 0 2
 D2
@@ -650,13 +645,13 @@ D3
 0 -1 7464
 S
 #7469
-The far tree~
-This far corner of the orchard must be a good fifty yards from 
-the entrance.
+The Far Tree~
+  This far corner of the orchard must be a good fifty yards from the
+entrance.
 
-The city noise does not penetrate this deeply into the Orchard.
-The buzzing of wasps and flies, the slithering of gartersnakes,
-the scurrying of rodents...these are the sounds you hear.
+  The city noise does not penetrate this deeply into the orchard.  The
+buzzing of wasps and flies, the slithering of garter snakes, the
+scurrying of rodents...these are the sounds you hear.
 ~
 0 0 2
 D1
@@ -702,9 +697,9 @@ E 3     7460     1     6
 E 4     7461     1     13
 E 5     7462     1     5
 E 6     7454     1     16
-M 0     7450     10     7456    PICKER
+M 0     7451     10     7456    PICKER
 E 1     7453     1     16
-M 0     7450     10     7467    PICKER
+M 0     7451     10     7467    PICKER
 M 0     7452     10     7455    WASP
 M 0     7452     10     7463    WASP
 E 1     7463     1     16
@@ -723,7 +718,7 @@ O 0     7450     10     7452    APPLE
 O 0     7450     10     7454    APPLE
 O 0     7450     10     7465    APPLE
 O 0     7450     10     7459    APPLE
-O 0     7455     1     7464    BENCH  
+O 0     7455     1     7464    BENCH
 O 0     7455     1     7459    BENCH
 O 0     7452     1     7460    WELL
 P 1     7452     1     7456    BUCKET IN WELL

@@ -6,7 +6,7 @@ Dundred Kalos, the shop's owner, is here organizing his shelves.
 ~
 As one might expect from someone brave enough to live on the savage
 frontier, Dundred Kalos is a very large man.  He stands seventy four
-inches tall, with muscles bulging apparent underneath his simple tunic. 
+inches tall, with muscles bulging apparent underneath his simple tunic.
 In contrast to his rugged nature, Dundred always is seen with a bright
 smile and welcomes the chance to talk to customers.
 ~
@@ -31,8 +31,8 @@ A young inn keeper sits behind the desk.
 ~
 Lars Drepper is the inn owner's son.  He gets the boring job of watching
 the desk, checking in new customers and keeping an eye on things.  His
-lax duties as the inn keeper has not made him fat or lazy; no one in part
-of the real survives long if they do.
+lax duties as the inn keeper has not made him fat or lazy; no one in this
+part of the realm survives long if they do.
 ~
 2 33554432 325 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -51,7 +51,7 @@ ulrich drepper bartender~
 Ulrich~
 Ulrich the bartender is here cleaning up the bar.
 ~
-Ulirch Drepper is another brave frontiersmen who has decided to set up an
+Ulrich Drepper is another brave frontiersmen who has decided to set up an
 inn in this small fort.  His sparse hair and worn face shows his age, but
 his muscular frame tells you he can handle the dangers of living on the
 frontier.
@@ -192,7 +192,7 @@ A small flask was dropped here.
 1 5000 1000
 E
 elixir herbal flask healing~
-A pungent oder emanates from this ceramic vial.  Its contents are
+A pungent odor emanates from this ceramic vial.  Its contents are
 contained by a small plug of soft wood.
 ~
 L
@@ -217,7 +217,7 @@ most savage areas of this part of the world.  Where you stand, the road
 branches south, leading towards the southern gate of the compound and
 into the swamps to the south of the village.  On the north side of the
 road is a well which provides water for the Fort.  Beyond that is Dundred
-Kalos's shop, the cornerstone of this community.
+Kalos' shop, the cornerstone of this community.
 ~
 78 524288 1
 D0
@@ -244,9 +244,9 @@ Fort.
 S
 #7151
 A Small Shop~
-  This small store is packed with various merchandise.  The mixture
-smells from the dried foods, leather goods, and oils assault your nose as
-you enter.  The owner has apparently concentrated on a range of goods,
+  This small store is packed with various merchandise.  The mixture of
+smells from the dried foods, leather goods, and oils assaults your nose
+as you enter.  The owner has apparently concentrated on a range of goods,
 knowing that there are no other shops within a week's journey to buy the
 necessities.
 ~
@@ -258,7 +258,7 @@ An open door leads outside to the small compound.~
 S
 #7152
 A Road~
-  The palisade walls have been extended westward, to make room for the 
+  The palisade walls have been extended westward, to make room for the
 two story Black Moon Inn recently constructed to the south.  To the
 north, Dundred Kalos has expanded his garden to take advantage of the
 extra room.  The road goes west out of the compound, and east towards an
@@ -290,10 +290,10 @@ A Garden~
   You are in Dundred Kalos' newly expanded garden.  The ripening
 vegetables make a colorful sight, with the bright yellows of the squash,
 the oranges of the pumpkins, the reds of the tomatoes, and the almost
-glowing violet of the katums mixing with the various shades of greens of
-the foliage.
-  The walls of the fort protect the north and west sides of the garden. 
-To the west is the side of Kalos' shop, and the road is to the south.
+glowing violet of the eggplants mixing with the various shades of greens
+of the foliage.  The walls of the fort protect the north and west sides
+of the garden. To the west is the side of Kalos' shop, and the road is to
+the south.
 ~
 0 524288 2
 D2
@@ -305,7 +305,7 @@ S
 #7154
 The Black Moon Tavern~
   The room is mostly filled with several wooden tables surrounded with
-crude chairs.  A polished bar sits near the western wall of this room. 
+crude chairs.  A polished bar sits near the western wall of this room.
 The pleasant smell of a home cooked meal drifts through the kitchen
 entrance behind the bar.  The north wall is taken up by a flight of
 stairs leading up to the receptionist and private rooms.  A curtained
@@ -373,7 +373,7 @@ A door leads into the inn.~
 S
 #7157
 The Black Moon Reception~
-  The top floor of the Inn consists of private rooms for overnight
+  The top floor of the inn consists of private rooms for overnight
 visitors.  A small desk sets at the top of the stairs for the
 receptionist to sit.  A short hallway leads to the locked rooms.
 ~
@@ -402,7 +402,7 @@ D3
 S
 #7159
 A Small Altar~
-  A small altar has been erected here, used in the worship of the gods. 
+  A small altar has been erected here, used in the worship of the gods.
 You get a sense of peace, and serenity here.  A bulletin board sits
 against the wall.
 ~
@@ -418,7 +418,7 @@ S
 7152 1 300 300 350 350
 7153 1 100 300 150 350
 7154 1 500 300 550 350
-7155 1 500 500 550 550
+7155 1 500 398 550 448
 7156 1 500 500 550 550
 7157 2 400 400 450 450
 7158 1 700 300 750 350
@@ -486,5 +486,5 @@ O 0     401     99     7155    # PC Board
 M 0     7151     1     7157    # Lars the Receptionist
 M 0     7152     1     7154    # Ulrich the Bartender
 X 0     404     7159
-O 0     404     99     7159    # imm-pc board 
+O 0     404     99     7159    # imm-pc board
 S

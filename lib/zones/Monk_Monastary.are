@@ -1,6 +1,6 @@
 #MOBILES
 #6900
-master cleric wis dm~
+master cleric~
 the master cleric~
 The master cleric is here, ready to instruct you.
 ~
@@ -58,7 +58,7 @@ bugbear~
 a bugbear~
 A bugbear stands here.
 ~
-He is furry, and nasty.  He looks like a mean walking carpet. You
+He is furry, and nasty.  He looks like a mean walking carpet.  You
 probably don't want to piss him off.
 ~
 36 32768 -300 A 0
@@ -132,7 +132,7 @@ F
 #6907
 blink dog~
 a blink dog~
-A blink dog stand here, randomly teleporting.
+A blink dog stands here, randomly teleporting.
 ~
 He doesn't stay still long enough to get a good look at him.
 ~
@@ -151,7 +151,7 @@ F
 #6908
 dragon blue~
 a blue dragon~
-A very young blue dragon.
+A very young blue dragon is here.
 ~
 She looks lost and confused.
 ~
@@ -192,7 +192,7 @@ spider giant~
 a giant spider~
 A giant spider scurries about.
 ~
-It is about 8 legs across, new measurement... not feet.
+It is about eight legs across - new measurement... not feet.
 ~
 32 0 0 A 0
 2 19 19 2d5 1d4
@@ -209,7 +209,7 @@ F
 #6911
 jackalwere~
 a jackalwere~
-A jackalwere looks at you.. You feel sleepy.
+A jackalwere looks at you.  You feel sleepy.
 ~
 It is a jackal-like creature, that has partially taken the shape of a
 man.
@@ -302,7 +302,7 @@ monk human female superior master~
 the female monk~
 A human female monk is sitting here praying and humming.
 ~
-A quite attractive female, however, from the callouses on her hands and
+A quite attractive female, however, from the calluses on her hands and
 feet, it would be advisable for you not to try anything on her that might
 get her upset.
 ~
@@ -321,9 +321,9 @@ monk human layman~
 the human monk~
 A human monk is here going about his daily duties.
 ~
-From the way that this monk walks and carries himself you can tell that
-he is fairly new to being a monk as he seems too much like a normal
-person (except for the monk robes he is wearing).
+>From the way that this monk walks and carries himself you can tell that
+he is fairly new to being a monk - he seems too much like a normal person
+(except for the monk robes he is wearing).
 ~
 192 0 0 A 0
 5 16 16 20 1d8+1
@@ -435,7 +435,7 @@ monk dwarf dwarven immaculate~
 the dwarven monk~
 A dwarven monk is here going about his daily duties.
 ~
-From the way that this monk walks and acts, you can tell that he is still
+>From the way that this monk walks and acts, you can tell that he is still
 fairly new as he grumbles as much as most dwarves when looked at.
 ~
 64 32768 0 A 0
@@ -472,9 +472,9 @@ monk human master~
 the human monk~
 A human monk is here going about his daily duties.
 ~
-From the way that this monk walks and acts, you get the impression that
-this guy is quite confident in his abilities to handle any problems that
-might come his way.
+>From the way that this monk walks and acts, you get the impression that
+he is quite confident in his abilities to handle any problems that might
+come his way.
 ~
 64 0 100 A 1
 15 6 6 15d8+123 2d8+6
@@ -493,7 +493,7 @@ A human monk is sitting here going over new acquisitions and making notes.
 ~
 Though very skilled in the arts of unarmed combat, this quiet fellow
 likes to spend a lot of his time taking care of the library and trying to
-increase the contents of the library.
+increase its contents.
 ~
 2 0 100 A 1
 15 6 6 15d8+123 2d8+6
@@ -510,7 +510,7 @@ monk human master praying~
 the human monk~
 A human monk is sitting here praying and humming.
 ~
-This monk has some noticeable callouses built up on his hands and feet
+This monk has some noticeable calluses built up on his hands and feet
 and you get the impression that a lot of time went into getting them that
 way.
 ~
@@ -529,8 +529,8 @@ monk human locque~
 Locque~
 Locque, a master monk, is walking here.
 ~
-This monk is quite strong looking and if he wasn't a monk, you would
-probably find this guy working as a bouncer at a bar.
+This monk is quite strong looking, and if he wasn't a monk, you would
+probably find him working as a bouncer at a bar.
 ~
 64 0 0 A 1
 20 1 1 20d8+241 2d8+11
@@ -564,9 +564,9 @@ monk grand master human~
 the grand master of monks~
 You see a human casually chopping up a few logs with... HIS HANDS!
 ~
-He calmly looks you over with a very impassive face. You also realize
+He calmly looks you over with a very impassive face.  You also realize
 that this guy could easily rip you apart with his bare hands from the way
-that he can chop those logs. He also carries around a pouch with the
+that he can chop those logs.  He also carries around a pouch with the
 money of the monastery... after all, can you think of a safer place?.
 ~
 2 0 0 A 2
@@ -679,7 +679,7 @@ L
 25
 #6904
 vial bless cure water holy potion~
-a vial of Holy water~
+a vial of holy water~
 A small vial of what appears to be water is on the ground.
 ~
 ~
@@ -688,8 +688,8 @@ A small vial of what appears to be water is on the ground.
 1 450 100
 #6905
 wafer holy~
-a Holy wafer~
-A small, light colored wafer with a Holy symbol on it lies here.
+a holy wafer~
+A small, light colored wafer with a holy symbol on it lies here.
 ~
 ~
 19 0 1 536870912
@@ -791,7 +791,7 @@ A long sword has been left here.
 #6915
 bronze breast plate~
 a bronze breast plate~
-A bronze breast plate is lying on the ground.
+A bronze breastplate is lying on the ground.
 ~
 ~
 9 0 9 73
@@ -881,7 +881,7 @@ A cup has been set here.
 #6925
 potion refresh green deep~
 a deep-green potion~
-a deep-green potion lies here.
+A deep-green potion lies here.
 ~
 ~
 10 64 16385 0
@@ -923,8 +923,8 @@ D2
 S
 #6901
 A Forest Path~
-  The trail goes deeper into the forest, but you can make out the
-outline of the Monk's Monastery further down the path. 
+  The trail goes deeper into the forest, but you can make out the outline
+of the monastery further down the path. 
 ~
 10 0 3
 D0
@@ -937,9 +937,9 @@ D2
 0 0 6900
 S
 #6902
-Further Down the Path~
-  You can now definitely make out the Monk's Monastery since you are
-almost outside the entranceway now. 
+Further down the Path~
+  You can now definitely make out the monastery since you are almost
+outside the entranceway now. 
 ~
 10 0 3
 D0
@@ -954,9 +954,9 @@ S
 #6903
 Outside the Monastery~
   This has got to be a religious building from all the chanting and
-humming that you hear coming from within.  You think you can hear
-some sounds of unarmed battle coming from towards the back which is
-straight ahead. 
+humming that you hear coming from within.  You think you can hear some
+sounds of unarmed battle coming from towards the back, which is straight
+ahead. 
 ~
 10 0 3
 D1
@@ -970,9 +970,9 @@ D2
 S
 #6904
 Entranceway to the Monastery~
-  To the East, a hallway leads into the rest of the monastery and the
-Practice Grounds in the back.  From the South you hear some chanting
-and the low hum of monks in prayer. 
+  To the east, a hallway leads into the rest of the monastery and the
+practice grounds in the back.  From the south you hear some chanting and
+the low hum of monks in prayer. 
 ~
 10 8 0
 D1
@@ -994,9 +994,9 @@ You can see outside the monastery
 S
 #6905
 Western End of Main Hallway~
-  The hallway continues East towards the training grounds though a
-smaller hallway is to the North.  You see a Dining Hall to the South
-of here. 
+  The hallway continues east towards the training grounds though a
+smaller hallway is to the north.  You see a dining hall to the south of
+here. 
 ~
 10 8 0
 D0
@@ -1018,8 +1018,8 @@ D3
 S
 #6906
 Middle of the Main Hallway~
-  The main hallway continues to the East towards the Training Grounds
-and to the West towards the Monastery's Entrance. 
+  The main hallway continues to the east towards the training grounds and
+to the west towards the monastery's entrance. 
 ~
 10 8 0
 D1
@@ -1033,10 +1033,9 @@ D3
 S
 #6907
 Eastern End of Main Hallway~
-  This East-West hallway goes East towards the Training Grounds and
-West towards the Monastery Entrance.  You hear the sounds of unarmed
-combat to the East and hear some faint humming coming back from the
-West. 
+  This east-west hallway goes east towards the training grounds and west
+towards the monastery entrance.  You hear the sounds of unarmed combat to
+the east and hear some faint humming coming back from the west. 
 ~
 10 8 0
 D1
@@ -1050,10 +1049,10 @@ D3
 S
 #6908
 Outside the Library~
-  You are in a small hallway outside of the Library which is to
-the West.  To the South is the Main Hallway, to the North is a monk's
-cell, and the small corridor to the East is lined with monk cells on
-both sides. 
+  You are in a small hallway outside of the library, which is to the
+west.  To the south is the main hallway, to the north is a monk's cell,
+and the small corridor to the east is lined with monk cells on both
+sides. 
 ~
 10 8 0
 D0
@@ -1075,9 +1074,9 @@ D3
 S
 #6909
 A Small Hallway~
-  This smallish hallway runs East-West and is lined with monk cells
-on both sides.  The cells each have a heavy curtain to provide the
-monks with a little bit of privacy when they are in their rooms. 
+  This smallish hallway runs east-west and is lined with monk cells on
+both sides.  The cells each have a heavy curtain to provide the monks
+with a little bit of privacy when they are in their rooms. 
 ~
 10 8 0
 D0
@@ -1099,9 +1098,9 @@ D3
 S
 #6910
 A Small Hallway~
-  This smallish hallway runs East-West and is lined with monk cells
-on both sides.  The cells each have a heavy curtain to provide the
-monks with a little bit of privacy when they are in their rooms. 
+  This smallish hallway runs east-west and is lined with monk cells on
+both sides.  The cells each have a heavy curtain to provide the monks
+with a little bit of privacy when they are in their rooms. 
 ~
 10 8 0
 D0
@@ -1123,9 +1122,9 @@ D3
 S
 #6911
 Turn in the Small Hallway~
-  The small hallway turns West down the corridor and South towards
-the Training Grounds.  Monk cells are to the North and East; and you
-faintly hear to sounds of unarmed combat towards the South. 
+  The small hallway turns west down the corridor and south towards
+the training grounds.  Monk cells are to the north and east and you
+faintly hear to sounds of unarmed combat towards the south. 
 ~
 10 8 0
 D0
@@ -1147,9 +1146,9 @@ D3
 S
 #6912
 End of a Small Hallway~
-  A curtain covers the entrance to a monk's cell to the East of here,
-a small corridor goes North to some more monk cells, and to the South
-is the Entrance to the Training Grounds. 
+  A curtain covers the entrance to a monk's cell to the east of here, a
+small corridor goes north to some more monk cells, and to the south is
+the entrance to the training grounds. 
 ~
 10 8 0
 D0
@@ -1167,10 +1166,10 @@ D2
 S
 #6913
 A Monk's Cell~
-  A monk's private living quarters is often referred to as a cell
-and from the sparseness of the furnishings and comforts of home; you
-can probably guess why.  In fact, the only real piece of furniture
-in here is a small cot upon which the monk sleeps. 
+  A monk's private living quarters is often referred to as a cell and
+from the sparseness of the furnishings and comforts of home, you can
+probably guess why.  In fact, the only real piece of furniture in here is
+a small cot upon which the monk sleeps. 
 ~
 10 8 0
 D2
@@ -1180,10 +1179,10 @@ curtain south s~
 S
 #6914
 A Monk's Cell~
-  A monk's private living quarters is often referred to as a cell
-and from the sparseness of the furnishings and comforts of home; you
-can probably guess why.  In fact, the only real piece of furniture
-in here is a small cot upon which the monk sleeps. 
+  A monk's private living quarters is often referred to as a cell and
+from the sparseness of the furnishings and comforts of home, you can
+probably guess why.  In fact, the only real piece of furniture in here is
+a small cot upon which the monk sleeps. 
 ~
 10 8 0
 D2
@@ -1193,10 +1192,10 @@ curtain south s~
 S
 #6915
 A Monk's Cell~
-  A monk's private living quarters is often referred to as a cell
-and from the sparseness of the furnishings and comforts of home; you
-can probably guess why.  In fact, the only real piece of furniture
-in here is a small cot upon which the monk sleeps. 
+  A monk's private living quarters is often referred to as a cell and
+from the sparseness of the furnishings and comforts of home, you can
+probably guess why.  In fact, the only real piece of furniture in here is
+a small cot upon which the monk sleeps.  
 ~
 10 8 0
 D2
@@ -1206,10 +1205,10 @@ curtain south s~
 S
 #6916
 A Monk's Cell~
-  A monk's private living quarters is often referred to as a cell
-and from the sparseness of the furnishings and comforts of home; you
-can probably guess why.  In fact, the only real piece of furniture
-in here is a small cot upon which the monk sleeps. 
+  A monk's private living quarters is often referred to as a cell and
+from the sparseness of the furnishings and comforts of home, you can
+probably guess why.  In fact, the only real piece of furniture in here is
+a small cot upon which the monk sleeps. 
 ~
 10 8 0
 D2
@@ -1219,10 +1218,10 @@ curtain south s~
 S
 #6917
 A Monk's Cell~
-  A monk's private living quarters is often referred to as a cell
-and from the sparseness of the furnishings and comforts of home; you
-can probably guess why.  In fact, the only real piece or furniture
-in here is a small cot upon which the monk sleeps. 
+  A monk's private living quarters is often referred to as a cell and
+from the sparseness of the furnishings and comforts of home, you can
+probably guess why.  In fact, the only real piece of furniture in here is
+a small cot upon which the monk sleeps. 
 ~
 10 8 0
 D0
@@ -1232,10 +1231,10 @@ curtain north n~
 S
 #6918
 A Monk's Cell~
-  A monk's private living quarters is often referred to as a cell
-and from the sparseness of the furnishings and comforts of home; you
-can probably guess why.  In fact, the only real piece of furniture
-in here is a small cot upon which the monk sleeps. 
+  A monk's private living quarters is often referred to as a cell and
+from the sparseness of the furnishings and comforts of home, you can
+probably guess why.  In fact, the only real piece of furniture in here is
+a small cot upon which the monk sleeps. 
 ~
 10 8 0
 D0
@@ -1245,10 +1244,10 @@ curtain north n~
 S
 #6919
 A Monk's Cell~
-  A monk's private living quarters is often referred to as a cell
-and from the sparseness of the furnishings and comforts of home; you
-can probably guess why.  In fact, the only real piece of furniture
-in here is a small cot upon which the monk sleeps. 
+  A monk's private living quarters is often referred to as a cell and
+from the sparseness of the furnishings and comforts of home, you can
+probably guess why.  In fact, the only real piece of furniture in here is
+a small cot upon which the monk sleeps. 
 ~
 10 8 0
 D3
@@ -1258,10 +1257,10 @@ curtain west w~
 S
 #6920
 A Monk's Cell~
-  A monk's private living quarters is often referred to as a cell
-and from the sparseness of the furnishings and comforts of home; you
-can probably guess why.  In fact, the only real piece of furniture
-in here is a small cot upon which the monk sleeps. 
+  A monk's private living quarters is often referred to as a cell and
+from the sparseness of the furnishings and comforts of home, you can
+probably guess why.  In fact, the only real piece of furniture in here is
+a small cot upon which the monk sleeps. 
 ~
 10 8 0
 D3
@@ -1271,11 +1270,10 @@ curtain west w~
 S
 #6921
 Working Section of Library~
-  This Library is either very well stocked or these busy monks
-have been copying a few texts and scrolls very industriously!
-Bookshelves are to the North and South and the only exit is to
-the East.  Several tables and chairs are about this section and a
-desk in on the far wall. 
+  This Library is either very well stocked or these busy monks have been
+copying a few texts and scrolls very industriously!  Bookshelves are to
+the north and south and the only exit is to the east.  Several tables and
+chairs are about this section and a desk in on the far wall. 
 ~
 10 8 0
 D0
@@ -1292,22 +1290,21 @@ D2
 0 0 6923
 E
 table tables~
-   The tables are stained with ink and covered with some blank paper. You
+  The tables are stained with ink and covered with some blank paper.  You
 decide that the paper would be far to heavy if you were to take any for
 sale back in town. (Besides, do you really want to make the monks upset?)
 ~
 E
 book shelf shelves bookshelves bookshelf~
-   Though you can obviously tell the shelves are quite full, you would have
-to actually go into the section to tell what was on them.
+  Though you can obviously tell the shelves are quite full, you would
+have to actually go into the section to tell what was on them.
 ~
 S
 #6922
 Northern Bookshelves~
-  The bookshelves are filled with various scrolls, texts, manuals,
-tomes, books, and other groupings of literature.  You would have to
-examine the various shelves individually to see if there was anything
-of interest. 
+  The bookshelves are filled with various scrolls, texts, manuals, tomes,
+books, and other groupings of literature.  You would have to examine the
+various shelves individually to see if there was anything of interest. 
 ~
 10 8 0
 D2
@@ -1317,10 +1314,9 @@ D2
 S
 #6923
 Southern Bookshelves~
-  The bookshelves are filled with various scrolls, texts, manuals,
-tomes, books and other groupings of literature.  You would have to
-examine the various shelves individually to see it there was anything
-of interest. 
+  The bookshelves are filled with various scrolls, texts, manuals, tomes,
+books and other groupings of literature.  You would have to examine the
+various shelves individually to see it there was anything of interest. 
 ~
 10 8 0
 D0
@@ -1330,11 +1326,10 @@ D0
 S
 #6924
 Sanctum of the Monastery~
-  The monks gather here to pray to the gods at various times of the
-day, though at any given time there is almost guaranteed to be a few
-monks here chanting, praying, or humming.  The Monastery Entrance
-is to the North and to the East seems to be the Dining Hall were the
-monks eat. 
+  The monks gather here to pray to the gods at various times of the day,
+though at any given time there is almost guaranteed to be a few monks
+here chanting, praying, or humming.  The monastery entrance is to the
+north and to the east seems to be the dining hall were the monks eat. 
 ~
 10 8 0
 D0
@@ -1348,10 +1343,9 @@ D1
 S
 #6925
 Entrance to the Training Grounds~
-  You see and hear unarmed combat between monks going on behind
-the Master though you get the impression that you couldn't get by
-him unless he thought you were worthy of testing yourself.  You see
-several large and informative SIGNS hanging on the wall. 
+  You see and hear unarmed combat between monks going on behind the
+Master, though you get the impression that you couldn't get by him unless
+he thought you were worthy of testing yourself. 
 ~
 10 8 0
 D0
@@ -1362,49 +1356,13 @@ D3
 ~
 ~
 0 0 6907
-E
-sign signs~
-   You see three signs to look at: DAMAGE, ATTACKS, and SKILLS. You feel the
-urge to look at them to find out some of the mysteries of the monk class.
-~
-E
-combat~
-You do not see that here.
-~
-E
-damage~
-Level  Damage     Level  Damage     Level  Damage     Level  Damage
- 1- 3   1d3       15-19   2d4       30-34   4d4       42-44   6d4
- 4- 5   1d4       20-21   3d3       35-36   4d5       45-49   6d5
- 6-11   1d6       22-26   3d4       37-41   5d4        50     8d4
-12-14   2d3       27-29   4d3
-~
-E
-attacks~
-The formula used for the number of attacks that an unarmed monk will get per
-round will be: (level-1)/16 +1   --The fractional portion will provide the
-probability of getting an extra attack each round. (ie. if you were VERY
-lucky, a 2nd level monk could get 2 attacks every round, but probably won't)
-
-[a few samples: Level--#Att]
- 1--1.00    5--1.25    9--1.50   13--1.75   17--2.00   21--2.25   25--2.50
-29--2.75   33--3.00   37--3.25   41--3.50   45--3.75   49--4.00
-~
-E
-skills~
-   At the time of this area's creation, monk skills had not yet been decided
-or defined on effects. As soon as it is possible, this will be altered to
-reflect the new information.
-
-Father
-~
 S
 #6926
 Dining Hall~
-  A long Table fills the room and you get the impression that it
-probably could seat the entire monastery at one time.  Not that they
-would probably all eat at the same time since someone always seems
-to be training or praying. 
+  A long table fills the room and you get the impression that it probably
+could seat the entire monastery at one time.  Not that they would
+probably all eat at the same time since someone always seems to be
+training or praying. 
 ~
 10 8 0
 D0
@@ -1423,9 +1381,9 @@ S
 #6927
 The Kitchen~
   The cook prepares most of the monastery's food here despite the odd
-hours that certain monks keep.  You see various cooking utensils,
-a firepit, and a trapdoor that leads down to the Cellar.  You also
-notice a sign on the trapdoor that catches you eye. 
+hours that certain monks keep.  You see various cooking utensils, a fire
+pit, and a trapdoor that leads down to the cellar.  You also notice a
+sign on the trapdoor that catches you eye. 
 ~
 10 0 0
 D3
@@ -1440,22 +1398,23 @@ E
 sign~
                BOLD ADVENTURERS!!
 
-   Recently, it seems that some nasty little monsters made a hole in our wall
-downstairs in the Cellar. We soundly trashed them and none of them have enough
-courage to enter the Cellar again, however, the Monastery would appreciate it
-if you would help us keep their numbers down and fear in their hearts.
-   Though the Monastery could easily purge the menace, we just don't feel like
-taking the time away from our prayers and training to do this. Any assistance
-you provide would be appreciated and you may keep anything you find down
-there as a reward for your help.
+   Recently, it seems that some nasty little monsters made a hole in our
+wall downstairs in the cellar. We soundly trashed them and none of them
+have enough courage to enter the cellar again, however, the monastery
+would appreciate it if you would help us keep their numbers down and fear
+in their hearts.
+   Though the monastery could easily purge the menace, we just don't feel
+like taking the time away from our prayers and training to do this. Any
+assistance you provide would be appreciated and you may keep anything you
+find down there as a reward for your help.
 ~
 S
 #6928
-Cellar Under the Monastery~
-  There is a Hole in the South wall that seems to lead to a tunnel.
-The Cellar is lit up with some magical lights but the tunnel seems to
-be lit by some sort of green light.  The only other exit is through
-the trapdoor up to the Kitchen. 
+Cellar under the Monastery~
+  There is a hole in the south wall that seems to lead to a tunnel.  The
+cellar is lit up with some magical lights but the tunnel seems to be lit
+by some sort of green light.  The only other exit is through the trapdoor
+up to the kitchen. 
 ~
 10 12 0
 D2
@@ -1469,10 +1428,10 @@ trapdoor door trap kitchen~
 S
 #6929
 At the Hole in the Wall~
-  Apparently, someone or something made this hole in the wall into
-the Monastery.  Unfortunately, they didn't think things through and
-they were completely stomped by the monks.  The tunnel seems to be
-lit by some sort of luminescent fungi with an eerie green glow. 
+  Apparently, someone or something made this hole in the wall into the
+monastery.  Unfortunately, they didn't think things through and they were
+completely stomped by the monks.  The tunnel seems to be lit by some sort
+of luminescent fungi with an eerie green glow. 
 ~
 10 8 0
 D0
@@ -1486,8 +1445,8 @@ D2
 S
 #6930
 Green Glowing Intersection~
-  This part of the tunnel is brightly lit by some sort of green,
-glowing fungi.  The tunnel goes to the North, East, and South. 
+  This part of the tunnel is brightly lit by some sort of green, glowing
+fungi.  The tunnel goes to the north, east, and south. 
 ~
 10 8 0
 D0
@@ -1505,8 +1464,8 @@ D2
 S
 #6931
 Green Glowing Tunnel~
-  This tunnel is also brightly lit by the same green, glowing fungi
-that is fairly prevalent in the chamber to the East. 
+  This tunnel is also brightly lit by the same green, glowing fungi that
+is fairly prevalent in the chamber to the east. 
 ~
 10 8 0
 D1
@@ -1521,8 +1480,8 @@ S
 #6932
 The Glowing Green Chamber~
   You can hardly believe the amount of green fungi growing on the walls
-in this largish chamber.  Not only is the fungi abundant, it also gives
-off a decent light source-- probably enough to read by comfortably! 
+in this largish chamber.  Not only are the fungi abundant, it also gives
+off a decent light source - probably enough to read by comfortably! 
 ~
 10 8 0
 D0
@@ -1541,8 +1500,8 @@ S
 #6933
 The Glowing Green Chamber~
   You can hardly believe the amount of green fungi growing on the walls
-in this largish chamber.  Not only is the fungi abundant, it also gives
-off a decent light source-- probably enough to read by comfortably! 
+in this largish chamber.  Not only are the fungi abundant, it also gives
+off a decent light source - probably enough to read by comfortably! 
 ~
 10 8 0
 D1
@@ -1557,8 +1516,8 @@ S
 #6934
 The Glowing Green Chamber~
   You can hardly believe the amount of green fungi growing on the walls
-in this largish chamber.  Not only is the fungi abundant, it also gives
-off a decent light source-- probably enough to read by comfortably! 
+in this largish chamber.  Not only are the fungi abundant, it also gives
+off a decent light sourc - probably enough to read by comfortably! 
 ~
 10 8 0
 D2
@@ -1573,8 +1532,8 @@ S
 #6935
 The Glowing Green Chamber~
   You can hardly believe the amount of green fungi growing on the walls
-in this largish chamber.  Not only is the fungi abundant, it also gives
-off a decent light source-- probably enough to read by comfortably! 
+in this largish chamber.  Not only are the fungi abundant, it also gives
+off a decent light source - probably enough to read by comfortably! 
 ~
 10 8 0
 D0
@@ -1592,9 +1551,9 @@ D3
 S
 #6936
 Glowing Green Passage~
-  This passage is as brightly lit as the Glowing Chamber to the North
-of here.  The light seems to be coming from a strange, green fungus
-that covers the walls and ceiling of the passage. 
+  This passage is as brightly lit as the glowing chamber to the north of
+here.  The light seems to be coming from a strange, green fungus that
+covers the walls and ceiling of the passage. 
 ~
 10 8 0
 D0
@@ -1609,8 +1568,8 @@ S
 #6937
 A Strangely Lit Passage~
   This passage is illuminated in the most unusual color because there
-seems to be a bright, Green glow coming from the North and a not-quite
-as bright Red glow coming from the West.
+seems to be a bright, green glow coming from the north and a
+not-quite-as-bright red glow coming from the west.
 ~
 10 8 0
 D0
@@ -1624,10 +1583,10 @@ D3
 S
 #6938
 Red Glowing Passage~
-  This passage is fairly well lit by what seems to be some sort of
-strange fungus.  This particular strain of fungi emits a bright Red
-glow.  You can see a chamber to the South that seems to be covered
-in this fungus. 
+  This passage is fairly well lit by what seems to be some sort of 
+trange fungus.  This particular strain of fungi emits a bright red glow. 
+You can see a chamber to the south that seems to be covered in this
+fungus. 
 ~
 10 8 0
 D1
@@ -1641,9 +1600,9 @@ D2
 S
 #6939
 A Dimly Lit Intersection~
-  You can hardly believe the amount of Red glowing fungus growing on
-the walls of this rather large chamber.  In fact, the Fungus is so
-abundant, you could probably read by the light it gives off. 
+  You can hardly believe the amount of red glowing fungus growing on the
+walls of this rather large chamber.  In fact, the fungus is so abundant,
+you could probably read by the light it gives off. 
 ~
 10 8 0
 D0
@@ -1661,9 +1620,9 @@ D3
 S
 #6940
 A Dark Tunnel~
-  A rather boring tunnel really that leads East and West.  To the
-East, you notice that there is some strangely colored light while to
-the West is nothing but blackness. 
+  A rather boring tunnel really that leads east and west.  To the east,
+you notice that there is some strangely colored light while to the west
+is nothing but blackness. 
 ~
 10 9 0
 D1
@@ -1677,9 +1636,8 @@ D3
 S
 #6941
 Edge of a Deep, Dark Pit~
-  The tunnel ends abruptly at the steep side of a Deep, Dark Pit.
-You think to yourself, "This has GOT to be where all of the monsters
-are coming from!  " 
+  The tunnel ends abruptly at the steep side of a deep, dark pit.  This
+has GOT to be where all of the monsters are coming from!
 ~
 10 9 0
 D1
@@ -1695,13 +1653,13 @@ will do it for the monastery.
 0 0 6942
 S
 #6942
-You change you mind and go back!~
+You Change your Mind and Go Back!~
   As you start down, you hear some strange growls and snorts from below
-and you suddenly think, "What if there is something down there that
-is MUCH tougher than the things that are up here?  What if the things
-up here are actually trying to get away from something down there?
-" You suddenly remember that you were supposed to be somewhere (well,
-anywhere besides here would do nicely) and decide to go back. 
+and you suddenly think, "What if there is something down there that is
+MUCH tougher than the things that are up here?  What if the things up
+here are actually trying to get away from something down there?"  You
+suddenly remember that you were supposed to be somewhere (well, anywhere
+besides here would do nicely) and decide to go back. 
 ~
 10 9 -1 10 6941 1 0
 D4
@@ -1711,9 +1669,9 @@ D4
 S
 #6943
 The Glowing Red Chamber~
-  You can hardly believe the amount of Red glowing fungus growing on
-the walls of this rather large chamber.  In fact, the Fungus is so
-abundant, you could probably read by the light it gives off. 
+  You can hardly believe the amount of red glowing fungus growing on the
+walls of this rather large chamber.  In fact, the fungus is so abundant,
+you could probably read by the light it gives off. 
 ~
 10 8 0
 D0
@@ -1727,10 +1685,10 @@ D1
 S
 #6944
 A Glowing Red Tunnel~
-  This tunnel would be a rather unremarkable North-East tunnel if
-it wasn't for the very unusual fungus growing all over the ceiling
-and walls.  This fungus emits a bright Red glow that enables you to
-see quite well. 
+  This tunnel would be a rather unremarkable north-east tunnel if it
+wasn't for the very unusual fungus growing all over the ceiling and
+walls.  This fungus emits a bright red glow that enables you to see quite
+well. 
 ~
 10 8 0
 D0
@@ -1744,9 +1702,9 @@ D1
 S
 #6945
 Bend in the Red Glowing Tunnel~
-  The tunnel bends to the West and South here.  As before, the walls
-and ceilings of the tunnel are covered with an unusual fungus that
-emits a bright red light that enables you to see. 
+  The tunnel bends to the west and south here.  As before, the walls and
+ceilings of the tunnel are covered with an unusual fungus that emits a
+bright red light that enables you to see. 
 ~
 10 8 0
 D2
@@ -1760,9 +1718,9 @@ D3
 S
 #6946
 The Glowing Red Chamber~
-  You can hardly believe the amount of Red glowing fungus growing on
-the walls of this rather large chamber.  In fact, the Fungus is so
-abundant, you could probably read by the light it gives off. 
+  You can hardly believe the amount of Red glowing fungus growing on the
+walls of this rather large chamber.  In fact, the fungus is so abundant,
+you could probably read by the light it gives off. 
 ~
 10 8 0
 D0
@@ -1780,9 +1738,9 @@ D2
 S
 #6947
 The Glowing Red Chamber~
-  You can hardly believe the amount of Red glowing fungus growing on
-the walls of this rather large chamber.  In fact, the Fungus is so
-abundant, you could probably read by the light it gives off. 
+  You can hardly believe the amount of red glowing fungus growing on the
+walls of this rather large chamber.  In fact, the fungus is so abundant,
+you could probably read by the light it gives off. 
 ~
 10 8 0
 D0
@@ -1800,9 +1758,9 @@ D3
 S
 #6948
 The Glowing Red Chamber~
-  You can hardly believe the amount of Red glowing fungus growing on
-the walls of this rather large chamber.  In fact, the Fungus is so
-abundant, you could probably read by the light it gives off. 
+  You can hardly believe the amount of red glowing fungus growing on the
+walls of this rather large chamber.  In fact, the fungus is so abundant,
+you could probably read by the light it gives off. 
 ~
 10 8 0
 D0

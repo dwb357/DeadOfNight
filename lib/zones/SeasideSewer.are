@@ -55,9 +55,9 @@ F
 #7203
 wererat rat~
 the wererat~
-A half human/ half rat creature stands here.
+A half human/half rat creature stands here.
 ~
-It looks like it could stand up on two feet, or scurry around on four. 
+It looks like it could stand up on two feet, or scurry around on four.
 Short brownish fur covers its body.
 ~
 100 262144 -1000 A 3
@@ -110,7 +110,7 @@ F
 #7206
 werecat cat~
 the werecat~
-A half/human half/ cat sits here.
+A half/human half/cat sits here.
 ~
 It looks as if this creature could walk on two legs, or on all four.  It
 is covered in short grey fur.
@@ -167,7 +167,7 @@ cherluch young~
 the young cherluch~
 An adolescent cherluch murrs here.
 ~
-Long and lanky of limb, this 6 legged cat like creature prowls around and
+Long and lanky of limb, this 6 legged cat-like creature prowls around and
 stalks shadows.
 ~
 192 262144 0 A 3
@@ -199,7 +199,7 @@ F
 
 ~
 #7211
-trelin~
+trelin man skeletal skeleton~
 the trelin~
 A tall thin skeleton of a man stands here.
 ~
@@ -219,7 +219,7 @@ F
 
 ~
 #7212
-old trelin~
+old trelin man skeletal~
 the ancient trelin~
 A tall skeletal man stands here.
 ~
@@ -277,7 +277,7 @@ F
 
 ~
 #7215
-elder trelin~
+elder trelin man skeletal~
 the trelin~
 A thin skeletal man stands here.
 ~
@@ -338,10 +338,11 @@ S
 #7202
 Water Cavern~
   You are in a large water filled cavern.  Being underwater has many
-advantages... if you think hard, maybe you can think of one of them.  The
-water here is murky with all kinds of interesting things that you don't
-want to look too closely at.  It's hard to see much of anything beyond
-your outstretched hand (or fin, or paw, or tentacle... or whatever).
+advantages... if you think hard, maybe you can come up with one of them. 
+The water here is murky with all kinds of interesting things that you
+don't want to look too closely at.  It's hard to see much of anything
+beyond your outstretched hand (or fin, or paw, or tentacle... or
+whatever).
 ~
 0 9 9 0 0
 D0
@@ -473,7 +474,7 @@ side tunnel~
 S
 #7210
 Side Tunnel~
-  Well this is disgusting.  I do hope you don't have any sense of smell! 
+  Well this is disgusting.  I do hope you don't have any sense of smell!
 There are large piles of garbage and what looks like it might even be
 sewage (but best not to examine those piles too closely).  The tunnel
 appears to be man made, hewn from the soil and embedded with stone and
@@ -593,7 +594,7 @@ S
 Side Tunnel~
   You are in a small hole in the wall, calling it a tunnel is being
 rather generous really.  Small piles of garbage have accumulated in this
-little tunnel.  Not a place for the squeamish to rest certainly.
+little tunnel.  Not a place for the squeamish to rest, certainly.
 ~
 0 9 0
 D2
@@ -637,8 +638,8 @@ S
 Wash Out~
   This small alcove looks like it was cut out from the main tunnel by
 natural forces.  The signs on the walls and ceiling point to a lot of
-water rushing through unexpectedly.  Hm.  I do hope a flood isn't due
-anytime in the near future... or that you can breath underwater.
+water rushing through unexpectedly.  Hmm.  I do hope a flood isn't due
+anytime in the near future... or that you can breathe underwater.
 ~
 0 9 0
 D2
@@ -693,7 +694,7 @@ sewer~
 S
 #7223
 Walkway Ledge~
-  Walking on this ledge is treacherous with its uncertain footing. 
+  Walking on this ledge is treacherous with its uncertain footing.
 Having to tread through the bits of slime and garbage is not as easy as
 one might think on a narrow ledge.  At least there is light shining
 through a large grate in the ceiling here.  You can hear the sounds of a
@@ -748,7 +749,7 @@ Walkway Ledge~
 that's what squires are for right?  To clean your shoes?  Well if you
 have one, yours will be unhappy with you!  The stench in this canal of
 sewage is incredible.  At least the light from above helps you make out
-exactly what you are stepping in... or hm... maybe you didn't actually
+exactly what you are stepping in... or hmm... maybe you didn't actually
 want to know.  You can see some metal rungs on the wall, perhaps you
 could climb up them to the street above.
 ~
@@ -845,7 +846,7 @@ Walkway Ledge~
   On this section of ledge, you can see the start of a tunnel to the
 north.  As you peer closely, you can see that it looks more like a
 section of the tunnel you are in was washed out in a flood.  A flood
-could really help matters in here for cleanliness, but then again.
+could really help matters in here for cleanliness, but then again...
 ~
 0 9 0
 D3
@@ -885,7 +886,7 @@ sewer~
 S
 #7231
 Sewer~
-  Oh boy!  You are in a sewer!  Aren't you enthused!  Well maybe not. 
+  Oh boy!  You are in a sewer!  Aren't you enthused!  Well maybe not.
 The water rushes around you in its hurry to exit this nasty little
 underground waterway.  The good news is that the current cannot wash you
 away, the large grate across the flow prevents anything too large from
@@ -963,9 +964,9 @@ S
 #7234
 Sewer~
   Murky, mucky, incredibly thick water flows by you on all sides.  Grime
-in so many different flavors and scents so foul that you would have to
-invent a whole new vocabulary to adequately describe the nauseous mix. 
-The sewer flows, or more accurately glurgs, from the east going west. 
+in so many different flavors, and scents so foul that you would have to
+invent a whole new vocabulary to adequately describe the nauseous mix.
+The sewer flows, or more accurately glurgs, from the east going west.
 There are handy ledges you could pull yourself up on to the north and the
 south.
 ~
@@ -1093,7 +1094,7 @@ walkway ledge~
 S
 #7239
 Sewer~
-  At least you know where you can put people that truly annoy you now. 
+  At least you know where you can put people that truly annoy you now.
 Of course, they would probably have the common sense to climb out of the
 stinking sewer, unlike a certain heroic individual...  Heh.  The sludge
 and nasty gunk fouling the underground river make wading here very
@@ -1145,7 +1146,7 @@ Walkway Ledge~
   About the only thing good about this ledge... is that it isn't under
 the sewer water, currently.  The slime and goo you step through, over and
 around is left over from the last time the sewer flooded.  There is a
-splash of light illuminating the floor of the ledge to the east. 
+splash of light illuminating the floor of the ledge to the east.
 Reaching your hand to the wall, you can feel a depression in the stone
 that will allow you to go south as well.  And of course, there is the
 sewer to the north if you wish to go swimming.
@@ -1255,11 +1256,11 @@ sewer~
 S
 #7246
 Walkway Ledge~
-  The sludge on the floor of the ledge is, if anything, thicker here. 
+  The sludge on the floor of the ledge is, if anything, thicker here.
 The light from the grate to the west is too far away to show you the
 floor here, so you can at least pretend it is mud... unless you bring
 your light source down and bend over and... well anyway.  A sluggish
-stream of sewage comes for a side tunnel to the south, it flows across
+stream of sewage comes from a side tunnel to the south; it flows across
 the ledge to fall into the sewer to the north with a glurk.
 ~
 0 9 0
@@ -1328,7 +1329,7 @@ S
 #7249
 Walkway Ledge~
   Slick, nasty, gross, sludgy, slimy, gee, the adjectives just keep
-coming.  You are on a ledge just above a sewer that is in active use. 
+coming.  You are on a ledge just above a sewer that is in active use.
 What do you think it smells and looks like?  Ewww.
 ~
 0 9 0
@@ -1350,7 +1351,7 @@ Walkway Ledge~
   The walkway is slick with sludge and slime and other debris that one
 wouldn't want to really get any closer to.  The walkway seems to just end
 here, a wall of unworked rock directly to the east.  The sewer water
-comes through a grate to the north east.
+comes through a grate to the northeast.
 ~
 0 9 0
 D3
@@ -1367,7 +1368,7 @@ Washout~
   A flood has eroded the wall of the sewer tunnel until its made a small
 room.  And you are in that room.  The same floods have picked up debris
 and placed it in this little washout.  Considering that all the 'debris'
-it had to work with was sewage, well, I'm sure you get the picture.
+it had to work with was sewage... well, I'm sure you get the picture.
 ~
 0 9 0
 D0
@@ -1413,7 +1414,7 @@ S
 Side Tunnel~
   The tunnel snakes around, going first one way, then the other.  Your
 sense of direction is the only thing keeping you straight here
-underground.  The stench of the sewers is far away and easy to ignore. 
+underground.  The stench of the sewers is far away and easy to ignore.
 The tunnel here is relatively clean and free of debris.
 ~
 0 9 0
@@ -1430,7 +1431,7 @@ S
 Side Tunnel~
   The tunnel snakes around, going first one way, then the other.  Your
 sense of direction is the only thing keeping you straight here
-underground.  The stench of the sewers is far away and easy to ignore. 
+underground.  The stench of the sewers is far away and easy to ignore.
 The tunnel here is relatively clean and free of debris.
 ~
 0 9 0
@@ -1447,7 +1448,7 @@ S
 Side Tunnel~
   The tunnel snakes around, going first one way, then the other.  Your
 sense of direction is the only thing keeping you straight here
-underground.  The stench of the sewers is far away and easy to ignore. 
+underground.  The stench of the sewers is far away and easy to ignore.
 The tunnel here is relatively clean and free of debris.
 ~
 0 9 0
@@ -1464,7 +1465,7 @@ S
 Side Tunnel~
   The tunnel snakes around, going first one way, then the other.  Your
 sense of direction is the only thing keeping you straight here
-underground.  The stench of the sewers is far away and easy to ignore. 
+underground.  The stench of the sewers is far away and easy to ignore.
 The tunnel here is relatively clean and free of debris.
 ~
 0 13 0
@@ -1734,7 +1735,7 @@ S
 #7272
 Side Tunnel~
   You are in a tunnel.  So is a whole bunch of garbage.  It is rather
-disgusting really.  You shouldn't look too closely at what you are
+disgusting, really.  You shouldn't look too closely at what you are
 stepping over.  The tunnel looks to be made rather than natural.  You can
 see the gouges in the walls from the tools that were used.
 ~
