@@ -29,7 +29,7 @@ end
 create CGuild
 	number 9
 	name	"La Cosa Nostra"
-	master	"Scratch"
+	master	"Nightshade"
 	sponsor	"Sensi"
 	max	7
 	enlist	5
