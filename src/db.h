@@ -441,6 +441,6 @@ int GetObjectLevel(const obj_data* obj);
 
 void SetPlayerDatabase(const sstring_t& dir);
 char_data* LoadChar(sstring_t name, sstring_t file = "");
-int SaveChar(char_data* ch, int in_room);
+int SaveChar(char_data* ch, int in_room, bool force = false);
 
 #endif

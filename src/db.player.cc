@@ -1490,7 +1490,7 @@ void SetPlayerDatabase(const sstring_t& dir)
 	gPlayerDatabase += '/';
 }
 
-int SaveChar(char_data* ch, int in_room) 
+int SaveChar(char_data* ch, int in_room, bool force) 
 {
     int status = 0;
     char_data*	rch;
@@ -1500,7 +1500,7 @@ int SaveChar(char_data* ch, int in_room)
 #endif
     char *name;
 
-    if(!IS_PC(ch) || !ch->is_modified())
+    if(!IS_PC(ch) || (!force && !ch->is_modified()))
         return 0;
 
     int old_room = ch->in_room;

@@ -3225,9 +3225,8 @@ void save_all(int room)
     EACH_CHARACTER(ch) {
         if(IS_PC(ch))
 	{
-	    ch->set_modified();
 	    OfferChar(ch, room);
-            SaveChar(ch, room);
+            SaveChar(ch, room, true);
         }
     } END;
 }

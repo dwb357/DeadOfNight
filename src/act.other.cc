@@ -214,9 +214,8 @@ void do_quit(COMMAND_ARGS) {
 
     StuffToRoom(ch, ch->in_room);
 
-    ch->set_modified();
     OfferChar(ch, NOWHERE);
-    if(SaveChar(ch, NOWHERE)) {
+    if(SaveChar(ch, NOWHERE, true)) {
         send_to_char("!!! SAVE FAILED !!!\n\r", ch);
         return;
     }
@@ -254,7 +253,7 @@ void do_save(COMMAND_ARGS) {
         send_to_char("Saving.\n\r", ch);
 
     OfferChar(ch, CRASH_RENT);
-    if(SaveChar(ch, CRASH_RENT) && (cmd!=cmd_fake))
+    if(SaveChar(ch, CRASH_RENT, false) && (cmd!=cmd_fake))
         send_to_char("!!!SAVE FAILED!!!\n\r", ch);
 }
 

@@ -342,21 +342,18 @@ void do_passwd(COMMAND_ARGS) {
     }
 
     player->password = crypt(npasswd, player->name);
-    player->set_modified();
 
-    if(player != ch) {
-        /*
-        *   save char to file
-        */
-	OfferChar(player, player->in_room);
-        SaveChar(player, player->in_room);
+    /*
+     *   save char to file
+     */
+    OfferChar(player, player->in_room);
+    SaveChar(player, player->in_room, true);
 
-        /*
-        * and delete them from memory
-        */
-	if(loaded)
-	    delete player;
-    }
+    /*
+     * and delete them from memory
+     */
+    if(player != ch && loaded)
+       delete player;
 
     send_to_char("Changed\n\r", ch);
 }

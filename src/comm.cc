@@ -1240,9 +1240,8 @@ void check_idling(void)
 	    if(ch->in_room == ROOM_STORAGE)
 		return;
 
-	    ch->set_modified();
 	    OfferChar(ch, AUTO_RENT, NULL, &cost);
-	    if(SaveChar(ch, AUTO_RENT))
+	    if(SaveChar(ch, AUTO_RENT, true))
 	    {
 		print_log("%s just failed an autosave, we'll try again",
 			  GET_REAL_NAME(ch).c_str());
