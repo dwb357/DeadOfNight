@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/02/18 07:29:51 $
-*  $Revision: 1.89 $
+*  $Date: 1997/03/14 08:08:23 $
+*  $Revision: 1.90 $
 */
 
 #include "config.h"
@@ -917,7 +917,7 @@ void change_alignment(struct char_data *ch, struct char_data *victim)
 {
     int  align;
 
-    if(!IS_PC(ch)) return;
+    if(!IS_PC(ch) || !GET_MAX_LEVEL(ch)) return;
    
     align = (GET_ALIGNMENT(victim) * GET_MAX_LEVEL(victim) /
 	     GET_MAX_LEVEL(ch) / 100);
@@ -1621,7 +1621,8 @@ int DoDamage(struct char_data *ch, struct char_data *v, int dam, int type)
     if((number(1, 20) == 20) && dam > 0)
 	dam *= 2;
 
-    gain_exp(ch, GET_EXP(v) * dam / 2 / GET_MAX_HIT(v), TRUE);
+    if(ch && IS_PC(ch) && GET_MAX_HIT(v))
+	gain_exp(ch, GET_EXP(v) * dam / 2 / GET_MAX_HIT(v), TRUE);
 
     use_hp(v, dam);
     update_pos(v); 
