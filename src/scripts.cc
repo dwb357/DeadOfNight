@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/06/05 00:28:57 $
-*  $Revision: 1.6 $
+*  $Date: 1996/06/05 03:40:34 $
+*  $Revision: 1.7 $
 **************************************************************************/
 
 
@@ -107,6 +107,8 @@ void do_attach(char_data *ch, char *argument, int cmd)
 	    send_to_char("There is no such creature in the game.\n\r", ch);
 	else if (!IS_SET(script->type, SCRIPT_MOB))
 	    send_to_char("That is not a mob script!.\n\r", ch);
+	//else if (IS_PC(mob))
+	//    send_to_char("Don't do that to a PC!\n\r", ch);
 	else
 	{
 	    attach_script(&mob->specials, script);
@@ -245,12 +247,10 @@ void script_log(struct script_data *script, const char* fmt, ...)
 	    SCRIPT_NAME(script), SCRIPT_VNUM(script), fmt);
     print_slog(buf, args);
     va_end(args);
-
-    log(buf);
 }
 
 
-/* finds the object (char, item, room) var points to, returns as c/o/r */
+/* return the game_data var points to */
 game_data *find_var_object(char *var, game_data *go)
 {
     room_data *room = NULL;
@@ -370,7 +370,7 @@ void find_random_replacement(game_data *go, char *field, char *str)
 }
 
 
-/* return replacement for c.field in str */
+/* return replacement for ch.field in str */
 int find_char_var_replacement(game_data *go, char *field, char_data *ch,
 			      char *str)
 {
@@ -509,6 +509,8 @@ void find_replacement(game_data *go, struct script_data *sc,
     struct trig_var_data *vd;
     game_data *tar = NULL;
 
+    *str = '\0';
+
     for (vd = TRIG_VARS(trig); vd; vd = vd->next)
 	if (!str_cmp(VAR_NAME(vd), var))
 	    break;
@@ -522,13 +524,8 @@ void find_replacement(game_data *go, struct script_data *sc,
     {
 	if (vd)
 	    strcpy(str, VAR_VALUE(vd));
-	else
-	{
-	    if (!str_cmp(var, "self"))
-		strcpy(str, "self");
-	    else
-		*str = '\0';
-	}
+	else if (!str_cmp(var, "self"))
+	    strcpy(str, "self");
 
 	return;
     }
@@ -538,17 +535,16 @@ void find_replacement(game_data *go, struct script_data *sc,
 	if (vd)
 	    tar = find_var_object(VAR_VALUE(vd), go);
 
-	else			// no var found, try "built-in" ones
-	{
-	    if (!str_cmp(var, "self"))
-		tar = go;
+       	// no var found, try "built-in" ones
+	else if (!str_cmp(var, "self"))
+	    tar = go;
       
-	    else if (!str_cmp(var, "random"))
-	    {
-		find_random_replacement(go, field, str);
-		return;
-	    }
+	else if (!str_cmp(var, "random"))
+	{
+	    find_random_replacement(go, field, str);
+	    return;
 	}
+	
     
 	switch (tar->type())
 	{
@@ -566,9 +562,6 @@ void find_replacement(game_data *go, struct script_data *sc,
 	    if (!find_room_var_replacement(go, field, (room_data *) tar, str))
 		script_log(sc, "Unknown room field: '%s'", field);
 	    break;
-
-	default:
-	    *str = '\0';
 	}
     }
 }
@@ -649,7 +642,7 @@ int is_num(char *num)
 
 
 /* evaluates 'lhs op rhs', and copies to result */
-void eval_op(char *op, char *lhs, char *rhs, char *result)
+void eval_op(const char *op, char *lhs, char *rhs, char *result)
 {
     char *p;
     int n;
@@ -834,7 +827,7 @@ int eval_lhs_op_rhs(char *expr, char *result, game_data *go,
      * valid operands, in order of priority
      * each must also be defined in eval_op()
      */
-    static char *ops[] = {
+    const char *ops[] = {
 	"||",
 	"&&",
 	"==",
@@ -986,11 +979,8 @@ void process_wait(game_data *go, struct script_data *sc,
 {
     char buf[MAX_INPUT_LENGTH], *arg;
     struct wait_event_t *event;
-    long time, hr, min, ntime = 0;
+    long time, hr = 0, min, ntime = 0;
     char c;
-
-    extern struct time_info_data time_info;
-
 
     arg = skip_spaces(any_one_arg(cmd, buf));
   
@@ -1165,10 +1155,6 @@ int script_driver(game_data *go, struct script_data *script,
     struct cmdlist_element *cl;
     char cmd[MAX_INPUT_LENGTH], *p;
 
-    void obj_command_interpreter(obj_data *obj, char *argument);
-    void wld_command_interpreter(room_data *room, char *argument);
-    
-    
     if (depth > MAX_SCRIPT_DEPTH)
     {
 	script_log(script, "Triggers recursed beyond maximum allowed depth.");
@@ -1237,8 +1223,8 @@ int script_driver(game_data *go, struct script_data *script,
 		return ret_val;
 	    }
       
-	    else
-		go->cmd_interp(cmd);
+	    else if (!go->cmd_interp(cmd))
+		script_log(script, "Unknown script command %s", cmd);
 	}
     }
 

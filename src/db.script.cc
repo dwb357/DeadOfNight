@@ -3,9 +3,9 @@
 *                                                                         *
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:30 $
-*  $Revision: 1.4 $
+*  $Author: dwb $
+*  $Date: 1996/05/19 00:04:33 $
+*  $Revision: 1.5 $
 **************************************************************************/
 
 #include "config.h"
@@ -62,6 +62,7 @@ struct {
     { "delete"	, 0, 0 },
     { "enter"	, 0, 0 },
     { "left"	, 0, 0 },
+    { "huh"	, 0, 1 },
     { "idle"	, 0, 0 },
     { "combat"	, 0, 0 },
     { "death"	, 0, 0 },
@@ -69,6 +70,7 @@ struct {
     { "receive"	, 0, 0 },
     { "pay"	, 0, 0 },
     { "fume"	, 0, 0 },
+    { "abandon"	, 0, 0 },
     { "give"	, 0, 0 },
     { "steal"	, 0, 0 },
     { "drop"	, 0, 0 },
@@ -254,6 +256,7 @@ struct trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc)
     }
     
     arg = skip_spaces(arg);
+    strtok(arg, "\n\r");
     if (trig_types[i].sarg && arg && *arg)
     {
         trg->sarg = ss_make(arg);
@@ -268,6 +271,7 @@ struct trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc)
 	    break;
 	
 	arg = skip_spaces(str);
+	strtok(arg, "\n\r");
 	if (!str_cmp(arg, "end "))
 	{
 	    arg = skip_spaces(arg + 4);

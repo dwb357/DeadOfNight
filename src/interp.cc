@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/05/24 04:40:57 $
-*  $Revision: 1.45 $
+*  $Author: dwb $
+*  $Date: 1996/06/03 06:57:11 $
+*  $Revision: 1.46 $
 */
 
 #include "config.h"
@@ -369,6 +369,15 @@ int do_huh(struct char_data* ch, char* command)
     
     return 1;
 }
+
+
+int char_data::cmd_interp(char *arg)
+{
+    command_interpreter(this, arg, 1);
+
+    return 1;
+}
+
 
 /* *************************************************************************
  *  Stuff for controlling the non-playing sockets (get name, pwd etc)       *
