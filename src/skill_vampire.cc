@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:59:15 $
-*  $Revision: 1.42 $
+*  $Author: sedmonds $
+*  $Date: 2002/12/10 22:38:21 $
+*  $Revision: 1.43 $
 */
 #include "system.h"
 
@@ -93,8 +93,8 @@ void do_bleed(COMMAND_ARGS) {
         }
 
 	if( IS_SET( corpse->value[1] , CONT_BLOODLESS ) ) {
-	  act("Try as you might, there seems to be nothing to suck from $p.", true, ch, corpse, NULL, TO_CHAR);
-	  return;
+            act("Try as you might, there seems to be nothing to suck from $p.", true, ch, corpse, NULL, TO_CHAR);
+            return;
         }
         act("You drain the blood from $p.", true, ch, corpse, NULL, TO_CHAR);
         act("$n drains the blood from $p.", true, ch, corpse, NULL, TO_ROOM);
@@ -107,15 +107,15 @@ void do_bleed(COMMAND_ARGS) {
         gain_condition(ch, FULL, 1);
 
 	if( IS_SET( corpse->value[1] , CONT_POISONED | CONT_BADBLOOD | CONT_COLDBLOOD ) ) {
-	  act("Yuck! That didn't taste right!", false, ch, NULL, NULL, TO_CHAR);
-          MakeAffect(NULL, ch, SPELL_TYPE_POTION,
-                   SPELL_POISON, GET_MAX_LEVEL(ch) * 2, 0,
-                   APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
+            act("Yuck! That didn't taste right!", false, ch, NULL, NULL, TO_CHAR);
+            MakeAffect(NULL, ch, SPELL_TYPE_POTION,
+                     SPELL_POISON, GET_MAX_LEVEL(ch) * 2, 0,
+                     APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
         } else {
-          // give us a little bit of healing
-          int heal = dice(GET_MAX_LEVEL(ch), 2);
-          use_hp(ch, -heal);
-          use_move(ch, -heal);
+            // give us a little bit of healing
+            int heal = dice(GET_MAX_LEVEL(ch), 2);
+            use_hp(ch, -heal);
+            use_move(ch, -heal);
         }
 
         return;
@@ -155,50 +155,52 @@ void do_bleed(COMMAND_ARGS) {
         aggr = true;
     } else if(!parry_check(ch, vict, SKILL_BLEED)) {
         int	bleed = dice(GET_MAX_LEVEL(ch), 6);
+        bool drank=true;
 
 	if( IsBloodless(vict) ) {
-          bleed = IMMUNE_DAMAGE(bleed);
-	  act("You sink your teeth into $M.",false,ch,NULL,vict,TO_CHAR);
-          act("There is nothing there to sate your thirst.",
-              false,ch,NULL,NULL,TO_CHAR);
-          act("$n frowns at $N's neck.",
-              false,ch,NULL,vict,TO_ROOM);
-          act("$n's nibbling causes a slight irritation on your neck.",
-              false,ch,NULL,vict, TO_VICT);
+            drank=false;
+            bleed = IMMUNE_DAMAGE(bleed);
+            act("You sink your teeth into $M.",false,ch,NULL,vict,TO_CHAR);
+            act("There is nothing there to sate your thirst.",
+                false,ch,NULL,NULL,TO_CHAR);
+            act("$n frowns at $N's neck.",
+                false,ch,NULL,vict,TO_ROOM);
+            act("$n's nibbling causes a slight irritation on your neck.",
+                false,ch,NULL,vict, TO_VICT);
         } else if( IsColdBlooded(vict) ) {
-	  act("You drain blood from $M.",false,ch,NULL,vict,TO_CHAR);
-          act("$N's cold blood makes you feel queasy.",
-              false,ch,NULL,vict,TO_CHAR);
-          act("$n grimmaces as they nibble on $N's neck.",
-              false,ch,NULL,vict,TO_ROOM);
-          act("$n's nibbling on your neck seems to have weakened them.",
-              false,ch,NULL,vict,TO_VICT);
-          MakeAffect(NULL, ch, SPELL_TYPE_POTION,
-                   SPELL_POISON, GET_MAX_LEVEL(ch) * 2, 0,
-                   APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
+            act("You drain blood from $M.",false,ch,NULL,vict,TO_CHAR);
+            act("$N's cold blood makes you feel queasy.",
+                false,ch,NULL,vict,TO_CHAR);
+            act("$n grimmaces as they nibble on $N's neck.",
+                false,ch,NULL,vict,TO_ROOM);
+            act("$n's nibbling on your neck seems to have weakened them.",
+                false,ch,NULL,vict,TO_VICT);
+            MakeAffect(NULL, ch, SPELL_TYPE_POTION,
+                     SPELL_POISON, GET_MAX_LEVEL(ch) * 2, 0,
+                     APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
 	} else if( IsBadBlooded(vict) ) {
-	  act("You drain something from $M.",false,ch,NULL,vict,TO_CHAR);
-          act("Yuck!  That tasted terrible!",
-              false,ch,NULL,NULL,TO_CHAR);
-          act("$n grimmaces as they nibble on $N's neck.",
-              false,ch,NULL,vict,TO_ROOM);
-          act("$n's nibbling on your neck seems to have weakened them.",
-              false,ch,NULL,vict,TO_VICT);
-          MakeAffect(NULL, ch, SPELL_TYPE_POTION,
-                   SPELL_POISON, GET_MAX_LEVEL(ch) * 2, 0,
-                   APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
+            act("You drain something from $M.",false,ch,NULL,vict,TO_CHAR);
+            act("Yuck!  That tasted terrible!",
+                false,ch,NULL,NULL,TO_CHAR);
+            act("$n grimmaces as they nibble on $N's neck.",
+                false,ch,NULL,vict,TO_ROOM);
+            act("$n's nibbling on your neck seems to have weakened them.",
+                false,ch,NULL,vict,TO_VICT);
+            MakeAffect(NULL, ch, SPELL_TYPE_POTION,
+                     SPELL_POISON, GET_MAX_LEVEL(ch) * 2, 0,
+                     APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
         }  else {
-          act("You drain blood from $M.", false, ch, NULL, vict, TO_CHAR);
-          act("$n drains blood from $N.", false, ch, NULL, vict, TO_ROOM);
-          act("$n drains your blood.", false, ch, NULL, vict, TO_VICT);
-          use_hp(ch, -bleed / 2);	// heal us
-          use_move(ch, -bleed / 2);
+            act("You drain blood from $M.", false, ch, NULL, vict, TO_CHAR);
+            act("$n drains blood from $N.", false, ch, NULL, vict, TO_ROOM);
+            act("$n drains your blood.", false, ch, NULL, vict, TO_VICT);
+            use_hp(ch, -bleed / 2);	// heal us
+            use_move(ch, -bleed / 2);
         }
 
         if (IS_AFFECTED(vict,AFF_POISON)) {
-          MakeAffect(NULL, ch, SPELL_TYPE_POTION,
-                   SPELL_POISON, GET_MAX_LEVEL(ch) * 2, 0,
-                   APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
+            MakeAffect(NULL, ch, SPELL_TYPE_POTION,
+                     SPELL_POISON, GET_MAX_LEVEL(ch) * 2, 0,
+                     APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
         }
 
         if(bleed > GET_HIT(vict))
@@ -208,8 +210,9 @@ void do_bleed(COMMAND_ARGS) {
         update_pos(vict);
         if(DamageEpilog(ch, vict, DEATH_NORMAL))
             vict = 0;
-
-        gain_condition(ch, THIRST, 1);
+        
+        if (drank)
+            gain_condition(ch, THIRST, 1);
     }
 
     // if they're still here and it was an aggressive act start a fight
