@@ -171,7 +171,7 @@ A small white statue with a dove on top sits here.
 ~
 use~
 4 99 16385 0
-1 195 7 7
+1 7 7 195
 1 100000 100000
 L
 1
@@ -505,13 +505,13 @@ O 0     369     20     365    calibos and katelynns dry-erase board
 X 0     370     365          remove desk
 O 0     370     1     365    c & k desk
 O 0     375     5     368    blinking rod quest item
-X 0     375     5          blinking rod quest item
-X 0     374     5          Malice's Stick quest item
+X 0     375     368          blinking rod quest item
+X 0     374     368          Malice's Stick quest item
 O 0     374     5     368    Malice's Stick quest item
-X 0     373     5          Sanc staff quest item
+X 0     373     368          Sanc staff quest item
 O 0     373     5     368    Sanc staff quest item
-X 0     372     5          devil eye quest item
+X 0     372     368          devil eye quest item
 O 0     372     5     368    devil eye quest item
-X 0     371     5          pax dove quest item
+X 0     371     368          pax dove quest item
 O 0     371     5     368    pax dove quest item
 S
