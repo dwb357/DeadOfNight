@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/05/20 07:10:13 $
-*  $Revision: 1.18 $
+*  $Date: 1996/06/04 21:01:45 $
+*  $Revision: 1.19 $
  ************************************************************************* */
 
 #include "config.h"
@@ -645,17 +645,25 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
     }
   
     argument = get_quoted(argument, buffer);
+
+    if (!*buffer)
+    {
+	send_to_char("Your lips do not move, no magic appears.\n\r",ch);
+	return;
+    }
     
     argument = skip_spaces(argument);
   
     spell = locate_spell(buffer, 0);
-  
-    if (!*buffer)
+    
+
+    if(IS_SET(spell->targets, TAR_SONG) ||
+       IS_SET(spell->targets, TAR_SKILL))
+	spell = 0;
+    
+    if(!ch->skills)
     {
-	send_to_char("Your lips do not move, no magic appears.\n\r",ch);
-    }
-    else if (!ch->skills)
-    {
+	send_to_char("You don't know much, do you?\n\r", ch);
     }
     else if(!spell || !spell->spell_pointer)
     {

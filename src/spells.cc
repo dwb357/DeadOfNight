@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1996/05/20 07:10:14 $
-*  $Revision: 1.18 $
+*  $Date: 1996/05/23 20:26:08 $
+*  $Revision: 1.19 $
 ************************************************************************* */
 
 #include "config.h"
@@ -60,7 +60,12 @@ void do_spell(byte level, struct char_data* ch,
 {
     struct spell_info* spell;
 
-    spell = spell_by_number(spell_no);
+    if(!(spell = spell_by_number(spell_no)))
+    {
+	print_log("Illegal spell #%d in do_spell", spell_no);
+	return;
+    }
+    
     switch(type) {
 
     case SPELL_TYPE_SPELL :	/* affect the target */
@@ -78,9 +83,8 @@ void do_spell(byte level, struct char_data* ch,
 	break;
 
     case SPELL_TYPE_STAFF:	/* area affect */
-    case SPELL_TYPE_SONG:
-	if(!(spell = spell_by_number(spell_no)) ||
-	   IS_SET(spell->targets, TAR_AREA))
+    do_staff:
+	if(IS_SET(spell->targets, TAR_AREA))
 	    (*proc)(level, ch, type, victim, obj);
 	else if(type == SPELL_TYPE_SONG &&
 		IS_SET(spell->targets, TAR_SELF_ONLY))
@@ -89,6 +93,20 @@ void do_spell(byte level, struct char_data* ch,
 	    do_area_attack(level, ch, proc, type);
 	else
 	    do_area_spell(level, ch, proc, type);
+	return;
+
+    case SPELL_TYPE_SONG:
+	if(!IS_SET(spell->targets, TAR_SONG))
+	    goto do_staff;
+	else if(IS_SET(spell->targets, TAR_AREA))
+	{
+	    if(IS_SET(spell->targets, TAR_VIOLENT))
+		do_area_attack(level, ch, proc, type);
+	    else
+		do_area_spell(level, ch, proc, type);
+	}
+	else
+	    (*proc)(level, ch, type, ch, obj);
 	return;
 
     default:
