@@ -103,6 +103,66 @@ S
 F
 
 ~
+#364
+lord  armory~
+the Lord of Armory ~
+The Lord of the Armory stands here.
+~
+A man who makes all of Seth's things 
+~
+66 0 0 A 6
+80 -20 -20 80d8+4518 8d8+44
+0 0
+7 7 0
+S
+
+~
+F
+
+~
+#365
+sady cat~
+Sady~
+Sady lays here, purring contentedly.
+~
+Through paritially open eyes Sady gazes at you intently, trying to figure
+out whether your friend or foe.If your her friend and she likes you, she
+will  rub against you and purr happily. Lets hope she likes you. If
+not...oh boy, i think you might be feeling a bit of pain soon... You
+glance down at her very small paws with the sharpened claws hidden within
+and shiver nervously... Guess its her choice though. Let's hope she likes
+you! 
+~
+66 0 0 A 0
+1 20 20 1d4 1d3
+-1 0 0 13
+7 7 2
+S
+
+~
+F
+
+~
+#366
+nemo amazon parrot bird~
+Nemo~
+Nemo rests on his perch screeching louldy.
+~
+Nemo is a brightly colored amazon parrot with an attitude. If he's not
+squawking up a storm, you might here him say 'hello' or a few other more
+colorful sayings. Anyways please don't put your fingers near him, he
+might just decide their food and take one off!  
+~
+66 0 0 A 0
+1 20 20 1d4 1d3
+-1 0 0 10
+7 7 1
+S
+
+~
+F
+
+~
 #OBJECTS
 #360
 board bulletin builders imm~
@@ -221,7 +281,7 @@ A white dry erase board with a black marker hangs from this wall.
 use~
 24 0 0 0
 0 0 0 0
-0 0 0
+5000 0 0
 P
 board
 #370
@@ -232,7 +292,7 @@ A large oak desk sits here. It looks old, but is still in good shape.
 use~
 15 528 0 0
 500 0 0 0
-0 0 0
+5000 0 0
 E
 desk oak large~
 This large oak desk is smooth and polished by years of use. Its opt is cluttered with small nick-knacks and mementos as well as lots of projects still needing to be done.~
@@ -300,6 +360,56 @@ use~
 18 4 16385 268435456
 0 0 0 0
 1 0 0
+#377
+holy armor light~
+the Armor of Holy Light~
+Glowing armor lays here. It seems to hold the power of the Gods.
+~
+use~
+11 0 9 2141192703
+0 0 0 0
+0 0 0
+A
+13 1000
+L
+1
+#378
+shield holy light~
+the Shield of Holy Light~
+The Shield of Holy Light lays here.
+~
+use~
+11 0 513 2139095551
+0 0 0 0
+0 0 0
+A
+14 1000
+L
+1
+#379
+ring holy light~
+the Ring of Holy Light~
+A glowing ring lays here.
+~
+use~
+11 0 3 2141192703
+0 0 0 0
+0 0 0
+A
+12 1000
+L
+1
+#380
+fountain water spring~
+A Spring of Water~
+A spring filled with clear water is here.
+~
+use~
+17 0 0 0
+0 0 0 0
+5000 0 0
+P
+Fountain
 #ROOMS
 #357
 Malice's Office~
@@ -651,12 +761,28 @@ line the walls, along with many swords. You see a large wooden desk with
 many papers on it. On the other side of the room you see a bookshelf with
 a variety of books to read. On Seth's desk there is a picture of his
 beloved wife, Stormy. The room is filled with a holy light and you can
-almost hear angels singing. You think to yourself, "Wow, this guy sure is
-a weirdo ". 
+almost hear angels singing. You think to yourself,"Wow, this guy sure is
+a weirdo". 
 ~
 0 53952 0
+D0
+~
+~
+0 0 381
+D1
+~
+~
+0 0 380
+D2
+~
+~
+0 0 379
+D5
+~
+~
+0 0 3703
 S
-#374
+#375
 Lobby~
    You seem to have been consigned to the waiting room.  This doesn't
 look like it's a good thing.  There is dust and cobwebs everywhere.  You
@@ -673,7 +799,7 @@ E
 desk~
 On top of this clutter desk is a simple name plate which reads 'Hellen Waite'~
 S
-#375
+#376
 Stormy's Office~
    You find yourself in Stormy's Office.  You realize that fairly quickly
 as the big desk with a large nameplate doesn't leave much doubt in your
@@ -687,11 +813,11 @@ rather lovely rug under the tarp.
 D2
 ~
 tea room~
-0 0 376
+0 0 377
 D1
 ~
 waiting room~
-0 0 374
+0 0 375
 E
 desk~
 This is indeed is an imposing piece of furniture.
@@ -717,7 +843,7 @@ The design is one of circles and flowers.  It
 would really be a terrible shame to have
 anything stain such a lovely rug.~
 S
-#376
+#377
 Tea Room~
   This is a very nice room, not nearly as ostentatious as the Office. 
 There is a glass dome that allows you to look outside at the garden,
@@ -732,9 +858,9 @@ arranged around the chairs in a most pleasing manner.
 D0
 ~
 stormy's office~
-0 0 375
+0 0 376
 S
-#377
+#378
 Summoning Room~
   The candles burn low and contribute to the smoky, mysterious feel of
 this room.  A large and complex Diagram is laid out on the floor.  There
@@ -752,6 +878,69 @@ A large chalk layout of some obscure rite...
 No wait...this doesn't look right...is that
 a shopping list in the left hand corner?~
 S
+#379
+The Armory~
+    As  you gaze around you notice the fabulous swords and armors which
+adorn the walls. A man sits in the center of the room making various
+things. You think to yourself,"Wow, Seth must really like his weaponry".
+~
+0 4672 0
+D0
+~
+~
+0 -1 374
+S
+#380
+Training Room~
+  You have entered a rather plain room with nothing in it but a large
+dummy. This is where Seth works to make himself a better warrior and
+magician. 
+~
+0 135744 0
+D3
+~
+~
+0 -1 374
+S
+#381
+Seth's Forest~
+   You see a glade with numerous tree's in it. You know this is here
+because Seth is a nature lover. You see a fountain in the middle of the
+forest. Maybe it would be nice to take a drink. 
+~
+0 545360 0
+D2
+~
+~
+0 -1 374
+S
+#LAYOUT
+357 1 250 450 300 500
+358 1 300 450 350 500
+359 1 100 450 150 500
+360 1 500 450 550 500
+361 1 500 300 550 350
+362 1 500 300 550 350
+363 1 500 650 550 700
+364 1 500 300 550 350
+365 1 500 300 550 350
+366 1 700 300 750 350
+367 1 500 100 550 150
+368 1 500 300 550 350
+369 1 500 100 550 150
+370 1 500 300 550 350
+371 1 500 300 550 350
+372 1 500 300 550 350
+373 1 500 500 550 550
+374 1 500 300 550 350
+375 1 500 300 550 350
+376 1 500 300 550 350
+377 1 700 300 750 350
+378 1 500 300 550 350
+379 1 700 100 750 150
+380 1 700 100 750 150
+381 1 700 100 750 150
+~
 #ZONE
 #200
 Mortal/Immortal Dwellings~
@@ -780,11 +969,22 @@ X 0     372     368          devil eye quest item
 O 0     372     5     368    devil eye quest item
 X 0     371     368          pax dove quest item
 O 0     371     5     368    pax dove quest item
-M 0     360     1     376    Tea Server
-M 0     361     4     376    Canary
-M 0     361     4     376    Canary
-M 0     362     2     376    Maid
-M 0     363     1     374    Hellen
+M 0     360     1     377    Tea Server
+M 0     361     4     377    Canary
+M 0     361     4     377    Canary
+M 0     362     2     377    Maid
+M 0     363     1     375    Hellen
 D 0     368     3     2
 D 0     369     1     2
+M 0     364     1     379    Lord Armory
+X 0     377     379          remove armor light
+X 0     379     379          remove ring light
+X 0     378     379          remove shield light
+X 0     380     381          remove fountain
+O 0     377     1     379    Amor Light
+O 0     379     1     379    ring light
+O 0     378     1     379    shield light
+O 0     380     1     381    fountain
+M 0     365     1     367    Sady 
+M 0     366     1     365    Nemo
 S
