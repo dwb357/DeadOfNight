@@ -304,10 +304,17 @@ string_block help_data::display_help( char_data *ch ) {
 
   for( counter = 0 ; counter < syntaxCount() ; counter++ ) {
     syntaxItem si = getSyntaxItem(counter);
-    if( si.getMinTrust() <= GET_TRUST(ch) ) {
+    int trust = si.getMinTrust();
+    if( trust <= GET_TRUST(ch) ) {
       if( counter != 0 ) {
         char tbuf[MAX_STRING_LENGTH];
         sprintf(tbuf,"%12s","");
+        sb.append(tbuf);
+      }
+      if( trust <= GET_TRUST(ch) ) {
+        unsigned int trust = si.getMinTrust();
+        char tbuf[8];
+        sprintf(tbuf,"[%d] ",trust);
         sb.append(tbuf);
       }
       sb.append(si.getSyntax().c_str());
@@ -376,7 +383,7 @@ string_block help_data::display_help( char_data *ch ) {
       sb.append( td.getDescription() );
       sb.append("\n\r");
       if( trust >= 1 )
-        sb.append("*** End limited trust segment ***");
+        sb.append("*** End limited trust segment ***\n\r");
     }
   }
 
@@ -519,7 +526,7 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       {
         int t=0;
         sstring_t syntax = "";
-        if (!setFromAttribute(t, (DOMElement *)entryChild, "minTrust"))
+        if (!setFromAttribute(t, (DOMElement *)entryChild, "mintrust"))
          t = 0;
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
           DOMText*    text = (DOMText*) node;
@@ -630,8 +637,9 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       case ELEMENT_HELPDESC:
       {
         int t = 0;
-        if (!setFromAttribute(t, (DOMElement *) entryChild, "minTrust"))
-          t = 0;
+        setFromAttribute(t, (DOMElement *) entryChild, "mintrust");
+        if( t >= 1 )
+	  print_log("Trust %d >= 1 on help file", t);
         sstring_t desc = "";
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
           DOMText *text = (DOMText *) node;
@@ -671,13 +679,13 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
 
 void help_data::Kill(void)
 {
+    // dispose of the hash tree
+    helpHashTree.clear();
+
     // nuke each entry in the table
     for(hTableIterator i = hTable.begin() ; i != hTable.end() ; ++i)
 	delete *i;
 
     // empty the table itself
     hTable.clear();
-
-    // dispose of the hash tree
-    helpHashTree.clear();
 }
