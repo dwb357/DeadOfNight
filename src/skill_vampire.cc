@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/30 06:38:38 $
-*  $Revision: 1.10 $
+*  $Date: 1998/12/31 04:38:32 $
+*  $Revision: 1.11 $
 */
 #include "config.h"
 
@@ -317,6 +317,7 @@ int vampire_mist(char_data* targ, char_data* ch,
       234,			/*whozone*/
       41,			/*echo*/
       15,			// look
+      42,			// stand
       0};
     int *x;
 
