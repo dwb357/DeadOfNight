@@ -1187,10 +1187,6 @@ flowers grow from the vines, providing a pleasent view.  You see springs
 bubbling to the east, and a pile of used equipment to the west.
 ~
 0 576 3
-D0
-~
-~
-0 0 7669
 D1
 ~
 ~
@@ -1265,7 +1261,7 @@ D3
 0 0 7668
 S
 #7673
-Sacntuary of the Cleric~
+Sanctuary of the Cleric~
   An ancient Ewok stands here, one of the last of his kind, learned in
 the ways of the healing arts.  He leans forward, and whispers to you "
 type 'buy <spell>' and I will cast it upon you."
@@ -2143,12 +2139,12 @@ D 0 7659 0 1
 * thugs
 D 0 7665 4 1
 *black hand
-D 0 7661 4 1
+D 0 7661 4 2
 O 0 7639 1 7664		; board
 O 0 7601 1 7665
 *natural order
 M 0 7662 1 7673		; ewok cleric caster 
-D 0 7667 4 1
+D 0 7667 5 1
 * All Done, All Through
 S
 #SHOPS
