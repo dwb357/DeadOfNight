@@ -2,8 +2,8 @@
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:48 $
-*  $Revision: 1.101 $
+*  $Date: 2002/05/14 12:22:43 $
+*  $Revision: 1.102 $
 */
 
 #include "config.h"
@@ -154,7 +154,7 @@ void hide_test(char_data *ch, int cmd) {
     /* special sneak protected command list */
     if (IS_AFFECTED(ch, AFF_SNEAK))
         for (const int* ptr = sneak_legal ; *ptr ; ++ptr)
-            if(*ptr == cmd)
+            if(*ptr == cmd && (!IS_PC(ch) || IS_IMMORTAL(ch) ? true : number(1,101) <= ch->skills[SKILL_SNEAK].learned))
                 return;
 
     for(const int* ptr = legal ; *ptr ; ++ptr)
