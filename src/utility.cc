@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/10/30 22:51:16 $						  *
-*  $Revision: 1.188 $							  *
+*  $Date: 2002/10/31 01:00:11 $						  *
+*  $Revision: 1.189 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -3126,7 +3126,9 @@ void randomize_mob(char_data* mob)
        !MobHasProc(mob, WeaponGuy))
     {
 	SET_LEVEL(mob, WARRIOR_LEVEL_IND,
-		  max(GET_LEVEL(mob, WARRIOR_LEVEL_IND) * random / 100, 1));
+		  bound(1,
+			GET_LEVEL(mob, WARRIOR_LEVEL_IND) * random / 100,
+			MAX_LEVEL));
 
 	SetRacialAttribs(mob);
 	SetAttributes(mob);
