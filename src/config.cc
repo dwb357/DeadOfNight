@@ -1,9 +1,9 @@
 /*
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/04/03 04:51:05 $
-*  $Revision: 1.17 $
+*  $Author: dwb $
+*  $Date: 1996/12/09 06:56:59 $
+*  $Revision: 1.18 $
  */
 
 #include "system.h"
@@ -114,6 +114,11 @@ int MOBS_TRIGGER_TELEPORT= 1;
  * max_exist in .zon file indicates once pre reboot
  */
 int ONCE_PER_REBOOT	= 0;
+
+/*
+ * percent chance of once-per-reboot items loading each reset
+ */
+int RANDOM_LOAD_PERCENT	= 20;
 
 /*
  * turn whod on and off

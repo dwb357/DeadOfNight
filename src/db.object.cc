@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/12/09 19:12:47 $
-*  $Revision: 1.33 $
+*  $Author: egreen $
+*  $Date: 1996/12/13 05:45:22 $
+*  $Revision: 1.34 $
 */
 
 #include "config.h"
@@ -419,7 +419,7 @@ int UnderLimit(int rnum, int most, int init)
     if(most == ONCE_PER_REBOOT)
     {
       	if(obj_index[rnum].limit == ONCE_PER_REBOOT)
-	    return (!number(0, 9));
+	    return (number(0, 100) >= RANDOM_LOAD_PERCENT) ? 0 : 1;
 
 	return obj_index[rnum].number < obj_index[rnum].limit;
     }

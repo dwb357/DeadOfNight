@@ -1,8 +1,8 @@
 /*
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1996/03/31 03:39:08 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:29 $
 *  $Revision: 1.9 $
  */
 
@@ -120,6 +120,11 @@ extern int	MOBS_TRIGGER_TELEPORT;
  * max_exist in .zon file indicates once pre reboot
  */
 extern int	ONCE_PER_REBOOT;
+
+/*
+ * percent chance of once-per-reboot items loading each reset
+ */
+extern int	RANDOM_LOAD_PERCENT;
 
 /*
  * turn whod on and off
