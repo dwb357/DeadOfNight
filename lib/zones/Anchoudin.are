@@ -421,7 +421,7 @@ gold~
 A large pile of gold.
 ~
 use~
-8 0 1 0
+20 0 1 0
 200000 0 0 0
 0 0 0
 #10419
@@ -1175,7 +1175,7 @@ M 0     10425     2     10428    zombie
 M 0     10418     2     10428    zombie
 M 0     10426     1     10421    COOK
 E 1     10421     1     17    PARING KNIFE
-O 0     10424     4     10442    PEAR
+O 0     10424     4     10443    PEAR
 O 0     10418     2     10437    gold
 O 0     10426     1     10437    GOGGLES
 M 0     10431     1     10416    Temple Guard

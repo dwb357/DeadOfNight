@@ -1092,8 +1092,8 @@ A huge flaming figure stands here, with a glint of evil in his eyes.
 The creature is formed entirely of flames. The creature gives off an
 intense heat.
 ~
-32806 134217728 -1000 A 0
-25 0 0 500 3d3+15
+32806 134217728 -1000 A 2
+30 -9 -9 30d8+588 3d8+17
 -1 5000 80000 26
 -1 -1 4 0 1 0
 P
@@ -1683,9 +1683,9 @@ a carrot lies here.
 L
 1
 #1747
-tomatoe~
+tomato~
 a tomatoe~
-a tomatoe lies here.
+a tomato lies here.
 ~
 ~
 19 0 1 0

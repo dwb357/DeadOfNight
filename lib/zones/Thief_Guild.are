@@ -300,8 +300,8 @@ D
 S
 #ZONE
 #10550
-Thief Hideout~
-10561 26 2
+Thief Guild~
+10561 8 2
 M 0     10553     4     10550    guard
 M 0     10553     4     10556    guard
 M 0     10553     4     10561    guard
@@ -312,7 +312,7 @@ M 0     10550     10     10553    man thief
 M 0     10550     10     10554    man thief
 M 0     10550     10     10555    man thief
 M 0     10550     10     10556    man thief
-M 0     10550     10     3007    man thief
+M 0     10550     10     10561    man thief
 M 0     10550     10     10557    man thief
 M 0     10550     10     10558    man thief
 M 0     10550     10     10559    man thief
@@ -324,7 +324,6 @@ M 0     10551     10     10553    woman thief
 M 0     10551     10     10554    woman thief
 M 0     10551     10     10555    woman thief
 M 0     10551     10     10556    woman thief
-M 0     10551     10     3007    woman thief
 M 0     10551     10     10557    woman thief
 M 0     10551     10     10558    woman thief
 M 0     10551     10     10559    woman thief

@@ -454,12 +454,12 @@ A
 A
 17 -25
 #4155
-a heaping pile of gold~
+gold coins treasure~
 a heaping pile of gold~
 A heaping pile of gold fills the room.
 ~
 ~
--1 0 1 0
+20 0 1 0
 50000 0 0 0
 0 0 0
 #4156
@@ -468,7 +468,7 @@ a two-handed sword~
 A large sword lies here.
 ~
 ~
-5 64 8193 0
+5 536870976 8193 0
 0 6 3 3
 18 20000 20000
 A

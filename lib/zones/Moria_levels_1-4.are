@@ -512,13 +512,13 @@ A halfways decayed body of a goblin.
 1 0 -1 0
 10 0 500
 #4257
-coins~
+coins gold treasure~
 some coins~
 A small pile of coins.
 ~
 ~
--1 0 1 0
-500 0 0 0
+20 0 1 0
+5000 0 0 0
 0 0 0
 #4258
 potion sanc purple~

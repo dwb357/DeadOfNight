@@ -928,11 +928,13 @@ an ivory broach of life~
 A small ivory broach lies here.
 ~
 ~
-9 33554432 5 67109012
+9 33554432 5 67109268
 12 12 0 0
-5 51200 51200
+5 75200 75200
 A
 13 100
+L
+50
 #5872
 manual book~
 a manual of healing arts~
@@ -3864,7 +3866,8 @@ M 0     5873     5     5943    Harem Girl
 M 0     5874     1     5945    Minotaur Butler
 M 0     5875     1     5937    Minotaur Key Holder
 E 1     5931     0     17    Huge Spiked Seste
-E 2     5932     1     13    Multi-Colored Key Ring
+E 1     5933     0     16    Huge Maul
+E 3     5932     1     13    Multi-Colored Key Ring
 P 1     5901     1     5932    Red Key
 P 2     5902     1     5932    Black Key
 P 3     5903     1     5932    White Key
@@ -3873,7 +3876,6 @@ P 5     5905     1     5932    Yellow Key
 P 6     5906     1     5932    Maroon Key
 P 7     5907     1     5932    Green Key
 P 8     5908     1     5932    Grey Key
-E 10     5933     0     16    Huge Maul
 M 0     5876     1     5922    Gorak (Minotaur Warrior)
 E 1     5850     0     9    Minotaur Combat Gloves
 E 2     5851     0     5    Spiked Garde Armor
@@ -3900,7 +3902,7 @@ E 4     5868     0     16    Gnarled Magius Staff
 E 5     5869     0     13    Girdle of Many Pouches
 M 0     5880     1     5940    Sumaron (Minotaur Cleric)
 E 1     5870     0     12    Heavy Woolen Robe
-E 2     5871     0     3    Broach of Life
+E 2     5871     10     3    Broach of Life
 E 3     5872     0     17    Manual of Healing Arts
 E 4     5873     0     16    Mithril Mace
 E 5     5874     0     4    Holy Symbol

@@ -93,11 +93,9 @@ an entropic ring~
 A ring that speeds entropy is here.
 ~
 use~
-9 0 3 41944043
+9 4 3 41944043
 8 10 0 0
 2 50000 50000
-A
-46 -1
 A
 9 10
 L
@@ -616,7 +614,7 @@ S
 #ZONE
 #10500
 Twisted caves~
-10531 25 2
+10531 8 2
 M 0     10500     20     10503    animal
 M 0     10500     20     10504    animal
 M 0     10500     20     10505    animal
@@ -646,7 +644,7 @@ M 0     10502     3     10530    stalag
 M 0     10503     10     10530    mush
 *
 M 0     10501     10     10528    corpse
-G 1     10500     20          ring
+G 1     10500     2          ring
 M 0     10504     10     10531    big mush
 *
 S

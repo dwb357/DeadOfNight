@@ -120,7 +120,7 @@ A
 L
 32
 #2102
-basket~
+wicker basket~
 a small wicker basket~
 A small wicker basket sits on the ground.
 ~
@@ -129,7 +129,7 @@ A small wicker basket sits on the ground.
 100 5 -1 0
 50 5000 500
 #2103
-basket~
+wicker basket~
 a small wicker basket~
 A small wicker basket sits on the ground.
 ~
@@ -138,7 +138,7 @@ A small wicker basket sits on the ground.
 100 5 -1 0
 5 500 50
 #2104
-basket~
+wicker basket~
 a small wicker basket~
 A small wicker basket sits on the ground.
 ~
@@ -147,7 +147,7 @@ A small wicker basket sits on the ground.
 100 5 -1 0
 5 500 50
 #2105
-basket~
+wicker basket~
 a small wicker basket~
 A small wicker basket sits on the ground.
 ~
@@ -156,7 +156,7 @@ A small wicker basket sits on the ground.
 100 5 -1 0
 5 500 50
 #2106
-rope~
+coil rope~
 a coil of rope~
 A long coil of rope lies on the ground.
 ~
@@ -165,7 +165,7 @@ A long coil of rope lies on the ground.
 0 0 0 0
 12 150 45
 #2107
-stakes~
+bundle stakes~
 a bunch of stakes~
 A small bundle of stakes lies here.
 ~

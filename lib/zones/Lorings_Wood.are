@@ -214,12 +214,12 @@ F
 ~
 #OBJECTS
 #2350
-treasure coins gold shire~
+treasure coins gold ~
 a small treasure~
 A small treasure has been forgotten.
 ~
 ~
--1 0 1 0
+20 0 1 0
 40000 0 0 0
 5 0 0
 #2351
@@ -232,7 +232,7 @@ An old scroll has been left here.
 10 12 -1 -1
 2 500 100
 #2352
-cairn fountain dru~
+cairn fountain ~
 a cairn~
 A stone cairn sits here.
 ~
@@ -292,8 +292,8 @@ a pile of gold~
 A sack of gold sits in the corner gathering dust.
 ~
 ~
--1 0 1 0
-100000 0 0 0
+20 0 1 0
+50000 0 0 0
 5 1 1
 #2357
 sword long~

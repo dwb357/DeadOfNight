@@ -897,8 +897,8 @@ a small pile of gold coins~
 A small pile of gold coins lies here.
 ~
 ~
--1 0 1 0
-20 0 0 0
+20 0 1 0
+5000 0 0 0
 0 0 0
 #16022
 rapier~
@@ -942,7 +942,7 @@ a two-handed sword~
 A nice two-handed sword hangs on a hook in the wall.
 ~
 ~
-5 69 8193 107
+5 536870981 8193 107
 0 3 5 3
 20 10000 4000
 A
@@ -991,7 +991,7 @@ a mandolin~
 A well made mandolin lies here
 ~
 ~
--1 16 16385 0
+25 16 16385 0
 2 0 0 0
 7 100 0
 #16032
