@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/28 10:51:54 $
-*  $Revision: 1.71 $
+*  $Date: 1998/12/30 00:37:40 $
+*  $Revision: 1.72 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -63,14 +63,33 @@ typedef struct
 }  Opinion;
 
 
-typedef struct SpecialProc
+struct SpecialProc
 {
+    SpecialProc(const char* iName, dword iInterest,
+		dword iExtra, void* iProc) {
+	next = NULL;
+	name = ss_make(iName);
+	proc = iProc;
+	interest = iInterest;
+	extra = iExtra;
+    }
+    SpecialProc(const SpecialProc& iSrc) {
+	next = NULL;
+	name = ss_share(iSrc.name);
+	proc = iSrc.proc;
+	interest = iSrc.interest;
+	extra = iSrc.extra;
+    }
+    ~SpecialProc(void) {
+	ss_free(name);
+    }
+
     struct SpecialProc*	next;
-    const char*		name;
+    sstring_t*		name;
     void*		proc;	// type checked BEFORE we create
     dword		interest;
     dword		extra;
-} SpecialProc;
+};
 
 /* ======================================================================= */
 /* class game_data: the base class for room_data, obj_data, and char_data  */
@@ -88,7 +107,6 @@ public:
 
     virtual void kill(void);
 
-    virtual int cmd_interp(char *arg) { return 0; };
     virtual byte type(void) = 0;
     virtual char *GetName(void) = 0;
 
@@ -166,7 +184,6 @@ public:
     obj_data(obj_data *obj, bool stack = false);
     virtual ~obj_data(void);
 
-    virtual int		cmd_interp(char *arg);
     byte		type(void)		{ return DATATYPE_OBJ; };
     char*		GetName(void)		{ return ss_data(name); };
     
@@ -245,7 +262,6 @@ public:
     room_data(bool stack = false);
     ~room_data(void);
 
-    virtual int cmd_interp(char *arg);
     byte type(void) { return DATATYPE_ROOM; };
     char *GetName(void) { return name; };
     
@@ -322,7 +338,6 @@ public:
     char_data(char_data *ch, bool stack = false);
     ~char_data(void);
 
-    virtual int cmd_interp(char *arg);
     byte type(void) { return DATATYPE_CHAR; };
     char *GetName(void) { return ss_data(name); };
     

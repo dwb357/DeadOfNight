@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/09 21:09:22 $
-*  $Revision: 1.64 $
+*  $Date: 1999/01/10 22:54:39 $
+*  $Revision: 1.65 $
 **************************************************************************/
 
 #include "config.h"
@@ -245,25 +245,21 @@ RoomOccurHandler	RoomProcByName(const char* name)
 }
 
 
-int AddMobProc(struct char_data* mob, const char* name)
+int AddMobProc(struct char_data* mob, const char* full)
 {
-    SpecialProc*	it;
     proc_assoc*		assoc;
     char		proc[80];
+    const char*		name;
 
-    name = one_argument(name, proc);
+    name = one_argument(full, proc);
     assoc = ProcByName((proc_assoc*) mob_proc_associations,
 		       mob_proc_count, proc);
     if(assoc == 0)
 	return 0;
     
-    CREATE(it, SpecialProc, 1);
+    SpecialProc* it = new SpecialProc(full, assoc->interest, 0, assoc->proc);
 
     it->next = mob->specials;
-    it->name = assoc->name;
-    it->proc = assoc->proc;
-    it->interest = assoc->interest;
-    
     mob->specials = it;
 
     if(it->interest & interestInit)
@@ -281,26 +277,22 @@ int AddMobProc(struct char_data* mob, const char* name)
     return 1;
 }
 
-int AddObjProc(struct obj_data* obj, const char* name)
+int AddObjProc(struct obj_data* obj, const char* full)
 {
-    SpecialProc*	it;
     proc_assoc*		assoc;
     char		proc[80];
+    const char*		name;
 
-    name = one_argument(name, proc);
+    name = one_argument(full, proc);
 
     assoc = ProcByName((proc_assoc*) obj_proc_associations, 
 		       obj_proc_count, proc);
     if(assoc == 0)
 	return 0;
     
-    CREATE(it, SpecialProc, 1);
+    SpecialProc* it = new SpecialProc(full, assoc->interest, 0, assoc->proc);
 
     it->next = obj->specials;
-    it->name = assoc->name;
-    it->proc = assoc->proc;
-    it->interest = assoc->interest;
-	    
     obj->specials = it;
 
     if(it->interest & interestInit)
@@ -310,26 +302,22 @@ int AddObjProc(struct obj_data* obj, const char* name)
 }
 
 
-int AddRoomProc(struct room_data* room, const char* name)
+int AddRoomProc(struct room_data* room, const char* full)
 {
-    SpecialProc*	it;
     proc_assoc*		assoc;
     char		proc[80];
+    const char*		name;
 
-    name = one_argument(name, proc);
+    name = one_argument(full, proc);
 
     assoc = ProcByName((proc_assoc*) room_proc_associations,
 		       room_proc_count, proc);
     if(assoc == 0)
 	return 0;
     
-    CREATE(it, SpecialProc, 1);
+    SpecialProc* it = new SpecialProc(full, assoc->interest, 0, assoc->proc);
 
     it->next = room->specials;
-    it->name = assoc->name;
-    it->proc = assoc->proc;
-    it->interest = assoc->interest;
-	    
     room->specials = it;
 
     if(it->interest & interestInit)

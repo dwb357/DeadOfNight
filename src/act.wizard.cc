@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/27 01:21:39 $
-*  $Revision: 1.151 $
+*  $Date: 1999/02/11 00:12:35 $
+*  $Revision: 1.152 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3597,11 +3597,6 @@ void do_show(char_data *ch, char *argument, int cmd)
     else if(is_abbrev(buf, "mobiles"))
     {
 	which_i = (index_table<game_data*>*) &mob_index;
-	goto do_list;
-    }
-    else if(is_abbrev(buf, "scripts"))
-    {
-	which_i = (index_table<game_data*>*) &script_index;
 
     do_list:
 	only_argument(argument, zonenum);
@@ -3718,7 +3713,7 @@ void do_show(char_data *ch, char *argument, int cmd)
     {
 	sb.append("Usage:\n\r"
 		  "  show zones\n\r"
-		  "  show (objects|mobiles|scripts) (zone#|name)\n\r"
+		  "  show (objects|mobiles) (zone#|name)\n\r"
 		  "  show rooms (zone#|death|private)\n\r"
                   "  show errors\n\r"
 		  "  show exits <room number>\n\r"

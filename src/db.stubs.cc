@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/23 07:29:39 $
-*  $Revision: 1.29 $
+*  $Date: 1999/01/27 02:58:57 $
+*  $Revision: 1.30 $
 */
 
 #include "config.h"
@@ -290,10 +290,6 @@ struct obj_data* get_obj_num(int id)
 {
     return 0;
 }
-
-int obj_data::cmd_interp(char *arg) { return 0; };
-int char_data::cmd_interp(char *arg) { return 0; };
-int room_data::cmd_interp(char *arg) { return 0; };
 
 void queue_teleports(room_data*, char_data*)
 {

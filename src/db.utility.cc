@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/28 10:52:45 $
-*  $Revision: 1.24 $
+*  $Date: 1999/01/23 07:29:39 $
+*  $Revision: 1.25 $
 */
 
 #include "config.h"
@@ -21,7 +21,6 @@
 #include "utils.h"
 #include "constants.h"
 #include "util_str.h"
-#include "scripts.h"
 
 #ifdef USE_GC
 #include "gc.h"

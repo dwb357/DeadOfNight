@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/30 04:36:18 $
-*  $Revision: 1.34 $
+*  $Date: 1999/01/23 07:29:39 $
+*  $Revision: 1.35 $
 ***************************************************************************/
 
 #include "config.h"
@@ -43,7 +43,6 @@
 #include "hero.h"
 #include "util_mem.h"
 #include "siteban.h"
-#include "scripts.h"
 #include "CGuild.h"
 #include "textfiles.h"
 
@@ -78,7 +77,6 @@ void boot_db(void)
     log("Building parse tables.");
     log("   Commands.");
     assign_command_pointers();
-    assign_script_cmd_ptrs();
 
     log("Booting Mobiles.");
     boot_mobiles(MOB_FILE);
@@ -104,9 +102,6 @@ void boot_db(void)
     log("Loading rooms.");
     boot_world(WORLD_FILE);
 
-    log("Loading scripts.");
-    boot_scripts(SCRIPT_FILE);
-    
     log("Renumbering zone table.");
     renum_zone_table();
 
@@ -155,8 +150,6 @@ void close_world(void)
     kill_hero_list();
     log("kill command pointers");
     kill_command_pointers();
-    log("kill object command pointers");
-    kill_obj_cmd_ptrs();
     log("kill shops");
     kill_shops();
     log("kill pose messages");
@@ -171,8 +164,6 @@ void close_world(void)
     purge_rooms();
     log("kill help index");
     delete_help_index();
-    log("kill scripts");
-    kill_scripts();
     log("kill objects");
     purge_objects();
     log("kill mobiles");

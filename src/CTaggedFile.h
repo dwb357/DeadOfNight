@@ -5,6 +5,8 @@
 #include "util_mem.h"
 #include <string>
 
+#include "sstring.h"
+
 class CTaggedFactory;
 class MTaggedObject;
 
@@ -25,6 +27,9 @@ public:
     void		SkipWhite(void);
 
     void		WriteString(const char* str);
+    void		WriteString(const sstring_t* str) {
+	WriteString(ss_data(str));
+    }
 
 protected:
     string		ReadQuoted(void);

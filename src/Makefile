@@ -2,10 +2,11 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/02/08 01:17:32 $
-#  $Revision: 1.78 $
+#  $Date: 1999/03/04 02:07:27 $
+#  $Revision: 1.79 $
 #
 
+# options to be set either by uncommenting or on the command line
 #gc=true
 #prof=true
 #leaks=true
@@ -87,7 +88,6 @@ DB_C = \
 	db.object.cc \
 	db.player.cc \
 	db.relate.cc \
-	db.script.cc \
 	db.utility.cc \
 	db.world.cc \
 	handler.cc \
@@ -142,7 +142,6 @@ FILES_c =  \
 	mobact.cc \
 	modify.cc \
 	ns.cc \
-	objcmd.cc \
 	occur.cc \
 	newsaves.cc \
 	page.cc \
@@ -152,7 +151,6 @@ FILES_c =  \
 	recept.cc \
 	relate.cc \
 	sblock.cc \
-	scripts.cc \
 	shop.cc \
 	signals.cc \
 	siteban.cc \
@@ -186,7 +184,6 @@ FILES_c =  \
 	strstr.cc \
 	textfiles.cc \
 	track.cc \
-	triggers.cc \
 	util_time.cc \
 	utility.cc \
 	weather.cc \
@@ -235,7 +232,6 @@ FILES_h = \
 	recept.h \
 	ringlog.h \
 	sblock.h \
-	scripts.h \
 	shop.h \
 	signals.h \
 	siteban.h \

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/30 04:36:17 $
-*  $Revision: 1.128 $
+*  $Date: 1999/01/01 20:03:43 $
+*  $Revision: 1.129 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2630,16 +2630,12 @@ void do_world(char_data *ch, char *argument, int cmd)
 	  unique_mob);
   print_ch(ch, "Total number of distinct objects in world: %d\n\r",
 	  unique_obj);
-  print_ch(ch, "Total number of distinct scripts in world: %d\n\r\n\r",
-	   unique_script);
   print_ch(ch, "Total number of registered players: %d\n\r",player_count);
   
   print_ch(ch,  "Total number of monsters in game: %ld\n\r", mob_count);
 
   print_ch(ch,  "Total number of objects in game: %ld\n\r", obj_count);
 
-  print_ch(ch, "Total number of scripts in game: %ld\n\r", script_count);
-  
   if (IS_GOD(ch))
   {
       print_ch(ch, "Current amount of gold in Casino Bank: %d\n\r", 

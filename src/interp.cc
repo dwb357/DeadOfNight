@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/01 02:41:35 $
-*  $Revision: 1.82 $
+*  $Date: 1999/02/08 23:19:25 $
+*  $Revision: 1.83 $
 */
 
 #include "config.h"
@@ -358,22 +358,9 @@ int do_huh(char_data* ch, char* command)
     return 1;
 }
 
-
-int char_data::cmd_interp(char *arg)
-{
-    command_interpreter(this, arg, 1);
-
-    return 1;
-}
-
-
 /* *************************************************************************
  *  Stuff for controlling the non-playing sockets (get name, pwd etc)       *
  ************************************************************************* */
-
-
-
-
 int parse_name(const char *arg, char *name)
 {
     int i;

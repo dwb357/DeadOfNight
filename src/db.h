@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/30 00:37:38 $
-*  $Revision: 1.43 $
+*  $Date: 1999/01/10 04:06:12 $
+*  $Revision: 1.44 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -33,9 +33,6 @@ void boot_objects(const char* file);
 void boot_mobiles(const char* file);
 void boot_players(const char* dir);
 void boot_world(const char* file);
-
-void boot_scripts(const char* file);
-void kill_scripts(void);
 
 void boot_zones(const char* file);
 void kill_zones(void);
@@ -64,11 +61,6 @@ struct obj_data *get_obj_num(int nr);
 
 struct obj_data *create_money( int amount );
 struct obj_data* make_object(int nr, int type);
-
-struct script_data* make_script(int nr, int type);
-void free_var_list(struct trig_var_data *var_list);
-void free_script(struct script_data *script);
-int script_rnum_from_name(char *name);
 
 void obj_to_room(struct obj_data *object, int room);
 void obj_from_room(struct obj_data *object);
@@ -290,10 +282,6 @@ extern obj_list	object_list;
 extern index_table<obj_data*> obj_index;
 extern long obj_count;
 extern long unique_obj;
-
-extern index_table<script_data*> script_index;
-extern long unique_script;
-extern long script_count;
 
 #if HASH
 extern struct hash_header room_db;

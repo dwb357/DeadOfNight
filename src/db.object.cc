@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:45 $
-*  $Revision: 1.49 $
+*  $Date: 1998/12/30 00:37:38 $
+*  $Revision: 1.50 $
 */
 
 #include "config.h"
@@ -701,11 +701,9 @@ void obj_data::CopyFields(obj_data* obj)
     SpecialProc** dest = &specials;
     for(SpecialProc* p = obj->specials ; p ; p = p->next)
     {
-	SpecialProc* n;
+	SpecialProc* n = new SpecialProc(*p);
 	
-	CREATE(n, SpecialProc, 1);
-	*n = *p;
-	
+	n->next = p->next;
 	*dest = n;
 	dest = &n->next;
 
@@ -750,7 +748,7 @@ obj_data::~obj_data(void)
     while(SpecialProc* proc = specials)
     {
 	specials = proc->next;
-	FREE(proc);
+	delete proc;
     }
 }
 
@@ -846,26 +844,26 @@ void obj_data::WriteFields(CTaggedFile& oFile)
 {
     oFile << "type " << int(type_flag);
     oFile << "\nname ";
-    oFile.WriteString(ss_data(name));
+    oFile.WriteString(name);
     if(description && *ss_data(description))
     {
 	oFile << "\ndescription ";
-	oFile.WriteString(ss_data(description));
+	oFile.WriteString(description);
     }
     if(short_description && *ss_data(short_description))
     {
 	oFile << "\nshort ";
-	oFile.WriteString(ss_data(short_description));
+	oFile.WriteString(short_description);
     }
     if(action_description && *ss_data(action_description))
     {
 	oFile << "\naction ";
-	oFile.WriteString(ss_data(action_description));
+	oFile.WriteString(action_description);
     }
     if(loader && *ss_data(loader))
     {
 	oFile << "\nloader ";
-	oFile.WriteString(ss_data(loader));
+	oFile.WriteString(loader);
     }
     oFile << "\nlevel " << int(level);
     oFile << "\nwear " << int(wear_flags);
@@ -887,8 +885,11 @@ void obj_data::WriteFields(CTaggedFile& oFile)
 		' ' << affected[i].modifier;
     
     for(SpecialProc* proc = specials ; proc ; proc = proc->next)
-	oFile << "\nspecial " << proc->name;
-    
+    {
+	oFile << "\nspecial ";
+	oFile.WriteString(proc->name);
+    }
+
     oFile << '\n';
 }
 

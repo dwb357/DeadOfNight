@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/02/16 06:57:16 $
-*  $Revision: 1.73 $
+*  $Date: 1999/03/04 02:07:27 $
+*  $Revision: 1.74 $
  */
 
 #include "config.h"
@@ -499,7 +499,9 @@ struct command_info cmd_list[] = {
   { "contract", 426, WHILE_STANDING | whFighting, do_contract, 1, 0 },
   { "plate", 427, WHILE_STANDING, do_plate, 1, 0 },
   { "herolist", 428, WHILE_DEAD, do_herolist, 0, 0 },
+#ifdef SCRIPTS
   { "attach", 429, WHILE_DEAD, do_attach, 1, GCMD_PROC },
+#endif
   { "crash", 430, WHILE_SITTING, do_action, 1, 0 },
   { "brainstorm", 431, WHILE_STANDING | whFighting, do_brainstorm, 0, 0 },
   { "wings", 432, WHILE_STANDING | whMounted, do_wings, 0, 0 },

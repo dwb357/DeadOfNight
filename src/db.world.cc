@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:43 $
-*  $Revision: 1.49 $
+*  $Date: 1998/12/30 00:37:39 $
+*  $Revision: 1.50 $
  */
 
 #include "config.h"
@@ -1198,7 +1198,7 @@ room_data::~room_data(void)
     while(SpecialProc* proc = specials)
     {
 	specials = proc->next;
-	FREE(proc);
+	delete proc;
     }
 
     while((md = deaths) != NULL)

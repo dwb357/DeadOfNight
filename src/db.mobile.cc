@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/30 00:37:38 $
-*  $Revision: 1.68 $
+*  $Date: 1999/01/10 04:06:12 $
+*  $Revision: 1.69 $
  */
 
 #include "config.h"
@@ -1025,14 +1025,12 @@ void char_data::CopyFields(char_data* ch)
     SpecialProc** dest = &specials;
     for(SpecialProc* p = ch->specials ; p ; p = p->next)
     {
-	SpecialProc* n;
-	
-	CREATE(n, SpecialProc, 1);
-	*n = *p;
-	
+	SpecialProc* n = new SpecialProc(*p);
+
+	n->next = p->next;
 	*dest = n;
 	dest = &n->next;
-
+	
 	if(n->interest & interestClone)
 	    ((MobOccurHandler) n->proc)(this, NULL, occurClone, 0, 0, n);
     }
@@ -1110,7 +1108,7 @@ char_data::~char_data(void)
     while(SpecialProc* proc = specials)
     {
 	specials = proc->next;
-	FREE(proc);
+	delete proc;
     }
 }
 
