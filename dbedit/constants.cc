@@ -88,7 +88,11 @@ const char *wear_bits[] =
     "WIELD",
     "HOLD",
     "THROW",
-    "LIGHT-SOURCE"
+    "LIGHT",
+    "BACK",
+    "EAR",
+    "EYE",
+    "HOVER"
     };
 TABLE_SIZE(wear_bits);
 

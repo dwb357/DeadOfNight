@@ -2638,7 +2638,7 @@ a white onyx stone~
 A white onyx stone lies here.
 ~
 ~
-8 64 1 0
+8 64 1064961 0
 24 0 0 0
 1 8500 850
 L
@@ -2686,7 +2686,7 @@ A spotted stone~
 A spotted stone sits here.
 ~
 ~
-8 64 16385 0
+8 64 1064961 0
 0 0 0 0
 10 5500 2000
 A
@@ -2699,7 +2699,7 @@ A pulsing scarlet stone~
 A pulsing scarlet stone has been dropped here.
 ~
 ~
-8 64 16385 0
+8 64 1064961 0
 0 0 0 0
 10 5500 2000
 A

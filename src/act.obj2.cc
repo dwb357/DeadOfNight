@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/06 06:46:15 $
-*  $Revision: 1.22 $
+*  $Date: 1996/12/19 05:49:13 $
+*  $Revision: 1.23 $
 ************************************************************************* */
 
 #include "config.h"
@@ -616,16 +616,22 @@ void perform_wear(struct char_data *ch, struct obj_data *obj_object,
 	break;
     case WEAR_BACK:
 	act("$n wears $p on $s back.", TRUE, ch, obj_object, 0, TO_ROOM);
-	act("You wear $p on your back.", TRUE, ch, obj_object, 0, TO_ROOM);
+	act("You wear $p on your back.", TRUE, ch, obj_object, 0, TO_CHAR);
 	break;
     case WEAR_EAR_R:
     case WEAR_EAR_L:
 	act("$n wears $p in $s ear.", TRUE, ch, obj_object, 0, TO_ROOM);
-	act("You wear $p in your ear.", TRUE, ch, obj_object, 0, TO_ROOM);
+	act("You wear $p in your ear.", TRUE, ch, obj_object, 0, TO_CHAR);
 	break;
     case WEAR_EYES:
 	act("$n wears $p over $s eyes.", TRUE, ch, obj_object, 0, TO_ROOM);
-	act("You wear $p over your eyes.", TRUE, ch, obj_object, 0, TO_ROOM);
+	act("You wear $p over your eyes.", TRUE, ch, obj_object, 0, TO_CHAR);
+	break;
+    case WEAR_HOVER:
+	act("$n releases $p to float about $s head.",
+	    TRUE, ch, obj_object, 0, TO_ROOM);
+	act("You release $p to float about your head.",
+	    FALSE, ch, obj_object, 0, TO_CHAR);
 	break;
     }
 }
@@ -858,7 +864,14 @@ void wear(struct char_data *ch, struct obj_data *obj_object, int keyword)
 	else
 	    wear_object(ch, obj_object, keyword);
 	break;
-	    
+
+    case WEAR_HOVER:
+	if(!CAN_WEAR(obj_object, ITEM_WEAR_HOVER))
+	    send_to_char("It'd just fall to the ground.\n\r", ch);
+	else
+	    wear_object(ch, obj_object, keyword);
+	break;
+
     case -1:
 	print_ch(ch,"Wear %s where?.\n\r", OBJ_SHORT(obj_object));
 	break;
@@ -899,6 +912,7 @@ void do_wear(struct char_data *ch, char *argument, int cmd)
         "offhand",
 	"ear", "ear",
 	"eyes",
+	"hover",
 	"\n"
 	};
   
@@ -928,7 +942,7 @@ void do_wear(struct char_data *ch, char *argument, int cmd)
 	    if (CAN_WEAR(obj_object,ITEM_WEAR_BACK)) keyword = WEAR_BACK;
 	    if (CAN_WEAR(obj_object,ITEM_WEAR_EAR)) keyword = WEAR_EAR_R;
 	    if (CAN_WEAR(obj_object,ITEM_WEAR_EYE)) keyword = WEAR_EYES;
-	    
+	    if (CAN_WEAR(obj_object,ITEM_WEAR_HOVER)) keyword = WEAR_HOVER;
 	    if (keyword != -2)
 	    {
 		print_ch(ch,"%s :", OBJ_SHORT(obj_object));
@@ -972,6 +986,7 @@ void do_wear(struct char_data *ch, char *argument, int cmd)
 	if (CAN_WEAR(obj_object,ITEM_WEAR_BACK)) keyword = WEAR_BACK;
 	if (CAN_WEAR(obj_object,ITEM_WEAR_BACK)) keyword = WEAR_BACK;
 	if (CAN_WEAR(obj_object,ITEM_WEAR_EYE)) keyword = WEAR_EYES;
+	if (CAN_WEAR(obj_object,ITEM_WEAR_HOVER)) keyword = WEAR_HOVER;
 	  
 	sprintf(buf,"%s :", OBJ_SHORT(obj_object));
 	send_to_char(buf,ch);

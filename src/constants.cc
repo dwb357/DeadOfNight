@@ -3,9 +3,9 @@
 *  Usage: For constants used by the game.                                 *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1997/01/06 06:58:55 $
-*  $Revision: 1.40 $
+*  $Author: egreen $
+*  $Date: 1997/03/18 07:03:33 $
+*  $Revision: 1.41 $
 ************************************************************************* */
 
 #include "config.h"
@@ -356,7 +356,7 @@ const char *where[] =
     "<worn on feet>     ",
     "<worn on hands>    ",
     "<worn on arms>     ",
-    "<worn as shield>   ",
+    "<worn on back>     ",
     "<worn about body>  ",
     "<worn about waist> ",
     "<worn on wrist>    ",
@@ -364,10 +364,10 @@ const char *where[] =
     "<held in onhand>   ",
     "<held in offhand>  ", 
     "<loaded>           ",
-    "<worn on back>     ",
     "<worn on ear>      ",
     "<worn on ear>      ",
-    "<worn over eyes>   "
+    "<worn over eyes>   ",
+    "<hovering about>   "
     };
 
 const char *drinknames[]=
@@ -524,7 +524,11 @@ const char *wear_bits[] =
     "WIELD",
     "HOLD",
     "THROW",
-    "LIGHT-SOURCE",
+    "LIGHT",
+    "BACK",
+    "EAR",
+    "EYE",
+    "HOVER",
     "\n"
     };
 
@@ -677,6 +681,7 @@ const char *equipment_types[] =
     "Worn on right ear",
     "Worn on left ear",
     "Worn over eyes",
+    "Hovering about",
     "\n"
     };
 
