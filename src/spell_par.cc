@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/18 06:42:25 $
-*  $Revision: 1.45 $
+*  $Date: 1998/11/18 21:54:11 $
+*  $Revision: 1.46 $
  ************************************************************************* */
 
 #include "config.h"
@@ -690,7 +690,7 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
 	if (!IS_IMMORTAL(ch))
 	    WAIT_STATE(ch, spell->beats);
       
-	if(IS_SET(spell->targets, TAR_VIOLENT) && tar_char)
+	if(IS_SET(spell->targets, TAR_VIOLENT) && tar_char && tar_char != ch)
 	{
 	    if(!ch->fighting)
 		set_fighting(ch, tar_char);
