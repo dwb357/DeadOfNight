@@ -339,6 +339,10 @@ D3
 ~
 ~
 0 0 7120
+D5
+~
+~
+0 0 7140
 S
 #7119
 The Bakery~
@@ -641,6 +645,59 @@ D3
 ~
 0 0 7138
 S
+#7140
+Shifter's Lane~
+You enter a small dark room.  It smells bad and reminds you of the zoo. 
+You hear wimpering coming softly from around you.
+~
+0 724 0
+D0
+~
+~
+0 0 7141
+D1
+~
+~
+0 0 7143
+D2
+~
+~
+0 0 7142
+D4
+~
+~
+0 0 7113
+S
+#7141
+A Cage~
+You enter a small dank cage.  It smells like hay and animal droppings.
+~
+0 2628 0
+D2
+~
+~
+0 0 7140
+S
+#7142
+A Cage~
+You enter a small dank cage that smells like a barn.
+~
+0 2564 0
+D0
+~
+~
+0 0 7140
+S
+#7143
+A Cage~
+You enter a dark cage.  There is a wimpering coming from the corner.
+~
+0 2628 0
+D3
+~
+~
+0 0 7140
+S
 #MOBILES
 #7050
 solarian guard~
@@ -813,7 +870,7 @@ A huge Guard stands here asking for your identification.
   You see a huge man towering over you.  He is asking you for your papers
 and you feel that you had better oblige him.~
 6 33816580 -1000 A 4
-50 -20 -20 200d16+400 6d6+50
+7540 -20 -20 4250 8D8+50
 5400 1000000
 7 7 3 0 526336 0
 P
@@ -829,7 +886,7 @@ A Diablo watchman keeps an eye out for intruders.
 you're glad you are a clan member and not an intruder.
 ~
 76 33817088 -1000 A 2
-25 -8 -8 90d16 4d4+15
+25 -8 -8 1800 4d4+15
 -1 1200 300000 2
 7 7 4 0 2048 0
 S
@@ -852,6 +909,45 @@ P
 generic_warrior
 S
 Do you have anything you need repaired?~
+#7118
+baby yellow dragon~
+a small yellow dragon~
+A very young yellow dragon is chained in the corner.
+~
+It is small and young and looks very scared to be here.
+~
+0 32768 -500 A 0
+6 15 16 29 1d1+4
+-1 6000 1000 24
+8 8 1
+P
+BreathWeapon
+#7119
+baby purple dragon~
+a purple dragon~
+A small purple dragon is cowering in the corner.
+~
+She looks scared to be here.
+~
+0 32768 0 A 0
+6 15 16 29 1d1+4
+-1 6000 1000 24
+8 8 2
+P
+BreathWeapon
+#7120
+baby bronze dragon~
+a bronze dragon~
+A very small bronze dragon is chained to the wall.
+~
+You look at a small bronze dragon cowering in the corner.
+~
+0 32768 500 A 0
+7 14 15 40 1d1+5
+-1 7000 2000 24
+8 8 2
+P
+BreathWeapon
 #OBJECTS
 #7050
 solarian key tiny~
@@ -1220,6 +1316,9 @@ M 0 7116 4 7124
 E 1 7120 1000 9
 M 0 7117 1 7124
 O 0 7118 1 7121			fountain
+M 0 7118 1 7141
+M 0 7119 1 7142
+M 0 7120 1 7143
 S
 #SHOPS
 #7052
