@@ -20,7 +20,7 @@ int	rnum;
 char*	name;
 
 void WhereDirectory(void);
-void search_object(char_data* ch, const obj_list& obj);
+void search_object(char_data* ch, const OBJLIST& obj);
 void search_object(char_data* ch, const obj_data* obj);
 void search_player(char_data* ch);
 void Usage(const char* name);
@@ -92,17 +92,17 @@ void search_player(char_data* ch)
 
     for(i = 0 ; i < MAX_WEAR ; ++i)
     {
-	if(obj = ch->equipment[i])
+	if(obj = FindObject(ch->equipment[i]))
 	    search_object(ch, obj);
     }
 }
 
-void search_object(char_data* ch, const obj_list& obj)
+void search_object(char_data* ch, const OBJLIST& obj)
 {
-    obj_list::const_iterator	it;
+    OBJLIST::const_iterator	it;
 
     for(it = obj.begin() ; it != obj.end() ; ++it)
-	search_object(ch, *it);
+	search_object(ch, FindObject(*it));
 }
 
 void search_object(char_data* ch, const obj_data* obj)

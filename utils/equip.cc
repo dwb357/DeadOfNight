@@ -17,7 +17,7 @@ void EquipAllPlayers(void);
 void EquipPlayer(char* name);
 void Usage(const char* name);
 void equip(char_data* ch);
-void show_equip(char_data* ch, const obj_list& obj, int indent);
+void show_equip(char_data* ch, const OBJLIST& obj, int indent);
 void show_equip(char_data* ch, const obj_data* obj, int indent);
 
 bool		show_loader = FALSE;
@@ -111,17 +111,17 @@ void equip(char_data* ch)
 	loader_found = FALSE;
     
     for(i = 0 ; i < MAX_WEAR ; ++i)
-	show_equip(ch, ch->equipment[i], 0);
+	show_equip(ch, FindObject(ch->equipment[i]), 0);
     
     show_equip(ch, ch->carrying, 0);
 }
 
-void show_equip(char_data* ch, const obj_list& obj, int indent)
+void show_equip(char_data* ch, const OBJLIST& obj, int indent)
 {
-    obj_list::const_iterator	it;
+    OBJLIST::const_iterator	it;
 
     for(it = obj.begin() ; it != obj.end() ; ++it)
-	show_equip(ch, *it, indent);
+	show_equip(ch, FindObject(*it), indent);
 }
 
 void show_equip(char_data* ch, const obj_data* obj, int indent)

@@ -3,9 +3,9 @@
 *                                                                         *
 *  Usage: utility used by the MUD to resolve host names and user names    *
 *                                                                         *
-*  $Author: dwb $
-*  $Date: 1997/12/10 00:45:32 $
-*  $Revision: 1.4 $
+*  $Author: smith $
+*  $Date: 2001/12/10 03:36:58 $
+*  $Revision: 1.5.2.3 $
 ************************************************************************ */
 
 #include <netdb.h>
@@ -24,8 +24,9 @@
 
 #define	SEP		": \t\n"
 
-#define CONN_TIMEOUT	15
-#define READ_TIMEOUT	10
+#define CONN_TIMEOUT	1
+#define READ_TIMEOUT	1
+#define MULTI		30
 
 void getremoteuser(
     long s_host, int s_port,
@@ -83,6 +84,10 @@ void getremoteuser(
     char*		ptr;
     struct servent*	sp;
     char		buf[512];
+    int			retn;
+    fd_set		rset, wset;
+    struct timeval 	tval;
+    socklen_t		len2;
 
     // create a socket
     if((sock = socket(PF_INET, SOCK_STREAM, 0)) < 0)
@@ -90,7 +95,6 @@ void getremoteuser(
 	perror("socket");
 	return;
     }
-
 
     // bind to the appropriate local host address, use any port
     sa.sin_family = AF_INET;
@@ -102,7 +106,6 @@ void getremoteuser(
 	return;
     }
 
-
     // look up the service port
     if(!(sp = getservbyname("ident", "tcp")))
     {
@@ -112,19 +115,52 @@ void getremoteuser(
 
     errno = 0;
 
+    /* enable non-blocking for non-blocking select based connect. */
+    flags = fcntl(sock, F_GETFL, 0);
+    fcntl(sock, F_SETFL, flags |O_NONBLOCK);
 
     // connect to the ident at the remote address
     sa.sin_family = AF_INET;
     sa.sin_port = sp->s_port;
     sa.sin_addr.s_addr = d_host;
-    if(connect(sock, (struct sockaddr*) &sa, sizeof(sa)) != 0)
+    if((retn=connect(sock, (struct sockaddr*) &sa, sizeof(sa))) != 0)
     {
-	if (errno != ECONNREFUSED)
-	    fprintf(stderr, "ident: %s connect: %s\n", host, strerror(errno));
-
-	goto done;
+	if (errno != EINPROGRESS) {
+	    if (errno != ECONNREFUSED)
+	         fprintf(stderr, "ident: %s connect: %s\n", host, strerror(errno));
+	    goto done;
+        }
     }
-  
+    /* didnt connect instantly - use select to wait for connect
+    complete or error */
+    if(retn!=0) {
+        FD_ZERO(&rset);
+        FD_SET(sock, &rset);
+        wset = rset;
+        tval.tv_sec = CONN_TIMEOUT*MULTI;
+        tval.tv_usec = 0;
+        if ( (retn = select( sock +1, &rset, &wset, NULL, &tval)) ==0) {
+            errno=ETIMEDOUT;
+            fprintf(stderr, "ident: %s connect: %s\n", host, strerror(errno));
+            goto done;
+        }
+        if (FD_ISSET(sock, &rset) || FD_ISSET(sock, &wset)) {
+            len2 = sizeof(retn);
+            if (getsockopt(sock, SOL_SOCKET, SO_ERROR, &retn, &len2) < 0) {
+                fprintf (stderr, "ident: %s connect: %s\n",host,strerror(errno));
+                goto done;
+            }
+            if (retn) {
+                errno=retn;
+	        if (errno != ECONNREFUSED)
+                    fprintf(stderr, "ident: %s connect: %s\n", host, strerror(errno));
+                goto done;
+            }
+        }
+    }
+
+    /* return to original flags - (turning blocking back on) */
+    fcntl(sock, F_SETFL, flags);
 
     // format and send the appropriate request
     sprintf(buf, "%d, %d\n\r", d_port, s_port);
@@ -135,6 +171,16 @@ void getremoteuser(
 	goto done;
     }
 
+    /* use select to allow timeout on read */    
+    FD_ZERO(&rset);
+    FD_SET(sock, &rset);
+    tval.tv_sec = READ_TIMEOUT*MULTI;
+    tval.tv_usec = 0;
+    if ( (retn = select( sock +1, &rset, NULL, NULL, &tval)) ==0) {
+        errno=ETIMEDOUT;
+        fprintf(stderr, "ident: %s read: %s\n", host, strerror(errno));
+        goto done;
+    }
     
     // read the response
     if((len = read(sock, buf, sizeof(buf))) < 0)
@@ -144,7 +190,6 @@ void getremoteuser(
     }
     buf[len] = 0;
     
-
     /* argument echo */
     ptr = strtok(buf, ":");
     if(!ptr)
@@ -187,6 +232,5 @@ void getremoteuser(
     *ptr = 0;
     
  done:
-
     close(sock);
 }
