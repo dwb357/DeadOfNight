@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/05/13 07:41:28 $
-*  $Revision: 1.129 $
+*  $Date: 1999/06/06 20:13:29 $
+*  $Revision: 1.130 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1831,31 +1831,38 @@ void spell_blindness(byte level, char_data *ch, int type,
 void spell_sunray(byte level, char_data *ch, int type,
                   char_data *victim, obj_data *obj)
 { 
-  int dam;
+    int dam;
 
-  assert(ch && victim);
+    assert(ch && victim);
     assert(level >= 0);
-  dam = 0;
+    dam = 0;
 
-  if (!OUTSIDE(ch)) {
-    send_to_char("You must be outdoors to call upon the sun.\n\r",ch);
-    return;
-  }
+    if (!OUTSIDE(ch)) {
+	send_to_char("You must be outdoors to call upon the sun.\n\r",ch);
+	return;
+    }
 
-  if (weather_info.sunlight==SUN_DARK) {
-    send_to_char("The sun is not out to help you.\n\r",ch);
-    return;
-  }
+    room_data* rp = real_roomp(ch->in_room);
 
-  send_to_char("You call upon the sun for assistance!\n\r",ch);
-  act("$n calls upon the sun for assistance!",TRUE,ch,0,0,TO_ROOM);
+    if((weather_info.sunlight == SUN_DARK) ||
+       (weather_info.sky != SKY_CLOUDLESS &&
+	weather_info.sky != SKY_CLOUDY) ||
+       (rp == 0) ||
+       IS_SET(rp->room_flags, DARK))
+    {
+	send_to_char("The sun is not out to help you.\n\r",ch);
+	return;
+    }
 
-  spell_blindness(level, ch, type, victim, obj);
+    send_to_char("You call upon the sun for assistance!\n\r",ch);
+    act("$n calls upon the sun for assistance!",TRUE,ch,0,0,TO_ROOM);
 
-  if(IsUndead(victim)) {
-    dam = level * 4;
-    damage(ch, victim, dam, SPELL_SUNRAY, NULL);
-  }
+    spell_blindness(level, ch, type, victim, obj);
+
+    if(IsUndead(victim)) {
+	dam = level * 4;
+	damage(ch, victim, dam, SPELL_SUNRAY, NULL);
+    }
 }
 
 void spell_paralyze(byte level, char_data *ch, int type,
