@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/06 20:13:29 $
-*  $Revision: 1.130 $
+*  $Date: 1999/06/06 22:38:53 $
+*  $Revision: 1.131 $
 ************************************************************************* */
 
 #include "config.h"
@@ -309,41 +309,92 @@ void area_affect(int level, int dam, char_data *ch,
 void spell_light (byte level, char_data *ch, int type,
                  char_data *victim,  obj_data *obj)
 {
-  obj_data *tmp_obj;
+    obj_data *tmp_obj;
 
-  assert(ch);
+    assert(ch);
 
-  if (!(tmp_obj = make_object(BALL_OF_LIGHT, VIRTUAL))) {
-    log ("screwup in create light spell.");
-    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
-    return;
-  }
+    if(obj)
+    {
+	if(IS_SET(obj->extra_flags, ITEM_GLOW) ||
+	   IS_SET(obj->extra_flags, ITEM_MAGIC))
+	{
+	    act("$n waves their hands over $p.",
+		TRUE,ch,obj,0,TO_ROOM);
+	    act("You wave your hands over $p.",
+		FALSE,ch,obj,0,TO_CHAR);
+	}
+	else
+	{
+	    obj->extra_flags |= ITEM_GLOW;
 
-  tmp_obj->value[2] = -1;  /* eternal light */
-  obj_to_char(tmp_obj,ch);
+	    act("$n waves $s hands and $p begins to glow.",
+		TRUE,ch,obj,0,TO_ROOM);
+	    act("You wave your hands and $p begins to glow.",
+		FALSE,ch,obj,0,TO_CHAR);
+	}
+    }
+    else
+    {
+	if (!(tmp_obj = make_object(BALL_OF_LIGHT, VIRTUAL))) 
+	{
+	    log ("screwup in create light spell.");
+	    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
+	    return;
+	}
 
-  act("$n waves $s hands and $p suddenly appears.",TRUE,ch,tmp_obj,0,TO_ROOM);
-  act("You wave your hands and $p suddenly appears.",FALSE,ch,tmp_obj,0,TO_CHAR);
+	tmp_obj->value[2] = -1;  /* eternal light */
+	obj_to_char(tmp_obj,ch);
+
+	act("$n waves $s hands and $p suddenly appears.",
+	    TRUE,ch,tmp_obj,0,TO_ROOM);
+	act("You wave your hands and $p suddenly appears.",
+	    FALSE,ch,tmp_obj,0,TO_CHAR);
+    }
 }
 
 void spell_darkness (byte level, char_data *ch, int type,
                  char_data *victim,  obj_data *obj)
 {
-  obj_data *tmp_obj;
+    obj_data *tmp_obj;
 
-  assert(ch);
+    assert(ch);
 
-  if (!(tmp_obj = make_object(BALL_OF_DARK, VIRTUAL))) {
-    log ("screwup in create light spell.");
-    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
-    return;
-  }
+    if(obj)
+    {
+	if(!IS_SET(obj->extra_flags, ITEM_GLOW) ||
+	   IS_SET(obj->extra_flags, ITEM_MAGIC))
+	{
+	    act("$n waves their hands over $p.",
+		TRUE,ch,obj,0,TO_ROOM);
+	    act("You wave your hands over $p.",
+		FALSE,ch,obj,0,TO_CHAR);
+	}
+	else
+	{
+	    obj->extra_flags &= ~ITEM_GLOW;
 
-  tmp_obj->value[2] = -1;  /* eternal light */
-  obj_to_char(tmp_obj,ch);
+	    act("$n waves $s hands and $p stops glowing.",
+		TRUE,ch,obj,0,TO_ROOM);
+	    act("You wave your hands and $p stops glowing.",
+		FALSE,ch,obj,0,TO_CHAR);
+	}
+    }
+    else
+    {
+	if (!(tmp_obj = make_object(BALL_OF_DARK, VIRTUAL))) {
+	    log ("screwup in create light spell.");
+	    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
+	    return;
+	}
 
-  act("$n waves $s hands and $p suddenly appears.",TRUE,ch,tmp_obj,0,TO_ROOM);
-  act("You wave your hands and $p suddenly appears.",FALSE,ch,tmp_obj,0,TO_CHAR);
+	tmp_obj->value[2] = -1;  /* eternal light */
+	obj_to_char(tmp_obj,ch);
+
+	act("$n waves $s hands and $p suddenly appears.",
+	    TRUE,ch,tmp_obj,0,TO_ROOM);
+	act("You wave your hands and $p suddenly appears.",
+	    FALSE,ch,tmp_obj,0,TO_CHAR);
+    }
 }
 
 void spell_moonbeam(byte level, char_data *ch, int type,

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/06 20:13:28 $
-*  $Revision: 1.105 $
+*  $Date: 1999/06/06 22:00:09 $
+*  $Revision: 1.106 $
  */
 
 
@@ -1473,10 +1473,10 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl)
     if(tmpl->level)
 	obj->level = tmpl->level;
   
-    /* copy the NODROP flag from the template to save state of
-       curse/remove curse */
-    obj->extra_flags = ((obj->extra_flags & ~ITEM_NODROP) | 
-			(tmpl->extra_flags & ITEM_NODROP));
+    /* copy the NODROP and GLOW flag from the template to save state of
+       curse/remove curse, create light/dark */
+    obj->extra_flags &= ~(ITEM_NODROP | ITEM_GLOW);
+    obj->extra_flags |= tmpl->extra_flags & (ITEM_NODROP | ITEM_GLOW);
 
     switch(obj->type_flag)
     {
@@ -1519,6 +1519,7 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl)
 		    break;
 		}
 	}
+
 	break;
 
     case ITEM_ARMOR:
