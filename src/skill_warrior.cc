@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/08/04 05:02:00 $
-*  $Revision: 1.48 $
+*  $Date: 2000/10/17 21:12:20 $
+*  $Revision: 1.49 $
 */
 #include "config.h"
 
@@ -1088,8 +1088,8 @@ void repair_armor(char_data* ch, obj_data* obj)
     GET_GOLD(ch) -= cost;
 
     print_ch(ch, "You spend %d gold on materials.\n\r", cost);
-
-    act("$N fiddles with $p.", TRUE, ch, obj, NULL, TO_ROOM);
+    // changed $N to $n - Smith 
+    act("$n fiddles with $p.", TRUE, ch, obj, NULL, TO_ROOM);
 
     if(number(1, 100) < ch->skills[SKILL_REPAIR].learned)
     {
