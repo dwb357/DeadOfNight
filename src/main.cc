@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:46 $
-*  $Revision: 1.33 $
+*  $Date: 1998/12/13 03:22:04 $
+*  $Revision: 1.34 $
 */
 
 #include "config.h"
@@ -54,7 +54,7 @@
 #include "process.h"
 
 static void game_loop(int s);
-static void run_the_game(int port);
+static int run_the_game(int port);
 
 #ifdef USE_GC
 #include "gc.h"
@@ -218,13 +218,11 @@ int main (int argc, char **argv)
     srandom(time(0));
 #endif
   
-
-    run_the_game(port);
-    return(0);
+    return run_the_game(port);
 }
 
 /* Init sockets, run game, and cleanup sockets */
-void run_the_game(int port)
+int run_the_game(int port)
 {
     int s; 
     
@@ -255,6 +253,7 @@ void run_the_game(int port)
     if(USE_whod)
 	close_whod();
 
+#ifndef USE_GC
     if(CHECK_MEMORY_LEAKS)
     {
 	log("kill descriptors");
@@ -270,22 +269,22 @@ void run_the_game(int port)
     
 	close_world();
 
-#ifndef USE_GC
 	log("remaining strings");
 	ss_audit(stderr);
     
 	log("remaining allocations");
 	dump_allocs(stderr);
-#endif
     }
+#endif
 
     if (goaway < 0)  
     {
 	log("Rebooting.");
-	exit(52);		/* what's so great about HHGTTG, anyhow? */
+	return 52;
     }
   
     log("Normal termination of game.");
+    return 0;
 }
 
 /* Accept new connects, relay commands, and call 'heartbeat-functs' */
@@ -592,6 +591,10 @@ void game_loop(int s)
 
 	// kill everything in the delete list
 	purge_deleted();
+
+#ifdef USE_GC
+	GC_collect_a_little();
+#endif
     }
     ring_log(0, "bottom of loop\n");
 }

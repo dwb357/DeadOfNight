@@ -14,8 +14,8 @@
 #include "util_mem.h"
 #include <vector>
 
-static vector<CGuild*>			gGuilds;
-typedef vector<CGuild*>::iterator	GuildListIterator;
+static vector<CGuild*, collectable>		gGuilds;
+typedef vector<CGuild*, collectable>::iterator	GuildListIterator;
 
 DEFINE_CLASS(CGuild);
 

@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:27 $
-*  $Revision: 1.16 $
+*  $Date: 1998/12/12 23:39:45 $
+*  $Revision: 1.17 $
 **************************************************************************/
 
 #include "config.h"
@@ -33,7 +33,7 @@ long script_count = 0;
 long unique_script = 0;
 FILE *script_f;			/* file containing mob prototypes  */
 
-game_list<script_data>	script_list;
+game_list<script_data*>	script_list;
 
 script_data *read_script(int nr);
 script_data *clone_script(script_data *script);

@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:41 $
-*  $Revision: 1.38 $
+*  $Date: 1998/08/04 05:07:15 $
+*  $Revision: 1.39 $
 ************************************************************************* */
 
 #include "config.h"
@@ -31,6 +31,7 @@
 #include "vnum.h"
 #include "fight.h"
 #include "periodic.h"
+#include <assert.h>
 
 class SPELL_CLASS(knock) : public SpellInfo
 {

@@ -1,6 +1,7 @@
 #ifndef __CTaggedFactory_H
 #define __CTaggedFactory_H
 
+#include "util_mem.h"
 #include <string>
 #include <iostream.h>
 

@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/12/02 03:34:00 $
-*  $Revision: 1.24 $
+*  $Date: 1998/12/02 21:23:59 $
+*  $Revision: 1.25 $
 */
 #include "config.h"
 
@@ -31,7 +31,7 @@
 #include "periodic.h"
 
 #include <ctype.h>
-#include <map.h>
+#include <map>
 
 #define	DEF_WOMB_COUNT	10
 
@@ -55,7 +55,8 @@ static const char* state_names[] =
     "\n"
     };
 
-map<CHARACTER, dword>	womb_states;
+typedef map<CHARACTER, dword, less<CHARACTER>, ptrfree>	womb_states_t;
+womb_states_t	womb_states;
 
 void		add_womb(char_data* ch);
 void		remove_womb(char_data* ch);
@@ -142,7 +143,7 @@ void add_womb(char_data* ch)
 
 void remove_womb(char_data* ch)
 {
-    map<CHARACTER, dword>::iterator	it = womb_states.find(ch->Ident());
+    womb_states_t::iterator	it = womb_states.find(ch->Ident());
 
     if(it != womb_states.end())
 	womb_states.erase(it);
@@ -172,7 +173,7 @@ int womb_huh(char_data* ch, const char* cmd)
 
 void womb_fetuses(char_data* ch)
 {
-    map<CHARACTER, dword>::const_iterator	it;
+    womb_states_t::const_iterator	it;
 
     print_ch(ch, "Name              State\n\r");
 

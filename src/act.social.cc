@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/22 23:47:42 $
-*  $Revision: 1.7 $
+*  $Date: 1998/12/12 23:39:43 $
+*  $Revision: 1.8 $
 ************************************************************************* */
 
 #include "config.h"
@@ -27,9 +27,10 @@
 #include "utils.h"
 #include "cmdtab.h"
 
-#include <list>
+#include <vector>
 
-list<social_messg>	soc_mess_list;
+typedef	vector<social_messg, collectable>	soc_mess_list_t;
+soc_mess_list_t	soc_mess_list;
 
 struct pose_type
 {
@@ -60,10 +61,10 @@ char *__fread_action(FILE *fl, char* file, int line)
 	    return(0);
 	else
 	{
-	    *(buf + strlen(buf) - 1) = '\0';
-	    rslt = (char*) debug_calloc(sizeof(char), strlen(buf) + 1);
-	    strcpy(rslt, buf);
-	    return(rslt);
+	    int len = strlen(buf);
+
+	    buf[len - 1] = 0;
+	    return __strdup(buf, file, line);
 	}
     }
 }
@@ -72,9 +73,9 @@ char *__fread_action(FILE *fl, char* file, int line)
 void kill_social_messages(void)
 {
     int				i;
-    list<social_messg>::iterator it;
+    soc_mess_list_t::iterator it;
 
-    while((it = soc_mess_list.begin()) != soc_mess_list.end())
+    for(it = soc_mess_list.begin() ; it != soc_mess_list.end() ; ++it)
     {
 	if((*it).char_no_arg)	FREE((*it).char_no_arg);
 	if((*it).others_no_arg)	FREE((*it).others_no_arg);
@@ -84,16 +85,15 @@ void kill_social_messages(void)
 	if((*it).not_found)	FREE((*it).not_found);
 	if((*it).char_auto)	FREE((*it).char_auto);
 	if((*it).others_auto)	FREE((*it).others_auto);
-
-	soc_mess_list.erase(it);
     }
+
+    soc_mess_list.erase(soc_mess_list.begin(), soc_mess_list.end());
 }
 
 
 void boot_social_messages(void)
 {
     FILE *fl;
-    int tmp, hide, min_pos;
 
     if (!(fl = fopen(SOCMESS_FILE, "r")))
     {
@@ -104,37 +104,34 @@ void boot_social_messages(void)
     for (;;)
     {
 	social_messg	mess;
+	memset(&mess, 0, sizeof(mess));
 
-	fscanf(fl, " %d ", &tmp);
-	if (tmp < 0)
-	    break;
-	fscanf(fl, " %d ", &hide);
-	fscanf(fl, " %d \n", &min_pos);
+	social_messg	*mesg = &mess;
 
-	/* alloc a new cell */
-	
 	/* read the stuff */
-	mess.act_nr = tmp;
-	mess.hide = hide;
-	mess.min_victim_position = min_pos;
+	fscanf(fl, " %d ", &mesg->act_nr);
+	if (mesg->act_nr < 0)
+	    break;
+	fscanf(fl, " %d ", &mesg->hide);
+	fscanf(fl, " %d \n", &mesg->min_victim_position);
 
-	mess.char_no_arg = fread_action(fl);
-	mess.others_no_arg = fread_action(fl);
+	mesg->char_no_arg = fread_action(fl);
+	mesg->others_no_arg = fread_action(fl);
 
-	mess.char_found = fread_action(fl);
+	mesg->char_found = fread_action(fl);
 
 	/* if no char_found, the rest is to be ignored */
-	if (!mess.char_found)
-	    continue;
+	if (mesg->char_found)
+	{
+	    mesg->others_found = fread_action(fl);	
+	    mesg->vict_found = fread_action(fl);
 
-	mess.others_found = fread_action(fl);	
-	mess.vict_found = fread_action(fl);
+	    mesg->not_found = fread_action(fl);
 
-	mess.not_found = fread_action(fl);
+	    mesg->char_auto = fread_action(fl);
 
-	mess.char_auto = fread_action(fl);
-
-	mess.others_auto = fread_action(fl);
+	    mesg->others_auto = fread_action(fl);
+	}
 
 	soc_mess_list.push_back(mess);
     }
@@ -143,7 +140,7 @@ void boot_social_messages(void)
 
 social_messg* find_action(int cmd)
 {
-    list<social_messg>::iterator it;
+    soc_mess_list_t::iterator it;
     
     for(it = soc_mess_list.begin() ; it != soc_mess_list.end() ; ++it)
     {

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/04 21:53:38 $
-*  $Revision: 1.21 $
+*  $Date: 1998/11/05 01:33:23 $
+*  $Revision: 1.22 $
 */
 
 #include "config.h"
@@ -21,9 +21,10 @@
 #include "CGuild.h"
 #include "act.h"
 #include "find.h"
+#include "util_mem.h"
 
-#include <function.h>
-#include <map.h>
+#include <functional>
+#include <map>
 
 //
 // generic base channel, really handles almost everything except for
@@ -89,7 +90,7 @@ protected:
 //
 // the list of accessible channels, indexed by cmdNo
 //
-class ChannelList : public map<int, Channel*, less<int> >
+class ChannelList : public map<int, Channel*, less<int>, collectable >
 {
 public:
     ChannelList(void);

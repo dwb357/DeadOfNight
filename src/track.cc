@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *									  *
-*  $Author: egreen $							  *
-*  $Date: 1996/05/17 20:34:40 $						  *
-*  $Revision: 1.6 $							  *
+*  $Author: dwb $							  *
+*  $Date: 1998/11/05 01:33:47 $						  *
+*  $Revision: 1.7 $							  *
  */
 
 #include "config.h"
@@ -230,10 +230,10 @@ track_path* path_build(int in_room, build_path_func predicate,
     room_direction_data*exitp;
     track_path*		path = 0;
 
-    vector<int>		queue;
-    map<int, bp_elem>	visited;
-    map<int, bp_elem>	it;
-    bp_elem		elem;
+    vector<int, ptrfree>	queue;
+    map<int, bp_elem, less<int>, ptrfree>	visited;
+    map<int, bp_elem, less<int>, ptrfree>	it;
+    bp_elem			elem;
 
     /* If start = destination we are done */
     if ((predicate)(in_room, c_data))

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/09 03:22:22 $
-*  $Revision: 1.24 $
+*  $Date: 1998/08/15 06:07:01 $
+*  $Revision: 1.25 $
  */
 
 #include "config.h"
@@ -27,9 +27,9 @@
 #include "sblock.h"
 
 /* global variables */
-static deque<event_t*>*	real_events;
-static int		pulse_hash;
-static deque<event_t*>*	pulse_events;
+static event_t::event_queue_t*	real_events;
+static event_t::event_queue_t*	pulse_events;
+static int			pulse_hash;
 
 /* external static routines */
 void event_t::init(void)
@@ -38,8 +38,8 @@ void event_t::init(void)
     
     pulse_hash = PULSE_PER_MUD_HOUR * 4;
     
-    real_events = new deque<event_t*>;
-    pulse_events = new deque<event_t*>[pulse_hash];
+    real_events = new event_queue_t;
+    pulse_events = new event_queue_t[pulse_hash];
 }
 
 void event_t::kill(void)
@@ -81,7 +81,7 @@ event_t::~event_t(void)
 
 void event_t::process_all(long when, bool pulse)
 {
-    deque<event_t*>*	list;
+    event_queue_t*	list;
 
     if(pulse)
 	list = &pulse_events[when % pulse_hash];
@@ -120,7 +120,7 @@ void event_t::queue(long when, bool pulse)
 {
     cancel();
 
-    deque<event_t*>*	list;
+    event_queue_t*	list;
 
     if(m_abort)
     {
@@ -133,7 +133,7 @@ void event_t::queue(long when, bool pulse)
     else
 	list = real_events;
 
-    deque<event_t*>::iterator i;
+    event_queue_t::iterator i;
 
     if(list->end() == list->begin())
 	list->push_back(this);
@@ -158,11 +158,12 @@ void event_t::cancel(void)
 {
     if(m_queue)
     {
-	deque<event_t*>::iterator it;
+	event_queue_t::iterator it = find(m_queue->begin(), 
+					  m_queue->end(),
+					  this);
 
-	for(it = m_queue->begin() ; it < m_queue->end() ; it++)
-	    if(*it == this)
-		m_queue->erase(it);
+	if(it != m_queue->end())
+	    m_queue->erase(it);
 
 	m_queue = 0;
     }
@@ -213,9 +214,9 @@ void do_events(struct char_data* ch, char* argument, int cmd)
 
 	for(i = 0 ; i < pulse_hash ; ++i)
 	{
-	    deque<event_t*>* list = &pulse_events[i];
-	    for(deque<event_t*>::iterator it = list->begin() ;
-		it < list->end() ; it++)
+	    event_t::event_queue_t* list = &pulse_events[i];
+	    event_t::event_queue_t::iterator it;
+	    for(it = list->begin() ; it < list->end() ; it++)
 	    {
 		event_t*	ev = *it;
 		if(!strncmp(ev->tag(), mask, mask_len))
@@ -230,10 +231,11 @@ void do_events(struct char_data* ch, char* argument, int cmd)
     }
     else if(is_abbrev(type, "real"))
     {
+	event_t::event_queue_t::iterator it;
+
 	print_ch(ch, "Real Events:\n\r");
 
-	for(deque<event_t*>::iterator it = real_events->begin() ;
-	    it < real_events->end() ; it++)
+	for(it = real_events->begin() ; it < real_events->end() ; it++)
 	{
 	    event_t*	ev = *it;
 	    if(!strncmp(ev->tag(), mask, mask_len))

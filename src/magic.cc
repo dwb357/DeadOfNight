@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/18 19:32:56 $
-*  $Revision: 1.110 $
+*  $Date: 1998/11/18 20:42:24 $
+*  $Revision: 1.111 $
 ************************************************************************* */
 
 #include "config.h"
@@ -206,7 +206,7 @@ void area_affect(int level, int dam, char_data *ch,
 {
     char_data *vict;
     struct room_data* rp;
-    vector<char_data*>			targets;
+    vector<char_data*, collectable>	targets;
     vector<char_data*>::iterator	it;
 
     act(mes1, FALSE, ch, 0, 0, TO_CHAR);

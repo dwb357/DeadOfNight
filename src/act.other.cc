@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:20 $
-*  $Revision: 1.59 $
+*  $Date: 1998/12/12 23:39:43 $
+*  $Revision: 1.60 $
 ************************************************************************* */
 
 #include "config.h"
@@ -16,7 +16,6 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
-#include <stack.h>
     
 #include "structs.h"
 #include "comm.h"
@@ -42,7 +41,9 @@
 #include "unistd.h"
 #include "sblock.h"
 #include "shop.h"
+
 #include <vector>
+#include <stack>
 
 /* external declarations we shouldn't have to make... */
 #ifdef __cplusplus

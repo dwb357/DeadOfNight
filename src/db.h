@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/23 21:40:41 $
-*  $Revision: 1.40 $
+*  $Date: 1998/12/12 23:39:44 $
+*  $Revision: 1.41 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -127,7 +127,7 @@ struct zone_data
     int top;			/* upper limit for rooms in this zone */
 
     int reset_mode;		/* conditions for reset (see below)   */
-    vector<reset_com> cmd;
+    vector<reset_com, ptrfree> cmd;
 
     int pcs_in_zone;		/* count of pc's in this zone	      */
     
@@ -162,7 +162,8 @@ template <class T> struct index_entry
     }
 };
 
-template <class T> class index_table : public vector<index_entry<T> >
+template <class T> class index_table :
+    public vector<index_entry<T>, collectable >
 {
 public:
     index_table(void) {}
@@ -302,7 +303,7 @@ extern struct room_data *room_db[];
 extern int top_of_world;
 extern long room_count;
 
-extern vector<zone_data> zone_table;
+extern vector<zone_data, collectable> zone_table;
 
 extern int player_count;
 

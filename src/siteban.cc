@@ -76,7 +76,7 @@ private:
     int		mTrust;		// trust required for match (-1 for new)
     char*	mName;		// char name to apply
 
-    typedef list<SiteBan*>		ban_list;
+    typedef list<SiteBan*, collectable>	ban_list;
     typedef ban_list::iterator		iterator;
     typedef ban_list::const_iterator	const_iterator;
 

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/13 03:22:04 $
-*  $Revision: 1.47 $
+*  $Date: 1998/12/15 22:12:01 $
+*  $Revision: 1.48 $
  */
 
 #include "config.h"
@@ -38,7 +38,7 @@ struct hash_header	room_db;
 struct room_data        *room_db[WORLD_SIZE];
 #endif
 
-vector<zone_data>	zone_table;
+vector<zone_data, collectable>	zone_table;
 
 long room_count=0;
 

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/09 23:10:43 $
-*  $Revision: 1.12 $
+*  $Date: 1998/03/03 23:59:11 $
+*  $Revision: 1.13 $
 ************************************************************************ */
 
 #include "config.h"
@@ -821,26 +821,27 @@ void do_setskill(struct char_data *ch, char *arg, int cmd)
 
 void page_string(struct descriptor_data *d, const char *str, int keep_internal)
 {
-	if (!d)
-		return;
+    if (!d)
+	return;
 
-	if(d->character &&
-	   IS_SET(d->character->flags, PLR_CONTINUOUS))
-	{
-	    send_to_char(str, d->character);
-	    return;
-	}
+    if(d->character && IS_SET(d->character->flags, PLR_CONTINUOUS))
+    {
+	send_to_char(str, d->character);
+	return;
+    }
 	    
-	if (keep_internal)
-	{
-		CREATE(d->showstr_head, char, strlen(str) + 1);
-		strcpy(d->showstr_head, str);
-		d->showstr_point = d->showstr_head;
-	}
-	else
-		d->showstr_point = (char*) str;
+    if (keep_internal)
+    {
+	d->showstr_head = str_dup(str);
+	d->showstr_point = d->showstr_head;
+    }
+    else
+    {
+	d->showstr_head = 0;
+	d->showstr_point = (char*) str;
+    }
 
-	show_string(d, "");
+    show_string(d, "");
 }
 
 

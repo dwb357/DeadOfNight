@@ -3,9 +3,9 @@
 *  Usage : Signal Trapping.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:36 $
-*  $Revision: 1.4 $
+*  $Author: dwb $
+*  $Date: 1998/12/12 23:39:47 $
+*  $Revision: 1.5 $
 ************************************************************************* */
 
 #include "config.h"
@@ -72,8 +72,10 @@ void signal_setup(void)
     /* borrowed from Sloth */
 
     signal_intr(SIGABRT,  panic_save);
+#ifndef USE_GC
     signal_intr(SIGBUS,   panic_save);
     signal_intr(SIGSEGV,  panic_save);
+#endif
     signal_intr(SIGFPE,   panic_save); 
 
     /* borrowed from legend */

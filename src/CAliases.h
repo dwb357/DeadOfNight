@@ -33,7 +33,7 @@ public:
 	}
     };
 
-    typedef map<const char*, const char*, order>	alias_map;
+    typedef map<const char*, const char*, order, collectable>	alias_map;
     typedef alias_map::iterator				iterator;
     typedef alias_map::const_iterator			const_iterator;
 

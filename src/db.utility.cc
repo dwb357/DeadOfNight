@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/18 05:15:30 $
-*  $Revision: 1.21 $
+*  $Date: 1998/12/12 23:39:46 $
+*  $Revision: 1.22 $
 */
 
 #include "config.h"
@@ -27,7 +27,7 @@
 #include "gc.h"
 #endif
 
-vector<game_data*>	delete_list;
+vector<game_data*, collectable>	delete_list;
 
 /* read and allocate space for a '~'-terminated string from a given file */
 char *__fread_string(FILE *fl, char* file, int line)
@@ -72,12 +72,7 @@ char *__fread_string(FILE *fl, char* file, int line)
     /* do the allocate boogie  */
   
     if (strlen(buf) > 0)    {
-#ifdef USE_GC
-	rslt = (char*) GC_debug_malloc_atomic(strlen(buf) + 1, file, line);
-#else
-	rslt = (char*) __debug_calloc(1, strlen(buf) + 1, file, line);
-#endif
-	strcpy(rslt, buf);
+	rslt = __strdup(buf, file, line);
     }  else
 	rslt = 0;
     return(rslt);

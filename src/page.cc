@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:36 $
-*  $Revision: 1.13 $
+*  $Date: 1998/11/05 19:54:18 $
+*  $Revision: 1.14 $
  */
 
 #include <stdio.h>
@@ -11,7 +11,7 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
-#include <list>
+#include "util_mem.h"
 
 #include "config.h"
 #include "structs.h"
@@ -21,8 +21,9 @@
 #include "db.h"
 #include "recept.h"
 #include "util_str.h"
-#include "util_mem.h"
 #include "utils.h"
+
+#include <list>
 
 /* internal data structures */
 struct page_t
@@ -33,8 +34,8 @@ struct page_t
 };
 
 /* global variables */
-typedef list<page_t*>	pagelist_t;
-pagelist_t		gPageList;
+typedef list<page_t*, collectable>	pagelist_t;
+pagelist_t				gPageList;
 
 /* user interface prototypes */
 void help_page(char_data* to);

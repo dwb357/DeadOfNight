@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/15 18:30:43 $
-*  $Revision: 1.21 $
+*  $Date: 1998/11/02 21:42:22 $
+*  $Revision: 1.22 $
 */
 
 #include "config.h"
@@ -15,6 +15,7 @@
 #if USE_errno
 #include <errno.h>
 #endif
+#include <assert.h>
 
 #include "structs.h"
 #include "comm.h"
@@ -44,8 +45,8 @@ int board(obj_data *targ, char_data *ch,
     return special_glue(targ, ch, type, cmd, arg, sp, (Board*) 0);
 }
 
-static vector<Board*> gBoardList;
-typedef vector<Board*>::iterator board_iter;
+static vector<Board*, collectable> gBoardList;
+typedef vector<Board*, collectable>::iterator board_iter;
 
 base_special_procedure::option_list	Board::mOptions[] = {
     BSP_OPTION("-max", opt_int, Board::mMax, MAX_MSGS),

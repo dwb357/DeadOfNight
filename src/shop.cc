@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:38 $
-*  $Revision: 1.23 $
+*  $Date: 1998/12/12 23:39:47 $
+*  $Revision: 1.24 $
 ************************************************************************* */
 
 #include "config.h"
@@ -64,7 +64,7 @@ struct shop_data
 	int close1,close2;	/* When does the shop close?		*/
 };
 
-vector<shop_data>	shop_index;
+vector<shop_data, collectable>	shop_index;
 
 int shop_find(int nr);
 
@@ -589,6 +589,8 @@ void boot_the_shops(void)
 	if(*buf == '#')		/* a new shop */
 	{
 	    shop_data	shop;
+
+	    memset(&shop, 0, sizeof(shop));
 
 	    for(count=0;count<MAX_PROD;count++)
 	    {

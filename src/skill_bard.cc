@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/24 00:23:26 $
-*  $Revision: 1.29 $
+*  $Date: 1998/11/05 01:33:39 $
+*  $Revision: 1.30 $
 */
 #include "config.h"
 
@@ -120,7 +120,7 @@ public:
     int			tempo;			// how fast it'll be sung
     int			instrument;		// instrument required
     int			duration;		// how long affect lasts
-    vector<const char*>	lines;			// the 
+    vector<const char*, collectable>	lines;	// the actual song itself
 };
 
 

@@ -1,11 +1,13 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/21 05:48:43 $
-*  $Revision: 1.4 $
+*  $Date: 1998/12/12 23:39:49 $
+*  $Revision: 1.5 $
 */
 
 #ifndef __UTIL_MEM
 #define __UTIL_MEM
+
+#include <stdio.h>
 
 void* __debug_calloc(size_t, int, const char*, int);
 void* __debug_realloc(void*, size_t, int, const char*, int);
@@ -54,7 +56,22 @@ do { \
     (obj) = 0; \
 } while(0) \
 
+#ifdef USE_GC
+#include "gc.h"
+#include "gc_alloc.h"
+
+#define collectable	single_client_gc_alloc
+#define uncollectable	single_client_alloc
+#define ptrfree		single_client_gc_alloc
+
+#else
+
+#define collectable	alloc
+#define uncollectable	alloc
+#define ptrfree		alloc
+
+#endif
+
 #include <limits.h>
-#include <defalloc.h>
 
 #endif

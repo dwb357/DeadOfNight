@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/18 03:54:43 $
-*  $Revision: 1.122 $
+*  $Date: 1998/12/12 23:39:43 $
+*  $Revision: 1.123 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1150,7 +1150,12 @@ void do_look(char_data *ch, char *argument, int cmd)
 		/* In inventory */
 		{
 		    obj_data* obj;
-		    OBJ_IN_LIST(obj, ch->carrying)
+		    obj_list::iterator it;
+
+		    for(it = ch->carrying.begin() ; 
+			it != ch->carrying.end() ; ++it)
+		    {
+			obj = *it;
 			if (CAN_SEE_OBJ(ch, obj)) {
 			    desc = find_ex_description(arg2, 
 						       obj->ex_description);
@@ -1159,13 +1164,18 @@ void do_look(char_data *ch, char *argument, int cmd)
 				return;
 			    }
 			}
-		    END;
+		    }
 		}
 
 		/* Object In room */
 		{
 		    obj_data* obj;
-		    OBJ_IN_LIST(obj, rp->contents)
+		    obj_list::iterator it;
+
+		    for(it = rp->contents.begin() ; 
+			it != rp->contents.end() ; ++it)
+		    {
+			obj = *it;
 			if (CAN_SEE_OBJ(ch, obj)) {
 			    desc = find_ex_description(arg2, 
 						       obj->ex_description);
@@ -1174,7 +1184,7 @@ void do_look(char_data *ch, char *argument, int cmd)
 				return;
 			    }
 			}
-		    END;
+		    }
 		}
 
 		/* wrong argument */

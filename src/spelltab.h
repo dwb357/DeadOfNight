@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 07:14:23 $
-*  $Revision: 1.8 $
+*  $Date: 1998/08/15 07:28:26 $
+*  $Revision: 1.9 $
 */
 
 #include <map>
@@ -75,7 +75,7 @@ public:
 	    ((targets & TAR_SONG) ? SPELL_TYPE_SONG : SPELL_TYPE_SPELL);
     }
 
-    typedef map<int,spell_info*,less<int> >	spell_list_t;
+    typedef map<int, spell_info*, less<int>, collectable>	spell_list_t;
     typedef spell_list_t::iterator		iterator;
     typedef spell_list_t::const_iterator	const_iterator;
 

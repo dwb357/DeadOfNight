@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/02 03:34:01 $
-*  $Revision: 1.68 $
+*  $Date: 1998/12/12 03:20:53 $
+*  $Revision: 1.69 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -18,6 +18,9 @@ typedef ubyte bool;
 
 typedef	long	CHARACTER;
 typedef long	OBJECT;
+
+#include <stdio.h>
+#include "util_mem.h"
 
 #include "sstring.h"
 #include "values.h"
@@ -49,7 +52,7 @@ struct time_info_data
  */
 typedef struct
 {
-    vector<CHARACTER>	clist;
+    vector<CHARACTER, ptrfree>	clist;
     int    		sex;	/*number 1=male,2=female,3=both,
 				  4=neut,5=m&n,6=f&n,7=all*/
     int    		race;	/*number */
@@ -86,17 +89,17 @@ class obj_data;
 class room_data;
 class char_data;
 
-template <class T>
-class game_list : public vector<T>
+template <class T, class Alloc = collectable>
+class game_list : public list<T, Alloc>
 {
 public:
     void erase(T targ) {
 	iterator	it = find(begin(), end(), targ);
 	if(it != end())
-	    vector<T>::erase(it);
+	    list<T, Alloc>::erase(it);
     }
     void push_front(T& targ) {
-	vector<T>::insert(begin(), targ);
+	list<T, Alloc>::insert(begin(), targ);
     }
 };
 
@@ -108,7 +111,7 @@ typedef game_list<char_data*>	char_list;
     game_list<type*>		__list = list;				\
     game_list<type*>::iterator	__it;					\
 									\
-    for(__it = (__list).begin() ; __it != (__list).end() ; ++__it)	\
+    for(__it = __list.begin() ; __it != __list.end() ; ++__it)		\
 	if((*__it)->Ident() != -1)					\
 	{								\
 	    obj = *__it;
@@ -118,7 +121,7 @@ typedef game_list<char_data*>	char_list;
 #define OBJ_IN_LIST(obj, list)	LIVE_IN_LIST(obj_data, obj, list)
 #define CHAR_IN_LIST(ch, list)	LIVE_IN_LIST(char_data, ch, list)
 
-extern vector<game_data*>	delete_list;
+extern vector<game_data*, collectable>	delete_list;
 
 /* ======================== Structure for object ========================= */
 struct extra_descr_data

@@ -2,12 +2,13 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/12/13 03:22:03 $
-#  $Revision: 1.71 $
+#  $Date: 1998/12/14 00:38:29 $
+#  $Revision: 1.72 $
 #
 
-# gc=true
-# leaks=true
+#gc=true
+#prof=true
+#leaks=true
 
 #
 # Basic Options
@@ -37,16 +38,22 @@ endif
 ifeq ($(leaks), true)
 LIBRARIES	+= ../gc/gc.a
 DEPS		+= ../gc/gc.a
+DEFS		+= -DUSE_GC
+OBJDIR		= gc
 endif
 
 ifeq ($(gc), true)
-LIBRARIES	+= ../gc/gc.a
-DEPS		+= ../gc/gc.a
+LIBRARIES	+= -lgc
 DEFS		+= -DUSE_GC
+INCS		+= -I../gc
 OBJDIR		= gc
-#LSYS		+= -Wl,-defsym,_DYNAMIC=0 -static
 endif
 
+ifeq ($(prof), true)
+PROF		= -pg
+OBJDIR		= prof
+endif
+ 
 #
 # composite options
 #
@@ -313,7 +320,8 @@ vpath %		$(OBJDIR)
 
 $(OBJDIR)/%.o:	%.cc system.h
 	$(CXX) -c -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
-	@$(CXX) -MM $(CPPFLAGS) $(CXXFLAGS) $< -o $(OBJDIR)/$*.d
+	@$(CXX) -MM $(CPPFLAGS) $(CXXFLAGS) $< | \
+		sed -e 's/\(.*:\)/$(OBJDIR)\/&/' > $(OBJDIR)/$*.d
 
 TAGS:	system.h $(FILES_c) $(FILES_h)
 	etags $(FILES_c) $(FILES_h)

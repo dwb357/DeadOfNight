@@ -2,8 +2,8 @@
   Opinions about things 
 *
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:12 $
-*  $Revision: 1.7 $
+*  $Date: 1998/11/05 01:33:15 $
+*  $Revision: 1.8 $
 */
 
 #include "config.h"
@@ -14,7 +14,6 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
-#include <algorithm>
 
 #include "structs.h"
 #include "race.h"
@@ -23,8 +22,10 @@
 #include "multiclass.h"
 #include "comm.h"
 #include "utility.h"
-#include "util_mem.h"
 #include "utils.h"
+#include "util_mem.h"
+
+#include <algorithm>
 
 void FreeHates(char_data *ch)
 {

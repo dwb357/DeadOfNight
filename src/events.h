@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 03:20:49 $
-*  $Revision: 1.10 $
+*  $Date: 1998/12/12 23:39:46 $
+*  $Revision: 1.11 $
  */
 
 #ifndef __EVENTS__
@@ -55,10 +55,12 @@ protected:
     bool	m_abort;	// flag we should go away asap
 
 private:
-    char*	m_tag;		// ascii description of the event
-    long	m_when;		// virtual or real time we should fire
-    bool	m_pulse;	// TRUE = fire in virtual time
-    deque<event_t*>* m_queue;	// currently in the queue?
+    typedef deque<event_t*, collectable>	event_queue_t;
+
+    char*		m_tag;	// ascii description of the event
+    long		m_when;	// virtual or real time we should fire
+    bool		m_pulse;// TRUE = fire in virtual time
+    event_queue_t*	m_queue;
 };
 
 int	next_pulse(int delta);

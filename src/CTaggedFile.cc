@@ -60,15 +60,17 @@ string CTaggedFile::ReadToken(void)
 {
     SkipWhite();
     
-    if(stream->peek() == '"')
+    char c = stream->peek();
+
+    if(c == '"')
 	return ReadQuoted();
-    else if(stream->peek() == '<')
+    else if(c == '<')
 	return ReadBlock();
     else
     {
-	string	token;
-	*stream >> token;
-	return token;
+	string	tok;
+	*stream >> tok;
+	return tok;
     }
 }
 
@@ -144,16 +146,16 @@ string CTaggedFile::ReadString(void)
 
 long CTaggedFile::ReadNumber(void)
 {
-    const char* ptr = ReadToken().c_str();
+    string	token = ReadToken();
 
-    return strtol(ptr, NULL, 10);
+    return strtol(token.c_str(), NULL, 10);
 }
 
 unsigned long CTaggedFile::ReadUnsigned(void)
 {
-    const char* ptr = ReadToken().c_str();
+    string	token = ReadToken();
 
-    return strtoul(ptr, NULL, 10);
+    return strtoul(token.c_str(), NULL, 10);
 }
 
 void CTaggedFile::WriteString(const char* str)

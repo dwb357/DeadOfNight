@@ -37,18 +37,19 @@
 
 #include <map>
 
-template <class T>
-class game_map : public map<unsigned long, T>
+template <class T, class Comp = less<unsigned long>,
+          class Alloc = collectable>
+class game_map : public map<unsigned long, T, Comp, Alloc>
 {
 public:
     void erase(unsigned long id) {
-	iterator it = map<unsigned long, T>::find(id);
+	iterator it = map<unsigned long, T, Comp, Alloc>::find(id);
 	if(it != end())
-	    map<unsigned long, T>::erase(it);
+	    map<unsigned long, T, Comp, Alloc>::erase(it);
     }
 
     T find(unsigned long id) {
-	iterator it = map<unsigned long, T>::find(id);
+	iterator it = map<unsigned long, T, Comp, Alloc>::find(id);
 	return (it != end()) ? (*it).second : NULL;
     }
 };

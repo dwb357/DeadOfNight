@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/03 20:35:26 $
-*  $Revision: 1.95 $
+*  $Date: 1998/12/12 23:39:45 $
+*  $Revision: 1.96 $
  */
 
 
@@ -59,7 +59,7 @@ int getint(uqword* number, int bytes, FILE* fp);
 void SetRacialAttribs ( char_data *ch);
 
 /* object mapping stuff */
-typedef map<int,obj_data*>	object_map;
+typedef map<int,obj_data*,less<int>,collectable>	object_map;
 
 object_map* new_object_map(void);
 void kill_object_map(object_map* map);

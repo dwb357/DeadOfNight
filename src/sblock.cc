@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/04/07 04:37:42 $
-*  $Revision: 1.13 $
+*  $Date: 1998/06/03 00:00:14 $
+*  $Revision: 1.14 $
 */
 
 #include "config.h"
@@ -9,6 +9,7 @@
 #include <stdarg.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include <assert.h>
 
 #include "structs.h"
 #include "modify.h"
@@ -114,12 +115,20 @@ void string_block::require(int need)
     if(!size)
     {
 	size = (need + SIZE_MASK) & ~SIZE_MASK;
+#ifdef USE_GC
+	data = (char*) GC_debug_malloc_atomic(size, __FILE__, __LINE__);
+#else
 	CREATE(data, char, size);
+#endif
     }
     else if (need > size)
     {
 	size = (need + SIZE_MASK) & ~SIZE_MASK;
+#ifdef USE_GC
+	data = (char*) GC_debug_realloc(data, size, __FILE__, __LINE__);
+#else
 	RECREATE(data, char, size);
+#endif
     }
 }
 
@@ -155,7 +164,11 @@ void string_block::load(const char* filename)
     lseek(fd, 0, SEEK_SET);
 
     size = length;
+#ifdef USE_GC
+    data = (char*) GC_debug_malloc_atomic(size + 1, __FILE__, __LINE__);
+#else
     CREATE(data, char, size + 1);
+#endif
 
     if((length = read(fd, data, size)) != size)
 	print_log("string_block: error reading %s", filename);

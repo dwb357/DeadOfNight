@@ -2,6 +2,7 @@
 #define __CTaggedFile_H
 
 #include <fstream.h>
+#include "util_mem.h"
 #include <string>
 
 class CTaggedFactory;

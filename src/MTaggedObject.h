@@ -1,6 +1,7 @@
 #ifndef __MTaggedObject_H
 #define __MTaggedObject_H
 
+#include "util_mem.h"
 #include <string>
 
 class CTaggedFile;

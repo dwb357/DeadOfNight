@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 03:20:52 $
-*  $Revision: 1.21 $
+*  $Date: 1998/12/12 23:39:48 $
+*  $Revision: 1.22 $
 */
 #include "config.h"
 
@@ -596,7 +596,7 @@ public:
     void	read(char_data* ch, const char* name, const char* arg);
 
 private:
-    vector<sstring_t*>	iChapText;
+    vector<sstring_t*, collectable>	iChapText;
 };
 
 int book(obj_data* obj, char_data *ch,
