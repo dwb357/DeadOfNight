@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/11 04:06:37 $
-*  $Revision: 1.62 $
+*  $Date: 1998/01/22 03:31:12 $
+*  $Revision: 1.63 $
 */
 
 #include "config.h"
@@ -482,23 +482,24 @@ void nanny_name(struct descriptor_data* d, const char* arg)
 void nanny_password(struct descriptor_data* d, const char* arg)
 {
     if (!*arg)
-	close_socket(d);
+	STATE(d) = CON_DISCONNECT;
     else if(!d->character->password)
     {				// new character
 	if(AUTH_PLAYER == -1 || WizLock)
 	{
 	    static char mesg[] = 
-		"New characters are not being allowed at this time.\n\r";
+		"\n\rNew characters are not being allowed at this time.\n\r";
 	    
 	    write(d->descriptor, mesg, sizeof(mesg) - 1);
-	    close_socket(d);
-	    return;
+	    STATE(d) = CON_DISCONNECT;
 	}
-
-	d->character->password = ss_make(arg);
-	SEND_TO_Q(echo_off, d);
-	SEND_TO_Q("New Character, Verify Password: ", d);
-	STATE(d) = CON_CONFIRM;
+	else
+	{
+	    d->character->password = ss_make(arg);
+	    SEND_TO_Q(echo_off, d);
+	    SEND_TO_Q("New Character, Verify Password: ", d);
+	    STATE(d) = CON_CONFIRM;
+	}
     }
     else if(strcmp(ss_data(d->character->password),
 		   crypt(arg, ss_data(d->character->password))))
@@ -509,10 +510,10 @@ void nanny_password(struct descriptor_data* d, const char* arg)
     else if(GET_TRUST(d->character) < WizLock)
     {
 	static char mesg[] =
-	    "The game is locked at this time.  Please try again later.\n\r";
+	    "\n\rThe game is locked.  Please try again later.\n\r";
 	
 	write(d->descriptor, mesg, sizeof(mesg) - 1);
-	close_socket(d);
+	STATE(d) = CON_DISCONNECT;
     }
     else
     {

@@ -104,7 +104,10 @@ void craft_event::requeue(void)
 void abort_craft(struct char_data* ch)
 {
     if(ch->timers[CRAFT_TIMER])
+    {
 	delete ch->timers[CRAFT_TIMER];
+	ch->timers[CRAFT_TIMER] = 0;
+    }
 }
 
 void do_abort(struct char_data *ch, char *arg, int cmd)

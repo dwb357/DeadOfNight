@@ -315,7 +315,10 @@ void char_from_world(struct char_data* ch)
 
     for(int i = 0 ; i < MAX_MISC_TIMER ; ++i)
 	if(ch->timers[i])
+	{
 	    delete ch->timers[i];
+	    ch->timers[i] = 0;
+	}
 
     hash_remove(&mob_hash, ch->myIdent);
 

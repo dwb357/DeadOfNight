@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/02 22:47:36 $
-*  $Revision: 1.48 $
+*  $Date: 1997/10/03 03:40:27 $
+*  $Revision: 1.49 $
 */
 
 #include "config.h"
@@ -479,7 +479,11 @@ void update_one_regen(struct char_data* ch, int index,
     if(gain == 0 || cur >= max)
     {				// fully healed, cancel any events
 	if(ch->timers[index])
+	{
 	    delete ch->timers[index];
+	    ch->timers[index] = 0;
+	}
+
 	if(cur > max)
 	    cur = max;
     }

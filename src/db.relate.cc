@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/10 05:36:48 $
-*  $Revision: 1.31 $
+*  $Date: 1998/01/11 20:34:59 $
+*  $Revision: 1.32 $
  */
 
 #include "config.h"
@@ -301,7 +301,7 @@ void char_from_room(struct char_data *ch)
     
     if(*i == NULL)
     {
-	print_log("char_from_room: char (%s) not in room #%d\n",
+	print_log("char_from_room: char (%s) not in room #%d",
 		  GET_NAME(ch), ch->in_room);
 	return;
     }

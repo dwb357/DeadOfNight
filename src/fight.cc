@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/28 02:41:53 $
-*  $Revision: 1.121 $
+*  $Date: 1998/01/28 05:33:49 $
+*  $Revision: 1.122 $
 */
 
 #include "config.h"
@@ -825,7 +825,10 @@ void stop_fighting(struct char_data *ch)
     }
 
     if(ch->timers[COMBAT_TIMER])
+    {
 	delete ch->timers[COMBAT_TIMER];
+	ch->timers[COMBAT_TIMER] = 0;
+    }
 
     if(ch->desc)
 	ch->desc->wait = 0;
