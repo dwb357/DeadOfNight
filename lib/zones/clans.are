@@ -114,8 +114,8 @@ S
 #7057
 Rose Garden~
   You stand in a beautiful rose garden.  Neatly trimmed rose bushes line
-the paths the meander through the garden.  A massive classical building
-stands to the west, it's roof support by corinthian columns.
+the paths that meander through the garden.  A massive classical building
+stands to the west, it's roof is supported by corinthian columns.
 ~
 0 0 2
 D1
@@ -144,13 +144,13 @@ S
 #MOBILES
 #7050
 solarian guard~
-Guard~
+The Solarian Guard~
 A Solarian Guard stands here, carefully checking credentials.~
   Tall, handsome, and drop-deadly, you sure don't think you want to fight
 this guy just to get out of some lousy rose garden.
 ~
 65562 33554564 1000 A 5
-60 -20 -20 60d12 60d8
+60 -20 -20 2400 60d8
 0 0
 7 7 4 0 526336 0
 P
