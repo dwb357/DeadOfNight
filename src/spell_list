@@ -762,7 +762,9 @@
           NULL, NULL, NULL, TAR_SKILL,
           { 0, 0, 0, 3, 0, 0, 0, 0, 0, 0 }},
     { "dirt throw", SKILL_DIRT_THROW, 1, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL | TAR_VIOLENT,
+          NULL, NULL, NULL,
+	 TAR_SKILL | TAR_CHAR_ROOM | TAR_VIOLENT | TAR_SELF_NONO | TAR_FIGHT_VICT,
+
           { 0, 0, 0, 4, 0, 0, 0, 0, 0, 0 }},
     { "appraise", SKILL_APPRAISE, 12, WHILE_STANDING, 0,
           NULL, NULL, NULL, TAR_SKILL,
