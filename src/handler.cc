@@ -5,8 +5,8 @@
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 09:33:01 $
-*  $Revision: 1.81 $
+*  $Date: 2002/10/28 15:08:54 $
+*  $Revision: 1.82 $
  ************************************************************************* */
 
 #include "system.h"
@@ -455,7 +455,7 @@ void enable_affects(game_data* data, bool enable)
 	    {
 		ch->armor += enable ? -apply_ac(obj) : apply_ac(obj);
 
-		for(int j = 0 ; j < MAX_OBJ_AFFECT ; j++)
+		for(int j = 0 ; j < obj->affected.size() ; j++)
 		    ch->affect_modify(obj->affected[j].location,
 				      obj->affected[j].modifier, 0, enable);
 	    }
@@ -683,13 +683,10 @@ void extract_char(char_data *ch) {
 void AddAffects( char_data *ch, obj_data *o) {
     int i;
 
-    for (i=0;i<MAX_OBJ_AFFECT;i++) {
-        if (o->affected[i].location != APPLY_NONE) {
-            ch->affect_modify(o->affected[i].location,
-                          o->affected[i].modifier, 0, TRUE);
-        } else {
-            return;
-        }
+    for (i=0;i<o->affected.size();i++)
+    {
+	ch->affect_modify(o->affected[i].location,
+			  o->affected[i].modifier, 0, TRUE);
     }
 }
 
@@ -712,7 +709,7 @@ void update_speed(char_data* ch) {
     for(int i = 1 ; i < MAX_WEAR ; ++i) {
         obj_data* obj	= FindObject(ch->equipment[i]);
         if(obj) {
-            for(int j = 0 ; j < MAX_OBJ_AFFECT ; ++j) {
+            for(int j = 0 ; j < obj->affected.size() ; ++j) {
                 if(obj->affected[j].location == APPLY_SPEED)
                     ch->mult_att += obj->affected[j].modifier;
             }

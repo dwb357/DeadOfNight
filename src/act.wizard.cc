@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/28 15:08:42 $
-*  $Revision: 1.217 $
+*  $Date: 2002/10/30 20:56:17 $
+*  $Revision: 1.218 $
 ************************************************************************* */
 
 #include "system.h"
@@ -977,8 +977,8 @@ void do_stat(COMMAND_ARGS) {
     char_data *k=0;
     obj_data  *j=0;
     char_data* tch;
-    int i, virt;
-    int i2, count;
+    int virt;
+    int count;
     bool found;
     string_block	sb;
 
@@ -1110,7 +1110,7 @@ void do_stat(COMMAND_ARGS) {
         END;
 
         sb.append("\n\r------- Exits defined -------\n\r");
-        for (i = 0; i <= 5; i++) {
+        for (int i = 0; i <= 5; i++) {
             if (rm->dir_option[i]) {
                 sb.append("Direction ");
                 sb.append(dirs[i]);
@@ -1335,11 +1335,14 @@ void do_stat(COMMAND_ARGS) {
 
         sb.printf("Items in inventory: %d  ", k->carrying.size());
 
-        for(i=1,i2=0;i<MAX_WEAR;i++)
-            if (k->equipment[i])
-                i2++;
-        sb.printf("Items in equipment: %d\n\r", i2);
+	{
+	    int count = 0;
+	    for(int i=1;i<MAX_WEAR;i++)
+		if (k->equipment[i])
+		    count++;
 
+	    sb.printf("Items in equipment: %d\n\r", count);
+	}
         sb.printf("Apply saving throws: [%d] [%d] [%d] [%d] [%d]\n\r",
                   k->apply_saving_throw[0],
                   k->apply_saving_throw[1],
@@ -1633,7 +1636,8 @@ void do_stat(COMMAND_ARGS) {
             sb.append("Contains: Nothing\n\r");
 
         found = FALSE;
-        for(at = j->affected, i=0 ; i<MAX_OBJ_AFFECT ; at++, i++) {
+        for(unsigned int i = 0 ; i<j->affected.size() ; i++) {
+	    at = &j->affected[i];
             if((at->location != APPLY_NONE) && (at->modifier != 0)) {
                 if (!found) {
                     sb.append("Can affect char:\n\r");

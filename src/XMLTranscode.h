@@ -8,13 +8,13 @@ class XMLTranscode
 public:
     XMLTranscode(const XMLCh* chars) 
     {
-	xmlstr = XMLString::replicate(chars);
+	xmlstr = chars ? XMLString::replicate(chars) : 0;
 	cstr = 0;
     }
     XMLTranscode(const char* chars)
     {
 	xmlstr = 0;
-	cstr = XMLString::replicate(chars);
+	cstr = chars ? XMLString::replicate(chars) : 0;
     }
     ~XMLTranscode(void)
     {

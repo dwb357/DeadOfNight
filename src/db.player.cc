@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/28 04:45:17 $
-*  $Revision: 1.151 $
+*  $Date: 2002/10/28 15:08:47 $
+*  $Revision: 1.152 $
  */
 
 
@@ -46,7 +46,7 @@
 #include "comm.h"
 #include "CGuild.h"
 
-const int PLAYER_VERSION	= 23;
+const int PLAYER_VERSION	= 24;
 
 #define TANNED_GEAR_WEAPON      6648
 
@@ -560,7 +560,6 @@ int putobject(GDLIST& list, int own, object_map* map, FILE* fp) {
 
 int putobject(obj_data* obj, int pos, int own,
               object_map* map, FILE* fp) {
-    int i;
     int me;
 
     if(obj->cost_per_day >= 0) {
@@ -589,9 +588,13 @@ int putobject(obj_data* obj, int pos, int own,
                 putsstring(obj->loader, fp))
             return 1;
 
-        for(i = 0 ; i < MAX_OBJ_AFFECT ; ++i) {
+	if(putword(obj->affected.size(), fp))
+	    return 1;
+
+        for(unsigned int i = 0 ; i < obj->affected.size() ; ++i) 
+	{
             if(putword(obj->affected[i].location, fp) ||
-                    putdword(obj->affected[i].modifier, fp))
+	       putdword(obj->affected[i].modifier, fp))
                 return 1;
         }
 
@@ -599,12 +602,9 @@ int putobject(obj_data* obj, int pos, int own,
         if(putword(obj->ex_descriptions.size(), fp))
             return 1;
 
-        vector<extra_descr_data>::iterator	it;
-        for(it = obj->ex_descriptions.begin() ;
-                it != obj->ex_descriptions.end() ;
-                ++it)
-            if(putsstring((*it).keyword, fp) ||
-                    putsstring((*it).description, fp))
+	for(unsigned int i = 0 ; i < obj->ex_descriptions.size() ; ++i)
+            if(putsstring(obj->ex_descriptions[i].keyword, fp) ||
+	       putsstring(obj->ex_descriptions[i].description, fp))
                 return 1;
 
         if(putobject(obj->contains, me, map, fp))
@@ -618,7 +618,6 @@ extern void split_object_flags(obj_data* obj);
 
 int getobject(obj_data** objP, obj_data* cont,
               object_map* map, char_data* ch, FILE* fp) {
-    int i;
     obj_data* obj;
     short pos, own, me;
     dword weight;
@@ -660,10 +659,23 @@ int getobject(obj_data** objP, obj_data* cont,
     if(file_version < 2)
         split_object_flags(&tmpl);
 
-    for(i = 0 ; i < MAX_OBJ_AFFECT ; ++i) {
-        if(getword(&tmpl.affected[i].location, fp) ||
-                getdword(&tmpl.affected[i].modifier, fp))
-            return 1;
+    {
+	word aff_count = MAX_OBJ_AFFECT;
+
+	if(file_version >= 24)
+	    getword(&aff_count, fp);
+
+	for(word i = 0 ; i < aff_count ; ++i) 
+	{
+	    obj_affected_type	affect;
+
+	    if(getword(&affect.location, fp) ||
+	       getdword(&affect.modifier, fp))
+		return 1;
+
+	    if(affect.location != APPLY_NONE)
+		tmpl.affected.push_back(affect);
+	}
     }
 
     if(file_version >= 20) {
@@ -686,6 +698,13 @@ int getobject(obj_data** objP, obj_data* cont,
     {
 	if(IS_SET(tmpl.extra_flags, ITEM_PLAYER_MADE))
 	    tmpl.level -= OBJ_LEVEL_SLOP;
+    }
+
+    if(file_version < 24)
+    {
+	if(tmpl.item_number == OBJ_BOW ||
+	   tmpl.item_number == OBJ_ARROW)
+	    tmpl.extra_flags |= ITEM_PLAYER_MADE;
     }
 
     if(tmpl.level)
@@ -1290,9 +1309,9 @@ obj_data* map_map_ident(object_map* map, int index) {
 obj_data* object_from_data(char_data* ch, obj_data* tmpl) {
     obj_data* obj = 0;
 
-    if(IS_SET(tmpl->extra_flags, ITEM_PLAYER_MADE)) {
+    if(IS_SET(tmpl->extra_flags, ITEM_PLAYER_MADE)) 
+    {
         obj = new obj_data(tmpl);
-        obj->item_number = -1;
         obj_to_world(obj);
         return obj;
     }
@@ -1365,12 +1384,13 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl) {
         /* if the weapon has been enchanted, find the last
            HND apply and copy it over */
         if(!IS_SET(obj->extra_flags, ITEM_MAGIC) &&
-                IS_SET(tmpl->extra_flags, ITEM_MAGIC)) {
-            int i, aff = 0;
-            for(i = MAX_OBJ_AFFECT - 1 ; i >= 0 ; --i)
-                if((tmpl->affected[i].location == APPLY_HITNDAM) &&
-                        ((aff = getFreeAffSlot(obj)) >= 0)) {
-                    obj->affected[aff] = tmpl->affected[i];
+	   IS_SET(tmpl->extra_flags, ITEM_MAGIC))
+	{
+            for(unsigned int i = tmpl->affected.size() - 1 ; i >= 0 ; --i)
+                if(tmpl->affected[i].location == APPLY_HITNDAM)
+		{
+		    obj->affected.push_back(tmpl->affected[i]);
+
                     /* also copy over the magic, and any gained
                        alignment flags */
                     obj->extra_flags |= tmpl->extra_flags & ITEM_MAGIC;
@@ -1782,7 +1802,7 @@ bool IsRacialWeapon(char_data *ch, obj_data *weapon)
     if(weapon->type_flag != ITEM_WEAPON)
 	return false;
 
-    for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
+    for(unsigned int i = 0 ; i < weapon->affected.size() ; ++i)
 	if(weapon->affected[i].location == APPLY_RACIAL_WEAPON &&
 	   weapon->affected[i].modifier == GET_RACE(ch))
 	    return true;

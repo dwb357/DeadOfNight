@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/28 15:08:49 $
-*  $Revision: 1.284 $
+*  $Date: 2002/10/30 20:57:05 $
+*  $Revision: 1.285 $
 */
 
 #include "system.h"
@@ -2533,7 +2533,7 @@ int GetWeaponDam(char_data *ch, char_data *v,
 
     if(0 != wielded)
     {
-	for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
+	for(unsigned int i = 0 ; i < wielded->affected.size() ; ++i)
 	{
 	    switch(wielded->affected[i].location) 
 	    {
@@ -2809,7 +2809,7 @@ int get_speed(char_data* ch) {
 
 void BreakLifeSaverObj(char_data *ch) {
 
-    int found=FALSE, i, j;
+    int found=FALSE, i;
     obj_data *o;
     int location;
 
@@ -2818,7 +2818,7 @@ void BreakLifeSaverObj(char_data *ch) {
      */
     for (i = 1; i< MAX_WEAR && !found; i++) {
         if((o = FindObject(ch->equipment[i]))) {
-            for (j=0; j<MAX_OBJ_AFFECT; j++) {
+            for (unsigned int j=0; j<o->affected.size(); j++) {
                 if(o->affected[j].location == APPLY_SPELL) {
                     if(IS_SET(o->affected[j].modifier, AFF_LIFE_PROT)) {
                         found = i;
@@ -3154,7 +3154,7 @@ int DamageItem(char_data *ch, obj_data *o, int num) {
 }
 
 int ItemSave(char_data* ch, obj_data *i, int dam_type) {
-    int num, j, tries;
+    int num, tries;
 
     if(IsImmune(ch, damage_immunities[dam_type]))
         return TRUE;
@@ -3180,7 +3180,7 @@ int ItemSave(char_data* ch, obj_data *i, int dam_type) {
         if(num >= 20)
             return(TRUE);
 
-        for(j=0; j<MAX_OBJ_AFFECT; j++) {
+        for(unsigned int j=0; j<i->affected.size(); j++) {
             if((i->affected[j].location == APPLY_SAVING_SPELL) ||
                     (i->affected[j].location == APPLY_SAVE_ALL)) {
                 num -= i->affected[j].modifier;
@@ -3313,9 +3313,9 @@ int WeaponCheck(char_data *ch, char_data *v,
         return IMMUNE_DAMAGE(dam);
 
     // add up all the plusses to hit on the weapon
-    for(int j = 0 ; j < MAX_OBJ_AFFECT ; j++)
+    for(unsigned int j = 0 ; j < wpn->affected.size() ; j++)
         if((wpn->affected[j].location == APPLY_HITROLL) ||
-                (wpn->affected[j].location == APPLY_HITNDAM))
+	   (wpn->affected[j].location == APPLY_HITNDAM))
             total += wpn->affected[j].modifier;
 
     // half damage against resists, double damage with susceptability
@@ -3457,7 +3457,7 @@ int SkipImmortals(char_data *v, char_data* ch, int amnt) {
 
 int WeaponSpell(char_data *c, char_data *v,
                 int type, obj_data* w) {
-    int j, num;
+    int num;
 
     if(!w)
         w = FindObject(c->equipment[WEAR_ONHAND]);
@@ -3491,7 +3491,7 @@ int WeaponSpell(char_data *c, char_data *v,
     }
 
 
-    for(j=0; j<MAX_OBJ_AFFECT ; j++) {
+    for(unsigned int j=0; j<w->affected.size() ; j++) {
         if(w->affected[j].location == APPLY_WEAPON_SPELL) {
             spell_info* spell;
 

@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 22:40:15 $
-*  $Revision: 1.167 $
+*  $Date: 2002/10/30 20:57:22 $
+*  $Revision: 1.168 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1637,11 +1637,9 @@ public:
 REGISTER_SPELL(locate_object,  0, 36, 0, 0, 0, 0, 0, 0, 0, 0);
 
 void spell_enchant_weapon(SPELL_ARGS) {
-    int i;
     obj_data* obj = dynamic_cast<obj_data*>(target);
 
     assert(ch && obj);
-    assert(MAX_OBJ_AFFECT >= 1);
 
     if (GET_ITEM_TYPE(obj) != ITEM_WEAPON) {
         send_to_char("You can't enchant that!\n\r", ch);
@@ -1654,24 +1652,20 @@ void spell_enchant_weapon(SPELL_ARGS) {
     }
 
     /* make sure there is a free slot */
-    i=getFreeAffSlot(obj);
-    if (i==-1) {
-        send_to_char("This weapon already has too many effects!\n\r", ch);
-        return;
-    }
-
     SET_BIT(obj->extra_flags, ITEM_MAGIC);
 
-    obj->affected[i].location = APPLY_HITNDAM;
-    obj->affected[i].modifier = 1;
+    obj_affected_type	affect(APPLY_HITNDAM, 1);
+
     if (level > 20)
-        obj->affected[i].modifier += 1;
+        affect.modifier += 1;
     if (level > 40)
-        obj->affected[i].modifier += 1;
+        affect.modifier += 1;
     if (IS_GOD(ch))
-        obj->affected[i].modifier += 1;
+        affect.modifier += 1;
     if (GET_TRUST(ch) >= TRUST_IMP)
-        obj->affected[i].modifier += 1;
+        affect.modifier += 1;
+
+    obj->affected.push_back(affect);
 
     if (IS_GOOD(ch)) {
         SET_BIT(obj->rest_flags, REST_ANTI_EVIL);

@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/27 05:47:57 $
-*  $Revision: 1.63 $
+*  $Date: 2002/10/27 13:39:53 $
+*  $Revision: 1.64 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -261,8 +261,6 @@ public:
 
 int same_zone(char_data* ch, char_data* vict);
 int room_of_object(obj_data* obj);
-
-int getFreeAffSlot(obj_data* obj);
 
 void SetClassAttribs(char_data* ch);
 void SetRacialAttribs(char_data *ch);

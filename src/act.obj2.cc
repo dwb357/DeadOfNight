@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 23:18:46 $
-*  $Revision: 1.74 $
+*  $Date: 2002/10/24 13:07:45 $
+*  $Revision: 1.75 $
 ************************************************************************* */
 
 #include "system.h"
@@ -190,7 +190,7 @@ void do_drink(COMMAND_ARGS) {
 
 
 void do_eat(COMMAND_ARGS) {
-    int j;
+    unsigned int j;
     obj_data *temp;
     char buf[MAX_STRING_LENGTH];
 
@@ -222,7 +222,7 @@ void do_eat(COMMAND_ARGS) {
     if(GET_COND(ch,FULL)>20)
         send_to_char("You are full.\n\r", ch);
 
-    for(j=0; j<MAX_OBJ_AFFECT; j++)
+    for(j = 0 ; j < temp->affected.size() ; ++j)
         if (temp->affected[j].location == APPLY_EAT_SPELL) {
             spell_info *spell;
 

@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/28 00:52:56 $
-*  $Revision: 1.75 $
+*  $Date: 2002/10/28 01:28:10 $
+*  $Revision: 1.76 $
 */
 
 #include "system.h"
@@ -43,8 +43,9 @@
 #include "actor.h"
 #include "util_num.h"
 
-#include "CTaggedFile.h"
-#include "CTaggedFactory.h"
+#include <xercesc/dom/DOM.hpp>
+#include <xercesc/util/XMLUniDefs.hpp>
+#include "XMLTranscode.h"
 
 /* globals */
 index_table<obj_data*> obj_index;
@@ -59,8 +60,6 @@ obj_data* parse_object(FILE* obj_f, int nr);
 
 #define ITEM_WEAR_SHIELD     512
 #define ITEM_WEAR_LIGHT	     65536
-
-DEFINE_CLASS(obj_data);
 
 obj_data*       FindObject(GAMEDATA id) {
     return dynamic_cast<obj_data*>(game_data::FindGame(id));
@@ -218,7 +217,6 @@ obj_data* parse_object(FILE* obj_f, int nr) {
     char buf[256];
     char* ptr;
     extra_descr_data new_descr;
-    int aff_cnt;
     int virt;
 
     obj = new obj_data();
@@ -240,12 +238,15 @@ obj_data* parse_object(FILE* obj_f, int nr) {
     GETN(obj->wear_flags);
     if(obj->wear_flags & (ITEM_WEAR_SHIELD | ITEM_WEAR_LIGHT))
         obj->wear_flags |= ITEM_WEAR_OFFHAND;
+
     while(*ptr && isspace(*ptr))
         ptr++;
     if(isdigit(*ptr))		// if rest flags is already there, use 'em
     {
         GETN(obj->rest_flags);
-    } else {
+    }
+    else
+    {
         obj->rest_flags = 0;
         split_object_flags(obj); // otherwise, concoct from old flags
     }
@@ -263,9 +264,7 @@ obj_data* parse_object(FILE* obj_f, int nr) {
     GETN(obj->cost);
     GETN(obj->cost_per_day);
 
-    /* *** extra descriptions *** */
-
-    aff_cnt = 0;
+    // variable mob info -- extra descriptions, affects, special procs
     while((ptr = fgets(buf, sizeof(buf), obj_f)) &&
             (*ptr != '#') && (*ptr != '$')) {
         switch(*ptr) {
@@ -277,10 +276,13 @@ obj_data* parse_object(FILE* obj_f, int nr) {
             }
 
         case 'A':
-            ptr = fgets(buf, sizeof(buf), obj_f);
-            GETN(obj->affected[aff_cnt].location);
-            GETN(obj->affected[aff_cnt].modifier);
-            aff_cnt++;
+	    {
+		ptr = fgets(buf, sizeof(buf), obj_f);
+		obj_affected_type aff;
+		GETN(aff.location);
+		GETN(aff.modifier);
+		obj->affected.push_back(aff);
+	    }
             break;
 
         case 'P':		// assign special proc
@@ -301,11 +303,6 @@ obj_data* parse_object(FILE* obj_f, int nr) {
             log_syntax("obj file", virt, "Expected 'E' or 'A'", ptr);
             break;
         }
-    }
-
-    while(aff_cnt < MAX_OBJ_AFFECT) {
-        obj->affected[aff_cnt].location = APPLY_NONE;
-        obj->affected[aff_cnt++].modifier = 0;
     }
 
     obj->in_room = NOWHERE;
@@ -477,20 +474,6 @@ obj_data *create_money(int amount ) {
     return(obj);
 }
 
-int getFreeAffSlot(obj_data *obj) {
-    int i;
-
-    for (i=0; i < MAX_OBJ_AFFECT; i++)
-        if (obj->affected[i].location == APPLY_NONE)
-            return(i);
-
-    slog("Error in getFreeAffSlot");
-    return(-1); /* do a check for -1 when returning from the call */
-    /* abort(); */
-}
-
-
-
 GAMEDATA obj_data::Ident(void) {
     return GlobalIdent();
 }
@@ -516,7 +499,7 @@ void obj_data::clear(void) {
     rest_flags = 0;
 
     in_room = NOWHERE;
-    memset(affected, 0, sizeof(obj_affected_type) * MAX_OBJ_AFFECT);
+    affected.erase(affected.begin(), affected.end());
 
     name = "";
     description = "";
@@ -535,37 +518,15 @@ void obj_data::clear(void) {
 }
 
 
-obj_data::obj_data(bool stack)
-        : game_data(stack),
-	  MTaggedObject("obj_data", this) 
+obj_data::obj_data(bool stack) : game_data(stack)
 {
     clear();
 
     obj_count++;
 }
 
-obj_data::obj_data(CTaggedFile* iFile, bool stack)
-        : game_data(stack),
-MTaggedObject("obj_data", this) {
-    int		vnum;
-    obj_data*	proto;
-
-    clear();
-
-    vnum = iFile->ReadNumber();
-    if(vnum && (proto = make_object(vnum, VIRTUAL)) != 0) {
-        CopyFields(proto);
-
-        extract_obj(proto);
-    }
-
-    obj_count++;
-}
-
-
-obj_data::obj_data(obj_data *obj, bool stack)
-        : game_data(stack),
-MTaggedObject("obj_data", this) {
+obj_data::obj_data(obj_data *obj, bool stack) : game_data(stack)
+{
     clear();
 
     CopyFields(obj);
@@ -590,8 +551,7 @@ void obj_data::CopyFields(obj_data* obj) {
     level = obj->level;
     auto_level = obj->auto_level;
 
-    for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
-        affected[i] = obj->affected[i];
+    affected = obj->affected;
 
     /* copy strings */
     name = obj->name;
@@ -634,123 +594,6 @@ obj_data::~obj_data(void) {
         OccurToObj(this, NULL, occurFree, 0, NULL);
 
     specials.erase(specials.begin(),specials.end());
-}
-
-int obj_data::SetField(const string& iField, CTaggedFile* iFile) {
-    if(iField == "type") {
-        int		type = iFile->ReadNumber();
-        if(type != type_flag) {
-            print_log("Object %s changed type", name.c_str());
-        }
-        type_flag = type;
-    } else if(iField == "name")
-        name = iFile->ReadString().c_str();
-    else if(iField == "description")
-        description = iFile->ReadString().c_str();
-    else if(iField == "short")
-        short_description = iFile->ReadString().c_str();
-    else if(iField == "action")
-        action_description = iFile->ReadString().c_str();
-    else if(iField == "loader")
-        loader = iFile->ReadString().c_str();
-    else if(iField == "level")
-        level = iFile->ReadNumber();
-    else if(iField == "wear")
-        wear_flags = iFile->ReadUnsigned();
-    else if(iField == "extra")
-        extra_flags = iFile->ReadUnsigned();
-    else if(iField == "values") {
-        for(int i = 0 ; i < 4 ; ++i)
-            value[i] = iFile->ReadNumber();
-    } else if(iField == "eq_pos")
-        eq_pos = iFile->ReadNumber();
-    else if(iField == "weight")
-        weight = iFile->ReadNumber();
-    else if(iField == "contained")
-        cont_weight = iFile->ReadNumber();
-    else if(iField == "cost")
-        cost = iFile->ReadNumber();
-    else if(iField == "rent")
-        cost_per_day = iFile->ReadNumber();
-    else if(iField == "timer")
-        timer = iFile->ReadNumber();
-    else if(iField == "restrictions")
-        rest_flags = iFile->ReadUnsigned();
-    else if(iField == "affect") {
-        int	i;
-        dword location = iFile->ReadNumber();
-        dword modifier = iFile->ReadNumber();
-
-        for(i = 0 ; i < MAX_OBJ_AFFECT ; ++i) {
-            if(affected[i].location == APPLY_NONE)
-                break;
-            if(affected[i].location == location)
-                break;
-        }
-
-        if(i >= MAX_OBJ_AFFECT)
-            print_log("saved object has too many affects");
-        else {
-            affected[i].location = location;
-            affected[i].modifier = modifier;
-        }
-    } else if(iField == "special") {
-        AddObjProc(this, iFile->ReadString().c_str());
-    } else
-        return 0;
-
-    return 1;
-}
-
-void obj_data::WriteExtra(CTaggedFile& oFile) {
-    oFile << ' ' << item_number;
-}
-
-void obj_data::WriteFields(CTaggedFile& oFile) {
-    oFile << "type " << int(type_flag);
-    oFile << "\nname ";
-    oFile.WriteString(name);
-    if(description.length()) {
-        oFile << "\ndescription ";
-        oFile.WriteString(description);
-    }
-    if(short_description.length()) {
-        oFile << "\nshort ";
-        oFile.WriteString(short_description);
-    }
-    if(action_description.length()) {
-        oFile << "\naction ";
-        oFile.WriteString(action_description);
-    }
-    if(loader.length()) {
-        oFile << "\nloader ";
-        oFile.WriteString(loader);
-    }
-    oFile << "\nlevel " << int(level);
-    oFile << "\nwear " << int(wear_flags);
-    oFile << "\nextra " << int(extra_flags);
-    oFile << "\nvalues";
-    for(int i = 0 ; i < 4 ; ++i)
-        oFile << ' ' << value[i];
-    oFile << "\neq_pos " << int(eq_pos);
-    oFile << "\nweight " << weight;
-    oFile << "\ncontained " << cont_weight;
-    oFile << "\ncost " << cost;
-    oFile << "\nrent " << cost_per_day;
-    oFile << "\ntimer " << timer;
-    oFile << "\nrestrictions " << rest_flags;
-
-    for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
-        if(affected[i].location != APPLY_NONE)
-            oFile << "\naffect " << int(affected[i].location) <<
-            ' ' << affected[i].modifier;
-
-    for(unsigned int i=0;i< specials.size();++i) {
-        oFile << "\nspecial ";
-        oFile.WriteString(specials[i].name);
-    }
-
-    oFile << '\n';
 }
 
 void weight_change_object(obj_data *obj, int weight) 
@@ -878,4 +721,418 @@ int GetObjectLevel(obj_data* obj)
     }
 
     return obj->level;
+}
+
+static XMLCh	gLF[] = { chLF, chNull };
+
+static XMLCh	objEltName[] = {
+    chLatin_o,
+    chLatin_b,
+    chLatin_j,
+    chLatin_e,
+    chLatin_c,
+    chLatin_t,
+    chNull
+};
+
+static XMLCh	extraEltName[] = {
+    chLatin_e,
+    chLatin_x,
+    chLatin_t,
+    chLatin_r,
+    chLatin_a,
+    chUnderscore,
+    chLatin_d,
+    chLatin_e,
+    chLatin_s,
+    chLatin_c,
+    chNull
+};
+
+static XMLCh	affectEltName[] = {
+    chLatin_o,
+    chLatin_b,
+    chLatin_j,
+    chUnderscore,
+    chLatin_a,
+    chLatin_f,
+    chLatin_f,
+    chLatin_e,
+    chLatin_c,
+    chLatin_t,
+    chNull
+};
+
+void setAttribute(DOMDocument* document,
+			 DOMElement* element,
+			 const char* name,
+			 const sstring_t& value)
+{
+    XMLTranscode	xName(name);
+    XMLTranscode	xValue(value.c_str());
+    DOMAttr*		attr;
+
+    attr = document->createAttribute(xName);
+    attr->setValue(xValue);
+
+    element->setAttributeNode(attr);
+}
+
+void setAttribute(DOMDocument* document,
+			 DOMElement* element,
+			 const char* name,
+			 int value)
+{
+    XMLTranscode	xName(name);
+    char		valStr[32];
+
+    snprintf(valStr, sizeof(valStr), "%d", value);
+
+    XMLTranscode	xValue(valStr);
+    DOMAttr*		attr;
+
+    attr = document->createAttribute(xName);
+    attr->setValue(xValue);
+
+    element->setAttributeNode(attr);
+}
+
+void addTextElement(DOMDocument* document,
+			   DOMElement* element,
+			   const char* name,
+			   sstring_t& value)
+{
+    sstring_t		str(value);
+    string::size_type	index;
+
+    while(string::npos != (index = str.find('\r')))
+	str.replace(index, 1, "");
+
+    DOMElement*	node = document->createElement(XMLTranscode(name));
+    DOMText*	text = document->createTextNode(XMLTranscode(str.c_str()));
+
+    node->appendChild(text);
+    element->appendChild(node);
+}
+
+template <typename T> inline
+bool setFromAttribute(T& field, DOMElement* node, const char* attr)
+{
+    XMLTranscode	attrX(attr);
+
+    if(!node->hasAttribute(attrX))
+	return false;
+
+    field = XMLString::parseInt(node->getAttribute(attrX));
+
+    return true;
+}
+
+bool setFromAttribute(sstring_t& field, DOMElement* node, const char* attr)
+{
+    XMLTranscode	attrX(attr);
+
+    if(!node->hasAttribute(attrX))
+	return false;
+
+    field = node->getAttribute(attrX);
+
+    return true;
+}
+
+int getIntAttribute(DOMElement* node, const char* attr, int defValue)
+{
+    const XMLCh*	val = node->getAttribute(XMLTranscode(attr));
+    if(NULL == val)
+	return defValue;
+
+    return XMLString::parseInt(val);
+}
+
+obj_data::obj_data(DOMElement* node)
+{
+    clear();
+
+    int			vnum = getIntAttribute(node, "vnum", -1);
+    bool		setall = true;
+
+    if(-1 != vnum)
+    {
+	obj_data*	obj = make_object(vnum, VIRTUAL);
+	if(0 != obj)
+	{
+	    CopyFields(obj);
+	    extract_obj(obj);
+	    setall = false;
+	}
+    }
+    
+    int			extra = getIntAttribute(node, "extra", extra_flags); 
+
+    if(IS_SET(extra, ITEM_PLAYER_MADE))
+    {
+	extra_flags |= ITEM_PLAYER_MADE;
+	setall = true;
+    }
+
+    setFromAttribute(name, node, "name");
+    setFromAttribute(loader, node, "loader");
+
+    vector<obj_affected_type>	affs;
+
+    ex_descriptions.erase(ex_descriptions.begin(), ex_descriptions.end());
+
+    for(DOMNode* child = node->getFirstChild() ; 
+	NULL != child ; 
+	child = child->getNextSibling())
+    {
+	if(child->getNodeType() != DOMNode::ELEMENT_NODE)
+	    continue;
+
+	XMLTranscode	type(child->getNodeName());
+
+	if(!strcmp(type, "obj_affect"))
+	    affs.push_back(obj_affected_type((DOMElement*) child));
+	else if(!strcmp(type, "extra_desc"))
+	    ex_descriptions.push_back(extra_descr_data((DOMElement*) child));
+    }
+
+    if(setall)
+    {
+	setFromAttribute(item_number, node, "vnum");
+	setFromAttribute(type_flag, node, "type");
+	setFromAttribute(wear_flags, node, "wearable");
+	setFromAttribute(extra_flags, node, "extra");
+	setFromAttribute(rest_flags, node, "rest");
+	setFromAttribute(weight, node, "weight");
+	setFromAttribute(cost, node, "value");
+	setFromAttribute(value[0], node, "value0");
+	setFromAttribute(value[1], node, "value1");
+	setFromAttribute(value[2], node, "value2");
+	setFromAttribute(value[3], node, "value3");
+	setFromAttribute(level, node, "level");
+	affected = affs;
+    }
+    else if(getIntAttribute(node, "type", type_flag) != type_flag)
+    {
+        print_slog("%s: Object changed type: #o%d",
+		   OBJ_NAME(this).c_str(), Ident());
+    }
+    else
+    {
+	switch(type_flag)
+	{
+	case ITEM_WEAPON:
+	    setFromAttribute(value[0], node, "value0");
+
+	    if(IS_SET(extra_flags, ITEM_PLAYER_MADE)) 
+	    {
+		/* maintain damage and type */
+		setFromAttribute(value[1], node, "value1");
+		setFromAttribute(value[2], node, "value2");
+		setFromAttribute(value[3], node, "value3");
+
+		/* maintain damage bonus */
+		if(affs[0].location == APPLY_HITNDAM)
+		    affected.push_back(affs[0]);
+	    }
+	    else
+	    {
+		// maintain weapon damage - Smith
+		value[2] = min(value[2],
+			       getIntAttribute(node, "value2", value[2]));
+	    }
+
+	    /* if the weapon has been enchanted, find the last
+	       HND apply and copy it over */
+	    if(!IS_SET(extra_flags, ITEM_MAGIC) &&
+	       IS_SET(extra, ITEM_MAGIC))
+	    {
+		for(int i = affs.size() - 1 ; i >= 0 ; --i)
+		    if(affs[i].location == APPLY_HITNDAM)
+		    {
+			affected.push_back(affs[i]);
+
+			/* also copy over the magic, and any gained
+			   alignment flags */
+			extra_flags |= ITEM_MAGIC;
+			rest_flags |=
+			    (getIntAttribute(node, "rest", 0) &
+			     (REST_ANTI_GOOD | REST_ANTI_EVIL));
+			break;
+		    }
+	    }
+
+	    break;
+
+	case ITEM_ARMOR:
+	    /* maintain armor damage on BOTH fields (for repairs) */
+	    if(IS_SET(extra_flags, ITEM_PLAYER_MADE)) 
+	    {
+		setFromAttribute(value[0], node, "value0");
+		setFromAttribute(value[1], node, "value1");
+	    }
+	    else 
+	    {
+		value[1] = min(getIntAttribute(node, "value1", value[1]),
+			       value[1]);
+		value[0] = min(getIntAttribute(node, "value0", value[0]),
+			       value[0]);
+	    }
+	    break;
+
+	case ITEM_STAFF:
+	case ITEM_WAND:
+	    /* wand and staff charges */
+	    value[1] = min(getIntAttribute(node, "value1", value[1]),
+			   value[2]);
+	    break;
+
+	case ITEM_LIGHT:
+	    /* remaining light duration */
+	    value[2] = min(getIntAttribute(node, "value2", value[2]),
+			   value[2]);
+	    break;
+
+	case ITEM_DRINKCON:
+	case ITEM_FOOD:
+	    /* contents and quantity */
+	    setFromAttribute(value[0], node, "value0");
+	    setFromAttribute(value[1], node, "value1");
+	    setFromAttribute(value[2], node, "value2");
+	    setFromAttribute(value[3], node, "value3");
+	    break;
+
+	case ITEM_CONTAINER:
+	    /* save locked state */
+	    setFromAttribute(value[1], node, "value1");
+	    break;
+
+	case ITEM_MONEY:
+	    // make sure it has the correct weight, really shouldn't have
+	    // to bother with this because there shouldn't be any way for
+	    // a player to be carrying an ITEM_MONEY, but...
+	    weight = (value[0] + 99) / 100;
+	    break;
+
+	case ITEM_INSTRUMENT:
+	    // restore damage status of instrument
+	    value[2] = getIntAttribute(node, "value2", value[2]);
+	    value[1] = min(getIntAttribute(node, "value1", value[1]),
+			   value[2]);
+	    break;
+	}
+    }
+}
+
+DOMElement* obj_data::buildDOM(DOMDocument* doc)
+{
+    DOMElement*	obj = doc->createElement(objEltName);
+
+    setAttribute(doc, obj, "vnum", item_number);
+    setAttribute(doc, obj, "name", name);
+    setAttribute(doc, obj, "type", type_flag);
+    setAttribute(doc, obj, "wearable", wear_flags);
+    setAttribute(doc, obj, "extra", extra_flags);
+    setAttribute(doc, obj, "rest", rest_flags);
+    setAttribute(doc, obj, "weight", weight);
+    setAttribute(doc, obj, "rent", cost_per_day);
+    setAttribute(doc, obj, "value", cost);
+    setAttribute(doc, obj, "value0", value[0]);
+    setAttribute(doc, obj, "value1", value[1]);
+    setAttribute(doc, obj, "value2", value[2]);
+    setAttribute(doc, obj, "value3", value[3]);
+    setAttribute(doc, obj, "level", level);
+    setAttribute(doc, obj, "loader", loader);
+
+    obj->appendChild(doc->createTextNode(gLF));
+    addTextElement(doc, obj, "short", short_description);
+    obj->appendChild(doc->createTextNode(gLF));
+    addTextElement(doc, obj, "long", description);
+    if(action_description)
+    {
+	obj->appendChild(doc->createTextNode(gLF));
+	addTextElement(doc, obj, "action", action_description);
+    }
+
+    for(unsigned int i = 0 ; i < affected.size() ; ++i)
+	if(affected[i].location)
+	{
+	    obj->appendChild(doc->createTextNode(gLF));
+	    obj->appendChild(affected[i].buildDOM(doc));
+	}
+
+    for(vector<extra_descr_data>::iterator it = ex_descriptions.begin() ;
+	it != ex_descriptions.end() ;
+	++it)
+    {
+	obj->appendChild(doc->createTextNode(gLF));
+	obj->appendChild((*it).buildDOM(doc));
+    }
+
+    OBJ_IN_GDLIST(sub, contains)
+	obj->appendChild(doc->createTextNode(gLF));
+	obj->appendChild(sub->buildDOM(doc));
+    END;
+
+    obj->appendChild(doc->createTextNode(gLF));
+
+    return obj;
+}
+
+extra_descr_data::extra_descr_data(DOMElement* element)
+{
+    setFromAttribute(keyword, element, "keywords");
+
+    description = "";
+    for(DOMNode* node = element->getFirstChild() ;
+	node ;
+	node = node->getNextSibling())
+    {
+	if(node->getNodeType() == DOMNode::TEXT_NODE)
+	{
+	    DOMText*	text = (DOMText*) node;
+	    description += XMLTranscode(text->getNodeValue());
+	}
+    }
+
+    string::size_type	index;
+    for(index = 0 ;
+	string::npos != (index = description.find('\n', index)) ;
+	++index)
+	description.replace(index, 1, "\n\r");
+}
+
+DOMElement* extra_descr_data::buildDOM(DOMDocument* doc)
+{
+    DOMElement*	obj = doc->createElement(extraEltName);
+
+    setAttribute(doc, obj, "keywords", keyword);
+
+    sstring_t		str(description);
+    string::size_type	index;
+
+    while(string::npos != (index = str.find('\r')))
+	str.replace(index, 1, "");
+
+    DOMText*	text = doc->createTextNode(XMLTranscode(str.c_str()));
+    obj->appendChild(text);
+
+    return obj;
+}
+
+obj_affected_type::obj_affected_type(DOMElement* elt)
+{
+    setFromAttribute(location, elt, "location");
+    setFromAttribute(modifier, elt, "modifier");
+}
+
+DOMElement* obj_affected_type::buildDOM(DOMDocument* doc)
+{
+    DOMElement*	obj = doc->createElement(affectEltName);
+    
+    setAttribute(doc, obj, "location", location);
+    setAttribute(doc, obj, "modifier", modifier);
+    
+    return obj;
 }
