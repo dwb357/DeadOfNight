@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:58:20 $
-*  $Revision: 1.31 $
+*  $Author: sedmonds $
+*  $Date: 2003/03/03 22:58:31 $
+*  $Revision: 1.32 $
 */
 #include "system.h"
 
@@ -191,12 +191,6 @@ void do_tan(COMMAND_ARGS) {
         return;
     }
 
-/* kludge until I figure out what the real problem is */
-    if( !(corpse->value[3]) ) {
-      send_to_char("That doesn't look like something you'd want to tan.\n\r",ch);
-      return;
-    }
-
     ObjFromCorpse(corpse);	/* loot the corpse 920306 - DWB */
 
     if(number(1,101) > GET_SKILL(ch, SKILL_TAN)) {
@@ -228,11 +222,19 @@ void do_tan(COMMAND_ARGS) {
             break;
         }
 
+/* ObjVnum allows for tannable 'corpse' items not created by death */
 	snprintf(buffer, sizeof(buffer), "a %s made out of %s hide",
-		 type->name, OBJ_SHORT(corpse).c_str() + 14);
+		 type->name,
+		 (ObjVnum(corpse) == -1) ?
+			OBJ_SHORT(corpse).c_str() + 14 :
+			OBJ_SHORT(corpse).c_str() );
+
 	snprintf(buffer2, sizeof(buffer2),
 		 "A %s made of %s hide is lying on the ground.\n\r",
-		 type->name, OBJ_SHORT(corpse).c_str() + 14);
+		 type->name,
+		 (ObjVnum(corpse) == -1) ?
+			OBJ_SHORT(corpse).c_str() + 14 :
+			OBJ_SHORT(corpse).c_str() );
    
         obj->short_description = buffer;
         obj->action_description = buffer;
