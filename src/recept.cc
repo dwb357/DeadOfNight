@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:13 $
-*  $Revision: 1.76 $
+*  $Author: smith $
+*  $Date: 2002/08/10 16:27:21 $
+*  $Revision: 1.77 $
 */
 
 #include "system.h"
@@ -178,6 +178,7 @@ char_data* LoadChar(char_data* ch, const char* name, int parts) {
     FILE*	fp;
     char	file[256];
     char*	ln;
+    bool	created = false;
 
     ln = lower(name);
     snprintf(file, sizeof(file), "players.d/%c/%s", *ln, ln);
@@ -187,15 +188,22 @@ char_data* LoadChar(char_data* ch, const char* name, int parts) {
 
     setvbuf(fp, 0, _IOFBF, 8192);
 
-    if(!ch)
+    if(!ch) {
+        created=true;
         ch = new char_data;
+    }
 
     if(!ch->skills)
         SpaceForSkills(ch);
 
     if(read_player(ch, fp, parts)) {
         print_log("%s: Error reading char %s", strerror(errno), name);
-        delete ch;
+        if (created) {
+            delete ch;
+        } else {
+            print_log("Probably corrupted player.");
+            // Consider throwing exceptions here.
+        }
         ch = NULL;
     }
 
