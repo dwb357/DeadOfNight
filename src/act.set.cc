@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/06 02:04:03 $
-*  $Revision: 1.33 $
+*  $Date: 1998/05/31 03:50:50 $
+*  $Revision: 1.34 $
 */
 
 #include "config.h"
@@ -570,7 +570,7 @@ static int var_trust(struct char_data* ch,
     else if(trust > MAX_TRUST)
 	trust = MAX_TRUST;
     
-    ch->trust = trust;
+    vict->trust = trust;
 
     return 1;
 }
