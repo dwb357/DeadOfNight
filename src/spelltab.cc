@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/06/04 21:34:26 $
-*  $Revision: 1.23 $
+*  $Date: 1996/07/20 02:44:14 $
+*  $Revision: 1.24 $
  */
 
 #include "config.h"
@@ -778,7 +778,7 @@ struct spell_info spell_list[] =
     { "ride", 155, 5, WHILE_STANDING, 0, 0,
 	  0,0,
 	  TAR_SKILL,
-	  { 22, 22, 17, 17, 17, 7, 22, 12, 22 }},
+	  {  5,  5,  5,  5,  5,  5,  5,  5,  5 }},
     { "doorbash", 156, 5, WHILE_STANDING, 0, 0,
 	  0,0,
 	  TAR_SKILL | TAR_NOTEACH,
