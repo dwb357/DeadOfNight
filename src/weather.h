@@ -2,8 +2,8 @@
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1995/12/15 07:01:24 $
-*  $Revision: 1.3 $
+*  $Date: 1999/03/05 06:56:18 $
+*  $Revision: 1.4 $
 */
 
 #ifndef WEATHER_H

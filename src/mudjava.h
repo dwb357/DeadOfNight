@@ -2,8 +2,8 @@
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1999/03/06 22:41:24 $
- *  $Revision: 1.5 $
+ *  $Date: 1999/03/07 05:06:15 $
+ *  $Revision: 1.6 $
  */
 
 #ifndef __mudjava__

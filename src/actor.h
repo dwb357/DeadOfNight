@@ -5,8 +5,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1996/06/09 05:01:30 $
-*  $Revision: 1.4 $
+*  $Date: 1999/03/05 06:56:03 $
+*  $Revision: 1.5 $
 */
 
 #include <setjmp.h>

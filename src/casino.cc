@@ -7,8 +7,8 @@ J. Hendrickson
 
 *
 *  $Author: dwb $
-*  $Date: 1998/04/20 19:02:43 $
-*  $Revision: 1.5 $
+*  $Date: 1999/06/12 09:17:04 $
+*  $Revision: 1.6 $
 
 ******************************************************************/
 
@@ -25,6 +25,7 @@ J. Hendrickson
 #include "utility.h"
 #include "util_str.h"
 #include "interp.h"
+#include "act.h"
 
 #define BLACKJACK 2629		/* Room to play black jack in. */
 #define MAX_BLACKJACK 10	/* Max number of Blackjack players */
@@ -161,7 +162,7 @@ int do_blackjack_exit ( struct char_data *ch )
   return 1;
 }
 
-void do_bet ( struct char_data *ch, char *arg, int cmd )
+void do_bet (COMMAND_ARGS)
 {
   int inx, bet_amt, l1;
   char coin_str[MAX_INPUT_LENGTH], log_msg[MAX_STRING_LENGTH];
@@ -180,7 +181,7 @@ void do_bet ( struct char_data *ch, char *arg, int cmd )
       send_to_char ( "Its too late to change your bet now.\n\r", ch );
       return;
     }
-    only_argument ( arg, coin_str );
+    only_argument ( argument, coin_str );
     if ( !*coin_str )
     {
       send_to_char ( "Bet how many coins?\n\r", ch );
@@ -272,7 +273,7 @@ void do_bet ( struct char_data *ch, char *arg, int cmd )
   }
 }
 
-void do_stay ( struct char_data *ch, char *arg, int cmd )
+void do_stay (COMMAND_ARGS)
 {
   int inx, pbest, dbest, l1;
   char log_msg[2048];
@@ -367,7 +368,7 @@ void do_stay ( struct char_data *ch, char *arg, int cmd )
   }
 }
 
-void do_peek ( struct char_data *ch, char *arg, int cmd )
+void do_peek (COMMAND_ARGS)
 {
   char log_msg[2048];
   int l1, inx;
@@ -411,7 +412,7 @@ void do_peek ( struct char_data *ch, char *arg, int cmd )
 	
 }
 
-void do_bj_hit ( struct char_data *ch, const char *arg, int cmd )
+void do_bj_hit (COMMAND_ARGS)
 {
   int inx;
   char log_msg[2048];

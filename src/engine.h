@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:24 $
-*  $Revision: 1.5 $
+*  $Date: 1999/03/05 06:56:06 $
+*  $Revision: 1.6 $
 */
 
 #ifndef ABILENGINE_H

@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Date: 1999/03/05 06:56:10 $
+*  $Revision: 1.3 $
  */
 #ifndef __NS_H
 #define __NS_H

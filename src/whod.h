@@ -2,8 +2,8 @@
  * Copyright 1995 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:45 $
-*  $Revision: 1.6 $
+*  $Date: 1999/03/05 06:56:19 $
+*  $Revision: 1.3 $
 ************************************************************************* */
 
 void do_whod(struct char_data*ch, char* arg, int cmd);

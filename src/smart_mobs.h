@@ -8,9 +8,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: egreen $
-*  $Date: 1996/03/21 07:09:01 $
-*  $Revision: 1.5 $
+*  $Author: dwb $
+*  $Date: 1999/03/05 06:56:14 $
+*  $Revision: 1.6 $
 */
 
 int rivendell_guard (struct char_data* targ, struct char_data *ch,

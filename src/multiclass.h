@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/02/16 00:05:46 $
-*  $Revision: 1.5 $
+*  $Date: 1999/03/05 06:56:10 $
+*  $Revision: 1.6 $
 */
 
 #ifndef MULTICLASS_H

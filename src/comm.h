@@ -7,8 +7,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:23 $
-*  $Revision: 1.6 $
+*  $Date: 1999/03/05 06:56:04 $
+*  $Revision: 1.7 $
 ************************************************************************* */
 
 void send_to_all(const char *messg);
@@ -27,9 +27,10 @@ void perform_complex(struct char_data *ch1, struct char_data *ch2,
                      const char *mess, byte mess_type, bool hide);
 
 void act(const char *str, int hide_invisible, struct char_data *ch,
-	 struct obj_data *obj, void *vict_obj, int type);
+	 struct obj_data *obj, const void *vict_obj, int type);
 void expand_act(struct char_data* to, const char* str, char* buf,
-		struct char_data* ch, struct obj_data* obj, void* vict_obj);
+		struct char_data* ch, struct obj_data* obj,
+		const void* vict_obj);
 
 void sub_write(char *arg, char_data *ch, byte find_invis, byte targets);
 

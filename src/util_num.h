@@ -2,8 +2,8 @@
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:18 $
-*  $Revision: 1.3 $
+*  $Date: 1999/06/29 20:43:11 $
+*  $Revision: 1.4 $
 */
 
 #ifndef UTIL_NUM
