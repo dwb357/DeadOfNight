@@ -4,8 +4,8 @@ jojo woman lady~
 the lady~
 A petite young woman stands here, eyeing you with wonder.
 ~
-She is rather pretty, with an urchin-like appeal.  Her thin face has some
-smudges on it and her fingers are calloused.
+  She is rather pretty, with an urchin-like appeal.  Her thin face has
+some smudges on it and her fingers are calloused.
 ~
 66 0 500 A 2
 42 -20 -20 42d8+1197 5d8+20
@@ -24,8 +24,8 @@ pigeon bird~
 the pigeon~
 A smallish fat bird pecks for insects here.
 ~
-The soft "cooing" noises and the hungry way it regards you should tell
-you that it is that bane of all park benches, the pigeon!
+  The soft "cooing" noises and the hungry way it regards you should
+tell you that it is that bane of all park benches, the pigeon!
 ~
 192 0 0 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -42,7 +42,7 @@ guard man~
 the guard~
 A large man in uniform stands stiffly to attention.
 ~
-He seems to take his job very seriously and gives you a once over that
+  He seems to take his job very seriously and gives you a once over that
 has you wondering if he knows what you ate at last meal.
 ~
 66 256 500 A 2
@@ -62,7 +62,7 @@ cat~
 the cat~
 A slim cat eyes you knowingly.
 ~
-She seems to know exactly what you have done recently... and it's very
+  She seems to know exactly what you have done recently... and it's very
 clear she does not approve of you at all.
 ~
 192 0 0 A 2
@@ -78,9 +78,9 @@ F
 #12004
 mercenary woman~
 the woman~
-A lady in adventurering gear stands here at ease.
+A lady in adventuring gear stands here at ease.
 ~
-She looks like she has seen her share of battle.  She watches you and
+  She looks like she has seen her share of battle.  She watches you and
 everything else with a wary suspicion.
 ~
 192 0 0 A 3
@@ -100,7 +100,7 @@ drunk sailor man~
 the sailor~
 A drunken sailor is busy holding up a lamp post.
 ~
-He sways from side to side as he tries to remember the lyrics to a bawdy
+  He sways from side to side as he tries to remember the lyrics to a bawdy
 tune.
 ~
 448 0 0 A 2
@@ -118,7 +118,7 @@ sailor man~
 the sailor~
 A sailor walks around with a rolling gait.
 ~
-He's been on the ocean too long and his skin is tanned and weathered. 
+  He's been on the ocean too long and his skin is tanned and weathered. 
 There is a kind twinkle in his eye though.
 ~
 192 0 500 A 2
@@ -136,7 +136,7 @@ thug half-orc~
 the thug~
 A large half-orc is half-hidden in the shadows.
 ~
-This brute looks like he would rather split you then look at you.
+  This brute looks like he would rather split you then look at you.
 ~
 224 0 -500 A 2
 35 -14 -14 35d8+816 4d8+17
@@ -157,7 +157,7 @@ streetcleaner janitor man~
 the streetcleaner~
 You see a man pushing a broom and towing a garbage container.
 ~
-He looks like he is thinking of everything but what he is doing.
+  He looks like he is thinking of everything but what he is doing.
 ~
 192 0 0 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -176,7 +176,7 @@ citizen woman shopper~
 the citizen~
 A lady walks by you with a shopping basket under one arm.
 ~
-She seems rather intent on her purchases and inclined to ignore your
+  She seems rather intent on her purchases and inclined to ignore your
 staring.
 ~
 192 0 0 A 2
@@ -194,7 +194,7 @@ crier announcer boy~
 the boy~
 A young boy is reading a small piece of paper.
 ~
-He looks very intent on that piece of paper, you can even see his lips
+  He looks very intent on that piece of paper, you can even see his lips
 move as he slowly goes over the words written down.
 ~
 192 0 0 A 2
@@ -212,7 +212,7 @@ peacekeeper guard man~
 the guard~
 A peacekeeper stands here, looking suspicious of all who pass.
 ~
-He looks as tough as the armor he is wearing.  Scars on his face and
+  He looks as tough as the armor he is wearing.  Scars on his face and
 hands show that he is no stranger to battle.
 ~
 64 0 500 A 3
@@ -232,7 +232,7 @@ dog cur~
 the dog~
 A dog slinks by, looking for scraps.
 ~
-Boy is he thin.  Looks like it's been a while since he saw anything with
+  Boy is he thin.  Looks like it's been a while since he saw anything with
 meat on it.
 ~
 196 0 0 A 2
@@ -252,7 +252,7 @@ pig swine~
 the pig~
 A large pig trots around.
 ~
-This swine is on the largish side and certainly ready for the butcher
+  This swine is on the largish side and certainly ready for the butcher
 block.
 ~
 192 0 0 A 2
@@ -270,7 +270,7 @@ pigherder girl~
 the girl~
 A girl stands here, leaning on a shepherd's crook.
 ~
-She looks pretty bored as she watches her charges mill around.  She
+  She looks pretty bored as she watches her charges mill around.  She
 doesn't even seem interested in making sure they all stay with her.
 ~
 192 0 0 A 2
@@ -288,7 +288,7 @@ elder oldster man~
 the man~
 An elder sits here, resting his tired feet.
 ~
-This old man looks like he has seen his share of years, and perhaps a
+  This old man looks like he has seen his share of years, and perhaps a
 handful more.
 ~
 192 0 0 A 2
@@ -306,7 +306,7 @@ rat~
 the rat~
 A rat quietly gnaws at a scrap of food.
 ~
-This ugly disgusting rodent... well maybe he isn't that bad, but those
+  This ugly disgusting rodent... well maybe he isn't that bad, but those
 red eyes make him look evil anyway.
 ~
 100 0 0 A 2
@@ -322,7 +322,7 @@ F
 #12017
 shawnee bartender barkeep~
 the barkeep~
-An older lady stands here, polishing glasses.
+  An older lady stands here, polishing glasses.
 ~
 She smiles as she sees you looking her way and lifts one eyebrow in
 silent query.
@@ -344,7 +344,7 @@ gloria receptionist~
 the receptionist~
 A young lady sits behind a desk, waiting for customers.
 ~
-She looks like she'd rather be washing her auburn hair, but you can't
+  She looks like she'd rather be washing her auburn hair, but you can't
 blame a girl... at least she's working at an honest trade!
 ~
 66 0 0 A 2
@@ -364,7 +364,7 @@ lout man knave~
 the lout~
 An unmannerly lout stands here grinning at all those who pass by.
 ~
-This awful man has the audacity to suggest that you (and everyone else he
+  This awful man has the audacity to suggest that you (and everyone else he
 talks to) may be doing improper things!  What a lout!
 ~
 468 0 -500 A 2
@@ -384,9 +384,9 @@ doris woman lady~
 Doris~
 A beautiful young lady stands behind the counter.
 ~
-When she sees you looking at her, she smiles graciously at you.  Her soft
-brown hair glows in the light of the shop, displaying blonde and red
-highlights.
+  When she sees you looking at her, she smiles graciously at you.  Her
+soft brown hair glows in the light of the shop, displaying blonde and
+red highlights.
 ~
 66 0 750 A 3
 45 -20 -20 45d8+1383 5d8+23
@@ -405,7 +405,7 @@ errand runner boy~
 the boy~
 A boy stands here, catching his breath.
 ~
-He looks like he needs to make haste more slowly.  He seems to think he
+  He looks like he needs to make haste more slowly.  He seems to think he
 is on a very important errand, but surely it wouldn't kill him to brush
 his hair?
 ~
@@ -424,7 +424,7 @@ leather worker woman~
 the woman~
 A woman with very large hands stands here.
 ~
-This lady has worked for much of her life it looks like.  Her hands are
+  This lady has worked for much of her life it looks like.  Her hands are
 large and calloused.  Her stare is not unfriendly, but it isn't
 particularily friendly either.
 ~
@@ -443,7 +443,7 @@ leather dyer man~
 the man~
 A large man stands here, looking bored.
 ~
-He has worked with the dyes so long that his hands are dyed a permenant
+  He has worked with the dyes so long that his hands are dyed a permanant
 shade of purple.  It appears that he must be caught up on his work as he
 stands here, his hands hanging down at his sides.
 ~
@@ -462,7 +462,7 @@ torvish citizen bird~
 the bird~
 You see a bird like creature standing here.
 ~
-This creature resembles a very large puffin, but its legs are longer and
+  This creature resembles a very large puffin, but its legs are longer and
 its wings much larger.  Its beak is also less conspicious, resembling a
 nose... almost.
 ~
@@ -481,7 +481,7 @@ torvish ambassador bird~
 the bird~
 A rather large and pompous looking Torvish stands here.
 ~
-This creature looks rather like a pumped up puffin with long legs, large
+  This creature looks rather like a pumped up puffin with long legs, large
 wings, and a very small nose like beak.  It seems rather taken with its
 importance.
 ~
@@ -500,7 +500,7 @@ maid woman cleaner~
 the maid~
 A young girl stands here, duster in hand.
 ~
-She sees you looking at her and looks back with frank admiration for such
+  She sees you looking at her and looks back with frank admiration for such
 a wordly traveler!
 ~
 192 0 500 A 2
@@ -520,7 +520,7 @@ ginger woman lady~
 the old lady~
 You see an old lady, muttering to herself.
 ~
-As you step closer, you can hear some of what she is muttering about, the
+  As you step closer, you can hear some of what she is muttering about, the
 name 'Foss' seems to come up regularily, as does 'Kelwin'.
 ~
 194 0 0 A 3
@@ -538,7 +538,7 @@ head master trinist man~
 the master~
 A slight man stands here, concentrating on... something.
 ~
-He has grey and silver in his hair and wrinkles on his face, but his
+  He has grey and silver in his hair and wrinkles on his face, but his
 hands are as supple as they ever were, allowing him the full range of
 motion necessary to perform his tasks.
 ~
@@ -559,7 +559,7 @@ trinist~
 the trinist~
 You see a person, heavily shrouded in robes.
 ~
-It's hard to tell much about this person, even judging age and gender are
+  It's hard to tell much about this person, even judging age and gender are
 not possible as the hands are folded carefully into the sleeves of the
 robe.
 ~
@@ -580,7 +580,7 @@ groom stableboy boy~
 the groom~
 A young lad stands here, looking after the animals.
 ~
-With straw in his hair and dirt on his hands, you might wonder what else
+  With straw in his hair and dirt on his hands, you might wonder what else
 the lad has been doing (besides caring for the animals in the stables)!
 ~
 192 0 0 A 2
@@ -598,7 +598,7 @@ badger~
 the badger~
 A rather grumpy looking badger waddles around.
 ~
-He doesn't look happy, someone must have disturbed his beauty sleep.
+  He doesn't look happy, someone must have disturbed his beauty sleep.
 ~
 102 0 0 A 2
 36 -15 -15 36d8+866 4d8+18
@@ -615,7 +615,7 @@ head priest~
 the priest~
 A holy looking man chants quietly.
 ~
-He is dressed in white flowing robes, pristine as the newly fallen snow. 
+  He is dressed in white flowing robes, pristine as the newly fallen snow. 
 His pious expression is so sincere, it undoubtably helps him in his
 interaction with the gods.
 ~
@@ -636,7 +636,7 @@ point man~
 Point~
 You see a small, rather seedy looking man.
 ~
-He seems a bit nervous, his hands are always in motion.  He gestures
+  He seems a bit nervous, his hands are always in motion.  He gestures
 often, usually at his incredible collection of destructiveness.
 ~
 66 0 0 A 3
@@ -656,7 +656,7 @@ deller man~
 Deller~
 A man of many campaigns stands here.
 ~
-His scarred face and body tell of the many battles he has been the victor
+  His scarred face and body tell of the many battles he has been the victor
 of.  His weathered face breaks into a grin at the prospect of a buyer.
 ~
 66 0 0 A 3
@@ -676,7 +676,7 @@ ghoul~
 the ghoul~
 A humanoid in rags sits here muttering inanely.
 ~
-A closer look does not improve the view.  The smell of rotting meat rises
+  A closer look does not improve the view.  The smell of rotting meat rises
 from it; whether from the clothes or the body is a good question.
 ~
 102 0 0 A 2
@@ -694,7 +694,7 @@ peacock bird~
 the peacock~
 A peacock struts its stuff.
 ~
-A lovely bird with irridescent small blue feathers covering its body and
+  A lovely bird with iridescent small blue feathers covering its body and
 large tail feathers fanned out in full display.  It must have escaped
 from a ship or from the Menagerie.
 ~
@@ -713,7 +713,7 @@ rabbit bunny~
 the bunny~
 A cute little bunny hops slowly around, looking for clover.
 ~
-It wiggles its nose and hops about, the cute little fluff ball tail
+  It wiggles its nose and hops about, the cute little fluff ball tail
 bobbing up and down to its motions...  It is sooooo CUTE! 
 ~
 192 0 0 A 2
@@ -731,7 +731,7 @@ squirrel~
 a squirrel~
 A squirrel looks around, flirting its tail.
 ~
-It seems to be quite content to look for the odd tidbit and scold anyone
+  It seems to be quite content to look for the odd tidbit and scold anyone
 it sees for not giving more generously.
 ~
 192 0 0 A 2
@@ -749,7 +749,7 @@ saori woman~
 Saori~
 A small grey haired woman eyes you with trepidation.
 ~
-She doesn't look like this is her idea of a good time.  She looks old
+  She doesn't look like this is her idea of a good time.  She looks old
 enough to retire, yet she still stays here, waiting on customers, with a
 smile like a lemon.
 ~
@@ -1144,7 +1144,7 @@ A
 14 10
 E
 leather boots~
-You see a pair of boots fashioned of leather with steel reinforcements
+  You see a pair of boots fashioned of leather with steel reinforcements
 (most notably at the toe).
 ~
 L
@@ -1207,7 +1207,7 @@ A
 40 2
 E
 blood bloody dagger~
-The blood on this dagger seems very fresh, but no amount of rubbing seems
+  The blood on this dagger seems very fresh, but no amount of rubbing seems
 to be able to clean it off.
 ~
 L
@@ -1227,7 +1227,7 @@ A
 35 20
 E
 cloak leather scraps~
-This cloak is all pieced together from different hides giving it a rather
+  This cloak is all pieced together from different hides giving it a rather
 uneven appearance.
 ~
 L
@@ -1293,15 +1293,16 @@ ropemakers street~
 0 0 12001
 E
 gates gate~
-These huge wrought iron gates are fairly new, they haven't
-even begun to rust yet.  The bars have been shaped with
-careful craftmanship to indicate fish and waves.~
+  These huge wrought iron gates are fairly new, they haven't even
+begun to rust yet.  The bars have been shaped with careful
+craftmanship to indicate fish and waves.
+~
 E
 wall~
-The wall is made of stone, and as new as the
-gates.  As you look down along it, it looks as
-if they ran out of bricks for the wall, the top is
-uneven with a brick missing here and there.~
+  The wall is made of stone, and as new as the gates.  As you look
+down along it, it looks as if they ran out of bricks for the wall, the
+top is uneven with a brick missing here and there.
+~
 S
 #12001
 Ropemaker's Street and Tanner's Row~
@@ -1338,11 +1339,12 @@ D5
 S
 #12002
 Tanner's Row~
-  You can see the huge iron gates of the city to the north, while to the
-east is a large, imposing building.  Squinting at the highly polished
-brass sign, you see that the building is the Hall of Records.  Your nose
-is giving you hints as to why this road is called Tanner's Row, the sharp
-chemical scents combine with the tang of butchered animals.
+  You can see the huge iron gates of the city to the north, while to
+the east is a large, imposing building.  Squinting at the highly
+polished brass sign, you see that the building is the Hall of Records.
+Your nose is giving you hints as to why this road is called Tanner's
+Row, the sharp chemical scents combine with the tang of butchered
+animals.
 ~
 0 524288 1
 D0
@@ -1493,7 +1495,7 @@ Wall Road~
 A low, very old section of wall is displayed to the east.  Several signs
 in many different languages warn you of the consequences of touching the
 "wall".  To the north, you can see a large brass plaque opposite a row of
-benches.  To the south you can see Foss Road.  Just before the begining
+benches.  To the south you can see Foss Road.  Just before the beginning
 of the tumbled stone "wall" is a small path leading into a forested
 parklike area.
 ~
@@ -1529,17 +1531,17 @@ royal way~
 0 0 12011
 E
 plaque brass sign~
-You see the wall that once defended the legendary
-T'are' from the undead hordes in the last battle.  This
-is believed to the be the only section of wall left to
-mark this ancient conflict.~
+  You see the wall that once defended the legendary T'are' from the
+undead hordes in the last battle.  This is believed to the be the only
+section of wall left to mark this ancient conflict.
+~
 S
 #12011
 Royal Way~
   As you walk down this road, you realize that the cobbles have been
 edged with a glittering silver substance.  To the south you can see Wall
 Road, with a pile of stones tumbled beside it.  The trees of the park
-near the "wall" is clearly visible over the roofs of the houses here. 
+near the "wall" are clearly visible over the roofs of the houses here. 
 Royal Way continues to the east and west.  To the north you can see an
 imposing structure with runes carved over the doorways and windows.
 ~
@@ -1692,11 +1694,11 @@ torvish embassy~
 0 0 12062
 E
 shapes decorations shape decoration~
-The forms twist and twine, sometimes resembling
-animals, sometimes blending into a more formless
-shape.  Claws, tails, wings, and other pieces of
-animal are strewn throughout the 'art'.  Looks rather
-like a hurricane hit a bunch of different animals really.~
+  The forms twist and twine, sometimes resembling animals, sometimes
+blending into a more formless shape.  Claws, tails, wings, and other
+pieces of animal are strewn throughout the 'art'.  Looks rather like a
+hurricane hit a bunch of different animals really.
+~
 S
 #12019
 Foss Road~
@@ -1956,10 +1958,10 @@ chela circle~
 S
 #12032
 The Dude Dropped Inn Pub~
-  The large counter is made of oak and glass.  There is a coin collection
-under the glass.  A mirror runs the length of the room behind the
-counter, allowing patrons to watch themselves get drunk.  Large wooden
-kegs are lined up just in front of the mirror.
+  The large counter is made of oak and glass.  There is a coin
+collection under the glass.  A mirror runs the length of the room
+behind the counter, allowing patrons to watch themselves get drunk.
+Large wooden kegs are lined up just in front of the mirror.
 ~
 0 524424 0
 D0
@@ -2090,7 +2092,7 @@ S
 #12038
 Keelen Corner~
   This wide circle connects Royal Way with Foss Path allowing the larger
-traffic more room to turn around. To the north, you can see an odd
+traffic more room to turn around.  To the north, you can see an odd
 building made all of white and black stone.  The building is pyramidal in
 shape and the stones have been arranged in geometric patterns.  Royal Way
 is to the south, and Foss Path is to the east.
@@ -2330,26 +2332,26 @@ kitchen~
 0 0 12050
 E
 tables table~
-These fragile looking wooden creations have slender, exquisitely carved
-legs and carefully enameled tops.
+  These fragile looking wooden creations have slender, exquisitely
+carved legs and carefully enameled tops.
 ~
 E
 chairs chair~
-You know the story about the three bears and how the baby bear's chair
-broke... well baby bear's chair would be a monolith in comparison to
-these delicately carved cherry wood sculptures.
+  You know the story about the three bears and how the baby bear's
+chair broke... well baby bear's chair would be a monolith in
+comparison to these delicately carved cherry wood sculptures.
 ~
 E
 doilies doily~
-Large, lacy, and in many different colors and shapes.  They have been
+  Large, lacy, and in many different colors and shapes.  They have been
 starched so stiffly that you wonder if they would hold more weight than
 the delicate tables!
 ~
 E
 figurines statues figurine statue~
-They come from a variety of places, by looking at the differences in
+  They come from a variety of places, by looking at the differences in
 style, color and theme.  The only thing that unifies them is their
-apparant fragility.
+apparent fragility.
 ~
 S
 #12050
@@ -2367,7 +2369,7 @@ ginger's house~
 0 0 12049
 E
 table block~
-This table has a thick wooden top.  By the scarred look of it, it has
+  This table has a thick wooden top.  By the scarred look of it, it has
 seen many cleavers throughout the years.  If you peer close enough, you
 can just make out where someone has carved G&F.
 ~
@@ -2401,7 +2403,7 @@ S
 #12052
 Temple Stables~
   There is an incredible calm quality to this place.  Steeds and pets of
-all sorts share stalls without any fear or aggression apparant in their
+all sorts share stalls without any fear or aggression apparent in their
 actions.
 ~
 0 851992 0
@@ -2432,7 +2434,7 @@ S
 #12054
 Temple Chambers~
   This large chamber echoes with the sound of the faithful as they
-shuffle about to worship.  The vaulted ceiling, alabastar altar, and
+shuffle about to worship.  The vaulted ceiling, alabaster altar, and
 massive stained glass windows, all serve to inspire feelings of awe in
 the masses.
 ~
@@ -2465,7 +2467,7 @@ S
 Trinist~
   The inside of this odd building is fairly large, as you stare up at the
 domed roof, you can see spirals running along the inside of the room,
-climbing up to meet at the peek of the pyramid.  The black and white
+climbing up to meet at the peak of the pyramid.  The black and white
 stone designs have been duplicated on the inside of this building.  Oddly
 enough, the room is without furnishings of any kind.
 ~

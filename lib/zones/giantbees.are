@@ -4,8 +4,8 @@ giant bee drone~
 a four-foot long bee~
 A huge, fat bee buzzes angrily at you.
 ~
-This is a huge bee that looks as much like a wasp as a bee.  She buzzes
-continually while glaring angrily at you.  
+  This is a huge bee that looks as much like a wasp as a bee.  She
+buzzes continually while glaring angrily at you.  
 ~
 192 0 -1000 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -24,8 +24,8 @@ giant bee worker~
 a three-foot long bee~
 A large, wiry bee buzzes by, ignoring you entirely.
 ~
-This is a huge bee that looks as much like a wasp as a bee.  She buzzes
-occasionally, while busily moving from one point to another.
+  This is a huge bee that looks as much like a wasp as a bee.  She
+buzzes occasionally, while busily moving from one point to another.
 ~
 192 0 -1000 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -42,7 +42,7 @@ giant queen bee~
 a mammoth bee with no wings or legs~
 A gigantic, disgustingly-deformed bee looks lazily at you.
 ~
-A huge, vaguely bee-like bee looks at you momentarily, then looks away.  
+  A huge, vaguely bee-like bee looks at you momentarily, then looks away.  
 ~
 66 0 -1000 A 5
 60 -20 -20 60d8+2507 6d8+33
@@ -59,7 +59,7 @@ hivemaster twisted insect~
 a twisted half-human, half-insect~
 A twisted half-human, half-insect ignores you.
 ~
-A huge, vaguely bee-like man looks at you momentarily, then looks away. 
+  A huge, vaguely bee-like man looks at you momentarily, then looks away. 
 He ignores you, and goes back to tending his hive, his enormous hive of
 giant bees.  Before you turn away, you notice that he shimmers, and tends
 to appear and disappear at random.
@@ -83,10 +83,10 @@ giant bee guard~
 giant bee guard~
 You see an enormous insect with wicked claws, standing stiffly at attention.
 ~
-This enormous bee has wicked claws and a bad attitude.  Her job is to
+  This enormous bee has wicked claws and a bad attitude.  Her job is to
 keep outsiders out of the hive.  She is very well-trained and
-intelligent.   You notice that she is covered with ashes, but appears
-completely unhurt.   By the way, YOU are an outsider!
+intelligent.  You notice that she is covered with ashes, but appears
+completely unhurt.  By the way, YOU are an outsider!
 ~
 64 0 -1000 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -134,10 +134,10 @@ L
 #ROOMS
 #12450
 The Entrance to the Hive~
-Before you lies the entrance to the hive of the giant bees.  These
+  Before you lies the entrance to the hive of the giant bees.  These
 enormous insects have made a huge home for themselves, a city built
-almost entirely of beeswax.  Bees come and go, not paying any attention
-to you at all.
+almost entirely of beeswax.  Bees come and go, not paying any
+attention to you at all.
 ~
 0 4 2
 D1
@@ -151,9 +151,9 @@ D3
 S
 #12451
 The Outer Ring~
-An enormous hallway extends in front and behind you.  You can also exit
-out of the hive, to your west.  A little bit of sunlight seeps in through
-the wax.
+  An enormous hallway extends in front and behind you.  You can also
+exit out of the hive, to your west.  A little bit of sunlight seeps in
+through the wax.
 ~
 0 0 0
 D3
@@ -171,7 +171,7 @@ D2
 S
 #12452
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -188,11 +188,11 @@ D2
 S
 #12453
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
-honey, and carrying trash out of the hive. The expression "busy as bees"
-definitely applies to this place.   A little bit of sunlight seeps in
-through the wax.
+honey, and carrying trash out of the hive. The expression "busy as
+bees" definitely applies to this place.  A little bit of sunlight
+seeps in through the wax.
 ~
 0 0 0
 D0
@@ -206,7 +206,7 @@ D2
 S
 #12454
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -223,7 +223,7 @@ D2
 S
 #12455
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -240,7 +240,7 @@ D2
 S
 #12456
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -257,7 +257,7 @@ D2
 S
 #12457
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -278,7 +278,7 @@ D3
 S
 #12458
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.  An exit to the south leads to the inner ring
@@ -300,7 +300,7 @@ D2
 S
 #12459
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -317,7 +317,7 @@ D3
 S
 #12460
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -334,7 +334,7 @@ D3
 S
 #12461
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -351,7 +351,7 @@ D3
 S
 #12462
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -368,7 +368,7 @@ D3
 S
 #12463
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -385,7 +385,7 @@ D3
 S
 #12464
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -402,7 +402,7 @@ D3
 S
 #12465
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -423,7 +423,7 @@ D1
 S
 #12466
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.  You can go deeper into the hive by heading
@@ -445,7 +445,7 @@ D3
 S
 #12467
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -462,7 +462,7 @@ D0
 S
 #12468
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -479,7 +479,7 @@ D0
 S
 #12469
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -496,7 +496,7 @@ D0
 S
 #12470
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -513,7 +513,7 @@ D0
 S
 #12471
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -530,7 +530,7 @@ D0
 S
 #12472
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -547,7 +547,7 @@ D0
 S
 #12473
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -564,7 +564,7 @@ D0
 S
 #12474
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -581,7 +581,7 @@ D0
 S
 #12475
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -602,7 +602,7 @@ D4
 S
 #12476
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.  The exit to the north takes you deeper into
@@ -624,7 +624,7 @@ D0
 S
 #12477
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -641,7 +641,7 @@ D1
 S
 #12478
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -658,7 +658,7 @@ D1
 S
 #12479
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -675,7 +675,7 @@ D1
 S
 #12480
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -692,7 +692,7 @@ D1
 S
 #12481
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -709,7 +709,7 @@ D1
 S
 #12482
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -730,7 +730,7 @@ D4
 S
 #12483
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.  An exit leads east, deeper into the hive.
@@ -751,7 +751,7 @@ D1
 S
 #12484
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -768,7 +768,7 @@ D2
 S
 #12485
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -785,7 +785,7 @@ D2
 S
 #12486
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -802,7 +802,7 @@ D2
 S
 #12487
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -819,7 +819,7 @@ D2
 S
 #12488
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -836,7 +836,7 @@ D2
 S
 #12489
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -853,7 +853,7 @@ D2
 S
 #12490
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.  An
@@ -875,7 +875,7 @@ D0
 S
 #12491
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -896,7 +896,7 @@ D2
 S
 #12492
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -913,7 +913,7 @@ D3
 S
 #12493
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -930,7 +930,7 @@ D3
 S
 #12494
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -947,7 +947,7 @@ D3
 S
 #12495
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -964,7 +964,7 @@ D3
 S
 #12496
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -981,7 +981,7 @@ D3
 S
 #12497
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -1002,7 +1002,7 @@ D2
 S
 #12498
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.  You
@@ -1024,7 +1024,7 @@ D1
 S
 #12499
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -1041,7 +1041,7 @@ D0
 S
 #12500
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -1058,7 +1058,7 @@ D0
 S
 #12501
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -1075,7 +1075,7 @@ D0
 S
 #12502
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -1092,7 +1092,7 @@ D0
 S
 #12503
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -1109,7 +1109,7 @@ D0
 S
 #12504
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -1126,7 +1126,7 @@ D0
 S
 #12505
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.  You
@@ -1148,7 +1148,7 @@ D2
 S
 #12506
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -1169,7 +1169,7 @@ D0
 S
 #12507
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -1186,7 +1186,7 @@ D1
 S
 #12508
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -1203,7 +1203,7 @@ D1
 S
 #12509
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -1220,7 +1220,7 @@ D1
 S
 #12510
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -1241,7 +1241,7 @@ D0
 S
 #12511
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.  An
@@ -1263,7 +1263,7 @@ D3
 S
 #12512
 The Inner Ring~
-An enormous hallway extends in front and behind you.  The sound of
+  An enormous hallway extends in front and behind you.  The sound of
 buzzing wings is growing louder.  Gigantic bees ignore you, and focus on
 their work, carrying pollen to be turned into honey, and carrying trash
 out of the hive.  A little bit of sunlight seeps in through the wax.
@@ -1280,7 +1280,7 @@ D2
 S
 #12513
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1303,7 +1303,7 @@ D2
 S
 #12514
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1322,7 +1322,7 @@ D2
 S
 #12515
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1345,7 +1345,7 @@ D1
 S
 #12516
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1364,7 +1364,7 @@ D2
 S
 #12517
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1387,7 +1387,7 @@ D0
 S
 #12518
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1406,7 +1406,7 @@ D3
 S
 #12519
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1425,7 +1425,7 @@ D3
 S
 #12520
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1448,7 +1448,7 @@ D2
 S
 #12521
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1467,7 +1467,7 @@ D3
 S
 #12522
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1486,7 +1486,7 @@ D3
 S
 #12523
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1509,7 +1509,7 @@ D0
 S
 #12524
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1528,7 +1528,7 @@ D0
 S
 #12525
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1551,7 +1551,7 @@ D3
 S
 #12526
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1570,7 +1570,7 @@ D0
 S
 #12527
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1589,7 +1589,7 @@ D0
 S
 #12528
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1612,7 +1612,7 @@ D2
 S
 #12529
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1631,7 +1631,7 @@ D1
 S
 #12530
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1650,7 +1650,7 @@ D1
 S
 #12531
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1673,7 +1673,7 @@ D0
 S
 #12532
 Deep Within the Hive~
-The sound of buzzing is almost too much to bear.  Gigantic bees move
+  The sound of buzzing is almost too much to bear.  Gigantic bees move
 rapidly, to and fro, ignoring you completely.  You can see bees removing
 the pollen from their legs, and carefully turning it into honey.  After
 removing the pollen, they leave, off to get yet another load for the
@@ -1692,7 +1692,7 @@ D1
 S
 #12533
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -1709,7 +1709,7 @@ D3
 S
 #12534
 The Outer Ring~
-An enormous hallway extends in front and behind you.  Gigantic bees
+  An enormous hallway extends in front and behind you.  Gigantic bees
 ignore you, and focus on their work, carrying pollen to be turned into
 honey, and carrying trash out of the hive.  A little bit of sunlight
 seeps in through the wax.
@@ -1726,7 +1726,7 @@ D3
 S
 #12535
 The North Center Chamber~
-This is a gigantic hexagonal room, entirely encased in beeswax walls. 
+  This is a gigantic hexagonal room, entirely encased in beeswax walls. 
 You occasionally see a giant bee carry an egg, and put it into a small
 hexagonal hole in the wall.  A disgusting, deformed bee with stubby wings
 and legs looks you over.  
@@ -1743,7 +1743,7 @@ D2
 S
 #12536
 The South Center Chamber~
-This is a gigantic hexagonal room, entirely encased in beeswax walls. 
+  This is a gigantic hexagonal room, entirely encased in beeswax walls. 
 You occasionally see a giant bee carry an egg, and put it into a small
 hexagonal hole in the wall.  A disgusting, deformed bee with stubby wings
 and legs looks you over.  
@@ -1760,7 +1760,7 @@ D2
 S
 #12537
 The Hivemaster~
-This is a forboding chamber, dark and dank.  A few shafts of light seep
+  This is a forboding chamber, dark and dank.  A few shafts of light seep
 in from outside, however.  You can hear an odd, buzzing laughter,
 something not quite human, yet not completely beastly.  An oppressive
 atmosphere weighs down upon you, squashing your soul like a helpless bug.
@@ -1785,7 +1785,7 @@ D1
 S
 #12538
 The West Center Chamber~
-This is a gigantic hexagonal room, entirely encased in beeswax walls. 
+  This is a gigantic hexagonal room, entirely encased in beeswax walls. 
 You occasionally see a giant bee carry an egg, and put it into a small
 hexagonal hole in the wall.  A disgusting, deformed bee with stubby wings
 and legs looks you over.  
@@ -1802,7 +1802,7 @@ D1
 S
 #12539
 The East Center Chamber~
-This is a gigantic hexagonal room, entirely encased in beeswax walls. 
+  This is a gigantic hexagonal room, entirely encased in beeswax walls. 
 You occasionally see a giant bee carry an egg, and put it into a small
 hexagonal hole in the wall.  A disgusting, deformed bee with stubby wings
 and legs looks you over.  
@@ -1819,7 +1819,7 @@ D1
 S
 #12540
 On Top of the Hive~
-You are standing on top of an enormous hive, made of wood and beeswax. 
+  You are standing on top of an enormous hive, made of wood and beeswax. 
 It appears rather old, and various small plants are growing on top of it. 
 You can hear the buzzing of bees, and occasionally see a bee land and
 head toward the entrance.
@@ -1836,7 +1836,7 @@ D1
 S
 #12541
 On Top of the Hive~
-You are standing on top of an enormous hive, made of wood and beeswax. 
+  You are standing on top of an enormous hive, made of wood and beeswax. 
 It appears rather old, and various small plants are growing on top of it. 
 You can hear the buzzing of bees, and occasionally see a bee land and
 head toward the entrance.  The uneven surface has many slick walls too
@@ -1854,7 +1854,7 @@ D1
 S
 #12542
 On Top of the Hive~
-You are standing on top of an enormous hive, made of wood and beeswax. 
+  You are standing on top of an enormous hive, made of wood and beeswax. 
 It appears rather old, and various small plants are growing on top of it. 
 You can hear the buzzing of bees, and occasionally see a bee land and
 head toward the entrance.
@@ -1871,7 +1871,7 @@ D1
 S
 #12543
 On Top of the Hive~
-You are standing on top of an enormous hive, made of wood and beeswax. 
+  You are standing on top of an enormous hive, made of wood and beeswax. 
 It appears rather old, and various small plants are growing on top of it. 
 You can hear the buzzing of bees, and occasionally see a bee land and
 head toward the entrance.
@@ -1888,7 +1888,7 @@ D1
 S
 #12544
 On Top of the Hive~
-You are standing on top of an enormous hive, made of wood and beeswax. 
+  You are standing on top of an enormous hive, made of wood and beeswax. 
 It appears rather old, and various small plants are growing on top of it. 
 You can hear the buzzing of bees, and occasionally see a bee land and
 head toward the entrance.
@@ -1905,7 +1905,7 @@ D1
 S
 #12545
 On Top of the Hive~
-You are standing on top of an enormous hive, made of wood and beeswax. 
+  You are standing on top of an enormous hive, made of wood and beeswax. 
 It appears rather old, and various small plants are growing on top of it. 
 You can hear the buzzing of bees, and occasionally see a bee land and
 head toward the entrance.
@@ -1921,8 +1921,8 @@ D1
 0 0 12544
 S
 #12546
-Upper entrance to the hive~
-You are standing on top of an enormous hive, made of wood and beeswax. 
+Upper Entrance to the hive~
+  You are standing on top of an enormous hive, made of wood and beeswax. 
 It appears rather old, and various small plants are growing on top of it. 
 You can hear the buzzing of bees.  You can look down and see bees busily
 heading about their tasks.
@@ -1939,7 +1939,7 @@ D5
 S
 #12547
 On Top of the Hive~
-You are standing on top of an enormous hive, made of wood and beeswax. 
+  You are standing on top of an enormous hive, made of wood and beeswax. 
 It appears rather old, and various small plants are growing on top of it. 
 You can hear the buzzing of bees, and occasionally see a bee land and
 head toward the entrance.
@@ -1955,8 +1955,8 @@ D1
 0 0 12548
 S
 #12548
-An entrance down into the hive~
-You are standing on top of an enormous hive, made of wood and beeswax. 
+An Entrance Down into the Hive~
+  You are standing on top of an enormous hive, made of wood and beeswax. 
 It appears rather old, and various small plants are growing on top of it. 
 You can hear the buzzing of bees.  You can look down and see bees busily
 heading about their tasks.
@@ -1973,7 +1973,7 @@ D5
 S
 #12549
 Worker's Station~
-You notice worker bees stop off in this waxy hexagonal room often, and
+  You notice worker bees stop off in this waxy hexagonal room often, and
 check in with an overseer.  Sometimes the workers seem to come from
 nowhere, but these worker bees always seem to know what to do, and don't
 waste any time doing it.
@@ -1986,7 +1986,7 @@ D3
 S
 #12550
 Drone's Station~
-You notice drones stop off in this waxy hexagonal room often.  You can't
+  You notice drones stop off in this waxy hexagonal room often.  You can't
 see what's really going on or understand any of their buzzing, but this
 room seems to be important for something.
 ~

@@ -1533,7 +1533,7 @@ Guard Barracks~
   You have just entered the barracks of the deep gnome guards.  Many
 bunks line the walls, and along with each is a small chest.  A large
 firepit is in the center of the room and a few stone chairs are strewn
-about.  Strange, there are not many guards here.  To the south is a small
+about.  Strange, there are not many guards here.  To the north is a small
 stone door. 
 ~
 80 8 0
@@ -1552,7 +1552,7 @@ Guard Barracks~
   You have just entered the barracks of the deep gnome guards.  Many
 bunks line the walls, and along with each is a small chest.  A large
 firepit is in the center of the room and a few stone chairs are strewn
-about.  Strange, there are not many guards here.  To the north is a small
+about.  Strange, there are not many guards here.  To the south is a small
 stone door. 
 ~
 80 8 0
@@ -2489,7 +2489,7 @@ mushroom forest
 S
 #4642
 Mushroom Forest~
-  Walking in to this patch of mushrooms, you can see how brilliant
+  Walking into this patch of mushrooms, you can see how brilliant
 the colors are compared with the dark shadows that surround you.  Then
 you realize they aren't shadows, but drow warriors coming in for the
 kill!  They make no noise as they move through the mushroom forest. 
@@ -2529,7 +2529,7 @@ S
 Enchanted Red Mushrooms~
   This part of the forest is huge.  Surrounding you are large, bright red
 mushrooms.  These are the largest ones you have seen yet, some stand up
-to fourteen feet tall.  One mushroom in particular stands out, a eighteen
+to fourteen feet tall.  One mushroom in particular stands out, an eighteen
 foot tall, fluorescent red monster.  On either side of you the mushrooms
 begin to move.  
 ~

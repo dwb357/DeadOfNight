@@ -61,7 +61,7 @@ giant male eagle~
 A giant male eagle~
 A huge, nine-foot eagle looks down at you and glares.
 ~
-A massive nine-goot eagle glares at you hungrily.  This gigantic
+A massive nine-foot eagle glares at you hungrily.  This gigantic
 carnivore has claws the size of large daggers, and a beak that is as long
 as your arm.  Its feathers form a massive, thick coat of mail that looks
 like it could turn any sword blade.
@@ -137,7 +137,7 @@ S
 #12302
 A Narrow, Twisting Mountain Path~
   This narrow, twisted path continues to wind its way up the mountain as
-far as you can see, until it disappears into the mist. More twisted,
+far as you can see, until it disappears into the mist.  More twisted,
 wind-battered trees sprout right out of the rocks.  They seem to wonder
 why on earth anything would ever come here of its own free will.
 ~
@@ -171,7 +171,7 @@ S
 #12304
 The Mist~
   You have just entered a cold, dark fog.  You can only see about five
-feet in front of you, making it very difficult to travel.   
+feet in front of you, making it very difficult to travel.
 ~
 0 1 5
 D4
@@ -185,10 +185,10 @@ D5
 S
 #12305
 The Mist~
-  You stumble blindly about in the fog.   You can still only see about
-five feet in front of you, making it very difficult to travel.   It's
+  You stumble blindly about in the fog.  You can still only see about
+five feet in front of you, making it very difficult to travel.  It's
 cold and wet and dark.  Too bad you aren't home asleep in your warm bed
-with a nice stout supper in your stomach.  
+with a nice stout supper in your stomach.
 ~
 0 1 5
 D4
@@ -205,8 +205,8 @@ A Large Rocky Outcrop~
   You stumble out of the fog to find a large outcrop of massive,
 heavily-weathered, greyish granite rock.  You can see several huge piles
 of dead trees that must have been blown from somewhere by the perpetual,
-freezing-cold wind.   To the north and west stand some of these huge
-piles of dead trees.  
+freezing-cold wind.  To the north and west stand some of these huge
+piles of dead trees.
 ~
 0 0 5
 D5
@@ -353,7 +353,7 @@ S
 #12315
 Inside the Eagles' Nest~
   Inside the nest, you discover that this is apparently the home of a
-large number of very big baby eagles! The shell remains alone indicate
+large number of very big baby eagles!  The shell remains alone indicate
 that the babies are a good 5 feet tall at least.  Wonder what babies of
 that size would possibly eat?  You may stick around to find out if you'd
 like... 
@@ -369,7 +369,7 @@ D0
 0 0 12316
 S
 #12316
-Inside the  Eagles' Nest~
+Inside the Eagles' Nest~
   Faced with the ominous prospect of possibly encountering the little
 brutes or their mother, you are presented with only a few options.  You
 may jump off the edge of the outcrop to the north and plummet to your
@@ -661,7 +661,7 @@ S
 #12333
 Near the Nest~
   The nest is directly to the north.  You can just catch a glimpse of a
-beautiful, huge white eagle as it flies back to this nest.  
+beautiful, huge white eagle as it flies back to this nest.
 ~
 0 0 5
 D2
@@ -694,7 +694,7 @@ Inside a Huge, Frost-Covered Nest~
   This nest is huge, and partly protects you from the wind, even though
 it's not covered.  However, it feels colder inside the nest, even though
 there is no wind.  Horrid, mind-numbing, bone-chilling shrieks come from
-the north.  
+the north.
 ~
 0 0 5
 D2
@@ -710,7 +710,7 @@ S
 Deep Inside a Huge, Frost-Covered Nest~
   Horrid, mind-numbing, bone-chilling shrieks come from the north. 
 Unless you are feeling incredibly brave, it would probably be a good idea
-to turn around now.  
+to turn around now.
 ~
 0 0 5
 D2
@@ -724,7 +724,7 @@ D0
 S
 #12337
 Deep Inside a Huge, Frost-Covered Nest~
-  Horrid, mind-numbing, bone-chilling shrieks continue to assult your
+  Horrid, mind-numbing, bone-chilling shrieks continue to assault your
 ears.  Even if you turned around and fled now, you would still have tales
 to tell at the pub.
 ~
@@ -788,7 +788,7 @@ S
 A Huge Nest~
   You are moving deeper and deeper into the nest.  The loud cries of the
 giant eagles fill the air.  The air is clearer up this high, and very
-cold and fresh.  
+cold and fresh.
 ~
 0 0 0
 D1
@@ -804,7 +804,7 @@ S
 A Huge Nest~
   You are moving deeper and deeper into the nest.  The loud cries of the
 giant eagles fill the air.  The air is clearer up this high, and very
-cold and fresh.  
+cold and fresh.
 ~
 0 0 0
 D0
@@ -820,7 +820,7 @@ S
 A Huge Nest~
   You are moving deeper and deeper into the nest.  The loud cries of the
 giant eagles fill the air.  The air is clearer up this high, and very
-cold and fresh.  
+cold and fresh.
 ~
 0 0 0
 D0
@@ -836,7 +836,7 @@ S
 A Huge Nest~
   You are moving deeper and deeper into the nest.  The loud cries of the
 giant eagles fill the air.  The air is clearer up this high, and very
-cold and fresh.  
+cold and fresh.
 ~
 0 0 0
 D3
@@ -852,7 +852,7 @@ S
 A Huge Nest~
   You are moving deeper and deeper into the nest.  The loud cries of the
 giant eagles fill the air.  The air is clearer up this high, and very
-cold and fresh.  
+cold and fresh.
 ~
 0 0 0
 D3
@@ -868,7 +868,7 @@ S
 A Huge Nest~
   You are moving deeper and deeper into the nest.  The loud cries of the
 giant eagles fill the air.  The air is clearer up this high, and very
-cold and fresh.  
+cold and fresh.
 ~
 0 0 0
 D3
@@ -884,7 +884,7 @@ S
 A Huge Nest~
   You are moving deeper and deeper into the nest.  The loud cries of the
 giant eagles fill the air.  The air is clearer up this high, and very
-cold and fresh.  
+cold and fresh.
 ~
 0 0 0
 D3
@@ -900,7 +900,7 @@ S
 A Huge Nest~
   You are moving deeper and deeper into the nest.  The loud cries of the
 giant eagles fill the air.  The air is clearer up this high, and very
-cold and fresh.  
+cold and fresh.
 ~
 0 0 0
 D3

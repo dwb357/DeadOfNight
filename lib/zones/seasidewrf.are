@@ -133,7 +133,7 @@ captain~
 the captain~
 A sailing man stands here.
 ~
-His clothing marks him of greater rank and wealth than the adverage
+His clothing marks him of greater rank and wealth than the average
 sailor.
 ~
 66 0 0 A 4
@@ -359,7 +359,7 @@ S
 #12105
 Wharves~
   The scent of chemicals begin to make themselves known over the stench
-of fish, fresh and otherwise.  If you really take a good wiff (not
+of fish, fresh and otherwise.  If you really take a good whiff (not
 advised) you may just catch a hint of the nearby slaughterhouse as well. 
 The road beneath your feet shows a goodly amount of emergency repair as
 the city inhabitants make an attempt to keep the sea at bay (or in it). 
@@ -454,7 +454,7 @@ Small Boat~
   You stand upon a small boat, the swaying as gentle as a cradle.  The
 fishing net of this small boat is carefully folded and covered against
 damage.  Looking around, you see that this boat has sustained some damage
-recently; splintered, slightly rotten wood, makes it debateable about
+recently; splintered, slightly rotten wood, makes it debatable about
 when the boat will again be in the open sea.
 ~
 0 524288 1
@@ -581,11 +581,10 @@ hold~
 0 0 12115
 E
 bales bale~
-These bales are tied with twine.
-Considering the contents of the
-bale it is debateable about which
-is more valuable, the contents, or
-the twine.~
+  These bales are tied with twine.  Considering the contents of the
+bale it is debateable about which is more valuable, the contents, or
+the twine.
+~
 S
 #12115
 Hold~
@@ -739,7 +738,7 @@ Raft Village~
   This floating village appears to be very primitive, they might have
 come here to trade the fish oil, dried fish, tanned shark skins, worked
 shark's teeth, and other fishy goods for metal products or other goods.
-Everywhere you look there is bits of fish drying in the sun.  The village
+Everywhere you look there are bits of fish drying in the sun.  The village
 extends to the north, south, and west.
 ~
 0 524292 1
@@ -850,7 +849,7 @@ S
 Raft Village~
   Walking on the north western edge of the large raft, you can clearly
 see that it is composed mainly of driftwood and bits of broken ships. 
-The lines that hold the pieces together is of an odd greyish green color.
+The lines that hold the pieces together are of an odd greyish green color.
 ~
 0 524288 1
 D1
@@ -918,7 +917,7 @@ S
 #12129
 Raft Village~
   This portion of the raft has been modified somewhat to allow for
-cooking and heating of water.  You see  large flat pieces of metal on the
+cooking and heating of water.  You see large flat pieces of metal on the
 floor of the raft.  On top of these sheets of metal coals are heaped up
 and iron pots are strung.  Yummy, smells like fish... again.
 ~
@@ -981,7 +980,7 @@ Raft Village~
 of fish is much worse here.  To the south you can see a large boat that
 may be the source of the odor.  You see some odd spools with a fine
 greyish green line wound upon them.  Looking about you can see the poles
-that might strech the substance that makes the line.
+that might stretch the substance that makes the line.
 ~
 0 524288 1
 D3
@@ -1097,7 +1096,7 @@ of cloth ranging from wool and cotton to the finest silk.~
 S
 #12137
 Storeroom~
-  This storeroom is appearantly for the goods that may be here for longer
+  This storeroom is apparantly for the goods that may be here for longer
 storage.  Looking around you see worked metal and wooden goods, items
 that will not spoil.  The storeroom continues to the east.
 ~
@@ -1126,7 +1125,7 @@ storeroom~
 S
 #12139
 Basement~
-  You see one large object stored here, a huge box.  The box appearantly
+  You see one large object stored here, a huge box.  The box apparantly
 held some sort of very large animal.  The bits of box you can still
 recognize look rather cage-like, thick iron reinforcing the wooden
 structure.  Something has broken out of the cage in much the way of a

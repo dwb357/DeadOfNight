@@ -24,8 +24,8 @@ eric~
 eric the cleric~
 A small man sits here, praying.
 ~
-This man looks like he has seen many things.Time has taken it's toll on
-him, and many creases in his forehead, and walks on a small cane for
+This man looks like he has seen many things.  Time has taken its toll on
+him.  He has creases in his forehead, and walks on a small cane for
 balance.
 ~
 2 33816724 1000 A 4
@@ -88,8 +88,8 @@ kelt bodyguard~
 the kelt bodyguard~
 A rather large man stands here, guarding the door.
 ~
-As you look at him, he seems a rather burly man. He looks at you sternly,
-and you get the idea your not supposed to be here.
+As you look at him, he seems a rather burly man.  He looks at you sternly,
+and you get the idea you're not supposed to be here.
 ~
 32770 4 -1000 A 6
 72 -20 -20 72d8+3643 8d8+36
@@ -167,7 +167,7 @@ F
 #12233
 dire wolf~
 the dire wolf~
-A huge wolf stands here, blood dripping off it's fangs
+A huge wolf stands here, blood dripping off its fangs
 ~
 A wolf of immense size, and it's jaws gaping open, waiting for you to
 move.
@@ -219,7 +219,7 @@ L
 #12225
 Dense Forest~
   The forest closes into a small path, on each side tree branches hanging
-ominously above you. You hear birds chirping above, and things rustling
+ominously above you.  You hear birds chirping above, and things rustling
 in the bushes at your feet.  An aura of evil surrounds you, as if urging
 you to retreat while still able!
 ~
@@ -272,7 +272,7 @@ S
 #12228
 The Forest Lightens~
   As you finally creep your way past the grove, you resume on the trail,
-but something seems different. The trees are thinning out, and there is
+but something seems different.  The trees are thinning out, and there is
 no sight nor sound of any animal life.  The place has an awful smoky
 smell to it, as if something has been burning nearby. 
 ~
@@ -288,8 +288,8 @@ D0
 S
 #12229
 The forest clears~
-  As you finally clear the forest, you spot a field; well, the remains of
-a field. This place has been burnt many times, or so it looks like.  Many
+  As you finally clear the forest, you spot a field;  well, the remains of
+a field.  This place has been burnt many times, or so it looks like.  Many
 old bones lie here in piles, but they do not appear to be human remains. 
 Still, though, it is curious what has been burned and why.  
 ~
@@ -306,9 +306,9 @@ S
 #12230
 A Small Clearing~
   As some of the burnt field gives way, you find yourself in a small
-clearing. It's been cleaned, and looks completely spotless. A small fire
-burns here, and it is very comforting. You can either decide to stop
-here, and rest and forget your troubles for a while, or proceed. A small
+clearing.  It's been cleaned, and looks completely spotless.  A small fire
+burns here, and it is very comforting.  You can either decide to stop
+here, and rest and forget your troubles for a while, or proceed.  A small
 place to rest from the rain stands up here, and on one of the poles has a
 small note attached to it.
 ~
@@ -328,15 +328,17 @@ D0
 E
 note~
 It reads:
-Come and rest here for a time, you will need it. Beyond this clearing is the city of the Kelts.
-All those that are brave of heart and an experienced adventurer can enter. All those that
-don't fill these requirements, do not enter unless you have a deathwish.~
+  Come and rest here for a time, you will need it. Beyond this
+clearing is the city of the Kelts.  All those that are brave of heart
+and an experienced adventurer can enter. All those that  don't fill
+these requirements, do not enter unless you have a deathwish.
+~
 S
 #12231
 End to the Field~
   As you leave the small clearing, the field and that around it has
-worsened. All around you, black charred things lie, slowly turning to
-dust. Even the ground seems to have been charred from an intense fire.
+worsened.  All around you, black charred things lie, slowly turning to
+dust.  Even the ground seems to have been charred from an intense fire.
 Your nose picks up a smell from here, and your stomach is not happy with
 the fowl odor that touches it.  A lone sign stands here, not even
 charred.
@@ -359,7 +361,7 @@ A Small Hut~
   As you come out of a large patch of wheat that seemed to escape the
 ravage, you spot a small hut.  As you approach the door, it opens
 suddenly of its own accord.  Inside, you see all sorts of potions and
-spell scrolls. All is eerily silent, save a very low sound of chanting
+spell scrolls.  All is eerily silent, save a very low sound of chanting
 mantras.  Nearby, is it?  Or from miles away?  From a lone prayer or a
 chorus?  The sound is whisked away as gently as it came.
 ~
@@ -372,8 +374,8 @@ S
 #12233
 Entrance to the Kelt Village~
   As you enter the village, a pile of skulls adorns the sign that has
-written upon it, 'Kelt Village'. You look around and see that many things
-are made of decaying skins. The stench is stifling, and makes your
+written upon it, 'Kelt Village'.  You look around and see that many things
+are made of decaying skins.  The stench is stifling, and makes your
 stomach want to relieve itself of its last meal!
 ~
 0 0 2
@@ -390,7 +392,7 @@ S
 Kelt Intersection~
   As you approach, you see many women folk walking around, but something
 isn't right.  Some wield weapons, and others just look at you as if they
-are contemplating what you'd taste like. The hut to the left seems oddly
+are contemplating what you'd taste like.  The hut to the left seems oddly
 dark and uninviting.
 ~
 0 0 2
@@ -474,8 +476,8 @@ D5
 10 0 12239
 S
 #12239
-Secret Chamber of Leader's~
-  As you clear a pile of furs away, you spot a opening!  Descending down,
+Leader's Secret Chamber~
+  As you clear a pile of furs away, you spot an opening!  Descending down,
 you see a few pieces of ladies' clothing scattered about.  Not much to
 speak of, and even if worn they would barely cover the essentials.  An
 enticing drift of fine perfume whiffs by your nose, and beckons you to
