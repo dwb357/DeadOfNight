@@ -42,7 +42,7 @@ the building.  There is a door to the east.
 D1
 ~
 door~
-1 9533 6953
+1 1482 6953
 D2
 The hallway continues to the south.
 ~
@@ -64,7 +64,7 @@ that is surrounded by wooden chairs.
 D3
 ~
 door~
-1 9533 6952
+1 1482 6952
 S
 #6954
 Hallway~
@@ -128,7 +128,7 @@ carved into the stone of the wall.  Above it is a statue of Shalpa,
 the Patron god of all thieves.
 ~
 statue~
-37 9534 6979
+37 6981 6979
 S
 #6957
 Cafeteria~
@@ -395,7 +395,7 @@ movement. There is an iron door to the north.
 D0
 ~
 door~
-5 9533 6975
+5 1482 6975
 D1
 ~
 ~
@@ -448,7 +448,7 @@ Whoever works in here is all business.
 D2
 ~
 door~
-5 9533 6972
+5 1482 6972
 S
 #6976
 Top of the stairs~
@@ -580,7 +580,7 @@ The hall continues south.
 D3
 ~
 door~
-5 9533 6982
+5 1482 6982
 S
 #6984
 Den of Thieves~
@@ -756,7 +756,7 @@ D0
 You see some kind of a den through a portcullis.
 ~
 portcullis~
-1 9533 6997
+1 1482 6997
 D2
 You see some large, dark objects.
 ~
@@ -790,7 +790,7 @@ D2
 You see an odd looking door.
 ~
 door~
-1 9533 6993
+1 1482 6993
 D3
 ~
 ~
@@ -813,7 +813,7 @@ D2
 Gee, looks kinda like a portcullis!
 ~
 portcullis~
-1 9533 6994
+1 1482 6994
 D3
 ~
 ~

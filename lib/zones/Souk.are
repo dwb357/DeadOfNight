@@ -1848,39 +1848,6 @@ D2
 ~
 0 -1 6852
 S
-#6855
-Eastern Pier~
-  You are walking along the eastern part of the pier.  Seagull's fly
-overhead in hopes of a few crumbs.  You see a ship boarding to your
-south, it is a ship leading the trade across the sea. 
-~
-41 524288 0
-D1
-~
-~
-0 -1 6856
-D2
-~
-~
-0 -1 6857
-D3
-~
-~
-0 -1 8664
-S
-#6856
-End of Pier~
-  You are at the end of a very long pier, ships of all sizes are
-docked here.  People await to board them for adventure on the high
-sea's. You see people fishing off the pier but you smirk at the
-quality of the fish from the Dark River. 
-~
-41 524292 0
-D3
-~
-~
-0 -1 6855
-S
 #6857
 Ship to Malacca~
   This is the ship to Malacca.  The captain welcomes you aboard and
