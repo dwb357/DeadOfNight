@@ -436,7 +436,7 @@ non-peaceful area.  Don't stay away too long, or you may be pulled into
 the void.
 </helpdesc>
 </helpentry>
-<helpentry>
+<helpentry mintrust="1">
 <keyword>ROOMTELEPORT</keyword>
 <syntax>edit tele &lt;time> &lt;room> &lt;FLAGS> [&lt;countdown>]</syntax>
 <helpdesc>
@@ -586,7 +586,7 @@ class if provided with a class abbreviation as an argument.
 <seealso>RULES</seealso>
 <seealso>PRACTICE</seealso>
 </helpentry>
-<helpentry>
+<helpentry mintrust="1">
 <keyword>ROOM</keyword>
 <keyword>SECTOR</keyword>
 <syntax>edit fs &lt;roomflags> &lt;ROOMSECTOR></syntax>
@@ -2559,7 +2559,7 @@ set then the rest of the flags are meaningless.
 </helpdesc>
 <seealso>EDIT</seealso>
 </helpentry>
-<helpentry>
+<helpentry mintrust="1">
 <keyword>ROOMFLAGS</keyword>
 <syntax>edit fs (ROOMFLAGS) (SECTORFLAGS)</syntax>
 <helpdesc>
