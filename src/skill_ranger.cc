@@ -2,8 +2,6 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/09/25 03:41:25 $
-*  $Revision: 1.61 $
 */
 #include "config.h"
 
@@ -40,7 +38,7 @@
 
 /*** ranger skills ***/ 
  
-void do_hunt (struct char_data *ch, char *argument, int command)
+void do_hunt (COMMAND_ARGS)
 {
   char name[MAX_INPUT_LENGTH];
   int dist;
@@ -130,7 +128,7 @@ void do_hunt (struct char_data *ch, char *argument, int command)
   }
 }
  
-void do_thrust (struct char_data *ch, char *argument, int command)
+void do_thrust (COMMAND_ARGS)
 {
     struct char_data *target;
     int dam,w_type;
@@ -177,7 +175,7 @@ void do_thrust (struct char_data *ch, char *argument, int command)
     }
 }
  
-void do_ration(struct char_data *ch, char *argument, int cmd)
+void do_ration(COMMAND_ARGS)
 {
   char arg1[MAX_INPUT_LENGTH];
   char arg2[MAX_INPUT_LENGTH];
@@ -220,15 +218,12 @@ void do_ration(struct char_data *ch, char *argument, int cmd)
 	return;
     }
     
-    sprintf(buffer,"Ration%s",OBJ_SHORT(corpse)+10);
-    ss_free(food->short_description);
-    food->short_description=ss_make(buffer);
-    ss_free(food->action_description);
-    food->action_description=ss_make(buffer);
-    sprintf(arg2,"A %s is lying on the ground.",buffer);
-    ss_free(food->description);
-    food->description=ss_make(arg2);
-    corpse->weight=corpse->weight-50;
+    snprintf(buffer,sizeof(buffer),"Ration%s",OBJ_SHORT(corpse)+10);
+    food->short_description = buffer;
+    food->action_description = buffer;
+    snprintf(arg2,sizeof(arg2),"A %s is lying on the ground.",buffer);
+    food->description = arg2;
+    corpse->weight = corpse->weight-50;
     i=number(1,12);
     if(i==6)
       food->value[3]=1;
@@ -239,7 +234,7 @@ void do_ration(struct char_data *ch, char *argument, int cmd)
   WAIT_STATE(ch,PULSE_VIOLENCE);
 }  
  
-void do_fire(struct char_data *ch, char *argument, int cmd)
+void do_fire(COMMAND_ARGS)
 {
   struct obj_data *weapon, *missile;
   char arg[MAX_INPUT_LENGTH];
@@ -415,7 +410,7 @@ void stun_opponent(struct char_data* ch,
     af->requeue();
 }
 
-void do_camouflage(struct char_data *ch, char *argument, int cmd)
+void do_camouflage(COMMAND_ARGS)
 {
   
   int hmod, gmod;
@@ -468,7 +463,7 @@ void do_camouflage(struct char_data *ch, char *argument, int cmd)
   WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
-void do_stun(struct char_data *ch, char *argument, int command)
+void do_stun(COMMAND_ARGS)
 {
     struct char_data *target;
     int x;
@@ -595,7 +590,7 @@ void do_stun(struct char_data *ch, char *argument, int command)
     }
 }  
 
-void do_animal_friendship(struct char_data *ch, char *argument,int command)
+void do_animal_friendship(COMMAND_ARGS)
 {
   struct char_data *target;
 
@@ -674,7 +669,7 @@ void do_animal_friendship(struct char_data *ch, char *argument,int command)
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
 
-void do_track(struct char_data *ch, char *argument, int cmd)
+void do_track(COMMAND_ARGS)
 {
     char name[MAX_INPUT_LENGTH];
     int dist;
@@ -887,7 +882,7 @@ public:
 	}
 	else
 	{
-	    LearnFromMistake(ch, SKILL_FLETCHERY, 1);
+	    LearnFromMistake(ch, SKILL_FLETCHERY, false);
 	}
     }
 };
@@ -996,7 +991,7 @@ public:
 	    obj_to_char(obj, ch);
 	}
 	else
-	    LearnFromMistake(ch, SKILL_BOWYERY, 1);
+	    LearnFromMistake(ch, SKILL_BOWYERY, false);
     }
 };
 
