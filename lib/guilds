@@ -41,7 +41,7 @@ end
 create CGuild
 	number 10
 	name	"Haven"
-	master	"Vampirella"
+	master	"DarkKnight"
 	sponsor	"Onigami"
 	max	7
 	enlist	4
