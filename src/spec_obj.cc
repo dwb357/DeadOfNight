@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1996/12/06 08:06:35 $
-*  $Revision: 1.17 $
+*  $Date: 1997/03/26 22:13:00 $
+*  $Revision: 1.18 $
 */
 #include "config.h"
 
@@ -599,7 +599,7 @@ int book(struct obj_data* obj, struct char_data *ch,
 	const char*		arg = one_argument((const char*) args, name);
 
 	if(cmd == 63 &&		// "read"
-	   (target = get_obj_in_list_vis(ch, name, ch->carrying)) &&
+	   (target = get_obj_vis_accessible(ch, name)) &&
 	   (target == obj)) {
 	    ((book_data*) sp->extra)->read(ch, name, arg);
 	    return TRUE;
