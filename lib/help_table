@@ -4720,14 +4720,15 @@ See also: RESISTANCES
 Class:  mage
 Level:  20
 Mana:   10+10/hr
-Syntax: cas 'stone f' <target>
+Syntax: cas 'stone f'
 
   The mage is able to magically transform bare hands into lethal fists
 of stone, capable of causing great wounds. The strength of the spell
 is proportional to the level of the mage casting it and the level of
 what it is being cast upon as well as the level of the monster that it
 is being cast upon. The damage of lower level monsters is modified
-less by this spell then that of higher level monsters.
+less by this spell then that of higher level monsters.  This spell only
+works on the caster.
 
 *note* this spell only affects the barehand attacks of monsters and has
        no effect on other attack forms.
