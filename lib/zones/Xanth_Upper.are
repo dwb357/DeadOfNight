@@ -611,6 +611,8 @@ D3
 ~
 ~
 0 -1 6435
+P
+password -reclose=10 -class=32 -gain north
 S
 #6436
 A Swirling Chaotic Plane~

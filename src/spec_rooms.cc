@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/05/06 03:44:34 $
-*  $Revision: 1.70 $
+*  $Date: 2002/05/06 04:01:32 $
+*  $Revision: 1.71 $
 */
 #include "config.h"
 
@@ -703,8 +703,10 @@ private:
     int		mReclose;
     int		mTarget;
     int		mClass;
+    int		mRace;
     room_data*	mRoom;
     bool	mExit;
+    bool	mGain;
     bool	mHide;		// hide if invisible arg to act
 
     static base_special_procedure::option_list	mOptions[];
@@ -722,9 +724,11 @@ public:
     virtual bool Enter(room_data* targ, char_data* ch,
                      int cmd, const void* arg,
                      SpecialProc* sp) {
-        if (mClass==0)
+        if (mClass==0&&mRace==-1)
             return false;
-        if ((GET_CLASS(ch)&mClass)==0)
+        if (((GET_CLASS(ch)&mClass)==0)&&(GET_RACE(ch)!=mRace))
+            return false;
+        if(gaincheck(ch))
             return false;
         // do it!
         action(ch);
@@ -740,6 +744,8 @@ public:
 
         // check if this is an arbitrary command
         if(mCmdNo != -1 || mCommand == NULL)
+            return false;
+        if(gaincheck(ch))
             return false;
 
         // get the command itself
@@ -769,6 +775,8 @@ public:
         const char* argument = (const char*) arg;
 
         if(mCmdNo == -1 || cmd != mCmdNo)
+            return false;
+        if(gaincheck(ch))
             return false;
 
         while(isspace(*argument))
@@ -836,7 +844,7 @@ public:
 protected:
     void usage(room_data* rp) {
         print_log("password(%d): usage "
-                  "\"password [-reclose <time>] [-class <classno>] [-hide] [-cmdNo <cmdno>] <room>|<dir> <password>\"",
+                  "\"password [-reclose=<time>] [-class=<classno>] [-race=<raceno>] [-gain] [-hide] [-cmdNo <cmdno>] <room>|<dir> [<password>]\"",
                   rp->number);
     }
 
@@ -847,11 +855,25 @@ protected:
     void error(room_data* rp, const char* error, int mesg) {
         print_log("password(%d): %s: %d", rp->number, error, mesg);
     }
+    
+    bool gaincheck(char_data* ch) {
+        if (!mGain)
+            return false;
+        for(int i = 0 ; i <= MAX_LEVEL_IND ; ++i) {
+            int level = GET_LEVEL(ch, i) + 1;
+            if(level > 1 && (GET_EXP(ch) >= EXP_TO_LEVEL(ch, level))) 
+               return false;
+        }
+        return true;
+
+    }
 };
 
 base_special_procedure::option_list	password_room::mOptions[] = {
             BSP_OPTION("-reclose", opt_int, password_room::mReclose, 0),
             BSP_OPTION("-class", opt_int, password_room::mClass, 0),
+            BSP_OPTION("-race", opt_int, password_room::mRace, -1),
+            BSP_OPTION("-gain", opt_bool, password_room::mGain, false),
             BSP_OPTION("-hide", opt_bool, password_room::mHide, false),
             { NULL }
         };
@@ -861,10 +883,12 @@ password_room::password_room(room_data* rp, const char*& options)
     mKeyword = 0;
     mMessage = 0;
     mCommand = 0;
-    mClass =0;
+    mClass = 0;
+    mRace = -1;
     mCmdNo = -1;
     mTarget = -1;
     mExit = false;
+    mGain = false;
     mRoom = rp;
 
     if(!parse_options(options, mOptions))
@@ -889,7 +913,8 @@ password_room::password_room(room_data* rp, const char*& options)
     // get command
     options = one_argument(options, buf);
     if(!*buf) {
-        usage(rp);
+        if (mClass==0&&mRace==0)
+            usage(rp);
         return;
     }
     command_info* cmd;

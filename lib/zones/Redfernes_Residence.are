@@ -199,6 +199,8 @@ A huge chain anchors the mansion of Naris to the ground.
 ~
 ~
 0 -1 3868
+P
+password -reclose=10 -class=2 north
 S
 #3851
 The Southern End of the Hall~
@@ -238,6 +240,8 @@ D4
 ~
 ~
 0 -1 3859
+P
+password -reclose=10 -class=2 south
 S
 #3852
 Redferne's Library~

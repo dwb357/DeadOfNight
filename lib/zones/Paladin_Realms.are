@@ -330,7 +330,7 @@ D5
 ~
 0 -1 3153
 P
-password -reclose=10 -class=16 east no3w2i1l4g4u5essthiss "dingbat3"
+password -reclose=10 -class=16 east
 S
 #3155
 The Hall of Paladins~
@@ -351,7 +351,7 @@ D3
 door crystal~
 37 3150 3154
 P
-password -reclose=10 -class=16 west no3w2i1l4g4u5essthiss "dingbat3"
+password -reclose=10 -class=16 west
 S
 #3156
 Guest Quarters~
@@ -394,7 +394,7 @@ D5
 altar~
 37 3151 3172
 P
-password -reclose=10 -class=16 down no3w2i1l4g4u5essthiss "dingbat3"
+password -reclose=10 -class=16 down
 S
 #3158
 A Guarded Hallway~
@@ -639,7 +639,7 @@ D4
 ~
 0 -1 3157
 P
-password -reclose=10 -class=16 up no3w2i1l4g4u5essthiss "dingbat3"
+password -reclose=10 -class=16 up
 S
 #3173
 Challenge!!!~
