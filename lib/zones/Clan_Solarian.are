@@ -263,6 +263,17 @@ use~
 P
 book
 #30801
+solarian atm~
+an atm~
+An atm is here waiting for you.
+~
+use~
+12 0 0 0
+0 0 0 0
+9999 0 0
+P
+atm_machine
+#30802
 solarian board~
 a board~
 A board waits upon your pen.
@@ -275,17 +286,6 @@ P
 board
 P
 board -guild=3 -remove=6 -read=1 -write=1
-#30802
-solarian atm~
-an atm~
-An atm is here waiting for you.
-~
-use~
-12 0 0 0
-0 0 0 0
-9999 0 0
-P
-atm_machine
 #30803
 solarian fountain~
 a burbling fountain~
