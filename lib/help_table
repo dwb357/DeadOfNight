@@ -1023,14 +1023,24 @@ i.e.: split 5000, if there are 2 members in the group each will receive
 
 See Also: GROUP, RESTRICTIONS, BANK
 #
+"BARD"
+
+  Bards follow in the Celtic tradition of wandering keepers of oral
+tradition.  The primary skill of a bard is his ability to weave a
+magical tune.  As most of the songs of a bard affect groups of people,
+bards are at their most effective in groups.  As a side affect of
+their many travels, bards also pick up skills both from warriors and
+from thieves.
+
+See Also: PRACTICE, RESTRICTIONS, LEVELS, SONGS, SING, RULES, ATTACKS
+#
 "CLERIC"
 
   This class gives you the wisdom of peace, blessing and healing,
 though it is possible to learn more violent spells.  You can improve
 your spells by using the practice command.
 
-See Also: PRACTICE, RESTRICTIONS, LEVELS, CAST, SPELLS, RULES,
-                   ATTACKS
+See Also: PRACTICE, RESTRICTIONS, LEVELS, CAST, SPELLS, RULES, ATTACKS
 #
 "MAGE" "MAGIC USER"
 
