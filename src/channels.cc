@@ -1,7 +1,7 @@
 /*
-*  $Author: dwbx $
-*  $Date: 1998/03/22 04:24:11 $
-*  $Revision: 1.15 $
+*  $Author: dwb $
+*  $Date: 1998/03/22 23:47:43 $
+*  $Revision: 1.16 $
 */
 
 #include "config.h"
@@ -381,7 +381,7 @@ void Channel::Tell(char_data* ch, char_data* vict, const char* mesg)
 	snprintf(poly, sizeof(poly), " (%s)", GET_REAL_NAME(ch));
     }
 
-    print_ch(vict, mMesgFormat, mName, name, poly, mesg);
+    print_ch(vict, mMesgFormat, name, poly, mesg);
 }
 
 //
