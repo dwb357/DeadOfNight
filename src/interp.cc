@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/12 21:06:07 $
-*  $Revision: 1.123.2.2 $
+*  $Date: 2002/11/13 06:15:56 $
+*  $Revision: 1.123.2.3 $
 */
 
 #include "system.h"
@@ -514,7 +514,7 @@ void nanny_name(descriptor_data* d, const char* arg)
 
     if(!*arg)
         set_connected(d, CON_NAME);
-    else if(parse_name(arg, name) || !legal_name(name))
+    else if(parse_name(arg, name))
     {
         SEND_TO_Q("Illegal name, please try another.\n\r", d);
         set_connected(d, CON_NAME);
@@ -546,6 +546,11 @@ void nanny_password(descriptor_data* d, const char* arg)
 		SEND_TO_Q(
 "\n\rNew characters are not being allowed at this time.\n\r", d);
 		set_connected(d, CON_DISCONNECT);
+	    }
+	    else if(!legal_name(d->name))
+	    {
+		SEND_TO_Q("\n\rIllegal name, please choose another.\n\r", d);
+		set_connected(d, CON_NAME);
 	    }
 	    else
 	    {
