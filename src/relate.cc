@@ -1,9 +1,9 @@
 /*
  * Copr. 1996-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/04/10 11:03:16 $
-*  $Revision: 1.61 $
+*  $Author: smith $
+*  $Date: 2003/04/26 06:50:32 $
+*  $Revision: 1.62 $
  */
 
 #include "system.h"
@@ -722,7 +722,7 @@ affected_type::affected_type(
 
 affected_type::~affected_type(void) {
     remove();
-    delete m_affs;
+    delete [] m_affs;
 }
 
 void affected_type::init(
@@ -797,13 +797,15 @@ void affected_type::remove(void) {
 
     assert(!ch->affected.empty());
 
-    for(ptr = ch->affected.begin() ; ptr != ch->affected.end() && *ptr != this ; ptr++)
-        ;
+    for(ptr = ch->affected.begin() ; ptr != ch->affected.end() ; ptr++)
+	if(*ptr == this)
+	    break;
+
+    assert(ptr != ch->affected.end());
 
     enable_affects(ch, false);
 
-    if(*ptr == this)
-        ch->affected.erase(ptr);
+    ch->affected.erase(ptr);
 
     enable_affects(ch, true);
 
