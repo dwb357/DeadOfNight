@@ -1684,14 +1684,19 @@ The vault can clearly be seen to the northeast.
 S
 #4717
 Western People's Park~
-  You are in the People's park.  The Bridge of Sendic lifts high
-overhead stretching east over a wide ravine and to the Palace of the
-Kings of Tyrsis.  The park is a carefully trimmed stretch of lawn with
-broad-leafed trees that spread away towards a low wall to the east and
-a cluster of buildings.  Beyond that a forest threatens to rise up out
-of the ravine and beyond that lies the Palace of the Kings of Tyrsis. 
+  You are in the People's park.  The Bridge of Sendic lifts high overhead
+stretching east over a wide ravine and to the Palace of the Kings of
+Tyrsis.  The park is a carefully trimmed stretch of lawn with
+broad-leafed trees that spread away towards a low wall to the east and a
+cluster of buildings.  Beyond that a forest threatens to rise up out of
+the ravine and beyond that lies the Palace of the Kings of Tyrsis.  To
+the north is an entrance to Tyrsis' bank.
 ~
 16 0 2
+D0
+A large sign over the door advertises The People's Bank.~
+~
+0 -1 4784
 D1
 ~
 ~
@@ -3016,6 +3021,22 @@ E
 grate~
 A rusty grate covers the sewers that run beneath the city.  There is a
 small keyhole in the grate.~
+S
+#4784
+The People's Bank~
+  The customer area of the bank is small.  A marble counter separates the
+tellers from the front.  Behind the tellers you can see a walk in vault,
+protected by a very heavy steel door.  Several guards stand alert, making
+sure business goes as usual.
+~
+0 541308 0
+D2
+Beyond the exit you can see the pleasent park.
+~
+~
+0 -1 4717
+P
+bank
 S
 #MOBILES
 #4650
