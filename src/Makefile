@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1996/07/03 05:46:06 $
-#  $Revision: 1.37 $
+#  $Date: 1996/07/09 22:48:41 $
+#  $Revision: 1.38 $
 #
 
 C = cc
@@ -109,6 +109,7 @@ DMS_C =  \
 	mobact.$C \
 	modify.$C \
 	ns.$C \
+	objcmd.$C \
 	occur.$C \
 	newsaves.$C \
 	page.$C \

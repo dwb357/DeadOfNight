@@ -4,8 +4,8 @@
 *         function prototypes for scripts.c                               *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/06/03 04:41:27 $
-*  $Revision: 1.3 $
+*  $Date: 1996/06/09 07:44:28 $
+*  $Revision: 1.4 $
 **************************************************************************/
 
 
@@ -86,5 +86,8 @@ struct trig_type_table {
 void add_var(struct trig_var_data **var_list, char *name, char *value);
 int script_driver(game_data *go, struct script_data *script,
 		  struct trigger_data *trig, int mode);
+
+void assign_script_cmd_ptrs(void);
+void assign_obj_cmd_ptrs(void);
 
 extern struct trig_type_table trig_types[];

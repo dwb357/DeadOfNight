@@ -2,9 +2,9 @@
 #define CMDTAB_H
 
 /*
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:28 $
-*  $Revision: 1.6 $
+*  $Author: dwb $
+*  $Date: 1996/05/22 05:01:46 $
+*  $Revision: 1.7 $
 */
 
 struct command_info
@@ -12,7 +12,7 @@ struct command_info
   char* name;
   int index;
   dword minimum_position;
-  void (*command_pointer) (struct char_data *ch, char *argument, int cmd);
+  void (*command_pointer) (char_data *ch, char *argument, int cmd);
   byte minimum_level;
   uqword godcmd;
 };
@@ -47,5 +47,6 @@ extern struct command_info cmd_list[];
 void assign_command_pointers(void);
 void kill_command_pointers(void);
 struct command_info* lookup_command(char* command, int exact);
+int command_hash(char data);
 
 #endif

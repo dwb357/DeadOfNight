@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/06/11 04:41:40 $
-*  $Revision: 1.12 $
+*  $Date: 1996/06/13 20:17:01 $
+*  $Revision: 1.13 $
 **************************************************************************/
 
 
@@ -40,7 +40,6 @@ int eval_lhs_op_rhs(char *expr, char *result, game_data *go,
 		    struct script_data *sc, struct trigger_data *trig);
 
 /* Remove these */
-int obj_data::cmd_interp(char *arg) { log(arg); return 1; }
 int room_data::cmd_interp(char *arg) { log(arg); return 1; }
 
 /* local structures */
@@ -336,6 +335,13 @@ void do_sstat(char_data *ch, char *argument, int cmd)
 }
 
 
+void assign_script_cmd_ptrs(void)
+{
+    assign_obj_cmd_ptrs();
+    //assign_mob_cmd_ptrs();
+    //assign_wld_cmd_ptrs();
+}
+
 void trig_wait_event(wait_event_t* event, long now)
 {
     TRIG_WAIT(event->trigger) = NULL;
@@ -415,14 +421,16 @@ int remove_var(struct trig_var_data **var_list, char *name)
  */
 void script_log(struct script_data *script, const char* fmt, ...)
 {
-    char buf[MAX_STRING_LENGTH];
+    char buf[MAX_STRING_LENGTH], format[256];
     va_list	args;
     
     va_start(args, fmt);
-    sprintf(buf, "Script: %s (#%d): %s",
+    sprintf(format, "Script: %s (#%d): %s",
 	    SCRIPT_NAME(script), SCRIPT_VNUM(script), fmt);
-    print_slog(buf, args);
+    vsnprintf(buf, sizeof(buf), format, args);
     va_end(args);
+    
+    slog(buf);
 }
 
 
@@ -1423,7 +1431,7 @@ int script_driver(game_data *go, struct script_data *script,
 		}
       
 		else if (!go->cmd_interp(cmd))
-		    script_log(script, "Unknown script command %s", cmd);
+		    script_log(script, "Unknown script command '%s'", cmd);
 	    }
 	}
     }

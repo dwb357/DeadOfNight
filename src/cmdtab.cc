@@ -1,9 +1,9 @@
 /*
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1996/05/22 05:01:42 $
-*  $Revision: 1.37 $
+*  $Author: egreen $
+*  $Date: 1996/06/09 07:44:27 $
+*  $Revision: 1.38 $
  */
 
 #include "config.h"
@@ -25,8 +25,6 @@
 extern struct command_info cmd_list[];
 static parse_table* parse_commands;
 
-
-int command_hash(char data);
 
 void kill_command_pointers(void)
 {

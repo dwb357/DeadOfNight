@@ -3,9 +3,9 @@
 *  Usage: Loading/Saving chars, booting world, resetting etc.             *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
-*  $Author: egreen $
-*  $Date: 1996/06/03 04:41:26 $
-*  $Revision: 1.11 $
+*  $Author: dwb $
+*  $Date: 1996/06/03 19:13:01 $
+*  $Revision: 1.12 $
 ***************************************************************************/
 
 #include "config.h"
@@ -46,6 +46,7 @@
 #include "hero.h"
 #include "util_mem.h"
 #include "siteban.h"
+#include "scripts.h"
 
 /**************************************************************************
 *  declarations of most of the 'global' variables                         *
@@ -135,6 +136,7 @@ void boot_db(void)
     log("Building parse tables.");
     log("   Commands.");
     assign_command_pointers();
+    assign_script_cmd_ptrs();
 
     log("   Spells.");
     assign_spell_pointers();
