@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/06/23 02:54:32 $
-*  $Revision: 1.48 $
+*  $Date: 2002/06/23 13:04:55 $
+*  $Revision: 1.49 $
 */
 
 #include "system.h"
@@ -730,6 +730,9 @@ public:
 
         if(!ch)
             return CGuild::FindGuild(vict) != 0;
+        if(mess && !*mess && vict->guild<0 && ch->guild>0) {
+             return vict->guild==-ch->guild;
+        }
 
         CGuild* guild = CGuild::FindGuild(ch);
 
