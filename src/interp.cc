@@ -2,8 +2,8 @@
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/10/18 22:39:44 $
-*  $Revision: 1.91.2.1 $
+*  $Date: 2000/10/18 23:16:50 $
+*  $Revision: 1.92 $
 */
 
 #include "config.h"
@@ -807,7 +807,7 @@ void enter_game(descriptor_data* d, int to_room)
     
     check_hostname(d);
     
-    if(ch->guild && !CGuild::FindGuild(ch->guild))
+    if(ch->guild>0 && !CGuild::FindGuild(ch->guild))
 	print_see_log(ch, "%s has illegal guild: %d", 
 		      GET_IDENT(ch), ch->guild);
 
