@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1996/02/24 08:44:43 $
-#  $Revision: 1.25 $
+#  $Date: 1996/03/09 02:32:45 $
+#  $Revision: 1.26 $
 #
 
 C = cc
@@ -234,7 +234,7 @@ DMS_O =	$(DMS_C:.cc=.o)
 
 DB_O =	$(DB_C:.cc=.o) db.stubs.o
 
-OTHER_FILES = Makefile opstart nightrun
+OTHER_FILES = Makefile
 
 ALL_FILES = $(HDRS) $(SYS_HDRS) $(SRCS) $(OTHER_FILES)
 
@@ -257,15 +257,8 @@ $(LIB_DBMS) : $(DB_O)
 	ar cq $(LIB_DBMS) $(DB_O)
 	$(RANLIB) $(LIB_DBMS)
 
-proto:
-	protoize -kg $(SRCS)
-
 tar:
 	tar cf - $(ALL_FILES) | gzip > $(TAR_FILE)
-
-protect:
-	chmod a-w $(ALL_FILES)
-
 
 archive:
 	rm -rf ../src.dist
