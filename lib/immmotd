@@ -1,21 +1,17 @@
 			 ** IMMORTAL MOTD **
-			     15 Apr 1998
+			     30 May 1998
 
-1.  Several bugs with displaying pages to "any" have been fixed.  They
+1.  New version of deadedit (0.15) is available, readme notes are on
+    the builder board.
+
+2.  Several bugs with displaying pages to "any" have been fixed.  They
     should now be showing up when you "page list" and you should be
     able to "answer" them.
 
-2.  The new siteban command is fully in place now.  Try help siteban
-    for more information.  What it boils down to is we have much more
-    control over banning sites/people from sites.
-
-3.  As you may have noticed, there's now an immortal motd in addition
-    to the normal mortal version.
-
-4.  wizlock has been split into 2 separate commands wizlock which sets
+3.  wizlock has been split into 2 separate commands wizlock which sets
     the trust necessary to enter the game (wizlock #, wizlock on,
     wizlock off)  Site bans are now maintained by the siteban command.
     And sitebans for specific sites (those without a * in them) should
-    be working now.
-
-
+    be working now.  Type help siteban for more information.  What it
+    boils down to is we have much more control over banning
+    sites/people from sites. 
