@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 19:25:44 $
-*  $Revision: 1.36 $
+*  $Date: 1998/10/05 20:25:00 $
+*  $Revision: 1.37 $
 */
 #include "config.h"
 
@@ -463,7 +463,7 @@ char_data* shift_mob(char_data* ch, char_data* target)
 
 char_data* shift_corpse(char_data* ch, obj_data* corpse)
 {
-    char_data*	mob;
+    char_data*	mob = 0;
 
     if (corpse && (!IS_CORPSE(corpse) || !corpse->char_vnum)) 
     {
@@ -484,7 +484,8 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 	    TRUE,ch,0,0,TO_ROOM);
 	charge_mana(ch, SKILL_SHIFT, FALSE);
 	extract_char(mob);
-	return NULL;
+	mob = 0;
+	goto done;
     }
 
     if(IS_SET(mob->M_immune, IMM_SHIFT) ||
@@ -502,14 +503,17 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 	LearnFromMistake(ch, SKILL_SHIFT, 0);
 
 	extract_char(mob);
+	mob = 0;
 
-	return NULL;
+	goto done;
     }
 
     act("You liquify and flow over $p, absorbing and reforming!",
 	TRUE,ch,corpse,0,TO_CHAR);
     act("$n liquifies and flows over $p, absorbing and reforming!",
 	TRUE,ch,corpse,0,TO_ROOM);
+
+ done:
     extract_obj(corpse);
 
     return mob;
