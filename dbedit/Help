@@ -1,0 +1,47 @@
+Command Line:
+	fledit <file> ...
+
+Key Usage:
+
+^A	Beginning of line
+^E	End of line
+^N	Move Down
+^P	Move Up
+^B	Move Left
+^F	Move Right
+TAB	Next Item
+ENTER	Select/toggle/edit
+SPACE	select/toggle/edit
+^O	Toggle Insert (string editing only)
+^D	Delete Character
+DEL	Delete Prev Char
+^U	Undo Changes (not while string editing)
+/	Incremental Search Forward (ESC or command to stop)
+?	Incremental Search Backward (ESC or command to stop)
+ESC	Quit (changes automatically saved)
+
+In Object, Room, or Mobile list window:
+n	new
+c	copy
+DEL	delete
+
+In the Room list window:
+m	MUD mode
+
+Terminology:
+
+name	the keywords of a mob or object, name of a room
+
+action	the string to appear when a mob or object is involved in an
+	action
+
+view	the string displayed when a mob or object is casually viewed,
+	ie., the object is laying on the floor of a room
+
+desc	the string to appear when a mob is the target of a look
+	command.  The same functionality can be achieved for objects
+	by creating an extra description with the same keyword as the
+	object itself
+
+use	the string that appears when an object is the target of a
+	`"use" command.  I'm not sure this one actually works...
