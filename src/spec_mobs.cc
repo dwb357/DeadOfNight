@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:14 $
-*  $Revision: 1.102 $
+*  $Date: 1999/06/07 03:08:12 $
+*  $Revision: 1.103 $
 */
 
 #include "config.h"
@@ -3785,10 +3785,10 @@ int herohunter(char_data* targ, char_data *ch,
 		    } else {
 			if (!check_soundproof(targ))
 			{
-			    act("$n says '$N, give me the $p *NOW*'.", 
+			    act("$n says '$N, give me $p *NOW*'.", 
 				FALSE, targ, ring, victim,
 				TO_VICT);
-			    act("$n says '$N, give me the $p *NOW*'.", 
+			    act("$n says '$N, give me $p *NOW*'.", 
 				FALSE, targ, ring, victim,
 				TO_ROOM);
 			} else {
