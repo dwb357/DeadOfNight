@@ -2101,7 +2101,7 @@ M 0     5778     1     5809    bear
 M 0     5779     1     5804    cassiopeia
 E 1     5768     0     1    ring
 M 0     5780     1     5806    cepheus
-E 1     5769     0     0    sceptre
+E 1     5769     0     17    sceptre
 M 0     5781     1     5810    polaris
 E 1     5770     0     2    ring of universe
 E 2     5771     0     16    dipper
