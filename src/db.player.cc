@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/04/25 18:43:35 $
-*  $Revision: 1.119 $
+*  $Author: smith $
+*  $Date: 2001/09/08 06:46:20 $
+*  $Revision: 1.120 $
  */
 
 
@@ -1106,7 +1106,7 @@ int read_player(char_data* ch, FILE* fp, int flags)
 		break;
 	    }
 	}
-	else if(NULL == CGuild::FindGuild(ch->guild))
+	else if((ch->guild>=0)&&(NULL == CGuild::FindGuild(ch->guild)))
 	{
 	    print_log("%s: invalid guild: #%d", GET_REAL_NAME(ch), ch->guild);
 
