@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/03/14 08:08:23 $
-*  $Revision: 1.90 $
+*  $Date: 1997/03/15 07:59:27 $
+*  $Revision: 1.91 $
 */
 
 #include "config.h"
@@ -1071,15 +1071,13 @@ void raw_kill(struct char_data *ch)
     update_pos(ch);
     update_regens(ch, updateAll);
     
-    /* fully restore the nerds mainly for chaos night purposes */
- 
     /*
       give them some food and water so they don't whine.
       */
     if (GET_COND(ch,THIRST) != -1)
-	GET_COND(ch,THIRST) = 24;
+	GET_COND(ch,THIRST) = 1;
     if (GET_COND(ch,FULL) != -1)
-	GET_COND(ch,FULL) = 24;
+	GET_COND(ch,FULL) = 1;
  
     /*
      *   return them from polymorph
