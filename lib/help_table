@@ -5038,7 +5038,7 @@ Syntax: lastrite <corpse>
 Class:  cleric/paladin
 Level:  5/20
 
-  This skill can be used to lay a soul to rest, thus insuring its
+  This skill can be used to lay a soul to rest, thus ensuring its
 long and peaceful slumber.
 
 See also:  CONSECRATE, DESECRATE
@@ -5318,6 +5318,15 @@ Syntax:   cast 'haste' <target>
 combat round.
 
 See Also: slow
+#
+"PASSWORD"
+
+See chpwd
+#
+"CHPWD"
+Syntax:	  chpwd newpassword
+
+This command changes your player password.
 #
 "SLOW"
 Type:     cleric
