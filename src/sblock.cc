@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/02 03:32:01 $
-*  $Revision: 1.11 $
+*  $Date: 1998/03/13 04:41:30 $
+*  $Revision: 1.12 $
 */
 
 #include "config.h"
@@ -18,6 +18,7 @@
 #include "comm.h"
 
 #define	SIZE_INCR	1024
+#define SIZE_MASK	1023
 #define PRINTF_INCR	128
 
 string_block::string_block(void)
@@ -44,7 +45,9 @@ void string_block::empty(void)
 
 void string_block::append(const char *str)
 {
-    int	len, slen;
+    int	slen;
+
+    assert(str);
 
     slen = strlen(str);
     
@@ -103,12 +106,12 @@ void string_block::require(int need)
 {
     if(!size)
     {
-	size = (need + (SIZE_INCR - 1)) & ~(SIZE_INCR - 1);
+	size = (need + SIZE_MASK) & ~SIZE_MASK;
 	CREATE(data, char, size);
     }
     else if (need > size)
     {
-	size = (need + (SIZE_INCR - 1)) & ~(SIZE_INCR - 1);
+	size = (need + SIZE_MASK) & ~SIZE_MASK;
 	RECREATE(data, char, size);
     }
 }
