@@ -6,7 +6,7 @@ end
 create CGuild
 	number		2
 	name		"Black Furies"
-	master		"Lilian"
+	master		"Mo or Cera"
 	entry		10
 end
 create CGuild
@@ -50,7 +50,7 @@ end
 create CGuild
 	number	10
 	name	"Sherwood"
-	master	"Robinhood"
+	master	"Ginni"
 	entry	15
 end
 create CGuild
@@ -61,14 +61,14 @@ end
 create CGuild
 	number	13
 	name	"Black Hand"
-	master	"Shadowsyl"
+	master	"Sensi"
 	max	7
 	entry	20
 end
 create CGuild
 	number 	14
 	name	"Lunarians"
-	master	"Menion"
+	master	"Ugluk (I think)"
 	entry 	15
 end
 create CGuild
