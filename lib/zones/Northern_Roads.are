@@ -1205,9 +1205,9 @@ To the west, the trail plunges deeper into the darkening woods.~
 S
 #31079
 Narrow Trail~
-  The foot trail here curves, running north north deeper into the forest
-towards the hills and mountains, and east back towards the Central Highway
-and civilization.
+  The foot trail here curves, running north deeper into the forest
+towards the hills and mountains, and east back towards the Central
+Highway and civilization.
 ~
 0 0 0
 D0
@@ -1225,7 +1225,8 @@ D2
 S
 #31080
 Narrow Trail~
-description
+  The trail continues to the east.  Looking in that direction you see the
+outlines of a forest.
 ~
 0 0 0
 D1
@@ -1239,7 +1240,8 @@ D2
 S
 #31081
 Narrow Trail~
-description
+  The trail curves towards the north.  The forest is looming ahead of you
+and you see that you will need a light.
 ~
 0 0 0
 D0
@@ -1253,8 +1255,7 @@ D3
 S
 #31082
 Narrow Trail~
-description
-~
+  You've reached the end of the trail.  To the north is a great forest.~
 0 0 0
 D0
 ~
