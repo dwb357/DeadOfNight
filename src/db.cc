@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/04/10 10:59:46 $
-*  $Revision: 1.57 $
+*  $Author: smith $
+*  $Date: 2003/04/21 17:13:42 $
+*  $Revision: 1.58 $
 ***************************************************************************/
 
 #include "system.h"
@@ -83,6 +83,36 @@ public:
 
 };
 
+class count_objs : public ObjectIterator
+{
+public:
+    count_objs()
+    {
+    }
+
+    bool operator()(obj_data* obj)
+    {
+         unique_obj++;
+         return false;
+    }
+
+};
+
+class count_mobs : public MobileIterator
+{
+public:
+    count_mobs()
+    {
+    }
+
+    bool operator()(char_data* mob)
+    {
+         unique_mob++;
+         return false;
+    }
+
+};
+
 void boot_db(void) {
     event_t::init();
 
@@ -118,6 +148,12 @@ void boot_db(void) {
     log("Notifying room procs");
     create_to_all_rooms create_iterator;
     create_iterator.iterate();
+    
+    log("Setting unique counts");
+    count_objs obj_counter;
+    obj_counter.iterate();
+    count_mobs mob_counter;
+    mob_counter.iterate();
     
 
     if(!no_pscan) {
