@@ -3,8 +3,8 @@
  *  usage: procedures generating 'intelligent' behavior in the mobiles.    *
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/03/28 20:57:42 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:33 $
 *  $Revision: 1.20 $
  ************************************************************************* */
 
@@ -615,6 +615,9 @@ int GetHandDamage(struct char_data *ch)
 
 int MobFriend( struct char_data *ch, struct char_data *f)
 {
+    if(ch->master == f)	
+	return TRUE;
+    
     if (SameRace(ch, f)) {
 	if (IS_GOOD(ch)) {
 	    if (IS_GOOD(f)) {
