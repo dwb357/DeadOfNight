@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:27 $
-*  $Revision: 1.8 $
+*  $Author: dwb $
+*  $Date: 1997/12/11 04:06:35 $
+*  $Revision: 1.10 $
 */
 
 #include "config.h"
@@ -11,6 +11,9 @@
 #include <time.h>
 #if USE_stdlib
 #include <stdlib.h>
+#endif
+#if USE_errno
+#include <errno.h>
 #endif
 
 #include "structs.h"
@@ -26,30 +29,438 @@
 #include "utils.h"
 #include "find.h"
 #include "vnum.h"
+#include "CGuild.h"
+#include "sblock.h"
 
-/* forward declarations */
-#define READ_BOARD	0
-#define WRITE_BOARD	1
-#define REMOVE_BOARD	2
+#include <vector>
 
-int board(struct char_data *targ, struct char_data *ch,
-	  OccurType type, int cmd, char *arg);
+#define MAX_MSGS 30		// default Max number of messages
+#define MAX_MESSAGE_LENGTH 2048 // that should be enough
+  
+int board(obj_data *targ, char_data *ch,
+	  OccurType type, int cmd, const void* arg, SpecialProc* sp)
+{
+    return special_glue(targ, ch, type, cmd, arg, sp, (Board*) 0);
+}
 
-int check_board_limits(struct char_data *ch, struct Board *b, int cmd);
-void board_load_board(struct Board *b);
-int board_show_board(struct obj_data* board, struct char_data *ch,
-		     char *arg, struct Board *b);
-void board_write_msg(struct char_data *ch, char *arg, struct Board *b);
-int board_display_msg(struct char_data *ch, char *arg, struct Board *b);
-int board_remove_msg(struct char_data *ch, char *arg, struct Board *b);
-void board_fix_long_desc(struct Board *b);
-void error_log(const char *str);
-void board_reset_board(struct Board *b);
+static vector<Board*> gBoardList;
+typedef vector<Board*>::iterator board_iter;
 
+Board::Board(obj_data* obj, char*& options)
+    : special_procedure<obj_data>(obj)
+{
+    // set up default values
+    mCount = 0;
+    mMax = MAX_MSGS;		// default board size
+    mMsgs = 0;			// don't allocate yet
+    mHead = 0;			// ""
 
-void OpenBoardFile(struct Board *b);
+    mFilename = 0;
+   
+    mFlags = 0;			// nothing special
+    mGuild = 0;			// default to not-guild board
 
-struct Board *board_list;
+    mRead = mWrite = 0;		// default permissions
+    mRemove = 1;		// gotta be a god to delete
+
+    mWriter = 0;
+
+    char arg[80];
+
+    while(*options)
+    {
+	options = one_argument(options, arg);
+	if(!strcmp(arg, "-max"))
+	    mMax = strtol(options, &options, 10);
+	else if(!strcmp(arg, "-file"))
+	{
+	    options = one_argument(options, arg);
+	    mFilename = str_dup(arg);
+	}
+	else if(!strcmp(arg, "-guild"))
+	{
+	    options = one_argument(options, arg);
+	    CGuild*	guild = CGuild::FindGuild(arg);
+	    if(!guild)
+		print_log("Board: no such guild: %s", arg);
+	    else
+		mGuild = guild->Number();
+	}
+	else if(!strcmp(arg, "-read"))
+	    mRead = strtol(options, &options, 10);
+	else if(!strcmp(arg, "-write"))
+	    mWrite = strtol(options, &options, 10);
+	else if(!strcmp(arg, "-remove"))
+	    mRemove = strtol(options, &options, 10);
+	else
+	    print_log("Board: unknown options: %s", arg);
+    }
+    
+    CREATE(mMsgs, char*, mMax);
+    CREATE(mHead, char*, mMax);
+
+    gBoardList.push_back(this);
+}
+
+Board::~Board(void)
+{
+    for(int i = 0 ; i < mCount ; ++i)
+    {
+	FREE(mMsgs[i]);
+	FREE(mHead[i]);
+    }
+    FREE(mMsgs);
+    FREE(mHead);
+
+    FREE(mFilename);
+
+    for(board_iter i = gBoardList.begin() ; i < gBoardList.end() ; ++i)
+    {
+	if(*i == this)
+	    gBoardList.erase(i);
+    }
+}
+
+bool Board::command(obj_data* obj, char_data* ch,
+		    int cmd, const void* arg,
+		    SpecialProc* sp)
+{
+    switch(cmd)
+    {
+    case 15:	return look(obj, ch, (const char*) arg, sp);
+    case 63:	return read(obj, ch, (const char*) arg, sp);
+    case 149:	return write(obj, ch, (const char*) arg, sp);
+    case 66:	return remove(obj, ch, (const char*) arg, sp);
+    }
+
+    return FALSE;
+}
+
+bool Board::read(obj_data* obj, char_data* ch, 
+		 const char* arg, SpecialProc* sp)
+{
+    char buf[MAX_INPUT_LENGTH];
+    int msg;
+  
+    load();
+
+    one_argument(arg, buf);
+
+    if(!check_limits(ch, mRead))
+      return(1);
+
+    if (!*buf || !isdigit(*buf))
+	return(0);
+
+    if (!(msg = atoi(buf)))
+	return(0);
+
+    if(msg < 1 || msg > mCount)
+    {
+	send_to_char("That message exists only in your imagination..\n\r",
+		     ch);
+	return(1);
+    }
+  
+    sprintf(buf, "$n reads message %d titled : %s.", msg, mHead[msg - 1]);
+    act(buf, TRUE, ch, 0, 0, TO_ROOM); 
+  
+    string_block	sb;
+
+    sb.printf("Message %d : %s\n\r\n\r", msg, mHead[msg - 1]);
+    sb.append(mMsgs[msg - 1]);
+
+    sb.page_string(ch);
+
+    return(1);
+}
+
+bool Board::write(obj_data* obj, char_data* ch, 
+		 const char* arg, SpecialProc* sp)
+{
+    long ct;
+    char *tmstr;
+
+    load();
+
+    if(!check_limits(ch, mWrite))
+	return 1;
+
+    if(mCount >= mMax)
+    {
+	send_to_char("The board is full already.\n\r", ch);
+	return 1;
+    }
+  
+    if (mWriter)
+    {
+	send_to_char("Sorry, but someone has stolen the pen.\n\r"
+		     "Please wait a few minutes.\n\r", ch);
+	return 1;
+    }
+  
+    /* skip blanks */
+  
+    for(; isspace(*arg); arg++);
+  
+    if (!*arg) 
+    {
+	send_to_char("We must have a headline!\n\r", ch);
+	return 1;
+    }
+  
+    mWriter = ch;
+    ch->board = this;
+  
+    ct = time(0);
+    tmstr = ctime(&ct);
+    tmstr += 4;
+    tmstr[12] = 0;
+
+    /* +7 is for a space and '()' around the character name and the " > ". */
+    CREATE(mHead[mCount], char,
+	   strlen(arg) + strlen(GET_REAL_NAME(ch)) + strlen(tmstr) + 8);
+  
+  
+    sprintf(mHead[mCount], "/%s - %s/  %s",tmstr,GET_REAL_NAME(ch),arg);
+
+    mMsgs[mCount] = NULL;
+  
+    act("$n starts to write a message.", TRUE, ch, 0, 0, TO_ROOM);
+  
+    ch->desc->str = &mMsgs[mCount];
+    ch->desc->max_str = MAX_MESSAGE_LENGTH;
+  
+    mCount++;
+
+    send_to_char("Please enter your message.\n\r"
+		 "Terminate with an @ at the beginning of a line.\n\r", ch);
+
+    return 1;
+}
+
+bool Board::look(obj_data* obj, char_data* ch, 
+		 const char* arg, SpecialProc* sp)
+{
+    char tmp[MAX_INPUT_LENGTH];
+
+    load();
+
+    one_argument(arg, tmp);
+  
+    if (!*tmp || get_obj_vis_accessible(ch, tmp) != obj)
+	return(0);
+  
+    if(!check_limits(ch, mRead))
+	return 1;
+
+    if(mWriter)
+    {
+	send_to_char("Sorry, but someone is writing a message\n\r",ch);
+	return(1);
+    }
+  
+    act("$n studies the board.", TRUE, ch, 0, 0, TO_ROOM);
+  
+    string_block	sb;
+
+    sb.append("This is a bulletin board.\n\r"
+	      "Usage: READ/REMOVE <messg #>, WRITE <header>\n\r");
+
+    if (mCount == 0) 
+    {
+	sb.append("The board is empty.\n\r");
+    }
+    else 
+    {
+	sb.printf("There are %d messages on the board.\n\r", mCount);
+	for(int i = 0; i < mCount ; i++)
+	    sb.printf("%-2d : %s\n\r", i + 1, mHead[i]);
+    }
+
+    sb.page_string(ch);
+  
+    return 1;
+}
+
+bool Board::remove(obj_data* obj, char_data* ch, 
+		   const char* arg, SpecialProc* sp)
+{
+    int ind, msg;
+    char buf[MAX_INPUT_LENGTH];
+  
+    load();
+
+    one_argument(arg, buf);
+    
+    if (!check_limits(ch, mRemove))
+       return(0);
+
+    if (!*buf || !isdigit(*buf))
+	return(0);
+
+    if (!(msg = atoi(buf)))
+	return(0);
+
+    if (msg < 1 || msg > mCount) 
+    {
+	send_to_char("That message exists only in your imagination..\n\r",
+		     ch);
+	return(1);
+    }
+  
+    ind = msg - 1;
+
+    FREE(mHead[ind]);
+    if (mMsgs[ind] && *mMsgs[ind])
+	FREE(mMsgs[ind]);
+
+    for ( ; ind < mCount - 1 ; ind++) 
+    {
+	mHead[ind] = mHead[ind + 1];
+	mMsgs[ind] = mMsgs[ind + 1];
+    }
+
+    mCount--;
+
+    mHead[mCount] = 0;
+    mMsgs[mCount] = 0;
+
+    send_to_char("Message removed.\n\r", ch);
+
+    sprintf(buf, "$n just removed message %d.", msg);
+    act(buf, FALSE, ch, 0, 0, TO_ROOM);
+
+    save();
+  
+    return(1);
+}
+
+void Board::done()
+{
+    save();
+
+    mWriter->board = 0;
+    mWriter = 0;
+}
+
+void Board::load(void)
+{
+    FILE* fp;
+    int ind, len = 0;
+  
+    if(mFlags && loaded)
+	return;
+    
+    name_file();
+
+    if((fp = fopen(mFilename, "r")) != NULL)
+    {
+	if(fread(&ind, sizeof(int), 1, fp) != 1 || ind < 0 || ind > mMax || feof(fp))
+	    print_log("Board-message file %s corrupt or nonexistent",
+		      mFilename);
+	else
+	{
+	    mCount = ind;
+
+	    for(ind = 0 ; ind < mCount ; ++ind)
+	    {
+		fread(&len, sizeof(int), 1, fp);
+		CREATE(mHead[ind], char, len);
+		fread(mHead[ind], sizeof(char), len, fp);
+
+		fread(&len, sizeof(int), 1, fp);
+		CREATE(mMsgs[ind], char, len);
+		fread(mMsgs[ind], sizeof(char), len, fp);
+	    }
+	}
+
+	fclose(fp);
+    }
+    else
+	print_log("Board: Can't load %s: %s", mFilename, strerror(errno));
+
+    mFlags |= loaded;
+
+    fix_long();
+}
+
+void Board::save(void)
+{
+    FILE*	fp;
+    int ind, len;
+  
+    name_file();
+
+    if((fp = fopen(mFilename, "w")) == NULL)
+    {
+	print_log("Board: Can't save %s: %s", mFilename, strerror(errno));
+	return;
+    }
+
+    fwrite(&mCount, sizeof(mCount), 1, fp);
+
+    for (ind = 0; ind < mCount; ind++) 
+    {
+	len = strlen(mHead[ind]) + 1;
+	fwrite(&len, sizeof(int), 1, fp);
+	fwrite(mHead[ind], sizeof(char), len, fp);
+
+	if(mMsgs[ind])
+	{
+	    len = strlen(mMsgs[ind]) + 1;
+	    fwrite(&len, sizeof(int), 1, fp);
+	    fwrite(mMsgs[ind], sizeof(char), len, fp);
+	}
+	else
+	{
+	    len = 1;
+	    fwrite(&len, sizeof(int), 1, fp);
+	    fwrite("", sizeof(char), 1, fp);
+	}
+    }
+
+    fclose(fp);
+}
+
+void Board::fix_long(void)
+{
+}
+
+void Board::name_file(void)
+{
+    if(!mFilename)
+    {
+	char	buf[256];
+	sprintf(buf, "%d.messages", ObjVnum(mData));
+	mFilename = str_dup(buf);
+    }
+}
+
+bool Board::check_limits(char_data* ch, int min)
+{
+    int level = GET_TRUST(ch);
+
+    if(mGuild)
+    {
+	if(level)
+	    return 1;
+
+	if(ch->guild != mGuild ||
+	   ch->guild_level < mGuild)
+	{
+	    send_to_char("You don't have the authority to do that\n\r", ch);
+	    return 0;
+	}
+    }
+    else if(level < min)
+    {
+	send_to_char("You don't have the authority to do that\n\r", ch);
+	return 0;
+    }
+
+    return 1;
+}
 
 const struct board_limit
 {
@@ -70,414 +481,10 @@ board_limits[] =
     { -1 }
 };
 
-int check_board_limits(struct char_data *ch, struct Board *b, int cmd)
-{
-   int onum;
-   const struct board_limit*	limit;
-
-   onum = virt_object(b->Rnum);
-   
-   for(limit = board_limits ; limit->board > 0 ; limit++)
-       if(onum == limit->board)
-       {
-	   int	min = 0;
-	   
-	   switch(cmd)
-	   {
-	   case READ_BOARD:     min = limit->read;	break;
-	   case WRITE_BOARD:    min = limit->write;	break;
-	   case REMOVE_BOARD:	min = limit->remove;	break;
-	   }
-	   
-	   if ((min != -1) &&
-	       (!IS_GOD(ch) || (GET_TRUST(ch) < min)))
-	   {
-	       send_to_char(
-"Using this board in that fashion is beyond your comprehension.\n\r", ch);
-	       return(TRUE);
-	   }
-	   else
-	       return(FALSE);
-       }
-   return FALSE;
-}
-
 void InitBoards(void)
 {
-    /*
-     **  this is called at the very beginning, like shopkeepers
-     */
-    board_list = 0;
 }
 
 void kill_boards(void)
 {
-    struct Board*	board;
-
-    while((board = board_list))
-    {
-	board_list = board->next;
-	board_reset_board(board);
-	FREE(board);
-    }
-}
-
-struct Board* InitABoard( struct obj_data *obj)
-{
-    struct Board *next, *tmp;
-  
-    if (board_list)
-    {
-	/*
-	 **  try to match a board with an existing board in the game
-	 */
-	for (tmp = board_list; tmp; tmp = tmp->next)
-	{
-	    if (tmp->Rnum == obj->item_number)
-		return tmp;
-	}
-    }
-  
-    CREATE(next, struct Board, 1);
-  
-    next->Rnum = obj->item_number;
-  
-    sprintf(next->filename, "%d.messages", ObjVnum(obj));
-
-    OpenBoardFile(next);
-  
-    board_load_board(next);
-  
-    /*
-     **  add our new board to the beginning of the list
-     */
-  
-    tmp = board_list;
-    next->next = tmp;
-    board_list = next;
-  
-    fclose(next->file);
-
-    return next;
-}
-
-void OpenBoardFile(struct Board *b)
-{
-    b->file = fopen(b->filename, "r+");
-  
-    if (!b->file) {
-	perror("OpenBoardFile(fopen)");
-    }
-}
-
-struct Board *FindBoard(struct obj_data* o)
-{
-    struct Board *nb;
-  
-    for (nb = board_list; nb; nb = nb->next)
-    {
-	if (nb->Rnum == o->item_number)
-	    return(nb);
-    }
-
-    return InitABoard(o);
-}
-
-int board(struct obj_data *targ, struct char_data *ch,
-	  OccurType type, int cmd, const void *arg, SpecialProc *sp)
-{
-    struct Board *nb;
-
-    if(type != occurCommand)
-	return FALSE;
-    
-    switch(cmd)
-    {
-    case 15:
-    case 149:
-    case 63:
-    case 66:
-	break;
-
-    default:
-	return FALSE;
-    }
-    
-    if(!(nb = FindBoard(targ)))
-	return FALSE;
-    
-    if (!ch->desc)
-	return(FALSE); 
-  
-    switch (cmd) {
-    case 15:			/* look */
-	return(board_show_board(targ, ch, (char *) arg, nb));
-    case 149:			/* write */
-	board_write_msg(ch, (char *) arg, nb);
-	return 1;
-    case 63:			/* read */
-	return(board_display_msg(ch, (char *) arg, nb));
-    case 66:			/* remove */
-	return(board_remove_msg(ch, (char *) arg, nb));
-    }
-
-    return FALSE;
-}
-
-
-void board_write_msg(struct char_data *ch, char *arg, struct Board *b) 
-{
-    long ct;
-    char *tmstr;
-
-    if(check_board_limits(ch, b, WRITE_BOARD))
-      return;
-
-    if (b->msg_num > MAX_MSGS - 1) {
-	send_to_char("The board is full already.\n\r", ch);
-	return;
-    }
-  
-    if (b->writer) {
-	send_to_char("Sorry, but someone has stolen the pen.. wait a few minutes.\n\r",ch);
-	return;
-    }
-  
-    /* skip blanks */
-  
-    for(; isspace(*arg); arg++);
-  
-    if (!*arg) {
-	send_to_char("We must have a headline!\n\r", ch);
-	return;
-    }
-  
-    b->writer = ch;
-    ch->board = b;
-  
-    ct = time(0);
-    tmstr = ctime(&ct);
-    tmstr += 4;
-    tmstr[12] = 0;
-
-    /* +7 is for a space and '()' around the character name and the " > ". */
-    CREATE(b->head[b->msg_num], char,
-	   strlen(arg) + strlen(GET_REAL_NAME(ch)) + strlen(tmstr) + 8);
-  
-  
-    sprintf(b->head[b->msg_num], "/%s - %s/  %s",tmstr,GET_REAL_NAME(ch),arg);
-    b->msgs[b->msg_num] = NULL;
-  
-    send_to_char("Write your message. Terminate with an @ at the beginning.\n\r \
-	of a blank line.\n\r\n\r", ch);
-    act("$n starts to write a message.", TRUE, ch, 0, 0, TO_ROOM);
-  
-    ch->desc->str = &b->msgs[b->msg_num];
-    ch->desc->max_str = MAX_MESSAGE_LENGTH;
-  
-    b->msg_num++;
-}
-
-
-int board_remove_msg(struct char_data *ch, char *arg, struct Board *b) 
-{
-    int ind, msg;
-    char buf[256], number[MAX_INPUT_LENGTH];
-  
-    one_argument(arg, number);
-    
-    if (check_board_limits(ch, b, REMOVE_BOARD))
-       return(0);
-
-    if (!*number || !isdigit(*number))
-	return(0);
-    if (!(msg = atoi(number))) return(0);
-    if (!b->msg_num) {
-	send_to_char("The board is empty!\n\r", ch);
-	return(1);
-    }
-    if (msg < 1 || msg > b->msg_num) {
-	send_to_char("That message exists only in your imagination..\n\r",
-		     ch);
-	return(1);
-    }
-  
-    ind = msg - 1;
-    FREE(b->head[ind]);
-    if (b->msgs[ind] && *b->msgs[ind])
-	FREE(b->msgs[ind]);
-    for (; ind < b->msg_num -1; ind++) {
-	b->head[ind] = b->head[ind + 1];
-	b->msgs[ind] = b->msgs[ind + 1];
-    }
-    b->msg_num--;
-    send_to_char("Message removed.\n\r", ch);
-    sprintf(buf, "$n just removed message %d.", msg);
-    act(buf, FALSE, ch, 0, 0, TO_ROOM);
-    board_save_board(b);
-  
-    return(1);
-}
-
-void board_save_board(struct Board *b) 
-{
-    int ind, len;
-  
-    if (!b) return;
-  
-    OpenBoardFile(b);
-  
-    fwrite(&b->msg_num, sizeof(int), 1, b->file);
-    for (ind = 0; ind < b->msg_num; ind++) {
-	len = strlen(b->head[ind]) + 1;
-	fwrite(&len, sizeof(int), 1, b->file);
-	fwrite(b->head[ind], sizeof(char), len, b->file);
-	if (!b->msgs[ind])
-	    CREATE(b->msgs[ind], char, 1);
-	len = strlen(b->msgs[ind]) + 1;
-	fwrite(&len, sizeof(int), 1, b->file);
-	fwrite(b->msgs[ind], sizeof(char), len, b->file);
-    }
-    fclose(b->file);
-    board_fix_long_desc(b);
-}
-
-void board_load_board(struct Board *b) 
-{
-    int ind, len = 0;
-  
-    if(b->loaded)
-	return;
-    
-    OpenBoardFile(b);
-    board_reset_board(b);
-  
-    if(b->file)
-    {
-	fread(&b->msg_num, sizeof(int), 1, b->file);
-  
-	if (b->msg_num < 1 || b->msg_num > MAX_MSGS || feof(b->file)) {
-	    error_log("Board-message file corrupt or nonexistent.\n\r");
-	    fclose(b->file);
-	    return;
-	}
-	for (ind = 0; ind < b->msg_num; ind++) {
-	    fread(&len, sizeof(int), 1, b->file);
-	    CREATE(b->head[ind], char, len + 1);
-	    fread(b->head[ind], sizeof(char), len,b->file);
-	    b->head[ind][len] = 0;
-
-	    fread(&len, sizeof(int), 1, b->file);
-	    CREATE(b->msgs[ind], char, len + 1);
-	    fread(b->msgs[ind], sizeof(char), len, b->file);
-	    b->msgs[ind][len] = 0;
-	}
-	fclose(b->file);
-    }
-    else
-	b->msg_num = 0;
-	
-    b->loaded = TRUE;
-    
-    board_fix_long_desc(b);
-}
-
-void board_reset_board(struct Board *b) 
-{
-    int ind;
-  
-    for (ind = 0; ind < MAX_MSGS; ind++) {
-	if (b->head[ind])
-	    FREE(b->head[ind]);
-	if (b->msgs[ind])
-	    FREE(b->msgs[ind]);
-	b->head[ind] = b->msgs[ind] = NULL;
-    }
-    b->msg_num = 0;
-    b->loaded = FALSE;
-    board_fix_long_desc(b);
-}
-
-void error_log(const char *str) 
-{				/* The original error-handling was MUCH */
-    print_log("Board: %s", str);
-}
-
-int board_display_msg(struct char_data *ch, char *arg, struct Board *b) 
-{
-    char buf[512], number[MAX_INPUT_LENGTH], buffer[MAX_STRING_LENGTH];
-    int msg;
-  
-    one_argument(arg, number);
-
-    if(check_board_limits(ch, b, READ_BOARD))
-      return(1);
-
-    if (!*number || !isdigit(*number))
-	return(0);
-    if (!(msg = atoi(number))) return(0);
-    if (!b->msg_num) {
-	send_to_char("The board is empty!\n\r", ch);
-	return(1);
-    }
-    if (msg < 1 || msg > b->msg_num) {
-	send_to_char("That message exists only in your imagination..\n\r",
-		     ch);
-	return(1);
-    }
-  
-    sprintf(buf, "$n reads message %d titled : %s.",
-	    msg, b->head[msg - 1]);
-    act(buf, TRUE, ch, 0, 0, TO_ROOM); 
-  
-    /* Bad news */
-  
-    sprintf(buffer, "Message %d : %s\n\r\n\r%s", msg, b->head[msg - 1],
-	    b->msgs[msg - 1]);
-    page_string(ch->desc, buffer, 1);
-    return(1);
-}
-
-
-
-void board_fix_long_desc(struct Board *b) 
-{
-}
-
-
-int board_show_board(struct obj_data* board, struct char_data *ch,
-		     char *arg, struct Board *b)
-{
-    int i;
-    char buf[MAX_STRING_LENGTH], tmp[MAX_INPUT_LENGTH];
-  
-    one_argument(arg, tmp);
-  
-    if (!*tmp || 
-	get_obj_vis_accessible(ch, tmp) != board)
-	return(0);
-  
-    if (check_board_limits(ch, b, READ_BOARD))
-      return(1);    
-
-    if (b->writer) {
-	send_to_char("Sorry, but someone is writing a message\n\r",ch);
-	return(1);
-    }
-  
-    act("$n studies the board.", TRUE, ch, 0, 0, TO_ROOM);
-  
-    strcpy(buf,
-	   "This is a bulletin board. Usage: READ/REMOVE <messg #>, WRITE <header>\n\r");
-    if (!b->msg_num) {
-	strcat(buf, "The board is empty.\n\r");
-    } else {
-	sprintf(buf + strlen(buf), "There are %d messages on the board.\n\r",
-		b->msg_num);
-	for (i = 0; i < b->msg_num; i++)
-	    sprintf(buf + strlen(buf), "%-2d : %s\n\r", i + 1, b->head[i]);
-    }
-    page_string(ch->desc, buf, 1);
-  
-    return(1);
 }

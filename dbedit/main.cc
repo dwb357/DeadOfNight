@@ -145,11 +145,17 @@ main(int argc, char** argv)
     }
     
     endwin();
+
+    nocbreak();
+    echo();
 }
 
 void suspend(int)
 {
     endwin();				// clean up the screen
+
+    nocbreak();
+    echo();
 
     kill(0, SIGSTOP);			// actually suspend process
 
@@ -163,6 +169,9 @@ void suspend(int)
 void terminate(int signo)
 {
     endwin();				// clean up the screen
+
+    nocbreak();
+    echo();
 
     catch_signal(signo, SIG_DFL);	// so we really quit
    

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 05:37:27 $
-*  $Revision: 1.60 $
+*  $Date: 1997/12/11 04:06:37 $
+*  $Revision: 1.62 $
 */
 
 #include "config.h"
@@ -153,15 +153,8 @@ void command_interpreter(struct char_data *ch, char *argument, int expand)
     int real_level;
     
     if(ch->board)
-    {
-	/*
-	 **  what about trans/flee?  board_kludge_board (later)
-	 */
-	board_save_board(ch->board);
-	ch->board->writer = 0;
-	ch->board = 0;
-    }
-  
+	ch->board->done();
+
     if(ch->freeze) 
     {
 	send_to_char("You can't do anything, you are frozen from head to toe!\n\r",ch);

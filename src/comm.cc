@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: dwb $
-*  $Date: 1997/01/16 04:20:47 $
-*  $Revision: 1.29 $
+*  $Date: 1997/12/11 04:06:36 $
+*  $Revision: 1.31 $
 ************************************************************************* */
 
 #include "config.h"
@@ -655,11 +655,7 @@ void close_socket(struct descriptor_data *d)
 		do_save(d->character, "", 0);
 		set_descriptor(d->character, 0);
 		if(d->character->board)
-		{
-		    board_save_board(d->character->board);
-		    d->character->board->writer = 0;
-		    d->character->board = 0;
-		}
+		    d->character->board->done();
 	    }
 	} else {
 	    sprintf(buf, "Losing player: %s",

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/09 04:20:51 $
-*  $Revision: 1.35 $
+*  $Date: 1997/12/11 04:06:38 $
+*  $Revision: 1.37 $
 */
 
 #include "config.h"
@@ -56,10 +56,6 @@ extern "C"
 rent_info_t auto_rent_info =  {	0, 50 };
 rent_info_t default_rent_info = { 0, 35 };
 
-int House(struct room_data* rp, struct char_data *ch,
-	  OccurType type, int cmd, void *arg, SpecialProc *sp);
-int receptionist(struct char_data* targ, struct char_data *ch,
-		 OccurType type, int cmd, const void *arg, SpecialProc *sp);
 static void drop_unrented_obj(struct char_data* ch, struct obj_data* obj);
 
 int SaveChar(struct char_data* recep, struct char_data* ch,
@@ -312,7 +308,7 @@ int OfferChar(struct char_data* recep, struct char_data* ch,
 /*
   house routine for saved items.
   */
-class player_house 
+class player_house : public special_procedure<room_data>
 {
 protected:
     sstring_t*	mOwner;
@@ -327,6 +323,7 @@ protected:
 
 public:
     player_house(room_data* rp, char*& options = "")
+	: special_procedure<room_data>(rp)
     {
 	char	arg[80];
 
@@ -377,22 +374,11 @@ public:
 	    ss_free(mOwner);
     }
 
-    virtual bool handle_occur(struct room_data *targ, struct char_data* ch,
-			      OccurType type, int cmd, const void *arg,
-			      SpecialProc *sp)
-    {
-	if(type == occurCommand)
-	    return do_command(targ, ch, type, cmd, arg, sp);
-	    
-	return false;
-    }
-
-    virtual bool do_command(struct room_data *targ, 
-			    struct char_data *ch,
-			    OccurType type,
-			    int cmd,
-			    void const *arg,
-			    SpecialProc *sp)
+    virtual bool command(struct room_data *targ, 
+			 struct char_data *ch,
+			 int cmd,
+			 void const *arg,
+			 SpecialProc *sp)
     {
 	struct obj_cost cost;
 
@@ -469,26 +455,16 @@ public:
     }
 };
 
-int House(struct room_data *targ, struct char_data *ch,
+int House(room_data *targ, char_data *ch,
 	  OccurType type, int cmd, void const *arg, SpecialProc *sp) 
 {
-    player_house* house = (player_house*) sp->extra;
-
-    if(house)
-	return house->handle_occur(targ, ch, type, cmd, arg, sp);
-    else if(type == occurInit)
-    {
-	char* args = (char*) arg;
-	sp->extra = (dword) new player_house(targ, args);
-    }
-
-    return false;
+    return special_glue(targ, ch, type, cmd, arg, sp, (player_house*) 0);
 }
 
 /*
   receptionist object
   */
-class receptionist_object
+class receptionist_object : public special_procedure<char_data>
 {
 protected:
     rent_info_t	mRate;
@@ -496,6 +472,7 @@ protected:
 
 public:
     receptionist_object(char_data* rp, char*& options = "")
+	: special_procedure<char_data>(rp)
     {
 	char arg[MAX_INPUT_LENGTH];
 
@@ -522,23 +499,8 @@ public:
 	}
     }
 
-    virtual ~receptionist_object(void)
-    {
-    }
-
-    virtual bool handle_occur(struct char_data *targ, struct char_data* ch,
-			      OccurType type, int cmd, const void *arg,
-			      SpecialProc *sp)
-    {
-	if(type == occurCommand)
-	    return do_command(targ, ch, type, cmd, arg, sp);
-	    
-	return false;
-    }
-
-    virtual bool do_command(struct char_data *targ, 
+    virtual bool command(struct char_data *targ, 
 			    struct char_data *ch,
-			    OccurType type,
 			    int cmd,
 			    void const *arg,
 			    SpecialProc *sp)
@@ -690,17 +652,8 @@ public:
 int receptionist(struct char_data *targ, struct char_data *ch,
 		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    receptionist_object* house = (receptionist_object*) sp->extra;
-
-    if(house)
-	return house->handle_occur(targ, ch, type, cmd, arg, sp);
-    else if(type == occurInit)
-    {
-	char* args = (char*) arg;
-	sp->extra = (dword) new receptionist_object(targ, args);
-    }
-
-    return false;
+    return special_glue(targ, ch, type, cmd, arg, sp,
+			(receptionist_object*) 0);
 }
 
 void drop_unrented(struct char_data* ch)

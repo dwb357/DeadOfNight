@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/29 17:15:01 $
-*  $Revision: 1.26.2.4 $
+*  $Date: 1997/12/11 04:06:39 $
+*  $Revision: 1.32 $
 */
 
 /*  structures */
@@ -265,5 +265,59 @@ int script_special(game_data *targ, char_data *ch, OccurType type,
     /* utilities */
 void give_reimb_items(struct char_data* ch, int level);
 void npc_steal(struct char_data *ch,struct char_data *victim);
+
+template <class T> class special_procedure
+{
+protected:
+    T*		mData;
+
+public:
+    special_procedure(T* data)
+    {
+	mData = data;
+    }
+
+    virtual ~special_procedure(void)
+    {
+    }
+
+    virtual bool handle_occur(T* targ, char_data* ch,
+			      OccurType type, int cmd, const void* arg,
+			      SpecialProc* sp)
+    {
+	switch(type)
+	{
+	case occurCommand:	return command(targ, ch, cmd, arg, sp);
+	}
+
+	return false;
+    }
+
+    virtual bool command(T* targ, char_data* ch,
+			 int cmd, const void* arg,
+			 SpecialProc* sp)
+    {
+	return false;
+    }
+};
+
+template <class T, class N>
+int special_glue(T* targ, char_data* ch,
+		 OccurType type, int cmd,
+		 const void* arg, SpecialProc* sp,
+		 N* dummy)
+{
+    N* obj = (N*) sp->extra;
+
+    if(obj)
+	return obj->handle_occur(targ, ch, type, cmd, arg, sp);
+    else if(type == occurInit)
+    {
+	char* args = (char*) arg;
+	sp->extra = (dword) new N(targ, args);
+    }
+
+    return false;
+}
 
 #endif

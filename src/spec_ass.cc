@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/01 03:22:37 $
-*  $Revision: 1.49 $
+*  $Date: 1997/12/11 04:06:40 $
+*  $Revision: 1.51 $
 **************************************************************************/
 
 #include "config.h"
@@ -166,7 +166,7 @@ obj_proc_associations[] =
     MAKE_PROC(Fountain, interestCommand),
     MAKE_PROC(astral_berry, interestCommand),
     MAKE_PROC(atm_machine, interestCommand),
-    MAKE_PROC(board, interestCommand),
+    MAKE_PROC(board, interestCommand | interestInit),
     MAKE_PROC(book, interestCommand | interestCreate | interestDelete),
     MAKE_PROC(nodrop, interestCommand),
     MAKE_PROC(obj_hero_ring, interestCommand),
