@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/04/22 08:07:11 $
-*  $Revision: 1.48 $
+*  $Date: 2001/04/22 08:53:07 $
+*  $Revision: 1.49 $
 */
 #include "config.h"
 
@@ -36,6 +36,29 @@
 #include "spec.h"
 #include "multiclass.h"
 #include "util_num.h"
+
+int PsiDamageSave(char_data* att, char_data* vict, int damage)
+{
+    if(IsImmune(vict, IMM_PSIONIC))
+	damage = IMMUNE_DAMAGE(damage);
+
+    if(IsResist(vict, IMM_PSIONIC))
+	damage /= 2;
+
+    if(IsSusc(vict, IMM_PSIONIC))
+	damage *= 2;
+
+    int save = GET_INT(vict) + GET_WIS(vict) + GET_MAX_LEVEL(vict);
+    
+    save -= GET_INT(att) + GET_WIS(att) + GET_MAX_LEVEL(att);
+
+    save = min(95, max(save, 5));
+
+    if(number(1, 101) < save)
+	damage /= 2;
+
+    return damage;
+}
 
 /*** psionist skills ***/ 
 
@@ -505,11 +528,7 @@ void do_drain_mana(COMMAND_ARGS)
   if(!StartFight(ch, target, 1, false))
       return;
   
-  dam=dice(2, GET_MAX_LEVEL(ch)+GET_MAX_LEVEL(target));
-  if (IsImmune(target, IMM_PSIONIC) || ch->skills[SKILL_DRAIN_MANA].learned<dice(1,101))
-    dam=0;
-  else if (IsResist(target, IMM_PSIONIC))
-    dam /=2;
+  dam = PsiDamageSave(ch, target, dice(GET_MAX_LEVEL(ch), 2));
 
   mana_before=GET_MANA(target);
   use_mana(target, dam);
@@ -739,17 +758,9 @@ void do_psi_attack (COMMAND_ARGS)
     return;
   }
 
-  if (IsImmune(victim, IMM_PSIONIC))
-    dam =0;
-  if (IsResist(victim, IMM_PSIONIC))
-    dam /=2;
-  if (IsSusc(victim, IMM_PSIONIC))
-    dam *= 2;
-
-  if(DoPsiSaveCheck(victim))
-    dam /= 2;
-
   WAIT_STATE(ch, 4);
+
+  dam = PsiDamageSave(ch, victim, dam);
 
   if (!damage(ch, victim, dam, skill, NULL) && dam)
   {
@@ -824,20 +835,9 @@ void do_brainstorm (COMMAND_ARGS)
 	if(ch!=vict && !in_group(ch,vict)) {
 	    if(!CanHurt(ch, vict))
 		send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
-	    else {
-		int dam_delt=dam;
-		if (IsImmune(ch, IMM_PSIONIC))
-		    dam_delt = 0;
-		if(IsResist(ch, IMM_PSIONIC))
-		    dam_delt /=2;
-		if(IsSusc(ch, IMM_PSIONIC))
-		    dam_delt *=2;
-		if(DoPsiSaveCheck(vict))
-		    dam_delt /=2;
-		if(IsMindless(vict))
-		    dam_delt = 0;
-		damage(ch, vict, dam_delt, SKILL_BRAINSTORM, NULL);
-	    }
+	    else
+		damage(ch, vict, PsiDamageSave(ch, vict, dam),
+		       SKILL_BRAINSTORM, NULL);
 	}
     END;
 

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/01/17 19:59:57 $
-*  $Revision: 1.46 $
+*  $Date: 2001/04/18 22:28:18 $
+*  $Revision: 1.47 $
 */
 
 void slog(const char* str);
@@ -86,7 +86,6 @@ int IsLarge( char_data *ch);
 int SecurityCheck(char *arg, char *site);
 void CountChBits(char_data *ch, int flag, int fail, int *count);
 int IsMindless( char_data *ch);
-int DoPsiSaveCheck(char_data *vict);
 void ShifterTargetReaction (char_data *ch, char_data *targ);
 void DoesDisruptSpellAff(char_data *ch, obj_data *obj, int flag, int skillnum, int limit, int *count);
 void DoesDisruptAffect(char_data *ch, obj_data *obj, int *count);

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2001/04/18 22:34:31 $						  *
-*  $Revision: 1.148 $							  *
+*  $Author: smith $							  *
+*  $Date: 2001/04/22 05:39:18 $						  *
+*  $Revision: 1.149 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -326,31 +326,6 @@ int CountFollowers(char_data *ch, char_data* victim)
     }
 
     return(TRUE);
-}
-
-int DoPsiSaveCheck(char_data *vict)
-{
-    int mod=0;
-
-    switch(GET_RACE(vict)) {
-    case RACE_ELF:
-      mod = 5;
-      break;
-    case RACE_DWARF:
-    case RACE_HOBBIT:
-      mod = 10;
-      break;
-    case RACE_HALFELF:
-      mod = 2;
-      break;
-    default:
-      break;
-    }
-
-    if(number(1,101) > (GET_INT(vict)+GET_WIS(vict)+GET_MAX_LEVEL(vict)+mod))
-      return(FALSE);
-    else
-      return(TRUE);
 }
 
 /* The following function relates to the learning of skills by use -Rob */
