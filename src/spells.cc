@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1996/06/04 21:34:53 $
-*  $Revision: 1.20 $
+*  $Date: 1996/10/24 00:28:06 $
+*  $Revision: 1.21 $
 ************************************************************************* */
 
 #include "config.h"
@@ -801,7 +801,7 @@ const struct PolyType monsum_list[] =
     { "kobold",		15, MOB_FIRST_MONSUM + 2 },
     { "bugbear",	20, MOB_FIRST_MONSUM + 3 },
     { "cockatrice",	25, MOB_FIRST_MONSUM + 4 },
-    { "griffin",	30, MOB_FIRST_MONSUM + 5 },
+    { "griffon",	30, MOB_FIRST_MONSUM + 5 },
     { "behir",		50, MOB_FIRST_MONSUM + 6 },
     { 0 }
 };
