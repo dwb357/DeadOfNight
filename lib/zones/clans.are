@@ -3,9 +3,9 @@
 Brighly Lit Foyer~
   You're in a brightly lit corridor.  The path board room is to the
 north, while a hallway to the west leads further into the path house. 
-The southern wall is filled with a massive mural.
+Most of the southern wall is filled with a massive mural.
 ~
-0 520 0
+0 524808 0
 D0
 ~
 ~
@@ -14,6 +14,10 @@ D1
 ~
 ~
 0 0 7057
+D2
+~
+~
+0 0 7134
 D3
 ~
 ~
@@ -30,7 +34,7 @@ S
 Board Room~
   Not a sound can be heard in this room.
 ~
-0 1544 0
+0 525832 0
 D2
 ~
 ~
@@ -40,11 +44,11 @@ S
 Corridor~
   This brightly lit corridor has doors to each direction.
 ~
-0 520 0
+0 524808 0
 D0
 ~
 ~
-0 0 7053
+0 0 7138
 D1
 ~
 ~
@@ -64,17 +68,17 @@ Hospital~
 peaceful atmosphere makes you sure it's a wonderful place to relax.
 ~
 0 819752 0
-D2
+D1
 ~
 ~
-0 0 7052
+0 0 7138
 S
 #7054
 Jaymes' Office~
   This ornate office must certainly belong to an important and impressive
 individual.
 ~
-0 520 0
+0 524808 0
 D1
 ~
 ~
@@ -92,7 +96,7 @@ Storage Room~
 equipment.  You know from your internment lecture, that you should leave
 any unneeded equipment here and feel free to take what of it you need.
 ~
-0 520 0
+0 524808 0
 D0
 ~
 ~
@@ -107,7 +111,7 @@ Vault~
   This is the path's most secure vault.  Stored here are the most
 valuable of the path's belongings.
 ~
-0 520 0
+0 524808 0
 D1
 ~
 ~
@@ -551,6 +555,92 @@ D0
 ~
 0 0 7128
 S
+#7134
+Hall of Commerce~
+  This narrow corridor is packed with tiny shops.  The rush of varying
+sights, smells, and sounds is truly dizzying.
+~
+0 524808 0
+D0
+~
+~
+0 0 7050
+D1
+~
+~
+0 0 7136
+D3
+~
+~
+0 0 7135
+S
+#7135
+Banfiz's Shop of Horrors~
+  This small shop is dark and musty.  Musty old books line the shelves.
+~
+0 524808 0
+D1
+~
+~
+0 0 7134
+S
+#7136
+The Silver Rose~
+  This bright cheery establishment seems to be a fine place to sit down,
+have a brew and a fine meal.  The stairs in the corner would seem to
+promise available beds as well.
+~
+0 524808 0
+D3
+~
+~
+0 0 7134
+D4
+~
+~
+0 0 7137
+S
+#7137
+The Silver Rose Inn~
+  As promised, this would seem to be a fine place to rent a bed and stay
+the night.
+~
+0 524856 0
+D5
+~
+~
+0 0 7136
+S
+#7138
+Chapel~
+  This is a quiet and serene room, a quiet place to just take a break and
+contemplate the meaning of life and the vows you have taken.
+~
+0 525836 0
+D1
+~
+~
+0 0 7139
+D2
+~
+~
+0 0 7052
+D3
+~
+~
+0 0 7053
+S
+#7139
+Alcove~
+  You stand in a small brightly lit alcove.  Out the colored window you
+can vaguely spy the rose garden.
+~
+0 524808 0
+D3
+~
+~
+0 0 7138
+S
 #MOBILES
 #7050
 solarian guard~
@@ -559,12 +649,66 @@ A Solarian Guard stands here, carefully checking credentials.~
   Tall, handsome, and drop-deadly, you sure don't think you want to fight
 this guy just to get out of some lousy rose garden.
 ~
-65562 33554564 1000 A 5
-60 -20 -20 3400 8d8+60
+65562 33554564 1000 A 6
+75 -20 -20 4300 8d8+50
 0 0
 7 7 4 0 526336 0
 P
 blocker
+P
+generic_paladin
+#7051
+banfiz solarian~
+Banfiz~
+The mage Banfiz cheerily greets you.
+~
+  This withered old man appears to be at least a hundred years old.  By
+the hauned look in his eyes you feel certain he has an evil twin
+somewhere in the realms.
+~
+2 0 1000 A 2
+50 -30 -20 3400 4d8+40
+20000 0
+7 7 1
+P
+generic_mage
+P
+caster_for_hire
+#7052
+solarian bartender~
+the bartender~
+A swarthy bartender is here.
+~
+  This swarthy gentleman has the look of a retired seasoned adventurer
+about him, you feel it best if you didn't cause much of a scene tonight.
+~
+2 0 1000 A 4
+50 -20 -20 50d8+1200 2d8+40
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_warrior
+#7053
+solarian cleric~
+a cleric~
+A cleric in white robes stands beside a donation box.
+~
+  To convince this kindly gentleman to cast a spell upon you, all you
+need is make the proper donation.  Ok, all you really need do is type
+"buy <spell>" where <spell> is the name of the spell you wish him to
+cast.  He'll then deduct an appropriate amount from your cash and cast
+the spell.
+~
+2 0 1000 A 3
+41 -20 -20 40d8+1100 2d8+25
+100 0
+7 7 1
+P
+caster_for_hire
+P
+generic_cleric
 #7080
 guard zha van helsing~
 Van Helsing~
@@ -760,6 +904,28 @@ An ATM Machine is here, property of the Solarians.
 1000 0 0
 P
 atm_machine
+#7055
+ale~
+an ale~
+A pewter mug full of ale.
+~
+~
+17 0 1 0
+4 4 3 0
+1 2 1
+L
+1
+#7056
+barrel~
+a barrel~
+A barrel of water.
+~
+~
+17 0 1 0
+48 48 0 0
+20 100 1
+L
+1
 #7080
 fountain zha zombie haters anonymous~
 the fountain~
@@ -985,18 +1151,31 @@ board
 #1
 Clan Halls~
 7149 10 2
-M 0 7050 1 7057		solarian clan guard
+* solarian
+M 0 7050 2 7057		solarian clan guard
+M 0 7050 2 7057		solarian clan guard
+M 0 7051 1 7135		banfiz
+M 0 7052 1 7136		tavern keeper
+G 1 7055 1000 7052	ale
+G 2 7122 1000 7052	pint
+G 3 7056 1000 7052	barrel
+G 4 7111 1000 7052	loaf of bread
+G 5 7112 1000 7052	seed cake
+M 0 7053 1 7139		cleric
 O 0 7051 1 7050		solarian fountain
 O 0 7052 1 7051		solarian board
 O 0 7053 1 7051		solarian rulebook
 O 0 7054 1 7050		solarian atm machine
 D 0 7056 1 2		lock vault door
 D 0 7054 3 2		lock vault door
+* zha
 M 0 7080 1 7080		zha guard
 O 0 7080 1 7080		zha fountain
 O 0 7081 1 7080		zha atm machine
+* mystics
 O 0 7090 1 7091		mystic fountain
 O 0 7091 1 7095		mystic atm machine
+* diablos
 M 0 7110 1 7125
 M 0 7111 1 7120
 G 1 7110 1000 7111
@@ -1028,6 +1207,35 @@ M 0 7117 1 7124
 O 0 7118 1 7121			fountain
 S
 #SHOPS
+#7052
+7055
+7122
+7056
+7111
+7112
+0.9
+1.1
+0
+0
+0
+0
+0
+Sorry %s, but I seem to be out of those.~
+I'd be more interested if you had one.~
+I'm afraid I really don't have any more use for it than you do.~
+I'd love to have it, but it's right out of my price range.~
+Perhaps we'll offer credit at a future date, but not yet.~
+Thank you, %s.  Here's %d gold.~
+Here you are %s, that will be %d gold.~
+0
+0
+7052
+0
+7136
+8
+20
+0
+0
 #7111
 7116
 7114
