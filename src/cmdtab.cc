@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/03/26 01:23:52 $
-*  $Revision: 1.42 $
+*  $Date: 1997/04/01 05:46:37 $
+*  $Revision: 1.43 $
  */
 
 #include "config.h"
@@ -490,7 +490,7 @@ struct command_info cmd_list[] = {
   { "terrain", 418, WHILE_RESTING | whMounted, do_terrain, 0, 0 },
   { "donate", 419, WHILE_STANDING | whMounted, do_donate, 0, 0 },
   { "afk", 420, WHILE_SLEEPING | whMounted | whFighting, do_afk, 0, 0 },
-  { "allow", 421, WHILE_DEAD, do_allow, 1, GCMD_ALLOW },
+/* hole */
   { "combust", 422, WHILE_STANDING | whFighting, do_psi_attack, 1, 0 },
   { "thought", 423, WHILE_STANDING | whFighting, do_psi_attack, 1, 0 },
   { "constrict", 424, WHILE_STANDING | whFighting, do_psi_attack, 1, 0 },

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/28 23:23:24 $
-*  $Revision: 1.100 $
+*  $Date: 1997/04/30 04:43:29 $
+*  $Revision: 1.101 $
 ************************************************************************* */
 
 #include "config.h"
@@ -4015,53 +4015,6 @@ void do_judge( struct char_data *ch, char *argument, int cmd)
 	sprintf(buf, "$n has judged $N %s", the_flag->mesg);
 	act(buf, FALSE, ch, NULL, victim, TO_WORLD_NOTVICT);
     }
-}
-
-void do_allow(struct char_data *ch, char *argument, int cmd)
-{
-    flag_table allow_table[] =
-    {
-	{ "build",	0,		PLR_BUILDER,	"a builder"	},
-	{ "nobuild",	PLR_BUILDER,	0,		"not a builder" },
-	{ NULL }
-    };
-    flag_table* the_flag = 0;
-    char buf[256];
-    struct char_data* victim;
-    
-    argument = one_argument(argument, buf);
-    
-    if(!*buf)
-    {
-	send_to_char("Who do you wish to allow?\n\r", ch);
-	return;
-    }
-    
-    if((victim = get_char_vis(ch, buf)) == NULL)
-    {
-	send_to_char("Can't find that person.\n\r", ch);
-	return;
-    }
-    
-    if(!IS_PC(victim))
-    {
-	send_to_char("That's just a foolish mob!\n\r", ch);
-	return;
-    }
-    
-    one_argument(argument, buf);
-    
-    if(!*buf || !(the_flag = find_flag(buf, allow_table)))
-    {
-	send_to_char("Allow them to what?\n\r", ch);
-	return;
-    }
-    
-    victim->flags &= ~the_flag->bits_off;
-    victim->flags |= the_flag->bits_on;
-    
-    print_ch(ch, "You have made them %s\n\r", the_flag->mesg);
-    print_ch(victim, "You are now %s\n\r", the_flag->mesg);
 }
 
 int finger_input(process_t* proc, char* line, int len)

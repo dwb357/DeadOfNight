@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/16 07:15:29 $
-*  $Revision: 1.18 $
+*  $Date: 1997/04/01 05:46:35 $
+*  $Revision: 1.19 $
 */
 
 int shifter_form_test(int position);
@@ -20,7 +20,6 @@ void do_advance(struct char_data *ch, char *arg, int cmd);
 void do_afk(struct char_data *ch, char *arg, int cmd);
 void do_aggressive(struct char_data *ch, char *arg, int cmd);
 void do_alias(struct char_data *ch, char *arg, int cmd);
-void do_allow(struct char_data *ch, char *arg, int cmd);
 void do_animal_friendship(struct char_data *ch, char *arg, int cmd);
 void do_ansum(struct char_data* ch, char* argument, int cmd);
 void do_ask(struct char_data *ch, char *arg, int cmd);
