@@ -52,3 +52,16 @@ create CGuild
 	master		"Calibos"
 	entry		15
 end
+create CGuild
+	number	10
+	name	"Sherwood"
+	master	"Robinhood"
+	entry	15
+end
+create CGuild
+	number	11
+	name	"Mortals"
+	master	"Elyl"
+	entry	15
+end
+
