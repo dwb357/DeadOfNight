@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/02/16 06:45:29 $
-*  $Revision: 1.28 $
+*  $Date: 1999/02/16 07:05:02 $
+*  $Revision: 1.29 $
 */
 #include "config.h"
 
@@ -201,6 +201,8 @@ public:
 	    {
 		if(RoomHasProc(rp, god_protected))
 		{
+		    if(IS_AFFECTED(ch, AFF_CHARM))
+			ch = ch->master;
 		    act("$n is hit by a bolt of lightning from the blue.",
 			FALSE, ch, NULL, NULL, TO_ROOM);
 		    act("A lightning bolt strikes you from above.",
