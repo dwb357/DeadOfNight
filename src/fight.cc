@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:27 $
-*  $Revision: 1.146 $
+*  $Date: 1998/08/04 00:21:35 $
+*  $Revision: 1.147 $
 */
 
 #include "config.h"
@@ -2678,11 +2678,12 @@ attack_counts[] =
     {	SHIFTER_LEVEL_IND,	32,	3 },
     {	SHIFTER_LEVEL_IND,	16,	2 },
 
+    {	BARD_LEVEL_IND,		50,	4 },
+    {	BARD_LEVEL_IND,		32,	3 },
+    {	BARD_LEVEL_IND,		16,	2 },
+
     {	THIEF_LEVEL_IND,	50,	3 },
     {	THIEF_LEVEL_IND,	25,	2 },
-
-    {	BARD_LEVEL_IND,		50,	3 },
-    {	BARD_LEVEL_IND,		25,	2 },
 
     {	-1 }
 };
