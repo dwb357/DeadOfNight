@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author$							  *
-*  $Date$						  *
-*  $Revision$							  *
+*  $Author: smith $							  *
+*  $Date: 2002/10/12 09:32:52 $						  *
+*  $Revision: 1.177 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -2315,9 +2315,8 @@ string_block wizlist;
 void boot_players(const char* dir) {
     /* generate index table for the player file */
 #define GODS_PER_LEVEL 5
-booted=false;
     static struct wiz_info {
-        sstring_t title;
+        const char* title;
         int number;
         sstring_t members[GODS_PER_LEVEL];
     }
@@ -2335,7 +2334,6 @@ booted=false;
             {	"Supreme Taco" 	},
             {	(const char*) 0		}
         };
-booted=true;
 
     char_data* ch;
     PlayerDir* pd;
@@ -2368,15 +2366,13 @@ booted=true;
                     int len = strlen(GET_NAME(ch)) + strlen(GET_TITLE(ch)) + 4;
 
                     line = new char[len];
-#ifndef USE_GC
 
+#ifndef USE_GC
                     mm_perm(line, 1);
 #endif
 
                     snprintf(line, len, "%s %s\n\r", GET_NAME(ch), GET_TITLE(ch));
-booted=false;
                     ptr->members[ptr->number++] = line;
-booted=true;
                     delete[] line;
                 }
             } else {

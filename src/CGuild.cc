@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/04/12 18:30:26 $
-*  $Revision: 1.34 $
+*  $Date: 2002/05/20 22:20:21 $
+*  $Revision: 1.35 $
 ************************************************************************* */
 
 #include "system.h"
@@ -132,9 +132,9 @@ CGuild::CGuild(CTaggedFile*)
         : MTaggedObject("CGuild", this) {
     number = 0;
     name = "unnamed guild";
-    abbrev = NULL;
-    master = 0;
-    sponsor = 0;
+    abbrev = "";
+    master = "";
+    sponsor = "";
     level = 5;
     enlist = 5;
     eject = 5;

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.71 $
 */
 
 #include "system.h"
@@ -314,7 +314,7 @@ obj_data* parse_object(FILE* obj_f, int nr) {
     obj->in_obj = 0;
     obj->item_number = nr;
     obj->cont_weight = 0;
-    obj->loader = 0;
+    obj->loader = "";
 
     if(obj->type_flag == ITEM_LIGHT && obj->value[3] == 0)
         obj->value[3] = 100;
@@ -512,17 +512,17 @@ void obj_data::clear(void) {
     in_room = NOWHERE;
     memset(affected, 0, sizeof(obj_affected_type) * MAX_OBJ_AFFECT);
 
-    name = NULL;
-    description = NULL;
-    short_description = NULL;
-    action_description = NULL;
-    loader = NULL;
+    name = "";
+    description = "";
+    short_description = "";
+    action_description = "";
+    loader = "";
     carried_by = 0;
     equipped_by = 0;
 
     in_obj = 0;
 
-    char_name = NULL;
+    char_name = "";
     corpse_timer = 0;
     sound_timer = 0;
 

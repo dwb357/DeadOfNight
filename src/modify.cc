@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.24 $
 ************************************************************************ */
 
 #include "system.h"
@@ -48,7 +48,7 @@
 /* globals */
 room_data *world;              /* dyn alloc'ed array of rooms     */
 
-const sstring_t string_fields[] = {
+const char* string_fields[] = {
                                   "name",
                                   "short",
                                   "long",
@@ -60,7 +60,7 @@ const sstring_t string_fields[] = {
                                   "\n"
                               };
 
-const sstring_t room_fields[] = {
+const char* room_fields[] = {
                                 "name",		/* 1 */
                                 "description",
                                 "fs",
@@ -97,7 +97,7 @@ size_t room_length[] =
         50
     };
 
-const sstring_t skill_fields[] =
+const char* skill_fields[] =
     {
         "learned",
         "affected",
@@ -739,7 +739,7 @@ void page_string(descriptor_data *d, const char *str, int keep_internal) {
         d->showstr_head = str;
         d->showstr_point = 0;
     } else {
-        d->showstr_head = 0;
+        d->showstr_head = "";
         d->showstr_point = 0;
     }
 
@@ -757,7 +757,7 @@ void show_string(descriptor_data *d, const char *input) {
 
     if (*input) {
         if (d->showstr_head) {
-            d->showstr_head = 0;
+            d->showstr_head = "";
         }
         d->showstr_point = 0;
         return;
@@ -801,7 +801,7 @@ void show_string(descriptor_data *d, const char *input) {
     /* done! */
     if(!*src) {
         if(d->showstr_head) {
-            d->showstr_head = 0;
+            d->showstr_head = "";
         }
         d->showstr_point = 0;
     }

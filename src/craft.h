@@ -4,9 +4,9 @@
 /*
  * Copr. 1997-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.15 $
  */
 
 #include "db.h"
@@ -17,12 +17,12 @@ public:
     int			duration;
     int			skill;
     int			mana;
-    sstring_t		start_to_char;
-    sstring_t		start_to_room;
-    sstring_t		fail_to_char;
-    sstring_t		fail_to_room;
-    sstring_t		succ_to_char;
-    sstring_t		succ_to_room;
+    const char*		start_to_char;
+    const char*		start_to_room;
+    const char*		fail_to_char;
+    const char*		fail_to_room;
+    const char*		succ_to_char;
+    const char*		succ_to_room;
     int			hide;
 };
 
@@ -54,7 +54,7 @@ void abort_craft(char_data* ch);
 // things that can be created with the "craft" command
 class craft_types_t {
 public:
-    sstring_t	name;
+    const char*	name;
     void	(*proc)(char_data* ch, const craft_types_t* details);
     dword	object;
 };

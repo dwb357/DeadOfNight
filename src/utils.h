@@ -7,9 +7,9 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:52 $
+*  $Revision: 1.46 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -105,13 +105,13 @@ extern void SET_POS(char_data* ch, int position);
 
 #define GET_COND(ch, i) ((ch)->conditions[(i)])
 
-#define GET_IDENT(ch)	((ch)->name.data())
+#define GET_IDENT(ch)	((ch)->name.c_str())
 
-#define GET_REAL_NAME(ch) (real_character(ch)->name.data())
+#define GET_REAL_NAME(ch) (real_character(ch)->name.c_str())
 
-#define GET_NAME(ch)    ((ch)->short_descr.data())
+#define GET_NAME(ch)    ((ch)->short_descr.c_str())
 
-#define GET_TITLE(ch)   ((ch)->title.data())
+#define GET_TITLE(ch)   ((ch)->title.c_str())
 
 #define GET_CLASS(ch)   ((ch)->clss)
 
@@ -246,14 +246,14 @@ void WAIT_STATE(char_data* ch, int cycle);
 /* char name/short_desc(for mobs) or someone?  */
 
 #define PERS(ch, vict)	(CAN_SEE((vict), (ch)) ? \
-                         ((ch)->short_descr.data()) : "someone")
+                         ((ch)->short_descr.c_str()) : "someone")
 
-#define PERL(ch)     	((ch)->long_descr.data())
+#define PERL(ch)     	((ch)->long_descr.c_str())
 
-#define OBJ_NAME(obj)	((obj)->name.data())
-#define OBJ_DESC(obj)	((obj)->description.data())
-#define OBJ_SHORT(obj)	((obj)->short_description.data())
-#define OBJ_ACTION(obj)	((obj)->action_description.data())
+#define OBJ_NAME(obj)	((obj)->name.c_str())
+#define OBJ_DESC(obj)	((obj)->description.c_str())
+#define OBJ_SHORT(obj)	((obj)->short_description.c_str())
+#define OBJ_ACTION(obj)	((obj)->action_description.c_str())
 
 #define OBJS(obj, vict)	(CAN_SEE_OBJ((vict), (obj)) ? \
                          OBJ_SHORT(obj) : "something")

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.69 $
 ************************************************************************* */
 
 #include "system.h"
@@ -871,8 +871,7 @@ void do_wear(COMMAND_ARGS) {
     obj_data *obj_object;
     int keyword;
 
-booted=false;
-    static const sstring_t keywords[] = {
+    static const char* keywords[] = {
                                         "light",
                                         "finger", "finger",
                                         "neck", "neck",
@@ -888,13 +887,12 @@ booted=false;
                                         "wrist", "wrist",
                                         "onhand",
                                         "offhand",
-                                        " loaded",
+                                        "loaded",
                                         "ear", "ear",
                                         "eyes",
                                         "hover",
                                         "\n"
                                     };
-booted=true;
 
     argument_interpreter(argument, arg1, arg2);
     if (!*arg1)

@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.10 $
 ************************************************************************* */
 
 #include "system.h"
@@ -52,13 +52,13 @@ descriptor_data::descriptor_data(bool stack)
     *buf = '\0';
     sstr = NULL;
     input_fun = NULL;
-    showstr_head = 0;
+    showstr_head = "";
     showstr_point = 0;
     *last_input= '\0';
     character = 0;
     snoop.snooping = 0;
     snoop.snoop_by = 0;
-    hostname = 0;
+    hostname = "";
     pwd_attempt = 0;
 }
 

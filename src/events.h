@@ -4,9 +4,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:50 $
+*  $Revision: 1.20 $
  */
 
 #include "util_mem.h"
@@ -66,7 +66,7 @@ public:
 
     // generic accessors
     const char*	tag(void) const            {
-        return m_tag;
+        return m_tag.c_str();
     }
     void	tag(const char* fmt, va_list args);
     void	tag(const char* tag, ...);

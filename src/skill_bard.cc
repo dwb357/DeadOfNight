@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.76 $
 */
 #include "system.h"
 
@@ -95,7 +95,7 @@ public:
                          WHILE_SITTING | whFighting,
                          (iFlags | TAR_SONG) & ~TAR_SKILL,
                  iLevels) {
-        title = 0;
+        title = "";
         flags = 0;
         tempo = 0;
         instrument = 0;
@@ -313,7 +313,7 @@ retry:
         delete[] lines;
 
         // hope this works! :)
-        song->title = 0;
+        song->title = "";
 
         // move along - nothing to see here.
         ptr = fgets(buf, sizeof(buf), fp);

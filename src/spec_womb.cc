@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:52 $
+*  $Revision: 1.38 $
 */
 #include "system.h"
 
@@ -49,12 +49,12 @@ enum
     need_start = need_class | need_race | need_sex
 };
 
-static sstring_t state_names[] = {
-                                       "class",
-                                       "race",
-                                       "sex",
-                                       "\n"
-                                   };
+static const char* state_names[] = {
+    "class",
+    "race",
+    "sex",
+    "\n"
+};
 
 typedef map<GAMEDATA, dword, less<GAMEDATA>, ptrfree>	womb_states_t;
 womb_states_t	womb_states;
@@ -174,7 +174,7 @@ void womb_fetuses(char_data* ch) {
         char_data*	who = FindChar((*it).first);
         char		buf[256];
 
-        snprintbit((*it).second, state_names, buf,sizeof(buf));
+        snprintbit((*it).second, state_names, buf, sizeof(buf));
 
         if(who)
             print_ch(ch, "%-15.15s  %2d - %s\n\r",
@@ -219,7 +219,7 @@ void	womb_class(char_data* ch, const char* cmd) {
         ch->clss = GET_RACE(ch) == RACE_LYCANTH ? CLASS_SHIFTER : 0;
 
         do {
-            const sstring_t*	names;
+            const char**	names;
 
             cmd = one_argument(cmd, buf);
 

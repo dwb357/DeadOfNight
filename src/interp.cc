@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:50 $
+*  $Revision: 1.110 $
 */
 
 #include "system.h"
@@ -385,7 +385,7 @@ int parse_name(const char *arg, char *name) {
 class con_state {
 public:
     int echo;
-    sstring_t mesg;
+    const char* mesg;
 }
 con_states[] =
     {

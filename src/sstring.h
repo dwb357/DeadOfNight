@@ -4,129 +4,40 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:52 $
+*  $Revision: 1.14 $
  */
 
 #include <cstdio>
 #include <list>
+#include <string>
 
-#define SS_HASH         8197
-
-
-extern bool booted;
-
-class sstring_ref;
-
-class sstring_t {
+class sstring_t : public std::string
+{
 public:
-    sstring_t(void);
-    sstring_t(const char* src);
-    sstring_t(const sstring_t& src);
+    sstring_t(void) {}
+    sstring_t(const char* src) : std::string(src) {}
+    sstring_t(const sstring_t& src) : std::string(src) {}
+    sstring_t(const std::string& src) : std::string(src) {}
     sstring_t(FILE* fp);
-    ~sstring_t(void);
 
-    void	fread(FILE* fp);
+    void	lcase();
 
-    sstring_t&	operator=(const char* src);
-    sstring_t&	operator=(const sstring_t& src);
-
-    int		compare(const char* src) const;
-    int		compare(const sstring_t& src) const;
-
-    bool	operator!(void) const {
-        return length() == 0;
+    operator const char*(void) const {
+	return c_str();
     }
 
     operator bool(void) const {
-        return length() != 0;
+	return 0 != size();
     }
 
-    bool	operator==(const char* src) const;
-    bool	operator==(const sstring_t& src) const;
-
-    bool	operator!=(const char* src) const;
-    bool	operator!=(const sstring_t& src) const;
-
-    bool	operator<(const char* src) const;
-    bool	operator<(const sstring_t& src) const;
-
-    bool	operator>(const char* src) const;
-    bool	operator>(const sstring_t& src) const;
-
-    bool	operator<=(const char* src) const;
-    bool	operator<=(const sstring_t& src) const;
-
-    bool	operator>=(const char* src) const;
-    bool	operator>=(const sstring_t& src) const;
-
-    int		length(void) const;
-    const char*	data(void) const;
-
-    operator const char*(void) const	{
-        return data();
+    bool operator!(void) const {
+	return 0 == size();
     }
 
-    static void	stats(FILE* fp);
-    void lcase();
-private:
-    sstring_ref* mData;
+    void	fread(FILE* fp);
 };
-
-inline sstring_t::sstring_t(void) {
-    mData = NULL;
-}
-
-inline bool sstring_t::operator==(const char* src) const {
-    return compare(src) == 0;
-}
-
-inline bool sstring_t::operator==(const sstring_t& src) const {
-    return compare(src) == 0;
-}
-
-inline bool sstring_t::operator!=(const char* src) const {
-    return compare(src) != 0;
-}
-
-inline bool sstring_t::operator!=(const sstring_t& src) const {
-    return compare(src) != 0;
-}
-
-inline bool sstring_t::operator<(const char* src) const {
-    return compare(src) < 0;
-}
-
-inline bool sstring_t::operator<(const sstring_t& src) const {
-    return compare(src) < 0;
-}
-
-inline bool sstring_t::operator>(const char* src) const {
-    return compare(src) > 0;
-}
-
-inline bool sstring_t::operator>(const sstring_t& src) const {
-    return compare(src) > 0;
-}
-
-inline bool sstring_t::operator<=(const char* src) const {
-    return compare(src) <= 0;
-}
-
-inline bool sstring_t::operator<=(const sstring_t& src) const {
-    return compare(src) <= 0;
-}
-
-inline bool sstring_t::operator>=(const char* src) const {
-    return compare(src) >= 0;
-}
-
-inline bool sstring_t::operator>=(const sstring_t& src) const {
-    return compare(src) >= 0;
-}
-
-void ss_audit(FILE* fp);
 
 extern sstring_t gEmptyString;
 

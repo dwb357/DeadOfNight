@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:15 $
-*  $Revision: 1.29.2.2 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:09 $
+*  $Revision: 1.30 $
  ************************************************************************* */
 
 #include "system.h"
@@ -326,7 +326,7 @@ void do_write(COMMAND_ARGS) {
         act("$p is no good for writing with.",FALSE,ch,pen,0,TO_CHAR);
     } else if (paper->type_flag != ITEM_NOTE)    {
         act("You can't write on $p.", FALSE, ch, paper, 0, TO_CHAR);
-    } else if (paper->action_description) {
+    } else if (paper->action_description.size()) {
         send_to_char("There's something written on it already.\n\r", ch);
         return;
     } else {

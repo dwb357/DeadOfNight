@@ -4,9 +4,9 @@
 /*
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.9 $
  */
 
 #include "sstring.h"
@@ -16,7 +16,7 @@ class parse_table;
 class parse_entry {
 public:
     int			same_len;
-    sstring_t 		key;
+    const char*		key;
     void*		data;
     parse_table* 	next;
 };

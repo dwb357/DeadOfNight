@@ -8,9 +8,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.61 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -131,8 +131,7 @@ public:
 
     int pcs_in_zone;		/* count of pc's in this zone	      */
 
-    zone_data(void) {
-        name = 0;
+    zone_data(void) : name() {
     }
 
     /*

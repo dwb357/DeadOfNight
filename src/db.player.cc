@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:50 $
+*  $Revision: 1.137 $
  */
 
 
@@ -299,7 +299,8 @@ int getint(uqword* word, int bytes, FILE* fp) {
     return 0;
 }
 
-int putsstring(const sstring_t& string, FILE* fp) {
+int putsstring(const sstring_t& string, FILE* fp) 
+{
     size_t len;
 
     if(!string)
@@ -341,7 +342,8 @@ int getstring(char** string, FILE* fp) {
     return fread(*string, sizeof(char), len, fp) != len;
 }
 
-int getsstring(sstring_t& string, FILE* fp) {
+int getsstring(sstring_t& string, FILE* fp) 
+{
     word len;
     unsigned char data;
 

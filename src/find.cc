@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:50 $
+*  $Revision: 1.27 $
 */
 
 #include "system.h"
@@ -628,15 +628,13 @@ obj_data *get_obj_vis_accessible(char_data *ch, const char *name, game_test_func
 
 int generic_find(const char *arg, int bitvector, char_data *ch,
                  char_data **tar_ch, obj_data **tar_obj) {
-booted=false;
-    static const sstring_t ignore[] = {
+    static const char* ignore[] = {
                                       "the",
                                       "in",
                                       "on",
                                       "at",
                                       "\n"
                                   };
-booted=true;
     char name[256];
 
     if(tar_ch)

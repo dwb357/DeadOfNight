@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.69 $
 */
 #include "system.h"
 
@@ -39,10 +39,9 @@
 /*** shapeshifter skills ***/
 
 void do_form(COMMAND_ARGS) {
-booted=false;
     static class form_stuff {
     public:
-        sstring_t name;
+        const char* name;
         int att_type;
     }
     forms[] =
@@ -55,7 +54,6 @@ booted=false;
             { "whips",   TYPE_WHIP },
             { (const char*) 0,         0 }
         };
-booted=true;
 
     int i;
     char name[MAX_INPUT_LENGTH];

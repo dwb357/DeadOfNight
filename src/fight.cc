@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/13 01:26:45 $
+*  $Revision: 1.272 $
 */
 
 #include "system.h"
@@ -1259,122 +1259,119 @@ void dam_message(int dam, char_data *ch, char_data *victim,
     obj_data *wield;
     char *buf;
     int factor;
-booted=false;
     static class dam_weapon_type {
     public:
         int max_dam;		/* max damage for which to use this message */
-        sstring_t to_room;
-        sstring_t to_char;
-        sstring_t to_victim;
+        const char* to_room;
+        const char* to_char;
+        const char* to_victim;
     }
     dam_weapons[] = {
-
-                        {
-                            1,
-                            "$n bruises $N with $s #w.",
-                            "You bruise $N as you #w $M.",
-                            "$n bruises you as $e #W you." },
-
-                        {
-                            2,
-                            "$N flinches as $n #W $M.",
-                            "$N flinches as you #w $M.",
-                            "You flinch as $n #W you."},
-
-                        {
-                            4,
-                            "$n #W $N.",
-                            "You #w $N.",
-                            "$n #W you."},
-
-                        {
-                            8,
-                            "$n #W $N hard.",
-                            "You #w $N hard.",
-                            "$n #W you hard."},
-
-                        {
-                            16,
-                            "$n #W $N extremely well.",
-                            "You #w $N extremely well.",
-                            "$n #W you extremely well."},
-
-                        {
-                            32,
-                            "$n massacres $N with $s #w.",
-                            "You massacre $N with your #w.",
-                            "$n massacres you with $s #w."},
-
-                        {
-                            64,
-                            "$n pulverizes $N with an amazing #w.",
-                            "You pulverize $N with your amazing #w.",
-                            "$n pulverizes you with an amazing #w."},
-
-                        {
-                            72,
-                            "$n annihilates $N with an astounding #w.",
-                            "You annihilate $N with your astounding #w.",
-                            "$n annihilates you with an astounding #w."},
-
-                        {
-                            80,
-                            "$n obliterates $N.",
-                            "You obliterate $N.",
-                            "$n obliterates you!"},
-
-                        {
-                            88,
-                            "$N staggers under $n's powerful #w!",
-                            "You stagger $N with your powerful #w!",
-                            "You stagger from $n's powerful #w!"},
-
-                        {
-                            96,
-                            "$n brutally mauls $N!",
-                            "You brutally maul $N!",
-                            "$n brutally mauls you!"},
-
-                        {
-                            100,
-                            "$n destroys $N with $s #w!",
-                            "You destroy $N with your #w!",
-                            "$n #W you and you cry out from the pain!"},
-
-                        {
-                            101,
-                            "$n #W through $N's head in a horrific spray of blood!!",
-                            "You #w through $N's head in a horrific spray of blood!!",
-                            "The last thing you see is $n deliver a horrific #w to your head.."}
-
-                    };
+	{
+	    1,
+	    "$n bruises $N with $s #w.",
+	    "You bruise $N as you #w $M.",
+	    "$n bruises you as $e #W you."
+	},
+	{
+	    2,
+	    "$N flinches as $n #W $M.",
+	    "$N flinches as you #w $M.",
+	    "You flinch as $n #W you."
+	},
+	{
+	    4,
+	    "$n #W $N.",
+	    "You #w $N.",
+	    "$n #W you."
+	},
+	{
+	    8,
+	    "$n #W $N hard.",
+	    "You #w $N hard.",
+	    "$n #W you hard."
+	},
+	{
+	    16,
+	    "$n #W $N extremely well.",
+	    "You #w $N extremely well.",
+	    "$n #W you extremely well."
+	},
+	{
+	    32,
+	    "$n massacres $N with $s #w.",
+	    "You massacre $N with your #w.",
+	    "$n massacres you with $s #w."
+	},
+	{
+	    64,
+	    "$n pulverizes $N with an amazing #w.",
+	    "You pulverize $N with your amazing #w.",
+	    "$n pulverizes you with an amazing #w."
+	},
+	{
+	    72,
+	    "$n annihilates $N with an astounding #w.",
+	    "You annihilate $N with your astounding #w.",
+	    "$n annihilates you with an astounding #w."
+	},
+	{
+	    80,
+	    "$n obliterates $N.",
+	    "You obliterate $N.",
+	    "$n obliterates you!"
+	},
+	{
+	    88,
+	    "$N staggers under $n's powerful #w!",
+	    "You stagger $N with your powerful #w!",
+	    "You stagger from $n's powerful #w!"
+	},
+	{
+	    96,
+	    "$n brutally mauls $N!",
+	    "You brutally maul $N!",
+	    "$n brutally mauls you!"
+	},
+	{
+	    100,
+	    "$n destroys $N with $s #w!",
+	    "You destroy $N with your #w!",
+	    "$n #W you and you cry out from the pain!"
+	},
+	{
+	    101,
+	    "$n #W through $N's head in a horrific spray of blood!!",
+	    "You #w through $N's head in a horrific spray of blood!!",
+	    "The last thing you see is $n deliver a horrific #w to your head.."
+	}
+    };
     dam_weapon_type misses[] = {
-                                          {
-                                              0,
-                                              "$n misses $N.",
-                                              "You miss $N.",
-                                              "$n misses you."
-                                          },
-
-                                          {
-                                              0,
-                                              "$n swings in the direction of $N.",
-                                              "You swing at $N.",
-                                              "$n swings at you."	},
-
-                                          {
-                                              0,
-                                              "$n aims for $N but misses!",
-                                              "You aim for $N but miss!",
-                                              "$n aims for you but misses!"   },
-
-                                          {
-                                              0,
-                                              "$n tries to #w $N, but just misses.",
-                                              "You try to #w $N, but just miss $M.",
-                                              "You feel a slight breeze as $n barely misses you."    }
-
-                                      };
+	{
+	    0,
+	    "$n misses $N.",
+	    "You miss $N.",
+	    "$n misses you."
+	},
+	{
+	    0,
+	    "$n swings in the direction of $N.",
+	    "You swing at $N.",
+	    "$n swings at you."	
+	},
+	{
+	    0,
+	    "$n aims for $N but misses!",
+	    "You aim for $N but miss!",
+	    "$n aims for you but misses!"  
+	},
+	{
+	    0,
+	    "$n tries to #w $N, but just misses.",
+	    "You try to #w $N, but just miss $M.",
+	    "You feel a slight breeze as $n barely misses you."   
+	}
+    };
     dam_weapon_type *ptr;
 
     w_type -= FIRST_WEAPON_DAMAGE; /* Change to base of table with text */
@@ -2034,8 +2031,7 @@ void death_cries(char_data* ch, char_data* victim, int death_type) {
     char victbuf[256];
     const char* message;
 
-booted=false;
-    static sstring_t death_messages[] =
+    static const char* death_messages[] =
         {
             ACT_RED "### $N was just killed by $n in cold blood." ACT_NORMAL,
             ACT_RED "### $N was just killed by $n mercilessly." ACT_NORMAL,
@@ -2044,7 +2040,6 @@ booted=false;
             ACT_RED "### $N was just massacred to death by $n." ACT_NORMAL,
             ACT_RED "### $N just became vitality impaired." ACT_NORMAL
         };
-booted=true;
 
     REMOVE_BIT(victim->flags, PLR_PKILLER);
     REMOVE_BIT(victim->flags, PLR_THIEF);

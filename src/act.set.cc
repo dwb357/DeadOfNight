@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.54 $
 */
 
 #include "system.h"
@@ -68,8 +68,8 @@ typedef  union
 
 class  Variable {
 public:
-    sstring_t		name;
-    sstring_t		desc;
+    const char*		name;
+    const char*		desc;
     VariableType	type;
     charVar		offset;
     int			level;
@@ -673,7 +673,7 @@ static int var_guild(char_data* ch,
     int		guild = atoi(arg);
 
     CGuild* tclan = CGuild::FindGuild("Clans");
-    sstring_t clans_leader = "";
+    sstring_t clans_leader("");
     if(tclan)
         clans_leader = tclan->Master();
     if((ch->trust < TRUST_LORD) && (ch->name != clans_leader))
@@ -690,7 +690,7 @@ static int var_glevel(char_data* ch,
     int		guild_level = atoi(arg);
 
     CGuild* tclan = CGuild::FindGuild("Clans");
-    sstring_t clans_leader = "";
+    sstring_t clans_leader("");
     if(tclan)
         clans_leader = tclan->Master();
     if((ch->trust < TRUST_LORD) && (ch->name != clans_leader))

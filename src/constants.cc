@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.91 $
 ************************************************************************* */
 
 #include "system.h"
@@ -17,7 +17,7 @@
 #include "race.h"
 #include "spells.h"
 
-const sstring_t spell_wear_off_msg[MAX_SKILLS] = {
+const char* spell_wear_off_msg[MAX_SKILLS] = {
     "RESERVED DB.C",
     "You feel less protected.",
     "!Teleport!",
@@ -289,7 +289,7 @@ const int movement_loss[]= {
     20				/* Submarine  */
 };
 
-const sstring_t dirs[] = {
+const char* dirs[] = {
     "north",
     "east",
     "south",
@@ -299,7 +299,7 @@ const sstring_t dirs[] = {
     "\n"
 };
 
-const sstring_t dir_desc[] = {
+const char* dir_desc[] = {
     "to the north",
     "to the east",
     "to the south",
@@ -308,7 +308,7 @@ const sstring_t dir_desc[] = {
     "downwards"
 };
 
-const sstring_t dir_from[] = {
+const char* dir_from[] = {
     "from the south",
     "from the west",
     "from the north",
@@ -317,7 +317,7 @@ const sstring_t dir_from[] = {
     "from above"
 };
 
-const sstring_t ItemDamType[] = {
+const char* ItemDamType[] = {
     "seared",
     "frozen",
     "electrified",
@@ -325,7 +325,7 @@ const sstring_t ItemDamType[] = {
     "corroded"
 };
 
-const sstring_t weekdays[7] = {
+const char* weekdays[7] = {
     "the Day of the Moon",
     "the Day of the Bull",
     "the Day of the Deception",
@@ -335,7 +335,7 @@ const sstring_t weekdays[7] = {
     "the Day of the Sun"
 };
 
-const sstring_t month_name[17] = {
+const char* month_name[17] = {
     "Month of Winter",		/* 0 */
     "Month of the Winter Wolf",
     "Month of the Frost Giant",
@@ -355,7 +355,7 @@ const sstring_t month_name[17] = {
     "Month of the Great Evil"
 };
 
-const sstring_t where[] = {
+const char* where[] = {
     "<used as light>    ",
     "<worn on finger>   ",
     "<worn on finger>   ",
@@ -381,7 +381,7 @@ const sstring_t where[] = {
     "<hovering about>   "
 };
 
-const sstring_t drinknames[]= {
+const char* drinknames[]= {
     "water",
     "beer",
     "wine",
@@ -453,7 +453,7 @@ const int drink_aff[][3] = {
     { 0, 0, 0}
 };
 
-const sstring_t color_liquid[]= {
+const char* color_liquid[]= {
     "clear",
     "brown",
     "clear",
@@ -474,14 +474,14 @@ const sstring_t color_liquid[]= {
     "\n"
 };
 
-const sstring_t fullness[] = {
+const char* fullness[] = {
     "less than half ",
     "about half ",
     "more than half ",
     ""
 };
 
-const sstring_t item_types[] = {
+const char* item_types[] = {
     "UNDEFINED",
     "LIGHT",
     "SCROLL",
@@ -511,7 +511,7 @@ const sstring_t item_types[] = {
     "\n"
 };
 
-const sstring_t wear_bits[] = {
+const char* wear_bits[] = {
     "TAKE",
     "FINGER",
     "NECK",
@@ -536,7 +536,7 @@ const sstring_t wear_bits[] = {
     "\n"
 };
 
-const sstring_t extra_bits[] = {
+const char* extra_bits[] = {
     "GLOW",
     "HUM",
     "METAL",
@@ -571,7 +571,7 @@ const sstring_t extra_bits[] = {
     "\n"
 };
 
-const sstring_t rest_bits[] = {
+const char* rest_bits[] = {
     "!MAGE",			// 0
     "!CLERIC",
     "!WARRIOR",
@@ -607,7 +607,7 @@ const sstring_t rest_bits[] = {
     "\n"
 };
 
-const sstring_t room_bits[] = {
+const char* room_bits[] = {
     "DARK",
     "DEATH",
     "!MOB",
@@ -633,7 +633,7 @@ const sstring_t room_bits[] = {
 };
 
 
-const sstring_t exit_bits[] = {
+const char* exit_bits[] = {
     "IS-DOOR",
     "CLOSED",
     "LOCKED",
@@ -644,7 +644,7 @@ const sstring_t exit_bits[] = {
     "\n"
 };
 
-const sstring_t sector_types[] = {
+const char* sector_types[] = {
     "Inside",
     "City",
     "Field",
@@ -658,7 +658,7 @@ const sstring_t sector_types[] = {
     "\n"
 };
 
-const sstring_t equipment_types[] = {
+const char* equipment_types[] = {
     "",
     "Worn on right finger",
     "Worn on left finger",
@@ -685,7 +685,7 @@ const sstring_t equipment_types[] = {
     "\n"
 };
 
-const sstring_t affected_bits[] = {
+const char* affected_bits[] = {
     "BLIND",
     "INVISIBLE",
     "REGENERATION",
@@ -721,7 +721,7 @@ const sstring_t affected_bits[] = {
     "\n"
 };
 
-const sstring_t immunity_names[] = {
+const char* immunity_names[] = {
     "FIRE",
     "COLD",
     "ELECTRICITY",
@@ -747,7 +747,7 @@ const sstring_t immunity_names[] = {
     "\n"
 };
 
-const sstring_t apply_types[] = {
+const char* apply_types[] = {
     "NONE",
     "STR",
     "DEX",
@@ -807,7 +807,7 @@ const sstring_t apply_types[] = {
     "\n"
 };
 
-const sstring_t pc_class_types[] = {
+const char* pc_class_types[] = {
     "mage",
     "cleric",
     "warrior",
@@ -822,7 +822,7 @@ const sstring_t pc_class_types[] = {
 };
 
 // avoid ugly hack by making an almost redundent constant - Smith
-const sstring_t pc_class_plurals[] = {
+const char* pc_class_plurals[] = {
     "mages",
     "clerics",
     "warriors",
@@ -836,7 +836,7 @@ const sstring_t pc_class_plurals[] = {
     "\n"
 };
 
-const sstring_t action_bits[] = {
+const char* action_bits[] = {
     "SPEC",
     "SENTINEL",
     "SCAVENGER",
@@ -869,7 +869,7 @@ const sstring_t action_bits[] = {
     "\n"
 };
 
-const sstring_t player_bits[] = {
+const char* player_bits[] = {
     "BRIEF",
     "CONTINUOUS",
     "COMPACT",
@@ -896,7 +896,7 @@ const sstring_t player_bits[] = {
     "\n"
 };
 
-const sstring_t position_types[] = {
+const char* position_types[] = {
     "Dead",
     "Mortally wounded",
     "Incapacitated",
@@ -908,7 +908,7 @@ const sstring_t position_types[] = {
     "\n"
 };
 
-const sstring_t connected_types[]	= {
+const char* connected_types[]	= {
     "Playing",
     "Get Name",
     "Get Password",
@@ -1280,21 +1280,21 @@ const race_info_struct race_info[] = {
     {	"half-ogre",	{ 26, 26, 26, 26, 26 },	{  3,  3,  3,  3,  1  }},
 };
 
-const sstring_t zone_resets[]= {
+const char* zone_resets[]= {
     "No Reset",
     "Reset deserted",
     "Reset always",
     "\n"
 };
 
-const sstring_t zn_door_states[]= {
+const char* zn_door_states[]= {
     "Opened",
     "Closed",
     "Locked",
     "\n"
 };
 
-const sstring_t tel_types[]= {
+const char* tel_types[]= {
     "LOOK",
     "COUNT",
     "RANDOM",
@@ -1302,7 +1302,7 @@ const sstring_t tel_types[]= {
     "\n"
 };
 
-const sstring_t contain_bits[]= {
+const char* contain_bits[]= {
     "CLOSABLE",
     "PICKPROOF",
     "CLOSED",
@@ -1310,14 +1310,14 @@ const sstring_t contain_bits[]= {
     "\n"
 };
 
-const sstring_t sex_types[]= {
+const char* sex_types[]= {
     "NEUTER",
     "MALE",
     "FEMALE",
     "\n"
 };
 
-const sstring_t moon_stages[] = {
+const char* moon_stages[] = {
     "no moon",				// 0
     "a waxing sliver of a moon",	// 1
     "a waxing sliver of a moon",	// 2
@@ -1353,7 +1353,7 @@ const sstring_t moon_stages[] = {
 }
 ;
 
-const sstring_t instrument_types[] = {
+const char* instrument_types[] = {
     "NONE",
     "STRING",
     "WOODWIND",

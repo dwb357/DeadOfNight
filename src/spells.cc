@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:52 $
+*  $Revision: 1.56 $
 ************************************************************************* */
 
 #include "system.h"
@@ -163,7 +163,7 @@ REGISTER_SPELL(creation, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 
 class PolyType {
 public:
-    sstring_t name;
+    const char* name;
     int  level;
     int  number;
 };

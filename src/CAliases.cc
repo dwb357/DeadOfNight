@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:48 $
+*  $Revision: 1.14 $
 ************************************************************************* */
 
 #include "system.h"
@@ -34,7 +34,7 @@ void CAliases::erase() {
     }
 }
 
-void CAliases::Add(sstring_t& pattern, sstring_t& alias) {
+void CAliases::Add(const char* pattern, const char* alias) {
     Delete(pattern);
 
     mAliases[pattern] = alias;
@@ -61,7 +61,7 @@ const char* CAliases::Find(const char* pattern) const {
         return NULL;
 }
 
-void CAliases::Delete(sstring_t& pattern) {
+void CAliases::Delete(const char* pattern) {
     iterator it = mAliases.find(pattern);
 
     if(it != mAliases.end()) {
@@ -112,10 +112,7 @@ bool CAliases::Write(FILE* fp) const {
         return true;
 
     for(const_iterator it = mAliases.begin() ; it != mAliases.end() &&cnt>0; it++, cnt--) {
-        sstring_t temp1,temp2;
-        temp1=(*it).first;
-        temp2=(*it).second;  
-        if(putsstring(temp1, fp) || putsstring(temp2, fp))
+        if(putsstring((*it).first, fp) || putsstring((*it).second, fp))
             return true;
     }
 
@@ -144,10 +141,7 @@ void do_alias(COMMAND_ARGS) {
                 argument++;
 
             if(*argument) {
-                sstring_t temp1,temp2;
-                temp1=key;
-                temp2=argument;
-                ch->aliases.Add(temp1, temp2);
+                ch->aliases.Add(key, argument);
                 if (ch->aliases.Size()>127) {
                     send_to_char("You are over the alias save size limit!\n\r", ch);
                     send_to_char("Remove some aliases if you want them to save properly.\n\r", ch);
@@ -166,8 +160,7 @@ void do_unalias(COMMAND_ARGS) {
     argument = one_argument(argument, key);
 
     if(!ch->aliases.empty() && ch->aliases.Aliased(key)) {
-        sstring_t temp=key;
-        ch->aliases.Delete(temp);
+        ch->aliases.Delete(key);
     } else
         send_to_char("That isn't aliased\n\r", ch);
 }

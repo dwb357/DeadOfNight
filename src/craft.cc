@@ -2,9 +2,9 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.27 $
 ************************************************************************* */
 
 #include "system.h"
@@ -126,21 +126,19 @@ void do_abort(COMMAND_ARGS) {
 }
 
 
-void do_craft(COMMAND_ARGS) {
-
-booted=false; // static init of sstring_t, dont worry about freeing.
+void do_craft(COMMAND_ARGS) 
+{
     static craft_types_t	craft_types[] = {
-                                             { "arrow",	craft_arrow,		OBJ_ARROW	},
-                                             { "bow",	craft_bow,		OBJ_BOW		},
-                                             { "violin",	craft_instrument,	OBJ_VIOLIN	},
-                                             { "lute",	craft_instrument,	OBJ_LUTE	},
-                                             { "flute",	craft_instrument,	OBJ_FLUTE	},
-                                             { "pipes",	craft_instrument,	OBJ_PIPES	},
-                                             { "harp",	craft_instrument,	OBJ_HARP	},
-                                             { "drum",	craft_instrument,	OBJ_DRUM	},
-                                             { (const char*) NULL,		NULL }
-                                         };
-booted=true;
+	{ "arrow",	craft_arrow,		OBJ_ARROW	},
+	{ "bow",	craft_bow,		OBJ_BOW		},
+	{ "violin",	craft_instrument,	OBJ_VIOLIN	},
+	{ "lute",	craft_instrument,	OBJ_LUTE	},
+	{ "flute",	craft_instrument,	OBJ_FLUTE	},
+	{ "pipes",	craft_instrument,	OBJ_PIPES	},
+	{ "harp",	craft_instrument,	OBJ_HARP	},
+	{ "drum",	craft_instrument,	OBJ_DRUM	},
+	{ (const char*) NULL,		NULL }
+    };
 
     craft_types_t*	type;
     char buf[MAX_INPUT_LENGTH];

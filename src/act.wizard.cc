@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.200 $
 ************************************************************************* */
 
 #include "system.h"
@@ -3712,10 +3712,10 @@ void CreateOneRoom(dword loc_nr) {
 
 class flag_table {
 public:
-    sstring_t cmd;
+    const char* cmd;
     int   bits_off;
     int   bits_on;
-    sstring_t mesg;
+    const char* mesg;
 };
 
 flag_table* find_flag(const char* str, flag_table* table) {

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:50 $
+*  $Revision: 1.69 $
  */
 
 #include "system.h"
@@ -1008,8 +1008,8 @@ room_data::room_data(bool stack)
     tele_event = 0;
     river_event = 0;
 
-    name = NULL;
-    description = NULL;
+    name = "";
+    description = "";
     for(i = 0; i < 6; i++)
         dir_option[i] = NULL;
     room_flags = 0;

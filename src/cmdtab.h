@@ -4,16 +4,16 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.17 $
 */
 
 #include "structs.h"
 
 class command_info {
 public:
-    sstring_t name;
+    const char* name;
     int index;
     dword minimum_position;
     void (*command_pointer) (char_data *ch, const char *argument, int cmd);

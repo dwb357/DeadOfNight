@@ -1,9 +1,9 @@
 /*************************************************************************
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.10 $
  ************************************************************************* */
 
 #include "system.h"
@@ -72,7 +72,7 @@ void base_special_procedure::set_defaults(option_list* options) {
             if(o->mDef.mStr)
                 this->*o->mVar.mSStr = o->mDef.mStr;
             else
-                this->*o->mVar.mSStr = 0;
+                this->*o->mVar.mSStr = "";
             break;
         }
     }

@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author$							  *
-*  $Date$						  *
-*  $Revision$							  *
+*  $Author: smith $							  *
+*  $Date: 2002/10/12 09:32:52 $						  *
+*  $Revision: 1.43 $							  *
 */
 
 #include "system.h"
@@ -136,7 +136,7 @@ char *str_str(char *cs, char *ct) {
 }
 
 
-void snprintbit(unsigned long vektor, const sstring_t names[], char *result, int bufsize) {
+void snprintbit(unsigned long vektor, const char* names[], char *result, int bufsize) {
     long nr;
 
     *result = '\0';
@@ -163,7 +163,7 @@ void snprintbit(unsigned long vektor, const sstring_t names[], char *result, int
 
 
 
-void snprinttype(int type, const sstring_t names[], char *result, int bufsize) {
+void snprinttype(int type, const char** names, char *result, int bufsize) {
     int nr;
 
     for(nr=0;(*names[nr]!='\n');nr++)
@@ -460,8 +460,7 @@ int newstrlen (const char *p) {
 
 
 int fill_word(const char *argument) {
-    booted=false;
-    static const sstring_t fillers[]= { "in",
+    static const char* fillers[]= { "in",
 					"from",
 					"with",
 					"the",
@@ -470,7 +469,6 @@ int fill_word(const char *argument) {
 					"to",
 					"\n"
     };
-    booted=true;
 
     return ( search_block(argument,fillers,TRUE) >= 0);
 }
@@ -509,7 +507,7 @@ void half_chop(const char *string, char *arg1, char *arg2) {
     strcpy(arg2, string);
 }
 
-int search_block(const char *arg, const sstring_t* list, bool exact) {
+int search_block(const char *arg, const char** list, bool exact) {
     register int i,l;
     register char* ptr;
 
@@ -532,7 +530,7 @@ int search_block(const char *arg, const sstring_t* list, bool exact) {
 
 int old_search_block(const char *argument,
                      int begin, int length,
-                     const sstring_t* list, int mode) {
+                     const char** list, int mode) {
     int guess, search;
     const char* ptr, *arg;
 

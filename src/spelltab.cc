@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:52 $
+*  $Revision: 1.63 $
  */
 
 #include "system.h"
@@ -137,14 +137,16 @@ spell_info* spell_info::SpellByName(const char* name, bool* oAmbig) {
             /* check for exact, full match */
             if((match = matchlen(name, info->name)) == len) {
                 /* exact match? */
-                if(info->name[len] == 0)
+		if((int) info->name.size() == len)
                     return info;
 
                 /* partial match */
-                if(found) {
+                if(found)
+		{
                     if(oAmbig)
                         *oAmbig = true;
-                } else
+                }
+		else
                     found = info;
             }
         }

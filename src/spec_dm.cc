@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:52 $
+*  $Revision: 1.20 $
  */
 
 #include "system.h"
@@ -60,7 +60,7 @@ public:
     int		min_affect;
     experience_t exp;
     int		gold;
-    sstring_t	demand;
+    const char*	demand;
     int		obj_count;
     dm_obj_info	obj_info[MAX_DM_OBJ];
 };

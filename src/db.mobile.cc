@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.89 $
  */
 
 #include "system.h"
@@ -169,7 +169,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
     mob->short_descr.fread(mob_f);
     mob->long_descr.fread(mob_f);
     mob->description.fread(mob_f);
-    mob->title = 0;
+    mob->title = "";
 
     /* *** Numeric data *** */
 
@@ -665,21 +665,18 @@ void char_data::clear(void) {
     hatefield = 0;
     fearfield = 0;
 
-    memset(&hates, 0, sizeof(Opinion));
-    memset(&fears, 0, sizeof(Opinion));
-
     persist = 0;
     old_room = NOWHERE;
 
-    name = NULL;
-    short_descr = NULL;
-    long_descr = NULL;
-    description = NULL;
-    title = NULL;
-    sounds = NULL;
-    distant_snds = NULL;
-    password = NULL;
-    hostname = NULL;
+    name = "";
+    short_descr = "";
+    long_descr = "";
+    description = "";
+    title = "";
+    sounds = "";
+    distant_snds = "";
+    password = "";
+    hostname = "";
 
     for(i = 0; i < MAX_CLASS; i++)
         level[i] = 0;
@@ -770,9 +767,9 @@ void char_data::clear(void) {
         apply_saving_throw[i] = 0;
 
     prompt_delay = PROMPT_DELAY;
-    prompt = NULL;
+    prompt = "";
 
-    hostname = NULL;
+    hostname = "";
 
     for(i = 0; i < MAX_WEAR; i++)
         equipment[i] = 0;

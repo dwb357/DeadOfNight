@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.79 $
 */
 
 #include "system.h"
@@ -338,7 +338,7 @@ protected:
 public:
     player_house(room_data* rp, const char*& options)
             : special_procedure<room_data>(rp) {
-        mOwner = NULL;
+        mOwner = "";
 
         if(!parse_options(options, mOptions)) {
             usage(rp);

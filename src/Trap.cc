@@ -2,9 +2,9 @@
   Various utilities for handling traps
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/13 02:16:56 $
+*  $Revision: 1.27 $
 */
 
 #include "system.h"
@@ -170,12 +170,17 @@ void TrapDamage(char_data *v, int damtype, int amnt, obj_data *t) {
     TrapDam(v, damtype, amnt, t);
 
     InformMess(v);
-    if (GET_POS(v) == POSITION_DEAD) {
-        if (!IS_NPC(v)) {
-            if (real_roomp(v->in_room)->name)
+    if (GET_POS(v) == POSITION_DEAD) 
+    {
+        if (!IS_NPC(v)) 
+	{
+	    rp = real_roomp(v->in_room);
+	    if(0 != rp)
+	    {
                 print_log("%s killed by a trap at %s",
                           GET_NAME(v),
-                          real_roomp(v->in_room)->name.data());
+			  rp->name.c_str());
+	    }
         }
 
         die(v);

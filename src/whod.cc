@@ -6,9 +6,9 @@
 *		      robert@diku.dk (Robert Martin-Legene),             *
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
-*  $Author$							  *
-*  $Date$						  *
-*  $Revision$							  *
+*  $Author: smith $							  *
+*  $Date: 2002/10/12 09:32:53 $						  *
+*  $Revision: 1.20 $							  *
 \************************************************************************/
 
 #include "system.h"
@@ -119,8 +119,7 @@ void do_whod (char_data *ch, const char *arg, int cmd) {
     char tmp [MAX_STRING_LENGTH];
     int  bit;
 
-booted=false;
-    static const sstring_t modes[] = {
+    static const char* modes[] = {
                                      "name",
                                      "class",
                                      "level",
@@ -132,7 +131,6 @@ booted=false;
                                      "off",
                                      "\n"
                                  };
-booted=true;
 
     if(!USE_whod)
         return;

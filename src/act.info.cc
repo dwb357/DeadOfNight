@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:48 $
+*  $Revision: 1.173 $
  ***************************************************************************/
 
 #include "system.h"
@@ -141,7 +141,7 @@ void show_equiped(char_data *looker, char_data *lookee) {
             show_form(looker, lookee);
         } else if (shifter_plate_test(i) && affected_by_spell(lookee, SKILL_PLATE)) {
             found=TRUE;
-            print_ch(looker, "[%2d] %sformed armor plating\n\r", i, (const char*) where[i]);
+            print_ch(looker, "[%2d] %sformed armor plating\n\r", i, where[i]);
         } else if ((item=FindObject(lookee->equipment[i])) &&
                    ((lookee == looker) ||
                     (CAN_SEE_OBJ(looker, item)))) {
@@ -159,7 +159,7 @@ void show_equiped(char_data *looker, char_data *lookee) {
                 else
                     print_ch(looker, "[%2d] <held onhand>      ", i);
             } else
-                print_ch(looker, "[%2d] %s", i, (const char*) where[i]);
+                print_ch(looker, "[%2d] %s", i, where[i]);
 
             if (CAN_SEE_OBJ(looker, item)) {
                 show_obj_to_char(item, looker,1);
@@ -183,7 +183,7 @@ obj_data *get_object_in_equip_vis(char_data *ch,
     return (0);
 }
 
-sstring_t find_ex_description(char* word, const vector<extra_descr_data>& list) {
+const sstring_t& find_ex_description(char* word, const vector<extra_descr_data>& list) {
     vector<extra_descr_data>::const_iterator it;
 
     for(it = list.begin() ; it != list.end() ; ++it)
@@ -583,7 +583,7 @@ void show_char_to_char(char_data *i,
             return;
         }
 
-        if (i->description)
+        if (i->description.size())
             send_to_char(i->description, ch);
         else {
             act("You see nothing special about $m.", FALSE, i, 0, ch, TO_VICT);
@@ -790,8 +790,7 @@ char_data *get_char_linear(char_data *ch, const char *arg,
 }
 
 void do_scan(COMMAND_ARGS) {
-booted=false;
-    static sstring_t rng_desc[] = {
+    static const char* rng_desc[] = {
                            "right here",
                            "immediately",
                            "nearby",
@@ -801,7 +800,6 @@ booted=false;
                            "far",
                            "very far",
                            "over yonder"};
-booted=true;
 
     char arg1[MAX_STRING_LENGTH], arg2[MAX_STRING_LENGTH];
     int sd, smin, smax, swt, i, max_range = 6, range, rm, nfnd;
@@ -819,8 +817,9 @@ booted=true;
         smax = sd;
         swt = 1;
         act("$n peers intently $T.",
-            FALSE, ch, 0, (const void*) dir_desc[sd], TO_ROOM);
-        print_ch(ch, "You peer intently %s, and see :\n\r", (const char*) dir_desc[sd]);
+            FALSE, ch, 0, dir_desc[sd], TO_ROOM);
+        print_ch(ch, "You peer intently %s, and see :\n\r", 
+		 dir_desc[sd]);
     }
 
     nfnd = 0;
@@ -842,7 +841,8 @@ booted=true;
                 CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
                 if (spud!=ch && CAN_SEE(ch, spud)) {
                     print_ch(ch,"%30s : %s %s\n\r",
-                             GET_NAME(spud), (const char*) rng_desc[range], (const char*) dir_desc[i]);
+                             GET_NAME(spud), 
+			     rng_desc[range], dir_desc[i]);
                     nfnd++;
                 }
                 END;
@@ -859,8 +859,7 @@ booted=true;
 void do_farlook(COMMAND_ARGS) {
     char_data *targ;
     char arg1[MAX_STRING_LENGTH];
-booted=false;
-    static sstring_t rng_desc[] = {
+    static const char* rng_desc[] = {
                            "Immediately",
                            "Immediately",
                            "Nearby",
@@ -870,7 +869,6 @@ booted=false;
                            "Far",
                            "Very far",
                            "Farther then a breadbox"};
-booted=true;
 
     int rng, dr;
 
@@ -887,7 +885,7 @@ booted=true;
                  GET_NAME(targ));
     else
         print_ch(ch, "%s %s, you spot %s.\n\r",
-                 (const char*) rng_desc[rng], (const char*)dir_desc[dr],GET_NAME(targ));
+                 rng_desc[rng], dir_desc[dr],GET_NAME(targ));
 }
 
 void do_look(COMMAND_ARGS) {
@@ -952,7 +950,7 @@ void do_look(COMMAND_ARGS) {
         case 5: {
                 exitdata = EXIT(rp, keyword_no);
                 if (IS_IMMORTAL(ch) || IS_AFFECTED(ch, AFF_GREAT_SIGHT)) {
-                    print_ch(ch, "You look %swards.\n\r", (const char*) dirs[keyword_no]);
+                    print_ch(ch, "You look %swards.\n\r", dirs[keyword_no]);
                     if (!exitdata || !exitdata->to_room) {
                         send_to_char("You see nothing special.",ch);
                     } else if(!(rp = real_roomp(exitdata->to_room))) {
@@ -2005,7 +2003,7 @@ void do_users(COMMAND_ARGS) {
 
     qsort(infos, info - infos, sizeof(*info), users_by_host);
 
-    info->name = NULL;
+    info->name = "";
 
     string_block	sb;
 

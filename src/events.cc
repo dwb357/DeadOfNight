@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:50 $
+*  $Revision: 1.36 $
  */
 
 #include "system.h"
@@ -63,7 +63,7 @@ event_t::event_t(const char* t, ...) {
     m_when = 0;
     m_pulse = TRUE;
     m_queue = 0;
-    m_tag = 0;
+    m_tag = "";
     m_abort = false;
 
     va_start(args, t);
@@ -82,10 +82,7 @@ event_t::event_t(const event_t& src) {
     m_queue = 0;
     m_abort=src.m_abort;
     
-    if(src.m_tag)
-        m_tag = str_dup(src.m_tag);
-    else
-        m_tag = 0;
+    m_tag = src.m_tag;
 }
 
 event_t::~event_t(void) {
