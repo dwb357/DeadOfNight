@@ -2,8 +2,8 @@
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:05:12 $
-*  $Revision: 1.71 $
+*  $Date: 2002/10/22 02:00:19 $
+*  $Revision: 1.72 $
 */
 #include "system.h"
 
@@ -117,7 +117,9 @@ void do_form(COMMAND_ARGS) {
     }
 
     MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_FORM, 0, 5,
-               APPLY_BHD, max(1, GET_MAX_LEVEL(ch)/10), 0,
+//             APPLY_BHD, max(1, GET_MAX_LEVEL(ch)/10), 0,
+	       APPLY_NUM_DICE, max(1, GET_MAX_LEVEL(ch)/10), 0, 
+	       APPLY_SIZE_DICE, max(1, GET_MAX_LEVEL(ch)/10), 0, 
                APPLY_HITNDAM, max(1, GET_MAX_LEVEL(ch)/10), 0,
                APPLY_ATTACK_TYPE, ptr->att_type, 0,
                APPLY_LAST);

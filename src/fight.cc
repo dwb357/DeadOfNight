@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/25 03:41:55 $
-*  $Revision: 1.280 $
+*  $Author: dwb $
+*  $Date: 2002/10/27 13:39:58 $
+*  $Revision: 1.281 $
 */
 
 #include "system.h"
@@ -2472,82 +2472,104 @@ void MissVictim(char_data *ch, char_data *v, int type,
 
 int GetWeaponDam(char_data *ch, char_data *v,
                  obj_data *wielded, int w_type) {
-    list<affected_type*>::iterator aff;
-    int dam, typemod;
+    int dam, wdam;
     obj_data *obj;
+    int dice, size;
 
-    typemod = 0;
+    if(0 != wielded)
+    {
+	dice = wielded->value[1];
+	size = wielded->value[2];
 
-    if(!wielded) {
-        if(affected_by_spell(ch, SPELL_STONE_FIST) &&
-                !affected_by_spell(ch, SKILL_FORM)      &&
-                (w_type == TYPE_BITE || w_type == TYPE_STING    ||
-                 w_type == TYPE_PIERCE || w_type == TYPE_CLEAVE ||
-                 w_type == TYPE_STAB || w_type == TYPE_WHIP ||
-                 w_type == TYPE_SLASH)  ) {
-            for(aff = ch->affected.begin(); aff != ch->affected.end(); aff++)
-                if((*aff)->type() == SPELL_STONE_FIST)
-                    typemod = (*aff)->modifier(0);
-        }
+	if(dice <= 0 || size <= 0)
+	{
+            act("$p snaps into pieces!", TRUE, ch, wielded, 0, TO_CHAR);
+            act("$p snaps into pieces!", TRUE, ch, wielded, 0, TO_ROOM);
+            if((obj = unequip_char(ch, wielded->eq_pos))!=NULL)
+                MakeScrap(ch, obj, BLOW_DAMAGE);
+
+	    wielded = 0;
+	}
+    }
+    else if(affected_by_spell(ch, SKILL_FORM))
+    {
+	// formed weapons are NOT BHD, use the mods from the weapon itself
+	dice = size = 1;
+
+	list<affected_type*>::iterator a;
+	for(a = ch->affected.begin() ; a != ch->affected.end() ; ++a)
+	    if((*a)->type() == SKILL_FORM)
+	    {
+		for(int i = 0 ; i < (*a)->count() ; ++i)
+		{
+		    switch((*a)->location(i))
+		    {
+		    case APPLY_NUM_DICE:
+			dice = (*a)->modifier(i);
+			break;
+		    case APPLY_SIZE_DICE:
+			size = (*a)->modifier(i);
+			break;
+		    }
+		}
+	    }
+    }
+    else
+    {
+	dice = ch->damnodice;
+	size = ch->damsizedice;
     }
 
     dam  = str_app[GET_STR(ch)].todam;
     dam += GET_DAMROLL(ch);
 
-    if(!wielded)
-        dam += dice(max(ch->damnodice - typemod, 1),
-                    max(ch->damsizedice - typemod, 1));
-    else {
-        if(wielded->value[2] > 0 && wielded->value[1] > 0) {
-            int wdam = dice(wielded->value[1], wielded->value[2]);
-            for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i) {
-                switch(wielded->affected[i].location) {
-                case APPLY_RACE_SLAYER:
-                    if(wielded->affected[i].modifier == GET_RACE(v))
-                        wdam *= 2;
-                    break;
+    wdam = dice(max(1, dice), max(1, size));
 
-                case APPLY_ALIGN_SLAYER:
-                    switch(wielded->affected[i].modifier) {
-                    case 2:
-                        if(IS_GOOD(v))
-                            wdam *= 2;
-                        break;
-                    case 1:
-                        if(IS_NEUTRAL(v))
-                            wdam *= 2;
-                        break;
-                    case 0:
-                        if(IS_EVIL(v))
-                            wdam *= 2;
-                        break;
-                    }
-                    break;
-                }
-            }
+    if(0 != wielded)
+    {
+	for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
+	{
+	    switch(wielded->affected[i].location) 
+	    {
+	    case APPLY_RACE_SLAYER:
+		if(wielded->affected[i].modifier == GET_RACE(v))
+		    wdam *= 2;
+		break;
 
-            dam += wdam;
-        } else {
-            act("$p snaps into pieces!", TRUE, ch, wielded, 0, TO_CHAR);
-            act("$p snaps into pieces!", TRUE, ch, wielded, 0, TO_ROOM);
-            if((obj = unequip_char(ch, wielded->eq_pos))!=NULL) {
-                MakeScrap(ch, obj, BLOW_DAMAGE);
-                dam += 1;
-            }
-        }
+	    case APPLY_ALIGN_SLAYER:
+		switch(wielded->affected[i].modifier) 
+		{
+		case 2:
+		    if(IS_GOOD(v))
+			wdam *= 2;
+		    break;
+		case 1:
+		    if(IS_NEUTRAL(v))
+			wdam *= 2;
+		    break;
+		case 0:
+		    if(IS_EVIL(v))
+			wdam *= 2;
+		    break;
+		}
+		break;
+	    }
+	}
     }
 
+    dam += wdam;
+
+    /* Gimhael made this / 100 at first, this could mean DOUBLE damage! */
     if(IS_AFFECTED(ch, AFF_BERSERK) && !ch->skills.empty())
         dam += dam * GET_SKILL(ch, SKILL_BERSERK) / 250;
-    /* Gimhael made the above / 100 at first, this could mean DOUBLE damage! */
 
-    dam *= 1 + (POSITION_STANDING - GET_POS(v)) / 3;
     /* Position  sitting  x 1.33 */
     /* Position  resting  x 1.66 */
     /* Position  sleeping x 2.00 */
     /* Position  stunned  x 2.33 */
     /* Position  incap    x 2.66 */
     /* Position  mortally x 3.00 */
+    dam *= 1 + (POSITION_STANDING - GET_POS(v)) / 3;
 
     if(GET_POS(v) <= POSITION_DEAD)
         return(0);
