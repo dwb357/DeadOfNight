@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/18 23:18:44 $
-*  $Revision: 1.15 $
+*  $Date: 1996/11/30 06:02:21 $
+*  $Revision: 1.16 $
 */
 #include "config.h"
 
@@ -241,6 +241,7 @@ void do_push(struct char_data *ch, char *argument, int cmd)
   if (!IS_PC(victim)) {
     if (GET_MAX_LEVEL(victim)>GET_MAX_LEVEL(ch) ||
        number(1,101)>ch->skills[SKILL_PUSH].learned) {
+	LearnFromMistake(ch, SKILL_PUSH, FALSE);
       send_to_char("You try to push, but just manage to annoy your victim!\n\r", ch);
       act("You become very angry as $n tries to push you around!",TRUE,ch,0,victim,TO_VICT);
       act("$n tries to push $N but only manages to anger $M!", TRUE,ch,0,victim,TO_ROOM);
@@ -559,9 +560,8 @@ void do_disarm(struct char_data *ch, char *argument, int cmd)
 	use_move(ch, 5);
 	act("You try to disarm $N, but fail miserably.",
 	    TRUE, ch, 0, victim, TO_CHAR);
-	act("$n does a nifty fighting move, but then falls on $s butt.",
+	act("$n does a nifty fighting move, but doesn't accomplish anything.",
 	    TRUE, ch, 0, 0, TO_ROOM);
-	GET_POS(ch) = POSITION_SITTING;
 	if(IS_PC(ch))
 	    LearnFromMistake(ch, SKILL_DISARM, 0);
     }
