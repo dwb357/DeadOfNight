@@ -1,14 +1,23 @@
 /*
  * Copr 1994 David W. Berry, All Rights Reserved
 *
-*  $Author: thrytis $
-*  $Date: 1995/04/29 08:09:09 $
-*  $Revision: 2.30 $
+*  $Author: dwb $
+*  $Date: 1995/05/02 19:39:48 $
+*  $Revision: 1.2 $
  */
 #ifndef __RINGLOG__
 #define __RINGLOG__
 
-void		ring_log(const char* fmt, ...);
-void		rl_dump(void);
+typedef struct 
+{
+  size_t        size;
+  int		next;
+  char*		lines;
+} ring_log_t;
+
+void		ring_init(void);
+ring_log_t*	ring_create(size_t size);
+void		ring_log(ring_log_t* log, const char* fmt, ...);
+void		rl_dump(ring_log_t* log);
 
 #endif

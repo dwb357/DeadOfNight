@@ -1,16 +1,13 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: thrytis $
-*  $Date: 1995/04/29 08:09:09 $
-*  $Revision: 2.30 $
+*  $Author: dwb $
+*  $Date: 1995/05/02 19:39:48 $
+*  $Revision: 1.2 $
  */
 
 #ifndef __ARRAY__
 #define __ARRAY__
-
-typedef struct array  		array_t;
-typedef struct array_iterator	array_iterator;
 
 typedef int (*array_find_func)(int index, void* element, void* extra);
 
@@ -23,12 +20,17 @@ struct array
     int			dirty : 1;
     void**		elements;
 };
+typedef struct array  		array_t;
 
 struct array_iterator
 {
     array_t*		array;
     int			current;
 };
+
+#ifndef __cplusplus
+typedef struct array_iterator	array_iterator;
+#endif
 
 extern array_t*		array_init(array_t* array, int size, int chunk);
 extern void		array_kill(array_t* array);

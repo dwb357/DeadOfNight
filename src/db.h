@@ -5,9 +5,9 @@
 *  file: db.h , Database module.                          Part of DIKUMUD *
 *  Usage: Loading/Saving chars booting world.                             *
 *
-*  $Author: thrytis $
-*  $Date: 1995/04/29 08:09:09 $
-*  $Revision: 2.30 $
+*  $Author: dwb $
+*  $Date: 1995/05/02 19:39:48 $
+*  $Revision: 1.2 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -164,7 +164,7 @@ struct index_data
 	long pos;		/* file position of this field              */
 	int number;		/* number of existing units of this mob/obj */
 	int limit;		/* maximum to load */
-	spec_proc_func func;	/* special procedure for this mob/obj       */
+	void* func;		/* special procedure for this mob/obj       */
 	sstring_t *name;
 	void* proto;
 };
