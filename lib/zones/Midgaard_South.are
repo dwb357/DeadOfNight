@@ -1,3 +1,229 @@
+#MOBILES
+#1283
+cityguard guard~
+a cityguard~
+A cityguard stands here.
+~
+A big, strong, helpful, trustworthy guard.
+~
+65 0 1000 A 0
+15 8 8 180 2d2+9
+3000 30000
+8 8 1
+P
+cityguard
+#1284
+swan~
+a swan~
+A swan is swimming around in the pond.
+~
+The white swan is very elegant.
+~
+130 0 1000 A 0
+1 19 20 1 1d1+1
+-1 0 100 10
+8 8 2
+#1285
+sparrow~
+a sparrow~
+A sparrow is flapping around on the ground.
+~
+The sparrow looks like it is enjoying life.
+~
+192 0 1000 A 0
+1 19 20 1 1d1+1
+-1 0 100 10
+8 8 1
+#1286
+duck~
+a duck~
+A duck is here, quacking happily.
+~
+The duck is quite fat.  It looks like it is enjoying life.
+~
+192 0 1000 A 0
+2 18 19 4 1d1+2
+-1 0 200 10
+8 8 1
+#1287
+chief guard~
+the chief guard~
+The chief guard is looking very upset.
+~
+A very angry chief.
+~
+39 0 1000 A 1
+25 0 0 500 3d3+15
+5000 80000
+8 8 1
+P
+generic_warrior
+#1288
+cityguard guard~
+a cityguard~
+A cityguard stands here, looking very upset.
+~
+A big, strong, angry guard.  He looks very well trained.
+~
+39 0 1000 A 0
+15 8 8 180 2d2+9
+3000 30000
+8 8 1
+P
+generic_warrior
+#1289
+secretary~
+the secretary~
+The secretary is sitting at the desk, typing away on the typewriter.
+~
+She looks very busy.
+~
+2 0 900 A 0
+5 16 16 20 1d1+3
+1000 500
+8 8 2
+#1290
+midgaard mayor~
+the midgaard mayor~
+The mayor is sitting in his huge chair, snoring loudly.
+~
+He is a stocky, middle-aged man with thin, grey hair.
+~
+3 0 900 A 1
+25 0 0 500 3d3+15
+5000 80000
+4 4 1
+P
+mayor
+#1291
+crier~
+the town crier~
+The town crier is here, weeping quietly.
+~
+He is very good at his job - completely dissolved in tears.
+~
+192 0 900 L 1
+5 16 16 20 1d1+3
+1000 500
+8 8 1
+The town crier sobs sadly.
+~
+You hear a sobbing sound.
+~
+S
+The town crier sobs sadly.
+~
+F
+You hear a sobbing sound.
+~
+#OBJECTS
+#1283
+sword long~
+a long sword~
+A long sword has been left here.
+~
+~
+5 0 8193 0
+0 1 8 3
+6 250 35
+#1284
+breast plate~
+a breast plate~
+A breast plate is lying on the ground.
+~
+~
+9 0 9 73
+7 7 0 0
+32 2000 250
+#1285
+potion healing golden~
+a golden potion~
+A small golden potion rests here.
+~
+~
+10 64 16385 0
+12 15 -1 -1
+1 5500 950
+#1286
+gauntlets plate~
+a pair of plate gauntlets~
+A pair of plate gauntlets is lying on the ground.
+~
+~
+9 0 129 73
+7 7 0 0
+8 500 70
+#1287
+steel helm~
+a steel helm~
+A steel helm is lying here on the ground.
+~
+~
+9 0 17 73
+7 7 0 0
+8 500 70
+#1288
+plate leggings~
+a pair of plate leggings~
+A pair of plate leggings is lying here on the ground.
+~
+~
+9 0 33 73
+7 7 0 0
+8 500 70
+#1289
+sleeves plate~
+a pair of plate sleeves~
+a pair of plate sleeves is lying here.
+~
+~
+9 0 257 73
+7 7 0 0
+8 500 70
+#1291
+key iron~
+a key~
+An iron key has been left here.
+~
+~
+18 0 1 0
+0 0 0 0
+1 0 -1
+#1293
+bench~
+the Bench~
+A white-painted wooden bench is standing here.
+~
+~
+12 0 0 0
+0 0 0 0
+100 600 200
+E
+bench~
+It is a quite heavy but very comfortable bench.  It is placed with its front
+towards the river so you can sit and watch the river and the houses on the
+other side.
+~
+#1294
+fountain~
+a fountain~
+A small white fountain is standing at the end of the road.
+~
+~
+17 0 0 0
+50 50 0 0
+500 3000 1000
+P
+Fountain
+#1295
+shield large~
+a large round shield~
+A large round shield has been left here.
+~
+~
+9 0 513 73
+15 15 0 0
+10 100 8
 #ROOMS
 #1283
 The PC Board~
@@ -764,292 +990,65 @@ D2
 ~
 0 -1 1325
 S
-#MOBILES
-#1283
-cityguard guard~
-a cityguard~
-A cityguard stands here.
-~
-A big, strong, helpful, trustworthy guard.
-~
-65 0 1000 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-P
-cityguard
-#1284
-swan~
-a swan~
-A swan is swimming around in the pond.
-~
-The white swan is very elegant.
-~
-130 0 1000 A 0
-1 19 20 1 1d1+1
--1 0 100 10
-8 8 2
-#1285
-sparrow~
-a sparrow~
-A sparrow is flapping around on the ground.
-~
-The sparrow looks like it is enjoying life.
-~
-192 0 1000 A 0
-1 19 20 1 1d1+1
--1 0 100 10
-8 8 1
-#1286
-duck~
-a duck~
-A duck is here, quacking happily.
-~
-The duck is quite fat.  It looks like it is enjoying life.
-~
-192 0 1000 A 0
-2 18 19 4 1d1+2
--1 0 200 10
-8 8 1
-#1287
-chief guard~
-the chief guard~
-The chief guard is looking very upset.
-~
-A very angry chief.
-~
-39 0 1000 A 1
-25 0 0 500 3d3+15
-5000 80000
-8 8 1
-P
-generic_warrior
-#1288
-cityguard guard~
-a cityguard~
-A cityguard stands here, looking very upset.
-~
-A big, strong, angry guard.  He looks very well trained.
-~
-39 0 1000 A 0
-15 8 8 180 2d2+9
-3000 30000
-8 8 1
-P
-generic_warrior
-#1289
-secretary~
-the secretary~
-The secretary is sitting at the desk, typing away on the typewriter.
-~
-She looks very busy.
-~
-2 0 900 A 0
-5 16 16 20 1d1+3
-1000 500
-8 8 2
-#1290
-midgaard mayor~
-the midgaard mayor~
-The mayor is sitting in his huge chair, snoring loudly.
-~
-He is a stocky, middle-aged man with thin, grey hair.
-~
-3 0 900 A 1
-25 0 0 500 3d3+15
-5000 80000
-4 4 1
-P
-mayor
-#1291
-crier~
-the town crier~
-The town crier is here, weeping quietly.
-~
-He is very good at his job - completely dissolved in tears.
-~
-192 0 900 L 1
-5 16 16 20 1d1+3
-1000 500
-8 8 1
-The town crier sobs sadly.
-~
-You hear a sobbing sound.
-~
-S
-The town crier sobs sadly.
-~
-F
-You hear a sobbing sound.
-~
-#OBJECTS
-#1283
-sword long~
-a long sword~
-A long sword has been left here.
-~
-~
-5 0 8193 0
-0 1 8 3
-6 250 35
-#1284
-breast plate~
-a breast plate~
-A breast plate is lying on the ground.
-~
-~
-9 0 9 73
-7 7 0 0
-32 2000 250
-#1285
-potion healing golden~
-a golden potion~
-A small golden potion rests here.
-~
-~
-10 64 16385 0
-12 15 -1 -1
-1 5500 950
-#1286
-gauntlets plate~
-a pair of plate gauntlets~
-A pair of plate gauntlets is lying on the ground.
-~
-~
-9 0 129 73
-7 7 0 0
-8 500 70
-#1287
-steel helm~
-a steel helm~
-A steel helm is lying here on the ground.
-~
-~
-9 0 17 73
-7 7 0 0
-8 500 70
-#1288
-plate leggings~
-a pair of plate leggings~
-A pair of plate leggings is lying here on the ground.
-~
-~
-9 0 33 73
-7 7 0 0
-8 500 70
-#1289
-sleeves plate~
-a pair of plate sleeves~
-a pair of plate sleeves is lying here.
-~
-~
-9 0 257 73
-7 7 0 0
-8 500 70
-#1291
-key iron~
-a key~
-An iron key has been left here.
-~
-~
-18 0 1 0
-0 0 0 0
-1 0 -1
-#1293
-bench~
-the Bench~
-A white-painted wooden bench is standing here.
-~
-~
-12 0 0 0
-0 0 0 0
-100 600 200
-E
-bench~
-It is a quite heavy but very comfortable bench.  It is placed with its front
-towards the river so you can sit and watch the river and the houses on the
-other side.
-~
-#1294
-fountain~
-a fountain~
-A small white fountain is standing at the end of the road.
-~
-~
-17 0 0 0
-50 50 0 0
-500 3000 1000
-P
-Fountain
-#1295
-shield large~
-a large round shield~
-A large round shield has been left here.
-~
-~
-9 0 513 73
-15 15 0 0
-10 100 8
 #ZONE
-#630
+#1283
 Midgaard South~
 1326 20 2
-D 0 1295 1 2          Lock door from HQ to road
-D 0 1296 3 2          Lock door from road to HQ
-O 0 1293 3 1286		Bench 1 at promenade
-O 0 1293 3 1287		Bench 2 at promenade
-O 0 1293 3 1288		Bench 3 at promenade
-M 0 1284 1 1299       Swan in Pond
-M 0 1285 1 1294       Sparrow in Park
-M 0 1286 2 1298       Duck 1 in Park
-M 0 1286 2 1300       Duck 2 in Park
-M 0 1287 1 1295       Chief (guard) in H.Q.
-G 1 1285 0 		golden potion
-E 2 1283 100 16		wields a longsword
-E 3 1284 100 5		wears plate armor
-E 4 1286 100 9		wears plate gloves
-E 5 1287 100 6		wears steel helm
-E 6 1288 100 7		wears plate leggings
-E 7 1289 100 10		wears plate sleeves
-E 8 1295 100 11		wears large shield
-M 0 1288 4 1295       Mad Guard in H.Q.
-E 1 1284 100 5		wears plate armor
-E 2 1286 100 9		wears plate gloves
-E 3 1287 100 6		wears steel helm
-E 4 1288 100 7		wears plate leggings
-E 5 1289 100 10		wears plate sleeves
-E 6 1295 100 11		wears large shield
-M 0 1288 4 1295       Mad Guard in H.Q.
-E 1 1284 100 5		wears plate armor
-E 2 1286 100 9		wears plate gloves
-E 3 1287 100 6		wears steel helm
-E 4 1288 100 7		wears plate leggings
-E 5 1289 100 10		wears plate sleeves
-E 6 1295 100 11		wears large shield
-M 0 1288 4 1295       Mad Guard in H.Q.
-E 1 1284 100 5		wears plate armor
-E 2 1286 100 9		wears plate gloves
-E 3 1287 100 6		wears steel helm
-E 4 1288 100 7		wears plate leggings
-E 5 1289 100 10		wears plate sleeves
-E 6 1295 100 11		wears large shield
-M 0 1288 4 1295       Mad Guard in H.Q.
-E 1 1284 100 5		wears plate armor
-E 2 1286 100 9		wears plate gloves
-E 3 1287 100 6		wears steel helm
-E 4 1288 100 7		wears plate leggings
-E 5 1289 100 10		wears plate sleeves
-E 6 1295 100 11		wears large shield
-M 0 1283 20 1296      CityGuard 1
-G 1 1291 1 		Has an iron key to H.Q.
-M 0 1283 20 1296      CityGuard 2
-M 0 1283 20 1296      CityGuard 3
-M 0 1283 20 1296      CityGuard 4
-M 0 1289 1 1322       Secretary at town hall
-M 0 1290 1 1323       Mayor at town hall
-G 1 1285 0 		golden potion
-M 0 1291 1 1305       Town Crier
-X 0 1294 1326
-O 0 1294 99 1326	Fountain on Penny Lane
+D 0     1295     1     2    Lock door from HQ to road
+D 0     1296     3     2    Lock door from road to HQ
+O 0     1293     3     1286    Bench 1 at promenade
+O 0     1293     3     1287    Bench 2 at promenade
+O 0     1293     3     1288    Bench 3 at promenade
+M 0     1284     1     1299    Swan in Pond
+M 0     1285     1     1294    Sparrow in Park
+M 0     1286     2     1298    Duck 1 in Park
+M 0     1286     2     1300    Duck 2 in Park
+M 0     1287     1     1295    Chief (guard) in H.Q.
+G 1     1285     0          golden potion
+E 2     1283     100     16    wields a longsword
+E 3     1284     100     5    wears plate armor
+E 4     1286     100     9    wears plate gloves
+E 5     1287     100     6    wears steel helm
+E 6     1288     100     7    wears plate leggings
+E 7     1289     100     10    wears plate sleeves
+E 8     1295     100     11    wears large shield
+M 0     1288     4     1295    Mad Guard in H.Q.
+E 1     1284     100     5    wears plate armor
+E 2     1286     100     9    wears plate gloves
+E 3     1287     100     6    wears steel helm
+E 4     1288     100     7    wears plate leggings
+E 5     1289     100     10    wears plate sleeves
+E 6     1295     100     11    wears large shield
+M 0     1288     4     1295    Mad Guard in H.Q.
+E 1     1284     100     5    wears plate armor
+E 2     1286     100     9    wears plate gloves
+E 3     1287     100     6    wears steel helm
+E 4     1288     100     7    wears plate leggings
+E 5     1289     100     10    wears plate sleeves
+E 6     1295     100     11    wears large shield
+M 0     1288     4     1295    Mad Guard in H.Q.
+E 1     1284     100     5    wears plate armor
+E 2     1286     100     9    wears plate gloves
+E 3     1287     100     6    wears steel helm
+E 4     1288     100     7    wears plate leggings
+E 5     1289     100     10    wears plate sleeves
+E 6     1295     100     11    wears large shield
+M 0     1288     4     1295    Mad Guard in H.Q.
+E 1     1284     100     5    wears plate armor
+E 2     1286     100     9    wears plate gloves
+E 3     1287     100     6    wears steel helm
+E 4     1288     100     7    wears plate leggings
+E 5     1289     100     10    wears plate sleeves
+E 6     1295     100     11    wears large shield
+M 0     1283     20     1296    CityGuard 1
+G 1     1291     1          Has an iron key to H.Q.
+M 0     1283     20     1296    CityGuard 2
+M 0     1283     20     1296    CityGuard 3
+M 0     1283     20     1296    CityGuard 4
+M 0     1289     1     1322    Secretary at town hall
+M 0     1290     1     1323    Mayor at town hall
+G 1     1285     0          golden potion
+M 0     1291     1     1305    Town Crier
+X 0     1294     1326
+O 0     1294     99     1326    Fountain on Penny Lane
 S
-#SHOPS

@@ -9,7 +9,7 @@ A big, strong, helpful, trustworthy guard.
 0 0 1000 A 0
 10 12 12 80 2d2+6
 2000 5000
-8 8 4 0 0 0
+8 8 1
 #1551
 receptionist~
 the receptionist~
@@ -22,7 +22,7 @@ a small moon-shaped birthmark on her left cheek.
 3 0 800 A 0
 15 8 8 180 2d2+9
 3000 30000
-6 6 5 0 0 0
+6 6 2
 P
 receptionist -limited 27
 P
@@ -37,7 +37,7 @@ He looks distracted as he pours five drinks at once without error.
 3 8 0 A 0
 25 0 0 500 3d3+15
 5000 80000
-8 8 4 0 0 0
+8 8 1
 P
 shop_keeper
 P
@@ -52,7 +52,7 @@ You see the lead singer of the Lokettes lip syncing to an old Zeppelin tune.
 2 0 0 L 2
 25 0 0 500 3d3+15
 5000 80000
-8 8 4 0 0 0
+8 8 1
 John sings "The prince of peace embraced the gloom and walked the night alone".
 ~
 You hear some singing nearby.
@@ -73,7 +73,7 @@ A small skinny man rests here hoping to find a warm heart.
 196 0 -20 L 1
 10 12 12 80 2d2+6
 10 5000
-8 8 4 0 0 0
+8 8 1
 The panhandler says "Something for the lady?".
 ~
 You hear some talking nearby.
@@ -94,7 +94,7 @@ A small skinny man rests here staring at your clothes.
 196 0 -20 L 1
 10 12 12 80 2d2+6
 10 5000
-8 8 4 0 0 0
+8 8 1
 The panhandler says "Something for your mother?".
 ~
 You hear talking nearby.
@@ -115,7 +115,7 @@ This poor soul seems down on his luck, perhaps you might spare a dime?
 196 0 -20 L 1
 10 12 12 80 2d2+6
 10 5000
-8 8 4 0 0 0
+8 8 1
 a beggar says "Alms fer de poor?".
 ~
 You hear some groveling nearby.
@@ -138,7 +138,7 @@ the smell that permeates the air.
 3 0 0 A 1
 25 0 0 500 3d3+15
 5000 80000
-8 8 5 0 0 0
+8 8 2
 P
 shop_keeper
 P
@@ -154,7 +154,7 @@ and looking at a nearby sundial.
 2 0 0 L 2
 25 0 0 500 3d3+15
 -1 5000 80000 2
-8 8 4 0 0 0
+8 8 1
 The foreman yells obscenities at the workers.
 ~
 You hear shouting nearby.
@@ -175,7 +175,7 @@ A large sweaty looking man doesn't even return your glance.
 2 0 10 A 1
 20 4 4 320 3d3+12
 4000 55000
-8 8 4 0 0 0
+8 8 1
 #1560
 aziz~
 Aziz~
@@ -186,7 +186,7 @@ You see nothing special...
 69 0 0 A 0
 15 8 8 180 2d2+9
 3000 30000
-8 8 4 0 0 0
+8 8 1
 P
 generic_cleric
 #1561
@@ -199,7 +199,7 @@ You see nothing special...
 69 0 0 A 0
 15 8 8 180 2d2+9
 3000 30000
-8 8 4 0 0 0
+8 8 1
 P
 generic_thief
 #1562
@@ -212,7 +212,7 @@ You see nothing special...
 69 8 0 A 0
 15 8 8 180 2d2+9
 -1 3000 30000 1
-8 8 5 0 0 0
+8 8 2
 P
 generic_mage
 #1563
@@ -225,7 +225,7 @@ You see nothing special...
 69 32768 0 A 0
 15 8 8 180 2d2+9
 -1 3000 30000 2
-8 8 4 0 0 0
+8 8 1
 P
 generic_warrior
 #1564
@@ -239,7 +239,7 @@ tells you not to trust him very far.
 196 0 -100 A 0
 15 8 8 180 2d2+9
 3000 30000
-8 8 4 0 0 0
+8 8 1
 #1565
 kid thief~
 a skinny kid~
@@ -250,7 +250,7 @@ This small child sees you looking at him and quickly looks away.
 197 0 100 A 0
 5 16 16 20 1d1+3
 1000 500
-8 8 4 0 0 0
+8 8 1
 P
 generic_thief
 #1566
@@ -264,7 +264,7 @@ from the boats like so many lilies.
 64 0 0 A 1
 20 4 4 320 3d3+12
 4000 55000
-8 8 4 0 0 0
+8 8 1
 #1567
 man taxcollector~
 the new Thalos taxcollector~
@@ -276,7 +276,7 @@ fee for living in his grand city.
 192 0 0 L 1
 15 8 8 180 2d2+9
 3000 30000
-8 8 4 0 0 0
+8 8 1
 The small man says "Don't be caught paying late fees".
 ~
 You hear some talking nearby.
@@ -297,7 +297,7 @@ You see nothing special.
 69 0 -200 A 0
 15 8 8 180 2d2+9
 3000 30000
-8 8 4 0 0 0
+8 8 1
 P
 generic_thief
 #1569
@@ -310,7 +310,7 @@ You see nothing special.
 69 0 800 A 0
 15 8 8 180 2d2+9
 3000 30000
-8 8 4 0 0 0
+8 8 1
 P
 generic_paladin
 #1570
@@ -323,7 +323,7 @@ You see nothing special.
 69 8 200 A 0
 15 8 8 180 2d2+9
 3000 30000
-8 8 4 0 0 0
+8 8 1
 P
 generic_mage
 #1571
@@ -336,7 +336,7 @@ You see nothing special.
 69 0 0 A 0
 15 8 8 180 2d2+9
 3000 30000
-8 8 4 0 0 0
+8 8 1
 P
 generic_druid
 #1572
@@ -350,7 +350,7 @@ to stand on corners and accost passers-by with his doomsday preaching.
 192 0 0 L 1
 10 12 12 80 2d2+6
 2000 5000
-8 8 4 0 0 0
+8 8 1
 The wandering prophet bellows "REPENT! The world is coming to an end!".
 ~
 You hear some preaching nearby.
@@ -371,7 +371,7 @@ You see a small starved cat.
 192 32768 -10 L 1
 1 19 20 1 1d1+1
 -1 0 100 13
-8 8 4 0 0 0
+8 8 1
 A cat hisses as you walk near.
 ~
 You hear the hissing of a cat nearby.
@@ -392,7 +392,7 @@ As you look up at this bird, you see the only thing it wants is a corpse.
 193 2048 -200 A 0
 2 18 19 4 1d1+2
 -1 0 200 10
-8 8 4 0 0 0
+8 8 1
 P
 fido
 #1575
@@ -405,7 +405,7 @@ He seems intent on winning.
 130 0 200 A 0
 5 16 16 20 1d1+3
 1000 500
-6 6 4 0 0 0
+6 6 1
 #1576
 dirt devil~
 a dirt devil~
@@ -416,7 +416,7 @@ What you see before you is really a baby air elemental.
 96 264192 -1000 A 0
 5 16 16 20 1d1+3
 -1 0 500 17
-8 8 3 0 0 0
+8 8 0
 P
 air_elemental
 #1577
@@ -429,7 +429,7 @@ A half snake half woman creature rears back to attack you.
 36 0 -500 A 0
 10 12 12 80 2d2+6
 -1 2000 5000 8
-8 8 5 0 0 0
+8 8 2
 #1578
 dervish~
 a ragged dervish~
@@ -440,7 +440,7 @@ This man looks like he could use a lot of rest.
 101 0 -750 A 0
 15 8 8 180 2d2+9
 3000 30000
-8 8 4 0 0 0
+8 8 1
 P
 generic_thief
 #1579
@@ -453,7 +453,7 @@ You see a trained fighter, ready to help those in need.
 65 0 1000 A 1
 20 4 4 320 3d3+12
 4000 55000
-8 8 4 0 0 0
+8 8 1
 P
 SultanGuard
 P
@@ -468,7 +468,7 @@ You see a trained fighter, ready to defend the city.
 3 0 1000 A 1
 20 4 4 320 3d3+12
 4000 55000
-8 8 4 0 0 0
+8 8 1
 P
 SultanGuard
 P
@@ -484,7 +484,7 @@ through some training.
 69 0 1000 A 2
 30 -4 -4 720 4d4+18
 6000 110000
-8 8 4 0 0 0
+8 8 1
 P
 SultanGuard
 P
@@ -2608,149 +2608,149 @@ S
 #700
 New Thalos~
 1693 55 2
-M 0 1551    1 1601    ; the receptionist
-M 0 1552    1 1602    ; the old withered mage/bartender
-G 1 1561   91         ; a bottle of grog
-G 2 1560   91         ; a glass of wine
-G 3 1559   91         ; a glass of blue oasis
-M 0 1553    1 1602    ; Brother John
-M 0 1554    1 1603    ; a panhandler
-M 0 1555    1 1604    ; a panhandler
-M 0 1569    1 1605    ; Caramon
-E 1 1554   60    5
-E 2 1565    4   16
-M 0 1567    2 1606    ; the taxcollector
-G 1 1551    1         ; The palace key of New Thalos
-M 0 1570    1 1606    ; Raistlin
-O 0 1552    1 1606    ; fountain
-M 0 1550    7 1609    ; the bodyguard
-M 0 1564   20 1609    ; A nomad merchant
-M 0 1572   20 1610    ; the wandering prophet
-M 0 1556   20 1610    ; a beggar
-M 0 1576    1 1611    ; the dirt devil
-M 0 1578    1 1611    ; the raggety dervish
-M 0 1577    1 1611    ; the lamia
-D 0 1611    0    1    ; Outside the Southern Gate of New Thalos
-M 0 1579   20 1612    ; the sultans guard
-E 1 1553   50   16
-E 2 1555   53    5    ; a suit of field plate
-E 3 1550   43    6    ; a steel helm
-E 4 1556   52   11    ; a splinted shield
-M 0 1580   20 1613    ; the sultans guard
-E 1 1553   50   16
-E 2 1555   53    5    ; a suit of field plate
-E 3 1550   43    6    ; a steel helm
-E 4 1556   72   11    ; a splinted shield
-M 0 1580   20 1613    ; the sultans guard
-E 1 1553   50   16
-E 2 1555   53    5    ; a suit of field plate
-E 3 1550   43    6    ; a steel helm
-E 4 1556   42   11    ; a splinted shield
-D 0 1613    2    1    ; Inside the South Gate of New Thalos
-M 0 1581   15 1614    ; The Royal Guard
-M 0 1571    3 1615    ; Curley GreenLeaf
-E 1 1566    5   16
-M 0 1568    3 1615    ; Gord
-E 1 1567    3   16
-M 0 1581   15 1616    ; The Royal Guard
-M 0 1550   14 1617    ; the bodyguard
-M 0 1550   14 1617    ; the bodyguard
-M 0 1564    2 1617    ; A nomad merchant
-M 0 1579   20 1618    ; the sultans guard
-E 1 1567    0   16
-E 2 1555   43    5    ; a suit of field plate
-E 3 1550   43    6    ; a steel helm
-E 4 1556   42   11    ; a splinted shield
-M 0 1579   20 1619    ; the sultans guard
-E 1 1553    0   16
-E 2 1555   43    5    ; a suit of field plate
-E 3 1550   43    6    ; a steel helm
-E 4 1556   42   11    ; a splinted shield
-M 0 1579   20 1620    ; the sultans guard
-E 1 1553    0   16
-E 2 1555   43    5    ; a suit of field plate
-E 3 1550   43    6    ; a steel helm
-E 4 1556   42   11    ; a splinted shield
-M 0 1580   20 1622    ; the sultans guard
-E 1 1553    0   16
-E 2 1555   43    5    ; a suit of field plate
-E 3 1550   43    6    ; a steel helm
-E 4 1556   42   11    ; a splinted shield
-M 0 1580   20 1622    ; the sultans guard
-E 1 1553    0   16
-E 2 1555   43    5    ; a suit of field plate
-E 3 1550   43    6    ; a steel helm
-E 4 1556   42   11    ; a splinted shield
-D 0 1622    0    1    ; Inside the Northern Gate of New Thalos
-M 0 1580   20 1623    ; the sultans guard
-E 1 1553    0   16
-E 2 1555   43    5    ; a suit of field plate
-E 3 1550   43    6    ; a steel helm
-E 4 1556   42   11    ; a splinted shield
-M 0 1580   20 1623    ; the sultans guard
-E 1 1553    0   16
-E 2 1555   43    5    ; a suit of field plate
-E 3 1550   43    6    ; a steel helm
-E 4 1556   42   11    ; a splinted shield
-D 0 1623    3    1    ; Inside the West Gate of New Thalos
-M 0 1572   22 1624    ; the wandering prophet
-M 0 1559    2 1625    ; a construction worker
-E 1 1563    2   16
-M 0 1559    2 1625    ; a construction worker
-E 1 1563    2   16
-M 0 1558    1 1625    ; the foreman
-E 1 1562    0   16
-M 0 1574   24 1629    ; the vulture
-M 0 1574   24 1630    ; the vulture
-M 0 1580   20 1631    ; the sultans guard
-E 1 1555   43    5    ; a suit of field plate
-E 2 1550   43    6    ; a steel helm
-E 3 1556   42   11    ; a splinted shield
-M 0 1580   20 1631    ; the sultans guard
-E 1 1555   43    5    ; a suit of field plate
-E 2 1550   43    6    ; a steel helm
-E 3 1556   42   11    ; a splinted shield
-D 0 1631    1    1    ; Inside the Eastern Gate of New Thalos
-M 0 1557    1 1632    ; Cassandra
-G 1 1557   20
-G 2 1558   20
-M 0 1566   18 1633    ; the dockworker
-M 0 1566   18 1633    ; the dockworker
-M 0 1566   18 1633    ; the dockworker
-M 0 1566   18 1634    ; the dockworker
-M 0 1566   18 1634    ; the dockworker
-M 0 1566   18 1635    ; the dockworker
-M 0 1566   18 1643    ; the dockworker
-M 0 1581   15 1644    ; The Royal Guard
-M 0 1579   20 1644    ; the sultans guard
-M 0 1581   15 1645    ; The Royal Guard
-M 0 1579   20 1645    ; the sultans guard
-M 0 1579   20 1646    ; the sultans guard
-M 0 1579   20 1647    ; the sultans guard
-M 0 1581   15 1650    ; The Royal Guard
-M 0 1581   15 1652    ; The Royal Guard
-M 0 1574   34 1653    ; the vulture
-M 0 1575    2 1655    ; the old man
-E 1 1564    2   16
-M 0 1575    2 1655    ; the old man
-E 1 1564    2   16
-D 0 1659    5    1    ; Alley
-M 0 1574    4 1663    ; the vulture
-M 0 1573    4 1665    ; the alley cat
-M 0 1561    1 1666    ; Mustafah
-M 0 1563    1 1666    ; Kareem
-M 0 1562    1 1666    ; Fatima
-M 0 1560    1 1666    ; Aziz
-M 0 1573    4 1667    ; the alley cat
-M 0 1565    3 1668    ; the skinny kid
-M 0 1565    3 1668    ; the skinny kid
-M 0 1565    3 1668    ; the skinny kid
-M 0 1573   14 1669    ; the alley cat
-D 0 1670    5    1    ; Alley
-M 0 1573   14 1673    ; the alley cat
-D 0 1674    5    1    ; Alley
-D 0 1675    4    1    ; Underground
-D 0 1678    4    1    ; Underground
-D 0 1681    4    1    ; Underground
-D 0 1691    4    0    ; Dark Passage
+M 0     1551     1     1601    ; the receptionist
+M 0     1552     1     1602    ; the old withered mage/bartender
+G 1     1561     91          ; a bottle of grog
+G 2     1560     91          ; a glass of wine
+G 3     1559     91          ; a glass of blue oasis
+M 0     1553     1     1602    ; Brother John
+M 0     1554     1     1603    ; a panhandler
+M 0     1555     1     1604    ; a panhandler
+M 0     1569     1     1605    ; Caramon
+E 1     1554     60     5
+E 2     1565     4     16
+M 0     1567     2     1606    ; the taxcollector
+G 1     1551     1          ; The palace key of New Thalos
+M 0     1570     1     1606    ; Raistlin
+O 0     1552     1     1606    ; fountain
+M 0     1550     7     1609    ; the bodyguard
+M 0     1564     20     1609    ; A nomad merchant
+M 0     1572     20     1610    ; the wandering prophet
+M 0     1556     20     1610    ; a beggar
+M 0     1576     1     1611    ; the dirt devil
+M 0     1578     1     1611    ; the raggety dervish
+M 0     1577     1     1611    ; the lamia
+D 0     1611     0     1    ; Outside the Southern Gate of New Thalos
+M 0     1579     20     1612    ; the sultans guard
+E 1     1553     50     16
+E 2     1555     53     5    ; a suit of field plate
+E 3     1550     43     6    ; a steel helm
+E 4     1556     52     11    ; a splinted shield
+M 0     1580     20     1613    ; the sultans guard
+E 1     1553     50     16
+E 2     1555     53     5    ; a suit of field plate
+E 3     1550     43     6    ; a steel helm
+E 4     1556     72     11    ; a splinted shield
+M 0     1580     20     1613    ; the sultans guard
+E 1     1553     50     16
+E 2     1555     53     5    ; a suit of field plate
+E 3     1550     43     6    ; a steel helm
+E 4     1556     42     11    ; a splinted shield
+D 0     1613     2     1    ; Inside the South Gate of New Thalos
+M 0     1581     15     1614    ; The Royal Guard
+M 0     1571     3     1615    ; Curley GreenLeaf
+E 1     1566     5     16
+M 0     1568     3     1615    ; Gord
+E 1     1567     3     16
+M 0     1581     15     1616    ; The Royal Guard
+M 0     1550     14     1617    ; the bodyguard
+M 0     1550     14     1617    ; the bodyguard
+M 0     1564     2     1617    ; A nomad merchant
+M 0     1579     20     1618    ; the sultans guard
+E 1     1567     0     16
+E 2     1555     43     5    ; a suit of field plate
+E 3     1550     43     6    ; a steel helm
+E 4     1556     42     11    ; a splinted shield
+M 0     1579     20     1619    ; the sultans guard
+E 1     1553     0     16
+E 2     1555     43     5    ; a suit of field plate
+E 3     1550     43     6    ; a steel helm
+E 4     1556     42     11    ; a splinted shield
+M 0     1579     20     1620    ; the sultans guard
+E 1     1553     0     16
+E 2     1555     43     5    ; a suit of field plate
+E 3     1550     43     6    ; a steel helm
+E 4     1556     42     11    ; a splinted shield
+M 0     1580     20     1622    ; the sultans guard
+E 1     1553     0     16
+E 2     1555     43     5    ; a suit of field plate
+E 3     1550     43     6    ; a steel helm
+E 4     1556     42     11    ; a splinted shield
+M 0     1580     20     1622    ; the sultans guard
+E 1     1553     0     16
+E 2     1555     43     5    ; a suit of field plate
+E 3     1550     43     6    ; a steel helm
+E 4     1556     42     11    ; a splinted shield
+D 0     1622     0     1    ; Inside the Northern Gate of New Thalos
+M 0     1580     20     1623    ; the sultans guard
+E 1     1553     0     16
+E 2     1555     43     5    ; a suit of field plate
+E 3     1550     43     6    ; a steel helm
+E 4     1556     42     11    ; a splinted shield
+M 0     1580     20     1623    ; the sultans guard
+E 1     1553     0     16
+E 2     1555     43     5    ; a suit of field plate
+E 3     1550     43     6    ; a steel helm
+E 4     1556     42     11    ; a splinted shield
+D 0     1623     3     1    ; Inside the West Gate of New Thalos
+M 0     1572     22     1624    ; the wandering prophet
+M 0     1559     2     1625    ; a construction worker
+E 1     1563     2     16
+M 0     1559     2     1625    ; a construction worker
+E 1     1563     2     16
+M 0     1558     1     1625    ; the foreman
+E 1     1562     0     16
+M 0     1574     24     1629    ; the vulture
+M 0     1574     24     1630    ; the vulture
+M 0     1580     20     1631    ; the sultans guard
+E 1     1555     43     5    ; a suit of field plate
+E 2     1550     43     6    ; a steel helm
+E 3     1556     42     11    ; a splinted shield
+M 0     1580     20     1631    ; the sultans guard
+E 1     1555     43     5    ; a suit of field plate
+E 2     1550     43     6    ; a steel helm
+E 3     1556     42     11    ; a splinted shield
+D 0     1631     1     1    ; Inside the Eastern Gate of New Thalos
+M 0     1557     1     1632    ; Cassandra
+G 1     1557     20
+G 2     1558     20
+M 0     1566     18     1633    ; the dockworker
+M 0     1566     18     1633    ; the dockworker
+M 0     1566     18     1633    ; the dockworker
+M 0     1566     18     1634    ; the dockworker
+M 0     1566     18     1634    ; the dockworker
+M 0     1566     18     1635    ; the dockworker
+M 0     1566     18     1643    ; the dockworker
+M 0     1581     15     1644    ; The Royal Guard
+M 0     1579     20     1644    ; the sultans guard
+M 0     1581     15     1645    ; The Royal Guard
+M 0     1579     20     1645    ; the sultans guard
+M 0     1579     20     1646    ; the sultans guard
+M 0     1579     20     1647    ; the sultans guard
+M 0     1581     15     1650    ; The Royal Guard
+M 0     1581     15     1652    ; The Royal Guard
+M 0     1574     34     1653    ; the vulture
+M 0     1575     2     1655    ; the old man
+E 1     1564     2     16
+M 0     1575     2     1655    ; the old man
+E 1     1564     2     16
+D 0     1659     5     1    ; Alley
+M 0     1574     4     1663    ; the vulture
+M 0     1573     4     1665    ; the alley cat
+M 0     1561     1     1666    ; Mustafah
+M 0     1563     1     1666    ; Kareem
+M 0     1562     1     1666    ; Fatima
+M 0     1560     1     1666    ; Aziz
+M 0     1573     4     1667    ; the alley cat
+M 0     1565     3     1668    ; the skinny kid
+M 0     1565     3     1668    ; the skinny kid
+M 0     1565     3     1668    ; the skinny kid
+M 0     1573     14     1669    ; the alley cat
+D 0     1670     5     1    ; Alley
+M 0     1573     14     1673    ; the alley cat
+D 0     1674     5     1    ; Alley
+D 0     1675     4     1    ; Underground
+D 0     1678     4     1    ; Underground
+D 0     1681     4     1    ; Underground
+D 0     1691     4     0    ; Dark Passage
 S
