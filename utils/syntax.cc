@@ -77,7 +77,7 @@ void load_objects(void)
     
     db_boot_objects();
 
-    for(i = 0 ; i < top_of_objt ; ++i)
+    for(i = 1 ; i < obj_index.size() ; ++i)
     {
 	obj = make_object(i, REAL);
 	if(obj)
@@ -92,7 +92,7 @@ void load_mobiles(void)
 
     db_boot_mobiles();
 
-    for(i = 0 ; i < top_of_mobt ; ++i)
+    for(i = 1 ; i < mob_index.size() ; ++i)
     {
 	mob = make_mobile(i, REAL);
 	if(mob)
