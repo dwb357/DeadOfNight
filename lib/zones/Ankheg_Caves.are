@@ -1,266 +1,3 @@
-#MOBILES
-#10655
-bug ankheg baby~
-a baby Ankheg~
-A strange centipede-like bug slithers about here.
-~
-Now that you take a better look at this strange bug, you stare at it for
-a moment and think, "babies are seldom without mothers," and wonder if
-you should leave it be.
-~
-64 294944 0 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 0 0 9
-7 7 3 3200 0 262144
-S
-
-~
-F
-
-~
-#10656
-ankheg bug mother queen~
-a Queen Ankheg~
-Before you stands a furiously large Mother Ankheg guarding her young.
-~
-The Queen looks very intent on protecting her young.  She stands at least
-25 feet tall.  She gives you an evil glare as if saying "lunch".  You
-think it may be time to leave!
-~
-98 294944 0 A 5
-54 -20 -20 54d8+2017 6d8+27
--1 0 0 9
-7 7 5 262144 0 0
-S
-
-~
-F
-You hear a horrifying clicking sound, as gruesome death sounds very
-close.
-~
-#10657
-bug young ankheg~
-a young Ankheg~
-A large centipede-like bug slithers about here looking for food.
-~
-This large snake-like bug is about 12 feet long.  It looks very menacing
-and stares at you with a look of hunger.  You think it would probably be
-better if you leave while you can!
-~
-64 294944 0 A 4
-43 -20 -20 43d8+1258 5d8+21
--1 0 0 9
-7 7 3 262272 0 0
-S
-
-~
-F
-
-~
-#10658
-bug adult ankheg~
-a large Ankheg~
-A rather large looking Ankheg glares at you hungrily.
-~
-This large Ankheg doesn't look as if he could get much bigger.  In your
-mind you think, "That's one mammoth Ankheg!"  Standing about 20 feet
-tall, it doesn't look friendly. 
-~
-64 294944 0 A 4
-48 -20 -20 48d8+1581 5d8+26
--1 0 0 9
-7 7 3 262144 0 0
-S
-
-~
-F
-
-~
-#10659
-cave fisher cavefisher crab~
-a large cave fisher~
-A large crab-like creature hangs above you.
-~
-Now that you take a better look at it, it seems to be a cave fisher of
-some type.  It's albino white and crab-like.
-~
-96 0 0 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 0 0 9
-7 7 0
-S
-
-~
-F
-
-~
-#10660
-corpse traveler~
-a slain traveler~
-A poor helpless fool seems to have fallen victim to the Ankhegs
-~
-The corpse looks as if it has been dead for quite some time. It has been
-half eaten and torn apart.
-~
-2 0 0 A 3
-40 -19 -19 40d8+1081 4d8+22
-2567 0
-0 0 4 789504 0 0
-S
-
-~
-F
-
-~
-#10661
-king ankheg gigantic~
-a King Ankheg~
-A gigantic Ankheg rises in fury at your abrupt arrival.
-~
-This horribly large Ankheg is about 35 feet long.  He doesn't look very
-happy and actually looks very intent on dismembering you.
-~
-98 262144 0 A 5
-58 -20 -20 58d8+2338 6d8+31
--1 0 0 9
-7 7 1
-S
-
-~
-F
-
-~
-#10662
-nurser ankheg bug~
-an Ankheg nurser~
-A large Ankheg walks about here taking care of the young.
-~
-This Ankheg seems to be much bigger than the adults.  It is in charge of
-taking care of the young.
-~
-64 0 0 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 0 0 9
-7 7 3 32 0 0
-S
-
-~
-F
-
-~
-#10663
-thing crypt~
-a Crypt Thing~
-Before you stands a heavily cloaked skeletal figure guarding the tomb.
-~
-This man-sized skeletal figure doesn't look very pleasant.  It seems to
-have been placed here to guard this tomb you have entered.
-~
-98 33554432 0 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 0 0 25
-7 7 3 786432 3072 0
-S
-
-~
-F
-
-~
-#OBJECTS
-#10655
-ankheg shield shell~
-a large Ankheg shell~
-A large shell of some type of bug lies in front of you.
-~
-use~
-11 33554448 513 67108864
-10 0 0 0
-10 15000 15000
-A
-25 -2
-A
-13 20
-A
-14 -30
-E
-shell shield~
-It would prove to be a very protective shield.~
-L
-40
-#10656
-veil steel helm~
-a veil of steel~
-A large ceremonial helm constructed of shimmering steel lies here.
-~
-use~
-11 33554757 17 1073742152
-0 0 0 0
-10 25000 25000
-A
-17 -20
-A
-25 -2
-A
-18 -2
-A
-13 20
-L
-50
-#10657
-egg~
-an Ankheg egg~
-You see a giant egg lying on the ground.
-~
-use~
-19 16 16385 0
-5 0 0 0
-3 15 15
-#10658
-grail king~
-a Grail of Kings~
-A Grail fit only for a king lies here.
-~
-use~
-8 261 16385 0
-0 0 0 0
-3 10000 0
-E
-grail king~
-The grail is a silvery cup with a set of double handles. It glows with its own holy light and you wonder what it could be.~
-#10659
-shank axe ice~
-an Ice Shank~
-You see a large axe with frost on its blade stuck in the wall here.
-~
-use~
-5 33554501 8193 256
-0 6 8 5
-15 102300 102300
-A
-30 8
-A
-14 -20
-A
-40 3
-L
-50
-#10660
-valor armor fenix~
-the Fenix's Valor~
-The armor of an ancient king, now long gone, lies here.
-~
-use~
-9 33554501 9 1610613064
-10 10 0 0
-0 40000 40000
-A
-17 -35
-A
-25 -2
-A
-2 1
-L
-50
 #ROOMS
 #10655
 A Strange Hole~
@@ -1987,104 +1724,269 @@ D1
 ~
 0 0 11578
 S
-#LAYOUT
-10655 1 400 800 450 850
-10656 1 500 700 550 750
-10657 1 300 700 350 750
-10658 1 300 900 350 950
-10659 1 300 1100 350 1150
-10660 1 500 1100 550 1150
-10661 1 500 1100 550 1150
-10662 1 500 1300 550 1350
-10663 1 300 1300 350 1350
-10664 1 300 1500 350 1550
-10665 1 500 1500 550 1550
-10666 1 100 1500 150 1550
-10667 1 100 1700 150 1750
-10668 1 600 1400 650 1450
-10669 1 700 1300 750 1350
-10670 1 700 1100 750 1150
-10671 1 900 1100 950 1150
-10672 1 1100 1100 1150 1150
-10673 1 1100 1300 1150 1350
-10674 1 1100 1500 1150 1550
-10675 1 1300 1500 1350 1550
-10676 1 900 900 950 950
-10677 1 1100 900 1150 950
-10678 1 1100 700 1150 750
-10679 1 900 700 950 750
-10680 1 1000 600 1050 650
-10681 1 1000 600 1050 650
-10682 1 1100 500 1150 550
-10683 1 1200 400 1250 450
-10684 1 1200 600 1250 650
-10685 1 1000 400 1050 450
-10686 1 900 500 950 550
-10687 1 900 300 950 350
-10688 1 700 300 750 350
-10689 1 500 300 550 350
-10690 1 500 100 550 150
-10691 1 500 500 550 550
-10692 1 300 300 350 350
-10693 1 300 100 350 150
-10694 1 300 500 350 550
-10695 1 100 300 150 350
-10696 1 100 500 150 550
-10697 1 100 100 150 150
-10698 1 700 500 750 550
-10699 1 700 700 750 750
-10700 1 500 700 550 750
-10701 1 500 900 550 950
-10702 1 600 800 650 850
-10703 1 600 1000 650 1050
-10704 1 800 1000 850 1050
-10705 1 600 1200 650 1250
-10706 1 600 1000 650 1050
-10707 1 600 800 650 850
-10708 1 800 800 850 850
-10709 1 800 600 850 650
-10710 1 1000 600 1050 650
-10711 1 600 600 650 650
-10712 1 600 400 650 450
-10713 1 400 400 450 450
-10714 1 400 600 450 650
-10715 1 400 800 450 850
-10716 1 400 1000 450 1050
-10717 1 400 1200 450 1250
-10718 1 400 1400 450 1450
-10719 1 200 1400 250 1450
-10720 1 600 1600 650 1650
-10721 1 600 1800 650 1850
-10722 1 800 1800 850 1850
-10723 1 1000 1800 1050 1850
-10724 1 600 1400 650 1450
-10725 1 800 1400 850 1450
-10726 1 1000 1400 1050 1450
-10727 1 1000 1600 1050 1650
-10728 1 800 1600 850 1650
-10729 1 1000 2000 1050 2050
-10730 1 1200 1800 1250 1850
-10731 1 1200 1400 1250 1450
-10732 1 1400 1400 1450 1450
-10733 1 1600 1400 1650 1450
-10734 1 1800 1400 1850 1450
-10735 1 1200 1200 1250 1250
-10736 1 1200 1000 1250 1050
-10737 1 1400 1000 1450 1050
-10738 1 1600 1000 1650 1050
-10739 1 1600 1200 1650 1250
-10740 1 1800 1600 1850 1650
-10741 1 2000 1600 2050 1650
-10742 1 2200 1600 2250 1650
-10743 1 2400 1600 2450 1650
-10744 1 2400 1400 2450 1450
-10745 1 2200 1400 2250 1450
-10746 1 1600 1600 1650 1650
-10747 1 1600 1800 1650 1850
-10748 1 1600 2000 1650 2050
-10749 1 1400 2000 1450 2050
-10750 1 1200 2000 1250 2050
+#MOBILES
+#10655
+bug ankheg baby~
+a baby Ankheg~
+A strange centipede-like bug slithers about here.
 ~
+Now that you take a better look at this strange bug, you stare at it for
+a moment and think, "babies are seldom without mothers," and wonder if
+you should leave it be.
+~
+64 294944 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 0 0 9
+7 7 3 3200 0 262144
+S
+
+~
+F
+
+~
+#10656
+ankheg bug mother queen~
+a Queen Ankheg~
+Before you stands a furiously large Mother Ankheg guarding her young.
+~
+The Queen looks very intent on protecting her young.  She stands at least
+25 feet tall.  She gives you an evil glare as if saying "lunch".  You
+think it may be time to leave!
+~
+98 294944 0 A 5
+54 -20 -20 54d8+2017 6d8+27
+-1 0 0 9
+7 7 5 262144 0 0
+S
+
+~
+F
+You hear a horrifying clicking sound, as gruesome death sounds very
+close.
+~
+#10657
+bug young ankheg~
+a young Ankheg~
+A large centipede-like bug slithers about here looking for food.
+~
+This large snake-like bug is about 12 feet long.  It looks very menacing
+and stares at you with a look of hunger.  You think it would probably be
+better if you leave while you can!
+~
+64 294944 0 A 4
+43 -20 -20 43d8+1258 5d8+21
+-1 0 0 9
+7 7 3 262272 0 0
+S
+
+~
+F
+
+~
+#10658
+bug adult ankheg~
+a large Ankheg~
+A rather large looking Ankheg glares at you hungrily.
+~
+This large Ankheg doesn't look as if he could get much bigger.  In your
+mind you think, "That's one mammoth Ankheg!"  Standing about 20 feet
+tall, it doesn't look friendly. 
+~
+64 294944 0 A 4
+48 -20 -20 48d8+1581 5d8+26
+-1 0 0 9
+7 7 3 262144 0 0
+S
+
+~
+F
+
+~
+#10659
+cave fisher cavefisher crab~
+a large cave fisher~
+A large crab-like creature hangs above you.
+~
+Now that you take a better look at it, it seems to be a cave fisher of
+some type.  It's albino white and crab-like.
+~
+96 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 0 0 9
+7 7 0
+S
+
+~
+F
+
+~
+#10660
+corpse traveler~
+a slain traveler~
+A poor helpless fool seems to have fallen victim to the Ankhegs
+~
+The corpse looks as if it has been dead for quite some time. It has been
+half eaten and torn apart.
+~
+2 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+2567 0
+0 0 4 789504 0 0
+S
+
+~
+F
+
+~
+#10661
+king ankheg gigantic~
+a King Ankheg~
+A gigantic Ankheg rises in fury at your abrupt arrival.
+~
+This horribly large Ankheg is about 35 feet long.  He doesn't look very
+happy and actually looks very intent on dismembering you.
+~
+98 262144 0 A 5
+58 -20 -20 58d8+2338 6d8+31
+-1 0 0 9
+7 7 1
+S
+
+~
+F
+
+~
+#10662
+nurser ankheg bug~
+an Ankheg nurser~
+A large Ankheg walks about here taking care of the young.
+~
+This Ankheg seems to be much bigger than the adults.  It is in charge of
+taking care of the young.
+~
+64 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 9
+7 7 3 32 0 0
+S
+
+~
+F
+
+~
+#10663
+thing crypt~
+a Crypt Thing~
+Before you stands a heavily cloaked skeletal figure guarding the tomb.
+~
+This man-sized skeletal figure doesn't look very pleasant.  It seems to
+have been placed here to guard this tomb you have entered.
+~
+98 33554432 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 25
+7 7 3 786432 3072 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#10655
+ankheg shield shell~
+a large Ankheg shell~
+A large shell of some type of bug lies in front of you.
+~
+use~
+11 33554448 513 67108864
+10 0 0 0
+10 15000 15000
+A
+25 -2
+A
+13 20
+A
+14 -30
+E
+shell shield~
+It would prove to be a very protective shield.~
+L
+40
+#10656
+veil steel helm~
+a veil of steel~
+A large ceremonial helm constructed of shimmering steel lies here.
+~
+use~
+11 33554757 17 1073742152
+0 0 0 0
+10 25000 25000
+A
+17 -20
+A
+25 -2
+A
+18 -2
+A
+13 20
+L
+50
+#10657
+egg~
+an Ankheg egg~
+You see a giant egg lying on the ground.
+~
+use~
+19 16 16385 0
+5 0 0 0
+3 15 15
+#10658
+grail king~
+a Grail of Kings~
+A Grail fit only for a king lies here.
+~
+use~
+8 261 16385 0
+0 0 0 0
+3 10000 0
+E
+grail king~
+The grail is a silvery cup with a set of double handles. It glows with its own holy light and you wonder what it could be.~
+#10659
+shank axe ice~
+an Ice Shank~
+You see a large axe with frost on its blade stuck in the wall here.
+~
+use~
+5 33554501 8193 256
+0 6 8 5
+15 102300 102300
+A
+30 8
+A
+14 -20
+A
+40 3
+L
+50
+#10660
+valor armor fenix~
+the Fenix's Valor~
+The armor of an ancient king, now long gone, lies here.
+~
+use~
+9 33554501 9 1610613064
+10 10 0 0
+25 40000 40000
+A
+17 -35
+A
+25 -2
+A
+2 1
+L
+50
 #ZONE
 #10655
 Ankheg Tunnels~
@@ -2189,3 +2091,102 @@ M 0     10658     1     10733
 M 0     10657     1     10733
 M 0     10655     1     10733
 S
+#SHOPS
+#LAYOUT
+10655 1 400 800 450 850
+10656 1 500 700 550 750
+10657 1 300 700 350 750
+10658 1 300 900 350 950
+10659 1 300 1100 350 1150
+10660 1 500 1100 550 1150
+10661 1 500 1100 550 1150
+10662 1 500 1300 550 1350
+10663 1 300 1300 350 1350
+10664 1 300 1500 350 1550
+10665 1 500 1500 550 1550
+10666 1 100 1500 150 1550
+10667 1 100 1700 150 1750
+10668 1 600 1400 650 1450
+10669 1 700 1300 750 1350
+10670 1 700 1100 750 1150
+10671 1 900 1100 950 1150
+10672 1 1100 1100 1150 1150
+10673 1 1100 1300 1150 1350
+10674 1 1100 1500 1150 1550
+10675 1 1300 1500 1350 1550
+10676 1 900 900 950 950
+10677 1 1100 900 1150 950
+10678 1 1100 700 1150 750
+10679 1 900 700 950 750
+10680 1 1000 600 1050 650
+10681 1 1000 600 1050 650
+10682 1 1100 500 1150 550
+10683 1 1200 400 1250 450
+10684 1 1200 600 1250 650
+10685 1 1000 400 1050 450
+10686 1 900 500 950 550
+10687 1 900 300 950 350
+10688 1 700 300 750 350
+10689 1 500 300 550 350
+10690 1 500 100 550 150
+10691 1 500 500 550 550
+10692 1 300 300 350 350
+10693 1 300 100 350 150
+10694 1 300 500 350 550
+10695 1 100 300 150 350
+10696 1 100 500 150 550
+10697 1 100 100 150 150
+10698 1 700 500 750 550
+10699 1 700 700 750 750
+10700 1 500 700 550 750
+10701 1 500 900 550 950
+10702 1 600 800 650 850
+10703 1 600 1000 650 1050
+10704 1 800 1000 850 1050
+10705 1 600 1200 650 1250
+10706 1 600 1000 650 1050
+10707 1 600 800 650 850
+10708 1 800 800 850 850
+10709 1 800 600 850 650
+10710 1 1000 600 1050 650
+10711 1 600 600 650 650
+10712 1 600 400 650 450
+10713 1 400 400 450 450
+10714 1 400 600 450 650
+10715 1 400 800 450 850
+10716 1 400 1000 450 1050
+10717 1 400 1200 450 1250
+10718 1 400 1400 450 1450
+10719 1 200 1400 250 1450
+10720 1 600 1600 650 1650
+10721 1 600 1800 650 1850
+10722 1 800 1800 850 1850
+10723 1 1000 1800 1050 1850
+10724 1 600 1400 650 1450
+10725 1 800 1400 850 1450
+10726 1 1000 1400 1050 1450
+10727 1 1000 1600 1050 1650
+10728 1 800 1600 850 1650
+10729 1 1000 2000 1050 2050
+10730 1 1200 1800 1250 1850
+10731 1 1200 1400 1250 1450
+10732 1 1400 1400 1450 1450
+10733 1 1600 1400 1650 1450
+10734 1 1800 1400 1850 1450
+10735 1 1200 1200 1250 1250
+10736 1 1200 1000 1250 1050
+10737 1 1400 1000 1450 1050
+10738 1 1600 1000 1650 1050
+10739 1 1600 1200 1650 1250
+10740 1 1800 1600 1850 1650
+10741 1 2000 1600 2050 1650
+10742 1 2200 1600 2250 1650
+10743 1 2400 1600 2450 1650
+10744 1 2400 1400 2450 1450
+10745 1 2200 1400 2250 1450
+10746 1 1600 1600 1650 1650
+10747 1 1600 1800 1650 1850
+10748 1 1600 2000 1650 2050
+10749 1 1400 2000 1450 2050
+10750 1 1200 2000 1250 2050
+~
