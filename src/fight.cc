@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/25 03:41:17 $
-*  $Revision: 1.179 $
+*  $Date: 1999/01/25 05:16:15 $
+*  $Revision: 1.180 $
 */
 
 #include "config.h"
@@ -1944,6 +1944,10 @@ int LifeSavers(char_data* ch)
 	    extract_char(ch);
 	else
 	{
+	    // get rid of all affects and spells on 'em
+	    while((af = ch->affected) != 0)
+		delete af;
+
 	    char_from_room(ch);
 	    char_to_room(ch, location);
 	    act("$n suddenly appears in a puff of smoke!",
