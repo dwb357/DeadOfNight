@@ -195,12 +195,12 @@ template <class T> void ListEditor<T>::EditItem(int item)
 	SetChanged(1);
 }
 
-template <class T> VNUM ListEditor<T>::GetVNum(int item)
+template <class T> VNUM ListEditor<T>::GetVNum(int item) const
 {
     return list[item]->VNum();
 }
 
-template <class T> const char* ListEditor<T>::GetName(int item)
+template <class T> const char* ListEditor<T>::GetName(int item) const
 {
     return list[item]->Name();
 }
