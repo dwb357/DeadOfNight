@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/06/10 04:41:24 $
-*  $Revision: 1.44 $
+*  $Date: 1996/07/23 17:00:35 $
+*  $Revision: 1.45 $
 */
 
 #include "config.h"
@@ -3830,6 +3830,35 @@ int sugar_plum(struct char_data* targ, struct char_data *ch,
 	break;
     }
 
+    return FALSE;
+}
+
+int punching_bag(struct char_data* targ, struct char_data *ch,
+		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    char	buf[MAX_STRING_LENGTH];
+    
+    if(type == occurDamage)
+    {
+	switch(cmd)
+	{
+	case updateHP:	
+	    snprintf(buf, sizeof(buf), "I used hp %d-%d/%d",
+		     (int) arg, GET_HIT(targ), GET_MAX_HIT(targ));
+	    break;
+	case updateMana:
+	    snprintf(buf, sizeof(buf), "I used mana %d-%d/%d",
+		     (int) arg, GET_MANA(targ), GET_MAX_MANA(targ));
+	    break;
+	case updateMove:
+	    snprintf(buf, sizeof(buf), "I used move %d-%d/%d",
+		     (int) arg, GET_MOVE(targ), GET_MAX_MOVE(targ));
+	    break;
+	}
+
+	do_say(targ, buf, 0);
+    }
+    
     return FALSE;
 }
 

@@ -27,9 +27,10 @@ enum OccurType
     occurPay,			// somebody paid you gold
     occurFume,			// aggr mob about to attack
     occurAbandon,		// not following no more
+    occurDamage,		// mob takes damage
 
 /* object specific selectors */
-    occurGive, 			// about to be given away
+    occurGive,			// about to be given away
     occurSteal,			// about to be stolen
     occurDrop			// about to be dropped
 
@@ -55,6 +56,7 @@ enum InterestType
     interestPay = 1 << occurPay,
     interestFume = 1 << occurFume,
     interestAbandon = 1 << occurAbandon,
+    interestDamage = 1 << occurDamage,
 
 /* object specific selectors */
     interestGive = 1 << occurGive,

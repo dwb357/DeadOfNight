@@ -6,9 +6,9 @@
 #endif
 
 /*
-*  $Author: egreen $
-*  $Date: 1996/06/03 04:41:28 $
-*  $Revision: 1.14 $
+*  $Author: dwb $
+*  $Date: 1996/06/04 06:56:18 $
+*  $Revision: 1.15 $
 */
 
 /*  structures */
@@ -183,6 +183,8 @@ int dungeon_master(struct char_data* targ, struct char_data *ch,
 int lag_monster(struct char_data* targ, struct char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int sugar_plum(struct char_data* targ, struct char_data *ch,
+	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int punching_bag(struct char_data* targ, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* generic smart mobs */
