@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:10 $
+*  $Revision: 1.106 $
  */
 
 #include "system.h"
@@ -1481,12 +1481,7 @@ void char_data::set_modified(void)
     modified = true;
 
     if(find(gSaveList.begin(), gSaveList.end(), Ident()) == gSaveList.end())
-    {
-	print_ch(this, "Triggering autosave\n\r");
 	gSaveList.push_back(SaveRequest(Ident()));
-    }
-    else
-	print_ch(this, "Retriggering autosave\n\r");
 }
 
 void char_data::clr_modified(void)
