@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/05/21 09:44:50 $
-*  $Revision: 1.65 $
+*  $Date: 2001/10/06 09:17:37 $
+*  $Revision: 1.66 $
 */
 
 #include "config.h"
@@ -605,45 +605,45 @@ public:
 	    return FALSE;
     
 	// if (cmd != rent) ignore
-	if(cmd != 92 && cmd != 177 && cmd != 93)
+	if(cmd != 92 && cmd != 177 && cmd != 93 && cmd != 255)
 	    return FALSE;
 
-	if (!AWAKE(targ))
+	if (!AWAKE(targ) && cmd != 255)
 	{
 	    act("$e isn't able to talk to you...",
 		FALSE, targ, 0, ch, TO_VICT);
 	    return(TRUE);
 	}
   
-	if (!CAN_SEE(targ, ch) && !IS_GOD(ch))
+	if (!CAN_SEE(targ, ch) && !IS_GOD(ch) && cmd != 255)
 	{
 	    act("$n says, 'I don't deal with people I can't see!'",
 		FALSE, targ, 0, 0, TO_ROOM);
 	    return(TRUE);
 	}
 
-	if(IS_NPC(ch))
+	if(IS_NPC(ch) && cmd != 255)
 	{
 	    act("$n says, 'I don't deal with monsters!'",
 		FALSE, targ, 0, 0, TO_ROOM);
 	    return TRUE;
 	}
 
-        if(mBuilder && !IS_SET(ch->flags, PLR_BUILDER))
+        if(mBuilder && !IS_SET(ch->flags, PLR_BUILDER) && cmd != 255)
         {
             act("$n says, 'You don't seem to be on the guest list!'",
                 FALSE, targ, 0, 0, TO_ROOM);
             return TRUE;
         }
 
-	if(mGuild >= 0 && ch->guild != mGuild)
+	if(mGuild >= 0 && ch->guild != mGuild && cmd != 255)
 	{
 	    act("$n says, 'I can't seem to find your membership!'",
 		FALSE, targ, 0, 0, TO_ROOM);
 	    return TRUE;
 	}
 
-	if(IS_SET(ch->mob_act, ACT_SWINDLER))
+	if(IS_SET(ch->mob_act, ACT_SWINDLER) && cmd != 255)
 	{
 	    do_say(targ, "I don't deal with swindling thieves.", 0);
 	    return TRUE;
@@ -651,6 +651,10 @@ public:
 
 	switch(cmd)
 	{
+	case 255:
+            act("$n says, 'I'll have none of that here!'",
+                FALSE, targ, 0, 0, TO_ROOM);
+	    break;
 	case 92:
 	    // can't rent while you're tagged
 	    if(IS_SET(ch->mob_act, ACT_IT))
