@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/18 04:09:59 $
-*  $Revision: 1.107 $
+*  $Date: 1998/11/18 04:26:10 $
+*  $Revision: 1.108 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3422,8 +3422,8 @@ void spell_recall_group(byte level, char_data *ch, int type,
 {
     int location;
     char_data *tch, *next;
-    room_data* rp;
-    room_data* tp;
+    room_data* rp = NULL;
+    room_data* tp = NULL;
 
     assert(ch);
 
