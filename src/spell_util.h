@@ -3,12 +3,12 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1996/05/22 05:01:54 $
-*  $Revision: 1.6 $
+*  $Date: 1998/01/11 00:02:57 $
+*  $Revision: 1.7 $
 */
 
 bool saves_spell(struct char_data* ch, word save_type, long immune_type);
-void stop_follower(struct char_data* ch);
+void stop_follower(struct char_data* ch, bool expire);
 bool circle_follow(struct char_data* ch, struct char_data* vict);
 void add_follower(struct char_data* ch, struct char_data* leader);
 void die_follower(struct char_data* ch);

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/10 04:11:28 $
-*  $Revision: 1.19 $
+*  $Date: 1998/01/11 00:01:06 $
+*  $Revision: 1.20 $
 */
 
 #include "config.h"
@@ -192,7 +192,7 @@ void do_death_trap(struct char_data* v)
 {
 }
 
-void stop_follower(struct char_data* ch)
+void stop_follower(struct char_data* ch, bool expire)
 {
 }
 

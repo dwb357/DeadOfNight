@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/03 01:45:38 $
-*  $Revision: 1.20 $
+*  $Date: 1998/01/11 00:01:42 $
+*  $Revision: 1.21 $
 */
 #include "config.h"
 
@@ -217,7 +217,7 @@ void do_melt(struct char_data *ch, char *arg, int cmd)
   charge_mana(ch, SKILL_MELT, TRUE);
 
   if (ch->master)
-    stop_follower(ch);
+    stop_follower(ch, false);
   stop_all_followers(ch);
 
   char_to_room(mob, ch->in_room);
@@ -319,7 +319,7 @@ void do_cocoon(struct char_data *ch, char *arg, int cmd)
   charge_mana(ch, SKILL_REGEN, TRUE);
 
   if (ch->master)
-    stop_follower(ch);
+    stop_follower(ch, false);
   stop_all_followers(ch);
 
   char_to_room(mob, ch->in_room);
@@ -574,7 +574,7 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
     char_to_room(mob, ch->in_room);
 
     if (ch->master)
-	stop_follower(ch);
+	stop_follower(ch, false);
     stop_all_followers(ch);
 
     SwitchStuff(ch, mob);

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 01:31:44 $
-*  $Revision: 1.32 $
+*  $Date: 1998/01/11 00:02:44 $
+*  $Revision: 1.33 $
  ************************************************************************* */
 
 #include "config.h"
@@ -267,26 +267,26 @@ bool circle_follow(struct char_data *ch, struct char_data *victim)
 
 /* Called when stop following persons, or stopping charm */
 /* This will NOT do if a character quits/dies!!          */
-void stop_follower(struct char_data *ch)
+void stop_follower(struct char_data *ch, bool expire)
 {
     if (!ch->master) return;
 
-    if (IS_AFFECTED(ch, AFF_CHARM)) {
-	act("You no longer follow $N!", FALSE, ch, 0, ch->master, TO_CHAR);
+    act("You stop following $N.", FALSE, ch, 0, ch->master, TO_CHAR);
+
+    if (IS_AFFECTED(ch, AFF_CHARM)) 
+    {
 	act("$n no longer follows $N!", FALSE, ch, 0, ch->master, TO_ROOM);
 	act("$n no longer follows you!", FALSE, ch, 0, ch->master, TO_VICT);
 
-	bit_affect_from_char(ch, AFF_CHARM);
+	if(!expire)
+	    bit_affect_from_char(ch, AFF_CHARM);
     }
-    else
+    else if (!IS_SET(ch->flags, PLR_STEALTH)) 
     {
-	act("You stop following $N.", FALSE, ch, 0, ch->master, TO_CHAR);
-	if (!IS_SET(ch->flags,PLR_STEALTH)) {
-	    act("$n stops following $N.", 
-		FALSE, ch, 0, ch->master, TO_NOTVICT);
-	    act("$n stops following you.",
-		FALSE, ch, 0, ch->master, TO_VICT);
-	}
+	act("$n stops following $N.", 
+	    FALSE, ch, 0, ch->master, TO_NOTVICT);
+	act("$n stops following you.",
+	    FALSE, ch, 0, ch->master, TO_VICT);
     }
   
     array_delete(ch->master->followers, ch);
@@ -305,11 +305,11 @@ void die_follower(struct char_data *ch)
     char_data*		dude;
 
     if (ch->master)
-	stop_follower(ch);
+	stop_follower(ch, false);
 
     EACH_FOLLOWER(iter, dude, ch)
 	{
-	    stop_follower(dude);
+	    stop_follower(dude, false);
 	}
     END_AITER(iter);
 }

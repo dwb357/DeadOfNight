@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/04 18:39:20 $
-*  $Revision: 1.66 $
+*  $Date: 1998/01/11 00:02:05 $
+*  $Revision: 1.67 $
 */
 
 #include "config.h"
@@ -772,7 +772,7 @@ int NudgeNudge(struct char_data* targ, struct char_data *ch,
 	    return(FALSE);
 	}
 	if (targ->master)
-	    stop_follower(targ);
+	    stop_follower(targ, false);
 	add_follower(targ, vict);
 	sp->extra = NN_FOLLOW;
 	if (!check_soundproof(targ))
@@ -848,7 +848,7 @@ int NudgeNudge(struct char_data* targ, struct char_data *ch,
 	 */
 	if (!check_soundproof(targ))
 	    do_say(targ, "Evening, Squire", 0);
-	stop_follower(targ);
+	stop_follower(targ, false);
 	sp->extra = NN_LOOSE;
 	break;
     default:
@@ -3132,7 +3132,7 @@ int wild_undead(struct char_data* targ, struct char_data *ch,
 	if(boss && (boss != targ) && (targ->master != boss))
 	{
 	    if(targ->master)
-		stop_follower(targ);
+		stop_follower(targ, false);
 
 	    add_follower(targ, boss);
 
