@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/11 06:56:18 $
-*  $Revision: 1.109 $
+*  $Date: 1998/06/16 23:01:10 $
+*  $Revision: 1.110 $
  ***************************************************************************/
 
 #include "config.h"
@@ -687,8 +687,19 @@ void show_char_to_char(struct char_data *i,
     
         act("$n is using:", FALSE, i, 0, ch, TO_VICT);
         show_equiped(ch, i);
-	if (HasClass(ch, CLASS_THIEF) && (ch != i) &&
-	    (!IS_IMMORTAL(ch)))
+	if (IS_IMMORTAL(ch)) 
+	{
+	    send_to_char("Inventory:\n\r",ch);
+	    for(tmp_obj = i->carrying; tmp_obj; 
+		tmp_obj = tmp_obj->next_content) {
+		show_obj_to_char(tmp_obj, ch, 1);
+		found = TRUE;
+	    }
+	    if (!found) {
+		send_to_char("Nothing\n\r",ch);
+	    }
+	}
+	else if (HasClass(ch, CLASS_THIEF) && (ch != i))
 	{
 	    found = FALSE;
 	    send_to_char
@@ -703,18 +714,7 @@ void show_char_to_char(struct char_data *i,
 	    }
 	    if (!found)
 		send_to_char("You can't see anything.\n\r", ch);
-	} else if (IS_IMMORTAL(ch)) {
-	    send_to_char("Inventory:\n\r",ch);
-	    for(tmp_obj = i->carrying; tmp_obj; 
-		tmp_obj = tmp_obj->next_content) {
-		show_obj_to_char(tmp_obj, ch, 1);
-		found = TRUE;
-	    }
-	    if (!found) {
-		send_to_char("Nothing\n\r",ch);
-	    }
 	}
-    
     } else if (mode == 2) {
     
 	/* Lists inventory */
