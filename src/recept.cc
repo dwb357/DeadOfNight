@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:16 $
-*  $Revision: 1.17 $
+*  $Date: 1996/11/30 06:32:00 $
+*  $Revision: 1.18 $
 */
 
 #include "config.h"
@@ -60,28 +60,17 @@ typedef struct
   int	limited;
 } rent_info_t;
 
-/*  Old rent table...
 rent_info_t rent_info[] = 
 {
-  {	 3008,	 	 0,	30	},
-  {	16124,	 	 0,	28	},
-  {	11026,	 	 0,	29	},
-  {	 3601,	 	 0,     27	},
-  {	18215,	 	 0,     29	},
-  { AUTO_RENT,		 0,	50	},
-  {	    0,		 0,	30 	}
-};
-*/
-
-rent_info_t rent_info[] = 
-{
-  {	 3008,	 	 0,	0	}, /* midgaard */
-  {	16124,	 	 0,	0	}, /* gypsy */
-  {	11026,	 	 0,	0	}, /* python */
-  {	 3601,	 	 0,     0	}, /* new thalos */
-  {	18215,	 	 0,     0	}, /* mordilnia */
-  { AUTO_RENT,		 0,	0	},
-  {	    0,		 0,	0 	}
+  {	 3224,	 	 0,	28	}, // gypsy
+  {	 3675,	 	 0,	29	}, // python
+  {	 1211,	 	 0,	30	}, // midgaard
+  {	 1476,	 	 0,     29	}, // mordilnia
+  {	 1601,	 	 0,     27	}, // new thalos
+  {	 3156,	 	 0,     26	}, // paladins
+  {	 3815,	 	 0,     31	}, // pangaea
+  { AUTO_RENT,		 0,	50	}, // auto-rent
+  {	    0,		 0,	35 	}  // default
 };
 
 int SaveChar(struct char_data* recep, struct char_data* ch,
