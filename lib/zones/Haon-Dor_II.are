@@ -181,7 +181,7 @@ the huge, poisonous spider~
 A huge, poisonous spider is here.
 ~
 This disgusting creature is at the size of a human crawling on all fours. 
-It has eight hairy legs that gives it a tremendous speed on almost any
+It has eight hairy legs that give it a tremendous speed on almost any
 surface and sharp poisonous fangs to paralyze or kill its prey.
 ~
 2 0 -350 A 0
@@ -1347,8 +1347,8 @@ S
 #3106
 Outside a Cave in the Deep, Dark Forest~
   You are at the end of a broad, irregular path.  To the north is a very
-large ominous-looking cave opening.  The trees here have many marks as if
-something with huge claws has been tearing at them in rage. 
+large, ominous-looking cave opening.  The trees here have many marks as
+if something with huge claws has been tearing at them in rage. 
 ~
 39 1 3
 D0
@@ -1410,7 +1410,7 @@ D2
 S
 #3120
 Challenge!!!~
-  The walls seems to encase you in a tomb of rock.  It is very tight in
+  The walls seem to encase you in a tomb of rock.  It is very tight in
 here.  Wait, was that a movement?  You can see a glowing light below. 
 ~
 39 589 1

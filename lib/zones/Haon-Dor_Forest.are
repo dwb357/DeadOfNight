@@ -151,8 +151,8 @@ S
 #3002
 A Trail through the Light Forest~
   You are on a narrow trail leading east and west through the forest.  To
-the west, the forest gradually becomes more dense.  A small forest path
-leads south. 
+the west, the forest gradually becomes denser.  A small forest path leads
+south. 
 ~
 37 0 3
 D0
@@ -695,7 +695,7 @@ the forest.
 0 -1 3018
 E
 tree trees~
-The crowns of the old trees leave the forest in an surreal twilight
+  The crowns of the old trees leave the forest in an surreal twilight
 illumination.
 ~
 E
@@ -757,7 +757,7 @@ smell emanates from within.
 ~
 E
 tree trees~
-The crowns of the old trees leave the forest in an surreal twilight
+  The crowns of the old trees leave the forest in an surreal twilight
 illumination.
 ~
 E
