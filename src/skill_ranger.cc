@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 23:14:44 $
-*  $Revision: 1.60 $
+*  $Date: 1999/09/25 03:41:25 $
+*  $Revision: 1.61 $
 */
 #include "config.h"
 
@@ -155,6 +155,7 @@ void do_thrust (struct char_data *ch, char *argument, int command)
 	send_to_char ("You've botched the thrust, watch out!\n\r",ch);
 	act ("$n takes a wild lunge at $N but falls on $s face!",TRUE,ch,0,target,TO_NOTVICT);
 	act ("$n lunges at you but falls on $s face!",TRUE,ch,0,target,TO_VICT);
+	StartFight(ch, target, false, false);
 	GET_POS(ch)=POSITION_SITTING;
 	if (GET_POS(target)>POSITION_SLEEPING) {
 	    act ("$n returns the attack!",TRUE,target,0,ch,TO_ROOM);
