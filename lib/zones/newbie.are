@@ -7,7 +7,7 @@ want help on.  Try typing 'help help' to get the help file on the help
 command.  For multi word commands you simply type out both words.  For
 example type 'help cure light' now.
 ~
-0 512 0
+0 524800 0
 D4
 ~
 ~
@@ -27,7 +27,7 @@ that you need to unlock or open.  Some exits may be hidden and you have
 to look for them.  Try going to each of the rooms connected to this room. 
 When you are done go "up" to the next training room.
 ~
-0 0 0
+0 524800 0
 D0
 ~
 ~
@@ -59,7 +59,7 @@ You are just north of the Newbie Movement Room.  You look around, and see
 a plaque on the wall.  Type 'look plaque' to look at it, and read its
 inscription.
 ~
-0 0 0
+0 524800 0
 D2
 ~
 ~
@@ -77,7 +77,7 @@ Newbie South Room~
 Just south of the Newbie Movement Room, you glance around, and see a
 plaque upon the wall.  Type 'look plaque' to read its inscription.
 ~
-0 0 0
+0 524800 0
 D0
 ~
 ~
@@ -94,7 +94,7 @@ Newbie East Room~
 You have entered a small alcove east of the Newbie Movement Room.  Upon
 the wall, you see a plaque.  Type 'look plaque' to read its inscription.
 ~
-0 0 0
+0 524800 0
 D3
 ~
 ~
@@ -113,7 +113,7 @@ You have entered a small alcove just west of the Newbie Movement Room.
 Upon the wall, you see a plaque.  Type 'look plaque' to read its
 inscription.
 ~
-0 0 0
+0 524800 0
 D1
 ~
 ~
@@ -136,7 +136,7 @@ help file for each of these commands to see what they do.  There are also
 social commands, that allow you to socialize with others.  Type "help
 socials" to see a list of them.
 ~
-0 0 0
+0 524800 0
 D0
 ~
 ~
@@ -164,7 +164,7 @@ on, and set your flee to half of your total hit points.  Then go east,
 and try to kill the monster there.  When you have learned how this works,
 come back here, and go up to continue your training.
 ~
-0 0 0
+0 524800 0
 D1
 ~
 ~
@@ -185,7 +185,7 @@ you.  Go to each of the rooms attached to this room and kill the monsters
 in them.  Be sure to "get all" from the corpses as there will be items
 you will need in the world on the corpses.
 ~
-0 0 0
+0 524800 0
 D0
 ~
 ~
@@ -216,7 +216,7 @@ Newbie Aggressive Room~
 This monster is aggressive and will attack you if you don't attack him
 first.  Be sure to loot the corpse when you kill him.
 ~
-0 0 0
+0 524800 0
 D2
 ~
 ~
@@ -226,7 +226,7 @@ S
 Newbie Wimpy Room~
 This monster is wimpy and may flee if you don't kill him first.
 ~
-0 0 0
+0 524800 0
 D0
 ~
 ~
@@ -237,7 +237,7 @@ Newbie Monster Room~
 This is your normal mob or mobile in the world.  He is neither aggressive
 nor wimpy.
 ~
-0 0 0
+0 524800 0
 D1
 ~
 ~
@@ -248,7 +248,7 @@ Newbie Aggressive Wimpy Room~
 This monster is both aggressive and wimpy.  He will attack you but may
 flee when he gets hurt.
 ~
-0 0 0
+0 524800 0
 D3
 ~
 ~
@@ -259,10 +259,6 @@ Newbie Shop Room~
 description
 ~
 0 0 0
-D5
-~
-~
-0 0 9258
 S
 #9264
 Newbie communication Room~
@@ -277,7 +273,7 @@ three main methods.  Type 'look public' for more help with these forms of
 communication.  Finally, type 'look immortal' for information on
 contacting the immortals of the Dead of Night.
 ~
-0 0 0
+0 524800 0
 D4
 ~
 ~
@@ -312,7 +308,7 @@ shuffling about the shop ordering his stock.  There is a sign on the
 wall, outlining the stores policies.  Up a small set of stairs, you may
 enter the real world.
 ~
-0 788664 0
+0 789176 0
 D4
 ~
 ~
@@ -342,7 +338,7 @@ hp's.  Typing score will show you your total hp's.  Now try to kill this
 monster.  He cannot die so make sure you test out the flee command to see
 how it works.
 ~
-0 0 0
+0 655872 0
 D3
 ~
 ~
