@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/28 10:16:21 $
-*  $Revision: 1.6 $
+*  $Date: 1998/12/28 10:50:54 $
+*  $Revision: 1.7 $
 */
 #include "config.h"
 
@@ -415,6 +415,7 @@ public:
 		    send_to_char(buf, i->character);
 		    if(CheckColor(i->character))
 			send_to_char(ANSI_NORMAL, i->character);
+		    send_to_char("\n\r", i->character);
 		}
 	    } END;
 
