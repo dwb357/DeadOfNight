@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/05 22:36:36 $
-*  $Revision: 1.21.4.1 $
+*  $Date: 2000/01/14 18:49:39 $
+*  $Revision: 1.22 $
 ************************************************************************* */
 
 #include "config.h"
@@ -30,12 +30,13 @@
 class SiteBan
 {
 public:
-    SiteBan(bool allow, const char* site, const char* name, int trust)
+    SiteBan(bool allow, const char* site, const char* name, int trust, const char* comment)
     {
 	mAllow = allow;
 	mSite = site ? str_dup(site) : 0;
 	mName = (name && *name) ? str_dup(name) : 0;
 	mTrust = trust;
+	mComment = comment ? str_dup(comment) : 0;
     }
     SiteBan(void)
     {
@@ -43,6 +44,7 @@ public:
 	mSite = NULL;
 	mName = NULL;
 	mTrust = 0;
+	mComment = 0;
     }
     SiteBan(const SiteBan& src)
     {
@@ -50,11 +52,13 @@ public:
 	mSite = src.mSite ? str_dup(src.mSite) : 0;
 	mName = src.mName ? str_dup(src.mName) : 0;
 	mTrust = src.mTrust;
+	mComment = src.mComment ? str_dup(src.mComment) : 0;
     }
     ~SiteBan(void)
     {
 	if(mSite)	FREE(mSite);
 	if(mName)	FREE(mName);
+	if(mComment)	FREE(mComment);
     }
 
     static void read(const char* file = BAN_FILE);
@@ -84,6 +88,7 @@ private:
     char*	mSite;		// site pattern this refers to
     int		mTrust;		// trust required for match (-1 for new)
     char*	mName;		// char name to apply
+    char*	mComment;	// miscellaneous information
 
     typedef list<SiteBan*, collectable>	ban_list;
     typedef ban_list::iterator		iterator;
@@ -293,18 +298,23 @@ bool SiteBan::read(istream& str)
 	goto gobble;
     }
 
+    if(0 != mSite)	FREE(mSite);
     str >> buf;
     mSite = str_dup(buf);
 
     str >> mTrust;
 
     str >> buf;
+    if(0 != mName)	FREE(mName);
     if(*buf != '*')
 	mName = str_dup(buf);
-    else
-	mName = 0;
 
-    done = true;
+    str.getline(buf, sizeof(buf));
+    if(0 != mComment)	FREE(mComment);
+    if(*buf != 0)
+	mComment = str_dup(buf);
+	
+    return true;
 
  gobble:
     str.getline(buf, sizeof(buf));
@@ -316,6 +326,8 @@ bool SiteBan::write(ostream& str) const
 {
     str << (mAllow ? "allow " : "deny ") << mSite << ' ' << mTrust;
     str << ' ' << (mName ? mName : "*");
+    if(mComment)
+	str << ' ' << mComment;
 
     return true;
 }
@@ -378,8 +390,22 @@ void do_siteban(COMMAND_ARGS)
     }
     else if(is_abbrev(com, "new"))
     {
-	SiteBan::add(new SiteBan(true, site, NULL, 0));
-	SiteBan::add(new SiteBan(false, site, NULL, -1));
+	char	comment[100];
+
+	comment[sizeof(comment)] = 0;
+	strncpy(comment, GET_REAL_NAME(ch), sizeof(comment));
+
+	if(0 != *argument)
+	{
+	    char buf[256];
+
+	    strncat(comment, ": ", sizeof(comment));
+	    argument = get_quoted(argument, buf);
+	    strncat(comment, buf, sizeof(comment));
+	}
+
+	SiteBan::add(new SiteBan(true, site, NULL, 0, comment));
+	SiteBan::add(new SiteBan(false, site, NULL, -1, comment));
 	SiteBan::write();
     }
     else if(is_abbrev(com, "remove"))
@@ -392,6 +418,10 @@ void do_siteban(COMMAND_ARGS)
 	char	name[MAX_STRING_LENGTH];
 	bool	allow;
 	int	trust;
+	char	comment[100];
+
+	comment[sizeof(comment)] = 0;
+	strncpy(comment, GET_REAL_NAME(ch), sizeof(comment));
 
 	name[0] = 0;
 	trust = -1;
@@ -412,16 +442,32 @@ void do_siteban(COMMAND_ARGS)
 	    return;
 	}
 
-	argument = one_argument(argument, com);
+	do
+	{
+	    while(isspace(*argument))
+		argument++;
 
-	if(!*com)
-	    ;
-	else if(isdigit(*com))
-	    trust = strtol(com, NULL, 0);
-	else
-	    strcpy(name, com);
+	    if(isdigit(*argument))
+	    {
+		argument = one_argument(argument, com);
+		trust = strtol(com, NULL, 0);
+	    }
+	    else if(*argument == '"')
+	    {
+		argument = get_quoted(argument, com);
+		strncat(comment, ": ", sizeof(comment));
+		strncat(comment, com, sizeof(comment));
+	    }
+	    else if(isalpha(*argument))
+	    {
+		strncpy(name, com, sizeof(name));
+	    }
+	    else
+		break;
+	}
+	while(1);
 
-	SiteBan::add(new SiteBan(allow, site, name, trust));
+	SiteBan::add(new SiteBan(allow, site, name, trust, comment));
 	SiteBan::write();
     }
 }
