@@ -2,8 +2,8 @@
  * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/14 05:02:44 $
-*  $Revision: 1.10.4.1 $
+*  $Date: 2002/10/15 06:40:55 $
+*  $Revision: 1.10.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -67,11 +67,10 @@ descriptor_data::~descriptor_data(void) {}
 
 
 // not sure where else to put this really.
-descriptor_data*      FindDescriptor(GAMEDATA id) {
+descriptor_data*      FindDescriptor(GAMEDATA id) 
+{
     game_data* temp = game_data::FindGame(id);
-    if (temp && typeid(*temp)==typeid(descriptor_data))
-        return (descriptor_data*) temp;
-    return NULL; 
+    return dynamic_cast<descriptor_data*>(temp);
 }
 
 

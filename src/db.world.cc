@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/14 05:03:18 $
-*  $Revision: 1.69.4.1 $
+*  $Date: 2002/10/15 06:41:56 $
+*  $Revision: 1.69.2.1 $
  */
 
 #include "system.h"
@@ -59,10 +59,7 @@ void zone_room_flags(int rnum, room_data *rp, void *data);
 
 
 room_data*      FindRoom(GAMEDATA id) {
-    game_data* temp = game_data::FindGame(id);
-    if (temp && typeid(*temp)==typeid(room_data))
-        return (room_data*) temp;
-    return NULL;
+    return dynamic_cast<room_data*>(game_data::FindGame(id));
 }
 
 void cleanout_room(room_data *rp) {
