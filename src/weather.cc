@@ -4,9 +4,9 @@
 *         Controls earthquakes now too.                                   *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2000/07/30 22:55:41 $						  *
-*  $Revision: 1.23 $							  *
+*  $Author: sedmonds $							  *
+*  $Date: 2001/09/26 06:10:23 $						  *
+*  $Revision: 1.24 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -92,7 +92,7 @@ void another_hour(int mode)
 
 	case 11 :
 	    /* mob in this case is for chars */
-	    if((number(1,100) >= 0 ) || DISASTER==1) {
+	    if((number(10,45) == 50 ) || DISASTER==1) {
 		slog("begin Earthquake");
 		send_to_all("The earth starts to shake and rumble...\n\r");
 		send_to_outdoor("You are hit by falling debris from above!\n\r");
