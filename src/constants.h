@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/04/01 01:16:24 $
-*  $Revision: 1.7 $
+*  $Author: egreen $
+*  $Date: 1996/04/01 10:26:39 $
+*  $Revision: 1.8 $
 */
 
 #ifndef CONSTANTS_H
@@ -75,7 +75,6 @@ extern const char* action_bits[];
 extern const char* player_bits[];
 extern const char* position_types[];
 extern const char* connected_types[];
-extern const int thaco[9][MAX_LEVEL + 1];
 extern const struct race_info race_info[];
 extern const int race_app[9][8];
 extern const struct str_app_type str_app[];

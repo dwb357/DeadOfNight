@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/04/01 08:33:38 $
-*  $Revision: 1.70 $
+*  $Author: egreen $
+*  $Date: 1996/04/01 10:26:39 $
+*  $Revision: 1.71 $
 */
 
 #include "config.h"
@@ -373,6 +373,33 @@ int next_combat(struct char_data* ch)
 byte backstab_mult(int level)
 {
     return MAX(2, MIN(12, level / 5));
+}
+
+
+int thaco(struct char_data *ch)
+{
+    int thaco = 35;
+
+    if (HasClass(ch, CLASS_MAGIC_USER))
+	thaco = MIN(thaco, 35 - ((2 * GET_LEVEL(ch, CLASS_MAGIC_USER)) / 9));
+    if (HasClass(ch, CLASS_CLERIC))
+	thaco = MIN(thaco, 35 - (GET_LEVEL(ch, CLASS_CLERIC) / 3));
+    if (HasClass(ch, CLASS_WARRIOR))
+	thaco = MIN(thaco, 35 - ((2 * GET_LEVEL(ch, CLASS_WARRIOR)) / 3));
+    if (HasClass(ch, CLASS_THIEF))
+	thaco = MIN(thaco, 35 - ((4 * GET_LEVEL(ch, CLASS_THIEF)) / 9));
+    if (HasClass(ch, CLASS_PALADIN))
+	thaco = MIN(thaco, 35 - (GET_LEVEL(ch, CLASS_PALADIN) / 2));
+    if (HasClass(ch, CLASS_DRUID))
+	thaco = MIN(thaco, 35 - (GET_LEVEL(ch, CLASS_DRUID) / 3));
+    if (HasClass(ch, CLASS_PSI))
+	thaco = MIN(thaco, 35 - ((2 * GET_LEVEL(ch, CLASS_PSI)) / 9));
+    if (HasClass(ch, CLASS_RANGER))
+	thaco = MIN(thaco, 35 - (GET_LEVEL(ch, CLASS_RANGER) / 2));
+    if (HasClass(ch, CLASS_SHIFTER))
+	thaco = MIN(thaco, 35 - (GET_LEVEL(ch, CLASS_SHIFTER) / 2));
+
+    return MAX(0, thaco);
 }
 
 
@@ -2086,10 +2113,7 @@ int CalcThaco(struct char_data *ch, struct obj_data* wpn)
     int calc_thaco;
   
     if (!IS_NPC(ch))
-    {
-	int clss = BestFightingClass(ch);
-	calc_thaco=thaco[clss][GET_LEVEL(ch,clss)];
-    }
+	calc_thaco=thaco(ch);
     else
 	calc_thaco = 30;	/* mob thaco is in their hitroll */
   
