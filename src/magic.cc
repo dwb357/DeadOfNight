@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/05/26 03:01:30 $
-*  $Revision: 1.149 $
+*  $Author: smith $
+*  $Date: 2001/07/04 07:39:21 $
+*  $Revision: 1.150 $
 ************************************************************************* */
 
 #include "config.h"
@@ -280,6 +280,9 @@ void area_affect(int level, int dam, char_data *ch,
 	    ;
 	else if(!CanHurt(ch, vict))
 	    send_to_char("Some puny mortal tries to hurt you.\n\r", vict);
+//liquids don't get the beatdown  YAY for liquids!
+	else if( IS_SET(vict->mob_act, ACT_LIQUID) )
+	    send_to_char("Your state saves you from certain doom.\n\r", vict );
 	else 
 	{
 	    StartFight(ch, vict, 0, false);
@@ -3187,6 +3190,8 @@ void spell_poison_gas(byte level, char_data *ch, int type,
 	{
 	    if(!CanHurt(ch, vict))
 		send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
+	    else if( IS_SET(vict->mob_act, ACT_LIQUID ) )
+		send_to_char( "You absorb some of the cloud, but escape harm.\n\r", vict );
 	    else
 	    {
 		StartFight(vict, ch, false, false);

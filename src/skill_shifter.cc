@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/03/29 02:31:49 $
-*  $Revision: 1.56 $
+*  $Author: smith $
+*  $Date: 2001/04/16 09:01:44 $
+*  $Revision: 1.57 $
 */
 #include "config.h"
 
@@ -183,6 +183,7 @@ void do_melt(COMMAND_ARGS)
   obj_data* obj;
   char buf[256];
   int room = ch->in_room;
+  bool dropped_stuff=false;
 
   if (!IS_PC(ch))
     return;
@@ -233,11 +234,13 @@ void do_melt(COMMAND_ARGS)
       obj = mob->carrying.back();
       obj_from_char(obj);
       obj_to_room(obj, ch->in_room);
+      dropped_stuff = TRUE;
   }
 
   if (GET_GOLD(mob)>0) {
     obj_to_room(create_money(GET_GOLD(mob)), ch->in_room);
     GET_GOLD(mob)=0;
+    dropped_stuff = TRUE;
   }
 
   /* put the char's original form in storage */
@@ -278,6 +281,10 @@ void do_melt(COMMAND_ARGS)
 
   char_to_room(mob, room);
   send_to_char("Your flesh liquifies and melts into a formless pool!\n\r",ch);
+//let them know they lost their things
+  if( dropped_stuff )
+	send_to_char("You lose your grip on your belongings.\n\r",ch);
+
   act("$n's flesh liquifies and melts into a formless pool!",TRUE,ch,0,0,TO_ROOM);
 
   WAIT_STATE(mob, PULSE_VIOLENCE*2);

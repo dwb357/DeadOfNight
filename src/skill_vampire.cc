@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:18 $
-*  $Revision: 1.21 $
+*  $Date: 2000/10/17 21:12:20 $
+*  $Revision: 1.22 $
 */
 #include "config.h"
 
@@ -191,6 +191,7 @@ void do_bleed(COMMAND_ARGS)
 void do_shapeshift(COMMAND_ARGS)
 {
     int vnum;
+    bool dropped_stuff = FALSE;
 
     if(!can_do(ch, SKILL_SHAPESHIFT, FALSE))
 	return;
@@ -272,16 +273,20 @@ void do_shapeshift(COMMAND_ARGS)
 	    obj_data* obj = mob->carrying.back();
 	    obj_from_char(obj);
 	    obj_to_room(obj, ch->in_room);
+	    dropped_stuff = TRUE;
 	}
 
 	if (GET_GOLD(mob)>0) 
 	{
 	    obj_to_room(create_money(GET_GOLD(mob)), ch->in_room);
 	    GET_GOLD(mob)=0;
+	    dropped_stuff = TRUE;
 	}
     }
 
     act("Your form blurs into that of $N.", TRUE, ch, 0, mob, TO_CHAR);
+    if( dropped_stuff)
+	send_to_char("You lose your grip on your belongings.\n\r",ch);
     act("$n's form blurs into that of $N.", TRUE, ch, 0, mob, TO_ROOM);
 
     push_character(ch, mob);

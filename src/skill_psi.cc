@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/04/22 20:31:25 $
-*  $Revision: 1.50 $
+*  $Author: smith $
+*  $Date: 2001/04/23 01:31:28 $
+*  $Revision: 1.51 $
 */
 #include "config.h"
 
@@ -830,6 +830,8 @@ void do_brainstorm (COMMAND_ARGS)
 	if(ch!=vict && !in_group(ch,vict)) {
 	    if(!CanHurt(ch, vict))
 		send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
+	    else if( IS_SET( vict->mob_act, ACT_LIQUID ) )
+		send_to_char( "You twitch uncontrollably, but escape harm.\n\r", vict );
 	    else
 		damage(ch, vict, PsiDamageSave(ch, vict, dam),
 		       SKILL_BRAINSTORM, NULL);
