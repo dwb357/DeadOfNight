@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/15 08:00:26 $
-*  $Revision: 1.70 $
+*  $Date: 1996/12/30 05:18:30 $
+*  $Revision: 1.71 $
  ***************************************************************************/
 
 #include "config.h"
@@ -952,9 +952,9 @@ void do_farlook(struct char_data *ch, char *argument, int)
    if (!targ) 
        send_to_char("You peer around, but can't find anyone of that description.\n\r",ch);
    else if(rng == 0) 
-       print_ch(ch, "%s is here in the room with you.", GET_NAME(targ));
+       print_ch(ch, "%s is here in the room with you.\n", GET_NAME(targ));
    else
-       print_ch(ch, "%s %s, you spot %s.",
+       print_ch(ch, "%s %s, you spot %s.\n",
 		rng_desc[rng],dir_desc[dr],GET_NAME(targ));
 }
 
