@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/17 03:06:12 $
-*  $Revision: 1.26 $
+*  $Date: 1998/08/23 22:28:44 $
+*  $Revision: 1.27 $
 */
 #include "config.h"
 
@@ -111,6 +111,10 @@ public:
     static SongInfo*	find(const char* name);
     static SongInfo*	find(int num);
 
+    // how much mana to dock them, this may vary by singer, so it's a
+    // v-func
+    virtual int		UsesMana(char_data* ch) { return min_usesmana; }
+	
     const char*		title;			// a little bit nicer name
     dword		flags;			// any applicable flags
     int			tempo;			// how fast it'll be sung
@@ -467,32 +471,34 @@ void bardic_event_t::process(int now)
     int			doit = false;
     const char*		line;
  
-    if(!ch)			// singer disappeared
-    {			// we better do likewise
+    if(!ch)				// singer disappeared
+    {					// we better do likewise
 	delete this;
 	return;
     }
      
-    unhide(ch);		// can't perform AND hide...
+    unhide(ch);				// can't perform AND hide...
  
     // charge mana on the first line of each song
     if(m_line == 0)
     {
-	if(GET_MANA(ch) < m_song->min_usesmana)
+	int	needed = m_song->UsesMana(ch);
+
+	if(GET_MANA(ch) < needed)
 	{
 	    print_ch(ch, "You don't have enough mana.\n\r");
 	    delete this;
 	    return;
 	}
  
-	use_mana(ch, m_song->min_usesmana);
+	use_mana(ch, needed);
     }
  
     // bards become visible when singing 3rd line
     if(m_line >= 2)
 	appear(ch);
  
-    line = m_song->lines[m_line];		// find the right line
+    line = m_song->lines[m_line];	// find the right line
     if(*line == '*')			// check for affecting line
     {
 	doit++;
@@ -500,9 +506,12 @@ void bardic_event_t::process(int now)
     }
      
     // sing it baby!
-    act("You sing '$T'", FALSE, ch, NULL, (char*) line, TO_CHAR);
-    act("$n sings '$T'", FALSE, ch, NULL, (char*) line, TO_ROOM);
- 
+    if(*line)
+    {
+	act("You sing '$T'", FALSE, ch, NULL, (char*) line, TO_CHAR);
+	act("$n sings '$T'", FALSE, ch, NULL, (char*) line, TO_ROOM);
+    }
+
     // take the affect if it's supposed to happen now, if they've
     // blown singing it bail
     if(doit && !m_song->affect(ch))
@@ -1160,3 +1169,40 @@ class SPELL_CLASS(masquerade) : public SongInfo
     }
 };
 REGISTER_SONG(masquerade, 7);
+
+class SPELL_CLASS(angel) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(angel)(void)
+	: SongInfo("angel",  SONG_ANGEL, 15, TAR_AREA, levels) {
+    }
+
+    virtual int UsesMana(char_data* ch) {
+	return min(GET_LEVEL(ch, BARD_LEVEL_IND), 50);
+    }
+
+    virtual void cast(byte level, char_data *ch, char *arg,
+		      int type, char_data *tar_ch, obj_data *tar_obj) {
+	act("The soothing tunes of $n seem to be healing wounds.",
+	    FALSE, ch, NULL, NULL, TO_ROOM);
+	send_to_char("You heal their wounds!\n\r", ch);
+
+	SongInfo::cast(level, ch, arg, type, tar_ch, tar_obj);
+    }
+
+    virtual void spell(byte level, char_data *ch,
+		       int type, char_data *victim,
+		       obj_data *tar_obj) {
+	int	heal = min(GET_LEVEL(ch, BARD_LEVEL_IND) / 2, 25);
+	
+	if(GET_HIT(victim) < GET_MAX_HIT(victim))
+	{
+	    act("The soothing tunes of $n actually heal your wounds.",
+		FALSE, ch, 0, victim, TO_VICT);
+	    use_hp(victim, -heal);
+	}
+    }
+};
+REGISTER_SONG(angel, 13);
