@@ -260,7 +260,7 @@ spell_info* spell_info::SpellByNumber(int iNumber) {
 
 void StartVampire(char_data* rp) {}
 
-void die(char_data* ch) {}
+//void die(char_data* ch, bool b) {}
 
 void SET_POS(char_data* ch, int pos) {
     ch->position = pos;

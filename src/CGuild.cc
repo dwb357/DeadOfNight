@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:34 $
-*  $Revision: 1.46 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -11,6 +11,7 @@
 #include "config.h"
 #include "comm.h"
 #include "CGuild.h"
+#include "CGuildMember.h"
 #include <fstream>
 #include "utils.h"
 #include "utility.h"
@@ -217,6 +218,15 @@ int CGuild::Level(char_data* ch) {
     return 0;
 }
 
+void CGuild::DoList(char_data* ch, const char* argument) {
+    if( ( ch->guild_level < maxlevel ) && !IS_IMMORTAL(ch) ) {
+	send_to_char("Only immortals and guild leaders get to see this information.\n\r", ch);
+	return;
+    }
+
+    doClanList(ch);
+}
+
 void CGuild::DoCommand(COMMAND_ARGS) {
     char		buf[MAX_STRING_LENGTH];
 
@@ -230,6 +240,8 @@ void CGuild::DoCommand(COMMAND_ARGS) {
         DoResign(ch, argument);
     else if(is_abbrev(buf, "level"))
         DoLevel(ch, argument);
+    else if(is_abbrev(buf, "list"))
+	DoList(ch,argument);
     else
         send_to_char("Invalid subcommand\n\r", ch);
 }
@@ -342,7 +354,8 @@ bool CGuild::IsClanMaster(char_data* ch)
 }
 
 void do_clan(COMMAND_ARGS) {
-    CGuild*	guild = IS_IMMORTAL(ch) ? CGuild::SponsoredBy(ch)
+    CGuild*	guild = (IS_IMMORTAL(ch) && !IS_GOD(ch))
+                    ? CGuild::SponsoredBy(ch)
                     : CGuild::FindGuild(ch);
 
     if(!guild) {

@@ -57,6 +57,7 @@
 #include <sys/time.h>
 #include "weather.h"
 #include "CGuild.h"
+#include "CGuildMember.h"
 #include "util_num.h"
 
 /* intern functions */
@@ -2784,6 +2785,7 @@ void delete_player(const char* name, char_data* ch) {
 
         remove_char_from_legend_list(ch);
         remove_char_from_hero_list(ch);
+        remove_char_from_clan_member_list(ch);
         extract_char(ch);
     }
 }

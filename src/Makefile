@@ -140,8 +140,8 @@ FILES_c =  \
 	weather.cc \
 	whod.cc \
 	CGuild.cc \
+	CGuildMember.cc \
 	$(DB_C) \
-
 ## headers
 FILES_h = \
 	act.h \
@@ -214,6 +214,7 @@ FILES_h = \
         vnum.h \
 	CAliases.h \
 	CGuild.h \
+	CGuildMember.h \
 	XMLFile.h \
 	XMLTranscode.h \
 	XMLUtils.h \

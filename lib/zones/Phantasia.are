@@ -177,12 +177,6 @@ sight.
 20 1 1 20d8+241 2d8+11
 -1 2000 0 14
 7 7 0
-S
-
-~
-F
-
-~
 #ROOMS
 #9400
 T Crossing~
@@ -1207,7 +1201,7 @@ S
 #ZONE
 #9400
 Phantasia~
-9450 30 2
+9499 30 2
 * AUTHOR: Alexis  rachelschoen@hotmail.com
 M 0     9400     7     9403    loads blue dragonfly
 M 0     9400     7     9409    loads blue dragonfly

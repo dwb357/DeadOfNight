@@ -59,6 +59,7 @@
 #include "craft.h"
 #include "smart_mobs.h"
 #include "spec.h"
+#include "CGuildMember.h"
 
 /* forward declarations */
 obj_data* ObjectInTree(obj_data* obj, int obj_num);
@@ -2297,6 +2298,7 @@ void boot_players(const char* dir) {
         } else {
             add_char_to_hero_list(ch);
             add_char_to_legend_list(ch);
+            add_char_to_clan_member_list(ch);
         }
         extract_char(ch);
         purge_deleted();

@@ -32,6 +32,7 @@
 #include "legend.h"
 #include "hero.h"
 #include "CGuild.h"
+#include "CGuildMember.h"
 #define MAX_NAME_LEN	20
 
 enum VariableType
@@ -781,6 +782,12 @@ static bool var_guild(char_data* ch,
     else
         vict->guild = guild;
 
+    if( guild == 0 ) {
+      remove_char_from_clan_member_list(ch);
+    } else {
+      add_char_to_clan_member_list(ch);
+    }
+
     return true;
 }
 
@@ -794,6 +801,8 @@ static bool var_glevel(char_data* ch,
     else
         vict->guild_level = guild_level;
 
+    add_char_to_clan_member_list(ch);
+  
     return true;
 }
 
