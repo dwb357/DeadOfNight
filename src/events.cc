@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/10/01 01:38:49 $
-*  $Revision: 1.22 $
+*  $Date: 1997/10/02 15:32:41 $
+*  $Revision: 1.23 $
  */
 
 #include "config.h"
@@ -25,8 +25,6 @@
 #include "util_mem.h"
 #include "find.h"
 #include "sblock.h"
-
-#include <deque>
 
 /* global variables */
 static deque<event_t*>*	real_events;
