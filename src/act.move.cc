@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/08/31 02:22:24 $
-*  $Revision: 1.74 $
+*  $Author: dwb $
+*  $Date: 2002/09/07 10:17:04 $
+*  $Revision: 1.75 $
  ************************************************************************* */
 
 #include "system.h"
@@ -143,94 +143,138 @@ int ValidMove(char_data *ch, int cmd) {
     return(TRUE);
 }
 
-int RawMove(char_data *ch, int dir) {
+int RawMove(char_data *ch, int dir) 
+{
     int need_movement, new_r, x;
     bool has_boat;
     room_data *from_here, *to_here;
     char_data* mount;
 
-    if (!(real_roomp(ch->in_room))) {
-        print_log("Trying to move char with corrupt current room value.");
-        return false;
-    }
+    ring_log(NULL, "RawMove(%s, %d)\n", GET_NAME(ch), dir);
 
     if(IS_SET(ch->mob_act, ACT_IMMOBILE))
+    {
+	ring_log(NULL, "~RawMove(%s, %d): IMMOBILE\n", GET_NAME(ch), dir);
         return false;
+    }
 
+    ring_log(NULL, "special(%s, %d)\n", GET_NAME(ch), dir + 1);
     if (special(ch, dir+1, ""))	/* Check for special routines(North is 1)*/
-        return(FALSE);
-
-    if (!ValidMove(ch, dir)) {
-        return(FALSE);
-    }
-
-    char_data* master = FindChar(ch->master);
-    if (IS_AFFECTED(ch, AFF_CHARM) && (master) &&
-            (ch->in_room == master->in_room)) {
-        act("$n bursts into tears.", FALSE, ch, 0, 0, TO_ROOM);
-        act("You burst into tears at the thought of leaving $N",
-            FALSE, ch, 0, master, TO_CHAR);
-
+    {
+	ring_log(NULL, "~RawMove(%s, %d): special\n", GET_NAME(ch), dir);
         return(FALSE);
     }
 
-    from_here = real_roomp(ch->in_room);
+    ring_log(NULL, "ValidMove(%s, %d)\n", GET_NAME(ch), dir);
+    if (!ValidMove(ch, dir)) 
+    {
+	ring_log(NULL, "~RawMove(%s, %d): !ValidMove\n", GET_NAME(ch), dir);
+        return(FALSE);
+    }
+
+    ring_log(NULL, "charm check\n");
+    {
+	char_data* master;
+	if (IS_AFFECTED(ch, AFF_CHARM) && 
+	    NULL != (master = FindChar(ch->master)) &&
+            (ch->in_room == master->in_room))
+	{
+	    act("$n bursts into tears.", FALSE, ch, 0, 0, TO_ROOM);
+	    act("You burst into tears at the thought of leaving $N",
+		FALSE, ch, 0, master, TO_CHAR);
+	    ring_log(NULL, "~RawMove(%s, %d): !Charmed\n", GET_NAME(ch), dir);
+	    return(FALSE);
+	}
+    }
+
+    if(NULL == (from_here = real_roomp(ch->in_room)))
+    {
+	ring_log(NULL, "~RawMove(%s, %d): bad from room: %d\n",
+		 GET_NAME(ch), dir, ch->in_room);
+	return FALSE;
+    }
+    if(NULL == (from_here->dir_option[dir]))
+    {
+	ring_log(NULL, "~RawMove(%s, %d): illegal exit\n",
+		 GET_NAME(ch), dir);
+	return FALSE;
+    }
     new_r = from_here->dir_option[dir]->to_room;
-    to_here = real_roomp(new_r);
+    if(NULL == (to_here = real_roomp(new_r)))
+    {
+	ring_log(NULL, "~RawMove(%s, %d): bad to room: %d\n",
+		 GET_NAME(ch), dir, new_r);
+	return FALSE;
+    }
 
     /* Allow mounts to cross stay_zone and no_mob */
     /* Keep out charging monsters from no_mob and stay_zoned */
-    if (!IS_PC(ch) && !IS_AFFECTED(ch,AFF_CHARM))   {
-        if (IS_SET(ch->mob_act, ACT_STAY_ZONE) &&
-                (to_here->zone != from_here->zone))
-            return FALSE;
+    if(!IS_PC(ch) &&
+       !IS_AFFECTED(ch, AFF_CHARM) &&
+       IS_SET(ch->mob_act, ACT_STAY_ZONE) &&
+       (to_here->zone != from_here->zone))
+    {
+	ring_log(NULL, "~RawMove(%s, %d): stay_zone\n",
+		 GET_NAME(ch), dir);
+	return FALSE;
     }
 
-    if(affected_by_spell(ch, SKILL_SPELL_SHIELD)) {
+    ring_log(NULL, "spell shield check\n");
+    if(affected_by_spell(ch, SKILL_SPELL_SHIELD)) 
+    {
         affect_from_char(ch, SKILL_SPELL_SHIELD);
         act("As $n moves, the globe around $m flares and dies.",
             TRUE, ch, NULL, NULL, TO_NOTVICT);
-        send_to_char("As you move, the globe around you flares and dies!\n\r",ch);
+        send_to_char("As you move, the globe around you flares and dies!\n\r",
+		     ch);
     }
 
-    if (to_here==NULL) {
-        char_from_room(ch);
-        char_to_room(ch, ROOM_NULL);
-        send_to_char("Uh-oh.  The ground melts beneath you as you fall into the swirling chaos.\n\r",ch);
-        do_look(ch, "\0",15);
-
-        return TRUE;
-    }
-
-    if (IS_AFFECTED(ch,AFF_FLYING)) {
+    ring_log(NULL, "movement calcs\n");
+    if (IS_AFFECTED(ch,AFF_FLYING)) 
+    {
         need_movement = 1;
         if (IS_SET(to_here->room_flags, INDOORS))
             need_movement += 2;
-    } else {
+    }
+    else
+    {
         need_movement = (movement_loss[from_here->sector_type]+
                          movement_loss[to_here->sector_type]) / 2;
     }
 
-    if(!IS_IMMORTAL(ch)) {
+    if(!IS_IMMORTAL(ch)) 
+    {
         /*
          *  Movement in water_nowswim
          */
         if((from_here->sector_type == SECT_WATER_NOSWIM) ||
-                (to_here->sector_type == SECT_WATER_NOSWIM)) {
-            if((mount = FindChar(MOUNTED(ch))) != 0) {
-                if(!IS_AFFECTED(mount, AFF_FLYING)) {
-                    if(!IS_AFFECTED(mount, AFF_WATERBREATH)) {
+                (to_here->sector_type == SECT_WATER_NOSWIM)) 
+	{
+	    ring_log(NULL, "water movement\n");
+            if((mount = FindChar(MOUNTED(ch))) != 0) 
+	    {
+                if(!IS_AFFECTED(mount, AFF_FLYING)) 
+		{
+                    if(!IS_AFFECTED(mount, AFF_WATERBREATH)) 
+		    {
+			ring_log(NULL, "~RawMove(%s, %d): mount !WATERBREATH\n",
+				 GET_NAME(ch), dir);
                         send_to_char(
-                            "Your mount would have to fly or swim to go there.\n\r", ch);
+"Your mount would have to fly or swim to go there.\n\r", ch);
                         return(FALSE);
                     }
-                    if(!IS_AFFECTED(ch, AFF_WATERBREATH)) {
+                    if(!IS_AFFECTED(ch, AFF_WATERBREATH)) 
+		    {
+			ring_log(NULL, "~RawMove(%s, %d): !WATERBREATH\n",
+				 GET_NAME(ch), dir);
                         send_to_char(
-                            "You would need to swim to go there.\n\r", ch);
+"You would need to swim to go there.\n\r", ch);
                         return FALSE;
                     }
                 }
-            } else if(!IS_AFFECTED(ch, AFF_FLYING)) {
+            }
+	    else if(!IS_AFFECTED(ch, AFF_FLYING)) 
+	    {
                 has_boat = FALSE;
                 /* See if char is carrying a boat */
 
@@ -239,7 +283,10 @@ int RawMove(char_data *ch, int dir) {
                     has_boat = TRUE;
                 END;
 
-                if (!has_boat && !IS_AFFECTED(ch, AFF_WATERBREATH)) {
+                if (!has_boat && !IS_AFFECTED(ch, AFF_WATERBREATH)) 
+		{
+		    ring_log(NULL, "~RawMove(%s, %d): no boat\n",
+			     GET_NAME(ch), dir);
                     send_to_char("You need a boat to go there.\n\r", ch);
                     return(FALSE);
                 }
@@ -252,14 +299,24 @@ int RawMove(char_data *ch, int dir) {
           Movement in SECT_AIR
         */
         if ((from_here->sector_type == SECT_AIR) ||
-                (to_here->sector_type == SECT_AIR)) {
-            if((mount = FindChar(MOUNTED(ch))) != 0) {
-                if(!IS_AFFECTED(mount, AFF_FLYING)) {
+	    (to_here->sector_type == SECT_AIR)) 
+	{
+	    ring_log(NULL, "air movement\n");
+            if((mount = FindChar(MOUNTED(ch))) != 0) 
+	    {
+                if(!IS_AFFECTED(mount, AFF_FLYING)) 
+		{
+		    ring_log(NULL, "~RawMove(%s, %d): mount !FLY\n",
+			     GET_NAME(ch), dir);
                     send_to_char(
                         "Your mount would have to fly to go there!\n\r", ch);
                     return FALSE;
                 }
-            } else if (!IS_AFFECTED(ch,AFF_FLYING)) {
+            }
+	    else if (!IS_AFFECTED(ch,AFF_FLYING)) 
+	    {
+		ring_log(NULL, "~RawMove(%s, %d): !FLY\n",
+			 GET_NAME(ch), dir);
                 send_to_char("You would have to fly to go there!\n\r",ch);
                 return(FALSE);
             }
@@ -270,14 +327,22 @@ int RawMove(char_data *ch, int dir) {
           Movement in SECT_UNDERWATER
         */
         if ((from_here->sector_type == SECT_UNDERWATER) ||
-                (to_here->sector_type == SECT_UNDERWATER)) {
-            if (!IS_AFFECTED(ch,AFF_WATERBREATH)) {
+	    (to_here->sector_type == SECT_UNDERWATER)) 
+	{
+	    ring_log(NULL, "underwater movement\n");
+            if (!IS_AFFECTED(ch,AFF_WATERBREATH)) 
+	    {
+		ring_log(NULL, "~RawMove(%s, %d): !gills\n",
+			 GET_NAME(ch), dir);
                 send_to_char("You would need gills to go there!\n\r",ch);
                 return(FALSE);
             }
 
             if ((mount = FindChar(MOUNTED(ch))) &&
-                    !IS_AFFECTED(mount, AFF_WATERBREATH)) {
+		!IS_AFFECTED(mount, AFF_WATERBREATH)) 
+	    {
+		ring_log(NULL, "~RawMove(%s, %d): mount !gills\n",
+			 GET_NAME(ch), dir);
                 send_to_char("Your mount would need gills to go there!\n\r",
                              ch);
                 return(FALSE);
@@ -285,39 +350,50 @@ int RawMove(char_data *ch, int dir) {
         }
     }
 
-    if(IsEncumbered(ch, &x)) {
+    ring_log(NULL, "encumberance check\n");
+    if(IsEncumbered(ch, &x)) 
+    {
         x += 1;
         need_movement *= x;
         if (number(1, 3) == 1)
-            send_to_char("You tire quickly from being so overburdened.\n\r", ch);
-    } else if(IS_AFFECTED(ch, AFF_FREEACTION))
+            send_to_char("You tire quickly from being so overburdened.\n\r",
+			 ch);
+    }
+    else if(IS_AFFECTED(ch, AFF_FREEACTION))
         need_movement = 0;
 
     if (IS_SET(ch->mob_act, ACT_LIQUID))
-        need_movement*=15; /* very expensive to move in this form */
+        need_movement *= 15; /* very expensive to move in this form */
 
-    mount = FindChar(MOUNTED(ch));
-    if (!mount) {
-        if (GET_MOVE(ch)<need_movement) {
+    ring_log(NULL, "movement check\n");
+    if(NULL == (mount = FindChar(MOUNTED(ch))))
+    {
+        if (GET_MOVE(ch)<need_movement) 
+	{
+	    ring_log(NULL, "~RawMove(%s, %d): exhausted\n",
+		     GET_NAME(ch), dir);
             send_to_char("You are too exhausted.\n\r",ch);
             return(FALSE);
         }
-    } else {
-        if (GET_MOVE(mount)<need_movement) {
+    }
+    else 
+    {
+        if (GET_MOVE(mount)<need_movement) 
+	{
+	    ring_log(NULL, "~RawMove(%s, %d): mount exhausted\n",
+		     GET_NAME(ch), dir);
             send_to_char("Your mount is too exhausted.\n\r", ch);
             return(FALSE);
         }
     }
 
-    if (!IS_IMMORTAL(ch)) {
-        if ((mount)) {
-            use_move(mount, need_movement);
-        } else {
-            use_move(ch, need_movement);
-        }
-    }
+    ring_log(NULL, "use_move(%s, %d)\n",
+	     GET_NAME(mount ? mount : ch), need_movement);
+    if (!IS_IMMORTAL(ch)) 
+	use_move(mount ? mount : ch, need_movement);
 
     // if they're sneaking and hiding, see if they were successful
+    ring_log(NULL, "hide check\n");
     if(IS_AFFECTED(ch, AFF_SNEAK) && IS_AFFECTED(ch, AFF_HIDE))
     {
 	if(IS_PC(ch)		// mobs always succeed
@@ -326,52 +402,60 @@ int RawMove(char_data *ch, int dir) {
 	    unhide(ch);
     }
 
+    ring_log(NULL, "Racial check\n");
     if(IsRacialEnviro(ch,from_here,to_here,SECT_HILLS)    ||
-            IsRacialEnviro(ch,from_here,to_here,SECT_MOUNTAIN) ||
-            IsRacialEnviro(ch,from_here,to_here,SECT_FOREST)) {
+       IsRacialEnviro(ch,from_here,to_here,SECT_MOUNTAIN) ||
+       IsRacialEnviro(ch,from_here,to_here,SECT_FOREST)) 
+    {
         need_movement/=2; /* some races move better in their innate enviro */
         if (number(1, 10) > 7)
-            send_to_char("You take a deep breath and revel in your native surroundings.\n\r", ch);
+            send_to_char(
+"You take a deep breath and revel in your native surroundings.\n\r", ch);
     }
 
     /*
      *  nail the unlucky with traps.
      */
-    mount = FindChar(MOUNTED(ch)); // paranoid
-    if (!mount) {
-        if (CheckForMoveTrap(ch, dir))
-            return(FALSE);
-    } else {
-        if (CheckForMoveTrap(mount, dir))
-            return(FALSE);
+    ring_log(NULL, "trap check: %s\n", GET_NAME(mount ? mount : ch));
+    if (CheckForMoveTrap(mount ? mount : ch, dir))
+    {
+	ring_log(NULL, "~RawMove(%s, %d): trap\n",
+		 GET_NAME(ch), dir);
+	return(FALSE);
     }
 
     if (IS_SET(real_roomp(ch->in_room)->dir_option[dir]->exit_info, EX_CLOSED)
-            && IS_SET(ch->mob_act, ACT_LIQUID)) {
+	&& IS_SET(ch->mob_act, ACT_LIQUID))
         send_to_char("You seep through the cracks and crevices...\n\r", ch);
-    }
 
-    mount = FindChar(MOUNTED(ch)); // not so paranoid.
-    if ((mount)) {
+    ring_log(NULL, "moving chars\n");
+    if(NULL != mount)
+    {
         char_from_room(ch);
         char_to_room(ch, new_r);
         char_from_room(mount);
         char_to_room(mount, new_r);
-    } else {
+    }
+    else
+    {
         char_from_room(ch);
         char_to_room(ch, new_r);
     }
 
+    ring_log(NULL, "do_look\n");
     do_look(ch, "\0",15);
 
+    ring_log(NULL, "environment check\n");
     if(wilderness(ch) &&
-            (HasClass(ch, CLASS_DRUID) || HasClass(ch, CLASS_RANGER)))
+       (HasClass(ch, CLASS_DRUID) || HasClass(ch, CLASS_RANGER)))
         send_to_char("Your natural environment causes you to feel stronger.\n\r", ch);
 
-    if (IS_SET(to_here->room_flags, DEATH) && !IS_IMMORTAL(ch)) {
-
+    if (IS_SET(to_here->room_flags, DEATH) && !IS_IMMORTAL(ch)) 
+    {
+	ring_log(NULL, "do_death_trap\n");
         do_death_trap(ch);
-
+	ring_log(NULL, "~RawMove(%s, %d): death trap\n",
+		 GET_NAME(ch), dir);
         return(FALSE);
     }
 
@@ -379,21 +463,27 @@ int RawMove(char_data *ch, int dir) {
     **  do something with track 
     */
 
-    if (ch->hunt_info && ch->desc) {
+    if (ch->hunt_info && ch->desc) 
+    {
+	ring_log(NULL, "track\n");
         if(IS_PC(ch))
             send_to_char("You search for a trail.\n\r", ch);
         track(ch);
         WAIT_STATE(ch, PULSE_VIOLENCE);
     }
 
-    return(TRUE);
+    ring_log(NULL, "~RawMove(%s, %d): success\n",
+	     GET_NAME(ch), dir);
 
+    return(TRUE);
 }
 
 
 
 int MoveOne(char_data *ch, int dir) {
     int was_in;
+
+    ring_log(NULL, "MoveOne(%s, %d)\n", GET_NAME(ch), dir);
 
     was_in = ch->in_room;
     if (RawMove(ch, dir)) {	/* no error */
@@ -408,10 +498,11 @@ void MoveGroup(char_data *ch, int dir) {
     char_data* heap_ptr[50];
     int was_in, i, heap_top, heap_tot[50];
 
+    ring_log(NULL, "MoveGroup(%s, %d)\n", GET_NAME(ch), dir);
+
     /*
      *   move the leader. (leader never duplicates)
      */
-
     was_in = ch->in_room;
     if (RawMove(ch, dir)) {	/* no error */
         DisplayOneMove(ch, dir, was_in);
@@ -486,12 +577,11 @@ void DisplayGroupMove(char_data *ch, int dir, int was_in, int total) {
 void do_move(COMMAND_ARGS) {
     char_data* tmp;
 
-    ring_log(NULL, "do_move(%s, %s, %d)",
-	     GET_NAME(ch), argument, cmd);
+    ring_log(NULL, "do_move(%s, %s, %d)\n", GET_NAME(ch), argument, cmd);
 
     if(NULL != (tmp = FindChar(RIDDEN(ch))))
     {
-	ring_log(NULL, "mount moving: mount:%s rider:%s",
+	ring_log(NULL, "mount moving: mount:%s rider:%s\n",
 		 GET_NAME(ch), GET_NAME(tmp));
         if (RideCheck(tmp, 0)) 
 	{
@@ -500,12 +590,11 @@ void do_move(COMMAND_ARGS) {
         }
 	else 
 	{
-	    ring_log(NULL, "FallOffMount(%s, %s)",
+	    ring_log(NULL, "FallOffMount(%s, %s)\n",
 		     GET_NAME(tmp), GET_NAME(ch));
             FallOffMount(tmp, ch);
 
-	    ring_log(NULL, "ThrowRider(%s)",
-		     GET_NAME(ch));
+	    ring_log(NULL, "ThrowRider(%s)\n", GET_NAME(ch));
             ThrowRider(ch, POSITION_SITTING);
         }
     }
@@ -516,19 +605,16 @@ void do_move(COMMAND_ARGS) {
 
     if(!ch->followers.empty())
     {
-	ring_log(NULL, "MoveGroup(%s, %d)", GET_NAME(ch), cmd - 1);
         MoveGroup(ch, cmd - 1);
     }
     else
     {
-	ring_log(NULL, "MoveOne(%s, %d)", GET_NAME(ch), cmd - 1);
         MoveOne(ch, cmd - 1);
     }
 
  done:
 
-    ring_log(NULL, "~do_move(%s, %s, %d)",
-	     GET_NAME(ch), argument, cmd);
+    ring_log(NULL, "~do_move(%s, %s, %d)\n", GET_NAME(ch), argument, cmd);
 }
 
 void liquid_move(char_data *ch, int was_in, int dir) {
