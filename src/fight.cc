@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/28 05:33:49 $
-*  $Revision: 1.122 $
+*  $Date: 1998/01/28 06:46:35 $
+*  $Revision: 1.123 $
 */
 
 #include "config.h"
@@ -416,13 +416,13 @@ public:
     
 	if(victim)
 	{
-	    BEGIN_ACTOR(victim)
-		{
-		    damage(victim, victim, 1, TYPE_SUFFERING, NULL);
-		    queue(next_pulse(PULSE_PER_MUD_HOUR - 50 +
-				     number(0, 100)),
-			  TRUE);
-		}
+	    BEGIN_ACTOR(victim) 
+	    {
+		damage(victim, victim, 1, TYPE_SUFFERING, NULL);
+		queue(next_pulse(PULSE_PER_MUD_HOUR - 50 +
+				 number(0, 100)),
+		      TRUE);
+	    }
 	    END_ACTOR;
 	}
 	else
@@ -462,7 +462,10 @@ void update_pos( struct char_data *victim )
     }
 
     if(suffering)
-	new suffer_event(victim);
+    {
+	if(!victim->timers[SUFFER_TIMER])
+	    new suffer_event(victim);
+    }
     else if(victim->timers[SUFFER_TIMER])
 	delete victim->timers[SUFFER_TIMER];
 }
