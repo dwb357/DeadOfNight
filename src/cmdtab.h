@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:00:59 $
-*  $Revision: 1.18 $
+*  $Author: smith $
+*  $Date: 2002/12/12 13:30:41 $
+*  $Revision: 1.19 $
 */
 
 #include "structs.h"
@@ -228,7 +228,7 @@ enum CmdType {
     //gap
     cmdWizhelp = 211,
     cmdCredits = 212,
-    //hole
+    //gap
     cmd_emote_shortcut = 214,
     cmdDeafen = 215,
     cmdSlay = 216,
@@ -322,7 +322,7 @@ enum CmdType {
     cmdDrool = 305,
     cmdPonder = 306,
     cmdBleed = 307,
-    cmdBeep = 309,
+    cmdBeep = 308,
     cmdApologize = 309,
     cmdMelt = 310,
     cmdAck = 311,
