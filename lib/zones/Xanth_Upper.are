@@ -812,6 +812,10 @@ right below your feet.  The air is very thin at this height and find
 breathing a chore, the ground looks like a tiny speck below. 
 ~
 49 512 2
+D3
+~
+~
+0 0 6496
 D4
 ~
 ~
@@ -1195,6 +1199,30 @@ D5
 ~
 0 -1 6400
 S
+#6496
+name~
+description
+~
+49 580 3
+D1
+~
+~
+0 0 6473
+D3
+~
+~
+0 0 6497
+S
+#6497
+name~
+description
+~
+49 580 3
+D1
+~
+~
+0 0 6496
+S
 #MOBILES
 #6409
 dream master xanth~
@@ -1467,6 +1495,28 @@ reflects light like nothing you have ever seen before.
 35 -8 -8 980 4d4+21
 -1 7000 160000 14
 8 8 1
+#4627
+druid high guildguard~
+action~
+view~
+description~
+3 0 0 A 0
+50 20 20 1d8 1d8
+0 0
+7 7 0
+P
+blocker
+#4628
+druid guildmaster high~
+action~
+view~
+description~
+0 0 0 A 0
+50 20 20 1d8 1d8
+0 0
+5 5 1
+P
+druid_guildmasters
 #OBJECTS
 #6415
 flute silver~
@@ -1697,3 +1747,4 @@ M 0 6420 11 6492   ; a harpy
 M 0 6410 1 6494   ; the Rock Troll
 D 0 6495 4 2   ; Descending the Gorde
 S
+#SHOPS

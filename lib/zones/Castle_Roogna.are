@@ -1,5 +1,5 @@
 #ROOMS
-#6496
+#6498
 In Front of Castle Roogna~
   The drawbridge lies right before you, The wind blows through
 these ruins like the screams of a thousand souls.  The ground here
@@ -11,13 +11,13 @@ castle. The question is do you have the courage to find out.
 D1
 ~
 Drawbridge to the Castle~
-37 6401 6497
+37 6401 6499
 D3
 ~
 ~
 0 -1 6431
 S
-#6497
+#6499
 On The Drawbridge~
   The drawbridge creaks under your feet, it is very whithered from
 years of neglect.  The fine teak wood looks as if it has been burned
@@ -29,13 +29,13 @@ handedly crushed this place.
 D1
 ~
 ~
-0 -1 6498
+0 -1 6500
 D3
 ~
 ~
-4 -1 6496
+4 -1 6498
 S
-#6498
+#6500
 Ruined Courtyard~
   You are standing in what looks like was once a majestic courtyard,
 there are human skeletal remains burned to a crisp yet still standing
@@ -46,21 +46,21 @@ what the day must have been like when this great war happened.
 D0
 ~
 ~
-0 -1 6499
+0 -1 6501
 D1
 ~
 ~
-0 -1 6512
+0 -1 6514
 D2
 ~
 ~
-0 -1 6508
+0 -1 6510
 D3
 ~
 ~
-0 -1 6497
+0 -1 6499
 S
-#6499
+#6501
 The Entrance To The Keep~
   You are before what is left of this castle's strongest tower,
 its mighty tower has been toppled to the ground.  It look as if
@@ -72,21 +72,21 @@ Strange shadows swirl around what is left of these once grand towers.
 D0
 ~
 ~
-0 -1 6501
+0 -1 6503
 D1
 ~
 ~
-0 -1 6507
+0 -1 6509
 D2
 ~
 ~
-0 -1 6498
+0 -1 6500
 D3
 ~
 ~
-0 -1 6500
+0 -1 6502
 S
-#6500
+#6502
 The Keep~
   Large bricks lay all over the ground here, the top half of the tower
 has been removed, and what is left of it is scattered about.  The roof
@@ -96,9 +96,9 @@ is missing and you can see the skies swirling in a clockwise pattern.
 D1
 ~
 ~
-0 -1 6499
+0 -1 6501
 S
-#6501
+#6503
 Base of the Northwest Tower~
   You are at the bottom of the only tower left completely intact.
 You see a cross made of white gold encrusted above the entryway.
@@ -110,17 +110,17 @@ the good of this sacred place.
 D1
 ~
 ~
-0 -1 6506
+0 -1 6508
 D2
 ~
 ~
-0 -1 6499
+0 -1 6501
 D4
 ~
 ~
-0 -1 6502
+0 -1 6504
 S
-#6502
+#6504
 Tower Stairwell~
   You climb these steep stairs towards a bright light at the top of
 the stair well.  You wonder what it could be that is generating this
@@ -130,13 +130,13 @@ light, but for once you feel a slight calm over come you.
 D4
 ~
 ~
-0 -1 6503
+0 -1 6505
 D5
 ~
 ~
-0 -1 6501
+0 -1 6503
 S
-#6503
+#6505
 Ascending the Stairs~
   You are nearing the top of the stairs, you notice a door encrusted
 with fine jewels and gold inlaid.  You hear a humming sound coming
@@ -147,17 +147,17 @@ here and it almost blinds you to raise your eyes towards it.
 D0
 ~
 door~
-37 6431 6504
+37 6431 6506
 D4
 ~
 ~
-0 -1 6505
+0 -1 6507
 D5
 ~
 ~
-0 -1 6502
+0 -1 6504
 S
-#6504
+#6506
 Artifacts Room~
   You are in a room holding probably all that is left of a
 civilization. You see many old books stacked on shelves, storing the
@@ -170,7 +170,7 @@ the solid brick.
 D2
 ~
 door~
-37 6431 6503
+37 6431 6505
 E
 painting~
   The King looks like a very handsome man, young and full of spirit. His
@@ -178,7 +178,7 @@ wife and children stand at his side looking very regal. The background is
 very beautiful and breath taking, nothing like the way it is today.
 ~
 S
-#6505
+#6507
 Top of the Tower~
   You are in a room that glows with a light so bright you must squint
 to focus on anything.  You see a man in a very ancient looking robe,
@@ -189,9 +189,9 @@ at you with a pain so deep it cuts right through you.
 D5
 ~
 ~
-0 -1 6503
+0 -1 6505
 S
-#6506
+#6508
 Demolished Courtyard~
   There is not much left of this once grand courtyard, it is in
 complete shambles.  The walls have collapsed here and large stones
@@ -202,17 +202,17 @@ the castle are very noticeable in the northern wall.
 D1
 ~
 ~
-0 -1 6514
+0 -1 6516
 D2
 ~
 ~
-0 -1 6507
+0 -1 6509
 D3
 ~
 ~
-0 -1 6501
+0 -1 6503
 S
-#6507
+#6509
 Central Courtyard~
   This is the center of the destroyed courtyard, a huge fountain
 with carved statue's of unicorns lies in shambles.  The ground is
@@ -223,21 +223,21 @@ hallway eastward leading into the castle.
 D0
 ~
 ~
-0 -1 6506
+0 -1 6508
 D1
 ~
 ~
-0 -1 6513
+0 -1 6515
 D2
 ~
 ~
-0 -1 6512
+0 -1 6514
 D3
 ~
 ~
-0 -1 6499
+0 -1 6501
 S
-#6508
+#6510
 Destroyed Courtyard~
   You are amazed at the assault this fortress has taken and that
 even one wall in the place is still standing.  Ghostly figures walk
@@ -248,17 +248,17 @@ The western wall here is completely collapsed.
 D0
 ~
 ~
-0 -1 6498
+0 -1 6500
 D1
 ~
 ~
-0 -1 6517
+0 -1 6519
 D2
 ~
 ~
-0 -1 6509
+0 -1 6511
 S
-#6509
+#6511
 Base of Southwest Tower~
   The watchtower, though being completely gutted by flames casts an
 erie shadow over the courtyard.  The tower is barely standing because
@@ -269,13 +269,13 @@ if the wiggles have paid their visits to the castle.
 D0
 ~
 ~
-0 -1 6508
+0 -1 6510
 D4
 ~
 ~
-0 -1 6510
+0 -1 6512
 S
-#6510
+#6512
 Stairwell~
   You climb the stairs slowly, the wind blows through the holes in
 the wall here like banshees.  Large sections of brick are missing
@@ -286,13 +286,13 @@ all the melted artillery laying about.
 D4
 ~
 ~
-0 -1 6511
+0 -1 6513
 D5
 ~
 ~
-0 -1 6509
+0 -1 6511
 S
-#6511
+#6513
 Top of the Tower~
   The wind blows through your hair, the stench from the moat whafts
 up even to this great of a height.  From here you can see the damage
@@ -304,9 +304,9 @@ over the edge of the tower and see what looks like to be claw marks?!
 D5
 ~
 ~
-0 -1 6510
+0 -1 6512
 S
-#6512
+#6514
 Destroyed Courtyard~
   This once grand castle lies in ruins.  Evil has taken this place by
 the throat and strangled the life from it.  Mysterious shapes move
@@ -319,21 +319,21 @@ passage.
 D0
 ~
 ~
-0 -1 6507
+0 -1 6509
 D1
 ~
 ~
-0 -1 6515
+0 -1 6517
 D2
 ~
 ~
-0 -1 6517
+0 -1 6519
 D3
 ~
 ~
-0 -1 6498
+0 -1 6500
 S
-#6513
+#6515
 Arched Entryway~
   A hallway leads into darkness to your east, the presence of evil
 seems to flow from inside.  It looks as if something has ripped the
@@ -344,21 +344,21 @@ white walls, as the blood of the innocent stain these marble floors.
 D0
 ~
 ~
-0 -1 6514
+0 -1 6516
 D1
 ~
 ~
-0 -1 6518
+0 -1 6520
 D2
 ~
 ~
-0 -1 6515
+0 -1 6517
 D3
 ~
 ~
-0 -1 6507
+0 -1 6509
 S
-#6514
+#6516
 Northeast Corner~
   This area so overcome by chaos makes you want to hide in this corner
 and pray for someone to summon you.  The horrors you have experienced
@@ -370,13 +370,13 @@ servants of evil.
 D2
 ~
 ~
-0 -1 6513
+0 -1 6515
 D3
 ~
 ~
-0 -1 6506
+0 -1 6508
 S
-#6515
+#6517
 Destroyed Wall~
   You are next to a wall that has been torn down by some sort of
 violence.  The passage is blocked by the roof that has collapsed over
@@ -387,17 +387,17 @@ stain the walls.
 D0
 ~
 ~
-0 -1 6513
+0 -1 6515
 D2
 ~
 ~
-0 -1 6516
+0 -1 6518
 D3
 ~
 ~
-0 -1 6512
+0 -1 6514
 S
-#6516
+#6518
 Southeast Corner~
   You are standing in the destroyed courtyards of Castle Roogna.
 You gaze over the destruction of this place.  Most parts of the castle
@@ -408,13 +408,13 @@ the wall knocked over and it looks like it has been burned.
 D0
 ~
 ~
-0 -1 6515
+0 -1 6517
 D3
 ~
 ~
-0 -1 6517
+0 -1 6519
 S
-#6517
+#6519
 Destroyed Courtyard~
   This looks as if at one time was a majestic place, but now it lies
 in ruins.  Human skeletons are strewn about here, frozen in time in
@@ -426,17 +426,17 @@ erupt.
 D0
 ~
 ~
-0 -1 6512
+0 -1 6514
 D1
 ~
 ~
-0 -1 6516
+0 -1 6518
 D3
 ~
 ~
-0 -1 6508
+0 -1 6510
 S
-#6518
+#6520
 Marble Hallway~
   The floors and walls are made of solid white marble, yet they are
 not so white anymore.  Burned scorch marks stain the walls like the
@@ -447,13 +447,13 @@ large room.
 D1
 ~
 ~
-0 -1 6519
+0 -1 6521
 D3
 ~
 ~
-0 -1 6513
+0 -1 6515
 S
-#6519
+#6521
 Large Room~
   This room is immense, the ceiling is more than one hundred feet
 high. There is a large hole in the roof that the wind blows through.
@@ -465,21 +465,21 @@ the east.
 D0
 ~
 ~
-0 -1 6520
+0 -1 6522
 D1
 ~
 ~
-0 -1 6526
+0 -1 6528
 D2
 ~
 ~
-0 -1 6534
+0 -1 6536
 D3
 ~
 ~
-0 -1 6518
+0 -1 6520
 S
-#6520
+#6522
 Collapsed Hallway~
   Large bricks from the ceiling are blocking many of the exits
 here. This hallway has been utterly destroyed.  You stumble through
@@ -490,13 +490,13 @@ bricks.
 D0
 ~
 ~
-0 -1 6521
+0 -1 6523
 D2
 ~
 ~
-0 -1 6519
+0 -1 6521
 S
-#6521
+#6523
 Collapsed Hallway~
   Many of your exits are blocked, there is a study towards your east
 that isn't blocked by debris.  To your north you see a large iron
@@ -506,17 +506,17 @@ door, a chill runs down your back like something grabbing your soul.
 D0
 ~
 ~
-0 -1 6523
+0 -1 6525
 D1
 ~
 ~
-0 -1 6522
+0 -1 6524
 D2
 ~
 ~
-0 -1 6520
+0 -1 6522
 S
-#6522
+#6524
 A Large Study~
   This study was probably the meeting place of many famous leaders,
 for this was the kings favorite meeting room.  Wars had been started
@@ -527,9 +527,9 @@ long since past, and are just a memory.
 D3
 ~
 ~
-0 -1 6521
+0 -1 6523
 S
-#6523
+#6525
 Iron Door~
   You are standing in front of a huge door forged from raw iron ore,
 it pulsates with energy.  A cold draft comes from under the door in
@@ -540,17 +540,17 @@ makes you feel very intimidated.
 D0
 ~
 Iron~
-37 6433 6524
+37 6433 6526
 D2
 ~
 ~
-0 -1 6521
+0 -1 6523
 D3
 ~
 wooden~
-1 -1 6525
+1 -1 6527
 S
-#6524
+#6526
 Chamber of Evil~
   This looks as if it was once the bedroom of King Gerrod, the huge
 banister bed is smashed to the floor.  A hideous creature stalks
@@ -563,9 +563,9 @@ this land, for its goodness threatened everything he stands for.
 D2
 ~
 Iron~
-37 6433 6523
+37 6433 6525
 S
-#6525
+#6527
 Ante Room~
   This room is where the king gathered his thoughts, and would enjoy
 a smoke after dinner.  The room is in shambles, the fine furniture
@@ -576,9 +576,9 @@ eastern wall, it is an erie reminder of days past.
 D1
 ~
 wooden~
-1 -1 6523
+1 -1 6525
 S
-#6526
+#6528
 Destroyed Hallway~
   The destruction to this place seems unreal, walls completely
 collapsed upon themselves, and parts of the roof ripped right out.
@@ -589,13 +589,13 @@ The hallway continues west to a heat source you cannot describe.
 D1
 ~
 ~
-0 -1 6527
+0 -1 6529
 D3
 ~
 ~
-0 -1 6519
+0 -1 6521
 S
-#6527
+#6529
 Destroyed Hallway~
   The walls lie collapsed upon themselves making it hard to gain
 passage.  You see a room to your north that is accessible.  The hallway
@@ -605,17 +605,17 @@ continues east and west, to the west you feel a radiating heat.
 D0
 ~
 ~
-0 -1 6528
+0 -1 6530
 D1
 ~
 ~
-0 -1 6529
+0 -1 6531
 D3
 ~
 ~
-0 -1 6526
+0 -1 6528
 S
-#6528
+#6530
 Throne Room~
   You are in the once exquisite throne room of King Gerrod, burned
 and broken portraits lay strewn about.  You see a golden throne at
@@ -627,9 +627,9 @@ a large portion of the roof is missing.
 D2
 ~
 ~
-0 -1 6527
+0 -1 6529
 S
-#6529
+#6531
 Destroyed Hallway~
   Large portions of stone block your path in many directions.
 The castle lies in complete ruins, a heat source radiates westward.
@@ -639,21 +639,21 @@ You can barely stand the intense energy at this point.
 D0
 ~
 ~
-0 -1 6531
+0 -1 6533
 D1
 ~
 ~
-0 -1 6532
+0 -1 6534
 D2
 ~
 ~
-0 -1 6530
+0 -1 6532
 D3
 ~
 ~
-0 -1 6527
+0 -1 6529
 S
-#6530
+#6532
 The Kitchen~
   A huge wooden stove sits melted in the corner, this was the site
 of many a fine meal.  The king always insisted upon gourmet meals,
@@ -663,7 +663,7 @@ for this land was very plentiful at one time.
 D0
 ~
 ~
-0 -1 6529
+0 -1 6531
 E
 stove wooden~
   This stove is made of pure cast iron, a huge billowing smoke stack leads
@@ -672,7 +672,7 @@ steel could
 be melted.
 ~
 S
-#6531
+#6533
 The Armoury~
   This was the storage room for the king's finest knight's
 equipment. You notice that there is no equipment in the room, most
@@ -684,9 +684,9 @@ was a struggle.
 D2
 ~
 ~
-0 -1 6529
+0 -1 6531
 S
-#6532
+#6534
 Dead End~
   You can gain no further passage eastward, the rubble and debris
 has blocked any further advancement.  You notice a small hole in the
@@ -698,13 +698,13 @@ from right above you.
 D3
 ~
 ~
-0 -1 6529
+0 -1 6531
 D4
 ~
 hole~
-1 -1 6533
+1 -1 6535
 S
-#6533
+#6535
 The Balcony~
   You are standing on a balcony that looks as if it could collapse
 at any moment.  Everything here is burned beyond recognition, You
@@ -717,9 +717,9 @@ evil madman behind it all.
 D5
 ~
 hole~
-1 -1 6532
+1 -1 6534
 S
-#6534
+#6536
 Sloping Hallway~
   The walls here are made of fine granite, the hallway is sloping
 downward.  It seems the floor has collapsed on the room underneath
@@ -730,13 +730,13 @@ floor which has large cracks in it.
 D0
 ~
 ~
-0 -1 6519
+0 -1 6521
 D2
 ~
 ~
-0 -1 6535
+0 -1 6537
 S
-#6535
+#6537
 Sloping Hallway~
   This hallway slopes downward into darkness, there are large gapes
 in the floor.  The smell of smoke still lingers in the air, as the
@@ -746,13 +746,13 @@ marks left by the fire.
 D0
 ~
 ~
-0 -1 6534
+0 -1 6536
 D2
 ~
 ~
-0 -1 6536
+0 -1 6538
 S
-#6536
+#6538
 Bend in the Hallway~
   Your progression is slowed some by fallen stones, to the east you see
 that the roof has collapsed.  You see some writing in small scribbled
@@ -762,17 +762,17 @@ letters on the base of the wall.
 D0
 ~
 ~
-0 -1 6535
+0 -1 6537
 D1
 ~
 ~
-0 -1 6537
+0 -1 6539
 E
 writing~
 PlEaSe HeLp Us.......
 ~
 S
-#6537
+#6539
 Dead End~
   Large stones block any further progress, the roof and walls are
 completely caved in.  You think to yourself how sturdy the roof above
@@ -783,13 +783,13 @@ the floor.
 D3
 ~
 ~
-0 -1 6536
+0 -1 6538
 D5
 ~
 ~
-0 -1 6538
+0 -1 6540
 S
-#6538
+#6540
 Dungeon Entrance~
   The air is very still and musty here, the smell of death lingers
 in the air.  It is very dark and the only light sources are large
@@ -799,13 +799,13 @@ torches lining the corridor.
 D3
 ~
 ~
-0 -1 6539
+0 -1 6541
 D4
 ~
 ~
-0 -1 6537
+0 -1 6539
 S
-#6539
+#6541
 Dark Hallway~
   The torches on the walls supply little light as you stumble down
 this dank corridor.  You hear muffled screams to your east, you wonder
@@ -815,13 +815,13 @@ could anyone still be alive in this awful place?
 D1
 ~
 ~
-0 -1 6538
+0 -1 6540
 D3
 ~
 ~
-0 -1 6540
+0 -1 6542
 S
-#6540
+#6542
 Torture Room~
   Odd machines line this room, dead bodies lay strewn all over.
 Some of the dead bodies are still strapped into the machines where
@@ -832,17 +832,17 @@ to your north where muffled screams echo.
 D0
 ~
 ~
-0 -1 6541
+0 -1 6543
 D1
 ~
 ~
-0 -1 6539
+0 -1 6541
 D3
 ~
 ~
-0 -1 6547
+0 -1 6549
 S
-#6541
+#6543
 Narrow Hallway~
   You are walking down a small hallway where your head scrapes the
 ceiling.  Small cells are on your left and right, muffled plea's come
@@ -852,21 +852,21 @@ from inside these cells.
 D0
 ~
 ~
-0 -1 6544
+0 -1 6546
 D1
 ~
 cell~
-37 6432 6543
+37 6432 6545
 D2
 ~
 ~
-0 -1 6540
+0 -1 6542
 D3
 ~
 cell~
-37 6432 6542
+37 6432 6544
 S
-#6542
+#6544
 Small Cell~
   The living conditions of this cell are pitiful, there is no rest
 room here and the middle of the floor is covered with blood and waste.
@@ -877,9 +877,9 @@ of the Evil One.
 D1
 ~
 cell~
-37 6432 6541
+37 6432 6543
 S
-#6543
+#6545
 Small Cell~
   This cell is very cramped and blood and waste cover the floors.
 You are amazed anyone could survive these conditions.  Prisoners lie
@@ -890,9 +890,9 @@ the Evil One.
 D3
 ~
 cell~
-37 6432 6541
+37 6432 6543
 S
-#6544
+#6546
 Narrow Hallway~
   Small cells line the hallway, moaning and sounds of pain permeate
 the musty air here.  The smell here is wretched and it makes your
@@ -902,17 +902,17 @@ eyes water and your stomach turn over.
 D1
 ~
 cell~
-37 6432 6546
+37 6432 6548
 D2
 ~
 ~
-0 -1 6541
+0 -1 6543
 D3
 ~
 cell~
-37 6432 6545
+37 6432 6547
 S
-#6545
+#6547
 Small Cell~
   You are in a very tiny cell, the smell in here is breath taking.
 Dead bodies have been left here to rot along with the prisoners still
@@ -923,9 +923,9 @@ out of there wits.
 D1
 ~
 cell~
-37 6432 6544
+37 6432 6546
 S
-#6546
+#6548
 Small Cell~
   This cell is barely able to hold six occupants, yet there must be
 twenty bodies living and dead here.  The smell of rotting corpses
@@ -936,9 +936,9 @@ inflicted upon them.
 D3
 ~
 cell~
-37 6432 6544
+37 6432 6546
 S
-#6547
+#6549
 The Furnace Room~
   You are next to a huge furnace giving off an intense heat.  Corpses
   lay in piles in the corners of the room, there are hundreds of
@@ -949,9 +949,9 @@ throwing dead bodies into the burning flames.
 D1
 ~
 ~
-0 -1 6540
+0 -1 6542
 S
-#6548
+#6550
 Near a Stream~
   You are standing next to a calm stream that seems to be flowing
 steadily.  You see a small raft tied to a tree stump at the edge of
@@ -966,56 +966,56 @@ D1
 D3
 ~
 ~
-0 -1 6549
+0 -1 6551
 S
-#6549
+#6551
 A small raft.~
   You are floating on a small raft that looks like there is only
 enough room for two people to ride.  The raft sways with the ebb of
 the stream, at closer examination of the rope you notice that it is
 not as sturdy as you had once thought. 
 ~
-50 256 -1 0 6550 3 1 3 0
+50 256 -1 0 6552 3 1 3 0
 D1
 ~
 ~
-0 -1 6548
+0 -1 6550
 S
-#6550
+#6552
 THE ROPE BREAKS LOSE!!~
   The raft seems to be picking up speed and the stream has widened
 considerably.  You notice some strange creatures floating in the
 water so your best bet would be to stay on the raft.  You see the
 stream opening up into a huge body of water. 
 ~
-50 4 -1 60 6551 1 0
+50 4 -1 60 6553 1 0
 S
-#6551
+#6553
 Floating down stream....~
   You are about to enter a large body of water, the smell of salt
 lingers in the air, it must be the ocean!  You wonder how long your
 provisions will last before you find safety, 
 ~
-50 4 -1 60 6552 1 0
+50 4 -1 60 6554 1 0
 S
-#6552
+#6554
 The Ocean~
   You are now floating in a vast ocean, you look back and see that
 land is just a speck on the horizon.  You hope that someone somewhere
 will come across your raft and take you to safety. 
 ~
-50 4 -1 60 6553 1 0
+50 4 -1 60 6555 1 0
 S
-#6553
+#6555
 Floating on the Ocean~
   You are floating on a small raft in the middle of the ocean, the sun
 beats down on you mercilessly.  Your water supply is running low and
 you feel very parched.  You look around in all directions and see no
 sign of land, you pray that this will not be your last resting place. 
 ~
-50 4 -1 60 6554 1 0
+50 4 -1 60 6556 1 0
 S
-#6554
+#6556
 Days pass by....~
   Many days have past since you have last seen land, the sun has
 made you completely exhausted.  You wonder how much longer you can
@@ -1023,63 +1023,63 @@ survive under these conditions.  You are so weak at this point you
 find it hard to lift your head, the suns heat has caused you some
 partial blindness. 
 ~
-50 4 -1 60 6555 1 0
+50 4 -1 60 6557 1 0
 S
-#6555
+#6557
 You pass out from the heat~
   
 ~
-50 4 -1 60 6556 1 0
-S
-#6556
-A Huge Sea Monster rears up from the water!~
-  
-~
-50 4 -1 10 6557 1 0
-S
-#6557
-The Sea Monster opens its mouth and makes its way towards you!~
-  
-~
-50 4 -1 10 6558 1 0
+50 4 -1 60 6558 1 0
 S
 #6558
-You are awakened by a Guard Royale.~
+A Huge Sea Monster rears up from the water!~
   
 ~
 50 4 -1 10 6559 1 0
 S
 #6559
-The Guard Royale takes you in his arms and brings you to shore.~
+The Sea Monster opens its mouth and makes its way towards you!~
   
 ~
 50 4 -1 10 6560 1 0
 S
 #6560
-The Guard Royale bandages your wounds and gives you food and water.~
+You are awakened by a Guard Royale.~
   
 ~
 50 4 -1 10 6561 1 0
 S
 #6561
-The Guard Royale says 'My name is Jeroth, I think you will be ok.~
+The Guard Royale takes you in his arms and brings you to shore.~
   
 ~
 50 4 -1 10 6562 1 0
 S
 #6562
-Geroth waves goodbye to you.  You will remember him forever.~
+The Guard Royale bandages your wounds and gives you food and water.~
   
 ~
 50 4 -1 10 6563 1 0
 S
 #6563
-Geroth walks towards Midgaard!!~
+The Guard Royale says 'My name is Jeroth, I think you will be ok.~
   
 ~
 50 4 -1 10 6564 1 0
 S
 #6564
+Geroth waves goodbye to you.  You will remember him forever.~
+  
+~
+50 4 -1 10 6565 1 0
+S
+#6565
+Geroth walks towards Midgaard!!~
+  
+~
+50 4 -1 10 6566 1 0
+S
+#6566
 A small field~
   You are in a small brushy field outside of Midgaard, you see the
 city to your west.  You cannot wait to tell of the adventure you have
@@ -1093,7 +1093,7 @@ D3
 0 -1 8663
 S
 #MOBILES
-#6427
+#6429
 evil one xanth~
 the Evil One~
 You sense the presence of evil overpowering you.
@@ -1108,7 +1108,7 @@ for millions of people all over this land.
 8 8 1
 P
 generic_mage
-#6428
+#6430
 revenant xanth~
 a revenant~
 A revenant of an undead Xanth soldier is here to avenge his death.
@@ -1122,7 +1122,7 @@ maggots crawl beneath his skin, feasting on what little is left.
 8 8 1
 P
 replicant
-#6429
+#6431
 phoenix xanth~
 the Phoenix~
 A Phoenix is here flaming brightly and gives off an intense heat.
@@ -1138,7 +1138,7 @@ with only broken promises.
 8 8 1
 P
 firecaster
-#6430
+#6432
 servant evil xanth~
 an evil servant~
 A black hooded servant stands here oblivious to your presence.
@@ -1151,7 +1151,7 @@ cold inside.
 20 4 4 320 3d3+12
 -1 4000 55000 25
 8 8 1
-#6431
+#6433
 king gerrod xanth~
 King Gerrod~
 A man with a regal aura stands here staring at the ground.
@@ -1166,7 +1166,7 @@ endured by the look in his eyes.
 8 8 1
 P
 generic_warrior
-#6432
+#6434
 servant militia assistant xanth~
 the executioner's servant~
 A member of the executioner's militia is here tending to the corpses.
@@ -1189,7 +1189,7 @@ The executioner's servant throws another corpse in the furnace.
 F
 You hear and feel fire blazing intensely.
 ~
-#6433
+#6435
 prisoner captive xanth~
 the captive~
 A captive lies here beaten and tortured near unconsciousness.
@@ -1212,7 +1212,7 @@ The prisoner begs for you to help them.
 F
 You hear moaning and wailing coming from nearby voices.
 ~
-#6434
+#6436
 executioner torturer xanth~
 the Executioner~
 The Executioner is here torturing captives with evil enjoyment.
@@ -1235,7 +1235,7 @@ The Executioner whips the captive mercilessly.
 F
 You hear screams for help!
 ~
-#6435
+#6437
 geroth guard royal xanth~
 Geroth~
 A guard royale is resting here, before continuing to Midgaard.
@@ -1422,93 +1422,93 @@ A
 #976
 Castle Roogna~
 6599 120 2
-D 0 6496 1 2   ; In Front of Castle Roogna
-D 0 6497 3 2   ; On The Drawbridge
-M 0 6428 9 6498   ; a revenant
+D 0 6498 1 2   ; In Front of Castle Roogna
+D 0 6499 3 2   ; On The Drawbridge
+M 0 6430 9 6500   ; a revenant
 E 1 6436 0 17		; A memory of days past
-M 0 6428 9 6498   ; a revenant
-M 0 6430 18 6499   ; The evil servant
+M 0 6430 9 6500   ; a revenant
+M 0 6432 18 6501   ; The evil servant
 G 1 6429 0 		; a blue potion
-M 0 6428 9 6501   ; a revenant
+M 0 6430 9 6503   ; a revenant
 E 1 6436 0 17		; A memory of days past
-D 0 6503 0 2   ; Ascending the Stairs
+D 0 6505 0 2   ; Ascending the Stairs
 X 0 6428 6504
-O 0 6428 0 6504		; a scroll written on blue paper
+O 0 6428 0 6506		; a scroll written on blue paper
 X 0 6428 6504
-O 0 6428 0 6504		; a scroll written on blue paper
+O 0 6428 0 6506		; a scroll written on blue paper
 X 0 6428 6504
-O 0 6428 0 6504		; a scroll written on blue paper
+O 0 6428 0 6506		; a scroll written on blue paper
 X 0 6416 6504
-O 0 6416 0 6504		; a huge treasure
+O 0 6416 0 6506		; a huge treasure
 X 0 6416 6504
-O 0 6416 0 6504		; a huge treasure
-D 0 6504 2 2   ; Artifacts Room
-M 0 6431 1 6505   ; King Gerrod
+O 0 6416 0 6506		; a huge treasure
+D 0 6506 2 2   ; Artifacts Room
+M 0 6433 1 6507   ; King Gerrod
 E 1 6437 0 3		; A Regal Robe
 E 2 6438 0 11		; The Shield of Pallas
 E 3 6431 1 17		; A blood red cross
 G 4 6429 0 		; a blue potion
-M 0 6430 18 6506   ; The evil servant
+M 0 6432 18 6508   ; The evil servant
 G 1 6429 0 		; a blue potion
-M 0 6430 18 6510   ; The evil servant
-M 0 6428 9 6511   ; a revenant
-M 0 6422 4 6511   ; A weakened warrior
-M 0 6430 18 6513   ; The evil servant
+M 0 6432 18 6512   ; The evil servant
+M 0 6430 9 6513   ; a revenant
+M 0 6422 4 6513   ; A weakened warrior
+M 0 6432 18 6515   ; The evil servant
 G 1 6429 0 		; a blue potion
-M 0 6428 9 6514   ; a revenant
-M 0 6430 18 6515   ; The evil servant
-M 0 6430 18 6515   ; The evil servant
-M 0 6428 9 6517   ; a revenant
-M 0 6428 9 6518   ; a revenant
-M 0 6430 18 6519   ; The evil servant
-M 0 6430 18 6519   ; The evil servant
-M 0 6428 9 6521   ; a revenant
-M 0 6430 18 6522   ; The evil servant
-D 0 6523 0 2   ; Iron Door
-D 0 6523 3 0   ; Iron Door
-M 0 6427 1 6524   ; the Evil One
+M 0 6430 9 6516   ; a revenant
+M 0 6432 18 6517   ; The evil servant
+M 0 6432 18 6517   ; The evil servant
+M 0 6430 9 6519   ; a revenant
+M 0 6430 9 6520   ; a revenant
+M 0 6432 18 6521   ; The evil servant
+M 0 6432 18 6521   ; The evil servant
+M 0 6430 9 6523   ; a revenant
+M 0 6432 18 6524   ; The evil servant
+D 0 6525 0 2   ; Iron Door
+D 0 6525 3 0   ; Iron Door
+M 0 6429 1 6526   ; the Evil One
 E 1 6435 0 2		; A ring bearing the symbol of Chaos
 E 2 6434 0 11		; A Jet Black Shield
 E 3 6440 0 16		; The Sword of Chaos
-D 0 6524 2 2   ; Chamber of Evil
-M 0 6430 18 6525   ; The evil servant
-M 0 6430 18 6525   ; The evil servant
-M 0 6430 18 6525   ; The evil servant
-D 0 6525 1 0   ; Ante-Room
-M 0 6430 18 6527   ; The evil servant
+D 0 6526 2 2   ; Chamber of Evil
+M 0 6432 18 6527   ; The evil servant
+M 0 6432 18 6527   ; The evil servant
+M 0 6432 18 6527   ; The evil servant
+D 0 6527 1 0   ; Ante-Room
+M 0 6432 18 6529   ; The evil servant
 G 1 6429 0 		; a blue potion
-M 0 6430 18 6527   ; The evil servant
-M 0 6430 18 6527   ; The evil servant
-M 0 6430 18 6530   ; The evil servant
-D 0 6532 4 1   ; Dead End
-M 0 6429 1 6533   ; The Phoenix
+M 0 6432 18 6529   ; The evil servant
+M 0 6432 18 6529   ; The evil servant
+M 0 6432 18 6532   ; The evil servant
+D 0 6534 4 1   ; Dead End
+M 0 6431 1 6535   ; The Phoenix
 E 1 6433 1 17		; A Huge Iron key
-D 0 6533 5 1   ; The Balcony
-M 0 6430 18 6535   ; The evil servant
-M 0 6428 9 6536   ; a revenant
-D 0 6537 5 1   ; Dead End
-D 0 6538 4 1   ; Dungeon Entrance
-O 0 6439 2 6539		; A torch
-O 0 6439 2 6539		; A torch
-M 0 6433 20 6540   ; The captive
-M 0 6433 20 6540   ; The captive
-M 0 6434 1 6540   ; The Executioner
+D 0 6535 5 1   ; The Balcony
+M 0 6432 18 6537   ; The evil servant
+M 0 6430 9 6538   ; a revenant
+D 0 6539 5 1   ; Dead End
+D 0 6540 4 1   ; Dungeon Entrance
+O 0 6439 2 6541		; A torch
+O 0 6439 2 6541		; A torch
+M 0 6435 20 6542   ; The captive
+M 0 6435 20 6542   ; The captive
+M 0 6436 1 6542   ; The Executioner
 E 1 6430 0 16		; a bluish whip
 E 2 6432 1 17		; A large ring of cell keys
-D 0 6541 1 2   ; Narrow Hallway
-D 0 6541 3 2   ; Narrow Hallway
-D 0 6542 1 2   ; Small Cell
-D 0 6543 3 2   ; Small Cell
-D 0 6544 1 2   ; Narrow Hallway
-D 0 6544 3 2   ; Narrow Hallway
-D 0 6545 1 2   ; Small Cell
-D 0 6546 3 2   ; Small Cell
-M 0 6432 7 6547   ; The executioner's servant
-M 0 6432 7 6547   ; The executioner's servant
-M 0 6432 7 6547   ; The executioner's servant
-M 0 6432 7 6547   ; The executioner's servant
-M 0 6432 7 6547   ; The executioner's servant
-M 0 6432 7 6547   ; The executioner's servant
-M 0 6432 7 6547   ; The executioner's servant
-M 0 6435 1 6564   ; Geroth
+D 0 6543 1 2   ; Narrow Hallway
+D 0 6543 3 2   ; Narrow Hallway
+D 0 6544 1 2   ; Small Cell
+D 0 6545 3 2   ; Small Cell
+D 0 6546 1 2   ; Narrow Hallway
+D 0 6546 3 2   ; Narrow Hallway
+D 0 6547 1 2   ; Small Cell
+D 0 6548 3 2   ; Small Cell
+M 0 6434 7 6549   ; The executioner's servant
+M 0 6434 7 6549   ; The executioner's servant
+M 0 6434 7 6549   ; The executioner's servant
+M 0 6434 7 6549   ; The executioner's servant
+M 0 6434 7 6549   ; The executioner's servant
+M 0 6434 7 6549   ; The executioner's servant
+M 0 6434 7 6549   ; The executioner's servant
+M 0 6437 1 6566   ; Geroth
 S
