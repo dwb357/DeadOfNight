@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:34 $
-*  $Revision: 1.30 $
+*  $Date: 1998/11/18 05:15:30 $
+*  $Revision: 1.31 $
 */
 
 #include "config.h"
@@ -581,11 +581,7 @@ void game_loop(int s)
 	tr_end(busy_times + 5);
 
 	// kill everything in the delete list
-	while(!delete_list.empty())
-	{
-	    delete delete_list.back();
-	    delete_list.pop_back();
-	}
+	purge_deleted();
     }
     ring_log(0, "bottom of loop\n");
 }

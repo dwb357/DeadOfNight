@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1998/10/09 20:38:13 $
-*  $Revision: 1.38 $
+*  $Date: 1998/11/05 01:33:24 $
+*  $Revision: 1.39 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -295,6 +295,8 @@ struct time_info_data age(struct char_data *ch);
 void purge_rooms(void);
 void purge_objects(void);
 void purge_mobiles(void);
+
+void purge_deleted(void);
 
 void char_to_world(struct char_data* ch);
 void char_from_world(struct char_data* ch);

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/11/13 04:06:06 $						  *
-*  $Revision: 1.113 $							  *
+*  $Date: 1998/11/20 01:53:18 $						  *
+*  $Revision: 1.114 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2506,33 +2506,33 @@ void boot_players(const char* dir)
 
     while((ch = ReadPlayer(pd, READ_ALL | READ_DO_COUNT)) != 0)
     {
-	BEGIN_ACTOR(ch)
-	    {
-		player_count++;
-		count_by_version[file_version]++;
+	BEGIN_ACTOR(ch) {
+	    player_count++;
+	    count_by_version[file_version]++;
 	
-		if(IS_GOD(ch))
-		{
-		    ptr = wizards + GET_TRUST(ch);
+	    if(IS_GOD(ch))
+	    {
+		ptr = wizards + GET_TRUST(ch);
 
-		    if(ptr->number >= GODS_PER_LEVEL)
-			print_log("Too many gods at level %d\n", GET_TRUST(ch));
-		    else
-		    {
-			char* line;
-			CREATE(line, char, 
-			       strlen(GET_NAME(ch)) +
-			       strlen(GET_TITLE(ch)) + 4);
-			mm_perm(line, 1);
-			sprintf(line, "%s %s\n\r", GET_NAME(ch), GET_TITLE(ch));
-			ptr->members[ptr->number++] = line;
-		    }
-		}
+		if(ptr->number >= GODS_PER_LEVEL)
+		    print_log("Too many gods at level %d\n", GET_TRUST(ch));
 		else
-		    add_char_to_hero_list(ch);
-
-		extract_char(ch);
+		{
+		    char* line;
+		    CREATE(line, char, 
+			   strlen(GET_NAME(ch)) +
+			   strlen(GET_TITLE(ch)) + 4);
+		    mm_perm(line, 1);
+		    sprintf(line, "%s %s\n\r", GET_NAME(ch), GET_TITLE(ch));
+		    ptr->members[ptr->number++] = line;
+		}
 	    }
+	    else
+		add_char_to_hero_list(ch);
+
+	    extract_char(ch);
+	    purge_deleted();
+	}
 	END_ACTOR;
     }
     

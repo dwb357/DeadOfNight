@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:24 $
-*  $Revision: 1.27 $
+*  $Date: 1998/11/05 04:48:56 $
+*  $Revision: 1.28 $
 ***************************************************************************/
 
 #include "config.h"
@@ -306,4 +306,13 @@ void update_time(void)
     fprintf(f1, "%d\n", time_info.year);
 
     fclose(f1);
+}
+
+void purge_deleted(void)
+{
+    while(!delete_list.empty())
+    {
+	delete delete_list.back();
+	delete_list.pop_back();
+    }
 }
