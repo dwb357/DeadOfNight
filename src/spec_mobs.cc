@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/25 14:03:42 $
-*  $Revision: 1.125.2.1 $
+*  $Date: 2001/12/26 09:55:05 $
+*  $Revision: 1.125.2.2 $
 */
 
 #include "config.h"
@@ -567,7 +567,7 @@ int fido(char_data* targ, char_data *ch,
     if (type != occurIdle ||
 	!AWAKE(targ) || 
 	(rp = real_roomp(targ->in_room)) == 0)
-	return(FALSE);
+	return FALSE;
     
     OBJ_IN_OBJLIST(i, rp->contents)
 	if (GET_ITEM_TYPE(i)==ITEM_CONTAINER && i->value[3]) 
@@ -583,15 +583,19 @@ int fido(char_data* targ, char_data *ch,
 		    obj_from_obj(temp);
 		    obj_to_room(temp, targ->in_room);
 		}
+		else {
+		    print_log("Bad things happening with corpse contents in fido proc");
+		    i->contains.pop_back();
+		}
 	    }
 
 	    extract_obj(i);
 
-	    return(TRUE);
+	    return TRUE;
 	}
     END;
 
-    return(FALSE);
+    return FALSE;
 }
 
 int janitor(char_data* targ, char_data *ch,

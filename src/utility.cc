@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2001/12/13 08:56:47 $						  *
-*  $Revision: 1.164.2.1 $							  *
+*  $Date: 2001/12/26 09:55:06 $						  *
+*  $Revision: 1.164.2.2 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1969,6 +1969,10 @@ void StuffToRoom(char_data* ch, int in_room)
 	    obj_from_char(obj);
 	    obj_to_room(obj, in_room);
 	}
+        else {
+            print_log("Bad stuff happening in StuffToRoom with character inventory");
+            ch->carrying.pop_back();
+        }
     }
 }
 

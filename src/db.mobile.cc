@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/13 08:56:47 $
-*  $Revision: 1.80.2.1 $
+*  $Date: 2001/12/26 09:55:03 $
+*  $Revision: 1.80.2.2 $
  */
 
 #include "config.h"
@@ -1057,6 +1057,10 @@ char_data::~char_data(void)
     while(!carrying.empty())
         if ((obj=FindObject(carrying.back())))
 	    extract_obj(obj);
+	else {
+	    print_log("Bad things happening with mobile inventory in char_data::~char_data");
+	    carrying.pop_back();
+	}
 
     for(i = 1 ; i < MAX_WEAR ; ++i)
 	if((obj = FindObject(equipment[i])) != 0)

@@ -4,8 +4,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.28 $
+*  $Date: 2001/12/26 09:55:04 $
+*  $Revision: 1.28.2.1 $
 */
 
 #include "config.h"
@@ -43,6 +43,10 @@ void SwitchStuff( char_data *giver, char_data *taker)
 	if (obj) {
 	    obj_from_char(obj);
 	    obj_to_char(obj, taker);
+	}
+	else {
+	    print_log("Bad stuff happening with mob inventories in SwitchStuff");
+	    giver->carrying.pop_back();
 	}
     }
   

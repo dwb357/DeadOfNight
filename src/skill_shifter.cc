@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/25 14:03:42 $
-*  $Revision: 1.62.2.1 $
+*  $Date: 2001/12/26 09:55:05 $
+*  $Revision: 1.62.2.2 $
 */
 #include "config.h"
 
@@ -242,6 +242,10 @@ void do_melt(COMMAND_ARGS)
           obj_from_char(obj);
           obj_to_room(obj, ch->in_room);
           dropped_stuff = TRUE;
+      }
+      else {
+          print_log("Bad stuff happening with mob inventory in do_melt");
+          mob->carrying.pop_back();
       }
   }
 

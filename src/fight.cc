@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/25 14:03:42 $
-*  $Revision: 1.254.2.2 $
+*  $Date: 2001/12/26 09:55:03 $
+*  $Revision: 1.254.2.3 $
 */
 
 #include "config.h"
@@ -1000,6 +1000,10 @@ void make_corpse(char_data *ch)
 	if (o) {
 	    obj_from_char(o);
 	    obj_to_obj(o, corpse);
+	}
+	else {
+	    print_log("Bad stuff happening with character inventory in make_corpse");
+	    ch->carrying.pop_back();
 	}
     }
   

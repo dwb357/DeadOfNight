@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/13 08:56:47 $
-*  $Revision: 1.152.2.1 $
+*  $Date: 2001/12/26 09:55:04 $
+*  $Revision: 1.152.2.2 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1327,6 +1327,10 @@ void spell_resurrection(byte level, char_data *ch, int type,
 		    obj_from_obj(obj_object);
 		    obj_to_char(obj_object, victim);
 		}
+		else {
+		    print_log("Bad stuff happening in spell_ressurrection with object contents");
+		    obj->contains.pop_back();
+		}
 	    }
 
 	    /*
@@ -2552,6 +2556,10 @@ void spell_animate_dead(byte level, char_data *ch, int type,
 	    obj_from_obj(obj_object);
 	    obj_to_char(obj_object, mob);
 	}
+	else {
+	    print_log("Bad things happening with object contents in spell_animate_dead");
+	    corpse->contains.pop_back();
+	}
     }
 
     /* get rid of corpse */
@@ -2634,6 +2642,10 @@ void spell_possession(byte level, char_data *ch, int type,
 	if (obj_object) {
 	    obj_from_obj(obj_object);
 	    obj_to_char(obj_object, mob);
+	}
+	else {
+	    print_log("Bad things happening in spell_possession with corpse contents");
+	    corpse->contains.pop_back();
 	}
     }
 

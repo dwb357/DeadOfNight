@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 15:17:21 $
-*  $Revision: 1.65 $
+*  $Date: 2001/12/26 09:55:06 $
+*  $Revision: 1.65.2.1 $
 */
 #include "config.h"
 
@@ -199,6 +199,10 @@ int dump(room_data* rp, char_data *ch,
 	        value += bound(1, (int) k->cost / 4, 1000);
 
 	    extract_obj(k);
+	}
+	else {
+	    print_log("Bad stuff happening with room contents in dump proc - message 2");
+	    rp->contents.pop_back();
 	}
     }
   

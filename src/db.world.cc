@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.60 $
+*  $Date: 2001/12/26 09:55:03 $
+*  $Revision: 1.60.2.1 $
  */
 
 #include "config.h"
@@ -112,6 +112,10 @@ void completely_cleanout_room(room_data *rp)
 	if (obj) {
 	    obj_from_room(obj);
 	    obj_to_room(obj, ROOM_NULL);	/* send item to the void */
+	}
+	else {
+	    print_log("Bad stuff happening in completely_clean_out_room with room contents");
+	    rp->contents.pop_back();
 	}
     }
     
@@ -1053,6 +1057,10 @@ void purge_rooms(void)
 	    while(!rp->contents.empty())
 	        if ((item=FindObject(rp->contents.back())))
 		    extract_obj(item);
+		else {
+		    print_log("Bad stuff happening with room contents in purge_rooms");
+		    rp->contents.pop_back();
+		}
 
 	    rp->kill();
 
@@ -1146,8 +1154,8 @@ room_data::~room_data(void)
     {
         char_data* temp=FindChar(lurkers.back());
 	lurkers.pop_back();
-	if (temp);
-	extract_char(temp);
+	if (temp)
+	    extract_char(temp);
     }
 
     /* free up memory */

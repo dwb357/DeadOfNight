@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:24 $
-*  $Revision: 1.56 $
+*  $Date: 2001/12/26 09:55:02 $
+*  $Revision: 1.56.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1237,11 +1237,15 @@ void do_empty(COMMAND_ARGS)
 
 	while(!container->contains.empty())
 	{
-	    obj_data*	item = FindObject(container->contains.front());
+	    obj_data*	item = FindObject(container->contains.back());
 	    if (item) {
 	        obj_from_obj(item);
 	        obj_to_room(item, ch->in_room);
 	    }
+            else {
+                print_log("Bad stuff happening with container contents in do_empty");
+                container->contains.pop_back();
+            }
 	}
     }
     else

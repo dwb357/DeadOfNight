@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/13 08:56:47 $
-*  $Revision: 1.39.2.1 $
+*  $Date: 2001/12/26 09:55:04 $
+*  $Revision: 1.39.2.2 $
  */
 
 #include "config.h"
@@ -502,6 +502,10 @@ public:
 	        obj_from_room(obj);
 	        obj_to_room(obj, rp->tele_targ);
 	    }
+            else {
+                print_log("Bad stuff happening with room contents in tele_event_t::process");
+                rp->contents.pop_back();
+	    }
 	}
     
 	while(!rp->people.empty())
@@ -518,8 +522,8 @@ public:
 		    do_death_trap(ch);
             }
             else {
-                print_log("Bad stuff happening with room contents in tele_event_t::process");
-                rp->contents.pop_back();
+                print_log("Bad stuff happening with room people in tele_event_t::process");
+                rp->people.pop_back();
             }
 	}
 
@@ -594,6 +598,11 @@ public:
 		    obj_from_room(obj);
 		    obj_to_room(obj, targ);
 		}
+                else {
+                    print_log("Bad stuff happening with room contents in river_event_t::process");
+                    rp->contents.pop_back();
+                }
+
 	    }
 
 	    snprintf(buf, sizeof(buf),  "You drift %s\n\r", dirs[rd]);
