@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/18 21:21:12 $
-*  $Revision: 1.143 $
+*  $Date: 1998/07/18 21:25:27 $
+*  $Revision: 1.144 $
 */
 
 #include "config.h"
@@ -1555,6 +1555,27 @@ int SetVictFighting(struct char_data *ch, struct char_data *v)
     return(TRUE);
 }
 
+bool can_parry(char_data* vict)
+{
+    obj_data*		shield;
+
+    if(GET_POS(vict) < POSITION_STANDING)
+	return false;
+
+    if(vict->parry > pulse)
+	return false;
+
+    if(!(shield = vict->equipment[WEAR_OFFHAND]))
+    {
+	if(!(shield = vict->equipment[WEAR_ONHAND]) ||
+	   !IS_SET(shield->extra_flags, ITEM_TWO_HANDED))
+	    return false;
+    }
+
+    return (ITEM_TYPE(shield) == ITEM_ARMOR ||
+	    ITEM_TYPE(shield) == ITEM_WEAPON);
+}
+
 int DamageTrivia(struct char_data *ch, struct char_data *v,
 		 int dam, int type, struct obj_data* wpn)
 {
@@ -1580,12 +1601,7 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
     if (IS_AFFECTED(ch, AFF_SNEAK)) 
 	affect_from_char(ch, SKILL_SNEAK);
 
-    if ((GET_POS(v) > POSITION_SLEEPING) &&
-	v->parry < pulse &&
-	v->equipment[WEAR_OFFHAND] && 
-	((ITEM_TYPE(v->equipment[WEAR_OFFHAND]) == ITEM_ARMOR) ||
-	 (ITEM_TYPE(v->equipment[WEAR_OFFHAND]) == ITEM_WEAPON)) &&
-	v->skills && v->skills[SKILL_PARRY].learned > 0)
+    if(can_parry(v))
     {
 	int		mod;
 	
