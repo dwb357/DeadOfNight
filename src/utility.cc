@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2001/04/16 09:01:44 $						  *
-*  $Revision: 1.146 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2001/04/18 22:28:24 $						  *
+*  $Revision: 1.147 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -3339,6 +3339,8 @@ bool IsPhysicalDamage(int type)
 	    type == SKILL_BASH ||
 	    type == SKILL_BACKSTAB ||
 	    type == SKILL_CIRCLE ||
-	    type == SKILL_KICK);
+	    type == SKILL_KICK ||
+	    type == SKILL_BIND
+	);
 }
 
