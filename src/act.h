@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/27 07:12:53 $
-*  $Revision: 1.22 $
+*  $Date: 1998/03/03 03:16:10 $
+*  $Revision: 1.23 $
 */
 
 int shifter_form_test(int position);
@@ -322,5 +322,8 @@ void roll_abilities(struct char_data *ch);
 void give_reimb_items(struct char_data* ch, int level);
 
 bool use_breath(struct char_data* ch, char* argument, int cmd);
+
+social_messg* find_action(int cmd);
+social_messg* find_action(const char* name);
 
 #endif

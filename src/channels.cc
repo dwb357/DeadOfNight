@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1998/03/22 00:03:23 $
-*  $Revision: 1.14 $
+*  $Author: dwbx $
+*  $Date: 1998/03/22 04:24:11 $
+*  $Revision: 1.15 $
 */
 
 #include "config.h"
@@ -19,9 +19,11 @@
 #include "multiclass.h"
 #include "utils.h"
 #include "CGuild.h"
+#include "act.h"
+#include "find.h"
 
-#include "function.h"
-#include "map.h"
+#include <function.h>
+#include <map.h>
 
 //
 // generic base channel, really handles almost everything except for
@@ -62,14 +64,17 @@ protected:
 
     // send a message to everybody on the channel
     virtual void	TellAll(char_data* sender, const char* mesg);
+    virtual void	EmoteAll(char_data* sender, const char* mesg);
+    virtual void	ActionAll(char_data* sender, const char* mesg);
 
     // toggle list everybody on the channel
     virtual void	Who(char_data* sender);
 
     // send a "tell/shout" style message to receiver on this channel
-    virtual void	Tell(char_data* sender, 
-			     char_data* receiver,
-			     const char* mesg);
+    virtual void	Tell(char_data* sen, char_data* rec, const char* mesg);
+    virtual void	Emote(char_data* s, char_data* v, const char* mesg);
+    virtual void	Action(char_data* s, char_data* v, 
+			       social_messg* action, char_data* target);
 
 protected:
     const char*		mName;
@@ -141,9 +146,13 @@ Channel::~Channel(void)
 //	<channel>		- toggles enabled state
 //	<channel> who		- lists who's listening
 //	<channel> <mesg>	- sends the message to everybody
+//	<channel> , <mesg>	- sends the message as an emote
+//	<channel> @<social>	- sends the social on the channel
 //
 void Channel::Use(char_data *ch, const char *argument, int cmd)
 {
+    room_data* rp;
+
     while(isspace(*argument))
 	argument++;
 
@@ -151,16 +160,22 @@ void Channel::Use(char_data *ch, const char *argument, int cmd)
 	Toggle(ch);
     else if(!strcmp(argument, "who"))
 	Who(ch);
-    else if(*argument)
+    else
     {
 	if(IS_SET(ch->flags, PLR_NOSHOUT))
 	{
 	    send_to_char("You've been noshouted, remember?", ch);
 	}
+	else if(!IS_IMMORTAL(ch) && 
+		(!(rp = real_roomp(ch->in_room)) ||
+		 IS_SET(rp->room_flags, SILENCE) ||
+		 IS_AFFECTED(ch, AFF_SILENCE)))
+	{
+	    send_to_char("You can't make a sound.\n\r", ch);
+	}
 	else if(!IS_GOD(ch) && (GET_MANA(ch) < mMana))
 	{
 	    send_to_char("You just aren't up to it now!\n\r", ch);
-	    return;
 	}
 	else
 	{
@@ -169,7 +184,12 @@ void Channel::Use(char_data *ch, const char *argument, int cmd)
 	    if(IS_SET(ch->channels, mFlag))
 		Toggle(ch);
 
-	    TellAll(ch, argument);
+	    if(*argument == ':')
+		EmoteAll(ch, argument + 1);
+	    else if(*argument == '@')
+		ActionAll(ch, argument + 1);
+	    else
+		TellAll(ch, argument);
 	}
     }
 }
@@ -230,30 +250,84 @@ void Channel::TellAll(char_data* ch, const char* mesg)
 {
     struct descriptor_data* i;
     char_data* vict = 0;
-    room_data* rp = 0;
     int	god_flag = IS_GOD(ch);
-  
-    if(!IS_IMMORTAL(ch) && 
-       (!(rp = real_roomp(ch->in_room)) ||
-	IS_SET(rp->room_flags, SILENCE) ||
-	IS_AFFECTED(ch, AFF_SILENCE)))
-    {
-	send_to_char("You can't make a sound.\n\r", ch);
-	return;
-    }
-
-    if (IS_SET(ch->flags, PLR_ECHO))
-	print_ch(ch, "You %s '%s'\n\r", mName, mesg);
 
     EACH_DESCRIPTOR(d_iter, i) 
 	{
 	    if (i->connected == CON_PLAYING &&
 		(vict = i->character) &&
-		(vict != ch) &&
 		!Blocking(vict) &&
 		Filter(ch, vict, mesg))
 	    {
 		Tell(ch, vict, mesg);
+	    }
+	}
+    END_ITER(d_iter);
+}
+
+//
+// send a message to everybody listening in on the channel
+//
+void Channel::EmoteAll(char_data* ch, const char* mesg)
+{
+    struct descriptor_data* i;
+    char_data* vict = 0;
+    int	god_flag = IS_GOD(ch);
+
+    EACH_DESCRIPTOR(d_iter, i) 
+	{
+	    if (i->connected == CON_PLAYING &&
+		(vict = i->character) &&
+		!Blocking(vict) &&
+		Filter(ch, vict, mesg))
+	    {
+		Emote(ch, vict, mesg);
+	    }
+	}
+    END_ITER(d_iter);
+}
+
+//
+// send a message to everybody listening in on the channel
+//
+void Channel::ActionAll(char_data* ch, const char* mesg)
+{
+    struct descriptor_data* i;
+    char_data* vict = 0;
+    int	god_flag = IS_GOD(ch);
+    char type = ' ';
+    char buf[MAX_INPUT_LENGTH];
+    social_messg* action = NULL;
+    char_data* targ = NULL;
+
+    // get the social and find it in the table
+    mesg = one_argument(mesg, buf);
+    if((action = find_action(buf)) == NULL)
+    {
+	send_to_char("No such action.\n\r", ch);
+	return;
+    }
+
+    if(action->char_found)
+    {
+	only_argument(mesg, buf);
+	if((targ = get_char_vis(ch, buf)) == NULL)
+	{
+	    print_ch(ch, "%s\n\r", action->not_found);
+	    return;
+	}
+    }
+    else
+	buf[0] = '\0';
+
+    EACH_DESCRIPTOR(d_iter, i) 
+	{
+	    if (i->connected == CON_PLAYING &&
+		(vict = i->character) &&
+		!Blocking(vict) &&
+		Filter(ch, vict, mesg))
+	    {
+		Action(ch, vict, action, targ);
 	    }
 	}
     END_ITER(d_iter);
@@ -292,16 +366,68 @@ bool Channel::Filter(char_data* ch, char_data* vict, const char* mesg) const
 //
 void Channel::Tell(char_data* ch, char_data* vict, const char* mesg)
 {
-    if(!CAN_SEE(vict, ch))
-	print_ch(vict, mMesgFormat, "Someone", "", mesg);
+    const char* name;
+    char poly[256] = "";
+    
+    if(ch == vict)
+	name = "You";
+    else if(!CAN_SEE(vict, ch))
+	name = "Someone";
     else if(!IS_IMMORTAL(vict) || !IS_SET(ch->mob_act, ACT_POLYSELF))
-	print_ch(vict, mMesgFormat, GET_NAME(ch), "", mesg);
+	name = GET_NAME(ch);
     else
     {
-	char poly_buf[256];
-	snprintf(poly_buf, sizeof(poly_buf), " (%s)", GET_REAL_NAME(ch));
-	print_ch(vict, mMesgFormat, GET_NAME(ch), poly_buf, mesg);
+	name = GET_NAME(ch);
+	snprintf(poly, sizeof(poly), " (%s)", GET_REAL_NAME(ch));
     }
+
+    print_ch(vict, mMesgFormat, mName, name, poly, mesg);
+}
+
+//
+// send the channel message to a single target player
+//
+void Channel::Emote(char_data* ch, char_data* vict, const char* mesg)
+{
+    const char* name;
+    char poly[256] = "";
+    
+    if(ch == vict)
+	name = "You";
+    else if(!CAN_SEE(vict, ch))
+	name = "Someone";
+    else if(!IS_IMMORTAL(vict) || !IS_SET(ch->mob_act, ACT_POLYSELF))
+	name = GET_NAME(ch);
+    else
+    {
+	name = GET_NAME(ch);
+	snprintf(poly, sizeof(poly), " (%s)", GET_REAL_NAME(ch));
+    }
+
+    print_ch(vict, "[%s] %s%s %s\n\r", mName, name, poly, mesg + 1);
+}
+
+//
+// send an action (social) to a single player
+//
+void Channel::Action(char_data* ch, char_data* vict,
+		     social_messg* action, char_data* target)
+{
+    const char* format;
+    char buf[MAX_STRING_LENGTH];
+
+    if(!target)
+	format = (ch == vict) ? action->char_no_arg : action->others_no_arg;
+    else if(target == ch)
+	format = (ch == vict) ? action->char_auto : action->others_auto;
+    else if(target == vict)
+	format = action->vict_found;
+    else
+	format = (ch == vict) ? action->char_found : action->others_found;
+
+    expand_act(vict, format, buf, ch, NULL, target);
+	
+    print_ch(vict, "[%s] %s\n\r", mName, buf);
 }
 
 //

@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/01/05 01:15:18 $
-*  $Revision: 1.3 $
+*  $Date: 1996/11/30 06:02:14 $
+*  $Revision: 1.4 $
  */
 
 #include "config.h"
@@ -143,7 +143,7 @@ void AddParseEntry(parse_table* tableP,
     while(1);
 }
 
-void* FindParseEntry(parse_table* table, char* key, int exact)
+void* FindParseEntry(parse_table* table, const char* key, int exact)
 {
     int			matched = 0;
     int			hash;

@@ -5,9 +5,9 @@
 *  file: comm.h , Communication module.                   Part of DIKUMUD *
 *  Usage: Prototypes for the common functions in comm.c                   *
 *
-*  $Author: egreen $
-*  $Date: 1996/07/20 00:41:46 $
-*  $Revision: 1.3 $
+*  $Author: dwb $
+*  $Date: 1998/02/24 00:08:49 $
+*  $Revision: 1.4 $
 ************************************************************************* */
 
 void send_to_all(const char *messg);
@@ -27,6 +27,8 @@ void perform_complex(struct char_data *ch1, struct char_data *ch2,
 
 void act(const char *str, int hide_invisible, struct char_data *ch,
 	 struct obj_data *obj, void *vict_obj, int type);
+void expand_act(struct char_data* to, const char* str, char* buf,
+		struct char_data* ch, struct obj_data* obj, void* vict_obj);
 
 void sub_write(char *arg, char_data *ch, byte find_invis, byte targets);
 

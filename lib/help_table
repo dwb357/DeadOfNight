@@ -2881,6 +2881,11 @@ set name with no arguments will display what your current short name.
 See also: SET
 #
 "CHANNELS" "THINK" "LOG" "SHOUT" "AUCTION" "RUMOR" "CLAN" "OOC"
+Usage:  <channel>                   toggle whether you here the channel
+        <channel> [message]         channel the message
+        <channel> who               who's on the channel
+        <channel> :[message]        channel an emote
+        <channel> @<social> [targ]  channel a social
 
   Most mass communications are now done by way of channels.  What this
 means to you the player is that you have more say in what communications
@@ -2897,20 +2902,7 @@ channels, more may be coming later:
              is where to do it.
    clan      Private to your clan if you're in one.
 
-- To toggle whether or not you hear a channel just type the name of
-the channel.
-
-- To use the channel type the name of the channel followed by your
-message.
-
-- To get a list of all channels and whether or not your listening to each
-of them, type "channels"
-
-- To find out who's listening to a give channel, type the channel name
-followed by who, for ex, "auction who"
-
-- To disable or enable all mortal channels at the same time, you can
-use the "deafen" command.
+See also: DEAFEN
 #
 "BURNING HANDS"
 Type:   mage

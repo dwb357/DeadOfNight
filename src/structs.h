@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/02/16 00:05:56 $
-*  $Revision: 1.60 $
+*  $Date: 1998/03/03 03:16:21 $
+*  $Revision: 1.61 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -619,5 +619,30 @@ struct breaths {
     breath_func	func;
     int mana_cost;
 };
+
+struct social_messg
+{
+    int act_nr;
+    int hide;
+    int min_victim_position;	/* Position of victim */
+
+    /* No argument was supplied */
+    char *char_no_arg;
+    char *others_no_arg;
+
+    /* An argument was there, and a victim was found */
+    char *char_found;		/* if NULL, read no further, ignore args */
+    char *others_found;
+    char *vict_found;
+
+    /* An argument was there, but no victim was found */
+    char *not_found;
+
+    /* The victim turned out to be the character */
+    char *char_auto;
+    char *others_auto;
+};
+
+
 
 #endif

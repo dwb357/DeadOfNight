@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/09/24 04:48:59 $
-*  $Revision: 1.5 $
+*  $Date: 1996/11/30 06:02:02 $
+*  $Revision: 1.6 $
 ************************************************************************* */
 
 #include "config.h"
@@ -25,31 +25,9 @@
 #include "util_str.h"
 #include "util_mem.h"
 #include "utils.h"
+#include "cmdtab.h"
 
-struct social_messg
-{
-    int act_nr;
-    int hide;
-    int min_victim_position;	/* Position of victim */
-
-    /* No argument was supplied */
-    char *char_no_arg;
-    char *others_no_arg;
-
-    /* An argument was there, and a victim was found */
-    char *char_found;		/* if NULL, read no further, ignore args */
-    char *others_found;
-    char *vict_found;
-
-    /* An argument was there, but no victim was found */
-    char *not_found;
-
-    /* The victim turned out to be the character */
-    char *char_auto;
-    char *others_auto;
-} *soc_mess_list = 0;
-
-
+social_messg *soc_mess_list = 0;
 
 struct pose_type
 {
@@ -163,91 +141,90 @@ void boot_social_messages(void)
     fclose(fl);
 }
 
-
-
-
-int find_action(int cmd)
+social_messg* find_action(int cmd)
 {
-	int bot, top, mid;
+    int bot, top, mid;
 
-	bot = 0;
-	top = list_top;
+    bot = 0;
+    top = list_top;
 
-	if (top < 0)
-		return(-1);
+    if (top < 0)
+	return NULL;
 
-	for(;;)
-	{
-		mid = (bot + top) / 2;
+    for(;;)
+    {
+	mid = (bot + top) / 2;
 
-		if (soc_mess_list[mid].act_nr == cmd)
-			return(mid);
-		if (bot >= top)
-			return(-1);
+	if (soc_mess_list[mid].act_nr == cmd)
+	    return soc_mess_list + mid;
+	if (bot >= top)
+	    return NULL;
 
-		if (soc_mess_list[mid].act_nr > cmd)
-			top = --mid;
-		else
-			bot = ++mid;
-	}
+	if (soc_mess_list[mid].act_nr > cmd)
+	    top = --mid;
+	else
+	    bot = ++mid;
+    }
 }
 
-
-
+social_messg* find_action(const char* name)
+{
+    command_info*	cmd = lookup_command(name, false);
+    
+    return cmd ? find_action(cmd->index) : 0;
+}
 
 
 void do_action(struct char_data *ch, char *argument, int cmd)
 {
-	int act_nr;
-	char buf[MAX_INPUT_LENGTH];
-	struct social_messg *action;
-	struct char_data *vict;
+    int act_nr;
+    char buf[MAX_INPUT_LENGTH];
+    struct social_messg *action;
+    struct char_data *vict;
 
-	if ((act_nr = find_action(cmd)) < 0)
-	{
-		send_to_char("That action is not supported.\n\r", ch);
-		return;
+    if ((action = find_action(cmd)) == NULL)
+    {
+	send_to_char("That action is not supported.\n\r", ch);
+	return;
+    }
+
+    if (action->char_found)
+	only_argument(argument, buf);
+    else
+	*buf = '\0';
+
+    if (!*buf)
+    {
+	send_to_char(action->char_no_arg, ch);
+	send_to_char("\n\r", ch);
+	act(action->others_no_arg, action->hide, ch, 0, 0, TO_ROOM);
+	return;
+    }
+
+    if (!(vict = get_char_room_vis(ch, buf)) ||
+	(!IS_NPC(vict) && (GET_INVIS_LEV(vict) > GET_TRUST(ch))))
+    {
+	send_to_char(action->not_found, ch);
+	send_to_char("\n\r", ch);
+    }
+    else if (vict == ch)
+    {
+	send_to_char(action->char_auto, ch);
+	send_to_char("\n\r", ch);
+	act(action->others_auto, action->hide, ch, 0, 0, TO_ROOM);
+    }
+    else
+    {
+	if (GET_POS(vict) < action->min_victim_position) {
+	    act("$N is not in a proper position for that.",FALSE,ch,0,vict,TO_CHAR);
+	} else {
+	    act(action->char_found, 0, ch, 0, vict, TO_CHAR);
+
+	    act(action->others_found, action->hide, ch, 0, vict, TO_NOTVICT);
+
+	    act(action->vict_found, action->hide, ch, 0, vict, TO_VICT);
 	}
-
-	action = &soc_mess_list[act_nr];
-
-	if (action->char_found)
-		only_argument(argument, buf);
-	else
-		*buf = '\0';
-
-	if (!*buf)
-	{
-		send_to_char(action->char_no_arg, ch);
-		send_to_char("\n\r", ch);
-		act(action->others_no_arg, action->hide, ch, 0, 0, TO_ROOM);
-		return;
-	}
-
-	if (!(vict = get_char_room_vis(ch, buf)) ||
-           (!IS_NPC(vict) && (GET_INVIS_LEV(vict) > GET_TRUST(ch))))
-	{
-		send_to_char(action->not_found, ch);
-		send_to_char("\n\r", ch);
-	}
-	else if (vict == ch)
-	{
-		send_to_char(action->char_auto, ch);
-		send_to_char("\n\r", ch);
-		act(action->others_auto, action->hide, ch, 0, 0, TO_ROOM);
-	}
-	else
-	{
-		if (GET_POS(vict) < action->min_victim_position) {
-			act("$N is not in a proper position for that.",FALSE,ch,0,vict,TO_CHAR);
-		} else {
-			act(action->char_found, 0, ch, 0, vict, TO_CHAR);
-
-			act(action->others_found, action->hide, ch, 0, vict, TO_NOTVICT);
-
-			act(action->vict_found, action->hide, ch, 0, vict, TO_VICT);
-		}
-	}
+    }
 }
 
 

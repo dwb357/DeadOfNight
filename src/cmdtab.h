@@ -2,9 +2,9 @@
 #define CMDTAB_H
 
 /*
-*  $Author: dwb $
-*  $Date: 1996/05/22 05:01:46 $
-*  $Revision: 1.7 $
+*  $Author: egreen $
+*  $Date: 1996/07/14 02:15:04 $
+*  $Revision: 1.8 $
 */
 
 struct command_info
@@ -46,7 +46,7 @@ extern struct command_info cmd_list[];
 
 void assign_command_pointers(void);
 void kill_command_pointers(void);
-struct command_info* lookup_command(char* command, int exact);
+struct command_info* lookup_command(const char* command, int exact);
 int command_hash(char data);
 
 #endif

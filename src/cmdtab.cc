@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/27 07:13:01 $
-*  $Revision: 1.54 $
+*  $Date: 1998/03/03 03:16:14 $
+*  $Revision: 1.55 $
  */
 
 #include "config.h"
@@ -41,7 +41,7 @@ void assign_command_pointers(void)
     AddParseEntry(parse_commands, ptr->name, (void*) ptr);
 }
 
-struct command_info* lookup_command(char* command, int exact)
+struct command_info* lookup_command(const char* command, int exact)
 {
   return (struct command_info*) FindParseEntry(parse_commands, command, exact);
 }
