@@ -25,9 +25,14 @@
 <!ATTLIST	level
 	class		CDATA	"ANY"
 >
+
+<!ELEMENT	syntax		(#PCDATA)>
+<!ATTLIST	level
+	mintrust	CDATA	"0"
+>
+
 <!ELEMENT	seealso		(#PCDATA)>
 <!ELEMENT	keyword		(#PCDATA)>
-<!ELEMENT	syntax		(#PCDATA)>
 <!ELEMENT	mana		(#PCDATA)>
 <!ELEMENT	move		(#PCDATA)>
 <!ELEMENT	race		(#PCDATA)>
