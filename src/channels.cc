@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/06/23 02:41:42 $
-*  $Revision: 1.47 $
+*  $Date: 2002/06/23 02:54:32 $
+*  $Revision: 1.48 $
 */
 
 #include "system.h"
@@ -744,7 +744,7 @@ public:
     //
     void Tell(char_data* ch, char_data* vict, const char* mesg) {
         if (vict->guild<0)
-            print_ch(vict, "#%d",ch->guild);
+            print_ch(vict, "#%d-",ch->guild);
         Channel::Tell(ch, vict, mesg);
     }
 
@@ -753,7 +753,7 @@ public:
     //
     void Emote(char_data* ch, char_data* vict, char* tokens[], game_data* otokens[], char type[]) {
         if (vict->guild<0)
-            print_ch(vict, "#%d",ch->guild);
+            print_ch(vict, "#%d-",ch->guild);
         Channel::Emote(ch, vict, tokens, otokens, type);
     }
 
@@ -763,7 +763,7 @@ public:
     void Action(char_data* ch, char_data* vict,
                 social_messg* action, char_data* target) {
         if (vict->guild<0)
-            print_ch(vict, "#%d",ch->guild);
+            print_ch(vict, "#%d-",ch->guild);
         Channel::Action(ch, vict, action, target);
     }
 
