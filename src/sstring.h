@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/10 03:20:38 $
-*  $Revision: 1.8.4.1 $
+*  $Date: 1999/12/10 03:27:45 $
+*  $Revision: 1.9 $
  */
 
 #ifndef __sstring_h
@@ -60,6 +60,8 @@ public:
     const char*	data(void) const;
 
     operator const char*(void) const	{ return data(); }
+
+    static void	stats(FILE* fp);
 
 private:
     sstring_ref* mData;
