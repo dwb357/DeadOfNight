@@ -1239,7 +1239,13 @@ void check_idling(char_data *ch) {
     if(!IS_PC(ch))
         return;
 
-    if(++ch->timer > 27) {
+    ++ch->timer;
+
+    if(GET_TRUST(ch) >= TRUST_DEMIGOD)
+	return;
+
+    if(ch->timer > 27)
+    {
         obj_cost cost;
 
         if(ch->in_room == ROOM_STORAGE)
@@ -1269,13 +1275,22 @@ void check_idling(char_data *ch) {
             if(d)
                 close_socket(d);
         }
-    } else if(ch->timer > 7 &&
-              ch->in_room != ROOM_VOID &&
-              ch->in_room != ROOM_STORAGE &&
-              ch->in_room != ROOM_COMBAT_STORAGE) {
-        if(ch->in_room == ROOM_WOMB && !ch->desc)
-            extract_char(ch);
-        else {
+    }
+    else if(ch->timer > 7)
+    {
+	switch(ch->in_room)
+	{
+	case ROOM_VOID:
+	case ROOM_STORAGE:
+	case ROOM_COMBAT_STORAGE:
+	    break;
+	    
+	case ROOM_WOMB:
+	    if(!ch->desc)
+		extract_char(ch);
+	    break;
+
+	default:
             ch->was_in_room = ch->in_room;
             stop_fighting(ch);
             act("$n disappears into the void.", true, ch, 0, 0, TO_ROOM);
@@ -1283,6 +1298,7 @@ void check_idling(char_data *ch) {
                          ch);
             char_from_room(ch);
             char_to_room(ch, ROOM_VOID);	/* Into room number 1 */
+	    break;
         }
     }
 }
