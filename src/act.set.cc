@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/12/12 13:30:40 $
-*  $Revision: 1.73 $
+*  $Date: 2003/01/28 09:48:07 $
+*  $Revision: 1.74 $
 */
 
 #include "system.h"
@@ -63,7 +63,7 @@ typedef  union
     sstring_t   char_data::*mSStr;
     char_ability_data   char_data::*mAbil;
     FLAGS	char_data::*mFlags;
-    word*       char_data::*mWordArray;
+    word       (char_data::*mWordArray)[];
 }charVar;
 
 
@@ -350,7 +350,7 @@ static void set_variable(char_data* ch,
 
     case vtWordArray: {
 	word	val = atoi(arg);
-	word**	ptr = &(vict->*var->offset.mWordArray);
+	word	(*ptr)[0] = &(vict->*var->offset.mWordArray);
 
 	if((var->max && val > var->max) ||
 	   (var->min && val < var->min)) {
@@ -367,7 +367,7 @@ static void set_variable(char_data* ch,
 	}
 
         for (int i=0;i<var->extra;i++)
-	    (*((word(*)[var->extra]) ptr))[i] = val;
+	    (*ptr)[i] = val;
     }
         break;
 
@@ -504,12 +504,12 @@ static int show_variable(char_data* ch,
         break;
 
     case vtWordArray: {
-            word**	ptr = &(vict->*var->offset.mWordArray);
+            word	(*ptr)[0] = &(vict->*var->offset.mWordArray);
             char temp[MAX_STRING_LENGTH];
             *temp='\0';
-            snprintf(temp, sizeof(temp), "%d",(*((word(*)[var->extra]) ptr))[0]);
+            snprintf(temp, sizeof(temp), "%d",(*ptr)[0]);
             for (int i=1;i<var->extra;i++)
-                snprintf(temp, sizeof(temp),"%s %d", temp, (*((word(*)[var->extra]) ptr))[i]);
+                snprintf(temp, sizeof(temp),"%s %d", temp, (*ptr)[i]);
             len = print_ch(ch, "%-12.12s %s", (const char*) var->name, temp);
         }
         break;
