@@ -4,8 +4,8 @@ otho high cleric guildmaster~
 Otho the cleric~
 Otho, the cleric guildmaster, stands here preaching the word.
 ~
-You have no doubt that this guildmaster is truly close to your god. Otho
-has a peaceful loving look, and is surrounded by a white aura.
+You have no doubt that this guildmaster is truly close to his god.  Otho
+has a peaceful, loving look, and is surrounded by a white aura.
 ~
 3 0 0 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -45,7 +45,7 @@ grand knight paladin~
 the grand knight of paladins~
 The grand knight is standing here, waiting for someone to help.
 ~
-The knight is standing here, smiling at you. He is dressed all in white,
+The knight is standing here, smiling at you.  He is dressed all in white,
 blue and silver.  He looks VERY strong, as he stands here, ready to help
 the innocent.
 ~
@@ -181,69 +181,74 @@ L
 20
 #ROOMS
 #3850
-Outside Redferne's residence~
-  A huge cloud forms the plateau on which you are now standing.  The
-  wind here is absolutely quiet and the sun is shining warmly upon
-you. From under the cloud you can hear the faint sounds of Midgaard.
-Right before you to the north lies the grand Mansion of Naris, the
-residence of the Greater God Redferne. 
+Outside Redferne's Residence~
+  A huge cloud forms the plateau on which you are now standing.  The wind
+here is absolutely quiet and the sun is shining warmly upon you.  From
+under the cloud you can hear the faint sounds of Pangaea.  Right before
+you to the north lies the grand mansion of Naris, the residence of the
+greater god Redferne. 
 ~
 48 588 0
 D0
+
 ~
 gate door~
 37 3858 3851
 D5
-A Huge Chain that anchors the Mansion of Naris to the ground.
+A huge chain anchors the mansion of Naris to the ground.
 ~
 ~
 0 -1 3868
 S
 #3851
-The Southern end of the hall~
-  You are standing in a vast hall that is dimly lit, but where from
-the light comes, is a mystery.  The walls seem to radiate warmth and
-give the pleasant feeling of being welcome here.  A large portrait is
-hanging on one of the walls.  A large wooden staircase leads up into
-the tower. To the east there is a high passage away from the hall.
-This ends shortly after by a tall oak door.  The enormous hall extends
-further north from here.  To the south you can see a huge, and VERY
-heavy- looking iron-wrought door.  It looks like this is the only
-exit from this magnificent old house.  To the west you can see a
-large ashen door. 
+The Southern End of the Hall~
+  You are standing in a vast hall that is dimly lit, but from where the
+light comes is a mystery.  The walls seem to radiate warmth and give the
+pleasant feeling of being welcome here.  A large portrait is hanging on
+one of the walls.  A large wooden staircase leads up into the tower.  To
+the east there is a high passage away from the hall.  This ends shortly
+after, by a tall oak door.  The enormous hall extends further north from
+here.  To the south you can see a huge, and VERY heavy-looking wrought
+iron door.  It looks like this is the only exit from this magnificent old
+house.  To the west you can see a large ashen door. 
 ~
 48 588 0
 D0
+
 ~
 ~
 0 -1 3854
 D1
+
 ~
 ~
 0 -1 3860
 D2
+
 ~
 ~
 4 -1 3850
 D3
+
 ~
 ~
 0 -1 3852
 D4
+
 ~
 ~
 0 -1 3859
 S
 #3852
 Redferne's Library~
-  This is truly a magnificent place!  Books and scrolls lie together
-on every shelf.  A large globe, with the map of the Mud-world upon it,
-stands in the dimly lit north-western corner of the room.  Two large
-and comfortable looking leather arm-chairs adorn the center of the
-library together with a huge oak desk.  Dim light radiates from an
-enormous crystal chandelier hanging down from the ceiling approximately
-10 feet off the floor.  To the east there is a great old ashen door.
-A large glass window is set in the west wall. 
+  This is truly a magnificent place!  Books and scrolls lie together on
+every shelf.  A large globe, with the map of the world upon it, stands in
+the dimly lit northwestern corner of the room.  Two large and comfortable
+looking leather armchairs adorn the center of the library together with a
+huge oak desk.  Dim light radiates from an enormous crystal chandelier
+hanging down from the ceiling approximately ten feet off the floor.  To
+the east there is a great old ashen door.  A large glass window is set in
+the west wall. 
 ~
 48 588 0
 D1
@@ -252,11 +257,11 @@ D1
 0 -1 3851
 S
 #3853
-The Artifact room of Naris~
-  This is gloomy and dark room with only a faint light radiating from
-the walls.  A bunch of funny-looking items fill the center of the room.
-There are no furniture here what-so-ever.  The only way out seems to
-be west, through the low steel door. 
+The Artifact Room of Naris~
+  This is a gloomy and dark room, with only a faint light radiating from
+the walls.  A bunch of funny-looking items fill the center of the room. 
+There is no furniture here whatsoever.  The only way out seems to be
+west, through the low steel door. 
 ~
 48 588 0
 D3
@@ -265,16 +270,17 @@ D3
 0 -1 3860
 S
 #3854
-The Northern end of the hall~
-  You are standing in the northern end of the huge hall.  This part
-is under the grand wooden staircase so the light seems a little less
-bright here, but this doesn't bother your sight at all.  To the north
-lies the kitchen.  To the south lies the Southern end of the hall.
-To the east there is a huge metal door.  To the west there is a large
-aspen wood door. 
+The Northern End of the Hall~
+  You are standing in the northern end of the huge hall.  This part is
+under the grand wooden staircase, so the light seems a little less bright
+here, but this doesn't bother your sight at all.  To the north lies the
+kitchen.  To the south lies the southern end of the hall.  To the east
+there is a huge metal door.  To the west there is a large aspen wood
+door. 
 ~
 48 588 0
 D0
+
 ~
 ~
 0 -1 3856
@@ -292,12 +298,12 @@ D3
 0 -1 3855
 S
 #3855
-The Sitting room of Naris~
-  You are standing in the middle of a really comfortable place.
-The walls are decorated with paintings of smiling Kings and Queens.
-The most attractive picture is one of a Prince in shiny armour.
-By one of the walls there is an old arm-chair.  The only exit is
-through the aspen wood door to the east. 
+The Sitting Room of Naris~
+  You are standing in the middle of a really comfortable place.  The
+walls are decorated with paintings of smiling kings and queens.  The most
+attractive picture is one of a prince in shiny armor.  By one of the
+walls there is an old arm-chair.  The only exit is through the aspen wood
+door to the east. 
 ~
 48 588 0
 D1
@@ -307,10 +313,10 @@ D1
 S
 #3856
 The Kitchen of Naris~
-  This must be the place of food and drink.  You can hear the faint
-noise of rats feasting on meat and bread from somewhere indeterminable.
-The sound makes you feel the agony of HUNGER.  The only visible exit
-is south to the Northern end of the hall. 
+  This must be the place of food and drink.  You can hear the faint noise
+of rats feasting on meat and bread from somewhere indeterminable.  The
+sound makes you feel the agony of hunger.  The only visible exit is south
+to the northern end of the hall. 
 ~
 48 588 0
 D0
@@ -328,8 +334,8 @@ D2
 S
 #3857
 The Larder~
-  You can see food all over.  Among the heaps of food you notice HUGE
-rats skittering around, nibbling pieces off the heaps here and there. 
+  You can see food all over.  Among the heaps of food you notice huge
+rats skittering around, nibbling pieces here and there. 
 ~
 48 588 0
 D2
@@ -348,14 +354,15 @@ D3
 0 -1 3856
 S
 #3859
-On the stairs~
-  You can see up and down the stairway.  It seems to take forever,
-either going up OR down.  It's just a seemingly insurmountable climb,
-either way.  Up is the bedroom of Redferne, and Down leads to the
-Southern end of the hall. 
+On the Stairs~
+  You can see up and down the stairway.  It seems to take forever, either
+going up or down.  It's just a seemingly insurmountable climb, either
+way.  Up is the bedroom of Redferne, and down leads to the southern end
+of the hall. 
 ~
 48 588 0
 D4
+
 ~
 ~
 0 -1 3861
@@ -365,9 +372,9 @@ D5
 0 -1 3851
 S
 #3860
-The Treasure room~
-  This place is gloomy.  A HUGE safe is cemented into the west
-wall. The only visible exit is west, through the oak door. 
+The Treasure Room~
+  This place is gloomy.  A HUGE safe is cemented into the west wall.  The
+only visible exit is west, through the oak door. 
 ~
 48 588 0
 D1
@@ -382,11 +389,11 @@ S
 #3861
 Redferne's Bedroom~
   This is a snugly set bedroom with all the necessities for a romantic
-evening.  A large fireplace adorns the east wall, and sizzling away
-is the wood that is ablaze within.  The bed is enormous, covering at
-least HALF of this great room.  This stretches at least 140 square
-feet, so can you imagine the BED?  A large staircase leads down to
-the hall.  A couple of doors open up to a broad balcony to the south. 
+evening.  A large fireplace adorns the east wall, and sizzling away is
+the wood that is ablaze within.  The bed is enormous, covering at least
+half of this great room.  This stretches at least 140 square feet, so can
+you imagine the BED?  A large staircase leads down to the hall.  A couple
+of doors open up to a broad balcony to the south. 
 ~
 48 588 0
 D2
@@ -400,10 +407,10 @@ D5
 S
 #3862
 The Balcony of Redferne's Residence~
-  You see a splendid view of most of this world.  The valleys stretch as
-far as the eye can see to the south from here.  Down below you can see
+  You see a splendid view of most of the continent.  The valleys stretch
+as far as the eye can see to the south from here.  Down below you can see
 the entrance of this magnificent building.  To the north are the doors to
-Redferne's Bedroom. 
+Redferne's bedroom. 
 ~
 48 588 0
 D0
@@ -417,10 +424,9 @@ D4
 S
 #3863
 The Monster Pen~
-  This looks like the cage in which a large carnivore is being
-kept. Judging by the state the walls are in, this could very well
-be a large AGGRESSIVE animal.  This makes you pretty insecure, this
-stating your feeling about the place, quite mildly. 
+  This looks like the cage in which a large carnivore is being kept. 
+Judging by the state the walls are in, this could very well be a large,
+aggressive animal.
 ~
 48 588 0
 D3
@@ -437,36 +443,37 @@ directions you should take from here.
 ~
 48 588 5
 D4
+
 ~
 ~
 0 -1 3865
 D5
+
 ~
 ~
 0 -1 3740
 S
 #3865
-The Chain where it's too windy~
-  Hanging on to the chain you figure out that there's no way of leaving
-down from here.  The wind pulls you from left to right and back.
-This seems like a totally impossible task.  The ascend is the only
-way ahead for you.  Otherwise you would risk death by falling to the
+The Chain Where It's Too Windy~
+  Hanging on to the chain, the wind pulls you from left to right;
+climbing down seems like a totally impossible task.  The ascent is the
+only way ahead for you - otherwise you would risk death by falling to the
 hard ground below.  DO NOT DESCEND NOW OR YOU'LL SURELY DIE!!!! 
 ~
 48 588 5
 D4
-That way seems to be the only way away from here.
+Up seems to be the only way away from here.
 ~
 ~
 0 -1 3866
 S
 #3866
 On the Great Chain of Naris~
-  You are approximately on the middle of the treacherous Chain.
-One false step and death will come and collect you quickly.  The chain
-leads upwards and down.  No way are you going to descend now...
-You've only just begun your climb.  Besides it could cost you your
-life.  Look down and you'll see why. 
+  You are approximately on the middle of the treacherous chain.  One
+false step and death will come and collect you quickly.  The chain leads
+upwards and down.  No way are you going to descend now...  you've only
+just begun your climb.  Besides it could cost you your life - look down
+and you'll see why.
 ~
 48 588 5
 D4
@@ -475,46 +482,46 @@ There seems to be only one way from here and that's up.
 ~
 0 -1 3868
 D5
-The chain down there is swinging wildly back and forth. Going down
-there will be pretty risky!
+The chain is swinging wildly back and forth.  Going down there will be
+pretty risky!
 ~
 ~
 0 -1 3865
 S
 #3867
 The Chain~
-  As you descend, the chain seems to absorb all weather around it,
-making it swing less and less in the very powerful wind tearing at
-it. The Chain seems to chuckle quietly, and as you descend further
-you hear a soft whisper originating from within the Chain *ITSELF*.
-It says, "Some other time, stranger.  Your company is always hmmm
-... interesting.  God Speed.  " The chain extends further down through
-the now spreading clouds. 
+  As you descend, the chain seems to absorb all weather around it, making
+it swing less and less in the powerful wind tearing at it.  The chain
+seems to chuckle quietly, and as you descend further you hear a soft
+whisper originating from within the chain *ITSELF*.  It says, "Some other
+time, stranger.  Your company is always hmmm... interesting.  Godspeed." 
+The chain extends further down through the now spreading clouds.
 ~
 48 588 5
 D5
+
 ~
 ~
 0 -1 3864
 S
 #3868
 The Mighty Chain of Naris~
-  This place truly a splendid view of the WHOLE COUNTRY SIDE!!!
-A magnificent light shines upon you and the way up through the clouds
-is opened.  Up there you can now see the Mansion of Naris, Residence
-of the Greater God Redferne.  The chain beneath you seems to evaporate
-in the mustering clouds that surround you by now. 
+  This place truly a splendid view of the whole countryside!  A
+magnificent light shines upon you and the way up through the clouds is
+opened.  Up there you can now see the mansion of Naris, residence of the
+greater god Redferne.  The chain beneath you seems to evaporate in the
+mustering clouds that surround you by now. 
 ~
 48 588 5
 D4
-You see the sunny top of the clouds. Beyond these, the Mansion
-towers before your eyes. Beautiful!!
+You see the sunny top of the clouds.  Beyond these, the mansion
+towers before your eyes.  Beautiful!!
 ~
 ~
 0 -1 3850
 D5
-You see nothing but thick clouds. They've closed
-completely around the Chain.
+You see nothing but thick clouds.  They've closed completely around the
+chain.
 ~
 ~
 0 -1 3867
@@ -522,25 +529,30 @@ S
 #3869
 !!!!!!!  UH O !!!!!!!!~
   WOW!!!  Its dark.  You know the high level cleric guildmaster is around
-here somewhere, but where?  This room looks simple enough... WAIT... what
-was that...
-  ...  CLICK CLICK ...  WHOOSH!!! 
+here somewhere, but where?  This room looks simple enough... 
+
+WAIT... 
+
+what was that??
+
+... CLICK CLICK ... WHOOSH!!! 
 ~
 48 589 -1 6 3850 1 0
 D0
+
 ~
 ~
 0 -1 3870
 D5
+
 ~
 ~
 0 -1 3862
 S
 #3870
 Challenge!!!~
-  The walls seems to encase you in a tomb of rock.  It is very tight
-in here.  Wait was that a movement...  You can see a glowing light
-below. 
+  The walls seems to encase you in a tomb of rock.  It is very tight in
+here.  Wait, was that a movement?  You can see a glowing light below. 
 ~
 48 589 1
 D2
@@ -553,23 +565,25 @@ D4
 0 -1 3871
 S
 #3871
-Entrance to the Cleric's guild~
-  You hear the low murmur of many cleric's as they read through holy
+Entrance to the Clerics Guild~
+  You hear the low murmur of many clerics as they read through holy
 texts.  Other clergy members shuffle about as you seek the cleric
 guildmaster. 
 ~
 48 588 0
 D4
+
 ~
 ~
 0 -1 3872
 D5
+
 ~
 ~
 0 -1 3870
 S
 #3872
-The Pancea altar of homage!!~
+The Pancea Altar of Homage~
   A large altar is the focus of this chamber, bathed in the soft
 glow of many candles.  A brooding figure stands nearby and gestures
 to you as you enter the room. 
