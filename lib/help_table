@@ -956,12 +956,12 @@ Commands mainly for social interaction:
  beep       | die       | growl    | cheer   | smile    | whistle  
  beg        | disagree  | grumble  | point   | snap     | wiggle  
  bite       | duck      | grunt    | poke    | snarl    | wink  
- bleed      | duh       | guffaw   | ponder  | sneeze   |   
+ bleed      | duh       | guffaw   | ponder  | sneeze   | heiney  
  blush      | fart      | hiccup   | pout    | snicker  | suck  
- boggle     | flash     | hop      |         | sniff    |   
- bored      | flex      | howl     | puke    | snore    |  
+ boggle     | flash     | hop      | curse   | sniff    | glare
+ bored      | flex      | howl     | puke    | snore    | pose
  bounce     | flip      | hug      | salute  | snuggle  | rkick   
- bow        | flipoff   | hum      |         | spank    | compose  
+ bow        | flipoff   | hum      | flirt   | spank    | compose  
  burp       | fondle    | ignore   | purr    | spit     | yuck  
  cackle     | french    | insult   | putz    | squeeze  | scratch  
  caress     | frown     | jump     | puzzle  | stare    | anvil 
@@ -969,12 +969,11 @@ Commands mainly for social interaction:
  clap       | fume      | laugh    | roll    | startle  | slurp 
  comfort    | gasp      | lick     | ruffle  | strut    | strip
  cough      | gibber    | love     | scream  | sulk     | sad
- cringe     | gloat     | moan     | shake   | thank    | die
+ cringe     | gloat     | moan     | shake   | thank    | yodel
  crumple    | grin      | mock     | shiver  | tap      | nuzzle
  cry        | grimace   | nod      | shrug   | tackle   | comb
- cuddle     | bum       | nudge    | sigh    | taunt    | sit
- accuse     | tickle    | whistle  | flirt   | yodel    | pose
- curse      | glare
+ cuddle     | bum       | nudge    | sigh    | taunt    | whistle
+ accuse     | tickle    |          |         |          | 
 
   All of these social commands DO work, if you notice any typos or
 errors please notify your nearest God ASAP!
