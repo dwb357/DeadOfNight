@@ -1,10 +1,16 @@
 			  Dead of Night News
-			   Updated: 1/23/99
+			   Updated: 2/15/99
 
 		       ****** IMPORTANT ******
 Just a reminder.  ANYBODY that I catch intentionally crashing the mud
 will be IMMEDIATELY AND PERMANENTLY site-banned and deleted.  This is
 your first last and only warning.
+
+Changes as of 02/15/99
+1)  Due to abuse, consecrate has been modified and desecrate is now
+    available to characters of ALL classes.
+2)  Cleric zombies won't immediately come uncharmed now.
+3)  Forge won't take all your ore any more, just what it's supposed to.
 
 Changes as of 01/23/99
 1)  An old bug in saving throws was fixed.  They should now work

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/03 05:07:02 $
-*  $Revision: 1.33 $
+*  $Date: 1999/01/30 23:42:04 $
+*  $Revision: 1.34 $
 */
 #include "config.h"
 
@@ -918,10 +918,12 @@ void forge_weapon(struct char_data *ch, char* args)
 	obj_data*	obj;
 
 	// find enough ore to make the item
-	OBJ_IN_LIST(obj, ch->carrying)
+	OBJ_IN_LIST(obj, ch->carrying) {
 	    if(ObjVnum(obj) == VNUM_FORGE_ORE)
 		ores[count++] = obj;
-	END;
+	    if(count >= info->ore)
+		break;
+	} END;
 
 	// did they have it?
 	if(count < info->ore)
@@ -930,8 +932,8 @@ void forge_weapon(struct char_data *ch, char* args)
 	    return;
 	}
 
-	// extract all the ore we found
-	for(int i = 0 ; i < count ; ++i)
+	// extract enough ore to make the item
+	for(int i = 0 ; i < info->ore ; ++i)
 	    extract_obj(ores[i]);
     }
 
