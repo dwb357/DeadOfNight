@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/06/20 02:14:37 $
-*  $Revision: 1.234 $
+*  $Date: 2001/06/25 14:26:15 $
+*  $Revision: 1.235 $
 */
 
 #include "config.h"
@@ -2985,6 +2985,9 @@ int BrittleCheck(char_data *ch, int dam)
 		print_ch(ch, "%s shatters and falls to pieces.\n\r", 
 			 OBJ_SHORT(obj));
 		MakeScrap(ch, obj, BLOW_DAMAGE);
+		if (ch->equipment[LOADED]&&
+		  0!=(obj=unequip_char(ch,LOADED)))
+		    obj_to_room(obj,ch->in_room);
 		return(TRUE);
 	    }
 	}
@@ -3222,7 +3225,10 @@ void DamageAllStuff(char_data *ch, int dam_type)
 		    MakeScrap(ch, obj, dam_type);
 		    if (j==WEAR_ONHAND &&  ch->equipment[LOADED] &&
 			0 != (obj = unequip_char(ch,LOADED)))
-		        MakeScrap(ch, obj, BLOW_DAMAGE);
+			if (DamageOneItem(ch, dam_type, obj))
+		            MakeScrap(ch, obj, dam_type);
+			else
+			    obj_to_room(obj,ch->in_room);
 		} else {
 		    log("hmm, really wierd!");
 		}
@@ -3470,7 +3476,10 @@ void DamageStuff(char_data *v, int type, int dam)
 	MakeScrap(v, obj, BLOW_DAMAGE);
 	if (num==WEAR_ONHAND && v->equipment[LOADED] && 
 	  0 != (obj = unequip_char(v,LOADED)))
-	    MakeScrap(v, obj, BLOW_DAMAGE);
+	    if (DamageOneItem(v, BLOW_DAMAGE, obj))
+                MakeScrap(v, obj, BLOW_DAMAGE);
+	    else
+	        obj_to_room(obj,v->in_room);
     } 
 }
 
