@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/06 05:01:58 $
-*  $Revision: 1.127 $
+*  $Date: 1998/02/08 21:52:39 $
+*  $Revision: 1.128 $
 */
 
 #include "config.h"
@@ -1685,7 +1685,7 @@ int DoDamage(struct char_data *ch, struct char_data *v, int dam, int type)
 
     if(ch && IS_PC(ch) && GET_MAX_HIT(v) && !IS_PC(v))
     {
-	double exp = max((double) GET_EXP(v) * (double) dam /
+	double exp = min((double) GET_EXP(v) * (double) dam /
 			 2. / (double) GET_MAX_HIT(v),
 			 10000.);
 	gain_exp(ch, (int) exp, TRUE);
