@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/02/23 23:06:03 $
-*  $Revision: 1.65 $
+*  $Date: 1999/03/05 06:56:02 $
+*  $Revision: 1.66 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1178,7 +1178,7 @@ void do_mount(char_data *ch, char *arg, int cmd)
     }
     else if(!(horse = MOUNTED(ch)))
     {
-	send_to_char("You hop of your hobbyhorse with remarkable agility.\n\r",
+	send_to_char("You hop off your hobbyhorse with remarkable agility.\n\r",
 		     ch);
     }
     else if (cmd == 395) 
