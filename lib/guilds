@@ -35,4 +35,12 @@ create CGuild
 	eject	5
 	max	6
 end
-
+create CGuild
+	number	5
+	name	"Watchers"
+	master	"Tivao"
+	sponsor	"Katelynn"
+	entry	15
+	abbrev	"Wat"
+	max	7
+end
