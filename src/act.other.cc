@@ -676,13 +676,15 @@ void do_split(COMMAND_ARGS) {
 
     EACH_FOLLOWER(leader, dude) {
         if(IS_AFFECTED(dude, AFF_GROUP) &&
-                dude->in_room == ch->in_room &&
-                IS_PC(dude) &&
-                can_carry_gold(dude, ch, split, true)) {
+	   dude->in_room == ch->in_room &&
+	   IS_PC(dude) &&
+	   (dude != ch) &&
+	   can_carry_gold(dude, ch, split, true)) {
             GET_GOLD(dude) += split;
             GET_GOLD(ch) -= split;
-            if(ch != dude)
-                send_to_char(buf, dude);
+	    send_to_char(buf, dude);
+	    dude->set_modified();
+	    ch->set_modified();
         }
     } END;
 }
