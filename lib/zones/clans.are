@@ -70,7 +70,7 @@ D2
 0 0 7052
 S
 #7054
-An Office~
+Jaymes' Office~
   This ornate office must certainly belong to an important and impressive
 individual.
 ~
@@ -83,6 +83,8 @@ D3
 ~
 ~
 41 7050 7056
+P
+House
 S
 #7055
 Storage Room~
@@ -155,8 +157,8 @@ fountain~
   There's an ornate marble fountain here.
 ~
 ~
-8 0 0 0
-0 0 0 0
+17 0 0 0
+24 24 0 24
 0 0 0
 P
 fountain
