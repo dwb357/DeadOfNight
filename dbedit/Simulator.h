@@ -11,7 +11,6 @@
 #include "ListEditor.h"
 #endif
 
-#include <linux/termios.h>
 #include "CursesW.h"
 
 class Simulator : public CursesWindow

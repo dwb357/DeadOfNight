@@ -44,7 +44,7 @@ clean:
 	-rm -f edit *.o Depends *~
 
 Depends:$(SRCS) $(HDRS)
-	-g++ -M $(SRCS) > Depends >& /dev/null
+	-g++ -M $(SRCS) > Depends
 
 TAGS:	$(SRCS) $(HDRS)
 	etags $(SRCS) $(HDRS)

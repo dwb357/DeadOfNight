@@ -8,6 +8,7 @@
 
 #include <string.h>
 #include <ctype.h>
+#include <stdlib.h>
 
 #define	EDIT_COLS	78
 #define EDIT_LINES	18

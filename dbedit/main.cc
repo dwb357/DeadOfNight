@@ -13,7 +13,6 @@
 
 #include <fstream.h>
 #include <unistd.h>
-#include <linux/termios.h>
 #include <errno.h>
 
 extern "C" 
