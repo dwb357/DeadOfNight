@@ -219,7 +219,11 @@ D3
 S
 #3712
 Intersection of Brock and Charlotte~
-This description is yet unfinished...
+  Charlotte marks the entry into one of Pangaea's higher class
+neighbourhoods.  Huge mansions dot the streets and you wonder what living
+life like that would actually be like.  You decide to investigate this
+area more out of curiosity than any other purpose.  Your feet amble
+forward picking their own direction for you.
 ~
 100 524288 1
 D0
@@ -450,7 +454,11 @@ D3
 S
 #3723
 Alchemist's Shop~
-This description is yet unfinished...
+  Sitting in the corner you notice a small, wirey, wizard brewing up a
+nasty potion.  There is a dusty, damp odor that permeates the atmosphere,
+making you want to buy what you came for and return to the fresh outdoors
+again.  The wizard's black cat rubs herself against your legs as if to
+encourage your purchase.  You do so quickly and continue on your journey.
 ~
 100 524440 0
 D2
@@ -460,7 +468,12 @@ D2
 S
 #3724
 Scribes Shop~
-This description is yet unfinished...
+  A fine assortment of quills, inks and papers are displayed here for you
+to purchase.  Grendle, the shop's owner, is sitting quietly practicing
+his caligraphy skills.  He is an unexpected character with a round warm
+face and sparkling eyes behind his pair of spectacles.  He peers at you,
+as if hesitating to ask what it is you came in for.  He knows in good
+time you will make your request known.
 ~
 100 524440 0
 D2
@@ -474,9 +487,10 @@ Weaponsmith~
 have every seen.  Eteff, the local weaponsmith, glances menacingly at you
 as he finishes sharpening his newest jewelled dagger. Weapons of all
 kinds hang from the walls and are shown off in the various display cases
-around the room.  You know intinctively that this man could pummel you
+around the room.  You know instinctively that this man could pummel you
 with one blow, so you decide to purchase what you came for quickly and
 continue on your way.
+
 ~
 100 524440 0
 D2
@@ -599,8 +613,11 @@ D3
 0 -1 3729
 S
 #3731
-Street~
-This description is yet unfinished...
+Hopewell Avenue~
+  To the east you can see the vague beginings of Pangaea's Market area.
+You have been told it is one of the best in this part of the world.  A
+few shops surround you as you ponder which direction is best for your
+purposes.
 ~
 100 524288 1
 D0
@@ -618,7 +635,11 @@ D3
 S
 #3732
 NW Market Square~
-This description is yet unfinished...
+  A man and his Collie drive their small flock of sheep into the auction
+arena.  It is here that farmers can come to purchase new stock for their
+land.  There is the hum of the caller as he shouts out the latest bid and
+then a dead silence that falls as the price is left to hang.  This flock
+is sold and the next is brought forth.
 ~
 100 524288 1
 D0
@@ -640,7 +661,13 @@ D3
 S
 #3733
 N Market Square~
-This description is yet unfinished...
+  Smells of fresh stew ravage your nostrils as you walk by an old woman
+with a huge black pot simmering over an open flame.  Vera has set up in
+this spot of the market for over 30 years now.  She sits with a wistful
+eye as she sells the odd bowl of stew to patrons of this local market. 
+In her time she has seen a good many things and always has a story or two
+to tell to those who are willing to listen.  She is a fixture here and
+knows the people who operate around her.
 ~
 100 524288 1
 D0
@@ -662,7 +689,13 @@ D3
 S
 #3734
 NE Market Square~
-This description is yet unfinished...
+  Huge handwoven rugs are set out along the side of the street for you to
+admire.  They are made from beautiful wools and cottons that have been
+painstakingly dyed by hand.  You bend to run your fingers along the
+varried ridges and bumps of color that make up the rugs and are struck by
+how soft they are beneath your fingers.  You wish now that you had a home
+to use such a lovely item.
+
 ~
 100 524288 1
 D0
@@ -683,8 +716,12 @@ D3
 0 -1 3733
 S
 #3735
-Street~
-This description is yet unfinished...
+Hopewell Avenue~
+  To the west you spot the general activity that is emenating from the
+local market. You decide to wander around, stopping to peek in a store
+window from time to time.  You feel your pockets and wonder just how much
+shopping you are really capable of doing.  Perhaps a walk in the park is
+more your speed...
 ~
 100 524288 1
 D0
@@ -705,8 +742,11 @@ D3
 0 -1 3734
 S
 #3736
-Intersection~
-This description is yet unfinished...
+Intersection of Hopewell and Barnardo~
+  Barnardo overlooks the outer edge og Rambler's Haven and as such offers
+a peaceful street for for a stroll.  Glancing west you see Hopewell as it
+winds it's way through the central region of Pangaea.  You sit down on
+the grass to ponder your next course of action.
 ~
 100 524288 1
 D0
@@ -748,7 +788,12 @@ D2
 S
 #3738
 Ranger Glen~
-This description is yet unfinished...
+  Hidden deep within the foliage you find youself at the Rangers training
+centre.  You arent really sure if you should be here or not, but
+curiosity keeps you hanging around.  You glance at some of the others who
+are standing here and listen as they tell each other tales of the things
+that happen in the training glade beyond. It is there that one may find
+true direction and lessons from the old Ranger master that lies within.
 ~
 100 524288 3
 D0
@@ -819,7 +864,10 @@ D2
 S
 #3742
 Druid Glade~
-This description is yet unfinished...
+  Very quietly you enter this meditative paradise.  You glance about in
+awe as old Druids chant wordlessly back and forth to one another.  There
+is a resonating harmony here as both old and young alike wait for the
+Druid master to allow them insight within the walls of the cove.
 ~
 100 524288 3
 D1
@@ -833,7 +881,12 @@ D2
 S
 #3743
 Warrior Guildhall~
-This description is yet unfinished...
+  Enormous warriors are gathered here sparring with one another in the
+hopes of proving thier militant prowess.  They are all at different
+levels, but have come to achieve the same basic goal, that of being the
+best they can be.  Long hours of hard training and practice are the only
+way to refine their skills.  They wait for the guidance of their
+guildmaster to accomplish this.
 ~
 100 524296 0
 D0
@@ -847,7 +900,11 @@ D2
 S
 #3744
 Armory~
-This description is yet unfinished...
+  A massive Akita sniffs at you with disdain as you enter the Armory in
+search of some protective gear.  She watches you warily as you allow your
+eyes to wander over the various articles found here.  Riad calls his dog
+away and allows you to meander in peace through all the items he has to
+offer.
 ~
 100 524440 0
 D0
@@ -2073,7 +2130,7 @@ The Guildmaster~
 The mage guildmaster is here, studying his scrolls.
 ~
 ~
-2 0 0 A 1
+2 0 0 A 0
 21 6 32 60d16+40 4d8+16
 -1 1000 0 1
 6 6 1
@@ -2085,7 +2142,7 @@ The Guildmaster~
 The cleric guildmaster is here, saying his devotions.
 ~
 ~
-2 0 0 A 1
+2 0 0 A 0
 21 6 32 60d16+40 4d8+16
 -1 0 0 1
 6 6 1
@@ -2097,7 +2154,7 @@ The Guildmaster~
 The warrior guildmaster is here, fencing with shadows.
 ~
 ~
-2 0 0 A 1
+2 0 0 A 0
 21 6 32 60d16+40 4d8+16
 -1 0 0 1
 6 6 1
@@ -2109,7 +2166,7 @@ The Guildmaster~
 The thief guildmaster is here, you think.
 ~
 ~
-2 0 0 A 1
+2 0 0 A 0
 21 6 32 60d16+40 4d8+16
 -1 0 0 3
 6 6 1
@@ -2121,7 +2178,7 @@ The Guildmaster~
 The paladin guildmaster is here, saying her prayers.
 ~
 ~
-2 0 0 A 1
+2 0 0 A 0
 21 6 32 60d16+40 4d8+16
 0 0
 7 7 2
@@ -2133,7 +2190,7 @@ The Guildmaster~
 The druid guildmaster is here, kissing a frog.
 ~
 ~
-2 0 0 A 1
+2 0 0 A 0
 21 6 32 60d16+40 4d8+16
 -1 0 0 6
 7 7 2
@@ -2145,7 +2202,7 @@ The Guildmaster~
 The psi guildmaster is here, staring into space.
 ~
 ~
-2 0 0 A 1
+2 0 0 A 0
 21 6 32 60d16+40 4d8+16
 -1 0 0 4
 7 7 2
@@ -2157,7 +2214,7 @@ The Guildmaster~
 The ranger guildmaster is here, munching on leaves and squirrels.
 ~
 ~
-2 0 0 A 1
+2 0 0 A 0
 21 6 32 60d16+40 4d8+16
 -1 0 0 1
 6 6 1
@@ -2169,7 +2226,7 @@ The Guildmaster~
 The shifter guildmaster is here, braiding her legs.
 ~
 ~
-2 0 0 A 1
+2 0 0 A 0
 21 6 32 60d16+40 4d8+16
 -1 0 0 5
 6 6 2
@@ -2181,7 +2238,7 @@ The guildguard~
 The guild guard stands here looking stern.
 ~
 ~
-2 0 0 A 2
+2 0 0 A 1
 21 6 32 60d16+40 4d8+16
 0 0
 7 7 1
@@ -2195,7 +2252,7 @@ The guildguard~
 The guild guard stands here looking stern.
 ~
 ~
-2 0 0 A 2
+2 0 0 A 1
 21 6 32 60d16+40 4d8+16
 0 0
 7 7 1
@@ -2209,7 +2266,7 @@ The guildguard~
 The guild guard stands here looking stern.
 ~
 ~
-2 0 0 A 2
+2 0 0 A 1
 21 6 32 60d16+40 4d8+16
 0 0
 7 7 1
@@ -2223,7 +2280,7 @@ The guildguard~
 The guild guard stands here looking stern.
 ~
 ~
-2 0 0 A 2
+2 0 0 A 1
 21 6 32 60d16+40 4d8+16
 0 0
 7 7 1
@@ -2237,7 +2294,7 @@ The guildguard~
 The guild guard stands here looking stern.
 ~
 ~
-2 0 0 A 2
+2 0 0 A 1
 21 6 32 60d16+40 4d8+16
 0 0
 7 7 1
@@ -2251,7 +2308,7 @@ The guildguard~
 The guild guard stands here looking stern.
 ~
 ~
-2 0 0 A 2
+2 0 0 A 1
 21 6 32 60d16+40 4d8+16
 0 0
 7 7 1
@@ -2265,7 +2322,7 @@ The guildguard~
 The guild guard stands here looking stern.
 ~
 ~
-2 0 0 A 2
+2 0 0 A 1
 21 6 32 60d16+40 4d8+16
 0 0
 7 7 1
@@ -2279,7 +2336,7 @@ The guildguard~
 The guild guard stands here looking stern.
 ~
 ~
-2 0 0 A 2
+2 0 0 A 1
 21 6 32 60d16+40 4d8+16
 0 0
 7 7 1
@@ -2293,7 +2350,7 @@ The guildguard~
 The guild guard stands here looking stern.
 ~
 ~
-2 0 0 A 2
+2 0 0 A 1
 21 6 32 60d16+40 4d8+16
 0 0
 7 7 1
@@ -2307,7 +2364,7 @@ The grocer~
 The grocer is here, a fat jolly man.
 ~
 ~
-2 0 0 A 4
+2 0 0 A 3
 50 20 85 150d16+200 5d9+25
 10000 0
 7 7 1
@@ -2322,7 +2379,7 @@ weaponsmith~
 The weaponsmith~
 The weapon smith stands here, working over his anvil and forge.~
 ~
-2 0 0 A 4
+2 0 0 A 3
 50 20 85 150d16+200 5d9+25
 10000 0
 7 7 1
@@ -2337,7 +2394,7 @@ armorer~
 The armorer~
 The armorer stands here pounding out some plate armour.~
 ~
-2 0 0 A 4
+2 0 0 A 3
 50 20 85 150d16+200 5d9+25
 10000 0
 7 7 1
@@ -2352,7 +2409,7 @@ alchemist~
 The alchemist~
 The alchemist mixes volatiles here.  You certainly hope he gets it right.~
 ~
-2 0 0 A 4
+2 0 0 A 3
 50 20 85 150d16+200 5d9+25
 10000 0
 7 7 1
@@ -2365,7 +2422,7 @@ scribe~
 The scribe~
 The scribe is here, carefully copying scrolls.~
 ~
-2 0 0 A 4
+2 0 0 A 3
 50 20 85 150d16+200 5d9+25
 10000 0
 7 7 1
@@ -2378,7 +2435,7 @@ leathersmith~
 The leathersmith~
 The leathersmith is here stirring a new vat.~
 ~
-2 0 0 A 4
+2 0 0 A 3
 50 20 85 150d16+200 5d9+25
 10000 0
 7 7 1
@@ -2394,7 +2451,7 @@ The bartender~
 The bartender is here pouring drinks for one and all.
 ~
 ~
-2 0 0 A 4
+2 0 0 A 3
 30 10 63 90d16+120 3d9+15
 10000 0
 7 7 1
@@ -2410,7 +2467,7 @@ The Mayor~
 The Mayor is here, twirling a key on a chain.
 ~
 ~
-64 0 0 A 4
+64 0 0 A 3
 30 10 63 90d16+120 3d9+15
 0 0
 7 7 2
@@ -2424,7 +2481,7 @@ Mrs. Benson~
 Mrs. Benson is here, stirring her soup.
 ~
 ~
-18 0 1000 A 1
+18 0 1000 A 0
 1 0 0 1d8+4 1d8
 5 0
 7 7 2
@@ -2436,7 +2493,7 @@ Charlie Benson~
 Charlie Benson runs around the room yelling and screaming.
 ~
 ~
-6 0 750 A 1
+6 0 750 A 0
 1 0 0 1d8+4 1d8
 3 0
 7 7 1
@@ -2448,7 +2505,7 @@ Libby Benson~
 Libby Benson sits and quiety sings to herself.
 ~
 ~
-2 0 1000 A 1
+2 0 1000 A 0
 1 0 0 1d8+4 1d8
 3 0
 6 6 2
@@ -2460,7 +2517,7 @@ Mary Benson~
 Mary Benson wanders the streets late at night.
 ~
 ~
-0 0 1000 A 1
+0 0 1000 A 0
 1 0 0 1d8+4 1d8
 3 0
 7 7 2
@@ -2472,7 +2529,7 @@ Buster Benson~
 Buster Benson runs around the room yelling and screaming.
 ~
 ~
-6 0 750 A 1
+6 0 750 A 0
 1 0 0 1d8+4 1d8
 3 0
 7 7 1
@@ -2486,7 +2543,7 @@ A dirty bartender serves you a dirtier glass.
   A bartender so dirty and slimy it makes your skin crawl just to think
 about it is here pouring drinks to a crowd that's not much better.
 ~
-2 0 0 A 4
+2 0 0 A 3
 30 10 63 90d16+120 3d9+15
 10000 0
 7 7 1
@@ -2502,7 +2559,7 @@ The receptionist~
 The receptionist is here, doing her nails.
 ~
 ~
-2 0 0 A 4
+2 0 0 A 3
 50 20 20 1d8 1d8
 10000 0
 7 7 2
@@ -2516,7 +2573,7 @@ a beggar~
 A beggar is here, dining on garbage.
 ~
 ~
-130 0 0 A 1
+130 0 0 A 0
 1 0 0 1d8+4 1d8
 0 0
 6 6 1
@@ -2526,7 +2583,7 @@ a beggar~
 A beggar is here holding out his bowl.
 ~
 ~
-132 0 0 A 1
+132 0 0 A 0
 1 0 0 1d8+4 1d8
 0 0
 6 6 1
@@ -2536,7 +2593,7 @@ the janitor~
 The janitor quietly cleans up.
 ~
 ~
-196 0 0 A 1
+196 0 0 A 0
 1 0 0 1d8+4 1d8
 0 0
 7 7 1
@@ -2548,7 +2605,7 @@ a stray~
 A stray dog growls at you.
 ~
 ~
-736 0 0 A 1
+736 0 0 A 0
 1 0 0 1d8+4 1d8
 -1 0 0 13
 7 7 1
@@ -2560,7 +2617,7 @@ a cityguard~
 A cityguard twirls his pike as he wanders down the street.
 ~
 ~
-64 0 0 A 2
+64 0 0 A 1
 21 6 32 60d16+40 4d8+16
 0 0
 7 7 1
@@ -2574,7 +2631,7 @@ a cityguard~
 A cityguard stands here pike in hand.
 ~
 ~
-66 0 0 A 2
+66 0 0 A 1
 21 6 32 60d16+40 4d8+16
 0 0
 7 7 1
@@ -2591,7 +2648,7 @@ The pet shop owner is old and grey.  Her last resort for income was to open
 this pet shop.  She smiles at you, hoping that you will relieve her of one
 of her many pets for sale.
 ~
-2 0 900 A 1
+2 0 900 A 0
 20 4 4 320 3d3+12
 4000 55000
 8 8 2
@@ -2635,7 +2692,7 @@ A retired captain stands here, telling old sea tales.
 ~
 This captain has eaten more sharks than you have killed peas.
 ~
-3 0 900 A 2
+3 0 900 A 1
 35 -8 -8 980 4d4+21
 7000 160000
 8 8 1
