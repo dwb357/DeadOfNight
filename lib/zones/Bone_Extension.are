@@ -1583,8 +1583,9 @@ M 0     10139     2     10167    Zombie on sandy shore
 M 0     10155     2     10150    load halforc hunter
 E 1     10144     15     13    load loincloth on hunter
 M 0     10144     1     10183    Necromancer
-E 1 10143 10 5			load sacred cloth on necromancer
-G 2 10141 0
+E 1 10143 0 5			load sacred cloth on necromancer
+L 0 10143 5
+G 3 10141 0
 L 0 10141 5
 M 0     10151     2     10159    female warrrior in glowing room
 M 0     10150     2     10176    male warrrior on High Ground
