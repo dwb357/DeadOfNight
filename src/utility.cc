@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2002/01/18 15:54:52 $						  *
-*  $Revision: 1.167 $							  *
+*  $Date: 2002/04/28 08:27:46 $						  *
+*  $Revision: 1.168 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -57,7 +57,7 @@
 #include "craft.h"
 
 /* forward declarations */
-int RecCompObjNum(obj_data* o, int obj_num);
+obj_data* ObjectInTree(obj_data* obj, int obj_num);
 
 int GetItemClassRestrictions(obj_data *obj) {
     return obj->rest_flags & CLASS_MASK;
@@ -1479,31 +1479,46 @@ void DevelopHatred(char_data *ch, char_data *v) {
 
 }
 
-int HasObject(char_data *ch, int ob_num) {
-    int j, found;
-    obj_data* i;
+obj_data* HasObject(char_data *ch, int obj_num) 
+{
+    obj_data* obj;
 
     /*
     equipment too
      */
-
-    found = 0;
-
-    for (j=1; j<MAX_WEAR; j++)
-        if ((i=FindObject(ch->equipment[j])))
-            found += RecCompObjNum(i, ob_num);
-
-    if (found > 0)
-        return(TRUE);
+    for(int j = 1 ; j < MAX_WEAR ; ++j)
+	if(0 != (obj = ObjectInTree(FindObject(ch->equipment[j]), obj_num)))
+	    return obj;
 
     /* carrying */
     OBJ_IN_OBJLIST(i, ch->carrying)
-    found += RecCompObjNum(i, ob_num);
+	if(0 != (obj = ObjectInTree(i, obj_num)))
+	    break;
     END;
 
-    return found > 0;
+    return obj;
 }
 
+obj_data* ObjectInTree(obj_data* parent, int obj_vnum)
+{
+    obj_data* obj;
+
+    if(0 == parent)
+	return 0;
+
+    if(ObjVnum(parent) == obj_vnum)
+	return parent;
+
+    if(ITEM_TYPE(parent) == ITEM_CONTAINER)
+    {
+	OBJ_IN_OBJLIST(it, parent->contains)
+	    if(0 != (obj = ObjectInTree(it, obj_vnum)))
+		break;
+	END;
+    }
+
+    return obj;
+}
 
 char_data *char_holding(obj_data *obj) {
     char_data* carrier;
@@ -1518,21 +1533,6 @@ char_data *char_holding(obj_data *obj) {
         return char_holding(container);
     else
         return NULL;
-}
-
-int RecCompObjNum(obj_data *o, int obj_num) {
-    int total = 0;
-
-    if(ObjVnum(o) == obj_num)
-        total = 1;
-
-    if (ITEM_TYPE(o) == ITEM_CONTAINER) {
-        OBJ_IN_OBJLIST(it, o->contains)
-        total += RecCompObjNum(it, obj_num);
-        END;
-    }
-
-    return(total);
 }
 
 void RestoreChar(char_data *ch) {
