@@ -8,8 +8,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/02/25 06:34:13 $
-*  $Revision: 1.56 $
+*  $Date: 2003/05/12 10:27:10 $
+*  $Revision: 1.58 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -137,9 +137,10 @@ inline int GET_MOB_LEVEL(const char_data* ch)
 
 #define SANA(obj) (strchr("aeiouyAEIOUY", *OBJ_NAME(obj)) ? "an" : "a")
 
-#define IS_NPC(ch)  (IS_SET((ch)->mob_act, ACT_ISNPC))
+#define IS_NPC(ch)  ((ch != NULL) && (IS_SET((ch)->mob_act, ACT_ISNPC)))
 
-#define IS_MOB(ch)  (IS_SET((ch)->mob_act, ACT_ISNPC) && ((ch)->nr >-1))
+#define IS_MOB(ch)  ((ch != NULL) && \
+		     (IS_SET((ch)->mob_act, ACT_ISNPC) && ((ch)->nr >-1)))
 
 inline int GET_POS(const char_data* ch) {
     return ch->position;
@@ -181,9 +182,11 @@ inline void SET_COND(char_data* ch, int index, int value)
 #define AWAKE(ch) (GET_POS(ch) > POSITION_SLEEPING && \
 		   !IS_AFFECTED(ch, AFF_PARALYSIS) )
 
-#define IS_PC(ch) (!IS_NPC((ch)) || IS_SET((ch)->mob_act, ACT_POLYSELF))
+#define IS_PC(ch)	((NULL != ch) &&			\
+			 (!IS_NPC((ch)) ||			\
+			  IS_SET((ch)->mob_act, ACT_POLYSELF)))
 
-#define IS_GOD(ch)	(IS_PC(ch) && (ch)->god_cmds)
+#define IS_GOD(ch)	((NULL != ch) && (IS_PC(ch) && (ch)->god_cmds))
 
 #define DO_INLINES(type)					\
     inline type min(type a, type b) { return a < b ? a : b; }	\
