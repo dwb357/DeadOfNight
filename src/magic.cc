@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 23:20:17 $
-*  $Revision: 1.82 $
+*  $Date: 1998/01/12 00:16:35 $
+*  $Revision: 1.83 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1935,7 +1935,7 @@ void spell_web(byte level, struct char_data *ch, int type,
     return;
 
   MakeAffect(ch, victim, type, SPELL_WEB, level, 2,
-	     APPLY_MOVE, -level, 0,
+	     APPLY_MOVE, -dice(level, 6), 0,
 	     APPLY_SUSC, IMM_FIRE, 0,
 	     APPLY_SPEED, -1, 0,
 	     APPLY_LAST);
