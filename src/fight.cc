@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/09/26 22:57:56 $
-*  $Revision: 1.242 $
+*  $Author: smith $
+*  $Date: 2001/09/26 23:24:08 $
+*  $Revision: 1.243 $
 */
 
 #include "config.h"
@@ -3410,11 +3410,11 @@ int WeaponCheck(char_data *ch, char_data *v,
     int total = 0;
     if(IS_NPC(ch)) {
 	total = GET_MAX_LEVEL(ch) / 10 ;
-	if( total < Suscept )
+	if( total <= Suscept )
 	  dam = dam*2;
-	if( total < Resist )
+	if( total <= Resist )
 	  dam = dam/2;
-	if( total >= Immunity )
+	if( total > Immunity )
 	  return dam;
         return IMMUNE_DAMAGE(dam);
     }
@@ -3443,9 +3443,9 @@ int WeaponCheck(char_data *ch, char_data *v,
 
     // half damage against resists, double damage with susceptability
     // 9/26/2001
-    if( total < Resist )
+    if( total <= Resist )
 	dam = dam/2;
-    if( total < Suscept )
+    if( total <= Suscept )
 	dam = dam*2;
 
     // immunity flag overrides resist or suscept
