@@ -3000,7 +3000,7 @@ See also: SHOCKING GRASP, ELECTRIC FIRE, CHAIN ELECTROCUTION
 Type:   mage
 Level:  21
 Mana:   15
-Syntax: cas 'electri' <victim>
+Syntax: cas 'electric f' <victim>
 Damage: levelD9
 
   Electric fire surrounds the victim with a crackling mass of
