@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/01/14 18:49:43 $
-*  $Revision: 1.53 $
+*  $Date: 2000/01/22 01:49:49 $
+*  $Revision: 1.54 $
 */
 #include "config.h"
 
@@ -31,6 +31,7 @@
 #include "periodic.h"
 #include "vnum.h"
 #include "act.h"
+#include "ringlog.h"
 
 /*** shapeshifter skills ***/
 
@@ -690,6 +691,8 @@ void do_shift(COMMAND_ARGS)
 				       SPELL_TYPE_SPELL, SKILL_SHIFT,
 				       0, 10);
     evt->requeue();
+
+    ring_log(NULL, "do_shift: done");
 }
 
 void do_bind (COMMAND_ARGS)
