@@ -5,7 +5,7 @@ Cerebus~
 Cerebus, the guardian of Hades is here.
 ~
 Cerebus has three heads, all of which are much bigger than you!  His
-teeth look like a knife shop, and it makes you wander whether you should
+teeth look like a knife shop, and it makes you wonder whether you should
 try to enter Hades after all.
 ~
 3 0 -1000 A 2
@@ -62,7 +62,7 @@ torturer~
 a torturer~
 A torturer is here, eager to show you the meaning of pain.
 ~
-He is big, mean, and ugly. He looks at you like you are his special
+He is big, mean, and ugly.  He looks at you like you are his special
 project.
 ~
 34 0 -1000 A 1
@@ -136,7 +136,7 @@ vlad~
 Vlad the Impaler~
 Vlad the Impaler is standing here.
 ~
-Vlad is everything you expect him to be... mean, nasty, and cruel.
+Vlad is everything you would expect him to be... mean, nasty, and cruel.
 ~
 34 0 -1000 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -153,7 +153,8 @@ roper~
 a roper~
 A roper is looking for something to strangle.
 ~
-This creature has eight tentacles and a huge mouth with decaying teeth.
+This creature has eight tentacles and a huge mouth filled with decaying
+teeth.
 ~
 34 0 0 A 1
 20 1 1 20d8+241 2d8+11
@@ -170,7 +171,7 @@ octopus giant~
 a giant octopus~
 A giant octopus is swimming here.
 ~
-This guy is pretty simple, 8 tentacles and a strong beak.
+This guy is pretty simple - eight tentacles and a strong beak.
 ~
 34 0 0 A 1
 20 1 1 20d8+241 2d8+11
@@ -222,8 +223,8 @@ proserpina~
 Proserpina~
 Proserpina is weeping here.
 ~
-This woman is really beautiful and has the most beautiful eyes you have
-ever seen.
+This woman is exquisite, and has the most beautiful eyes you have ever
+seen.
 ~
 2 33554560 1000 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -258,7 +259,7 @@ F
 #5700
 key black~
 a black key~
-A Black Key is lying here.
+A black key is lying here.
 ~
 ~
 18 2 16385 0
@@ -276,7 +277,7 @@ A white key is lying here.
 #5702
 rusty shield~
 a rusty shield~
-A Rusty Shield is here.
+A rusty shield is here.
 ~
 ~
 9 1 513 1073741824
@@ -291,7 +292,7 @@ L
 #5703
 girdle silver~
 a silver girdle~
-A Silvery strip of cloth is lying here.
+A silvery strip of cloth is lying here.
 ~
 ~
 9 32 2049 0
@@ -330,7 +331,7 @@ A carved key is lying here.
 #5706
 moonblade sword~
 the moonblade~
-The Moonblade is lying here.
+The moonblade is lying here.
 ~
 ~
 5 33554499 8193 2684354625
@@ -345,11 +346,10 @@ L
 #ROOMS
 #5700
 Entrance to Hades~
-  The huge staircase comes to an abrupt end here.  As you look up a
-mist descends upon the entire area and you lose your perception of
-distance. The staircase slowly disappears from sight and the mist
-fades.  To the east you can see a shimmering light and make out a
-strange creature. 
+  The huge staircase comes to an abrupt end here.  As you look up, a mist
+descends upon the entire area and you lose your perception of distance.
+The staircase slowly disappears from sight and the mist fades.  To the
+east you can see a shimmering light and make out a strange creature. 
 ~
 46 1 4
 D1
@@ -363,11 +363,10 @@ D4
 S
 #5701
 Gateway to Hades~
-  You have arrived at the Gateway to Hades.  A huge gate stretches
-out of sight in all directions.  Guarding the gate is a huge three
-headed dog.  You can see shimmering images bow before the guardian
-and then pass right through the massive gate.  The guardian stops
-resting and stares at you with all three massive heads. 
+  You have arrived at the Gateway to Hades.  A huge gate stretches out of
+sight in all directions.  Guarding the gate is a huge, three-headed dog. 
+You can see shimmering images bow before the guardian and then pass right
+through the massive gate.
 ~
 46 8 0
 D1
@@ -382,11 +381,11 @@ D3
 S
 #5702
 Junction in Hades~
-  You are standing in the middle of a fiery hot trail that goes in
-all directions.  To the south you can hear screams of anguish and
-suffering. The path seems brighter and you hear soothing music to
-the north.  To the west is a pitch black gate blocking your passage.
-And to the east is a shining path that leads into a large cave. 
+  You are standing in the middle of a fiery hot trail that goes in all
+directions.  To the south you can hear screams of anguish and suffering.
+The path seems brighter and you hear soothing music to the north.  To the
+west is a pitch-black gate blocking your passage.  And to the east is a
+shining path that leads into a large cave. 
 ~
 46 9 0
 D0
@@ -409,12 +408,12 @@ gate
 S
 #5703
 A Golden Field~
-  You have entered a different place indeed.  You are standing in
-the middle of a golden field which extends out of your vision in
-all directions.  The air is fresh and you feel that you could remain
-here FOREVER.  A small path leads northward into a small arbory, and
-another path turns southward into a dark, sinister looking place.
-To the east and west the field continues. 
+  You have entered a different place indeed.  You are standing in the
+middle of a golden field, which extends out of your vision in all
+directions.  The air is fresh and you feel that you could remain here
+forever.  A small path leads northward into a small arbor, and another
+path turns southward into a dark, sinister looking place.  To the east
+and west the field continues. 
 ~
 13755 8 0
 D0
@@ -435,10 +434,10 @@ D3
 0 -1 5703
 S
 #5704
-Peaceful Arbory~
-  You have arrived in a peaceful clearing in a small arbory.  The trees
+Peaceful Arbor~
+  You have arrived in a peaceful clearing in a small arbor.  The trees
 are young and so peaceful that you feel they are not living.  There are
-some spirits here looking very content. 
+some spirits here, looking very content. 
 ~
 13755 8 0
 D1
@@ -452,13 +451,10 @@ D2
 S
 #5705
 Path to Graecia~
-  You have left the peaceful portion of Hades, where those who were
-rewarded for a good life remain.  You have entered a huge cavern
-that is shaped like a giant cylinder.  A spiraling, stone staircase
-extends out of sight towards a flickering light in the sky.  At the
-base of the stairs is another huge gate that prevents your passage to
-Graecia. Sitting at the steps next to the gate is a horrid skeletal
-creature, holding a huge sickle and a large white key. 
+  You have entered a huge cavern that is shaped like a giant cylinder.  A
+spiraling, stone staircase extends out of sight towards a flickering
+light in the sky.  At the base of the stairs is another huge gate that
+prevents your passage to Graecia.
 ~
 13755 9 0
 D3
@@ -472,11 +468,10 @@ gate~
 S
 #5706
 Pleasure Room~
-  You have entered the final goal of every mortal in Graecia.
-The place of eternal happiness.  You can see natural wonders and
-beauties beyond the bounds of your imagination.  Everything is
-absolutely perfect and peaceful.  You can only hope that when you
-die, you will enter this fine resting place. 
+  You have entered the final goal of every mortal in Graecia - the place
+of eternal happiness.  You can see natural wonders and beauties beyond
+the bounds of your imagination.  Everything is absolutely perfect and
+peaceful.
 ~
 13755 8 0
 D1
@@ -488,11 +483,11 @@ S
 Entrance to the Torture Chambers~
   You have entered a fiery hot room with every implement of torture
 present.  You can see all of your favorite devices: racks, hot coals,
-shackles, thumb screws, and the list goes continues.  You can see
-arched doorways leading deeper into the torture chambers to the east,
-west, and south.  To the north, a dark passage leads to a mysterious
-place.  You get the feeling that your presence is unwanted and that
-DETECTION would mean CERTAIN death. 
+shackles, thumbscrews, and the list continues.  You can see arched
+doorways leading deeper into the torture chambers to the east, west, and
+south.  To the north, a dark passage leads to a mysterious place.  You
+get the feeling that your presence is unwanted and that detection would
+mean certain death. 
 ~
 13755 8 0
 D0
@@ -514,11 +509,9 @@ D3
 S
 #5708
 The Acid Room~
-  You have entered a huge, fiery hot room.  In the center of the
-floor is a huge vat of a highly corrosive substance.  You can see
-several highly corroded objects in the vat and scattered throughout
-the room. Suddenly several hands reach towards you from the vat and
-attack. 
+  You have entered a huge, fiery hot room.  In the center of the floor is
+a huge vat of a highly corrosive substance.  You can see several highly
+corroded objects in the vat and scattered throughout the room.  
 ~
 13755 9 0
 D2
@@ -532,12 +525,12 @@ D3
 S
 #5709
 The Amputation Room~
-  You see various limbs, and other body parts scattered throughout
-this room.  There are more implements of torture here, but you notice
-the variety of chopping devices and sharp swords.  There is also a
-huge Guillotine in the center of the room, and standing behind it is
-a man wearing a large black hood.  He reaches towards you and tries
-to hold you beneath the blade. 
+  You see various limbs, and other body parts scattered throughout this
+room.  There are more implements of torture here, but you notice the
+variety of chopping devices and sharp swords.  There is also a huge
+guillotine in the center of the room, and standing behind it is a man
+wearing a large black hood.  He reaches towards you and tries to hold you
+beneath the blade. 
 ~
 13755 9 0
 D1
@@ -547,11 +540,11 @@ D1
 S
 #5710
 Punishment Path~
-  You are in a desolate hallway that depicts death and destruction
-in various carvings in the wall.  You can see row after row of cells
-overcrowded with prisoners.  You can hear the constant scream of
-torture echoing throughout the hallway.  The hallway continues to
-the north and east. 
+  You are in a desolate hallway that depicts death and destruction in
+various carvings in the wall.  You can see row after row of cells
+overcrowded with prisoners.  You can hear the constant scream of tortured
+victims echoing throughout the hallway.  The hallway continues to the
+north and east. 
 ~
 13755 9 0
 D0
@@ -565,11 +558,11 @@ D1
 S
 #5711
 Punishment Path~
-  You are in a desolate hallway that depicts death and destruction
-in various carvings in the wall.  You can see row after row of cells
-overcrowded with prisoners.  You can hear the constant scream of
-torture echoing throughout the hallway.  The hallway continues to
-the west and south.  To the east is another torture room. 
+  You are in a desolate hallway that depicts death and destruction in
+various carvings in the wall.  You can see row after row of cells 
+overcrowded with prisoners.  You can hear the constant scream of torture
+echoing throughout the hallway.  The hallway continues to the west and
+south.  To the east is another torture room. 
 ~
 13755 9 0
 D0
@@ -591,13 +584,12 @@ D3
 S
 #5712
 Quartering Room~
-  This is the place where the unlucky prisoners are drawn and
-quartered. There is a large iron plate in the middle of the room,
-with four shackles, one at each corner.  Attached to each shackle
-is a huge chain and great crank.  The torturers that run this place
-kill you very slowly, and prolong the agony.  But remember this is
-Hades, you cant die, you only get to do it again tomorrow.  To the
-west is a forgotten hallway. 
+  This is the place where the unlucky prisoners are drawn and quartered.
+There is a large iron plate in the middle of the room, with four
+shackles, one at each corner.  Attached to each shackle is a huge chain
+and great crank.  The torturers that run this place kill you very slowly,
+and prolong the agony.  But remember this is Hades - you can't die, you
+only get to do it again tomorrow.  To the west is a forgotten hallway. 
 ~
 13755 9 0
 D3
@@ -607,11 +599,11 @@ D3
 S
 #5713
 Punishment Path~
-  You are in a desolate hallway that depicts death and destruction
-in various carvings in the wall.  You can see row after row of cells
-overcrowded with prisoners.  You can hear the constant scream of
-torture echoing throughout the hallway.  The hallway continues to
-the north.  To the east and south are more torture rooms. 
+  You are in a desolate hallway that depicts death and destruction in
+various carvings in the wall.  You can see row after row of cells 
+overcrowded with prisoners.  You can hear the constant scream of torture
+echoing throughout the hallway.  The hallway continues to the north.  To
+the east and south are more torture rooms. 
 ~
 13755 9 0
 D0
@@ -629,12 +621,12 @@ D2
 S
 #5714
 The Impaling Room~
-  You are standing on a narrow ledge that circle the ominous
-room. Peering over the edge, you can see a valley below with millions
-of spikes and stakes protruding from the surface.  There are also
-thousands, perhaps hundreds of thousands of bodies screaming in agony
-from the spikes.  A sick looking man rushes towards you and tries to
-throw you off the ledge. 
+  You are standing on a narrow ledge that circles the ominous room. 
+Peering over the edge, you can see a valley below with millions of spikes
+and stakes protruding from the surface.  There are also thousands,
+perhaps hundreds of thousands of bodies screaming in agony from the
+spikes.  A sick-looking man rushes towards you and tries to throw you off
+the ledge. 
 ~
 13755 9 0
 D3
@@ -665,11 +657,10 @@ D3
 S
 #5716
 Water Filled Room~
-  This room is filled from top to bottom with water.  You can see
-several bodies above you gasping for air with no avail.  This is
-the place where the most foul offenders are condemned, the drowning
-room. There is a huge octopus and a giant squid which swim towards
-you and attack. 
+  This room is filled from top to bottom with water.  You can see several
+bodies above you gasping for air to no avail.  This is the place where
+the foulest offenders are condemned, the drowning room.  There is a huge
+octopus and a giant squid, which swim towards you and attack. 
 ~
 13755 9 8
 D3
@@ -679,13 +670,12 @@ D3
 S
 #5717
 Master Torturer's Chamber~
-  You have entered a evil place indeed.  The walls are pitch black
-and the only source of light is a glowing sword that seems to float
-in the air.  There are various device of torture also in this room,
-but your eye stops on a huge black chair.  This chair has spikes
-completely covering it and there are several tubes leading from
-the chair to a collection bowl.  To the north is a huge black door.
-The sword moves towards you without warning and the Master attacks. 
+  You have entered an evil place indeed.  The walls are pitch black and
+the only source of light is a glowing sword that seems to float in the
+air.  There are various devices of torture also in this room, but your
+eye stops on a huge black chair.  This chair has spikes completely
+covering it and there are several tubes leading from the chair to a
+collection bowl.  To the north is a huge black door. 
 ~
 13755 9 0
 D0
@@ -699,7 +689,7 @@ D1
 S
 #5718
 Master's Treasure Room~
-  The Master Torturer has accumulated a huge treasure from all of the
+  The master torturer has accumulated a huge treasure from all of the
 punished ones that he has tortured.  This treasure resides in a huge
 black chest that lies open in the center of the room. 
 ~
@@ -711,10 +701,10 @@ black door~
 S
 #5719
 Hall of Pluto~
-  You have entered a huge hallway that extends to the east and
-west. There are several strange markings on the wall which seem to be
-in a foreign language.  There are also glowing rods along the walls
-of the long and black hallway. 
+  You have entered a huge hallway that extends to the east and west. 
+There are several strange markings on the wall which seem to be in a
+foreign language.  There are also glowing rods along the walls of the
+long and black hallway. 
 ~
 13755 9 0
 D1
@@ -728,12 +718,12 @@ D3
 S
 #5720
 Pluto's Judgment Room~
-  There is a long line of shadowy figures here, waiting to see the
-master of the underworld, Pluto.  They are lined before a huge scale
-and there is but a single coin on the other side of the balance.
-One by one they step onto the balance.  As they get on the balance, it
-shimmers and they disappear with a flash one at a time.  To the north
-is Proserpina's private room, and to the east is Pluto's throne room. 
+  There is a long line of shadowy figures here, waiting to see the master
+of the underworld, Pluto.  They are lined before a huge scale and there
+is but a single coin on the other side of the balance.  One by one they
+step onto the balance.  As they get on the balance, it shimmers and they
+disappear with a flash one at a time.  To the north is Proserpina's
+private room, and to the east is Pluto's throne room. 
 ~
 13755 8 0
 D0
@@ -751,10 +741,10 @@ D3
 S
 #5721
 Proserpina's Room~
-  This is the seasonal home of Pluto's wife.  The room is decorated
-with the finest silks, and they are engraved in gold.  Proserpina is
-here combing her hair and crying.  It seems apparent that her home
-in the underworld is an agony for her. 
+  This is the seasonal home of Pluto's wife.  The room is decorated with
+the finest silks, and they are engraved in gold.  Proserpina is here
+combing her hair and crying.  It seems apparent that her home in the
+underworld is an agony for her. 
 ~
 13755 8 0
 D2
@@ -764,13 +754,12 @@ D2
 S
 #5722
 Pluto's Throne Room~
-  This is the room in which Pluto can watch the mortals and judge
-them. There is a huge portal on the northern wall which shows the
-lands of Graecia.  You can see the entire world before your eyes.
-There is a large throne facing the portal, and Pluto is too busy
-staring at the portal to notice that you have invaded his home.
-As you peer at the portal you see yourselves, and you really wonder
-is Pluto is aware of your presence or not! 
+  This is the room in which Pluto can watch the mortals and judge them. 
+There is a huge portal on the northern wall which shows the lands of
+Graecia.  You can see the entire world before your eyes.  There is a
+large throne facing the portal.  As you peer at the portal you see
+yourselves, and you really wonder is Pluto is aware of your presence or
+not! 
 ~
 13755 8 0
 D3

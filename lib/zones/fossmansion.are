@@ -947,7 +947,7 @@ a woman's bathing suit~
 A woman's bathing suit lays here, frilling.
 ~
 use~
-3 16 9 4194304
+11 16 9 4194304
 0 0 0 0
 7 9000 9000
 L
@@ -969,8 +969,8 @@ the treasure~
 A small treasure is tucked away, nearly out of sight.
 ~
 use~
-8 36 1 0
-0 0 0 0
+20 36 1 0
+50000 0 0 0
 10 50000 50000
 #ROOMS
 #10845
@@ -1145,7 +1145,8 @@ The lawn continues.~
 greensward~
 0 0 10854
 D3
-An opening in the hedge fence.~
+An opening in the hedge fence.
+~
 opening~
 0 0 10846
 S
@@ -1552,7 +1553,7 @@ hall~
 0 0 10885
 S
 #10875
-Servant's Dining Room~
+Servants' Dining Room~
   A very small dining area indeed, at least compared to the banquet hall.
 A few worn tables are scattered about the room with benches for seating.
 A large fireplace dominates the southern wall.  Right beside the
@@ -1884,7 +1885,8 @@ The lawn continues.~
 greensward~
 0 0 10905
 D2
-An opening in the hedge.~
+An opening in the hedge.
+~
 opening~
 0 0 10891
 S
@@ -1900,6 +1902,11 @@ D0
 An opening in the hedge.~
 opening~
 0 0 10890
+D2
+
+~
+~
+0 0 12051
 S
 #10892
 Greensward~

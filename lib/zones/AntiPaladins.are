@@ -63,18 +63,18 @@ F
 #5303
 statue patron tempest~
 the statue~
-An enormous statue of the patron stands here, and no antipaladin dares speak its terrible name.
+An enormous statue of the patron of antipaladins stands here.
 ~
 Tempest is portrayed here in all of his terrible majesty.  Dwarfing his 
 giant dogs, the statue scares the life out of all sane people in the
-room. Each of his fists is larger than your head, and he looks like he
+room.  Each of his fists is larger than your head, and he looks like he
 could squeeze coal into diamonds.  An angry fire in his eyes echoes the
 evil glow of the black amulet about his neck.
 ~
 35 8 -1000 A 4
 50 -20 -20 50d8+1721 5d8+28
 -1 10000 500000 30
-8 8 1
+-1 -1 1
 P
 generic_mage
 S
@@ -125,7 +125,7 @@ F
 #5300
 collar black~
 a black collar~
-A well used dog's collar is lying here.
+A well-used dog's collar is lying here.
 ~
 ~
 9 64 5 2684354560
@@ -137,7 +137,7 @@ L
 10
 #5301
 shield black~
-the Shield of the Black Heart~
+the shield of the Black Heart~
 A gleaming black shield marked in relief with a heart has been dropped
 here.
 ~
@@ -151,7 +151,7 @@ L
 10
 #5302
 boots black~
-the Black Boots~
+the black boots~
 A pair of boots fashioned of human skin and dyed black sit here.
 ~
 ~
@@ -166,7 +166,7 @@ L
 20
 #5303
 amulet black medallion~
-the Amulet of the Black Heart~
+the amulet of the Black Heart~
 The floor is covered by some trash that the janitor missed.
 ~
 ~
@@ -181,7 +181,7 @@ L
 30
 #5304
 sword longsword antipaladin~
-the Antipaladin Longsword~
+the antipaladin longsword~
 A monstrous blade covered with dried blood is at your feet.
 ~
 ~
@@ -206,9 +206,9 @@ A
 L
 13
 #5306
-black breast plate~
-a black breast plate~
-A black breast plate has been dropped here.
+black breast plate ~
+a black breastplate~
+A black breastplate has been dropped here.
 ~
 ~
 9 64 9 2684354633
@@ -295,7 +295,7 @@ A dark key has been dropped here
 #5313
 bracelet black onyx~
 a black onyx bracelet~
-A gleaming black circle has been dropped here- about the size of your
+A gleaming black circle has been dropped here.
 wrist.
 ~
 ~
@@ -462,7 +462,7 @@ D5
 S
 #5308
 The Statue of Evil~
-  This chamber serves as the Antipaladin shrine to death. 
+  This chamber serves as the antipaladin shrine to death. 
 ~
 45 584 0
 D4
@@ -476,7 +476,7 @@ secret~
 S
 #5309
 Room of Evil Recreation~
-  This chamber serves as a place for Antipaladins to come and have a good
+  This chamber serves as a place for antipaladins to come and have a good
 time.  Here they are not graded on the maliciousness of their kills, nor
 are they required to rape or pillage if they are tired. 
 ~
@@ -487,10 +487,10 @@ D3
 0 -1 5302
 S
 #5310
-Demon Pin~
+Demon Pen~
   The smell of death is overpowering here, and you get a general feeling
-of nausea, as if there were DEMONS nearby.  Uh-oh -- looks like you
-stumbled onto the official Antipaladin Demon Pin! 
+of nausea, as if there were DEMONS nearby.  Uh-oh - looks like you
+stumbled onto the official antipaladin demon pen! 
 ~
 45 584 0
 D1
@@ -501,14 +501,14 @@ S
 #5311
 Room of Despair~
   This room is well named, for you discover upon entering that it has no
-exits!  Looks like time to break out the old scroll of recall-- I hope
+exits!  Looks like time to break out the old scroll of recall - I do hope
 you brought one with you. 
 ~
 45 589 0
 S
 #5312
 Patrol Post~
-  The dutiful Antipaladin Patrol is based here, and takes its job very
+  The dutiful antipaladin patrol is based here, and takes its job very
 seriously.  They will exterminate any outsider they lay eyes on,
 including YOU!  Pictures cover the walls, with subject matter ranging
 from grizzly deaths to prolonged and painful torture. 
@@ -521,7 +521,7 @@ D3
 S
 #5313
 The Cache of the Antipaladins~
-  JOY!  You have survived to find the fabled hoard of the Antipaladins.
+  JOY!  You have survived to find the fabled hoard of the antipaladins.
 The floor here is littered with too much loot to carry, but a few tasty
 treasures catch your eye. 
 ~

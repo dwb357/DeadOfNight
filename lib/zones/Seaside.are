@@ -2189,6 +2189,7 @@ in white marble.
 ~
 0 524288 1
 D0
+
 ~
 foss path~
 0 0 12044
@@ -2205,6 +2206,7 @@ landscaping around it.
 ~
 0 524288 1
 D1
+
 ~
 temple entrance~
 0 0 12051
@@ -2222,7 +2224,7 @@ Foss Path~
   You see a wide avenue to the west, allowing carts and wagons space to
 turn around after delivering their loads to this part of the city.  To
 the north you can see Foss Manor, what an imressive building!  To the
-south you can see the white marble of the Temple.  The whole area reeks
+south you can see the white marble of the temple.  The whole area reeks
 of conspicuous consumption.
 ~
 0 524288 1
@@ -2298,6 +2300,7 @@ D2
 foss path~
 0 0 12047
 D3
+
 ~
 ropemaker's street~
 0 0 12037
@@ -2371,7 +2374,7 @@ can just make out where someone has carved G&F.
 S
 #12051
 Temple Entrance~
-  As you stand in the entrance to the Temple, you feel peace slowly steal
+  As you stand in the entrance to the temple, you feel peace slowly steal
 over you.  You can see a door to what looks like an indoor stable to the
 south.  Further into the building you can see pews and the corner of a
 raised dias where an altar is likely located.
@@ -2389,6 +2392,11 @@ D1
 ~
 temple chambers~
 0 0 12054
+D0
+
+~
+~
+0 0 10891
 S
 #12052
 Temple Stables~
@@ -2411,7 +2419,7 @@ Tack Room~
   As you look over this room, you realize this is where the grooms relax.
 There is a table, of just the right size for gaming, in the middle of
 this small room.  There are signs that the grooms engage in behavior the
-Temple may not approve of while in here.  Someone has been too hasty in
+temple may not approve of while in here.  Someone has been too hasty in
 cleaning up after a gaming session and a couple of bones have been left
 on the table.
 ~
