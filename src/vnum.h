@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/28 06:25:04 $
-*  $Revision: 1.20.4.1 $
+*  $Date: 1997/09/30 01:34:19 $
+*  $Revision: 1.22 $
 */
 
 #ifndef VNUM_H
@@ -205,5 +205,7 @@
 #define FIRST_POOL_MOB		7350
 
 #define VNUM_SUGAR_PLUM		445
+
+#define VNUM_FORGE_ORE		10793
 
 #endif
