@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:57 $
+*  $Revision: 1.26 $
  */
 
 #include "system.h"
@@ -51,8 +51,8 @@ void all_pages(char_data* from);
 /* real work prototypes */
 void insert_page(page_t* page);
 void remove_page(page_t* page);
-page_t* find_page(sstring_t& pager, sstring_t& pagee);
-page_t* create_page(sstring_t& pager, sstring_t& pagee, const char* message);
+page_t* find_page(const sstring_t& pager, const sstring_t& pagee);
+page_t* create_page(const sstring_t& pager, const sstring_t& pagee, const char* message);
 void delete_page(page_t* page);
 
 void init_pages(void) {}
@@ -127,7 +127,7 @@ void cancel_page(char_data* from, const char* to) {
     }
 }
 
-static int show_a_page(char_data* ch, page_t* page, sstring_t& name, int found) {
+static int show_a_page(char_data* ch, page_t* page, const sstring_t& name, int found) {
     if(!page->pagee || !name || page->pagee == name) {
         print_ch(ch, "%2d %-20s %s\n\r",
                  found,
@@ -146,7 +146,7 @@ void list_pages(char_data* to, int byCommand) {
     sstring_t	name;
 
     if(to)
-        name = to->name;
+        name = to->name.lower();
 
     if(!IS_GOD(to)) {
         send_to_char("No messages for mortals...\n\r", to);
@@ -167,7 +167,7 @@ void answer_page(char_data* to, const char* from) {
     if(from)
         tok = from;
 
-    if(!(page = find_page(tok, real_character(to)->name))) {
+    if(!(page = find_page(tok, real_character(to)->name.lower()))) {
         send_to_char("No appropriate pages.\n\r", to);
     } else {
         remove_page(page);
@@ -183,13 +183,16 @@ void add_page(char_data* from, const char* to, const char* message) {
     char msg[MAX_STRING_LENGTH];
     page_t* page;
     sstring_t	tok;
-    sstring_t	sender(real_character(from)->name);
+    sstring_t	sender(real_character(from)->name.lower());
 
     if(!message)
         message = "no message";
 
     if(str_cmp(to, "any"))
+    {
         tok = to;
+	tok.make_lower();
+    }
 
     if(find_page(sender, tok)) {
         send_to_char("You already have a page waiting for that person.\n\r", from);
@@ -271,20 +274,20 @@ void remove_page(page_t* page) {
         }
 }
 
-page_t* find_page(sstring_t& pager, sstring_t& pagee) {
+page_t* find_page(const sstring_t& pager, const sstring_t& pagee) {
     pagelist_t::iterator it;
 
     for(it = gPageList.begin() ; it != gPageList.end() ; ++it) {
         page_t* page = *it;
         if ((!pager || !page->pager || page->pager == pager) &&
-                (!pagee || !page->pagee || page->pagee == pagee))
+	    (!pagee || !page->pagee || page->pagee == pagee))
             return page;
     }
 
     return 0;
 }
 
-page_t* create_page(sstring_t& pager, sstring_t& pagee, const char* message) {
+page_t* create_page(const sstring_t& pager, const sstring_t& pagee, const char* message) {
     page_t* page;
 
     page = new page_t;
