@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/28 06:46:35 $
-*  $Revision: 1.123 $
+*  $Date: 1998/01/29 05:36:46 $
+*  $Revision: 1.124 $
 */
 
 #include "config.h"
@@ -873,7 +873,7 @@ public:
 	{
 	    struct obj_data* j = obj();
 
-	    if(--j->timer <= 0)
+	    if(--(j->timer) <= 0)
 	    {
 		if (j->carried_by)
 		    act("$p dissolves.", 
@@ -993,6 +993,33 @@ void make_corpse(struct char_data *ch)
     (new corpse_timer(corpse))->requeue();
 }
 
+void make_head(char_data* ch)
+{
+    char buf[256];
+    obj_data* o;
+
+    if((o = make_object(OBJ_HEAD,VIRTUAL)) != NULL)
+    {
+	snprintf(buf,sizeof(buf),"the bloody head of %s",GET_NAME(ch));
+	ss_free(o->short_description);
+	o->short_description = ss_make(buf);
+
+	ss_free(o->action_description);
+	o->action_description = ss_make(buf);
+
+	strncat(buf, " is lying on the ground.", sizeof(buf));
+	ss_free(o->description);
+	o->description = ss_make(buf);
+
+	o->value[0] = 0;
+	o->value[3] = 1;
+
+	o->timer = 15;
+	obj_to_room(o, ch->in_room);
+
+	(new corpse_timer(o))->requeue();
+    }
+}
 
 /* When ch kills victim */
 void change_alignment(struct char_data *ch, struct char_data *victim)
@@ -1021,99 +1048,87 @@ void change_alignment(struct char_data *ch, struct char_data *victim)
 
 void death_cry(struct char_data *ch)
 {
-  int door, was_in;
-  char brett1[MAX_STRING_LENGTH];
-  char brett2[MAX_STRING_LENGTH];
-  struct obj_data *o;
-  struct room_data* rp;
+    int door, was_in;
+    struct obj_data *o;
+    struct room_data* rp;
   
-  if (ch->in_room == -1)
-    return;
-  switch (number(0, 13)) {
+    if (ch->in_room == -1)
+	return;
+
+    switch (number(0, 13)) 
+    {
     case 0:
-     act("$n falls to the ground, splattering blood on your armor.", FALSE, ch,0,0,TO_ROOM);
-     break;
+	act("$n falls to the ground, splattering blood on your armor.", FALSE, ch,0,0,TO_ROOM);
+	break;
     case 1:
-     act("You freeze as $n wails a death cry.", FALSE, ch,0,0,TO_ROOM);
-     break;
+	act("You freeze as $n wails a death cry.", FALSE, ch,0,0,TO_ROOM);
+	break;
     case 2:
-     act("Your blood becomes cold as $n dies.", FALSE, ch,0,0,TO_ROOM);
-     break;
+	act("Your blood becomes cold as $n dies.", FALSE, ch,0,0,TO_ROOM);
+	break;
     case 3:
-     act("Your heart races as you see $n fall to the ground... dead.", FALSE, ch,0,0,TO_ROOM);
-     break;
+	act("Your heart races as you see $n fall to the ground... dead.", FALSE, ch,0,0,TO_ROOM);
+	break;
     case 4:
-     act("Blood spurts out of $n's chest as they hit the ground... dead.", FALSE, ch,0,0,TO_ROOM);
-     break;
+	act("Blood spurts out of $n's chest as they hit the ground... dead.", FALSE, ch,0,0,TO_ROOM);
+	break;
     case 5:
-     act("$n's head is severed and falls to the ground with a clunk.  $n is dead.",FALSE,ch,0,0,TO_ROOM);
-     /* make a head! */
-     if(!(o=make_object(OBJ_HEAD,VIRTUAL)))
-	 break;
-     sprintf(brett1,"the bloody head of %s",GET_NAME(ch));
-     ss_free(o->short_description);
-     o->short_description = ss_make(brett1);
-     ss_free(o->action_description);
-     o->action_description = ss_make(brett1);
-     ss_free(o->description);
-     sprintf(brett2,"%s is lying on the ground.",brett1);
-     o->description = ss_make(brett2);
-     o->value[3]=1; /* triggers it to decompose-be a corpse */
-     o->timer=15;
-     obj_to_room(o,ch->in_room);
-     break;
+	act("$n's head is severed and falls to the ground with a clunk.  $n is dead.",FALSE,ch,0,0,TO_ROOM);
+	/* make a head! */
+	make_head(ch);
+	break;
     case 6:
-     act("Death carries $n to the afterlife!",FALSE,ch,0,0,TO_ROOM);
-     break;
+	act("Death carries $n to the afterlife!",FALSE,ch,0,0,TO_ROOM);
+	break;
     case 7:
     case 8:
     case 9:
     case 10:
     case 11:
     case 12:
-     act("Your blood freezes as you hear $n's death cry.",FALSE,ch,0,0,TO_ROOM);
-     break;
-  }
-  was_in = ch->in_room;
-  rp = real_roomp(was_in);
-  
-  for (door = 0; door <= 5; door++) {
-    if (CAN_GO(rp, door))	{
-      ch->in_room = rp->dir_option[door]->to_room;
-      switch (number(0, 13)) {
-        case 0:
-         act("Blood splatters into the room.", FALSE, ch,0,0,TO_ROOM);
-         break;
-        case 1:
-         act("Death cackles with glee... nearby!!", FALSE, ch,0,0,TO_ROOM);
-         break;
-        case 2:
-         act("What was that...a death scream?", FALSE, ch,0,0,TO_ROOM);
-         break;
-        case 3:
-         act("Death claims another victim...", FALSE, ch,0,0,TO_ROOM);
-         break;
-        case 4:
-         act("Nearby...a body falls to the ground!", FALSE, ch,0,0,TO_ROOM);
-         break;
-        case 5:
-         act("You hear a loud thud, nearby!",FALSE,ch,0,0,TO_ROOM);
-         break;
-        case 6:
-         act("You hear a fierce struggle, nearby.",FALSE,ch,0,0,TO_ROOM);
-         break;
-        case 7:
-	case 8:
-	case 9:
-	case 10:
-	case 11:
-	case 12:
-         act("Your blood freezes as someone dies!",FALSE,ch,0,0,TO_ROOM);
-         break;
-      }
-      ch->in_room = was_in;
+	act("Your blood freezes as you hear $n's death cry.",FALSE,ch,0,0,TO_ROOM);
+	break;
     }
-  }
+    was_in = ch->in_room;
+    rp = real_roomp(was_in);
+  
+    for (door = 0; door <= 5; door++) {
+	if (CAN_GO(rp, door))	{
+	    ch->in_room = rp->dir_option[door]->to_room;
+	    switch (number(0, 13)) {
+	    case 0:
+		act("Blood splatters into the room.", FALSE, ch,0,0,TO_ROOM);
+		break;
+	    case 1:
+		act("Death cackles with glee... nearby!!", FALSE, ch,0,0,TO_ROOM);
+		break;
+	    case 2:
+		act("What was that...a death scream?", FALSE, ch,0,0,TO_ROOM);
+		break;
+	    case 3:
+		act("Death claims another victim...", FALSE, ch,0,0,TO_ROOM);
+		break;
+	    case 4:
+		act("Nearby...a body falls to the ground!", FALSE, ch,0,0,TO_ROOM);
+		break;
+	    case 5:
+		act("You hear a loud thud, nearby!",FALSE,ch,0,0,TO_ROOM);
+		break;
+	    case 6:
+		act("You hear a fierce struggle, nearby.",FALSE,ch,0,0,TO_ROOM);
+		break;
+	    case 7:
+	    case 8:
+	    case 9:
+	    case 10:
+	    case 11:
+	    case 12:
+		act("Your blood freezes as someone dies!",FALSE,ch,0,0,TO_ROOM);
+		break;
+	    }
+	    ch->in_room = was_in;
+	}
+    }
 }
 
 
