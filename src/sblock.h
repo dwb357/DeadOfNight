@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:50 $
-*  $Revision: 1.13 $
+*  $Date: 2002/06/23 02:41:42 $
+*  $Revision: 1.14 $
 */
 
 #include "structs.h"
@@ -30,7 +30,7 @@ public:
     // getting rid of stuff
     void empty(void);
     void truncate(const char* str);
-    void truncate(int length);
+    bool truncate(int length);
 
     // getting stuff out
     void send(descriptor_data* d);

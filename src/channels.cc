@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/06/23 02:13:51 $
-*  $Revision: 1.46 $
+*  $Date: 2002/06/23 02:41:42 $
+*  $Revision: 1.47 $
 */
 
 #include "system.h"
@@ -504,7 +504,8 @@ void Channel::Emote(char_data* ch, char_data* vict, char* tokens[], game_data* o
     }
 
     sb.append(tokens[i]);
-    sb.truncate(180);
+    if (sb.truncate(180) && ch==vict)
+        send_to_char("Emote expansion caused truncation.\n\r", ch);
     sb.append("\n\r");
     sb.page_string(vict);
 }

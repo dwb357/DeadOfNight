@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:13 $
-*  $Revision: 1.24 $
+*  $Author: smith $
+*  $Date: 2002/06/23 02:41:42 $
+*  $Revision: 1.25 $
 */
 
 #include "system.h"
@@ -139,11 +139,13 @@ void string_block::truncate(const char* chars) {
     data[cur] = 0;
 }
 
-void string_block::truncate(int newlength) {
+bool string_block::truncate(int newlength) {
     if (cur <newlength) {
         cur=newlength;
         data[cur] = 0;
+        return true;
     }
+    return false;
 }
 
 sstring_t string_block::make_string(void) {
