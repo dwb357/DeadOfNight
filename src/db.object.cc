@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/02/25 06:34:10 $
-*  $Revision: 1.89 $
+*  $Author: smith $
+*  $Date: 2003/03/02 10:38:52 $
+*  $Revision: 1.90 $
 */
 
 #include "system.h"
@@ -842,14 +842,8 @@ obj_data::obj_data(DOMElement* node)
     else
     {
         // preserve a couple of player modifiable flags.
-        if(IS_SET(extra, ITEM_NODROP))
-        {
-	    extra_flags |= ITEM_NODROP;
-        }
-        if(IS_SET(extra, ITEM_GLOW))
-        {
-	    extra_flags |= ITEM_GLOW;
-        }
+	extra_flags |= extra & (ITEM_NODROP | ITEM_GLOW);
+        extra_flags &= extra | ~(ITEM_NODROP | ITEM_GLOW);
         // add invis here?
 
 	switch(type_flag)
