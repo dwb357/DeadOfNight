@@ -7,7 +7,7 @@ from the surrounding regions, one would think there was an element  of
 protectionism here.  To the north winds the Southern Road that leads you
 on to Midgaard, New Thalos and other great adventures.
 ~
-100 524288 1
+100 524292 1
 D0
 ~
 ~
@@ -50,6 +50,10 @@ D2
 ~
 ~
 0 -1 3710
+D3
+~
+~
+0 0 1040
 D5
 ~
 ~
@@ -1183,7 +1187,7 @@ Intersection~
   This description is yet unfinished...
 To the west of here lies the ivory tower
 ~
-100 524288 1
+100 524292 1
 D0
 ~
 ~
@@ -1478,7 +1482,7 @@ on the hideous feeling welling up inside...all you know is to move along
 as quickly as possible.  Yanking the Spider's web from your face you slam
 through folliage and on to a better part of the park.
 ~
-100 524288 3
+100 524292 3
 D0
 ~
 ~
