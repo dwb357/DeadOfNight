@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/02/06 01:33:21 $
-*  $Revision: 1.42 $
+*  $Date: 1998/06/20 02:23:47 $
+*  $Revision: 1.43 $
 */
 #include "config.h"
 
@@ -59,10 +59,8 @@ int pet_shops(struct room_data* targ, struct char_data *ch,
     if (cmd==59) {		/* List */
 	send_to_char("Available pets are:\n\r", ch);
 	for(pet = real_roomp(pet_room)->people; pet; pet = pet->next_in_room) {
-	    if((6 * GET_EXP(pet)) > 0)
-	    {
+	    if(!IS_PC(pet) && (6 * GET_EXP(pet)) > 0)
 		print_ch(ch, "%8ld - %s\n\r", 6*GET_EXP(pet), GET_NAME(pet));
-	    }
 	}
 	return(TRUE);
     } else if (cmd==56) {	/* Buy */
