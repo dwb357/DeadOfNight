@@ -359,7 +359,8 @@ int getskills(char_data* ch, FILE* fp) {
             if((info = spell_by_number(i)) != 0) {
                 int max = SkillCap(ch, i);
 
-                if(GET_SKILL(ch, i) > max && !IS_SET(info->targets, TAR_NOCAP)) {
+                if(GET_SKILL(ch, i) > max)
+		{
                     print_see_log(ch, "%s illegal value: %s (%d>%d)",
                                   GET_IDENT(ch).c_str(),
 				  info->name, GET_SKILL(ch, i), max);
