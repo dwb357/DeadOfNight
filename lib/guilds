@@ -1,11 +1,18 @@
 create CGuild
-	number	1
-	name	"Immortals"
-	master	"Malice"
+	number		1
+	name		"Immortals"
+	master		"Malice"
 end
 create CGuild
-	number	2
-	name	"Chaos Order"
-	master	"Kewl"
-	entry	15
+	number		2
+	name		"Chaos Order"
+	master		"Kewl"
+	entry		15
+	maxlevel	10
+end
+create CGuild
+	number		3
+	name		"SOLARIAN"
+	master		"Jaymes"
+	entry		15
 end
