@@ -811,9 +811,8 @@ The ancient grey giants seem to observe you silently.
 S
 #3087
 A small path in the deep, dark forest~
-  You are on a narrow path leading through the deep, dark
-forest. Ancient, grey trees loom everywhere.  The path continues
-south and west. 
+  You are on a narrow path leading through the deep, dark forest.
+Ancient, grey trees loom everywhere.  The path continues south and west. 
 ~
 39 1 3
 D2
@@ -832,6 +831,10 @@ D1
 ~
 ~
 0 -1 10285
+D0
+~
+~
+0 0 10755
 E
 path~
 The path seems all too frail.  One of the giant roots could

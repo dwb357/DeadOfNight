@@ -1,0 +1,992 @@
+#MOBILES
+#10755
+novice druid~
+a novice druid~
+A Druid stands here watching you.
+~
+He is rather bald, wears long-flowing brown robes, and sandals on his
+feet. 
+~
+2 34078736 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 5239 0 1
+7 7 1
+P
+generic_druid
+S
+
+~
+F
+
+~
+#10756
+roc bird~
+a roc bird~
+A roc bird stands here looking at you.
+~
+A rather large bird, with very sharp claws and a powerful beak that hurts
+if it bites you.
+~
+82 33556484 400 A 2
+25 -9 -9 30d8+588 3d8+17
+-1 0 0 10
+7 7 0
+P
+air_elemental
+S
+
+~
+F
+
+~
+#10757
+butterfly~
+a butterfly~
+A giant butterfly flaps its wings in the wind.
+~
+This butterfly is very colorful. Its wings are various shades of yellows
+and oranges.
+~
+2097344 2048 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 0 0 9
+7 7 0
+S
+
+~
+F
+
+~
+#10758
+pet rock~
+a rock~
+A pet rock rests here.
+~
+Your normal run of the mill pet rock.... or is it?  If you watch it long
+enough, you might discover what else it can do besides lay there. Who
+knows it might be even dangerous to play with it. I wouldn't if I were
+you.
+~
+4194306 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 18
+5 5 3 32 3840 144
+S
+
+~
+F
+
+~
+#10759
+great oak tree~
+an oak tree~
+An oak tree is here swaying in the breeze.
+~
+This tree is very ancient. It has green leaves and its branches sway
+gently in the wind.
+~
+18 0 1000 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 10000 0 48
+7 7 3 0 0 1
+S
+
+~
+F
+
+~
+#10760
+broom~
+a broom~
+A broom is here sweeping up.
+~
+This  broom has been magically enhanced to sweep up any dust and dirt in
+its path. Better move quickly though or it just might sweep  you up too.
+~
+68 0 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 10 0 14
+7 7 0
+P
+janitor
+S
+
+~
+F
+
+~
+#10761
+maid~
+a maid~
+You see a maid cleaning up here.
+~
+This maid  is very young and has long blonde braids.  She is always
+cheerful though, no matter how tired or overworked she feels.
+~
+192 524288 0 A 1
+20 1 1 20d8+241 2d8+11
+0 0
+7 7 2
+P
+janitor
+S
+
+~
+F
+
+~
+#10762
+kiwi~
+a walking talking kiwi~
+A kiwi is here looking at you.
+~
+It's a small brown fruit with eyes and a mouth. How odd!
+~
+2 512 0 A 0
+10 11 11 10d8+41 1d8+6
+-1 0 0 16
+7 7 3 256 0 64
+S
+Please sir don't eat me.
+~
+F
+You here a small voice chatting away.
+~
+#10763
+insect lord~
+an insect lord~
+A large insect sits here.
+~
+This is the largest insect you have ever seen. It must be one of the
+Lords of the insect realm.
+~
+4194310 266240 0 A 2
+25 -9 -9 30d8+588 3d8+17
+-1 0 0 9
+6 6 3 256 0 0
+P
+web_slinger
+S
+
+~
+F
+
+~
+#10764
+faerie~
+a faerie~
+A faerie sits here watching your every move.
+~
+This faerie is very voluptuously developed. She is wearing a shimmering
+green dress and  soft green slippers. Her eyes  twinkle mischeouvously as
+she gazes at you.
+~
+82 2182096896 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 2000 0 1
+6 6 5 0 3072 0
+P
+generic_mage
+S
+
+~
+F
+
+~
+#10765
+swarm bee bees~
+a swarm of bees~
+You see a swarm of bees feeding on the flowers.
+~
+This group of bees is busily going about their business of collecting
+pollen from the flowers to make honey with.
+~
+65 264192 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 0 0 9
+7 7 3 0 0 3
+S
+
+~
+F
+
+~
+#10766
+kilbey~
+Kilbey~
+A small man stands here tending the compost pile.
+~
+Kilbey has been assigned an important, but disgusting job of taking care
+of the compost pile.  He takes his job quite seriously and doesn't like
+to be disturbed while he's burying the trash. If he is disturbed I'd hate
+to see what the consequences might be.  
+~
+386 512 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 3 0 49
+7 7 1
+P
+citizen
+S
+
+~
+F
+
+~
+#10767
+armor golem~
+an armor golem~
+An armor golem sits here watching you.
+~
+This golem is very good at his job and takes unkindly to anyone messing
+with the displays that are here.
+~
+66 2147745792 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 30
+6 6 3 524294 0 128
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#OBJECTS
+#10755
+french maid uniform~
+a tiny french  maid uniform~
+A tiny french maid uniform lays on the ground here.~
+use~
+9 0 9 4194304
+0 0 0 0
+1 1000 1000
+A
+17 1
+L
+1
+#10756
+stone disk~
+a stone disk~
+A stone disk lays on the ground here.
+~
+use~
+18 0 16385 0
+0 0 0 0
+0 0 0
+#10757
+law t-shirt~
+a law t-shirt~
+Its a nice law t-shirt that lays on the ground here.
+~
+use~
+9 0 9 0
+0 0 0 0
+2 2000 1000
+A
+4 -4
+L
+10
+#ROOMS
+#10755
+Dirt Path~
+  There is a small dirt path here.  A gate is to the north. You wonder
+what could be in the field that lies beyond.
+~
+0 0 2
+D0
+~
+gate~
+3 0 10758
+D2
+~
+~
+0 0 3087
+S
+#10756
+Flowering Field~
+  The field looks like a place of pure peace. Nothing could possible go
+wrong here. You do wonder what that large pile is to the north. Is it a
+compost heap?
+~
+0 0 2
+D3
+~
+~
+0 0 10757
+D0
+~
+~
+0 0 10763
+S
+#10757
+Flowering Field~
+  The field looks like a place of pure peace. Nothing could possible go
+wrong here. You do wonder what that large pile is to the north. Is it a
+compost heap?
+~
+0 0 2
+D3
+~
+~
+0 0 10758
+D0
+~
+~
+0 0 10762
+D1
+~
+~
+0 0 10756
+S
+#10758
+Flowering Field~
+  This seems to be a large field. You can see butterflies and bumble bees
+in it. There is a large tree house in the center, with a rope ladder to
+the north of it.
+~
+0 0 2
+D1
+~
+~
+0 0 10757
+D2
+~
+gate~
+2 0 10755
+D3
+~
+~
+0 0 10759
+D0
+~
+~
+0 0 10761
+S
+#10759
+Flowering Field~
+  The smells from this field are intoxicating. You see hundreds of
+different kinds of wild flowers. There is a large oak tree to the north.
+~
+0 0 2
+D1
+~
+~
+0 0 10758
+D0
+~
+~
+0 0 10760
+S
+#10760
+Flowering Field~
+  The smells from this field are intoxicating. You see hundreds of
+different kinds of wild flowers. There is a large oak tree tree to the
+north.
+~
+0 0 2
+D2
+~
+~
+0 0 10759
+D1
+~
+~
+0 0 10761
+D0
+~
+~
+0 0 10767
+S
+#10761
+Flowering Field~
+  This seems to be a large field. You can see butterflies and bumble bees
+in it. There is a large tree  house in the center, with a rope ladder to
+the north of it.
+~
+0 0 2
+D2
+~
+~
+0 0 10758
+D1
+~
+~
+0 0 10762
+D0
+~
+~
+0 0 10766
+D3
+~
+~
+0 0 10760
+S
+#10762
+Flowering Field~
+  This field looks like a place of pure peace. Nothing could possible go
+wrong here. You do wonder what that large pile is to the north. Is it a
+compost heap?
+~
+0 0 2
+D2
+~
+~
+0 0 10757
+D1
+~
+~
+0 0 10763
+D0
+~
+~
+0 0 10765
+D3
+~
+~
+0 0 10761
+S
+#10763
+Flowering Field~
+  This field looks like a place of pure peace. Nothing could possible go
+wrong here. You do wonder what that large pile is to the north. Is it a
+compost heap?
+~
+0 0 2
+D2
+~
+~
+0 0 10756
+D0
+~
+~
+0 0 10764
+D3
+~
+~
+0 0 10762
+S
+#10764
+Flowering Field~
+  The odors from the compost heap, to the north, can be smelled even
+here. You heard that Druids have a tendency to save their garbage in
+large piles. It enriches the soil or some such nonsense. Whatever the
+reason, all you know is the smell of festering  garbage stinks.
+~
+0 0 2
+D0
+~
+~
+0 0 10771
+D3
+~
+~
+0 0 10765
+D2
+~
+~
+0 0 10763
+S
+#10765
+Flowering Field~
+  The odors from the compost heap to the north can be smelled even here.
+You heard that Druids have a tendency to save their garbage in large
+piles. It enriches the soil or some such nonsense. Whatever the reason,
+all you know is the smell of festering garbage stinks.
+~
+0 0 2
+D0
+~
+~
+0 0 10771
+D3
+~
+~
+0 0 10765
+D2
+~
+~
+0 0 10763
+S
+#10766
+Faerie Ring~
+  You are standing in the center of a field. There is a rope ladder from
+the tree house coming down into a large circle of grass, which is a
+darker green than the rest of the field. You have heard that this is
+called a Faerie Ring. Where are the Faeries?
+~
+0 0 2
+D3
+~
+~
+0 0 10767
+D2
+~
+~
+0 0 10761
+D1
+~
+~
+0 0 10765
+D0
+~
+~
+0 0 10770
+D4
+~
+trapdoor~
+3 0 10776
+S
+#10767
+Flowering Field~
+  The smells from this field are intoxicating. You see hundreds of
+different kinds of wild flowers. There is a large oak tree to the north.
+~
+0 0 2
+D2
+~
+~
+0 0 10760
+D0
+~
+~
+0 0 10768
+D1
+~
+~
+0 0 10766
+S
+#10768
+Flowering Field~
+  The smells from this field are intoxicating. You see hundreds of
+different wild flowers. There is a large oak tree to the north.
+~
+0 0 2
+D1
+~
+~
+0 0 10770
+D2
+~
+~
+0 0 10767
+D0
+~
+~
+0 0 10775
+S
+#10769
+Compost Heap~
+  A place of rot and decay. Why do the Druids think this helps the
+environment again? It may be good for the environment, but it is very bad
+for your boots.
+~
+0 0 2
+D1
+~
+~
+0 0 10771
+D0
+~
+~
+0 0 10773
+D3
+~
+~
+0 0 10770
+D2
+~
+~
+0 0 10765
+P
+dump
+S
+#10770
+Flowering Field~
+  This seems to be a large field. You can see butterflies and bumble bees
+in it. There is a large tree  house in the center, with a rope ladder to
+the south.
+~
+0 0 2
+D2
+~
+~
+0 0 10766
+D1
+~
+~
+0 0 10769
+D0
+~
+~
+0 0 10774
+D3
+~
+~
+0 0 10768
+S
+#10771
+Compost Heap~
+  This place reeks of decay. You wonder why the Druids think this would
+help the earth? Again you wonder why you're here.
+~
+0 0 4
+D2
+~
+~
+0 0 10764
+D0
+~
+~
+0 0 10772
+D3
+~
+~
+0 0 10769
+P
+dump
+S
+#10772
+Compost Heap~
+  This seems to be the worst part of the heap. As you walk along you step
+in something. You don't even bother to look down to see what it was. Why
+are you here again?
+~
+0 0 2
+D2
+~
+~
+0 0 10771
+D3
+~
+~
+0 0 10773
+P
+dump
+S
+#10773
+Compost Heap~
+  This place stinks of decay. You wonder why you are in this place. Wait,
+is that a magical artifact you see! No, it's just an old kiwi.
+~
+0 0 2
+D3
+~
+~
+0 0 10774
+D2
+~
+~
+0 0 10769
+D1
+~
+~
+0 0 10772
+P
+dump
+S
+#10774
+Flowering Field~
+  This seems to be a large field. You can see butterflies and bumble bees
+in it. There is a large tree house in the center, with a rope ladder to
+the south of it.
+~
+0 0 2
+D3
+~
+~
+0 0 10775
+D2
+~
+~
+0 0 10770
+D1
+~
+~
+0 0 10773
+S
+#10775
+Lightly Wooded Area~
+  This area has a lot of small trees, along with the large oak tree. It
+seems to be a small garden of sorts.
+~
+0 0 2
+D2
+~
+~
+0 0 10768
+D1
+~
+~
+0 0 10774
+S
+#10776
+By the Rope Ladder~
+  Your standing in the entry way to a large castle.. A long hallway is
+east and there is a trapdoor in the floor.
+~
+0 262152 8
+D5
+~
+trapdoor~
+3 0 10766
+D1
+~
+~
+0 0 10777
+S
+#10777
+Hallway~
+  A long hallway. 
+~
+0 262152 0
+D1
+~
+~
+0 0 10778
+D3
+~
+~
+0 0 10776
+S
+#10778
+Bend in the Hallway~
+  There is a picture of Halon here. To the south there is a bedroom, and
+a long hallway is to the north.
+~
+0 262152 0
+D2
+~
+~
+0 0 10779
+D0
+~
+~
+0 0 10780
+D3
+~
+~
+0 0 10777
+S
+#10779
+Guest Bedroom~
+  A small, but well furnished bedroom. Maybe Bannor will invite you to
+stay the night.
+~
+0 262152 0
+D0
+~
+Door~
+3 0 10778
+S
+#10780
+Hallway~
+  A long hallway.
+~
+0 262152 0
+D2
+~
+~
+0 0 10778
+D0
+~
+~
+0 0 10781
+S
+#10781
+Hallway~
+  A long hallway.
+~
+0 262152 0
+D2
+~
+~
+0 0 10780
+D1
+~
+Door~
+1 0 10782
+D0
+~
+~
+0 0 10783
+S
+#10782
+Pantry~
+  This room is slightly colder then the rest of the tree house. All you
+see is fresh  fruit and vegetables. How can Bannor live without meat!
+~
+0 0 0
+D3
+~
+Door~
+1 0 10781
+S
+#10783
+Bend in the Hallway~
+  There is a picture of Elsdragon on the wall here. The long hallway
+continues to the west and south of you.
+~
+0 262152 0
+D2
+~
+~
+0 0 10781
+D3
+~
+~
+0 0 10784
+S
+#10784
+Hallway~
+  A long hallway.
+~
+0 262152 0
+D1
+~
+~
+0 0 10783
+D0
+~
+~
+1 0 10790
+D3
+~
+~
+0 0 10785
+S
+#10785
+Hallway~
+  A long hallway.
+~
+0 262152 0
+D1
+~
+~
+0 0 10784
+D2
+~
+door~
+39 10326 10786
+D3
+~
+~
+0 0 10787
+S
+#10786
+Bannor's Master Suite~
+ There are enough potted plants and trees in here to make it a forest! In
+fact the roof is made from the natural covering of the plants that are
+growing here. In the center of the room there is a giant hemp hammock.
+Looks like there is enough room for a whole party of people. On the wall
+there is a portrait of Zifnab. What an odd picture for this room.
+~
+0 262708 3
+D0
+~
+Door~
+39 1001 10785
+P
+House
+S
+#10787
+Hallway~
+  A long hallway. 
+~
+0 262152 0
+D1
+~
+~
+0 0 10785
+D3
+~
+~
+0 0 10788
+S
+#10788
+Hallway~
+  A long hallway.
+~
+0 262152 0
+D1
+~
+~
+0 0 10787
+D0
+~
+~
+0 0 10789
+S
+#10789
+Implements of war~
+  This room is dedicated to Bannor's friend Luther. In display cases,
+which line the walls, are various kinds of  weapons and armor that Luther
+once wore.  Guarding this display is a large armor golem.
+~
+0 262152 0
+D2
+~
+~
+0 0 10788
+S
+#10790
+Greenhouse~
+  This seems to be where Bannor grows all his food. You see lots of yummy
+treats like kiwi, pineapple, pears, oranges and some lemons. You also
+notice a small sunroof up.
+~
+0 262152 0
+D2
+~
+~
+0 0 10784
+D4
+~
+sunroof~
+3 0 10791
+S
+#10791
+Aviary~
+  This is where Bannor keeps his many birds and other flying wildlife.
+Most seem common, though a few are exotic. A huge nest is here, you
+wonder what occupies it.
+~
+0 262144 2
+D5
+~
+sunroof~
+3 0 10790
+S
+#ZONE
+#10755
+Bannor's Tree house~
+10791 20 2
+M 0     10767     1     10789    armor golem
+M 0     10766     1     10771    Kelby
+E 0     10756     10     5    key
+M 0     10762     5     10790    kiwi
+M 0     10765     3     10767    swarm of Bees
+M 0     10765     3     10764    swarm of bees
+M 0     10765     3     10774    swarm of bees
+M 0     10764     1     10766    faerie
+M 0     10763     1     10772    insect lord
+M 0     10755     2     10755    druid
+M 0     10755     2     10755    druid
+M 0     10759     1     10775    oak tree
+M 0     10757     5     10759    butterfly
+M 0     10757     5     10761    butterfly
+M 0     10757     5     10765    butterfly
+M 0     10758     1     10785    pet rock
+M 0     10756     1     10791    bird
+M 0     10760     3     10783    broom
+M 0     10761     2     10779    maid
+E 0     10755     30     5    french maid uniform
+*
+D 0     10776     5     1
+D 0     10766     4     1
+D 0     10758     2     1
+D 0     10755     0     1
+D 0     10785     2     2
+D 0     10786     0     2
+S
