@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/04 02:07:28 $
-*  $Revision: 1.36 $
+*  $Date: 1999/03/05 06:56:09 $
+*  $Revision: 1.37 $
 */
 
 #include "config.h"
@@ -231,16 +231,16 @@ int run_the_game(int port)
 
     int s; 
     
+#ifdef JAVA
+    start_java();
+#endif
+
     log("Signal trapping.");
     signal_setup();
   
     log("Opening mother connection.");
     s = init_socket(port);
   
-#ifdef JAVA
-    start_java();
-#endif
-
     boot_db();
 
     if(USE_whod)
