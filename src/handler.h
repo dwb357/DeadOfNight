@@ -3,8 +3,8 @@
 *  Usage: Various routines for moving about objects/players               *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:21 $
-*  $Revision: 1.15 $
+*  $Date: 1998/07/16 07:28:51 $
+*  $Revision: 1.16 $
 ************************************************************************* */
 
 #include "events.h"
@@ -91,10 +91,11 @@ private:
     void init(char_data* holder, char_data* caster,
 		  int spell_type, word aff_type, 
 		  word duration, int mana_cost);
-    void set_affects(va_list affects);
-    void set_affects(int count, raw_affect* affects);
 
 protected:
+    void set_affects(int count, raw_affect* affects);
+    void set_affects(va_list affects);
+
     affected_type* m_next;	// should use a list<affected_type*>...
     word m_type;		/* The type of spell that caused this      */
     word m_duration;		/* For how long its effects will last      */
