@@ -7,9 +7,9 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 07:01:23 $
-*  $Revision: 1.53 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "constants.h"
@@ -363,9 +363,9 @@ bool CAN_GO_HUMAN(room_data* rp, int door);
 
 extern experience_t EXP_TO_LEVEL(char_data* ch, int level);
 
-#define IS_UID_CHAR(str)	((str)[0] == '#' && (str)[1] == 'c')
-#define IS_UID_ROOM(str)	((str)[0] == '#' && (str)[1] == 'r')
-#define IS_UID_OBJ(str)		((str)[0] == '#' && (str)[1] == 'o')
+#define IS_UID_CHAR(str)	((str)[0] == '#' && (str)[1] == DATATYPE_CHAR)
+#define IS_UID_ROOM(str)	((str)[0] == '#' && (str)[1] == DATATYPE_ROOM)
+#define IS_UID_OBJ(str)		((str)[0] == '#' && (str)[1] == DATATYPE_OBJ)
 
 #include "regen.h"
 
