@@ -3009,6 +3009,8 @@ Valasar or Sadis, either on the mud, or through:
 
   We appreciate your understanding,
        Sadis
+
+See also:  CLAN REQUIREMENTS
 #
 "Solarians"
   
@@ -3055,6 +3057,28 @@ channels, more may be coming later:
 	     'shout help' and have it do something productive.
 
 See also: DEAFEN
+#
+"CLAN REQUIREMENTS"
+  Each clan must go through a process after a sponsor is found who
+supports the initial concept.  This process is intended to ensure that
+clans will have purpose, and appeal to players.  Through extending the
+process of clan creation, the clans at Dead of Night should thrive, and 
+provide a better atmosphere for role playing.  Clans will be expected 
+to be based on role-playing, such that clans will not exist for purely 
+out of character goals.
+  During the approval process, the sponsor and leader should both be 
+available to speak with Valasar and Sadis, to discuss the workings of 
+the clan.  Our purpose is to identify potential problems, and address 
+solutions.  The clan charter will also be discussed.  This is a 
+document which outlines the clan more specifically than the help file.
+Among other things, this document includes what is expected of its 
+members, and sponsor.  This need not be available outside the clan, but 
+is required before the clan will be created.
+  Further, each of the aclan commands, unless the defaults are 
+sufficient, should have an associated aclan level requirement.  The max 
+aclan level is also alterable, if that is also needed to fit your 
+needs.
+
 #
 "BURNING HANDS"
 Type:   mage
