@@ -1109,7 +1109,7 @@ painted blue.  Looking closer, you can see that the residents of this
 village are dressed in various shades of blue.  You notice a sign
 standing here.
 ~
-0 0 2
+0 576 2
 D2
 ~
 Village Gate~
@@ -1131,7 +1131,7 @@ Peering into the village to the south, you see the seemingly defenseless
 Munchkin residents, each dressed in shades of blue and going about their
 everyday chores.  
 ~
-0 0 1
+0 576 1
 D0
 ~
 Outside the Village~
@@ -1148,7 +1148,7 @@ to the north. The village path continues to the south and east, leading
 to the quaint homes of the Munchkins themselves.  The air smells faintly
 of daisies, and a kind of serenity permeates the area.
 ~
-0 0 1
+0 576 1
 D2
 ~
 West Avenue~
@@ -1165,7 +1165,7 @@ charged with goodwill.  Even the faded yellow cobblestones seem to
 radiate happiness.  The entrance to the village is to the north, or you
 may continue in any other direction into town.
 ~
-0 0 1
+0 576 1
 D0
 ~
 Village Gate~
@@ -1190,7 +1190,7 @@ you from continuing north, but you may continue west along the northern
 wall or south into town.  A humble home is to your east, with a small
 yard neatly adorned with daisies.
 ~
-0 0 1
+0 576 1
 D3
 ~
 Main Street~
@@ -1212,7 +1212,7 @@ assortment of odd items strewn about the spotless room, some of them
 looking quite useful!  Perhaps the shopkeeper will provide you with a
 list of his inventory.
 ~
-0 152 0
+0 728 0
 D1
 ~
 West Avenue~
@@ -1225,7 +1225,7 @@ Village.  The General Store is to your west, and the rest of the town
 lies to your east.  Beautiful wildflowers adorn each side of the road,
 and their delightful spring-like scent permeates the air. 
 ~
-0 0 1
+0 576 1
 D0
 ~
 West Avenue~
@@ -1250,7 +1250,7 @@ the residents of this quaint village conduct their daily business.  To
 the south, you can see the Village Square, and the fountain.  Far to the
 west is the General Store, and the village entrance is far to the north.
 ~
-0 0 1
+0 576 1
 D0
 ~
 Main Street~
@@ -1276,7 +1276,7 @@ from the busier part of town to the west.  To the east is a quaint
 dwelling, very modest but strikingly neat.  A faint smell of apple pie
 and wildflowers compliments the atmosphere perfectly.
 ~
-0 0 1
+0 576 1
 D0
 ~
 East Avenue~
@@ -1302,7 +1302,7 @@ bustle there, going about some undecided business.  A bird sings
 cheerfully nearby, and the tempting smells of something savory cooking
 makes the atmosphere  positively charged with life.
 ~
-0 0 1
+0 576 1
 D0
 ~
 West Avenue~
@@ -1325,7 +1325,7 @@ center of the square, with a couple of children padding their feet in its
 refreshing water.  A savory smell fills your nostrils, something
 delicious must be cooking nearby!
 ~
-0 0 1
+0 576 1
 D0
 ~
 main street~
@@ -1352,7 +1352,7 @@ aroma from something savory cooking nearby, and the sounds of children
 laughing and mothers scolding reaches your ears from the busier part of
 town.
 ~
-0 0 1
+0 576 1
 D0
 ~
 East Avenue~
@@ -1378,7 +1378,7 @@ sounds of activity to the northeast complete the peaceful atmosphere.
 Various beautiful wildflowers adorn each side of the road, as if begging
 you to stay!
 ~
-0 0 1
+0 576 1
 D0
 ~
 West Avenue~
@@ -1399,7 +1399,7 @@ Looking south, you can see the Southern Gate.  Looking north, you can see
 the Main Square and the fountain.  East and west are quieter parts of
 town, taking you to the village edges.
 ~
-0 0 1
+0 576 1
 D0
 ~
 Main Street~
@@ -1426,7 +1426,7 @@ from that direction.  Enticing aromas beckon you toward the center of
 town, where something savory must be cooking!  To the east, you see a
 brightly painted dwelling.         
 ~
-0 0 1
+0 576 1
 D0
 ~
 East Avenue~
@@ -1452,7 +1452,7 @@ side of the village, with beautiful wildflowers adorning its sides along
 the way.  The main part of town seems to be to the northeast, as you hear
 joyful sounds of playing and conversation from that direction.
 ~
-0 0 1
+0 576 1
 D0
 ~
 West Avenue~
@@ -1470,7 +1470,7 @@ patchwork.  East and west lead you to quieter corners of town.  Pleasant
 smells come from all directions, and cheerful sounds fill the air. The
 Village practically oozes goodwill.
 ~
-0 0 1
+0 576 1
 D0
 ~
 Main Street~
@@ -1499,7 +1499,7 @@ be the busier part of the village, as sounds and smells fill your senses
 from that direction.  To the east, you see a house that is painted in
 bright colors.
 ~
-0 0 1
+0 576 1
 D0
 ~
 East Avenue~
@@ -1520,7 +1520,7 @@ to the north.  Upon the gate is a sign, hardly decipherable from its
 weather-beaten age.  Below your feet is a path of yellow bricks, shiny as
 they can be, and stretching south as far as the eye can see!
 ~
-0 0 2
+0 576 2
 D0
 This sturdy gate looks like it was designed to keep someone out.  Hope it's not locked!~
 Main Street~
@@ -1543,7 +1543,7 @@ the wind has been driven away, and the stillness is maddening.  The only
 sound you hear is that of some small animal scurrying to get away from
 you.  Peering into the trees is in vain, for you can see nothing in them.
 ~
-0 0 3
+0 576 3
 D2
 ~
 Bleak Forest~
@@ -1561,7 +1561,7 @@ as if trying to warn you of the danger.  The trees completely block light
 from above, but seem to do so on sheer willpower, for they seem dead in
 appearance with no foliage to form a canopy.
 ~
-0 0 3
+0 576 3
 D2
 ~
 Bleak Forest~
@@ -1578,7 +1578,7 @@ direction of escape the way from which you came.  The trees seem to hate
 life, for they allow no light from above nor movement of virtually any
 kind, and they most definately seem unhappy with your appearance!
 ~
-0 0 3
+0 64 3
 D1
 ~
 Bleak Forest~
@@ -1592,7 +1592,7 @@ from above nor wind from any direction make it impossible to tell from
 which direction you came, or which direction you should go!  The forest
 itself seems to whisper to you, urging you to turn tail and run!
 ~
-0 0 3
+0 576 3
 D0
 ~
 Bleak Forest~
@@ -1617,7 +1617,7 @@ muggy and hard to breathe.  What little bit of light filters through the
 treetops has a greenish tint, giving the forest an ominous feel.  Somehow
 you perceive that the very trees of this forest hate you.
 ~
-0 0 3
+0 576 3
 D0
 ~
 Bleak Forest~
@@ -1643,7 +1643,7 @@ Wildflowers adorn each side of the road, with beautiful butterflies
 competing with them for your attention.  A dark and forbidding forest
 looms to the west.  
 ~
-0 0 2
+0 576 2
 D0
 ~
 Yellow Brick Road~
@@ -1664,7 +1664,7 @@ simple furnishings lie scattered about, roughly hewn from some type of
 dark hardwood.  The cupboards are bare, and there are no signs of life
 within, save the mice that scurried away at your intrusion.
 ~
-0 8 0
+0 584 0
 D1
 ~
 Bleak Forest~
@@ -1678,7 +1678,7 @@ trees seem to intentionally block the sun from providing you with its
 warmth.  Every direction looks the same, save west, where you see a small
 cabin.
 ~
-0 0 3
+0 64 3
 D0
 ~
 Bleak Forest~
@@ -1703,7 +1703,7 @@ and hard to breathe.  What little bit of light filters in through the
 treetops has a dark tint, giving the forest an ominous feel.  Somehow you
 can tell that the trees of this forest hate you.
 ~
-0 0 3
+0 576 3
 D0
 ~
 Bleak Forest~
@@ -1728,7 +1728,7 @@ far as the eye can see.  Wildflowers adorn each side of the road, with
 beautiful butterflies competing with them for your attention. A dark and
 forbidding forest looms to the west.
 ~
-0 0 2
+0 576 2
 D0
 ~
 Yellow Brick Road~
@@ -1749,7 +1749,7 @@ as far as the eye can see.  Wildflowers adorn both sides of the road,
 with beautiful butterflies competing with them for your attention.  Birds
 sing all around, what a beautiful place!
 ~
-0 0 2
+0 576 2
 D0
 ~
 Yellow Brick Road~
@@ -1767,7 +1767,7 @@ north, and it seems some smaller saplings are headed that way as well!
 If only they would release a bit more light from above to guide your
 steps...
 ~
-0 0 3
+0 576 3
 D0
 ~
 Bleak Forest~
@@ -1780,7 +1780,7 @@ through the forest.  The trees close in behind you, making it impossible
 to go back the way you came.  They block out all entrances save east, as
 if leading you deeper into the bleakest depths of their forest.
 ~
-0 0 3
+0 576 3
 D1
 ~
 Bleak Forest~
@@ -1794,7 +1794,7 @@ beautiful butterflies competing with them for your attention. To the
 east, a path of some sort leads to a hidden destination, but it doesn't
 appear to be very inviting.
 ~
-0 0 2
+0 576 2
 D0
 ~
 Yellow Brick Road~
@@ -1815,7 +1815,7 @@ catch a slight whiff of decay, and hear the bones of small dead creatures
 crunching underfoot.  The only sound is the chilling breeze whistling
 throught the tree branches.
 ~
-0 4 3
+0 580 3
 D1
 ~
 Dark Path~
@@ -1833,7 +1833,7 @@ light filters through the trees above, making everything you see appear
 somewhat clouded.  You are faintly able to make out the image of a dark
 fortress to the east, perhaps at the end of the path.
 ~
-0 0 3
+0 576 3
 D1
 ~
 Dark Path~
@@ -1850,7 +1850,7 @@ stench of death and decay is so strong here that it seems perhaps the
 very ground itself is dead!  Just to the east is a lowered drawbridge
 leading to the blackened fortress.
 ~
-0 0 3
+0 576 3
 D1
 ~
 Bridge~
@@ -1868,7 +1868,7 @@ evil.  To the west, a dark path leads off through the trees.  Looking
 down, you see a dark and slimy moat.  The smell of decay is almost
 overpowering.
 ~
-0 0 2
+0 64 2
 D1
 ~
 Black Castle~
@@ -1889,7 +1889,7 @@ There are cots and beds scattered around haphazardly.  There is a broken
 table lying in one corner, and a few uncomfortable looking chairs.  Tufts
 of dark fur are on nearly everything here.
 ~
-0 0 0
+0 576 0
 D2
 ~
 Black Castle~
@@ -1906,7 +1906,7 @@ There is a small cot in one corner, and a rickety desk and chair are
 here.  A small plate sits on the table, but its contents have long since
 been looted by the resident rats.
 ~
-0 0 0
+0 576 0
 D2
 ~
 Black Castle~
@@ -1923,7 +1923,7 @@ can see the faint outlines of where weapons or tapestries used to hang
 but have long since been removed.  Cobwebs fill every corner, and in fact
 hang so low from the ceiling that it is difficult to walk.
 ~
-0 65536 0
+0 66112 0
 D0
 ~
 Black Castle~
@@ -1948,7 +1948,7 @@ the remains of an elven warrior hang by a tattered and greasy rope.  His
 uniform is barely clutching to his bones due to the many holes, but
 intact is a shiny medal attached to the left side of the chest.
 ~
-0 65536 0
+0 66112 0
 D0
 ~
 black castle~
@@ -1971,7 +1971,7 @@ death, and even the large webs hanging from every corner seem to have
 been abandoned by their inhabitants.  There is a small doorway on the
 south wall of the room.
 ~
-0 65536 0
+0 66112 0
 D0
 ~
 Black Castle~
@@ -1991,7 +1991,7 @@ Black Castle~
 to what may have been used as guest quarters.  A spiraling staircase
 leads up from here to the tower above. 
 ~
-0 65536 0
+0 66112 0
 D0
 ~
 Black Castle~
@@ -2017,7 +2017,7 @@ depths below.  The tower is completely dark, preventing you from seeing
 in any direction and preventing you from seeing how close you are to the
 top.
 ~
-0 9 0
+0 585 0
 D4
 ~
 Tower~
@@ -2034,7 +2034,7 @@ comfortable bed, a large table, and a few nice chairs are here.   A
 number of books rest inside a locked glass case.  There is a faint dusty
 smell here, like an old library.
 ~
-0 8 0
+0 584 0
 D5
 ~
 Tower~
@@ -2048,7 +2048,7 @@ centuries.  Stepping into it, the water seems unusually thick, as if the
 moat may not be filled with water at all, but rather has been filled with
 thick, black blood.
 ~
-0 65536 6
+0 66112 6
 D4
 ~
 ~
@@ -2062,7 +2062,7 @@ plantlife adorn both sides of the road, supporting a multitude of equally
 beautiful insects that seem to be playing some sort of innocent child's
 game.
 ~
-0 0 2
+0 576 2
 D0
 ~
 Yellow Brick Road~
@@ -2080,7 +2080,7 @@ something about the smell of the flowers, the peaceful clam, and the
 beauty of it all brings a lull to your senses. Somehow lying down to
 dream sounds like a fine idea right about now!
 ~
-0 65664 4
+0 66240 4
 D2
 ~
 poppy field~
@@ -2101,7 +2101,7 @@ direction except north, where you see a road of yellow brick.  Something
 about the smell of the flowers seems to dull your senses, making it
 difficult to concentrate.
 ~
-0 65664 4
+0 66240 4
 D0
 ~
 yellow brick road~
@@ -2121,7 +2121,7 @@ Poppy Field~
 direction.  Something about the flowers seems to dull your senses, making
 it difficult to concentrate.
 ~
-0 65664 4
+0 66240 4
 D2
 ~
 poppy field~
@@ -2141,7 +2141,7 @@ Poppy Field~
 direction.  Something about the flowers seems to dull your senses, making
 it difficult to concentrate.
 ~
-0 65664 4
+0 66240 4
 D0
 ~
 poppy field~
@@ -2162,7 +2162,7 @@ direction except south, where you see a road of yellow brick.  Something
 about the flowers seems to dull your senses, making it difficult to
 concentrate.     
 ~
-0 65664 4
+0 66240 4
 D0
 ~
 poppy field~
@@ -2182,7 +2182,7 @@ Poppy Field~
 see.  Something about the smell of the flowers seems to dull your senses,
 making it difficult to concentrate.    
 ~
-0 65664 4
+0 66240 4
 D0
 ~
 poppy field~
@@ -2201,7 +2201,7 @@ Yellow Brick Road~
   Standing on a wide road of yellow brick, you can see a field of
 alluring bright flowers to the north, and a sparkling city to the south.
 ~
-0 0 2
+0 576 2
 D0
 ~
 Poppy Field~
@@ -2218,7 +2218,7 @@ like... well, emeralds.  The Wizard waits inside to speak with you.  The
 gate seems well-guarded, and with apparent good reason.  Such a beautiful
 city, who wouldn't want to peer inside?
 ~
-0 0 2
+0 576 2
 D0
 ~
 Yellow Brick Road~
@@ -2236,7 +2236,7 @@ it all seems to shimmer with a bright shade of green.  The citizens
 casually glance your way with mild interest, smile, then turn back to
 their business.
 ~
-0 0 1
+0 576 1
 D2
 ~
 emerald city~
@@ -2257,7 +2257,7 @@ city was built is a wonder, as is how anyone manages to find his way
 around this maze of streets!  The residents here must have some magical
 ability.
 ~
-0 0 1
+0 576 1
 D0
 ~
 Emerald City Gate~
@@ -2282,7 +2282,7 @@ green lustre, and is spotlessly clean.  Although beautiful, however, it
 lacks the feeling of home.  Now just to find the Wizard and have him send
 you home!
 ~
-0 0 1
+0 576 1
 D0
 ~
 Emerald City~
@@ -2304,7 +2304,7 @@ be going about their business.  Looking north, you can see the main gate
 in the distance.  Looking south, you can see some kind of square.  East
 and west?  You can see no difference.
 ~
-0 0 1
+0 576 1
 D0
 ~
 Emerald City~
@@ -2329,7 +2329,7 @@ more the color of mold, and it seems that you can even smell its source,
 as there is a faint repugnant odor here.  A manhole in the street leads
 to unknown depths.
 ~
-0 1 1
+0 577 1
 D2
 ~
 emerald city~
@@ -2350,7 +2350,7 @@ Your wandering eye happens to stray across a street drain cover that
 hasn't been put on properly.  You can't quite see down into it, you'll
 have to climb down if you want to investigate properly...
 ~
-0 0 1
+0 576 1
 D0
 ~
 emerald city~
@@ -2377,7 +2377,7 @@ things, none of which are worth buying.  Directly to the south, you can
 see the door to a large building that sparkles just like everything else
 here.
 ~
-0 0 1
+0 576 1
 D0
 ~
 emerald city~
@@ -2405,7 +2405,7 @@ are cracked and chipped, as if the residents have been chipping pieces
 off to sell.  Garbage is piled in the street, and there is a strong odor
 of sewage here.
 ~
-0 0 1
+0 576 1
 D0
 ~
 Emerald City~
@@ -2426,7 +2426,7 @@ hear a merchant calling out her wares to sell.  To the north, you see the
 bright and shiny streets and the residents bustling about in them.  To
 the west is Emerald Hall.
 ~
-0 0 1
+0 576 1
 D0
 ~
 emerald city~
@@ -2443,7 +2443,7 @@ government.  The door looks like citizens have thrown rotten food
 articles on it.  You start to wonder what kind of city the Wizard is
 running here.  To the south an entrance leads into the city's ballroom.
 ~
-0 0 1
+0 576 1
 D0
 ~
 Emerald City~
@@ -2468,7 +2468,7 @@ area where the residents would rather rob you than wish you a good day.
 To the west you can see the door to City Hall, while to the north you can
 see an area that definately does not look inviting.
 ~
-0 0 1
+0 576 1
 D0
 ~
 Emerald City~
@@ -2485,7 +2485,7 @@ rest for a bit.  This room is finely decorated, and even contains a large
 basket of fruit.  You notice a small handwritten sign tacked to the back
 of the door.
 ~
-0 819212 0
+0 262732 0
 D1
 ~
 Emerald Hall~
@@ -2501,7 +2501,7 @@ place simply oozes richness, from the tapestries on the wall to the
 servants scurrying around.  Rich foreign rugs adorn the floor, and a
 servant immediately offers his services to remove your shoes!
 ~
-0 0 0
+0 576 0
 D0
 ~
 Emerald Hall~
@@ -2526,7 +2526,7 @@ desk and matching chair dominate the other.  There is a faintly canine
 smell in the air here.  The servants' quarters are to the south,  while
 the Hall's foyer lies to your east.
 ~
-0 0 0
+0 576 0
 D3
 ~
 emerald hall~
@@ -2543,7 +2543,7 @@ rest for a bit.  This room is finely decorated, with plush lounges and
 rockers inviting you to enjoy them, and a small table in the corner with
 a basket of fresh fruit.
 ~
-0 0 0
+0 576 0
 D1
 ~
 Emerald Hall~
@@ -2562,7 +2562,7 @@ decorated beautifully, a closer examination reveals them to be covered in
 dust.  To the west is a comfortable-looking sitting room, but your
 attention is drawn to the entrance to the throne room to the south.
 ~
-0 0 0
+0 576 0
 D0
 ~
 emerald hall~
@@ -2588,7 +2588,7 @@ and moth-eaten draperies hang loosely over the window.  To the north is
 another chamber of some sort, and the western door appears to lead into
 the ballroom.
 ~
-0 0 0
+0 576 0
 D3
 ~
 emerald hall~
@@ -2605,7 +2605,7 @@ rest for a bit.  This room is finely decorated, with plush lounges and
 rockers inviting you to enjoy them, and a small table in the corner with
 a basket of fresh fruit.
 ~
-0 0 0
+0 576 0
 D1
 ~
 Emerald Hall~
@@ -2623,7 +2623,7 @@ you'll notice that he has a somber look, being this near to greatness.
 To the north is the Hall's ballroom, and to the east is a large,
 comfortable-looking sitting room.
 ~
-0 0 0
+0 576 0
 D0
 ~
 Emerald Hall~
@@ -2648,7 +2648,7 @@ here, but are hardly occupied with nearly the provisions you would have
 expected for such a fine city.  A few baskets and wooden crates line the
 walls beneath the shelves, but these too are virtually empty.
 ~
-0 0 0
+0 576 0
 D3
 ~
 Emerald Hall~
@@ -2662,7 +2662,7 @@ source, creating an almost eerie feeling in the room that was not present
 on the streets of the city.  On the wall behind the throne, there is a
 huge cloth tapestry.
 ~
-0 0 0
+0 576 0
 D0
 ~
 Emerald Hall~
@@ -2685,7 +2685,7 @@ you might expect one so powerful to abstain from having anything he
 desires.  On the south wall, there is a large doorframe, but no door. 
 The area inside the frame shimmers with a silvery glow.
 ~
-0 0 0
+0 576 0
 D3
 ~
 Emerald Throne~
@@ -2706,7 +2706,7 @@ greenish light seems to come from everywhere and nowhere.  There is a
 large and ornate door to the south, and a door above with a small ladder
 leading up to it.
 ~
-0 264 0 8
+0 840 0 8
 D4
 ~
 Wizard's Chamber~
@@ -2723,7 +2723,7 @@ and potions litter a long table to one side.  Rich rugs adorn the floor.
 A large bed and a huge chair complete the accomodations.   A light seems
 to come from everywhere, although this chamber is underground.  
 ~
-0 1067296 0 8
+0 19296 0 8
 D0
 ~
 Antechamber~
@@ -2740,7 +2740,7 @@ purpose.  It's very damp in here, and there is a smell of rotten things.
 A greenish light seems to come from everywhere and nowhere.  There are
 cabinets along the wall, filled with unrecognizable junk and books.
 ~
-0 1067264 0 8
+0 19264 0 8
 D1
 ~
 Quarters of the Necromancer~
@@ -2758,7 +2758,7 @@ furnishings are arranged neatly around the room covered in various
 brightly colored decorations.  This is a very happy home, as if decorated
 by a child's imagination.
 ~
-0 8 0
+0 584 0
 D3
 ~
 East Avenue~
@@ -2771,7 +2771,7 @@ colored quilts.  A small bag contains yarn and needles.  Flowers in
 bright pots decorate the windowsill, alongside a freshly baked pie. 
 (Apple, it seems?)  Everything is very neat and orderly, and very homey.
 ~
-0 8 0
+0 584 0
 D3
 ~
 East Avenue~
@@ -2786,7 +2786,7 @@ however.  The walls are painted a bright, cheery blue, and the
 furnishings scatter a few happy reds and yellows around the room, making
 it quite an inviting place to stay!
 ~
-0 8 0
+0 584 0
 D3
 ~
 East Avenue~
@@ -2800,7 +2800,7 @@ orange decorations.  The furninshings are as modest as the rest of the
 village, but it seems that the Munchkins are quite satisfied with their
 happy home.  
 ~
-0 8 0
+0 584 0
 D3
 ~
 East Avenue~
@@ -2813,7 +2813,7 @@ chairs with brightly colored cushions dominate the room, as if it is used
 for a meeting area of some sort.  A single low bed rests in the corner, 
 covered by a richly embroidered comforter.  Wonder who could live here?
 ~
-0 8 0
+0 584 0
 D3
 ~
 East Avenue~
@@ -2826,7 +2826,7 @@ once served as shelves now lie crumpled on the floor like old rags.  A
 thick coating of dust covers everything, and fills your nostrils making
 it difficult to breathe.
 ~
-0 0 0
+0 576 0
 D0
 ~
 Black Castle~
@@ -2837,7 +2837,7 @@ Black Castle~
   This small room is what obviously used to be guest quarters.  No way to
 tell what happened to the guests, because the room is now totally bare.
 ~
-0 0 0
+0 576 0
 D0
 ~
 Black Castle~
@@ -2849,7 +2849,7 @@ Going Home!~
 north, but no door.  The air inside the frame shimmers with a silvery
 light.
 ~
-0 17801 0 8
+0 18377 0 8
 D0
 ~
 behind the curtain~
@@ -2861,7 +2861,7 @@ Behind The Curtain~
 south wall, but no door.  The air inside the doorframe shimmers with a
 silvery light.
 ~
-0 148877 0 8
+0 18381 0 8
 D2
 ~
 main square~
@@ -2874,7 +2874,7 @@ filters down from the street above.  You can faintly hear what sounds
 like giant sewer rats splashing through the tunnels, but it is impossible
 to tell which direction the sound is coming from in the darkness.
 ~
-0 268 0 8
+0 844 0 8
 D4
 ~
 Emerald City~
@@ -2895,7 +2895,7 @@ to be seen in any direction.  You can faintly hear what sounds like giant
 sewer rats splashing through the tunnels, but it is impossible to tell
 which direction the sound is coming from in the darkness.
 ~
-0 257 0 8
+0 833 0 8
 D2
 ~
 Sewers~
@@ -2917,7 +2917,7 @@ but the scarce light makes it impossible to tell what may have made them.
 Faint splashing sounds fill your ears from the distance, but your sense
 of direction is quickly lost in these twisting underground tunnels.
 ~
-0 257 0 8
+0 833 0 8
 D1
 ~
 sewers~
@@ -2934,7 +2934,7 @@ overwhelming.  You can faintly hear what sounds like giant sewer rats
 splashing through the tunnels, but it is impossible to tell which
 direction the sound is coming from through the dense darkness.
 ~
-0 257 0 8
+0 833 0 8
 D0
 ~
 sewers~
@@ -2956,7 +2956,7 @@ what sounds like giant sewer rats splashing through the tunnels, but it
 is impossible to tell which direction the sound is coming from in the
 dense darkness.
 ~
-0 256 0 8
+0 832 0 8
 D0
 ~
 sewers~
@@ -2973,7 +2973,7 @@ allowed in from any direction. You hear a faint murmuring sound from
 somewhere nearby, but your sense of direction is completely lost in these
 underground tunnels.  
 ~
-0 257 0 8
+0 833 0 8
 D0
 ~
 catacombs~
@@ -2994,7 +2994,7 @@ wooden door to the east, and you can hear what sounds like voices behind
 it.  To the south and west are dark tunnels leading to some unknown
 underground destination.
 ~
-0 257 0 8
+0 833 0 8
 D1
 ~
 underground room~
@@ -3012,7 +3012,7 @@ room; the air is acrid and makes your eyes sting.  There is a large table
 here, and a few odds and ends that no one has botherd to sort through
 yet.
 ~
-0 264 0 10
+0 840 0 10
 D3
 ~
 Catacombs~
@@ -3025,7 +3025,7 @@ filters down from the grate above.  You can faintly hear what sounds like
 giant sewer rats splashing through the tunnels, but it is impossible to
 tell which direction the sound is coming from in the darkness.
 ~
-0 256 0 8
+0 832 0 8
 D4
 ~
 Emerald City~
@@ -3042,7 +3042,7 @@ rats scurrying around in the distance, but you are unable to tell whether
 the sounds are moving toward or away from you.  There is no light at all,
 so your sense of direction is quickly lost in these underground tunnels.
 ~
-0 257 0 8
+0 833 0 8
 D0
 ~
 Catacombs~
@@ -3060,7 +3060,7 @@ whether the sounds are moving toward or away from you.  There is no light
 at all, so your sense of direction is quickly lost in these underground
 tunnels.
 ~
-0 257 0 8
+0 833 0 8
 D0
 ~
 catacombs~
@@ -3081,7 +3081,7 @@ fills your nostrils, and butterflies gently grace them with their
 presence.  Far to the south appears to be a small, brightly colored
 village.
 ~
-0 0 2
+0 576 2
 D2
 ~
 ~
@@ -3098,7 +3098,7 @@ trees to the northwest, and feel an odd stiff breeze from that direction.
 The daisies give the air a fresh, clean scent, and the distant chirping
 of birds completes the serene atmosphere.
 ~
-0 0 0
+0 576 0
 D1
 ~
 ~
@@ -3116,7 +3116,7 @@ direction, but seems to originate from nowhere, as the trees themselves
 do not rustle in the wind.  Far to the east is a field of daisies, with a
 daisy-lined path leading the way. 
 ~
-0 0 0
+0 576 0
 D1
 ~
 ~
