@@ -475,8 +475,8 @@ bulge on his arms, and his chest appears slightly larger than the last
 wine barrel you saw.  Having this man for an enemy is about the worst 
 mistake one might make.
 ~
-3 0 750 A 3
-50 -20 -20 3000 6d6+50
+3 0 750 A 5
+65 -44 -44 65d8+2954 7d8+34
 10000 750000
 8 8 1
 P
@@ -490,8 +490,8 @@ Arthur rules justly over all of Prydain, but you get the feeling that
 he has a better grasp of matters of state than he does on the ways
 of his friends and family.
 ~
-3 0 1000 A 3
-45 -16 -16 1620 5d5+27
+3 0 1000 A 5
+55 -34 -34 55d8+2095 6d8+28
 9000 330000
 8 8 1
 P
@@ -531,8 +531,8 @@ Dressed head to toe in white samite, Galahad seems to shine from some
 internal holiness.  Unlike most holy men, however, he carries a rather
 large sword that appears to have seen some use.
 ~
-3 0 1000 A 2
-35 -8 -8 980 4d4+21
+3 0 1000 A 4
+45 -24 -24 45d8+1383 5d8+23
 7000 160000
 8 8 1
 P
