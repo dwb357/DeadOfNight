@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: sedmonds $
-*  $Date: 2001/12/09 18:55:46 $
-*  $Revision: 1.27 $
+*  $Date: 2001/12/09 21:28:23 $
+*  $Revision: 1.28 $
 */
 #include "config.h"
 
@@ -371,7 +371,7 @@ public:
 	const char*	what = NULL;
 	char		buf[MAX_STRING_LENGTH];
 	bool		redo = false;
-	int		death_type;
+	int		death_type = 0;
 
 	if((ch = FindChar(m_player)) == NULL)
 	{
@@ -423,8 +423,6 @@ public:
 
 	if(what && DamageEpilog(NULL, ch))
 	{
-	    descriptor_data* i;
-
 	    switch( death_type ) {
 		case DEATH_SUN:
 		  death_cries(ch, ch, DEATH_SUN );
