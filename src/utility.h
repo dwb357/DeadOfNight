@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:22 $
-*  $Revision: 1.56.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "structs.h"
@@ -158,6 +158,7 @@ bool is_mobname(const char* name);
 bool legal_name(const char* name);
 
 void LoadIllegalNames(void);
+void UnLoadIllegalNames(void);
 void MakeIllegalName(const char* name, int days = DEFAULT_BLACKLIST);
 
 void ConditionMessages(char_data* ch);

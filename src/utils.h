@@ -7,9 +7,9 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:19 $
-*  $Revision: 1.44 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "constants.h"
@@ -201,7 +201,7 @@ inline int GET_ARMOR(char_data* ch) {
 
 #define GET_SEX(ch)     ((ch)->sex)
 
-#define GET_RACE_NAME(ch) (race_info[GET_RACE(ch)].name)
+#define GET_RACE_NAME(ch) ((const char*) race_info[GET_RACE(ch)].name)
 
 #define GET_HITROLL(ch) ((ch)->hitroll)
 
@@ -313,7 +313,7 @@ extern experience_t EXP_TO_LEVEL(char_data* ch, int level);
 #include "regen.h"
 
 inline int GET_SKILL(char_data* ch, int skill_no) {
-    if(!ch->skills) {
+    if(ch->skills.empty()) {
         if(!IS_PC(ch))
             return GET_MAX_LEVEL(ch);
         return 0;

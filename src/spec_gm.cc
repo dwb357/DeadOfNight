@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
- *  $Author: smith $
- *  $Date: 2002/05/24 14:58:21 $
- *  $Revision: 1.43.2.1 $
+ *  $Author$
+ *  $Date$
+ *  $Revision$
  */
 
 #include "system.h"
@@ -64,7 +64,7 @@ int GuildMaster(char_data* mast, char_data* ch,
 
             if(!mast ||
                     check_soundproof(ch) ||
-                    !ch->skills ||
+                    ch->skills.empty() ||
                     !HasClass(ch, mask))
                 return FALSE;
 
@@ -167,7 +167,7 @@ void ShowPracs(char_data* ch, int max, int clss) {
 
         if(spell->CanLearn(ch))
             print_ch(ch,"[%d] %s (%s)\n\r",
-                     spell->min_level[clss], spell->name,
+                     spell->min_level[clss], (const char*) spell->name,
                      how_good(ch->skills[spell->skill].learned));
     }
 }
@@ -411,18 +411,18 @@ void do_practice(COMMAND_ARGS) {
 
         if(type != spell->type()) {
             sb.printf("\n\r%s have the following %ss:\n\r",
-                      pc_class_plurals[clss], spell->stype());
+                      (const char*) pc_class_plurals[clss], spell->stype());
             sb.printf("Level  %s\n\r", spell->stype());
             type = spell->type();
         }
 
         if(GET_LEVEL(ch, clss))
             sb.printf("[%2d]   %-20s (%s)\n\r",
-                      spell->min_level[clss], spell->name,
+                      spell->min_level[clss], (const char*) spell->name,
                       how_good(ch->skills[spell->skill].learned));
         else
             sb.printf("[%2d]   %-20s\n\r",
-                      spell->min_level[clss], spell->name);
+                      spell->min_level[clss], (const char*) spell->name);
     }
 
     sb.append("\n\r");

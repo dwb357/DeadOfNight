@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/07/08 12:52:27 $
-*  $Revision: 1.46 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -95,6 +95,8 @@ static craft_stage consecrate_stages[] =
 
             "The spirits just don't seem to be with you today.\n\r",
             "$n sighs unhappily and looks around.",
+            "",
+            "",
 
             FALSE
         },
@@ -107,6 +109,8 @@ static craft_stage consecrate_stages[] =
 
             "Concentrate!  You've got to concentrate better.\n\r",
             "$n sighs unhappily and looks around.",
+            "",
+            "",
 
             FALSE
         },
@@ -141,6 +145,8 @@ static craft_stage desecrate_stages[] =
 
             "You just can't go through with it.\n\r",
             "$n sighs in disgust.",
+            "",
+            "",
 
             FALSE
         },

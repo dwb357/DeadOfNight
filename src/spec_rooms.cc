@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:18 $
-*  $Revision: 1.79 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -732,11 +732,11 @@ public:
     ~password_room(void) {
         kill_options(mOptions);
         if (mKeyword!=NULL)
-            FREE(mKeyword);
+            delete[] mKeyword;
         if (mMessage!=NULL)
-            FREE(mMessage);
+            delete[] mMessage;
         if (mCommand!=NULL)
-            FREE(mCommand);
+            delete[] mCommand;
     }
 
     virtual bool Enter(room_data* targ, char_data* ch,

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:21 $
-*  $Revision: 1.18.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -46,19 +46,21 @@ enum dm_type
     DM_MAX_TYPE
 };
 
-struct dm_obj_info {
+class dm_obj_info {
+public:
     int rnum;
     int mod;
 };
 
-struct dm_info {
+class dm_info {
+public:
     int		mob_vnum;
     dm_type	type;
     int		affect;
     int		min_affect;
     experience_t exp;
     int		gold;
-    char*	demand;
+    sstring_t	demand;
     int		obj_count;
     dm_obj_info	obj_info[MAX_DM_OBJ];
 };
@@ -473,7 +475,7 @@ static int dm_pick_item(dm_info* info) {
     if(info->obj_count < 0)
         return -1;
 
-    CREATE(map, long, (top_of_objt + BITS_PER_LONG) / BITS_PER_LONG);
+    map = new long[(top_of_objt + BITS_PER_LONG) / BITS_PER_LONG];
     if(!map)
         return info->obj_info[number(0, info->obj_count - 1)].rnum;
 
@@ -492,14 +494,14 @@ static int dm_pick_item(dm_info* info) {
         rnum = info->obj_info[idx].rnum;
 
         if(map[rnum / BITS_PER_LONG] & (1 << rnum % BITS_PER_LONG)) {
-            FREE(map);
+            delete[] map;
             return rnum;
         }
 
         idx = (idx == info->obj_count - 1) ? 0 : (idx + 1);
 
         if(idx == start) {
-            FREE(map);
+            delete[] map;
             return 0;
         }
     }

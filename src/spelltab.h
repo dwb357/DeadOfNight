@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:28 $
-*  $Revision: 1.17.4.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include <map>
@@ -96,7 +96,7 @@ private:
     static void MakeList(void);
 
 public:
-    const char*	name;
+    sstring_t	name;
     short	skill;
     byte	beats;
     dword	minimum_position;

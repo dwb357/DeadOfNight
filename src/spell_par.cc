@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:18 $
-*  $Revision: 1.68 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -353,7 +353,8 @@ void say_spell( char_data *ch, spell_info* spell) {
 
     int j, offs;
 
-    struct syllable {
+    class syllable {
+    public:
         char org[10];
         char repl[10];
     };
@@ -408,7 +409,7 @@ void say_spell( char_data *ch, spell_info* spell) {
 
 
     snprintf(buf2, sizeof(buf2), "$n utters the words, '%s'", buf);
-    snprintf(buf, sizeof(buf), "$n utters the words, '%s'", spell->name);
+    snprintf(buf, sizeof(buf), "$n utters the words, '%s'", (const char*) spell->name);
 
     CHAR_IN_GDLIST(temp_char, real_roomp(ch->in_room)->people)
     if(temp_char != ch) {
@@ -532,7 +533,7 @@ void do_myspells(COMMAND_ARGS) {
                 (ch->skills[spell->skill].learned > 0) &&
                 spell->type() == SPELL_TYPE_SPELL)
             sb.printf("%-20s  Mana: %3d, %s\n\r",
-                      spell->name, USE_MANA(ch, spell),
+                      (const char*) spell->name, USE_MANA(ch, spell),
                       how_good(ch->skills[spell->skill].learned));
     }
 
@@ -600,7 +601,7 @@ void do_cast(COMMAND_ARGS) {
         }
     }
 
-    if(!ch->skills) {
+    if(ch->skills.empty()) {
         send_to_char("You don't know much, do you?\n\r", ch);
     } else if(!spell ||
               IS_SET(spell->targets, TAR_SONG) ||
@@ -891,17 +892,18 @@ void do_dispel(COMMAND_ARGS) {
 
 void show_ongoing(char_data* ch, game_data* vict,
                   int type, int cost);
-struct sum_struct {
-    char_data* ch;
-    int* sum;
+class sum_struct {
+public:
+    GAMEDATA ch;
+    int sum;
 };
 void sum_costs(int num,room_data* rp, void* data) {
     list<affected_type*>::iterator	aff;
-    char_data* ch = ((sum_struct*)data)->ch; 
+    char_data* ch = FindChar(((sum_struct*)data)->ch); 
     for(aff = rp->affected.begin() ; aff !=rp->affected.end(); aff++) {
         if(ch->GlobalIdent() == (*aff)->caster_id()) {
             show_ongoing(ch, (*aff)->holder(), (*aff)->type(), (*aff)->mana_cost());
-            *(((sum_struct*)data)->sum) += (*aff)->mana_cost();
+            ((sum_struct*)data)->sum += (*aff)->mana_cost();
         }
     }
 }
@@ -929,9 +931,10 @@ void do_ongoing_mana(COMMAND_ARGS) {
     }
     END;
     sum_struct sumstr;
-    sumstr.ch=ch;
-    sumstr.sum=&total;
+    sumstr.ch=ch->Ident();
+    sumstr.sum=total;
     room_iterate(sum_costs,(void*)&sumstr);
+    total=sumstr.sum;
 
     print_ch(ch, "%-20s %3d\n\r", "Total:", total);
 }

@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/07 22:01:50 $
-*  $Revision: 1.61.2.3 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -67,7 +67,7 @@ void spell_info::Register(spell_info* spell) {
     MakeList();
 
     if(spell->skill < 0 || spell->skill >= (int) spell_list->size()) {
-        print_log("Illegal spell #%d: %s", spell->skill, spell->name);
+        print_log("Illegal spell #%d: %s", spell->skill, (const char*) spell->name);
         return;
     }
 
@@ -75,7 +75,7 @@ void spell_info::Register(spell_info* spell) {
 
     if(*it && (*it != spell)) {
         print_log("Duplicate spell #%d: %s != %s",
-                  spell->skill, spell->name, (*it)->name);
+                  spell->skill, (const char*) spell->name, (const char*) (*it)->name);
     }
 
     (*spell_list)[spell->skill] = spell;
@@ -89,7 +89,7 @@ void spell_info::Unregister(spell_info* spell) {
         return;
 
     if(spell->skill < 0 || spell->skill >= (int) spell_list->size()) {
-        print_log("Illegal spell #%d: %s", spell->skill, spell->name);
+        print_log("Illegal spell #%d: %s", spell->skill, (const char*)spell->name);
         return;
     }
 
@@ -226,7 +226,7 @@ staff:
 }
 
 void spell_info::spell(SPELL_ARGS) {
-    print_log("invalid spell invoked: %s by %s", name, GET_REAL_NAME(ch));
+    print_log("invalid spell invoked: %s by %s", (const char*) name, GET_REAL_NAME(ch));
 }
 
 int spell_info::logic(char_data *ch, char_data *vict) {
@@ -234,7 +234,7 @@ int spell_info::logic(char_data *ch, char_data *vict) {
 }
 
 void spell_info::pre_call(char_data *ch, char_data *vict) {
-    print_log("invalid spell autoed: %s by %s", name, GET_REAL_NAME(ch));
+    print_log("invalid spell autoed: %s by %s", (const char*) name, GET_REAL_NAME(ch));
 }
 
 bool spell_info::CanLearn(char_data* ch) {
@@ -245,7 +245,7 @@ bool spell_info::CanLearn(char_data* ch) {
 
     // racial skills can only be learned if they already know them...
     if(targets & TAR_RACIAL) {
-        if(!ch->skills || !ch->skills[skill].learned)
+        if(ch->skills.empty() || !ch->skills[skill].learned)
             return 0;
     }
 

@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:21 $
-*  $Revision: 1.54.2.2 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -161,8 +161,9 @@ public:
 };
 REGISTER_SPELL(creation, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 
-struct PolyType {
-    char *name;
+class PolyType {
+public:
+    sstring_t name;
     int  level;
     int  number;
 };
@@ -324,7 +325,7 @@ static const PolyType PolyList[] = {
             {"drow", 40, MOB_FIRST_POLY + 7},
             {"golem", 45, MOB_FIRST_POLY + 8},
             {"mindflayer", 50, MOB_FIRST_POLY + 9},
-            {0, 0, 0},
+            {(const char*) 0, 0, 0},
         };
 
 static byte poly_self_levels[NCLASS] = { 8, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
@@ -474,7 +475,7 @@ const PolyType monsum_list[] = {
                                           { "cockatrice",	25, MOB_FIRST_MONSUM + 4 },
                                           { "griffon",	30, MOB_FIRST_MONSUM + 5 },
                                           { "behir",		50, MOB_FIRST_MONSUM + 6 },
-                                          { 0 }
+                                          { (const char*) 0 }
                                       };
 static byte monsum_levels[NCLASS] = { 5, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 static SPELL_CLASS(summoning) monsum_register(
@@ -493,7 +494,7 @@ static const PolyType ansum_list[] = {
             { "grizzly",	25, MOB_FIRST_ANSUM + 4 },
             { "treant",		30, MOB_FIRST_ANSUM + 5 },
             { "giant",		50, MOB_FIRST_ANSUM + 6 },
-            { 0 }
+            { (const char*) 0 }
         };
 static byte ansum_levels[NCLASS] = { 0, 0, 0, 0, 0, 5, 0, 0, 0, 0 };
 static SPELL_CLASS(summoning) ansum_register(

@@ -4,22 +4,23 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:22 $
-*  $Revision: 1.5.4.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "sblock.h"
 
-struct help_index_element {
-    char *keyword;
+class help_index_element {
+public:
+    sstring_t keyword;
     long pos;
 };
 
 
 /* global variables */
 extern int top_of_helpt;
-extern help_index_element* help_index;
+extern vector<help_index_element> help_index;
 extern FILE* help_fl;
 
 extern string_block policy;

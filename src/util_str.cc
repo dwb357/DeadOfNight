@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/09/01 18:47:17 $						  *
-*  $Revision: 1.41 $							  *
+*  $Author$							  *
+*  $Date$						  *
+*  $Revision$							  *
 */
 
 #include "system.h"
@@ -24,6 +24,8 @@
 #ifdef USE_GC
 #include "gc.h"
 #endif
+
+namespace std {
 
 /* Create a duplicate of a string */
 char *__strdup(const char* source, char* file, int line) {
@@ -134,7 +136,7 @@ char *str_str(char *cs, char *ct) {
 }
 
 
-void snprintbit(unsigned long vektor, const char *names[], char *result, int bufsize) {
+void snprintbit(unsigned long vektor, const sstring_t names[], char *result, int bufsize) {
     long nr;
 
     *result = '\0';
@@ -161,7 +163,7 @@ void snprintbit(unsigned long vektor, const char *names[], char *result, int buf
 
 
 
-void snprinttype(int type, const char *names[], char *result, int bufsize) {
+void snprinttype(int type, const sstring_t names[], char *result, int bufsize) {
     int nr;
 
     for(nr=0;(*names[nr]!='\n');nr++)
@@ -457,17 +459,19 @@ int newstrlen (const char *p) {
 }
 
 
-const char *fillers[]= { "in",
-                         "from",
-                         "with",
-                         "the",
-                         "on",
-                         "at",
-                         "to",
-                         "\n"
-                       };
-
 int fill_word(const char *argument) {
+    booted=false;
+    static const sstring_t fillers[]= { "in",
+					"from",
+					"with",
+					"the",
+					"on",
+					"at",
+					"to",
+					"\n"
+    };
+    booted=true;
+
     return ( search_block(argument,fillers,TRUE) >= 0);
 }
 
@@ -505,7 +509,7 @@ void half_chop(const char *string, char *arg1, char *arg2) {
     strcpy(arg2, string);
 }
 
-int search_block(const char *arg, const char **list, bool exact) {
+int search_block(const char *arg, const sstring_t* list, bool exact) {
     register int i,l;
     register char* ptr;
 
@@ -528,7 +532,7 @@ int search_block(const char *arg, const char **list, bool exact) {
 
 int old_search_block(const char *argument,
                      int begin, int length,
-                     const char **list, int mode) {
+                     const sstring_t* list, int mode) {
     int guess, search;
     const char* ptr, *arg;
 
@@ -658,4 +662,6 @@ void lcase(char* string) {
             string++;
         }
     }
+}
+
 }

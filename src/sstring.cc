@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.15 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -21,11 +21,11 @@
 #include <list>
 #include <algorithm>
 
-#define SS_HASH		8197
-
 static void munge_file(FILE* fp, char* buf, int max);
 
 sstring_t gEmptyString;
+
+bool booted = false;
 
 class sstring_ref {
 public:
@@ -50,7 +50,9 @@ public:
 
     int hash(void) const;
 
-    static sstring_ref*		findOrCreate(const char* src);
+    static list<sstring_ref*>       gStringCache[SS_HASH];
+
+    static sstring_ref*	 findOrCreate(const char* src);
     static sstring_ref*		findOrCreate(FILE* fp);
 
     static int			hash(const char* string);
@@ -59,8 +61,8 @@ public:
     void			share(void);
 
     bool operator==(const char* src) const;
-
-
+    sstring_ref* lcase();
+    bool	mBoot;
 private:
     int		mLength;
     char*	mData;
@@ -68,7 +70,8 @@ private:
 };
 
 sstring_t::sstring_t(const char* src) {
-    if(src && *src)
+// significant change. remove test for empty string.
+    if(src)
         mData = sstring_ref::findOrCreate(src)->ref();
     else
         mData = NULL;
@@ -94,7 +97,8 @@ sstring_t& sstring_t::operator=(const char* src) {
     if(mData)
         mData->unref();
 
-    if(src && *src)
+// significant change. remove test for empty string.
+    if(src)
         mData = sstring_ref::findOrCreate(src)->ref();
     else
         mData = NULL;
@@ -158,6 +162,19 @@ void sstring_t::fread(FILE* fp) {
         mData = (new sstring_ref(buf))->ref();
 }
 
+void sstring_t::lcase() {
+    if (mData)
+        mData = mData->lcase();    
+}
+
+sstring_ref* sstring_ref::lcase() {
+    char temp[mLength];
+    strncpy(temp, mData, mLength);
+    std::lcase(temp);
+    unref();
+    return findOrCreate(temp)->ref();
+}
+
 list<sstring_ref*>	ss_hash_table[SS_HASH];
 
 sstring_ref::sstring_ref(const char* src) {
@@ -165,6 +182,7 @@ sstring_ref::sstring_ref(const char* src) {
     mData = new char[mLength];
     strncpy(mData, src,mLength);
     mLinks = 0;
+    mBoot=booted;
 }
 
 sstring_ref::sstring_ref(const sstring_ref& src) {
@@ -172,6 +190,7 @@ sstring_ref::sstring_ref(const sstring_ref& src) {
     mData = new char[mLength];
     strncpy(mData, src.mData,mLength);
     mLinks = 0;
+    mBoot=booted;
 }
 
 sstring_ref::~sstring_ref(void) {
@@ -196,7 +215,8 @@ void sstring_ref::unref(void) {
         delete this;
 }
 
-static list<sstring_ref*>	gStringCache[SS_HASH];
+list<sstring_ref*>       sstring_ref::gStringCache[SS_HASH];
+
 
 sstring_ref* sstring_ref::findOrCreate(const char* src) {
     list<sstring_ref*>&			bucket = gStringCache[hash(src)];
@@ -289,11 +309,12 @@ void ss_audit(FILE* fp) {
     list<sstring_ref*>*	ptr;
     int			i;
 
-    for(ptr = gStringCache, i = 0 ; i < SS_HASH ; ++i, ++ptr) {
+    for(ptr = sstring_ref::gStringCache, i = 0 ; i < SS_HASH ; ++i, ++ptr) {
         list<sstring_ref*>::iterator it;
 
         for(it = ptr->begin() ; it != ptr->end() ; ++it)
-            fprintf(fp, "%4d: \"%s\"\n",
+            if ((*it)->mBoot)
+                fprintf(fp, "%4d: \"%s\"\n",
                     (*it)->links(),
                     (*it)->data());
     }
@@ -306,7 +327,7 @@ void sstring_t::stats(FILE* fp) {
     int			share = 0, slow = 0x7fffffff, shigh = 0;
     int			lbucket = -1, hbucket = -1;
 
-    for(ptr = gStringCache, i = 0 ; i < SS_HASH ; ++i, ++ptr) {
+    for(ptr = sstring_ref::gStringCache, i = 0 ; i < SS_HASH ; ++i, ++ptr) {
         strings += ptr->size();
         if(ptr->size() < low) {
             low = ptr->size();

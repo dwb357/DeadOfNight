@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
+*  $Author$
 */
 #include "system.h"
 
@@ -661,7 +661,7 @@ void do_track(COMMAND_ARGS) {
     // Changed to True - already checked unless by spell/imm then we dont
     // need to tell the player they cant do it - Smith
     else if(!magic_track && can_do(ch, SKILL_HUNT, TRUE) &&
-            ch->skills &&
+            !ch->skills.empty() &&
             number(1, 100) > ch->skills[SKILL_HUNT].learned) {
         send_to_char("You are unable to find traces of one.\n\r", ch);
         LearnFromMistake(ch, SKILL_HUNT, false);
@@ -670,13 +670,13 @@ void do_track(COMMAND_ARGS) {
         char_data* tmp_ch = FindChar(ch->hunt_info->victim);
         if(tmp_ch &&IsHumanoid(tmp_ch))
             print_ch(ch, "You see a faint trail of footprints leading %s\n\r",
-                     dirs[path_dir(ch->in_room, ch->hunt_info)]);
+                     (const char*) dirs[path_dir(ch->in_room, ch->hunt_info)]);
         else if(tmp_ch && IsOoze(tmp_ch))
             print_ch(ch, "You see a faint slime trail leading %s\n\r",
-                     dirs[path_dir(ch->in_room, ch->hunt_info)]);
+                     (const char*) dirs[path_dir(ch->in_room, ch->hunt_info)]);
         else
             print_ch(ch, "You see a faint trail leading %s\n\r",
-                     dirs[path_dir(ch->in_room, ch->hunt_info)]);
+                     (const char*) dirs[path_dir(ch->in_room, ch->hunt_info)]);
     }
 
     WAIT_STATE(ch, PULSE_VIOLENCE*1);
@@ -751,10 +751,10 @@ int track(char_data *ch)
 	    mesg = "trail";
 
 	// mumble something about which way to go
-	print_ch(ch, "##You see a faint %s to the %s\n\r", mesg, dirs[code]);
+	print_ch(ch, "##You see a faint %s to the %s\n\r", mesg, (const char*) dirs[code]);
     }
     else
-	print_ch(ch, "##Your destination lies to the %s\n\r", dirs[code]);
+	print_ch(ch, "##Your destination lies to the %s\n\r", (const char*) dirs[code]);
 
     // return the appropriate direction
     ring_log(NULL, "Track: Return %d\n", code);

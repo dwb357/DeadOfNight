@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/07 22:01:49 $
-*  $Revision: 1.34.2.3 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -42,7 +42,7 @@
 
 void do_bleed(COMMAND_ARGS) {
     // use the social if they don't have the skill
-    if(!ch->skills || ch->skills[SKILL_BLEED].learned == 0) {
+    if(ch->skills.empty() || ch->skills[SKILL_BLEED].learned == 0) {
         do_action(ch, argument, cmd);
         return;
     }
@@ -333,7 +333,7 @@ public:
     vampire_timer(char_data* player)
             : event_t("vampire: %s", GET_REAL_NAME(player))	{
         m_player = player->Ident();
-        player->timers[VAMPIRE_TIMER] = this;
+        player->timers[VAMPIRE_TIMER] = this->EventIdent();
         requeue();
     }
 
@@ -341,7 +341,7 @@ public:
         char_data*	player = FindChar(m_player);
 
         if(player)
-            player->timers[VAMPIRE_TIMER] = NULL;
+            player->timers[VAMPIRE_TIMER] = 0;
     }
 
     void process(int now) {
@@ -417,7 +417,7 @@ public:
             redo = false;
         }
 
-        if(this == ch->timers[VAMPIRE_TIMER]) {
+        if(this->EventIdent() == ch->timers[VAMPIRE_TIMER]) {
             if(redo)
                 requeue();
             else
@@ -453,8 +453,11 @@ void StartVampire(char_data* ch) {
 
     // if they're indoors and it's not a SACRED room kill the timer
     if(!rp || (indoors(ch) && !IS_SET(rp->room_flags, SACRED))) {
-        if(ch->timers[VAMPIRE_TIMER])
-            delete ch->timers[VAMPIRE_TIMER];
+        if(ch->timers[VAMPIRE_TIMER]) {
+            event_t* temp;
+            if (FindTypedEvent(ch->timers[VAMPIRE_TIMER], temp))
+                delete temp;
+        }
     }
 
     // otherwise, start the timer up
