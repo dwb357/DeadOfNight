@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 10:49:49 $
-*  $Revision: 1.210 $
+*  $Date: 2002/10/23 22:51:32 $
+*  $Revision: 1.211 $
 ************************************************************************* */
 
 #include "system.h"
@@ -2982,8 +2982,6 @@ void do_start(char_data *ch) {
     ch->played = 0;
     ch->logon = time(0);
 
-    set_title(ch);
-
     GET_EXP(ch) = 0;
 
     roll_abilities(ch);
@@ -3010,6 +3008,8 @@ void do_start(char_data *ch) {
         ch->god_cmds = ~0;
     } else
         StartLevels(ch);
+
+    set_title(ch);
 
     SET_MAX_LEVEL(ch);
     SET_MOB_LEVEL(ch, GET_MAX_LEVEL(ch));

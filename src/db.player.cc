@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 00:14:52 $
-*  $Revision: 1.144 $
+*  $Date: 2002/10/23 06:35:39 $
+*  $Revision: 1.145 $
  */
 
 
@@ -55,7 +55,7 @@ int player_count = 0;
 
 /* forward declarations */
 DIR* open_sub_dir(const char* path, char sub);
-char *ClassTitles(char_data *ch, char* buf, int max);
+sstring_t ClassTitles(char_data *ch);
 obj_data* object_from_data(char_data* ch, obj_data* tmpl);
 
 int putint(uqword number, int bytes, FILE* fp);
@@ -1235,32 +1235,33 @@ void SpaceForSkills(char_data *ch) {
 }
 
 void set_title(char_data *ch) {
-    char buf[256], buf2[256];
-
-    snprintf(buf, sizeof(buf),
-             "the %s %s", GET_RACE_NAME(ch), ClassTitles(ch, buf2, sizeof(buf2)));
-
-    ch->title = buf;
+    ch->title = "the ";
+    ch->title += GET_RACE_NAME(ch);
+    
+    sstring_t	classes = ClassTitles(ch);
+    if(classes.size())
+    {
+	ch->title += ' ';
+	ch->title += classes;
+    }
 }
 
-char *ClassTitles(char_data *ch, char* buf, int max) {
+sstring_t ClassTitles(char_data *ch) 
+{
     int i;
-    char* ptr;
+    sstring_t	buf;
 
-    buf[0] = 0;
-
-    for(i = 0, ptr = buf ; i <= MAX_LEVEL_IND ; i++) {
-        if (GET_LEVEL(ch, i)) {
-            if(buf[0])
-                snprintf(ptr, max, "/%s", (const char*) pc_class_types[i]);
-            else
-                strncpy(ptr, pc_class_types[i], max);
-            while(*ptr++)
-                max--;
+    for(i = 0 ; i <= MAX_LEVEL_IND ; i++) 
+    {
+        if (GET_LEVEL(ch, i)) 
+	{
+	    if(buf.size())
+		buf += '/';
+	    buf += pc_class_types[i];
         }
     }
 
-    return(buf);
+    return buf;
 }
 
 object_map* new_object_map(void) {
