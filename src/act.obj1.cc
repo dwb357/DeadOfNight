@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.38 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:24 $
+*  $Revision: 1.39 $
 ************************************************************************* */
 
 #include "config.h"
@@ -889,7 +889,7 @@ void do_give(COMMAND_ARGS)
 	    return;
 	}
 
-	if(can_carry_gold(ch, vict, amount, true))
+	if(can_carry_gold(vict, ch, amount, true))
 	{
 	    send_to_char("Ok.\n\r",ch);
 	    print_ch(vict,"%s gives you %d gold coins.\n\r",
