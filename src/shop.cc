@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:12 $
-*  $Revision: 1.27 $
+*  $Date: 1999/03/07 06:57:20 $
+*  $Revision: 1.28 $
 ************************************************************************* */
 
 #include "config.h"
@@ -579,7 +579,6 @@ void boot_the_shops(void)
     int temp;
     int count;
     FILE *shop_f;
-    int rm;
   
     if (!(shop_f = fopen(SHOP_FILE, "r")))
     {
@@ -620,15 +619,6 @@ void boot_the_shops(void)
 	    fscanf(shop_f,"%d \n", &shop.temper1);
 	    fscanf(shop_f,"%d \n", &shop.temper2);
 	    fscanf(shop_f,"%d \n", &shop.keeper);
-	  
-	    rm = real_mobile(shop.keeper);
-	    if(rm <= 0)
-	    {
-		print_log("Non-existent shopkeeper vnum = %d", shop.keeper);
-		rm = 0;
-	    }
-	    shop.keeper = rm;
-	  
 	    fscanf(shop_f,"%d \n", &shop.with_who);
 	    fscanf(shop_f,"%d \n", &shop.in_room);
 	    fscanf(shop_f,"%d \n", &shop.open1);
@@ -636,6 +626,15 @@ void boot_the_shops(void)
 	    fscanf(shop_f,"%d \n", &shop.open2);
 	    fscanf(shop_f,"%d \n", &shop.close2);
 	  
+	    if(real_mobile(shop.keeper) > 0)
+		shop.keeper = real_mobile(shop.keeper);
+	    else
+	    {
+		print_log("Non-existent shopkeeper vnum = %d in room %d",
+			  shop.keeper, shop.in_room);
+		shop.keeper = 0;
+	    }
+
 	    shop_index.push_back(shop);
 	}
 	else if(*buf == '$')	/* EOF */
