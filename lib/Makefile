@@ -6,6 +6,15 @@ FILES.null =	ban.list
 
 install:	tinyworld.zon $(FILES.null) players.d
 
+distclean:	clean
+
+clean:
+	rm -rf tinyworld.zon
+	rm -rf tinyworld.mob
+	rm -rf tinyworld.obj
+	rm -rf tinyworld.wld
+	rm -rf tinyworld.shp
+
 include ../make.config
 
 tinyworld.zon: $(FILE.lst) $(FILES.are)
