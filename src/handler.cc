@@ -402,8 +402,20 @@ void bit_affect_from_char(char_data* ch, long bits) {
             }
     }
 
-    REMOVE_BIT(ch->affected_by, bits);
-    ch->affected_by |= ch->i_affected_by;
+    if(ch->affected_by & bits)
+    {
+	int	removed = ch->affected_by & bits;
+
+	REMOVE_BIT(ch->affected_by, bits);
+	ch->affected_by |= ch->i_affected_by;
+
+	if(removed & AFF_HIDE)
+	    act("$n comes out of hiding...",true,ch,0,0,TO_ROOM);
+	if(removed & AFF_SNEAK)
+	    act("$n stops sneaking...",true,ch,0,0,TO_ROOM);
+	if(removed & AFF_DANCING)
+	    act("$n stops dancing", true, ch, 0, 0, TO_ROOM);
+    }
 }
 
 void bit_affect_from_room(room_data* ch, long bits) {
@@ -512,6 +524,7 @@ int apply_ac(const obj_data* obj) {
 void equip_align_update(char_data *ch) {
     int pos;
     obj_data* item;
+
     for (pos = 1; pos < MAX_WEAR; pos++)
         if ((item=FindObject(ch->equipment[pos])))
             if (equip_align_fail(ch, item)) {

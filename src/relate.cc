@@ -851,14 +851,23 @@ void affected_type::expire(void) {
     delete this;
 }
 
-void affected_type::show_expire(void) {
+void affected_type::show_expire(void) 
+{
     char_data* h = dynamic_cast<char_data*>(holder());
 
     if(h &&
-            (m_type > 0) &&
-            (m_type <= MAX_SKILLS) &&
-            (*spell_wear_off_msg[m_type]))
+       (m_type > 0) &&
+       (m_type <= MAX_SKILLS) &&
+       (*spell_wear_off_msg[m_type]))
         print_ch(h, "%s\n\r", (const char*) spell_wear_off_msg[m_type]);
+
+    switch(m_type)
+    {
+    case SKILL_CHAMELEON:
+    case SKILL_CAMOUFLAGE:
+        act("$n reveals $mself...",true,h,0,0,TO_ROOM);
+	break;
+    }
 }
 
 void affected_type::do_expire(void) {}

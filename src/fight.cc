@@ -517,73 +517,31 @@ void set_fighting(char_data *ch, char_data *vict) {
     if(GET_POS(ch) <= POSITION_STUNNED)
         return;
 
-    if(affected_by_spell(ch, SKILL_CHAMELEON)) {
-        affect_from_char(ch, SKILL_CHAMELEON);
-        send_to_char("You reveal yourself...\n\r", ch);
-        act("$n reveals $mself...",true,ch,0,0,TO_ROOM);
-    }
-
-    if(affected_by_spell(vict, SKILL_CHAMELEON)) {
-        affect_from_char(vict, SKILL_CHAMELEON);
-        send_to_char("You reveal yourself...\n\r", vict);
-        act("$n reveals $mself...",true,vict,0,0,TO_ROOM);
-    }
-
-    if(affected_by_spell(ch, SKILL_CAMOUFLAGE)) {
-        affect_from_char(ch, SKILL_CAMOUFLAGE);
-        send_to_char("You reveal yourself...\n\r", ch);
-        act("$n reveals $mself...",true,ch,0,0,TO_ROOM);
-    }
-
-    if(affected_by_spell(vict, SKILL_CAMOUFLAGE)) {
-        affect_from_char(vict, SKILL_CAMOUFLAGE);
-        send_to_char("You reveal yourself...\n\r", vict);
-        act("$n reveals $mself...",true,vict,0,0,TO_ROOM);
-    }
-
-    if(IS_AFFECTED(ch, AFF_HIDE)) {
-        REMOVE_BIT(ch->affected_by, AFF_HIDE);
-        send_to_char("You come out of hiding...\n\r", ch);
-        act("$n comes out of hiding...",true,ch,0,0,TO_ROOM);
-    }
-
-    if(affected_by_spell(vict, SONG_DANCING)) {
-        REMOVE_BIT(vict->affected_by, AFF_DANCING);
-        act("$n stops dancing.", true, vict, 0, 0, TO_ROOM);
-    }
-
-    if(IS_AFFECTED(vict, AFF_HIDE)) {
-        REMOVE_BIT(vict->affected_by, AFF_HIDE);
-        send_to_char("You come out of hiding...\n\r", vict);
-        act("$n comes out of hiding...",true,vict,0,0,TO_ROOM);
-    }
-
-    if(IS_AFFECTED(ch, AFF_SNEAK)) {
-        REMOVE_BIT(ch->affected_by, AFF_SNEAK);
-        send_to_char("You stop sneaking...\n\r", ch);
-        act("$n stops sneaking...",true,ch,0,0,TO_ROOM);
-    }
-
-    if(IS_AFFECTED(vict, AFF_SNEAK)) {
-        REMOVE_BIT(vict->affected_by, AFF_SNEAK);
-        send_to_char("You stop sneaking...\n\r", vict);
-        act("$n stops sneaking...",true,vict,0,0,TO_ROOM);
-    }
-
-    player_attack(ch, vict);
-
+    affect_from_char(ch, SKILL_CHAMELEON);
+    affect_from_char(ch, SKILL_CAMOUFLAGE);
+    affect_from_char(ch, SONG_DANCING);
+    bit_affect_from_char(ch, AFF_HIDE);
+    bit_affect_from_char(ch, AFF_DANCING);
+    bit_affect_from_char(ch, AFF_SNEAK);
+    
+    affect_from_char(vict, SKILL_CHAMELEON);
+    affect_from_char(vict, SKILL_CAMOUFLAGE);
+    affect_from_char(vict, SONG_DANCING);
+    bit_affect_from_char(vict, AFF_HIDE);
+    bit_affect_from_char(vict, AFF_DANCING);
+    bit_affect_from_char(vict, AFF_SNEAK);
+    
     // we and all our masters lose holy veil, presumably they ordered
     // to this unfriendly act
     if(IsUndead(vict)) {
         for(char_data* m = ch ; m ; ) {
-            if(IS_AFFECTED(m, AFF_HOLY_VEIL)) {
-                bit_affect_from_char(m, AFF_HOLY_VEIL);
-                send_to_char("You abandon your holy protection.\n\r", m);
-            }
+	    bit_affect_from_char(m, AFF_HOLY_VEIL);
 
             m = IS_AFFECTED(m, AFF_CHARM) ? FindChar(m->master) : 0;
         }
     }
+
+    player_attack(ch, vict);
 
     if(ch->fighting) {
         print_log("Fighting %s set to fighting another.",
@@ -948,6 +906,11 @@ void change_alignment(char_data *ch, char_data *victim) {
         GET_ALIGNMENT(ch) = -1000;
     else if(GET_ALIGNMENT(ch) > 1000)
         GET_ALIGNMENT(ch) = 1000;
+
+    equip_align_update(ch);
+
+    if(IS_AFFECTED(ch, AFF_MASQUERADE) && !IS_NEUTRAL(ch))
+        bit_affect_from_char(ch, AFF_MASQUERADE);
 }
 
 

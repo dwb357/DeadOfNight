@@ -1800,79 +1800,88 @@ void ObjFromCorpse(obj_data *c) {
     extract_obj(c);
 }
 
-void gain_exp(char_data *ch, experience_t gain, bool quiet) {
+void gain_exp(char_data *ch, experience_t gain, bool quiet) 
+{
     int i;
     room_data* rp = real_roomp(ch->in_room);
 
     // no pain, no gain
-    if(!rp || IS_SET(rp->room_flags, NO_DEATH)) {
+    if(!rp || IS_SET(rp->room_flags, NO_DEATH)) 
+    {
         if(!quiet)
             send_to_char("No pain, no gain!\n\r", ch);
         return;
     }
 
-    if (!IS_IMMORTAL(ch)) {
-        if (gain >= 0) {
-            if (IS_PC(ch) && (GET_MAX_LEVEL(ch) <= 10))
-                gain *= 2;
+    if(0 == gain || IS_IMMORTAL(ch))
+	return;
 
-            gain = min(MaxExpPerKill(ch), gain);
+    if (gain > 0) 
+    {
+	if (IS_PC(ch) && (GET_MAX_LEVEL(ch) <= 10))
+	    gain *= 2;
 
-	    experience_t exp = GET_EXP(ch);
-            experience_t next = exp + gain;
+	gain = min(MaxExpPerKill(ch), gain);
 
-            if(IS_PC(ch)) {
-		bool maxxed = false;
+	experience_t exp = GET_EXP(ch);
+	experience_t next = exp + gain;
 
-                if(!quiet)
-                    print_ch(ch, "You get your share of %ld experience.\n\r",
-                             gain);
+	if(IS_PC(ch))
+	{
+	    bool maxxed = false;
 
-                for (i = 0; i <= MAX_LEVEL_IND; i++) {
-                    int level = GET_LEVEL(ch, i) + 1;
-                    experience_t need = (EXP_TO_LEVEL(ch, level) +
-					 EXP_TO_LEVEL(ch, level + 1));
+	    if(!quiet)
+		print_ch(ch, "You get your share of %ld experience.\n\r",
+			 gain);
 
-                    if (level > 1 && (next > need)) {
-			maxxed = true;
-                        next = need - 1;
-                    }
-                }
+	    for (i = 0; i <= MAX_LEVEL_IND; i++) 
+	    {
+		int level = GET_LEVEL(ch, i) + 1;
+		experience_t need = (EXP_TO_LEVEL(ch, level) +
+				     EXP_TO_LEVEL(ch, level + 1));
 
-                if(maxxed) {
-                    if(!quiet)
-                        send_to_char(
-                            "You must go gain before you can gain any more experience.\n\r", ch);
-                } else {
-                    for(i = 0 ; i <= MAX_LEVEL_IND ; ++i) {
-                        int level = GET_LEVEL(ch, i) + 1;
+		if (level > 1 && (next > need)) 
+		{
+		    maxxed = true;
+		    next = need - 1;
+		}
+	    }
 
-                        if(level > 1 &&
-                                (exp < EXP_TO_LEVEL(ch, level)) &&
-                                (next >= EXP_TO_LEVEL(ch, level))) {
-                            send_to_char(
-                                "You have received enough exp to level.\n\r", ch);
-                            break;
-                        }
-                    }
-                }
-            }
+	    if(maxxed)
+	    {
+		if(!quiet)
+		    send_to_char(
+"You must go gain before you can gain any more experience.\n\r", ch);
+	    }
+	    else
+	    {
+		for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
+		{
+		    int level = GET_LEVEL(ch, i) + 1;
 
-            GET_EXP(ch) = next;
-        } else if (gain < 0) {
-            GET_EXP(ch) += gain;
-            if (GET_EXP(ch) < 0)
-                GET_EXP(ch) = 0;
-        }
+		    if(level > 1 &&
+		       (exp < EXP_TO_LEVEL(ch, level)) &&
+		       (next >= EXP_TO_LEVEL(ch, level))) 
+		    {
+			send_to_char(
+"You have received enough exp to level.\n\r", ch);
+			break;
+		    }
+		}
+	    }
+	}
+
+	GET_EXP(ch) = next;
+    }
+    else if (gain < 0) 
+    {
+	GET_EXP(ch) += gain;
+	if (GET_EXP(ch) < 0)
+	    GET_EXP(ch) = 0;
     }
 
-    if(IS_PC(ch)) {
+    if(IS_PC(ch))
         add_char_to_hero_list(ch);
-        equip_align_update(ch);
-    }
-
-    if(IS_AFFECTED(ch, AFF_MASQUERADE) && !IS_NEUTRAL(ch))
-        bit_affect_from_char(ch, AFF_MASQUERADE);
 
     ch->set_modified();
 }

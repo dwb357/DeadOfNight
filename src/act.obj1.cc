@@ -97,8 +97,6 @@ bool get(char_data *ch,
                       GET_REAL_NAME(ch).c_str(),obj_object->value[0]);
         }
 
-	ch->set_modified();
-
         extract_obj(obj_object);
     }
     return true;
