@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/07/09 22:26:31 $
-*  $Revision: 1.94 $
+*  $Date: 1997/07/09 22:31:29 $
+*  $Revision: 1.95 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2654,11 +2654,12 @@ void do_consider(struct char_data *ch, char *argument, int cmd)
   else if (diff > 155)
     send_to_char("As far as hit points go, this mobile blows you away!\n\r", ch);
 
-  w_typem = GetWeaponType(victim, &wieldedm);
-  w_typec = GetWeaponType(ch, &wieldedc);
-  for (i=0; i<10; i++) {
-    damm += GetWeaponDam(victim, ch, wieldedm,w_typem);
-    damc += GetWeaponDam(ch, victim, wieldedc,w_typec);
+  for (i=0; i<10; i++) 
+  {
+      w_typem = GetWeaponType(victim, &wieldedm);
+      damm += GetWeaponDam(victim, ch, wieldedm,w_typem);
+      w_typec = GetWeaponType(ch, &wieldedc);
+      damc += GetWeaponDam(ch, victim, wieldedc,w_typec);
   }
   damm /= i;
   damc /= i;
