@@ -2,7 +2,7 @@
 Syntax: race <chosen race>
 
   During your character creation, you must select a race for yourself.
-Chosing your race defines qualities ranging from physical to the
+Choosing your race defines qualities ranging from physical to the
 mental attributes of your character.  Your chosen race can be one of
 human, elf, dwarf, hobbit, gnome, lycanthrope, half-elf, and half-orc.
 
@@ -152,15 +152,15 @@ count as two characters, and the terminating character counts as zero.
 #
 "AFK"
 
-  The afk command will set you as being Away From the Keyboard.  What
-this means is that you will get the (afk) tag on the who list, and
-when someone trys to tell/whisper/ask to you, the message will be
+  The AFK command will set you as being Away From the Keyboard.  What
+this means is that you will get the (AFK) tag on the who list, and
+when someone tries to tell/whisper/ask to you, the message will be
 sent, but the sender will also be notified that you are away from the
 keyboard and may not receive the message.
 
-  To return to the keyboard, you must type afk again.
+  To return to the keyboard, you must type AFK again.
 
-  When you go afk, you will still be dealt with as if you are playing,
+  When you go AFK, you will still be dealt with as if you are playing,
 and idle. "Therefore", don't stay away too long, or you may be pulled
 into the void.
 
@@ -203,7 +203,7 @@ Special Syntax for 56+
 #
 "HOUSE"
 Type:   GENERAL INFORMATION
-Duration:       permanant to highest bidder at a house auction.
+Duration:       permanent to highest bidder at a house auction.
 
   Houses allow a character who owns it to rent free.  The character
 enters the house, and types rent.  No one else can rent in that room.
@@ -267,7 +267,7 @@ These are the current ROOMSECTOR flags:
 4 = hills       10= desert
 5 = mountains
 
-  Sector flags determine how much moveent it will take a pc from
+  Sector flags determine how much movement it will take a pc from
 walking through the room and also determine whether certain spells
 ie... tree, waterbreath,fly are viable pc alternatives.
 
@@ -306,8 +306,8 @@ strong, healthy bodies. Their long lives underground have given them
 the ability to see others in the dark, and their sturdy nature has
 rendered them resistant to most poisons. While they are generally
 skeptical of most other races, dwarves express exceptional hatred
-towards orcs and most goblinkin and are very reluctant to group with
-the heathenistic half orcs. They love axes for their no-nonsense
+towards orcs and most goblin kin and are very reluctant to group with
+the heathenish half orcs. They love axes for their no-nonsense
 design and are especially skilled in the use of the hammer because of
 their tremendous smithing abilities. The repair men of the land are
 often dwarves and as such treat their brethren with the respect that
@@ -325,7 +325,7 @@ Type:   RACIAL INFORMATION
 Unlike dwarves, as they proudly maintain, gnomes are far less rotund
 and have enormous noses which are a great symbol of pride. They are
 exceptionally bright and quick witted. Their tiny size allows them to
-evade the attacks of giantkin well and their long lives in the dark
+evade the attacks of giant kin well and their long lives in the dark
 have allowed them to see others in the dark. Gnomes are fascinated by
 the arcane and the psyche, however, they are so involved in their
 magical studies that they are rather inept warriors.
@@ -359,7 +359,7 @@ Type:   RACIAL INFORMATION
 of people has been maligned for their intermingling by members of each
 of their parent races and as thus have become very worldly and
 wise. They are very strong willed and retain some of their elvish
-ancetry's resistances to sleep and charm based attacks, as well as
+ancestry's resistances to sleep and charm based attacks, as well as
 their night vision. They are superlative thieves and make excellent
 rangers and druids. Their very nature does not allow them to hate many
 of the other races but they are disliked by some. Half elves are
@@ -401,7 +401,7 @@ considered to be anti-stealth items are ones which have either the
 glow or hum flags. Some skills require you to cut down on both of
 these item types, some only one. Be careful, as altering your
 equipment while in this stealthy state can cause you to suddenly
-become far more noticable.
+become far more noticeable.
 
 See Also: SNEAK, HIDE, CAMOUFLAGE, CHAMELEON SKIN
 #
@@ -415,7 +415,7 @@ Duration: type "sneak" again to stop sneaking
 stealthily, making it difficult to be tracked as well as noticed.
 While sneaking, many monsters that otherwise attack characters may
 not notice you, allowing you to explore with less risk. Remember that
-it is very important to supress as much noise as possible when you
+it is very important to suppress as much noise as possible when you
 are trying to sneak, otherwise it will be very difficult to succeed!
 
 See also:  HIDE, CAMOUFLAGE, CHAMELEON SKIN, STEALTH
@@ -429,7 +429,7 @@ Syntax: hide
 you can only be seen by the 'sense life' spell. Even if seen your
 identity remains hidden.  This skill works only if stationary, though
 there are a limited number of commands you may perform and still stay
-hidden. Remember that it is very important to surpress as much noise
+hidden. Remember that it is very important to suppress as much noise
 as possible when trying to hide yourself, otherwise people may hear you!
 
 See also:  SNEAK, STEALTH 
@@ -485,7 +485,7 @@ If you are hungry or thirsty. Examples:
 
   Taste is a very useful command - by typing taste <food item> you
 will be to distinguish poisoned food from good food! This works with
-liquids also by using the "sip" command ie: sip <liquid>
+liquids also by using the "sip" command i.e.: sip <liquid>
 
 *note* If you are poisoned by eating or drinking something you
        will regain mana/movement/hps very slowly!
@@ -500,7 +500,7 @@ gods.  Please consult this list before shouting "Is there a god on?"
   WHO (ARGUMENT) will give you a list of all currently active (and
 visible) players whose name matches your argument.
 
-ie: who B (to look for all people online whose name starts with B).
+i.e.: who B (to look for all people online whose name starts with B).
 
 See also: WHOZONE
 #
@@ -521,7 +521,7 @@ See also: WHO
 "GIVE"
 
   If you feel benevolent, you may give items to someone in who is
-in need. ie: give bread beggar.
+in need. i.e.: give bread beggar.
 
 See also: TAKE, PUT, DROP
 #
@@ -574,7 +574,7 @@ regularly to see when you need to repair it!
 
 *** LIMITED EQUIPMENT ***
 
-  Expensive equipment ie: over 19,999 coins is considered limited.
+  Expensive equipment i.e.: over 19,999 coins is considered limited.
 This means that it is rare and that there won't be too many of this
 item in the game. So take care of your equipment accordingly!
 
@@ -582,14 +582,14 @@ See also: INVENTORY, REPAIR, RESTRICTIONS, LEVELS, IDENTIFY, REIMB
 #
 "WEAR"
 
-  If you want to wear some clothes, armor or the likes.  ie: wear boots
+  If you want to wear some clothes, armor or the likes.  i.e.: wear boots
 
 See also: REMOVE, EQUIPMENT, RESTRICTIONS, LEVELS, IDENTIFY, REIMB
 #
 "WIELD"
 
   When you get tired of bashing monsters with your fists, you might
-consider wielding a weapon. ie: wield sword
+consider wielding a weapon. i.e.: wield sword
 
 See also: REMOVE, EQUIPMENT, RESTRICTIONS, LEVELS, 
                    AREAAFFECT, IDENTIFY REIMB
@@ -607,10 +607,10 @@ See also: ATTRIBUTE, HP, MOVEMENT, MANA, AGE
 understood better if you start your sentences with either
 say,tell,whisper or shout.
 
-ie: say I'm a jerk
+i.e.: say I'm a jerk
     tell unclesam You're dead meat - sucker!
 
-You can use ' as a shorthand for say. ie: ' hello there.
+You can use ' as a shorthand for say. i.e.: ' hello there.
 #
 "KILL" "HIT"
 
@@ -709,7 +709,7 @@ See also: CIRCLE
 "CAST"
 
   For "magical" people. If you want to throw a spell at someone or
-something.  ie: cast 'burning hands' <victim>
+something.  i.e.: cast 'burning hands' <victim>
 
 *note* The name of the spell must be enclosed by "'"s.
 
@@ -723,13 +723,13 @@ See also: MANA, AREAAFFECT, RULES, SPELLS
 "DROP"
 
  If you lose interest in a carried item, you can drop it on the
-ground.  ie: drop bottle
+ground.  i.e.: drop bottle
 
  If you feel like getting rid of all your earthly possessions, you may
 use "drop all".  Also you can drop 9*bottle, which would drop 9
 bottles, but leave the rest in your hands.
 
- Some items throught the realm have been cursed, and cannot be dropped
+ Some items through the realm have been cursed, and cannot be dropped
 until the curse has been lifted.
 
 See also: GET, GIVE
@@ -756,17 +756,17 @@ room' will give you useful information about the room you are in.
 "ORDER"
 Syntax: order <mob> <command>
 
-  Order allows you to command your followers to do things.  ie: order
+  Order allows you to command your followers to do things.  i.e.: order
 giant hit Sisyphus.  As a special form <mob> could be one of
 "followers", "follower", or "all" which will order each of your
-followrs in the same room.  Another special form is all.<mob> which
+followers in the same room.  Another special form is all.<mob> which
 would issue the order to each mob with that name.
 
-  However, if the subject is not under your control (ie: your charm
+  However, if the subject is not under your control (i.e.: your charm
 over them has worn off), they will give you an indifferent look :)
 
-*note* Most of the followers which you are likely to aquire are not
-       equiped to see in the dark. If you give them an order at night
+*note* Most of the followers which you are likely to acquire are not
+       equipped to see in the dark. If you give them an order at night
        make sure they either have a light to see by or are bespelled
        to see at night.
 
@@ -799,7 +799,7 @@ you are interested in and type read # of message.
 "REMOVE"
 
    If you tire of wearing some armor or wielding a weapon.
-ie: remove sword
+i.e.: remove sword
 #
 "SHOPS"
 
@@ -890,7 +890,7 @@ See also: HIDE, STEAL, PICK, BACKSTAB, DODGE, TRIP, SNEAK,
 "SPLIT"
 
   This command is used to split gold among the members of your group.
-ie: split 5000, if there are 2 members in the group each will recieve
+i.e.: split 5000, if there are 2 members in the group each will receive
 2500 coins and so on.
 
 See also: GROUP, RESTRICTIONS, BANK
@@ -919,7 +919,7 @@ See also: PRACTICE, RESTRICTIONS, LEVELS, CAST, SPELLS, RULES,
 to your guildmaster to let him/her help you improve (GAIN).  If you
 type practice, you will see which skills you can improve upon, and how
 good you already are at them.  You can then use practice <skill>, to
-practice the appropriate skill.  You can only practise a certain
+practice the appropriate skill.  You can only practice a certain
 amount for each level you gain, and you do not have to use this, it
 can be accumulated. Skills and spells may also be improved through use
 and experience.
@@ -944,7 +944,7 @@ nearest obvious exit to the outside.
 "ENTER"
 
   If you type 'enter' while you are outdoors, you will enter any
-nearby shelter.  You can also follow 'enter' with an argument.  ie:
+nearby shelter.  You can also follow 'enter' with an argument.  i.e.:
 enter window
 #
 "TIME"
@@ -959,7 +959,7 @@ shops, for example.
 
   For making useful suggestions to the maintainers of the game.
 
-ie: bug the entire game crashes when I type 'put bag in bag'
+i.e.: bug the entire game crashes when I type 'put bag in bag'
     idea make a restaurant in Midgaard
     typo 'sence' should be spelled 'sense'
 
@@ -1005,7 +1005,7 @@ to pick it up. Example: "get greatsword". If you are in a hurry, or if
 you just feel very greedy, you may type "get all". You can also use
 'get' to extract objects from containers.
 
-ie: get dagger bag"
+i.e.: get dagger bag"
     get all.bread from bag
     get 9*bread from bag
     get all from corpse
@@ -1017,7 +1017,7 @@ See also: DROP, PUT
 
   For putting stuff in containers.
 
- ie: put dagger bag
+ i.e.: put dagger bag
      put all.bread in bag
      put 9*bread in bag
      put 2.bread in bag (will put the 2nd bread in inventory into the bag)
@@ -1049,7 +1049,7 @@ once in a while.  NOT checking it out will probably get you dead.
 
   For changing your position. If you feel weary, It is probably a good
 idea to sit and rest for awhile; or maybe even take a nap.  Caution
-dont sleep in open areas of town. Creatures like wombats and fidos
+don’t sleep in open areas of town. Creatures like wombats and fidos
 like to attack sleeping players!
 
 See also: CONSTITUTION, MANA, HP, MOVEMENT
@@ -1156,7 +1156,7 @@ Here is a list of possible fields for 'set':
    brief        | toggle whether or not you see room descriptions
                 | when you enter
    continuous   | toggle screen paging
-   compact      | toggle whether you recieve the blank line after
+   compact      | toggle whether you receive the blank line after
                 | screen output
    echo         | toggle whether your commands are echoed to you
    wimpy        | set the level at which you automatically flee
@@ -1201,7 +1201,7 @@ Syntax: con <monster>
   This command will compare your level with the <monsters> level.  It
 also compares your average combat damage to the monster's average
 combat damage, your hitpoints to the monster's hitpoints, and it also
-tells you if the mobile has any special procedure (ie. casts spells,
+tells you if the mobile has any special procedure (i.e.. casts spells,
 breaths fire, etc.)
 #
 "EXPERIENCE" "XP"
@@ -1473,7 +1473,7 @@ editing.
  <time> The time interval between teleports.  Must be a multiple of 10
        10 is very fast.  60 is much slower.  
  <look-flag> whether to do a look when the characters are teleported.
-            if this number is 0, they won't konw they've been teleported
+            if this number is 0, they won't know they've been teleported
             unless they look on their own.  if the number is not 0, each 
             time they are teleported, they are forced to look.
 
@@ -1506,15 +1506,15 @@ See also: EDIT
 Syntax: edit fs (ROOMFLAGS) (SECTORFLAGS)
 
   This is for gods doing online editing.
-  Note that the flags are cummulative ie... if you want a room that is
-NO_MOB and INDOORS you would add the flag's together ie... edit fs 12
+  Note that the flags are cumulative i.e.... if you want a room that is
+NO_MOB and INDOORS you would add the flag's together i.e.... edit fs 12
 0 which is NO_MOB 4 + INDOORS 8 = 12
 
 
    DARK           1 /* sorta obvious ain't ? */
    DEATH          2 /* Makes the room a DT */
    NO_MOB         4 /* makes it so that wandering Mobs do not enter room */
-   INDOORS        8 /* makes a room permenantly lit */
+   INDOORS        8 /* makes a room permanently lit */
    PEACEFUL      16 /* No fighting */
    NOSTEAL       32 /* No Thieving */ Does not work (yet)
    NO_SUM        64 /* No summoning of creatures in these rooms */
@@ -1598,7 +1598,7 @@ Level:  Immortals Only!
 Syntax: force <player/mobile>
 
   Allows a high level Immortal to "force" a player/lower level
-Immortal to do something. This command is usally employed on problem
+Immortal to do something. This command is usually employed on problem
 players that will not comply to Immortal request.
 #
 "TRANSFER"
@@ -1684,7 +1684,7 @@ Level:  4/7/8/8
 Syntax: None, it works automatically in battle.
 
   Practicing this skill enables you to passively dodge blows in combat
-(ie: it's automatic).  Whether you dodge a blow or not depends on your
+(i.e.: it's automatic).  Whether you dodge a blow or not depends on your
 dexterity.
 
 See also: ATTRIBUTE, DEXTERITY
@@ -1786,7 +1786,7 @@ weapon.  Success is based on how well you have learned the skill, your
 level, and your dexterity.
 
 *note* This is an aggressive act and will result in a fight whether
-       you are succesful or not.
+       you are successful or not.
 #
 "TRACK"
 Type:   warrior/thief/paladin/ranger
@@ -1888,7 +1888,7 @@ See also: ATTRIBUTE, TOHIT, IDENTIFY, ENCHANT WEAPON
 "TOHIT"
 
   This number increases your chances to hit a monster or mobile, based
-on your to-hit to the opponants thaco or ac(armor class).  It is affected
+on your to-hit to the opponents thaco or ac(armor class).  It is affected
 by your attributes, equipment you wear or hold, or even by magical spells.
 
 See also: ATTRIBUTE, DAMAGE, IDENTIFY, ENCHANT WEAPON
@@ -1916,7 +1916,7 @@ See also: TASTE, EAT
 8) Only one character per player logged on at one time 
    regardless of the number of other players logged on.
 9) Cursing is frowned upon.
-10) You are responsible for reading the Imm-PC noard north of the
+10) You are responsible for reading the IMM-PC board north of the
    Temple Antechamber in Pangaea.
 11) You are responsible for your password.  Hacked passwords will not be
    responsibility of the immortal staff of Dead of Night.
@@ -1981,8 +1981,8 @@ This command beeps your terminal.
 "SET AGGRESSIVE" "AGGRESSIVE"
 Usage: set aggressive < on | off >
 
-  This command toggles your aggressivity towards aggressive monsters.
-Be careful this is a dangerous command if you dont know what area you
+  This command toggles your aggressiveness towards aggressive monsters.
+Be careful this is a dangerous command if you don’t know what area you
 are going into! No reimbursements will be given for a misused
 aggressive command.
 
@@ -2010,7 +2010,7 @@ See also: BRIEF, COMPACT, NOTELL, NOSHOUT, AGGRESSIVE, COLOR
 "SET NOTELL" "NOTELL"
 Usage: set notell < on | off >
 
-  Toggling this command will cause you not to recieve ANY tells except
+  Toggling this command will cause you not to receive ANY tells except
 from immortals.  This is a good command for you anti-social people out
 there.
 
@@ -2031,7 +2031,7 @@ See also; FLAGS, SET
  
   Natural disasters sometimes occur in the game (earthquakes, etc.)
 There is really nothing you can do about them (except be INDOORS when
-they occur)...  they are a very rare occurence, anyways.  They also
+they occur)...  they are a very rare occurrence, anyways.  They also
 will not damage people level 3 and under.
 #
 "TAG"
@@ -2045,9 +2045,9 @@ See also: MANA, HPS, MOVEMENT
 #
 "DRUID"
 
-  Being mysticly more in tune with nature than the rest of the world,
+  Being mystically more in tune with nature than the rest of the world,
 the druid spends his time healing nature of the wounds the rest of
-mankind has inflicted upon it. They are very reculsive and would
+mankind has inflicted upon it. They are very reclusive and would
 rather be out in the woods and other natural environs than creeping
 around in a dank dungeon or strange town. As the keepers of the
 wilderness the Druid is a friend of all things natural. Druids,
@@ -2097,7 +2097,7 @@ Duration: type "return" to return to normal state
   This is the main skill of the shapeshifter. Given a target, the
 shifter can assume the form of the creature by absorbing and thereby
 genetically sampling the corpse. The shifter inherits the physical
-properties of the creature such as attribues, number of attacks, and
+properties of the creature such as attributes, number of attacks, and
 any special affects, but not the skills or abilities of that creature.
 
 *note* The shifter retains his normal hp/mana/move while shifted.
@@ -2109,7 +2109,7 @@ See also: ATTRIBUTE
 "SHAPESHIFTER" "SHIFTER"
 
   Shapeshifters are shrouded in mystery. An offshoot of ancient mages,
-their craft is enigmatic and beyond comprehension. It is beleived that
+their craft is enigmatic and beyond comprehension. It is believed that
 the various races of were-beasts and folk which inhabit this world are
 their evolutionary descendants.
 
@@ -2206,9 +2206,9 @@ Mana:   25
 Syntax: hypno <victim>
 
   The power of hypnosis uses the Psionists will of mind to control the
-mind of another. This skill allows the psionist to control a follwer
+mind of another. This skill allows the psionist to control a follower
 for a period of time related to the strength of the psionists mind. A
-word of warning though some creatures may be of too low an itelligence
+word of warning though some creatures may be of too low an intelligence
 to be hypnotized.
 
 *note* A failed attempt at hypnosis may enrage the victim!
@@ -2254,8 +2254,8 @@ Mana:   15+4/hr
 Syntax: adren <target>
 
   The Psionist uses his mind to excite the recipients mind in such a
-way that adrenaline is realeased into the their system. The rush of
-adrenalin puts the target in a frenzy causing them to fight fiercly.
+way that adrenaline is released into the their system. The rush of
+adrenalin puts the target in a frenzy causing them to fight fiercely.
 
 See also: STRENGTH, TOHIT, DAMAGE
 #
@@ -2275,7 +2275,7 @@ leads.
 *note* Lesser gateways collapse after their first use, or after a short
        period of time if they are not used at all.
 
-*warning* We are not responsbile for death or mishap due to gateways.
+*warning* We are not responsible for death or mishap due to gateways.
           You take your life into your own hands if you step through a
           gateway without looking at what's on the other side.
 
@@ -2292,7 +2292,7 @@ they allow multiple usage and only collapse after a small period of
 time.  This characteristic allows the psionists group members to all
 utilize the gateway.
 
-*warning* We are not responsbile for death or mishap due to gateways.
+*warning* We are not responsible for death or mishap due to gateways.
           You take your life into your own hands if you step through a
           gateway without looking at what's on the other side.
 
@@ -2314,7 +2314,7 @@ Level:  17
 Mana:   0
 Syntax: can <hp to take>
 
-  This Skill allows the Psionist to draw upon what little pysical
+  This Skill allows the Psionist to draw upon what little physical
 reserves he has to augment his mental skills. In a time of need it
 could be either your savior or your death.
 #
@@ -2327,7 +2327,7 @@ Syntax: phant
   What Evil lurks in the minds of men? Well the Psionists know, and
 are not afraid to let it loose every now and again. This skill delves
 deep into the human Psyche and brings forth an evil nightmare of an
-aparition to fight for the summoner.
+apparition to fight for the summoner.
 
 See also: GROUP, ORDER
 #
@@ -2340,7 +2340,7 @@ Syntax: great
   This is perhaps the most powerful vision ability in the world.  With
 great sight enabled, not even hidden creatures can escape the
 Psionists watchful eyes. This skill will also allow the psionist to
-look into ajoining rooms and see what they look like. Type look <dir>
+look into adjoining rooms and see what they look like. Type look <dir>
 to use this.
 
 See also: TRUE SIGHT, DETECT INVISIBLE, SENSE LIFE, SENSE AURA,
@@ -2394,7 +2394,7 @@ Level:  40
 Mana:   35
 Syntax: lay <target>
 
-  The Goodness and Holiness of the Paladin is evedent in this
+  The Goodness and Holiness of the Paladin is evident in this
 skill. The Paladin calls upon the Gods to heal a person of the
 Paladins choice. The power of the healing is drawn from the Purity and
 Power of the Paladin, and cannot be used upon creatures evil in
@@ -2409,14 +2409,14 @@ Mana:   5
 Damage: varies according to level and alignment
 Syntax: war <victim>
 
-  In battle the Paladin is a formibable foe. His fighting prowess is a
+  In battle the Paladin is a formidable foe. His fighting prowess is a
 thing to behold. Many an evil being has cringed at the sound of a
 Paladins warcry.  The War cry strikes fear into the Paladins enemy
 causing minor damage and in some cases death. The power behind the war
 cry is tied directly to how powerful and pure the Paladin is as well
 as the power of the enemy he is fighting.
 
-*note* The effect of the warcry diminshes against victims who are of
+*note* The effect of the warcry diminishes against victims who are of
        good alignment, while the opposite is true for those who are
        evil in nature.
 
@@ -2487,8 +2487,8 @@ Syntax: thrust <victim>
 
    Even though Rangers often fight in a manner which Paladins and
 sophisticated fighters call barbaric, they can fight with finesse and
-can get in a lunge at their oponent. This is a risky maneuver since if
-the ranger fails he is open to an extra attack from his oponent.
+can get in a lunge at their opponent. This is a risky maneuver since if
+the ranger fails he is open to an extra attack from his opponent.
 Perhaps this is why the other fighters haven't adopted this method of
 attack.
 #
@@ -2545,7 +2545,7 @@ that can be worn. Tanning allows you to make armor out of corpses. The
 more skilled the tanner, the more powerful armor they can make.
 
   Remember: The armor needs to be made out of the skin of the
-animal/creature.  Things like Undead have no skin and canot be made
+animal/creature.  Things like Undead have no skin and cannot be made
 into armor.
 #
 "CASINO"
@@ -2560,7 +2560,7 @@ peek - to take a peek at your cards.
 stand - to leave the casino table.
 
   The Midgaard Casino has a bank limit at each reboot, once that bank
-is broken (ie. no more money), I can no longer cover your bets in
+is broken (i.e.. no more money), I can no longer cover your bets in
 blackjack.
  
   The Midgaard Casino has a minimum bet of 1000, and a maximum bet of
@@ -2578,8 +2578,8 @@ See also: BANK
 he/she rented (See also: WORD OF RECALL, SUCCOR) or to send SOMEONE
 else to the place of the caster's place of rent. (See also: SUCCOR)
 Note that you cannot recall polymorph players or tree players.  Laron
-carries an extensive suppy of recall scrolls for those who can not
-acquire them through arance means.
+carries an extensive supply of recall scrolls for those who can not
+acquire them through arcane means.
 
 See also: SUCCOR, WORD OF RECALL, POLY, TREE
 #
@@ -2592,10 +2592,10 @@ See also: GAIN, ATTRIBUTE, INTELLIGENCE
 #
 "INTELLIGENCE"
 
-  Intellgence is the attribute of the player that mainly deals with
-how well and how quickly ahe/she may learn a skill/spell. Intelligence
+  Intelligence is the attribute of the player that mainly deals with
+how well and how quickly he/she may learn a skill/spell. Intelligence
 also is used in certain spells such as charm, and it is also used in
-conjuction with track.
+conjunction with track.
 
 See also: ATTRIBUTE, WISDOM, TRACK
           CHARM
@@ -2613,7 +2613,7 @@ See also: HP, MOVEMENT, MANA, GAIN
   Dexterity is the attribute of the player that works with AC and
 DODGE.  The higher your Dexterity the more effective dodge is.
 
-See also: ATTTRIBUTES, DODGE, AC
+See also: ATTRIBUTES, DODGE, AC
 #
 "STRENGTH"
 
@@ -2625,9 +2625,9 @@ See also: ATTRIBUTE, WIELD
 #
 "RESISTANCES"
 
-  Players can develop resitances to forms of attacks through spells
-and equipment. A player who is resitance to a form of attack will only
-recieve HALF the damage normally done back that attack,
+  Players can develop resistances to forms of attacks through spells
+and equipment. A player who is resistance to a form of attack will only
+receive HALF the damage normally done back that attack,
   NOTE - some creatures are naturally resistant to certain attacks
 it's up to you to find out which!
 
@@ -2717,7 +2717,7 @@ Level:  Immortals Only!
 Syntax: rload <beginning room number of block> <end room number of block>
 
   Please note that blocks of rooms that have not been put into the
-game ie...a zone you are currently working on will not be in the game
+game i.e....a zone you are currently working on will not be in the game
 after crash/reboots and must rload them to access them.
 
    PLEASE RSAVE REGULARLY!!!!!!!!!!!
@@ -2730,7 +2730,7 @@ Level:  Immortals Only!
 Syntax: instazone <begin room number> <end room number>
 
   This is done after your area is entirely done. You load your mobiles
-and objects and configure them the way you want them ie... you want
+and objects and configure them the way you want them i.e.... you want
 Groz the barbarian to be at the Entrance of the Guilders Room wielding
 a great broadsword. You place your mobs/objs accordingly and then
 instazone. NOTE that this can only be done once! You can not
@@ -2743,7 +2743,7 @@ See also: REDIT, RSAVE, RLOAD, ROOMTELEPORT, ROOMSECOTR, ROOMFLAGS
 
   Area affects are weapons/spells/skills that will affect EVERYONE in
 the room you are in when you utilize them. Offensive area affects are
-prohibited in pc populated areas ie.... Migaard.
+prohibited in pc populated areas i.e..... Migaard.
 
 See also: RULES, CAST, SPELLS
 #
@@ -2779,8 +2779,8 @@ See also:  GROUP, EQUIPMENT, WEAR, WIELD, LEVELS, IDENTIFY
   Banks are located in Migaard, New Thalos and other towns; you may
 deposit, withdraw, and check your balance at ANY bank. You can only
 carry a max. of 2 million coins at you at once so it would be best to
-deposit surplus funds -> sorry with todays economy we can not offer
-you interest on your depoits :)
+deposit surplus funds -> sorry with today's economy we can not offer
+you interest on your deposits :)
 #
 "AGE"
 
@@ -2788,14 +2788,14 @@ you interest on your depoits :)
 determines how fast you will recover mana and movement.  It also plays
 a roll in how hard you will hit! Generally the older your char is the
 faster he/she will regain mana/movement but will not hit as harder
-ie.....Spellcasters should look for age increasing items!
+i.e......Spellcasters should look for age increasing items!
 
 See also: SCORE, MANA, MOVEMENT
 #
 "IDENTIFY"
 
   Identify, specifically identify scroll are extremely useful by
-typeing recite identify <object> you can find out all the information
+typing recite identify <object> you can find out all the information
 on the item in question. Including damage, tohit, rent cost, ac,
 etc.
 
@@ -2806,28 +2806,28 @@ See also: KNOWLEDGE, RECITE, SCROLLS, SHOPS, INVENTORY
   From now on, do not expect to get back game items, when you need a
 reimb.  We have gone to alot of trouble to create special items called
 reimb items!!  These items are balanced for character level.  So, a
-lvl 3 player wont get as many items as a lvl 45 player.  Also, these
+level 3 player wont get as many items as a level 45 player.  Also, these
 items are designed to give the appropriate bonuses at the proper
 levels.  These items are to help the naked character get a good start
 on recovering his equipment.  When you need a reimb ask a god and they
 will create items and put them in your inventory immediately.  BEWARE,
 these items have NO take flag.  This means when you drop these items
 or put them in something, you will not be able to get at them again.
-The reason for this: we dont want players just using reimb items as
+The reason for this: we don’t want players just using reimb items as
 regular armor. The rent on these items is fairly cheap.  These items
-are not designed as regular game items!!!  So, dont ask a god to reimb
-a lost reimb item.  Once you start aquiring regular game items, you
-should get rid of the reimb items, after all, you dont need them
+are not designed as regular game items!!!  So, don’t ask a god to reimb
+a lost reimb item.  Once you start acquiring regular game items, you
+should get rid of the reimb items, after all, you don’t need them
 A
 anymore.  HINT: it is best to keep these item equipped until you are
 ready to replace the item with a regular piece of armor :) This is the
-std policy on reimb for this posting forward.  SO DONT WHINE, just
+std policy on reimb for this posting forward.  SO DON’T WHINE, just
 accept it.  These items are very fair! I will listen to comments on
 how to alter the various items.  Positive feedback is always
 appreciated.
 
   If you die with any reimb items, you wont be able to get them from
-your corpse.There are 2 solutions 1) DONT DIE until you have replaced
+your corpse.There are 2 solutions 1) DON’T DIE until you have replaced
 most of the reimb armor. 2) Ask a god for a new set of reimb armor
 after you die.  This way the gods can keep an eye out for suicide
 characters.
@@ -2921,7 +2921,7 @@ Syntax: cas 'burn' <victim>
 Damage: levelD6
 
   Burning hands is an attack where by the caster attempts to scorch
-the victim with the summoned flames eminating from his hands.
+the victim with the summoned flames emanating from his hands.
 
 See also: FIRE WIND, FLAMESTRIKE, FIREBALL, LAVA STORM
 #
@@ -3140,7 +3140,7 @@ Syntax:   cas 'poison' <victim | object>
 Duration: level hours (permanent on food or drink items)
 
    A victim who is poisoned suffers from very slow hp recovery, and
-in some cases my lose hp every hour. Poison spells are cummulative,
+in some cases my lose hp every hour. Poison spells are cumulative,
 so repeated poisonings can be deadly.
 
 *note* All poison spells have a chance of paralyzing the victim as the
@@ -3386,7 +3386,7 @@ Syntax: cas 'clone' <object>
 
   Clone allows the caster to create an exact duplicate of any object.
 As of yet, the magic involved in cloning an object is far from
-perfect, so any attemps have a substantial chance of failure.  A
+perfect, so any attempts have a substantial chance of failure.  A
 successful casting of clone will result in an exact duplicate of the
 original object, while a failure will result in its destruction.
 
@@ -3401,7 +3401,7 @@ Mana:   20
 Syntax: cas 'control' <better | worse>
 
   This spell will change the course of the current weather patterns to
-that which is specified by the caster. ie: cast 'control' worse
+that which is specified by the caster. i.e.: cast 'control' worse
 
 See also: CALL LIGHTNING, SUNRAY
 #
@@ -3558,7 +3558,7 @@ Duration: Permanent
 
   This spell will invest any weapon that does not have the MAGIC flag
 set. A non-magical weapon which is enchanted will be given hit&dam
-roll modifiers. ie: the weapon will give you a better chance of
+roll modifiers. i.e.: the weapon will give you a better chance of
 hitting and hitting harder than normally.
 
 The enchantment will modify the weapon as:
@@ -3571,7 +3571,7 @@ The enchantment will modify the weapon as:
 	Immort    +4        +4
 
 *note* Enchant Weapon also alters the alignment inclination by that of
-       the caster. ie: if the caster is evil-aligned (-350) then the
+       the caster. i.e.: if the caster is evil-aligned (-350) then the
        weapon will become ANTI-GOOD, neutral casters (-349 to +349 align)
        are the best alternative so that the weapon is wieldable by both
        good and evil aligned players.
@@ -3785,7 +3785,7 @@ Level:    1/1/1
 Mana:     3+1/hr
 Syntax:   cas 'infra' <target>
 
-  Infravision allows the benefactor to see cretures in otherwise dark
+  Infravision allows the benefactor to see creatures in otherwise dark
 conditions. In addition, usage of spells which create large amounts of
 heat may cause temporary blindness in infravision affected creatures.
 
@@ -3867,7 +3867,7 @@ points and is immune to pierce attacks.
 
 *note* The zombie is animated by the summoning of an extra planar
        spirit to inhabit the corpse. The nature of these spirits is
-       very violent, and they will refuse to share their existance
+       very violent, and they will refuse to share their existence
        in our world with other undead.
 
 See also: GROUP, ORDER
@@ -4000,7 +4000,7 @@ the caster. The follower will remain loyal for as long as the caster
 maintains charm (see LEECH).
 
 *note* If an optional name is specified, the caster will summon that
-       named servant rather than one proportinal to his level.
+       named servant rather than one proportional to his level.
 
        servants available are (by level): goblin(5), orc(10),
        kobold(15), bugbear(20), cockatrice(25), griffon(30), behir(50)
@@ -4023,7 +4023,7 @@ the caster. The follower will remain loyal for as long as the caster
 maintains charm (see LEECH).
 
 *note* If an optional name is specified, the caster will summon that
-       named servant rather than one proportinal to his level.
+       named servant rather than one proportional to his level.
 
        servants available are (by level): fox(5), owl(10), stag(15),
        cougar(20), bear(25), treant(30), stone giant(50)
@@ -4119,7 +4119,7 @@ grey stone      - earth elementals
 clear stone     - air   elementals
 
   Each elemental has its own unique abilities, strengths, and of
-course weaknesses. The hit points of the elemmental are proportional
+course weaknesses. The hit points of the elemental are proportional
 to the level of the caster.
 
 *note* You must be "hold"ing the stone of the desired elemental that
@@ -4164,7 +4164,7 @@ Mana:   20
 Syntax: cas 'minor c' <item name>
 
   Allows the caster to bring a basic piece of equipment into
-existance.  Objects available for creation are sword, shield, bag,
+existence.  Objects available for creation are sword, shield, bag,
 barrel, food.
 
 See Also: CREATE LIGHT, CREATE FOOD, CREATE WATER, GOODBERRY, MOONBEAM
@@ -4260,9 +4260,9 @@ astral walk to a monster or player in a private room, or simply
 because you just failed and need to try again.
 
 *note* No one is responsible if you astral to a destination and
-       then subsquently killed... whether it was a pkill in an area
+       then subsequently killed... whether it was a pkill in an area
        affect that you unfortunately walked into does not make a
-       difference. We make no warrantees or guarantees, it is at 
+       difference. We make no warranties or guarantees, it is at 
        your own risk that you use this spell!
 
 See also: RULES
@@ -4284,7 +4284,7 @@ because you just failed and need to try again.
        a chance of penetrating private rooms as well.
 
 *note* No one is responsible if you nature to a destination and
-       then subsquently killed... whether it was a pkill in an area
+       then subsequently killed... whether it was a pkill in an area
        affect that you unfortunately walked into does not make a
        difference.
 
@@ -4301,7 +4301,7 @@ Syntax: cas 'res' <corpse name>
 the spell drops to a CON of 3 they may be resurrected no more.  It is
 no longer necessary to be out of the game or at any special place in
 order to be resurrected. You may stand next to your own corpse and
-ressurrect yourself, it will still work.
+resurrect yourself, it will still work.
 
 Players:  The spell costs 150,000 gold coins and 1 CON point is
           subtracted from the resurrected character.
@@ -4335,7 +4335,7 @@ Syntax:   cas 'web' <victim>
 Duration: level hours  
 
   Casting this on a victim reduces their movement points for the
-duration of the spell. Affects are cummulative if the victim is hit
+duration of the spell. Affects are cumulative if the victim is hit
 several times with web, so there is a possibility of completely
 immobilizing the victim.
 
@@ -4374,7 +4374,7 @@ Type:   mage/cleric/warrior/thief/paladin/druid/psionist/ranger/shapeshifter
 Level:  5/5/5/5/5/5/5/5/5
 Syntax: mount <steed name> or dismount <steed name>
 
-  You can ride any creature which is a herbivor. There are several
+  You can ride any creature which is a herbivore. There are several
 advantages to this skill, among them is that your mount can sense
 death traps.
 
@@ -4491,7 +4491,7 @@ Duration: type "camouflage" again to return to normal
 foliage, able to move undetected. If the user enters a non wilderness
 area however, his camouflage will be lost. As any experienced woodsman
 can tell you, it is very hard to be stealthy when you have loud and
-noticable equipment, although given the amount of noise in the forest,
+noticeable equipment, although given the amount of noise in the forest,
 humming objects have less effect on this ability then do glowing ones.
 
 *note* This skill may only be performed in wilderness areas.
@@ -4518,7 +4518,7 @@ Level:  1
 Syntax: leech
 
   Leech will display a list of the spells with ongoing mana you are
-currently maintaining, as well as totalling the mana you are spending.
+currently maintaining, as well as totaling the mana you are spending.
 
 See also:  ONGOING MANA, DISPEL
 #
@@ -4661,7 +4661,7 @@ Syntax: terrain
   The terrain command provides information on whether the room you are
 in is indoors or outdoors, as well as the terrain type. Terrain types
 include mountains, desert, underwater, etc. This information is useful
-for determining if certain spells will work in the room (ie: druid
+for determining if certain spells will work in the room (i.e.: druid
 wilderness spells).
 #
 "FIRE WARD"
@@ -4771,12 +4771,12 @@ Syntax:   form <hammers | blades | lances | claws | axes | whips>
 Duration: type "form" with no arguments to unform
 
   Shapeshifters have the unique ability to alter their physical being
-into any form they desire. The form skill allows shapeshifters to
+into any form they desire. The form skill allows Shapeshifters to
 change their arms and hands into deadly weapons. The damage capability
 of these formed weapons is based on the level of the shapeshifter and
 is shown as bare hand damage.
 
-*note* While the shapeshifters arms and hands are formed into weapons,
+*note* While the Shapeshifters arms and hands are formed into weapons,
        arm and hand items cannot be used.
 
 See also: ATTRIBUTE
@@ -4791,7 +4791,7 @@ Duration: type "cham" to return to normal
   Shapeshifters can take on the properties of chameleons and meld into
 the surroundings, becoming virtually undetectable. They find it more
 difficult to accurately mimic their surroundings when their equipment
-or inventory is particularly noticable or loud.
+or inventory is particularly noticeable or loud.
 
 *note* A shifter will become detectable if he becomes involved in a
        fight.
@@ -4825,9 +4825,9 @@ little but wait and regenerate.
 #
 "DEATH"
 
-  According to the christians, death is when you meet your maker and
+  According to the Christians, death is when you meet your maker and
 find out whether you spend eternity comfortable or hot.  The vikings
-say that it's when you get to go to valhalla and an eternity of
+say that it's when you get to go to Valhalla and an eternity of
 fighting glorious battles.
 
   Enough of philosophy, however.  Here at The Dead Of Night, you lose
@@ -4943,9 +4943,9 @@ However, if you interrupt your prayer, it will go unanswered.
   Skills and spells are now learned not only at the guildmaster, but
 also through use and experience. In general, you learn through your
 mistakes, although some skills and spells may only be learned at the
-guildmaster.  Your proficiency level determins how often you learn and
+guildmaster.  Your proficiency level determines how often you learn and
 improve your skills. True mastery of skills is very difficult but is
-acheivable through hard work and use.
+achievable through hard work and use.
 
 See Also: HUMAN
           PRACTICE, GAIN
@@ -5093,7 +5093,7 @@ MORTALS:    Using this command, you may send a message to the immortals
           This will negate a page sent to <immortal>.  If you do not use
           the <immortal> field, it will cancel your oldest page.
 
-IMMORTALS:  The page answer command is used to aknowledge a page sent
+IMMORTALS:  The page answer command is used to acknowledge a page sent
           from a player.  MALICE, PLEASE FILL IN APPROPRIATE INFORMATION
           ABOUT THIS COMMAND FOR IMMORTALS!
 #
@@ -5160,7 +5160,7 @@ recently lost.  When you join this clan, all your previous dislikes must
 be dropped.  This clan is not for people with personal agendas, nor with
 those that carry vendettas against others. This clan is all about
 protecting those weaker than us, and protecting basic human rights.  Class
-restrictions are none, along with alignment.  We do not wish to irradicate
+restrictions are none, along with alignment.  We do not wish to eradicate
 evil, some with a dark alignment may walk among our ranks, but we want the
 mud to be a safe place again.  Joining this clan may require you to put
 your life on the line against a long time friend, or risk a level for
@@ -5193,7 +5193,7 @@ on brotherhood among the members so close relation is expected. The member
 will accept 1 of the 5 titles: Defenders of Faith, Love, Might, Virtu and
 Knowledge and each has different role to play. In order to join the clan,
 one must be at least level 35 and donate 1 million coins to show
-committment to the world and the clan. Each member must be of good
+commitment to the world and the clan. Each member must be of good
 alignment, from different class and no multi class member will be
 accepted. The next 5 levels of a potential member will be a transitional
 period which both sides will decide if the person will join the clan.
@@ -5202,18 +5202,18 @@ no mentor for new members and they are expected to have no other mentors
 too. Because the stress is brotherhood *There will be no leader, only an
 organizer*.
 
-Preferrable classes:
+Preferable classes:
 Faith: Cleric/Paladin
 Love: Thief/Shifter, actually anyone who is a Don Quan type
 Might: Warrior/Paladin
-Virtus: anyone with +800-1000 alignment
+Virtues: anyone with +800-1000 alignment
 Knowledge: Mage/Psionist/Druid adventuresome type
 
 #
 "Watchers"
 
      We are a clan with no alignment nor geographical
-boundry. We do not seek to change the ways of the
+boundary. We do not seek to change the ways of the
 world, but to observe it; be it good or evil. In the
 silent peace of fellowship and neutrality we take no
 sides, make no claims, but we exist in everything and
@@ -5224,7 +5224,7 @@ fleecing. We know more than we say, see more than can
 be hidden, and hear more than mouths can speak. We
 have no definition nor name beyond what we do. Seek
 us if you must, but do not always expect to find us.
-Yet should your eyes and ears decieve you, do not
+Yet should your eyes and ears deceive you, do not
 believe we are not there. We are everywhere...
 watching.
 #
@@ -5256,9 +5256,9 @@ Move:   10
 Syntax: stun <victim>
 
    As woodland dwellers, the ranger has grown up with the animals and
-has learned a brutal fighting syle. Through any means necessary, they
-can stun oponents of lesser or equal strength. This does not mean that
-they cannot do it to more powerful creatures but the likelyhood of
+has learned a brutal fighting style. Through any means necessary, they
+can stun opponents of lesser or equal strength. This does not mean that
+they cannot do it to more powerful creatures but the likelihood of
 that is slim.
 
 See also: MOVEMENT
@@ -5278,22 +5278,6 @@ that others would balk at doing themselves. This caused them to be the
 target of some hatred and anger so from time to time they had to move to
 new places. In time he and his band came to Pangea where they decided to
 settle for a time until they again have to move on.
-
-#
-"Diablos"
-
-  The Diablo clan is the epitome of evil.  It has survived the ages 
-by being a secretive society.  The recent plague of zombies has 
-cuased havok in the world.  The Diablos recognize greatness in the evil
-zombies.  Unlike other clans the Diablos don't with to eliminate the
-zombies.  Their goal is to find a way to control the power of the 
-zombies for thier own good.  
-  It has been rumored that the ancient powers of necromancy have been 
-unearthed and have been unleashed in the wolrd creating the zombies.
-It is the goal of the Diablos to find this power and use it to rule the
-world.
-  Anyone with a truly evil nature may join the Diablos in bringing a
-renewed dark age to the world.
 #
 "Zombie Haters Anonymous" "zha"
 
@@ -5301,7 +5285,7 @@ renewed dark age to the world.
 endangered by them.  This guild is open to all alignments, although
 neutral and good should be predominant over evil.  The ZHA is not
 necessarily a good guy clan, but we are friendly to those in distress
-because of undead.  Anything else is at the descretion of the
+because of undead.  Anything else is at the discretion of the
 individual.
 #
 "Natural-Order"
@@ -5310,7 +5294,7 @@ individual.
 preservation of Gaia. Ruled by the High Druid, High Ranger, and the
 Counsel of Four, the clan faces problems concerning nature's balance,
 like the unnatural rebirth of un-dead, and the shrinking of wilderness
-for the growing cities. The clan has susffered along with nature it's
+for the growing cities. The clan has suffered along with nature it's
 numbers have dwindled to a few powerful druids and rangers.  Now in
 their time of need the clan is opening it's doors to other clans in
 the hopes that if they set an example the others will follow, and that
@@ -5321,7 +5305,7 @@ for nature lands.
 
 Black Furies is an order of women who seek to preserve order in the world.
 They are entirely women, and will allow no men into their clan.  Quite
-literaly they right wrongs done to others, punishing player looters, and
+literally they right wrongs done to others, punishing player looters, and
 assassins in a manner similar to their crimes.  They accept members of all
 races, alignments, and walks of life, except men, whom they do not see fit
 to preserve the neutrality required to judge.
@@ -5330,7 +5314,7 @@ to preserve the neutrality required to judge.
 
   A clan of rogues.  These aren't necessarily thieves, just fun loving
 individualists who meet to share a good meal, a hearty laugh, and have
-a questionable attitude towards law or authority.  they dedicat them-
+a questionable attitude towards law or authority.  they dedicate them-
 selves to sharing with others less fortunate (having sword off 
 "auctioning" items) and just having fun.  A member of this band is not
 required to offer assistance but if they do you can know that they will
@@ -5340,7 +5324,7 @@ do it for free.
 
   All for one and one for all!  Since we are just Mortals we need all the
 help we can get.  A clan for the little people, the ones who need the
-help, and those who are just too indescisive to join any other clan.  
+help, and those who are just too indecisive to join any other clan.  
 Join the Mortals on their quest to Live, and Live, until they die.
 #
 "BlOoDMaGeS"
@@ -5358,7 +5342,7 @@ guild...once that is done, the world will be ours...
 
   In the darkness of night, in the shadows we lurk.  Preying on the
 innocent and those unlucky enough to cross our path.  We are hunters of
-the night, seeking to rob, harass, and murder.  Becuase of our deeds
+the night, seeking to rob, harass, and murder.  Because of our deeds
 many despise us, yet we care not.  One day our wrath will come down on
 the powers of good, and crush them.  We are the secret society known as
 The Order of The Black Hand.
@@ -5415,7 +5399,7 @@ world would have no hope for ever living in peace. Darkness would spread
 throughout the lands, spreading disease, famine, drought, and misery for
 many centuries to come.
 
-  The battle roared on for many days, warcries comming from every
+  The battle roared on for many days, warcries coming from every
 direction, dragonfire spewing from the mouths of dark and light dragons
 alike, destroying many miles of land. After the third week, the side of
 Light suffered major setbacks, resulting in a formal retreat, back to the
@@ -5430,15 +5414,15 @@ make an opening of bright light in the dark black sky. With an illuminated
 sword raised to the heavens, this lone knight pointed it forward, and a
 massive warcry bellowed from his chest. Suddenly from the mist,
 hundreds of knights dressed similar as him seemed to flow out of the mists
-and ride forward to the battlefield, where the desparate war was raging
-on. These knights fought with the glory of Seraphine, thier god of light,
-for these were the legendary Knights of Solamnia. Lead by thier skilled
+and ride forward to the battlefield, where the desperate war was raging
+on. These knights fought with the glory of Seraphine, their god of light,
+for these were the legendary Knights of Solamnia. Lead by their skilled
 general Paladine, the last battle turned out a glories and wonderful
 victory for Light, restoring the balance of Darkness and Light once again.
 
 The Knights of Solamnia exist to destroy evil, and protect Light from all
 danger. We stand for everything good in the world, so only good and
-nuetral aligned may join us on our crusade. We thrive on the good feelings
+neutral aligned may join us on our crusade. We thrive on the good feelings
 given to us when praised for a good deed, and we require no pay. Only
 Paladins, Warriors,  and Clerics may join our elite clan. If you are of
 enlightened soul and good skill above level 15, you may join us by asking
