@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/07/31 02:06:26 $
-*  $Revision: 1.113 $
+*  $Date: 2001/04/17 17:28:05 $
+*  $Revision: 1.114 $
  */
 
 
@@ -1635,6 +1635,31 @@ void SetClassAttribs(char_data* ch)
         SET_BIT(ch->immune, IMM_FEAR);
 }
 
+void AddWeaponsImmunities(char_data* ch, long bits)
+{
+    int	level = GET_MAX_LEVEL(ch);
+
+    if(level < 20)
+	return;
+    ch->immune |= bits & IMM_NONMAG;
+
+    if(level < 40)
+	return;
+    ch->immune |= bits & IMM_PLUS1;
+
+    if(level < 60)
+	return;
+    ch->immune |= bits & IMM_PLUS2;
+
+    if(level < 80)
+	return;
+    ch->immune |= bits & IMM_PLUS3;
+
+    if(level < 100)
+	return;
+    ch->immune |= bits & IMM_PLUS4;
+}
+
 void SetRacialAttribs ( char_data *ch)
 {
     if(IS_PC(ch) && !ch->skills)
@@ -1667,8 +1692,7 @@ void SetRacialAttribs ( char_data *ch)
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
 	break;
     case RACE_LYCANTH:
-	if (IS_NPC(ch))
-	    SET_BIT(ch->immune, IMM_NONMAG);
+	AddWeaponsImmunities(ch, IMM_NONMAG);
 	break;
     case RACE_HALFELF:
 	SET_BIT(ch->resist, IMM_SLEEP);
@@ -1684,8 +1708,7 @@ void SetRacialAttribs ( char_data *ch)
     case RACE_VAMPIRE:
 	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
 	SET_BIT(ch->immune, IMM_CHARM | IMM_SLEEP);
-	if(!IS_PC(ch) || GET_MAX_LEVEL(ch) >= 25)
-	    SET_BIT(ch->immune, IMM_NONMAG);
+	AddWeaponsImmunities(ch, IMM_NONMAG);
 	if(ch->skills)
 	{
 	    if(ch->skills[SKILL_BLEED].learned == 0)
@@ -1716,8 +1739,7 @@ void SetRacialAttribs ( char_data *ch)
 	ch->max_move -= 50;
 	break;
     case RACE_ELEMENTAL:
-	SET_BIT(ch->immune, IMM_NONMAG);
-	SET_BIT(ch->immune, IMM_PLUS1);
+	AddWeaponsImmunities(ch, IMM_NONMAG | IMM_PLUS1);
 	SET_BIT(ch->resist, IMM_SHIFT);
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
 	break;
@@ -1744,7 +1766,7 @@ void SetRacialAttribs ( char_data *ch)
     case RACE_DRAGON:
 	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
 	SET_BIT(ch->affected_by, AFF_FLYING);
-	SET_BIT(ch->resist, IMM_NONMAG);
+	AddWeaponsImmunities(ch, IMM_NONMAG);
 	SET_BIT(ch->resist, IMM_CHARM);
 	SET_BIT(ch->immune, IMM_POISON);
 	SET_BIT(ch->susc, IMM_SLEEP);
@@ -1761,7 +1783,7 @@ void SetRacialAttribs ( char_data *ch)
 	SET_BIT(ch->immune, IMM_CHARM);
 	SET_BIT(ch->immune, IMM_SHIFT);
 	SET_BIT(ch->immune, IMM_SONIC);
-	SET_BIT(ch->resist, IMM_NONMAG);
+	AddWeaponsImmunities(ch, IMM_NONMAG);
 	SET_BIT(ch->affected_by, AFF_SENSE_LIFE);
 	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
 	SET_BIT(ch->susc, IMM_FIRE);
@@ -1774,7 +1796,7 @@ void SetRacialAttribs ( char_data *ch)
 	SET_BIT(ch->immune, IMM_NONMAG);
 	SET_BIT(ch->immune, IMM_DRAIN);
 	SET_BIT(ch->resist, IMM_SHIFT);
-	SET_BIT(ch->resist, IMM_PLUS1);
+	AddWeaponsImmunities(ch, IMM_NONMAG | IMM_PLUS1);
 	break;
     case RACE_DROW:
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
@@ -1789,13 +1811,13 @@ void SetRacialAttribs ( char_data *ch)
 	    SET_BIT(ch->resist, IMM_CHARM);
 	    SET_BIT(ch->resist, IMM_HOLD);
 	    SET_BIT(ch->resist, IMM_SLEEP);
-	    SET_BIT(ch->resist, IMM_NONMAG);
 	    SET_BIT(ch->resist, IMM_FIRE);
 	    SET_BIT(ch->resist, IMM_COLD);
 	    SET_BIT(ch->resist, IMM_ENERGY);
 	    SET_BIT(ch->resist, IMM_ELEC);
 	    SET_BIT(ch->resist, IMM_ACID);
 	}
+	AddWeaponsImmunities(ch, IMM_NONMAG);
 	break;
     case RACE_ENFAN:
 	SET_BIT(ch->affected_by, AFF_DETECT_INVISIBLE);
@@ -1808,14 +1830,14 @@ void SetRacialAttribs ( char_data *ch)
     case RACE_MINDFLAYER:
 	if(GET_MAX_LEVEL(ch) >= 25)
 	    SET_BIT(ch->affected_by, AFF_ILLUSION);
-	SET_BIT(ch->immune, IMM_NONMAG);
+	AddWeaponsImmunities(ch, IMM_NONMAG);
 	SET_BIT(ch->immune, IMM_CHARM);
 	SET_BIT(ch->immune, IMM_SLEEP);
 	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
 	break;
     case RACE_GARGOYLE:
 	SET_BIT(ch->resist, IMM_PIERCE);
-	SET_BIT(ch->immune, IMM_NONMAG);
+	AddWeaponsImmunities(ch, IMM_NONMAG);
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
 	break;
     case RACE_SKEXIE:
@@ -1855,8 +1877,7 @@ void SetRacialAttribs ( char_data *ch)
     case RACE_TREANT:
 	SET_BIT(ch->affected_by, AFF_SENSE_LIFE);
 	SET_BIT(ch->susc, IMM_FIRE);
-	SET_BIT(ch->immune, IMM_NONMAG);
-	SET_BIT(ch->immune, IMM_PLUS1);
+	AddWeaponsImmunities(ch, IMM_NONMAG | IMM_PLUS1);
 	break;
     case RACE_HALFOGRE:
 	SET_BIT(ch->affected_by, AFF_REGENERATE);
