@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:43 $
-*  $Revision: 1.23 $
+*  $Date: 1998/12/28 10:52:45 $
+*  $Revision: 1.24 $
 */
 
 #include "config.h"
@@ -26,8 +26,6 @@
 #ifdef USE_GC
 #include "gc.h"
 #endif
-
-game_list<game_data*>	delete_list;
 
 /* read and allocate space for a '~'-terminated string from a given file */
 char *__fread_string(FILE *fl, char* file, int line)

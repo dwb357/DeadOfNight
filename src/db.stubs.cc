@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/25 03:08:16 $
-*  $Revision: 1.27 $
+*  $Date: 1998/11/05 01:33:27 $
+*  $Revision: 1.28 $
 */
 
 #include "config.h"
@@ -328,4 +328,8 @@ int SkillCap(struct char_data* ch, int sknum)
 spell_info* spell_info::SpellByNumber(int iNumber)
 {
     return 0;
+}
+
+void StartVampire(char_data* rp)
+{
 }

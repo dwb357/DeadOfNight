@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/12/15 22:13:41 $
-#  $Revision: 1.73 $
+#  $Date: 1998/12/27 09:02:25 $
+#  $Revision: 1.74 $
 #
 
 #gc=true
@@ -81,6 +81,7 @@ DB_C = \
 	Opinion.cc \
 	actor.cc \
 	constants.cc \
+	db.game.cc \
 	db.mobile.cc \
 	db.object.cc \
 	db.player.cc \

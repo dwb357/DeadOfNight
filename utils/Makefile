@@ -67,7 +67,7 @@ SRCS =	$(C_SRCS) \
 	splitare.pl
 HDRS =	libdb.h
 FILES =	$(SRCS) $(HDRS) Makefile
-LIB_DB = misc.o $(SRCDIR)/db.a
+LIB_DB = misc.o $(SRCDIR)/obj/db.a
 
 TAR_FILE = ../utils.tar.z
 

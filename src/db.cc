@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/30 00:37:38 $
-*  $Revision: 1.33 $
+*  $Date: 1998/12/30 04:36:18 $
+*  $Revision: 1.34 $
 ***************************************************************************/
 
 #include "config.h"
@@ -320,17 +320,3 @@ void purge_deleted(void)
     }
 }
 
-game_data::~game_data(void)
-{
-    if(!mLive)
-	delete_list.erase(this);
-}
-
-void game_data::kill(void)
-{
-    if(mLive && !mStack)
-    {
-	delete_list.push_back(this);
-	mLive = false;
-    }
-}
