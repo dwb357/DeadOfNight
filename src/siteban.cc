@@ -198,28 +198,24 @@ void kill_bans(void)
     FREE(hostlist);
 }
 
-bool BanCheck(struct descriptor_data* desc)
+bool BanCheck(struct descriptor_data* desc, CheckBans check)
 {
     /* determine if the site is banned */
     if(SITELOCK)
     {
-	char*	temphost;
-	char	tempbuf[256];
+	char*	host;
 	
-	int	a;
-	
-	if(!(temphost = strchr(ss_data(desc->hostname), '@')))
-	    temphost = ss_data(desc->hostname);
+	if(!(host = strchr(ss_data(desc->hostname), '@')))
+	    host = ss_data(desc->hostname);
+	else
+	    host += 1;
 
-	for(a = 0 ; a < numberhosts ; a++)
+	for(int a = 0 ; a < numberhosts ; a++)
 	{
-	    if (wildcmp(hostlist[a], temphost)) 
+	    if (wildcmp(hostlist[a], host)) 
 	    {
-		write_to_descriptor(desc->descriptor,
-				    "Your site has been banned.\n\r");
-		print_slog(tempbuf,
-"Host (%s) denied, under restriction (%s)", temphost, hostlist[a]);
-		close_socket(desc);
+		print_log("Host (%s) denied under restriction (%s)",
+			  ss_data(desc->hostname), hostlist[a]);
 		return true;
 	    }
 	} 

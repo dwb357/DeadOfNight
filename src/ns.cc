@@ -4,8 +4,8 @@
 *  Usage: contains functions ns lookup and ident
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:03 $
-*  $Revision: 1.15 $
+*  $Date: 1998/03/02 03:33:11 $
+*  $Revision: 1.16 $
 **************************************************************************/
 
 #include "config.h"
@@ -101,11 +101,15 @@ void finish_name_server(struct descriptor_data* desc)
     if(!desc)
 	return;
     
-    if(!BanCheck(desc))
+    desc->ns_proc = NULL;
+
+    if(BanCheck(desc, checkConnect))
     {
-	desc->ns_proc = NULL;
-	set_connected(desc, CON_NAME);
+	SEND_TO_Q("Your site has been banned.\n\r", desc);
+	set_connected(desc, CON_DISCONNECT);
     }
+    else
+	set_connected(desc, CON_GREETING);
 }
 
 
