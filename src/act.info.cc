@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/04/07 22:23:28 $
-*  $Revision: 1.56 $
+*  $Date: 1996/04/07 22:40:59 $
+*  $Revision: 1.57 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1040,6 +1040,7 @@ void do_look(struct char_data *ch, char *argument, int)
       if (exitp) {
 	if (exitp->general_description) {
 	  send_to_char(exitp-> general_description, ch);
+	  send_to_char("\n\r", ch);
 	} else {
 	  send_to_char("You see nothing special.\n\r", ch);
 	}
