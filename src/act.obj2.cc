@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 20:49:10 $
-*  $Revision: 1.73 $
+*  $Date: 2002/10/23 23:18:46 $
+*  $Revision: 1.74 $
 ************************************************************************* */
 
 #include "system.h"
@@ -672,7 +672,6 @@ void wear(char_data *ch, obj_data *obj_object, int keyword) {
         return;
     }
 
-    obj_data* item;
     switch(keyword) {
 
     case WEAR_FINGER_R:
@@ -793,7 +792,8 @@ void wear(char_data *ch, obj_data *obj_object, int keyword) {
         else if(!StrCanWield(obj_object, ch, true))
             send_to_char("It is too heavy for you to use.\n\r",ch);
         else if(IS_SET(obj_object->extra_flags, ITEM_TWO_HANDED) &&
-                (ch->equipment[WEAR_OFFHAND] != 0))
+                (ch->equipment[WEAR_OFFHAND] != 0 ||
+		 ch->equipment[WEAR_ONHAND] != 0))
             send_to_char("You must have both hands free to use this.\n\r", ch);
         else
             wear_object(ch, obj_object, keyword);
@@ -804,9 +804,9 @@ void wear(char_data *ch, obj_data *obj_object, int keyword) {
             send_to_char("You can't hold this.\n\r", ch);
         else if (ch->equipment[WEAR_OFFHAND])
             send_to_char("You are already holding something.\n\r", ch);
-        else if(((item=FindObject(ch->equipment[WEAR_ONHAND])) != NULL) &&
-                IS_SET(item->extra_flags,
-                       ITEM_TWO_HANDED))
+        else if(IS_SET(obj_object->extra_flags, ITEM_TWO_HANDED) &&
+                (ch->equipment[WEAR_OFFHAND] != 0 ||
+		 ch->equipment[WEAR_ONHAND] != 0))
             send_to_char("You don't have a free hand.\n\r", ch);
         else if(!StrCanWield(obj_object, ch, false))
             send_to_char("It is too heavy for you to use.\n\r",ch);
