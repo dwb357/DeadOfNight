@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/23 04:41:04 $
-*  $Revision: 1.33 $
+*  $Date: 1998/08/02 03:57:04 $
+*  $Revision: 1.34 $
 */
 #include "config.h"
 
@@ -558,6 +558,9 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
     generic_find(argument, FIND_CHAR_ROOM | FIND_OBJ_INV | FIND_OBJ_ROOM,
 		 ch, &target, &corpse);
   
+    // force 'em back visible in case they're camouflaged or chameleoned
+    bit_affect_from_char(ch, AFF_HIDE);
+
     if(!corpse && !target) 
     {
 	send_to_char("Shift into what?\n\r",ch);
@@ -575,7 +578,7 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
 
     if(!mob)
     {
-	WAIT_STATE(ch, PULSE_VIOLENCE * 2);
+	WAIT_STATE(ch, PULSE_VIOLENCE * 4);
 	return;
     }
     else
