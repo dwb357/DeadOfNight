@@ -407,9 +407,9 @@ Syntax: auth Newbie yes         (lets Newbie in game)
         auth Newbie message     (message to Newbie)
 
 Special Syntax for higher trust:
-        auth all yes            (turns off authorization)
-        auth all no             (denies all future requests)
-        auth all ask            (turns on authorization)
+        auth all yes		(turns off authorization)
+	auth all no		(denies all future requests)
+	auth all ask		(turns on authorization)
 #
 "HOUSE"
 
@@ -453,18 +453,17 @@ The Hidden Valley        Pangaea
 
   Mid-Level Zones (approx. levels 30-60):
 
-Ankheg Tunnels           Foss Mansion            The Royal Opera House
-AntiPaladins             Giant Bees              Sea Caverns
-Asgaard                  Greece                  Sea Elf Kingdom
-Atlantis                 Hades                   Seaside
-Castle Roogna            Honey Island Swamp      Sherwood Forest
-Castle Soirse            Mahn-Tor Keep           Tundra
-Celtic Village           Mer Ranch               Tower of Sorcery
+Ankheg Tunnels           Fire Giant Castle       Redferne's Residence
+AntiPaladins             Foss Mansion            The Royal Opera House
+Asgaard                  Giant Bees              Sea Elf Kingdom
+Atlantis                 Greece                  Seaside
+Castle Roogna            Hades                   Sherwood Forest
+Castle Soirse            Honey Island Swamp      Tundra
+Celtic Village           Mahn-Tor Keep           Tower of Sorcery
 City of Trell            Mongols                 Troy
 Cthulhu's Domain         Mount Olympus           Tyrsis
 Constellations           Paladin Realms          Underdark
 Draconian Tower          Paramor Druids          Upper Xanth
-Fire Giant Castle        Redferne's Residence
 
   High Level Zones (approx. levels 50-75):
 
@@ -624,7 +623,7 @@ traditional model of blood-sucking evil creatures of the night.  As
 such, they have super-human characteristics but are incredibly hampered
 by all things holy or even the light of the sun itself.
 
-  Vampires' naturally high strength and intelligence make them excellent
+  Vampires’ naturally high strength and intelligence make them excellent
 mages, warriors, or psionists.  Their inhuman nature makes them
 incredibly unfit for any of the so-called "holy" occupations of cleric,
 druid, paladin, or even ranger.
@@ -670,7 +669,7 @@ See Also:  VAMPIRE
 "SHAPESHIFT"
 Type:    racial skill
 Race:    vampire
-Mana:    30
+Mana:	 30
 Syntax:  shape < wolf | bat | mist >
 
   A vampire has the natural ability to change his form into that of
@@ -684,7 +683,7 @@ the vampire:
 
   While a vampire is shifted he can neither wear equipment nor cast
 spells.  Shapeshifting does not protect a vampire from the harmful
-affects of sunlight.
+effects of sunlight.
 
 See Also:  VAMPIRE
 #
@@ -991,7 +990,7 @@ Type:   skill
 Class:  warrior/paladin
 Level:  1/1
 Syntax: kick [<victim>]
-Move:   10
+Move:	10
 
   The success of a kick depends upon how well you are learned.  The
 higher level you reach, the harder you kick.
@@ -1609,9 +1608,9 @@ Syntax: levels [a [b]]
 specific level.
 
 Examples:
-  levels        - lists 1-20
-  levels n      - lists n-n+10
-  levels a b    - lists a-b
+  levels	- lists 1-20
+  levels n	- lists n-n+10
+  levels a b	- lists a-b
 
 See Also: RESTRICTIONS, ATTACKS
 #
@@ -1806,7 +1805,7 @@ present.
 Level:  Immortal Only!
 Syntax: oset <player> noshout [on|off]
 
-  This command allows you to view, set or remove a player's noshout
+  This command allows you to view, set or remove a player’s noshout
 status.  A player with their noshout status set will be unable to use
 any channels.
 #
@@ -1816,7 +1815,7 @@ Syntax: notes <player>
         notes <player> <text to add>
 
   This command allows an immortal to either view a player's PERMANENT
-comments or add PERMANENT comments to the player's record.  As comments
+comments or add PERMANENT comments to the player’s record.  As comments
 are permanent the immortal should make certain they are relevant.  The
 date and immortals name will be added to the comment text.
 
@@ -1998,13 +1997,13 @@ Level:  Immortal Only!
 Syntax: edit ex <dir> <doorflags> <key> <to_room>
 
   Doorflags are the sum of:
-  EX_ISDOOR             1
-  EX_CLOSED             2
-  EX_LOCKED             4
-  EX_SECRET             8
-  EX_RSLOCKED           16
-  EX_PICKPROOF          32
-  EX_CLIMB              64
+  EX_ISDOOR		1
+  EX_CLOSED		2
+  EX_LOCKED		4
+  EX_SECRET		8
+  EX_RSLOCKED		16
+  EX_PICKPROOF		32
+  EX_CLIMB		64
 
   So a visible pickproof door would have flags of 33.  If door isn't
 set then the rest of the flags are meaningless.
@@ -2093,7 +2092,7 @@ Syntax: secho [<flags>] <target> <message>
 
   This command sends the message to a collection of players.  The 
 targets will depend on the flags and target parameter.  Valid targets 
-are room, zone, world or a player's name.  Valid flags are -i, -o, -d, 
+are room, zone, world or a player’s name.  Valid flags are -i, -o, -d, 
 -s and -a.  
 
   Flags i and o select inside or outside players respectively, if 
@@ -2212,7 +2211,7 @@ Mana:   10
 Move:   10
 Syntax: berserk
 
-  Practicing this skill enables you to BERSERK while in combat.  Doing
+  Practicing this skill enables you to go berserk while in combat.  Doing
 this will cause you to do MUCH greater damage to the monster you are
 fighting because of your great adrenaline rush.  However, you can not
 flee while in the BERSERK mode of combat.
@@ -3161,9 +3160,9 @@ See Also: ATTRIBUTE, WIELD
 
   Players can develop resistances to forms of attacks through spells and
 equipment.  A player who is resistant to a form of attack will only
-receive HALF the damage normally done back that attack,
+receive HALF the damage normally done by that attack.
 
-*Note*  Some creatures are naturally resistant to certain attacks
+*Note*  Some creatures are naturally resistant to certain attacks - 
         it's up to you to find out which!
 
 See Also: ATTRIBUTE, IMMUNITIES, SAVING THROWS
@@ -3202,7 +3201,7 @@ Syntax: csocket <number of player>
 
   This command is used in conjunction with the Users command.  Type
 users and in the left hand side of the user's name is a number.  That
-number is the player's socket.  To cut the players link type csocket
+number is the player’s socket.  To cut the players link type csocket
 <socket number>.
 
 See Also: USERS, LINK, CHOMP, PURGE, FORCE
@@ -3361,7 +3360,7 @@ See Also: KNOWLEDGE, RECITE, SCROLLS, SHOPS, INVENTORY
   From now on, do not expect to get back game items when you need a
 reimb.  We have gone to a lot of trouble to create special items called
 reimb items!!  These items are balanced for character level.  So, a
-level 3 player won't get as many items as a level 45 player.  Also, these
+level 3 player won’t get as many items as a level 45 player.  Also, these
 items are designed to give the appropriate bonuses at the proper
 levels.  These items are to help the naked character get a good start
 on recovering his equipment.  When you need a reimb ask a god and they
@@ -3380,7 +3379,7 @@ accept it.  These items are very fair!  I will listen to comments on
 how to alter the various items.  Positive feedback is always
 appreciated.
 
-  If you die with any reimb items, you won't be able to get them from
+  If you die with any reimb items, you won’t be able to get them from
 your corpse.  
 There are 2 solutions: 
   1) DON'T DIE until you have replaced most of the reimb armor. 
@@ -3393,9 +3392,9 @@ Syntax: show zones
         show mob|obj|rooms <zone number>
         show mob|obj <keyword> 
         show rooms <flagname>
-        show errors
-        show exits <room number>
-        show key <key number>
+	show errors
+	show exits <room number>
+	show key <key number>
 
   The main use of show is of the first 3 syntaxes.  These are fairly
 straight forward.  The first syntax includes zone numbers for use with
@@ -3422,7 +3421,7 @@ allows to find all locks which use a given key.
         50+  3 attacks/ round.
      Clerics, Druids:
         1+   1 attack/ round.
-        50+  2 attacks/ round.
+	50+  2 attacks/ round.
      Mages, Psionists:
         1+   1 attack/ round.
 #
@@ -3520,7 +3519,7 @@ channels, more may be coming later:
              is where to do it.
    clan      Private to your clan if you're in one.
    shout     This channel is only here so that true newbies can
-             'shout help' and have it do something productive.
+	     'shout help' and have it do something productive.
    builder   Private to the builders if you happen to be one.
    isay      If you want to send a message specifically in character
              to everyone in the room.
@@ -3566,7 +3565,7 @@ Koya sees:   Scratch glances at you, silently going through your pockets
 Stormy sees: Scratch glances at Playful Koya, silently going through his 
              pockets while he isn't looking.
 
-  Note that the system won't automatically determine that some words in 
+  Note that the system won’t automatically determine that some words in 
 your message should change - e.g. isn't to aren't.  So if you want it to 
 look flawless you will have to use some skill.
 #
@@ -3887,7 +3886,7 @@ Syntax: cas 'wither' [<victim>]
 Damage: levelD5
 
   This spell causes rapid aging and decay of certain areas of the
-victim's body, which can result in an agonizing death.
+victim’s body, which can result in an agonizing death.
 
 See Also: HARMFUL TOUCH, RUPTURE, IMPLODE, DISINTEGRATE
 #
@@ -4000,7 +3999,7 @@ Mana:   15
 Syntax: cas 'call' [<victim>]
 Damage: levelD6 indoors, levelD18 outdoors
 
-  Perhaps the most powerful spell in a druid's arsenal.  Call lightning
+  Perhaps the most powerful spell in a druid’s arsenal.  Call lightning
 harnesses the strength of one of natures most powerful and violent
 forces, directing all its fury at a single victim.
 
@@ -4802,7 +4801,7 @@ Mana:   20
 Syntax: cas 'succor'
 
   This prayer creates a scroll of recall.  This scroll can be used to
-return to the user's home room.
+return to the user’s home room.
 
 See Also: RECALL, WORD OF RECALL, GROUP RECALL
 #
@@ -5068,8 +5067,8 @@ Players:  The spell costs 150,000 gold coins and 1 CON point is
           subtracted from the resurrected character.
 
 Monsters: The spell costs 2,000 gold coins per level of monster.
-          Monster is charmed for as long as the caster can maintain
-          the charm.  There is no guarantee the resurrected monster
+	  Monster is charmed for as long as the caster can maintain
+	  the charm.  There is no guarantee the resurrected monster
           will follow you, it may just thank you.
 
 See Also: CONSTITUTION, GROUP, ORDER
@@ -5336,7 +5335,7 @@ Syntax: hold <weapon>
 two weapons at the same time, thus increasing the number of attacks they
 get.  Only certain weapons may be held in the off-hand and you may not
 equip both a second weapon and a shield.  To use a second weapon, just
-hold or grab it.
+hold or wear it.
 
 *Note*  Only those weapons which are half the weight of your strength
         allowance may be used as your secondary.  Scrolls of Identify
@@ -5561,12 +5560,12 @@ Syntax:   form [hammers | blades | lances | claws | axes | whips]
 Duration: type "form" with no arguments to unform
 
   Shapeshifters have the unique ability to alter their physical being
-into any form they desire.  The form skill allows Shapeshifters to
+into any form they desire.  The form skill allows shapeshifters to
 change their arms and hands into deadly weapons.  The damage capability
 of these formed weapons is based on the level of the shapeshifter and is
 shown as bare hand damage.
 
-*Note*  While the Shapeshifters arms and hands are formed into weapons,
+*Note*  While the shapeshifters arms and hands are formed into weapons,
         arm and hand items cannot be used.
 
 See Also: ATTRIBUTE
@@ -6029,7 +6028,7 @@ advised, as these are the easiest to 'hack'.
 See Also: CHPWD
 # 
 "CHPWD"
-Syntax: chpwd newpassword
+Syntax:	  chpwd newpassword
 
   This command changes your player password.
 #
@@ -6093,7 +6092,7 @@ can set:
   tohit, todam, armorclass, bank, gold, practice, age, str, int,
   wis, dex, con, peaceful, mana, mmana, thirst, hunger, drunk,
   home, delete, damnodice, damsizedice, move, mmove, help, trust,
-  godcmd
+  godcmd	
 #
 "CLIMB"
 Type:   skill
@@ -6289,7 +6288,7 @@ default blacklist duration of 30 days to be applied.
 Type:   skill
 Class:  bard
 Level:  1
-Syntax: sing <song name>
+Syntax:	sing <song name>
 
   Beginning skill in singing.  Allows you to sing the songs for
 bard.  After 3 lines of singing you become visible to monsters and
@@ -6620,7 +6619,7 @@ Syntax:  vis
   Visible cancels the affect of a previous vanish, invisibility, or
 other skills or spells which make you invisible to others.
 #
-"KINDRES" "KIN"
+"KINDRED" "KIN"
 
   In the year 26 when Old Thalos was still in the makings, a plague
 spread death across the lands, killing millions.  The world smelled of
@@ -6776,7 +6775,7 @@ On the Requirements:
     the clan or not, and we will do what we can to help out.  As long as
     you have a will, we will provide the knowledge that we can.
   - One can role play whatever type of character they wish, though
-    it must believe in unity of the races and the ideals of Haven.  This
+    it must believe in unity of the races and the ideals of Haven.  This 
     means that one can role-play an evil, killing and/or thieving  
     person, as long as he/she believes that all races are to be
     killed/stolen from for that purpose.

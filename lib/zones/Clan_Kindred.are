@@ -1302,6 +1302,6 @@ O 0     30601     99     30609    Kindred clan board;Cost 1Mil
 L 0     30600     999
 *                      Total cost: 76 mil at present time.
 M 0     30601     1     30610    Load Kindred scoll dude
-G 1     30603     0          load scroll on scroll guy!
+G 1     30603     999          load scroll on scroll guy!
 *                      changes 12/7/2 - Kyara.  Made shop work, corrected typos.  Changed shop open times to 5pm to 9am .
 S
