@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/20 07:13:11 $
-*  $Revision: 1.18 $
+*  $Date: 1997/05/16 04:34:25 $
+*  $Revision: 1.19 $
 */
 #include "config.h"
 
@@ -62,6 +62,20 @@ int clan_block(struct char_data *c, struct char_data *v)
 	return (TRUE);
     }
     return (FALSE);
+}
+
+int diablo_block(struct char_data* c, struct char_data* v)
+{
+    if(v->guild != 7 || !IS_EVIL(v))
+    {
+	act("$n says 'We don't allow your sort in here!'",
+	    FALSE, c, 0, 0, TO_ROOM);
+	act("You say 'We don't allow your sort in here!'",
+	    FALSE, c, 0, 0, TO_CHAR);
+	return TRUE;
+    }
+
+    return FALSE;
 }
 
 int cleric_block(struct char_data *c, struct char_data *v)
@@ -228,8 +242,9 @@ int blocker(struct char_data *targ, struct char_data* ch,
 	{ 6663,  6669,  NORTH, camelot_block },
 
 	/* clan blockers */
-	{ 7050,  7057,  WEST,  clan_block },
-	{ 7080,  7080,  WEST,  clan_block },
+	{ 7050,  7057,  WEST,  clan_block },	// solarian
+	{ 7080,  7080,  WEST,  clan_block },	// zha
+	{ 7115,  7112,  NORTH, diablo_block },	// diablo
 
 	{ 0, 0, 0, NULL }
     };
