@@ -1,8 +1,8 @@
 #MOBILES
 #11147
 sheriffs man~
-a sheriffs man~
-A sheriff’s man stares at you wondering if you're that sneaky guy Robin Hood.
+a sheriff's man~
+A sheriff's man stares at you wondering if you're that sneaky guy Robin Hood.
 ~
 Gee, he looks rather mean and surly and I'm sure you don't want to make
 him mad in any way.  Think he might like to slice and dice you into many
@@ -24,8 +24,8 @@ F
 ~
 #11148
 sheriffs man~
-a sheriffs man~
-A sheriff’s man stares at you wondering if you're that sneaky guy Robin Hood.
+a sheriff's man~
+A sheriff's man stares at you wondering if you're that sneaky guy Robin Hood.
 ~
 Gee, he looks rather mean and surly and I'm sure you don't want to make
 him mad in any way.  Think he might like to slice and dice you into many
@@ -47,12 +47,12 @@ F
 ~
 #11149
 sheriffs flunky~
-Sheriffs Flunky~
+Sheriff's Flunky~
 The flunky glances around nervously and rushes on to finish his task.
 ~
 He is taking a message to the Sheriff of Nottingham, and by the looks of
 him he has had some trouble.  There is a small bleeding wound on his head
-and his elegant cloths are rather dirty and torn.  Funny he keeps
+and his elegant clothes are rather dirty and torn.  Funny he keeps
 mumbling something to himself about being held up by thieves and that
 he's very late.  Guess it wouldn't be a good idea at this time to stop
 and ask him a question, the response you get might not be a friendly one.
@@ -95,10 +95,10 @@ hanna~
 Hanna~
 Hanna does a jig as she gleefully smashes grapes.
 ~
-Her clothes are well worn, rather grape stained, and her poor little 
-feet are dyed purple from all the grapes she crushes.  Her best feature
-seems to be her twinkling eyes and ready smile for those that drop in to
-visit her.
+Her clothes are well worn, rather grape stained, and her poor little feet
+are dyed purple from all the grapes she crushes.  Her best feature seems
+to be her twinkling eyes and ready smile for those that drop in to visit
+her.
 ~
 194 8192 100 A 2
 29 -8 -8 29d8+547 3d8+16
@@ -165,7 +165,7 @@ think I'd try her if I were you.
 98 167772160 0 A 2
 30 -9 -9 30d8+588 3d8+17
 -1 0 172125 9
-7 7 3 0 1 2
+7 7 5 0 1 2
 S
 
 ~
@@ -217,7 +217,7 @@ F
 #11157
 fire ant guard~
 a red fire ant guard~
-A very dangerous red fire ant guard stands here protecting his queen.
+A very dangerous red fire ant guard stands here protecting her queen.
 ~
 Well she's red, she's mean and her antennas wave furiously at you in the
 hopes you will leave and not disturb her queen, but if you insist on
@@ -321,11 +321,11 @@ F
 #11162
 sheriffs guard~
 a sheriff's guard~
-The sheriff’s guard is scanning the crowds looking trouble makers.
+The sheriff's guard is scanning the crowds looking trouble makers.
 ~
 Dressed in black armor, which is the favored color of the Sheriff of
 Nottingham, this guard takes no funny business, hates thieves and is more
-then a match for any normal being.
+than a match for any normal being.
 ~
 68 262656 140 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -420,7 +420,7 @@ F
 #11167
 squeezet snake~
 Squeezet~
-Squeezet gazes at you with deep longing eyes that draws in your soul. 
+Squeezet gazes at you with deep longing eyes that draw in your soul. 
 ~
 It's a very friendly boa constrictor, and loves to curl itself around
 your neck in a caressing fashion that makes you feel well loved and a bit
@@ -446,7 +446,7 @@ Bothan throws his dagger skillfully at the target.
 Usually dwarves can never be found anywhere but in a mine, and I guess
 Bothan is the one exception since you find him here.  Mining is his
 profession, dagger throwing is his favorite hobby, and he believes he's
-better then the rest!
+better than the rest!
 ~
 66 262656 -150 A 2
 26 -5 -5 26d8+432 3d8+13
@@ -471,7 +471,7 @@ in disguise.
 66 0 -534 A 2
 28 -7 -7 28d8+507 3d8+15
 -1 3250 0 29
-7 7 3 1048576 1 2
+7 7 4 1048576 1 2
 P
 generic_warrior
 S
@@ -547,9 +547,9 @@ F
 
 ~
 #11173
-maid marian~
-Maid Marian~
-Maid Marian is sitting here on her golden chair
+maid marion~
+Maid Marion~
+Maid Marion is sitting here on her golden chair
 ~
 She's wearing a soft, shimmering white gown and her golden tresses fall
 gently across her shoulders.  The sour expression she wears on her face
@@ -611,7 +611,7 @@ F
 ~
 #11176
 lady~
- a lady~
+a lady~
 A lady of wealth stands here looking nervous and a bit scared.
 ~
 She has hazel eyes, long reddish hair that is braided and flows gently
@@ -651,7 +651,7 @@ F
 #11178
 bandit~
 a black-haired bandit~
-A black-haired bandit grins widely as he gazes at you.
+A black-haired bandit grins widely as she gazes at you.
 ~
 She steals for food, steals for fun, her stealing life is never done.  It
 always keeps her on the run!
@@ -799,8 +799,8 @@ mud-man~
 the mud-man~
 A big pile of mud is here.
 ~
-Yep, it’s huge, totally made of mud and likes to suffocate its victims to
-death.  But since it moves slowly and is more then a bit stupid maybe you
+Yep, it's huge, totally made of mud and likes to suffocate its victims to
+death.  But since it moves slowly and is more than a bit stupid maybe you
 have a chance of getting away... or do you feel more then brave?
 ~
 38 0 0 A 2
@@ -839,7 +839,7 @@ the muskrat~
 A muskrat searches diligently for food.
 ~
 This silver-black muskrat has a long scaly tail.  Its back feet are
-webbed, which reminds you that they are formed a bit like those  of a
+webbed, which reminds you that they are formed a bit like those of a
 duck.  As it searches diligently for food it makes clicking noises and
 moans quietly.  It seems quite friendly, but then who knows?  Nothing is
 quite as it seems.
@@ -847,7 +847,7 @@ quite as it seems.
 70 0 0 A 2
 25 -4 -4 25d8+396 3d8+12
 -1 0 63138 46
-7 7 1
+7 7 0
 S
 
 ~
@@ -857,7 +857,7 @@ F
 #11188
 muskrat~
 the muskrat~
-a muskrat searches diligently for food.
+A muskrat searches diligently for food.
 ~
 This silver-black muskrat has a long scaly tail.  Its back feet are
 webbed, which reminds you that they are shaped a bit like those of a
@@ -889,7 +889,7 @@ not its type!!!
 66 134481920 0 A 2
 28 -7 -7 28d8+507 3d8+15
 -1 0 46500 9
-7 7 5 0 524288 0
+7 7 3 0 524288 0
 S
 
 ~
@@ -910,7 +910,7 @@ Nah, you’re not its type!!!
 64 134481920 0 A 2
 27 -6 -6 27d8+469 3d8+14
 -1 0 46500 9
-7 7 4 0 524288 0
+7 7 3 0 524288 0
 S
 
 ~
@@ -931,7 +931,7 @@ not its type!!!
 64 134481920 0 A 2
 29 -8 -8 29d8+547 3d8+16
 -1 0 46500 9
-7 7 4 0 524288 0
+7 7 3 0 524288 0
 S
 
 ~
@@ -941,12 +941,12 @@ F
 #11192
 mosquito vampyric~
 a vampyric mosquito~
-A vampiric mosquito takes wing as it sights another victim.
+A vampiric mosquito takes wing as she sights another victim.
 ~
 Flitter here, flitter there, flitter flitter everywhere!  That's the life
 of a mosquito in its search for blood.  Gosh, they are annoying
 insects... constantly biting you, drawing blood, and then you itch. 
-Guess you'd better swat it one before that nasty thing bites you again!
+Guess you'd better swat her one before that nasty thing bites you again!
 ~
 96 264192 0 A 2
 26 -5 -5 26d8+432 3d8+13
@@ -966,7 +966,7 @@ A giant leech slithers here as it hungers for blood.
 This is a large, segmented parasitic worm with a flat, colorless body. 
 The thing it loves best is blood.  Blood is so warm, so tasty, and oh so
 good for it that its body gets really fat, definitely bloated.  Why do
-you get this feeling it wants yours?  Maybe because it’s slithering
+you get this feeling it wants yours?  Maybe because it's slithering
 slowly towards you!
 ~
 66 0 0 A 2
@@ -1062,7 +1062,7 @@ black marsh snake~
 a black marsh snake~
 A black marsh snake slithers here and there.
 ~
-This snake’s scaly body is black with deep red on its belly.  It slithers
+This snake's scaly body is black with deep red on its belly.  It slithers
 through the mucky mire hunting for leeches and other good things to eat.
 ~
 64 65536 0 A 2
@@ -1082,15 +1082,15 @@ queen marsh snake~
 a queen marsh snake~
 A queen marsh snake slithers here.
 ~
-Yes, it’s the queen of snakes.  This overly large brownish-yellow striped
-snake's tongue flickers quickly in and out.  Its eyes have a hypnotic
-quality to them, and the way it’s slithering towards you makes you
-instantly afraid.
+Yes, she's the queen of snakes.  This overly large brownish-yellow
+striped snake's tongue flickers quickly in and out.  Her eyes have a
+hypnotic quality to them, and the way she's slithering towards you makes
+you instantly afraid.
 ~
 64 65536 0 A 2
 30 -9 -9 30d8+588 3d8+17
 -1 0 63138 8
-7 7 3 524288 0 0
+7 7 5 524288 0 0
 P
 snake
 S
@@ -1126,7 +1126,7 @@ A brown marsh snake slithers here.
 ~
 This snake has a brown, shimmering, scaled body, a flickering tongue, and
 sharp fangs with poison dripping from them.  Since it prefers privacy it
-will attack anything that moves.  If you’re wise, you'd leave quickly.
+will attack anything that moves.  If you're wise, you'd leave quickly.
 ~
 64 331776 0 A 2
 24 -3 -3 24d8+363 3d8+11
@@ -1230,9 +1230,9 @@ A wizened old man sits here drinking water from a tin cup.
 ~
 Yes, you see right.  He's a very old man with a rather thin and twisted
 body.  At times if you listen closely enough you can hear him wheeze a
-bit.  His hands shakes slightly as he drinks from his cup.  He has a
-great dream, you know, and searches for it constantly.  What's that dream
-you ask?  Why it’s to find the fountain that will restore his youth!
+bit.  His hands shake slightly as he drinks from his cup.  He has a great
+dream, you know, and searches for it constantly.  What's that dream you
+ask?  Why it's to find the fountain that will restore his youth!
 ~
 2 516 0 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -1249,11 +1249,11 @@ F
 #11207
 black swan~
 a black swan~
-A  black swan arches his neck and gives you an icy glare.
+A black swan arches his neck and gives you an icy glare.
 ~
-A black swan with grace and distinctive beauty stands here.  It has a
-fiery red beak and jet black feathers.  Because of its coloring you
-wonder if it's an evil bird with an overly aggressive nature or maybe
+A black swan with grace and distinctive beauty stands here.  He has a
+fiery red beak and jet black feathers.  Because of his coloring you
+wonder if he's an evil bird with an overly aggressive nature or maybe
 just having a bad day.  The wings start fanning the air furiously in an
 attempt to frighten you away.  
 ~
@@ -1334,7 +1334,7 @@ giant bass~
 a giant bass~
 A giant bass swims slowly along.
 ~
-It's normally a shy fish and won't bother anything unless it’s bothered
+It's normally a shy fish and won't bother anything unless it's bothered
 first.
 ~
 194 65536 0 A 2
@@ -1446,7 +1446,7 @@ a snapping turtle~
 A snapping turtle swims lazily on the slow moving water currents.
 ~
 This turtle is big enough to ride on if you dared.  The sharp spikes on
-its shell, strong jaws, and needle like claws gives you the feeling that
+his shell, strong jaws, and needle like claws give you the feeling that
 you shouldn't even try.  Now what?  Guess you're back to swimming.
 ~
 66 65536 0 A 3
@@ -1462,7 +1462,7 @@ F
 #11218
 rock bass~
 a rock bass~
-A rock bass  hides amongst the rocks.
+A rock bass hides amongst the rocks.
 ~
 A small, brown-scaled fish that likes to hide amongst the rocks.
 ~
@@ -1604,7 +1604,7 @@ archangel angel~
 an archangel~
 A guardian angel stands here waiting to hear your problems.
 ~
-Many see him as the guardian of mercy since he's always watches out for
+Many see him as the guardian of mercy since he's always watching out for
 those who are sick or in trouble, often helping them in their time of
 need.  His robes are emerald green and he holds a delicate white lily in
 his hands.
@@ -1624,12 +1624,12 @@ F
 #11226
 archangel angel~
 archangel~
-A guardian angel stands here wondering if your one of the broken hearted.
+A guardian angel stands here wondering if you're one of the broken hearted.
 ~
 This angel is here to help and heal those who suffer the torments of a 
 broken heart, wounded soul or hurting spirit.  He's very tall, has
 sky-blue wings and his robes that he wears with grace and dignity seem to
-swirl as made if liquid.
+swirl as made of liquid.
 ~
 66 132 786 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -1656,7 +1656,7 @@ carries a guiding light.
 66 128 786 A 3
 35 -14 -14 35d8+816 4d8+17
 -1 897 0 25
-7 7 5 5 3072 0
+7 7 4 5 3072 0
 S
 
 ~
@@ -1670,7 +1670,7 @@ An angel stands here strumming a harp of purest gold.
 ~
 An angel smiles at you softly, giving you comfort and peace as you
 journey on the spiritual path of enlightenment.  He has a warm glowing
-halo around its head, wings of shimmering silver, and white robes that
+halo around his head, wings of shimmering silver, and white robes that
 swirl softly around him.
 ~
 64 2048 351 A 2
@@ -1686,12 +1686,12 @@ F
 #11229
 angel~
 an angel~
-An angel stands here humming softly to itself.
+An angel stands here humming softly to herself.
 ~
 An angel smiles at you softly, giving you comfort and peace as you
-journey on the spiritual path of enlightenment.  He has a warm glowing
-halo around its head, wings of shimmering gold, and white robes that
-swirl softly around him.
+journey on the spiritual path of enlightenment.  She has a warm glowing
+halo around her head, wings of shimmering gold, and white robes that
+swirl softly around her.
 ~
 64 2048 543 A 2
 25 -9 -9 30d8+588 3d8+17
@@ -1716,7 +1716,7 @@ swirl softly around him.
 64 2048 351 A 2
 25 -9 -9 30d8+588 3d8+17
 -1 234 0 25
-5 5 5 3072 0 0
+5 5 4 3072 0 0
 S
 
 ~
@@ -1808,10 +1808,10 @@ F
 #11235
 oblivox~
 an oblivox~
-A black moss lays here. Its roots deeply embedded in the ground.
+A black moss lays here, its roots deeply embedded in the ground.
 ~
 This black moss has an evil nature which not too many know of.  Doesn't
-it look harmless just laying here?  Beware, there's more then one way it
+it look harmless just laying here?  Beware, there's more than one way it
 gains nutrition with which to live!  Not only does it gain nourishment
 from the soil, but it also has the ability to drain your memories,
 leaving you as a worthless zombie.  You might even end up worse off.  Who
@@ -1830,12 +1830,12 @@ F
 #11236
 white swan~
 a white swan~
-A white swan arches its neck gracefully as it swims along.
+A white swan arches her neck gracefully as she swims along.
 ~
 This is a white swan.  You remember, the bird that starts off looking
 like an ugly duckling and later turns into a creature of beauty.  This
-just happens to be one of them.  As you watch, it ducks its head beneath
-the water's surface, comes up again, ruffles its feathers and continues
+just happens to be one of them.  As you watch, she ducks her head beneath
+the water's surface, comes up again, ruffles her feathers and continues
 swimming on.
 ~
 64 2048 0 A 2
@@ -1851,11 +1851,11 @@ F
 #11237
 black swan~
 a black swan~
-A  black swan arches her neck and hisses at you nastily.
+A black swan arches her neck and hisses at you nastily.
 ~
-A black swan with grace and distinctive beauty stands here.  It has a
-fiery red beak and jet black feathers.  Because of its coloring you
-wonder if it's an evil bird with an overly aggressive nature or maybe
+A black swan with grace and distinctive beauty stands here.  She has a
+fiery red beak and jet black feathers.  Because of her coloring you
+wonder if she's an evil bird with an overly aggressive nature or maybe
 just having a bad day.  The wings start fanning the air furiously in an
 attempt to frighten you away.  
 ~
@@ -1872,7 +1872,7 @@ F
 #11238
 black swan~
 a black swan~
-A black swan swim here.
+A black swan swims here.
 ~
 This swan has a fiery-red beak and is covered with pitch-black feathers.
 It is a bird with an evil nature and will attack at the slightest
@@ -1920,7 +1920,7 @@ swimming on.
 66 2048 0 A 2
 25 -4 -4 25d8+396 3d8+12
 -1 0 0 10
-5 5 5 3072 0 0
+5 5 3 3072 0 0
 S
 
 ~
@@ -2040,7 +2040,7 @@ F
 #11247
 male skunk~
 a male skunk~
-A male skunk raises its tail and sprays you with a fine mist is here.
+A male skunk raises its tail and sprays you with a fine mist.
 ~
 It's one of those cute, adorable skunks.  You know, the one with the
 white stripe down its back that you love so very much.  Don't you love
@@ -2050,7 +2050,7 @@ coming near you for a long while.  God you smell bad!!!!!!!!!
 6 2097160 0 A 2
 30 -9 -9 30d8+588 3d8+17
 -1 0 0 15
-7 7 4 7168 0 0
+7 7 3 7168 0 0
 S
 
 ~
@@ -2060,10 +2060,10 @@ F
 #11248
 female skunk~
 a female skunk~
-A female skunk raises its tail and sprays you with a fine mist is here.
+A female skunk raises her tail and sprays you with a fine mist.
 ~
-It's one of those cute, adorable skunks.  You know, the one with the
-white stripe down its back that you love so very much.  Don't you love
+She's one of those cute, adorable skunks.  You know, the one with the
+white stripe down her back that you love so very much.  Don't you love
 their odor?  Gee, guess what?  You won't have to worry about anything
 coming near you for a long while.  God you smell bad!!!!!!!!! 
 ~
@@ -2090,7 +2090,7 @@ coming near you for a long while.  God you smell bad!!!!!!!!!
 6 2097160 0 A 2
 26 -5 -5 26d8+432 3d8+13
 -1 0 0 15
-7 7 4 7168 0 0
+7 7 3 7168 0 0
 S
 
 ~
@@ -2100,17 +2100,17 @@ F
 #11250
 young skunk~
 a young skunk~
-A male skunk raises its tail and sprays you with a fine mist is here.
+A young skunk raises its tail and sprays you with a fine mist.
 ~
 It's one of those cute, adorable skunks.  You know, the one with the
-white stripe down its back that you love so very much. Don't you love
+white stripe down its back that you love so very much.  Don't you love
 their odor?  Gee, guess what?  You won't have to worry about anything
 coming near you for a long while.  God you smell bad!!!!!!!!! 
 ~
 6 2097160 0 A 2
 25 -4 -4 25d8+396 3d8+12
 -1 0 0 15
-7 7 5 7168 0 0
+7 7 3 7168 0 0
 S
 
 ~
@@ -2125,7 +2125,7 @@ A seagull that scavenges for food is standing here.
 It's the garbage bird of the world and loves to eat practically anything
 that it finds.  Guess it won't eat you though, you are a bit too big.
 Better watch out though, if it flies overhead it just might give you a
-presend of wet and disgusting gift that I'd rather not name...
+wet and disgusting gift that I'd rather not name...
 ~
 64 2088 0 A 2
 22 -1 -1 22d8+299 3d8+9
@@ -2163,7 +2163,7 @@ A seagull, that scavenges for food, is standing here.
 It's the garbage bird of the world and loves to eat practically anything
 that it finds.  Guess it won't eat you though, you are a bit too big.
 Better watch out though, if it flies overhead it just might give you a
-present of wet and disgusting gift that I'd rather not name...
+wet and disgusting gift that I'd rather not name...
 ~
 64 2088 0 A 2
 22 -1 -1 22d8+299 3d8+9
@@ -2256,13 +2256,13 @@ eyewing~
 an eyewing~
 An eyewing flies swiftly through the air here, looking for human prey.
 ~
-This creature’s body is very fat, egg-shaped and covered with matted fur.
+This creature's body is very fat, egg-shaped and covered with matted fur.
 As you gaze at it you would guess that it's five feet in diameter.  It
 has leathery wings that are tipped with three razor-sharp talons and the
 eight foot long tail has a sharp spur on its end.  The large four-foot
 eyeball is leaking a vile bluish liquid which soils its fur.  Gosh, the
 stench from this beast is awful.  The smell could kill you alone.  Guess
-not though, you’re still standing here!
+not though, you're still standing here!
 ~
 66 1073747968 0 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -2420,7 +2420,7 @@ then binding it tightly so it can't move.
 64 4096 0 A 3
 35 -14 -14 35d8+816 4d8+17
 -1 0 0 9
-7 7 5 7168 0 0
+7 7 3 7168 0 0
 P
 web_slinger
 S
@@ -2435,7 +2435,7 @@ a bed of strangleweed~
 A bed of strangleweed undulates from the force of the current moving it.
 ~
 This seaweed is somewhat carnivorous in nature.  It likes wrapping its
-fronds around your body, dragging you down to the bottom where you
+fronds around your body, and dragging you down to the bottom where you
 eventually drown.
 ~
 66 327940 0 A 3
@@ -2502,7 +2502,7 @@ in a single blow.
 64 262660 0 A 2
 25 -4 -4 25d8+396 3d8+12
 -1 0 0 46
-7 7 5 3072 0 0
+7 7 3 3072 0 0
 S
 
 ~
@@ -2523,7 +2523,7 @@ pull them out one at a time, which is very, very painful.
 64 2101248 0 A 2
 30 -9 -9 30d8+588 3d8+17
 -1 0 0 46
-7 7 4 7280 0 0
+7 7 3 7280 0 0
 S
 
 ~
@@ -2544,7 +2544,7 @@ pull them out one at a time, which is very, very painful.
 64 2101248 0 A 3
 35 -14 -14 35d8+816 4d8+17
 -1 0 0 46
-7 7 5 7280 0 0
+7 7 3 7280 0 0
 S
 
 ~
@@ -2576,7 +2576,7 @@ nymph~
 a nymph~
 A beautiful nymph rests here.
 ~
-This creature is the embodiment of loveliness and a triumph of nature.
+This creature is the embodiment of loveliness and a triumph of nature. 
 She is a woman that is forever young, has a sleek figure, long thick
 hair, radiant skin, full lips that are begging for you to kiss them, and
 gentle eyes.  Her scent is delightful.  The robe she wears glows, and is
@@ -2684,7 +2684,7 @@ A cougar stands here.
 ~
 A large tan cat that likes to explore the cracks and crevices of cliffs
 and other mountainous places.  This incredible cat has great strength for
-leaping, jumping, and climbing.  From the look in its eye maybe it wants
+leaping, jumping, and climbing.  From the look in his eye maybe he wants
 to jump on you.  Watch out!
 ~
 66 262664 0 A 2
@@ -2776,7 +2776,7 @@ F
 #11283
 black swan~
 a black swan~
-A black swan swim here.
+A black swan swims here.
 ~
 This swan has a fiery-red beak and is covered with pitch-black feathers.
 A bird with an evil nature that will attack at the slightest provocation.
@@ -2794,12 +2794,12 @@ F
 #11284
 mosquito vampiric~
 a vampiric mosquito~
-A vampiric mosquito takes wing as it sights another victim.
+A vampiric mosquito takes wing as she sights another victim.
 ~
 Flitter here, flitter there, flitter flitter everywhere!  That's the life
 of a mosquito in its search for blood.  Gosh, they are annoying insects,
 constantly biting you, drawing blood, and then you itch.  Guess you'd
-better swat it before that nasty thing bites you again!
+better swat her before that nasty thing bites you again!
 ~
 96 264192 0 A 2
 26 -5 -5 26d8+432 3d8+13
@@ -2814,12 +2814,12 @@ F
 #11285
 mosquito vampiric~
 a vampiric mosquito~
-A vampiric mosquito takes wing as it sights another victim.
+A vampiric mosquito takes wing as she sights another victim.
 ~
 Flitter here, flitter there, flitter flitter everywhere!  That's the life
 of a mosquito in its search for blood.  Gosh they are annoying insects,
 constantly biting you, drawing blood, and then you itch.  Guess you'd
-better swat it before that nasty thing bites you again!
+better swat her before that nasty thing bites you again!
 ~
 96 264192 0 A 2
 27 -6 -6 27d8+469 3d8+14
@@ -2834,12 +2834,12 @@ F
 #11286
 mosquito vampiric~
 a vampiric mosquito~
-A vampiric mosquito takes wing as it sights another victim.
+A vampiric mosquito takes wing as she sights another victim.
 ~
 Flitter here, flitter there, flitter flitter everywhere!  That's the life
 of a mosquito in its search for blood.  Gosh they are annoying insects,
 constantly biting you, drawing blood, and then you itch.  Guess you'd
-better swat it before that nasty thing bites you again!
+better swat her before that nasty thing bites you again!
 ~
 96 264192 0 A 2
 28 -7 -7 28d8+507 3d8+15
@@ -2915,7 +2915,7 @@ A vampire bat flies around your head. Its wings brush your hair as it flies.
 ~
 This small bat weighs only a few ounces, but can be very annoying.  With
 its refined radar system it seems to be able to home in on you no matter
-where you try to hide.  T
+where you try to hide.  
 ~
 194 1074006018 50 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -3103,7 +3103,7 @@ a bed of strangleweed~
 A bed of strangleweed undulates from the force of the current moving it.
 ~
 This seaweed is somewhat carnivorous in nature.  It likes wrapping its
-fronds around your body, dragging you down to the bottom where you
+fronds around your body, and dragging you down to the bottom where you
 eventually drown.
 ~
 98 327940 0 A 3
@@ -3195,7 +3195,7 @@ a bed of strangleweed~
 A bed of strangleweed undulates from the force of the current moving it.
 ~
 This seaweed is somewhat carnivorous in nature.  It likes wrapping its
-fronds around your body, dragging you down to the bottom where you
+fronds around your body, and dragging you down to the bottom where you
 eventually drown.
 ~
 66 65796 0 A 3
@@ -3820,7 +3820,7 @@ L
 #11170
 buckskin leggings~
 the buckskin leggings~
-Leather buckskins that are crumpled and very dirty have been abandone.
+Leather buckskins that are crumpled and dirty have been abandoned.
 here.
 ~
 ~
@@ -3864,7 +3864,7 @@ L
 #11173
 gold coins~
 gold coins~
-A pile of gold lie here. 
+A pile of gold lies here. 
 ~
 ~
 20 0 1 0
@@ -3911,7 +3911,7 @@ L
 #11176
 silver belt~
 a silver belt~
-A belt made of links of fine silver lies on the ground
+A belt made of links of fine silver lies on the ground.
 ~
 ~
 9 33554432 2049 0
@@ -4839,8 +4839,8 @@ A
 17 -10
 E
 boots armor~
-  The shadowy boots look dull and black, you nudge it slightly and it
-disappears reappearing only after it stops moving.
+  The shadowy boots look dull and black, you nudge them slightly and they
+disappear, reappearing only after they stop moving.
 ~
 L
 30
@@ -4935,8 +4935,8 @@ A
 40 3
 E
 silver broadsword broad sword~
-  This silver sword is very impressive its simple blade looks durable and
-strong.
+  This silver sword is very impressive.  Its simple blade looks durable
+and strong.
 ~
 L
 35
@@ -5003,8 +5003,8 @@ D2
 S
 #11149
 Dirt Road~
-  You see all around you the pine, maples and tall oaks which are on each
-side of the road.  The branches make a soft rustling sound from the
+  You see all around you the pines, maples and tall oaks which are on
+each side of the road.  The branches make a soft rustling sound from the
 gentle breezes as you continue on your way.
 ~
 0 0 3
@@ -5051,7 +5051,7 @@ D2
 S
 #11152
 Dirt Road~
-  The dust is beginning to get to you and your tired of having to go
+  The dust is beginning to get to you and you're tired of having to go
 around the ruts in the road, but heck this is an adventure, right?  The
 thought of adventure and possible riches momentarily makes you forget
 your misery.  Gazing around you, you notice a trail through the forest to
@@ -5161,7 +5161,7 @@ cottage. It has been painted white, and flower boxes full of colorful
 flowers and herbs hang below the windows.  A small swing, hanging from a
 tree branch, sways gently in the breezes.  A cherry red door with a
 little heart on it beckons you to enter.  The weird noises that you hear
-coming from within make you wonder if its safe to go inside.
+coming from within make you wonder if it's safe to go inside.
 ~
 0 4 3
 D0
@@ -5182,7 +5182,7 @@ Main Room~
   Here is the local wine maker who is famous for his grape wine and corn
 whiskey.  He seems to drink up all the supplies though, and at this
 moment has nothing to sell.  Usually he is found sitting in his rocking
-chair in front of the fire place drinking grape wine and strumming on his
+chair in front of the fireplace drinking grape wine and strumming on his
 banjo if he hasn't passed out.  Every once in a while though you can hear
 him sing in a caterwauling tone which makes his hound dog, Bingo, howl
 right along.
@@ -5207,7 +5207,7 @@ D4
 S
 #11160
 Kitchen~
-  A petite women smiles at you and then continues about her work.  As you
+  A petite woman smiles at you and then continues about her work.  As you
 watch she climbs into a wooden tub, placed squarely in the center of the
 floor, that is filled with all kinds of grapes.  Her feet start dancing a
 jig to the beat of the tune she shrilly whistles and the grapes slowly
@@ -5242,7 +5242,7 @@ S
 Downstairs Bedroom~
   A small bedroom with a broken down bed, a cupboard against one wall,
 and a little table beside the bed.  From the pictures on the table you
-guessed that this room belongs to the wine maker and his wife.
+guess that this room belongs to the wine maker and his wife.
 ~
 0 9 0
 D1
@@ -5286,7 +5286,7 @@ D1
 S
 #11165
 Large Clearing~
-  You’re in a clearing in the forest.  To the northwest is a delightful
+  You're in a clearing in the forest.  To the northwest is a delightful
 little cottage and to the northeast is a rather drab building.  Pine
 trees and dense bushes are to the south and the trail continues east.
 ~
@@ -5306,7 +5306,7 @@ D3
 S
 #11166
 Large Clearing~
-  You’re in a clearing in the forest.  To the west is a white cottage
+  You're in a clearing in the forest.  To the west is a white cottage
 that has flower boxes full of flowers and herbs hanging from the windows. 
 To the east is a drab building that is a bit run down and has seen better
 years.
@@ -5319,7 +5319,7 @@ D0
 D1
 ~
 ~
-1 0 11181
+3 0 11181
 D2
 ~
 ~
@@ -5327,7 +5327,7 @@ D2
 S
 #11167
 Before Fields~
-  You’re in a clearing in the forest.  Fields are to the west and east of
+  You're in a clearing in the forest.  Fields are to the west and east of
 you.  To the north the forest continues with tall maples and oaks. 
 ~
 0 4 2
@@ -5516,7 +5516,7 @@ D2
 S
 #11177
 Field~
-  You’re in a freshly cut hay field.  It's definitely a great day to go
+  You're in a freshly cut hay field.  It's definitely a great day to go
 to the fair.  A multi-colored tent is to the south and who knows what's
 happening east, but there's definitely a lot of noise coming from that
 direction.  To the northeast is a curious looking pavilion. 
@@ -5542,7 +5542,7 @@ and skills at handling a knife.  Standing in a row are four men who are
 skillfully throwing daggers at colorful targets which have been painted
 on humongous tree stumps that have been placed 18 feet in front of the
 contestants.  Suddenly the crowd cheers and roars in delight as someone
-makes a definite bull’s-eye!
+makes a definite bull's-eye!
 ~
 0 0 2
 D2
@@ -5556,7 +5556,7 @@ D3
 S
 #11179
 Pie Tent~
-  It smells delicious in here.  The scents of freshly baked pies wafts
+  It smells delicious in here.  The scents of freshly baked pies waft
 around you and your mouth starts watering at the thought of what you
 might be able to eat.  You are momentarily distracted though as you
 notice two girls starting to throw pies at each other.  Hmm maybe you
@@ -5580,7 +5580,7 @@ other distinctive personages that were invited to attend this great
 event.  A lot of betting has been going on, as different noblemen swear
 that one contestant is better than the next.  Ah, you notice that
 Silverlock, the winner, is being awarded the grand prize by none other
-than Maid Marian.
+than Maid Marion.
 ~
 0 65544 0
 D0
@@ -5594,7 +5594,7 @@ D3
 S
 #11181
 Blacksmiths~
-  This is the blacksmith’s shanty and it’s not much to look at.  Here the
+  This is the blacksmith's shanty and it's not much to look at.  Here the
 blacksmith makes various size barrels for the wine maker, shoes donkeys
 and horses, and repairs other stuff as needed.  You'll find an anvil
 here, a hotly burning forge, and all kinds of blacksmiths tools scattered
@@ -5615,7 +5615,7 @@ S
 #11182
 Loft~
   Yes, this is the loft.  Guess this guy needs to get a wife or
-something, but anyway there's an unmade bed in the corner and the table 
+something, but anyway there's an unmade bed in the corner and the table
 has his last meal still on it.  The one thing of distinction you notice
 is the rather large boa constrictor in the corner.  Guess you could call
 this the family pet. 
@@ -5628,7 +5628,7 @@ D5
 S
 #11183
 Dirt Road~
-  Your feet swirl up dust as you walk along the dusty and pitted road.
+  Your feet swirl up dust as you walk along the dusty and pitted road. 
 The sun filters softly down on you and the branches of the many trees
 sway softly from the gentle breezes of the wind.  The road curves gently
 to the west and goes north.
@@ -5662,7 +5662,7 @@ D2
 S
 #11185
 Dirt Road~
-  The denseness of the forest is much thicker to the west and it’s dark
+  The denseness of the forest is much thicker to the west and it's dark
 and foreboding.  The road seems endless.  In the distance you hear the
 hoot of an owl and then it grows silent again.  North and south the road
 continues. 
@@ -5819,8 +5819,8 @@ S
 #11194
 Forest Road~
   The forest is thicker here and the road has definitely improved. 
-You’re wondering if your imagination is playing tricks on you but it
-seems for an instance you caught a glimpse of a tower hidden among the
+You're wondering if your imagination is playing tricks on you but it
+seems for an instant you caught a glimpse of a tower hidden among the
 trees.
 ~
 0 0 3
@@ -5835,7 +5835,7 @@ D3
 S
 #11195
 Forest Road~
-  The forest suddenly opens up and an ancient tower is before you.  It’s
+  The forest suddenly opens up and an ancient tower is before you.  It's
 wonderful to find civilization at last! 
 ~
 0 0 3
@@ -5882,7 +5882,7 @@ D3
 S
 #11198
 Overgrown Trail~
-  The trail is beginning to climb and its rough going, as you have to
+  The trail is beginning to climb and it's rough going, as you have to
 walk over the rocks and holes that seem to litter it in places.  The
 smell from the pine needles is intoxicating.  Lady slippers are growing
 along the edge of the trail in places and pine needles cover the ground.
@@ -5899,10 +5899,10 @@ D2
 S
 #11199
 Overgrown Trail~
-  You’re definitely climbing here as the trail grows much steeper.  A
+  You're definitely climbing here as the trail grows much steeper.  A
 loud swarming sound comes from overhead.  Glancing up, you notice hanging
 from a tree branch is a large bees' nest which suddenly falls in front of
-you shattering in the dirt.  Angry bees swarm out of it and it’s
+you shattering in the dirt.  Angry bees swarm out of it and it's
 definitely not a great place to be.  In the distance is a crumbling stone
 bridge.
 ~
@@ -5953,7 +5953,7 @@ D2
 S
 #11202
 Overgrown Trail~
-  The trail has flattened out and you’re no longer climbing.  Pine
+  The trail has flattened out and you're no longer climbing.  Pine
 needles and pebbles cover the ground.  Birds sing in the distance and
 tree branches rustle in the wind.
 ~
@@ -6007,9 +6007,9 @@ S
 Light Forest~
   As you leave the road and enter the forest you are amazed and awed by
 the massiveness of the towering trees surrounding you.  The soft rustle
-of pine branches soothes your tense nerves the smell of the leaves and
-needles makes a fresh, clean aroma.  The road is west and to the east the
-forest continues.
+of pine branches soothes your tense nerves, and the smell of the leaves
+and needles makes a fresh, clean aroma.  The road is west and to the east
+the forest continues.
 ~
 0 0 3
 D1
@@ -6066,7 +6066,7 @@ Light Forest~
   As you continue to wander along, you come across a very old tree.  The
 branches are thick and sturdy.  As you glance upwards something catches
 the soft rays of the sun and it beckons to you to climb up to it.  What
-possibly could be up there you wonder?  The sweet scent of herbs fill
+possibly could be up there you wonder?  The sweet scent of herbs fills
 your senses and they grow all over the forest floor. 
 ~
 0 0 3
@@ -6102,7 +6102,7 @@ Light Forest~
   You gaze around at a small campsite.  The campfire hasn't been lit in
 ages.  Several sleeping bags lay in a circle around it and the rest of
 the equipment seems to be scattered everywhere.  At the base of one of
-the trees you find a partially eaten carcass.  It’s crawling with maggots
+the trees you find a partially eaten carcass.  It's crawling with maggots
 and the stench is even worse.  Well guess its time to hurry on... you
 don't want to become that carcass do you?
 ~
@@ -6152,7 +6152,7 @@ D3
 S
 #11213
 Marsh~
-  You’re standing in soft smelly mire at the edge of the marsh.  The
+  You're standing in soft smelly mire at the edge of the marsh.  The
 ground bubbles slightly and you wonder what that slimy-looking bit of
 ooze that seems to be seeping from the ground is?  Deep green ferns,
 cowslips and cattails densely dot the landscape.  To the west you can see
@@ -6174,7 +6174,7 @@ D3
 S
 #11214
 Marsh~
-  You’re standing in soft smelly mire at the edge of the marsh.  As you
+  You're standing in soft smelly mire at the edge of the marsh.  As you
 look down you notice the muck is bubbling a little and from the bubbles a
 fattish black leech appears.  It slithers between your toes where it
 promptly attaches itself and greedily drinks your blood.  Deep green
@@ -6197,7 +6197,7 @@ D2
 S
 #11215
 Marsh~
-  You’re standing in soft smelling mire.  The ground bubbles slightly and
+  You're standing in soft smelling mire.  The ground bubbles slightly and
 you wonder what that slimy looking bit of ooze that seems to be seeping
 from the ground is?  Deep dark ferns, cattails and marsh grasses densely
 dot the landscape.  The marsh continues in all directions.
@@ -6222,7 +6222,7 @@ D3
 S
 #11216
 Marsh~
-  You’re standing in soft smelly mire at the edge of the marsh.  Deep
+  You're standing in soft smelly mire at the edge of the marsh.  Deep
 green ferns, cowslips and cattails are everywhere.  To the west you can
 see the edge of the forest.
 ~
@@ -6234,7 +6234,7 @@ D1
 S
 #11217
 Marsh~
-  You’re standing in soft smelly mire at the edge of the marsh.  An
+  You're standing in soft smelly mire at the edge of the marsh.  An
 annoying mosquito flies around your ear and hums loudly.  Deep green
 ferns and cowslips are everywhere.  To the west you can see the edge of
 the forest.
@@ -6255,7 +6255,7 @@ D2
 S
 #11218
 Marsh~
-  You’re standing in soft smelly mire at the edge of the marsh.  The
+  You're standing in soft smelly mire at the edge of the marsh.  The
 ground bubbles slightly and you wonder what that slimy looking bit of
 ooze that seems to be seeping from the ground is.  Deep green ferns and
 cowslips with pretty yellow flowers are everywhere.  To the west you can
@@ -6277,7 +6277,7 @@ D2
 S
 #11219
 Marsh~
-  You’re standing in soft smelly mire at the edge of the marsh.  Deep
+  You're standing in soft smelly mire at the edge of the marsh.  Deep
 green ferns and cowslips are everywhere.  To the south and west you can
 see the edge of the forest.
 ~
@@ -6385,7 +6385,7 @@ D3
 S
 #11224
 Marsh~
-  Well guess you’re quite lost by now and wish you had thought to bring
+  Well guess you're quite lost by now and wish you had thought to bring
 your machete and compass along.  Cattails and tall reed grass surround
 you in every direction.  In the distance you hear the sound of peepers.
 ~
@@ -6412,7 +6412,7 @@ Marsh~
   You stand in smelly mire which comes partway up your legs.  The mire
 bubbles slightly and a slimy green ooze seeps from it.  Dense tall marsh
 grasses and cattails are everywhere.  Your sense of direction is all
-turned around and you’re not sure which way is out! 
+turned around and you're not sure which way is out! 
 ~
 0 0 3
 D0
@@ -6437,7 +6437,7 @@ Marsh~
   You stand in smelly mire which comes partway up your legs.  The mire
 bubbles slightly and a slimy green ooze seeps from it.  Dense tall marsh
 grasses and cattails are everywhere.  Your sense of direction is all
-turned around and you’re not sure which way is out.
+turned around and you're not sure which way is out.
 ~
 0 0 3
 D0
@@ -6465,7 +6465,7 @@ marshy and your being sucked deeper and deeper into the smelly mud and
 water.  Struggle as you might, you can't pull yourself out and all your
 struggling manages to sink you in deeper.  The sudden realization that
 this is quicksand frightens you badly.  ACK, your past flashes before
-your eyes and your terrified you’re going to DIE!!!! 
+your eyes and you're terrified that you're going to DIE!!!! 
 ~
 0 16452 -1 50 11252 1 3
 S
@@ -6551,7 +6551,7 @@ S
 Marsh~
   Well hopelessly lost now aren't we?  You can't see much over the tall
 dense marsh grass, but you can definitely hear those peepers calling to
-each other.  Maybe it’s a love song!  Only they know for sure.
+each other.  Maybe it's a love song!  Only they know for sure.
 ~
 0 0 3
 D0
@@ -6671,7 +6671,7 @@ D3
 S
 #11236
 Stream~
-  You’re wading in a stream of clear water that's up to your ankles. 
+  You're wading in a stream of clear water that's up to your ankles. 
 Gentle waves lap against the tall marsh grass from your movements.  Small
 silver fish nibble at your toes.  The thick tall grass is to your east
 and west.  The stream continues north and south.
@@ -6696,7 +6696,7 @@ D3
 S
 #11237
 Stream~
-  You’re wading in a stream of clear water.  Suddenly, a small fish
+  You're wading in a stream of clear water.  Suddenly, a small fish
 springs into the air next to you.  It makes the water swirl and move as
 it splashes back in, covering you with water.  Tall cattails are to your
 east and west.  The stream continues north and south.
@@ -6721,7 +6721,7 @@ D3
 S
 #11238
 Stream~
-  You’re wading in a stream of clear water.  Dragonflies float lazily on
+  You're wading in a stream of clear water.  Dragonflies float lazily on
 the water and others hover silently in the air.  Thick tall grass is to
 your east and west.  The stream continues north and south.
 ~
@@ -6745,8 +6745,8 @@ D3
 S
 #11239
 Stream~
-  You’re wading in a stream of clear water.  A gentle breeze ripples the
-water and swirls around you giving you a moment’s relief from the heat. 
+  You're wading in a stream of clear water.  A gentle breeze ripples the
+water and swirls around you giving you a moment's relief from the heat. 
 It blows away those annoying mosquitoes that have been bothering you. 
 Tall dense grass is to your east and west.  The stream continues north
 and south. 
@@ -6771,7 +6771,7 @@ D3
 S
 #11240
 Stream~
-  You’re wading in a stream of clear water.  Gentle waves lap against the
+  You're wading in a stream of clear water.  Gentle waves lap against the
 tall marsh grass and cattails from your movements.  The ground is soft
 and sandy beneath your toes.  Thick tall grass is to your east and west.
 The stream continues north and south.
@@ -6796,7 +6796,7 @@ D3
 S
 #11241
 Stream~
-  You’re wading in a stream of clear water.  Gentle waves lap against the
+  You're wading in a stream of clear water.  Gentle waves lap against the
 tall marsh grass and cattails from your movements.  The water is slightly
 deeper and starting to move a little swifter as you watch a leaf swirl
 and then disappear slowly towards the south.  In the distance you hear
@@ -6818,7 +6818,7 @@ D3
 S
 #11242
 Stream~
-  You’re wading in a stream of clear water.  The water current is a bit
+  You're wading in a stream of clear water.  The water current is a bit
 stronger here and the small partially submerged rocks under your feet
 feel a bit slimy and somewhat slippery as you try to keep your balance on
 them.  Tall marsh grass is west and east.  Nearby is the sound of rushing
@@ -6859,7 +6859,7 @@ S
 Cascading Water~
   The rushing water moves you on faster and faster.  Your battered and
 beaten body is quite sore by now and the roar of water sounds much louder
-in your ears.  For a second the water seems to let you go and you’re able
+in your ears.  For a second the water seems to let you go and you're able
 to see what's around you before you find yourself plunging downward
 through fine mist and rushing water.  You land with a splash in its
 swirling depths and are pulled under. 
@@ -7003,7 +7003,7 @@ S
 #11252
 Quicksand~
   You struggle to grab the marsh grasses, sticks, trees, anything, but
-you just can't reach them.  You’re slowly being pulled under and the
+you just can't reach them.  You're slowly being pulled under and the
 smelly quicksand is now up to your chest.  Death is getting closer by the
 minute!
 ~
@@ -7011,11 +7011,11 @@ minute!
 S
 #11253
 Quicksand~
-  Screams here would go unheard your voice would get hoarse from trying!
-The quicksand is up to your neck, then slowly covers your mouth.  Soon it
-will be in your nostrils as it inches slowly up your face.  Better say
-your prayers!  Death is cackling with glee and looks forward to your
-visit!
+  Screams here would go unheard, and your voice would get hoarse from
+trying!  The quicksand is up to your neck, then slowly covers your mouth. 
+Soon it will be in your nostrils as it inches slowly up your face. 
+Better say your prayers!  Death is cackling with glee and looks forward
+to your visit!
 ~
 0 16449 -1 50 11254 1 6
 S
@@ -7037,7 +7037,7 @@ Death cackling and chanting...
                 your soul is his
                 forget your bliss
                 forever damned
-                your now his, man!
+                you're now his, man!
                                   or are you?
 ~
 0 16960 0
@@ -7190,7 +7190,7 @@ Marsh~
   The mist swirls and dances around you, concealing the tall marsh
 grasses and cattails a bit.  As you walk along the ground gives way
 beneath your feet.  Thrown off balance, you fall into the slimy mucky
-mire and you’re covered from head to toe in it.  Gosh, do you smell... 
+mire and you're covered from head to toe in it.  Gosh, do you smell... 
 Those bugs will really love you now!  As you lay here, thinking about
 your problems, you slowly sink deeper and deeper into the mire...
 ~
@@ -7257,7 +7257,7 @@ Sherwood Lake~
   You are swimming in the cool, refreshing waters of the northwestern
 part of Lake Sherwood.  Lily pads with delicate pink flowers grow densely
 near the sheer multi-colored rock wall that's far west of you.  An eagle
-screeches as it soars over head and then flies in an ever-widening circle
+screeches as it soars overhead and then flies in an ever-widening circle
 until it disappears out of sight.  The lake continues east or south.
 ~
 0 0 6
@@ -7273,7 +7273,7 @@ S
 #11267
 Sherwood Lake~
   You are swimming in the northern part of Lake Sherwood.  The pale
-blue-gray water is somewhat clearer here.  A fish jumps near by.  Its
+blue-gray water is somewhat clearer here.  A fish jumps nearby, its
 scales flashing silvery in the sun.  Seaweed sways in the slowly moving
 current far beneath your feet.  The lake continues in all directions.
 ~
@@ -7302,9 +7302,9 @@ S
 #11268
 Sherwood Lake~
   You are swimming in the northern part of Lake Sherwood.  The pale blue
-water glistens and sparkles from the sun that shines brightly overhead.
+water glistens and sparkles from the sun that shines brightly overhead. 
 It really is quite peaceful here and the tall colorful rock walls that
-surround the lake makes you feel alone and isolated.  The lake continues
+surround the lake make you feel alone and isolated.  The lake continues
 in all directions.
 ~
 0 0 6
@@ -7353,7 +7353,7 @@ D5
 S
 #11270
 Sherwood Lake~
-  You are standing up to your knees in the western part of Lake Sherwood.
+  You are standing up to your knees in the western part of Lake Sherwood. 
 A soft sandy beach is to your west and the lake continues in all other
 directions.
 ~
@@ -7381,7 +7381,7 @@ Sherwood Lake~
 clear and feels refreshing.  A sudden swift movement just below the
 surface attracts your attention.  Maybe your eyes are playing tricks on
 you, but for an instant you thought you saw something huge and ugly down
-there.  Maybe it’s time to move on.
+there.  Maybe it's time to move on.
 ~
 0 0 6
 D0
@@ -7540,9 +7540,9 @@ S
 Sherwood Lake~
   You are swimming in the southern part of Lake Sherwood.  Floating a
 short distance away from you is a half-eaten bloated corpse.  Its eyes
-staring vacantly at the sky.  The corpse suddenly bobs up and down, then
+stare vacantly at the sky.  The corpse suddenly bobs up and down, then
 seems to have gained a life of its own as it starts moving towards you at
-an alarming speed.  Maybe its time to go!
+an alarming speed.  Maybe it's time to go!
 ~
 0 0 6
 D0
@@ -7715,7 +7715,7 @@ D4
 S
 #11284
 Within Sherwood Lake~
-  Deep under the water in Lake Sherwood you see many algae-covered rocks.
+  Deep under the water in Lake Sherwood you see many algae-covered rocks. 
 One rock in particular catches your interest, for it looks like the head
 of a tiny dragon, or maybe a snake with reddish glowing eyes and jutting
 fangs.  You jump in surprise as it moves and then suddenly disappears
@@ -7927,7 +7927,7 @@ Within Sherwood Lake~
 slimy-feeling seaweed surround you.  As you swim further down you notice
 hidden amongst the seaweed a small object that glistens and shines from
 the refracted light from above.  Gosh, could this be some hidden
-treasure... or a piece of junk.
+treasure... or a piece of junk?
 ~
 0 65536 9 0 0
 D0
@@ -8058,9 +8058,9 @@ S
 Sand Beach~
   You stand on the beach that surrounds Lake Sherwood.  A small snapping
 turtle scurries back into the waves that are gently lapping against the
-shore.  As you gaze out onto the lake a sense of peace envelopes you to
-be broken a moment later as a fish jumps into the air nearby, landing
-with a splash back into the water.
+shore.  As you gaze out onto the lake a sense of peace envelops you to be
+broken a moment later as a fish jumps into the air nearby, landing with a
+splash back into the water.
 ~
 0 0 2
 D0
@@ -8085,7 +8085,7 @@ Sand Beach~
   Black swans gracefully walk along the edge of beach.  As they notice
 your presence they flap their wings menacingly and suddenly lunge at you. 
 You never saw anything move so swiftly as they chase you round and round. 
-Seems you have invaded there territory.  What are you going to do...
+Seems you have invaded their territory.  What are you going to do...
 fight or flee?  Tall rocky cliffs tower over you to the east, and waves
 lap softly against the beach to the north.
 ~
@@ -8132,7 +8132,7 @@ S
 Sand Beach~
   Sand, sand, lots of sandy beach surrounds this lake.  A seagull sails
 on waves of air, silent overhead.  Gazing on the tall rocky cliffs that
-surround the lake you wonder if there's anyway out of here.
+surround the lake you wonder if there's any way out of here.
 ~
 0 0 2
 D0
@@ -8148,7 +8148,7 @@ S
 Sand Beach~
   Sand, sand, lots of sandy beach surrounds this lake.  A seagull sails
 on waves of air, silent overhead.  Gazing on the tall rocky cliffs that
-surround the lake you wonder if there's anyway out of here.
+surround the lake you wonder if there's any way out of here.
 ~
 0 0 2
 D0
@@ -8168,7 +8168,7 @@ S
 Sand Beach~
   Sand, sand, lots of sandy beach surrounds this lake.  A seagull sails
 on waves of air, silent overhead.  Gazing on the tall rocky cliffs that
-surround the lake you wonder if there's anyway out of here.
+surround the lake you wonder if there's any way out of here.
 ~
 0 4 2
 D0
@@ -8214,7 +8214,7 @@ S
 Sand Beach~
   Sand, sand, lots of sandy beach surrounds this lake.  A seagull sails
 on waves of air, silent overhead.  Gazing on the tall rocky cliffs that
-surround the lake you wonder if there's anyway out of here.
+surround the lake you wonder if there's any way out of here.
 ~
 0 0 2
 D0
@@ -8230,7 +8230,7 @@ S
 Sand Beach~
   Sand, sand, lots of sandy beach surrounds this lake.  A seagull sails
 on waves of air, silent overhead.  Gazing on the tall rocky cliffs that
-surround the lake you wonder if there's anyway out of here.
+surround the lake you wonder if there's any way out of here.
 ~
 0 0 2
 D0
@@ -8248,7 +8248,7 @@ D3
 S
 #11307
 Cave~
-  Its dank, dark and a bit chilly in here.  Oh my, what is that SMELL? 
+  It's dank, dark and a bit chilly in here.  Oh my, what is that SMELL? 
 As your eyes adjust to the gloom you become aware of the family of skunks
 that inhabit this place.  Their tails are raised high in salute to you,
 spraying you with a fine spray that only they seem to appreciate.  Guess
@@ -8287,7 +8287,7 @@ S
 #11310
 Free Fall~
   The air whistles around you and your arms flail wildly as you as you
-fall. In your wild plunge downwards, tree branches slam into you, taking
+fall.  In your wild plunge downwards, tree branches slam into you, taking
 your breath away.  The ground grows nearer as you get closer to your
 destiny.
 ~
@@ -8303,10 +8303,10 @@ S
 #11312
 Before Golden Stairs~
   Your soul has left your torn, bleeding, and crushed body behind.  Your
-spirit stands freely here waiting to join others like you in heaven.
+spirit stands freely here waiting to join others like you in heaven. 
 White marble statues of angels are standing on either side of you.  They
 depict thoughts of wisdom of the ages, a guiding light to carry you on
-the path of salvation and enlightenment. Golden stairs go up towards the
+the path of salvation and enlightenment.  Golden stairs go up towards the
 gates of St. Peter, which are far away in the distance.
 ~
 0 16960 8
@@ -8317,8 +8317,8 @@ D4
 S
 #11313
 Golden Stairs~
-  Climbing these golden steps is an easy task since your nothing more
-then a mist floating along on filaments of air.  The sounds of the harp
+  Climbing these golden steps is an easy task since you're nothing more
+than a mist floating along on filaments of air.  The sounds of the harp
 float around you.
 ~
 0 16960 8
@@ -8335,7 +8335,7 @@ S
 Golden Stairs~
   Golden stairs wind their way upwards towards the gates of St. Peter.
 Fluffy clouds float around on gentle breezes.  The soft enchanting music
-of the harps bring joy and peace to your soul. 
+of the harps brings joy and peace to your soul. 
 ~
 0 16960 8
 D4
@@ -8349,7 +8349,7 @@ D5
 S
 #11315
 Golden Stairs~
-  Do you feel like singing?  The melody from the harps grow much louder.
+  Do you feel like singing?  The melody from the harps grows much louder.
 Your spirit starts to shimmer and sway with the slow moving beat of the
 music.
 ~
@@ -8373,7 +8373,7 @@ D1
 S
 #11316
 Golden Stairs~
-  Golden stairs winds their way upwards towards the gates of St. Peter. 
+  Golden stairs wind their way upwards towards the gates of St. Peter. 
 Your body shimmers and sways with the enchanting melody of the harp. 
 Fluffy clouds float by you slowly.
 ~
@@ -8396,11 +8396,11 @@ D1
 0 0 11344
 S
 #11317
-St Peter Gates~
-  Ah, you finally made it.  The gates of St Peter stand before you in
+St. Peter's Gates~
+  Ah, you finally made it.  The gates of St. Peter stand before you in
 quiet dignity and strength.  An age-old man with a serious look on his
 face sits behind his desk checking the records of those who wish to
-enter. Suddenly he frowns and grumbles a bit under his breath.  He looks
+enter.  Suddenly he frowns and grumbles a bit under his breath.  He looks
 at you and sighs sadly.
                            Well my friend,
                            You're at the end.
@@ -8431,7 +8431,7 @@ yourself in a narrow gorge.  The sides of the gorge are beautiful because
 of the way the sun shines on the many different types of rocks that form
 it.  In some places it looks like a staircase could have been cut into
 the rocky face of the cliff walls.  Better move quickly though before one
-of those giant boulders breaks lose and fall on you.
+of those giant boulders breaks lose and falls on you.
 ~
 0 4 4
 D1
@@ -8448,8 +8448,7 @@ Gorge~
   The gorge goes on for miles and miles.  The ground is covered with
 little colorful pebbles.  At one time this used to be a place where a
 river swiftly flowed through, but not anymore.  It dried up years ago. 
-All that are left are these steep rocky cliff walls on either side of
-you.
+All that is left are these steep rocky cliff walls on either side of you.
 ~
 0 0 4
 D1
@@ -8482,7 +8481,7 @@ S
 Gorge~
   Some of the rocks in the cliff walls look like they have been carved
 into animal shapes.  One in particular catches your interest.  It looks
-like the antlers of a deer.  Oh, guess not.  It’s a very small ancient
+like the antlers of a deer.  Oh, guess not.  It's a very small ancient
 tree that's been formed into that shape by mother nature.  The gorge
 continues east and west.
 ~
@@ -8550,7 +8549,7 @@ S
 #11325
 Gorge~
   You hear the roar of a cougar nearby.  As you glance around, you spy it
-laying on a flat rock a little ways above you.  Its licks its lips
+laying on a flat rock a little ways above you.  It licks its lips
 hungrily as it gazes at you for a minute, yawns and then goes back to
 sleep.  The gorge continues east and west.
 ~
@@ -8619,7 +8618,7 @@ S
 #11329
 Small Cavern~
   The stench of death and decay overwhelms your senses and you take a
-deep breath.  Rotting, decayed corpses and skeletons just fill this room.
+deep breath.  Rotting, decayed corpses and skeletons just fill this room. 
 Some of them look like they were at one time even possibly of human
 nature.  Maggots certainly love this place, because they cover the
 corpses, devouring the rotting flesh and leaving the bones gleaming
@@ -8633,11 +8632,11 @@ D0
 S
 #11330
 Tunnel~
-  A dark, narrow tunnel which twists and turns as it goes on and on.  In
-places puddles of water have formed from the moisture that flows down the
-rough stone walls into indentations in the stone floor.  Small
-stalagmites and stalactites are forming, making you suck in your tummy so
-that you can get by them at times.  
+  A dark, narrow tunnel twists and turns as it goes on and on.  In places
+puddles of water have formed from the moisture that flows down the rough
+stone walls into indentations in the stone floor.  Small stalagmites and
+stalactites are forming, making you suck in your tummy so that you can
+get by them at times.  
 ~
 0 65537 0
 D0
@@ -8651,10 +8650,10 @@ D2
 S
 #11331
 Tunnel~
-  A dark narrow tunnel which twists and turns as it goes on and on.  In
-places puddles of water have formed from the moisture that flows down the
-rough stone walls into indentations in the stone floor.  Small
-stalactites and stalagmites are forming on the roof and floor.
+  A dark narrow tunnel twists and turns as it goes on and on.  In places
+puddles of water have formed from the moisture that flows down the rough
+stone walls into indentations in the stone floor.  Small stalactites and
+stalagmites are forming on the roof and floor.
 ~
 0 65537 0
 D1
@@ -8689,7 +8688,7 @@ Tunnel~
 of water have formed from the moisture that flows down the rough stone
 walls into indentations in the stone ground.  Small stalagmites and
 stalactites are forming on the floor and roof, causing you to suck in
-your tummy or ducking your head to get around them.
+your tummy or duck your head to get around them.
 ~
 0 65793 0 15
 D0
@@ -8707,11 +8706,11 @@ D3
 S
 #11334
 Tunnel~
-  A dark narrow tunnel which twists and turns as it goes on and on.  In
-places puddles of water have formed from the moisture that flows down the
-stone walls into indentations in the stone ground.  Small stalagmites and
+  A dark narrow tunnel twists and turns as it goes on and on.  In places
+puddles of water have formed from the moisture that flows down the stone
+walls into indentations in the stone ground.  Small stalagmites and
 stalactites are forming on the floor and roof, causing you to suck in
-your tummy or ducking your head to get around them.
+your tummy or duck your head to get around them.
 ~
 0 65793 0 10
 D0
@@ -8739,11 +8738,11 @@ D2
 S
 #11336
 Tunnel~
-  A dark narrow tunnel which twists and turns as it goes on and on.  In
-places puddles of water have formed from the moisture that flows down the
-rough stone walls into indentations in the stone ground.  Small
-stalactites and stalagmites are forming on the roof and floor, causing
-you to suck in your tummy or duck your head to get around them.
+  A dark narrow tunnel twists and turns as it goes on and on.  In places
+puddles of water have formed from the moisture that flows down the rough
+stone walls into indentations in the stone ground.  Small stalactites and
+stalagmites are forming on the roof and floor, causing you to suck in
+your tummy or duck your head to get around them.
 ~
 0 65545 0
 D1
@@ -8762,7 +8761,7 @@ S
 #11337
 Dead End~
   The tunnel is blocked with fallen rock and rubble.  The earth suddenly
-shakes and a large rumbling sound fills the air.  As the dust clears it’s
+shakes and a large rumbling sound fills the air.  As the dust clears it's
 obvious that immense rocks fill the only entrance out of here.  Sorry, it
 looks like you're doomed to be entombed in here forever.  Any last
 wishes?
@@ -9506,7 +9505,7 @@ the shore are several nymphs wearing pale green silk.  In the pool you
 see a pale-skinned beauty.  She has green eyes and dark-auburn hair.  She
 looks up in surprise at your entrance and steps back into a deeper part
 of the pool.  The movement draws your eyes down slightly, but the
-disturbed water hides more then it shows.
+disturbed water hides more than it shows.
 ~
 0 0 3
 D2
@@ -9530,7 +9529,7 @@ D5
 S
 #11373
 Tunnel~
-  A rockfall blocks the tunnel and you can't go any further this way.
+  A rockfall blocks the tunnel and you can't go any further this way. 
 Water drips on your head from the icicle-shaped stalactites above.  Nice
 feeling, isn't it, to have water slowly dripping on your head?  Reminds
 you of ancient torture treatments of old.  
