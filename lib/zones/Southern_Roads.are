@@ -137,24 +137,35 @@ D3
 S
 #31108
 At the shore~
-The roadway has brought you to a bay.  A pontoon bridge leads over the water to
-a small island, and you can see a dangerous-looking swamp to the south.  There
-seems to be the beginning of a path leading to the swamp, but it seems as
-if the builders did not get very far in their work.
+The roadway has brought you to a bay.  To the north is a small, newly built
+palisade with a small sign on the gate.  Beyond the wall you can see a small
+stream of smoke rising from a building on the other side of the wall.  A
+pontoon bridge leads over the water to a small island in the west, and you
+can see a dangerous-looking swamp to the south.  There seems to be the
+beginning of a path leading to the swamp, but it seems as if the builders
+did not get very far in their work.
 ~
 91 0 0
+D0
+A small palisade provides protection from the wilderness.~
+gate~
+1 -1 7150
 D1
-~
+A pontoon bridge leads out over the bay towards an island.~
 ~
 0 -1 31109
 D2
-~
+A faint path leads into a foreboding swap.~
 ~
 0 -1 31143
 D3
-~
+A long road leads back towards Tyrsis.~
 ~
 0 -1 31107
+E
+sign~
+A small sign on the gate proudly proclaims "Kalos' Wilderness Outfitters."
+~
 S
 #31109
 On a pontoon bridge~
