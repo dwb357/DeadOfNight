@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/01/02 02:44:37 $
-*  $Revision: 1.15 $
+*  $Date: 1997/05/13 20:32:13 $
+*  $Revision: 1.16 $
 ************************************************************************* */
 
 #include "config.h"
@@ -494,18 +494,50 @@ int shop_keeper(struct char_data *targ, struct char_data *ch,
 	switch(cmd)
 	{
 	case 56:		// buy
+	    if(!IS_AWAKE(targ))
+		return false;
+
+	    if(targ->combat)
+	    {
+		do_say(targ, "I'm to busy for that right now", 0);
+		return true;
+	    }
 	    shopping_buy((char *) arg,ch,targ,shop_nr);
 	    return(TRUE);
 
 	case 57:		// sell
+	    if(!IS_AWAKE(targ))
+		return false;
+
+	    if(targ->combat)
+	    {
+		do_say(targ, "I'm to busy for that right now", 0);
+		return true;
+	    }
 	    shopping_sell((char *) arg,ch,targ,shop_nr);
 	    return(TRUE);
   
 	case 58:		// value
+	    if(!IS_AWAKE(targ))
+		return false;
+
+	    if(targ->combat)
+	    {
+		do_say(targ, "I'm to busy for that right now", 0);
+		return true;
+	    }
 	    shopping_value((char *) arg,ch,targ,shop_nr);
 	    return(TRUE);
   
 	case 59:		// list
+	    if(!IS_AWAKE(targ))
+		return false;
+
+	    if(targ->combat)
+	    {
+		do_say(targ, "I'm to busy for that right now", 0);
+		return true;
+	    }
 	    shopping_list((char *) arg,ch,targ,shop_nr);
 	    return(TRUE);
   
