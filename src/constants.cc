@@ -5,8 +5,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/07 02:05:52 $
-*  $Revision: 1.75 $
+*  $Date: 1999/06/28 19:36:48 $
+*  $Revision: 1.76 $
 ************************************************************************* */
 
 #include "config.h"
@@ -251,7 +251,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "You feel strangely exposed.",
     "ANGEL",
     "The fog in your mouth dissipates.",		// 230
-    "WAR",
+    "You suddenly feel more vulnerable.",
     "BLESS",
     "BANSHEE",
     "BRAIN_DAMAGE",

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/22 21:38:15 $
-*  $Revision: 1.39 $
+*  $Date: 1999/11/22 22:32:48 $
+*  $Revision: 1.40 $
 */
 #include "config.h"
 
@@ -1261,8 +1261,12 @@ class SPELL_CLASS(off_to_war) : public SongInfo
     virtual void spell(byte level, char_data *ch,
 		       int type, char_data *victim,
 		       obj_data *tar_obj) {
-	add_song_affect(ch, victim, duration, skill,
+	add_song_affect(ch,
+			victim,
+			PULSE_PER_MUD_HOUR * GET_MAX_LEVEL(ch),
+			skill,
 			APPLY_AC, -10 - level, 0,
+			APPLY_HND, (level + 9) / 10, 0,
 			APPLY_LAST);
     }
 };
