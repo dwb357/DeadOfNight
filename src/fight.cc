@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/11 20:35:00 $
-*  $Revision: 1.118 $
+*  $Date: 1998/01/11 23:21:40 $
+*  $Revision: 1.119 $
 */
 
 #include "config.h"
@@ -2416,7 +2416,7 @@ int GetWeaponDam(struct char_data *ch, struct char_data *v,
       } else {
         act("$p snaps into pieces!", TRUE, ch, wielded, 0, TO_CHAR);
 	act("$p snaps into pieces!", TRUE, ch, wielded, 0, TO_ROOM);
-	if ((obj = unequip_char(ch, WEAR_ONHAND))!=NULL) {
+	if ((obj = unequip_char(ch, wielded->eq_pos))!=NULL) {
 	  MakeScrap(ch, obj, BLOW_DAMAGE);
 	  dam += 1;
 	}
