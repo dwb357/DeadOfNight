@@ -1200,7 +1200,7 @@ D5
 0 -1 6400
 S
 #6496
-name~
+On a limb~
 description
 ~
 49 580 3
@@ -1214,7 +1214,7 @@ D3
 0 0 6497
 S
 #6497
-name~
+Out on a limb~
 description
 ~
 49 580 3
@@ -1496,9 +1496,9 @@ reflects light like nothing you have ever seen before.
 -1 7000 160000 14
 8 8 1
 #6427
-druid high guildguard~
-action~
-view~
+limb druid high guildguard~
+A stout limb~
+A stout limb blocks your way.~
 description~
 3 0 0 A 0
 50 20 20 1d8 1d8
@@ -1507,11 +1507,11 @@ description~
 P
 blocker
 #6428
-druid guildmaster high~
-action~
-view~
+quil druid guildmaster high~
+Quil the druid~
+Quil the druid guildmaster is here communing with nature.~
 description~
-0 0 0 A 0
+3 0 0 A 0
 50 20 20 1d8 1d8
 0 0
 5 5 1
@@ -1746,5 +1746,7 @@ M 0 6421 11 6492   ; a mundane
 M 0 6420 11 6492   ; a harpy
 M 0 6410 1 6494   ; the Rock Troll
 D 0 6495 4 2   ; Descending the Gorde
+M 0 6427 1 6496 ; druid guard
+M 0 6428 1 6497 ; druid guildmaster
 S
 #SHOPS
