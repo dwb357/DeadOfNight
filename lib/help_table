@@ -4145,7 +4145,18 @@ Syntax: cast 'create light'
 
   This spell instantly creates a glowing light source.
 
-See Also: MINOR CREATION, MOONBEAM
+See Also: MINOR CREATION, MOONBEAM, CREATE DARKNESS
+#
+"CREATE DARKNESS"
+Type:   mage/cleric
+Level:  6/6
+Mana:   5
+Syntax: cast 'create d'
+
+  This spell instantly creates a ball of darkness which can be used to
+make rooms darker.
+
+See Also: MINOR CREATION, MOONBEAM, CREATE LIGHT
 #
 "CALM"
 Type:   druid/ranger
