@@ -1,6 +1,10 @@
 #
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
+#  $Author: thrytis $
+#  $Date: 1995/04/29 08:09:09 $
+#  $Revision: 2.30 $
+#
 
 C = cc
 CC=g++
@@ -23,18 +27,18 @@ MAKEDEP=gcc
 #SYS_HEADER = s-ultrix.h
 #RANLIB = ranlib
 ## for PC running some linux
-SYS_CFLAGS = -Wall -g -m486 -V2.5.8 -pipe
+SYS_CFLAGS = -Wall -p -g -m486 -pipe
 SYS_HEADER = s-linux.h
+SYS_LDFLAGS = -V2.5.8
 RANLIB = ranlib
 ##
-PROFILE = -DUSE_profile=0
 OPTIMIZE = -O2
 SYMBOLS =
 LIBRARIES = -lm
 OTHER_CFLAGS =
-CFLAGS = $(OPTIMIZE) $(SYMBOLS) $(PROFILE) $(SYS_CFLAGS) $(OTHER_CFLAGS)
+CFLAGS = $(OPTIMIZE) $(SYMBOLS) $(SYS_CFLAGS) $(OTHER_CFLAGS)
 CXXFLAGS = $(CFLAGS)
-LDFLAGS = $(OPTIMIZE) $(SYMBOLS) $(SYS_CFLAGS) $(OTHER_CFLAGS) $(PROFILE)
+LDFLAGS = $(OPTIMIZE) $(SYMBOLS) $(SYS_CFLAGS) $(OTHER_CFLAGS) $(SYS_LDFLAGS)
 CPP_FLAGS = $(CFLAGS)
 ##
 LIB_DBMS = db.a
@@ -128,7 +132,7 @@ DMS_C =  \
 	weather.$C \
 	whod.$C \
 
-SRCS = $(DMS_C) db.stubs.$C mkpass.c
+SRCS = $(DMS_C) db.stubs.$C
 
 HDRS =	\
 	act.h \
@@ -154,12 +158,10 @@ HDRS =	\
 	hash.h \
 	heap.h \
 	hero.h \
-	inet.h \
 	interp.h \
 	limits.h \
 	list.h \
 	magicutils.h \
-	master.h \
 	mobact.h \
 	modify.h \
 	multiclass.h \
@@ -168,7 +170,6 @@ HDRS =	\
 	page.h \
 	parse.h \
 	periodic.h \
-	poly.h \
 	race.h \
 	recept.h \
 	ringlog.h \
@@ -297,10 +298,6 @@ checkouts :
 checkins :
 	ci -q $(CI_FLAGS) $(ALL_FILES)
 
-mkpass : mkpass.c
-	gcc mkpass.c -o mkpass
-	strip mkpass
-
 system.h :  $(SYS_HEADER)
 	rm -f system.h
 	ln -s $(SYS_HEADER) system.h
@@ -384,10 +381,10 @@ channels.o: channels.cc config.h system.h structs.h list.h sstring.h events.h \
   limits.h
 cmdtab.o: cmdtab.cc config.h system.h structs.h list.h sstring.h events.h parse.h \
   cmdtab.h channels.h act.h track.h whod.h
-comm.o: comm.cc config.h system.h inet.h structs.h list.h sstring.h events.h \
-  comm.h handler.h db.h array.h state.h utility.h whod.h editor.h page.h weather.h \
-  fight.h spell_util.h modify.h multiclass.h signals.h board.h util_str.h act.h \
-  recept.h interp.h util_mem.h utils.h limits.h
+comm.o: comm.cc config.h system.h structs.h list.h sstring.h events.h comm.h \
+  handler.h db.h array.h state.h utility.h whod.h editor.h page.h weather.h fight.h \
+  spell_util.h modify.h multiclass.h signals.h board.h util_str.h act.h recept.h \
+  interp.h util_mem.h utils.h limits.h
 constants.o: constants.cc config.h system.h structs.h list.h sstring.h events.h \
   limits.h trap.h constants.h
 db.o: db.cc config.h system.h structs.h list.h sstring.h events.h db.h array.h \
@@ -450,7 +447,7 @@ hero.o: hero.cc config.h system.h structs.h list.h sstring.h events.h db.h array
   race.h constants.h multiclass.h util_str.h hero.h vnum.h util_mem.h utils.h \
   limits.h utility.h
 interp.o: interp.cc config.h system.h structs.h list.h sstring.h events.h comm.h \
-  interp.h db.h array.h limits.h race.h board.h master.h act.h utility.h cmdtab.h \
+  interp.h db.h array.h limits.h race.h board.h act.h utility.h cmdtab.h \
   multiclass.h handler.h page.h recept.h util_str.h fight.h spells.h ringlog.h \
   periodic.h actor.h util_mem.h utils.h
 limits.o: limits.cc config.h system.h structs.h list.h sstring.h events.h \
@@ -460,8 +457,8 @@ list.o: list.cc config.h system.h list.h structs.h sstring.h events.h util_mem.h
 magic.o: magic.cc config.h system.h structs.h list.h sstring.h events.h comm.h \
   spells.h handler.h limits.h db.h array.h utility.h fight.h spell_util.h \
   multiclass.h act.h trap.h magicutils.h opinion.h constants.h newsaves.h \
-  spelltab.h util_str.h recept.h race.h periodic.h spell_proc.h poly.h find.h \
-  vnum.h utils.h
+  spelltab.h util_str.h recept.h race.h periodic.h spell_proc.h find.h vnum.h \
+  utils.h
 magicutils.o: magicutils.cc config.h system.h structs.h list.h sstring.h \
   events.h comm.h spells.h handler.h limits.h multiclass.h utility.h fight.h db.h \
   array.h act.h utils.h
@@ -487,7 +484,7 @@ periodic.o: periodic.cc config.h system.h structs.h list.h sstring.h events.h \
   utility.h db.h array.h race.h spells.h multiclass.h util_num.h fight.h limits.h \
   comm.h spell_util.h periodic.h handler.h magicutils.h constants.h utils.h
 recept.o: recept.cc config.h system.h structs.h list.h sstring.h events.h db.h \
-  array.h recept.h utility.h comm.h spec.h race.h master.h util_str.h magicutils.h \
+  array.h recept.h utility.h comm.h spec.h race.h util_str.h magicutils.h \
   multiclass.h handler.h act.h interp.h hero.h vnum.h util_mem.h utils.h limits.h
 ringlog.o: ringlog.cc config.h system.h
 sblock.o: sblock.cc config.h system.h structs.h list.h sstring.h events.h \
@@ -535,9 +532,9 @@ spell_par.o: spell_par.cc config.h system.h structs.h list.h sstring.h events.h 
   utility.h fight.h act.h sound.h spec.h modify.h find.h periodic.h util_str.h \
   race.h utils.h limits.h util_mem.h
 spells.o: spells.cc config.h system.h structs.h list.h sstring.h events.h comm.h \
-  db.h array.h interp.h spells.h handler.h poly.h spell_proc.h spell_util.h \
-  multiclass.h act.h constants.h find.h spelltab.h utility.h util_str.h \
-  magicutils.h utils.h limits.h
+  db.h array.h interp.h spells.h handler.h spell_proc.h spell_util.h multiclass.h \
+  act.h constants.h find.h spelltab.h utility.h util_str.h magicutils.h utils.h \
+  limits.h
 spelltab.o: spelltab.cc config.h system.h structs.h list.h sstring.h events.h \
   spells.h parse.h spelltab.h spell_proc.h eng_procs.h util_mem.h
 sstring.o: sstring.cc config.h system.h structs.h list.h sstring.h events.h \
@@ -550,19 +547,18 @@ track.o: track.cc config.h system.h structs.h list.h sstring.h events.h track.h 
 util_num.o: util_num.cc config.h system.h structs.h list.h sstring.h events.h \
   utility.h
 util_str.o: util_str.cc config.h system.h structs.h list.h sstring.h events.h \
-  utility.h util_str.h util_mem.h utils.h limits.h
+  util_str.h util_mem.h utils.h limits.h utility.h
 util_time.o: util_time.cc config.h system.h structs.h list.h sstring.h events.h \
   comm.h util_str.h util_time.h
 utility.o: utility.cc config.h system.h structs.h list.h sstring.h events.h \
   spells.h race.h db.h array.h opinion.h comm.h hash.h area.h state.h multiclass.h \
-  utility.h handler.h fight.h constants.h act.h trap.h mobact.h sound.h \
-  magicutils.h recept.h spell_proc.h spelltab.h channels.h util_str.h track.h \
-  hero.h vnum.h utils.h limits.h util_mem.h
+  handler.h fight.h constants.h act.h trap.h mobact.h sound.h magicutils.h \
+  recept.h spell_proc.h spelltab.h channels.h util_str.h track.h hero.h vnum.h \
+  utils.h limits.h util_mem.h utility.h
 weather.o: weather.cc config.h system.h structs.h list.h sstring.h events.h \
-  comm.h handler.h db.h array.h weather.h utility.h multiclass.h fight.h interp.h \
-  util_mem.h utils.h limits.h
+  comm.h handler.h db.h array.h weather.h multiclass.h fight.h interp.h util_mem.h \
+  utils.h limits.h utility.h
 whod.o: whod.cc config.h system.h structs.h list.h sstring.h events.h utils.h \
-  limits.h multiclass.h utility.h comm.h db.h array.h util_str.h
+  limits.h multiclass.h comm.h db.h array.h util_str.h utility.h
 db.stubs.o: db.stubs.cc config.h system.h structs.h list.h sstring.h events.h \
   utility.h track.h utils.h limits.h
-mkpass.o: mkpass.c

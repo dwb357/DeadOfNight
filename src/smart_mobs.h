@@ -1,6 +1,12 @@
 #ifndef SMART_MOBS_H
 #define SMART_MOBS_H
 
+/*
+*  $Author: thrytis $
+*  $Date: 1995/04/29 08:09:09 $
+*  $Revision: 2.30 $
+*/
+
 int rivendell_guard (struct char_data *ch, int cmd, char *arg);
 int rivendell_gandalf (struct char_data* ch, int cmd, char* arg);
 

@@ -1,6 +1,12 @@
 #ifndef RECEPT_H
 #define RECEPT_H
 
+/*
+*  $Author: thrytis $
+*  $Date: 1995/04/29 08:09:09 $
+*  $Revision: 2.30 $
+*/
+
 #ifndef DB_H
 #include "db.h"
 #endif

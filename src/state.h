@@ -1,4 +1,10 @@
-char last_known_state[MAX_STRING_LENGTH];
+/*
+*  $Author: thrytis $
+*  $Date: 1995/04/29 08:09:09 $
+*  $Revision: 2.30 $
+*/
+
+extern char last_known_state[MAX_STRING_LENGTH];
 #define STATE_NAME(p)	(((p)->character && (p)->character->name) \
 			 ? GET_IDENT(p->character) : "unnamed")
 #define STATE0(s)		strcpy(last_known_state, s)

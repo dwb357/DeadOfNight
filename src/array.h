@@ -1,5 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
+*
+*  $Author: thrytis $
+*  $Date: 1995/04/29 08:09:09 $
+*  $Revision: 2.30 $
  */
 
 #ifndef __ARRAY__
