@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/10/25 04:11:47 $
-*  $Revision: 1.104 $
+*  $Date: 1998/11/05 01:33:33 $
+*  $Revision: 1.105 $
 ************************************************************************* */
 
 #include "config.h"
@@ -99,7 +99,7 @@ public:
 	    char_data*	h = holder();
 	    char_data*	c = caster();
 
-	    if(!c || NewSkillSave(c, h, m_type, m_save_bonus, IMM_CHARM))
+	    if(!c || !h || NewSkillSave(c, h, m_type, m_save_bonus, IMM_CHARM))
 		m_duration = -1;
 	    else
 	    {
