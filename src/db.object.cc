@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/12 11:16:07 $
-*  $Revision: 1.84.2.2 $
+*  $Date: 2002/11/12 21:06:57 $
+*  $Revision: 1.84.2.3 $
 */
 
 #include "system.h"
@@ -950,14 +950,13 @@ obj_data::obj_data(DOMElement* node)
 	    break;
 	}
     }
-
-    for(DOMNode* c = node->getFirstChild() ; c ; c = c->getNextSibling())
-    {
-    }
 }
 
 DOMElement* obj_data::buildDOM(DOMDocument* doc)
 {
+    if(cost_per_day <= 0)
+	return NULL;
+
     DOMElement*	obj = doc->createElement(objEltName);
 
     setAttribute(doc, obj, "vnum", item_number);
@@ -987,21 +986,33 @@ DOMElement* obj_data::buildDOM(DOMDocument* doc)
     for(unsigned int i = 0 ; i < affected.size() ; ++i)
 	if(affected[i].location)
 	{
-	    obj->appendChild(affected[i].buildDOM(doc));
-	    obj->appendChild(doc->createTextNode(gLF));
+	    DOMElement*	elt = affected[i].buildDOM(doc);
+	    if(NULL != elt)
+	    {
+		obj->appendChild(elt);
+		obj->appendChild(doc->createTextNode(gLF));
+	    }
 	}
 
     for(vector<extra_descr_data>::iterator it = ex_descriptions.begin() ;
 	it != ex_descriptions.end() ;
 	++it)
     {
-	obj->appendChild((*it).buildDOM(doc));
-	obj->appendChild(doc->createTextNode(gLF));
+	DOMElement* elt = (*it).buildDOM(doc); 
+	if(NULL != elt)
+	{
+	    obj->appendChild(elt);
+	    obj->appendChild(doc->createTextNode(gLF));
+	}
     }
 
     OBJ_IN_GDLIST(sub, contains) {
-	obj->appendChild(sub->buildDOM(doc));
-	obj->appendChild(doc->createTextNode(gLF));
+	DOMElement*	elt = sub->buildDOM(doc);
+	if(NULL != elt)
+	{
+	    obj->appendChild(elt);
+	    obj->appendChild(doc->createTextNode(gLF));
+	}
     } END;
 
     return obj;

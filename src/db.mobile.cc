@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/12 21:07:52 $
-*  $Revision: 1.102.2.3 $
+*  $Date: 2002/11/13 06:14:51 $
+*  $Revision: 1.102.2.4 $
  */
 
 #include "system.h"
@@ -1347,22 +1347,28 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
 	    if(NULL != obj)
 	    {
 		DOMElement*	eElt = obj->buildDOM(doc);
-		DOMElement*	wElt = doc->createElement(gWornName);
+		if(NULL != obj)
+		{
+		    DOMElement*	wElt = doc->createElement(gWornName);
 		
-		setAttribute(doc, wElt, "where", i);
-		wElt->appendChild(doc->createTextNode(gLF));
-		wElt->appendChild(eElt);
-		wElt->appendChild(doc->createTextNode(gLF));
+		    setAttribute(doc, wElt, "where", i);
+		    wElt->appendChild(doc->createTextNode(gLF));
+		    wElt->appendChild(eElt);
+		    wElt->appendChild(doc->createTextNode(gLF));
 
-		element->appendChild(wElt);
-		element->appendChild(doc->createTextNode(gLF));
+		    element->appendChild(wElt);
+		    element->appendChild(doc->createTextNode(gLF));
+		}
 	    }
 	}
 
 	OBJ_IN_GDLIST(obj, carrying) {
 	    DOMElement*		oElt = obj->buildDOM(doc);
-	    element->appendChild(oElt);
-	    element->appendChild(doc->createTextNode(gLF));
+	    if(NULL != oElt)
+	    {
+		element->appendChild(oElt);
+		element->appendChild(doc->createTextNode(gLF));
+	    }
 	} END;
     }
 

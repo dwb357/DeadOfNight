@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/13 06:17:57 $
-*  $Revision: 1.92.2.2 $
+*  $Date: 2002/11/13 21:08:36 $
+*  $Revision: 1.92.2.3 $
 */
 #include "system.h"
 
@@ -563,6 +563,8 @@ void SaveRoomObjects(room_data* rp)
 
     XMLCh		lf[] = { chLF, chNull };
 
+    list->appendChild(doc->createTextNode(lf));
+
     OBJ_IN_GDLIST(obj, rp->contents) {
 	if(!obj->cost ||
 	   !obj->cost_per_day ||
@@ -571,12 +573,15 @@ void SaveRoomObjects(room_data* rp)
 	    extract_obj(obj);
 	else
 	{
-	    list->appendChild(doc->createTextNode(lf));
-	    list->appendChild(obj->buildDOM(doc));
+	    DOMElement*	elt = obj->buildDOM(doc);
+	    if(NULL != elt)
+	    {
+		list->appendChild(elt);
+		list->appendChild(doc->createTextNode(lf));
+	    }
 	}
     } END;
 
-    list->appendChild(doc->createTextNode(lf));
 
     char	buf[256];
     snprintf(buf, sizeof(buf),  "rooms/%ld.xml", rp->number);
