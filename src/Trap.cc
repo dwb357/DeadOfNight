@@ -271,9 +271,9 @@ void TrapSleep(struct char_data *v)
 {
   if ( !saves_spell(v, SAVING_SPELL, IMM_SLEEP) )  {
       MakeAffect(NULL, v, SPELL_TYPE_POTION,
-		 SPELL_SLEEP, 12, 0,
-		 APPLY_NONE, 0, AFF_SLEEP,
-		 APPLY_LAST);
+		 SPELL_SLEEP, 0, APPLY_NONE, AFF_SLEEP,
+		 12, 0, FALSE, FALSE, FALSE,
+		 NULL, NULL);
 
     if (GET_POS(v)>POSITION_SLEEPING)    {
       act("You feel very sleepy ..... zzzzzz",FALSE,v,0,0,TO_CHAR);

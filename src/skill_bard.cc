@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:44 $
-*  $Revision: 1.9 $
+*  $Date: 1996/11/30 06:02:17 $
+*  $Revision: 1.8 $
 */
 #include "config.h"
 
@@ -46,91 +46,22 @@ struct bardic_song_t
     char**		lines;
 };
 
-void sing_song(struct char_data* ch, bardic_song_t* song);
-
-class bardic_event_t : public event_t
+struct bardic_event_t
 {
-public:
-    bardic_event_t(char_data* singer, bardic_song_t* song, int line)
-	: event_t("song: %s %s", GET_NAME(singer), song->title)
-    {
-	m_song = song;
-	m_line = line;
-	m_singer = singer->myIdent;
-
-	singer->timers[SING_TIMER] = this;
-
-	if(IS_SET(song->flags, SONG_INTERRUPTIBLE))
-	    SET_BIT(singer->mob_act, ACT_INTERRUPTIBLE);
-
-	if(IS_SET(song->flags, SONG_IMMOBILE))
-	    SET_BIT(singer->mob_act, ACT_IMMOBILE);
-    
-    }
-    ~bardic_event_t(void)
-    {
-	char_data*	ch = FindChar(m_singer);
-
-	if(ch)
-	{
-	    REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
-	    REMOVE_BIT(ch->mob_act, ACT_INTERRUPTIBLE);
-	    ch->timers[SING_TIMER] = 0;
-	}
-    }
-
-    void process(int now)
-    {
-	bardic_song_t*		song = m_song;
-	struct char_data*	ch = FindChar(m_singer);
-	int			doit = false;
-	char*			line;
-
-	if(!ch)
-	{
-	    delete this;
-	    return;
-	}
-    
-	line = song->lines[m_line];
-	if(*line == '*')
-	{
-	    doit++;
-	    line++;
-	}
-    
-	act("You sing '$T'", FALSE, ch, NULL, (char*) line, TO_CHAR);
-	act("$n sings '$T'", FALSE, ch, NULL, (char*) line, TO_ROOM);
-
-	if(doit)
-	    sing_song(ch, song);
-
-	if(++m_line >= song->lineCount)
-	{
-	    if(IS_SET(song->flags, SONG_REPEAT))
-		m_line = 0;
-	    else
-	    {
-		delete this;
-		return;
-	    }
-	}
-
-	if(IS_SET(song->flags, SONG_CONCENTRATE))
-	    WAIT_STATE(ch, song->tempo);
-
-	queue(next_pulse(song->tempo));
-    }
-
-protected:
-    bardic_song_t*	m_song;
-    int			m_line;
-    CHARACTER		m_singer;
+    event_t		event;
+    bardic_song_t*	song;
+    int			line;
+    CHARACTER		ident;
 };
 
 
 int			song_count;
 bardic_song_t*		songs;
+
+
+void song_event(bardic_event_t* event, long now);
+void sing_song(struct char_data* ch, bardic_event_t* event);
+
 
 #define GETN(fld) \
 { \
@@ -219,16 +150,15 @@ void unload_songs(void)
 {
     bardic_song_t*	song = songs;
     
-    for(int i = song_count ; i > 0 ; i--, song++)
+    for(int i = song_count ; i-- >= 0 ; song++)
     {
-	FREE(song->title);
-	FREE(song->lines[0]);
-	FREE(song->lines);
+	FREE(songs->title);
+	FREE(songs->lines[0]);
+	FREE(songs->lines);
     }
     
-    FREE(songs);
-
     song_count = 0;
+    songs = 0;
 }
 
 bardic_song_t* find_song(const char* title)
@@ -289,13 +219,85 @@ void do_sing(struct char_data *ch, char *argument, int cmd)
     send_to_char("You sing a bardic tale.\n\r", ch);
     act("$n begins a bardic tale.", FALSE, ch, NULL, NULL, TO_ROOM);
 
-    event = new bardic_event_t(ch, song, 0);
-    event->process(0);
+    CREATE(event, bardic_event_t, 1);
+    event->ident = ch->myIdent;
+    event->song = song;
+    event->line = 0;
+    
+    ch->timers[SING_TIMER] = (event_t*) event;
+    
+    song_event(event, 0);
 }
 
 
-void sing_song(struct char_data* ch, bardic_song_t* song)
+void song_event(bardic_event_t* event, long now)
 {
+    bardic_song_t*		song = event->song;
+    struct char_data*		ch = FindChar(event->ident);
+    const char*			line;
+    int				doit = false;
+    
+    if(!ch)
+    {
+	FREE(event);
+	return;
+    }
+    
+    line = song->lines[event->line];
+    if(*line == '*')
+    {
+	doit++;
+	line++;
+    }
+    
+    act("You sing '$T'", FALSE, ch, NULL, (char*) line, TO_CHAR);
+    act("$n sings '$T'", FALSE, ch, NULL, (char*) line, TO_ROOM);
+
+    if(doit)
+	sing_song(ch, event);
+
+    if(++event->line >= song->lineCount)
+    {
+	if(IS_SET(song->flags, SONG_REPEAT))
+	    event->line = 0;
+	else
+	{
+	    REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
+	    REMOVE_BIT(ch->mob_act, ACT_INTERRUPTIBLE);
+	    ch->timers[SING_TIMER] = 0;
+	    FREE(event);
+	    return;
+	}
+    }
+
+    if(!now)
+    {
+	char			buf[256];
+	
+	sprintf(buf, "song: %s %s",
+		GET_REAL_NAME(ch),
+		song->title);
+	event->event.tag = str_dup(buf);
+    }
+    
+    if(IS_SET(song->flags, SONG_CONCENTRATE))
+	WAIT_STATE(ch, song->tempo);
+
+    if(IS_SET(song->flags, SONG_INTERRUPTIBLE))
+	SET_BIT(ch->mob_act, ACT_INTERRUPTIBLE);
+
+    if(IS_SET(song->flags, SONG_IMMOBILE))
+	SET_BIT(ch->mob_act, ACT_IMMOBILE);
+    
+    event_queue_pulse(&event->event, 
+		      next_pulse(song->tempo),
+		      (event_func) song_event,
+		      event->event.tag);
+}
+
+void sing_song(struct char_data* ch, bardic_event_t* event)
+{
+    bardic_song_t*	song = event->song;
     spell_info*		info = spell_by_number(song->skill);
     int			violent = 0;
     
@@ -331,27 +333,12 @@ void do_songs(struct char_data *ch, char *argument, int cmd)
  * we update the event.  If the event ever fires, the affect gets
  * removed.
  */
-class song_affect_event : public affected_type
+void song_affect_event(AffectTimer* timer, int now)
 {
-public:
-    song_affect_event(struct char_data* bard, struct char_data* victim,
-		     int duration, int skill,
-		     int loc, int mod, FLAGS bits)
-	: affected_type(victim, bard, SPELL_TYPE_SONG, skill, 0, 0,
-			loc, mod, bits, APPLY_LAST)
-    {
-    }
-
-    void	process(int now)
-    {
-	expire();
-    }
-
-    void	requeue(void)
-    {
-	queue(next_pulse(duration()));
-    }
-};
+    struct affected_type*	aff = timer->affect;
+    
+    affect_remove(aff->holder, aff);
+}
 
 /*
  * put a bardic affect onto a character.  It'll need to be
@@ -362,21 +349,39 @@ void add_song_affect(struct char_data* bard, struct char_data* victim,
 		     int loc, int mod, int bits)
 {
     struct affected_type*	afp;
-    song_affect_event*		e;
-
+    struct affected_type	aff;
+    
     // first see if we're just updating an existing affect
-    for (afp = victim->affected; afp; afp = afp->next())
-	if (afp->type() == skill)
+    for (afp = victim->affected; afp; afp = afp->next)
+	if (afp->type == skill)
 	{
 	    // that's it, just reschedule expiration
-	    afp->cancel();
-	    afp->requeue();
+	    event_cancel(afp->timer, 0);
+	    event_queue_pulse(afp->timer, 
+			      next_pulse(duration),
+			      (event_func) song_affect_event,
+			      afp->timer->tag);
 	    return;
 	}
 
-    e = new song_affect_event(bard, victim, duration, skill, loc, mod, bits);
-    e->requeue();
+    aff.timer = 0;
+    aff.type = skill;
+    aff.location = loc;
+    aff.modifier = mod;
+    aff.bitvector = bits;
+    aff.holder = victim;
+    aff.caster = bard ? bard->myIdent : 0;
+
+    // unused fields
+    aff.save_bonus = 0;
+    aff.duration = 0;
+    aff.mana_cost = 0;
+    
+    affect_to_char(victim, &aff, (event_func) song_affect_event);
 }
+
+
+
 
 void cast_valor(byte level, struct char_data* ch, char* arg, int type,
 		struct char_data* tar_ch, struct obj_data* tar_obj)

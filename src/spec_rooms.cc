@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/06/14 05:43:06 $
-*  $Revision: 1.27 $
+*  $Date: 1997/06/24 00:48:05 $
+*  $Revision: 1.23.2.4 $
 */
 #include "config.h"
 
@@ -49,12 +49,6 @@ int pet_shops(struct room_data* targ, struct char_data *ch,
     if(type != occurCommand)
 	return FALSE;
     
-    if(!IS_PC(ch))
-    {
-	send_to_char("Not in my store!\n\r", ch);
-	return TRUE;
-    }
-
     pet_room = targ->number + 1;
   
     if (cmd==59) {		/* List */
@@ -574,32 +568,26 @@ void LoadRoomObjects(room_data* rp)
     }
 }
 
-class rs_event_t : public event_t
+struct rs_event_t
 {
-public:
-    rs_event_t(dword room, SpecialProc* proc) :
-	event_t("room saver: %d", room)
-    {
-	m_room = room;
-	m_proc = proc;
-    }
-
-    void process(int now)
-    {
-	room_data*		rp = real_roomp(m_room);
-    
-	if(rp)
-	    SaveRoomObjects(rp);
-
-	m_proc->extra = 0;
-
-	delete this;
-    }
-
-private:
-    dword		m_room;
-    SpecialProc*	m_proc;
+    event_t		event;
+    dword		room;
+    SpecialProc*	proc;
 };
+
+void rs_eventproc(event_t* theEvent, long now)
+{
+    rs_event_t*		ev = (rs_event_t*) theEvent;
+    room_data*		rp = real_roomp(ev->room);
+    
+    if(rp)
+    {
+	SaveRoomObjects(rp);
+	ev->proc->extra = 0;
+    }
+
+    event_free(theEvent);
+}
 
 int room_saver(struct room_data* rp, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
@@ -611,7 +599,7 @@ int room_saver(struct room_data* rp, struct char_data *ch,
     case occurDelete:
 	if(sp->extra)
 	{
-	    delete (rs_event_t*) sp->extra;
+	    event_cancel((event_t*) sp->extra, TRUE);
 	    sp->extra = 0;
 	}
 	break;
@@ -639,8 +627,17 @@ int room_saver(struct room_data* rp, struct char_data *ch,
     case occurPicked:
 	if(!loading && !sp->extra)
 	{
-	    rs_event_t*	event = new rs_event_t(rp->number, sp);
-	    event->queue(next_pulse(1));
+	    rs_event_t*	event;
+	    char	buf[256];
+	
+	    CREATE(event, rs_event_t, 1);
+	    event->room = rp->number;
+	    event->proc = sp;
+	
+	    sprintf(buf, "room_saver: %ld", rp->number);
+	    event_queue_pulse(&event->event, next_pulse(1), 
+			      rs_eventproc, buf);
+
 	    sp->extra = (dword) event;
 	}
 	return TRUE;
@@ -649,51 +646,46 @@ int room_saver(struct room_data* rp, struct char_data *ch,
     return FALSE;
 }
 
-class reclose_event_t : public event_t
+struct reclose_event_t
 {
-public:
-    reclose_event_t(dword room, int dir) 
-	: event_t("recloser: %ld, %d", room, dir)
+    event_t	event;
+    dword	room;
+    int		dir;
+};
+
+void reclose_proc(event_t* theEvent, long now)
+{
+    reclose_event_t*		ev = (reclose_event_t*) theEvent;
+    room_data*			rp = real_roomp(ev->room);
+    room_direction_data*	exit;
+
+    if(rp &&
+       (exit = rp->dir_option[ev->dir]) && 
+       !IS_SET(exit->exit_info, EX_CLOSED))
     {
-	m_room = room;
-	m_dir = dir;
-	queue(next_pulse(12), TRUE);
-    }
-    
-    void process(int now) {
-	room_data*		rp = real_roomp(m_room);
-	room_direction_data*	exit;
+	char			mesg[256];
 
-	if(rp &&
-	   (exit = rp->dir_option[m_dir]) && 
-	   !IS_SET(exit->exit_info, EX_CLOSED))
+	sprintf(mesg, "The %s closes.\n\r", exit->keyword);
+	SET_BIT(exit->exit_info, EX_CLOSED);
+	send_to_room(mesg, rp->number);
+
+	if((rp = real_roomp(exit->to_room)) &&
+	   (exit = rp->dir_option[rev_dir[ev->dir]]))
 	{
-	    char			mesg[256];
-
-	    sprintf(mesg, "The %s closes.\n\r", exit->keyword);
 	    SET_BIT(exit->exit_info, EX_CLOSED);
 	    send_to_room(mesg, rp->number);
-
-	    if((rp = real_roomp(exit->to_room)) &&
-	       (exit = rp->dir_option[rev_dir[m_dir]]))
-	    {
-		SET_BIT(exit->exit_info, EX_CLOSED);
-		send_to_room(mesg, rp->number);
-	    }
 	}
-
     }
 
-private:
-    dword	m_room;
-    int		m_dir;
-};
+    event_free(theEvent);
+}
 
 int diablo_gate(struct room_data* rp, struct char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     if(type == occurHuh && !strcmp((char*) arg, "kneel"))
     {
+	reclose_event_t*	ev;
 	char			buf[256];
 	room_direction_data*	exit;
 
@@ -704,7 +696,7 @@ int diablo_gate(struct room_data* rp, struct char_data *ch,
 	if(((exit = rp->dir_option[DOWN]) != 0) &&
 	   IS_SET(exit->exit_info, EX_CLOSED))
 	{
-	    room_data*		r = 0;
+	    room_data*		r;
 	    char		mesg[256];
 
 	    sprintf(mesg, "The %s opens.\n\r", exit->keyword);
@@ -718,7 +710,13 @@ int diablo_gate(struct room_data* rp, struct char_data *ch,
 		send_to_room(mesg, r->number);
 	    }
 
-	    new reclose_event_t(rp->number, DOWN);
+	    CREATE(ev, reclose_event_t, 1);
+	    ev->room = rp->number;
+	    ev->dir = DOWN;
+
+	    sprintf(buf, "reclose: %ld %d", rp->number, DOWN);
+	    event_queue_pulse(&ev->event, next_pulse(12),
+			      reclose_proc, buf);
 	}
 
 	return TRUE;

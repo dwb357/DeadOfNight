@@ -680,35 +680,3 @@ int mobile_sounds(struct char_data* ch)
 
     return 0;
 }
-
-int go_direction(struct char_data *ch, int dir, int tracking)
-{
-    struct room_data *rp = real_roomp(ch->in_room);
-    struct room_data *new_room;
-    
-    if (ch->fighting)
-	return 0;
-    if (!IS_PC(ch))
-    {
-	new_room=real_roomp(rp->dir_option[dir]->to_room);
-	if(!tracking)
-	{
-	    if(IS_SET(new_room->room_flags, NO_MOB))
-		return 0;
-	}
-	if(IS_SET(ch->mob_act, ACT_STAY_ZONE) &&
-	   new_room->zone != rp->zone)
-	    return 0;
-    }
-    if (!IS_SET(EXIT(rp,dir)->exit_info, EX_CLOSED))
-    {
-	do_move(ch, "", dir+1);
-	return 1;
-    }
-    else if ( IsHumanoid(ch) && !IS_SET(EXIT(rp,dir)->exit_info, EX_LOCKED) )
-    {
-	open_door(ch, dir);
-	return 1;
-    }
-    return 0;
-}

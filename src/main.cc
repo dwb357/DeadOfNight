@@ -551,8 +551,7 @@ void game_loop(int s)
 
 	ring_log(0, "event_pulse\n");
 	tr_start(busy_times + 3);
-	event_t::process_all(pulse, TRUE);
-	event_t::process_all(time(0), FALSE);
+	event_process(pulse);
 	tr_end(busy_times + 3);
 	
 	ring_log(0, "zone_update\n");

@@ -185,15 +185,15 @@ list_iterator* __iter_new(list_head* list, char* file, int line)
 {
     list_iterator*	iter;
 
-    iter = (list_iterator*) __debug_calloc(sizeof(list_iterator), 1,
-					   file, line);
+    CREATE(iter, list_iterator, 1);
 
     iter->file = file;
     iter->line = line;
     
     if(!list->iters)
     {
-	CREATE(list->iters, list_head, 1);
+	list->iters = (list_head*) __debug_calloc(sizeof(list_head), 1,
+						  file, line);
 	list_init(list->iters, 0);
     }
     

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/10 03:25:59 $
-*  $Revision: 1.14 $
+*  $Date: 1997/06/10 03:45:07 $
+*  $Revision: 1.12.2.1 $
 */
 #include "config.h"
 
@@ -125,8 +125,9 @@ void do_meditation (struct char_data *ch, char *argument, int command)
     ch->position=POSITION_RESTING;/* is meditating */
     send_to_char ("You sit down and start resting and clear your mind of all thoughts.\n\r",ch);
     act ("$n sits down and starts chanting relaxing mantras.",TRUE,ch,0,0,TO_ROOM);
-    MakeAffect(ch, ch, SPELL_TYPE_SCROLL, SKILL_MEDITATE, 2, 0,
-	       APPLY_NONE, 0, AFF_MEDITATE, APPLY_LAST);
+    MakeAffect(ch, ch, SPELL_TYPE_SCROLL,
+               SKILL_MEDITATE, 0, 0, AFF_MEDITATE,
+               2, 0, FALSE, FALSE, FALSE, NULL, NULL);
   }
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
@@ -218,8 +219,9 @@ void do_thought_fortress (struct char_data *ch, char *argument, int commands)
      charge_mana(ch, SKILL_THOUGHT_FORTRESS, FALSE);
    } else { 
       charge_mana(ch, SKILL_THOUGHT_FORTRESS, TRUE);
-      MakeAffect(ch, target, SPELL_TYPE_SPELL, SKILL_THOUGHT_FORTRESS, 
-		 3, leech, apply, IMM_PSIONIC, 0, APPLY_LAST);
+      MakeAffect(ch, target, SPELL_TYPE_SPELL,
+          SKILL_THOUGHT_FORTRESS, IMM_PSIONIC, apply, 0,
+          3, leech, FALSE, FALSE, FALSE, NULL, NULL);
 
       if(ch==target) {
         if(leech == 30) 
@@ -272,8 +274,9 @@ void do_adrenalize (struct char_data *ch, char *argument, int command)
   } else {
     charge_mana(ch, SKILL_ADRENALIZE, TRUE);
 
-    MakeAffect(ch, target, SPELL_TYPE_SPELL, SKILL_ADRENALIZE, 0, 4,
-	       APPLY_HITNDAM, GET_MAX_LEVEL(ch)/10, 0, APPLY_LAST);
+    MakeAffect(ch, target, SPELL_TYPE_SPELL,
+      SKILL_ADRENALIZE, GET_MAX_LEVEL(ch)/10, APPLY_HITNDAM, 0,
+      0, 4, FALSE, FALSE, FALSE, NULL, NULL);
 
     if (ch==target) {
       act ("You adrenalize yourself!",TRUE,ch,0,target,TO_CHAR);
@@ -317,8 +320,9 @@ void do_levitate (struct char_data *ch, char *argument, int command)
     act("$n concentrates intensely for a moment...",TRUE,ch,0,0,TO_ROOM);
     send_to_char("You slowly levitate above the ground.\n\r", target);
     act("$n slowly rises above the ground.",TRUE,target,0,0,TO_ROOM);
-    MakeAffect(ch, target, SPELL_TYPE_SPELL, SKILL_LEVITATE, 0, 1,
-	       APPLY_NONE, 0, AFF_FLYING, APPLY_LAST);
+    MakeAffect(ch, target, SPELL_TYPE_SPELL,
+               SKILL_LEVITATE, 0, 0, AFF_FLYING,
+               0, 1, FALSE, FALSE, FALSE, NULL, NULL);
   }
 
   WAIT_STATE(ch,PULSE_VIOLENCE);
@@ -342,8 +346,9 @@ void do_invisibility (struct char_data *ch, char *argument, int command)
     charge_mana(ch, SKILL_INVIS, TRUE);
     act ("$n suddenly vanishes from sight!",TRUE,ch,0,0,TO_ROOM);
     send_to_char ("You fade from everyone's sight.\n\r",ch);
-    MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_INVIS, 0, 1,
-	       APPLY_NONE, 0, AFF_INVISIBLE, APPLY_LAST);
+    MakeAffect(ch, ch, SPELL_TYPE_SPELL,
+               SKILL_INVIS, 0, 0, AFF_INVISIBLE,
+               0, 1, FALSE, FALSE, FALSE, NULL, NULL); 
   }
 
   WAIT_STATE(ch,PULSE_VIOLENCE);
@@ -423,8 +428,9 @@ void do_illusionary_shroud(struct char_data *ch, char *argument, int command)
   } else {
     send_to_char ("You begin blinking in and out of reality!\n\r",ch);
     act ("$n suddenly begins blinking in and out of reality!",TRUE,ch,0,0,TO_ROOM);
-    MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_ILLUSIONARY_SHROUD, 5, 10,
-	       APPLY_NONE, 0, AFF_ILLUSION, APPLY_LAST);
+    MakeAffect(ch, ch, SPELL_TYPE_SPELL,
+               SKILL_ILLUSIONARY_SHROUD, 0, APPLY_NONE, AFF_ILLUSION,
+               5, 10, FALSE, FALSE, FALSE, NULL, NULL);
   }
   WAIT_STATE (ch,PULSE_VIOLENCE*2);
 }
@@ -529,9 +535,9 @@ void do_great_sight(struct char_data *ch, char *argument, int command)
     charge_mana(ch, SKILL_GREAT_SIGHT, TRUE);
     act("Your eyes flare brightly as you achieve great sight.",FALSE,ch,0,0,TO_CHAR);
     act("$n's eyes flare brightly for a moment!",TRUE,ch,0,0,TO_ROOM);
-    MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_GREAT_SIGHT, 
-	       GET_MAX_LEVEL(ch)/2, 5,
-	       APPLY_NONE, 0, AFF_GREAT_SIGHT, APPLY_NONE);
+    MakeAffect(ch, ch, SPELL_TYPE_SPELL,
+               SKILL_GREAT_SIGHT, 0, APPLY_NONE, AFF_GREAT_SIGHT,
+               GET_MAX_LEVEL(ch)/2, 5, FALSE, FALSE, FALSE, NULL, NULL);
   }
 
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
@@ -557,43 +563,35 @@ void do_spell_shield (struct char_data *ch, char *argument, int command)
     send_to_char ("You erect a transparent anti-magic sphere about your person.\n\r",ch);
     act ("$n is suddenly surrounded by a transparent globe of mental force!",TRUE,ch,0,0,TO_ROOM);
 
-    MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_SPELL_SHIELD, 0, 5,
-	       APPLY_IMMUNE,
-	       IMM_FIRE | IMM_ELEC | IMM_DRAIN | IMM_SLEEP | IMM_HOLD | 
-		IMM_COLD | IMM_ACID | IMM_ENERGY, 
-	       0,
-	       APPLY_LAST);
+    MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_SPELL_SHIELD,
+      IMM_FIRE | IMM_ELEC | IMM_DRAIN | IMM_SLEEP | IMM_HOLD | IMM_COLD | IMM_ACID | IMM_ENERGY, 
+      APPLY_IMMUNE, 0,
+      0, 5, FALSE, FALSE, FALSE, NULL, NULL);
   }
      
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
 
-class gate_event : public event_t
+struct gate_event
 {
-public:
-    gate_event(char_data* gate1, char_data* gate2)
-	: event_t("gate:")
-    {
-	m_gate1 = gate1->myIdent;
-	m_gate2 = gate2->myIdent;
-    }
-
-    void process(int now)
-    {
-	extern void		destroy_gate(struct char_data*);
-	struct char_data*	ch;
-    
-	if((ch = FindChar(m_gate1)) != NULL)
-	    destroy_gate(ch);
-	else if((ch = FindChar(m_gate2)) != NULL)
-	    destroy_gate(ch);
-
-	delete this;
-    }
-
-private:
-    CHARACTER		m_gate1, m_gate2;
+    event_t		event;
+    CHARACTER		gate1, gate2;
 };
+
+void gate_expiration(event_t* event, long now)
+{
+    extern void		destroy_gate(struct char_data*);
+
+    gate_event*		e = (gate_event*) event;
+    struct char_data*	ch;
+    
+    if((ch = FindChar(e->gate1)) != NULL)
+	destroy_gate(ch);
+    else if((ch = FindChar(e->gate2)) != NULL)
+	destroy_gate(ch);
+
+    event_free(event);
+}
 
 void do_gateway(struct char_data *ch, char *argument, int cmd)
 {
@@ -655,8 +653,14 @@ void do_gateway(struct char_data *ch, char *argument, int cmd)
     gate1->other_gate = gate2->myIdent;
     gate2->other_gate = gate1->myIdent;
 
-    event = new gate_event(gate1, gate2);
-    event->queue(next_pulse(skill == SKILL_LESSER_GATE ? 100 : 200), TRUE);
+    CREATE(event, gate_event, 1);
+    event->gate1 = gate1->myIdent;
+    event->gate2 = gate2->myIdent;
+    
+    event_queue_pulse((event_t*) event,
+		      next_pulse(skill == SKILL_LESSER_GATE ? 100 : 200),
+		      gate_expiration,
+		      "gate:");
 
     char_to_room(gate1, ch->in_room);
     char_to_room(gate2, target->in_room);

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:37 $
-*  $Revision: 1.15 $
+*  $Date: 1996/11/16 07:15:31 $
+*  $Revision: 1.14 $
 ***************************************************************************/
 
 #include "config.h"
@@ -80,7 +80,7 @@ void boot_db(void)
 {
     int i;
     
-    event_t::init();
+    event_init();
 
     log("Boot db -- BEGIN.");
 
@@ -148,7 +148,7 @@ void boot_db(void)
     boot_songs(SONG_FILE);
     
     log("Load clans.");
-    CGuild::Init();
+    CGuild::InitGuilds();
     
     for (i = 0; i <= top_of_zone_table; i++)
     {
@@ -190,20 +190,12 @@ void close_world(void)
     purge_rooms();
     log("kill help index");
     delete_help_index();
-    log("kill scripts");
-    kill_scripts();
     log("kill objects");
     purge_objects();
     log("kill mobiles");
     purge_mobiles();
     log("kill events");
-    event_t::kill();
-    log("kill guilds");
-    CGuild::Kill();
-    log("kill songs");
-    unload_songs();
-    log("kill bans");
-    kill_bans();
+    event_kill();
 }
 
 /* reset the time in the game from file */

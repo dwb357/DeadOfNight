@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/20 22:42:53 $
-*  $Revision: 1.23 $
+*  $Date: 1997/06/24 00:48:04 $
+*  $Revision: 1.20.2.3 $
 */
 #include "config.h"
 
@@ -58,6 +58,7 @@ public:
 	m_room = to_room;
 	m_char = to_char;
     };
+
 
     virtual bool handle_occur(struct char_data *targ, struct char_data* ch,
 			      OccurType type, int cmd, const void *arg,

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:39 $
-*  $Revision: 1.33 $
+*  $Date: 1996/12/09 06:38:23 $
+*  $Revision: 1.32 $
  */
 
 #include "config.h"
@@ -52,30 +52,12 @@ int is_empty(int zone_nr);
 void SetObjectLevel(struct obj_data* obj, int level);
 
 /* for queueing zones for update   */
-class reset_q_element : public event_t
+typedef struct
 {
-public:
-    reset_q_element(int zone) : event_t("zone update %d", zone)
-    {
-	m_zone = zone;
-    }
-
-    void		process(int when)
-    {
-	if (zone_table[m_zone].reset_mode == 2 ||
-	    is_empty(m_zone))
-	{
-	    reset_zone(m_zone, 0);
-
-	    delete this;
-	}
-	else
-	    queue(next_pulse(30), TRUE);
-    }
-
-private:
-  int			m_zone;
-};
+  event_t		event;
+  int			zone_to_reset; /* ref to zone_data */
+} reset_q_element;
+int zone_update_proc(reset_q_element* element, int now);
 
 void cleanout_room(struct room_data *rp)
 {
@@ -106,16 +88,10 @@ void cleanout_room(struct room_data *rp)
     rp->ex_description = NULL;
 
     /* no dangling events */
-    if(rp->tele_event)
-    {
-	delete rp->tele_event;
-	rp->tele_event = 0;
-    }
-    if(rp->river_event)
-    {
-	delete rp->river_event;
-	rp->river_event = 0;
-    }
+    event_cancel(rp->tele_event, 1);
+    rp->tele_event = 0;
+    event_cancel(rp->river_event, 1);
+    rp->river_event = 0;
 }
 
 void completely_cleanout_room(struct room_data *rp)
@@ -632,11 +608,18 @@ void zone_update(void)
 	   (zone_table[i].age++ > zone_table[i].lifespan))
 	{
 #if QUEUE_RESETS
-	    reset_q_element *update_u = new reset_q_element(i);
+	    reset_q_element *update_u;
 
+	    /* enqueue zone */
+	    CREATE(update_u, reset_q_element, 1);
+	
+	    update_u->zone_to_reset = i;
 	    zone_table[i].age = ZO_DEAD;
 
-	    update_u->queue(next_pulse(number(1, PULSE_PER_MUD_HOUR)));
+	    event_queue_pulse((event_t*) update_u,
+			      next_pulse(number(0, PULSE_PER_MUD_HOUR)),
+			      (event_func) zone_update_proc,
+			      "zone update");
 #else
 	    if(zone_table[i].reset_mode == 2 || is_empty(i))
 		reset_zone(i, 0);
@@ -656,6 +639,23 @@ void kill_zones(void)
 	FREE(z->name);
     }
     FREE(zone_table);
+}
+
+int zone_update_proc(reset_q_element* update_u, int)
+{
+  if (zone_table[update_u->zone_to_reset].reset_mode == 2 ||
+      is_empty(update_u->zone_to_reset))
+  {
+    reset_zone(update_u->zone_to_reset, 0);
+
+    event_free((event_t*) update_u);
+  }
+  else
+    event_queue_pulse((event_t*) update_u,
+		      next_pulse(30),
+		      (event_func) zone_update_proc,
+		      NULL);
+  return 0;
 }
 
 /* execute the reset command table of a given zone */
@@ -1199,9 +1199,9 @@ room_data::~room_data(void)
     mob_death *md;
     
     if(tele_event)
-	delete tele_event;
+	event_cancel(tele_event, 1);
     if(river_event)
-	delete river_event;
+	event_cancel(river_event, 1);
     
     if(name)
 	FREE(name);

@@ -33,7 +33,7 @@ void string_block::empty(void)
     if(data)
 	FREE(data);
 
-    size = 1024;
+    size = 50;
     CREATE(data, char, size);
     *data = '\0';
     cur = 0;
@@ -48,8 +48,8 @@ void string_block::append(const char *str)
 
     if (len > size)
     {
-	if (len > (size += 1024))
-	    size = (len + 1023) & 1023;
+	if (len > (size*=2))
+	    size = len;
 	RECREATE(data, char, size);
     }
 

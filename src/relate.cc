@@ -43,157 +43,22 @@ hash_header		mob_hash;
 static CHARACTER	next_mob = 1;
 array_t			character_list;		/* global l-list of chars */
 
-class mob_sound_proc : public mobile_event
+
+
+
+typedef struct 
 {
-public:
-    mob_sound_proc(char_data* mob)
-	: mobile_event(mob, "sound")
-    {
-	mob->timers[SOUND_TIMER] = this;
-    }
-    ~mob_sound_proc(void)
-    {
-	struct char_data* ch = mob();
-	if(ch)
-	    ch->timers[SOUND_TIMER] = 0;
-    }
+    event_t		event;
+    struct char_data*	mob;
+} mob_event_t;
 
-    void process(int)
-    {
-	char buffer[256];
-	struct char_data* ch = mob();
-    
-	if(!number(0, 5))
-	{
-	    if (ch->default_pos > POSITION_SLEEPING)
-	    {
-		if (GET_POS(ch) > POSITION_SLEEPING)
-		{
-		    /*
-		     *  Make the sound;
-		     */
-		    MakeNoise(ch->in_room,
-			      ss_data(ch->sounds),
-			      ss_data(ch->distant_snds));
-		}
-		else if (GET_POS(ch) == POSITION_SLEEPING)
-		{
-		    /*
-		     * snore 
-		     */	 
-		    sprintf(buffer, "%s snores loudly.\n\r", GET_NAME(ch));
-		    MakeNoise(ch->in_room, buffer, 
-			      "You hear a loud snore nearby.\n\r");
-		}
-	    }
-	    else if (GET_POS(ch) == ch->default_pos)
-	    {
-		/*
-		 * Make the sound
-		 */       
-		MakeNoise(ch->in_room,
-			  ss_data(ch->sounds),
-			  ss_data(ch->distant_snds));
-	    }
-	}
 
-	queue(next_pulse(PULSE_SOUND), TRUE);
-    }
-};
 
-class mobact : public mobile_event
-{
-public:
-    mobact(char_data* mob) :
-	mobile_event(mob, "mobact")
-    {
-	mob->timers[ACTIVITY_TIMER] = this;
-    }
-    ~mobact(void)
-    {
-	char_data*	ch = mob();
-	if(ch)
-	    ch->timers[ACTIVITY_TIMER] = 0;
-    }
+int obj_sound_timer(object_event* event, int);
+int mob_sound_proc(mob_event_t* event, long);
+int mob_proc(mob_event_t* event, long when);
 
-    void process(int when)
-    {
-	struct char_data*	m = mob();
-	char		died[256];
-    
-	strcpy(died, GET_NAME(m));
-    
-	BEGIN_ACTOR(m)
-	    {
-		mobile_activity(m);
-	    }
-	ACTOR_FAILED
-	    {
-		ring_log(0, "%s: died in mobact\n", died);
-		m = NULL;
-	    }
-	END_ACTOR;
 
-	if(m)
-	    queue_mobile_activity(m);
-	else
-	    delete this;
-    }
-};
-
-class obj_sound_event : public object_event
-{
-public:
-    obj_sound_event(obj_data* obj)
-	: object_event(obj, "obj_sound")
-    {
-	obj->sound_timer = this;
-    }
-    ~obj_sound_event(void)
-    {
-	obj_data*	o = obj();
-	if(o)
-	    o->sound_timer = 0;
-    }
-
-    void process(int)
-    {
-	struct obj_data* j = obj();
-	int room;
-    
-	if(!j)
-	{
-	    delete this;
-	    return;
-	}
-
-	if(!number(0,5))
-	{
-	    if (j->carried_by)
-		room = j->carried_by->in_room;
-	    else if (j->equipped_by)
-		room = j->equipped_by->in_room;
-	    else if (j->in_room != NOWHERE)
-		room = j->in_room;
-	    else
-		room = room_of_object(j);
-	    /*
-	     *  broadcast to room
-	     */
-	  
-	    if (OBJ_ACTION(j))
-		MakeNoise(room, OBJ_ACTION(j), OBJ_ACTION(j));
-	}
-
-	requeue();
-    }
-
-    void requeue(void)
-    {
-	struct obj_data* j = obj();
-	queue(next_pulse(j->value[0]), TRUE);
-    }
-};
 
 void obj_to_world(struct obj_data* obj)
 {
@@ -213,10 +78,37 @@ void obj_to_world(struct obj_data* obj)
     hash_enter(&obj_hash, obj->myIdent, obj);
 	
     if((ITEM_TYPE(obj) == ITEM_AUDIO) && obj->value[0])
-	(new obj_sound_event(obj))->requeue();
+    {
+	object_event*	event;
+	int			when = next_pulse(number(1, obj->value[0]));
+	    
+	CREATE(event, object_event, 1);
+	event->object = obj;
+
+	sprintf(buf, "object sound %s", OBJ_NAME(obj));
+	obj->sound_timer = event_queue_pulse((event_t*) event,
+					     when,
+					     (event_func) obj_sound_timer,
+					     buf);
+    }
 
     if(ITEM_TYPE(obj) == ITEM_CONTAINER && obj->value[0] == 1)
-	(new corpse_timer(obj))->requeue();
+    {
+	object_event*	event;
+	extern int corpse_timer(object_event* event, long now);
+	    
+	CREATE(event, object_event, 1);
+	event->object = obj;
+
+	if(strncmp(ss_data(obj->name), "corpse ", 7))
+	    sprintf(buf, "head %s", OBJ_NAME(obj));
+	else
+	    sprintf(buf, "corpse %s", OBJ_NAME(obj));
+	obj->corpse_timer = event_queue_pulse((event_t*) event,
+					      next_pulse(PULSE_PER_MUD_HOUR),
+					      (event_func) corpse_timer,
+					      buf);
+    }
 	   
     if(obj->item_number > 0)
     {
@@ -236,10 +128,12 @@ void obj_from_world(struct obj_data* obj)
     hash_remove(&obj_hash, obj->myIdent);
     
     if(obj->corpse_timer)
-	delete obj->corpse_timer;
+	event_cancel(obj->corpse_timer, 1);
+    obj->corpse_timer = 0;
     
     if(obj->sound_timer)
-	delete obj->sound_timer;
+	event_cancel(obj->sound_timer, 1);
+    obj->sound_timer = 0;
     
     if(count_objects && (obj->item_number > 0))
 	obj_index[obj->item_number].number--;
@@ -331,6 +225,12 @@ void purge_objects(void)
     }
     END_AITER(iter);
 
+    for(i = 0 ; i <= top_of_objt ; ++i)
+    {
+	if(obj_index[i].proto)
+	    delete obj_index[i].proto;
+    }
+    
     kill_index(obj_index, top_of_objt);
 
     array_kill(&object_list);
@@ -354,6 +254,76 @@ struct obj_data *get_obj_num(int nr)
 struct obj_data*	FindObject(OBJECT id)
 {
     return id ? (struct obj_data*) hash_find(&obj_hash, id) : 0;
+}
+
+int mob_sound_proc(mob_event_t* event, long)
+{
+    char buffer[256];
+    struct char_data* ch = event->mob;
+    
+    if(!number(0, 5))
+    {
+	if (ch->default_pos > POSITION_SLEEPING)
+	{
+	    if (GET_POS(ch) > POSITION_SLEEPING)
+	    {
+		/*
+		 *  Make the sound;
+		 */
+		MakeNoise(ch->in_room,
+			  ss_data(ch->sounds),
+			  ss_data(ch->distant_snds));
+	    }
+	    else if (GET_POS(ch) == POSITION_SLEEPING)
+	    {
+		/*
+		 * snore 
+		 */	 
+		sprintf(buffer, "%s snores loudly.\n\r", GET_NAME(ch));
+		MakeNoise(ch->in_room, buffer, "You hear a loud snore nearby.\n\r");
+	    }
+	}
+	else if (GET_POS(ch) == ch->default_pos)
+	{
+	    /*
+	     * Make the sound
+	     */       
+	    MakeNoise(ch->in_room,
+		      ss_data(ch->sounds),
+		      ss_data(ch->distant_snds));
+	}
+    }
+
+    event_queue_pulse((event_t*) event,
+		      next_pulse(PULSE_SOUND),
+		      (event_func) mob_sound_proc,
+		      NULL);
+
+    return 1;
+}
+
+int mob_proc(mob_event_t* event, long)
+{
+    struct char_data*	mob = event->mob;
+    char		died[256];
+    
+    strcpy(died, GET_NAME(mob));
+    
+    BEGIN_ACTOR(mob)
+    {
+	mobile_activity(mob);
+    }
+    ACTOR_FAILED
+    {
+	ring_log(0, "%s: died in mobact\n", died);
+	mob = NULL;
+    }
+    END_ACTOR;
+
+    if(mob)
+	queue_mobile_activity(mob);
+
+    return 1;
 }
 
 #define MOBILE_TIME	(PULSE_MOBILE * TICK_WRAP_COUNT)
@@ -418,6 +388,37 @@ int next_mobile_activity(struct char_data* mob)
 
 
 
+int obj_sound_timer(object_event* event, int)
+{
+    struct obj_data* j = event->object;
+    int room;
+    
+    if(!number(0,5))
+    {
+	if (j->carried_by)
+	    room = j->carried_by->in_room;
+	else if (j->equipped_by)
+	    room = j->equipped_by->in_room;
+	else if (j->in_room != NOWHERE)
+	    room = j->in_room;
+	else
+	    room = room_of_object(j);
+	/*
+	 *  broadcast to room
+	 */
+	  
+	if (OBJ_ACTION(j))
+	    MakeNoise(room, OBJ_ACTION(j), OBJ_ACTION(j));
+    }
+
+    event_queue_pulse((event_t*) event,
+		      next_pulse(j->value[0]),
+		      (event_func) obj_sound_timer,
+		      NULL);
+    
+    return 1;
+}
+
 void queue_mobile_activity(struct char_data* mob)
 {
     long       	when;
@@ -441,19 +442,38 @@ void queue_mobile_activity(struct char_data* mob)
     
     if(!mob->timers[ACTIVITY_TIMER])
     {
-	new mobact(mob);
+	mob_event_t*	event;
+
+	CREATE(event, mob_event_t, 1);
+	event->mob = mob;
+	mob->timers[ACTIVITY_TIMER] = (event_t*) event;
+
+	sprintf(buf, "mobact %s", GET_NAME(mob));
+	mesg = buf;
+
 	when = number(1, when + 1);
+	
+	ring_log(0, "create mobact(%lx) for %s\n",
+		 mob->timers[ACTIVITY_TIMER], GET_NAME(mob));
     }	    
 
     /* if we're not queued, go ahead and queue it */
-    if(!mob->timers[ACTIVITY_TIMER]->queued())
-	mob->timers[ACTIVITY_TIMER]->queue(next_pulse(when), TRUE);
+    if(!mob->timers[ACTIVITY_TIMER]->list.list)
+    {
+	ring_log(0, "queue mobact(%lx) for %s\n",
+		 mob->timers[ACTIVITY_TIMER], GET_NAME(mob));
+	event_queue_pulse(mob->timers[ACTIVITY_TIMER], next_pulse(when),
+			  (event_func) mob_proc, mesg);
+    }
 }
 
 void cancel_mobile_activity(struct char_data* mobile)
 {
     if(mobile->timers[ACTIVITY_TIMER])
-	delete mobile->timers[ACTIVITY_TIMER];
+    {
+	ring_log(0, "cancel mobact(%lx) for %s\n",
+		 mobile->timers[ACTIVITY_TIMER], GET_NAME(mobile));
+	event_cancel(mobile->timers[ACTIVITY_TIMER], 1);
+	mobile->timers[ACTIVITY_TIMER] = 0;
+    }
 }
-
-

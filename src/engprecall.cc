@@ -181,7 +181,7 @@ void pre_invisibility (struct char_data *ch, struct char_data *vict)
 {
    act("$n fades out of existance with the word 'invisibility'.",
       TRUE, ch, 0, 0, TO_ROOM);
-   cast_invisibility(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, ch, 0);
+   SET_BIT(ch->affected_by, AFF_INVISIBLE); /* perm invis */
 }
 
 void pre_poison (struct char_data *ch, struct char_data *vict)
@@ -325,7 +325,7 @@ void pre_fireshield (struct char_data *ch, struct char_data *vict)
 {
    act("$n throws up a wall of flame, and is now protected by a 'fireshield'.",
       TRUE, ch, 0, 0, TO_ROOM);
-   cast_fireshield(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, ch, 0);
+   SET_BIT(ch->affected_by, AFF_FIRESHIELD);  /* perm fireshield */
 }
 
 void pre_cure_serious (struct char_data *ch, struct char_data *vict)
@@ -492,9 +492,6 @@ void pre_geyser (struct char_data* ch, struct char_data* vict)
 
 void pre_vanish (struct char_data *ch, struct char_data *vict)
 {
-#if 1
-    do_invisibility(ch, "", 0);
-#else
    if (ch->skills[SKILL_INVIS].learned<number(1,101))
       ch->mana-=5;
    else {
@@ -503,7 +500,6 @@ void pre_vanish (struct char_data *ch, struct char_data *vict)
       SET_BIT(ch->affected_by, AFF_INVISIBLE); /* perm invis */
    }
    WAIT_STATE(ch,PULSE_VIOLENCE*2);
-#endif
 }
 
 void pre_illusionary_shroud(struct char_data *ch, struct char_data *vict)
@@ -534,23 +530,18 @@ void pre_phantasmal (struct char_data *ch, struct char_data *vict)
 
 void pre_spell_shield (struct char_data *ch, struct char_data *vict)
 {
-#if 1
-    do_spell_shield(ch, "", 0);
-#else
    if (ch->skills[SKILL_SPELL_SHIELD].learned < dice (1,101))
       ch->mana -= 15;
    else {
       act ("$n is surounded by a magical globe which is tranparent.",TRUE,ch,0,0,TO_ROOM);
       ch->mana -= 30;
  
-    MakeAffect(ch, ch, 
-	       SPELL_TYPE_SPELL, SKILL_SPELL_SHIELD, 0, 5,
-	       APPLY_IMMUNE, (IMM_FIRE | IMM_ELEC | IMM_DRAIN | IMM_SLEEP |
-			      IMM_HOLD | IMM_COLD | IMM_ACID | IMM_ENERGY), 0
-	       APPLY_LAST);
+    MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_SPELL_SHIELD,
+      IMM_FIRE | IMM_ELEC | IMM_DRAIN | IMM_SLEEP | IMM_HOLD | IMM_COLD | IMM_ACID | IMM_ENERGY, 
+      APPLY_IMMUNE, 0,
+      0, 5, FALSE, FALSE, FALSE, NULL, NULL);
    }
    WAIT_STATE(ch,PULSE_VIOLENCE*2);
-#endif
 }
 
 void pre_psionic_blast (struct char_data *ch, struct char_data *vict)

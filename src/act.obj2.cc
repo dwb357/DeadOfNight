@@ -184,8 +184,9 @@ void do_drink(struct char_data *ch, char *argument, int cmd)
 	      TRUE,ch,0,0,TO_ROOM);
 
 	  MakeAffect(NULL, ch, SPELL_TYPE_POTION,
-		     SPELL_POISON, amount * 3, 0,
-		     APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
+		     SPELL_POISON, 0, APPLY_NONE, AFF_POISON,
+		     amount * 3, 0, FALSE, FALSE, FALSE,
+		     NULL, NULL);
 	}
       
       /* empty the container, and no longer poison. */
@@ -272,8 +273,10 @@ void do_eat(struct char_data *ch, char *argument, int cmd)
 	    FALSE,ch,0,0,TO_ROOM);
 
 	MakeAffect(NULL, ch, SPELL_TYPE_POTION,
-		   SPELL_POISON, temp->value[0] * 2, 0,
-		   APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
+		   SPELL_POISON, 0, APPLY_NONE, AFF_POISON,
+		   temp->value[0] * 2, 0,
+		   FALSE, FALSE, FALSE,
+		   NULL, NULL);
     }
 
     extract_obj(temp);
@@ -453,8 +456,10 @@ void do_sip(struct char_data *ch, char *argument, int cmd)
       act("But it also had a strange taste!",FALSE,ch,0,0,TO_CHAR);
       
       MakeAffect(NULL, ch, SPELL_TYPE_POTION,
-		 SPELL_POISON, 3, 0,
-		 APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
+		 SPELL_POISON, 0, APPLY_NONE, AFF_POISON,
+		 3, 0,
+		 TRUE, FALSE, FALSE,
+		 NULL, NULL);
     }
   
   if(!IS_SET(temp->value[3],DRINK_PERM))
@@ -511,8 +516,10 @@ void do_taste(struct char_data *ch, char *argument, int cmd)
 	act("Ooups, it did not taste good at all!",FALSE,ch,0,0,TO_CHAR);
       
 	MakeAffect(NULL, ch, SPELL_TYPE_POTION,
-		   SPELL_POISON, 2, 0,
-		   APPLY_NONE, 0, AFF_POISON, APPLY_LAST);
+		   SPELL_POISON, 0, APPLY_NONE, AFF_POISON,
+		   2, 0,
+		   TRUE, FALSE, FALSE,
+		   NULL, NULL);
     }
   
     temp->value[0]--;

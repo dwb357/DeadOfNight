@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1997/04/27 20:58:53 $						  *
-*  $Revision: 1.75 $							  *
+*  $Date: 1997/06/25 05:53:21 $						  *
+*  $Revision: 1.75.2.1 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -88,95 +88,85 @@ int SecurityCheck(char *arg, char *site)
       return(0);
 } 
 
-int DoesNotice (struct char_data *targ)
-{
-        
-    if ((GET_INT(targ) + GET_WIS(targ) + GET_MAX_LEVEL(targ)/10) > 25)
-      return(TRUE);
-    else
-      return(FALSE);
-}
-
 void ShifterTargetReaction (struct char_data *ch, struct char_data *targ)
 {
     bool shifted;
      
-    if (targ == NULL || ch == NULL) {
-      log("ShifterTargetReaction function passed a NULL pointer.");
-      return;
+    if (targ == NULL || ch == NULL) 
+    {
+	log("ShifterTargetReaction function passed a NULL pointer.");
+	return;
     }
 
-    if (!IsHumanoid(targ))
-      return;
-
-    /* Let's see if they even notice what the hell is going on */
-    if (!DoesNotice(targ))
-      return;
-
     if (IS_SET(ch->mob_act, ACT_SHIFTER))
-      shifted = TRUE;
+	shifted = TRUE;
     else
-      shifted = FALSE;
+	shifted = FALSE;
 
     /* Different reactions if the shift has happened or not, lets do it
        all in here rather then in do_shift  */
      
-       act("$N peers at you queerly for a moment...", TRUE,ch,0,targ,TO_CHAR);
-       act("$N peers at $n queerly for a moment...",TRUE,ch,0,targ,TO_ROOM);
+    act("$N peers at you queerly for a moment...", 
+	TRUE,ch,0,targ,TO_CHAR);
+    act("$N peers at $n queerly for a moment...",
+	TRUE,ch,0,targ,TO_ROOM);
        
     /* The super brilliant or wise know EXACTLY what is going on */
-    
-       if ((GET_INT(targ) > 22) || (GET_WIS(targ) > 22)) {
-         act("$N's eyes narrow in hatred and suddenly screams 'You bastard! You will pay for that!",TRUE,ch,0,targ,TO_CHAR);
-         act("$N's eyes narrow in hatred and suddenly screams '$n you bastard! You will pay for that!",TRUE,ch,0,targ,TO_ROOM);
-         set_fighting(targ, ch);
-         AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
-         do_shout(targ, "You vile, lycanthropic freaks must be purged from the earth!", 0);   
-         AddHated(targ, ch);
-         return;
-       }
-
-    /* Lets give the targets some intelligence based reactions. */
-       
-       if (shifted) {
-         if (GET_INT(targ) < 7) {
-           act("$N's eyes suddenly widen in terror, and they panic for their lives!",TRUE,ch,0,targ,TO_CHAR);
-           act("$N's eyes suddenly widen in terror, and they panic for their lives!",TRUE,ch,0,targ,TO_ROOM);
-           do_flee(targ,"",-1);
-           AddFeared(targ, ch);
-           return;
-	 } else if (GET_INT(targ) < 17) {
-           do_action(targ,"",115);
-           act("$N's eyes open in shock, and their jaw drops to the floor!",TRUE,ch,0,targ,TO_NOTVICT);
-           return;
-         } else if (GET_INT(targ) <= 22) {
-           do_action(targ,"",272);
-           act("$N roars in rage and attacks $n!",TRUE,ch,0,targ,TO_ROOM);
-           act("$N roars in rage at your act and attacks you!",TRUE,ch,0,targ,TO_CHAR);
-	   StartFight(ch, targ, 0);
-           return;
-         }
-       } else if (!shifted) {
-         if (GET_INT(targ) < 7) {
-           do_action(targ,"",288);
-           act("$N says 'Why for you touch me?'",TRUE,ch,0,targ,TO_NOTVICT);
-           return;
-         } else if (GET_INT(targ) < 17) {
-           act("$N says 'Hey chief, hands off!', and slaps $n!",TRUE,ch,0,targ,TO_NOTVICT);
-	   use_hp(ch, number(1, 3));
-           return;    
-         } else if (GET_INT(targ) <=22) {
-           if (number(1,4) == 1) {
-           act("$N says 'You jackass! What the hell are you trying to do?'",TRUE,ch,0,targ,TO_NOTVICT);
-	   StartFight(ch, targ, 0);
-           AddHated(targ, ch);
-           return;
-         } 
-           act("$N says '$n, get your hands off me or you are a dead man.'",TRUE,ch,0,targ,TO_NOTVICT);
-           return;
-	 }
-       }
-
+    if ((GET_INT(targ) > 18) || (GET_WIS(targ) > 18)) 
+    {
+	do_shout(targ, 
+		 "You vile lycanthropic freaks must be purged from the earth!",
+		 0);
+	StartFight(ch, targ, 0);
+	AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
+	AddHated(targ, ch);
+    }
+    else if (shifted) 
+    {
+	if (GET_INT(targ) < 7) 
+	{
+	    act("$N's eyes suddenly widen in terror, and they panic for their lives!",TRUE,ch,0,targ,TO_CHAR);
+	    act("$N's eyes suddenly widen in terror, and they panic for their lives!",TRUE,ch,0,targ,TO_ROOM);
+	    do_flee(targ,"",-1);
+	    AddFeared(targ, ch);
+	}
+	else if (GET_INT(targ) < 13)
+	{
+	    do_action(targ,"",115);
+	    act("$N's eyes open in shock, and their jaw drops to the floor!",TRUE,ch,0,targ,TO_NOTVICT);
+	}
+	else
+	{
+	    do_action(targ,"",272);
+	    act("$N roars in rage and attacks $n!",TRUE,ch,0,targ,TO_ROOM);
+	    act("$N roars in rage at your act and attacks you!",TRUE,ch,0,targ,TO_CHAR);
+	    StartFight(ch, targ, 0);
+	}
+    }
+    else
+    {
+	if (GET_INT(targ) < 7) 
+	{
+	    do_action(targ,"",288);
+	    act("$N says 'Why for you touch me?'",TRUE,ch,0,targ,TO_NOTVICT);
+	}
+	else if (GET_INT(targ) < 13) 
+	{
+	    act("$N says 'Hey chief, hands off!', and slaps $n!",TRUE,ch,0,targ,TO_NOTVICT);
+	    use_hp(ch, number(1, 3));
+	}
+	else
+	{
+	    if (number(1,2) == 1) 
+	    {
+		act("$N says 'You jackass! What the hell are you trying to do?'",TRUE,ch,0,targ,TO_NOTVICT);
+		StartFight(ch, targ, 0);
+		AddHated(targ, ch);
+	    } 
+	    else
+		act("$N says '$n, get your hands off me or you are a dead man.'",TRUE,ch,0,targ,TO_NOTVICT);
+	}
+    }
 }
 
 void CountInvBits(struct char_data *ch, int flag, int fail, int *count)
@@ -2137,6 +2127,11 @@ void launch_hunter(int level)
 	{ 30,		MOB_FIRST_HUNTER + 2 },
 	{ 40,		MOB_FIRST_HUNTER + 3 },
 	{ 50,		MOB_FIRST_HUNTER + 4 },
+	{ 60,		MOB_FIRST_HUNTER + 5 },
+	{ 70,		MOB_FIRST_HUNTER + 6 },
+	{ 80,		MOB_FIRST_HUNTER + 7 },
+	{ 90,		MOB_FIRST_HUNTER + 8 },
+	{ 100,		MOB_FIRST_HUNTER + 9 },
 	{ 0,		0 }
     };
     struct hunter_info* hunter;
@@ -2323,11 +2318,13 @@ void WAIT_STATE(struct char_data* ch, int cycle)
 	    ch->desc->wait = next;
 	    
 	// if queued already, unqueue it
-	if(ch->timers[COMBAT_TIMER]->queued())
-	    ch->timers[COMBAT_TIMER]->cancel();
+	if(ch->timers[COMBAT_TIMER]->list.list)
+	    event_cancel(ch->timers[COMBAT_TIMER], 0);
 	
 	// requeue it at an appropriate time
-	ch->timers[COMBAT_TIMER]->queue(next_pulse(next));
+	event_queue_pulse(ch->timers[COMBAT_TIMER], 
+			  next_pulse(next),
+			  ch->timers[COMBAT_TIMER]->proc, NULL);
     }
 }
 

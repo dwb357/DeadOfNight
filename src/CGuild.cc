@@ -45,7 +45,7 @@ CGuild* CGuild::FindGuild(const char* name)
     return guild;
 }
 
-void CGuild::Init(void)
+void CGuild::InitGuilds(void)
 {
     fstream		stream("guilds", ios::in);
     CTaggedFile		file(&stream, CTaggedFactory::gFactory);
@@ -61,11 +61,6 @@ void CGuild::Init(void)
     }
 }
 
-void CGuild::Kill(void)
-{
-    while(gGuildList)
-	delete gGuildList;
-}
 
 
 
@@ -84,13 +79,6 @@ CGuild::CGuild(CTaggedFile*)
     
 CGuild::~CGuild(void)
 {
-    for(CGuild** ptr = &gGuildList ; *ptr ; ptr = &(*ptr)->next)
-	if(*ptr == this)
-	{
-	    *ptr = next;
-	    break;
-	}
-
     ss_free(name);
     ss_free(master);
 }
@@ -113,16 +101,8 @@ int CGuild::SetField(const string& iName, CTaggedFile* iFile)
     else if(iName == "enlist")	enlist = iFile->ReadNumber();
     else if(iName == "eject")	eject = iFile->ReadNumber();
     else if(iName == "entry")	entry = iFile->ReadNumber();
-    else if(iName == "name")
-    {
-	ss_free(name);
-	name = ss_make(iFile->ReadString().c_str());
-    }
-    else if(iName == "master")	
-    {
-	ss_free(master);
-	master = ss_make(iFile->ReadString().c_str());
-    }
+    else if(iName == "name")	name = ss_make(iFile->ReadString().c_str());
+    else if(iName == "master")	master = ss_make(iFile->ReadString().c_str());
     else if(iName == "max")	maxlevel = iFile->ReadNumber();
     else			return 0;
     return 1;

@@ -26,69 +26,63 @@
 #include "db.h"
 #include "find.h"
 
-class prayer_event : public affected_type
+int prayer_event(struct affected_type* aff, int now)
 {
-public:
-    prayer_event(char_data* ch)
-	: affected_type(ch, ch, SPELL_TYPE_SPELL, SKILL_PRAYER, 0, 0,
-			APPLY_NONE, 0, AFF_MEDITATE, APPLY_LAST)
-    {
-    }
+    struct char_data *ch;
+    int flag = 0;
 
-    void process(int)
-    {
-	int flag = 0;
-	char_data* ch = holder();
+    ch = aff->holder;
+    if (ch->fighting || GET_POS(ch)!=POSITION_RESTING ||
+	!IS_AFFECTED(ch, AFF_MEDITATE))
+	flag = 1;
 
-	if(ch->fighting || GET_POS(ch)!=POSITION_RESTING ||
-	   !IS_AFFECTED(ch, AFF_MEDITATE))
-	    flag = 1;
+    affect_remove(aff->holder, aff);
 
-	delete this;
+    if (flag)
+	return 0;
 
-	if(!flag)
-	    send_to_char("Your god is pleased and rewards your devotion.\n\r", 
-			 ch);
-    }
-};
+    send_to_char("Your god is pleased and rewards your devotion.\n\r", ch);
+
+    return 0;
+}
 
 void do_prayer (struct char_data *ch, char *argument, int command)
 {
-    struct affected_type *aff;
+  struct affected_type *aff;
 
-    if (!can_do(ch, SKILL_PRAYER, FALSE))
-	return;
+  if (!can_do(ch, SKILL_PRAYER, FALSE))
+    return;
 
-    if (HasClass(ch, CLASS_PALADIN) && GET_ALIGNMENT(ch) < 350)
-    {
-	send_to_char("Your god will not reward such wicked behaviour.\n\r", 
-		     ch);
-	return;
-    }
+  if (HasClass(ch, CLASS_PALADIN) && GET_ALIGNMENT(ch) < 350)
+  {
+    send_to_char("Your god will not reward such wicked behaviour.\n\r", ch);
+    return;
+  }
 
-    if(IS_SET(ch->affected_by, AFF_MEDITATE))
-    {
-	send_to_char("You are already deep in prayer.\n\r", ch);
-	return;
-    }
+  if(IS_SET(ch->affected_by, AFF_MEDITATE))
+  {
+    send_to_char("You are already deep in prayer.\n\r", ch);
+    return;
+  }
 
-    if ( ch->skills[SKILL_PRAYER].learned < dice (1,101) ) {
-	send_to_char("You attempt to pray to your deity, but lose focus.\n\r",
-		     ch);
-	if(IS_PC(ch))
-	    LearnFromMistake(ch, SKILL_PRAYER, 0);
-    }
-    else
-    {
-	ch->position = POSITION_RESTING; /* is meditating */
-	send_to_char("You kneel, lowering your head, and begin praying to your deity.\n\r",ch);
-	act ("$n kneels, lowering $s head, and begins praying to $s deity.",TRUE,ch,0,0,TO_ROOM);
+  if ( ch->skills[SKILL_PRAYER].learned < dice (1,101) ) {
+    send_to_char ("You attempt to pray to your deity, but lose focus.\n\r",ch);
+    if(IS_PC(ch))
+    LearnFromMistake(ch, SKILL_PRAYER, 0);
+  }
+  else
+  {
+    ch->position=POSITION_RESTING; /* is meditating */
+    send_to_char ("You kneel, lowering your head, and begin praying to your deity.\n\r",ch);
+    act ("$n kneels, lowering $s head, and begins praying to $s deity.",TRUE,ch,0,0,TO_ROOM);
 
-	prayer_event* ev = new prayer_event(ch);
-	ev->requeue();
-    }
+    aff = MakeAffect(ch, ch, SPELL_TYPE_SPELL,
+		     SKILL_PRAYER, APPLY_NONE, 0, AFF_MEDITATE,
+		     0, 0, FALSE, FALSE, FALSE,
+		     NULL, (event_func) prayer_event);
+  }
 
-    WAIT_STATE(ch,PULSE_VIOLENCE*2);
+  WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
 
 static craft_stage consecrate_stages[] =
@@ -131,6 +125,64 @@ static craft_stage consecrate_stages[] =
 	}
 };
 
+void consecrate(craft_event* event, int success)
+{
+    struct char_data*	ch = FindChar(event->player);
+    
+    if(!ch)
+	return;
+    
+    if(success)
+    {
+	struct room_data*	rp = real_roomp(ch->in_room);
+	
+	if(!rp)
+	    return;
+	
+	SET_BIT(rp->room_flags, SACRED);
+    }
+    else
+	LearnFromMistake(ch, SKILL_CONSECRATE, 1);
+}
+
+void do_consecrate(char_data* ch, char* args, int cmd)
+{
+    struct room_data*	rp = real_roomp(ch->in_room);
+    
+    if(!rp)
+    {
+	send_to_char("Where are you anyway?\n\r", ch);
+	print_log("Consecrate used by %s in unknown room %d\n",
+		  GET_NAME(ch), ch->in_room);
+    }
+    else if(IS_SET(rp->room_flags, SACRED))
+    {
+	send_to_char("This is already holy ground.\n\r", ch);
+    }
+    else
+	start_craft(NULL, ch, consecrate_stages, consecrate, NULL);
+}
+
+void desecrate(craft_event* event, int success)
+{
+    struct char_data*	ch = FindChar(event->player);
+    
+    if(!ch)
+	return;
+    
+    if(success)
+    {
+	struct room_data*	rp = real_roomp(ch->in_room);
+	
+	if(!rp)
+	    return;
+	
+	REMOVE_BIT(rp->room_flags, SACRED);
+    }
+    else
+	LearnFromMistake(ch, SKILL_CONSECRATE, 1);
+}
+
 static craft_stage desecrate_stages[] = 
 {
     {
@@ -161,63 +213,7 @@ static craft_stage desecrate_stages[] =
 	}
 };
 
-class consecrate : public craft_event
-{
-public:
-    consecrate(char_data* ch, bool reverse)
-	: craft_event(ch, reverse ? desecrate_stages : consecrate_stages)
-    {
-	m_reverse = reverse;
-    }
-
-    void complete(bool success)
-    {
-	struct char_data*	ch = player();
-    
-	if(!ch)
-	    return;
-    
-	if(success)
-	{
-	    struct room_data*	rp = real_roomp(ch->in_room);
 	
-	    if(!rp)
-		return;
-	
-	    if(m_reverse)
-		REMOVE_BIT(rp->room_flags, SACRED);
-	    else
-		SET_BIT(rp->room_flags, SACRED);
-	}
-	else
-	    LearnFromMistake(ch, SKILL_CONSECRATE, 1);
-    }
-
-private:
-    bool m_reverse;
-};
-
-void do_consecrate(char_data* ch, char* args, int cmd)
-{
-    struct room_data*	rp = real_roomp(ch->in_room);
-    
-    if(!rp)
-    {
-	send_to_char("Where are you anyway?\n\r", ch);
-	print_log("Consecrate used by %s in unknown room %d\n",
-		  GET_NAME(ch), ch->in_room);
-    }
-    else if(IS_SET(rp->room_flags, SACRED))
-    {
-	send_to_char("This is already holy ground.\n\r", ch);
-    }
-    else
-    {
-	consecrate*	e = new consecrate(ch, false);
-	e->process(0);
-    }
-}
-
 void do_desecrate(char_data* ch, char* args, int cmd)
 {
     struct room_data*	rp = real_roomp(ch->in_room);
@@ -233,10 +229,7 @@ void do_desecrate(char_data* ch, char* args, int cmd)
 	send_to_char("This is not holy ground.\n\r", ch);
     }
     else
-    {
-	consecrate*	e = new consecrate(ch, true);
-	e->process(0);
-    }
+	start_craft(NULL, ch, desecrate_stages, desecrate, NULL);
 }
 
 
@@ -260,39 +253,26 @@ static craft_stage last_rite_stages[] =
 	}
 };
 
-class last_rite : public craft_event
-{
-public:
-    last_rite(char_data* ch, obj_data* corpse)
-	: craft_event(ch, last_rite_stages)
-    {
-	m_corpse = corpse->myIdent;
-    }
-    
-    void complete(bool success)
-    {
-	struct char_data*	ch = player();
-    
-	if(!ch)
-	    return;
-    
-	if(success)
-	{
-	    struct obj_data*	obj = FindObject(m_corpse);
-	
-	    if(obj)
-	    {
-		obj->char_vnum = 0;	// prevent spirit counting
-		extract_obj(obj);
-	    }
-	}
-	else
-	    LearnFromMistake(ch, SKILL_LAST_RITE, 1);
-    }
 
-private:
-    OBJECT	m_corpse;
-};
+void last_rite(craft_event* event, int success)
+{
+    struct char_data*	ch = FindChar(event->player);
+    
+    if(!ch)
+	return;
+    
+    if(success)
+    {
+	struct obj_data*	obj = FindObject((OBJECT) event->extra);
+	
+	obj->char_vnum = 0;	// prevent spirit counting
+	
+	if(obj)
+	    extract_obj(obj);
+    }
+    else
+	LearnFromMistake(ch, SKILL_LAST_RITE, 1);
+}
 
 void do_last_rite(char_data* ch, char* args, int cmd)
 {
@@ -312,8 +292,6 @@ void do_last_rite(char_data* ch, char* args, int cmd)
 	    strncmp(ss_data(corpse->name), "corpse ", 7))
 	send_to_char("You can only give last rites to corpses.\n", ch);
     else
-    {
-	last_rite* evt = new last_rite(ch, corpse);
-	evt->process(0);
-    }
+	start_craft(NULL, ch, last_rite_stages, 
+		    last_rite, (void*) corpse->myIdent);
 }

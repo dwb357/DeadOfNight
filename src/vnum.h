@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/03/26 22:13:01 $
-*  $Revision: 1.19 $
+*  $Date: 1997/06/25 05:53:21 $
+*  $Revision: 1.20.2.1 $
 */
 
 #ifndef VNUM_H
@@ -138,7 +138,8 @@
 #define	MOB_FIRST_POLY		404
 #define	MOB_FIRST_MONSUM	416
 #define	MOB_FIRST_ANSUM		424
-#define	MOB_FIRST_HUNTER 12010
+#define	MOB_FIRST_HUNTER	446
+#define HUNTER_COUNT		10
 
 #define FIRE_ELEMENTAL  	400
 #define WATER_ELEMENTAL 	401

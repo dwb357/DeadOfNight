@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/06/09 23:27:07 $
-*  $Revision: 1.45 $
+*  $Date: 1997/06/24 00:48:04 $
+*  $Revision: 1.41.2.2 $
  */
 
 #include "config.h"
@@ -67,6 +67,7 @@ int mob_tick_count=0;
 /* forward declarations */
 struct char_data* read_mobile(int nr);
 struct char_data* parse_mobile(FILE* fp, int nr);
+struct char_data* clone_mobile(struct char_data* mob);
 struct char_data* create_mobile(void);
 void clone_opinion(Opinion* op);
 
@@ -482,9 +483,7 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 	 *   read in the sound string for a mobile
 	 */
 	if (letter == 'L') {
-	    ss_free(mob->sounds);
 	    mob->sounds = ss_fread(mob_f);
-	    ss_free(mob->distant_snds);
 	    mob->distant_snds = ss_fread(mob_f);
 	} else {
 	    mob->sounds = 0;
@@ -521,7 +520,7 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
     
 	GETN(cnt);
 	GETN(size);
-	mob->max_hit = dice(cnt, size);
+	mob->max_hit = number(cnt, size);
 	mob->hit = mob->max_hit;
     
 	GETN(mob->armor);
@@ -650,12 +649,10 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 	    break;
 
 	case 'S':
-	    ss_free(mob->sounds);
 	    mob->sounds = ss_fread(mob_f);
 	    break;
 	    
 	case 'F':
-	    ss_free(mob->distant_snds);
 	    mob->distant_snds = ss_fread(mob_f);
 	    break;
 	    
@@ -1154,7 +1151,7 @@ char_data::~char_data(void)
 	    extract_obj(obj);
 
     while((aff = affected) != 0)
-	delete aff;
+	affect_remove(this, aff);
 
     /* kill the tracking information */
     if(hunt_info)	path_kill(hunt_info);
@@ -1167,7 +1164,7 @@ char_data::~char_data(void)
     for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i)
 	if(timers[i])
 	{
-	    delete timers[i];
+	    event_cancel(timers[i], 1);
 	    timers[i] = 0;
 	}
     

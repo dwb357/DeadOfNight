@@ -3,8 +3,8 @@
 *  Usage : Spells                                                         *
 *
 *  $Author: dwb $
-*  $Date: 1997/01/01 22:23:30 $
-*  $Revision: 1.10 $
+*  $Date: 1997/05/21 07:12:50 $
+*  $Revision: 1.11 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -291,12 +291,13 @@
 				    makes TAR_AREA iterate the room */
 #define TAR_OBJ_OPTION  (1<<18)	 /* target obj is optional */
 
-#define SPELL_TYPE_SPELL   0
-#define SPELL_TYPE_POTION  1
-#define SPELL_TYPE_WAND    2
-#define SPELL_TYPE_STAFF   3
-#define SPELL_TYPE_SCROLL  4
-#define SPELL_TYPE_SONG	   5
+#define SPELL_TYPE_SPELL    0
+#define SPELL_TYPE_POTION   1
+#define SPELL_TYPE_WAND     2
+#define SPELL_TYPE_STAFF    3
+#define SPELL_TYPE_SCROLL   4
+#define SPELL_TYPE_SONG	    5
+#define SPELL_TYPE_PAYSPELL 6
 
 /* Attacktypes with grammar */
 

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:43 $
-*  $Revision: 1.37 $
+*  $Date: 1997/06/20 23:16:07 $
+*  $Revision: 1.36.2.1 $
 */
 
 #include "config.h"
@@ -301,165 +301,146 @@ void gain_condition(struct char_data *ch,int condition,int value)
     }
 }
 
-class food_event : public event_t
+struct food_event
 {
-public:
-    food_event(char_data* player)
-	: event_t("food: %s", GET_NAME(player))
-    {
-	m_player = player->myIdent;
-	player->timers[FOOD_TIMER] = this;
-    }
-    ~food_event(void)
-    {
-	struct char_data*	ch = FindChar(m_player);
-	if(ch)
-	    ch->timers[FOOD_TIMER] = 0;
-    }
-
-    void	process(int when)
-    {
-	struct char_data*	ch = FindChar(m_player);
-	struct room_data*	rp;
-    
-	if(!ch)
-	{
-	    delete this;
-	    return;
-	}
-
-	if (GET_TRUST(ch) < TRUST_DEMIGOD)
-	    check_idling(ch);
-
-	// end of out of place code, this is what we're really here for
-	if((rp = real_roomp(ch->in_room)) != NULL)
-	{
-	    switch(rp->sector_type)
-	    {
-	    case SECT_WATER_SWIM:
-	    case SECT_WATER_NOSWIM:
-		gain_condition(ch,FULL,-1);
-		gain_condition(ch,DRUNK,-1);
-		break;
-	    
-	    case SECT_DESERT:
-		gain_condition(ch,FULL,-1);
-		gain_condition(ch,DRUNK,-2);
-		gain_condition(ch,THIRST,-2);
-		break;
-	    
-	    case SECT_MOUNTAIN:
-	    case SECT_HILLS:
-		gain_condition(ch,FULL,-2);
-		gain_condition(ch,DRUNK,-2);
-		break;
-	    
-	    default:
-		gain_condition(ch,FULL,-1);
-		gain_condition(ch,DRUNK,-1);
-		gain_condition(ch,THIRST,-1);
-	    }
-	}
-
-	if(IS_NPC(ch))
-	{
-	    if(GET_COND(ch, FULL) == 0)
-		GET_COND(ch, FULL) = 1;
-	    if(GET_COND(ch, THIRST) == 0)
-		GET_COND(ch, THIRST) = 1;
-	}
-
-	queue(next_pulse(PULSE_PER_MUD_HOUR - 20 + number(0, 40)), TRUE);
-    }
-    
-protected:
-    CHARACTER		m_player;
+    event_t		event;
+    CHARACTER		player;
 };
 
+void food_proc(event_t* e, long now)
+{
+    struct char_data*	ch;
+    struct food_event*	event = (food_event*) e;
+    struct room_data*	rp;
+    
+    if(!(ch = FindChar(event->player)))
+	return;
+    
+    if (GET_TRUST(ch) < TRUST_DEMIGOD)
+	check_idling(ch);
+
+    // end of out of place code, this is what we're really here for
+    if((rp = real_roomp(ch->in_room)) != NULL)
+    {
+	switch(rp->sector_type)
+	{
+	case SECT_WATER_SWIM:
+	case SECT_WATER_NOSWIM:
+	    gain_condition(ch,FULL,-1);
+	    gain_condition(ch,DRUNK,-1);
+	    break;
+	    
+	case SECT_DESERT:
+	    gain_condition(ch,FULL,-1);
+	    gain_condition(ch,DRUNK,-2);
+	    gain_condition(ch,THIRST,-2);
+	    break;
+	    
+	case SECT_MOUNTAIN:
+	case SECT_HILLS:
+	    gain_condition(ch,FULL,-2);
+	    gain_condition(ch,DRUNK,-2);
+	    break;
+	    
+	default:
+	    gain_condition(ch,FULL,-1);
+	    gain_condition(ch,DRUNK,-1);
+	    gain_condition(ch,THIRST,-1);
+	}
+    }
+
+    if(IS_NPC(ch))
+    {
+	if(GET_COND(ch, FULL) == 0)
+	    GET_COND(ch, FULL) = 1;
+	if(GET_COND(ch, THIRST) == 0)
+	    GET_COND(ch, THIRST) = 1;
+    }
+
+    event_queue_pulse(e, 
+		      next_pulse(PULSE_PER_MUD_HOUR - 20 + number(0, 40)),
+		      food_proc, NULL);
+}
+    
 void start_eating(struct char_data* ch)
 {
     if(!ch->timers[FOOD_TIMER])
     {
-	food_event* evt = new food_event(ch);
-	evt->queue(next_pulse(PULSE_PER_MUD_HOUR - 20 + number(0, 40)),
-			  TRUE);
+	char		buf[256];
+	food_event*	e;
+	
+	CREATE(e, food_event, 1);
+	e->player = ch->myIdent;
+	
+	sprintf(buf, "food: %s", GET_REAL_NAME(ch));
+	ch->timers[FOOD_TIMER] =
+	    event_queue_pulse((event_t*) e,
+			      next_pulse(PULSE_PER_MUD_HOUR - 20 +
+					 number(0, 40)),
+			      food_proc,
+			      buf);
     }
 }
 
-class regen_event : public event_t
+struct regen_event 
 {
-public:
-    regen_event(char_data* player, int which, int rate) 
-	: event_t("%s: %s", 
-		  which == MANA_TIMER ? "mana" :
-		  (which == MOVE_TIMER ? "move" : "heal"),
-		  GET_REAL_NAME(player))
-    {
-	m_player = player->myIdent;
-	m_which = which;
-	m_rate = rate;
-	player->timers[which] = this;
-    }
-    ~regen_event(void)
-    {
-	struct char_data*	ch = FindChar(m_player);
-	if(ch)
-	    ch->timers[m_which] = 0;
-    }
-
-    int		rate(void) const	{ return m_rate; }
-    void	rate(int r)		{ m_rate = r; }
-
-    void process(int now)
-    {
-	struct char_data*	ch;
-	bool			done = false;
-    
-	if((ch = FindChar(m_player)) != NULL)
-	{
-	    switch(m_which)
-	    {
-	    case HP_TIMER:
-		if(++ch->hit >= GET_MAX_HIT(ch))
-		{
-		    ch->hit = GET_MAX_HIT(ch);
-		    done = true;
-		}
-		update_pos(ch);
-		break;
-
-	    case MANA_TIMER:
-		if(++ch->mana >= GET_MAX_MANA(ch))
-		{
-		    ch->mana = GET_MAX_MANA(ch);
-		    done = true;
-		}
-		break;
-
-	    case MOVE_TIMER:
-		if(++ch->move >= GET_MAX_MOVE(ch))
-		{
-		    ch->move = GET_MAX_MOVE(ch);
-		    done = true;
-		}
-		break;
-	    }
-
-	    if(done)
-		delete this;
-	    else
-		queue(next_pulse(m_rate), TRUE);
-	}
-	else
-	    delete this;
-    }
-	
-protected:
-    CHARACTER		m_player;
-    int			m_which;
-    int			m_rate;
+    event_t		event;
+    CHARACTER		player;
+    int			which;
+    int			rate;
 };
 
+void regen_proc(event_t* e, long now)
+{
+    regen_event*	event = (regen_event*) e;
+    struct char_data*	ch;
+    bool		done = false;
+    
+    if((ch = FindChar(event->player)) != NULL)
+    {
+	switch(event->which)
+	{
+	case HP_TIMER:
+	    if(++ch->hit >= GET_MAX_HIT(ch))
+	    {
+		ch->hit = GET_MAX_HIT(ch);
+		done = true;
+	    }
+	    update_pos(ch);
+	    break;
+
+	case MANA_TIMER:
+	    if(++ch->mana >= GET_MAX_MANA(ch))
+	    {
+		ch->mana = GET_MAX_MANA(ch);
+		done = true;
+	    }
+	    break;
+
+	case MOVE_TIMER:
+	    if(++ch->move >= GET_MAX_MOVE(ch))
+	    {
+		ch->move = GET_MAX_MOVE(ch);
+		done = true;
+	    }
+	    break;
+	}
+
+	if(done)
+	{
+	    ch->timers[event->which] = 0;
+	    event_free(e);
+	}
+	else
+	{
+	    event_queue_pulse(e,
+			      next_pulse(event->rate),
+			      regen_proc,
+			      NULL);
+	}
+    }
+}
+	
 void update_one_regen(struct char_data* ch, int index,
 		      int gain, word& cur, int max)
 {
@@ -468,7 +449,10 @@ void update_one_regen(struct char_data* ch, int index,
     if(gain == 0 || cur >= max)
     {				// fully healed, cancel any events
 	if(ch->timers[index])
-	    delete ch->timers[index];
+	{
+	    event_cancel(ch->timers[index], 1);
+	    ch->timers[index] = 0;
+	}
 	if(cur > max)
 	    cur = max;
     }
@@ -485,21 +469,39 @@ void update_one_regen(struct char_data* ch, int index,
 	{			// not yet healing, queue new event
 	    char	buf[256];
 	    
-	    event = new regen_event(ch, index, gain);
-	    event->queue(next_pulse(gain), TRUE);
+	    CREATE(event, regen_event, 1);
+	    event->player = ch->myIdent;
+	    event->which = index;
+	    event->rate = gain;
+	    
+	    sprintf(buf, "%s: %s", 
+		    index == MANA_TIMER ? "mana" :
+		    (index == MOVE_TIMER ? "move" : "heal"),
+		    GET_REAL_NAME(ch));
+	    
+	    ch->timers[index] =
+		event_queue_pulse((event_t*) event,
+				  next_pulse(gain),
+				  regen_proc,
+				  buf);
 	}
-	else if(event->rate() != gain)
+	else if(event->rate != gain)
 	{			// already healing, update when
-	    int		used = pulse - event->when() - event->rate();
+	    int		used = pulse - (((event_t*) event)->when -
+					event->rate);
 	    int		next = gain - used;
 	    
-	    event->rate(gain);
-	    event->cancel();
+	    event->rate = gain;
+
+	    event_cancel((event_t*) event, 0);
 	    
 	    if(next < 0)		// already should have happened?
 		next = 0;
-
-	    event->queue(next_pulse(next), TRUE);
+	    
+	    event_queue_pulse((event_t*) event,
+			      next_pulse(next),
+			      regen_proc,
+			      NULL);
 	}
     }
 }

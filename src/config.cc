@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/06/20 22:42:54 $
-*  $Revision: 1.22 $
+*  $Date: 1997/06/22 04:59:17 $
+*  $Revision: 1.19.2.2 $
  */
 
 #include "system.h"

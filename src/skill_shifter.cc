@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:20 $
-*  $Revision: 1.12 $
+*  $Date: 1997/06/25 05:53:20 $
+*  $Revision: 1.13.2.1 $
 */
 #include "config.h"
 
@@ -371,148 +371,189 @@ void do_cocoon(struct char_data *ch, char *arg, int cmd)
   WAIT_STATE(mob, PULSE_VIOLENCE*2);
 }
 
+
+char_data* shift_mob(char_data* ch, char_data* target)
+{
+    if (IS_PC(target)) 
+    {
+	send_to_char("Shifting into players is not permitted.\n\r",ch);
+	return NULL;
+    }
+    if (IS_SET(target->mob_act, ACT_HUGE) || 
+	(GET_WEIGHT(target) > 2*GET_WEIGHT(ch)))
+    {
+	send_to_char("You do not have the mass to shift into such a massive being.\n\r",ch);
+	return NULL;
+    }
+    if (IsOoze(target)) 
+    {
+	send_to_char("Why not just melt, moron???\n\r",ch);
+	return NULL;
+    }
+    if (target->fighting) 
+    {
+	send_to_char("They are moving too much for you to get a proper sample.\n\r",ch);
+	return NULL;
+    }
+    if (check_peaceful(target,"")) 
+    {
+	send_to_char("Now that would be rude!\n\r",ch);
+	return NULL;
+    }
+
+    WAIT_STATE(ch, PULSE_VIOLENCE * 3);
+
+    if(IS_SET(target->affected_by, AFF_FIRESHIELD))
+    {
+	act("You plunge your hand through $N's wall of flame...",
+	    TRUE, ch, 0, target, TO_CHAR);
+	act("$n plunges $s hand through $N's wall of flame...", 
+	    TRUE, ch, 0, target, TO_ROOM);
+
+	if(!IsImmune(ch, IMM_FIRE) && !IS_IMMORTAL(ch))
+	{
+	    int dam = number (6, 36);
+	    if(IsResist(ch, IMM_FIRE)) 
+		dam /= 2;
+	    else if (IsSusc(ch, IMM_FIRE))
+		dam *= 2;
+
+	    use_hp(ch, dam);
+	    update_pos(ch);
+	    if(GET_POS(ch) == POSITION_DEAD)
+	    {
+		die(ch);
+		return NULL;
+	    }
+	}
+    }
+
+    if(NewSkillSave(ch, target, SKILL_SHIFT, 0, IMM_CHARM))
+    {
+	act("You attempt to assume $N's form and fail.",
+	    FALSE, ch, NULL, target, TO_CHAR);
+	act("$n reaches out and touches you.",
+	    TRUE, ch, NULL, target, TO_VICT);
+	act("$n reaches out and touches $N.",
+	    TRUE, ch, NULL, target, TO_ROOM);
+
+	LearnFromMistake(ch, SKILL_SHIFT, FALSE);
+	charge_mana(ch, SKILL_SHIFT, FALSE);
+
+	ShifterTargetReaction(ch, target);
+
+	return NULL;
+    }
+
+    act("You reach out and touch $N, melding your form to mimic $M!",
+	TRUE,ch,0,target,TO_CHAR);
+    act("$n reaches out and touches you, melding $s form to mimic you!", 
+	TRUE,ch,0,target,TO_VICT);
+    act("$n reaches out and touches $N, melding $s form to mimic $M!",
+	TRUE,ch,0,target,TO_ROOM);
+
+    return new char_data(target);
+}
+
+char_data* shift_corpse(char_data* ch, obj_data* corpse)
+{
+    char_data*	mob;
+
+    if (corpse && (!IS_CORPSE(corpse) || !corpse->char_vnum)) 
+    {
+	send_to_char("That's not a shiftable corpse.\n\r", ch);
+	return NULL;
+    }
+
+    WAIT_STATE(ch, PULSE_VIOLENCE*2);
+
+    if (number(1, 100)>ch->skills[SKILL_SHIFT].learned) 
+    {
+	send_to_char("You attempt to shift but lose your concentration.\n\r", 
+		     ch);
+	act("$n attempts to shift but loses $s concentration.",
+	    TRUE,ch,0,0,TO_ROOM);
+
+	charge_mana(ch, SKILL_SHIFT, FALSE);
+
+	LearnFromMistake(ch, SKILL_SHIFT, 0);
+
+	return NULL;
+    }
+
+    if((mob = make_mobile(corpse->char_vnum, VIRTUAL)) == NULL)
+    {
+	send_to_char("This spell is experiencing technical problems.\n\r", ch);
+	return NULL;
+    }
+
+    if (GET_MAX_LEVEL(mob)>GET_MAX_LEVEL(ch)) 
+    {
+	send_to_char("You skill is not powerful enough, yet.\n\r", ch);
+	act("$n attempts to shift but is not powerful enough.",
+	    TRUE,ch,0,0,TO_ROOM);
+	charge_mana(ch, SKILL_SHIFT, FALSE);
+	extract_char(mob);
+	return NULL;
+    }
+
+    act("You liquify and flow over $p, absorbing and reforming!",
+	TRUE,ch,corpse,0,TO_CHAR);
+    act("$n liquifies and flows over $p, absorbing and reforming!",
+	TRUE,ch,corpse,0,TO_ROOM);
+    extract_obj(corpse);
+
+    return mob;
+}
+
 void do_shift(struct char_data *ch, char *argument, int cmd)
 {
     struct obj_data  *corpse;
-    struct char_data *mob, *target, *temp_ch;
-    char buf[256];
-    int num, faildice, lag, dam;
+    struct char_data *mob, *target;
   
-    faildice = 101;
-    num = 0;
-    lag = 2;
-
     if (!IS_PC(ch))
 	return;
 
     if (!can_do(ch, SKILL_SHIFT, FALSE))
 	return;
 
-    if (!*argument) {
+    if (!*argument) 
+    {
 	send_to_char("What do you wish to shift into?\n\r", ch);
 	return;
     }
 
-    corpse=NULL;
-    target=NULL;
-
-    corpse=get_obj_in_list_vis(ch, argument,
-			       real_roomp(ch->in_room)->contents);
-    if (!corpse)
-	target=get_char_room_vis(ch, argument);
+    generic_find(argument, FIND_CHAR_ROOM | FIND_OBJ_INV | FIND_OBJ_ROOM,
+		 ch, &target, &corpse);
   
-    if(!corpse && !target) {
+    if(!corpse && !target) 
+    {
 	send_to_char("Shift into what?\n\r",ch);
 	return;
     }
-    else if (target) {
-	if (IS_PC(target)) {
-	    send_to_char("Shifting into players is not permitted.\n\r",ch);
-	    return;
-	}
-	if (IS_SET(target->mob_act, ACT_HUGE) || (GET_WEIGHT(target) > 5*GET_WEIGHT(ch))) {
-	    send_to_char("You do not have the mass to shift into such a massive being.\n\r",ch);
-	    return;
-	}
-	if (IsOoze(target)) {
-	    send_to_char("Why not just melt, moron???\n\r",ch);
-	    return;
-	}
-	if (target->fighting) {
-	    send_to_char("They are moving too much for you to get a proper sample.\n\r",ch);
-	    return;
-	}
-	if (check_peaceful(target,"")) {
-	    send_to_char("Now that would be rude!\n\r",ch);
-	    return;
-	}
-	lag = 3;
-	num = MobVnum(target);
-	if(IsImmune(target, IMM_CHARM))
-	    faildice +=900;
-	else if (IsResist(target, IMM_CHARM))
-	    faildice +=200;
-	if(IS_SET(target->affected_by, AFF_FIRESHIELD))
-	{
-	    act("You plunge your hand through $N's wall of flame...",TRUE, ch, 0, target, TO_CHAR);
-	    act("$n plunges $s hand through $N's wall of flame...", TRUE, ch, 0, target, TO_ROOM);
-	    if(!IsImmune(ch, IMM_FIRE) && !IS_IMMORTAL(ch))
-	    {
-		dam = number (6, 36);
-		if(IsResist(ch, IMM_FIRE)) 
-		    dam /= 2;
-		else if (IsSusc(ch, IMM_FIRE))
-		    dam *= 2;
+    else if (target) 
+	mob = shift_mob(ch, target);
+    else
+	mob = shift_corpse(ch, corpse);
 
-		if (!damage(target, ch, dam, SPELL_FIRESHIELD, NULL))
-		{
-		    if (ch->fighting == target->myIdent)
-			stop_fighting(ch);
-		    if (target->fighting == ch->myIdent)
-			stop_fighting(target);
-		}
-		else
-		    return;
-	    }
-	}
-    }
-    else if (corpse) 
-	num = corpse->char_vnum;
-  
-    if (corpse && (!IS_CORPSE(corpse) || !corpse->char_vnum)) {
-	send_to_char("That's not a shiftable corpse.\n\r", ch);
+    if(!mob)
 	return;
-    }
-
-    if (number(1, faildice)>ch->skills[SKILL_SHIFT].learned) {
-	send_to_char("You attempt to shift but lose your concentration.\n\r", ch);
-	act("$n attempts to shift but loses $s concentration.",TRUE,ch,0,0,TO_ROOM);
-	charge_mana(ch, SKILL_SHIFT, FALSE);
-	WAIT_STATE(ch, PULSE_VIOLENCE*2);
-	if (target) 
-	    ShifterTargetReaction(ch, target);
-	if(IS_PC(ch))
-	    LearnFromMistake(ch, SKILL_SHIFT, 0);
-	return;
-    }
-
-    if (!(mob=make_mobile(num, VIRTUAL))) {
-	log ("screwup in shift skill.");
-	send_to_char("This skill is experiencing technical difficulty.\n\r", ch);
-	return;
-    }
-
-    char_to_room(mob, ch->in_room);
-
-    if (GET_MAX_LEVEL(mob)>GET_MAX_LEVEL(ch)) {
-	send_to_char("You skill is not powerful enough, yet.\n\r", ch);
-	act("$n attempts to shift but is not powerful enough.",TRUE,ch,0,0,TO_ROOM);
-	charge_mana(ch, SKILL_SHIFT, FALSE);
-	extract_char(mob);
-	return;
-    }
 
     charge_mana(ch, SKILL_SHIFT, TRUE);
 
-    if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
-	temp_ch=ch->orig;
+    if (IS_SET(ch->mob_act, ACT_POLYSELF)) 
+    {
+	char_data* temp_ch = ch->orig;
 	do_return(ch, "", -1);
-	ch=temp_ch;
+	ch = temp_ch;
     }
+
+    char_to_world(mob);
+    char_to_room(mob, ch->in_room);
 
     if (ch->master)
 	stop_follower(ch, NULL, 0);
     stop_all_followers(ch);
-
-    if (!target)  {
-	act("You liquify and flow over $p, absorbing and reforming!",TRUE,ch,corpse,0,TO_CHAR);
-	act("$n liquifies and flows over $p, absorbing and reforming!",TRUE,ch,corpse,0,TO_ROOM);
-	extract_obj(corpse);
-    } else {
-	act("You reach out and touch $N, melding your form to mimic $M!",TRUE,ch,0,target,TO_CHAR);
-	act("$n reaches out and touches you, melding $s form to mimic you!", TRUE,ch,0,target,TO_VICT);
-	act("$n reaches out and touches $N, melding $s form to mimic $M!",TRUE,ch,0,target,TO_ROOM);
-    }
 
     SwitchStuff(ch, mob);
 
@@ -522,9 +563,12 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
     push_character(ch, mob);
 
     /* combine names, etc... */
-    sprintf(buf,"%s %s", GET_IDENT(mob), GET_IDENT(ch));
-    ss_free(mob->name);
-    mob->name = ss_make(buf);
+    {
+	char buf[256];
+	sprintf(buf,"%s %s", GET_IDENT(mob), GET_IDENT(ch));
+	ss_free(mob->name);
+	mob->name = ss_make(buf);
+    }
 
     /* set the polymorphed flag on the player */
     mob->mob_act=0;
@@ -544,7 +588,7 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
     mob->max_move = ch->max_move;
     mob->move = ch->move;
     
-    GET_POS(mob)=POSITION_STANDING;
+    GET_POS(mob) = POSITION_STANDING;
 
     /* Lets check the targets reaction to this fiasco */
     if(target)
@@ -554,7 +598,7 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
 	       SKILL_SHIFT, 0, 0, 0,
 	       0, 10, FALSE, FALSE, FALSE, do_return, NULL);
 
-    WAIT_STATE(mob, PULSE_VIOLENCE*lag);
+    WAIT_STATE(mob, PULSE_VIOLENCE * 3);
 }
 
 void do_bind (struct char_data *ch, char *arg, int cmd)

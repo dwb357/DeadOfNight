@@ -109,7 +109,7 @@ int script_special(game_data *targ, char_data *ch, OccurType type,
     if (type == occurDelete)
     {
 	/* delete itself */
-	delete script;
+	free_script(script);
 	return 1;
     }
 

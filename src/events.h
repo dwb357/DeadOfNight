@@ -9,46 +9,31 @@
 #ifndef __EVENTS__
 #define __EVENTS__
 
-#include <deque>
-#include <stdarg.h>
+#include "list.h"
 
-class event_t : public mem_debug
+typedef struct event event_t;
+typedef void (*event_func)(event_t* theEvent, long now);
+
+struct event
 {
-public:
-    // generic constructor/destructor
-    event_t(const char* tag, ...);
-    virtual	~event_t(void);
-
-    // add/remove this event to/from the queue
-    void	queue(long when, bool pulse = TRUE);
-    void	cancel(void);
-
-    // actual work routine of the event
-    virtual void process(int pulse) = 0;
-
-    // return a string describe the event
-    void	describe(char* buf, int max) const;
-
-    // generic accessors
-    const char*	tag(void) const            { return m_tag; }
-    void	tag(const char* fmt, va_list args);
-    void	tag(const char* tag, ...);
-    long	when(void) const	   { return m_when; }
-    bool	pulse(void) const	   { return m_pulse; }
-    bool	queued(void) const	   { return m_queue != 0; }
-
-    // static functions to initialize the lists, process event queues
-    static void	init(void);
-    static void	kill(void);
-    static void	process_all(long when, bool pulse = TRUE);
-
-private:
-    char*	m_tag;		// ascii description of the event
-    long	m_when;		// virtual or real time we should fire
-    bool	m_pulse;	// TRUE = fire in virtual time
-    deque<event_t*>* m_queue;	// currently in the queue?
+    list_element	list;
+    char*		tag;
+    long		when;
+    event_func		proc;
 };
 
-int	next_pulse(int delta);
+struct char_data;
+
+extern void event_init(void);
+extern void event_kill(void);
+
+extern event_t* event_queue_pulse(event_t* theEvent, long pulse,
+				  event_func proc, char* tag);
+extern void event_cancel(event_t* theEvent, int do_free);
+extern void event_free(event_t* theEvent);
+extern void event_process(int pulse);
+extern void event_display(struct char_data* ch);
+
+extern int next_pulse(int delta);
 
 #endif

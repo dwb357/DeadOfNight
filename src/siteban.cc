@@ -222,12 +222,7 @@ void boot_bans(void)
 	print_log("Number of denied hosts: %d", numberhosts);
     }
 }
-
-void kill_bans(void)
-{
-    FREE(hostlist);
-}
-
+    
 bool BanCheck(struct descriptor_data* desc)
 {
     /* determine if the site is banned */

@@ -28,11 +28,10 @@ public:
     ~CGuild(void);
     
     // guild list management
-    static void		Init(void);
-    static void		Kill(void);
     static void		AddGuild(CGuild* iGuild);
     static CGuild*	FindGuild(char_data* ch);
     static CGuild*	FindGuild(const char* name);
+    static void		InitGuilds(void);
     static CGuild*	FirstGuild(void)	{ return gGuildList; }
 
     // accessors

@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:44 $
-*  $Revision: 1.18 $
+*  $Date: 1996/11/30 06:02:16 $
+*  $Revision: 1.17 $
 **************************************************************************/
 
 
@@ -42,35 +42,11 @@ int eval_lhs_op_rhs(char *expr, char *result, game_data *go,
 int room_data::cmd_interp(char *arg) { log(arg); return 1; }
 
 /* local structures */
-class wait_event_t : public event_t 
-{
-public:
-    wait_event_t(trigger_data* trigger, script_data* script, game_data* go)
-	: event_t("wait: %s %x", ss_data(script->name), trigger->interest)
-    {
-	m_trigger = trigger;
-	m_script = script;
-	m_go = go;
-
-	m_trigger->wait_event = this;
-    }
-    ~wait_event_t(void)
-    {
-	m_trigger->wait_event = 0;
-    }
-
-    void process(int now)
-    {
-	script_driver(m_go, m_script, m_trigger, TRIG_RESTART);
-
-	delete this;
-    }
-
-
-protected:
-    trigger_data *m_trigger;
-    script_data *m_script;
-    game_data *m_go;
+struct wait_event_t {
+    event_t event;
+    struct trigger_data *trigger;
+    struct script_data *script;
+    game_data *go;
 };
 
 
@@ -125,7 +101,7 @@ void do_attach(char_data *ch, char *argument, int cmd)
     {
 	if ((mob = get_char_vis_world(ch, name, NULL)) == NULL)
 	    send_to_char("There is no such creature in the game.\n\r", ch);
-	else if (!IS_SET(script->stype, SCRIPT_MOB))
+	else if (!IS_SET(script->type, SCRIPT_MOB))
 	    send_to_char("That is not a mob script!.\n\r", ch);
 	//else if (IS_PC(mob))
 	//    send_to_char("Don't do that to a PC!\n\r", ch);
@@ -143,7 +119,7 @@ void do_attach(char_data *ch, char *argument, int cmd)
     {
 	if ((obj = get_obj_vis_world(ch, name, NULL)) == NULL)
 	    send_to_char("There is no such object in the game.\n\r", ch);
-	else if (!IS_SET(script->stype, SCRIPT_OBJ))
+	else if (!IS_SET(script->type, SCRIPT_OBJ))
 	    send_to_char("That is not an object script!.\n\r", ch);
 	else
 	{
@@ -159,7 +135,7 @@ void do_attach(char_data *ch, char *argument, int cmd)
     {
 	if ((room = real_roomp(ch->in_room)) == NULL)
 	    send_to_char("Where the hell are you anyway?\n\r", ch);
-	else if (!IS_SET(script->stype, SCRIPT_WLD))
+	else if (!IS_SET(script->type, SCRIPT_WLD))
 	    send_to_char("That is not a room script!.\n\r", ch);
 	else
 	{
@@ -175,7 +151,8 @@ void do_attach(char_data *ch, char *argument, int cmd)
 	send_to_char("You must specify mobile, object, or room.\n\r", ch);
 
     /* if it got this far, it failed */
-    delete script;
+    free_script(script);
+    return;
 }
 
 
@@ -363,6 +340,16 @@ void assign_script_cmd_ptrs(void)
     //assign_mob_cmd_ptrs();
     //assign_wld_cmd_ptrs();
 }
+
+void trig_wait_event(wait_event_t* event, long now)
+{
+    TRIG_WAIT(event->trigger) = NULL;
+
+    script_driver(event->go, event->script, event->trigger, TRIG_RESTART);
+
+    FREE(event);  
+}
+
 
 /* adds a variable with given name and value to trigger */
 void add_var(struct trig_var_data **var_list, char *name, char *value)
@@ -1234,8 +1221,14 @@ void process_wait(game_data *go, struct script_data *sc,
 	}
     }
 
-    event = new wait_event_t(trig, sc, go);
-    event->queue(next_pulse(time), TRUE);
+    CREATE(event, struct wait_event_t, 1);
+    event->trigger = trig;
+    event->script = sc;
+    event->go = go;
+
+    TRIG_WAIT(trig) = event_queue_pulse((event_t*) event,
+					next_pulse(time),
+					(event_func) trig_wait_event, NULL);
 
     trig->curr_state = cl->next;
 }

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:45 $
-*  $Revision: 1.25 $
+*  $Date: 1997/04/30 20:27:23 $
+*  $Revision: 1.24 $
 */
 #include "config.h"
 
@@ -295,73 +295,73 @@ void do_fire(struct char_data *ch, char *argument, int cmd)
   WAIT_STATE(ch,PULSE_VIOLENCE);
 }
 
-class stun_event : public affected_type
+int stun_event(AffectTimer* timer, int now)
 {
-public:
-    stun_event(char_data* stuner, char_data* stunee, int skill, int bonus = 0)
-	: affected_type(stunee, stuner, SPELL_TYPE_SPELL, skill, 0, 0,
-			APPLY_NONE, 0, AFF_PARALYSIS, APPLY_LAST)
-    {
-	m_save_bonus = bonus;
-    }
-
-    void process(int now)
-    {
-	char_data*	stuner = caster();
-	char_data*	stunee = holder();
+    struct affected_type* aff = timer->affect;
+    struct char_data *t;
+    struct char_data*	caster = FindChar(aff->caster);
     
-	if(!stuner || !stunee)
-	    expire();
-	else if(NewSkillSave(stuner, stunee, m_type, m_save_bonus, IMM_HOLD))
-	    expire();
-	else
-	{
-	    m_save_bonus++;
-	    requeue();
-	}
-    }
-
-    void requeue(void)
+    if(!caster ||
+       NewSkillSave(caster, aff->holder, aff->type,
+		    aff->save_bonus, IMM_HOLD))
     {
-	queue(next_pulse(PULSE_VIOLENCE), TRUE);
-    }
-	    
-    void do_expire(void)
-    {
-	char_data*	stuner = caster();
-	char_data*	stunee = holder();
-	char_data*	opp;
-
-	send_to_char("You shake off your inaction.\n\r", stunee);
+	struct char_data* opp;
+	
+	send_to_char("You shake off your inaction.\n\r", aff->holder);
 	act("$n shakes $s head and looks around furiously.",
-	    TRUE, stunee, NULL, NULL, TO_ROOM);
+	    TRUE, aff->holder, NULL, NULL, TO_ROOM);
 
-	if(stuner->in_room == stunee->in_room)
-	    set_fighting(stunee, stuner);
-	else if ((opp = FindAnAttacker(stunee)) != 0)
-	    set_fighting(stunee, opp);
+        t = aff->holder;
 
-	update_pos(stunee);
+        if ((opp = FindAnAttacker(aff->holder)) != 0)
+            set_fighting(aff->holder, opp);
+
+        affect_remove(aff->holder, aff);
+
+	update_pos(t);
+    }
+    else
+    {
+	aff->save_bonus++;
+	event_queue_pulse(aff->timer,
+			  next_pulse(PULSE_VIOLENCE),
+			  (event_func) stun_event,
+			  NULL);
     }
 
-private:
-    int m_save_bonus;
-};
+    return 0;
+}
 
 void stun_opponent(struct char_data* ch,
 		   struct char_data* victim,
 		   int skill,
 		   int bonus)
 {
-    affected_type *af;
+    struct affected_type *af;
 
     /* if already paralyzed, ignore all this */
     if(IS_SET(victim->affected_by, AFF_PARALYSIS))
+    {
+	/* slapping around at this point only wakes him up... */
+	for(af = victim->affected ; af ; af = af->next)
+	{
+	    if(af->bitvector & AFF_PARALYSIS)
+		af->duration--;
+	}
 	return;
+    }
     
     /* create and initialize the affect */
-    af = new stun_event(ch, victim, skill, bonus);
-    af->requeue();
+    af = MakeAffect(ch, victim, SPELL_TYPE_SPELL,
+		    skill, APPLY_NONE, 0, AFF_PARALYSIS,
+		    0, 0, FALSE, FALSE, FALSE,
+		    NULL, (event_func) stun_event);
+
+    event_cancel(af->timer, false);
+    event_queue_pulse(af->timer,
+		      next_pulse(PULSE_VIOLENCE),
+		      (event_func) stun_event,
+		      NULL);
 }
 
 void do_camouflage(struct char_data *ch, char *argument, int cmd)
@@ -411,139 +411,348 @@ void do_camouflage(struct char_data *ch, char *argument, int cmd)
     return;
   }
 
-  MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_CAMOUFLAGE, 0, 4,
-	     APPLY_NONE, 0, AFF_HIDE, APPLY_LAST);
+  MakeAffect(ch, ch, SPELL_TYPE_SPELL,
+	     SKILL_CAMOUFLAGE, 0, APPLY_NONE, AFF_HIDE,
+	     0, 4, FALSE, FALSE, FALSE, do_camouflage, NULL);
+
 }
+
+void do_craft(struct char_data *ch, char *arg, int cmd)
+{
+  char buf[MAX_INPUT_LENGTH];
+
+  one_argument(arg,buf);
+
+  if(!buf) {
+    send_to_char("What craft? Have you been neglecting your thorazine lately?\n\r",ch);
+    return;
+  }
+
+  if (!str_cmp(buf, "arrow")) 
+    do_fletchery(ch,arg,cmd);
+  else if (!str_cmp(buf, "bow"))
+    do_bowyery(ch,arg,cmd);
+  else {
+    send_to_char("C'mon chief, select between: arrow & bow.\n\r",ch);
+    return;
+  }
+
+}   
+
+void make_arrow(craft_event* event, int success)
+{
+    struct obj_data*	obj;
+    struct char_data*	ch = FindChar(event->player);
+    
+    if(!ch)
+	return;
+    
+    if(success)
+    {
+	/* build the final result */
+	if(!(obj = make_object(OBJ_ARROW, VIRTUAL)))
+	{
+	    log("Serious screwup in do_fletchery");
+	    return; 
+	}
+
+	obj->cost_per_day = GET_MAX_LEVEL(ch);
+	obj->cost = GET_MAX_LEVEL(ch);
+	obj->value[0] = 70 - 
+	    GET_MAX_LEVEL(ch) * ch->skills[SKILL_FLETCHERY].learned / 100;
+	obj->value[1] = 3 +
+	    GET_MAX_LEVEL(ch) * ch->skills[SKILL_FLETCHERY].learned / 1000;
+	obj->value[2] = obj->value[1];
+	obj->value[3] = 1;
+
+	obj_to_char(obj, ch);
+    }
+    else
+    {
+	LearnFromMistake(ch, SKILL_FLETCHERY, 1);
+    }
+}
+
+void do_fletchery(struct char_data *ch, char *argument, int command)
+{
+    static craft_stage	fletchery_stages[] =
+    {
+	{
+	    PULSE_VIOLENCE * 2,	SKILL_FLETCHERY,	10,
+
+	    "You look for something sturdy with which to make arrows.\n\r",
+	    "$n begins looking carefully at the surrounding trees",
+
+	    "You can't seem to find anything sturdy enough.\n\r",
+	    "$n grunts and places $s hands on $s hips in exasperation.",
+
+	    "You find an acceptable branch and begin crafting your arrow.\n\r",
+	    "$n picks a long, slender branch and begins crafting $s arrow."
+	    },
+	{
+	    PULSE_VIOLENCE,		SKILL_FLETCHERY,	10,
+
+	    "You try to attach the fletching to the shaft...\n\r",
+	    "$n begins binding the fletching to the shaft...",
+
+	    "You break your carefully picked shaft.\n\r",
+	    "$n breaks the shaft, and throws the broken stick to the ground.",
+
+	    "You craft a fine arrow.\n\r",
+	    "$n smoothes the feathers and inspects $s newly made arrow."
+	    },
+	{
+	    0,			0,			0
+	    }
+    };
+
+    struct obj_data *obj;
+
+    if (!can_do(ch, SKILL_FLETCHERY, FALSE))
+	return;
+
+    if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) 
+    {
+	send_to_char("You think you'd have better luck in a forest.\n\r", ch);
+	return;
+    }
+
+    /* Let's force the people to have "components" for the arrow */
+    if (!(obj = ch->equipment[WEAR_OFFHAND]) || ObjVnum(obj) != OBJ_FEATHERS)
+    {
+	send_to_char("You need to hold some feathers to make arrows.\n\r",ch);
+	return;
+    }
+  
+    extract_obj(obj);
+
+    // drag out the actual construction    
+    start_craft(0, ch, fletchery_stages, make_arrow, NULL);
+}
+
+void make_bow(craft_event* event, int success)
+{
+    struct obj_data*	obj;
+    struct char_data*	ch = FindChar(event->player);
+    
+    if(!ch)
+	return;
+    
+    if(success)
+    {
+	/* build the final result */
+	if(!(obj = make_object(OBJ_BOW, VIRTUAL)))
+	{
+	    log("Serious screwup in do_bowyery.");
+	    return;
+	}
+
+	obj->cost_per_day = GET_MAX_LEVEL(ch) * 100;
+	obj->value[0] = GET_STR(ch);
+	obj->value[1] = MIN(GET_STR(ch),
+			    GET_MAX_LEVEL(ch) *
+			    ch->skills[SKILL_BOWYERY].learned
+			    / 500);
+	obj->value[2] = obj->value[1];
+	obj->value[3] = 1;
+
+	obj->weight = 7 + number(1, 3);
+
+	obj_to_char(obj, ch);
+    }
+    else
+	LearnFromMistake(ch, SKILL_BOWYERY, 1);
+}
+
+void do_bowyery(struct char_data *ch, char *argument, int command)
+{
+    static craft_stage	bow_stages[] = 
+    {
+	{
+	    PULSE_VIOLENCE,	SKILL_BOWYERY,		10,
+
+	    "You begin to search for an appropriate tree.\n\r",
+	    "$n begins searching through the woods for something.",
+
+	    "You can't seem to find an appropriate tree.\n\r",
+	    "$n stomps around in disgust.",
+
+	    "You carefully look around and pick out an appropriate limb.\n\r",
+	    "$n carefully cuts a long limb from its trunk."
+	},
+
+	{
+	    PULSE_VIOLENCE,	SKILL_BOWYERY,		10,
+
+	    "You begin bending the wood into the proper shape...\n\r",
+	    "$n carefully wets the wood and begins bending it.",
+
+	    "The wood shatters into splinters!\n\r",
+	    "$n gasps in suprise as the limb suddenly shatters!",
+	    
+	    "You slowly bend the limb into the proper shape.\n\r",
+	    "$n smiles broadly as they bend the limb into the proper shape."
+	    },
+      
+	{
+	    PULSE_VIOLENCE,	SKILL_BOWYERY,		10,
+
+	    "You take a length of catgut and begin stringing the bow...\n\r",
+	    "$n takes a length of catgut and begins stringing the bow.",
+
+	    "The string snaps and the bow is ruined!\n\r",
+	    "The string suddenly snaps and the bow is ruined!",
+
+	    "You carefully string the bow and admire your craftsmanship!\n\r",
+	    "$n slowly runs $s hands over the bow, feeling its quality."
+	},
+	{
+	    0,			0,			0
+	    }
+    };
+
+    if (!can_do(ch, SKILL_BOWYERY, FALSE))
+	return;
+
+    if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) 
+    {
+	send_to_char("What are you going to do, make a stone bow?\n\r", ch);
+	return;
+    }
+
+    start_craft(0, ch, bow_stages, make_bow, NULL);
+}  
+
 
 void do_stun(struct char_data *ch, char *argument, int command)
 {
-    struct char_data *target;
-    int x;
+  struct char_data *target;
+  int x;
 
-    if (!can_do(ch, SKILL_STUN, FALSE))
-	return;
+  if (!can_do(ch, SKILL_STUN, FALSE))
+    return;
 
-    if (!(target=set_target(ch, argument, SKILL_STUN)))
-	return;
+  if (!(target=set_target(ch, argument, SKILL_STUN)))
+    return;
 
-    if(!StartFight(ch, target, 1))
-	return;
+  if(!StartFight(ch, target, 1))
+      return;
   
-    if (GET_MOVE(ch) < 20)
+  if (GET_MOVE(ch) < 20)
+  {
+    send_to_char ("You're too exhausted to attempt stunning anyone.\n\r",ch);
+    return;
+  }
+
+  use_move(ch, 20);
+
+  if(NewSkillSave(ch, target, SKILL_STUN, 0, IMM_HOLD))
+  {
+    act("You fail to stun $N.",
+	TRUE,ch,0,target,TO_CHAR);
+    act("$n tries to stun $N!",TRUE,ch,0,target,TO_ROOM);
+    if(IS_PC(target))
+      act ("$n tries to stun you!",TRUE,ch,0,target,TO_VICT);
+    LearnFromMistake(ch, SKILL_STUN, 0);
+  } else {
+    x = number (1,3);
+
+    if (!ch->equipment[WEAR_ONHAND])
     {
-	send_to_char ("You're too exhausted to attempt stunning anyone.\n\r",ch);
-	return;
+       act("You drive your fists into $N's head, stunning $M!",TRUE,ch,0,target,TO_CHAR);
+       act("$n drives $s fists into $N's head, stunning $M!",TRUE,ch,0,target,TO_ROOM);
+       act("$n smashes your face in with a wicked blow to the head, stunning you!",TRUE,ch,0,target,TO_VICT);
     }
-
-    use_move(ch, 20);
-
-    if(NewSkillSave(ch, target, SKILL_STUN, 0, IMM_HOLD))
+    else if ( (ch->equipment[WEAR_ONHAND]->value[3]==11) ||
+              (ch->equipment[WEAR_ONHAND]->value[3]==1)  ||
+              (ch->equipment[WEAR_ONHAND]->value[3]==10)  )
     {
-	act("You fail to stun $N.",
-	    TRUE,ch,0,target,TO_CHAR);
-	act("$n tries to stun $N!",TRUE,ch,0,target,TO_ROOM);
-	if(IS_PC(target))
-	    act ("$n tries to stun you!",TRUE,ch,0,target,TO_VICT);
-	LearnFromMistake(ch, SKILL_STUN, 0);
-    } else {
-	x = number (1,3);
-
-	if (!ch->equipment[WEAR_ONHAND])
-	{
-	    act("You drive your fists into $N's head, stunning $M!",TRUE,ch,0,target,TO_CHAR);
-	    act("$n drives $s fists into $N's head, stunning $M!",TRUE,ch,0,target,TO_ROOM);
-	    act("$n smashes your face in with a wicked blow to the head, stunning you!",TRUE,ch,0,target,TO_VICT);
-	}
-	else if ( (ch->equipment[WEAR_ONHAND]->value[3]==11) ||
-		  (ch->equipment[WEAR_ONHAND]->value[3]==1)  ||
-		  (ch->equipment[WEAR_ONHAND]->value[3]==10)  )
-	{
-	    switch (x)
-	    {
-	    case 1:
-		act("You lunge forward and stun $N by stabbing $M in the eye!",TRUE,ch,0,target,TO_CHAR);
-		act("$n lunges forward and stuns $N by stabbing $M in the eye!",TRUE,ch,0,target,TO_ROOM);
-		act("$n lunges forward and stuns you by stabbing you in the eye!",TRUE,ch,0,target,TO_VICT);
-		if(number(1, 2) == 1) {
-		    SET_BIT(target->affected_by, AFF_BLIND);
-		    act("$N was blinded by your strike!",TRUE,ch,0,target,TO_CHAR);
-		    act("$N suddenly grabs $S now bleeding eye!",TRUE,ch,0,target,TO_ROOM);
-		    do_action(target,"",32);
-		}
-		break;
-	    case 2:
-		act("With a lightning fast strike, you stun $N with a stab to their groin!",TRUE,ch,0,target,TO_CHAR);
-		act("$n suddenly lashes out at $N's groin and stuns $M with a wicked strike!",TRUE,ch,0,target,TO_ROOM);
-		act("Suddenly your mind is filled with pain as $n delivers a wicked strike to your groin!",TRUE,ch,0,target,TO_VICT);
-		do_action(target,"",32);
-		break;
-	    default:
-		act("You deliver a nasty strike to $N's torso, stunning $M!",TRUE,ch,0,target,TO_CHAR);
-		act("$n delivers a wicked strike to $N's torso, stunning $M!",TRUE,ch,0,target,TO_ROOM);
-		act("Your mind is filled with pain as $n delivers you a wicked strike!",TRUE,ch,0,target,TO_VICT);
-		break;
-	    }
-	}
-	else if ( (ch->equipment[WEAR_ONHAND]->value[3]==2) ||
-		  (ch->equipment[WEAR_ONHAND]->value[3]==3) ||
-		  (ch->equipment[WEAR_ONHAND]->value[3]==5) ||
-		  (ch->equipment[WEAR_ONHAND]->value[3]==8) ||
-		  (ch->equipment[WEAR_ONHAND]->value[3]==9) )
-	{
-	    switch (x)
-	    {
-	    case 1:
-		act("You smash $N with the flat of your weapon, stunning $M!",TRUE,ch,0,target,TO_CHAR);
-		act("$n smashes $N with the flat of their weapon, stunning $M!",TRUE,ch,0,target,TO_ROOM);
-		act("$n smashes you with the flat of their weapon, stunning you!",TRUE,ch,0,target,TO_VICT);
-		break;
-	    case 2:
+      switch (x)
+      {
+        case 1:
+          act("You lunge forward and stun $N by stabbing $M in the eye!",TRUE,ch,0,target,TO_CHAR);
+          act("$n lunges forward and stuns $N by stabbing $M in the eye!",TRUE,ch,0,target,TO_ROOM);
+          act("$n lunges forward and stuns you by stabbing you in the eye!",TRUE,ch,0,target,TO_VICT);
+          if(number(1, 2) == 1) {
+            SET_BIT(target->affected_by, AFF_BLIND);
+            act("$N was blinded by your strike!",TRUE,ch,0,target,TO_CHAR);
+            act("$N suddenly grabs $S now bleeding eye!",TRUE,ch,0,target,TO_ROOM);
+            do_action(target,"",32);
+          }
+          break;
+        case 2:
+          act("With a lightning fast strike, you stun $N with a stab to their groin!",TRUE,ch,0,target,TO_CHAR);
+          act("$n suddenly lashes out at $N's groin and stuns $M with a wicked strike!",TRUE,ch,0,target,TO_ROOM);
+          act("Suddenly your mind is filled with pain as $n delivers a wicked strike to your groin!",TRUE,ch,0,target,TO_VICT);
+          do_action(target,"",32);
+          break;
+        default:
+          act("You deliver a nasty strike to $N's torso, stunning $M!",TRUE,ch,0,target,TO_CHAR);
+          act("$n delivers a wicked strike to $N's torso, stunning $M!",TRUE,ch,0,target,TO_ROOM);
+          act("Your mind is filled with pain as $n delivers you a wicked strike!",TRUE,ch,0,target,TO_VICT);
+          break;
+      }
+    }
+    else if ( (ch->equipment[WEAR_ONHAND]->value[3]==2) ||
+              (ch->equipment[WEAR_ONHAND]->value[3]==3) ||
+              (ch->equipment[WEAR_ONHAND]->value[3]==5) ||
+              (ch->equipment[WEAR_ONHAND]->value[3]==8) ||
+              (ch->equipment[WEAR_ONHAND]->value[3]==9) )
+    {
+      switch (x)
+      {
+        case 1:
+          act("You smash $N with the flat of your weapon, stunning $M!",TRUE,ch,0,target,TO_CHAR);
+          act("$n smashes $N with the flat of their weapon, stunning $M!",TRUE,ch,0,target,TO_ROOM);
+          act("$n smashes you with the flat of their weapon, stunning you!",TRUE,ch,0,target,TO_VICT);
+          break;
+        case 2:
           
-		act("$N is stunned by your wicked slash to $S face!",TRUE,ch,0,target,TO_CHAR);
-		act("$n suddenly delivers a wicked slash to $N face!",TRUE,ch,0,target,TO_ROOM);
-		act("Your mind is filled with pain as $n delivers a wicked slash to your face!",TRUE,ch,0,target,TO_VICT);
-		do_action(target,"",32);
-		break;
-	    default:
-		act("$N writhes in pain as $n stuns them with a slash to the knee!",TRUE,ch,0,target,TO_ROOM);
-		act("$N writhes in pain as you stun them with a slash to the knee!",TRUE,ch,0,target,TO_CHAR);
-		act("$n slashes at your knee, stunning you in pain!",TRUE,ch,0,target,TO_VICT);
-		break;
-	    }
-	}
-	else
-	{
-	    switch (x)
-	    {
-	    case 1:
-		act("You bring your weapon down on $N's head, stunning $M!",TRUE,ch,0,target,TO_CHAR);
-		act("$n suddenly smashes $N over the head, stunning $M!",TRUE,ch,0,target,TO_ROOM);
-		act("$n smashes you over the head, stunning you!",TRUE,ch,0,target,TO_VICT);
-		break;
-	    case 2:
-		act("$N's eyes flare with pain as you crush their leg, stunning $M!",TRUE,ch,0,target,TO_CHAR);
-		act("$N's eyes widen in pain as $n crushes their leg, stunning $M!",TRUE,ch,0,target,TO_ROOM);
-		act("Your eyes widen in pain as $n crushes your leg!",TRUE,ch,0,target,TO_VICT);
-		do_action(target,"",272);
-		break;
-	    default:
-		act("$N staggers as you deliver a tremendous blow to $S torso!",TRUE,ch,0,target,TO_CHAR);
-		act("$n hammers $N's torso with a tremendous blow, stunning $S!",TRUE,ch,0,target,TO_ROOM);
-		act("$n spanks you so hard that you are stunned in ectasy!",TRUE,ch,0,target,TO_VICT);
-		do_action(target,"",274);
-		break;
-	    }
-	}
-
-	stop_fighting(target);
-	if(!IS_PC(target))
-	    AddHated(target, ch);
-	stun_opponent(ch, target, SKILL_STUN, -4);
-	GET_POS(target) = POSITION_STUNNED;
+          act("$N is stunned by your wicked slash to $S face!",TRUE,ch,0,target,TO_CHAR);
+          act("$n suddenly delivers a wicked slash to $N face!",TRUE,ch,0,target,TO_ROOM);
+          act("Your mind is filled with pain as $n delivers a wicked slash to your face!",TRUE,ch,0,target,TO_VICT);
+          do_action(target,"",32);
+          break;
+        default:
+          act("$N writhes in pain as $n stuns them with a slash to the knee!",TRUE,ch,0,target,TO_ROOM);
+          act("$N writhes in pain as you stun them with a slash to the knee!",TRUE,ch,0,target,TO_CHAR);
+          act("$n slashes at your knee, stunning you in pain!",TRUE,ch,0,target,TO_VICT);
+          break;
+      }
+    }
+    else
+    {
+      switch (x)
+      {
+        case 1:
+          act("You bring your weapon down on $N's head, stunning $M!",TRUE,ch,0,target,TO_CHAR);
+          act("$n suddenly smashes $N over the head, stunning $M!",TRUE,ch,0,target,TO_ROOM);
+          act("$n smashes you over the head, stunning you!",TRUE,ch,0,target,TO_VICT);
+          break;
+        case 2:
+          act("$N's eyes flare with pain as you crush their leg, stunning $M!",TRUE,ch,0,target,TO_CHAR);
+          act("$N's eyes widen in pain as $n crushes their leg, stunning $M!",TRUE,ch,0,target,TO_ROOM);
+          act("Your eyes widen in pain as $n crushes your leg!",TRUE,ch,0,target,TO_VICT);
+          do_action(target,"",272);
+          break;
+        default:
+          act("$N staggers as you deliver a tremendous blow to $S torso!",TRUE,ch,0,target,TO_CHAR);
+          act("$n hammers $N's torso with a tremendous blow, stunning $S!",TRUE,ch,0,target,TO_ROOM);
+          act("$n spanks you so hard that you are stunned in ectasy!",TRUE,ch,0,target,TO_VICT);
+          do_action(target,"",274);
+          break;
+      }
     }
 
-    if(!ch->fighting )
-	set_fighting (ch,target);
+    stop_fighting(target);
+    if(!IS_PC(target))
+      AddHated(target, ch);
+    stun_opponent(ch, target, SKILL_STUN, -4);
+    GET_POS(target) = POSITION_STUNNED;
+  }
+
+  if(!ch->fighting )
+    set_fighting (ch,target);
 }
  
 void do_animal_friendship(struct char_data *ch, char *argument,int command)
@@ -614,10 +823,12 @@ void do_animal_friendship(struct char_data *ch, char *argument,int command)
   act ("You make friends with $N!",TRUE,ch,0,target,TO_CHAR);
   act ("$n puts out $s hands to make friends with $N and is successful!",TRUE,ch,0,target,TO_ROOM);
  
-  MakeCharmed(ch, target, GET_MAX_LEVEL(ch), SKILL_ANIMAL_FRIENDSHIP, 12);
-
   if (target->master)
     stop_follower(target, NULL, 0);
+
+  add_follower (target,ch);
+  fix_mob_bits (target);
+  SET_BIT(target->affected_by, AFF_CHARM);
 
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
@@ -785,230 +996,37 @@ int track(struct char_data *ch)
     return code;
 }
 
-class fletchery : public craft_event
+
+int go_direction(struct char_data *ch, int dir, int tracking)
 {
-    static craft_stage	stages[];
-
-public:
-    fletchery(char_data* player)
-	: craft_event(player, stages)
-    {
-    }
-
-    void complete(bool success)
-    {
-	struct obj_data*	obj;
-	struct char_data*	ch = player();
+    struct room_data *rp = real_roomp(ch->in_room);
+    struct room_data *new_room;
     
-	if(!ch)
-	    return;
-    
-	if(success)
+    if (ch->fighting)
+	return 0;
+    if (!IS_PC(ch))
+    {
+	new_room=real_roomp(rp->dir_option[dir]->to_room);
+	if(!tracking)
 	{
-	    /* build the final result */
-	    if(!(obj = make_object(OBJ_ARROW, VIRTUAL)))
-	    {
-		log("Serious screwup in do_fletchery");
-		return; 
-	    }
-
-	    obj->cost_per_day = GET_MAX_LEVEL(ch);
-	    obj->cost = GET_MAX_LEVEL(ch);
-	    obj->value[0] = 70 - 
-		GET_MAX_LEVEL(ch) * ch->skills[SKILL_FLETCHERY].learned / 100;
-	    obj->value[1] = 3 +
-		GET_MAX_LEVEL(ch) * ch->skills[SKILL_FLETCHERY].learned / 1000;
-	    obj->value[2] = obj->value[1];
-	    obj->value[3] = 1;
-
-	    obj_to_char(obj, ch);
+	    if(IS_SET(new_room->room_flags, NO_MOB))
+		return 0;
 	}
-	else
-	{
-	    LearnFromMistake(ch, SKILL_FLETCHERY, 1);
-	}
+	if(IS_SET(ch->mob_act, ACT_STAY_ZONE) &&
+	   new_room->zone != rp->zone)
+	    return 0;
     }
-};
-
-craft_stage	fletchery::stages[] =
-{
+    if (!IS_SET(EXIT(rp,dir)->exit_info, EX_CLOSED))
     {
-	PULSE_VIOLENCE * 2,	SKILL_FLETCHERY,	10,
-
-	"You look for something sturdy with which to make arrows.\n\r",
-	"$n begins looking carefully at the surrounding trees",
-
-	"You can't seem to find anything sturdy enough.\n\r",
-	"$n grunts and places $s hands on $s hips in exasperation.",
-
-	"You find an acceptable branch and begin crafting your arrow.\n\r",
-	"$n picks a long, slender branch and begins crafting $s arrow."
-    },
-    {
-	PULSE_VIOLENCE,		SKILL_FLETCHERY,	10,
-
-	"You try to attach the fletching to the shaft...\n\r",
-	"$n begins binding the fletching to the shaft...",
-
-	"You break your carefully picked shaft.\n\r",
-	"$n breaks the shaft, and throws the broken stick to the ground.",
-
-	"You craft a fine arrow.\n\r",
-	"$n smoothes the feathers and inspects $s newly made arrow."
-    },
-    {
-	0,			0,			0
+	do_move(ch, "", dir+1);
+	return 1;
     }
-};
-
-void do_fletchery(struct char_data *ch, char *argument, int command)
-{
-    struct obj_data *obj;
-
-    if (!can_do(ch, SKILL_FLETCHERY, FALSE))
-	return;
-
-    if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) 
+    else if ( IsHumanoid(ch) && !IS_SET(EXIT(rp,dir)->exit_info, EX_LOCKED) )
     {
-	send_to_char("You think you'd have better luck in a forest.\n\r", ch);
-	return;
+	open_door(ch, dir);
+	return 1;
     }
-
-    /* Let's force the people to have "components" for the arrow */
-    if (!(obj = ch->equipment[WEAR_OFFHAND]) || ObjVnum(obj) != OBJ_FEATHERS)
-    {
-	send_to_char("You need to hold some feathers to make arrows.\n\r",ch);
-	return;
-    }
-  
-    extract_obj(obj);
-
-    // drag out the actual construction    
-    (new fletchery(ch))->process(0);
+    return 0;
 }
 
-class bowyery : public craft_event
-{
-    static craft_stage	stages[];
 
-public:
-    bowyery(char_data* player)
-	: craft_event(player, stages)
-    {
-    }
-
-    void complete(bool success)
-    {
-	struct obj_data*	obj;
-	struct char_data*	ch = player();
-    
-	if(!ch)
-	    return;
-    
-	if(success)
-	{
-	    /* build the final result */
-	    if(!(obj = make_object(OBJ_BOW, VIRTUAL)))
-	    {
-		log("Serious screwup in do_bowyery.");
-		return;
-	    }
-
-	    obj->cost_per_day = GET_MAX_LEVEL(ch) * 100;
-	    obj->value[0] = GET_STR(ch);
-	    obj->value[1] = MIN(GET_STR(ch),
-				GET_MAX_LEVEL(ch) *
-				ch->skills[SKILL_BOWYERY].learned
-				/ 500);
-	    obj->value[2] = obj->value[1];
-	    obj->value[3] = 1;
-
-	    obj->weight = 7 + number(1, 3);
-
-	    obj_to_char(obj, ch);
-	}
-	else
-	    LearnFromMistake(ch, SKILL_BOWYERY, 1);
-    }
-};
-
-craft_stage	bowyery::stages[] = 
-{
-    {
-	PULSE_VIOLENCE,	SKILL_BOWYERY,		10,
-
-	"You begin to search for an appropriate tree.\n\r",
-	"$n begins searching through the woods for something.",
-
-	"You can't seem to find an appropriate tree.\n\r",
-	"$n stomps around in disgust.",
-
-	"You carefully look around and pick out an appropriate limb.\n\r",
-	"$n carefully cuts a long limb from its trunk."
-    },
-
-    {
-	PULSE_VIOLENCE,	SKILL_BOWYERY,		10,
-
-	"You begin bending the wood into the proper shape...\n\r",
-	"$n carefully wets the wood and begins bending it.",
-
-	"The wood shatters into splinters!\n\r",
-	"$n gasps in suprise as the limb suddenly shatters!",
-	    
-	"You slowly bend the limb into the proper shape.\n\r",
-	"$n smiles broadly as they bend the limb into the proper shape."
-    },
-      
-    {
-	PULSE_VIOLENCE,	SKILL_BOWYERY,		10,
-
-	"You take a length of catgut and begin stringing the bow...\n\r",
-	"$n takes a length of catgut and begins stringing the bow.",
-
-	"The string snaps and the bow is ruined!\n\r",
-	"The string suddenly snaps and the bow is ruined!",
-
-	"You carefully string the bow and admire your craftsmanship!\n\r",
-	"$n slowly runs $s hands over the bow, feeling its quality."
-    },
-    {
-	0,			0,			0
-    }
-};
-
-void do_bowyery(struct char_data *ch, char *argument, int command)
-{
-    if (!can_do(ch, SKILL_BOWYERY, FALSE))
-	return;
-
-    if (real_roomp(ch->in_room)->sector_type != SECT_FOREST) 
-    {
-	send_to_char("What are you going to do, make a stone bow?\n\r", ch);
-	return;
-    }
-
-    (new bowyery(ch))->process(0);
-}  
-
-void do_craft(struct char_data *ch, char *arg, int cmd)
-{
-    char buf[MAX_INPUT_LENGTH];
-
-    one_argument(arg,buf);
-
-    if(!buf) 
-    {
-	send_to_char("Have you been neglecting your thorazine lately?\n\r",ch);
-	return;
-    }
-
-    if (!str_cmp(buf, "arrow")) 
-	do_fletchery(ch,arg,cmd);
-    else if (!str_cmp(buf, "bow"))
-	do_bowyery(ch,arg,cmd);
-    else {
-	send_to_char("C'mon chief, select between: arrow & bow.\n\r",ch);
-	return;
-    }
-}   

@@ -1,8 +1,6 @@
 #ifndef CRAFT_H
 #define CRAFT_H
 
-#include "db.h"
-
 struct craft_stage
 {
     int			duration;
@@ -16,21 +14,13 @@ struct craft_stage
     char*		succ_to_room;
 };
 
-class craft_event : public event_t
+struct craft_event
 {
-public:
-    craft_event(char_data* player, craft_stage* stage);
-    ~craft_event(void);
-
-    void		process(int when);
-    virtual void	complete(bool success) = 0;
-    void		requeue(void);
-
-    char_data*		player(void) const	{ return FindChar(m_player); }
-
-protected:
-    CHARACTER		m_player;
-    craft_stage*	m_stage;
+    event_t		event;
+    CHARACTER		player;
+    craft_stage*	stage;
+    void		(*proc)(craft_event* event, int success);
+    void*		extra;
 };
 
 void start_craft(craft_event*	event,

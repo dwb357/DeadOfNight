@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:39 $
-*  $Revision: 1.12 $
+*  $Date: 1996/11/30 06:02:06 $
+*  $Revision: 1.11 $
 **************************************************************************/
 
 #include "config.h"
@@ -87,14 +87,6 @@ void boot_scripts(const char* file)
 	    unique_script++;
 }
 
-void kill_scripts(void)
-{
-    for(int i = top_of_scriptt - 1 ; i >= 0 ; --i)
-	if(script_index[i].proto)
-	    FREE(script_index[i].proto);
-
-    kill_index(script_index, top_of_scriptt);
-}
 
 struct script_data* make_script(int nr, int type)
 {
@@ -116,7 +108,7 @@ struct script_data* make_script(int nr, int type)
 	script_index[rl].proto = read_script(rl);
     
     if(script_index[rl].proto)
-	script = new script_data((script_data*) script_index[rl].proto);
+	script = clone_script((struct script_data*) script_index[rl].proto);
     else
 	script = NULL;
     
@@ -150,7 +142,7 @@ struct script_data *parse_script(FILE *script_f, int nr)
 
     virt = virt_script(nr);
 
-    script = new script_data;
+    CREATE(script, struct script_data, 1);    
 
     script->nr = nr;
     script->name = ss_fread(script_f);
@@ -158,7 +150,7 @@ struct script_data *parse_script(FILE *script_f, int nr)
 	bc += strlen(SCRIPT_NAME(script));
 
     fgets(buf, 100, script_f);
-    script->stype = parse_script_type(buf);
+    script->type = parse_script_type(buf);
 
     script->interest = interestDelete;
     
@@ -313,29 +305,21 @@ int virt_script(int real)
 }
 
 
-script_data::script_data(void)
+struct script_data *clone_script(struct script_data *script)
 {
-    name = 0;
-    nr = -1;
-    stype = 0;
-    trig_list = 0;
-    interest = 0;
-}
-
-script_data::script_data(script_data* script)
-{
+    struct script_data *clone;
     struct trigger_data **last, *i, *j;
 
+    CREATE(clone, struct script_data, 1);
+
     if (script->name)
-	name = ss_share(script->name);
-
-    nr = script->nr;
-    stype = script->stype;
-    interest = script->interest;
-
+	clone->name = ss_share(script->name);
+    clone->nr = script->nr;
+    clone->type = script->type;
+    clone->interest = script->interest;
     /* shouldn't copy a list of vars */
     
-    last = &trig_list;
+    last = &clone->trig_list;
     for (i = script->trig_list; i; i = i->next)
     {
 	CREATE(j, struct trigger_data, 1);
@@ -349,7 +333,10 @@ script_data::script_data(script_data* script)
 	*last = j;
 	last = &j->next;
     }
+
+    return clone;
 }
+
 
 void free_var_list(struct trig_var_data *var_list)
 {
@@ -367,25 +354,24 @@ void free_var_list(struct trig_var_data *var_list)
 
 
 /* release memory allocated for an script struct */
-script_data::~script_data(void)
+void free_script(struct script_data *script)
 {
     struct trigger_data *trg, *next_trg, *proto_trg = NULL;
 
     script_count--;
 
-    ss_free(name);
-    free_var_list(global_vars);
+    ss_free(script->name);
+    free_var_list(script->global_vars);
 
-    if (this != script_index[nr].proto)
-	proto_trg = trig_list;
+    if (script != script_index[script->nr].proto)
+	proto_trg = script->trig_list;
 	
-    for (trg = trig_list; trg; trg = next_trg)
+    for (trg = script->trig_list; trg; trg = next_trg)
     {
 	next_trg = trg->next;
 
 	ss_free(trg->sarg);
-	delete trg->wait_event;
-
+	event_cancel(trg->wait_event, 1);
 	free_var_list(trg->var_list);
 
 	/* free command list */
@@ -406,6 +392,8 @@ script_data::~script_data(void)
 	
 	FREE(trg);
     }
+
+    FREE(script);
 }
 
 

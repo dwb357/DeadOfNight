@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:40 $
-*  $Revision: 1.37 $
+*  $Date: 1996/11/30 06:02:10 $
+*  $Revision: 1.36 $
  ************************************************************************* */
 
 #include "config.h"
@@ -40,7 +40,8 @@
 #include "utils.h"
 #include "occur.h"
 #include "periodic.h"
-#include <stdarg.h>
+
+int affect_event(AffectTimer* timer, int now);
 
 void affect_modify(struct char_data *ch,byte loc, long mod,
 		   long bitv, bool add)
@@ -107,9 +108,6 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
 	    mod = -mod;
 	}
 	
-	if(bitv & AFF_PARALYSIS)
-	    update_pos(ch);
-
 	switch(loc)
 	{
 	case APPLY_NONE:
@@ -332,236 +330,79 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
     }
 }
 
-affected_type::affected_type(
-    char_data* holder, char_data* caster, 
-    int spell_type, word aff_type, 
-    word duration, int mana_cost,
-    ...	// byte location, dword modifier, FLAGS bitvector,
-    ) : event_t("affect: ch(%s) skill(%s)",
-		GET_NAME(holder), spell_name(aff_type))
+/* Insert an affect_type in a char_data structure
+   Automatically sets apropriate bits and apply's */
+struct affected_type* affect_to_char(struct char_data *ch,
+				     struct affected_type *af,
+				     event_func func)
 {
-    va_list	args;
-    int		count = 0;
-    raw_affect* aff;
-    byte	loc;
-
-    assert(holder);
-
-    m_holder = 0;
-    m_caster = caster ? caster->myIdent : 0;
-    m_type = aff_type;
-    m_duration = duration;
-    m_mana_cost = mana_cost;
-    m_next = 0;
-
-    va_start(args, mana_cost);
-    set_affects(args);
-    va_end(args);
-
-    apply(holder);
-}
-
-affected_type::affected_type(
-    char_data* h, char_data* c, 
-    int spell_type, word aff_type, 
-    word duration, int mana_cost,
-    va_list args
-    ) : event_t("affect: ch(%s) skill(%s)",
-		GET_NAME(h), spell_name(aff_type))
-{
-    va_list	ptr;
-    int		count = 0;
-    raw_affect* aff;
-    byte	loc;
-
-    assert(holder);
-
-    m_holder = 0;
-    m_caster = c ? c->myIdent : 0;
-    m_type = aff_type;
-    m_duration = duration;
-    m_mana_cost = mana_cost;
-    m_next = 0;
-
-    set_affects(args);
-
-    apply(h);
-}
-
-affected_type::affected_type(
-    char_data* h, char_data* c, 
-    int spell_type, word aff_type, 
-    word duration, int mana_cost,
-    int count, raw_affect* affs
-    ) : event_t("affect: ch(%s) skill(%s)",
-		GET_NAME(h), spell_name(aff_type))
-{
-    va_list	ptr;
-    int		count = 0;
-    raw_affect* aff;
-    byte	loc;
-
-    assert(holder);
-
-    m_holder = 0;
-    m_caster = c ? c->myIdent : 0;
-    m_type = aff_type;
-    m_duration = duration;
-    m_mana_cost = mana_cost;
-    m_next = 0;
-
-    set_affects(count, affs);
-
-    apply(h);
-}
-
-affected_type::~affected_type(void)
-{
-    remove();
-}
-
-void affected_type::set_affects(va_list args)
-{
-    va_list ptr;
-    int count;
-    raw_affect* aff;
-    byte location;
-
-    for(ptr = args, count = 0 ; va_arg(ptr, byte) != APPLY_LAST ; count++)
-    {
-	va_arg(ptr, dword);
-	va_arg(ptr, FLAGS);
-    }
-
-    m_count = count;
-    m_affs = new raw_affect[count];
-
-    for(ptr = args, aff = m_affs ; 
-	(location = va_arg(ptr, byte)) != APPLY_LAST ; 
-	count++, aff++)
-    {
-	assert(location >= APPLY_NONE && location <= APPLY_DRUNK);
-	aff->m_location = location;
-	aff->m_modifier = va_arg(ptr, dword);
-	aff->m_bitvector = va_arg(ptr, FLAGS);
-    }
-}
-
-void affected_type::set_affects(int count, raw_affect* affs)
-{
-    raw_affect* ptr;
-
-    m_count = count;
-    m_affs = new raw_affect[count];
-
-    for(ptr = m_affs ; count > 0 ; count--, ptr++, affs++)
-	*ptr = *affs;
-}
-
-void affected_type::apply(char_data* ch)
-{
-    m_next = ch->affected;
-    ch->affected = this;
-
-    m_holder = ch;
-
-    affect();
-}
-
-void affected_type::remove(void)
-{
-    char_data*		ch = holder();
-    affected_type**	ptr;
-
-    if(!ch)
-	return;
-
-    assert(ch->affected);
+    struct affected_type*	affected_alloc;
+    AffectTimer*		timer;
+    char			buf[256];
+    
+    CREATE(affected_alloc, struct affected_type, 1);
   
-    for(ptr = &ch->affected ; *ptr && *ptr != this ; ptr = &(*ptr)->m_next)
-	;
+    *affected_alloc = *af;
 
-    if(*ptr == this)
-    {
-	unaffect();
-	*ptr = (*ptr)->m_next;
+    affected_alloc->next = ch->affected;
+    ch->affected = affected_alloc;
+
+    affected_alloc->holder = ch;
+  
+    affect_modify(ch, af->location, af->modifier, af->bitvector, TRUE);
+
+    CREATE(timer, AffectTimer, 1);
+    timer->affect = affected_alloc;
+    affected_alloc->timer = (event_t*) timer;
+
+    sprintf(buf, "affect: ch(%s) skill(%s)",
+	    GET_NAME(ch), spell_name(affected_alloc->type));
+
+    event_queue_pulse((event_t*) timer,
+		      next_pulse(PULSE_PER_MUD_HOUR),
+		      func ? func : (event_func) affect_event,
+		      buf);
+    
+    return affected_alloc;
+}
+
+
+
+/* Remove an affected_type structure from a char (called when duration
+   reaches zero). Pointer *af must never be NIL! Frees mem and calls 
+   affect_location_apply                                                */
+void affect_remove( struct char_data *ch, struct affected_type *af )
+{
+  struct affected_type *hjp;
+  
+  assert(ch->affected);
+  
+  affect_modify(ch, af->location, af->modifier,
+		af->bitvector, FALSE);
+  
+  
+  /* remove structure *af from linked list */
+  
+  if (ch->affected == af) {
+    /* remove head of list */
+    ch->affected = af->next;
+  } else {
+    
+    for(hjp = ch->affected; (hjp->next) && (hjp->next != af); hjp = hjp->next);
+    
+    if (hjp->next != af) {
+      log("Could not locate affected_type in ch->affected. (handler.c, affect_remove)");
+      return;
     }
+    hjp->next = af->next; /* skip the af element */
+  }
+
+  event_cancel(af->timer, 1);
+  
+  FREE ( af );
 }
 
-void affected_type::affect(void)
-{
-    for(int i = 0 ; i < m_count ; ++i)
-	affect_modify(holder(), m_affs[i].m_location, m_affs[i].m_modifier, 
-		      m_affs[i].m_bitvector, TRUE);
-}
 
-void affected_type::unaffect(void)
-{
-    for(int i = 0 ; i < m_count ; ++i)
-	affect_modify(holder(), m_affs[i].m_location, m_affs[i].m_modifier, 
-		      m_affs[i].m_bitvector, FALSE);
-}
-
-void affected_type::abandon(void)
-{
-    m_caster = 0;
-}
-
-void affected_type::process(int)
-{
-    pay_costs();
-
-    if(m_duration < 0)
-	expire();
-    else
-	requeue();
-}
-
-void affected_type::expire(void)
-{
-    show_expire();
-    do_expire();
-    delete this;
-}
-
-void affected_type::show_expire(void)
-{
-    if((m_type > 0) && 
-       (m_type <= MAX_SKILLS) &&
-       (!m_next || (m_next->m_type != m_type)) &&
-       (*spell_wear_off_msg[m_type]))
-	print_ch(holder(), "%s\n\r", spell_wear_off_msg[m_type]);
-}
-
-void affected_type::do_expire(void)
-{
-}
-
-void affected_type::requeue(void)
-{
-    queue(next_pulse(PULSE_PER_MUD_HOUR), TRUE);
-}
-
-void affected_type::pay_costs(void)
-{
-    char_data*	c = caster();
-    char_data*	h = holder();
-
-    if(m_mana_cost)
-    {
-	if(m_duration > 0)
-	    m_duration--;
-
-	if(c && 
-	   GET_MANA(c) > m_mana_cost &&
-	   same_zone(h, c))
-	    use_mana(c, m_mana_cost);
-	else
-	    m_duration = -1;
-    }
-    else
-	m_duration--;
-}
 
 /* Call affect_remove with every spell of spelltype "skill" */
 void affect_from_char( struct char_data *ch, short skill)
@@ -570,9 +411,9 @@ void affect_from_char( struct char_data *ch, short skill)
   
     for(hjp = ch->affected; hjp; hjp = naf)
     {
-	naf = hjp->next();
-	if (hjp->type() == skill)
-	    delete hjp;
+	naf = hjp->next;
+	if (hjp->type == skill)
+	    affect_remove( ch, hjp );
     }  
 }
 
@@ -582,13 +423,9 @@ void bit_affect_from_char(struct char_data* ch, long bits)
   
     for(hjp = ch->affected; hjp; hjp = naf)
     {
-	naf = hjp->next();
-	for(int i = 0 ; i < hjp->count() ; ++i)
-	    if(hjp->bitvector(i) & bits)
-	    {
-		delete hjp;
-		break;
-	    }
+	naf = hjp->next;
+	if(hjp->bitvector & bits)
+	    affect_remove(ch, hjp);
     }
 }
 
@@ -599,8 +436,8 @@ bool affected_by_spell( struct char_data *ch, short skill )
 {
   struct affected_type *hjp;
   
-  for (hjp = ch->affected; hjp; hjp = hjp->next())
-    if ( hjp->type() == skill )
+  for (hjp = ch->affected; hjp; hjp = hjp->next)
+    if ( hjp->type == skill )
       return( TRUE );
   
   return( FALSE );
@@ -608,41 +445,73 @@ bool affected_by_spell( struct char_data *ch, short skill )
 
 
 
+struct affected_type* affect_join(struct char_data *ch,
+				  struct affected_type *af,
+				  bool avg_dur, bool avg_mod )
+{
+  struct affected_type *hjp;
+  
+  for (hjp = ch->affected; hjp; hjp = hjp->next) {
+    if ( hjp->type == af->type && hjp->location==af->location) {
+      
+      af->duration += hjp->duration;
+      if (avg_dur)
+	af->duration /= 2;
+      
+      af->modifier += hjp->modifier;
+      if (avg_mod)
+	af->modifier /= 2;
+      
+      affect_remove(ch, hjp);
+      return affect_to_char(ch, af, NULL);
+    }
+  }
+  return affect_to_char(ch, af, NULL);
+}
+
 void affect_remove_all(struct char_data* ch)
 {
     struct affected_type* aff;
     
     while((aff = ch->affected) != 0)
-	delete aff;
+    {
+	affect_modify(ch, aff->location, aff->modifier,
+		      aff->bitvector, FALSE);
+	ch->affected = aff->next;
+
+	event_cancel(aff->timer, 1);
+	
+	FREE(aff);
+    }
 }
     
 
 /* Return the effect of a piece of armor in position eq_pos */
 int apply_ac(struct char_data *ch, int eq_pos)
 {
-    assert(ch->equipment[eq_pos]);
+  assert(ch->equipment[eq_pos]);
   
-    if (!(GET_ITEM_TYPE(ch->equipment[eq_pos]) == ITEM_ARMOR))
-	return 0;
-  
-    switch (eq_pos) {
-    
-    case WEAR_BODY:
-	return (3*ch->equipment[eq_pos]->value[0]);  /* 30% */
-    case WEAR_HEAD:
-	return (2*ch->equipment[eq_pos]->value[0]);  /* 20% */
-    case WEAR_LEGS:
-	return (2*ch->equipment[eq_pos]->value[0]);  /* 20% */
-    case WEAR_FEET:
-	return (ch->equipment[eq_pos]->value[0]);    /* 10% */
-    case WEAR_HANDS:
-	return (ch->equipment[eq_pos]->value[0]);    /* 10% */
-    case WEAR_ARMS:
-	return (ch->equipment[eq_pos]->value[0]);    /* 10% */
-    case WEAR_OFFHAND:
-	return (ch->equipment[eq_pos]->value[0]);    /* 10% */
-    }
+  if (!(GET_ITEM_TYPE(ch->equipment[eq_pos]) == ITEM_ARMOR))
     return 0;
+  
+  switch (eq_pos) {
+    
+  case WEAR_BODY:
+    return (3*ch->equipment[eq_pos]->value[0]);  /* 30% */
+  case WEAR_HEAD:
+    return (2*ch->equipment[eq_pos]->value[0]);  /* 20% */
+  case WEAR_LEGS:
+    return (2*ch->equipment[eq_pos]->value[0]);  /* 20% */
+  case WEAR_FEET:
+    return (ch->equipment[eq_pos]->value[0]);    /* 10% */
+  case WEAR_HANDS:
+    return (ch->equipment[eq_pos]->value[0]);    /* 10% */
+  case WEAR_ARMS:
+    return (ch->equipment[eq_pos]->value[0]);    /* 10% */
+  case WEAR_OFFHAND:
+    return (ch->equipment[eq_pos]->value[0]);    /* 10% */
+  }
+  return 0;
 }
 
 /* Cycles through the equipped gear and checks to see if anything is of
@@ -782,7 +651,7 @@ void extract_char(struct char_data *ch)
 
     /* and affects */
     while((af = ch->affected) != 0)
-	delete af;
+	affect_remove(ch, af);
 
     if(IS_PC(ch))
 	count_objects = TRUE;
@@ -809,7 +678,7 @@ void extract_char(struct char_data *ch)
     for(j = 0 ; j < MAX_CHAR_TIMERS ; ++j)
 	if(ch->timers[j])
 	{
-	    delete ch->timers[j];
+	    event_cancel(ch->timers[j], 1);
 	    ch->timers[j] = 0;
 	}
     
@@ -847,9 +716,77 @@ void AddAffects( struct char_data *ch, struct obj_data *o)
     }
 }
 
+int affect_event(AffectTimer* timer, int)
+{
+    struct affected_type*	aff = timer->affect;
+    struct char_data*		caster = FindChar(aff->caster);
+    
+    if(aff->mana_cost)		// pay ongoing mana, if any
+    {
+	if(aff->duration > 0)	// decrement any duration associated
+	    aff->duration--;
+    
+	if(caster &&
+	   (GET_MANA(caster) > aff->mana_cost) &&
+	   same_zone(aff->holder, caster))
+	    use_mana(caster, aff->mana_cost);
+	else
+	    aff->duration = -1;
+    }
+    else
+	aff->duration--;
+    
+    if(aff->duration <= 0 && IS_SET(aff->bitvector, AFF_CHARM))
+    {
+	/* charm is special, the duration is just a delay until
+	   we start getting saves, we should probably find a better
+	   way of dealing with this, but for now it works */
+	if(!caster ||
+	   NewSkillSave(caster, aff->holder, aff->type,
+			aff->save_bonus, IMM_CHARM))
+	    aff->duration = -1;
+	else
+	{
+	    aff->save_bonus--;
+	    aff->duration = 0;
+	}
+    }
+    
+    if(aff->duration < 0)	/* worn off... */
+    {
+	if((aff->type > 0) && (aff->type <= MAX_SKILLS))
+	{
+	    if (!aff->next || (aff->next->type != aff->type))
+	    {
+		if (*spell_wear_off_msg[aff->type])
+		{
+		    send_to_char(spell_wear_off_msg[aff->type], aff->holder);
+		    send_to_char("\n\r", aff->holder);
+		}
+	    }
+	}
+
+	if (aff->expire_proc_pointer)
+	    (aff->expire_proc_pointer)(aff->holder, "", 0);
+	else
+	    affect_remove(aff->holder, aff);
+    }
+    else
+    {
+	/* not expired, requeue */
+	event_queue_pulse((event_t*) timer,
+			  next_pulse(PULSE_PER_MUD_HOUR),
+			  (event_func) affect_event,
+			  NULL);
+    }
+
+    return 1;
+}    
+
+
 void update_speed(struct char_data* ch)
 {
-    affected_type*	aff;
+    struct affected_type*	aff;
     
     if(!IS_PC(ch))
 	return;
@@ -858,10 +795,9 @@ void update_speed(struct char_data* ch)
     ch->mult_att = get_speed(ch);
 
     // update for direct affects
-    for(aff = ch->affected ; aff ; aff = aff->next())
-	for(int i = 0 ; i < aff->count() ; ++i)
-	    if(aff->location(i) == APPLY_SPEED)
-		ch->mult_att += aff->modifier(i);
+    for(aff = ch->affected ; aff ; aff = aff->next)
+	if(aff->location == APPLY_SPEED)
+	    ch->mult_att += aff->modifier;
     
     // update for object affects
     for(int i = 0 ; i < MAX_WEAR ; ++i)

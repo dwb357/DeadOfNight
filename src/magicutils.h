@@ -16,12 +16,14 @@ void RawSummon(struct char_data* v, struct char_data* ch);
 int wilderness(struct char_data *ch);
 void MakeCharmed(struct char_data* caster, struct char_data* victim,
 		 int level, int spell_type, int bonus);
-affected_type* MakeAffect(struct char_data* caster,
-			  struct char_data* target,
-			  int spell_type, int aff_type,
-			  int duration, int mana_cost,
-			  ...);		// modifier, location, bitvector
-
+struct affected_type* MakeAffect(struct char_data* caster,
+			       struct char_data* target,
+			       int spell_type,
+			       int aff_type, int modifier,
+			       int location, int bitvector,
+			       int duration, int mana_cost,
+			       bool add_affect, bool avg_dur, bool avg_mod,
+			       expire_proc exp_func, event_func ev_func);
 int underwater(struct char_data *ch);
 
 #endif
