@@ -521,7 +521,7 @@ Asha, The General. He looks at you and sighs. Then attacks!!
 Asha the Paladin. This man is huge! He has commanded armies to victory,
 all in the name of his God.
 ~
-98 100663460 -1000 A 6
+98 100663460 -300 A 6
 65 -20 -20 65d8+2954 7d8+34
 12054 0
 7 7 4 0 1312784 128
@@ -913,8 +913,8 @@ use~
 L
 20
 #10417
-bladed boots of asha~
-boots~
+boots bladed asha~
+a pair of bladed boots~
 A pair of razor tipped boots lay on the floor.
 ~
 use~
@@ -937,12 +937,12 @@ use~
 20000 0 0 0
 0 0 0
 #10419
-sword of asha~
-sword~
+asha sword sharp golden~
+a razor sharp sword~
 It is a razor sharp blade, with a golden hilt, lays here.
 ~
 use~
-5 33554465 24577 1073742827
+5 33554465 8193 1073742827
 0 8 7 5
 18 150000 150000
 A
@@ -955,7 +955,7 @@ L
 75
 #10420
 crested sword~
-sword~
+a crested sword~
 It's just a small sword with the crest of the temple on the hilt.
 ~
 use~
@@ -968,7 +968,7 @@ L
 30
 #10421
 small paring knife~
-knife~
+small paring knife~
 You see a small knife used to carve fruits.
 ~
 use~
@@ -983,7 +983,7 @@ L
 30
 #10422
 amulet auchindoun~
-amulet~
+a cracked amulet~
 A Small crest, cracked and beaten by time, lies here in the dust.
 ~
 use~
@@ -1001,32 +1001,32 @@ A
 L
 80
 #10423
-wand of speed~
+wand speed haste~
 wand~
 You see a small wand vibrating rapidly.
 ~
 use~
 3 33554432 16385 0
-20 1 1 198
+6 1 1 198
 2 45667 -1
 A
 2 2
 L
 60
 #10424
-potion of salvation~
+potion strength speckled green gold~
 potion~
 You see a small green and gold speckled potion.
 ~
 use~
 10 33554432 16385 0
-45 56 100 39
+45 39 0 0
 2 100000 100000
 L
 20
 #10425
-staff of the meek~
-Staff~
+staff meek rod~
+a small rod~
 You see a small rod. It has crests and jewels imbedded in its side.
 ~
 use~
@@ -1065,7 +1065,7 @@ L
 45
 #10427
 rusty knife~
-knife~
+a rusty knife~
 You see a small rusty knife.
 ~
 use~
@@ -1080,7 +1080,7 @@ L
 56
 #10428
 goggles of healing~
-goggles~
+a pair of goggles~
 A small pair of goggles, they seem to be changing color.
 ~
 use~
@@ -1097,7 +1097,7 @@ L
 71
 #10429
 crested sword~
-sword~
+a crested sword~
 It's just a small sword with the crest of the temple on the hilt.
 ~
 use~
@@ -1118,8 +1118,8 @@ use~
 5 0 0 0
 1 15 15
 #10431
-shield of asha~
-shield~
+shield asha gold silver~
+a gold and silver shield~
 A large dish laced with gold and silver.
 ~
 use~
@@ -1181,8 +1181,8 @@ M 0     10431     1     10416    Temple Guard
 G 1     10426     0
 M 0     10415     1     10440    asha
 G 1     10417     0          boots
-E 2     10431     0     18    shield
-E 3     10419     0     17    sword_asha
+E 2     10431     0     17    shield
+E 3     10419     0     16    sword_asha
 M 0     10420     1     10423    receptionist
 D 0 10423 1 1
 D 0 10423 3 1
