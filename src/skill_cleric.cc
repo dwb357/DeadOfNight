@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:18 $
-*  $Revision: 1.10 $
+*  $Date: 1997/06/25 06:22:01 $
+*  $Revision: 1.12 $
 */
 #include "config.h"
 
@@ -242,7 +242,7 @@ static craft_stage last_rite_stages[] =
 	"$n begins to dig a hole in the ground.",
 
 	"Damn!  A rock, can't finish it here.\n\r",
-	"$n mutters as his shovel hits a rock.",
+	"$n mutters as $s shovel hits a rock.",
 
 	"You finish your hole and plant the corpse.\n\r",
 	"$n finishs the grave and says a few words over the corpse."

@@ -3,9 +3,9 @@
  *  Usage : Informative commands.                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1997/06/28 02:12:54 $
-*  $Revision: 1.89 $
+*  $Author: egreen $
+*  $Date: 1997/07/01 01:57:12 $
+*  $Revision: 1.90 $
  ***************************************************************************/
 
 #include "config.h"
@@ -3092,6 +3092,13 @@ void delete_player(const char* name, struct char_data* ch)
 void do_delete(struct char_data* ch, char* arg, int cmd)
 {
     struct char_data*	target;
+
+    if (!IS_PC(ch) || !ch->desc)
+    {
+	send_to_char("You pretend the world disappears.", ch);
+	act("$n pretends the world disappears.",
+	    true, ch, NULL, NULL, TO_ROOM);
+    }
     
     while(isspace(*arg))
 	arg++;

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/13 20:32:55 $
-*  $Revision: 1.53.2.1 $
+*  $Date: 1997/06/25 06:21:56 $
+*  $Revision: 1.55 $
 */
 
 #include "config.h"
@@ -651,18 +651,45 @@ void reconnect(struct descriptor_data* d, struct char_data* ch)
 void create_player(struct char_data* ch)
 {
     char*	pwd = crypt(ss_data(ch->password), GET_NAME(ch));
-
-    ss_free(ch->password);
-    ch->password = ss_make(pwd);
-
-    STATE(ch->desc) = CON_PLAYING;
+    struct char_data*		tch;
     
-    ch->desc->prompt_timer = 1;
-    
-    char_to_world(ch);
-    char_to_room(ch, ROOM_WOMB);
 
-    do_look(ch, "", 0);
+    // do one last check for player dupping before entering the game
+    // We can't just use the check reconnect, because the passwds might
+    // be different (different people creating same char at same time)
+    EACH_CHARACTER(c_iter, tch)
+    {
+	if(tch->desc != ch->desc &&
+	   tch != ch &&
+	   IS_PC(tch) &&
+	   !str_cmp(GET_REAL_NAME(ch), GET_REAL_NAME(tch)))
+	    break;
+    }
+    END_AITER(c_iter);
+
+    if (tch)
+    {
+	// Theres a double!  Start over
+	SEND_TO_Q("Someone just stole your name!  Try again.\n\rName: ",
+		  ch->desc);
+	STATE(ch->desc) = CON_NAME;
+	ch->desc->character = NULL;
+	delete ch;
+    }
+    else
+    {
+	ss_free(ch->password);
+	ch->password = ss_make(pwd);
+
+	STATE(ch->desc) = CON_PLAYING;
+    
+	ch->desc->prompt_timer = 1;
+	
+	char_to_world(ch);
+	char_to_room(ch, ROOM_WOMB);
+
+	do_look(ch, "", 0);
+    }
 }	
 
 bool show_motd(struct descriptor_data* d, bool imm)
