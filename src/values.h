@@ -654,4 +654,38 @@
 #define WEAPON_SPEAR	13
 #define WEAPON_HIT	14
 
+// formerly in cmdtab.h
+#define	whDead		(1 << POSITION_DEAD)
+#define	whMortal	(1 << POSITION_MORTALLYW)
+#define whIncap		(1 << POSITION_INCAP)
+#define whStunned	(1 << POSITION_STUNNED)
+#define whSleeping	(1 << POSITION_SLEEPING)
+#define whResting	(1 << POSITION_RESTING)
+#define whSitting	(1 << POSITION_SITTING)
+#define whStanding	(1 << POSITION_STANDING)
+
+#define whActing	(1 << PS_POSITION_ACTING)
+#define whMounted	(1 << PS_POSITION_MOUNTED)
+#define	whFighting	(1 << PS_POSITION_FIGHTING)
+
+/* define a few common abbreviations */
+#define WHILE_DEAD	(~whActing)
+#define WHILE_AWAKE	(whResting | whSitting | whStanding | \
+			 whMounted | whFighting)
+#define WHILE_SLEEPING	(whSleeping | whResting | whSitting | whStanding)
+#define WHILE_RESTING	(whResting | whSitting | whStanding)
+#define WHILE_SITTING	(whSitting | whStanding)
+#define	WHILE_STANDING	(whStanding)
+
+
+#define SPELL_TYPE_SPELL   0
+#define SPELL_TYPE_POTION  1
+#define SPELL_TYPE_WAND    2
+#define SPELL_TYPE_STAFF   3
+#define SPELL_TYPE_SCROLL  4
+#define SPELL_TYPE_SKILL   5
+#define SPELL_TYPE_SONG	   6
+
+
+
 #endif

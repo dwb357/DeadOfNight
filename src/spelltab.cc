@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/07/23 05:51:54 $
-*  $Revision: 1.44 $
+*  $Date: 1998/08/02 21:12:42 $
+*  $Revision: 1.45 $
  */
 
 #include "config.h"
@@ -187,11 +187,22 @@ void spell_info::do_spell(byte level, struct char_data* ch, int type,
 	break;
 
     case SPELL_TYPE_STAFF:	/* area affect */
-    case SPELL_TYPE_SONG:
+    staff:
 	if(IS_SET(targets, TAR_AREA))
 	    spell(level, ch, type, victim, obj);
 	else if(IS_SET(targets, TAR_SELF_ONLY))
 	    spell(level, ch, type, ch, NULL);
+	else if(IS_SET(targets, TAR_VIOLENT))
+	    do_area_attack(level, ch, type);
+	else
+	    do_area_spell(level, ch, type);
+	return;
+
+    case SPELL_TYPE_SONG:
+	if(!IS_SET(targets, TAR_SONG))
+	    goto staff;
+	if(!IS_SET(targets, TAR_AREA))
+	    spell(level, ch, type, ch, obj);
 	else if(IS_SET(targets, TAR_VIOLENT))
 	    do_area_attack(level, ch, type);
 	else

@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/17 07:35:34 $
-*  $Revision: 1.97 $
+*  $Date: 1998/08/02 21:12:30 $
+*  $Revision: 1.98 $
 ************************************************************************* */
 
 #include "config.h"
@@ -42,7 +42,6 @@
 #include "hero.h"
 #include "values.h"
 #include "skills.h"
-#include "cmdtab.h"
 #include "engine.h"
 
 /************************/

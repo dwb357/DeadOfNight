@@ -2,8 +2,8 @@
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/07/23 05:51:54 $
-*  $Revision: 1.44 $
+*  $Date: 1998/08/02 21:12:39 $
+*  $Revision: 1.1 $
  */
 
 #include "config.h"
@@ -20,7 +20,6 @@
 #include "spelltab.h"
 #include "spell_proc.h"
 #include "eng_procs.h"
-#include "cmdtab.h"
 #include "multiclass.h"
 
 typedef  void (*spell_proc)(byte level, struct char_data *ch,
@@ -1110,7 +1109,7 @@ static GlueSpell_t register_steal(
 	steal_levels
 );
 
-static byte throw_levels[] = {  0, 0, 0, 9, 0, 0, 0, 0, 0, 0  };
+static byte throw_levels[] = {  0, 0, 0, 9, 0, 0, 0, 0, 0, 11  };
 static GlueSpell_t register_throw(
 	 "throw", 135, 5, 0,
 	WHILE_STANDING,
@@ -1580,7 +1579,7 @@ static GlueSpell_t register_doorbash(
 	doorbash_levels
 );
 
-static byte track_levels[] = {  0, 0, 15, 10, 15, 0, 0, 10, 0, 0  };
+static byte track_levels[] = {  0, 0, 15, 10, 15, 0, 0, 10, 0, 10  };
 static GlueSpell_t register_track(
 	 "track", 180, 5, 0,
 	WHILE_STANDING,
@@ -1590,7 +1589,7 @@ static GlueSpell_t register_track(
 	track_levels
 );
 
-static byte disarm_levels[] = {  0, 0, 10, 15, 10, 0, 0, 15, 0, 0  };
+static byte disarm_levels[] = {  0, 0, 10, 15, 10, 0, 0, 15, 0, 22  };
 static GlueSpell_t register_disarm(
 	 "disarm", 183, 5, 0,
 	WHILE_STANDING,
@@ -1610,7 +1609,7 @@ static GlueSpell_t register_push(
 	push_levels
 );
 
-static byte dodge_levels[] = {  0, 0, 4, 7, 8, 0, 0, 8, 0, 7, 0  };
+static byte dodge_levels[] = {  0, 0, 4, 7, 8, 0, 0, 8, 0, 7, 10  };
 static GlueSpell_t register_dodge(
 	 "dodge", 186, 5, 0,
 	WHILE_STANDING,
@@ -1938,16 +1937,6 @@ static GlueSpell_t register_slow(
 	spell_slow,
 	0, 0,
 	slow_levels
-);
-
-static byte sing_levels[] = {  0, 0, 0, 0, 0, 0, 0, 0, 0, 1 };
-static GlueSpell_t register_sing(
-	 "sing", SKILL_SING, 5, 10,
-	WHILE_STANDING,
-	TAR_SKILL,
-	0,
-	0, 0,
-	sing_levels
 );
 
 static byte climb_levels[] = {  0, 0, 0, 3, 0, 0, 0, 0, 0, 0  };

@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/04/01 05:46:37 $
-*  $Revision: 1.4 $
+*  $Date: 1998/08/02 21:12:43 $
+*  $Revision: 1.5 $
 */
 
 #include <map>
@@ -61,9 +61,18 @@ public:
     virtual void do_area_spell(byte level, char_data* caster, int type);
 
     virtual bool CanLearn(char_data* ch);
-    virtual const char* type(void) const {
-	return (targets & TAR_SKILL) ? "Skill" :
-	    ((targets & TAR_SONG) ? "Song" : "Spell");
+    virtual const char* stype(void) const {
+	switch(type())
+	{
+	case SPELL_TYPE_SPELL:	return "Spell";
+	case SPELL_TYPE_SKILL:	return "Skill";
+	case SPELL_TYPE_SONG:	return "Song";
+	}
+	return "Unknown";
+    }
+    virtual int type(void) const {
+	return (targets & TAR_SKILL) ? SPELL_TYPE_SKILL :
+	    ((targets & TAR_SONG) ? SPELL_TYPE_SONG : SPELL_TYPE_SPELL);
     }
 
     typedef map<int,spell_info*,less<int> >	spell_list_t;
@@ -134,12 +143,13 @@ class SkillInfo : public spell_info {
 public:
     SkillInfo(const char* iName,
 	      int iNumber,
-	      int iBeats,
-	      int iMinPos,
 	      int iFlags,
-	      byte* iLevels)
-	: spell_info(iName, iNumber, iBeats, 0, 
-		     iMinPos, (iFlags | TAR_SKILL) & ~TAR_SONG, iLevels)
+	      byte* iLevels,
+	      int iBeats = 0,
+	      int iMana = 0,
+	      int iMinPos = WHILE_STANDING)
+	: spell_info(iName, iNumber, iBeats, iMana, iMinPos, 
+		     (iFlags | TAR_SKILL) & ~TAR_SONG, iLevels)
 	{
 	}
 };
@@ -179,6 +189,10 @@ public:
 #define REGISTER_SPELL(name, ma, cl, wa, th, pa, dr, ps, ra, sh, ba)	\
 byte SPELL_CLASS(name)::levels[] = { ma, cl, wa, th, pa, dr, ps, ra, sh, ba};\
 static SPELL_CLASS(name) name##_register;
+
+#define REGISTER_SKILL(name, num, tar, ma, cl, wa, th, pa, dr, ps, ra, sh, ba) \
+static byte name##_levels[] = { ma, cl, wa, th, pa, dr, ps, ra, sh, ba};\
+static SkillInfo name##_register(#name, num, tar, name##_levels);
 
 #endif
 

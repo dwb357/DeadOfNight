@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/23 05:55:23 $
-*  $Revision: 1.55 $
+*  $Date: 1998/08/02 21:12:19 $
+*  $Revision: 1.56 $
 ************************************************************************* */
 
 #include "config.h"
@@ -16,6 +16,7 @@
 #if USE_stdlib
 #include <stdlib.h>
 #endif
+#include <stack.h>
     
 #include "structs.h"
 #include "comm.h"
@@ -42,6 +43,7 @@
 #include "unistd.h"
 #include "sblock.h"
 #include "shop.h"
+#include <vector>
 
 /* external declarations we shouldn't have to make... */
 #ifdef __cplusplus
@@ -282,70 +284,7 @@ void do_not_here(struct char_data *ch, char *argument, int cmd)
 	send_to_char("Sorry, but you cannot do that here!\n\r",ch);
 }
 
-void do_practice(struct char_data *ch, char *arg, int cmd) 
-{
-    bool told = false;
-    int clss;
-    string_block sb;
-    spell_info::iterator it;
 
-    for ( ; isspace(*arg); arg++);
-  
-    if (!arg || (clss = WhichClass(*arg)) < 0)
-    {
-	send_to_char("Which class? Try <m|c|w|t|p|d|s|r|h>\n\r",ch);
-	return;
-    }
-  
-    for (told = 0, it = spell_info::begin() ; it != spell_info::end() ; ++it)
-    {
-	spell_info* spell = (*it).second;
-
-	if (!(spell->targets & TAR_SKILL) && spell->min_level[clss])
-	{
-	    if(!told++)
-	    {
-		sb.printf("%ss have the following spells:\n", 
-			  pc_class_types[clss]);
-		sb.append("Level  Spell\n");
-	    }
-	    if (GET_LEVEL(ch, clss) && ch->skills)
-		sb.printf("[%2d]   %-20s (%s)\n\r",
-			  spell->min_level[clss], spell->name,
-			  how_good(ch->skills[spell->skill].learned));
-	    else
-		sb.printf("[%2d]   %-20s\n\r",
-			  spell->min_level[clss], spell->name);
-	}
-    }
-
-    if(told)
-	sb.append("\n\r");
-
-    for (told = 0, it = spell_info::begin() ; it != spell_info::end() ; ++it)
-    {
-	spell_info* spell = (*it).second;
-
-	if ((spell->targets & TAR_SKILL) && spell->min_level[clss])
-	{
-	    if(!told++)
-	    {
-		sb.printf("%ss have the following skills:\n", 
-			  pc_class_types[clss]);
-		sb.append("Level  Skill\n");
-	    }
-	    if (GET_LEVEL(ch, clss) && ch->skills)
-		sb.printf("[%2d]   %-20s (%s)\n\r",
-			 spell->min_level[clss], spell->name,
-			 how_good(ch->skills[spell->skill].learned));
-	    else
-		sb.printf("[%2d]   %-20s\n\r",
-			  spell->min_level[clss], spell->name);
-	}
-    }
-
-    sb.page_string(ch);
-}
 
 void do_idea(struct char_data *ch, char *argument, int cmd)
 {

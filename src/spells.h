@@ -3,8 +3,8 @@
 *  Usage : Spells                                                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/17 07:35:37 $
-*  $Revision: 1.18 $
+*  $Date: 1998/08/02 21:12:42 $
+*  $Revision: 1.19 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -241,29 +241,37 @@
 #define SKILL_REPAIR		     207
 #define SKILL_CHARGE		     208
 
-// bard skills added 7/28/98
+// bard skills added 8/3/98
 #define SKILL_PLAY		     209
 #define SKILL_TUNE		     210
 #define SKILL_INSTRUMENT	     211
-#define SKILL_IMPROMPTU		     212
+#define SKILL_ACAPPELLA		     212
 #define SKILL_LORE		     213
 #define SKILL_RIDDLE		     214
 #define SKILL_TAUNT		     215
+#define SKILL_JUGGLE		     216
+#define SKILL_SWINDLE		     217
+#define SKILL_HARMONY		     218
+#define SKILL_DANCE		     219
+#define SKILL_RETURN		     220
 
-// bard songs also added 7/28/98
-#define SONG_WABBIT		     216
-#define SONG_LIFE		     217
-#define SONG_HIHO		     218
-#define SONG_SANDMAN		     219
-#define SONG_ERIK		     220
-#define SONG_DRINK		     221
-#define SONG_HOME		     222
-#define SONG_MASQUERADE		     223
-#define SONG_ANGEL		     224
-#define SONG_SILENCE		     225
-#define SONG_WAR		     226
-#define SONG_BLESS		     227
-#define SONG_BANSHEE		     228
+// bard songs also added 8/3/98
+#define SONG_WABBIT		     221
+#define SONG_LIFE		     222
+#define SONG_HIHO		     223
+#define SONG_SANDMAN		     224
+#define SONG_ERIK		     225
+#define SONG_DRINK		     226
+#define SONG_HOME		     227
+#define SONG_MASQUERADE		     228
+#define SONG_ANGEL		     229
+#define SONG_SILENCE		     230
+#define SONG_WAR		     231
+#define SONG_BLESS		     232
+#define SONG_BANSHEE		     233
+#define SONG_BRAIN_DAMAGE	     234
+#define SONG_JUDAS		     235
+#define SONG_DANCING		     236
 
 	
 #define MAX_SKILLS		     300
@@ -311,12 +319,3 @@
 #define SAVING_PETRI  2
 #define SAVING_BREATH 3
 #define SAVING_SPELL  4
-
-
-#define SPELL_TYPE_SPELL   0
-#define SPELL_TYPE_POTION  1
-#define SPELL_TYPE_WAND    2
-#define SPELL_TYPE_STAFF   3
-#define SPELL_TYPE_SCROLL  4
-#define SPELL_TYPE_SONG	   5
-

@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1998/06/11 03:38:24 $
- *  $Revision: 1.20 $
+ *  $Date: 1998/08/02 21:12:33 $
+ *  $Revision: 1.21 $
  */
 
 #include "config.h"
@@ -25,10 +25,57 @@
 #include "engine.h"
 #include "hero.h"
 #include "channels.h"
+#include "sblock.h"
+
+#include <vector>
+#include <stack.h>
 
 void ShowPracs(struct char_data* ch, int max, int clss);
 void PracSpell(struct char_data* ch, int max, int clss, char* arg);
 int GainLevel(struct char_data *ch, int clss, struct char_data* mast);
+
+class skill_sorter
+{
+public:
+    skill_sorter(void)		{ mClss = 0;    }
+
+    void set_class(int iClss)	{ mClss = iClss; }
+
+    bool operator()(const spell_info*& a, const spell_info*& b) const {
+	if(a->type() < b->type())
+	    return false;
+	else if(a->type() > b->type())
+	    return true;
+	else
+	    return a->min_level[mClss] > b->min_level[mClss];
+    }
+
+private:
+    int mClss;
+};
+
+class sorted_skills :
+    public priority_queue< vector<spell_info*>, skill_sorter>
+{
+public:
+    sorted_skills(int clss, int max = -1) {
+	spell_info*		spell;
+	spell_info::iterator	it;
+
+	comp.set_class(clss);
+
+	for(it = spell_info::begin() ; it != spell_info::end() ; ++it)
+	{
+	    spell = (*it).second;
+	
+	    if(!spell->min_level[clss])
+		continue;
+
+	    if(max == -1 || spell->min_level[clss] < max)
+		push(spell);
+	}
+    }
+};
 
 /*************************/
 /*** Guildmaster procs ***/
@@ -62,7 +109,6 @@ int GuildMaster(struct char_data* mast, struct char_data* ch,
     
 	    if(!mast ||
 	       check_soundproof(ch) ||
-	       IS_IMMORTAL(ch) ||
 	       !ch->skills ||
 	       !HasClass(ch, mask))
 		return FALSE;
@@ -141,58 +187,58 @@ int GainLevel(struct char_data *ch, int clss, struct char_data* mast)
 
 void ShowPracs(struct char_data* ch, int max, int clss)
 {
-    spell_info::iterator i;
     int told;
     int level = GET_LEVEL(ch, clss);
-    
-    print_ch(ch, "You have got %d practice sessions left.\n\r",
-	     ch->spells_to_learn);
-    
+
     if(level < max)
 	max = level;
+
+    print_ch(ch, "You have got %d practice sessions left.\n\r\n\r",
+	     ch->spells_to_learn);
     
-    told = 0;
-    for(i = spell_info::begin() ; i != spell_info::end() ; ++i)
-    {
-	spell_info*	spell = (*i).second;
+    sorted_skills	skills(clss, max);
+    spell_info*		spell;
 
-	if((spell->targets & TAR_SKILL) &&
-	   (spell->min_level[clss]) &&
-	   (spell->min_level[clss] <= max) &&
-	   !(spell->targets & TAR_NOTEACH))
+    if(!skills.empty() && skills.top()->type() == SPELL_TYPE_SPELL)
+    {
+	send_to_char("You can practice the following spells:\n\r", ch);
+	do
 	{
-	    if(!told)
-	    {
-		told++;
-		send_to_char("You can practice the following skills:\n\r", ch);
-	    }
+	    spell = skills.top();
+	    skills.pop();
 	    print_ch(ch,"[%d] %s (%s)\n\r",
-		    spell->min_level[clss], spell->name,
-		    how_good(ch->skills[spell->skill].learned));
-	}
-    }
-    if(told)
+		     spell->min_level[clss], spell->name,
+		     how_good(ch->skills[spell->skill].learned));
+	} while(!skills.empty() && skills.top()->type() == SPELL_TYPE_SPELL);
 	send_to_char("\n\r", ch);
-
-    told = 0;
-    for(i = spell_info::begin() ; i != spell_info::end() ; ++i)
+    }
+    if(!skills.empty() && skills.top()->type() == SPELL_TYPE_SKILL)
     {
-	spell_info*	spell = (*i).second;
-
-	if(!(spell->targets & TAR_SKILL) &&
-	   (spell->min_level[clss]) &&
-	   (spell->min_level[clss] <= max) &&
-	   !(spell->targets & TAR_NOTEACH))
+	send_to_char("You can practice the following skills:\n\r", ch);
+	do
 	{
-	    if(!told)
-	    {
-		told++;
-		send_to_char("You can practice the following spells:\n\r", ch);
-	    }
+	    spell = skills.top();
+	    skills.pop();
+
 	    print_ch(ch,"[%d] %s (%s)\n\r",
-		    spell->min_level[clss], spell->name,
-		    how_good(ch->skills[spell->skill].learned));
-	}
+		     spell->min_level[clss], spell->name,
+		     how_good(ch->skills[spell->skill].learned));
+	} while(!skills.empty() && skills.top()->type() == SPELL_TYPE_SKILL);
+	send_to_char("\n\r", ch);
+    }
+    if(!skills.empty() && skills.top()->type() == SPELL_TYPE_SONG)
+    {
+	send_to_char("You can practice the following skills:\n\r", ch);
+	do
+	{
+	    spell = skills.top();
+	    skills.pop();
+
+	    print_ch(ch,"[%d] %s (%s)\n\r",
+		     spell->min_level[clss], spell->name,
+		     how_good(ch->skills[spell->skill].learned));
+	} while(!skills.empty() && skills.top()->type() == SPELL_TYPE_SONG);
+	send_to_char("\n\r", ch);
     }
 }
 
@@ -417,5 +463,91 @@ int shifter_guildmasters (struct char_data *targ, struct char_data *ch,
 {
     return GuildMaster(targ, ch, type, cmd, (char *) arg,
 		       SHIFTER_LEVEL_IND, NULL, NULL);
+}
+
+
+void do_practice(struct char_data *ch, char *arg, int cmd) 
+{
+    int clss;
+    string_block sb;
+
+    for ( ; isspace(*arg); arg++);
+  
+    if (!arg || (clss = WhichClass(*arg)) < 0)
+    {
+	send_to_char("Which class? Try <m|c|w|t|p|d|s|r|h>\n\r",ch);
+	return;
+    }
+  
+    sorted_skills	skills(clss);
+    spell_info*		spell;
+
+    if(!skills.empty() && skills.top()->type() == SPELL_TYPE_SPELL)
+    {
+	sb.printf("%ss have the following spells:\n", pc_class_types[clss]);
+	sb.append("Level  Spell\n");
+
+	do
+	{
+	    spell = skills.top();
+	    skills.pop();
+
+	    if (GET_LEVEL(ch, clss) && ch->skills)
+		sb.printf("[%2d]   %-20s (%s)\n\r",
+			  spell->min_level[clss], spell->name,
+			  how_good(ch->skills[spell->skill].learned));
+	    else
+		sb.printf("[%2d]   %-20s\n\r",
+			  spell->min_level[clss], spell->name);
+	} while(!skills.empty() && skills.top()->type() == SPELL_TYPE_SPELL);
+
+	sb.append("\n\r");
+    }
+
+    if(!skills.empty() && skills.top()->type() == SPELL_TYPE_SKILL)
+    {
+	sb.printf("%ss have the following skills:\n", pc_class_types[clss]);
+	sb.append("Level  Skill\n");
+
+	do
+	{
+	    spell = skills.top();
+	    skills.pop();
+
+	    if (GET_LEVEL(ch, clss) && ch->skills)
+		sb.printf("[%2d]   %-20s (%s)\n\r",
+			  spell->min_level[clss], spell->name,
+			  how_good(ch->skills[spell->skill].learned));
+	    else
+		sb.printf("[%2d]   %-20s\n\r",
+			  spell->min_level[clss], spell->name);
+	} while(!skills.empty() && skills.top()->type() == SPELL_TYPE_SKILL);
+
+	sb.append("\n\r");
+    }
+
+    if(!skills.empty() && skills.top()->type() == SPELL_TYPE_SONG)
+    {
+	sb.printf("%ss have the following songs:\n", pc_class_types[clss]);
+	sb.append("Level  Song\n");
+
+	do
+	{
+	    spell = skills.top();
+	    skills.pop();
+
+	    if (GET_LEVEL(ch, clss) && ch->skills)
+		sb.printf("[%2d]   %-20s (%s)\n\r",
+			  spell->min_level[clss], spell->name,
+			  how_good(ch->skills[spell->skill].learned));
+	    else
+		sb.printf("[%2d]   %-20s\n\r",
+			  spell->min_level[clss], spell->name);
+	} while(!skills.empty() && skills.top()->type() == SPELL_TYPE_SONG);
+
+	sb.append("\n\r");
+    }
+
+    sb.page_string(ch);
 }
 

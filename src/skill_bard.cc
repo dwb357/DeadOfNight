@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/20 02:23:43 $
-*  $Revision: 1.16 $
+*  $Date: 1998/08/02 21:12:32 $
+*  $Revision: 1.17 $
 */
 #include "config.h"
 
@@ -36,7 +36,23 @@
 #include "spell_util.h"
 #include "vnum.h"
 #include "skills.h"
-#include "cmdtab.h"
+
+#define BARD_SKILL(name, skill, targets, level) \
+REGISTER_SKILL(name, skill, targets, 0, 0, 0, 0, 0, 0, 0, 0, 0, level)
+
+BARD_SKILL(sing, SKILL_SING, 0, 1);
+BARD_SKILL(play, SKILL_PLAY, 0, 1);
+BARD_SKILL(juggle, SKILL_JUGGLE, 0, 5);
+BARD_SKILL(swindle, SKILL_SWINDLE, 0, 6);
+BARD_SKILL(riddle, SKILL_RIDDLE, 0, 12);
+BARD_SKILL(tune, SKILL_TUNE, 0, 15);
+BARD_SKILL(instrument, SKILL_INSTRUMENT, 0, 15);
+BARD_SKILL(lore, SKILL_LORE, 0, 15);
+BARD_SKILL(taunt, SKILL_TAUNT, 0, 18);
+BARD_SKILL(harmony, SKILL_HARMONY, 0, 19);
+BARD_SKILL(acappella, SKILL_ACAPPELLA, 0, 30);
+BARD_SKILL(dance, SKILL_DANCE, 0, 20);
+BARD_SKILL(return, SKILL_RETURN, 0, 25);
 
 struct bardic_song_t
 {
@@ -96,6 +112,13 @@ public:
 	    return;
 	}
     
+	// 8/1/98 - dwb - bards become visible when singing 3rd line
+	if(m_line == 2)
+	{
+	    bit_affect_from_char(ch, AFF_INVISIBLE);
+	    REMOVE_BIT(ch->affected_by, AFF_INVISIBLE);
+	}
+
 	line = song->lines[m_line];
 	if(*line == '*')
 	{
@@ -437,71 +460,4 @@ class SPELL_CLASS(sugar_plum) : public SongInfo
 	victim->exp = 0;
     }
 };
-REGISTER_SPELL(sugar_plum, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-
-
-#if 0
-static byte play_instrument_levels[NCLASS] = {  0, 0, 0, 0, 0, 0, 0, 0, 0, 0  };
-static GlueSpell_t register_play_instrument(
-	 "play instrument", SKILL_PLAY, 0, 0,
-	0,
-	TAR_SKILL,
-	NULL, NULL, NULL,
-	play_instrument_levels
-);
-
-static byte tune_instrument_levels[NCLASS] = {  0, 0, 0, 0, 0, 0, 0, 0, 0, 0  };
-static GlueSpell_t register_tune_instrument(
-	 "tune instrument", SKILL_TUNE, 0, 0,
-	0,
-	TAR_SKILL,
-	NULL, NULL, NULL,
-	tune_instrument_levels
-);
-
-static byte craft_instrument_levels[NCLASS] = {  0, 0, 0, 0, 0, 0, 0, 0, 0, 0  };
-static GlueSpell_t register_craft_instrument(
-	 "craft instrument", SKILL_INSTRUMENT, 0, 0,
-	0,
-	TAR_SKILL,
-	NULL, NULL, NULL,
-	craft_instrument_levels
-);
-
-static byte impromptu_levels[NCLASS] = {  0, 0, 0, 0, 0, 0, 0, 0, 0, 0  };
-static GlueSpell_t register_impromptu(
-	 "impromptu", SKILL_IMPROMPTU, 0, 0,
-	0,
-	TAR_SKILL,
-	NULL, NULL, NULL,
-	impromptu_levels
-);
-
-static byte lore_levels[NCLASS] = {  0, 0, 0, 0, 0, 0, 0, 0, 0, 0  };
-static GlueSpell_t register_lore(
-	 "lore", SKILL_LORE, 0, 0,
-	0,
-	TAR_SKILL,
-	NULL, NULL, NULL,
-	lore_levels
-);
-
-static byte riddle_levels[NCLASS] = {  0, 0, 0, 0, 0, 0, 0, 0, 0, 0  };
-static GlueSpell_t register_riddle(
-	 "riddle", SKILL_RIDDLE, 0, 0,
-	0,
-	TAR_SKILL,
-	NULL, NULL, NULL,
-	riddle_levels
-);
-
-static byte taunt_levels[NCLASS] = {  0, 0, 0, 0, 0, 0, 0, 0, 0, 0  };
-static GlueSpell_t register_taunt(
-	 "taunt", SKILL_TAUNT, 0, 0,
-	0,
-	TAR_SKILL,
-	NULL, NULL, NULL,
-	taunt_levels
-);
-
-#endif
+REGISTER_SPELL(sugar_plum, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10);

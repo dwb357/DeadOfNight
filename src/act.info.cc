@@ -3,9 +3,9 @@
  *  Usage : Informative commands.                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwbx $
-*  $Date: 1998/06/23 21:22:41 $
-*  $Revision: 1.111 $
+*  $Author: dwb $
+*  $Date: 1998/08/02 21:12:16 $
+*  $Revision: 1.112 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2581,7 +2581,7 @@ void do_spells(struct char_data *ch, char *argument, int cmd)
 	spell_info*	spell = (*it).second;
 	
 	sb.printf("%-2.2s %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d\n\r",
-		  spell->type(), spell->skill, spell->name,
+		  spell->stype(), spell->skill, spell->name,
 		  spell->min_level[MAGE_LEVEL_IND],
 		  spell->min_level[CLERIC_LEVEL_IND], 
 		  spell->min_level[WARRIOR_LEVEL_IND],
