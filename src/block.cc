@@ -2,8 +2,8 @@
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:47 $
-*  $Revision: 1.30 $
+*  $Date: 1999/03/05 06:56:03 $
+*  $Revision: 1.31 $
 */
 #include "config.h"
 
@@ -171,6 +171,25 @@ protected:
     dword m_class;
 };
 
+class builder_blocker : public block_proc {
+public:
+    builder_blocker(char*& args)
+	: block_proc(args,
+		     "$n tells you 'You're not on the guest list.'",
+		     "$n says '$N, you're not on the guest list.'",
+		     "You check and $N isn't on your guest list.")
+    {
+    }
+
+    bool test(struct char_data *c, struct char_data *v)
+    {
+	return !IS_SET(v->flags, PLR_BUILDER);
+    }
+
+protected:
+    dword m_class;
+};
+
 class clan_blocker : public block_proc {
 public:
     clan_blocker(char*& args)
@@ -301,6 +320,8 @@ int blocker(struct char_data *targ, struct char_data* ch,
 	    sp->extra = (dword) new abyss_blocker(args);
 	else if(!strcmp(name, "blackknight"))
 	    sp->extra = (dword) new camelot_blocker(args);
+	else if(!strcmp(name, "builder"))
+	    sp->extra = (dword) new builder_blocker(args);
 	else if(!strcmp(name, "all"))
 	    sp->extra = (dword) new block_proc(args);
 	else
