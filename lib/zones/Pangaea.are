@@ -7,7 +7,7 @@ The mage guildmaster is here, studying his scrolls.
 
 ~
 2 0 0 A 2
-21 0 0 21d8+270 3d8+8
+20 0 0 21d8+270 3d8+8
 -1 1000 0 1
 6 6 4 0 1051648 0
 P
@@ -28,7 +28,7 @@ The cleric guildmaster is here, saying his devotions.
 
 ~
 2 0 0 A 2
-21 0 0 21d8+270 3d8+8
+20 0 0 21d8+270 3d8+8
 -1 0 0 1
 6 6 4 0 1051648 0
 P
@@ -49,7 +49,7 @@ The warrior guildmaster is here, fencing with shadows.
 
 ~
 2 0 0 A 2
-21 0 0 21d8+270 3d8+8
+20 0 0 21d8+270 3d8+8
 -1 0 0 1
 6 6 4 0 1051648 0
 P
@@ -70,7 +70,7 @@ The thief guildmaster is here, you think.
 
 ~
 2 0 0 A 2
-21 0 0 21d8+270 3d8+8
+20 0 0 21d8+270 3d8+8
 -1 0 0 3
 6 6 4 0 1051648 0
 P
@@ -91,7 +91,7 @@ The paladin guildmaster is here, saying her prayers.
 
 ~
 2 0 0 A 2
-21 0 0 21d8+270 3d8+8
+20 0 0 21d8+270 3d8+8
 0 0
 7 7 5 0 1051648 0
 P
@@ -112,7 +112,7 @@ The druid guildmaster is here, kissing a frog.
 
 ~
 2 0 0 A 2
-21 0 0 21d8+270 3d8+8
+20 0 0 21d8+270 3d8+8
 -1 0 0 6
 7 7 5 0 1051648 0
 P
@@ -133,7 +133,7 @@ The psi guildmaster is here, staring into space.
 
 ~
 2 0 0 A 2
-21 0 0 21d8+270 3d8+8
+20 0 0 21d8+270 3d8+8
 -1 0 0 4
 7 7 5 0 1051648 0
 P
@@ -154,7 +154,7 @@ The ranger guildmaster is here, munching on leaves and squirrels.
 
 ~
 2 0 0 A 2
-21 0 0 21d8+270 3d8+8
+20 0 0 21d8+270 3d8+8
 -1 0 0 1
 6 6 4 0 1051648 0
 P
@@ -175,7 +175,7 @@ The shifter guildmaster is here, braiding her legs.
 
 ~
 2 0 0 A 2
-21 0 0 21d8+270 3d8+8
+20 0 0 21d8+270 3d8+8
 -1 0 0 5
 6 6 5 0 1051648 0
 P
@@ -926,7 +926,7 @@ Dressed in a flowing dress and carrying a golden harp, Leanna looks very
 inch a performer.
 ~
 2 0 0 A 2
-21 0 0 21d8+270 3d8+8
+20 0 0 21d8+270 3d8+8
 0 0
 7 7 5 0 1051648 0
 P

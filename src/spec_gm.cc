@@ -2,8 +2,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
  *  $Author: smith $
- *  $Date: 2001/04/15 12:57:56 $
- *  $Revision: 1.35 $
+ *  $Date: 2001/04/16 09:01:44 $
+ *  $Revision: 1.36 $
  */
 
 #include "config.h"
@@ -79,7 +79,7 @@ int GuildMaster(struct char_data* mast, struct char_data* ch,
 	    switch(cmd)
 	    {
 	    case 243:		/* gain */
-		if(GET_LEVEL(ch, clss) <= max)
+		if(GET_LEVEL(ch, clss) < max)
 		    GainLevel(ch, clss, mast);
 		else
 		    send_to_char("I cannot train you.\n\r", ch);

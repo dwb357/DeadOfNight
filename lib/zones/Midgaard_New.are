@@ -9,7 +9,7 @@ leathery from many long days in the hot sun.  Do not let his looks
 deceive, for he has centuries of wisdom to share.
 ~
 3 0 0 A 2
-22 -1 -1 22d8+299 3d8+9
+20 -1 -1 22d8+299 3d8+9
 4400 65000
 -1 -1 4 0 1051648 0
 P
@@ -32,7 +32,7 @@ devoted much of his life.  He now trains many new followers of the
 paladin faith with vigor and devotion.
 ~
 3 0 1000 A 2
-22 -1 -1 22d8+299 3d8+9
+20 -1 -1 22d8+299 3d8+9
 4400 65000
 -1 -1 4 0 1051648 0
 P
@@ -56,7 +56,7 @@ mind.  In battle he needs not a sword, for his psionic powers are far
 more devastating.
 ~
 3 0 0 A 2
-22 -1 -1 22d8+299 3d8+9
+20 -1 -1 22d8+299 3d8+9
 4400 65000
 -1 -1 4 0 1051648 0
 P
@@ -80,7 +80,7 @@ towns, for all he needs he can find in these woods.  He is a valiant
 fighter and has devoted his life to the protection of the forest.
 ~
 3 0 0 A 2
-22 -1 -1 22d8+299 3d8+9
+20 -1 -1 22d8+299 3d8+9
 4400 65000
 -1 -1 4 0 1051648 0
 P
@@ -286,7 +286,7 @@ tunic made of fine animal hair, and you notice a subtle altering of his
 features as he turns to face you.
 ~
 3 0 1000 A 2
-22 -1 -1 22d8+299 3d8+9
+20 -1 -1 22d8+299 3d8+9
 -1 4400 65000 5
 -1 -1 4 0 1051648 0
 P
