@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/06/04 21:01:45 $
-*  $Revision: 1.19 $
+*  $Date: 1996/06/04 21:34:53 $
+*  $Revision: 1.20 $
  ************************************************************************* */
 
 #include "config.h"
@@ -656,16 +656,14 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
   
     spell = locate_spell(buffer, 0);
     
-
-    if(IS_SET(spell->targets, TAR_SONG) ||
-       IS_SET(spell->targets, TAR_SKILL))
-	spell = 0;
-    
     if(!ch->skills)
     {
 	send_to_char("You don't know much, do you?\n\r", ch);
     }
-    else if(!spell || !spell->spell_pointer)
+    else if(!spell ||
+	    !spell->spell_pointer ||
+	    IS_SET(spell->targets, TAR_SONG) ||
+	    IS_SET(spell->targets, TAR_SKILL))
     {
 	switch (number(1,5)){
 	case 1: send_to_char("Bylle Grylle Grop Gryf???\n\r", ch); break;
