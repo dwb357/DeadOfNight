@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/01/17 19:59:55 $
-*  $Revision: 1.65 $
+*  $Author: sedmonds $
+*  $Date: 2001/10/02 02:19:04 $
+*  $Revision: 1.66 $
 */
 
 #include "config.h"
@@ -123,7 +123,7 @@ int hit_gain(struct char_data *ch)
 	gain = GET_MAX_LEVEL(ch) / 10;
 
 	if( MobVnum( ch ) == MOB_COCOON )
-		gain *= 3/2;
+	    gain = gain * 3 / 2;
 
 	/* non-charmed, non-polies heal FAST */
 	if(!IS_AFFECTED(ch, AFF_CHARM) &&
