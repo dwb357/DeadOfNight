@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/01/30 02:47:25 $
-*  $Revision: 1.36 $
+*  $Date: 1999/03/05 06:56:18 $
+*  $Revision: 1.37 $
 */
 
 void slog(const char* str);
@@ -160,5 +160,28 @@ bool legal_name(const char* name);
 
 void LoadIllegalNames(void);
 void MakeIllegalName(const char* name, int days = DEFAULT_BLACKLIST);
+
+void ConditionMessages(char_data* ch);
+
+inline bool IsHungry(char_data* ch) {
+    // vampires don't get hungry, just thirsty
+    if(IsVampire(ch))
+	return false;
+    
+    return ch->conditions[FULL] != -1 && ch->conditions[FULL] < 2;
+}
+
+inline bool IsThirsty(char_data* ch) {
+    return ch->conditions[THIRST] != -1 && ch->conditions[THIRST] < 2;
+}
+
+inline bool IsStarved(char_data* ch) {
+    // vampires don't get hungry, just thirsty
+    return IsVampire(ch) ? false : ch->conditions[FULL] == 0;
+}
+
+inline bool IsParched(char_data* ch) {
+    return ch->conditions[THIRST] == 0;
+}
 
 #endif

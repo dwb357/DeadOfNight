@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 23:14:55 $
-*  $Revision: 1.59 $
+*  $Date: 1999/06/07 05:33:23 $
+*  $Revision: 1.60 $
 */
 
 #include "config.h"
@@ -80,7 +80,7 @@ int mana_gain(struct char_data *ch)
 	gain /= 8;
   
     /* if PC is either hungry, thirsty, or IT, shorten regen */
-    if((!IS_NPC(ch) && (GET_COND(ch,FULL) == 0 || GET_COND(ch,THIRST) == 0)) ||
+    if((!IS_NPC(ch) && (STARVED(ch) || PARCHED(ch)))
        (IS_SET(ch->mob_act,ACT_IT) && IS_PC(ch)))
 	gain /= 4;
 
@@ -160,7 +160,7 @@ int hit_gain(struct char_data *ch)
     }
   
     /* if PC is either hungry, thirsty, or IT, shorten regen */
-    if((!IS_NPC(ch) && (GET_COND(ch,FULL) == 0 || GET_COND(ch,THIRST) == 0)) ||
+    if((!IS_NPC(ch) && (STARVED(ch) || PARCHED(ch)))
        (IS_SET(ch->mob_act,ACT_IT) && IS_PC(ch)))
 	gain /= 4;
 
@@ -237,7 +237,7 @@ int move_gain(struct char_data *ch)
     if (IS_AFFECTED(ch,AFF_POISON))
 	gain /= 4;
   
-    if((!IS_NPC(ch) && (GET_COND(ch,FULL) == 0 || GET_COND(ch,THIRST) == 0)) ||
+    if((!IS_NPC(ch) && (STARVED(ch) || PARCHED(ch)))
        (IS_SET(ch->mob_act,ACT_IT) && IS_PC(ch)))
 	gain /= 4;
     

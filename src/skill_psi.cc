@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 23:00:08 $
-*  $Revision: 1.37 $
+*  $Date: 1999/06/07 06:07:10 $
+*  $Revision: 1.38 $
 */
 #include "config.h"
 
@@ -107,7 +107,7 @@ void do_meditation (char_data *ch, char *argument, int command)
 	return;
 
     if(GET_COND(ch, THIRST) == 0 ||
-       (GET_RACE(ch) != RACE_VAMPIRE && GET_COND(ch, FULL) == 0) ||
+       STARVED(ch) || PARCHED(ch) ||
        ch->conditions[DRUNK] > 7)
     {
 	send_to_char(

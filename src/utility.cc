@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/03/05 06:56:18 $						  *
-*  $Revision: 1.128 $							  *
+*  $Date: 1999/06/06 20:13:30 $						  *
+*  $Revision: 1.129 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2975,5 +2975,28 @@ void do_blacklist(char_data* ch, char* args, int cmd)
 	    KillIllegalName(com);
 	else
 	    MakeIllegalName(com, duration);
+    }
+}
+
+void ConditionMessages(char_data* ch)
+{
+    if(IS_NPC(ch) || IS_IMMORTAL(ch))
+	return;
+
+    if (GET_COND(ch,DRUNK)>10)
+	send_to_char("You are intoxicated.\n\r", ch);
+
+    if(IsVampire(ch))
+    {
+	if(IsThirsty(ch))
+	    send_to_char("You thirst for blood...\n\r", ch);
+    }
+    else
+    {
+	if(IsThirsty(ch))
+	    send_to_char("You are thirsty...\n\r", ch);
+
+	if(IsHungry(ch))
+	    send_to_char("You are hungry...\n\r", ch);
     }
 }

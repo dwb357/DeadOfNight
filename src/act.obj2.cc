@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/06/06 20:13:28 $
-*  $Revision: 1.45 $
+*  $Author: sedmonds $
+*  $Date: 1999/06/07 00:04:36 $
+*  $Revision: 1.46 $
 ************************************************************************* */
 
 #include "config.h"
@@ -169,13 +169,13 @@ void do_drink(char_data *ch, char *argument, int cmd)
 /4);
       
       if(GET_COND(ch,DRUNK)>10)
-	act("You feel drunk.",FALSE,ch,0,0,TO_CHAR);
+	send_to_char("You feel drunk.", ch);
       
       if(GET_COND(ch,THIRST)>20)
-	act("You do not feel thirsty.",FALSE,ch,0,0,TO_CHAR);
+	send_to_char("You do not feel thirsty.", ch);
       
       if(GET_COND(ch,FULL)>20)
-	act("You are full.",FALSE,ch,0,0,TO_CHAR);
+	send_to_char("You are full.", ch);
 
       /* The shit was poisoned ! */      
       if(IS_SET(temp->value[3],DRINK_POISON))
