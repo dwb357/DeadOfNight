@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/17 07:35:32 $
-*  $Revision: 1.142 $
+*  $Date: 1998/07/18 21:21:12 $
+*  $Revision: 1.143 $
 */
 
 #include "config.h"
@@ -2473,18 +2473,17 @@ int GetWeaponDam(struct char_data *ch, struct char_data *v,
 void HitVictim(struct char_data *ch, struct char_data *v, int dam, 
 	       int type, int w_type, struct obj_data* w)
 {
-    int dead;
-
     if (type == SKILL_BACKSTAB)
     {
         dam -= GET_DAMROLL(ch);
-        dam *= backstab_mult(GET_LEVEL(ch, THIEF_LEVEL_IND));
+	if(dam > 0)
+	    dam *= backstab_mult(GET_LEVEL(ch, THIEF_LEVEL_IND));
         dam += GET_DAMROLL(ch);
-	dead = damage(ch, v, dam, type, w);
+	damage(ch, v, dam, type, w);
     }
     else
     {
-	dead = damage(ch, v, dam, w_type, w);
+	damage(ch, v, dam, w_type, w);
     }
 }
 
