@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1996/02/22 03:28:45 $
-#  $Revision: 1.24 $
+#  $Date: 1996/02/24 08:44:43 $
+#  $Revision: 1.25 $
 #
 
 C = cc
@@ -284,6 +284,8 @@ checkins :
 system.h :  $(SYS_HEADER)
 	rm -f system.h
 	ln -s $(SYS_HEADER) system.h
+
+.SUFFIXES: .cc,v .h,v
 
 %.c : RCS/%.c,v
 	co $@
