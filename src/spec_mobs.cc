@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/09/22 09:38:28 $
-*  $Revision: 1.46 $
+*  $Date: 1996/11/19 19:57:38 $
+*  $Revision: 1.47 $
 */
 
 #include "config.h"
@@ -907,12 +907,15 @@ int cityguard(struct char_data* targ, struct char_data *ch,
 	    for (tch=real_roomp(targ->in_room)->people; tch;
 		 tch = tch->next_in_room) 
 	    {
-		if (IS_NPC(tch) && IsUndead(tch) && CAN_SEE(targ, tch)) 
+		if (IS_NPC(tch) &&
+		    IsUndead(tch) &&
+		    CAN_SEE(targ, tch) &&
+		    targ->master != tch) 
 		{
 		    if (!check_soundproof(targ))
 			act("$n screams 'EVIL!!!  BANZAI!  SPOOON!'", 
 			    FALSE, targ, 0, 0, TO_ROOM);
-		    hit(targ, tch, TYPE_UNDEFINED);
+			hit(targ, tch, TYPE_UNDEFINED);
 		    return TRUE;
 		}
 		if((vict = FindChar(tch->fighting)))
@@ -938,7 +941,10 @@ int cityguard(struct char_data* targ, struct char_data *ch,
 			if (!check_soundproof(targ))
 			    act("$n screams 'PROTECT THE INNOCENT! BANZAI!!! CHARGE!!! SPOON!'", 
 				FALSE, targ, 0, 0, TO_ROOM);
-			hit(targ, evil, TYPE_UNDEFINED);
+			if(targ->master == evil)
+			    do_action(targ, fname(GET_NAME(evil)), 130);
+			else
+			    hit(targ, evil, TYPE_UNDEFINED);
 			return TRUE;
 		    }
 		    else
@@ -952,7 +958,10 @@ int cityguard(struct char_data* targ, struct char_data *ch,
 
 			if (!targ->skills[SKILL_RESCUE].learned)
 			    targ->skills[SKILL_RESCUE].learned = GET_MAX_LEVEL(targ)*3+30;
-			do_rescue(targ, GET_NAME(vict), 0);
+			if(targ->master == evil)
+			    do_action(targ, fname(GET_NAME(evil)), 130);
+			else
+			    do_rescue(targ, GET_NAME(vict), 0);
 			return TRUE;
 		    }
 		}
