@@ -2,8 +2,8 @@
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/22 02:00:19 $
-*  $Revision: 1.72 $
+*  $Date: 2002/10/28 08:36:20 $
+*  $Revision: 1.73 $
 */
 #include "system.h"
 
@@ -116,10 +116,16 @@ void do_form(COMMAND_ARGS) {
             obj_to_char(unequip_char(ch, i), ch);
     }
 
+    enable_affects(ch, false);
+
+    int dice = GET_MAX_LEVEL(ch) / 10 - ch->damnodice;
+    int size = GET_MAX_LEVEL(ch) / 10;
+
+    enable_affects(ch, true);
+
     MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_FORM, 0, 5,
-//             APPLY_BHD, max(1, GET_MAX_LEVEL(ch)/10), 0,
-	       APPLY_NUM_DICE, max(1, GET_MAX_LEVEL(ch)/10), 0, 
-	       APPLY_SIZE_DICE, max(1, GET_MAX_LEVEL(ch)/10), 0, 
+	       APPLY_NUM_DICE, dice, 0,
+	       APPLY_SIZE_DICE, size, 0,
                APPLY_HITNDAM, max(1, GET_MAX_LEVEL(ch)/10), 0,
                APPLY_ATTACK_TYPE, ptr->att_type, 0,
                APPLY_LAST);
@@ -591,6 +597,9 @@ void do_shift(COMMAND_ARGS) {
         send_to_char("You should return to your own shape first.\n\r", ch);
         return;
     }
+
+    // get rid of formed weapons
+    affect_from_char(ch, SKILL_FORM);
 
     // force 'em back visible in case they're camouflaged or chameleoned
     ring_log(NULL, "do_shift: unhide\n");

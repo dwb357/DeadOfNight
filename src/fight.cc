@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/28 08:36:15 $
-*  $Revision: 1.282 $
+*  $Date: 2002/10/28 09:34:41 $
+*  $Revision: 1.283 $
 */
 
 #include "system.h"
@@ -2494,6 +2494,7 @@ int GetWeaponDam(char_data *ch, char_data *v,
 	    wielded = 0;
 	}
     }
+#if 0
     else if(affected_by_spell(ch, SKILL_FORM))
     {
 	// formed weapons are NOT BHD, use the mods from the weapon itself
@@ -2513,10 +2514,14 @@ int GetWeaponDam(char_data *ch, char_data *v,
 		    case APPLY_SIZE_DICE:
 			size = (*a)->modifier(i);
 			break;
+		    case APPLY_BHD:
+			size = dice = (*a)->modifier(i);
+			break;
 		    }
 		}
 	    }
     }
+#endif
     else
     {
 	dice = ch->damnodice;

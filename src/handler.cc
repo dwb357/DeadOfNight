@@ -5,8 +5,8 @@
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 02:00:16 $
-*  $Revision: 1.80 $
+*  $Date: 2002/10/22 09:33:01 $
+*  $Revision: 1.81 $
  ************************************************************************* */
 
 #include "system.h"
@@ -285,12 +285,14 @@ void char_data::affect_modify(byte loc, long mod,
 	    break;
 
 	case APPLY_SIZE_DICE:
-	    damsizedice += mod;
+	    if(add)
+		damsizedice = max(damsizedice, (byte) mod);
 	    break;
 
 	case APPLY_BHD:
 	    damnodice += mod;
-	    damsizedice += mod;
+	    if(add)
+		damsizedice = max(damsizedice, (byte) mod);
 	    break;
 
 	case APPLY_SPEED:
@@ -464,6 +466,9 @@ void enable_affects(game_data* data, bool enable)
 	ch->resist |= ch->i_resist;
 	ch->susc |= ch->i_susc;
 	ch->affected_by |= ch->i_affected_by;
+
+	if(!enable)
+	    ch->damsizedice = ch->i_damsizedice;
     }
 }
 

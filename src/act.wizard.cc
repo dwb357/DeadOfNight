@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/27 06:11:49 $
-*  $Revision: 1.215 $
+*  $Date: 2002/10/27 13:39:48 $
+*  $Revision: 1.216 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1909,7 +1909,7 @@ void do_set(COMMAND_ARGS) {
     } else if (is_abbrev(field, "damsizedice")) {
         parm = atoi(parmstr);
         if(parm > 0 && parm <=100)
-            mob->damsizedice = parm;
+            mob->i_damsizedice = mob->damsizedice = parm;
         else
             send_to_char("Your magic is not strong enough.\n\r",ch);
     } else if (is_abbrev(field, "delete")) {
@@ -2282,6 +2282,8 @@ void do_return(COMMAND_ARGS) {
 
     if (!ch->desc)
 	return;
+
+    affect_from_char(ch, SKILL_FORM);
 
     if (!(per = pop_character(ch))) {
 	send_to_char("Arglebargle, glop-glyf!?!\n\r", ch);

@@ -6,8 +6,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:07:20 $
-*  $Revision: 1.57 $
+*  $Date: 2002/10/23 22:40:19 $
+*  $Revision: 1.58 $
 ************************************************************************* */
 
 #include "system.h"
@@ -365,6 +365,8 @@ public:
             return;
         }
 
+	affect_from_char(ch, SKILL_FORM);
+	
         /* give 'em appropriate hit pts. */
         int lev = GET_MAX_LEVEL(ch);
 

@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/28 02:26:25 $
-*  $Revision: 1.150 $
+*  $Date: 2002/10/28 04:45:17 $
+*  $Revision: 1.151 $
  */
 
 
@@ -144,6 +144,7 @@ void reset_char(char_data *ch) {
 
     ch->damnodice=1;
     ch->damsizedice=2;
+    ch->i_damsizedice=2;
 
     ch->binding=0;
     ch->binded_by=0;

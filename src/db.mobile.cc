@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:02:42 $
-*  $Revision: 1.91 $
+*  $Date: 2002/10/22 02:00:14 $
+*  $Revision: 1.92 $
  */
 
 #include "system.h"
@@ -218,6 +218,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         GETDICE(mob->damnodice,
                 mob->damsizedice,
                 mob->damroll);
+	mob->i_damsizedice = mob->damsizedice;
 
         ptr = fgets(buf, sizeof(buf), mob_f);
 
@@ -365,7 +366,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         GETDICE(mob->damnodice,
                 mob->damsizedice,
                 mob->damroll);
-
+	mob->i_damsizedice = mob->damsizedice;
 
         mob->max_mana = 0;
         mob->mana = GET_MAX_MANA(mob);
@@ -514,6 +515,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         mob->damroll = 0;
         mob->damnodice = 1;
         mob->damsizedice = 6;
+	mob->i_damsizedice = mob->damsizedice;
 
         /* Calculate THAC0 as a formular of Level */
         mob->hitroll = max(1, GET_LEVEL(mob,WARRIOR_LEVEL_IND)-3);
@@ -746,8 +748,9 @@ void char_data::clear(void) {
     default_pos = POSITION_STANDING;
     spells_to_learn = 0;
     carry_items = 0;
-    damnodice = 0;
-    damsizedice = 0;
+    damnodice = 1;
+    damsizedice = 1;
+    i_damsizedice = 1;
     last_direction = 0;
 
     for(i = 0; i < 3; i++)
@@ -941,6 +944,7 @@ void char_data::CopyFields(char_data* ch) {
 
     damnodice = ch->damnodice;
     damsizedice = ch->damsizedice;
+    i_damsizedice = ch->damsizedice;
 
     for(i = 0; i < 3; i++)
         conditions[i] = ch->conditions[i];

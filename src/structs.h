@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/24 11:12:45 $
-*  $Revision: 1.97 $
+*  $Date: 2002/10/27 13:40:12 $
+*  $Revision: 1.98 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -550,6 +550,7 @@ public:
     byte carry_items;		/* Number of items carried                 */
     byte damnodice;		/* The number of damage dice's            */
     byte damsizedice;		/* The size of the damage dice's          */
+    byte i_damsizedice;		/* The size of the damage dice's          */
     byte last_direction;	/* The last direction the monster went    */
 
     byte conditions[3];		/* Drunk full etc.                        */
