@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/10/18 04:19:08 $
-*  $Revision: 1.27.2.1 $
+*  $Date: 2000/10/18 23:16:50 $
+*  $Revision: 1.28 $
 */
 
 #include <stdio.h>
@@ -238,7 +238,9 @@ void* __debug_calloc(size_t size, int count, const char* file, int line)
 
     head->checksum = checksum(head->magic, &head->checksum);
     
-    return memset(head + 1, 0, sz);
+    memset(head + 1, 0, sz);
+
+    return (void*) (head + 1);
 #endif
 }
 
