@@ -5,13 +5,13 @@
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 21:59:42 $
-*  $Revision: 1.21 $
+*  $Date: 2002/10/31 17:30:43 $
+*  $Revision: 1.22 $
  */
 
 #include "sstring.h"
 
-class DOMNode;
+class DOMElement;
 class char_data;
 
 class CGuild
@@ -30,7 +30,7 @@ private:
 
 public:
     // constructor/destructor
-    CGuild(DOMNode* aNode);
+    CGuild(DOMElement* aNode);
     ~CGuild(void);
 
     // guild list management

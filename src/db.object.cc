@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/03 00:31:16 $
+*  $Revision: 1.77 $
 */
 
 #include "system.h"
@@ -46,6 +46,7 @@
 #include <xercesc/dom/DOM.hpp>
 #include <xercesc/util/XMLUniDefs.hpp>
 #include "XMLTranscode.h"
+#include "XMLUtils.h"
 
 /* globals */
 index_table<obj_data*> obj_index;
@@ -762,92 +763,6 @@ static XMLCh	affectEltName[] = {
     chLatin_t,
     chNull
 };
-
-void setAttribute(DOMDocument* document,
-			 DOMElement* element,
-			 const char* name,
-			 const sstring_t& value)
-{
-    XMLTranscode	xName(name);
-    XMLTranscode	xValue(value.c_str());
-    DOMAttr*		attr;
-
-    attr = document->createAttribute(xName);
-    attr->setValue(xValue);
-
-    element->setAttributeNode(attr);
-}
-
-void setAttribute(DOMDocument* document,
-			 DOMElement* element,
-			 const char* name,
-			 int value)
-{
-    XMLTranscode	xName(name);
-    char		valStr[32];
-
-    snprintf(valStr, sizeof(valStr), "%d", value);
-
-    XMLTranscode	xValue(valStr);
-    DOMAttr*		attr;
-
-    attr = document->createAttribute(xName);
-    attr->setValue(xValue);
-
-    element->setAttributeNode(attr);
-}
-
-void addTextElement(DOMDocument* document,
-			   DOMElement* element,
-			   const char* name,
-			   sstring_t& value)
-{
-    sstring_t		str(value);
-    string::size_type	index;
-
-    while(string::npos != (index = str.find('\r')))
-	str.replace(index, 1, "");
-
-    DOMElement*	node = document->createElement(XMLTranscode(name));
-    DOMText*	text = document->createTextNode(XMLTranscode(str.c_str()));
-
-    node->appendChild(text);
-    element->appendChild(node);
-}
-
-template <typename T> inline
-bool setFromAttribute(T& field, DOMElement* node, const char* attr)
-{
-    XMLTranscode	attrX(attr);
-
-    if(!node->hasAttribute(attrX))
-	return false;
-
-    field = XMLString::parseInt(node->getAttribute(attrX));
-
-    return true;
-}
-
-bool setFromAttribute(sstring_t& field, DOMElement* node, const char* attr)
-{
-    XMLTranscode	attrX(attr);
-
-    if(!node->hasAttribute(attrX))
-	return false;
-
-    field = node->getAttribute(attrX);
-
-    return true;
-}
-
-int getIntAttribute(DOMElement* node, const char* attr, int defValue)
-{
-    const XMLCh*	val = node->getAttribute(XMLTranscode(attr));
-    if(NULL == val)
-	return defValue;
-
-    return XMLString::parseInt(val);
-}
 
 obj_data::obj_data(DOMElement* node)
 {

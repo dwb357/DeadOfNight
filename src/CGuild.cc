@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2002/11/04 01:57:11 $
-*  $Revision: 1.42 $
+*  $Author: dwb $
+*  $Date: 2002/11/04 17:36:32 $
+*  $Revision: 1.43 $
 ************************************************************************* */
 
 #include "system.h"
@@ -25,6 +25,7 @@
 #include <xercesc/dom/DOM.hpp>
 #include "XMLFile.h"
 #include "XMLTranscode.h"
+#include "XMLUtils.h"
 
 static vector<CGuild*, collectable>		gGuilds;
 typedef vector<CGuild*, collectable>::iterator	GuildListIterator;
@@ -133,10 +134,12 @@ void CGuild::InitGuilds(void)
     {
 	DOMNode*	attr = attribs->item(i);
 	XMLTranscode	name(attr->getNodeName());
-	XMLTranscode	value(attr->getNodeValue());
 
 	if(0 == XMLString::compareString(name, "clanmaster"))
+	{
+	    XMLTranscode	value(attr->getNodeValue());
 	    gClanMaster = value.c_str();
+	}
 	else
 	{
 	    print_log("%s: guildlist: illegal attribute: %s",
@@ -150,7 +153,7 @@ void CGuild::InitGuilds(void)
     DOMNodeList*	guilds = list->getElementsByTagName(tag.xml_str());
     for(unsigned int i = 0 ; i < guilds->getLength() ; ++i)
     {
-	DOMNode*	element = guilds->item(i);
+	DOMElement*	element = dynamic_cast<DOMElement*>(guilds->item(i));
 	CGuild*		guild = new CGuild(element);
 
 	CGuild::AddGuild(guild);
@@ -166,7 +169,7 @@ void CGuild::Kill(void)
 }
 
 
-CGuild::CGuild(DOMNode* node)
+CGuild::CGuild(DOMElement* node)
 {
     number = 0;
     name = "unnamed guild";
@@ -179,35 +182,16 @@ CGuild::CGuild(DOMNode* node)
     maxlevel = 7;
     entry = 15;
 
-    DOMNamedNodeMap*	attribs = node->getAttributes();
-    for(unsigned int i = 0 ; i < attribs->getLength() ; ++i)
-    {
-	DOMNode*	node = attribs->item(i);
-	XMLTranscode	attr(node->getNodeName());
-
-	if(!strcmp(attr, "number"))
-	    number = XMLString::parseInt(node->getNodeValue());
-	else if(!strcmp(attr, "level"))
-	    level = XMLString::parseInt(node->getNodeValue());
-	else if(!strcmp(attr, "enlist"))
-	    enlist = XMLString::parseInt(node->getNodeValue());
-	else if(!strcmp(attr, "eject"))
-	    eject = XMLString::parseInt(node->getNodeValue());
-	else if(!strcmp(attr, "entry"))
-	    entry = XMLString::parseInt(node->getNodeValue());
-	else if(!strcmp(attr, "max"))
-	    maxlevel = XMLString::parseInt(node->getNodeValue());
-	else if(!strcmp(attr, "name"))
-	    name.assign(XMLTranscode(node->getNodeValue()));
-	else if(!strcmp(attr, "master"))
-	    master.assign(XMLTranscode(node->getNodeValue()));
-	else if(!strcmp(attr, "abbrev"))
-	    abbrev.assign(XMLTranscode(node->getNodeValue()));
-	else if(!strcmp(attr, "sponsor"))
-	    sponsor.assign(XMLTranscode(node->getNodeValue()));
-	else
-	    print_log("unknown guild attribute: %s\n", attr.c_str());
-    }
+    setFromAttribute(number, node, "number");
+    setFromAttribute(level, node, "level");
+    setFromAttribute(enlist, node, "enlist");
+    setFromAttribute(eject, node, "eject");
+    setFromAttribute(entry, node, "entry");
+    setFromAttribute(maxlevel, node, "max");
+    setFromAttribute(name, node, "name");
+    setFromAttribute(master, node, "master");
+    setFromAttribute(abbrev, node, "abbrev");
+    setFromAttribute(sponsor, node, "sponsor");
 }
 
 CGuild::~CGuild(void) {

@@ -2,8 +2,8 @@
 # Copr. 1994-2002 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 2002/11/03 00:30:54 $
-#  $Revision: 1.112 $
+#  $Date: 2002/11/04 17:36:33 $
+#  $Revision: 1.113 $
 #
 
 ifndef gcc3
@@ -53,6 +53,7 @@ DB_C = \
 	CAliases.cc \
 	XMLDump.cc \
 	XMLFile.cc \
+	XMLUtils.cc \
 
 ## all the source files we use
 FILES_c =  \
@@ -220,6 +221,7 @@ FILES_h = \
 	XMLDump.h \
 	XMLFile.h \
 	XMLTranscode.h \
+	XMLUtils.h \
 
 SYS_HDRS = \
 	s-cygwin_nt-5.0.h \
