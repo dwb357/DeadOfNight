@@ -1,7 +1,21 @@
 			 ** IMMORTAL MOTD **
-			      2 Feb 1999
+			      6 June 1999
 
 Reminder, if you're seeing this it's changed, so READ it.
+
+Many code changes, including the following:
+  +  Maximum speed of players is 5.
+  +  Maximum damroll of players is 65.
+  +  Short description of rations fixed.
+  +  Immortals will have IMM show up on 'who' regardless of which clan
+       they are actually a member of.  Clan sponsors can thusly speak on
+       their clan channel.
+  +  Astral berries fixed to use all keywords, and use the berry.
+  +  Hypnotize and illusionary shroud now charge mana correctly.
+  +  Disarm will no longer work on those wielding a cursed weapon.
+  +  Berserk now uses correct gender.
+
+Give it up for Malice going on a mad fixing spree!
 
 1.  DeadEdit 0.23 is now available.  Fixes some drawing problems with map mode.
 
