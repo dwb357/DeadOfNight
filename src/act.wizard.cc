@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/03 00:31:05 $
-*  $Revision: 1.219 $
+*  $Author: smith $
+*  $Date: 2002/11/04 12:57:31 $
+*  $Revision: 1.220 $
 ************************************************************************* */
 
 #include "system.h"
@@ -587,21 +587,13 @@ void do_emote(COMMAND_ARGS) {
     if(!*argument)
         send_to_char("Yes.. But what?\n\r", ch);
     else {
-        if (IS_PC(ch)) {
-            snprintf(buf, sizeof(buf),":%s",argument);
-            if (IS_SET(ch->flags, PLR_DEFAULT_ISAY))
-                do_comm(ch, buf, 462);
-            else
-                do_comm(ch, buf, 463);
-        } else {
-            snprintf(buf,sizeof(buf),"~#c%ld %s", ch->Ident(), escape(argument));
-            sub_write(buf, ch, FALSE, TO_ROOM);
-            if(IS_SET(ch->flags, PLR_ECHO)) {
-                snprintf(buf, sizeof(buf), "%s %s", GET_NAME(ch).c_str(), escape(argument));
-                sub_write(buf, ch, FALSE, TO_CHAR);
-            } else
-                send_to_char("Ok.\n\r", ch);
-        }
+        snprintf(buf,sizeof(buf),"~#c%ld %s", ch->Ident(), escape(argument));
+        sub_write(buf, ch, FALSE, TO_ROOM);
+        if(IS_SET(ch->flags, PLR_ECHO)) {
+            snprintf(buf, sizeof(buf), "%s %s", GET_NAME(ch).c_str(), escape(argument));
+            sub_write(buf, ch, FALSE, TO_CHAR);
+        } else
+            send_to_char("Ok.\n\r", ch);
     }
 }
 
