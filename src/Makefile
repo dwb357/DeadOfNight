@@ -1,9 +1,9 @@
 #
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
-#  $Author: dwb $
-#  $Date: 1996/03/09 04:29:25 $
-#  $Revision: 1.28 $
+#  $Author: egreen $
+#  $Date: 1996/03/17 23:58:38 $
+#  $Revision: 1.29 $
 #
 
 C = cc
@@ -138,6 +138,7 @@ DMS_C =  \
 	spec_obj.$C \
 	spec_rooms.$C \
 	spec_utils.$C \
+	spec_womb.$C \
 	spell_par.$C \
 	spells.$C \
 	spelltab.$C \
