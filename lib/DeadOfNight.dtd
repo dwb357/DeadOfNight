@@ -155,3 +155,9 @@
 <!ELEMENT	description	(#PCDATA)>
 <!ELEMENT	action		(#PCDATA)>
 <!ELEMENT	proc		(#PCDATA)>
+
+<!ELEMENT	book		(chapter+)>
+<!ELEMENT	chapter		(#PCDATA)>
+<!ATTLIST	chapter
+	title		CDATA		#REQUIRED
+>

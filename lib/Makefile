@@ -3,8 +3,10 @@ FILE.lst =	tinyworld.lst
 ZONES = 	$(shell sed -e 's/[ 	].*//g' $(FILE.lst) | sed -e '/^\#/d')
 FILES.are =	$(addsuffix .are, $(ZONES))
 FILES.null =	ban.list
+SUBS =		books rooms
+FILES.dtd =	$(addsuffix /DeadOfNight.dtd, $(SUBS))
 
-install:	tinyworld.zon $(FILES.null) players.d
+install:	$(SUBS) tinyworld.zon $(FILES.null) $(FILES.dtd) players.d 
 
 distclean:	clean
 
@@ -22,6 +24,12 @@ tinyworld.zon: $(FILE.lst) $(FILES.are)
 
 $(FILES.null):
 	cp /dev/null $@
+
+$(SUBS):
+	install -d $@
+
+$(FILES.dtd):
+	ln -sf ../DeadOfNight.dtd $@
 
 players.d:
 	install -d players.d

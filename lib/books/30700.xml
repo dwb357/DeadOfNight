@@ -1,12 +1,12 @@
-#	
-			The Magic empire
+<?xml version="1.0"?>
+<!DOCTYPE book PUBLIC
+	"-//dead.greenwing.com//Area File 1.0//EN"
+	"DeadOfNight.dtd"
+>
 
-(The terms her, hers and she are used instead of both gender sets to save space
-rather than to imply anything about the membership requirements)
+<book>
 
-#
-1.  Purpose
-
+<chapter title="Purpose">
   Magic is present in all life forms of the realms, from the lowliest
 orc to great fire breathing dragons, in the form of Mana.  This force
 binds the world together and is used by the vast majority of the peoples
@@ -48,9 +48,9 @@ descriptions of the elements will be given later.
 quest given by the leader of her Element. This quest is chosen by the
 leaders of the 5 elements and the overall clan leader.  Upon completion of
 this quest, the initiate will be granted clan level 1.
-#
-2.  Views on some topics:
+</chapter>
 
+<chapter title="Views on some topics:">
   Pkilling/Pstealing  These are not banned totally, as long as there is a
                       firm reason for the action. Random Pkills will not
                       be tolerated and will cause expulsion from the clan
@@ -72,15 +72,14 @@ this quest, the initiate will be granted clan level 1.
                       to a loss of a clan level to complete ejection.
                       Punishments are handed out by the clan immortal or the
                       clan leader.
-#
-3.The Elements
+</chapter>
 
+<chapter title="The Elements">
   To organise themselves, the members of the Empire each choose an element
 upon joining, that best describes themselves and their personality.
 These elemental branches form hierarchies within the clan each with a
 Seneschal.  Above the Seneschals, sits the leader of the entire clan, the
 One.
-
 
 Fire :  Members of this element are fierce about their free-will and can
         sometimes be seen to be trouble makers by outsiders, but in
@@ -103,17 +102,15 @@ Spirit: Deeply honest, righteous and caring, the members of this
         Element stand up for justice and honor even more so than the
         remainder of the Empire.
 
-
-
   In time, people's personalities may change and a member may find herself
 in an Element that no longer describes her well. In this instance, it is
 possible to change Element, but only with the consent of both Seneschals
 of the elements involved and perhaps the One herself.  The member wishing
 to change will be given a quest similar to the entrance quests fitting
 to her new Element and upon completion of this, changes Element.
-#
-4.Clan levels
+</chapter>
 
+<chapter title="Clan levels">
 Level 8:       Lord Seth, the Immortal sponsor.
            He has final word over any changes to the Charter and, if
            desired, rank changes, Hall design, enlistment, matters of
@@ -151,9 +148,9 @@ and below:     Students
            Either not yet ready or not fully understanding, Students work
            to further the Empire's interests in the Realms and mainly to
            increase their own understanding of Magic.
-#
-5.Clan decision making
+</chapter>
 
+<chapter title="Clan decision making">
   If a major change to the clan is desired by the members, for example a
 change of the One or change of entry requirements, first of all a council
 must be held to discuss the situation.
@@ -170,9 +167,9 @@ system, retaining a slightly reduced clan level of 6, and acts as an
 advisor to the new One.
   This new position is called Advisor, and is respected by all members of
 the clan as one of great honor and wisdom.
-#
-6.Clan level actions
+</chapter>
 
+<chapter title="Clan level actions">
 Read/write clan boards                          level 1
 Remove messages from boards                     level 5
 Aclan Enlist                                    level 5
@@ -180,9 +177,9 @@ Aclan Expel                                     level 6
 Aclan Level                                     level 6
 Aclan Resign                                    level 1
 Max level                                       level 7 (Immortal at 8)
-#
-7.Initial Clan positions
+</chapter>
 
+<chapter title="Initial Clan positions">
 The One    :    Lord Cyprian Belmont.
 Advisor    :    Lady Alicia Belmont.
 Seneschals :    It is currently undecided as to whom will fill the first
@@ -193,3 +190,7 @@ Seneschals :    It is currently undecided as to whom will fill the first
                 from creation of the clan.  Possible Seneschals include
                 Ontish, Tamoth, Dave, Odo, Sylvan, Lelio and several
                 others who have expressed an interest in the Empire.
+</chapter>
+
+
+</book>

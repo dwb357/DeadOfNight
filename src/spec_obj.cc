@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:41 $
-*  $Revision: 1.48 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -33,6 +33,12 @@
 #include "sblock.h"
 #include "spec.h"
 #include "util_num.h"
+#include "XMLFile.h"
+#include "XMLUtils.h"
+#include <xercesc/dom/DOMElement.hpp>
+#include <xercesc/dom/DOMDocument.hpp>
+#include <xercesc/dom/DOMNodeList.hpp>
+#include <xercesc/dom/DOMText.hpp>
 
 /* ********************************************************************
 *  Special procedures for objects                                     *
@@ -596,109 +602,151 @@ bool atm_machine(obj_data* rp, char_data *ch,
     return true;
 }
 
-class book_data {
-public:
-    book_data(int vnum);
-    ~book_data(void);
+class book_proc : public special_procedure<obj_data> {
+    class chapter {
+    public:
+	chapter(DOMElement* element) 
+	{
+	    setFromAttribute(mTitle, element, "title");
 
-    void	read(char_data* ch, const char* name, const char* arg);
+	    //	    element->normalize();
+
+	    DOMNode*	node = element->getFirstChild();
+	    DOMText*	text = dynamic_cast<DOMText*>(node);
+		
+	    if(NULL != text)
+	    {
+		XMLTranscode	value(text->getNodeValue());
+		mText.append(value.c_str());
+	    }
+	}
+	chapter(const sstring_t& title,
+		const sstring_t& text)
+	    : mTitle(title), mText(text)
+	{
+	}
+	chapter(const chapter& chapter)
+	    : mTitle(chapter.mTitle), mText(chapter.mText)
+	{
+	}
+	
+	chapter& operator=(const chapter& chapter)
+	{
+	    mTitle = chapter.mTitle;
+	    mText = chapter.mText;
+	    return *this;
+	}
+
+	void			read(char_data* ch)
+	{
+	    mText.page_string(ch);
+	}
+
+	const sstring_t&	title(void) const { return mTitle; }
+
+    private:
+	sstring_t		mTitle;
+	string_block		mText;
+    };
+
+public:
+    book_proc(obj_data* object, const char*& options)
+	: special_procedure<obj_data>(object)
+    {
+    }
+
+    virtual bool Command(obj_data* obj, char_data* ch,
+                         int cmd, const void* args,
+                         SpecialProc* sp)
+    {
+	if(cmd != 63)
+	   return false;
+
+	char		name[MAX_INPUT_LENGTH];
+	const char*	arg = one_argument((const char*) args, name);
+	obj_data*	target;
+
+	if((target = get_obj_vis_accessible(ch, name)) != obj)
+	    return false;
+
+	read(ch, arg);
+
+	return true;
+    }
 
 private:
-    vector<sstring_t, collectable>	iChapText;
+    void	read_book_file(void)
+    {
+	char	file[256];
+	snprintf(file, sizeof(file), "books/%d.xml", ObjVnum(mData));
+
+	XMLFile	parser;
+	DOMDocument*	doc = parser.parse(file, "book");
+	if(NULL == doc)
+	{
+	    print_log("%s", parser.GetError().c_str());
+	    return;
+	}
+
+	// get the root element (guildlist)
+	DOMElement*	book = doc->getDocumentElement();
+
+	// process each chapter
+	XMLTranscode	tag("chapter");
+	DOMNodeList*	chapters = book->getElementsByTagName(tag.xml_str());
+	for(unsigned int i = 0 ; i < chapters->getLength() ; ++i)
+	{
+	    DOMElement*	element = dynamic_cast<DOMElement*>(chapters->item(i));
+	    chapter	chap(element);
+
+	    mChapters.push_back(chap);
+	}
+	
+	// Make Index
+	make_index();
+    }
+
+    void	read(char_data* ch, const char* arg)
+    {
+	if(0 == mChapters.size())
+	    read_book_file();
+
+	unsigned int	idx = atoi(arg);
+
+	if(idx >= mChapters.size())
+	{
+	    send_to_char("There don't seem to be that many pages.\n\r", ch);
+	    return;
+	}
+
+	mChapters[idx].read(ch);
+    }
+
+    void make_index(void)
+    {
+	sstring_t	index;
+
+	for(unsigned int i = 0 ; i < mChapters.size() ; ++i)
+	{
+	    char	buf[256];
+	    snprintf(buf, sizeof(buf), "%d.  %s\n\r", 
+		     i + 1, mChapters[i].title().c_str());
+
+	    index += buf;
+	}
+
+	mChapters.insert(mChapters.begin(),
+			 chapter("Table of Contents", index));
+    }
+
+    vector<chapter, collectable>	mChapters;
 };
 
-bool book(obj_data* obj, char_data *ch,
-         OccurType type, int cmd, const void *args, SpecialProc *sp) {
-    switch(type) {
-    case occurCreate:		// read in the book and built it's index
-        sp->extra = (long) new book_data(virt_object(obj->item_number));
-        break;
 
-    case occurDelete:		// release our extra structures
-        delete (book_data*) sp->extra;
-        break;
-
-    case occurCommand: {
-            obj_data*	target;
-            char			name[MAX_INPUT_LENGTH];
-            const char*		arg = one_argument((const char*) args, name);
-
-            if(cmd == 63 &&		// "read"
-                    (target = get_obj_vis_accessible(ch, name)) &&
-                    (target == obj)) {
-                ((book_data*) sp->extra)->read(ch, name, arg);
-                return true;
-            }
-        }
-
-    default:
-        return false;
-    }
-
-    return true;
+bool book(obj_data* obj, char_data* ch,
+               OccurType type, int cmd, const void* arg, SpecialProc* sp) {
+    return special_glue(obj, ch, type, cmd, arg, sp, (book_proc*) 0);
 }
-
-book_data::book_data(int vnum) {
-    char		buf[256];
-    FILE*		fp;
-    string_block	sb;
-    string_block	titles;
-    bool		titled = false;
-
-    snprintf(buf, sizeof(buf), "books/%d", vnum);
-
-    if(!(fp = fopen(buf, "r"))) {
-        print_log("Can't open book datafile: %s", buf);
-        iChapText.push_back("You seem to have found an empty book");
-        return;
-    }
-
-    while(fgets(buf, sizeof(buf), fp)) {
-        if(!strcmp(buf, "#\n")) {
-            if(titled) {
-                iChapText.push_back(sb.make_string());
-                sb.empty();
-                titled = false;
-            }
-        } else {
-            if(!titled) {
-                titled = true;
-                titles.printf("%2d.  %s\r", (int) iChapText.size() + 1, buf);
-            }
-
-            sb.append(buf);
-            sb.append("\r");
-        }
-    }
-
-    if(titled) {
-        iChapText.push_back(sb.make_string());
-        sb.empty();
-    }
-
-    iChapText.insert(iChapText.begin(), titles.make_string());
-
-    fclose(fp);
-}
-
-book_data::~book_data(void) {
-    iChapText.erase(iChapText.begin(), iChapText.end());
-}
-
-void book_data::read(char_data* ch, const char* name, const char* arg) {
-    int	idx = atoi(arg);
-
-    if(idx < 0 || idx >= (int) iChapText.size())
-        idx = 0;
-
-    send_to_char(iChapText[idx], ch);
-
-    if(idx == 0)
-        print_ch(ch,
-                 "\n\rTo read a chapter type \"read %s <chapter>\"\n\r",
-                 name);
-}
-
 
 class range_gate_proc : public special_procedure<obj_data> {
 private:

@@ -1,15 +1,21 @@
-#
-Introduction
+<?xml version="1.0"?>
+<!DOCTYPE book PUBLIC
+	"-//dead.greenwing.com//Area File 1.0//EN"
+	"DeadOfNight.dtd"
+>
 
+<book>
+
+<chapter title="Introduction">
   Welcome to the Martyrs.  This charter is written to help you the clan
 members in understanding what exactly we are about.  Hopefully this
 charter well explain everything you need to know if not just contact one
 of the clans superiors for they well be more then happy to help you with
 what you need.  
 
-#
-Purpose 
- 
+</chapter>
+
+<chapter title="Purpose ">
   The Martyrs main purpose is to protect those who can not defend and
 protect themselves.  Our goal is to distribute justice to those who kill
 and steal and have not paid for their deeds.  For those who kill without
@@ -25,9 +31,9 @@ from equipment locating, enchantments, corpse retrieval, gates, or simple
 directions. Note that you do NOT have to reward people if you do not wish
 to.  Rewards are given out as bonuses and are not a requirement give them
 out as you see fit.
-#
-Ranking System
+</chapter>
 
+<chapter title="Ranking System">
 The Martyrs ranking system is as follows:
 	
 Aclan Level      Title                               
@@ -45,10 +51,9 @@ Aclan Level      Title
 clan, how they follow clan policy, and how well a person role-plays into
 the clan.  Do NOT ask for a higher aclan level.  Aclan level is given to
 those who have earned it.
+</chapter>
 
-#
-Rules and Regulations
-
+<chapter title="Rules and Regulations">
   ALL rules listed here must be followed at ALL times!  Failing	to follow
 these rules through well end you a discharge from the Martyrs.  Once a
 person falls from our ranks they may NEVER enter our ranks again. We must
@@ -63,19 +68,18 @@ mean that is true.  People are easy to jump to conclusions.  Unless it
 can be PROVEN do not assume someone is a looter.  Be sure to think before
 you act.  If you aren't sure or are confused on something talk to your
 clan members they are here to help.
-#
-Punishments
+</chapter>
 
+<chapter title="Punishments">
   Punishments from within the clan can range from a few	things.  
 Punishments depending on how severe can go from a simple warning, lowering
 in aclan level, ejection from clan, and in the most severe of cases even
 death.  All members which are ejected well be stripped of all titles,
 privileges, and clan items.  The release of any clan information well be
 punished with immediate death.
+</chapter>
 
-#
-Martyrs Superiors
-
+<chapter title="Martyrs Superiors">
   The Martyrs superiors are people with the aclan of 5 or higher.  The
 superiors are given the power to enlist, raise	aclan, and eject members
 at anytime as they see fit.  If you have any problems these are the
@@ -88,4 +92,6 @@ Aclan    Name
   8     Monger
   7     Ontish
   6     Banzai
-#	
+</chapter>
+
+</book>

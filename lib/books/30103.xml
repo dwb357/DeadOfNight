@@ -1,27 +1,31 @@
-#
-Requirements:
+<?xml version="1.0"?>
+<!DOCTYPE book PUBLIC
+	"-//dead.greenwing.com//Area File 1.0//EN"
+	"DeadOfNight.dtd"
+>
 
+<book>
+
+<chapter title="Requirements:">
   - Applicant must have reached level 40 in one class to be enlisted.
   - Applicant must be of a good alignment.
   - Applicant must have a part fighter class (ranger, warrior, paladin,
     thief, bard), can be cleric or shifter, but can not get as high in
     aclan levels.
   - Applicant must actively role-play and stay in-character.
+</chapter>
 
-#
-Clan Purpose:
+<chapter title="Clan Purpose:">
+  The purpose of the Rebels is to promote role-play, for not only
+good, but for all alignments.  Harassment is not considered role-play.
+The in-character purpose of the Rebels is to not form with society's
+laws of right and wrong, but to dispose of any evilness that would
+oppress or deny the freedom of the peoples of the lands in such a way
+they deem morally right.  They also aide the people in defending
+themselves against the evils of the realms.
+</chapter>
 
-The purpose of the Rebels is to promote role-play, for not only good, but
-for all alignments.  Harassment is not considered role-play.  The
-in-character purpose of the Rebels is to not form with society's laws of
-right and wrong, but to dispose of any evilness that would oppress or
-deny the freedom of the peoples of the lands in such a way they deem
-morally right.  They also aide the people in defending themselves against
-the evils of the realms.
-
-#
-Aclan Levels
-
+<chapter title="Aclan Levels">
 Aclan System 1 - The Lion's Pride
 
 Aclan 6 - The Bearer of the Lion's Crest
@@ -58,10 +62,9 @@ advancement within the Rebels.  They have the right to enlistment barring
 the clan does not approve.  They do not have the right to eject.  They
 may hand out aclan levels if their elder has consulted the leader and
 deemed that they may advance or demote the individual.
+</chapter>
 
-#
-Aclan System 2 - Members
-
+<chapter title="Aclan System 2 - Members">
 Aclan Level 3 - The Hunters
 
 There shall be no limit to the number of Hunters in the clan.  Their
@@ -85,10 +88,9 @@ Their main responsibility of the Informants is to learn the ways of the
 clan.  They must also actively pursue the improvement of their role-play.
 Informants act as leaks to their Elders about information outside of the
 clan.  Informants must have a restring bearing the crest of their Elder.
+</chapter>
 
-#
-Clan Rules
-
+<chapter title="Clan Rules">
   - Must role-play a good aligned character and be consistant.  (Channel
     abuse is not allowed)
   - Must never violate MUD rules such as multi-play, multi-kill, or
@@ -97,4 +99,7 @@ Clan Rules
   - Should any aclan level with a limit be gone for more than an extent
     of a month without informing the clan of their absence, they shall 
     be automatically demoted within the clan's ranks.
+</chapter>
 
+
+</book>

@@ -1,5 +1,12 @@
-#
-CHARTER: AMAZONS
+<?xml version="1.0"?>
+<!DOCTYPE book PUBLIC
+	"-//dead.greenwing.com//Area File 1.0//EN"
+	"DeadOfNight.dtd"
+>
+
+<book>
+
+<chapter title="CHARTER: AMAZONS">
   Throughout time, women have been disrespected, looked down upon,
 burned at the stake, and given less pay for equal work.  There are many
 women who continue to live in a society such as this--who have been led
@@ -9,8 +16,9 @@ wild women, who live by their own whim.  They are the Amazons.
   They spurn the ordinary life in favor of the Sisterhood.  They turn to
 each other for friendship, love, and support against men that have hurt
 them or simply prevented them from living up to their potential.  
-#
-I. Purpose
+</chapter>
+
+<chapter title="Purpose">
   In Dead of Night, the Amazons have a few major purposes.  First,
 the tribe and its members will do their utmost to ensure that the world
 maintains a pleasant and realistic atmosphere.  This will be achieved
@@ -23,8 +31,9 @@ pressured to be sweet and nice.  Not only is this repressive, it's just
 not correct.  Women aren't necessarily sweet and nice, and they should
 not be afraid to be aggressive if it so pleases them.  The tribe will
 stand up for women everywhere, but especially to tribe members.
-#
-II. Policy
+</chapter>
+
+<chapter title="Policy">
   Though Amazons are relatively anti-men, they are possessed of a positive
 attitude.  Any unwarranted behavior that upsets another person will not
 be tolerated.  In respect to social activities, they should show a
@@ -39,9 +48,9 @@ then to the queen.  Tribe members will protect the clan with their life.
 The Amazons are not a peaceful people, though they will not attack if not 
 provoked.  In battle the women are strong and believe that to the victor 
 go the spoils.
-#
-III. Regulations
+</chapter>
 
+<chapter title="Regulations">
 1. The following activities will not be accepted
   a. unwarranted hurtful behavior towards others 
   b. the sharing of clan secrets
@@ -89,6 +98,7 @@ III. Regulations
   g. if members choose to enter the arena, the scrapping of equipment is
      not permitted and the victor of the match will be considered in the
      right.  The disagreement will be considered solved.  
+
 5. Decisions that will affect the entire tribe
   a. this basically means issues regarding internal policy or getting
      involved in societal affairs
@@ -104,8 +114,9 @@ III. Regulations
      Goddess if there is no time to vote
 6. If the Goddess Alicia wishes to participate or intervene in any of the
    preceding procedures, she is welcome to and her rulings are binding.  
-#
-IV. Acceptance Procedures
+</chapter>
+
+<chapter title="Acceptance Procedures">
  When a woman wishes to join the amazons, she must contact a member, at
 which point, it will be seen if she meets the concrete requirements.
 First, we do not accept vampires because they are unable to coexist with
@@ -132,8 +143,9 @@ made over rumor and clan, and she will be enlisted on the spot as an
 Initiate.  If she is not accepted, she will be informed immediately and
 privately that she was not accepted and that she can feel free to 
 re-initiate the process in 15 days (real time).  
-#
-V. Clan Levels
+</chapter>
+
+<chapter title="Clan Levels">
 Level 1  -Initiate- Reserved for newcomers to the clan.  They have no
           control over the clan but they get one vote and all the
           protection and benefits of the Sisterhood.  They must defend the
@@ -234,8 +246,9 @@ Level 7  -Goddess-The Goddess holds supreme power over the clan as a whole
          ruling is always binding.  Basically, the Goddess can personally
          control any clan activity as long as her actions are within the
          limits set for the immortals of the realm.  
-#
-Basic summary of abilities and levels at which they are possible:
+</chapter>
+
+<chapter title="Basic summary of abilities and levels:">
 (+ implies listed level and all of higher levels)
 
 Read/write board----------------------------1+
@@ -263,4 +276,6 @@ Oversee tribe sales-------------------------6+
 Handle financial accounts-------------------7
 Depose level 6------------------------------7
 Final say-----------------------------------7
-#
+</chapter>
+
+</book>

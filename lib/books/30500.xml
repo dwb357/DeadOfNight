@@ -1,9 +1,18 @@
-#
-Watchers Charter
+<?xml version="1.0"?>
+<!DOCTYPE book PUBLIC
+	"-//dead.greenwing.com//Area File 1.0//EN"
+	"DeadOfNight.dtd"
+>
 
-	This charter is designed to outline the specific rules that govern the clan. And to point to the locations online, where one can find the rules in detail.  
-#
-Who are Watchers?
+<book>
+
+<chapter title="Watchers Charter">
+  This charter is designed to outline the specific rules that govern
+the clan. And to point to the locations online, where one can find the
+rules in detail.
+</chapter>
+
+<chapter title="Who are Watchers?">
   Watchers clan is governed by two main factions; the Immortal Guide
 and the Elder Council.  Within the Council there are the Leader, who at
 rank 7, serves as a mediator to the Immortals and holds ownership of the
@@ -29,8 +38,9 @@ Currently the governing factions and departments are as follows:
  Strife:    Watcher - Rank 5, Secondary member with the info gathering,
 	     assists Tsuga.
  Gabrielle: Watcher - Rank 5, in charge of information release.
-#
-Issue of Rank
+</chapter>
+
+<chapter title="Issue of Rank">
   As many may know, there are 7 rank levels within this clan. The council
 and leader hold the 6th and 7th levels. They and the Immortal advisor are
 the only ones who may decide on anything effecting the clan. All inquires
@@ -46,8 +56,9 @@ titles of rank are as follows.
 5. Watcher
 6. Elder
 7. Leader
-#
-Advancement of Rank
+</chapter>
+
+<chapter title="Advancement of Rank">
   Gaining ranks is not a simple matter. While members are not required to
 contribute much, those who wish to rise in a rank will do so and give of
 their time. A new rank means that this person has continuously been an
@@ -61,9 +72,9 @@ of Watchers. This person will not only have a strong will, but a strong
 sense of patience, greater understanding, and a sense of wise acceptance
 of unchangeable events. Only after this metamorphosis has occurred with
 they ever earn the rank 5 and the true title of Watcher.
-#
-Clan guidelines I.
+</chapter>
 
+<chapter title="Clan guidelines I.">
 Clan guidelines are as follows:
 I. Information Gathering: As we are known as 'Watchers' our first and
 	greatest task is that of the Informant. This means that we are to
@@ -74,8 +85,9 @@ I. Information Gathering: As we are known as 'Watchers' our first and
 	others. Also knowing all the Immortals and their functions,
 	knowing fine details of any changes made by those Immortals, and
 	knowing who's the leader of each clan. 
-#
-Clan guildlines II.
+</chapter>
+
+<chapter title="Clan guildlines II.">
 II. Newbie/Lowbie Helping: Firstly let me say this, we are NOT a helper
 	clan. That means that each member is not required to drop
 	everything and tutor people. However, our nature and purpose is
@@ -88,8 +100,9 @@ II. Newbie/Lowbie Helping: Firstly let me say this, we are NOT a helper
 	is a personal decision of the member and not a standard
 	requirement of the clan. Still we do encourage and nurture a kind
 	and helpful nature out of clan members. 
-#
-Clan guidelines III.
+</chapter>
+
+<chapter title="Clan guidelines III.">
 III. Neutrality: ALL Watchers are Neutral by nature. It doesn't matter
 	what your align number says. If it's positive 350-1000 you are
 	Neutral Good. If it's in the negatives, you are Neutral Evil. That
@@ -101,8 +114,9 @@ III. Neutrality: ALL Watchers are Neutral by nature. It doesn't matter
 	saw the events as it occurred. This means FACTS only or as much
 	as you can confirm. In Character there is no favoritism. We are
 	impartial and take each thing as a path to wisdom.
-#
-Clan guidelines IV.
+</chapter>
+
+<chapter title="Clan guidelines IV.">
 IV. Non-violence: All Watchers must agree to the Code of Neutrality
 	before being accepted. That ensures that each member understands
 	that we firmly believe in the ideal of diplomacy and respect for
@@ -119,8 +133,9 @@ IV. Non-violence: All Watchers must agree to the Code of Neutrality
 	mean that we will not defend ourselves from attacks and we will
 	assist an attacked member who is currently grouped at the time,
 	but we will not seek trouble out. 
-#
-Clan guidelines V.
+</chapter>
+
+<chapter title="Clan guidelines V.">
 V. Information Sharing: Knowledge does nothing if its is just allowed to
 	sit there or is hoarded by a privileged few. We will set up a
 	newspaper-like function that will run every two weeks. These
@@ -132,8 +147,9 @@ V. Information Sharing: Knowledge does nothing if its is just allowed to
 	objects that are known to rest in the vault of any hall. In those
 	cases, the information simply cannot be given out. That ensures other
 	clans that we do respect them and their privacy.
-#
-Clan guidelines VI.
+</chapter>
+
+<chapter title="Clan guidelines VI.">
 VI. Role-playing: This clan strongly encourages role-playing between its
 	members and the rest of the MUD community. This means we would
 	like to see the members create a definable personality and
@@ -142,9 +158,9 @@ VI. Role-playing: This clan strongly encourages role-playing between its
 VII. Successors: In the case of the Leader leaving, the Council of Elders
 	will gather to vote on a successor. The Leader will then impart
 	the rank 7 to the selected person with all due ceremony.
-#
-Theme
+</chapter>
 
+<chapter title="Theme">
   Watchers are strongly based in mysticism and mythology with the themes
 of sight, wisdom, and knowledge. All items and parts of the clan hall,
 with the exception of personal rooms, will reflect these themes. Our
@@ -162,3 +178,7 @@ We foster high tolerance levels and a thoughtful outlook on things that
 we cannot control. We know that we are not omnipotent and do not try to
 be. Thus we try to learn from every mistake and take all things as a path
 to knowledge. 
+</chapter>
+
+
+</book>

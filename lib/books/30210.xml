@@ -1,5 +1,12 @@
-#
-Part I:  Aclan Levels
+<?xml version="1.0"?>
+<!DOCTYPE book PUBLIC
+	"-//dead.greenwing.com//Area File 1.0//EN"
+	"DeadOfNight.dtd"
+>
+
+<book>
+
+<chapter title="Aclan Levels">
   Sponsor (1): Aclan level 8  The sponsor and god of Haven, expected to
 peek his or her nose in on us to make sure things are running smoothly
 and the way they were meant to be.  Also can/will be involved in
@@ -33,8 +40,9 @@ progress of its members and report back to the Elders as to whom needs
 aclan level promotions or demotions.  Advisors have the power to give
 the order to kill someone, but not call a war.  Advisors can also eject
 people for extreme reasons.
-#
-Part II:  Aclans Continued
+</chapter>
+
+<chapter title="Aclans Continued">
   Masters of Skill (9):  Aclan level 4  Three per Order.  Masters are
 those that have learned all of Haven's beliefs and specialized in their
 own.  At this level one may leave their Order to specialize in another,
@@ -66,8 +74,9 @@ the next stage, where they will pick an Order to belong to.  If it is
 felt that one has not learned, and is not willing to learn and practice the 
 beliefs of Haven, they will be renounced from the clan.  All aclan 
 levels have the power of those beneath it.
-#
-Part III:  General Info
+</chapter>
+
+<chapter title="General Info">
 Of Haven in general...
   Haven is a clan run by three divisions with one leader over them. All
 decisions must be passed by the majority vote of the three elders, then
@@ -99,8 +108,9 @@ this and in turn gain from that knowledge, if they know that their race
 is not "all powerful," they know their weaknesses, and one who knows
 their own weaknesses can learn how to overcome them, through the help
 of others.
-#
-Part VI:  Of the Orders...
+</chapter>
+
+<chapter title="Of the Orders...">
   Order of the Shield   ---   As a member of the shield, one must get a
 restring on an item about their neck as "A gold and silver chain with a
 shield pendant."  Members of this division are to help and assist
@@ -126,8 +136,9 @@ of any kind.  Be it knowledge of item locations, creature locations, or
 just knowledge in general, with any who are in need. As a member of
 Wisdom, you are expected to value knowledge over all else, nothing is
 unimportant if it is known.
-#
-Part V:  Recruitment
+</chapter>
+
+<chapter title="Recruitment">
   We are always looking for new members, but we are not overly concerned
 with size.  Quality is more important, one must ALWAYS role-play and
 never go ooc in public places.  Story lines must be interesting, well
@@ -140,3 +151,7 @@ apprentices to prove they're worthy of the next aclan level.  Everyone
 who applies must be posted on the clan board.  After that it is the DUTY
 of ALL members to role-play with that person and post feedback upon the
 board.
+</chapter>
+
+
+</book>

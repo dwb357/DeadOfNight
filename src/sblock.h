@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:57 $
-*  $Revision: 1.19 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "structs.h"
@@ -15,10 +15,13 @@
 class string_block {
 public:
     // creation/destruction
+    string_block(const string_block& sb);
     string_block(const sstring_t& str);
     string_block(const char* str);
     string_block(void);
     ~string_block(void);
+
+    string_block& operator=(const string_block& sb);
 
     // putting stuff in
     void load(const char* filename);

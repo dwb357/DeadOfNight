@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:59 $
-*  $Revision: 1.89 $
+*  $Author$
+*  $Date$
+*  $Revision$
 **************************************************************************/
 
 #include "system.h"
@@ -180,7 +180,8 @@ obj_proc_associations[] =
         MAKE_PROC(astral_berry, interestCommand),
         MAKE_PROC(atm_machine, interestCommand),
         MAKE_PROC(board, interestCommand | interestInit),
-        MAKE_PROC(book, interestCommand | interestCreate | interestDelete),
+        MAKE_PROC(book, 
+                  interestInit | interestCommand | interestFree | interestClone),
         MAKE_PROC(nodrop, interestCommand),
         MAKE_PROC(obj_hero_ring, interestCommand),
         MAKE_PROC(soap, interestCommand),

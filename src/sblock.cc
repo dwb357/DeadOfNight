@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/22 11:17:27 $
-*  $Revision: 1.30 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -29,6 +29,14 @@
 #define SIZE_MASK	1023
 #define PRINTF_INCR	128
 
+string_block::string_block(const string_block& sb)
+{
+    size = sb.size;
+    cur = sb.cur;
+    data = new char[sb.size];
+    strcpy(data, sb.data);
+}
+
 string_block::string_block(const sstring_t& str)
 {
     data = 0;
@@ -44,7 +52,8 @@ string_block::string_block(const char* str)
     size = 0;
     cur = 0;
 
-    append(str);
+    if(str)
+	append(str);
 }
 
 string_block::string_block(void) {
@@ -56,6 +65,20 @@ string_block::string_block(void) {
 string_block::~string_block(void) {
     if(data)
         delete[] data;
+}
+
+string_block& string_block::operator=(const string_block& sb)
+{
+    if(data)
+	delete[] data;
+
+    size = sb.size;
+    cur = sb.cur;
+    data = new char[sb.size];
+    if(sb.data)
+	strcpy(data, sb.data);
+
+    return *this;
 }
 
 void string_block::empty(void) {
