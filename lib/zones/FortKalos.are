@@ -98,7 +98,8 @@ The Black Moon Tavern~
 crude chairs.  A polished bar sets near the western wall of this room. 
 The pleasant smell of a home cooked mean drifts through the kitchen
 entrance behind the bar.  The north wall is taken up by a flight of
-stairs leading up to the receptionist and private rooms.
+stairs leading up to the receptionist and private rooms.  A curtained
+doorway leads into the Black Moon Temple through the southern wall.
 ~
 0 524312 0
 D0
@@ -109,6 +110,10 @@ D1
 A doorway leads into the inn's quieter common room.~
 door~
 0 0 7155
+D2
+~
+~
+0 0 7158
 D4
 A wooden staircase leads up to the private rooms of the inn.~
 stair staircase~
@@ -167,6 +172,35 @@ D5
 ~
 ~
 0 0 7154
+S
+#7158
+The Black Moon Temple~
+The small temple is amazingly peaceful.  Newly constructed by the
+residents of Fort Kalos, it seems to have been made in the image of the
+temple of Pangaea.  A small altar to the gods has been constructed to the
+west, the tavern to the north.
+~
+0 1345564 0
+D0
+~
+~
+0 0 7154
+D3
+~
+~
+0 0 7159
+S
+#7159
+A Small Altar~
+A small altar has been erected here, used in the worship of the gods. 
+You get a sense of peace, and serenity here.  A bulletin board sits
+against the wall.
+~
+0 1311932 0
+D1
+~
+~
+0 0 7158
 S
 #MOBILES
 #7150
@@ -381,6 +415,7 @@ X 0 401 7155
 O 0 401 99 7155		# PC Board
 M 0 7151 1 7157		# Lars the Receptionist
 M 0 7152 1 7154		# Ulrich the Bartender
+O 0 404 99 7159		# imm-pc board 
 S
 #SHOPS
 #7150
