@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2001/09/07 11:51:57 $						  *
-*  $Revision: 1.154 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2001/09/24 20:22:16 $						  *
+*  $Revision: 1.155 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -851,17 +851,18 @@ char in_group (char_data *ch1, char_data *ch2)
     if ((!ch1->master) && (!ch2->master))
 	return(0);
 
-    if (ch2->master)
+    if (ch2->master && IS_AFFECTED(ch2, AFF_GROUP))
 	if (!strcmp(GET_NAME(ch1),GET_NAME(ch2->master))) {
 	    return(1);
 	}
 
-    if (ch1->master)
+    if (ch1->master && IS_AFFECTED(ch1, AFF_GROUP))
 	if (!strcmp(GET_NAME(ch1->master),GET_NAME(ch2))) {
 	    return(1);
 	}
 
-    if ((ch2->master) && (ch1->master)) 
+    if ((ch2->master) && (ch1->master) && IS_AFFECTED(ch1, AFF_GROUP)
+	&& IS_AFFECTED(ch2, AFF_GROUP )) 
 	if (!strcmp(GET_NAME(ch1->master),GET_NAME(ch2->master))) {
 	    return(1);
 	}
