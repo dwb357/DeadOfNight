@@ -61,7 +61,7 @@ use~
 0 0 0 0
 300 1 -1
 P
-board
+board -guild=24 -remove=7 -write=1 -read=1
 #30577
 cavaliers atm ~
 cavaliers atm~
