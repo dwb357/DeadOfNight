@@ -1,0 +1,395 @@
+#ROOMS
+#2171
+The rickety rope bridge.~
+  You carefully begin to walk across the bridge, but suddenly your
+foot slips down in between the ropes and get stuck!  Then the rope
+breaks and you fall...  ...  and fall and fall and fall ...  to your
+DEATH on the rocks below. 
+~
+33 4 5
+S
+#2172
+The wind-swept ledge~
+  Being very careful not to lose your balance, you look around and
+find that this canyon is about a half a kilometer deep.  To the west
+is a dark cave leading under the desert sands and above you a rope
+bridge spans the gap. 
+~
+33 0 5
+D3
+~
+~
+0 0 2173
+D4
+The desert sands blow down in your face.~
+~
+0 0 2061
+S
+#2173
+The cavemouth~
+  The air in here is MUCH cooler than outside.  From the west you
+hear strange sounds, but can see nothing.  The cave slopes down into
+the darkness. 
+~
+33 9 5
+D1
+Outside is lighter and very windy.~
+~
+0 0 2172
+D3
+~
+~
+0 0 2174
+S
+#2174
+The mysterious lair.~
+  You have stumbled upon the home of something.  From the treasure
+haphazardly strewn about and the rotting carcasses, you would guess
+that this is a dragon's lair.  As to what type, you can't really say.
+The cave narrows out into a tunnel to the west. 
+~
+33 137 5
+D1
+~
+~
+0 0 2173
+D3
+~
+~
+0 0 2175
+S
+#2175
+A wide tunnel~
+  This tunnel seems to go on forever into the darkness.  You carefully
+feel your way along the walls. 
+~
+33 9 5
+D1
+~
+~
+0 0 2174
+D3
+~
+~
+0 0 2176
+S
+#2176
+A narrower tunnel~
+  The tunnel becomes very narrow and you fight to squeeze your way
+through.  The floor seems to level off a little. 
+~
+33 9 5
+D1
+~
+~
+0 0 2175
+D2
+~
+~
+0 0 2177
+S
+#2177
+A narrow crack~
+  This part of the tunnel is the hardest to move through as the walls
+move in to meet you. 
+~
+33 9 5
+D0
+~
+~
+0 0 2176
+D3
+~
+~
+0 0 2178
+S
+#2178
+A small cavern.~
+  It is dark and damp and bats hang from the ceiling.  A narrow crack
+is in the east wall.  The floor now slopes upwards. 
+~
+33 9 5
+D0
+~
+~
+0 0 2179
+D1
+~
+~
+0 0 2177
+S
+#2179
+A small shaft~
+  From within this shaft you can see a narrow hole in the roof just
+large enough for one person.  Back east is the cavern. 
+~
+33 9 5
+D2
+~
+~
+0 0 2177
+D4
+~
+~
+0 0 2018
+S
+#2180
+!!!!!!!  UH O !!!!!!!!~
+  WOW!!!  Its dark.  You know the high level thief guildmaster is
+around here somewhere, but where?  This room looks simple enough...
+WAIT... what was that...
+  ...  CLICK CLICK ...  WHOOSH!!! 
+~
+33 589 0
+D0
+~
+~
+0 -1 2181
+D2
+~
+~
+0 -1 2020
+S
+#2181
+A TIGHT SQUEEZE!!!~
+  The walls seems to encase you in a tomb of rock.  It is very tight
+in here.  Wait was that a movement...  You can see a glowing light
+below. 
+~
+33 589 1
+D2
+~
+~
+0 -1 2180
+D5
+~
+~
+0 -1 2182
+S
+#2182
+Entrance to the Thieve's guild~
+  You hear the familiar chant of the thieve's cant resounding
+throughout this oblong shaped chamber.  There is a large man cloaked
+in a glowing suit of leather armor standing before you!! 
+~
+33 589 0
+D4
+~
+~
+0 -1 2181
+D5
+~
+~
+0 -1 2183
+S
+#2183
+Thieve's society treasure room!!~
+  The room is filled with treasure and magic items.  WOW!!  This must
+be the mother load.  Actually, this is the treasure chamber for the
+thieve's society of Pancea.  You feel a breeze rustle your hair as
+you turn to see what caused it you think you see someone.  Must be
+your imagination?!?  'DO YOU WISH TO TRAIN OR NOT?  ', a soft voice
+speaks from nowhere. 
+~
+33 589 0
+D4
+~
+~
+0 -1 2182
+S
+#MOBILES
+#2171
+tzanis high thief guildmaster~
+Tzanis the thief~
+Tzanis, the thief guildmaster, was just here a second ago?!?
+~
+You realize that whenever Tzanis moves, you fail to notice it until
+it's already happened... the way of the true thief.  She is dressed
+in poor clothing, giving the appearance of a dirty beggar.
+~
+3 0 0 A 1
+50 -20 -20 2000 6d6+30
+10000 500000
+8 8 2
+P
+thief_guildmasters
+#2172
+dragon brass~
+the brass dragon~
+A very large brass dragon steps out of the darkness and says "Hello".
+~
+This is a very large lizard like creature.  Its burnished brass scales
+gleam in the light from your torch.
+~
+4194306 32768 450 A 1
+25 0 0 500 3d3+15
+-1 25000 80000 24
+8 8 2
+P
+BreathWeapon
+#2173
+thief guardian Slippe~
+Slippe the thief guardian~
+A powerful looking figure is standing guard.
+~
+He looks quite adept.
+~
+3 0 500 A 1
+20 4 4 320 3d3+12
+4000 55000
+8 8 1
+P
+generic_thief
+#2174
+guildguard high level thief Kwicke~
+Kwicke~
+Kwicke, the thief guildguard, practices his disguises at a mirrored desk.
+~
+He is a tall man, his features hidden beneath the fabric of his hooded cloak.
+Though you see no weapon in sight, he is likely concealing one beneath his
+clothing.
+~
+3 0 1000 A 1
+50 -20 -20 2000 6d6+30
+10000 500000
+8 8 1
+P
+blocker
+P
+generic_thief
+#OBJECTS
+#2171
+potion healing golden~
+a golden potion~
+A small golden potion rests here.
+~
+~
+10 64 16385 0
+12 15 -1 -1
+1 5500 950
+#2172
+coins~
+a great pile of treasure~
+A great, gleaming pile of treasure lies at your feet.
+~
+~
+20 0 1 0
+6270 0 0 0
+0 0 0
+#2173
+scroll encrypted~
+An encrypted scroll~
+An encrypted scroll lies at your feet.
+~
+~
+2 0 1 0
+22 14 35 43
+1 3500 1040
+#2174
+chest~
+an iron bound chest~
+An iron bound chest with a shiny lock sits here.
+~
+~
+15 0 0 0
+200 13 2175 0
+30 1000 100
+#2175
+key golden~
+a golden key~
+A shiny golden key lies here.
+~
+~
+18 0 1 0
+10 0 0 0
+1 150 -1
+#2176
+gem ruby~
+A large ruby~
+A large ruby lies on the ground collecting dust.
+~
+~
+8 192 1 0
+20 0 0 0
+1 4000 -1
+#2177
+gem diamond~
+A glittering diamond~
+A glittering diamond lies at your feet.
+~
+~
+8 64 1 0
+21 0 0 0
+1 9500 950
+#2178
+gem sapphire~
+A brilliant sapphire~
+A brilliant sapphire lies here twinkling.
+~
+~
+8 64 1 0
+22 0 0 0
+1 3500 350
+#2179
+gem lapis blue lazuli~
+a deep blue lapis lazuli~
+A deep blue lapis lazuli gem lies here.
+~
+~
+8 64 1 0
+24 0 0 0
+1 8500 850
+#2180
+jewel tiger~
+the Tiger Jewel~
+The Tiger Jewel lies here blazing.
+~
+~
+8 256 16385 0
+0 0 0 0
+1 5000 2500
+A
+2 1
+#2181
+jewel red-eyed~
+the red-eyed jewel~
+The red-eyed jewel glares at you greedily.
+~
+~
+8 128 16385 0
+0 0 0 0
+1 5000 100
+A
+3 -2
+#2182
+gem emerald~
+a fiery green emerald~
+A fiery green emerald sits here.
+~
+~
+8 64 1 0
+23 0 0 0
+1 5500 550
+#ZONE
+#865
+Desert Caverns~
+2183 45 2
+M 0 2172 1 2174          Brass Dragon
+G 1 2175 1 		(golden key)
+G 1 2173 0 		(encrypted scroll)
+G 1 2171 0
+G 1 2171 0
+O 0 2174 0 2179		iron chest
+P 1 2176 0 2174		(ruby)
+P 1 2177 0 2174		(diamond)
+P 1 2178 0 2174		(sapphire)
+P 1 2179 0 2174		(lapis)
+P 1 2180 0 2174		(Tiger Jewel)
+P 1 2181 0 2174		(Red-eyed jewel)
+P 1 2182 0 2174		(emerald)
+O 0 2172 0 2179		$$$
+M 0 2171 1 2183                           Tzanis - thief guildmaster
+M 0 2174 1 2182                        Kwicke - thief guildguard
+M 0 2173 1 2181                 Slippe - guardian rogue
+S
+#SHOPS

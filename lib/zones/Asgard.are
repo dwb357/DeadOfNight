@@ -353,7 +353,7 @@ sign posted next to the door.
 D0
 ~
 double~
-37 2903 2586
+37 2569 2586
 D2
 ~
 ~
@@ -386,7 +386,7 @@ D1
 D2
 ~
 double~
-33 2903 2585
+33 2569 2585
 D3
 ~
 ~
@@ -854,7 +854,7 @@ scurrying around here.  There are doors to your west and north.
 D0
 ~
 door north~
-37 2904 2609
+37 2570 2609
 D1
 ~
 ~
@@ -894,7 +894,7 @@ you have interrupted Frigga's meditation period with your entranc.
 D2
 ~
 door south~
-33 2904 2607
+33 2570 2607
 S
 #2610
 The Heroes' Hall~
@@ -910,7 +910,7 @@ scurrying around here.  There are doors to your east and north.
 D0
 ~
 door north~
-37 2905 2612
+37 2571 2612
 D1
 ~
 door east~
@@ -950,7 +950,7 @@ manoeuvers with a very large hammer.
 D2
 ~
 door south~
-33 2905 2610
+33 2571 2610
 S
 #2613
 Odin's Throne Room~
@@ -969,7 +969,7 @@ door~
 D5
 ~
 throne~
-37 2906 2614
+37 2572 2614
 E
 hole~
    This appears to be some sort of key hole, and the key is very long and
@@ -1009,7 +1009,7 @@ D3
 D4
 ~
 throne~
-33 2906 2613
+33 2572 2613
 S
 #2615
 The Courtyard~

@@ -1,0 +1,2884 @@
+#ROOMS
+#2650
+On An Ancient Path~
+  This is an ancient path.  Rocks and boulders are strewn about, yet
+the middle of the path shows signs of wear from the many travelers
+and horses that have passed this way throughout the ages.  The path
+is dim, and some light may be required up ahead.  Fresh droppings
+from a strange animal abound here.  It's tracks are not large, but
+instead, seem claw-like.  The trees nearby seem strange as well;
+almost lifelike. There is an especially large tree to the west. 
+~
+64 4 3
+D0
+~
+~
+0 -1 31028
+D2
+~
+~
+0 -1 2652
+D3
+~
+~
+0 -1 2651
+E
+tree trees~
+While staring at a nearby tree you notice a hole in its stump.
+Strange place for a hole", you think to yourself.
+~
+S
+#2651
+In an Ancient Tree~
+  You are able to squeeze into the opening in the tree, to catch
+a glimpse of its contents.  A nest is nearby nurturing some young
+owls. Upon entering, the young have thrown their beaks back into the
+air, and eagerly await for you to regurgitate something.  You wonder
+where their parent is.. 
+~
+64 0 0
+D1
+~
+~
+0 -1 2650
+S
+#2652
+On an Ancient Path~
+  This path seems to be getting darker.  The boulders and rocks are
+more prevalent as are the claw marks in the available mud.  The trees
+are larger, and even more lifelike than before.  Your surroundings
+seem strange, almost scary!  You think that it might be a good idea
+to turn back.  There is an especially large tree to the west. 
+~
+64 0 3
+D0
+~
+~
+0 -1 2650
+D2
+~
+~
+0 -1 2654
+D3
+~
+~
+0 -1 2653
+E
+tree~
+   While staring at a nearby tree you notice a hole in its stump.
+"Strange place for a hole", you think to yourself.
+~
+S
+#2653
+In an Ancient Tree~
+  You are able to squeeze into the opening in the tree, to catch a
+glimpse of its contents.  A nest is nearby nurturing some young eagles.
+Upon entering, the young have thrown their beaks back into the air,
+and eagerly await for you to regurgitate something.  You wonder where
+their parent is... 
+~
+64 0 0
+D1
+~
+~
+0 -1 2652
+S
+#2654
+On An Ancient Path~
+  The path has gotten narrow.  You figure it might be a good time to
+light something, cause it looks real dark and scary ahead.  The trees
+have overgrown the path here and are infringing on your passage to
+the south.  You think you might be able to clamber over some of the
+tree roots and continue further to the south. 
+~
+64 0 3
+D0
+~
+~
+0 -1 2652
+D2
+~
+~
+0 -1 2655
+S
+#2655
+The Darkened Forest~
+  Your surroundings here have become too dark to see without light
+or infravision.  Thank God you have one of them.  The ancient path
+seems to have been transformed into a well kept meandering pathway
+amongst well kept trees.  Something must be tending to the trees.
+Far in the distance to the south you can barely make out a mountain.
+You might continue south, or return to the north. 
+~
+64 1 3
+D0
+~
+~
+0 -1 2654
+D2
+~
+~
+0 -1 2656
+S
+#2656
+The Darkened Forest~
+  The path is narrower here with fewer boulders and rocks.  Far in the
+distance to the south you can barely make out a mountain.  You smell
+a vile stink emanating from a nearby log.  You might continue south,
+or return to the north. 
+~
+64 1 3
+D0
+~
+~
+0 -1 2655
+D2
+~
+~
+0 -2 2658
+D5
+~
+log~
+1 -1 2657
+E
+log~
+  Looks like there might be space enough for you push the log back
+and look underneath.  But the smell! Yikes!
+
+~
+S
+#2657
+Inside A Pit~
+  This is the den of some vile creature.  Bones and and trash lie
+strewn about.  The den is really small, only room for really yourself.
+The ceiling is low, only about 5', and the stench makes you feel like
+you might rehash your lunch. 
+~
+64 1 0
+D4
+~
+~
+0 -1 2656
+S
+#2658
+The Darkened Forest~
+  The path continues here.  You peek over your shoulder to make sure
+no one is behind you.  The wind rustles the leaves of the trees,
+and howls between their branches.  Then again, maybe that wasn't the
+trees...... 
+~
+64 1 3
+D0
+~
+~
+0 -1 2656
+D2
+~
+~
+0 -1 2659
+S
+#2659
+The Darkened Forest~
+  The path continues here.  The distant mountain is beginning to
+take shape.  It's not a mountain after all you decide, it is some
+sort of dwelling, an entire city.  Claw prints abound here, some
+large, some small. 
+~
+64 1 3
+D0
+~
+~
+0 -1 2658
+D2
+~
+~
+0 -1 2660
+E
+prints~
+The tracks seem to have been made by more than one specie of animal.
+Judging from their depth, some of these animals weighed over 200 pounds.
+
+~
+E
+claw~
+The tracks seem to have been made by more than one specie of animal.
+Judging from their depth, some of these animals weighed over 200 pounds.
+
+~
+E
+tracks~
+The tracks seem to have been made by more than one specie of animal.
+Judging from their depth, some of these animals weighed over 200 pounds.
+~
+S
+#2660
+A Clearing~
+  The forest has given way to an open grassy area.  The structure in
+the distance is just a bit further to the south.  You can make out that
+the structure is made of mud, metal scraps, and garbage.  Flags fly
+atop the structure, and pennants made of metal scraps could be said to
+"adorn" the bastions.  A well lies in the center of the clearing. 
+~
+64 0 2
+D0
+~
+~
+0 -1 2659
+D2
+~
+~
+0 -1 2661
+D5
+~
+well~
+1 -1 2736
+E
+well~
+The well is covered with a metal plate.
+~
+S
+#2661
+Before The Bridge~
+  You find yourself before a large bridge, leading to the ugly
+structure.  Noise emanates from this massive compost and junk
+pile. Apparently, it is inhabited.  The structure stands, from your
+best estimate, at least 200 feet high, and must be at least 300 feet
+long and wide.  The smell is a bit disconcerting. 
+~
+64 0 2
+D0
+~
+~
+0 -1 2660
+D2
+~
+~
+0 -1 2662
+E
+bridge~
+  This rickety thing looks like it could hardly support two adventurers.
+~
+S
+#2662
+On The Bridge~
+  You stand atop a rickety bridge.  There are no sides to prevent you
+from falling into the muddy moat that surrounds the structure. Bubbles
+burst at the surface of the water.  Something must live down there!
+Best make your way quickly north or south, this bridge might not last
+too much longer. 
+~
+64 4 -1 180 2734 1 2
+D0
+~
+~
+0 -1 2661
+D2
+~
+~
+0 -1 2663
+S
+#2663
+The Entrance To The Palace Of The Skexies~
+  You are at the entrance to the ugly structure.  A sign has been hung
+on a nearby protruding scrap of metal.  There is an iron door here
+with a flimsy lock to prevent unwanted visitors.  There are claw marks
+around the lock.  If you work quickly, you could easily pick it. 
+~
+64 0 2
+D0
+~
+~
+0 -1 2662
+D2
+~
+door iron~
+5 2659 2664
+E
+door~
+  This iron door seems really heavy, but the lock is old and rusted.  Hurry!
+Pick it while no one is looking!
+~
+S
+#2664
+A Domed Skexie Chamber~
+  You are now inside the Palace of the Skexies.  Sconces line the
+muddy walls every 15 feet, and support torches.  The effect is dim
+light, that is soothing to the eyes.  The smell is acrid and stale.
+The area is well kept however,and no metal scraps protrude from the
+muddy walls. There is an occasional feather lying about.  A long
+dimly lit hallway is to the south, and there are passages here both
+west and east. 
+~
+64 0 0
+D0
+~
+door~
+5 2659 2663
+D1
+~
+~
+0 -1 2666
+D2
+~
+~
+0 -1 2667
+D3
+~
+~
+0 -1 2665
+E
+feathers~
+  The feathers here are of a variety of colors, but all have a characteristic
+spike near the tip. Examining more closes the feathers seem tough and hard.
+They are nearly a foot in length. The creature that grew these
+feathers must be quite large.
+~
+E
+feather~
+  The feathers here are of a variety of colors, but all have a characteristic
+spike near the tip. Examining more closes the feathers seem tough and hard.
+They are nearly a foot in length. The creature that grew these
+feathers must be quite large.
+~
+S
+#2665
+The Salon~
+  This seems to be some sort of relaxation area.  There are facilities
+for several people to sit and relax.  There is a very large fireplace
+along west wall which heats this room. 
+~
+64 0 0
+D1
+~
+~
+0 -1 2664
+D2
+~
+~
+0 -1 2668
+D3
+~
+~
+0 -1 2735
+E
+fireplace~
+The fireplace is extremely large.  There is easily enough room
+for you to actually walk inside.  You think you might like to try that.
+~
+E
+fire~
+The fireplace is extremely large.  There is easily enough room for you to
+actually walk inside.  You think you might like to try that.
+~
+S
+#2666
+The Palace Greeting Room~
+  This is an elaborately decorated meeting area for diplomats and
+honored guests.  There are high ceilings with ornately carved
+masonry. It is a remarkably modern room, and differs greatly
+from adjacent rooms. The Skexies did not construct this room, and
+probably contracted the services of a more civilized people in order
+to construct this room.  It has far too much class to have been
+constructed by Skexies.  Items for doing routine maintenance are
+strewn about. 
+~
+64 0 0
+D2
+~
+~
+0 -1 2669
+D3
+~
+~
+0 -1 2664
+E
+ceiling~
+This work has been done by a neighboring friendly tribe, the Neathar. The
+Neathar are widely known for their fantastic construction.
+~
+E
+masonry~
+This work has been done by a neighboring friendly tribe, the Neathar. The
+Neathar are widely known for their fantastic construction.
+~
+E
+statues~
+  This work has been done by a neighboring friendly tribe, the Neathar. The
+Neathar are widely known for their fantastic construction.
+~
+S
+#2667
+Hallway To The Lair~
+  This is the long hallway that leads into the heart of the palace.
+It is about 3 feet wide and about 6 feet tall, with a arched
+ceiling. Mud has been used to pack the sides of the hallway to make the
+walls seem smooth.  An occasional mouse scurries between your feet. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2664
+D1
+~
+~
+0 -1 2669
+D2
+~
+~
+0 -1 2670
+D3
+~
+~
+0 -1 2668
+S
+#2668
+Southern Salon~
+  This is the northern salon area.  There are resting spots and
+lounging areas here.  Skexie children enjoy the furniture as a
+jungle jim.  The room is well kept in case company wanders in.
+The room is rarely used. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2665
+D1
+~
+~
+0 -1 2667
+E
+furniture~
+This is not what we would normally call furniture.  Actually it really only
+consists of nest material with hard slabs of slate or rock laid over the top.
+~
+S
+#2669
+Mysterious Altar~
+  This is a room with little or no decoration.  There are rows for
+participants to sit in.  At the head of the room there is a huge
+altar, at least 40 feet high.  It is constructed of metal and jewels
+of various types. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2666
+D3
+~
+~
+0 -1 2667
+E
+alter~
+This alter is unmovable and its jewels cannot be pried free. When you get
+close enough, you are able to discern a Skexie figure created from
+the metal parts. The two largest jewels compose the eyes of the Skexie.
+~
+E
+altar~
+This alter is unmovable and its jewels cannot be pried free. When you get
+close enough, you are able to discern a Skexie figure created from
+the metal parts. The two largest jewels compose the eyes of the Skexie.
+~
+E
+jewels~
+  This alter is unmovable and its jewels cannot be pried free. When you get
+close enough, you are able to discern a Skexie figure created from the metal
+parts. The two largest jewels compose the eyes of the Skexie.
+~
+S
+#2670
+Hallway To The Lair~
+  This is the long hallway that leads into the heart of the palace.
+It is about 3 feet wide and about 6 feet tall, with a arched
+ceiling. Mud has been used to pack the sides of the hallway to make
+the walls seem smooth.  An occasional mouse scurries between your feet.
+There is a wood door to the west and an iron door to the east. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2667
+D1
+~
+east iron~
+1 -1 2672
+D2
+~
+~
+0 -1 2673
+D3
+~
+west wood~
+1 -1 2671
+S
+#2671
+Palthor's Chamber~
+  You have entered the chamber of Palthor, the Sergeant at Arms of
+the Skexies.  Pathor's numerous stuffed accomplishments adorn the
+walls. Several Gelfling warriors have fallen to Palthor and his
+armies. Palthor is highly regarded among Skexies as among their
+best tacticians and fighters.  The room is colored a lustrous blue.
+Several nests are also here, one in each corner of the room. 
+~
+64 0 0
+D1
+~
+east wood~
+1 -1 2670
+E
+nest~
+Would you want someone looking in your nest?
+
+~
+E
+stuffed~
+  These taxidermied heads and torsos are from various animals, including boar,
+Gelfling, Humans, and even some of the Skexies that have dishonored
+the tribe.
+
+~
+E
+accomplishments~
+  These taxidermied heads and torsos are from various animals, including boar,
+Gelfling, Humans, and even some of the Skexies that have dishonored
+the tribe.
+
+~
+S
+#2672
+Wegendel's Lair~
+  You have stumbled upon the Lair of Wegendel, the Master Illusionist
+of the Skexies.  Strange images jump out at you upon entering.
+Wegendel is a master of trickery and disguise.  Wegendel has been
+helpful in the Skexie's battle versus the Gelfling by disguising
+himself as a Gelfling. Magical implements lie on a nearby sacrificial
+table, as do mixtures on unknown substances. 
+~
+64 0 0
+D3
+~
+west iron~
+1 -1 2670
+E
+implements~
+These implements and mixtures constitute the necessary items for Wegendel to
+complete various illusions and disguises. They include spider legs, frogs
+eyes, feathers of various types, dragon scales, scrapers, mashers,
+pastes, and glues.
+~
+E
+unknown~
+These implements and mixtures constitute the necessary items for Wegendel to
+complete various illusions and disguises. They include spider legs, frogs
+eyes, feathers of various types, dragon scales, scrapers, mashers,
+pastes, and glues.
+~
+E
+mixtures~
+These implements and mixtures constitute the necessary items for Wegendel to
+complete various illusions and disguises. They include spider legs, frogs
+eyes, feathers of various types, dragon scales, scrapers, mashers,
+pastes, and glues.
+~
+S
+#2673
+Hallway To The Lair~
+  This is the long hallway that leads into the heart of the palace.
+It is about 3 feet wide and about 6 feet tall, with a arched
+ceiling. Mud has been used to pack the sides of the hallway to make
+the walls seem smooth.  An occasional mouse scurries between your feet.
+There is a wood door to the west and an iron door to the east. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2670
+D1
+~
+east iron~
+1 -1 2675
+D2
+~
+~
+0 -1 2676
+D3
+~
+west wood~
+1 -1 2674
+S
+#2674
+Brackenred's Chamber~
+  A horrible sickly stench accosts you upon entering.  Garbage and
+excrement are piled up in massive heaps here.  The chamber of
+Brackenred appears in obvious disuse.  It has become a haven for rats
+and other scurrying animals.  A ritualistic symbol is attached to
+the door.  No one seems to have been in here in quite a long while. 
+~
+64 0 0
+D1
+~
+east wood~
+1 -1 2673
+E
+ritualistic symbol ritualistic~
+This is the symbol given to a Skexie that fallen out of favor with the
+Skexies. It has a message engraved upon it:
+               Dishonor has earned you the Symbol. Wear it. Die Proud.
+~
+S
+#2675
+Crandel's Lair~
+  This is the Lair of Crandel, the Skexie Mage.  The rooms walls
+have been painted a lustrous purple.  There is a large nest in one
+corner. Netting hangs from the ceiling.  Sticks have been hung on
+each intersection of the net.  The sticks form an artistic image.
+There is a shelf with various vials upon it. 
+~
+64 0 0
+D3
+~
+west iron~
+1 -1 2673
+S
+#2676
+Hallway To The Lair~
+  This is the long hallway that leads into the heart of the palace.
+It is about 3 feet wide and about 6 feet tall, with a arched
+ceiling. Mud has been used to pack the sides of the hallway to make
+the walls seem smooth.  An occasional mouse scurries between your feet.
+There are doors to both sides here. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2673
+D1
+~
+east iron~
+1 -1 2678
+D2
+~
+~
+0 -1 2679
+D3
+~
+west wood~
+1 -1 2677
+S
+#2677
+Alastair's Chamber~
+  This is the chamber of Alastair, the Leader of The Skexies.
+Several nests lie about for his many maidens.  Three large tusks
+protrude from the northern wall.  A sash of fine red silk steams
+across the tusks forming a canopy over the largest nest in the room. 
+~
+64 0 0
+D1
+~
+east wood~
+1 -1 2676
+E
+nest~
+Would you want someone looking in your nest?
+
+~
+S
+#2678
+Turendac's Lair~
+  You have found the lair of Turendac, the High Magister of the
+Skexies. Ornamentations adorn the walls, and a small podium sits
+before a 2 foot tall statue.  The area is well kept and a shelf holds
+various vials, of various colors.  A small mirror is also here, hung
+along the northern wall above what appears to be his nest. 
+~
+64 0 0
+D3
+~
+west iron~
+1 -1 2676
+E
+statue~
+This is a statue of Queeklor, the god of flying rats.
+~
+S
+#2679
+Hallway To The Lair~
+  This is the long hallway that leads into the heart of the palace.
+It is about 3 feet wide and about 6 feet tall, with a arched
+ceiling. Mud has been used to pack the sides of the hallway to make the
+walls seem smooth.  An occasional mouse scurries between your feet. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2676
+D1
+~
+~
+0 -1 2681
+D2
+~
+~
+0 -1 2682
+D3
+~
+~
+0 -1 2680
+S
+#2680
+A Cacophony Of Voices~
+  This Room has an expansive high ceiling and really loud
+echo's. Apparently, the room is still echoing from previous
+conversations here.  The noise is deafening.  You move your hands to
+cover your ears. Best return east to discuss anything. 
+~
+64 0 0
+D1
+~
+~
+0 -1 2679
+S
+#2681
+A Null Of Silence~
+  This room has a large cone in its eastern end.  Everything anyone
+says is swiftly carried into the cone.  There is absolutely no noise
+here. People's mouths move, but no sound comes from them. 
+~
+64 1024 0
+D3
+~
+~
+0 -1 2679
+S
+#2682
+A Skexie Intersection~
+  This is the major intersection in the Palace.  The traffic here
+is heavy.  The training area for the Challenge of the Skexies is to
+the west.  The long hallway runs north and south.  General Skexie
+quarters lie to the east. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2679
+D1
+~
+~
+0 -1 2684
+D2
+~
+~
+0 -1 2685
+D3
+~
+~
+0 -1 2683
+S
+#2683
+Western Skexie Passage~
+  This is the western passage in the palace.  This hallway is generally
+left unused. 
+~
+64 0 0
+D1
+~
+~
+0 -1 2682
+S
+#2684
+Eastern Skexie Passage~
+  This passage leads to the General quarters for the Skexies.
+Normally, Skexie men who are not in power are slaves to those who are.
+The Skexie culture is hardly monogamous, and the Skexie maidens are
+public domain. Skexie children are left to caretakers. 
+~
+64 0 0
+D1
+~
+~
+0 -1 2703
+D3
+~
+~
+0 -1 2682
+S
+#2685
+Hallway To The Lair~
+  This is the long hallway that leads into the heart of the palace.
+It is about 3 feet wide and about 6 feet tall, with a arched
+ceiling. Mud has been used to pack the sides of the hallway to make the
+walls seem smooth.  An iron door lies to the east, and there is a wood
+door to the west.  An occasional mouse scurries between your feet. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2682
+D1
+~
+east iron~
+1 -1 2687
+D2
+~
+~
+0 -1 2688
+D3
+~
+west wood~
+1 -1 2686
+S
+#2686
+Home Of The Skexie Jester~
+  This is the fine home of the Skexie Jester.  The room is colored
+a brash yellow with strange shapes painted upon the muddy walls.
+A feeling of euphoria hits you as you gaze toward the strange images.
+You are starting to feel really sick.  Better leave now. 
+~
+64 0 0
+D1
+~
+east wood~
+1 -1 2685
+S
+#2687
+Home Of The Skexie Magister~
+  This room is a very proper diplomat's room.  There is a desk with
+parchment and quill atop it.  There are many books of notable accord in
+a bookshelf on the western wall.  A hearth burns coal on the southern
+wall, its soot escaping through a vent.  There is also a large nest
+here, large enough for two Skexie. 
+~
+64 0 0
+D3
+~
+west iron~
+1 -1 2685
+S
+#2688
+Hallway To The Lair~
+  This is the long hallway that leads into the heart of the palace.
+It is about 3 feet wide and about 6 feet tall, with a arched
+ceiling. Mud has been used to pack the sides of the hallway to make the
+walls seem smooth.  An iron door lies to the east, and there is a wood
+door to the west.  An occasional mouse scurries between your feet. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2685
+D1
+~
+east iron~
+1 -1 2690
+D2
+~
+~
+0 -1 2691
+D3
+~
+west wood~
+1 -1 2689
+S
+#2689
+Home Of The Skexie Scribe~
+  This room has very meager accommodations.  There is a nest, a table,
+and a chair.  On one wall there is a large wood lattice system.
+There are many scrolls rolled and stacked and carefully placed in
+the wooden lattice of the wall. 
+~
+64 0 0
+D1
+~
+east wood~
+1 -1 2688
+E
+scrolls~
+You take a quick peek to see if any are useful. There seem to be
+a couple wedged inside the lattice that might have some use.
+~
+S
+#2690
+Home Of The Skexie Bard~
+  This room is the home of the Skexie Bard.  In the room there
+is a nest, a small table and chair, a stool, and a rather long
+counter. Behind the counter you notice some liquors.  This is a
+makeshift bar. On the opposite wall there is a case which contains
+some instruments. 
+~
+64 0 0
+D3
+~
+west iron~
+1 -1 2688
+E
+case~
+You check inside the case. Most of them look really old and
+useless. Some of them you wouldn't even know how to play.
+~
+E
+instruments~
+You check inside the case. Most of them look really old and
+useless. Some of them you wouldn't even know how to play.
+~
+S
+#2691
+Entrance To The Lair~
+  This is the door to the Skexie Lair, meeting place of the Counsel
+of the Skexies.  This door has a strange keyhole.  It is heavily clad
+with straps of metal and iron bars.  You sense fresh air from both
+the west and the east.  It is a welcome change to the stale Skexie
+atmosphere you have been in. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2688
+D1
+~
+~
+0 -1 2693
+D2
+~
+door metal iron~
+37 2650 2694
+D3
+~
+~
+0 -1 2692
+S
+#2692
+The Western Balcony~
+  The night sky is above you.  You have stepped out onto a balcony.
+The moat of the Palace is about 20 feet below you.  There is a huge
+perch here for some great bird.  The balcony however does not seem
+all that sturdy. 
+~
+64 0 2
+D1
+~
+~
+0 -1 2691
+E
+perch~
+This perch can accommodate a huge bird. The Skexies use this
+perch to welcome great visitors that come in by way of the air.
+~
+S
+#2693
+The Eastern Balcony~
+  The night sky is above you.  You have stepped out onto a balcony.
+The moat of the Palace is about 20 feet below you.  There is a huge
+perch here for some great bird.  The balcony however does not seem
+all that sturdy. 
+~
+64 0 0
+D3
+~
+~
+0 -1 2691
+E
+perch~
+This perch can accommodate a huge bird. The Skexies use this
+perch to welcome great visitors that come in by way of the air.
+~
+S
+#2694
+The Lair Entry~
+  This is the entry to the Lair.  Beautiful cave paintings adorn
+the walls.  They depict the history of the Skexie race.  The largest
+hallway leading from here is to the south.  There are less worn
+hallways to both the west and east. 
+~
+64 0 0
+D0
+~
+door metal iron~
+37 2650 2691
+D1
+~
+~
+0 -1 2696
+D2
+~
+~
+0 -1 2697
+D3
+~
+~
+0 -1 2695
+E
+paintings~
+These cave paintings explain the history of the Skexie race. It begins on
+one wall and continues along the western wall. The first drawing depicts
+Queeklor, the God of Rats, standing over an altar with a vulture, a rat, a
+human, and a huge diamond, in each of his four mighty arms. You
+conclude that these are the elements that came to produce the Skexies.
+~
+E
+cave~
+These cave paintings explain the history of the Skexie race. It begins on
+one wall and continues along the western wall. The first drawing depicts
+Queeklor, the God of Rats, standing over an altar with a vulture, a rat, a
+human, and a huge diamond, in each of his four mighty arms. You
+conclude that these are the elements that came to produce the Skexies.
+~
+S
+#2695
+Helix Centranil~
+  A disorienting fog is in this room.  You feel a strange feeling
+come over you.  Weren't you just here?!?! 
+~
+64 0 -1 30 2702 0 0
+D1
+~
+~
+0 -1 2694
+D2
+~
+~
+0 -1 2698
+D4
+~
+~
+0 -1 2702
+D5
+~
+~
+0 -1 2702
+S
+#2696
+The Feeding Tank~
+  This is a huge water feeding tank.  Visible inside are a variety of
+special Skexie delicacies used during meetings, feasts, and special
+ceremonies.  Additionally several open pit grills are here to prepare
+food that must be cooked.  A carving table is also nearby for prepare
+food to be eaten live.  The entire Skexie dish set is here, awaiting
+Alastair's order to prepare the next feast.  Are you invited, or are
+you to be the feast? 
+~
+64 0 0
+D2
+~
+~
+0 -1 2699
+D3
+~
+~
+0 -1 2694
+E
+tank~
+This is a huge water filled tank. The creatures inside are very strange.
+Some have no eyes. Others look like worm-type creatures. Whatever
+their origin, they are truly gruesome looking.
+~
+S
+#2697
+The Skexie Counsel Room~
+  This is the Counsel Chamber of the Skexies.  All important decisions
+are made here.  This is where one Skexie might issue a challenge to
+another Skexie, or where the Skexie might discuss treaties, armistices,
+or declarations of war.  The large room is nearly filled by the huge
+rectangle which occupies the room.  The middle of the table has been
+removed, leaving the table as actually a large hollow rectangle.
+The walls are adorned with curtains and tapestries.  This is perhaps
+the richest room in all the Skexie Palace.  Your most chivalrous,
+and appropriate behavior is expected here. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2694
+D1
+~
+~
+0 -1 2699
+D2
+~
+~
+0 -1 2700
+D3
+~
+~
+0 -1 2698
+E
+table~
+This table nearly fills the room. It is very old, and seems to be made
+of single piece construction. The tree it came from therefore must
+have been massive.
+~
+E
+curtains~
+The walls are covered with richly colored curtains, and vibrant tapestries.
+The ceilings are tall (40 feet), and the curtains drape down all the way to
+the floor. They are colored in a beautiful blue and red pattern.
+~
+E
+tapestries~
+The walls are covered with richly colored curtains, and vibrant tapestries.
+The ceilings are tall (40 feet), and the curtains drape down all the way to
+the floor. They are colored in a beautiful blue and red pattern.
+~
+S
+#2698
+The Statue of Rugrat~
+  In this room is a monstrous statue of Rugrat the Skexie.  Rugrat
+is revered among Skexies as the most noble Skexie to have ever
+lived. Rugrat is rumored to be living in the lap of luxury somewhere
+nearby. Rugrat gained fame and fortune by defeating the Shattenalfen
+invasion in the Year of the Dragon.  Rugrat's fighting techniques
+are still taught, and several Skexies are rumored to have been taught
+some special secrets after training under Rugrat. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2695
+D1
+~
+~
+0 -1 2697
+D2
+~
+~
+0 -1 2701
+E
+statue~
+This massive statue is Rugrat the Skexie. The statue depicts a remarkably
+handsome Skexie with wonderful red plumage. Most notable are Rugrat's finely
+manicured beak and claws. The statue is serious, but somehow friendly.
+~
+E
+rugrat~
+This massive statue is Rugrat the Skexie. The statue depicts a remarkably
+handsome Skexie with wonderful red plumage. Most notable are Rugrat's finely
+manicured beak and claws. The statue is serious, but somehow friendly.
+~
+S
+#2699
+The Statue of Queeklor~
+  This room contains a monstrous statue of Queeklor, the God of
+Rats. Queeklor is depicted with his four huge arms at the ordinal
+points on the compass.  In the hand pointed upward he holds a huge
+diamond. Toward the left he holds a depiction of a small human being.
+In his hand pointed down he holds a small carved rat.  Toward the
+right he holds a vulture. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2696
+D2
+~
+~
+0 -1 2702
+D3
+~
+~
+0 -1 2697
+E
+statue~
+This statue represents Queeklor, the God of Rats.
+~
+S
+#2700
+The Master's Sanctuary~
+  This is the Sanctuary of the Master Skexie.  Huge red curtains line
+the walls, and a sacrificial table lies in the center.  Thin sheets
+of transparent silk cover the arched entryway to the north. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2697
+D1
+~
+~
+0 -1 2702
+D3
+~
+~
+0 -1 2701
+S
+#2701
+The Skexie Room with Revolving Ceiling~
+  This ceremonial room is nothing like you have ever seen before.
+The ceiling is actually constantly revolving.  There is a huge
+wondrous mosaic on the ceiling which actually seem to change shape
+as the ceiling revolves.  The paintings are of Skexies in battle. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2698
+D1
+~
+~
+0 -1 2700
+E
+ceiling~
+After checking more closely, your aren't sure if this is some sort of
+illusion or magic, or what...You notice yourself in the mosaic!
+When you move, so does the mosaic!
+~
+E
+mosaic~
+After checking more closely, your aren't sure if this is some sort of
+illusion or magic, or what...You notice yourself in the mosaic!
+When you move, so does the mosaic!
+~
+S
+#2702
+Centranil Helix~
+  A disorienting fog is in this room.  You feel a strange feeling
+come over you.  Weren't you just here?!?! 
+~
+64 0 -1 10 2695 0 0
+D0
+~
+~
+0 -1 2699
+D3
+~
+~
+0 -1 2700
+D4
+~
+~
+0 -1 2695
+D5
+~
+~
+0 -1 2695
+S
+#2703
+Entrance To The Skexie Quarters~
+  This hallway ends with a door that leads into the main Skexie
+Quarters.  It is about 3 feet wide and about 6 feet tall, with a
+arched ceiling.  Mud has been used to pack the sides of the hallway
+to make the walls seem smooth.  An occasional mouse scurries between
+your feet. 
+~
+64 0 0
+D1
+~
+door~
+1 -1 2704
+D3
+~
+~
+0 -1 2684
+S
+#2704
+Inside The Skexie Quarters~
+  This small entry room is opens up into a larger room.  There are
+various hallways leading in all directions.  You hear the squawking
+and screaming of Skexie children coming from the south.  The are
+hallways south, north, and east. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2705
+D1
+~
+~
+0 -1 2707
+D2
+~
+~
+0 -1 2714
+D3
+~
+door~
+1 -1 2703
+S
+#2705
+A Skexie Quarters Hallway~
+  This hallway is rather messy.  There is trash and secrant
+droppings everywhere.  There are feathers lying all around the floor.
+The hallway continues north and south. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2706
+D2
+~
+~
+0 -1 2704
+S
+#2706
+A Skexie Quarters Hallway~
+  This hallway is rather messy.  There is trash and secrant
+droppings everywhere.  There are feathers lying all around the floor.
+The hallway continues north and south. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2723
+D2
+~
+~
+0 -1 2705
+S
+#2707
+A Skexie Quarters Hallway~
+  This hallway is rather messy.  There is trash and secrant
+droppings everywhere.  There are feathers lying all around the floor.
+The hallway continues west and east. 
+~
+64 0 0
+D1
+~
+~
+0 -1 2708
+D3
+~
+~
+0 -1 2704
+S
+#2708
+A Skexie Quarters Hallway~
+  This hallway is rather messy.  There is trash and secrant
+droppings everywhere.  There are feathers lying all around the floor.
+The hallway has an iron door to the north and a wood door to the
+south, there is a swinging door to the east, and a ladder leading up
+to the storage room. 
+~
+64 0 0
+D0
+~
+north iron~
+1 -1 2709
+D1
+~
+swingingdoor swinging east~
+1 -1 2711
+D2
+~
+south wood~
+1 -1 2710
+D3
+~
+~
+0 -1 2707
+D4
+~
+~
+0 -1 2712
+S
+#2709
+A Skexie Dormitory~
+  This room is the residence of four Skexie.  There are four nests
+with a small table and chair near each.  Additionally there is a
+large table in the center of the room with four comfortable chairs.
+This room is a mess, with empty bottles lying everywhere. 
+~
+64 0 0
+D2
+~
+door iron south~
+1 -1 2708
+S
+#2710
+A Skexie Dormitory~
+  This room is the residence of two Skexie.  There are two large
+nests with a small table and chair near each.  Additionally there is
+a large table in the center of the room with two comfortable chairs.
+This room is well kept and seems to have been cleaned recently. 
+~
+64 0 0
+D0
+~
+door wood north~
+1 -1 2708
+S
+#2711
+The Skexie Dining Room~
+  This room is the main dining room for the Skexie.  The Skexie
+prefer to eat together.  There are several side tables, and one main
+table. Each of seats near the head of the main table have ornately
+covered arms and a very high back.  The names of each Skexie leader are
+posted on the high backs of these, the largest of the chairs present. 
+~
+64 0 0
+D1
+~
+~
+0 -1 2713
+D3
+~
+swinging-door swinging west~
+1 -1 2708
+E
+seat~
+The largest of the many chairs here belong to each Skexie leader. The
+largest is Alastair's, then Turendac's, then there is a space where
+Brackenred's chair once might have been, then Crandel's, then
+Palthor's, and finally Wegendel's.
+~
+E
+seats~
+The largest of the many chairs here belong to each Skexie leader. The
+largest is Alastair's, then Turendac's, then there is a space where
+Brackenred's chair once might have been, then Crandel's, then
+Palthor's, and finally Wegendel's.
+~
+E
+chair~
+The largest of the many chairs here belong to each Skexie leader. The
+largest is Alastair's, then Turendac's, then there is a space where
+Brackenred's chair once might have been, then Crandel's, then
+Palthor's, and finally Wegendel's.
+~
+E
+chairs~
+The largest of the many chairs here belong to each Skexie leader. The
+largest is Alastair's, then Turendac's, then there is a space where
+Brackenred's chair once might have been, then Crandel's, then
+Palthor's, and finally Wegendel's.
+~
+S
+#2712
+The Skexie Storage Room~
+  This large room holds the food stores of the Skexies.  There are
+huge barrels of wine, vinegar, flour, wheat, nuts, preserved meats,
+pickled cabbage, and other food stuffs.  The smell of the old food
+gives the room a particularly nasty scent.  There is one barrel that
+hides a small passage. 
+~
+64 0 0
+D3
+~
+barrel~
+1 -1 2736
+D5
+~
+~
+0 -1 2708
+E
+barrel~
+This large barrel hides a passage way. The dust nearby it is
+covered with small humanoid footprints.
+~
+S
+#2713
+The Skexie Kitchen~
+  This is a large kitchen where all Skexie meals are prepared.
+There are many shelves with various cooking implements, a wall rack
+with many seasonings, several cabinets, an long shelf on the northern
+wall with jars of preserved animal parts. 
+~
+64 0 0
+D3
+~
+~
+0 -1 2711
+E
+shelf~
+These jars lie on a high shelf on the northern wall. The contain a variety
+of preserved delicacies that are used in the preparation, or in the
+presentation of Skexie meals. They include a variety of things you cannot
+identify, but you do recognize the entrails of a dragon, the hooves of a
+goblin, and the fetal young of some humanoid creature, possibly human.
+~
+E
+jars~
+These jars lie on a high shelf on the northern wall. The contain a variety
+of preserved delicacies that are used in the preparation, or in the
+presentation of Skexie meals. They include a variety of things you cannot
+identify, but you do recognize the entrails of a dragon, the hooves of a
+goblin, and the fetal young of some humanoid creature, possibly human.
+~
+E
+rack~
+This rack has a variety of unusual seasonings used when preparing Skexie
+specialties. You cannot recognize most of them as anything you have
+ever seen before.
+~
+E
+seasonings~
+This rack has a variety of unusual seasonings used when preparing Skexie
+specialties. You cannot recognize most of them as anything you have
+ever seen before.
+~
+S
+#2714
+A Skexie Quarters Hallway~
+  This hallway is rather messy.  There is trash and secrant
+droppings everywhere.  There are feathers lying all around the floor.
+The hallway has a wood door to the west and an iron door to the east,
+the hallway continues to the south. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2704
+D1
+~
+east iron~
+1 -1 2715
+D2
+~
+~
+0 -1 2717
+D3
+~
+west wood~
+1 -1 2716
+S
+#2715
+A Skexie Bungalow~
+  This very small room is the home of a single Skexie.  There is a
+small table and chair next to a mattress type nest.  There room is
+barely large enough to hold you and its contents, but squeezing in
+is possible. 
+~
+64 0 0
+D3
+~
+door~
+1 -1 2714
+S
+#2716
+A Skexie Bungalow~
+  This very small room is the home of a single Skexie.  There is a
+small table and chair next to a mattress type nest.  There room is
+barely large enough to hold you and its contents, but squeezing in
+is possible. 
+~
+64 0 0
+D1
+~
+door~
+1 -1 2714
+S
+#2717
+A Skexie Quarters Hallway~
+  This hallway is rather messy.  There is trash and secrant
+droppings everywhere.  There are feathers lying all around the floor.
+The hallway has a wood door to the west and an iron door to the east,
+the hallway continues to the south. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2714
+D1
+~
+east iron~
+1 -1 2718
+D2
+~
+~
+0 -1 2720
+D3
+~
+west wood~
+1 -1 2719
+S
+#2718
+A Skexie Bungalow~
+  This very small room is the home of a single Skexie.  There is a
+small table and chair next to a mattress type nest.  There room is
+barely large enough to hold you and its contents, but squeezing in
+is possible. 
+~
+64 0 0
+D3
+~
+door~
+1 -1 2717
+S
+#2719
+A Skexie Bungalow~
+  This very small room is the home of a single Skexie.  There is a
+small table and chair next to a mattress type nest.  There room is
+barely large enough to hold you and its contents, but squeezing in
+is possible. 
+~
+64 0 0
+D1
+~
+door~
+1 -1 2717
+S
+#2720
+A Skexie Quarters Hallway~
+  This hallway is rather messy.  There is trash and secrant droppings
+everywhere.  There are feathers lying all around the floor.  The
+hallway has a wood door to the west, and an iron door to the east. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2717
+D1
+~
+east iron~
+1 -1 2721
+D3
+~
+west wood~
+1 -1 2722
+S
+#2721
+Chamber of the Secrants~
+  This is the chamber where all the Secrants of the palace congregate
+to sleep and groom one another.  The Secrants have developed a mutually
+beneficial relationship with the Skexies.  The Secrants eat trash
+that the Skexies cannot get rid of, and the Secrants enjoy healthy
+meals of plentiful rubbish.  If it weren't for the Secrants, you'd
+be up to your neck in trash right now. 
+~
+64 0 0
+D3
+~
+door~
+1 -1 2720
+S
+#2722
+Chamber of the Secrants~
+  This is the chamber where all the Secrants of the palace congregate
+to sleep and groom one another.  The Secrants have developed a mutually
+beneficial relationship with the Skexies.  The Secrants eat trash
+that the Skexies cannot get rid of, and the Secrants enjoy healthy
+meals of plentiful rubbish.  If it weren't for the Secrants, you'd
+be up to your neck in trash right now. 
+~
+64 0 0
+D1
+~
+door~
+1 -1 2720
+S
+#2723
+A Skexie Quarters Hallway~
+  This hallway is rather messy.  There is trash and secrant
+droppings everywhere.  There are feathers lying all around the floor.
+The hallway continues north and south. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2724
+D2
+~
+~
+0 -1 2706
+S
+#2724
+A Skexie Quarters Hallway~
+  This hallway is rather messy.  There is trash and secrant droppings
+everywhere.  There are feathers lying all around the floor.  There is
+a metal door to the north, a wood door to the west, and an iron door
+to the east.  There are signs on the doors to the west and east. 
+~
+64 0 0
+D0
+~
+north metal~
+1 -1 2727
+D1
+~
+east iron~
+1 -1 2726
+D2
+~
+~
+0 -1 2723
+D3
+~
+west wood~
+1 -1 2725
+E
+sign~
+   There is an iron door to the east. The sign on the door reads:
+
+                                          G E N T L E M A N
+
+
+   There is a wood door to the west.  The sign on the door reads:
+                                             L A D I E S
+
+
+~
+S
+#2725
+The Skexie Powder Room~
+  This is a bathroom of sorts.  There are stalls and seats all around
+the room.  Under these seats are holes that go several feet into
+the ground.  Several Secrants are deep within the holes enjoying
+themselves. A feast of sorts is going on within the holes. 
+~
+64 0 0
+D1
+~
+door~
+1 -1 2724
+E
+seats~
+These stalls and seats are specially made to accommodate the
+anatomy of the Skexie.
+~
+E
+stalls~
+These stalls and seats are specially made to accommodate the
+anatomy of the Skexie.
+~
+S
+#2726
+The Skexie Men's Room~
+  This is a bathroom of sorts.  There are stalls and seats all around
+the room.  Under these seats are holes that go several feet into
+the ground.  Several Secrants are deep within the holes enjoying
+themselves. A feast of sorts is going on within the holes. 
+~
+64 0 0
+D3
+~
+door~
+1 -1 2724
+E
+stalls~
+These stalls and seats are specially made to accommodate the
+anatomy of the Skexie.
+~
+E
+seats~
+These stalls and seats are specially made to accommodate the
+anatomy of the Skexie.
+~
+S
+#2727
+The Skexie Maiden's Chambers Entryway~
+  The is the entrance to the chambers of the Skexie maidens.
+The passages west and east lead to the chambers.  There is a sign on
+the wall here with some poorly done embroidery. 
+~
+64 0 0
+D1
+~
+~
+0 -1 2731
+D2
+~
+door metal south~
+1 -1 2724
+D3
+~
+~
+0 -1 2728
+S
+#2728
+The Skexie Maiden's Hallway~
+  The hallway ends here, with doors to the north and south.  There
+nothing particularly interesting here otherwise, except the usual
+feathers.  In general, the Skexie females seem a bit more concerned
+about hygiene than the males.  Therefore, it is a bit cleaner here
+than in other parts of the Palace. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2729
+D1
+~
+~
+0 -1 2727
+D2
+~
+~
+0 -1 2730
+S
+#2729
+A Skexie Maiden's Chamber~
+  This chamber has facilities for four Skexie maidens.  There are four
+plush nests, decorated with scraps of colorful cloth.  There are also
+several chairs, and a large table.  Various grooming instruments lie
+on the table. 
+~
+64 0 0
+D2
+~
+~
+0 -1 2728
+E
+nests~
+These nest reflect the individual tastes of their owner. They
+all have a theme, and no two are alike.
+~
+E
+instruments~
+These are used for grooming the feathers of the Skexie maidens. Some of them
+look rather painful. Some have pointed teeth like combs, others are somewhat
+like brushes. These grooming instruments have been passed down for
+generations.  They show a great deal of use. After all, the maidens
+need all the help they can get.
+~
+E
+grooming~
+These are used for grooming the feathers of the Skexie maidens. Some of them
+look rather painful. Some have pointed teeth like combs, others are somewhat
+like brushes. These grooming instruments have been passed down for generations.
+They show a great deal of use. After all, the maidens need all the help they can get.
+~
+S
+#2730
+A Skexie Maiden's Chamber~
+  This chamber has facilities for four Skexie maidens.  There are four
+plush nests, decorated with scraps of colorful cloth.  There are also
+several chairs, and a large table.  Various grooming instruments lie
+on the table. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2728
+E
+nests~
+These nest reflect the individual tastes of their owner. They
+all have a theme, and no two are alike.
+~
+E
+instruments~
+These are used for grooming the feathers of the Skexie maidens.
+Some of them look rather painful. Some have pointed teeth like
+combs, others are somewhat like brushes. These grooming
+instruments have been passed down for generations. They show
+a great deal of use. After all, the maidens need all the help they
+can get.
+~
+E
+grooming~
+These are used for grooming the feathers of the Skexie maidens.
+Some of them look rather painful. Some have pointed teeth like
+combs, others are somewhat like brushes. These grooming instruments
+have been passed down for generations.  They show a great deal of use.
+After all, the maidens need all the help they can get.
+~
+S
+#2731
+The Skexie Maiden's Hallway~
+  The hallway ends here, with doors to the north and south.  There
+nothing particularly interesting here otherwise, except the usual
+feathers.  In general, the Skexie females seem a bit more concerned
+about hygiene than the males.  Therefore, it is a bit cleaner here
+than in other parts of the Palace. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2732
+D2
+~
+~
+0 -1 2733
+D3
+~
+~
+0 -1 2727
+S
+#2732
+A Skexie Maiden's Chamber~
+  This chamber has facilities for four Skexie maidens.  There are four
+plush nests, decorated with scraps of colorful cloth.  There are also
+several chairs, and a large table.  Various grooming instruments lie
+on the table. 
+~
+64 0 0
+D2
+~
+~
+0 -1 2731
+E
+nests~
+These nest reflect the individual tastes of their owner. They
+all have a theme, and no two are alike.
+~
+E
+instruments~
+These are used for grooming the feathers of the Skexie maidens.
+Some of them look rather painful. Some have pointed teeth
+like combs, others are somewhat like brushes. These grooming
+instruments have been passed down for generations.
+They show a great deal of use. After all, the maidens need all the
+help they can get.
+~
+S
+#2733
+A Skexie Maiden's Chamber~
+  This chamber has facilities for four Skexie maidens.  There are four
+plush nests, decorated with scraps of colorful cloth.  There are also
+several chairs, and a large table.  Various grooming instruments lie
+on the table. 
+~
+64 0 0
+D0
+~
+~
+0 -1 2731
+E
+nests~
+These nest reflect the individual tastes of their owner. They
+all have a theme, and no two are alike.
+~
+E
+instruments~
+These are used for grooming the feathers of the Skexie maidens.
+Some of them look rather painful. Some have pointed teeth like
+combs, others are somewhat like brushes. These grooming
+instruments have been passed down for generations.
+They show a great deal of use. After all, the maidens need all the
+help they can get.
+~
+E
+grooming~
+These are used for grooming the feathers of the Skexie maidens.
+Some of them look rather painful. Some have pointed teeth like
+combs, others are somewhat like brushes. These grooming
+instruments have been passed down for generations.
+They show a great deal of use. After all, the maidens need all the
+help they can get.
+~
+S
+#2734
+The Bridge Collapses!~
+  The ropes that hold the bridge in place struggles under your weight,
+then break under the load.  As soon as the bridge breaks, you realize
+that your foot is caught in its rungs!  You fall about 10' into the
+murky waters.  From below, you hear the stirring of a hungry beast! 
+~
+64 4 0
+S
+#2735
+Inside A Skexie Fireplace~
+  This is the inside of a huge fireplace.  Tucked deep in one
+corner, not visible from the outside, is a small hole, about 2
+feet in diameter.  In the soot you see the tracks of a humanoid.
+Someone lives down there! 
+~
+64 0 0
+D1
+~
+~
+0 -1 2665
+D5
+~
+~
+0 -1 2736
+E
+tracks~
+These tracks look like they were made by someone about 4 feet
+tall, weighing maybe  close to 100 pounds.
+~
+S
+#MOBILES
+#2650
+shield skexie shieldman~
+Turendac's shieldman~
+Turendac's shieldman stands here, cautiously defending his master.
+~
+He is a rather unremarkable skexie, chosen for this job because of his
+skill at arms, and his fanatical devotion to the high Magister.
+~
+2 0 0 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 36
+8 8 1
+#2651
+manservant skexie~
+Alastair's manservant~
+Alastair's manservant watches his master for the slightest need.
+~
+A twinkle in his eye betrays his pleasure to be allowed to serve Alastair.
+It is truly an honor to him so wait hand and foot on the illustrious
+leader of the skexie people.
+~
+2 0 0 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 36
+8 8 1
+#2652
+guard corporal skexie~
+the skexie guard corporal~
+The skexie guard corporal stands here, aspiring to the rank of sergeant.
+~
+He is built like a cross between a skexie and a small mountain range.
+Clearly his physical prowess must have played a role in his selection as
+a non-com in the skexie guard corps.
+~
+3 0 0 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 36
+8 8 1
+P
+generic_warrior
+#2653
+junior minstrel skexie~
+the junior minstrel~
+The junior minstrel stands here getting music lessons.
+~
+He is a playful sort, always stopping his music lessons with a joke or
+some disgusting body noise.  Some people!
+~
+2 0 0 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 36
+8 8 1
+#2654
+lesser letterer skexie scribe~
+the lesser letterer~
+The lesser letterer re-inks his pen as he notices your entry.
+~
+He is bent over a small desk, for which he does not even have a chair,
+writing down some obscure dictation from the more senior scribe.
+~
+2 0 0 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 36
+8 8 1
+#2655
+junior jester skexie~
+the junior jester~
+The junior jester stands here, practicing his juggling act.
+~
+This skexie is learning how to be a better jester from his father, the
+skexie jester.  One day he will perform in front of the ancient skexie
+for his amusement.
+~
+2 0 0 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 36
+8 8 1
+#2656
+apparition ghost brackenred skexie~
+the ghost of Brackenred~
+An apparition hisses at you.
+~
+This is the ghost of Brackenred.  He's not expecting visitors today.
+~
+35 1073741826 -1000 L 1
+40 -12 -12 1280 5d5+24
+-1 8000 220000 28
+8 8 1
+Brackenred cackles with insane glee.
+~
+You hear the cry of someone long since dead.
+~
+P
+generic_mage
+#2657
+rat flying~
+the flying rat~
+A flying rat whizzes by your head.
+~
+This is some sort of mutated rat.  His beak is really sharp though!
+~
+96 2048 0 A 0
+3 17 18 8 1d1+2
+-1 0 300 46
+8 8 1
+#2658
+secrant~
+a secrant~
+A trash eating secrant gobbles some nearby junk.
+~
+This insatiable little guy looks like some sort of small dog.  He can
+open his jaws really wide, though, to let garbage into his seemingly
+bottomless gullet.
+~
+65 0 0 L 1
+3 17 18 8 1d1+2
+-1 0 300 13
+8 8 1
+The secrant engulfs some garbage.
+~
+You hear something eating nearby.
+~
+P
+fido
+#2659
+guard skexie~
+the skexie guard~
+A skexie guard is here checking your progress.
+~
+This skexie has a certain robustness about him.  His feathers are rather
+shiny. He's only here doing his job.  Don't mess with him, and he won't
+mess with you.
+~
+68 0 0 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 36
+8 8 1
+#2660
+maiden skexie~
+the skexie maiden~
+An ugly Skexie maiden winks at you suggestively.
+~
+Wow! Is she ugly! 
+~
+64 0 0 A 0
+8 13 14 52 1d1+5
+-1 1600 3000 36
+8 8 2
+#2661
+matron skexie~
+the skexie matron~
+An obese, matronly skexie is here barking orders.
+~
+Wow! Is she ugly! And so fat! Sheeesh! 
+~
+2 0 0 L 1
+13 9 10 136 2d2+8
+-1 2600 20000 36
+8 8 2
+The skexie matron barks some orders at you in an unknown tongue.
+~
+You hear someone squawking orders.
+~
+#2662
+nanny skexie~
+the skexie nanny~
+A skexie nanny tends to skexie young here.
+~
+She seems really run down from chasing these little demons.
+~
+2 0 0 A 0
+8 13 14 52 1d1+5
+-1 1600 3000 36
+8 8 2
+#2663
+fledgling skexie youth~
+the fledgling skexie~
+A fledgling skexie youth is here exercising his wings.
+~
+This little guys is really flapping hard. His young feathers are still
+growing.  His beak looks real sharp though.
+~
+2 0 0 L 1
+5 16 16 20 1d1+3
+-1 1000 500 36
+8 8 1
+The fledgling skexie flaps his wings.
+~
+You hear the ruffling of feathers nearby.
+~
+#2664
+mantern ancient~
+the ancient mantern~
+An ancient mantern snickers at your feeble armor.
+~
+A cross between a human and a giant vulture, the mantern is a relative of
+the skexie.  His claws are huge long spikes.  Mantern's are very hateful
+creatures.  Queeklor is their god.  He has magic in his eyes!
+~
+3 8 -1000 A 0
+35 -8 -8 980 4d4+21
+-1 7000 160000 36
+8 8 1
+P
+generic_mage
+#2665
+guard skexie~
+the skexie guard~
+A skexie guard is here using the facilities.
+~
+This skexie has a certain robustness about him.  His feathers are rather
+shiny.  He's only here doing his job.  Don't mess with him, and he won't
+mess with you.  Let him pull his pants up!
+~
+2 0 0 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 36
+8 8 1
+#2666
+ancient skexie~
+the ancient skexie~
+An ancient skexie with blue robes stands here performing a ritual.
+~
+This skexie is really old.  He has several talisman's around his neck.  His
+wiry claws have many rings.  His eyes are a fiery red.  Do not bother him
+now, he is praying.
+~
+3 33554432 0 L 1
+40 -12 -12 1280 5d5+24
+-1 8000 220000 36
+8 8 1
+The ancient skexie repeats a mantra.
+~
+You hear the chanting of mantras nearby.
+~
+P
+generic_cleric
+#2667
+supervisor nether~
+the nether supervisor~
+A nether construction supervisor is here supervising some workmen.
+~
+This man is rather strong and commands a great deal of respect.
+~
+2 0 -350 A 1
+20 4 4 320 3d3+12
+4000 55000
+8 8 1
+#2668
+workman nether~
+the nether workman~
+A nether workman is here repairing the masonry.
+~
+This man is rather strong and can carry huge bricks.
+~
+2 0 -350 A 0
+13 9 10 136 2d2+8
+2600 20000
+8 8 1
+#2669
+skexie boy altar~
+the skexie altar boy~
+A skexie altar boy is here praying quietly.
+~
+This young skexie seems to be a bit more studious than others.
+~
+2 0 0 A 0
+8 13 14 52 1d1+5
+-1 1600 3000 36
+5 5 1
+#2670
+palthor skexie~
+Palthor the skexie sergeant~
+Palthor the skexie sergeant at arms is here practicing his swordsmanship.
+~
+Palthor is a very strong middle-aged skexie.  He is red feathered and shows
+signs of many battles.  He is a very serious skexie, and prefers to be left
+alone.
+~
+3 0 0 L 3
+30 -4 -4 720 4d4+18
+-1 6000 110000 36
+8 8 1
+Palthor the skexie sergeant says, "Welcome to the Skexie Palace".
+~
+You hear someone practicing with a sword nearby.
+~
+P
+generic_warrior
+#2671
+wegendel skexie~
+Wegendel the skexie illusionist~
+Wegendel the skexie illusionist waves his hands in a magical gesture.
+~
+Wegendel is a master of illusion. His feathers are green and red.  He has
+a very strong beak.  He has several strings of decorative beads hanging
+from his neck.
+~
+3 8 0 L 1
+30 -4 -4 720 4d4+18
+-1 6000 110000 36
+8 8 1
+Wegendel is shapeshifting between orc, gelfling, skexie, and white dragon.
+~
+You hear some strange noises nearby.
+~
+P
+generic_mage
+#2672
+crandel skexie~
+Crandel the skexie mage~
+Crandel the skexie mage is here playing with reality.
+~
+Crandel is a master of magic. His feathers are green and red. He has a
+very strong beak. An unusual mark has been burnt into his chest. He often
+assists the ancient skexie in performing special rituals.   
+~
+3 8 0 L 1
+30 -4 -4 720 4d4+18
+-1 6000 110000 36
+8 8 1
+Crandel shreds the fabric of reality with smooth gestures.
+~
+You sense great energy nearby. The hairs on your neck stand on end.
+~
+P
+generic_mage
+#2673
+alastair skexie~
+Alastair the skexie leader~
+Alastair the skexie leader is here relaxing in an easy chair.
+~
+Alastair doesn't take his job too seriously. He is a very large robust
+skexie. His feathers are red and yellow. His entire appearance is a bit
+more professional than that the other skexies, however.
+~
+3 0 0 L 4
+45 -16 -16 1620 5d5+27
+-1 9000 330000 36
+8 8 1
+Alastair the Skexie Leader says, "Thank You for coming. Good Luck!".
+~
+You hear some a loud voice from somewhere near.
+~
+P
+generic_warrior
+#2674
+turendac skexie~
+Turendac the skexie high magister~
+Turendac the skexie high magister is here smoking a pipe.
+~
+Turendac is a very professional skexie. He handles most of the disputes
+that occur among skexie. He is highly revered for his intelligence and
+fairness.
+~
+2 0 0 A 2
+30 -4 -4 720 4d4+18
+-1 6000 110000 36
+8 8 1
+#2675
+deaf skexie child~
+the skexie xhild~
+A deaf skexie child is here banging a big hammer on the ground.
+~
+This Skexie cannot hear a thing.
+~
+2 0 0 L 1
+5 16 16 20 1d1+3
+-1 1000 500 36
+8 8 1
+A skexie child bangs a large hammer on the ground.
+~
+You hear banging and clanking.
+~
+#2676
+jester skexie~
+the skexie jester~
+The skexie jester falls down laughing.
+~
+This skexie is dressed in human clothing. The skexie find this very amusing.
+~
+2 0 0 L 2
+25 0 0 500 3d3+15
+-1 5000 80000 36
+8 8 1
+The skexie jester falls down laughing.
+~
+You hear insane laughter.
+~
+#2677
+magister skexie~
+the skexie magister~
+The skexie magister has a very serious look about him.
+~
+This skexie is the assistant to the skexie high magister.  He takes his
+job very seriously. He says, "What are you doing in my room! Get out!".
+~
+2 0 0 L 2
+25 0 0 500 3d3+15
+-1 5000 80000 36
+8 8 1
+The skexie magister waves a quill at you threateningly.
+~
+You here some murmering nearby.
+~
+#2678
+scribe skexie~
+the skexie scribe~
+The skexie scribe sits at a nearby desk scribbling frantically.
+~
+He doesn't even care that you are looking. He keeps on writing.
+~
+2 0 0 L 2
+25 0 0 500 3d3+15
+-1 5000 80000 36
+8 8 1
+The skexie scribe re-inks his quill, and continues to scribble frantically.
+~
+You here some murmering nearby.
+~
+#2679
+bard skexie~
+the skexie bard~
+The skexie bard is here fiddling with a strange instrument.
+~
+He's not too impressed with you. He continues to twang away.
+~
+2 0 0 L 2
+25 0 0 500 3d3+15
+-1 5000 80000 36
+8 8 1
+The skexie bard leisurely strums his unusual instrument.
+~
+You hear the faint sounds of music.
+~
+#2680
+guard skexie lair~
+the skexie lair guard~
+A skexie lair guard stands here rather concerned about your presence.
+~
+The is a very big strong skexie. Normally outsiders are not welcome in the
+lair. You'd better go quickly to the challenge area.
+~
+7 0 0 A 2
+30 -4 -4 720 4d4+18
+-1 6000 110000 36
+8 8 1
+P
+generic_warrior
+#2681
+mulichort~
+the mulichort~
+A mulichort jumps up out of the tank and snaps his jaws at you.
+~
+This is some sort of mean reptile!
+~
+34 0 0 A 2
+40 -12 -12 1280 5d5+24
+-1 8000 220000 8
+8 8 1
+#2682
+queeklor champion~
+the champion of Queeklor~
+The champion of Queeklor is here guarding the statue.
+~
+He is A 10' tall golem with the head of a rat. His fists are the size of
+an average shield! He hits really hard!
+~
+2 0 -1000 A 2
+40 -12 -12 1280 5d5+48
+-1 25000 250000 30
+8 8 1
+#2683
+rugrat champion~
+the champion of Rugrat~
+The champion of Rugrat is here guarding the statue.
+~
+He is A 10' tall Golem with the head of a rat. His fists are the size of
+an average shield! He hits really hard!
+~
+2 0 0 A 2
+40 -12 -12 1280 5d5+48
+-1 25000 250000 30
+8 8 1
+#2684
+bachelor skexie~
+a bachelor skexie~
+A skexie bachelor relaxes on a nearby nest.
+~
+This skexie has black and red feathers. He is otherwise a normal looking
+bird-man.
+~
+2 0 0 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 36
+6 6 1
+#2685
+gentleman skexie~
+a gentleman skexie~
+A skexie gentleman sits in his chair.
+~
+This skexie has black and orange feathers. He is otherwise a normal looking
+bird-man.
+~
+2 0 0 L 1
+15 8 8 180 2d2+9
+-1 3000 30000 36
+8 8 1
+A skexie gentleman puffs on his pipe.
+~
+You smell tobacco smoke.
+~
+#2686
+adolescent skexie~
+an adolescent skexie~
+A skexie adolescent is lying on the floor looking quite intoxicated.
+~
+Boy is he hammered! He has black and yellow feathers. He's been in a
+scuffle recently and has lost some feathers.
+~
+2 0 0 A 0
+7 14 15 40 1d1+5
+-1 1400 2000 36
+4 4 1
+#2687
+waiter skexie~
+the skexie waiter~
+A skexie waiter is here preparing for a feast.
+~
+This skexie has all black feathers. This job is considered very undesirable.
+~
+68 0 0 A 0
+10 12 12 80 2d2+6
+-1 2000 5000 36
+8 8 1
+#2688
+skexie reject~
+the Skexie Reject~
+A Skexie Reject makes his home in this pit.
+~
+   This Skexie is a gnarled old codger. His beak is horribly crooked.
+~
+134 0 0 L 1
+8 12 4 10 2d6+3
+-1 100 1 38
+8 8 4 7 2048 0
+A Skexie stands here pulling feathers from his head.
+~
+You hear someone grumbling.
+~
+#OBJECTS
+#2650
+skexie lair key~
+the Skexie ankh key~
+An ankh shaped key lies in the dust.
+~
+~
+18 0 16385 0
+2 0 0 0
+7 3000 -1
+E
+ankh~
+   This key has an unusual ankh shape. You know it is for use
+in the Skexie Palace. It is pretty large and heavy.
+~
+#2651
+skexie headdress~
+A Skexie Headdress~
+A Feathered Headdress lies upon the ground
+~
+~
+9 0 17 14
+7 7 0 0
+6 20000 20000
+A
+17 -20
+A
+29 2056
+#2652
+magic feather~
+A magical Skexie feather~
+A beautiful feather lies here, between some trash
+~
+~
+1 33 81921 0
+0 0 -1 0
+1 3000 500
+A
+29 2048
+#2653
+fiery orange cloak~
+a fiery orange cloak~
+A glorious pile of orange silk has been trampled into the mud
+~
+~
+9 64 5 0
+7 7 0 0
+5 10000 5500
+A
+17 -20
+#2654
+spiked helm~
+a spiked helm~
+A helm with a large spike in the top, is abandoned here
+~
+~
+9 0 17 107
+10 10 0 0
+8 3500 1000
+A
+19 1
+#2655
+champions halberd~
+a champions halberd~
+A long halberd blinds you with its brightness.
+~
+~
+5 64 8193 134218111
+0 5 10 3
+20 200000 50000
+A
+40 5
+A
+30 106
+#2656
+feather feathered belt~
+a feathered belt~
+An ornate feathered belt lies here
+~
+~
+9 64 2049 0
+4 4 0 0
+4 7000 3000
+A
+17 -10
+A
+29 2056
+#2657
+sky blue potion~
+a sky blue potion~
+A vile with a sky blue liquid lies here, leaking its contents.
+~
+~
+10 64 1 0
+20 28 15 -1
+1 2000 1000
+#2658
+blistering red hot potion~
+a blistering red hot potion~
+A vial of blistering red hot liquid lies here, abandoned.
+~
+~
+10 33554496 1 0
+30 81 -1 -1
+1 40000 40000
+#2659
+skexie palace key~
+the Skexie Palace key~
+The key to the Skexie Palace is stuck in the mud.~
+~
+18 0 16385
+1 0 0 0
+5 3000 -1
+#ZONE
+#2100
+Skexie~
+2735 60 2
+D 0 2656 5 1   ; The Darkened Forest
+D 0 2657 4 1   ; Inside A Pit
+D 0 2663 2 2   ; The Entance To The Palace Of The Skexies
+D 0 2664 0 2   ; skexie chamber
+M 0 2688 1 2657	; skexie reject
+E 1 2659 1 17		; skexie palace key
+M 0 2659 9 2664   ; the Skexie Guard
+M 0 2658 19 2664   ; a secrant
+M 0 2657 13 2664   ; the flying rat
+D 0 2664 0 2   ; A Domed Skexie Chamber
+M 0 2657 13 2665   ; the flying rat
+M 0 2668 4 2666   ; the Neathar Workman
+M 0 2668 4 2666   ; the Neathar Workman
+M 0 2668 4 2666   ; the Neathar Workman
+M 0 2668 4 2666   ; the Neathar Workman
+M 0 2667 1 2666   ; the Neathar Supervisor
+M 0 2658 19 2666   ; a secrant
+M 0 2684 10 2667   ; a Bachelor Skexie
+M 0 2669 1 2669   ; the Skexie Altar Boy
+M 0 2663 11 2668   ; the Fledgling Skexie
+M 0 2663 11 2668   ; the Fledgling Skexie
+M 0 2663 11 2668   ; the Fledgling Skexie
+M 0 2663 11 2668   ; the Fledgling Skexie
+M 0 2662 4 2668   ; the Skexie Nanny
+M 0 2660 21 2668   ; the Skexie Maiden
+M 0 2657 13 2668   ; the flying rat
+M 0 2663 11 2669   ; the Fledgling Skexie
+M 0 2663 11 2669   ; the Fledgling Skexie
+M 0 2662 4 2669   ; the Skexie Nanny
+M 0 2659 9 2669   ; the Skexie Guard
+M 0 2659 9 2670   ; the Skexie Guard
+M 0 2658 19 2670   ; a secrant
+D 0 2670 1 1   ; Hallway To The Lair
+D 0 2670 3 1   ; Hallway To The Lair
+M 0 2652 1 2671   ; Palthor's skexie helper
+M 0 2670 1 2671   ; Palthor the Skexie Sergeant
+E 1 2654 0 6		; a spiked helm
+D 0 2671 1 1   ; Palthor's Chamber
+M 0 2671 1 2672   ; Wegendel the Skexie Illusionist
+E 1 2651 0 6		; A Skexie Headdress
+D 0 2672 3 1   ; Wegendel's Lair
+M 0 2660 21 2673   ; the Skexie Maiden
+M 0 2657 13 2673   ; the flying rat
+D 0 2673 1 1   ; Hallway To The Lair
+D 0 2673 3 1   ; Hallway To The Lair
+M 0 2656 1 2674   ; the Ghost of Brackenred
+E 1 2653 0 3		; a fiery orange cloak
+E 1 2652 0 17		; A magical Skexie feather
+G 1 2658 0 		; a blistering red hot potion
+D 0 2674 1 1   ; Brackenred's Chamber
+M 0 2672 1 2675   ; Crandel the Skexie Mage
+D 0 2675 3 1   ; Crandel's Lair
+M 0 2663 11 2676   ; the Fledgling Skexie
+M 0 2663 11 2676   ; the Fledgling Skexie
+M 0 2663 11 2676   ; the Fledgling Skexie
+M 0 2662 4 2676   ; the Skexie Nanny
+M 0 2659 9 2676   ; the Skexie Guard
+D 0 2676 1 1   ; Hallway To The Lair
+D 0 2676 3 1   ; Hallway To The Lair
+M 0 2651 1 2677   ; Alastair's man servant
+M 0 2673 1 2677   ; Alastair the Skexie Leader
+E 1 2653 0 3		; a fiery orange cloak
+D 0 2677 1 1   ; Alastair's Chamber
+M 0 2650 1 2678   ; Turendac's helper
+M 0 2674 1 2678   ; Turendac the Skexie High Magister
+E 1 2653 0 3		; a fiery orange cloak
+D 0 2678 3 1   ; Turendac's Lair
+M 0 2684 10 2679   ; a Bachelor Skexie
+M 0 2675 1 2680   ; the Skexie Child
+M 0 2658 19 2682   ; a secrant
+M 0 2657 13 2682   ; the flying rat
+M 0 2659 9 2683   ; the Skexie Guard
+M 0 2684 10 2684   ; a Bachelor Skexie
+M 0 2660 21 2684   ; the Skexie Maiden
+D 0 2685 1 1   ; Hallway To The Lair
+D 0 2685 3 1   ; Hallway To The Lair
+M 0 2655 1 2686   ; junior skexie jester
+M 0 2676 1 2686   ; the Skexie Jester
+E 1 2650 1 17		; the Skexie ankh key
+D 0 2686 1 1   ; Home Of The Skexie Jester
+M 0 2677 1 2687   ; the Skexie Magister
+G 1 2657 10 		; a sky blue potion
+D 0 2687 3 1   ; Home Of The Skexie Magister
+M 0 2659 9 2688   ; the Skexie Guard
+D 0 2688 1 1   ; Hallway To The Lair
+D 0 2688 3 1   ; Hallway To The Lair
+M 0 2654 1 2689   ; skexie scribe lesser
+M 0 2678 1 2689   ; the Skexie Scribe
+E 1 2656 0 13		; a feathered belt
+D 0 2689 1 1   ; Home Of The Skexie Scribe
+M 0 2653 1 2690   ; junior skexie minstrel
+M 0 2679 1 2690   ; the Skexie Bard
+G 1 2657 10 		; a sky blue potion
+D 0 2690 3 1   ; Home Of The Skexie Bard
+M 0 2657 13 2691   ; the flying rat
+D 0 2691 2 2   ; Entrance To The Lair
+M 0 2664 4 2692   ; the Ancient Mantern
+M 0 2664 4 2692   ; the Ancient Mantern
+M 0 2664 4 2693   ; the Ancient Mantern
+M 0 2664 4 2693   ; the Ancient Mantern
+G 1 2658 15 		; a blistering red hot potion
+M 0 2680 2 2694   ; the Skexie Lair Guard
+E 1 2654 0 6		; a spiked helm
+D 0 2694 0 2   ; The Lair Entry
+M 0 2681 4 2696   ; the Mulichort
+G 1 2658 15 		; a blistering red hot potion
+G 1 2657 10 		; a sky blue potion
+M 0 2681 4 2696   ; the Mulichort
+G 1 2658 15 		; a blistering red hot potion
+M 0 2681 4 2696   ; the Mulichort
+G 1 2658 15 		; a blistering red hot potion
+M 0 2657 13 2697   ; the flying rat
+M 0 2683 1 2698   ; the Champion of Rugrat
+E 1 2655 10 16		; a Champions Halberd
+M 0 2682 1 2699   ; the Champion of Queeklor
+E 1 2655 10 16		; a Champions Halberd
+L 0 2655 10      LIMIT ON CHAMPION HALBERD BEST
+M 0 2666 1 2700   ; the Ancient Skexie
+E 1 2651 0 6		; A Skexie Headdress
+M 0 2680 2 2702   ; the Skexie Lair Guard
+E 1 2654 0 6		; a spiked helm
+E 1 2652 0 17		; A magical Skexie feather
+M 0 2658 19 2703   ; a secrant
+M 0 2657 13 2703   ; the flying rat
+D 0 2703 1 1   ; Entrance To The Skexie Quarters
+M 0 2684 10 2704   ; a Bachelor Skexie
+M 0 2659 9 2704   ; the Skexie Guard
+D 0 2704 3 1   ; Inside The Skexie Quaters
+M 0 2684 10 2705   ; a Bachelor Skexie
+M 0 2660 21 2707   ; the Skexie Maiden
+M 0 2657 13 2707   ; the flying rat
+M 0 2663 11 2708   ; the Fledgling Skexie
+M 0 2663 11 2708   ; the Fledgling Skexie
+M 0 2662 4 2708   ; the Skexie Nanny
+M 0 2659 9 2708   ; the Skexie Guard
+M 0 2658 19 2708   ; a secrant
+D 0 2708 0 1   ; A Skexie Quarters Hallway
+D 0 2708 1 1   ; A Skexie Quarters Hallway
+D 0 2708 2 1   ; A Skexie Quarters Hallway
+M 0 2686 4 2709   ; an Adolescent Skexie
+M 0 2686 4 2709   ; an Adolescent Skexie
+M 0 2685 6 2709   ; a Gentleman Skexie
+M 0 2684 10 2709   ; a Bachelor Skexie
+D 0 2709 2 1   ; A Skexie Dormitory
+M 0 2686 4 2710   ; an Adolescent Skexie
+M 0 2686 4 2710   ; an Adolescent Skexie
+M 0 2685 6 2710   ; a Gentleman Skexie
+M 0 2684 10 2710   ; a Bachelor Skexie
+D 0 2710 0 1   ; A Skexie Dormitory
+M 0 2687 1 2711   ; the Skexie Waiter
+M 0 2658 19 2711   ; a secrant
+D 0 2711 3 1   ; The Skexie Dining Room
+M 0 2684 10 2712   ; a Bachelor Skexie
+M 0 2661 1 2713   ; the Skexie Matron
+M 0 2660 21 2713   ; the Skexie Maiden
+M 0 2660 21 2713   ; the Skexie Maiden
+M 0 2660 21 2713   ; the Skexie Maiden
+M 0 2657 13 2713   ; the flying rat
+D 0 2714 1 1   ; A Skexie Quarters Hallway
+D 0 2714 3 1   ; A Skexie Quarters Hallway
+M 0 2685 6 2715   ; a Gentleman Skexie
+D 0 2715 3 1   ; A Skexie Bungalow
+M 0 2685 6 2716   ; a Gentleman Skexie
+D 0 2716 1 1   ; A Skexie Bungalow
+M 0 2684 10 2717   ; a Bachelor Skexie
+M 0 2659 9 2717   ; the Skexie Guard
+M 0 2658 19 2717   ; a secrant
+D 0 2717 1 1   ; A Skexie Quarters Hallway
+D 0 2717 3 1   ; A Skexie Quarters Hallway
+M 0 2685 6 2718   ; a Gentleman Skexie
+D 0 2718 3 1   ; A Skexie Bungalow
+M 0 2685 6 2719   ; a Gentleman Skexie
+D 0 2719 1 1   ; A Skexie Bungalow
+M 0 2657 13 2720   ; the flying rat
+D 0 2720 1 1   ; A Skexie Quarters Hallway
+D 0 2720 3 1   ; A Skexie Quarters Hallway
+M 0 2658 19 2721   ; a secrant
+M 0 2658 19 2721   ; a secrant
+M 0 2658 19 2721   ; a secrant
+M 0 2658 19 2721   ; a secrant
+D 0 2721 3 1   ; Chamber of the Secrants
+M 0 2658 19 2722   ; a secrant
+M 0 2658 19 2722   ; a secrant
+M 0 2658 19 2722   ; a secrant
+M 0 2658 19 2722   ; a secrant
+D 0 2722 1 1   ; Chamber of the Secrants
+M 0 2684 10 2723   ; a Bachelor Skexie
+M 0 2658 19 2723   ; a secrant
+M 0 2657 13 2724   ; the flying rat
+D 0 2724 0 1   ; A Skexie Quarters Hallway
+D 0 2724 1 1   ; A Skexie Quarters Hallway
+D 0 2724 3 1   ; A Skexie Quarters Hallway
+M 0 2660 21 2725   ; the Skexie Maiden
+M 0 2658 19 2725   ; a secrant
+D 0 2725 1 1   ; The Skexie Powder Room
+M 0 2665 1 2726   ; the Skexie Guard
+D 0 2726 3 1   ; The Skexie Men's Room
+M 0 2660 21 2727   ; the Skexie Maiden
+M 0 2657 13 2727   ; the flying rat
+D 0 2727 2 1   ; The Skexie Maiden's Chambers Entryway
+M 0 2660 21 2729   ; the Skexie Maiden
+M 0 2660 21 2729   ; the Skexie Maiden
+M 0 2660 21 2729   ; the Skexie Maiden
+M 0 2660 21 2729   ; the Skexie Maiden
+M 0 2660 21 2730   ; the Skexie Maiden
+M 0 2660 21 2730   ; the Skexie Maiden
+M 0 2660 21 2730   ; the Skexie Maiden
+M 0 2660 21 2730   ; the Skexie Maiden
+M 0 2660 21 2732   ; the Skexie Maiden
+M 0 2660 21 2732   ; the Skexie Maiden
+M 0 2660 21 2733   ; the Skexie Maiden
+M 0 2660 21 2733   ; the Skexie Maiden
+S
+#SHOPS

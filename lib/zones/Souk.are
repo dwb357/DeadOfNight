@@ -987,11 +987,11 @@ catch your eye.
 D1
 ~
 door~
-37 6223 6802
+37 6755 6802
 D5
 ~
 trapdoor~
-37 6223 6809
+37 6755 6809
 S
 #6802
 Warehouse entrance~
@@ -1008,7 +1008,7 @@ D1
 D3
 ~
 door~
-37 6223 6801
+37 6755 6801
 S
 #6803
 Intersection of Harbor and Kiri Road~
@@ -1144,7 +1144,7 @@ D0
 D4
 ~
 trapdoor~
-37 6223 6801
+37 6755 6801
 S
 #6810
 Kiri Road~
@@ -1257,7 +1257,7 @@ guards here have something to do with it.
 D1
 ~
 door~
-37 6224 6817
+37 6756 6817
 D3
 ~
 ~
@@ -1274,11 +1274,11 @@ the man itself must look like if his furniture is this lavish.
 D1
 ~
 vault~
-37 6225 6829
+37 6757 6829
 D3
 ~
 door~
-37 6224 6816
+37 6756 6816
 S
 #6818
 Chief's Quarters~
@@ -1373,7 +1373,7 @@ east and west.
 D0
 ~
 gate~
-37 6239 6830
+37 6770 6830
 D1
 ~
 ~
@@ -1481,7 +1481,7 @@ Your eyes bulge at the items stored within......
 D3
 ~
 vault~
-37 6225 6817
+37 6757 6817
 S
 #6830
 Palace Entryway~
@@ -1497,7 +1497,7 @@ D0
 D2
 ~
 gate~
-37 6239 6823
+37 6770 6823
 S
 #6831
 Southern Courtyard~
@@ -2479,7 +2479,7 @@ chinese quarters key~
 A key with Chinese inscriptions on it lies here.
 ~
 ~
-0 0 16385 0
+18 0 16385 0
 6224 0 0 0
 1 1 -1
 #6757
@@ -2488,7 +2488,7 @@ A vault key~
 A complicated looking key is buried here in the dust.
 ~
 ~
-0 0 16385 0
+18 0 16385 0
 6225 0 0 0
 1 1 -1
 #6758
@@ -2623,7 +2623,7 @@ Palace key~
 The key to the Soukn palace lies here.
 ~
 ~
-0 0 16385 0
+18 0 16385 0
 6239 0 0 0
 1 1 -1
 #6771

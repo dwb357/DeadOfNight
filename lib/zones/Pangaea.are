@@ -917,8 +917,15 @@ D0
 0 -1 3735
 S
 #3745
-House~
-This description is yet unfinished...
+Mariah's House
+
+~
+  You are instantly struck by the number of cats that seem to inhabit the
+grounds of this home.  You look up and catch sight of Mariah at the
+window with a feline perched precariously on her shoulder.  She is known
+to the residents of this town as simply the "cat lady".  Any wayward
+creature in need of shelter and food may wind up her under the protective
+care of Miss Mariah.
 ~
 100 524296 0
 D1
@@ -953,8 +960,15 @@ D3
 0 -1 3745
 S
 #3747
-House~
-This description is yet unfinished...
+Patterson House~
+  The Pattersons live a simple life here in this old brick home.  Their
+children are constantly out stirring up trouble in the streets of
+Pangaea, trying to raise pocket change by hassling the upper class.  They
+have never gone without however, Mrs. Patterson has seen to that.  Always
+clothed in homemade designs of the finest quality and sent off to school
+with a proper meal, the Patterson children were somewhat of an enigma in
+this section of town.
+
 ~
 100 524296 0
 D3
@@ -1018,7 +1032,6 @@ D3
 S
 #3750
 E Market Sq~
-This description is yet unfinished...
 ~
 100 524288 1
 D0
@@ -1040,7 +1053,12 @@ D3
 S
 #3751
 Leather Shop~
-This description is yet unfinished...
+  Breathing deeply the heavy scent of rich leathers fill your nostrils.
+You reach your hands out to trail your fingers over the various items
+that are hanging in the shop.  Bruno, the shop's owner, bounds towards
+you eagerly anticipating his first sale of the day.  You check through
+your pockets for a few gold coins, wondering if the piece of leather you
+hold in your hands is worth it.
 ~
 100 524440 0
 D3
@@ -3057,6 +3075,8 @@ A raft has been left here.
 22 0 1 0
 0 0 0 0
 100 400 50
+L
+1
 #3729
 canoe~
 a canoe~
@@ -3066,6 +3086,8 @@ A canoe has been left here.
 22 0 1 0
 0 0 0 0
 32 1000 125
+L
+1
 #ZONE
 #370
 Pangaea~

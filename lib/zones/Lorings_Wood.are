@@ -1,0 +1,1359 @@
+#ROOMS
+#2350
+On a sandy bank~
+  You stand at the edge of the mighty Ishtar river.  Trees loom
+overhead, weaving a covering canopy of branches.  A small forest path
+leads to the east. 
+~
+14 512 3
+D0
+~
+~
+0 -1 1930
+D1
+~
+~
+0 -1 2351
+S
+#2351
+Entrance to Loring's Wood~
+  As you walk along the forest path you notice that the atmosphere
+has gotten much darker.  You feel a sense of forboding and you want
+to turn and run.  You see a sign on your left. 
+~
+14 512 3
+D1
+~
+~
+0 -1 2352
+D3
+~
+~
+0 -1 2350
+E
+sign~
+You are now entering Loring's Wood.
+Turn Back Now!
+Get out while you still can!
+~
+S
+#2352
+Creek Crossing~
+  The forest path you have been following turns toward a creek.
+Here, a huge tree trunk spans the water, its ends buried in the
+brush and trees on either side.  The path continues on the other
+side, winding further into Loring's Wood.  The paving stones of an
+old road can be seen there. 
+~
+14 0 2
+D1
+~
+~
+0 -1 2353
+D3
+~
+~
+0 -1 2351
+E
+tree~
+It looks like this oak tree is firmly imbedded in either side of the creek.
+~
+S
+#2353
+Fork in the path~
+  After leaving the creek, the trail winds through the
+forest. Occasional paving stones reveal that you are still on the
+old trade route. 
+~
+14 0 2
+D1
+~
+~
+0 -1 2354
+D2
+~
+~
+0 -1 2362
+D3
+~
+~
+0 -1 2352
+S
+#2354
+Left path~
+  The left path leads deeper into the forest.  The foliage is
+quite thick, completely blocking sunlight and the air is still and
+musty-smelling.  On all sides, huge, ropy vines hang from the trees,
+some tightly stretched.  A vague feeling of uneasiness hangs over
+each of you, as if you were being watched. 
+~
+14 1 3
+D1
+~
+~
+0 -1 2355
+D3
+~
+~
+0 -1 2353
+S
+#2355
+Path through the forest~
+  The forest path twists and turns, rises and falls as it negotiates
+increasingly rougher terrain.  The forest growth is thick, though it
+is not difficult to see clearly some distance into it. 
+~
+14 1 3
+D1
+~
+~
+0 -1 2356
+D3
+~
+~
+0 -1 2354
+S
+#2356
+Path through the forest~
+  The forest path leads deeper and deeper into the forest.  The growth
+is thick and the air is still.  You feel as if you are being watched
+by a demented, twisted evil force. 
+~
+14 1 3
+D0
+~
+~
+0 -1 2357
+D2
+~
+~
+0 -1 2367
+D3
+~
+~
+0 -1 2355
+S
+#2357
+Path through the forest~
+  The forest path twists and turns, rises and falls as it negotiates
+increasingly rougher terrain.  The forest growth is thick, though it
+is not difficult to see clearly some distance into it. 
+~
+14 1 3
+D1
+~
+~
+0 -1 2358
+D2
+~
+~
+0 -1 2356
+S
+#2358
+Path through the forest~
+  The forest path leads deeper and deeper into the forest.  The growth
+is thick and the air is still.  You feel as if you are being watched
+by a demented, twisted evil force. 
+~
+14 1 3
+D1
+~
+~
+0 -1 2359
+D3
+~
+~
+0 -1 2357
+S
+#2359
+Path through the forest~
+  The forest path twists and turns, rises and falls as it negotiates
+increasingly rougher terrain.  The forest growth is thick, though it
+is not difficult to see clearly some distance into it. 
+~
+14 1 3
+D1
+~
+~
+0 -1 2360
+D3
+~
+~
+0 -1 2358
+S
+#2360
+Approaching a mountain cave~
+  The crunbling paving stones swing in a wide curve around the foot
+of a hill.  Before you, the road runs straight through a narrow
+passage, heading sharply upwards.  Ahead, you can make out the mouth
+of a cave. You hear a faint roar coming from the cave, much like the
+sound of snoring. 
+~
+14 1 4
+D1
+~
+~
+0 -1 2361
+D3
+~
+~
+0 -1 2359
+S
+#2361
+Inside a mountain cave~
+  As you enter the cave the roar becomes louder.  The cave is too dark
+for you to see where it is coming from.  While you search the cave
+you hear the serpentine voice of the black dragon that resides here.
+"Leave my lair, ants, or suffer the consequences!  " 
+~
+14 521 4
+D1
+~
+secret crack~
+1 -1 2371
+D3
+~
+~
+0 -1 2360
+S
+#2362
+Right path~
+  The old road leads straight south through Loring's Wood.  You notice
+that there are fewer game animals about, and their signs are quite
+scarce.  Here and there it looks as if something large has broken
+down trees and flattened the vegetation.  Deep, muffled croaking is
+occasionally heard through the dense foliage ahead. 
+~
+14 1 3
+D0
+~
+~
+0 -1 2353
+D2
+~
+~
+0 -1 2363
+S
+#2363
+Path through the forest~
+  The forest path twists and turns, rises and falls as it negotiates
+increasingly rougher terrain.  The forest growth is thick, though it
+is not difficult to see clearly some distance into it. 
+~
+14 1 3
+D0
+~
+~
+0 -1 2362
+D1
+~
+~
+0 -1 2364
+S
+#2364
+Path through the forest~
+  The forest path leads deeper and deeper into the forest.  The growth
+is thick and the air is still.  You feel as if you are being watched
+by a demented, twisted evil force. 
+~
+14 1 3
+D1
+~
+~
+0 -1 2365
+D2
+~
+~
+0 -1 2368
+D3
+~
+~
+0 -1 2363
+S
+#2365
+Path through the forest~
+  The forest path twists and turns, rises and falls as it negotiates
+increasingly rougher terrain.  The forest growth is thick, though it
+is not difficult to see clearly some distance into it. 
+~
+14 1 3
+D0
+~
+door north~
+5 2362 2369
+D1
+~
+~
+0 -1 2366
+D3
+~
+~
+0 -1 2364
+E
+door ~
+There is a large wooden door to the north. On it is painted a silver crescent.
+~
+S
+#2366
+Path through the forest~
+  The forest path leads deeper and deeper into the forest.  The growth
+is thick and the air is still.  You feel as if you are being watched
+by a demented, twisted evil force. 
+~
+14 1 3
+D0
+~
+~
+0 -1 2367
+D3
+~
+~
+0 -1 2365
+S
+#2367
+Path through the forest~
+  The forest path twists and turns, rises and falls as it negotiates
+increasingly rougher terrain.  The forest growth is thick, though it
+is not difficult to see clearly some distance into it. 
+~
+14 1 3
+D0
+~
+~
+0 -1 2356
+D2
+~
+~
+0 -1 2366
+S
+#2368
+A stone cairn~
+  As you round the shoulder of a small hill, a beautiful glen opens
+before you.  It is covered with a thick turf of lush grass.  Near, but
+not exactly in, the center of the glen is a copse of small beeches,
+whose branches have grown together to form a leafy canopy above a
+small cairn of rocks. 
+~
+14 520 3
+D0
+~
+~
+0 -1 2364
+E
+cairn~
+Set amid a drift of leaves, the cairn has been built in the form of a
+truncated cone. There is a shallow depression in the top of the cairn
+that holds a clear, watery liquid.
+~
+E
+rocks~
+Set amid a drift of leaves, the cairn has been built in the form of a
+truncated cone. There is a shallow depression in the top of the cairn
+that holds a clear, watery liquid.
+~
+S
+#2369
+Silvanus's Cottage~
+  Inside this small cottage you catch the smells of the forest mingled
+with brewing stew.  The interior is decorated in a rustic manner.
+By the fireplace sits Silvanus, God of Nature.  At his feet sits a
+giant wolfhound. 
+~
+14 2680 0
+D2
+~
+door south~
+5 2362 2365
+D3
+~
+~
+0 -1 2370
+S
+#2370
+Silvanus's Grove~
+  As you step through the doorway, a beautiful grove opens before
+you. The perimeter is ringed with stately beech trees that must be
+at least 300 years old.  Near the center of the glen is an altar
+made out of oak. This is where Silvanus brings his followers when he
+wishes to talk to them of if they need to be restored to full life.
+You feel an overwhelming sense of peace.  As if no one could ever
+harm you in this place. 
+~
+14 2625 2
+D1
+~
+~
+0 -1 2369
+S
+#2371
+A Circle of Stone~
+  As you emerge from the dragon's lair, you notice that all normal
+forest sounds have ceased.  In fact the silence is oppressive, much
+like the feeling just before a violent storm strikes.  Through the
+wild tangle, tall stone shapes rise among the trees, and from amidst
+these emanates a dim, though definite, white glow. 
+~
+14 1536 2
+D1
+~
+door portal~
+1 -1 2372
+D3
+~
+secret crack~
+1 -1 2361
+E
+stones stone circle~
+The tall stones form a rough circle, and enough of them have lintels
+bridging the tops of two uprights that is possible to imagine that all
+the monoliths were once so capped. the hub of the circle is dominated
+by a huge stone disc, deeply carved with symbols and runes and mounted
+horizontally on carved representations of serpents. In the center of the
+disc is a pinnacle topped by a crystal. Emanating from this crystal are
+two brilliant beams of light though the source of the illumination is
+not visible. The vivid shafts of sparkling light strike the rim of the
+disc at two distinct and separate points.
+~
+S
+#2372
+Entrance to Loring's Manor~
+  You enter upon a small room that is totally bare of furnishings,
+but in the center of the room is a boulder.  A human-like nose and
+mouth are evident, and eyes as well, which are closed.  The surface
+of the stone is translucent, and vague shapes can be seen, dimly
+and infrequently.  Once you are inside, the rock opens its eyes and,
+with a bemused expression on its stone lips, it speaks.  "You have
+done well to make it this far.  I have but three simple questions to
+ask, and if all are answered correctly, you will be allowed to enter
+Loring's Manor. There is but one problem, if your answer is incorrect
+you will be sent back to the Creek Crossing.  " 
+~
+14 8 -1 60 2373 1 0
+D3
+~
+door portal~
+1 -1 2371
+S
+#2373
+The First Riddle~
+  "What is deaf, dumb and blind and always tells the truth?  " If you
+  answer "nothing" go north.  If you answer "Puff" go east.  If you
+  answer "a mirror" go south. 
+~
+14 8 0
+D0
+~
+~
+0 -1 2374
+D1
+~
+~
+0 -1 2375
+D2
+~
+~
+0 -1 2376
+S
+#2374
+Nothing~
+  "That is an incorrect answer.  " 
+~
+14 12 -1 30 2352 1 0
+S
+#2375
+Puff~
+  "That is an incorrect answer.  " 
+~
+14 12 -1 30 2352 1 0
+S
+#2376
+A mirror~
+  "That is a correct answer.  And now the second riddle.  " 
+~
+14 12 -1 40 2377 1 0
+S
+#2377
+The Second Riddle~
+  "What is always in front of you but cannot be seen?  " If you answer
+  "nothing" go west.  If you answer "your shadow" go south.  If you
+  answer "the future" go east. 
+~
+14 8 0
+D1
+~
+~
+0 -1 2380
+D2
+~
+~
+0 -2 2379
+D3
+~
+~
+0 -1 2378
+S
+#2378
+Nothing~
+  "That is an incorrect answer.  " 
+~
+14 12 -1 30 2352 1 0
+S
+#2379
+Your shadow~
+  "That is an incorrect answer.  " 
+~
+14 12 -1 30 2352 1 0
+S
+#2380
+The future~
+  "That is a correct answer.  And now the third riddle.  " 
+~
+14 12 -1 40 2381 1 0
+S
+#2381
+The Third Riddle~
+  "What does man love more than life, hate more than death or mortal
+  strife; that which contented men desire, the poor have, the rich
+  require; the miser spends, the spendthrift saves, and all men
+carry to
+  their graves?  " If you answer "nothing" go west.  If you answer
+  "money" go south.  If you answer "love" go east. 
+~
+14 8 0
+D1
+~
+~
+0 -1 2384
+D2
+~
+~
+0 -1 2383
+D3
+~
+~
+0 -1 2382
+S
+#2382
+Nothing~
+  "That is a correct answer.  I have enjoyed your company immensely,
+and
+  wish you godspeed on your journey.  " 
+~
+14 12 -1 40 2385 1 0
+S
+#2383
+Money~
+  "That is an incorrect answer.  " 
+~
+14 12 -1 30 2352 1 0
+S
+#2384
+Love~
+  "That is an incorrect answer.  " 
+~
+14 12 -1 30 2352 1 0
+S
+#2385
+Loring's Manor~
+  You are in a large chamber overrun with plants and various
+vegetation. There are two guards here.  Each wears a black surcoat
+over his armor with a crimson panter emblem on the left breast.
+The room is lit by six oil lamps, one on either side of each door. 
+~
+14 512 2
+D0
+~
+~
+0 -1 2386
+D1
+~
+door wood wooden east~
+5 2362 2392
+E
+door wood wooden~
+There is a large wooden door the the east. On it is painted a silver crescent.
+~
+S
+#2386
+Hallway~
+  This simple hallway leading from the Foyer to the Mess Hall has
+been neglected for quite some time.  The floor and walls are covered
+in a green blanket of moss. 
+~
+14 512 2
+D0
+~
+~
+0 -1 2387
+D2
+~
+~
+0 -1 2385
+S
+#2387
+Mess hall~
+  This large hall was designed for the use of Loring's men but now
+it resembles a green house.  The vegetation in here is thick, much
+like an indoor jungle. 
+~
+14 512 2
+D1
+~
+~
+0 -1 2388
+D2
+~
+~
+0 -1 2386
+S
+#2388
+Mess hall~
+  This large hall was designed for the use of Loring's men, but now
+it resembles a green house.  The vegetation in here is thick, much
+like an indoor jungle. 
+~
+14 512 2
+D1
+~
+~
+0 -1 2389
+D3
+~
+~
+0 -1 2387
+S
+#2389
+Kitchen~
+  All of the cooking was once done in the two large fireplaces on
+the east wall.  Now the only life thriving here is the fungus and
+mold near the pantrys and sinks. 
+~
+14 512 2
+D2
+~
+~
+0 -1 2390
+D3
+~
+~
+0 -1 2388
+S
+#2390
+Great Hall~
+  This is the northeast end of Loring's Great Hall.  Old, faded
+standards line the walls.  Thick vegetation sprouts from the floor and
+on the large oak table in the center of the hall.  The kitchen lies to
+the north and to the south and west lies the remainder of the hall. 
+~
+14 512 2
+D0
+~
+~
+0 -1 2389
+D2
+~
+~
+0 -1 2393
+D3
+~
+~
+0 -1 2391
+S
+#2391
+Great Hall~
+  This is the northwest end of Loring's Great Hall.  Old, faded
+standards line the walls.  Thick vegetation sprouts from the floor
+and on the large oak table in the center of the hall.  The remainder
+of the hall lies to the south and east. 
+~
+14 512 2
+D1
+~
+~
+0 -1 2390
+D2
+~
+~
+0 -1 2392
+S
+#2392
+Great Hall~
+  This is the southwest end of Loring's Great Hall.  Old, faded
+standards line the walls.  Thick vegetation sprouts from the floor
+and on the large oak table in the center of the hall.  The remainder
+of the hall lies to the north and east. 
+~
+14 512 2
+D0
+~
+~
+0 -1 2391
+D1
+~
+~
+0 -1 2393
+D2
+~
+door steel metal south~
+5 2362 2397
+D3
+~
+door wood wooden~
+5 -1 2385
+E
+door wood wooden~
+There is a large wooden door to the west. On it is painted a silver crescent.
+~
+S
+#2393
+Great Hall~
+  This is the southeast end of Loring's Great Hall.  Old, faded
+standards line the walls.  Thick vegetation sprouts from the floor
+and on the large oak table in the center of the hall.  The remainder
+of the hall lies to the north and west. 
+~
+14 512 2
+D0
+~
+~
+0 -1 2390
+D1
+~
+~
+0 -1 2394
+D2
+~
+door wood south~
+1 2362 2395
+D3
+~
+~
+0 -1 2392
+E
+door wood south~
+There is a large wooden door to the south. On it is painted a silver crescent.
+~
+S
+#2394
+Garden~
+  This is a beautiful place, with gravel paths running through a
+well-kept lawn and many rose bushes and flower beds.  There are four
+stone benches, a finely carved fountain, and several statues depicting
+creatures of the forest.  Large hedges block the north, south, and
+east. 
+~
+14 516 2
+D3
+~
+~
+0 -1 2393
+S
+#2395
+Stairwell~
+  This stairwell leads up to the sleeping quarters.  To the east is
+a steel door leading to Loring's Study.  Through the wooden door on
+the north wall is the Great Hall 
+~
+14 512 2
+D0
+~
+door wood wooden north~
+1 2362 2393
+D1
+~
+door steel~
+1 -1 2396
+D4
+~
+~
+0 -1 2399
+S
+#2396
+Loring's Study~
+  This is Loring's private study.  It appears to be untouched by the
+overgrowth in the rest of the manor.  A large crimson carpet covers the
+floor.  In the center of the carpet is the emblem of a black panther.
+Near the east wall sits an oaken desk and chair of fine workmanship.
+The north and south walls are lined with bookshelves, packed with
+bound volumes and scrolls. 
+~
+14 512 2
+D3
+~
+door steel~
+1 -1 2395
+E
+book bookshelves shelves~
+These tall bookshelves are old and dusty. Some of the higher shelves appear
+to have been untouched for years.
+~
+S
+#2397
+Guard's Quarters~
+  This room, like all the others, is overrun with vegetation.  The room
+is furnished with three tables, twelve chairs and nine bunkbeds. 
+~
+14 512 2
+D0
+~
+door steel metal~
+5 2362 2392
+D3
+~
+door wood west~
+5 2362 2398
+E
+door wood west~
+There is a wooden door to the west. On it is painted a silver crescent.
+~
+S
+#2398
+Treasure Room~
+  Here Lord Loring keeps the most valuable goods liberated from
+merchant caravans and private adventuring, including bolts of silk,
+spices, craft work, manufactured goods and works of art. 
+~
+14 512 2
+D1
+~
+door wood east~
+5 2362 2397
+E
+door wood east~
+There is a wooden door to the east. On it is painted a silver crescent.
+~
+S
+#2399
+Stairwell~
+  You find yourself at the top of the stairwell.  There are doors
+to the east and south.  The hallway continues to the west and north,
+but the vegetation is impenentrable to the north. 
+~
+14 512 2
+D1
+~
+door east~
+1 -1 2400
+D2
+~
+door south~
+1 -1 2401
+D3
+~
+door west~
+0 -1 2402
+D5
+~
+~
+0 -1 2395
+S
+#2400
+Guest room~
+  This room was once used for visiting kings, but through the years
+it has fallen to disrepair.  Under the overgrown weed can be seen an
+ornate carpet.  There is a comfortable, four-poster bed on the north
+wall. 
+~
+14 512 3
+D3
+~
+door west~
+1 -1 2399
+S
+#2401
+Krell's Bedroom~
+  This is the sleeping chamber of Krell, the Master at Arms.  It too
+is overgrown with plants and weeds.  The bed on the south wall has
+been crushed under the weight of a giant, carniverous plant. 
+~
+14 512 3
+D0
+~
+door north~
+1 -1 2399
+S
+#2402
+Hallway~
+  This hallway runs east and west.  There are doors to the north
+and to the south.  The hallway is overgrown with mold and fungus.
+From the west you can hear someone chanting. 
+~
+14 512 3
+D0
+~
+door north~
+1 -1 2404
+D1
+~
+~
+0 -1 2399
+D2
+~
+door south~
+1 -1 2403
+D3
+~
+~
+0 -1 2405
+S
+#2403
+Loring's Bedroom~
+  This elegant room was once decorated in the most contemporary
+fashion's of the day.  Now the floors and walls can hardly be seen
+through the curtains of moss and fungus. 
+~
+14 512 3
+D0
+~
+door north~
+1 -1 2402
+S
+#2404
+Laboratory~
+  This was once Lord Krell's laboratory.  It too would be teeming
+with plant life if it wasn't so black and charred.  The remnants of
+test tubes and beakers are strewn across the floor.  From the corner
+you hear a ticking sound...  as if one of the experiments is coming
+to a climax... 
+~
+14 512 -1 15 2406 1 3
+D2
+~
+door south~
+1 -1 2402
+S
+#2405
+Chapel Antechamber~
+  This is a small room where worshipers can wait and prepare themselves
+before entering the chapel.  The foliage is less thick here and stops
+right in front of the door on the west wall.  The chanting you heard
+earlier is considerably louder here. 
+~
+14 512 3
+D1
+~
+~
+0 -1 2402
+D3
+~
+door west~
+5 2362 2407
+S
+#2406
+KA-BOOM!!!!!~
+  Well...  looks like the old loony had one last kick left in him.
+As you soar through the stratosphere you think about the family you
+never had and about the little puppy that ran away when you were a
+child. Lucky for you, you land in a bed of fungus near the edge of
+the forest. 
+~
+14 516 -1 55 2352 1 3
+S
+#2407
+Chapel~
+  You find yourself in Loring's private chapel.  The light from glowing
+braziers illuminates the marble floor and walls.  In the center of
+this meditation chamber sits Loring.  His chanting is incoherent and
+rambling. 
+~
+14 512 3
+D1
+~
+door east~
+5 2362 2405
+S
+#MOBILES
+#2350
+Silvanus~
+Silvanus, god of forests and nature~
+The great forest god is here.
+~
+You see a god of great strength and stature.
+~
+71 33554560 1000 A 2
+30 -4 -4 720 4d4+18
+-1 6000 110000 28
+8 8 1
+P
+generic_druid
+P
+generic_ranger
+#2351
+wolf~
+a wolf~
+A large, grey wolf sits at Silvanus' side. 
+~
+This wolf is roughly about four feet tall.  Its fur is grey and black in
+some spots.  He is extremely loyal to his master and will defend him to the
+death. 
+~
+66 0 900 A 1
+20 4 4 320 3d3+12
+-1 0 55000 13
+8 6 1
+#2352
+black dragon~
+a black dragon~
+A large black dragon grins at you devilishly. 
+~
+You have the sudden urge to run, screaming in terror.  His black scales
+are dulled with age and dirt but his eyes glow with an inner flame that
+makes your knees knock. 
+~
+4194338 32768 -500 A 1
+20 4 4 320 3d3+12
+-1 20000 55000 24
+8 8 1
+P
+BreathWeapon
+#2353
+myconoid warrior~
+a myconoid warrior~
+A myconoid warrior stands here. 
+~
+This myconoid warrior resembles a walking toadstool in humanoid form.  His
+flesh is bloated and spongy and varies in color from purple to gray. 
+~
+69 1048576 -300 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 16
+8 8 1
+P
+generic_warrior
+#2354
+guard manor~
+Loring's guard~
+Loring's guard stand's here before the door. 
+~
+This guard has a crazed look in his eye.  Underneath the mud and grime
+you see the coat of arms of Loring Manor, a black panther.
+~
+2 0 -300 A 1
+25 0 0 500 3d3+15
+5000 80000
+8 8 1
+#2355
+venus flytrap~
+a flytrap~
+A large plant sits here on the crushed bed. 
+~
+You see an eight foot tall plant sitting here.  Inside its blooming bud
+you catch a glimpse of razor-sharp teeth dripping with blood.  It snaps
+its bloodthirsty jaws at you. 
+~
+32802 0 -500 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 16
+8 8 2
+#2356
+krell~
+Krell, master at arms~
+Krell, master at arms, stands here guarding the way to his lord. 
+~
+Krell is a large man clad in once fine armor.  He looks haggard and
+doesn't fight with the same vigor he once had... 
+~
+35 0 -400 A 1
+29 -4 -3 673 3d3+18
+5800 100000
+8 8 1
+P
+generic_warrior
+#2357
+loring~
+Loring, the mad druid~
+Loring, the mad druid, is here meditating. 
+~
+Loring is an old haggard druid.  He is thin and sallow but he gathers 
+energy and vitality from the plants around him.
+~
+3 33554432 -800 A 0
+35 -8 -8 980 4d4+21
+7000 160000
+8 8 1
+P
+generic_druid
+#2358
+treant tree~
+a treant~
+A majestic oak tree stands here as if it were guarding the river.
+~
+A majestic oak stands here tall and proud.  You don't know how you are
+going to get around it. It is massive! 
+~
+4194307 0 -300 A 0
+25 0 0 500 3d3+15
+-1 5000 80000 48
+8 8 1
+P
+generic_druid
+#2359
+wolf white~
+a huge white wolf~
+A huge white wolf jumps up and pounces on you!
+~
+It's drooling at you.. better not let it get what it wants, would ruin your
+whole day.
+~
+96 0 -1000 A 0
+4 16 17 13 1d1+3
+-1 0 400 13
+8 8 1
+#2360
+yellow mold~
+the yellow mold~
+There is a spotted yellow-colored mold flourishing here. 
+~
+What did you expect? It's spores galore!
+~
+34 0 0 A 0
+3 17 18 8 1d1+2
+-1 0 300 16
+8 8 0
+#OBJECTS
+#2350
+treasure coins gold shire~
+a small treasure~
+A small treasure
+~
+~
+20 0 1 0
+40000 0 0 0
+5 0 0
+#2351
+scroll old~
+an old scroll~
+an old scroll has been left here
+~
+~
+2 0 1 0
+10 12 -1 -1
+2 500 100
+#2352
+cairn fountain dru~
+A cairn~
+A stone cairn sits here.
+~
+~
+17 0 0 0
+1000 1000 0 0
+1000 0 1
+P
+Fountain
+#2353
+tunic oak~
+An oak leaf tunic~
+A tunic made from oak leaves lies in the grass.~~
+
+~
+9 321 9 223
+20 0 0 0
+5 10000 8000
+A
+9 5
+A
+12 20
+A
+8 1
+A
+40 5
+#2354
+whip leather~
+A leather whip~
+A leather whip lies in the dirt here.
+~
+~
+5 323 8193 223
+0 10 5 2
+3 80000 20000
+A
+40 5
+A
+1 2
+#2355
+fountain~
+A fountain~
+A large fountain sits in the center of the garden.
+~
+~
+17 0 0 0
+5000 5000 0 0
+5000 1000000 10
+P
+Fountain
+#2356
+treasure gold dru~
+A pile of gold~
+A sack of gold sits in the corner gathering dust.
+~
+~
+20 0 1 0
+100000 0 0 0
+5 1 1
+#2357
+sword long~
+a long sword~
+A long sword has been left here.
+~
+~
+5 0 8193 0
+0 1 8 3
+6 250 35
+#2358
+desk curved~
+the desk~
+A curved desk sits here.
+~
+~
+15 0 0 0
+100 13 2364 0
+0 0 0
+#2359
+potion mana~
+a potion of mana and other good things~
+a potion of mana and other good things has been left here.
+~
+~
+10 0 1 0
+50 100 -1 -1
+1 25 25
+#2360
+grey potion~
+a grey potion~
+A grey potion has been placed here.
+~
+~
+10 64 1 0
+18 1 25 36
+1 900 450
+#2361
+plate armor~
+a suit of full platemail~
+A suit of full platemail.
+~
+~
+9 0 9 73
+10 10 0 0
+50 11000 9575
+A
+14 -40
+#2362
+moon lantern moonlantern~
+a moonbeam lantern~
+A lantern made of woven moonbeams lies here.
+~
+~
+1 65 81921 0
+0 0 -1 0
+1 10 60
+#2363
+black onyx stone~
+A Black Onyx Stone~
+A black onyx stone lies here.
+~
+~
+12 0 16385 14
+0 0 0 0
+2 25000 10000
+A
+40 1
+A
+12 10
+#2364
+key ebony~
+An engraved ebony key~
+A small, engraved ebony key is here.~
+~
+18 0 16385
+30 0 0 0
+2 500 20
+#ZONE
+#691
+Loring's Wood~
+2449 120 2
+M 0 2358 2 2352   ; A treant
+M 0 2358 2 2352   ; A treant
+M 0 2353 11 2355   ; A myconoid warrior
+M 0 2353 11 2358   ; A myconoid warrior
+M 0 2352 1 2361   ; Black Dragon
+G 1 2363 0 		; A Black Onyx Stone
+G 1 2350 4 		; a small treasure
+G 1 2356 3 		; A pile of gold
+D 0 2361 1 1   ; Inside a mountain cave
+M 0 2353 11 2362   ; A myconoid warrior
+M 0 2359 1 2365   ; A huge white wolf
+D 0 2365 0 2   ; Path through the forest
+M 0 2353 11 2367   ; A myconoid warrior
+M 0 2353 11 2368   ; A myconoid warrior
+O 0 2352 0 2368		; A cairn
+M 0 2350 1 2369   ; Silvanus, God of Forests and Nature
+E 1 2362 3 0		; a moonbeam lantern
+E 1 2353 0 5		; An oak leaf tunic
+M 0 2351 1 2369   ; A wolf
+D 0 2369 2 2   ; Silvanus's Cottage
+D 0 2371 1 1   ; A Circle of Stone
+D 0 2371 3 1   ; A Circle of Stone
+D 0 2372 3 1   ; Entrance to Loring's Manor
+M 0 2354 8 2385   ; Loring's Guard
+E 1 2357 44 16		; a long sword
+M 0 2354 8 2385   ; Loring's Guard
+E 1 2357 44 16		; a long sword
+D 0 2385 1 2   ; Loring's Manor
+M 0 2360 5 2387   ; the yellow mold
+M 0 2353 11 2389   ; A myconoid warrior
+M 0 2360 5 2389   ; the yellow mold
+M 0 2354 8 2390   ; Loring's Guard
+M 0 2353 11 2391   ; A myconoid warrior
+M 0 2353 11 2391   ; A myconoid warrior
+M 0 2353 11 2392   ; A myconoid warrior
+D 0 2392 2 2   ; Great Hall
+D 0 2392 3 2   ; Great Hall
+M 0 2353 11 2393   ; A myconoid warrior
+M 0 2360 5 2393   ; the yellow mold
+D 0 2393 2 0   ; Great Hall
+O 0 2355 0 2394		; A fountain
+D 0 2395 0 0   ; Stairwell
+D 0 2395 1 1   ; Stairwell
+O 0 2358 2 2396		; the desk
+P 1 2360 0 2358		; a grey potion
+P 1 2351 0 2358		; an old scroll
+P 1 2359 39 2358		; a potion of mana and other good things
+P 1 2359 39 2358		; a potion of mana and other good things
+D 0 2396 3 1   ; Loring's Study
+M 0 2354 8 2397   ; Loring's Guard
+G 1 2357 44 		; a long sword
+M 0 2354 8 2397   ; Loring's Guard
+G 1 2357 44 		; a long sword
+M 0 2354 8 2397   ; Loring's Guard
+G 1 2357 44 		; a long sword
+M 0 2354 8 2397   ; Loring's Guard
+G 1 2357 44 		; a long sword
+M 0 2354 8 2397   ; Loring's Guard
+G 1 2357 44 		; a long sword
+D 0 2397 0 2   ; Guard's Quarters
+D 0 2397 3 2   ; Guard's Quarters
+O 0 2356 3 2398		; A pile of gold
+O 0 2356 3 2398		; A pile of gold
+D 0 2398 1 2   ; Treasure Room
+M 0 2353 11 2399   ; A myconoid warrior
+D 0 2399 1 0   ; Stairwell
+D 0 2399 2 0   ; Stairwell
+M 0 2360 5 2400   ; the yellow mold
+D 0 2400 3 0   ; Guest room
+M 0 2355 1 2401   ; A Flytrap
+D 0 2401 0 0   ; Krell's Bedroom
+D 0 2402 0 0   ; Hallway
+D 0 2402 2 0   ; Hallway
+M 0 2360 5 2403   ; the yellow mold
+D 0 2403 0 0   ; Loring's Bedroom
+D 0 2404 2 0   ; Laboratory
+M 0 2356 1 2405   ; Krell, Master at Arms
+E 1 2361 0 5		; a suit of full platemail
+E 1 2357 44 16		; a long sword
+D 0 2405 3 2   ; Chapel Antechamber
+M 0 2357 1 2407   ; Loring, the Mad Druid
+E 1 2354 0 16		; A leather whip
+E 2 2364 1 17
+D 0 2407 1 2   ; Chapel
+S
+#SHOPS

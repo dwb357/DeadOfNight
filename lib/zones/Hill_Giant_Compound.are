@@ -1,0 +1,3791 @@
+#ROOMS
+#3900
+Eastern Enterance to the Steading~
+  You are in the eastern entry of the hill giant smial.  To the north a
+mammoth hallway extends to the limit of your vision, while you can see a
+huge pair of bronze doors off to the west.  To the east lies freedom?
+well, at least it's Haon-Dor and away from these giants.
+~
+52 8 0
+D0
+~
+~
+0 -1 3906
+D1
+~
+~
+0 -1 3073
+D3
+~
+~
+0 -1 3901
+S
+#3901
+The Main Entryway~
+  You are in the main entry of the hill giant smial.  To the north,
+you see a huge pair of bronze doors, and the entry continues to the
+east and west. 
+~
+52 8 0
+D0
+~
+door bronze north n~
+7 3916 3908
+D1
+~
+~
+0 -1 3900
+D2
+~
+~
+0 -1 9018
+D3
+~
+~
+0 -1 3902
+S
+#3902
+Western End of the Main Entry~
+  You are in the western end of the main room.  To the north, you
+see a long torchlit hallway leading off into the distance.  A ladder
+leads up to who knows where. 
+~
+52 8 0
+D0
+~
+~
+0 0 3910
+D1
+~
+~
+0 -1 3901
+D4
+~
+~
+0 0 3903
+S
+#3903
+Watch Tower~
+  From this tower, you can see the surrounding countryside for miles
+around.  A large iron hoop and straight bar hanging from a rafter
+by ropes seems to be some type of alarm system for the rest of the
+compound. 
+~
+52 4 0
+D5
+~
+~
+0 0 3902
+S
+#3904
+Main Guest Chamber~
+  There are 6 beds, 4 chairs, 4 stools, 7 chests, and two tables
+in the room.  Various skins and hides cover the floors, several
+hang on the walls, and there are giant garments on several pegs.
+A torch burns smokily at the west end of the room in a wall sconce. 
+~
+52 8 0
+D0
+~
+door north n~
+5 3917 3913
+S
+#3905
+Barracks~
+  There are many beds and chests in this room.  There are items of
+giants clothing hanging from pegs in the walls and a couple of torches
+are smouldering in wall cressets. 
+~
+52 8 0
+D0
+~
+~
+0 0 3915
+S
+#3906
+Hallway~
+  Torches set in sconces high in the wall line this hallway.  A large
+door lies to the west. 
+~
+52 8 0
+D0
+~
+~
+0 0 3916
+D2
+~
+~
+0 0 3900
+D3
+~
+door west w~
+5 3917 3907
+S
+#3907
+Sub-Chief's Chamber~
+  This place contains a scattering of furnishings: hides on the
+floors, a bear skin on the wall, a chair, a stool, and a huge bed
+covered with furs. 
+~
+52 8 0
+D1
+~
+door east e~
+5 3917 3906
+S
+#3908
+Long Hall~
+  This 80 foot long passageway is dim, shadowy, and very dirty and
+messy.  A few torches burn smokily along either wall.  A door lies
+to the west. 
+~
+52 8 0
+D0
+~
+~
+0 0 3933
+D2
+~
+door bronze south s~
+7 3916 3901
+D3
+~
+door west w~
+5 3917 3909
+S
+#3909
+Weapons Storage~
+  Racks of weapons line the walls. 
+~
+52 8 0
+D1
+~
+door east e~
+5 3917 3908
+S
+#3910
+Hallway~
+  Torches set in sconces high in the wall line this hallway.
+The hallway continues on to the west and the south.  Through an
+archway, you see a large room to the north. 
+~
+52 8 0
+D0
+~
+~
+0 0 3917
+D2
+~
+~
+0 0 3902
+D3
+~
+~
+0 0 3911
+S
+#3911
+Hallway Intersection~
+  Smoky torches line this dirty hallway.  The hallway leads off to
+the north, east and west. 
+~
+52 8 0
+D0
+~
+~
+0 0 3926
+D1
+~
+~
+0 0 3910
+D3
+~
+~
+0 0 3912
+S
+#3912
+Hallway~
+  A torch burns brightly in its holder in the south wall.  A large
+door lies to the north. 
+~
+52 8 0
+D0
+~
+door north n~
+5 3917 3918
+D1
+~
+~
+0 0 3911
+D3
+~
+~
+0 0 3913
+S
+#3913
+Hallway Intersection~
+  A torch set in a holder next to a door lights this area.  Hallways
+lead off to the north, east, and west.  A door lies to the south. 
+~
+52 8 0
+D0
+~
+~
+0 0 3928
+D1
+~
+~
+0 0 3912
+D2
+~
+door south s~
+5 3917 3904
+D3
+~
+~
+0 0 3914
+S
+#3914
+End of the Hallway~
+  Two torches light this area.  A large door lies to the north. 
+~
+52 8 0
+D0
+~
+door north n~
+5 3917 3919
+D1
+~
+~
+0 0 3913
+S
+#3915
+Hallway~
+  A torch burns brightly from its holder in the east wall.  Through a
+large square opening to the south, you see a room that looks like a
+barracks of some type.  The hallways leads off to the north and west. 
+~
+52 8 0
+D0
+~
+~
+0 0 3921
+D2
+~
+~
+0 0 3905
+D3
+~
+~
+0 0 3916
+S
+#3916
+Hallway~
+  A torch set high in the west wall burns smokily giving off a
+great deal of heat and very little light.  A large door lies to the
+north. The hallway continues on to the east and south. 
+~
+52 8 0
+D0
+~
+door north n~
+5 3917 3959
+D1
+~
+~
+0 0 3915
+D2
+~
+~
+0 0 3906
+S
+#3917
+Arsenal Room~
+  There are several racks of weapons in this room.  Unfortunately, it
+is all way too big to be of any use to anyone in the party. 
+~
+52 8 0
+D2
+~
+~
+0 0 3910
+S
+#3918
+Common Room~
+  This place has 10 cots, 10 boxes, 4 stools, a table, 2 benches,
+and various other odds and ends.  Several hides lie on the floor,
+and some skins hang from the walls. 
+~
+52 8 0
+D2
+~
+door south s~
+5 3917 3912
+E
+box~
+You see a pile of cloaks.
+~
+S
+#3919
+Common Room~
+  This place has 10 cots, 10 boxes, 4 stools, a table, 2 benches, and
+various other odds and ends - all of which have no apparent value to
+the group. 
+~
+52 8 0
+D2
+~
+door south s~
+5 3917 3914
+S
+#3920
+Chamber of the Chief's Wife~
+  There is a huge bed, a small table, chair, stool, a coffer, and
+rugs, hides, and the like in this chamber. 
+~
+52 8 0
+D0
+~
+door north n~
+5 3917 3923
+S
+#3921
+Hallway~
+  A torch set high in the east wall burns brightly giving off a great
+deal of smoke.  To the west, you see what appears to be some type
+of guardpost.  The hallway continues on to the north and south. 
+~
+52 8 0
+D0
+~
+~
+0 0 3924
+D2
+~
+~
+0 0 3915
+D3
+~
+~
+0 0 3922
+S
+#3922
+Guard Post~
+  A pile of bolders lies in a corner of this room.  A half empty keg
+of ale sits between two stools.  A rack of weapons fills the western
+wall. 
+~
+52 8 0
+D1
+~
+~
+0 0 3921
+S
+#3923
+Hall of the Chief~
+  Numerous interesting things fill this room.  There are 2 tables,
+5 chairs, 2 stools, and rugs, hides, and skins on the floors and
+walls. There are trophies on the walls: heads (dwarven, human, elven,
+and various other monster), skulls skins, and some battered arms and
+armor. A huge fireplace dominates the west wall.  To the south there
+is a large door and the room opens into a hallway to the north. 
+~
+52 8 0
+D0
+~
+~
+0 0 3930
+D2
+~
+door south s~
+5 3917 3920
+S
+#3924
+Hallway~
+  Torches set high in wall sconces line the west wall.  A door with
+a word written on it in some strange language lies to the west.
+The hallway continues on to the north and south. 
+~
+52 8 0
+D0
+~
+~
+0 0 3931
+D2
+~
+~
+0 0 3921
+D3
+~
+door west w~
+5 3917 3925
+S
+#3925
+Maid's Quarters~
+  4 cots lie in this room.  Shelves filled with various cleaning
+items line the walls.  A barrel with a few mops and brooms sits in
+the corner. 
+~
+52 8 0
+D1
+~
+door east e~
+5 3917 3924
+S
+#3926
+Torch Lined Hallway~
+  A torch set high in the east wall burns brightly giving off a great
+deal of smoke.  To the west, you see what appears to be some type
+of guardpost.  The hallway continues on to the north and south. 
+~
+52 8 0
+D0
+~
+~
+0 0 3934
+D2
+~
+~
+0 0 3911
+D3
+~
+~
+0 0 3927
+S
+#3927
+Guard Post~
+  A pile of bolders lies in a corner.  Two stools sit next to the
+door. A rack of weapons fills the western wall. 
+~
+52 8 0
+D1
+~
+~
+0 0 3926
+S
+#3928
+Hallway~
+  A torch is set next to a swinging door to the north.  You hear a
+great deal of noise coming from behind the door.  The hallway leads
+off to the south. 
+~
+52 8 0
+D0
+~
+~
+0 0 3936
+D2
+~
+~
+0 0 3913
+S
+#3929
+Alcove~
+  Two torches light the area.  A large door lies to the north. 
+~
+52 8 0
+D0
+~
+door north n~
+5 3917 3937
+D3
+~
+~
+0 0 3930
+S
+#3930
+Entryway to Hall of the Chief~
+  To the south, you see a large room full of various trophies.
+The hallway continues to the east and west. 
+~
+52 8 0
+D1
+~
+~
+0 0 3929
+D2
+~
+~
+0 0 3923
+D3
+~
+~
+0 0 3931
+S
+#3931
+Hallway Intersection~
+  Hallways lead off in all four directions. 
+~
+52 8 0
+D0
+~
+~
+0 0 3940
+D1
+~
+~
+0 0 3930
+D2
+~
+~
+0 0 3924
+D3
+~
+~
+0 0 3932
+S
+#3932
+End of Hallway~
+  Going west, this dark hallway dead ends into a huge bronze door.
+To the east, you see some light and what appears to be another
+hallway. 
+~
+52 8 0
+D1
+~
+~
+0 0 3931
+D3
+~
+door bronze west w~
+5 3916 3933
+S
+#3933
+Great Hall~
+  This place contains trestle tables, benches, and stools.  To the
+north of the fire pit (where the remains of a blue dragon roasts)
+lies a table higher than the others.  This appears to be the chief's
+table. Barrels and kegs of ale, beer, and mead stand here and there.
+All of the tables have various sorts of meats, cheese, bread, and
+drinking containers of all sorts scattered on their tops.  There is
+singing, talking, laughing, shouting, arguing, wrestling, joking,
+and the like going on, so the place is very noisy. 
+~
+52 8 0
+D1
+~
+door east bronze e~
+5 3916 3932
+D2
+~
+~
+0 0 3908
+D3
+~
+door bronze west w~
+5 3916 3934
+S
+#3934
+Torch Lined Hallway~
+  Torches set in sconces next to 2 doors light this area.  A swinging
+door lies to the west, and a huge bronze door lies to the east.
+The hallway continues on to the north and south. 
+~
+52 8 0
+D0
+~
+~
+0 0 3945
+D1
+~
+door bronze east e~
+5 3916 3933
+D2
+~
+~
+0 0 3926
+D3
+~
+~
+0 0 3935
+S
+#3935
+Entry to Kitchen~
+  A large block of ice sits in the corner keeping some vegetables
+cool. A large wooden table sits in the center of the room.  The smell
+of meat cooking comes at you from the west. 
+~
+52 12 0
+D1
+~
+~
+0 0 3934
+D3
+~
+~
+0 0 3936
+S
+#3936
+Kitchen~
+  This is a typical giant kitchen with counters along the walls,
+several tables benches, a stool or two, and various items for cooking
+and baking.  A swinging door lies along the east and south walls.
+The room continues on to the north. 
+~
+52 12 0
+D0
+~
+~
+0 0 3947
+D1
+~
+~
+0 0 3935
+D2
+~
+~
+0 0 3928
+S
+#3937
+Chief's Chamber~
+  This room has rugs and skins hung from the walls.  There are hides
+on the floor.  There is a bed, 2 chairs, a small table with a tun of
+cheap wine on it. 
+~
+52 8 0
+D2
+~
+door south s~
+5 3917 3929
+D3
+~
+secret door west w~
+1 3917 3940
+E
+skins rugs~
+  As you examine the skins and rugs on the wall, you notice a secret door
+to the west
+~
+S
+#3938
+Weapons Closet~
+  This room appears to be currently used for storage.  Large barrels
+line the floor.  Sacks of flour a piled in a corner.  There are
+several closed crates piled on top of each other off to one side. 
+~
+52 8 0
+D3
+~
+door west w~
+5 3917 3939
+S
+#3939
+Storage Room~
+  Several crates, sacks, and other various items fill this room.
+There is a door to the east. 
+~
+52 8 0
+D0
+~
+~
+0 0 3942
+D1
+~
+door wooden e~
+5 3917 3938
+S
+#3940
+End of Hallway~
+  The hallway ends here.  A door lies to the west and an opening
+to the north reveals an open area.  The hallway continues on to the
+south. There is a large tapestry on the eastern wall 
+~
+52 8 0
+D0
+~
+~
+0 0 3948
+D1
+~
+secret tapestry east e~
+1 3917 3937
+D2
+~
+~
+0 0 3931
+D3
+~
+door west w~
+5 3917 3941
+E
+tapestry~
+  As you examine the tapestry, you notice the faint outline of a door
+behind it
+~
+S
+#3941
+Small Dining Room~
+  A small table sits in the center of this room.  A map showing
+the planned attacks on the town of Midgaard lies in the center of
+the table.  A door lies to the west and to the east. 
+~
+52 8 0
+D1
+~
+door east e~
+5 3917 3940
+D3
+~
+~
+0 0 3942
+S
+#3942
+Study~
+  A huge easy chair sits in front of a gigantic fireplace.  A bearskin
+rug lies on the floor in front of the chair.  Several old and rusty
+weapons sit in holders all along the walls.  A door leads to the
+south and to the east. 
+~
+52 8 0
+D1
+~
+~
+0 0 3941
+D2
+~
+~
+0 0 3939
+D3
+~
+secret grate west w~
+5 3918 3943
+E
+fireplace~
+  As you examine the fireplace, you suddenly notice a secret grate leading
+to to the west.
+~
+S
+#3943
+Stairwell to Lower Level~
+  A rusted iron stairwell leads down into the darkness.  A musty,
+and damp smell assaults your senses. 
+~
+52 9 0
+D1
+~
+secret grate east e~
+5 3918 3942
+D5
+~
+~
+0 0 4013
+E
+stairwell iron rusted~
+   As you examine the stairwell, you notice a secret grate to the east.
+~
+S
+#3944
+Ogre Quarters~
+  There are several beds in this room.  The sheets on these beds have
+been ripped up and many of the beds have been smashed.  The stench
+in this room is overpowering. 
+~
+52 8 0
+D0
+~
+~
+0 0 3950
+S
+#3945
+Torch Lined Hallway~
+  A torch sits in its holder on the west wall.  The hallway leads on
+to the north and south. 
+~
+52 8 0
+D0
+~
+~
+0 0 3951
+D2
+~
+~
+0 0 3934
+D3
+~
+secret door west w~
+1 3917 3946
+E
+torch~
+As you examine the torch on the western wall, you notice a secret door.
+~
+S
+#3946
+Stairwell to Lower Level~
+  A marble stairwell leads down into the darkness.  A large door lies
+to the west and seems to be from where the smell of meat is coming
+from. 
+~
+52 13 0
+D1
+~
+secret door east e~
+1 3917 3945
+D3
+~
+door west w~
+1 3917 3947
+D5
+~
+~
+0 0 4016
+E
+stairwell marble~
+  As you examine the marble stairwell, you notice a secret door in the
+eastern wall
+~
+S
+#3947
+Kitchen~
+  Shelves line every wall.  A chopping block sits in the center of
+the room.  A door lies to the east.  To the north, you see several
+barrels and sacks. 
+~
+52 8 0
+D0
+~
+~
+0 0 3952
+D1
+~
+door east e~
+1 3917 3946
+D2
+~
+~
+0 0 3936
+S
+#3948
+Entryway to a Large Open Area~
+  In front of you lies to a large open area.  Two large buildings
+lies to the north.  A watchtower lies to the northwest.  The sounds
+of dogs barking alerts you to a kennel of some type to the west.
+A 30 foot high log wall surrounds the entire area. 
+~
+52 0 0
+D0
+~
+~
+0 0 3954
+D2
+~
+~
+0 0 3940
+D3
+~
+~
+0 0 3949
+S
+#3949
+Kennel~
+  Several huge cages stand before you.  The smell of animals fills
+your senses. 
+~
+52 0 0
+D0
+~
+~
+0 0 3955
+D1
+~
+~
+0 0 3948
+S
+#3950
+End of Hallway~
+  You are at the end of the hallway.  A torch burns in a sconce to
+the east.  A strong odor comes out of the room to the south.  To the
+north, you hear a rumbling sound. 
+~
+52 8 0
+D0
+~
+~
+0 0 3957
+D2
+~
+~
+0 0 3944
+D3
+~
+~
+0 0 3951
+S
+#3951
+Hallway~
+  The hallway leads off to the east and south.  A swinging door lies
+to the west. 
+~
+52 4 0
+D1
+~
+~
+0 0 3950
+D2
+~
+~
+0 0 3945
+D3
+~
+~
+0 0 3952
+S
+#3952
+Storage Room~
+  Barrels and sacks fill this room.  A swinging door lies to the
+east. To the south, you hear the clanging of metal. 
+~
+52 8 0
+D1
+~
+~
+0 0 3951
+D2
+~
+~
+0 0 3947
+S
+#3953
+Barracks Room~
+  Several beds line the east wall.  All the chairs in the room
+are pulled around a large empty keg.  Several pegs line the walls.
+A strong odor of some type fills your nose. 
+~
+52 8 0
+D3
+~
+~
+0 0 3954
+S
+#3954
+Open Compound~
+  A large building lies to the north.  To the east, you see a similar
+building.  Off to the west, a large tower rises up into the air.
+The tower is very tall and has a good view of the surrounding area. 
+~
+52 0 0
+D0
+~
+~
+0 0 3958
+D1
+~
+~
+0 0 3953
+D2
+~
+~
+0 0 3948
+D3
+~
+~
+0 0 3955
+S
+#3955
+Base of a Watchtower~
+  A huge rope ladder leads up into a log watchtower.  The rope
+is as thick as your arm.  You think you could climb it with some
+difficulty. 
+~
+52 0 0
+D1
+~
+~
+0 0 3954
+D2
+~
+~
+0 0 3949
+D4
+~
+~
+0 0 3960
+S
+#3956
+Orc Slave Quarters~
+  Shackles line the walls.  A foul smell of urine almost overcomes
+your senses.  Lice infested straw pallets are strewn about. 
+~
+52 8 0
+D3
+~
+door west w~
+5 3917 3957
+S
+#3957
+Servant's Quarters~
+  This large common room has various sizes of cots, tables, stools,
+and the like.  It is cluttered with old clothing and junk.  To the
+east, you hear a rumbling sound from behind a locked door. 
+~
+52 8 0
+D1
+~
+door east e~
+5 3917 3956
+D2
+~
+~
+0 0 3950
+S
+#3958
+Barracks Room~
+  Several large beds line the north wall.  Stools and tables are
+strewn here and there.  Several pegs line all the walls and giant
+cloaks hang from them. 
+~
+52 8 0
+D2
+~
+~
+0 0 3954
+S
+#3959
+Dormitory~
+  Huge desks fill this room.  A chalkboard dominates an entire
+wall. Writing slates are strewn about.  A map of Midgaard and the
+surrounding area is posted on a wall. 
+~
+52 8 0
+D2
+~
+door south s~
+5 3917 3916
+S
+#3960
+Watch Tower~
+  From this tower, you have a clear view in all 4 directions.  A large
+hoop with an iron bar hangs from a rafter from the ceiling. 
+~
+52 4 0
+D5
+~
+~
+0 0 3955
+E
+north n~
+To the north, you see several impassable mountains.
+~
+E
+south s~
+To the south, you see the rest of the compound and several hilly areas.
+~
+E
+west~
+There are several very high and impassable mountains to the west.
+~
+E
+east~
+A thick forest lies to the east.
+~
+S
+#3961
+Cavern~
+  You see before you a large cavern.  The strong scent of bat guano
+fills the air.  From overhead, you hear the squeaking of a great
+many bats.  There is a large opening to the north and a smaller
+opening to the west. 
+~
+52 9 0
+D0
+~
+~
+0 0 3966
+D3
+~
+~
+0 0 3962
+S
+#3962
+Tunnel~
+  The small opening at the beginning of this tunnel gradually gives
+way to a large tunnel.  Stalagmites are everywhere, and small winged
+creatures fly overhead, dodging the many stalactites that completely
+fill the ceiling.  The tunnel continues on to the east and you see
+a small branch leading off to the north. 
+~
+52 9 0
+D0
+~
+~
+0 0 3967
+D1
+~
+~
+0 0 3961
+D3
+~
+~
+0 0 3963
+S
+#3963
+Natural Cavern~
+  This area of the dungeon appears to be somewhat natural.  There are
+no signs of stonework on any of the cavern walls.  A dim light, coming
+from some strange type of mold, lights this area with a dim green
+light. Small creatures scurry away from your approaching lights,
+seeking safety in the shadows of the many bolders and stalagmites
+that fill this cavern.  A small opening lies to the east. 
+~
+52 13 0
+D0
+~
+~
+0 0 3968
+D1
+~
+~
+0 0 3962
+S
+#3964
+Vestry~
+  The visible walls of this place bear faint traces of disgusting
+murals and bas relief depictions of nasty things.  A flight of ridged,
+step-like stones slants steeply downwards towards the south, but this
+way is completely blocked by tons of stone blocks and rubble. 
+~
+52 9 0
+D0
+~
+~
+0 0 3969
+S
+#3965
+Tunnel~
+  The tunnel floor start getting damper and damper.  About halfway
+through the tunnel, you are up to your ankles in water and mud.
+A few minutes later, you are up to your knees.  Eventually, the water
+starts getting lower and lower.  The tunnel continues on to the north
+and west. 
+~
+52 9 0
+D0
+~
+~
+0 0 3972
+D3
+~
+~
+0 0 3966
+S
+#3966
+Large Tunnel~
+  The ceiling of this tunnel is a good 80 feet over your head.
+Your lights dance off the walls creating a strange myriad of giant
+shadows dancing around you.  The tunnel goes on to the east and south,
+and a small fork goes to the west.  A small crack to the north could
+allow access to the north. 
+~
+52 9 0
+D0
+~
+~
+0 0 3973
+D1
+~
+~
+0 0 3965
+D2
+~
+~
+0 0 3961
+D3
+~
+~
+0 0 3967
+S
+#3967
+Branch from Tunnel~
+  The tunnel get gradually smaller and smaller.  Just as soon as you
+thought that you would have to turn back, the tunnel opens up. 
+~
+52 9 0
+D1
+~
+~
+0 0 3966
+D2
+~
+~
+0 0 3962
+S
+#3968
+Unfinished Hallway~
+  Construction on this hallway appears to have been prematurely
+halted. To the west, you see a large black door made of some strange
+material. It appears to have been exposed during building of this
+hallway.  Large humanoid skeletons lie strewn before the door,
+broken by some immense force into strange positions at there death.
+You sense a great evil from behind this door.  The hallway continues
+on to the north and a small natural tunnel leads off to the south. 
+~
+52 13 0
+D0
+~
+~
+0 0 3980
+D2
+~
+~
+0 0 3963
+D3
+~
+door black old rune west w~
+33 3914 3969
+S
+#3969
+Weird Abandoned Temple~
+  This room is made out of a faintly glowing green stone.  Several
+disturbing shapes are carved into the stone.  These shapes seem to
+dance and move in the flickering torchlight of this room.  The walls
+chill you to the bone when you touch them.  You sense a great evil
+about this place.  A vestry of some type is to the south and a black
+temple lies to the west. 
+~
+52 9 0
+D1
+~
+door rune black old rune east e~
+33 3914 3968
+D2
+~
+~
+0 0 3964
+D3
+~
+~
+0 0 3970
+S
+#3970
+Bloodstained Altar~
+  A large black stone stands on top of a blood red platform.  Trails of
+dried blood mark the stone in trails leading down to a fountain which
+is full of blood.  Dark shapes move about the pillars which support
+the roof.  You sense a great evil in this place. 
+~
+52 9 0
+D1
+~
+~
+0 0 3969
+S
+#3971
+Armory and Smithy~
+  Here are stacks of giant arms and armor, being repaired or
+fabricated. There are many huge spears, some giant sized battle
+axes, many 3 handed swords, and other weapons usable only by giants.
+There are various pieces of armor lying here and there.  Two huge
+forges and bellows sit in the middle of this room.  The heat from
+this room is stifling. 
+~
+52 8 0
+D0
+~
+~
+0 0 3985
+S
+#3972
+Underground Cavern~
+  Looking about this cavern, you are struck by its natural beauty.
+The roof is a full 200 feet over your head.  A small pond lies to
+the east.  The entire area is lit with a strange yellow glow coming
+from the quartz walls.  You lights dance of the walls, causing a
+tinkling that looks like a million diamonds glittering before you.
+A large opening lies to the north.  To the south, you see a tunnel
+leading off into the darkness.  A small crack to the west affords
+you a possible entrance into a cave. 
+~
+52 8 0
+D0
+~
+~
+0 0 3978
+D1
+~
+~
+0 0 4040
+D2
+~
+~
+0 0 3965
+D3
+~
+~
+0 0 3973
+S
+#3973
+Troglodyte Cave~
+  After a tight squeeze, you enter into a large cave.  You hear a
+dripping of water from somewhere.  The stench in this cave in intensely
+strong and foul.  Using every bit of self control, you manage to keep
+your lunch down.  You see a small opening to the north that might
+lead out.  To the east, a faint yellow glow can be seen behind a small
+crack.  A narrow opening to the south leads off into the darkness. 
+~
+52 9 0
+D0
+~
+~
+0 0 3979
+D1
+~
+~
+0 0 3972
+D2
+~
+~
+0 0 3966
+S
+#3974
+Slave Quarters~
+  Several cots sit of to one side of the room.  A small table sits
+along the south wall.  Moldy bread, cracked mugs, and a leaky barrel
+of water are the only other features of this room. 
+~
+52 8 0
+D0
+~
+door north n~
+5 3918 3981
+S
+#3975
+Bugbears Guardpost~
+  A brass brazier lights this alcove.  A stool rests next to a large
+wooden door.  You see a hallway to the south. 
+~
+52 8 0
+D0
+~
+door north n~
+0 0 3992
+D2
+~
+door south s~
+1 3917 3982
+S
+#3976
+Slave Quarters~
+  Pallets of straw are scattered to and from in this room.  A broken
+barrel sits of to one side.  Several rusty chains are attached to
+the western wall.  A putrid smell fills this room.  It is the smell
+of the recently dead. 
+~
+52 8 0
+D0
+~
+door north n~
+5 3917 3983
+S
+#3977
+Slave Quarters~
+  Pallets of straw are piled haphazardly along the east wall.  An old
+oaken barrel half filled with a murky liquid sits in one corner.
+Rats scurry from you approach.  A dank, wet smell overcomes you. 
+~
+52 9 0
+D0
+~
+door north n~
+5 3917 3984
+S
+#3978
+Large Tunnel~
+  The tunnel opens up into a huge natural tunnel.  To the south, you
+see a faint yellow glow.  The tunnel continues on to the west. 
+~
+52 9 0
+D2
+~
+~
+0 0 3972
+D3
+~
+~
+0 0 3979
+S
+#3979
+Small Cave~
+  You are in a small cave.  Mining tools, in a general state of
+disrepair, lie in a pile in the corner.  To the south, you see a
+small opening that might pass as being a cave.  There is a large
+opening to the north, and the tunnel continues on to the east. 
+~
+52 9 0
+D0
+~
+~
+0 0 3988
+D1
+~
+~
+0 0 3978
+D2
+~
+~
+0 0 3973
+S
+#3980
+Rough Hallway~
+  This hallway doesn't have the finished look of the rest of the
+area. The walls are not as smooth and polished and show an incredible
+lack of quality work.  A small tunnel leads to the east and the
+hallway continues on to the south. 
+~
+52 13 0
+D1
+~
+~
+0 0 4039
+D2
+~
+~
+0 0 3968
+D3
+~
+rock door west w~
+1 3918 3981
+S
+#3981
+Blocked End of the Hallway~
+  The hallway ends here.  To the east, a large rock has been pushed
+into the hallway, effectively sealing it.  You think it might be
+moved if you work at it a bit.  The hallway continues on to the west
+and a metal bound door lies to the south. 
+~
+52 8 0
+D1
+~
+rock door east e~
+1 3918 3980
+D2
+~
+door south s~
+5 3918 3974
+D3
+~
+~
+0 0 3982
+S
+#3982
+Stone Hallway~
+  To the north here, you see a small alcove with a large door in
+it. The hallway leads on for a while to the west, while it ends after
+a while to the east. 
+~
+52 8 0
+D0
+~
+door north n~
+1 3917 3975
+D1
+~
+~
+0 0 3981
+D3
+~
+~
+0 0 3983
+S
+#3983
+Stone Hallway~
+  You stand at the intersection of two hallways.  The hallway leads
+off to the north, west, and east.  To the south, you see a large
+metal bound door. 
+~
+52 9 0
+D0
+~
+~
+0 0 4009
+D1
+~
+~
+0 0 3982
+D2
+~
+door south s~
+5 3917 3976
+D3
+~
+~
+0 0 3984
+S
+#3984
+Stone Hallway~
+  You stand in a long dark hallway.  The Hallway continues on to the
+east and west.  To the south, you see a large metal bound door. 
+~
+52 9 0
+D1
+~
+~
+0 0 3983
+D2
+~
+door south s~
+5 3917 3977
+D3
+~
+~
+0 0 3985
+S
+#3985
+End of Stone Hallway~
+  You are at the end of the hallway.  To the north, you see a small
+guardpost.  A strange red light flickers in your eyes from the west. To
+the south, you feel a strong wave of heat, it's cause, unknown.
+The hallway continues on to the east. 
+~
+52 8 0
+D0
+~
+~
+0 0 3994
+D1
+~
+~
+0 0 3984
+D2
+~
+~
+0 0 3971
+D3
+~
+~
+0 0 3986
+S
+#3986
+Torture Chamber~
+  This area contains various implements for torturing prisoners
+large and small.  There are iron maidens, a huge rack, thumbscrews,
+chains, whips, branding irons and many other items of pain infliction.
+Several of the instruments still have their last occupants in them, all
+in various states of decomposition.  A large fire burns perpetually
+in the middle of the room.  The fire gives the room a hellish look
+to it. 
+~
+52 8 0
+D1
+~
+~
+0 0 3985
+S
+#3987
+Moving the Rubble~
+  As you move some of the rubble around, a strange blue glow fills
+the cave.  As the glow intensifies, the pile of rubble swings out of
+your way revealing a large tunnel! 
+~
+52 13 -1 10 3996 1 0
+S
+#3988
+Large Natural Tunnel~
+  The tunnel opens up into a very large tunnel.  The walls are a good
+200 feet apart and the ceiling is at least 70 feet over your head. The
+tunnel continues on to the west and to the south.  It is remarkably
+free of debris except for a large pile of rubble to the east. 
+~
+52 13 0
+D1
+~
+rubble secret east~
+1 -1 3987
+D2
+~
+~
+0 -1 3979
+D3
+~
+~
+0 -1 3989
+S
+#3989
+Dragon's Lair~
+  This natural cavern opens up into a huge room.  You notice a
+distinct lack of clutter in this room: few stalactites, stalagmites,
+rubble. The air in this cavern is also a little bit chillier than the
+rest of the caves.  To the east, the cavern leads to a large tunnel. 
+~
+52 8 0
+D1
+~
+~
+0 0 3988
+S
+#3990
+Bugbear Sleeping Quarters~
+  Several cots fill this room.  A row of pegs are set into the
+walls. Cloaks and bags hang from these pegs.  A bench sits in front
+of an extinguished brazier. 
+~
+52 9 0
+D3
+~
+~
+0 0 3991
+S
+#3991
+Bugbear Meeting Room~
+  Several torches light this area.  A group of chairs face a board
+with a map on it.  A desk lies along the south wall.  A door lies to
+the east. 
+~
+52 8 0
+D1
+~
+~
+0 0 3990
+D3
+~
+~
+0 0 3992
+E
+map~
+test...
+~
+E
+map board~
+                                                 CAMP ----|
+                                                          |
+                                                          |
+                                                          |
+ MMMMMMMMMMMMMMMMMMMMMMMMMMM                              |
+ M                         M                              |
+ M                         M                              |
+ M                         M                              |
+                                                          |
+ M            <-----------------<---------------<---------|
+ M                         M
+ M                         M
+ M  Old Midgaard           M
+ M                         M
+ MMMMMMMMMMMMMMMMMMMMMMMMMMM
+
+
+~
+S
+#3992
+Bugbear Common Room~
+  A large fireplace lines the west wall.  Several furs and hides lie on
+  the floor.  The remains of what looks like a keg of some liquid
+sits in the center of the room.  Several benches are pushed up against
+the east wall. 
+~
+52 8 0
+D0
+~
+~
+0 0 3999
+D1
+~
+~
+0 0 3991
+D2
+~
+door south s~
+0 0 3975
+S
+#3993
+Slave Cell~
+  This chamber has blood stained stone floors.  Several chains
+are mounted into the walls.  A skeleton lies crumpled into one
+corner. There is a mildewed smell in this room. 
+~
+52 8 0
+D3
+~
+gate door west w~
+5 3917 3994
+S
+#3994
+Guard Post~
+  Three huge door are here: one to the north, east, and west.
+The stench in this area is intense and seems to be coming from behind
+the doors. 
+~
+52 13 0
+D0
+~
+gate door north n~
+5 3917 4000
+D1
+~
+gate door east e~
+5 3917 3993
+D2
+~
+~
+0 0 3985
+D3
+~
+gate door west w~
+5 3917 4002
+S
+#3995
+Branch Off of Tunnel~
+  The tunnel narrows down to the point you have to walk single
+file. After a while of squeezing through the narrow confines, the
+tunnel starts getting wider.  The tunnel goes on to the north and to
+the west. 
+~
+52 9 0
+D0
+~
+~
+0 0 4003
+D3
+~
+~
+0 0 3996
+S
+#3996
+Large Tunnel~
+  You are in an extremely large tunnel.  Your light reveals small rat
+and bat which flee from you.  To the north, the tunnel continues on
+for a long time.  A small branch leads off to the east. 
+~
+52 13 0
+D0
+~
+~
+0 0 4004
+D1
+~
+~
+0 0 3995
+D3
+~
+~
+0 0 4041
+S
+#3997
+Row of Cells~
+  You walk down a narrow hallway.  A large cage which serves as
+a cell of some type lies to the north.  The stench from the cage
+is unbearable.  Blood stains are located at the bottom of the
+cage. Another cage lies to the east.  The main room lies to the west. 
+~
+52 8 0
+D0
+~
+cage cell door north n~
+5 3917 4043
+D1
+~
+~
+0 0 4042
+D3
+~
+~
+0 0 3998
+S
+#3998
+Prison~
+  You have entered into a small room with cages.  To the east, you
+see a long row of cages.  A desk sits in one corner.  Several sets
+of manacles are piled in one corner of the room.  Through an opening
+to the north, you see a dark hallway. 
+~
+52 8 0
+D0
+~
+~
+0 0 4007
+D1
+~
+~
+0 0 3997
+S
+#3999
+Entrance to Bugbear Complex~
+  Two braziers burn brightly next to a large wooden door.  You see
+a hallway to the north. 
+~
+52 0 0
+D0
+~
+~
+0 0 4008
+D2
+~
+~
+0 0 3992
+S
+#4000
+Slave Cell~
+  All along the walls of this room are manacles of all shapes and
+sizes. The rusted chains are pegged into the wall.  The floor are
+bloodstained from the previous occupants of this cell.  Rats scurry
+from you at your approach.  The smell of death is very strong in
+here. 
+~
+52 8 0
+D2
+~
+gate door south s~
+5 3917 3994
+S
+#4001
+Prison~
+  The man, driven insane from torture starts yelling at you!
+ "You'll never get me to talk!  I'll kill my self first!!  Johan?
+ Is that you? No!!  It's a trick!!!!  I'll never talk.....  NEVER!!!
+ " With this he grabs at the bars on the cage.  One of the metal
+ bands breaks and he uses this new 'weapon' to take his own life.
+ Meanwhile, the 3 manticores have been making a great deal of noise
+ in their attempt to get at you....  Suddenly, the chain pressed pass
+ it's limits, snap!!  The manticores rush forward to attack you! 
+~
+52 13 -1 40 4035 1 0
+S
+#4002
+Slave Cell~
+  A thin layer of damp straw cover the floor.  Several piles of chains
+lie in piles on the floor.  The strong smell of orc fills this area. 
+~
+52 8 0
+D1
+~
+gate door east e~
+5 3917 3994
+S
+#4003
+Cave of the Carrion Crawlers~
+  You have entered into a cave full of the remains of many
+creatures. Bones are scattered everywhere and the stench is almost
+unbearable. You see an exit to the west and to the south. 
+~
+52 9 0
+D2
+~
+~
+0 0 3995
+D3
+~
+~
+0 0 4004
+S
+#4004
+Large Cavern~
+  You are in a large cavern.  Your light shine on a great multicolored
+pillar in the middle of the cavern.  The pillar glows with a strange
+white light and you sense a great power emanating from it.  Between two
+large bolders, you see a small cave to the east.  The Cavern leads
+into a tunnel to the north and to the south. 
+~
+52 9 0
+D0
+~
+~
+0 0 4012
+D1
+~
+~
+0 0 4003
+D2
+~
+~
+0 0 3996
+E
+pillar monolith stone~
+Written on the Pillar is the following:
+
+"Death Comes on Blue Wings...
+Beware of the evil and the might of winged ones..
+for theirs is true power...
+"Death to all those who dares
+defile the Cavern of the Dragon...
+
+~
+S
+#4005
+Wine Cellar~
+  Several large barrels are stored here.  In one corner, you see about
+30 kegs stacked on there sides.  The temperature in this chamber is
+extremely cool. 
+~
+52 9 0
+D2
+~
+door south s~
+5 3917 4025
+S
+#4006
+Natural Hallway~
+  As you are walking down this hallway, you notice that it starts
+taking on a more natural appearance: the walls appears less smooth, the
+ceiling is uneven, the floor isn't as smooth.  Small piles of rubble
+are pushed to the sides revealing a path that leads to the north.
+The hallway also leads back to the west. 
+~
+52 9 0
+D0
+~
+~
+0 0 4024
+D3
+~
+~
+0 0 4007
+S
+#4007
+Rubble Filled Hallway~
+  The hallway here is starting to get cluttered with rubble.
+You also notice that the floors and walls are not as finished as the
+other hallway.  To the south, you see an alcove leading into a small
+room. The hallway leads on to the east and west. 
+~
+52 0 0
+D1
+~
+~
+0 0 4006
+D2
+~
+~
+0 0 3998
+D3
+~
+~
+0 0 4008
+S
+#4008
+Dark Hallway~
+  The hallway here is dark.  Your footfalls echo off into the
+distance. To the south, you see a small alcove with a large door.
+The hallway leads into a large room to the west.  The hallway leads
+on into the dark to the east. 
+~
+52 0 0
+D1
+~
+~
+0 0 4007
+D2
+~
+~
+0 0 3999
+D3
+~
+~
+0 0 4009
+S
+#4009
+Southern End of the Marshalling Area~
+  Several crates are pushed into the corner.  The floors are have been
+worn smooth by the passing of many men over a long period of time.
+A small hallway leads off into the dark to the east.  To the south,
+you see a door in the distance.  The room continues on to the north. 
+~
+52 9 0
+D0
+~
+~
+0 0 4015
+D1
+~
+~
+0 0 4008
+D2
+~
+~
+0 0 3983
+S
+#4010
+Cave In~
+  You have reached the end of the tunnel.  To the east, your path is
+totally blocked by rubble.  It appears that the cave has collapsed
+due to some erosion from an underground stream.  To the north, you
+see a large cave opening.  A strange light seems to be coming from
+the cave. The tunnel leads back to the west. 
+~
+52 9 0
+D0
+~
+~
+0 0 4019
+D3
+~
+~
+0 0 4011
+S
+#4011
+Large Tunnel~
+  The tunnel opens into a larger tunnel.  You see a small dark pit
+in the center of the room.  A small crack to the south can give you
+access to what looks like a cave of some type.  The tunnel leads on
+to the west and onwards to the east. 
+~
+52 9 0
+D1
+~
+~
+0 0 4010
+D2
+~
+~
+0 0 4003
+D3
+~
+~
+0 0 4012
+D5
+~
+~
+0 0 4047
+S
+#4012
+Large Grotto~
+  The tunnel soars above your heads.  You can hear the faint sound
+of water running and after some searching, you find a small stream
+running off to one side.  The area around this stream has widened by
+natural erosion to form a small pathway to the east.  The tunnel also
+continues on to the south. 
+~
+52 9 0
+D1
+~
+~
+0 0 4011
+D2
+~
+~
+0 0 4004
+S
+#4013
+Stairwell to Upper Level~
+  This stairwell leads up to the upper level.  It is rusted and seems
+to not have seen much use recently.  Rats run away from you at your
+approach. 
+~
+52 0 0
+D0
+~
+~
+0 0 4020
+D4
+~
+~
+0 0 3943
+S
+#4014
+Chamber of the Keeper~
+  This is the room of the Foreman of the Hill Giant Construction
+crews. He appears to be in charge of the building of the dungeons
+located under the compound.  A desk stand over to one side, stacks of
+papers piled high upon it.  A bunk sits in one corner and there are
+many skins covering the floor against the inherent dampness associated
+with caves. 
+~
+52 8 0
+D3
+~
+~
+0 0 4015
+S
+#4015
+Marshalling Area~
+  This room is lit by several smoky torches.  Several benches and
+tables are pushed up against the walls.  The floor is worn smooth by
+what looks like the passing of many booted feet over a long period
+of time. A small hallway leads to the north.  To the east, you see
+a large wooden door.  The room continues on to the south. 
+~
+52 8 0
+D0
+~
+~
+0 0 4026
+D1
+~
+~
+0 0 4014
+D2
+~
+~
+0 0 4009
+D3
+~
+~
+0 0 4016
+E
+door~
+A sign on the door reads 'Foreman'
+~
+S
+#4016
+Stairwell to Upper Level~
+  A large marble stairwell leads up to the first level.  A smell of
+meat cooking fill the air, causing your stomach to rumble in hunger. 
+~
+52 13 0
+D0
+~
+secret north n~
+1 3916 4022
+D1
+~
+~
+0 0 4015
+D4
+~
+~
+0 0 3946
+S
+#4017
+Prison~
+  `Four huge metal cages swing from chains making a loud squeaking
+sound.  The bars on these cages appear to be very brittle.  In on cage,
+a skeleton of a dwarf is hanging between the bars.  A man wearing
+rags stands staring at you from another cage.  On the wall to the
+east, 3 manticores sit bound to the wall by huge chains and collars.
+Upon seeing you, they charge you, tugging on their chain!! 
+~
+52 13 -1 60 4001 1 0
+S
+#4018
+Treasure Room~
+  This room is empty of everything except several large chests. 
+~
+52 9 0
+D1
+~
+secret east door e~
+5 3917 4035
+S
+#4019
+Cavern of the Carrion Crawlers~
+  Over the years, litter and debris has built up in here from the
+prey of the crawlers.  All sorts of bones, human and otherwise, are
+heaped and piled here and there.  A large sinkhole in the middle of
+the cave has acquired some water from somewhere and you see a strange
+glow coming from the bottom of the hole. 
+~
+52 12 0
+D2
+~
+~
+0 0 4010
+D5
+~
+~
+0 0 4038
+S
+#4020
+Treasure Room~
+  Several large chests lie broken open at your feet.  A skeleton
+clutching a dagger lies off to one side.  It appears that someone
+has beaten you to the treasure. 
+~
+52 9 0
+D2
+~
+~
+0 0 4013
+D3
+~
+secret west w~
+5 3918 4021
+S
+#4021
+Chief's Treasure Room~
+  This room is small and dark.  A small painting adorns the eastern
+wall A stench fills the air.  No sound is coming from this room. 
+~
+52 9 0
+D1
+~
+door east e~
+5 3918 4020
+S
+#4022
+Secret Room~
+  This room appears to be empty.  A strong odor almost overpowers
+you. 
+~
+52 13 0
+D2
+~
+secret south s~
+1 3916 4016
+D3
+~
+~
+0 0 4023
+S
+#4023
+Empty Chamber~
+  This room is also empty.  A pile of rotting meat sits in one corner,
+smelling very bad.  To the south, you think you see many torches and
+you hear a load squeaking sound. 
+~
+52 13 0
+D1
+~
+~
+0 0 4022
+D2
+~
+~
+0 0 4017
+S
+#4024
+Rubble Strewn Hallway~
+  The hallway eventually gives way to a natural tunnel.  To the north,
+you hear the sounds of running water.  To the west, you see a torch
+lit area filled with crates and various tools.  The tunnel leads on
+to the south. 
+~
+52 9 0
+D0
+~
+~
+0 0 4029
+D2
+~
+~
+0 0 4006
+D3
+~
+~
+0 0 4025
+S
+#4025
+Storage Room~
+  The chamber is filled with scattered tools for digging and stone
+masonry.  There are shovels, pickaxes, hammers, drills, chisels,
+baskets, and so forth, many sized for giant, others for smaller
+creatures.  A door lies to the north is locked with a huge padlock. 
+~
+52 9 0
+D0
+~
+door n north~
+5 3917 4005
+D1
+~
+~
+0 0 4024
+S
+#4026
+Marble Hallway~
+  This hallway is made of a smooth, polished stone.  A slight rosy
+hue can be detected in you light.  Great care must have been taken to
+craft the hallway.  The hallway continues on to the west and south. 
+~
+52 0 0
+D2
+~
+~
+0 0 4015
+D3
+~
+~
+0 0 4027
+S
+#4027
+Rubble Filled Marble Hallway~
+  You are in a hallway which has not been cleared out fully.  Piles of
+rock are pushed up against both sides of the hallway clearing a rough
+path to the north.  What little of the floor you see is remarkably
+smooth and finished.  Strange that there would be debris scattered
+on it.  A small opening to the west gives you access to what looks
+like a natural cavern.  The hallway continues on to the east and the
+path through the debris leads off to the north. 
+~
+52 9 0
+D0
+~
+~
+0 0 4030
+D1
+~
+~
+0 0 4026
+D3
+~
+~
+0 0 4028
+S
+#4028
+Giant Quarters~
+  This appears to be some type of natural cave that has been converted
+into some type of barracks for the workers.  There are several giants
+sized cots set up and many skins are thrown on the floor.  A small
+stream is found at the back of this room. 
+~
+52 9 0
+D1
+~
+~
+0 0 4027
+E
+stream~
+This appears to be the source of fresh water as well as the restroom for the
+workers who live in this room.
+~
+S
+#4029
+Room with an Underground Pool~
+  This room has been largely cleared of debris revealing a small
+pool of water.  To the north, you see a faint shimmer of light.
+You can probably wade out there to get a better look. 
+~
+52 13 0
+D0
+~
+~
+0 0 4032
+D2
+~
+~
+0 0 4024
+S
+#4030
+Strange Finished Chamber~
+  A large chamber lies before you.  The walls are smooth and reflect
+a remarkably high quality of stonework.  Strange mosaics are set
+into the walls.  To the west, you see another chamber very similar
+to this one.  An large opening leads to the south. 
+~
+52 9 0
+D2
+~
+~
+0 0 4027
+D3
+~
+~
+0 0 4031
+S
+#4031
+Chamber in Process of Being Cleared~
+  This chamber is still in the process of being cleared.  Several tools
+are strewn here and there.  Large piles of rubble are still found in
+here and the walls are still in the process of being roughed out.
+It looks like great care is being taken in the excavation process
+for some reason. 
+~
+52 9 0
+D1
+~
+~
+0 0 4030
+S
+#4032
+Deep End of the Pond~
+  Heya 
+~
+52 8 -1 10 4033 1 5
+D1
+~
+~
+0 0 4033
+D2
+~
+~
+0 0 4029
+S
+#4033
+Rapids!!!!!~
+  You are sucked downstream by the rapid current of the river.
+You lose all sense of direction and distance to the Hill Giant
+Encampment. 
+~
+52 12 -1 20 4034 1 5
+S
+#4034
+Pool at the End of the Rapids~
+  After tumbling for what seems like hours, you come to rest in a
+secluded little pond.  A river lies to the south.  To the north, you
+see Mirkwood. 
+~
+52 0 0
+D0
+~
+~
+0 0 15100
+D2
+~
+~
+0 0 13669
+S
+#4035
+Prison~
+  Four large cages hang suspended in the air by chains.  A skeleton
+of a dwarf hang out of one of the cages.  A man wearing rags lies
+in the bottom of one of the cage, his throat cut by a jagged piece
+of metal clutched in his right hand.  A rotten smell assaults your
+senses to the north. 
+~
+52 8 0
+D0
+~
+~
+0 0 4036
+D3
+~
+secret door west w~
+5 3917 4018
+S
+#4036
+Empty Chamber~
+  This room is also empty.  A pile of rotting meat silts in one corner,
+smelling very bad.  To the south, you think you see many torches and
+you hear a load squeaking sound. 
+~
+52 13 0
+D1
+~
+~
+0 0 4022
+D2
+~
+~
+0 0 4035
+S
+#4037
+Mid - Air~
+  You float in some strange plane for what seems like a long
+time. Looking ahead of you, you see a light that is getting brighter
+and brighter with each passing minute. 
+~
+52 12 -1 20 4049 1 0
+S
+#4038
+Pool of Water~
+  You enter the pool of water.  As your feet touch the edge of the
+water, the faint glow intensifies and suddenly everyone in the party
+is surrounded by a bright white light. 
+~
+52 12 -1 20 4037 1 0
+S
+#4039
+Cave Tunnel~
+  As you are walking down this tunnel, you hear a strange 'click'
+followed by a rumbling.  Looking behind you, you see that the tunnel
+has started caving in!  Running forward as fast as you can, you make
+you way towards the other end of the tunnel. 
+~
+52 12 -1 20 3979 1 0
+S
+#4040
+Pool of Water~
+  You wade into the icy water.  Almost instantly, your legs go
+numb. After several minutes of wading, you realize that it was awful
+silly for you to be out in the water freezing your rearend off.
+You can return to the bank by going west. 
+~
+52 12 0
+D3
+~
+~
+0 0 3972
+S
+#4041
+Passing the Rubble Revealed Opening~
+  As you walk past the opening, the large pile of rubble glows blue
+again.  Silently, the pile swings back were it had been originally,
+blocking you way back to the east. 
+~
+52 13 -1 10 3988 1 0
+S
+#4042
+Row of Cells~
+  You continue walking down the row of cells.  Another large cage lies
+to the north and it looks quite empty.  It could have something to
+do with the lack of a door.  You guess that something with incredible
+strength must have burst the door from the inside out from the twisted
+remains of the cell. 
+~
+52 8 0
+D0
+~
+~
+0 0 4045
+D1
+~
+~
+0 0 4044
+D3
+~
+~
+0 0 3997
+S
+#4043
+Cage~
+  You are in a filthy cage.  Bloodstains are everywhere.  A thin layer
+of mildewed straw lines the floor of this cell.  You see the places
+where people have tried to saw through the cage using whatever they
+can get ahold of. 
+~
+52 0 0
+D2
+~
+cage cell door south s~
+5 3917 3997
+S
+#4044
+End of Row~
+  You are at the end of the cells.  To the north, you see a cell which
+is a lot different from the other cages.  This cell is a wooden box
+with a metal bound door.  Strange symbols are written on the door
+and the box has a slight glow to it.  You sense very powerful magic
+coming from the box.  The row continues on back to the west. 
+~
+52 8 0
+D0
+~
+~
+0 0 4046
+D3
+~
+~
+0 0 4042
+S
+#4045
+Broken Cell~
+  The bars of this cell are twisted into weird shapes.  It must have
+taken someone or something with an incredible strength to destroy
+the cage. 
+~
+52 8 0
+D2
+~
+~
+0 0 4042
+S
+#4046
+Blinding Flash of Light!~
+  As you open the door to this cell, the symbols written on the door
+glow brightly quickly spreads up your arms and you start to feel
+like you are losing your grasp on your life energy.  After a few
+seconds, you feel absolutely nothing...  You are dead from a Glyph
+of Warding..... 
+~
+52 12 0
+D2
+~
+~
+0 0 4044
+S
+#4047
+The Pit...~
+  As you dangle down here, you hear a rumbling sound.  Looking about
+you, you see rubble starting to fall down on you.  A bolder strikes you
+and you black out.  The next feeling you have is one of floating..... 
+~
+52 12 0
+D4
+~
+~
+0 0 4011
+S
+#MOBILES
+#3900
+orc~
+an orc~
+An orc stands here.
+~
+The orc is small and pitiful looking.  He is dressed in filthy
+clothes, and looks rather repulsive.
+~
+36 32768 -300 A 0
+5 16 16 20 1d1+3
+-1 1000 500 22
+8 8 1
+#3901
+gnoll~
+a gnoll~
+A gnoll stands here, he looks mean.
+~
+He is dressed in yellow rags, and has a dog-like face.  He is not very
+much fun to stare at like this.  People are looking at you.
+~
+165 0 -200 A 0
+4 16 17 13 1d1+3
+-1 800 400 38
+8 8 1
+P
+generic_warrior
+#3902
+bugbear~
+a bugbear~
+A bugbear stands here.
+~
+He is furry, and nasty.  He looks like a mean walking carpet. You probably
+don't want to piss him off.
+~
+36 32768 -300 A 0
+5 16 16 20 1d1+3
+-1 1000 500 45
+8 8 1
+#3903
+dragon blue~
+a blue dragon~
+A very young blue dragon.
+~
+She looks lost and confused.
+~
+0 32768 0 A 0
+6 15 16 29 1d1+4
+-1 6000 1000 24
+8 8 2
+P
+BreathWeapon
+#3904
+displacer beast~
+a displacer beast~
+A displacer beast stands um... somewhere.
+~
+The displacer beast is a large cat-like creature with two large tentacles.
+It magically shifts its image, so it is hard to fight.
+~
+32 8192 -100 A 0
+3 17 18 8 1d1+2
+-1 0 300 13
+8 8 1
+#3905
+weretiger~
+a weretiger~
+A weretiger snarls at you.
+~
+A very large tiger/man combination... 
+~
+96 32772 -500 A 0
+5 16 16 20 1d1+3
+-1 0 500 5
+8 8 1
+#3906
+ogre magi~
+an ogre magi~
+An ogre magi stands here, feasting on human flesh.
+~
+He is large, and vaguely oriental.
+~
+37 0 -500 A 0
+6 15 16 29 1d1+4
+-1 1200 1000 19
+8 8 1
+P
+generic_mage
+#3907
+kobold~
+the kobold~
+A ugly kobold.
+~
+It looks ugly.
+~
+100 32768 -100 A 0
+4 16 17 13 1d1+3
+-1 800 400 45
+8 8 1
+#3908
+orc~
+the orc~
+A large orc, really mean.
+~
+He looks dreadful.
+~
+100 32768 -500 A 0
+6 15 16 29 1d1+4
+-1 1200 1000 22
+8 8 1
+#3909
+warg vicious~
+the vicious warg~
+A vicious warg is here, snarling angrily at you.
+~
+It is an exceptionally large wolf with thick, black fur.  Saliva is dripping
+quickly from its long, white fangs.  It looks quite dangerous and very angry.
+~
+96 0 -350 A 0
+15 8 8 180 2d2+9
+-1 0 30000 13
+8 8 1
+#3910
+Elite Hill Giant~
+the elite hill giant~
+There is a very large hill giant standing here.
+~
+A 14 foot tall humanoid stands before you.  He has reddish brown skin, black
+hair and red rimmed eyes.  He is wearing the hides of some large creature.  He
+strangely appears a bit more alert than your average hill giant.
+~
+96 0 -380 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 20
+8 8 1
+#3911
+Hill Giant Chieftain~
+the hill giant chieftain~
+The chieftain of the hill giants is standing here.
+~
+The largest and meanest looking hill giant you have ever seen stands before
+you. He has the scars from many bodies across his body.  He is wearing some
+hides of a very large dragon. He returns you look with a look of pure and utter
+hatred.
+~
+34 0 -500 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 20
+8 8 1
+#3912
+Hill Giant Chieftess~
+the hill giant chieftess~
+The chieftess of the hill giants is standing here.
+~
+The largest female you have ever seen stands before you.  She has a moose
+skin wrapped around her shoulders.  You smell the scent of "Eau de Giant"
+originating from her.
+~
+34 0 -500 A 0
+10 12 12 80 2d2+6
+-1 2000 5000 20
+8 8 2
+#3913
+Cloud Giant Ambassador~
+the cloud giant ambassador~
+The ambassador of the cloud giants is standing here.
+~
+A strange looking giant stands before you.  He has a light blue skin, silver
+hair, and is about 18 feet tall.  He is wearing a badge of the cloud giant
+clan from the east.  He looks at you with an interested look in his eyes.
+~
+64 0 0 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 20
+8 8 4 0 4 0
+#3914
+Stone Giant Visitor~
+the stone giant~
+A large stone giant is standing here.
+~
+A 02 foot tall gray skinned, silver eyed giant with blue-gray hair stands
+before you.  He has a stony appearance to his skin.  His rock colored garments
+make him tough to pick out from the shadows of the light.
+~
+64 0 0 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 20
+8 8 4 16 0 0
+#3915
+Cave Bear~
+the cave bear~
+A large cave bear is standing here.
+~
+A incredibly large bear stands on his hind legs before you.  He has got to be a
+full 12 foot tall! The bear has a dark brown fur coloring and its growl is very
+loud and powerful sounding.
+~
+34 0 0 A 0
+9 12 13 65 1d1+6
+-1 0 4000 13
+8 8 1
+#3916
+Insane Dwarf~
+the dwarf~
+A dwarf with a crazed look in his eyes paces around the room frantically.
+~
+He appears to have been a great warrior at one time, now driven insane through
+some inhuman torture.  Scars cover his body and he has a strange, confused look
+in his eyes.  He is frothing from the mouth and muttering something to himself.
+~
+101 32768 -380 A 0
+10 12 12 80 2d2+6
+-1 2000 5000 2
+8 8 1
+P
+generic_warrior
+#3917
+Hill Giant Keeper~
+the keeper of the hill giants~
+A large, hunchbacked hill giant is standing here.
+~
+This hill giant has a large hump over one shoulder.  He is missing one eye and
+walks with a limp.  His scars show him to be a warrior of great age and his arms
+show that he still has great strength.
+~
+34 0 -1000 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 20
+8 8 1
+#3918
+Undead Priestess~
+the undead priestess~
+A priestess is standing here, it's flesh falling off its bones.
+~
+A humanoid that once appears to have been a cleric is standing here.  Its flesh
+is rotted away in many places.  Empty eye sockets turn stare at you, a strange
+internal light glowing inside them.
+~
+35 0 -1000 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 25
+8 8 2
+P
+generic_cleric
+#3919
+Undead Hill Giant~
+the undead hill giant~
+A skeletal hill giant stands before you.
+~
+The body of what once might have been a giant has been animated into what you
+now see.  The flesh of the creature is rotted and missing in many places.  It
+turns in your direction and points at you!
+~
+96 0 -750 A 1
+17 6 7 232 2d2+11
+-1 3400 40000 25
+8 8 2
+P
+ghoul
+#3920
+troglodyte~
+a troglodyte~
+A small troglodyte stands here.
+~
+She smells repulsive.
+~
+68 32768 0 A 0
+4 16 17 13 1d1+3
+-1 800 400 37
+8 8 2
+#3921
+ogre~
+an ogre~
+An ogre stands here, grinning at you.
+~
+He is rather large, and nasty looking.  You are well aware of his huge
+muscles.  Pissing him off is not a good idea.
+~
+96 0 -400 A 0
+8 13 14 52 1d1+5
+-1 1600 3000 19
+8 8 1
+#3922
+carrion crawler~
+A carrion crawler~
+A carrion crawler searches for food here.
+~
+It is a grotesque beast, with numerous legs, and strange tentacles.
+~
+96 0 0 A 0
+3 17 18 8 1d1+2
+-1 0 300 9
+8 8 1
+P
+CarrionCrawler
+#3923
+manticore~
+a manticore~
+A manticore stands here, tail thrashing.
+~
+It is like a lion, but with a spiked tail.
+~
+96 0 -500 A 0
+5 16 16 20 1d1+3
+-1 0 500 13
+8 8 2
+#3924
+orc~
+the orc~
+The orc walks around, looking for someone to kill.
+~
+You notice an evil look in his eyes.
+~
+100 0 -400 A 0
+4 16 17 13 1d1+3
+-1 800 400 22
+8 8 1
+#3925
+bugbear~
+the bugbear~
+A hairy bugbear stands here.
+~
+It looks like a walking carpet.
+~
+96 0 -100 A 0
+4 16 17 13 1d1+3
+-1 800 400 45
+8 8 1
+#3926
+Blue Dragon Old~
+an old blue dragon~
+An incredibly huge blue dragon sits here.
+~
+You see a very large blue dragon before you. It appears to be quite old.
+~
+4194306 0 -1000 A 0
+10 12 12 80 2d2+6
+-1 10000 5000 24
+5 5 1
+P
+BreathWeapon
+#3927
+gnoll~
+a gnoll~
+A gnoll stands here, he looks mean.
+~
+He is dressed in yellow rags, and has a dog-like face.  He is not very much
+fun to stare at like this.  People are looking at you.
+~
+96 0 -450 A 0
+4 16 17 13 1d1+3
+-1 800 400 38
+8 8 1
+#OBJECTS
+#3900
+bag holding~
+a Bag of Holding~
+a Large bag lies here at your feet.
+~
+~
+15 66 1 16777216
+100 0 0 0
+1 5000 200
+#3901
+pipeweed bread~
+a pipeweed bread~
+A loaf of pipeweed bread arouses your hunger.
+~
+~
+19 0 1 0
+24 0 0 0
+1 13 2
+#3902
+boots worn~
+a pair of old boots~
+a pair of old boots is here, they look very comfortable
+~
+~
+9 64 65 0
+12 12 0 0
+2 3500 900
+A
+14 15
+#3903
+sword long~
+a long sword~
+A long sword has been left here.
+~
+~
+5 0 8193 0
+0 1 8 3
+6 250 35
+#3904
+bag~
+a bag~
+A small bag.
+~
+~
+15 0 16385 0
+50 0 0 0
+2 2 1
+#3905
+breast plate~
+a breast plate~
+A breast plate is lying on the ground.
+~
+~
+9 0 9 73
+7 7 0 0
+32 2000 250
+#3906
+potion healing golden~
+a golden potion~
+A small golden potion rests here.
+~
+~
+10 64 16385 0
+12 15 -1 -1
+1 5500 950
+#3907
+steel helm~
+a steel helm~
+A steel helm is lying here on the ground.
+~
+~
+9 0 17 73
+7 7 0 0
+8 500 70
+#3908
+plate leggings~
+a pair of plate leggings~
+A pair of plate leggings is lying here on the ground.
+~
+~
+9 0 33 73
+7 7 0 0
+8 500 70
+#3909
+sleeves plate~
+a pair of plate sleeves~
+a pair of plate sleeves is lying here.
+~
+~
+9 0 257 73
+7 7 0 0
+8 500 70
+#3910
+two two-handed sword~
+a two-handed sword~
+A two-handed sword lies here
+~
+~
+5 0 8193 0
+0 3 5 3
+30 850 150
+#3911
+padded leather boots~
+a pair of padded leather boots~
+A pair of padded leather boots lies here.
+~
+~
+9 0 65 0
+12 12 0 0
+2 10 2
+#3912
+treasure~
+a huge treasure~
+your eyes fall upon a large mound of coins
+~
+~
+20 0 1 0
+30000 0 0 0
+1 30000 0
+#3913
+shield large~
+a large round shield~
+A large round shield has been left here.
+~
+~
+9 0 513 73
+15 15 0 0
+10 100 8
+#3914
+silver key~
+The silver key~
+The silver key lies here shining brightly.
+~
+~
+18 1 1 0
+15 0 0 0
+4 0 -1
+#3915
+chest silver~
+a silver chest~
+A silver chest stands in the middle of the room.
+~
+~
+15 0 0 0
+100 15 3914 0
+18 100 3000
+#3916
+Giant Bronze Key~
+A giant bronze key~
+A very large bronze key lies on the ground here.
+~
+~
+18 0 1 0
+0 0 0 0
+10 0 -1
+#3917
+Giant Key Chain~
+A ring of giant keys~
+A large ring of giant key lies on the ground here.
+~
+~
+18 0 1 0
+0 0 0 0
+20 0 -1
+#3918
+Bone Key~
+A large bone shaped into a strange key~
+A bone shaped into a key lies on the ground.
+~
+~
+18 0 1 0
+0 0 0 0
+2 0 -1
+#3919
+Giant Club~
+The Giant Club~
+A giant's club lies here.
+~
+~
+5 0 8193 0
+0 2 6 7
+30 800 200
+#3920
+Giant Two Handed Sword~
+A giant two handed sword~
+A very large two handed sword lies here.
+~
+~
+5 3 8193 99
+0 5 6 3
+30 24000 24000
+A
+40 2
+#3921
+Giant Hide Armor~
+A giant's hide armor~
+A large hide from some type of large creature is lying in a pile here.
+~
+~
+9 0 9 65
+6 6 0 0
+25 500 250
+#3922
+Blue Dragon Scale shirt~
+A Shirt of Blue Dragon Scale Armor~
+A shirt made of blue dragon scales lies here.
+~
+~
+9 33554432 9 65
+10 10 0 0
+10 32000 32000
+A
+40 2
+A
+17 -30
+A
+1 4
+#3923
+Ring of Protection~
+A ring of protection~
+A small gold ring lies here.
+~
+~
+11 65 3 14
+0 0 0 0
+1 20000 5000
+A
+17 -40
+A
+25 -4
+#3924
+Cloak of Protection~
+A Cloak of Protection~
+A grey cloak lies in a pile on the ground here.
+~
+~
+11 65 9 14
+0 0 0 0
+1 20000 5000
+A
+17 -60
+A
+25 -2
+#3925
+Dwarven Hammer~
+A Dwarven Hammer~
+A large hammer sits on the floor here.
+~
+~
+5 0 8193 477
+0 3 5 6
+10 5000 5000
+A
+40 2
+A
+25 2
+#3926
+runed dagger~
+a runed dagger~
+A runed dagger, almost hidden from sight, lies here.
+~
+~
+5 1 24577 2147483648
+0 3 8 11
+5 15000 10000
+A
+40 3
+#ZONE
+#82
+Hill Giant Compound~
+4049 25 2
+D 0 3940 1 2
+D 0 3937 3 2
+M 0 3910 32 3901   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+D 0 3901 0 2   ; Main Entry to the Hill Giant Compound
+M 0 3910 32 3903   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3913 1 3904   ; The Cloud Giant Ambassador
+E 1 3905 66 5		; a breast plate
+E 1 3907 128 6		; a steel helm
+E 1 3902 2 8		; a pair of old boots
+E 1 3910 63 16		; a two-handed sword
+E 1 3904 65 17		; a bag
+P 1 3906 62 3904		; a golden potion
+P 1 3906 62 3904		; a golden potion
+M 0 3927 45 3904   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3904   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+D 0 3904 0 2   ; Main Guest Chamber
+M 0 3910 32 3905   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 3905   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 3905   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 3905   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 3905   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 3905   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+D 0 3906 3 2   ; Hallway
+M 0 3910 32 3907   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3919 43 16		; The Giant Club
+D 0 3907 1 2   ; Sub-Chief's Chamber
+D 0 3908 2 2   ; Long Hall
+D 0 3908 3 2   ; Long Hall
+O 0 3910 63 3909		; a two-handed sword
+O 0 3910 63 3909		; a two-handed sword
+D 0 3909 1 2   ; Weapons Storage
+D 0 3912 0 2   ; Hallway
+D 0 3913 2 2   ; Hallway Intersection
+D 0 3914 0 2   ; End of the Hallway
+D 0 3916 0 2   ; Hallway
+M 0 3910 32 3917   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3914 2 3918   ; The Stone Giant
+E 1 3905 66 5		; a breast plate
+E 1 3907 128 6		; a steel helm
+E 1 3910 63 16		; a two-handed sword
+M 0 3914 2 3918   ; The Stone Giant
+E 1 3905 66 5		; a breast plate
+E 1 3907 128 6		; a steel helm
+E 1 3910 63 16		; a two-handed sword
+M 0 3927 45 3918   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3918   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+D 0 3918 2 2   ; Common Room
+M 0 3927 45 3919   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3919   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+D 0 3919 2 2   ; Common Room
+M 0 3915 4 3920   ; The Cave Bear
+M 0 3915 4 3920   ; The Cave Bear
+M 0 3912 1 3920   ; The Hill Giant Chieftess
+E 1 3921 999 5		; A giant's hide armor
+G 1 3916 1 		; A giant bronze key
+G 1 3900 0 		; a Bag of Holding
+D 0 3920 0 2   ; Chamber of the Chief's Wife
+M 0 3910 32 3922   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+G 1 3917 1 		; A ring of giant keys
+M 0 3927 45 3922   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+D 0 3923 2 2   ; Hall of the Chief
+D 0 3924 3 2   ; Hallway
+M 0 3927 45 3925   ; a hill giant
+M 0 3927 45 3925   ; a hill giant
+M 0 3927 45 3925   ; a hill giant
+M 0 3927 45 3925   ; a hill giant
+D 0 3925 1 2   ; Maid's Quarters
+M 0 3910 32 3927   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+G 1 3917 1 		; A ring of giant keys
+M 0 3910 32 3927   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+D 0 3929 0 2   ; Alcove
+D 0 3932 3 2   ; End of Hallway
+M 0 3911 2 3933   ; the Hill Giant Chieftain
+E 1 3922 0 5		; A Shirt of Blue Dragon Scale Armor
+E 1 3907 0 6		; a steel helm
+E 1 3911 0 8		; a pair of padded leather boots
+E 1 3913 0 11		; a large round shield
+E 1 3920 0 16		; A giant two handed sword
+G 1 3914 1 		; The silver key
+G 1 3918 1 		; A large bone shaped into a strange key
+M 0 3927 45 3933   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3933   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3910 32 3933   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 3933   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 3933   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 3933   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 3933   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 3933   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+D 0 3933 1 2   ; Great Hall
+D 0 3933 3 2   ; Great Hall
+D 0 3934 1 2   ; Torch Lined Hallway
+M 0 3911 2 3937   ; the Hill Giant Chieftain
+E 1 3922 3 5		; A Shirt of Blue Dragon Scale Armor
+E 1 3907 128 6		; a steel helm
+E 1 3920 2 16		; A giant two handed sword
+D 0 3937 2 2   ; Chief's Chamber
+D 0 3937 3 1   ; Chief's Chamber
+D 0 3938 3 2   ; Weapons Closet
+D 0 3939 1 2   ; Storage Room
+D 0 3940 1 1   ; End of Hallway
+D 0 3940 3 2   ; End of Hallway
+M 0 3910 32 3941   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3919 43 16		; The Giant Club
+M 0 3910 32 3941   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+D 0 3941 1 2   ; Small Dining Room
+D 0 3942 3 2   ; Study
+D 0 3943 1 2   ; Stairwell to Lower Level
+M 0 3921 10 3944   ; An ogre
+M 0 3921 10 3944   ; An ogre
+M 0 3921 10 3944   ; An ogre
+M 0 3921 10 3944   ; An ogre
+M 0 3921 10 3944   ; An ogre
+M 0 3921 10 3944   ; An ogre
+M 0 3921 10 3944   ; An ogre
+M 0 3921 10 3944   ; An ogre
+M 0 3921 10 3944   ; An ogre
+M 0 3921 10 3944   ; An ogre
+D 0 3945 3 1   ; Torch Lined Hallway
+D 0 3946 1 1   ; Stairwell to Lower Level
+D 0 3946 3 0   ; Stairwell to Lower Level
+D 0 3947 1 0   ; Kitchen
+M 0 3909 12 3949   ; the vicious warg
+M 0 3909 12 3949   ; the vicious warg
+M 0 3909 12 3949   ; the vicious warg
+M 0 3909 12 3949   ; the vicious warg
+M 0 3909 12 3949   ; the vicious warg
+M 0 3909 12 3949   ; the vicious warg
+M 0 3909 12 3949   ; the vicious warg
+M 0 3909 12 3949   ; the vicious warg
+M 0 3909 12 3949   ; the vicious warg
+M 0 3909 12 3949   ; the vicious warg
+M 0 3927 45 3953   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3953   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3953   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3953   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3953   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3953   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3953   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3953   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3953   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3953   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3953   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3953   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+M 0 3924 30 3956   ; the orc
+D 0 3956 3 2   ; Orc Slave Quarters
+M 0 3927 45 3957   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+D 0 3957 1 2   ; Servant's Quarters
+M 0 3910 32 3958   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 3958   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 3958   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 3958   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 3958   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3927 45 3959   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3910 63 16		; a two-handed sword
+M 0 3927 45 3959   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3959   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3959   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3910 63 16		; a two-handed sword
+M 0 3927 45 3959   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3910 32 3959   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 3959   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+D 0 3959 2 2   ; Dormitory
+M 0 3910 32 3960   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3910 63 16		; a two-handed sword
+M 0 3920 15 3961   ; A troglodyte
+M 0 3920 15 3961   ; A troglodyte
+M 0 3920 15 3963   ; A troglodyte
+M 0 3920 15 3963   ; A troglodyte
+M 0 3920 15 3963   ; A troglodyte
+M 0 3920 15 3965   ; A troglodyte
+M 0 3920 15 3966   ; A troglodyte
+M 0 3920 15 3966   ; A troglodyte
+M 0 3920 15 3967   ; A troglodyte
+D 0 3968 3 1   ; Unfinished Hallway
+D 0 3969 1 1   ; Weird Abandoned Temple
+M 0 3919 2 3970   ; The Undead Hill Giant
+M 0 3919 2 3970   ; The Undead Hill Giant
+M 0 3918 1 3970   ; The Undead Priestess
+M 0 3916 1 3971   ; The Dwarf
+E 1 3925 0 16		; A Dwarven Hammer
+M 0 3920 15 3972   ; A troglodyte
+M 0 3920 15 3972   ; A troglodyte
+M 0 3920 15 3973   ; A troglodyte
+M 0 3920 15 3973   ; A troglodyte
+M 0 3920 15 3973   ; A troglodyte
+M 0 3907 33 3974   ; the kobold
+M 0 3900 22 3974   ; an orc
+M 0 3904 5 3974   ; A displacer beast
+M 0 3904 5 3974   ; A displacer beast
+M 0 3904 5 3974   ; A displacer beast
+M 0 3904 5 3974   ; A displacer beast
+M 0 3905 4 3974   ; A weretiger
+M 0 3906 1 3974   ; An ogre magi
+M 0 3902 3 3974   ; a bugbear
+M 0 3903 1 3974   ; A blue dragon
+D 0 3974 0 2   ; Slave Quarters
+M 0 3902 3 3975   ; a bugbear
+G 1 3903 110 		; a long sword
+M 0 3925 20 3975   ; the bugbear
+D 0 3975 2 0   ; Bugbears Guardpost
+M 0 3900 22 3976   ; an orc
+M 0 3907 33 3976   ; the kobold
+M 0 3907 33 3976   ; the kobold
+M 0 3907 33 3976   ; the kobold
+M 0 3907 33 3976   ; the kobold
+M 0 3907 33 3976   ; the kobold
+M 0 3907 33 3976   ; the kobold
+M 0 3907 33 3976   ; the kobold
+M 0 3907 33 3976   ; the kobold
+M 0 3907 33 3976   ; the kobold
+D 0 3976 0 2   ; Slave Quarters
+M 0 3907 33 3977   ; the kobold
+M 0 3907 33 3977   ; the kobold
+M 0 3907 33 3977   ; the kobold
+M 0 3907 33 3977   ; the kobold
+M 0 3907 33 3977   ; the kobold
+M 0 3907 33 3977   ; the kobold
+M 0 3907 33 3977   ; the kobold
+M 0 3907 33 3977   ; the kobold
+M 0 3907 33 3977   ; the kobold
+M 0 3907 33 3977   ; the kobold
+D 0 3977 0 2   ; Slave Quarters
+M 0 3920 15 3979   ; A troglodyte
+D 0 3980 3 1   ; Rough Hallway
+M 0 3927 45 3981   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3981   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+D 0 3981 1 1   ; Blocked End of the Hallway
+D 0 3981 2 2   ; Blocked End of the Hallway
+D 0 3982 0 0   ; Stone Hallway
+D 0 3983 2 2   ; Stone Hallway
+D 0 3984 2 2   ; Stone Hallway
+M 0 3926 1 3989   ; An Old Blue Dragon
+G 1 3923 0 		; A ring of protection
+M 0 3925 20 3990   ; the bugbear
+E 1 3903 110 16		; a long sword
+M 0 3925 20 3990   ; the bugbear
+E 1 3903 110 16		; a long sword
+M 0 3925 20 3990   ; the bugbear
+E 1 3903 110 16		; a long sword
+M 0 3925 20 3990   ; the bugbear
+E 1 3903 110 16		; a long sword
+M 0 3925 20 3990   ; the bugbear
+E 1 3903 110 16		; a long sword
+M 0 3925 20 3990   ; the bugbear
+E 1 3903 110 16		; a long sword
+M 0 3925 20 3990   ; the bugbear
+E 1 3903 110 16		; a long sword
+M 0 3925 20 3990   ; the bugbear
+E 1 3903 110 16		; a long sword
+M 0 3925 20 3991   ; the bugbear
+E 1 3903 110 16		; a long sword
+M 0 3925 20 3991   ; the bugbear
+E 1 3903 110 16		; a long sword
+M 0 3925 20 3991   ; the bugbear
+E 1 3903 110 16		; a long sword
+M 0 3925 20 3992   ; the bugbear
+M 0 3925 20 3992   ; the bugbear
+M 0 3925 20 3992   ; the bugbear
+M 0 3925 20 3992   ; the bugbear
+M 0 3925 20 3992   ; the bugbear
+M 0 3925 20 3992   ; the bugbear
+M 0 3900 22 3993   ; an orc
+M 0 3900 22 3993   ; an orc
+M 0 3900 22 3993   ; an orc
+M 0 3900 22 3993   ; an orc
+M 0 3900 22 3993   ; an orc
+M 0 3900 22 3993   ; an orc
+M 0 3900 22 3993   ; an orc
+M 0 3900 22 3993   ; an orc
+M 0 3900 22 3993   ; an orc
+M 0 3900 22 3993   ; an orc
+D 0 3993 3 2   ; Slave Cell
+M 0 3910 32 3994   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+D 0 3994 0 2   ; Guard Post (use direction to open door)
+D 0 3994 1 2   ; Guard Post (use direction to open door)
+D 0 3994 3 2   ; Guard Post (use direction to open door)
+M 0 3901 1 3997   ; a gnoll
+D 0 3997 0 2   ; Row of Cells
+M 0 3927 45 3998   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 3998   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3925 20 3999   ; the bugbear
+E 1 3903 110 16		; a long sword
+M 0 3907 33 4000   ; the kobold
+M 0 3907 33 4000   ; the kobold
+M 0 3907 33 4000   ; the kobold
+M 0 3907 33 4000   ; the kobold
+M 0 3907 33 4000   ; the kobold
+M 0 3907 33 4000   ; the kobold
+M 0 3907 33 4000   ; the kobold
+M 0 3907 33 4000   ; the kobold
+M 0 3907 33 4000   ; the kobold
+M 0 3907 33 4000   ; the kobold
+D 0 4000 2 2   ; Slave Cell
+M 0 3900 22 4002   ; an orc
+M 0 3900 22 4002   ; an orc
+M 0 3900 22 4002   ; an orc
+M 0 3900 22 4002   ; an orc
+M 0 3900 22 4002   ; an orc
+M 0 3908 8 4002   ; the orc
+M 0 3900 22 4002   ; an orc
+M 0 3900 22 4002   ; an orc
+M 0 3900 22 4002   ; an orc
+M 0 3900 22 4002   ; an orc
+M 0 3900 22 4002   ; an orc
+D 0 4002 1 2   ; Slave Cell
+M 0 3922 9 4003   ; A carrion crawler
+M 0 3922 9 4003   ; A carrion crawler
+M 0 3922 9 4003   ; A carrion crawler
+M 0 3922 9 4004   ; A carrion crawler
+M 0 3922 9 4004   ; A carrion crawler
+M 0 3922 9 4004   ; A carrion crawler
+M 0 3922 9 4004   ; A carrion crawler
+M 0 3922 9 4004   ; A carrion crawler
+D 0 4005 2 2   ; Wine Cellar
+M 0 3922 9 4011   ; A carrion crawler
+M 0 3915 4 4014   ; The Cave Bear
+M 0 3915 4 4014   ; The Cave Bear
+M 0 3917 1 4014   ; The Keeper of the Hill Giants
+E 1 3905 66 5		; a breast plate
+E 1 3907 128 6		; a steel helm
+E 1 3908 42 7		; a pair of plate leggings
+E 1 3909 45 10		; a pair of plate sleeves
+E 1 3910 63 16		; a two-handed sword
+M 0 3910 32 4015   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+G 1 3917 1 		; A ring of giant keys
+M 0 3910 32 4015   ; the Elite Hill Giant
+E 1 3921 36 5		; A giant's hide armor
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3910 63 16		; a two-handed sword
+D 0 4016 0 0   ; Stairwell to Upper Level
+O 0 3915 4 4018		; a silver chest
+P 1 3912 6 3915		; a huge treasure
+P 1 3912 6 3915		; a huge treasure
+O 0 3915 4 4018		; a silver chest
+P 1 3906 62 3915		; a golden potion
+P 1 3906 62 3915		; a golden potion
+P 1 3924 0 3915		; A Cloak of Protection
+O 0 3915 4 4018		; a silver chest
+P 1 3926 0 3915		; an opal potion
+P 1 3926 0 3915		; an opal potion
+P 1 3901 89 3915		; a pipeweed bread
+D 0 4018 1 2   ; Treasure Room
+D 0 4020 3 2   ; Treasure Room
+O 0 3912 6 4021		; a huge treasure
+O 0 3912 6 4021		; a huge treasure
+O 0 3912 6 4021		; a huge treasure
+D 0 4021 1 2   ; Chief's Treasure Room
+D 0 4022 2 0   ; Secret Room
+M 0 3927 45 4025   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3913 84 11		; a large round shield
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 4025   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+D 0 4025 0 2   ; Storage Room
+M 0 3927 45 4028   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 4028   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 4028   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3927 45 4028   ; a hill giant
+E 1 3907 128 6		; a steel helm
+E 1 3919 43 16		; The Giant Club
+M 0 3923 4 4035   ; a manticore
+M 0 3923 4 4035   ; a manticore
+M 0 3923 4 4035   ; a manticore
+D 0 4035 3 2   ; Prison
+D 0 4043 2 2   ; Cage
+S
+#SHOPS

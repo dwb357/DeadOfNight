@@ -11,7 +11,7 @@ castle. The question is do you have the courage to find out.
 D1
 ~
 Drawbridge to the Castle~
-37 8502 6497
+37 6401 6497
 D3
 ~
 ~
@@ -147,7 +147,7 @@ here and it almost blinds you to raise your eyes towards it.
 D0
 ~
 door~
-37 8498 6504
+37 6431 6504
 D4
 ~
 ~
@@ -170,7 +170,7 @@ the solid brick.
 D2
 ~
 door~
-37 8498 6503
+37 6431 6503
 E
 painting~
   The King looks like a very handsome man, young and full of spirit. His
@@ -540,7 +540,7 @@ makes you feel very intimidated.
 D0
 ~
 Iron~
-37 8500 6524
+37 6433 6524
 D2
 ~
 ~
@@ -548,7 +548,7 @@ D2
 D3
 ~
 wooden~
-1 1 6525
+1 -1 6525
 S
 #6524
 Chamber of Evil~
@@ -563,7 +563,7 @@ this land, for its goodness threatened everything he stands for.
 D2
 ~
 Iron~
-37 8500 6523
+37 6433 6523
 S
 #6525
 Ante Room~
@@ -576,7 +576,7 @@ eastern wall, it is an erie reminder of days past.
 D1
 ~
 wooden~
-1 1 6523
+1 -1 6523
 S
 #6526
 Destroyed Hallway~
@@ -702,7 +702,7 @@ D3
 D4
 ~
 hole~
-1 1 6533
+1 -1 6533
 S
 #6533
 The Balcony~
@@ -717,7 +717,7 @@ evil madman behind it all.
 D5
 ~
 hole~
-1 1 6532
+1 -1 6532
 S
 #6534
 Sloping Hallway~
@@ -856,7 +856,7 @@ D0
 D1
 ~
 cell~
-37 8499 6543
+37 6432 6543
 D2
 ~
 ~
@@ -864,7 +864,7 @@ D2
 D3
 ~
 cell~
-37 8499 6542
+37 6432 6542
 S
 #6542
 Small Cell~
@@ -877,7 +877,7 @@ of the Evil One.
 D1
 ~
 cell~
-37 8499 6541
+37 6432 6541
 S
 #6543
 Small Cell~
@@ -890,7 +890,7 @@ the Evil One.
 D3
 ~
 cell~
-37 8499 6541
+37 6432 6541
 S
 #6544
 Narrow Hallway~
@@ -902,7 +902,7 @@ eyes water and your stomach turn over.
 D1
 ~
 cell~
-37 8499 6546
+37 6432 6546
 D2
 ~
 ~
@@ -910,7 +910,7 @@ D2
 D3
 ~
 cell~
-37 8499 6545
+37 6432 6545
 S
 #6545
 Small Cell~
@@ -923,7 +923,7 @@ out of there wits.
 D1
 ~
 cell~
-37 8499 6544
+37 6432 6544
 S
 #6546
 Small Cell~
@@ -936,7 +936,7 @@ inflicted upon them.
 D3
 ~
 cell~
-37 8499 6544
+37 6432 6544
 S
 #6547
 The Furnace Room~

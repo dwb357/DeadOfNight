@@ -1,0 +1,1442 @@
+#ROOMS
+#2184
+City Entrance~
+  You are standing at the entrance of a small underground city.
+The city gates stand to your south, finely crafted from adamantine.
+You guess the workmanship to be that of drow.  Standing to the north,
+you see a large palace, which seems to be made of solid black onyx.
+The palace doors are trimmed in gold.  From the south, you hear the
+bustling sounds of a busy city.  Looking up, you see a small, mine
+like tunnel. 
+~
+34 8 0
+D0
+You see a huge palace
+~
+palace~
+37 2203 2235
+D3
+A huge gate opens to the west allowing entrance into the city.
+~
+gate~
+0 0 2185
+D4
+A small hole leads upwards, to the DracoLich's cave.
+~
+gate~
+0 -1 2020
+E
+gate~
+A large adamantine gate with giant spider shaped emblems stands here.~
+S
+#2185
+City street~
+  You walk along a highly ornate street going north-south.  A large
+gate lies to the east while a building lies to the west. 
+~
+34 9 0
+D0
+~
+~
+0 0 2207
+D1
+~
+~
+0 0 2184
+D2
+~
+~
+0 0 2186
+D3
+~
+~
+0 0 2206
+S
+#2186
+City street~
+  You walk along a highly ornate city street going north and west. 
+~
+34 9 0
+D0
+~
+~
+0 0 2185
+D3
+~
+~
+0 0 2187
+S
+#2187
+City street~
+  You walk along a highly ornate city street going east-west.  A large
+house stands to the south. 
+~
+34 9 0
+D1
+~
+~
+0 0 2186
+D2
+~
+~
+0 0 2188
+D3
+~
+~
+0 0 2190
+S
+#2188
+3rd House~
+  You stand inside the 3rd house of the city; it is fairly well
+decorated by drow standards having a few statues, murals and such.
+A door leads to the south. 
+~
+34 9 0
+D0
+~
+~
+0 0 2187
+D2
+~
+~
+1 -1 2189
+S
+#2189
+Throne Room~
+  The throne room of the 3rd house is about as decorated as the
+inner courtyard except with a blood covered altar in the center of
+the room. 
+~
+34 9 0
+D0
+~
+~
+1 -1 2188
+S
+#2190
+City street~
+  You walk along a highly ornate city street going east-west.  To the
+north is a large building. 
+~
+34 9 0
+D0
+~
+~
+0 0 2202
+D1
+~
+~
+0 0 2187
+D3
+~
+~
+0 0 2191
+S
+#2191
+City street~
+  You walk along a highly ornate city street leading north and east.
+To the south is an extremely large house. 
+~
+34 9 0
+D0
+~
+~
+0 0 2194
+D1
+~
+~
+0 0 2190
+D2
+~
+~
+0 0 2192
+S
+#2192
+2nd House~
+  You stand inside the 2nd house of the city.  The room is highly
+decorated with statues of spiders and murals everywhere. 
+~
+34 9 0
+D0
+~
+~
+0 0 2191
+D3
+~
+~
+1 -1 2193
+S
+#2193
+Throne Room~
+  The throne room of the 2nd house is just a little more decorative
+than the inner courtyard having an altar in the center of the room. 
+~
+34 9 0
+D1
+~
+~
+1 -1 2192
+S
+#2194
+Main Gate~
+  You are at the entrance to the 1st house of the city.  A large
+gate, almost as big and elegant as the one at the entrance to the
+city, stands here. 
+~
+34 9 0
+D0
+~
+~
+0 0 2198
+D2
+~
+~
+0 0 2191
+D3
+A large gate lies to the west.
+~
+gate~
+1 -1 2195
+S
+#2195
+1st House~
+  You stand in the inner courtyard of the 1st and largest house in the
+city.  The room is extremely large and decorative.  Mural and paintings
+hang on the walls depicting some battles and a spider queen. 
+~
+34 9 0
+D1
+~
+~
+1 -1 2194
+D3
+~
+~
+0 0 2196
+S
+#2196
+Throne Room~
+  The throne room of the 1st house is in one word...  awesome.
+It is so horrifying it is almost beautiful. 
+~
+34 9 0
+D0
+~
+~
+1 -1 2197
+D1
+~
+~
+0 -1 2195
+S
+#2197
+Main Chamber~
+  This is the council chamber for the Matron Mother herself.  A huge
+table and chairs surrounding it sits in the center of the room. 
+~
+34 9 0
+D2
+~
+~
+1 -1 2196
+S
+#2198
+City street~
+  You walk along a highly ornate city street leading north-south and
+east. 
+~
+34 9 0
+D0
+~
+~
+0 0 2199
+D1
+~
+~
+0 0 2201
+D2
+~
+~
+0 0 2194
+S
+#2199
+City street~
+  You walk along a highly ornate city street leading south.  A building
+is to the west. 
+~
+34 9 0
+D2
+~
+~
+0 0 2198
+D3
+~
+~
+1 -1 2200
+S
+#2200
+Cleric Academy~
+  This is the most lavish of the academies being that it is for the
+clerics. 
+~
+34 9 0
+D1
+~
+~
+1 -1 2199
+S
+#2201
+City street~
+  You walk along a highly ornate city street going east-west.  To the
+north is a giant temple. 
+~
+34 9 0
+D0
+The entrance to the temple of Lloth.
+~
+~
+1 -1 2203
+D1
+~
+~
+0 0 2205
+D3
+~
+~
+0 0 2198
+S
+#2202
+Warrior's Academy~
+  This looks more like a barracks than a school. 
+~
+34 9 0
+D2
+~
+~
+0 0 2190
+S
+#2203
+Entrance to the Temple of Lloth~
+  The temple is the largest building in the city.  Even it's doors
+are beyond imagination.  Inside of the temple entrance, the walls
+are made of gold and adamantine. 
+~
+34 9 0
+D2
+~
+~
+1 -1 2201
+D5
+~
+~
+0 0 2210
+S
+#2204
+Mage's Academy~
+  The mages academy is fairly well decorated see that the drow prefer
+magic over physical power greatly. 
+~
+34 9 0
+D2
+~
+~
+1 -1 2205
+S
+#2205
+City street~
+  You walk along a highly ornate city street going eastward.  To the
+north is a building. 
+~
+34 9 0
+D0
+~
+~
+1 -1 2204
+D1
+~
+~
+0 0 2207
+D2
+~
+~
+0 0 2206
+D3
+~
+~
+0 0 2201
+S
+#2206
+Slave Chamber~
+  The room is in shambles.  Straw is strewn all about the room as
+beds for the unfortunate creatures who have fallen prey to drow. 
+~
+34 9 0
+D0
+~
+~
+0 0 2205
+D1
+~
+~
+0 0 2185
+S
+#2207
+City street~
+  You walk along a highly ornate city street leading west and south.
+To the north is a relatively small house. 
+~
+34 9 0
+D0
+~
+~
+1 -1 2208
+D2
+~
+~
+0 0 2185
+D3
+~
+~
+0 0 2205
+S
+#2208
+4th house~
+  You stand inside the 4th house of the city.  Its inner courtyard
+is rather dull by drow standards and rather small as well. 
+~
+34 9 0
+D1
+~
+~
+0 0 2209
+D2
+~
+~
+1 -1 2207
+S
+#2209
+Throne Room~
+  The throne room is basically similar to the inner courtyard in
+regards to decor.  there is a small throne behind the altar but that
+is about it. 
+~
+34 9 0
+D3
+~
+~
+0 0 2208
+S
+#2210
+Entrance Way~
+  You stand in the entrance way to the temple which opens up to the
+north into a large hallway going east and west.  Small statues of
+spiders line the entrance way's walls. 
+~
+34 9 0
+D0
+~
+~
+0 0 2211
+D4
+~
+~
+0 0 2203
+S
+#2211
+Hallway~
+  You are in a long hallway lined with adamantine.  The walls are
+engraved with pictures of elves and spiders.  The hallway continues
+east and west.  As you look down the hallway you can make out one
+or two figures moving away from you.  To the north is a obsidian
+stairway. 
+~
+34 9 0
+D0
+~
+~
+0 0 2219
+D1
+~
+~
+0 0 2212
+D2
+~
+~
+0 0 2210
+D3
+~
+~
+0 0 2215
+S
+#2212
+Long Hallway~
+  You are in a long hallway lined with adamantine.  The walls are
+engraved with pictures of elves and spiders.  The hallway continues
+east and west.  As you look down the hallway you can make out one or
+two figures moving away from you. 
+~
+34 9 0
+D1
+~
+~
+0 0 2213
+D3
+~
+~
+0 0 2211
+S
+#2213
+Long Hallway~
+  You are in a long hallway lined with adamantine.  The walls are
+engraved with pictures of elves and spiders.  The hallway continues
+east and west.  As you look down the hallway you can make out one or
+two figures moving away from you.  To the north is a door. 
+~
+34 9 0
+D0
+~
+~
+1 -1 2234
+D1
+~
+~
+0 0 2214
+D3
+~
+~
+0 0 2212
+S
+#2214
+Long Hallway~
+  You are in a long hallway lined with adamantine.  The walls are
+engraved with pictures of elves and spiders.  The hallway continues
+east and west.  As you look down the hallway you can make out one or
+two figures moving away from you. 
+~
+34 9 0
+D1
+~
+~
+0 0 2218
+D3
+~
+~
+0 0 2213
+S
+#2215
+Long Hallway~
+  You are in a long hallway lined with adamantine.  The walls are
+engraved with pictures of elves and spiders.  The hallway continues
+east and west.  As you look down the hallway you can make out one or
+two figures moving away from you. 
+~
+34 9 0
+D1
+~
+~
+0 0 2211
+D3
+~
+~
+0 0 2216
+S
+#2216
+Long Hallway~
+  You are in a long hallway lined with adamantine.  The walls are
+engraved with pictures of elves and spiders.  The hallway continues
+east and west.  As you look down the hallway you can make out one or
+two figures moving away from you.  To the south is a door. 
+~
+34 9 0
+D1
+~
+~
+0 0 2215
+D2
+~
+~
+1 -1 2217
+D3
+~
+~
+0 0 2218
+S
+#2217
+Warrior's Barracks~
+  The room is a complete mess.  None of the beds are made, clothes
+and other items have been left all about the room.  Well drow warriors
+never were known for neatness. 
+~
+34 9 0
+D0
+~
+~
+1 -1 2215
+S
+#2218
+Long Hallway~
+  You are in a long hallway lined with adamantine.  The walls are
+engraved with pictures of elves and spiders.  The hallway continues
+east and west.  As you look down the hallway you can make out one or
+two figures moving away from you. 
+~
+34 9 0
+D1
+~
+~
+0 0 2216
+D3
+~
+~
+0 0 2214
+S
+#2219
+Grand Stairway~
+  You are standing at the bottom of a giant obsidian and adamantine
+stairway.  The edges are trimmed with gold. 
+~
+34 9 0
+D2
+~
+~
+0 0 2211
+D4
+~
+~
+0 0 2220
+S
+#2220
+Grand Hallway~
+  You are standing in the middle of a grand hallway.  The walls are
+of the purest adamantine with gold trim.  Mosaics line the walls. 
+~
+34 9 0
+D0
+~
+~
+0 0 2222
+D1
+~
+~
+1 -1 2221
+D5
+~
+~
+0 0 2219
+S
+#2221
+Mage's Barracks~
+  The mage's living quarters is rather clean with the exception of a
+few used component containers.  It is rather well decorated as well.
+Cots line the floor for the mages to sleep on.  the only door is to
+the west. 
+~
+34 9 0
+D3
+~
+~
+1 -1 2220
+S
+#2222
+Grand Hallway~
+  You are walking down a grand hallway, heavily decorated with
+adamantine and gold.  To the north the hall goes down a flight of
+stairs while a door is too the west. 
+~
+34 9 0
+D2
+~
+~
+0 0 2220
+D3
+~
+~
+1 -1 2223
+D5
+~
+~
+0 0 2224
+S
+#2223
+Cleric's Barracks~
+  The bed chamber is brightly decorated with spider shaped statues,
+murals and the like.  Large beds line the floor making this a
+comfortable room to live in. 
+~
+34 9 0
+D1
+~
+~
+1 -1 2222
+S
+#2224
+Grand Stairway~
+  You are climbing a set of obsidian stairs surrounded by adamantine
+walls.  To the north are a set of large golden doors. 
+~
+34 9 0
+D0
+~
+~
+1 -1 2225
+D4
+~
+~
+0 0 2222
+S
+#2225
+Main Chamber~
+  This is the south side of a large auditorium used for services by
+the drow priestesses.  In the center is a large sacrificial pit and
+beyond that is an altar. 
+~
+34 9 0
+D1
+~
+~
+0 0 2226
+D2
+~
+~
+1 -1 2224
+D3
+~
+~
+0 0 2228
+S
+#2226
+East side of Chamber~
+  You are on the east side of the chamber overlooking the pit.
+To the east is a door while to the north is an altar. 
+~
+34 9 0
+D0
+~
+~
+0 0 2229
+D1
+~
+~
+1 -1 2230
+D2
+~
+~
+0 0 2225
+S
+#2227
+Sacrificial Pit~
+  A you climb down into the pit thousands of spiders cover you tearing
+your body to shreds.  Lloth thanks you for your sacrifice. 
+~
+34 4 0
+D4
+~
+~
+0 -1 2229
+S
+#2228
+West side of Chamber~
+  You are on the west side of the main chamber overlooking a
+sacrificial pit.  To the north is an altar. 
+~
+34 9 0
+D0
+~
+~
+0 0 2229
+D2
+~
+~
+0 0 2225
+S
+#2229
+The Altar~
+  You are standing in front of a highly and freshly bloodstained
+altar. Engraved on the top of the altar is a giant spider with a human
+head. Looking down from the altar you see a large sacrificial pit.
+Maybe you will get to be one! 
+~
+34 9 0
+D0
+~
+~
+0 0 2232
+D1
+~
+~
+0 0 2226
+D3
+~
+~
+0 0 2228
+D5
+~
+~
+0 0 2227
+S
+#2230
+Slave Cells~
+  This is the main room to the cell chambers for the slaves to be
+sacrificed.  You notice there are no guards around. 
+~
+34 9 0
+D0
+~
+~
+1 -1 2231
+D3
+~
+~
+0 0 2226
+S
+#2231
+Slave Pen~
+  Rotten meat and breads lie about the floor while shackles hang from
+the walls.  The room reeks of death.  You almost become nauseated
+and decide to leave the room since you were obviously too late to
+save the slaves. 
+~
+34 9 0
+D2
+~
+~
+1 -1 2230
+S
+#2232
+Dais~
+  You stand upon a dais behind the altar.  Above you is a enormous
+illusion of a female drow turning into a giant spider and back
+again. There is a door to the west. 
+~
+34 73 0
+D2
+~
+~
+0 0 2229
+D3
+~
+~
+1 -1 2233
+S
+#2233
+The Treasury~
+  This is obviously only a temporary storage place for the collected
+treasure being rather bare. 
+~
+34 9 0
+D1
+~
+~
+1 -1 2232
+S
+#2234
+Weaponsmaster's Chamber~
+  This one person bed chamber is very elegant.  The owner must be
+held in high to get this kind of treatment. 
+~
+34 73 0
+D2
+~
+~
+1 -1 2213
+S
+#2235
+The Throne Room of Drow~
+  This is a massive hall, with walls made of solid onyx.  The light
+from a massive chandelier illuminates the large hall, making the onyx
+walls glisten.  The floor is covered in a thick, deep red shag carpet,
+except for an aisle spanning the center of the hall, which leads to
+two thrones.  One huge throne, made of gold and ivory, has a demon's
+leering face hanging over it's back, and the second, smaller throne
+has the legs of a spider curling around the cushion.  There are two
+gold doors, one leading east, and the other leading west, as well as
+the exit to the south. 
+~
+35 12 0
+D1
+~
+door east~
+37 2203 2236
+D2
+~
+palace~
+37 2203 2184
+D3
+~
+door west~
+37 2203 2237
+S
+#2236
+Wuuty's Room~
+  This is the room of Wuuty, the Dark Dwarf High Priest of Lolth.
+This room is dominated by a large altar, bearing the likeness of the
+Spider Queen herself on the sacrificial table, her legs curling up to
+surround whoever is unfortunate enough to be placed there.  The table
+is stained the dark color of the blood of her sacrifices.  In the
+corner, you see a small bed chamber, where the High Priest sleeps.
+The only exit is to the west. 
+~
+35 12 0
+D3
+~
+door~
+37 2203 2235
+S
+#2237
+Gimhael's Room~
+  This is the bedroom of Gimhael, Prince of the Drow.  The bed in
+here dominates the entire room.  It's canopied in red silk, draping
+down to the edge of the red satin sheets.  The floor is carpeted
+in a dark black shag, which matches the color of the onyx walls.
+The only exit is east. 
+~
+35 12 0
+D1
+~
+door~
+37 2203 2235
+S
+#MOBILES
+#2184
+goblin slave~
+the goblin slave~
+A goblin slave lies here asleep.
+~
+The defenseless goblin seems to beg for mercy.
+~
+130 32768 100 A 0
+4 16 17 13 1d1+3
+-1 10 400 23
+4 4 1
+#2185
+drow commoner~
+the Drow commoner~
+A drow commoner walks around on guard duty.
+~
+I doubt he is the type to give directions.
+~
+100 32776 -1000 A 3
+10 12 12 80 2d10+6
+-1 2000 5000 29
+8 8 1
+#2186
+drow warrior~
+the drow warrior~
+The drow warrior stands here guarding his home.
+~
+He looks kind of p.o.ed!
+~
+39 32776 -1000 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 29
+8 8 1
+P
+generic_warrior
+#2187
+drow noble mage~
+the drow mage noble~
+The drow mage noble is here protecting his home.
+~
+The mage prepares to cast a spell... at you!!
+~
+39 32776 -1000 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 29
+8 8 1
+P
+generic_mage
+#2188
+drow priestess~
+the drow priestess~
+The drow priestess is here shouting orders.
+~
+I wouldn't want go get on her bad side!
+~
+35 32776 -1000 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 29
+8 8 2
+P
+generic_cleric
+#2189
+drow master~
+the drow master~
+The drow master stares at you angrily.
+~
+The drow master is ALWAYS ready for a fight.
+~
+39 32776 -1000 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 29
+8 8 1
+P
+generic_warrior
+#2190
+drow weaponsmaster~
+the drow weaponsmaster~
+The drow weaponsmaster is here shadow boxing.
+~
+He definitely know his way around in combat.
+~
+39 32776 -1000 A 5
+50 -20 -20 2800 7d7+35
+-1 40000 650000 29
+8 8 1
+P
+generic_warrior
+#2191
+drow matron mother~
+the matron mother~
+The matron mother of the house is standing here.
+~
+She looks really p.o.ed!!!!
+~
+39 33554440 -1000 A 0
+25 0 0 500 3d3+15
+-1 5000 80000 29
+8 8 2
+P
+rivendell_gandalf
+#2192
+drow matron mother~
+the matron mother~
+The matron mother of the 1st house is waiting for you.
+~
+She looks like she is about to rip your head of and eat it.
+~
+39 33554568 -1000 A 0
+25 0 0 500 3d3+15
+-1 5000 80000 29
+8 8 2
+P
+generic_cleric
+#2193
+yochlol~
+the yochlol~
+A yochlol forms out of a swirling mist.
+~
+The yochlol is not in a good mood.
+~
+35 32776 -1000 A 4
+55 -15 -15 3000 5d10+35
+-1 50000 700000 17
+8 8 3 0 4 0
+P
+generic_cleric
+#OBJECTS
+#2184
+wand multicolored~
+a multicolored wand~
+A wand has carelessly been left here.
+~
+~
+3 64 16385 14
+7 25 25 109
+2 31600 19200
+#2185
+cloak minor distortion~
+a cloak of minor distortion~
+A cloak of distortion shimmers in front of you.
+~
+~
+9 0 5 76
+7 7 0 0
+2 8500 6200
+A
+17 -30
+#2186
+bracelet mithril~
+mithril bracelet~
+A bracelet barely catches your eye.
+~
+~
+9 256 4097 0
+20 20 0 0
+1 8000 4000
+A
+40 1
+#2187
+potion white cure poison~
+a white potion~
+A small white potion rests here.
+~
+~
+10 64 16385 0
+12 43 -1 -1
+1 1800 950
+#2188
+potion healing golden~
+a golden potion~
+A small golden potion rests here.
+~
+~
+10 64 16385 0
+12 15 -1 -1
+1 5500 950
+#2189
+potion healing silver~
+a silver potion~
+A small silver vial rests here.
+~
+~
+10 64 16385 0
+12 83 -1 -1
+1 3300 500
+#2190
+longsword commoner~
+A commoner's longsword~
+A commoner's longsword made of adamantite has been left here.
+~
+slash~
+5 0 8193 0
+0 1 8 3
+2 2000 700
+A
+18 1
+A
+19 1
+#2191
+longsword noble~
+A noble's longsword~
+A drow noble's longsword made of adamantite lies here
+~
+slash~
+5 0 8193 0
+0 1 8 3
+2 7000 3500
+A
+40 2
+#2192
+whip snake twoheaded~
+A snake headed whip~
+A whip with two snakes heads lies here.
+~
+slash~
+5 65 8193 0
+0 2 12 2
+5 1750 600
+A
+18 1
+A
+19 1
+#2193
+whip snake threeheaded~
+A snake headed whip~
+A whip with three snake heads has been left here
+~
+slash~
+5 65 8193 0
+0 3 12 2
+5 3000 1500
+A
+40 2
+#2194
+whip snake fourheaded~
+A snake headed whip~
+A whip with four snake heads has been left here
+~
+slash~
+5 65 8193 0
+0 4 12 2
+5 10250 6400
+A
+40 2
+#2195
+longsword black~
+A black longsword~
+A black longsword has been carelessly left here
+~
+slash~
+5 65 8193 0
+0 1 8 3
+5 10250 5400
+A
+40 3
+#2196
+whip snake fiveheaded five~
+A snake headed whip~
+A whip with 5 snake heads is lying here
+~
+slash~
+5 65 8193 2147483648
+0 5 12 2
+5 18000 9000
+A
+1 -1
+A
+3 -1
+#2197
+whip snake sixheaded~
+A snake headed whip~
+A whip with six snake heads has been dropped here
+~
+slash~
+5 65 8193 2147483648
+0 6 12 2
+5 15000 5000
+A
+1 -2
+A
+3 -2
+#2198
+bracers iron~
+A pair of bracers~
+A pair of bracers has been dropped here
+~
+~
+9 65 257 0
+1 1 0 0
+3 2000 500
+A
+17 -10
+#2199
+gauntlets iron~
+A pair of gauntlets~
+A pair of gauntlets has been dropped
+~
+~
+9 70 129 107
+5 5 0 0
+2 5000 2500
+A
+1 3
+#2200
+wand lightning blue silver~
+A silvery blue wand~
+A silvery blue wand has been dropped in the dirt
+~
+~
+3 33554497 16385 14
+6 10 10 25
+1 80000 40000
+#2201
+helmet helm~
+A small helmet~
+A small helmet lies up against a rock
+~
+~
+9 33554496 17 477
+1 1 0 0
+5 48000 32000
+A
+3 3
+#2202
+hat green~
+A small bright green hat~
+A small bright green hat lies in the dirt
+~
+~
+11 128 17 0
+0 0 0 0
+1 2000 600
+A
+13 -5
+A
+17 -10
+#2203
+black onyx key~
+a black onyx key~
+A black onyx key rests here.~
+~
+18 2688 1
+0 0 0 0
+1 0 0
+E
+black onyx key~
+It's just a black onyx key, you moron.~
+#ZONE
+#900
+Drow city~
+2237 10 2
+M 0 2184 15 2206                        goblin slave
+M 0 2184 15 2206                        goblin slave
+M 0 2184 15 2206                        goblin slave
+M 0 2184 15 2206                        goblin slave
+M 0 2184 15 2206                        goblin slave
+M 0 2185 50 2202                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2202                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2202                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2202                        drow commoner
+G 1 2189 100
+E 1 2190 50 16
+M 0 2185 50 2217
+G 1 2187 0 		white potion
+E 1 2190 50 16
+M 0 2185 50 2217
+G 1 2189 100
+E 1 2190 50 16
+M 0 2185 50 2217
+E 1 2190 50 16
+M 0 2185 50 2217
+E 1 2190 50 16
+M 0 2185 50 2202                        drow commoner
+E 1 2190 50 16
+E 1 2186 3 14
+M 0 2185 50 2202                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2202                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2202                        drow commoner
+G 1 2189 100
+E 1 2190 50 16
+M 0 2185 20 2217
+E 1 2190 50 16
+M 0 2185 20 2217
+G 1 2189 100
+E 1 2190 50 16
+M 0 2185 20 2217
+E 1 2190 50 16
+M 0 2185 20 2217
+E 1 2190 50 16
+M 0 2186 34 2188                        drow commoner
+E 1 2191 12 16
+M 0 2186 34 2188                        drow warrior
+E 1 2191 12 16
+M 0 2186 34 2208
+G 1 2189 100
+E 1 2191 12 16
+M 0 2186 34 2208
+E 1 2191 12 16
+M 0 2186 34 2208
+E 1 2191 12 16
+M 0 2186 34 2192
+G 1 2189 100
+E 1 2191 12 16
+M 0 2186 34 2208
+E 1 2191 12 16
+G 1 2189 100
+M 0 2186 34 2192
+E 1 2191 12 16
+M 0 2186 34 2195
+G 1 2189 100
+E 1 2191 12 16
+M 0 2186 34 2195
+E 1 2191 12 16
+M 0 2186 34 2188                        drow warrior
+E 1 2191 12 16
+M 0 2186 34 2188                        drow warrior
+E 1 2191 12 16
+M 0 2186 34 2208
+G 1 2189 100
+E 1 2191 12 16
+M 0 2186 34 2208
+E 1 2191 12 16
+M 0 2186 34 2208
+E 1 2191 12 16
+M 0 2186 34 2192
+G 1 2189 100
+E 1 2191 12 16
+M 0 2186 34 2208
+E 1 2191 12 16
+G 1 2189 100
+M 0 2186 34 2192
+E 1 2191 12 16
+M 0 2186 34 2195
+G 1 2189 100
+E 1 2191 12 16
+M 0 2186 34 2195
+E 1 2191 12 16
+M 0 2187 8 2188                 drow mage
+E 1 2192 4 16
+G 1 2189 100
+G 1 2184 10 		wand of color spray
+M 0 2187 8 2208
+E 1 2192 4 16
+M 0 2187 8 2192
+G 1 2189 100
+E 1 2192 4 16
+M 0 2187 8 2195
+E 1 2192 4 16
+M 0 2188 8 2188                 drow priestess
+E 1 2193 4 16
+G 1 2189 100
+M 0 2188 8 2208
+E 1 2193 4 16
+E 1 2185 8 3
+M 0 2188 8 2192
+E 1 2193 4 16
+M 0 2188 8 2195
+E 1 2193 4 16
+M 0 2189 3 2202                 drow weaponsmaster
+E 1 2195 3 16
+E 1 2200 30 17
+G 1 2189 100
+M 0 2189 3 2204
+G 1 2187 100 		white potion
+E 1 2194 2 16
+E 1 2200 10 17
+G 1 2189 100
+M 0 2189 3 2200
+E 1 2194 2 16
+E 1 2200 10 17
+M 0 2190 3 2234                 drow weaponsmaster
+E 1 2195 3 16
+E 1 2199 0 9
+G 1 2189 100
+M 0 2190 3 2185                 drow weaponsmaster
+E 1 2195 3 16
+M 0 2191 3 2209                 4th matron mother
+E 1 2196 3 16
+G 1 2202 3
+G 1 2188 100
+M 0 2185 50 2209                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2209                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2209                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2209                        drow commoner
+M 0 2191 3 2189                 3rd matron mother
+E 1 2196 3 16
+G 1 2188 100
+E 1 2201 14 6
+M 0 2185 50 2189                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2189                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2189                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2189                        drow commoner
+M 0 2191 3 2193                 2nd matron mother
+E 1 2196 3 16
+E 1 2198 2 10
+M 0 2185 50 2193                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2193                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2193                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2193                        drow commoner
+E 1 2190 50 16
+M 0 2192 1 2197                 1st matron mother
+G 1 2188 100
+E 1 2197 0 16
+M 0 2185 50 2197                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2197                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2197                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2197                        drow commoner
+E 1 2190 50 16
+M 0 2193 6 2232                 yochlol
+G 1 2188 100
+M 0 2185 50 2232                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2232                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2232                        drow commoner
+E 1 2190 50 16
+M 0 2185 50 2232                        drow commoner
+E 1 2190 50 16
+D 0 2184 0 2
+D 0 2235 1 2
+D 0 2235 2 2
+D 0 2235 3 2
+D 0 2236 3 2
+D 0 2237 1 2
+S
+#SHOPS

@@ -278,7 +278,7 @@ lies the desert and the city of New Thalos is to the north.
 D0
 ~
 gate~
-1 3601 1613
+1 1701 1613
 D2
 ~
 ~
@@ -320,7 +320,7 @@ D0
 D2
 ~
 gate~
-1 3601 1611
+1 1701 1611
 S
 #1614
 The Northwestern Market Square~
@@ -512,7 +512,7 @@ wilderness.
 D0
 ~
 gate~
-1 3601 1876
+1 1701 1876
 D1
 ~
 ~
@@ -547,7 +547,7 @@ D2
 D3
 ~
 gate~
-1 3601 1878
+1 1701 1878
 S
 #1624
 West Main Street~
@@ -735,7 +735,7 @@ D0
 D1
 ~
 gate~
-1 3601 1877
+1 1701 1877
 D3
 ~
 ~

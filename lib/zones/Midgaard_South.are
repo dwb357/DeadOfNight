@@ -221,7 +221,7 @@ which seem to disappear upwards into nothingness!!!
 D1
 ~
 door~
-5 3120 1296
+5 1291 1296
 S
 #1296
 Park Road~
@@ -245,7 +245,7 @@ D2
 D3
 ~
 door~
-5 3120 1295
+5 1291 1295
 E
 door sign~
 The sign on the door says:
@@ -980,15 +980,6 @@ An iron key has been left here.
 18 0 1 0
 0 0 0 0
 1 0 -1
-#1292
-key brass~
-a key~
-A brass key has been left here.
-~
-~
-18 0 1 0
-0 0 0 0
-1 0 -1
 #1293
 bench~
 the Bench~
@@ -1074,7 +1065,6 @@ E 1 1287 100 6		wears steel helm
 E 1 1288 100 7		wears plate leggings
 E 1 1289 100 10		wears plate sleeves
 E 1 1295 100 11		wears large shield
-O 0 1292 1 1295		brass key
 M 0 1283 20 1296      CityGuard 1
 G 1 1291 1 		Has an iron key to H.Q.
 M 0 1283 20 1296      CityGuard 2
