@@ -109,15 +109,15 @@ int help_hash(char data)
     case ' ':
 	return 1;
     case '\'':
-	return 37;
-    case '@':
 	return 38;
-    case ':':
+    case '@':
 	return 39;
-    case '*':
+    case ':':
 	return 40;
-    case '^':
+    case '*':
 	return 41;
+    case '^':
+	return 42;
     default:
 	if (islower(data))
 	    return data - 'a' + 2;
@@ -125,16 +125,13 @@ int help_hash(char data)
 	    return data - '0' + 26 + 2;
 	else if (isupper(data))
 	    return data - 'A' + 2;
-	return 42;
+	return 43;
     }
 }
 
 static vector < help_data *, collectable > hTable;
 typedef vector < help_data *, collectable >::iterator hTableIterator;
 static sstring_t hTableMaster;
-
-//hashtable
-//static parse_table *helpParseTable;
 
 // hash_tree - range is 44 since help_hash can return 0-43
 static hash_tree<helpMatch> helpHashTree(44, help_hash);
@@ -145,175 +142,23 @@ void help_data::AddHelp(help_data * hd)
     hTable.push_back(hd);
     //for each keyword, add it to hash
     for (int i = 0; i < hd->keywordCount(); i++) {
-        
-//	AddParseEntry(helpParseTable, hd->getKeyword(i), (void *) hd);
         helpHashTree.add(hd->getKeyword(i), helpMatch(hd->getKeyword(i), hd));
     }
 }
 
 #define HELP_XML_FILE "help_table.xml"
 
-void help_data::RetrievePartials( vector <helpMatch*>& partials,
-                                  parse_table* ptable) {
-  int i;
-  parse_entry* entry;
-
-  if( !ptable )
-    return;
-
-  for(i=0,entry = ptable->entries ; i < ptable->range ; ++i, ++entry ) {
-    if(entry->key) {
-      help_data* hd = (help_data*)entry->data;
-      sstring_t key = entry->key;
-      helpMatch* hm = new helpMatch(key,hd);
-      partials.push_back(hm);
-      if( entry->next ) {
-        RetrievePartials( partials, entry->next );
-      }
-    }
-  }
-}
-
-void help_data::FindHelpEntry( const char* key,
-                               help_data*& exact_match,
-                               vector <helpMatch*>& part_mat ) {
-
-  int match_exact = 0;
-  int matched = 0;
-  int hash;
-  parse_entry* entry;
-  parse_table* ptable = NULL;
-  vector <helpMatch*> partial_matches;
-
-/*
- * go through the parse table checking all the while if we have an exact 
- * match. if we have an exact match, point exact_match at it
- * Keep on checking to see what else might match it.. specifically
- * partial matches.. put all of these into partial_matches
- */
-
-  while( ptable ) {
-    hash = (ptable->hash)(key[matched]);
-    /* out of range hash means somethins broke */
-    if( (hash < 0 ) || (hash >= ptable->range))
-      return;
-    entry = &ptable->entries[hash];
-
-    /* if this entry has no key, it can't possibly be a match */
-    if( !entry->key )
-      return;
-    while( ( matched < entry->same_len) &&
-           ( toupper(key[matched]) == toupper(entry->key[matched]))) {
-      /* this is an exact match? */
-      if( key[matched+1] == '\0' ) {
-        exact_match = (help_data*) entry->data;
-        match_exact = 1;
-      }
-      matched++;
-    }
-
-    /* Get partial matches.  All of them. */
-    if( !key[matched] ) {
-      RetrievePartials( part_mat, entry->next );
-    }
-    ptable = entry->next;
-  }
-}
-
 void do_helpxml(COMMAND_ARGS) {
   char buf[MAX_STRING_LENGTH];
-//  char arg[MAX_STRING_LENGTH];
-  
-//  bool exact_match = false;
-//  unsigned int num_partial = 0;
 
   if( !ch->desc )
     return;
-
-//  if ( helpParseTable == NULL ) {
-//    send_to_char("The help table is currently unavailable.",ch);
-//    return;
-//  }
 
   for( ; isspace(*argument) ; argument ++ )
     ;
 
   if( !*argument )
     argument = "help";
-
-/* not needed anymore
-  unsigned int u;
-  unsigned int arglen = strlen(argument);
-  for( u = 0 ; u < arglen ; u++ )
-    arg[u] = toupper(argument[u]);
-
-  arg[u] = '\0';
-*/
-
-/*
-  help_data* exact = NULL;
-  vector <helpMatch*> partials;
-*/
-// this is evil - should use a static member function rather then 
-// dereferencing a NULL pointer.
-//  exact->FindHelpEntry( arg, exact , partials );
-
-/*
-  cases:
-  0 matches exact == NULL && partials.size() == 0
-  1 match  exact != NULL && partials.size() == 0
-  1 match  exact == NULL && partials.size() == 1
-  2+ matches exact == NULL && partials.size() > 1
-  2+ matches exact != NULL && partials.size() >= 1
- */
-#if 0
-  exact_match = (exact != NULL);
-  num_partial = partials.size();
-
-  if( !exact_match ) {
-    sprintf(buf,"There is no help available for: %s.\n\r",argument);
-    send_to_char(buf, ch);
-    return;
-  }
-
-  vector <helpMatch*> trusted;
-  if( num_partial <= 0 ) {
-    if( exact->minTrust() <= GET_TRUST(ch) ) {
-      sstring_t arg_s = arg;
-      helpMatch* hpm = new helpMatch(arg_s,exact);
-      trusted.push_back(hpm);
-    } else {
-      sprintf(buf,"There is no help available for: %s.\n\r",argument);
-      send_to_char(buf, ch);
-      return;
-    }
-  } else if ( num_partial >= 1 ) {
-    /* doesn't matter what exact is, it'll be in partials */
-    /* unless exact is a subset of the keywords in partials.. */
-    sstring_t arg_s = arg;
-    helpMatch* hpm = new helpMatch(arg_s,exact);
-    trusted.push_back(hpm);
-    for( unsigned int pms = 0 ; pms < num_partial ; pms ++ ) {
-      helpMatch* hm = partials[pms];
-      help_data* helpentry = hm->getHelpData();
-      if( helpentry->minTrust() > GET_TRUST(ch) )
-        continue;
-      unsigned int trusteds = trusted.size();
-      bool trustedmatch = false;
-      for( unsigned int tms = 0 ; tms < trusted.size() ; tms++ ) {
-        helpMatch* hmt = trusted[tms];
-        if( hmt->getHelpData() == helpentry )
-          trustedmatch = true;
-      }
-      if( trustedmatch )
-        continue;
-      trusted.push_back(hm);
-    }
-  }
-
-#endif
-
-  // begin new code - this code doesnt leak a stack of memory like the old.
 
   vector<helpMatch> results;
   // returns true if the first entry is an exact match, but we dont care.
@@ -337,8 +182,6 @@ void do_helpxml(COMMAND_ARGS) {
       continue;
     trusted.push_back(hm);    
   }
-
-  // old code.
 
   help_data* help;
   helpMatch* helpm;
@@ -581,11 +424,6 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
           DOMText*    text = (DOMText*) node;
           keyword += XMLTranscode(text->getNodeValue());
-          for ( unsigned int index = 0;
-                string::npos != (index = keyword.find('\n', index));
-                ++index)
-            keyword.replace(index, 1,'\0');
-          keyword += '\0';
           help_entry->addKeyword(keyword);
         }
         break;
