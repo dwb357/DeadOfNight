@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:04 $
-*  $Revision: 1.8 $
+*  $Date: 1998/01/27 07:13:03 $
+*  $Revision: 1.9 $
 */
 
 #include "config.h"
@@ -48,8 +48,7 @@ void string_block::append(const char *str)
 
     if (len > size)
     {
-	if (len > (size += 1024))
-	    size = (len + 1023) & 1023;
+	size = (len + 1023) & ~1023;
 	RECREATE(data, char, size);
     }
 
@@ -85,11 +84,15 @@ int string_block::is_empty(void)
 
 void string_block::truncate(const char* chars)
 {
-    while(!is_empty() && strchr(chars, data[cur]))
+    while(!is_empty() && strchr(chars, data[cur - 1]))
 	cur--;
+
+    data[cur] = 0;
 }
 
 sstring_t* string_block::make_string(void)
 {
     return ss_make(data);
 }
+
+
