@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 07:00:07 $
-*  $Revision: 1.47 $
+*  $Author: smith $
+*  $Date: 2002/11/09 16:38:41 $
+*  $Revision: 1.48 $
 */
 #include "system.h"
 
@@ -663,7 +663,7 @@ book_data::book_data(int vnum) {
         } else {
             if(!titled) {
                 titled = true;
-                titles.printf("%2d.  %s\r", iChapText.size() + 1, buf);
+                titles.printf("%2d.  %s\r", (int) iChapText.size() + 1, buf);
             }
 
             sb.append(buf);

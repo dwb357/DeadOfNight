@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/11/09 07:00:19 $						  *
-*  $Revision: 1.196 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/11/09 16:38:43 $						  *
+*  $Revision: 1.197 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -2965,7 +2965,7 @@ void	RaiseUndead(void) {
 
     vector<dword>::iterator rn;
 
-    print_log("Creating undead in %d rooms", death_rooms.size());
+    print_log("Creating undead in %d rooms", (int) death_rooms.size());
 
     for(rn = death_rooms.begin() ; rn != death_rooms.end() ; rn++) {
         room_data*	rp = real_roomp(*rn);
