@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:56 $
-*  $Revision: 1.16.4.1 $
+*  $Date: 1997/09/30 01:34:08 $
+*  $Revision: 1.18 $
 */
 #include "config.h"
 
@@ -115,12 +115,14 @@ void do_kick(struct char_data *ch, char *argument, int cmd)
   if (!(victim=set_target(ch, argument, SKILL_KICK)))
     return;
 
-  if (ch->attackers > 3) {
+  if (ch->attackers > 3) 
+  {
     send_to_char("There's no room to kick!\n\r",ch);
     return;
   }
 
-  if (victim->attackers > 3) {
+  if ((victim->myIdent != ch->fighting) && victim->attackers > 3) 
+  {
     send_to_char("You can't get close enough to them to kick!\n\r", ch);
     return;
   }
