@@ -62,6 +62,7 @@ CGuild::CGuild(void)
     level = 5;
     enlist = 5;
     eject = 5;
+    maxlevel = 7;
     entry = 15;
 }
     
@@ -91,6 +92,7 @@ int CGuild::SetField(const string& iName, CTaggedFile* iFile)
     else if(iName == "entry")	entry = iFile->ReadNumber();
     else if(iName == "name")	name = ss_make(iFile->ReadString().c_str());
     else if(iName == "master")	master = ss_make(iFile->ReadString().c_str());
+    else if(iName == "max")	maxlevel = iFile->ReadNumber();
     else			return 0;
     return 1;
 }
@@ -175,8 +177,11 @@ void CGuild::DoLevel(char_data* ch, char* argument)
     
     if(!buf[0])
 	print_ch(ch, "Your guild level is %d\n", ch->guild_level);
-    else if(ch->guild_level < level)
+    else if(ch->guild_level < level &&
+	    ss_match(master, ch->name, 1))
 	send_to_char("You can't do that\n\r", ch);
+    else if(level > maxlevel)
+	send_to_char("Illegal Level\n\r", ch);
     else if(!(vict = get_char_room(buf, ch->in_room)))
 	send_to_char("You can't find them\n\r", ch);
     else if(!IsMember(vict))

@@ -17,6 +17,7 @@ private:
     int		enlist;
     int		eject;
     int		entry;
+    int		maxlevel;
     sstring_t*	name;
     sstring_t*	master;
     CGuild*	next;
