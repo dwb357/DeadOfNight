@@ -59,10 +59,11 @@ P
 dump
 S
 #4
-Storage~
-  This is where link-dead characters equip USED to be kept. 
+Combat Storage~
+  This is where you go if you lose link during combat.  Of course, you'll
+never see it because you'll be put right back where you lost link.
 ~
-0 600 0
+0 632 0
 D4
 ~
 ~
