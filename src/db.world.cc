@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:03 $
-*  $Revision: 1.60.2.1 $
+*  $Date: 2001/12/26 16:21:12 $
+*  $Revision: 1.60.2.2 $
  */
 
 #include "config.h"
@@ -93,8 +93,8 @@ void completely_cleanout_room(room_data *rp)
 	rp->people.pop_back();
 	if (ch) {
 	    act("The hand of god sweeps across the land and you are swept into the Void.", FALSE, NULL, NULL, NULL, TO_VICT);
-	    char_from_room(ch);
-	    char_to_room(ch, ROOM_NULL);	/* send character to the void */
+	    ch->char_from_room();
+	    ch->char_to_room(ROOM_NULL);	/* send character to the void */
 	}
     }
     
@@ -611,7 +611,7 @@ void reset_zone(int zone, int init)
 	    else if((mob_index[(*cmd).arg1].number < (*cmd).arg2) &&
 		    (mob = make_mobile((*cmd).arg1, REAL)))
 	    {
-		char_to_room(mob, (*cmd).arg3);
+		mob->char_to_room((*cmd).arg3);
 		(*cmd).succ = 1;
 		master = mob;
 	    }
@@ -626,7 +626,7 @@ void reset_zone(int zone, int init)
 	    else if((mob_index[(*cmd).arg1].number < (*cmd).arg2) &&
 		    (mob = make_mobile((*cmd).arg1, REAL)))
 	    {
-		char_to_room(mob, master->in_room);
+		mob->char_to_room(master->in_room);
 		/*
 		   add the charm bit to the dude.
 		   */

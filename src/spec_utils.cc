@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.20 $
+*  $Date: 2001/12/26 09:55:06 $
+*  $Revision: 1.20.2.1 $
 */
 #include "config.h"
 
@@ -157,7 +157,7 @@ int attack_convict(struct char_data* ch)
 	start_fighting:
 	    if(!IS_SET(rp->room_flags, PEACEFUL)) {
 		act(why, FALSE, ch, NULL, targ, TO_ROOM);
-		hit(ch, targ, TYPE_UNDEFINED);
+		ch->hit_mob(targ, TYPE_UNDEFINED);
 		return TRUE;
 	    }
 	    else

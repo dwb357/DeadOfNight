@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/10/06 10:26:14 $
-*  $Revision: 1.72 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.73 $
 */
 
 #include "config.h"
@@ -46,7 +46,7 @@ int mana_gain(struct char_data *ch)
     }
     else
     {
-	gain = graf(age(ch).year, 2,4,6,8,12,15,18);
+	gain = graf(ch->age().year, 2,4,6,8,12,15,18);
     
 	/* Class calculations */
     
@@ -129,7 +129,7 @@ int hit_gain(struct char_data *ch)
     }
     else
     {
-	gain = graf(age(ch).year, 2,5,10,18,6,4,2);
+	gain = graf(ch->age().year, 2,5,10,18,6,4,2);
     }
   
     /* Skill/Spell calculations */
@@ -155,7 +155,7 @@ int hit_gain(struct char_data *ch)
 	gain /= 4;
   
     // cocoon gives a little extra regen
-    if( MobVnum( ch ) == MOB_COCOON )
+    if(ch->MobVnum() == MOB_COCOON)
 	gain = gain * 3 / 2;
 
     /* if PC is either hungry, thirsty, or IT, shorten regen */
@@ -325,7 +325,7 @@ public:
 	}
 
 	if (GET_TRUST(ch) < TRUST_DEMIGOD)
-	    check_idling(ch);
+	    ch->check_idling();
 
 	// check and see if we idled into oblivion, if so just exit
 	// up the call chain
@@ -436,7 +436,7 @@ public:
 		    ch->hit = GET_MAX_HIT(ch);
 		else
 		    redo = true;
-		update_pos(ch);
+		ch->update_pos();
 		break;
 
 	    case MANA_TIMER:

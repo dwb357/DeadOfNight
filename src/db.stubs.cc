@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/13 08:56:47 $
-*  $Revision: 1.42.2.1 $
+*  $Date: 2001/12/26 13:38:29 $
+*  $Revision: 1.42.2.2 $
 */
 
 #include "config.h"
@@ -253,53 +253,53 @@ int EXP_TO_LEVEL(struct char_data* ch, int level)
     return 0;
 }
 
-void add_char_to_hero_list(struct char_data *ch)
+void add_char_to_hero_list(char_data *ch)
 {
 }
 
-void add_char_to_legend_list(struct char_data *ch)
+void add_char_to_legend_list(char_data *ch)
 {
 }
 
-void char_to_world(struct char_data* ch)
+void char_data::char_to_world()
 {
 }
 
-void char_from_world(struct char_data* ch)
+void char_data::char_from_world()
 {
 }
 
-void obj_to_world(struct obj_data* ch)
+void obj_to_world(obj_data* ch)
 {
 }
 
-void obj_from_world(struct obj_data* ch)
+void obj_from_world(obj_data* ch)
 {
 }
 
-void update_regens(struct char_data* ch, int flags)
+void update_regens(char_data* ch, int flags)
 {
 }
 
-void stop_charging(struct char_data* ch)
+void stop_charging(char_data* ch)
 {
 }
 
-void queue_mobile_activity(struct char_data* ch)
+void char_data::queue_mobile_activity()
 {
 }
 
-struct char_data* FindChar(CHARACTER id)
-{
-    return 0;
-}
-
-struct obj_data* FindObject(CHARACTER id)
+char_data* FindChar(CHARACTER id)
 {
     return 0;
 }
 
-struct obj_data* get_obj_num(int id)
+obj_data* FindObject(CHARACTER id)
+{
+    return 0;
+}
+
+obj_data* get_obj_num(int id)
 {
     return 0;
 }

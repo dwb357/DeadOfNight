@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/01/14 18:49:27 $
-*  $Revision: 1.30 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.31 $
 */
 
 #include "config.h"
@@ -189,7 +189,7 @@ int IsLevelOk(struct char_data* ch, struct obj_data* obj, bool quiet)
     return 1;
 }  
 
-int default_ac(char_data* ch)
+int char_data::default_ac()
 {
     return 200;
 }

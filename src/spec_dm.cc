@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:18 $
-*  $Revision: 1.15 $
+*  $Date: 2001/05/26 03:01:30 $
+*  $Revision: 1.16 $
  */
 
 #include "config.h"
@@ -192,7 +192,7 @@ static dm_info* find_dm(struct char_data* ch)
     int			vnum;
     dm_info*		info;
     
-    vnum = MobVnum(ch);
+    vnum = ch->MobVnum();
     
     for(info = dm_table ; info->type != dm_void ; info++)
 	if(info->mob_vnum == vnum)

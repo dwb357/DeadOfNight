@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:06 $
-*  $Revision: 1.65.2.1 $
+*  $Date: 2001/12/26 16:21:13 $
+*  $Revision: 1.65.2.2 $
 */
 #include "config.h"
 
@@ -111,7 +111,7 @@ int pet_shops(room_data* targ, char_data *ch,
 	pet = make_mobile(pet->nr, REAL);
 	GET_EXP(pet) = 0;
 
-	char_to_room(pet, ch->in_room);
+	pet->char_to_room(ch->in_room);
     
 	if (*pet_name) 
 	{
@@ -288,7 +288,7 @@ int feed_lock(room_data* rp, char_data *ch,
 	    TRUE,ch,obj,0,ACT_TO_ROOM|ACT_TO_CHAR); 
 
 	if (ch->equipment[WEAR_OFFHAND]==obj->Ident())
-	    unequip_char(ch, WEAR_OFFHAND);
+	    ch->unequip_char(WEAR_OFFHAND);
 	extract_obj(obj); 
 	return TRUE;
     } 
@@ -370,8 +370,8 @@ int kings_hall(room_data* rp, char_data *ch,
     send_to_char("Your feel a strong force pull at your being!\n\r", ch);
     act("$n is struck by a bright beam of light.", TRUE, ch, 0, 0,
 	TO_ROOM);
-    char_from_room(ch);
-    char_to_room(ch, ROOM_ASTRAL_ENTRY);
+    ch->char_from_room();
+    ch->char_to_room(ROOM_ASTRAL_ENTRY);
     do_look(ch, "", 15);
     return(1);
 }
@@ -846,8 +846,8 @@ public:
 	{
 	    act("$n fades from sight.", TRUE, ch, NULL, NULL, TO_ROOM);
 	    send_to_char("The world shifts around you.\n\r", ch);
-	    char_from_room(ch);
-	    char_to_room(ch, mTarget);
+	    ch->char_from_room();
+	    ch->char_to_room(mTarget);
 	    do_look(ch, "", 0);
 	}
     }
@@ -1014,8 +1014,8 @@ public:
 	                if(mEnd&&!mExit) {
 	                    room_data* test=real_roomp(mTarget);
 	                    if (test!=NULL) {
-	                        char_from_room(ch);
-	                        char_to_room(ch, mTarget);
+	                        ch->char_from_room();
+	                        ch->char_to_room(mTarget);
 		                thisPath.erase(whatPoint);
 	                        if(mNoisy) {
 	                            send_to_char("A mysterious force transports you as you reach the end of the path.\n\r",ch);
@@ -1054,8 +1054,8 @@ public:
 	    if (cmd-1==mDirect) {
 	        room_data* test=real_roomp(mTarget);
 	        if(test!=NULL) {
-	            char_from_room(ch);
-	            char_to_room(ch, mTarget);
+	            ch->char_from_room();
+	            ch->char_to_room(mTarget);
 	            thisPath.erase(whatPoint);
 	            if (mNoisy) 
 	                send_to_char("You dont seem to be going where you intended.\n\r",ch);

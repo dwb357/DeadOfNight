@@ -2,8 +2,8 @@
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/25 14:03:42 $
-*  $Revision: 1.96.2.2 $
+*  $Date: 2001/12/26 09:55:04 $
+*  $Revision: 1.96.2.3 $
 */
 
 #include "config.h"
@@ -108,7 +108,7 @@ char* AUTH_MESSAGE =
 
 "PLEASE BE PATIENT AND ALLOW AN IMMORTAL TO REVIEW YOUR CASE AND AUTHORIZE YOU!\n\r\n\r";
 
-void hide_test(char_data *ch, int cmd)
+void char_data::hide_test(int cmd)
 {
     /* for now legal commands include tell/gtell, can be removed later */  
     static int legal[]={8 /*exits*/, 15 /*look*/, 16 /*score*/, 19 /*tell*/,
@@ -142,15 +142,15 @@ void hide_test(char_data *ch, int cmd)
 			0};  
   
 
-    if (!IS_AFFECTED(ch, AFF_HIDE) || affected_by_spell(ch, SKILL_CHAMELEON)
-	|| affected_by_spell(ch, SKILL_CAMOUFLAGE))
+    if (!IS_AFFECTED(this, AFF_HIDE) || affected_by_spell(this, SKILL_CHAMELEON)
+	|| affected_by_spell(this, SKILL_CAMOUFLAGE))
 	return;
 
     for(const int* ptr = legal ; *ptr ; ++ptr)
 	if(*ptr == cmd)
 	    return;
 
-    unhide(ch);
+    unhide(this);
 }
 
 void command_interpreter(char_data *ch, char *argument, int expand)
@@ -306,7 +306,7 @@ void command_interpreter(char_data *ch, char *argument, int expand)
 		}
 	    }
 	    
-	    hide_test(ch, cmd->index);
+	    ch->hide_test(cmd->index);
 	    
 	    WAIT_STATE(ch, 1);		// default wait for 1 tick...
 	    
@@ -688,8 +688,8 @@ void reconnect(descriptor_data* d, char_data* ch)
     
     if(ch->was_in_room != NOWHERE)
     {
-	char_from_room(ch);
-	char_to_room(ch, ch->was_in_room);
+	ch->char_from_room();
+	ch->char_to_room(ch->was_in_room);
 	ch->was_in_room = NOWHERE;
     }
 
@@ -772,8 +772,8 @@ void create_player(char_data* ch)
 
     ch->desc->prompt_timer = 1;
 	
-    char_to_world(ch);
-    char_to_room(ch, ROOM_WOMB);
+    ch->char_to_world();
+    ch->char_to_room(ROOM_WOMB);
 
     set_connected(ch->desc, CON_RECONNECT);
     
@@ -886,7 +886,7 @@ void enter_game(descriptor_data* d, int to_room)
     /* save to make sure everything's still consistent */
     SaveChar(NULL, ch, AUTO_RENT, TRUE);
     
-    char_to_world(ch);
+    ch->char_to_world();
     
     ch->in_room = NOWHERE;
     
@@ -897,12 +897,12 @@ void enter_game(descriptor_data* d, int to_room)
        !real_roomp(to_room))
 	to_room = IS_GOD(ch) ? ROOM_IMMORT_HOME : ROOM_RECALL;
     
-    char_to_room(ch, to_room);
+    ch->char_to_room(to_room);
     
     if(GET_HIT(ch) < 1)
     {
 	GET_HIT(ch) = 1;
-	update_pos(ch);
+	ch->update_pos();
     }
     
     REMOVE_BIT(ch->mob_act, ACT_PATTACK);

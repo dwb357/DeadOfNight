@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:15 $
-*  $Revision: 1.23 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.24 $
 */
 
 #include "config.h"
@@ -135,13 +135,13 @@ int enough_mana_move (char_data *ch, spell_info *ability)
 int can_do_ability_in_room (char_data *ch, spell_info *ability)
 {
    if (is_spell(ability)) {
-      if ((IS_SET(ability->targets,TAR_VIOLENT) && check_peaceful(ch,"")) ||
+      if ((IS_SET(ability->targets,TAR_VIOLENT) && ch->check_peaceful("")) ||
           check_soundproof(ch) || 
 	  check_nomagic(ch, 0))
 	 return (FALSE);
       return (TRUE);     /*** right now all skills are permitted in sound ***/
    } else {              /*** proof rooms. sould be be changed eventually ***/ 
-      if (IS_SET(ability->targets,TAR_VIOLENT) && check_peaceful(ch,""))
+      if (IS_SET(ability->targets,TAR_VIOLENT) && ch->check_peaceful(""))
 	 return (FALSE); 
       return (TRUE);
    }
@@ -156,7 +156,7 @@ char_data *get_a_victim (char_data *ch, spell_info *ability)
     /* assuming skills are defined in spell_list */
     if(IS_SET(ability->targets,TAR_VIOLENT) ||
        ability->skill == SPELL_DISPEL_MAGIC)
-	return FindVictim(ch, IS_SET(ch->mob_act, ACT_META_AGG));
+	return ch->FindVictim(IS_SET(ch->mob_act, ACT_META_AGG));
 
    // if the skill is nature walk or astral walk find somebody we hate
    // and that we can get to
@@ -339,7 +339,7 @@ int do_abilities (char_data *ch, char_data* opp,
     if (!can_perform(ch))
 	return (FALSE);
 
-    if (opp || FindVictim(ch, IS_SET(ch->mob_act, ACT_META_AGG))) 
+    if (opp || ch->FindVictim(IS_SET(ch->mob_act, ACT_META_AGG))) 
     {
 	if (need_to_stand(ch))
 	    return (TRUE); 

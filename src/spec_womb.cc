@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/01/14 18:49:59 $
-*  $Revision: 1.31 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.32 $
 */
 #include "config.h"
 
@@ -383,8 +383,8 @@ void womb_done(char_data* ch, const char* cmd)
     {
 	print_log("%s entering game", GET_NAME(ch));
 	
-	char_from_room(ch);
-	char_from_world(ch);
+	ch->char_from_room();
+	ch->char_from_world();
 
 	do_start(ch);
 
@@ -397,8 +397,8 @@ void womb_done(char_data* ch, const char* cmd)
 	
 	SaveChar(NULL, ch, AUTO_RENT, TRUE);
 
-	char_to_world(ch);
-	char_to_room(ch, ROOM_PORTAL);
+	ch->char_to_world();
+	ch->char_to_room(ROOM_PORTAL);
 
 	do_read_motd(ch, "", 0);
 	

@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/25 14:03:41 $
-*  $Revision: 1.78.2.2 $
+*  $Date: 2001/12/26 09:55:02 $
+*  $Revision: 1.78.2.3 $
 ************************************************************************* */
 
 #include "config.h"
@@ -854,7 +854,7 @@ void do_quaff(COMMAND_ARGS)
 	    act("You arm is jolted and $p flies from your hand, *SMASH*",
 		TRUE, ch, temp, 0, TO_CHAR);
 	    if (equipped)
-		temp = unequip_char(ch, equipped);
+		temp = ch->unequip_char(equipped);
 	    extract_obj(temp);
 	    return;
 	}
@@ -881,7 +881,7 @@ void do_quaff(COMMAND_ARGS)
 	}
   
     if (equipped)
-	temp = unequip_char(ch, equipped);
+	temp = ch->unequip_char(equipped);
   
     extract_obj(temp);
 }
@@ -973,7 +973,7 @@ void do_recite(COMMAND_ARGS)
 		if((spell = spell_by_number(scroll->value[i])))
 		{
 		    if(IS_SET(spell->targets, TAR_VIOLENT) &&
-		       check_peaceful(ch, "Impolite magic is banned here.\n\r"))
+		       ch->check_peaceful("Impolite magic is banned here.\n\r"))
 			continue;
 		    spell->cast((byte) scroll->value[0],
 				 ch, "", SPELL_TYPE_SCROLL, victim, obj);
@@ -981,7 +981,7 @@ void do_recite(COMMAND_ARGS)
 	    }
     }  
     if (equipped)
-	scroll = unequip_char(ch, WEAR_OFFHAND);
+	scroll = ch->unequip_char(WEAR_OFFHAND);
   
     extract_obj(scroll);
 }
@@ -1024,7 +1024,7 @@ void do_use(COMMAND_ARGS)
     }
 
     if(IS_SET(spell->targets, TAR_VIOLENT) &&
-       check_peaceful(ch, "Impolite magic is banned here.\n\r"))
+       ch->check_peaceful("Impolite magic is banned here.\n\r"))
       return;
 
     if(check_nomagic(ch))
@@ -1057,7 +1057,7 @@ void do_use(COMMAND_ARGS)
     }
 
     if (IS_SET(spell->targets, TAR_VIOLENT) &&
-	check_peaceful(ch, "Impolite magic is banned here.\n\r"))
+	ch->check_peaceful("Impolite magic is banned here.\n\r"))
       return;
       
     if (stick->value[2] <= 0) /* Is there any charges left? */
@@ -1147,7 +1147,7 @@ void do_mount(COMMAND_ARGS)
 		act("as $n tries to mount $N, $N attacks $n!",
 		    FALSE, ch, 0, horse, TO_NOTVICT);
 		WAIT_STATE(ch, PULSE_VIOLENCE);
-		hit(horse, ch, TYPE_UNDEFINED);
+		horse->hit_mob(ch, TYPE_UNDEFINED);
 		return;
 	    } else if (check > -1) {
 		act("$N moves out of the way, and you fall on your butt.", 

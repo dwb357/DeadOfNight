@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/25 14:03:42 $
-*  $Revision: 1.49.2.2 $
+*  $Date: 2001/12/26 09:55:05 $
+*  $Revision: 1.49.2.3 $
 */
 #include "config.h"
 
@@ -83,7 +83,7 @@ void do_bash(COMMAND_ARGS)
         if (GET_POS(victim) > POSITION_DEAD) {
             DamageMessages(ch, victim, 0, skill);
             ch->position=POSITION_SITTING;
-            update_pos(victim);
+            victim->update_pos();
             LearnFromMistake(ch, skill, 0);
         }
     } else {
@@ -91,7 +91,7 @@ void do_bash(COMMAND_ARGS)
         if (GET_POS(victim) > POSITION_DEAD) {
             DamageMessages(ch, victim, 1, skill);
             victim->position=POSITION_SITTING;
-            update_pos(victim);
+            victim->update_pos();
             WAIT_STATE(victim, PULSE_VIOLENCE / 2);
         }
     }
@@ -163,8 +163,8 @@ void do_retreat(COMMAND_ARGS)
 
     if(did)
     {
-	stop_opponents(ch, was_room);
-	stop_fighting(ch);
+	ch->stop_opponents(was_room);
+	ch->stop_fighting();
     }
 }
 
@@ -259,7 +259,7 @@ void do_backstab(COMMAND_ARGS)
 	return;
     }
 
-    if(!StartFight(ch, victim, 1, false))
+    if(!ch->StartFight(victim, 1, false))
 	return;
 
     if (cmd == 376)
@@ -277,7 +277,7 @@ void do_backstab(COMMAND_ARGS)
 	act("$n tried to pierce your non-existent vital organs...",
 	    TRUE,ch,0,victim,TO_VICT);
 	use_move(ch, 10);
-	hit(ch, victim, TYPE_UNDEFINED);
+	ch->hit_mob(victim, TYPE_UNDEFINED);
 	return;
     }
 
@@ -314,7 +314,7 @@ void do_backstab(COMMAND_ARGS)
 	if (ch->skills && ch->skills[SKILL_BACKSTAB].learned &&
 	    (!AWAKE(victim) || !NewSkillSave(ch,victim,SKILL_BACKSTAB,mods,0))) {
 	    use_move(ch, 10);
-            hit(ch,victim,SKILL_BACKSTAB);
+            ch->hit_mob(victim,SKILL_BACKSTAB);
 	} else {
 	    use_move(ch, 5);
             if(IS_PC(ch))
@@ -323,7 +323,7 @@ void do_backstab(COMMAND_ARGS)
 		act("Damnit! You knew you should have inserted a little more to the left.",FALSE,ch,0,victim,TO_CHAR);
             else
 		act("Damnit! You knew you should have inserted a little more to the right.",FALSE,ch,0,victim,TO_CHAR);
-            hit(ch, victim, TYPE_UNDEFINED);
+            ch->hit_mob(victim, TYPE_UNDEFINED);
 	}
     }
 
@@ -340,7 +340,7 @@ void do_backstab(COMMAND_ARGS)
 		TRUE, ch, 0, victim, TO_NOTVICT);
 	    act("You are infuriated by $N's attack and turn to face them!",
 		FALSE, victim, 0, ch, TO_CHAR);
-	    switch_fighting(victim, ch);
+	    victim->switch_fighting(ch);
 	}
 	AddHated(victim, ch);
     }
@@ -384,7 +384,7 @@ void do_throw(COMMAND_ARGS)
     return;
   }
 
-  if(check_peaceful(targ,"")) {
+  if(targ->check_peaceful("")) {
     send_to_char("You can't throw into a peaceful room.\n\r", ch);
     return;
   }
@@ -527,7 +527,7 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
 				// tougher for them to notice
 	if(!NewSkillSave(ch, victim, SKILL_STEAL, percent - 4, 0))
 	    return;		// didn't notice
-	update_pos(victim);
+	victim->update_pos();
 	if(GET_POS(victim) > POSITION_STUNNED)
 	    act("In your clumsiness, you arouse $N!",
 		TRUE, ch, 0, victim, TO_CHAR);
@@ -573,7 +573,7 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
         }
 	else if(!IS_PC(victim)) 
 	{
-            hit(victim, ch, TYPE_UNDEFINED);
+            victim->hit_mob(ch, TYPE_UNDEFINED);
         }
     }
 }
@@ -683,13 +683,13 @@ void do_steal(COMMAND_ARGS)
 	    if(OccurToObj(obj, ch, occurSteal, 0, NULL))
 		return;
 	    if(eq_pos > -1)
-		obj = unequip_char(victim, eq_pos);
+		obj = victim->unequip_char(eq_pos);
 	    else
 		obj_from_char(obj);
 	    obj_to_char(obj, ch);
 	    send_to_char("Got it!\n\r", ch);
 	    if(eq_pos==WEAR_ONHAND && victim->equipment[LOADED]) {
-		obj=unequip_char(victim, LOADED);
+		obj=victim->unequip_char(LOADED);
 		obj_to_char(obj, ch);
 	    }
 	    if(NODUPLICATES)
@@ -1007,8 +1007,8 @@ void do_climb(COMMAND_ARGS)
 	act("You scale $T.", FALSE, ch, NULL, desc, TO_CHAR);
 	act("$n scales $T.", TRUE, ch, NULL, desc, TO_ROOM);
 
-	char_from_room(ch);
-	char_to_room(ch, exit->to_room);
+	ch->char_from_room();
+	ch->char_to_room(exit->to_room);
 
 	if(!(exit = EXIT(dest, rev_dir[dir])))
 	    act("$n drops in from out of nowhere.", 
@@ -1086,7 +1086,7 @@ void do_dirt_throw(COMMAND_ARGS)
 	if(ch != opp)
 	{
 	    LearnFromMistake(ch, SKILL_DIRT_THROW, false);
-	    StartFight(opp, ch, FALSE, FALSE);
+	    opp->StartFight(ch, FALSE, FALSE);
 	}
     }
     else if(!parry_check(ch, opp, SKILL_DIRT_THROW))
@@ -1104,7 +1104,7 @@ void do_dirt_throw(COMMAND_ARGS)
 	affect->requeue();
 
 	if(ch != opp)
-	    StartFight(opp, ch, FALSE, FALSE);
+	    opp->StartFight(ch, FALSE, FALSE);
     }
 
     WAIT_STATE(ch, 4);

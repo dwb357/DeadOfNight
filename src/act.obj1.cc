@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/25 14:03:41 $
-*  $Revision: 1.39.2.1 $
+*  $Date: 2001/12/26 09:55:02 $
+*  $Revision: 1.39.2.2 $
 ************************************************************************* */
 
 #include "config.h"
@@ -196,7 +196,7 @@ void do_get(COMMAND_ARGS)
 	if(obj->carried_by)
 	    obj_from_char(obj);
 	else if((carrier=FindChar(obj->equipped_by)))
-	    unequip_char(carrier, obj->eq_pos);
+	    carrier->unequip_char(obj->eq_pos);
 	else if(obj->in_obj)
 	    obj_from_obj(obj);
 	else if(obj->in_room >= 0)
@@ -428,12 +428,12 @@ void do_donate(COMMAND_ARGS)
     }
 
     room=ch->in_room;
-    char_from_room(ch);
-    char_to_room(ch, DONATION_ROOM);
+    ch->char_from_room();
+    ch->char_to_room(DONATION_ROOM);
     act("$p materializes thanks to $n's generosity.",TRUE,ch,object,0,TO_ROOM);
 
-    char_from_room(ch);
-    char_to_room(ch, room);
+    ch->char_from_room();
+    ch->char_to_room(room);
     act("$n donates $p.", TRUE, ch, object, 0, TO_ROOM);
     act("You generously donate $p.", TRUE, ch, object, 0, TO_CHAR);
     obj_from_char(object);
@@ -709,7 +709,7 @@ void throw_weapon(obj_data *o, int dir, char_data *targ,
       return;
     }
 
-    range_hit(ch, targ, o, dir, range);
+    ch->range_hit(targ, o, dir, range);
 }
 
 void do_load(COMMAND_ARGS)
@@ -728,7 +728,7 @@ void do_load(COMMAND_ARGS)
    }
    if (ch->equipment[LOADED]) {
       if (CAN_CARRY_N(ch)!=IS_CARRYING_N(ch)) {
-         ms = unequip_char(ch, LOADED);
+         ms = ch->unequip_char(LOADED);
          act("You first unload $p.",TRUE,ch,ms,0,TO_CHAR);
          obj_to_char(ms, ch);
          act("$n unloads $p.",FALSE,ch,ms,0,TO_ROOM);

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:03 $
-*  $Revision: 1.124.2.1 $
+*  $Date: 2001/12/26 14:39:37 $
+*  $Revision: 1.124.2.2 $
  */
 
 
@@ -76,92 +76,92 @@ obj_data* map_map_ident(object_map* map, int index);
 *********************************************************************** */
 
 /* clear some of the the working variables of a char */
-void reset_char(char_data *ch)
+void char_data::reset_char()
 {
     int i;
   
     for (i = 1; i < MAX_WEAR; i++) /* Initializing */
-	ch->equipment[i] = 0;
+	equipment[i] = 0;
   
-    ch->master = 0;
-    ch->carrying.clear();
+    master = 0;
+    carrying.clear();
   
-    ch->resist = 0;
-    ch->immune = 0;
-    ch->susc = 0;
-    ch->mult_att = 0;
+    resist = 0;
+    immune = 0;
+    susc = 0;
+    mult_att = 0;
   
-    if (!GET_RACE(ch))
-	GET_RACE(ch) = RACE_HUMAN;
-    ch->affected_by = 0;
+    if (!GET_RACE(this))
+	GET_RACE(this) = RACE_HUMAN;
+    affected_by = 0;
 
-    SetClassAttribs(ch);
+    SetClassAttribs();
     
     /* If the amount of intrinsic class affects and the like goes up
        much more, we may want to set them all in a function to make things
        neater. -Rob */   
 
-    SetRacialAttribs(ch);    /* This sets intrinsic attributes - Rob */
+    SetRacialAttribs();    /* This sets intrinsic attributes - Rob */
 
 #if defined(MAX_LEVEL) && (MAX_LEVEL < 127)
     for (i=0;i<=MAX_CLASS;i++) {
-	if (GET_LEVEL(ch, i) > MAX_LEVEL) {
-	    GET_LEVEL(ch,i) = MAX_LEVEL;
+	if (GET_LEVEL(this, i) > MAX_LEVEL) {
+	    GET_LEVEL(this,i) = MAX_LEVEL;
 	}
     }
 #endif
 
-    if (GET_TRUST(ch) > MAX_TRUST)
-      ch->trust = 0;
+    if (GET_TRUST(this) > MAX_TRUST)
+      trust = 0;
     
-    ch->hatefield = 0;
-    ch->fearfield = 0;
-    ch->hates.clist.erase(ch->hates.clist.begin(), ch->hates.clist.end());
-    ch->fears.clist.erase(ch->fears.clist.begin(), ch->fears.clist.end());
+    hatefield = 0;
+    fearfield = 0;
+    hates.clist.erase(hates.clist.begin(), hates.clist.end());
+    fears.clist.erase(fears.clist.begin(), fears.clist.end());
   
     /* AC adjustment */
-    ch->armor = default_ac(ch);
+    armor = default_ac();
 
     for(i = 0 ; i < 5 ; ++i)
-	ch->apply_saving_throw[i] = 0;
+	apply_saving_throw[i] = 0;
     
-    GET_HITROLL(ch)=0;
-    ch->damroll = 0;
+    GET_HITROLL(this)=0;
+    damroll = 0;
   
-    ch->fighting = 0;
-    ch->position = POSITION_STANDING;
-    ch->default_pos = POSITION_STANDING;
-    ch->carry_weight = 0;
-    ch->carry_items = 0;
+    fighting = 0;
+    position = POSITION_STANDING;
+    default_pos = POSITION_STANDING;
+    carry_weight = 0;
+    carry_items = 0;
 
-    ch->damnodice=1;
-    ch->damsizedice=2;
+    damnodice=1;
+    damsizedice=2;
 
-    ch->binding=0;
-    ch->binded_by=0;
+    binding=0;
+    binded_by=0;
 
-    ClearHunt(ch);
+    ClearHunt(this);
     
-    if (GET_HIT(ch) <= 0)
-	GET_HIT(ch) = 1;
-    if (GET_MOVE(ch) <= 0)
-	GET_MOVE(ch) = 1;
-    if (GET_MANA(ch) <= 0)
-	GET_MANA(ch) = 1;
+    if (GET_HIT(this) <= 0)
+	GET_HIT(this) = 1;
+    if (GET_MOVE(this) <= 0)
+	GET_MOVE(this) = 1;
+    if (GET_MANA(this) <= 0)
+	GET_MANA(this) = 1;
 
-    /*  ch->max_mana = 0; */
-    ch->max_move = 0;
+    /*  max_mana = 0; */
+    max_move = 0;
   
-    if (IS_IMMORTAL(ch)) {
-	GET_BANK(ch) = 0;
-	GET_GOLD(ch) = 100000;
+    if (IS_IMMORTAL(this)) {
+	GET_BANK(this) = 0;
+	GET_GOLD(this) = 100000;
     }
 
     for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i)
-	ch->timers[i] = 0;
+	timers[i] = 0;
 
-    ch->guild = 0;
-    ch->guild_level = 0;
+    guild = 0;
+    guild_level = 0;
 }
 
 int putbyte(byte data, FILE* fp)
@@ -745,7 +745,7 @@ int getobject(obj_data** objP, obj_data* cont,
 
     map_add_ident(map, me, obj);
     if(pos != -1)
-	raw_equip(ch, obj, pos);
+	ch->raw_equip(obj, pos);
     else if(own && (cont = map_map_ident(map, own)))
 	obj_to_obj(obj, cont);
     else
@@ -847,23 +847,23 @@ int getaliases(char_data* ch, FILE* fp)
 }
 
 /* new single file code */
-int write_player(char_data* ch, FILE* fp)
+int char_data::write_player(FILE* fp)
 {
     int	now, status;
     obj_data* char_eq[MAX_WEAR];
     dword directory_off = 0, player_off = 0, objects_off, aliases_off;
     
     now = time(0);
-    ch->played += (now - ch->logon);
-    ch->logon = now;
+    played += (now - logon);
+    logon = now;
 
     /* unwear everything to avoid misleading saves.  Otherwise
        we could wind up with things doubling effect */
-    disable_equipment(ch, char_eq);
+    disable_equipment(this, char_eq);
 
     /* likewise, remove all spell affects */
     /* subtract effect of the spell or the effect will be doubled */
-    enable_affects(ch, false);
+    enable_affects(this, false);
 
     status = 0;
     
@@ -884,83 +884,83 @@ int write_player(char_data* ch, FILE* fp)
        }
     
     player_off = ftell(fp);
-    if(putdword(ch->rent_cost, fp) || /* place holder for rent per day */
-       putsstring(ch->name, fp) ||
-       putsstring(ch->short_descr, fp) ||
-       putsstring(ch->description, fp) ||
-       putsstring(ch->title, fp) ||
-       putbytearray(ch->talks, MAX_TONGUE, fp) ||
-       putsstring(ch->password, fp) ||
-       putdword(ch->birth, fp) ||
-       putdword(ch->played, fp) ||
-       putdword(ch->logon, fp) ||
-       putdword(GET_HOME(ch), fp) ||
-       putdword(ch->in_room, fp) ||
-       putword(ch->weight, fp) ||
-       putword(ch->height, fp) ||
-       putbyte(GET_SEX(ch), fp) ||
-       putword(ch->clss, fp) ||
-       putbytearray(ch->level, MAX_CLASS, fp) ||
-       putbytearray(ch->high_level, MAX_CLASS, fp) ||
-       putbyte(ch->trust, fp) ||
-       putword(GET_RACE(ch), fp) ||
-       putabilities(&ch->abilities, fp) ||
-       putword(ch->mana, fp) ||
-       putword(ch->max_mana, fp) ||
-       putword(ch->hit, fp) ||
-       putword(ch->max_hit, fp) ||
-       putword(ch->flee, fp) ||
-       putword(ch->move, fp) ||
-       putword(ch->max_move, fp) ||
-       putword(ch->armor, fp) ||
-       putdword(ch->gold, fp) ||
-       putdword(ch->bankgold, fp) ||
-       putdword(ch->exp, fp) ||
-       putbyte(ch->hitroll, fp) ||
-       putbyte(ch->damroll, fp) ||
-       putword(ch->alignment, fp) || 
-       putbyte(ch->spells_to_learn, fp) ||
-       putqword(ch->god_cmds, fp) ||
-       putdword(ch->flags, fp) ||
-       putbyte(ch->invis_level, fp) ||
-       putskills(ch->skills, fp) ||
-       putwordarray(ch->apply_saving_throw, 5, fp) ||
-       putbytearray(ch->conditions, 3, fp) ||
-       putaffects(ch->affected, fp) ||
-       putword(ch->delete_flag, fp) ||
-       putsstring(ch->prompt, fp) ||
-       putdword(ch->channels, fp) ||
-       putsstring(ch->hostname, fp) ||
-       putbyte(ch->res_info.valid, fp) ||
-       (ch->res_info.valid &&
-	(putbyte(ch->res_info.clss, fp) ||
-	 putbyte(ch->res_info.level, fp) ||
-	 putdword(ch->res_info.exp, fp))) ||
-       putdword(ch->motd, fp) ||
-       putdword(ch->imotd, fp) ||
-       putword(ch->c_alignment, fp) ||
-       putword(ch->prompt_delay, fp) ||
-       putword(ch->guild, fp) ||
-       putword(ch->guild_level, fp)
+    if(putdword(rent_cost, fp) || /* place holder for rent per day */
+       putsstring(name, fp) ||
+       putsstring(short_descr, fp) ||
+       putsstring(description, fp) ||
+       putsstring(title, fp) ||
+       putbytearray(talks, MAX_TONGUE, fp) ||
+       putsstring(password, fp) ||
+       putdword(birth, fp) ||
+       putdword(played, fp) ||
+       putdword(logon, fp) ||
+       putdword(GET_HOME(this), fp) ||
+       putdword(in_room, fp) ||
+       putword(weight, fp) ||
+       putword(height, fp) ||
+       putbyte(GET_SEX(this), fp) ||
+       putword(clss, fp) ||
+       putbytearray(level, MAX_CLASS, fp) ||
+       putbytearray(high_level, MAX_CLASS, fp) ||
+       putbyte(trust, fp) ||
+       putword(GET_RACE(this), fp) ||
+       putabilities(&abilities, fp) ||
+       putword(mana, fp) ||
+       putword(max_mana, fp) ||
+       putword(hit, fp) ||
+       putword(max_hit, fp) ||
+       putword(flee, fp) ||
+       putword(move, fp) ||
+       putword(max_move, fp) ||
+       putword(armor, fp) ||
+       putdword(gold, fp) ||
+       putdword(bankgold, fp) ||
+       putdword(exp, fp) ||
+       putbyte(hitroll, fp) ||
+       putbyte(damroll, fp) ||
+       putword(alignment, fp) || 
+       putbyte(spells_to_learn, fp) ||
+       putqword(god_cmds, fp) ||
+       putdword(flags, fp) ||
+       putbyte(invis_level, fp) ||
+       putskills(skills, fp) ||
+       putwordarray(apply_saving_throw, 5, fp) ||
+       putbytearray(conditions, 3, fp) ||
+       putaffects(affected, fp) ||
+       putword(delete_flag, fp) ||
+       putsstring(prompt, fp) ||
+       putdword(channels, fp) ||
+       putsstring(hostname, fp) ||
+       putbyte(res_info.valid, fp) ||
+       (res_info.valid &&
+	(putbyte(res_info.clss, fp) ||
+	 putbyte(res_info.level, fp) ||
+	 putdword(res_info.exp, fp))) ||
+       putdword(motd, fp) ||
+       putdword(imotd, fp) ||
+       putword(c_alignment, fp) ||
+       putword(prompt_delay, fp) ||
+       putword(guild, fp) ||
+       putword(guild_level, fp)
        )
 	status = 10;
 
  wrapup:
     /* restore the affects */
-    enable_affects(ch, true);
+    enable_affects(this, true);
 
     /* and the equipment */
-    enable_equipment(ch, char_eq);
+    enable_equipment(this, char_eq);
 
     if(status)
 	return status;
     
     objects_off = ftell(fp);
-    if(putobjects(ch, fp))
+    if(putobjects(this, fp))
 	return 11;
 
     aliases_off = ftell(fp);
-    if(putaliases(ch, fp))
+    if(putaliases(this, fp))
 	return 12;
 
     fflush(fp);
@@ -977,7 +977,7 @@ int write_player(char_data* ch, FILE* fp)
     return status;
 }
 
-int read_player(char_data* ch, FILE* fp, int flags)
+int char_data::read_player(FILE* fp, int flags_in)
 {
   int	status;
   dword	player_off, objects_off, aliases_off;
@@ -996,176 +996,174 @@ int read_player(char_data* ch, FILE* fp, int flags)
   if((magic != PLAYER_MAGIC) || (file_version > PLAYER_VERSION))
     return 15;
 
-  ch->file_version = file_version;
-    
-  if(flags & READ_PLAYER)
+  if(flags_in & READ_PLAYER)
   {
-    reset_char(ch);
+    reset_char();
     
     if(fseek(fp, player_off, 0))
       return 9;
 
-    ch->in_room = 0;
+    in_room = 0;
 
-    if(getdword(&ch->rent_cost, fp) || /* important to leave this first */
-       getsstring(ch->name, fp) ||
-       getsstring(ch->short_descr, fp) ||
-       getsstring(ch->description, fp) ||
-       getsstring(ch->title, fp) ||
-       getbytearray(ch->talks, MAX_TONGUE, fp) ||
-       getsstring(ch->password, fp) ||
-       getdword(&ch->birth, fp) ||
-       getdword(&ch->played, fp) ||
-       getdword(&ch->logon, fp) ||
-       getdword(&GET_HOME(ch), fp) ||
-       getdword(&ch->in_room, fp) ||
-       getword(&ch->weight, fp) ||
-       getword(&ch->height, fp) ||
-       getbyte(&GET_SEX(ch), fp) ||
-       getword(&ch->clss, fp) ||
-       getbytearray(ch->level, MAX_CLASS, fp) ||
-       getbytearray(ch->high_level, MAX_CLASS, fp) ||
-       (file_version <= 14 && getbyte(&ch->max_level, fp)) ||
+    if(getdword(&rent_cost, fp) || /* important to leave this first */
+       getsstring(name, fp) ||
+       getsstring(short_descr, fp) ||
+       getsstring(description, fp) ||
+       getsstring(title, fp) ||
+       getbytearray(talks, MAX_TONGUE, fp) ||
+       getsstring(password, fp) ||
+       getdword(&birth, fp) ||
+       getdword(&played, fp) ||
+       getdword(&logon, fp) ||
+       getdword(&GET_HOME(this), fp) ||
+       getdword(&in_room, fp) ||
+       getword(&weight, fp) ||
+       getword(&height, fp) ||
+       getbyte(&GET_SEX(this), fp) ||
+       getword(&clss, fp) ||
+       getbytearray(level, MAX_CLASS, fp) ||
+       getbytearray(high_level, MAX_CLASS, fp) ||
+       (file_version <= 14 && getbyte(&max_level, fp)) ||
        (file_version < 4 && getbyte(&tmp, fp)) ||
-       (file_version > 3 && getbyte(&ch->trust, fp)) ||
-       getword(&GET_RACE(ch), fp) ||
-       getabilities(&ch->abilities, fp) ||
-       getword(&ch->mana, fp) ||
-       getword(&ch->max_mana, fp) ||
-       getword(&ch->hit, fp) ||
-       getword(&ch->max_hit, fp) ||
-       (file_version > 0 && getword(&ch->flee, fp)) ||
-       getword(&ch->move, fp) ||
-       getword(&ch->max_move, fp) ||
-       getword(&ch->armor, fp) ||
-       getdword(&ch->gold, fp) ||
-       getdword(&ch->bankgold, fp) ||
-       getdword(&ch->exp, fp) ||
-       getbyte(&ch->hitroll, fp) ||
-       getbyte(&ch->damroll, fp) ||
-       getword(&ch->alignment, fp) ||
-       getbyte(&ch->spells_to_learn, fp) ||
-       (file_version > 3 && getqword(&ch->god_cmds, fp)) ||
-       getdword(&ch->flags, fp) ||
-       getbyte(&ch->invis_level, fp) ||
-       getskills(ch, fp) ||
-       getwordarray(ch->apply_saving_throw, 5, fp) ||
-       getbytearray(ch->conditions, 3, fp) ||
-       getaffects(ch, fp) ||
-       getword(&ch->delete_flag, fp) ||
-       getsstring(ch->prompt, fp) ||
-       getdword(&ch->channels, fp) ||
-       getsstring(ch->hostname, fp) ||
-       getbyte(&ch->res_info.valid, fp) ||
-       (ch->res_info.valid &&
-	(getbyte(&ch->res_info.clss, fp) ||
-	 getbyte(&ch->res_info.level, fp) ||
-	 getdword(&ch->res_info.exp, fp))) ||
-       getdword(&ch->motd, fp) ||
-       (file_version > 15 && getdword(&ch->imotd, fp)) ||
-       getword(&ch->c_alignment, fp) ||
-       getword(&ch->prompt_delay, fp) ||
+       (file_version > 3 && getbyte(&trust, fp)) ||
+       getword(&GET_RACE(this), fp) ||
+       getabilities(&abilities, fp) ||
+       getword(&mana, fp) ||
+       getword(&max_mana, fp) ||
+       getword(&hit, fp) ||
+       getword(&max_hit, fp) ||
+       (file_version > 0 && getword(&flee, fp)) ||
+       getword(&move, fp) ||
+       getword(&max_move, fp) ||
+       getword(&armor, fp) ||
+       getdword(&gold, fp) ||
+       getdword(&bankgold, fp) ||
+       getdword(&exp, fp) ||
+       getbyte(&hitroll, fp) ||
+       getbyte(&damroll, fp) ||
+       getword(&alignment, fp) ||
+       getbyte(&spells_to_learn, fp) ||
+       (file_version > 3 && getqword(&god_cmds, fp)) ||
+       getdword(&flags, fp) ||
+       getbyte(&invis_level, fp) ||
+       getskills(this, fp) ||
+       getwordarray(apply_saving_throw, 5, fp) ||
+       getbytearray(conditions, 3, fp) ||
+       getaffects(this, fp) ||
+       getword(&delete_flag, fp) ||
+       getsstring(prompt, fp) ||
+       getdword(&channels, fp) ||
+       getsstring(hostname, fp) ||
+       getbyte(&res_info.valid, fp) ||
+       (res_info.valid &&
+	(getbyte(&res_info.clss, fp) ||
+	 getbyte(&res_info.level, fp) ||
+	 getdword(&res_info.exp, fp))) ||
+       getdword(&motd, fp) ||
+       (file_version > 15 && getdword(&imotd, fp)) ||
+       getword(&c_alignment, fp) ||
+       getword(&prompt_delay, fp) ||
        (file_version > 7 &&
-	(getword(&ch->guild, fp) ||
-	 getword(&ch->guild_level, fp)))
+	(getword(&guild, fp) ||
+	 getword(&guild_level, fp)))
        )
       return 10;
 
-    if(ch->guild)
+    if(guild)
     {
 	// fix up old clan numbers to jive with new ones
 	if(file_version < 18)
 	{
-	    switch(ch->guild) {
+	    switch(guild) {
 	    case 1:			// immortals doesn't change
 		break;
 
 	    case 12:		// builders becomes clan 2
-		ch->guild = 2;
+		guild = 2;
 		break;
 
 	    default:		// everybody else just clear the clan
-		ch->guild = 0;	// and level
-		ch->guild_level = 0;
+		guild = 0;	// and level
+		guild_level = 0;
 		break;
 	    }
 	}
 	else if(file_version < 19)
 	{
-	    switch(ch->guild)
+	    switch(guild)
 	    {
 	    case 1:
-		ch->guild = 0;
-		ch->guild_level = 0;
+		guild = 0;
+		guild_level = 0;
 		break;
 
 	    case 2:
-		SET_BIT(ch->flags, PLR_BUILDER);
-		ch->guild = 0;
-		ch->guild_level = 0;
+		SET_BIT(flags, PLR_BUILDER);
+		guild = 0;
+		guild_level = 0;
 		break;
 	    }
 	}
-	else if((ch->guild>=0)&&(NULL == CGuild::FindGuild(ch->guild)))
+	else if((guild>=0)&&(NULL == CGuild::FindGuild(guild)))
 	{
-	    print_log("%s: invalid guild: #%d", GET_REAL_NAME(ch), ch->guild);
+	    print_log("%s: invalid guild: #%d", GET_REAL_NAME(this), guild);
 
 	    // make sure guild field is valid, clear it if not
-	    ch->guild = 0;
-	    ch->guild_level = 0;
+	    guild = 0;
+	    guild_level = 0;
 	}
     }
 
-    if(!IS_GOD(ch))
-      ch->flags &= ~GOD_FLAGS;
+    if(!IS_GOD(this))
+      flags &= ~GOD_FLAGS;
 
-    ch->affected_by &= ~AFF_MEDITATE;
+    affected_by &= ~AFF_MEDITATE;
 
-    SET_MAX_LEVEL(ch);
-    SET_MOB_LEVEL(ch);
-    SetRacialAttribs(ch);
-    SetClassAttribs(ch);
+    SET_MAX_LEVEL(this);
+    SET_MOB_LEVEL(this);
+    SetRacialAttribs();
+    SetClassAttribs();
 
     // limit flee to 1/3rd of hps
-    if(ch->flee > GET_MAX_HIT(ch) / 3)
-	ch->flee = GET_MAX_HIT(ch) / 3;
+    if(flee > GET_MAX_HIT(this) / 3)
+	flee = GET_MAX_HIT(this) / 3;
 
     {
-	int armor = default_ac(ch);
+	int armor_tmp = default_ac();
 
-	if(ch->armor != armor)
+	if(armor != armor_tmp)
 	{
 	    if(file_version > 13)
-		print_see_log(ch, "%s has invalid ac %d should be %d",
-			  GET_IDENT(ch), ch->armor, armor);
+		print_see_log(this, "%s has invalid ac %d should be %d",
+			  GET_IDENT(this), armor, armor_tmp);
 	    else
 	    {
-		print_see_log(ch, "%s has invalid ac %d should be %d (fixed)",
-			  GET_IDENT(ch), ch->armor, armor);
-		ch->armor = armor;
+		print_see_log(this, "%s has invalid ac %d should be %d (fixed)",
+			  GET_IDENT(this), armor, armor_tmp);
+		armor = armor_tmp;
 	    }
 	}
     }
   }
 
-  if(flags & READ_ALIASES)
+  if(flags_in & READ_ALIASES)
   {
     if(fseek(fp, aliases_off, 0))
       return 13;
 
-    if(getaliases(ch, fp))
+    if(getaliases(this, fp))
       return 14;
   }
     
-  if(flags & READ_OBJECTS)
+  if(flags_in & READ_OBJECTS)
   {
       if(fseek(fp, objects_off, 0))
 	  return 11;
 
-      if(!(flags & READ_DO_COUNT))
+      if(!(flags_in & READ_DO_COUNT))
 	  count_objects = FALSE;
 	
-      if(getobjects(ch, fp))
+      if(getobjects(this, fp))
 	  return 12;
 
       count_objects = TRUE;
@@ -1174,21 +1172,21 @@ int read_player(char_data* ch, FILE* fp, int flags)
   // fix up old multi's hit points
   {
       int cnt;
-      if(file_version < 17 && (cnt = HowManyClasses(ch)) > 1)
+      if(file_version < 17 && (cnt = HowManyClasses(this)) > 1)
       {
-	  cnt = (GetTotLevel(ch) + cnt) / cnt;
-	  print_log("%s: +%d hps", GET_NAME(ch), cnt);
-	  ch->max_hit += cnt;
+	  cnt = (GetTotLevel(this) + cnt) / cnt;
+	  print_log("%s: +%d hps", GET_NAME(this), cnt);
+	  max_hit += cnt;
       }
   }
 
-  SET_MAX_LEVEL(ch);
-  SET_MOB_LEVEL(ch);
+  SET_MAX_LEVEL(this);
+  SET_MOB_LEVEL(this);
 
   if(ferror(fp))
     status = 15;
 
-  update_speed(ch);
+  update_speed(this);
   
   return status;
 }
@@ -1261,11 +1259,11 @@ char_data* ReadPlayer(PlayerDir* pd, int flags)
 	setvbuf(fp, 0, _IOFBF, 8196);
 	
 	ch = new char_data;
-	SpaceForSkills(ch);
+	ch->SpaceForSkills();
 	
-	status = read_player(ch, fp, flags);
-        char_to_world(ch);
+	status = ch->read_player(fp, flags);
 	fclose(fp);
+        ch->char_to_world();
 	
 	if((status == 8) || (status == 15))
 	{
@@ -1304,26 +1302,26 @@ DIR* open_sub_dir(char* path, char sub)
     return dd;
 }
 
-void SpaceForSkills(char_data *ch)
+void char_data::SpaceForSkills()
 {
     /*
       create space for the skills for some mobile or character.
       */
 
     if(spell_count < MAX_SKILLS)
-	CREATE(ch->skills, char_skill_data, MAX_SKILLS);
+	CREATE(skills, char_skill_data, MAX_SKILLS);
     else
-	CREATE(ch->skills, char_skill_data, spell_count + 1);
+	CREATE(skills, char_skill_data, spell_count + 1);
 }
 
-void set_title(char_data *ch)
+void char_data::set_title()
 {
     char buf[256], buf2[256];
   
     snprintf(buf, sizeof(buf),
-	     "the %s %s", GET_RACE_NAME(ch), ClassTitles(ch, buf2, sizeof(buf2)));
+	     "the %s %s", GET_RACE_NAME(this), ClassTitles(this, buf2, sizeof(buf2)));
   
-    ch->title = buf;
+    title = buf;
 }
 
 char *ClassTitles(char_data *ch, char* buf, int max)
@@ -1549,40 +1547,40 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl)
     return obj;
 }
 
-int RacialAttackType ( char_data *ch)
+int char_data::RacialAttackType()
 {
     int n;
    
     n = number(1, 100);
-    switch(GET_RACE(ch)) {
+    switch(GET_RACE(this)) {
     case RACE_RODENT:
     case RACE_HERBIVORE:
     case RACE_CARNIVORE:
     case RACE_OMNIVORE:
     case RACE_REPTILE:
       if (n <= 50)
-        return(TYPE_CLAW);
+        return TYPE_CLAW;
       else
-        return(TYPE_BITE);
+        return TYPE_BITE;
       break;
     case RACE_DRAGON:
     case RACE_TROLL:
       if(n <= 66)
-        return(TYPE_CLAW);
+        return TYPE_CLAW;
       else
-        return(TYPE_BITE);
+        return TYPE_BITE;
       break;
     case RACE_INSECT:
       if(n <= 50)
-        return(TYPE_BITE);
+        return TYPE_BITE;
       else
-        return(TYPE_STING);
+        return TYPE_STING;
       break;
     case RACE_AVIAN:
     case RACE_TROGLODYTE:
     case RACE_UNDERWORLD:
     case RACE_SKEXIE:
-      return(TYPE_CLAW);
+      return TYPE_CLAW;
       break;
     case RACE_HALFOGRE:
     case RACE_GIANT:
@@ -1590,53 +1588,53 @@ int RacialAttackType ( char_data *ch)
     case RACE_GOLEM:
     case RACE_CYCLOPS:
       if(n <= 25)
-        return(TYPE_SMASH);
+        return TYPE_SMASH;
       else if(n <= 50)
-        return(TYPE_BLUDGEON);
+        return TYPE_BLUDGEON;
       else if(n <= 75)
-        return(TYPE_CRUSH);
+        return TYPE_CRUSH;
       else
-        return(TYPE_HIT);
+        return TYPE_HIT;
       break;
     case RACE_MINOTAUR:
       if(n <= 66)
-        return(TYPE_BLUDGEON);
+        return TYPE_BLUDGEON;
       else
-        return(TYPE_BITE);    
+        return TYPE_BITE;    
       break;
     case RACE_MINDFLAYER:
       if(n <= 60)
-        return(TYPE_WHIP);
+        return TYPE_WHIP;
       else if(n <= 80)
-        return(TYPE_BITE);
+        return TYPE_BITE;
       else
-        return(TYPE_HIT);
+        return TYPE_HIT;
       break;
     case RACE_MARINE:
-      return(TYPE_BITE);
+      return TYPE_BITE;
       break;
     case RACE_TREANT:
       if(n <= 50)
-        return(TYPE_SMITE);
+        return TYPE_SMITE;
       else
-        return(TYPE_CRUSH);
+        return TYPE_CRUSH;
       break;
     default:
-      return(TYPE_HIT);
+      return TYPE_HIT;
       break;
     }
 }     
 
-void SetClassAttribs(char_data* ch)
+void char_data::SetClassAttribs()
 {
-    if (HasClass(ch, CLASS_PALADIN) && GET_MAX_LEVEL(ch) > 20)
-        if (!IS_AFFECTED(ch, AFF_SENSE_AURA))
-            SET_BIT(ch->affected_by, AFF_SENSE_AURA);
+    if (HasClass(this, CLASS_PALADIN) && GET_MAX_LEVEL(this) > 20)
+        if (!IS_AFFECTED(this, AFF_SENSE_AURA))
+            SET_BIT(affected_by, AFF_SENSE_AURA);
 
-    if (HasClass(ch, CLASS_PALADIN) && GET_MAX_LEVEL(ch) < 25)
-        SET_BIT(ch->resist, IMM_FEAR);
-    else if(HasClass(ch, CLASS_PALADIN) && GET_MAX_LEVEL(ch) >= 25)
-        SET_BIT(ch->immune, IMM_FEAR);
+    if (HasClass(this, CLASS_PALADIN) && GET_MAX_LEVEL(this) < 25)
+        SET_BIT(resist, IMM_FEAR);
+    else if(HasClass(this, CLASS_PALADIN) && GET_MAX_LEVEL(this) >= 25)
+        SET_BIT(immune, IMM_FEAR);
 }
 
 void AddWeaponsImmunities(char_data* ch, long bits)
@@ -1664,232 +1662,232 @@ void AddWeaponsImmunities(char_data* ch, long bits)
     ch->immune |= bits & IMM_PLUS4;
 }
 
-void SetRacialAttribs ( char_data *ch)
+void char_data::SetRacialAttribs ()
 {
-    if(IS_PC(ch) && !ch->skills)
-	SpaceForSkills(ch);
+    if(IS_PC(this) && !skills)
+	SpaceForSkills();
 	
-    switch(GET_RACE(ch)) {
+    switch(GET_RACE(this)) {
     case RACE_ELF:
-	SET_BIT(ch->immune, IMM_SLEEP);
-	SET_BIT(ch->immune, IMM_CHARM);
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
-	if (IS_PC(ch) && HasClass(ch, CLASS_RANGER) && 
-	    ch->skills[SKILL_ARCHERY].learned == 0) 
-	    ch->skills[SKILL_ARCHERY].learned = 10;
+	SET_BIT(immune, IMM_SLEEP);
+	SET_BIT(immune, IMM_CHARM);
+	SET_BIT(affected_by, AFF_INFRAVISION);
+	if (IS_PC(this) && HasClass(this, CLASS_RANGER) && 
+	    skills[SKILL_ARCHERY].learned == 0) 
+	    skills[SKILL_ARCHERY].learned = 10;
 	break;
     case RACE_DWARF:
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
-	SET_BIT(ch->resist, IMM_POISON);
-	if(IS_PC(ch) && HasClass(ch, CLASS_WARRIOR) &&
-	   ch->skills[SKILL_FORGE].learned == 0)
-	    ch->skills[SKILL_FORGE].learned = 10;
+	SET_BIT(affected_by, AFF_INFRAVISION);
+	SET_BIT(resist, IMM_POISON);
+	if(IS_PC(this) && HasClass(this, CLASS_WARRIOR) &&
+	    skills[SKILL_FORGE].learned == 0)
+	    skills[SKILL_FORGE].learned = 10;
 	break;
     case RACE_HOBBIT:
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
-	SET_BIT(ch->resist, IMM_POISON);
-	if (IS_PC(ch) && HasClass(ch, CLASS_THIEF) &&
-	    ch->skills[SKILL_THROW].learned == 0)
-	    ch->skills[SKILL_THROW].learned = 10;
+	SET_BIT(affected_by, AFF_INFRAVISION);
+	SET_BIT(resist, IMM_POISON);
+	if (IS_PC(this) && HasClass(this, CLASS_THIEF) &&
+	    skills[SKILL_THROW].learned == 0)
+	    skills[SKILL_THROW].learned = 10;
 	break;
     case RACE_GNOME:
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
+	SET_BIT(affected_by, AFF_INFRAVISION);
 	break;
     case RACE_LYCANTH:
-	AddWeaponsImmunities(ch, IMM_NONMAG);
+	AddWeaponsImmunities(this, IMM_NONMAG);
 	break;
     case RACE_HALFELF:
-	SET_BIT(ch->resist, IMM_SLEEP);
-	SET_BIT(ch->resist, IMM_CHARM);
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
+	SET_BIT(resist, IMM_SLEEP);
+	SET_BIT(resist, IMM_CHARM);
+	SET_BIT(affected_by, AFF_INFRAVISION);
 	break;
     case RACE_HALFORC:
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
-	if(IS_PC(ch) && HasClass(ch, CLASS_THIEF) &&
-	   ch->skills[SKILL_BACKSTAB].learned == 0)
-	    ch->skills[SKILL_BACKSTAB].learned = 20;
+	SET_BIT(affected_by, AFF_INFRAVISION);
+	if(IS_PC(this) && HasClass(this, CLASS_THIEF) &&
+	    skills[SKILL_BACKSTAB].learned == 0)
+	    skills[SKILL_BACKSTAB].learned = 20;
 	break;
     case RACE_VAMPIRE:
-	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
-	SET_BIT(ch->immune, IMM_CHARM | IMM_SLEEP);
-	AddWeaponsImmunities(ch, IMM_NONMAG);
-	if(ch->skills)
+	SET_BIT(affected_by, AFF_TRUE_SIGHT);
+	SET_BIT(immune, IMM_CHARM | IMM_SLEEP);
+	AddWeaponsImmunities(this, IMM_NONMAG);
+	if(skills)
 	{
-	    if(ch->skills[SKILL_BLEED].learned == 0)
-		ch->skills[SKILL_BLEED].learned = 20 + GET_INT(ch);
-	    if(ch->skills[SKILL_SHAPESHIFT].learned == 0)
-		ch->skills[SKILL_SHAPESHIFT].learned = GET_INT(ch);
+	    if(skills[SKILL_BLEED].learned == 0)
+		skills[SKILL_BLEED].learned = 20 + GET_INT(this);
+	    if(skills[SKILL_SHAPESHIFT].learned == 0)
+		skills[SKILL_SHAPESHIFT].learned = GET_INT(this);
 	}
 	break;
     case RACE_REPTILE:
-	SET_BIT(ch->resist, IMM_FIRE);
-	SET_BIT(ch->susc, IMM_COLD);
+	SET_BIT(resist, IMM_FIRE);
+	SET_BIT(susc, IMM_COLD);
 	break;
     case RACE_INSECT:
-	SET_BIT(ch->affected_by, AFF_FLYING);
-	SET_BIT(ch->resist, IMM_CHARM);
+	SET_BIT(affected_by, AFF_FLYING);
+	SET_BIT(resist, IMM_CHARM);
 	break;
     case RACE_AVIAN:
-	SET_BIT(ch->affected_by, AFF_FLYING);
+	SET_BIT(affected_by, AFF_FLYING);
 	break;
     case RACE_MARINE:
-	SET_BIT(ch->affected_by, AFF_WATERBREATH);
+	SET_BIT(affected_by, AFF_WATERBREATH);
 	break;
     case RACE_AMPHIBIAN:
-	SET_BIT(ch->affected_by, AFF_WATERBREATH);
+	SET_BIT(affected_by, AFF_WATERBREATH);
 	break;
     case RACE_FLORA:
-	SET_BIT(ch->susc, IMM_FIRE);
-	ch->max_move -= 50;
+	SET_BIT(susc, IMM_FIRE);
+	max_move -= 50;
 	break;
     case RACE_ELEMENTAL:
-	AddWeaponsImmunities(ch, IMM_NONMAG | IMM_PLUS1);
-	SET_BIT(ch->resist, IMM_SHIFT);
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
+	AddWeaponsImmunities(this, IMM_NONMAG | IMM_PLUS1);
+	SET_BIT(resist, IMM_SHIFT);
+	SET_BIT(affected_by, AFF_INFRAVISION);
 	break;
     case RACE_OGRE:
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
-	SET_BIT(ch->resist, IMM_POISON);
+	SET_BIT(affected_by, AFF_INFRAVISION);
+	SET_BIT(resist, IMM_POISON);
 	break;
     case RACE_GIANT:
 	break;
     case RACE_TROLL:
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
-	SET_BIT(ch->affected_by, AFF_REGENERATE);
-	SET_BIT(ch->immune, IMM_POISON);
-	SET_BIT(ch->resist, IMM_COLD);
-	SET_BIT(ch->susc, IMM_ACID);
-	SET_BIT(ch->susc, IMM_FIRE);
+	SET_BIT(affected_by, AFF_INFRAVISION);
+	SET_BIT(affected_by, AFF_REGENERATE);
+	SET_BIT(immune, IMM_POISON);
+	SET_BIT(resist, IMM_COLD);
+	SET_BIT(susc, IMM_ACID);
+	SET_BIT(susc, IMM_FIRE);
 	break;
     case RACE_ORC:
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
+	SET_BIT(affected_by, AFF_INFRAVISION);
 	break;
     case RACE_GOBLIN:
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
+	SET_BIT(affected_by, AFF_INFRAVISION);
 	break;
     case RACE_DRAGON:
-	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
-	SET_BIT(ch->affected_by, AFF_FLYING);
-	AddWeaponsImmunities(ch, IMM_NONMAG);
-	SET_BIT(ch->resist, IMM_CHARM);
-	SET_BIT(ch->immune, IMM_POISON);
-	SET_BIT(ch->susc, IMM_SLEEP);
+	SET_BIT(affected_by, AFF_TRUE_SIGHT);
+	SET_BIT(affected_by, AFF_FLYING);
+	AddWeaponsImmunities(this, IMM_NONMAG);
+	SET_BIT(resist, IMM_CHARM);
+	SET_BIT(immune, IMM_POISON);
+	SET_BIT(susc, IMM_SLEEP);
 	break;
     case RACE_GHOST:
-	ch->weight = number(1, 5);
-	SET_BIT(ch->resist, IMM_SLASH);
-	SET_BIT(ch->resist, IMM_PIERCE);
+	weight = number(1, 5);
+	SET_BIT(resist, IMM_SLASH);
+	SET_BIT(resist, IMM_PIERCE);
 	// NOTE: Fall through
     case RACE_UNDEAD:
-	SET_BIT(ch->immune, IMM_DRAIN);
-	SET_BIT(ch->immune, IMM_SLEEP);
-	SET_BIT(ch->immune, IMM_HOLD);
-	SET_BIT(ch->immune, IMM_CHARM);
-	SET_BIT(ch->immune, IMM_SHIFT); 
-	SET_BIT(ch->immune, IMM_PSIONIC);
-	/* SET_BIT(ch->immune, IMM_SONIC); no reason so removed */
-	AddWeaponsImmunities(ch, IMM_NONMAG);
-	SET_BIT(ch->affected_by, AFF_SENSE_LIFE);
-	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
-	SET_BIT(ch->susc, IMM_FIRE);
+	SET_BIT(immune, IMM_DRAIN);
+	SET_BIT(immune, IMM_SLEEP);
+	SET_BIT(immune, IMM_HOLD);
+	SET_BIT(immune, IMM_CHARM);
+	SET_BIT(immune, IMM_SHIFT); 
+	SET_BIT(immune, IMM_PSIONIC);
+	/* SET_BIT(immune, IMM_SONIC); no reason so removed */
+	AddWeaponsImmunities(this, IMM_NONMAG);
+	SET_BIT(affected_by, AFF_SENSE_LIFE);
+	SET_BIT(affected_by, AFF_TRUE_SIGHT);
+	SET_BIT(susc, IMM_FIRE);
 	break;
     case RACE_UNDERWORLD:
     case RACE_HEAVEN:
     case RACE_PLANAR:
-	SET_BIT(ch->immune, IMM_SLEEP);
-	SET_BIT(ch->immune, IMM_CHARM);
-	SET_BIT(ch->immune, IMM_DRAIN);
-	SET_BIT(ch->resist, IMM_SHIFT);
-	AddWeaponsImmunities(ch, IMM_NONMAG | IMM_PLUS1);
+	SET_BIT(immune, IMM_SLEEP);
+	SET_BIT(immune, IMM_CHARM);
+	SET_BIT(immune, IMM_DRAIN);
+	SET_BIT(resist, IMM_SHIFT);
+	AddWeaponsImmunities(this, IMM_NONMAG | IMM_PLUS1);
 	break;
     case RACE_DROW:
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
-	SET_BIT(ch->affected_by, AFF_DETECT_INVISIBLE);
-	SET_BIT(ch->affected_by, AFF_SENSE_LIFE);
-	SET_BIT(ch->immune, IMM_SLEEP);
-	SET_BIT(ch->immune, IMM_CHARM);
+	SET_BIT(affected_by, AFF_INFRAVISION);
+	SET_BIT(affected_by, AFF_DETECT_INVISIBLE);
+	SET_BIT(affected_by, AFF_SENSE_LIFE);
+	SET_BIT(immune, IMM_SLEEP);
+	SET_BIT(immune, IMM_CHARM);
 	break;
     case RACE_GOLEM:
-	if(GET_MAX_LEVEL(ch) > 15) 
+	if(GET_MAX_LEVEL(this) > 15) 
 	{
-	    SET_BIT(ch->resist, IMM_CHARM);
-	    SET_BIT(ch->resist, IMM_HOLD);
-	    SET_BIT(ch->resist, IMM_SLEEP);
-	    SET_BIT(ch->resist, IMM_FIRE);
-	    SET_BIT(ch->resist, IMM_COLD);
-	    SET_BIT(ch->resist, IMM_ENERGY);
-	    SET_BIT(ch->resist, IMM_ELEC);
-	    SET_BIT(ch->resist, IMM_ACID);
+	    SET_BIT(resist, IMM_CHARM);
+	    SET_BIT(resist, IMM_HOLD);
+	    SET_BIT(resist, IMM_SLEEP);
+	    SET_BIT(resist, IMM_FIRE);
+	    SET_BIT(resist, IMM_COLD);
+	    SET_BIT(resist, IMM_ENERGY);
+	    SET_BIT(resist, IMM_ELEC);
+	    SET_BIT(resist, IMM_ACID);
 	}
-	SET_BIT(ch->immune, IMM_PSIONIC);
-	AddWeaponsImmunities(ch, IMM_NONMAG);
+	SET_BIT(immune, IMM_PSIONIC);
+	AddWeaponsImmunities(this, IMM_NONMAG);
 	break;
     case RACE_ENFAN:
-	SET_BIT(ch->affected_by, AFF_DETECT_INVISIBLE);
+	SET_BIT(affected_by, AFF_DETECT_INVISIBLE);
 	break;
     case RACE_MINOTAUR:
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
+	SET_BIT(affected_by, AFF_INFRAVISION);
 	break;
     case RACE_CYCLOPS:
 	break;
     case RACE_MINDFLAYER:
-	if(GET_MAX_LEVEL(ch) >= 25)
-	    SET_BIT(ch->affected_by, AFF_ILLUSION);
-	AddWeaponsImmunities(ch, IMM_NONMAG);
-	SET_BIT(ch->immune, IMM_CHARM);
-	SET_BIT(ch->immune, IMM_SLEEP);
-	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
+	if(GET_MAX_LEVEL(this) >= 25)
+	    SET_BIT(affected_by, AFF_ILLUSION);
+	AddWeaponsImmunities(this, IMM_NONMAG);
+	SET_BIT(immune, IMM_CHARM);
+	SET_BIT(immune, IMM_SLEEP);
+	SET_BIT(affected_by, AFF_TRUE_SIGHT);
 	break;
     case RACE_GARGOYLE:
-	SET_BIT(ch->resist, IMM_PIERCE);
-	AddWeaponsImmunities(ch, IMM_NONMAG);
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
+	SET_BIT(resist, IMM_PIERCE);
+	AddWeaponsImmunities(this, IMM_NONMAG);
+	SET_BIT(affected_by, AFF_INFRAVISION);
 	break;
     case RACE_SKEXIE:
-	SET_BIT(ch->affected_by, AFF_FLYING);
-	SET_BIT(ch->susc, IMM_FIRE);
+	SET_BIT(affected_by, AFF_FLYING);
+	SET_BIT(susc, IMM_FIRE);
 	break;
     case RACE_TROGLODYTE:
-	SET_BIT(ch->affected_by, AFF_WATERBREATH);
+	SET_BIT(affected_by, AFF_WATERBREATH);
 	if(number(1,3) == 1)
-	    SET_BIT(ch->affected_by, AFF_HIDE);
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
+	    SET_BIT(affected_by, AFF_HIDE);
+	SET_BIT(affected_by, AFF_INFRAVISION);
 	break;
     case RACE_GNOLL:
 	break;
     case RACE_SLIME:
-	SET_BIT(ch->immune, IMM_BLUNT);
-	SET_BIT(ch->immune, IMM_PIERCE);
-	SET_BIT(ch->resist, IMM_SLASH);
-	SET_BIT(ch->immune, IMM_CHARM);
-	SET_BIT(ch->immune, IMM_SLEEP);
-	SET_BIT(ch->immune, IMM_SHIFT);
-	SET_BIT(ch->immune, IMM_PSIONIC);
-	SET_BIT(ch->resist, IMM_HOLD);
+	SET_BIT(immune, IMM_BLUNT);
+	SET_BIT(immune, IMM_PIERCE);
+	SET_BIT(resist, IMM_SLASH);
+	SET_BIT(immune, IMM_CHARM);
+	SET_BIT(immune, IMM_SLEEP);
+	SET_BIT(immune, IMM_SHIFT);
+	SET_BIT(immune, IMM_PSIONIC);
+	SET_BIT(resist, IMM_HOLD);
 	break;
     case RACE_QUICKLING:
-	SET_BIT(ch->affected_by, AFF_DODGE);
-	SET_BIT(ch->immune, IMM_HOLD);
+	SET_BIT(affected_by, AFF_DODGE);
+	SET_BIT(immune, IMM_HOLD);
 	break;
     case RACE_TYTAN:
-	SET_BIT(ch->affected_by, AFF_REGENERATE);
+	SET_BIT(affected_by, AFF_REGENERATE);
 	break;
     case RACE_KOBOLD:
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
+	SET_BIT(affected_by, AFF_INFRAVISION);
 	break;
     case RACE_RODENT:
-	SET_BIT(ch->affected_by, AFF_INFRAVISION);
+	SET_BIT(affected_by, AFF_INFRAVISION);
 	break;
     case RACE_TREANT:
-	SET_BIT(ch->affected_by, AFF_SENSE_LIFE);
-	SET_BIT(ch->susc, IMM_FIRE);
-	AddWeaponsImmunities(ch, IMM_NONMAG | IMM_PLUS1);
+	SET_BIT(affected_by, AFF_SENSE_LIFE);
+	SET_BIT(susc, IMM_FIRE);
+	AddWeaponsImmunities(this, IMM_NONMAG | IMM_PLUS1);
 	break;
     case RACE_HALFOGRE:
-	SET_BIT(ch->affected_by, AFF_REGENERATE);
-	SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
-	SET_BIT(ch->resist, IMM_PIERCE);
-	SET_BIT(ch->resist, IMM_SLASH);
+	SET_BIT(affected_by, AFF_REGENERATE);
+	SET_BIT(affected_by, AFF_TRUE_SIGHT);
+	SET_BIT(resist, IMM_PIERCE);
+	SET_BIT(resist, IMM_SLASH);
 	break;  
 
     default:
@@ -1902,7 +1900,7 @@ file is changed such that vnums change or weapons are added, this function
 needs to be updated. This is the hacked solution to our lack of individual
 weapon types such as TYPE_LONG_SWORD. */
 
-bool IsRacialWeapon(char_data *ch, obj_data *weapon)
+bool char_data::IsRacialWeapon(obj_data *weapon)
 {
 
   int virt;
@@ -1910,7 +1908,7 @@ bool IsRacialWeapon(char_data *ch, obj_data *weapon)
   virt = ObjVnum(weapon);
   
 
-  switch(GET_RACE(ch)) {
+  switch(GET_RACE(this)) {
   case RACE_ELF:   
   case RACE_DROW:
     if(virt == 5 || virt == 44 || virt == 2022 || virt == 3022 || virt == 16200
@@ -1923,11 +1921,11 @@ bool IsRacialWeapon(char_data *ch, obj_data *weapon)
        virt == 5100 || virt == 5101 || virt == 5105 || virt == 4 || virt == 45
        || virt == 6204 || virt == 7211 || virt == 16200 || virt == 19208 ||
        virt == 2107 || virt == 2209 || virt == 2239 || virt == 755)
-     return(TRUE);
-    if (GET_RACE(ch) == RACE_DROW) 
+     return TRUE;
+    if (GET_RACE(this) == RACE_DROW) 
       if(virt == 5102 || virt == 5103 || virt == 5104 || virt == 5106 ||
          virt == 5107 || virt == 5113) 
-      return(TRUE);
+      return TRUE;
     break;
   case RACE_DWARF:
   case RACE_MINOTAUR: 
@@ -1938,7 +1936,7 @@ bool IsRacialWeapon(char_data *ch, obj_data *weapon)
        virt == 6508 || virt == 9209 || virt == 2086 || virt == 2946 || 
        virt == 3024 || virt == 3554 || virt == 3686 || virt == 9443 || 
        virt == 12472 || virt == 25608 || virt == 7)
-    return(TRUE);
+    return TRUE;
     break;
   case RACE_HOBBIT: 
     if(virt == 4 || virt == 45 || virt == 6204 || virt == 7211 || virt == 16200
@@ -1950,14 +1948,14 @@ bool IsRacialWeapon(char_data *ch, obj_data *weapon)
       virt == 9504 || virt == 9509 || virt == 9520 || virt == 10063 ||
       virt == 16747 || virt == 18246 || virt == 21012 || virt == 25014 || 
       virt == 25019)
-    return(TRUE);
+    return TRUE;
     break;
   default:
-    return(FALSE);
+    return FALSE;
     break;
   }                     
 
-  return(FALSE);
+  return FALSE;
 
 }
 

@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.57 $
+*  $Date: 2001/12/26 09:55:06 $
+*  $Revision: 1.57.2.1 $
  */
 
 #include "config.h"
@@ -239,7 +239,7 @@ void spell_info::do_spell(byte level, struct char_data* ch, int type,
        !IS_SET(targets, TAR_AREA) &&
        (ch != victim) &&
        victim &&
-       !StartFight(ch, victim, 1, false))
+       !ch->StartFight(victim, 1, false))
 	return;
     
     spell(level, ch, type, victim, obj);

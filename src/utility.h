@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.53 $
 */
 
 #include "structs.h"
@@ -26,7 +26,6 @@ int CheckColor(char_data* s);
 int apply_soundproof(char_data* ch);
 int check_soundproof(char_data* ch);
 int check_nomagic(char_data* ch, int noisy = 1);
-struct time_info_data age(char_data* ch);
 
 inline int MobCountInRoom(room_data* rp)
 {

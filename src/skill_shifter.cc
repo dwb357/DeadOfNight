@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:05 $
-*  $Revision: 1.62.2.2 $
+*  $Date: 2001/12/26 16:21:13 $
+*  $Revision: 1.62.2.3 $
 */
 #include "config.h"
 
@@ -111,7 +111,7 @@ void do_form(COMMAND_ARGS)
 
   for (i=1; i<MAX_WEAR; i++) {
     if (shifter_form_test(i) && ch->equipment[i])
-      obj_to_char(unequip_char(ch, i), ch);
+      obj_to_char(ch->unequip_char(i), ch);
   }
 
   MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_FORM, 0, 5,
@@ -215,7 +215,7 @@ void do_melt(COMMAND_ARGS)
   }
 
   if (ch->fighting)
-    stop_fighting(ch);
+    ch->stop_fighting();
 
   if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
     temp_ch=FindChar(ch->orig);
@@ -231,7 +231,7 @@ void do_melt(COMMAND_ARGS)
 
   if (ch->master)
     stop_follower(ch, false);
-  stop_all_followers(ch);
+  ch->stop_all_followers();
 
   SwitchStuff(ch, mob);
 
@@ -256,8 +256,8 @@ void do_melt(COMMAND_ARGS)
   }
 
   /* put the char's original form in storage */
-  char_from_room(ch);
-  char_to_room(ch, ROOM_STORAGE);
+  ch->char_from_room();
+  ch->char_to_room(ROOM_STORAGE);
 
   /* switch into the pool */
   push_character(ch, mob);
@@ -291,7 +291,7 @@ void do_melt(COMMAND_ARGS)
   mob->abilities.con=ch->abilities.con;
   mob->birth=ch->birth;
 
-  char_to_room(mob, room);
+  mob->char_to_room(room);
   send_to_char("Your flesh liquifies and melts into a formless pool!\n\r",ch);
 //let them know they lost their things
   if( dropped_stuff )
@@ -336,7 +336,7 @@ void do_cocoon(COMMAND_ARGS)
   }
 
   if (ch->fighting)
-    stop_fighting(ch);
+    ch->stop_fighting();
 
   if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
     temp_ch=FindChar(ch->orig);
@@ -352,7 +352,7 @@ void do_cocoon(COMMAND_ARGS)
 
   if (ch->master)
     stop_follower(ch, false);
-  stop_all_followers(ch);
+  ch->stop_all_followers();
 // moved this up so that any spells which affect these attributes
 // don't get confused when affects wear off
   mob->abilities.str=ch->abilities.str;
@@ -365,8 +365,8 @@ void do_cocoon(COMMAND_ARGS)
   SwitchStuff(ch, mob);
 
   /* put the char's original form in storage */
-  char_from_room(ch);
-  char_to_room(ch, ROOM_STORAGE);
+  ch->char_from_room();
+  ch->char_to_room(ROOM_STORAGE);
 
   /* switch into the pool */
   push_character(ch, mob);
@@ -401,7 +401,7 @@ void do_cocoon(COMMAND_ARGS)
 */
   mob->birth=ch->birth;
 
-  char_to_room(mob, room);
+  mob->char_to_room(room);
   send_to_char("You liquify and withdraw into an opaque cocoon!\n\r",ch);
   act("$n liquifies and withdraws into an opaque cocoon!",TRUE,ch,0,0,TO_ROOM);
 
@@ -434,7 +434,7 @@ char_data* shift_mob(char_data* ch, char_data* target)
 	send_to_char("They are moving too much for you to get a proper sample.\n\r",ch);
 	return NULL;
     }
-    if (check_peaceful(target,"")) 
+    if (target->check_peaceful("")) 
     {
 	send_to_char("Now that would be rude!\n\r",ch);
 	return NULL;
@@ -456,7 +456,7 @@ char_data* shift_mob(char_data* ch, char_data* target)
 		dam *= 2;
 
 	    use_hp(ch, dam);
-	    update_pos(ch);
+	    ch->update_pos();
 	    if(GET_POS(ch) == POSITION_DEAD)
 	    {
 		DamageEpilog(target, ch, DEATH_NORMAL);
@@ -492,7 +492,7 @@ char_data* shift_mob(char_data* ch, char_data* target)
 	TRUE,ch,0,target,TO_ROOM);
 
     if((mob = new char_data(target)) != NULL)
-	char_to_world(mob);
+	mob->char_to_world();
 
     return mob;
 }
@@ -668,7 +668,7 @@ void do_shift(COMMAND_ARGS)
 	stop_follower(ch, false);
     }
 
-    stop_all_followers(ch);
+    ch->stop_all_followers();
 
     // SwitchStuff copies immunities, so save mob's immunities away
     dword mob_immune = mob->immune;
@@ -676,8 +676,8 @@ void do_shift(COMMAND_ARGS)
     SwitchStuff(ch, mob);
 
     /* put the char's original form in storage */ 
-    char_from_room(ch);
-    char_to_room(ch, ROOM_STORAGE);
+    ch->char_from_room();
+    ch->char_to_room(ROOM_STORAGE);
     push_character(ch, mob);
 
     /* make sure they eat */
@@ -717,7 +717,7 @@ void do_shift(COMMAND_ARGS)
 
     SET_POS(mob, POSITION_STANDING);
 
-    char_to_room(mob, room);
+    mob->char_to_room(room);
 
     /* Lets check the targets reaction to this fiasco */
     if(target)
@@ -764,7 +764,7 @@ void do_bind (COMMAND_ARGS)
     return;
   }
 
-  if(!StartFight(ch, victim, 1, true))
+  if(!ch->StartFight(victim, 1, true))
       return;
 
   charge_mana(ch, SKILL_BIND, TRUE);
@@ -823,7 +823,7 @@ void do_contract (COMMAND_ARGS)
   if (saves_spell(victim, SAVING_SPELL, 0))
     dam/=2;
 
-  damage(ch, victim, dam, SKILL_CONTRACT, NULL);
+  ch->damage(victim, dam, SKILL_CONTRACT, NULL);
 }
 
 void do_plate(COMMAND_ARGS)
@@ -855,7 +855,7 @@ void do_plate(COMMAND_ARGS)
 
   for (i=0; i<MAX_WEAR; i++) {
     if (shifter_plate_test(i) && ch->equipment[i])
-      obj_to_char(unequip_char(ch, i), ch);
+      obj_to_char(ch->unequip_char(i), ch);
   }
 
   MakeAffect(ch, ch, SPELL_TYPE_SPELL, SKILL_PLATE, 0, 5,

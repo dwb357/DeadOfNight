@@ -3,8 +3,8 @@
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/13 08:56:46 $
-*  $Revision: 1.20.2.1 $
+*  $Date: 2001/12/26 09:55:01 $
+*  $Revision: 1.20.2.2 $
 */
 
 #include "config.h"
@@ -161,7 +161,7 @@ void TrapDamage(char_data *v, int damtype, int amnt, obj_data *t)
 
     use_hp(v, amnt);
 
-    update_pos(v);
+    v->update_pos();
 
     TrapDam(v, damtype, amnt, t);
 
@@ -256,8 +256,8 @@ void TrapTeleport(char_data *v)
   } while (IS_SET(real_roomp(to_room)->room_flags, NO_TRAVEL_IN));
 
   act("$n slowly fade out of existence.", FALSE, v,0,0,TO_ROOM);
-  char_from_room(v);
-  char_to_room(v, to_room);
+  v->char_from_room();
+  v->char_to_room(to_room);
   act("$n slowly fade in to existence.", FALSE, v,0,0,TO_ROOM);
 
   do_look(v, "", 0);
@@ -338,14 +338,14 @@ void do_death_trap(char_data* v)
 	do_death_trap(tmp);
     }
 
-    death_cry(v);
+    v->death_cry();
     if (IS_SET(v->mob_act, ACT_POLYSELF)) {
 	/*
 	 *   take char from storage, to room     
 	 */
 	tmp = pop_character(v);
-	char_from_room(tmp);
-	char_to_room(tmp, v->in_room);
+	tmp->char_from_room();
+	tmp->char_to_room(v->in_room);
 	SwitchStuff(v, tmp);
 	extract_char(v);
 	v = tmp;
@@ -353,10 +353,10 @@ void do_death_trap(char_data* v)
 
     StuffToRoom(v, v->in_room);
     
-    char_from_room(v);
+    v->char_from_room();
 
     send_to_char("You bite the big one in a DT!\n\r", v);
-    char_to_room(v, ROOM_PORTAL);
+    v->char_to_room(ROOM_PORTAL);
 
     SaveChar(NULL, v, AUTO_RENT, TRUE);
 }

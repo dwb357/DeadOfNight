@@ -1,9 +1,9 @@
 /*
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
- *  $Author: dwb $
- *  $Date: 1999/12/08 08:57:13 $
- *  $Revision: 1.4 $
+ *  $Author: smith $
+ *  $Date: 2001/12/26 09:55:03 $
+ *  $Revision: 1.4.8.1 $
  */
 
 #include "config.h"
@@ -296,7 +296,7 @@ void JNICALL Java_com_greenwing_mud_Thing_Extract(JNIEnv* env, jobject thing)
     else if(obj->carried_by)
 	obj_from_char(obj);
     else if((carrier=FindChar(obj->equipped_by)))
-	unequip_char(carrier, obj->eq_pos);
+	carrier->unequip_char(obj->eq_pos);
     else if(obj->in_obj)
 	obj_from_obj(obj);
     else if(obj->in_room != -1)

@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:04 $
-*  $Revision: 1.152.2.2 $
+*  $Date: 2001/12/26 16:21:12 $
+*  $Revision: 1.152.2.3 $
 ************************************************************************* */
 
 #include "config.h"
@@ -194,7 +194,7 @@ void MakeCharmed(char_data* caster, char_data* victim,
 
     // and they shouldn't be fighting them any more either
     if(victim->fighting == caster->Ident())
-	stop_fighting(victim);
+	victim->stop_fighting();
 
     /* make sure they're following */
     add_follower(victim, caster, false);
@@ -285,14 +285,14 @@ void area_affect(int level, int dam, char_data *ch,
 	    send_to_char("Your state saves you from certain doom.\n\r", vict );
 	else 
 	{
-	    StartFight(ch, vict, 0, false);
+	    ch->StartFight(vict, 0, false);
 
 	    int done = dam;
 
 	    if(spell == SPELL_LAVA_STORM)
 		done = fire_affect(ch, vict, dam);
 
-	    if(!damage(ch, vict, done, spell, NULL)) 
+	    if(!ch->damage(vict, done, spell, NULL)) 
 	    {
 		switch(spell)
 		{
@@ -970,7 +970,7 @@ void spell_fear(byte level, char_data *ch, int type,
   assert(level >= 0);
 
   if (!victim->fighting)
-    set_fighting(victim, ch);
+    victim->set_fighting(ch);
 
   if (IsUndead(victim) || GET_MAX_LEVEL(victim)>level)
     return;
@@ -1166,7 +1166,7 @@ void spell_remove_curse(byte level, char_data *ch, int type,
 		if(((eq = FindObject(victim->equipment[i])) != 0) &&
 		   IS_SET(eq->extra_flags, ITEM_NODROP))
 		{
-		    eq = unequip_char(victim, i);
+		    eq = victim->unequip_char(i);
 		    act("$p glows with a pink light and $n throws it down.",
 			TRUE, victim, eq, 0, TO_ROOM);
 		    act("$p glows with a pink light and you throw it down.",
@@ -1284,7 +1284,7 @@ void spell_resurrection(byte level, char_data *ch, int type,
 		GET_GOLD(ch) -= cost;
 	    }	    
 
-	    char_to_room(victim, ch->in_room);
+	    victim->char_to_room(ch->in_room);
 	    GET_GOLD(victim)=0;
 	    GET_EXP(victim)=0;
 	    GET_HIT(victim)=1;
@@ -1306,7 +1306,7 @@ void spell_resurrection(byte level, char_data *ch, int type,
 		do_say(victim, "Thank you very much!", 0);
 		GET_HIT(victim) = GET_MAX_HIT(victim) / 2;
 		update_regens(victim, updateHP);
-		update_pos(victim);
+		victim->update_pos();
 	    }
 	    else
 	    {
@@ -1417,8 +1417,8 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	       tmp_ch->desc->connected == CON_PLAYING &&
 	       tmp_ch != ch)
 	    {
-		char_from_room(tmp_ch);
-		char_to_room(tmp_ch, ch->in_room);
+		tmp_ch->char_from_room();
+		tmp_ch->char_to_room(ch->in_room);
 
 		send_to_char(
 		    "You feel strangely disembodied as your world spins around you.\n\r", tmp_ch);
@@ -1605,7 +1605,7 @@ void spell_mount(byte level, char_data *ch, int type,
 	return;
     }
 
-    char_to_room(m, ch->in_room);
+    m->char_to_room(ch->in_room);
     act("In a flash of light, $n appears.", FALSE, m, 0, 0, TO_ROOM);
 
     if(IsHumanoid(ch))
@@ -1814,7 +1814,7 @@ void spell_sunray(byte level, char_data *ch, int type,
 
     if(IsUndead(victim)) {
 	dam = level * 4;
-	damage(ch, victim, dam, SPELL_SUNRAY, NULL);
+	ch->damage(victim, dam, SPELL_SUNRAY, NULL);
     }
 }
 
@@ -2069,7 +2069,7 @@ void spell_cure_light(byte level, char_data *ch, int type,
 
     use_hp(victim, -healpoints);
 
-    update_pos(victim);
+    victim->update_pos();
 
     send_to_char("You feel a little better.\n\r", victim);
     act("$n feels a little better.", TRUE, victim, 0, 0, TO_ROOM);
@@ -2086,7 +2086,7 @@ void spell_cure_serious(byte level, char_data *ch, int type,
     else
 	use_hp(victim, -25);
 
-    update_pos(victim);
+    victim->update_pos();
 
     send_to_char("You feel better.\n\r", victim);
     act("$n feels better.", TRUE, victim, 0, 0, TO_ROOM);
@@ -2103,7 +2103,7 @@ void spell_cure_critic(byte level, char_data *ch, int type,
     else
 	use_hp(victim, -50);
 
-    update_pos(victim);
+    victim->update_pos();
 
     send_to_char("You feel much better.\n\r", victim);
     act("$n feels much better.", TRUE, victim, 0, 0, TO_ROOM);
@@ -2122,7 +2122,7 @@ void spell_heal(byte level, char_data *ch, int type,
     else
 	use_hp(victim, -100);
 
-    update_pos(victim);
+    victim->update_pos();
 
     send_to_char("A warm feeling fills your body.\n\r", victim);
     act("$n is healed.", TRUE, victim, 0, 0, TO_ROOM);
@@ -2184,7 +2184,7 @@ void spell_empathic_heal(byte level, char_data *ch, int type,
 
     spell_cure_blind(level, ch, type, victim, obj);
     spell_remove_poison(level, ch, type, victim, obj);
-    update_pos(victim);
+    victim->update_pos();
 
     if (!IS_IMMORTAL(ch))
     {
@@ -2237,8 +2237,8 @@ void spell_astral_walk(byte level, char_data *ch, int type,
     }
 
     act("$n opens a rift in space and steps in!!",TRUE,ch,0,0,TO_ROOM);
-    char_from_room(ch);
-    char_to_room(ch, victim->in_room);
+    ch->char_from_room();
+    ch->char_to_room(victim->in_room);
     act("You are blinded for a moment as $n appears in a flash of light!",TRUE,ch,0,0,TO_ROOM);
     do_look(ch, "",15);
 }
@@ -2291,8 +2291,8 @@ void spell_word_of_recall(byte level, char_data *ch, int type,
   }
   
   act("$n disappears in a puff of smoke!", TRUE, ch, 0, 0, TO_ROOM);
-  char_from_room(ch);
-  char_to_room(ch, location);
+  ch->char_from_room();
+  ch->char_to_room(location);
   act("$n suddenly appears in a puff of smoke!", TRUE, ch, 0, 0, TO_ROOM);
   do_look(ch, "",15);
 }
@@ -2329,8 +2329,8 @@ void spell_nature_walk(byte level, char_data *ch, int type,
 
     act("Nature comes to the assistance of $n and whisks them away!",
 	TRUE,ch,0,0,TO_ROOM);
-    char_from_room(ch);
-    char_to_room(ch, victim->in_room);
+    ch->char_from_room();
+    ch->char_to_room(victim->in_room);
 
     act("You feel a rush of wind as $n suddenly appears!",TRUE,ch,0,0,TO_ROOM);
     do_look(ch, "",15);
@@ -2370,8 +2370,8 @@ void spell_teleport(byte level, char_data *ch, int type,
     } while (!room || IS_SET(room->room_flags, NO_TRAVEL_IN));
 
     act("$n slowly fades out of existence.", TRUE, victim,0,0,TO_ROOM);
-    char_from_room(victim);
-    char_to_room(victim, to_room);
+    victim->char_from_room();
+    victim->char_to_room(to_room);
 
     act("$n slowly fades in to existence.", TRUE, victim,0,0,TO_ROOM);
     do_look(victim, "", 0);
@@ -2430,7 +2430,7 @@ void RawSummon(char_data *victim, char_data *ch)
 	    for (j=1; j<MAX_WEAR; j++) 
 	    {
 		if (victim->equipment[j]) {
-		    obj=unequip_char(victim, j);
+		    obj=victim->unequip_char(j);
 		    extract_obj(obj);
 		}
 	    }
@@ -2463,9 +2463,9 @@ void RawSummon(char_data *victim, char_data *ch)
     }
 
     act("$n disappears suddenly.",TRUE,victim,0,0,TO_ROOM);
-    char_from_room(victim);
+    victim->char_from_room();
 
-    char_to_room(victim, ch->in_room);
+    victim->char_to_room(ch->in_room);
     act("$n arrives suddenly.",TRUE,victim,0,0,TO_ROOM);
     act("$n has summoned you!",FALSE,ch,0,victim,TO_VICT);
     do_look(victim,"",15);
@@ -2526,7 +2526,7 @@ void spell_animate_dead(byte level, char_data *ch, int type,
     act("With mystic power, $n animates a corpse.",TRUE,ch,0,0,TO_ROOM);
     act("$N slowly rises from the ground.", TRUE, ch, 0, mob, TO_ROOM);
 
-    char_to_room(mob, ch->in_room);
+    mob->char_to_room(ch->in_room);
 
     snprintf(buf, sizeof(buf), 
 	     "%s is here, slowly animating\n\r",OBJ_SHORT(corpse));
@@ -2543,7 +2543,7 @@ void spell_animate_dead(byte level, char_data *ch, int type,
     mob->sex = 0;
 
     // Level Dependence so recheck.
-    SetRacialAttribs(mob);
+    mob->SetRacialAttribs();
 
     MakeCharmed(ch, mob, level, SPELL_ANIMATE_DEAD, -4, TRUE);
 
@@ -2609,7 +2609,7 @@ void spell_possession(byte level, char_data *ch, int type,
     act("$N rises and lets out a furiously insane shriek.",
 	FALSE,ch,0,mob,TO_ROOM);
 
-    char_to_room(mob, ch->in_room);
+    mob->char_to_room(ch->in_room);
 
     snprintf(buf, sizeof(buf), 
 	     "%s is here, grinning evilly\n\r",OBJ_SHORT(corpse));
@@ -2626,7 +2626,7 @@ void spell_possession(byte level, char_data *ch, int type,
     mob->exp = 0;
 
     // level dependence so redone.
-    SetRacialAttribs(mob);
+    mob->SetRacialAttribs();
   
     GET_RACE(mob) = RACE_UNDEAD;
     mob->sex = 0;
@@ -2727,7 +2727,7 @@ void spell_golem(byte level, char_data *ch, int type,
 	send_to_char("This spell is experiencing technical difficulty.\n\r",ch);
 	return;
     }
-    char_to_room(gol, ch->in_room);
+    gol->char_to_room(ch->in_room);
 
     /* add up the armor values in the pieces */
     armor = boots->value[0] + helm->value[0] +
@@ -2743,7 +2743,7 @@ void spell_golem(byte level, char_data *ch, int type,
     gol->exp = 0;
     SET_MAX_LEVEL(gol);
     SET_MOB_LEVEL(gol);
-    SetRacialAttribs(gol);
+    gol->SetRacialAttribs();
   
     act("$n waves $s hands over a pile of armor on the ground...",TRUE,ch,0,0,TO_ROOM);
     act("You wave your hands over a pile of armor...", TRUE, ch, 0, 0, TO_CHAR);
@@ -2796,7 +2796,7 @@ void spell_charm(byte level, char_data *ch, int type,
   if(!CountFollowers(ch, victim))
     return;
 
-  if(check_peaceful(ch, "It's way too serene here for that.\n\r"))
+  if(ch->check_peaceful("It's way too serene here for that.\n\r"))
       return;
   
   if(NewSkillSave(ch, victim, SPELL_CHARM, 0, IMM_CHARM))
@@ -2806,7 +2806,7 @@ void spell_charm(byte level, char_data *ch, int type,
       act("You are angered by $n's attempt to charm you!",TRUE,ch,0,victim,TO_VICT);
       act("$n fails to charm the now angry $N!",TRUE,ch,0,victim,TO_ROOM);
       AddHated(victim, ch);
-      StartFight(ch, victim, 0, true);
+      ch->StartFight(victim, 0, true);
     } else {
       act("You fail to charm $N.",FALSE,ch,0,victim,TO_CHAR);
       act("$n attempts to charm you.",TRUE,ch,0,victim,TO_VICT);
@@ -2836,7 +2836,7 @@ void spell_shocking_grasp(byte level, char_data *ch, int type,
   dam = level + dice(1, 8);
   if (saves_spell(victim, SAVING_SPELL, IMM_ELEC))
     dam /=2;
-  damage(ch, victim, dam, SPELL_SHOCKING_GRASP, NULL);
+  ch->damage(victim, dam, SPELL_SHOCKING_GRASP, NULL);
 }
 
 void spell_electrocute(byte level, char_data *ch, int type,
@@ -2850,7 +2850,7 @@ void spell_electrocute(byte level, char_data *ch, int type,
   dam = dice(level, 6);
   if (saves_spell(victim, SAVING_SPELL, IMM_ELEC))
     dam /=2;
-  damage(ch, victim, dam, SPELL_ELECTROCUTE, NULL);
+  ch->damage(victim, dam, SPELL_ELECTROCUTE, NULL);
 }
 
 void spell_electric_fire(byte level, char_data *ch, int type,
@@ -2864,7 +2864,7 @@ void spell_electric_fire(byte level, char_data *ch, int type,
   dam = dice(level, 9);
   if (saves_spell(victim, SAVING_SPELL, IMM_ELEC))
     dam /=2;
-  damage(ch, victim, dam, SPELL_ELECTRIC_FIRE, NULL);
+  ch->damage(victim, dam, SPELL_ELECTRIC_FIRE, NULL);
 }
 
 void spell_chain_electrocution(byte level, char_data *ch, int type,
@@ -2914,7 +2914,7 @@ void spell_burning_hands(byte level, char_data *ch, int type,
   dam = dice(level, 6);
   dam = fire_affect(ch, victim, dam);
 
-  damage(ch, victim, dam, SPELL_BURNING_HANDS, NULL);
+  ch->damage(victim, dam, SPELL_BURNING_HANDS, NULL);
 }
 
 void spell_fire_wind(byte level, char_data *ch, int type,
@@ -2927,7 +2927,7 @@ void spell_fire_wind(byte level, char_data *ch, int type,
 
   dam = dice(level, 9);
   dam = fire_affect(ch, victim, dam);
-  damage(ch, victim, dam, SPELL_FIRE_WIND, NULL);
+  ch->damage(victim, dam, SPELL_FIRE_WIND, NULL);
 }
 
 void spell_flamestrike(byte level, char_data *ch, int type,
@@ -2940,7 +2940,7 @@ void spell_flamestrike(byte level, char_data *ch, int type,
 
   dam = dice(level, 12);
   dam = fire_affect(ch, victim, dam);
-  damage(ch, victim, dam, SPELL_FLAMESTRIKE, NULL);
+  ch->damage(victim, dam, SPELL_FLAMESTRIKE, NULL);
 }
 
 void spell_fireball(byte level, char_data *ch, int type,
@@ -2953,7 +2953,7 @@ void spell_fireball(byte level, char_data *ch, int type,
 
   dam = dice(level, 15);
   dam = fire_affect(ch, victim, dam);
-  damage(ch, victim, dam, SPELL_FIREBALL, NULL);
+  ch->damage(victim, dam, SPELL_FIREBALL, NULL);
 }
 
 void spell_lava_storm(byte level, char_data *ch, int type,
@@ -2983,7 +2983,7 @@ void spell_chill_touch(byte level, char_data *ch, int type,
     assert(level >= 0);
 
   dam = dice(level, 3);
-  if(!damage(ch, victim, dam, SPELL_CHILL_TOUCH, NULL))
+  if(!ch->damage(victim, dam, SPELL_CHILL_TOUCH, NULL))
       cold_effect (level, victim);
 }
 
@@ -2996,7 +2996,7 @@ void spell_frost_cloud(byte level, char_data *ch, int type,
     assert(level >= 0);
 
   dam = dice(level, 6);
-  if(!damage(ch, victim, dam, SPELL_FROST_CLOUD, NULL))
+  if(!ch->damage(victim, dam, SPELL_FROST_CLOUD, NULL))
       cold_effect (level, victim);
 }
 
@@ -3027,7 +3027,7 @@ void spell_harmful_touch(byte level, char_data *ch, int type,
     assert(level >= 0);
 
   dam = dice(level, 3);
-  damage(ch, victim, dam, SPELL_HARMFUL_TOUCH, NULL);
+  ch->damage(victim, dam, SPELL_HARMFUL_TOUCH, NULL);
 }
 
 void spell_decay(byte level, char_data *ch, int type,
@@ -3039,7 +3039,7 @@ void spell_decay(byte level, char_data *ch, int type,
     assert(level >= 0);
 
   dam = dice(level, 5);
-  damage(ch, victim, dam, SPELL_WITHER, NULL);
+  ch->damage(victim, dam, SPELL_WITHER, NULL);
 }
 
 void spell_rupture(byte level, char_data *ch, int type,
@@ -3051,7 +3051,7 @@ void spell_rupture(byte level, char_data *ch, int type,
     assert(level >= 0);
 
   dam = dice(level, 7);
-  damage(ch, victim, dam, SPELL_RUPTURE, NULL);
+  ch->damage(victim, dam, SPELL_RUPTURE, NULL);
 }
 
 void spell_implode(byte level, char_data *ch, int type,
@@ -3063,7 +3063,7 @@ void spell_implode(byte level, char_data *ch, int type,
     assert(level >= 0);
 
   dam = dice(level, 9);
-  damage(ch, victim, dam, SPELL_IMPLODE, NULL);
+  ch->damage(victim, dam, SPELL_IMPLODE, NULL);
 }
 
 void spell_disintegrate(byte level, char_data *ch, int type,
@@ -3075,7 +3075,7 @@ void spell_disintegrate(byte level, char_data *ch, int type,
     assert(level >= 0);
 
   dam = dice(level, 11);
-  damage(ch, victim, dam, SPELL_DISINTEGRATE, NULL);
+  ch->damage(victim, dam, SPELL_DISINTEGRATE, NULL);
 }
 
 /*******************/
@@ -3091,7 +3091,7 @@ void spell_acid_blast(byte level, char_data *ch, int type,
     assert(level >= 0);
 
   dam = dice(level, 6);
-  damage(ch, victim, dam, SPELL_ACID_BLAST, NULL);
+  ch->damage(victim, dam, SPELL_ACID_BLAST, NULL);
 }
 
 void spell_acid_rain(byte level, char_data *ch, int type,
@@ -3127,14 +3127,14 @@ void spell_energy_drain(byte level, char_data *ch, int type,
       !IS_IMMORTAL(ch)) {
     if (number(1,4)==1) {
       send_to_char("Your energy drain backfires causing you excrutiating pain!\n\r",ch);
-      damage(ch, ch, dam, SPELL_ENERGY_DRAIN, NULL);
+      ch->damage(ch, dam, SPELL_ENERGY_DRAIN, NULL);
     } else {
       send_to_char("Your energy drain backfires and almost hits you!\n\r",ch);
     }
     return;
   }
 
-  damage(ch, victim, dam, SPELL_ENERGY_DRAIN, NULL);
+  ch->damage(victim, dam, SPELL_ENERGY_DRAIN, NULL);
 }
 
 /*** drains hp from the victim and adds them to the caster ***/
@@ -3149,7 +3149,7 @@ void spell_vampyric_touch(byte level, char_data *ch, int type,
     dam = dice(level,6);
 
     hp_before=GET_HIT(victim);
-    if(!damage(ch, victim, dam, SPELL_VAMPYRIC_TOUCH, NULL))
+    if(!ch->damage(victim, dam, SPELL_VAMPYRIC_TOUCH, NULL))
 	hp_after=GET_HIT(victim);
     else
 	hp_after = 0;
@@ -3209,7 +3209,7 @@ void spell_poison_gas(byte level, char_data *ch, int type,
 		send_to_char( "You absorb some of the cloud, but escape harm.\n\r", vict );
 	    else
 	    {
-		StartFight(vict, ch, false, false);
+		vict->StartFight(ch, false, false);
 		poison_effect (level, ch, vict);
 	    }
 	}
@@ -3294,7 +3294,7 @@ void spell_call_lightning(byte level, char_data *ch, int type,
   else
     dam = dice(level, 18);
 
-  damage(ch, victim, dam, SPELL_CALL_LIGHTNING, NULL);
+  ch->damage(victim, dam, SPELL_CALL_LIGHTNING, NULL);
 }
 
 void spell_thorn(byte level, char_data *ch, int type,
@@ -3314,7 +3314,7 @@ void spell_thorn(byte level, char_data *ch, int type,
 
   dam = dice(level, 6);
 
-  damage(ch, victim, dam, SPELL_THORN, NULL);
+  ch->damage(victim, dam, SPELL_THORN, NULL);
 }
 
 void spell_vine(byte level, char_data *ch, int type,
@@ -3339,7 +3339,7 @@ void spell_vine(byte level, char_data *ch, int type,
 
   use_move(victim, dam / 3);
   
-  damage(ch, victim, dam, SPELL_VINE, NULL);
+  ch->damage(victim, dam, SPELL_VINE, NULL);
 }
 
 void spell_creep(byte level, char_data *ch, int type,
@@ -3514,8 +3514,8 @@ void spell_recall_group(byte level, char_data *ch, int type,
 	    {
 		act("$n disappears in a puff of smoke!",
 		    TRUE, tch, 0, 0, TO_ROOM);
-		char_from_room(tch);
-		char_to_room(tch, location);
+		tch->char_from_room();
+		tch->char_to_room(location);
 		act("$n suddenly appears in a puff of smoke!",
 		    TRUE, tch, 0, 0, TO_ROOM);
 		do_look(tch, "",15);
@@ -3526,8 +3526,8 @@ void spell_recall_group(byte level, char_data *ch, int type,
     if(!ch->fighting)
     {
 	act("$n disappears in a puff of smoke!", TRUE, ch, 0, 0, TO_ROOM);
-	char_from_room(ch);
-	char_to_room(ch, location);
+	ch->char_from_room();
+	ch->char_to_room(location);
 	act("$n suddenly appears in a puff of smoke!",
 	    TRUE, ch, 0, 0, TO_ROOM);
 	do_look(ch, "",15);
@@ -3644,7 +3644,7 @@ void spell_dispel_magic(byte level, char_data *ch, int type,
     agg = FALSE;
 
     if(!IS_PC(victim) &&
-       check_peaceful(ch, "Impolite magic is banned here.\n\r"))
+        ch->check_peaceful("Impolite magic is banned here.\n\r"))
 	return;
     
     if(GET_TRUST(victim) > GET_TRUST(ch))
@@ -3694,7 +3694,7 @@ void spell_dispel_magic(byte level, char_data *ch, int type,
     }
 
     if (agg && !IS_PC(victim) && !victim->fighting)
-	StartFight(ch, victim, 0, true);
+	ch->StartFight(victim, 0, true);
 }
 
 /***************************/
@@ -3856,5 +3856,5 @@ void spell_slow(byte level, char_data *ch, int type,
 	TRUE, victim, 0, 0, TO_ROOM);
 
     if (!victim->fighting)
-	set_fighting(victim, ch);
+	victim->set_fighting(ch);
 }

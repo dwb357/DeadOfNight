@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/04/18 19:07:00 $
-*  $Revision: 1.8 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.9 $
 */
 #include "config.h"
 
@@ -96,7 +96,7 @@ int can_do(struct char_data *ch, int skill, bool quiet, bool concentration)
 	return (FALSE);
     }
 
-    if (IS_SET(ability->targets,TAR_VIOLENT) && check_peaceful(ch,"")) {
+    if (IS_SET(ability->targets,TAR_VIOLENT) && ch->check_peaceful("")) {
 	if(!quiet)
 	    send_to_char("It is too peaceful here for such an action.\n\r", ch);
 	return (FALSE);

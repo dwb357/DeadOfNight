@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:03 $
-*  $Revision: 1.49.2.2 $
+*  $Date: 2001/12/26 14:39:37 $
+*  $Revision: 1.49.2.3 $
  */
 
 #include "config.h"
@@ -183,34 +183,34 @@ void obj_from_room(obj_data *object)
 }
 
 
-void raw_equip(char_data* ch, obj_data* obj, int pos)
+void char_data::raw_equip(obj_data* obj, int pos)
 {
     int j;
     room_data* rp;
     if (pos!=LOADED&&!can_wear_pos(obj,pos))
-        print_log("%s is somehow wearing %s in illegal slot %d.",GET_NAME(ch),OBJ_NAME(obj),pos);
-    ch->equipment[pos] = obj->Ident();
-    obj->equipped_by = ch->Ident();
+        print_log("%s is somehow wearing %s in illegal slot %d.",GET_NAME(this),OBJ_NAME(obj),pos);
+    equipment[pos] = obj->Ident();
+    obj->equipped_by = Ident();
     obj->eq_pos = pos;
   
-    ch->armor -= apply_ac(obj);
+    armor -= apply_ac(obj);
   
     for(j=0; j<MAX_OBJ_AFFECT; j++)
-	affect_modify(ch, obj->affected[j].location,
+	affect_modify(this, obj->affected[j].location,
 		      obj->affected[j].modifier, 0, TRUE);
 
     if (GET_ITEM_TYPE(obj) == ITEM_WEAPON) {
-        if (IsRacialWeapon(ch, obj) &&
+        if (IsRacialWeapon(obj) &&
 	    (pos == WEAR_ONHAND || pos == WEAR_OFFHAND)) {
-          ch->damroll += 2;
-          GET_HITROLL(ch) += 2;
+          damroll += 2;
+          GET_HITROLL(this) += 2;
         }   
 	/* some nifty manuevering for strength */
-	if (IS_NPC(ch) && !IS_SET(ch->mob_act, ACT_POLYSELF))
-	    GiveMinStrToWield(obj, ch);
+	if (IS_NPC(this) && !IS_SET(mob_act, ACT_POLYSELF))
+	    GiveMinStrToWield(obj, this);
     }
 	
-    if((rp = real_roomp(ch->in_room)))
+    if((rp = real_roomp(in_room)))
     {
 	if(IS_SET(obj->extra_flags, ITEM_GLOW))
 	    rp->light += glow_brightness;
@@ -219,42 +219,42 @@ void raw_equip(char_data* ch, obj_data* obj, int pos)
     }
 
     if(obj->loader.length() == 0)
-	obj->loader = real_character(ch)->name;
+	obj->loader = real_character(this)->name;
 }    
 
-obj_data *unequip_char(char_data *ch, int pos)
+obj_data* char_data::unequip_char(int pos)
 {
     int j;
     obj_data *obj;
     room_data* rp;
     
     assert(pos>0 && pos<MAX_WEAR);
-    /* assert(ch->equipment[pos]); */
-    if(!(obj=FindObject(ch->equipment[pos]))) {
-	print_log("Trying to unequip something that does not exist from %s position: %d",GET_NAME(ch),pos);
+    /* assert(equipment[pos]); */
+    if(!(obj=FindObject(equipment[pos]))) {
+	print_log("Trying to unequip something that does not exist from %s position: %d",GET_NAME(this),pos);
 	return NULL;
     }
   
 
     assert(!obj->in_obj && obj->in_room == NOWHERE && !obj->carried_by);
 
-    ch->armor += apply_ac(obj);
+    armor += apply_ac(obj);
   
-    if (GET_ITEM_TYPE(obj) == ITEM_WEAPON && IsRacialWeapon(ch, obj)) {
-	ch->damroll -= 2;
-	GET_HITROLL(ch) -= 2;
+    if (GET_ITEM_TYPE(obj) == ITEM_WEAPON && IsRacialWeapon(obj)) {
+	damroll -= 2;
+	GET_HITROLL(this) -= 2;
     }
 
-    ch->equipment[pos] = 0;
+    equipment[pos] = 0;
     obj->equipped_by = 0;
     obj->eq_pos = -1;
   
     for(j=0; j<MAX_OBJ_AFFECT; j++)
-	affect_modify(ch, obj->affected[j].location,
+	affect_modify(this, obj->affected[j].location,
 		      obj->affected[j].modifier, 0, FALSE);
 
 	
-    if((rp = real_roomp(ch->in_room)))
+    if((rp = real_roomp(in_room)))
     {
 	if(IS_SET(obj->extra_flags, ITEM_GLOW))
 	    rp->light -= glow_brightness;
@@ -267,7 +267,7 @@ obj_data *unequip_char(char_data *ch, int pos)
 
 
 /* move a player out of a room */
-void char_from_room(char_data *ch)
+void char_data::char_from_room()
 {
     CHARLIST* i;
     room_data *rp;
@@ -275,60 +275,60 @@ void char_from_room(char_data *ch)
     int	j;
     CHARLIST::iterator	it;
 
-    if (ch->in_room == NOWHERE) 
+    if (in_room == NOWHERE) 
     {
 	log("NOWHERE extracting char from room (char_from_room)");
 	return;
     }
   
-    rp = real_roomp(ch->in_room);
+    rp = real_roomp(in_room);
     if (rp==NULL) {
 	print_log("ERROR: char_from_room: %s was not in a valid room (%ld)",
-		  GET_NAME(ch), ch->in_room);
+		  GET_NAME(this), in_room);
 	return;
     }
   
-    if(!IS_SET(ch->mob_act, ACT_LURKER))
+    if(!IS_SET(mob_act, ACT_LURKER))
 	i = &rp->people;
     else
 	i = &rp->lurkers;
     
-    if((it = find(i->begin(), i->end(), ch->Ident())) == i->end())
+    if((it = find(i->begin(), i->end(), Ident())) == i->end())
     {
 	print_log("char_from_room: char (%s) not in room #%d",
-		  GET_NAME(ch), ch->in_room);
+		  GET_NAME(this), in_room);
 	return;
     }
     
-    stop_fighting(ch);
-    stop_opponents(ch, ch->in_room);
+    stop_fighting();
+    stop_opponents(in_room);
 
 
-    if(!IS_SET(ch->mob_act, ACT_LURKER))
+    if(!IS_SET(mob_act, ACT_LURKER))
     {
-	if(IS_PC(ch))
+	if(IS_PC(this))
 	{
 	    if(rp->zone < (int) zone_table.size())
 		zone_table[rp->zone].pcs_in_zone--;
 	    rp->pcs_in_room--;
 	}
 
-	OccurToRoom(rp, ch, occurLeft, 0, NULL);
+	OccurToRoom(rp, this, occurLeft, 0, NULL);
 	
 	CHAR_IN_CHARLIST(tch, rp->people)
-	    if(tch != ch)
-		OccurToMob(tch, ch, occurLeft, 0, NULL);
+	    if(tch != this)
+		OccurToMob(tch, this, occurLeft, 0, NULL);
 	END;
 
 	OBJ_IN_OBJLIST(obj, rp->contents)
-	    OccurToObj(obj, ch, occurLeft, 0, NULL);
+	    OccurToObj(obj, this, occurLeft, 0, NULL);
 	END;
 
 	rp->mob_count--;
     
 	for(j = 1 ; j < MAX_WEAR ; ++j)
 	{
-	    obj = FindObject(ch->equipment[j]);
+	    obj = FindObject(equipment[j]);
 	
 	    if(obj)
 	    {
@@ -339,37 +339,37 @@ void char_from_room(char_data *ch)
 	    }
 	}
 
-	OccurToMob(ch, NULL, occurLeft, 0, NULL);
+	OccurToMob(this, NULL, occurLeft, 0, NULL);
     }
     
     /* remove from the list */
     i->erase(it);
 
-    if(!IS_SET(ch->mob_act, ACT_LURKER))
+    if(!IS_SET(mob_act, ACT_LURKER))
     {
-	OccurToRoom(rp, ch, occurHaveLeft, 0, NULL);
+	OccurToRoom(rp, this, occurHaveLeft, 0, NULL);
 	
 	CHAR_IN_CHARLIST(tch, rp->people)
-	    if(tch != ch)
-		OccurToMob(tch, ch, occurHaveLeft, 0, NULL);
+	    if(tch != this)
+		OccurToMob(tch, this, occurHaveLeft, 0, NULL);
 	END;
 
 	OBJ_IN_OBJLIST(obj, rp->contents)
-	    OccurToObj(obj, ch, occurHaveLeft, 0, NULL);
+	    OccurToObj(obj, this, occurHaveLeft, 0, NULL);
 	END;
 
-	OccurToMob(ch, NULL, occurHaveLeft, 0, NULL);
+	OccurToMob(this, NULL, occurHaveLeft, 0, NULL);
     }
     else
-	REMOVE_BIT(ch->mob_act, ACT_LURKER);
+	REMOVE_BIT(mob_act, ACT_LURKER);
     
 
-    ch->in_room = NOWHERE;
+    in_room = NOWHERE;
 }
 
 
 /* place a character in a room */
-void char_lurk_room(char_data* ch, int room)
+void char_data::char_lurk_room(int room)
 {
     room_data	*rp;
     
@@ -380,27 +380,27 @@ void char_lurk_room(char_data* ch, int room)
 	rp = real_roomp(room);
 	if (!rp) 
 	{
-	    slog("Unknown room number for char_to_room");
+	    slog("Unknown room number for char_lurk_room");
 	    exit(0);
 	}
     }
 
-    rp->lurkers.push_front(ch->Ident());
-    ch->in_room = room;
+    rp->lurkers.push_front(Ident());
+    in_room = room;
 
-    SET_BIT(ch->mob_act, ACT_LURKER);
+    SET_BIT(mob_act, ACT_LURKER);
     
-    update_regens(ch, updateAll);
+    update_regens(this, updateAll);
 }
 
-void char_to_room(char_data *ch, int room)
+void char_data::char_to_room(int room)
 {
     room_data	*rp;
     obj_data*	obj;
 
-    if(ch->in_room != NOWHERE)
+    if(in_room != NOWHERE)
 	print_log("moving %s from %d to %d (this is bad :)",
-		  GET_NAME(ch), ch->in_room, room);
+		  GET_NAME(this), in_room, room);
 	
     rp = real_roomp(room);
     if (!rp) 
@@ -414,10 +414,10 @@ void char_to_room(char_data *ch, int room)
 	}
     }
 
-    rp->people.push_front(ch->Ident());
-    ch->in_room = room;
+    rp->people.push_front(Ident());
+    in_room = room;
 
-    if(IS_PC(ch))
+    if(IS_PC(this))
     {
 	if(rp->zone < (int) zone_table.size())
 	    zone_table[rp->zone].pcs_in_zone++;
@@ -426,25 +426,25 @@ void char_to_room(char_data *ch, int room)
     rp->mob_count++;
     
     // notify the room
-    OccurToRoom(rp, ch, occurEnter, 0, NULL);
+    OccurToRoom(rp, this, occurEnter, 0, NULL);
     
     // start up any mobs in the room
     CHAR_IN_CHARLIST(mob, rp->people)
-	if(mob != ch)
-	    OccurToMob(mob, ch, occurEnter, 0, NULL);
+	if(mob != this)
+	    OccurToMob(mob, this, occurEnter, 0, NULL);
 
 	if(!mob->timers[ACTIVITY_TIMER])
-	    queue_mobile_activity(mob);
+	    mob->queue_mobile_activity();
     END;
 
     // notify any objects in the room
     OBJ_IN_OBJLIST(obj, rp->contents)
-	OccurToObj(obj, ch, occurEnter, 0, NULL);
+	OccurToObj(obj, this, occurEnter, 0, NULL);
     END;
 
     for(int i = 1 ; i < MAX_WEAR ; ++i)
     {
-	obj = FindObject(ch->equipment[i]);
+	obj = FindObject(equipment[i]);
 	
 	if(obj)
 	{
@@ -455,18 +455,18 @@ void char_to_room(char_data *ch, int room)
 	}
     }
 
-    OccurToMob(ch, NULL, occurEnter, 0, NULL);
+    OccurToMob(this, NULL, occurEnter, 0, NULL);
     
-    queue_teleports(rp, ch);
+    queue_teleports(rp, this);
 
-    update_regens(ch, updateAll);
+    update_regens(this, updateAll);
 
-    StartVampire(ch);
+    StartVampire(this);
 
     //moved from rawmove so that camo is lost properly - Smith 
-    if(affected_by_spell(ch, SKILL_CAMOUFLAGE) && !wilderness(ch)) {
-        send_to_char("As you leave the wilds, your camouflage is lost.\n\r",ch);
-        affect_from_char(ch, SKILL_CAMOUFLAGE);
+    if(affected_by_spell(this, SKILL_CAMOUFLAGE) && !wilderness(this)) {
+        send_to_char("As you leave the wilds, your camouflage is lost.\n\r",this);
+        affect_from_char(this, SKILL_CAMOUFLAGE);
     }
 
 }

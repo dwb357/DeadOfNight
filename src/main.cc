@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/13 21:56:19 $
-*  $Revision: 1.40 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.41 $
 */
 
 #include "config.h"
@@ -492,8 +492,8 @@ void game_loop(int s)
 		{
 	      
 		    if (point->character->in_room != NOWHERE)
-		        char_from_room(point->character);
-		    char_to_room(point->character, point->character->was_in_room);
+			point->character->char_from_room();
+		    point->character->char_to_room(point->character->was_in_room);
 		    point->character->was_in_room = NOWHERE;
 		    act("$n has returned.", TRUE, point->character, 0, 0, TO_ROOM);
 		}

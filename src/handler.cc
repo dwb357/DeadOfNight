@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 15:06:49 $
-*  $Revision: 1.67.2.3 $
+*  $Date: 2001/12/26 16:51:10 $
+*  $Revision: 1.67.2.4 $
  ************************************************************************* */
 
 #include "config.h"
@@ -113,7 +113,7 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
 	}
 	
 	if(bitv & AFF_PARALYSIS)
-	    update_pos(ch);
+	    ch->update_pos();
 
 	switch(loc)
 	{
@@ -170,7 +170,7 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
 		ch->hit = GET_MAX_HIT(ch);
 	    if(mod < 0 && add)
 	    {
-		update_pos(ch);
+		ch->update_pos();
 		if(GET_POS(ch) == POSITION_DEAD)
 		{
 		    die(ch);
@@ -179,7 +179,7 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
 	    }
 	    else if(ch->hit < -10)
 		ch->hit = -9;
-	    update_pos(ch);
+	    ch->update_pos();
 	    break;
 	    
 	case APPLY_MOVE:
@@ -437,13 +437,13 @@ void equip_align_update(struct char_data *ch)
      if (equip_align_fail(ch, item)) {
        act("You feel sickened at the thought of wearing $p, and throw it to the ground!",FALSE, ch, item, 0, TO_CHAR);
        act("$n scowls in disgust, removes $p and throws it to the ground!",FALSE, ch, item, 0, TO_ROOM);
-       obj_to_room(unequip_char(ch, pos), ch->in_room);
+       obj_to_room(ch->unequip_char(pos), ch->in_room);
       } else 
        if (!IsLevelOk(ch, item, false)) 
          if (ch->in_room != NOWHERE ) {
            act("You hear insane laughter in your mind as $p is filled with the spirit of Loki and falls from your grasp!", FALSE, ch, item, 0, TO_CHAR);
            act("$n suddenly looks very sheepish and insecure...\n\r$n removes $p and stows it away.", FALSE, ch, item, 0, TO_ROOM);
-           obj_to_char(unequip_char(ch, pos), ch);
+           obj_to_char(ch->unequip_char(pos), ch);
          } else {
            log("MAJOR ERROR: ch->in_room = NOWHERE when level drained and humming show tunes.");
            extract_obj(item);
@@ -490,7 +490,7 @@ void equip_char(struct char_data *ch, struct obj_data *obj, int pos)
   
   if(GET_ITEM_TYPE(obj) == ITEM_WEAPON &&
      (pos == WEAR_ONHAND || pos == WEAR_OFFHAND)) {
-    if(IsRacialWeapon(ch, obj))
+    if(ch->IsRacialWeapon(obj))
       send_to_char("Your confidence swells as you wield the weaponry of your ancestors.\n\r", ch);
   }
 
@@ -499,7 +499,7 @@ void equip_char(struct char_data *ch, struct obj_data *obj, int pos)
     act("$n scowls in disgust, removes $p and throws it to the ground!", FALSE, ch, obj, 0, TO_ROOM);
     obj_to_room(obj, ch->in_room);
   } else
-    raw_equip(ch, obj, pos);
+    ch->raw_equip(obj, pos);
 }
 
 /* Extract a ch completely from the world, and leave his stuff behind */
@@ -512,7 +512,7 @@ void extract_char(struct char_data *ch)
     if(ch!=FindChar(ch->Ident())) {
         print_log("Extracting %s not in world!",GET_NAME(ch));
         print_log("Bringing %s to world temporarily",GET_NAME(ch));
-        char_to_world(ch);
+        ch->char_to_world();
     }
   
     if (!ch->followers.empty() || ch->master)
@@ -546,7 +546,7 @@ void extract_char(struct char_data *ch)
     /* Must remove from room before removing the equipment! */
     was_in = ch->in_room;
     if(real_roomp(was_in))
-	char_from_room(ch);
+	ch->char_from_room();
 
     if(IS_PC(ch))
 	count_objects = FALSE;
@@ -567,7 +567,7 @@ void extract_char(struct char_data *ch)
   
     for (j=1; j<MAX_WEAR; j++)
 	if ((ch->equipment[j]))
-	    extract_obj(unequip_char(ch, j));
+	    extract_obj(ch->unequip_char(j));
 
     /* and affects */
     while((af = ch->affected) != 0)
@@ -576,8 +576,8 @@ void extract_char(struct char_data *ch)
     if(IS_PC(ch))
 	count_objects = TRUE;
     
-    stop_fighting(ch);
-    stop_charging(ch);
+    ch->stop_fighting();
+    ch->stop_charging();
     
     if (MOUNTED(ch))
 	Dismount(ch, POSITION_STANDING);    
@@ -586,7 +586,7 @@ void extract_char(struct char_data *ch)
 	ThrowRider(ch, POSITION_STANDING);
 
     /* pull the char from the list */
-    char_from_world(ch);
+    ch->char_from_world();
     
     affect_remove_all(ch);
     
@@ -631,7 +631,7 @@ void update_speed(struct char_data* ch)
 	return;
     
     // figure base speed for class, etc.
-    ch->mult_att = get_speed(ch);
+    ch->mult_att = ch->get_speed();
 
     // update for direct affects
     for(aff = ch->affected ; aff ; aff = aff->next())
@@ -659,7 +659,7 @@ void disable_equipment(char_data* ch, obj_data** char_eq)
     for(int i = 1 ; i < MAX_WEAR ; i++) 
     {
 	if (ch->equipment[i])
-	    char_eq[i] = unequip_char(ch, i);
+	    char_eq[i] = ch->unequip_char(i);
 	else
 	    char_eq[i] = 0;
     }
@@ -669,7 +669,7 @@ void enable_equipment(char_data* ch, obj_data** char_eq)
 {
     for(int i = 1 ; i < MAX_WEAR ; i++) 
 	if(char_eq[i])
-	    raw_equip(ch, char_eq[i], i);
+	    ch->raw_equip(char_eq[i], i);
 }
 
 affected_type* find_affect(char_data* ch, short skill)

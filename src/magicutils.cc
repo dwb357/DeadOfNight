@@ -4,8 +4,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:04 $
-*  $Revision: 1.28.2.1 $
+*  $Date: 2001/12/26 16:21:13 $
+*  $Revision: 1.28.2.2 $
 */
 
 #include "config.h"
@@ -52,7 +52,7 @@ void SwitchStuff( char_data *giver, char_data *taker)
   
     for (j = 1; j< MAX_WEAR; j++) {
 	if (giver->equipment[j]) {
-	    obj = unequip_char(giver, j);
+	    obj = giver->unequip_char(j);
 	    obj_to_char(obj, taker);
 	}
     }
@@ -104,11 +104,11 @@ void SwitchStuff( char_data *giver, char_data *taker)
 	SET_MAX_LEVEL(taker);
 
 	// reset racial abilities, some may be level-specific
-	SetRacialAttribs(taker);
+	taker->SetRacialAttribs();
 
 	// copy skills
 	if (!taker->skills)
-	    SpaceForSkills(taker);
+	    taker->SpaceForSkills();
 	for (j = 0; j< MAX_SKILLS; j++) {
 	    taker->skills[j].learned = giver->skills[j].learned;
 	    taker->skills[j].recognize = giver->skills[j].recognize;
@@ -157,7 +157,7 @@ void SwitchStuff( char_data *giver, char_data *taker)
 void FailCharm(char_data *victim, char_data *ch)
 {
   if (IS_NPC(victim)) {
-      StartFight(ch, victim, 0, true);
+      ch->StartFight(victim, 0, true);
   } else {
     send_to_char("You feel charmed, but the feeling fades.\n\r",victim);
   }
@@ -169,7 +169,7 @@ void FailSleep(char_data *victim, char_data *ch)
   send_to_char("You feel sleepy for a moment,but then you recover\n\r",victim);
   if (IS_NPC(victim))
     if ((!victim->fighting) && (GET_POS(victim) > POSITION_SLEEPING))
-	StartFight(ch, victim, 0, true);
+	ch->StartFight(victim, 0, true);
 }
 
 
@@ -178,14 +178,14 @@ void FailPara(char_data *victim, char_data *ch)
   send_to_char("You feel frozen for a moment,but then you recover\n\r",victim);
   if (IS_NPC(victim))
     if ((!victim->fighting) && (GET_POS(victim) > POSITION_SLEEPING))
-	StartFight(ch, victim, 0, true);
+	ch->StartFight(victim, 0, true);
 }
 
 void FailCalm(char_data *victim, char_data *ch)
 {
     send_to_char("You feel happy and easygoing, but the effect soon fades.\n\r",victim);
     if (IS_NPC(victim))
-	StartFight(ch, victim, 0, true);
+	ch->StartFight(victim, 0, true);
 }
 
 int summon_check(char_data* ch)

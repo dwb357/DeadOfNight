@@ -4,9 +4,9 @@
 *         Controls earthquakes now too.                                   *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: sedmonds $							  *
-*  $Date: 2001/12/20 21:07:25 $						  *
-*  $Revision: 1.29 $							  *
+*  $Author: smith $							  *
+*  $Date: 2001/12/25 14:03:43 $						  *
+*  $Revision: 1.28.2.1 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -111,7 +111,7 @@ void another_hour(int mode)
 			else if(!IS_GOD(mob))
 			{
 			    use_hp(mob, number(10, 45));
-			    update_pos(mob);
+			    mob->update_pos();
 			    if(GET_POS(mob)==POSITION_DEAD) {
 				/* Colorizes earthquake death messages - Sadis 9/25/01 */
 //				act( ACT_RED "### $N was just killed in the earthquake!\n\r" ACT_NORMAL, FALSE, mob, NULL, mob, TO_WORLD | ACT_TO_ROOM );

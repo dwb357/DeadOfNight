@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
- *  $Author: sedmonds $
- *  $Date: 2001/11/29 05:15:35 $
- *  $Revision: 1.40 $
+ *  $Author: smith $
+ *  $Date: 2001/12/09 14:23:27 $
+ *  $Revision: 1.41 $
  */
 
 #include "config.h"
@@ -133,7 +133,7 @@ int GainLevel(struct char_data *ch, int clss, struct char_data* mast)
     GET_EXP(ch) -= exp;
 
     send_to_char("You raise a level\n\r", ch);
-    advance_level(ch, clss);
+    ch->advance_level(clss);
 
     {
 	char	buf[256];

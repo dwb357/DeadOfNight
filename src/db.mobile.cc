@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:03 $
-*  $Revision: 1.80.2.2 $
+*  $Date: 2001/12/26 16:21:12 $
+*  $Revision: 1.80.2.3 $
  */
 
 #include "config.h"
@@ -67,8 +67,6 @@ char_data* parse_mobile(FILE* fp, int nr);
 char_data* create_mobile(void);
 void clone_opinion(Opinion* op);
 
-void cancel_mobile_activity(char_data* mobile);
-void queue_mobile_activity(char_data* mob);
 int next_mobile_activity(char_data* mob);
 
 void ComputeExp(char_data* mob);
@@ -114,7 +112,7 @@ char_data* make_mobile(int nr, int type)
 	mob = 0;
     
     if(mob)
-	char_to_world(mob);
+	mob->char_to_world();
 	
     return mob;
 }
@@ -202,7 +200,7 @@ char_data* parse_mobile(FILE* mob_f, int nr)
 	GETN(lev);
 	GET_LEVEL(mob, WARRIOR_LEVEL_IND) = lev;
 
-	SetAttributes(mob);
+	mob->SetAttributes();
  
 	GETN(mob->hitroll);
 	mob->hitroll = 20 - mob->hitroll;
@@ -560,7 +558,7 @@ char_data* parse_mobile(FILE* mob_f, int nr)
     SET_MAX_LEVEL(mob);
     SET_MOB_LEVEL(mob);
     // Level Dependence so moved here;
-    SetRacialAttribs(mob);
+    mob->SetRacialAttribs();
 #if BYTE_COUNT
     fprintf(stderr,"Mobile [%d]: byte count: %d\n", mob_index[nr].virt, bc);
 #endif
@@ -624,12 +622,12 @@ int virt_mobile(int real)
     return mob_index.rtov(real);
 }
 
-int MobVnum(char_data *c)
+int char_data::MobVnum()
 {
-  if (IS_NPC(c)) {
-      return(virt_mobile(c->nr));
+  if (IS_NPC(this)) {
+      return virt_mobile(nr);
   }
-  return(0);
+  return 0;
 }
 
 
@@ -763,7 +761,7 @@ void char_data::clear(void)
     max_move = 0;
     regen_move = 0;
     
-    armor = default_ac(this);
+    armor = default_ac();
     hitroll = 0;
     damroll = 0;
     
@@ -1106,58 +1104,58 @@ void char_data::WriteFields(CTaggedFile& oFile)
 {
 }
 
-void SetAttributes(char_data* mob)
+void char_data::SetAttributes()
 {
-    int lev = GetMaxLevel(mob);
+    int lev = GetMaxLevel(this);
 
     /* lets give these guys some random stats to make things interesting */
     if(lev<10) 
     {
-	mob->abilities.str  = number(9,13);
-	mob->abilities.intel  = number(9,13);
-	mob->abilities.wis  = number(9,13);
-	mob->abilities.dex  = number(9,13);
-	mob->abilities.con  = number(9,13);
+	abilities.str  = number(9,13);
+	abilities.intel  = number(9,13);
+	abilities.wis  = number(9,13);
+	abilities.dex  = number(9,13);
+	abilities.con  = number(9,13);
     }
     else if(lev<20)
     {
-	mob->abilities.str  = number(11,15);
-	mob->abilities.intel  = number(11,15);
-	mob->abilities.wis  = number(11,15);
-	mob->abilities.dex  = number(11,15);
-	mob->abilities.con  = number(11,15);
+	abilities.str  = number(11,15);
+	abilities.intel  = number(11,15);
+	abilities.wis  = number(11,15);
+	abilities.dex  = number(11,15);
+	abilities.con  = number(11,15);
     }
     else if(lev<30)
     {
-	mob->abilities.str  = number(11,21);
-	mob->abilities.intel  = number(11,21);
-	mob->abilities.wis  = number(11,21);
-	mob->abilities.dex  = number(11,21);
-	mob->abilities.con  = number(11,21);
+	abilities.str  = number(11,21);
+	abilities.intel  = number(11,21);
+	abilities.wis  = number(11,21);
+	abilities.dex  = number(11,21);
+	abilities.con  = number(11,21);
     }
     else if(lev<40)
     {
-	mob->abilities.str  = number(11,23);
-	mob->abilities.intel  = number(11,23);
-	mob->abilities.wis  = number(11,23);
-	mob->abilities.dex  = number(11,23);
-	mob->abilities.con  = number(11,23);
+	abilities.str  = number(11,23);
+	abilities.intel  = number(11,23);
+	abilities.wis  = number(11,23);
+	abilities.dex  = number(11,23);
+	abilities.con  = number(11,23);
     }
     else if(lev<100) 
     {
-	mob->abilities.str    = number(20,30);
-	mob->abilities.intel  = number(20,30);
-	mob->abilities.wis  = number(20,30);
-	mob->abilities.dex  = number(20,30);
-	mob->abilities.con  = number(20,30);
+	abilities.str    = number(20,30);
+	abilities.intel  = number(20,30);
+	abilities.wis  = number(20,30);
+	abilities.dex  = number(20,30);
+	abilities.con  = number(20,30);
     }
     else
     {
-	mob->abilities.str    = 30;
-	mob->abilities.intel  = 30;
-	mob->abilities.wis  = 30;
-	mob->abilities.dex  = 30;
-	mob->abilities.con  = 30;
+	abilities.str    = 30;
+	abilities.intel  = 30;
+	abilities.wis  = 30;
+	abilities.dex  = 30;
+	abilities.con  = 30;
     }
 }
 

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.44 $
+*  $Date: 2001/12/26 09:55:04 $
+*  $Revision: 1.44.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -89,7 +89,7 @@ int mobile_guardian(char_data *ch)
 	{
 	    for(i=0; i<10 ;i++) 
 	    {
-		if((targ = FindAnAttacker(master)))
+		if((targ = master->FindAnAttacker()))
 		    break;
 	    }
       
@@ -110,7 +110,7 @@ int mobile_guardian(char_data *ch)
 		}
 		if ((CAN_SEE(ch, targ)) && (ch->in_room == master->in_room))
 		{
-		    hit(ch, targ,0);
+		    ch->hit_mob(targ,0);
 		    return TRUE;
 		}
 	    }
@@ -153,7 +153,7 @@ int mobile_wander(char_data *ch)
 
 void FoundHated (char_data *ch, char_data *targ)
 {
-  if (check_peaceful(ch, "This room is too peaceful to fight in.\n\r")) {
+  if (ch->check_peaceful("This room is too peaceful to fight in.\n\r")) {
     return;
   }
 
@@ -167,7 +167,7 @@ void FoundHated (char_data *ch, char_data *targ)
       act ("$n growls ferociously at you...",TRUE,ch,0,targ,TO_VICT);
   }
 
-  hit (ch, targ, 0);
+  ch->hit_mob(targ, 0);
 }
 
 int MobHunt(char_data *ch)
@@ -247,7 +247,7 @@ int MobScavenge(char_data *ch)
 void do_attack(char_data* ch, char_data* vict)
 {
     if(!OccurToMob(ch, vict, occurFume, 0, NULL))
-	hit(ch, vict, 0);
+	ch->hit_mob(vict, 0);
 }
 
 void mobile_activity(char_data *ch)
@@ -277,8 +277,8 @@ void mobile_activity(char_data *ch)
     {
 	print_log("Room %d nonexistent: moving %s to RECALL", 
 		  ch->in_room, GET_NAME(ch));
-	char_from_room(ch);
-	char_to_room(ch, ROOM_RECALL);
+	ch->char_from_room();
+	ch->char_to_room(ROOM_RECALL);
     }
 
     /* bound mobs are unable to do specials */
@@ -338,10 +338,10 @@ void mobile_activity(char_data *ch)
     if (IS_SET(ch->mob_act, ACT_AGGRESSIVE) ||
 	IS_SET(ch->mob_act, ACT_META_AGG))
     {
-	tmp_ch = FindVictim(ch, IS_SET(ch->mob_act, ACT_META_AGG));
+	tmp_ch = ch->FindVictim(IS_SET(ch->mob_act, ACT_META_AGG));
 	if (tmp_ch)
 	{
-	    if (check_peaceful(ch,
+	    if (ch->check_peaceful(
 "You can't seem to exercise your violent tendencies.\n\r"))
 	    {
 		act("$n growls impotently", TRUE, ch, 0, 0, TO_ROOM);
@@ -357,7 +357,7 @@ void mobile_activity(char_data *ch)
 		    TRUE,tmp_ch,0,ch,TO_ROOM);
 		act("You fume with rage and heroically attack $N!",
 		    FALSE,tmp_ch,0,ch,TO_CHAR);
-		hit(tmp_ch, ch, 0);
+		tmp_ch->hit_mob(ch, 0);
 		return;
 	    }
 
@@ -403,7 +403,7 @@ int AssistFriend( char_data *ch)
   
     if(!(rp = real_roomp(ch->in_room)))
     {
-	char_to_room(ch, ROOM_VOID);
+	ch->char_to_room(ROOM_VOID);
 	return FALSE;
     }
   
@@ -415,7 +415,7 @@ int AssistFriend( char_data *ch)
     if(IS_AFFECTED(ch, AFF_BLIND))
 	return FALSE;
     
-    if (check_peaceful(ch, ""))
+    if (ch->check_peaceful(""))
 	return FALSE;
   
     /* wimps don't assist */
@@ -449,12 +449,12 @@ int AssistFriend( char_data *ch)
 	/*
 	   check if the people in the room are fighting.
 	   */
-	targ = FindAnAttacker(damsel);
+	targ = damsel->FindAnAttacker();
 	if (targ && targ->fighting && (targ->in_room == ch->in_room))
 	{
 	    if (!IS_AFFECTED(ch, AFF_CHARM) || ch->master != targ->Ident()) 
 	    {
-		hit(ch, targ, 0);
+		ch->hit_mob(targ, 0);
 		return TRUE;
 	    }
 	}

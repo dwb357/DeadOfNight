@@ -63,13 +63,13 @@ void do_thrust (COMMAND_ARGS)
 	send_to_char ("You've botched the thrust, watch out!\n\r",ch);
 	act ("$n takes a wild lunge at $N but falls on $s face!",TRUE,ch,0,target,TO_NOTVICT);
 	act ("$n lunges at you but falls on $s face!",TRUE,ch,0,target,TO_VICT);
-	StartFight(ch, target, false, false);
+	ch->StartFight(target, false, false);
 	SET_POS(ch, POSITION_SITTING);
 	if (GET_POS(target)>POSITION_SLEEPING) {
 	    act ("$n returns the attack!",TRUE,target,0,ch,TO_ROOM);
 	    w_type = GetWeaponType (target,&wielded);
 	    dam = GetWeaponDam (target,ch,wielded,w_type);
-	    damage(target, ch, dam, w_type, wielded);
+	    target->damage(ch, dam, w_type, wielded);
 	}
 	if(IS_PC(ch))
 	    LearnFromMistake(ch, SKILL_THRUST, 0);
@@ -81,7 +81,7 @@ void do_thrust (COMMAND_ARGS)
 	act ("$n lunges at you!",TRUE,ch,0,target,TO_VICT);
 	w_type = GetWeaponType (ch,&wielded);
 	dam = GetWeaponDam (ch,target,wielded,w_type) * 2;
-	damage(ch, target, dam, w_type, wielded);
+	ch->damage(target, dam, w_type, wielded);
     }
 }
  
@@ -187,12 +187,12 @@ void do_fire(COMMAND_ARGS)
     return;
   }
 
-  if(check_peaceful(targ,"")) {
+  if(targ->check_peaceful("")) {
     send_to_char("You can't fire into a peaceful room.\n\r", ch);
     return;
   }
 
-  missile=unequip_char(ch, LOADED);
+  missile=ch->unequip_char(LOADED);
 
   if (number(1,101) < ch->skills[SKILL_ARCHERY].learned) {
     act("You fire $p!",FALSE,ch,weapon,0,TO_CHAR);
@@ -272,11 +272,11 @@ public:
 		TRUE, stunee, NULL, NULL, TO_ROOM);
 
 	    if(stuner && (stuner->in_room == stunee->in_room))
-		set_fighting(stunee, stuner);
-	    else if ((opp = FindAnAttacker(stunee)) != 0)
-		set_fighting(stunee, opp);
+		stunee->set_fighting(stuner);
+	    else if ((opp = stunee->FindAnAttacker()) != 0)
+		stunee->set_fighting(opp);
 
-	    update_pos(stunee);
+	    stunee->update_pos();
 	}
     }
 
@@ -311,8 +311,8 @@ void stun_opponent(struct char_data* ch,
 
     // break up the fight
     if(IS_PC(ch) && ch->fighting == victim->Ident())
-	stop_fighting(ch);
-    stop_fighting(victim);
+	ch->stop_fighting();
+    victim->stop_fighting();
 
     // victim isn't going to appreciate this in the least...
     AddHated(ch, victim);
@@ -390,7 +390,7 @@ void do_stun(COMMAND_ARGS)
     if (!(target=set_target(ch, argument, SKILL_STUN)))
 	return;
 
-    if(!StartFight(ch, target, 1, false))
+    if(!ch->StartFight(target, 1, false))
 	return;
   
 #define MOVE_STUN	10
@@ -549,7 +549,7 @@ void do_animal_friendship(COMMAND_ARGS)
       return;
   }
 
-  if(check_peaceful(ch, "It's way to serene here for that.\n\r"))
+  if(ch->check_peaceful("It's way to serene here for that.\n\r"))
       return;
   
   if (IS_AFFECTED(target,AFF_CHARM)) {
@@ -567,7 +567,7 @@ void do_animal_friendship(COMMAND_ARGS)
       act("$n puts out $s hands to make friends with $N but gets attacked!",
 	  TRUE,ch,0,target,TO_ROOM);
       AddHated(target, ch);
-      StartFight(ch, target, 0, true);
+      ch->StartFight(target, 0, true);
     } else {
       act ("You try to make friends with $N but are unsuccessful.",
 	   TRUE,ch,0,target,TO_CHAR);

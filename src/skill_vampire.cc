@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:05 $
-*  $Revision: 1.29.2.2 $
+*  $Date: 2001/12/26 16:21:13 $
+*  $Revision: 1.29.2.3 $
 */
 #include "config.h"
 
@@ -169,7 +169,7 @@ void do_bleed(COMMAND_ARGS)
 	use_move(ch, -bleed / 2);
 
 	use_hp(vict, bleed);	// drain them
-	update_pos(vict);
+	vict->update_pos();
 	if(DamageEpilog(ch, vict, DEATH_NORMAL))
 	    vict = 0;
 
@@ -179,8 +179,8 @@ void do_bleed(COMMAND_ARGS)
     // if they're still here and it was an aggressive act start a fight
     if(vict && aggr)
     {
-	set_fighting(ch, vict);
-	StartFight(vict, ch, TRUE, FALSE);
+	ch->set_fighting(vict);
+	vict->StartFight(ch, TRUE, FALSE);
     }
 
     ch->alignment -= 25;
@@ -255,7 +255,7 @@ void do_shapeshift(COMMAND_ARGS)
 	mob->name = buf;
     }
 
-    SetAttributes(mob);
+    mob->SetAttributes();
 
     SET_BIT(mob->mob_act, ACT_ISNPC | ACT_POLYSELF);
 
@@ -266,7 +266,7 @@ void do_shapeshift(COMMAND_ARGS)
     mob->max_move = ch->max_move;
     mob->move = ch->move;
 
-    char_to_room(mob, room);
+    mob->char_to_room(room);
 
     if(vnum == VAMPIRE_MIST)
     {
@@ -299,8 +299,8 @@ void do_shapeshift(COMMAND_ARGS)
 
     push_character(ch, mob);
 
-    char_from_room(ch);
-    char_to_room(ch, ROOM_STORAGE);
+    ch->char_from_room();
+    ch->char_to_room(ROOM_STORAGE);
 
     use_mana(mob, 30);
     WAIT_STATE(mob, PULSE_VIOLENCE * 2);
@@ -398,7 +398,7 @@ public:
 	    act("The flesh seems to melt from $n's body.",
 		TRUE, ch, NULL, NULL, TO_ROOM);
 	    use_hp(ch, dice(GET_MAX_LEVEL(ch), 3));
-	    update_pos(ch);
+	    ch->update_pos();
 	    what = "a SACRED room";
 	    snprintf(buf, sizeof(buf),
 		     "### %s was just burned to death by holy power.",
@@ -416,7 +416,7 @@ public:
 		act("The sun burns the flesh from $n's body.",
 		    TRUE, ch, NULL, NULL, TO_ROOM);
 		use_hp(ch, dice(GET_MAX_LEVEL(ch), 3));
-		update_pos(ch);
+		ch->update_pos();
 		what = "the sun";
 		snprintf(buf, sizeof(buf),
 			 "### %s was just burned to a crisp by the sun.",

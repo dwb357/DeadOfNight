@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.34 $
+*  $Date: 2001/12/26 09:55:05 $
+*  $Revision: 1.34.2.1 $
 */
 #include "config.h"
 
@@ -795,8 +795,8 @@ public:
 	    TRUE, ch, obj, NULL, TO_ROOM);
 
 	// transfer them
-	char_from_room(ch);
-	char_to_room(ch, rp->number);
+	ch->char_from_room();
+	ch->char_to_room(rp->number);
 
 	// print some more messages
 	act("With a loud pop, $n appears from nowhere.\n\r",

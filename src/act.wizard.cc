@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/13 08:56:46 $
-*  $Revision: 1.180.2.1 $
+*  $Date: 2001/12/26 09:55:02 $
+*  $Revision: 1.180.2.2 $
 ************************************************************************* */
 
 #include "config.h"
@@ -80,12 +80,12 @@ extern "C"
     void CreateOneRoom(dword loc_nr);
 
 
-void stop_all_followers(char_data *ch)
+void char_data::stop_all_followers()
 {
   register char_data *i;
 
   EACH_CHARACTER(i) {
-    if (i->master==ch->Ident())
+    if (i->master==Ident())
       stop_follower(i, false);
   }
   END;
@@ -440,7 +440,7 @@ void do_instazone(COMMAND_ARGS)
 	    CHAR_IN_CHARLIST(p, room->people)
 		if (IS_NPC(p)) {
 		    com = 'M';
-		    arg1 = MobVnum(p);
+		    arg1 = p->MobVnum();
 		    arg2 = mob_index[p->nr].number;
 		    arg3 = i;
 		    Zwrite(fp, com, 0, arg1, arg2, arg3, GET_NAME(p));
@@ -715,8 +715,8 @@ void do_trans(COMMAND_ARGS)
 	    act("$n disappears with a loud bang!",
 		FALSE, victim, 0, 0, TO_ROOM);
 	    target = ch->in_room;
-	    char_from_room(victim);
-	    char_to_room(victim,target);
+	    victim->char_from_room();
+	    victim->char_to_room(target);
 	    act("$n arrives with a blinding flash of green light.",
 		FALSE, victim, 0, 0, TO_ROOM);
 	    act("$n has transferred you!",FALSE,ch,0,victim,TO_VICT);
@@ -732,8 +732,8 @@ void do_trans(COMMAND_ARGS)
 		victim = i->character;
 		act("$n disappears with a loud bang!", FALSE, victim, 0, 0, TO_ROOM);
 		target = ch->in_room;
-		char_from_room(victim);
-		char_to_room(victim,target);
+		victim->char_from_room();
+		victim->char_to_room(target);
 		act("$n arrives with a blinding flash of green light.", FALSE, victim, 0, 0, TO_ROOM);
 		act("$n has transferred you!",FALSE,ch,0,victim,TO_VICT);
 		do_look(victim,"",15);
@@ -812,16 +812,16 @@ void do_at(COMMAND_ARGS)
 
     /* a location has been found. */
     original_loc = ch->in_room;
-    char_from_room(ch);
-    char_to_room(ch, location);
+    ch->char_from_room();
+    ch->char_to_room(location);
 
     command_interpreter(ch, command, 0);
   
     /* check if the guy's still there */
     CHAR_IN_CHARLIST(target_mob, real_roomp(location)->people)
 	if (ch == target_mob) {
-	    char_from_room(ch);
-	    char_to_room(ch, original_loc);
+	    ch->char_from_room();
+	    ch->char_to_room(original_loc);
 	    break;
 	}
     END;
@@ -952,7 +952,7 @@ void do_goto(COMMAND_ARGS)
     }
   
     if (ch->fighting)
-	stop_fighting(ch);
+	ch->stop_fighting();
 
     if(MOUNTED(ch))
 	Dismount(ch, POSITION_STANDING);
@@ -960,8 +960,8 @@ void do_goto(COMMAND_ARGS)
     if(RIDDEN(ch))
 	ThrowRider(ch, POSITION_STANDING);
     
-    char_from_room(ch);
-    char_to_room(ch, location);
+    ch->char_from_room();
+    ch->char_to_room(location);
   
     if(IS_SET(ch->flags, PLR_STEALTH))
     {
@@ -1257,7 +1257,7 @@ void do_stat(COMMAND_ARGS)
 #endif
       
 	sb.printf("Age: %d Years,  %d Months,  %d Days,  %d Hours\n\r",
-		  age(k).year, age(k).month, age(k).day, age(k).hours);
+		  k->age().year, k->age().month, k->age().day, k->age().hours);
       
 	sb.printf("Height [%d]cm  Weight [%d]pounds \n\r", 
 		  GET_HEIGHT(k), GET_WEIGHT(k));
@@ -1910,18 +1910,18 @@ void do_set(COMMAND_ARGS)
 	    mob->immune = 0;
 	    mob->resist = 0;	/* Remove imm's etc. for the race */
 	    mob->susc = 0;
-	    SetRacialAttribs(mob);
+	    mob->SetRacialAttribs();
 	    send_to_char("Make sure you make your target rewear their eq to reset any affects from eq.\n\r",ch);
 	} else {
 	    send_to_char("argument must be a number\n\r", ch);
 	}
     } else if (is_abbrev(field, "hitpts")) {
 	GET_HIT(mob) = atoi(parmstr);
-	update_pos(mob);
+	mob->update_pos();
 	update_regens(mob, updateHP);
     } else if (is_abbrev(field, "mhitpts")) {
 	mob->max_hit = atoi(parmstr);
-	update_pos(mob);
+	mob->update_pos();
 	update_regens(mob, updateHP);
     } else if (is_abbrev(field, "tohit")) {
 	mob->damroll=atoi(parmstr);
@@ -2374,8 +2374,8 @@ void trans_fights(char_data *old, char_data *to)
     if (old->fighting)
     {
 	tmp = FindChar(old->fighting);
-	stop_fighting(old);
-	set_fighting(to, tmp);
+	old->stop_fighting();
+	to->set_fighting(tmp);
     }
 }
 
@@ -2405,8 +2405,8 @@ void do_return(COMMAND_ARGS)
     if (affected_by_spell (ch, SKILL_SHIFT))
       affect_from_char (ch, SKILL_SHIFT);
 
-    char_from_room(per);
-    char_to_room(per, ch->in_room);
+    per->char_from_room();
+    per->char_to_room(ch->in_room);
 
     per->flags = ch->flags;
 
@@ -2670,7 +2670,7 @@ void do_make(COMMAND_ARGS)
 	    send_to_char("Internal Errors Occured\n\r", ch);
 	    return;
 	}
-	char_to_room(mob, ch->in_room);
+	mob->char_to_room(ch->in_room);
     
 	act("$n has summoned $N from the ether!", FALSE, ch, 0, mob, TO_ROOM);
 	act("You load $N.", FALSE, ch, 0, mob, TO_CHAR);
@@ -2838,9 +2838,9 @@ void do_make(COMMAND_ARGS)
 	    return;
 	}
 
-	char_to_world(victim);
+	victim->char_to_world();
 	
-	char_to_room(victim, ch->in_room);
+	victim->char_to_room(ch->in_room);
 
 	act("You wave your hands and out of the smoke steps $N!",
 	    TRUE, ch, 0, victim, TO_CHAR);
@@ -2873,8 +2873,8 @@ static void purge_one_room(int rnum, room_data *rp, int *range)
     if (ch) {
         send_to_char("A god strikes the heavens making the ground around you erupt into a\n\r", ch);
         send_to_char("fluid fountain boiling into the ether.  All that's left is the Void\n\r.", ch);
-        char_from_room(ch);
-        char_to_room(ch, ROOM_NULL);	/* send character to the void */
+        ch->char_from_room();
+        ch->char_to_room(ROOM_NULL);	/* send character to the void */
         do_look(ch, "", 15);
         act("$n tumbles into the Void.", TRUE, ch, 0, 0, TO_ROOM);
     }
@@ -3157,7 +3157,7 @@ void do_start(char_data *ch)
     ch->played = 0;
     ch->logon = time(0);
     
-    set_title(ch);
+    ch->set_title();
     
     GET_EXP(ch) = 0;
     
@@ -3192,7 +3192,7 @@ void do_start(char_data *ch)
     SET_MOB_LEVEL(ch, GET_MAX_LEVEL(ch));
 
     if (!ch->skills)
-	SpaceForSkills(ch);
+	ch->SpaceForSkills();
     
     for (i = 0; i <= MAX_SKILLS - 1; i++)	{
 	if (GET_TRUST(ch) < TRUST_IMP) {
@@ -3206,7 +3206,7 @@ void do_start(char_data *ch)
     
     ch->affected_by = 0;
 
-    SetRacialAttribs(ch);
+    ch->SetRacialAttribs();
 
     ch->spells_to_learn = 2;
     
@@ -3231,7 +3231,7 @@ void do_start(char_data *ch)
     GET_MANA(ch) = GET_MAX_MANA(ch);
     GET_MOVE(ch) = GET_MAX_MOVE(ch);
 
-    ch->armor = default_ac(ch);
+    ch->armor = ch->default_ac();
 }
 
 
@@ -3314,7 +3314,7 @@ void do_advance(COMMAND_ARGS)
 	FALSE, ch, 0, victim, TO_VICT);
     
     while(GET_LEVEL(victim, lin_clss) < newlevel)
-	advance_level(victim, lin_clss);
+	victim->advance_level(lin_clss);
     
     send_to_char("Character is now advanced.\n\r", ch);
 }
@@ -3386,7 +3386,7 @@ void restore_one(char_data* victim, char_data* ch)
 	}
     }
 	
-    update_pos( victim );
+    victim->update_pos();
     act("You have been fully healed by $N!",
 	FALSE, victim, 0, ch, TO_CHAR);
 }

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:15 $
-*  $Revision: 1.8 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.9 $
 */
 
 #include "config.h"
@@ -29,7 +29,7 @@ void init_skills(struct char_data *ch, int clss)
 	level = ch->level[clss] = GET_MAX_LEVEL(ch);
 	
 	if(!ch->skills)
-	    SpaceForSkills(ch);
+	    ch->SpaceForSkills();
 
 	spell_info::iterator it;
 

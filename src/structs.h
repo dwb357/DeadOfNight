@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/25 14:03:43 $
-*  $Revision: 1.82.2.2 $
+*  $Date: 2001/12/26 09:55:06 $
+*  $Revision: 1.82.2.3 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -440,6 +440,74 @@ public:
     int			SetField(const string& iField, CTaggedFile* iFile);
     void		CopyFields(char_data* src);
     
+    // from act.h - i Think all the do_* can come accross - but not yet.
+    void stop_all_followers();
+    void hide_test(int cmd);
+    
+    // from comm.h
+    void check_idling();
+    
+    // from db.h
+    void clear_aliases(); // notused??
+    void reset_char();
+    void set_title();
+    void char_from_room();
+    void char_to_room(int room);
+    void char_lurk_room(int room);
+    void raw_equip(obj_data* obj, int pos);
+    obj_data* unequip_char(int pos);
+    void advance_level(int clss);
+    int write_player(FILE* fp);
+    int read_player(FILE* fp, int parts);
+    void SpaceForSkills();
+    int DetermineExp(int exp_flags); // notused??
+    int MobVnum();
+    void SetClassAttribs();
+    void SetRacialAttribs();
+    int LearnModifier(int skillno);
+    bool IsRacialWeapon(obj_data* weapon);
+    int RacialAttackType();
+    time_info_data age();
+    void char_to_world();
+    void char_from_world();
+    void queue_mobile_activity();
+    void cancel_mobile_activity();
+    void SetAttributes();
+    int default_ac();
+    
+    //engine.h got a stack to consider.
+    // infact - all of engine.h could come in here if we wanted.
+    
+    // fight.h - probably could consider some more from here.
+    void range_hit(char_data* targ, obj_data* missile, int dir, int range);
+    int check_peaceful(const char* msg);
+    void hit_mob(char_data* victim, int type);
+    void raw_kill();
+    int damage(char_data* vict, int dam, int attacktype, obj_data* wpn);
+    void stop_fighting();
+    void set_fighting(char_data* opp); //had a check for input being NULL
+    void switch_fighting(char_data* opp);
+    void stop_opponents(int was_room);
+    int StartFight(char_data* opp, bool verbose, bool attack);
+    void shoot(char_data* vict);
+    void update_pos();
+    void death_cry();
+    char_data* FindAnAttacker();
+    char_data* FindVictim(bool metaAgg=false);
+    void RemAllAffects();
+    void make_corpse();
+    void make_head();
+    void stop_charging();
+    void set_charging(char_data* targ, int dir);
+    int is_charging(char_data* chargee);
+    int first_combat();
+    int next_combat();
+    int get_speed();
+    int thaco();
+    void deal_binding();
+    void deal_bound();
+    
+    
     sstring_t	password;
     
     dword in_room;		/* Location                    */
@@ -477,7 +545,7 @@ public:
     byte trust;			/* trust, for gods                      */
     
     byte talks[MAX_TONGUE];	/* PC s Tounges 0 for NPC           */
-    byte file_version;
+    dword file_version;
     byte sex;			/* PC / NPC s sex                       */
     byte   attackers;
     char    invis_level;	/* visibility of gods         */

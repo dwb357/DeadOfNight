@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/11/28 10:07:13 $
-*  $Revision: 1.16 $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.17 $
  ************************************************************************* */
 
 #include "config.h"
@@ -94,13 +94,13 @@ int mana_limit(struct char_data *ch)
 }
 
 
-int hit_limit(struct char_data *ch)
+int hit_limit(char_data *ch)
 {
     int max;
   
     if (IS_PC(ch))
 	max = (ch->max_hit) +
-	    (graf(age(ch).year, 2,4,17,14,8,4,3));
+	    (graf(ch->age().year, 2,4,17,14,8,4,3));
     else 
 	max = (ch->max_hit);
   
@@ -109,7 +109,7 @@ int hit_limit(struct char_data *ch)
   
     /* Skill/Spell calculations */
   
-    return (max);
+    return max;
 }
 
 
@@ -118,7 +118,7 @@ int move_limit(struct char_data *ch)
     int max;
   
     if (IS_PC(ch))
-	max = 100 + age(ch).year + GET_MAX_LEVEL(ch);
+	max = 100 + ch->age().year + GET_MAX_LEVEL(ch);
     else
 	max = 2 * GET_MAX_LEVEL(ch);
 

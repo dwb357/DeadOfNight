@@ -8,9 +8,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:16:50 $
-*  $Revision: 1.50 $
+*  $Author: smith $
+*  $Date: 2001/12/26 09:55:03 $
+*  $Revision: 1.50.6.1 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -46,13 +46,10 @@ void unload_songs(void);
 int create_entry(char *name);
 void zone_update(void);
 void renum_zone_table(void);
-void clear_aliases(char_data *ch);
-void reset_char(char_data *ch);
 #define fread_string(fl)	__fread_string(fl, __FILE__, __LINE__)
 char *__fread_string(FILE *fl, char* file, int line);
 void completely_cleanout_room(room_data* rp);
 void cleanout_room(room_data* rp);
-void set_title(char_data* ch);
 void reset_zone(int zone, int init);
 int load_one_room(FILE* fl, room_data* p);
 int UnderLimit(int rnum, int most, int init);
@@ -72,19 +69,8 @@ void obj_to_obj(obj_data *obj, obj_data *obj_to);
 void obj_from_obj(obj_data *obj);
 void obj_to_char(obj_data *object, char_data *ch);
 void obj_from_char(obj_data *object);
-void char_from_room(char_data *ch);
-void char_to_room(char_data *ch, int room);
-void char_lurk_room(char_data* ch, int room);
-
-void raw_equip(char_data *ch, obj_data *obj, int pos);
-obj_data *unequip_char(char_data *ch, int pos);
-
-void advance_level(char_data* ch, int clss);
 
 char_data* make_mobile(int nr, int type);
-
-int write_player(char_data* ch, FILE* fp);
-int read_player(char_data* ch, FILE* fp, int parts);
 
 /* structure for the reset commands */
 struct reset_com
@@ -201,10 +187,7 @@ typedef struct
 PlayerDir*		OpenPlayers(const char* dirName);
 char_data*	ReadPlayer(PlayerDir* desc, int flags);
 void			ClosePlayers(PlayerDir* desc);
-void SpaceForSkills(char_data* ch);
-int DetermineExp(char_data* mob, int exp_flags);
 FILE* MakeZoneFile(char_data* ch);
-int MobVnum(char_data* ch);
 void Zwrite(FILE* fp, char chmd, int tf, int a1, int a2, int a3,
 	    const char* desc);
 void RecZwriteObj(FILE* fp, obj_data* o);
@@ -222,7 +205,6 @@ void object_iterate(obj_iterate_func func, void *cdata);
 
 int real_mobile(int virt);
 int virt_mobile(int real);
-int MobVnum(char_data *m);
 
 void init_world(void);
 void close_world(void);
@@ -237,12 +219,6 @@ int same_zone(char_data* ch, char_data* vict);
 int room_of_object(obj_data* obj);
 
 int getFreeAffSlot(obj_data* obj);
-
-void SetClassAttribs(char_data* ch);
-void SetRacialAttribs(char_data *ch);
-int LearnModifier(char_data *ch, int skillno);
-bool IsRacialWeapon(char_data *ch, obj_data *weapon);
-int RacialAttackType ( char_data *ch);
 
 extern time_info_data time_info;
 extern weather_data weather_info;
@@ -306,16 +282,11 @@ extern message_list fight_messages[];
    make_object */
 extern int count_objects;
 
-time_info_data age(char_data *ch);
-
 void purge_rooms(void);
 void purge_objects(void);
 void purge_mobiles(void);
 
 void purge_deleted(void);
-
-void char_to_world(char_data* ch);
-void char_from_world(char_data* ch);
 
 char_data*	FindChar(CHARACTER id);
 obj_data*	FindObject(OBJECT id);
@@ -323,16 +294,9 @@ obj_data*	FindObject(OBJECT id);
 void obj_to_world(obj_data* obj);
 void obj_from_world(obj_data* obj);
 
-void queue_mobile_activity(char_data* mob);
-void cancel_mobile_activity(char_data* mobile);
-
 void queue_teleports(room_data* rp, char_data* ch);
 
-void SetAttributes(char_data* mob);
-
 int is_empty(int zone_nr);
-
-int default_ac(char_data* ch);
 
 SpecialProc*	ProcInList(SpecialProc* head, void* proc);
 

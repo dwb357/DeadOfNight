@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.13 $
+*  $Date: 2001/12/26 09:55:05 $
+*  $Revision: 1.13.2.1 $
 */
 #include "config.h"
 
@@ -87,7 +87,7 @@ bool use_breath(struct char_data* ch, const char* argument, int cmd)
 {
     int index;
 
-    if (check_peaceful(ch,"That wouldn't be nice at all.\n\r"))
+    if (ch->check_peaceful("That wouldn't be nice at all.\n\r"))
 	return FALSE;
 
     if (GET_RACE(ch) != RACE_DRAGON) {

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/12/20 21:07:25 $
-*  $Revision: 1.39 $
+*  $Author: smith $
+*  $Date: 2001/12/25 14:03:42 $
+*  $Revision: 1.38.2.1 $
 */
 #include "config.h"
 
@@ -208,7 +208,7 @@ public:
 		    act("A lightning bolt strikes you from above.",
 			FALSE, ch, NULL, NULL, TO_CHAR);
 		    use_hp(ch, dice(GET_MAX_LEVEL(ch), 24));
-		    update_pos(ch);
+		    ch->update_pos();
 		    DamageEpilog(NULL, ch, DEATH_GOD_PROT);
 		}
 		else if(IS_SET(rp->room_flags, CIVILIZED))

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.32 $
+*  $Date: 2001/12/26 09:55:03 $
+*  $Revision: 1.32.2.1 $
 */
 
 #include "config.h"
@@ -383,7 +383,7 @@ int logic_vampyric_touch(char_data *ch, char_data *vict)
 
 int logic_monsum(char_data *ch, char_data *vict)
 {
-    vict = FindVictim(ch, IS_SET(ch->mob_act, ACT_META_AGG));
+    vict = ch->FindVictim(IS_SET(ch->mob_act, ACT_META_AGG));
 
     if(!CountFollowers(ch, NULL) || !vict)
 	return (0);
@@ -694,7 +694,7 @@ int logic_ansum(char_data *ch, char_data *vict)
     if(!wilderness(ch))
 	return (0); 
 
-    vict = FindVictim(ch, IS_SET(ch->mob_act, ACT_META_AGG));
+    vict = ch->FindVictim(IS_SET(ch->mob_act, ACT_META_AGG));
 
     if(!CountFollowers(ch, NULL) || !vict)
 	return (0);
@@ -799,7 +799,7 @@ int logic_illusionary_shroud(char_data *ch, char_data *vict)
 
 int logic_phantasmal(char_data *ch, char_data *vict)
 {
-    vict = FindVictim(ch, IS_SET(ch->mob_act, ACT_META_AGG));
+    vict = ch->FindVictim(IS_SET(ch->mob_act, ACT_META_AGG));
 
     if(!CountFollowers(ch, NULL) || !vict)
 	return (0);

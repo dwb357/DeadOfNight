@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/04/16 09:01:44 $
-*  $Revision: 1.16 $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.17 $
 */
 #include "config.h"
 
@@ -112,7 +112,7 @@ void do_brew(COMMAND_ARGS)
 	    act("$n brews a volatile potion which blows up!",
 		TRUE,ch,0,0,TO_ROOM);
 	    use_hp(ch, dice(1, GET_MAX_LEVEL(ch)));
-	    update_pos(ch);
+	    ch->update_pos();
 	    if(GET_POS(ch)>POSITION_STUNNED)
 		ch->position = POSITION_STUNNED;
 	    if(GET_POS(ch) == POSITION_DEAD)

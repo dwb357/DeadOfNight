@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/13 08:56:46 $
-*  $Revision: 1.49.4.1 $
+*  $Date: 2001/12/26 09:55:01 $
+*  $Revision: 1.49.4.2 $
 */
 
 #include "structs.h"
@@ -14,8 +14,6 @@
 int shifter_form_test(int position);
 int shifter_plate_test(int position);
 void trans_affects(char_data *from, char_data *to);
-void stop_all_followers(char_data *ch);
-void hide_test(char_data *ch, int cmd);
 
 #define COMMAND_ARGS	char_data* ch, const char* argument, int cmd
 #define ADD_COMMAND(name)	\

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/04/16 09:01:44 $
-*  $Revision: 1.25 $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.26 $
 */
 #include "config.h"
 
@@ -67,7 +67,7 @@ int astral_pool(char_data *targ, char_data *ch,
 	return (FALSE);
     if (targ != get_char_room_vis(ch, buf))
 	return (FALSE);
-    index= MobVnum(targ) - FIRST_POOL_MOB;
+    index= targ->MobVnum() - FIRST_POOL_MOB;
     x=0;
     while (pool_exits[index][x])
 	x++;
@@ -90,8 +90,8 @@ int astral_pool(char_data *targ, char_data *ch,
 	send_to_char("A floating sensation overcomes you as the lights grow intense all around....\n\r",ch);
 	send_to_char("The feeling fades as the lights dissipate and you arrive...\n\r\n\r",ch);
 
-	char_from_room(ch);
-	char_to_room(ch, exit);
+	ch->char_from_room();
+	ch->char_to_room(exit);
 	do_look(ch, "", 0);
     }
     else
@@ -410,8 +410,8 @@ int astral_berry(obj_data* targ, char_data *ch,
     send_to_char(BERRY_CHAR, ch);
     do_shout(ch, BERRY_SHOUT, 0);
     act(BERRY_ROOM, TRUE, ch, 0, 0, TO_ROOM);
-    char_from_room(ch);
-    char_to_room(ch, ROOM_ASTRAL_ENTRY);
+    ch->char_from_room();
+    ch->char_to_room(ROOM_ASTRAL_ENTRY);
     do_look(ch, "", 15);
 
     return TRUE;
@@ -500,8 +500,8 @@ int gate_proc(char_data* targ, char_data *ch,
 		FALSE,ch,0,0,TO_CHAR);
 	    act("There is a surge of energy as $n steps into the gateway...",
 		TRUE,ch,0,0,TO_ROOM);
-	    char_from_room(ch);
-	    char_to_room(ch, tar_room);
+	    ch->char_from_room();
+	    ch->char_to_room(tar_room);
 	    act("You stagger as you suddenly arrive at the other end...",
 		FALSE,ch,0,0,TO_CHAR);
 	    act("There is a surge of energy as $n suddenly appears...",

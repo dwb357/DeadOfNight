@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.53 $
+*  $Date: 2001/12/26 09:55:05 $
+*  $Revision: 1.53.2.1 $
 */
 #include "config.h"
 
@@ -91,7 +91,7 @@ void do_hypnosis (COMMAND_ARGS)
     if(!CountFollowers(ch, victim))
 	return;
  
-    if(check_peaceful(ch, "It's way to serene here for that.\n\r"))
+    if(ch->check_peaceful("It's way to serene here for that.\n\r"))
 	return;
   
     charge_mana(ch, SKILL_HYPNOSIS, TRUE);
@@ -108,7 +108,7 @@ void do_hypnosis (COMMAND_ARGS)
 		 TRUE,ch,0,victim,TO_CHAR);
 	    AddHated(victim, ch);
 	    if (!victim->fighting)
-		StartFight(ch, victim, 0, true);
+		ch->StartFight(victim, 0, true);
 	}
 	else 
 	{
@@ -490,7 +490,7 @@ void do_phantasmal_killer (COMMAND_ARGS)
       return;
     }
  
-    char_to_room (killer,ch->in_room);
+    killer->char_to_room (ch->in_room);
 
     act ("You've summoned $N from the spirit world!\n\r",FALSE,ch,0,killer,TO_CHAR);
     act ("$n summons $N from the spirit world!",TRUE,ch,0,killer,TO_ROOM);
@@ -506,7 +506,7 @@ void do_phantasmal_killer (COMMAND_ARGS)
     killer->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
     SET_MAX_LEVEL(killer);
     SET_MOB_LEVEL(killer);
-    SetRacialAttribs(killer);
+    killer->SetRacialAttribs();
     // they ain't got no mana so they can't be drained
     killer->max_mana -= GET_MAX_MANA(killer);
     killer->mana = GET_MAX_MANA(killer);
@@ -525,7 +525,7 @@ void do_drain_mana(COMMAND_ARGS)
   if (!(target=set_target(ch, argument, SKILL_DRAIN_MANA)))
     return;
 
-  if(!StartFight(ch, target, 1, false))
+  if(!ch->StartFight(target, 1, false))
       return;
   
   dam = PsiDamageSave(ch, target, dice(GET_MAX_LEVEL(ch), 2));
@@ -699,8 +699,8 @@ void do_gateway(COMMAND_ARGS)
     event = new gate_event(gate1, gate2);
     event->queue(next_pulse(skill == SKILL_LESSER_GATE ? 100 : 200), TRUE);
 
-    char_to_room(gate1, ch->in_room);
-    char_to_room(gate2, target->in_room);
+    gate1->char_to_room(ch->in_room);
+    gate2->char_to_room(target->in_room);
 
     act("Your entire body begins to shake!",
 	FALSE,ch,0,0,TO_CHAR);
@@ -740,7 +740,7 @@ void do_psi_attack (COMMAND_ARGS)
   if (!(victim=set_target(ch, argument, skill)))
     return;
 
-  if(!StartFight(ch, victim, 1, false))
+  if(!ch->StartFight(victim, 1, false))
       return;
   
   act("You stare at $N intensely for a moment...",TRUE,ch,0,victim,TO_CHAR);
@@ -757,7 +757,7 @@ void do_psi_attack (COMMAND_ARGS)
 
   dam = PsiDamageSave(ch, victim, dam);
 
-  if (!damage(ch, victim, dam, skill, NULL) && dam)
+  if (!ch->damage(victim, dam, skill, NULL) && dam)
   {
     if (skill==SKILL_THOUGHT_THROW && number(1, 101) < ((GET_MAX_LEVEL(ch) - GET_MAX_LEVEL(victim))/2 + 10) && !IS_IMMORTAL(victim) )
     {
@@ -832,7 +832,7 @@ void do_brainstorm (COMMAND_ARGS)
 	    else if( IS_SET( vict->mob_act, ACT_LIQUID ) )
 		send_to_char( "You twitch uncontrollably, but escape harm.\n\r", vict );
 	    else
-		damage(ch, vict, PsiDamageSave(ch, vict, dam),
+		ch->damage(vict, PsiDamageSave(ch, vict, dam),
 		       SKILL_BRAINSTORM, NULL);
 	}
     END;

@@ -7,9 +7,9 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/09 21:32:34 $
-*  $Revision: 1.39 $
+*  $Author: sedmonds $
+*  $Date: 2001/11/27 04:17:06 $
+*  $Revision: 1.40 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -111,7 +111,7 @@ extern void SET_POS(char_data* ch, int position);
 
 #define GET_HOME(ch)	((ch)->hometown)
 
-#define GET_AGE(ch)     (age(ch).year)
+#define GET_AGE(ch)     (ch->age().year)
 
 #define GET_RACE(ch)     ((ch)->race)
 

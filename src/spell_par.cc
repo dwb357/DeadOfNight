@@ -5,8 +5,8 @@
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.61 $
+*  $Date: 2001/12/26 09:55:06 $
+*  $Revision: 1.61.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -677,7 +677,7 @@ void do_cast(COMMAND_ARGS)
 	send_to_char("Sorry, you can't do that.\n\r", ch);
     }
     else if((IS_SET(spell->targets, TAR_VIOLENT) &&
-	     check_peaceful(ch, "Impolite magic is banned here.\n\r")) ||
+	     ch->check_peaceful("Impolite magic is banned here.\n\r")) ||
 	    !spell_target(ch, spell->targets, argument, &tar_char, &tar_obj))
     {
     }
@@ -699,10 +699,10 @@ void do_cast(COMMAND_ARGS)
 	if(IS_SET(spell->targets, TAR_VIOLENT) && tar_char && tar_char != ch)
 	{
 	    if(!ch->fighting)
-		set_fighting(ch, tar_char);
+		ch->set_fighting(tar_char);
     
 	    if(!tar_char->fighting)
-		set_fighting(tar_char, ch);
+		tar_char->set_fighting(ch);
 	}
 
 	if (!success)

@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2001/12/26 09:55:06 $						  *
-*  $Revision: 1.164.2.2 $							  *
+*  $Date: 2001/12/26 16:21:13 $						  *
+*  $Revision: 1.164.2.3 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -126,7 +126,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ)
 	do_shout(targ, 
 		 "You vile lycanthropic freaks must be purged from the earth!",
 		 0);
-	StartFight(targ, ch, false, true);
+	targ->StartFight(ch, false, true);
 	AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
 	AddHated(targ, ch);
     }
@@ -149,7 +149,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ)
 	    do_action(targ,"",272);
 	    act("$N roars in rage and attacks $n!",TRUE,ch,0,targ,TO_ROOM);
 	    act("$N roars in rage at your act and attacks you!",TRUE,ch,0,targ,TO_CHAR);
-	    StartFight(targ, ch, false, true);
+	    targ->StartFight(ch, false, true);
 	    AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
 	    AddHated(targ, ch);
 	}
@@ -171,7 +171,7 @@ void ShifterTargetReaction (char_data *ch, char_data *targ)
 	    if (number(1,2) == 1) 
 	    {
 		act("$N says 'You jackass! What the hell are you trying to do?'",TRUE,ch,0,targ,TO_NOTVICT);
-		StartFight(targ, ch, false, true);
+		targ->StartFight(ch, false, true);
 		AddHatred(ch, OP_CLASS, CLASS_SHIFTER);
 		AddHated(targ, ch);
 	    } 
@@ -341,7 +341,7 @@ int LearnFromMistake(char_data *ch, int sknum, int silent)
 	return false;
 
     if (number(1, 101) <= (ch->skills[sknum].learned 
-			   + LearnModifier(ch, sknum)))
+			   + ch->LearnModifier(sknum)))
 	return false;
 
     if (!silent)
@@ -817,15 +817,15 @@ time_info_data mud_time_passed(time_t t2, time_t t1)
     return now;
 }
 
-time_info_data age(char_data *ch)
+time_info_data char_data::age()
 {
     time_info_data player_age;
 
-    player_age = mud_time_passed(time(0),ch->birth);
+    player_age = mud_time_passed(time(0), birth);
 
     player_age.year += 17;	/* All players start at 17 */
 
-    return(player_age);
+    return player_age;
 }
 
 char in_group (char_data *ch1, char_data *ch2)
@@ -1463,7 +1463,7 @@ void SetHunting(char_data *ch, char_data *tch)
 	    real_roomp(ch->in_room)->name.data());
   }
 
-  queue_mobile_activity(ch);
+  ch->queue_mobile_activity();
 }
 
 
@@ -1550,7 +1550,7 @@ void FighterMove(char_data *ch)
   char_data* vict = FindChar(ch->fighting);
   
   if (!ch->skills)
-    SpaceForSkills(ch);
+    ch->SpaceForSkills();
   num = number(1,4);
   if (num == 2) {
       if (!ch->skills[SKILL_BASH].learned)
@@ -1789,7 +1789,7 @@ void NailThisSucker(char_data *ch)
 
   char_data *pers;
 
-  death_cry(ch);
+  ch->death_cry();
     
   if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
     /*
@@ -1797,8 +1797,8 @@ void NailThisSucker(char_data *ch)
      */
     pers = pop_character(ch);
 
-    char_from_room(pers);
-    char_to_room(pers, ch->in_room);
+    pers->char_from_room();
+    pers->char_to_room(ch->in_room);
     SwitchStuff(ch, pers);
     extract_char(ch);
     ch = pers;
@@ -1959,7 +1959,7 @@ void StuffToRoom(char_data* ch, int in_room)
     for(i = 1 ; i < MAX_WEAR ; ++i)
     {
 	if(ch->equipment[i])
-	    obj_to_room(unequip_char(ch, i), in_room);
+	    obj_to_room(ch->unequip_char(i), in_room);
     }
 
     while(!ch->carrying.empty())
@@ -2181,7 +2181,7 @@ void launch_hunter(int level)
 	return;
     }
 
-    char_to_room(mob, GUARD_HALL);
+    mob->char_to_room(GUARD_HALL);
     act("You hear a soft 'pop!'", FALSE, mob, NULL, NULL, TO_ROOM);
 
     print_log("Launching bounty hunter %d", hunter->vnum);
@@ -2202,12 +2202,12 @@ int MultiScale(char_data* ch)
     return 1;
 }
 
-int LearnModifier(char_data *ch, int skillno)
+int char_data::LearnModifier(int skillno)
 {
     int		i;
     spell_info*	info;
     int		mod = 100;
-    int		race = GET_RACE(real_character(ch));
+    int		race = GET_RACE(real_character(this));
 
     if(!(info = spell_by_number(skillno)))
 	return 0;
@@ -2216,7 +2216,7 @@ int LearnModifier(char_data *ch, int skillno)
     for(i = 0 ; i < NCLASS ; ++i)
     {
 	if(info->min_level[i] > 0 &&
-	   (GET_HIGH_LEVEL(ch, i) >= info->min_level[i]) &&
+	   (GET_HIGH_LEVEL(this, i) >= info->min_level[i]) &&
 	   race_info[race].class_mod[i] < mod)
 	{
 	    mod = race_info[race].class_mod[i];
@@ -2224,7 +2224,7 @@ int LearnModifier(char_data *ch, int skillno)
     }
     
     /* multi's don't do anything as well as singles :) */
-    mod += 10 * (HowManyClasses(ch) - 1);
+    mod += 10 * (HowManyClasses(this) - 1);
     
     return mod;
 }
@@ -2234,7 +2234,7 @@ int SkillCap(char_data* ch, int sknum)
     spell_info*	info = spell_by_number(sknum);
     int		cap = IS_SET(info->targets, TAR_SKILL) ? MaxSkill : MaxSpell;
 
-    cap -= LearnModifier(ch, sknum);
+    cap -= ch->LearnModifier(sknum);
 
     cap = max(cap, 0);
 
@@ -2401,7 +2401,7 @@ void WAIT_STATE(char_data* ch, int cycle)
     //	the appropriate time
     if(ch->timers[COMBAT_TIMER])
     {
-	int	next = next_combat(ch);
+	int	next = ch->next_combat();
 	
 	// allow for long commands
 	if(next < cycle)
@@ -2423,7 +2423,7 @@ void WAIT_STATE(char_data* ch, int cycle)
 
 int IS_POLICE(char_data* ch)
 {
-    switch(MobVnum(ch)) {
+    switch(ch->MobVnum()) {
     case 3060:
     case 3069:
     case 3067:
@@ -3047,24 +3047,24 @@ int get_raw_con(char_data* ch)
 }
 
 /* Gain maximum in various points */
-void advance_level(char_data *ch, int clss)
+void char_data::advance_level(int clss)
 {
     int add_hp;
   
-    GET_LEVEL(ch, clss) += 1;
+    GET_LEVEL(this, clss) += 1;
 
-    if(GET_LEVEL(ch, clss) > GET_HIGH_LEVEL(ch, clss))
+    if(GET_LEVEL(this, clss) > GET_HIGH_LEVEL(this, clss))
     {
-	GET_HIGH_LEVEL(ch, clss) = GET_LEVEL(ch, clss);
+	GET_HIGH_LEVEL(this, clss) = GET_LEVEL(this, clss);
 	
-	add_hp = con_app[GET_CON(ch)].hitp;
+	add_hp = con_app[GET_CON(this)].hitp;
 
 	switch(clss) {
     
 	case MAGE_LEVEL_IND: 
 	case PSI_LEVEL_IND:
 	    {
-		if (GET_LEVEL(ch, clss) < 50)
+		if (GET_LEVEL(this, clss) < 50)
 		    add_hp += number(1, 8);
 		else
 		    add_hp += 2;
@@ -3074,7 +3074,7 @@ void advance_level(char_data *ch, int clss)
 	case CLERIC_LEVEL_IND:
 	case DRUID_LEVEL_IND:
 	    {
-		if (GET_LEVEL(ch, clss) < 50)
+		if (GET_LEVEL(this, clss) < 50)
 		    add_hp += number(1, 12);
 		else
 		    add_hp += 3;
@@ -3084,7 +3084,7 @@ void advance_level(char_data *ch, int clss)
 	case THIEF_LEVEL_IND:
 	case BARD_LEVEL_IND:
 	    {
-		if (GET_LEVEL(ch, clss) < 50)
+		if (GET_LEVEL(this, clss) < 50)
 		    add_hp += number(1, 16);
 		else
 		    add_hp += 4;
@@ -3095,7 +3095,7 @@ void advance_level(char_data *ch, int clss)
 	case RANGER_LEVEL_IND :
         case SHIFTER_LEVEL_IND :
 	    {
-		if(GET_LEVEL(ch, clss) < 50)
+		if(GET_LEVEL(this, clss) < 50)
 		    add_hp += number(1, 20);
 		else
 		    add_hp += 5;			      
@@ -3104,7 +3104,7 @@ void advance_level(char_data *ch, int clss)
 
 	case WARRIOR_LEVEL_IND : 
 	    {
-		if (GET_LEVEL(ch, clss) < 50)
+		if (GET_LEVEL(this, clss) < 50)
 		    add_hp += number(1, 24);
 		else
 		    add_hp += 6;
@@ -3112,48 +3112,48 @@ void advance_level(char_data *ch, int clss)
 	    break;
 	}
 
-	int cnt = HowManyClasses(ch);
+	int cnt = HowManyClasses(this);
 	add_hp = (add_hp + cnt / 2) / cnt;
 
-	if(get_raw_con(ch) >= 3)
+	if(get_raw_con(this) >= 3)
 	    /* always gain hps if at least 3 real con (ie., never took
 	       advantage of the res below con 3 bug */
-	    ch->max_hit += max(1, add_hp);
+	    max_hit += max(1, add_hp);
 	else
 	{
-	    add_hp -= con_app[GET_CON(ch)].hitp;
-	    add_hp += con_app[get_raw_con(ch)].hitp;
+	    add_hp -= con_app[GET_CON(this)].hitp;
+	    add_hp += con_app[get_raw_con(this)].hitp;
 
 	    /* if they've taken advantage of the res with con below 3
 	       bug then let 'em lose hps, but log why */
 	    if(add_hp <= 0)
 	    {
 		print_log("%s con(%d) losing %d hps at level",
-			  GET_REAL_NAME(ch), get_raw_con(ch), add_hp);
+			  GET_REAL_NAME(this), get_raw_con(this), add_hp);
 
 		/* let them know why */
-		send_to_char("Your health is rapidly failing you.\n\r", ch);
+		send_to_char("Your health is rapidly failing you.\n\r", this);
 
 		/* repair their con a little bit so it's not a
 		   permanent thing */
-		ch->abilities.con += 1;
+		abilities.con += 1;
 	    }
 
-	    ch->max_hit += add_hp;
+	    max_hit += add_hp;
 	}
 
-	if (ch->spells_to_learn < 240)
-	    ch->spells_to_learn += max(2, wis_app[GET_WIS(ch)].bonus);
+	if (spells_to_learn < 240)
+	    spells_to_learn += max(2, wis_app[GET_WIS(this)].bonus);
   
     }
 
-    SET_MAX_LEVEL(ch);
-    SET_MOB_LEVEL(ch);
-    SetClassAttribs(ch);
+    SET_MAX_LEVEL(this);
+    SET_MOB_LEVEL(this);
+    SetClassAttribs();
 
-    add_char_to_hero_list(ch);
+    add_char_to_hero_list(this);
     
-    update_speed(ch);
+    update_speed(this);
 }
 
 void StartLevels(struct char_data *ch)
@@ -3162,7 +3162,7 @@ void StartLevels(struct char_data *ch)
     
     for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
 	if(IS_SET(ch->clss, 1 << i))
-	    advance_level(ch, i);
+	    ch->advance_level(i);
 }
 
 
@@ -3253,7 +3253,7 @@ void	CreateUndead(int room, int vnum)
     SET_MOB_LEVEL(zombie);
 
     // level based racial stats.
-    SetRacialAttribs(zombie);
+    zombie->SetRacialAttribs();
 
     zombie->armor = (mob->armor - 200) * UNDEAD_SCALE + 200;
     zombie->hitroll = mob->hitroll * UNDEAD_SCALE;
@@ -3270,7 +3270,7 @@ void	CreateUndead(int room, int vnum)
     zombie->exp = mob->exp * UNDEAD_SCALE;
     zombie->gold = 0;
 
-    char_lurk_room(zombie, room);
+    zombie->char_lurk_room(room);
 
     extract_char(mob);
 }
@@ -3334,8 +3334,8 @@ void	RaiseUndead(void)
 	{
 	    int	room = mob->in_room;
 
-	    char_from_room(mob);
-	    char_to_room(mob, room);
+	    mob->char_from_room();
+	    mob->char_to_room(room);
 	    act("With a fearsome groan $n emerges from the ground.\n",
 		FALSE, mob, NULL, NULL, TO_ROOM);
 	    raised++;
@@ -3351,14 +3351,14 @@ void	SettleUndead(void)
     char_data* mob;
 
     EACH_CHARACTER(mob) {
-	if(MobVnum(mob) == MOB_UNDEAD)
+	if(mob->MobVnum() == MOB_UNDEAD)
 	{
 	    int room = mob->in_room;
 
 	    act("With a mind-numbing shriek $n sinks into the ground.",
 		FALSE, mob, NULL, NULL, ACT_TO_ROOM);
-	    char_from_room(mob);
-	    char_lurk_room(mob, room);
+	    mob->char_from_room();
+	    mob->char_lurk_room(room);
 	    retreated++;
 	}
     } END;

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/25 14:03:41 $
-*  $Revision: 1.159.2.2 $
+*  $Date: 2001/12/26 09:55:02 $
+*  $Revision: 1.159.2.3 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1451,7 +1451,7 @@ void do_score(COMMAND_ARGS)
 
     print_ch(ch, "You are %d years old.%s\n\r", 
 	     GET_AGE(ch),
-	     ((age(ch).month == 0 && age(ch).day == 0) ?
+	     ((ch->age().month == 0 && ch->age().day == 0) ?
 	      " It's your birthday today." : ""));
   
     ConditionMessages(ch);
@@ -2663,7 +2663,7 @@ void do_attribute(COMMAND_ARGS)
     affected_type *aff;
   
     print_ch(ch, "You are %d years and %d months\n\r", 
-	     GET_AGE(ch), age(ch).month);
+	     GET_AGE(ch), ch->age().month);
     print_ch(ch, "You stand %d cms and you weigh %d lbs.\n\r",
 	     ch->height, ch->weight);
 

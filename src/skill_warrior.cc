@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/13 08:56:47 $
-*  $Revision: 1.53.2.1 $
+*  $Date: 2001/12/26 09:55:05 $
+*  $Revision: 1.53.2.2 $
 */
 #include "config.h"
 
@@ -112,14 +112,14 @@ void do_rescue(COMMAND_ARGS)
     act("$n heroically rescues $N.", FALSE, ch, 0, victim, TO_NOTVICT);
 
     if (victim->fighting == tmp_ch->Ident())
-	stop_fighting(victim);
+	victim->stop_fighting();
     if (tmp_ch->fighting)
-	stop_fighting(tmp_ch);
+	tmp_ch->stop_fighting();
     if (ch->fighting)
-	stop_fighting(ch);
+	ch->stop_fighting();
 
-    set_fighting(ch, tmp_ch);
-    set_fighting(tmp_ch, ch);
+    ch->set_fighting(tmp_ch);
+    tmp_ch->set_fighting(ch);
 }
 
 void do_kick(COMMAND_ARGS)
@@ -161,12 +161,12 @@ void do_kick(COMMAND_ARGS)
 
   if (percent > ch->skills[SKILL_KICK].learned) {
       use_move(ch, 5);
-    damage(ch, victim, 0, SKILL_KICK, NULL);
+    ch->damage(victim, 0, SKILL_KICK, NULL);
     if(IS_PC(ch))
       LearnFromMistake(ch, SKILL_KICK, 0);
   } else {
       use_move(ch, 10);
-    damage(ch, victim, dice(GET_MAX_LEVEL(ch),3), SKILL_KICK, NULL);
+    ch->damage(victim, dice(GET_MAX_LEVEL(ch),3), SKILL_KICK, NULL);
   }
 }
 
@@ -269,7 +269,7 @@ void do_push(COMMAND_ARGS)
       act("You become very angry as $n tries to push you around!",TRUE,ch,0,victim,TO_VICT);
       act("$n tries to push $N but only manages to anger $M!", TRUE,ch,0,victim,TO_ROOM);
       AddHated(victim, ch);
-      StartFight(ch, victim, 0, false);
+      ch->StartFight(victim, 0, false);
       return;
     }
   }
@@ -285,7 +285,7 @@ void do_push(COMMAND_ARGS)
       act("$n is tired of being pushed around and attacks!",TRUE,victim,0,0,TO_ROOM);
       send_to_char("You're tired of being pushed around and attack!\n\r", victim);
       AddHated(victim, ch);
-      StartFight(ch, victim, 0, true);
+      ch->StartFight(victim, 0, true);
       return;
     }
     push_message(ch,victim,dr,TRUE);
@@ -546,7 +546,7 @@ void do_disarm(COMMAND_ARGS)
 	return;
     }
 
-    if(!StartFight(ch, victim, 1, false))
+    if(!ch->StartFight(victim, 1, false))
 	return;
     
     mods = dex_app[GET_DEX(victim)].reaction - dex_app[GET_DEX(ch)].reaction;
@@ -574,7 +574,7 @@ void do_disarm(COMMAND_ARGS)
     else
     {
 	use_move(ch, 10);
-	w = unequip_char(victim, WEAR_ONHAND);
+	w = victim->unequip_char(WEAR_ONHAND);
 	act("$n makes an impressive fighting move.", 
 	    TRUE, ch, 0, 0, TO_ROOM);
 	act("You send $p flying from $N's grasp.", 
@@ -583,13 +583,13 @@ void do_disarm(COMMAND_ARGS)
 	obj_to_room(w, victim->in_room);
 	if (victim->equipment[LOADED]) 
 	{
-	    w = unequip_char(victim, LOADED);
+	    w = victim->unequip_char(LOADED);
 	    obj_to_room(w, victim->in_room);
 	}
     } 
 
     if (GET_POS(victim) > POSITION_SLEEPING && !victim->fighting)
-	set_fighting(victim, ch);
+	victim->set_fighting(ch);
 
     WAIT_STATE(ch, 4);
 }
@@ -630,7 +630,7 @@ void do_charge(COMMAND_ARGS)
 	return;
     }
 
-    if(check_peaceful(targ, ""))
+    if(targ->check_peaceful(""))
     {
 	send_to_char("It's too peaceful and serene there.\n\r", ch);
 	return;
@@ -661,15 +661,15 @@ void do_charge(COMMAND_ARGS)
 
 	int now_in = ch->in_room;
 
-	char_from_room(ch);
-	char_to_room(ch, was_in);
+	ch->char_from_room();
+	ch->char_to_room(was_in);
 
 	act("$n charges $T.", 
 	    TRUE, ch, NULL, (void*) dirs[dir], TO_ROOM);
 	print_ch(ch, "You charge %s.\n\r", dirs[dir]);
 
-	char_from_room(ch);
-	char_to_room(ch, now_in);
+	ch->char_from_room();
+	ch->char_to_room(now_in);
 
 	do_look(ch, "", 0);
 
@@ -704,7 +704,7 @@ void do_charge(COMMAND_ARGS)
     {
 	int thaco = CalcThaco(ch, wielded);
 
-	StartFight(ch, targ, 0, false);
+	ch->StartFight(targ, 0, false);
 	
 	if(HitOrMiss(ch, targ, thaco) > 1)
 	{
@@ -732,22 +732,22 @@ void do_charge(COMMAND_ARGS)
 	{
 	    int now_in = ch->in_room;
 
-	    char_from_room(ch);
-	    char_to_room(ch, was_in);
+	    ch->char_from_room();
+	    ch->char_to_room(was_in);
 
 	    act("$n charges $T.", 
 		TRUE, ch, NULL, (void*) dirs[dir], TO_ROOM);
 	    print_ch(ch, "Your momentum carries you %s.\n\r", dirs[dir]);
 
-	    char_from_room(ch);
-	    char_to_room(ch, now_in);
+	    ch->char_from_room();
+	    ch->char_to_room(now_in);
 
 	    do_look(ch, "", 0);
 
 	    act("$n charges in from the $T.",
 		TRUE, ch, NULL, (void*) dirs[rev_dir[dir]], TO_ROOM);
 
-	    set_charging(targ, ch, dir);
+	    targ->set_charging(ch, dir);
 	    WAIT_STATE(ch, PULSE_VIOLENCE * 2);
 	}
 

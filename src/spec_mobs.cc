@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:05 $
-*  $Revision: 1.125.2.2 $
+*  $Date: 2001/12/26 16:21:13 $
+*  $Revision: 1.125.2.3 $
 */
 
 #include "config.h"
@@ -522,7 +522,7 @@ int Summoner(char_data* targ, char_data *ch,
     spell_summon(GET_MAX_LEVEL(targ), targ, SPELL_TYPE_SPELL, vict, 0);
 
     if (targ->in_room == vict->in_room) 
-	hit(targ, ch, 0);
+	targ->hit_mob(ch, 0);
 
     return TRUE;
 }
@@ -539,7 +539,7 @@ int replicant(char_data* targ,  char_data *ch,
 	act("Drops of $n's blood hit the ground and another one springs up!",
 	    TRUE, targ, 0, 0, TO_ROOM);
 	mob = make_mobile(targ->nr, REAL);
-	char_to_room(mob, targ->in_room);
+	mob->char_to_room(targ->in_room);
 	act("Two undamaged opponents face you now.", 
 	    TRUE, targ, 0, 0, TO_ROOM);
 	GET_HIT(targ) = GET_MAX_HIT(targ);
@@ -550,7 +550,7 @@ int replicant(char_data* targ,  char_data *ch,
 	{
 	    AddHated(targ, ch);
 	    AddHated(mob, ch);
-	    StartFight(mob, ch, false, true);
+	    mob->StartFight(ch, false, true);
 	}
 	return TRUE;
     }
@@ -643,7 +643,7 @@ int RustMonster(char_data* targ, char_data *ch,
        || !AWAKE(targ))
 	return FALSE;
   
-    if(!ch && !(ch = FindVictim(targ, IS_SET(targ->mob_act, ACT_META_AGG))))
+    if(!ch && !(ch = targ->FindVictim(IS_SET(targ->mob_act, ACT_META_AGG))))
 	return FALSE;
     
     /*
@@ -691,7 +691,7 @@ int RustMonster(char_data* targ, char_data *ch,
      */
     if (DamageOneItem(ch, ACID_DAMAGE, t_item)) 
     {
-	t_item = unequip_char(ch, t_pos);
+	t_item = ch->unequip_char(t_pos);
 	if (t_item) 
 	    /*
 	     **  if it doesn't make save, falls into a pile of scraps
@@ -915,7 +915,7 @@ int cityguard(char_data* targ, char_data *ch,
 	max_evil = 1000;
 	evil = 0;
   
-	if (!check_peaceful(targ, ""))
+	if (!targ->check_peaceful(""))
 	{
 	    CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
 		if (IS_NPC(tch) &&
@@ -926,7 +926,7 @@ int cityguard(char_data* targ, char_data *ch,
 		    if (!check_soundproof(targ))
 			act("$n screams 'EVIL!!!  BANZAI!  SPOOON!'", 
 			    FALSE, targ, 0, 0, TO_ROOM);
-			hit(targ, tch, TYPE_UNDEFINED);
+			targ->hit_mob(tch, TYPE_UNDEFINED);
 		    return TRUE;
 		}
 		if((vict = FindChar(tch->fighting)))
@@ -955,7 +955,7 @@ int cityguard(char_data* targ, char_data *ch,
 			if(targ->master == evil->Ident())
 			    do_action(targ, fname(GET_NAME(evil)), 130);
 			else
-			    hit(targ, evil, TYPE_UNDEFINED);
+			    targ->hit_mob(evil, TYPE_UNDEFINED);
 			return TRUE;
 		    }
 		    else
@@ -965,7 +965,7 @@ int cityguard(char_data* targ, char_data *ch,
 				FALSE, targ, 0, 0, TO_ROOM);
 
 			if (!targ->skills)
-			    SpaceForSkills(targ);
+			    targ->SpaceForSkills();
 
 			if (!targ->skills[SKILL_RESCUE].learned)
 			    targ->skills[SKILL_RESCUE].learned = GET_MAX_LEVEL(targ)*3+30;
@@ -1104,8 +1104,8 @@ int delivery_elf(char_data* targ, char_data *ch,
 	    }
 	    do_say(targ, "Woah! How did i get here!", 0);
 	    do_emote(targ, "waves his arm, and vanishes!", 0);
-	    char_from_room(targ);
-	    char_to_room(targ, Elf_Home);
+	    targ->char_from_room();
+	    targ->char_to_room(Elf_Home);
 	    do_emote(targ, "arrives with a Bamf!", 0);
 	elf_sleep:
 	    do_emote(targ, "yawns", 0);
@@ -1469,8 +1469,8 @@ int NewThalosMayor(char_data* targ, char_data *ch,
 	 * move to correct spot (office)
 	 */
 	do_say(targ, "Woah! How did i get here!", 0);
-	char_from_room(targ);
-	char_to_room(targ, NTMOFFICE);
+	targ->char_from_room();
+	targ->char_to_room(NTMOFFICE);
 	sp->extra = NTMWMORN;
 	return TRUE;
     default:
@@ -1511,7 +1511,7 @@ int SultanGuard(char_data* targ, char_data *ch,
 	max_evil = 1000;
 	evil = 0;
   
-	if (check_peaceful(targ, ""))
+	if (targ->check_peaceful(""))
 	    return FALSE;
   
 	CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
@@ -1520,7 +1520,7 @@ int SultanGuard(char_data* targ, char_data *ch,
 		if(!check_soundproof(targ))
 		    act("$n screams 'MURDERER!!!'",
 			FALSE, targ, 0, 0, TO_ROOM);
-		hit(targ, tch, TYPE_UNDEFINED);
+		targ->hit_mob(tch, TYPE_UNDEFINED);
 		return TRUE;
 	    }
 	    if ((vict = FindChar(tch->fighting)))
@@ -1540,7 +1540,7 @@ int SultanGuard(char_data* targ, char_data *ch,
 		act("$n screams 'PROTECT THE INNOCENT! BANZAI!!! CHARGE!!! SPOON!'", 
 		    FALSE, targ, 0, 0, TO_ROOM);
 	    }
-	    hit(targ, evil, TYPE_UNDEFINED);
+	    targ->hit_mob(evil, TYPE_UNDEFINED);
 	    return(TRUE);
 	}
     }
@@ -1579,7 +1579,7 @@ int MordGuard(char_data* targ, char_data *ch,
 	max_evil = 1000;
 	evil = 0;
   
-	if (check_peaceful(targ, ""))
+	if (targ->check_peaceful(""))
 	    break;
   
 	CHAR_IN_CHARLIST(tch, real_roomp(targ->in_room)->people)
@@ -1588,7 +1588,7 @@ int MordGuard(char_data* targ, char_data *ch,
 		if(!check_soundproof(targ))
 		    act("$n screams 'MURDERER!!!'",
 			FALSE, targ, 0, 0, TO_ROOM);
-		hit(targ, tch, TYPE_UNDEFINED);
+		targ->hit_mob(tch, TYPE_UNDEFINED);
 		return TRUE;
 	    }
 	    if (tch->fighting) {
@@ -1605,7 +1605,7 @@ int MordGuard(char_data* targ, char_data *ch,
 		act("$n screams 'PROTECT THE INNOCENT! BANZAI!!! CHARGE!!! SPOON!'", 
 		    FALSE, targ, 0, 0, TO_ROOM);
 	    }
-	    hit(targ, evil, TYPE_UNDEFINED);
+	    targ->hit_mob(evil, TYPE_UNDEFINED);
 	    return(TRUE);
 	}
     }
@@ -1659,7 +1659,7 @@ int StatTeller(char_data* targ, char_data *ch,
 	/*
 	 **  in combat, issues a more potent curse.
 	 */
-	if(ch && !IS_AFFECTED(targ, AFF_CHARM) && StartFight(targ, ch, false, false))
+	if(ch && !IS_AFFECTED(targ, AFF_CHARM) && targ->StartFight(ch, false, false))
 	{
 	    act("$n gives you the evil eye!  You feel your vitality ebbing away", 
 		FALSE, targ, 0, ch, TO_VICT);
@@ -1669,7 +1669,7 @@ int StatTeller(char_data* targ, char_data *ch,
 	    if(ch->max_hit < 0)
 		ch->max_hit = 0;
 	    use_hp(ch, 10);
-	    update_pos(ch);
+	    ch->update_pos();
 	    if(GET_POS(ch) == POSITION_DEAD)
 	    {
 		act("$n withers away into nothingness!",
@@ -1698,13 +1698,13 @@ int ThrowChar(char_data *ch, char_data *v, int dir)
 	EXIT(rp, dir)->to_room && 
 	EXIT(rp, dir)->to_room != NOWHERE) {
 	if (v->fighting) {
-	    stop_fighting(v);
+	    v->stop_fighting();
 	}
 	print_ch(ch, "%s picks you up and throws you %s\n\r", 
 		GET_NAME(ch), dirs[dir]);
 	old_room = v->in_room;
-	char_from_room(v);
-	char_to_room(v,(real_roomp(old_room))->dir_option[dir]->to_room);
+	v->char_from_room();
+	v->char_to_room((real_roomp(old_room))->dir_option[dir]->to_room);
 	do_look(v, "\0",15);
     
 	if (IS_SET(RM_FLAGS(v->in_room), DEATH) && !IS_IMMORTAL(v)) {
@@ -1849,16 +1849,16 @@ int lattimore(char_data* targ, char_data *ch,
 		if((time_info.hours < 5) || (time_info.hours > 21)) {
 		    targ->long_descr = lattimore_descs[3];
 		    if(targ->in_room != Barracks) {
-			char_from_room(targ);
-			char_to_room(targ, Barracks);
+			targ->char_from_room();
+			targ->char_to_room(Barracks);
 		    }
 		    mem->pointer = Lattimore_Hiding;
 		}
 		else if(time_info.hours < 11) {
 		    targ->long_descr = lattimore_descs[4];
 		    if(targ->in_room != Barracks) {
-			char_from_room(targ);
-			char_to_room(targ, Barracks);
+			targ->char_from_room();
+			targ->char_to_room(Barracks);
 		    }
 		    mem->pointer = Lattimore_Sleeping;
 		}
@@ -1866,8 +1866,8 @@ int lattimore(char_data* targ, char_data *ch,
 			((time_info.hours > 17) && (time_info.hours < 22))) {
 		    targ->long_descr = lattimore_descs[0];
 		    if(targ->in_room != Barracks) {
-			char_from_room(targ);
-			char_to_room(targ, Barracks);
+			targ->char_from_room();
+			targ->char_to_room(Barracks);
 		    }
 		    mem->pointer = Lattimore_Lockers;
 		}
@@ -1904,8 +1904,8 @@ int lattimore(char_data* targ, char_data *ch,
 			track_to_room(targ, Barracks, 100, HUNT_GLOBAL|HUNT_THRU_DOORS);
 			if(!targ->hunt_info)
 			{
-			    char_from_room(targ);
-			    char_to_room(targ, Barracks);
+			    targ->char_from_room();
+			    targ->char_to_room(Barracks);
 			}
 		    }
 		}
@@ -1944,8 +1944,8 @@ int lattimore(char_data* targ, char_data *ch,
 			act("$n says 'Man, am I lost!'", FALSE, targ, 0, 0, TO_ROOM);
 			if(!targ->hunt_info)
 			{
-			    char_from_room(targ);
-			    char_to_room(targ, Barracks);
+			    targ->char_from_room();
+			    targ->char_to_room(Barracks);
 			}
 		    }
 		}
@@ -1990,8 +1990,8 @@ int lattimore(char_data* targ, char_data *ch,
 			track_to_room(targ, Kitchen, 100, HUNT_GLOBAL|HUNT_THRU_DOORS);
 			if(!targ->hunt_info)
 			{
-			    char_from_room(targ);
-			    char_to_room(targ, Barracks);
+			    targ->char_from_room();
+			    targ->char_to_room(Barracks);
 			}
 		    }
 		}
@@ -2026,8 +2026,8 @@ int lattimore(char_data* targ, char_data *ch,
 			track_to_room(targ, Barracks, 100, HUNT_GLOBAL|HUNT_THRU_DOORS);
 			if(!targ->hunt_info)
 			{
-			    char_from_room(targ);
-			    char_to_room(targ, Barracks);
+			    targ->char_from_room();
+			    targ->char_to_room(Barracks);
 			}
 		    }
 		}
@@ -2161,7 +2161,7 @@ int trapper(char_data* targ, char_data *ch,
 	    if(targ != tch && !IS_IMMORTAL(tch) &&
 	       !IS_AFFECTED(tch,AFF_FLYING)) 
 	    {
-		set_fighting(targ,tch);
+		targ->set_fighting(tch);
 		return TRUE;
 	    }
 	END;
@@ -2229,7 +2229,7 @@ int trogcook(char_data* targ, char_data *ch,
 	    if (!check_soundproof(targ))
 		act("$n cackles 'Something else for the pot!'",
 		    FALSE,targ,0,0,TO_ROOM);
-	    hit(targ, tch, TYPE_UNDEFINED);
+	    targ->hit_mob(tch, TYPE_UNDEFINED);
 	    return (TRUE);
 	}
     END;
@@ -2266,7 +2266,7 @@ int shaman(char_data* targ, char_data *ch,
 			act("There is a blinding flash of light!",
 			    FALSE, targ, 0, 0, TO_ROOM);
 			god = make_mobile(DEITY, VIRTUAL);
-			char_to_room(god, targ->in_room);
+			god->char_to_room(targ->in_room);
 		    }
 		    return TRUE;
 		}
@@ -2367,14 +2367,14 @@ int troguard(char_data* targ, char_data *ch,
 	    }
 	END;
 
-	if (check_peaceful(targ, ""))
+	if (targ->check_peaceful(""))
 	    return FALSE;
   
 	if (good) {
 	    if (!check_soundproof(targ))
 		act("$n screams 'Die invading scum! Take that!'", 
 		    FALSE, targ, 0, 0, TO_ROOM);
-	    hit(targ, good, TYPE_UNDEFINED);
+	    targ->hit_mob(good, TYPE_UNDEFINED);
 	    return(TRUE);
 	}
     }
@@ -2405,11 +2405,11 @@ int keystone(char_data* targ, char_data *ch,
 		for (i = START_ROOM;i < END_ROOM; ++i)
 		    if(number(0,2) == 0) {
 			ghost = make_mobile(GhostSoldier, VIRTUAL);
-			char_to_room(ghost, i);
+			ghost->char_to_room(i);
 		    }
 		    else if(number(0,7) == 0) {
 			ghost = make_mobile(GhostLieutenant, VIRTUAL);
-			char_to_room(ghost, i);
+			ghost->char_to_room(i);
 		    }
 		act("You hear a strange cry that fills your soul with fear!",
 		    FALSE, targ, 0, 0, ACT_TO_ZONE);
@@ -2648,7 +2648,7 @@ int constrictor_snake(char_data* targ, char_data *ch, OccurType type,
 	    if (saves_spell(vict, SAVING_SPELL, 0))
 	      dam/=2;
 
-	    damage(targ, vict, dam, SKILL_CONTRACT, NULL);
+	    targ->damage(vict, dam, SKILL_CONTRACT, NULL);
 	    return (TRUE);
 	  }
 	  print_log("BindAction: mob->fighting not mob->binded");
@@ -2728,7 +2728,7 @@ int CarrionCrawler(char_data* targ, char_data *ch,
     if (IS_PC(targ))
 	return (FALSE);
 
-    if (!(vict = FindVictim(targ, IS_SET(targ->mob_act, ACT_META_AGG))))
+    if (!(vict = targ->FindVictim(IS_SET(targ->mob_act, ACT_META_AGG))))
 	return (FALSE);
 
     if(GET_POS(targ)<POSITION_STANDING) {
@@ -2909,7 +2909,7 @@ int mindflayer(char_data* targ, char_data *ch,
 	return (FALSE);
 
     if (!targ->skills)
-	SpaceForSkills(targ);
+	targ->SpaceForSkills();
 
     if (!(targ->clss & CLASS_PSI)) { /* should'nt be necessary, but */
 	targ->clss += CLASS_PSI;	   /* will do it just to be safe  */
@@ -2957,7 +2957,7 @@ int attack_evil (char_data* targ, char_data *ch,
 	    if(!check_soundproof(targ))
 		act ("$n screams 'Thou art a murderer and must be DESTROYED!'",
 		    FALSE, targ, 0, 0, TO_ROOM);
-	    hit(targ, tempch, TYPE_UNDEFINED);
+	    targ->hit_mob(tempch, TYPE_UNDEFINED);
 	    return TRUE;
 	}
         if(IS_SET(tempch->flags, PLR_THIEF))
@@ -2965,7 +2965,7 @@ int attack_evil (char_data* targ, char_data *ch,
             if(!check_soundproof(targ))
                 act ("$n screams 'Thou are a thief and must be DESTROYED!'",
                     FALSE, targ, 0, 0, TO_ROOM);
-            hit(targ, tempch, TYPE_UNDEFINED);
+            targ->hit_mob(tempch, TYPE_UNDEFINED);
             return TRUE;
 	}
         if(IS_SET(tempch->flags, PLR_LOSER))
@@ -2975,7 +2975,7 @@ int attack_evil (char_data* targ, char_data *ch,
                 act ("$n says 'We don't need your kind around here BOY'",
                     FALSE, targ, 0, 0, TO_ROOM);
 	    }
-            hit(targ, tempch, TYPE_UNDEFINED);
+            targ->hit_mob(tempch, TYPE_UNDEFINED);
             return TRUE;
 	}
 
@@ -2986,7 +2986,7 @@ int attack_evil (char_data* targ, char_data *ch,
     END;
    
     /*** if we found an evil pc or npc then attack it ***/
-    if (evilch && (!check_peaceful(targ,""))) {
+    if (evilch && (!targ->check_peaceful(""))) {
         if (GET_POS(targ)<POSITION_STANDING) {
             StandUp(targ);
             return (TRUE);
@@ -2996,7 +2996,7 @@ int attack_evil (char_data* targ, char_data *ch,
 	    act ("$n screams 'Thy heart is EVIL! Thou must be DESTROYED!'",
 		 FALSE, targ, NULL, evilch, TO_ROOM);
 	}
-	hit (targ, evilch, TYPE_UNDEFINED);
+	targ->hit_mob(evilch, TYPE_UNDEFINED);
 	return (TRUE);
     }
 
@@ -3031,7 +3031,7 @@ int possession_mob (char_data* targ, char_data *ch,
 	break;
     }
 
-    if(!AWAKE(targ) || check_peaceful(targ, "") || !vict)
+    if(!AWAKE(targ) || targ->check_peaceful("") || !vict)
 	return FALSE;
     
     if (GET_POS(targ) < POSITION_STANDING) 
@@ -3111,7 +3111,7 @@ int wild_undead(char_data* targ, char_data *ch,
     if(GET_MAX_LEVEL(targ) < 15)
 	return FALSE;
     
-    if(!AWAKE(targ) || check_peaceful(targ, "") || !vict)
+    if(!AWAKE(targ) || targ->check_peaceful("") || !vict)
 	return FALSE;
     
     if (GET_POS(targ) < POSITION_STANDING) 
@@ -3535,7 +3535,7 @@ int sugar_plum(char_data* targ, char_data *ch,
     case occurAbandon:
 	sp->interest |= interestIdle;
 	SET_BIT(targ->mob_act, ACT_IDLE);
-	queue_mobile_activity(targ);
+	targ->queue_mobile_activity();
 	break;
 	
     case occurIdle:
@@ -3976,7 +3976,7 @@ protected:
 	if (obj->carried_by)
 	    obj_from_char(obj);
 	else if ((carrier=FindChar(obj->equipped_by)))
-	    unequip_char(carrier, obj->eq_pos);
+	    carrier->unequip_char(obj->eq_pos);
 	else if (obj->in_obj)
 	    obj_from_obj(obj);
 	else if (obj->in_room > 0)
@@ -4128,8 +4128,8 @@ public:
 	{
 	    act("The $n dematerializes.",
 		FALSE, mob, NULL, NULL, TO_ROOM);
-	    char_from_room(mob);
-	    char_to_room(mob, rnum);
+	    mob->char_from_room();
+	    mob->char_to_room(rnum);
 	    act("The $n materializes in the room.",
 		FALSE, mob, NULL, NULL, TO_ROOM);
 	    return TRUE;
@@ -4175,7 +4175,7 @@ public:
 	char_data* victim,
 	obj_data* obj
 	) {
-	if (check_peaceful(targ, "Damn, he's in a safe spot.\n\r")) 
+	if (targ->check_peaceful("Damn, he's in a safe spot.\n\r")) 
 	{
 	    if (!check_soundproof(targ))
 		act("$n says 'You can't stay here forever, $N'.",
@@ -4186,7 +4186,7 @@ public:
 	    if (!check_soundproof(targ))
 		act("$n says 'I guess I'll just have to get it myself'.",
 		    FALSE, targ, NULL, victim, TO_ROOM);
-	    hit(targ, victim, TYPE_UNDEFINED);
+	    targ->hit_mob(victim, TYPE_UNDEFINED);
 	}
     }
 };

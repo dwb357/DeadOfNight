@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:04 $
-*  $Revision: 1.39.2.2 $
+*  $Date: 2001/12/26 16:21:13 $
+*  $Revision: 1.39.2.3 $
  */
 
 #include "config.h"
@@ -157,7 +157,7 @@ public:
 	END_ACTOR;
 
 	if(m)
-	    queue_mobile_activity(m);
+	    m->queue_mobile_activity();
     }
 };
 
@@ -276,57 +276,58 @@ void purge_mobiles(void)
 }
 
 
-void char_to_world(char_data* ch)
+void char_data::char_to_world()
 {
-    if(ch->nr >= 0)
+    if(nr >= 0)
     {
-	mob_index[ch->nr].number++;
+	mob_index[nr].number++;
 	mob_count++;
     }
 
     // if we're adding a pc, stick it at the front of the list
-    if(IS_PC(ch))
-	character_list.push_front(ch);
-    else
-    {
+    if(IS_PC(this)) {
+        char_data* tmp=this;
+	character_list.push_front(tmp);
+    }
+    else {
 	// adding a non pc, stick it before the first NPC
 	char_list::iterator it;
 	for(it = character_list.begin() ; it != character_list.end() ; it++)
 	    if(!IS_PC(*it))
 		break;
 
-	character_list.insert(it, ch);
+	character_list.insert(it, this);
     }
 
-    mob_hash[ch->Ident()] = ch;
+    mob_hash[Ident()] = this;
 
-    queue_mobile_activity(ch);
+    queue_mobile_activity();
 
-    OccurToMob(ch, 0, occurCreate, 0, NULL);
+    OccurToMob(this, 0, occurCreate, 0, NULL);
 }
 
-void char_from_world(char_data* ch)
+void char_data::char_from_world()
 {
-    OccurToMob(ch, 0, occurDelete, 0, NULL);
+    OccurToMob(this, 0, occurDelete, 0, NULL);
     
-    if(ch->nr >= 0)
+    if(nr >= 0)
     {
-	mob_index[ch->nr].number--;
+	mob_index[nr].number--;
 	mob_count--;
     }
     
-    cancel_mobile_activity(ch);
+    cancel_mobile_activity();
 
     for(int i = 0 ; i < MAX_MISC_TIMER ; ++i)
-	if(ch->timers[i])
+	if(timers[i])
 	{
-	    delete ch->timers[i];
-	    ch->timers[i] = 0;
+	    delete timers[i];
+	    timers[i] = 0;
 	}
 
-    mob_hash.erase(ch->Ident());
+    mob_hash.erase(Ident());
 
-    character_list.erase(ch);
+    character_list.erase(this);
 }
 
 
@@ -423,40 +424,40 @@ int next_mobile_activity(char_data* mob)
 
 
 
-void queue_mobile_activity(char_data* mob)
+void char_data::queue_mobile_activity()
 {
     long       	when;
     
     /* if we're a pc, don't bother */
-    if(IS_PC(mob)) 
+    if(IS_PC(this)) 
     {
-	cancel_mobile_activity(mob);
+	cancel_mobile_activity();
 	return;
     }
 
     /* if time isn't needed, or is no longer needed, cancel
        any pending activity */
-    if((when = next_mobile_activity(mob)) < 0)
+    if((when = next_mobile_activity(this)) < 0)
     {
-	cancel_mobile_activity(mob);
+	cancel_mobile_activity();
 	return;
     }
     
-    if(!mob->timers[ACTIVITY_TIMER])
+    if(!timers[ACTIVITY_TIMER])
     {
-	new mobact(mob);
+	new mobact(this);
 	when = number(1, when + 1);
     }	    
 
     /* if we're not queued, go ahead and queue it */
-    if(!mob->timers[ACTIVITY_TIMER]->queued())
-	mob->timers[ACTIVITY_TIMER]->queue(next_pulse(when), TRUE);
+    if(!timers[ACTIVITY_TIMER]->queued())
+	timers[ACTIVITY_TIMER]->queue(next_pulse(when), TRUE);
 }
 
-void cancel_mobile_activity(char_data* mobile)
+void char_data::cancel_mobile_activity()
 {
-    if(mobile->timers[ACTIVITY_TIMER])
-	delete mobile->timers[ACTIVITY_TIMER];
+    if(timers[ACTIVITY_TIMER])
+	delete timers[ACTIVITY_TIMER];
 }
 
 
@@ -512,8 +513,8 @@ public:
 	{
 	    ch = FindChar(rp->people.back());
 	    if (ch) {
-	        char_from_room(ch);
-	        char_to_room(ch, rp->tele_targ);
+	        ch->char_from_room();
+	        ch->char_to_room(rp->tele_targ);
 
 	        if(IS_SET(rp->tele_mask, TELE_LOOK))
 		    do_look(ch, "", 15);
@@ -615,12 +616,12 @@ public:
 	    for(c = ch ; c ; c = FindChar(RIDDEN(c)))
 	    {
 		if(c->fighting) /* stop combat */
-		    stop_fighting(c);
+		    c->stop_fighting();
 	    
 		send_to_char(buf, c);
 
-		char_from_room(c);
-		char_to_room(c, targ);
+		c->char_from_room();
+		c->char_to_room(targ);
 		do_look(c, "", 15);
 	    }
 	    END;

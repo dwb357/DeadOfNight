@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:24 $
-*  $Revision: 1.55 $
+*  $Date: 2001/12/26 09:55:03 $
+*  $Revision: 1.55.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1333,63 +1333,63 @@ void player_prompt(descriptor_data* point)
 
 
 
-void check_idling(char_data *ch)
+void char_data::check_idling()
 {
     descriptor_data* d;
     
-    if(!IS_PC(ch))
+    if(!IS_PC(this))
 	return;
 
-    if(++ch->timer > 27)
+    if(++timer > 27)
     {
 	obj_cost cost;
 	int res;
 
-	if(ch->in_room == ROOM_STORAGE)
+	if(in_room == ROOM_STORAGE)
 	    return;
 	
-	res = OfferChar(NULL, ch, &cost, AUTO_RENT, FALSE);
+	res = OfferChar(NULL, this, &cost, AUTO_RENT, FALSE);
 	
-	if((res == -1) || SaveChar(NULL, ch, AUTO_RENT, FALSE))
+	if((res == -1) || SaveChar(NULL, this, AUTO_RENT, FALSE))
 	{
 	    print_log("%s just failed an autosave, we'll try again",
-		      GET_REAL_NAME(ch));
+		      GET_REAL_NAME(this));
 	}
 	else
 	{
-	    print_see_log(ch,
+	    print_see_log(this,
 			  "rent: %s: autorent: offer: %d  gold: %ld  room: %d",
-			  GET_REAL_NAME(ch), cost.total_cost,
-			  GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
-			  ch->was_in_room);
+			  GET_REAL_NAME(this), cost.total_cost,
+			  GET_GOLD(this) + (PLUNDER_BANK ? GET_BANK(this) : 0),
+			  was_in_room);
 
-	    drop_unrented(ch);
+	    drop_unrented(this);
 
-	    d = ch->desc;
+	    d = desc;
 		
-	    extract_char(ch);
+	    extract_char(this);
 
 	    if(d)
 		close_socket(d);			      
 	}
     }
-    else if(ch->timer > 7 &&
-	    ch->in_room != ROOM_VOID &&
-	    ch->in_room != ROOM_STORAGE &&
-	    ch->in_room != ROOM_COMBAT_STORAGE)
+    else if(timer > 7 &&
+	    in_room != ROOM_VOID &&
+	    in_room != ROOM_STORAGE &&
+	    in_room != ROOM_COMBAT_STORAGE)
     {
-	if(ch->in_room == ROOM_WOMB && !ch->desc)
-	    extract_char(ch);
+	if(in_room == ROOM_WOMB && !desc)
+	    extract_char(this);
 	else
 	{
-	    ch->was_in_room = ch->in_room;
-	    stop_fighting(ch);
-	    do_save(ch, "", 0);
-	    act("$n disappears into the void.", TRUE, ch, 0, 0, TO_ROOM);
+	    was_in_room = in_room;
+	    stop_fighting();
+	    do_save(this, "", 0);
+	    act("$n disappears into the void.", TRUE, this, 0, 0, TO_ROOM);
 	    send_to_char("You have been idle, and are pulled into a void.\n\r",
-			 ch);
-	    char_from_room(ch);
-	    char_to_room(ch, ROOM_VOID);	/* Into room number 1 */
+			 this);
+	    char_from_room();
+	    char_to_room(ROOM_VOID);	/* Into room number 1 */
 	}
     }
 }

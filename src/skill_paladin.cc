@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.19 $
+*  $Date: 2001/12/26 09:55:05 $
+*  $Revision: 1.19.2.1 $
 */
 #include "config.h"
 
@@ -82,9 +82,9 @@ void do_heroic_rescue(COMMAND_ARGS)
 		    TRUE,ch,0,dude,TO_VICT);
 		act("You rescue $N!",TRUE,ch,0,dude,TO_CHAR);
 		act("$n rescues $N!",TRUE,ch,0,dude,TO_NOTVICT);
-		stop_fighting(dude);
-		stop_fighting(enemy);
-		StartFight(ch, enemy, 0, false);
+		dude->stop_fighting();
+		enemy->stop_fighting();
+		ch->StartFight(enemy, 0, false);
 
 		/* figure relative alignments */
 		align = GET_ALIGNMENT(dude) - GET_ALIGNMENT(enemy) / 2;
@@ -178,7 +178,7 @@ void do_blessing(COMMAND_ARGS)
 	}
 
 	send_to_char ("An awesome feeling of holy power overcomes you!\n\r",dude);
-	update_pos (dude);
+	dude->update_pos();
     }
 
      WAIT_STATE(ch,PULSE_VIOLENCE*2);
@@ -256,7 +256,7 @@ void do_lay_on_hands (COMMAND_ARGS)
 	    healing = healing * 2 / 3;
 
 	use_hp(victim, -healing);
-	update_pos(victim);
+	victim->update_pos();
     }
 
     WAIT_STATE(ch, PULSE_VIOLENCE*2);
@@ -304,7 +304,7 @@ void do_holy_warcry (COMMAND_ARGS)
 	     TRUE,ch,0,dude,TO_ROOM);
 	act ("You blast $n with your cry of holy fury!",
 	     TRUE,dude,0,ch,TO_VICT);
-	damage(ch, dude, dam, SKILL_HOLY_WARCRY, NULL);
+	ch->damage(dude, dam, SKILL_HOLY_WARCRY, NULL);
     }
 }
 

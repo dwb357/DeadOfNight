@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.38 $
+*  $Date: 2001/12/26 09:55:04 $
+*  $Revision: 1.38.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -692,7 +692,7 @@ void check_shops(char_data* ch)
 
 	    if(0 == shop)
 		sb.printf("Mob %d is shop_keeper but no shop\n\r", 
-			  MobVnum(mob));
+			  mob->MobVnum());
 	    else
 	    {
 		for(int i = 0 ; i < MAX_PROD ; ++i)
@@ -711,7 +711,7 @@ void check_shops(char_data* ch)
 
 			if(!found)
 			    sb.printf("Mob %d doesn't have %d\n\r",
-				      MobVnum(mob), shop->producing[i]);
+				      mob->MobVnum(), shop->producing[i]);
 		    }
 		}
 	    }

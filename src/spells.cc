@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/10/08 07:59:48 $
-*  $Revision: 1.50 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.51 $
 ************************************************************************* */
 
 #include "config.h"
@@ -267,7 +267,7 @@ public:
 	/* stop following whomever we were */
 	if (ch->master)
 	    stop_follower(ch, false);
-	stop_all_followers(ch);
+	ch->stop_all_followers();
 
 	/*
 	 *  set saving throws, etc of mob
@@ -276,7 +276,7 @@ public:
 	 */
         mob->damnodice=1;
         mob->damsizedice=2;
-        mob->armor=default_ac(mob);
+        mob->armor=mob->default_ac();
         mob->hitroll=mob->damroll=0;
         mob->apply_saving_throw[0]=0;
         mob->apply_saving_throw[1]=0;
@@ -310,7 +310,7 @@ public:
 	use_mana(mob, 30);
 
 	/* bring the poly form into the room */
-	char_to_room(mob, room);
+	mob->char_to_room(room);
 
 	/* tell everybody about it */
 
@@ -323,8 +323,8 @@ public:
 	push_character(ch, mob);
 
 	/* put the char's original form in storage */
-	char_from_room(ch);
-	char_to_room(ch, ROOM_STORAGE);
+	ch->char_from_room();
+	ch->char_to_room(ROOM_STORAGE);
 
 	WAIT_STATE(mob, PULSE_VIOLENCE*2);
     }
@@ -474,7 +474,7 @@ class SPELL_CLASS(summoning) : public SpellInfo
 	    return NULL;
 	}
 
-	char_to_room(victim, ch->in_room);
+	victim->char_to_room(ch->in_room);
 
 	act("$n waves $s hand, and $N appears!",
 	    FALSE, ch, 0, victim, TO_ROOM);
@@ -583,7 +583,7 @@ class SPELL_CLASS(conjure_elemental) : public SPELL_CLASS(summoning)
 	    return;
 	}
 
-	sac = unequip_char(ch, WEAR_OFFHAND);
+	sac = ch->unequip_char(WEAR_OFFHAND);
 	if (sac) 
 	{
 	    obj_to_char(sac, ch);
@@ -600,7 +600,7 @@ class SPELL_CLASS(conjure_elemental) : public SPELL_CLASS(summoning)
 		victim->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
 		SET_MAX_LEVEL(victim);
 		SET_MOB_LEVEL(victim);
-		SetRacialAttribs(victim);
+		victim->SetRacialAttribs();
 		victim->max_hit = victim->hit = dice(GET_MAX_LEVEL(ch), 20);
 		victim->exp = 0;
 	    }

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:26 $
-*  $Revision: 1.68 $
+*  $Date: 2001/12/26 09:55:04 $
+*  $Revision: 1.68.2.1 $
 */
 
 #include "config.h"
@@ -123,7 +123,7 @@ int SaveChar(char_data* recep, char_data* ch,
 	
     ch->in_room = in_room;
     
-    if(write_player(rch, fp) || (fflush(fp), ferror(fp)))
+    if(rch->write_player(fp) || (fflush(fp), ferror(fp)))
     {
 	print_log("%s: Error saving %s", strerror(errno), GET_NAME(ch));
 	status = -1;
@@ -145,7 +145,7 @@ int SaveChar(char_data* recep, char_data* ch,
 	    if(was_equip[i])
 	    {
 		obj_from_char(was_equip[i]);
-		raw_equip(ch, was_equip[i], i);
+		ch->raw_equip(was_equip[i], i);
 	    }
 	}
     }
@@ -201,9 +201,9 @@ char_data* LoadChar(char_data* ch, const char* name, int parts)
 	ch = new char_data;
     
     if(!ch->skills)
-	SpaceForSkills(ch);
+	ch->SpaceForSkills();
     
-    if(read_player(ch, fp, parts))
+    if(ch->read_player(fp, parts))
     {
 	print_log("%s: Error reading char %s", strerror(errno), name);
 	delete ch;
@@ -800,7 +800,7 @@ protected:
     void usage(char_data* rp) {
 	print_log(
 "room %d: usage: receptionist [-normal=<rate>] [-limited=<rate>] [-home=<home>]",
-	    MobVnum(rp));
+	    rp->MobVnum());
     }
 };
 
@@ -876,7 +876,7 @@ static void drop_unrented_obj(char_data* ch, obj_data* obj)
 	else if(obj->carried_by)
 	    obj_from_char(obj);
 	else if((carrier=FindChar(obj->equipped_by)))
-	    unequip_char(carrier, obj->eq_pos);
+	    carrier->unequip_char(obj->eq_pos);
 	obj_to_room(obj, ch->in_room);
     }
     else

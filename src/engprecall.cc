@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.20 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.21 $
 */
 
 #include <cstdio>
@@ -368,7 +368,7 @@ void pre_astral_walk(char_data* ch, char_data* vict)
 
     spell_astral_walk(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, vict, 0);
 
-    StartFight(ch, vict, true, true);
+    ch->StartFight(vict, true, true);
 }
 
 void pre_nature_walk(char_data* ch, char_data* vict)
@@ -380,7 +380,7 @@ void pre_nature_walk(char_data* ch, char_data* vict)
     do_comm(ch, buf, 416);
 
     spell_nature_walk(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, vict, 0);
-    StartFight(ch, vict, true, true);
+    ch->StartFight(vict, true, true);
 }
 
 void pre_lesser_gate(char_data* ch, char_data* vict)
@@ -397,7 +397,7 @@ void pre_lesser_gate(char_data* ch, char_data* vict)
     command_interpreter(ch, "enter gate", false);
 
     if(ch->in_room == vict->in_room)
-	StartFight(ch, vict, true, true);
+	ch->StartFight(vict, true, true);
 }
 
 void pre_web (char_data *ch, char_data *vict)

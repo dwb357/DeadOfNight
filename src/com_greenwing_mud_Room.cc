@@ -2,8 +2,8 @@
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1999/11/24 21:06:29 $
- *  $Revision: 1.1.2.1 $
+ *  $Date: 1999/12/08 08:57:13 $
+ *  $Revision: 1.2 $
  */
 
 #include "config.h"
@@ -141,7 +141,7 @@ void Java_com_greenwing_mud_Room_AddMobile(JNIEnv* env, jobject room, jobject mo
 	env->ThrowNew("com.greenwing.mud.MudException",
 		      "Room.AddMobile: Mobile is already placed");
     else
-	char_to_room(ch, rp->number);
+	ch->char_to_room(rp->number);
 }
 
 jarray Java_com_greenwing_mud_Room_Contents(JNIEnv* env, jobject room)

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/13 08:56:46 $
-*  $Revision: 1.32.2.1 $
+*  $Date: 2001/12/25 14:03:41 $
+*  $Revision: 1.32.2.2 $
  ************************************************************************* */
 
 #include "config.h"
@@ -40,7 +40,7 @@ void do_hit(COMMAND_ARGS)
     char arg[MAX_INPUT_LENGTH];
     struct char_data *victim;
 
-    if (check_peaceful(ch,
+    if (ch->check_peaceful(
 		       "You feel too peaceful to contemplate violence.\n\r"))
 	return;
 
@@ -77,7 +77,7 @@ void do_hit(COMMAND_ARGS)
     }
     else
     {
-	hit(ch, victim, TYPE_UNDEFINED);
+	ch->hit_mob(victim, TYPE_UNDEFINED);
 	WAIT_STATE(ch, 3);
     }
 }
@@ -109,7 +109,7 @@ void do_kill(COMMAND_ARGS)
 	    FALSE, ch, 0, victim, TO_CHAR);
 	act("$N chops you to pieces!", FALSE, victim, 0, ch, TO_CHAR);
 	act("$n brutally slays $N", FALSE, ch, 0, victim, TO_NOTVICT);
-	raw_kill(victim);
+	victim->raw_kill();
     }
 }
 
@@ -316,7 +316,7 @@ void do_assist(COMMAND_ARGS)
   struct char_data *victim, *tmp_ch;
   char victim_name[MAX_INPUT_LENGTH];
   
-  if (check_peaceful(ch,"No one should need assistance here.\n\r"))
+  if (ch->check_peaceful("No one should need assistance here.\n\r"))
     return;
   
   only_argument(argument, victim_name);
@@ -353,7 +353,7 @@ void do_assist(COMMAND_ARGS)
     return;
   }
   
-  hit(ch, tmp_ch, TYPE_UNDEFINED);
+  ch->hit_mob(tmp_ch, TYPE_UNDEFINED);
   
   WAIT_STATE(victim, 3); /* same as hit */
 }

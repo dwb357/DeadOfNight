@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/13 08:56:46 $
-*  $Revision: 1.69.2.1 $
+*  $Date: 2001/12/26 09:55:02 $
+*  $Revision: 1.69.2.2 $
  ************************************************************************* */
 
 #include "config.h"
@@ -198,8 +198,8 @@ int RawMove(char_data *ch, int dir)
     }
 
     if (to_here==NULL) {
-	char_from_room(ch);
-	char_to_room(ch, ROOM_NULL);
+	ch->char_from_room();
+	ch->char_to_room(ROOM_NULL);
 	send_to_char("Uh-oh.  The ground melts beneath you as you fall into the swirling chaos.\n\r",ch);
 	do_look(ch, "\0",15);
     
@@ -363,14 +363,11 @@ int RawMove(char_data *ch, int dir)
         send_to_char("You seep through the cracks and crevices...\n\r", ch);
     }
 
+    ch->char_from_room();
+    ch->char_to_room(new_r);
     if ((mount)) {  
-	char_from_room(ch);
-	char_to_room(ch, new_r);
-	char_from_room(mount);
-	char_to_room(mount, new_r);
-    } else {
-	char_from_room(ch);
-	char_to_room(ch, new_r);
+	mount->char_from_room();
+	mount->char_to_room(new_r);
     }
 
     do_look(ch, "\0",15);
@@ -440,7 +437,7 @@ void MoveGroup(char_data *ch, int dir)
 		    !dude->fighting &&
 		    !IS_SET(dude->mob_act, ACT_TRAILING))
 		{
-		    hide_test(dude, 0);
+		    dude->hide_test(0);
 		    act("You follow $N.", FALSE, dude, 0, ch, TO_CHAR);
       
 		    if (!dude->followers.empty()) {
@@ -544,7 +541,7 @@ void liquid_move(char_data *ch, int was_in, int dir)
 	  print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
 		   PERS(ch, tmp_ch), dir_desc[dir]);
       else {
-	if( MobVnum(ch) != VAMPIRE_MIST )
+	if( ch->MobVnum() != VAMPIRE_MIST )
 	  print_ch(tmp_ch, "%s slithers off %s.\n\r",
 		   PERS(ch, tmp_ch), dir_desc[dir]);
 	else
@@ -560,7 +557,7 @@ void liquid_move(char_data *ch, int was_in, int dir)
 	  print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
 		   PERS(ch, tmp_ch), dir_from[dir]);
       else {
-        if( MobVnum(ch) != VAMPIRE_MIST )
+        if( ch->MobVnum() != VAMPIRE_MIST )
           print_ch(tmp_ch, "%s slithers in %s.\n\r",
 		   PERS(ch, tmp_ch), dir_from[dir]);
 	else
