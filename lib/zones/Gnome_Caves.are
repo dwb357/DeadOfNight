@@ -32,7 +32,7 @@ A large granite door blocks the way north. It is roughly made but holds
 a remarkable beauty to it.
 ~
 door granite~
-1 1000 4552
+1 4550 4552
 D2
 The passage way leads back to the south. You can see day light in that
 direction.
@@ -63,7 +63,7 @@ D2
 You stand before a large beautifully carved granite doorway.
 ~
 door granite~
-1 1000 4551
+1 4550 4551
 E
 door~
 The door has been carved out of a large piece of granite. You can barely

@@ -2368,17 +2368,32 @@ D1
 S
 #4032
 Deep End of the Pond~
-  Heya 
+  You are in the deep end of an underground pond.  The walls here are
+damp, with parts covered by some odd looking fungus.  The water here is
+black, and very cold against your legs.  The faint shimmer of light
+you saw before seems to be coming from the east.
 ~
 52 8 -1 10 4033 1 5
 D1
+The faint shimmer of light must just be around the corner.
 ~
 ~
 0 0 4033
 D2
+The pool gets shallower as you go south.
 ~
 ~
 0 0 4029
+E
+light shimmer~
+You can't really make out what is producing the light.  Perhaps if you
+go east deeper into the pool you could make it out.
+~
+E
+fungus~
+The fungus appears to be a grey scaley type growing on the walls of the
+cavern.  You are sure that it is very deadly.
+~
 S
 #4033
 Rapids!!!!!~
@@ -2391,18 +2406,17 @@ S
 #4034
 Pool at the End of the Rapids~
   After tumbling for what seems like hours, you come to rest in a
-secluded little pond.  A river lies to the south.  To the north, you
-see Mirkwood. 
+secluded little pool in the river.
 ~
-52 0 0
-D0
-~
-~
-0 0 15100
+52 0 -1 1 31076 0 5
 D2
 ~
 ~
-0 0 13669
+0 -1 31075
+D3
+~
+~
+0 -1 31077
 S
 #4035
 Prison~
