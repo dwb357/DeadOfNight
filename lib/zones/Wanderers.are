@@ -576,7 +576,6 @@ Wanderer's Hall~
 30772 10 2
 * AUTHOR: Jelk
 *                      Wanderers
-G 1     30754     25
 D 0     30751     3     1    secret door closed
 *
 M 0     30750     1     30768    load tom nixie in Tom's Place
@@ -584,6 +583,7 @@ G 1     30750     1000
 G 2     30751     1000
 G 3     30752     25
 G 4     30753     25
+G 5	30754	  25
 M 0     30751     1     30761    load doctor brain in Hospital Ward
 M 0     30752     1     30770    load receptionist jill in Wanderer's Inn
 *
