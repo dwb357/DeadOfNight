@@ -5359,7 +5359,9 @@ G 1     15377     999          wolf cloak
 M 0     15400     1     15412    chief's wife
 M 0     15399     1     15412    canach chief
 M 0     15398     1     15579    john
+X 0	15375	15514		; remove item first, so there will be only 1
 O 0     15375     0     15514    atlantean sword
+X 0	15376	15555		; remove item first, so there will be only 1
 O 0     15376     0     15555    war master's falchion
 M 0     15401     1     15553    king osric
 G 1     15393     0          fangs 
