@@ -1499,9 +1499,12 @@ reflects light like nothing you have ever seen before.
 limb druid high guildguard~
 A stout limb~
 A stout limb blocks your way.~
-description~
-3 0 0 A 0
-50 20 20 1d8 1d8
+A thick limb with long leafy branches blocks your way along the tree.
+The bark looks a little bit smoother than the rest of the tree, and
+it sways slightly against the breeze.
+~
+3 0 0 A 4
+50 -29 -29 50d8+1721 5d8+28
 0 0
 7 7 0
 P
@@ -1510,9 +1513,12 @@ blocker guild west druid
 quil druid guildmaster high~
 Quil the druid~
 Quil the druid guildmaster is here communing with nature.~
-description~
-3 0 0 A 0
-50 20 20 1d8 1d8
+An old elf is perched on the branch, peering out across the landscape
+below.  He is studying the plants and animals around him and keeping
+a protective eye on his environment.
+~
+3 0 0 A 4
+50 -29 -29 50d8+1721 5d8+28
 0 0
 5 5 1
 P
