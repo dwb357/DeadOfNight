@@ -278,58 +278,6 @@ The dump is this way
 ~
 0 -1 1233
 S
-#1190
-The Blackjack Room~
-  You see a solitary wooden table in the center of the room, surrounded
-by ten other chairs.  Although you can't see the casino dealer, you
-can sense his haunting presence.  Perhaps you should SIT down, to
-start a game. 
-~
-15 524924 0
-D1
-~
-~
-0 -1 1191
-S
-#1191
-The Casino Entrance~
-  You stand in a small room.  The smell of cheap wine and even cheaper
-women fills your nostrils with excitement.  The casino is to the
-west. You see a sign on one wall, and some pictures on another wall. 
-~
-15 524924 0
-D1
-~
-~
-0 -1 1209
-D3
-~
-~
-0 -1 1190
-E
-picture pictures~
-   You see a mounted photograph of Darius and Wa, playing blackjack.
-         They both have a disgruntled look on their face.
-   You see a mounted photograph of Darius and Wa disintegrating
-         the Casino owner.
-   You see a mounted photograph of Darius and Wa reducing the
-         Casino owner into a gibbering mass of muck.
-    You see mounted photographs of various happy winners, carrying
-          off their booty.
-~
-E
-sign signs~
-   Welcome to the Midgaard Casino!
-   Rules: You play, you pay.
-            Player aces count as one (not eleven).
-            Don't make fun of the ghostly casino owner.
-            Have fun!
-
- Casino Commands: SIT, BET ###, HIT, STAY, PEEK, STAND.
-
-                   Type HELP CASINO for more details!
-~
-S
 #1192
 Pet Shop~
   As you walk in, you hear the sounds of various animals trying to
