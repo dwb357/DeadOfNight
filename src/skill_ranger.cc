@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1995/10/31 02:30:30 $
-*  $Revision: 1.1 $
+*  $Date: 1995/11/11 20:09:47 $
+*  $Revision: 1.2 $
 */
 #include "config.h"
 
@@ -167,13 +167,9 @@ void do_thrust (struct char_data *ch, char *argument, int command)
 	act ("$n takes a wild lunge at $N!",TRUE,ch,0,target,TO_ROOM);
 	act ("$n lunges at you!",TRUE,ch,0,target,TO_VICT);
 	w_type = GetWeaponType (ch,&wielded);
-	dam = GetWeaponDam (ch,target,wielded,w_type) *2;
-	if (SkillSave (RANGER_LEVEL_IND,ch,target))
-	    dam /= 2; 
+	dam = GetWeaponDam (ch,target,wielded,w_type) * 2;
 	damage(ch, target, dam, w_type, wielded);
     }
-   
-    WAIT_STATE (ch, 5);
 }
  
 void do_ration(struct char_data *ch, char *argument, int cmd)
@@ -753,8 +749,6 @@ void do_stun(struct char_data *ch, char *argument, int command)
 
   if(!ch->fighting )
     set_fighting (ch,target);
-
-  WAIT_STATE(ch, PULSE_VIOLENCE);
 }
  
 void do_animal_friendship(struct char_data *ch, char *argument,int command)
