@@ -21,6 +21,8 @@ char			map_shop = 0;
 char			map_zone = 0;
 char			verbose = 0;
 
+int			max_room = 0;
+
 istream& eol(istream& str)
 {
     char	buf[256];
@@ -138,8 +140,14 @@ void MapRoom(ifstream& inp, ofstream& out, char* buf)
     int		zone, flags, type;
     char	cmd;
     char*	str;
-    
-    out << '#' << Map::Lookup('r', atoi(buf + 1)) << '\n';
+    int		vnum;
+
+    vnum = Map::Lookup('r', atoi(buf + 1));
+
+    if(vnum > max_room)
+	max_room = vnum;
+
+    out << '#' << vnum << '\n';
 
     out << fread_string(inp) << "~\n";
     out << fread_string(inp) << "~\n";
@@ -309,9 +317,11 @@ void WriteVals(char cmd, int* vals, int cnt, char* comment, ostream& str)
 
 void MapZones(const char* basename)
 {
-    char		file[256];
-    char		buf[256];
-    
+    char	file[256];
+    char	buf[256];
+    char*	ptr;
+    int		max, delay, flags;
+
     sprintf(file, "%s.zon", basename);
     
     if(verbose)
@@ -325,6 +335,11 @@ void MapZones(const char* basename)
     }
 
     safe_ofstream	out(file);
+
+    out << fread_string(inp) << "~\n";
+    inp >> max >> delay >> flags;
+    inp.getline(buf, sizeof(buf));
+    out << max_room + 1 << ' ' << delay << ' ' << flags << '\n';
 
     while(inp.getline(buf, sizeof(buf)), !inp.eof() && *buf != 'S')
     {
@@ -397,7 +412,7 @@ void MapZones(const char* basename)
 	}
     }
 
-    out << "s\n";
+    out << "S\n";
 }
 
 class Shop
