@@ -6,12 +6,10 @@ TODO list - specified with file and routine, if known/not to many.
 
 -clan board breaking - handwavey reason of autorented imms/holding it.
 
--judge innocent should clear hate by bounties.
+-getting stunned due to last hit shouldnt cause killer to get wanted 
+without cause.
 
--being forced to attack via failed spell/etc shouldnt list you as the
-initiator of combat
-
-- redo the entire wanted system.
+-redo the entire wanted system. (using timer style)
 
 -animate/ressurect creates coin objects (not checked)
 
@@ -44,39 +42,10 @@ not that anyone plays paladins :P
 - redo racial and other affects and stuff to get rid of annoying
 cancelation of affects while items are still on - or given by race - fix
 racial bonuses to skills at the same time. - give shifters 'race ' which
-is midified - rather then modifying the immunities.
+is modified - rather then modifying the immunities.
 
 - save causes shifters to get their mobs racial attribs back. including
-racial immunities. - would be fied by above point.
-
-- remove more char_data* which are stored in data structures replacing
-with CHARACTER - consider similar for object_data thingies.
-List - with some level of priorities
-obj_data
- - carried_by - soon
- - equiped_by - soon
- - in_obj
- - contains
-room_data
- - contents
- - people - soon
- - lurkers - soon
-char_data
- - ridden_by - next
- - mounted_on - next
- - equipment
- - carrying
- - orig - sooner
- - curr - sooner
- - desc - need a descr_hash for that.
-Descriptor_data
- - character - sooner - think this could be good for shifting idea if
-that went ahead.
-snoop_data
- - snooping - sooner
- - snooped_by - sooner
-
--consider 'shifting' to involve swaping CHARACTER number. 
+racial immunities. - would be fixed by above point.
 
 - stupifyingly long term - change area database to be file sepearted
 and at least versioned - if not extensible format.
