@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:28 $
-*  $Revision: 1.78.2.1 $
+*  $Date: 2002/06/12 08:32:18 $
+*  $Revision: 1.79 $
 */
 #include "system.h"
 
@@ -629,7 +629,21 @@ int room_saver(room_data* rp, char_data *ch,
 
     case occurDropped: {
             obj_data* obj = (obj_data*) arg;
-
+            
+            if(obj->type_flag == ITEM_CONTAINER) {
+                send_to_room("The container spills as it hits the floor.\n\r", 
+                             rp->number);
+                char_data* ch2 = 0;
+                if (!rp->people.empty())
+                    ch2 = FindChar(rp->people.front());
+                OBJ_IN_GDLIST(obj2, obj->contains) {
+                    if(ch2)
+                        act("$p falls to the ground.",TRUE,ch2,obj2,0,TO_ROOM|TO_CHAR);
+                    
+                    obj_from_obj(obj2);
+                    obj_to_room(obj2, rp->number);
+                } END;
+            }
             if(obj->type_flag == ITEM_KEY) {
                 send_to_room("The key shatters as it hits the floor.\n\r",
                              rp->number);
