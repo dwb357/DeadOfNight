@@ -1,9 +1,9 @@
 /*
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:39 $
-*  $Revision: 1.20 $
+*  $Author: dwb $
+*  $Date: 1996/05/22 05:01:56 $
+*  $Revision: 1.21 $
  */
 
 #include "config.h"
@@ -931,7 +931,11 @@ struct spell_info spell_list[] =
 
     { "valor", SONG_VALOR, 12, WHILE_STANDING, 2,
 	  cast_valor, 0, 0,
-	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
+	  TAR_SONG | TAR_AREA,
+	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
+    { "sugar plum", SONG_SUGAR_PLUM, 12, WHILE_STANDING, 2,
+	  cast_sugar_plum, 0, 0,
+	  TAR_SONG,
 	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
     { NULL }
 };

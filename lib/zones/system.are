@@ -552,6 +552,18 @@ A faceless corpse is here, slowly animating.
 7 7 0
 P
 wild_undead
+#445
+sprite~
+a glowing sprite~
+A glowing sprite lights up the room.
+~
+~
+0 33589248 0 A 4
+1 20 -20 1d8 1d2
+-1 0 0 14
+7 7 5 0 279552 0
+P
+sugar_plum
 #OBJECTS
 #400
 board bulletin imp~

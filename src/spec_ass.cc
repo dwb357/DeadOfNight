@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/03/26 23:40:55 $
-*  $Revision: 1.28 $
+*  $Date: 1996/05/19 00:05:17 $
+*  $Revision: 1.27 $
 **************************************************************************/
 
 #include "config.h"
@@ -131,6 +131,7 @@ mob_proc_associations[] =
     MAKE_PROC(snake, interestCombat | interestFume),
     MAKE_PROC(StatTeller, interestCombat | interestCommand),
     MAKE_PROC(StormGiant, interestCombat | interestFume),
+    MAKE_PROC(sugar_plum, interestEnter | interestLeft),
     MAKE_PROC(SultanGuard, interestCombat | interestIdle),
     MAKE_PROC(temple_labrynth_liar, interestIdle),
     MAKE_PROC(temple_labrynth_sentry, interestCombat),

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/05/22 05:30:10 $
-*  $Revision: 1.4 $
+*  $Date: 1996/05/22 22:05:06 $
+*  $Revision: 1.5 $
 */
 #include "config.h"
 
@@ -32,6 +32,8 @@
 #include "timers.h"
 #include "spell_proc.h"
 #include "spell_util.h"
+#include "vnum.h"
+#include "skills.h"
 
 struct bardic_song_t
 {
@@ -395,6 +397,42 @@ void spell_valor(byte level, struct char_data* ch, int type,
     add_song_affect(ch, victim, 12,
 		    SONG_VALOR,
 		    APPLY_HITNDAM, (level + 9) / 10, 0);
+}
+
+
+
+void cast_sugar_plum(byte level, struct char_data* ch, char* arg, int type,
+		struct char_data* tar_ch, struct obj_data* tar_obj)
+{
+    do_spell(level, ch, type, SONG_SUGAR_PLUM,
+	     tar_ch, tar_obj, spell_sugar_plum);
+}
+
+void spell_sugar_plum(byte level, struct char_data* ch, int type,
+		      struct char_data* victim, obj_data* obj)
+{
+    struct char_data* mob;
+    
+    if(!CountFollowers(ch, NULL))
+	return;
+    
+    if(!(mob = make_mobile(VNUM_SUGAR_PLUM, VIRTUAL)))
+    {
+	log("bad mob vnum in sugar plum");
+	return;
+    }
+
+    char_to_room(mob, ch->in_room);
+    
+    act("$s suddenly appears in the room.", FALSE, ch, 0, mob, TO_ROOM);
+    act("$s suddenly appears in the room.", FALSE, ch, 0, mob, TO_CHAR);
+
+    fix_mob_bits(mob);
+    add_follower(mob, ch);
+
+    SET_BIT(mob->affected_by, AFF_CHARM);
+    
+    victim->exp = 0;
 }
 
 

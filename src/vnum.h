@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/04/01 08:33:55 $
-*  $Revision: 1.13 $
+*  $Author: egreen $
+*  $Date: 1996/04/16 02:32:55 $
+*  $Revision: 1.14 $
 */
 
 #ifndef VNUM_H
@@ -200,5 +200,7 @@
 
 #define	ROOM_ASTRAL_ENTRY 7601
 #define FIRST_POOL_MOB 7600 
+
+#define VNUM_SUGAR_PLUM		445
 
 #endif

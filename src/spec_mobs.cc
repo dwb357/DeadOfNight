@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/12 02:50:41 $
-*  $Revision: 1.40 $
+*  $Date: 1996/04/19 20:01:29 $
+*  $Revision: 1.41 $
 */
 
 #include "config.h"
@@ -3772,3 +3772,26 @@ int lag_monster(struct char_data* targ, struct char_data *ch,
     
     return(FALSE);
 }
+
+int sugar_plum(struct char_data* targ, struct char_data *ch,
+	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    struct room_data*	rp;
+
+    if(!ch)
+	switch(type)
+	{
+	case occurEnter:
+	    if((rp = real_roomp(targ->in_room)) != 0)
+		rp->light += 100;
+	    break;
+
+	case occurLeft:
+	    if((rp = real_roomp(targ->in_room)) != 0)
+		rp->light -= 100;
+	    break;
+	}
+
+    return FALSE;
+}
+

@@ -3,8 +3,8 @@
 *  Usage : Spells                                                         *
 *
 *  $Author: dwb $
-*  $Date: 1996/05/20 07:10:15 $
-*  $Revision: 1.7 $
+*  $Date: 1996/05/22 05:01:54 $
+*  $Revision: 1.8 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -223,6 +223,7 @@
 #define	SPELL_HOLY_VEIL		     195
 
 #define	SKILL_SING		     196
+#define	SONG_SUGAR_PLUM		     197
 
 /* from here down doesn't get stored in player stuff or other places
    because they're above MAX_SPELLS */
@@ -286,6 +287,8 @@
 #define TAR_SKILL	(1<<14)  /* spell is really a skill in disguise... */
 #define TAR_AREA	(1<<15)	 /* spell is area affect */
 #define TAR_NOTEACH	(1<<16)	 /* not taught by normal guildmasters */
+#define TAR_SONG	(1<<17)	 /* really a song, changes some rules, like
+				    makes TAR_AREA iterate the room */
 
 #define SPELL_TYPE_SPELL   0
 #define SPELL_TYPE_POTION  1

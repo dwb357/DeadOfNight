@@ -2,9 +2,9 @@
 #define SPELL_PROCS_H
 
 /*
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:38 $
-*  $Revision: 1.5 $
+*  $Author: dwb $
+*  $Date: 1996/05/22 05:01:53 $
+*  $Revision: 1.6 $
 */
 
 void spell_poly_self(byte level, struct char_data *ch, int type,
@@ -125,6 +125,7 @@ MAKE_SPELL(stone_fist)
 MAKE_SPELL(stone_skin)
 MAKE_SPELL(strength)
 MAKE_SPELL(succor)
+MAKE_SPELL(sugar_plum)
 MAKE_SPELL(summon)
 MAKE_SPELL(sunray)
 MAKE_SPELL(teleport)

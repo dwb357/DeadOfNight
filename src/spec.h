@@ -7,8 +7,8 @@
 
 /*
 *  $Author: egreen $
-*  $Date: 1996/05/17 20:34:37 $
-*  $Revision: 1.13 $
+*  $Date: 1996/06/03 04:41:28 $
+*  $Revision: 1.14 $
 */
 
 /*  structures */
@@ -182,6 +182,8 @@ int dungeon_master(struct char_data* targ, struct char_data *ch,
 		   OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int lag_monster(struct char_data* targ, struct char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int sugar_plum(struct char_data* targ, struct char_data *ch,
+	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* generic smart mobs */
 int generic_mage(struct char_data* targ, struct char_data* ch,

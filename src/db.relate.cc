@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1996/06/02 03:48:22 $
-*  $Revision: 1.20 $
+*  $Author: egreen $
+*  $Date: 1996/06/03 04:41:27 $
+*  $Revision: 1.21 $
  */
 
 #include "config.h"
@@ -332,6 +332,8 @@ void char_from_room(struct char_data *ch)
 		    rp->light -= obj->value[3];
 	    }
 	}
+
+	OccurToMob(ch, NULL, occurLeft, 0, NULL);
     }
     else
 	REMOVE_BIT(ch->mob_act, ACT_LURKER);
@@ -594,6 +596,8 @@ void char_to_room(struct char_data *ch, int room)
 		rp->light += obj->value[3];
 	}
     }
+
+    OccurToMob(ch, NULL, occurEnter, 0, NULL);
     
     if (MOBS_TRIGGER_TELEPORT || IS_PC(ch))
     {
