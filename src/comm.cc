@@ -1,5 +1,5 @@
 /* ************************************************************************
-*  file: comm.c , Communication module.                   Part of DIKUMUD *
+*  File: comm.c , Communication module.                   Part of DIKUMUD *
 *  Usage: Communication, central game loop.                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  All Rights Reserved                                                    *
@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:23 $
-*  $Revision: 1.40 $
+*  $Date: 1998/11/08 03:39:17 $
+*  $Revision: 1.41 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1348,28 +1348,11 @@ void check_idling(char_data *ch)
 	}
 	else
 	{
-	    switch(res)
-	    {
-	    case 0:
-		print_see_log(ch, "autorent: %s  offer: %d",
-			      GET_REAL_NAME(ch), cost.total_cost);
-		break;
-
-	    case 1:
-
-		print_see_log(ch, "autorent: %s  offer: %d  gold: %ld",
-			      GET_REAL_NAME(ch), cost.total_cost,
-			      PLUNDER_BANK ? 
-			      GET_BANK(ch) + GET_GOLD(ch) : GET_GOLD(ch)
-		    );
-		break;
-
-	    case 2:
-		print_see_log(ch, "autorent: %s  offer: %d  items: %d",
-			      GET_REAL_NAME(ch), cost.total_cost,
-			      cost.no_carried);
-		break;
-	    }
+	    print_see_log(ch,
+			  "autorent: %s(%s)  offer: %d  gold: %ld  room: %d",
+			  GET_NAME(ch), GET_REAL_NAME(ch), cost.total_cost,
+			  GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
+			  ch->was_in_room);
 
 	    drop_unrented(ch);
 
