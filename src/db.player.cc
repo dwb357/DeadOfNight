@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/08/12 13:36:25 $
-*  $Revision: 1.132 $
+*  $Author: dwb $
+*  $Date: 2002/08/31 05:32:22 $
+*  $Revision: 1.133 $
  */
 
 
@@ -805,8 +805,8 @@ int write_player(char_data* ch, FILE* fp) {
     // minor diagnostics
     if(ch->armor != default_ac(ch))
     {
-	    print_log("%s: ac not reset to default %d != %d",
-		      GET_NAME(ch), ch->armor, default_ac(ch));
+	print_log("%s: ac not reset to default %d != %d",
+		  GET_NAME(ch), ch->armor, default_ac(ch));
     }
 
     status = 0;
@@ -1873,4 +1873,3 @@ void set_descriptor(char_data* ch, descriptor_data* desc) {
     else
         ch->desc = 0;
 }
-
