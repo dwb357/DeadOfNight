@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/06/25 04:54:20 $
-*  $Revision: 1.87 $
+*  $Date: 2001/09/07 11:51:56 $
+*  $Revision: 1.88 $
  */
 
 #include "config.h"
@@ -371,7 +371,8 @@ struct command_info cmd_list[] = {
   { "compose", 299, WHILE_RESTING | whMounted | whBusy, do_action, 0, 0 },
   { "proc", 300, WHILE_DEAD, do_proc, 1, GCMD_PROC },
   { "siteban", 301, WHILE_DEAD, do_siteban, 1, GCMD_WIZLOCK },
-  { "keywords", 302, WHILE_DEAD, do_keywords, 1, 0 },
+// adjust when keywords command can be used
+  { "keywords", 302, WHILE_RESTING | whMounted | whFighting, do_keywords, 1, 0 },
   { "rock", 303, WHILE_RESTING | whMounted | whBusy, do_action, 0, 0 },
   { "raise", 304, WHILE_RESTING | whMounted | whBusy, do_action, 0, 0 },
   { "drool", 305, WHILE_RESTING | whMounted | whBusy, do_action, 0, 0 },
