@@ -3,23 +3,30 @@
 
 #include <string>
 
-class DOMDocument;
-class XercesDOMParser;
+#include <xercesc/dom/DOM.hpp>
 
-class XMLParser
+class XMLParser : DOMErrorHandler
 {
 public:
-    XMLParser(void);
-    ~XMLParser(void);
+			XMLParser(void);
+			~XMLParser(void);
 
-    DOMDocument*		parse(const char* fileName,
-				      const char* rootType = NULL);
+    DOMDocument*	parse(const char* fileName,
+			      const char* rootType = NULL);
 
-    const std::string&		GetError(void) const { return error; }
+    bool		SawError(void) const { return error != ""; }
+
+    const std::string&	GetError(void) const { return error; }
+
+    // -----------------------------------------------------------------------
+    //  Implementation of the DOM ErrorHandler interface
+    // -----------------------------------------------------------------------
+    bool handleError(const DOMError& domError);
+    void resetErrors();
 
 private:
-    XercesDOMParser*		parser;
-    std::string			error;
+    DOMBuilder*		parser;
+    std::string		error;
 };
 
 #endif

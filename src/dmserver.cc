@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:03:00 $
-*  $Revision: 1.6 $
+*  $Date: 2002/10/31 17:30:44 $
+*  $Revision: 1.7 $
 */
 
 #include "system.h"
@@ -109,18 +109,6 @@ int main (int argc, char **argv) {
     GC_enable_incremental();
 #endif
 
-    try
-    {
-	XMLPlatformUtils::Initialize();
-    }
-    catch (const XMLException& toCatch) 
-    {
-	char* message = XMLString::transcode(toCatch.getMessage());
-	print_log("Error during XML initialization: %s\n", message);
-	delete [] message;
-	return 1;
-    }
- 	
     ring_init();
 
     srand(time(0));
@@ -221,6 +209,18 @@ int main (int argc, char **argv) {
 
     print_log("Using %s as data directory.", dir);
 
+    try
+    {
+	XMLPlatformUtils::Initialize();
+    }
+    catch (const XMLException& toCatch) 
+    {
+	char* message = XMLString::transcode(toCatch.getMessage());
+	print_log("Error during XML initialization: %s\n", message);
+	delete [] message;
+	return 1;
+    }
+ 	
 #ifdef HAVE_srand
     srand(time(0));
 #else

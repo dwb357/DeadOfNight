@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/24 23:54:37 $
-*  $Revision: 1.37 $
+*  $Date: 2002/10/31 17:30:43 $
+*  $Revision: 1.38 $
 ************************************************************************* */
 
 #include "system.h"
@@ -26,7 +26,7 @@
 
 #include <xercesc/dom/DOM.hpp>
 #include "XMLParser.h"
-#include "XMLTempString.h"
+#include "XMLTranscode.h"
 
 static vector<CGuild*, collectable>		gGuilds;
 typedef vector<CGuild*, collectable>::iterator	GuildListIterator;
@@ -36,8 +36,6 @@ static sstring_t				gClanMaster;
 void CGuild::AddGuild(CGuild* iGuild) {
     if(!iGuild->abbrev) 
     {
-	print_log("default abbrev for '%s'", iGuild->name.c_str());
-
 	if(string::npos == iGuild->Name().find(' '))
 	{
 	    iGuild->abbrev = iGuild->name;
@@ -59,9 +57,6 @@ void CGuild::AddGuild(CGuild* iGuild) {
 	    if(iGuild->abbrev.size() > 3)
 		iGuild->abbrev.replace(3, string::npos, "");
         }
-
-	print_log("default abbrev for '%s' = '%s'", 
-		  iGuild->name.c_str(), iGuild->abbrev.c_str());
     }
     else if(iGuild->abbrev.size() > 4)
 	iGuild->abbrev.replace(4, string::npos, "");
@@ -116,21 +111,6 @@ CGuild* CGuild::SponsoredBy(char_data* ch) {
 
 extern "C" void GC_print_static_roots();
 
-static void DumpNode(const DOMNode* node, int indent = 0)
-{
-    XMLTempString	name(node->getNodeName());
-    XMLTempString	value(node->getNodeValue());
-
-    for(int i = 0 ; i < indent ; ++i)
-	putchar(' ');
-
-    printf("name='%s' type=%d\n",
-	   name.c_str(), node->getNodeType());
-
-    for(node = node->getFirstChild() ; node ; node = node->getNextSibling())
-	DumpNode(node, indent + 2);
-}
-
 #define GUILD_XML_FILE	"guilds.xml"
 
 void CGuild::InitGuilds(void) 
@@ -154,8 +134,8 @@ void CGuild::InitGuilds(void)
     for(unsigned int i = 0 ; i < attribs->getLength() ; ++i)
     {
 	DOMNode*	attr = attribs->item(i);
-	XMLTempString	name(attr->getNodeName());
-	XMLTempString	value(attr->getNodeValue());
+	XMLTranscode	name(attr->getNodeName());
+	XMLTranscode	value(attr->getNodeValue());
 
 	if(0 == XMLString::compareString(name, "clanmaster"))
 	    gClanMaster = value.c_str();
@@ -168,7 +148,7 @@ void CGuild::InitGuilds(void)
     }
 
     // process each <guild> tag
-    XMLTempString	tag("guild");
+    XMLTranscode	tag("guild");
     DOMNodeList*	guilds = list->getElementsByTagName(tag.xml_str());
     for(unsigned int i = 0 ; i < guilds->getLength() ; ++i)
     {
@@ -205,7 +185,7 @@ CGuild::CGuild(DOMNode* node)
     for(unsigned int i = 0 ; i < attribs->getLength() ; ++i)
     {
 	DOMNode*	node = attribs->item(i);
-	XMLTempString	attr(node->getNodeName());
+	XMLTranscode	attr(node->getNodeName());
 
 	if(!strcmp(attr, "number"))
 	    number = XMLString::parseInt(node->getNodeValue());
@@ -220,13 +200,13 @@ CGuild::CGuild(DOMNode* node)
 	else if(!strcmp(attr, "max"))
 	    maxlevel = XMLString::parseInt(node->getNodeValue());
 	else if(!strcmp(attr, "name"))
-	    name.assign(XMLTempString(node->getNodeValue()));
+	    name.assign(XMLTranscode(node->getNodeValue()));
 	else if(!strcmp(attr, "master"))
-	    master.assign(XMLTempString(node->getNodeValue()));
+	    master.assign(XMLTranscode(node->getNodeValue()));
 	else if(!strcmp(attr, "abbrev"))
-	    abbrev.assign(XMLTempString(node->getNodeValue()));
+	    abbrev.assign(XMLTranscode(node->getNodeValue()));
 	else if(!strcmp(attr, "sponsor"))
-	    sponsor.assign(XMLTempString(node->getNodeValue()));
+	    sponsor.assign(XMLTranscode(node->getNodeValue()));
 	else
 	    print_log("unknown guild attribute: %s\n", attr.c_str());
     }

@@ -1,22 +1,22 @@
-#ifndef __XMLTempString__
-#define __XMLTempString__
+#ifndef __XMLTranscode__
+#define __XMLTranscode__
 
 #include <xercesc/util/XMLString.hpp>
 
-class XMLTempString
+class XMLTranscode
 {
 public:
-    XMLTempString(const XMLCh* chars) 
+    XMLTranscode(const XMLCh* chars) 
     {
 	xmlstr = XMLString::replicate(chars);
 	cstr = 0;
     }
-    XMLTempString(const char* chars)
+    XMLTranscode(const char* chars)
     {
 	xmlstr = 0;
 	cstr = XMLString::replicate(chars);
     }
-    ~XMLTempString(void)
+    ~XMLTranscode(void)
     {
 	if(0 == cstr)	delete[] cstr;
 	if(0 == xmlstr)	delete[] xmlstr;
@@ -43,4 +43,4 @@ private:
     mutable XMLCh*	xmlstr;
 };
 
-#endif __XMLTempString__
+#endif __XMLTranscode__
