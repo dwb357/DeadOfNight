@@ -1,3 +1,751 @@
+#ROOMS
+#7800
+Entrance to Elven Forest~
+  You enter a small forest.  The trees here loom to great heights and the
+vegetation is very thick.  You feel like you are being watched and
+occasionally see someone run behind a tree in the distance.
+~
+0 0 3
+D0
+~
+~
+0 0 31059
+D1
+~
+~
+0 -1 7801
+D3
+~
+~
+0 0 7845
+S
+#7801
+Trail through Elven Forest~
+  You continue to work your way through the forests thick vegetation.  You
+see elves occasionally walk out from the forest to take a peek at you.
+Tall elves in warpaint carrying large bows walk down this trail too.
+They seem not to notice you as they go off to patrol their forest.
+~
+0 0 3
+D1
+~
+~
+0 -1 7802
+D3
+~
+~
+0 -1 7800
+S
+#7802
+Trail turns south~
+  The trail looks worn and you see many more elves this far into the
+forest.  Every now and then the forest widens into a glade and elves
+gather to dance and sing.  The trail stops going west here and goes
+south.  To the way south you see a large marble tower that practically
+touches the sky.
+~
+0 0 3
+D2
+~
+~
+0 -1 7803
+D3
+~
+~
+0 -1 7801
+S
+#7803
+Intersection ~
+  You are standing in an intersection of two trails.  One goes east and
+west into the forest and one goes north and south.  You see a bridge to
+the south of here.
+~
+0 0 3
+D0
+~
+~
+0 -1 7802
+D1
+~
+~
+0 -1 7805
+D2
+~
+~
+0 -1 7807
+D3
+~
+~
+0 -1 7804
+S
+#7804
+Small Forest Glade~
+  You are standing in a small glade of trees.  You smell smoke from a fire
+and warm cooking sausages.
+~
+0 0 3
+D1
+~
+~
+0 -1 7803
+S
+#7805
+Trail going east~
+  You stand on a small trail leading east to a small hut.  It looks as if
+not very many people use this trail, and the hut looks as if no one has
+been in it in hundreds of years.
+~
+0 0 3
+D1
+~
+~
+0 -1 7806
+D3
+~
+~
+0 -1 7803
+S
+#7806
+A small hut~
+  You are in a small dark hut.  The sun shines in through the old rotting
+shutters to light up the room, showing an old elven lady sitting in the
+middle of the room.  She appears to be a witch and she carries a bright
+shinying staff.
+~
+0 8 0
+D3
+~
+~
+0 -1 7805
+S
+#7807
+Wooden Bridge~
+  You are standing on a well made wooden bridge.  It was built by the
+elves many years ago and still holds up.  Below the bridge is a fast
+running river.  To the south you see an elven city nestled into the heart
+of the forest.  A great marble tower looms to the very far south.
+~
+0 0 3
+D0
+~
+~
+0 -1 7803
+D2
+~
+~
+0 -1 7808
+S
+#7808
+Main Trail~
+  You walk on the main trail through the elven city.  Many other trails
+branch off this one to lead to the elves homes.  You see a large marble
+tower rise above the trees nearby south.
+~
+0 0 3
+D0
+~
+~
+0 -1 7807
+D1
+~
+~
+0 -1 7824
+D2
+~
+~
+0 -1 7809
+S
+#7809
+Intersection of Main trail and a side trail~
+  You stand on an intersection of the main trail and a side trail.  To
+the immediate south is the marble tower, while to the east and west are
+houses.
+~
+0 0 3
+D0
+~
+~
+0 -1 7808
+D1
+~
+~
+0 -1 7810
+D2
+~
+~
+0 -1 7819
+D3
+~
+~
+0 -1 7816
+S
+#7810
+Residential trail~
+  You are walking down a trail that leads to the houses of some of the
+elves of this forest.  To the north is the remains of a burnt down
+house.  To the south is a large noble house.  To the east the trail
+continues.  To the west leads back to the main trail.
+~
+0 0 3
+D0
+~
+~
+0 -1 7814
+D1
+~
+~
+0 -1 7811
+D3
+~
+~
+0 -1 7809
+S
+#7811
+End of trail~
+  You are standing at the end of the residential trail.  To the north and
+south is a commoner's home.
+~
+0 0 3
+D0
+~
+~
+0 -1 7812
+D2
+~
+~
+0 -1 7813
+D3
+~
+~
+0 -1 7810
+S
+#7812
+Commoner's Home~
+  You stand in a small home made of wood.  Objects of minor importance
+line the walls and things that one needs are here.  The house is not
+luxurious, but is good enough to get by.
+~
+0 8 0
+D2
+~
+~
+0 -1 7811
+S
+#7813
+Commoner's Home~
+  You stand in a small home made of wood.  Objects of minor importance
+line the walls and things that one needs are here.  The house is not
+luxurious, but is good enough to get by.
+~
+0 8 0
+D0
+~
+~
+0 -1 7811
+S
+#7814
+Burnt down house~
+  You are in the ashes of a once noble house.  It was said to be hit by
+the fire from a red dragon that once attacked this city.  The elven
+cities mage royal supposedly killed the dragon after that.
+~
+0 8 0
+D2
+~
+~
+0 -1 7810
+D5
+~
+~
+1 -1 7815
+S
+#7815
+Safe~
+  You find an old abandoned safe with nothing in it.
+~
+0 8 0
+D4
+~
+~
+1 -1 7814
+S
+#7816
+Residential Trail~
+  You are walking on a small residential trail.  To the north and south
+are commoner's homes.
+~
+0 0 3
+D0
+~
+~
+0 -1 7817
+D1
+~
+~
+0 -1 7809
+D2
+~
+~
+0 -1 7818
+S
+#7817
+Commoner's Home~
+  You stand in a small home made of wood.  Objects of minor importance
+line the walls and things that one needs are here.  The house is not
+luxurious, but is good enough to get by.
+~
+0 8 0
+D2
+~
+~
+0 -1 7816
+S
+#7818
+Commoner's Home~
+  You stand in a small home made of wood.  Objects of minor importance
+line the walls and things that one needs are here.  The house is not
+luxurious, but is good enough to get by.
+~
+0 8 0
+D0
+~
+~
+0 -1 7816
+S
+#7819
+Tower Gates~
+  You stand at the gates of the marble tower.  Elven guards stand here to
+keep intruders out.  To the north is the main trail and to the south is
+the tower
+~
+0 0 3
+D0
+~
+~
+0 -1 7809
+D2
+~
+~
+0 -1 7820
+S
+#7820
+Foyer~
+  You stand in the foyer of the marble tower.  Weapons and armor and
+powerful artifacts line the towers walls.  A large picture of the elven
+king sits on the wall.  To the south is the kings throne room.
+~
+0 8 0
+D0
+~
+~
+0 -1 7819
+D2
+~
+~
+0 -1 7821
+S
+#7821
+Throne room~
+  As you enter the king looks up from his throne at you.  He asks you
+your business and then asks you to leave and that he hates dealing with
+bothersome outsiders.  The throne room is made of crystal except for the
+throne which is made out of ruby.  To the east is the king's bedchambers
+and up is where the mage royal stays.
+~
+0 8 0
+D0
+~
+~
+0 -1 7820
+D1
+~
+~
+0 -1 7822
+D4
+~
+~
+0 -1 7823
+S
+#7822
+King's Bedchambers~
+  You stand in the king's bedchambers.  The room is made up of feather
+pillows and silk.  On the king's rather large bed lies a beautiful
+female elf.  She winks at you suggestivly as you approach.
+~
+0 8 0
+D3
+~
+~
+0 -1 7821
+S
+#7823
+Mage Royal's Room~
+  You enter a huge room.  You look up but fail to see its ceiling.  The
+skeleton of a dragon is hung across the air and a menacing figure in red
+flowing robes floats by it.  He stares at you and is angered by your
+intrusion.  He gives no warning before attacking.
+~
+0 8 0
+D5
+~
+~
+0 -1 7821
+S
+#7824
+Orc Head Path~
+  You are walking down a cobblestone path.  No one walks down it and
+blood stains the stones.  Along the sides of the roads are decapitated
+heads of Orcs.  As you walk a bit farther you see a sign that reads "Orcs
+ahead BEWARE!".
+~
+0 0 3
+D1
+~
+~
+0 -1 7825
+D3
+~
+~
+0 -1 7808
+S
+#7825
+Hill overlooking forest~
+  You stand on a rather large hill over looking the forest to the west.
+The cobblestone path has ended and to the east you see smoke rise from a
+valley.  Bones litter the field before the valley to the east.
+~
+0 0 4
+D1
+~
+~
+0 -1 7826
+D3
+~
+~
+0 -1 7824
+S
+#7826
+Bone littered field~
+  You walk among the bones of many Elves and Orcs.  Occasionally you see
+the bones of a larger evil creature such as a Ogre or Bugbear.  Several
+of the hundreds of bodies seem to be no more than a couple weeks old.
+All of the bodies on the ground seem to have been looted except for
+rusting weapons.
+~
+0 0 4
+D1
+~
+~
+0 -1 7827
+D3
+~
+~
+0 -1 7825
+S
+#7827
+Overlooking Valley~
+  You stand on a small ridge overlooking a valley below.  You see
+hundreds of clay houses and dark figures, smoke rises from the houses and
+blows in the breeze.  The breeze coming from the small village seems to
+reek of death like the field to the west.
+~
+0 0 4
+D3
+~
+~
+0 -1 7826
+D5
+~
+~
+0 -1 7828
+S
+#7828
+Path down to village~
+  You walk down the winding path to the village below.  Several figures
+guarding the village don't like your presence and attack.  The village
+seems to bustle with hostility, as many more orcs seem to come to aid
+their comrades.
+~
+0 0 4
+D2
+~
+~
+0 -1 7829
+D4
+~
+~
+0 -1 7827
+S
+#7829
+Road through village~
+  You are walking down a road that goes north and south through the
+village.  The village looks primitive and many large figures attack at
+your approach. Several roads seem to cross the main one further south.
+~
+0 0 1
+D0
+~
+~
+0 -1 7828
+D1
+~
+~
+0 -1 7830
+D2
+~
+~
+0 -1 7832
+D3
+~
+~
+0 -1 7831
+S
+#7830
+Orcish Tavern~
+  You stand in a tavern full of Orcs and several Hobgoblins.  They look
+you over and then attack.  The bartender a large Ogre jumps over the
+counter to join in the fun.
+~
+0 8 0
+D3
+~
+~
+0 -1 7829
+S
+#7831
+Clay House~
+  You stand in a small clay house.  A small Orc family gathers here.  They
+immidiately start screaming and attack.
+~
+0 0 0
+D1
+~
+~
+0 -1 7829
+S
+#7832
+Intersection of two roads~
+  You are walking in an intersection of the road going north and south and
+one going east and west.  To the east you see a large hut with pieces of
+corpses spread around it and covered in blood.
+~
+0 0 1
+D0
+~
+~
+0 -1 7829
+D1
+~
+~
+0 -1 7833
+D2
+~
+~
+0 -1 7840
+D3
+~
+~
+0 -1 7838
+S
+#7833
+Large side road~
+  You are walking on a well trodden side road.  You see many foot steps
+here and to the east you see the large hut.  You can make out the pieces
+of corpses from here to be Elven. Occasionally you bump into an Orc and
+he bumps back a bit harder.  To the south you see a poor Orc's hovel.
+~
+0 0 1
+D1
+~
+~
+0 -1 7835
+D2
+~
+~
+0 -1 7834
+D3
+~
+~
+0 -1 7832
+S
+#7834
+Poor Orc's Hovel~
+  You are standing in one of the poorer orc's hovel.  Pieces of clay
+litter the floor and rusted tools hang on the wall.  In one of the
+hovels corners is the owner of this hovel about to eat a newly slain
+rat.
+~
+0 8 0
+D0
+~
+~
+0 -1 7833
+S
+#7835
+Chieftain's Hut~
+  You stand in the hut of the Chief of this tribe.  On the wall is the
+skull of a Cloud Giant.  Probably the chiefs greatest kill.  To the east
+you hear the chief arguing over when to attack the elves.
+~
+0 8 0
+D1
+~
+~
+0 -1 7836
+D3
+~
+~
+0 -1 7833
+S
+#7836
+Main Room in Chief's Hut~
+  Here stands the chief and his generals.  You see now that the chief
+himself is not a Orc, but a rather large Verbeeg.  His two generals
+notice you and attack with the chief behind them.
+~
+0 8 0
+D3
+~
+~
+0 -1 7835
+D5
+~
+~
+0 -1 7837
+S
+#7837
+Treasure Room~
+  You are standing in the treasure room of the Orc tribe.  You see before
+you a mound of gold in which the Orcs have gotten from the slain Elves
+and from their plundering's of other cities.
+~
+0 8 0
+D4
+~
+~
+0 -1 7836
+S
+#7838
+Side Road~
+  You are walking on a side road that leads west and east.  To the west
+you see the small camp where the acolytes of the tribe are trained in
+magic.  East leads back to the main road.
+~
+0 0 1
+D1
+~
+~
+0 -1 7832
+D3
+~
+~
+0 -1 7839
+S
+#7839
+Acolyte Camp~
+  You are standing in the middle of the acolyte camp.  Many young Orcs
+stand here chanting and moving there hands to complete incantations.  As
+they see you they hurl there new found spells and attack.
+~
+0 0 2
+D1
+~
+~
+0 -1 7838
+S
+#7840
+Main road through Orc Village~
+  You are walking down the main road in the village.  Few Orcs walk the
+streets, but any who do attack you.  To the south you see a lone small
+hut.  To the east and west are clay houses.
+~
+0 0 1
+D0
+~
+~
+0 -1 7832
+D1
+~
+~
+0 -1 7841
+D2
+~
+~
+0 -1 7843
+D3
+~
+~
+0 -1 7842
+S
+#7841
+Orc Home~
+  You stand in a plain clay house.  It has no windows and only one door.
+The only light is given off by a small lone candle.
+~
+0 8 0
+D3
+~
+~
+0 -1 7840
+S
+#7842
+Orc Home~
+  You stand in a plain clay house.  It has no windows and only one door.
+The only light is given off by a small lone candle. 
+~
+0 8 0
+D1
+~
+~
+0 -1 7840
+S
+#7843
+Shaman's Hut~
+  You have entered a small hut.  It is filled with various spell
+components and potions line the shelves on the walls.  A small Orc stops
+his studies to acknowledge you...he attacks.
+~
+0 8 0
+D0
+~
+~
+0 -1 7840
+S
+#7844
+Trail to forest~
+You walk along a small trail that weaves its way around large trees and
+bushes. You struggle to get through the vegetation.  You here singing to
+the east and hear pipe music.  The trees get larger and a great forest is
+a ways off east.  You breath in the fresh air and your heart is full of
+joy as you skip down the path toward the forest. 
+~
+0 0 3
+D1
+~
+~
+0 0 7845
+D3
+~
+~
+0 0 30824
+S
+#7845
+Trail through begining of forest~
+You walk along a trail full of thick vegetation.  The undergrowth here is
+so thick you find it hard to move around.  The singing and pipe music
+becomes louder as you approach east to the forest.  As you look southeast
+you see the tip of a white tower barely escape the canopy of the forest.
+~
+0 0 0
+D1
+~
+~
+0 0 7800
+D3
+~
+~
+0 0 7844
+S
 #MOBILES
 #7800
 elf child elven~
@@ -369,754 +1117,6 @@ A small treasure is here!
 20 0 1 0
 4098 0 0 0
 1 0 0
-#ROOMS
-#7800
-Entrance to Elven Forest~
-  You enter a small forest.  The trees here loom to great heights and the
-vegetation is very thick.  You feel like you are being watched and
-occasionally see someone run behind a tree in the distance.
-~
-0 0 3
-D0
-~
-~
-0 0 31059
-D1
-~
-~
-0 -1 7801
-D3
-~
-~
-0 0 7845
-S
-#7801
-Trail through Elven Forest~
-  You continue to work your way through the forests thick vegetation.  You
-see elves occasionally walk out from the forest to take a peek at you.
-Tall elves in warpaint carrying large bows walk down this trail too.
-They seem not to notice you as they go off to patrol their forest.
-~
-0 0 3
-D1
-~
-~
-0 -1 7802
-D3
-~
-~
-0 -1 7800
-S
-#7802
-Trail turns south~
-  The trail looks worn and you see many more elves this far into the
-forest.  Every now and then the forest widens into a glade and elves
-gather to dance and sing.  The trail stops going west here and goes
-south.  To the way south you see a large marble tower that practically
-touches the sky.
-~
-0 0 3
-D2
-~
-~
-0 -1 7803
-D3
-~
-~
-0 -1 7801
-S
-#7803
-Intersection ~
-  You are standing in an intersection of two trails.  One goes east and
-west into the forest and one goes north and south.  You see a bridge to
-the south of here.
-~
-0 0 3
-D0
-~
-~
-0 -1 7802
-D1
-~
-~
-0 -1 7805
-D2
-~
-~
-0 -1 7807
-D3
-~
-~
-0 -1 7804
-S
-#7804
-Small Forest Glade~
-  You are standing in a small glade of trees.  You smell smoke from a fire
-and warm cooking sausages.
-~
-0 0 3
-D1
-~
-~
-0 -1 7803
-S
-#7805
-Trail going east~
-  You stand on a small trail leading east to a small hut.  It looks as if
-not very many people use this trail, and the hut looks as if no one has
-been in it in hundreds of years.
-~
-0 0 3
-D1
-~
-~
-0 -1 7806
-D3
-~
-~
-0 -1 7803
-S
-#7806
-A small hut~
-  You are in a small dark hut.  The sun shines in through the old rotting
-shutters to light up the room, showing an old elven lady sitting in the
-middle of the room.  She appears to be a witch and she carries a bright
-shinying staff.
-~
-0 0 3
-D3
-~
-~
-0 -1 7805
-S
-#7807
-Wooden Bridge~
-  You are standing on a well made wooden bridge.  It was built by the
-elves many years ago and still holds up.  Below the bridge is a fast
-running river.  To the south you see an elven city nestled into the heart
-of the forest.  A great marble tower looms to the very far south.
-~
-0 0 3
-D0
-~
-~
-0 -1 7803
-D2
-~
-~
-0 -1 7808
-S
-#7808
-Main Trail~
-  You walk on the main trail through the elven city.  Many other trails
-branch off this one to lead to the elves homes.  You see a large marble
-tower rise above the trees nearby south.
-~
-0 0 3
-D0
-~
-~
-0 -1 7807
-D1
-~
-~
-0 -1 7824
-D2
-~
-~
-0 -1 7809
-S
-#7809
-Intersection of Main trail and a side trail~
-  You stand on an intersection of the main trail and a side trail.  To
-the immediate south is the marble tower, while to the east and west are
-houses.
-~
-0 0 3
-D0
-~
-~
-0 -1 7808
-D1
-~
-~
-0 -1 7810
-D2
-~
-~
-0 -1 7819
-D3
-~
-~
-0 -1 7816
-S
-#7810
-Residential trail~
-  You are walking down a trail that leads to the houses of some of the
-elves of this forest.  To the north is the remains of a burnt down
-house.  To the south is a large noble house.  To the east the trail
-continues.  To the west leads back to the main trail.
-~
-0 0 3
-D0
-~
-~
-0 -1 7814
-D1
-~
-~
-0 -1 7811
-D3
-~
-~
-0 -1 7809
-S
-#7811
-End of trail~
-  You are standing at the end of the residential trail.  To the north and
-south is a commoner's home.
-~
-0 0 3
-D0
-~
-~
-0 -1 7812
-D2
-~
-~
-0 -1 7813
-D3
-~
-~
-0 -1 7810
-S
-#7812
-Commoner's Home~
-  You stand in a small home made of wood.  Objects of minor importance
-line the walls and things that one needs are here.  The house is not
-luxurious, but is good enough to get by.
-~
-0 0 3
-D2
-~
-~
-0 -1 7811
-S
-#7813
-Commoner's Home~
-  You stand in a small home made of wood.  Objects of minor importance
-line the walls and things that one needs are here.  The house is not
-luxurious, but is good enough to get by.
-~
-0 0 3
-D0
-~
-~
-0 -1 7811
-S
-#7814
-Burnt down house~
-  You are in the ashes of a once noble house.  It was said to be hit by
-the fire from a red dragon that once attacked this city.  The elven
-cities mage royal supposedly killed the dragon after that.
-~
-0 0 3
-D2
-~
-~
-0 -1 7810
-D5
-~
-~
-1 -1 7815
-S
-#7815
-Safe~
-  You find an old abandoned safe with nothing in it.
-~
-0 0 3
-D4
-~
-~
-1 -1 7814
-S
-#7816
-Residential Trail~
-  You are walking on a small residential trail.  To the north and south
-are commoner's homes.
-~
-0 0 3
-D0
-~
-~
-0 -1 7817
-D1
-~
-~
-0 -1 7809
-D2
-~
-~
-0 -1 7818
-S
-#7817
-Commoner's Home~
-  You stand in a small home made of wood.  Objects of minor importance
-line the walls and things that one needs are here.  The house is not
-luxurious, but is good enough to get by.
-~
-0 0 3
-D2
-~
-~
-0 -1 7816
-S
-#7818
-Commoner's Home~
-  You stand in a small home made of wood.  Objects of minor importance
-line the walls and things that one needs are here.  The house is not
-luxurious, but is good enough to get by.
-~
-0 0 3
-D0
-~
-~
-0 -1 7816
-S
-#7819
-Tower Gates~
-  You stand at the gates of the marble tower.  Elven guards stand here to
-keep intruders out.  To the north is the main trail and to the south is
-the tower
-~
-0 0 3
-D0
-~
-~
-0 -1 7809
-D2
-~
-~
-0 -1 7820
-S
-#7820
-Foyer~
-  You stand in the foyer of the marble tower.  Weapons and armor and
-powerful artifacts line the towers walls.  A large picture of the elven
-king sits on the wall.  To the south is the kings throne room.
-~
-0 0 3
-D0
-~
-~
-0 -1 7819
-D2
-~
-~
-0 -1 7821
-S
-#7821
-Throne room~
-  As you enter the king looks up from his throne at you.  He asks you
-your business and then asks you to leave and that he hates dealing with
-bothersome outsiders.  The throne room is made of crystal except for the
-throne which is made out of ruby.  To the east is the king's bedchambers
-and up is where the mage royal stays.
-~
-0 0 3
-D0
-~
-~
-0 -1 7820
-D1
-~
-~
-0 -1 7822
-D4
-~
-~
-0 -1 7823
-S
-#7822
-King's Bedchambers~
-  You stand in the king's bedchambers.  The room is made up of feather
-pillows and silk.  On the king's rather large bed lies a beautiful
-female elf.  She winks at you suggestivly as you approach.
-~
-0 0 3
-D3
-~
-~
-0 -1 7821
-S
-#7823
-Mage Royal's Room~
-  You enter a huge room.  You look up but fail to see its ceiling.  The
-skeleton of a dragon is hung across the air and a menacing figure in red
-flowing robes floats by it.  He stares at you and is angered by your
-intrusion.  He gives no warning before attacking.
-~
-0 0 3
-D5
-~
-~
-0 -1 7821
-S
-#7824
-Orc Head Path~
-  You are walking down a cobblestone path.  No one walks down it and
-blood stains the stones.  Along the sides of the roads are decapitated
-heads of Orcs.  As you walk a bit farther you see a sign that reads "Orcs
-ahead BEWARE!".
-~
-0 0 3
-D1
-~
-~
-0 -1 7825
-D3
-~
-~
-0 -1 7808
-S
-#7825
-Hill overlooking forest~
-  You stand on a rather large hill over looking the forest to the west.
-The cobblestone path has ended and to the east you see smoke rise from a
-valley.  Bones litter the field before the valley to the east.
-~
-0 0 4
-D1
-~
-~
-0 -1 7826
-D3
-~
-~
-0 -1 7824
-S
-#7826
-Bone littered field~
-  You walk among the bones of many Elves and Orcs.  Occasionally you see
-the bones of a larger evil creature such as a Ogre or Bugbear.  Several
-of the hundreds of bodies seem to be no more than a couple weeks old.
-All of the bodies on the ground seem to have been looted except for
-rusting weapons.
-~
-0 0 4
-D1
-~
-~
-0 -1 7827
-D3
-~
-~
-0 -1 7825
-S
-#7827
-Overlooking Valley~
-  You stand on a small ridge overlooking a valley below.  You see
-hundreds of clay houses and dark figures, smoke rises from the houses and
-blows in the breeze.  The breeze coming from the small village seems to
-reek of death like the field to the west.
-~
-0 0 4
-D3
-~
-~
-0 -1 7826
-D5
-~
-~
-0 -1 7828
-S
-#7828
-Path down to village~
-  You walk down the winding path to the village below.  Several figures
-guarding the village don't like your presence and attack.  The village
-seems to bustle with hostility, as many more orcs seem to come to aid
-their comrades.
-~
-0 0 4
-D2
-~
-~
-0 -1 7829
-D4
-~
-~
-0 -1 7827
-S
-#7829
-Road through village~
-  You are walking down a road that goes north and south through the
-village.  The village looks primitive and many large figures attack at
-your approach. Several roads seem to cross the main one further south.
-~
-0 0 1
-D0
-~
-~
-0 -1 7828
-D1
-~
-~
-0 -1 7830
-D2
-~
-~
-0 -1 7832
-D3
-~
-~
-0 -1 7831
-S
-#7830
-Orcish Tavern~
-  You stand in a tavern full of Orcs and several Hobgoblins.  They look
-you over and then attack.  The bartender a large Ogre jumps over the
-counter to join in the fun.
-~
-0 0 0
-D3
-~
-~
-0 -1 7829
-S
-#7831
-Clay House~
-  You stand in a small clay house.  A small Orc family gathers here.  They
-immidiately start screaming and attack.
-~
-0 0 0
-D1
-~
-~
-0 -1 7829
-S
-#7832
-Intersection of two roads~
-  You are walking in an intersection of the road going north and south and
-one going east and west.  To the east you see a large hut with pieces of
-corpses spread around it and covered in blood.
-~
-0 0 1
-D0
-~
-~
-0 -1 7829
-D1
-~
-~
-0 -1 7833
-D2
-~
-~
-0 -1 7840
-D3
-~
-~
-0 -1 7838
-S
-#7833
-Large side road~
-  You are walking on a well trodden side road.  You see many foot steps
-here and to the east you see the large hut.  You can make out the pieces
-of corpses from here to be Elven. Occasionally you bump into an Orc and
-he bumps back a bit harder.  To the south you see a poor Orc's hovel.
-~
-0 0 1
-D1
-~
-~
-0 -1 7835
-D2
-~
-~
-0 -1 7834
-D3
-~
-~
-0 -1 7832
-S
-#7834
-Poor Orc's Hovel~
-  You are standing in one of the poorer orc's hovel.  Pieces of clay
-litter the floor and rusted tools hang on the wall.  In one of the
-hovels corners is the owner of this hovel about to eat a newly slain
-rat.
-~
-0 0 0
-D0
-~
-~
-0 -1 7833
-S
-#7835
-Chieftain's Hut~
-  You stand in the hut of the Chief of this tribe.  On the wall is the
-skull of a Cloud Giant.  Probably the chiefs greatest kill.  To the east
-you hear the chief arguing over when to attack the elves.
-~
-0 0 0
-D1
-~
-~
-0 -1 7836
-D3
-~
-~
-0 -1 7833
-S
-#7836
-Main Room in Chief's Hut~
-  Here stands the chief and his generals.  You see now that the chief
-himself is not a Orc, but a rather large Verbeeg.  His two generals
-notice you and attack with the chief behind them.
-~
-0 0 0
-D3
-~
-~
-0 -1 7835
-D5
-~
-~
-0 -1 7837
-S
-#7837
-Treasure Room~
-  You are standing in the treasure room of the Orc tribe.  You see before
-you a mound of gold in which the Orcs have gotten from the slain Elves
-and from their plundering's of other cities.
-~
-0 0 0
-D4
-~
-~
-0 -1 7836
-S
-#7838
-Side Road~
-  You are walking on a side road that leads west and east.  To the west
-you see the small camp where the acolytes of the tribe are trained in
-magic.  East leads back to the main road.
-~
-0 0 1
-D1
-~
-~
-0 -1 7832
-D3
-~
-~
-0 -1 7839
-S
-#7839
-Acolyte Camp~
-  You are standing in the middle of the acolyte camp.  Many young Orcs
-stand here chanting and moving there hands to complete incantations.  As
-they see you they hurl there new found spells and attack.
-~
-0 0 2
-D1
-~
-~
-0 -1 7838
-S
-#7840
-Main road through Orc Village~
-  You are walking down the main road in the village.  Few Orcs walk the
-streets, but any who do attack you.  To the south you see a lone small
-hut.  To the east and west are clay houses.
-~
-0 0 1
-D0
-~
-~
-0 -1 7832
-D1
-~
-~
-0 -1 7841
-D2
-~
-~
-0 -1 7843
-D3
-~
-~
-0 -1 7842
-S
-#7841
-Orc Home~
-  You stand in a plain clay house.  It has no windows and only one door.
-The only light is given off by a small lone candle.
-~
-0 0 0
-D3
-~
-~
-0 -1 7840
-S
-#7842
-Orc Home~
-  You stand in a plain clay house.  It has no windows and only one door.
-The only light is given off by a small lone candle. 
-~
-0 0 0
-D1
-~
-~
-0 -1 7840
-S
-#7843
-Shaman's Hut~
-  You have entered a small hut.  It is filled with various spell
-components and potions line the shelves on the walls.  A small Orc stops
-his studies to acknowledge you...he attacks.
-~
-0 0 0
-D0
-~
-~
-0 -1 7840
-S
-#7844
-Trail to forest~
-You walk along a small trail that weaves its way around large trees and
-bushes. You struggle to get through the vegetation.  You here singing to
-the east and hear pipe music.  The trees get larger and a great forest is
-a ways off east.  You breath in the fresh air and your heart is full of
-joy as you skip down the path toward the forest. 
-~
-0 0 3
-D1
-~
-~
-0 0 7845
-D3
-~
-~
-0 0 30824
-S
-#7845
-Trail through begining of forest~
-You walk along a trail full of thick vegetation.  The undergrowth here is
-so thick you find it hard to move around.  The singing and pipe music
-becomes louder as you approach east to the forest.  As you look southeast
-you see the tip of a white tower barely escape the canopy of the forest.
-~
-0 0 0
-D1
-~
-~
-0 0 7800
-D3
-~
-~
-0 0 7844
-S
 #ZONE
 #780
 Elven_Forest~
@@ -1174,3 +1174,4 @@ G 1     7806     100
 M 0     7815     1     7806    The Old Witch.
 O 0     7807     1     7837    The Treasure
 S
+#SHOPS
