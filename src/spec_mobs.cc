@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/10 17:28:17 $
-*  $Revision: 1.107.2.1 $
+*  $Date: 1999/12/10 17:34:32 $
+*  $Revision: 1.108 $
 */
 
 #include "config.h"
@@ -2649,7 +2649,7 @@ int ghostsoldier(char_data* targ, char_data *ch,
 int lone_troll (char_data* targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    obj_data *i, *temp, *next_obj, *next_r_obj;
+    obj_data *i, *temp;
     room_data* rp;
 
     if (type != occurIdle || !AWAKE(targ))
@@ -3833,7 +3833,6 @@ int sugar_plum(char_data* targ, char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     room_data*	rp;
-    char_data*	bard;
     
     switch(type)
     {

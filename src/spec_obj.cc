@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:39 $
-*  $Revision: 1.29.2.1 $
+*  $Date: 1999/12/08 08:57:19 $
+*  $Revision: 1.30 $
 */
 #include "config.h"
 
@@ -433,7 +433,7 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
 int Fountain(obj_data* targ, char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    int bits, water, max_exp;
+    int bits, water;
     char buf[MAX_INPUT_LENGTH];
     char_data *tmp_char;
     obj_data* obj;
@@ -641,7 +641,6 @@ int book(obj_data* obj, char_data *ch,
 book_data::book_data(int vnum) {
     char		buf[256];
     FILE*		fp;
-    int			max = 0, cnt = 1;
     string_block	sb;
     string_block	titles;
     bool		titled = false;

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/10 03:18:28 $
-*  $Revision: 1.57.4.1 $
+*  $Date: 1999/12/10 03:27:45 $
+*  $Revision: 1.58 $
 */
 
 #include "config.h"
@@ -238,7 +238,6 @@ void add_obj_cost(char_data *ch, char_data *re,
 		  int rent_reg, int rent_lim)
 {
     int  temp;
-    obj_data* next_obj;
     
     /* Add cost for an item and it's contents, and next->contents */
     
@@ -417,7 +416,6 @@ public:
     
 	if (cost.no_carried > mLimit)
 	{
-	    char buf[256];
 	    print_ch(ch, "You can only store %d items but have %d items.",
 		    mLimit, cost.no_carried);
 	    return TRUE;

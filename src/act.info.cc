@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/01 18:20:40 $
-*  $Revision: 1.140.2.3 $
+*  $Date: 1999/12/08 08:57:10 $
+*  $Revision: 1.141 $
  ***************************************************************************/
 
 #include "config.h"
@@ -902,7 +902,6 @@ void do_farlook(COMMAND_ARGS)
 
 void do_look(COMMAND_ARGS)
 {
-    char buffer[MAX_STRING_LENGTH];
     char arg1[MAX_STRING_LENGTH];
     char arg2[MAX_STRING_LENGTH];
     char buf[256];
@@ -1412,7 +1411,6 @@ void do_score(COMMAND_ARGS)
 {
     int i;
     bool show;
-    time_info_data playing_time;
  
     if(IS_SET(ch->mob_act, ACT_IT)) {
 	print_ch(ch, "%sYou are IT!%s  Tag someone!\n\r", 
@@ -2017,7 +2015,7 @@ int users_by_name(user_info* a, user_info* b)
 
 void do_users(COMMAND_ARGS)
 {
-    char buf[MAX_STRING_LENGTH], *line;
+    char buf[MAX_STRING_LENGTH];
     const char* name;
     int arg_len;
     descriptor_data *d;

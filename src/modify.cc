@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/01 18:20:41 $
-*  $Revision: 1.15.2.2 $
+*  $Date: 1999/12/08 08:57:17 $
+*  $Revision: 1.16 $
 ************************************************************************ */
 
 #include "config.h"
@@ -576,7 +576,7 @@ void do_edit(COMMAND_ARGS)
     dword r_flags;
     int s_type;
     char string[512], dirstr[MAX_INPUT_LENGTH];
-    struct extra_descr_data *ed, *tmp;
+    struct extra_descr_data *ed;
     struct room_data *rp;
   
     rp = real_roomp(ch->in_room);

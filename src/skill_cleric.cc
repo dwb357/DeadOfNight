@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:36 $
-*  $Revision: 1.31.2.1 $
+*  $Date: 1999/12/08 08:57:18 $
+*  $Revision: 1.32 $
 */
 #include "config.h"
 
@@ -44,7 +44,6 @@ public:
 
     void process(int)
     {
-	int flag = 0;
 	char_data* ch = holder();
 
 	if(ch->fighting || GET_POS(ch)!=POSITION_RESTING ||
@@ -60,8 +59,6 @@ public:
 
 void do_prayer (COMMAND_ARGS)
 {
-    struct affected_type *aff;
-
     if (!can_do(ch, SKILL_PRAYER, FALSE))
 	return;
 

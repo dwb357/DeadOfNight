@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/10 18:57:33 $
-*  $Revision: 1.44.4.1 $
+*  $Date: 1999/12/11 20:12:16 $
+*  $Revision: 1.45 $
 */
 #include "config.h"
 
@@ -1396,7 +1396,6 @@ void do_songs(COMMAND_ARGS)
     sorted_skills	skills(BARD_LEVEL_IND,
 			       GET_LEVEL(ch, BARD_LEVEL_IND),
 			       false);
-    spell_info*		spell;
 
     sb.printf("Level Name            Title\n\r");
   

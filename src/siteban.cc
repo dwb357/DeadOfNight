@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:36 $
-*  $Revision: 1.19.2.1 $
+*  $Date: 1999/12/08 08:57:18 $
+*  $Revision: 1.20 $
 ************************************************************************* */
 
 #include "config.h"
@@ -125,7 +125,6 @@ void SiteBan::read(const char* name)
 
 void SiteBan::write(const char* name)
 {
-    const_iterator	it;
     ofstream		str(name);
 
     if(!str.is_open())

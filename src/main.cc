@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:34 $
-*  $Revision: 1.38.2.1 $
+*  $Date: 1999/12/08 08:57:17 $
+*  $Revision: 1.39 $
 */
 
 #include "config.h"
@@ -95,13 +95,12 @@ int			busy_count = MAX_BUSY;
 
 int main (int argc, char **argv)
 {
-    int a, opt;
+    int opt;
     char *dir;
 #ifdef RLIMIT_NOFILE
     struct rlimit rl;
     int res;
 #endif
-    FILE* fp;
     
 #ifdef USE_GC
     GC_enable_incremental();

@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:31 $
-*  $Revision: 1.47.2.1 $
+*  $Date: 1999/12/08 08:57:14 $
+*  $Revision: 1.48 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -257,8 +257,6 @@ extern char_list character_list;
 									\
 	for(_room = _zp[-1].top + 1 ; _room < _zp[0].top ; _room++)	\
 	{								\
-	    char_data*	_nch;					\
-									\
 	    if((_rp = real_roomp(_room)) != NULL)			\
 	    {								\
                 CHAR_IN_LIST(_v, _rp->people)

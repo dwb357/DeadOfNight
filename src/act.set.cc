@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:27 $
-*  $Revision: 1.39.2.1 $
+*  $Date: 1999/12/08 08:57:12 $
+*  $Revision: 1.40 $
 */
 
 #include "config.h"
@@ -70,6 +70,9 @@ static int var_trust(struct char_data* ch,
 static int var_flee(struct char_data* ch,
 		    struct char_data* vict,
 		    Variable* var, const char* arg);
+static int var_home(struct char_data* ch,
+		    struct char_data* vict,
+		    Variable* var, const char* arg);
 
 #define	OFFSET_OF(field, type)	((long) &((type*) 0)->field)
 #define	ADDR_OF(ptr, off, type)	((type) ((long) (ptr) + off))
@@ -88,7 +91,7 @@ Variable Variables[] =
 	-1, 12
     },
     {	"home",		"initial room on log in",
-	vtDWord,	CHAROFF(hometown),	0,	1
+	vtDWord,	CHAROFF(hometown),	0,	1,	var_home
     },
     {	"brief",	"display brief room descriptions",
 	vtFlag,		CHAROFF(flags),		0,	0,	NULL,
@@ -383,7 +386,6 @@ static void show_all_variables(struct char_data* ch,
 			       struct char_data* vict)
 {
     Variable*	var;
-    int lev = GET_MAX_LEVEL(ch);
     int width = 0;
     
     for(var = Variables ; var->name ; var++)
@@ -585,6 +587,13 @@ static int var_trust(struct char_data* ch,
     vict->trust = trust;
 
     return 1;
+}
+
+static int var_home(struct char_data* ch,
+		     struct char_data* vict,
+		     Variable* var, const char* arg)
+{
+    return strcmp(arg, ".") ? atoi(arg) : ch->in_room;
 }
 
 static int var_flee(struct char_data* ch,

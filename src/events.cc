@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:32 $
-*  $Revision: 1.27.2.1 $
+*  $Date: 1999/12/08 08:57:15 $
+*  $Revision: 1.28 $
  */
 
 #include "config.h"
@@ -35,8 +35,6 @@ static int			pulse_hash;
 /* external static routines */
 void event_t::init(void)
 {
-    int i;
-    
     pulse_hash = PULSE_PER_MUD_HOUR * 4;
     
     real_events = new event_queue_t;

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 18:31:53 $
-*  $Revision: 1.110.4.1 $
+*  $Date: 1999/12/10 03:27:43 $
+*  $Revision: 1.111 $
  */
 
 
@@ -457,7 +457,7 @@ int putskills(char_skill_data *p, FILE* fp)
 
 int getskills(char_data* ch, FILE* fp)
 {
-    int			i, check, x;
+    int			i;
     word		size;
     char_skill_data *p = ch->skills;
     
@@ -848,8 +848,7 @@ int getaliases(char_data* ch, FILE* fp)
 /* new single file code */
 int write_player(char_data* ch, FILE* fp)
 {
-    int	now, i, status;
-    affected_type* af;
+    int	now, status;
     obj_data* char_eq[MAX_WEAR];
     dword directory_off = 0, player_off = 0, objects_off, aliases_off;
     

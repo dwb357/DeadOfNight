@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:36 $
-*  $Revision: 1.34.2.1 $
+*  $Date: 1999/12/08 08:57:17 $
+*  $Revision: 1.35 $
  */
 
 #include "config.h"
@@ -215,8 +215,6 @@ public:
 
 void obj_to_world(struct obj_data* obj)
 {
-    char		buf[256];
-    
     object_list.push_front(obj);
 
     obj_hash[obj->Ident()] = obj;
@@ -331,7 +329,6 @@ void char_from_world(struct char_data* ch)
 
 void purge_objects(void)
 {
-    int			i;
     struct obj_data*	obj;
     
     EACH_OBJECT(obj)
@@ -428,8 +425,6 @@ int next_mobile_activity(struct char_data* mob)
 void queue_mobile_activity(struct char_data* mob)
 {
     long       	when;
-    char*	mesg = NULL;
-    char	buf[256];
     
     /* if we're a pc, don't bother */
     if(IS_PC(mob)) 
@@ -548,7 +543,6 @@ public:
 	char			buf[256];
 	struct char_data*	ch;
 	struct char_data*	c;
-	struct char_data*	next_ch;
 	struct obj_data*	obj;
 	int			targ;
     
@@ -627,7 +621,6 @@ void queue_teleports(room_data* rp, char_data* ch)
 {
     if (MOBS_TRIGGER_TELEPORT || IS_PC(ch))
     {
-	tele_event_t*	event;
 	int		when;
 	    
 	/* if this is a teleport room and not already armed, arm it */

@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:31 $
-*  $Revision: 1.40.2.1 $
+*  $Date: 1999/12/08 08:57:14 $
+*  $Revision: 1.41 $
  */
 
 #include "config.h"
@@ -140,7 +140,6 @@ void obj_to_room(obj_data *object, int room)
 /* Take an object from a room */
 void obj_from_room(obj_data *object)
 {
-    obj_data *i;
     room_data* rp;
 
     /* remove object from room */
@@ -383,8 +382,6 @@ void char_to_room(char_data *ch, int room)
     char_data*	mob;
     obj_data*	obj;
 
-    char		buf[256];
-    
     if(ch->in_room != NOWHERE)
 	print_log("moving %s from %d to %d (this is bad :)",
 		  GET_NAME(ch), ch->in_room, room);

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/01 18:20:41 $
-*  $Revision: 1.54.2.2 $
+*  $Date: 1999/12/08 08:57:15 $
+*  $Revision: 1.55 $
  */
 
 #include "config.h"
@@ -59,7 +59,6 @@ void zone_room_flags(int rnum, room_data *rp, void *data);
 void cleanout_room(room_data *rp)
 {
     int	i;
-    extra_descr_data *exptr;
     
     OccurToRoom(rp, 0, occurDelete, 0, NULL);
     
@@ -133,7 +132,6 @@ void completely_cleanout_room(room_data *rp)
 
 int load_one_room(FILE *fl, room_data *rp)
 {
-    char chk[50];
     int dir;
     int	tmp;
     char buf[256];
@@ -1119,9 +1117,7 @@ room_data::room_data(bool stack)
 room_data::~room_data(void)
 {
     int i;
-    extra_descr_data *ptr, *next_one;
     mob_death *md;
-    char_data* ch;
 
     if(tele_event)
 	delete tele_event;

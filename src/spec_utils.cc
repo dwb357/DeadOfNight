@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:39 $
-*  $Revision: 1.15.2.1 $
+*  $Date: 1999/12/08 08:57:19 $
+*  $Revision: 1.16 $
 */
 #include "config.h"
 
@@ -141,7 +141,6 @@ int attack_convict(struct char_data* ch)
 {
     struct char_data* targ;
     struct room_data* rp;
-    struct char_data* nch;
 
     if((rp = real_roomp(ch->in_room)) == NULL)
 	return 0;

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/30 02:44:40 $
-*  $Revision: 1.62.2.2 $
+*  $Date: 1999/12/08 08:57:17 $
+*  $Revision: 1.63 $
 */
 
 #include "config.h"
@@ -498,8 +498,6 @@ void update_one_regen(struct char_data* ch, int index,
 
 	if(!(event = (regen_event*) ch->timers[index]))
 	{			// not yet healing, queue new event
-	    char	buf[256];
-	    
 	    event = new regen_event(ch, index, gain);
 	    event->queue(next_pulse(gain), TRUE);
 	}

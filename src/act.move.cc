@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:12 $
-*  $Revision: 1.54 $
+*  $Date: 1999/12/13 21:33:52 $
+*  $Revision: 1.55 $
  ************************************************************************* */
 
 #include "config.h"
@@ -39,21 +39,21 @@
 #include "util_num.h"
 
 /* forward declarations */
-int CanFollow(struct char_data* ch, struct char_data* leader);
+int CanFollow(char_data* ch, char_data* leader);
 
 /*
   Some new movement commands for diku-mud.. a bit more object oriented.
   */
 
-void NotLegalMove(struct char_data *ch)
+void NotLegalMove(char_data *ch)
 {
   send_to_char("Alas, you cannot go that way...\n\r", ch);
 }
 
 
-int ValidMove( struct char_data *ch, int cmd) 
+int ValidMove(char_data *ch, int cmd) 
 {
-    struct room_direction_data	*exitp;
+    room_direction_data	*exitp;
 
     exitp = EXIT(real_roomp(ch->in_room), cmd);
 
@@ -98,7 +98,7 @@ int ValidMove( struct char_data *ch, int cmd)
 	return(FALSE);
     }
 
-    struct room_data *rp = real_roomp(exitp->to_room);
+    room_data *rp = real_roomp(exitp->to_room);
 
     if(!rp)
     {
@@ -151,13 +151,12 @@ int ValidMove( struct char_data *ch, int cmd)
     return(TRUE);
 }
 
-int RawMove(struct char_data *ch, int dir)
+int RawMove(char_data *ch, int dir)
 {
     int need_movement, new_r, x;
-    struct obj_data *obj;
     bool has_boat;
-    struct room_data *from_here, *to_here;
-    struct char_data* mount;
+    room_data *from_here, *to_here;
+    char_data* mount;
 
     if(IS_SET(ch->mob_act, ACT_IMMOBILE))
 	return false;
@@ -411,7 +410,7 @@ int RawMove(struct char_data *ch, int dir)
 
 
 
-int MoveOne(struct char_data *ch, int dir)
+int MoveOne(char_data *ch, int dir)
 {
     int was_in;
   
@@ -424,7 +423,7 @@ int MoveOne(struct char_data *ch, int dir)
   
 }
 
-void MoveGroup( struct char_data *ch, int dir)
+void MoveGroup(char_data *ch, int dir)
 {
     char_data* heap_ptr[50];
     int was_in, i, heap_top, heap_tot[50];
@@ -501,12 +500,12 @@ void MoveGroup( struct char_data *ch, int dir)
     }
 }
 
-void DisplayOneMove(struct char_data *ch, int dir, int was_in)
+void DisplayOneMove(char_data *ch, int dir, int was_in)
 {
   DisplayMove(ch, dir, was_in, 1);
 }
 
-void DisplayGroupMove(struct char_data *ch, int dir, int was_in, int total)
+void DisplayGroupMove(char_data *ch, int dir, int was_in, int total)
 {
   DisplayMove(ch, dir, was_in, total);
 }
@@ -537,9 +536,9 @@ void do_move(COMMAND_ARGS)
       MoveOne(ch, cmd);
 }
 
-void liquid_move(struct char_data *ch, int was_in, int dir)
+void liquid_move(char_data *ch, int was_in, int dir)
 {
-  struct char_data *tmp_ch;
+  char_data *tmp_ch;
   int flag;
 
   if (IS_SET((real_roomp(was_in)->dir_option[dir])->exit_info, EX_CLOSED))
@@ -575,10 +574,10 @@ void liquid_move(struct char_data *ch, int was_in, int dir)
   MoveOne and MoveGroup print messages.  Raw move sends success or failure.
 */
 
-void DisplayMove( struct char_data *ch, int dir, int was_in, int total)
+void DisplayMove(char_data *ch, int dir, int was_in, int total)
 {
-    struct char_data *tmp_ch;
-    struct char_data* mount;
+    char_data *tmp_ch;
+    char_data* mount;
     char buf[4][256];
   
     if (IS_SET(ch->mob_act, ACT_LIQUID)) {
@@ -653,8 +652,8 @@ void DisplayMove( struct char_data *ch, int dir, int was_in, int total)
     END;
 }
 
-int AddToCharHeap(struct char_data *heap[50], int *top, int total[50], 
-		  struct char_data *k) 
+int AddToCharHeap(char_data *heap[50], int *top, int total[50], 
+		  char_data *k) 
 {
     int found, i;
   
@@ -683,11 +682,11 @@ int AddToCharHeap(struct char_data *heap[50], int *top, int total[50],
 }
 
 
-void open_door(struct char_data *ch, int dir)
+void open_door(char_data *ch, int dir)
      /* remove all necessary bits and send messages */
 {
-    struct room_direction_data *exitp, *back = 0;
-    struct room_data	*rp;
+    room_direction_data *exitp, *back = 0;
+    room_data	*rp;
     char	buf[MAX_INPUT_LENGTH];
   
     rp = real_roomp(ch->in_room);
@@ -733,8 +732,8 @@ void do_run(COMMAND_ARGS)
 {
     char buf[MAX_STRING_LENGTH];
     int keyno;
-    struct room_direction_data *exitdata;
-    struct room_data* rp;
+    room_direction_data *exitdata;
+    room_data* rp;
   
     only_argument(argument, buf);
 
@@ -801,14 +800,14 @@ void do_run(COMMAND_ARGS)
 
 }
 
-const char* find_container(struct char_data* ch, 
+const char* find_container(char_data* ch, 
 			   const char* argument,
-			   struct obj_data** objP,
+			   obj_data** objP,
 			   int* dirP)
 {
-    struct char_data*		victim;
-    struct room_direction_data* exit;
-    struct room_data*		rp;
+    char_data*		victim;
+    room_direction_data* exit;
+    room_data*		rp;
     char			word[256];
     int				dir;
     
@@ -859,8 +858,8 @@ const char* find_container(struct char_data* ch,
 void do_open(COMMAND_ARGS)
 {
     int door;
-    struct obj_data *obj;
-    struct room_direction_data	*exitp;
+    obj_data *obj;
+    room_direction_data	*exitp;
     const char*	error;
     
     if((error = find_container(ch, argument, &obj, &door)) != NULL)
@@ -914,9 +913,9 @@ void do_open(COMMAND_ARGS)
 void do_close(COMMAND_ARGS)
 {
     int door;
-    struct room_direction_data *back = 0, *exitp;
-    struct obj_data *obj;
-    struct room_data	*rp;
+    room_direction_data *back = 0, *exitp;
+    obj_data *obj;
+    room_data	*rp;
     const char* error = NULL;
     
     if((error = find_container(ch, argument, &obj, &door)) != NULL)
@@ -981,7 +980,7 @@ void do_close(COMMAND_ARGS)
 }
 
 
-int has_key(struct char_data *ch, int key)
+int has_key(char_data *ch, int key)
 {
     obj_data* obj;
 
@@ -1001,9 +1000,9 @@ int has_key(struct char_data *ch, int key)
 void do_lock(COMMAND_ARGS)
 {
     int door;
-    struct room_direction_data *back = 0, *exitp;
-    struct obj_data *obj;
-    struct room_data *rp;
+    room_direction_data *back = 0, *exitp;
+    obj_data *obj;
+    room_data *rp;
     const char* error;
     
     if((error = find_container(ch, argument, &obj, &door)) != NULL)
@@ -1071,9 +1070,9 @@ void do_lock(COMMAND_ARGS)
 void do_unlock(COMMAND_ARGS)
 {
     int door;
-    struct room_direction_data *back = 0, *exitp;
-    struct obj_data *obj;
-    struct room_data *rp;
+    room_direction_data *back = 0, *exitp;
+    obj_data *obj;
+    room_data *rp;
     const char* error;
     
     if((error = find_container(ch, argument, &obj, &door)) != NULL)
@@ -1138,9 +1137,9 @@ void do_enter(COMMAND_ARGS)
 {
   int door;
   char buf[MAX_INPUT_LENGTH];
-  struct room_direction_data	*exitp;
-  struct room_data	*rp;
-  struct room_data	*to;
+  room_direction_data	*exitp;
+  room_data	*rp;
+  room_data	*to;
   
   one_argument(argument, buf);
   rp = real_roomp(ch->in_room);
@@ -1173,9 +1172,9 @@ void do_enter(COMMAND_ARGS)
 void do_leave(COMMAND_ARGS)
 {
   int door;
-  struct room_direction_data	*exitp;
-  struct room_data	*rp;
-  struct room_data	*to;
+  room_direction_data	*exitp;
+  room_data	*rp;
+  room_data	*to;
   
   rp = real_roomp(ch->in_room);
   
@@ -1319,7 +1318,7 @@ void do_sleep(COMMAND_ARGS)
 
 void do_wake(COMMAND_ARGS)
 {
-  struct char_data *tmp_char;
+  char_data *tmp_char;
   char targ[MAX_STRING_LENGTH];
   
   
@@ -1371,7 +1370,7 @@ void do_wake(COMMAND_ARGS)
 void do_follow(COMMAND_ARGS)
 {
   char name[MAX_STRING_LENGTH];
-  struct char_data *leader;
+  char_data *leader;
   bool quiet = false;
 
   only_argument(argument, name);
@@ -1429,7 +1428,7 @@ void do_follow(COMMAND_ARGS)
   }
 }
 
-int CanFollow(struct char_data* ch, struct char_data* leader)
+int CanFollow(char_data* ch, char_data* leader)
 {
     int cl, ll;
 

@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/11 20:12:15 $
-*  $Revision: 1.212 $
+*  $Date: 1999/12/13 20:59:38 $
+*  $Revision: 1.213 $
 */
 
 #include "config.h"
@@ -599,10 +599,6 @@ int StartFight(char_data* ch, char_data* opp,
 /* start one char fighting another (yes, it is horrible, I know... )  */
 void set_fighting(char_data *ch, char_data *vict)
 {
-    CombatEvent*	event;
-    char buf[256];
-    room_data*		rp;
-    
     if(!ch || !vict)
 	return;
    
@@ -921,7 +917,6 @@ void make_corpse(char_data *ch)
 {
     obj_data *corpse, *o;
     obj_data *money, *misc = NULL;
-    object_event* event;
     char buf[MAX_INPUT_LENGTH];
     int i;
   
@@ -1053,7 +1048,6 @@ void change_alignment(char_data *ch, char_data *victim)
 void death_cry(char_data *ch)
 {
     int door, was_in;
-    obj_data *o;
     room_data* rp;
   
     if(ch->in_room == -1)
@@ -1823,8 +1817,6 @@ int DamageTrivia(char_data *ch, char_data *v,
 
 int DoDamage(char_data *ch, char_data *v, int dam, int type)
 {
-    double	exp;
-    
     if((number(1, 20) == 20) && dam > 0)
 	dam *= 2;
 
@@ -2176,12 +2168,11 @@ void death_cries(char_data* ch, char_data* victim)
 {
     room_data* room = real_roomp(victim->in_room);
     const char* name;
-    char namebuf[256], buf[256];
+    char namebuf[256];
     char* pkill;
     const char* where = room ? room->name.data() : "nowhere";
     const char* vict;
     char victbuf[256];
-    descriptor_data* i;
     const char* message;
 
     static char* death_messages[] = 
@@ -2481,7 +2472,6 @@ int CalcThaco(char_data *ch, obj_data* wpn)
 int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco) 
 {
     int diceroll, victim_ac, scoot;
-    double dodge;
 
     if(!AWAKE(victim) || IS_AFFECTED(victim, AFF_PARALYSIS) ||
 	affected_by_spell(victim, SPELL_WEB))
@@ -2821,8 +2811,6 @@ void range_hit(char_data *ch, char_data *targ,
 
 void set_charging(char_data* ch, char_data* targ, int dir)
 {
-    char buf[256];
-    
     if(!ch->timers[CHARGE_TIMER])
     {
 	ChargeEvent*	event = new ChargeEvent(ch, targ, dir);
@@ -3207,8 +3195,8 @@ void MakeScrap(char_data *ch, obj_data *obj, int dam_type)
 void DamageAllStuff(char_data *ch, int dam_type)
 {
     int j;
-    obj_data *obj, *next;
-  
+    obj_data* obj;
+
     /* this procedure takes all of the items in equipment and inventory
        and damages the ones that should be damaged */
   

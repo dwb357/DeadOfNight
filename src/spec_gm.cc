@@ -2,8 +2,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1999/11/30 02:46:28 $
- *  $Revision: 1.31.2.2 $
+ *  $Date: 1999/12/08 08:57:18 $
+ *  $Revision: 1.32 $
  */
 
 #include "config.h"
@@ -146,7 +146,6 @@ int GainLevel(struct char_data *ch, int clss, struct char_data* mast)
 
 void ShowPracs(struct char_data* ch, int max, int clss)
 {
-    int told;
     int level = GET_LEVEL(ch, clss);
 
     if(level < max)
@@ -156,7 +155,6 @@ void ShowPracs(struct char_data* ch, int max, int clss)
 	     ch->spells_to_learn);
     
     sorted_skills	skills(clss, max, true);
-    spell_info::iterator it;
     int			type = 0;
 
     while(!skills.empty())
@@ -423,7 +421,6 @@ void do_practice(COMMAND_ARGS)
     }
   
     sorted_skills	skills(clss, -1, true);
-    spell_info::iterator it;
     int			type = 0;
 
     while(!skills.empty())

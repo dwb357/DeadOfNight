@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/25 00:08:34 $
-*  $Revision: 1.13.2.2 $
+*  $Date: 1999/12/08 08:57:16 $
+*  $Revision: 1.14 $
 */
 #include "config.h"
 
@@ -91,7 +91,6 @@ bool operator!=(hero_info& info, char_data* ch)
 void remove_char_from_hero_list(char_data* ch)
 {
     char_data* rch;
-    int j;
     
     if(!ch || !(rch = real_character(ch)))
     {

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:37 $
-*  $Revision: 1.41.2.1 $
+*  $Date: 1999/12/08 08:57:18 $
+*  $Revision: 1.42 $
 */
 #include "config.h"
 
@@ -357,8 +357,6 @@ void do_invisibility (COMMAND_ARGS)
 void do_canibalize (COMMAND_ARGS)
 {
     int hit_points,mana_points;
-    int count;
-    bool num_found=FALSE;
     const char* next = argument;
 
     if (!can_do(ch, SKILL_CANIBALIZE, FALSE))
@@ -785,7 +783,6 @@ void do_psi_attack (COMMAND_ARGS)
 void do_brainstorm (COMMAND_ARGS)
 {
     char_data *vict;
-    char_data* nch;
     room_data* rp;
   
     int dam;

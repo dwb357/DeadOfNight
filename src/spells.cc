@@ -6,8 +6,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:40 $
-*  $Revision: 1.44.2.1 $
+*  $Date: 1999/12/08 08:57:19 $
+*  $Revision: 1.45 $
 ************************************************************************* */
 
 #include "config.h"
@@ -361,7 +361,6 @@ class SPELL_CLASS(tree) : public SPELL_CLASS(poly_self)
     void cast(byte level, struct char_data *ch, const char *arg, int type,
 	      struct char_data *tar_ch, struct obj_data *tar_obj) {
 	struct char_data *mob;
-	int i, hits;
 
 	if (IS_NPC(ch)) 
 	{
@@ -427,7 +426,6 @@ class SPELL_CLASS(summoning) : public SpellInfo
 
     void cast(byte level, struct char_data *ch, const char *arg, int type,
 	      struct char_data *tar_ch, struct obj_data *tar_obj) {
-	struct char_data *mob;
 	int vnum;
 	char buffer[40];
 

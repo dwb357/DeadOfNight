@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:34 $
-*  $Revision: 1.40.2.1 $
+*  $Date: 1999/12/08 08:57:17 $
+*  $Revision: 1.41 $
  ************************************************************************* */
 
 #include "config.h"
@@ -490,7 +490,7 @@ obj_data* FindABetterWeapon(char_data *mob, obj_data* best, obj_list& list)
 
 void FindABetterWeapon(char_data *mob)
 {
-    obj_data *o, *best;
+    obj_data *best;
     /*
       pick up and wield weapons
       Similar code for armor, etc.

@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:27 $
-*  $Revision: 1.11.2.1 $
+*  $Date: 1999/12/08 08:57:12 $
+*  $Revision: 1.12 $
 ************************************************************************* */
 
 #include "config.h"
@@ -42,14 +42,13 @@ struct pose_type
     char *room_msg[4];		/* message to room         */
 } pose_messages[MAX_MESSAGES];
 
-static int list_top = -1;
 static int pose_count;
 
 
 #define fread_action(fl)	__fread_action(fl, __FILE__, __LINE__)
 char *__fread_action(FILE *fl, char* file, int line)
 {
-    char buf[MAX_STRING_LENGTH], *rslt;
+    char buf[MAX_STRING_LENGTH];
 
     for (;;)
     {
@@ -75,7 +74,6 @@ char *__fread_action(FILE *fl, char* file, int line)
 
 void kill_social_messages(void)
 {
-    int				i;
     soc_mess_list_t::iterator it;
 
     for(it = soc_mess_list.begin() ; it != soc_mess_list.end() ; ++it)
@@ -164,7 +162,6 @@ social_messg* find_action(const char* name)
 
 void do_action(COMMAND_ARGS)
 {
-    int act_nr;
     char buf[MAX_INPUT_LENGTH];
     struct social_messg *action;
     struct char_data *vict;

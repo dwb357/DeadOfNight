@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:33 $
-*  $Revision: 1.87.2.1 $
+*  $Date: 1999/12/08 08:57:16 $
+*  $Revision: 1.88 $
 */
 
 #include "config.h"
@@ -147,7 +147,6 @@ void hide_test(char_data *ch, int cmd)
 void command_interpreter(char_data *ch, char *argument, int expand)
 {
     command_info* cmd;
-    int index;
     char* input;
     char* arg;
     char expanded[MAX_INPUT_LENGTH];
@@ -631,9 +630,7 @@ void request_auth(descriptor_data* d)
 int check_reconnect(descriptor_data* d)
 {
     const char*	conn = GET_REAL_NAME(d->character);
-    char*	name;
     char_data*	ch = 0;
-    char_data*	found = 0;
 
     EACH_CHARACTER(ch)
     {
@@ -800,7 +797,6 @@ int show_imotd(descriptor_data* d)
 
 void enter_game(descriptor_data* d, int to_room)
 {
-    char buf[256];
     int time_off;
     char_data* ch = d->character;
     

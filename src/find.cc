@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:33 $
-*  $Revision: 1.17.2.1 $
+*  $Date: 1999/12/08 08:57:15 $
+*  $Revision: 1.18 $
 */
 
 #include "config.h"
@@ -220,8 +220,6 @@ char_data *get_char_num(int nr)
 /* search world for room (number) */
 room_data *get_room(char *name)
 {
-    int i;
-
     if (IS_UID_ROOM(name))
 	return real_roomp(atoi(name + 2));
 
@@ -233,8 +231,6 @@ char_data *get_char_not_wizinvis(const char *name)
 {
     char_data *i = 0;
     int j = 0, number;
-    char tmpname[MAX_INPUT_LENGTH];
-    const char *tmp;
 
     if (IS_UID_CHAR(name))
     {
@@ -304,7 +300,7 @@ char_data *get_char_by_room(room_data *room, char *name)
 obj_data *get_obj_by_obj(obj_data *obj, char *name)
 {
     obj_data *i = NULL;
-    char_data *ch, *tch;
+    char_data *ch;
     int rm;
     
     if (IS_UID_OBJ(name))
@@ -539,7 +535,7 @@ obj_data *get_obj_vis(char_data *ch, const char *name)
 
 obj_data *get_obj_in_equip_vis(char_data* ch, const char* name)
 {
-    int i, j;
+    int i;
     obj_data* obj;
 
     if (IS_UID_OBJ(name))

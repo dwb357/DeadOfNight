@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:18 $
-*  $Revision: 1.42 $
+*  $Date: 1999/12/13 19:16:42 $
+*  $Revision: 1.43 $
 */
 #include "config.h"
 
@@ -424,7 +424,7 @@ void do_doorbash(COMMAND_ARGS)
 {
     int dir;
     struct room_direction_data *exitp;
-    int was_in, roll;
+    int roll;
     struct room_data* rp = real_roomp(ch->in_room);
   
     if (!can_do(ch, SKILL_DOORBASH, FALSE))
@@ -692,7 +692,6 @@ void do_charge(COMMAND_ARGS)
     }
 
     bool hit = false;
-    CHARACTER tid = targ->Ident();
 
     // see if they hit the target...
     {

@@ -5,8 +5,8 @@
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:40 $
-*  $Revision: 1.53.2.1 $
+*  $Date: 1999/12/08 08:57:19 $
+*  $Revision: 1.54 $
  ************************************************************************* */
 
 #include "config.h"
@@ -560,7 +560,6 @@ void do_cast(COMMAND_ARGS)
     struct char_data *tar_char;
     struct spell_info *spell;
     char	buffer[256];
-    char	*ptr;
 
     if (!IsHumanoid(ch) && !IS_IMMORTAL(ch) &&
 	!(GET_RACE(ch) == RACE_TREANT && IS_SET(ch->mob_act, ACT_POLYSELF)))

@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/30 02:47:29 $
-*  $Revision: 1.54.2.2 $
+*  $Date: 1999/12/08 08:57:19 $
+*  $Revision: 1.55 $
  */
 
 #include "config.h"
@@ -124,8 +124,6 @@ spell_info::iterator	spell_info::end(void)
 
 spell_info* spell_info::SpellByNumber(int iNumber)
 {
-    iterator	it;
-
     if(!spell_list)
 	return NULL;
     else if(iNumber >= 0 && iNumber < (int) spell_list->size())

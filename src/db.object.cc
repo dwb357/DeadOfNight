@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/01 18:20:41 $
-*  $Revision: 1.53.2.2 $
+*  $Date: 1999/12/08 08:57:14 $
+*  $Revision: 1.54 $
 */
 
 #include "config.h"
@@ -424,8 +424,6 @@ void count_spirit(obj_data* obj)
 
 void extract_obj(obj_data *obj)
 {
-    obj_data *temp1, *temp2;
-
     count_spirit(obj);
     
     obj_from_world(obj);
@@ -679,8 +677,6 @@ void obj_data::CopyFields(obj_data* obj)
 
 obj_data::~obj_data(void)
 {
-    extra_descr_data *ptr, *next_one;
-
     obj_count--;
     
 

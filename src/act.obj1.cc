@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:27 $
-*  $Revision: 1.31.2.1 $
+*  $Date: 1999/12/08 08:57:12 $
+*  $Revision: 1.32 $
 ************************************************************************* */
 
 #include "config.h"
@@ -190,7 +190,6 @@ void do_get(COMMAND_ARGS)
     char arg2[MAX_STRING_LENGTH];
     obj_data *sub;
     obj_data *obj;
-    obj_data *next_obj;
     bool found = FALSE;
     bool fail  = FALSE;
     int type   = 3;
@@ -505,8 +504,6 @@ void do_drop(COMMAND_ARGS)
     char targ[MAX_INPUT_LENGTH];
     int amount;
     obj_data *tmp;
-    obj_data *next_obj;
-    bool test = FALSE;
     char newarg[MAX_INPUT_LENGTH];
     int num, p = 0;
   
@@ -636,7 +633,7 @@ void do_put(COMMAND_ARGS)
     obj_data *obj;
     obj_data *cont;
     char_data *tmp_char;
-    int bits,ocweight,sweight;
+    int bits;
     char newarg[MAX_INPUT_LENGTH];
     int num, p;
   
@@ -1001,7 +998,7 @@ void do_give(COMMAND_ARGS)
 
 	    if (num > 0) num--;
 
-	    found++;
+	    found += 1;
 	}
 
 	if(!found)

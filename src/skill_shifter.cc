@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:37 $
-*  $Revision: 1.49.2.1 $
+*  $Date: 1999/12/08 08:57:18 $
+*  $Revision: 1.50 $
 */
 #include "config.h"
 
@@ -52,7 +52,7 @@ void do_form(COMMAND_ARGS)
   };
   int i;
   char name[MAX_INPUT_LENGTH];
-  struct form_stuff* ptr;
+  form_stuff* ptr;
 
   only_argument(argument,name);
 
@@ -178,8 +178,8 @@ void do_chameleon(COMMAND_ARGS)
 
 void do_melt(COMMAND_ARGS)
 {
-  struct char_data *mob, *temp_ch;
-  struct obj_data *obj, *nextobj;
+  char_data *mob, *temp_ch;
+  obj_data* obj;
   char buf[256];
   int room = ch->in_room;
 
@@ -284,7 +284,7 @@ void do_melt(COMMAND_ARGS)
 
 void do_cocoon(COMMAND_ARGS)
 {
-  struct char_data *mob, *temp_ch;
+  char_data *mob, *temp_ch;
   char buf[256];
   int room = ch->in_room;
 
@@ -377,7 +377,6 @@ void do_cocoon(COMMAND_ARGS)
 
 char_data* shift_mob(char_data* ch, char_data* target)
 {
-    bool fight = false;
     char_data* mob;
 
     if (IS_PC(target)) 
@@ -548,8 +547,8 @@ public:
 
 void do_shift(COMMAND_ARGS)
 {
-    struct obj_data  *corpse;
-    struct char_data *mob, *target;
+    obj_data  *corpse;
+    char_data *mob, *target;
     int room = ch->in_room;
 
     // save away characters immunities
@@ -670,7 +669,7 @@ void do_shift(COMMAND_ARGS)
 
 void do_bind (COMMAND_ARGS)
 {
-  struct char_data *victim;
+  char_data *victim;
 
   if (!can_do(ch, SKILL_BIND, FALSE))
     return;
@@ -723,7 +722,7 @@ void do_bind (COMMAND_ARGS)
 
 void do_contract (COMMAND_ARGS)
 {
-  struct char_data *victim;
+  char_data *victim;
   int dam;
 
   if (!can_do(ch, SKILL_CONTRACT, FALSE))

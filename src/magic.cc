@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:34 $
-*  $Revision: 1.137.2.1 $
+*  $Date: 1999/12/08 08:57:16 $
+*  $Revision: 1.138 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1252,7 +1252,7 @@ void spell_remove_paralysis(byte level, char_data *ch, int type,
 void spell_resurrection(byte level, char_data *ch, int type,
 			char_data *victim, obj_data *obj)
 {
-    obj_data *obj_object, *next_obj;
+    obj_data *obj_object;
     char_data* tmp_ch;
  
     if (!obj) return;
@@ -1330,7 +1330,6 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	    extract_obj(obj);
 	} else {			/* corpse is a pc  */
 	    int	in_game = 0;
-	    descriptor_data* desc;
 
 	    /* find them already playing */
 	    if((tmp_ch = get_player(NULL, obj->char_name)) != 0)
@@ -2453,7 +2452,7 @@ void spell_animate_dead(byte level, char_data *ch, int type,
                         char_data *victim, obj_data *corpse)
 {
     char_data *mob;
-    obj_data *obj_object, *next_obj;
+    obj_data *obj_object;
     char buf[MAX_STRING_LENGTH];
     room_data* room;
 
@@ -2525,7 +2524,7 @@ void spell_possession(byte level, char_data *ch, int type,
                       char_data *victim, obj_data *corpse)
 {
     char_data *mob;
-    obj_data *obj_object, *next_obj;
+    obj_data *obj_object;
     char buf[256];
     room_data* room;
 
@@ -2744,8 +2743,6 @@ void spell_golem(byte level, char_data *ch, int type,
 void spell_charm(byte level, char_data *ch, int type,
                  char_data *victim, obj_data *obj)
 {
-  int levels = 0;
-  
   assert(ch && victim);
 
   if (victim == ch) {
@@ -3168,7 +3165,6 @@ void spell_poison_gas(byte level, char_data *ch, int type,
                       char_data *victim, obj_data *obj)
 {
     char_data *vict;
-    char_data* nch;
     
     assert(ch);
     assert(level >= 0);
@@ -3474,7 +3470,7 @@ void spell_recall_group(byte level, char_data *ch, int type,
                         char_data *victim, obj_data *obj)
 {
     int location;
-    char_data *tch, *next;
+    char_data *tch;
     room_data* rp = NULL;
     room_data* tp = NULL;
 
@@ -3628,7 +3624,7 @@ void spell_dispel_magic(byte level, char_data *ch, int type,
 	SPELL_HASTE, SPELL_SLOW,
 	0};
     affected_type *af, *naf;
-    int i, flag, agg, trust;
+    int i, flag, agg;
 
     assert(victim);
 

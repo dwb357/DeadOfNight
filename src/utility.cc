@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/12/08 08:57:19 $						  *
-*  $Revision: 1.137 $							  *
+*  $Date: 1999/12/13 21:33:41 $						  *
+*  $Revision: 1.138 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2501,7 +2501,6 @@ void boot_players(const char* dir)
     PlayerDir* pd;
     wiz_info* ptr;
     char buf[256];
-    char* p;
     int i, max;
     int count_by_version[PLAYER_VERSION + 1];
     extern long file_version;
@@ -2897,8 +2896,6 @@ void blacklist_t::Save(const char* file)
 
 void blacklist_t::Add(const char* name, long deadline) 
 {
-    iterator it = find(name);
-
     (*this)[str_dup(name)] = deadline;
 }
 
@@ -3023,7 +3020,7 @@ int get_raw_con(char_data* ch)
 /* Gain maximum in various points */
 void advance_level(char_data *ch, int clss)
 {
-    int add_hp, i;
+    int add_hp;
   
     GET_LEVEL(ch, clss) += 1;
 

@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:29 $
-*  $Revision: 1.27.2.1 $
+*  $Date: 1999/12/08 08:57:13 $
+*  $Revision: 1.28 $
 */
 
 #include "config.h"
@@ -253,7 +253,6 @@ void Channel::TellAll(char_data* ch, const char* mesg)
 {
     struct descriptor_data* i;
     char_data* vict = 0;
-    int	god_flag = IS_GOD(ch);
 
     EACH_DESCRIPTOR(i) 
 	{
@@ -275,7 +274,6 @@ void Channel::EmoteAll(char_data* ch, const char* mesg)
 {
     struct descriptor_data* i;
     char_data* vict = 0;
-    int	god_flag = IS_GOD(ch);
 
     EACH_DESCRIPTOR(i) 
 	{
@@ -297,8 +295,6 @@ void Channel::ActionAll(char_data* ch, const char* mesg)
 {
     struct descriptor_data* i;
     char_data* vict = 0;
-    int	god_flag = IS_GOD(ch);
-    char type = ' ';
     char buf[MAX_INPUT_LENGTH];
     social_messg* action = NULL;
     char_data* targ = NULL;

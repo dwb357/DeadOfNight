@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/01 18:20:40 $
-*  $Revision: 1.162.2.2 $
+*  $Date: 1999/12/08 08:57:12 $
+*  $Revision: 1.163 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1001,8 +1001,6 @@ void do_stat(COMMAND_ARGS)
     room_data *rm=0;
     char_data *k=0;
     obj_data  *j=0;
-    obj_data  *j2=0;
-    extra_descr_data *desc;
     char_data* tch;
     int i, virt;
     int i2, count;
@@ -1760,7 +1758,7 @@ void do_set(COMMAND_ARGS)
     char field[MAX_INPUT_LENGTH], name[MAX_INPUT_LENGTH], parmstr[MAX_INPUT_LENGTH], buf2[MAX_INPUT_LENGTH], str[MAX_INPUT_LENGTH];
     char_data *mob;
     command_info* command;
-    int parm, parm2, on;
+    int parm, parm2;
     
     if (IS_NPC(ch))
 	return;
@@ -3470,8 +3468,6 @@ static void show_room_zone(int rnum, room_data *rp, void* data)
 {
     show_room_zone_struct *srzs = (show_room_zone_struct*) data;
     
-    char buf[MAX_STRING_LENGTH];
-    
     if (!rp || rp->number<srzs->bottom || rp->number>srzs->top)
 	return;			/* optimize later*/
     
@@ -3560,7 +3556,6 @@ static void show_room_key(int rnum, room_data *rp, void *data)
 static void show_obj_key(int rnum, obj_data *obj, void *data)
 {
     show_int_struct *sis = (show_int_struct *) data;
-    int i;
 
     if (obj->type_flag == ITEM_CONTAINER &&
 	obj->value[2] == sis->num)
@@ -3574,7 +3569,7 @@ void do_show(COMMAND_ARGS)
     char buf[MAX_STRING_LENGTH], zonenum[MAX_INPUT_LENGTH];
     index_table<game_data*> *which_i = 0;
     index_table<game_data*>::iterator it;
-    int	bottom = 0, top = 0, topi = 0;
+    int	bottom = 0, top = 0;
     string_block	sb;
     
     if (IS_NPC(ch))
@@ -4185,9 +4180,6 @@ void do_skills(COMMAND_ARGS)
 
 void do_wizlock(COMMAND_ARGS)
 {
-    FILE *fp;
-    char *test;
-    int a, length, b, i;
     char buf[MAX_INPUT_LENGTH];
 
     argument = one_argument(argument, buf);

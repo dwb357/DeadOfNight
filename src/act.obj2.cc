@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:12 $
-*  $Revision: 1.49 $
+*  $Date: 1999/12/13 21:00:52 $
+*  $Revision: 1.50 $
 ************************************************************************* */
 
 #include "config.h"
@@ -918,8 +918,7 @@ void do_wear(COMMAND_ARGS)
 {
     char arg1[MAX_INPUT_LENGTH];
     char arg2[MAX_INPUT_LENGTH];
-    char buf[256];
-    obj_data *obj_object, *next_obj;
+    obj_data *obj_object;
     int keyword;
     static const char *keywords[] = {
 	"light",

@@ -3,8 +3,8 @@
   * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:26 $
-*  $Revision: 1.10.2.1 $
+*  $Date: 1999/12/08 08:57:10 $
+*  $Revision: 1.11 $
 */
 
 #include "config.h"
@@ -102,8 +102,6 @@ int AddHated(char_data *ch, char_data *pud)
 
 int AddFeared(char_data *ch, char_data *pud) 
 {
-    char_list *newpud;
-
     if(!pud || pud == ch)
 	return FALSE;
 
@@ -195,8 +193,6 @@ void RemHatred(char_data *ch, unsigned short bitv)
 
 int Hates(char_data *ch, char_data *v)
 {
-    char_list *i;
-
     if (IS_AFFECTED(ch, AFF_PARALYSIS) || ch == v)
 	return(FALSE);
 
@@ -237,8 +233,6 @@ int Hates(char_data *ch, char_data *v)
 
 int Fears(char_data *ch, char_data *v)
 {
-    char_list *i;
-
     if (IS_AFFECTED(ch, AFF_PARALYSIS) || !IS_SET(ch->mob_act, ACT_AFRAID))
 	return(FALSE);
 
