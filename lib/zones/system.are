@@ -1975,6 +1975,17 @@ A not so subtle clue is here on the ground.
 1 0 0
 L
 1
+#403
+board sponsor clan~
+sponsor and clan board~
+A board labeled 'Sponsors' is here.
+~
+use~
+24 0 0 0
+0 0 0 0
+1 1 1
+P
+board -read=1 -write=1 -remove=1
 #ZONE
 #400
 system objects~
