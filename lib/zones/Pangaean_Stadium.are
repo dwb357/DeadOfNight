@@ -1,7 +1,7 @@
 #ROOMS
 #8050
 Entrance to the Pangaean Stadium.~
-You enter the large stadium.  This appears to be the walkway into the
+  You enter the large stadium.  This appears to be the walkway into the
 stadium itself.  Ahead of you are the rows and rows of seats for the
 spectators of the events.
 ~
@@ -17,7 +17,7 @@ D2
 S
 #8051
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large stretching at least 20 rods across.  It's dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.  The
@@ -43,12 +43,12 @@ D3
 S
 #8052
 The Arena~
-The arena is very large stretching at least 20 rods across.  It's dirt
+  The arena is very large stretching at least 20 rods across.  It's dirt
 surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
 ~
-0 720896 2
+0 196608 2
 D1
 ~
 ~
@@ -140,7 +140,7 @@ surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
 ~
-0 720896 2
+0 196608 2
 D0
 ~
 ~
@@ -190,7 +190,7 @@ surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
 ~
-0 589824 2
+0 196608 2
 D0
 ~
 ~
@@ -415,7 +415,7 @@ surface has been neatly groomed but you can still see the faint stains of
 slain foes.  Even with the stands empty you feel your blood begin to pump
 harder and the shouts of previous competitions ring in your ears.
 ~
-0 983040 2
+0 458752 2
 D0
 ~
 ~
