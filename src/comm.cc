@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2001/04/19 03:20:03 $
-*  $Revision: 1.51 $
+*  $Date: 2001/05/12 18:43:59 $
+*  $Revision: 1.52 $
 ************************************************************************* */
 
 #include "config.h"
@@ -835,7 +835,8 @@ void send_to_room_except_two(const char *messg, int room,
 
 
 /* higher-level communication */
-void expand_act(char_data* to, const char* str, char* buf,
+void expand_act(char_data* to, const char* str, 
+		char* buf, int buf_len,
 		char_data* ch, obj_data* obj, const void* vict_obj)
 {
     const char* strp;
@@ -846,7 +847,7 @@ void expand_act(char_data* to, const char* str, char* buf,
     int index;
     char color_buf[8];
 
-    for (strp = str, point = buf ; *strp ; strp++)
+    for (strp = str, point = buf ; *strp && buf_len > 1 ; strp++)
     {
 	if (*strp == '$')
 	{
@@ -924,11 +925,17 @@ void expand_act(char_data* to, const char* str, char* buf,
 		break;
 	    }
 	  
-	    while(*i)
+	    while(*i && buf_len > 1)
+	    {
 		*point++ = *i++;
+		buf_len--;
+	    }
 	}
 	else
+	{
+	    buf_len--;
 	    *point++ = *strp;
+	}
     }
 
     *point = 0;
@@ -946,7 +953,7 @@ void act_to_char(char_data* to, const char* str, int hide_invisible,
        !AWAKE(to) || IS_WRITING(to))
 	return;
 
-    expand_act(to, str, buf, ch, obj, vict_obj);
+    expand_act(to, str, buf, sizeof(buf), ch, obj, vict_obj);
 
     strcat(buf, "\n\r");
 
@@ -1051,7 +1058,7 @@ void act(const char *str, int hide_invisible, char_data *ch,
 
     if(type & ACT_TO_LOG)
     {
-	expand_act(ch, str, buf, ch, obj, vict_obj);
+	expand_act(ch, str, buf, sizeof(buf), ch, obj, vict_obj);
 	slog(buf);
     }
 }

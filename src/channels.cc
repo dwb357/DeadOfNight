@@ -1,9 +1,9 @@
 /*
- * Copyright 1995-9 - David W. Berry - All Rights Reserved
+ * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/13 21:56:19 $
-*  $Revision: 1.29 $
+*  $Author: smith $
+*  $Date: 2001/04/16 09:01:43 $
+*  $Revision: 1.30 $
 */
 
 #include "config.h"
@@ -433,7 +433,7 @@ void Channel::Action(char_data* ch, char_data* vict,
     if(!format)
 	return;
 
-    expand_act(vict, format, buf, ch, NULL, target);
+    expand_act(vict, format, buf, sizeof(buf), ch, NULL, target);
 	
     print_ch(vict, "[%s] %s\n\r", mName, buf);
 }

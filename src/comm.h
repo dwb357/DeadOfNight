@@ -4,32 +4,33 @@
 /* ************************************************************************
 *  file: comm.h , Communication module.                   Part of DIKUMUD *
 *  Usage: Prototypes for the common functions in comm.c                   *
-* Copyright 1998 - David W. Berry - All Rights Reserved
+* Copyright 1998-2001 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 20:15:53 $
-*  $Revision: 1.9 $
+*  $Date: 1999/12/13 20:59:25 $
+*  $Revision: 1.10 $
 ************************************************************************* */
 
 void send_to_all(const char *messg);
 void send_to_all_regardless(const char *messg);
-void send_to_char(const char *messg, struct char_data *ch);
-void send_to_except(const char *messg, struct char_data *ch);
+void send_to_char(const char *messg, char_data *ch);
+void send_to_except(const char *messg, char_data *ch);
 void send_to_room(const char *messg, int room);
-void send_to_room_except(const char *messg, int room, struct char_data *ch);
+void send_to_room_except(const char *messg, int room, char_data *ch);
 void send_to_room_except_two(const char *messg, int room,
-			     struct char_data *ch1, struct char_data *ch2);
+			     char_data *ch1, char_data *ch2);
 void send_to_outdoor(const char* messg);
 void send_to_indoor(const char* messg);
-void perform_to_all(const char *messg, struct char_data *ch);
-void perform_complex(struct char_data *ch1, struct char_data *ch2,
-                     struct obj_data *obj1, struct obj_data *obj2,
+void perform_to_all(const char *messg, char_data *ch);
+void perform_complex(char_data *ch1, char_data *ch2,
+                     obj_data *obj1, obj_data *obj2,
                      const char *mess, byte mess_type, bool hide);
 
-void act(const char *str, int hide_invisible, struct char_data *ch,
-	 struct obj_data *obj, const void *vict_obj, int type);
-void expand_act(struct char_data* to, const char* str, char* buf,
-		struct char_data* ch, struct obj_data* obj,
+void act(const char *str, int hide_invisible, char_data *ch,
+	 obj_data *obj, const void *vict_obj, int type);
+void expand_act(char_data* to, const char* str,
+		char* buf, int buf_len,
+		char_data* ch, obj_data* obj,
 		const void* vict_obj);
 
 void sub_write(char *arg, char_data *ch, byte find_invis, byte targets);
@@ -63,8 +64,8 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets);
 #define ACT_WHITE		"$C7"
 
 int write_to_descriptor(int desc, const char *txt);
-void write_to_q(const char *txt, struct txt_q *queue);
-int get_from_q(struct txt_q* queue, char* txt, int max);
+void write_to_q(const char *txt, txt_q *queue);
+int get_from_q(txt_q* queue, char* txt, int max);
 
 #define SEND_TO_Q(messg, desc)  write_to_q((messg), &(desc)->output)
 
@@ -80,13 +81,13 @@ int get_from_q(struct txt_q* queue, char* txt, int max);
 
 int init_socket(int port);
 void close_sockets(int s);
-void close_socket(struct descriptor_data* d);
-void check_idling(struct char_data* ch);
+void close_socket(descriptor_data* d);
+void check_idling(char_data* ch);
 int new_descriptor(int s);
-int process_input(struct descriptor_data *t);
-int process_output(struct descriptor_data *t);
+int process_input(descriptor_data *t);
+int process_output(descriptor_data *t);
 int new_connection(int s);
-void player_prompt(struct descriptor_data* point);
+void player_prompt(descriptor_data* point);
 
 extern game_list<descriptor_data*> descriptor_list;
 
