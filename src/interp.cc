@@ -2,8 +2,8 @@
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/05/14 12:22:43 $
-*  $Revision: 1.102 $
+*  $Date: 2002/05/16 02:16:42 $
+*  $Revision: 1.103 $
 */
 
 #include "config.h"
@@ -39,6 +39,7 @@
 #include "periodic.h"
 #include "actor.h"
 #include "util_mem.h"
+#include "util_num.h"
 #include "utils.h"
 #include "vnum.h"
 #include "timers.h"
