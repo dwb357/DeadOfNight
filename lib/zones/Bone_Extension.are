@@ -104,7 +104,7 @@ An injured gnome is sleeping here.
 ~
 She looks near death with her hair matted with blood from many boot
 blows.  She is lucky to have escaped with her life.  Her prized large
-round nose is disjointed and bloody.  Maybe, before here atrocious
+round nose is disjointed and bloody.  Maybe, before her atrocious
 pummeling, she might have looked pretty.
 ~
 2 0 700 A 6
@@ -224,7 +224,7 @@ A massive half-orc warrior awaits battle.
 This half-orc warrior is covered in battle scars.  He wears a large metal
 helm on his head with massive horns.  His odor is overwhelming, which is
 almost enough to make you want to flee.  The only reason he hasn't killed
-you yet, is because he's still trying to decide if wants your skull
+you yet, is because he's still trying to decide if he wants your skull
 intact for a trophy.
 ~
 68 295424 100 A 6
@@ -967,7 +967,7 @@ Precarious Cliff~
 you feel uneasy about your footing.  Way off to the west, you can see
 Tyrsis and the busy harbor.  It gives you a rush to see such beauty and
 to know that your life depends on the sturdiness of the rock you stand
-on.  The cliff continues north and south and path leads back into the
+on.  The cliff continues north and south and a path leads back into the
 bush to the east.
 ~
 0 0 5
@@ -990,7 +990,7 @@ Precarious Cliff~
 you feel uneasy about your footing.  Way off to the west, you can see
 Tyrsis and the busy harbor.  It gives you a rush to see such beauty and
 to know that your life depends on the sturdiness of the rock you stand
-on.  The cliff continues north and south and path leads back into the
+on.  The cliff continues north and south and a path leads back into the
 bush to the east.
 ~
 0 0 5
@@ -1124,7 +1124,7 @@ D4
 S
 #10163
 Darkness~
-  You find your self surround by utter darkness.  Goose bumps begin to
+  You find yourself surrounded by utter darkness.  Goose bumps begin to
 form on your arms as you get a chill from standing here.  Soon your eyes
 become accustomed to the light and you see that you are standing in a
 cavern with massive walls on your right and left.  The tunnel floor is
@@ -1169,7 +1169,7 @@ A Rough-Hewn Cavern~
   This isn't the first time you have ever questioned your judgment about
 entering a place, but it is the strongest you have ever felt.  Cool water
 swirls around your feet.  The stench of creatures - dead, undead, and the
-filthy living, fills your nostrils and leaves your blood cold.  This is
+filthy living, fills your nostrils and leaves your blood cold.  This is a
 very large tunnel, with the cavern ceiling many arm-spans high above you. 
 Maybe you should follow the stream west, out of here, or east, to prove
 to yourself what kind of adventurer you are...
@@ -1243,7 +1243,7 @@ D0
 D1
 ~
 Inn Entrance~
-1 0 10169
+3 0 10169
 S
 #10169
 Sleeping Quarters~
@@ -1259,11 +1259,11 @@ down on that bed before your head hurts any more.
 D1
 ~
 ~
-1 0 10182
+3 0 10182
 D3
 ~
 Inn Entrance~
-1 0 10168
+3 0 10168
 P
 House
 S
@@ -1271,7 +1271,7 @@ S
 Above the Waterfall~
   You stand at the top of the waterfall and peer cautiously around. 
 Looking down at the bottom of the waterfall into the clear water, you see
-tons of bodies (or what used to bodies), many more than you saw when you
+tons of bodies (or what was once bodies), many more than you saw when you
 were below.  After searching around this dark cavern you find exits
 north, where the water flows from, and south onto a high rocky ledge that
 offers dry ground.
@@ -1372,15 +1372,15 @@ S
 #10175
 Lake~
   SPLASH... you fall face first into a chilly lake.  Angrily you stand up
-and find your self waist-deep in water and surrounded by a cool mist. 
-This must the source of the stream that runs through these massive
+and find yourself waist-deep in water and surrounded by a cool mist. 
+This must be the source of the stream that runs through these massive
 caverns.  As you wade through the basin of shallow water, you feel your
 energy drain away as you become colder and colder.  Noticing a strong
 current swirl around your feet, you realize that this is a natural spring
 that has managed to push through the thick granite rock.  Long pillars of
 quartz speleothems, extending from the cave ceiling and the lake floor,
-emanate a faint natural glow helping you to see spot a narrow fissure on
-the shore that leads down.
+emanate a faint natural glow helping you to spot a narrow fissure on the
+shore that leads down.
 ~
 0 8 6
 D2
@@ -1413,7 +1413,7 @@ S
 #10177
 Dreary Downwards Tunnel~
   Maybe, you should turn back.  After slipping numerous times on the
-algae covered stones, pressing on doesn’t feel too desirable.  Looking
+algae covered stones, pressing on doesn't feel too desirable.  Looking
 back, you notice your marks on the stones have left a faint green-white
 glow, leading you to believe that the stones are rich in copper.  A
 strong gust of wind fills your nostrils with the stench of unsanitary
@@ -1521,7 +1521,7 @@ Tunnel Base~
 D3
 ~
 ~
-1 0 10169
+3 0 10169
 S
 #10183
 Necromancer's Chamber of Death~

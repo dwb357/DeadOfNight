@@ -1,7 +1,7 @@
 #MOBILES
 #10185
 village halforc chieftain~
-The village chieftain~
+the village chieftain~
 The extremely large chieftain spits in your face
 ~
 He stands here clad in furs and feathers.  Why he hasn't killed you yet
@@ -25,8 +25,8 @@ shaman halforc witchdoctor~
 the village witchdoctor~
 A shaman stands here carefully examining your skull.
 ~
-He is adorned in feathers furs, feathers, and bones.  Large pointy bones
-are pierced through his nose and ears.  His only apparent language is a
+He is adorned in furs, feathers, and bones.  Large pointy bones are
+pierced through his nose and ears.  His only apparent language is a
 mixture of chants, hand motions, and eardrum-piercing screams.
 ~
 68 4 -1000 A 7
@@ -92,9 +92,9 @@ an outcast~
 An abomination of half-orc/half-elf scurries out of your way.
 ~
 No one is sure who fathered this abomination of races.  Most certainly,
-the mother was been killed at her birth.  Now she must spend her days
-picking up scraps and fleeing from sporadic beatings by the inhabitants
-of her village. 
+the mother was killed at her birth.  Now she must spend her days picking
+up scraps and fleeing from sporadic beatings by the inhabitants of her
+village. 
 ~
 1472 32772 0 A 5
 60 -20 -20 60d8+2507 6d8+33
@@ -111,10 +111,10 @@ halforc warrior guard~
 a guard~
 A large guard eyes you up for him to practice on.
 ~
-You turn you head as you catch a whiff of him.  His strength and valor
-has been proven many times in forest.  Through his past actions, he has
-earned the right to not have to hunt anymore, but to be serviced by the
-people of his village.  He spends his days guarding the chief from
+You turn your head as you catch a whiff of him.  His strength and valor
+has been proven many times in the forest.  Through his past actions, he
+has earned the right to not have to hunt anymore, but to be serviced by
+the people of his village.  He spends his days guarding the chief from
 interruptions.
 ~
 68 33817088 0 A 7
@@ -191,7 +191,7 @@ a young half-orc~
 A young girl stares at the guards, longing for a mate.
 ~
 She's revolting - her teeth; her hair; her smell; her almost nakedness. 
-She makes you wonder why even half-orcs exist.  Don't stare at her too
+She makes you wonder why half-orcs even exist.  Don't stare at her too
 long - she might take a liking to you.
 ~
 64 294912 250 A 6
@@ -229,8 +229,8 @@ the prince's bodyguard~
 A bodyguard is tied here, unable to help aid his master.
 ~
 Once a strong and able fighter, he has been broken by his captors. 
-Having seen his prince beaten near death, he longs for death knowing he
-has failed in his duties.
+Having seen his prince beaten nearly to death, he longs for death knowing
+he has failed in his duties.
 ~
 66 0 -1000 A 5
 60 -20 -20 60d8+2507 6d8+33
@@ -249,7 +249,7 @@ The skexie prince pulls at his chains.
 ~
 Without being told he's a prince, you would have never guessed.  His head
 and body all drip blood from his captors' beatings.  Now, he looks more
-like an animal then a prince.
+like an animal than a prince.
 ~
 66 0 1000 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -264,11 +264,11 @@ F
 #10198
 skexie bodyguard guard~
 the prince's bodyguard~
-The prince's bodyguard tries to stand vigil over his master.
+The prince's bodyguard tries to stand vigil over her master.
 ~
-Alas, he has failed in his duties.  His master is near death and his time
-is also near.  He tries to stand tall, but cringes at the thought of his
-fate.
+Alas, she has failed in her duties.  Her master is near death and her
+time is also near.  She tries to stand tall, but cringes at the thought
+of her fate.
 ~
 66 0 1000 A 5
 60 -20 -20 60d8+2507 6d8+33
@@ -593,7 +593,7 @@ Citizen's Hut~
   What an utterly barbaric way to live.  Fur and grass beds are placed on
 one side of this one-room hut, while goats and chickens are penned on the
 other side.  The stench fills your nostrils and you choke back your bile.
-Wonder if its the owners or their animals that smell so bad?
+Wonder if it's the owners or their animals that smell so bad?
 ~
 0 8 0
 D0
@@ -665,12 +665,12 @@ D3
 S
 #10200
 Crossroads~
-  You stand between too very large huts on your east and west, but and
+  You stand between two very large huts on your east and west, but an
 even larger hut is a ways to the north.  Female half-orcs come and go
-from these huts, carrying food drink for the inhabitants inside.  An
-extremely loud grunt echos from within, and a female scurries out in
-terror.  A large fire burns to the north that looks it might give you
-some warmth and a chance to cook some food.
+from these huts, carrying food and drink for the inhabitants inside.  An
+extremely loud grunt echoes from within, and a female scurries out in
+terror.  A large fire burns to the north that looks like it might give
+you some warmth and a chance to cook some food.
 ~
 0 0 2
 D0
@@ -756,12 +756,12 @@ D2
 S
 #10205
 Crossroads~
-  You stand between too very large huts on your east and west, but and
+  You stand between two very large huts on your east and west, but an
 even larger hut is a ways to the north.  Female half-orcs come and go
-from these huts carrying food drink for the inhabitants inside.  An
+from these huts carrying food and drink for the inhabitants inside.  An
 extremely loud grunt echoes from within, and a female scurries out in
-terror.  A large fire burns to the south that looks it might give you
-some warmth and a chance to cook some food.
+terror.  A large fire burns to the south that looks like it might give
+you some warmth and a chance to cook some food.
 ~
 0 0 2
 D0
@@ -801,7 +801,7 @@ Warrior's Hut~
 large array of brutish and crude weapons lie in piles, as do skulls from
 past kills.  An extremely large half-orc sits here gnawing on the cooked
 leg of some creature.  Occasionally a female enters carrying some more
-meat and the warrior makes an attempt to pin her down
+meat and the warrior makes an attempt to pin her down.
 ~
 0 8 0
 D3
@@ -929,7 +929,7 @@ Citizen's Hut~
   What an utter barbaric way to live.  Fur and grass beds are placed on
 one side of this one-room hut, while goats and chickens are penned on the
 other side.  The stench fills your nostrils and you choke back your bile.
-Wonder if it’s the owners or their animals that smell so bad?
+Wonder if it's the owners or their animals that smell so bad?
 ~
 0 8 0
 D0
@@ -957,7 +957,7 @@ S
 #10216
 A Path~
   Close to the stockade, the path opens up and a large hut sits east. 
-Several large men and woman sit outside drinking and yelling as they skin
+Several large men and women sit outside drinking and yelling as they skin
 a carcass.  Not wanting to interrupt their jovial activity, you decide to
 go on.  Straight south would bring you before another hut. 
 ~
@@ -977,7 +977,7 @@ D2
 S
 #10217
 Before a Stockade~
-  A fence of long stout wooden post surrounds this stockade.  The pikes
+  A fence of long stout wooden posts surrounds this stockade.  The pikes
 are all twice your height and look quite sharp at the top.  Loud screams
 of pain come from within the walls.  Suddenly, nearby a body falls to the
 ground.  You observe a large half-orc step through a hole in the wall
@@ -1010,7 +1010,7 @@ pawnshop
 S
 #10219
 Inside the Stockade~
-  Inside you stockade, you are surrounded by tall pikes of wood.  Other
+  Inside the stockade, you are surrounded by tall pikes of wood.  Other
 smaller pikes have been pounded into the ground with chains fastened to
 them.  Blood and entrails cover the ground.  You wonder what would be the
 reason for this large captive chamber, but you soon realize it's for no
@@ -1036,8 +1036,8 @@ D3
 S
 #10220
 Inside the Stockade~
-  Inside you stockade, you are surrounded by tall pikes of wood.  Other
-smaller pike have been pounded into the ground with chains fastened to
+  Inside the stockade, you are surrounded by tall pikes of wood.  Other
+smaller pikes have been pounded into the ground with chains fastened to
 them.  Blood and entrails cover the ground.  You wonder what would be the
 reason for this large captive chamber, but you soon realize it's for no
 other reason than to give a demise to the lesser species of this world.
@@ -1054,8 +1054,8 @@ D1
 S
 #10221
 Inside the Stockade~
-  Inside you stockade, you are surrounded by tall pikes of wood.  Other
-smaller pike have been pounded into the ground with chains fastened to
+  Inside the stockade, you are surrounded by tall pikes of wood.  Other
+smaller pikes have been pounded into the ground with chains fastened to
 them.  Blood and entrails cover the ground.  You wonder what would be the
 reason for this large captive chamber, but you soon realize it's for no
 other reason than to give a demise to the lesser species of this world.
@@ -1076,8 +1076,8 @@ D3
 S
 #10222
 Insidethe Stockade~
-  Inside you stockade, you are surrounded by tall pikes of wood.  Other
-smaller pike have been pounded into the ground with chains fastened to
+  Inside the stockade, you are surrounded by tall pikes of wood.  Other
+smaller pikes have been pounded into the ground with chains fastened to
 them.  Blood and entrails cover the ground.  You wonder what would be the
 reason for this large captive chamber, but you soon realize it's for no
 other reason than to give a demise to the lesser species of this world.
@@ -1094,8 +1094,8 @@ D3
 S
 #10223
 Inside the Stockade~
-  Inside you stockade, you are surrounded by tall pikes of wood.  Other
-smaller pike have been pounded into the ground with chains fastened to
+  Inside the stockade, you are surrounded by tall pikes of wood.  Other
+smaller pikes have been pounded into the ground with chains fastened to
 them.  Blood and entrails cover the ground.  You wonder what would be the
 reason for this large captive chamber, but you soon realize it's for no
 other reason than to give a demise to the lesser species of this world.
@@ -1112,8 +1112,8 @@ D2
 S
 #10224
 Inside the Stockade~
-  Inside you stockade, you are surrounded by tall pikes of wood.  Other
-smaller pike have been pounded into the ground with chains fastened to
+  Inside the stockade, you are surrounded by tall pikes of wood.  Other
+smaller pikes have been pounded into the ground with chains fastened to
 them.  Blood and entrails cover the ground.  You wonder what would be the
 reason for this large captive chamber, but you soon realize it's for no
 other reason than to give a demise to the lesser species of this world.
@@ -1187,7 +1187,7 @@ D2
 S
 #10228
 The Brewer's Hut~
-  You try to breath as little as possible while standing in here.  The
+  You try to breathe as little as possible while standing in here.  The
 smoke stings your eyes as you begin to tear.  Pots boil with all sorts of
 vegetation in them.  In the far corner, you see kegs of wine and beer. 
 You probably would need to buy a healing potion if you bought some of
@@ -1201,10 +1201,10 @@ D3
 S
 #10229
 A Path~
-  It looks like mud huts grow out of the earth as you wander down grassy
-path.  Huts sprout up in quite a haphazard fashion.  A ways to the south,
-lies a hut with smoke billowing from a hole in the top.  The path is
-somewhat narrower here and encroached with tall grass.  Your feet get
+  It looks like mud huts grow out of the earth as you wander down the
+grassy path.  Huts sprout up in quite a haphazard fashion.  A ways to the
+south, lies a hut with smoke billowing from a hole in the top.  The path
+is somewhat narrower here and encroached with tall grass.  Your feet get
 wet from walking through the wet grass.
 ~
 0 0 2
@@ -1335,7 +1335,7 @@ D2
 S
 #10236
 Run-down Hut~
-  Its dark and damp in here and the smell of decay is in the air. 
+  It's dark and damp in here and the smell of decay is in the air. 
 Standing here might not be a good idea, as the walls lean in towards you
 ready to collapse.  Quickly looking about in the faint light, you see
 nothing but rats scurrying about through the weeds that now grow on the
@@ -1402,7 +1402,7 @@ S
 #10240
 On a Bridge~
   You grasp both sides of the bridge and try to keep your balance as the
-bridge sways back and forth.  Stealing a glimpse below, you cringe at
+bridge sways back and forth.  Stealing a glimpse below, you cringe at the
 thought of falling to the rocks.  Off to the southeast you spy the boat
 to Xanth nearing the docks.  To the west you can barely make out Fort
 Kalos and the Black Moon Temple.

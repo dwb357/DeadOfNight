@@ -357,7 +357,7 @@ A twisted wooden staff lies here, pulsing.
 4 5000 5000
 E
 staff witchs curse~
-Hell hath no fury like a woman's scorn.
+  Hell hath no fury like a woman's scorn.
 ~
 L
 35
@@ -421,7 +421,7 @@ S
 #16351
 Into the Woods~
   The woods here are light and cheerful as birdsong fills the air.  A
-warm breeze blows through and brings you the scent of wildflowers. The
+warm breeze blows through and brings you the scent of wildflowers.  The
 path continues to the east.  A sign is here.
 ~
 0 0 3
@@ -634,18 +634,22 @@ peachy.  How are you going to get out of this one?
 ~
 0 0 2
 D0
+
 ~
 ~
 0 0 16364
 D2
+
 ~
 ~
 0 0 16364
 D1
+
 ~
 ~
 0 0 16364
 D3
+
 ~
 ~
 0 0 16364
@@ -684,7 +688,7 @@ S
 #16367
 Jack's House~
   Chimney stack starting to crack, the mice are getting bolder, the
-floor's gone slack... This dilapidated little house is very chilly
+floor's gone slack...  This dilapidated little house is very chilly
 despite the tiny fire burning in the hearth.
 ~
 0 8 0

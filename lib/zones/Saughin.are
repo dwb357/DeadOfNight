@@ -355,7 +355,7 @@ L
 #10261
 shark tooth earring~
 the shark's tooth earring~
-A sharks tooth lays here with a small hook in it.
+A shark's tooth lays here with a small hook in it.
 ~
 ~
 11 33554432 262145 276824169
@@ -448,7 +448,8 @@ is an orifice that has a small keyhole right in the center of it.
 ~
 0 1 9 0 0
 D0
-The door looks like a million insects swarm when it opens and closes.~
+The door looks like a million insects swarm when it opens and closes.
+~
 orifice~
 7 10262 10253
 D2
@@ -564,8 +565,8 @@ S
 Bug Hall~
   This hall just never ends.  The bugs open up occasionally to show a
 door that a guard uses coming in and out of the hall.  One of the saughin
-grab a bug off the wall and shove it in his mouth.  Chewing, he turns and
-looks right at you, and CHARGES!!!!
+grabs a bug off the wall and shoves it in his mouth.  Chewing, he turns
+and looks right at you, and CHARGES!!!!
 ~
 0 9 9 0 0
 D0
@@ -765,7 +766,7 @@ S
 #10271
 The Spiraling Stairwell~
   The stairs here spiral upwards.  There are more guards waiting here.
-They also look like they aren't in control of their own thougts.  But
+They also look like they aren't in control of their own thoughts.  But
 just the same, any creature that has four arms and fangs like a wolf is
 more than enough for most people.
 ~
