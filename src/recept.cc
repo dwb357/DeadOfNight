@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:27 $
-*  $Revision: 1.75.2.1 $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.76 $
 */
 
 #include "system.h"
@@ -468,12 +468,16 @@ public:
 
     virtual void process(int pulse) {
         char_data*	ch = FindChar(mRecept);
-        if(!ch)
+        if(!ch) {
+            delete this;
             return;
+        }
 
         room_data*	rp = real_roomp(ch->in_room);
-        if(!rp)
+        if(!rp) {
+            delete this;
             return;
+        }
 
         {
             CHAR_IN_GDLIST(mob, rp->people) {
@@ -501,6 +505,7 @@ public:
             extract_obj(obj);
             END;
         }
+        delete this;
     }
 
 private:
