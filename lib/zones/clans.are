@@ -1560,6 +1560,10 @@ D1
 ~
 ~
 0 0 7688
+D3
+~
+~
+0 0 7694
 S
 #7688
 Potions and Stuff~
@@ -1640,6 +1644,21 @@ located in Asgard.
 ~
 0 806902 0 0
 S
+#7694
+Moon Dragon's Lair~
+As you enter the room, you notice a large dragon resting in the corner. 
+This dragon was lured into the hall by Bannor, with the promise of a
+comfy golden bed.  You can tell easily that the promise has been kept. 
+You wonder if the mound of gold beneath him could be guarded better.
+~
+0 584 0
+D1
+~
+~
+0 0 7687
+P
+bank
+S
 #MOBILES
 #7600
 solarian guard~
@@ -1657,7 +1676,7 @@ blocker clan north solarian
 P
 generic_paladin
 #7601
-banfiz solarian~
+solarian banfiz mage caster~
 Banfiz~
 The mage Banfiz cheerily greets you.
 ~
@@ -1690,7 +1709,7 @@ shop_keeper
 P
 generic_warrior
 #7603
-solarian cleric~
+solarian cleric caster~
 a cleric~
 A cleric in white robes stands beside a donation box.
 ~
@@ -1723,7 +1742,7 @@ most patient and helpful chap.
 P
 receptionist
 #7605
-guard zha van helsing~
+zha guard van helsing~
 Van Helsing~
 Van Helsing stands here guarding the ZHA's from intruders.
 ~
@@ -1810,8 +1829,8 @@ A huge Guard stands here asking for your identification.
 ~
   You see a huge man towering over you.  He is asking you for your papers
 and you feel that you had better oblige him.~
-6 33816580 -1000 A 5
-75 -54 -54 75d8+3960 8d8+39
+6 33816580 -1000 A 3
+38 -17 -17 38d8+971 4d8+20
 5400 1000000
 7 7 3 0 527360 0
 P
@@ -1851,8 +1870,8 @@ generic_warrior
 S
 Do you have anything you need repaired?~
 #7617
-large man little john guard merry men~
-a large man~
+sherwood guard little john~
+Little John~
 A large man stands here twirling a staff.
 ~
 A burly fellow with a hearty laugh invites you to spar with him.
@@ -1881,7 +1900,7 @@ caster_for_hire
 P
 generic_cleric
 #7619
-knight mystic~
+mystics knight~
 a mystic knight~
 A Mystic Knight in gleaming armor stands on guard.~
 A large knight stands at attention here, carefully inspecting everyone as
@@ -1943,12 +1962,13 @@ generic_paladin
 P
 blocker clan down lunarians
 #7623
-Kung Pow~
+lunarians Kung Pow~
 Kung Pow~
 A hyperactive man paces the room.
 ~
-Send all complaints about this description to Bannor.  I do not want to
-hear them.
+You see before you a tall, thin man.  He has blue hair, and blond eyes. 
+You wonder how that could be, but quickly decide not to ask.  Conversing
+with this man could only lead to risking your life.
 ~
 2 0 0 A 1
 20 1 1 20d8+241 2d8+11
@@ -2011,7 +2031,7 @@ A tiny key is here on the ground.
 0 0 0 0
 0 1 1
 #7601
-fountain~
+solarian fountain~
 a fountain~
   There's an ornate marble fountain here.
 ~
@@ -2022,7 +2042,7 @@ a fountain~
 P
 fountain
 #7602
-board solarian~
+solarian board~
 board~
 The solarian bulletin board dominates this silent room.
 ~
@@ -2056,7 +2076,7 @@ circumstances which MIGHT be ruled justifiable are the protection of
 other innocents being unjustly persecuted.
 ~
 #7604
-atm machine~
+solarian atm machine~
 atm machine~
 An ATM Machine is here, property of the Solarians.
 ~
@@ -2089,7 +2109,7 @@ A barrel of water.
 L
 1
 #7607
-fountain zha zombie haters anonymous~
+zha fountain~
 the fountain~
 An ornate fountain gushes merrily here.
 ~
@@ -2105,7 +2125,7 @@ Donation will allow more items like it to be added.
 P
 fountain
 #7608
-atm zha zombie haters anonymous~
+zha atm~
 the atm machine~
 An atm machine awaits your transaction.
 ~
@@ -2120,7 +2140,7 @@ atm machine~
 P
 atm_machine
 #7609
-fountain marble drink~
+mystics fountain marble~
 a marble fountain~
 A marble dragon rests in a fountain, spitting water into the air.~
 ~
@@ -2134,7 +2154,7 @@ pool and ejects it through the mouth of the dragon.~
 P
 fountain
 #7610
-atm machine slots~
+mystics atm machine slots~
 ATM machine~
 A magical device is on the wall here, with slots for coins.~
 ~
@@ -2144,7 +2164,7 @@ A magical device is on the wall here, with slots for coins.~
 P
 atm_machine
 #7611
-black mages hat~
+diablo black mages hat~
 a black pointy hat~
 A Black Pointy hat lies here.~
 ~
@@ -2158,7 +2178,7 @@ A
 L
 20
 #7612
-loaf bread~
+diablo loaf bread~
 a loaf of bread~
 A loaf of bread sits here.
 ~
@@ -2169,7 +2189,7 @@ A loaf of bread sits here.
 L
 1
 #7613
-seed cake~
+diablo seed cake~
 a seed cake~
 A tasty seed cake has been left here.
 ~
@@ -2180,7 +2200,7 @@ A tasty seed cake has been left here.
 L
 1
 #7614
-danish pastry~
+diablo danish pastry~
 a danish pastry~
 A small danish pastry sits here.
 ~
@@ -2191,7 +2211,7 @@ A small danish pastry sits here.
 L
 1
 #7615
-potion healing~
+diablo potion healing~
 a potion of healing~
 A vial with an international white and red label is here.
 ~
@@ -2202,7 +2222,7 @@ A vial with an international white and red label is here.
 L
 1
 #7616
-staff purple black~
+diablo staff purple black~
 a purple and black staff~
 A purple and black staff has been carelessly left here.
 ~
@@ -2215,7 +2235,7 @@ A
 L
 15
 #7617
-scroll recall~
+clans scroll recall~
 a scroll of recall~
 A scroll of recall is here on the ground.
 ~
@@ -2248,7 +2268,7 @@ A board labelled Clan Leaders Board is on the wall.
 P
 board
 #7620
-silky grey gloves~
+diablo silky grey gloves~
 some silky grey gloves~
 A pair of silky grey gloves is on the ground. 
 ~
@@ -2310,7 +2330,7 @@ A board labelled clan member to clan member is here.
 P
 board
 #7625
-sherwood strongbox~
+sherwood atm strongbox~
 a strongbox~
 A strongbox is here for clan members finances.
 ~
@@ -2326,7 +2346,7 @@ is very inviting.
 P
 atm_machine
 #7626
-sherwood stream~
+sherwood fountain stream~
 a stream~
 A stream dances through the glade.
 ~
@@ -2379,7 +2399,7 @@ fire~
 You look into the dancing flames of the fire.
 ~
 #7630
-wooden staff~
+sherwood wooden staff~
 a wooden staff~
 a long wooden staff has been left here.
 ~
@@ -2459,7 +2479,7 @@ imbued with magic, and that any item dropped here will be disposed of.
 Pindar
 ~
 #7638
-board mystics~
+mystics board~
 board~
 A large message board hangs on the wall.
 ~
@@ -2490,7 +2510,7 @@ a small brass key~
 0 0 0 0
 1 0 0
 #7641
-board Lunarians~
+lunarians board~
 action~
 A board covered with mystical carvings hangs on one wall.
 ~
@@ -2510,7 +2530,7 @@ use~
 0 0 0 0
 1 200000 1
 #7643
-corsair solarian key~
+solarian key corsair apartment~
 Corsair's Key~
 This is the key to Corsair's bedroom.
 ~
@@ -2519,7 +2539,7 @@ use~
 0 0 0 0
 1 200000 1
 #7644
-spicy chicken~
+lunarians spicy chicken~
 a piece of spicy chicken~
 This piece of chicken looks to be quite tasty, and spicy.
 ~
@@ -2530,43 +2550,43 @@ This piece of chicken looks to be quite tasty, and spicy.
 L
 1
 #7645
-essence of light lunarian sanc potion~
+lunarians essence light sanc potion~
 a phial of the very essence of light~
 This potion looks to contain the very essence of light itself.
 ~
 ~
 10 81 16385 0
 20 36 0 0
-1 5000 0
+1 12500 0
 #7646
-diana touch lunarian healing potion~
-a potion of healing~
+lunarians diana touch cure critic potion~
+a phial containing the touch of Diana~
 A small phial is here, waiting to be used.
 ~
 ~
 10 81 16385 0
 20 15 0 0
-1 6800 0
+1 2500 0
 #7647
-sea breeze lunarian fly potion~
+lunarians sea breeze fly potion~
 a phial of the sea's breeze~
 A small potion, smelling of the sea breeze is here.
 ~
 ~
 10 81 16385 0
 20 69 0 0
-1 6800 0
+1 8500 0
 #7648
-moonbeam lunarian true sight potion~
+lunarians moonbeam true sight potion~
 a phials of the moons beams~
 A potion sits here, looking to be trapped moonbeams.
 ~
 ~
 10 81 16385 0
 20 94 0 0
-1 6800 0
+1 12500 0
 #7649
-mystic key vault~
+mystics key vault~
 a mystical key~
 a key created from a metal unknown to common man
 ~
@@ -2575,7 +2595,7 @@ a key created from a metal unknown to common man
 0 0 0 0
 1 200000 1
 #7650
-kiwi tree lunarians~
+lunarians kiwi tree~
 a kiwi tree~
 The fabled Kiwi Tree stands here, producing fruit.
 ~
@@ -2584,7 +2604,7 @@ The fabled Kiwi Tree stands here, producing fruit.
 1000000 0 0 0
 1000000 1 1
 #7651
-kiwi fruit lunarians~
+lunarians kiwi fruit~
 a kiwi fruit~
 This brownish fruit grows only on the fableded Kiwi Tree of the
 Lunarians.
@@ -2594,138 +2614,166 @@ use~
 10 0 0 0
 1 1 1
 #7652
-lunarian fountain~
+lunarians fountain~
 a fountain~
 A marble fountain, colored with swirling white and black is here.
 ~
 use~
 17 0 0 0
-100000 0 0 0
+24 24 0 2
 1000000 1 1
+#7653
+solarian red cross healing potion~
+a potion of healing~
+A small potion with a red cross upon its side is here.
+~
+use~
+10 0 16385 0
+40 28 0 0
+1 10000 500
+#7654
+solarian greenish refresh potion~
+a greenish potion~
+A greenish potion lies here.
+~
+use~
+10 0 16385 0
+20 85 0 0
+1 6500 0
+#7655
+solarian silver blue true sight potion~
+a silver-blue potion~
+A silver-blue potion lies here, collecting dust.
+~
+use~
+10 0 16385 0
+20 94 0 0
+1 6800 0
 #ZONE
 #1
 Clan Halls~
 7799 10 2
 * solarian
-D 0 7607 5 1		solarian to fake guard
-D 0 7681 4 1		solarian from fake guard
-D 0 7680 0 1		solarian real entrance
-D 0 7677 2 1		solarian real entrance
-D 0 7607 1 1		solarian fake entrance
-D 0 7679 3 1		solarian fake entrance
-M 0 7620 2 7681		solarian fake guard
-M 0 7620 2 7681		solarian fake guard
-M 0 7600 2 7678		solarian clan guard
-M 0 7600 2 7678		solarian clan guard
-M 0 7601 1 7637		banfiz
-M 0 7602 1 7638		tavern keeper
-G 1 7605 1000 7052	ale
-G 2 7622 1000 7052	pint
-G 3 7606 1000 7052	barrel
-G 4 7612 1000 7052	loaf of bread
-G 5 7613 1000 7052	seed cake
-M 0 7603 1 7641		cleric
-M 0 7604 1 7639		receptionist
-X 0 7601 7600		remove fountain
-O 0 7601 4 7600		solarian fountain
-X 0 7602 7601		remove solarian board
-O 0 7602 99 7601	solarian board
-O 0 7603 1 7601		solarian rulebook
-O 0 7604 1 7600		solarian atm machine
-D 0 7606 1 2		lock vault door
-D 0 7604 3 2		lock vault door
+D 0 7607 5 1		; to fake guard
+D 0 7681 4 1		; from fake guard
+D 0 7680 0 1		; outer entrance
+D 0 7677 2 1		; inner entrance
+D 0 7607 1 1		; fake inner entrance
+D 0 7679 3 1		; fake outer entrance
+D 0 7606 1 2            ; lock vault door inside
+D 0 7604 3 2            ; lock vault door outside
+M 0 7620 2 7681		; fake guard
+M 0 7620 2 7681		; fake guard
+M 0 7600 2 7678		; guard
+M 0 7600 2 7678		; clan guard
+M 0 7601 1 7637		; banfiz
+G 1 7653 25 7601	; heal potion
+G 2 7654 25 7601	; refresh potion
+G 3 7655 25 7601	; true sight potion
+*G 4
+*G 5
+*G 6
+*G 7
+*G 8
+*G 9
+M 0 7602 1 7638		; tavern keeper
+G 1 7605 1000 7052	; ale
+G 2 7622 1000 7052	; pint
+G 3 7606 1000 7052	; barrel
+G 4 7612 1000 7052	; loaf of bread
+G 5 7613 1000 7052	; seed cake
+M 0 7603 1 7641		; cleric
+M 0 7604 1 7639		; receptionist
+X 0 7601 7600		; remove fountain
+O 0 7601 4 7600		; solarian fountain
+O 0 7602 1 7601		; solarian board
+O 0 7603 1 7601		; solarian rulebook
+O 0 7604 1 7600		; solarian atm machine
 * zha
-M 0 7605 1 7609		zha guard
-O 0 7607 1 7609		zha fountain
-O 0 7608 1 7609		zha atm machine
+M 0 7605 1 7609		; zha guard
+O 0 7607 1 7609		; zha fountain
+O 0 7608 1 7609		; zha atm machine
 * mystics
-O 0 7609 1 7612		mystic fountain
-O 0 7610 1 7616		mystic atm machine
-M 0 7619 1 7611		mystic guard
-X 0 7638 7614		remove board
-O 0 7638 99 7614	mystic board
-D 0 7686 3 1		close vault
-D 0 7612 2 2		close and lock room_saver outside
-D 0 7692 0 2		close and lock room_saver inside
-* diablos
-M 0 7606 1 7627
-M 0 7607 1 7622
-G 1 7611 1000 7111
-G 2 7615 1000 7111
-G 3 7616 1000 7111
-G 4 7617 1000 7111
-G 5 7620 1000 7111
-M 0 7608 1 7621
-G 1 7612 1000 7112
-G 2 7613 1000 7112
-G 3 7614 1000 7112
-M 0 7609 1 7630
-M 0 7610 1 7629         ; Diablo Bartender
-G 1 7621 1000 7124      ; Diablo pint
-G 2 7622 1000 7124      ; Diablo shot
-X 0 7624 7635		; remove Diablo player board
-X 0 7619 7633		; remove Diablo clan board
-O 0 7624 99 7635        ; Diablo player board.
-O 0 7619 99 7633        ; Diablo clan board.
-M 0 7618 1 7650 	; Diablo cleric.
-M 0 7611 2 7619		; Diablo Guard
-E 1 7620 1000 9
-M 0 7612 4 7623		; Diablo Watchman
-E 1 7620 1000 9
-M 0 7612 4 7626
-E 1 7620 1000 9
-M 0 7612 4 7626
-E 1 7620 1000 9
-M 0 7613 1 7626
-O 0 7618 1 7623			fountain
-* Sherwood
-M 0 7617 1 7646
-E 1 7630 1000 16
-O 0 7625 1 7647
-O 0 7626 1 7647
-X 0 7627 7647
-O 0 7627 100 7647
-O 0 7629 1 7647
-* going to Pangaea 
-D 0 7660 2 1
-D 0 7659 0 1
+D 0 7686 3 1            ; close vault
+D 0 7612 2 2            ; close and lock room_saver outside
+D 0 7692 0 2            ; close and lock room_saver inside
+M 0 7619 1 7611         ; mystic guard
+O 0 7609 1 7612		; mystic fountain
+O 0 7610 1 7616		; mystic atm machine
+O 0 7638 1 7614		; mystic board
+* diablos and sherwood
+O 0 7624 1 7635         ; player board.
+O 0 7619 1 7633         ; clan board.
+O 0 7618 1 7623         ; fountain
+M 0 7606 1 7627		; spellcaster lom
+M 0 7607 1 7622		; kranar
+G 1 7611 1000 7111	; mages hat
+G 2 7615 1000 7111	; healing potion
+G 3 7616 1000 7111	; purple black staff
+G 4 7617 1000 7111	; scroll recall
+G 5 7620 1000 7111	; silky grey gloves
+M 0 7608 1 7621		; baker
+G 1 7612 1000 7112	; loaf bread
+G 2 7613 1000 7112	; seed cake
+G 3 7614 1000 7112	; danish pastry
+M 0 7609 1 7630		; receptionist
+M 0 7610 1 7629         ; bartender
+G 1 7621 1000 7124      ; pint
+G 2 7622 1000 7124      ; shot
+M 0 7618 1 7650 	; cleric.
+M 0 7611 2 7619		; Guard
+E 1 7620 1000 9		; silky grey gloves
+M 0 7612 4 7623		; watchman
+E 1 7620 1000 9		; silky grey gloves
+M 0 7612 4 7626		; watchman
+E 1 7620 1000 9		; silky grey gloves
+M 0 7612 4 7626		; watchman
+E 1 7620 1000 9		; silky grey gloves
+M 0 7613 1 7626		; repair guy
+* second hall
+M 0 7617 1 7646		; little john
+E 1 7630 1000 16	; wooden staff
+O 0 7625 1 7647		; atm
+O 0 7626 1 7647		; fountain
+O 0 7627 1 7647		; board
+O 0 7629 1 7647		; fire (move to a room extra?)
+* Mortals
+D 0 7660 2 1		; from secret closed
+D 0 7659 0 1		; to secret closed
 * thugs
-D 0 7684 5 1
-D 0 7665 4 1
+D 0 7684 5 1		; to hall closed
+D 0 7665 4 1		; from hall closed
 * black hand
-D 0 7684 5 2
-D 0 7661 4 1
-X 0 7639 7664		; remove black hand board
-O 0 7639 99 7664	; black hand board
+D 0 7661 4 1		; from hall closed
+O 0 7639 1 7664		; black hand board
 X 0 7601 7665		; remove fountain
 O 0 7601 4 7665		; load fountain
 * Natural order
+D 0 7667 5 1            ; from hall closed
 M 0 7662 1 7673		; ewok cleric caster 
-D 0 7667 5 1
 * Lunarians
-X 0 7641 7676
-O 0 7641 100 7676	; board
 D 0 7675 4 1		; close palm tree
 D 0 7685 5 1		; close palm tree
-*M 0 7621 1 7674		; psi guard
-*M 0 7622 1 7674		; paladin guard
+O 0 7641 1 7676         ; board
+O 0 7650 1 7687         ; kiwi tree
+P 0 7651 1000 7650      ; fruit in tree
+O 0 7652 1 7687         ; fountain
+*M 0 7621 1 7674	; psi guard
+*M 0 7622 1 7674	; paladin guard
 M 0 7623 1 7688		; shopkeeper
-G 1 7644 1000 7623	; item1
-G 2 7645 1000 7623	; item2
-G 3 7646 1000 7623	; item3
-G 4 7647 1000 7623	; item4
-G 5 7648 1000 7623	; item5
+G 1 7644 1000 7623	; spicy chicken
+G 2 7645 25 7623	; sanc potion
+G 3 7646 1000 7623	; cure critic potion
+G 4 7647 50 7623	; fly potion
+G 5 7648 25 7623	; true sight potion
 G 6 7617 1000 7623	; scroll of recall
-O 0 7650 1 7687		; kiwi tree
-P 0 7651 1000 7650	; fruit in tree
-O 0 7652 1 7687		; fountain
 * All Done, All Through
 S
 #SHOPS
 #7601
-0
-0
-0
+7653
+7654
+7655
 0
 0
 0.2
