@@ -531,6 +531,7 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
             do_shout(victim, buf, 0);
             send_to_char("Don't you ever do that again!\n\r", ch);
         } else if(!IS_PC(victim)) {
+            //safe because victim isnt PC.
             hit(victim, ch, TYPE_UNDEFINED);
         }
     }
@@ -992,6 +993,7 @@ void do_dirt_throw(COMMAND_ARGS) {
 
         if(ch != opp) {
             LearnFromMistake(ch, SKILL_DIRT_THROW, false);
+            player_attack(ch, opp);
             StartFight(opp, ch, FALSE, FALSE);
         }
     } else if(!parry_check(ch, opp, SKILL_DIRT_THROW)) {
