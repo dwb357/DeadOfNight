@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:55 $
-*  $Revision: 1.19 $
+*  $Date: 1997/10/01 01:35:06 $
+*  $Revision: 1.20 $
  */
 
 #include "config.h"
@@ -94,6 +94,13 @@ void event_t::process_all(long when, bool pulse)
     {
 	event_t*	event = *list->begin();
 	
+	if(event->m_tag == 0xfeedfeed)
+	{
+	    log("Freed event still in queue.");
+	    list->pop_front();
+	    event->m_queue = 0;
+	}
+
 	if(event->m_when > when)
 	    break;
 
