@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
+*  $Author: dwb $
 */
 #include "config.h"
 
@@ -430,12 +430,14 @@ void do_stun(COMMAND_ARGS)
 		act("You lunge forward and stun $N by stabbing $M in the eye!",TRUE,ch,0,target,TO_CHAR);
 		act("$n lunges forward and stuns $N by stabbing $M in the eye!",TRUE,ch,0,target,TO_ROOM);
 		act("$n lunges forward and stuns you by stabbing you in the eye!",TRUE,ch,0,target,TO_VICT);
+#if 0
 		if(number(1, 2) == 1) {
 		    SET_BIT(target->affected_by, AFF_BLIND);
 		    act("$N was blinded by your strike!",TRUE,ch,0,target,TO_CHAR);
 		    act("$N suddenly grabs $S now bleeding eye!",TRUE,ch,0,target,TO_ROOM);
 		    do_action(target,"",32);
 		}
+#endif
 		break;
 	    case 2:
 		act("With a lightning fast strike, you stun $N with a stab to their groin!",TRUE,ch,0,target,TO_CHAR);
