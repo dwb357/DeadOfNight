@@ -26,6 +26,7 @@ enum OccurType
     occurClone,			// copied
     occurEnter,			// somebody entered the room
     occurLeft,			// somebody left the room
+    occurHaveLeft,		// somebody REALLY left the room
     occurDropped,		// something dropped
     occurPicked,		// something picked up
 
@@ -63,6 +64,7 @@ enum InterestType
 /* room specific selectors */
     interestEnter = 1 << occurEnter,
     interestLeft = 1 << occurLeft,
+    interestHaveLeft = 1 << occurHaveLeft,
     interestDropped = 1 << occurDropped,
     interestPicked = 1 << occurPicked,
 

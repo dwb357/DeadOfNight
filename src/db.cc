@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:14 $
-*  $Revision: 1.39 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ***************************************************************************/
 
 #include "config.h"
@@ -63,7 +63,7 @@ struct weather_data weather_info;	/* the infomation about the weather */
 
 /* local procedures */
 void reset_time(void);
-
+void write_spell_list(void);
 void boot_db(void)
 {
     int i;
@@ -143,6 +143,9 @@ void boot_db(void)
     LoadIllegalNames();
 
     log("Boot db -- DONE.");
+
+    write_spell_list();
+    log("Write spell list -- DONE." );
     check_allocs();
 }
 

@@ -214,6 +214,7 @@ room_proc_associations[] =
     MAKE_PROC(pet_shops, interestCommand),
     MAKE_PROC(pray_for_items, interestCommand),
     MAKE_PROC(room_saver, interestDropped | interestPicked | interestDelete | interestCreate),
+    MAKE_PROC(shared, interestDropped | interestPicked | interestEnter | interestHaveLeft | interestInit | interestFree),
     MAKE_PROC(womb, interestCommand | interestHuh | interestEnter | interestLeft),
 #ifdef JAVA
     { "java", (RoomOccurHandler) java, interestCreate | interestInit }

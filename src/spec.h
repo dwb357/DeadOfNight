@@ -272,6 +272,8 @@ int kill_shift(struct room_data* rp, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int password(struct room_data* rp, struct char_data *ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int shared(struct room_data* rp, struct char_data *ch,
+	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 /* for scripts */
 int script_special(game_data *targ, char_data *ch, OccurType type,
@@ -382,6 +384,7 @@ public:
 
 	HANDLER(Enter);
 	HANDLER(Left);
+	HANDLER(HaveLeft);
 	HANDLER(Dropped);
 	HANDLER(Picked);
 
@@ -394,6 +397,7 @@ public:
 	HANDLER(Fume);
 	HANDLER(Abandon);
 	HANDLER(Damage);
+	HANDLER(TimeOut);
 
 	HANDLER(Give);
 	HANDLER(Steal);
@@ -421,6 +425,7 @@ virtual bool event(T* targ, char_data* ch,	\
 
 	HANDLER(Enter);
 	HANDLER(Left);
+	HANDLER(HaveLeft);
 	HANDLER(Dropped);
 	HANDLER(Picked);
 
@@ -433,6 +438,7 @@ virtual bool event(T* targ, char_data* ch,	\
 	HANDLER(Fume);
 	HANDLER(Abandon);
 	HANDLER(Damage);
+	HANDLER(TimeOut);
 
 	HANDLER(Give);
 	HANDLER(Steal);

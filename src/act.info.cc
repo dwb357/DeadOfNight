@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/04/22 04:29:22 $
-*  $Revision: 1.156 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ***************************************************************************/
 
 #include "config.h"
@@ -2530,6 +2530,44 @@ void do_consider(COMMAND_ARGS)
     send_to_char("This mobile has special powers, and you might proceed with caution.\n\r", ch);
 
 
+}
+
+int putsstring(const sstring_t& string, FILE* fp);
+
+void write_spell_list(void)
+{
+    FILE* fp;
+
+    if(!(fp = fopen("slist", "w")))
+    {
+        print_log("%s: Can't create %s", strerror(errno), "Skill/Spell/Song List file: slist");
+	return;
+    }
+
+    int i;
+    spell_info::iterator it;
+
+    for(i = 1, it = spell_info::begin() ; it != spell_info::end() ; ++it, 
+++i)
+    {
+        spell_info*     spell = *it;
+
+        if(spell)
+	  fprintf(fp,
+"%-2.2s %3d %-25s %2d %2d %2d %2d %2d %2d %2d %2d %2d %2d\n",
+                      spell->stype(), spell->skill, spell->name,
+                      spell->min_level[MAGE_LEVEL_IND],
+                      spell->min_level[CLERIC_LEVEL_IND],
+                      spell->min_level[WARRIOR_LEVEL_IND],
+                      spell->min_level[THIEF_LEVEL_IND],
+                      spell->min_level[PALADIN_LEVEL_IND],
+                      spell->min_level[DRUID_LEVEL_IND],
+                      spell->min_level[PSI_LEVEL_IND],
+                      spell->min_level[RANGER_LEVEL_IND],
+                      spell->min_level[SHIFTER_LEVEL_IND],
+                      spell->min_level[BARD_LEVEL_IND]);
+    }
+    fflush(fp);
 }
 
 void do_spells(COMMAND_ARGS)

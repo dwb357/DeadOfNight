@@ -1,9 +1,9 @@
 /*
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/01/14 18:49:25 $
-*  $Revision: 1.34 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "config.h"
 
@@ -217,6 +217,37 @@ protected:
     int m_clan;
 };
 
+class alignment_blocker : public block_proc {
+public:
+    alignment_blocker(char*& args)
+        : block_proc(args)
+    {
+        while(isspace(*args))
+            args++;
+
+        m_relate = *args++;
+        m_align = strtol(args, &args, 10);
+    }
+
+    bool test(char_data* c, char_data* v)
+    {
+        switch(m_relate)
+        {
+        case '<':
+            return GET_ALIGNMENT(v) >= m_align;
+        case '>':
+            return GET_ALIGNMENT(v) <= m_align;
+        case '=':
+            return GET_ALIGNMENT(v) != m_align;
+        }
+        return true;
+    }
+
+protected:
+    int m_align;
+    char m_relate;
+};
+
 class level_blocker : public block_proc {
 public:
     level_blocker(char*& args)
@@ -333,6 +364,8 @@ int blocker(struct char_data *targ, struct char_data* ch,
 	    sp->extra = (dword) new camelot_blocker(args);
 	else if(!strcmp(name, "builder"))
 	    sp->extra = (dword) new builder_blocker(args);
+	else if(!strcmp(name, "alignment"))
+	    sp->extra = (dword) new alignment_blocker(args);
 	else if(!strcmp(name, "all"))
 	    sp->extra = (dword) new block_proc(args);
 	else

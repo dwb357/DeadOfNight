@@ -2279,7 +2279,7 @@ int travel_check(char_data* ch, char_data* vict)
 {
     room_data* rp;
 
-    if( CAN_SEE( ch, vict ) || GET_TRUST( ch ) < GET_TRUST( vict ) )
+    if( !CAN_SEE( ch, vict ) || GET_TRUST( ch ) < GET_TRUST( vict ) )
 	return 0;
 
     if(!(rp = real_roomp(ch->in_room)) ||

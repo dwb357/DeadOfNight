@@ -91,10 +91,11 @@ int GuildMaster(struct char_data* mast, struct char_data* ch,
 		    arg++;
 		if(!*arg)
 		    ShowPracs(ch, max, clss);
-		else
+		else {
 // unhide the character (since practice command not unhiding them)
 		    unhide(ch);
 		    PracSpell(ch, max, clss, arg);
+		    }
 		break;
 	    }
 	    return TRUE;

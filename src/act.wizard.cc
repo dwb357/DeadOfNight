@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/11/27 04:48:11 $
-*  $Revision: 1.175.2.2 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "config.h"
@@ -1011,18 +1011,18 @@ void do_stat(COMMAND_ARGS)
     else if (!str_cmp("zone", arg1)) 
     {
         rm = real_roomp(ch->in_room);
-        zone_data zone;
+        zone_data* zone;
         if (rm->zone<0||rm->zone>=(int) zone_table.size()) 
         {
             sb.append("You're somewhere funky, here is a less interesting place.\n\r");
-            zone=zone_table[0];
+            zone=&zone_table[0];
         }
         else
-            zone=zone_table[rm->zone];
-        sb.append(zone.name);
+            zone=&zone_table[rm->zone];
+        sb.append(zone->name);
         sb.append("\n\r");
         vector<reset_com>::iterator comm;
-        for(comm = zone.cmd.begin(); comm != zone.cmd.end(); ++comm) 
+        for(comm = zone->cmd.begin(); comm != zone->cmd.end(); ++comm) 
         {
             sb.printf("%c %d %d %d %d \n\r",
               (*comm).command, (*comm).if_flag,

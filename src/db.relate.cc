@@ -306,6 +306,7 @@ void char_from_room(char_data *ch)
     stop_fighting(ch);
     stop_opponents(ch, ch->in_room);
 
+
     if(!IS_SET(ch->mob_act, ACT_LURKER))
     {
 	if(IS_PC(ch))
@@ -343,11 +344,28 @@ void char_from_room(char_data *ch)
 
 	OccurToMob(ch, NULL, occurLeft, 0, NULL);
     }
-    else
-	REMOVE_BIT(ch->mob_act, ACT_LURKER);
     
     /* remove from the list */
     i->erase(it);
+
+    if(!IS_SET(ch->mob_act, ACT_LURKER))
+    {
+	OccurToRoom(rp, ch, occurHaveLeft, 0, NULL);
+	
+	CHAR_IN_LIST(tch, rp->people)
+	    if(tch != ch)
+		OccurToMob(tch, ch, occurHaveLeft, 0, NULL);
+	END;
+
+	OBJ_IN_LIST(obj, rp->contents)
+	    OccurToObj(obj, ch, occurHaveLeft, 0, NULL);
+	END;
+
+	OccurToMob(ch, NULL, occurLeft, 0, NULL);
+    }
+    else
+	REMOVE_BIT(ch->mob_act, ACT_LURKER);
+    
 
     ch->in_room = NOWHERE;
 }
