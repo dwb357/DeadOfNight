@@ -87,7 +87,7 @@
 #define IMM_PLUS4    0x20000
 #define IMM_FEAR     0x40000
 #define IMM_PSIONIC  0x80000
-
+#define IMM_SHIFT   0x100000
 
 #define MESS_ATTACKER 		1
 #define MESS_VICTIM   		2

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/07/17 07:35:30 $
-*  $Revision: 1.58 $
+*  $Date: 1998/07/18 05:02:43 $
+*  $Revision: 1.59 $
 ************************************************************************* */
 
 #include "config.h"
@@ -752,6 +752,7 @@ const char *immunity_names[] =
     "+4",
     "FEAR",
     "PSIONICS",
+    "SHIFT",
     "\n"
     };
 

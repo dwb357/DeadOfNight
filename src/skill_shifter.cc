@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/16 03:32:23 $
-*  $Revision: 1.29 $
+*  $Date: 1998/07/16 05:38:54 $
+*  $Revision: 1.30 $
 */
 #include "config.h"
 
@@ -430,7 +430,7 @@ char_data* shift_mob(char_data* ch, char_data* target)
 	}
     }
 
-    if(NewSkillSave(ch, target, SKILL_SHIFT, 0, IMM_CHARM))
+    if(NewSkillSave(ch, target, SKILL_SHIFT, 0, IMM_SHIFT))
     {
 	act("You attempt to assume $N's form and fail.",
 	    FALSE, ch, NULL, target, TO_CHAR);
@@ -470,7 +470,23 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 	return NULL;
     }
 
-    if (number(1, 100)>ch->skills[SKILL_SHIFT].learned) 
+    if (GET_MAX_LEVEL(mob)>GET_MAX_LEVEL(ch)) 
+    {
+	send_to_char("Your skill is not yet great enough.\n\r", ch);
+	act("$n attempts to shift but is not powerful enough.",
+	    TRUE,ch,0,0,TO_ROOM);
+	charge_mana(ch, SKILL_SHIFT, FALSE);
+	return NULL;
+    }
+
+    if((mob = make_mobile(corpse->char_vnum, VIRTUAL)) == NULL)
+    {
+	send_to_char("This spell is experiencing technical problems.\n\r", ch);
+	return NULL;
+    }
+
+    if(IS_SET(mob->M_immune, IMM_SHIFT) ||
+       (number(1, 100) > ch->skills[SKILL_SHIFT].learned))
     {
 	send_to_char("You attempt to shift but lose your concentration.\n\r", 
 		     ch);
@@ -481,22 +497,8 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 
 	LearnFromMistake(ch, SKILL_SHIFT, 0);
 
-	return NULL;
-    }
+	extract_mob(mob);
 
-    if((mob = make_mobile(corpse->char_vnum, VIRTUAL)) == NULL)
-    {
-	send_to_char("This spell is experiencing technical problems.\n\r", ch);
-	return NULL;
-    }
-
-    if (GET_MAX_LEVEL(mob)>GET_MAX_LEVEL(ch)) 
-    {
-	send_to_char("Your skill is not yet great enough.\n\r", ch);
-	act("$n attempts to shift but is not powerful enough.",
-	    TRUE,ch,0,0,TO_ROOM);
-	charge_mana(ch, SKILL_SHIFT, FALSE);
-	extract_char(mob);
 	return NULL;
     }
 
