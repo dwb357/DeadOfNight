@@ -6,7 +6,7 @@ A horrifying mudmonster is slowly evolving from the mud...
 ~
 It sure looks like something out of a horror movie.  It strongly
 resembles a huge figure made up from mud alone, and it sure looks like it
-had human  flesh for breakfast and is strongly intent on having the same
+had human flesh for breakfast and is strongly intent on having the same
 for dinner.
 ~
 64 0 -250 A 1
@@ -22,11 +22,11 @@ F
 #2757
 bat~
 the small bat~
-The small fierce-looking bat is hanging from the ceiling, obviously sleeping.
+The small, fierce-looking bat is hanging from the ceiling, sleeping.
 ~
 You have never in your entire life seen such a mean looking small
 creature, though it looks rather peaceful, hanging there, sleeping.  The
-thought of  arousing this cruel creature doesn't appeal to you.
+thought of awakening this cruel creature doesn't appeal to you.
 ~
 96 0 -500 A 0
 1 20 20 1d4 1d3
@@ -40,7 +40,7 @@ F
 ~
 #2758
 rat~
-The great sewer rat~
+the great sewer rat~
 The huge and hungry looking sewer rat sits here.
 ~
 It is large, and very hungry looking.
@@ -61,10 +61,10 @@ You hear a strange scurrying and squeaking nearby.
 ~
 #2759
 spider~
-The small spider~
+the small spider~
 The small hairy spider.
 ~
-It's got a lot of legs.
+Its got a lot of legs.
 ~
 96 0 -700 A 0
 1 20 20 1d4 1d3
@@ -79,9 +79,9 @@ F
 #2760
 beetle~
 a giant earth beetle~
-A giant mean looking earth beetle is here.
+A giant, mean looking earth beetle is here.
 ~
-It's got quite a few legs.
+Its got quite a few legs.
 ~
 64 0 -300 A 0
 2 19 19 2d5 1d4
@@ -98,7 +98,7 @@ maggot~
 a maggot~
 A giant maggot.
 ~
-You wonder just how many corpse this thing ate to get so big.
+You wonder just how many corpses this thing ate to get so big.
 ~
 64 0 300 A 0
 1 20 20 1d4 1d3
@@ -112,7 +112,7 @@ F
 ~
 #2762
 snake~
-The slithering snake~
+the slithering snake~
 The snake slithers towards you.
 ~
 It flicks its tongue at you, scenting the air.
@@ -132,11 +132,11 @@ F
 #2763
 red dragon~
 the red dragon~
-The Red fierce-looking dragon stares at you angrily.
+The fierce-looking red dragon stares at you angrily.
 ~
-The red dragon stares at you, angrily, as he wakes when you arrives.  He
-says "Oh, human YOU woke me up... Hsssss", as he moves closer, "Can one
-NEVER sleep in peace... Hsssss".
+The red dragon stares at you angrily, waking as you arrive.  He says,
+"Oh, human you woke me up... Hsssss..."  Moving closer, he continues,
+"Can one NEVER sleep in peace... Hsssss."
 ~
 4194338 0 -1000 A 1
 15 6 6 15d8+123 2d8+6
@@ -155,8 +155,8 @@ sea hag~
 the sea hag~
 The sea hag is swimming around here.
 ~
-The sea hag is so ghastly looking that you feel the deepest fear.  Big
-yellow eyes and sharp teeth.  Its ears are very big, and it has small
+The sea hag is so ghastly-looking that you feel a deep revulsion.  It has
+big yellow eyes and sharp teeth.  Its ears are very big, and it has small
 sharp horns.  This type of monster is one of the greatest haters of
 beauty.
 ~
@@ -177,10 +177,9 @@ guardian naga~
 the guardian naga~
 The guardian naga looks kindly at you.
 ~
-The naga are a snake-liked creature.  She is covered in green-gold scale
-with silvery triangles along her back.  Her eyes are golden.  She noticed
-that you looked at her, and she says "Watch out. This way leads to some
-evil creatures".
+The naga are a snake-like creature.  This one is covered in green-gold
+scale with silvery triangles along her back.  Her eyes are golden.  She
+notices you look at her, and says, "Watch out.  This way leads to evil."
 ~
 3 0 700 A 1
 12 9 9 12d8+70 2d8+3
@@ -199,8 +198,8 @@ scaled basilisk~
 the scaled basilisk~
 The scaled basilisk crawls towards you slowly.
 ~
-The basilisk is a reptilian monster.  It has eight legs, and a strong
-toothy jaws.  It is dull brown with yellowish underbelly.  Its eyes are
+The basilisk is a reptilian monster.  It has eight legs, and strong
+toothy jaws.  It is dull brown with a yellowish underbelly.  Its eyes are
 glowing pale green.
 ~
 64 0 -250 A 1
@@ -216,12 +215,12 @@ F
 #2767
 lemure blob~
 the lemure blob~
-The lemure blob slithers terribly precisely towards you for an attack!
+The lemure blob slithers towards you for an attack!
 ~
-This looks like a vaguely human blob.  Big black yellow eyes, and a mouth
-going a little bit out from the face.  The lemure does not look
-interested in you at all, but anyway it attacks.  It looks like its mind
-has been burned out.
+This looks like a vaguely humanoid blob, with big black and yellow eyes,
+and a mouth going a little bit out from the face.  The lemure does not
+look interested in you at all, but may attack anyway - it looks like its
+mind has been burned out.
 ~
 96 0 -500 A 0
 5 16 16 20 1d8+1
@@ -238,9 +237,9 @@ jones cruncher ettin~
 Jones "the cruncher" Ettin~
 Jones is standing here glaring at you.
 ~
-At the first sight you thought Jones was an Orc, but when he came closer
-you saw his second head.  He wears an animal skin dress, filthy and moth
-eaten.  Jones really stinks.
+At first sight you might think Jones was an orc, but when he comes closer
+you can see his second head.  He wears an animal skin dress, filthy and
+moth eaten.  Jones really stinks.
 ~
 68 0 -480 A 0
 10 11 11 10d8+41 1d8+6
@@ -255,11 +254,11 @@ F
 #2769
 harold mouse killer ettin~
 Harold "the mouse killer" Ettin~
-Harold is standing here looking confused at you.
+Harold is standing here, looking confusededly at you.
 ~
-When you look at Harold, you feel pity.  His dress are really poor, and
-the one of his heads hangs down.  At the rope around his stomach hang
-dead mice and rats.  He does not smell good.
+When you look at Harold, you see a pathetic wretch.  His clothes are
+really poor, and the one of his heads hangs down.  At the rope around his
+stomach hang dead mice and rats.  He does not smell good.
 ~
 68 0 200 A 0
 10 11 11 10d8+41 1d8+6
@@ -274,11 +273,11 @@ F
 #2770
 master mind mindflayer~
 the master mindflayer~
-The master mindflayer is here, looking at you with an evil look.
+The master mindflayer is here, looking at you with an evil glare.
 ~
-It's a seven foot tall humanoid dressed in a purple cloak, and swinging a
-black and purple rod above its head as if it was going to attack you any
-moment now.  In the middle of its head are four tentacles with sharp
+Its a seven foot tall humanoid dressed in a purple cloak, and swinging a
+black and purple rod above its head as if it would like to attack you in
+any way it can.  In the middle of its head are four tentacles with sharp
 points.
 ~
 101 1073741824 -800 A 1
@@ -298,7 +297,7 @@ senior mind mindflayer~
 the senior mindflayer~
 The senior mindflayer walks around here, looking for something useful.
 ~
-This is a horrifying monster indeed, 6'6" high.  Dressed in purple and
+This is a horrifying monster indeed - 6'6" high, dressed in purple and
 black, and carrying a large mace in its hand.  In the center of its head
 are four large tentacles with very sharp points.
 ~
@@ -338,10 +337,10 @@ F
 #2773
 wererat rat were~
 the ugly wererat~
-an ugly wererat is here, looking at you with a strange flick in his eyes.
+An ugly wererat is here, looking at you with a strange eyes.
 ~
 The wererat is about four foot tall.  It looks very much like rat, except
-that it is standing.
+that it is standing on its hind legs.
 ~
 96 32772 -700 A 0
 3 18 18 3d6 1d6
@@ -356,10 +355,10 @@ F
 #2774
 rat gigantic~
 the gigantic rat~
-There is a gigantic rat here, looking at you with a hungry look.
+There is a gigantic rat here, looking at you hungrily.
 ~
 The gigantic rat is about ten foot long from head to tail and has claws
-the size of your head looking very nasty.
+the size of your head.  It looks very nasty.
 ~
 34 0 -800 A 0
 4 17 17 13 1d8+0
@@ -492,7 +491,7 @@ A small stick lies here.
 #2767
 boots muddy~
 a pair of muddy boots~
-A pair of muddy boots has been dropped here.
+A pair of muddy boots have been dropped here.
 ~
 ~
 9 64 65 73
@@ -510,7 +509,7 @@ There is a huge treasure here, looking very valuable.
 #2769
 sword short~
 a short sword~
-There lies a short sword.
+Here lies a short sword.
 ~
 ~
 5 0 8193 65
@@ -520,11 +519,11 @@ A
 40 1
 #ROOMS
 #2800
-The muddy sewer~
+The Muddy Sewer~
   You are standing in mud to your knees.  This is not the kind of place
-for a picnic.  The muddy sewer stretches further into the south. 
+for a picnic.  The muddy sewer stretches further to the south. 
 ~
-46 9 5
+46 9 0
 D2
 You see the muddy sewer continuing into the darkness to the south.
 ~
@@ -532,445 +531,431 @@ You see the muddy sewer continuing into the darkness to the south.
 0 -1 2801
 E
 mud~
-It's dark as tar and looks like something out of a toilet, on top
-of THAT the smell is absolutely OVERWHELMING.
+  It's as dark as tar and looks like something out of a toilet.  On top
+of that, the smell is absolutely overwhelming.
 ~
 S
 #2801
-The muddy sewer junction~
-  The muddy sewer stretches into the dark to the south.  It looks as
-if no person has ever sat his foot here before.  It's too muddy for
-that anyway.  The sewer leads north, south and east from here. 
+The Muddy Sewer Junction~
+  The muddy sewer stretches into the darkness to the south, east and
+north.  It looks as if no person has ever sat his foot here before.  It's
+too muddy for that anyway.
 ~
-46 9 5
+46 9 0
 D0
 The muddy sewer stretches into the dark to the north.
 ~
 ~
 0 -1 2800
 D1
-East. The muddy sewer leads into a bend that goes south.
+Eastward, the muddy sewer leads into a bend that goes south.
 ~
 ~
 0 -1 2806
 D2
-South. The muddy sewer ends in a mudhole that way.
+South, the muddy sewer looks like it ends in a mudhole.
 ~
 ~
 0 -1 2802
 E
 mud~
-It's dark as tar and looks like something out of a toilet, on top
-of THAT the smell is absolutely OVERWHELMING.
+  It's as dark as tar and looks like something out of a toilet.  On top
+of that, the smell is absolutely overwhelming.
 ~
 S
 #2802
-The mudhole~
+The Mudhole~
   You stand in mud all the way up to your thighs and it's not too
-comfortable since you are used to a somewhat different environment.
-The sewer leads to the north of here.  In the middle you can just
-make out an enormous drainpipe leading down. 
+comfortable.  The sewer leads to the north of here.  In the middle of
+this room you can just make out an enormous drainpipe leading down. 
 ~
-46 13 5
+46 13 0
 D0
-North.  The muddy junction lies in that direction.
+The muddy junction lies in that direction.
 ~
 ~
 0 -1 2801
 D5
-The muddy drainpipe leads down through the mud, otherwise it is
-utterly dark.
+The muddy drainpipe leads down through the mud, otherwise it is utterly
+dark.
 ~
 ~
 0 -1 2862
 E
 mud~
-It's dark as tar and looks like something out of a toilet, on top
-of THAT the smell is absolutely OVERWHELMING.
+  It's as dark as tar and looks like something out of a toilet.  On top
+of that, the smell is absolutely overwhelming.
 ~
 S
 #2803
 The Dark Pit~
-  You are standing by the edge of a dark pit that leads down into
-even deeper darkness.  >BWWAAADDRR< - The smell from down there
-is unbearable.  The sewer stretches into the darkness to the east. 
+  You are standing by the edge of a dark pit that leads down into even
+deeper darkness.  The smell from down there is unbearable.  The sewer
+stretches into the darkness to the east. 
 ~
 46 9 0
 D1
-East. The sewer leads into the sewer junction.
+The sewer leads into the sewer junction.
 ~
 ~
 0 -1 2808
 D5
-The Dark Pit leads down an down and down ... well you can't see the
-bottom anyway. There are bars that function as a ladder on the
-side.
+The dark pit leads down and down and down... well you can't see the
+bottom, anyway.  There are bars that function as a ladder on the side.
 ~
 ~
 0 -1 2863
 S
 #2804
-The muddy sewer~
-  You are standing in the middle of a bend of the sewer pipe.
-It is very dark around here and the mud is sticking to your legs,
-not very pleasant.  The pipe leads east and south from here. 
+The Muddy Sewer~
+  You are standing in the middle of a bend of the sewer pipe.  It is very
+dark around here and the mud is sticking to your legs; not very pleasant. 
+The pipe leads east and south from here. 
 ~
-46 9 4
+46 9 0
 D1
-East. The mud stretches on into the darkness.
+The mud stretches on into the darkness.
 ~
 ~
 0 -1 2810
 D2
-South. There is even more mud in that direction than where you are
-now.
+There is even more mud in that direction than where you are now. 
 Incredible.
 ~
 ~
 0 -1 2805
 E
 mud~
-It's dark as tar and looks like something out of a toilet, on top
-of THAT the smell is absolutely OVERWHELMING.
+  It's as dark as tar and looks like something out of a toilet.  On top
+of that, the smell is absolutely overwhelming.
 ~
 S
 #2805
-The muddy sewer~
-  You are standing in something that reminds you very much of
-porridge, this has the advantage that it's not hot, it's rather cold
-actually. The pipe bends to the north and east. 
+The Muddy Sewer~
+  You are standing in something that reminds you very much of porridge. 
+This has the advantage of not being hot; it's rather cold, actually.  The
+pipe bends to the north and east. 
 ~
-46 9 5
+46 9 0
 D0
 The muddy sewer pipe leads into a bend that goes east.
 ~
 ~
 0 -1 2804
 D1
-The pipe leads into a bend that goes south. Interesting, there's
+The pipe leads into a bend that goes south.  Interesting, there's
 mud on the floor there.
 ~
 ~
 0 -1 2811
 E
 mud~
-It's dark as tar and looks like something out of a toilet, on top
-of THAT the smell is absolutely OVERWHELMING.
+  It's as dark as tar and looks like something out of a toilet.  On top
+of that, the smell is absolutely overwhelming.
 ~
 S
 #2806
-The muddy sewer bend~
-  This isn't your idea of a place to stay too long.  You're in up
-to your knees in something that resembles mud, but you're not quite
-sure. The bend in which you stand leads west and south. 
+The Muddy Sewer Bend~
+  This isn't most people's idea of a place to stay too long.  You're in
+up to your knees in something that resembles mud, but you're not quite
+sure.  The bend in which you stand leads west and south. 
 ~
-46 9 5
+46 9 0
 D2
-The pipe leads into a intersection that goes south and east. The
+The pipe leads into a intersection that goes south and east.  The
 floor here is still covered in mud.
 ~
 ~
 0 -1 2807
 D3
 The pipe (still filled with mud) leads into a intersection that
-goes north and south. Interesting.
+goes north and south.
 ~
 ~
 0 -1 2801
 E
 mud~
-It's dark as tar and looks like something out of a toilet, on top
-of THAT the smell is absolutely OVERWHELMING.
+  It's as dark as tar and looks like something out of a toilet.  On top
+of that, the smell is absolutely overwhelming.
 ~
 S
 #2807
-A muddy intersection~
-  You have both your feet safely stuck in mud.  It isn't the mud
-that's wrong it's the smell, the sounds, the total darkness that
-surrounds you.  Everything here is so depressing.  The pipe leads on
-with a trail of thick mud to the north, east and south. 
+A Muddy Intersection~
+  You have both your feet safely stuck in mud.  Though, it isn't the mud
+that bothers most people - it's the smell, the sounds, and the total
+darkness.  Everything here is so depressing.  The pipe leads on with a
+trail of thick mud to the north, east and south. 
 ~
-46 9 4
+46 9 0
 D0
-North. The pipe goes into a bend with a load of mud all the way up
-the walls.  The bend leads west.
+The pipe goes into a bend with a load of mud all the way up the walls. 
+The bend leads west.
 ~
 ~
 0 -1 2806
 D1
-East. This way like a place for the annual mud festival, although the stench
-wouldn't allow any happiness at all. The pipe leads into a bend
+This way lookd like a place for the annual mud festival, although the
+stench would put a damper on the festivities.  The pipe leads into a bend
 that leads north.
 ~
 ~
 0 -1 2813
 D2
-South. There's less mud in that direction. *smile*. Your light doesn't
-cover enough space for you to see much more than that it leads into
-some sort of junction.
+There's less mud to the south!  Off in that direction you can see it
+leads into some sort of junction.
 ~
 ~
 0 -1 2808
 E
 mud~
-It's dark as tar and looks like something out of a toilet, on top
-of THAT the smell is absolutely OVERWHELMING.
+  It's as dark as tar and looks like something out of a toilet.  On top
+of that, the smell is absolutely overwhelming.
 ~
 S
 #2808
 The Sewer Junction~
   You stand in the middle of a huge junction of sewer pipes right under
 what you'd think was an air shaft.  The sewer pipes lead to the north,
-south, east and west.  It look quite impossible to force your way up. 
+south, east and west.  It looks impossible to force your way up. 
 ~
-46 9 3
+46 9 0
 D0
-North. Mud is the floor basis in that direction. Yummy.
+Mud is the predominant feature in that direction.  Yummy.
 ~
 ~
 0 -1 2807
 D1
-YYEEUUCH! BOOH! THAT looks like a nice place for creepy crawlies.
+YYEEUUCH!  THAT looks like a nice place for creepy crawlies.
 ~
 ~
 0 -1 2816
 D2
-North. This direction looks quite nice actually. The pipe leads
-into a bend that goes east.
+This direction looks quite nice, comparatively.  The pipe leads into a
+bend that goes east.
 ~
 ~
 0 -1 2809
 D3
-A few yards ahead - away from this junction - there is a pit
-leading down, but the smell from there...>PHEWW<.
+A few yards to the west there is a pit leading down, but the smell from
+there...  >PHEWW<
 ~
 ~
 0 -1 2803
 E
 mud~
-It's dark as tar and looks like something out of a toilet, on top
-of THAT the smell is absolutely OVERWHELMING.
+  It's as dark as tar and looks like something out of a toilet.  On top
+of that, the smell is absolutely overwhelming.
 ~
 S
 #2809
-A bend in sewer pipe~
+A Bend in the Sewer Pipe~
   You are in a bend in the sewer pipe.  A strong smell seeps in from
 the north.  The sewer goes north and east. 
 ~
-46 9 2
+46 9 0
 D0
-North. You are staring into a huge junction with exits in all
-directions.
+You are staring into a huge junction with exits in all directions.
 ~
 ~
 0 -1 2808
 D1
-East. The Pipe leads into utter darkness that way.
+The pipe leads into utter darkness.
 ~
 ~
 0 -1 2817
 S
 #2810
-The muddy sewer pipe~
-  You have entered a kind of tube intersection that leads south, west
+The Muddy Sewer Pipe~
+  You have entered a kind of tubelike intersection that leads south, west
 and east.  Your legs are covered in mud up to the knees.  REAL yucky! 
 ~
-46 9 5
+46 9 0
 D1
-East. There's less mud in that direction, or that's your
-impression.
+There's less mud in that direction, or that's your first impression.
 ~
 ~
 0 -1 2820
 D2
-That way is lost in darkness, though you sense less mud in that
-direction, perhaps even a complete end to this sludge that
-surrounds you.
+That way is lost in darkness, though you sense less mud nearby.  Perhaps
+there's even a complete end to this sludge that surrounds you!
 ~
 ~
 0 -1 2818
 D3
-West. The mud reaches that way too, all the way up the walls.
+The mud reaches out to the west, all the way up the walls.
 ~
 ~
 0 -1 2804
 E
 mud~
-It's dark as tar and looks like something out of a toilet, on top
-of THAT the smell is absolutely OVERWHELMING.
+  It's as dark as tar and looks like something out of a toilet.  On top
+of that, the smell is absolutely overwhelming.
 ~
 S
 #2811
-The bend in the Muddy sewer~
-  This is not your idea of a holiday.  You stand in mud up to your
-knees.  It's absolutely inconceivable how all this mud could have
-been placed here.  The pipe leads to the west and south. 
+The Bend in the Muddy Sewer~
+  This is not most people's idea of a holiday.  You stand in mud up to
+your knees.  It's absolutely inconceivable how all this mud could have
+gotten here without the sewer getting backed up!  The pipe leads to the
+west and south. 
 ~
-46 9 5
+46 9 0
 D2
-South. There's even more mud that way, incredible! Although it
-looks like an intersection in the sewer system that leads
+There's even more mud to the south, if you can imagine that.  Although it
+looks like nearby there's an intersection in the sewer system that leads
 east and south.
 ~
 ~
 0 -1 2812
 D3
-West. All you can see, is that the pipe leads into a bend that goes
-north. But there's less mud in that direction, however odd that
-sounds.
+All you can see is that the pipe leads into a bend that goes north.  But
+at least there's less mud in that direction!
 ~
 ~
 0 -1 2805
 E
 mud~
-It's dark as tar and looks like something out of a toilet, on top
-of THAT the smell is absolutely OVERWHELMING.
+  It's as dark as tar and looks like something out of a toilet.  On top
+of that, the smell is absolutely overwhelming.
 ~
 S
 #2812
-A MUDDY intersection~
-  You wouldn't want to know the true feeling of standing in this mud
-up to your hips.  >BWAADR<.  All that fills your mind right now is the
-dream of a hot bath.  This is NOT very clean mud you know, remember
-you're in the sewer!  The pipes leads north, south and east. 
+A Muddy Intersection~
+  All that fills your mind right now is the dream of a hot bath.  After
+all, you're in a sewer - this is NOT very clean mud, you know!  There are
+pieces of... um... sediment among the usual goopy muck.  The pipes leads
+north, south and east. 
 ~
-46 9 5
+46 9 0
 D0
-North. Sludge and sediment fills this corridor of the sewer that
-leads into a bend going west.
+Sludge and sediment fills this corridor of the sewer that leads into a
+bend going west.
 ~
 ~
 0 -1 2811
 D1
-East. You can see absolutely nothing of interest in that direction (Maybe
-that's why it's so damn interesting.??) There's no mud in that
-direction either, GREAT!
+You can see absolutely nothing of interest in that direction (maybe
+that's why it's so damn interesting??)  There's no mud in that direction
+either, which might be an advantage!
 ~
 ~
 0 -1 2822
 D2
-South. All you can see is more mud! Although the pipe goes into a
-bend leading west.
+All you can see is more mud in a sewer pipe that goes into a bend leading
+west.
 ~
 ~
 0 -1 2813
 E
 sediment~
-It's NOT the kind of matter that would concern you too much, normally, but
-as you are in the middle of it, it just might become your main concern.
-REAL YUCKY!
+  It's not the kind of matter that would concern most people too much,
+normally, but as you are in the middle of it, it just might become your
+main concern.
 ~
 E
 mud~
-It's dark as tar and looks like something out of a toilet, on top of THAT
-the smell is absolutely OVERWHELMING.
+  It's as dark as tar and looks like something out of a toilet.  On top
+of that, the smell is absolutely overwhelming.
 ~
 S
 #2813
-Muddy sewer~
-  You stand in a bend of the pipe system of the sewer with mud up to
-your thighs.  Contemplating a higher level of existence here would
-be utterly inappropriate, as the smell would keep any intelligent
-creature from even thinking of anything but getting away from this
-foul end of the WORLD.  The bend goes from north to west. 
+Muddy Sewer~
+  You stand in a bend of the pipe system of the sewer with mud up to your
+thighs.  Contemplating a higher level of existence here would be utterly
+inappropriate, as the smell would keep any intelligent creature from even
+thinking of anything but getting away from this foul end of the world. 
+The bend goes from north to west. 
 ~
-46 9 5
+46 9 0
 D0
-North. Filled with mud, that place looks like an impassable
-intersection with pipes leading north and east.
+Filled with mud, the northern pipe looks like an extremely dirty
+intersection, with pipes leading north and east.
 ~
 ~
 0 -1 2812
 D3
-West. There's less mud that way, maybe you're on your way out of
-this foul
-place.
+There's less mud that way, maybe it's a way out of this foul place?
 ~
 ~
 0 -1 2807
 E
 mud~
-It's dark as tar and looks like something out of a toilet, on top
-of THAT the smell is absolutely OVERWHELMING.
+  It's as dark as tar and looks like something out of a toilet.  On top
+of that, the smell is absolutely overwhelming.
 ~
 S
 #2814
-The old well~
+The Old Well~
   You are standing by an old and worn well from before this
-century. The sewer leads to the east from here and the well leads
+century.  The sewer leads to the east from here and the well leads
 down into darkness.  Metal bars implanted in the side of the well
-lead down as a ladder. 
+could be used as a ladder. 
 ~
-46 9 3
+46 9 0
 D1
-East. You see, because of the utter darkness that surround you,
-absolutely nothing. Your light isn't of much use for that kind
-of distance.
+You see very little because of the utter darkness that surround you.
 ~
 ~
 0 -1 2823
 D5
-Down the well there's even less light than up here, so ... sorry, you can't
-see a thing. There are metal bars in the side leading down into the
-darkness.
+There are metal bars in the side leading down into the darkness.
 ~
 ~
 0 -1 2866
 E
 bars~
-These look like they're pretty slippery, and not very safe, but
-perhaps safe enough for you to climb down, WITH both hands on them.
+  These look like they're pretty slippery, and not very safe, but perhaps
+safe enough for you to climb down.  I'd suggest using both hands on them,
+though.
 ~
 S
 #2815
-The ordinary bend~
+The Ordinary Bend~
   You are in the middle of a bend in the pipe system of the sewer
-system, WHAT a place!!!  The pipe leads to the south and the east. 
+system.  What a place!!!  The pipe leads to the south and the east. 
 ~
-46 9 1
+46 9 0
 D1
-East. What a quiet place you've found there. It's an intersection
-that have pipes going north and east.
+It's an intersection that has pipes going north and east.
 ~
 ~
 0 -1 2818
 D2
-South. You see nothing at all in that direction it's too dark
-anyway.
+You see nothing at all in that direction - it's too dark to distinguish.
 ~
 ~
 0 -1 2816
 S
 #2816
-The sewer junction~
+The Sewer Junction~
   You are in a junction that leads north, west and south. 
 ~
-46 9 1
+46 9 0
 D0
-North. You see a bend.
+You see a bend in the sewer pipe.
 ~
 ~
 0 -1 2815
 D2
-South. It looks like a pipe junction just like this one. Only that
-one leads east and west.
+It looks like a pipe junction just like the one you're in, only leading
+east and west.
 ~
 ~
 0 -1 2817
 D3
-West. There's a junction with four pipelines in that direction.
+There's a junction with four pipelines in that direction.
 ~
 ~
 0 -1 2808
 S
 #2817
-The ordinary junction~
-  This looks like an ordinary junction, actually it seems very
-quiet here.  The pipelines lead west, east and north. 
+The Ordinary Junction~
+  This looks like an ordinary junction - actually it seems very quiet
+here.  The pipelines lead west, east and north. 
 ~
-46 13 1
+46 13 0
 D0
-To the north you can see a junction like this one, leading north
+To the north you can see a junction like the one you're in, leading north
 and west.
 ~
 ~
@@ -988,48 +973,47 @@ There's a bend to the west leading north.
 0 -1 2809
 S
 #2818
-A quiet pipe junction~
-  This is the kind of place to rest, though the smell could be a LOT
-better than this.  The sewer goes east, north and west from here. 
+A Quiet Pipe Junction~
+  This isn't a bad place to rest, though the smell could be a LOT better
+than this.  The sewer goes east, north and west from here. 
 ~
 46 13 1
 D0
-In that direction, you can't see anything. It's just too dark.
+In that direction, you can't see anything.  It's just too dark.
 ~
 ~
 0 -1 2810
 D1
-There's an ordinary junction in the pipe system to the east
+There's an ordinary junction in the pipe system to the east.
 ~
 ~
 0 -1 2824
 D3
-West. There's an ordinary bend leading south into the sewer system
-in that direction.
+There's an ordinary bend leading south into the sewer system to the west.
 ~
 ~
 0 -1 2815
 S
 #2819
-The odd room with smooth walls~
+The Odd Room with Smooth Walls~
   As you enter you hear a loud click from one of the walls and you
-fall and fall and fall ...  .  .  .  ...  And come to an abrupt end.
-THIS is strange indeed.  There's an arched entryway leading down. 
+fall and fall and fall... eventually you come to an abrupt end.
+This is strange indeed - there's an arched entryway leading down. 
 ~
-46 9 5
+46 9 0
 D5
-Down. It's utterly dark that way, though you can make out an
-intersection of sewer pipes leading west, north and east.
+It's utterly dark that way, though you can make out an intersection of
+sewer pipes leading west, north and east.
 ~
 entryway~
 0 -1 2873
 S
 #2820
-The sewer~
+The Sewer~
   You are standing in mud up to your ankles.  This is an intersection
 with sewer pipes leading east, south and west. 
 ~
-46 13 1
+46 13 0
 D1
 To the east there's a peculiar looking round room.
 ~
@@ -1049,39 +1033,40 @@ pipes leading south and west.
 0 -1 2810
 S
 #2821
-Another intersection~
+Another Intersection~
   You have never seen anything so BORING...  This is an intersection
 with pipes leading north, south and east. 
 ~
-46 9 1
+46 9 0
 D0
 To the north there's an intersection, where the pipes are leading
-west and east. You notice that the floor to the west is covered in mud.
+west and east.  You notice that the floor to the west is covered in mud.
 ~
 ~
 0 -1 2820
 D1
-East. You see nothing of interest in that direction, just another
-intersection. This one leads east and south.
+You see nothing of interest in that direction, just another intersection.
+This one leads east and south.
 ~
 ~
 0 -1 2831
 D2
-Another intersection lies to the south. It leads west and south.
+Another intersection lies to the south.  It leads west and south.
 ~
 ~
 0 -1 2822
 S
 #2822
-A junction~
-  This one seems interesting, a big difference from all the
-other junctions.  It seems cleaner than the rest of them.  Weird.
-Something that looks like an air shaft leads upwards, but it looks far
-too slippery to climb.  The pipes lead to the south, west and north. 
+A Junction~
+  This one seems interesting, a big difference from all the other
+junctions.  It seems cleaner than the rest of them, which seems a little
+wierd.  Something that looks like an air shaft leads upwards, but it
+looks far too slippery to climb.  The pipes lead to the south, west and
+north. 
 ~
 46 13 0
 D0
-North. You see an intersection there, leading north and east.
+You see an intersection there, leading north and east.
 ~
 ~
 0 -1 2821
@@ -1091,24 +1076,25 @@ To the south there's ANOTHER junction leading west and east.
 ~
 0 -1 2823
 D3
-To the west you see a load of mud and sediment in the sewer. That
-should be an intersection there but you're not quite sure.
+To the west you see a load of mud and sediment in the sewer.  That
+should be an intersection there, but you can't quite see for sure.
 ~
 ~
 0 -1 2812
 E
 mud~
-It's dark as tar and looks like something out of a toilet, on top
-of THAT the smell is absolutely OVERWHELMING.
+  It's as dark as tar and looks like something out of a toilet.  On top
+of that, the smell is absolutely overwhelming.
 ~
 S
 #2823
-The sewer junction~
+The Sewer Junction~
   You stand in a junction of sewer pipes leading north, east and
 west. 
 ~
-46 9 1
+46 9 0
 D0
+
 ~
 ~
 0 -1 2822
@@ -1125,13 +1111,12 @@ To the west you can just make out an old well.
 S
 #2824
 The Triple Junction~
-  You stand in the middle of a huge junction of concrete sewer
-pipes. The pipes lead into three different directions : east, south
-and west. 
+  You stand in the middle of a huge junction of concrete sewer pipes. 
+The pipes lead into three different directions: east, south and west. 
 ~
-46 9 1
+46 9 0
 D1
-East. You can see a bend in the sewer pipe leading north.
+You can see a bend in the sewer pipe leading north.
 ~
 ~
 0 -1 2828
@@ -1149,13 +1134,13 @@ one you are standing in.
 0 -1 2818
 S
 #2825
-The Quadruple Junction Under the Dump~
-  You are standing in something that reminds you of an entry to an
-ant hive.  There are enormous concrete pipes leading north, south,
-east and west.  There's also a metal ladder built into the concrete
-wall leading up through a layer of garbage. 
+The Quadruple Junction under the Dump~
+  You are standing in something that reminds you of an entry to an ant
+hill.  There are enormous concrete pipes leading north, south, east and
+west.  There's also a metal ladder built into the concrete wall leading
+up through a layer of garbage. 
 ~
-46 13 1
+46 13 0
 D0
 To the north you can see a huge triple junction with sewer pipes
 leading west and east.
@@ -1163,13 +1148,12 @@ leading west and east.
 ~
 0 -1 2824
 D1
-East. You can see a pit in the floor.
+You can see a pit in the floor.
 ~
 ~
 0 -1 2829
 D2
-To the south there's a huge junction with pipes leading east and
-west.
+To the south there's a huge junction with pipes leading east and west.
 ~
 ~
 0 -1 2826
@@ -1180,23 +1164,22 @@ To the west there's an odd looking room with totally smooth walls.
 0 -1 2819
 D4
 Up through the garbage you can just make out what looks like the
-Dump in
-Midgaard.
+dump in Pangaea.
 ~
 ~
 0 -1 3780
 E
 ladder~
-It looks as if it's made of stainless steel, and it would very well function
-as a club of considerable power, but alas ... You can't take at all
-since it's firmly set into the concrete wall.
+  It looks as if it's made of stainless steel, and it would very well
+function as a club of considerable power.  Alas, however - you can't take
+it since it's firmly set into the concrete wall.
 ~
 S
 #2826
-A triple junction~
+A Triple Junction~
   You stand in a junction with pipes leading west, north and east. 
 ~
-46 9 1
+46 9 0
 D0
 To the north there's a ENORMOUS quadruple sewer junction, all lit
 up by an odd light.
@@ -1204,81 +1187,78 @@ up by an odd light.
 ~
 0 -1 2825
 D1
-East. You can just make out a triple junction leading north and
-east.
+You can just make out a triple junction leading north and east.
 ~
 ~
 0 -1 2835
 D3
-West. You can just make out a triple junction leading north and
-west.
+You can just make out a triple junction leading north and west.
 ~
 ~
 0 -1 2817
 S
 #2827
-A bend in the sewer pipe~
-  You can look in two directions where the pipe leads : south and
+A Bend in the Sewer Pipe~
+  You can look in two directions where the pipe leads: south and
 west. 
 ~
-46 9 2
+46 9 0
 D2
 To the south you can see another bend leading west.
 ~
 ~
 0 -1 2828
 D3
-West. You can just make out a triple junction leading north and
-west.
+You can just make out a triple junction leading north and west.
 ~
 ~
 0 -1 2823
 S
 #2828
-The sewer pipe bend~
+The Sewer Pipe Bend~
   You can look in two different directions where the pipe goes west
 and north. 
 ~
-46 9 2
+46 9 0
 D0
-North. You see another bend leading west.
+You see another bend leading west.
 ~
 ~
 0 -1 2827
 D3
-You can see another junction although this one is a triple one with
+You can see another junction, although this one is a triple one with
 pipes going south and west.
 ~
 ~
 0 -1 2824
 S
 #2829
-The pit~
+The Pit~
   You stand in a section of a pipe that leads to a dead end.  In the
 floor there's a pit leading down.  There are bars set in the side of
 the pit wall functioning as a ladder. 
 ~
-46 9 5
+46 9 0
 D3
-West. You can see a dimly lit quadruple junction with an exit up.
+You can see a dimly lit quadruple junction with an exit up.
 ~
 ~
 0 -1 2825
 D5
-Down the pit it's utterly dark you can't see a thing.
+Down the pit it's utterly dark - you can't see a thing.
 ~
 ~
 0 -1 2883
 S
 #2830
-The round room~
+The Round Room~
   As you enter the room it starts rotating - at first slowly, later
-faster and faster - You get totally confused as to where up and down
+faster and faster!  You get totally confused as to where up and down
 is, but you are certain that the doorway is in the opposite direction
-of what it was when you entered.  It now leads east.  There was only
-this one exit. 
+of what it was when you entered.  It now leads east.  There is only one
+exit. 
 ~
-46 9 1
+46 9 0
 D1
 You can just make out a smaller room with a chair.
 ~
@@ -1286,13 +1266,13 @@ You can just make out a smaller room with a chair.
 0 -1 2841
 S
 #2831
-The three way junction~
+The Three Way Junction~
   You are standing in a junction of pipes that lead west, east and
 south. 
 ~
-46 9 1
+46 9 0
 D1
-East. You can make out a dimly lit Guard Room.
+You can make out a dimly lit guard room.
 ~
 ~
 33 -1 2836
@@ -1302,7 +1282,7 @@ To the south you can see what looks like a store room.
 ~
 33 -1 2832
 D3
-West. You see another junction similar to this one leading north
+You see another junction similar to this one leading north
 and south.
 ~
 ~
@@ -1310,10 +1290,10 @@ and south.
 S
 #2832
 The Sewer Store Room~
-  You stand in a small room lit by a single torch set in the wall.
-The only way out of here is to the north. 
+  You stand in a small room lit by a single torch set in the wall.  The
+only way out of here is to the north. 
 ~
-46 8 1
+46 8 0
 D0
 To the north you see a pipe junction.
 ~
@@ -1322,36 +1302,34 @@ To the north you see a pipe junction.
 S
 #2833
 The Shaft~
-  You are standing by the edge of a deep, dark shaft leading down.
-A single ladder is your tool to work your way down if you so wish.
-The sewer pipe leads south from here. 
+  You are standing by the edge of a deep, dark shaft leading down.  A
+single ladder is your tool to work your way down if you so wish.  The
+sewer pipe leads south from here. 
 ~
-46 9 1
+46 9 0
 D2
-To the south you can see the pipe leading further south into
-darkness.
+To the south you can see the pipe leading further south into darkness.
 ~
 ~
 0 -1 2834
 D5
-Down and utter darkness. There's absolutely nothing to be seen in
-that direction.
+Down and utter darkness.  There's absolutely nothing to be seen in that
+direction.
 ~
 ~
 0 -1 2884
 E
 ladder~
-Firmly set into the wall of the shaft it's impossible to even rock,
-is your estimate.
+  Firmly set into the wall of the shaft, it's impossible to even rock.
 ~
 S
 #2834
 The Sewer Entrance~
-  You stand in the middle of a pipe that leads from north to
-south. Above you an air shaft leads up into sunlight.  It seems
-totally impossible to go up that way. 
+  You stand in the middle of a pipe that leads from north to south. 
+Above you an air shaft leads up into sunlight.  It seems totally
+impossible to go up that way. 
 ~
-46 9 1
+46 9 0
 D0
 To the north you can just make out a huge shaft leading down.
 ~
@@ -1364,22 +1342,23 @@ To the south you can see a triple junction leading west and east.
 0 -1 2835
 S
 #2835
-The junction going three ways~
-  You are in a passageway in the pipes of the sewer system leading
-north, east and west. 
+The Junction Going Three Ways~
+  You are in a passageway in the pipes of the sewer system leading north,
+east and west. 
 ~
-46 9 1
+46 9 0
 D0
 You see a sewer pipe leading north.
 ~
 ~
 0 -1 2834
 D1
+
 ~
 ~
 0 -1 2840
 D3
-West. You see another junction very similar to this one that leads
+You see another junction very similar to the one you're in that leads
 north and west.
 ~
 ~
@@ -1387,12 +1366,12 @@ north and west.
 S
 #2836
 The Sewer Room~
-  You are standing in a large room with chairs set in the walls.
-You have the feeling of being watched.  To the south there's an entry
+  You are standing in a large room, with chairs set in the walls.  There
+is a strange sensation of being watched.  To the south there's an entry
 to a larger room.  The room is lit by five torches, also set in the
-walls. To the west there is a doorway leading out to the sewers. 
+walls.  To the west there is a doorway leading out to the sewers. 
 ~
-46 8 1
+46 8 0
 D2
 You can see an even larger room than this one, filled with light.
 ~
@@ -1405,31 +1384,31 @@ To the west you can see the sewers.
 33 -1 2831
 S
 #2837
-The Sewer room~
-  This is a Room with walls that glitters like gold though not quite
-like it.  This is strange as it looks as if the glitter lights the
-whole room.  It looks very bright.  To the south the floor is covered
-with yucky water.  The North leads to sort of a Guard Room. 
+The Sewer Room~
+  This is a room with walls that glitter like gold - though not quite
+like it.  This is strange, as it looks as if the glittering lights the
+whole room.  It is very bright.  To the south the floor is covered with
+yucky water.  The north leads to sort of a guard room. 
 ~
-46 8 1
+46 8 0
 D0
-To the north you can see the guard room.
+To the north you can see the guard room.  What could there be to guard
+inside a sewer?
 ~
 ~
 0 -1 2836
 D2
-To the south there is nothing but water and an exit leads east from
-there.
+To the south there is nothing but water and an exit leading east.
 ~
 ~
 0 -1 2838
 S
 #2838
-The Pool in the sewer~
-  You stand in water to your waste.  To the north is the entrance to
-this room.  A single door leads east. 
+The Pool in the Sewer~
+  You stand in water to your waist.  To the north is a drier part of this
+same room.  A single door leads east. 
 ~
-46 8 1
+46 8 0
 D0
 To the north you see the entrance to this room.
 ~
@@ -1444,138 +1423,144 @@ S
 #2839
 The Sewers~
   You stand in a dead end of the sewer.  The only way out is south.
-You can see a shaft leading up but it looks too difficult to go up
+You can see a shaft leading up but it looks too small and difficult to go
 that way. 
 ~
-46 9 1
+46 9 0
 D2
+
 ~
 ~
 0 -1 2840
 S
 #2840
-The junction~
+The Junction~
   You stand in a junction leading north, west and east. 
 ~
-46 9 1
+46 9 0
 D0
+
 ~
 ~
 0 -1 2839
 D1
-Darkness has closed in on that part of the sewer system, you can't
-see a thing in that direction.
+Darkness has closed in on that part of the sewer system, you can't see a
+thing in that direction.
 ~
 ~
 0 -1 2850
 D3
-West. You see another junction very similar to this one that leads
-north and west.
+You see another junction very similar to the one you're in, leading north
+and west.
 ~
 ~
 0 -1 2835
 S
 #2841
-The small room~
-  The only thing in this room of interest is a chair, and that's
-tight to the rock floor.  A doorway leads south and another leads
+The Small Room~
+  The only thing in this room of interest is a chair, and that's fixed
+tightly to the rock floor.  A doorway leads south and another leads
 east into darkness. 
 ~
-46 9 1
+46 9 0
 D1
-Utter darkness...!
+Utter darkness!
 ~
 ~
 0 -1 2845
 D2
-You can see a room with a lot of light in it. You can't make out
-any details.
+You can see a room with a lot of light in it.  You can't make out any
+details.
 ~
 ~
 33 -1 2842
 S
 #2842
-The Sewer pipe~
-  You are in what reminds you of a foul sewer, as if you liked
-being here!  You can see two exits leading either north or south. 
+The Sewer Pipe~
+  You are in what reminds you of a foul sewer - go figure!  You can see
+two exits leading either north or south. 
 ~
-46 8 1
+46 8 0
 D0
+
 ~
 ~
 33 -1 2841
 D2
-To the south you can see a strange light flowing from there.
+To the south you can see a strange light glowing.
 ~
 ~
 0 -1 2843
 S
 #2843
 The Grand Sewer~
-  You are in a Grand Sewer Pipe.  This stretches toward the south.
-It's large indeed!  A doorway leads to the east from here. 
+  You are in a grand sewer pipe that stretches toward the south.  It's
+large indeed!  A doorway leads to the east from here. 
 ~
-46 8 1
+46 8 0
 D0
 To the north you can see a doorway.
 ~
 ~
 0 -1 2842
 D1
-You can't see anything in that darkness.
+You can't see anything in the darkness to the east.
 ~
 ~
 33 -1 2846
 D2
-In the south end of the pipe the "floor" is completely covered with
-water.
+In the south end of the pipe the floor is completely covered with water.
 ~
 ~
 0 -1 2844
 S
 #2844
-The South end of the Grand Pipe~
-  You stand in water to your knees.  A doorway leads west from
-here. The Pipe stretches north. 
+The South End of the Grand Pipe~
+  You stand in water to your knees.  A doorway leads west from here.  The
+pipe stretches north. 
 ~
-46 8 1
+46 8 0
 D0
 You see a lot of pictures decorating the walls.
 ~
 ~
 0 -1 2843
 D3
+
 ~
 ~
 33 -1 2838
 S
 #2845
-The Edge of The Water Sewer~
-  You stand in a room where half of the floor is covered in water.
-The water leads east and a doorway leads west. 
+The Edge of the Water Sewer~
+  You stand in a room where half of the floor is covered in water.  The
+water leads east and a doorway leads west. 
 ~
 46 9 3
 D1
-You can hardly make out much more than that the next place is in a
-pipe with more water.
+You can hardly make out much more than that the next place is in a pipe
+with more water.
 ~
 ~
 0 -1 2851
 D3
+
 ~
 ~
 0 -1 2841
 E
 water~
-It looks dark and murky, and emanates a foul stench.
+  It looks dark and murky, and emanates a foul stench.
 ~
 S
 #2846
-The Dark hallway~
-  You can't see much of this, even with a light.  The hallway goes
-into a passageway to the south.  A doorway leads west. 
+The Dark Hallway~
+  You can't see much of this room, even with enhanced vision or with a
+light.  The walls are featureless and distort your vision, and everything
+seems dark.  The hallway goes into a passageway to the south.  A doorway
+leads west. 
 ~
-46 9 1
+46 9 0
 D2
 You can see nothing at all, because it's completely dark in that
 direction.
@@ -1583,87 +1568,76 @@ direction.
 ~
 0 -1 2847
 D3
-You see a lot of light, bright as daylight, but nothing of
-interest.
+You see a lot of light, bright as daylight, but nothing of interest.
 ~
 ~
 0 -1 2843
 S
 #2847
-The dark passageway~
-  You can't see anything but the ground where you put your feet.
-The passageway seems to continue south and north. 
+The Dark Passageway~
+  You can't see anything but the ground where you put your feet.  The
+passageway seems to continue south and north. 
 ~
-46 9 1
+46 9 0
 D0
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the north.
 ~
 ~
 0 -1 2846
 D2
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the south.
 ~
 ~
 0 -1 2848
 S
 #2848
-The dark passageway~
-  You can't see anything but the ground where you put your feet.
-The passageway seems to continue south and north. 
+The Dark Passageway~
+  You can't see anything but the ground where you put your feet.  The
+passageway seems to continue south and north. 
 ~
-46 9 1
+46 9 0
 D0
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the north.
 ~
 ~
 0 -1 2847
 D2
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the south.
 ~
 ~
 0 -1 2849
 S
 #2849
-The dark passageway~
-  You can't see anything but the ground where you put your feet.
-The passageway seems to continue south and north. 
+The Dark Passageway~
+  You can't see anything but the ground where you put your feet.  The
+passageway seems to continue south and north. 
 ~
-46 9 1
+46 9 0
 D0
-You can't see anything in that direction and your light isn't
-enough to light
-that far.
+You can't see anything at all to the north.
 ~
 ~
 0 -1 2848
 D2
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the south.
 ~
 ~
 0 -1 2850
 S
 #2850
-The dark passageway~
-  You can't see anything but the ground where you put your feet.
-The passageway seems to continue west and north.  To the east there's
-water covering the floor and that leads through an arched entry to
-a watery sewer. 
+The Dark Passageway~
+  You can't see anything but the ground where you put your feet in the
+areas to the west and north.  To the east there's water covering the
+floor and that leads through an arched entry to a watery sewer. 
 ~
-46 9 1
+46 9 0
 D0
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the north.
 ~
 ~
 0 -1 2849
 D1
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the east.
 ~
 ~
 0 -1 2858
@@ -1679,401 +1653,383 @@ It looks dark and murky, and emanates a foul stench.
 S
 #2851
 The Watery Sewer Bend~
-  You can't see anything but the water you're in up to your hips.
-The sewer seems to bend and lead south and west. 
+  You don't see anything of interest but the water you're in up to your
+hips.  The sewer seems to bend and lead south and west. 
 ~
-46 9 5
+46 9 0
 D2
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the south.
 ~
 ~
 0 -1 2852
 D3
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the west.
 ~
 ~
 0 -1 2845
 E
 water~
-It looks dark and murky, and emanates a foul stench.
+  It looks dark and murky, and emanates a foul stench.
 ~
 S
 #2852
-The Watery sewer~
-  You can't see anything but the water you're in up to your hips.
-The sewer seems to lead south and north. 
+The Watery Sewer~
+  You can't see anything but the water you're in up to your hips.  The
+sewer seems to lead south and north. 
 ~
-46 9 5
+46 9 0
 D0
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the north.
 ~
 ~
 0 -1 2851
 D2
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the south.
 ~
 ~
 0 -1 2853
 E
 water~
-It looks dark and murky, and emanates a foul stench.
+  It looks dark and murky, and emanates a foul stench.
 ~
 S
 #2853
-The Watery sewer~
+The Watery Sewer~
   You can't see anything but the water you're in up to your hips.
 The sewer seems to lead south and north. 
 ~
-46 9 5
+46 9 0
 D0
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the north.
 ~
 ~
 0 -1 2852
 D2
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the south.
 ~
 ~
 0 -1 2854
 E
 water~
-It looks dark and murky, and emanates a foul stench.
+  It looks dark and murky, and emanates a foul stench.
 ~
 S
 #2854
 The Watery Sewer Junction~
-  You can't see anything but the water you're in up to your hips.
-The sewer seems to lead into a junction going south,north and east. 
+  You can't see anything but the water you're in up to your hips.  The
+sewer seems to lead into a junction going south,north and east. 
 ~
-46 9 5
+46 9 0
 D0
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the north.
 ~
 ~
 0 -1 2853
 D1
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the east.
 ~
 ~
 0 -1 2859
 D2
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the south.
 ~
 ~
 0 -1 2855
 E
 water~
-It looks dark and murky, and emanates a foul stench.
+  It looks dark and murky, and emanates a foul stench.
 ~
 S
 #2855
-The Watery sewer~
-  You can't see anything but the water you're in up to your hips.
-The sewer seems to lead south and north. 
+The Watery Sewer~
+  You can't see anything but the water you're in up to your hips.  The
+sewer seems to lead south and north. 
 ~
-46 9 5
+46 9 0
 D0
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the north.
 ~
 ~
 0 -1 2854
 D2
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the south.
 ~
 ~
 0 -1 2856
 E
 water~
-It looks dark and murky, and emanates a foul stench.
+  It looks dark and murky, and emanates a foul stench.
 ~
 S
 #2856
-The Watery sewer junction~
-  You can't see anything but the water you're in up to your hips.
-The sewer seems to lead into a junction that goes north,south and
-east. 
+The Watery Sewer Junction~
+  You can't see anything but the water you're in up to your hips.  The
+sewer seems to lead into a junction that goes north,south and east. 
 ~
-46 9 5
+46 9 0
 D0
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the north.
 ~
 ~
 0 -1 2855
 D1
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the east.
 ~
 ~
 0 -1 2860
 D2
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the south.
 ~
 ~
 0 -1 2857
 E
 water~
-It looks dark and murky, and emanates a foul stench.
+  It looks dark and murky, and emanates a foul stench.
 ~
 S
 #2857
-The Watery sewer~
-  You can't see anything but the water you're in up to your hips.
-The sewer seems to lead south and north. 
+The Watery Sewer~
+  You can't see anything but the water you're in up to your hips.  The
+sewer seems to lead south and north. 
 ~
-46 9 5
+46 9 0
 D0
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the north.
 ~
 ~
 0 -1 2856
 D2
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the south.
 ~
 ~
 0 -1 2858
 E
 water~
-It looks dark and murky, and emanates a foul stench.
+  It looks dark and murky, and emanates a foul stench.
 ~
 S
 #2858
-The Watery sewer bend~
-  You can't see anything but the water you're in up to your hips.
-The sewer seems to bend and lead west and north. 
+The Watery Sewer Bend~
+  You can't see anything but the water you're in up to your hips.  The
+sewer seems to bend and lead west and north. 
 ~
-46 9 5
+46 9 0
 D0
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the north.
 ~
 ~
 0 -1 2857
 D3
-You can't see anything in that direction and your light isn't
-enough to light that far.
+You can't see anything at all to the west.
 ~
 ~
 0 -1 2850
 E
 water~
-It looks dark and murky, and emanates a foul stench.
+  It looks dark and murky, and emanates a foul stench.
 ~
 S
 #2859
-A ledge by the dark pool~
-  You can't see much here but the echo tells you that there's quite a
+A Ledge by the Dark Pool~
+  You can't see much here, but the echo tells you that there's quite a
 drop down.  You can just make out a huge dark pool out there in the
-darkness, mostly because of the trickling of water.  The water from
-the sewer actually washes over this ledge and makes it quite slippery.
+darkness, mostly because of the sound of trickling water.  The water from
+the sewer actually washes over this ledge, making it quite slippery. 
 From here it drops, like a waterfall, into the pool far down. 
 ~
-46 9 5
+46 9 0
 D2
-You can't see a thing. It's too dark.
+You can't see a thing.  It's too dark.
 ~
 ~
 0 -1 2860
 D3
-You can't see a thing. It's too dark.
+You can't see a thing.  It's too dark.
 ~
 ~
 0 -1 2854
 E
 water~
-It looks dark and murky, and emanates a foul stench.
+  It looks dark and murky, and emanates a foul stench.
 ~
 S
 #2860
-A ledge by the dark pool~
-  You can't see much here but the echo tells you that there's
-quite a drop down.  You can just make out a huge dark pool out
-there in the darkness, mostly because of the trickling of water.
-The water from the sewer actually washes over this ledge and makes
-it quite slippery.  From here it drops, like a waterfall, into the
-pool far down.  Under you there is a small fissure in the rock.
-It seems big enough to contain a few people. 
+A Ledge by the Dark Pool~
+  You can't see much here, but the echo tells you that there's quite a
+drop down.  You can just make out a huge dark pool out there in the
+darkness, mostly because of the sound of trickling water.  The water from
+the sewer actually washes over this ledge, making it quite slippery. 
+From here it drops, like a waterfall, into the pool far down.  Under you
+there is a small fissure in the rock.  It seems big enough to contain a
+few people. 
 ~
-46 9 5
+46 9 0
 D0
-You can't see a thing. It's too dark.
+You can't see a thing.  It's too dark.
 ~
 ~
 0 -1 2859
 D3
-You can't see a thing. It's too dark.
+You can't see a thing.  It's too dark.
 ~
 ~
 0 -1 2856
 D5
+
 ~
 ~
 0 -1 2861
 E
 water~
-It looks dark and murky, and emanates a foul stench.
+  It looks dark and murky, and emanates a foul stench.
 ~
 S
 #2861
-The fissure under the ledge~
+The Fissure under the Ledge~
   This is a small fissure in the solid rock.  Under you lies the
 deep dark pool.  The water trickles quietly down from the ledge above
-you. The water smells like the water in a sewer. 
+you.  The water smells like the water in a sewer. 
 ~
-46 13 5
+46 13 0
 D4
+
 ~
 ~
 0 -1 2860
 D5
-The water edge.
+You catch a glimpse of the water's edge.
 ~
 ~
 0 -1 2888
 S
 #2862
-Under the mudhole~
-  You stand in a small room with a great big opening in the
-ceiling. From this opening there's mud dripping down in large lumps.
->YUCK<. You can smell the foul stench of the slimy sediment as you
-try not to get covered by the falling sludge.  To the east there is
-an entryway leading out from here and it seems absolutely impossible
-to force the muddy decent. 
+Under the Mudhole~
+  You stand in a small room with a great big opening in the ceiling. 
+From this opening there's mud dripping down in large lumps - YUCK!  You
+can smell the foul stench of the slimy sediment as you try not to get
+covered by the falling sludge.  To the east there is an entryway leading
+out from here and it seems absolutely impossible to force the muddy
+decent. 
 ~
-46 13 5
+46 13 0
 D1
-East. You see nothing of interest.
+You see nothing of interest.
 ~
 ~
 0 -1 2864
 E
 mud~
-You never saw such disgusting matter before, it nearly makes you
-puke.
+  You never saw such disgusting matter before - the sight and smell are
+nauseating.
 ~
 S
 #2863
 Under the Dark Pit~
-  Nice place you found yourself.  You stand in the middle of a room
-with only two exits, Up and East.  A tall ladder is left here so that
-you can climb up through the Pit without the use of a rope. 
+  Nice place you've found yourself.  You stand in the middle of a room
+with only two exits, up and east.  A tall ladder is left here so that you
+can climb up through the pit without the use of a rope. 
 ~
-46 9 1
+46 9 0
 D1
+
 ~
 ~
 0 -1 2865
 D4
-Up. You can't see a thing up there, it's way too dark.
+You can't see a thing up there, it's way too dark.
 ~
 ~
 0 -1 2803
 D5
+
 ~
 trapdoor~
 33 -1 2931
 E
 ladder~
-This is funny enough a wooden ladder and, after closer inspection, you
-discover it is magically held towards the wall! You can't, even
-with your greatest effort, rock it at ALL!
+  This is a wooden ladder and, after closer inspection, you discover it
+is magically held towards the wall!  You can't, even with your greatest
+effort, rock it at ALL!
 ~
 S
 #2864
-A muddy bend in the sewer system~
-  You are standing in what looks like a bend in the pipe system of
-the sewer.  The 'floor' is covered completely by mud!  This includes
-covering your legs up to you knees as well.  The pipe leads west and
-south. 
+A Muddy Bend in the Sewer System~
+  You are standing in what looks like a bend in the pipe system of the
+sewer.  The floor is covered completely by mud!  This includes covering
+your legs up to you knees as well.  The pipe leads west and south. 
 ~
-46 9 4
+46 9 0
 D2
-To the south there's less mud than here! It actually seems to end there!
-You have a felling it would be nice to have your feet free from mud
-again.
+To the south there's less mud than here! It actually seems to end there! 
+It might be nice to have your feet free from mud again.
 ~
 ~
 0 -1 2865
 D3
 You can see a room in which mud drips from the roof onto the floor in
-great cakes of sludge. There doesn't seem to be any exits from that room
-apart from in you direction.
+great cakes of sludge.  There doesn't seem to be any exits from that room
+apart from where you are now.
 ~
 ~
 0 -1 2862
 E
 mud~
-You never saw such disgusting matter before, it nearly makes you
-puke.
+  You never saw such disgusting matter before - both sight and smell are
+nauseating.
 ~
 S
 #2865
-A junction in the sewer pipes~
-  You stand in the middle of what looks like a triple junction of
-pipes going east, west and north. 
+A Junction in the Sewer Pipes~
+  You stand in the middle of what looks like a triple junction of pipes
+going east, west and north. 
 ~
-46 9 1
+46 9 0
 D0
-You can see a mud area starting in that direction.
+You can see a muddy area starting in that direction.
 ~
 ~
 0 -1 2864
 D1
-East. You can't even make out what it might look like, it's just
-too dark.
+You can't even make out what it might look like, it's just too dark.
 ~
 ~
 0 -1 2873
 D3
-West. There's a room with a ladder leading up.
+There's a room with a ladder leading up.
 ~
 ~
 0 -1 2863
 S
 #2866
-Down the old well~
-  You are dangling on the slippery sides of the old well leading
-down and up.  The only secure point here is the metal bars that are
-cemented into the sides, the ones that you cling frantically to so
-that you don't fall.  Who knows how deep this well is?  The bars lead
-up and nowhere else. 
+Down the Old Well~
+  You are dangling on the slippery sides of the old well leading down and
+up.  The only secure points here are the metal bars that are cemented
+into the sides, the ones that you'll have to cling frantically to  avoid
+falling if you can't fly.  Who knows how deep this well is?  The bars
+lead up and nowhere else. 
 ~
-46 9 5
+46 9 0
 D4
-There's a slight, dim light from above, or maybe it's your
-imagination.Anyway it SEEMS darker down here than up there,
-if that is possible.
+There's a slight, dim light from above, or maybe it's your imagination. 
+Anyway it SEEMS darker down here than up there, if that is possible.
 ~
 ~
 0 -1 2814
 E
 bars~
-These look like they're pretty slippery, and not very safe, but
-perhaps safe enough for you to climb down, WITH both hands on them.
+  These look like they're pretty slippery, and not very safe.  Perhaps
+safe enough for you to climb down, though, if you keep both hands on
+them.
 ~
 S
 #2867
-The northwestern corner of the ledge~
+The Northwestern Corner of the Ledge~
   You stand, swaying out from the ledge, with only a couple of inches
-of safe, solid ledge under your feet.  The ledge continues to the
-east but not back south.  It seems that the ledge is too narrow to
-turn on so you'll have to continue foreword. 
+of safe, solid rock under your feet.  The ledge stretches to the east and
+the south.  It seems that the ledge is very narrow to turn around on so
+you'd be best off to continue foreward. 
 ~
-46 13 5
+46 13 0
 D1
 The ledge continues east.
 ~
@@ -2085,69 +2041,64 @@ The ledge continues south.
 ~
 0 -1 2868
 D5
-The Abyss lies down there. Who knows what might lurk down there?
+An abyss lies down there.  Who knows what might lurk down there?
 ~
 rock step edge~
 33 -1 2921
 E
 rock~
-It looks as if it can be opened in a door-like fashion. Maybe this
+  It looks as if it can be opened in a door-like fashion.  Maybe this
 will lead the way down.
-~~
+~
 E
 step~
-A small rock sticks out right under it, otherwise the way is DOWN,
+  A small rock sticks out right under it.  Otherwise the way is down -
 DOWN, and SPLAT!!!
 ~
 E
 edge odd-looking~
-This is truly a weird piece of craftsmanship in your eyes. The edge
-seems to form a step leading down, but WHAT a STEP DOWN. The Abyss opens
-down there leading to seemingly total destruction.
+  This is truly a weird piece of craftsmanship in your eyes. The edge
+seems to form a step leading down, but WHAT a STEP!  An abyss opens down
+there leading to seemingly total destruction.
 ~
 S
 #2868
-The narrow ledge~
-  You are in the progress of walking all the way around the ledge
-since there's no way of turning around on this all too narrow path.
-There IS another exit from here but that leads right into mid-air
-and with high probability of a free fall session afterwards. 
+The Narrow Ledge~
+  You are in the progress of walking along the ledge.  There IS another
+exit from here but that leads right into mid-air and has a high
+probability of a free fall session afterwards. 
 ~
-46 13 5
+46 13 0
 D0
-North. The ledge leads into a corner and turns eastward.
+The ledge leads into a corner and turns eastward.
 ~
 ~
 0 -1 2867
 D1
-You stare into mid-air, and right under there's absolutely nothing but
-darkness. You shiver by the thought of falling an utterly unknown
-distance.
+You stare into mid-air, and there's absolutely nothing but darkness.
 ~
 ~
 0 -1 2887
 D2
-South. The ledge leads further south into utter darkness.
+The ledge leads further south into utter darkness.
 ~
 ~
 0 -1 2869
 S
 #2869
-The narrow ledge~
-  You are in the progress of walking all the way around the ledge
-since there's no way of turning around on this all too narrow path.
-There IS another exit from here but that leads right into mid-air
-and with high probability of a free fall session afterwards. 
+The Narrow Ledge~
+  You are in the progress of walking along the ledge.  There IS another
+exit from here but that leads right into mid-air and has a high
+probability of a free fall session afterwards. 
 ~
-46 13 5
+46 13 0
 D0
-North. The ledge leads further north.
+The ledge leads further north.
 ~
 ~
 0 -1 2868
 D1
-You stare into mid-air, and right under there's absolutely nothing
-but darkness. You shiver by the thought of falling that distance.
+You stare into mid-air, and there's absolutely nothing but darkness.
 ~
 ~
 0 -1 2887
@@ -2158,21 +2109,19 @@ The ledge continues further south into darkness.
 0 -1 2870
 S
 #2870
-The narrow ledge~
-  You are in the progress of walking all the way around the ledge
-since there's no way of turning around on this all too narrow path.
-There IS another exit from here but that leads right into mid-air
-and with high probability of a free fall session afterwards. 
+The Narrow Ledge~
+  You are in the progress of walking along the ledge.  There IS another
+exit from here but that leads right into mid-air and has a high
+probability of a free fall session afterwards. 
 ~
-46 13 5
+46 13 0
 D0
-North. The ledge leads further north.
+The ledge leads further north.
 ~
 ~
 0 -1 2869
 D1
-You stare into mid-air, and right under there's absolutely nothing
-but darkness. You shiver by the thought of falling that distance.
+You stare into mid-air, and there's absolutely nothing but darkness.
 ~
 ~
 0 -1 2887
@@ -2183,39 +2132,38 @@ The ledge continues south into darkness.
 0 -1 2871
 S
 #2871
-The narrow ledge~
-  You are in the progress of walking all the way around the ledge
-since there's no way of turning around on this all too narrow path.
-There IS another exit from here but that leads right into mid-air
-and with high probability of a free fall session afterwards. 
+The Narrow Ledge~
+  You are in the progress of walking along the ledge.  There IS another
+exit from here but that leads right into mid-air and has a high
+probability of a free fall session afterwards. 
 ~
-46 13 5
+46 13 0
 D0
-North. The ledge leads further north.
+The ledge leads further north.
 ~
 ~
 0 -1 2868
 D1
-You stare into mid-air, and right under there's absolutely nothing
-but darkness. You shiver by the thought of falling that distance.
+You stare into mid-air, and right under there's absolutely nothing but
+darkness.
 ~
 ~
 0 -1 2887
 D2
-South. You can just make out the south-western corner of this ledge.
+You can just make out the southwestern corner of this ledge.
 ~
 ~
 0 -1 2872
 S
 #2872
-The southwestern corner of the ledge~
-  This seems like a ledge that is a little broader than the one just to
-the north of here.  The ledge seems to lead around some sort of Abyss
+The Southwestern Corner of the Ledge~
+  This part of the ledge is a little broader than the section just to the
+north of here.  The ledge seems to lead around some sort of abyss, a pit
 of total darkness.  The ledge seems to have an odd-looking edge here. 
 ~
-46 13 5
+46 13 0
 D0
-North. The ledge leads further north.
+The ledge leads further north.
 ~
 ~
 0 -1 2871
@@ -2230,57 +2178,58 @@ South of here is the exit from the ledge.
 ~
 0 -1 2873
 D5
-The Abyss lies down there. Who knows what might lurk down there?
+The abyss lies downward.  Who knows what might lurk down there?
 ~
 rock step edge~
 33 -1 2921
 E
 rock~
-It looks as if it can be opened in a door-like fashion. Maybe this
-will lead the way down.
-~~
+  It looks as if it can be opened in a door-like fashion.  Maybe this
+will lead the way down. 
+~
 E
 step~
-A small rock sticks out right under it, otherwise the way is DOWN,
+  A small rock sticks out right under it, otherwise the way is down.
 DOWN, and SPLAT!!!
 ~
 E
 edge odd-looking~
-This is truly a weird piece of craftsmanship in your eyes. The edge seems to
-form a step leading down, but WHAT a STEP DOWN. The Abyss opens
-down there leading to seemingly total destruction.
+  This is truly a wierd piece of craftsmanship.  The edge seems to form a
+step leading down, but what a step!  The abyss opens down there leading
+to seemingly total destruction.
 ~
 S
 #2873
-An odd intersection~
+An Odd Intersection~
   You stand in a rather odd intersection of pipes.  The pipes actually
 don't resemble pipes anymore.  They look more like a real stone tunnel,
 or a passageway hewn directly into the rock.  The ways from here lead
 north, east and west. 
 ~
-46 9 1
+46 9 0
 D0
-North. You see a ledge to something that looks like an abyss.
+You see a ledge to something that looks like an abyss.
 ~
 ~
 0 -1 2872
 D1
+
 ~
 ~
 0 -1 2883
 D3
+
 ~
 ~
 0 -1 2865
 S
 #2874
-The narrow ledge going east to west~
-  You are in the progress of walking all the way around the ledge
-since there's no way of turning around on this all too narrow path.
-There IS another exit from here but that leads right into mid-air
-and with high probability of a free fall session afterwards. 
+The Narrow Ledge Going East to West~
+  You are in the progress of walking around the ledge.  There IS another
+exit from here but that leads right into mid-air and has a high
+probability of a free fall session afterwards. 
 ~
-46 13 5
+46 13 0
 D1
 The ledge leads further east.
 ~
@@ -2288,7 +2237,7 @@ The ledge leads further east.
 0 -1 2877
 D2
 You stare into mid-air, and right under there's absolutely nothing but
-darkness. You shiver by the thought of falling that distance.
+darkness.
 ~
 ~
 0 -1 2887
@@ -2300,40 +2249,47 @@ you.
 ~
 46 524 8
 D0
+
 ~
 ~
 0 -1 2880
 D1
+
 ~
 ~
 0 -1 2879
 D2
+
 ~
 ~
 0 -1 2881
 D3
+
 ~
 ~
 0 -1 2878
 D4
+
 ~
 ~
 0 -1 2876
 S
 #2876
-The Broad ledge~
+The Broad Ledge~
   You are standing on a ledge that seems quite a lot larger than the
-rest of the ledges.  This one leads to the west and the east, plus it
-has an exit going to the south.  Though you could jump into mid-air,
-but it probably wouldn't be such a good idea.  The way south is in
-utter darkness. 
+other ledges nearby.  This one leads to the west and the east, plus it
+has an exit going to the south.  Though you also could jump into mid-air,
+it probably wouldn't be such a good idea.  The way south is in utter
+darkness. 
 ~
-46 13 4
+46 13 0
 D0
+
 ~
 ~
 0 -1 2875
 D1
+
 ~
 ~
 0 -1 2882
@@ -2342,18 +2298,20 @@ D2
 ~
 0 -1 2885
 D3
+
 ~
 ~
 0 -1 2872
 S
 #2877
-The northeastern corner of the ledge~
+The Northeastern Corner of the Ledge~
   You stand, swaying out from the ledge, with only a couple of inches
-of safe, solid ledge under your feet.  The ledge continues to the
+of safe, solid rock under your feet.  The ledge continues to the
 west and leads south from here into darkness. 
 ~
-46 13 5
+46 13 0
 D2
+
 ~
 ~
 0 -1 2878
@@ -2363,52 +2321,51 @@ The ledge continues west.
 ~
 0 -1 2874
 D5
+
 ~
 secret trapdoor entrance~
 33 -1 2922
 E
 soil soft earth~
-You can just make out the outline of a trapdoor here in the soil. The earth
-is probably there to conceal a secret entrance. This looks as if it
-leads down into the seemingly solid rock face of the ledge.
+  You can just make out the outline of a trapdoor here in the soil.  The
+earth is probably there to conceal a secret entrance.  This looks as if
+it leads down into the seemingly solid rock face of the ledge.
 ~
 E
 ground ledge rock~
-The ground here seems a little different from all the other ledges along the
-Abyss. There's a kind of soft soil on this ledge, maybe you should look
-carefully at this. It seems to be of some interest.
+  The ground here seems a little different from all the other ledges
+along the abyss.  There's a kind of soft soil on this ledge, maybe you
+should look carefully at this.  It seems to be of some interest.
 ~
 S
 #2878
-The narrow eastern ledge~
-  You are in the progress of walking all the way around the ledge
-since there's no way of turning around on this all too narrow path.
-There IS another exit from here but that leads right into mid-air and
-with high probability of a free fall session afterwards.  And THAT
-is west of here so watch your step. 
+The Narrow Eastern Ledge~
+  You are in the progress of walking around the ledge.  There IS another
+exit from here but that leads right into mid-air and has a high
+probability of a free fall session afterwards.  That is west of here so
+watch your step. 
 ~
-46 13 5
+46 13 0
 D2
 The ledge leads further south.
 ~
 ~
 0 -1 2879
 D3
-You stare into mid-air, and right under there's absolutely nothing
-but darkness. You shiver by the thought of falling that distance.
+You stare into mid-air, and right under there's absolutely nothing but
+darkness.
 ~
 ~
 0 -1 2875
 S
 #2879
-The narrow eastern ledge~
-  You are in the progress of walking all the way around the ledge
-since there's no way of turning around on this all too narrow path.
-There IS another exit from here but that leads right into mid-air and
-with high probability of a free fall session afterwards.  And THAT
-is west of here so watch your step. 
+The Narrow Eastern Ledge~
+  You are in the progress of walking around the ledge.  There IS another
+exit from here but that leads right into mid-air and has a high
+probability of a free fall session afterwards.  That is west of here so
+watch your step. 
 ~
-46 13 5
+46 13 0
 D2
 The ledge leads further south.
 ~
@@ -2416,44 +2373,41 @@ The ledge leads further south.
 0 -1 2880
 D3
 You stare into mid-air, and right under there's absolutely nothing
-but darkness. You shiver by the thought of falling that distance.
+but darkness.
 ~
 ~
 0 -1 2875
 S
 #2880
-The narrow eastern ledge~
-  You are in the progress of walking all the way around the ledge
-since there's no way of turning around on this all too narrow path.
-There IS another exit from here but that leads right into mid-air and
-with high probability of a free fall session afterwards.  And THAT
-is west of here so watch your step. 
+The Narrow Eastern Ledge~
+  You are in the progress of walking around the ledge.  There IS another
+exit from here but that leads right into mid-air and has a high
+probability of a free fall session afterwards.  That is west of here so
+watch your step. 
 ~
-46 13 5
+46 13 0
 D2
 The ledge leads further south.
 ~
 ~
 0 -1 2881
 D3
-You stare into mid-air, and right under there's absolutely nothing
-but darkness. You shiver by the thought of falling that distance.
+You stare into mid-air, and right under there's absolutely nothing but
+darkness.
 ~
 ~
 0 -1 2875
 S
 #2881
-The narrow eastern ledge~
-  You are in the progress of walking all the way around the ledge
-since there's no way of turning around on this all too narrow path.
-There IS another exit from here but that leads right into mid-air and
-with high probability of a free fall session afterwards.  And THAT
-is west of here so watch your step.  You also see a small opening to
-the east. 
+The Narrow Eastern Ledge~
+  You are in the progress of walking around the ledge.  There IS another
+exit from here but that leads right into mid-air and has a high
+probability of a free fall session afterwards.  That is west of here so
+watch your step.  You also see a small opening to the east. 
 ~
-46 13 5
+46 13 0
 D1
-East. You stare into darkness.
+You stare into darkness.
 ~
 ~
 0 -1 2884
@@ -2463,19 +2417,18 @@ The ledge leads further south.
 ~
 0 -1 2882
 D3
-You stare into mid-air, and right under there's absolutely nothing
-but darkness. You shiver by the thought of falling that distance.
+You stare into mid-air, and right under there's absolutely nothing but
+darkness.
 ~
 ~
 0 -1 2875
 S
 #2882
-The southeastern corner of the ledge~
-  This seems like a ledge that is a little broader than the one just
-to the north of here.  The ledge seems to lead around some sort of
-abyss of total darkness. 
+The Southeastern Corner of the Ledge~
+  This seems a little broader than the ledge just to the north of here. 
+The ledge seems to lead around some sort of abyss of total darkness. 
 ~
-46 13 5
+46 13 0
 D0
 North of here you can see a ledge.
 ~
@@ -2487,48 +2440,49 @@ The ledge leads further west.
 ~
 0 -1 2876
 D5
-The Abyss lies down there. Who knows what might lurk down there?
+The abyss lies downwards.  Who knows what might lurk down there?
 ~
 rock step edge~
 33 -1 2921
 E
 rock~
-It looks as if it can be opened in a door-like fashion. Maybe this
+  It looks as if it can be opened in a door-like fashion.  Maybe this
 will lead the way down.
-~~
+~
 E
 step~
-A small rock sticks out right under it, otherwise the way is DOWN,
+  A small rock sticks out right under it, otherwise the way is down. 
 DOWN, and SPLAT!!!
 ~
 E
 edge odd-looking~
-This is truly a weird piece of craftsmanship in your eyes. The edge seems to
-form a step leading down, but WHAT a STEP DOWN. The Abyss opens down there
-leading to seemingly total destruction.
+  This is truly a weird piece of craftsmanship. The edge seems to form a
+step leading down, but what a step!  The abyss opens down there leading
+to seemingly total destruction.
 ~
 S
 #2883
-Under the pit~
+Under the Pit~
   You stand in a completely dark cavern leading west.  The wall looks
 weird here. 
 ~
 46 9 0
 D3
+
 ~
 ~
 0 -1 2873
 E
 wall~
-There is a crack here that looks like it has been made recently.
+  There is a crack here that looks like it has been made recently.
 ~
 S
 #2884
-Under The Shaft~
-  A ladder leads up from here to the Shaft.  A small opening leads
+Under the Shaft~
+  A ladder leads up from here to the shaft.  A small opening leads
 west from here. 
 ~
-46 9 5
+46 9 0
 D3
 You can see a narrow ledge going north and south.
 ~
@@ -2541,11 +2495,11 @@ It's too dark up there.
 0 -1 2833
 S
 #2885
-The sewer line.~
-  You are in a narrow part of the sewer.  Down the sewer continues
-and to the north is the ledge. 
+The Sewer Line~
+  You are in a narrow part of the sewer.  The sewer continues down and to
+the north is the ledge. 
 ~
-46 9 3
+46 9 0
 D0
 You can see the southern part of the ledge.
 ~
@@ -2557,56 +2511,30 @@ You look deeper down into the drain.
 ~
 0 -1 2910
 S
-#2886
-The sewer pipe.~
-  You are in an odd sewer pipe You see some odd scrapes on the pipe
-wall, as from a gigantic rat.  You can see some slimy water gently
-running down into a sewer drain, and north the drain continues. 
-~
-46 13 3
-S
 #2887
 Mid-air~
-  You are hovering in mid-air, wondering why you even wanted to?
-But these are your last thoughts as you feel a great warmth and then
-a SNAP!  ...  something or someone just had you for dinner! 
+  You are hovering in mid-air, wondering why you even wanted to?  But
+these are your last thoughts as you feel a great warmth and then a SNAP! 
+...  something or someone just had you for dinner! 
 ~
 46 8 8
-D0
-~
-~
-0 -1 2870
-D1
-~
-~
-0 -1 2869
-D2
-~
-~
-0 -1 2871
-D3
-~
-~
-0 -1 2868
-D4
-~
-~
-0 -1 2874
 S
 #2888
 The Edge of the Water~
   The pool side is dimly lit up by your light.  You can see absolutely
-nothing else nearby.  The darkness her seems enormously oppressive
-here.  The air is damp and the rock on which you stand is slippery.
-The pool seems too dark to make anything clear.  The pool seems to
-extend to the east.  The rock can be climbed upwards from here. 
+nothing else nearby.  The darkness her seems enormously oppressive here. 
+The air is damp and the rock on which you stand is slippery.  The pool
+seems too dark to see anything clearly, but you can tell it extends off
+to the east.  The rock can be climbed upwards from here. 
 ~
-46 13 5
+46 13 0
 D1
+
 ~
 ~
 0 -1 2889
 D4
+
 ~
 ~
 0 -1 2861
@@ -2614,34 +2542,35 @@ S
 #2889
 The Treasury~
   You are in a small but well equipped treasury.  You can see some
-writing on the wall.  The ceiling has a funny glow, which enables you
-to see.  You can get back into the inner lair through the stone door
-which is east. 
+writing on the wall.  The ceiling has a funny glow, which enables you to
+see.  You can get back into the inner lair through the stone door which
+is east. 
 ~
 46 12 0
 D1
-You look back through the opening into the inner lair.
+You look through the opening into the inner lair.
 ~
 door stone~
 1 2764 2890
 D3
+
 ~
 ~
 0 0 2888
 E
 writing~
-You read the number '666'.
+  You read the number '666'.
 ~
 E
 door stone~
-This is a heavy black stone door it looks very solid.
+  This is a heavy black stone door that looks very solid.
 ~
 S
 #2890
-The inner Lair~
-  You are in a octagonal room with smooth purple stone walls.
-The floor is made from black stone.  In the western wall you see a
-large black stone door. 
+The Inner Lair~
+  You are in a octagonal room with smooth purple stone walls.  The floor
+is made from black stone.  In the western wall you see a large black
+stone door. 
 ~
 46 9 0
 D2
@@ -2657,11 +2586,12 @@ door stone~
 S
 #2891
 The Lair~
-  On the floor you see a lot of human decay, like bones and skulls.
-You also see a lot of slime.  On the wall is a torch sitting in
-its sconce.  To the north are a wooden door. 
+  On the floor you see a lot of decaying human remains - skulls, other
+bones, and unidentifiable pieces of rot and decay.  You also see a lot of
+slime.  On the wall is a torch sitting in its sconce.  To the north is a
+wooden door.
 ~
-46 8 1
+46 8 0
 D0
 You can see the inner lair.
 ~
@@ -2679,25 +2609,25 @@ You see another part of the lair.
 0 -1 2892
 E
 torch sconce~
-The torch is bolted to the sconce and the sconce to the wall.
+  The torch is bolted to the sconce and the sconce to the wall.
 ~
 E
 slime~
-The slime is slimy and uninteresting.
+  The slime is slimy and uninteresting.
 ~
 E
 skull skulls bones decay~
-On all the skulls you notice that there is a three inch hole in the
-forehead. All the bones are broken and old.
+  On all the skulls you notice that there is a three inch hole in the
+forehead.  All the bones are broken - but not all of them are old.
 ~
 S
 #2892
 The Lair~
-  On the floor you see a lot of human decay, like bones and skulls.
-You also see a lot of slime.  On the wall is a torch sitting in its
-sconce. 
+  On the floor you see a lot of decaying human remains - skulls, other
+bones, and unidentifiable pieces of rot and decay.  You also see a lot of
+slime.  On the wall is a torch sitting in its sconce. 
 ~
-46 8 1
+46 8 0
 D0
 You see another part of the lair.
 ~
@@ -2715,26 +2645,25 @@ You see another part of the lair.
 0 -1 2893
 E
 torch sconce~
-The torch is bolted to the sconce and the sconce to the wall.
+  The torch is bolted to the sconce and the sconce to the wall.
 ~
 E
 slime~
-The slime is slimy and uninteresting.
+  The slime is slimy and uninteresting.
 ~
 E
 skull skulls bones decay~
-On all the skulls you notice that there is a three inch hole in the
-
-forehead. All the bones are broken and old.
+  On all the skulls you notice that there is a three inch hole in the
+forehead.  All the bones are broken, but not all of them are old.
 ~
 S
 #2893
 The Lair~
-  On the floor you see a lot of human decay, like bones and skulls.
-You also see a lot of slime.  On the wall is a torch sitting in its
-sconce. 
+  On the floor you see a lot of decaying human remains - skulls, other
+bones, and unidentifiable pieces of rot and decay.  You also see a lot of
+slime.  On the wall is a torch sitting in its sconce.
 ~
-46 8 1
+46 8 0
 D0
 You see another part of the lair.
 ~
@@ -2752,25 +2681,25 @@ door wooden~
 1 -1 2897
 E
 torch sconce~
-The torch is bolted to the sconce and the sconce to the wall.
+  The torch is bolted to the sconce and the sconce to the wall.
 ~
 E
 slime~
-The slime is slimy and uninteresting.
+  The slime is slimy and uninteresting.
 ~
 E
 skull skulls bones decay~
-On all the skulls you notice that there is a three inch hole in the
-forehead. All the bones are broken and old.
+  On all the skulls you notice that there is a three inch hole in the
+forehead.  All the bones are broken, but not all of them are old.
 ~
 S
 #2894
 The Lair~
-  On the floor you see a lot of human decay, like bones and skulls.
-You also see a lot of slime.  On the wall is a torch sitting in its
-sconce. 
+  On the floor you see a lot of decaying human remains - skulls, other
+bones, and unidentifiable pieces of rot and decay.  You also see a lot of
+slime.  On the wall is a torch sitting in its sconce.
 ~
-46 8 1
+46 8 0
 D2
 You see another part of the lair.
 ~
@@ -2783,25 +2712,25 @@ You see another part of the lair.
 0 -1 2891
 E
 torch sconce~
-The torch is bolted to the sconce and the sconce to the wall.
+  The torch is bolted to the sconce and the sconce to the wall.
 ~
 E
 slime~
-The slime is slimy and uninteresting.
+  The slime is slimy and uninteresting.
 ~
 E
 skull skulls bones decay~
-On all the skulls you notice that there is a three inch hole in the
-forehead. All the bones are broken and old.
+  On all the skulls you notice that there is a three inch hole in the
+forehead.  All the bones are broken, but not all of them are old.
 ~
 S
 #2895
-The lair.~
-  On the floor you see a lot of human decay, like bones and skulls.
-You also see a lot of slime.  On the wall is a torch sitting in its
-sconce. 
+The Lair~
+  On the floor you see a lot of decaying human remains - skulls, other
+bones, and unidentifiable pieces of rot and decay.  You also see a lot of
+slime.  On the wall is a torch sitting in its sconce.
 ~
-46 12 1
+46 12 0
 D0
 You see another part of the lair.
 ~
@@ -2819,24 +2748,25 @@ You see another part of the lair.
 0 -1 2892
 E
 torch sconce~
-The torch is bolted to the sconce and the sconce to the wall.
+  The torch is bolted to the sconce and the sconce to the wall.
 ~
 E
 slime~
-The slime is slimy and uninteresting.
+  The slime is slimy and uninteresting.
 ~
 E
-bones decay~
-All the bones are broken and old.
+bones decay skull skulls~
+  On all the skulls you notice that there is a three inch hole in the
+forehead.  All the bones are broken, but not all of them are old.
 ~
 S
 #2896
-The lair.~
-  On the floor you see a lot of human decay, like bones and skulls.
-You also see a lot of slime.  On the wall is a torch sitting in its
-sconce. 
+The Lair~
+  On the floor you see a lot of decaying human remains - skulls, other
+bones, and unidentifiable pieces of rot and decay.  You also see a lot of
+slime.  On the wall is a torch sitting in its sconce.
 ~
-46 8 1
+46 8 0
 D0
 You see another part of the lair.
 ~
@@ -2849,25 +2779,25 @@ You see another part of the lair.
 1 -1 2893
 E
 torch sconce~
-The torch is bolted to the sconce and the sconce to the wall.
+  The torch is bolted to the sconce and the sconce to the wall.
 ~
 E
 slime~
-The slime is slimy and uninteresting.
+  The slime is slimy and uninteresting.
 ~
 E
 skull skulls bones decay~
-On all the skulls you notice that there is a three inch hole in the
-forehead. All the bones are broken and old.
+  On all the skulls you notice that there is a three inch hole in the
+forehead.  All the bones are broken, but not all of them are old.
 ~
 S
 #2897
-The lair entrance.~
-  You are in a dry part of the sewer.  To the north is a wooden door,
-you can see some slime at the lower part of the door.  You also see
-some skulls and some broken bones. 
+The Lair Entrance~
+  You are in a dry part of the sewer.  To the north is a wooden door, you
+can see some slime at the lower part of the door.  You also see some
+skulls and some broken bones. 
 ~
-46 13 2
+46 13 0
 D0
 You can see the lair.
 ~
@@ -2880,14 +2810,14 @@ You see a crawlway.
 0 -1 2898
 E
 slime~
-The slime is slimy and uninteresting.
+  The slime is slimy and uninteresting.
 ~
 S
 #2898
-The crawlway.~
-  You are in a narrow crawlway.  Here is very boring. 
+The Crawlway~
+  You are in a narrow crawlway.  It is very boring. 
 ~
-46 9 3
+46 9 0
 D1
 You see a four-way junction.
 ~
@@ -2900,12 +2830,12 @@ You see the entrance to a lair.
 0 -1 2897
 S
 #2899
-The four-way function.~
+The Four-Way Junction~
   You are in a sewer junction.  To the north is a small hole, to
 the west is a narrow crawlway and to the east and south the sewer
 continues. 
 ~
-46 9 3
+46 9 0
 D0
 You can see a small cave-like room.
 ~
@@ -2928,38 +2858,38 @@ You can see a narrow crawlway.
 0 -1 2898
 S
 #2900
-The small cave.~
+The Small Cave~
   You are in a collapsed sewer drain, which now is more like a small
 cave. 
 ~
-46 9 3
+46 9 0
 D2
-You look back into the four-way junction.
+You look into a four-way junction in the sewers.
 ~
 ~
 0 -1 2899
 S
 #2901
-The sewer drain.~
+The Sewer Drain~
   You are in a dry sewer drain which bends to the north. 
 ~
-46 9 3
+46 9 0
 D0
 You can see the drain continuing north.
 ~
 ~
 0 -1 2902
 D3
-You can see the four-way junction.
+You can see a four-way junction.
 ~
 ~
 0 -1 2899
 S
 #2902
-The sewer drain.~
+The Sewer Drain~
   You are in a dry sewer drain which bends to the east. 
 ~
-46 9 3
+46 9 0
 D1
 You can see the drain continuing east.
 ~
@@ -2972,11 +2902,11 @@ You can see the drain continuing south.
 0 -1 2901
 S
 #2903
-The drain end.~
-  You are at the end of the drain around you the sewer has collapsed,
+The Drain End~
+  You are at the end of the drain.  Around you the sewer has collapsed -
 the only exit is west. 
 ~
-46 9 3
+46 9 0
 D3
 You see the sewer drain.
 ~
@@ -2984,12 +2914,12 @@ You see the sewer drain.
 0 -1 2902
 S
 #2904
-The half-wet drain.~
-  You are in a sewer drain where the floor is covered with water.
-To the north it looks more dry, south however the drain runs down
-into some water. 
+The Half-wet Drain~
+  You are in a sewer drain where the floor is covered with water.  To the
+north it looks more dry, south however the drain runs down into deeper
+water. 
 ~
-46 9 4
+46 9 0
 D0
 To the north lies a dry four-way junction.
 ~
@@ -3002,37 +2932,34 @@ To the south you see a sewer drain filled with water.
 0 -1 2905
 E
 water~
-The water is dirty but it looks like you would be able to swim in
-it.
+  The water is dirty but it looks like you would be able to swim in it.
 ~
 S
 #2905
-Under water in the sewer.~
-  You swim in some dirty water and is holding you breath.  You'll
-better continue before you drown.  It is a good thing that you can
-hold your light above water-level. 
+Underwater in the Sewer~
+  The water here is dirty, which is pretty much what you'd expect from a
+sewer.  Whether you have waterbreath or gills, it's still disgusting to
+think this slime is somehow entering your body. 
 ~
 46 9 6
 D0
-It is hard to see, but it looks like the drain runs slightly
-upwards.
+It is hard to see, but it looks like the drain runs slightly upwards.
 ~
 ~
 0 -1 2904
 D2
-It is hard to see, but it looks like the drain runs a little bit
-upwards.
+It is hard to see, but it looks like the drain runs a little bit upwards.
 ~
 ~
 0 -1 2906
 S
 #2906
-The half-dry drain.~
-  You are in a half-dry sewer drain.  To the north the drain runs
-a little bit downwards into some water to the east you can see a
-small hole.  To the west you see another drain. 
+The Half-dry Drain~
+  You are in a half-dry sewer drain.  To the north the drain runs a
+little bit downwards into some water to the east you can see a small
+hole.  To the west you see another drain. 
 ~
-46 9 4
+46 9 0
 D0
 You see the drain running down into some water.
 ~
@@ -3050,18 +2977,18 @@ You see a drain running to the west.
 0 -1 2908
 E
 hole~
-Through the hole you can just make out a very small room.
+  Through the hole you can just make out a very small room.
 ~
 E
 water~
-The water is dirty but it looks like you would be able to swim in it.
+  The water is dirty but it looks like you would be able to swim in it.
 ~
 S
 #2907
-The very small room.~
+The Very Small Room~
   You are in a very small room, it is pretty uninteresting. 
 ~
-46 9 3
+46 9 0
 D3
 Through the little hole you can see a half-dry drain.
 ~
@@ -3069,11 +2996,11 @@ Through the little hole you can see a half-dry drain.
 0 -1 2906
 S
 #2908
-A dry sewer drain.~
+A Dry Sewer Drain~
   You are in a dry but dirty sewer drain.  The drain continues east
 and south. 
 ~
-46 9 3
+46 9 0
 D1
 You see a half-dry drain.
 ~
@@ -3086,10 +3013,10 @@ You see another boring sewer drain.
 0 -1 2909
 S
 #2909
-A boring drain.~
+A Boring Drain~
   You are in yet another sewer drain. 
 ~
-46 9 3
+46 9 0
 D0
 You see a sewer drain continuing to the north.
 ~
@@ -3102,11 +3029,11 @@ You can see another drain to the east.
 0 -1 2910
 S
 #2910
-The sewer drain.~
-  You are in a sewer drain, there is nothing special in here, except
-for a loud echo. 
+The Sewer Drain~
+  You are in a sewer drain, there is nothing special in here, except for
+a loud echo. 
 ~
-46 9 3
+46 9 0
 D1
 You can see another sewer drain.
 ~
@@ -3124,10 +3051,10 @@ You can see a sewer line.
 0 -1 2885
 S
 #2911
-The sewer drain.~
+The Sewer Drain~
   You are in a drain, with some slimy water on the floor. 
 ~
-46 9 3
+46 9 0
 D1
 You see a sewer bend.
 ~
@@ -3140,15 +3067,15 @@ You see a sewer drain.
 0 -1 2910
 E
 slimy water~
-The water floats to the east from here.
+  The water floats to the east from here.
 ~
 S
 #2912
-The sewer bend.~
-  You find yourself in an ordinary sewer bend, which bend from west
+The Sewer Bend~
+  You find yourself in an ordinary sewer bend, which bends from west
 to north. 
 ~
-46 9 3
+46 9 0
 D0
 You see a sewer drain.
 ~
@@ -3161,12 +3088,12 @@ You see a sewer drain.
 0 -1 2911
 S
 #2913
-The sewer junction~
+The Sewer Junction~
   You stand in a junction of three sewer drains.  You see some odd
-scrapes on the pipe wall, as from a gigantic rat.  North and south
-the sewer continues as usual, but west it looks a little strange. 
+scrapes on the pipe wall, as from a gigantic rat.  North and south the
+sewer continues as usual, but west it looks a little strange. 
 ~
-46 9 3
+46 9 0
 D0
 You see nothing but a sewer drain.
 ~
@@ -3184,12 +3111,12 @@ You see a strange sewer pipe.
 0 -1 2915
 S
 #2914
-The sewer~
-  You are in a sewer, where the slimy water runs down through a
-tiny hole.  You see some odd scrapes on the pipe wall, as from a
-gigantic rat.  There is a sewer drain south. 
+The Sewer~
+  You are in a sewer, where the slimy water runs down through a tiny
+hole.  You see some odd scrapes on the pipe wall, as from a gigantic rat. 
+There is a sewer drain south. 
 ~
-46 9 3
+46 9 0
 D2
 You see a sewer drain.
 ~
@@ -3197,13 +3124,13 @@ You see a sewer drain.
 0 -1 2913
 S
 #2915
-The strange sewer~
-  You are in a very strange sewer indeed, there are some odd scrapes
-on the pipe wall, as from a gigantic rat.  And you can see a lot of
-organic decay like bones from animals AND humans.  West the drain
-runs slightly upwards. 
+The Strange Sewer~
+  You are in a very strange sewer indeed, there are some odd scrapes on
+the pipe wall, as from a gigantic rat.  You can also see a lot of organic
+decay - bones from animals, as well as pieces that look humanoid.  To the
+west the drain runs slightly upwards. 
 ~
-46 9 3
+46 9 0
 D1
 You see a sewer junction.
 ~
@@ -3216,13 +3143,13 @@ You see a slimy sewer drain.
 0 -1 2916
 S
 #2916
-The damp sewer~
-  You are in a sewer drain with a funny damp substance on the floor,
-in the substance you see a lot of decay.  You see some odd scrapes
-on the wall, as from a gigantic rat.  Both to the east and west the
-pipe seems to run down. 
+The Damp Sewer~
+  You are in a sewer drain with a funny damp substance on the floor, in
+which you see a lot of decay.  You see some odd scrapes on the wall, as
+from a gigantic rat.  Both to the east and west the pipe seems to run
+downward. 
 ~
-46 13 3
+46 13 0
 D1
 You see a sewer.
 ~
@@ -3235,14 +3162,14 @@ You see a sewer.
 0 -1 2917
 S
 #2917
-The strange sewer~
-  You are in an ordinary sewer except for a lot of scrapes on the
-sewer wall, and alot of debris on the floor. 
+The Sewer~
+  You are in an ordinary sewer except for a lot of scrapes on the sewer
+wall, and lots of debris on the floor. 
 ~
-46 9 3
+46 9 0
 D1
 You see a sewer.
-~~
+~
 ~
 0 -1 2916
 D3
@@ -3252,15 +3179,15 @@ You see another sewer.
 0 -1 2918
 E
 debris~
-You see a lot of organic decay on the floor.
+  You see a lot of organic decay on the floor.
 ~
 S
 #2918
-The sewer~
-  You are in a sewer with more scrapes on the walls.  And of couse
-a whole lot of decay.  The drain runs east and north. 
+The Sewer~
+  You are in a sewer with more scrapes on the walls, and of couse
+a whole lot of decaying matter.  The drain runs east and north. 
 ~
-46 9 3
+46 9 0
 D0
 You see yet another sewer line.
 ~
@@ -3273,12 +3200,12 @@ You see a sewer pipe.
 0 -1 2917
 S
 #2919
-The sewer drain~
-  You stand in in a sewer drain, you are able to see some kind of
-cave-like room.  You see some odd scrapes on the drain wall, as from
-a gigantic rat.  The sewer leads south. 
+The Sewer Drain~
+  You stand in in a sewer drain, where you are able to see some kind of
+cave-like room.  You see some odd scrapes on the drain wall, as from a
+gigantic rat.  The sewer leads south. 
 ~
-46 9 3
+46 9 0
 D1
 You see a cave-like room.
 ~
@@ -3291,11 +3218,11 @@ You see a sewer.
 0 -1 2918
 S
 #2920
-The rat's lair~
-  You are in a little cave.  You are able to see quite a lot of debris
-on the floor.  There is a sewer drain west of here. 
+The Rat's Lair~
+  You are in a little cave.  You are able to see quite a lot of debris on
+the floor.  There is a sewer drain west of here. 
 ~
-46 9 3
+46 9 0
 D3
 You see the sewer system that way.
 ~
@@ -3304,85 +3231,87 @@ You see the sewer system that way.
 S
 #2921
 The Wall of the Abyss~
-  You hang onto some steps leading down into utter darkness.
-There's an exit leading up as well, though you'll have to open the
-tiny rock again to do so. 
+  You hang onto some steps leading both up and down into utter darkness.
 ~
-46 9 5
+46 9 0
 D4
+
 ~
 rock~
 33 -1 2872
 D5
+
 ~
 ~
 0 -1 2930
 S
 #2922
-The entrance.~
-  You are in a very dark room.  You notice that some faces are staring
-at you from inside the walls.  In the middle of the room there is a
-small altar.  To the north there is a small round door. 
+The Entrance~
+  You are in a very dark room.  You notice that some faces are staring at
+you from inside the walls.  In the middle of the room there is a small
+altar.  To the north there is a small round door. 
 ~
-46 9 1
+46 9 0
 D0
 A beam of red light seeps through a hole in the door.
 ~
 small round door~
 1 -1 2923
 D4
+
 ~
 secret door~
 1 -1 2877
 E
 triangle~
-The triangle are filled with small symbols. A language you have
-never seen before.
+  The triangle is filled with small symbols in a language you have never
+seen before.
 ~
 E
 altar~
-This altar are very special. Faces are smiling from it. There
-is a triangle in top of it.
+  This altar is very special.  Faces are smiling from it.  There is a
+triangle in top of it.
 ~
 S
 #2923
-The corridor.~
+The Corridor~
   The corridor is glowing oppressively in a red hue.  You can hear
-wailing through an open black hole to the east.  To the south there
-is a round door. 
+wailing through an open black hole to the east.  To the south there is a
+round door. 
 ~
-46 8 1
+46 8 0
 D1
-The hole seems more black than the night. It is appears to be
-"eating" the red light around it.
+The hole seems more black than the night.  It is appears to be eating the
+red light around it.
 ~
 ~
 0 -1 2924
 D2
+
 ~
 small round door~
 1 -1 2922
 E
 walls~
-The walls look alive.
+  The walls look alive.
 ~
 E
 red light~
-The red light glows from the walls.
+  The red light glows from the walls.
 ~
 E
 small round door~
-The door is completely round without a keyhole.
+  The door is completely round without a keyhole.
 ~
 S
 #2924
-The Realm of lost souls~
-  You are standing in nothing.  All around you there are
-stars. Sometimes a shadow flies closely by you, wailing very loudly.
-To the north there is a small bright hole.  To the west there is a
-small red hole. 
+The Realm of Lost Souls~
+  You are standing in nothing.  All around you there are stars. 
+Sometimes a shadow flies closely by you, wailing very loudly.  To the
+north there is a small bright hole.  To the west there is a small red
+hole. 
 ~
-46 8 0
+46 1 1
 D0
 You look into a very bright hole.
 ~
@@ -3395,18 +3324,18 @@ You look into a red hole.
 0 -1 2923
 E
 shadow~
-The shadow looks like a man in great pain.
+  The shadow looks like a man in great pain.
 ~
 S
 #2925
-The T-crossing~
-  You are in a small hallway.  There are doors to the east and to
-the west.  To the south there are a black hole.  There is writing in
-the wall.  Wails can be heard from the south. 
+The T-Crossing~
+  You are in a small hallway.  There are doors to the east and to the
+west.  To the south there are a black hole.  There is writing in the
+wall.  Wails can be heard from the south. 
 ~
-46 13 1
+46 13 0
 D1
-To dark to tell.
+Too dark to tell.
 ~
 ~
 0 -1 2928
@@ -3416,124 +3345,97 @@ A black hole in the wall.
 ~
 0 -1 2924
 D3
-You can see a big fire to the west. It looks like a unhealthy
-place to enter!
+You can see a big fire to the west.  It looks like a unhealthy place to
+enter!
 ~
 ~
 0 -1 2926
 E
 writing~
-The writing says 'The one to the east, belongs to the beast.
-To the west you will surely END your quest!'.
+  The writing says 'The one to the east belongs to the beast.  To the
+west you will surely END your quest!'
 ~
 S
 #2926
-The firedeath~
+Fire!!~
   This room is very hot.  There are flames surrounding you.  You can
-see no exits at all!  Skeletons are lying all over the floor. 
+see no exits at all!  Corpses are lying all over the floor. 
 ~
-46 12 1
+46 12 0
 E
 writing wall~
-The writing says 'A pray to the GODS will not be heard, though
-the only exit is death..... Mother, I love you'.
+  The writing says 'A prayer to the gods will not be heard, the only exit
+is death... Mother, I love you.'
 ~
 E
-skeletons~
-The skeletons looks like they had suffered the death of hunger.
-One of them looks like he has written something at the wall.
+corpse corpses~
+  The corpses look like they have suffered death by starvation.  One of
+them appears to have written something on the wall.
 ~
 S
 #2927
-The tortureroom.~
+The Torture Room~
   You are standing in a middle of a square room.  Along the walls
-skeletons are hanging in rusty chains.  In the middle of the room
-there is a big metal box, covered with dust.  To the south you can
-just make out a small exit. 
+skeletons are hanging in rusty chains.  In the middle of the room there
+is a big metal box, covered with dust.  To the south you can just make
+out a small exit. 
 ~
-46 8 1
+46 8 0
 D2
-To dark to tell.
+Too dark to tell.
 ~
 door iron~
 1 -1 2928
 E
 big metal box~
-The metal box is covered with dust. You notice that is once has been
-filled with coal, as you see some of them.
+  The metal box is covered with dust.  It was most likely filled with
+coal at some point, as you can see small pieces and black dust within it.
 ~
 E
 skeletons~
-When you look at the skeletons, you can see that they once had been in great
-pain. They are hanging in their arms, and some of them has been killed
-with a sharp instrument.
+  When you look at the skeletons, you can see that they once had been in
+great pain.  They are hanging in their arms, and some of them have been
+killed with sharp instruments from the markings on the bone.
 ~
 S
 #2928
-The hells yard~
-  You are standing in a lot of mud.  A disgusting smell surrounds
-the place, and makes you fell sick.  Small flames sometimes shoot up
-from the hot mud.  To the west there is a small door.  To the north
-you can see an iron door. 
+Hell's Yard~
+  You are standing in a lot of mud.  A disgusting, nauseating smell
+surrounds the place.  Small flames sometimes shoot up from the hot mud. 
+To the west there is a small door.  To the north you can see an iron
+door. 
 ~
-46 12 5
+46 12 0
 D0
-To dark to tell.
+Too dark to tell.
 ~
 door iron~
 1 -1 2927
 D3
-To dark to tell.
+Too dark to tell.
 ~
 ~
 0 -1 2925
 S
-#2929
-The Entrance to the Realm of silence~
-  This is an utterly silent place.  As you look around you see that
-there hasn't been a living thing in a long time.  The dust lies here
-in a thick layer on the floor and on the furniture.  On the wall hangs
-a bleak and worn tapestry.  A winding stone staircase leads up into
-darkness.  On the wall to the west you can see a huge torch stuck into
-the solid rock.  A large portcullis blocks your way to the north. 
-~
-46 12 2
-E
-stairs staircase~
-This looks as if it has been standing here for at least 12 centuries. It's
-Very worn and cracks in the surface mingle with the cores of
-mineral that penetrates the rock from which these steps are chiselled.
-~
-E
-torch light~
-This VERY old torch looks as if it has burned for ages, yet no
-traces of the searing flame can be seen on it!
-~
-E
-portcullis gate~
-This seems like an exceptionally heavy gate, made of thick iron.
-~
-S
 #2930
-On the walls of the Abyss~
-  You are clutching the steps on the wall so that you don't fall
-to the ground down below.  A large sign says : I haven't gotten any
-further ...  Yet.  But I'm pushing to get finished with this sewer.
-Redferne This stops your journey down, the only exit is up. 
+On the Walls of the Abyss~
+  You are clutching the steps on the wall so that you don't fall.  The
+downward steps end here, leaving only darkness and the ground far below.
 ~
-46 9 5
+46 9 0
 D4
+
 ~
 ~
 0 -1 2921
 S
 #2931
-Cave entrance~
-  You are standing in the cave entrance.  It is very dark down
-here. There is writing at the wall.  There is an exit to the north.
-A stairway leads up. 
+Cave Entrance~
+  You are standing in the cave entrance.  It is very dark down here. 
+There is writing at the wall.  There is an exit to the north.  A stairway
+leads up. 
 ~
-46 9 1
+46 9 0
 D0
 To the north you can see a small tunnel.
 ~
@@ -3546,32 +3448,32 @@ You can see the stairs going up into darkness.
 33 -1 2863
 E
 writing wall~
-The writing says 'BEWARE adventurer!'
+  The writing says 'BEWARE adventurer!'
 ~
 S
 #2932
-Cave tunnel~
-  You are walking in a tunnel.  It is very cold.  You can feel the
-presence of a living thing ...  SOMEWHERE. 
+Cave Tunnel~
+  You are walking in a tunnel.  It is very cold.  Somehow, you can feel
+the presence of something living nearby. 
 ~
-46 9 1
+46 9 0
 D0
 To the north you can see the tunnel continuing.
 ~
 ~
 0 -1 2933
 D2
-To the south tunnel continuing.
+To the south tunnel continues.
 ~
 ~
 0 -1 2931
 S
 #2933
-Cave room~
-  You are standing in a room.  It's much cooler now.  The walls are
+Cave Room~
+  You are standing in a room.  It's very cool here.  The walls are
 glowing. 
 ~
-46 8 1
+46 8 0
 D1
 To the east you see the tunnel going downwards.
 ~
@@ -3583,22 +3485,24 @@ To the south you see a dark cave tunnel.
 ~
 0 -1 2932
 D3
+
 ~
 ~
 0 -1 2952
 S
 #2934
-Cave T-cross~
+Cave T-Cross~
   You are standing in a mud-like substance.  The smell here is awful,
-it is rotten.  To the west you can see some light. 
+like something rotten.  To the west you can see some light. 
 ~
-46 9 2
+46 9 0
 D1
-To the east the tunnel still goes downwards.
+To the east the tunnel goes downwards.
 ~
 ~
 0 -1 2935
 D2
+
 ~
 ~
 0 -1 2939
@@ -3609,45 +3513,44 @@ You can see some light to the west.
 0 -1 2933
 E
 worms~
-The worms are purple. They do not look edible.
+  The worms are purple.  They do not look edible.
 ~
 E
 mud~
-When you examine the mud, you notice small worms crawling
-around.
+  When you examine the mud, you notice small worms crawling around.
 ~
 S
 #2935
-Cave turning-point~
-  The mud is getting deeper.  You are wondering, 'Would it be an
-idea to leave, before I disappear?  '.  To the south you notice a
-flat round stone are blocking the way.  To the west you can see mud. 
+Cave Turning Point~
+  The mud is getting deeper.  It might be a good idea to get out of here
+before you disappear into it completely.  To the south you notice a flat
+round stone are blocking the way.  To the west you can see mud. 
 ~
-46 9 2
+46 9 0
 D2
 You can see an opening behind the stone.
 ~
 flat round stone~
 1 -1 2936
 D3
+
 ~
 ~
 0 -1 2934
 E
 flat round stone~
-The stone looks very uninteresting. BUT as you are
-about to turn away, you see a light stripe coming
-through a small hole. Conclusion: The stone is movable.
+  The stone looks very uninteresting, but before you turn away, you see a
+light stripe coming through a small hole.  The stone may be movable.
 ~
 S
 #2936
-The secret room~
-  There is dust all over the place.  It looks like nobody has been
-here for ages.  In the middle of the room you see a socket with a
-crystal globe.  The globe glows with a pulsing light.  To the north
-you see a stone door.  To the south you see a grey block. 
+The Secret Room~
+  There is dust all over the place.  It looks like nobody has been here
+for ages.  In the middle of the room you see a socket with a crystal
+globe.  The globe glows with a pulsing light.  To the north you see a
+stone door.  To the south you see a grey block. 
 ~
-46 8 1
+46 8 0
 D0
 You see a round stone door.
 ~
@@ -3660,39 +3563,39 @@ grey block~
 1 -1 2937
 E
 crystal globe~
-The crystal globe is glowing with a pulsing light. It
-looks like there is smoke inside it.
+  The crystal globe is glowing with a pulsing light.  It looks like there
+is smoke inside it.
 ~
 E
 socket~
-The socket looks like the work of a dwarf. It is VERY
-beautiful.
+  The socket looks like dwarven-work.  It is very beautiful.
 ~
 S
 #2937
-The mudhole~
-  You are standing in a lot of mud.  The mud goes to your chest.
-You feel the presence of something IN the mud.  The only obvious exit
-is to the west. 
+The Mud Hole~
+  You are standing in a lot of mud.  The mud goes to your chest.  You
+feel the presence of something IN the mud.  The only obvious exit is to
+the west. 
 ~
-46 9 6
+46 9 0
 D0
 You can see nothing at all.
 ~
 grey block~
 1 -1 2936
 D3
+
 ~
 ~
 0 -1 2938
 S
 #2938
 Tunnel~
-  The mud goes to your knees.  Otherwise the tunnel looks very
-normal. 
+  The mud goes to your knees.  Otherwise the tunnel looks very normal. 
 ~
-46 9 5
+46 9 0
 D0
+
 ~
 ~
 0 -1 2939
@@ -3702,19 +3605,20 @@ You can see a mudhole.
 ~
 0 -1 2937
 D2
+
 ~
 ~
 0 -1 2940
 S
 #2939
-The long tunnel~
-  Here There is almost no mud, as you stand at the top of a small
-rock. Just beside you there is a sign which says 'WARNING!  The worms
-are dangerous!  '. 
+The Long Tunnel~
+  Here there is almost no mud, as you stand at the top of a small rock.
+Just beside you there is a sign which says 'WARNING!  The worms are
+dangerous!' 
 ~
-46 9 1
+46 9 0
 D0
-You can see a lot of mud..Yuuck!
+You can see a lot of mud.  Yuck!
 ~
 ~
 0 -1 2934
@@ -3725,12 +3629,11 @@ The tunnel goes a little downwards.
 0 -1 2938
 S
 #2940
-The hot room~
-  You are very surprised, as this room for a change is hot instead
-of cold.  To the north it goes downwards into some mud.  There is
-also an exit to the west. 
+The Hot Room~
+  Surprisingly enough, this room is hot instead of cold.  To the north it
+goes downwards into some mud.  There is also an exit to the west. 
 ~
-46 9 1
+46 9 0
 D0
 You see a lot of mud.
 ~
@@ -3743,11 +3646,11 @@ You see a entrance to a small room.
 0 -1 2941
 S
 #2941
-The small room~
-  As you look around you notice a small statue.  There are exits to
-the west and to the east. 
+The Small Room~
+  As you look around you notice a small statue.  There are exits to the
+west and to the east. 
 ~
-46 9 1
+46 9 0
 D1
 It is pitch dark out there.
 ~
@@ -3760,17 +3663,18 @@ You see a VERY long hallway.
 0 -1 2942
 E
 small statue~
-This is a statue of a imp, pointing to the west. The imp
-looks like a man with horns and a tail.
+  This is a statue of a imp, pointing to the west.  The imp looks like a
+man with horns and a tail.
 ~
 S
 #2942
-The stalagmite cave~
+The Stalagmite Cave~
   You are standing in a stalagmite cave.  Water is dribbling from
 the walls.  It is very cold in here. 
 ~
-46 9 2
+46 9 0
 D0
+
 ~
 ~
 0 -1 2945
@@ -3780,113 +3684,119 @@ You see a long hallway, and some mud.
 ~
 0 -1 2941
 D2
+
 ~
 ~
 0 -1 2943
 E
 stalagmite~
-The stalagmites are very tall, and looks very beautiful.
+  The stalagmites are very tall, and look very beautiful.
 ~
 S
 #2943
-The stalagmite tunnel~
-  You has entered a small tunnel.  Here it is quite dry.  Maybe it
+The Stalagmite Tunnel~
+  You have entered a small tunnel.  Here it is quite dry.  Maybe it
 would be an idea to rest here. 
 ~
-46 9 1
+46 9 0
 D0
 You can see a small cave to the north.
 ~
 ~
 0 -1 2942
 D3
+
 ~
 ~
 0 -1 2944
 S
 #2944
-The spongy room~
-  You definitely DO NOT like this area.  It is very dank, and most
-of the places it is wet. 
+The Spongy Room~
+  This room is disgusting!  It is very dank, and most of the places it is
+wet. 
 ~
-46 12 3
+46 12 0
 D1
+
 ~
 ~
 0 -1 2943
 D3
+
 ~
 ~
 0 -1 2976
 S
 #2945
-The stalagmite T-cross~
-  You are standing in a cross.  To the north you can see some
-light. Otherwise it is dark. 
+The Stalagmite T-Cross~
+  You are standing in a cross.  To the north you can see some light.
+Otherwise it is dark. 
 ~
-46 12 1
+46 12 0
 D0
 You see some light ahead.
 ~
 ~
 0 -1 2948
 D1
+
 ~
 ~
 0 -1 2946
 D2
+
 ~
 ~
 0 -1 2942
 S
 #2946
-The blind end room~
+The Blind End Room~
   This room is obviously a blind end.  To the north you see a primitive
 picture. 
 ~
-46 9 1
+46 9 0
 D0
 You see a primitive picture
 ~
 sun~
 1 -1 2947
 D3
+
 ~
 ~
 0 -1 2945
 E
 primitive picture~
-You see some persons dancing around a huge sun. The
-sun is about 7 feet in diameter, which shows the size
-of the picture.
+  You see some people dancing around a huge sun.  The sun is about seven
+feet in diameter, which shows the size of the picture.
 ~
 S
 #2947
-The treasure room~
-  This room is rich ornamented.  The walls has carves showing persons
-dancing around a sun which is on the floor.  It looks very old, and
-it is very dusty.  To the south you see a secret door. 
+The Treasure Room~
+  This room is richly ornamented.  The walls have carvings showing people
+dancing; they seem to be dancing around a sun carved on the floor.  It
+looks very old, and it is very dusty.  To the south you see a door. 
 ~
-46 9 1
+46 9 0
 D2
-you can see a picture with some persons crawling around a
-huge moon.
+You can see a picture with some people crawling around a huge moon.
 ~
-door picture sun moon~
+door picture moon~
 1 -1 2946
 S
 #2948
-The square lair~
-  You are standing in the south-east part of the lair.  You can see
-a skeleton lying at the wall. 
+The Square Lair~
+  You are standing in the south-east part of the lair.  You can see a
+skeleton lying by the wall. 
 ~
-46 8 1
+46 8 0
 D0
 Another part of the lair
 ~
 ~
 0 -1 2949
 D2
+
 ~
 ~
 0 -1 2945
@@ -3897,107 +3807,105 @@ Another part of the lair
 0 -1 2951
 E
 skeleton~
-It looks like a adventurer who wasn't lucky. You better
-watch out
+  It looks like a adventurer who wasn't lucky.  You better watch out!
 ~
 S
 #2949
-The square lair~
+The Square Lair~
   You are standing in the north-east part of the lair.  You see a
-sign at the wall 
+sign on the wall 
 ~
-46 9 1
+46 9 0
 D1
 You see a wooden door
 ~
 wooden door~
 1 -1 2952
 D2
-another part of the lair.
+Another part of the lair.
 ~
 ~
 0 -1 2948
 D3
-another part of the lair.
+Another part of the lair.
 ~
 ~
 0 -1 2950
 E
 sign wall~
-The sign says 'Gods of War I call you, my sword is by my side,
+           'Gods of War I call you, my sword is by my side,
                I seek a light free from all false pride'
-                       Reyemle Grug.....
+                            Reyemle Grug
 ~
 S
 #2950
-The square lair~
-  You are standing in the north-west part of the lair.  Here's another
-sign.  There is an exit from the lair to the north. 
+The Square Lair~
+  You are standing in the north-west part of the lair, where there's a
+sign on the wall.  There is an exit from the lair to the north. 
 ~
-46 9 1
+46 9 0
 D0
 You see a small tunnel leading north.
 ~
 ~
 0 -1 2953
 D1
-another part of the lair.
+Another part of the lair.
 ~
 ~
 0 -1 2949
 D2
-another part of the lair.
+Another part of the lair.
 ~
 ~
 0 -1 2951
 E
 sign~
-The sign says 'I'm wandering around in an everlasting tale,
+           'I'm wandering around in an everlasting tale,
                seeking the light to regain my pride
-                           Corama...
+                           Corama
 ~
 S
 #2951
-The lair end~
+The Lair End~
   You can see a table in front of you.  It's very dusty.  Around the
 table five skeletons are siting.  Exits are north and east. 
 ~
-46 9 1
+46 9 0
 D0
-the northern part of the lair.
+The northern part of the lair.
 ~
 ~
 0 -1 2950
 D1
-the eastern part of the lair.
+The eastern part of the lair.
 ~
 ~
 0 -1 2948
 E
 dragon statue~
-it looks like a silver dragon. It is nailed onto the table.
-The dragon sits on a red dragon that looks dead. But the
-eyes of the red dragon is glowing pulsating red. You feel
-drained.
+  It looks like a silver dragon.  It is nailed onto the table.  The
+dragon sits on a red dragon that looks dead, but the eyes of the red
+dragon are glowing a pulsating red.  Its very presence seems to drain the
+life out of you.
 ~
 E
 skeleton skeletons~
-You can see that they have been killed in some sort of way. Not
-by sword or club.
+  Obviously they're dead, but by who or what you can't tell.  Not by
+sword or club at least, the bones are undamaged.
 ~
 E
 table~
-On the table there is dust, in the center there is a small statue
-of a
-Dragon sleeping.
+  On the table there is dust, in the center there is a small statue of a
+dragon sleeping.
 ~
 S
 #2952
-East tunnel~
-  You are standing in dark tunnel, the exits are east and west.
-To the west you see a wooden door. 
+East Tunnel~
+  You are standing in dark tunnel, the exits are east and west.  To the
+west you see a wooden door. 
 ~
-46 12 1
+46 12 0
 D1
 You can see a muddy tunnel.
 ~
@@ -4010,10 +3918,10 @@ wooden door~
 1 -1 2949
 S
 #2953
-North tunnel~
+North Tunnel~
   You are standing in a dark tunnel, it leads upwards. 
 ~
-46 9 1
+46 9 0
 D0
 The dark tunnel continues.
 ~
@@ -4031,134 +3939,138 @@ You can see a cave entrance.
 0 -1 2967
 S
 #2954
-The L-shaped room.~
-  You are standing in deep darkness.  To the south there is a small
-exit.  To the east you can see a gaping hole. 
+The L-Shaped Room~
+  You are standing in deep darkness.  To the south there is a small exit. 
+To the east you can see a gaping hole. 
 ~
-46 9 1
+46 9 0
 D1
+
 ~
 ~
 0 -1 2955
 D2
+
 ~
 ~
 0 -1 2953
 S
 #2955
-The Circular hall.~
+The Circular Hall~
   You are standing in round hall.  To the north, east and south you
 can see a stone head hanging on the walls. 
 ~
-46 9 1
+46 9 0
 D1
-you see nothing special.
+You see nothing special.
 ~
 green head dragon sculpture face~
 1 -1 2956
 D3
-you see a room far away.
+You see a room far away.
 ~
 ~
 0 -1 2954
 E
 blue~
-This looks like a good dragon
+  This looks like a good dragon.
 ~
 E
 red~
-This looks like a neutral dragon
+  This looks like a neutral dragon.
 ~
 E
 green~
-This looks like a evil dragon
+  This looks like a evil dragon.
 ~
 E
 head heads~
-When you study the faces of the heads you see that it
-is faces of dragons. The face to the north is red, the
-face to the east is green and the face to the south is
-blue.
+  When you study the faces of the heads you see that they are dragons.
+The face to the north is red, the face to the east is green and the face
+to the south is blue.
 ~
 S
 #2956
-Dusty tunnel~
+Dusty Tunnel~
   You are standing in dust.  This place has not been touched for a
-long time.  Otherwise it is quite boring here, looks like a place to
-rest! To the west you see the outline of a door.  A tunnel leads to
+long time.  Otherwise it is quite boring here, maybe a good place to
+rest!  To the west you see the outline of a door.  A tunnel leads to
 the east. 
 ~
-46 12 1
+46 12 0
 D1
-You see a tunnel which leads downwards. It is quite
-dark.
+You see a tunnel which leads downwards.  It is quite dark.
 ~
 ~
 0 -1 2957
 D3
-You can see the outline of a door. Just like in the
-description!
+You can see the outline of a door.  Just like in the description!
 ~
 door~
 1 -1 2955
 S
 #2957
-The crossing~
-  You are standing in a crossing of hallways.  You can leave this
-place in every direction, except up and down.  In the dust you notice
-strange footprints. 
+The Crossing~
+  You are standing in a crossing of hallways.  You can leave this place
+in every direction, except up and down.  In the dust you notice strange
+footprints. 
 ~
-46 9 3
+46 9 0
 D0
+
 ~
 ~
 0 -1 2962
 D1
+
 ~
 ~
 0 -1 2961
 D2
+
 ~
 ~
 0 -1 2958
 D3
+
 ~
 ~
 0 -1 2956
 E
 footprints foot~
-You have never seen this kind of footprints before!
+  You have never seen this kind of footprints before!
 ~
 S
 #2958
-The L-shaped room~
-  You are standing in a L-shaped room.  You can hear nonces from the
-long tunnel to the east.  You can feel fear!  A sign is hanging on
-the wall. 
+The L-Shaped Room~
+  You are standing in a L-shaped room.  You can hear sounds from the
+long tunnel to the east, and a sense of fear issues from that direction 
+A sign is hanging on the wall. 
 ~
-46 9 2
+46 9 0
 D0
+
 ~
 ~
 0 -1 2957
 D1
-a long dark tunnel.
+A long dark tunnel.
 ~
 ~
 0 -1 2959
 E
 sign~
-The sign says 'DANGER!!'.
+  The sign says 'DANGER!!'
 ~
 S
 #2959
-Dragons lair~
+Dragons Lair~
   You can see burned walls, the floor stones are fiery red.  All kinds
 of bones are scattered all over the floor.  On the walls you can see
-some burned shapes.  You smell burned flesh.  Two creatures are like
-melted into the floor. 
+some burned shapes.  You smell burned flesh.  Two unidentifiable
+creatures are melted into the floor. 
 ~
-46 8 2
+46 8 0
 D0
 You can see a long tunnel.
 ~
@@ -4171,94 +4083,92 @@ You can see nothing but darkness.
 0 -1 2958
 S
 #2960
-The burned room~
-  You are in a room, which once had been quite burned.  There is
-writing on the wall. 
+The Burned Room~
+  You are in a room, which once had been quite burned.  There is writing
+on the wall. 
 ~
-46 9 1
+46 9 0
 D2
 You can see a red glow
 ~
 ~
 0 -1 2959
 D3
+
 ~
 ~
 0 -1 2961
 E
 writing~
-The writing says 'DANGER!!!'
+  The writing says 'DANGER!!!'
 ~
 S
 #2961
-The wind tunnel~
+The Wind Tunnel~
   You are standing in a tunnel.  Above you, you can feel a breeze. 
 ~
-46 9 1
+46 9 0
 D1
-To dark to tell
+Too dark to tell
 ~
 ~
 0 -1 2960
 D3
+
 ~
 ~
 0 -1 2957
 E
 breeze~
-The breeze comes from a hole above you. NO way to get up
-there.
+  The breeze comes from a hole above you.  There's no way to get up
+there, though.
 ~
 S
 #2962
-The glittering room~
-  This room is all bright.  In the walls you can see some
-silver. There are exits to the west, east, and south. 
+The Glittering Room~
+  This room is very bright.  In the walls you can see traces of silver. 
+There are exits to the west, east, and south. 
 ~
-46 8 1
+46 8 0
 D1
+
 ~
 ~
 0 -1 2963
 D2
+
 ~
 ~
 0 -1 2957
 D3
+
 ~
 ~
 0 -1 2964
 E
 glitter walls silver~
-The glittering silver looks like it is INSIDE the walls.
+  The glittering silver looks like it is INSIDE the walls.
 ~
 S
 #2963
-The secret passage room~
-  You have entered a tiny room.  There is an exit down, and an exit
-to the west. 
+The Secret Passage~
+  You have entered a tiny room.  The only exit is to the west. 
 ~
-46 9 1
+46 9 0
 D3
-You can see a light to the west
+You can see a light to the west.
 ~
 ~
 0 -1 2962
-E
-down~
-A sign is blocking the way. It says 'This has not been
-implemented yet....'
-~
 S
 #2964
-End of long tunnel~
+End of a Long Tunnel~
   You are at the end of a long tunnel.  Right in front of you, you can
-see a grey mass.  To the east you can see a tremendous long tunnel,
-but you know that, you have just been there. 
+see a grey mass.  To the east you can see a tremendous long tunnel.
 ~
-46 9 5
+46 9 0
 D1
-Long tunnel. JUST like in the description!
+Long tunnel.  JUST like in the description!
 ~
 ~
 0 -1 2962
@@ -4269,48 +4179,51 @@ A grey mass is blocking the way.
 0 -1 2965
 E
 grey mass~
-The mass is nothing but a mass, but it is quite suspicious!
+  The mass is nothing but a mass, but it is quite suspicious!
 ~
 S
 #2965
-Stair-room~
-  You are standing in a small room.  Drawings of faces in pain are
-on the walls.  You can feel the darkness ruling the place.  there is
-one exit: south. 
+Small Room~
+  You are standing in a small room.  Drawings of faces in pain are on the
+walls.  You can feel the darkness ruling the place.  There is one exit:
+south. 
 ~
-46 9 1
+46 9 0
 D2
-nothing but darkness
+Nothing but darkness.
 ~
 ~
 0 -1 2966
 S
 #2966
-Dark tunnel~
-  You are standing in a dark tunnel.  It continues to the north and
-to the south.  Bones are spread on the floor 
+Dark Tunnel~
+  You are standing in a dark tunnel.  It continues to the north and to
+the south.  Bones are spread on the floor 
 ~
-46 9 1
+46 9 0
 D0
+
 ~
 ~
 0 -1 2965
 D2
+
 ~
 ~
 0 -1 2967
 E
 bones bone~
-it looks like bones of a human.
+  They look like the bones of a human.
 ~
 S
 #2967
-Entrance to lair~
-  The smell here is awful.  To the south you can see some smoke.
-A tunnel leads north, and east. 
+Entrance to the Lair~
+  The smell here is awful.  To the south you can see some smoke.  A
+tunnel leads north, and east. 
 ~
-46 13 2
+46 13 0
 D0
+
 ~
 ~
 0 -1 2966
@@ -4320,112 +4233,121 @@ A small cave is to the east.
 ~
 0 -1 2953
 D2
-the only thing you can see are smoke.
+The only thing you can see is smoke.
 ~
 ~
 0 -1 2968
 S
 #2968
-North-eastern part of Basilisks cave~
+Northeastern Part of the Basilisk Cave~
   It is hard to see here because of the smoke.  To the north you can
 see a small tunnel.  Other exits are to the south and to the west. 
 ~
-46 9 2
+46 9 0
 D0
+
 ~
 ~
 0 -1 2967
 D2
+
 ~
 ~
 0 -1 2969
 D3
+
 ~
 ~
 0 -1 2970
 S
 #2969
-South-eastern part of basilisk cave~
-  There are a very small hole in wall, from where the smoke are
-coming from.  Otherwise it is pitch dark.  Exits are north and west. 
+Southeastern Part of the Basilisk Cave~
+  There is a very small hole in wall, from which the smoke is coming. 
+Otherwise it is pitch dark.  Exits are north and west. 
 ~
-46 9 2
+46 9 0
 D0
-You can see nothing but smoke
+You can see nothing but smoke.
 ~
 ~
 0 -1 2968
 D3
-You can see nothing but smoke
+You can see nothing but smoke.
 ~
 ~
 0 -1 2971
 E
 hole small~
-It's a small hole. About 1 feet in diameter.
+  It's a small hole, about one foot in diameter.
 ~
 S
 #2970
-North-western part of basilisks cave~
+Northwestern Part of the Basilisk Cave~
   You can see some hay spread on the floor.  The smell is awful
-here, and it makes you feel sick.  This place is the place where the
-basilisk sleep.  Watch out..  Maybe it is not far away. 
+here, and it makes you feel sick.  This is the place where the basilisks
+sleep.  Watch out...  one may not be far away. 
 ~
-46 9 2
+46 9 0
 D1
+
 ~
 ~
 0 -1 2968
 D2
+
 ~
 ~
 0 -1 2971
 E
 hay~
-The hay is very dirty. The smell of it makes you feel sick.
+  The hay is very dirty.  The smell of it is nauseating.
 ~
 S
 #2971
-South-western part of basilisks cave~
+Southwestern Part of the Basilisk Cave~
   You can see nothing but smoke. 
 ~
-46 9 5
+46 9 0
 D0
+
 ~
 ~
 0 -1 2970
 D1
+
 ~
 ~
 0 -1 2969
 D2
+
 ~
 ~
 0 -1 2972
 S
 #2972
-The small cave~
+The Small Cave~
   You are standing in small cave.  You can see some light in the
-end. Exits are north and south. 
+end.  Exits are north and south. 
 ~
-46 13 2
+46 13 0
 D0
 You can see only smoke.
 ~
 ~
 0 -1 2971
 D2
-You can see a blue glow. And you feel a fresh breeze.
+You can see a blue glow, and you feel a fresh breeze.
 ~
 ~
 0 -1 2973
 S
 #2973
-The northern end of the pool~
-  You have wet feet, you are standing in water.  The water looks
-calm. You can see that it's a big lake.  Light seeps from the water. 
+The Northern End of the Pool~
+  You have wet feet - probably because you are standing in water.  The
+water looks calm.  You can see that it's a big lake.  Light seeps from
+the water. 
 ~
-46 8 4
+46 8 0
 D0
 You can see a small cave.
 ~
@@ -4443,7 +4365,7 @@ You can see water.
 0 -1 2975
 S
 #2974
-The pool~
+The Pool~
   You are swimming in water.  It is getting deep here.  It is also
 dark in this end. 
 ~
@@ -4460,10 +4382,10 @@ You see calm water.
 0 -1 2973
 S
 #2975
-The south end of the pool~
+The South End of the Pool~
   You standing in water up to you neck.  You can only see water. 
 ~
-46 8 5
+46 8 0
 D0
 You can see calm water.
 ~
@@ -4476,8 +4398,8 @@ To dark to tell, but you can feel something nearby.
 0 -1 2976
 S
 #2976
-The pool~
-  You are swimming in DARKNESS.  You feel something touching your
+The Pool~
+  You are swimming in darkness.  You feel something touching your
 right leg. 
 ~
 46 9 6
@@ -4487,11 +4409,12 @@ To dark to tell.
 ~
 0 -1 2974
 D1
-You can feel a warm  breeze.
+You can feel a warm breeze.
 ~
 ~
 0 -1 2944
 D3
+
 ~
 ~
 0 -1 2975
@@ -4583,7 +4506,6 @@ S
 2883 0 1200 2000 1250 2050
 2884 1 2900 4100 2950 4150
 2885 0 2600 3600 2650 3650
-2886 1 1641 933 1691 983
 2887 0 2200 3600 2250 3650
 2888 -1 1100 2700 1150 2750
 2889 -1 1100 2900 1150 2950
@@ -4626,7 +4548,6 @@ S
 2926 0 1800 3800 1850 3850
 2927 0 1600 4200 1650 4250
 2928 0 1800 4200 1850 4250
-2929 1 1639 1052 1689 1102
 2930 -2 2600 3200 2650 3250
 2931 -1 1300 1100 1350 1150
 2932 -1 1100 1100 1150 1150

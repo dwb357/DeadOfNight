@@ -42,7 +42,7 @@ bugbear~
 a bugbear~
 A bugbear stands here.
 ~
-He is furry, and nasty.  He looks like a mean walking carpet. You
+He is furry, and nasty.  He looks like a mean walking carpet.  You
 probably don't want to piss him off.
 ~
 36 32768 -300 A 0
@@ -148,7 +148,7 @@ F
 #3908
 orc~
 the orc~
-A large orc, really mean.
+A large orc, really mean, glares at everything around him.
 ~
 He looks dreadful.
 ~
@@ -188,7 +188,7 @@ There is a very large hill giant standing here.
 ~
 A 14 foot tall humanoid stands before you.  He has reddish brown skin,
 black hair and red rimmed eyes.  He is wearing the hides of some large
-creature.  He strangely appears a bit more alert than your average hill
+creature.  He, strangely, appears a bit more alert than your average hill
 giant.
 ~
 96 0 -380 A 1
@@ -207,8 +207,8 @@ the hill giant chieftain~
 The chieftain of the hill giants is standing here.
 ~
 The largest and meanest looking hill giant you have ever seen stands
-before you. He has the scars from many bodies across his body.  He is
-wearing some hides of a very large dragon. He returns you look with a
+before you.  He has enough scars for many warriors across his body.  He
+is wearing the hide of a very large dragon.  He returns your look with a
 look of pure and utter hatred.
 ~
 34 0 -500 A 1
@@ -247,8 +247,8 @@ The ambassador of the cloud giants is standing here.
 ~
 A strange looking giant stands before you.  He has a light blue skin,
 silver hair, and is about 18 feet tall.  He is wearing a badge of the
-cloud giant clan from the east.  He looks at you with an interested look
-in his eyes.
+cloud giant clan from the east.  He looks at you with an interested
+expression in his eyes.
 ~
 64 0 0 A 1
 15 6 6 15d8+123 2d8+6
@@ -265,9 +265,10 @@ stone giant visitor~
 the stone giant~
 A large stone giant is standing here.
 ~
-A 20 foot tall gray skinned, silver eyed giant with blue-gray hair stands
-before you.  He has a stony appearance to his skin.  His rock colored
-garments make him tough to pick out from the shadows of the light.
+A 20 foot tall, gray skinned, silver eyed giant with blue-gray hair
+stands before you.  He has a stony appearance to his skin.  His rock
+colored garments make him tough to pick out from the shadows of the
+light.
 ~
 64 0 0 A 1
 15 6 6 15d8+123 2d8+6
@@ -285,8 +286,8 @@ the cave bear~
 A large cave bear is standing here.
 ~
 A incredibly large bear stands on his hind legs before you.  He has got
-to be a full 12 foot tall! The bear has a dark brown fur coloring and its
-growl is very loud and powerful sounding.
+to be a full twelve feet tall!  The bear has a dark brown fur and its
+growl sounds very loud and powerful.
 ~
 34 0 0 A 0
 9 12 12 9d8+29 1d8+5
@@ -342,9 +343,9 @@ F
 #3918
 undead priestess~
 the undead priestess~
-A priestess is standing here, it's flesh falling off its bones.
+A priestess is standing here, her flesh falling off her bones.
 ~
-A humanoid that once appears to have been a cleric is standing here.  Its
+A humanoid that once appears to have been a cleric is standing here.  Her
 flesh is rotted away in many places.  Empty eye sockets turn stare at
 you, a strange internal light glowing inside them.
 ~
@@ -491,7 +492,7 @@ blue dragon old~
 an old blue dragon~
 An incredibly huge blue dragon sits here.
 ~
-You see a very large blue dragon before you. It appears to be quite old.
+You see a very large blue dragon before you.  It appears to be quite old.
 ~
 4194306 0 -1000 A 0
 10 11 11 10d8+41 1d8+6
@@ -527,7 +528,7 @@ F
 #3900
 bag holding~
 a bag of holding~
-a Large bag lies here at your feet.
+A large bag lies here at your feet.
 ~
 ~
 15 66 1 16777216
@@ -547,7 +548,7 @@ A loaf of pipeweed bread arouses your hunger.
 #3902
 boots worn~
 a pair of old boots~
-a pair of old boots is here, they look very comfortable
+A pair of old boots are here, they look very comfortable
 ~
 ~
 9 64 65 0
@@ -567,7 +568,7 @@ A long sword has been left here.
 #3904
 bag~
 a bag~
-A small bag.
+A small bag is lying here.
 ~
 ~
 15 0 16385 0
@@ -614,7 +615,7 @@ A pair of plate leggings is lying here on the ground.
 #3909
 sleeves plate~
 a pair of plate sleeves~
-a pair of plate sleeves is lying here.
+A pair of plate sleeves is lying here.
 ~
 ~
 9 0 257 73
@@ -641,7 +642,7 @@ A pair of padded leather boots lies here.
 #3912
 treasure~
 a huge treasure~
-your eyes fall upon a large mound of coins
+Your eyes fall upon a large mound of coins.
 ~
 ~
 20 0 1 0
@@ -688,7 +689,7 @@ A very large bronze key lies on the ground here.
 #3917
 giant key chain~
 a ring of giant keys~
-A large ring of giant key lies on the ground here.
+A large ring of giant keys lies on the ground here.
 ~
 ~
 18 0 1 0
@@ -871,20 +872,21 @@ S
 Watch Tower~
   From this tower, you can see the surrounding countryside for miles
 around.  A large iron hoop and straight bar hanging from a rafter by
-ropes seems to be some type of alarm system for the rest of the compound. 
+ropes seem to be some type of alarm system for the rest of the compound. 
 ~
 52 12 0
 D5
+
 ~
 ~
 0 0 3902
 S
 #3904
 Main Guest Chamber~
-  There are 6 beds, 4 chairs, 4 stools, 7 chests, and two tables in the
-room.  Various skins and hides cover the floors, several hang on the
-walls, and there are giant garments on several pegs. A torch burns
-smokily at the west end of the room in a wall sconce. 
+  There are six beds, four chairs, four stools, seven chests, and two
+tables in the room.  Various skins and hides cover the floors, several
+hang on the walls, and there are giant garments on several pegs.  A torch
+burns smokily at the west end of the room in a wall sconce. 
 ~
 52 8 0
 D0
@@ -894,9 +896,9 @@ door north n~
 S
 #3905
 Barracks~
-  There are many beds and chests in this room.  There are items of giants
-clothing hanging from pegs in the walls and a couple of torches are
-smoldering in wall cressets. 
+  There are many beds and chests in this room.  There are items of
+giants' clothing hanging from pegs in the walls and a couple of torches
+are smoldering in wall cressets. 
 ~
 52 8 0
 D0
@@ -937,8 +939,9 @@ door east e~
 S
 #3908
 Long Hall~
-  This 80 foot long passageway is dim, shadowy, and very dirty and messy. 
-A few torches burn smokily along either wall.  A door lies to the west. 
+  This eighty foot long passageway is dim, shadowy, and very dirty and
+messy.  A few torches burn smokily along either wall.  A door lies to the
+west. 
 ~
 52 8 0
 D0
@@ -966,7 +969,7 @@ door east e~
 S
 #3910
 Hallway~
-  Torches set in sconces high in the wall line this hallway. The hallway
+  Torches set in sconces high in the wall line this hallway.  The hallway
 continues on to the west and the south.  Through an archway, you see a
 large room to the north. 
 ~
@@ -1081,8 +1084,8 @@ D3
 S
 #3916
 Hallway~
-  A torch set high in the west wall burns smokily giving off a great deal
-of heat and very little light.  A large door lies to the north. The
+  A torch set high in the west wall burns smokily, giving off a great
+deal of heat and very little light.  A large door lies to the north.  The
 hallway continues on to the east and south. 
 ~
 52 8 0
@@ -1101,8 +1104,8 @@ D2
 S
 #3917
 Arsenal Room~
-  There are several racks of weapons in this room.  Unfortunately, it is
-all way too big to be of any use to anyone in the party. 
+  There are several racks of weapons in this room.  Unfortunately, they
+are all way too big to be of any use. 
 ~
 52 8 0
 D2
@@ -1112,9 +1115,9 @@ D2
 S
 #3918
 Common Room~
-  This place has 10 cots, 10 boxes, 4 stools, a table, 2 benches, and
-various other odds and ends.  Several hides lie on the floor, and some
-skins hang from the walls. 
+  This place has ten cots, ten boxes, four stools, a table, two benches,
+and various other odds and ends.  Several hides lie on the floor, and
+some skins hang from the walls. 
 ~
 52 8 0
 D2
@@ -1123,14 +1126,13 @@ door south s~
 5 3917 3912
 E
 box~
-You see a pile of cloaks.
+  You see a pile of cloaks.
 ~
 S
 #3919
 Common Room~
-  This place has 10 cots, 10 boxes, 4 stools, a table, 2 benches, and
-various other odds and ends - all of which have no apparent value to the
-group. 
+  This place has ten cots, ten boxes, four stools, a table, two benches,
+and various other odds and ends - all of which have no apparent value. 
 ~
 52 8 0
 D2
@@ -1140,7 +1142,7 @@ door south s~
 S
 #3920
 Chamber of the Chief's Wife~
-  There is a huge bed, a small table, chair, stool, a coffer, and rugs,
+  There is a huge bed, a small table, chair, stool, a coffer, rugs,
 hides, and the like in this chamber. 
 ~
 52 8 0
@@ -1151,7 +1153,7 @@ door north n~
 S
 #3921
 Hallway~
-  A torch set high in the east wall burns brightly giving off a great
+  A torch set high in the east wall burns brightly, giving off a great
 deal of smoke.  To the west, you see what appears to be some type of
 guard-post.  The hallway continues on to the north and south. 
 ~
@@ -1182,11 +1184,11 @@ D1
 S
 #3923
 Hall of the Chief~
-  Numerous interesting things fill this room.  There are 2 tables, 5
-chairs, 2 stools, and rugs, hides, and skins on the floors and walls.
+  Numerous interesting things fill this room.  There are two tables, five
+chairs, two stools, and rugs, hides, and skins on the floors and walls.
 There are trophies on the walls: heads (dwarven, human, elven, and
-various other monster), skulls skins, and some battered arms and armor. A
-huge fireplace dominates the west wall.  To the south there is a large
+various other monsters), skulls, skins, and some battered arms and armor.
+A huge fireplace dominates the west wall.  To the south there is a large
 door and the room opens into a hallway to the north. 
 ~
 52 8 0
@@ -1202,8 +1204,8 @@ S
 #3924
 Hallway~
   Torches set high in wall sconces line the west wall.  A door with a
-word written on it in some strange language lies to the west. The hallway
-continues on to the north and south. 
+word written on it in some strange language lies to the west.  The
+hallway continues on to the north and south. 
 ~
 52 8 0
 D0
@@ -1215,13 +1217,14 @@ D2
 ~
 0 0 3921
 D3
+
 ~
 door west w~
 5 3917 3925
 S
 #3925
-Maid's Quarters~
-  4 cots lie in this room.  Shelves filled with various cleaning items
+Maids' Quarters~
+  Four cots lie in this room.  Shelves filled with various cleaning items
 line the walls.  A barrel with a few mops and brooms sits in the corner. 
 ~
 52 8 0
@@ -1252,8 +1255,8 @@ D3
 S
 #3927
 Guard Post~
-  A pile of boulders lies in a corner.  Two stools sit next to the door. A
-rack of weapons fills the western wall. 
+  A pile of boulders lies in a corner.  Two stools sit next to the door.
+A rack of weapons fills the western wall. 
 ~
 52 8 0
 D1
@@ -1293,7 +1296,7 @@ D3
 S
 #3930
 Entryway to Hall of the Chief~
-  To the south, you see a large room full of various trophies. The
+  To the south, you see a large room full of various trophies.  The
 hallway continues to the east and west. 
 ~
 52 8 0
@@ -1334,8 +1337,8 @@ D3
 S
 #3932
 End of Hallway~
-  Going west, this dark hallway dead ends into a huge bronze door. To the
-east, you see some light and what appears to be another hallway. 
+  Going west, this dark hallway dead ends into a huge bronze door.  To
+the east, you see some light and what appears to be another hallway. 
 ~
 52 8 0
 D1
@@ -1351,8 +1354,8 @@ S
 Great Hall~
   This place contains trestle tables, benches, and stools.  To the north
 of the fire pit (where the remains of a blue dragon roasts) lies a table
-higher than the others.  This appears to be the chief's table. Barrels
-and kegs of ale, beer, and mead stand here and there. All of the tables
+higher than the others.  This appears to be the chief's table.  Barrels
+and kegs of ale, beer, and mead stand here and there.  All of the tables
 have various sorts of meats, cheese, bread, and drinking containers of
 all sorts scattered on their tops.  There is singing, talking, laughing,
 shouting, arguing, wrestling, joking, and the like going on, so the place
@@ -1374,8 +1377,8 @@ door bronze west w~
 S
 #3934
 Torch Lined Hallway~
-  Torches set in sconces next to 2 doors light this area.  A swinging
-door lies to the west, and a huge bronze door lies to the east. The
+  Torches set in sconces next to two doors light this area.  A swinging
+door lies to the west, and a huge bronze door lies to the east.  The
 hallway continues on to the north and south. 
 ~
 52 8 0
@@ -1398,8 +1401,8 @@ D3
 S
 #3935
 Entry to Kitchen~
-  A large block of ice sits in the corner keeping some vegetables cool. A
-large wooden table sits in the center of the room.  The smell of meat
+  A large block of ice sits in the corner keeping some vegetables cool. 
+A large wooden table sits in the center of the room.  The smell of meat
 cooking comes at you from the west. 
 ~
 52 12 0
@@ -1415,9 +1418,9 @@ S
 #3936
 Kitchen~
   This is a typical giant kitchen with counters along the walls, several
-tables benches, a stool or two, and various items for cooking and baking. 
-A swinging door lies along the east and south walls. The room continues
-on to the north. 
+tables, benches, a stool or two, and various items for cooking and
+baking.  A swinging door lies along the east and south walls.  The room
+continues on to the north. 
 ~
 52 12 0
 D0
@@ -1436,8 +1439,8 @@ S
 #3937
 Chief's Chamber~
   This room has rugs and skins hung from the walls.  There are hides on
-the floor.  There is a bed, 2 chairs, a small table with a tun of cheap
-wine on it. 
+the floor.  There is a bed, two chairs, and a small table with a tun of
+cheap wine on it. 
 ~
 52 8 0
 D2
@@ -1457,8 +1460,8 @@ S
 #3938
 Weapons Closet~
   This room appears to be currently used for storage.  Large barrels line
-the floor.  Sacks of flour a piled in a corner.  There are several closed
-crates piled on top of each other off to one side. 
+the floor.  Sacks of flour are piled in a corner.  There are several
+closed crates piled on top of each other off to one side. 
 ~
 52 8 0
 D3
@@ -1468,8 +1471,8 @@ door west w~
 S
 #3939
 Storage Room~
-  Several crates, sacks, and other various items fill this room. There is
-a door to the east. 
+  Several crates, sacks, and other various items fill this room.  There
+is a door to the east. 
 ~
 52 8 0
 D0
@@ -1484,7 +1487,7 @@ S
 #3940
 End of Hallway~
   The hallway ends here.  A door lies to the west and an opening to the
-north reveals an open area.  The hallway continues on to the south. There
+north reveal open areas.  The hallway continues on to the south.  There
 is a large tapestry on the eastern wall 
 ~
 52 8 0
@@ -1548,8 +1551,8 @@ secret grate west w~
 5 3918 3943
 E
 fireplace~
-  As you examine the fireplace, you suddenly notice a secret grate leading
-to to the west.
+  As you examine the fireplace, you suddenly notice a secret grate
+leading to to the west.
 ~
 S
 #3943
@@ -1568,7 +1571,7 @@ D5
 0 0 4013
 E
 stairwell iron rusted~
-   As you examine the stairwell, you notice a secret grate to the east.
+  As you examine the stairwell, you notice a secret grate to the east.
 ~
 S
 #3944
@@ -1603,13 +1606,13 @@ secret door west w~
 1 3917 3946
 E
 torch~
-As you examine the torch on the western wall, you notice a secret door.
+  As you examine the torch on the western wall, you notice a secret door.
 ~
 S
 #3946
 Stairwell to Lower Level~
   A marble stairwell leads down into the darkness.  A large door lies to
-the west and seems to be from where the smell of meat is coming from. 
+the west and seems to be where the smell of meat is coming from. 
 ~
 52 13 0
 D1
@@ -1652,10 +1655,10 @@ D2
 S
 #3948
 Entryway to a Large Open Area~
-  In front of you lies to a large open area.  Two large buildings lies to
-the north.  A watch-tower lies to the northwest.  The sounds of dogs
-barking alerts you to a kennel of some type to the west. A 30 foot high
-log wall surrounds the entire area. 
+  In front of you lies to a large open area.  Two large buildings lie to
+the north.  A watch-tower lies to the northwest.  The sound of dogs
+barking alerts you to a kennel of some type to the west.  A thirty foot
+high log wall surrounds the entire area. 
 ~
 52 8 0
 D0
@@ -1728,7 +1731,7 @@ S
 #3952
 Storage Room~
   Barrels and sacks fill this room.  A swinging door lies to the
-east. To the south, you hear the clanging of metal. 
+east.  To the south, you hear the clanging of metal. 
 ~
 52 8 0
 D1
@@ -1742,9 +1745,9 @@ D2
 S
 #3953
 Barracks Room~
-  Several beds line the east wall.  All the chairs in the room
-are pulled around a large empty keg.  Several pegs line the walls.
-A strong odor of some type fills your nose. 
+  Several beds line the east wall.  All the chairs in the room are pulled
+around a large empty keg.  Several pegs line the walls.  A strong odor of
+some type fills your nose. 
 ~
 52 8 0
 D3
@@ -1755,7 +1758,7 @@ S
 #3954
 Open Compound~
   A large building lies to the north.  To the east, you see a similar
-building.  Off to the west, a large tower rises up into the air. The
+building.  Off to the west, a large tower rises up into the air.  The
 tower is very tall and has a good view of the surrounding area. 
 ~
 52 0 4
@@ -1807,7 +1810,7 @@ door west w~
 5 3917 3957
 S
 #3957
-Servant's Quarters~
+Servants' Quarters~
   This large common room has various sizes of cots, tables, stools, and
 the like.  It is cluttered with old clothing and junk.  To the east, you
 hear a rumbling sound from behind a locked door. 
@@ -1848,7 +1851,7 @@ door south s~
 S
 #3960
 Watch Tower~
-  From this tower, you have a clear view in all 4 directions.  A large
+  From this tower, you have a clear view in all four directions.  A large
 hoop with an iron bar hangs from a rafter from the ceiling. 
 ~
 52 12 0
@@ -1858,19 +1861,19 @@ D5
 0 0 3955
 E
 north n~
-To the north, you see several impassable mountains.
+  To the north, you see several impassable mountains.
 ~
 E
 south s~
-To the south, you see the rest of the compound and several hilly areas.
+  To the south, you see the rest of the compound and several hilly areas.
 ~
 E
 west~
-There are several very high and impassable mountains to the west.
+  There are several very high and impassable mountains to the west.
 ~
 E
 east~
-A thick forest lies to the east.
+  A thick forest lies to the east.
 ~
 S
 #3961
@@ -1915,10 +1918,10 @@ S
 Natural Cavern~
   This area of the dungeon appears to be somewhat natural.  There are no
 signs of stonework on any of the cavern walls.  A dim light, coming from
-some strange type of mold, lights this area with a dim green light. Small
-creatures scurry away from your approaching lights, seeking safety in the
-shadows of the many boulders and stalagmites that fill this cavern.  A
-small opening lies to the east. 
+some strange type of mold, lights this area with a dim green light. 
+Small creatures scurry away from your approaching lights, seeking safety
+in the shadows of the many boulders and stalagmites that fill this
+cavern.  A small opening lies to the east. 
 ~
 52 13 0
 D0
@@ -1946,7 +1949,7 @@ S
 #3965
 Tunnel~
   The tunnel floor start getting damper and damper.  About halfway
-through the tunnel, you are up to your ankles in water and mud. A few
+through the tunnel, you are up to your ankles in water and mud.  A few
 minutes later, you are up to your knees.  Eventually, the water starts
 getting lower and lower.  The tunnel continues on to the north and west. 
 ~
@@ -1962,11 +1965,11 @@ D3
 S
 #3966
 Large Tunnel~
-  The ceiling of this tunnel is a good 80 feet over your head. Your
-lights dance off the walls creating a strange myriad of giant shadows
+  The ceiling of this tunnel is a good eighty feet over your head. 
+Lights dance off the walls creating a strange myriad of giant shadows
 dancing around you.  The tunnel goes on to the east and south, and a
-small fork goes to the west.  A small crack to the north could allow
-access to the north. 
+small fork goes to the west.  A small crack might allow access to the
+north. 
 ~
 52 9 0
 D0
@@ -1988,8 +1991,8 @@ D3
 S
 #3967
 Branch from Tunnel~
-  The tunnel get gradually smaller and smaller.  Just as soon as you
-thought that you would have to turn back, the tunnel opens up. 
+  The tunnel gets gradually smaller and smaller.  Just as soon as you
+think that you would have to turn back, the tunnel opens up. 
 ~
 52 9 0
 D1
@@ -2004,10 +2007,10 @@ S
 #3968
 Unfinished Hallway~
   Construction on this hallway appears to have been prematurely halted.
-To the west, you see a large black door made of some strange material. It
-appears to have been exposed during building of this hallway.  Large
+To the west, you see a large black door made of some strange material. 
+It appears to have been exposed during building of this hallway.  Large
 humanoid skeletons lie strewn before the door, broken by some immense
-force into strange positions at there death. You sense a great evil from
+force into strange positions at their death.  You sense a great evil from
 behind this door.  The hallway continues on to the north and a small
 natural tunnel leads off to the south. 
 ~
@@ -2064,10 +2067,11 @@ S
 #3971
 Armory and Smithy~
   Here are stacks of giant arms and armor, being repaired or fabricated.
-There are many huge spears, some giant sized battle axes, many 3 handed
-swords, and other weapons usable only by giants. There are various pieces
-of armor lying here and there.  Two huge forges and bellows sit in the
-middle of this room.  The heat from this room is stifling. 
+There are many huge spears, some giant sized battle axes, many three
+handed swords, and other weapons usable only by giants.  There are
+various pieces of armor lying here and there.  Two huge forges and
+bellows sit in the middle of this room.  The heat from this room is
+stifling. 
 ~
 52 8 0
 D0
@@ -2077,13 +2081,13 @@ D0
 S
 #3972
 Underground Cavern~
-  Looking about this cavern, you are struck by its natural beauty. The
-roof is a full 200 feet over your head.  A small pond lies to the east. 
-The entire area is lit with a strange yellow glow coming from the quartz
-walls.  You lights dance of the walls, causing a tinkling that looks like
-a million diamonds glittering before you. A large opening lies to the
-north.  To the south, you see a tunnel leading off into the darkness.  A
-small crack to the west affords you a possible entrance into a cave. 
+  Looking about this cavern, you are struck by its natural beauty.  The
+roof is a full two hundred feet over your head.  A small pond lies to the
+east.  The entire area is lit with a strange yellow glow coming from the
+quartz walls.  Lights dance off the walls, causing a twinkling that looks
+like a million diamonds glittering before you.  A large opening lies to
+the north.  To the south, you see a tunnel leading off into the darkness. 
+A small crack to the west affords you a possible entrance into a cave. 
 ~
 52 8 0
 D0
@@ -2106,7 +2110,7 @@ S
 #3973
 Troglodyte Cave~
   After a tight squeeze, you enter into a large cave.  You hear a
-dripping of water from somewhere.  The stench in this cave in intensely
+dripping of water from somewhere.  The stench in this cave is intensely
 strong and foul.  Using every bit of self control, you manage to keep
 your lunch down.  You see a small opening to the north that might lead
 out.  To the east, a faint yellow glow can be seen behind a small crack. 
@@ -2128,7 +2132,7 @@ D2
 S
 #3974
 Slave Quarters~
-  Several cots sit of to one side of the room.  A small table sits along
+  Several cots sit off to one side of the room.  A small table sits along
 the south wall.  Moldy bread, cracked mugs, and a leaky barrel of water
 are the only other features of this room. 
 ~
@@ -2156,9 +2160,9 @@ S
 #3976
 Slave Quarters~
   Pallets of straw are scattered to and from in this room.  A broken
-barrel sits of to one side.  Several rusty chains are attached to the
-western wall.  A putrid smell fills this room.  It is the smell of the
-recently dead. 
+barrel sits off to one side.  Several rusty chains are attached to the
+western wall.  A putrid smell fills this room - the smell of the recently
+dead. 
 ~
 52 8 0
 D0
@@ -2169,8 +2173,8 @@ S
 #3977
 Slave Quarters~
   Pallets of straw are piled haphazardly along the east wall.  An old
-oaken barrel half filled with a murky liquid sits in one corner. Rats
-scurry from you approach.  A dank, wet smell overcomes you. 
+oaken barrel half filled with a murky liquid sits in one corner.  Rats
+scurry from your approach.  A dank, wet smell overcomes you. 
 ~
 52 9 0
 D0
@@ -2239,7 +2243,7 @@ S
 Blocked End of the Hallway~
   The hallway ends here.  To the east, a large rock has been pushed into
 the hallway, effectively sealing it.  You think it might be moved if you
-work at it a bit.  The hallway continues on to the west and a metal bound
+work at it a bit.  The hallway continues on to the west and a metal-bound
 door lies to the south. 
 ~
 52 8 0
@@ -2258,7 +2262,7 @@ D3
 S
 #3982
 Stone Hallway~
-  To the north here, you see a small alcove with a large door in it. The
+  To the north here, you see a small alcove with a large door in it.  The
 hallway leads on for a while to the west, while it ends after a while to
 the east. 
 ~
@@ -2278,8 +2282,8 @@ D3
 S
 #3983
 Stone Hallway~
-  You stand at the intersection of two hallways.  The hallway leads off
-to the north, west, and east.  To the south, you see a large metal bound
+  You stand at the intersection of two hallways.  The hallways lead off
+to the north, west, and east.  To the south, you see a large metal-bound
 door. 
 ~
 52 9 0
@@ -2302,8 +2306,8 @@ D3
 S
 #3984
 Stone Hallway~
-  You stand in a long dark hallway.  The Hallway continues on to the east
-and west.  To the south, you see a large metal bound door. 
+  You stand in a long dark hallway.  The hallway continues on to the east
+and west.  To the south, you see a large metal-bound door. 
 ~
 52 9 0
 D1
@@ -2322,8 +2326,8 @@ S
 #3985
 End of Stone Hallway~
   You are at the end of the hallway.  To the north, you see a small
-guardpost.  A strange red light flickers in your eyes from the west. To
-the south, you feel a strong wave of heat, it's cause, unknown. The
+guardpost.  A strange red light flickers in your eyes from the west.  To
+the south you feel a strong wave of heat, it's cause, unknown.  The
 hallway continues on to the east. 
 ~
 52 8 0
@@ -2346,12 +2350,12 @@ D3
 S
 #3986
 Torture Chamber~
-  This area contains various implements for torturing prisoners large and
-small.  There are iron maidens, a huge rack, thumbscrews, chains, whips,
-branding irons and many other items of pain infliction. Several of the
-instruments still have their last occupants in them, all in various
-states of decomposition.  A large fire burns perpetually in the middle of
-the room.  The fire gives the room a hellish look to it. 
+  This area contains various implements for torturing prisoners, large
+and small.  There are iron maidens, a huge rack, thumbscrews, chains,
+whips, branding irons and many other items of pain infliction.  Several
+of the instruments still have their last occupants in them, all in
+various states of decomposition.  A large fire burns perpetually in the
+middle of the room.  The fire gives the room a hellish look to it. 
 ~
 52 8 0
 D1
@@ -2369,10 +2373,10 @@ revealing a large tunnel!
 S
 #3988
 Large Natural Tunnel~
-  The tunnel opens up into a very large tunnel.  The walls are a good 200
-feet apart and the ceiling is at least 70 feet over your head. The tunnel
-continues on to the west and to the south.  It is remarkably free of
-debris except for a large pile of rubble to the east. 
+  The tunnel opens up into a very large tunnel.  The walls are a good two
+hundred feet apart and the ceiling is at least seventy feet over your
+head.  The tunnel continues on to the west and to the south.  It is
+remarkably free of debris except for a large pile of rubble to the east. 
 ~
 52 13 0
 D1
@@ -2391,8 +2395,8 @@ S
 #3989
 Dragon's Lair~
   This natural cavern opens up into a huge room.  You notice a distinct
-lack of clutter in this room: few stalactites, stalagmites, rubble. The
-air in this cavern is also a little bit chillier than the rest of the
+lack of clutter in this room: few stalactites, stalagmites or rubble. 
+The air in this cavern is also a little bit chillier than the rest of the
 caves.  To the east, the cavern leads to a large tunnel. 
 ~
 52 8 0
@@ -2428,10 +2432,6 @@ D3
 ~
 0 0 3992
 E
-map~
-test...
-~
-E
 map board~
                                                  CAMP ----|
                                                           |
@@ -2449,13 +2449,12 @@ map board~
  M                         M
  MMMMMMMMMMMMMMMMMMMMMMMMMMM
 
-
 ~
 S
 #3992
 Bugbear Common Room~
   A large fireplace lines the west wall.  Several furs and hides lie on
-  the floor.  The remains of what looks like a keg of some liquid sits in
+ the floor.  The remains of what looks like a keg of some liquid sits in
 the center of the room.  Several benches are pushed up against the east
 wall. 
 ~
@@ -2476,7 +2475,7 @@ S
 #3993
 Slave Cell~
   This chamber has blood stained stone floors.  Several chains are
-mounted into the walls.  A skeleton lies crumpled into one corner. There
+mounted into the walls.  A skeleton lies crumpled into one corner.  There
 is a mildewed smell in this room. 
 ~
 52 8 0
@@ -2487,8 +2486,9 @@ gate door west w~
 S
 #3994
 Guard Post~
-  Three huge door are here: one to the north, east, and west. The stench
-in this area is intense and seems to be coming from behind the doors. 
+  Three huge doors are here: one to the north, east, and west.  The
+stench in this area is intense and seems to be coming from behind the
+doors. 
 ~
 52 13 0
 D0
@@ -2509,10 +2509,11 @@ gate door west w~
 5 3917 4002
 S
 #3995
-Branch Off of Tunnel~
-  The tunnel narrows down to the point you have to walk single file.
-After a while of squeezing through the narrow confines, the tunnel starts
-getting wider.  The tunnel goes on to the north and to the west. 
+Branch off of a Tunnel~
+  The tunnel narrows down to the point where more than one person would
+have to walk single file.  After a while of squeezing through the narrow
+confines, the tunnel starts getting wider.  The tunnel goes on to the
+north and to the west. 
 ~
 52 9 0
 D0
@@ -2526,9 +2527,9 @@ D3
 S
 #3996
 Large Tunnel~
-  You are in an extremely large tunnel.  Your light reveals small rat and
-bat which flee from you.  To the north, the tunnel continues on for a
-long time.  A small branch leads off to the east. 
+  You are in an extremely large tunnel.  Your movement frightens small
+rats and bats which flee from you.  To the north, the tunnel continues on
+for a long time.  A small branch leads off to the east. 
 ~
 52 13 0
 D0
@@ -2548,7 +2549,7 @@ S
 Row of Cells~
   You walk down a narrow hallway.  A large cage which serves as a cell of
 some type lies to the north.  The stench from the cage is unbearable. 
-Blood stains are located at the bottom of the cage. Another cage lies to
+Blood stains are located at the bottom of the cage.  Another cage lies to
 the east.  The main room lies to the west. 
 ~
 52 8 0
@@ -2600,8 +2601,8 @@ S
 #4000
 Slave Cell~
   All along the walls of this room are manacles of all shapes and sizes.
-The rusted chains are pegged into the wall.  The floor are bloodstained
-from the previous occupants of this cell.  Rats scurry from you at your
+The rusted chains are pegged into the wall.  The floor is bloodstained
+from the previous occupants of this cell.  Rats scurry from your
 approach.  The smell of death is very strong in here. 
 ~
 52 8 0
@@ -2612,14 +2613,13 @@ gate door south s~
 S
 #4001
 Prison~
-  The man, driven insane from torture starts yelling at you!
- "You'll never get me to talk!  I'll kill my self first!!  Johan?
- Is that you? No!!  It's a trick!!!!  I'll never talk.....  NEVER!!!
- " With this he grabs at the bars on the cage.  One of the metal
- bands breaks and he uses this new 'weapon' to take his own life.
- Meanwhile, the 3 manticores have been making a great deal of noise
- in their attempt to get at you....  Suddenly, the chain pressed pass
- it's limits, snap!!  The manticores rush forward to attack you! 
+  The man, driven insane from torture starts yelling at you!  "You'll
+never get me to talk!  I'll kill my self first!!  Johan?  Is that you?
+No!!  It's a trick!!!!  I'll never talk.....  NEVER!!!" 
+With this he grabs at the bars on the cage.  One of the metal bands
+breaks and he uses this new 'weapon' to take his own life.  Meanwhile,
+the manticores have been making a great deal of noise in their attempt to
+get at you....  Suddenly, the chain, pressed pass its limits, snaps!! 
 ~
 52 13 -1 40 4035 1 0
 S
@@ -2637,7 +2637,7 @@ S
 #4003
 Cave of the Carrion Crawlers~
   You have entered into a cave full of the remains of many creatures.
-Bones are scattered everywhere and the stench is almost unbearable. You
+Bones are scattered everywhere and the stench is almost unbearable.  You
 see an exit to the west and to the south. 
 ~
 52 9 0
@@ -2652,10 +2652,10 @@ D3
 S
 #4004
 Large Cavern~
-  You are in a large cavern.  Your light shine on a great multicolored
-pillar in the middle of the cavern.  The pillar glows with a strange
-white light and you sense a great power emanating from it.  Between two
-large boulders, you see a small cave to the east.  The Cavern leads into a
+  You are in a large cavern.  Your can see a great multicolored pillar in
+the middle of the cavern.  The pillar glows with a strange white light
+and you sense a great power emanating from it.  Between two large
+boulders, you see a small cave to the east.  The cavern leads into a
 tunnel to the north and to the south. 
 ~
 52 9 0
@@ -2673,20 +2673,19 @@ D2
 0 0 3996
 E
 pillar monolith stone~
-Written on the Pillar is the following:
+  Written on the pillar is the following:
 
 "Death Comes on Blue Wings...
 Beware of the evil and the might of winged ones..
 for theirs is true power...
-"Death to all those who dares
-defile the Cavern of the Dragon...
-
+Death to all those who dare
+defile the Cavern of the Dragon..."
 ~
 S
 #4005
 Wine Cellar~
-  Several large barrels are stored here.  In one corner, you see about 30
-kegs stacked on there sides.  The temperature in this chamber is
+  Several large barrels are stored here.  In one corner, you see about
+thirty kegs stacked on their sides.  The temperature in this chamber is
 extremely cool. 
 ~
 52 9 0
@@ -2700,7 +2699,7 @@ Natural Hallway~
   As you are walking down this hallway, you notice that it starts taking
 on a more natural appearance: the walls appears less smooth, the ceiling
 is uneven, the floor isn't as smooth.  Small piles of rubble are pushed
-to the sides revealing a path that leads to the north. The hallway also
+to the sides revealing a path that leads to the north.  The hallway also
 leads back to the west. 
 ~
 52 9 0
@@ -2715,9 +2714,9 @@ D3
 S
 #4007
 Rubble Filled Hallway~
-  The hallway here is starting to get cluttered with rubble. You also
-notice that the floors and walls are not as finished as the other
-hallway.  To the south, you see an alcove leading into a small room. The
+  The hallway here is starting to get cluttered with rubble.  You also
+notice that the floors and walls are not as finished as other hallways
+nearby.  To the south, you see an alcove leading into a small room.  The
 hallway leads on to the east and west. 
 ~
 52 0 0
@@ -2737,9 +2736,9 @@ S
 #4008
 Dark Hallway~
   The hallway here is dark.  Your footfalls echo off into the distance.
-To the south, you see a small alcove with a large door. The hallway leads
-into a large room to the west.  The hallway leads on into the dark to the
-east. 
+To the south, you see a small alcove with a large door.  The hallway
+leads into a large room to the west.  The hallway leads on into the dark
+to the east. 
 ~
 52 0 0
 D1
@@ -2758,7 +2757,7 @@ S
 #4009
 Southern End of the Marshalling Area~
   Several crates are pushed into the corner.  The floors are have been
-worn smooth by the passing of many men over a long period of time. A
+worn smooth by the passing of many men over a long period of time.  A
 small hallway leads off into the dark to the east.  To the south, you see
 a door in the distance.  The room continues on to the north. 
 ~
@@ -2781,7 +2780,7 @@ Cave In~
   You have reached the end of the tunnel.  To the east, your path is
 totally blocked by rubble.  It appears that the cave has collapsed due to
 some erosion from an underground stream.  To the north, you see a large
-cave opening.  A strange light seems to be coming from the cave. The
+cave opening.  A strange light seems to be coming from the cave.  The
 tunnel leads back to the west. 
 ~
 52 9 0
@@ -2823,7 +2822,7 @@ S
 Large Grotto~
   The tunnel soars above your heads.  You can hear the faint sound of
 water running and after some searching, you find a small stream running
-off to one side.  The area around this stream has widened by natural
+off to one side.  The area around this stream has been widened by natural
 erosion to form a small pathway to the east.  The tunnel also continues
 on to the south. 
 ~
@@ -2855,11 +2854,11 @@ D4
 S
 #4014
 Chamber of the Keeper~
-  This is the room of the Foreman of the Hill Giant Construction crews.
+  This is the room of the foreman of the hill giant construction crews.
 He appears to be in charge of the building of the dungeons located under
-the compound.  A desk stand over to one side, stacks of papers piled high
-upon it.  A bunk sits in one corner and there are many skins covering the
-floor against the inherent dampness associated with caves. 
+the compound.  A desk stands over to one side, stacks of papers piled
+high upon it.  A bunk sits in one corner and there are many skins
+covering the floor against the inherent dampness associated with caves. 
 ~
 52 8 0
 D3
@@ -2871,7 +2870,7 @@ S
 Marshalling Area~
   This room is lit by several smoky torches.  Several benches and tables
 are pushed up against the walls.  The floor is worn smooth by what looks
-like the passing of many booted feet over a long period of time. A small
+like the passing of many booted feet over a long period of time.  A small
 hallway leads to the north.  To the east, you see a large wooden door. 
 The room continues on to the south. 
 ~
@@ -2894,13 +2893,13 @@ D3
 0 0 4016
 E
 door~
-A sign on the door reads 'Foreman'
+  A sign on the door reads 'Foreman'
 ~
 S
 #4016
 Stairwell to Upper Level~
   A large marble stairwell leads up to the first level.  A smell of meat
-cooking fill the air, causing your stomach to rumble in hunger. 
+cooking fills the air, causing your stomach to rumble in hunger. 
 ~
 52 13 0
 D0
@@ -2918,11 +2917,11 @@ D4
 S
 #4017
 Prison~
-  `Four huge metal cages swing from chains making a loud squeaking sound. 
+  Four huge metal cages swing from chains making a loud squeaking sound. 
 The bars on these cages appear to be very brittle.  In on cage, a
 skeleton of a dwarf is hanging between the bars.  A man wearing rags
-stands staring at you from another cage.  On the wall to the east, 3
-manticores sit bound to the wall by huge chains and collars. Upon seeing
+stands staring at you from another cage.  On the wall to the east, three
+manticores sit bound to the wall by huge chains and collars.  Upon seeing
 you, they charge you, tugging on their chain!! 
 ~
 52 13 -1 60 4001 1 0
@@ -2998,9 +2997,9 @@ D3
 S
 #4023
 Empty Chamber~
-  This room is also empty.  A pile of rotting meat sits in one corner,
+  This room is empty.  A pile of rotting meat sits in one corner,
 smelling very bad.  To the south, you think you see many torches and you
-hear a load squeaking sound. 
+hear a loud squeaking sound. 
 ~
 52 13 0
 D1
@@ -3015,7 +3014,7 @@ S
 #4024
 Rubble Strewn Hallway~
   The hallway eventually gives way to a natural tunnel.  To the north,
-you hear the sounds of running water.  To the west, you see a torch lit
+you hear the sounds of running water.  To the west, you see a torchlit
 area filled with crates and various tools.  The tunnel leads on to the
 south. 
 ~
@@ -3037,8 +3036,8 @@ S
 Storage Room~
   The chamber is filled with scattered tools for digging and stone
 masonry.  There are shovels, pickaxes, hammers, drills, chisels, baskets,
-and so forth, many sized for giant, others for smaller creatures.  A door
-lies to the north is locked with a huge padlock. 
+and so forth, many sized for giants, others for smaller creatures.  A
+door that lies to the north is locked with a huge padlock. 
 ~
 52 9 0
 D0
@@ -3053,7 +3052,7 @@ S
 #4026
 Marble Hallway~
   This hallway is made of a smooth, polished stone.  A slight rosy hue
-can be detected in you light.  Great care must have been taken to craft
+can be detected in the light.  Great care must have been taken to craft
 the hallway.  The hallway continues on to the west and south. 
 ~
 52 8 0
@@ -3069,7 +3068,7 @@ S
 #4027
 Rubble Filled Marble Hallway~
   You are in a hallway which has not been cleared out fully.  Piles of
-rock are pushed up against both sides of the hallway clearing a rough
+rock are pushed up against both sides of the hallway, clearing a rough
 path to the north.  What little of the floor you see is remarkably smooth
 and finished.  Strange that there would be debris scattered on it.  A
 small opening to the west gives you access to what looks like a natural
@@ -3104,14 +3103,14 @@ D1
 0 0 4027
 E
 stream~
-This appears to be the source of fresh water as well as the restroom for the
-workers who live in this room.
+  This appears to be the source of fresh water as well as the restroom
+for the workers who live in this room.
 ~
 S
 #4029
 Room with an Underground Pool~
-  This room has been largely cleared of debris revealing a small pool of
-water.  To the north, you see a faint shimmer of light. You can probably
+  This room has been largely cleared of debris, revealing a small pool of
+water.  To the north, you see a faint shimmer of light.  You can probably
 wade out there to get a better look. 
 ~
 52 13 0
@@ -3174,19 +3173,19 @@ The pool gets shallower as you go south.
 0 0 4029
 E
 light shimmer~
-You can't really make out what is producing the light.  Perhaps if you
+  You can't really make out what is producing the light.  Perhaps if you
 go east deeper into the pool you could make it out.
 ~
 E
 fungus~
-The fungus appears to be a grey scaly type growing on the walls of the
+  The fungus appears to be a grey scaly type growing on the walls of the
 cavern.  You are sure that it is very deadly.
 ~
 S
 #4033
 Rapids!!!!!~
-  You are sucked downstream by the rapid current of the river. You lose
-all sense of direction and distance to the Hill Giant Encampment. 
+  You are sucked downstream by the rapid current of the river.  You lose
+all sense of direction and distance to the hill giant encampment. 
 ~
 52 12 -1 20 4034 1 5
 S
@@ -3208,10 +3207,9 @@ S
 #4035
 Prison~
   Four large cages hang suspended in the air by chains.  A skeleton of a
-dwarf hang out of one of the cages.  A man wearing rags lies in the
-bottom of one of the cage, his throat cut by a jagged piece of metal
-clutched in his right hand.  A rotten smell assaults your senses to the
-north. 
+dwarf hangs out of one of the cages.  A man wearing rags lies in the
+bottom of one cage, his throat cut by a jagged piece of metal clutched in
+his right hand.  A rotten smell assaults your senses from the north. 
 ~
 52 8 0
 D0
@@ -3225,7 +3223,7 @@ secret door west w~
 S
 #4036
 Empty Chamber~
-  This room is also empty.  A pile of rotting meat silts in one corner,
+  This room is also empty.  A pile of rotting meat sits in one corner,
 smelling very bad.  To the south, you think you see many torches and you
 hear a load squeaking sound. 
 ~
@@ -3250,8 +3248,8 @@ S
 #4038
 Pool of Water~
   You enter the pool of water.  As your feet touch the edge of the water,
-the faint glow intensifies and suddenly everyone in the party is
-surrounded by a bright white light. 
+the faint glow intensifies and suddenly a bright white light surrounds
+everything. 
 ~
 52 12 -1 20 4037 1 0
 S
@@ -3268,7 +3266,7 @@ S
 Pool of Water~
   You wade into the icy water.  Almost instantly, your legs go numb.
 After several minutes of wading, you realize that it was awful silly for
-you to be out in the water freezing your rear-end off. You can return to
+you to be out in the water freezing your rear end off.  You can return to
 the bank by going west. 
 ~
 52 12 0
@@ -3281,7 +3279,7 @@ S
 Passing the Rubble Revealed Opening~
   As you walk past the opening, the large pile of rubble glows blue
 again.  Silently, the pile swings back were it had been originally,
-blocking you way back to the east. 
+blocking your way back to the east. 
 ~
 52 13 -1 10 3988 1 0
 S
@@ -3312,7 +3310,7 @@ Cage~
   You are in a filthy cage.  Bloodstains are everywhere.  A thin layer of
 mildewed straw lines the floor of this cell.  You see the places where
 people have tried to saw through the cage using whatever they can get
-a hold of. 
+ahold of. 
 ~
 52 8 0
 D2
@@ -3353,21 +3351,17 @@ S
 #4046
 Blinding Flash of Light!~
   As you open the door to this cell, the symbols written on the door glow
-brightly quickly spreads up your arms and you start to feel like you are
-losing your grasp on your life energy.  After a few seconds, you feel
-absolutely nothing...  You are dead from a Glyph of Warding..... 
+brightly.  Numbness quickly spreads up your arms and you start to feel
+like you are losing your grasp on your life energy.  After a few seconds,
+you feel absolutely nothing...  You are trapped by a Glyph of Warding!
 ~
 52 12 0
-D2
-~
-~
-0 0 4044
 S
 #4047
 The Pit...~
   As you dangle down here, you hear a rumbling sound.  Looking about you,
-you see rubble starting to fall down on you.  A boulder strikes you and
-you black out.  The next feeling you have is one of floating..... 
+you see rubble starting to fall down.  A boulder strikes you and you
+black out.  The next feeling you have is one of floating...
 ~
 52 12 0
 S
