@@ -1,6 +1,11 @@
-DEAD OF NIGHT NEWS                               Updated:  27 Oct 2002
+DEAD OF NIGHT NEWS                               Updated:  10 Dec 2002
 
-			    ** Changes **
+  Bleed has been tweaked slightly.  Critters that ought not to have blood 
+to bleed no longer have blood to bleed.  Critters that have something else 
+flowing through them probably won't have quite the same old effect either.  
+Finally, ingesting badness will probably have a bad effect.
+
+		    ** Changes 27 Oct 2002 **
   The past few days have brought many changes I felt were necessary to
 maintain some semblance of balance at the Dead of Night.  As is to be
 expected, many of those changes have negatively impacted some, most,
