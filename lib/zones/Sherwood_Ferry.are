@@ -73,12 +73,12 @@ ships doctor~
 a ships doctor~
 A ships doctor stands here patiently hoping he can assist you.
 ~
-This doctor can heal your  most major afflictions and can remove a curse
+This doctor can heal some of your afflictions and can remove a curse
 if you have it. Only one thing though, his services aren't cheap, but
 he's well educated and hold many degrees in this field.
 ~
 2115 0 0 A 4
-50 -20 -20 50d8+1721 5d8+28
+20 -20 -20 50d8+1721 5d8+28
 3500 0
 7 7 5 0 531456 0
 P
