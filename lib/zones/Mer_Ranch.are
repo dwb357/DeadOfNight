@@ -1388,7 +1388,7 @@ C 1     7730     8     0    foal following mare
 *                      sea dragons
 M 0     7725     15     7765    male sea dragon
 M 0     7725     15     7766    male sea dragon
-M 0     7725     15     1046    male sea dragon
+M 0     7725     15     7767    male sea dragon
 M 0     7727     4     7765    mother sea dragon
 C 1     7726     8     0    baby dragons follow mother
 C 2     7726     8     0    baby dragons follow mother
@@ -1413,5 +1413,5 @@ D 0     7744     1     1    inside bedroom door closed
 *                      Miscellaneous objects
 X 0     7729     7765          Remove old treasure
 O 0     7729     999     7765    treasure - one only
-O 0     1033     4     7728    food loading in kitchen
+O 0     7727     4     7728    food loading in kitchen
 S

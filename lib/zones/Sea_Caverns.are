@@ -148,7 +148,7 @@ A man is here exploring the caves.
 One of those people who like to explore caves.  He's covered in mud and
 grime and looks like he's having the time of his life.
 ~
-64 262208 0 A 2
+64 262144 0 A 2
 23 -2 -2 23d8+330 3d8+10
 4631 0
 7 7 1
@@ -314,7 +314,7 @@ L
 35
 #7651
 cavers helmet~
-a cavers helmet~
+a cavers' helmet~
 A hard helmet with a small glowing light on the front illuminates the room.
 ~
 use~
