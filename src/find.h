@@ -4,8 +4,8 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *  $Author: smith $
-*  $Date: 2002/05/11 16:28:56 $
-*  $Revision: 1.13.2.1 $
+*  $Date: 2002/05/18 17:23:27 $
+*  $Revision: 1.13.2.2 $
 */
 
 
@@ -29,16 +29,20 @@ char_data *get_char_by_room(room_data *room, const char *name);
 char_data *get_char_by_obj(obj_data *obj, const char *name);
 
 /* find if character can see */
-char_data *get_char_room_vis(char_data *ch, const char *name);
-char_data *get_char_vis_world(char_data *ch, const char *name, int *count);
-char_data *get_char_vis(char_data *ch, const char *name);
-obj_data *get_obj_in_list_vis(char_data *ch, const char *name, GDLIST& list);
-obj_data *get_obj_vis(char_data *ch, const char *name);
-obj_data *get_obj_vis_world(char_data *ch, const char *name, int *count);
-obj_data *get_obj_in_equip_vis(char_data* ch, const char* name);
-obj_data* get_obj_vis_accessible(char_data* ch, const char* name);
-obj_data *get_obj_equip(char_data *ch, const char *name);
-room_data *get_room_vis_world(char_data *ch, const char *name, int *count);
+typedef bool (*game_test_func)(char_data*, game_data* blah);
+inline bool true_gt_func(char_data* in1, game_data* in2) {
+    return true;
+}
+char_data *get_char_room_vis(char_data *ch, const char *name, game_test_func test = &true_gt_func);
+char_data *get_char_vis_world(char_data *ch, const char *name, int *count, game_test_func test = &true_gt_func);
+char_data *get_char_vis(char_data *ch, const char *name, game_test_func test = &true_gt_func);
+obj_data *get_obj_in_list_vis(char_data *ch, const char *name, GDLIST& list, game_test_func test = &true_gt_func);
+obj_data *get_obj_vis(char_data *ch, const char *name, game_test_func test = &true_gt_func);
+obj_data *get_obj_vis_world(char_data *ch, const char *name, int *count, game_test_func test = &true_gt_func);
+obj_data *get_obj_in_equip_vis(char_data* ch, const char* name, game_test_func test = &true_gt_func);
+obj_data* get_obj_vis_accessible(char_data* ch, const char* name, game_test_func test = &true_gt_func);
+obj_data *get_obj_equip(char_data *ch, const char *name, game_test_func test = &true_gt_func);
+room_data *get_room_vis_world(char_data *ch, const char *name, int *count, game_test_func test = &true_gt_func);
 
 /* players only */
 char_data* get_player(char_data* ch, const char* name);
