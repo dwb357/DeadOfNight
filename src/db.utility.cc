@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:29:49 $
-*  $Revision: 1.19 $
+*  $Date: 1998/06/23 06:10:07 $
+*  $Revision: 1.20 $
 */
 
 #include "config.h"
@@ -20,6 +20,8 @@
 #include "util_mem.h"
 #include "utils.h"
 #include "constants.h"
+
+vector<game_data*>	delete_list;
 
 /* generate index table for object or monster file */
 struct index_data *generate_indices(FILE *fl, int *top, const char* type)

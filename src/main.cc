@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/16 04:55:05 $
-*  $Revision: 1.29 $
+*  $Date: 1998/11/05 01:33:34 $
+*  $Revision: 1.30 $
 */
 
 #include "config.h"
@@ -77,8 +77,6 @@ int port;
 #define MAX_BUSY	6
 struct time_record	busy_times[MAX_BUSY];
 int			busy_count = MAX_BUSY;
-
-vector<game_data*>	delete_list;
 
 #define STATE_NAME(p)	(((p)->character && (p)->character->name) \
 			 ? GET_IDENT(p->character) : "unnamed")
