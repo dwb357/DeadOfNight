@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/30 23:41:07 $
-*  $Revision: 1.124 $
+*  $Date: 1999/02/12 03:35:33 $
+*  $Revision: 1.125 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2205,6 +2205,12 @@ void spell_empathic_heal(byte level, char_data *ch, int type,
     else
 	will_heal=reqd_heal;
 
+    if(will_heal <= 0)
+    {
+	send_to_char("You can't help them.\n\r", ch);
+	return;
+    }
+	
     send_to_char("Healing power courses through you.\n\r",victim);
     act("$n uses empathic heal on $N.", TRUE, ch, 0, victim, TO_ROOM);
     act("You use empathic healing to aid $N.", FALSE, ch, 0, victim, TO_CHAR);
@@ -2233,13 +2239,13 @@ void spell_empathic_heal(byte level, char_data *ch, int type,
     {
 	if(IS_GOOD(victim) || IS_NEUTRAL(victim))
 	{
-	    GET_ALIGNMENT(ch) += (30 * will_heal) / GET_HIT(ch);
+	    GET_ALIGNMENT(ch) += (30 * will_heal) / GET_MAX_HIT(ch);
 	    if(GET_ALIGNMENT(ch) > 1000)
 		GET_ALIGNMENT(ch) = 1000;
 	}
 	else if(IS_EVIL(victim))
 	{
-	    GET_ALIGNMENT(ch) -= (30 * will_heal) / GET_HIT(ch);
+	    GET_ALIGNMENT(ch) -= (30 * will_heal) / GET_MAX_HIT(ch);
 	    if(GET_ALIGNMENT(ch) < -1000)
 		GET_ALIGNMENT(ch) = -1000;
 	}
