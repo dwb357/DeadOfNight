@@ -6,14 +6,14 @@ Feel free to use it, but please leave all minions outside.  Also, please
 dont drop anything in this room, we try to keep a clean house here.
 ~
 0 819320 0
-D3
-~
-~
-0 0 31048
 D1
 ~
 hidden door~
 63 0 30751
+D3
+~
+~
+0 0 31048
 P
 password -reclose=12 -hide east turn 542 $n turns the lock swiftly, and a door ap
 S
@@ -24,22 +24,22 @@ Ahead you notice the hall open into a larger chamber.  There seems to be
 a fountain there.
 ~
 0 584 0
-D3
-~
-~
-0 0 30750
-D1
-~
-~
-0 0 30752
 D0
 ~
 ~
 0 0 30771
+D1
+~
+~
+0 0 30752
 D2
 ~
 ~
 0 0 30772
+D3
+~
+~
+3 0 30750
 S
 #30752
 A large chamber~
@@ -49,22 +49,22 @@ cheek.  The painting depicts man's fall from grace, and subsequent life
 of toil.
 ~
 0 584 0
-D3
-~
-~
-0 0 30751
 D0
 ~
 ~
 0 0 30755
-D2
-~
-~
-0 0 30756
 D1
 ~
 ~
 0 0 30759
+D2
+~
+~
+0 0 30756
+D3
+~
+~
+0 0 30751
 S
 #30753
 Steam Room~
@@ -115,14 +115,14 @@ D0
 ~
 ~
 0 0 30752
-D5
-~
-~
-0 0 30757
 D2
 ~
 ~
 0 0 30758
+D5
+~
+~
+0 0 30757
 S
 #30757
 Underwater~
@@ -131,14 +131,14 @@ members for relaxation, there was some contention that fish should not
 also occupy it.  
 ~
 0 66120 9 0 0
-D4
-~
-~
-0 0 30756
 D2
 ~
 ~
 0 0 30765
+D4
+~
+~
+0 0 30756
 S
 #30758
 A large pool~
@@ -151,10 +151,6 @@ D0
 ~
 ~
 0 0 30756
-D5
-~
-~
-0 0 30765
 D1
 ~
 ~
@@ -163,6 +159,10 @@ D2
 ~
 ~
 0 0 30766
+D5
+~
+~
+0 0 30765
 S
 #30759
 A long hall~
@@ -171,10 +171,6 @@ To the west you notice a large chamber.  There seems to be a fountain
 there.  The hospital is to the north.
 ~
 0 584 0
-D3
-~
-~
-0 0 30752
 D0
 ~
 ~
@@ -183,6 +179,10 @@ D1
 ~
 ~
 0 0 30763
+D3
+~
+~
+0 0 30752
 S
 #30760
 Hospital waiting room~
@@ -190,10 +190,6 @@ You are in a waiting room where the members wait for healing, if the ward
 is full.
 ~
 0 584 0
-D2
-~
-~
-0 0 30759
 D0
 ~
 ~
@@ -202,6 +198,10 @@ D1
 ~
 ~
 0 0 30762
+D2
+~
+~
+0 0 30759
 S
 #30761
 Hospital Ward~
@@ -234,18 +234,18 @@ To the west you notice a large chamber.  There seems to be a fountain
 there.
 ~
 0 584 0
-D3
-~
-~
-0 0 30759
-D2
-~
-~
-0 0 30764
 D1
 ~
 ~
 0 0 30769
+D2
+~
+~
+0 0 30764
+D3
+~
+~
+0 0 30759
 S
 #30764
 Board Room~
@@ -265,10 +265,6 @@ members for relaxation, there was some contention that fish should not
 also occupy it.  
 ~
 0 66120 9 0 0
-D4
-~
-~
-0 0 30758
 D0
 ~
 ~
@@ -277,6 +273,10 @@ D2
 ~
 ~
 0 0 30767
+D4
+~
+~
+0 0 30758
 S
 #30766
 A large pool~
@@ -325,14 +325,14 @@ To the west you notice a large chamber.  There seems to be a fountain
 there.
 ~
 0 584 0
-D3
-~
-~
-0 0 30763
 D0
 ~
 ~
 0 0 30770
+D3
+~
+~
+0 0 30763
 S
 #30770
 Wanderer's Inn~
@@ -371,11 +371,11 @@ D1
 ~
 ~
 0 0 30772
-D3
+D2
 ~
 ~
 0 0 30772
-D2
+D3
 ~
 ~
 0 0 30772

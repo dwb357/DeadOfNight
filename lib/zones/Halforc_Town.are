@@ -946,7 +946,7 @@ D1
 D2
 ~
 ~
-0 0 10236
+7 10190 10236
 D3
 ~
 ~
@@ -984,7 +984,9 @@ rats skurrying about through the weeds that now grow on the hut floor.
 D0
 ~
 ~
-0 0 10234
+7 10190 10234
+P
+house -norent apollyon
 S
 #10237
 Outcast's Hut~
@@ -1409,6 +1411,15 @@ A barrel of water.
 20 100 1
 L
 1
+#10190
+tiny key apollyon~
+a sliver of bone~
+A finely crafted piece of bone is here.
+~
+~
+18 134217728 1 0
+0 0 0 0
+1 1 1
 #ZONE
 #10185
 Half Orc Town~
@@ -1442,6 +1453,8 @@ M 0     10196     1     10223    Drow Bodyguard loading in #1038
 M 0     10197     1     10222    Skexie Prince loading in #1037
 M 0     10198     1     10222    Skexie Bodyguard loading in #1037
 M 0     10199     1     10210    Load pregnant woman in #1025
+D 0	10236	  0	2	 Close and lock exit
+D 0	10234	  2	2	 Close and lock entrance
 S
 #SHOPS
 #10188
