@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:00:49 $
-*  $Revision: 1.41 $
+*  $Date: 2002/10/22 00:08:06 $
+*  $Revision: 1.42 $
 */
 
 #include "system.h"
@@ -110,11 +110,11 @@ bool Board::Command(obj_data* obj, char_data* ch,
                     SpecialProc* sp) {
     if(!IS_PC(ch)) {
         send_to_char("Bah, you can't even read or write.\n\r", ch);
-        return FALSE;
+        return false;
     }
 
     if(!ch->desc)
-        return FALSE;
+        return false;
 
     switch(cmd) {
     case 15:
@@ -127,7 +127,7 @@ bool Board::Command(obj_data* obj, char_data* ch,
         return remove(obj, ch, (const char*) arg, sp);
     }
 
-    return FALSE;
+    return false;
 }
 
 bool Board::read(obj_data* obj, char_data* ch,
@@ -144,18 +144,18 @@ bool Board::read(obj_data* obj, char_data* ch,
     one_argument(arg, buf);
 
     if (!*buf || !isdigit(*buf))
-        return 0;
+        return false;
 
     if (!(msg = atoi(buf)))
-        return 1;
+        return true;
 
     if(!check_limits(ch, mRead))
-        return 1;
+        return true;
 
     if (mWriter) {
         send_to_char("Sorry, someone is writing on the board.\n\r"
                      "Please wait a few minutes.\n\r", ch);
-        return 1;
+        return true;
     }
 
     ring_log(NULL, "board %d: read %d of %d\n", ObjVnum(obj), msg, mCount);
@@ -164,7 +164,7 @@ bool Board::read(obj_data* obj, char_data* ch,
         ring_log(NULL, "board %d: no such message\n");
         send_to_char("That message exists only in your imagination..\n\r",
                      ch);
-        return(1);
+        return true;
     }
 
     snprintf(buf, sizeof(buf), "$n reads message %d titled : %s.",
@@ -190,7 +190,7 @@ bool Board::read(obj_data* obj, char_data* ch,
     sb.page_string(ch);
 
     ring_log(NULL, "board %d: done\n", ObjVnum(obj));
-    return(1);
+    return true;
 }
 
 bool Board::write(obj_data* obj, char_data* ch,
@@ -201,17 +201,17 @@ bool Board::write(obj_data* obj, char_data* ch,
     load();
 
     if(!check_limits(ch, mWrite))
-        return 1;
+        return true;
 
     if(mCount >= mMax) {
         send_to_char("The board is full already.\n\r", ch);
-        return 1;
+        return true;
     }
 
     if (mWriter) {
         send_to_char("Sorry, but someone has stolen the pen.\n\r"
                      "Please wait a few minutes.\n\r", ch);
-        return 1;
+        return true;
     }
 
     /* skip blanks */
@@ -221,7 +221,7 @@ bool Board::write(obj_data* obj, char_data* ch,
 
     if (!*arg) {
         send_to_char("We must have a headline!\n\r", ch);
-        return 1;
+        return true;
     }
 
     mWriter = ch->Ident();
@@ -254,7 +254,7 @@ bool Board::write(obj_data* obj, char_data* ch,
     send_to_char("Please enter your message.\n\r"
                  "Terminate with an @ at the beginning of a line.\n\r", ch);
 
-    return 1;
+    return true;
 }
 
 bool Board::look(obj_data* obj, char_data* ch,
@@ -266,14 +266,14 @@ bool Board::look(obj_data* obj, char_data* ch,
     one_argument(arg, tmp);
 
     if (!*tmp || get_obj_vis_accessible(ch, tmp) != obj)
-        return(0);
+        return false;
 
     if(!check_limits(ch, mRead))
-        return 1;
+        return true;
 
     if(mWriter) {
         send_to_char("Sorry, but someone is writing a message\n\r",ch);
-        return(1);
+        return true;
     }
 
     act("$n studies the board.", TRUE, ch, 0, 0, TO_ROOM);
@@ -293,7 +293,7 @@ bool Board::look(obj_data* obj, char_data* ch,
 
     sb.page_string(ch);
 
-    return 1;
+    return true;
 }
 
 bool Board::remove(obj_data* obj, char_data* ch,
@@ -306,18 +306,18 @@ bool Board::remove(obj_data* obj, char_data* ch,
     one_argument(arg, buf);
 
     if (!*buf || !isdigit(*buf))
-        return 0;
+        return false;
 
     if (!(msg = atoi(buf)))
-        return 0;
+        return false;
 
     if (!check_limits(ch, mRemove))
-        return 1;
+        return true;
 
     if (msg < 1 || msg > mCount) {
         send_to_char("That message exists only in your imagination..\n\r",
                      ch);
-        return(1);
+        return true;
     }
 
     ind = msg - 1;
@@ -339,7 +339,7 @@ bool Board::remove(obj_data* obj, char_data* ch,
 
     save();
 
-    return(1);
+    return true;
 }
 
 void Board::done() {
@@ -456,7 +456,7 @@ bool Board::check_limits(char_data* ch, int min) {
 
     // min = 0 means anybody can do it
     if(min == 0)
-        return 1;
+        return true;
 
     if(mGuild) {
         if(GET_TRUST(ch))
@@ -471,10 +471,10 @@ bool Board::check_limits(char_data* ch, int min) {
     if((mBuilder && !IS_SET(ch->flags, PLR_BUILDER) && !IS_GOD(ch))
             || (level < min)) {
         send_to_char("You don't have the authority to do that.\n\r", ch);
-        return 0;
+        return false;
     }
 
-    return 1;
+    return true;
 }
 
 void InitBoards(void) {}

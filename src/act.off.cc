@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/13 10:48:30 $
+*  $Revision: 1.39 $
  ************************************************************************* */
 
 #include "system.h"
@@ -121,7 +121,7 @@ void do_order(COMMAND_ARGS) {
     char message[MAX_INPUT_LENGTH];
     char buf[MAX_INPUT_LENGTH];
     char* name = namebuf;
-    bool found = FALSE;
+    bool found = false;
     int org_room;
     char_data* victim = 0;
     int all_f = 0;
@@ -152,13 +152,13 @@ void do_order(COMMAND_ARGS) {
         org_room = ch->in_room;
 
         EACH_FOLLOWER(ch, dude)
-        if( dude != 0 )
-            if(org_room == dude->in_room &&
-                    IS_AFFECTED(dude, AFF_CHARM) &&
-                    (!name || isname(name, GET_IDENT(dude)))) {
-                found = TRUE;
-                order_follower(ch, dude, message);
-            }
+            if( dude != 0 )
+                if(org_room == dude->in_room &&
+                        IS_AFFECTED(dude, AFF_CHARM) &&
+                        (!name || isname(name, GET_IDENT(dude)))) {
+                    found = true;
+                    order_follower(ch, dude, message);
+                }
         END;
 
         if (found)

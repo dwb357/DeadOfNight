@@ -4,25 +4,25 @@
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.6.4.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.7 $
 */
 
-int RemHated( char_data *ch, char_data *pud);
-int AddHated( char_data *ch, char_data *pud);
+bool RemHated( char_data *ch, char_data *pud);
+bool AddHated( char_data *ch, char_data *pud);
 void AddHatred( char_data *ch, int parm_type, int parm);
 void RemHatred( char_data *ch, unsigned short bitv);
 void FreeHates( char_data *ch);
-int Hates( char_data *ch, char_data *v);
+bool Hates( char_data *ch, char_data *v);
 char_data *FindAHatee( char_data *ch);
 
-int RemFeared( char_data *ch, char_data *pud);
+bool RemFeared( char_data *ch, char_data *pud);
 void AddFears( char_data *ch, int parm_type, int parm);
-int AddFeared( char_data *ch, char_data *pud);
-int RemFears( char_data *ch, unsigned short bitv);
+bool AddFeared( char_data *ch, char_data *pud);
+bool RemFears( char_data *ch, unsigned short bitv);
 void FreeFears( char_data *ch);
-int Fears( char_data *ch, char_data *v);
+bool Fears( char_data *ch, char_data *v);
 char_data *FindAFearee( char_data *ch);
 
 #endif

@@ -2,8 +2,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/20 22:20:22 $
-*  $Revision: 1.39 $
+*  $Date: 2002/05/20 23:45:42 $
+*  $Revision: 1.40 $
  */
 
 #include "system.h"
@@ -33,12 +33,12 @@ int AUTH_PLAYER		= 0;
 /*
 ##  To add some commands for locking out specific hosts
 */
-int SITELOCK		= 1;
+bool SITELOCK		= true;
 
 /*
 ##  To modify some commands to make item duplication near impossible:
 */
-int NODUPLICATES	= 1;
+bool NODUPLICATES	= true;
 
 /*
 ## from here on down is various maximum table sizes and other
@@ -58,7 +58,7 @@ int LONG_TERM_MULT	= 4;	// multiply normal rent by
 /*
 ##  To 
 */
-int NOTRACK		= 0;	// to eliminate tracking all-together
+bool NOTRACK		= false;	// to eliminate tracking all-together
 int MIN_GLOB_TRACK_LEV	= 31;	// under this can NEVER track out of zone
 int MAX_ROOMS		= 10000; // max rooms to ever track
 
@@ -72,7 +72,7 @@ int HIGH_LOG_ALL	= 8;
 ## how to deal with damage for immune (immunity)
 ## alternatives are (0) or (dam / 4)
 */
-int USE_real_immunity	= 1;
+bool USE_real_immunity	= true;
 
 int IMMUNE_DAMAGE(int dam) {
     return USE_real_immunity ? 0 : dam / 4;
@@ -88,7 +88,7 @@ int MAX_GROUP_RANGE	= 0;	// 0 to allow free grouping
 /*
  * set 1 to take rent out of players bank account.
  */
-int PLUNDER_BANK	= 0;
+bool PLUNDER_BANK	= false;
 
 /*
  * how much extra to charge a player to repair a weapon
@@ -101,18 +101,18 @@ int SCALE_WEAPON_COST(int cost) {
 /*
  * whether or not to include a fancy line editor...
  */
-int LINE_EDITOR		= 1;
+bool LINE_EDITOR		= true;
 char* LINE_EDITOR_TOPIC	= "lineeditor";
 
 /*
  * if mobs should trigger teleport rooms too
  */
-int MOBS_TRIGGER_TELEPORT= 1;
+bool MOBS_TRIGGER_TELEPORT= true;
 
 /*
  * if objs should trigger teleport rooms too
  */
-int OBJS_TRIGGER_TELEPORT= 1;
+bool OBJS_TRIGGER_TELEPORT= true;
 
 /*
  * max_exist in .zon file indicates once pre reboot
@@ -128,17 +128,17 @@ int OVERLOAD_PERCENT	= 5;
 /*
  * turn whod on and off
  */
-int USE_whod		= 0;
+bool USE_whod		= false;
 
 /*
  * turn off imp site checks 
 */
-int IMP_SECURITY	= 0;
+bool IMP_SECURITY	= false;
 
 /*
  * shutdown game for high loads
  */
-int lawful		= 0;
+bool lawful		= false;
 
 //
 // how much exp can the exp command restore
@@ -148,7 +148,7 @@ experience_t MAX_EXP_REIMB = 100000l;
 /*
  * check for memory leaks when we shut it all down
  */
-int CHECK_MEMORY_LEAKS	= 1;
+bool CHECK_MEMORY_LEAKS	= true;
 
 // how well can skills and spells be learned
 int MaxSkill		= 90;
@@ -194,12 +194,12 @@ int PULSE_SOUND		= 15;
 
 // how much gold a player can carry
 int CARRY_GOLD		= 2000000;
-bool HARD_CARRY_LIMIT	= FALSE;
+bool HARD_CARRY_LIMIT	= false;
 
 
 // how long to blacklist names for by default
 int DEFAULT_BLACKLIST	= 15;
 
 int BIND_THRASH_REDUCTION_FACTOR = 4;
-int ALLOW_RES_NOT_PLAYING = 0;
+bool ALLOW_RES_NOT_PLAYING = false;
 int MAX_QUEUE_LENGTH = 5000;

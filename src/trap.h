@@ -4,9 +4,9 @@
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:22 $
-*  $Revision: 1.5.10.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:19 $
+*  $Revision: 1.6 $
 */
 
 #define TRAP_EFFECT_TYPE   0
@@ -45,9 +45,9 @@
 
 
 void do_death_trap(char_data* v);
-int CheckForMoveTrap(char_data *ch, int dir);
-int CheckForGetTrap(char_data *ch, obj_data *i);
-int CheckForAnyTrap(char_data *ch, obj_data *i);
+bool CheckForMoveTrap(char_data *ch, int dir);
+bool CheckForGetTrap(char_data *ch, obj_data *i);
+bool CheckForAnyTrap(char_data *ch, obj_data *i);
 void FindTrapDamage( char_data *v, obj_data *i);
 void TrapDamage(char_data *v,int damtype, int amnt, obj_data *t);
 void TrapDam(char_data *v, int damtype, int amnt, obj_data *t);

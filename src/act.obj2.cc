@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/03 00:31:03 $
+*  $Revision: 1.76 $
 ************************************************************************* */
 
 #include "system.h"
@@ -40,8 +40,8 @@
 #include "util_num.h"
 
 /* forward declarations */
-int remove_equip(char_data* ch, int index, int verbose);
-int wear_object(char_data* ch, obj_data* obj, int pos);
+bool remove_equip(char_data* ch, int index, int verbose);
+bool wear_object(char_data* ch, obj_data* obj, int pos);
 
 
 void name_from_drinkcon(obj_data *obj) {
@@ -591,11 +591,11 @@ void perform_wear(char_data *ch, obj_data *obj_object,
 }
 
 
-int IsRestricted(int Mask, int Class) {
+bool IsRestricted(int Mask, int Class) {
     return !(((Mask & Class) ^ Class) & CLASS_MASK);
 }
 
-int StrCanWield(obj_data* obj, char_data* ch, bool onhand) {
+bool StrCanWield(obj_data* obj, char_data* ch, bool onhand) {
     int weight = GET_OBJ_WEIGHT(obj);
 
     if(!onhand && obj->type_flag == ITEM_WEAPON)
@@ -1098,29 +1098,29 @@ void do_remove(COMMAND_ARGS) {
     }
 }
 
-int remove_equip(char_data* ch, int index, int verbose) {
+bool remove_equip(char_data* ch, int index, int verbose) {
     obj_data* obj_object;
     obj_data* missile;
 
     missile = (index == WEAR_ONHAND) ? FindObject(ch->equipment[LOADED]) : 0;
 
     if(!(obj_object = FindObject(ch->equipment[index])))
-        return 0;
+        return false;
 
     if (IS_OBJ_STAT(obj_object,ITEM_NODROP) && !IS_IMMORTAL(ch)) {
         send_to_char("You can't let go of it, it must be CURSED!\n\r", ch);
-        return 0;
+        return false;
     }
 
     if(missile && IS_OBJ_STAT(missile, ITEM_NODROP) && !IS_IMMORTAL(ch)) {
         send_to_char("The missile is CURSED!  You can't let go of either.\n\r",
                      ch);
-        return 0;
+        return false;
     }
 
     if ((CAN_CARRY_N(ch) - (missile ? 1 : 0)) <= IS_CARRYING_N(ch)) {
         send_to_char("You can't carry that many items.\n\r", ch);
-        return 0;
+        return false;
     }
 
     obj_to_char(unequip_char(ch, index), ch);
@@ -1133,12 +1133,12 @@ int remove_equip(char_data* ch, int index, int verbose) {
     if(missile)
         remove_equip(ch, LOADED, FALSE);
 
-    return 1;
+    return true;
 }
 
-int wear_object(char_data* ch, obj_data* obj, int pos) {
+bool wear_object(char_data* ch, obj_data* obj, int pos) {
     if(ch->equipment[pos])
-        return 0;
+        return false;
 
     perform_wear(ch, obj, pos);
 
@@ -1146,7 +1146,7 @@ int wear_object(char_data* ch, obj_data* obj, int pos) {
 
     equip_char(ch, obj, pos);
 
-    return 1;
+    return true;
 }
 
 void do_empty(COMMAND_ARGS) {

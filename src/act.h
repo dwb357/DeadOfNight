@@ -5,14 +5,14 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/22 12:18:26 $
-*  $Revision: 1.53 $
+*  $Date: 2002/10/23 22:51:48 $
+*  $Revision: 1.54 $
 */
 
 #include "structs.h"
 
-int shifter_form_test(int position);
-int shifter_plate_test(int position);
+bool shifter_form_test(int position);
+bool shifter_plate_test(int position);
 void trans_affects(char_data *from, char_data *to);
 void stop_all_followers(char_data *ch);
 void hide_test(char_data *ch, int cmd);
@@ -304,9 +304,9 @@ void DisplayOneMove(char_data* ch, int dir, int was_in);
 void DisplayGroupMove(char_data* ch, int dir, int was_in, int total);
 void DisplayMove(char_data* ch, int dir, int was_in, int total);
 
-int MoveOne(char_data* ch, int dir);
+bool MoveOne(char_data* ch, int dir);
 
-int AddToCharHeap(char_data* heap[], int *top,
+bool AddToCharHeap(char_data* heap[], int *top,
                   int total[], char_data* k);
 
 char_data* get_char_linear(char_data* ch, const char* arg,
@@ -331,8 +331,8 @@ void name_from_drinkcon(obj_data* obj);
 void name_to_drinkcon(obj_data* obj);
 void weight_change_object(obj_data* obj, int weight);
 
-int ValidMove( char_data *ch, int cmd);
-int RawMove(char_data *ch, int dir);
+bool ValidMove( char_data *ch, int cmd);
+bool RawMove(char_data *ch, int dir);
 void throw_weapon(obj_data *o, int dir, char_data *targ,
                   char_data *ch, int att_type);
 void list_char_in_room(GDLIST& list, char_data *ch);

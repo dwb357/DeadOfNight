@@ -2,9 +2,9 @@
   Various utilities for handling traps
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 21:59:46 $
+*  $Revision: 1.28 $
 */
 
 #include "system.h"
@@ -33,7 +33,7 @@
 #include "util_num.h"
 
 /* forward declarations */
-int TriggerTrap( char_data *ch, obj_data *i);
+bool TriggerTrap( char_data *ch, obj_data *i);
 
 
 void do_settrap( char_data *, char *arg, int cmd) {
@@ -47,13 +47,13 @@ void do_settrap( char_data *, char *arg, int cmd) {
 
 }
 
-int CheckForMoveTrap(char_data *ch, int dir) {
+bool CheckForMoveTrap(char_data *ch, int dir) {
     room_data* rp = real_roomp(ch->in_room);
     if (!rp)
-        return FALSE;
+        return false;
 // no movement traps in civilised rooms.
     if(IS_SET(rp->room_flags, CIVILIZED)) 
-        return FALSE;
+        return false;
 
     OBJ_IN_GDLIST(i, rp->contents)
         if ((ITEM_TYPE(i) == ITEM_TRAP) &&
@@ -63,10 +63,10 @@ int CheckForMoveTrap(char_data *ch, int dir) {
                 return TriggerTrap(ch, i);
     END;
 
-    return FALSE;
+    return false;
 }
 
-int CheckForInsideTrap(char_data *ch, obj_data *i) {
+bool CheckForInsideTrap(char_data *ch, obj_data *i) {
     OBJ_IN_GDLIST(t, i->contains)
         if ((ITEM_TYPE(t) == ITEM_TRAP) &&
                  (IS_SET(GET_TRAP_EFF(t),TRAP_EFF_OBJECT)) &&
@@ -75,31 +75,31 @@ int CheckForInsideTrap(char_data *ch, obj_data *i) {
         }
     END;
 
-    return FALSE;
+    return false;
 }
 
-int CheckForAnyTrap(char_data *ch, obj_data *i) {
+bool CheckForAnyTrap(char_data *ch, obj_data *i) {
     if ((ITEM_TYPE(i) == ITEM_TRAP) &&
             (GET_TRAP_CHARGES(i) > 0))
-        return(TriggerTrap(ch, i));
+        return TriggerTrap(ch, i);
 
-    return(FALSE);
+    return false;
 }
 
 
 
-int CheckForGetTrap(char_data *ch, obj_data *i) {
+bool CheckForGetTrap(char_data *ch, obj_data *i) {
     if ((ITEM_TYPE(i) == ITEM_TRAP) &&
             (IS_SET(GET_TRAP_EFF(i),TRAP_EFF_OBJECT)) &&
             (GET_TRAP_CHARGES(i) > 0)) {
-        return(TriggerTrap(ch, i));
+        return TriggerTrap(ch, i);
     }
-    return(FALSE);
+    return false;
 }
 
 
 
-int TriggerTrap( char_data *ch, obj_data *i) {
+bool TriggerTrap( char_data *ch, obj_data *i) {
     int adj, fireperc, roll;
 
     if (ITEM_TYPE(i) == ITEM_TRAP) {
@@ -119,11 +119,11 @@ int TriggerTrap( char_data *ch, obj_data *i) {
                 } else {
                     FindTrapDamage(ch,i);
                 }
-                return(TRUE);
+                return true;
             }
         }
     }
-    return(FALSE);
+    return false;
 }
 
 void FindTrapDamage( char_data *v, obj_data *i) {

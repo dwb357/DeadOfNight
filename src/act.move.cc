@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:00:12 $
+*  $Revision: 1.79 $
  ************************************************************************* */
 
 #include "system.h"
@@ -40,7 +40,7 @@
 #include "ringlog.h"
 
 /* forward declarations */
-int CanFollow(char_data* ch, char_data* leader);
+bool CanFollow(char_data* ch, char_data* leader);
 
 /*
   Some new movement commands for diku-mud.. a bit more object oriented.
@@ -51,7 +51,7 @@ void NotLegalMove(char_data *ch) {
 }
 
 
-int ValidMove(char_data *ch, int cmd) {
+bool ValidMove(char_data *ch, int cmd) {
     room_direction_data	*exitp;
 
     exitp = EXIT(real_roomp(ch->in_room), cmd);
@@ -60,7 +60,7 @@ int ValidMove(char_data *ch, int cmd) {
         if (!saves_spell(ch, SAVING_PARA, 0)) {
             send_to_char("You are entrapped in sticky webs!\n\r", ch);
             WAIT_STATE(ch, PULSE_VIOLENCE);
-            return(FALSE);
+            return false;
         } else {
             affect_from_char(ch, SPELL_WEB);
             send_to_char("You pull free from the sticky webbing!\n\r", ch);
@@ -70,7 +70,7 @@ int ValidMove(char_data *ch, int cmd) {
     if ( (horse = FindChar(MOUNTED(ch)))) {
         if (GET_POS(horse) < POSITION_STANDING) {
             send_to_char("Your mount must be standing.\n\r", ch);
-            return(FALSE);
+            return false;
         }
         if (ch->in_room != horse->in_room) {
             Dismount(ch, POSITION_STANDING);
@@ -79,7 +79,7 @@ int ValidMove(char_data *ch, int cmd) {
 
     if (!exit_ok(exitp,NULL)) {
         NotLegalMove(ch);
-        return(FALSE);
+        return false;
     }
 
     if (IS_SET(exitp->exit_info, EX_CLOSED) &&
@@ -93,7 +93,7 @@ int ValidMove(char_data *ch, int cmd) {
         else
             send_to_char("The door seems to be closed.\n\r", ch);
 
-        return(FALSE);
+        return false;
     }
 
     room_data *rp = real_roomp(exitp->to_room);
@@ -101,35 +101,35 @@ int ValidMove(char_data *ch, int cmd) {
     if(!rp) {
         print_log("bogus exit %s from %d to %d",
                   (const char*) dirs[cmd], ch->in_room, exitp->to_room);
-        return FALSE;
+        return false;
     }
 
     if((IsUndead(ch) || IsVampire(ch)) && IS_SET(rp->room_flags, SACRED)) {
         send_to_char("You shrink away from the holy ground\n\r", ch);
-        return FALSE;
+        return false;
     }
 
     if (IS_SET(rp->room_flags, IMMORT_RM) && !IS_GOD(ch)) {
         send_to_char("Who do you think you are, an Immortal?\n\r", ch);
-        return(FALSE);
+        return false;
     }
 
     if (IS_SET(rp->room_flags, GOD_RM) && (GET_TRUST(ch) < TRUST_LORD)) {
         send_to_char("Who do you think you are, a Lord?\n\r", ch);
-        return(FALSE);
+        return false;
     }
 
     if (IS_SET(rp->room_flags, TUNNEL) &&
             MobCountInRoom(rp) > rp->moblim &&
             !IS_IMMORTAL(ch)) {
         send_to_char("Sorry, there is no room to get in there.\n\r", ch);
-        return(FALSE);
+        return false;
     }
 
     if(MOUNTED(ch) && (IS_SET(rp->room_flags, INDOORS) ||
                        IS_SET(rp->room_flags, DEATH))) {
         send_to_char("Your mount refuses to go that way.\n\r", ch);
-        return(FALSE);
+        return false;
     }
 
     if (IS_SET(ch->mob_act, ACT_HUGE) &&
@@ -137,13 +137,13 @@ int ValidMove(char_data *ch, int cmd) {
             !IS_SET(rp->room_flags, LARGE_RM)) {
         send_to_char("Sorry, but you are much too big to fit in there.\n\r",
                      ch);
-        return(FALSE);
+        return false;
     }
 
-    return(TRUE);
+    return true;
 }
 
-int RawMove(char_data *ch, int dir) 
+bool RawMove(char_data *ch, int dir) 
 {
     int need_movement, new_r, x;
     bool has_boat;
@@ -162,14 +162,14 @@ int RawMove(char_data *ch, int dir)
     if (special(ch, dir+1, ""))	/* Check for special routines(North is 1)*/
     {
 	ring_log(NULL, "~RawMove(%s, %d): special\n", GET_NAME(ch).c_str(), dir);
-        return(FALSE);
+        return false;
     }
 
     ring_log(NULL, "ValidMove(%s, %d)\n", GET_NAME(ch).c_str(), dir);
     if (!ValidMove(ch, dir)) 
     {
 	ring_log(NULL, "~RawMove(%s, %d): !ValidMove\n", GET_NAME(ch).c_str(), dir);
-        return(FALSE);
+        return false;
     }
 
     ring_log(NULL, "charm check\n");
@@ -183,7 +183,7 @@ int RawMove(char_data *ch, int dir)
 	    act("You burst into tears at the thought of leaving $N",
 		FALSE, ch, 0, master, TO_CHAR);
 	    ring_log(NULL, "~RawMove(%s, %d): !Charmed\n", GET_NAME(ch).c_str(), dir);
-	    return(FALSE);
+	    return false;
 	}
     }
 
@@ -191,20 +191,20 @@ int RawMove(char_data *ch, int dir)
     {
 	ring_log(NULL, "~RawMove(%s, %d): bad from room: %d\n",
 		 GET_NAME(ch).c_str(), dir, ch->in_room);
-	return FALSE;
+	return false;
     }
     if(NULL == (from_here->dir_option[dir]))
     {
 	ring_log(NULL, "~RawMove(%s, %d): illegal exit\n",
 		 GET_NAME(ch).c_str(), dir);
-	return FALSE;
+	return false;
     }
     new_r = from_here->dir_option[dir]->to_room;
     if(NULL == (to_here = real_roomp(new_r)))
     {
 	ring_log(NULL, "~RawMove(%s, %d): bad to room: %d\n",
 		 GET_NAME(ch).c_str(), dir, new_r);
-	return FALSE;
+	return false;
     }
 
     /* Allow mounts to cross stay_zone and no_mob */
@@ -216,7 +216,7 @@ int RawMove(char_data *ch, int dir)
     {
 	ring_log(NULL, "~RawMove(%s, %d): stay_zone\n",
 		 GET_NAME(ch).c_str(), dir);
-	return FALSE;
+	return false;
     }
 
     ring_log(NULL, "spell shield check\n");
@@ -261,7 +261,7 @@ int RawMove(char_data *ch, int dir)
 				 GET_NAME(ch).c_str(), dir);
                         send_to_char(
 "Your mount would have to fly or swim to go there.\n\r", ch);
-                        return(FALSE);
+                        return false;
                     }
                     if(!IS_AFFECTED(ch, AFF_WATERBREATH)) 
 		    {
@@ -269,18 +269,18 @@ int RawMove(char_data *ch, int dir)
 				 GET_NAME(ch).c_str(), dir);
                         send_to_char(
 "You would need to swim to go there.\n\r", ch);
-                        return FALSE;
+                        return false;
                     }
                 }
             }
 	    else if(!IS_AFFECTED(ch, AFF_FLYING)) 
 	    {
-                has_boat = FALSE;
+                has_boat = false;
                 /* See if char is carrying a boat */
 
                 OBJ_IN_GDLIST(obj, ch->carrying)
-                if (obj->type_flag == ITEM_BOAT)
-                    has_boat = TRUE;
+                    if (obj->type_flag == ITEM_BOAT)
+                        has_boat = true;
                 END;
 
                 if (!has_boat && !IS_AFFECTED(ch, AFF_WATERBREATH)) 
@@ -288,7 +288,7 @@ int RawMove(char_data *ch, int dir)
 		    ring_log(NULL, "~RawMove(%s, %d): no boat\n",
 			     GET_NAME(ch).c_str(), dir);
                     send_to_char("You need a boat to go there.\n\r", ch);
-                    return(FALSE);
+                    return false;
                 }
                 if (has_boat)
                     need_movement = 1;
@@ -310,7 +310,7 @@ int RawMove(char_data *ch, int dir)
 			     GET_NAME(ch).c_str(), dir);
                     send_to_char(
                         "Your mount would have to fly to go there!\n\r", ch);
-                    return FALSE;
+                    return false;
                 }
             }
 	    else if (!IS_AFFECTED(ch,AFF_FLYING)) 
@@ -318,7 +318,7 @@ int RawMove(char_data *ch, int dir)
 		ring_log(NULL, "~RawMove(%s, %d): !FLY\n",
 			 GET_NAME(ch).c_str(), dir);
                 send_to_char("You would have to fly to go there!\n\r",ch);
-                return(FALSE);
+                return false;
             }
         }
 
@@ -335,7 +335,7 @@ int RawMove(char_data *ch, int dir)
 		ring_log(NULL, "~RawMove(%s, %d): !gills\n",
 			 GET_NAME(ch).c_str(), dir);
                 send_to_char("You would need gills to go there!\n\r",ch);
-                return(FALSE);
+                return false;
             }
 
             if ((mount = FindChar(MOUNTED(ch))) &&
@@ -345,7 +345,7 @@ int RawMove(char_data *ch, int dir)
 			 GET_NAME(ch).c_str(), dir);
                 send_to_char("Your mount would need gills to go there!\n\r",
                              ch);
-                return(FALSE);
+                return false;
             }
         }
     }
@@ -373,7 +373,7 @@ int RawMove(char_data *ch, int dir)
 	    ring_log(NULL, "~RawMove(%s, %d): exhausted\n",
 		     GET_NAME(ch).c_str(), dir);
             send_to_char("You are too exhausted.\n\r",ch);
-            return(FALSE);
+            return false;
         }
     }
     else 
@@ -383,7 +383,7 @@ int RawMove(char_data *ch, int dir)
 	    ring_log(NULL, "~RawMove(%s, %d): mount exhausted\n",
 		     GET_NAME(ch).c_str(), dir);
             send_to_char("Your mount is too exhausted.\n\r", ch);
-            return(FALSE);
+            return false;
         }
     }
 
@@ -421,7 +421,7 @@ int RawMove(char_data *ch, int dir)
     {
 	ring_log(NULL, "~RawMove(%s, %d): trap\n",
 		 GET_NAME(ch).c_str(), dir);
-	return(FALSE);
+	return false;
     }
 
     if (IS_SET(real_roomp(ch->in_room)->dir_option[dir]->exit_info, EX_CLOSED)
@@ -456,7 +456,7 @@ int RawMove(char_data *ch, int dir)
         do_death_trap(ch);
 	ring_log(NULL, "~RawMove(%s, %d): death trap\n",
 		 GET_NAME(ch).c_str(), dir);
-        return(FALSE);
+        return false;
     }
 
     /*
@@ -475,12 +475,12 @@ int RawMove(char_data *ch, int dir)
     ring_log(NULL, "~RawMove(%s, %d): success\n",
 	     GET_NAME(ch).c_str(), dir);
 
-    return(TRUE);
+    return true;
 }
 
 
 
-int MoveOne(char_data *ch, int dir) {
+bool MoveOne(char_data *ch, int dir) {
     int was_in;
 
     ring_log(NULL, "MoveOne(%s, %d)\n", GET_NAME(ch).c_str(), dir);
@@ -488,9 +488,9 @@ int MoveOne(char_data *ch, int dir) {
     was_in = ch->in_room;
     if (RawMove(ch, dir)) {	/* no error */
         DisplayOneMove(ch, dir, was_in);
-        return TRUE;
+        return true;
     } else
-        return FALSE;
+        return false;
 
 }
 
@@ -509,25 +509,25 @@ void MoveGroup(char_data *ch, int dir) {
         if (!ch->followers.empty()) {
             heap_top = 0;
             EACH_FOLLOWER(ch, dude)
-            /*
-             *  compose a list of followers, w/heaping
-             */
-            if (was_in == dude->in_room &&
-                    GET_POS(dude) >= POSITION_STANDING &&
-                    !dude->fighting &&
-                    !IS_SET(dude->mob_act, ACT_TRAILING)) {
-                act("You follow $N.", FALSE, dude, 0, ch, TO_CHAR);
+                /*
+                 *  compose a list of followers, w/heaping
+                 */
+                if (was_in == dude->in_room &&
+                        GET_POS(dude) >= POSITION_STANDING &&
+                        !dude->fighting &&
+                        !IS_SET(dude->mob_act, ACT_TRAILING)) {
+                    act("You follow $N.", FALSE, dude, 0, ch, TO_CHAR);
 
-                if (!dude->followers.empty()) {
-                    MoveGroup(dude, dir);
-                } else {
-                    if (RawMove(dude, dir) &&
-                            !AddToCharHeap(heap_ptr, &heap_top,
-                                           heap_tot, dude)) {
-                        DisplayOneMove(dude, dir, was_in);
+                    if (!dude->followers.empty()) {
+                        MoveGroup(dude, dir);
+                    } else {
+                        if (RawMove(dude, dir) &&
+                                !AddToCharHeap(heap_ptr, &heap_top,
+                                               heap_tot, dude)) {
+                            DisplayOneMove(dude, dir, was_in);
+                        }
                     }
                 }
-            }
             END;
 
             /*
@@ -559,8 +559,7 @@ void MoveGroup(char_data *ch, int dir) {
                         }
                     }
                 }
-            }
-            END;
+            } END;
         }
     }
 }
@@ -618,43 +617,43 @@ void do_move(COMMAND_ARGS) {
 }
 
 void liquid_move(char_data *ch, int was_in, int dir) {
-    int flag;
+    bool flag;
 
     if (IS_SET((real_roomp(was_in)->dir_option[dir])->exit_info, EX_CLOSED))
-        flag=TRUE;
+        flag=true;
     else
-        flag=FALSE;
+        flag=false;
 
     CHAR_IN_GDLIST(tmp_ch, real_roomp(was_in)->people)
-    if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
-        if (flag)
-            print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
-                     PERS(ch, tmp_ch).c_str(), dir_desc[dir]);
-        else {
-            if( MobVnum(ch) != VAMPIRE_MIST )
-                print_ch(tmp_ch, "%s slithers off %s.\n\r",
+        if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
+            if (flag)
+                print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
                          PERS(ch, tmp_ch).c_str(), dir_desc[dir]);
-            else
-                print_ch( tmp_ch, "%s drifts off %s.\n\r",
-                          PERS(ch, tmp_ch).c_str(), dir_desc[dir]);
+            else {
+                if( MobVnum(ch) != VAMPIRE_MIST )
+                    print_ch(tmp_ch, "%s slithers off %s.\n\r",
+                             PERS(ch, tmp_ch).c_str(), dir_desc[dir]);
+                else
+                    print_ch( tmp_ch, "%s drifts off %s.\n\r",
+                              PERS(ch, tmp_ch).c_str(), dir_desc[dir]);
+            }
         }
-    }
     END;
 
     CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
-    if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
-        if (flag)
-            print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
-                     PERS(ch, tmp_ch).c_str(), dir_from[dir]);
-        else {
-            if( MobVnum(ch) != VAMPIRE_MIST )
-                print_ch(tmp_ch, "%s slithers in %s.\n\r",
+        if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
+            if (flag)
+                print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
                          PERS(ch, tmp_ch).c_str(), dir_from[dir]);
-            else
-                print_ch(tmp_ch, "%s drifts in %s.\n\r",
-                         PERS(ch, tmp_ch).c_str(), dir_from[dir]);
+            else {
+                if( MobVnum(ch) != VAMPIRE_MIST )
+                    print_ch(tmp_ch, "%s slithers in %s.\n\r",
+                             PERS(ch, tmp_ch).c_str(), dir_from[dir]);
+                else
+                    print_ch(tmp_ch, "%s drifts in %s.\n\r",
+                             PERS(ch, tmp_ch).c_str(), dir_from[dir]);
+            }
         }
-    }
     END;
 }
 
@@ -694,17 +693,17 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total) {
     }
 
     CHAR_IN_GDLIST(tmp_ch, real_roomp(was_in)->people)
-    if (ch!=tmp_ch && AWAKE(tmp_ch) &&
-            (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
-            (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
-            !is_stealthy(tmp_ch, ch)) {
-        int	mesg;
+        if (ch!=tmp_ch && AWAKE(tmp_ch) &&
+                (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
+                (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
+                !is_stealthy(tmp_ch, ch)) {
+            int	mesg;
 
-        mesg = CAN_SEE(tmp_ch, ch) ? 1 : 0;
-        mesg |= (mount && CAN_SEE(tmp_ch, mount)) ? 2 : 0;
+            mesg = CAN_SEE(tmp_ch, ch) ? 1 : 0;
+            mesg |= (mount && CAN_SEE(tmp_ch, mount)) ? 2 : 0;
 
-        send_to_char(buf[mesg], tmp_ch);
-    }
+            send_to_char(buf[mesg], tmp_ch);
+        }
     END;
 
     if((mount = FindChar(MOUNTED(ch))) != NULL) {
@@ -724,35 +723,36 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total) {
     }
 
     CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
-    if (ch!=tmp_ch && AWAKE(tmp_ch) &&
-            (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
-            (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
-            !is_stealthy(tmp_ch, ch)) {
-        int	mesg;
+        if (ch!=tmp_ch && AWAKE(tmp_ch) &&
+                (CAN_SEE(tmp_ch, ch) || (mount && CAN_SEE(tmp_ch, mount))) &&
+                (!IS_AFFECTED(ch, AFF_SNEAK) || IS_IMMORTAL(tmp_ch)) &&
+                !is_stealthy(tmp_ch, ch)) {
+            int	mesg;
 
-        mesg = CAN_SEE(tmp_ch, ch) ? 1 : 0;
-        mesg |= (mount && CAN_SEE(tmp_ch, mount)) ? 2 : 0;
+            mesg = CAN_SEE(tmp_ch, ch) ? 1 : 0;
+            mesg |= (mount && CAN_SEE(tmp_ch, mount)) ? 2 : 0;
 
-        send_to_char(buf[mesg], tmp_ch);
-    }
+            send_to_char(buf[mesg], tmp_ch);
+        }
     END;
 }
 
-int AddToCharHeap(char_data *heap[50], int *top, int total[50],
+bool AddToCharHeap(char_data *heap[50], int *top, int total[50],
                   char_data *k) {
-    int found, i;
+    bool found;
+    int i;
 
     if (*top > 50) {
-        return(FALSE);
+        return false;
     } else {
-        found = FALSE;
+        found = false;
         for (i=0;(i<*top&& !found);i++) {
             if (*top>0) {
                 if ((IS_NPC(k)) &&
                         (k->nr == heap[i]->nr) &&
                         (!strcmp(GET_NAME(k), GET_NAME(heap[i])))) {
                     total[i] += 1;
-                    found=TRUE;
+                    found=true;
                 }
             }
         }
@@ -762,7 +762,7 @@ int AddToCharHeap(char_data *heap[50], int *top, int total[50],
             *top+=1;
         }
     }
-    return TRUE;
+    return true;
 }
 
 
@@ -1040,19 +1040,19 @@ void do_close(COMMAND_ARGS) {
 }
 
 
-int has_key(char_data *ch, int key) {
+bool has_key(char_data *ch, int key) {
     obj_data* obj;
 
     OBJ_IN_GDLIST(obj, ch->carrying)
-    if(ObjVnum(obj) == key)
-        return 1;
+        if(ObjVnum(obj) == key)
+            return true;
     END;
 
     if ((obj=FindObject(ch->equipment[WEAR_OFFHAND])))
         if(ObjVnum(obj) == key)
-            return 1;
+            return true;
 
-    return(0);
+    return false;
 }
 
 
@@ -1460,27 +1460,27 @@ void do_follow(COMMAND_ARGS) {
     }
 }
 
-int CanFollow(char_data* ch, char_data* leader) {
+bool CanFollow(char_data* ch, char_data* leader) {
     int cl, ll;
 
     if(IS_GOD(ch))	/* gods can follow anyone */
-        return 1;
+        return true;
 
     if (!IS_PC(leader)) {
         send_to_char("You may only follow other players!!\n\r", ch);
-        return 0;
+        return false;
     }
     cl = get_average_level(ch);
     ll = get_average_level(leader);
     if(!MAX_GROUP_RANGE || cl < MAX_FREE_GROUP)
-        return 1;
+        return true;
     if(cl > (ll + MAX_GROUP_RANGE)) {
         send_to_char("You don't wanna follow that wimp.\n\r", ch);
-        return 0;
+        return false;
     }
     if(cl < (ll - MAX_GROUP_RANGE)) {
         send_to_char("They probably go to areas that would get you killed.\n\r", ch);
-        return 0;
+        return false;
     }
-    return 1;
+    return true;
 }

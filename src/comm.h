@@ -7,8 +7,8 @@
 * Copyright 1998-2001 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/11/25 07:06:22 $
-*  $Revision: 1.12 $
+*  $Date: 2002/01/18 15:54:46 $
+*  $Revision: 1.13 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -67,7 +67,7 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets);
 
 int write_to_descriptor(int desc, const char *txt);
 void write_to_q(const char *txt, txt_q *queue);
-int get_from_q(txt_q* queue, char* txt, int max);
+bool get_from_q(txt_q* queue, char* txt, int max);
 
 #define SEND_TO_Q(messg, desc)  write_to_q((messg), &(desc)->output)
 

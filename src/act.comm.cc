@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/04 14:15:40 $
-*  $Revision: 1.33 $
+*  $Date: 2002/11/04 23:01:23 $
+*  $Revision: 1.34 $
  ************************************************************************* */
 
 #include "system.h"
@@ -157,8 +157,8 @@ void do_tell_group(COMMAND_ARGS) {
     tell_one(ch, leader, argument, 1);
 
     EACH_FOLLOWER(leader, f)
-    if(IS_AFFECTED(f, AFF_GROUP))
-        tell_one(ch, f, argument, 1);
+        if(IS_AFFECTED(f, AFF_GROUP))
+            tell_one(ch, f, argument, 1);
     END;
 }
 

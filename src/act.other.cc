@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 12:18:27 $
-*  $Revision: 1.90 $
+*  $Date: 2002/10/23 22:51:59 $
+*  $Revision: 1.91 $
 ************************************************************************* */
 
 #include "system.h"
@@ -46,28 +46,17 @@
 #include "sblock.h"
 #include "shop.h"
 #include "util_num.h"
+#include "vnum.h"
 
 #include <vector>
 #include <stack>
-
-/* external declarations we shouldn't have to make... */
-#ifdef __cplusplus
-extern "C" {
-#endif
-    int strcasecmp(const char*, const char*);
-#ifndef HPUX
-
-    int strncasecmp(const char*, const char*, size_t n);
-#endif
-#ifdef __cplusplus
-}
-#endif
 
 /* forward declarations */
 void FailSteal(char_data* ch, char_data* victim, int percent,
                char* mVict, char* mOthers);
 
 void do_gain(COMMAND_ARGS) {
+    print_log("do_gain called - shouldnt be");
 }
 
 void do_guard(COMMAND_ARGS) {
@@ -252,7 +241,7 @@ void do_save(COMMAND_ARGS) {
       I think I fixed it! if the original body, with no stuff is in room 3,
       then dont save him/her!! 
       */
-    if(!IS_PC(ch) || (ch->in_room == 3))
+    if(!IS_PC(ch) || (ch->in_room == ROOM_STORAGE))
         return;
 
     equip_align_update(ch);
@@ -388,10 +377,10 @@ void do_afk(COMMAND_ARGS) {
     }
 
     CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people)
-    if(ch == v)
-        continue;
-    else if(!is_stealthy(v, ch))
-        act(message, FALSE, ch, 0, v, TO_VICT);
+        if(ch == v)
+            continue;
+        else if(!is_stealthy(v, ch))
+            act(message, FALSE, ch, 0, v, TO_VICT);
     END;
 }
 
@@ -531,14 +520,14 @@ void do_group(COMMAND_ARGS) {
             }
 
             EACH_FOLLOWER(victim, dude)
-            if(IS_AFFECTED(dude, AFF_GROUP)) {
-                char buf[256];
-                snprintf(buf,sizeof(buf),"             $N   [%d,%d,%d]",
-                         GET_HIT(dude),
-                         GET_MANA(dude),
-                         GET_MOVE(dude));
-                act(buf,FALSE,ch, 0, dude, TO_CHAR);
-            }
+                if(IS_AFFECTED(dude, AFF_GROUP)) {
+                    char buf[256];
+                    snprintf(buf,sizeof(buf),"             $N  [%d,%d,%d]",
+                             GET_HIT(dude),
+                             GET_MANA(dude),
+                             GET_MOVE(dude));
+                    act(buf,FALSE,ch, 0, dude, TO_CHAR);
+                }
             END
         }
     } else if (ch->master) {
@@ -546,10 +535,10 @@ void do_group(COMMAND_ARGS) {
             FALSE, ch, 0, 0, TO_CHAR);
     } else if(!strcmp(name, "all")) {
         EACH_FOLLOWER(ch, dude)
-        if(!IS_AFFECTED(dude, AFF_GROUP) &&
-                !IS_SET(dude->mob_act, ACT_TRAILING) &&
-                dude->in_room == ch->in_room)
-            add_group(ch, dude);
+            if(!IS_AFFECTED(dude, AFF_GROUP) &&
+                    !IS_SET(dude->mob_act, ACT_TRAILING) &&
+                    dude->in_room == ch->in_room)
+                add_group(ch, dude);
         END
     } else if (!(victim = get_char_room_vis(ch, name))) {
         send_to_char("No one here by that name.\n\r", ch);
@@ -598,9 +587,9 @@ void do_ungroup(COMMAND_ARGS) {
             FALSE, ch, 0, 0, TO_CHAR);
     } else if(!strcmp(name, "all")) {
         EACH_FOLLOWER(ch, dude)
-        if(IS_AFFECTED(dude, AFF_GROUP) &&
-                !IS_SET(dude->mob_act, ACT_TRAILING))
-            remove_group(ch, dude);
+            if(IS_AFFECTED(dude, AFF_GROUP) &&
+                    !IS_SET(dude->mob_act, ACT_TRAILING))
+                remove_group(ch, dude);
         END;
     } else if (!(victim = get_char_room_vis(ch, name))) {
         send_to_char("No one here by that name.\n\r", ch);
@@ -645,10 +634,10 @@ void do_split(COMMAND_ARGS) {
         members++;
 
     EACH_FOLLOWER(leader, dude)
-    if(IS_AFFECTED(dude, AFF_GROUP) &&
-            dude->in_room == ch->in_room &&
-            IS_PC(dude))
-        members++;
+        if(IS_AFFECTED(dude, AFF_GROUP) &&
+                dude->in_room == ch->in_room &&
+                IS_PC(dude))
+            members++;
     END
 
     if(!members) {
@@ -681,13 +670,13 @@ void do_split(COMMAND_ARGS) {
     }
 
     EACH_FOLLOWER(leader, dude)
-    if(IS_AFFECTED(dude, AFF_GROUP) &&
-            dude->in_room == ch->in_room &&
-            IS_PC(dude) &&
-            can_carry_gold(dude, ch, split, true)) {
-        GET_GOLD(dude) += split;
-        GET_GOLD(ch) -= split;
-    }
+        if(IS_AFFECTED(dude, AFF_GROUP) &&
+                dude->in_room == ch->in_room &&
+                IS_PC(dude) &&
+                can_carry_gold(dude, ch, split, true)) {
+            GET_GOLD(dude) += split;
+            GET_GOLD(ch) -= split;
+        }
     END
 }
 
@@ -769,10 +758,10 @@ void do_recite(COMMAND_ARGS) {
     char buf[MAX_INPUT_LENGTH];
     obj_data *scroll;
     game_data *target;
-    int i, bits, equipped;
+    int i, bits;
     spell_info* spell;
 
-    equipped = FALSE;
+    bool equipped = false;
     target = 0;
 
     if (ch->skills.empty())
@@ -787,7 +776,7 @@ void do_recite(COMMAND_ARGS) {
 
     if (!(scroll = get_obj_in_list_vis(ch,buf,ch->carrying))) {
         scroll = FindObject(ch->equipment[WEAR_OFFHAND]);
-        equipped = TRUE;
+        equipped = true;
         if ((scroll==0) || !isname(buf, OBJ_NAME(scroll))) {
             act("You do not have that item.",FALSE,ch,0,0,TO_CHAR);
             return;

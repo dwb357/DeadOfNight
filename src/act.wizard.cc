@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/04 12:57:31 $
-*  $Revision: 1.220 $
+*  $Date: 2002/11/04 23:01:23 $
+*  $Revision: 1.221 $
 ************************************************************************* */
 
 #include "system.h"
@@ -90,8 +90,7 @@ void stop_all_followers(char_data *ch) {
     EACH_CHARACTER(i) {
         if (i->master==ch->Ident())
             stop_follower(i, false);
-    }
-    END;
+    } END;
 }
 
 void trans_affects(char_data *from, char_data *to) {
@@ -177,7 +176,7 @@ void give_reimb_items(char_data* ch, int level) {
 void do_auth(COMMAND_ARGS) {
     char name[MAX_INPUT_LENGTH];
     char buf[256];
-    int done=FALSE;
+    bool done=false;
     descriptor_data *d;
     int flag = -1;
 
@@ -232,14 +231,14 @@ void do_auth(COMMAND_ARGS) {
     /*
       search through descriptor list for player name
       */
-    done = 0;
+    done = false;
 
     EACH_DESCRIPTOR(d) {
         char_data* tmp_char = FindChar(d->character);
         if((tmp_char) && tmp_char->name &&
                 d->connected == CON_AUTH) {
             if(!name[0] || !str_cmp(GET_IDENT(tmp_char), name)) {
-                done++;
+                done = true;
 
                 if(flag == -2) {
                     print_ch(ch, "%-20s: %s\n\r",
@@ -267,8 +266,7 @@ void do_auth(COMMAND_ARGS) {
                     break;
             }
         }
-    }
-    END;
+    } END;
 
 
     /*
@@ -400,52 +398,52 @@ void do_instazone(COMMAND_ARGS) {
              *  first write out monsters
              */
             CHAR_IN_GDLIST(p, room->people)
-            if (IS_NPC(p)) {
-                com = 'M';
-                arg1 = MobVnum(p);
-                arg2 = mob_index[p->nr].number;
-                arg3 = i;
-                Zwrite(fp, com, 0, arg1, arg2, arg3, GET_NAME(p));
-                for (j = 1; j<MAX_WEAR; j++) {
-                    obj_data* item;
-                    if ((item=FindObject(p->equipment[j]))) {
-                        if (item->item_number >= 0) {
-                            com = 'E';
-                            arg1 = ObjVnum(item);
-                            arg2 = obj_index[item->item_number].number;
-                            arg3 = j;
-                            strncpy(buf, OBJ_SHORT(item),sizeof(buf));
-                            Zwrite(fp, com,1,arg1, arg2, arg3,
-                                   buf);
-                            RecZwriteObj(fp, item);
+                if (IS_NPC(p)) {
+                    com = 'M';
+                    arg1 = MobVnum(p);
+                    arg2 = mob_index[p->nr].number;
+                    arg3 = i;
+                    Zwrite(fp, com, 0, arg1, arg2, arg3, GET_NAME(p));
+                    for (j = 1; j<MAX_WEAR; j++) {
+                        obj_data* item;
+                        if ((item=FindObject(p->equipment[j]))) {
+                            if (item->item_number >= 0) {
+                                com = 'E';
+                                arg1 = ObjVnum(item);
+                                arg2 = obj_index[item->item_number].number;
+                                arg3 = j;
+                                strncpy(buf, OBJ_SHORT(item),sizeof(buf));
+                                Zwrite(fp, com,1,arg1, arg2, arg3,
+                                       buf);
+                                RecZwriteObj(fp, item);
+                            }
                         }
                     }
+                    OBJ_IN_GDLIST(o, p->carrying)
+                        if (o->item_number >= 0) {
+                            com = 'G';
+                            arg1 = ObjVnum(o);
+                            arg2 = obj_index[o->item_number].number;
+                            arg3 = 0;
+                            Zwrite(fp, com, 1, arg1, arg2, arg3, OBJ_SHORT(o));
+                            RecZwriteObj(fp, o);
+                        }
+                    END;
                 }
-                OBJ_IN_GDLIST(o, p->carrying)
-                if (o->item_number >= 0) {
-                    com = 'G';
-                    arg1 = ObjVnum(o);
-                    arg2 = obj_index[o->item_number].number;
-                    arg3 = 0;
-                    Zwrite(fp, com, 1, arg1, arg2, arg3, OBJ_SHORT(o));
-                    RecZwriteObj(fp, o);
-                }
-                END;
-            }
             END;
 
             /*
              *  write out objects in rooms
              */
             OBJ_IN_GDLIST(o, room->contents)
-            if (o->item_number >= 0) {
-                com = 'O';
-                arg1 = ObjVnum(o);
-                arg2 = obj_index[o->item_number].number;
-                arg3 = i;
-                Zwrite(fp, com, 0, arg1, arg2, arg3, OBJ_SHORT(o));
-                RecZwriteObj(fp, o);
-            }
+                if (o->item_number >= 0) {
+                    com = 'O';
+                    arg1 = ObjVnum(o);
+                    arg2 = obj_index[o->item_number].number;
+                    arg3 = i;
+                    Zwrite(fp, com, 0, arg1, arg2, arg3, OBJ_SHORT(o));
+                    RecZwriteObj(fp, o);
+                }
             END;
 
             /*
@@ -679,8 +677,7 @@ void do_trans(COMMAND_ARGS) {
                 act("$n has transferred you!",FALSE,ch,0,victim,TO_VICT);
                 do_look(victim,"",15);
             }
-        }
-        END;
+        } END;
 
         send_to_char("Ok.\n\r",ch);
     }
@@ -755,11 +752,11 @@ void do_at(COMMAND_ARGS) {
 
     /* check if the guy's still there */
     CHAR_IN_GDLIST(target_mob, real_roomp(location)->people)
-    if (ch == target_mob) {
-        char_from_room(ch);
-        char_to_room(ch, original_loc);
-        break;
-    }
+        if (ch == target_mob) {
+            char_from_room(ch);
+            char_to_room(ch, original_loc);
+            break;
+        }
     END;
 }
 
@@ -770,7 +767,7 @@ void do_goto(COMMAND_ARGS) {
     char_data *target_mob;
     obj_data *target_obj;
     room_data* rp;
-    bool new_room = FALSE;
+    bool new_room = false;
 
     if (IS_NPC(ch))
         return;
@@ -800,7 +797,7 @@ void do_goto(COMMAND_ARGS) {
                 send_to_char("You form order out of chaos.\n\r", ch);
                 CreateOneRoom(loc_nr);
                 // the room we're going to is new
-                new_room = TRUE;
+                new_room = true;
 #if HASH
 #else
 
@@ -859,9 +856,9 @@ void do_goto(COMMAND_ARGS) {
 
     if(IS_SET(ch->flags, PLR_STEALTH)) {
         CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people)
-        if((ch != v) && !is_stealthy(v, ch)) {
-            act("$n steps into the shadows.", FALSE, ch, 0, v, TO_VICT);
-        }
+            if((ch != v) && !is_stealthy(v, ch)) {
+                act("$n steps into the shadows.", FALSE, ch, 0, v, TO_VICT);
+            }
         END;
     } else {
         act("$n steps into the shadows.", FALSE, ch, 0, 0, TO_ROOM);
@@ -881,9 +878,9 @@ void do_goto(COMMAND_ARGS) {
 
     if(IS_SET(ch->flags, PLR_STEALTH)) {
         CHAR_IN_GDLIST(v, real_roomp(ch->in_room)->people)
-        if((ch != v) && !is_stealthy(v, ch)) {
-            act("$n slowly fades into existence.", TRUE, ch, 0,v,TO_VICT);
-        }
+            if((ch != v) && !is_stealthy(v, ch)) {
+                act("$n slowly fades into existence.", TRUE, ch, 0,v,TO_VICT);
+            }
         END;
     } else {
         act("$n slowly fades into existence.", TRUE, ch, 0, 0, TO_ROOM);
@@ -1064,31 +1061,31 @@ void do_stat(COMMAND_ARGS) {
 
         sb.append("\n\r------- Chars present -------\n\r");
         CHAR_IN_GDLIST(k, rm->people)
-        if(CAN_SEE(ch, k)) {
-            sb.append(GET_NAME(k));
-            if(IS_NPC(k)) {
-                if(IS_SET(k->mob_act, ACT_POLYSELF))
-                    sb.printf(" (%s) (PC)\n\r",
-                              GET_REAL_NAME(k).c_str());
-                else
-                    sb.append("(MOB)\n\r");
-            } else
-                sb.append("(PC)\n\r");
-        }
+            if(CAN_SEE(ch, k)) {
+                sb.append(GET_NAME(k));
+                if(IS_NPC(k)) {
+                    if(IS_SET(k->mob_act, ACT_POLYSELF))
+                        sb.printf(" (%s) (PC)\n\r",
+                                  GET_REAL_NAME(k).c_str());
+                    else
+                        sb.append("(MOB)\n\r");
+                } else
+                   sb.append("(PC)\n\r");
+            }
         END;
 
         if(!rm->lurkers.empty()) {
             sb.append("\n\r------- Lurkers present -------\n\r");
             CHAR_IN_GDLIST(k, rm->lurkers)
-            sb.append(GET_NAME(k));
-            if(IS_NPC(k)) {
-                if(IS_SET(k->mob_act, ACT_POLYSELF))
-                    sb.printf(" (%s) (PC)\n\r",
-                              GET_REAL_NAME(k).c_str());
-                else
-                    sb.append("(MOB)\n\r");
-            } else
-                sb.append("(PC)\n\r");
+                sb.append(GET_NAME(k));
+                if(IS_NPC(k)) {
+                    if(IS_SET(k->mob_act, ACT_POLYSELF))
+                        sb.printf(" (%s) (PC)\n\r",
+                                  GET_REAL_NAME(k).c_str());
+                    else
+                        sb.append("(MOB)\n\r");
+                } else
+                    sb.append("(PC)\n\r");
             END;
         }
 
@@ -1105,8 +1102,8 @@ void do_stat(COMMAND_ARGS) {
 
         sb.append("\n\r--------- Contents ----------\n\r");
         OBJ_IN_GDLIST(j, rm->contents)
-        sb.append(OBJ_NAME(j));
-        sb.append("\n\r");
+            sb.append(OBJ_NAME(j));
+            sb.append("\n\r");
         END;
 
         sb.append("\n\r------- Exits defined -------\n\r");
@@ -1362,10 +1359,10 @@ void do_stat(COMMAND_ARGS) {
                       (leader ? GET_NAME(leader).c_str() : "NOBODY"));
             sb.append("Followers are:");
             EACH_FOLLOWER(k, fol)
-            if(CAN_SEE(k, fol)) {
-                sb.append("\n\r    ");
-                sb.append(GET_NAME(fol));
-            }
+                if(CAN_SEE(k, fol)) {
+                    sb.append("\n\r    ");
+                    sb.append(GET_NAME(fol));
+                }
             END
         }
 
@@ -1630,18 +1627,17 @@ void do_stat(COMMAND_ARGS) {
             OBJ_IN_GDLIST(obj, j->contains) {
                 sb.append(fname(OBJ_NAME(obj)));
                 sb.append("\n\r");
-            }
-            END;
+            } END;
         } else
             sb.append("Contains: Nothing\n\r");
 
-        found = FALSE;
+        found = false;
         for(unsigned int i = 0 ; i<j->affected.size() ; i++) {
 	    at = &j->affected[i];
             if((at->location != APPLY_NONE) && (at->modifier != 0)) {
                 if (!found) {
                     sb.append("Can affect char:\n\r");
-                    found = TRUE;
+                    found = true;
                 }
                 spell_info* applyspell;
                 snprinttype(at->location,apply_types,buf2,sizeof(buf2));
@@ -2042,8 +2038,7 @@ public:
                                  tmp_char);
                     do_save(tmp_char, "", 69);
                 }
-            }
-            END;
+            } END;
 
             send_to_all_regardless("\n\rThe world explodes, scattering bits of humanity across the universe.\n\r\n\r");
 
@@ -2468,8 +2463,7 @@ void do_csocket(COMMAND_ARGS) {
 
 		return;
 	    }
-	}
-	END;
+	} END;
 
 	send_to_char("Sorry, I couldn't find that socket.\n\r", ch);
     }
@@ -3263,8 +3257,7 @@ void do_restore(COMMAND_ARGS) {
         EACH_CHARACTER(victim) {
             if(IS_PC(victim))
                 restore_one(victim, ch);
-        }
-        END;
+        } END;
     } else if(!strcmp(buf, "room")) {
         room_data*	rp = real_roomp(ch->in_room);
 
@@ -3929,8 +3922,7 @@ void do_judge(COMMAND_ARGS) {
             EACH_CHARACTER(i) {
                 if(MobHasProc(i, bounty_hunter))
                     RemHated(i, ch );
-            }
-            END;
+            } END;
         }//end bigass iff
     }//end long else
 }//end func
@@ -4123,8 +4115,7 @@ void do_bolt(COMMAND_ARGS) {
             char_data* tmp_char = FindChar(i->character);
             if (tmp_char && CAN_SEE(ch,tmp_char))
                 bolt_target(ch, tmp_char);
-        }
-        END;
+        } END;
     } else {
         send_to_char("Oh no you don't!\n\r", ch);
     }

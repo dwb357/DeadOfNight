@@ -2,8 +2,8 @@
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/10/27 05:48:05 $						  *
-*  $Revision: 1.46 $							  *
+*  $Date: 2002/11/01 17:13:21 $						  *
+*  $Revision: 1.47 $							  *
 */
 
 #include "system.h"
@@ -395,7 +395,7 @@ void split_last(const char* src, char* first, char* last) {
         strcpy(first, src);
         last[0] = 0;
     } else {
-        strncpy(first, src, ptr - src);
+        strcpy(first, src);
         first[ptr - src] = 0;
         strcpy(last, ptr + 1);
     }

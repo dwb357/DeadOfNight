@@ -5,8 +5,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/20 22:20:22 $
-*  $Revision: 1.26 $
+*  $Date: 2002/05/20 23:45:42 $
+*  $Revision: 1.27 $
  */
 
 /*
@@ -29,7 +29,7 @@ extern char*	DFLT_DIR;
 /*
 ##  To get rid of tracking (lower cpu)
 */
-extern int	NOTRACK;
+extern bool	NOTRACK;
 extern int	MIN_GLOB_TRACK_LEV;
 
 /*
@@ -40,12 +40,12 @@ extern int	PLAYER_AUTH;
 /*
 ##  To add some commands for locking out specific hosts
 */
-extern int	SITELOCK;
+extern bool	SITELOCK;
 
 /*
 ##  To modify some commands to make item duplication near impossible:
 */
-extern int	NODUPLICATES;
+extern bool	NODUPLICATES;
 
 /*
 ## from here on down is various maximum table sizes and other
@@ -77,7 +77,7 @@ extern int	HIGH_LOG_ALL;
 ## how to deal with damage for M_immune (immunity)
 ## alternatives are (0) or (dam / 4)
 */
-extern int	USE_real_immunity;
+extern bool	USE_real_immunity;
 
 extern int	IMMUNE_DAMAGE(int dam);
 
@@ -89,9 +89,9 @@ extern int	MAX_FREE_GROUP;
 extern int	MAX_GROUP_RANGE;
 
 /*
- * set 1 to take rent out of players bank account.
+ * set true to take rent out of players bank account.
  */
-extern int	PLUNDER_BANK;
+extern bool	PLUNDER_BANK;
 
 /*
  * how much extra to charge a player to repair a weapon
@@ -102,25 +102,18 @@ extern int	SCALE_WEAPON_COST(int cost);
 /*
  * whether or not to include a fancy line editor...
  */
-extern int	LINE_EDITOR;
+extern bool	LINE_EDITOR;
 extern char*	LINE_EDITOR_TOPIC;
-
-/*
- * set to 1 if immortals should be allowed to nohassle players, thus
- * keeping a player from being attacked by agg mobs...
- */
-extern int	NOHASSLE_MORTALS;
-extern int	STEALTH_MORTALS;
 
 /*
  * if mobs should trigger teleport rooms too
  */
-extern int	MOBS_TRIGGER_TELEPORT;
+extern bool	MOBS_TRIGGER_TELEPORT;
 
 /*
  * if objs should trigger teleport rooms too
  */
-extern int	OBJS_TRIGGER_TELEPORT;
+extern bool	OBJS_TRIGGER_TELEPORT;
 
 /*
  * max_exist in .zon file indicates once pre reboot
@@ -136,17 +129,17 @@ extern int	OVERLOAD_PERCENT;
 /*
  * turn whod on and off
  */
-extern int	USE_whod;
+extern bool	USE_whod;
 
 /*
  * turn off imp site checks 
 */
-extern int	IMP_SECURITY;
+extern bool	IMP_SECURITY;
 
 /*
  * shutdown game for high loads
  */
-extern int	lawful;
+extern bool	lawful;
 
 //
 // how much exp can the exp command restore
@@ -156,7 +149,7 @@ extern experience_t MAX_EXP_REIMB;
 /*
  * check for memory leaks when we shut it all down
  */
-extern int	CHECK_MEMORY_LEAKS;
+extern bool	CHECK_MEMORY_LEAKS;
 
 /*
  * timing and game speed things
@@ -207,7 +200,7 @@ extern int	BIND_THRASH_REDUCTION_FACTOR;
 /*
  * Alow players to be ressurrected while not loged in.
  */
-extern int	ALLOW_RES_NOT_PLAYING;
+extern bool	ALLOW_RES_NOT_PLAYING;
 
 /*
  * Maximum Queue length for comm.cc

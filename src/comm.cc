@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:01:01 $
-*  $Revision: 1.71 $
+*  $Date: 2002/10/22 09:33:00 $
+*  $Revision: 1.72 $
 ************************************************************************* */
 
 #include "system.h"
@@ -95,15 +95,6 @@ int numberhosts;
 
 int tics = 0;        /* for extern checkpointing */
 
-/* extern declaration for something that should be in stdlib.h... */
-#ifdef __cplusplus
-extern "C" {
-#endif
-    int strcasecmp(const char* a, const char* b);
-#ifdef __cplusplus
-};
-#endif
-
 /* forward declarations */
 int new_connection(int s);
 int new_descriptor(int s);
@@ -125,14 +116,14 @@ void immortal_prompt(descriptor_data* point);
 ****************************************************************** */
 
 
-int get_from_q(txt_q *queue, char *dest, int max) {
+bool get_from_q(txt_q *queue, char *dest, int max) {
     txt_block *tmp;
     int len;
     bool all = true;
 
     /* Q empty? */
     if (queue->empty())
-        return 0;
+        return false;
     tmp = queue->front();
     len=0;
     if (tmp->text) {
@@ -152,7 +143,7 @@ int get_from_q(txt_q *queue, char *dest, int max) {
     } else
         tmp->start += len;
 
-    return 1;
+    return true;
 }
 
 void write_to_q(const char *txt, txt_q *queue) {
@@ -209,7 +200,7 @@ char *caret_fix(char *prev, char *curr) {
     char *replacer, buff[MAX_INPUT_LENGTH], *mark;
 
     if (*(++curr) == '^')	/* nothing to search for */
-        return (0);
+        return NULL;
 
     if ((replacer = strchr(curr+1, '^')) != 0) {
         *replacer = '\0';	/* replace 2nd ^ with NULL */
@@ -219,18 +210,18 @@ char *caret_fix(char *prev, char *curr) {
         {
             if(strlen(prev) - strlen(curr) + strlen(replacer) + 1
                     > MAX_INPUT_LENGTH)
-                return (0);	/* make sure its not too long */
+                return NULL;	/* make sure its not too long */
             else {
                 strncpy(buff, mark + strlen(curr),sizeof(buff)); /* copy stuff after target to buff */
                 // - potential buffer overrun? probably not ...
                 strcpy(mark, replacer);
                 strcat(mark, buff);
-                return (prev);
+                return prev;
             }
         } else
-            return (0);
+            return NULL;
     } else
-        return (0);
+        return NULL;
 }
 
 
@@ -313,7 +304,7 @@ int init_socket(int port) {
 
                 nonblock(s);
 
-                return(s);
+                return s;
             }
             perror("bind");
             sleep(5);
@@ -340,11 +331,11 @@ int new_connection(int s) {
 
     if ((t = accept(s, (sockaddr*) &isa, &i)) < 0) {
         perror("Accept");
-        return(-1);
+        return -1;
     }
     nonblock(t);
 
-    return(t);
+    return t;
 }
 
 #ifndef HAVE_inet_ntoa
@@ -366,14 +357,14 @@ int new_descriptor(int s) {
     sockaddr_in remote, local;
 
     if ((desc = new_connection(s)) < 0)
-        return (-1);
+        return -1;
 
     if ((maxdesc + 1) >= avail_descs) {
         print_log("Debug Info: maxdesc=%d,avail descs=%d,desc=%d",
                   maxdesc,avail_descs,desc);
         write_to_descriptor(desc, "Sorry.. The game is full...\n\r");
         close(desc);
-        return(0);
+        return 0;
     } else if (desc > maxdesc)
         maxdesc = desc;
 
@@ -403,7 +394,7 @@ int new_descriptor(int s) {
     /* prepend to list */
     descriptor_list.push_back(newd);
 
-    return(0);
+    return 0;
 }
 
 int process_output(descriptor_data *t) {
@@ -411,7 +402,7 @@ int process_output(descriptor_data *t) {
 
     if (t->prompt_timer < 0 && t->connected == CON_PLAYING)
         if (write_to_descriptor(t->descriptor, "\n\r") < 0)
-            return(-1);
+            return -1;
 
     /* Cycle thru output queue */
     while (get_from_q(&t->output, i, sizeof(i)))	{
@@ -422,10 +413,10 @@ int process_output(descriptor_data *t) {
             write_to_q(i,&tmp_desc->output);
         }
         if (write_to_descriptor(t->descriptor, i))
-            return(-1);
+            return -1;
     }
 
-    return(1);
+    return 1;
 }
 
 
@@ -441,13 +432,13 @@ int write_to_descriptor(int desc, const char *txt) {
             if (errno == EWOULDBLOCK)
                 break;
             perror("Write to socket");
-            return(-1);
+            return -1;
         }
         sofar += thisround;
         bytes_written += thisround;
     } while (sofar < total);
 
-    return(0);
+    return 0;
 }
 
 int process_input(descriptor_data *t) {
@@ -501,7 +492,7 @@ int process_input(descriptor_data *t) {
             if(*tmp == '!')
                 strncpy(tmp,t->last_input,sizeof(tmp));
             else
-                strcpy(t->last_input,tmp);
+                strncpy(t->last_input,tmp, sizeof(t->last_input));
 
             write_to_q(tmp, &t->input);
             char_data* snooper;
@@ -540,7 +531,7 @@ int process_input(descriptor_data *t) {
             i = 0;
         }
     }
-    return(1);
+    return 1;
 }
 
 void close_sockets(int s) {
@@ -550,8 +541,7 @@ void close_sockets(int s) {
 
     EACH_DESCRIPTOR(desc) {
         close_socket(desc);
-    }
-    END;
+    } END;
 
     close(s);
 }
@@ -663,8 +653,7 @@ void save_all(void) {
         if ((tmp_char)) {
             SaveChar(NULL, tmp_char, AUTO_RENT, TRUE);
         }
-    }
-    END;
+    } END;
 }
 
 void send_to_all_regardless(const char *messg) {
@@ -674,8 +663,7 @@ void send_to_all_regardless(const char *messg) {
         EACH_DESCRIPTOR(i) {
             if (i->connected == CON_PLAYING)
                 write_to_q(messg, &i->output);
-        }
-        END;
+        } END;
     }
 }
 
@@ -688,8 +676,7 @@ void send_to_all(const char *messg) {
             if (tmp_char && i->connected == CON_PLAYING)
                 if(!IS_WRITING(tmp_char))
                     write_to_q(messg, &i->output);
-        }
-        END;
+        } END;
     }
 }
 
@@ -703,8 +690,7 @@ void send_to_indoor(const char *messg) {
             if (tmp_char && i->connected == CON_PLAYING)
                 if (!OUTSIDE(tmp_char) && !IS_WRITING(tmp_char))
                     write_to_q(messg, &i->output);
-        }
-        END;
+        } END;
     }
 }
 
@@ -717,8 +703,7 @@ void send_to_outdoor(const char *messg) {
             if (tmp_char && i->connected == CON_PLAYING)
                 if (OUTSIDE(tmp_char) && !IS_WRITING(tmp_char))
                     write_to_q(messg, &i->output);
-        }
-        END;
+        } END;
     }
 }
 
@@ -733,8 +718,7 @@ void send_to_except(const char *messg, char_data *ch) {
             if (tmp_char && tmp_desc != i && i->connected == CON_PLAYING
                     && !IS_WRITING(tmp_char))
                 write_to_q(messg, &i->output);
-        }
-        END;
+        } END;
     }
 }
 
@@ -917,8 +901,8 @@ void act(const char *str, int hide_invisible, char_data *ch,
             return;
         }
         CHAR_IN_GDLIST(to, rp->people)
-        if((to != ch) && (to != (char_data*) vict_obj))
-            act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
+            if((to != ch) && (to != (char_data*) vict_obj))
+                act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
         END;
     }
 
@@ -934,8 +918,7 @@ void act(const char *str, int hide_invisible, char_data *ch,
                         to != ch &&
                         to != (char_data*) vict_obj)
                     act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
-            }
-            END_CIZ;
+            } END_CIZ;
         } else {
             EACH_CHARACTER(to) {
                 /* if this is for mortals, elminate the inappropriate ones */
@@ -962,8 +945,7 @@ void act(const char *str, int hide_invisible, char_data *ch,
 
                 /* if we got this far, they might as well see it */
                 act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
-            }
-            END;
+            } END;
         }
 
     }
@@ -1114,9 +1096,9 @@ void sub_write(char *arg, char_data *ch, byte find_invis, byte targets) {
 
     if (IS_SET(targets, TO_ROOM))
         CHAR_IN_GDLIST(to, real_roomp(ch->in_room)->people)
-        if (to != ch && SEND_OKAY(to))
-            sub_write_to_char(to, tokens, otokens, type);
-    END;
+            if (to != ch && SEND_OKAY(to))
+                sub_write_to_char(to, tokens, otokens, type);
+        END;
 }
 
 void immortal_prompt(descriptor_data* point) {

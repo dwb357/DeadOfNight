@@ -2,9 +2,9 @@
   Opinions about things 
   * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 21:59:45 $
+*  $Revision: 1.20 $
 */
 
 #include "system.h"
@@ -40,7 +40,7 @@ void FreeFears(char_data *ch) {
 }
 
 
-int RemHated(char_data *ch, char_data *pud) {
+bool RemHated(char_data *ch, char_data *pud) {
     if (pud) {
         vector<GAMEDATA, ptrfree>::iterator	it = find(ch->hates.clist.begin(),
                 ch->hates.clist.end(),
@@ -56,10 +56,10 @@ int RemHated(char_data *ch, char_data *pud) {
     if (!ch->hatefield)
         REMOVE_BIT(ch->mob_act, ACT_HATEFUL);
 
-    return((pud) ? TRUE : FALSE);
+    return (pud != NULL);
 }
 
-int RemFeared(char_data *ch, char_data *pud) {
+bool RemFeared(char_data *ch, char_data *pud) {
     if (pud) {
         vector<GAMEDATA, ptrfree>::iterator	it = find(ch->fears.clist.begin(),
                 ch->fears.clist.end(),
@@ -75,16 +75,16 @@ int RemFeared(char_data *ch, char_data *pud) {
     if (!ch->hatefield)
         REMOVE_BIT(ch->mob_act, ACT_AFRAID);
 
-    return((pud) ? TRUE : FALSE);
+    return (pud != NULL);
 }
 
 
-int AddHated(char_data *ch, char_data *pud) {
+bool AddHated(char_data *ch, char_data *pud) {
     if(!pud || !ch || ch == pud)
-        return(FALSE);
+        return false;
 
     if(Hates(ch, pud))
-        return FALSE;
+        return false;
 
     ch->hates.clist.push_back(pud->Ident());
 
@@ -93,12 +93,12 @@ int AddHated(char_data *ch, char_data *pud) {
     if (IS_IMMORTAL(pud))
         print_ch(pud, "---%s hates you.\n\r", GET_NAME(ch).c_str());
 
-    return TRUE;
+    return true;
 }
 
-int AddFeared(char_data *ch, char_data *pud) {
+bool AddFeared(char_data *ch, char_data *pud) {
     if(!pud || pud == ch)
-        return FALSE;
+        return false;
 
     ch->fears.clist.push_back(pud->Ident());
 
@@ -109,7 +109,7 @@ int AddFeared(char_data *ch, char_data *pud) {
         print_ch(pud, "---%s fears you, as well they should\n\r",
                  GET_NAME(ch).c_str());
 
-    return TRUE;
+    return true;
 }
 
 
@@ -183,104 +183,104 @@ void RemHatred(char_data *ch, unsigned short bitv) {
 }
 
 
-int Hates(char_data *ch, char_data *v) {
+bool Hates(char_data *ch, char_data *v) {
     if (IS_AFFECTED(ch, AFF_PARALYSIS) || ch == v)
-        return(FALSE);
+        return false;
 
     if (IS_SET(ch->hatefield, HATE_CHAR)) {
         if(find(ch->hates.clist.begin(), ch->hates.clist.end(), v->Ident())
                 != ch->hates.clist.end())
-            return(TRUE);
+            return true;
     }
 
     if (IS_SET(ch->hatefield, HATE_RACE) &&
             ch->hates.race != -1 &&
             ch->hates.race == GET_RACE(v))
-        return(TRUE);
+        return true;
 
     if (IS_SET(ch->hatefield, HATE_SEX) &&
             ch->hates.sex == GET_SEX(v))
-        return(TRUE);
+        return true;
 
     if (IS_SET(ch->hatefield, HATE_GOOD) &&
             ch->hates.good < GET_ALIGNMENT(v))
-        return(TRUE);
+        return true;
 
     if (IS_SET(ch->hatefield, HATE_EVIL) &&
             ch->hates.evil > GET_ALIGNMENT(v))
-        return(TRUE);
+        return true;
 
     if (IS_SET(ch->hatefield, HATE_CLASS) &&
             HasClass(v, ch->hates.clss))
-        return(TRUE);
+        return true;
 
     if (IS_SET(ch->hatefield, HATE_VNUM) &&
             ch->hates.vnum == virt_mobile(v->nr))
-        return(TRUE);
+        return true;
 
-    return(FALSE);
+    return false;
 }
 
-int Fears(char_data *ch, char_data *v) {
+bool Fears(char_data *ch, char_data *v) {
     if (IS_AFFECTED(ch, AFF_PARALYSIS) || !IS_SET(ch->mob_act, ACT_AFRAID))
-        return(FALSE);
+        return false;
 
     if (IS_SET(ch->fearfield, FEAR_CHAR)) {
         if(find(ch->fears.clist.begin(), ch->fears.clist.end(), v->Ident())
                 != ch->fears.clist.end())
-            return TRUE;
+            return true;
     }
 
     if (IS_SET(ch->fearfield, FEAR_RACE) &&
             ch->fears.race != -1 &&
             ch->fears.race == GET_RACE(v))
-        return(TRUE);
+        return true;
 
     if (IS_SET(ch->fearfield, FEAR_SEX) &&
             ch->fears.sex == GET_SEX(v))
-        return(TRUE);
+        return true;
 
     if (IS_SET(ch->fearfield, FEAR_GOOD) &&
             ch->fears.good < GET_ALIGNMENT(v))
-        return(TRUE);
+        return true;
 
     if (IS_SET(ch->fearfield, FEAR_EVIL) &&
             ch->fears.evil > GET_ALIGNMENT(v))
-        return(TRUE);
+        return true;
 
     if (IS_SET(ch->fearfield, FEAR_CLASS) &&
             HasClass(v, ch->fears.clss))
-        return(TRUE);
+        return true;
 
     if (IS_SET(ch->fearfield, FEAR_VNUM) &&
             ch->fears.vnum == virt_mobile(v->nr))
-        return(TRUE);
+        return true;
 
-    return(FALSE);
+    return false;
 }
 
 
 char_data *FindAHatee(char_data *ch) {
     if (ch->in_room < 0)
-        return 0;
+        return NULL;
 
     CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
-    if (Hates(ch, tmp_ch) && CAN_SEE(ch, tmp_ch))
-        return(tmp_ch);
+        if (Hates(ch, tmp_ch) && CAN_SEE(ch, tmp_ch))
+            return tmp_ch;
     END;
 
-    return 0;
+    return NULL;
 }
 
 char_data *FindAFearee(char_data *ch) {
     if (ch->in_room < 0)
-        return 0;
+        return NULL;
 
     CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)
-    if (Fears(ch, tmp_ch) && (CAN_SEE(ch, tmp_ch))) {
-        return(tmp_ch);
-    }
+        if (Fears(ch, tmp_ch) && (CAN_SEE(ch, tmp_ch))) {
+            return tmp_ch;
+        }
     END;
 
-    return 0;
+    return NULL;
 }

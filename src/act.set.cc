@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/04 14:15:41 $
-*  $Revision: 1.67 $
+*  $Date: 2002/11/04 23:01:23 $
+*  $Revision: 1.68 $
 */
 
 #include "system.h"
@@ -47,7 +47,7 @@ enum VariableType
 
 class Variable;
 
-typedef int	(*VariableProc)(char_data* ch,
+typedef bool	(*VariableProc)(char_data* ch,
                             char_data* vict,
                             Variable* var,
                             const char* arg);
@@ -80,34 +80,34 @@ public:
 };
 
 
-static int var_name(char_data* ch,
+static bool var_name(char_data* ch,
                     char_data* vict,
                     Variable* var, const char* arg);
-static int var_title(char_data* ch,
+static bool var_title(char_data* ch,
                     char_data* vict,
                     Variable* var, const char* arg);
-static int var_invis(char_data* ch,
+static bool var_invis(char_data* ch,
                      char_data* vict,
                      Variable* var, const char* arg);
-static int var_trust(char_data* ch,
+static bool var_trust(char_data* ch,
                      char_data* vict,
                      Variable* var, const char* arg);
-static int var_flee(char_data* ch,
+static bool var_flee(char_data* ch,
                     char_data* vict,
                     Variable* var, const char* arg);
-static int var_home(char_data* ch,
+static bool var_home(char_data* ch,
                     char_data* vict,
                     Variable* var, const char* arg);
-static int var_legend(char_data* ch,
+static bool var_legend(char_data* ch,
                       char_data* vict,
                       Variable* var, const char* arg);
-static int var_guild(char_data* ch,
+static bool var_guild(char_data* ch,
                       char_data* vict,
                       Variable* var, const char* arg);
-static int var_glevel(char_data* ch,
+static bool var_glevel(char_data* ch,
                       char_data* vict,
                       Variable* var, const char* arg);
-static int var_anon(char_data* ch,
+static bool var_anon(char_data* ch,
                       char_data* vict,
                       Variable* var, const char* arg);
 
@@ -621,18 +621,18 @@ void do_mortal_set(COMMAND_ARGS) {
     }
 }
 
-static int var_name(char_data* ch,
+static bool var_name(char_data* ch,
                     char_data* vict,
                     Variable* var, const char* arg) {
 
     if(IS_NPC(vict) && (GET_TRUST(ch) == 0)) {
         send_to_char("Nah, mobs like they're OWN names\n\r", ch);
-        return 1;
+        return true;
     }
 
     if( vict == ch && IS_SET(vict->flags, PLR_NOTITLE) && GET_TRUST(ch) == 0) {
         send_to_char("You don't seem able to do that anymore.\n\r", ch );
-        return 1;
+        return true;
     }
 
     sstring_t			name(arg);
@@ -667,34 +667,34 @@ static int var_name(char_data* ch,
     if(name.size() > MAX_NAME_LEN && GET_TRUST(ch) < 1)
     {
 	print_ch(ch, "'%s' is too long\n\r", name.c_str());
-	return 1;
+	return true;
     }
 
     vict->short_descr = name;
 
-    return 1;
+    return true;
 }
 
-static int var_title(char_data* ch,
+static bool var_title(char_data* ch,
                     char_data* vict,
                     Variable* var, const char* arg) {
 
     if( vict == ch && IS_SET(vict->flags, PLR_NOTITLE) && GET_TRUST(ch) == 0)
     {
         send_to_char("You don't seem able to do that anymore.\n\r", ch );
-        return 1;
+        return true;
     }
 
     if(strlen(arg) > (72 - MAX_NAME_LEN) && GET_TRUST(ch) < 1)
     {
 	print_ch(ch, "'%s' is too long.\n\r", arg);
-	return 1;
+	return true;
     }
 
-    return 0;
+    return false;
 }
 
-static int var_invis(char_data* ch,
+static bool var_invis(char_data* ch,
                      char_data* vict,
                      Variable* var, const char* arg) {
     int		invis = 0;
@@ -709,10 +709,10 @@ static int var_invis(char_data* ch,
 
     vict->invis_level = invis;
 
-    return 1;
+    return true;
 }
 
-static int var_trust(char_data* ch,
+static bool var_trust(char_data* ch,
                      char_data* vict,
                      Variable* var, const char* arg) {
     int		trust = atoi(arg);
@@ -727,10 +727,10 @@ static int var_trust(char_data* ch,
 
     vict->trust = trust;
 
-    return 1;
+    return true;
 }
 
-static int var_guild(char_data* ch,
+static bool var_guild(char_data* ch,
                      char_data* vict,
                      Variable* var, const char* arg) {
     int		guild = atoi(arg);
@@ -740,10 +740,10 @@ static int var_guild(char_data* ch,
     else
         vict->guild = guild;
 
-    return 1;
+    return true;
 }
 
-static int var_glevel(char_data* ch,
+static bool var_glevel(char_data* ch,
                      char_data* vict,
                      Variable* var, const char* arg) {
     int		guild_level = atoi(arg);
@@ -753,10 +753,10 @@ static int var_glevel(char_data* ch,
     else
         vict->guild_level = guild_level;
 
-    return 1;
+    return true;
 }
 
-static int var_home(char_data* ch,
+static bool var_home(char_data* ch,
                     char_data* vict,
                     Variable* var, const char* arg) {
     int home = strcmp(".", arg) ? atoi(arg) : ch->in_room;
@@ -766,10 +766,10 @@ static int var_home(char_data* ch,
     else
         vict->hometown = home;
 
-    return 1;
+    return true;
 }
 
-static int var_flee(char_data* ch,
+static bool var_flee(char_data* ch,
                     char_data* vict,
                     Variable* var, const char* arg) {
     int         flee = atoi(arg);
@@ -784,10 +784,10 @@ static int var_flee(char_data* ch,
 
     vict->flee = flee;
 
-    return 1;
+    return true;
 }
 
-static int var_legend(char_data* ch,
+static bool var_legend(char_data* ch,
                       char_data* vict,
                       Variable* var, const char* arg) {
     dword*	ptr = &(vict->*var->offset.mDWord);
@@ -803,10 +803,10 @@ static int var_legend(char_data* ch,
     } else
         send_to_char("argument must be \"on\" or \"off\"\n\r", ch);
 
-    return 1;
+    return true;
 }
 
-static int var_anon(char_data* ch,
+static bool var_anon(char_data* ch,
                       char_data* vict,
                       Variable* var, const char* arg)
 {
@@ -827,5 +827,5 @@ static int var_anon(char_data* ch,
     else
 	send_to_char("value must be \"on\" or \"off\"\n\r", ch);
 
-    return 1;
+    return true;
 }

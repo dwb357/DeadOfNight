@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/10/27 12:59:05 $
-*  $Revision: 1.55 $
+*  $Date: 2002/11/04 12:57:31 $
+*  $Revision: 1.56 $
 */
 
 #include "system.h"
@@ -238,8 +238,7 @@ void Channel::Who(char_data* ch) {
                 print_ch(ch, "%s %s\n\r", GET_NAME(vict).c_str(),
 			 GET_TITLE(vict).c_str());
         }
-    }
-    END;
+    } END;
 }
 
 //
@@ -256,8 +255,7 @@ void Channel::TellAll(char_data* ch, const char* mesg) {
                 Filter(ch, vict, mesg)) {
             Tell(ch, vict, mesg);
         }
-    }
-    END;
+    } END;
 }
 
 //
@@ -321,8 +319,7 @@ void Channel::EmoteAll(char_data* ch, const char* mesg) {
                 Filter(ch, vict, mesg)) {
             Emote(ch, vict, tokens, otokens, type);
         }
-    }
-    END;
+    } END;
 }
 
 //
@@ -358,8 +355,7 @@ void Channel::ActionAll(char_data* ch, const char* mesg) {
                 Filter(ch, vict, mesg)) {
             Action(ch, vict, action, targ);
         }
-    }
-    END;
+    } END;
 }
 
 // chose a valid target for actions/emotes

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:00:17 $
+*  $Revision: 1.52 $
 ************************************************************************* */
 
 #include "system.h"
@@ -39,7 +39,7 @@
 #include "vnum.h"
 #include "util_num.h"
 
-int get(char_data *ch,
+bool get(char_data *ch,
         obj_data *obj_object,
         obj_data *sub_object,
         bool hide_from_others) {
@@ -55,11 +55,11 @@ int get(char_data *ch,
                 if(ScanAffects(ch,obj_object))
                     act("$p disrupts your stealth...",0,ch,obj_object,0,TO_CHAR);
             } else {
-                return 0;
+                return false;
             }
         } else {
             act("$P must be opened first.",1,ch,0,sub_object,TO_CHAR);
-            return 0;
+            return false;
         }
     } else {
         /*  jdb -- 11-9 */
@@ -76,7 +76,7 @@ int get(char_data *ch,
             if(ScanAffects(ch, obj_object))
                 act("$p disrupts your stealth...", 0,ch,obj_object,0,TO_CHAR);
         } else {
-            return 0;
+            return false;
         }
     }
 
@@ -99,7 +99,7 @@ int get(char_data *ch,
 
         extract_obj(obj_object);
     }
-    return 1;
+    return true;
 }
 
 bool get_object(char_data* ch,
@@ -110,29 +110,29 @@ bool get_object(char_data* ch,
       check for a trap (traps fire often)
     */
     if(!IsLevelOk(ch, obj, false))
-        return FALSE;
+        return false;
 
     if (CheckForAnyTrap(ch, obj))
-        return FALSE;
+        return false;
 
     // bypass normal carrying restrictions for money
     if(obj->type_flag != ITEM_MONEY&&!IS_GOD(ch)) {
         if ((IS_CARRYING_N(ch) + 1) > CAN_CARRY_N(ch)) {
             print_ch(ch, "%s : You can't carry that many items.\n\r",
                      OBJ_SHORT(obj).c_str());
-            return FALSE;
+            return false;
         }
 
         if ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) > CAN_CARRY_W(ch)) {
             print_ch(ch,"%s : You can't carry that much weight.\n\r",
                      OBJ_SHORT(obj).c_str());
-            return FALSE;
+            return false;
         }
     }
 
     if (!CAN_WEAR(obj,ITEM_TAKE) && (GET_TRUST(ch)<=TRUST_SAINT)) {
         send_to_char("You can't take that!\n\r", ch);
-        return FALSE;
+        return false;
     }
 
     return get(ch, obj, sub_object, hide_from_others);
@@ -144,8 +144,8 @@ void do_get(COMMAND_ARGS) {
     obj_data *sub;
     obj_data *obj;
     char_data* carrier;
-    bool found = FALSE;
-    bool fail  = FALSE;
+    bool found = false;
+    bool fail  = false;
     int type   = 3;
     char newarg[MAX_INPUT_LENGTH];
     int num, p;
@@ -227,13 +227,13 @@ void do_get(COMMAND_ARGS) {
         /* get all */
     case 1: {
             sub = 0;
-            found = FALSE;
-            fail = FALSE;
+            found = false;
+            fail = false;
             OBJ_IN_GDLIST(obj, real_roomp(ch->in_room)->contents)
-            if (CAN_SEE_OBJ(ch, obj)) {
-                found = TRUE;
-                fail = get_object(ch, obj, NULL, false);
-            }
+                if (CAN_SEE_OBJ(ch, obj)) {
+                    found = true;
+                    fail = get_object(ch, obj, NULL, false);
+                }
             END
 
             if (found)
@@ -245,8 +245,8 @@ void do_get(COMMAND_ARGS) {
         /* get ??? (something) */
     case 2: {
             sub = 0;
-            found = FALSE;
-            fail = FALSE;
+            found = false;
+            fail = false;
             if (getnall(arg1,newarg,sizeof(newarg))) {
                 strncpy(arg1,newarg,sizeof(arg1));
                 num = -1;
@@ -261,13 +261,13 @@ void do_get(COMMAND_ARGS) {
                 obj = get_obj_in_list_vis(ch, arg1,
                                           real_roomp(ch->in_room)->contents);
                 if (obj) {
-                    found = TRUE;
+                    found = true;
                     if(get_object(ch, obj, NULL, false)) {
                         if (num > 0)
                             num--;
                     } else {
                         num = 0;
-                        fail = TRUE;
+                        fail = true;
                     }
                 } else
                     num = 0;
@@ -284,36 +284,36 @@ void do_get(COMMAND_ARGS) {
         break;
         /* get all ??? */
     case 4: {
-            found = FALSE;
-            fail	= FALSE;
+            found = false;
+            fail = false;
             sub = (obj_data *) get_obj_vis_accessible(ch, arg2);
             if (sub) {
                 if (GET_ITEM_TYPE(sub)==ITEM_CONTAINER) {
                     if (IS_SET(sub->value[1], CONT_CLOSED)) {
                         act("$P must be opened first.",1,ch,0,sub,TO_CHAR);
-                        fail = TRUE;
+                        fail = true;
                     } else {
                         OBJ_IN_GDLIST(obj, sub->contains)
-                        /* check for trap (jdb - 11/9) */
-                        if(CAN_SEE_OBJ(ch, obj)) {
-                            found = TRUE;
-                            fail = !get_object(ch, obj, sub, false);
-                        }
+                            /* check for trap (jdb - 11/9) */
+                            if(CAN_SEE_OBJ(ch, obj)) {
+                                found = true;
+                                fail = !get_object(ch, obj, sub, false);
+                            }
                         END;
                     }
                     if (!found && !fail) {
                         print_ch(ch,"You do not see anything in %s.\n\r",
                                  OBJ_SHORT(sub).c_str());
-                        fail = TRUE;
+                        fail = true;
                     }
                 } else {
                     print_ch(ch, "%s is not a container.\n\r",
                              OBJ_SHORT(sub).c_str());
-                    fail = TRUE;
+                    fail = true;
                 }
             } else {
                 print_ch(ch, "You do not see or have the %s.\n\r", arg2);
-                fail = TRUE;
+                fail = true;
             }
         }
         break;
@@ -327,15 +327,15 @@ void do_get(COMMAND_ARGS) {
            */
 
     case 6: {
-            found = FALSE;
-            fail	= FALSE;
+            found = false;
+            fail	= false;
             sub = (obj_data *)
                   get_obj_vis_accessible(ch, arg2);
             if (sub) {
                 if (GET_ITEM_TYPE(sub) == ITEM_CONTAINER) {
                     if (IS_SET(sub->value[1], CONT_CLOSED)) {
                         act("$P must be opened first.",1,ch,0,sub,TO_CHAR);
-                        fail = TRUE;
+                        fail = true;
                         num = 0;
                     } else if (getnall(arg1,newarg,sizeof(newarg))) {
                         num = -1;
@@ -352,12 +352,12 @@ void do_get(COMMAND_ARGS) {
                         obj = get_obj_in_list_vis(ch, arg1,
                                                   sub->contains);
                         if (obj) {
-                            found = TRUE;
+                            found = true;
                             if(get_object(ch, obj, sub, false)) {
                                 if(num>0)
                                     num--;
                             } else {
-                                fail = TRUE;
+                                fail = true;
                                 num = 0;
                             }
                         } else
@@ -371,11 +371,11 @@ void do_get(COMMAND_ARGS) {
                 } else {
                     print_ch(ch, "%s is not a container.\n\r",
                              OBJ_SHORT(sub).c_str());
-                    fail = TRUE;
+                    fail = true;
                 }
             } else {
                 print_ch(ch, "You do not see or have the %s.\n\r", arg2);
-                fail = TRUE;
+                fail = true;
             }
         }
         break;
@@ -487,7 +487,7 @@ void do_drop(COMMAND_ARGS) {
                 send_to_char("You do not seem to have anything.\n\r", ch);
             } else {
                 OBJ_IN_GDLIST(tmp, ch->carrying)
-                drop_object(ch, tmp, false);
+                    drop_object(ch, tmp, false);
                 END;
 
                 if(NODUPLICATES)
@@ -619,7 +619,7 @@ void do_put(COMMAND_ARGS) {
 
 void throw_weapon(obj_data *o, int dir, char_data *targ,
                   char_data *ch, int att_type) {
-    int range, maxrange, found, room;
+    int range, maxrange, room;
     obj_data* item;
 
     maxrange=1;
@@ -628,7 +628,7 @@ void throw_weapon(obj_data *o, int dir, char_data *targ,
             maxrange=item->value[2];
 
     range=0;
-    found=FALSE;
+    bool found=false;
     room=ch->in_room;
 
     while (range<maxrange && !found) {
@@ -638,7 +638,7 @@ void throw_weapon(obj_data *o, int dir, char_data *targ,
             print_ch(ch,"%s from %s flies by!\n\r",
 		     OBJ_SHORT(o).c_str(), dir_from[dir]);
         } else {
-            found=TRUE;
+            found=true;
         }
     }
 

@@ -2,9 +2,9 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:01:08 $
+*  $Revision: 1.29 $
 ************************************************************************* */
 
 #include "system.h"
@@ -66,7 +66,7 @@ void craft_event::process(int now) {
 
             if(!stage->skill)	// done?
             {
-                complete(TRUE);
+                complete(true);
                 delete this;
                 return;
             }
@@ -75,7 +75,7 @@ void craft_event::process(int now) {
                 send_to_char(stage->fail_to_char, ch);
             if(stage->fail_to_room)
                 act(stage->fail_to_room, stage->hide, ch, 0, 0, TO_ROOM);
-            complete(FALSE);
+            complete(false);
             delete this;
             return;
         }

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/24 12:20:48 $
-*  $Revision: 1.178 $
+*  $Date: 2002/11/01 17:12:55 $
+*  $Revision: 1.179 $
  ***************************************************************************/
 
 #include "system.h"
@@ -59,21 +59,12 @@
 #include "CGuild.h"
 #include "util_num.h"
 
-/* external functions we shouldn't have to declare... */
-#ifdef __cplusplus
-extern "C" {
-#endif
-    int strcasecmp(const char*, const char*);
-#ifdef __cplusplus
-}
-#endif
-
 /* intern functions */
 void show_obj_to_char(obj_data *object, char_data *ch, int mode);
 
 
 /* used for shapeshifter form skill */
-int shifter_form_test(int position) {
+bool shifter_form_test(int position) {
     static int test[] =
         {
             WEAR_HANDS, WEAR_FINGER_R, WEAR_FINGER_L, WEAR_WRIST_R, WEAR_WRIST_L,
@@ -83,14 +74,14 @@ int shifter_form_test(int position) {
 
     while (test[i]>=0) {
         if (position==test[i])
-            return (TRUE);
+            return true;
         i++;
     }
 
-    return (FALSE);
+    return false;
 }
 
-int shifter_plate_test(int position) {
+bool shifter_plate_test(int position) {
     static int test[] =
         {
             WEAR_BODY, WEAR_LEGS, WEAR_ARMS, -1
@@ -99,11 +90,11 @@ int shifter_plate_test(int position) {
 
     while (test[i]>=0) {
         if (position==test[i])
-            return (TRUE);
+            return true;
         i++;
     }
 
-    return (FALSE);
+    return false;
 }
 
 void show_form(char_data *looker, char_data *lookee) {
@@ -131,21 +122,20 @@ void show_form(char_data *looker, char_data *lookee) {
 }
 
 void show_equiped(char_data *looker, char_data *lookee) {
-    int i, found;
-
-    found=FALSE;
+    int i;
+    bool found=false;
     for (i=1; i<MAX_WEAR; i++) {
         obj_data* item;
         if (i==WEAR_ONHAND && affected_by_spell(lookee, SKILL_FORM)) {
-            found=TRUE;
+            found=true;
             show_form(looker, lookee);
         } else if (shifter_plate_test(i) && affected_by_spell(lookee, SKILL_PLATE)) {
-            found=TRUE;
+            found=true;
             print_ch(looker, "[%2d] %sformed armor plating\n\r", i, where[i]);
         } else if ((item=FindObject(lookee->equipment[i])) &&
                    ((lookee == looker) ||
                     (CAN_SEE_OBJ(looker, item)))) {
-            found=TRUE;
+            found=true;
             if (i==WEAR_OFFHAND) {
                 if(item->type_flag == ITEM_WEAPON &&
 		   GET_SKILL(lookee, SKILL_DUAL_WIELD))
@@ -179,7 +169,7 @@ obj_data *get_object_in_equip_vis(char_data *ch,
                 if (isname(arg, OBJ_NAME(item)))
                     return item;
 
-    return (0);
+    return NULL;
 }
 
 const sstring_t& find_ex_description(char* word, const vector<extra_descr_data>& list) {
@@ -340,39 +330,40 @@ void show_mult_obj_to_char(obj_data *object, char_data *ch,
 void list_obj_in_room(GDLIST& list, char_data *ch) {
     obj_data  *cond_ptr[50];
     int Inventory_Num = 1, num;
-    int k, cond_top, cond_tot[50], found=FALSE;
+    int k, cond_top, cond_tot[50]; 
+    bool found=false;
 
     cond_top = 0;
 
     OBJ_IN_GDLIST(i, list)
-    if (CAN_SEE_OBJ(ch, i)) {
-        if (cond_top< 50) {
-            found = FALSE;
-            for (k=0;(k<cond_top&& !found);k++) {
-                if (cond_top>0) {
-                    if ((i->item_number == cond_ptr[k]->item_number) &&
-                            (OBJ_DESC(i) && OBJ_DESC(cond_ptr[k]) &&
-                             !strcmp(OBJ_DESC(i),OBJ_DESC(cond_ptr[k])))) {
-                        cond_tot[k] += 1;
-                        found=TRUE;
+        if (CAN_SEE_OBJ(ch, i)) {
+            if (cond_top< 50) {
+                found = false;
+                for (k=0;(k<cond_top&& !found);k++) {
+                    if (cond_top>0) {
+                        if ((i->item_number == cond_ptr[k]->item_number) &&
+                                (OBJ_DESC(i) && OBJ_DESC(cond_ptr[k]) &&
+                                !strcmp(OBJ_DESC(i),OBJ_DESC(cond_ptr[k])))) {
+                            cond_tot[k] += 1;
+                            found=true;
+                        }
                     }
                 }
-            }
-            if (!found) {
-                cond_ptr[cond_top] = i;
-                cond_tot[cond_top] = 1;
-                cond_top+=1;
-            }
-        } else {
-            if ((ITEM_TYPE(i) == ITEM_TRAP) || (GET_TRAP_CHARGES(i) > 0)) {
-                num = number(1,100);
-		if(num > GET_SKILL(ch, SKILL_SEARCH) / 10)
-                    show_obj_to_char(i,ch,0);
+                if (!found) {
+                    cond_ptr[cond_top] = i;
+                    cond_tot[cond_top] = 1;
+                    cond_top+=1;
+                }
             } else {
-                show_obj_to_char(i,ch,0);
+                if ((ITEM_TYPE(i) == ITEM_TRAP) || (GET_TRAP_CHARGES(i) > 0)) {
+                    num = number(1,100);
+                    if(num > GET_SKILL(ch, SKILL_SEARCH) / 10)
+                        show_obj_to_char(i,ch,0);
+                } else {
+                    show_obj_to_char(i,ch,0);
+                }
             }
         }
-    }
     END;
 
     if (cond_top) {
@@ -402,32 +393,33 @@ void list_obj_in_room(GDLIST& list, char_data *ch) {
 
 void list_obj_in_heap(GDLIST& list, char_data *ch) {
     obj_data *cond_ptr[50];
-    int k, cond_top, cond_tot[50], found=FALSE;
+    int k, cond_top, cond_tot[50];
+    bool found=false;
     int Num_Inventory = 1;
     cond_top = 0;
     OBJ_IN_GDLIST(i, list)
-    if (CAN_SEE_OBJ(ch, i)) {
-        if (cond_top< 50) {
-            found = FALSE;
-            for (k=0;(k<cond_top&& !found);k++) {
-                if (cond_top>0) {
-                    if ((i->item_number == cond_ptr[k]->item_number) &&
-                            (OBJ_SHORT(i) && OBJ_SHORT(cond_ptr[k]) &&
-                             (!strcmp(OBJ_SHORT(i),OBJ_SHORT(cond_ptr[k]))))) {
-                        cond_tot[k] += 1;
-                        found=TRUE;
+        if (CAN_SEE_OBJ(ch, i)) {
+            if (cond_top< 50) {
+                found = false;
+                for (k=0;(k<cond_top&& !found);k++) {
+                    if (cond_top>0) {
+                        if ((i->item_number == cond_ptr[k]->item_number) &&
+                                (OBJ_SHORT(i) && OBJ_SHORT(cond_ptr[k]) &&
+                                 (!strcmp(OBJ_SHORT(i),OBJ_SHORT(cond_ptr[k]))))) {
+                            cond_tot[k] += 1;
+                            found=true;
+                        }
                     }
                 }
+                if (!found) {
+                    cond_ptr[cond_top] = i;
+                    cond_tot[cond_top] = 1;
+                    cond_top+=1;
+                }
+            } else {
+                show_obj_to_char(i,ch,2);
             }
-            if (!found) {
-                cond_ptr[cond_top] = i;
-                cond_tot[cond_top] = 1;
-                cond_top+=1;
-            }
-        } else {
-            show_obj_to_char(i,ch,2);
         }
-    }
     END;
 
     if (cond_top) {
@@ -450,7 +442,8 @@ void show_char_to_char(char_data *i,
                        int num) {
     char buf[80];
     sstring_t buffer(i->short_descr);
-    int found = FALSE, percent;
+    bool found = false;
+    int percent;
 
     if (mode == 0)
     {
@@ -647,17 +640,17 @@ void show_char_to_char(char_data *i,
             // Nicer inventory viewing for Imms - Smith
             list_obj_in_heap(i->carrying,ch);
         }
-	else if (can_do(ch, SKILL_STEAL, true) && (ch != i))
-	{
-            found = FALSE;
+        else if (can_do(ch, SKILL_STEAL, true) && (ch != i))
+        {
+            found = false;
             send_to_char("\n\rYou attempt to peek at the inventory:\n\r", ch);
             OBJ_IN_GDLIST(obj, i->carrying)
-            if (CAN_SEE_OBJ(ch, obj) &&
-		number(0,GET_MAX_LEVEL(i)) < GET_MAX_LEVEL(ch)) 
-	    {
-                show_obj_to_char(obj, ch, 1);
-                found = TRUE;
-            }
+                if (CAN_SEE_OBJ(ch, obj) &&
+                    number(0,GET_MAX_LEVEL(i)) < GET_MAX_LEVEL(ch)) 
+                {
+                    show_obj_to_char(obj, ch, 1);
+                    found = true;
+                }
             END;
 
             if (!found)
@@ -674,35 +667,36 @@ void show_char_to_char(char_data *i,
 
 void list_char_in_room(GDLIST& list, char_data *ch) {
     char_data *cond_ptr[50];
-    int k, cond_top, cond_tot[50], found=FALSE;
+    int k, cond_top, cond_tot[50];
+    bool found=false;
 
     cond_top = 0;
 
     CHAR_IN_GDLIST(i, list)
-    if (ch!=i && !RIDDEN(i) &&
-            (CAN_SEE(ch, i) ||
-             (IS_AFFECTED(i, AFF_HIDE) && IS_AFFECTED(ch, AFF_SENSE_LIFE)))) {
-        if ((cond_top< 50) && !MOUNTED(i) && !IS_PC(i)) {
-            found = FALSE;
-            for (k=0;(k<cond_top&& !found);k++) {
-                if (i->nr == cond_ptr[k]->nr &&
-                        (GET_POS(i) == GET_POS(cond_ptr[k])) &&
-                        (i->affected_by==cond_ptr[k]->affected_by) &&
-                        (i->fighting == cond_ptr[k]->fighting) &&
-                        !strcmp(GET_NAME(i), GET_NAME(cond_ptr[k]))) {
-                    cond_tot[k] += 1;
-                    found=TRUE;
+        if (ch!=i && !RIDDEN(i) &&
+                (CAN_SEE(ch, i) ||
+                 (IS_AFFECTED(i, AFF_HIDE) && IS_AFFECTED(ch, AFF_SENSE_LIFE)))) {
+            if ((cond_top< 50) && !MOUNTED(i) && !IS_PC(i)) {
+                found = false;
+                for (k=0;(k<cond_top&& !found);k++) {
+                    if (i->nr == cond_ptr[k]->nr &&
+                            (GET_POS(i) == GET_POS(cond_ptr[k])) &&
+                            (i->affected_by==cond_ptr[k]->affected_by) &&
+                            (i->fighting == cond_ptr[k]->fighting) &&
+                            !strcmp(GET_NAME(i), GET_NAME(cond_ptr[k]))) {
+                        cond_tot[k] += 1;
+                        found=true;
+                    }
                 }
+                if (!found) {
+                    cond_ptr[cond_top] = i;
+                    cond_tot[cond_top] = 1;
+                    cond_top+=1;
+                }
+            } else {
+                show_char_to_char(i,ch,0,1);
             }
-            if (!found) {
-                cond_ptr[cond_top] = i;
-                cond_tot[cond_top] = 1;
-                cond_top+=1;
-            }
-        } else {
-            show_char_to_char(i,ch,0,1);
         }
-    }
     END;
 
     if (cond_top) {
@@ -721,8 +715,8 @@ void list_char_to_char(char_list& list, char_data *ch, int) {
     char_data *i;
 
     CHAR_IN_LIST(i, list)
-    if(ch != i)
-        show_char_to_char(i, ch, 0, 1);
+        if(ch != i)
+            show_char_to_char(i, ch, 0, 1);
     END;
 }
 
@@ -740,11 +734,11 @@ int can_see_linear(char_data *ch, char_data *targ, int *rng, int *dr) {
             if (clearpath(ch, rm,i)) {
                 rm = real_roomp(rm)->dir_option[i]->to_room;
                 CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
-                if ((spud==targ)&&(CAN_SEE(ch,spud))) {
-                    *rng = range;
-                    *dr = i;
-                    return i;
-                }
+                    if ((spud==targ)&&(CAN_SEE(ch,spud))) {
+                        *rng = range;
+                        *dr = i;
+                        return i;
+                    }
                 END;
             }
         }
@@ -765,14 +759,14 @@ char_data *get_char_linear(char_data *ch, const char *arg,
     i = 0;
     range = 0;
     CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
-    if ((isname(arg, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
-        n_sofar++;
-        if (n_sofar==n) {
-            *rf = range;
-            *df = i;
-            return spud;
+        if ((isname(arg, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
+            n_sofar++;
+            if (n_sofar==n) {
+                *rf = range;
+                *df = i;
+                return spud;
+            }
         }
-    }
     END;
 
     for (i=0;i<6;i++) {
@@ -783,14 +777,14 @@ char_data *get_char_linear(char_data *ch, const char *arg,
             if (clearpath(ch, rm,i)) {
                 rm = real_roomp(rm)->dir_option[i]->to_room;
                 CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
-                if ((isname(arg, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
-                    n_sofar++;
-                    if (n_sofar==n) {
-                        *rf = range;
-                        *df = i;
-                        return spud;
+                    if ((isname(arg, GET_IDENT(spud)))&&(CAN_SEE(ch,spud))) {
+                        n_sofar++;
+                        if (n_sofar==n) {
+                            *rf = range;
+                            *df = i;
+                            return spud;
+                        }
                     }
-                }
                 END;
             } else {
                 range = max_range+1;
@@ -836,10 +830,10 @@ void do_scan(COMMAND_ARGS) {
     nfnd = 0;
     /* Check in room first */
     CHAR_IN_GDLIST(spud, real_roomp(ch->in_room)->people)
-    if (spud!=ch && CAN_SEE(ch, spud)) {
-        print_ch(ch, "%30s : right here\n\r", GET_NAME(spud).c_str());
-        nfnd++;
-    }
+        if (spud!=ch && CAN_SEE(ch, spud)) {
+            print_ch(ch, "%30s : right here\n\r", GET_NAME(spud).c_str());
+            nfnd++;
+        }
     END;
 
     for (i=smin;i<=smax;i++) {
@@ -850,12 +844,12 @@ void do_scan(COMMAND_ARGS) {
             if (clearpath(ch, rm,i)) {
                 rm = real_roomp(rm)->dir_option[i]->to_room;
                 CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
-                if (spud!=ch && CAN_SEE(ch, spud)) {
-                    print_ch(ch,"%30s : %s %s\n\r",
-                             GET_NAME(spud).c_str(), 
-			     rng_desc[range], dir_desc[i]);
-                    nfnd++;
-                }
+                    if (spud!=ch && CAN_SEE(ch, spud)) {
+                        print_ch(ch,"%30s : %s %s\n\r",
+                                 GET_NAME(spud).c_str(), 
+                                 rng_desc[range], dir_desc[i]);
+                        nfnd++;
+                    }
                 END;
             } else {
                 range = max_range + 1;
@@ -1100,37 +1094,36 @@ void do_look(COMMAND_ARGS) {
                     /* In inventory */
                     {
                         OBJ_IN_GDLIST(obj, ch->carrying)
-                        if (CAN_SEE_OBJ(ch, obj)) {
-                            desc = find_ex_description(arg2,
-                                                       obj->ex_descriptions);
-                            if (desc != gEmptyString) {
-                                descriptor_data* tmp_desc = FindDescriptor(ch->desc);
-                                if (tmp_desc)
-                                    page_string(tmp_desc, desc, 1);
-                                else
-                                    print_log("funky stuff happening in look at ex_desc in inv");
-                                return;
+                            if (CAN_SEE_OBJ(ch, obj)) {
+                                desc = find_ex_description(arg2,
+                                                           obj->ex_descriptions);
+                                if (desc != gEmptyString) {
+                                    descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+                                    if (tmp_desc)
+                                        page_string(tmp_desc, desc, 1);
+                                    else
+                                        print_log("funky stuff happening in look at ex_desc in inv");
+                                    return;
+                                }
                             }
-                        }
                         END;
-
                     }
 
                     /* Object In room */
                     {
                         OBJ_IN_GDLIST(obj,rp->contents)
-                        if (CAN_SEE_OBJ(ch, obj)) {
-                            desc = find_ex_description(arg2,
-                                                       obj->ex_descriptions);
-                            if (desc != gEmptyString) {
-                                descriptor_data* tmp_desc = FindDescriptor(ch->desc);
-                                if (tmp_desc)
-                                    page_string(tmp_desc, desc, 1);
-                                else
-                                    print_log("funky stuff happening in look at ex_desc on obj in room");
-                                return;
+                            if (CAN_SEE_OBJ(ch, obj)) {
+                                desc = find_ex_description(arg2,
+                                                           obj->ex_descriptions);
+                                if (desc != gEmptyString) {
+                                    descriptor_data* tmp_desc = FindDescriptor(ch->desc);
+                                    if (tmp_desc)
+                                        page_string(tmp_desc, desc, 1);
+                                    else
+                                        print_log("funky stuff happening in look at ex_desc on obj in room");
+                                    return;
+                                }
                             }
-                        }
                         END;
                     }
 
@@ -1627,13 +1620,13 @@ void do_wizhelp(COMMAND_ARGS) {
 }
 
 
-int name_match(const char *match, const char *name) {
+bool name_match(const char *match, const char *name) {
     size_t i;
     for(i=0;i<strlen(match);i++) {
         if(LOWER(match[i])!=LOWER(name[i]))
-            return 0;
+            return false;
     }
-    return 1;
+    return true;
 }
 
 /* new who list with god commands  -DWB
@@ -1642,9 +1635,10 @@ int name_match(const char *match, const char *name) {
  * same arguments for gods */
 void do_who(COMMAND_ARGS) {
     string_block sb;
-    int count, gods, idle, mort, levels, title, hits;
-    int stats, dead, classes, zone, lcount, listed, live;
-    int rname, flags, wanted;
+    int count, classes, lcount, listed, zone; 
+    bool gods, idle, mort, levels, title, hits;
+    bool stats, dead, live;
+    bool rname, flags, wanted;
     char match[MAX_STRING_LENGTH];
     char_data* person;
     char_data* player;
@@ -1652,22 +1646,22 @@ void do_who(COMMAND_ARGS) {
     int godmort, godwho;
 
     /* defaults */
-    godmort = FALSE;		/* one of g/o specified */
-    gods = TRUE;
-    mort = TRUE;
-    levels = FALSE;
-    title = FALSE;
-    hits = FALSE;
-    stats = FALSE;
-    dead = FALSE;
-    live = TRUE;
-    zone = FALSE;
-    idle = FALSE;
-    rname = FALSE;
-    flags = FALSE;
+    godmort = false;		/* one of g/o specified */
+    gods = true;
+    mort = true;
+    levels = false;
+    title = false;
+    hits = false;
+    stats = false;
+    dead = false;
+    live = true;
+    zone = -1;
+    idle = false;
+    rname = false;
+    flags = false;
     classes = 0;
-    godwho = FALSE;
-    wanted = FALSE;
+    godwho = false;
+    wanted = false;
     count = 0;
     lcount = 0;
     listed = 0;
@@ -1677,52 +1671,52 @@ void do_who(COMMAND_ARGS) {
         argument++;
 
     if(IS_GOD(ch) && (*argument == '-')) {
-        godwho = TRUE;
+        godwho = true;
         while(*++argument && !isspace(*argument)) {
             switch(*argument) {
             case 'i':
-                idle = TRUE;
+                idle = true;
                 break;
             case 'l':
-                levels = TRUE;
+                levels = true;
                 break;
             case 't':
-                title = TRUE;
+                title = true;
                 break;
             case 'h':
-                hits = TRUE;
+                hits = true;
                 break;
             case 's':
-                stats = TRUE;
+                stats = true;
                 break;
             case 'd':
-                dead = TRUE;
-                live = FALSE;
+                dead = true;
+                live = false;
                 break;
             case 'z':
-                zone = TRUE;
+                zone = 0;
                 break;
             case 'r':
-                rname = TRUE;
+                rname = true;
                 break;
             case 'a':
-                dead = TRUE;
-                live = TRUE;
+                dead = true;
+                live = true;
                 break;
             case 'f':
-                flags = TRUE;
+                flags = true;
                 break;
             case 'g':
             case 'o':
                 if(!godmort) {
-                    godmort = TRUE;
-                    gods = FALSE;
-                    mort = FALSE;
+                    godmort = true;
+                    gods = false;
+                    mort = false;
                 }
                 if(*argument == 'g')
-                    gods = TRUE;
+                    gods = true;
                 else
-                    mort = TRUE;
+                    mort = true;
                 break;
             case '0':
             case '1':
@@ -1737,7 +1731,7 @@ void do_who(COMMAND_ARGS) {
                 classes |= 1 << (*argument - '0');
                 break;
             case 'w':
-                wanted = TRUE;
+                wanted = true;
                 break;
             default:
                 send_to_char("[-]i=idle l=levels t=title h=hit/mana/move s=stats\n\r",ch);
@@ -1754,16 +1748,16 @@ void do_who(COMMAND_ARGS) {
     /*  check for an arg */
     only_argument(argument, match);
     if(!strcmp(match, "god") || !strcmp(match, "gods")) {
-        mort = FALSE;
+        mort = false;
         match[0] = 0;
     } else if(!strcmp(match, "wanted")) {
-        wanted = TRUE;
+        wanted = true;
         match[0] = 0;
     }
 
-    if((cmd == 234) || zone) {
+    if((cmd == 234) || zone > -1) {
         roomp = real_roomp(ch->in_room);
-        zone = !roomp ? 0 : roomp->zone;
+        zone = !roomp ? -1 : roomp->zone;
     } else
         zone = -1;
 
@@ -1925,8 +1919,7 @@ void do_who(COMMAND_ARGS) {
 
             sb.append("\n\r");
         }
-    }
-    END;
+    } END;
 
     if(!godwho)
         sb.printf("\n\rTotal visible %s: %d\n\r\n\r",
@@ -2007,8 +2000,7 @@ void do_users(COMMAND_ARGS) {
             info->host = "[UNKNOWN]";
 
         info++;
-    }
-    END;
+    } END;
 
     qsort(infos, info - infos, sizeof(*info), users_by_host);
 
@@ -2048,8 +2040,7 @@ static int which_number_mobile(char_data *ch, char_data *mob) {
             if (i==mob)
                 break;
         }
-    }
-    END;
+    } END;
 
     return i ? number : 0;
 }
@@ -2159,8 +2150,7 @@ void do_where(COMMAND_ARGS) {
                                   tmp_char->in_room);
                     }
                 }
-            }
-            END;
+            } END;
             sb.page_string(ch);
         }
     } else {
@@ -2193,8 +2183,7 @@ void do_where(COMMAND_ARGS) {
                             break;
                     }
                 }
-            }
-            END;
+            } END;
 
             if (IS_GOD(ch)) {
                 EACH_OBJECT(k) {
@@ -2208,8 +2197,7 @@ void do_where(COMMAND_ARGS) {
                                 break;
                         }
                     }
-                }
-                END;
+                } END;
             }
         } else if(GET_TRUST(ch) >= TRUST_LORD) {
             int rnum = real_object(vnum);
@@ -2217,8 +2205,7 @@ void do_where(COMMAND_ARGS) {
             EACH_OBJECT(k) {
                 if(k->item_number == rnum)
                     do_where_object(ch, k, 0, &sb);
-            }
-            END;
+            } END;
         }
 
         if (sb.is_empty())
@@ -2632,17 +2619,17 @@ void do_attribute(COMMAND_ARGS) {
 void do_last(COMMAND_ARGS) {
     char name[MAX_INPUT_LENGTH];
     char_data* target;
-    int	loaded;
+    bool	loaded;
 
     while((argument = one_argument(argument, name)) && *name) {
-        loaded = 0;
+        loaded = false;
 
         if(!(target = get_player(ch, name))) {
             if(!(target = LoadChar(NULL, name, READ_PLAYER))) {
                 print_ch(ch, "%s: No Such Player\n\r", name);
                 continue;
             }
-            loaded = 1;
+            loaded = true;
         }
 
         if(target == ch)
@@ -2828,8 +2815,8 @@ void do_keywords(COMMAND_ARGS) {
     if(!rp->contents.empty()) {
         print_ch(ch, "Objects:\n\r");
         OBJ_IN_GDLIST(obj, rp->contents)
-        if(CAN_SEE_OBJ(ch, obj))
-            print_ch(ch, "%s -- %s", OBJ_NAME(obj).c_str(), OBJ_DESC(obj).c_str());
+            if(CAN_SEE_OBJ(ch, obj))
+                print_ch(ch, "%s -- %s", OBJ_NAME(obj).c_str(), OBJ_DESC(obj).c_str());
         END;
 
         if(!rp->people.empty())
@@ -2839,9 +2826,9 @@ void do_keywords(COMMAND_ARGS) {
     if(!rp->people.empty()) {
         print_ch(ch, "Mobiles:\n\r");
         CHAR_IN_GDLIST(targ, rp->people)
-        if((ch != targ) && CAN_SEE(ch, targ))
-            print_ch(ch, "%s -- %s\n\r", GET_IDENT(targ).c_str(),
-		     GET_NAME(targ).c_str());
+            if((ch != targ) && CAN_SEE(ch, targ))
+                print_ch(ch, "%s -- %s\n\r", GET_IDENT(targ).c_str(),
+                         GET_NAME(targ).c_str());
         END;
     }
 }

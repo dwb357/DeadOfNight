@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/29 07:35:02 $
-*  $Revision: 1.25 $
+*  $Author: smith $
+*  $Date: 2002/11/04 12:57:31 $
+*  $Revision: 1.26 $
 ************************************************************************* */
 
 #include "system.h"
@@ -156,7 +156,7 @@ void do_action(COMMAND_ARGS) {
     }
 
     //FIXME: use osay/isay for players once cmdtable can be looked up by
-    //command number;
+    //command number; - if wanted. :P
 
     if (action->char_found)
         only_argument(argument, buf);
