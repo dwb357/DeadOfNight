@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/09 16:56:56 $
-*  $Revision: 1.54 $
+*  $Date: 1997/04/24 06:02:04 $
+*  $Revision: 1.55 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1469,73 +1469,67 @@ void spell_calm(byte level, struct char_data *ch, int type,
 void spell_poly_self(byte level, struct char_data *ch, int type,
    struct char_data *mob, struct obj_data *obj, int poly_type)
 {
-  char buf[256];
+    char buf[256];
       
-  assert(ch);
+    assert(ch);
 
-  if(!ch->desc)
-      return;
+    if(!ch->desc)
+	return;
 
-  /* stop following whomever we were */
-  if (ch->master)
-    stop_follower(ch, NULL, 0);
-  stop_all_followers(ch);
+    /* stop following whomever we were */
+    if (ch->master)
+	stop_follower(ch, NULL, 0);
+    stop_all_followers(ch);
 
-  /* bring the poly form into the room */
-  char_to_room(mob, ch->in_room);
+    /* bring the poly form into the room */
+    char_to_room(mob, ch->in_room);
 
-  /* give all the chars eq/etc to the poly */
-  SwitchStuff(ch, mob);
+    /* give all the chars eq/etc to the poly */
+    SwitchStuff(ch, mob);
 
-  act("$n's flesh melts and flows into the shape of $N",TRUE,ch,0,mob,TO_ROOM);
-  act("Your flesh melts and flows into the shape of $N",TRUE,ch,0,mob,TO_CHAR);
+    /*
+     *  set savings throws, etc, if going into a mob
+     */
+    mob->damnodice=1;
+    mob->damsizedice=2;
+    mob->armor=200;
+    mob->hitroll=mob->damroll=0;
+    mob->apply_saving_throw[0]=0;
+    mob->apply_saving_throw[1]=0;
+    mob->apply_saving_throw[2]=0;
+    mob->apply_saving_throw[3]=0;
+    mob->apply_saving_throw[4]=0;
 
-  /* put the char's original form in storage */
-  char_from_room(ch);
-  char_to_room(ch, ROOM_STORAGE);
+    act("$n's flesh melts and flows into the shape of $N",TRUE,ch,0,mob,TO_ROOM);
+    act("Your flesh melts and flows into the shape of $N",TRUE,ch,0,mob,TO_CHAR);
 
-  /* switch into the mob */
-  push_character(ch, mob);
+    /* put the char's original form in storage */
+    char_from_room(ch);
+    char_to_room(ch, ROOM_STORAGE);
 
-  /* combine names of poly and player */
-  sprintf(buf,"%s %s", GET_IDENT(mob), GET_IDENT(ch));
-  ss_free(mob->name);
-  mob->name = ss_make(buf);
+    /* switch into the mob */
+    push_character(ch, mob);
 
-  /* set the polymorphed flag on the player */
-  mob->mob_act=0;
-  SET_BIT(mob->mob_act, ACT_ISNPC);
-  SET_BIT(mob->mob_act, ACT_POLYSELF);
+    /* combine names of poly and player */
+    sprintf(buf,"%s %s", GET_IDENT(mob), GET_IDENT(ch));
+    ss_free(mob->name);
+    mob->name = ss_make(buf);
 
-  GET_POS(mob)=POSITION_STANDING;
+    /* set the polymorphed flag on the player */
+    mob->mob_act=0;
+    SET_BIT(mob->mob_act, ACT_ISNPC);
+    SET_BIT(mob->mob_act, ACT_POLYSELF);
 
-  if (poly_type==SPELL_TREE)
-  {
-      int i, hits;
+    GET_POS(mob)=POSITION_STANDING;
 
-      mob->mult_att = MIN(5, MAX(1, (GET_MAX_LEVEL(ch)/12)+1));
-      mob->hitroll = MIN(50, GET_MAX_LEVEL(ch)) + number(0, 4);
-      mob->damroll = MIN(50, GET_MAX_LEVEL(ch)) + number(0, 4);
-      mob->damnodice = MIN(5, (GET_MAX_LEVEL(ch) / 10) + 1);
-      mob->damsizedice = MIN(6, (GET_MAX_LEVEL(ch) / 10) + 2);
-      mob->armor = MAX(-200, 200 - (GET_MAX_LEVEL(ch) * 6));
-      
-      for (i = 0, hits = 0; i < 26 && i < GET_MAX_LEVEL(ch); i++)
-	  hits += number(1, 8) + 4;
-      if (GET_MAX_LEVEL(ch) > 25)
-	  hits += 4 * (GET_MAX_LEVEL(ch) - 25);
-      
-      mob->max_hit = hits;
-  }
-
-  /* set new hp proportional to old */
-  mob->hit = (mob->max_hit * GET_HIT(ch)) /
-      (GET_MAX_HIT(ch) ? GET_MAX_HIT(ch) : 1);
-  mob->hit = MIN(mob->max_hit, MAX(1, mob->hit));
+    /* set new hp proportional to old */
+    mob->hit = (mob->max_hit * GET_HIT(ch)) /
+	(GET_MAX_HIT(ch) ? GET_MAX_HIT(ch) : 1);
+    mob->hit = MIN(mob->max_hit, MAX(1, mob->hit));
   
-  use_mana(mob, 30);
+    use_mana(mob, 30);
 
-  WAIT_STATE(mob, PULSE_VIOLENCE*2);
+    WAIT_STATE(mob, PULSE_VIOLENCE*2);
 }
 
 void spell_heroes_feast(byte level, struct char_data *ch, int type,

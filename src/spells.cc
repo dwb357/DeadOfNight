@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1996/10/24 00:28:06 $
-*  $Revision: 1.21 $
+*  $Date: 1996/12/06 06:38:44 $
+*  $Revision: 1.22 $
 ************************************************************************* */
 
 #include "config.h"
@@ -590,30 +590,45 @@ void cast_poly_self(byte level, struct char_data *ch, char *arg, int type,
 void cast_tree(byte level, struct char_data *ch, char *arg, int type,
                struct char_data *tar_ch, struct obj_data *tar_obj)
 {
-  struct char_data *mob;
+    struct char_data *mob;
+    int i, hits;
 
-  if (IS_NPC(ch)) {
-    send_to_char("You don't really want to do that.\n\r",ch);
-    return;
-  }
+    if (IS_NPC(ch)) {
+	send_to_char("You don't really want to do that.\n\r",ch);
+	return;
+    }
   
-  if (!wilderness(ch)) {
-    send_to_char("You must be in the wilderness to become one of nature's creations.\n\r",ch);
-    return;
-  }
+    if (!wilderness(ch)) {
+	send_to_char("You must be in the wilderness to become one of nature's creations.\n\r",ch);
+	return;
+    }
 
-  if (type!=SPELL_TYPE_SPELL) {
-    log("illegal call to tree");
-    return;
-  }
+    if (type!=SPELL_TYPE_SPELL) {
+	log("illegal call to tree");
+	return;
+    }
 
-  if (!(mob=make_mobile(MOB_TREE_POLY, VIRTUAL))) {
-    log ("screwup in tree spell.");
-    send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
-    return;
-  }
+    if (!(mob=make_mobile(MOB_TREE_POLY, VIRTUAL))) {
+	log ("screwup in tree spell.");
+	send_to_char("This spell is experiencing technical difficulty.\n\r", ch);
+	return;
+    }
 
-  spell_poly_self(level, ch, type, mob, 0, SPELL_TREE);
+    /* customize 'er all up special like */
+    mob->mult_att = MIN(5, MAX(1, (GET_MAX_LEVEL(ch)/12)+1));
+    mob->hitroll = MIN(50, GET_MAX_LEVEL(ch)) + number(0, 4);
+    mob->damroll = MIN(50, GET_MAX_LEVEL(ch)) + number(0, 4);
+    mob->damnodice = MIN(5, (GET_MAX_LEVEL(ch) / 10) + 1);
+    mob->damsizedice = MIN(6, (GET_MAX_LEVEL(ch) / 10) + 2);
+    mob->max_hit = dice(MIN(GET_MAX_LEVEL(ch), 25), 8) + GET_MAX_LEVEL(ch) * 4;
+
+    /* bigger trees are more stronger */
+    mob->abilities.str = MIN(25, 10 + GET_MAX_LEVEL(ch) / 5);
+
+    spell_poly_self(level, ch, type, mob, 0, SPELL_TREE);
+
+    /* this has to be done >after< the poly because poly resets it to 200 */
+    mob->armor = MAX(-200, 200 - (GET_MAX_LEVEL(ch) * 6));
 }
 
 void cast_heroes_feast(byte level, struct char_data *ch, char *arg, int type,

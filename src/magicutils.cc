@@ -1,9 +1,9 @@
 /*
 **  magicutils -- stuff that makes the magic files easier to read.
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:33 $
-*  $Revision: 1.9 $
+*  $Author: dwb $
+*  $Date: 1996/11/16 07:15:32 $
+*  $Revision: 1.10 $
 */
 
 #include "config.h"
@@ -69,17 +69,6 @@ void SwitchStuff( struct char_data *giver, struct char_data *taker)
     /*
      *  set savings throws, etc, if going into a mob
      */
-    if (IS_NPC(taker)) {
-	taker->damnodice=1;
-	taker->damsizedice=2;
-	taker->armor=200;
-	taker->hitroll=taker->damroll=0;
-	taker->apply_saving_throw[0]=0;
-	taker->apply_saving_throw[1]=0;
-	taker->apply_saving_throw[2]=0;
-	taker->apply_saving_throw[3]=0;
-	taker->apply_saving_throw[4]=0;
-    }
 
     /*
      *  transfer class, level, spells/skills
@@ -87,7 +76,11 @@ void SwitchStuff( struct char_data *giver, struct char_data *taker)
     taker->trust = giver->trust;
     taker->god_cmds = giver->god_cmds;
     
-    if (IS_NPC(taker)) {
+#if 0
+    /* transfer skills backwards so they learn as well */
+    if (IS_NPC(taker)) 
+#endif
+    {
 	taker->clss = giver->clss;
 	if (!taker->skills)
 	    SpaceForSkills(taker);
@@ -121,8 +114,7 @@ void SwitchStuff( struct char_data *giver, struct char_data *taker)
     if (!IS_NPC(taker))
 	taker->timer=0;
 
-    if (IS_NPC(taker))
-	taker->birth=giver->birth;
+    taker->birth=giver->birth;
 
     /*
      *  transfer special flags and all affects
