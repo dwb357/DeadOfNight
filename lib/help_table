@@ -970,10 +970,10 @@ Commands mainly for social interaction:
  cough      | gibber    | love     | scream  | sulk     | sad
  cringe     | gloat     | moan     | shake   | thank    | die
  crumple    | grin      | mock     | shiver  | tap      | nuzzle
- cry        | grimace   | nod      | shrug   | tackle   | sad
+ cry        | grimace   | nod      | shrug   | tackle   | comb
  cuddle     | bum       | nudge    | sigh    | taunt    | sit
  accuse     | tickle    | whistle  | flirt   | yodel    | pose
- curse      | glare     | massage  | rock    | comb
+ curse      | glare     | massage  | rock
 
   All of these social commands DO work, if you notice any typo's or
 errors please notify your nearest God ASAP!
@@ -2384,7 +2384,7 @@ Syntax: adren <target>
 
   The Psionist uses his mind to excite the recipients mind in such a
 way that adrenaline is released into the their system. The rush of
-adrenalin puts the target in a frenzy causing them to fight fiercely.
+adrenaline puts the target in a frenzy causing them to fight fiercely.
 
 See also: STRENGTH, TOHIT, DAMAGE
 #
@@ -3344,7 +3344,7 @@ See also: POISON GAS, DETECT POISON, REMOVE POISON, PARALYZE,
 #
 "POISON GAS"
 Type:     cleric
-Level:    45
+Level:    50
 Mana:     30
 Syntax:   cas 'poison g'
 Duration: level hours

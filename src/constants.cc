@@ -5,8 +5,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/02/19 23:12:14 $
-*  $Revision: 1.73 $
+*  $Date: 1999/03/05 06:56:04 $
+*  $Revision: 1.74 $
 ************************************************************************* */
 
 #include "config.h"
@@ -59,7 +59,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "The white aura around your body fades.",
     "!Shocking Grasp!",
     "You feel fully rested after your involuntary sleep.",
-    "Your strength seems to wain.",
+    "Your strength seems to wane.",
     "!Summon!",
     "!Electrocute!",
     "!Word of Recall!",
@@ -153,7 +153,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "spell 130 please report.",
     "Your meditative state wears off.",
     "spell 132 please report.",
-    "Your adrenalin rush fades away.",
+    "Your adrenaline rush fades away.",
     "spell 134 please report.",
     "spell 135 please report.",
     "You fade back into visibility.",

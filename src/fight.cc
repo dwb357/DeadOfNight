@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 23:44:43 $
-*  $Revision: 1.191 $
+*  $Date: 1999/06/06 23:52:01 $
+*  $Revision: 1.192 $
 */
 
 #include "config.h"
@@ -1412,9 +1412,9 @@ void dam_message(int dam, char_data *ch, char_data *victim,
        
 	{
 	    72,
-	    "$n annhilates $N with an astounding #w.",
-	    "You annhilate $N with your astounding #w.",
-	    "$n annhilates you with an astounding #w."},
+	    "$n annihilates $N with an astounding #w.",
+	    "You annihilate $N with your astounding #w.",
+	    "$n annihilates you with an astounding #w."},
        
 	{
 	    80,
@@ -1959,6 +1959,16 @@ int LifeSavers(char_data* ch)
 	else
 	{
 	    affected_type* aff;
+
+	    // force poly/shift to return
+	    if(IS_NPC(ch))
+	    {
+		char_data* real = real_character(ch);
+
+		do_return(ch, "", 0);
+
+		ch = real;
+	    }
 
 	    // get rid of all affects and spells on 'em
 	    while((aff = ch->affected) != 0)
