@@ -6,7 +6,7 @@ end
 create CGuild
 	number		2
 	name		"Black Furies"
-	master		"Mo or Cera"
+	master		"Mo"
 	entry		10
 end
 create CGuild
@@ -68,7 +68,7 @@ end
 create CGuild
 	number 	14
 	name	"Lunarians"
-	master	"Ugluk (I think)"
+	master	"Ugluk"
 	entry 	15
 end
 create CGuild
