@@ -23,7 +23,7 @@ int	rnum;
 char*	name;
 
 void WhereDirectory(void);
-void search_object(char_data* ch, const GDLIST& obj);
+void search_object(char_data* ch, const OBJLIST& obj);
 void search_object(char_data* ch, const obj_data* obj);
 void search_player(char_data* ch);
 void Usage(const char* name);
@@ -100,9 +100,9 @@ void search_player(char_data* ch)
     }
 }
 
-void search_object(char_data* ch, const GDLIST& obj)
+void search_object(char_data* ch, const OBJLIST& obj)
 {
-    GDLIST::const_iterator	it;
+    OBJLIST::const_iterator	it;
 
     for(it = obj.begin() ; it != obj.end() ; ++it)
 	search_object(ch, FindObject(*it));
