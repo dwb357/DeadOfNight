@@ -1,2 +1,11 @@
 tinyworld.wld tinyworld.mob tinyworld.zon tinyworld.shp players.d ban.list
 .cvsignore
+bugs
+rooms
+purged
+home
+purge.list
+ideas
+typos
+*.messages
+world
