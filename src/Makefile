@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1995/10/18 15:06:23 $
-#  $Revision: 1.8 $
+#  $Date: 1995/10/18 15:07:49 $
+#  $Revision: 1.9 $
 #
 
 C = cc
@@ -27,9 +27,9 @@ MAKEDEP=gcc
 #SYS_HEADER = s-ultrix.h
 #RANLIB = ranlib
 ## for PC running some linux
-SYS_CFLAGS = -p -m486
+SYS_CFLAGS = -m486
 SYS_HEADER = s-linux.h
-SYS_LDFLAGS = -p -static
+SYS_LDFLAGS = 
 RANLIB = ranlib
 ##
 OPTIMIZE = -O2
