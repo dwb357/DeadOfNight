@@ -3,9 +3,9 @@
 *  Usage: Utility procedures                                              *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: egreen $							  *
-*  $Date: 1996/06/08 22:42:02 $						  *
-*  $Revision: 1.65 $							  *
+*  $Author: dwb $							  *
+*  $Date: 1996/09/24 04:49:03 $						  *
+*  $Revision: 1.66 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1495,8 +1495,12 @@ void CallForGuard(struct char_data *ch, struct char_data *vict,
 
     CHAR_IN_ZONE(ch->in_room, i)
     {
-	if (!IS_PC(i) && (i != ch) && !i->fighting
-	    && !i->hunt_info && number(1, 6) == 1)
+	if (!IS_PC(i) &&
+	    (i != ch) &&
+	    !i->fighting &&
+	    !i->hunt_info &&
+	    !i->master &&
+	    number(1, 6) == 1)
 	{
 	    if (i->nr == type1)
 		SetHunting(i, vict);
