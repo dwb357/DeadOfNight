@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/27 06:20:44 $
-*  $Revision: 1.214.2.1 $
+*  $Date: 2000/01/08 05:31:55 $
+*  $Revision: 1.215.2.4 $
 */
 
 #include "config.h"
@@ -415,23 +415,23 @@ void update_pos(char_data *victim )
 	suffering = false;
 	
 	if(IS_AFFECTED(victim, AFF_PARALYSIS)) 
-	    GET_POS(victim) = POSITION_STUNNED;
+	    SET_POS(victim, POSITION_STUNNED);
 	else if(GET_POS(victim) < POSITION_SLEEPING)
-	    GET_POS(victim) = POSITION_RESTING;
+	    SET_POS(victim, POSITION_RESTING);
     }
     else if(GET_HIT(victim) <= -10)
     {
 	suffering = false;
-	GET_POS(victim) = POSITION_DEAD;
+	SET_POS(victim, POSITION_DEAD);
     }
     else if(GET_HIT(victim) <= -6) 
-	GET_POS(victim) = POSITION_MORTALLYW;
+	SET_POS(victim, POSITION_MORTALLYW);
     else if(GET_HIT(victim) <= -3) 
-	GET_POS(victim) = POSITION_INCAP;
+	SET_POS(victim, POSITION_INCAP);
     else
     {
 	suffering = false;
-	GET_POS(victim) = POSITION_STUNNED;
+	SET_POS(victim, POSITION_STUNNED);
     }
 
     if(suffering)
@@ -660,13 +660,7 @@ void set_fighting(char_data *ch, char_data *vict)
 
     player_attack(ch, vict);
     
-    if(IS_SET(ch->mob_act, ACT_INTER))
-    {
-	send_to_char("Your concentration is broken.\n\r", ch);
-	abort_craft(ch);
-    }
-
-    // we and all our masters lose holy veil, presumably the ordered
+    // we and all our masters lose holy veil, presumably they ordered
     // to this unfriendly act
     if(IsUndead(vict))
     {
@@ -702,7 +696,7 @@ void set_fighting(char_data *ch, char_data *vict)
 	affect_from_char(ch,SPELL_SLEEP);
   
     if(GET_POS(ch) == POSITION_SLEEPING)
-	GET_POS(ch) = POSITION_RESTING;
+	SET_POS(ch, POSITION_RESTING);
     
     ch->fighting = vict->Ident();
 
@@ -758,7 +752,7 @@ void deal_bound(char_data* attacker)
 	    FALSE,victim,0,attacker,TO_VICT);
 	act("$n is thrown to the ground as $N struggles free!",
 	    TRUE,victim,0,attacker,TO_ROOM);
-	GET_POS(victim) = POSITION_SITTING;
+	SET_POS(victim, POSITION_SITTING);
 	victim->binding=0;
 	attacker->binded_by=0;
     }
@@ -855,9 +849,9 @@ void stop_fighting(char_data *ch)
 	ch->desc->wait = 0;
     
     if(GET_POS(ch) == POSITION_SITTING)
-	GET_POS(ch) = POSITION_STANDING;
+	SET_POS(ch, POSITION_STANDING);
     if(GET_POS(ch) == POSITION_STUNNED)
-	GET_POS(ch) = POSITION_STANDING;
+	SET_POS(ch, POSITION_STANDING);
     
     update_pos(ch);
 
@@ -1844,6 +1838,13 @@ int DoDamage(char_data *ch, char_data *v, int dam, int type)
   
     FireShieldCheck(v, ch, type, dam);
   
+    if(IS_SET(v->mob_act, ACT_INTER) &&
+       number(0, 25) > (GET_CON(v) - dam))
+    {
+	send_to_char("Your concentration is broken.\n\r", v);
+	abort_craft(v);
+    }
+
     return FALSE;
 }
 
@@ -2865,6 +2866,10 @@ attack_counts[] =
 
     {	THIEF_LEVEL_IND,	50,	3 },
     {	THIEF_LEVEL_IND,	25,	2 },
+
+    {	CLERIC_LEVEL_IND,	50,	2 },
+
+    {	DRUID_LEVEL_IND,	50,	2 },
 
     {	-1 }
 };

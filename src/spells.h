@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:40 $
-*  $Revision: 1.26.2.1 $
+*  $Date: 2000/01/04 23:39:30 $
+*  $Revision: 1.27.2.1 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -279,6 +279,9 @@
 // vampire skill added 12/26/98
 #define SKILL_SHAPESHIFT	     238
 #define SKILL_BLEED		     239
+
+// new song added 1/4/99
+#define SONG_MANA		     240
 
 #define MAX_SKILLS		     300
 

@@ -343,7 +343,7 @@ Spuelga is here, floating.
 ~
 It looks like a big squid, and very angry about losing its eye.
 ~
-16480 516 -950 A 2
+96 516 -950 A 2
 65 -20 -20 65d8+2954 7d8+34
 3025 0
 7 7 3 4352 0 2145
@@ -441,7 +441,7 @@ sword of Aragorn~
 a sword with a finely inscribed blade lies here.
 ~
 use~
-5 33554497 8193 268435456
+5 33554497 8193 268435523
 0 5 6 3
 10 200000 45000
 A
@@ -467,7 +467,7 @@ Gimli's Axe~
 Gimli's Axe lies here.
 ~
 use~
-5 134217793 16385 268435473
+5 134217793 16385 268435537
 0 4 8 5
 10 200000 20000
 A
@@ -515,7 +515,7 @@ Dark Rider's Sword~
 A Dark Rider's sword lies here, forgotten.
 ~
 use~
-5 33554497 8193 2952790025
+5 33554497 8193 2952790089
 0 5 5 3
 10 200000 40000
 A
@@ -530,7 +530,7 @@ King's Sword~
 The Dark Rider King's sword is here, gathering dust.
 ~
 use~
-5 33554529 24577 2952790907
+5 33554529 24577 2952790139
 0 5 8 3
 12 100000 45000
 A
@@ -547,7 +547,7 @@ King's Gauntlets~
 The Dark Rider King's gauntlets lie here.
 ~
 use~
-9 33554529 129 2952790355
+9 33554529 129 2952790131
 10 10 0 0
 5 25000 88000
 A
@@ -595,7 +595,7 @@ Stolen Sword~
 A forgotten sword of strength lies here.
 ~
 use~
-5 33554466 8193 268435777
+5 33554466 8193 268435521
 0 5 7 3
 10 40000 120000
 A
@@ -623,7 +623,7 @@ Saruman's Plate~
 An old, scarred breastplate lies here.
 ~
 use~
-9 33 9 268435456
+9 33 9 270532609
 20 20 0 0
 40 20000 50000
 A
@@ -636,7 +636,7 @@ Saruman's leggings~
 A pair of leggings lies here, lost.
 ~
 use~
-9 134217794 33 268435456
+9 134217794 33 270532609
 15 15 0 0
 25 20000 50000
 A
@@ -649,7 +649,7 @@ Sleeves of Saruman~
 An pair of sleeves lie here, forgotten long ago.
 ~
 use~
-9 33554496 257 268435456
+9 33554496 257 270532609
 15 15 0 0
 15 15000 60000
 A
@@ -662,7 +662,7 @@ Saruman's Helm~
 An rusted helm lies on the ground.
 ~
 use~
-9 66 17 268435456
+9 66 17 270532609
 5 5 0 0
 5 18000 60000
 A
@@ -675,7 +675,7 @@ Saruman's Gauntlets~
 A pair of gauntlets lie here, rusting in the water.
 ~
 use~
-9 65 129 268436329
+9 65 129 270532609
 10 10 0 0
 5 14000 75000
 A

@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:56:19 $
-*  $Revision: 1.139 $
+*  $Date: 2000/01/01 07:52:28 $
+*  $Revision: 1.140 $
 ************************************************************************* */
 
 #include "config.h"
@@ -91,7 +91,7 @@ public:
 	m_duration = ((GET_MAX_LEVEL(caster) + GET_INT(caster)) -
 		      (GET_MAX_LEVEL(victim) + GET_INT(victim)) - bonus);
 	if(m_duration < 0)
-	    m_duration = 0;
+	    m_duration = 1;
 	m_summoned = summoned;
     }
 
@@ -102,7 +102,7 @@ public:
 	/* charm is special, the duration is just a delay until
 	   we start getting saves, we should probably find a better
 	   way of dealing with this, but for now it works */
-	if(m_duration == 0)
+	if(m_duration == 0 && m_type != SONG_SUGAR_PLUM)
 	{
 	    char_data*	h = holder();
 	    char_data*	c = caster();
@@ -248,7 +248,7 @@ void wind_effect(byte level, char_data *victim)
   send_to_char("You're knocked to the ground by a blast of wind!\n\r", victim);
   act ("$n is knocked to the ground by a blast of wind!",TRUE,victim,0,0,TO_ROOM);
 
-  GET_POS(victim)=POSITION_SITTING;
+  SET_POS(victim, POSITION_SITTING);
 }
 
 /***************************/
@@ -1286,7 +1286,7 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	    GET_EXP(victim)=0;
 	    GET_HIT(victim)=1;
 	    update_regens(victim, updateHP);
-	    GET_POS(victim)=POSITION_STUNNED;
+	    SET_POS(victim, POSITION_STUNNED);
 
 	    act("With mystic power, $n resurrects a corpse.", TRUE, ch,
 		0, 0, TO_ROOM);
@@ -1366,7 +1366,7 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	    GET_HIT(ch) = 1;
 	    update_regens(ch, updateAll);
 
-	    GET_POS(ch) = POSITION_STUNNED;
+	    SET_POS(ch, POSITION_STUNNED);
 	    act("$n collapses from the effort!",TRUE, ch, 0, 0, TO_ROOM);
 	    send_to_char("You collapse from the effort\n\r",ch);
 
@@ -2438,7 +2438,7 @@ void RawSummon(char_data *victim, char_data *ch)
 	use_hp(ch, number(1, 10) * 2);
 	if (GET_HIT(ch) < 0)
 	    GET_HIT(ch) = 0;
-	GET_POS(ch) = POSITION_STUNNED;
+	SET_POS(ch, POSITION_STUNNED);
     }
 
     act("$n disappears suddenly.",TRUE,victim,0,0,TO_ROOM);

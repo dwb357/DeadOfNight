@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 22:06:23 $
-*  $Revision: 1.143 $
+*  $Date: 2000/01/09 22:59:48 $
+*  $Revision: 1.144.4.2 $
  ***************************************************************************/
 
 #include "config.h"
@@ -209,27 +209,31 @@ void show_obj_to_char(obj_data *object, char_data *ch, int mode)
     else if (OBJ_SHORT(object) && ((mode == 1) || (mode == 2) ||
 				   (mode==3) || (mode == 4))) 
 	sb.append(OBJ_SHORT(object));
-    else if (mode == 5) {
-	if (object->type_flag == ITEM_NOTE)  	{
+    else if (mode == 5) 
+    {
+	if (object->type_flag == ITEM_NOTE)  	
+	{
 	    if (OBJ_ACTION(object))
 	    {
 		sb.append("There is something written upon it:\n\r\n\r");
 		sb.append(OBJ_ACTION(object));
-	    }  else {
-		sb.append("It's blank.");
 	    }
-	} else if((object->type_flag != ITEM_DRINKCON)) {
-	    sb.append("You see nothing special..");
-	}  else  {		/* ITEM_TYPE == ITEM_DRINKCON */
-	    sb.append("It looks like a drink container.");
+	    else
+		sb.append("It's blank.");
 	}
+	else if((object->type_flag != ITEM_DRINKCON))
+	    sb.append("You see nothing special..");
+	else		/* ITEM_TYPE == ITEM_DRINKCON */
+	    sb.append("It looks like a drink container.");
     }
 
     sb.truncate("\n\r");
 
-    if (mode != 3) { 
+    if (mode != 3) 
+    { 
 	if (IS_OBJ_STAT(object,ITEM_INVISIBLE))
 	    sb.append(" (invisible)");
+
 	if(IS_AFFECTED(ch, AFF_SENSE_AURA))
 	{
 	    if (IS_SET(object->rest_flags, REST_ANTI_GOOD))
@@ -239,26 +243,38 @@ void show_obj_to_char(obj_data *object, char_data *ch, int mode)
 	    if (IS_OBJ_STAT(object,ITEM_MAGIC))
 		sb.append(" (blue aura)");
 	}
+
 	if (IS_OBJ_STAT(object,ITEM_GLOW))
 	    sb.append(" (glowing)");
+
 	if (IS_OBJ_STAT(object,ITEM_HUM))
 	    sb.append(" (humming)");
-	if (object->type_flag == ITEM_ARMOR) {
-	    if (object->value[0] <
-		(object->value[1] / 4)) {
+
+	if (object->type_flag == ITEM_ARMOR) 
+	{
+	    if (object->value[0] < (object->value[1] / 4))
 		sb.append( " (falling apart)");
-	    } else if (object->value[0] < 
-		       (object->value[1] / 3)) {
+	    else if (object->value[0] < (object->value[1] / 3))
 		sb.append( " (much repair)");
-	    } else if (object->value[0] < 
-		       (object->value[1] / 2)) {
+	    else if (object->value[0] < (object->value[1] / 2))
 		sb.append( " (fair condition)");
-	    } else if  (object->value[0] < 
-			object->value[1]) {
+	    else if  (object->value[0] < object->value[1])
 		sb.append( " (good condition)");
-	    } else {
+	    else
 		sb.append( " (excellent condition)");
-	    }
+	}
+	else if (object->type_flag == ITEM_INSTRUMENT) 
+	{
+	    if (object->value[1] < (object->value[2] / 4))
+		sb.append( " (about to fall apart)");
+	    else if (object->value[1] < (object->value[2] / 3))
+		sb.append( " (in need of tuning)");
+	    else if (object->value[1] < (object->value[2] / 2))
+		sb.append( " (tuned)");
+	    else if  (object->value[1] < object->value[2])
+		sb.append( " (well tuned)");
+	    else
+		sb.append( " (excellent condition)");
 	}
     }
   
@@ -647,7 +663,7 @@ void show_char_to_char(char_data *i,
 	    if (!found) 
 		send_to_char("Nothing\n\r",ch);
 	}
-	else if (HasClass(ch, CLASS_THIEF) && (ch != i))
+	else if (can_do(ch, SKILL_STEAL, true) && (ch != i))
 	{
 	    found = FALSE;
 	    send_to_char

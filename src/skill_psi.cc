@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:18 $
-*  $Revision: 1.42 $
+*  $Date: 1999/12/30 18:09:48 $
+*  $Revision: 1.43.4.1 $
 */
 #include "config.h"
 
@@ -744,7 +744,7 @@ void do_psi_attack (COMMAND_ARGS)
       send_to_char("You land in a heap on the ground!\n\r", victim);
       act("Your mental attack flings $N to the ground!\n\r",TRUE,ch,0,victim,TO_CHAR);
       act("$n lands in a crumpled heap on the ground!\n\r",TRUE,victim,0,ch,TO_ROOM);
-      GET_POS(victim)=POSITION_SITTING;
+      SET_POS(victim, POSITION_SITTING);
     }
 
  

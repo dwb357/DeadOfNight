@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:18 $
-*  $Revision: 1.20 $
+*  $Date: 2000/01/05 22:36:36 $
+*  $Revision: 1.21.4.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -363,11 +363,14 @@ void do_siteban(COMMAND_ARGS)
 
 	SiteBan::writeall(s, "\n\r");
 
-	char*		str = s.str() + s.pcount();
-
-	*str = 0;
-
-	send_to_char(s.str(), ch);
+	if(s.pcount())
+	{
+	    char*		str = s.str() + s.pcount();
+	    *str = 0;
+	    send_to_char(s.str(), ch);
+	}
+	else
+	    send_to_char("No Bans\n\r", ch);
     }
     else if(GET_TRUST(ch) < 5)
     {

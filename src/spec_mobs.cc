@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/27 06:20:49 $
-*  $Revision: 1.110.2.1 $
+*  $Date: 1999/12/30 18:10:13 $
+*  $Revision: 1.111.2.1 $
 */
 
 #include "config.h"
@@ -104,12 +104,12 @@ int mayor(char_data* targ, char_data *ch,
 	break;
     
     case 'W' :
-	GET_POS(targ) = POSITION_STANDING;
+	SET_POS(targ, POSITION_STANDING);
 	act("$n awakens and groans loudly.",FALSE,targ,0,0,TO_ROOM);
 	break;
     
     case 'S' :
-	GET_POS(targ) = POSITION_SLEEPING;
+	SET_POS(targ, POSITION_SLEEPING);
 	act("$n lies down and instantly falls asleep.",
 	    FALSE,targ,0,0,TO_ROOM);
 	break;
@@ -547,8 +547,8 @@ int replicant(char_data* targ,  char_data *ch,
 	    TRUE, targ, 0, 0, TO_ROOM);
 	GET_HIT(targ) = GET_MAX_HIT(targ);
 	update_regens(targ, updateHP);
-	GET_POS(targ) = POSITION_STANDING;
-	GET_POS(mob) = POSITION_STANDING;
+	SET_POS(targ, POSITION_STANDING);
+	SET_POS(mob, POSITION_STANDING);
 	if((ch = FindChar(targ->fighting)) != NULL)
 	{
 	    AddHated(targ, ch);
@@ -1014,7 +1014,7 @@ int banana(char_data* targ, char_data *ch,
 	    TRUE, ch, 0, ch, TO_NOTVICT);
 	act("As you try to leave, you slip on a banana.",
 	    TRUE, ch, 0, ch, TO_VICT);
-	GET_POS(ch) = POSITION_SITTING;
+	SET_POS(ch, POSITION_SITTING);
 
 	return(TRUE); /* stuck */
     }
@@ -2341,7 +2341,7 @@ int trapper(char_data* targ, char_data *ch,
 	    act("$n has suffocated inside $N!",
 		FALSE, tch, 0, targ, TO_ROOM);
 	    act("$n is dead!", FALSE, tch, 0, targ, TO_ROOM);
-	    GET_POS(tch) = POSITION_DEAD;
+	    SET_POS(tch, POSITION_DEAD);
 	    DamageEpilog(ch, tch);
 	}
 	return(TRUE);

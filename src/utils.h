@@ -8,8 +8,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:42 $
-*  $Revision: 1.36.2.1 $
+*  $Date: 1999/12/30 18:11:38 $
+*  $Revision: 1.37.2.1 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -92,7 +92,10 @@ inline int GET_MOB_LEVEL(char_data* ch) {
 
 #define IS_MOB(ch)  (IS_SET((ch)->mob_act, ACT_ISNPC) && ((ch)->nr >-1))
 
-#define GET_POS(ch)     ((ch)->position)
+inline int GET_POS(char_data* ch) {
+    return ch->position;
+}
+extern void SET_POS(char_data* ch, int position);
 
 #define GET_COND(ch, i) ((ch)->conditions[(i)])
 

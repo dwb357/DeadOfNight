@@ -521,7 +521,7 @@ rimmer dall~
 Rimmer Dall~
 Rimmer Dall, the First Seeker stands before you and he doesn't look happy.
 ~
-From the special wolf's head badge you can tell that this is Rimmer Dall,
+>From the special wolf's head badge you can tell that this is Rimmer Dall,
 the First Seeker.  He did not rise to that rank, he really is the first
 to take up the Seeker name and is rumored to be the real leader of the
 federation itself.  The utterance of his name leaves Freeborn quaking in
@@ -2362,8 +2362,8 @@ S
 #4711
 Checkpoint~
   You have reached the checkpoint where the Federation guards and the
-Seekers will decide if you can leave the city or if you are a traitor
-and incarcerate you or worse.  There is still time to turn back. 
+Seekers will decide if you can leave the city or if you are a traitor and
+incarcerate you or worse.  There is still time to turn back. 
 ~
 16 4 -1 1990 4712 3 20 0
 D1
@@ -3713,7 +3713,10 @@ grate up~
 S
 #4770
 By the docks~
-You are standing at the shore of the ocean, the docks immediately west of you.
+You are standing at the shore of the ocean, the busy docks of Tyrsis
+immediately to your west.  The air is filled with the sounds of drunken
+sailors, shouting insults to one another and swapping their vulgar
+stories.  
 ~
 6 0 0
 D1
@@ -3727,10 +3730,10 @@ D3
 S
 #4771
 On the Docks of Tyrsis~
-You are standing on the docks of the famous seaport of Tyrsis.  From here,
-travelers from all over the world can voyage to the lands to the north, and
-these docks receive travelers from all parts of the world.  A boat is tied
-to the west.
+  You are standing on the docks of the famous seaport of Tyrsis.  From
+here, travelers from all over the world can voyage to the lands to the
+north, and these docks receive travelers from all parts of the world.
+Small docks stretch from here to the north, south, and west.
 ~
 6 0 0
 D1
@@ -3740,18 +3743,29 @@ D1
 D3
 ~
 ~
-0 0 4772
+0 0 4786
+D0
+~
+~
+0 0 4788
+D2
+~
+~
+0 0 4787
 S
 #4772
 A boat to the north~
-You stand upon the deck of a ship bound for the northern continent.  It shall
-soon depart.
+You stand upon the deck of a ship bearing the sign "Pangean Transport" on
+its bow.  The crew noisily makes last-minute preparations for the cruise,
+and call out a final departure warning.  The gentle breeze shall make for
+an uneventful journey, and you notice other passengers like yourself
+settling down for a pleasant ride.
 ~
-6 0 -1 60 4773 1 0
+6 0 -1 40 4773 1 0
 D1
 ~
 ~
-0 0 4771
+0 0 4786
 S
 #4773
 The boat pulls away from the docks~
@@ -3819,7 +3833,7 @@ S
 Nearing the docks of Tyrsis~
 Your boat pulls alongside the docks, preparing to land.
 ~
-6 0 -1 30 4771 1 0
+6 0 -1 30 4786 1 0
 S
 #4783
 Outside the Walls of Tyrsis~
@@ -3887,139 +3901,276 @@ chair~
 On closer examination, it looks as if something has made a home in the
 cushions of this chair.~
 S
+#4786
+The Dock to Pangea~
+  It is difficult to squeeze through all the people on this noisy, narrow
+dock.  The largest ship at the docks is moored just to the west, and is
+preparing for departure.  On her bow, a sign reads "Pangean Transport". 
+The crew throws a few last-minute cargo items aboard, and makes one last
+boarding call.
+~
+0 0 0
+D1
+~
+~
+0 0 4771
+D3
+~
+~
+0 0 4772
+S
+#4787
+The Dock to Seaside~
+  The dock is crowded with people.  Sailors, traders, explorers,
+merchants -- all crowd around trying to maneuver on the narrow dock.  A
+ship is readying for departure, and its crew noisily gathers the last of
+the passengers and cargo aboard.  A sign at its bow reads "Seaside -
+Tyrsis".  You'd better hurry if you wish to make this trip!
+~
+0 0 0
+D0
+~
+~
+0 0 4771
+D2
+~
+~
+0 0 4789
+S
+#4788
+On the Docks of Tyrsis~
+  This small dock extends north from the main one, and is empty at the
+moment.  Perhaps a boat will come along eventually to take you to new and
+unexplored lands...
+~
+0 0 0
+D2
+~
+~
+0 0 4771
+S
+#4789
+Ship to Seaside~
+  The crew helps you aboard, and offers you a drink.  The ship is very
+nice and new, and you see the crew begin to raise crisp new sails as the
+ship starts to pull away from the dock.  The deck is clean and offers a
+nice vantage point for the voyage, and most of the other passengers
+decide to sit here and enjoy the ride.
+~
+0 0 -1 40 4790 3 40 0
+D0
+~
+~
+0 0 4787
+S
+#4790
+Out to Sea~
+  The wind picks up and catches the sails, the ship lurches forward, and
+it's smooth sailing!  The crew seems at ease with conditions, though you
+notice a dark cloud just to the north and feel a drop of rain from above. 
+Probably just a shower, though, is the word that passes through the
+crowd, so no worries.
+~
+0 0 -1 40 4791 3 40 0
+S
+#4791
+A Storm At Sea~
+  The black cloud you saw quickly grows in size and practically envelopes
+the surrounding sea!  Rain begins to pour down hard, and the wind picks
+up to gale-force.  Without warning, everything on deck is drenched, and
+the crew is forced to struggle to pull in the sails before the wind rips
+them to shreds!  The captain has a panicky look on his face, as he
+endeavors to regain control of the ship.
+~
+0 0 -1 40 4792 3 40 0
+S
+#4792
+Capsize!~
+  The ropes are hung!  In their hurried effort to pull in the sails, the
+inexperienced crew has gotten the ropes hopelessly tangled.  The sails
+balloon with the hurricane winds, and the ship begins to roll to one
+side.  The deck quickly takes on water, worsening the situation, and
+before you know it a large wave crashes into the portside of the ship,
+causing it to capsize!  You are dumped into the swirling waters as the
+boat begins to break apart.  
+~
+0 0 -1 40 4793 3 0 0
+S
+#4793
+At the Mercy of the Sea~
+  You are carried to and fro, able to reach the surface for only brief
+seconds to take a short breath.  All sense of direction is lost, as the
+sea has its way with you.  The waves carry you up and down in a sickening
+motion, but just as it feels they may never let you rest, the wind dies
+down a bit and the rain stops.  Floating now on the surface, alone and
+weary from the fight, you are greeted by a merciful sun.  Cries for help
+are futile, and you are forced to await the will of the sea.
+~
+0 0 -1 40 4794 3 40 0
+S
+#4794
+Pulled Aboard~
+  Alas, a small fishing boat has spied you and hurries over to offer
+assistance.  They have seen the storm from afar, and marvel at your
+survival!  The nearest dock is that of Seaside, and they offer to take
+you there and are amazed to find that was your destination from the
+beginning!  They offer you warm blankets with which to dry off, and hot
+tea to revive your energy.  Land is not far away!
+~
+0 0 -1 40 4795 3 40 0
+S
+#4795
+Nearing the Seaside Dock~
+  What a tale you will have to tell!  They'll never believe you, but
+nonetheless you can rest with the knowledge that you have overcome
+superhuman odds on this journey!  The boat sidles up the the dock, and
+the fishermen bid you a last farewell and good luck.
+~
+0 0 -1 40 12113 3 40 0
+S
 #LAYOUT
-4653 1 700 700 750 750
-4654 1 700 900 750 950
-4655 1 700 1100 750 1150
-4656 1 700 1300 750 1350
-4657 1 700 1500 750 1550
-4658 1 700 1700 750 1750
-4659 1 700 1900 750 1950
-4660 1 700 2100 750 2150
-4661 1 700 2300 750 2350
-4662 1 700 2500 750 2550
-4663 1 700 2700 750 2750
-4664 1 700 2900 750 2950
-4665 1 700 3100 750 3150
-4666 1 700 3300 750 3350
-4667 1 700 3500 750 3550
-4668 1 700 3700 750 3750
-4669 1 700 3900 750 3950
-4670 1 700 4100 750 4150
-4671 1 500 1300 550 1350
-4672 1 900 1300 950 1350
-4673 1 300 1300 350 1350
-4674 1 1100 1300 1150 1350
-4675 1 500 1700 550 1750
-4676 1 900 1700 950 1750
-4677 1 900 2100 950 2150
-4678 1 500 2100 550 2150
-4679 1 500 2500 550 2550
-4680 1 500 2700 550 2750
-4681 1 500 2900 550 2950
-4682 1 900 2500 950 2550
-4683 1 900 2700 950 2750
-4684 1 900 2900 950 2950
-4685 1 400 1400 450 1450
-4686 1 800 1400 850 1450
-4687 1 600 1400 650 1450
-4688 1 800 1200 850 1250
-4689 1 400 1200 450 1250
-4690 1 600 1200 650 1250
-4691 1 500 1900 550 1950
-4692 1 500 1700 550 1750
-4693 1 300 1900 350 1950
-4694 1 100 1900 150 1950
-4695 1 300 2100 350 2150
-4696 1 400 2000 450 2050
-4697 1 1100 1700 1150 1750
-4698 1 1100 1500 1150 1550
-4699 1 1300 1700 1350 1750
-4700 1 1100 1900 1150 1950
-4701 1 300 2100 350 2150
-4702 1 300 1900 350 1950
-4703 1 100 2100 150 2150
-4704 1 300 2300 350 2350
-4705 1 600 3600 650 3650
-4706 1 600 3800 650 3850
-4707 1 600 4000 650 4050
-4708 1 600 4200 650 4250
-4709 1 600 4400 650 4450
-4710 1 600 4600 650 4650
-4711 1 700 1100 750 1150
-4712 1 700 900 750 950
-4713 1 900 4100 950 4150
-4714 1 800 4200 850 4250
-4715 1 900 3900 950 3950
-4716 1 900 3700 950 3750
-4717 1 500 3700 550 3750
-4718 1 500 3900 550 3950
-4719 1 500 4100 550 4150
-4720 1 1000 4000 1050 4050
-4721 1 1000 3800 1050 3850
-4722 1 1100 3900 1150 3950
-4723 1 1100 4100 1150 4150
-4724 1 600 4800 650 4850
-4725 1 800 3800 850 3850
-4726 1 1100 4300 1150 4350
-4727 1 1100 4500 1150 4550
-4728 1 900 4500 950 4550
-4729 1 900 4300 950 4350
-4730 1 900 4100 950 4150
-4731 1 700 4100 750 4150
-4732 1 700 4300 750 4350
-4733 1 700 4500 750 4550
-4734 1 1300 4500 1350 4550
-4735 1 800 4200 850 4250
-4737 1 400 1800 450 1850
-4738 1 1100 2100 1150 2150
-4739 1 1100 2300 1150 2350
-4740 1 1100 1900 1150 1950
-4741 1 1300 2100 1350 2150
-4742 1 900 2100 950 2150
-4743 1 600 1800 650 1850
-4744 1 800 1800 850 1850
-4745 1 1000 1800 1050 1850
-4746 1 1000 2000 1050 2050
-4747 1 1000 2200 1050 2250
-4748 1 1000 2400 1050 2450
-4749 1 1000 2600 1050 2650
-4750 1 800 2600 850 2650
-4751 1 600 2600 650 2650
-4752 1 1000 2800 1050 2850
-4753 1 1000 3000 1050 3050
-4754 1 1000 3200 1050 3250
-4755 1 1000 3400 1050 3450
-4756 1 1000 3600 1050 3650
-4757 1 1000 1600 1050 1650
-4758 1 1000 1400 1050 1450
-4759 1 1200 1400 1250 1450
-4760 1 1200 1200 1250 1250
-4761 1 1200 1000 1250 1050
-4762 1 1000 1000 1050 1050
-4763 1 800 1000 850 1050
-4764 1 1200 800 1250 850
-4765 1 4850 100 4900 150
-4766 1 1400 1000 1450 1050
-4767 1 1600 1000 1650 1050
-4768 1 1200 600 1250 650
-4769 1 1000 600 1050 650
-4770 1 700 500 750 550
-4771 1 700 300 750 350
+4653 1 700 792 750 842
+4654 1 700 992 750 1042
+4655 1 700 1192 750 1242
+4656 1 700 1392 750 1442
+4657 1 700 1592 750 1642
+4658 1 700 1792 750 1842
+4659 1 700 1992 750 2042
+4660 1 700 2192 750 2242
+4661 1 700 2392 750 2442
+4662 1 700 2592 750 2642
+4663 1 700 2792 750 2842
+4664 1 700 2992 750 3042
+4665 1 700 3192 750 3242
+4666 1 700 3392 750 3442
+4667 1 700 3592 750 3642
+4668 1 700 3792 750 3842
+4669 1 700 3992 750 4042
+4670 1 700 4192 750 4242
+4671 1 500 1392 550 1442
+4672 1 900 1392 950 1442
+4673 1 300 1392 350 1442
+4674 1 1100 1392 1150 1442
+4675 1 500 1792 550 1842
+4676 1 900 1792 950 1842
+4677 1 900 2192 950 2242
+4678 1 500 2192 550 2242
+4679 1 500 2592 550 2642
+4680 1 500 2792 550 2842
+4681 1 500 2992 550 3042
+4682 1 900 2592 950 2642
+4683 1 900 2792 950 2842
+4684 1 900 2992 950 3042
+4685 1 400 1492 450 1542
+4686 1 800 1492 850 1542
+4687 1 600 1492 650 1542
+4688 1 800 1292 850 1342
+4689 1 400 1292 450 1342
+4690 1 600 1292 650 1342
+4691 1 500 1992 550 2042
+4692 1 500 1792 550 1842
+4693 1 300 1992 350 2042
+4694 1 100 1992 150 2042
+4695 1 300 2192 350 2242
+4696 1 400 2092 450 2142
+4697 1 1100 1792 1150 1842
+4698 1 1100 1592 1150 1642
+4699 1 1300 1792 1350 1842
+4700 1 1100 1992 1150 2042
+4701 1 300 2192 350 2242
+4702 1 300 1992 350 2042
+4703 1 100 2192 150 2242
+4704 1 300 2392 350 2442
+4705 1 600 3692 650 3742
+4706 1 600 3892 650 3942
+4707 1 600 4092 650 4142
+4708 1 600 4292 650 4342
+4709 1 600 4492 650 4542
+4710 1 600 4692 650 4742
+4711 1 700 1192 750 1242
+4712 1 700 992 750 1042
+4713 1 900 4192 950 4242
+4714 1 800 4292 850 4342
+4715 1 900 3992 950 4042
+4716 1 900 3792 950 3842
+4717 1 500 3792 550 3842
+4718 1 500 3992 550 4042
+4719 1 500 4192 550 4242
+4720 1 1000 4092 1050 4142
+4721 1 1000 3892 1050 3942
+4722 1 1100 3992 1150 4042
+4723 1 1100 4192 1150 4242
+4724 1 600 4892 650 4942
+4725 1 800 3892 850 3942
+4726 1 1100 4392 1150 4442
+4727 1 1100 4592 1150 4642
+4728 1 900 4592 950 4642
+4729 1 900 4392 950 4442
+4730 1 900 4192 950 4242
+4731 1 700 4192 750 4242
+4732 1 700 4392 750 4442
+4733 1 700 4592 750 4642
+4734 1 1300 4592 1350 4642
+4735 1 800 4292 850 4342
+4737 1 400 1892 450 1942
+4738 1 1100 2192 1150 2242
+4739 1 1100 2392 1150 2442
+4740 1 1100 1992 1150 2042
+4741 1 1300 2192 1350 2242
+4742 1 900 2192 950 2242
+4743 1 600 1892 650 1942
+4744 1 800 1892 850 1942
+4745 1 1000 1892 1050 1942
+4746 1 1000 2092 1050 2142
+4747 1 1000 2292 1050 2342
+4748 1 1000 2492 1050 2542
+4749 1 1000 2692 1050 2742
+4750 1 800 2692 850 2742
+4751 1 600 2692 650 2742
+4752 1 1000 2892 1050 2942
+4753 1 1000 3092 1050 3142
+4754 1 1000 3292 1050 3342
+4755 1 1000 3492 1050 3542
+4756 1 1000 3692 1050 3742
+4757 1 1000 1692 1050 1742
+4758 1 1000 1492 1050 1542
+4759 1 1200 1492 1250 1542
+4760 1 1200 1292 1250 1342
+4761 1 1200 1092 1250 1142
+4762 1 1000 1092 1050 1142
+4763 1 800 1092 850 1142
+4764 1 1200 892 1250 942
+4765 1 4850 192 4900 242
+4766 1 1400 1092 1450 1142
+4767 1 1600 1092 1650 1142
+4768 1 1200 692 1250 742
+4769 1 1000 692 1050 742
+4770 1 700 593 750 643
+4771 1 700 392 750 442
 4772 1 700 100 750 150
-4773 1 4850 100 4900 150
-4774 1 4850 100 4900 150
-4775 1 4850 100 4900 150
-4776 1 4850 100 4900 150
-4777 1 4850 100 4900 150
-4778 1 4850 100 4900 150
-4779 1 4850 100 4900 150
-4780 1 4850 100 4900 150
-4781 1 4850 100 4900 150
-4782 1 4850 100 4900 150
-4783 1 500 1100 550 1150
-4784 1 300 3700 350 3750
-4785 1 1300 2300 1350 2350
+4773 1 4850 192 4900 242
+4774 1 4850 192 4900 242
+4775 1 4850 192 4900 242
+4776 1 4850 192 4900 242
+4777 1 4850 192 4900 242
+4778 1 4850 192 4900 242
+4779 1 4850 192 4900 242
+4780 1 4850 192 4900 242
+4781 1 4850 192 4900 242
+4782 1 4850 192 4900 242
+4783 1 500 1192 550 1242
+4784 1 300 3792 350 3842
+4785 1 1300 2392 1350 2442
+4786 1 700 249 750 299
+4787 1 840 392 890 442
+4788 1 559 392 609 442
+4789 1 967 392 1017 442
+4790 1 1105 369 1155 419
+4791 1 1240 348 1290 398
+4792 1 1372 338 1422 388
+4793 1 1494 330 1544 380
+4794 1 1611 305 1661 355
+4795 1 1729 288 1779 338
 ~
 #ZONE
 #695

@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/17 02:25:17 $
-*  $Revision: 1.71.2.2 $
+*  $Date: 1999/12/30 18:09:15 $
+*  $Revision: 1.72.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -215,7 +215,7 @@ void do_quit(COMMAND_ARGS)
   
     if (GET_POS(ch) < POSITION_STUNNED) 
     {
-	GET_POS(ch) = POSITION_DEAD;
+	SET_POS(ch, POSITION_DEAD);
 	send_to_char("You die before your time!\n\r", ch);
 	DamageEpilog(NULL, ch);
 	return;
@@ -1099,7 +1099,7 @@ void Dismount(char_data *ch, char_data *h, int pos)
 {
     MOUNTED(ch) = 0;
     RIDDEN(h) = 0;
-    GET_POS(ch) = pos;
+    SET_POS(ch, pos);
 }
 
 void do_mount(COMMAND_ARGS)
@@ -1151,7 +1151,7 @@ void do_mount(COMMAND_ARGS)
 		act("As $n tries to mount $N, $N moves out of the way.",
 		    FALSE, ch, 0, horse, TO_NOTVICT);
 		WAIT_STATE(ch, PULSE_VIOLENCE);
-		GET_POS(ch) = POSITION_SITTING;
+		SET_POS(ch, POSITION_SITTING);
 		return;
 	    }
 
@@ -1170,7 +1170,7 @@ void do_mount(COMMAND_ARGS)
 		    FALSE, ch, 0, horse, TO_NOTVICT);
 		act("$n tries to ride you, but falls on $s butt.", 
 		    FALSE, ch, 0, horse, TO_VICT);
-		GET_POS(ch) = POSITION_SITTING;
+		SET_POS(ch, POSITION_SITTING);
 		WAIT_STATE(ch, PULSE_VIOLENCE*2);
 	    }
 	} else {

@@ -2,8 +2,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1999/12/08 08:57:18 $
- *  $Revision: 1.32 $
+ *  $Date: 2000/01/08 05:28:16 $
+ *  $Revision: 1.33.4.1 $
  */
 
 #include "config.h"
@@ -416,7 +416,7 @@ void do_practice(COMMAND_ARGS)
   
     if (!argument || (clss = WhichClass(*argument)) < 0)
     {
-	send_to_char("Which class? Try <m|c|w|t|p|d|s|r|h>\n\r",ch);
+	send_to_char("Which class? Try <m|c|w|t|p|d|s|r|h|b>\n\r",ch);
 	return;
     }
   

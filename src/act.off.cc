@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:27 $
-*  $Revision: 1.28.2.1 $
+*  $Date: 1999/12/30 18:09:14 $
+*  $Revision: 1.29.2.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -244,7 +244,7 @@ void do_flee(COMMAND_ARGS)
   if (GET_POS(ch)<POSITION_STANDING) {
     act("$n scrambles madly to $s feet!",TRUE,ch,0,0,TO_ROOM);
     act("Panic-stricken, you scramble to your feet!",TRUE,ch,0,0,TO_CHAR);
-    GET_POS(ch) = POSITION_STANDING;
+    SET_POS(ch, POSITION_STANDING);
     return;
   }
  

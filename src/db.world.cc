@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:15 $
-*  $Revision: 1.55 $
+*  $Date: 2000/01/05 03:36:54 $
+*  $Revision: 1.56.4.1 $
  */
 
 #include "config.h"
@@ -781,7 +781,12 @@ void reset_zone(int zone, int init)
 		print_log("Door command out of zone: #%d: #%d",
 			  zone, (*cmd).arg1);
 	    }
-	    if((rp = real_roomp((*cmd).arg1)) == NULL)
+	    if((*cmd).arg2 < 0 || (*cmd).arg2 > 5)
+	    {
+		print_log("Illegal door value in D command: %d, %d",
+			  (*cmd).arg1, (*cmd).arg2);
+	    }
+	    else if((rp = real_roomp((*cmd).arg1)) == NULL)
 	    {
 		print_log("Setting door in non-existent room: %d",
 			  (*cmd).arg1);

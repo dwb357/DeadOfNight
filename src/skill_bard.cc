@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/27 06:20:48 $
-*  $Revision: 1.48.2.1 $
+*  $Date: 2000/01/05 00:07:09 $
+*  $Revision: 1.49.2.7 $
 */
 #include "config.h"
 
@@ -97,12 +97,18 @@ public:
     // basic interface for the sing command.  Once we've found the
     // song we wind up in sing(...) for further processing.  This
     // allows individual songs to add conditions.
-    virtual void sing(char_data* bard, const char* args);
+    virtual void	sing(char_data* bard, const char* args);
+
+    // see if any special requirements of the song are met.
+    virtual bool	presing(char_data* bard);
 
     // we've reached a point in the song where the song should
     // actually take affect, see if we've done it right and take
     // affect on somebody
-    virtual bool affect(char_data* ch);
+    virtual bool	affect(char_data* ch);
+
+    // see if we can restart a song that has reached it's end
+    virtual bool	reset(char_data* ch);
 
     // read in the lyrics and other bits of trivia from the data
     // file.  Not sure how truly useful this is, songs are initialized
@@ -336,12 +342,12 @@ void SongInfo::sing(char_data* ch, const char* args)
 	}
 	else
 	    send_to_char(
-		"You do the best you can with no accompaniment\n\r", ch);
+		"You do the best you can with no accompaniment.\n\r", ch);
     }
 
-    // tell the world ALL about it
-    send_to_char("You sing a bardic tale.\n\r", ch);
-    act("$n begins a bardic tale.", FALSE, ch, NULL, NULL, TO_ROOM);
+    // finally check any song-specific requirements
+    if(!presing(ch))
+	return;
 
     // copy appropriate flags from song to our affects
     if(IS_SET(flags, SONG_INTERRUPTIBLE))
@@ -351,11 +357,24 @@ void SongInfo::sing(char_data* ch, const char* args)
     if(IS_SET(flags, SONG_CONCENTRATE))
 	SET_BIT(ch->mob_act, ACT_CONCEN);
 
+    // tell the room ALL about it
+    send_to_char("You sing a bardic tale.\n\r", ch);
+    act("$n begins a bardic tale.", FALSE, ch, NULL, NULL, TO_ROOM);
+
+    // finally, if it's an aggressive song, warn the zone
+    if(targets & TAR_VIOLENT)
+	act("Bardic tunes fill the air.", FALSE, ch, NULL, NULL, ACT_TO_ZONE);
+
     // create the periodic event which will actually do the singing.
     // Note that unlike normal events, we fire songs off with a
     // process so that they immediately sing the first line
     bardic_event_t* event = new bardic_event_t(ch, this, 0);
     event->process(0);
+}
+
+bool SongInfo::presing(char_data* ch)
+{
+    return true;
 }
 
 bool SongInfo::affect(char_data* ch) 
@@ -436,6 +455,11 @@ bool SongInfo::affect(char_data* ch)
     cast(GET_MAX_LEVEL(ch), ch, NULL, SPELL_TYPE_SONG, NULL, NULL);
 
     return true;
+}
+
+bool SongInfo::reset(char_data* ch)
+{
+    return (flags & SONG_REPEAT) != 0;
 }
 
 // glue routine so that SongInfo is a completely local class
@@ -561,7 +585,7 @@ void bardic_event_t::process(int now)
 	// repeating song, set to play it over again from the
 	// start.  Probably should be a way to start a chorus in
 	// the middle, but oh well.
-	if(IS_SET(m_song->flags, SONG_REPEAT))
+	if(m_song->reset(ch))
 	    m_line = 0;
 	else
 	{
@@ -804,7 +828,12 @@ class SPELL_CLASS(sandman) : public SongInfo
 	send_to_char("The lullaby puts you to sleep.\n\r", victim);
 	act("$n lets out a big yawn and goes to sleep.",
 	    TRUE,victim,0,0,TO_ROOM);
-	victim->position=POSITION_SLEEPING;
+	SET_POS(victim, POSITION_SLEEPING);
+
+	if(victim->fighting == ch->Ident())
+	    stop_fighting(ch);
+
+	stop_fighting(victim);
     }
 };
 REGISTER_SONG(sandman, 9);
@@ -1179,8 +1208,13 @@ class SPELL_CLASS(angel) : public SongInfo
 
 	if(GET_HIT(victim) < GET_MAX_HIT(victim))
 	{
-	    act("The soothing tunes of $n heal your wounds.",
-		FALSE, ch, 0, victim, TO_VICT);
+	    if(victim == ch)
+		act("The soothing tunes heal your wounds.",
+		    FALSE, ch, 0, victim, TO_VICT);
+	    else
+		act("The soothing tunes of $n heal your wounds.",
+		    FALSE, ch, 0, victim, TO_VICT);
+
 	    use_hp(victim, -hp);
 	}
     }
@@ -1248,6 +1282,7 @@ class SPELL_CLASS(off_to_war) : public SongInfo
     virtual void spell(byte level, char_data *ch,
 		       int type, char_data *victim,
 		       obj_data *tar_obj) {
+	send_to_char("A glow of power briefly surrounds you.\n\r", victim);
 	add_song_affect(ch,
 			victim,
 			PULSE_PER_MUD_HOUR * (GET_MAX_LEVEL(ch) + 4) / 5,
@@ -1406,6 +1441,80 @@ class SPELL_CLASS(dancing) : public SongInfo
 };
 REGISTER_SONG(dancing, 39);
 
+class SPELL_CLASS(witch) : public SongInfo
+{
+    static byte levels[NCLASS];
+
+ public:
+    SPELL_CLASS(witch)(void)
+	: SongInfo("witch", SONG_MANA, 0, TAR_AREA, levels) {
+    }
+
+    virtual bool presing(char_data* ch) {
+	return reset(ch);
+    }
+
+    virtual bool reset(char_data* ch) {
+	if(GET_MOVE(ch) < 10)
+	{
+	    send_to_char("You're to exhausted to continue.\n\r", ch);
+	    return false;
+	}
+
+	obj_data* mistletoe = get_obj_in_list_num(OBJ_MISTLETOE, ch->carrying);
+
+	if(!mistletoe) {
+	    send_to_char("You're all out of mistletoe.\n\r", ch);
+	    return false;
+	}
+
+	obj_from_char(mistletoe);
+	extract_obj(mistletoe);
+
+	act("$n mixes a concoction of mistletoe and passes it around.",
+	    FALSE, ch, NULL, NULL, TO_ROOM);
+	act("You mix a concoction of mistletoe and pass it around.",
+	    FALSE, ch, NULL, NULL, TO_CHAR);
+
+	return true;
+    }
+
+    virtual void cast(byte level, char_data *ch, const char *arg,
+		      int type, char_data *tar_ch, obj_data *tar_obj) {
+	if(GET_MOVE(ch) < 10)
+	{
+	    act("$n collapses from exhaustion.", 
+		FALSE, ch, NULL, NULL, TO_ROOM);
+	    act("You collapse from exhaustion.",
+		FALSE, ch, NULL, NULL, TO_CHAR);
+	}
+	else
+	    SongInfo::cast(level, ch, arg, type, tar_ch, tar_obj);
+    }
+
+    virtual void spell(byte level, char_data* ch, int type,
+		      char_data* victim, obj_data* tar_obj) {
+	int	mana;
+	mana = (GET_LEVEL(ch, BARD_LEVEL_IND) -
+		levels[BARD_LEVEL_IND]) / 10 + 10;
+
+	if(GET_MOVE(victim) < 10) 
+	{
+	    act("$n collapses from exhaustion.", 
+		FALSE, victim, NULL, NULL, TO_ROOM);
+	    act("You collapse from exhaustion.",
+		FALSE, victim, NULL, NULL, TO_CHAR);
+	    SET_POS(victim, POSITION_SITTING);
+	}
+	else
+	{
+	    use_mana(victim, -mana);
+	    use_move(victim, 5);
+	}
+    }
+};
+REGISTER_SONG(witch, 75);
+
 class instrument : public craft_event
 {
     static craft_stage	stages[];
@@ -1512,7 +1621,7 @@ void do_sing(COMMAND_ARGS)
     argument = get_quoted(argument, title);
     if(!*title)
     {
-	send_to_char("If sing we must then we must have something to sing\n\r",
+	send_to_char("If sing we must then we must have something to sing.\n\r",
 		     ch);
 	return;
     }

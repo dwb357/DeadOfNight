@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:56:20 $
-*  $Revision: 1.51 $
+*  $Date: 1999/12/30 18:09:58 $
+*  $Revision: 1.51.4.1 $
 */
 #include "config.h"
 
@@ -656,7 +656,7 @@ void do_shift(COMMAND_ARGS)
     // shifter didn't originally have
     mob->resist |= mob_immune & ~ch_immune;
 
-    GET_POS(mob) = POSITION_STANDING;
+    SET_POS(mob, POSITION_STANDING);
 
     char_to_room(mob, room);
 
@@ -712,7 +712,7 @@ void do_bind (COMMAND_ARGS)
     act("You try to bind $N but $E throws you off!",FALSE,ch,0,victim,TO_CHAR);
     act("$n tries to bind you but you throw $m off!",FALSE,ch,0,victim,TO_VICT);
     act("$n tries to bind $N but gets thrown off!",TRUE,ch,0,victim,TO_ROOM);
-    GET_POS(ch)=POSITION_SITTING;
+    SET_POS(ch, POSITION_SITTING);
   } else {
     act("You pounce on $N and bind $M in a crushing grip!",FALSE,ch,0,victim,TO_CHAR);
     act("$n pounces on you and binds you in a crushing grip!",FALSE,ch,0,victim,TO_VICT);

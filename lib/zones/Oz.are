@@ -116,7 +116,7 @@ A Munchkin guard is here, carefully watching and grinning slightly.
 The guard sergeant is dressed in blue.  She is a somewhat larger than the
 other munchkins, but she is still attractive.  
 ~
-33554496 262656 1000 A 3
+64 262656 1000 A 3
 60 -20 -20 60d8+2507 6d8+33
 -1 6900 0 4
 7 7 2
@@ -154,7 +154,7 @@ A tall woman dressed in white is here.
 This tall woman is dressed entrely in white.  She looks middle age, and
 has a look of power about her.
 ~
-64 1210073088 1000 A 3
+64 1210056704 1000 A 3
 65 -20 -20 65d8+2954 7d8+34
 12000 0
 7 7 5 524288 0 0
@@ -209,7 +209,7 @@ There is a large lion cringing here.
 This big yellow lion looks like he could easily tear you apart.  He
 doesn't look very fierce though.
 ~
-2098244 1835040 0 A 3
+2097220 1835040 0 A 3
 61 -20 -20 61d8+2593 7d8+30
 -1 8000 0 13
 7 7 4 0 0 262144
@@ -320,7 +320,7 @@ A huge Wurm is gliding throught the water.
 This serpent is darkly colored, and very large.  It has no arms, or legs;
 just head, body, and more body.
 ~
-41975874 33619968 -1000 A 3
+32834 33619968 -1000 A 3
 62 -20 -20 62d8+2681 7d8+31
 -1 9500 0 24
 7 7 3 2048 0 0
@@ -356,7 +356,7 @@ A giant butterfly with yellow wings is hovering here.
 This is the king of the butterflies.  It's yellow wings are huge, it's
 body is huge - it's huge.  Somehow it also appears majestic, and serene.
 ~
-131168 2048 0 A 2
+96 2048 0 A 2
 50 -20 -20 50d8+1721 5d8+28
 -1 0 0 9
 7 7 0
@@ -428,7 +428,7 @@ A Citizen is here, going about his business.
 A male citizen of Emerald City.  Dressed nicely but not richly in dark
 woolen clothes.
 ~
-1092 0 0 A 2
+68 0 0 A 2
 52 -20 -20 52d8+1866 6d8+25
 5000 0
 7 7 1
@@ -446,7 +446,7 @@ A Citizen is here, going about her business.
 A female citizen of Emerald City.  Dressed nicely but not richly in
 woolen clothes.
 ~
-1088 0 0 A 2
+64 0 0 A 2
 52 -20 -20 52d8+1866 6d8+25
 5000 0
 7 7 2
@@ -465,7 +465,7 @@ This filthy, raggedy being looks poor but well-fed, and is dressed in
 darkly colored rags.  You catch a faint scent of filth coming from this
 beggar.
 ~
-1108 1572864 -500 A 1
+84 1572864 -500 A 1
 49 -20 -20 49d8+1650 5d8+27
 5600 0
 7 7 0
@@ -483,7 +483,7 @@ There is someone here dressed in dark flowing clothing.
 From what you can tell,  this person looks very limber and agile.  Dark
 flowing clothing hides most of the bodily features.
 ~
-8388708 35389440 -1000 A 3
+100 35389440 -1000 A 3
 62 -20 -20 62d8+2681 7d8+31
 8000 0
 7 7 0
@@ -500,7 +500,7 @@ A Servant is here, bowing and scraping.
 ~
 This sexless servant wears loose flowing clothing in dark colors.
 ~
-1220 1048576 0 A 2
+196 1048576 0 A 2
 42 -20 -20 42d8+1197 5d8+20
 1000 0
 7 7 0
@@ -519,7 +519,7 @@ This little old man looks nearly harmless.  Light reflects off of his
 bald head.  He is dressed in robes that once were regal, but are now
 little more than rags.
 ~
-66 167864320 0 A 2
+66 167847936 0 A 2
 53 -20 -20 53d8+1941 6d8+26
 1000 0
 6 7 1
@@ -536,7 +536,7 @@ A dark mass of shapeless darkness is here.
 ~
 A shadow within shadows, a dark boiling cloud.  
 ~
-42467938 268700704 -1000 A 3
+524898 268700704 -1000 A 3
 66 -20 -20 66d8+3048 7d8+35
 -1 12000 0 28
 7 7 0
@@ -555,7 +555,7 @@ Neither young nor old, fair nor repulsive, large nor small, the
 Necromancer has a strong, creased face and thick bushy eyebrows. 
 Piercing eyes of crystal grey complete this picture.
 ~
-33554530 308290564 -1000 A 3
+98 308290564 -1000 A 3
 70 -20 -20 70d8+3439 7d8+39
 16000 0
 7 7 1
@@ -573,7 +573,7 @@ There is a Citizen here, who has pale skin and dull eyes.
 Closer examination convinces you that this citizen has recently died. 
 Pale skin, glazed eyes, and signs of recent injury tell the story.
 ~
-8389216 1056 -1000 A 3
+608 1056 -1000 A 3
 65 -20 -20 65d8+2954 7d8+34
 -1 650 0 25
 7 7 0
@@ -590,7 +590,7 @@ Something is here with you.
 ~
 You cannot really see this thing, but you can feel its evil presence.
 ~
-8520290 270533638 -1000 A 3
+610 270533638 -1000 A 3
 60 -20 -20 60d8+2507 6d8+33
 -1 5800 0 28
 7 7 0
@@ -609,7 +609,7 @@ The Djin is a muscular, bald-headed man with a beard.  He wears an
 earring in one ear.  His chest is bare, and from the waist down you can
 see nothing exept a whirlwind in action.
 ~
-9 26632 0 A 1
+0 26632 0 A 1
 30 -9 -9 30d8+588 3d8+17
 -1 1500 0 17
 7 7 1
@@ -626,7 +626,7 @@ A huge steamer is here, thinking that you are lunch.
 ~
 This huge dragon has scales that catch the light like opals.
 ~
-33554468 0 -1000 A 3
+36 0 -1000 A 3
 66 -20 -20 66d8+3048 7d8+35
 -1 13000 0 24
 7 7 3 2048 0 0
@@ -668,7 +668,7 @@ A blue helmet~
 A blue helmet is resting here.
 ~
 use~
-11 69 17 9
+11 69 17 73
 0 0 0 0
 10 7500 2000
 A
@@ -686,7 +686,7 @@ some blue armor~
 A suit of blue armor is resting here.
 ~
 use~
-9 68 9 1
+9 68 9 65
 20 20 0 0
 15 9000 0
 L
@@ -938,7 +938,7 @@ a large claymore~
 A large claymore is resting here.
 ~
 use~
-5 570425416 8193 1019
+5 570425416 8193 763
 0 5 8 3
 15 50000 20000
 A
@@ -951,7 +951,7 @@ a Bulg Pike~
 The short bulg pike is resting here.
 ~
 use~
-5 33554504 8193 875
+5 33554504 8193 107
 0 5 6 11
 10 5000 40000
 A

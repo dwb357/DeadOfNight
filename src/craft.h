@@ -2,8 +2,8 @@
  * Copr. 1997-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:30 $
-*  $Revision: 1.8.2.1 $
+*  $Date: 1999/12/31 06:55:10 $
+*  $Revision: 1.9.2.1 $
  */
 #ifndef CRAFT_H
 #define CRAFT_H
@@ -28,7 +28,7 @@ class craft_event : public event_t
 {
 public:
     craft_event(char_data* player, craft_stage* stage);
-    ~craft_event(void);
+    virtual		~craft_event(void);
 
     void		process(int when);
     virtual void	complete(bool success) = 0;

@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:16 $
-*  $Revision: 1.88 $
+*  $Date: 2000/01/09 21:55:28 $
+*  $Revision: 1.89.4.2 $
 */
 
 #include "config.h"
@@ -225,10 +225,11 @@ void command_interpreter(char_data *ch, char *argument, int expand)
 	    send_to_char("Arglebargle, glop-glyf!?!\n\r", ch);
 	}
 	else if(ch->timers[CRAFT_TIMER] &&
-		IS_SET(ch->mob_act, ACT_CONCEN) &&
-		!IS_SET(cmd->minimum_position, whActing))
+		(IS_SET(ch->mob_act, ACT_CONCEN) ?
+		 !IS_SET(cmd->minimum_position, whActing) :
+		 !IS_SET(cmd->minimum_position, whBusy)))
 	{
-	    send_to_char("One thing at a time kimosabe\n\r", ch);
+	    send_to_char("One thing at a time kimosabe.\n\r", ch);
 	}
 	else if(!IS_SET(cmd->minimum_position, 1 << GET_POS(ch)))
 	{
@@ -840,7 +841,7 @@ void enter_game(descriptor_data* d, int to_room)
 	
 	time_off *= 2;		/* double normal healing rate */
 	
-	GET_POS(ch) = POSITION_SLEEPING;
+	SET_POS(ch, POSITION_SLEEPING);
 	
 	gain = mana_gain(ch) * time_off + GET_MANA(ch);
 	limit = mana_limit(ch);
@@ -866,7 +867,7 @@ void enter_game(descriptor_data* d, int to_room)
 	    gained = 1;
 	}
 	
-	GET_POS(ch) = POSITION_STANDING;
+	SET_POS(ch, POSITION_STANDING);
 	
 	if(gained)
 	{

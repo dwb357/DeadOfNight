@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:37 $
-*  $Revision: 1.38.2.1 $
+*  $Date: 1999/12/30 18:10:04 $
+*  $Revision: 1.39.2.1 $
 */
 #include "config.h"
 
@@ -543,7 +543,7 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
 	    return;		// didn't notice
 	if(IS_AFFECTED(victim, SPELL_SLEEP))
 	    affect_from_char(victim, SPELL_SLEEP);
-	GET_POS(victim) = POSITION_SITTING;
+	SET_POS(victim, POSITION_SITTING);
 	act("In your clumsiness, you awaken $N!",
 	    TRUE, ch, 0, victim, TO_CHAR);
         break;

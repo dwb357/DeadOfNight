@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/12/13 21:33:41 $						  *
-*  $Revision: 1.138 $							  *
+*  $Date: 2000/01/05 00:09:42 $						  *
+*  $Revision: 1.139.4.4 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -53,6 +53,7 @@
 #include "sblock.h"
 #include "util_num.h"
 #include "act.h"
+#include "craft.h"
 
 /* forward declarations */
 int RecCompObjNum(obj_data* o, int obj_num);
@@ -1564,7 +1565,7 @@ int StandUp (char_data *ch)
 	else 
 	    act("$n gets to $s feet very slowly.", 1, ch,0,0,TO_ROOM);
 	send_to_char("You climb to your feet.\n\r", ch);
-	GET_POS(ch)=POSITION_STANDING;
+	SET_POS(ch, POSITION_STANDING);
 	return 1;
     }
     else if(GET_POS(ch) == POSITION_STUNNED &&
@@ -2938,7 +2939,7 @@ void do_blacklist(COMMAND_ARGS)
 		tm*	tm = localtime(&(*it).second);
 
 		sb.printf("%2d/%02d/%2d %-15.15s ",
-			  tm->tm_mon + 1, tm->tm_mday, tm->tm_year, 
+			  tm->tm_mon + 1, tm->tm_mday, tm->tm_year % 100, 
 			  (*it).first);
 	    }
 	    else
@@ -3134,4 +3135,13 @@ void StartLevels(struct char_data *ch)
     for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
 	if(IS_SET(ch->clss, 1 << i))
 	    advance_level(ch, i);
+}
+
+
+void SET_POS(char_data* ch, int pos)
+{
+    ch->position = pos;
+
+    if(pos < POSITION_RESTING)
+	abort_craft(ch);
 }

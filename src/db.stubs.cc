@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/10 00:20:37 $
-*  $Revision: 1.34.4.1 $
+*  $Date: 1999/12/31 07:02:52 $
+*  $Revision: 1.35.2.2 $
 */
 
 #include "config.h"
@@ -163,7 +163,7 @@ void Dismount(struct char_data* ch, struct char_data*h, int pos)
 {
     MOUNTED(ch) = 0;
     RIDDEN(h) = 0;
-    GET_POS(ch) = pos;
+    SET_POS(ch, pos);
 }    
 
 struct char_data* pop_character(struct char_data* ch)
@@ -334,4 +334,10 @@ void StartVampire(char_data* rp)
 
 void die(char_data* ch)
 {
+}
+
+
+void SET_POS(char_data* ch, int pos)
+{
+    ch->position = pos;
 }

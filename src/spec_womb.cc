@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:39 $
-*  $Revision: 1.29.2.1 $
+*  $Date: 1999/12/30 18:11:27 $
+*  $Revision: 1.30.2.2 $
 */
 #include "config.h"
 
@@ -248,23 +248,12 @@ void	womb_class(char_data* ch, const char* cmd)
 
 	    int			clss = (names - pc_class_types);
 
-	    if(**names == '\n'
-#ifndef ALLOW_BARD
-	       || (clss > SHIFTER_LEVEL_IND)
-#endif
-	       )
+	    if(**names == '\n')
 	    {
 		print_ch(ch, "%s is not a valid class\n\r", buf);
 		print_ch(ch, "Please use one of:\n\r");
-#ifdef ALLOW_BARD
 		for(names = pc_class_types ; **names != '\n' ; names++)
 		    print_ch(ch, "    %s\n\r", *names);
-#else
-		int i = SHIFTER_LEVEL_IND;
-		
-		for(names = pc_class_types ; i >= 0  ; names++, i--)
-		    print_ch(ch, "    %s\n\r", *names);
-#endif
 	    }
 	    else
 	    {

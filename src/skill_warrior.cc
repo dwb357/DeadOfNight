@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/13 19:16:42 $
-*  $Revision: 1.43 $
+*  $Date: 1999/12/30 18:10:10 $
+*  $Revision: 1.44.4.1 $
 */
 #include "config.h"
 
@@ -416,7 +416,7 @@ void slam_into_wall( struct char_data *ch, struct room_direction_data *exitp)
   use_hp(ch, number(1, 10) * 2);
   if (GET_HIT(ch) < 0)
       GET_HIT(ch) = 0;
-  GET_POS(ch) = POSITION_STUNNED;
+  SET_POS(ch, POSITION_STUNNED);
   return;
 }
 

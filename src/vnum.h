@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:42 $
-*  $Revision: 1.30.2.1 $
+*  $Date: 2000/01/04 23:39:30 $
+*  $Revision: 1.31.2.1 $
 */
 
 #ifndef VNUM_H
@@ -183,6 +183,8 @@
 #define	OBJ_REAGENT_CC		466
 #define	OBJ_REAGENT_HEAL	468
 #define	OBJ_REAGENT_CP		469
+
+#define OBJ_MISTLETOE		461
 
 #define	OBJ_POTION_CL		444
 #define	OBJ_POTION_CS		446

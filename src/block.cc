@@ -2,8 +2,8 @@
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:28 $
-*  $Revision: 1.32.2.1 $
+*  $Date: 1999/12/30 18:09:17 $
+*  $Revision: 1.33.2.1 $
 */
 #include "config.h"
 
@@ -268,7 +268,7 @@ public:
 	    FALSE,c,0,v,TO_ROOM);
 	act("You grab $N and throw him onto the street.",
 	    FALSE,c,0,v,TO_CHAR);
-	GET_POS(v)=POSITION_SITTING;
+	SET_POS(v, POSITION_SITTING);
     }
 };
 

@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/27 06:19:16 $
-*  $Revision: 1.43.4.1 $
+*  $Date: 2000/01/09 21:55:29 $
+*  $Revision: 1.44.2.1 $
 ************************************************************************* */
 
 #ifndef __VALUES_H
@@ -470,6 +470,7 @@
 #define POSITION_STANDING	7
 
  // only used for command bit masks
+#define PS_POSITION_BUSY       27
 #define PS_POSITION_DANCING    28
 #define	PS_POSITION_ACTING     29
 #define PS_POSITION_MOUNTED    30
@@ -681,6 +682,7 @@
 #define whSitting	(1 << POSITION_SITTING)
 #define whStanding	(1 << POSITION_STANDING)
 
+#define whBusy		(1 << PS_POSITION_BUSY)
 #define whDancing	(1 << PS_POSITION_DANCING)
 #define whActing	(1 << PS_POSITION_ACTING)
 #define whMounted	(1 << PS_POSITION_MOUNTED)
@@ -689,7 +691,7 @@
 /* define a few common abbreviations */
 #define WHILE_DEAD	(~whActing)
 #define WHILE_AWAKE	(whResting | whSitting | whStanding | \
-			 whMounted | whFighting | whDancing)
+			 whMounted | whFighting | whDancing | whBusy)
 #define WHILE_SLEEPING	(whSleeping | whResting | whSitting | whStanding)
 #define WHILE_RESTING	(whResting | whSitting | whStanding)
 #define WHILE_SITTING	(whSitting | whStanding)

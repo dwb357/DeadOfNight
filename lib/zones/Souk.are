@@ -3014,6 +3014,7 @@ G 1     6750     52          ; a white potion
 G 2     6761     999          ; bird's nest soup
 G 3     6760     999          ; carrot juice
 G 4     6759     999          ; bitter herb potion
+X 0     6772     6829          only spawn one fine longsword at a time
 O 0     6772     0     6829    ; a fine longsword
 M 0     6767     7     6830    ; A palace guard
 M 0     6754     3     6831    ; A Siamese rogue

@@ -1,0 +1,4629 @@
+#MOBILES
+#15200
+sandling~
+a sandling~
+A large pile of sand lies here.
+~
+The sandling is camouflaged quite well, appearing as a simple pile of
+sand and seeming like no threat at all.
+~
+96 1572864 -600 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 17
+7 7 3 3072 0 0
+S
+
+~
+F
+
+~
+#15201
+naga~
+a naga~
+A dark naga lies coiled here.
+~
+A very evil-looking being, with a human-like face and a sting on the end
+of its tail. 
+~
+96 0 -1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 3147 0 8
+7 7 3 0 256 64
+P
+snake
+S
+
+~
+F
+
+~
+#15202
+manscorpion~
+a manscorpion~
+A half man, half scorpion monster stands before you.
+~
+It is quite ugly, having the head and torso of a man and the backbone and
+10-foot tail of a scorpion.
+~
+96 520 -800 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 4261 0 44
+7 7 4 0 256 1
+S
+
+~
+F
+
+~
+#15203
+manscorpion sorcerer~
+the manscorpion sorcerer~
+A small manscorpion stares icily at you with glowing red eyes.
+~
+A smaller version of the larger manscorpions you have encountered, and
+particularly old.  His evil yet calm demeanor warn you not to
+underestimate the small size!
+~
+34 33554432 -1000 A 3
+55 -20 -20 55d8+2095 6d8+28
+-1 16564 0 44
+7 7 4 1024 1310976 0
+P
+generic_mage
+S
+
+~
+F
+
+~
+#15204
+manscorpion priest~
+the manscorpion priest~
+A tall, especially kempt manscorpion looks straight through you.
+~
+Just as ugly as the rest, but somehow... cleaner?  And quite
+devout-looking.
+~
+34 33554432 -1000 A 3
+55 -20 -20 55d8+2095 6d8+28
+-1 18975 0 44
+7 7 4 0 1048832 0
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#15205
+manscorpion king~
+the manscorpion king~
+A very kingly manscorpion jumps from his throne and attacks!
+~
+He holds his head up high and peers down his nose at you, then decidedly
+ascertains that you are disposable!
+~
+34 33554432 -1000 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 19760 0 44
+7 7 4 0 1048832 0
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#15206
+manscorpion queen~
+the manscorpion queen~
+A very protective manscorpion stands ready to defend her young!
+~
+She stands quite tall, and you quickly recognize that this is one mad
+mommy!
+~
+34 33554560 -1000 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 26250 0 44
+7 7 5 0 1048832 0
+S
+
+~
+F
+
+~
+#15207
+nomad guardian~
+a nomad guardian~
+A fatherly nomad stands guarding his camp.
+~
+Short and stocky, ugly and smelly.  Huge nose, hairy face.  That about
+sums it up.
+~
+32 0 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 3945 0 4
+7 7 4 262146 0 524288
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#15208
+nomad mother~
+a nomad mother~
+A nomad mother gathers her children behind her.
+~
+Just as ugly as her husband, she stares at you behind reddish eyes.  The
+look may be of contempt or fear...
+~
+192 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 2368 0 4
+7 7 5 0 0 524288
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#15209
+nomad lad~
+a nomad lad~
+A young lad steps from hiding to boldly confront you.
+~
+Young in years, but obviously already well-trained in the dirty ways of
+his father.  He looks at you with detest.
+~
+64 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 4
+7 7 4 0 0 524288
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#15210
+bodyguard leader~
+the bodyguard of the leader~
+A stout bodyguard stands ready to defend his leader.
+~
+Yep, it's another smelly gnome!
+~
+34 33554432 0 A 6
+75 -20 -20 75d8+3960 8d8+39
+-1 4590 0 4
+7 7 4 2048 0 524288
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#15211
+nomad mage~
+the nomad mage~
+A mage stands here, looking like a storybook picture.
+~
+With long grey hair and a wizard's cap, he looks like a character
+straight out of a storybook!  Except more smelly...
+~
+34 33555456 0 A 3
+65 -20 -20 65d8+2954 7d8+34
+-1 4835 0 4
+7 7 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#15212
+nomad priestess~
+the nomad priestess~
+An ugly young priestess stands here praying.
+~
+Just as ugly, but appearing to have at least seen a bath in the past
+weeks!  She silently prays to her gods, uninterrupted by your presence.
+~
+2 33554564 0 A 3
+65 -20 -20 65d8+2954 7d8+34
+-1 4835 0 4
+7 7 5 2048 0 524288
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#15213
+harem girl~
+a harem girl~
+A young nude girl sits here.
+~
+Yep, she's naked!  Not necessarily attractive, but who cares.. she's
+naked!
+~
+2 262144 0 A 4
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 4
+7 7 5 0 0 524288
+S
+
+~
+F
+
+~
+#15214
+nomad leader~
+the nomad leader~
+The camp leader stands here.
+~
+Quite modest-looking to be a leader, but by far the hairiest, dirtiest,
+and smelliest!
+~
+2 8 0 A 6
+75 -20 -20 75d8+3960 8d8+39
+-1 32650 0 4
+7 7 4 2048 0 524288
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#15215
+tempest~
+the tempest~
+A dark tempest brews before you.
+~
+Looking somewhat like a small black clouds, with lightning for veins and
+eyes like chunks of ice, this elemental creature immediately envelopes
+you in its frozen embrace.
+~
+32770 262184 -1000 A 3
+75 -20 -20 75d8+3960 8d8+39
+-1 49800 0 17
+7 7 3 260 1313794 1
+P
+coldcaster
+S
+
+~
+F
+
+~
+#15216
+skriaxit~
+the skriaxit~
+A monstrous skriaxit looms before you.
+~
+Fiery eyes peer at you from this monstrous blackstorm of ferociousness,
+as this elemental immediately engulfs you in his maddened fire and wind!
+~
+32770 262184 -1000 A 3
+80 -20 -20 80d8+4518 8d8+44
+-1 67950 0 17
+7 7 3 4 1312769 2
+P
+fire_elemental
+S
+
+~
+F
+
+~
+#15217
+dragoon~
+a dragoon~
+A huge half man, half dragon breathes heavily upon you.
+~
+Half-man, half-dragon, can't ya read?
+~
+96 0 -400 A 3
+70 -20 -20 70d8+3439 7d8+39
+-1 4655 0 44
+7 7 1
+P
+BreathWeapon
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#15218
+nomad trader merchant~
+a nomad trader~
+A nomad merchant stands ready to make a deal.
+~
+Well, if he's depending on his looks to charm you, it might be awhile!
+~
+2 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 10550 0 4
+7 7 4 0 0 524288
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#15219
+nomad herdsman~
+a nomad herdsman~
+A herdsman stands here tending to a sick animal.
+~
+If that ugly face would be capable of a tender expression, you imagine it
+would be displayed on this face.  He looks at you with almost sad eyes
+and then readily tends to his sickly friend.
+~
+2 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 265 0 4
+7 7 4 0 0 524288
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#15220
+nomad armorer~
+the nomad armorer~
+An armorer stands here at his forge.
+~
+Hunched over from years of hammering away at his forge, he hardly looks
+up from his work at your intrusion.
+~
+2 0 0 A 6
+66 -20 -20 66d8+3048 7d8+35
+-1 5695 0 4
+7 7 4 0 0 524288
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#15221
+clay golem statue~
+a clay golem~
+A statue formed from clay stands solemnly here.
+~
+Yep, it's a clay statue...
+~
+2 0 0 A 5
+70 -20 -20 70d8+3439 7d8+39
+-1 0 0 30
+7 7 3 64 32 16
+S
+
+~
+F
+
+~
+#15222
+xavier~
+Xavier~
+Xavier hardly glances your way when you enter.
+~
+Looking more like a muscled warrior than a shopkeeper, he is much larger
+and in better shape than most of the other inhabitants of the camp!
+~
+2 0 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+0 0
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#15223
+manscorpion~
+a manscorpion~
+A half man, half scorpion monster stands before you.
+~
+It is quite ugly, having the head and torso of a man and the backbone and
+10-foot tail of a scorpion.
+~
+34 520 -800 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 2645 0 44
+7 7 4 0 2304 1
+S
+
+~
+F
+
+~
+#15224
+manscorpion~
+a manscorpion~
+A half man, half scorpion monster stands before you.
+~
+It is quite ugly, having the head and torso of a man and the backbone and
+10-foot tail of a scorpion.
+~
+34 520 -800 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 2645 0 44
+7 7 4 0 2304 1
+S
+
+~
+F
+
+~
+#15225
+manscorpion~
+a manscorpion~
+A half man, half scorpion monster stands before you.
+~
+It is quite ugly, having the head and torso of a man and the backbone and
+10-foot tail of a scorpion.
+~
+34 520 -800 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 2645 0 44
+7 7 4 0 2304 1
+S
+
+~
+F
+
+~
+#15226
+nomad guardian~
+a nomad guardian~
+A fatherly nomad stands guarding his camp.
+~
+Short and stocky, ugly and smelly.  Huge nose, hairy face.  That about
+sums it up.
+~
+2 0 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 3945 0 4
+7 7 4 262146 0 524288
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#15227
+nomad guardian~
+a nomad guardian~
+A fatherly nomad stands guarding his camp.
+~
+Short and stocky, ugly and smelly.  Huge nose, hairy face.  That about
+sums it up.
+~
+34 0 0 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 3945 0 4
+7 7 4 262146 0 524288
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#15228
+nomad trader merchant~
+a nomad trader~
+A nomad merchant stands ready to make a deal.
+~
+Well, if he's depending on his looks to charm you, it might be awhile!
+~
+2 0 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 10550 0 4
+7 7 4 0 0 524288
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#15229
+bodyguard leader~
+the bodyguard of the leader~
+A stout bodyguard stands ready to defend his leader.
+~
+Yep, it's another smelly gnome!
+~
+34 33554432 0 A 6
+75 -20 -20 75d8+3960 8d8+39
+-1 4590 0 4
+7 7 4 2048 0 524288
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#15230
+harem girl~
+a harem girl~
+A young nude girl sits here.
+~
+Yep, she's naked!  Not necessarily attractive, but who cares.. she's
+naked!
+~
+2 262144 0 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 0 0 4
+7 7 5 0 0 524288
+S
+
+~
+F
+
+~
+#OBJECTS
+#15200
+garnet glowing~
+a glowing garnet~
+A reddish stone lies here glistening.
+~
+use~
+12 33554505 16385 924
+0 0 0 0
+3 10000 40000
+A
+41 2
+A
+17 -10
+A
+50 2
+L
+50
+#15201
+leggings lustrous~
+a pait of lustrous leggings~
+A lustrous pair of leggings lies here.
+~
+use~
+11 33554501 33 107
+15 15 0 0
+5 200000 50000
+A
+17 -30
+A
+52 2
+A
+2 1
+L
+70
+#15202
+sleeves lustrous~
+a set of lustrous sleeves~
+A pair of lustrous sleeves lies here.
+~
+use~
+11 33554501 257 107
+15 15 0 0
+5 200000 60000
+A
+1 1
+A
+5 1
+A
+40 3
+A
+41 1
+L
+70
+#15203
+helm lustrous.~
+a lustrous helm~
+A lustrous helm lies here.
+~
+use~
+9 33554501 17 107
+15 15 0 0
+4 200000 60000
+A
+13 30
+A
+51 2
+A
+29 33554432
+L
+70
+#15204
+sting manscorpion~
+the manscorpion sting~
+The huge tail of a manscorpion is propped here.
+~
+use~
+5 80 24577 2147483648
+0 4 6 10
+5 30000 15000
+A
+30 33
+A
+40 2
+L
+40
+#15205
+bola~
+a bola~
+A tangled bola lies here.
+~
+use~
+5 8 57345 65
+0 5 4 4
+4 25000 15000
+L
+30
+#15206
+key chiseled~
+a chiseled key~
+A chiseled key lies here.
+~
+use~
+18 8 1 0
+0 0 0 0
+1 0 -1
+#15207
+chest ivory~
+the ivory chest~
+A nice ivory chest sits here.
+~
+use~
+15 8 0 0
+1 15 15208 0
+5 100 -1
+L
+50
+#15208
+key ivory~
+an ivory key~
+A key carved from ivory lies here.
+~
+use~
+18 8 1 0
+0 0 0 0
+1 10 -1
+L
+40
+#15209
+chest hewn roughly~
+a roughly hewn chest~
+A roughly hewn chest sits awkwardly against the wall.
+~
+use~
+15 16 0 0
+1 15 15211 0
+10 10 -1
+L
+50
+#15210
+chest wooden solid~
+a solid wooden chest~
+A solid wooden chest sits here.
+~
+use~
+15 16 0 0
+1 15 15211 0
+10 0 -1
+L
+50
+#15211
+key skeleton~
+a skeleton key~
+An old rusty skeleton key lies here.
+~
+use~
+18 4 1 0
+0 0 0 0
+1 0 -1
+L
+50
+#ROOMS
+#15200
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed! 
+~
+0 0 4
+D0
+~
+~
+0 0 15201
+D1
+~
+~
+0 0 15203
+D2
+~
+~
+0 0 15205
+D3
+~
+~
+0 0 15207
+S
+#15201
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15210
+D1
+~
+~
+0 0 15202
+D2
+~
+~
+0 0 15200
+D3
+~
+~
+0 0 15208
+S
+#15202
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15211
+D1
+~
+~
+0 0 15213
+D2
+~
+~
+0 0 15203
+D3
+~
+~
+0 0 15201
+S
+#15203
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed! 
+~
+0 0 4
+D0
+~
+~
+0 0 15202
+D1
+~
+~
+0 0 15214
+D2
+~
+~
+0 0 15204
+D3
+~
+~
+0 0 15200
+S
+#15204
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15203
+D1
+~
+~
+0 0 15215
+D2
+~
+~
+0 0 15217
+D3
+~
+~
+0 0 15205
+S
+#15205
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15200
+D1
+~
+~
+0 0 15204
+D2
+~
+~
+0 0 15218
+D3
+~
+~
+0 0 15206
+S
+#15206
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15207
+D1
+~
+~
+0 0 15205
+D2
+~
+~
+0 0 15219
+D3
+~
+~
+0 0 15221
+S
+#15207
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15208
+D1
+~
+~
+0 0 15200
+D2
+~
+~
+0 0 15206
+D3
+~
+~
+0 0 15222
+S
+#15208
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15209
+D1
+~
+~
+0 0 15201
+D2
+~
+~
+0 0 15207
+D3
+~
+~
+0 0 15223
+S
+#15209
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15226
+D1
+~
+~
+0 0 15210
+D2
+~
+~
+0 0 15208
+D3
+~
+~
+0 0 15224
+S
+#15210
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15227
+D1
+~
+~
+0 0 15211
+D2
+~
+~
+0 0 15201
+D3
+~
+~
+0 0 15209
+S
+#15211
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15228
+D1
+~
+~
+0 0 15212
+D2
+~
+~
+0 0 15202
+D3
+~
+~
+0 0 15210
+S
+#15212
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15229
+D1
+~
+~
+0 0 15231
+D2
+~
+~
+0 0 15213
+D3
+~
+~
+0 0 15211
+S
+#15213
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15212
+D1
+~
+~
+0 0 15232
+D2
+~
+~
+0 0 15214
+D3
+~
+~
+0 0 15202
+S
+#15214
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15213
+D1
+~
+~
+0 0 15233
+D2
+~
+~
+0 0 15215
+D3
+~
+~
+0 0 15203
+S
+#15215
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15214
+D1
+~
+~
+0 0 15234
+D2
+~
+~
+0 0 15216
+D3
+~
+~
+0 0 15204
+S
+#15216
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15215
+D1
+~
+~
+0 0 15235
+D2
+~
+~
+0 0 15237
+D3
+~
+~
+0 0 15217
+S
+#15217
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15204
+D1
+~
+~
+0 0 15216
+D2
+~
+~
+0 0 15238
+D3
+~
+~
+0 0 15218
+S
+#15218
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15205
+D1
+~
+~
+0 0 15217
+D2
+~
+~
+0 0 15239
+D3
+~
+~
+0 0 15219
+S
+#15219
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15206
+D1
+~
+~
+0 0 15218
+D2
+~
+~
+0 0 15240
+D3
+~
+~
+0 0 15220
+S
+#15220
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  But wait!  what is that to the
+south?  Somewhat of a pit?  Or is the shifting scenery playing tricks on
+your eyes?...
+~
+0 0 4
+D0
+~
+~
+0 0 15221
+D1
+~
+~
+0 0 15219
+D2
+~
+~
+0 0 15241
+D3
+~
+~
+0 0 15243
+S
+#15221
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15222
+D1
+~
+~
+0 0 15206
+D2
+~
+~
+0 0 15220
+D3
+~
+~
+0 0 15244
+S
+#15222
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15223
+D1
+~
+~
+0 0 15207
+D2
+~
+~
+0 0 15221
+D3
+~
+~
+0 0 15245
+S
+#15223
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15224
+D1
+~
+~
+0 0 15208
+D2
+~
+~
+0 0 15222
+D3
+~
+~
+0 0 15246
+S
+#15224
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15225
+D1
+~
+~
+0 0 15209
+D2
+~
+~
+0 0 15223
+D3
+~
+~
+0 0 15247
+S
+#15225
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed! 
+~
+0 0 4
+D0
+~
+~
+0 0 15250
+D1
+~
+~
+0 0 15226
+D2
+~
+~
+0 0 15224
+D3
+~
+~
+0 0 15248
+S
+#15226
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15251
+D1
+~
+~
+0 0 15227
+D2
+~
+~
+0 0 15209
+D3
+~
+~
+0 0 15225
+S
+#15227
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15252
+D1
+~
+~
+0 0 15228
+D2
+~
+~
+0 0 15210
+D3
+~
+~
+0 0 15226
+S
+#15228
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15253
+D1
+~
+~
+0 0 15229
+D2
+~
+~
+0 0 15211
+D3
+~
+~
+0 0 15227
+S
+#15229
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15254
+D1
+~
+~
+0 0 15230
+D2
+~
+~
+0 0 15212
+D3
+~
+~
+0 0 15228
+S
+#15230
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15255
+D1
+~
+~
+0 0 15257
+D2
+~
+~
+0 0 15231
+D3
+~
+~
+0 0 15229
+S
+#15231
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15230
+D1
+~
+~
+0 0 15258
+D2
+~
+~
+0 0 15232
+D3
+~
+~
+0 0 15212
+S
+#15232
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15231
+D1
+~
+~
+0 0 15259
+D2
+~
+~
+0 0 15233
+D3
+~
+~
+0 0 15213
+S
+#15233
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15232
+D1
+~
+~
+0 0 15260
+D2
+~
+~
+0 0 15234
+D3
+~
+~
+0 0 15214
+S
+#15234
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15233
+D1
+~
+~
+0 0 15261
+D2
+~
+~
+0 0 15235
+D3
+~
+~
+0 0 15215
+S
+#15235
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15234
+D1
+~
+~
+0 0 15262
+D2
+~
+~
+0 0 15236
+D3
+~
+~
+0 0 15216
+S
+#15236
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15235
+D1
+~
+~
+0 0 15263
+D2
+~
+~
+0 0 15265
+D3
+~
+~
+0 0 15237
+S
+#15237
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15216
+D1
+~
+~
+0 0 15236
+D2
+~
+~
+0 0 15266
+D3
+~
+~
+0 0 15238
+S
+#15238
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15217
+D1
+~
+~
+0 0 15237
+D2
+~
+~
+0 0 15267
+D3
+~
+~
+0 0 15239
+S
+#15239
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15218
+D1
+~
+~
+0 0 15238
+D2
+~
+~
+0 0 15268
+D3
+~
+~
+0 0 15240
+S
+#15240
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  But wait!  The shifting scenery
+seems to reveal a dark area to your west..  Doesn't look inviting...
+~
+0 0 4
+D0
+~
+~
+0 0 15219
+D1
+~
+~
+0 0 15239
+D2
+~
+~
+0 0 15269
+D3
+~
+~
+0 0 15241
+S
+#15241
+Entrance to the Lair~
+  What the...? This is not quite what you'd call an oasis, that's for
+sure.  From below ascends a not-so-pleasant smell that does anything but
+beckon you downward, but to continue in any other direction means to
+become lost once again in the ever-changing sandy scenery.  What to do,
+what to do...
+~
+0 0 4
+D0
+~
+~
+0 0 15220
+D1
+~
+~
+0 0 15240
+D2
+~
+~
+0 0 15270
+D3
+~
+~
+0 0 15242
+D5
+~
+~
+0 0 15281
+S
+#15242
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  This place is astonishingly
+beautiful... except for that area to the east.  That's odd, it was
+beginning to appear the shifting sands may never end!
+~
+0 0 4
+D0
+~
+~
+0 0 15243
+D1
+~
+~
+0 0 15241
+D2
+~
+~
+0 0 15271
+D3
+~
+~
+0 0 15273
+S
+#15243
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15244
+D1
+~
+~
+0 0 15220
+D2
+~
+~
+0 0 15242
+D3
+~
+~
+0 0 15274
+S
+#15244
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15245
+D1
+~
+~
+0 0 15221
+D2
+~
+~
+0 0 15243
+D3
+~
+~
+0 0 15275
+S
+#15245
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15246
+D1
+~
+~
+0 0 15222
+D2
+~
+~
+0 0 15244
+D3
+~
+~
+0 0 15276
+S
+#15246
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed! 
+~
+0 0 4
+D0
+~
+~
+0 0 15247
+D1
+~
+~
+0 0 15223
+D2
+~
+~
+0 0 15245
+D3
+~
+~
+0 0 15277
+S
+#15247
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15248
+D1
+~
+~
+0 0 15224
+D2
+~
+~
+0 0 15246
+D3
+~
+~
+0 0 15278
+S
+#15248
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15249
+D1
+~
+~
+0 0 15225
+D2
+~
+~
+0 0 15247
+D3
+~
+~
+0 0 15279
+S
+#15249
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D1
+~
+~
+0 0 15250
+D2
+~
+~
+0 0 15248
+D3
+~
+~
+0 0 15280
+S
+#15250
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed! 
+~
+0 0 4
+D1
+~
+~
+0 0 15251
+D2
+~
+~
+0 0 15225
+D3
+~
+~
+0 0 15249
+S
+#15251
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed! 
+~
+0 0 4
+D1
+~
+~
+0 0 15252
+D2
+~
+~
+0 0 15226
+D3
+~
+~
+0 0 15250
+S
+#15252
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D1
+~
+~
+0 0 15253
+D2
+~
+~
+0 0 15227
+D3
+~
+~
+0 0 15251
+S
+#15253
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D1
+~
+~
+0 0 15254
+D2
+~
+~
+0 0 15228
+D3
+~
+~
+0 0 15252
+S
+#15254
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D1
+~
+~
+0 0 15255
+D2
+~
+~
+0 0 15229
+D3
+~
+~
+0 0 15253
+S
+#15255
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed! 
+~
+0 0 4
+D1
+~
+~
+0 0 15256
+D2
+~
+~
+0 0 15230
+D3
+~
+~
+0 0 15254
+S
+#15256
+The Dunes~
+  The sands continue to shift ....  but wait!  Is that a camp of some
+sort to the east?  At last!  Perhaps you will find shelter from the
+blistering sun and cool refreshing water!  But then again, who would have
+a camp in the middle of the desert?  Will they be friend or foe?  The
+entrance doesn't look inviting...
+~
+0 4 4
+D1
+~
+~
+0 0 15297
+D2
+~
+~
+0 0 15257
+D3
+~
+~
+0 0 15255
+S
+#15257
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15256
+D2
+~
+~
+0 0 15258
+D3
+~
+~
+0 0 15230
+S
+#15258
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15257
+D2
+~
+~
+0 0 15259
+D3
+~
+~
+0 0 15231
+S
+#15259
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15258
+D2
+~
+~
+0 0 15260
+D3
+~
+~
+0 0 15232
+S
+#15260
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed! 
+~
+0 0 4
+D0
+~
+~
+0 0 15259
+D2
+~
+~
+0 0 15261
+D3
+~
+~
+0 0 15233
+S
+#15261
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15260
+D2
+~
+~
+0 0 15262
+D3
+~
+~
+0 0 15234
+S
+#15262
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15261
+D2
+~
+~
+0 0 15263
+D3
+~
+~
+0 0 15235
+S
+#15263
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15262
+D2
+~
+~
+0 0 15264
+D3
+~
+~
+0 0 15236
+S
+#15264
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15263
+D3
+~
+~
+0 0 15265
+S
+#15265
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15236
+D1
+~
+~
+0 0 15264
+D3
+~
+~
+0 0 15266
+S
+#15266
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed! 
+~
+0 0 4
+D0
+~
+~
+0 0 15237
+D1
+~
+~
+0 0 15265
+D3
+~
+~
+0 0 15267
+D2
+~
+~
+0 0 15370
+S
+#15267
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15238
+D1
+~
+~
+0 0 15266
+D3
+~
+~
+0 0 15268
+S
+#15268
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15239
+D1
+~
+~
+0 0 15267
+D3
+~
+~
+0 0 15269
+S
+#15269
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15240
+D1
+~
+~
+0 0 15268
+D3
+~
+~
+0 0 15270
+S
+#15270
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  But wait!  What could that be to the north? 
+A welcome change from the never-constant scenery around you?  Or might
+the safety of the sands be a bit more welcome after all?
+~
+0 0 4
+D0
+~
+~
+0 0 15241
+D1
+~
+~
+0 0 15269
+D3
+~
+~
+0 0 15271
+S
+#15271
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15242
+D1
+~
+~
+0 0 15270
+D3
+~
+~
+0 0 15272
+S
+#15272
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15273
+D1
+~
+~
+0 0 15271
+S
+#15273
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15274
+D1
+~
+~
+0 0 15242
+D2
+~
+~
+0 0 15272
+S
+#15274
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15275
+D1
+~
+~
+0 0 15243
+D2
+~
+~
+0 0 15273
+S
+#15275
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15276
+D1
+~
+~
+0 0 15244
+D2
+~
+~
+0 0 15274
+S
+#15276
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed! 
+~
+0 0 4
+D0
+~
+~
+0 0 15277
+D1
+~
+~
+0 0 15245
+D2
+~
+~
+0 0 15275
+S
+#15277
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15278
+D1
+~
+~
+0 0 15246
+D2
+~
+~
+0 0 15276
+S
+#15278
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15279
+D1
+~
+~
+0 0 15247
+D2
+~
+~
+0 0 15277
+S
+#15279
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D0
+~
+~
+0 0 15280
+D1
+~
+~
+0 0 15248
+D2
+~
+~
+0 0 15278
+S
+#15280
+The Dunes~
+  You find yourself surrounded by beautiful sand dunes that seem to
+constantly shift around you.  You quickly lose perception of direction
+and place with the changing landscape.  The beauty of this place is
+astonishing... until the realization sets in that you no longer are able
+to tell from which direction you came, nor which direction you were
+headed!  
+~
+0 0 4
+D1
+~
+~
+0 0 15249
+D2
+~
+~
+0 0 15279
+S
+#15281
+The Lair Foyer~
+  Not a very cozy home, it seems.  There's no telling what atrocities
+might await you if you plunge further into this pit.  You may continue
+east or west to who-knows-what, or ascend upward into the swirling sands.
+~
+0 12 0
+D1
+~
+~
+0 0 15282
+D3
+~
+~
+0 0 15288
+D4
+~
+~
+0 0 15241
+S
+#15282
+Guards'  Quarters~
+  You have entered what appears to be a barracks-type room.  From the
+looks of things, a couple of guards routinely protect that passageway to
+the east.  You could flee back in the direction from which you came, or
+you could further explore further into this lair.
+~
+0 8 0
+D1
+~
+~
+0 0 15283
+D3
+~
+~
+0 0 15281
+S
+#15283
+Tunnel~
+  Just the kind of passageway you might expect to find in such a place...
+dark, cramped, and musty.  Sounds from the south beckon you onward, and
+at the same time urge you to turn tail and run while you are still able!
+~
+0 269 0 2
+D2
+~
+~
+0 0 15284
+D3
+~
+~
+0 0 15282
+S
+#15284
+The Sorcerer's Den~
+  Your curiosity for who (or what) lies in these depths has brought you
+into the quarters of, from the looks of things, a quite powerful
+sorcerer!  Stacks of spellbooks, vials of potions and volatile liquids,
+scrap parchment, and bits of pieces of various carrion lie scattered
+about.  There is a passageway to the west and north, or you may descend
+downward to find what may lurk there.
+~
+0 8 0
+D0
+~
+~
+0 0 15283
+D3
+~
+~
+0 0 15285
+D5
+~
+~
+39 15206 15289
+S
+#15285
+Hallway~
+  How could any creature endure these dark, cramped, and musty
+passageways?!  There appears to be a faint light coming from the east,
+perhaps you have come to the end!  Or perhaps it is just a beginning...
+~
+0 269 0 2
+D1
+~
+~
+0 0 15284
+D3
+~
+~
+0 0 15286
+S
+#15286
+Hallway~
+  Wow, you'd think such large creatures would burrow larger tunnels!  
+Downright terrifying to one who hs ever been claustrophobic, although
+much of this is enough to bring out the worst of phobias in anyone!
+~
+0 269 0 3
+D1
+~
+~
+0 0 15285
+D3
+~
+~
+0 0 15287
+S
+#15287
+Narrow Hallway~
+  You've heard the legends about the depths of these lairs.  Perhaps this
+is the hallway leading into the depths of this one!  But what was it that
+was housed in those depths?  If you continue, will you return with a tale
+to tell?  Or will you return at all?
+~
+0 269 0 3
+D1
+~
+~
+0 0 15286
+D0
+~
+~
+0 0 15288
+S
+#15288
+The Workshop~
+  What is this?  Of all things, the least one would expect to see here: 
+artwork!  Formidable as they may be,  these monsters are quite talented
+with a chisel and stone.  Beautiful sculptures adorn this room, carved
+from the finest quality ivory, marble, quartz, granite, and many others. 
+It is puzzling to ponder where these creatures obtained such beautiful
+materials and the skill to create such art. 
+~
+0 8 0
+D1
+~
+~
+0 0 15281
+D2
+~
+~
+0 0 15287
+S
+#15289
+Bottom of the Stairwell~
+  Whew!  Got past that obstacle... now on to the next.  Hmm... west or
+south?  You hear faint grunts and bumps coming from the west.  No noise
+at all from the south; in fact, the dim light is quite inviting.  But
+that stench!  Where is that coming from?
+~
+0 13 0
+D3
+~
+~
+0 0 15290
+D2
+~
+~
+0 0 15291
+D4
+~
+~
+0 0 15284
+S
+#15290
+Combat Arena~
+  Uh-oh, maybe you should've chosen the other direction!  You mean these
+guys actually practice being gruesome?!  Apparently so, because you've
+just entered their training grounds!  This appears to be a training
+ground for fighting.  Blood is spattered about the room, and clawmarks
+clutter the walls as if a thousand creatures were trapped and trying
+desperately to claw their way out.
+~
+0 8 0
+D1
+~
+~
+0 0 15289
+S
+#15291
+Store Room~
+  Eeewww...  so this is what these creatures eat!  The room is filled
+with various carrion, much of it older than would suit the palate of
+anything civilized.  The stench is enough to make one decide that maybe
+breath is not so precious after all!  And this is the pantry?  Wonder if
+you'll be invited to stay for dinner...
+~
+0 8 0
+D3
+~
+~
+0 0 15292
+D0
+~
+~
+0 0 15289
+S
+#15292
+Feasting Room~
+  Somewhat out of place:  an elegant dining table set with fine
+dinnerware.  Lovely sculptures adorn the walls, and you notice that in
+fact the table itself with its chairs are part of this collection!  What
+talent!  Indeed, this room is adorned as for royalty.  Yes, a..... King? 
+Perhaps the grand stairwell before you will lead you down to the answer.
+~
+0 12 0
+D5
+~
+~
+0 0 15294
+D1
+~
+~
+0 0 15291
+D3
+~
+~
+39 15208 15293
+S
+#15293
+Treasure Room~
+  To call the middle of the desert their home, these creatures have
+certainly accrued quite a stash of valuables.  You are surrounded by
+everything from gold and jewels to fine weapons, sculptures, and magical
+items.  A large chest sits in the middle of the room, and appears to be
+the newest addition to this dazzling collection.
+~
+0 588 0
+D1
+~
+~
+39 15208 15292
+S
+#15294
+Priest's Quarters~
+  Aah yes.  Lovely.  Just what one would expect to find: evidence of a
+priest.  Religious symbols and holy writings adorn the walls.  There is a
+room to the south, the contents of which the priest who dwells here seems
+intended to guard.
+~
+0 8 0
+D2
+~
+~
+3 0 15295
+D4
+~
+~
+0 0 15292
+S
+#15295
+King's Chambers~
+  It is hard to believe such immaculate quarters could be buried so deep
+beneath the earth!  In the walls are carved alcoves accented by the ivory
+statues within them, and the floor beneath your feet is smooth sandstone. 
+The room seems to be mysteriously lit from all directions by some unseen
+force, and your attention is drawn to the looming throne before you.  The
+solid ivory and inlaid gold hardly detract from the atrocity of the
+creature that would occupy its seat!  
+~
+0 8 0
+D1
+~
+~
+7 15206 15296
+D0
+~
+~
+3 0 15294
+S
+#15296
+Lair of the Queen~
+  Just as you'd expect, the lair Queen Mother of the Manscorpions lies
+deep beneath the lair of her kin in protection of her offspring.  You are
+immediately surrounded by dozens of annoying youngsters, and are hardly
+amused at their young stings in their inexperienced effort to ward off
+intruders.  Of greater concern is the whereabouts of the larger Queen
+Mother.  Will she show up to protect her young?  Will you stay around to
+find out?
+~
+0 584 0
+D3
+~
+~
+7 15206 15295
+S
+#15297
+The Watch~
+  You have come to the entrance of some sort of camp.  To the northeast, 
+you hear the sounds of children playing and mothers scolding.  It doesn't
+appear to be a very hostile place, in fact the sounds of the camp are
+quite inviting after the swirling sands to the southwest.
+~
+0 0 4
+D0
+~
+~
+0 0 15298
+D3
+~
+~
+0 0 15256
+S
+#15298
+Entrance to the Nomad Camp~
+  As you peer into the camp to the east, you see where the sounds
+originated... the gnomish mothers scolding the laughing children that are
+hanging from their skirttails.  They are not aware of your presence, and
+scurry about preparing for the next meal.
+~
+0 4 4
+D1
+~
+~
+0 0 15299
+D2
+~
+~
+0 0 15297
+S
+#15299
+The Nomad Camp~
+  The laughter stops and the women drop their baskets at the sight of
+you!  Silently they stare in astonishment at their intruders and then
+gather the children behind them and scuttle away toward their tents.
+~
+0 0 4
+D1
+~
+~
+0 0 15300
+D3
+~
+~
+0 0 15298
+S
+#15300
+The Nomad Camp~
+  The gnomish creatures of this camp cower before you and hurry away,
+each hoping the next will handle whatever it is you are seeking!
+~
+0 0 4
+D1
+~
+~
+0 0 15301
+D3
+~
+~
+0 0 15299
+S
+#15301
+The Nomad Camp~
+  Quite an ordinary camp, it seems.  To the south appears to be somewhat
+of a livestock pen.  To the east are some tents, while the main trail
+through the camp continues to the north.
+~
+0 0 4
+D0
+~
+~
+0 0 15310
+D1
+~
+~
+0 0 15306
+D2
+~
+~
+0 0 15302
+D3
+~
+~
+0 0 15300
+S
+#15302
+Livestock Pen~
+  Here the nomadic gnomes keep their livestock.  Makeshift boxes
+apparently contain feed for the animals. To the south, east, and west you
+see fenced-in livestock, some of them looking quite massive for such
+small owners!
+~
+0 0 4
+D0
+~
+~
+0 0 15301
+D1
+~
+~
+3 0 15305
+D2
+~
+~
+3 0 15304
+D3
+~
+~
+3 0 15303
+S
+#15303
+Pyrolisk Pen~
+  This pen belongs to a higher form of the cockatrice, the pyrolisk,
+which is about the size of a large goose and quite ugly.  The pen has
+obviously not been cleaned in days, as the droppings are beginning to
+pile up beneath your feet, creating an unbelievable stench!  
+~
+0 0 4
+D1
+~
+~
+0 0 15302
+E
+pyrolisk~
+Glorified chicken, you think to yourself!  Head and body of one, with bat-like reddish wings and a lizard's tail tipped with a single red feather.~
+S
+#15304
+Hippogriff Cage~
+  The purpose of these flying monsters is unclear, but nonetheless the
+inhabitants of this camp apparently feel impelled to keep a few caged
+here.
+~
+0 0 4
+D0
+~
+~
+0 0 15302
+E
+hippogriff~
+Hybrid of horse and eagle, with the head and front legs of an eagle and the torso and hind legs of a horse.  Quite ugly, in your opinion.~
+S
+#15305
+Camel Pen~
+   Of course, what desert camp would be complete without a small herd of
+camels?  The stench from their waste is enough to ward away any
+intruders, but apparently their gnomish owners feel right at home.
+~
+0 0 4
+D3
+~
+~
+0 0 15302
+E
+camels~
+Yep, still ordinary-looking camels...~
+S
+#15306
+The Nomad Camp~
+  Muffled sounds reach you from the livestock pen nearby to the
+southwest, and you see more tents to the east.
+~
+0 0 4
+D1
+~
+~
+0 0 15307
+D3
+~
+~
+0 0 15301
+S
+#15307
+The Nomad Camp~
+  A more deserted area of the camp, you detect less activity here.  Nomad
+tents lie to the north and south.
+~
+0 0 4
+D0
+~
+~
+0 0 15308
+D2
+~
+~
+0 0 15309
+D3
+~
+~
+0 0 15306
+S
+#15308
+A Nomad Tent~
+  The tent is quite ordinary-looking, make of thick hide to keep out the
+sand and wind.  A few simple provisions lie around, as well as some
+odd-looking weapons. 
+~
+0 8 0
+D2
+~
+~
+0 0 15307
+S
+#15309
+A Nomad Tent~
+  Yet another ordinary tent.  Made from thick hide to keep out the sand
+and wind, and hardly decorated. Only a few simple provisions lie around,
+as well as some make-shift weapons; quite odd-looking weapons, as a
+matter of fact.
+~
+0 8 0
+D0
+~
+~
+0 0 15307
+S
+#15310
+The Nomad Camp~
+  The gnomish people stand around and stare at you in amazement and
+fright.  Some of the males wield odd-looking weapons, and stand ready to
+fight, but are obviously quite unsure of themselves and do not hasten to
+attack you.  Children hide behind their mothers, and the mothers hide
+behind their husbands.  You hear quite a loud commotion coming from
+further north.
+~
+0 0 4
+D0
+~
+~
+0 0 15312
+D3
+~
+~
+0 0 15311
+D2
+~
+~
+0 0 15301
+S
+#15311
+A Nomad Tent~
+  A very simple structure, made of thick hide.  A family with several
+children must live here, because you notice many simple toys lying around
+and the scribblings of youngsters on the inside of the tent hide.
+~
+0 8 0
+D1
+~
+~
+0 0 15310
+S
+#15312
+The Nomad Camp~
+  The dusty trail through the camp sends tiny whirls of sand into the air
+with every slight gust of wind, and the tiny particles are really
+beginning to irritate your throat!  You choke back the discomfort, and
+notice another tent to the east.  More of the males head your way from
+the north...  word has spread of your intrusion!
+~
+0 0 4
+D0
+~
+~
+0 0 15314
+D2
+~
+~
+0 0 15310
+D1
+~
+~
+0 0 15313
+S
+#15313
+A Nomad Tent~
+  This tent is slightly larger.  Perhaps a couple of families live here. 
+Along the sides are makeshift shelves with various shiny shapes.  Some
+sort of metal, perhaps meant to be used for weapons or armor, but nothing
+recognizable from any other part of the realms. 
+~
+0 8 0
+D3
+~
+~
+0 0 15312
+S
+#15314
+The Nomad Camp~
+  The smell of a campfire greets your nose, and you follow the scent to
+the east to see a large fire with men and women gathered around.  To the
+north is another tent, a little larger than the others you've seen in the
+camp.
+~
+0 0 4
+D0
+~
+~
+0 0 15315
+D1
+~
+~
+0 0 15317
+D2
+~
+~
+0 0 15312
+D3
+~
+~
+0 0 15367
+S
+#15315
+The Armory~
+  Several of these spriggan gnomes stand around a giant pit hammering on
+various shapes of shiny metal, forming various types of armor.  A few
+hand-made and quite sharp-looking weapons lie around as well, tempting
+you to sample them for yourself.
+~
+0 8 0
+D2
+~
+~
+0 0 15314
+S
+#15316
+Somewhat of a "Dining" Area~
+  Sturdy tables fill the tent, which has a missing wall rather than a
+doorflap.  "Dining" may not be the appropriate term for what is done
+here... these gnomes are quite crude in their eating habits!  Moldy
+leftovers are splattered on the tables and floor, suggesting that
+clean-up is not exactly a priority after the evening meal.
+~
+0 8 0
+D2
+~
+~
+0 0 15317
+S
+#15317
+The Campfire~
+  Women bustle around the large fire, desperately working to prepare the
+huge meal as if it is their last.  The men gather around impatiently,
+licking their hairy lips and shouting insult and encouragement to the
+hard-working women.  To the north appears to be their dining area, and to
+the east is a tent that is a good bit larger than any of the others in
+the camp.
+~
+0 0 4
+D0
+~
+~
+0 0 15316
+D1
+~
+~
+0 0 15318
+D3
+~
+~
+0 0 15314
+E
+campfire~
+  Yep, it's a fire!~
+S
+#15318
+Large Tent Entrance~
+  Hmm.. this is quite a large tent, perhaps placed at the back of the
+camp to divert one's attention from it?  Wonder what might be housed
+here?  The decoration is a bit more ornament, for a tent anyway. 
+Doorways to the north and south beckon you onward inside to learn of its
+contents.
+~
+0 524 0
+D3
+~
+~
+0 0 15317
+D0
+~
+~
+0 0 15319
+D2
+~
+~
+0 0 15324
+S
+#15319
+Guard Barracks~
+  The guards that bunk here are apparently no more civilized than the
+rest of the camp; their barracks are in incredible disarray, and the
+smell of their filthy bodies permeates the air.  Strategically placed
+they are, however, for you must pass through their home before continuing
+through the doorway to the east!
+~
+0 520 0
+D1
+~
+~
+0 0 15320
+D2
+~
+~
+0 0 15318
+S
+#15320
+Mage's Quarters~
+  A small room, and very simple.  A few spellbooks lie around, and
+superstitious markings on the wall reveal this to be the quarters of a
+mage.  You may exit to the west or continue deeper into the tent to the
+east.
+~
+0 520 0
+D1
+~
+~
+0 0 15321
+D3
+~
+~
+0 0 15319
+S
+#15321
+The Harem~
+  Apparently the camp leader has established for himself quite a harem of
+ladies, for provisions are here for at least a dozen or so.  How one
+could ever be attracted to a spriggan lady is something to ponder, much
+less an entire harem of them!  Heading west will lead you back toward the
+entrance of the tent, or you may find out what's behind the curtain to
+the south.
+~
+0 520 0
+D2
+~
+~
+3 0 15325
+D3
+~
+~
+0 0 15320
+S
+#15322
+The Harem~
+  Apparently the camp leader has established for himself quite a harem of
+ladies, for provisions are here for at least a dozen or so.  How one
+could ever be attracted to a spriggan lady is something to ponder, much
+less an entire harem of them!  Heading west will lead you back toward the
+entrance of the tent, or you may find out what's behind the curtain to
+the north.
+~
+0 520 0
+D3
+~
+~
+0 0 15323
+D0
+~
+~
+0 0 15325
+S
+#15323
+Priestess's Quarters~
+  This room is small, almost clean, and you feel your breath return as
+the air around you seems suddenly and mysteriously purified.  Holy
+writings are stacked neatly in a corner, and a few religious symbols
+neatly adorn the walls.  An eerie quiet surrounds you, as if you have
+suddenly been cast into a large tomb and your every sound will
+reverberate a thousand times.   The door to the east may lead you to more
+answers...
+~
+0 520 0
+D1
+~
+~
+0 0 15322
+D3
+~
+~
+0 0 15324
+S
+#15324
+Guard Barracks~
+  The guards that bunk here are apparently no more civilized than the
+rest of the camp; their barracks are in incredible disarray, and the
+smell of their filthy bodies permeates the air.  Strategically placed
+they are, however, for you must pass through their home before continuing
+through the dooway to the east!
+~
+0 520 0
+D1
+~
+~
+0 0 15323
+D0
+~
+~
+0 0 15318
+S
+#15325
+Leader's Quarters~
+  This room is very simply furnished, with an impressive, if odd,
+collection of armor lining the walls.  An ornamental collection of
+furniture adorns the room, obviously belonging to someone of importance. 
+A chainmail curtain blocks the entrance to the west.
+~
+0 520 0
+D0
+~
+~
+3 0 15321
+D2
+~
+~
+0 0 15322
+D3
+~
+~
+3 0 15326
+S
+#15326
+Supply Room~
+  Quite a typical store room, stocked with your basic supplies.  A large,
+unusually ornate rug seems a bit out of place on the floor.
+~
+0 520 0
+D1
+~
+~
+0 0 15325
+D5
+~
+~
+11 0 15327
+E
+rug~
+Upon closer examination, it seems to have a hard time lying on the floor.  It's as if something were underneath it...~
+S
+#15327
+Carved Underground Archway~
+  A small room has been carved into the ground here, containing nothing
+more than a large stone against the west wall.
+~
+0 8 0
+D4
+~
+~
+3 0 15326
+D3
+~
+~
+11 0 15328
+E
+stone~
+The stone is large and round, and the markings on the floor reveal that it gets rolled around quite often.~
+S
+#15328
+Downward Tunnel~
+  You slide downward along an unusually slippery path of... something...
+~
+0 17229 -1 12 15329 3 12 0 1
+S
+#15329
+Still Sliding...~
+  Yep, there you go!
+~
+0 17229 -1 12 15330 3 12 0 1
+S
+#15330
+Large Cavern~
+  You are safely deposited onto the floor of a large underground cavern. 
+The way back up is hopelessly out of reach, and the dark caves before you
+look even less appealing.  The walls seem to have eyes, and the passages
+to the east, south, and west do not offer any hope of rescue.
+~
+0 521 0
+D1
+~
+~
+0 0 15331
+D2
+~
+~
+0 0 15343
+D3
+~
+~
+0 0 15352
+S
+#15331
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 13 0
+D3
+~
+~
+0 0 15330
+D2
+~
+~
+0 0 15338
+S
+#15332
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D0
+~
+~
+0 0 15353
+D2
+~
+~
+0 0 15333
+S
+#15333
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D0
+~
+~
+0 0 15332
+D2
+~
+~
+0 0 15334
+S
+#15334
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D0
+~
+~
+0 0 15333
+D1
+~
+~
+0 0 15335
+S
+#15335
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D2
+~
+~
+0 0 15336
+D3
+~
+~
+0 0 15334
+S
+#15336
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D0
+~
+~
+0 0 15335
+D2
+~
+~
+0 0 15337
+S
+#15337
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D0
+~
+~
+0 0 15336
+D3
+~
+~
+0 0 15338
+S
+#15338
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D1
+~
+~
+0 0 15337
+D3
+~
+~
+0 0 15339
+D0
+~
+~
+0 0 15331
+S
+#15339
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D1
+~
+~
+0 0 15338
+D3
+~
+~
+0 0 15340
+S
+#15340
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D0
+~
+~
+0 0 15341
+D1
+~
+~
+0 0 15339
+D3
+~
+~
+0 0 15344
+S
+#15341
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D0
+~
+~
+0 0 15342
+D2
+~
+~
+0 0 15340
+S
+#15342
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D0
+~
+~
+0 0 15343
+D2
+~
+~
+0 0 15341
+S
+#15343
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 13 0
+D0
+~
+~
+0 0 15330
+D2
+~
+~
+0 0 15342
+S
+#15344
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D1
+~
+~
+0 0 15340
+D3
+~
+~
+0 0 15345
+S
+#15345
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D1
+~
+~
+0 0 15344
+D3
+~
+~
+0 0 15346
+D0
+~
+~
+0 0 15352
+S
+#15346
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D0
+~
+~
+0 0 15347
+D1
+~
+~
+0 0 15345
+S
+#15347
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D0
+~
+~
+0 0 15348
+D2
+~
+~
+0 0 15346
+S
+#15348
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D1
+~
+~
+0 0 15349
+D2
+~
+~
+0 0 15347
+S
+#15349
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D0
+~
+~
+0 0 15350
+D3
+~
+~
+0 0 15348
+S
+#15350
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D0
+~
+~
+0 0 15351
+D2
+~
+~
+0 0 15349
+S
+#15351
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 9 0
+D0
+~
+~
+0 0 15360
+D2
+~
+~
+0 0 15350
+S
+#15352
+Mining Tunnel~
+  That musty smell fills your nostrils once again.  What an odd place for
+a mine, it seems.  But then, what an odd mine!  The lustrous shimmer
+reflecting from the walls is like no element you have ever seen.
+~
+0 13 0
+D1
+~
+~
+0 0 15330
+D2
+~
+~
+0 0 15345
+S
+#15353
+A Feeling of Impending Doom~
+  This is certainly unlike any mine you have visited.  The impending evil
+seems to have become some tangible force that saturates your very being. 
+The tunnels behind you seem a safer option, but the passage to the east
+leads to the source of this "force" and the answer to your questions...
+~
+0 521 0
+D1
+~
+~
+0 0 15354
+D2
+~
+~
+0 0 15332
+S
+#15354
+Impending Doom~
+  It seems fairly certain to conclude that death awaits you if you step
+into that pit below...
+~
+0 525 0
+D3
+~
+~
+0 0 15353
+D5
+~
+~
+0 0 15355
+S
+#15355
+Darkness~
+  You did it anyway, didn't you?  Now you're free-falling to
+who-knows-where...
+~
+0 16965 -1 12 15356 3 12 0
+S
+#15356
+Darkness~
+  Still falling.  Hmm... this doesn't hurt!  But... what's that howling
+sound?
+~
+0 16973 -1 12 15357 3 12 0
+S
+#15357
+Skriaxit Lair~
+ Your precious breath is sucked from your lungs by the raging hot wind
+that swirls around you in all directions.  Although you find it
+impossible to see through the dense darkness, you feel yourself pulled
+into its depths by the wind.  The heat is intolerable, as the very walls
+seem to be melting around you!
+~
+0 82505 0
+D1
+~
+~
+0 0 15358
+S
+#15358
+Small Cache~
+  A roughly-hewn trunk sits in this small cache.   You catch a glimpse of
+light from above.
+~
+0 8 0
+D3
+~
+~
+0 0 15357
+D4
+~
+~
+0 0 15359
+S
+#15359
+Toward the Light~
+  The refreshing sunlight from above is such a welcome warmth!
+~
+0 268 0 0
+D4
+~
+~
+0 0 15212
+D5
+~
+~
+0 0 15358
+S
+#15360
+A Slight Breeze~
+  After the stillness of the musty tunnels thusfar, the slight breeze you
+detect is a welcome one.  You may further explore its source to the west,
+or retreat into the tunnels back to the south.
+~
+0 13 0
+D2
+~
+~
+0 0 15351
+D3
+~
+~
+0 0 15361
+S
+#15361
+A Stiff Breeze~
+  Surely such a breeze could only mean an exit way -- but, oddly enough,
+the breeze seems to come from below!
+~
+0 12 0
+D1
+~
+~
+0 0 15360
+D5
+~
+~
+0 0 15362
+S
+#15362
+A Tight Crevice~
+  You fall into a small, cramped crevice with barely room to crawl.  It
+is impossible to climb back up, but you may continue your exploration
+into the crevice to the west.
+~
+0 268 0 0
+D3
+~
+~
+0 0 15363
+S
+#15363
+Inside the Crevice~
+  The gusts of wind, from the south now, are quite powerful.  Obviously
+not just from an exit way, the wind is warm, as if being blown upon you! 
+And decidedly NOT refreshing...
+~
+0 269 0 0
+D1
+~
+~
+0 0 15362
+D2
+~
+~
+0 0 15364
+S
+#15364
+Tempestuous Domain~
+  The stiff breeze has become a maddened tempest that howls at
+ear-shattering decibals.  The freezing wind wraps around you in a
+life-sucking grip, turning and twisting you into flips and throwing you
+about.  The very walls seem to shout your demise into the darkness,
+urging you to turn tail and flee if you are able!
+~
+0 82505 0
+D0
+~
+~
+0 0 15363
+D2
+~
+~
+0 0 15365
+S
+#15365
+A Small Alcove~
+  To the side of the monstrous domain, a small trunk sits quietly.  A
+breath of refreshing air comes from above.
+~
+0 268 0 3
+D0
+~
+~
+0 0 15364
+D4
+~
+~
+0 0 15366
+S
+#15366
+Climbing Up~
+  You begin the treacherous ascent toward that refreshing air, with its
+warmth filling your lungs and the light from above to guide your careful
+steps.
+~
+0 268 0 3
+D4
+~
+~
+0 0 15224
+D5
+~
+~
+0 0 15365
+S
+#15367
+Xavier's Pawn and Trade~
+  You've entered the local pawn shop.  All kinds of trinkets are
+scattered about, none looking particularly useful to you.  Xavier stands
+behind the counter, preoccupied with his examination of an odd-looking
+child's toy.  Some sort of horse and chariot, you determine.  Regardless,
+he glances your way, grunts, and returns to his plaything.
+~
+0 12 0
+D1
+~
+~
+0 0 15314
+S
+#15368
+Sandy Path~
+  You are on a sandy path, crowded by odd-looking trees on each side. 
+The faint markings on the gentle sand below you suggest the recent tread
+of something... something.. well, you're not sure what!  Is this the path
+to some ancient civilization occupied only by the local wildlife?  Or do
+these soft indentions in the path indicate something much more ominous?
+~
+0 4 4
+D0
+~
+~
+0 0 15369
+D2
+~
+~
+0 0 15171
+S
+#15369
+The Path Broadens~
+  The plantlife lining the path seems to clear some, enabling you to
+detect a large clearing  ahead.  It seems peaceful enough; in fact the
+mysterious tranquility of the area pulls you forward as though with some
+magnet.  Besides, the sunlight ahead is much more welcoming than the
+eerie trail you are leaving behind!
+~
+0 4 4
+D0
+~
+~
+0 0 15370
+D2
+~
+~
+0 0 15368
+S
+#15370
+A Large Sandy Clearing~
+  Beautiful clear skies and shifting dunes of sand open before you.  A
+warm refreshing breeze beckons you onward into the sunlight, and the
+constantly shifting landscape has a hypnotizing effect.  Such undisturbed
+soil... it seems momentarily possible that you have entered a different
+realm!  Surely not the cold earth you have grown accustomed to.
+~
+0 0 4
+D0
+~
+~
+0 0 15200
+D2
+~
+~
+0 0 15369
+S
+#LAYOUT
+15200 1 1899 3000 1949 3050
+15201 1 1700 3000 1750 3050
+15202 1 1700 3200 1750 3250
+15203 1 1900 3200 1950 3250
+15204 1 2100 3200 2150 3250
+15205 1 2100 3000 2150 3050
+15206 1 2100 2800 2150 2850
+15207 1 1900 2800 1950 2850
+15208 1 1700 2800 1750 2850
+15209 1 1500 2800 1550 2850
+15210 1 1500 3000 1550 3050
+15211 1 1500 3200 1550 3250
+15212 1 1500 3400 1550 3450
+15213 1 1700 3400 1750 3450
+15214 1 1900 3400 1950 3450
+15215 1 2100 3400 2150 3450
+15216 1 2300 3400 2350 3450
+15217 1 2300 3200 2350 3250
+15218 1 2300 3000 2350 3050
+15219 1 2300 2801 2350 2851
+15220 1 2300 2600 2350 2650
+15221 1 2100 2600 2150 2650
+15222 1 1900 2600 1950 2650
+15223 1 1700 2600 1750 2650
+15224 1 1500 2600 1550 2650
+15225 1 1300 2600 1350 2650
+15226 1 1300 2800 1350 2850
+15227 1 1300 3000 1350 3050
+15228 1 1300 3200 1350 3250
+15229 1 1300 3400 1350 3450
+15230 1 1300 3600 1350 3650
+15231 1 1500 3600 1550 3650
+15232 1 1700 3600 1750 3650
+15233 1 1900 3600 1950 3650
+15234 1 2100 3600 2150 3650
+15235 1 2300 3600 2350 3650
+15236 1 2500 3600 2550 3650
+15237 1 2500 3400 2550 3450
+15238 1 2500 3200 2550 3250
+15239 1 2500 3000 2550 3050
+15240 1 2500 2800 2550 2850
+15241 1 2500 2600 2550 2650
+15242 1 2500 2400 2550 2450
+15243 1 2300 2400 2350 2450
+15244 1 2100 2400 2150 2450
+15245 1 1900 2400 1950 2450
+15246 1 1700 2400 1750 2450
+15247 1 1500 2400 1550 2450
+15248 1 1300 2400 1350 2450
+15249 1 1100 2400 1150 2450
+15250 1 1100 2600 1150 2650
+15251 1 1100 2800 1150 2850
+15252 1 1100 3000 1150 3050
+15253 1 1100 3200 1150 3250
+15254 1 1100 3400 1150 3450
+15255 1 1100 3600 1150 3650
+15256 1 1100 3800 1150 3850
+15257 1 1300 3800 1350 3850
+15258 1 1500 3800 1550 3850
+15259 1 1700 3800 1750 3850
+15260 1 1900 3800 1950 3850
+15261 1 2100 3800 2150 3850
+15262 1 2300 3800 2350 3850
+15263 1 2500 3800 2550 3850
+15264 1 2700 3800 2750 3850
+15265 1 2700 3600 2750 3650
+15266 1 2700 3400 2750 3450
+15267 1 2700 3200 2750 3250
+15268 1 2700 3000 2750 3050
+15269 1 2700 2800 2750 2850
+15270 1 2700 2600 2750 2650
+15271 1 2700 2400 2750 2450
+15272 1 2700 2200 2750 2250
+15273 1 2500 2200 2550 2250
+15274 1 2300 2200 2350 2250
+15275 1 2100 2200 2150 2250
+15276 1 1900 2200 1950 2250
+15277 1 1700 2200 1750 2250
+15278 1 1500 2200 1550 2250
+15279 1 1300 2200 1350 2250
+15280 1 1100 2200 1150 2250
+15281 1 2600 2500 2650 2550
+15282 1 2600 2700 2650 2750
+15283 1 2600 2900 2650 2950
+15284 1 2800 2900 2850 2950
+15285 1 2800 2700 2850 2750
+15286 1 2800 2500 2850 2550
+15287 1 2800 2300 2850 2350
+15288 1 2600 2300 2650 2350
+15289 1 2900 2800 2950 2850
+15290 1 2900 2600 2950 2650
+15291 1 3100 2800 3150 2850
+15292 1 3100 2600 3150 2650
+15293 1 3100 2400 3150 2450
+15294 1 3200 2500 3250 2550
+15295 1 3400 2500 3450 2550
+15296 1 3400 2700 3450 2750
+15297 1 1100 4000 1150 4050
+15298 1 900 4000 950 4050
+15299 1 900 4200 950 4250
+15300 1 900 4400 950 4450
+15301 1 900 4600 950 4650
+15302 1 1100 4600 1150 4650
+15303 1 1100 4400 1150 4450
+15304 1 1300 4600 1350 4650
+15305 1 1100 4800 1150 4850
+15306 1 900 4800 950 4850
+15307 1 900 5000 950 5050
+15308 1 700 5000 750 5050
+15309 1 1100 5000 1150 5050
+15310 1 700 4600 750 4650
+15311 1 700 4400 750 4450
+15312 1 500 4600 550 4650
+15313 1 500 4800 550 4850
+15314 1 300 4600 350 4650
+15315 1 100 4600 150 4650
+15316 1 100 4800 150 4850
+15317 1 300 4800 350 4850
+15318 1 300 5000 350 5050
+15319 1 100 5000 150 5050
+15320 1 100 5203 150 5253
+15321 1 100 5363 150 5413
+15322 1 500 5363 550 5413
+15323 1 500 5194 550 5244
+15324 1 500 5000 550 5050
+15325 1 293 5363 343 5413
+15326 1 293 5193 343 5243
+15327 1 407 5099 457 5149
+15328 1 407 4923 457 4973
+15329 1 4142 909 4192 959
+15330 1 4234 910 4284 960
+15331 1 4234 1107 4284 1157
+15332 1 4234 1208 4284 1258
+15333 1 4410 1208 4460 1258
+15334 1 4562 1208 4612 1258
+15335 1 4562 1387 4612 1437
+15336 1 4736 1387 4786 1437
+15337 1 4895 1387 4945 1437
+15338 1 4895 1106 4945 1156
+15339 1 4895 1007 4945 1057
+15340 1 4895 910 4945 960
+15341 1 4763 910 4813 960
+15342 1 4629 910 4679 960
+15343 1 4480 910 4530 960
+15344 1 4895 810 4945 860
+15345 1 4895 711 4945 761
+15346 1 4895 402 4945 452
+15347 1 4770 402 4820 452
+15348 1 4648 402 4698 452
+15349 1 4648 604 4698 654
+15350 1 4502 604 4552 654
+15351 1 4234 604 4284 654
+15352 1 4235 710 4285 760
+15353 1 4108 1208 4158 1258
+15354 1 4108 1413 4158 1463
+15355 1 4226 1410 4276 1460
+15356 1 4316 1421 4366 1471
+15357 1 4417 1411 4467 1461
+15358 1 4417 1554 4467 1604
+15359 1 4295 1675 4345 1725
+15360 1 4095 604 4145 654
+15361 1 4095 407 4145 457
+15362 1 4250 300 4300 350
+15363 1 4250 100 4300 150
+15364 1 4450 100 4500 150
+15365 1 4650 100 4700 150
+15366 1 4550 200 4600 250
+15367 1 300 4400 350 4450
+15368 1 2981 3400 3031 3450
+15369 1 2896 3400 2946 3450
+15370 1 2804 3400 2854 3450
+~
+#ZONE
+#15200
+The Dunes~
+15374 30 2
+* AUTHOR: Lady Kitiara
+M 0     15200     16     15279    san
+M 0     15200     16     15275    san
+M 0     15200     16     15267    san
+M 0     15200     16     15263    san
+M 0     15200     16     15259    san
+M 0     15200     16     15255    san
+M 0     15200     16     15247    san
+M 0     15200     16     15243    san
+M 0     15200     16     15237    san
+M 0     15200     16     15233    san
+M 0     15200     16     15229    san
+M 0     15200     16     15225    san
+M 0     15200     16     15217    san
+M 0     15200     16     15213    san
+M 0     15200     16     15209    san
+M 0     15200     16     15205    san
+M 0     15201     16     15280    naga
+M 0     15201     16     15276    naga
+M 0     15201     16     15272    naga
+M 0     15201     16     15266    naga
+M 0     15201     16     15262    naga
+M 0     15201     16     15256    naga
+M 0     15201     16     15246    naga
+M 0     15201     16     15242    naga
+M 0     15201     16     15234    naga
+M 0     15201     16     15230    naga
+M 0     15201     16     15224    naga
+M 0     15201     16     15220    naga
+M 0     15201     16     15214    naga
+M 0     15201     16     15210    nag
+M 0     15201     16     15204    naga
+M 0     15201     16     15200    naga
+M 0     15202     18     15275    ms
+M 0     15202     18     15269    ms
+M 0     15202     18     15265    ms
+M 0     15202     18     15263    ms
+M 0     15202     18     15259    ms
+M 0     15202     18     15253    ms
+M 0     15202     18     15251    ms
+M 0     15202     18     15245    ms
+M 0     15202     18     15239    ms
+M 0     15202     18     15237    ms
+M 0     15202     18     15231    ms
+M 0     15202     18     15225    ms
+M 0     15202     18     15221    ms
+M 0     15202     18     15219    ms
+M 0     15202     18     15215    ms
+M 0     15202     18     15211    ms
+M 0     15202     18     15205    ms
+M 0     15202     18     15201    ms
+M 0     15223     2     15241    msg
+M 0     15224     2     15282    msg
+M 0     15225     2     15290    msg
+M 0     15225     2     15290    msg
+M 0     15203     1     15284    ms sorc
+G 1     15206     1          chiseled key
+X 0     15207     15293          -1 chest
+O 0     15207     1     15293    ivory chest
+P 1     15200     0     15207    glowing garnet
+M 0     15204     1     15294    ms priest
+G 1     15204     0          manscorpion sting
+M 0     15205     1     15295    ms king
+G 1     15205     999          bola
+M 0     15206     1     15296    ms queen
+G 1     15208     1          ivory key
+X 0     15210     15365          -1 chest
+O 0     15210     1     15365    swchest
+P 1     15203     0     15210    lustrous helm
+X 0     15209     15358          -1 chest
+O 0     15209     1     15358    rhchest
+P 1     15201     0     15209    lustrous leggings
+P 2     15202     0     15209    lustrous sleeves
+M 0     15226     2     15297    ng
+M 0     15226     2     15297    ng
+M 0     15207     6     15317    ng
+M 0     15207     6     15313    ng
+M 0     15207     6     15310    ng
+M 0     15207     6     15307    ng
+M 0     15207     6     15301    ng
+M 0     15207     6     15300    ng
+M 0     15208     3     15317    nm
+M 0     15208     3     15312    nm
+M 0     15208     3     15301    nm
+M 0     15209     6     15314    nl
+M 0     15209     6     15311    nl
+M 0     15209     6     15309    nl
+M 0     15209     6     15308    nl
+M 0     15209     6     15301    nl
+M 0     15209     6     15299    nl
+M 0     15228     1     15301    ntrader
+M 0     15222     1     15367    xavier
+M 0     15218     1     15317    ntrader
+M 0     15219     1     15302    nherdsman
+M 0     15220     1     15315    narmorer
+M 0     15227     3     15316    ng
+M 0     15227     3     15316    ng
+M 0     15227     3     15316    ng
+M 0     15210     2     15319    lbg
+M 0     15210     2     15319    lbg
+M 0     15229     2     15324    lbg
+M 0     15229     2     15324    lbg
+M 0     15211     1     15320    nmage
+M 0     15212     1     15323    npriestess
+M 0     15213     3     15321    hg
+M 0     15213     3     15321    hg
+M 0     15213     3     15321    hg
+M 0     15230     3     15322    hg
+M 0     15230     3     15322    hg
+M 0     15230     3     15322    hg
+M 0     15214     1     15325    nleader
+M 0     15215     1     15364    tempest
+M 0     15216     1     15357    skriaxit
+M 0     15217     10     15251    drag
+M 0     15217     10     15349    drag
+M 0     15217     10     15347    drag
+M 0     15217     10     15345    drag
+M 0     15217     10     15341    drag
+G 1     15211     1          skeleton key
+M 0     15217     10     15339    drag
+M 0     15217     10     15337    drag
+M 0     15217     10     15335    drag
+M 0     15217     10     15333    drag
+M 0     15217     10     15331    drag
+D 0     15293     1     2    1093 e
+D 0     15292     3     2    1092 w
+D 0     15294     2     1    1094 s
+D 0     15295     0     2    1095 n
+D 0     15296     3     2    1096 w
+D 0     15321     2     1    1121 s
+D 0     15325     0     1    1125 n
+D 0     15326     5     1    1126 d
+D 0     15327     4     1    1127 u
+D 0     15327     3     1    1127 w
+S

@@ -154,7 +154,7 @@ void do_thrust (COMMAND_ARGS)
 	act ("$n takes a wild lunge at $N but falls on $s face!",TRUE,ch,0,target,TO_NOTVICT);
 	act ("$n lunges at you but falls on $s face!",TRUE,ch,0,target,TO_VICT);
 	StartFight(ch, target, false, false);
-	GET_POS(ch)=POSITION_SITTING;
+	SET_POS(ch, POSITION_SITTING);
 	if (GET_POS(target)>POSITION_SLEEPING) {
 	    act ("$n returns the attack!",TRUE,target,0,ch,TO_ROOM);
 	    w_type = GetWeaponType (target,&wielded);
@@ -586,7 +586,7 @@ void do_stun(COMMAND_ARGS)
 	}
 
 	stun_opponent(ch, target, SKILL_STUN, -4, 0);
-	GET_POS(target) = POSITION_STUNNED;
+	SET_POS(target, POSITION_STUNNED);
     }
 }  
 

@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:56:18 $
-*  $Revision: 1.56 $
+*  $Date: 1999/12/30 18:09:14 $
+*  $Revision: 1.57.4.1 $
  ************************************************************************* */
 
 #include "config.h"
@@ -1205,13 +1205,13 @@ void do_stand(COMMAND_ARGS)
 	unmeditate(ch);
 	act("You stand up.", FALSE, ch,0,0,TO_CHAR);
 	act("$n clambers on $s feet.",TRUE, ch, 0, 0, TO_ROOM);
-	GET_POS(ch) = POSITION_STANDING;
+	SET_POS(ch, POSITION_STANDING);
     } break;
     case POSITION_RESTING	: { 
 	unmeditate(ch);
 	act("You stand up.", FALSE, ch,0,0,TO_CHAR);
 	act("$n clambers on $s feet.", TRUE, ch, 0, 0, TO_ROOM);
-	GET_POS(ch) = POSITION_STANDING;
+	SET_POS(ch, POSITION_STANDING);
     } break;
     case POSITION_SLEEPING : { 
 	act("You have to wake up first!", FALSE, ch, 0,0,TO_CHAR);
@@ -1233,7 +1233,7 @@ void do_sit(COMMAND_ARGS)
   case POSITION_STANDING : {
     act("You sit down.", FALSE, ch, 0,0, TO_CHAR);
     act("$n sits down.", FALSE, ch, 0,0, TO_ROOM);
-    GET_POS(ch) = POSITION_SITTING;
+    SET_POS(ch, POSITION_SITTING);
   } break;
   case POSITION_SITTING	: {
     send_to_char("You're sitting already.\n\r", ch);
@@ -1241,7 +1241,7 @@ void do_sit(COMMAND_ARGS)
   case POSITION_RESTING	: {
     act("You sit up.", FALSE, ch,0,0,TO_CHAR);
     act("$n sits up.", TRUE, ch, 0,0,TO_ROOM);
-    GET_POS(ch) = POSITION_SITTING;
+    SET_POS(ch, POSITION_SITTING);
   } break;
   case POSITION_SLEEPING : {
     act("You have to wake up first.", FALSE, ch, 0, 0, TO_CHAR);
@@ -1249,7 +1249,7 @@ void do_sit(COMMAND_ARGS)
     default : {
       act("You stop floating around, and sit down.", FALSE, ch,0,0,TO_CHAR);
       act("$n stops floating around, and sits down.", TRUE, ch,0,0,TO_ROOM);
-      GET_POS(ch) = POSITION_SITTING;
+      SET_POS(ch, POSITION_SITTING);
     } break;
   }
   update_regens(ch, updateAll);
@@ -1262,14 +1262,14 @@ void do_rest(COMMAND_ARGS)
   case POSITION_STANDING : {
     act("You sit down and rest your tired bones.", FALSE, ch, 0, 0, TO_CHAR);
     act("$n sits down and rests.", TRUE, ch, 0, 0, TO_ROOM);
-    GET_POS(ch) = POSITION_RESTING;
+    SET_POS(ch, POSITION_RESTING);
   } break;
   case POSITION_SITTING : {
     if(check_blackjack(ch))
       do_blackjack_exit(ch);
     act("You rest your tired bones.", FALSE, ch, 0, 0, TO_CHAR);
     act("$n rests.", TRUE, ch, 0, 0, TO_ROOM);
-    GET_POS(ch) = POSITION_RESTING;
+    SET_POS(ch, POSITION_RESTING);
   } break;
   case POSITION_RESTING : {
     act("You are already resting.", FALSE, ch, 0, 0, TO_CHAR);
@@ -1281,7 +1281,7 @@ void do_rest(COMMAND_ARGS)
       act("You stop floating around, and stop to rest your tired bones.",
 	  FALSE, ch, 0, 0, TO_CHAR);
       act("$n stops floating around, and rests.", FALSE, ch, 0,0, TO_ROOM);
-      GET_POS(ch) = POSITION_SITTING;
+      SET_POS(ch, POSITION_SITTING);
     } break;
   }
   update_regens(ch, updateAll);
@@ -1301,7 +1301,7 @@ void do_sleep(COMMAND_ARGS)
       if(check_blackjack(ch))
         do_blackjack_exit(ch);
     }
-    GET_POS(ch) = POSITION_SLEEPING;
+    SET_POS(ch, POSITION_SLEEPING);
   } break;
   case POSITION_SLEEPING : {
     send_to_char("You are already sound asleep.\n\r", ch);
@@ -1311,7 +1311,7 @@ void do_sleep(COMMAND_ARGS)
 	  FALSE, ch, 0, 0, TO_CHAR);
       act("$n stops floating around, and lie down to sleep.",
 	  TRUE, ch, 0, 0, TO_ROOM);
-      GET_POS(ch) = POSITION_SLEEPING;
+      SET_POS(ch, POSITION_SLEEPING);
     } break;
   }
   update_regens(ch, updateAll);
@@ -1341,7 +1341,7 @@ void do_wake(COMMAND_ARGS)
 	      act("You can not wake $M up!", FALSE, ch, 0, tmp_char, TO_CHAR);
 	    } else {
 	      act("You wake $M up.", FALSE, ch, 0, tmp_char, TO_CHAR);
-	      GET_POS(tmp_char) = POSITION_SITTING;
+	      SET_POS(tmp_char, POSITION_SITTING);
 	      act("You are awakened by $n.", FALSE, ch, 0, tmp_char, TO_VICT);
 	    }
 	  } else {
@@ -1361,7 +1361,7 @@ void do_wake(COMMAND_ARGS)
       else {
 	send_to_char("You wake, and sit up.\n\r", ch);
 	act("$n awakens.", TRUE, ch, 0, 0, TO_ROOM);
-	GET_POS(ch) = POSITION_SITTING;
+	SET_POS(ch, POSITION_SITTING);
       }
     }
   }

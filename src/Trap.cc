@@ -3,8 +3,8 @@
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:27 $
-*  $Revision: 1.17.2.1 $
+*  $Date: 1999/12/30 18:09:14 $
+*  $Revision: 1.18.2.1 $
 */
 
 #include "config.h"
@@ -283,7 +283,7 @@ void TrapSleep(char_data *v)
     if (GET_POS(v)>POSITION_SLEEPING)    {
       act("You feel very sleepy ..... zzzzzz",FALSE,v,0,0,TO_CHAR);
       act("$n goes to sleep.",TRUE,v,0,0,TO_ROOM);
-	    GET_POS(v)=POSITION_SLEEPING;
+	    SET_POS(v, POSITION_SLEEPING);
     }
   } else {
     send_to_char("You feel sleepy,but you recover\n\r",v);

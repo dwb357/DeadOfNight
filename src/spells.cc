@@ -6,8 +6,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:19 $
-*  $Revision: 1.45 $
+*  $Date: 1999/12/30 18:11:28 $
+*  $Revision: 1.46.4.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -297,7 +297,7 @@ public:
 	SET_BIT(mob->mob_act, ACT_ISNPC);
 	SET_BIT(mob->mob_act, ACT_POLYSELF);
 
-	GET_POS(mob)=POSITION_STANDING;
+	SET_POS(mob, POSITION_STANDING);
 
 	/* set new hp proportional to old */
 	mob->hit = bound(1,
