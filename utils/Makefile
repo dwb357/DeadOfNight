@@ -61,10 +61,12 @@ TAR_FILE = ../utils.tar.z
 
 all:	$(UTILS)
 
-install:: $(BINS)
+install:	install_bin install_scr
+
+install_bin: $(BINS)
 	install -s $? ../bin
 
-install:: $(SCRS)
+install_scr: $(SCRS)
 	install $? ../bin
 
 tar:
