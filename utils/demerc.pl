@@ -94,7 +94,7 @@ sub do_mobiles {
 	number($level), number($hit), number($arm), $hits, $dam;
 
 	my ($gold, $exp) = split(/[ \t\n]+/, <>);
-	printf OUT "%d %d\n", number($gold), number($exp);
+	printf OUT "0 0 %d %d\n", number($gold), number($exp);
 
 	my ($pos, $def, $sex) = split(/[ \t\n]+/, <>);
 	if($pos >= 8) { $pos = 7; }
