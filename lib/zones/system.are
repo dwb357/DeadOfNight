@@ -1,0 +1,2147 @@
+#ROOMS
+#MOBILES
+#400
+elemental fire conjure_spell~
+a fire elemental~
+A elemental fire burns fiercely here.
+~
+It is a searing mass of animated flame.  The fire elemental burns like
+an inferno as it moves about.
+~
+2 134217728 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 17
+8 8 3 0 1 2
+P
+fire_elemental
+#401
+elemental water conjure_spell~
+a water elemental~
+A water elemental sloshes about.
+~
+It is a sloshing mass of animated water.  The water elemental leaves a
+wet trail as it flows about.
+~
+2 65536 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 17
+8 8 3 0 0 2
+P
+water_elemental
+#402
+elemental earth conjure_spell~
+an earth elemental~
+An earth elemental stands here.
+~
+It is a hulking mass of animated earth.  The earth elemental seems to
+rise up out of the ground.
+~
+2 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 17
+8 8 3 16 0 8192
+P
+earth_elemental
+#403
+elemental air conjure_spell~
+an air elemental~
+An air elemental is hovering here.
+~
+It is a swirling mass of animated air.  The air elemental blows debris
+around as it quickly whips about.
+~
+2 264192 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 17
+8 8 3 32 0 2
+P
+air_elemental
+#404
+hawk poly_spell~
+a hawk~
+a beautiful hawk circles above your head. 
+~
+This beautiful hawk is covered in glorious bronze and copper colored
+feathers. Its eyes show signs of a keen intelligence.
+~
+0 0 0 A 0
+8 20 20 30 1d2+0
+-1 0 0 10
+8 8 2
+#405
+enfan poly_spell~
+a pink enfan~
+a little pink enfan is standing here kicking at the dirt.
+~
+This little pink enfan has a very sad look on its face. Its face vaguely
+reminds you of one of its brethren except for an exceptionally large nose.
+~
+0 0 0 A 0
+10 20 20 30 1d2+0
+-1 0 0 31
+8 8 0
+#406
+ogre poly_spell~
+an ogre~
+a large ogre is here looking at you queerly.
+~
+This huge hulk of a beast looks down at you with a stupid smile. As
+you reach up to pat it on its head, the ogre says 'Why for you pat head?'
+and then offers you a little copper bowl.
+~
+0 0 0 A 0
+15 20 20 40 1d2+0
+-1 0 0 19
+8 8 0
+#407
+salamander poly_spell~
+a salamander~
+A long, slimy salamander slithers around on the ground.
+~
+Looking at this makes you want to puke, it seems to remind you of 
+a slimy mandrake root.
+~
+0 0 0 A 0
+20 20 20 40 1d2+0
+-1 0 0 11
+8 8 0
+#408
+minotaur poly_spell~
+a minotaur~
+A large minotaur stands before you snorting and pawing at the ground.
+~
+This arms of this minotaur bulge with huge muscles and it snarls at
+you with an intense ferocity. For all of this anger, however, you
+seem to sense an intellect in this beast.
+~
+0 0 0 A 0
+25 20 20 50 1d2+0
+-1 0 0 32
+8 8 0
+#409
+troglodyte poly_spell~
+a troglodyte~
+You spot some motion out of the corner of your eye.
+~
+This beast quickly slips out of your sight and into the murky blackness.
+~
+0 0 0 A 0
+30 20 20 50 1d2+0
+-1 0 0 37
+8 8 0
+#410
+troll poly_spell~
+a troll~
+A large green troll roars in anger as you approach.
+~
+This hulking beast has a long, pointed nose, large sinewy arms ending in
+claws and stares at you angrily from behind two black pools that could
+be mistaken for eyes.
+~
+0 0 0 A 0
+35 20 20 60 1d2+0
+-1 0 0 21
+8 8 0
+#411
+drow warrior poly_spell~
+a drow warrior~
+A slender black skinned figure quickly slips into the shadows.
+~
+This drow looks at you with a haughty, arrogant look in its eyes.
+As you eye its equipment, it smirks and says 'Greedy hands quickly
+become nice sacrifices to Lloth, freak!'
+~
+0 0 0 A 0
+40 20 20 60 1d2+0
+-1 0 0 29
+8 8 0
+#412
+stone golem poly_spell~
+a stone golem~
+A gigantic stone golem stands before you staring off into space.
+~
+This enormous being appears to be fashioned from solid stone. 
+While it does not have muscles per se, it appears as if it could
+smash through a wall without even noticing. Something tells you
+this is a very powerful creation.
+~
+0 0 0 A 2
+45 20 20 70 1d2+0
+-1 0 0 30
+8 8 0
+#413
+mindflayer poly_spell~
+a master mindflayer~
+A tall mindflayer looks at you hungrily and snarls.
+~
+This enormous mindflayer is dressed all in black and purple and has
+four great tentacles coming off its "face". Its eyes stare down at you
+hatefully and it seems to be looking at your head with a hunger
+that makes you shiver. Something tells you leaving would be a good
+idea.
+~
+0 0 0 A 0
+50 20 20 70 1d2+0
+-1 0 0 34
+8 8 0
+#414
+solar poly_spell~
+a solar~
+A tall, glorious winged figure stands before you eyeing you thoughtfully.
+~
+This gigantic bronze skinned figure has golden hair and two huge,
+white wings. The aura of power surrounding this figure fills you
+with fear and awe and you cannot help but wonder why this glorious
+being is before someone like yourself.
+~
+0 0 0 A 10
+59 -80 -30 20000 20d100+100
+-1 0 0 2
+8 8 0
+#415
+zombie animate_spell~
+a zombie~
+A rotting zombie stands here vacantly.
+~
+Its eyes show no sign of intelligence, or free will. It is but the
+animated flesh of some luckless being.
+~
+2 0 0 A 0
+2 20 20 1 1d2+5
+-1 0 0 10
+8 8 0
+#416
+goblin monsum_spell~
+a small goblin~
+A small goblin is here.
+~
+This short, ugly creature smells as if its last bath was at birth!  Its
+green putrid complexion is fitting for its dark cave upbringing.
+~
+2 32768 0 A 0
+1 19 20 1 1d1+1
+-1 0 0 23
+8 8 1
+#417
+orc monsum_spell~
+a large orc~
+A large orc is here.
+~
+This pig faced monstrosity would make even its mother cry. Standing
+about 4 feet tall, this creature looks like a bipedal pig, with an attitude.
+~
+2 32768 0 A 0
+3 17 18 8 1d1+2
+-1 0 0 22
+8 8 1
+#418
+kobold monsum_spell~
+an enormous kobold~
+An extremely large kobold is here.
+~
+This pointed ear freak, looks like a cross between a dog and an orc.  Yuck!
+It stands about 6 feet tall, and is considered rather large for its species.
+~
+2 32768 0 A 0
+5 16 16 20 1d1+3
+-1 0 0 45
+8 8 1
+#419
+bugbear monsum_spell~
+a bugbear~
+A large bugbear is here.
+~
+These 7 foot monsters are distant cousins to goblins.  They earned their
+name due to their bear shaped noses.  They are normally a very disorganized
+species, but their devotion to the tribe often overcomes this flaw.
+~
+2 0 0 A 0
+7 14 15 40 1d1+5
+-1 0 0 45
+8 8 1
+#420
+cockatrice monsum_spell~
+a cockatrice~
+A large cockatrice is here.
+~
+This thing is a the result of failed experiments by mage's.  It is a cross
+between a rooster, bat, and lizard.  It has a mean temper, and is considered
+a nasty opponent.
+~
+2 2048 0 A 0
+9 12 13 65 1d1+6
+-1 0 0 10
+8 8 2
+#421
+griffon monsum_spell~
+a griffon~
+A winged griffon is here.
+~
+This avian abomination is also thought to be the result of mage's
+tampering with mother nature.  Griffons are ferocious opponents.  They
+love herd animal quarry, especially horses.
+~
+2 2048 0 A 0
+11 11 12 97 2d2+7
+-1 0 0 10
+8 8 2
+#422
+behir monsum_spell~
+a behir~
+A reptilian behir is here.
+~
+This strange creature is considered an experimental success by mage's
+everywhere.  It is the perfect guardian.  It is loyal and obedient and a
+vicious fighter.
+~
+4194306 0 0 A 1
+17 6 7 232 2d2+11
+-1 0 0 8
+8 8 1
+#423
+zombie possession_spell~
+a zombie~
+A mass of putrid flesh is here.
+~
+This undead follower is the remains of some unfortunate creature, now
+inhabited by a spirit from beyond.
+~
+2 0 0 A 3
+50 20 20 1 1d2+0
+-1 0 0 25
+8 8 0
+P
+possession_mob
+#424
+fox ansum_spell~
+a brown fox~
+A small brown fox is here.
+~
+This furry critter has answered the druid's call.
+~
+2 0 0 A 0
+1 19 20 1 1d1+1
+-1 0 0 13
+8 8 1
+#425
+owl ansum_spell~
+an owl~
+A large owl is circling here.
+~
+This hunter of the night has answered the druid's call.
+~
+2 2048 0 A 0
+3 17 18 8 1d1+2
+-1 0 0 10
+8 8 2
+#426
+stag ansum_spell~
+a large stag~
+A stag stands here, majestically.
+~
+The stag has answered the druid's call.
+~
+2 0 0 A 0
+5 16 16 20 1d1+3
+-1 0 0 14
+8 8 1
+#427
+cougar ansum_spell~
+a cougar~
+A cougar crouches here.
+~
+This hunter of the woods and hills has come to the druid's aid.
+~
+2 0 0 A 0
+7 14 15 40 1d1+5
+-1 0 0 13
+8 8 2
+#428
+bear grizzly ansum_spell~
+a grizzly bear~
+A huge grizzly bear sits here.
+~
+This master of the northern wood has answered the druid's call.
+~
+2 0 0 A 0
+9 12 13 65 1d1+6
+-1 0 0 13
+8 8 1
+#429
+treant ansum_spell~
+a treant~
+A treant stands here, quietly.
+~
+This guardian of all woods has come to the druid's aid.
+~
+2 0 0 A 0
+11 11 12 97 2d2+7
+-1 0 0 48
+8 8 1
+#430
+giant stone ansum_spell~
+a stone giant~
+A stone giant is here.
+~
+This member of the giant race has come to the druid's aid.
+~
+2 0 0 A 1
+17 6 7 232 2d2+11
+-1 0 0 20
+8 8 1
+#431
+apparition ghost phantasmal_skill~
+a ghost~
+A ghostly presence hovers here.
+~
+A spectre from another plane hovers before you.
+~
+2 2050 -500 A 0
+10 12 12 80 2d2+6
+-1 0 5000 28
+8 8 0
+#432
+golem golem_spell~
+an armor golem~
+An armor golem is standing here, as silent and still as a statue.
+~
+This creature seems to have been made out of many pieces of normal
+armor. You can see that the armor is empty, however.
+~
+2 0 0 A 0
+10 20 20 1 5d5+10
+-1 0 0 30
+8 8 0
+#433
+tree tree_spell~
+an animated tree~
+A strangely animated tree stands here.
+~
+Its roots are quite lively, with some above ground and some below.
+~
+2 0 0 A 0
+10 20 20 1 1d2+0
+-1 0 0 48
+8 8 0
+#434
+pony mount_spell~
+a pony~
+A brave little pony stands here.
+~
+He nickers in friendship as you look at him.
+~
+2097218 0 0 A 0
+4 16 17 13 1d1+3
+-1 0 0 14
+8 8 1
+#435
+horse mount_spell~
+a small horse~
+A small horse looks at you nervously.
+~
+He seems frightened by your presence.
+~
+2097218 0 0 A 0
+6 15 16 29 1d1+4
+-1 0 0 14
+8 8 1
+#436
+horse mount_spell~
+a large horse~
+A large horse looks at you.
+~
+He seems to be ignoring you.
+~
+2097218 0 0 A 0
+8 13 14 52 1d1+5
+-1 0 0 14
+8 8 1
+#437
+horse war mount_spell~
+a war horse~
+A large war horse looks at you.
+~
+He seems ready to attack.
+~
+2097218 0 0 A 0
+12 10 11 116 2d2+8
+-1 0 0 14
+8 8 1
+#438
+pegasus mount_spell~
+a flying horse~
+A pegasus is standing here, flapping her long wings.
+~
+She seems ready to fly off at a moments notice.
+~
+2097218 2048 1000 A 0
+15 8 8 180 2d2+9
+-1 0 0 14
+8 8 2
+#439
+nightmare horse mount_spell~
+a nightmare~
+A nightmare is standing here, snorting flames.
+~
+She seems evil and malicious.
+~
+2097218 0 -1000 A 0
+15 8 8 180 2d2+9
+-1 0 0 14
+8 8 2
+#440
+horse fire mount_spell~
+a firehorse~
+A horse with fiery hooves stands here.
+~
+He looks like he could run on air!
+~
+2097218 0 0 A 0
+15 8 8 180 2d2+9
+-1 0 0 14
+8 8 1
+#441
+dimensional gate gateway~
+a dimensional gateway~
+A dimensional gateway is pulsing here.
+~
+It's a pulsing dimensional gate.
+~
+2051 16384 0 A 0
+50 20 20 1 1d1+0
+-1 0 0 18
+8 8 0
+P
+gate_proc
+#442
+pool liquid~
+a pool of murky liquid~
+A strange pool of murky liquid lies here.
+~
+The pool seems almost alive as the murky liquid swirls about.
+~
+526339 65536 0 A 0
+50 20 20 1 1d2+0
+-1 0 0 5
+8 8 0
+P
+liquid_proc
+#443
+cocoon~
+a large cocoon~
+A large and pulsating cocoon lies here.
+~
+The cocoon pulsates slowly, and you detect movement through its
+opaque skin.
+~
+526338 4 0 A 0
+0 20 20 1 1d2+0
+-1 0 0 5
+7 7 0
+P
+cocoon_proc
+#444
+zombie corpse system~
+An animate corpse~
+A faceless corpse is here, slowly animating.
+~
+~
+99 0 0 A 0
+1 8 8 180 2d2+9
+-1 0 0 25
+7 7 0
+P
+wild_undead
+#445
+sprite~
+a glowing sprite~
+A glowing sprite lights up the room.
+~
+
+~
+2 33589248 0 A 4
+1 20 -20 1d8 1d2
+-1 0 0 14
+7 7 5 0 281600 0
+P
+sugar_plum
+S
+
+~
+F
+
+~
+#446
+bounty hunter pkill 10~
+a bounty hunter~
+A disreputable bounty hunter is here, scanning faces all around him.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 500 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 4 0 1050624 0
+P
+bounty_hunter
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#447
+bounty hunter pkill 20~
+a bounty hunter~
+A bounty hunter is here, scanning faces all around him.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 500 A 1
+20 1 1 20d8+241 2d8+11
+4000 55000
+-1 -1 4 0 1050624 0
+P
+bounty_hunter
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#448
+bounty hunter pkill 30~
+a bounty hunter~
+A veteran bounty hunter is here, scanning faces all around him.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 500 A 2
+30 -9 -9 30d8+588 3d8+17
+6000 110000
+-1 -1 4 0 1050624 0
+P
+bounty_hunter
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#449
+bounty hunter pkill 40~
+a bounty hunter~
+A reputable bounty hunter is here, scanning faces all around him.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 500 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 4 0 1050624 0
+P
+bounty_hunter
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#450
+bounty hunter pkill 50~
+a bounty hunter~
+A famous bounty hunter is here, scanning faces all around him.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 500 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 4 0 1050624 0
+P
+bounty_hunter
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#451
+bounty hunter pkill 60~
+a bounty hunter~
+A bounty hunter is here scanning faces.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 1000 A 5
+60 -20 -20 60d8+2507 6d8+33
+3410 0
+7 7 4 0 1050624 0
+P
+bounty_hunter
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#452
+bounty hunter pkill 70~
+a bounty hunter~
+A large bounty hunter looks intently at you.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 1000 A 6
+70 -20 -20 70d8+3439 7d8+39
+8933 600000
+7 7 4 0 1050624 0
+P
+bounty_hunter
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#453
+bounty hunter pkill 80~
+a bounty hunter~
+A bounty hunter glares at you.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 1000 A 6
+80 -20 -20 80d8+4518 8d8+44
+12000 0
+7 7 4 0 1050624 0
+P
+bounty_hunter
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#454
+bounty hunter pkill 90~
+a bounty hunter~
+A very successful bounty hunter stands here.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 1000 A 7
+90 -20 -20 90d8+5743 9d8+50
+12984 0
+7 7 4 0 1050624 0
+P
+bounty_hunter
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#455
+bounty hunter pkill 100~
+a bounty hunter~
+The master hunter looks around for traces of the wanted.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 1000 A 7
+100 -20 -20 100d8+7115 10d8+55
+15000 0
+7 7 4 0 1050624 0
+P
+bounty_hunter
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#456
+bounty hunter pkill 110~
+a bounty hunter~
+The master hunter looks around for traces of the wanted.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 1000 A 8
+110 -20 -20 110d8+8633 11d8+61
+15000 0
+7 7 4 0 1050624 0
+P
+bounty_hunter
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#457
+bounty hunter pkill 120~
+a bounty hunter~
+The master hunter looks around for traces of the wanted.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 1000 A 8
+120 -20 -20 120d8+10297 12d8+66
+15000 0
+7 7 4 0 1050624 0
+P
+bounty_hunter
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#458
+bounty hunter pkill 127~
+a bounty hunter~
+The master hunter looks around for traces of the wanted.
+~
+You see a small elf, and wonder what he could possibly do to you.
+~
+1 1073741952 1000 A 9
+127 -20 -20 150d8+11550 13d8+69
+-1 15000 0 1
+7 7 4 0 2097151 0
+P
+bounty_hunter
+P
+generic_mage
+S
+
+~
+F
+
+~
+#459
+vampire bat~
+a bat~
+A bat flutters around in the darkness.
+~
+Small mouse-like critter with leathery wings, what did you expect?
+~
+0 33556480 0 A 0
+1 20 20 1d4 1d3
+-1 0 0 13
+7 7 4 2048 8192 0
+S
+
+~
+F
+
+~
+#460
+vampire wolf~
+a wolf~
+A jet black wolf paces soundlessly.
+~
+
+~
+0 301989888 0 A 0
+1 20 20 1d4 1d3
+-1 0 0 13
+7 7 4 2048 8192 0
+S
+
+~
+F
+
+~
+#461
+vampire mist~
+a fine mist~
+A fine mist fills the room.
+~
+
+~
+2048 33556480 0 A 0
+1 20 20 1d4 1d3
+-1 0 0 51
+7 7 4 2048 8192 0
+P
+vampire_mist
+S
+
+~
+F
+
+~
+#OBJECTS
+#400
+board bulletin imp~
+a bulletin board~
+A large bulletin board is mounted to a wall here, labeled "IMP only
+msgs".
+~
+~
+24 512 0 0
+0 0 0 0
+0 0 0
+E
+board~
+Use "Look AT board" to see a listing of the messages. Use "Read
+<message number" or "Remove <msg number>" to read or remove a
+message, respectively.
+~
+P
+board -read=8 -write=8 -remove=8
+#401
+board bulletin pc~
+a bulletin board~
+A large bulletin board is mounted to a wall here, labeled "PC to PC
+msgs".
+~
+~
+24 512 0 0
+0 0 0 0
+0 0 0
+E
+board~
+Use "Look AT board" to see a listing of the messages. Use "Read
+<message number" or "Remove <msg number>" to read or remove a
+message, respectively.
+~
+P
+board
+#402
+board bulletin quest~
+a bulletin board~
+A large Quest board is mounted on a wall here.
+~
+~
+24 512 0 0
+0 0 0 0
+0 0 0
+E
+board~
+Use "Look AT board" to see a listing of the messages. Use "Read
+<message number>" or "Remove <message number>" to read or remove
+a message, respectively.
+~
+P
+board -write=1
+#403
+board sponsor clan~
+sponsor and clan board~
+A board labeled 'Sponsors' is here.
+~
+use~
+24 0 0 0
+0 0 0 0
+1 1 1
+P
+board -read=1 -write=1 -remove=1
+#404
+board bulletin mortal~
+a bulletin board~
+A large bulletin board stands here, labeled "Immortal-PC letters".
+~
+~
+24 512 0 0
+0 0 0 0
+0 0 0
+E
+board~
+Use "Look AT board" to see a listing of the messages. Use "Read
+<message number>" or "Remove <message number>" to read or remove
+a message, respectively.
+~
+P
+board
+#405
+cap newbie system~
+a cap~
+A cap is lying on the ground.
+~
+~
+9 0 17 0
+2 2 0 0
+2 0 1
+#406
+dagger newbie system~
+a dagger~
+A dagger with a long thin blade is here.
+~
+~
+5 0 24577 0
+0 1 4 1
+1 0 10
+E
+dagger~
+A rusty inscription reads 'This trusty little dagger will serve you well'
+~
+#407
+shield newbie system~
+a shield~
+A small shield is lying on the ground.
+~
+~
+9 0 513 0
+5 5 0 0
+4 0 10
+#408
+jacket scale newbie system~
+a scale mail jacket~
+A scale mail jacket is lying on the ground.
+~
+~
+9 0 9 0
+4 4 0 0
+28 0 40
+#409
+bread newbie system~
+a bread~
+A loaf of bread has been left here.
+~
+~
+19 0 1 0
+12 0 0 0
+1 0 5
+#410
+water cup newbie system~
+a cup~
+A cup has been set here.
+~
+~
+17 0 1 0
+12 12 0 0
+1 0 1
+#411
+bag newbie~
+a bag~
+A bag.
+~
+~
+15 0 16385 0
+20 1 -1 0
+1 0 5
+L
+1
+#412
+head system~
+a bloody head~
+A bloody head lies here.
+~
+~
+15 0 1 0
+1 0 0 0
+3 0 0
+#413
+pen system write quill~
+a pen~
+A quilled pen lies here.
+~
+~
+21 0 16385 0
+0 0 0 0
+1 1 1
+#414
+parchment paper note system write~
+some parchment~
+A small piece of parchment
+~
+~
+16 0 16385 0
+0 0 0 0
+1 1 1
+#415
+light ball~
+a bright ball of light~
+You see a bright ball of light
+~
+~
+1 65 81921 0
+0 0 -1 0
+1 40 10
+#416
+scrap scraps pile~
+A pile of scraps~
+There is a bunch of scraps here, piled up into a very very very small
+heap.
+~
+~
+13 0 16385 0
+5 0 0 0
+1 0 5
+#417
+reimb armor~
+some REIMB armor~
+A set of REIMB armor is here!!
+~
+~
+9 67 8 16777216
+9 9 0 257
+1 13000 3000
+L
+15
+#418
+reimb shield~
+a REIMB shield~
+A REIMB shield is here!!
+~
+~
+9 67 512 0
+10 10 0 0
+1 1250 250
+A
+29 8
+#419
+reimb weapon dagger~
+a strange REIMB dagger~
+A REIMB dagger is here!!
+~
+~
+5 67 24576 0
+0 4 4 11
+1 1250 250
+A
+40 2
+#420
+reimb light ball~
+a REIMB light ball~
+A REIMB lightsource is here!!
+~
+~
+1 67 114688 0
+0 0 -1 0
+1 1250 250
+#421
+reimb gloves~
+some REIMB gloves~
+A pair of REIMB gloves are here!!
+~
+~
+9 67 128 0
+10 10 0 0
+1 1250 250
+A
+40 2
+A
+1 1
+#422
+reimb ring~
+a REIMB ring~
+A REIMB ring is here!!
+~
+~
+9 67 2 0
+10 10 0 0
+1 1250 250
+A
+40 2
+#423
+reimb crown~
+a REIMB crown~
+A REIMB crown is here!!
+~
+~
+9 67 16 0
+10 10 0 0
+1 1500 500
+A
+1 1
+#424
+reimb leggings~
+some REIMB leggings~
+Some REIMB leggings lie here!!
+~
+~
+9 67 32 134217728
+10 10 0 0
+1 15000 5000
+A
+29 2048
+L
+40
+#425
+reimb sleeves~
+a pair of REIMB sleeves~
+Some REIMB sleeves lie here!!
+~
+~
+9 67 256 16777216
+10 10 0 0
+1 13000 3000
+L
+15
+#426
+reimb cloak~
+a REIMB cloak~
+A REIMB cloak is here!!
+~
+~
+9 67 4 16777216
+10 10 0 0
+1 13000 3000
+A
+40 3
+L
+15
+#427
+reimb bracelet~
+a REIMB bracelet~
+A REIMB bracelet is here!!
+~
+~
+9 67 4096 134217728
+10 10 0 0
+1 15000 5000
+A
+40 2
+L
+40
+#428
+reimb belt~
+a REIMB belt~
+A REIMB belt is here!!
+~
+~
+9 67 2048 33554432
+10 10 0 0
+1 14000 4000
+A
+40 1
+L
+25
+#429
+reimb boots~
+a pair of REIMB boots~
+A pair of REIMB boots lie here!!
+~
+~
+9 67 64 0
+10 10 0 0
+1 1500 500
+#430
+reimb dagger throw~
+a REIMB throwing dagger~
+A REIMB missile weapon is here!!
+~
+~
+5 67 32769 134217728
+0 6 6 1
+5 15000 5000
+L
+40
+#431
+reimb tunic~
+a REIMB tunic~
+A REIMB tunic is here!!
+~
+~
+9 67 1024 33554432
+10 10 0 0
+1 14000 4000
+A
+5 2
+L
+25
+#432
+reimb crystal~
+a small REIMB crystal~
+A REIMB crystal is here!!
+~
+~
+9 67 16384 134217728
+10 10 0 0
+1 15000 5000
+A
+12 25
+A
+13 25
+A
+14 25
+L
+40
+#435
+ring hero~
+a Hero's ring~
+The ring of hero's lies here.
+~
+~
+11 64 16386 0
+0 0 0 0
+0 0 20000
+E
+ring hero~
+Perfectly circular, the ring is an absolute work of art.  Made of
+seemingly 24 Karat gold and faceted with 20 different rare gemstones,
+the ring is more intricate than the King of Pancea's most prized
+jewelry.  There seems to be in inscription.
+~
+E
+inscription~
+Etched along the inside of the ring are the words
+"heroes hold high the standard".
+~
+P
+obj_hero_ring
+#436
+leggings leather druid~
+some druid leather leggings~
+A fine pair of leather leggings.
+~
+~
+9 1073742096 33 0
+20 20 0 0
+5 500 100
+#437
+sleeves leather druid~
+some druid leather sleeves~
+A fine pair of leather sleeves.
+~
+~
+9 1073742096 257 0
+20 20 0 0
+5 500 100
+#438
+helm leather druid~
+a druidic leather helm~
+A fine leather helm.
+~
+~
+9 1073742096 17 0
+20 20 0 0
+5 500 100
+#439
+gauntlets leather druid~
+some druid leather gauntlets~
+A fine pair of leather gauntlets.
+~
+~
+9 1073742096 129 0
+20 20 0 0
+5 500 100
+#440
+boots leather druid~
+some druid leather boots~
+A fine pair of leather boots.
+~
+~
+9 1073742096 65 0
+20 20 0 0
+5 500 100
+#441
+hauberk leather druid~
+a druid leather hauberk~
+A fine leather hauberk.
+~
+~
+9 1073742096 9 0
+20 20 0 0
+5 500 100
+#442
+shield leather druid~
+a druid leather shield~
+A fine leather shield.
+~
+~
+9 1073742096 513 0
+20 20 0 0
+5 500 100
+#443
+whip leather druid~
+a druid leather whip~
+A fine leather whip.
+~
+~
+5 1073742096 8193 0
+0 1 1 2
+5 500 100
+#444
+potion cure light druid~
+a druidic potion of cure light~
+a druidic potion of cure light has been left here.
+~
+~
+10 0 1 0
+1 16 -1 -1
+1 25 25
+#445
+potion cure critic druid~
+a druidic potion of cure critic~
+a druidic potion of cure critic has been left here.
+~
+~
+10 0 1 0
+1 15 -1 -1
+1 25 25
+#446
+potion cure serious druid~
+a druidic potion of cure serious~
+a druidic potion of cure serious has been left here.
+~
+~
+10 0 1 0
+1 83 -1 -1
+1 25 25
+#447
+potion heal druid~
+a druidic potion of healing~
+a druidic potion of healing has been left here.
+~
+~
+10 0 1 0
+1 28 -1 -1
+1 25 25
+#448
+potion remove poison druid~
+a druidic potion of remove poison~
+a druidic potion of remove poison has been left here.
+~
+~
+10 0 1 0
+1 43 -1 -1
+1 25 25
+#449
+potion cure blindness druid~
+a druidic potion of cure blindness~
+a druidic potion of cure blindness has been left here.
+~
+~
+10 0 1 0
+1 14 -1 -1
+1 25 25
+#450
+potion strength druid~
+a druidic potion of strength~
+a druidic potion of strength has been left here.
+~
+~
+10 0 1 0
+1 39 -1 -1
+1 25 25
+#451
+potion refresh druid~
+a druidic potion of refresh~
+a druidic potion of refresh has been left here.
+~
+~
+10 0 1 0
+1 85 -1 -1
+1 25 25
+#452
+bow longbow ranger crafted~
+a great oaken longbow~
+a large longbow lies here covered in dust.
+~
+~
+6 1610612736 8193 0
+3 1 1 1
+1 1 1
+#453
+feathers feather ranger~
+a little clump of feathers~
+a little clump of feathers is lying here in a pile.
+~
+~
+12 0 16385 0
+0 0 0 0
+1 0 0
+#454
+arrow ranger crafted~
+a long, slender arrow~
+a long, straight arrow lies here, blurred by dust.
+~
+~
+7 1073741824 1 0
+1 1 1 1
+1 0 0
+#455
+nightshade plant~
+a few strands of nightshade~
+A dark and evil looking plant grows here.  It is as dark as night.
+~
+~
+8 96 1 0
+0 0 0 0
+1 250 25
+#456
+midnight plant eye~
+an eye of midnight~
+An odd looking plant grows here.  It has midnight colored eyes.
+~
+~
+8 64 1 0
+0 0 0 0
+1 250 25
+#457
+ginseng plant~
+a clove of ginseng~
+A small plant grows here.  It smells a little like garlic.
+~
+~
+8 64 1 0
+0 0 0 0
+1 250 25
+#458
+goosefoot plant~
+a sprig of goosefoot~
+A strange looking plant grows here.  Its leaves look like webbed feet
+~
+~
+8 64 1 0
+0 0 0 0
+1 250 25
+#459
+reed straw plant~
+a reed~
+A hollow reed grows here.
+~
+~
+8 64 1 0
+0 0 0 0
+1 250 25
+#460
+hellebore plant~
+a stalk of hellebore~
+Some hellebore grows here.
+~
+~
+8 64 1 0
+0 0 0 0
+1 250 25
+#461
+mistletoe plant~
+a sprig of mistletoe~
+A holly like plant grows here.  Kind of makes you want to kiss someone.
+~
+~
+8 64 1 0
+0 0 0 0
+1 250 25
+#462
+stoneweed stone plant weed~
+a bit of stoneweed~
+A weed grows here.  It has a texture like it was living stone.
+~
+~
+8 64 1 0
+0 0 0 0
+1 250 25
+#463
+cockscomb plant red~
+a piece of red cockscomb~
+A plant grows here.  It's leaves look like a rooster's comb.
+~
+~
+8 64 1 0
+0 0 0 0
+1 250 25
+#464
+black lotus plant~
+a black lotus plant~
+A black and evil looking plant grows here.
+~
+~
+8 64 1 0
+0 0 0 0
+1 250 25
+#465
+crimson weed plant~
+a shoot of crimson weed~
+A plant of the truest crimson grows here.
+~
+~
+8 64 1 0
+0 0 0 0
+1 250 25
+#466
+camphor plant~
+a few camphor leaves~
+An antiseptic smelling plant grows here.
+~
+~
+8 64 1 0
+0 0 0 0
+1 250 25
+#467
+silver rose plant~
+a perfect silver rose~
+A single silver rose grows here.
+~
+~
+8 65 1 0
+0 0 0 0
+1 250 25
+#468
+juniper berries bush plant~
+some juniper berries~
+A juniper bush grows nearby.
+~
+~
+8 64 1 0
+0 0 0 0
+1 250 25
+#469
+jewel weed plant~
+some jewel weed leaves~
+A plant whose leaves sparkle like jewels grows in the shade here.
+~
+~
+8 64 1 0
+0 0 0 0
+1 250 25
+#470
+berry goodberry~
+a goodberry~
+A fresh goodberry lies here.
+~
+~
+19 65808 1 0
+5 0 0 0
+1 1 2
+A
+31 3
+#471
+lantern system newbie~
+a lantern~
+A small lantern is lying on the ground here.
+~
+~
+1 0 65537 0
+0 0 250 0
+3 0 8
+#472
+sword newbie short system~
+a small sword~
+A small sword lies here.
+~
+~
+5 0 8193 0
+0 1 6 11
+4 0 10
+#473
+sword newbie long system~
+a long sword~
+A long sword has been left here.
+~
+~
+5 0 8193 0
+0 1 8 3
+6 0 35
+#474
+club newbie wooden system~
+a wooden club~
+A simple looking wooden club is here.
+~
+~
+5 0 8193 0
+0 1 3 4
+3 0 5
+#475
+hammer newbie system~
+a hammer~
+A medium sized hammer is here.
+~
+~
+5 0 8193 0
+0 1 5 7
+5 0 10
+#476
+jacket newbie leather system~
+a leather jacket~
+A tough leather jacket is lying on the ground.
+~
+~
+9 0 9 0
+2 2 0 0
+6 0 5
+#477
+jacket newbie studded system~
+a studded leather jacket~
+A studded leather jacket is lying on the ground.
+~
+~
+9 0 9 0
+3 3 0 0
+10 0 20
+#478
+mushroom~
+a mushroom~
+A small mushroom grows nearby.
+~
+~
+19 0 1 0
+6 0 0 0
+1 10 10
+#479
+water barrel~
+the barrel~
+A water barrel has been left here.
+~
+~
+17 0 1 0
+50 0 0 0
+65 60 20
+#480
+scroll identify~
+a scroll of identify~
+A scroll has carelessly been left here.
+~
+~
+2 64 16385 0
+12 53 -1 -1
+1 2000 950
+#481
+sword killing~
+a sword of killing~
+A Sword of Killing is here.
+~
+~
+5 33554755 24576 0
+0 20 100 1
+1 70000 200000
+A
+40 50
+A
+17 -100
+#482
+dancing sword~
+The Dancing Sword~
+A sword is quivering here on the ground.
+~
+~
+5 68 24577 33554499
+0 4 6 3
+5 0 0
+A
+46 2
+#483
+scroll recall~
+a scroll of recall~
+A scroll has carelessly been left here.
+~
+~
+2 64 16385 0
+12 42 -1 -1
+1 3200 1600
+#484
+moon lantern moonlantern~
+a moonbeam lantern~
+A lantern made of woven moonbeams lies here.
+~
+~
+1 65 81921 0
+0 0 -1 0
+1 10 60
+#485
+ration slice filet~
+description~
+description
+~
+~
+19 1 1 0
+20 0 0 0
+1 3000 1500
+A
+31 16
+#486
+sword long~
+a long sword~
+A long sword has been left here.
+~
+~
+5 0 8193 0
+0 1 8 3
+6 250 35
+#487
+shield wooden~
+a shield~
+A small wooden shield is lying on the ground.
+~
+~
+9 0 513 65
+5 5 0 0
+3 50 10
+#488
+bag~
+a bag~
+A small bag.
+~
+~
+15 0 16385 0
+50 0 0 0
+2 2 1
+L
+1
+#489
+bottle vodka~
+a bottle of Absolut vodka~
+a bottle of Absolut vodka is here begging to be drank.~
+~
+17 0 16385 0
+25 25 16 0
+25 1 1
+#490
+pizza slice~
+A slice of pizza~
+A slice of pizza is here looking very tasty.~
+~
+19 0 1 0
+15 0 0 0
+1 12 3
+#491
+clue~
+a very obvious clue~
+You see a small piece of paper that looks important.~
+~
+12 65 16385 0
+0 0 0 0
+1 0 -1
+E
+clue~
+The butler did it~
+#492
+donut~
+a powdered donut~
+A powdered donut is here, waiting for a cityguard.
+~
+~
+19 0 1 0
+1 0 0 0
+1 10 1
+#493
+life~
+an insignificant life~
+You see an insignificant detail on the ground.  Perhaps it's a life?~
+~
+8 65 1 0
+0 0 0 0
+1 10000 -1
+E
+clue~
+The butler did it~
+#494
+newbie faq brochure~
+a newbie brochure~
+A very important document for newbies is here.
+~
+~
+13 0 1 0
+0 0 0 0
+1 1 0
+P
+book
+L
+1
+#495
+quest token 1~
+a 1 point quest token~
+A quest token worth 1 point is here.
+~
+~
+12 0 16385 0
+0 0 0 0
+1 0 0
+#496
+quest token 5~
+a 5 point quest token~
+A quest token worth 5 points is here.
+~
+use~
+12 0 16385 0
+0 0 0 0
+1 0 0
+#498
+dagger warrior~
+a dagger~
+A handsome dagger awaits a worthy soul.
+~
+~
+5 1073741828 24577 1019
+0 1 1 1
+5 0 0
+A
+40 1
+#499
+mace warrior~
+a mace~
+A handsome mace awaits a worthy soul.
+~
+~
+5 1073741828 8193 1019
+0 1 1 6
+20 0 0
+A
+40 1
+#500
+broad sword broadsword warrior~
+a broadsword~
+A handsome broadsword awaits a worthy soul.
+~
+~
+5 1073741828 8193 1019
+0 1 1 3
+20 0 0
+A
+40 1
+#501
+spear warrior~
+a spear~
+A handsome spear awaits a worthy soul.
+~
+~
+5 1610612740 8193 1019
+0 1 1 13
+20 0 0
+A
+40 1
+#502
+axe warrior~
+an axe~
+A great muckin' axe awaits a worthy soul.
+~
+~
+5 1610612740 8193 1019
+0 1 1 5
+20 0 0
+A
+40 1
+#503
+ball dark~
+a ball of darkness~
+You don't see a ball of darkness.
+~
+~
+1 64 16385 0
+0 0 -1 -100
+1 40 10
+#504
+quest bag baggie~
+a clear plastic baggie~
+A clear plastic baggie isn't lying here on the ground.
+~
+use~
+15 268435456 16385 0
+300 0 0 0
+1 0 -1
+#505
+backpack pack leather druid~
+a druid's leather backpack~
+A fine leather backpack
+~
+~
+15 1073742096 131073 0
+100 0 0 0
+5 500 100
+L
+1
+#506
+bracer leather druid~
+a druid leather bracer~
+A fine leather bracer is here on the ground.
+~
+~
+9 1073742096 4097 0
+20 20 0 0
+1 500 100
+#507
+gorget leather druid~
+a druid leather bracer~
+A fine druidic leather gorget lies waiting on the ground.
+~
+~
+9 1073742096 5 0
+20 20 0 0
+5 500 100
+#508
+quest clue scroll~
+a clue scroll~
+A not so subtle clue is here on the ground.
+~
+~
+16 268435456 0 0
+0 0 0 0
+1 0 0
+L
+1
+#509
+mana potion immortal~
+an Immortal Potion of Energy~
+An Immortal Potion of Energy lies on the ground.
+~
+~
+10 0 1 0
+50 100 0 0
+1 1 0
+L
+1
+#510
+heal potion immortal~
+an Immortal Potion of Healing~
+An Immortal Potion of Healing lies on the ground.
+~
+~
+10 0 1 0
+50 28 28 28
+1 1 0
+L
+1
+#511
+refresh potion immortal~
+an Immortal Potion of Refresh~
+An Immortal Potion of Refresh lies on the ground.
+~
+~
+10 0 1 0
+50 85 0 0
+1 1 0
+L
+1
+#512
+sanctuary potion immortal~
+an Immortal Potion of Sanctuary~
+An Immortal Potion of Sanctuary lies on the ground.
+~
+~
+10 0 1 0
+50 36 0 0
+1 1 0
+L
+1
+#513
+violin handcrafted~
+a handcrafted violin~
+A handcrafted violin has been carelessly discarded.
+~
+~
+25 1610612752 24577 0
+1 3 3 0
+2 0 1
+L
+1
+#514
+pipes handcrafted~
+a set of handcrafted pipes~
+A set of handcrafted pipes has been carelessly discarded.
+~
+~
+25 1073741840 24577 0
+2 3 3 0
+2 0 1
+L
+1
+#515
+lute handcrafted~
+a handcrafted lute~
+A handcrafted lute has been carelessly discarded.
+~
+~
+25 1610612752 24577 0
+1 3 3 0
+2 0 1
+L
+1
+#516
+flute handcrafted~
+a handcrafted flute~
+A handcrafted flute has been carelessly discarded.
+~
+~
+25 1610612752 24577 0
+2 3 3 0
+2 0 1
+L
+1
+#517
+harp handcrafted~
+a handcrafted harp~
+A handcrafted harp has been carelessly discarded.
+~
+~
+25 1610612752 24577 0
+1 3 3 0
+2 0 1
+L
+1
+#518
+board bulletin stories~
+a bulletin board~
+A large bulletin board is mounted to a wall here, labeled "Stories".
+~
+~
+24 512 0 0
+0 0 0 0
+0 0 0
+E
+board~
+Use "Look AT board" to see a listing of the messages. Use "Read
+<message number" or "Remove <msg number>" to read or remove a
+message, respectively.
+~
+P
+board -max=50
+#519
+board bulletin history~
+a bulletin board~
+A large bulletin board is mounted to a wall here, labeled "History".
+~
+~
+24 512 0 0
+0 0 0 0
+0 0 0
+E
+board~
+Use "Look AT board" to see a listing of the messages. Use "Read
+<message number" or "Remove <msg number>" to read or remove a
+message, respectively.
+~
+P
+board
+#520
+drum handcrafted~
+a handcrafted drum~
+A handcrafted drum has been carelessly discarded.
+~
+~
+25 1610612752 24577 0
+4 3 3 0
+2 0 1
+L
+1
+#ZONE
+#400
+system objects~
+999 20 2
+L 0     509     9999          limit quest heals
+L 0     510     9999          limit quest mana
+L 0     511     9999          limit quest refresh
+L 0     512     9999          limit quest sanctuary
+L 0     508     9999          limit quest clue scrolls
+L 0     495     9999          limit quest tokens (1)
+L 0     504     9999          limit quest baggies
+L 0     496     9999          limit quest tokens (5)
+S
+#SHOPS
