@@ -3113,7 +3113,7 @@ Syntax:   cas 'poison' <victim | object>
 Duration: level hours (permanent on food or drink items)
 
    A victim who is poisoned suffers from very slow hp recovery, and
-in some cases my lose hp every hour. Poison spells are cumulative,
+in some cases may lose hp every hour. Poison spells are cumulative,
 so repeated poisonings can be deadly.
 
 *note* All poison spells have a chance of paralyzing the victim as the
