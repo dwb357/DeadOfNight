@@ -20,7 +20,7 @@
 class sstring_t : public string
 {
 public:
-    sstring_t(void) {}
+    sstring_t(void) : string() {}
     sstring_t(const char* src) : string(src ? src : "") {}
     sstring_t(const XMLCh* src);
     sstring_t(const string& src) : string(src) {}
