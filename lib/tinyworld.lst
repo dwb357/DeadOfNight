@@ -97,7 +97,7 @@ Halforc_Town			     -10249
 Saughin				10250-10274
 Honey_Island 			10285-10324
 #Bannor_House			10325-10364
-#Fisben_Mansion			10365-10389
+Fisben_Mansion			10365-10389
 Ruined_Temple			10390-10414
 Anchoudin			10415-10449
 Tower_Forest			10450-10499
@@ -106,6 +106,7 @@ Thief_Guild			10550-10574
 Under_Dark			10575-10624
 Trell				10625-10654
 #Ankheg_Caves			10655-10754
+Dwarven_Mine
 Unallocated			10755-29999
 #Clan Halls			30000-30999
 ZHA                             30700-30724
