@@ -13,7 +13,7 @@
 
 class command_info {
 public:
-    sstring_t name;
+    const char* name;
     int index;
     dword minimum_position;
     void (*command_pointer) (char_data *ch, const char *argument, int cmd);

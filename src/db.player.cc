@@ -1,9 +1,9 @@
 /*
- * Copr. 1994-9 David W. Berry -- All Rights Reserved
+ * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:50 $
-*  $Revision: 1.137 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 
@@ -91,11 +91,17 @@ void reset_char(char_data *ch) {
     ch->resist = 0;
     ch->immune = 0;
     ch->susc = 0;
+
+    ch->i_resist = 0;
+    ch->i_immune = 0;
+    ch->i_susc = 0;
+
     ch->mult_att = 0;
 
     if (!GET_RACE(ch))
         GET_RACE(ch) = RACE_HUMAN;
     ch->affected_by = 0;
+    ch->i_affected_by = 0;
 
     SetClassAttribs(ch);
 
@@ -299,7 +305,8 @@ int getint(uqword* word, int bytes, FILE* fp) {
     return 0;
 }
 
-int putsstring(const sstring_t& string, FILE* fp) {
+int putsstring(const sstring_t& string, FILE* fp) 
+{
     size_t len;
 
     if(!string)
@@ -310,10 +317,10 @@ int putsstring(const sstring_t& string, FILE* fp) {
     if(len > 254)
         return (putbyte(255, fp) ||
                 putword(len, fp) ||
-                fwrite(string.data(), sizeof(char), len, fp) != len);
+                fwrite(string.c_str(), sizeof(char), len, fp) != len);
     else
         return (putbyte(len, fp) ||
-                (fwrite(string.data(), sizeof(char), len, fp) != len));
+                (fwrite(string.c_str(), sizeof(char), len, fp) != len));
 }
 
 int getstring(char** string, FILE* fp) {
@@ -341,7 +348,8 @@ int getstring(char** string, FILE* fp) {
     return fread(*string, sizeof(char), len, fp) != len;
 }
 
-int getsstring(sstring_t& string, FILE* fp) {
+int getsstring(sstring_t& string, FILE* fp) 
+{
     word len;
     unsigned char data;
 
@@ -455,13 +463,13 @@ int getskills(char_data* ch, FILE* fp) {
 
                 if(GET_SKILL(ch, i) > max) {
                     print_see_log(ch, "%s illegal value: %s (%d>%d)",
-                                  GET_IDENT(ch), (const char*) info->name, 
-				  GET_SKILL(ch, i), max);
+                                  GET_IDENT(ch).c_str(),
+				  info->name, GET_SKILL(ch, i), max);
 		    SET_SKILL(ch, i, max);
                 }
             } else if(GET_SKILL(ch, i)) {
                 print_see_log(ch, "%s knows non-existent skill: %d, %d",
-                              GET_IDENT(ch), i, GET_SKILL(ch, i));
+                              GET_IDENT(ch).c_str(), i, GET_SKILL(ch, i));
 		SET_SKILL(ch, i, 0);
             }
         }
@@ -781,18 +789,13 @@ int getaliases(char_data* ch, FILE* fp) {
 /* new single file code */
 int write_player(char_data* ch, FILE* fp) {
     int	now, status;
-    obj_data* char_eq[MAX_WEAR];
     dword directory_off = 0, player_off = 0, objects_off, aliases_off;
 
     now = time(0);
     ch->played += (now - ch->logon);
     ch->logon = now;
 
-    /* unwear everything to avoid misleading saves.  Otherwise
-       we could wind up with things doubling effect */
-    disable_equipment(ch, char_eq);
-
-    /* likewise, remove all spell affects */
+    /* remove all spell affects */
     /* subtract effect of the spell or the effect will be doubled */
     enable_affects(ch, false);
 
@@ -800,7 +803,7 @@ int write_player(char_data* ch, FILE* fp) {
     if(ch->armor != default_ac(ch))
     {
 	print_log("%s: ac not reset to default %d != %d",
-		  GET_NAME(ch), ch->armor, default_ac(ch));
+		  GET_NAME(ch).c_str(), ch->armor, default_ac(ch));
     }
 
     status = 0;
@@ -885,9 +888,6 @@ int write_player(char_data* ch, FILE* fp) {
 wrapup:
     /* restore the affects */
     enable_affects(ch, true);
-
-    /* and the equipment */
-    enable_equipment(ch, char_eq);
 
     if(status)
         return status;
@@ -1036,7 +1036,7 @@ int read_player(char_data* ch, FILE* fp, int flags) {
                     break;
                 }
             } else if((ch->guild>=0)&&(NULL == CGuild::FindGuild(ch->guild))) {
-                print_log("%s: invalid guild: #%d", GET_REAL_NAME(ch), ch->guild);
+                print_log("%s: invalid guild: #%d", GET_REAL_NAME(ch).c_str(), ch->guild);
 
                 // make sure guild field is valid, clear it if not
                 ch->guild = 0;
@@ -1064,7 +1064,7 @@ int read_player(char_data* ch, FILE* fp, int flags) {
             if(ch->armor != armor) 
 	    {
                 print_see_log(ch, "%s has invalid ac %d should be %d (fixed)",
-                              GET_IDENT(ch), ch->armor, armor);
+                              GET_IDENT(ch).c_str(), ch->armor, armor);
                 ch->armor = armor;
             }
         }
@@ -1096,7 +1096,7 @@ int read_player(char_data* ch, FILE* fp, int flags) {
         int cnt;
         if(file_version < 17 && (cnt = HowManyClasses(ch)) > 1) {
             cnt = (GetTotLevel(ch) + cnt) / cnt;
-            print_log("%s: +%d hps", GET_NAME(ch), cnt);
+            print_log("%s: +%d hps", GET_NAME(ch).c_str(), cnt);
             ch->max_hit += cnt;
         }
     }
@@ -1192,7 +1192,7 @@ char_data* ReadPlayer(PlayerDir* pd, int flags) {
             continue;
         } else if(str_cmp(GET_IDENT(ch), dir->d_name)) {
             print_log("%s: file contains wrong player (%s)", buf,
-                      GET_IDENT(ch));
+                      GET_IDENT(ch).c_str());
             extract_char(ch);
             continue;
         }
@@ -1297,7 +1297,7 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl) {
         obj->item_number = -1;
         obj_to_world(obj);
         print_see_log(ch, "%s: Made %s from whole cloth!",
-                      GET_IDENT(ch), OBJ_NAME(obj));
+                      GET_IDENT(ch).c_str(), OBJ_NAME(obj).c_str());
         return obj;
     }
 
@@ -1313,7 +1313,7 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl) {
     /* if the old one and the new one aren't the same type, punt it all */
     if(tmpl->type_flag != obj->type_flag) {
         print_see_log(ch, "%s: Object changed type?  %s",
-                      GET_IDENT(ch), OBJ_NAME(obj));
+                      GET_IDENT(ch).c_str(), OBJ_NAME(obj).c_str());
         return obj;
     }
 
@@ -1528,30 +1528,36 @@ void SetClassAttribs(char_data* ch) {
         SET_BIT(ch->resist, IMM_FEAR);
     else if(HasClass(ch, CLASS_PALADIN) && GET_MAX_LEVEL(ch) >= 25)
         SET_BIT(ch->immune, IMM_FEAR);
+
+    ch->i_affected_by = ch->affected_by;
+    ch->i_resist = ch->resist;
+    ch->i_immune = ch->immune;
+    ch->i_susc = ch->i_susc;
 }
 
 void AddWeaponsImmunities(char_data* ch, long bits) {
     int	level = GET_MAX_LEVEL(ch);
 
-    if(level < 20)
-        return;
-    ch->immune |= bits & IMM_NONMAG;
+    if(level >= 20)
+	ch->immune |= bits & IMM_NONMAG;
 
-    if(level < 40)
-        return;
-    ch->immune |= bits & IMM_PLUS1;
+    if(level >= 40)
+	ch->immune |= bits & IMM_PLUS1;
 
-    if(level < 60)
-        return;
-    ch->immune |= bits & IMM_PLUS2;
+    if(level >= 60)
+	ch->immune |= bits & IMM_PLUS2;
 
-    if(level < 80)
-        return;
-    ch->immune |= bits & IMM_PLUS3;
+    if(level >= 80)
+	ch->immune |= bits & IMM_PLUS3;
 
-    if(level < 100)
-        return;
-    ch->immune |= bits & IMM_PLUS4;
+    if(level >= 100)
+	ch->immune |= bits & IMM_PLUS4;
+
+    ch->i_immune |= ch->immune & (IMM_NONMAG |
+				  IMM_PLUS1 |
+				  IMM_PLUS2 |
+				  IMM_PLUS3 |
+				  IMM_PLUS4);
 }
 
 inline void SetMinSkill(char_data* ch, int skill_no, int value)
@@ -1780,6 +1786,11 @@ void SetRacialAttribs ( char_data *ch) {
     default:
         break;
     }
+
+    ch->i_affected_by = ch->affected_by;
+    ch->i_resist = ch->resist;
+    ch->i_immune = ch->immune;
+    ch->i_susc = ch->i_susc;
 }
 
 /* This function is entirely dependent upon the item file. If the item

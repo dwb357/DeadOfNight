@@ -52,13 +52,13 @@ descriptor_data::descriptor_data(bool stack)
     *buf = '\0';
     sstr = NULL;
     input_fun = NULL;
-    showstr_head = 0;
+    showstr_head = "";
     showstr_point = 0;
     *last_input= '\0';
     character = 0;
     snoop.snooping = 0;
     snoop.snoop_by = 0;
-    hostname = 0;
+    hostname = "";
     pwd_attempt = 0;
 }
 
@@ -67,11 +67,10 @@ descriptor_data::~descriptor_data(void) {}
 
 
 // not sure where else to put this really.
-descriptor_data*      FindDescriptor(GAMEDATA id) {
+descriptor_data*      FindDescriptor(GAMEDATA id) 
+{
     game_data* temp = game_data::FindGame(id);
-    if (temp && typeid(*temp)==typeid(descriptor_data))
-        return (descriptor_data*) temp;
-    return NULL; 
+    return dynamic_cast<descriptor_data*>(temp);
 }
 
 

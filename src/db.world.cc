@@ -59,10 +59,7 @@ void zone_room_flags(int rnum, room_data *rp, void *data);
 
 
 room_data*      FindRoom(GAMEDATA id) {
-    game_data* temp = game_data::FindGame(id);
-    if (temp && typeid(*temp)==typeid(room_data))
-        return (room_data*) temp;
-    return NULL;
+    return dynamic_cast<room_data*>(game_data::FindGame(id));
 }
 
 void cleanout_room(room_data *rp) {
@@ -615,7 +612,7 @@ void reset_zone(int zone, int init) {
                               virt_object((*cmd).arg1));
                 } else {
                     if (obj->cost_per_day!=-1&&obj_index[(*cmd).arg1].limit==1) 
-                        print_log("Item %s, has load limit 1 and is rentable",OBJ_NAME(obj));
+                        print_log("Item %s, has load limit 1 and is rentable",OBJ_NAME(obj).c_str());
                     obj_to_room(obj, (*cmd).arg3);
                     (*cmd).succ = 1;
                 }
@@ -806,7 +803,7 @@ FILE *MakeZoneFile( char_data *c) {
     char buf[256];
     FILE *fp;
 
-    snprintf(buf, sizeof(buf), "zone/%s.zon", GET_NAME(c));
+    snprintf(buf, sizeof(buf), "zone/%s.zon", GET_NAME(c).c_str());
 
     if ((fp = fopen(buf, "w")) != NULL)
         return(fp);
@@ -1008,8 +1005,8 @@ room_data::room_data(bool stack)
     tele_event = 0;
     river_event = 0;
 
-    name = NULL;
-    description = NULL;
+    name = "";
+    description = "";
     for(i = 0; i < 6; i++)
         dir_option[i] = NULL;
     room_flags = 0;

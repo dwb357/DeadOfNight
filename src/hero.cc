@@ -227,15 +227,15 @@ void do_herolist(COMMAND_ARGS) {
 
             immherolist.printf("%2i [%3i days] %3i %5.1f mil  %s the %s %s\n\r",
                                i, days_off, info.level, info.exp / 1000000.,
-                               info.name.data(),
-                               info.race.data(),
-                               info.titles.data());
+                               info.name.c_str(),
+                               info.race.c_str(),
+                               info.titles.c_str());
 
             herolist.printf("%2i %3i %5.1f mil  %s the %s %s\n\r",
                             i, info.level, info.exp / 1000000.,
-                            info.name.data(),
-                            info.race.data(),
-                            info.titles.data());
+                            info.name.c_str(),
+                            info.race.c_str(),
+                            info.titles.c_str());
         }
 
         immherolist.center("***** *****  ***** *****\n\r", 78);

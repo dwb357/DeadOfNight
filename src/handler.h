@@ -4,7 +4,7 @@
 /* ************************************************************************
 *  file: handler.h , Handler module.                      Part of DIKUMUD *
 *  Usage: Various routines for moving about objects/players               *
-* Copyright 1998 - David W. Berry - All Rights Reserved
+* Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author$
 *  $Date$
@@ -144,8 +144,5 @@ int apply_ac(obj_data* obj);
 void equip_align_update(char_data *ch);
 int equip_align_fail(char_data *ch, obj_data *obj);
 void update_speed(char_data* ch);
-
-void disable_equipment(char_data* ch, obj_data** objects);
-void enable_equipment(char_data* ch, obj_data** objects);
 
 #endif /* HANDLER_H */

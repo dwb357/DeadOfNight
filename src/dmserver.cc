@@ -96,19 +96,15 @@ int			busy_count = MAX_BUSY;
 int main (int argc, char **argv) {
     int opt;
     char *dir;
-#ifdef RLIMIT_NOFILE
 
+#ifdef RLIMIT_NOFILE
     rlimit rl;
     int res;
 #endif
 
 #ifdef USE_GC
-
     GC_enable_incremental();
 #endif
-
-    // let the sstring routine know that global init is done.
-    booted=true; 
 
     ring_init();
 
@@ -273,9 +269,6 @@ int run_the_game(int port) {
         kill_pages();
 
         close_world();
-
-        log("remaining strings");
-        ss_audit(stderr);
 
         log("remaining allocations");
         dump_allocs(stderr);
@@ -496,7 +489,7 @@ void game_loop(int s) {
                     } else if (tmp_char){
 			char_data*	ch = (0 != point) ?
 			    FindChar(point->character) : 0;
-			const char*	name = (0 != ch && 0 != ch->name) ?
+			const char*	name = (0 != ch && 0 != ch->name.size()) ?
 			    GET_IDENT(ch) : "<unnamed>";
 			int		room = (0 != ch) ? ch->in_room : -1;
 

@@ -1,9 +1,9 @@
 #
-# Copr. 1994-9 David W. Berry -- All Rights Reserved
+# Copr. 1994-2002 David W. Berry -- All Rights Reserved
 #
-#  $Author: smith $
-#  $Date: 2002/08/11 07:31:49 $
-#  $Revision: 1.108 $
+#  $Author$
+#  $Date$
+#  $Revision$
 #
 
 ifndef gcc3

@@ -68,8 +68,8 @@ typedef  union
 
 class  Variable {
 public:
-    sstring_t		name;
-    sstring_t		desc;
+    const char*		name;
+    const char*		desc;
     VariableType	type;
     charVar		offset;
     int			level;
@@ -415,7 +415,7 @@ static int show_variable(char_data* ch,
 
     case vtSString: {
             sstring_t* ptr = &(vict->*var->offset.mSStr);
-            len = print_ch(ch, "%-12.12s \"%s\"", (const char*)var->name, ptr->data());
+            len = print_ch(ch, "%-12.12s \"%s\"", (const char*)var->name, ptr->c_str());
         }
         break;
 
@@ -673,7 +673,7 @@ static int var_guild(char_data* ch,
     int		guild = atoi(arg);
 
     CGuild* tclan = CGuild::FindGuild("Clans");
-    sstring_t clans_leader = "";
+    sstring_t clans_leader("");
     if(tclan)
         clans_leader = tclan->Master();
     if((ch->trust < TRUST_LORD) && (ch->name != clans_leader))
@@ -690,7 +690,7 @@ static int var_glevel(char_data* ch,
     int		guild_level = atoi(arg);
 
     CGuild* tclan = CGuild::FindGuild("Clans");
-    sstring_t clans_leader = "";
+    sstring_t clans_leader("");
     if(tclan)
         clans_leader = tclan->Master();
     if((ch->trust < TRUST_LORD) && (ch->name != clans_leader))

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:50 $
-*  $Revision: 1.50 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -94,7 +94,7 @@ void add_follower(char_data* mob, char_data* master, bool quiet) {
 }
 
 void send_to_char(const char* mesg, char_data* ch) {
-    fprintf(stderr, "%s: %s", GET_NAME(ch), mesg);
+    fprintf(stderr, "%s: %s", GET_NAME(ch).c_str(), mesg);
 }
 
 void do_return(char_data* ch, const char* arg, int cmd) {}

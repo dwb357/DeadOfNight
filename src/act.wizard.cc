@@ -2,11 +2,11 @@
 *  file: actwiz.c , Implementation of commands.           Part of DIKUMUD *
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
-* Copyright 1998-9 - David W. Berry - All Rights Reserved
+* Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:49 $
-*  $Revision: 1.200 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -243,8 +243,8 @@ void do_auth(COMMAND_ARGS) {
 
                 if(flag == -2) {
                     print_ch(ch, "%-20s: %s\n\r",
-                             GET_REAL_NAME(tmp_char),
-                             d->hostname.data());
+                             GET_REAL_NAME(tmp_char).c_str(),
+                             d->hostname.c_str());
                 } else if(flag == -1) {
                     SEND_TO_Q(argument, d);
                     SEND_TO_Q("\n\r", d);
@@ -590,7 +590,7 @@ void do_emote(COMMAND_ARGS) {
         snprintf(buf,sizeof(buf),"~#c%ld %s", ch->Ident(), escape(argument));
         sub_write(buf, ch, FALSE, TO_ROOM);
         if(IS_SET(ch->flags, PLR_ECHO)) {
-            snprintf(buf, sizeof(buf), "%s %s", GET_NAME(ch), escape(argument));
+            snprintf(buf, sizeof(buf), "%s %s", GET_NAME(ch).c_str(), escape(argument));
             sub_write(buf, ch, FALSE, TO_CHAR);
         } else
             send_to_char("Ok.\n\r", ch);
@@ -1006,7 +1006,7 @@ void do_stat(COMMAND_ARGS) {
         /* stats on room */
         rm = real_roomp(ch->in_room);
         sb.printf("Room name: %s, Of zone: %d. V-Number: %ld, In room: %ld\n\r",
-                  rm->name.data(), rm->zone, rm->number, ch->in_room);
+                  rm->name.c_str(), rm->zone, rm->number, ch->in_room);
 
         sb.append("Sector type: ");
         snprinttype(rm->sector_type,sector_types,buf,sizeof(buf));
@@ -1066,7 +1066,7 @@ void do_stat(COMMAND_ARGS) {
             if(IS_NPC(k)) {
                 if(IS_SET(k->mob_act, ACT_POLYSELF))
                     sb.printf(" (%s) (PC)\n\r",
-                              GET_NAME(real_character(k)));
+                              GET_REAL_NAME(k).c_str());
                 else
                     sb.append("(MOB)\n\r");
             } else
@@ -1081,7 +1081,7 @@ void do_stat(COMMAND_ARGS) {
             if(IS_NPC(k)) {
                 if(IS_SET(k->mob_act, ACT_POLYSELF))
                     sb.printf(" (%s) (PC)\n\r",
-                              GET_NAME(real_character(k)));
+                              GET_REAL_NAME(k).c_str());
                 else
                     sb.append("(MOB)\n\r");
             } else
@@ -1137,7 +1137,7 @@ void do_stat(COMMAND_ARGS) {
 
         sb.printf(" %s - Name: '%s' [R-Number%d], In room [%ld]",
                   (!IS_NPC(k) ? "PC" : (!IS_MOB(k) ? "NPC" : "MOB")),
-                  GET_NAME(k), k->nr, k->in_room);
+                  GET_NAME(k).c_str(), k->nr, k->in_room);
 
         if(IS_SET(k->delete_flag, DELETE))
             sb.append(" DELETE");
@@ -1154,27 +1154,27 @@ void do_stat(COMMAND_ARGS) {
             sb.printf("File version: %d", k->file_version);
 
         sb.append("\n\rShort description: ");
-        sb.append(k->short_descr.length() ? k->short_descr.data() : "None");
+        sb.append(k->short_descr.length() ? k->short_descr.c_str() : "None");
         sb.append("\n\r");
 
         sb.append("Title: ");
-        sb.append(k->title.length() ? k->title.data() : "None");
+        sb.append(k->title.length() ? k->title.c_str() : "None");
         sb.append("\n\r");
 
         sb.append("Long description: ");
-        sb.append((k->long_descr.length() ? k->long_descr.data() : "None"));
+        sb.append((k->long_descr.length() ? k->long_descr.c_str() : "None"));
         sb.append("\n\r");
 
         sb.append("Description:\n\r");
-        sb.append((k->description.length() ? k->description.data() : "None"));
+        sb.append((k->description.length() ? k->description.c_str() : "None"));
         sb.append("\n\r");
 
         sb.append("Local sounds: ");
-        sb.append(k->sounds.length() ? k->sounds.data() : "None");
+        sb.append(k->sounds.length() ? k->sounds.c_str() : "None");
         sb.append("\n\r");
 
         sb.append("Distant sounds: ");
-        sb.append((k->distant_snds.length() ? k->distant_snds.data() : "None"));
+        sb.append((k->distant_snds.length() ? k->distant_snds.c_str() : "None"));
         sb.append("\n\r");
 
         sb.append("Class: ");
@@ -1353,7 +1353,7 @@ void do_stat(COMMAND_ARGS) {
         {
             char_data* leader = FindChar(k->master);
             sb.printf("Master is '%s'\n\r",
-                      (leader ? GET_NAME(leader) : "NOBODY"));
+                      (leader ? GET_NAME(leader).c_str() : "NOBODY"));
             sb.append("Followers are:");
             EACH_FOLLOWER(k, fol)
             if(CAN_SEE(k, fol)) {
@@ -1393,7 +1393,7 @@ void do_stat(COMMAND_ARGS) {
         virt = ObjVnum(j);
         sb.printf(
             "Object name: [%s], R-number: [%ld], V-number: [%d] Item type: ",
-            OBJ_NAME(j), j->item_number, virt);
+            OBJ_NAME(j).c_str(), j->item_number, virt);
         snprinttype(GET_ITEM_TYPE(j),item_types,buf2,sizeof(buf2));
         sb.append(buf2);
         sb.append("\n\r");
@@ -1401,11 +1401,11 @@ void do_stat(COMMAND_ARGS) {
         sb.printf("Unique ID: #o%ld\n\r", j->Ident());
 
         sb.printf("Short description: %s\n\rLong description:\n\r%s\n\r",
-                  (OBJ_SHORT(j) ? OBJ_SHORT(j) : "None"),
-                  (OBJ_DESC(j) ? OBJ_DESC(j) : "None") );
+                  (OBJ_SHORT(j) ? OBJ_SHORT(j).c_str() : "None"),
+                  (OBJ_DESC(j) ? OBJ_DESC(j).c_str() : "None") );
 
         if(GET_TRUST(ch) >= TRUST_IMP)
-            sb.printf("Loader: %s\n\r", j->loader.data());
+            sb.printf("Loader: %s\n\r", j->loader.c_str());
 
         if(j->ex_descriptions.size()) {
             sb.append("Extra description keyword(s):\n\r----------\n\r");
@@ -1452,10 +1452,10 @@ void do_stat(COMMAND_ARGS) {
         char_data* carrier;
         obj_data* container;
         if((carrier=FindChar(j->carried_by)))
-            sb.printf("  Carried by: %s", GET_NAME(carrier));
+            sb.printf("  Carried by: %s", GET_NAME(carrier).c_str());
 
         else if((carrier=FindChar(j->equipped_by)))
-            sb.printf("  Equipped by: %s", GET_NAME(carrier));
+            sb.printf("  Equipped by: %s", GET_NAME(carrier).c_str());
 
         else if((container=FindObject(j->in_obj)))
             sb.printf("  In object: %s", fname(OBJ_NAME(container)));
@@ -1786,12 +1786,15 @@ void do_set(COMMAND_ARGS) {
                 send_to_char("Look pal...lets not get Silly!\n\r",ch);
                 parm = RACE_RODENT;
             }
+	    enable_affects(mob, false);
             GET_RACE(mob) = parm;
             mob->immune = 0;
             mob->resist = 0;	/* Remove imm's etc. for the race */
             mob->susc = 0;
+	    mob->affected_by = 0;
             SetRacialAttribs(mob);
-            send_to_char("Make sure you make your target rewear their eq to reset any affects from eq.\n\r",ch);
+	    SetClassAttribs(mob);
+	    enable_affects(mob, true);
         } else {
             send_to_char("argument must be a number\n\r", ch);
         }
@@ -2045,14 +2048,14 @@ void do_shutdown(COMMAND_ARGS) {
     argument = one_argument(argument, flag);
 
     if (!*flag || !str_cmp(flag, "shutdown")) {
-        print_log("Shutdown by %s.", GET_REAL_NAME(ch) );
+        print_log("Shutdown by %s.", GET_REAL_NAME(ch).c_str());
         snprintf(buf, sizeof(buf),"%s reaches down and smashes the world flat!\n\r",
-                 GET_NAME(ch));
+                 GET_NAME(ch).c_str());
         send_to_all_regardless(buf);
         goaway = 1;
     } else if (!str_cmp(flag, "reboot")) {
-        print_log("Reboot by %s.", GET_REAL_NAME(ch));
-        snprintf(buf, sizeof(buf),"%s grabs the edge of the world and shakes it like a carpet!\n\r", GET_NAME(ch));
+        print_log("Reboot by %s.", GET_REAL_NAME(ch).c_str());
+        snprintf(buf, sizeof(buf),"%s grabs the edge of the world and shakes it like a carpet!\n\r", GET_NAME(ch).c_str());
         send_to_all_regardless(buf);
         goaway = -1;
     } else if (!str_cmp(flag, "timed")) {
@@ -2080,7 +2083,7 @@ void do_shutdown(COMMAND_ARGS) {
 
             send_to_char("Okay.\n\r", ch);
             snprintf(buf, sizeof(buf),"Automatic shutdown started by %s for %d minutes.",
-                     GET_NAME(ch), tm);
+                     GET_NAME(ch).c_str(), tm);
             slog(buf);
             WriteToImmort(buf, GET_INVIS_LEV(ch));
         } else
@@ -2096,7 +2099,7 @@ void do_shutdown(COMMAND_ARGS) {
                 delete shuteve;
             send_to_char("Okay.\n\r", ch);
             send_to_all("Automatic shutdown has been canceled.\n\r");
-            snprintf(buf, sizeof(buf), "Shutdown canceled by %s.", GET_NAME(ch));
+            snprintf(buf, sizeof(buf), "Shutdown canceled by %s.", GET_NAME(ch).c_str());
             slog(buf);
             WriteToImmort(buf, GET_INVIS_LEV(ch));
         }
@@ -2124,7 +2127,7 @@ void do_snoop(COMMAND_ARGS) {
         descriptor_data* tmp_desc = FindDescriptor(ch->desc);
         if(tmp_desc && (snoop_targ = FindChar(tmp_desc->snoop.snooping))) {
             print_ch(ch, "You are snooping: %s\n\r",
-                     GET_NAME(snoop_targ));
+                     GET_NAME(snoop_targ).c_str());
         } else
             send_to_char("You aren't nosy right now\n\r", ch);
         return;
@@ -2148,7 +2151,8 @@ void do_snoop(COMMAND_ARGS) {
                 tmp_desc2->snoop.snoop_by = 0;
             else {
                 print_see_log(ch, "caught %s snooping %s with no descriptor!",
-                              GET_REAL_NAME(ch), GET_NAME(snoop_targ));
+                              GET_REAL_NAME(ch).c_str(),
+			      GET_NAME(snoop_targ).c_str());
             }
             tmp_desc->snoop.snooping = 0;
         }
@@ -2407,7 +2411,7 @@ void do_csocket(COMMAND_ARGS) {
 		if((tmp_char) && GET_TRUST(ch) < GET_TRUST(tmp_char))
 		    send_to_char("No, that's violent.\n\r", ch);
 		else {
-		    print_see_log(ch, "CSOCKET: %s.", GET_NAME(ch));
+		    print_see_log(ch, "CSOCKET: %s.", GET_NAME(ch).c_str());
 		    close_socket(d);
 		}
 
@@ -2494,7 +2498,7 @@ void do_make(COMMAND_ARGS) {
 
 	act("$n has summoned $N from the ether!", FALSE, ch, 0, mob, TO_ROOM);
 	print_ch(ch, "You load %s #m%d\n", 
-		 GET_NAME(mob), mob->GlobalIdent());
+		 GET_NAME(mob).c_str(), mob->GlobalIdent());
     } else if (is_abbrev(type, "object")) {
 	if (number<0)
 	    number = obj_index.lookup(num);
@@ -2553,7 +2557,7 @@ void do_make(COMMAND_ARGS) {
 	obj_to_char(obj, ch);
 	act("$n grabs $p from nothingness!", FALSE, ch, obj, 0, TO_ROOM);
 	print_ch(ch, "You now have %s #o%d\n", 
-		 OBJ_SHORT(obj), obj->GlobalIdent());
+		 OBJ_SHORT(obj).c_str(), obj->GlobalIdent());
     } else if (is_abbrev(type, "room")) {
 	int	start, end;
 
@@ -2989,6 +2993,7 @@ void do_start(char_data *ch) {
     }
 
     ch->affected_by = 0;
+    ch->i_affected_by = 0;
 
     SetRacialAttribs(ch);
 
@@ -3229,7 +3234,7 @@ static void print_room(int rnum, room_data *rp, string_block *sb) {
     snprintbit(rp->room_flags, room_bits, buf2,sizeof(buf2));
 
     sb->printf("%5ld %4d %-12s %s [%s]\n\r", rp->number, rnum,
-               (const char*) sector_types[rp->sector_type], rp->name.data(), buf2);
+               (const char*) sector_types[rp->sector_type], rp->name.c_str(), buf2);
 }
 
 static void print_death_room(int rnum, room_data *rp, void *sb) {
@@ -3414,7 +3419,7 @@ void do_show(COMMAND_ARGS) {
 
                     sb.printf("%5d %4d %4d  %s\n\r",
                               objn, (*it).number, (*it).limit,
-                              (*it).name.data());
+                              (*it).name.c_str());
                 }
         }
 
@@ -3707,10 +3712,10 @@ void CreateOneRoom(dword loc_nr) {
 
 class flag_table {
 public:
-    sstring_t cmd;
+    const char* cmd;
     int   bits_off;
     int   bits_on;
-    sstring_t mesg;
+    const char* mesg;
 };
 
 flag_table* find_flag(const char* str, flag_table* table) {

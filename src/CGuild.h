@@ -4,9 +4,9 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:15 $
-*  $Revision: 1.19.4.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "MTaggedObject.h"
@@ -47,16 +47,16 @@ public:
     int			Number(void)		{
         return number;
     }
-    sstring_t		Abbrev(void)		{
+    const sstring_t&	Abbrev(void) const	{
         return abbrev;
     }
-    sstring_t		Name(void)		{
+    const sstring_t&	Name(void) const	{
         return name;
     }
-    sstring_t		Master(void)		{
+    const sstring_t&	Master(void) const	{
         return master;
     }
-    sstring_t		Sponsor(void)		{
+    const sstring_t&	Sponsor(void) const	{
         return sponsor;
     }
 

@@ -63,7 +63,7 @@ event_t::event_t(const char* t, ...) {
     m_when = 0;
     m_pulse = TRUE;
     m_queue = 0;
-    m_tag = 0;
+    m_tag = "";
     m_abort = false;
 
     va_start(args, t);
@@ -82,10 +82,7 @@ event_t::event_t(const event_t& src) {
     m_queue = 0;
     m_abort=src.m_abort;
     
-    if(src.m_tag)
-        m_tag = str_dup(src.m_tag);
-    else
-        m_tag = 0;
+    m_tag = src.m_tag;
 }
 
 event_t::~event_t(void) {
@@ -258,7 +255,7 @@ void do_events(COMMAND_ARGS) {
             return;
         }
 
-        print_ch(ch, "Events on %s (now=%d)\n\r", GET_NAME(mob), pulse);
+        print_ch(ch, "Events on %s (now=%d)\n\r", GET_NAME(mob).c_str(), pulse);
 
         for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i) {
             event_t*	event;

@@ -94,7 +94,7 @@ int get(char_data *ch,
                 obj_object->value[0] > 100000 &&
                 (GET_TRUST(ch) < TRUST_IMP)) {
             print_log("%s just got %ld coins",
-                      GET_REAL_NAME(ch),obj_object->value[0]);
+                      GET_REAL_NAME(ch).c_str(),obj_object->value[0]);
         }
 
         extract_obj(obj_object);
@@ -119,13 +119,13 @@ bool get_object(char_data* ch,
     if(obj->type_flag != ITEM_MONEY&&!IS_GOD(ch)) {
         if ((IS_CARRYING_N(ch) + 1) > CAN_CARRY_N(ch)) {
             print_ch(ch, "%s : You can't carry that many items.\n\r",
-                     OBJ_SHORT(obj));
+                     OBJ_SHORT(obj).c_str());
             return FALSE;
         }
 
         if ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) > CAN_CARRY_W(ch)) {
             print_ch(ch,"%s : You can't carry that much weight.\n\r",
-                     OBJ_SHORT(obj));
+                     OBJ_SHORT(obj).c_str());
             return FALSE;
         }
     }
@@ -303,12 +303,12 @@ void do_get(COMMAND_ARGS) {
                     }
                     if (!found && !fail) {
                         print_ch(ch,"You do not see anything in %s.\n\r",
-                                 OBJ_SHORT(sub));
+                                 OBJ_SHORT(sub).c_str());
                         fail = TRUE;
                     }
                 } else {
                     print_ch(ch, "%s is not a container.\n\r",
-                             OBJ_SHORT(sub));
+                             OBJ_SHORT(sub).c_str());
                     fail = TRUE;
                 }
             } else {
@@ -366,11 +366,11 @@ void do_get(COMMAND_ARGS) {
 
                     if(!found && !fail) {
                         print_ch(ch,"%s does not contain the %s.\n\r",
-                                 OBJ_SHORT(sub), arg1);
+                                 OBJ_SHORT(sub).c_str(), arg1);
                     }
                 } else {
                     print_ch(ch, "%s is not a container.\n\r",
-                             OBJ_SHORT(sub));
+                             OBJ_SHORT(sub).c_str());
                     fail = TRUE;
                 }
             } else {
@@ -533,7 +533,7 @@ bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide) {
         return false;
     } else if (GET_ITEM_TYPE(cont) != ITEM_CONTAINER) {
         print_ch(ch,"%s is not a container.\n\r",
-                 OBJ_SHORT(cont));
+                 OBJ_SHORT(cont).c_str());
         return false;
     } else if (IS_SET(cont->value[1], CONT_CLOSED)) {
         send_to_char("It seems to be closed.\n\r", ch);
@@ -635,7 +635,8 @@ void throw_weapon(obj_data *o, int dir, char_data *targ,
         range++;
         room=real_roomp(room)->dir_option[dir]->to_room;
         if (room!=targ->in_room) {
-            print_ch(ch,"%s from %s flies by!\n\r",OBJ_SHORT(o),(const char*) dir_from[dir]);
+            print_ch(ch,"%s from %s flies by!\n\r",
+		     OBJ_SHORT(o).c_str(), dir_from[dir]);
         } else {
             found=TRUE;
         }
@@ -646,11 +647,11 @@ void throw_weapon(obj_data *o, int dir, char_data *targ,
         act("$n's attempt falls short of $s target.\n\r",TRUE,ch,0,0,TO_ROOM);
         if (att_type==SKILL_ARCHERY && number(1, 100) < o->value[0]) {
             print_ch(ch,"%s from %s hits the ground and snaps.\n\r",
-                     OBJ_SHORT(o), (const char*) dir_from[dir]);
+                     OBJ_SHORT(o).c_str(), dir_from[dir]);
             extract_obj(o);
         } else {
             print_ch(ch,"%s from %s hits the ground.\n\r",
-                     OBJ_SHORT(o), (const char*) dir_from[dir]);
+                     OBJ_SHORT(o).c_str(), dir_from[dir]);
             obj_to_room(o, room);
         }
         return;
@@ -765,7 +766,7 @@ bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide) {
 	obj->cost_per_day == -1 &&
 	IS_SET( rp->room_flags, PEACEFUL ) )
 	print_log("%s just gave %s to a mob in a peace room.",
-		GET_REAL_NAME(ch), OBJ_NAME( obj ) );
+		GET_REAL_NAME(ch).c_str(), OBJ_NAME(obj).c_str());
 	
 
     if(!hide) {
@@ -835,7 +836,7 @@ void do_give(COMMAND_ARGS) {
         if(can_carry_gold(vict, ch, amount, true)) {
             send_to_char("Ok.\n\r",ch);
             print_ch(vict,"%s gives you %d gold coins.\n\r",
-                     PERS(ch,vict),amount);
+                     PERS(ch,vict).c_str(),amount);
             act("$n gives some gold to $N.", 1, ch, 0, vict, TO_NOTVICT);
             if (IS_NPC(ch) || (GET_TRUST(ch) < TRUST_DEMIGOD))
                 GET_GOLD(ch)-=amount;
@@ -849,7 +850,8 @@ void do_give(COMMAND_ARGS) {
                     (amount > 100000) &&
                     (GET_TRUST(ch) < TRUST_IMP)) {
                 print_see_log(ch, "%s gave %d coins to %s",
-                              GET_REAL_NAME(ch), amount, GET_REAL_NAME(vict));
+                              GET_REAL_NAME(ch).c_str(), 
+			      amount, GET_REAL_NAME(vict).c_str());
             }
         }
     } else {

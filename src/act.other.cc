@@ -241,7 +241,7 @@ void do_quit(COMMAND_ARGS) {
 
     connected--;
 
-    print_see_log(ch, "%s quits", GET_NAME(ch));
+    print_see_log(ch, "%s quits", GET_NAME(ch).c_str());
 
     extract_char(ch);
 }
@@ -299,7 +299,7 @@ void do_idea(COMMAND_ARGS) {
         return;
     }
 
-    fprintf(fl, "%s: %s\n", GET_REAL_NAME(ch), argument);
+    fprintf(fl, "%s: %s\n", GET_REAL_NAME(ch).c_str(), argument);
 
     fclose(fl);
 
@@ -336,7 +336,7 @@ void do_typo(COMMAND_ARGS) {
     }
 
     fprintf(fl, "%s[%ld]: %s\n",
-            GET_REAL_NAME(ch), ch->in_room, argument);
+            GET_REAL_NAME(ch).c_str(), ch->in_room, argument);
 
     fclose(fl);
 
@@ -366,7 +366,8 @@ void do_bug(COMMAND_ARGS) {
         return;
     }
 
-    fprintf(fl, "%s[%ld]: %s\n", GET_REAL_NAME(ch), ch->in_room, argument);
+    fprintf(fl, "%s[%ld]: %s\n", GET_REAL_NAME(ch).c_str(),
+	    ch->in_room, argument);
 
     fclose(fl);
 
@@ -697,7 +698,7 @@ void do_split(COMMAND_ARGS) {
     }
 
     if(money>500000) {
-        print_log("%s just split %d coins.", GET_NAME(ch),money);
+        print_log("%s just split %d coins.", GET_NAME(ch).c_str(),money);
     }
 
     print_ch(ch, "You split %d coins.\n\r", money);
@@ -707,7 +708,7 @@ void do_split(COMMAND_ARGS) {
     money = split * members;
 
     snprintf(buf, sizeof(buf), "%s splits %d coins.\n\rYou receive %d of them.\n\r",
-             GET_NAME(ch), money, split);
+             GET_NAME(ch).c_str(), money, split);
 
     if(IS_AFFECTED(leader, AFF_GROUP) &&
             leader->in_room == ch->in_room &&
@@ -788,7 +789,7 @@ void do_quaff(COMMAND_ARGS) {
             spell_info* spell;
             if(!(spell = spell_by_number(temp->value[i]))) {
                 print_log("Illegal Potion Spell: %ld on %s",
-                          temp->value[i], OBJ_NAME(temp));
+                          temp->value[i], OBJ_NAME(temp).c_str());
             } else if(!IS_SET(temp->extra_flags, ITEM_MAGIC) ||
                       !check_nomagic(ch)) {
                 spell->cast(temp->value[0], ch,
@@ -862,7 +863,7 @@ void do_recite(COMMAND_ARGS) {
             continue;
         if(!(spell = spell_by_number(scroll->value[i]))) {
             print_log("Illegal spell %ld on %s",
-                      scroll->value[i], OBJ_NAME(scroll));
+                      scroll->value[i], OBJ_NAME(scroll).c_str());
         } else if(!IS_SET(spell->targets, TAR_IGNORE))
             bits &= spell->targets;
     }
@@ -922,7 +923,7 @@ void do_use(COMMAND_ARGS) {
 
         if(!(spell = spell_by_number(stick->value[3]))) {
             print_log("Illegal Staff Spell: %ld on %s",
-                      stick->value[3], OBJ_NAME(stick));
+                      stick->value[3], OBJ_NAME(stick).c_str());
             return;
         }
 
@@ -940,7 +941,7 @@ void do_use(COMMAND_ARGS) {
     } else if (stick->type_flag == ITEM_WAND) {
         if(!(spell = spell_by_number(stick->value[3]))) {
             print_log("Illegal spell %ld on %s",
-                      stick->value[3], OBJ_NAME(stick));
+                      stick->value[3], OBJ_NAME(stick).c_str());
         }
 
         if(!spell_target(ch, spell->targets, argument,
@@ -992,7 +993,8 @@ void do_use(COMMAND_ARGS) {
 void Dismount(char_data *rider, int pos) {
     char_data* horse = FindChar(MOUNTED(rider));
     if (!horse) {
-        print_log("Dismount called on %s, with no valid mount",GET_NAME(rider));
+        print_log("Dismount called on %s, with no valid mount",
+		  GET_NAME(rider).c_str());
         MOUNTED(rider) = 0;
         return;
     }
@@ -1004,7 +1006,8 @@ void Dismount(char_data *rider, int pos) {
 void ThrowRider(char_data *horse, int pos) {
     char_data* rider = FindChar(RIDDEN(horse));
     if (!rider) {
-        print_log("ThrowRider called on %s, with no valid rider",GET_NAME(horse));
+        print_log("ThrowRider called on %s, with no valid rider",
+		  GET_NAME(horse).c_str());
         RIDDEN(horse) = 0;
         return;
     }

@@ -131,8 +131,7 @@ public:
 
     int pcs_in_zone;		/* count of pc's in this zone	      */
 
-    zone_data(void) {
-        name = 0;
+    zone_data(void) : name() {
     }
 
     /*

@@ -4,9 +4,9 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/12/09 14:23:23 $
-*  $Revision: 1.12 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 using namespace std;
@@ -37,7 +37,7 @@ public:
 
     void		WriteString(const char* str);
     void		WriteString(const sstring_t& str) {
-        WriteString(str.data());
+        WriteString(str.c_str());
     }
 
 protected:

@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:12 $
-*  $Revision: 1.163 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -184,7 +184,7 @@ void MakeCharmed(char_data* caster, char_data* victim,
                  int mana_cost, bool summoned) {
     if(IS_PC(caster) && IS_PC(victim))
         print_log("%s charming %s",
-                  GET_REAL_NAME(caster), GET_REAL_NAME(victim));
+                  GET_REAL_NAME(caster).c_str(), GET_REAL_NAME(victim).c_str());
 
     /* make sure they're not following no more */
     stop_follower(victim, false);
@@ -608,7 +608,7 @@ void spell_clone(SPELL_ARGS) {
         if(number(1,100) > success) {
             if(clone_log)
                 fprintf(clone_log, "Clone: %s destroys %s, %d/%d=%d%%\n",
-                        GET_NAME(ch), OBJ_NAME(obj),
+                        GET_NAME(ch).c_str(), OBJ_NAME(obj).c_str(),
                         count, limit, success);
 
             act("$n takes out some twine and bubble gum and destroys $p!",
@@ -622,7 +622,7 @@ void spell_clone(SPELL_ARGS) {
 
             if(clone_log)
                 fprintf(clone_log, "Clone: %s clones %s, %d/%d=%d%%\n",
-                        GET_NAME(ch), OBJ_NAME(obj),
+                        GET_NAME(ch).c_str(), OBJ_NAME(obj).c_str(),
                         count, limit, success);
 
             if(!(clone = new obj_data(obj))) {
@@ -641,7 +641,7 @@ void spell_clone(SPELL_ARGS) {
     } else if (typeid(*target)==typeid(char_data)) {
         char_data* vict = (char_data*) target;
 
-        print_log("%s tried to clone %s", GET_NAME(ch), GET_NAME(vict));
+        print_log("%s tried to clone %s", GET_NAME(ch).c_str(), GET_NAME(vict).c_str());
         send_to_char("Sorry, can't clone people yet.\n\r", ch);
     }
 }
@@ -656,8 +656,7 @@ void spell_creation(SPELL_ARGS) {
 /*********************************************/
 
 void spell_infravision(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch && victim);
     assert(level >= 0);
 
@@ -702,8 +701,7 @@ void spell_invisibility(SPELL_ARGS) {
 }
 
 void spell_holy_veil(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     
     assert(ch && victim);
     assert(level >= 0);
@@ -721,8 +719,7 @@ void spell_holy_veil(SPELL_ARGS) {
 }
 
 void spell_detect_invisibility(SPELL_ARGS) {
-    assert(target&& typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -740,8 +737,7 @@ void spell_detect_invisibility(SPELL_ARGS) {
 }
 
 void spell_sense_life(SPELL_ARGS) {
-    assert(target&& typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch);
     assert(level >= 0);
 
@@ -758,8 +754,7 @@ void spell_sense_life(SPELL_ARGS) {
 }
 
 void spell_true_seeing(SPELL_ARGS) {
-    assert(target&& typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch && victim);
     assert(level >= 0);
 
@@ -776,8 +771,7 @@ void spell_true_seeing(SPELL_ARGS) {
 }
 
 void spell_sense_aura(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -830,8 +824,7 @@ void spell_detect_poison(SPELL_ARGS) {
 /***************************/
 
 void spell_identify(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(obj_data));
-    obj_data* obj = (obj_data*) target;
+    obj_data* obj = dynamic_cast<obj_data*>(target);
     assert(ch);
 
     if (!obj) {
@@ -853,8 +846,7 @@ void spell_mana(SPELL_ARGS) {
 /*****************************/
 
 void spell_armor(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim);
     assert(level >= 0);
 
@@ -871,8 +863,7 @@ void spell_armor(SPELL_ARGS) {
 }
 
 void spell_fireshield(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim);
     assert(level >= 0);
 
@@ -887,8 +878,7 @@ void spell_fireshield(SPELL_ARGS) {
 }
 
 void spell_sanctuary(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim);
     assert(level >= 0);
 
@@ -903,8 +893,7 @@ void spell_sanctuary(SPELL_ARGS) {
 }
 
 void spell_stone_skin(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim);
     assert(level >= 0);
 
@@ -921,8 +910,7 @@ void spell_stone_skin(SPELL_ARGS) {
 }
 
 void spell_petrify(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch);
     assert(level >= 0);
 
@@ -939,8 +927,7 @@ void spell_petrify(SPELL_ARGS) {
 }
 
 void spell_shield(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim && ch);
     assert(level >= 0);
 
@@ -956,8 +943,7 @@ void spell_shield(SPELL_ARGS) {
 
 void spell_fear(SPELL_ARGS) {
     int i, diff;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch && victim);
     assert(level >= 0);
 
@@ -982,8 +968,7 @@ void spell_fear(SPELL_ARGS) {
 }
 
 void spell_turn(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     int i, diff;
 
     assert(ch && victim);
@@ -1009,8 +994,7 @@ void spell_turn(SPELL_ARGS) {
 /***************************/
 
 void spell_flying(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch && victim);
     assert(level >= 0);
 
@@ -1025,8 +1009,7 @@ void spell_flying(SPELL_ARGS) {
 }
 
 void spell_windwalk(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch);
     assert(level >= 0);
 
@@ -1049,8 +1032,7 @@ void spell_windwalk(SPELL_ARGS) {
 }
 
 void spell_water_breath(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch && victim);
     assert(level >= 0);
 
@@ -1065,8 +1047,7 @@ void spell_water_breath(SPELL_ARGS) {
 }
 
 void spell_bless(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(level >= 0);
 
     if (victim->fighting || 
@@ -1082,8 +1063,7 @@ void spell_bless(SPELL_ARGS) {
 }
 
 void spell_strength(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     int mod;
 
     assert(victim);
@@ -1111,8 +1091,7 @@ void spell_strength(SPELL_ARGS) {
 }
 
 void spell_cure_blind(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim);
     assert(level >= 0);
 
@@ -1140,8 +1119,7 @@ void spell_remove_curse(SPELL_ARGS) {
             act("$p is not cursed!", FALSE, ch, obj, 0, TO_CHAR);
         return;
     } else {
-        assert(typeid(*target)==typeid(char_data));
-        char_data* victim = (char_data*) target;
+	char_data* victim = dynamic_cast<char_data*>(target);
     
         int cursed = 0;
         obj_data* eq;
@@ -1203,8 +1181,7 @@ void spell_remove_poison(SPELL_ARGS) {
         }
         return;
     }
-    assert(typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     if(IS_AFFECTED(victim,AFF_POISON)) {
         affect_from_char(victim,SPELL_POISON);
@@ -1221,8 +1198,7 @@ void spell_remove_poison(SPELL_ARGS) {
 }
 
 void spell_remove_paralysis(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch && victim);
 
     if (!IS_AFFECTED(victim, AFF_PARALYSIS))
@@ -1241,8 +1217,7 @@ void spell_remove_paralysis(SPELL_ARGS) {
  **   time (if a pc)
  */
 void spell_resurrection(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(obj_data));
-    obj_data* obj = (obj_data*) target;
+    obj_data* obj = dynamic_cast<obj_data*>(target);
     obj_data* obj_object;
     char_data* tmp_ch;
     char_data* victim;
@@ -1328,7 +1303,7 @@ void spell_resurrection(SPELL_ARGS) {
                 in_game = 1;
             else if(!ALLOW_RES_NOT_PLAYING || !(tmp_ch = LoadChar(0, obj->char_name, READ_ALL))) {
                 print_log("Ressing non existent char: %s",
-                          obj->char_name.data());
+                          obj->char_name.c_str());
                 send_to_char("That's doesn't appear to be possible.\n\r", ch);
                 return;
             }
@@ -1410,8 +1385,7 @@ done:
 
 void spell_refresh(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -1434,8 +1408,7 @@ public:
                 levels) {}
 
     void spell(SPELL_ARGS) {
-        assert(target && typeid(*target)==typeid(char_data));
-        char_data* victim = (char_data*) target;
+	char_data* victim = dynamic_cast<char_data*>(target);
         assert(ch && victim);
         assert(level >= 0);
 
@@ -1475,8 +1448,7 @@ major_track_register("major track", SPELL_MAJOR_TRACK, 4, major_levels);
 /* really only practical for a poly to cast, but oh well */
 void spell_calm(SPELL_ARGS) {
     int i, diff;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -1509,8 +1481,7 @@ void spell_calm(SPELL_ARGS) {
 }
 
 void give_feast(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     send_to_char("You partake of a magnificent feast!\n\r", victim);
 
     if (GET_HIT(victim) < GET_MAX_HIT(victim))
@@ -1528,8 +1499,7 @@ void give_feast(SPELL_ARGS) {
 }
 
 void spell_heroes_feast(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch);
     assert(level >= 0);
 
@@ -1640,21 +1610,21 @@ public:
                 if((carrier=FindChar(i->carried_by))) {
                     if (strlen(PERS(carrier, ch))>0) {
                         print_ch(ch,"%s carried by %s.\n\r",
-                                 OBJ_SHORT(i),PERS(carrier,ch));
+                                 OBJ_SHORT(i).c_str(),PERS(carrier,ch).c_str());
                     }
                 } else if((carrier=FindChar(i->equipped_by))) {
                     if (strlen(PERS(carrier, ch))>0) {
                         print_ch(ch,"%s equipped by %s.\n\r",
-                                 OBJ_SHORT(i),PERS(carrier,ch));
+                                 OBJ_SHORT(i).c_str(),PERS(carrier,ch).c_str());
                     }
                 } else if ((container=FindObject(i->in_obj))) {
                     print_ch(ch,"%s in %s.\n\r",
-                             OBJ_SHORT(i), OBJ_SHORT(container));
+                             OBJ_SHORT(i).c_str(), OBJ_SHORT(container).c_str());
                 } else {
-                    print_ch(ch,"%s in %s.\n\r",OBJ_SHORT(i),
+                    print_ch(ch,"%s in %s.\n\r",OBJ_SHORT(i).c_str(),
                              (i->in_room == NOWHERE ?
                               "use but uncertain." :
-                              real_roomp(i->in_room)->name.data()));
+                              real_roomp(i->in_room)->name.c_str()));
                 }
                 if(--j <= 0)
                     break;
@@ -1672,8 +1642,7 @@ REGISTER_SPELL(locate_object,  0, 36, 0, 0, 0, 0, 0, 0, 0, 0);
 
 void spell_enchant_weapon(SPELL_ARGS) {
     int i;
-    assert(target && typeid(*target)==typeid(obj_data));
-    obj_data* obj = (obj_data*) target;
+    obj_data* obj = dynamic_cast<obj_data*>(target);
 
     assert(ch && obj);
     assert(MAX_OBJ_AFFECT >= 1);
@@ -1727,8 +1696,7 @@ void spell_enchant_weapon(SPELL_ARGS) {
 /*****************************/
 
 void blindness_stuff(SPELL_ARGS, int spellNo) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch && victim);
     assert(level >= 0);
 
@@ -1751,8 +1719,7 @@ void spell_blindness(SPELL_ARGS) {
 
 void spell_sunray(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -1786,8 +1753,7 @@ void spell_sunray(SPELL_ARGS) {
 }
 
 void spell_paralyze(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim);
 
     if (IS_AFFECTED(victim, AFF_PARALYSIS))
@@ -1833,8 +1799,7 @@ void spell_curse(SPELL_ARGS) {
 }
 
 void spell_faerie_fire (SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch && victim);
     assert(level >= 0);
 
@@ -1872,6 +1837,7 @@ void spell_faerie_fog (SPELL_ARGS) {
         }
         if (IS_AFFECTED(tch, AFF_INVISIBLE)) {
             REMOVE_BIT(tch->affected_by, AFF_INVISIBLE);
+            REMOVE_BIT(tch->i_affected_by, AFF_INVISIBLE);
             found=TRUE;
         }
         if (affected_by_spell(tch,SKILL_CHAMELEON)) {
@@ -1884,6 +1850,7 @@ void spell_faerie_fog (SPELL_ARGS) {
         }
         if (IS_AFFECTED(tch, AFF_HIDE)) {
             REMOVE_BIT(tch->affected_by, AFF_HIDE);
+            REMOVE_BIT(tch->i_affected_by, AFF_HIDE);
             found=TRUE;
         }
         if (affected_by_spell(tch,SKILL_SNEAK)) {
@@ -1892,6 +1859,7 @@ void spell_faerie_fog (SPELL_ARGS) {
         }
         if (IS_AFFECTED(tch, AFF_SNEAK)) {
             REMOVE_BIT(tch->affected_by, AFF_SNEAK);
+            REMOVE_BIT(tch->i_affected_by, AFF_SNEAK);
             found=TRUE;
         }
         if (found)
@@ -1902,8 +1870,7 @@ void spell_faerie_fog (SPELL_ARGS) {
 }
 
 void spell_weakness(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch && victim);
     assert(level >= 0);
 
@@ -1923,8 +1890,8 @@ void spell_weakness(SPELL_ARGS) {
 void spell_web(SPELL_ARGS) {
     int dam;
     list<affected_type*>::iterator aff;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -1936,15 +1903,18 @@ void spell_web(SPELL_ARGS) {
 
     if(affected_by_spell(victim, SPELL_WEB)) {
         dam /= 2;
+        dam = min(dam, GET_MAX_MOVE(victim)*2);
         for(aff = victim->affected.begin(); aff != victim->affected.end(); aff++)
             if((*aff)->type() == SPELL_WEB)
                 (*aff)->modifier(0, (*aff)->modifier(0) - dam / 2);
-    } else
+    } else {
+        dam = min(dam, GET_MAX_MOVE(victim)*2);
         MakeAffect(ch, victim, type, SPELL_WEB, level, 2,
                    APPLY_MOVE, -dam / 2, 0,
                    APPLY_SUSC, IMM_FIRE, 0,
                    APPLY_SPEED, -1, 0,
                    APPLY_LAST);
+    }
 
     use_move(victim, dam);
 
@@ -1972,8 +1942,7 @@ public:
     }
 
     void spell(SPELL_ARGS) {
-        assert(target && typeid(*target)==typeid(char_data));
-        char_data* victim = (char_data*) target;
+        char_data* victim = dynamic_cast<char_data*>(target);
         assert(ch && victim);
         assert(level >= 0);
 
@@ -1982,7 +1951,7 @@ public:
 
         if(IS_PC(ch) && IS_PC(victim))
             print_log("%s sleeping %s in %d",
-                      GET_REAL_NAME(ch), GET_REAL_NAME(victim),
+                      GET_REAL_NAME(ch).c_str(), GET_REAL_NAME(victim).c_str(),
                       victim->in_room);
 
         if(saves_spell(victim, SAVING_SPELL, IMM_SLEEP))
@@ -2018,8 +1987,7 @@ REGISTER_SPELL(sleep, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0);
 
 void spell_cure_light(SPELL_ARGS) {
     int healpoints;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(victim);
     assert(level >= 0);
@@ -2038,8 +2006,7 @@ void spell_cure_light(SPELL_ARGS) {
 }
 
 void spell_cure_serious(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim);
     assert(level >= 0);
 
@@ -2055,8 +2022,7 @@ void spell_cure_serious(SPELL_ARGS) {
 }
 
 void spell_cure_critic(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim);
     assert(level >= 0);
 
@@ -2072,8 +2038,7 @@ void spell_cure_critic(SPELL_ARGS) {
 }
 
 void spell_heal(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim);
 
     spell_cure_blind(level, ch, type, target);
@@ -2091,8 +2056,7 @@ void spell_heal(SPELL_ARGS) {
 }
 
 void spell_regen(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim);
     assert(level >= 0);
 
@@ -2110,8 +2074,7 @@ void spell_regen(SPELL_ARGS) {
 
 void spell_empathic_heal(SPELL_ARGS) {
     int max_heal, reqd_heal, will_heal;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2176,8 +2139,7 @@ void spell_empathic_heal(SPELL_ARGS) {
 
 
 void spell_astral_walk(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch && victim);
 
     if(ch == victim) {
@@ -2201,8 +2163,7 @@ void spell_word_of_recall(SPELL_ARGS) {
     int location;
     room_data* rp;
 
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch);
 
     if (!IS_PC(victim)) {
@@ -2248,8 +2209,7 @@ void spell_word_of_recall(SPELL_ARGS) {
 
 void spell_nature_walk(SPELL_ARGS) {
     room_data *rp;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
 
@@ -2286,8 +2246,7 @@ void spell_nature_walk(SPELL_ARGS) {
 void spell_teleport(SPELL_ARGS) {
     int to_room;
     room_data *room;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
 
@@ -2325,8 +2284,7 @@ void spell_teleport(SPELL_ARGS) {
 }
 
 void spell_summon(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch && victim);
 
     if (victim->in_room == NOWHERE) {
@@ -2382,7 +2340,7 @@ void RawSummon(char_data *victim, char_data *ch) {
         if(IS_SET(victim->mob_act, ACT_AGGRESSIVE) ||
                 IS_SET(victim->mob_act, ACT_META_AGG)) {
             print_log("%s summoned aggressive : %s",
-                      GET_IDENT(ch), GET_NAME(victim));
+                      GET_IDENT(ch).c_str(), GET_NAME(victim).c_str());
         }
     }
 
@@ -2419,8 +2377,7 @@ void fix_mob_bits(char_data *mob) {
 }
 
 void spell_animate_dead(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(obj_data));
-    obj_data* corpse = (obj_data*) target;
+    obj_data* corpse = dynamic_cast<obj_data*>(target);
     char_data *mob;
     obj_data *obj_object;
     char buf[MAX_STRING_LENGTH];
@@ -2460,7 +2417,7 @@ void spell_animate_dead(SPELL_ARGS) {
     char_to_room(mob, ch->in_room);
 
     snprintf(buf, sizeof(buf),
-             "%s is here, slowly animating\n\r",OBJ_SHORT(corpse));
+             "%s is here, slowly animating\n\r",OBJ_SHORT(corpse).c_str());
     mob->long_descr = buf;
 
     mob->max_hit = dice((level+1),8);
@@ -2498,8 +2455,7 @@ void spell_animate_dead(SPELL_ARGS) {
 }
 
 void spell_possession(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(obj_data));
-    obj_data* corpse = (obj_data*) target;
+    obj_data* corpse = dynamic_cast<obj_data*>(target);
     char_data *mob;
     obj_data *obj_object;
     char buf[256];
@@ -2541,7 +2497,7 @@ void spell_possession(SPELL_ARGS) {
     char_to_room(mob, ch->in_room);
 
     snprintf(buf, sizeof(buf),
-             "%s is here, grinning evilly\n\r",OBJ_SHORT(corpse));
+             "%s is here, grinning evilly\n\r",OBJ_SHORT(corpse).c_str());
     mob->long_descr = buf;
 
     mob->alignment = min(mob->alignment, -750);
@@ -2694,8 +2650,7 @@ void spell_golem(SPELL_ARGS) {
 }
 
 void spell_charm(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch && victim);
 
     if (victim == ch) {
@@ -2751,8 +2706,7 @@ void spell_charm(SPELL_ARGS) {
 
 void spell_shocking_grasp(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2765,8 +2719,7 @@ void spell_shocking_grasp(SPELL_ARGS) {
 
 void spell_electrocute(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2779,8 +2732,7 @@ void spell_electrocute(SPELL_ARGS) {
 
 void spell_electric_fire(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2826,8 +2778,7 @@ int fire_affect(char_data *ch, char_data *target, int dam) {
 
 void spell_burning_hands(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2840,8 +2791,7 @@ void spell_burning_hands(SPELL_ARGS) {
 
 void spell_fire_wind(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2853,8 +2803,7 @@ void spell_fire_wind(SPELL_ARGS) {
 
 void spell_flamestrike(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2866,8 +2815,7 @@ void spell_flamestrike(SPELL_ARGS) {
 
 void spell_fireball(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2895,8 +2843,7 @@ void spell_lava_storm(SPELL_ARGS) {
 
 void spell_chill_touch(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2908,8 +2855,7 @@ void spell_chill_touch(SPELL_ARGS) {
 
 void spell_frost_cloud(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(victim && ch);
     assert(level >= 0);
@@ -2937,8 +2883,7 @@ void spell_ice_storm(SPELL_ARGS) {
 
 void spell_harmful_touch(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2950,8 +2895,7 @@ void spell_harmful_touch(SPELL_ARGS) {
 void spell_decay(SPELL_ARGS) {
     int dam;
 
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch && victim);
     assert(level >= 0);
 
@@ -2961,8 +2905,7 @@ void spell_decay(SPELL_ARGS) {
 
 void spell_rupture(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch && victim);
     assert(level >= 0);
@@ -2974,8 +2917,7 @@ void spell_rupture(SPELL_ARGS) {
 void spell_implode(SPELL_ARGS) {
     int dam;
 
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(ch && victim);
     assert(level >= 0);
 
@@ -2986,8 +2928,7 @@ void spell_implode(SPELL_ARGS) {
 void spell_disintegrate(SPELL_ARGS) {
     int dam;
     
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch);
     assert(level >= 0);
@@ -3003,8 +2944,7 @@ void spell_disintegrate(SPELL_ARGS) {
 void spell_acid_blast(SPELL_ARGS) {
     int dam;
 
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim && ch);
     assert(level >= 0);
 
@@ -3031,8 +2971,7 @@ void spell_acid_rain(SPELL_ARGS) {
 void spell_energy_drain(SPELL_ARGS) {
     int dam;
 
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim && ch);
     assert(level >= 0);
 
@@ -3057,8 +2996,7 @@ void spell_energy_drain(SPELL_ARGS) {
 void spell_vampyric_touch(SPELL_ARGS) {
     int dam, hp_before, hp_after, hp_gain;
 
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim && ch);
     assert(level >= 0);
 
@@ -3206,8 +3144,7 @@ void spell_call_lightning(SPELL_ARGS) {
 
 void spell_thorn(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(victim && ch);
     assert(level >= 0);
@@ -3226,8 +3163,7 @@ void spell_thorn(SPELL_ARGS) {
 
 void spell_vine(SPELL_ARGS) {
     int dam;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(victim && ch);
     assert(level >= 0);
@@ -3507,8 +3443,7 @@ void spell_dispel_magic(SPELL_ARGS) {
                        0};
     list<affected_type*>::iterator af, naf;
     int i, flag, agg;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(victim);
 
@@ -3546,6 +3481,7 @@ void spell_dispel_magic(SPELL_ARGS) {
     if (IS_AFFECTED(victim, AFF_SANCTUARY)) {
         if (flag || !saves_spell(victim, SAVING_SPELL, 0)) {
             REMOVE_BIT(victim->affected_by, AFF_SANCTUARY);
+            REMOVE_BIT(victim->i_affected_by, AFF_SANCTUARY);
             send_to_char("You don't feel so invulnerable anymore.\n\r",victim);
             act("The white glow around $n's body fades.",
                 FALSE,victim,0,0,TO_ROOM);
@@ -3556,6 +3492,7 @@ void spell_dispel_magic(SPELL_ARGS) {
     if (IS_AFFECTED(victim, AFF_FIRESHIELD)) {
         if (flag || !saves_spell(victim, SAVING_SPELL, 0) ) {
             REMOVE_BIT(victim->affected_by, AFF_FIRESHIELD);
+            REMOVE_BIT(victim->i_affected_by, AFF_FIRESHIELD);
             send_to_char("You don't feel so fiery anymore.\n\r",victim);
             act("The red glow around $n's body fades.",
                 FALSE,victim,0,0,TO_ROOM);
@@ -3588,8 +3525,7 @@ static void ward(char_data* ch, char_data* victim,
 }
 
 void spell_ward_fire(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim);
     assert(level >= 0);
 
@@ -3603,8 +3539,7 @@ void spell_ward_fire(SPELL_ARGS) {
 }
 
 void spell_ward_cold(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim);
     assert(level >= 0);
 
@@ -3618,8 +3553,7 @@ void spell_ward_cold(SPELL_ARGS) {
 }
 
 void spell_ward_elec(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim);
     assert(level >= 0);
 
@@ -3633,8 +3567,7 @@ void spell_ward_elec(SPELL_ARGS) {
 }
 
 void spell_ward_energy(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim);
     assert(level >= 0);
 
@@ -3648,8 +3581,7 @@ void spell_ward_energy(SPELL_ARGS) {
 }
 
 void spell_ward_acid(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     assert(victim);
     assert(level >= 0);
 
@@ -3664,8 +3596,7 @@ void spell_ward_acid(SPELL_ARGS) {
 
 void spell_stone_fist(SPELL_ARGS) {
     int mod_amt =0;
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(victim);
     assert(level >= 0);
@@ -3693,8 +3624,7 @@ void spell_stone_fist(SPELL_ARGS) {
 }
 
 void spell_haste(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     if(affected_by_spell(victim, SPELL_HASTE))
         return;
 
@@ -3708,8 +3638,7 @@ void spell_haste(SPELL_ARGS) {
 }
 
 void spell_slow(SPELL_ARGS) {
-    assert(target && typeid(*target)==typeid(char_data));
-    char_data* victim = (char_data*) target;
+    char_data* victim = dynamic_cast<char_data*>(target);
     if(affected_by_spell(victim, SPELL_SLOW))
         return;
 

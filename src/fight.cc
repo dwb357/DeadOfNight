@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/13 01:26:45 $
-*  $Revision: 1.272 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -76,7 +76,7 @@ void deal_bound(char_data* attacker);
 void deal_binding(char_data* attacker);
 void set_charging(char_data* ch, char_data* targ, int dir);
 void player_attack(char_data* ch, char_data* vict);
-void player_kill(char_data* vict, char_data* killer);
+bool player_kill(char_data* vict, char_data* killer);
 
 /* Structures */
 typedef int (*damage_func)(char_data *ch, char_data *v,
@@ -160,7 +160,7 @@ void kill_messages(void) {
 class CombatEvent : public event_t {
 public:
     CombatEvent(char_data* ch)
-            : event_t("combat: %s", GET_NAME(ch)) {
+            : event_t("combat: %s", GET_NAME(ch).c_str()) {
         m_char = ch->Ident();
         ch->timers[COMBAT_TIMER] = this->EventIdent();
     }
@@ -178,11 +178,11 @@ public:
 
             if(!rp) {
                 print_log("combat_func: %s fighting in NULL room.",
-                          GET_IDENT(attacker));
+                          GET_IDENT(attacker).c_str());
                 stop_fighting(attacker);
             } else if(rp->room_flags & PEACEFUL) {
                 print_log("combat_func: %s fighting in PEACEFUL room.",
-                          GET_IDENT(attacker));
+                          GET_IDENT(attacker).c_str());
                 stop_fighting(attacker);
             } else if(attacker->binded_by)
                 deal_bound(attacker);
@@ -198,8 +198,8 @@ public:
 
                 if(attacker->in_room != victim->in_room) {
                     print_log("%s: found fighting absent opponent %s",
-                              GET_IDENT(attacker),
-                              GET_IDENT(victim));
+                              GET_IDENT(attacker).c_str(),
+                              GET_IDENT(victim).c_str());
                     stop_fighting(attacker);
                 } else if(GET_POS(attacker) < POSITION_STANDING) {
                     StandUp(attacker);
@@ -256,7 +256,8 @@ protected:
 class ChargeEvent : public event_t {
 public:
     ChargeEvent(char_data* charger, char_data* chargee, int dir)
-            : event_t("charge: %s->%s", GET_NAME(charger), GET_NAME(chargee)) {
+            : event_t("charge: %s->%s", GET_NAME(charger).c_str(),
+		      GET_NAME(chargee).c_str()) {
         m_charger = charger->Ident();
         m_chargee = chargee->Ident();
         m_dir = dir;
@@ -318,7 +319,7 @@ protected:
 class suffer_event : public event_t {
 public:
     suffer_event(char_data* target)
-            : event_t("suffer: %s", GET_NAME(target)) {
+            : event_t("suffer: %s", GET_NAME(target).c_str()) {
         m_target = target->Ident();
         target->timers[SUFFER_TIMER] = this->EventIdent();
     }
@@ -494,7 +495,7 @@ int StartFight(char_data* ch, char_data* opp,
 
     if(opp == ch) {
         print_log("StartFight: %s hitting themselves",
-                  GET_NAME(ch));
+                  GET_NAME(ch).c_str());
         return 0;
     }
 
@@ -607,7 +608,7 @@ void set_fighting(char_data *ch, char_data *vict) {
 
     if(ch->fighting) {
         print_log("Fighting %s set to fighting another.",
-                  GET_NAME(ch));
+                  GET_NAME(ch).c_str());
         return;
     }
 
@@ -650,7 +651,7 @@ void deal_binding(char_data* attacker) {
     char_data*	victim = FindChar(attacker->binding);
 
     if (!victim) {
-        print_log("%s binding non-existant character.",GET_NAME(attacker));
+        print_log("%s binding non-existant character.",GET_NAME(attacker).c_str());
         attacker->binding=0;
         return;
     }
@@ -667,7 +668,7 @@ void deal_bound(char_data* attacker) {
     char_data*	victim = FindChar(attacker->binded_by);
 
     if (!victim) {
-        print_log("%s bound by non existant character",GET_NAME(attacker));
+        print_log("%s bound by non existant character",GET_NAME(attacker).c_str());
         attacker->binded_by=0;
         return;
     }
@@ -852,13 +853,13 @@ void make_corpse(char_data *ch) {
 
         corpse->weight = 1;
     } else {
-        snprintf(buf, sizeof(buf), "corpse %s",GET_REAL_NAME(ch));
+        snprintf(buf, sizeof(buf), "corpse %s",GET_REAL_NAME(ch).c_str());
         corpse->name = buf;
 
-        snprintf(buf, sizeof(buf), "The corpse of %s is lying here.\n\r", GET_NAME(ch));
+        snprintf(buf, sizeof(buf), "The corpse of %s is lying here.\n\r", GET_NAME(ch).c_str());
         corpse->description = buf;
 
-        snprintf(buf, sizeof(buf), "the corpse of %s", GET_NAME(ch));
+        snprintf(buf, sizeof(buf), "the corpse of %s", GET_NAME(ch).c_str());
         corpse->short_description = buf;
 
         corpse->weight = GET_WEIGHT(ch);
@@ -905,7 +906,7 @@ void make_corpse(char_data *ch) {
     corpse->carried_by = 0;
     corpse->equipped_by = 0;
 
-    snprintf(buf, sizeof(buf), "corpse %s", OBJ_NAME(corpse));
+    snprintf(buf, sizeof(buf), "corpse %s", OBJ_NAME(corpse).c_str());
     (new corpse_timer(corpse))->requeue();
 
     obj_to_world(corpse);
@@ -918,7 +919,7 @@ void make_head(char_data* ch) {
     obj_data* o;
 
     if((o = make_object(OBJ_HEAD,VIRTUAL)) != NULL) {
-        snprintf(buf,sizeof(buf),"the bloody head of %s",GET_NAME(ch));
+        snprintf(buf,sizeof(buf),"the bloody head of %s",GET_NAME(ch).c_str());
         o->short_description = buf;
         o->action_description = buf;
 
@@ -1259,122 +1260,119 @@ void dam_message(int dam, char_data *ch, char_data *victim,
     obj_data *wield;
     char *buf;
     int factor;
-booted=false;
     static class dam_weapon_type {
     public:
         int max_dam;		/* max damage for which to use this message */
-        sstring_t to_room;
-        sstring_t to_char;
-        sstring_t to_victim;
+        const char* to_room;
+        const char* to_char;
+        const char* to_victim;
     }
     dam_weapons[] = {
-
-                        {
-                            1,
-                            "$n bruises $N with $s #w.",
-                            "You bruise $N as you #w $M.",
-                            "$n bruises you as $e #W you." },
-
-                        {
-                            2,
-                            "$N flinches as $n #W $M.",
-                            "$N flinches as you #w $M.",
-                            "You flinch as $n #W you."},
-
-                        {
-                            4,
-                            "$n #W $N.",
-                            "You #w $N.",
-                            "$n #W you."},
-
-                        {
-                            8,
-                            "$n #W $N hard.",
-                            "You #w $N hard.",
-                            "$n #W you hard."},
-
-                        {
-                            16,
-                            "$n #W $N extremely well.",
-                            "You #w $N extremely well.",
-                            "$n #W you extremely well."},
-
-                        {
-                            32,
-                            "$n massacres $N with $s #w.",
-                            "You massacre $N with your #w.",
-                            "$n massacres you with $s #w."},
-
-                        {
-                            64,
-                            "$n pulverizes $N with an amazing #w.",
-                            "You pulverize $N with your amazing #w.",
-                            "$n pulverizes you with an amazing #w."},
-
-                        {
-                            72,
-                            "$n annihilates $N with an astounding #w.",
-                            "You annihilate $N with your astounding #w.",
-                            "$n annihilates you with an astounding #w."},
-
-                        {
-                            80,
-                            "$n obliterates $N.",
-                            "You obliterate $N.",
-                            "$n obliterates you!"},
-
-                        {
-                            88,
-                            "$N staggers under $n's powerful #w!",
-                            "You stagger $N with your powerful #w!",
-                            "You stagger from $n's powerful #w!"},
-
-                        {
-                            96,
-                            "$n brutally mauls $N!",
-                            "You brutally maul $N!",
-                            "$n brutally mauls you!"},
-
-                        {
-                            100,
-                            "$n destroys $N with $s #w!",
-                            "You destroy $N with your #w!",
-                            "$n #W you and you cry out from the pain!"},
-
-                        {
-                            101,
-                            "$n #W through $N's head in a horrific spray of blood!!",
-                            "You #w through $N's head in a horrific spray of blood!!",
-                            "The last thing you see is $n deliver a horrific #w to your head.."}
-
-                    };
+	{
+	    1,
+	    "$n bruises $N with $s #w.",
+	    "You bruise $N as you #w $M.",
+	    "$n bruises you as $e #W you."
+	},
+	{
+	    2,
+	    "$N flinches as $n #W $M.",
+	    "$N flinches as you #w $M.",
+	    "You flinch as $n #W you."
+	},
+	{
+	    4,
+	    "$n #W $N.",
+	    "You #w $N.",
+	    "$n #W you."
+	},
+	{
+	    8,
+	    "$n #W $N hard.",
+	    "You #w $N hard.",
+	    "$n #W you hard."
+	},
+	{
+	    16,
+	    "$n #W $N extremely well.",
+	    "You #w $N extremely well.",
+	    "$n #W you extremely well."
+	},
+	{
+	    32,
+	    "$n massacres $N with $s #w.",
+	    "You massacre $N with your #w.",
+	    "$n massacres you with $s #w."
+	},
+	{
+	    64,
+	    "$n pulverizes $N with an amazing #w.",
+	    "You pulverize $N with your amazing #w.",
+	    "$n pulverizes you with an amazing #w."
+	},
+	{
+	    72,
+	    "$n annihilates $N with an astounding #w.",
+	    "You annihilate $N with your astounding #w.",
+	    "$n annihilates you with an astounding #w."
+	},
+	{
+	    80,
+	    "$n obliterates $N.",
+	    "You obliterate $N.",
+	    "$n obliterates you!"
+	},
+	{
+	    88,
+	    "$N staggers under $n's powerful #w!",
+	    "You stagger $N with your powerful #w!",
+	    "You stagger from $n's powerful #w!"
+	},
+	{
+	    96,
+	    "$n brutally mauls $N!",
+	    "You brutally maul $N!",
+	    "$n brutally mauls you!"
+	},
+	{
+	    100,
+	    "$n destroys $N with $s #w!",
+	    "You destroy $N with your #w!",
+	    "$n #W you and you cry out from the pain!"
+	},
+	{
+	    101,
+	    "$n #W through $N's head in a horrific spray of blood!!",
+	    "You #w through $N's head in a horrific spray of blood!!",
+	    "The last thing you see is $n deliver a horrific #w to your head.."
+	}
+    };
     dam_weapon_type misses[] = {
-                                          {
-                                              0,
-                                              "$n misses $N.",
-                                              "You miss $N.",
-                                              "$n misses you."
-                                          },
-
-                                          {
-                                              0,
-                                              "$n swings in the direction of $N.",
-                                              "You swing at $N.",
-                                              "$n swings at you."	},
-
-                                          {
-                                              0,
-                                              "$n aims for $N but misses!",
-                                              "You aim for $N but miss!",
-                                              "$n aims for you but misses!"   },
-
-                                          {
-                                              0,
-                                              "$n tries to #w $N, but just misses.",
-                                              "You try to #w $N, but just miss $M.",
-                                              "You feel a slight breeze as $n barely misses you."    }
-
-                                      };
+	{
+	    0,
+	    "$n misses $N.",
+	    "You miss $N.",
+	    "$n misses you."
+	},
+	{
+	    0,
+	    "$n swings in the direction of $N.",
+	    "You swing at $N.",
+	    "$n swings at you."	
+	},
+	{
+	    0,
+	    "$n aims for $N but misses!",
+	    "You aim for $N but miss!",
+	    "$n aims for you but misses!"  
+	},
+	{
+	    0,
+	    "$n tries to #w $N, but just misses.",
+	    "You try to #w $N, but just miss $M.",
+	    "You feel a slight breeze as $n barely misses you."   
+	}
+    };
     dam_weapon_type *ptr;
 
     w_type -= FIRST_WEAPON_DAMAGE; /* Change to base of table with text */
@@ -1417,7 +1415,7 @@ int DamCheckDeny(char_data *ch, char_data *victim, int type) {
             type != SPELL_POISON &&
             type != TYPE_SUFFERING) {
         print_log("damage(%d) to %s from %s called in PEACEFUL room",
-                  type, GET_REAL_NAME(victim), GET_REAL_NAME(ch));
+                  type, GET_REAL_NAME(victim).c_str(), GET_REAL_NAME(ch).c_str());
         return(TRUE); /* true, they are denied from fighting */
     }
 
@@ -1511,7 +1509,7 @@ bool dance_check(char_data* attack, char_data* vict, int type) {
     if(!NewSkillSave(vict, attack, SKILL_DANCE, mod, 0)) {
         if(!NewSkillSave(vict, attack, SKILL_DANCE, mod, 0)
                 && vict->in_room==attack->in_room) {
-            ring_log(NULL, "dance: %s return %s\n", GET_NAME(vict), GET_NAME(attack));
+            ring_log(NULL, "dance: %s return %s\n", GET_NAME(vict).c_str(), GET_NAME(attack).c_str());
             act("You skillfully return $N's attack.",
                 FALSE, vict, NULL, attack, TO_CHAR);
             act("$n skillfully returns your attack.",
@@ -1521,7 +1519,7 @@ bool dance_check(char_data* attack, char_data* vict, int type) {
 
             hit(vict, attack, TYPE_UNDEFINED);
         } else {
-            ring_log(NULL, "dance: %s dance %s\n", GET_NAME(vict), GET_NAME(attack));
+            ring_log(NULL, "dance: %s dance %s\n", GET_NAME(vict).c_str(), GET_NAME(attack).c_str());
             act("You dance away from $N's attack.",
                 FALSE, vict, NULL, attack, TO_CHAR);
             act("$n dances away from your attack.",
@@ -1533,7 +1531,7 @@ bool dance_check(char_data* attack, char_data* vict, int type) {
         return true;
     } else if(number(1, 6) == 1) {
         if(number(10, 110) > GET_SKILL(vict, SKILL_DANCE)) {
-            ring_log(NULL, "dance: %s trip\n", GET_NAME(vict));
+            ring_log(NULL, "dance: %s trip\n", GET_NAME(vict).c_str());
 
             send_to_char("You trip as you try to dance away.\n\r", vict);
             act("$n trips as they try to dance.",
@@ -1715,7 +1713,7 @@ int DoDamage(char_data *ch, char_data *v, int dam, int type) {
 
     if(GET_POS(v) == POSITION_DEAD) {
         ring_log(0, "%s: killed by %s (attype = %d)\n",
-                 GET_NAME(v), GET_NAME(ch), type);
+                 GET_NAME(v).c_str(), GET_NAME(ch).c_str(), type);
     }
 
     FireShieldCheck(v, ch, type, dam);
@@ -1784,7 +1782,7 @@ void FireShieldCheck(char_data* ch, char_data* v,
     update_pos(v);
     if(GET_POS(v) == POSITION_DEAD) {
         ring_log(0, "%s: killed by fireshield on %s\n",
-                 GET_NAME(v), GET_NAME(ch));
+                 GET_NAME(v).c_str(), GET_NAME(ch).c_str());
     }
 }
 
@@ -2029,13 +2027,12 @@ void death_cries(char_data* ch, char_data* victim, int death_type) {
     const char* name;
     char namebuf[256];
     char* pkill;
-    const char* where = room ? room->name.data() : "nowhere";
+    const char* where = room ? room->name.c_str() : "nowhere";
     const char* vict;
     char victbuf[256];
     const char* message;
 
-booted=false;
-    static sstring_t death_messages[] =
+    static const char* death_messages[] =
         {
             ACT_RED "### $N was just killed by $n in cold blood." ACT_NORMAL,
             ACT_RED "### $N was just killed by $n mercilessly." ACT_NORMAL,
@@ -2044,20 +2041,19 @@ booted=false;
             ACT_RED "### $N was just massacred to death by $n." ACT_NORMAL,
             ACT_RED "### $N just became vitality impaired." ACT_NORMAL
         };
-booted=true;
-
-    REMOVE_BIT(victim->flags, PLR_PKILLER);
-    REMOVE_BIT(victim->flags, PLR_THIEF);
 
     if( !death_type ) {
-        player_kill(victim, ch);
+        bool wanted = player_kill(victim, ch);
 
         if( ch != victim && IS_PC(ch)) {
-            pkill = " -- <Player kill>";
+            if (wanted) 
+                pkill = " -- <Player kill> - Wanted";
+            else
+                pkill = " -- <Player kill>";
 
             if(IS_NPC(ch)) {
                 snprintf(namebuf, sizeof(namebuf), "%s (%s)",
-                         GET_NAME(ch), GET_NAME(real_character(ch)));
+                         GET_NAME(ch).c_str(), GET_REAL_NAME(ch).c_str());
                 name = namebuf;
             } else
                 name = GET_NAME(ch);
@@ -2086,10 +2082,13 @@ booted=true;
         }
     }
 
+    REMOVE_BIT(victim->flags, PLR_PKILLER);
+    REMOVE_BIT(victim->flags, PLR_THIEF);
+
     if(IS_NPC(victim)) {
         snprintf(victbuf, sizeof(victbuf), "%s (%s)",
-                 GET_NAME(victim),
-                 GET_NAME(real_character(victim)));
+                 GET_NAME(victim).c_str(),
+                 GET_REAL_NAME(victim).c_str());
         vict = victbuf;
     } else
         vict = GET_NAME(victim);
@@ -2128,7 +2127,7 @@ booted=true;
 int damage(char_data *ch, char_data *victim,
            int dam, int attacktype, obj_data* wpn) {
     ring_log(NULL, "damage: %s deals %d to %s\n",
-             GET_NAME(ch), dam, GET_NAME(victim));
+             GET_NAME(ch).c_str(), dam, GET_NAME(victim).c_str());
 
     if(DamCheckDeny(ch, victim, attacktype))
         return FALSE;
@@ -2272,7 +2271,7 @@ int HitCheckDeny(char_data *ch, char_data *victim, int type) {
 
     if(ch->in_room != victim->in_room) {
         print_log("NOT in same room when fighting : %s, %s, [%ld, %ld]",
-                  GET_NAME(ch), GET_NAME(victim),
+                  GET_NAME(ch).c_str(), GET_NAME(victim).c_str(),
                   ch->in_room, victim->in_room);
         stop_fighting(ch);
         return(TRUE);
@@ -2575,11 +2574,11 @@ void hit(char_data *ch, char_data *victim, int type) {
     obj_data *wielded;	/* this is rather important. */
 
     if(GET_POS(ch) <= POSITION_STUNNED) {
-        print_log("hit: attacker (%s) is stunned", GET_NAME(ch));
+        print_log("hit: attacker (%s) is stunned", GET_NAME(ch).c_str());
         return;
     }
 
-    ring_log(NULL, "hit: %s->%s (%d)\n", GET_NAME(ch), GET_NAME(victim), type);
+    ring_log(NULL, "hit: %s->%s (%d)\n", GET_NAME(ch).c_str(), GET_NAME(victim).c_str(), type);
 
     if(HasClass(ch, CLASS_WARRIOR) ||
             HasClass(ch, CLASS_PALADIN) ||
@@ -2599,7 +2598,7 @@ void hit(char_data *ch, char_data *victim, int type) {
         wielded = FindObject(ch->equipment[WEAR_OFFHAND]);
         if(!wielded) {
             print_log("%s: using dual wield without a weapon...",
-                      GET_REAL_NAME(ch));
+                      GET_REAL_NAME(ch).c_str());
             return;
         }
         if(!HasClass(ch, CLASS_RANGER))
@@ -2622,16 +2621,16 @@ void hit(char_data *ch, char_data *victim, int type) {
 
     switch (HitOrMiss(ch, victim, thaco)) {
     case 0:
-        ring_log(NULL, "hit: %s miss(2)\n", GET_NAME(ch));
+        ring_log(NULL, "hit: %s miss(2)\n", GET_NAME(ch).c_str());
         MissVictim(ch, victim, type, w_type, wielded);
         break;
 
     case 1:
-        ring_log(NULL, "hit: %s miss(1)\n", GET_NAME(ch));
+        ring_log(NULL, "hit: %s miss(1)\n", GET_NAME(ch).c_str());
         break;
 
     default:
-        ring_log(NULL, "hit: %s hits\n", GET_NAME(ch));
+        ring_log(NULL, "hit: %s hits\n", GET_NAME(ch).c_str());
         if((dam = GetWeaponDam(ch, victim, wielded, w_type)) > 0)
             HitVictim(ch, victim, dam, type, w_type, wielded);
         else
@@ -2646,7 +2645,7 @@ void range_hit(char_data *ch, char_data *targ,
     int calc_thaco, victim_ac, dam, cdir, cdr, rng;
     char buf[MAX_STRING_LENGTH];
 
-    ring_log(NULL, "range_hit: %s->%s\n", GET_NAME(ch), GET_NAME(targ));
+    ring_log(NULL, "range_hit: %s->%s\n", GET_NAME(ch).c_str(), GET_NAME(targ).c_str());
 
     calc_thaco = CalcThaco(ch, missile);
     calc_thaco -= GET_HITROLL(ch);
@@ -2683,7 +2682,7 @@ void range_hit(char_data *ch, char_data *targ,
     act(buf, TRUE,targ,missile,0,TO_CHAR);
     snprintf(buf,sizeof(buf),"$p %s hits $n!", (const char*) dir_from[dir]);
     act(buf, TRUE,targ,missile,0,TO_ROOM);
-    snprintf(buf, sizeof(buf), "%s is dead! R.I.P.\n\r", GET_NAME(targ));
+    snprintf(buf, sizeof(buf), "%s is dead! R.I.P.\n\r", GET_NAME(targ).c_str());
 
     if(!damage(ch, targ, dam, TYPE_RANGEWEAPON, missile)) {
         if(!IS_PC(targ)) {
@@ -2827,7 +2826,7 @@ void BreakLifeSaverObj(char_data *ch) {
 
         if(!real_roomp(location)) {
             print_log("Recalling %s to non-exist room %d",
-                      GET_NAME(ch), location);
+                      GET_NAME(ch).c_str(), location);
             location = ROOM_RECALL;
         }
 
@@ -2842,7 +2841,7 @@ void BreakLifeSaverObj(char_data *ch) {
         act("$n appears in the middle of the room.", TRUE, ch, 0, 0, TO_ROOM);
         do_look(ch, "",15);
     } else {
-        print_log("%s has AFF_LIFE_PROT but no life saver", GET_NAME(ch));
+        print_log("%s has AFF_LIFE_PROT but no life saver", GET_NAME(ch).c_str());
     }
 }
 
@@ -2856,12 +2855,12 @@ int BrittleCheck(char_data *ch, int dam) {
         if(IS_OBJ_STAT(obj, ITEM_BRITTLE)) {
             if((obj = unequip_char(ch,WEAR_ONHAND))!=NULL) {
                 print_ch(ch, "%s shatters and falls to pieces.\n\r",
-                         OBJ_SHORT(obj));
+                         OBJ_SHORT(obj).c_str());
                 MakeScrap(ch, obj, BLOW_DAMAGE);
                 if ((ch->equipment[LOADED])&&
                         0!=(obj=unequip_char(ch,LOADED))) {
                     print_ch(ch, "%s falls out and onto the ground.\n\r",
-                             OBJ_SHORT(obj));
+                             OBJ_SHORT(obj).c_str());
                     obj_to_room(obj,ch->in_room);
                 }
                 return(TRUE);
@@ -3019,8 +3018,8 @@ int DamageOneItem(char_data *ch, int dam_type, obj_data *obj) {
 
     num = DamagedByAttack(ch, obj, dam_type);
     if(num != 0) {
-        print_ch(ch, "%s is %s.\n\r",OBJS(obj, ch),
-                 (const char*) ItemDamType[dam_type-1]);
+        print_ch(ch, "%s is %s.\n\r",OBJS(obj, ch).c_str(),
+                 ItemDamType[dam_type-1]);
         if(num == -1)		/* destroy object*/
             return(TRUE);
         else if(DamageItem(ch, obj, num))
@@ -3068,7 +3067,7 @@ void MakeScrap(char_data *ch, obj_data *obj, int dam_type) {
     if(!(t = make_object(OBJ_SCRAPS, VIRTUAL)))
         return;
 
-    snprintf(buf, sizeof(buf), "%s scraps lie here.", OBJ_SHORT(obj));
+    snprintf(buf, sizeof(buf), "%s scraps lie here.", OBJ_SHORT(obj).c_str());
     t->description = buf;
 
     obj_to_room(t, ch->in_room);
@@ -3477,7 +3476,7 @@ int WeaponSpell(char_data *c, char_data *v,
 
             if(!(spell = spell_by_number(num))) {
                 print_log("Illegal weapon spell: %d on %s",
-                          num, OBJ_NAME(w));
+                          num, OBJ_NAME(w).c_str());
                 continue;
             }
 
@@ -3765,28 +3764,33 @@ void player_attack(char_data* ch, char_data* vict) {
     }
 }
 
-void player_kill(char_data* vict, char_data* killer) {
+bool player_kill(char_data* vict, char_data* killer) {
     room_data*	rp = real_roomp(vict->in_room);
 
     // who cares if the room isn't civilized
     if(!IS_SET(rp->room_flags, CIVILIZED))
-            return;
+            return false;
 
     // criminals don't got no rights
     if(vict->flags & (PLR_PKILLER | PLR_LOSER | PLR_THIEF))
-            return;
+            return false;
 
     // victim started it?
     if(IS_SET(vict->mob_act, ACT_PATTACK))
-            return;
+            return false;
 
     char_data* master;
 
-    if(IS_PC(killer))
+    if(IS_PC(killer)) {
         SET_BIT(killer->flags, PLR_PKILLER);
-    else if((master = FindChar(killer->master)) && IS_PC(master))
+        return true;
+    } else if((master = FindChar(killer->master)) && IS_PC(master)) {
         SET_BIT(master->flags, PLR_PKILLER);
-    else if((master = FindChar(killer->ordered_by)) && IS_PC(master))
+        return true;
+    } else if((master = FindChar(killer->ordered_by)) && IS_PC(master)) {
         SET_BIT(master->flags, PLR_PKILLER);
+        return true;
+    }
+    return false;
 }
 
