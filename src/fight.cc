@@ -1,7 +1,7 @@
 /*
 *  $Author: dwbx $
-*  $Date: 1998/06/23 20:26:22 $
-*  $Revision: 1.136 $
+*  $Date: 1998/06/23 20:53:26 $
+*  $Revision: 1.137 $
 */
 
 #include "config.h"
@@ -2086,32 +2086,6 @@ void death_cries(struct char_data* ch, struct char_data* victim)
     END_ITER(d_iter);
 }
 
-int MissileDamage(struct char_data *ch, struct char_data *victim,
-	          int dam, int attacktype, struct obj_data* wpn)
-{
-
-   if (DamCheckDeny(ch, victim, attacktype))
-     return(FALSE);
-
-   dam = SkipImmortals(victim, dam);
-
-   if (!DamDetailsOk(ch, victim, dam, attacktype))
-     return(FALSE);
-
-   dam = DamageTrivia(ch, victim, dam, attacktype, wpn);
-
-   if (DoDamage(ch, victim, dam, attacktype))
-     return(TRUE);
-
-   DamageMessages(ch, victim, dam, attacktype);
-
-   if (DamageEpilog(ch, victim)) return(TRUE);
-
-   SetVictFighting(ch, victim);
-
-   return(FALSE);  /* not dead */
-}
-
 int damage(struct char_data *ch, struct char_data *victim,
 	          int dam, int attacktype, struct obj_data* wpn)
 {
@@ -2380,10 +2354,10 @@ int HitOrMiss(struct char_data *ch, struct char_data *victim, int calc_thaco)
 }
 
 void MissVictim(struct char_data *ch, struct char_data *v, int type,
-	       int w_type, struct obj_data* w, damage_func dam_func)
+	       int w_type, struct obj_data* w)
 {
-  if (type <= 0) type = w_type;
-  (*dam_func)(ch, v, 0, w_type, NULL);
+    if (type <= 0) type = w_type;
+    damage(ch, v, 0, w_type, NULL);
 }
 
 
@@ -2412,41 +2386,46 @@ int GetWeaponDam(struct char_data *ch, struct char_data *v,
     dam  = str_app[GET_STR(ch)].todam;
     dam += GET_DAMROLL(ch);
     
-    if (!wielded) {
+    if (!wielded) 
 	dam += dice( (ch->damnodice) - typemod, 
                      (ch->damsizedice) - typemod);
-    } else { 
-      if (wielded->value[2] > 0) {
-	  int wdam = dice(wielded->value[1], wielded->value[2]);
-	  for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
-	  {
-	      switch(wielded->affected[i].location)
-	      {
-	      case APPLY_RACE_SLAYER:
-		  if(wielded->affected[i].modifier == GET_RACE(v))
-		      wdam *= 2;
-		  break;
+    else
+    { 
+	if (wielded->value[2] > 0) 
+	{
+	    int wdam = dice(wielded->value[1], wielded->value[2]);
+	    for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
+	    {
+		switch(wielded->affected[i].location)
+		{
+		case APPLY_RACE_SLAYER:
+		    if(wielded->affected[i].modifier == GET_RACE(v))
+			wdam *= 2;
+		    break;
 		  
-	      case APPLY_ALIGN_SLAYER:
-		  switch(wielded->affected[i].modifier)
-		  {
-		  case 2:	if(IS_GOOD(v))	       	wdam *= 2;	break;
-		  case 1:	if(IS_NEUTRAL(v))	wdam *= 2;	break;
-		  case 0:	if(IS_EVIL(v))		wdam *= 2;	break;
-		  }
-		  break;
-	      }
-	  }	
+		case APPLY_ALIGN_SLAYER:
+		    switch(wielded->affected[i].modifier)
+		    {
+		    case 2:	if(IS_GOOD(v))	       	wdam *= 2;	break;
+		    case 1:	if(IS_NEUTRAL(v))	wdam *= 2;	break;
+		    case 0:	if(IS_EVIL(v))		wdam *= 2;	break;
+		    }
+		    break;
+		}
+	    }	
 	  
-	  dam += wdam;
-      } else {
-        act("$p snaps into pieces!", TRUE, ch, wielded, 0, TO_CHAR);
-	act("$p snaps into pieces!", TRUE, ch, wielded, 0, TO_ROOM);
-	if ((obj = unequip_char(ch, wielded->eq_pos))!=NULL) {
-	  MakeScrap(ch, obj, BLOW_DAMAGE);
-	  dam += 1;
+	    dam += wdam;
 	}
-      }
+	else 
+	{
+	    act("$p snaps into pieces!", TRUE, ch, wielded, 0, TO_CHAR);
+	    act("$p snaps into pieces!", TRUE, ch, wielded, 0, TO_ROOM);
+	    if ((obj = unequip_char(ch, wielded->eq_pos))!=NULL) 
+	    {
+		MakeScrap(ch, obj, BLOW_DAMAGE);
+		dam += 1;
+	    }
+	}
     }
 
    if(IS_AFFECTED(ch, AFF_BERSERK) && ch->skills)
@@ -2471,7 +2450,7 @@ int GetWeaponDam(struct char_data *ch, struct char_data *v,
 }
 
 void HitVictim(struct char_data *ch, struct char_data *v, int dam, 
-	       int type, int w_type, struct obj_data* w, damage_func dam_func)
+	       int type, int w_type, struct obj_data* w)
 {
     int dead;
 
@@ -2480,17 +2459,16 @@ void HitVictim(struct char_data *ch, struct char_data *v, int dam,
         dam -= GET_DAMROLL(ch);
         dam *= backstab_mult(GET_LEVEL(ch, THIEF_LEVEL_IND));
         dam += GET_DAMROLL(ch);
-	dead = (*dam_func)(ch, v, dam, type, w);
+	dead = damage(ch, v, dam, type, w);
     }
     else
     {
-	dead = (*dam_func)(ch, v, dam, w_type, w);
+	dead = damage(ch, v, dam, w_type, w);
     }
 }
 
 
-void root_hit(struct char_data *ch, struct char_data *victim, int type, 
-	      damage_func dam_func)
+void hit(struct char_data *ch, struct char_data *victim, int type)
 {
     int w_type, thaco = 0, dam;
     struct obj_data *wielded;	/* this is rather important. */
@@ -2512,7 +2490,7 @@ void root_hit(struct char_data *ch, struct char_data *victim, int type,
     if(type == SKILL_DUAL_WIELD)
     {
 	wielded = ch->equipment[WEAR_OFFHAND];
-	if(!wielded || (wielded->type_flag != ITEM_WEAPON))
+	if(!wielded)
 	{
 	    print_log("%s: using dual wield without a weapon...",
 		    GET_REAL_NAME(ch));
@@ -2524,6 +2502,12 @@ void root_hit(struct char_data *ch, struct char_data *victim, int type,
 
     if(!wielded)
 	w_type = ch->attack_type;
+    else if(wielded->type_flag != ITEM_WEAPON)	// not a weapon,
+						// they're just smashing away
+    {
+	w_type = TYPE_SMASH;
+	wielded = NULL;
+    }
     else
     {
 	w_type = Getw_type(wielded);
@@ -2535,31 +2519,20 @@ void root_hit(struct char_data *ch, struct char_data *victim, int type,
     switch (HitOrMiss(ch, victim, thaco))
     {
     case 0:
-	MissVictim(ch, victim, type, w_type, wielded, dam_func);
+	MissVictim(ch, victim, type, w_type, wielded);
 	break;
 
     case 1:
 	break;
 
     default:
-	if ((dam = GetWeaponDam(ch, victim, wielded, w_type)) > 0) {
-	    HitVictim(ch, victim, dam, type, w_type, wielded, dam_func);
-	}
+	if ((dam = GetWeaponDam(ch, victim, wielded, w_type)) > 0)
+	    HitVictim(ch, victim, dam, type, w_type, wielded);
 	else 
-	    MissVictim(ch, victim, type, w_type, wielded, dam_func);
+	    MissVictim(ch, victim, type, w_type, wielded);
 
 	break;
     }
-}
-
-void MissileHit(struct char_data *ch, struct char_data *victim, int type)
-{
-  root_hit(ch, victim, type, MissileDamage); 
-}
-
-void hit(struct char_data *ch, struct char_data *victim, int type)
-{
-  root_hit(ch, victim, type, damage); 
 }
 
 void range_hit(struct char_data *ch, struct char_data *targ,
@@ -3298,68 +3271,6 @@ int WeaponSpell(struct char_data *c, struct char_data *v,
     }
 
     return FALSE;
-}
-
-void shoot( struct char_data *ch, struct char_data *victim)
-{
-  struct obj_data *bow, *arrow;
-  int tohit=0, todam=0;
-  
-  /*
-  **  check for bow and arrow.
-  */
-
-  bow = ch->equipment[WEAR_OFFHAND];
-  arrow = ch->equipment[WEAR_ONHAND];
-
-  if (!bow) {
-    send_to_char("You need a missile weapon (like a bow)\n\r", ch);
-    return;
-  } else if (!arrow) {
-    send_to_char("You need a projectile to shoot!\n\r", ch);
-  } else if (!bow && !arrow) {
-    send_to_char("You need a bow-like item, and a projectile to shoot!\n\r",ch);
-  } else {
-    /*
-    **  for bows:  value[0] = arror type
-    **             value[1] = strength required
-    **             value[2] = + to hit
-    **             value[3] = + to damage
-    */
-
-    if (bow->value[0] != ObjVnum(arrow)) {
-      send_to_char("That projectile does not fit in that projector.\n\r", ch);
-      return;
-    }
-    /*
-    **  check for str problem:  same as wield, but with bow.
-    */
-    if (bow->value[1] > str_app[GET_STR(ch)].wield_w) {
-      send_to_char("That bow is too heavy for you to use!\n\r", ch);
-      return;
-    }
-
-    /*
-    **  check for bonuses on the bow.
-    */
-    tohit = bow->value[2];
-    todam = bow->value[3];
-
-    /*
-    **   temporarily add those bonuses.
-    */
-    GET_HITROLL(ch)+=tohit;
-    GET_DAMROLL(ch)+=todam;
-
-    /*
-    **   fire the weapon.
-    */
-    MissileHit(ch, victim, TYPE_UNDEFINED);
-
-    GET_HITROLL(ch)-=tohit;
-    GET_DAMROLL(ch)-=todam;
-
-  }
 }
 
 /* returns FALSE if the looker has seen the sneaker   */
