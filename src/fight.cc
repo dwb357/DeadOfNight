@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:05 $
+*  $Revision: 1.274 $
 */
 
 #include "system.h"
@@ -3482,8 +3482,10 @@ int WeaponSpell(char_data *c, char_data *v,
 
             if(number(0, 100) < PercentWeaponSpell) {
                 GAMEDATA	id = v->Ident();
-
-                spell->cast(6, c, "", SPELL_TYPE_WAND, v);
+                
+                int level=6;
+                if (w->level>6) level=w->level;
+                spell->cast(level, c, "", SPELL_TYPE_WAND, v);
 
                 if(!FindChar(id))		// if they aren't around
                     return TRUE;		// they must be dead
