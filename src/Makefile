@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1995/10/26 06:21:06 $
-#  $Revision: 1.13 $
+#  $Date: 1995/10/30 05:11:35 $
+#  $Revision: 1.14 $
 #
 
 C = cc
@@ -114,7 +114,15 @@ DMS_C =  \
 	sblock.$C \
 	shop.$C \
 	signals.$C \
-	skills.$C \
+	skill_cleric.$C \
+	skill_druid.$C \
+	skill_paladin.$C \
+	skill_psi.$C \
+	skill_ranger.$C \
+	skill_shifter.$C \
+	skill_thief.$C \
+	skill_util.$C \
+	skill_warrior.$C \
 	smart_mobs.$C \
 	spec_ass.$C \
 	spec_ast.$C \
@@ -339,7 +347,7 @@ multiclass.o: multiclass.cc config.h system.h structs.h list.h sstring.h \
   array.h utils.h
 ringlog.o: ringlog.cc config.h system.h ringlog.h
 sstring.o: sstring.cc config.h system.h structs.h list.h sstring.h events.h \
-  util_str.h util_mem.h utility.h comm.h
+  util_str.h util_mem.h
 util_num.o: util_num.cc config.h system.h structs.h list.h sstring.h events.h \
   utility.h
 util_str.o: util_str.cc config.h system.h structs.h list.h sstring.h events.h \
@@ -475,11 +483,39 @@ shop.o: shop.cc config.h system.h structs.h list.h sstring.h events.h comm.h \
   find.h util_str.h race.h util_mem.h utils.h limits.h
 signals.o: signals.cc config.h system.h structs.h list.h sstring.h events.h \
   comm.h utility.h signals.h
-skills.o: skills.cc config.h system.h structs.h list.h sstring.h events.h race.h \
-  spells.h comm.h handler.h hash.h db.h array.h interp.h fight.h utility.h \
-  constants.h multiclass.h skills.h parse.h spell_util.h act.h magicutils.h \
-  spelltab.h newsaves.h spell_proc.h trap.h util_str.h find.h track.h vnum.h \
-  opinion.h utils.h limits.h occur.h
+skill_cleric.o: skill_cleric.cc config.h system.h structs.h list.h sstring.h \
+  events.h utils.h limits.h comm.h skills.h spells.h handler.h utility.h \
+  util_num.h constants.h multiclass.h magicutils.h
+skill_druid.o: skill_druid.cc config.h system.h structs.h list.h sstring.h \
+  events.h skills.h spells.h utils.h limits.h race.h util_str.h comm.h db.h array.h \
+  find.h handler.h util_num.h utility.h fight.h vnum.h
+skill_paladin.o: skill_paladin.cc config.h system.h structs.h list.h sstring.h \
+  events.h race.h skills.h spells.h utils.h limits.h db.h array.h comm.h util_num.h \
+  utility.h spell_proc.h fight.h handler.h
+skill_psi.o: skill_psi.cc config.h system.h structs.h list.h sstring.h events.h \
+  race.h skills.h spells.h utils.h limits.h spell_util.h comm.h utility.h \
+  newsaves.h opinion.h fight.h magicutils.h util_str.h find.h db.h array.h \
+  spelltab.h handler.h vnum.h act.h constants.h
+skill_ranger.o: skill_ranger.cc config.h system.h structs.h list.h sstring.h \
+  events.h race.h spells.h skills.h comm.h utils.h limits.h util_str.h find.h db.h \
+  array.h track.h util_num.h constants.h newsaves.h fight.h utility.h handler.h \
+  magicutils.h multiclass.h act.h opinion.h spell_util.h
+skill_shifter.o: skill_shifter.cc config.h system.h structs.h list.h sstring.h \
+  events.h spells.h util_str.h handler.h comm.h utils.h limits.h skills.h \
+  utility.h util_num.h act.h db.h array.h magicutils.h fight.h find.h newsaves.h \
+  spell_util.h
+skill_thief.o: skill_thief.cc config.h system.h structs.h list.h sstring.h \
+  events.h race.h spells.h skills.h utils.h limits.h comm.h fight.h constants.h \
+  utility.h newsaves.h db.h array.h handler.h util_str.h act.h opinion.h find.h \
+  interp.h multiclass.h occur.h
+skill_util.o: skill_util.cc config.h system.h structs.h list.h sstring.h \
+  events.h spells.h spell_proc.h utils.h limits.h util_num.h skills.h spelltab.h \
+  utility.h constants.h comm.h fight.h util_str.h
+skill_warrior.o: skill_warrior.cc config.h system.h structs.h list.h sstring.h \
+  events.h race.h spells.h comm.h handler.h hash.h db.h array.h interp.h fight.h \
+  utility.h constants.h multiclass.h skills.h parse.h spell_util.h act.h \
+  magicutils.h spelltab.h newsaves.h spell_proc.h trap.h util_str.h find.h \
+  track.h vnum.h opinion.h utils.h limits.h occur.h
 smart_mobs.o: smart_mobs.cc config.h system.h structs.h list.h sstring.h \
   events.h spells.h engine.h spelltab.h smart_mobs.h spec.h multiclass.h utils.h \
   limits.h
