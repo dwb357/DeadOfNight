@@ -1161,7 +1161,7 @@ A set of black stone armplates, here to be taken.
 use~
 9 33554504 257 2097556
 40 40 0 0
-13 25000 50000
+13 25000 150000
 A
 5 2
 A
@@ -1176,7 +1176,7 @@ You can feel the evil coming out of this red and black cape.
 use~
 11 33554434 1025 2097556
 0 0 0 0
-5 12000 50000
+5 12000 90000
 A
 40 3
 A
@@ -1228,9 +1228,9 @@ a jacket~
 A jacket with many many pockets.
 ~
 use~
-15 0 1033 2097156
+15 33554432 1033 2097156
 250 0 0 0
-0 20000 50000
+0 20000 90000
 A
 40 5
 L
