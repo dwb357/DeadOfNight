@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:16 $
-*  $Revision: 1.17 $
+*  $Date: 1997/05/30 05:10:44 $
+*  $Revision: 1.18 $
 **************************************************************************/
 
 
@@ -125,7 +125,7 @@ void do_attach(char_data *ch, char *argument, int cmd)
     {
 	if ((mob = get_char_vis_world(ch, name, NULL)) == NULL)
 	    send_to_char("There is no such creature in the game.\n\r", ch);
-	else if (!IS_SET(script->type, SCRIPT_MOB))
+	else if (!IS_SET(script->stype, SCRIPT_MOB))
 	    send_to_char("That is not a mob script!.\n\r", ch);
 	//else if (IS_PC(mob))
 	//    send_to_char("Don't do that to a PC!\n\r", ch);
@@ -143,7 +143,7 @@ void do_attach(char_data *ch, char *argument, int cmd)
     {
 	if ((obj = get_obj_vis_world(ch, name, NULL)) == NULL)
 	    send_to_char("There is no such object in the game.\n\r", ch);
-	else if (!IS_SET(script->type, SCRIPT_OBJ))
+	else if (!IS_SET(script->stype, SCRIPT_OBJ))
 	    send_to_char("That is not an object script!.\n\r", ch);
 	else
 	{
@@ -159,7 +159,7 @@ void do_attach(char_data *ch, char *argument, int cmd)
     {
 	if ((room = real_roomp(ch->in_room)) == NULL)
 	    send_to_char("Where the hell are you anyway?\n\r", ch);
-	else if (!IS_SET(script->type, SCRIPT_WLD))
+	else if (!IS_SET(script->stype, SCRIPT_WLD))
 	    send_to_char("That is not a room script!.\n\r", ch);
 	else
 	{
@@ -175,8 +175,7 @@ void do_attach(char_data *ch, char *argument, int cmd)
 	send_to_char("You must specify mobile, object, or room.\n\r", ch);
 
     /* if it got this far, it failed */
-    free_script(script);
-    return;
+    delete script;
 }
 
 

@@ -30,7 +30,8 @@ public:
     // guild list management
     static void		AddGuild(CGuild* iGuild);
     static CGuild*	FindGuild(char_data* ch);
-    static void		InitGuilds(void);
+    static void		Init(void);
+    static void		Kill(void);
     static CGuild*	FirstGuild(void)	{ return gGuildList; }
 
     // accessors

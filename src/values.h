@@ -596,6 +596,7 @@
 #define DATATYPE_OBJ	0
 #define DATATYPE_CHAR	1
 #define DATATYPE_ROOM	2
+#define DATATYPE_SCRIPT 3
 
 #define TRUE  1
 #define FALSE 0

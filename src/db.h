@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:37 $
-*  $Revision: 1.27 $
+*  $Date: 1997/06/02 19:20:45 $
+*  $Revision: 1.28 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -63,12 +63,17 @@ void boot_db(void);
 void boot_objects(const char* file);
 void boot_mobiles(const char* file);
 void boot_players(const char* dir);
-void boot_scripts(const char* file);
 void boot_world(const char* file);
-void boot_zones(const char* file);
-void boot_songs(const char* file);
 
+void boot_scripts(const char* file);
+void kill_scripts(void);
+
+void boot_zones(const char* file);
 void kill_zones(void);
+
+void boot_songs(const char* file);
+void unload_songs(void);
+
 int create_entry(char *name);
 void zone_update(void);
 void renum_zone_table(void);
@@ -171,7 +176,7 @@ struct index_data
 	int number;		/* number of existing units of this mob/obj */
 	int limit;		/* maximum to load */
 	sstring_t *name;
-	void* proto;
+	game_data* proto;
 };
 
 struct help_index_element

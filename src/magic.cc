@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/13 23:38:01 $
-*  $Revision: 1.58 $
+*  $Date: 1997/05/30 05:10:41 $
+*  $Revision: 1.60 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2447,7 +2447,7 @@ void spell_animate_dead(byte level, struct char_data *ch, int type,
 
     mob->max_hit = dice((level+1),8);
     mob->hit = (int)(mob->max_hit/2);
-    mob->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
+    mob->max_level = mob->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
     mob->exp = 0;
 
     GET_RACE(mob) = RACE_UNDEAD;

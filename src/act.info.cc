@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/19 04:57:36 $
-*  $Revision: 1.82 $
+*  $Date: 1997/05/30 05:10:35 $
+*  $Revision: 1.83 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2001,12 +2001,10 @@ void do_who(struct char_data *ch, char *argument, int cmd)
 	    char *ptr = buf;
 	    CGuild* guild = CGuild::FindGuild(player);
 	    
-	    if(guild)
-	    {
-		sprintf(buf, "[%s] ", ss_data(guild->Name()));
-		ptr = buf + strlen(buf);
-	    }
-	    
+	    sprintf(buf, "%-10.10s ", 
+		    guild ? ss_data(guild->Name()) : "");
+	    ptr = buf + strlen(buf);
+
 	    sprintf(ptr, "%s %s", GET_NAME(player),
 		    ss_data(player->title));
 	    
@@ -2033,6 +2031,9 @@ void do_who(struct char_data *ch, char *argument, int cmd)
                 strcat(buf, " (WRITING)");
 	    if(IS_SET(player->mob_act, ACT_IT))
 		strcat(buf, " (IT)");
+
+	    if(strlen(buf) > 76)
+		buf[76] = 0;
 
             strcat(buf, "\n\r");     
 	    strcat(bigbuf, buf);

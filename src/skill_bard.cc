@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:17 $
-*  $Revision: 1.8 $
+*  $Date: 1997/05/30 05:10:44 $
+*  $Revision: 1.9 $
 */
 #include "config.h"
 
@@ -219,15 +219,16 @@ void unload_songs(void)
 {
     bardic_song_t*	song = songs;
     
-    for(int i = song_count ; i-- >= 0 ; song++)
+    for(int i = song_count ; i > 0 ; i--, song++)
     {
-	FREE(songs->title);
-	FREE(songs->lines[0]);
-	FREE(songs->lines);
+	FREE(song->title);
+	FREE(song->lines[0]);
+	FREE(song->lines);
     }
     
+    FREE(songs);
+
     song_count = 0;
-    songs = 0;
 }
 
 bardic_song_t* find_song(const char* title)

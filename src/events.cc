@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:39 $
-*  $Revision: 1.15 $
+*  $Date: 1997/05/30 06:58:54 $
+*  $Revision: 1.16 $
  */
 
 #include "config.h"
@@ -64,10 +64,21 @@ event_t::event_t(const char* t, ...)
     va_end(args);
 }
 
+event_t::event_t(const event_t& src)
+{
+    m_when = src.m_when;
+    m_pulse = src.m_pulse;
+    m_queue = 0;
+    if(src.m_tag)
+	m_tag = str_dup(src.m_tag);
+    else
+	m_tag = 0;
+}
+
 event_t::~event_t(void)
 {
     cancel();
-    tag(0);
+    FREE(m_tag);
 }
 
 void event_t::process_all(long when, bool pulse)
