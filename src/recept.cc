@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/08/10 16:27:21 $
-*  $Revision: 1.77 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -193,7 +193,7 @@ char_data* LoadChar(char_data* ch, const char* name, int parts) {
         ch = new char_data;
     }
 
-    if(!ch->skills)
+    if(ch->skills.empty())
         SpaceForSkills(ch);
 
     if(read_player(ch, fp, parts)) {
@@ -526,7 +526,7 @@ protected:
     int		mLimited;
     int		mLimit;
     int		mHome;
-    char*	mGuildName;
+    sstring_t	mGuildName;
     int		mGuild;
     bool	mBuilder;
 
@@ -762,7 +762,7 @@ base_special_procedure::option_list	receptionist_object::mOptions[] =
     BSP_INT("-limited", receptionist_object::mLimited, DEFAULT_RENT_LIMITED),
     BSP_INT("-limit", receptionist_object::mLimit, MAX_OBJ_SAVE),
     BSP_INT("-home", receptionist_object::mHome, 0),
-    BSP_STR("-guild", receptionist_object::mGuildName, 0),
+    BSP_SSTR("-guild", receptionist_object::mGuildName, 0),
     BSP_BOOL("-builder", receptionist_object::mBuilder, false),
     { NULL }
 };
@@ -775,10 +775,10 @@ receptionist_object::receptionist_object(char_data* rp, const char*& options)
     }
 
     if(mGuildName) {
-        CGuild* guild = CGuild::FindGuild(mGuildName);
+        CGuild* guild = CGuild::FindGuild((const char*) mGuildName);
 
         if(!guild)
-            print_log("receptionist: unknown guild: %s", mGuildName);
+            print_log("receptionist: unknown guild: %s", (const char*) mGuildName);
         else
             mGuild = guild->Number();
     } else

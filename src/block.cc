@@ -1,9 +1,9 @@
 /*
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:10 $
-*  $Revision: 1.42 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -64,7 +64,7 @@ public:
     };
 
     virtual bool Command(char_data *targ, char_data* ch,
-                            OccurType type, int cmd, const void *arg,
+                            int cmd, const void *arg,
                             SpecialProc *sp) {
         /* this is an intercepted command,
            let's first see if it's a direction */
@@ -91,7 +91,7 @@ public:
     }
 
     virtual bool Enter(char_data* targ, char_data* ch,
-                          OccurType type, int cmd, const void* arg,
+                          int cmd, const void* arg,
                           SpecialProc* sp) {
         if(ch == NULL && !m_inroom)
             m_inroom = targ->in_room;
@@ -111,9 +111,9 @@ public:
 protected:
     int		m_inroom;
     int		m_direction;
-    const char*	m_vict;
-    const char*	m_room;
-    const char*	m_char;
+    sstring_t	m_vict;
+    sstring_t	m_room;
+    sstring_t	m_char;
 };
 
 class guild_blocker : public block_proc {

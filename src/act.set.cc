@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:10 $
-*  $Revision: 1.52 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -41,22 +41,37 @@ enum VariableType
     vtWord,
     vtDWord,
     vtFlag,
-    vtByte
+    vtByte,
+    vtAbil
 }			type;
 
-struct Variable;
+class Variable;
 
 typedef int	(*VariableProc)(char_data* ch,
                             char_data* vict,
                             Variable* var,
                             const char* arg);
 
+typedef  union
+{
+    dword       char_data::*mDWord;
+    word        char_data::*mWord;
+    byte        char_data::*mByte;
+    bool        char_data::*mBool;
+    char*       char_data::*mStr;
+    sstring_t   char_data::*mSStr;
+    char_ability_data   char_data::*mAbil;
+    FLAGS	char_data::*mFlags;
+}charVar;
 
-struct Variable {
-    char*		name;
-    char*		desc;
+
+
+class  Variable {
+public:
+    sstring_t		name;
+    sstring_t		desc;
     VariableType	type;
-    int			offset;
+    charVar		offset;
     int			level;
     byte		trust;
     VariableProc	proc;
@@ -94,127 +109,129 @@ static int var_glevel(char_data* ch,
 #define	ADDR_OF(ptr, off, type)	((type) ((long) (ptr) + off))
 #define CHAROFF(field)		OFFSET_OF(field, char_data)
 
+#define CAST(blah) {(dword char_data::*) & blah}
+
 Variable Variables[] =
     {
         {	"name",		"displayed whenever you take an action",
-          vtSString,	CHAROFF(short_descr),	21,	0,	var_name
+          vtSString,	CAST(char_data::short_descr),	21,	0,	var_name
         },
         {	"title",	"displayed along with your name when possible",
-          vtSString,	CHAROFF(title),		21,	0
+          vtSString,	CAST(char_data::title),		21,	0
         },
         {	"delay",	"# of ticks to wait before displaying prompt",
-          vtWord,		CHAROFF(prompt_delay),	1,	0,	NULL,	0,
+          vtWord,		CAST(char_data::prompt_delay),	1,	0,	NULL,	0,
           -1, 12
         },
         {	"home",		"initial room on log in",
-          vtDWord,	CHAROFF(hometown),	0,	1,	var_home
+          vtDWord,	CAST(char_data::hometown),	0,	1,	var_home
         },
         {	"brief",	"display brief room descriptions",
-          vtFlag,		CHAROFF(flags),		0,	0,	NULL,
+          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
           PLR_BRIEF
         },
         {	"continuous",	"don't page output",
-          vtFlag,		CHAROFF(flags),		1,	0,	NULL,
+          vtFlag,		CAST(char_data::flags),		1,	0,	NULL,
           PLR_CONTINUOUS
         },
         {	"compact",	"display an extra blank line before prompts",
-          vtFlag,		CHAROFF(flags),		0,	0,	NULL,
+          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
           PLR_COMPACT
         },
         {	"nohassle",	"don't trigger aggressive mobs",
-          vtFlag,		CHAROFF(flags),		0,	1,	NULL,
+          vtFlag,		CAST(char_data::flags),		0,	1,	NULL,
           PLR_NOHASSLE
         },
         {	"builder",	"player is allowed to use builder port",
-          vtFlag,		CHAROFF(flags),		0,	7,	NULL,
+          vtFlag,		CAST(char_data::flags),		0,	7,	NULL,
           PLR_BUILDER
         },
         {	"stealth",	"don't show others when entering/leaving a room",
-          vtFlag,		CHAROFF(flags),		0,	1,	NULL,
+          vtFlag,		CAST(char_data::flags),		0,	1,	NULL,
           PLR_STEALTH
         },
         {	"echo",		"echo commands",
-          vtFlag,		CHAROFF(flags),		0,	0,	NULL,
+          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
           PLR_ECHO
         },
         {	"wimpy",	"whether or not to run away when badly injured",
-          vtFlag,		CHAROFF(flags),		0,	0,	NULL,
+          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
           PLR_WIMPY
         },
         {	"flee",		"Hit point threshold for wimpy",
-          vtWord,		CHAROFF(flee),		1,	0,	var_flee,
+          vtWord,		CAST(char_data::flee),		1,	0,	var_flee,
         },
         {	"display",	"display hp, man, move in prompt",
-          vtFlag,		CHAROFF(flags),		0,	0,	NULL,
+          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
           PLR_DISPLAY
         },
         {	"aggressive",	"makes player aggr to aggr mobs",
-          vtFlag,		CHAROFF(flags),		0,	0,	NULL,
+          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
           PLR_AGGR
         },
         {	"color",	"use ansi color",
-          vtFlag,		CHAROFF(flags),		0,	0,	NULL,
+          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
           PLR_COLOR
         },
         {	"notell",	"block all incoming tells",
-          vtFlag,		CHAROFF(flags),		0,	0,	NULL,
+          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
           PLR_NOTELL
         },
         {	"noshout",	"block all outbound channel usage",
-          vtFlag,		CHAROFF(flags),		0,	1,	NULL,
+          vtFlag,		CAST(char_data::flags),		0,	1,	NULL,
           PLR_NOSHOUT
         },
         {	"autoexit",	"display visible exits when displaying room",
-          vtFlag,		CHAROFF(flags),		0,	0,	NULL,
+          vtFlag,		CAST(char_data::flags),		0,	0,	NULL,
           PLR_AUTOEXIT
         },
         {	"invis",	"wiz invisibility level",
-          vtByte,		CHAROFF(invis_level),	0,	1,	var_invis
+          vtByte,		CAST(char_data::invis_level),	0,	1,	var_invis
         },
 
         {	"logall",	"log all commands",
-          vtFlag,		CHAROFF(flags),		0,	TRUST_LORD,
+          vtFlag,		CAST(char_data::flags),		0,	TRUST_LORD,
           NULL,	PLR_LOGALL
         },
         {	"strength",	"",
-          vtByte,		CHAROFF(abilities.str),	0,	TRUST_LORD
+          vtAbil,		CAST(char_data::abilities),	0,	TRUST_LORD, NULL, APPLY_STR
         },
         {	"intelligence",	"",
-          vtByte,		CHAROFF(abilities.intel),0,	TRUST_LORD
+          vtAbil,		CAST(char_data::abilities), 	0,	TRUST_LORD, NULL, APPLY_INT
         },
         {	"wisdom",	"",
-          vtByte,		CHAROFF(abilities.wis),	0,	TRUST_LORD
+          vtAbil,		CAST(char_data::abilities),	0,	TRUST_LORD, NULL, APPLY_WIS
         },
         {	"dexterity",	"",
-          vtByte,		CHAROFF(abilities.dex),	0,	TRUST_LORD
+          vtAbil,		CAST(char_data::abilities),	0,	TRUST_LORD, NULL, APPLY_DEX
         },
         {	"constitution",	"",
-          vtByte,		CHAROFF(abilities.con),	0,	TRUST_LORD
+          vtAbil,		CAST(char_data::abilities),	0,	TRUST_LORD, NULL, APPLY_CON
         },
         {	"trust",	"",
-          vtByte,		CHAROFF(trust),	0,	TRUST_IMP,	var_trust,
+          vtByte,		CAST(char_data::trust),	0,	TRUST_IMP,	var_trust,
           0,	0,	MAX_TRUST
         },
         {	"guild",	"",
-          vtWord,		CHAROFF(guild),	0,	1,	var_guild
+          vtWord,		CAST(char_data::guild),	0,	1,	var_guild
         },
         {	"glevel",	"",
-          vtWord,		CHAROFF(guild_level),0,	1,	var_glevel
+          vtWord,		CAST(char_data::guild_level),0,	1,	var_glevel
         },
         // *FIXME* min imm level to toggle legend status - Smith.
         {	"legend",	"make target a legend",
-          vtFlag,		CHAROFF(flags),		0,	1,
+          vtFlag,		CAST(char_data::flags),		0,	1,
           var_legend,	PLR_LEGEND
         },
         {   "notitle",	"allow/deny target from setting name/title",
-            vtFlag,		CHAROFF(flags),	0,1,
+            vtFlag,		CAST(char_data::flags),	0,1,
             NULL,	PLR_NOTITLE
         },
         {   "uid",       "see uid's in 'where'",
-            vtFlag,         CHAROFF(flags),         0,      TRUST_LORD,
+            vtFlag,         CAST(char_data::flags),         0,      TRUST_LORD,
             NULL,   PLR_UID_WHERE
         },
-        {	NULL   }
+        {	(const char*) NULL   }
     };
 
 static Variable* find_variable(const char* name) {
@@ -236,9 +253,9 @@ static void set_variable(char_data* ch,
 
     switch(var->type) {
     case vtString: {
-            char**	ptr = ADDR_OF(vict, var->offset, char**);
+            char**	ptr = &(vict->*var->offset.mStr);
             if(*ptr)
-                FREE(*ptr);
+                delete[] *ptr;
             *ptr = str_dup(arg);
         }
         break;
@@ -248,7 +265,7 @@ static void set_variable(char_data* ch,
                     GET_TRUST(vict) == 0 )
                 print_ch(vict, "You don't seem able to do that anymore.\n\r" );
             else {
-                sstring_t* ptr = ADDR_OF(vict, var->offset, sstring_t*);
+                sstring_t* ptr = &(vict->*var->offset.mSStr);
                 *ptr = arg;
             }
         }
@@ -256,19 +273,19 @@ static void set_variable(char_data* ch,
 
     case vtWord: {
             word	val = atoi(arg);
-            word*	ptr = ADDR_OF(vict, var->offset, word*);
+            word*	ptr = &(vict->*var->offset.mWord);
 
             if((var->max && val > var->max) ||
                     (var->min && val < var->min)) {
                 if(var->max && var->min)
                     print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
-                             var->name, var->min, var->max);
+                             (const char*) var->name, var->min, var->max);
                 else if(var->max)
                     print_ch(ch, "%s must be less than %d.\n\r",
-                             var->name, var->max);
+                             (const char*) var->name, var->max);
                 else
                     print_ch(ch, "%s must be greater than %d.\n\r",
-                             var->name, var->max);
+                             (const char*) var->name, var->max);
                 return;
             }
 
@@ -277,20 +294,20 @@ static void set_variable(char_data* ch,
         break;
 
     case vtDWord: {
-            dword*	ptr = ADDR_OF(vict, var->offset, dword*);
+            dword*	ptr = &(vict->*var->offset.mDWord);
             dword	val = atoi(arg);
 
             if((var->max && val > var->max) ||
                     (var->min && val < var->min)) {
                 if(var->max && var->min)
                     print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
-                             var->name, var->min, var->max);
+                             (const char*) var->name, var->min, var->max);
                 else if(var->max)
                     print_ch(ch, "%s must be less than %d.\n\r",
-                             var->name, var->max);
+                             (const char*) var->name, var->max);
                 else
                     print_ch(ch, "%s must be greater than %d.\n\r",
-                             var->name, var->max);
+                             (const char*) var->name, var->max);
                 return;
             }
 
@@ -299,7 +316,7 @@ static void set_variable(char_data* ch,
         break;
 
     case vtFlag: {
-            dword*	ptr = ADDR_OF(vict, var->offset, dword*);
+            FLAGS*	ptr = &(vict->*var->offset.mFlags);
 
             if(!strcmp(arg, "off"))
                 *ptr &= ~var->extra;
@@ -311,20 +328,69 @@ static void set_variable(char_data* ch,
         break;
 
     case vtByte: {
-            byte*	ptr = ADDR_OF(vict, var->offset, byte*);
+            byte*	ptr = &(vict->*var->offset.mByte);
             byte	val = atoi(arg);
 
             if((var->max && val > var->max) ||
                     (var->min && val < var->min)) {
                 if(var->max && var->min)
                     print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
-                             var->name, var->min, var->max);
+                             (const char*) var->name, var->min, var->max);
                 else if(var->max)
                     print_ch(ch, "%s must be less than %d.\n\r",
-                             var->name, var->max);
+                             (const char*) var->name, var->max);
                 else
                     print_ch(ch, "%s must be greater than %d.\n\r",
-                             var->name, var->max);
+                             (const char*) var->name, var->max);
+                return;
+            }
+
+            *ptr = val;
+        }
+        break;
+
+    case vtAbil: {
+            char_ability_data*	ptr2 = &(vict->*var->offset.mAbil);
+            byte	val = atoi(arg);
+            byte* ptr;
+            switch(var->extra) {
+            case APPLY_STR: {
+                    ptr=&ptr2->str;
+                }
+                break;
+            case APPLY_INT: {
+                    ptr=&ptr2->intel;
+                }
+                break;
+            case APPLY_WIS: {
+                    ptr=&ptr2->wis;
+                }
+                break;
+            case APPLY_DEX: {
+                    ptr=&ptr2->dex;
+                }
+                break;
+            case APPLY_CON: {
+                    ptr=&ptr2->con;
+                }
+                break;
+            default: {
+                    print_log("Invalid ability field accessed.");
+                    return;
+                }
+            }
+
+            if((var->max && val > var->max) ||
+                    (var->min && val < var->min)) {
+                if(var->max && var->min)
+                    print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
+                             (const char*) var->name, var->min, var->max);
+                else if(var->max)
+                    print_ch(ch, "%s must be less than %d.\n\r",
+                             (const char*) var->name, var->max);
+                else
+                    print_ch(ch, "%s must be greater than %d.\n\r",
+                             (const char*) var->name, var->max);
                 return;
             }
 
@@ -342,39 +408,71 @@ static int show_variable(char_data* ch,
 
     switch(var->type) {
     case vtString: {
-            char**	ptr = ADDR_OF(vict, var->offset, char**);
-            len = print_ch(ch, "%-12.12s \"%s\"", var->name, *ptr);
+            char**	ptr = &(vict->*var->offset.mStr);
+            len = print_ch(ch, "%-12.12s \"%s\"", (const char*)var->name, *ptr);
         }
         break;
 
     case vtSString: {
-            sstring_t* ptr = ADDR_OF(vict, var->offset, sstring_t*);
-            len = print_ch(ch, "%-12.12s \"%s\"", var->name, ptr->data());
+            sstring_t* ptr = &(vict->*var->offset.mSStr);
+            len = print_ch(ch, "%-12.12s \"%s\"", (const char*)var->name, ptr->data());
         }
         break;
 
     case vtWord: {
-            word*	ptr = ADDR_OF(vict, var->offset, word*);
-            len = print_ch(ch, "%-12.12s %d", var->name, *ptr);
+            word*	ptr = &(vict->*var->offset.mWord);
+            len = print_ch(ch, "%-12.12s %d", (const char*) var->name, *ptr);
         }
         break;
 
     case vtDWord: {
-            dword*	ptr = ADDR_OF(vict, var->offset, dword*);
-            len = print_ch(ch, "%-12.12s %ld", var->name, *ptr);
+            dword*	ptr = &(vict->*var->offset.mDWord);
+            len = print_ch(ch, "%-12.12s %ld", (const char*) var->name, *ptr);
         }
         break;
 
     case vtFlag: {
-            dword*	ptr = ADDR_OF(vict, var->offset, dword*);
-            len = print_ch(ch, "%-12.12s %s", var->name,
+            FLAGS*	ptr = &(vict->*var->offset.mFlags);
+            len = print_ch(ch, "%-12.12s %s", (const char*) var->name,
                            (*ptr & var->extra) ? "on" : "off");
         }
         break;
 
     case vtByte: {
-            byte*	ptr = ADDR_OF(vict, var->offset, byte*);
-            len = print_ch(ch, "%-12.12s %d", var->name, *ptr);
+            byte*	ptr = &(vict->*var->offset.mByte);
+            len = print_ch(ch, "%-12.12s %d", (const char*) var->name, *ptr);
+        }
+        break;
+    
+    case vtAbil: {
+            char_ability_data*	ptr2 = &(vict->*var->offset.mAbil);
+            byte* ptr;
+            switch(var->extra) {
+            case APPLY_STR: {
+                    ptr=&ptr2->str;
+                }
+                break;
+            case APPLY_INT: {
+                    ptr=&ptr2->intel;
+                }
+                break;
+            case APPLY_WIS: {
+                    ptr=&ptr2->wis;
+                }
+                break;
+            case APPLY_DEX: {
+                    ptr=&ptr2->dex;
+                }
+                break;
+            case APPLY_CON: {
+                    ptr=&ptr2->con;
+                }
+                break;
+            default: {
+                    return print_log("Invalid ability field accessed.");
+                }
+            }
+            len = print_ch(ch, "%-12.12s %d", (const char*) var->name, *ptr);
         }
         break;
     }
@@ -388,7 +486,7 @@ static void show_variables(char_data* ch) {
     for(var = Variables ; var->name ; var++) {
         if(var->level && (GET_MAX_LEVEL(ch) >= var->level) ||
                 (IS_GOD(ch) && (GET_TRUST(ch) >= var->trust))) {
-            print_ch(ch, "  %-12.12s %s\n\r", var->name, var->desc);
+            print_ch(ch, "  %-12.12s %s\n\r", (const char*) var->name, (const char*) var->desc);
         }
     }
 }
@@ -637,7 +735,7 @@ static int var_flee(char_data* ch,
 static int var_legend(char_data* ch,
                       char_data* vict,
                       Variable* var, const char* arg) {
-    dword*	ptr = ADDR_OF(vict, var->offset, dword*);
+    dword*	ptr = &(vict->*var->offset.mDWord);
 
     if(!strcmp(arg, "off")) {
         *ptr &= ~var->extra;

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/06/27 00:49:06 $
-*  $Revision: 1.67 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -49,7 +49,8 @@ int is_empty(int zone_nr);
 void SetObjectLevel(obj_data* obj, int level);
 
 /* for setting zone flags */
-struct zone_flag {
+class zone_flag {
+public:
     FLAGS	add_flags;	// flags to add
     FLAGS	del_flags;	// flags to remove
     word	zone;		// zone to operate
@@ -77,11 +78,15 @@ void cleanout_room(room_data *rp) {
 
     /* no dangling events */
     if(rp->tele_event) {
-        delete rp->tele_event;
+        event_t* temp = FindTypedEvent(rp->tele_event, temp);
+        if (temp)
+            delete temp;
         rp->tele_event = 0;
     }
     if(rp->river_event) {
-        delete rp->river_event;
+        event_t* temp = FindTypedEvent(rp->river_event, temp);
+        if (temp)
+            delete temp;
         rp->river_event = 0;
     }
 }
@@ -199,7 +204,6 @@ int load_one_room(FILE *fl, room_data *rp) {
 
     rp->river_event = 0;
     rp->tele_event = 0;
-    rp->specials = 0;
 
     /* set up lightness of room */
     if(IS_SET(rp->room_flags, DARK))
@@ -295,7 +299,7 @@ int setup_dir(FILE *fl, room_data* rp, int dir) {
     char buf[256];
     room_direction_data* exit;
 
-    CREATE(exit, room_direction_data, 1);
+    exit = new room_direction_data;
     rp->dir_option[dir] = exit;
 
     exit->general_description.fread(fl);
@@ -318,7 +322,7 @@ int setup_dir(FILE *fl, room_data* rp, int dir) {
 #define LOG_ZONE_ERROR(type, zone, cmd)					 \
 	print_log(							 \
 		"error resolving %s number: zone %s: cmd (%c %d %d %d)", \
-		type, (*zone).name,					 \
+		type, (const char*) (*zone).name,			 \
 		(*cmd).command, (*cmd).arg1, (*cmd).arg2, (*cmd).arg3)
 
 void renum_zone_table(void) {
@@ -471,7 +475,7 @@ void boot_zones(const char* file) {
         GETN(ignored);
 
         /* alloc a new zone */
-        zone.name = fread_string(fl);
+        zone.name.fread(fl);
         if(!(ptr = fgets(buf, sizeof(buf), fl)))
             break;
 
@@ -529,11 +533,6 @@ void boot_zones(const char* file) {
 
 
 void kill_zones(void) {
-    vector<zone_data, collectable>::iterator	it;
-
-    for(it = zone_table.begin() ; it != zone_table.end() ; ++it)
-        FREE((*it).name);
-
     zone_table.erase(zone_table.begin(), zone_table.end());
 }
 
@@ -634,6 +633,7 @@ void reset_zone(int zone, int init) {
                 } else if((obj_to = get_obj_num((*cmd).arg3)) == NULL) {
                     print_log("No object #%d for new object",
                               virt_object((*cmd).arg3));
+                    extract_obj(obj); // clean up.
                 } else {
                     obj_to_obj(obj, obj_to);
                     (*cmd).succ = 1;
@@ -1005,16 +1005,14 @@ room_data::room_data(bool stack)
     tele_time = 0;
     tele_targ = 0;
     tele_cnt = 0;
-    tele_event = NULL;
-    river_event = NULL;
+    tele_event = 0;
+    river_event = 0;
 
     name = NULL;
     description = NULL;
     for(i = 0; i < 6; i++)
         dir_option[i] = NULL;
     room_flags = 0;
-
-    specials = NULL;
 
     mob_count = 0;
     pcs_in_room = 0;
@@ -1026,10 +1024,18 @@ room_data::room_data(bool stack)
 room_data::~room_data(void) {
     int i;
 
-    if(tele_event)
-        delete tele_event;
-    if(river_event)
-        delete river_event;
+    if(tele_event) {
+        event_t* temp = FindTypedEvent(tele_event, temp);
+        if (temp)
+            delete temp;
+        tele_event = 0;
+    }
+    if(river_event) {
+        event_t* temp = FindTypedEvent(river_event, temp);
+        if (temp)
+            delete temp;
+        river_event = 0;
+    }
 
     for(i = 0; i < 6; i++)
         if(dir_option[i])
@@ -1052,16 +1058,11 @@ room_data::~room_data(void) {
     }
 
     /* free up memory */
-    if(specials) {
+    if(!specials.empty()) {
         OccurToRoom(this, NULL, occurDelete, 0, NULL);
         OccurToRoom(this, NULL, occurFree, 0, NULL);
     }
-
-    /* free the special proc structures */
-    while(SpecialProc* proc = specials) {
-        specials = proc->next;
-        delete proc;
-    }
+    specials.erase(specials.begin(),specials.end());
 
     room_count--;
 }

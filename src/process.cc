@@ -5,9 +5,9 @@
 *
 *  Usage: Contains routines to handle separate processes
 *
-*  $Author: smith $
-*  $Date: 2002/08/10 09:59:45 $
-*  $Revision: 1.19 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************ */
 
 #include "system.h"
@@ -135,7 +135,7 @@ process_t*	process_create(void* refcon,
 
     /* it's important this happens before we do this before the fork
        to prevent a possible race condition with SIGCHLD */
-    CREATE(proc, process_t, 1);
+    proc = new process_t;
     proc->cleanup = cleanup;
     proc->input = input;
     proc->error = error;
@@ -220,9 +220,9 @@ void process_close(process_t* proc) {
             close(proc->fds[i]);
 
     if (proc->name)
-        FREE(proc->name);
+        delete[] proc->name;
 
-    FREE(proc);
+    delete proc;
 }
 
 char** build_argv(va_list args) {
@@ -235,7 +235,7 @@ char** build_argv(va_list args) {
     for(ptr = args, argc = 0 ; va_arg(ptr,char*);  argc++)
         ;
 
-    CREATE(argv, char*, argc + 1);
+    argv = new char*[argc + 1];
 
     for(ptr2 = argv ; (temp=va_arg(args, char*)) ; ptr2++)
         *ptr2 = str_dup(temp);
@@ -248,6 +248,6 @@ void destroy_argv(char** argv) {
     char**	ptr;
 
     for(ptr = argv ; *ptr ; ptr++)
-        FREE(*ptr);
-    FREE(argv);
+        delete[] *ptr;
+    delete[] argv;
 }

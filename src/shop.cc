@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:27 $
-*  $Revision: 1.43.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -44,18 +44,19 @@
 void show_bought(char_data* who, obj_data* what,
                  const char* how, int howmany);
 
-struct shop_data {
+class shop_data {
+public:
     int producing[MAX_PROD];/* Which item to produce (virtual)      */
     double profit_buy;       /* Factor to multiply cost with.        */
     double profit_sell;      /* Factor to multiply cost with.        */
     byte type[MAX_TRADE];   /* Which item to trade.                 */
-    char *no_such_item1;    /* Message if keeper hasn't got an item */
-    char *no_such_item2;    /* Message if player hasn't got an item */
-    char *missing_cash1;    /* Message if keeper hasn't got cash    */
-    char *missing_cash2;    /* Message if player hasn't got cash    */
-    char *do_not_buy;			/* If keeper dosn't buy such things. 	*/
-    char *message_buy;      /* Message when player buys item        */
-    char *message_sell;     /* Message when player sells item       */
+    sstring_t no_such_item1;    /* Message if keeper hasn't got an item */
+    sstring_t no_such_item2;    /* Message if player hasn't got an item */
+    sstring_t missing_cash1;    /* Message if keeper hasn't got cash    */
+    sstring_t missing_cash2;    /* Message if player hasn't got cash    */
+    sstring_t do_not_buy;			/* If keeper dosn't buy such things. 	*/
+    sstring_t message_buy;      /* Message when player buys item        */
+    sstring_t message_sell;     /* Message when player sells item       */
     int temper1;           	/* How does keeper react if no money    */
     int temper2;           	/* How does keeper react when attacked  */
     int keeper;             /* The mobil who owns the shop (virtual)*/
@@ -558,13 +559,13 @@ void boot_the_shops(void) {
                 fscanf(shop_f,"%d \n", &temp);
                 shop.type[count] = (byte) temp;
             }
-            shop.no_such_item1 = fread_string(shop_f);
-            shop.no_such_item2 = fread_string(shop_f);
-            shop.do_not_buy = fread_string(shop_f);
-            shop.missing_cash1 = fread_string(shop_f);
-            shop.missing_cash2 = fread_string(shop_f);
-            shop.message_buy = fread_string(shop_f);
-            shop.message_sell = fread_string(shop_f);
+            shop.no_such_item1.fread(shop_f);
+            shop.no_such_item2.fread(shop_f);
+            shop.do_not_buy.fread(shop_f);
+            shop.missing_cash1.fread(shop_f);
+            shop.missing_cash2.fread(shop_f);
+            shop.message_buy.fread(shop_f);
+            shop.message_sell.fread(shop_f);
             fscanf(shop_f,"%d \n", &shop.temper1);
             fscanf(shop_f,"%d \n", &shop.temper2);
             fscanf(shop_f,"%d \n", &shop.keeper);
@@ -592,24 +593,6 @@ void boot_the_shops(void) {
 }
 
 void kill_shops(void) {
-    vector<shop_data, collectable>::iterator	it;
-
-    for(it = shop_index.begin() ; it != shop_index.end() ; ++it) {
-        if((*it).no_such_item1)
-            FREE((*it).no_such_item1);
-        if((*it).no_such_item2)
-            FREE((*it).no_such_item2);
-        if((*it).missing_cash1)
-            FREE((*it).missing_cash1);
-        if((*it).missing_cash2)
-            FREE((*it).missing_cash2);
-        if((*it).do_not_buy)
-            FREE((*it).do_not_buy);
-        if((*it).message_buy)
-            FREE((*it).message_buy);
-        if((*it).message_sell)
-            FREE((*it).message_sell);
-    }
 
     shop_index.erase(shop_index.begin(), shop_index.end());
 }

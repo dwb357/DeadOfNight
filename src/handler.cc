@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/06/28 02:46:46 $
-*  $Revision: 1.74 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -92,7 +92,7 @@ void char_data::affect_modify(byte loc, long mod,
         case APPLY_SKILL: {
                 int skill, amt;
 
-                if(!skills)
+                if(skills.empty())
                     return;
                 skill = (mod >> 16) & 0xffff;
                 amt = mod & 0xffff;
@@ -231,55 +231,55 @@ void char_data::affect_modify(byte loc, long mod,
                 break;
 
             case APPLY_BACKSTAB:
-                if (!skills)
+                if (skills.empty())
                     return;
                 skills[SKILL_BACKSTAB].learned += mod;
                 break;
 
             case APPLY_KICK:
-                if (!skills)
+                if (skills.empty())
                     return;
                 skills[SKILL_KICK].learned += mod;
                 break;
 
             case APPLY_SNEAK:
-                if (!skills)
+                if (skills.empty())
                     return;
                 skills[SKILL_SNEAK].learned += mod;
                 break;
 
             case APPLY_HIDE:
-                if (!skills)
+                if (skills.empty())
                     return;
                 skills[SKILL_HIDE].learned += mod;
                 break;
 
             case APPLY_BASH:
-                if (!skills)
+                if (skills.empty())
                     return;
                 skills[SKILL_BASH].learned += mod;
                 break;
 
             case APPLY_PICK:
-                if (!skills)
+                if (skills.empty())
                     return;
                 skills[SKILL_PICK_LOCK].learned += mod;
                 break;
 
             case APPLY_STEAL:
-                if (!skills)
+                if (skills.empty())
                     return;
                 skills[SKILL_STEAL].learned += mod;
                 break;
 
             case APPLY_TRACK:
-                if (!skills)
+                if (skills.empty())
                     return;
                 skills[SKILL_HUNT].learned += mod;
                 break;
 
             case APPLY_RIDE:
-                if(!skills)
+                if (skills.empty())
                     return;
                 skills[SKILL_RIDE].learned += mod;
                 break;
@@ -635,7 +635,9 @@ void extract_char(char_data *ch) {
     /* make sure we don't leave events dangling around */
     for(j = 0 ; j < MAX_CHAR_TIMERS ; ++j)
         if(ch->timers[j]) {
-            delete ch->timers[j];
+            event_t* temp = FindTypedEvent(ch->timers[j], temp);
+            if (temp)
+                delete temp;
             ch->timers[j] = 0;
         }
     if (!IS_PC(ch) || !(tmp_desc=FindDescriptor(ch->desc)))

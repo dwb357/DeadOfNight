@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/08/11 07:31:49 $
-*  $Revision: 1.37 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -62,7 +62,10 @@ void __debug_check(void* ptr, const char* file, int line)
 #endif
 
 static int		mem_debug_level = 0;
+
+#ifdef DEBUG
 static ring_log_t*	mem_log;
+#endif
 
 #define TAIL_MAGIC_CNT	3
 #define HEAD_MAGIC_CNT	2
@@ -78,19 +81,18 @@ extern "C"
 #endif
 };
 
-struct mem_head;
+class mem_head;
 
-typedef struct 
-{
+class mem_tail {
+public:
     unsigned long 	magic[TAIL_MAGIC_CNT];
     mem_head	*head;
-}
-mem_tail;
+};
 
 
 
-typedef struct mem_head 
-{
+class mem_head {
+public:
     unsigned long 	magic[HEAD_MAGIC_CNT];
 #if DEBUG >= 3
 #define PAD_SIZE 7
@@ -107,8 +109,7 @@ typedef struct mem_head
 
     mem_tail* 		tail;
     unsigned long 	checksum;
-}
-mem_head;
+};
 
 #if DEBUG >= 3
 mem_head* alloc_head = 0;

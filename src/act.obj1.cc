@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.49.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -635,7 +635,7 @@ void throw_weapon(obj_data *o, int dir, char_data *targ,
         range++;
         room=real_roomp(room)->dir_option[dir]->to_room;
         if (room!=targ->in_room) {
-            print_ch(ch,"%s from %s flies by!\n\r",OBJ_SHORT(o),dir_from[dir]);
+            print_ch(ch,"%s from %s flies by!\n\r",OBJ_SHORT(o),(const char*) dir_from[dir]);
         } else {
             found=TRUE;
         }
@@ -646,11 +646,11 @@ void throw_weapon(obj_data *o, int dir, char_data *targ,
         act("$n's attempt falls short of $s target.\n\r",TRUE,ch,0,0,TO_ROOM);
         if (att_type==SKILL_ARCHERY && number(1, 100) < o->value[0]) {
             print_ch(ch,"%s from %s hits the ground and snaps.\n\r",
-                     OBJ_SHORT(o),dir_from[dir]);
+                     OBJ_SHORT(o), (const char*) dir_from[dir]);
             extract_obj(o);
         } else {
             print_ch(ch,"%s from %s hits the ground.\n\r",
-                     OBJ_SHORT(o),dir_from[dir]);
+                     OBJ_SHORT(o), (const char*) dir_from[dir]);
             obj_to_room(o, room);
         }
         return;

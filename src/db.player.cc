@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/09/19 04:20:57 $
-*  $Revision: 1.135 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 
@@ -54,7 +54,7 @@ long file_version;
 int player_count = 0;
 
 /* forward declarations */
-DIR* open_sub_dir(char* path, char sub);
+DIR* open_sub_dir(const char* path, char sub);
 char *ClassTitles(char_data *ch, char* buf, int max);
 obj_data* object_from_data(char_data* ch, obj_data* tmpl);
 
@@ -316,6 +316,31 @@ int putsstring(const sstring_t& string, FILE* fp) {
                 (fwrite(string.data(), sizeof(char), len, fp) != len));
 }
 
+int getstring(char** string, FILE* fp) {
+    uword               len;
+    ubyte               data;
+
+    if(getbyte(&data, fp))
+        return 1;
+
+    if(file_version > 5 && data == 255) {
+        if(getword(&len, fp))
+            return 1;
+    } else
+        len = data;
+
+    if(len == 0) {
+        *string = 0;
+        return 0;
+    }
+
+    CREATE(*string, char, len + 1);
+
+    (*string)[len] = 0;
+
+    return fread(*string, sizeof(char), len, fp) != len;
+}
+
 int getsstring(sstring_t& string, FILE* fp) {
     word len;
     unsigned char data;
@@ -334,7 +359,8 @@ int getsstring(sstring_t& string, FILE* fp) {
     } else
         len = data;
 
-    char	buf[len];
+    char	buf[len+1];
+    buf[len]=0;
 
     if(fread(buf, 1, len, fp) != (unsigned) len)
         return 3;
@@ -363,31 +389,6 @@ int putstring(const char* string, FILE* fp) {
                 (fwrite(string, sizeof(char), len, fp) != len));
 }
 
-int getstring(char** string, FILE* fp) {
-    uword		len;
-    ubyte		data;
-
-    if(getbyte(&data, fp))
-        return 1;
-
-    if(file_version > 5 && data == 255) {
-        if(getword(&len, fp))
-            return 1;
-    } else
-        len = data;
-
-    if(len == 0) {
-        *string = 0;
-        return 0;
-    }
-
-    CREATE(*string, char, len + 1);
-
-    (*string)[len] = 0;
-
-    return fread(*string, sizeof(char), len, fp) != len;
-}
-
 int putabilities(char_ability_data* abil, FILE* fp) {
     return (putbyte(abil->str, fp) ||
             putbyte(abil->intel, fp) ||
@@ -408,10 +409,10 @@ int getabilities(char_ability_data* abil, FILE* fp) {
     return ret;
 }
 
-int putskills(char_skill_data *p, FILE* fp) {
+int putskills(vector<char_skill_data>& p, FILE* fp) {
     word	i, cnt = 0;
 
-    if(p)
+    if(!p.empty())
         for(i = 0 ; i < MAX_SKILLS ; ++i)
             if(p[i].learned || p[i].recognize)
                 cnt = i + 1;
@@ -419,8 +420,8 @@ int putskills(char_skill_data *p, FILE* fp) {
     if(putword(cnt, fp))
         return 1;
 
-    for(i = 0 ; i < cnt ; ++i, p++) {
-        word	data = (p->learned << 1) | p->recognize;
+    for(i = 0 ; i < cnt ; ++i) {
+        word	data = (p[i].learned << 1) | p[i].recognize;
         if(putword(data, fp))
             return 1;
     }
@@ -431,41 +432,39 @@ int putskills(char_skill_data *p, FILE* fp) {
 int getskills(char_data* ch, FILE* fp) {
     int			i;
     word		size;
-    char_skill_data *p = ch->skills;
 
     if(getword(&size, fp))
         return 1;
 
-    for(i = 0 ; i < size ; ++i, p++) {
+    for(i = 0 ; i < size ; ++i) {
         word tmp;
         if(getword(&tmp, fp))
             return 1;
-        p->learned = tmp >> 1;
-        p->recognize = tmp & 1;
+        ch->skills[i].learned = tmp >> 1;
+        ch->skills[i].recognize = tmp & 1;
     }
 
     while(i++ < MAX_SKILLS) {
-        p->learned = 0;
-        p->recognize = 0;
-        p++;
+        ch->skills[i].learned = 0;
+        ch->skills[i].recognize = 0;
     }
 
     if(spell_count > 0 && !IS_GOD(ch)) {
-        for(i = 0, p = ch->skills ; i < MAX_SKILLS ; ++i, ++p) {
+        for(i = 0; i < MAX_SKILLS ; ++i) {
             spell_info*	info;
 
             if((info = spell_by_number(i)) != 0) {
                 int max = SkillCap(ch, i);
 
-                if(p->learned && p->learned > max) {
+                if(ch->skills[i].learned && ch->skills[i].learned > max) {
                     print_see_log(ch, "%s illegal value: %s (%d>%d)",
-                                  GET_IDENT(ch), info->name, p->learned, max);
-                    p->learned = max;
+                                  GET_IDENT(ch), (const char*) info->name, ch->skills[i].learned, max);
+                    ch->skills[i].learned = max;
                 }
-            } else if(p->learned) {
+            } else if(ch->skills[i].learned) {
                 print_see_log(ch, "%s knows non-existent skill: %d, %d",
-                              GET_IDENT(ch), i, p->learned);
-                p->learned = 0;
+                              GET_IDENT(ch), i, ch->skills[i].learned);
+                ch->skills[i].learned = 0;
             }
         }
     }
@@ -768,20 +767,17 @@ int getobjects(char_data* ch, FILE* fp) {
 }
 
 int putaliases(char_data* ch, FILE* fp) {
-    if(ch->aliases)
-        return ch->aliases->Write(fp);
+    if(!ch->aliases.empty())
+        return ch->aliases.Write(fp);
     else
         return putbyte(0, fp);
 }
 
 int getaliases(char_data* ch, FILE* fp) {
-    if(ch->aliases) {
-        delete ch->aliases;
-        ch->aliases = 0;
+    if(!ch->aliases.empty()) {
+        ch->aliases.erase();
     }
-
-    ch->aliases = new CAliases;
-    return ch->aliases->Read(fp);
+    return ch->aliases.Read(fp);
 }
 
 /* new single file code */
@@ -1126,10 +1122,10 @@ PlayerDir* OpenPlayers(const char* dirName) {
         return NULL;
     }
 
-    CREATE(pd, PlayerDir, 1);
+    pd = new PlayerDir;
     pd->dirfd = 0;
     pd->subdir = 'a' - 1;
-    pd->dirName = str_dup(dirName);
+    pd->dirName = dirName;
 
     return pd;
 }
@@ -1137,9 +1133,7 @@ PlayerDir* OpenPlayers(const char* dirName) {
 void ClosePlayers(PlayerDir* pd) {
     if(pd->dirfd)
         closedir(pd->dirfd);
-    if(pd->dirName)
-        FREE(pd->dirName);
-    FREE(pd);
+    delete pd;
 }
 
 char_data* ReadPlayer(PlayerDir* pd, int flags) {
@@ -1173,7 +1167,7 @@ char_data* ReadPlayer(PlayerDir* pd, int flags) {
         if((p = strrchr(dir->d_name, '.')) && !strcmp(p, ".bak"))
             continue;
 
-        snprintf(buf, sizeof(buf), "%s/%c/%s", pd->dirName, pd->subdir, dir->d_name);
+        snprintf(buf, sizeof(buf), "%s/%c/%s", (const char*) pd->dirName, pd->subdir, dir->d_name);
 
         if(!(fp = fopen(buf, "r"))) {
             perror(buf);
@@ -1210,7 +1204,7 @@ char_data* ReadPlayer(PlayerDir* pd, int flags) {
 }
 
 
-DIR* open_sub_dir(char* path, char sub) {
+DIR* open_sub_dir(const char* path, char sub) {
     char		buf[256];
     DIR*		dd;
 
@@ -1226,9 +1220,9 @@ void SpaceForSkills(char_data *ch) {
       */
 
     if(spell_count < MAX_SKILLS)
-        CREATE(ch->skills, char_skill_data, MAX_SKILLS);
+        ch->skills.resize(MAX_SKILLS);
     else
-        CREATE(ch->skills, char_skill_data, spell_count + 1);
+        ch->skills.resize(spell_count + 1);
 }
 
 void set_title(char_data *ch) {
@@ -1249,7 +1243,7 @@ char *ClassTitles(char_data *ch, char* buf, int max) {
     for(i = 0, ptr = buf ; i <= MAX_LEVEL_IND ; i++) {
         if (GET_LEVEL(ch, i)) {
             if(buf[0])
-                snprintf(ptr, max, "/%s", pc_class_types[i]);
+                snprintf(ptr, max, "/%s", (const char*) pc_class_types[i]);
             else
                 strncpy(ptr, pc_class_types[i], max);
             while(*ptr++)
@@ -1563,7 +1557,7 @@ void AddWeaponsImmunities(char_data* ch, long bits) {
 }
 
 void SetRacialAttribs ( char_data *ch) {
-    if(IS_PC(ch) && !ch->skills)
+    if(IS_PC(ch) && ch->skills.empty())
         SpaceForSkills(ch);
 
     switch(GET_RACE(ch)) {
@@ -1610,7 +1604,7 @@ void SetRacialAttribs ( char_data *ch) {
         SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
         SET_BIT(ch->immune, IMM_CHARM | IMM_SLEEP);
         AddWeaponsImmunities(ch, IMM_NONMAG);
-        if(ch->skills) {
+        if(!ch->skills.empty()) {
             if(ch->skills[SKILL_BLEED].learned == 0)
                 ch->skills[SKILL_BLEED].learned = 20 + GET_INT(ch);
             if(ch->skills[SKILL_SHAPESHIFT].learned == 0)

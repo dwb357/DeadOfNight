@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.35.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -97,7 +97,7 @@ int logic_new_skill_saves(char_data *ch, char_data *vict,
         return(0);
     if(IsSusc(vict, immune))
         return (3);
-    if(!ch->skills)
+    if(ch->skills.empty())
         return 0;
     chance = GET_MAX_LEVEL(ch) - (extra + GET_MAX_LEVEL(vict));
     chance = chance * 90 / 20 + 50;

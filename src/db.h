@@ -8,9 +8,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/09/06 02:38:09 $
-*  $Revision: 1.59 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "structs.h"
@@ -31,6 +31,8 @@ descriptor_data*	FindDescriptor(GAMEDATA id);
 #define READ_SECOND	(READ_OBJECTS | READ_ALIASES)
 #define PLAYER_MAGIC	0x1badc0de
 
+extern long file_version;
+
 /* public procedures in db.c */
 
 void boot_db(void);
@@ -43,7 +45,7 @@ void boot_zones(const char* file);
 void kill_zones(void);
 
 void boot_songs(const char* file);
-void unload_songs(void);
+void unload_songs(const char* file);
 
 int create_entry(char *name);
 void zone_update(void);
@@ -89,7 +91,8 @@ int write_player(char_data* ch, FILE* fp);
 int read_player(char_data* ch, FILE* fp, int parts);
 
 /* structure for the reset commands */
-struct reset_com {
+class reset_com {
+public:
     char command;   /* current command                      */
     char if_flag;   // relative index of command back to cond on
     bool succ;	// TRUE if this command succeeded
@@ -116,8 +119,9 @@ struct reset_com {
 
 
 /* zone definition structure. for the 'zone-table'   */
-struct zone_data {
-    char *name;			/* name of this zone                  */
+class zone_data {
+public:
+    sstring_t name;			/* name of this zone          */
     int lifespan;		/* how long between resets (minutes)  */
     int age;			/* current age of this zone (minutes) */
     int top;			/* upper limit for rooms in this zone */
@@ -142,7 +146,8 @@ struct zone_data {
 
 /* element in monster and object index-tables   */
 template <class T>
-struct index_entry {
+class index_entry {
+public:
     long pos;		/* file position of this field              */
     int number;		/* number of existing units of this mob/obj */
     int limit;		/* maximum to load */
@@ -195,12 +200,12 @@ void log_syntax(const char* file, int ident,
 #include <dirent.h>
 #endif
 
-typedef struct {
+class PlayerDir {
+public:
     char	subdir;
     DIR*	dirfd;
-    char*	dirName;
-}
-PlayerDir;
+    sstring_t	dirName;
+};
 
 PlayerDir*		OpenPlayers(const char* dirName);
 char_data*	ReadPlayer(PlayerDir* desc, int flags);
@@ -339,10 +344,11 @@ int is_empty(int zone_nr);
 
 int default_ac(char_data* ch);
 
-SpecialProc*	ProcInList(SpecialProc* head, void* proc);
+SpecialProc*	ProcInList(vector<SpecialProc>& head, void* proc);
 
+int putsstring(const sstring_t& string, FILE* fp);
+int getsstring(sstring_t& string, FILE* fp);
 int getstring(char** string, FILE* fp);
-int putstring(const char* string, FILE* fp);
 
 void ComputeExp(char_data* mob);
 

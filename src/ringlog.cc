@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:50 $
-*  $Revision: 1.19 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -33,10 +33,10 @@ void ring_init(void) {
 ring_log_t*	ring_create(size_t size) {
     ring_log_t*	log;
 
-    CREATE(log, ring_log_t, 1);
+    log = new ring_log_t;
     log->size = size;
     log->next = 0;
-    CREATE(log->lines, char, size);
+    log->lines = new char[size];
     log->lines[log->size - 1] = 0;
     return log;
 }

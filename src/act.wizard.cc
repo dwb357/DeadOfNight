@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/09/01 18:50:39 $
-*  $Revision: 1.198 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -140,7 +140,8 @@ void do_reimburse(COMMAND_ARGS) {
 
 void give_reimb_items(char_data* ch, int level) {
     obj_data* obj;
-    struct {
+    class {
+    public:
         int item, level;
     }
     *reimb,
@@ -939,12 +940,12 @@ void affects_stat(game_data* k, string_block& sb) {
                     case APPLY_IMMUNE:
                         snprintbit((*aff)->modifier(i), immunity_names, buf2,sizeof(buf2));
                         sb.printf("     %s to %s\n\r",
-                                  apply_types[(int) (*aff)->location(i)], buf2);
+                                  (const char*) apply_types[(int) (*aff)->location(i)], buf2);
                         break;
 
                     default:
                         sb.printf("     Modifies %s by %ld points\n\r",
-                                  apply_types[(*aff)->location(i)], (*aff)->modifier(i));
+                                  (const char*) apply_types[(*aff)->location(i)], (*aff)->modifier(i));
                         break;
                     }
                     if((*aff)->bitvector(i)) {
@@ -1011,10 +1012,10 @@ void do_stat(COMMAND_ARGS) {
         snprinttype(rm->sector_type,sector_types,buf,sizeof(buf));
         sb.append(buf);
 
-        if(rm->specials) {
-            for(SpecialProc* sp = rm->specials ; sp ; sp = sp->next) {
+        if(!rm->specials.empty()) {
+            for(unsigned int i=0;i<rm->specials.size() ; ++i) {
                 sb.append("\n\rSpecial Proc: ");
-                sb.append(sp->name);
+                sb.append(rm->specials[i].name);
             }
         } else
             sb.append("\n\rNo Special Proc");
@@ -1291,10 +1292,10 @@ void do_stat(COMMAND_ARGS) {
         sb.printf("\n\rTimer [%d]\n\r", k->timer);
 
         if (IS_MOB(k)) {
-            if(k->specials) {
-                for(SpecialProc* sp = k->specials ; sp ; sp = sp->next) {
+            if(!k->specials.empty()) {
+                for(unsigned int i=0;i<k->specials.size() ; ++i) {
                     sb.append("Special Proc: ");
-                    sb.append(sp->name);
+                    sb.append(k->specials[i].name);
                     sb.append("\n\r");
                 }
             } else
@@ -1310,15 +1311,15 @@ void do_stat(COMMAND_ARGS) {
             if((eq = FindObject(k->equipment[WEAR_ONHAND])) != NULL &&
                     eq->type_flag == ITEM_WEAPON) {
                 sb.printf("  Weapon: %s for %ldd%ld ",
-                          attack_hit_text[eq->value[3]].plural,
+                          (const char*) attack_hit_text[eq->value[3]].plural,
                           eq->value[1], eq->value[2]);
             }
 
             if((eq = FindObject(k->equipment[WEAR_OFFHAND])) &&
                     eq->type_flag == ITEM_WEAPON &&
-                    k->skills && k->skills[SKILL_DUAL_WIELD].learned > 0) {
+                    !k->skills.empty() && k->skills[SKILL_DUAL_WIELD].learned > 0) {
                 sb.printf("  Offhand: %s for %ldd%ld ",
-                          attack_hit_text[eq->value[3]].plural,
+                          (const char*) attack_hit_text[eq->value[3]].plural,
                           eq->value[1], eq->value[2]);
             }
         }
@@ -1494,7 +1495,7 @@ void do_stat(COMMAND_ARGS) {
             break;
         case ITEM_WEAPON :
             sb.printf("Damage: %s for %ldd%ld ",
-                      attack_hit_text[j->value[3]].plural,
+                      (const char*) attack_hit_text[j->value[3]].plural,
                       j->value[1], j->value[2]);
             break;
         case ITEM_FIREWEAPON:
@@ -1564,10 +1565,10 @@ void do_stat(COMMAND_ARGS) {
             break;
         }
 
-        if(j->specials) {
-            for(SpecialProc* sp = j->specials ; sp ; sp = sp->next) {
+        if(!j->specials.empty()) {
+            for(unsigned int i=0;i< j->specials.size() ; ++i) {
                 sb.append("\n\rSpecial Proc: ");
-                sb.append(sp->name);
+                sb.append(j->specials[i].name);
             }
             sb.append("\n\r");
         } else
@@ -1617,7 +1618,7 @@ void do_stat(COMMAND_ARGS) {
                 case APPLY_SKILL: {
                         applyspell=spell_by_number((at->modifier>>16) & 0xffff);
                         if (applyspell)
-                            sb.printf("    Affects: %s %s By %d\n\r", buf2, applyspell->name, at->modifier & 0xffff );
+                            sb.printf("    Affects: %s %s By %d\n\r", buf2, (const char*) applyspell->name, at->modifier & 0xffff );
                         else
                             sb.printf("    Affects: %s no. %d By %d\n\r", buf2, (at->modifier>>16) & 0xffff, at->modifier & 0xffff );
                     }
@@ -1945,7 +1946,7 @@ void do_shutdow(COMMAND_ARGS) {
     send_to_char("If you want to shut something down - say so!\n\r", ch);
 }
 
-class shutdown_event_t*	shutdown_event = 0;
+EVENTDATA	shutdown_event = 0;
 
 class shutdown_event_t : public event_t {
 public:
@@ -1953,11 +1954,11 @@ public:
             : event_t("shutdown %s", ctime(&when)) {
         print_log("shutdown scheduled: %s", ctime(&when));
         m_time = when;
-        shutdown_event = this;
+        shutdown_event = this->EventIdent();
         requeue(::time(0));
     }
     ~shutdown_event_t(void) {
-        if(shutdown_event == this)
+        if(shutdown_event == this->EventIdent())
             shutdown_event = 0;
     }
 
@@ -2061,7 +2062,9 @@ void do_shutdown(COMMAND_ARGS) {
             if (!shutdown_event)
                 send_to_char("No shutdown is scheduled.\n\r", ch);
             else {
-                tm = shutdown_event->when() - time(0);
+                shutdown_event_t* shuteve;
+                FindTypedEvent(shutdown_event, shuteve);
+                tm = shuteve->when() - time(0);
                 print_ch(ch, "Shutdown will occur in %d:%02d minutes.\n\r",
                          tm / 60, tm % 60);
             }
@@ -2087,7 +2090,10 @@ void do_shutdown(COMMAND_ARGS) {
         if (!shutdown_event)
             send_to_char("No shutdown had been scheduled.\n\r", ch);
         else {
-            delete shutdown_event;
+            shutdown_event_t* shuteve;
+            FindTypedEvent(shutdown_event, shuteve);
+            if (shuteve)
+                delete shuteve;
             send_to_char("Okay.\n\r", ch);
             send_to_all("Automatic shutdown has been canceled.\n\r");
             snprintf(buf, sizeof(buf), "Shutdown canceled by %s.", GET_NAME(ch));
@@ -2828,11 +2834,11 @@ void purge_char(char_data* vict) {
 }
 
 /* Give pointers to the five abilities */
-struct class_info_struct {
+class class_info_struct {
+public:
     uword			clss;
     char_ability_data	prio; // stat rankings
-}
-;
+};
 
 const class_info_struct class_info[] = {			
                                 // str int wis dex con
@@ -2972,7 +2978,7 @@ void do_start(char_data *ch) {
     SET_MAX_LEVEL(ch);
     SET_MOB_LEVEL(ch, GET_MAX_LEVEL(ch));
 
-    if (!ch->skills)
+    if (ch->skills.empty())
         SpaceForSkills(ch);
 
     for (i = 0; i <= MAX_SKILLS - 1; i++)	{
@@ -3228,7 +3234,7 @@ static void print_room(int rnum, room_data *rp, string_block *sb) {
     snprintbit(rp->room_flags, room_bits, buf2,sizeof(buf2));
 
     sb->printf("%5ld %4d %-12s %s [%s]\n\r", rp->number, rnum,
-               sector_types[rp->sector_type], rp->name.data(), buf2);
+               (const char*) sector_types[rp->sector_type], rp->name.data(), buf2);
 }
 
 static void print_death_room(int rnum, room_data *rp, void *sb) {
@@ -3241,7 +3247,8 @@ static void print_nomagic_room(int rnum, room_data *rp, void *sb) {
         print_room(rnum, rp, (string_block*) sb);
 }
 
-struct show_room_zone_struct {
+class show_room_zone_struct {
+public:
     int	blank;
     int	startblank, lastblank;
     int	bottom, top;
@@ -3297,7 +3304,8 @@ static void show_room_errors(int rnum, room_data *rp, void* data) {
                    rp->number, rp->tele_targ);
 }
 
-struct show_int_struct {
+class show_int_struct {
+public:
     int num;
     string_block *sb;
 };
@@ -3309,7 +3317,7 @@ static void show_room_exits(int rnum, room_data *rp, void *data) {
 
     for (i = 0; i < 6; i++) {
         if (EXIT(rp, i) && EXIT(rp, i)->to_room == sis->num)
-            sis->sb->printf("  %d:  %s exit.\n\r", rp->number, dirs[i]);
+            sis->sb->printf("  %d:  %s exit.\n\r", rp->number, (const char*) dirs[i]);
     }
 
     if (rp->tele_time > 0 && rp->tele_targ == sis->num)
@@ -3323,7 +3331,7 @@ static void show_room_key(int rnum, room_data *rp, void *data) {
 
     for (i = 0; i < 6; i++) {
         if (EXIT(rp, i) && EXIT(rp, i)->key == sis->num)
-            sis->sb->printf("  %d: %s door.\n\r", rp->number, dirs[i]);
+            sis->sb->printf("  %d: %s door.\n\r", rp->number, (const char*) dirs[i]);
     }
 }
 
@@ -3377,7 +3385,7 @@ void do_show(COMMAND_ARGS) {
                 break;
             }
             sb.printf("%4d %-32s %4dm %4dm %6d-%-6d %-8.8s %d\n\r",
-                      zone, (*zd).name, (*zd).lifespan,
+                      zone, (const char*) (*zd).name, (*zd).lifespan,
                       (*zd).age, bottom, (*zd).top,
                       mode, (*zd).pcs_in_zone);
             bottom = (*zd).top+1;
@@ -3702,13 +3710,13 @@ void CreateOneRoom(dword loc_nr) {
     rp->description = "Empty\n";
 }
 
-typedef struct {
-    char* cmd;
+class flag_table {
+public:
+    sstring_t cmd;
     int   bits_off;
     int   bits_on;
-    char* mesg;
-}
-flag_table;
+    sstring_t mesg;
+};
 
 flag_table* find_flag(const char* str, flag_table* table) {
     while(table->cmd) {
@@ -3722,7 +3730,7 @@ flag_table* find_flag(const char* str, flag_table* table) {
 
 void do_judge(COMMAND_ARGS) {
     char	buf[MAX_INPUT_LENGTH];
-    struct	char_data* victim;
+    char_data* victim;
     flag_table	judge_table[] =
     {
 	{ "killer",	0,		PLR_PKILLER,	"a killer" },
@@ -3733,7 +3741,7 @@ void do_judge(COMMAND_ARGS) {
 	{ "nothief",	PLR_THIEF,	0,		"not a thief" },
 	{ "innocent",	PLR_THIEF | PLR_PKILLER | PLR_LOSER,
 	  0,		"innocent" },
-	{ NULL }
+	{ (const char*) NULL }
     };
     flag_table	*the_flag;
     int	tflag;
@@ -3787,14 +3795,14 @@ void do_judge(COMMAND_ARGS) {
         victim->flags |= the_flag->bits_on;
 
         if(ch != victim) {
-            snprintf(buf, sizeof(buf), "You judge $N %s", the_flag->mesg);
+            snprintf(buf, sizeof(buf), "You judge $N %s", (const char*) the_flag->mesg);
             act(buf, FALSE, ch, NULL, victim, TO_CHAR);
-            snprintf(buf, sizeof(buf), "$n has judged you %s", the_flag->mesg);
+            snprintf(buf, sizeof(buf), "$n has judged you %s", (const char*) the_flag->mesg);
             act(buf, FALSE, ch, NULL, victim, TO_VICT);
         } else {
-            print_ch(ch, "You judge yourself %s\n\r", the_flag->mesg);
+            print_ch(ch, "You judge yourself %s\n\r", (const char*) the_flag->mesg);
         }
-        snprintf(buf, sizeof(buf), "$n has judged $N %s", the_flag->mesg);
+        snprintf(buf, sizeof(buf), "$n has judged $N %s", (const char*) the_flag->mesg);
         act(buf, FALSE, ch, NULL, victim, TO_WORLD_NOTVICT);
 
         if( (IS_SET( tflag, PLR_PKILLER) || IS_SET( tflag, PLR_LOSER) ||
@@ -3876,7 +3884,7 @@ void do_skills(COMMAND_ARGS) {
         return;
     }
 
-    if(!victim->skills) {
+    if(victim->skills.empty()) {
         send_to_char("They don't know nothing\n\r", ch);
         return;
     }
@@ -3893,7 +3901,7 @@ void do_skills(COMMAND_ARGS) {
                 sb.printf("%3d%c%-19s%s",
                           victim->skills[i].learned,
                           CanLearn(victim, skill) ? ' ' : '*',
-                          skill->name,
+                          (const char*) skill->name,
                           ((col++ % 3) == 2) ? "\n\r" : "   ");
             }
         }
@@ -3915,7 +3923,7 @@ void do_skills(COMMAND_ARGS) {
         victim->skills[sinfo->skill].learned = atoi(value);
 
     print_ch(ch, "%19s %3d%c\n\r",
-             sinfo->name,
+             (const char*) sinfo->name,
              victim->skills[sinfo->skill].learned,
              CanLearn(victim, sinfo) ? ' ' : '*');
 }

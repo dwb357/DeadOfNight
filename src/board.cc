@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/08/10 14:33:13 $
-*  $Revision: 1.38 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -54,8 +54,8 @@ typedef vector<Board*, collectable>::iterator board_iter;
 
 base_special_procedure::option_list	Board::mOptions[] = {
             BSP_INT("-max", Board::mMax, MAX_MSGS),
-            BSP_STR("-file", Board::mFilename, 0),
-            BSP_STR("-guild", Board::mGuildName, 0),
+            BSP_SSTR("-file", Board::mFilename, 0),
+            BSP_SSTR("-guild", Board::mGuildName, 0),
             BSP_INT("-read", Board::mRead, 0),
             BSP_INT("-write", Board::mWrite, 0),
             BSP_INT("-remove", Board::mRemove, 1),
@@ -67,8 +67,6 @@ Board::Board(obj_data* obj, const char*& options)
         : special_procedure<obj_data>(obj) {
     // set up default values
     mCount = 0;
-    mMsgs = 0;			// don't allocate yet
-    mHead = 0;			// ""
 
     mFlags = 0;			// nothing special
     mBuilder = false;
@@ -79,18 +77,15 @@ Board::Board(obj_data* obj, const char*& options)
         usage(obj);
 
     if(mGuildName) {
-        CGuild*	guild = CGuild::FindGuild(mGuildName);
+        CGuild*	guild = CGuild::FindGuild((const char*)mGuildName);
 
         if(!guild)
             print_log("board(%d): invalid guild: %s",
-                      ObjVnum(obj), mGuildName);
+                      ObjVnum(obj), (const char*) mGuildName);
         else
             mGuild = guild->Number();
     } else
         mGuild = 0;
-
-    mMsgs = new sstring_t[mMax];
-    CREATE(mHead, char*, mMax);
 
     gBoardList.push_back(this);
 }
@@ -102,17 +97,7 @@ void Board::usage(obj_data* obj) {
 }
 
 Board::~Board(void) {
-    for(int i = 0 ; i < mCount ; ++i) {
-        FREE(mHead[i]);
-    }
     kill_options(mOptions);
-    if(mMsgs)
-        delete[] mMsgs;
-    if(mHead)
-        FREE(mHead);
-
-    if(mFilename)
-        FREE(mFilename);
 
     for(board_iter i = gBoardList.begin() ; i < gBoardList.end() ; ++i) {
         if(*i == this)
@@ -183,14 +168,15 @@ bool Board::read(obj_data* obj, char_data* ch,
     }
 
     snprintf(buf, sizeof(buf), "$n reads message %d titled : %s.",
-             msg, mHead[msg - 1]);
+             msg, (const char*) mHead[msg - 1]);
     ring_log(NULL, "board %d: %s\n", ObjVnum(obj), buf);
     act(buf, TRUE, ch, 0, 0, TO_ROOM);
 
     string_block	sb;
 
     ring_log(NULL, "board %d: header\n", ObjVnum(obj));
-    sb.printf("Message %d : %s\n\r\n\r", msg, mHead[msg - 1]);
+    sb.printf("Message %d : %s\n\r\n\r", msg, (const char*) mHead[msg -
+1]);
 
     ring_log(NULL, "board %d: body ptr = 0x%x\n",
              ObjVnum(obj), mMsgs[msg - 1].data());
@@ -248,11 +234,12 @@ bool Board::write(obj_data* obj, char_data* ch,
 
     /* +7 is for a space and '()' around the character name and the " > ". */
     int len = strlen(arg) + strlen(GET_REAL_NAME(ch)) + strlen(tmstr) + 8;
-    CREATE(mHead[mCount], char, len);
 
-    snprintf(mHead[mCount], len, "/%s - %s/  %s",tmstr,GET_REAL_NAME(ch),arg);
+    char temp[len];
+    snprintf(temp, len, "/%s - %s/  %s",tmstr,GET_REAL_NAME(ch),arg);
 
-    mMsgs[mCount] = NULL;
+    mHead.push_back(temp);
+    mMsgs.push_back((const char*) 0);
 
     act("$n starts to write a message.", TRUE, ch, 0, 0, TO_ROOM);
     descriptor_data* tmp_desc = FindDescriptor(ch->desc);
@@ -301,7 +288,7 @@ bool Board::look(obj_data* obj, char_data* ch,
     } else {
         sb.printf("There are %d messages on the board.\n\r", mCount);
         for(int i = 0; i < mCount ; i++)
-            sb.printf("%-2d : %s\n\r", i + 1, mHead[i]);
+            sb.printf("%-2d : %s\n\r", i + 1, (const char*) mHead[i]);
     }
 
     sb.page_string(ch);
@@ -335,8 +322,6 @@ bool Board::remove(obj_data* obj, char_data* ch,
 
     ind = msg - 1;
 
-    FREE(mHead[ind]);
-
     for ( ; ind < mCount - 1 ; ind++) {
         mHead[ind] = mHead[ind + 1];
         mMsgs[ind] = mMsgs[ind + 1];
@@ -344,8 +329,8 @@ bool Board::remove(obj_data* obj, char_data* ch,
 
     mCount--;
 
-    mHead[mCount] = 0;
-    mMsgs[mCount] = 0;
+    mHead.pop_back();
+    mMsgs.pop_back();
 
     send_to_char("Message removed.\n\r", ch);
 
@@ -374,14 +359,14 @@ void Board::load(void) {
 
     name_file();
 
-    ring_log(NULL, "board %d: loading %s\n", ObjVnum(mData), mFilename);
+    ring_log(NULL, "board %d: loading %s\n", ObjVnum(mData), (const char*) mFilename);
 
     if((fp = fopen(mFilename, "r")) != NULL) {
         ring_log(NULL, "board %d: opened\n", ObjVnum(mData));
         if(fread(&ind, sizeof(int), 1, fp) != 1 || ind < 0 || ind > mMax || feof(fp)) {
             ring_log(NULL, "board %d: corrupt\n", ObjVnum(mData));
             print_log("Board-message file %s corrupt or nonexistent",
-                      mFilename);
+                      (const char*) mFilename);
         } else {
             mCount = ind;
 
@@ -393,24 +378,25 @@ void Board::load(void) {
                          ObjVnum(mData), mCount);
 
                 fread(&len, sizeof(int), 1, fp);
-                CREATE(mHead[ind], char, len);
+                char buf[len];
                 ring_log(NULL, "board %d: reading header: %d bytes\n",
                          ObjVnum(mData), len);
-                fread(mHead[ind], sizeof(char), len, fp);
+                fread(buf, sizeof(char), len, fp);
+                mHead.push_back(buf);
 
                 fread(&len, sizeof(int), 1, fp);
                 ring_log(NULL, "board %d: reading body: %d bytes\n",
                          ObjVnum(mData), len);
-                char buf[len];
-                fread(buf, sizeof(char), len, fp);
-                mMsgs[ind] = buf;
+                char buf2[len];
+                fread(buf2, sizeof(char), len, fp);
+                mMsgs.push_back(buf2);
             }
         }
 
         fclose(fp);
     } else {
         ring_log(NULL, "board %d: missing\n", ObjVnum(mData));
-        print_log("Board: Can't load %s: %s", mFilename, strerror(errno));
+        print_log("Board: Can't load %s: %s", (const char*) mFilename, strerror(errno));
     }
 
     mFlags |= loaded;
@@ -425,17 +411,22 @@ void Board::save(void) {
     name_file();
 
     if((fp = fopen(mFilename, "w")) == NULL) {
-        print_log("Board: Can't save %s: %s", mFilename, strerror(errno));
+        print_log("Board: Can't save %s: %s", (const char*)mFilename, strerror(errno));
         return;
     }
 
     fwrite(&mCount, sizeof(mCount), 1, fp);
 
     for (ind = 0; ind < mCount; ind++) {
-        len = strlen(mHead[ind]) + 1;
-        fwrite(&len, sizeof(int), 1, fp);
-        fwrite(mHead[ind], sizeof(char), len, fp);
-
+        if(mHead[ind]) {
+            len = strlen(mHead[ind]) + 1;
+            fwrite(&len, sizeof(int), 1, fp);
+            fwrite(mHead[ind], sizeof(char), len, fp);
+        } else {
+            len = 1;
+            fwrite(&len, sizeof(int), 1, fp);
+            fwrite("", sizeof(char), 1, fp);
+        }
         if(mMsgs[ind]) {
             len = strlen(mMsgs[ind]) + 1;
             fwrite(&len, sizeof(int), 1, fp);
@@ -456,7 +447,7 @@ void Board::name_file(void) {
     if(!mFilename) {
         char	buf[256];
         snprintf(buf, sizeof(buf), "board/%d", ObjVnum(mData));
-        mFilename = str_dup(buf);
+        mFilename = buf;
     }
 }
 

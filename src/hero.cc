@@ -1,9 +1,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/20 22:20:25 $
-*  $Revision: 1.25 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -38,7 +38,7 @@
 #define MAX_HEROES	40
 #define SHOW_HEROES	20
 
-struct hero_info {
+class hero_info {
 public:
     hero_info(char_data* ch) {
         char buf[MAX_STRING_LENGTH];

@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/07/11 01:49:04 $
-*  $Revision: 1.33 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -36,41 +36,31 @@ class SiteBan {
 public:
     SiteBan(bool allow, const char* site, const char* name, int trust, const char* comment) {
         mAllow = allow;
-        mSite = site ? str_dup(site) : 0;
-        mName = (name && *name) ? str_dup(name) : 0;
+        mSite = site;
+        mName = name;
         mTrust = trust;
-        mComment = comment ? str_dup(comment) : 0;
+        mComment = comment;
 
-        lcase(mSite);
-        lcase(mName);
+        mSite.lcase();
+        mName.lcase();
     }
     SiteBan(void) {
         mAllow = false;
-        mSite = NULL;
-        mName = NULL;
+        mSite = 0;
+        mName = 0;
         mTrust = 0;
         mComment = 0;
 
-        lcase(mSite);
-        lcase(mName);
     }
     SiteBan(const SiteBan& src) {
         mAllow = src.mAllow;
-        mSite = src.mSite ? str_dup(src.mSite) : 0;
-        mName = src.mName ? str_dup(src.mName) : 0;
+        mSite = src.mSite;
+        mName = src.mName;
         mTrust = src.mTrust;
-        mComment = src.mComment ? str_dup(src.mComment) : 0;
+        mComment = src.mComment;
 
-        lcase(mSite);
-        lcase(mName);
     }
     ~SiteBan(void) {
-        if(mSite)
-            FREE(mSite);
-        if(mName)
-            FREE(mName);
-        if(mComment)
-            FREE(mComment);
     }
 
     static void read(const char* file = BAN_FILE);
@@ -97,10 +87,10 @@ private:
                  int trust) const;
 
     bool	mAllow;		// is this an "allow" as opposed to "deny"
-    char*	mSite;		// site pattern this refers to
+    sstring_t	mSite;		// site pattern this refers to
     int		mTrust;		// trust required for match (-1 for new)
-    char*	mName;		// char name to apply
-    char*	mComment;	// miscellaneous information
+    sstring_t	mName;		// char name to apply
+    sstring_t	mComment;	// miscellaneous information
 
     typedef list<SiteBan*, collectable>	ban_list;
     typedef ban_list::iterator		iterator;
@@ -183,16 +173,16 @@ bool SiteBan::allow(CheckBans check,
         for(it = gAllows.begin() ; it != gAllows.end() ; ++it)
             if(wild_cmp((**it).mSite, site)) {
                 print_log("connection(%s) allowed by %s",
-                          site, (**it).mSite);
+                          site, (const char*) (**it).mSite);
                 return true;
             }
 
         for(it = gDenies.begin() ; it != gDenies.end() ; ++it) {
             if(wild_cmp((**it).mSite, site) &&
-                    (**it).mName == NULL &&
+                    !(**it).mName &&
                     (**it).mTrust == -1) {
                 print_log("connection(%s) denied by %s",
-                          site, (**it).mSite);
+                          site, (const char*) (**it).mSite);
                 return false;
             }
         }
@@ -211,7 +201,7 @@ bool SiteBan::allow(CheckBans check,
         if((**it).applies(site, name, trust)) {
             print_log("%s(%s) allowed by %s",
                       check == checkCreate ? "create" : "login",
-                      site, (**it).mSite);
+                      site, (const char*) (**it).mSite);
             return true;
         }
 
@@ -220,7 +210,7 @@ bool SiteBan::allow(CheckBans check,
         if((**it).applies(site, name, trust)) {
             print_log("%s(%s) denied by %s",
                       check == checkCreate ? "create" : "login",
-                      site, (**it).mSite);
+                      site, (const char*) (**it).mSite);
             return false;
         }
 
@@ -281,27 +271,21 @@ bool SiteBan::read(istream& str) {
         goto gobble;
     }
 
-    if(0 != mSite)
-        FREE(mSite);
     str >> buf;
-    mSite = str_dup(buf);
+    mSite = buf;
 
     str >> mTrust;
 
     str >> buf;
-    if(0 != mName)
-        FREE(mName);
     if(*buf != '*')
-        mName = str_dup(buf);
+        mName = buf;
 
     str.getline(buf, sizeof(buf));
-    if(0 != mComment)
-        FREE(mComment);
     if(*buf != 0)
-        mComment = str_dup(buf);
+        mComment = buf;
 
-    lcase(mSite);
-    lcase(mName);
+    mSite.lcase();
+    mName.lcase();
 
     return true;
 
@@ -312,10 +296,10 @@ gobble:
 }
 
 bool SiteBan::write(ostream& str) const {
-    str << (mAllow ? "allow " : "deny ") << mSite << ' ' << mTrust;
-    str << ' ' << (mName ? mName : "*");
+    str << (mAllow ? "allow " : "deny ") << (const char*) mSite << ' ' << mTrust;
+    str << ' ' << (mName ? (const char*) mName : "*");
     if(mComment)
-        str << ' ' << mComment;
+        str << ' ' << (const char*) mComment;
 
     return true;
 }

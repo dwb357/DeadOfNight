@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/06/28 02:29:14 $
-*  $Revision: 1.74 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -102,9 +102,7 @@ public:
     }
     
     ~SongInfo() {
-        delete title;
         while (!lines.empty()) {
-            delete lines.back();
             lines.pop_back();
         }
     }
@@ -130,6 +128,7 @@ public:
     // in a strange mixture of dynamic from files and static from
     // code, but oh well...
     static void		boot(const char* file);
+    static void		unboot(const char* file);
 
     // locate a song.  These differ from the LocateBy... methods in
     // that they verify that it really is a song we're dealing with
@@ -142,12 +141,12 @@ public:
         return min_usesmana;
     }
 
-    const char*		title;			// a little bit nicer name
+    sstring_t		title;			// a little bit nicer name
     dword		flags;			// any applicable flags
     int			tempo;			// how fast it'll be sung
     int			instrument;		// instrument required
     int			duration;		// how long affect lasts
-    vector<const char*, collectable>	lines;	// the actual song itself
+    vector<sstring_t, collectable>	lines;	// the actual song itself
 }
 ;
 
@@ -241,7 +240,7 @@ retry:
         if(song->title)
             print_log("Song reinited: %d", vnum);
 
-        song->title = fread_string(fp);
+        song->title.fread(fp);
 
         ptr = fgets(buf, sizeof(buf), fp);
         GETN(song->tempo);
@@ -259,16 +258,82 @@ retry:
             while(*ptr == '\r')
                 ptr++;
 
-            song->lines.push_back(str_dup(ptr));
+            song->lines.push_back(ptr);
         } while((ptr = strtok(NULL, "\n")));
 
         /* eliminate any trailing blank lines */
-        while(!song->lines.empty() && (*song->lines.back()) == '\0') {
-            delete song->lines.back();
+        while(!song->lines.empty() && !(song->lines.back())) {
             song->lines.pop_back();
         }
 
-        FREE(lines);
+        delete[] lines;
+    }
+}
+
+//FIXME: - talk about a cludge! :P
+void SongInfo::unboot(const char* file) {
+    FILE*	fp;
+    char	buf[MAX_STRING_LENGTH];
+    int		vnum = -1;
+
+    //opening files in order to know what to erase - whatever next!
+    if(!(fp = fopen(file, "r"))) {
+        print_log("%s: %s", file, strerror(errno));
+        return;
+    }
+
+    // did i mention cludge yet?
+    while(fgets(buf, sizeof(buf), fp) != NULL && buf[0] != '$') {
+retry:
+        if(buf[0] != '#')
+            log_expect(file, vnum, "#", buf);
+
+        char* ptr = buf + 1;
+        GETN(vnum);
+
+        // get the info!
+        SongInfo*	song = find(vnum);
+
+        if(!song) {
+            print_log("Unknown song #%d", vnum);
+
+            while(fgets(buf, sizeof(buf), fp) != NULL &&
+                    buf[0] != '$' &&
+                    buf[0] != '#')
+                ;
+
+            if(buf[0] == '#')
+                goto retry;
+
+            break;
+        }
+
+        // move along - nothing to see here.
+        char* lines = fread_string(fp);
+        delete[] lines;
+
+        // hope this works! :)
+        song->title = 0;
+
+        // move along - nothing to see here.
+        ptr = fgets(buf, sizeof(buf), fp);
+        GETN(song->tempo);
+        GETN(song->duration);
+        GETN(song->flags);
+        if(IS_SET(song->flags, SONG_INSTRUMENT)) {
+            GETN(song->instrument);
+        } else
+            song->instrument = 0;
+
+        // move along - nothing to see here.
+        lines = fread_string(fp);
+        delete[] lines;
+        
+        /* free the memory we came to free */
+        while(!song->lines.empty()) {
+            song->lines.pop_back();
+        }
+
     }
 }
 
@@ -284,7 +349,7 @@ void SongInfo::sing(char_data* ch, const char* args) {
     }
 
     // make sure we've learned it at least a little
-    if(!ch->skills  || !ch->skills[skill].learned) {
+    if(ch->skills.empty()  || !ch->skills[skill].learned) {
         send_to_char("You haven't learned it yet.\n\r", ch);
         return;
     }
@@ -456,7 +521,9 @@ void boot_songs(const char* file) {
 
 // doesn't do anything for now, conceptually should go through and
 // unload all the string info
-void unload_songs(void) {
+// indeed it should - so it shall... :)
+void unload_songs(const char* file) {
+    SongInfo::unboot(file);
 }
 
 SongInfo* SongInfo::find(const char* name) {
@@ -473,12 +540,12 @@ SongInfo* SongInfo::find(int num) {
 
 
 bardic_event_t::bardic_event_t(char_data* singer, SongInfo* song, int line)
-        : event_t("sing: %s %s", GET_NAME(singer), song->title) {
+        : event_t("sing: %s %s", GET_NAME(singer), (const char*) song->title) {
     m_song = song;
     m_line = line;
     m_singer = singer->Ident();
 
-    singer->timers[SING_TIMER] = this;	// only one song at a time!
+    singer->timers[SING_TIMER] = this->EventIdent();	// only one song at a time!
 
     if(IS_SET(song->flags, SONG_INTERRUPTIBLE))
         SET_BIT(singer->mob_act, ACT_INTER);
@@ -1688,7 +1755,7 @@ void do_sing(COMMAND_ARGS) {
     SongInfo*		song;
 
     // can they actually sing?
-    if(!ch->skills || !ch->skills[SKILL_SING].learned || !IsHumanoid(ch)) {
+    if(ch->skills.empty() || !ch->skills[SKILL_SING].learned || !IsHumanoid(ch)) {
         // if not fall back to the old emote
         do_action(ch, argument, 129);
         return;
@@ -1736,8 +1803,8 @@ void do_songs(COMMAND_ARGS) {
         if(song->type() == SPELL_TYPE_SONG && song->title)
             sb.printf(" %3d  %-15s %s\n\r",
                       song->min_level[BARD_LEVEL_IND],
-                      song->name,
-                      song->title);
+                      (const char*) song->name,
+                      (const char*) song->title);
     }
 
     sb.page_string(ch);
@@ -1789,7 +1856,7 @@ public:
     swindle_event(char_data* ch) : event_t("swindler: %s", GET_NAME(ch)) {
         mIdent = ch->Ident();
         SET_BIT(ch->mob_act, ACT_SWINDLER);
-        ch->timers[SWINDLE_TIMER] = this;
+        ch->timers[SWINDLE_TIMER] = this->EventIdent();
     }
 
     ~swindle_event(void) {
@@ -1797,7 +1864,7 @@ public:
 
         if(ch) {
             REMOVE_BIT(ch->mob_act, ACT_SWINDLER);
-            ch->timers[SWINDLE_TIMER] = NULL;
+            ch->timers[SWINDLE_TIMER] = 0;
         }
     }
 
@@ -1826,8 +1893,9 @@ void MakeSwindler(char_data* ch, char_data* victim) {
 
     if(!ch->timers[SWINDLE_TIMER])
         new swindle_event(ch);
-
-    ch->timers[SWINDLE_TIMER]->queue(next_pulse(PULSE_PER_MUD_HOUR * 24),
+    event_t* temp;
+    if (FindTypedEvent(ch->timers[SWINDLE_TIMER],temp))
+        temp->queue(next_pulse(PULSE_PER_MUD_HOUR * 24),
                                      true);
 }
 

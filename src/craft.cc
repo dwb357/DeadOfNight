@@ -2,9 +2,9 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:46 $
-*  $Revision: 1.25 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -109,8 +109,9 @@ void craft_event::requeue(void) {
 }
 
 void abort_craft(char_data* ch) {
-    if(ch->timers[CRAFT_TIMER])
-        ch->timers[CRAFT_TIMER]->abort();
+    event_t* event;
+    if(ch->timers[CRAFT_TIMER] && FindTypedEvent(ch->timers[CRAFT_TIMER],event))
+        event->abort();
 }
 
 void do_abort(COMMAND_ARGS) {
@@ -126,6 +127,8 @@ void do_abort(COMMAND_ARGS) {
 
 
 void do_craft(COMMAND_ARGS) {
+
+booted=false; // static init of sstring_t, dont worry about freeing.
     static craft_types_t	craft_types[] = {
                                              { "arrow",	craft_arrow,		OBJ_ARROW	},
                                              { "bow",	craft_bow,		OBJ_BOW		},
@@ -135,8 +138,10 @@ void do_craft(COMMAND_ARGS) {
                                              { "pipes",	craft_instrument,	OBJ_PIPES	},
                                              { "harp",	craft_instrument,	OBJ_HARP	},
                                              { "drum",	craft_instrument,	OBJ_DRUM	},
-                                             { NULL,		NULL }
+                                             { (const char*) NULL,		NULL }
                                          };
+booted=true;
+
     craft_types_t*	type;
     char buf[MAX_INPUT_LENGTH];
 
@@ -155,6 +160,6 @@ void do_craft(COMMAND_ARGS) {
 
     send_to_char("You can craft one of:\n\r", ch);
     for(type = craft_types ; type->name ; type++)
-        print_ch(ch, "\t%s\n\r", type->name);
+        print_ch(ch, "\t%s\n\r", (const char*) type->name);
 }
 

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:16 $
-*  $Revision: 1.21.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -36,21 +36,22 @@
 typedef	vector<social_messg, collectable>	soc_mess_list_t;
 soc_mess_list_t	soc_mess_list;
 
-struct pose_type {
+class pose_type {
+public:
     int level;			/* minimum level for poser */
-    char *poser_msg[MAX_CLASS];		/* message to poser        */
-    char *room_msg[MAX_CLASS];		/* message to room         */
-}
-pose_messages[MAX_MESSAGES];
+    sstring_t poser_msg[MAX_CLASS];		/* message to poser        */
+    sstring_t room_msg[MAX_CLASS];		/* message to room         */
+};
+
+typedef	vector<pose_type, collectable>	pose_mess_list_t;
+pose_mess_list_t	pose_messages;
 
 static int pose_count;
 
 
-#define fread_action(fl)	__fread_action(fl, __FILE__, __LINE__)
-char *__fread_action(FILE *fl, char* file, int line) {
+void fread_action(FILE *fl, sstring_t& target) {
     char buf[MAX_STRING_LENGTH];
 
-    for (;;) {
         fgets(buf, MAX_STRING_LENGTH, fl);
         if (feof(fl)) {
             log("Fread_action - unexpected EOF.");
@@ -58,38 +59,17 @@ char *__fread_action(FILE *fl, char* file, int line) {
         }
 
         if (*buf == '#')
-            return(0);
+            target = 0;
         else {
             int len = strlen(buf);
 
             buf[len - 1] = 0;
-            return __strdup(buf, file, line);
+            target = buf;
         }
-    }
 }
 
 
 void kill_social_messages(void) {
-    soc_mess_list_t::iterator it;
-
-    for(it = soc_mess_list.begin() ; it != soc_mess_list.end() ; ++it) {
-        if((*it).char_no_arg)
-            FREE((*it).char_no_arg);
-        if((*it).others_no_arg)
-            FREE((*it).others_no_arg);
-        if((*it).char_found)
-            FREE((*it).char_found);
-        if((*it).others_found)
-            FREE((*it).others_found);
-        if((*it).vict_found)
-            FREE((*it).vict_found);
-        if((*it).not_found)
-            FREE((*it).not_found);
-        if((*it).char_auto)
-            FREE((*it).char_auto);
-        if((*it).others_auto)
-            FREE((*it).others_auto);
-    }
 
     soc_mess_list.erase(soc_mess_list.begin(), soc_mess_list.end());
 }
@@ -116,21 +96,21 @@ void boot_social_messages(void) {
         fscanf(fl, " %d ", &mesg->hide);
         fscanf(fl, " %d \n", &mesg->min_victim_position);
 
-        mesg->char_no_arg = fread_action(fl);
-        mesg->others_no_arg = fread_action(fl);
+        fread_action(fl, mesg->char_no_arg);
+        fread_action(fl, mesg->others_no_arg);
 
-        mesg->char_found = fread_action(fl);
+        fread_action(fl, mesg->char_found);
 
         /* if no char_found, the rest is to be ignored */
         if (mesg->char_found) {
-            mesg->others_found = fread_action(fl);
-            mesg->vict_found = fread_action(fl);
+            fread_action(fl, mesg->others_found);
+            fread_action(fl, mesg->vict_found);
 
-            mesg->not_found = fread_action(fl);
+            fread_action(fl, mesg->not_found);
 
-            mesg->char_auto = fread_action(fl);
+            fread_action(fl, mesg->char_auto);
 
-            mesg->others_auto = fread_action(fl);
+            fread_action(fl, mesg->others_auto);
         }
 
         soc_mess_list.push_back(mess);
@@ -256,17 +236,8 @@ void do_insult(COMMAND_ARGS) {
 }
 
 void kill_pose_messages(void) {
-    int cnt, clss;
-    pose_type	*msg;
+    pose_messages.erase(pose_messages.begin(),pose_messages.end());
 
-    for(msg = pose_messages, cnt = pose_count ; cnt > 0 ; msg++, --cnt) {
-        for(clss = 0 ; clss < 4 ; clss++) {
-            if(msg->poser_msg[clss])
-                FREE(msg->poser_msg[clss]);
-            if(msg->room_msg[clss])
-                FREE(msg->room_msg[clss]);
-        }
-    }
 }
 
 void boot_pose_messages(void) {
@@ -278,16 +249,17 @@ void boot_pose_messages(void) {
         perror("boot_pose_messages");
         exit(0);
     }
-
+    pose_type temp;
     for (counter = 0;counter<MAX_MESSAGES;counter++) {
-        pose_messages[counter].level=-1;
-        fscanf(fl, " %d ", &pose_messages[counter].level);
-        if (pose_messages[counter].level < 0)
+        temp.level=-1;
+        fscanf(fl, " %d ", &temp.level);
+        if (temp.level < 0)
             break;
         for (clss = 0;clss < NCLASS;clss++) {
-            pose_messages[counter].poser_msg[clss] = fread_action(fl);
-            pose_messages[counter].room_msg[clss] = fread_action(fl);
+            fread_action(fl, temp.poser_msg[clss]);
+            fread_action(fl, temp.room_msg[clss]);
         }
+        pose_messages.push_back(temp);
     }
     pose_count = counter;
 

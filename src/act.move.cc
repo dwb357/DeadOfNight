@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/09/07 10:17:04 $
-*  $Revision: 1.75 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -100,7 +100,7 @@ int ValidMove(char_data *ch, int cmd) {
 
     if(!rp) {
         print_log("bogus exit %s from %d to %d",
-                  dirs[cmd], ch->in_room, exitp->to_room);
+                  (const char*) dirs[cmd], ch->in_room, exitp->to_room);
         return FALSE;
     }
 
@@ -629,14 +629,14 @@ void liquid_move(char_data *ch, int was_in, int dir) {
     if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
         if (flag)
             print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
-                     PERS(ch, tmp_ch), dir_desc[dir]);
+                     PERS(ch, tmp_ch), (const char*) dir_desc[dir]);
         else {
             if( MobVnum(ch) != VAMPIRE_MIST )
                 print_ch(tmp_ch, "%s slithers off %s.\n\r",
-                         PERS(ch, tmp_ch), dir_desc[dir]);
+                         PERS(ch, tmp_ch), (const char*) dir_desc[dir]);
             else
                 print_ch( tmp_ch, "%s drifts off %s.\n\r",
-                          PERS(ch, tmp_ch), dir_desc[dir]);
+                          PERS(ch, tmp_ch), (const char*) dir_desc[dir]);
         }
     }
     END;
@@ -645,14 +645,14 @@ void liquid_move(char_data *ch, int was_in, int dir) {
     if (ch!=tmp_ch && AWAKE(tmp_ch) && CAN_SEE(tmp_ch, ch)) {
         if (flag)
             print_ch(tmp_ch,"%s seeps between the cracks %s.\n\r",
-                     PERS(ch, tmp_ch), dir_from[dir]);
+                     PERS(ch, tmp_ch), (const char*) dir_from[dir]);
         else {
             if( MobVnum(ch) != VAMPIRE_MIST )
                 print_ch(tmp_ch, "%s slithers in %s.\n\r",
-                         PERS(ch, tmp_ch), dir_from[dir]);
+                         PERS(ch, tmp_ch), (const char*) dir_from[dir]);
             else
                 print_ch(tmp_ch, "%s drifts in %s.\n\r",
-                         PERS(ch, tmp_ch), dir_from[dir]);
+                         PERS(ch, tmp_ch), (const char*) dir_from[dir]);
         }
     }
     END;
@@ -679,18 +679,18 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total) {
 
     if((mount = FindChar(MOUNTED(ch))) != NULL) {
         snprintf(buf[0], sizeof(buf[0]), "Someone leaves %s, riding on someone.\n\r",
-                 dirs[dir]);
+                 (const char*) dirs[dir]);
         snprintf(buf[1], sizeof(buf[1]), "%s leaves %s, riding on someone.\n\r",
-                 capitalize(ch->short_descr.data()), dirs[dir]);
+                 capitalize(ch->short_descr.data()), (const char*) dirs[dir]);
         snprintf(buf[2], sizeof(buf[2]), "Someone leaves %s, riding on %s.\n\r",
-                 dirs[dir], mount->short_descr.data());
+                 (const char*) dirs[dir], mount->short_descr.data());
         snprintf(buf[3], sizeof(buf[3]), "%s leaves %s, riding on %s.\n\r",
-                 capitalize(ch->short_descr.data()), dirs[dir],
+                 capitalize(ch->short_descr.data()), (const char*) dirs[dir],
                  mount->short_descr.data());
     } else {
-        snprintf(buf[0], sizeof(buf[0]), "Someone leaves %s.\n\r", dirs[dir]);
+        snprintf(buf[0], sizeof(buf[0]), "Someone leaves %s.\n\r", (const char*) dirs[dir]);
         snprintf(buf[1], sizeof(buf[1]), "%s leaves %s.\n\r",
-                 capitalize(ch->short_descr.data()), dirs[dir]);
+                 capitalize(ch->short_descr.data()), (const char*) dirs[dir]);
     }
 
     CHAR_IN_GDLIST(tmp_ch, real_roomp(was_in)->people)
@@ -709,18 +709,18 @@ void DisplayMove(char_data *ch, int dir, int was_in, int total) {
 
     if((mount = FindChar(MOUNTED(ch))) != NULL) {
         snprintf(buf[0], sizeof(buf[0]), "Someone arrives %s, riding on someone.\n\r",
-                 dir_from[dir]);
+                 (const char*) dir_from[dir]);
         snprintf(buf[1], sizeof(buf[1]), "%s arrives %s, riding on someone.\n\r",
-                 capitalize(ch->short_descr.data()), dir_from[dir]);
+                 capitalize(ch->short_descr.data()), (const char*) dir_from[dir]);
         snprintf(buf[2], sizeof(buf[2]), "Someone arrives %s, riding on %s.\n\r",
-                 dir_from[dir], mount->short_descr.data());
+                 (const char*) dir_from[dir], mount->short_descr.data());
         snprintf(buf[3], sizeof(buf[3]), "%s arrives %s, riding on %s.\n\r",
-                 capitalize(ch->short_descr.data()), dir_from[dir],
+                 capitalize(ch->short_descr.data()), (const char*) dir_from[dir],
                  mount->short_descr.data());
     } else {
-        snprintf(buf[0], sizeof(buf[0]), "Someone arrives %s.\n\r", dir_from[dir]);
+        snprintf(buf[0], sizeof(buf[0]), "Someone arrives %s.\n\r", (const char*) dir_from[dir]);
         snprintf(buf[1], sizeof(buf[1]), "%s arrives %s.\n\r",
-                 capitalize(ch->short_descr.data()), dir_from[dir]);
+                 capitalize(ch->short_descr.data()), (const char*) dir_from[dir]);
     }
 
     CHAR_IN_GDLIST(tmp_ch, real_roomp(ch->in_room)->people)

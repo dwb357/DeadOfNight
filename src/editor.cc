@@ -1,9 +1,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:17 $
-*  $Revision: 1.19.2.2 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -284,7 +284,7 @@ void editor_replace_lines(descriptor_data* d,
 
     for(dst = lineNo1 ; dst <= lineNo2 ; dst++)
         if(lines[dst])
-            FREE(lines[dst]);
+            delete[] lines[dst];
 
     if(repl)
         dst = lineNo1 + 1;
@@ -327,7 +327,7 @@ int split_lines(descriptor_data* d, char* lines[], int max_lines) {
             break;
 
         case '\n':
-            CREATE(lines[endLineNo], char, end - ptr + 1);
+            lines[endLineNo] = new char[end - ptr + 1];
             strncpy(lines[endLineNo], ptr, end - ptr);
             lines[endLineNo++][end - ptr] = 0;
             ptr = ++end;
@@ -362,7 +362,7 @@ int merge_lines(descriptor_data* d, char** lines, int line_cnt) {
         if(lines[i]) {
             strncat(ptr, lines[i],size+1);
             strncat(ptr, "\n\r",size +1);
-            FREE(lines[i]);
+            delete[] lines[i] ;
         }
 
 
@@ -376,7 +376,7 @@ int merge_lines(descriptor_data* d, char** lines, int line_cnt) {
 
 void kill_lines(char** lines) {
     while(*lines) {
-        FREE(*lines);
+        delete[] *lines;
         lines++;
     }
 }

@@ -6,9 +6,9 @@
 *  Usage: Various routines for moving about objects/players               *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:25 $
-*  $Revision: 1.25.4.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "events.h"
@@ -30,7 +30,8 @@ affected_type* find_affect(game_data* ch, short skill);
 
 class affected_type : public event_t {
 public:
-    struct raw_affect {
+    class raw_affect {
+    public:
         byte m_location;	/* Tells which ability to change(APPLY_XXX)*/
         dword m_modifier;	/* This is added to apropriate ability     */
         FLAGS m_bitvector;	/* Tells which bits to set (AFF_XXX)       */

@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/06/22 07:42:42 $
-*  $Revision: 1.96 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -542,5 +542,5 @@ command_info cmd_list[] = {
                                      { "legendlist", 461, WHILE_DEAD, do_legendlist, 0, 0 },
                                      { "isay", 462, WHILE_RESTING | whMounted | whFighting | whBusy , do_comm, 2, 0 },
 
-                                     { 0 }
+                                     { (const char*) 0 }
                                  };

@@ -1,8 +1,8 @@
 /*
 *  Legend.cc - based off hero.cc - Gareth Pearce
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.6 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -44,7 +44,7 @@ bool is_legend( char_data *ch) {
     return IS_SET(rch->flags,PLR_LEGEND);
 }
 
-struct legend_info {
+class legend_info {
 public:
     legend_info(char_data* ch) {
         char buf[MAX_STRING_LENGTH];

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/06/23 13:04:55 $
-*  $Revision: 1.49 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -91,10 +91,10 @@ protected:
     virtual obj_data*	ActionTargetObj(char_data* s, char* mesg);
 
 protected:
-    const char*		mName;
+    sstring_t		mName;
     int			mKey;
     int			mMana;
-    const char*		mMesgFormat;
+    sstring_t		mMesgFormat;
     int			mNoisy;
     int			mFlag;
 };
@@ -202,10 +202,10 @@ void Channel::Use(char_data *ch, const char *argument, int cmd) {
 void Channel::Toggle(char_data* ch) {
     if(IS_SET(ch->channels, mFlag)) {
         REMOVE_BIT(ch->channels, mFlag);
-        print_ch(ch, "You will now hear the %s channel.\n\r", mName);
+        print_ch(ch, "You will now hear the %s channel.\n\r", (const char*) mName);
     } else {
         SET_BIT(ch->channels, mFlag);
-        print_ch(ch, "You will not hear the %s channel anymore.\n\r", mName);
+        print_ch(ch, "You will not hear the %s channel anymore.\n\r", (const char*) mName);
     }
 }
 
@@ -339,7 +339,7 @@ void Channel::ActionAll(char_data* ch, const char* mesg) {
     if(action->char_found) {
         only_argument(mesg, buf);
         if((targ = ActionTarget(ch, buf)) == NULL && !action->others_no_arg) {
-            print_ch(ch, "%s\n\r", action->not_found);
+            print_ch(ch, "%s\n\r", (const char*) action->not_found);
             return;
         }
     } else
@@ -439,7 +439,7 @@ void Channel::Emote(char_data* ch, char_data* vict, char* tokens[], game_data* o
         name = capitalize(GET_NAME(ch));
         snprintf(poly, sizeof(poly), " (%s) ", GET_REAL_NAME(ch));
     }
-    sb.printf("[%s] ",mName);    
+    sb.printf("[%s] ", (const char*) mName);    
     sb.append(name);
     sb.append(poly);
 
@@ -535,7 +535,7 @@ void Channel::Action(char_data* ch, char_data* vict,
 
     expand_act(vict, format, buf, sizeof(buf), ch, NULL, target);
 
-    print_ch(vict, "[%s] %s\n\r", mName, buf);
+    print_ch(vict, "[%s] %s\n\r", (const char*) mName, buf);
 }
 
 //

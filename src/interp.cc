@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:12 $
-*  $Revision: 1.108 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -200,8 +200,8 @@ void command_interpreter(char_data *ch, char *argument, int expand) {
     if(*argument == 0)		// check null command
         return;
 
-    if(expand && ch->aliases)
-        input = ch->aliases->Expand(argument, expanded, sizeof(expanded));
+    if(expand && !ch->aliases.empty())
+        input = ch->aliases.Expand(argument, expanded, sizeof(expanded));
     else
         input = argument;
 
@@ -382,13 +382,14 @@ int parse_name(const char *arg, char *name) {
 
 /* returns true if name is the name of a mob */
 
-struct con_state {
+class con_state {
+public:
     int echo;
-    const char* mesg;
+    sstring_t mesg;
 }
 con_states[] =
     {
-        { 1, NULL},					// CON_PLAYING
+        { 1, (const char*) 0},					// CON_PLAYING
         { 1, "Name: "},				// CON_NAME
         { 0, "Password: "},				// CON_PASSWORD
         { 0, "New Character, Verify Password: "},	// CON_CONFIRM
@@ -396,8 +397,8 @@ con_states[] =
         { 1, "Type Enter to Continue:"},		// CON_MOTD
         { 1, "Type Enter to Continue:"},		// CON_IMOTD
         { 1, "Site Authorization, please wait:" },	// CON_IDENTD
-        { 1, NULL },				// CON_RECONNECT
-        { 1, NULL }					// CON_GREETING
+        { 1, (const char*) 0 },				// CON_RECONNECT
+        { 1, (const char*) 0 }					// CON_GREETING
     };
 
 void set_connected(descriptor_data* d, int state) {

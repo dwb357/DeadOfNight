@@ -4,20 +4,20 @@
 /*
 * Copyright 1997 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.9.4.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #ifndef DB_H
 #include "db.h"
 #endif
 
-typedef struct {
+class rent_info_t {
+public:
     int	normal;
     int	limited;
-}
-rent_info_t;
+};
 
 char_data* LoadChar(char_data* ch, const char* name, int parts);
 int SaveChar(char_data* recept, char_data* ch,

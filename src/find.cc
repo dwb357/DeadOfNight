@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:25 $
-*  $Revision: 1.25.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -474,23 +474,26 @@ obj_data *get_obj_vis_world(char_data *ch, const char *name, int *count, game_te
     return NULL;
 }
 
-struct search_data {
+class search_data {
+public:
     int j;
     int number;
     bool done;
-    const char* name;
-    char_data* ch;
+    sstring_t name;
+    GAMEDATA ch;
     game_test_func func;
-    room_data* answer;
+    dword answer;
 };
 
 void room_name_search(int num,room_data* room, void* data) {
     search_data* blah=(search_data*)data;
+    char_data* ch = FindChar(blah->ch);
     if (!blah->done) 
-        if (!str_cmp(blah->name, room->name) && (*(blah->func))(blah->ch, room))
+        if (!blah->name.compare(room->name) && (*(blah->func))(ch,
+room))
             if (++(blah->j)==blah->number) {
                 blah->done=true;
-                blah->answer=room;
+                blah->answer=room->number;
                 return;
             }
 }
@@ -505,13 +508,13 @@ room_data *get_room_vis_world(char_data *ch, const char *name, int *count, game_
     data.number=number;
     data.name=name;
     data.done=false;
-    data.answer=NULL;
+    data.answer=0;
     data.func=test;
-    data.ch=ch;
+    data.ch=ch->Ident();
 
     room_iterate(room_name_search,&data);
     if (data.done)
-        return data.answer;
+        return real_roomp(data.answer);
     if (count)
         *count = data.j;
 
@@ -625,13 +628,15 @@ obj_data *get_obj_vis_accessible(char_data *ch, const char *name, game_test_func
 
 int generic_find(const char *arg, int bitvector, char_data *ch,
                  char_data **tar_ch, obj_data **tar_obj) {
-    static const char *ignore[] = {
+booted=false;
+    static const sstring_t ignore[] = {
                                       "the",
                                       "in",
                                       "on",
                                       "at",
                                       "\n"
                                   };
+booted=true;
     char name[256];
 
     if(tar_ch)

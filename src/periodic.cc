@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.80.2.2 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -294,7 +294,7 @@ public:
     food_event(char_data* player)
             : event_t("food: %s", GET_NAME(player)) {
         m_player = player->Ident();
-        player->timers[FOOD_TIMER] = this;
+        player->timers[FOOD_TIMER] = this->EventIdent();
     }
     ~food_event(void) {
         char_data*	ch = FindChar(m_player);
@@ -374,7 +374,7 @@ public:
         m_rate = rate/PULSE_PER_MUD_HOUR;
         m_carry_rate = rate%PULSE_PER_MUD_HOUR;
         m_carry=0;
-        player->timers[which] = this;
+        player->timers[which] = this->EventIdent();
 
         linkcheck();
     }
@@ -398,7 +398,7 @@ public:
     void linkcheck(void) {
         char_data*		ch = FindChar(m_player);
 
-        if(!ch || (ch->timers[m_which] == this))
+        if(!ch || (ch->timers[m_which] == this->EventIdent()))
             return;
 
         log("link check failed");
@@ -463,7 +463,10 @@ void update_one_regen(char_data* ch, int index,
 
     if(gain == 0 || cur >= max) {				// fully healed, cancel any events
         if(ch->timers[index]) {
-            delete ch->timers[index];
+            event_t* temp;
+            FindTypedEvent(ch->timers[index], temp);
+            if (temp)
+                delete temp;
             ch->timers[index] = 0;
         }
 
@@ -476,8 +479,8 @@ void update_one_regen(char_data* ch, int index,
             gain = bound(PULSE_PER_MUD_HOUR, gain, PULSE_PER_MUD_HOUR*PULSE_PER_MUD_HOUR);
         } else
             gain = PULSE_PER_MUD_HOUR;
-
-        if(!(event = (regen_event*) ch->timers[index])) {			// not yet healing, queue new event
+        
+        if(!(event = FindTypedEvent(ch->timers[index], event))) {			// not yet healing, queue new event
             event = new regen_event(ch, index, gain);
             event->queue(next_pulse(gain/PULSE_PER_MUD_HOUR), TRUE);
         } else if(event->rate() != gain) {			// already healing, update when

@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.12 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -29,8 +29,8 @@ void KillParseTable(parse_table* parse) {
             KillParseTable(parse->entries[i].next);
     }
 
-    FREE(parse->entries);
-    FREE(parse);
+    delete[] parse->entries;
+    delete parse;
 }
 
 parse_table* MakeParseTable(int range, parse_hash_func hash) {
@@ -38,8 +38,8 @@ parse_table* MakeParseTable(int range, parse_hash_func hash) {
     parse_entry*	entry;
     int			i;
 
-    CREATE(table, parse_table, 1);
-    CREATE(table->entries, parse_entry, range);
+    table = new parse_table;;
+    table->entries = new parse_entry[range];
     table->range = range;
     table->hash = hash;
 
@@ -64,7 +64,7 @@ void DumpParseTable(parse_table* table, int indent) {
         if(entry->key) {
             fprintf(stderr, "%.*s%2d - %s\n", indent,
                     "                                               ",
-                    entry->same_len, entry->key);
+                    entry->same_len, (const char*) entry->key);
             if(entry->next)
                 DumpParseTable(entry->next, indent + 2);
         }
@@ -72,7 +72,7 @@ void DumpParseTable(parse_table* table, int indent) {
 }
 
 void AddParseEntry(parse_table* tableP,
-                   char* key,
+                   const char* key,
                    void* data) {
     int			match_len = 0;
     parse_entry*	entry;

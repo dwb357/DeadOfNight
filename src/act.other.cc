@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:10 $
-*  $Revision: 1.86 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -509,7 +509,7 @@ void do_commands(COMMAND_ARGS) {
 
     for(no = 0, c = cmd_list ; c->name ; c++) {
         if ((GET_MAX_LEVEL(ch) >= c->minimum_level) && !c->godcmd) {
-            sb.printf("%-13s", c->name);
+            sb.printf("%-13s", (const char*) c->name);
             if (!(++no % 6))
                 sb.append("\n\r");
         }
@@ -813,7 +813,7 @@ void do_recite(COMMAND_ARGS) {
     equipped = FALSE;
     target = 0;
 
-    if (!ch->skills)
+    if (ch->skills.empty())
         return;
 
     if(check_soundproof(ch)) {
