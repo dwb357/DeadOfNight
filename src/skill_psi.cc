@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/06/07 22:01:49 $
-*  $Revision: 1.58.2.3 $
+*  $Date: 2002/06/12 08:32:14 $
+*  $Revision: 1.59 $
 */
 #include "system.h"
 
@@ -148,6 +148,7 @@ void do_meditation (COMMAND_ARGS) {
 
         MakeAffect(ch, ch, SPELL_TYPE_SCROLL, SKILL_MEDITATE, 2, 0,
                    APPLY_NONE, 0, AFF_MEDITATE, APPLY_LAST);
+        update_regens(ch, updateAll);
     }
 
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
