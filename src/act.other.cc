@@ -3,9 +3,9 @@
 *  Usage : Other commands.                                                *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/12/06 07:33:36 $
-*  $Revision: 1.27 $
+*  $Author: dwb $
+*  $Date: 1997/01/02 02:44:35 $
+*  $Revision: 1.28 $
 ************************************************************************* */
 
 #include "config.h"
@@ -787,9 +787,9 @@ void do_quaff(struct char_data *ch, char *argument, int cmd)
     char buf[MAX_INPUT_LENGTH];
     struct obj_data *temp;
     int i;
-    bool equipped;
+    int equipped;
   
-    equipped = FALSE;
+    equipped = 0;
   
     only_argument(argument,buf);
 
