@@ -114,7 +114,6 @@
 <!ATTLIST	skill
 	index	CDATA		#REQUIRED
 	learned	CDATA		#REQUIRED
-	recognize	CDATA	"0"
 >
 
 <!ELEMENT	class		EMPTY>

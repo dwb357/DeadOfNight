@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/09 20:04:26 $
-*  $Revision: 1.185 $
+*  $Date: 2002/11/12 11:15:48 $
+*  $Revision: 1.185.2.1 $
  ***************************************************************************/
 
 #include "system.h"
@@ -372,7 +372,7 @@ void list_obj_in_room(GDLIST& list, char_data *ch) {
                     (GET_TRAP_CHARGES(cond_ptr[k]) > 0)) {
                 num = number(1,100);
 		if(num < GET_SKILL(ch, SKILL_SEARCH) / 10)
-                if (!ch->skills.empty() && num < ch->skills[SKILL_SEARCH].learned/10)
+                if (!ch->skills.empty() && num < ch->skills[SKILL_SEARCH]/10)
                     if (cond_tot[k] > 1) {
                         print_ch(ch, "[%2d] ",Inventory_Num++);
                         show_mult_obj_to_char(cond_ptr[k],ch,0,cond_tot[k]);
