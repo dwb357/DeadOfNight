@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/25 05:08:38 $
-*  $Revision: 1.45 $
+*  $Date: 1998/11/05 01:33:25 $
+*  $Revision: 1.46 $
 */
 
 #include "config.h"
@@ -565,7 +565,8 @@ struct obj_data *create_money( int amount )
     obj->value[0] = amount;
     obj->cost = amount;
     obj->item_number = -1;
-  
+    obj->cost_per_day = amount;
+
     obj_to_world(obj);
   
     return(obj);
