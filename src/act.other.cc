@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/01 20:38:46 $
-*  $Revision: 1.63 $
+*  $Date: 1999/02/23 23:05:12 $
+*  $Revision: 1.64 $
 ************************************************************************* */
 
 #include "config.h"
@@ -398,7 +398,7 @@ void do_afk(char_data *ch, char *argument, int cmd)
     if (IS_SET(ch->flags, PLR_STEALTH))
         stealth = 1;
     else
-n        stealth = 0;
+        stealth = 0;
     
     if(!IS_AFK(ch))
     {
