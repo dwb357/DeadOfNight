@@ -822,6 +822,8 @@ east vault~
 57 7900 7934
 P
 house -norent bart
+P
+house -norent jaymes
 S
 #7934
 Vault~
