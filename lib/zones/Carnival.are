@@ -987,7 +987,7 @@ M 0 1001 35 1002           ; A carnival visitor
 M 0 1004 2 1002            ; The music fan
 M 0 1021 2 1002            ; The music fan
 M 0 1003 1 1002            ; Jorge the Musician
-G 1 1000 99 1003		; a mandolin
+E 1 1000 99 17			; a mandolin
 M 0 1001 35 1003           ; A carnival visitor
 M 0 1000 15 1003           ; A carnival worker
 M 0 1002 20 1003           ; An excited child
