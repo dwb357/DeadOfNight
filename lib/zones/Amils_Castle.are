@@ -11,7 +11,7 @@ interrupted in their afternoon tryst.  Maybe you should leave NOW!
 0 67592 0
 D2
 The large doors leading back out to the library.~
-~
+door~
 7 9000 9001
 S
 #9001
@@ -36,7 +36,7 @@ bedroom door~
 7 9000 9000
 D1
 ~
-~
+door~
 1 0 9002
 S
 #9002
@@ -52,19 +52,19 @@ footsteps.
 0 8 0
 D1
 ~
-~
+door~
 3 0 9003
 D3
 ~
-~
+door~
 3 0 9001
 D4
 The Grand Stairway~
 ~
-64 0 9028
+0 0 9028
 D5
 Stairwell~
-~
+door~
 11 0 9017
 S
 #9003
@@ -77,21 +77,21 @@ an entry way.  A bench sits invitingly between two majestic oak trees.
 0 32 0
 D0
 Large hardwood doorway with the letter 'A' carved in Giant Script.~
-~
+door~
 3 0 9006
 D1
   An open arch way leads out to the bridge over a moat.  The soft
 breeze constantly blows in as you stand in the doorway.~
-~
-1 0 9004
+door~
+3 0 9004
 D2
   Large hardwood doors closed before you with the letter 'A' carved in
 giant script in the door.~
-~
+door~
 3 0 9007
 D3
 ~
-~
+door~
 3 0 9002
 S
 #9004
@@ -104,13 +104,17 @@ would read the sign first.  The large gargoyles on the portcullis watch
 in silence while you make your decision.
 ~
 0 4 4
+D1
+~
+~
+0 0 1462
 D3
   Looking through the archway you see the dim light of an indoor
 courtyard.  A fountain glistens inside, though the sheer size of the
 archway astounds you.
 ~
-~
-1 0 9003
+door~
+3 0 9003
 D5
   You feel lucky punk?  Jump in... MAYBE the moat monsters won't get
 you.  The exit is down if you feel tough enough.  Fair warning, this
@@ -118,10 +122,6 @@ monster will kill you and laugh while it eats lunch. Nuff said.
 ~
 ~
 64 0 9005
-D1
-~
-~
-0 0 1462
 S
 #9005
 Moat~
@@ -144,10 +144,10 @@ bemused smirk which just invites you to knock it off of him.  Besides,
 it doesn't look like he's a particularly successful fisherman.
 ~
 ~
-64 0 9064
+0 0 9064
 D2
 The moat~
-~
+door~
 1 0 9053
 D4
   Realizing what a bad idea this was you search in a panic for a way
@@ -155,7 +155,7 @@ out.  Grabbing a handful of ivy you pull yourself up to the relative
 safety of the bridge.
 ~
 ~
-64 0 9004
+0 0 9004
 S
 #9006
 NE Barracks~
@@ -166,20 +166,20 @@ activities some playing cards, some dice.... It all stops when you enter.
 0 9 0
 D2
 A doorway.~
-~
+door~
 3 0 9003
 D3
   Cedar door trimmed in hardwood.
 ~
-~
+door~
 3 0 9011
 D4
   Stone steps in utter darkness meet your eyes.  You just cannot
 penetrate the gloom of this tower.  It's an obvious watch-tower, the
 question is what's up there?
 ~
-~
-1 0 9008
+door~
+3 0 9008
 S
 #9007
 SE Barracks~
@@ -192,13 +192,13 @@ stairwell leads up to the watch-tower which you saw  from the bridge.
 D0
   The door back to the courtyard.  Use it.
 ~
-~
+door~
 3 0 9003
 D3
   The doorway to the Throne Room.  Please show the proper respect when
 entering this hallowed doorway.
 ~
-~
+door~
 3 0 9012
 D4
   A darkened set of stone stairs going into utter blackness. If you
@@ -206,8 +206,8 @@ look closely at the bottom stair you see evidence of the last person
 to attempt to climb those stairs.  The dark stain of blood is barely
 visible going up.
 ~
-~
-1 0 9009
+door~
+3 0 9009
 S
 #9008
 NE Watch-tower~
@@ -260,7 +260,7 @@ D3
 remember, most monsters have Some friends, do you really want to meet
 that dragons friend?
 ~
-~
+door~
 1 0 9064
 S
 #9011
@@ -274,7 +274,7 @@ D1
   The door, heavy as it is, silently swings back open to the guard
 room.
 ~
-~
+door~
 3 0 9006
 S
 #9012
@@ -299,7 +299,7 @@ double doors~
 3 0 9007
 D3
 Treasure Room~
-~
+door~
 11 9034 9013
 S
 #9013
@@ -326,7 +326,7 @@ D5
   The watch-towers loom below you.  If you are careful you should be
 able to climb back to their watchful embrace.
 ~
-~
+door~
 72 0 9009
 S
 #9015
@@ -339,7 +339,7 @@ what half wit would enter a burning brazier on purpose??
 D1
   The coal doorway leading out.
 ~
-~
+door~
 3 0 9016
 S
 #9016
@@ -355,22 +355,22 @@ small door in the brazier feeds the "coals".
 D0
   The door to Gord's, you want to meet him too? :)
 ~
-~
+door~
 39 9018 9037
 D2
   Dottie's Body Shop
 ~
-~
+door~
 3 0 9038
 D3
   Coal door leading into the Brazier. Don't use it. <sigh>
 ~
-~
+door~
 3 0 9015
 D4
   The way you want to go is up.  I suggest you take it.
 ~
-~
+door~
 3 0 9019
 S
 #9017
@@ -384,18 +384,18 @@ corridor leads east or west.
 D1
   A corridor leading to small lighted room.
 ~
-~
+door~
 1 0 9018
 D3
   A corridor leading a small lighted room.
 ~
-~
+door~
 1 0 9019
 D4
   The way back is up the stairs.  The cool breeze and bubbling
 fountain are at the end of the light above.
 ~
-~
+door~
 1 0 9002
 S
 #9018
@@ -411,17 +411,17 @@ and sit awaiting orders.
 D0
   A large iron door with a small barred window.
 ~
-~
+door~
 7 9017 9020
 D2
   Large iron door with a small barred window.
 ~
-~
+door~
 7 9017 9021
 D3
   The corridor to the stairwell, use it.
 ~
-~
+door~
 1 0 9017
 S
 #9019
@@ -437,22 +437,22 @@ and sit awaiting orders.
 D0
   A large iron door with barred window.
 ~
-~
+door~
 7 9017 9024
 D1
   A corridor leading to the stairwell home. Use it.
 ~
-~
+door~
 1 0 9017
 D2
   A large iron door with a small barred window.
 ~
-~
+door~
 7 9017 9025
 D5
   The way down is NOT a good idea.  But if you like pain...
 ~
-~
+door~
 9 0 9016
 S
 #9020
@@ -465,12 +465,12 @@ sitting there cowering from you should also be a hint.
 D2
   The iron door is open for you to retreat.
 ~
-~
+door~
 7 9017 9018
 D3
   Another iron door, similar to first.
 ~
-~
+door~
 7 9017 9022
 S
 #9021
@@ -483,12 +483,12 @@ sitting there cowering from you should also be a hint.
 D0
   The exit back to the guards. Isn't life grand?
 ~
-~
+door~
 7 9017 9018
 D3
   Yes, another cell like the first doorway.
 ~
-~
+door~
 7 9017 9023
 S
 #9022
@@ -500,11 +500,11 @@ sitting there cowering from you should also be a hint.
 0 9 0
 D1
 Yes, the cell.~
-~
+door~
 7 9017 9020
 D3
 Yes, a cell.~
-~
+door~
 7 9017 9024
 S
 #9023
@@ -516,11 +516,11 @@ sitting there cowering from you should also be a hint.
 0 9 0
 D1
 Yes, another cell door.~
-~
+door~
 7 9017 9021
 D3
 Yes, another cell door.~
-~
+door~
 7 9017 9025
 S
 #9024
@@ -532,13 +532,13 @@ sitting there cowering from you should also be a hint.
 0 9 0
 D1
 Another iron door similar to the first.~
-~
+door~
 7 9017 9022
 D2
   The door stands open to enter yet more dark, hot wonderfully stinky
 rooms.
 ~
-~
+door~
 7 9017 9019
 S
 #9025
@@ -551,12 +551,12 @@ sitting there cowering from you should also be a hint.
 D0
 The iron door opens to the guards.
 ~
-~
+door~
 7 9017 9019
 D1
 Another iron door to yet more cells.
 ~
-~
+door~
 7 9017 9023
 S
 #9026
@@ -613,17 +613,17 @@ Meeting Hall~
 D1
 Oak doorway to the Guest room.
 ~
-~
+door~
 3 0 9036
 D2
 An oak doorway leading to a guest room.
 ~
-~
+door~
 3 0 9034
 D3
 An arched entry way to a Kitchen.
 ~
-~
+door~
 1 0 9032
 D5
 The stairs wind invitingly below you.
@@ -644,12 +644,12 @@ where Amil has occasionally hit it while making a point.
 D2
 The exit to the landing.
 ~
-~
+door~
 3 0 9029
 D3
 A closed door.
 ~
-~
+door~
 3 0 9031
 S
 #9031
@@ -665,7 +665,7 @@ parts, and a necklace of teeth adorn this mage.
 D1
 The closed door to the meeting hall.
 ~
-~
+door~
 3 0 9030
 S
 #9032
@@ -677,12 +677,12 @@ D1
   The arched doorway to the landing.  Don't you WISH they would build
 a door?
 ~
-~
+door~
 1 0 9029
 D2
 The doorway to the pantry.
 ~
-~
+door~
 3 0 9033
 S
 #9033
@@ -695,7 +695,7 @@ crawling everywhere.  Don't these guys clean ANYTHING?
 D0
 Doorway to kitchen.
 ~
-~
+door~
 3 0 9032
 S
 #9034
@@ -708,14 +708,14 @@ castle does not attract the headiest guests.
 D0
 The doorway back to the landing.  SO nice of you to visit.
 ~
-~
+door~
 3 0 9029
 D1
   Not all guests want to visit the nearest tree, a toiletry is here
 for use of the guests, while a harried servants crew of slaves labors
 to keep the water more or less ready for their guests.
 ~
-~
+door~
 3 0 9035
 S
 #9035
@@ -731,13 +731,13 @@ D0
   Doorway to the North Guestroom. It's big of course. It's closed
 thankfully, and if you want to use it, use it.
 ~
-~
+door~
 3 0 9036
 D3
   The doorway to the West Guestroom.  It's a functional doorway, huge,
 creaky and ready for use.
 ~
-~
+door~
 3 0 9034
 S
 #9036
@@ -751,17 +751,17 @@ chute. It's fair warning.
 D0
 A laundry chute.  Laundry for very large individuals drop down there.
 ~
-~
+door~
 1 0 9026
 D2
 If ya gotta go, ya gotta go, It's a bathroom, please use it.
 ~
-~
+door~
 3 0 9035
 D3
 The exit door to the landing.
 ~
-~
+door~
 3 0 9029
 S
 #9037
@@ -776,7 +776,7 @@ D2
   Hope you didn't waste too much time.  That might have been the
 torturer returning from the Necromancer!
 ~
-~
+door~
 3 0 9016
 S
 #9038
@@ -792,7 +792,7 @@ D0
   Hope Dottie's didn't tie you up too much, cause it still sounds like
 the torturer has returned after a visit from the necromancer.
 ~
-~
+door~
 3 0 9016
 S
 #9039
@@ -811,7 +811,7 @@ Moat~
 0 0 9040
 D2
 The moat~
-~
+door~
 1 0 9005
 S
 #9040
@@ -826,11 +826,11 @@ not the only creature here that can kill you!
 0 0 -1 1 9041 4 6
 D2
 The moat~
-~
+door~
 1 0 9039
 D3
 The moat~
-~
+door~
 1 0 9042
 S
 #9041
@@ -841,7 +841,7 @@ as you hit the bottom.... It's so cold.
 0 5 6
 D4
 The moat~
-~
+door~
 1 0 9042
 S
 #9042
@@ -853,11 +853,11 @@ after your close escape.
 0 0 -1 15 9041 1 6
 D1
 The moat~
-~
+door~
 1 0 9040
 D3
 The moat~
-~
+door~
 1 0 9043
 S
 #9043
@@ -872,11 +872,11 @@ not the only creature here that can kill you!
 0 0 6
 D1
 The moat~
-~
+door~
 1 0 9042
 D3
 The moat~
-~
+door~
 1 0 9060
 S
 #9044
@@ -887,11 +887,11 @@ this has to be a threat.
 0 0 6
 D1
 The moat~
-~
+door~
 1 0 9060
 D2
 The moat~
-~
+door~
 1 0 9059
 S
 #9045
@@ -917,7 +917,7 @@ in increasing speed..
 0 1 6
 D0
 A gush of water and you end up in an underground pool.~
-~
+door~
 1 0 9048
 S
 #9048
@@ -932,11 +932,11 @@ to the East.
 0 1 6
 D0
 The geyser~
-~
+door~
 1 0 9049
 D1
 The clearing~
-~
+door~
 1 0 9050
 S
 #9049
@@ -959,7 +959,7 @@ is almost overwhelming in this dismal place.
 0 1 0
 D3
 The pool~
-~
+door~
 1 0 9048
 S
 #9051
@@ -989,7 +989,7 @@ covering this natural cavern you find......
 0 9 0
 D1
 Cavern~
-~
+door~
 1 0 9051
 D3
 Exit~
@@ -1008,11 +1008,11 @@ not the only creature here that can kill you!
 0 0 6
 D0
 the bridge~
-~
+door~
 1 0 9005
 D2
 The moat~
-~
+door~
 1 0 9054
 S
 #9054
@@ -1023,15 +1023,15 @@ castle in its eternal vigil.
 0 0 6
 D0
 The moat~
-~
+door~
 1 0 9053
 D3
 The moat~
-~
+door~
 1 0 9056
 D5
 Underwater~
-~
+door~
 9 0 9055
 S
 #9055
@@ -1044,11 +1044,11 @@ being all that is left of some unlucky adventurer.
 0 5 9 0 0
 D3
 The shelf~
-~
+door~
 1 0 9063
 D4
 The moat~
-~
+door~
 9 0 9054
 S
 #9056
@@ -1063,15 +1063,15 @@ not the only creature here that can kill you!
 0 0 6
 D1
 The moat~
-~
+door~
 1 0 9054
 D3
 ~
-~
+door~
 1 0 9061
 D5
 The shelf~
-~
+door~
 1 0 9063
 S
 #9057
@@ -1086,11 +1086,11 @@ not the only creature here that can kill you!
 0 4 6
 D0
 The moat~
-~
+door~
 1 0 9058
 D1
 The moat~
-~
+door~
 1 0 9061
 S
 #9058
@@ -1101,11 +1101,11 @@ happen.
 0 4 6
 D0
 The moat~
-~
+door~
 1 0 9045
 D2
 The moat~
-~
+door~
 1 0 9057
 S
 #9059
@@ -1116,11 +1116,11 @@ happen.
 0 4 6
 D0
 The moat~
-~
+door~
 1 0 9044
 D2
 The moat~
-~
+door~
 1 0 9045
 S
 #9060
@@ -1135,11 +1135,11 @@ not the only creature here that can kill you!
 0 0 6
 D1
 The moat~
-~
+door~
 1 0 9043
 D3
 The moat~
-~
+door~
 1 0 9044
 S
 #9061
@@ -1154,11 +1154,11 @@ not the only creature here that can kill you!
 0 0 6
 D1
 The moat~
-~
+door~
 1 0 9056
 D3
 The moat~
-~
+door~
 1 0 9062
 S
 #9062
@@ -1173,11 +1173,11 @@ not the only creature here that can kill you!
 0 0 6
 D1
 The moat~
-~
+door~
 1 0 9061
 D3
 The moat~
-~
+door~
 1 0 9057
 S
 #9063
@@ -1189,12 +1189,12 @@ creatures find this natural shelf a wonderful place to nap.
 ~
 0 1 9 0 0
 D1
-The moat~
 ~
-1 0 9055
+~
+0 0 9055
 D4
 The moat~
-~
+door~
 1 0 9056
 S
 #9064
@@ -1208,13 +1208,13 @@ not the only creature here that can kill you!
 ~
 0 16388 6
 D1
-the bridge~
 ~
-1 0 9010
+~
+0 0 9010
 D3
-The moat~
 ~
-1 0 9005
+~
+0 0 9005
 S
 #MOBILES
 #9000
@@ -3338,6 +3338,7 @@ D 0     9001     1     0
 *
 D 0     9002     3     1
 D 0     9002     1     1
+D 0	9002	 5     1
 *
 D 0     9003     3     1
 D 0     9003     2     1
@@ -3345,6 +3346,9 @@ D 0     9003     0     1
 D 0     9003     1     1
 *
 D 0     9004     3     1
+*
+D 0	9005	 0     1
+D 0	9005	 2     1
 *
 D 0     9006     2     1
 D 0     9006     3     0
