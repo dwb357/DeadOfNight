@@ -987,7 +987,7 @@ a cracked amulet~
 A Small crest, cracked and beaten by time, lies here in the dust.
 ~
 use~
-11 33554496 18436 1073741832
+11 33554496 5 1073741832
 12 12 0 0
 5 250000 250000
 A
@@ -996,8 +996,6 @@ A
 4 2
 A
 12 35
-A
-50 2
 L
 80
 #10423
