@@ -633,7 +633,8 @@ The Beaten Path North~
   The path is quite treacherous, twisting and turning around steep hills. 
 You stand at the base of yet another steep climb to the north, which
 would take you even deeper into the heart of the Great Turvey Mountains. 
-The path also winds southward through the hills at their base.
+The path also winds southward through the hills at their base.  A small
+cave is hardly visible just to the east.
 ~
 0 0 5
 D4
@@ -644,6 +645,10 @@ D2
 ~
 ~
 0 0 15157
+D1
+~
+~
+0 0 17135
 S
 #15159
 The Beaten Path North~
@@ -792,7 +797,8 @@ Off the Beaten Path East~
   The path runs east and takes a slightly northwest turn to the west. 
 You are able to see for miles, as the land is incredibly flat and
 unobstructed in any direction save northeast, where you are barely able
-to glimpse of the Great Turvey Mountain range.
+to glimpse of the Great Turvey Mountain range.  The sandy desert area to
+the south seems as plain and uninviting as the rest of the landscape.
 ~
 0 0 3
 D1
@@ -803,6 +809,10 @@ D3
 ~
 ~
 0 0 15168
+D2
+~
+~
+0 0 17012
 S
 #15168
 Off the Beaten Path East~
