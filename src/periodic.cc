@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/28 06:46:38 $
-*  $Revision: 1.50 $
+*  $Date: 1998/02/02 08:09:00 $
+*  $Revision: 1.51 $
 */
 
 #include "config.h"
@@ -269,10 +269,7 @@ void gain_condition(struct char_data *ch,int condition,int value)
   
     intoxicated = GET_COND(ch, DRUNK) > 0;
   
-    GET_COND(ch, condition)  += value;
-  
-    GET_COND(ch,condition) = max((byte) 0, GET_COND(ch,condition));
-    GET_COND(ch,condition) = min((byte) 24, GET_COND(ch,condition));
+    GET_COND(ch,condition) = bound(0, GET_COND(ch,condition) + value, 24);
   
     if(IS_NPC(ch))
     {
@@ -510,7 +507,7 @@ void update_one_regen(struct char_data* ch, int index,
 	{			// already healing, update when
 	    int next = gain - (pulse - (event->when() - event->rate()));
 	    
-	    next = bound(0, gain, next);
+	    next = bound(0, next, gain);
 
 	    event->rate(gain);
 	    event->cancel();
