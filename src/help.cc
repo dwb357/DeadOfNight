@@ -1,26 +1,23 @@
+#include "system.h"
+#include "structs.h"
+#include "config.h"
 #include "help.h"
 #include "parse.h"
-#include "structs.h"
+#include "util_mem.h"
 #include "utility.h"
-#include "system.h"
+
 #include <string>
 #ifdef HAVE_STDLIB_H
 #include <cstdlib>
 #endif
 #include <cctype>
 
+#include <xercesc/dom/DOM.hpp>
 #include "XMLFile.h"
 #include "XMLTranscode.h"
 
-/*
 template < typename T > inline
-    bool setFromAttribute(T & field, DOMElement * node, const char *attr);
-bool setFromAttribute(sstring_t & field, DOMElement * node,
-		      const char *attr);
-*/
-
-template < typename T > inline
-    bool setFromAttribute(T & field, DOMElement * node, const char *attr)
+bool setFromAttribute(T & field, DOMElement * node, const char *attr)
 {
     XMLTranscode attrX(attr);
 
@@ -32,47 +29,33 @@ template < typename T > inline
     return true;
 }
 
-void help_data::addSeealso(sstring_t sa)
+bool setFromAttribute(sstring_t & field, DOMElement * node,
+		      const char *attr)
+{
+    XMLTranscode attrX(attr);
+
+    if (!node->hasAttribute(attrX))
+	return false;
+
+    field = node->getAttribute(attrX);
+
+    return true;
+}
+
+void help_data::addSeealso(const sstring_t& sa)
 {
     sas.push_back(sa);;
 }
 
-void help_data::addDescription(sstring_t desc, int mintrust)
+void help_data::addDescription(const sstring_t& desc, int mintrust)
 {
     descs.push_back(trustDesc(desc, mintrust));
 }
 
-void help_data::addKeyword(sstring_t keyword)
+void help_data::addKeyword(const sstring_t& keyword)
 {
     kwords.push_back(keyword);
 }
-
-trustDesc help_data::getTrustDesc(int d)
-{
-    return descs[d];
-}
-
-int help_data::descCount()
-{
-    return descs.size();
-}
-
-sstring_t help_data::getSeealso(int sal)
-{
-    return sas[sal];
-}
-
-int help_data::keywordCount()
-{
-    return kwords.size();
-}
-
-sstring_t help_data::getKeyword(int kw)
-{
-    return kwords[kw];
-}
-
-
 
 static vector < help_data *, collectable > hTable;
 typedef vector < help_data *, collectable >::iterator hTableIterator;
@@ -118,17 +101,13 @@ int help_hash(char data)
     }
 }
 
-help_data::help_data(void)
-{
-}
-
 void help_data::InitHelp(void)
 {
     Kill();
 
     helpParseTable = MakeParseTable(help_hash(0), help_hash);
 
-    XMLParser parser;
+    XMLFile parser;
     DOMDocument *doc = parser.parse(HELP_XML_FILE, "helptable");
 
     if (NULL == doc) {
@@ -297,37 +276,14 @@ help_data::help_data(DOMNode * node)
 
 void help_data::Kill(void)
 {
-    hTableIterator i;
-
-    while ((i = hTable.begin()) != hTable.end())
+    // nuke each entry in the table
+    for(hTableIterator i = hTable.begin() ; i != hTable.end() ; ++i)
 	delete *i;
+
+    // empty the table itself
+    hTable.clear();
+
+    // get rid of the hash tree
+    KillParseTable(helpParseTable);
+    helpParseTable = 0;
 }
-
-/*
-template < typename T > inline
-    bool setFromAttribute(T & field, DOMElement * node, const char *attr)
-{
-    XMLTranscode attrX(attr);
-
-    if (!node->hasAttribute(attrX))
-	return false;
-
-    field = XMLString::parseInt(node->getAttribute(attrX));
-
-    return true;
-}
-
-
-bool setFromAttribute(sstring_t & field, DOMElement * node,
-		      const char *attr)
-{
-    XMLTranscode attrX(attr);
-
-    if (!node->hasAttribute(attrX))
-	return false;
-
-    field = node->getAttribute(attrX);
-
-    return true;
-}
-*/

@@ -1,139 +1,210 @@
 #ifndef __HELP_H
 #define __HELP_H
-#ifndef __string_h
-#include "sstring.h"
-#endif
+
 /*
  * Help file stuff
  */
 
-#if !defined(__GNUC__)
-typedef ubyte bool;
-#endif
-
-#ifndef CONFIG_H
-#include "config.h"
-#endif
+#include "system.h"
+#include "sstring.h"
+#include "values.h"
 
 #include <vector>
 
 class DOMNode;
 
 class syntaxItem {
-	public:
-	int getMinTrust() {
-	  return minTrust;
-	}
-	sstring_t getSyntax() {
-	  return syntax;
-	}
-	syntaxItem(void) {
-	  minTrust=-1;
-	  syntax="";
-	}
-	syntaxItem(sstring_t str) {
-	  minTrust=-1;
-	  syntax=str;
-	}
-	syntaxItem(sstring_t str, int mT) {
-	  minTrust=mT;
-	  syntax=str;
-	}
-	private:
-	  int minTrust;
-	  sstring_t syntax;
+public:
+    syntaxItem(const sstring_t& str = "", int mT = 0);
+
+    int getMinTrust(void) const;
+    const sstring_t& getSyntax(void) const;
+
+private:
+    int minTrust;
+    sstring_t syntax;
 };
 	  
-class lvlItem {
- public:
-  int getMinTrust() {
-    return minTrust;
-  }
-  sstring_t getClass() {
-    return clss;
-  }
-  lvlItem(sstring_t cls, int mint ) {
-    clss=cls;
-    minTrust=mint;
-  }
- private:
-  sstring_t clss;
-  int minTrust;
-};
-
 class trustDesc {
-  public:
-	int getMinTrust() {
-	  return minTrust;
-	}
-	sstring_t getDescription() {
-	  return description;
-	}
+public:
+    trustDesc(sstring_t descr = "", int mint = 0);
 
-	trustDesc(sstring_t descr, int mint) {
-		description=descr;
-		minTrust=mint;
-	}
+    int getMinTrust(void) const;
+    const sstring_t& getDescription(void) const;
 
-  private:
-	sstring_t description;
-	int minTrust;
+private:
+    sstring_t description;
+    int minTrust;
 };
 
 class help_data {
- public:
-  help_data(void);
-  help_data(DOMNode* aNode );
-  ~help_data(void) {
-        descs.clear();
-        kwords.clear();
-        sas.clear();
-  }
+public:
+    help_data(void);
+    help_data(DOMNode* aNode );
+    ~help_data(void) {}
 
-  int minTrust(void);
+    int minTrust(void) const;
 
-  void InitHelp(void);
+    static void InitHelp(void);
+    static void Kill(void);
+    static void AddHelp(help_data* hd);
 
-  void Kill(void);
-  void AddHelp(help_data* hd);
+    void addSeealso(const sstring_t&);
+    void addDescription(const sstring_t&, int = 0);
+    void addKeyword(const sstring_t&);
 
-  void addSeealso(sstring_t);
-  void addDescription(sstring_t,int);
-  void addKeyword(sstring_t);
-  trustDesc getTrustDesc(int);
-  int descCount();
-  sstring_t getSeealso(int);
-  int keywordCount();
-  sstring_t getKeyword(int);
-  int syntaxCount();
-  syntaxItem getSyntaxItem(int);
-  lvlItem getLvlItem(int);
-  int lvlCount();
-  sstring_t getMana(int);
-  int manaCount();
-  sstring_t getMove(int);
-  int moveCount();
-  sstring_t getRace(int);
-  int raceCount();
-  sstring_t getType(int);
-  int typeCount();
-  sstring_t getDuration(int);
-  int durationCount();
-  sstring_t getDamage(int);
-  int damageCount();
- private:
-  vector<sstring_t> kwords;
-  vector<trustDesc> descs;
-  vector<sstring_t> sas;
-  vector<syntaxItem> syntaxes;
-  vector<lvlItem> lvlItems;
-  vector<sstring_t> manas;
-  vector<sstring_t> moves;
-  vector<sstring_t> races;
-  vector<sstring_t> types;
-  vector<sstring_t> durations;
-  vector<sstring_t> damages;
-  int entryMinTrust;
+    int descCount(void) const;
+    const trustDesc& getTrustDesc(int) const;
+
+    int seeAlsoCount(void) const;
+    const sstring_t& getSeealso(int) const;
+
+    int keywordCount(void) const;
+    const sstring_t& getKeyword(int) const;
+
+    int syntaxCount(void) const;
+    const syntaxItem& getSyntaxItem(int) const;
+
+    const sstring_t& getMana(void) const;
+
+    const sstring_t& getMove(void) const;
+
+    int raceCount(void) const;
+    const sstring_t& getRace(int) const;
+
+    const sstring_t& getType(void) const;
+
+    const sstring_t& getDuration(void) const;
+
+    const sstring_t& getDamage(void) const;
+
+private:
+    vector<sstring_t> kwords;
+    vector<trustDesc> descs;
+    vector<sstring_t> sas;
+    vector<syntaxItem> syntaxes;
+    int minLevel[NCLASS];
+    sstring_t mana;
+    sstring_t move;
+    vector<sstring_t> races;
+    sstring_t type;
+    sstring_t duration;
+    sstring_t damage;
+    int entryMinTrust;
 };
+
+
+inline syntaxItem::syntaxItem(const sstring_t& str, int mt)
+    : syntax(str)
+{
+    minTrust = mt;
+}
+
+inline int syntaxItem::getMinTrust(void) const
+{
+    return minTrust;
+}
+
+inline const sstring_t& syntaxItem::getSyntax(void) const
+{
+    return syntax;
+}
+
+inline trustDesc::trustDesc(sstring_t descr, int mint)
+    : description(descr)
+{
+    minTrust = mint;
+}
+
+inline int trustDesc::getMinTrust(void) const {
+    return minTrust;
+}
+
+inline const sstring_t& trustDesc::getDescription(void) const {
+    return description;
+}
+
+inline help_data::help_data(void)
+{
+    entryMinTrust = 0;
+    for(int i = 0 ; i < NCLASS ; ++i)
+	minLevel[i] = 0;
+}
+
+inline int help_data::descCount(void) const
+{
+    return descs.size();
+}
+
+inline const trustDesc& help_data::getTrustDesc(int index) const
+{
+    return descs[index];
+}
+
+inline int help_data::seeAlsoCount(void) const
+{
+    return sas.size();
+}
+
+inline const sstring_t& help_data::getSeealso(int index) const
+{
+    return sas[index];
+}
+
+inline int help_data::keywordCount(void) const
+{
+    return kwords.size();
+}
+
+inline const sstring_t& help_data::getKeyword(int index) const
+{
+    return kwords[index];
+}
+
+
+inline int help_data::syntaxCount(void) const
+{
+    return syntaxes.size();
+}
+
+inline const syntaxItem& help_data::getSyntaxItem(int index) const
+{
+    return syntaxes[index];
+}
+
+inline const sstring_t& help_data::getMana(void) const
+{
+    return mana;
+}
+
+inline const sstring_t& help_data::getMove(void) const
+{
+    return move;
+}
+
+inline int help_data::raceCount(void) const
+{
+    return races.size();
+}
+
+inline const sstring_t& help_data::getRace(int index) const
+{
+    return races[index];
+}
+
+inline const sstring_t& help_data::getType(void) const
+{
+    return type;
+}
+
+inline const sstring_t& help_data::getDuration(void) const
+{
+    return duration;
+}
+
+inline const sstring_t& help_data::getDamage(void) const
+{
+    return damage;
+}
 
 #endif
