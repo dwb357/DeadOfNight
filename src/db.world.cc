@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/12/09 06:38:23 $
-*  $Revision: 1.32 $
+*  $Date: 1997/05/30 05:10:39 $
+*  $Revision: 1.33 $
  */
 
 #include "config.h"
@@ -636,7 +636,7 @@ void zone_update(void)
 
 	    zone_table[i].age = ZO_DEAD;
 
-	    update_u->queue(next_pulse(number(0, PULSE_PER_MUD_HOUR)));
+	    update_u->queue(next_pulse(number(1, PULSE_PER_MUD_HOUR)));
 #else
 	    if(zone_table[i].reset_mode == 2 || is_empty(i))
 		reset_zone(i, 0);
