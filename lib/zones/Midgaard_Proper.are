@@ -1118,7 +1118,7 @@ the right price.
 P
 generic_ranger
 P
-shopkeeper
+shop_keeper
 #1223
 midgaard bartender~
 the midgaard bartender~
@@ -1428,6 +1428,8 @@ A nice crossbow lies discarded in the dust.
 9 32000 15200
 A
 9 5
+L
+10
 #1205
 quiver holder~
 A quiver of holding~
@@ -1437,6 +1439,8 @@ A quiver of arrows lies discarded here.
 15 64 16385 0
 25 1 -1 0
 5 4000 2500
+L
+10
 #1206
 arrow precision~
 An arrow of precision~
@@ -1444,8 +1448,10 @@ A very sharp arrow is stuck in the ground here.
 ~
 ~
 7 323 1 0
-25 8 8 1
+25 2 5 1
 1 2000 1600
+L
+10
 #1207
 dagger throw~
 A dagger of throwing~
@@ -1453,7 +1459,7 @@ A small dagger lays almost hidden on the ground.
 ~
 ~
 5 0 32769 0
-0 9 9 1
+0 2 9 1
 5 9000 6000
 #1208
 arrow feathered feather~
@@ -1462,7 +1468,7 @@ An arrow with tattered feathers is stuck in the ground here.
 ~
 ~
 7 261 1 0
-50 5 6 1
+50 2 6 1
 1 1200 960
 #1209
 fountain midgaard drink~
