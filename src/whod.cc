@@ -119,8 +119,7 @@ static int    whod_socket, whod_request;
 static int    whod_mode = (MASK_NAME |
 			   MASK_LEVEL |
 			   MASK_CLASS |
-			   MASK_TITLE |
-			   MASK_ON);
+			   MASK_TITLE);
 static int    state;
 static int    whod_port;
 

@@ -122,11 +122,6 @@ extern int	RANDOM_LOAD_PERCENT;
 extern int	OVERLOAD_PERCENT;
 
 /*
- * turn whod on and off
- */
-extern bool	USE_whod;
-
-/*
  * turn off imp site checks
 */
 extern bool	IMP_SECURITY;

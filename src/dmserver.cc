@@ -233,8 +233,7 @@ int run_the_game(int port) {
 
     boot_db();
 
-    if(USE_whod)
-        init_whod(port);
+    init_whod(port);
 
     init_pages();
 
@@ -253,8 +252,8 @@ int run_the_game(int port) {
     save_all(CRASH_RENT);
 
     close_sockets(s);
-    if(USE_whod)
-        close_whod();
+
+    close_whod();
 
 #ifndef USE_GC
     if(CHECK_MEMORY_LEAKS) {
@@ -339,11 +338,8 @@ void game_loop(int s) {
         timeout = timediff(next_time, now);
 
         /* Daemon for WHO calls */
-	if(USE_whod)
-	{
-	    ring_log(0, "whod_loop\n");
-	    whod_loop();
-	}
+	ring_log(0, "whod_loop\n");
+	whod_loop();
 
         ring_log(0, "select timeout = %d.%06d\n",
                  (int) timeout.tv_sec, (int) timeout.tv_usec);

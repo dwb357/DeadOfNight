@@ -121,11 +121,6 @@ int RANDOM_LOAD_PERCENT	= 20;
 int OVERLOAD_PERCENT	= 5;
 
 /*
- * turn whod on and off
- */
-bool USE_whod		= false;
-
-/*
  * turn off imp site checks
 */
 bool IMP_SECURITY	= false;
