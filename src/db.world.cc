@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:17 $
-*  $Revision: 1.65.2.2 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:11 $
+*  $Revision: 1.66 $
  */
 
 #include "system.h"
@@ -746,7 +746,7 @@ void reset_zone(int zone, int init) {
             break;
 
         case 'R':
-            (*cmd).succ = number(1, (*cmd).arg1) < (*cmd).arg2;
+            (*cmd).succ = number(1, (*cmd).arg1) <= (*cmd).arg2;
             break;
 
         case 'X': /* rem obj from room */
