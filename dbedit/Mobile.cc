@@ -731,7 +731,9 @@ ostream& operator<<(ostream& str, Mobile& mob)
 	<< mob.alignment << ' ' << mob.type;
     if(mob.type == 'A' || mob.type == 'B' || mob.type == 'L')
 	str << ' ' << mob.speed << '\n';
-    
+    else
+	str << '\n';
+
     str << mob.level << ' ' << mob.hitroll << ' ' << mob.armor << ' '
 	<< mob.max_hit << ' ' << mob.damage << '\n';
     

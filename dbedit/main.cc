@@ -118,10 +118,10 @@ main(int argc, char** argv)
 {
     int	opt;
 
-    while((opt = getopt(argc, argv, "v")) != EOF)
+    while((opt = getopt(argc, argv, "vr:c:")) != EOF)
     {
 	switch(opt) {
-	case 'v':	gVerbose++;	break;
+	case 'v':	gVerbose++;		break;
 	default:
 	    fprintf(stderr, "%s: unknown option '%c'\n", argv[0], opt);
 	    return -1;
