@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: egreen $
-*  $Date: 1996/06/10 03:50:58 $
-*  $Revision: 1.11 $
+*  $Date: 1996/06/11 04:41:40 $
+*  $Revision: 1.12 $
 **************************************************************************/
 
 
@@ -40,10 +40,6 @@ int eval_lhs_op_rhs(char *expr, char *result, game_data *go,
 		    struct script_data *sc, struct trigger_data *trig);
 
 /* Remove these */
-obj_data  *get_obj_by_obj(obj_data *obj, char *arg) { return NULL; }
-char_data *get_char_by_obj(obj_data *obj, char *arg) { return NULL; }
-char_data *get_char_by_room(room_data *room, char *arg) { return NULL; }
-
 int obj_data::cmd_interp(char *arg) { log(arg); return 1; }
 int room_data::cmd_interp(char *arg) { log(arg); return 1; }
 
@@ -441,7 +437,10 @@ game_data *find_var_object(char *var, game_data *go)
     if (var[0] == '#')
 	switch (var[1])
 	{
-	case 'C': return FindChar(atoi(var + 2));
+	case 'C':
+	  if ((ch = FindChar(atoi(var + 2))) && !GET_INVIS_LEV(ch))
+	    return ch;
+	  return NULL;
 	case 'O': return FindObject(atoi(var + 2));
 	case 'R': return real_roomp(atoi(var + 2));
 	}
@@ -456,9 +455,9 @@ game_data *find_var_object(char *var, game_data *go)
 	    if (generic_find(var, FIND_OBJ_EQUIP, ch, &tch, &obj))
 	      rst = obj;
 	    else if ((rst = get_obj_in_list(var, ch->carrying)));
-	    else if ((rst = get_char_room(var, ch->in_room)));
+	    else if ((rst = get_char_room_not_wizinvis(var, ch->in_room)));
 	    else if ((rst = get_obj_in_list(var, real_roomp(ch->in_room)->contents)));
-	    else if ((rst = get_char(var)));
+	    else if ((rst = get_char_not_wizinvis(var)));
 	    else if ((rst = get_obj(var)));
 	    else if ((rst = get_room(var))) {}
 
@@ -706,7 +705,20 @@ void find_replacement(game_data *go, struct script_data *sc,
 	if (vd)
 	    strcpy(str, VAR_VALUE(vd));
 	else if (!str_cmp(var, "self"))
-	    strcpy(str, "self");
+	{
+	    switch (go->type())
+	    {
+	    case DATATYPE_CHAR:
+		sprintf(str, "#C%ld", ((char_data *)go)->myIdent);
+		break;
+	    case DATATYPE_OBJ:
+		sprintf(str, "#O%ld", ((obj_data *)go)->myIdent);
+		break;
+	    case DATATYPE_ROOM:
+		sprintf(str, "#R%ld", ((room_data *)go)->number);
+		break;
+	    }
+	}
 
 	return;
     }

@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/05/19 05:06:26 $
-*  $Revision: 1.5 $
+*  $Author: egreen $
+*  $Date: 1996/06/11 04:41:39 $
+*  $Revision: 1.6 $
 */
 
 #include "config.h"
@@ -23,6 +23,13 @@ char_data* find_player_in_world(const char* name)
 {
     char_data* tmp_ch;
 
+    if (IS_UID_CHAR(name))
+    {
+	if ((tmp_ch = FindChar(atoi(name + 2))) && IS_PC(tmp_ch))
+	    return tmp_ch;
+	return NULL;
+    }
+    
     EACH_CHARACTER(iter, tmp_ch)
     {
 	if(IS_PC(tmp_ch) && !str_cmp(name, GET_REAL_NAME(tmp_ch)))
@@ -41,7 +48,18 @@ obj_data *get_obj_in_list(char *name, struct obj_data *list)
     int j, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
-  
+
+    if (IS_UID_OBJ(name))
+    {
+	OBJECT id = atoi(name + 2);
+	
+	for (i = list; i; i = i->next_content)
+	    if (i->myIdent == id)
+		return(i);
+
+	return NULL;	
+    }
+
     strcpy(tmpname,name);
     tmp = tmpname;
   
@@ -66,6 +84,9 @@ obj_data *get_obj(char *name)
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
 
+    if (IS_UID_OBJ(name))
+	return FindObject(atoi(name + 2));
+    
     strcpy(tmpname,name);
     tmp = tmpname;
     if(!(number = get_number(&tmp)))
@@ -102,7 +123,18 @@ char_data *get_char_room(char *name, int room)
     int j, number;
     char tmpname[MAX_STRING_LENGTH];
     char *tmp;
-  
+
+    if (IS_UID_CHAR(name))
+    {
+	CHARACTER id = atoi(name + 2);
+	
+	for (i = real_roomp(room)->people; i; i = i->next_in_room)
+	    if (i->myIdent == id)
+		return i;
+
+	return NULL;
+    }
+    
     strcpy(tmpname,name);
     tmp = tmpname;
     if(!(number = get_number(&tmp)))
@@ -126,7 +158,10 @@ char_data *get_char(char *name)
     int j = 0, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
-  
+
+    if (IS_UID_CHAR(name))
+	return FindChar(atoi(name + 2));
+    
     strcpy(tmpname,name);
     tmp = tmpname;
     if(!(number = get_number(&tmp)))
@@ -161,14 +196,171 @@ char_data *get_char_num(int nr)
 }
 
 /* search world for room (number) */
-room_data *get_room(char *arg)
+room_data *get_room(char *name)
 {
     int i;
 
-    if (IS_UID_CHAR(arg))
-	return real_roomp(atoi(arg + 2));
+    if (IS_UID_ROOM(name))
+	return real_roomp(atoi(name + 2));
 
-    return real_roomp(atoi(arg));
+    return real_roomp(atoi(name));
+}
+
+/* search all over the world for a char, not wizinvis */
+char_data *get_char_not_wizinvis(char *name)
+{
+    char_data *i;
+    int j = 0, number;
+    char tmpname[MAX_INPUT_LENGTH];
+    char *tmp;
+
+    if (IS_UID_CHAR(name))
+    {
+	if ((i = FindChar(atoi(name + 2))) || !GET_INVIS_LEV(i))
+	    return i;
+	return NULL;
+    }
+    
+    strcpy(tmpname,name);
+    tmp = tmpname;
+    if(!(number = get_number(&tmp)))
+	return(0);
+  
+    EACH_CHARACTER(iter, i)
+    {
+	if (isname(tmp, GET_IDENT(i)) && !GET_INVIS_LEV(i))
+	{
+	    if (++j == number)
+		break;
+	}
+    }
+    END_AITER(iter);
+	
+    return i;
+}
+
+/* search a room for a char, and return a pointer if found..  */
+char_data *get_char_room_not_wizinvis(char *name, int room)
+{
+    char_data *i;
+    int j, number;
+    char tmpname[MAX_STRING_LENGTH];
+    char *tmp;
+
+    if (IS_UID_CHAR(name))
+    {
+	if ((i = FindChar(atoi(name + 2))) && !GET_INVIS_LEV(i) &&
+	    i->in_room == room)
+	    return i;
+	return NULL;
+    }
+    
+    strcpy(tmpname,name);
+    tmp = tmpname;
+    if(!(number = get_number(&tmp)))
+	return(0);
+  
+    for (i = real_roomp(room)->people, j = 1; i && (j <= number);
+	 i = i->next_in_room)
+	if (isname(tmp, GET_REAL_NAME(i)) && !GET_INVIS_LEV(i)) {
+	    if (j == number)
+		return(i);
+	    j++;
+	}
+  
+    return(0);
+}
+
+/* search world for char from the viewpoint of the room */
+char_data *get_char_by_room(room_data *room, char *name)
+{
+    char_data *ch;
+    
+    if ((ch = get_char_room_not_wizinvis(name, room->number)))
+	return ch;
+
+    return get_char_not_wizinvis(name);
+}
+
+/* search world for obj from viewpoint of obj */
+obj_data *get_obj_by_obj(obj_data *obj, char *name)
+{
+    obj_data *i = NULL;
+    char_data *ch, *tch;
+    int rm;
+    
+    if (IS_UID_OBJ(name))
+	return FindObject(atoi(name + 2));
+
+    if (obj->contains && (i = get_obj_in_list(name, obj->contains)))
+	return i;
+
+    else if (obj->in_obj && isname(name, OBJ_NAME(obj->in_obj)))
+	return obj->in_obj;
+
+    else if ((ch = obj->equipped_by) && (i = get_obj_equip(ch, name)))
+	return i;
+
+    else if (obj->carried_by &&
+	     (i = get_obj_in_list(name, obj->carried_by->carrying)))
+	return i;
+    
+    else if (((rm = room_of_object(obj)) != NOWHERE) &&
+	     (i = get_obj_in_list(name, real_roomp(rm)->contents)))
+	return i;
+
+    return get_obj(name);
+}
+
+/* search world for char from the viewpoint of obj */
+char_data *get_char_by_obj(obj_data *obj, char *name)
+{
+    struct char_data *ch;
+
+    if (IS_UID_CHAR(name))
+	if ((ch = FindChar(atoi(name + 2))) && !GET_INVIS_LEV(ch))
+	    return ch;
+    
+    else if (obj->carried_by && isname(name, GET_IDENT(obj->carried_by)) &&
+	     !GET_INVIS_LEV(obj->carried_by))
+	return obj->carried_by;
+    
+    else if (obj->equipped_by && isname(name, GET_IDENT(obj->equipped_by)) &&
+	     !GET_INVIS_LEV(obj->equipped_by))
+	return obj->equipped_by;
+    
+    else
+	return get_char_not_wizinvis(name);
+
+    return NULL;
+}
+
+/* finds an object in the equipment of ch */
+obj_data *get_obj_equip(char_data *ch, char *name)
+{
+    obj_data *obj;
+    int i, j, number;
+    char tmpname[MAX_STRING_LENGTH];
+    char *tmp;
+    
+    if (IS_UID_OBJ(name))
+    {
+	if ((obj = FindObject(atoi(name + 2))) && obj->equipped_by == ch)
+	    return obj;
+	return NULL;
+    }
+
+    strcpy(tmpname, name);
+    tmp = tmpname;
+    if(!(number = get_number(&tmp)))
+	return(0);
+  
+    for(i=0, j = 1; i < MAX_WEAR && (j <= number); i++)
+	if (ch->equipment[i] && !str_cmp(name, OBJ_NAME(ch->equipment[i])) &&
+	    (j++ == number))
+	    return ch->equipment[i];
+
+    return NULL;
 }
 
 /* ***********************************************************************
@@ -181,7 +373,15 @@ char_data *get_char_room_vis(char_data *ch, char *name)
     int j, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
-  
+
+    if (IS_UID_CHAR(name))
+    {
+	if ((i = FindChar(atoi(name + 2))) && i->in_room == ch->in_room &&
+	    CAN_SEE(ch, i))
+	    return i;
+	return NULL;
+    }
+    
     if (!str_cmp(name, "self") || !str_cmp(name, "me"))
       return ch;
 
@@ -210,6 +410,13 @@ char_data *get_char_vis_world(char_data *ch, char *name, int *count)
     int j, number;
     char tmpname[MAX_STRING_LENGTH];
     char *tmp;
+
+    if (IS_UID_CHAR(name))
+    {
+	if ((i = FindChar(atoi(name + 2))) && CAN_SEE(ch, i))
+	    return i;
+	return NULL;
+    }
   
     strcpy(tmpname,name);
     tmp = tmpname;
@@ -250,7 +457,18 @@ obj_data *get_obj_in_list_vis(char_data *ch, char *name, obj_data *list)
     int j, number;
     char tmpname[MAX_STRING_LENGTH];
     char *tmp;
-  
+
+    if (IS_UID_OBJ(name))
+    {
+	OBJECT id = atoi(name + 2);
+	
+	for (i = list; i; i = i->next_content)
+	    if(i->myIdent == id && CAN_SEE_OBJ(ch, i))
+		return i;
+
+	return NULL;
+    }
+    
     strcpy(tmpname,name);
     tmp = tmpname;
     if(!(number = get_number(&tmp)))
@@ -272,7 +490,14 @@ obj_data *get_obj_vis_world(char_data *ch, char *name, int *count)
     int j, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
-    
+
+    if (IS_UID_OBJ(name))
+    {
+	if ((i = FindObject(atoi(name + 2))) && CAN_SEE_OBJ(ch, i))
+	    return i;
+	return NULL;
+    }
+
     strcpy(tmpname,name);
     tmp = tmpname;
     if(!(number = get_number(&tmp)))
@@ -316,9 +541,23 @@ obj_data *get_obj_vis(char_data *ch, char *name)
 
 obj_data *get_obj_in_equip_vis(char_data* ch, char* name)
 {
-    int i;
+    int i, j;
     obj_data* obj;
-  
+
+    if (IS_UID_OBJ(name))
+    {
+	OBJECT id = atoi(name + 2);
+	
+	for(i = 0 ; i < MAX_WEAR ; ++i)
+	{
+	    if((obj = ch->equipment[i]) && obj->myIdent == id &&
+	       CAN_SEE_OBJ(ch, obj))
+		return obj;
+	}
+	
+	return NULL;
+    }
+    
     for(i = 0 ; i < MAX_WEAR ; ++i)
     {
 	if((obj = ch->equipment[i]) &&
@@ -335,7 +574,24 @@ obj_data *get_obj_vis_accessible(char_data *ch, char *name)
     int j, number;
     char tmpname[MAX_INPUT_LENGTH];
     char *tmp;
-  
+
+    if (IS_UID_OBJ(name))
+    {
+	OBJECT id = atoi(name + 2);
+	
+	/* scan items carried */
+	for (i = ch->carrying; i; i = i->next_content)
+	    if (i->myIdent == id && CAN_SEE_OBJ(ch, i))
+		return i;
+
+	for (i = real_roomp(ch->in_room)->contents; i;
+	     i = i->next_content)
+	    if (i->myIdent == id && CAN_SEE_OBJ(ch, i))
+		return i;
+
+	return NULL;
+    }
+    
     strcpy(tmpname,name);
     tmp = tmpname;
     if(!(number = get_number(&tmp)))
@@ -425,15 +681,8 @@ int generic_find(char *arg, int bitvector, char_data *ch,
     }
   
     if (IS_SET(bitvector, FIND_OBJ_EQUIP)) {
-	for(found=FALSE, i=0; i<MAX_WEAR && !found; i++)
-	    if (ch->equipment[i] &&
-		!str_cmp(name, OBJ_NAME(ch->equipment[i]))) {
-		*tar_obj = ch->equipment[i];
-		found = TRUE;
-	    }
-	if (found) {
+	if ((*tar_obj = get_obj_equip(ch, name)) != 0)
 	    return(FIND_OBJ_EQUIP);
-	}
     }
   
     if (IS_SET(bitvector, FIND_OBJ_INV)) {

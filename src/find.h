@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Author: egreen $
+*  $Date: 1996/06/11 04:41:39 $
+*  $Revision: 1.3 $
 */
 
 /* objects */
@@ -9,16 +9,17 @@ obj_data *get_obj_in_list(char *name, obj_data *list);
 obj_data *get_obj_in_list_num(int num, obj_data *list);
 obj_data *get_obj(char *name);
 obj_data *get_obj_by_room(room_data *room, char *name);
-
-char_data *get_char_room(char *name, int room);
-char_data *get_char(char *name);
-char_data *get_char_num(int nr);
+obj_data *get_obj_by_obj(obj_data *obj, char *name);
 
 /* ******* characters ********* */
 
 char_data *get_char_room(char *name, int room);
 char_data *get_char_num(int nr);
 char_data *get_char(char *name);
+char_data *get_char_not_wizinvis(char *name);
+char_data *get_char_room_not_wizinvis(char *name, int room);
+char_data *get_char_by_room(room_data *room, char *name);
+char_data *get_char_by_obj(obj_data *obj, char *name);
 
 /* find if character can see */
 char_data *get_char_room_vis(char_data *ch, char *name);
@@ -29,11 +30,12 @@ obj_data *get_obj_vis(char_data *ch, char *name);
 obj_data *get_obj_vis_world(char_data *ch, char *name, int *count);
 obj_data *get_obj_in_equip_vis(char_data* ch, char* name);
 obj_data* get_obj_vis_accessible(char_data* ch, char* name);
+obj_data *get_obj_equip(char_data *ch, char *name);
 
 char_data* find_player_in_world(const char* name);
 
 /* rooms */
-room_data *get_room(char *arg);
+room_data *get_room(char *name);
 
 /* Generic Find */
 
