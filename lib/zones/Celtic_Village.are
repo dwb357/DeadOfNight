@@ -872,8 +872,8 @@ A large duck waddles about the park.
 You see a large bird with a flat beak.  It's orange legs end with large
 feet with webbed toes, ideal for swimming.
 ~
-0 0 0 A 0
-10 11 11 10d8+41 1d8+6
+0 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
 -1 0 0 10
 7 7 0
 #10001
@@ -884,8 +884,8 @@ A small pidgeon hops about looking for food.
   Although a small bird it's quite plump.  You wonder if it would make a
 good meal.
 ~
-0 0 0 A 0
-10 11 11 10d8+41 1d8+6
+0 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
 -1 0 0 10
 7 7 0
 #10002
@@ -965,8 +965,8 @@ A horse stands here.
 ~
 You look at a fine white horse.
 ~
-2097280 0 0 A 0
-20 12 12 80 2d2+6
+2097280 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
 -1 0 5000 14
 8 8 1
 #10009
@@ -977,7 +977,7 @@ A large man stands here watching the door.
 You look at a large man who sneers back at you.
 ~
 2 0 350 A 5
-60 -39 -39 60d8+2507 6d8+33
+60 -39 -39 60d8+4000 6d8+33
 5892 0
 7 7 1
 P
@@ -1072,7 +1072,7 @@ A wee lad scrambles about.
 You look at a scrawny boy with freckles about his face.
 ~
 4 0 750 A 4
-1 -24 -24 45d8+1383 5d8+23
+45 -24 -24 45d8+1383 5d8+23
 990 0
 7 7 1
 #10017
@@ -1317,6 +1317,19 @@ A
 26 5
 L
 60
+#10016
+celtic staff celts~
+the staff of the celts~
+A large staff topped with a celtic cross is on the ground.
+~
+use~
+1 37 16385 268436476
+0 0 0 0
+3 60932 1092
+A
+12 60
+L
+60
 #ZONE
 #370
 Celtic Village~
@@ -1359,6 +1372,7 @@ E 1 10014 5 16			Sword
 E 2 10015 5 5 			Armor
 M 0 10005 2 10011		Merchant
 M 0 10006 1 10010		Mage
+E 0 10016 10 0
 M 0 10000 5 10039		Duck
 M 0 10001 5 10040 		Pidgeon
 M 0 10017 1 10040		Lass

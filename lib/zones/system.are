@@ -1677,5 +1677,23 @@ P
 book
 L
 1
+#495
+quest token 1~
+a 1 point quest token~
+A quest token worth 1 point is here.
+~
+~
+12 0 16385 0
+0 0 0 0
+0 0 0
+#496
+quest token 5~
+a 5 point quest token~
+A quest token worth 5 points is here.
+~
+use~
+12 0 16385 0
+0 0 0 0
+0 0 0
 #ZONE
 #SHOPS

@@ -630,6 +630,7 @@ higher level you reach the harder you kick.
 Type:   warrior/paladin/shifter
 Level:  2/2/30
 Syntax: bash <victim>
+Mana:   10
 
   The success of a bash depends upon how well you are learned. To bash
 someone is to attempt to 'knock' that person over. If you succeed you

@@ -123,5 +123,7 @@ tormentor
 System Rooms~
 99 0 1
 M 0 0 1 2              ; Tormentor
+O 0 495 2 100		quest token 1
+O 0 496 2 100		quest token 5
 S
 #SHOPS

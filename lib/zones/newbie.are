@@ -353,7 +353,7 @@ A Wimpy Monster hides in the corner wimpering.
 You see a small ugly monster hiding in the corner.
 ~
 130 0 0 A 0
-1 20 20 3d8 1d2
+1 20 20 3d8 1d1
 -1 100 100 13
 7 7 0
 #9251
@@ -363,7 +363,7 @@ An aggressive monster sits here wimpering.~
 You look at a mean monster.
 ~
 162 0 0 A 0
-1 20 20 3d8 1d2
+1 20 20 3d8 1d1
 -1 102 100 13
 7 7 0
 #9252
@@ -374,7 +374,7 @@ An aggressive monster is here growling.
 You look at a mean monster that growls at you.
 ~
 34 0 0 A 0
-1 20 20 3d8 1d2
+1 20 20 3d8 1
 -1 65 100 13
 7 7 0
 #9253
@@ -385,7 +385,7 @@ A Monster is here.
 You see a small monster.
 ~
 2 0 0 A 0
-1 20 20 3d8 1d2
+1 20 20 3d8 1
 -1 105 65 13
 7 7 0
 #9254
@@ -408,10 +408,10 @@ An immortal monster sits here waiting for you to kill it.
 ~
 You see a monster that doesn't look like it can be killed.
 ~
-2 0 0 A -1
-50 0 0 50d8+1721 1d2
-100 100
-7 7 3 0 1048575 0
+2050 0 0 A -1
+1 0 0 50d8+1721 1
+-1 100 100 13
+7 7 3 0 3072 0
 S
 ~
 F
@@ -442,7 +442,7 @@ You unlock the door.
 0 0 0 0
 0 0 0
 #9251
-potpie food chicken~
+newbie potpie food chicken~
 a chicken potpie~
 A large chickin potpie is here, waiting to be eaten.
 ~
@@ -471,7 +471,7 @@ use~
 15 16 0 0
 1 250 0
 #9254
-torch newbie light~
+newbie torch light~
 a small torch~
 A small branch, resembling a torch sits here.
 ~
@@ -491,7 +491,7 @@ use~
 A
 17 -3
 #9256
-bracer leather newbie~
+newbie bracer leather~
 a leather bracer~
 A bracer crafted from soft leather is here collecting dust.
 ~
@@ -502,7 +502,7 @@ use~
 A
 17 -3
 #9257
-leather jacket soft newbie~
+newbie leather jacket soft~
 a soft leather jacket~
 A soft leather jacket lies here in the dust.
 ~
@@ -513,7 +513,7 @@ use~
 A
 17 -5
 #9258
-leather pants soft newbie~
+newbie leather pants soft~
 a pair of soft leather pants~
 A pair of soft leather leggings lie on the ground.
 ~
@@ -524,7 +524,7 @@ use~
 A
 17 -3
 #9259
-soft leather newbie sleeves~
+newbie soft leather sleeves~
 leather sleeves~
 A pair of soft leather sleeves lies here.
 ~
