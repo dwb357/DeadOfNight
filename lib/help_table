@@ -2066,7 +2066,7 @@ See Also: TASTE, EAT
 your site from the game.
 
 See Also:  AREAAFFECT, PAGE, WRITE, PASSWORD, CHPWD
-#            
+#
 "NOTCH"
  
   This command will enable you to "load" or ready an arrow or other
@@ -5586,7 +5586,7 @@ Syntax: compare <item1> <item2>
 weapons and armor to determine the relative merits of various weapons
 and pieces of armor.
 #
-CHARGE
+"CHARGE"
 Type:   warrior
 Level:  30
 Cost:   20 move
