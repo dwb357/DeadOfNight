@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/27 22:13:46 $
-*  $Revision: 1.166 $
+*  $Date: 1998/12/28 10:58:48 $
+*  $Revision: 1.167 $
 */
 
 #include "config.h"
@@ -2334,6 +2334,11 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco)
 	!IS_AFFECTED(ch, AFF_GREAT_SIGHT))
     {
 	int images = (GET_MAX_LEVEL(victim) + 9) / 10;
+
+	images = min(images, 9);
+	if(!OnlyClass(victim, CLASS_PSI))
+	    images /= 2;
+	images = max(images, 2);
 
 	if(number(1, images) != 1) {
 	    act("$N's blow lands on an illusion of $n.",FALSE,victim,0,ch,TO_NOTVICT);
