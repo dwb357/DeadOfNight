@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/07 04:40:40 $
-*  $Revision: 1.37 $
+*  $Date: 1998/01/11 00:00:10 $
+*  $Revision: 1.38 $
  ************************************************************************* */
 
 #include "config.h"
@@ -1381,7 +1381,7 @@ void do_follow(struct char_data *ch, char *argument, int cmd)
       send_to_char("You are already following yourself.\n\r", ch);
       return;
     }
-    stop_follower(ch);
+    stop_follower(ch, false);
   } else {
     if(!CountFollowers(leader, NULL)) {
       send_to_char("That person already has way too many followers.\n\r",
@@ -1397,7 +1397,7 @@ void do_follow(struct char_data *ch, char *argument, int cmd)
 	return;
     
     if (ch->master)
-      stop_follower(ch);
+      stop_follower(ch, false);
       
     add_follower(ch, leader);
   }
