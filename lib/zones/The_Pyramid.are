@@ -195,7 +195,7 @@ rat~
 the rabid rat~
 The rabid rat scurries towards you.  Its eyes glowing deep red.
 ~
-They scurry into the shadows and attack en-masse.
+They scurry into the shadows and attack en masse.
 ~
 96 32768 0 A 0
 2 19 19 2d5 1d4
@@ -326,7 +326,7 @@ Resting here you see a huge coffin with the image of the great Akinra.
 ~
 15 0 0 0
 500 15 2296 0
-500 50000 1000
+500 50000 -1
 E
 coffin sarcophagus~
 The beautiful design of this sarcophagus does not hide the small hidden
@@ -346,7 +346,7 @@ A
 #ROOMS
 #2294
 The Rope to the Pyramid~
-  The rope stretches upwards to the pyramid.  However you notice as you
+  The rope stretches upwards to the pyramid.  However, you notice as you
 climb that it seems to be fraying.  Any further progress would be surely
 fatal, until someone fixes the rope. 
 ~
@@ -408,7 +408,7 @@ S
 #2297
 West Face of Pyramid~
   Winds test your footing as you stand here.  A Sphinx facing east hasn't
-noticed your presence nor that of a grappling hook under its left paw. 
+noticed your presence, nor that of a grappling hook under its left paw. 
 There is just room enough for you to stand on the ledge and walk around
 the sides.  Someone has gained entrance to the tomb by removing some
 stones near his tail. 
@@ -509,7 +509,7 @@ The Rope to the Pyramid~
   You have a good view from up here, hope you aren't afraid of heights.
 The rope continues up disappearing over a ledge.  Looking over your
 shoulder you see the vast expanses of the desert stretching off to the
-horizon.  Evil permeates the stones of the Pyramid.  The rope continues
+horizon.  Evil permeates the stones of the pyramid.  The rope continues
 up and trails off below. 
 ~
 36 0 0
@@ -624,7 +624,7 @@ You see a VERY long drop down.
 S
 #2308
 Guardian's Room~
-  This room appears to have one purpose, to house the Stone Golem
+  This room appears to have one purpose, to house the stone golem
 standing here.  His last action seems to have been grasping a stone key. 
 ~
 36 9 0
@@ -880,9 +880,9 @@ D2
 S
 #2325
 Dead End~
-  This corridor ends here, but a lonely Spectre looks up as you enter. 
+  This corridor ends here, but a lonely spectre looks up as you enter. 
 He is carrying a sapphire bracelet.   He looks into your eyes almost as
-if too say, "I'm sorry, but I have to kill you.".
+if too say, "I'm sorry, but I have to kill you."
 ~
 36 9 0
 D0

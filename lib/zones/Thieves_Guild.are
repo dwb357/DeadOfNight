@@ -2,9 +2,9 @@
 #6950
 pilferer~
 the pilferer~
-A rattly dressed pilferer is here trying to fit in.
+A rattily dressed pilferer is here, trying to fit in.
 ~
-This little guy looks like he really needs a bath. Also looks like he
+This little guy looks like he really needs a bath.  Also looks like he
 could use some cash.  He looks away timidly.
 ~
 69 0 0 A 0
@@ -61,8 +61,8 @@ sneak~
 the sneak~
 A sneak creeps along in shadow, honing his ability to move silently.
 ~
-Looks like the kind of guy that gets kicks sneaking up behind people and
-scaring them out of their skin.
+Looks like the kind of guy that gets his kicks sneaking up behind people
+and scaring them out of their skin.
 ~
 69 1048576 0 A 0
 5 16 16 20 1d8+1
@@ -112,9 +112,9 @@ F
 
 ~
 #6956
-legbreaker breaker~
-the legbreaker~
-A legbreaker, the hired muscle of the guild, stands here menacingly.
+leg-breaker breaker~
+the leg-breaker~
+A leg-breaker, the hired muscle of the guild, stands here menacingly.
 ~
 This mass of muscle moves toward you and flexes its arm under your nose.
 ~
@@ -193,7 +193,7 @@ F
 #6960
 lieutenant guard~
 the lieutenant cityguard~
-A lieutenant of the cityguard blushes and tries not to be noticed here.
+A lieutenant of the cityguard blushes and tries not to be noticed.
 ~
 The lieutenant cityguard futilely tries to keep his face hidden.
 ~
@@ -254,7 +254,7 @@ smuggler~
 the smuggler~
 A smuggler stuffs some glinting objects into his shirt and grins sheepishly.
 ~
-"Move along, nutin ta see ere" he says, fidgeting with his sleeve.
+"Move along, nuthin ta see 'ere" he says, fidgeting with his sleeve.
 ~
 69 0 0 A 0
 10 12 12 80 2d2+6
@@ -274,8 +274,8 @@ the beardog~
 A beardog, part of Guild security, snarls, and leaps at you.
 ~
 Half dog, half bear, this is obviously not a creature with which to
-tangle. Saliva flows freely from its masticating maw... you don't want to
-know what it's masticating...
+tangle.  Saliva flows freely from its masticating maw... you don't want
+to know what it's masticating...
 ~
 34 0 0 A 0
 12 10 11 116 2d2+8
@@ -350,8 +350,8 @@ dark bodyguard~
 the Dark Society bodyguard~
 A Dark Society bodyguard stands here looking very intimidating.
 ~
-You guess he was hired for his brawn, towering at 7 feet and half as
-thick. He looks back at you and smirks.  "Shoo", he says.
+You guess he was hired for his brawn, towering at seven feet and half as
+thick.  He looks back at you and smirks.  "Shoo," he says.
 ~
 97 0 0 A 1
 20 4 4 320 3d3+12
@@ -387,7 +387,7 @@ F
 #6971
 dark grandmaster master~
 the Grandmaster of the Dark Society~
-The Grandmaster of the Dark Society looks at you and says, "Can I help you?".
+The Grandmaster of the Dark Society frowns and says, "Can I help  you?".
 ~
 The Grandmaster looks back at you amusedly.  A short light beard covers
 his young face, and dark beckoning eyes nearly capture you in their
@@ -511,7 +511,7 @@ A
 #6958
 gloves velvet black~
 a pair of black velvet gloves~
-A pair of black velvet gloves is lying here.
+A pair of black velvet gloves are lying here.
 ~
 ~
 9 64 129 0
@@ -579,8 +579,8 @@ A
 17 -15
 #6963
 boots drow skin~
-a pair of Drow skin boots~
-A pair of bizarre Drow skin boots is lying here.
+a pair of Drow-skin boots~
+A pair of bizarre Drow-skin boots are lying here.
 ~
 ~
 9 33554528 65 2181038183
@@ -598,7 +598,9 @@ A
 35 35
 E
 boots~
-They are made of a soft, supple leather and feel as if they'd let you walk silently.~
+  They are made of soft, supple leather and feel as if they'd let you
+walk silently.
+~
 #6964
 hood velvet black~
 a black velvet hood~
@@ -640,7 +642,7 @@ A
 13 45
 #6967
 knife dagger morgul~
-a Morgul-knife~
+a morgul-knife~
 A dagger with a long, thin gleaming blade is lying here.
 ~
 ~
@@ -656,8 +658,8 @@ A
 A
 38 25
 #6968
-cape cloak aquablue~
-an aquablue cape~
+cape cloak aqua-blue~
+an aqua-blue cape~
 A bright blue cape is lying here rumpled up.
 ~
 ~
@@ -682,7 +684,7 @@ A
 #6970
 bracers eog~
 a pair of black eog bracers~
-A pair of black Eog bracers is lying here.
+A pair of black Eog bracers are lying here.
 ~
 ~
 9 64 257 16777216
@@ -693,7 +695,7 @@ A
 #6971
 greaves black eog~
 a pair of black eog greaves~
-A pair of black Eog greaves is lying here.
+A pair of black Eog greaves are lying here.
 ~
 ~
 9 64 33 16777216
@@ -703,8 +705,8 @@ A
 40 2
 #6972
 shield eog~
-a huge Eog warshield~
-A huge warshield made of Eog stands here.
+a huge Eog war shield~
+A huge war shield made of Eog stands here.
 ~
 ~
 9 64 513 0
@@ -838,7 +840,7 @@ A
 #6987
 figurine panther~
 a panther figurine~
-A panther figure is lying here, looking small but life-like.
+A panther figure is lying here, looking small but lifelike.
 ~
 ~
 3 64 16385 2164260864
@@ -858,10 +860,10 @@ There is a humongous pile of gold coins here, spread across the room.
 #ROOMS
 #6950
 Foyer~
-  This small room is bare of any furnishings save several wooden
-stools that sit in a corner.  It is lit with only one flickering
-torch, making any details difficult to see, but you can make out the
-outline of the gate to the south.
+  This small room is bare of any furnishings save several wooden stools
+that sit in a corner.  It is lit with only one flickering torch, making
+any details difficult to see, but you can make out the outline of the
+gate to the south.
 ~
 53 8 0
 D0
@@ -876,8 +878,8 @@ S
 #6951
 Lounge~
   You are in a richly decorated lounge, surrounded by couches, tables,
-and plush cushions of all kinds.  Expensive incense burns away in
-several golden bowls throughout the red-lit room. 
+and plush cushions of all kinds.  Expensive incense burns away in several
+golden bowls throughout the red-lit room.
 ~
 53 8 0
 D1
@@ -892,8 +894,8 @@ D2
 S
 #6952
 Hallway~
-  This is the northern end of a long hallway that extends south into
-the building.  There is a door to the east. 
+  This is the northern end of a long hallway that extends south into the
+building.  There is a door to the east.
 ~
 53 8 0
 D1
@@ -912,10 +914,10 @@ You see a smoky, red-lit lounge.
 0 -1 6951
 S
 #6953
-Meeting room~
+Meeting Room~
   This room is apparently used by guild members for meetings with
-outsiders.  There is a large long table in the center of the room
-that is surrounded by wooden chairs. 
+outsiders.  There is a large long table in the center of the room that is
+surrounded by wooden chairs.
 ~
 53 8 0
 D3
@@ -925,8 +927,8 @@ door~
 S
 #6954
 Hallway~
-  The dimly lit hallway reaches south into the heart of the old
-building.  From the west come strong odors. 
+  The dimly lit hallway reaches south into the heart of the old building. 
+From the west come strong odors.
 ~
 53 8 0
 D0
@@ -951,8 +953,8 @@ D3
 S
 #6955
 Slave Shop~
-  Here thrives the underground slave trade of Midgaard.  This is
-where you can purchase a slave of your own. 
+  Here thrives the underground slave trade of Midgaard.  This is where
+you can purchase a slave of your own.
 ~
 53 8 0
 D3
@@ -962,10 +964,10 @@ D3
 S
 #6956
 Nazgyl's Haunt~
-  This is a dark room lit by orbs of faerie fire that float in its
-two corners.  There is a black wall to your west, north, and south.
-But to the east opens a vast shadowy cavern above a great abyss out
-of which emanates a feeling of blackest hatred and rage - pure evil. 
+  This is a dark room lit by orbs of faerie fire that float in its two
+corners.  There is a black wall to your west, north, and south.  But to
+the east opens a vast shadowy cavern above a great abyss out of which
+emanates a feeling of blackest hatred and rage - pure evil.
 ~
 53 524 0
 D1
@@ -980,7 +982,7 @@ do well to stay out of there.
 ~
 0 -1 6987
 D2
-On this dark wall the faint light of fairie fire reveals an altar
+On this dark wall the faint light of faerie fire reveals an altar
 carved into the stone of the wall.  Above it is a statue of Shalpa,
 the Patron god of all thieves.
 ~
@@ -989,9 +991,9 @@ statue~
 S
 #6957
 Cafeteria~
-  This is a large room filled with tables and chairs used for
-meals by members of the guild.  At the moment, there are only a few
-crumb-snatchers loitering around, hoping for a morsel. 
+  This is a large room filled with tables and chairs used for meals by
+members of the guild.  At the moment, there are only a few
+crumb-snatchers loitering around, hoping for a morsel.
 ~
 53 8 0
 D1
@@ -1007,8 +1009,8 @@ You see the kitchen.
 S
 #6958
 Hallway~
-  Here the hallway branches to the north, south and east.  There are
-some disturbing sounds coming from the south. 
+  Here the hallway branches to the north, south and east.  There are some
+disturbing sounds coming from the south.
 ~
 53 8 0
 D0
@@ -1029,9 +1031,9 @@ You see the southern end of the hallway.
 S
 #6959
 Lounge~
-  Breathing in the illegal smoke that fills the room, your head begins
-to swim and you feel a tremendous urge to plop down among the bean
-bags and piles of pillows for a while. 
+  Breathing in the illegal smoke that fills the room, your head begins to
+swim and you feel a tremendous urge to plop down among the bean bags and
+piles of pillows for a while.
 ~
 53 8 0
 D2
@@ -1047,10 +1049,10 @@ You see a dimly lit hallway.
 S
 #6960
 Kitchen~
-  This kitchen is in terrible disarray.  There are hunks of meat
-buzzing with flies sitting on counters and piles of dishes stacked
-to the ceiling.  Maybe if you are low on cash, they would pay you to
-clean the place up a bit.  Maybe. 
+  This kitchen is in terrible disarray.  There are hunks of meat buzzing
+with flies sitting on counters and piles of dishes stacked to the
+ceiling.  Maybe if you are low on cash, they would pay you to clean the
+place up a bit.  Maybe.
 ~
 53 8 0
 D0
@@ -1066,8 +1068,8 @@ You see into the pantry.
 S
 #6961
 Hallway~
-  This is the southern end of a long hallway that extends north
-through the building.  There is a wide staircase leading up. 
+  This is the southern end of a long hallway that extends north through
+the building.  There is a wide staircase leading up.
 ~
 53 8 0
 D0
@@ -1084,8 +1086,8 @@ Why not just go on up?  You've come this far.
 S
 #6962
 Pantry~
-  Well, here you are in the pantry.  Shelves of food are all around
-you. Not much happening here. 
+  Well, here you are in the pantry.  Shelves of food are all around you.
+Not much happening here.
 ~
 53 8 0
 D0
@@ -1095,14 +1097,14 @@ You see the kitchen.
 0 -1 6960
 E
 chute~
-The chute is a one-way tunnel for trash leading into the dump.
+  The chute is a one-way tunnel for trash leading into the dump.
 ~
 S
 #6963
 Training Arena~
-  This is where the young Dark Society wannabe's come to get tested
-and trained.  Weapons, climbing aids and other tools of the trade
-line the walls.  Blood stains cover the floor. 
+  This is where the young Dark Society wannabes come to get tested and
+trained.  Weapons, climbing aids and other tools of the trade line the
+walls.  Blood stains cover the floor.
 ~
 53 8 0
 D3
@@ -1112,9 +1114,9 @@ stone~
 1 -1 6961
 S
 #6964
-Dark hallway~
-  Here there is a flight of stairs leading down and the hallway leads
-off to the east and to the west. 
+Dark Hallway~
+  Here there is a flight of stairs leading down and the hallway leads off
+to the east and to the west.
 ~
 53 9 0
 D1
@@ -1132,8 +1134,8 @@ Careful, that's a long way down!
 0 -1 6961
 S
 #6965
-Dark hallway~
-  The floorboards here creak obnoxiously at the slightest movement. 
+Dark Hallway~
+  The floorboards here creak obnoxiously at the slightest movement.
 ~
 53 9 0
 D0
@@ -1147,8 +1149,8 @@ The hallway continues west.
 0 -1 6964
 S
 #6966
-Dark hallway~
-  The floorboards here creak obnoxiously with the slightest movement. 
+Dark Hallway~
+  The floorboards here creak obnoxiously with the slightest movement.
 ~
 53 9 0
 D0
@@ -1162,8 +1164,8 @@ The hallway continues east.
 0 -1 6964
 S
 #6967
-Dark hallway~
-  The floorboards here creak obnoxiously with the slightest movement. 
+Dark Hallway~
+  The floorboards here creak obnoxiously with the slightest movement.
 ~
 53 9 0
 D0
@@ -1176,8 +1178,8 @@ D2
 0 -1 6965
 S
 #6968
-Dark hallway~
-  The floorboards here creak obnoxiously with the slightest movement. 
+Dark Hallway~
+  The floorboards here creak obnoxiously with the slightest movement.
 ~
 53 9 0
 D0
@@ -1190,10 +1192,10 @@ D2
 0 -1 6966
 S
 #6969
-Supply room~
-  This is a large walk-in closet containing a large assortment of
-thiefly supplies.  Shelves line the walls crammed with things, but,
-naturally, most of them are nailed into place. 
+Supply Room~
+  This is a large walk-in closet containing a large assortment of thiefly
+supplies.  Shelves line the walls crammed with things, but, naturally,
+most of them are nailed into place.
 ~
 53 8 0
 D0
@@ -1203,7 +1205,7 @@ D0
 S
 #6970
 Dark Hallway~
-  The floorboards here creak obnoxiously at the slightest movement. 
+  The floorboards here creak obnoxiously at the slightest movement.
 ~
 53 9 0
 D0
@@ -1226,8 +1228,8 @@ D3
 0 -1 6972
 S
 #6971
-Dark hallway~
-  The floorboards here creak obnoxiously at the slightest movement. 
+Dark Hallway~
+  The floorboards here creak obnoxiously at the slightest movement.
 ~
 53 9 0
 D2
@@ -1240,9 +1242,9 @@ D3
 0 -1 6970
 S
 #6972
-Dark hallway~
-  The floorboards here creak obnoxiously at the slightest
-movement. There is an iron door to the north. 
+Dark Hallway~
+  The floorboards here creak obnoxiously at the slightest movement. 
+There is an iron door to the north.
 ~
 53 9 0
 D0
@@ -1259,9 +1261,9 @@ D2
 0 -1 6968
 S
 #6973
-Foot of the stairs~
-  A spiral staircase leads up from here.  There is an iron door to
-the east. 
+Foot of the Stairs~
+  A spiral staircase leads up from here.  There is an iron door to the
+east.
 ~
 53 8 0
 D1
@@ -1280,10 +1282,10 @@ up over your head.
 0 -1 6976
 S
 #6974
-Weight room~
-  The room is filled with equipment aimed at pumping YOU up!
-Yah, don't you be a girly-man any more!  Benches, dumbbells, and bars
-with huge wheels of lead are everywhere. 
+Weight Room~
+  The room is filled with equipment aimed at pumping YOU up!  Yah, don't
+you be a girly-man any more!  Benches, dumbbells, and bars with huge
+wheels of lead are everywhere.
 ~
 53 8 0
 D3
@@ -1293,9 +1295,9 @@ door~
 S
 #6975
 Office~
-  Whoops, maybe you should not be in here.  It looks like a very
-private room.  A desk, a chair, cabinets, and a lot of paper.
-Whoever works in here is all business. 
+  Whoops, maybe you should not be in here.  It looks like a very private
+room.  A desk, a chair, cabinets, and a lot of paper.  Whoever works in
+here is all business.
 ~
 53 8 0
 D2
@@ -1304,12 +1306,11 @@ door~
 5 1482 6972
 S
 #6976
-Top of the stairs~
-  Standing at the top of the staircase, you can see that what were
-stairs moments ago are now absolutely nothing.  The stairs simply
-melted away into nothingness as you looked at them!  So much for
-going down this way -- you can't even see the floor from here -- if
-there is one. (Ack?  ) 
+Top of the Stairs~
+  Standing at the top of the staircase, you can see that what were stairs
+moments ago are now absolutely nothing.  The stairs simply melted away
+into nothingness as you looked at them!  So much for going down this way;
+you can't even see the floor from here... if there is one. (Ack?)
 ~
 53 8 0
 D1
@@ -1319,10 +1320,10 @@ You see the end of a hallway.
 0 -1 6977
 S
 #6977
-End of the hallway~
-  This hallway is lined with priceless paintings and tapestries.
-As you study the walls, your feet are sinking into 2 inch plush
-carpeting, and loving it. 
+End of the Hallway~
+  This hallway is lined with priceless paintings and tapestries.  As you
+study the walls, your feet are sinking into two inch plush carpeting and
+loving it.
 ~
 53 8 0
 D2
@@ -1337,10 +1338,10 @@ You see what looks like the top of a staircase.
 0 -1 6976
 S
 #6978
-Purple room~
-  The walls, ceiling, and floor of this room have been painted
-a striking purple that nearly causes you to break out in hives.
-There is a single chair and a desk with some papers on it. 
+Purple Room~
+  The walls, ceiling, and floor of this room have been painted a striking
+purple that nearly causes you to break out in hives.  There is a single
+chair and a desk with some papers on it.
 ~
 53 8 0
 D2
@@ -1351,9 +1352,9 @@ You see a den.
 S
 #6979
 Den of Thieves~
-  This is apparently a main hang-out for mid-level members of the
-guild. There are comfortable sofas and cushions spread about the
-room, and the floor is covered with 2 inch plush red carpeting. 
+  This is apparently a main hang-out for mid-level members of the guild.
+There are comfortable sofas and cushions spread about the room, and the
+floor is covered with two inch plush red carpeting.
 ~
 53 8 0
 D1
@@ -1367,9 +1368,9 @@ D3
 S
 #6980
 Den of Thieves~
-  This is apparently a main hang-out for mid-level members of the
-guild. There are comfortable sofas and cushions spread about the
-room, and the floor is covered with 2 inch plush red carpeting. 
+  This is apparently a main hang-out for mid-level members of the guild.
+There are comfortable sofas and cushions spread about the room, and the
+floor is covered with two inch plush red carpeting.
 ~
 53 8 0
 D0
@@ -1384,13 +1385,13 @@ D3
 S
 #6981
 Den of Thieves~
-  This is apparently a main hang-out for mid-level members of the
-guild. There are comfortable sofas and cushions spread about the
-room, and the floor is covered with 2 inch plush red carpeting. 
+  This is apparently a main hang-out for mid-level members of the guild.
+There are comfortable sofas and cushions spread about the room, and the
+floor is covered with two inch plush red carpeting.
 ~
 53 8 0
 D0
-You see a dangerously purple room.  Could it be...Prince?
+You see a dangerously purple room.  Could it be... Prince?
 ~
 ~
 0 -1 6978
@@ -1405,9 +1406,9 @@ D2
 S
 #6982
 Den of Thieves~
-  This is apparently a main hang-out for mid-level members of the
-guild. There are comfortable sofas and cushions spread about the
-room, and the floor is covered with 2 inch plush red carpeting. 
+  This is apparently a main hang-out for mid-level members of the guild.
+There are comfortable sofas and cushions spread about the room, and the
+floor is covered with two inch plush red carpeting.
 ~
 53 8 0
 D1
@@ -1420,9 +1421,9 @@ D3
 0 -1 6984
 S
 #6983
-Red and blue hall~
+Red and Blue Hall~
   This hallway is lit with a strange red light that is nearly totally
-absorbed by the plush deep blue carpeting. 
+absorbed by the plush deep blue carpeting.
 ~
 53 8 0
 D2
@@ -1437,9 +1438,9 @@ door~
 S
 #6984
 Den of Thieves~
-  This is apparently a main hang-out for mid-level members of the
-guild. There are comfortable sofas and cushions spread about the
-room, and the floor is covered with 2 inch plush red carpeting. 
+  This is apparently a main hang-out for mid-level members of the guild.
+There are comfortable sofas and cushions spread about the room, and the
+floor is covered with two inch plush red carpeting.
 ~
 53 8 0
 D0
@@ -1452,9 +1453,9 @@ D1
 0 -1 6982
 S
 #6985
-Red and blue hall~
+Red and Blue Hall~
   This hallway is lit with a strange red light that is nearly totally
-absorbed by the plush deep blue carpeting. 
+absorbed by the plush deep blue carpeting.
 ~
 53 8 0
 D1
@@ -1469,9 +1470,9 @@ The hall continues west.
 0 -1 6988
 S
 #6986
-Red and blue hall~
+Red and Blue Hall~
   This hallway is lit with a strange red light that is nearly totally
-absorbed by the plush deep blue carpeting. 
+absorbed by the plush deep blue carpeting.
 ~
 53 8 0
 D0
@@ -1487,16 +1488,16 @@ The hall continues east.
 S
 #6987
 The Abyss~
-  After having descended into the dark for about a mile, you reach
-a landing, the steps vanish behind you, and you find yourself in an
-enormous dark cavern... 
+  After having descended into the dark for about a mile, you reach a
+landing, the steps vanish behind you, and you find yourself in an 
+enormous dark cavern...
 ~
 53 13 6
 S
 #6988
-The end of the red and blue hall.~
+The End of the Red and Blue Hall~
   Here the hallway ends, as you might have guessed.  The hall stretches
-on to the east but there is also a portal in the ceiling here. 
+on to the east but there is also a portal in the ceiling here.
 ~
 53 8 0
 D1
@@ -1513,11 +1514,11 @@ hazardous.
 0 -1 6989
 S
 #6989
-Skull room~
+Skull Room~
   It seems that this room serves to discourage people from snooping any
 higher in the guild-house.  Humanoid skulls have been nailed into the
-walls here, atop a full-room painting, forming a frightening collage
-depicting a group of people being viciously flayed. 
+walls here, atop a full-room painting forming a frightening collage
+depicting a group of people being viciously flayed.
 ~
 53 9 0
 D0
@@ -1533,10 +1534,10 @@ door~
 1 -1 6990
 S
 #6990
-Beardog pen~
+Beardog Pen~
   What an assault to the senses!  Your nose burns from the odors, your
 feet are squishing on feces, and your eyes are attacked by humongous,
-well fed flies. 
+well fed flies.
 ~
 53 8 0
 D0
@@ -1551,9 +1552,9 @@ D3
 S
 #6991
 Torture Chamber~
-  This place has the works.  The rack, the whipping posts, the sets
-of manacles, the fire and irons, all of it.  Even the remains of the
-unfortunate hanging on the walls. 
+  This place has the works.  The rack, the whipping posts, the sets of
+manacles, the fire and irons, all of it.  Even the remains of an
+unfortunate hanging on the walls.
 ~
 53 8 0
 D0
@@ -1567,10 +1568,9 @@ D4
 0 -1 7002
 S
 #6992
-Dark room~
-  This room is very dark, only lit by a single torch that burns
-languidly on the far wall.  It is bare except for a small bed in one
-corner. 
+Dark Room~
+  This room is very dark, only lit by a single torch that burns languidly
+on the far wall.  It is bare except for a small bed in one corner.
 ~
 53 8 0
 D2
@@ -1580,10 +1580,10 @@ You feel a slight breeze blowing from the south.
 0 -1 6989
 S
 #6993
-Beardog pen~
+Beardog Pen~
   What an assault to the senses!  Your nose burns from the odors, your
 feet are squishing on feces, and your eyes are attacked by humongous,
-well fed flies. 
+well fed flies.
 ~
 53 8 0
 D0
@@ -1598,11 +1598,11 @@ You smell a pen.
 0 -1 6990
 S
 #6994
-A dark chamber~
-  Lit by two torches in opposing walls there is not a lot of light
-to see by here, thankfully.  For lying strewn about on the floor are
-pieces of those people who have in some way crossed the guild and
-not been able to make up for it. 
+A Dark Chamber~
+  Lit by two torches in opposing walls, there is not a lot of light to
+see by here, thankfully.  For lying strewn about on the floor are pieces
+of those people who have in some way crossed the guild and not been able
+to make up for it.
 ~
 53 8 0
 D0
@@ -1617,10 +1617,10 @@ You see some large, dark objects.
 0 -1 6991
 S
 #6995
-Smugglers' den~
-  This is the place where most of the merchandise brought in by
-the guild changes hands.  There are counters and tables set up to
-accommodate buyers and sellers. 
+Smugglers' Den~
+  This is the place where most of the merchandise brought in by the guild
+changes hands.  There are counters and tables set up to accommodate
+buyers and sellers.
 ~
 53 8 0
 D1
@@ -1629,10 +1629,10 @@ D1
 0 -1 6996
 S
 #6996
-Smugglers' den~
-  This is the place where most of the merchandise brought in by
-the guild changes hands.  There are counters and tables set up to
-accommodate buyers and sellers. 
+Smugglers' Den~
+  This is the place where most of the merchandise brought in by the guild
+changes hands.  There are counters and tables set up to accommodate
+buyers and sellers.
 ~
 53 8 0
 D1
@@ -1650,11 +1650,11 @@ D3
 0 -1 6995
 S
 #6997
-Smugglers' den~
-  This is the place where most of the merchandise brought in by
-the guild changes hands.  There are counters and tables set up to
-accommodate buyers and sellers.  There is a portcullis in the southern
-wall, and a beaded curtain to the north. 
+Smugglers' Den~
+  This is the place where most of the merchandise brought in by the guild
+changes hands.  There are counters and tables set up to accommodate
+buyers and sellers.  There is a portcullis in the southern wall, and a
+beaded curtain to the north.
 ~
 53 8 0
 D0
@@ -1673,10 +1673,10 @@ D3
 0 -1 6996
 S
 #6998
-Back room~
+Back Room~
   This room is used for the most lucrative of the guild's merchandising
-efforts.  A large marble table is here with several stuffed chairs
-around it. 
+efforts.  A large marble table is here with several stuffed chairs around
+it.
 ~
 53 8 0
 D1
@@ -1685,10 +1685,10 @@ door~
 1 -1 6999
 S
 #6999
-Swirling hall~
-  The walls of this hall seem to undulate and change colors in a
-swirling pattern, making you quite dizzy.  You suddenly find yourself
-groping about for your small bag. 
+Swirling Hall~
+  The walls of this hall seem to undulate and change colors in a swirling
+pattern, making you quite dizzy.  You suddenly find yourself groping
+about for your things.
 ~
 53 8 0
 D1
@@ -1703,10 +1703,10 @@ blue~
 1 -1 6998
 S
 #7000
-Swirling hall~
-  The walls of this hall seem to undulate and change colors in a
-swirling pattern, making you quite dizzy.  You suddenly find yourself
-groping about for your small bag. 
+Swirling Hall~
+  The walls of this hall seem to undulate and change colors in a swirling
+pattern, making you quite dizzy.  You suddenly find yourself groping
+about for your things.
 ~
 53 8 0
 D2
@@ -1722,10 +1722,10 @@ The funky fluid hall continues west.
 S
 #7001
 Behind the Altar~
-  You are in a small dusty room that apparently hasn't been used
-in a very long time.  The stone walls are crumbling away from the
-merciless force of time, and the air you are breathing is probably
-several hundred years old. 
+  You are in a small dusty room that apparently hasn't been used in a
+very long time.  The stone walls are crumbling away from the merciless
+force of time, and the air you are breathing is probably several hundred
+years old.
 ~
 53 9 0
 D2
@@ -1735,12 +1735,12 @@ stone~
 37 6981 7009
 S
 #7002
-Marble hall~
-  You are in a huge marble hall that shimmers with the light of
-magic. The walls are bare of any decorations, as is the floor.
-The floor hums beneath your feet, rattling your teeth.  Any attempt
-to see very far in any direction is either obstructed by the many
-pillars throughout the hall or simply blocked by the magical haze. 
+Marble Hall~
+  You are in a huge marble hall that shimmers with the light of magic.
+The walls are bare of any decorations, as is the floor.  The floor hums
+beneath your feet, rattling your teeth.  Any attempt to see very far in
+any direction is either obstructed by the many pillars throughout the
+hall or simply blocked by the magical haze.
 ~
 53 8 0
 D0
@@ -1753,15 +1753,16 @@ D3
 0 -1 7003
 S
 #7003
-Marble hall~
-  You are in a huge marble hall that shimmers with the light of
-magic. The walls are bare of any decorations, as is the floor.
-The floor hums beneath your feet, rattling your teeth.  Any attempt
-to see very far in any direction is either obstructed by the many
-pillars throughout the hall or simply blocked by the magical haze. 
+Marble Hall~
+  You are in a huge marble hall that shimmers with the light of magic.
+The walls are bare of any decorations, as is the floor.  The floor hums
+beneath your feet, rattling your teeth.  Any attempt to see very far in
+any direction is either obstructed by the many pillars throughout the
+hall or simply blocked by the magical haze.
 ~
 53 8 0
 D0
+
 ~
 ~
 0 -1 7006
@@ -1769,18 +1770,14 @@ D1
 ~
 ~
 0 -1 7002
-D3
-~
-~
-0 -1 7006
 S
 #7004
-Marble hall~
-  You are in a huge marble hall that shimmers with the light of
-magic. The walls are bare of any decorations, as is the floor.
-The floor hums beneath your feet, rattling your teeth.  Any attempt
-to see very far in any direction is either obstructed by the many
-pillars throughout the hall or simply blocked by the magical haze. 
+Marble Hall~
+  You are in a huge marble hall that shimmers with the light of magic.
+The walls are bare of any decorations, as is the floor.  The floor hums
+beneath your feet, rattling your teeth.  Any attempt to see very far in
+any direction is either obstructed by the many pillars throughout the
+hall or simply blocked by the magical haze.
 ~
 53 8 0
 D0
@@ -1793,12 +1790,12 @@ D1
 0 -1 7003
 S
 #7005
-Marble hall~
-  You are in a huge marble hall that shimmers with the light of
-magic. The walls are bare of any decorations, as is the floor.
-The floor hums beneath your feet, rattling your teeth.  Any attempt
-to see very far in any direction is either obstructed by the many
-pillars throughout the hall or simply blocked by the magical haze. 
+Marble Hall~
+  You are in a huge marble hall that shimmers with the light of magic.
+The walls are bare of any decorations, as is the floor.  The floor hums
+beneath your feet, rattling your teeth.  Any attempt to see very far in
+any direction is either obstructed by the many pillars throughout the
+hall or simply blocked by the magical haze.
 ~
 53 8 0
 D2
@@ -1811,19 +1808,21 @@ D3
 0 -1 7006
 S
 #7006
-Marble hall~
-  You are in a huge marble hall that shimmers with the light of
-magic. The walls are bare of any decorations, as is the floor.
-The floor hums beneath your feet, rattling your teeth.  Any attempt
-to see very far in any direction is either obstructed by the many
-pillars throughout the hall or simply blocked by the magical haze. 
+Marble Hall~
+  You are in a huge marble hall that shimmers with the light of magic.
+The walls are bare of any decorations, as is the floor.  The floor hums
+beneath your feet, rattling your teeth.  Any attempt to see very far in
+any direction is either obstructed by the many pillars throughout the
+hall or simply blocked by the magical haze.
 ~
 53 8 0
 D0
+
 ~
 ~
-0 -1 7005
+0 -1 7009
 D1
+
 ~
 ~
 0 -1 7005
@@ -1837,12 +1836,12 @@ D3
 0 -1 7007
 S
 #7007
-Marble hall~
-  You are in a huge marble hall that shimmers with the light of
-magic. The walls are bare of any decorations, as is the floor.
-The floor hums beneath your feet, rattling your teeth.  Any attempt
-to see very far in any direction is either obstructed by the many
-pillars throughout the hall or simply blocked by the magical haze. 
+Marble Hall~
+  You are in a huge marble hall that shimmers with the light of magic.
+The walls are bare of any decorations, as is the floor.  The floor hums
+beneath your feet, rattling your teeth.  Any attempt to see very far in
+any direction is either obstructed by the many pillars throughout the
+hall or simply blocked by the magical haze.
 ~
 53 8 0
 D0
@@ -1855,10 +1854,10 @@ D1
 0 -1 7006
 S
 #7008
-Dead-end corridor~
-  You are in a dead end corridor leading out of the marble hall.
-There is a painting on the wall that depicts a pick-pocket cutting
-off the hands of the Prince-Governor. 
+Dead-end Corridor~
+  You are in a dead end corridor leading out of the marble hall.  There
+is a painting on the wall that depicts a pickpocket cutting off the hands
+of the Prince-Governor.
 ~
 53 8 0
 D3
@@ -1875,8 +1874,8 @@ S
 #7009
 The Altar~
   Here stands a tremendous onyx altar to Shalpa, the Patron god of
-thieves.  Incense burns from within it, filling the hall with its
-sweet smoke, adding to the haze of magic. 
+thieves.  Incense burns from within it, filling the hall with its sweet
+smoke, adding to the haze of magic.
 ~
 53 8 0
 D0
@@ -1892,18 +1891,14 @@ D2
 ~
 ~
 0 -1 7006
-D3
-~
-~
-0 -1 7002
 S
 #7010
-Marble hall~
-  You are in a huge marble hall that shimmers with the light of
-magic. The walls are bare of any decorations, as is the floor.
-The floor hums beneath your feet, rattling your teeth.  Any attempt
-to see very far in any direction is either obstructed by the many
-pillars throughout the hall or simply blocked by the magical haze. 
+Marble Hall~
+  You are in a huge marble hall that shimmers with the light of magic.
+The walls are bare of any decorations, as is the floor.  The floor hums
+beneath your feet, rattling your teeth.  Any attempt to see very far in
+any direction is either obstructed by the many pillars throughout the
+hall or simply blocked by the magical haze.
 ~
 53 8 0
 D1
@@ -1917,10 +1912,10 @@ D2
 0 -1 7007
 S
 #7011
-Onyx corridor~
-  This is the eastern end of a dark, torchlit corridor leading
-westwards.  A moment ago there was a trapdoor in the floor here, but
-it seems someone has wished it right out of existence. 
+Onyx Corridor~
+  This is the eastern end of a dark, torchlit corridor leading westwards. 
+A moment ago there was a trapdoor in the floor here, but it seems someone
+has wished it right out of existence.
 ~
 53 8 0
 D3
@@ -1930,10 +1925,10 @@ The corridor continues west.
 0 -1 7012
 S
 #7012
-Onyx corridor~
+Onyx Corridor~
   Two magnificent tapestries hang from opposite walls here.  One shows
-a bloody demon devouring a heavenly being, the other, a knight riding
-his mount over the steaming corpse of a black dragon. 
+a bloody demon devouring a heavenly being; the other, a knight riding
+his mount over the steaming corpse of a black dragon.
 ~
 53 8 0
 D1
@@ -1948,21 +1943,20 @@ The corridor continues west.
 0 -1 7013
 E
 demon~
-The more you look at this demon, the more it seems to be a rather
-dreadful representation of the infamous thief, Roland, of the
-Dark Side.
+  The more you look at this demon, the more it seems to be a rather
+dreadful representation of the infamous thief, Roland, of the Dark Side.
 ~
 E
 knight~
-Looking closely at the knight, you recognize him to be Skylar,
-one of the legendary knights of the Circle of Light.
+  Looking closely at the knight, you recognize him to be Skylar, one of
+the legendary knights of the Circle of Light.
 ~
 S
 #7013
-Onyx corridor~
+Onyx Corridor~
   You are at a corner in this long dark hall.  One way leads east, one
 leads south.  Both ways look equally devious as the faint torchlight
-flickers off the smooth stone walls. 
+flickers off the smooth stone walls.
 ~
 53 8 0
 D1
@@ -1977,9 +1971,9 @@ The corridor continues south.
 0 -1 7014
 S
 #7014
-Onyx corridor~
-  You are at a dead end in the onyx corridor.  Out of the wall is
-carved an inscription, limned in faerie fire. 
+Onyx Corridor~
+  You are at a dead end in the onyx corridor.  Out of the wall is carved
+an inscription, lined in faerie fire.
 ~
 53 8 0
 D0
@@ -1990,7 +1984,7 @@ The corridor continues north.
 D1
 Studying the wall painstakingly, you notice there is a
 sliding panel in this gleaming onyx wall.  Doesn't look
-like its going to slide anywhere without a key though.
+like it’s going to slide anywhere without a key though.
 ~
 panel~
 37 6981 7015
@@ -2005,14 +1999,13 @@ inscription~
                    Cross the Dark Friends
                       And down you go.
                        +>>>{========-
-
 ~
 S
 #7015
-Onyx chamber~
-  You are in a massive onyx chamber filled with statues, pieces of
-art, weapons, magical artifacts, and most bothersome, illusions of
-wild beasts that fade in and out of sight as they roam the room. 
+Onyx Chamber~
+  You are in a massive onyx chamber filled with statues, pieces of art,
+weapons, magical artifacts, and most bothersome, illusions of wild beasts
+that fade in and out of sight as they roam the room.
 ~
 53 8 0
 D1
@@ -2029,10 +2022,10 @@ panel~
 37 6981 7014
 S
 #7016
-Onyx chamber~
-  You are in a massive onyx chamber filled with statues, pieces of
-art, weapons, magical artifacts, and most bothersome, illusions of
-wild beasts that fade in and out of sight as they roam the room. 
+Onyx Chamber~
+  You are in a massive onyx chamber filled with statues, pieces of art,
+weapons, magical artifacts, and most bothersome, illusions of wild beasts
+that fade in and out of sight as they roam the room.
 ~
 53 8 0
 D2
@@ -2045,10 +2038,10 @@ D3
 0 -1 7015
 S
 #7017
-Onyx chamber~
-  You are in a massive onyx chamber filled with statues, pieces of
-art, weapons, magical artifacts, and most bothersome, illusions of
-wild beasts that fade in and out of sight as they roam the room. 
+Onyx Chamber~
+  You are in a massive onyx chamber filled with statues, pieces of art,
+weapons, magical artifacts, and most bothersome, illusions of wild beasts
+that fade in and out of sight as they roam the room.
 ~
 53 8 0
 D0
@@ -2058,10 +2051,10 @@ D0
 S
 #7018
 Grandmaster's Bedchamber~
-  This section of the Onyx chamber is almost entirely taken up by
-a huge canopy bed in the center of the room.  It is covered with
-various animal furs and pillows no doubt filled with the finest down.
-Definitely the private rooms of someone very powerful and very rich. 
+  This section of the Onyx chamber is almost entirely taken up by a huge
+canopy bed in the center of the room.  It is covered with various animal
+furs and pillows no doubt filled with the finest down.  Definitely the
+private rooms of someone very powerful and very rich.
 ~
 53 8 0
 D0
@@ -2078,10 +2071,10 @@ D3
 0 -1 7019
 S
 #7019
-Onyx chamber~
-  You are in a massive onyx chamber filled with statues, pieces of
-art, weapons, magical artifacts, and most bothersome, illusions of
-wild beasts that fade in and out of sight as they roam the room. 
+Onyx Chamber~
+  You are in a massive onyx chamber filled with statues, pieces of art,
+weapons, magical artifacts, and most bothersome, illusions of wild beasts
+that fade in and out of sight as they roam the room.
 ~
 53 8 0
 D1
@@ -2090,80 +2083,80 @@ D1
 0 -1 7018
 S
 #LAYOUT
-6950 1 713 100 763 150
-6951 1 513 100 563 150
-6952 1 513 300 563 350
-6953 1 513 500 563 550
-6954 1 713 300 763 350
-6955 1 713 500 763 550
-6956 1 100 312 150 362
-6957 1 713 100 763 150
-6958 1 913 300 963 350
-6959 1 913 500 963 550
-6960 1 913 100 963 150
-6961 1 1113 300 1163 350
-6962 1 1113 100 1163 150
-6963 1 1113 500 1163 550
-6964 1 1013 400 1063 450
-6965 1 1013 600 1063 650
-6966 1 1013 200 1063 250
-6967 1 813 600 863 650
-6968 1 813 200 863 250
-6969 1 813 400 863 450
-6970 1 613 400 663 450
-6971 1 613 600 663 650
-6972 1 613 200 663 250
-6973 1 413 400 463 450
-6974 1 413 600 463 650
-6975 1 413 200 463 250
-6976 1 313 500 363 550
-6977 1 313 700 363 750
-6978 1 313 300 363 350
-6979 1 513 500 563 550
-6980 1 513 700 563 750
-6981 1 513 300 563 350
-6982 1 713 500 763 550
-6983 1 713 700 763 750
-6984 1 713 300 763 350
-6985 1 913 500 963 550
-6986 1 913 700 963 750
-6987 1 100 507 150 557
-6988 1 913 300 963 350
-6989 1 813 400 863 450
-6990 1 813 600 863 650
-6991 1 813 800 863 850
-6992 1 613 400 663 450
-6993 1 613 600 663 650
-6994 1 613 800 663 850
-6995 1 413 400 463 450
-6996 1 413 600 463 650
-6997 1 413 800 463 850
-6998 1 213 400 263 450
-6999 1 213 600 263 650
-7000 1 213 800 263 850
-7001 1 113 700 163 750
-7002 1 713 900 763 950
-7003 1 713 700 763 750
-7004 1 648 544 698 594
-7005 1 513 900 563 950
-7006 1 513 700 563 750
-7007 1 513 500 563 550
-7008 1 313 900 363 950
-7009 1 313 700 363 750
-7010 1 313 500 363 550
-7011 1 213 1000 263 1050
-7012 1 213 800 263 850
-7013 1 213 600 263 650
-7014 1 413 600 463 650
-7015 1 413 800 463 850
-7016 1 413 1000 463 1050
-7017 1 613 1000 663 1050
-7018 1 613 800 663 850
-7019 1 613 600 663 650
+6950 1 1279 100 1329 150
+6951 1 1198 100 1248 150
+6952 1 1198 294 1248 344
+6953 1 1198 377 1248 427
+6954 1 1284 294 1334 344
+6955 1 1284 376 1334 426
+6956 1 1509 1086 1559 1136
+6957 1 1284 222 1334 272
+6958 1 1360 294 1410 344
+6959 1 1360 374 1410 424
+6960 1 1360 222 1410 272
+6961 1 1433 294 1483 344
+6962 1 1430 222 1480 272
+6963 1 1433 374 1483 424
+6964 2 1229 725 1279 775
+6965 2 1229 809 1279 859
+6966 2 1229 648 1279 698
+6967 2 1153 809 1203 859
+6968 2 1155 648 1205 698
+6969 2 1150 723 1200 773
+6970 2 1080 723 1130 773
+6971 2 1080 809 1130 859
+6972 2 1080 648 1130 698
+6973 2 1006 724 1056 774
+6974 2 1006 811 1056 861
+6975 2 1007 648 1057 698
+6976 3 1408 1146 1458 1196
+6977 3 1408 1220 1458 1270
+6978 3 1485 1011 1535 1061
+6979 3 1572 1087 1622 1137
+6980 3 1569 1220 1619 1270
+6981 3 1572 1011 1622 1061
+6982 3 1654 1112 1704 1162
+6983 3 1654 1182 1704 1232
+6984 3 1654 1011 1704 1061
+6985 3 1734 1088 1784 1138
+6986 3 1734 1182 1784 1232
+6987 1 1509 1142 1559 1192
+6988 3 1734 998 1784 1048
+6989 4 1236 1383 1286 1433
+6990 4 1236 1468 1286 1518
+6991 4 1246 1555 1296 1605
+6992 4 1151 1383 1201 1433
+6993 4 1154 1468 1204 1518
+6994 4 1154 1555 1204 1605
+6995 4 1068 1379 1118 1429
+6996 4 1068 1468 1118 1518
+6997 4 1068 1555 1118 1605
+6998 4 965 1360 1015 1410
+6999 4 965 1455 1015 1505
+7000 4 965 1555 1015 1605
+7001 5 183 1660 233 1710
+7002 5 570 1741 620 1791
+7003 5 570 1660 620 1710
+7004 1 570 1578 620 1628
+7005 5 487 1741 537 1791
+7006 5 487 1660 537 1710
+7007 5 487 1578 537 1628
+7008 5 267 1753 317 1803
+7009 5 267 1660 317 1710
+7010 5 267 1578 317 1628
+7011 6 101 2425 151 2475
+7012 6 101 2338 151 2388
+7013 6 100 2243 150 2293
+7014 6 187 2243 237 2293
+7015 6 187 2331 237 2381
+7016 6 187 2422 237 2472
+7017 6 275 2422 325 2472
+7018 6 275 2331 325 2381
+7019 6 275 2240 325 2290
 ~
 #ZONE
 #1490
-Thieve's Guild~
+Thieves Guild~
 7049 51 2
 D 0     6950     2     2    Door to Alley
 D 0     6950     0     1

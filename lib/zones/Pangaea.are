@@ -1254,7 +1254,7 @@ A beautiful fountain splashes away here.
 ~
 17 283 0 0
 24 24 0 2
-10000 0 0
+10000 0 -1
 P
 Fountain
 L
@@ -3458,10 +3458,8 @@ Altar Room~
 quiet like you have never experienced before shrouds this sanctuary in a
 holy warmth.  The walls bounce the reflecting shadows of candlelight back
 and forth before your eyes, having an almost hypnotic effect.
-
-  There is a sign where there used to be a bulletin board.
 ~
-0 265980 0
+0 298748 0
 D1
 ~
 ~
@@ -3474,11 +3472,6 @@ D3
 ~
 ~
 0 0 3808
-E
-board sign~
-  The immortal-mortal board has been moved to the inn.  Look in the
-boardroom just north of the receptionist.
-~
 S
 #3801
 Central Market Square~
