@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 05:28:54 $
-*  $Revision: 1.51 $
+*  $Date: 1997/10/03 03:40:17 $
+*  $Revision: 1.52 $
  */
 
 #include "config.h"
@@ -847,7 +847,7 @@ void char_data::clear(void)
     max_move = 0;
     regen_move = 0;
     
-    armor = 200;
+    armor = default_ac(this);
     hitroll = 0;
     damroll = 0;
     
