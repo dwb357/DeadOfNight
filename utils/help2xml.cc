@@ -15,7 +15,6 @@
 #define HELP_PUBID	"-//dead.greenwing.com//Help Table 1.0//EN"
 #define HELP_SYSID	"help.dtd"
 
-XMLTranscode    gCostElement("cost");
 XMLTranscode    gClssElement("clss");
 XMLTranscode    gLvlElement("lvl");
 XMLTranscode    gDamageElement("damage");
@@ -237,14 +236,6 @@ DOMElement*	BuildDOMEntry(FILE* fp, DOMDocument* document)
 	      DOMElement*	tgCE = document->createElement(gClssElement);
 	      tgCE->appendChild(document->createTextNode(XMLTranscode(tbuf)));
 	      entry->appendChild(tgCE);
-	      entry->appendChild(document->createTextNode(gLF));
-	    } else if(!strncmp(buffer, "Cost:",5)) {
-	      inSyntax=0;
-	      eatSpace(buffer+5,sbuf);
-	      tbuf=sbuf;
-	      DOMElement*	tgCoE = document->createElement(gCostElement);
-	      tgCoE->appendChild(document->createTextNode(XMLTranscode(tbuf)));
-	      entry->appendChild(tgCoE);
 	      entry->appendChild(document->createTextNode(gLF));
 	    } else if(!strncmp(buffer, "See Also:", 9)) {
 	      inSyntax=0;

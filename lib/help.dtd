@@ -11,7 +11,7 @@
 
 <!ELEMENT	helpentry	(
 	keyword+,
-	(syntax|level|mana|move|race|type|duration|damage|lvl|clss|cost)*,
+	(syntax|level|mana|move|race|type|duration|damage|lvl|clss)*,
 	helpdesc+,
 	seealso*
 )>
@@ -25,7 +25,6 @@
 <!ATTLIST	level
 	class		CDATA	"ANY"
 >
-<!ELEMENT	cost		(#PCDATA)>
 <!ELEMENT	seealso		(#PCDATA)>
 <!ELEMENT	keyword		(#PCDATA)>
 <!ELEMENT	syntax		(#PCDATA)>
