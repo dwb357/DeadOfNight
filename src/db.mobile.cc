@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/05/24 04:40:55 $
-*  $Revision: 1.35 $
+*  $Author: dwb $
+*  $Date: 1996/11/16 07:15:32 $
+*  $Revision: 1.36 $
  */
 
 #include "config.h"
@@ -969,6 +969,8 @@ char_data::char_data(char_data *ch)
     name = ss_share(ch->name);
     short_descr = ss_share(ch->short_descr);
     long_descr = ss_share(ch->long_descr);
+    if(ch->description)
+	description = ss_share(ch->description);
     if(ch->title)
 	title = ss_share(ch->title);
     if(ch->sounds)
