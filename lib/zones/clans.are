@@ -1657,12 +1657,12 @@ blocker clan north solarian
 P
 generic_paladin
 #7601
-solarian banfiz~
+banfiz solarian~
 Banfiz~
 The mage Banfiz cheerily greets you.
 ~
   This withered old man appears to be at least a hundred years old.  By
-the haunted look in his eyes you feel certain he has an evil twin
+the hauned look in his eyes you feel certain he has an evil twin
 somewhere in the realms.
 ~
 2 0 1000 A 4
@@ -1723,7 +1723,7 @@ most patient and helpful chap.
 P
 receptionist
 #7605
-zha guard van helsing~
+guard zha van helsing~
 Van Helsing~
 Van Helsing stands here guarding the ZHA's from intruders.
 ~
@@ -1744,7 +1744,7 @@ skull on it to help himself around the room.
 2 134217728 -1000 A 4
 50 -29 -29 50d8+1721 5d8+28
 5400 65003
-7 7 1
+7 7 4 0 2048 0
 P
 caster_for_hire
 P
@@ -1761,7 +1761,7 @@ A withered old man wanders about.~
 2 134217728 -1000 A 1
 20 1 1 20d8+241 2d8+11
 -1 2312 143002 1
-7 7 1
+7 7 4 0 2048 0
 P
 shop_keeper
 #7608
@@ -1773,7 +1773,7 @@ The Baker Stands here baking.~
 2 0 -1000 A 0
 10 11 11 10d8+41 1d8+6
 1832 56000
-7 7 1
+7 7 4 0 2048 0
 P
 shop_keeper
 #7609
@@ -1810,12 +1810,12 @@ A huge Guard stands here asking for your identification.
 ~
   You see a huge man towering over you.  He is asking you for your papers
 and you feel that you had better oblige him.~
-6 33816580 -1000 A 3
-38 -17 -17 38d8+971 4d8+20
+6 33816580 -1000 A 5
+75 -54 -54 75d8+3960 8d8+39
 5400 1000000
 7 7 3 0 527360 0
 P
-blocker clan north ebony flame
+blocker clan north sherwood
 S
 Let me see your papers.  NOW!~
 #7612
@@ -1851,7 +1851,7 @@ generic_warrior
 S
 Do you have anything you need repaired?~
 #7617
-sherwood guard man large john~
+large man little john guard merry men~
 a large man~
 A large man stands here twirling a staff.
 ~
@@ -1881,7 +1881,7 @@ caster_for_hire
 P
 generic_cleric
 #7619
-mystic knight~
+knight mystic~
 a mystic knight~
 A Mystic Knight in gleaming armor stands on guard.~
 A large knight stands at attention here, carefully inspecting everyone as
@@ -1943,13 +1943,14 @@ generic_paladin
 P
 blocker clan down lunarians
 #7623
-lunarian kung pow~
+Kung Pow~
 Kung Pow~
 A hyperactive man paces the room.
 ~
-You look at a short thin fellow who is constantly fidgeting.
+Send all complaints about this description to Bannor.  I do not want to
+hear them.
 ~
-2 262144 0 A 1
+2 0 0 A 1
 20 1 1 20d8+241 2d8+11
 0 25000
 7 7 1
@@ -1970,7 +1971,7 @@ chill down your spine.~
 100 99
 7 7 1
 #7662
-natural order cleric ewok caster~
+ewok natural order cleric caster~
 An Ewok cleric~
 An old Ewok rests here, helping the weak.
 ~
@@ -1986,7 +1987,7 @@ caster_for_hire
 P
 generic_cleric
 #7665
-thugs mad max~
+Mad Max~
 action~
 view~
 Maf Max has a strange look in his eyes. When he catches sight of you he
@@ -2219,7 +2220,7 @@ a scroll of recall~
 A scroll of recall is here on the ground.
 ~
 ~
-2 65616 1 2684354560
+2 65616 1 0
 50 42 0 0
 1 4603 0
 L
@@ -2236,7 +2237,7 @@ A large fountain is here.
 P
 fountain
 #7619
-board diablo clan~
+diablo clan board~
 a bulletin board~
 A board labelled Clan Leaders Board is on the wall.
 ~
@@ -2298,7 +2299,7 @@ A
 L
 15
 #7624
-board diablo memeber~
+diablo member board~
 a bulletin board~
 A board labelled clan member to clan member is here.
 ~
@@ -2341,7 +2342,7 @@ downstream!).
 P
 fountain
 #7627
-board sherwood tree~
+sherwood tree board ~
 a bulletin board~
 A tree is here with messages posted to it.
 ~
@@ -2469,7 +2470,7 @@ A large message board hangs on the wall.
 P
 board
 #7639
-board black hand~
+black hand board~
 a bulletin board~
 A large board sits here, emblazoned with a black hand.
 ~
@@ -2529,16 +2530,16 @@ This piece of chicken looks to be quite tasty, and spicy.
 L
 1
 #7645
-potion sanc essence light lunarian~
+essence of light lunarian sanc potion~
 a phial of the very essence of light~
 This potion looks to contain the very essence of light itself.
 ~
 ~
 10 81 16385 0
 20 36 0 0
-1 67432 0
+1 5000 0
 #7646
-potion healing lunarian diana touch~
+diana touch lunarian healing potion~
 a potion of healing~
 A small phial is here, waiting to be used.
 ~
@@ -2547,7 +2548,7 @@ A small phial is here, waiting to be used.
 20 15 0 0
 1 6800 0
 #7647
-potion fly sea breeze lunarian~
+sea breeze lunarian fly potion~
 a phial of the sea's breeze~
 A small potion, smelling of the sea breeze is here.
 ~
@@ -2556,14 +2557,14 @@ A small potion, smelling of the sea breeze is here.
 20 69 0 0
 1 6800 0
 #7648
-potion true site moonbeam lunarian~
+moonbeam lunarian true sight potion~
 a phials of the moons beams~
 A potion sits here, looking to be trapped moonbeams.
 ~
 ~
 10 81 16385 0
 20 94 0 0
-1 87342 0
+1 6800 0
 #7649
 mystic key vault~
 a mystical key~
@@ -2589,9 +2590,18 @@ This brownish fruit grows only on the fableded Kiwi Tree of the
 Lunarians.
 ~
 use~
-19 0 0 0
+19 0 1 0
 10 0 0 0
 1 1 1
+#7652
+lunarian fountain~
+a fountain~
+A marble fountain, colored with swirling white and black is here.
+~
+use~
+17 0 0 0
+100000 0 0 0
+1000000 1 1
 #ZONE
 #1
 Clan Halls~
@@ -2635,8 +2645,8 @@ M 0 7619 1 7611		mystic guard
 X 0 7638 7614		remove board
 O 0 7638 99 7614	mystic board
 D 0 7686 3 1		close vault
-D 0 7612 0 2		close and lock room_saver outside
-D 0 7692 2 2		close and lock room_saver inside
+D 0 7612 2 2		close and lock room_saver outside
+D 0 7692 0 2		close and lock room_saver inside
 * diablos
 M 0 7606 1 7627
 M 0 7607 1 7622
@@ -2676,8 +2686,6 @@ O 0 7626 1 7647
 X 0 7627 7647
 O 0 7627 100 7647
 O 0 7629 1 7647
-* Mortals
-D 0 7659 5 2 
 * going to Pangaea 
 D 0 7660 2 1
 D 0 7659 0 1
@@ -2697,8 +2705,8 @@ D 0 7667 5 1
 * Lunarians
 X 0 7641 7676
 O 0 7641 100 7676	; board
-D 0 7675 5 1		; close palm tree
-D 0 7685 4 1		; close palm tree
+D 0 7675 4 1		; close palm tree
+D 0 7685 5 1		; close palm tree
 *M 0 7621 1 7674		; psi guard
 *M 0 7622 1 7674		; paladin guard
 M 0 7623 1 7688		; shopkeeper
@@ -2708,26 +2716,8 @@ G 3 7646 1000 7623	; item3
 G 4 7647 1000 7623	; item4
 G 5 7648 1000 7623	; item5
 O 0 7650 1 7687		; kiwi tree
-O 0 7651 1000 7687	; kiwi fruit
-* clan key loading room (!player)
-X 0 7600 7693
-O 0 7600 100 7693
-X 0 7631 7693
-O 0 7631 100 7693
-X 0 7632 7693
-O 0 7632 100 7693
-X 0 7633 7693
-O 0 7633 100 7693
-X 0 7634 7693
-O 0 7634 100 7693
-X 0 7635 7693
-O 0 7635 100 7693
-X 0 7636 7693
-O 0 7636 100 7693
-X 0 7643 7693
-O 0 7643 100 7693
-X 0 7649 7693
-O 0 7649 100 7693
+P 0 7651 1000 7650	; fruit in tree
+O 0 7652 1 7687		; fountain
 * All Done, All Through
 S
 #SHOPS
@@ -2882,7 +2872,7 @@ Thanks.~
 7646
 7647
 7648
-0.5
+0.2
 1
 19
 2
