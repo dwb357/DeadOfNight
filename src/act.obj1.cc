@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/16 06:35:33 $
-*  $Revision: 1.19 $
+*  $Date: 1998/06/16 21:19:25 $
+*  $Revision: 1.20 $
 ************************************************************************* */
 
 #include "config.h"
@@ -497,7 +497,7 @@ void do_drop(struct char_data *ch, char *argument, int cmd)
 
 bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide)
 {
-    if ((IS_OBJ_STAT(obj, ITEM_NODROP)) && !IS_IMMORTAL(ch)) 
+    if (IS_OBJ_STAT(obj, ITEM_NODROP) && !IS_IMMORTAL(ch)) 
     {
 	send_to_char("You can't let go of it, it must be CURSED!\n\r", ch);
 	return false;
@@ -536,8 +536,9 @@ bool put_object(char_data* ch, obj_data* obj, obj_data* cont, bool hide)
 	    obj_from_room(obj);
 	    obj_to_obj(obj, cont);
 	}
-		    
-	act("$n puts $p in $P",TRUE, ch, obj, cont, TO_ROOM);
+
+	if(!hide)
+	    act("$n puts $p in $P",TRUE, ch, obj, cont, TO_ROOM);
     }
 
     return true;
