@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1995/11/13 22:00:56 $
-*  $Revision: 1.3 $
+*  $Date: 1995/11/14 07:37:08 $
+*  $Revision: 1.4 $
 */
 
 int mana_gain(struct char_data* ch);
@@ -20,3 +20,5 @@ enum {
 
 void update_regens(struct char_data* ch, int which);
 
+void	RaiseUndead(void);
+void	SettleUndead(void);
