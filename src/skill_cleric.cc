@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/01 04:32:01 $
-*  $Revision: 1.15 $
+*  $Date: 1998/06/18 20:15:30 $
+*  $Revision: 1.16 $
 */
 #include "config.h"
 
@@ -305,6 +305,8 @@ void do_last_rite(char_data* ch, char* args, int cmd)
 	print_log("last rite used by %s in unknown room %d",
 		  GET_NAME(ch), ch->in_room);
     }
+    else if(!can_do(ch, SKILL_LAST_RITE, false))
+	;
     else if((corpse = get_obj_in_list_vis(ch, args, rp->contents)) == NULL)
 	send_to_char("You can't seem to find it.\n\r", ch);
     else if(corpse->type_flag != ITEM_CONTAINER ||
