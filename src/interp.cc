@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 21:58:56 $
-*  $Revision: 1.84 $
+*  $Date: 1999/03/05 06:56:08 $
+*  $Revision: 1.85 $
 */
 
 #include "config.h"
@@ -47,6 +47,7 @@
 #include "siteban.h"
 #include "mobact.h"
 #include "opinion.h"
+#include "CGuild.h"
 
 inline int STATE(descriptor_data* d)
 {
@@ -814,6 +815,10 @@ void enter_game(descriptor_data* d, int to_room)
     
     check_hostname(d);
     
+    if(ch->guild && !CGuild::FindGuild(ch->guild))
+	print_see_log(ch, "%s has illegal guild: %d", 
+		      GET_IDENT(ch), ch->guild);
+
     if(ChargeRent(ch))
 	/* if they run out of rent, just load the aliases */
 	LoadChar(ch, GET_IDENT(ch), READ_ALIASES);
