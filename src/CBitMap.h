@@ -4,13 +4,10 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 07:49:15 $
-*  $Revision: 1.10 $
+*  $Author: smith $
+*  $Date: 2002/05/19 13:28:34 $
+*  $Revision: 1.9.2.1 $
  */
-
-#include "config.h"
-#include "values.h"
 
 #ifdef HAVE_STDLIB_H
 #include <cstdlib>

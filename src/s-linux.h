@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-7 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/19 11:11:46 $
-*  $Revision: 1.9 $
+*  $Author: smith $
+*  $Date: 2002/05/19 13:28:42 $
+*  $Revision: 1.7.12.1 $
  */
 
 //
@@ -20,14 +20,21 @@
 #define HAVE_ERRNO_H		1
 #define HAVE_GDBM_H		1
 
+#if defined(__GNUG__) && ((__GNUC__ * 1000 + __GNUC_MINOR__) <= 3000)
+#define HAVE_sstream		1
+#else
+#define HAVE_strstream		1
+#endif
+
 //
 // define existence of some specific routines
 //
 #define HAVE_inet_ntoa		1
 #define HAVE_srand		1
 #define HAVE_getdtablesize	1
-#if !defined(__GLIBC__) || (__GLIBC__ < 2)
+
 #define HAVE_sbrk		1
+#define HAVE_end		1
 #endif
 
 //
@@ -53,6 +60,5 @@ typedef udword		FLAGS;
 typedef long long	qword;
 typedef unsigned long long uqword;
 
-#include <sys/types.h>
-typedef size_t		socket_size_t;
+using namespace std;
 

@@ -2,11 +2,11 @@
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/05/18 17:23:32 $
-*  $Revision: 1.6.2.1 $
+*  $Date: 2002/05/19 13:28:44 $
+*  $Revision: 1.6.2.2 $
  */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #ifdef HAVE_STDLIB_H

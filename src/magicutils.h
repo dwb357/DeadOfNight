@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/16 01:49:15 $
-*  $Revision: 1.14.2.2 $
+*  $Author: smith $
+*  $Date: 2002/05/16 07:36:24 $
+*  $Revision: 1.14.2.3 $
 */
 
 #include "structs.h"
@@ -45,7 +45,14 @@ affected_type* MakeAffect(game_data* caster,
                           int spell_type, int aff_type,
                           int duration, int mana_cost,
                           ...);		// modifier, location, bitvector
-
+affected_type* MakeAffect(game_data* caster,
+			  game_data* target,
+			  int spell_type,
+			  int aff_type,
+			  int duration,
+			  int mana_cost,
+			  int affect_count,
+			  affected_type::raw_affect* affects);
 affected_type* MakeAffect(game_data* caster,
 			  game_data* target,
 			  int spell_type,
