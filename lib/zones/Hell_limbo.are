@@ -427,7 +427,9 @@ A book covered in tanned human skin floats here waiting to be signed.
 15 300000 300000
 E
 book souls lost~
-This is the book of lost souls, all who make a deal with the devil must sign here in blood and forfeit their souls. With this book you control all who have signed it.
+  This is the book of lost souls, all who make a deal with the devil
+must sign here in blood and forfeit their souls. With this book you
+control all who have signed it.
 ~
 L
 35
@@ -436,7 +438,7 @@ burning whip~
 a burning whip~
 A strange burning whip is here burning brightly but not being consumed.
 ~
-use~
+~
 5 33554480 24577 2147483648
 0 6 6 2
 20 200000 200000
@@ -444,7 +446,9 @@ A
 30 26
 E
 whip~
-This whip burns with its own inner fire it glows with heat and nearly burns you till you touch the handle then the heat is strangly gone.
+  This whip burns with its own inner fire it glows with heat and
+nearly burns you till you touch the handle then the heat is strangely
+gone.
 ~
 L
 40
