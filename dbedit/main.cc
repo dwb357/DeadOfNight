@@ -15,10 +15,14 @@
 #include <unistd.h>
 #include <errno.h>
 
+#include <asm/termios.h>
+
 extern "C" 
 {
 #include <ncurses.h>
 #include <signal.h>
+
+int ioctl(int, int, void*);
 };
 
 class File
@@ -115,20 +119,16 @@ int gVerbose = 0;
 
 void suspend(int signo);
 void terminate(int signo);
+void getwinsize(void);
 
 main(int argc, char** argv)
 {
     int	opt;
-    int lines = -1, cols = -1;
 
-    while((opt = getopt(argc, argv, "vl:c:")) != EOF)
+    while((opt = getopt(argc, argv, "v")) != EOF)
     {
-	extern char* optarg;
-
 	switch(opt) {
 	case 'v':	gVerbose++;				break;
-	case 'l':	lines = strtol(optarg, NULL, 10);	break;
-	case 'c':	cols = strtol(optarg, NULL, 10);	break;
 	default:
 	    fprintf(stderr, "%s: unknown option '%c'\n", argv[0], opt);
 	    return -1;
@@ -137,10 +137,7 @@ main(int argc, char** argv)
 
     initscr();
 	    
-    if(lines > 0)
-	LINES = lines;
-    if(cols > 0)
-	COLS = cols;
+    getwinsize();
 
     catch_signal(SIGTSTP, suspend);	// catch ^Z
     catch_signal(SIGINT, terminate);	// catch interrupts
@@ -185,6 +182,19 @@ void terminate(int signo)
     catch_signal(signo, SIG_DFL);	// so we really quit
    
     kill(0, signo);
+}
+
+void getwinsize(void)
+{
+    winsize	ws = { 0, 0, 0, 0};
+
+    if(ioctl(0, TIOCGWINSZ, &ws))
+	return;
+
+    if(ws.ws_row)
+	LINES = ws.ws_row;
+    if(ws.ws_col)
+	COLS = ws.ws_col;
 }
 
 FileList::FileList(int argc, char** argv)
