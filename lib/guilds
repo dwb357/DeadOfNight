@@ -124,3 +124,9 @@ create CGuild
 	name		"Inner Sanctum"
 	master		"Rizzen"
 end
+create CGuild
+	number		24
+	name		"Sumerians"
+	master		"Lavendar"
+	entry		30
+end
