@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/16 00:24:07 $
-*  $Revision: 1.63 $
+*  $Date: 1998/08/16 04:09:28 $
+*  $Revision: 1.64 $
 ************************************************************************* */
 
 #include "config.h"
@@ -224,7 +224,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "!APPRAISE!",
     "!SLEIGHT!",
     "!SPY!",
-    "!TRAIL!"						// 205
+    "!TRAIL!",						// 205
     "FORGE",
     "REPAIR",
     "CHARGE",
@@ -247,7 +247,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "ERIK",						// 225
     "DRINK",
     "HOME",
-    "MASQUERADE",
+    "You feel strangely exposed.",
     "ANGEL",
     "SILENCE",						// 230
     "WAR",
@@ -750,14 +750,14 @@ const char *affected_bits[] =
     "FEAR",
     "CHARM",
     "ANIMAL-INVIS",
-    "MYSTIC-LINK",
+    "MASQUERADE",
     "TRUESIGHT",
     "HOLY-VEIL",
     "FIRESHIELD",
-    "BLACKMANTLE",
+    "UNUSED28",
     "MEDITATE",
     "GREAT-SIGHT",
-    "BLADE-BARRIER",
+    "UNUSED31",
     "\n"
     };
 
@@ -893,6 +893,7 @@ const char *action_bits[] =
     "INTERRUPTIBLE",
     "IMMOBILE",
     "TRAILING",
+    "CONCENTRATING",
     "\n"
     };
 
