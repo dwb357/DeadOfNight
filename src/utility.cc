@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: sedmonds $							  *
-*  $Date: 2001/10/01 07:25:18 $						  *
-*  $Revision: 1.156 $							  *
+*  $Date: 2001/10/01 10:46:58 $						  *
+*  $Revision: 1.157 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -851,21 +851,16 @@ char in_group (char_data *ch1, char_data *ch2)
     if ((!ch1->master) && (!ch2->master))
 	return(0);
 
-    if (ch2->master && IS_AFFECTED(ch2, AFF_GROUP))
-	if (!strcmp(GET_NAME(ch1),GET_NAME(ch2->master))) {
-	    return(1);
-	}
+    if (ch2->master && IS_AFFECTED(ch2, AFF_GROUP) && (ch1 == ch2->master))
+	return(1);
 
-    if (ch1->master && IS_AFFECTED(ch1, AFF_GROUP))
-	if (!strcmp(GET_NAME(ch1->master),GET_NAME(ch2))) {
-	    return(1);
-	}
+    if (ch1->master && IS_AFFECTED(ch1, AFF_GROUP) && (ch2 == ch1->master))
+	return(1);
 
-    if ((ch2->master) && (ch1->master) && IS_AFFECTED(ch1, AFF_GROUP)
-	&& IS_AFFECTED(ch2, AFF_GROUP )) 
-	if (!strcmp(GET_NAME(ch1->master),GET_NAME(ch2->master))) {
-	    return(1);
-	}
+    if (ch2->master && ch1->master
+	&& IS_AFFECTED(ch1, AFF_GROUP)
+	&& (ch1->master == ch2->master))
+	return(1);
   
     if (MOUNTED(ch1) == ch2 || RIDDEN(ch1) == ch2)
 	return(1);
