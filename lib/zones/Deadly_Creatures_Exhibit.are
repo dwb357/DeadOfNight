@@ -111,6 +111,8 @@ A scroll has carelessly been left here.
 2 64 16385 0
 12 42 -1 -1
 1 3200 1600
+L
+1
 #1328
 potion healing silver~
 a silver potion~
@@ -120,6 +122,8 @@ A small silver vial rests here.
 10 64 16385 0
 12 83 -1 -1
 1 3300 500
+L
+1
 #1329
 potion sanc purple sanctuary~
 a purple potion~
@@ -129,6 +133,8 @@ A purple potion is here.
 10 0 16385 0
 17 36 0 0
 1 500 200
+L
+1
 #1330
 water barrel~
 the barrel~
@@ -138,6 +144,8 @@ A water barrel has been left here.
 17 0 1 0
 50 50 0 0
 65 60 20
+L
+1
 #1331
 body half eaten half-eaten~
 a half-eaten body~
@@ -147,6 +155,8 @@ A half-eaten body is here, looking very messy.
 15 0 1 0
 100 0 -1 0
 50 0 100
+L
+1
 #1332
 dart fuzzy small sleep~
 a small dart~
@@ -156,6 +166,8 @@ A small fuzzy dart is lying here, with a glint of green at the tip.
 3 0 16385 0
 6 1 1 38
 1 500 350
+L
+1
 #ROOMS
 #1327
 Deadly Creatures Exhibit~

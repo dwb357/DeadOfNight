@@ -388,10 +388,10 @@ L
 #5501
 ancients sword~
 the sword of the Ancients~
-The Sword of the Ancients rests here.
+The sword of the Ancients rests here.
 ~
 ~
-5 33554433 8193 536871203
+5 33554433 8193 536871011
 0 5 5 3
 10 80000 80000
 A
@@ -419,7 +419,7 @@ a pair of silver sleeves~
 A pair of silver sleeves lies at your feet.
 ~
 ~
-9 1 257 73
+9 1 257 585
 15 15 0 0
 7 35000 35000
 A
@@ -434,7 +434,7 @@ a rune covered belt~
 An ornate looking belt lies here.
 ~
 ~
-9 33554433 2049 73
+9 33554433 2049 585
 12 12 0 0
 5 120000 120000
 A
@@ -447,7 +447,7 @@ the helm of the dragons~
 A strange helm lies here.
 ~
 ~
-9 33554433 17 73
+9 33554433 17 585
 15 15 0 0
 7 80000 80000
 A
@@ -455,14 +455,14 @@ A
 A
 18 1
 L
-30
+20
 #5506
 rune breast plate~
 a rune covered breast plate~
 A rune covered breastplate lies here in the dirt
 ~
 ~
-9 33554433 9 73
+9 33554433 9 585
 20 20 0 0
 13 175000 175000
 A
@@ -473,7 +473,7 @@ a silver shield~
 A sturdy looking shield of silver rests against a nearby wall.
 ~
 ~
-9 33554432 513 73
+9 33554432 513 585
 15 15 0 0
 7 125000 125000
 A
@@ -499,7 +499,7 @@ a pair of metallic leg plates~
 A pair of leg plates formed of some metallic substance lie in pile.
 ~
 ~
-9 33554432 33 73
+9 33554432 33 585
 20 20 0 0
 8 48000 48000
 A
@@ -514,7 +514,7 @@ a pair of jeweled gauntlets~
 A pair of jewel encrusted gauntlets lie here.
 ~
 ~
-9 33554432 129 73
+9 33554432 129 585
 13 13 0 0
 5 50000 50000
 A
@@ -544,7 +544,7 @@ a flaming bracelet~
 A diamond-studded bracelet lies here, burning fiercely.
 ~
 ~
-9 33554432 4097 73
+9 33554432 4097 585
 6 6 0 0
 2 205000 205000
 A
@@ -567,7 +567,7 @@ A
 A
 19 2
 L
-50
+25
 #5514
 shadowshiv shiv~
 the Shadowshiv~
@@ -591,7 +591,7 @@ a flaming two handed sword~
 A finely crafted two-handed sword lies here engulfed in flames.
 ~
 ~
-5 570425344 8193 107
+5 570425344 8193 619
 0 4 5 3
 20 110000 110000
 A
@@ -606,7 +606,7 @@ a silver trident~
 A trident crafted from fine silver has been placed here.
 ~
 ~
-5 33554464 8193 67
+5 33554464 8193 99
 0 3 6 11
 10 85000 85000
 A
@@ -649,7 +649,7 @@ a jeweled dagger~
 A small dagger, encrusted with jewels, lies here.
 ~
 ~
-5 33554496 24577 67109012
+5 33554496 24577 67109268
 0 3 8 11
 5 100000 100000
 A
@@ -684,6 +684,8 @@ A
 1 -4
 A
 40 -4
+L
+20
 #5522
 fire blade~
 the fire blade~
@@ -697,6 +699,8 @@ A
 40 -8
 A
 36 -9
+L
+20
 #5523
 soul amulet~
 the Soul Amulet~
@@ -710,6 +714,8 @@ A
 1 -5
 A
 5 -5
+L
+20
 #5524
 runed key~
 a runed key~
@@ -719,6 +725,8 @@ A small rune covered key lies here in the dirt.
 18 0 16385 0
 2 0 0 0
 1 1 -1
+L
+1
 #5525
 runed key~
 a runed key~
@@ -728,6 +736,8 @@ A small rune covered key lies here in the dirt.
 18 0 16385 0
 5525 0 0 0
 1 0 -1
+L
+1
 #5526
 runed key~
 a runed key~
@@ -737,6 +747,8 @@ A small runed key lies here in the dirt.
 18 0 16385 0
 5526 0 0 0
 1 0 -1
+L
+1
 #5527
 runed key~
 a runed key~
@@ -746,6 +758,8 @@ A rune covered key lies here in the dirt.
 18 0 16385 0
 5527 0 0 0
 1 0 -1
+L
+1
 #ROOMS
 #5500
 Gateway to the Abyss~

@@ -952,7 +952,7 @@ a breastplate~
 A breastplate is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 7 7 0 0
 32 2000 250
 L
@@ -963,7 +963,7 @@ a chainmail shirt~
 A chainmail shirt is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 5 5 0 0
 16 450 60
 L
@@ -985,7 +985,7 @@ a scale mail jacket~
 A scale mail jacket is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 4 4 0 0
 28 250 40
 L
@@ -996,7 +996,7 @@ a bronze breastplate~
 A bronze breastplate is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 6 6 0 0
 29 550 75
 L
@@ -1095,7 +1095,7 @@ a pair of bronze gauntlets~
 A pair of bronze gauntlets are lying on the ground.
 ~
 ~
-9 0 129 73
+9 0 129 585
 6 6 0 0
 4 100 16
 L
@@ -1106,7 +1106,7 @@ a pair of chain gauntlets~
 A pair of chain gauntlets are lying on the ground.
 ~
 ~
-9 0 129 73
+9 0 129 585
 5 5 0 0
 3 100 15
 L
@@ -1117,7 +1117,7 @@ a pair of plate gauntlets~
 A pair of plate gauntlets are lying on the ground.
 ~
 ~
-9 0 129 73
+9 0 129 585
 7 7 0 0
 8 500 70
 L
@@ -1128,7 +1128,7 @@ a bronze helmet~
 A bronze helmet is lying on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 5 5 0 0
 4 150 20
 L
@@ -1139,7 +1139,7 @@ a steel helm~
 A steel helm is lying here on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 7 7 0 0
 8 500 70
 L
@@ -1150,7 +1150,7 @@ a chain helm~
 A chain helm is lying here on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 5 5 0 0
 5 100 15
 L
@@ -1161,7 +1161,7 @@ a pair of bronze leggings~
 A pair of bronze leggings are lying on the ground.
 ~
 ~
-9 0 33 73
+9 0 33 585
 6 6 0 0
 4 100 16
 L
@@ -1172,7 +1172,7 @@ a pair of plate leggings~
 A pair of plate leggings are lying here on the ground.
 ~
 ~
-9 0 33 73
+9 0 33 585
 7 7 0 0
 8 500 70
 L
@@ -1183,7 +1183,7 @@ a pair of chain leggings~
 A pair of chain leggings are lying here on the ground.
 ~
 ~
-9 0 33 73
+9 0 33 585
 5 5 0 0
 3 50 8
 L
@@ -1194,7 +1194,7 @@ a pair of bronze sleeves~
 A pair of bronze sleeves are lying on the ground.
 ~
 ~
-9 0 257 73
+9 0 257 585
 6 6 0 0
 4 100 16
 L
@@ -1205,7 +1205,7 @@ a pair of chain sleeves~
 A pair of chain sleeves are lying on the ground.
 ~
 ~
-9 0 257 73
+9 0 257 585
 5 5 0 0
 3 50 7
 L
@@ -1216,7 +1216,7 @@ a pair of plate sleeves~
 A pair of plate sleeves are lying here.
 ~
 ~
-9 0 257 73
+9 0 257 585
 7 7 0 0
 8 500 70
 L
@@ -1234,6 +1234,8 @@ E
 grand plan book binder~
   Funny, all the pages seem blank.
 ~
+L
+1
 #ROOMS
 #1205
 Sylune's Quarters -- Lower Cleric Guildmaster~

@@ -94,6 +94,8 @@ A small golden potion rests here.
 10 64 16385 0
 12 15 -1 -1
 1 5500 950
+L
+1
 #2172
 treasure coins~
 a great pile of treasure~
@@ -103,6 +105,8 @@ A great, gleaming pile of treasure lies at your feet.
 20 0 1 0
 6270 0 0 0
 6 0 0
+L
+1
 #2173
 scroll encrypted~
 an encrypted scroll~
@@ -112,6 +116,8 @@ An encrypted scroll lies at your feet.
 2 0 1 0
 22 14 35 43
 1 3500 1040
+L
+1
 #2174
 chest~
 an iron bound chest~
@@ -121,6 +127,8 @@ An iron bound chest with a shiny lock sits here.
 15 0 0 0
 200 13 2175 0
 30 1000 100
+L
+1
 #2175
 key golden~
 a golden key~
@@ -130,6 +138,8 @@ A shiny golden key lies here.
 18 0 1 0
 10 0 0 0
 1 150 -1
+L
+1
 #2176
 gem ruby~
 a large ruby~
@@ -139,6 +149,8 @@ A large ruby lies on the ground collecting dust.
 8 192 1 0
 20 0 0 0
 1 4000 -1
+L
+1
 #2177
 gem diamond~
 a glittering diamond~
@@ -148,6 +160,8 @@ A glittering diamond lies at your feet.
 8 64 1 0
 21 0 0 0
 1 9500 950
+L
+1
 #2178
 gem sapphire~
 a brilliant sapphire~
@@ -157,6 +171,8 @@ A brilliant sapphire lies here twinkling.
 8 64 1 0
 22 0 0 0
 1 3500 350
+L
+1
 #2179
 gem lapis blue lazuli~
 a deep blue lapis lazuli~
@@ -166,6 +182,8 @@ A deep blue lapis lazuli gem lies here.
 8 64 1 0
 24 0 0 0
 1 8500 850
+L
+1
 #2180
 jewel tiger~
 the Tiger Jewel~
@@ -177,6 +195,8 @@ The Tiger Jewel lies here blazing.
 1 5000 2500
 A
 2 1
+L
+1
 #2181
 jewel red-eyed~
 the red-eyed jewel~
@@ -188,6 +208,8 @@ The red-eyed jewel glares at you greedily.
 1 5000 100
 A
 3 -2
+L
+1
 #2182
 gem emerald~
 a fiery green emerald~
@@ -197,6 +219,8 @@ A fiery green emerald sits here.
 8 64 1 0
 23 0 0 0
 1 5500 550
+L
+1
 #ROOMS
 #2171
 The Rickety Rope Bridge~

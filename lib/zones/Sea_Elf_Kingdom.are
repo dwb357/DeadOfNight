@@ -572,6 +572,8 @@ A pile of coins is here.
 20 0 1 0
 23574 0 0 0
 1 0 0
+L
+1
 #6051
 ebony kris blade~
 the ebony kris~
@@ -585,6 +587,8 @@ A
 40 1
 A
 30 25
+L
+20
 #6052
 gem ruby~
 a large ruby~
@@ -594,6 +598,8 @@ A large ruby lies on the ground collecting dust.
 8 192 1 0
 20 0 0 0
 1 4000 -1
+L
+1
 #6053
 gem diamond~
 a glittering diamond~
@@ -603,6 +609,8 @@ A glittering diamond lies at your feet.
 8 64 1 0
 21 0 0 0
 1 9500 950
+L
+10
 #6054
 gem sapphire~
 a brilliant sapphire~
@@ -612,6 +620,8 @@ A brilliant sapphire lies here twinkling.
 8 64 1 0
 22 0 0 0
 1 3500 350
+L
+10
 #6055
 bracelet minotaur~
 a bracelet~
@@ -625,6 +635,8 @@ A
 40 1
 A
 1 1
+L
+18
 #6056
 scroll sanctuary~
 a scroll of sanctuary~
@@ -634,6 +646,8 @@ A scroll has been left here.
 2 64 16385 0
 1 36 -1 -1
 1 1200 300
+L
+10
 #6057
 diamond staff~
 a diamond staff~
@@ -647,19 +661,23 @@ A
 40 2
 A
 12 15
+L
+35
 #6058
 diamond shield~
 a diamond shield~
 A diamond covered shield rests here.
 ~
 ~
-9 0 513 73
+9 0 513 585
 13 13 0 0
 3 22000 12000
 A
 26 2
 A
 5 1
+L
+25
 #6059
 knife strange~
 the strange knife~
@@ -675,6 +693,8 @@ A
 32 5
 A
 30 59
+L
+30
 #6060
 grey spear talos~
 the grey spear of Talos~
@@ -690,6 +710,8 @@ A
 2 1
 A
 32 -5
+L
+25
 #6061
 net spiked~
 a spiked net~
@@ -705,6 +727,8 @@ A
 30 64
 A
 30 106
+L
+25
 #6062
 bracers glowing~
 a pair of glowing bracers~
@@ -720,24 +744,28 @@ A
 40 1
 A
 14 25
+L
+50
 #6063
 scepter jeweled~
 a jeweled steel scepter~
 A gem encrusted scepter lies here.
 ~
 ~
-5 33554433 81921 1610612744
+5 33554433 81921 1610613256
 0 2 4 0
 10 50000 60000
 A
 40 2
+L
+25
 #6064
 grey mace talos~
 the grey mace of Talos~
 You've found a bloody grey mace of massive size.
 ~
 ~
-5 33554497 8193 2684354969
+5 33554497 8193 2684355481
 0 4 4 4
 24 10000 50000
 A
@@ -746,26 +774,30 @@ A
 40 3
 A
 30 25
+L
+40
 #6065
 breast plate glowing~
 a glowing breast plate~
 A glowing breastplate is lying here.
 ~
 ~
-9 33554437 9 1610612841
+9 33554437 9 1610613353
 20 20 0 0
 25 50000 80000
 A
 1 1
 A
 17 -40
+L
+50
 #6066
 gauntlets glowing~
 a pair of glowing gauntlets~
 A pair of glowing gauntlets are left carelessly on the ground.
 ~
 ~
-9 33554435 129 1610612809
+9 33554435 129 1610613321
 20 20 0 0
 10 25000 10000
 A
@@ -774,24 +806,28 @@ A
 19 3
 A
 41 2
+L
+50
 #6067
 arm plates glowing~
 some arm plates~
 Some glowing arm plates are lying here.
 ~
 ~
-9 1 257 1610613097
+9 1 257 1610613609
 20 20 0 0
 10 30000 15000
 A
 40 2
+L
+25
 #6068
 leg plates glowing~
 some glowing leg plates~
 There are some glowing leg plates lying on the ground.
 ~
 ~
-9 33554435 33 1610613097
+9 33554435 33 1610613609
 20 20 0 0
 10 20000 19000
 A
@@ -800,19 +836,23 @@ A
 14 25
 A
 1 3
+L
+50
 #6069
 visor glowing~
 a glowing translucent visor~
 A shimmering visor blinks in and out of reality here.
 ~
 ~
-9 1 524289 1207959915
+9 1 524289 1207960427
 4 4 0 0
 15 20000 50000
 A
 29 33554432
 A
 40 1
+L
+35
 #6070
 trident glowing~
 a glowing trident~
@@ -826,13 +866,15 @@ A
 40 3
 A
 26 143
+L
+35
 #6071
 ring coral~
 a coral ring~
 A coral ring is under a some debris here.
 ~
 ~
-11 33554433 3 1073742604
+11 33554433 3 1073742748
 0 0 0 0
 5 60000 60000
 A
@@ -841,6 +883,8 @@ A
 9 5
 A
 27 2
+L
+30
 #6072
 tooth shark~
 a jagged shark's tooth~
@@ -854,6 +898,8 @@ A
 32 5
 A
 40 1
+L
+28
 #6073
 hide shark~
 some shark hide~
@@ -867,6 +913,8 @@ A
 17 -20
 A
 40 1
+L
+35
 #6074
 stone flash~
 the flash stone~
@@ -880,17 +928,21 @@ A
 3 2
 A
 25 -1
+L
+35
 #6075
 crown opal~
 the opal crown~
 A beautiful opal crown lies on the ground.
 ~
 ~
-9 67 17 1610612744
+9 67 17 1610613256
 5 5 0 0
 2 50000 25000
 A
 4 2
+L
+25
 #6076
 sabre night~
 the Night Sabre~
@@ -906,6 +958,8 @@ A
 3 -6
 A
 30 4
+L
+30
 #6077
 belt snakeskin~
 a snakeskin belt~
@@ -919,6 +973,8 @@ A
 29 65536
 A
 13 10
+L
+35
 #6078
 sandals seaweed~
 a pair of seaweed sandals~
@@ -936,19 +992,23 @@ A
 2 1
 A
 18 1
+L
+55
 #6079
 armlet gods~
-the Armlet of the Gods~
+the armlet of the Gods~
 A blinding white armlet hangs in mid-air!
 ~
 ~
-11 64 4097 1610612809
+11 64 4097 1610613321
 0 0 0 0
 10 0 -1
 A
 29 128
 A
 40 -5
+L
+45
 #6080
 amulet pearl~
 a pearl amulet~
@@ -960,6 +1020,8 @@ A pearl amulet lies on the ground.
 30 0 -1
 A
 29 1
+L
+1
 #6081
 key green~
 a key~
@@ -969,6 +1031,8 @@ A rusty green key lies forgotten on the ground.
 18 0 16385 0
 29502 0 0 0
 1 0 -1
+L
+1
 #6082
 key ruby~
 a ruby key~
@@ -978,6 +1042,8 @@ A ruby key lies on the ground.
 18 0 16385 0
 29503 0 0 0
 1 0 -1
+L
+1
 #6083
 shield seashell~
 a seashell-encrusted shield~
@@ -993,6 +1059,8 @@ A
 36 5
 A
 23 -4
+L
+35
 #ROOMS
 #6051
 Under the Surface~
@@ -2934,7 +3002,7 @@ E 2     6071     2     1    ; a coral ring
 D 0     6141     2     1    ; Throne Room
 D 0     6141     5     2    ; Throne Room
 X 0     6079     6142
-O 0     6079     5     6142    ; the Armlet of the Gods
+O 0     6079     1     6142    ; the Armlet of the Gods
 X 0     6054     6143
 O 0     6054     2     6143    ; A brilliant sapphire
 X 0     6058     6143

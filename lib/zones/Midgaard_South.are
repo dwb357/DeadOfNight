@@ -178,15 +178,19 @@ A
 57 1
 A
 57 29
+L
+1
 #1284
-breast plate~
+breast plate breastplate~
 a breast plate~
 A breast plate is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 7 7 0 0
 32 2000 250
+L
+1
 #1285
 potion healing golden~
 a golden potion~
@@ -196,42 +200,52 @@ A small golden potion rests here.
 10 64 16385 0
 12 15 -1 -1
 1 5500 950
+L
+1
 #1286
 gauntlets plate~
 a pair of plate gauntlets~
 A pair of plate gauntlets is lying on the ground.
 ~
 ~
-9 0 129 73
+9 0 129 585
 7 7 0 0
 8 500 70
+L
+1
 #1287
 steel helm~
 a steel helm~
 A steel helm is lying here on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 7 7 0 0
 8 500 70
+L
+1
 #1288
 plate leggings~
 a pair of plate leggings~
 A pair of plate leggings is lying here on the ground.
 ~
 ~
-9 0 33 73
+9 0 33 585
 7 7 0 0
 8 500 70
+L
+1
 #1289
 sleeves plate~
 a pair of plate sleeves~
 a pair of plate sleeves is lying here.
 ~
 ~
-9 0 257 73
+9 0 257 585
 7 7 0 0
 8 500 70
+L
+1
 #1291
 key iron~
 a key~
@@ -241,6 +255,8 @@ An iron key has been left here.
 18 0 1 0
 0 0 0 0
 1 0 -1
+L
+1
 #1293
 bench~
 the Bench~
@@ -256,6 +272,8 @@ It is a quite heavy but very comfortable bench.  It is placed with its front
 towards the river so you can sit and watch the river and the houses on the
 other side.
 ~
+L
+1
 #1294
 fountain~
 a fountain~
@@ -267,15 +285,19 @@ A small white fountain is standing at the end of the road.
 500 3000 1000
 P
 Fountain
+L
+1
 #1295
 shield large~
 a large round shield~
 A large round shield has been left here.
 ~
 ~
-9 0 513 73
+9 0 513 585
 15 15 0 0
 10 100 8
+L
+1
 #ROOMS
 #1283
 The PC Board~

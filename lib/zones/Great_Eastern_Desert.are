@@ -231,6 +231,8 @@ A birch staff has carelessly been left here.
 4 64 16385 989
 12 10 10 16
 5 5000 2000
+L
+10
 #2010
 sword long~
 a long sword~
@@ -240,6 +242,8 @@ A long sword has been left here.
 5 0 8193 65
 0 1 8 3
 6 250 35
+L
+1
 #2011
 potion cure poison white~
 a white potion~
@@ -249,6 +253,8 @@ A small white potion rests here.
 10 64 16385 0
 12 43 -1 -1
 1 1800 950
+L
+1
 #2012
 potion healing golden~
 a golden potion~
@@ -258,6 +264,8 @@ A small golden potion rests here.
 10 64 16385 0
 12 15 -1 -1
 1 5500 950
+L
+1
 #2013
 potion healing silver~
 a silver potion~
@@ -267,6 +275,8 @@ A small silver vial rests here.
 10 64 16385 0
 12 83 -1 -1
 1 3300 500
+L
+1
 #2014
 pick~
 a small mining pick~
@@ -280,6 +290,8 @@ A
 18 1
 A
 19 1
+L
+10
 #2015
 amulet mushroom~
 the amulet~
@@ -291,6 +303,8 @@ A mushroom shaped amulet lies on the ground.
 2 10000 5000
 A
 5 2
+L
+15
 #2016
 cactus cup~
 a small cactus cup~
@@ -300,6 +314,8 @@ A small cactus cup lies on the ground.
 17 0 1 0
 5 5 0 0
 6 30 5
+L
+1
 #2017
 potion poison curse pink~
 a pink potion~
@@ -309,6 +325,8 @@ A pink potion stands here.
 10 0 1 0
 25 33 17 -1
 1 1 10
+L
+1
 #2018
 wand platinum~
 a platinum wand~
@@ -318,6 +336,8 @@ A platinum wand lies here.
 3 2 16385 958
 6 20 20 25
 8 35000 20000
+L
+10
 #2019
 bow energy strange~
 a strange bow~
@@ -327,6 +347,8 @@ blast~
 5 259 8193 65
 0 3 12 4
 18 40500 21000
+L
+20
 #2020
 sword short~
 a short sword~
@@ -338,6 +360,8 @@ There lies a short sword.
 4 80 10
 A
 40 1
+L
+1
 #ROOMS
 #2009
 River of Lost Souls~

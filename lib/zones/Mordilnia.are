@@ -907,12 +907,12 @@ A beige bag lies here.
 L
 1
 #1459
-metal plate breast~
+metal plate breast breastplate~
 a metal breast plate~
 A metal breast plate is lying on the ground.
 ~
 ~
-9 0 9 73
+9 0 9 585
 7 7 0 0
 32 2000 250
 L
@@ -923,7 +923,7 @@ a pair of metal gauntlets~
 A pair of metal gauntlets is lying on the ground.
 ~
 ~
-9 0 129 73
+9 0 129 585
 7 7 0 0
 8 500 70
 L
@@ -934,7 +934,7 @@ a metal helm~
 A metal helm is lying here on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 7 7 0 0
 8 500 70
 L
@@ -945,7 +945,7 @@ a pair of metal leggings~
 A pair of metal leggings are lying here on the ground.
 ~
 ~
-9 0 33 73
+9 0 33 585
 7 7 0 0
 8 500 70
 L
@@ -956,7 +956,7 @@ a pair of metal sleeves~
 A pair of metal sleeves are lying here.
 ~
 ~
-9 0 257 73
+9 0 257 585
 7 7 0 0
 8 500 70
 L
@@ -1036,6 +1036,8 @@ A bubbly blue potion is here.
 10 0 16385 0
 17 36 0 0
 1 500 200
+L
+1
 #1471
 pearl black~
 a black pearl~
@@ -1149,7 +1151,7 @@ a blue-tinted iron shield~
 A large, blue-tinted iron shield has been left here.
 ~
 ~
-9 0 513 73
+9 0 513 585
 15 15 0 0
 10 100 8
 L
@@ -1174,6 +1176,8 @@ A dark metallic key is lying here, barely noticeable.
 18 0 16385 0
 1 0 0 0
 2 0 -1
+L
+1
 #ROOMS
 #1450
 Entrance to the Paladins' Guild~

@@ -550,6 +550,8 @@ A small silver vial rests here.
 10 64 16385 0
 12 83 -1 -1
 1 3300 500
+L
+1
 #1255
 key large yellow~
 a yellow key~
@@ -559,6 +561,8 @@ A large yellow key lies here
 18 0 1 0
 10000 0 0 0
 1 10 -1
+L
+1
 #ROOMS
 #1253
 Petting Zoo~

@@ -644,9 +644,11 @@ a steel helm~
 A steel helm is lying here on the ground.
 ~
 ~
-9 0 17 73
+9 0 17 585
 7 7 0 0
 8 500 70
+L
+1
 #1551
 palace key~
 the palace key of New Thalos~
@@ -656,6 +658,8 @@ A large key bearing the crest of New Thalos lies here.
 18 0 13685 0
 1 0 0 0
 5 100 -1
+L
+1
 #1552
 water fountain~
 the large central fountain~
@@ -667,6 +671,8 @@ The large central fountain dominating the central square rests here.
 1000 1000 -1
 P
 Fountain
+L
+1
 #1553
 scimitar~
 a scimitar~
@@ -676,33 +682,41 @@ A scimitar lies here.
 5 0 8193 65
 0 1 9 3
 10 500 150
+L
+1
 #1554
 banded mail~
 a suit of banded mail~
 A suit of banded mail lies here.
 ~
 ~
-9 0 9 73
+9 0 9 585
 8 8 0 0
 25 4000 800
+L
+1
 #1555
 field plate~
 a suit of field plate~
 A suit of field plate lies here.
 ~
 ~
-9 0 9 73
+9 0 9 585
 12 12 0 0
 28 8000 1000
+L
+1
 #1556
 splinted shield~
 a splinted shield~
 A splinted shield lies here.
 ~
 ~
-9 0 513 73
+9 0 513 585
 10 10 0 0
 8 75 17
+L
+1
 #1557
 herring salted~
 a salted herring~
@@ -767,15 +781,19 @@ A fountain pen lies here.
 5 2 1 0
 0 1 5 11
 1 100 10
+L
+1
 #1563
 sledge hammer~
 a sledge hammer~
 A sledge hammer lies here.
 ~
 ~
-5 0 8193 73
+5 0 8193 585
 0 2 3 6
 24 200 40
+L
+1
 #1564
 chessboard~
 a chessboard~
@@ -785,17 +803,21 @@ A heavy marble chessboard lies here.
 5 0 8193 0
 0 1 5 6
 10 100 20
+L
+1
 #1565
 halberd~
 the halberd~
 A mighty halberd lies against the wall.
 ~
 slash~
-5 320 8193 107
+5 320 8193 619
 0 1 12 3
 15 9000 3000
 A
 40 3
+L
+1
 #1566
 bow energy strange~
 a strange bow~
@@ -805,6 +827,8 @@ blast~
 5 259 8193 65
 0 3 12 4
 18 40500 21000
+L
+20
 #1567
 dagger sacrificial spider~
 a spider shaped dagger~
@@ -820,6 +844,8 @@ A
 13 -5
 A
 57 3
+L
+25
 #ROOMS
 #1599
 Outside the West Gate of New Thalos~
