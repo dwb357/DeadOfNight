@@ -4,9 +4,9 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/12 13:30:45 $
-*  $Revision: 1.54 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 11:02:25 $
+*  $Revision: 1.55 $
  ************************************************************************* */
 
 #include "system.h"
@@ -233,7 +233,7 @@ void mobile_activity(char_data *ch) {
     char_data *tmp_ch = 0;
 
     // has the mob croaked already and it got missed?
-    if(ch->Ident() == -1) {
+    if(!FindLiveChar(ch->Ident())) {
         print_log("mobile_activity: %s says, \"But I'm dead!\"",
                   GET_NAME(ch).c_str());
         return;
@@ -245,6 +245,13 @@ void mobile_activity(char_data *ch) {
 
     if(IS_PC(ch)) {
         print_log("mobile_activity: %s is a pc!", GET_NAME(ch).c_str());
+        return;
+    }
+
+    if (ch->in_room == -1)
+    {
+        print_log("mobile_activity: %s says, \"But I'm dead??\"",
+                  GET_NAME(ch).c_str());
         return;
     }
 
