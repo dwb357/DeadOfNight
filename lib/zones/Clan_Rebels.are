@@ -30,7 +30,7 @@ Her long dark hair is pulled back and tied with vines.  Her dark eyes
 have a slight upward tilt to them.  
 ~
 2 0 1000 A 0
-1 20 20 1d4 1d3
+35 20 20 1d4 1d3
 -1 0 0 1
 7 7 2
 P
@@ -63,7 +63,7 @@ A quill is sitting here, near a large scroll surrounded by vines.
 0 0 0 0
 10000 0 0
 P
-board -guild=11 -write=1 -read=1 -remove=6
+board -guild=11 -write=1 -read=1 -remove=5
 #30102
 quest board~
 the quest board~
@@ -74,7 +74,7 @@ A large scroll filled with quests and ideas is mounted on the wall here.
 0 0 0 0
 10000 0 0
 P
-board -guild=11 -write=1 -read=1 -remove=6
+board -guild=11 -write=1 -read=1 -remove=5
 #30103
 rebel charter~
 a santified scroll~
@@ -304,7 +304,7 @@ D5
 0 0 30109
 S
 #30109
-Dark Stairyway~
+Dark Stairway~
   Torches hang along the western side of the stairway, but it is still
 very dark.  The stone steps are cold, and small cracks can be seen in
 them from wear.  The walls are also lined with stones that have been
@@ -531,7 +531,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D0
 
 ~
@@ -583,7 +583,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D1
 ~
 ~
@@ -644,7 +644,7 @@ Hallway~
 can normally be heard sounds of laughter from those practicing their
 archery.  Northwards lies a room for recreational activities.
 ~
-0 279048 0
+0 16904 0
 D3
 ~
 ~
@@ -669,7 +669,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 584 7 20 1
 D3
 
 ~
@@ -700,7 +700,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 584 7 20 1
 D0
 ~
 ~
@@ -725,7 +725,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 584 7 20 1
 D3
 
 ~
@@ -749,7 +749,7 @@ D0
 S
 #30127
 Archery Room~
-  Many tanned hides filled with straw are lined up against the back wall. 
+  Many tanned hides filled with straw are lined up against the back wall.
 Each hide has differently colored circles upon them, and the colors look
 as though they have been applied using plants from the woods.  Near the
 front wall, several bows and arrows have been left lying on the ground. 
@@ -776,7 +776,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D3
 
 ~
@@ -821,7 +821,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D1
 ~
 ~
@@ -848,7 +848,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D0
 ~
 ~
@@ -873,7 +873,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D1
 
 ~
@@ -900,7 +900,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D1
 ~
 ~
@@ -959,7 +959,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D0
 ~
 ~
@@ -985,7 +985,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D0
 
 ~
@@ -1013,7 +1013,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D0
 
 ~
@@ -1041,7 +1041,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D0
 
 ~
@@ -1069,7 +1069,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D0
 
 ~
@@ -1097,7 +1097,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D0
 
 ~
@@ -1130,7 +1130,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D0
 
 ~
@@ -1158,7 +1158,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D0
 
 ~
@@ -1186,7 +1186,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D1
 ~
 ~
@@ -1212,7 +1212,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D0
 
 ~
@@ -1238,7 +1238,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D3
 
 ~
@@ -1266,7 +1266,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D1
 
 ~
@@ -1294,7 +1294,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D2
 
 ~
@@ -1321,7 +1321,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1752 7 20 1
+0 1049161 7 20 1
 D0
 
 ~
@@ -1350,7 +1350,7 @@ similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.  There is a small crack in the
 ceiling letting in a beam of light.
 ~
-0 580 0
+0 1049157 0
 D0
 
 ~
@@ -1379,7 +1379,7 @@ odds and ends that the Rebels have collected over time.  The room has an
 opening to the outside, letting a beam of light shine in when the weather
 is right.  
 ~
-0 1732 0
+0 1049157 0
 D4
 
 ~
@@ -1413,14 +1413,14 @@ coins.
 ~
 S
 #30153
-Warrior Battlegrounds~
+Warrior Battlegrounds - (Arena)~
   Swords, shields, sheaths, and all other sorts of warrior equipment lie
 here on the ground.  Suits of armor stand tall against the western wall,
 waiting to be worn and used for battle.  The walls covered in ancient
 weaponry, once owned by a significant being.  The only exit from this
 room is a short hallway to the north.
 ~
-0 16904 0
+0 147976 0
 D0
 ~
 ~
@@ -1441,14 +1441,14 @@ armor suit~
 ~
 S
 #30154
-Bard's Song~
+Bard's Song - (Arena)~
   This room was crafted carefully for the bards to sing and write their
 songs.  Sheets of paper lie all over the floor, and some sheets are left
 upon instruments.  There is a trumpet in the southeastern corner, a harp
 in the northeastern corner, and a flute and drum in the southwestern
 corner.
 ~
-0 16904 0
+0 147976 0
 D0
 ~
 ~
@@ -1473,14 +1473,14 @@ finest material.
 ~
 S
 #30155
-Thieves' Den~
+Thieves' Den - (Arena)~
   This room has several small daggers lying on a wooden bench.  The
 daggers are of different lengths and weights, dependent upon if the
 dagger is used for throwing or backstabbing...  Light armor is also
 strewn about here, darkened to help with hiding.  Targets are lined up
 against the back wall for dagger throwing.
 ~
-0 16904 0
+0 147976 0
 D0
 ~
 ~
@@ -1493,17 +1493,17 @@ blade bowed slightly.
 E
 knife~
   This knife is short and small; it is apparently used for throwing and
-hitting targets with ease
+hitting targets with ease.
 ~
 S
 #30156
-Paladins' Chamber~
+Paladins' Chamber - (Arena)~
   This room is filled with swords and shields, and also armor for the
 majestic horses the paladins ride.  A shield, with two swords crossed
 below it, hangs on the southern wall.  The only exit from this room is a
 short hallway to the north.    
 ~
-0 16904 0
+0 147976 0
 D0
 ~
 ~
@@ -1525,7 +1525,7 @@ Underwater~
 returns you to where you came, while the other four directions are
 unknown.
 ~
-0 1752 6
+0 1049161 9 0 0
 D4
 
 ~
@@ -1631,8 +1631,8 @@ S
 2
 10
 2
-%s You can't sell what you ain't got.~
 %s We do not stock that.~
+%s You can't sell what you ain't got.~
 %s Try somebody who cares.~
 %s Sorry, but I just can't afford it right now.~
 %s I only accept gold, sorry.~
@@ -1644,13 +1644,13 @@ S
 0
 30121
 5
-12
+24
 0
 0
 #ZONE
 #30100
 Rebel's Hall~
-30199 30 2
+30199 10 2
 * AUTHOR: Alexis Sedai  -  rachelschoen@hotmail.com
 X 0     30100     30119          remove fountain
 O 0     30100     99     30119    fountain
@@ -1670,4 +1670,3 @@ D 0     30124     5     1    door down
 D 0     30151     4     1    door up
 D 0     30141     5     1    door down
 S
-
