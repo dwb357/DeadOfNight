@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/07/30 22:55:40 $
-*  $Revision: 1.59 $
+*  $Date: 2000/08/01 22:52:38 $
+*  $Revision: 1.60 $
  ************************************************************************* */
 
 #include "config.h"
@@ -1415,7 +1415,7 @@ void do_follow(COMMAND_ARGS)
 	    quiet = true;
 	    SET_BIT(ch->mob_act, ACT_TRAILING);
 	}
-	else
+	else if(ch != leader)
 	    LearnFromMistake(ch, SKILL_TRAIL, true);
     }
 

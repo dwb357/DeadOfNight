@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/01/20 19:22:10 $
-*  $Revision: 1.51 $
+*  $Date: 2000/02/29 00:06:13 $
+*  $Revision: 1.52 $
 */
 #include "config.h"
 
@@ -1797,6 +1797,13 @@ void do_swindle(COMMAND_ARGS)
 	return;
     }
 
+    // make sure not swindling themselves
+    if(victim == ch)
+    {
+	send_to_char("Swindle somebody else, it works better that way.\n\r", ch);
+	return;
+    }
+
     // can't swindle pc's
     if(IS_PC(victim))
     {
@@ -1888,17 +1895,13 @@ void do_taunt(COMMAND_ARGS)
     else if(check_peaceful(ch, "This is a peaceful place.\n\r"))
 	;
     else if(NULL == (victim = get_char_room_vis(ch, name)))
-    {
 	send_to_char("You can't find them.\n\r", ch);
-    }
+    else if(victim == ch)
+	send_to_char("You taunt yourself, how amusing.\n\r", ch);
     else if(victim->attackers >= 5)
-    {
 	send_to_char("There isn't room there.\n\r", ch);
-    }
     else if(GET_MANA(ch) < 15 || GET_MOVE(ch) < 5)
-    {
 	send_to_char("You don't have the energy.\n\r", ch);
-    }
     else if(NewSkillSave(ch, victim, SKILL_TAUNT, 0, IMM_SONIC))
     {
 	act("$E laughs at your efforts.",
@@ -1961,6 +1964,8 @@ void do_riddle(COMMAND_ARGS)
     {
 	send_to_char("You can't find them.\n\r", ch);
     }
+    else if(victim == ch)
+	send_to_char("You ask yourself a riddle, how amusing.\n\r", ch);
     else if(IsUndead(victim) ||
 	    NewSkillSave(ch, victim, SKILL_RIDDLE, 
 			 GET_INT(victim) - GET_INT(ch), IMM_SONIC))

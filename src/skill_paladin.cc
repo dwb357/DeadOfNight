@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:37 $
-*  $Revision: 1.14.2.1 $
+*  $Date: 1999/12/08 08:57:18 $
+*  $Revision: 1.15 $
 */
 #include "config.h"
 
@@ -39,7 +39,7 @@ void do_heroic_rescue(COMMAND_ARGS)
 
     enemy = 0;
     CHAR_IN_LIST(dude, real_roomp(ch->in_room)->people)
-	if(dude->fighting)
+	if(dude->fighting && dude->fighting != ch->Ident())
 	{
 	    enemy = dude;
 	    break;

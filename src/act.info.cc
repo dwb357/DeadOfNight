@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/08/04 05:01:59 $
-*  $Revision: 1.148 $
+*  $Date: 2000/08/22 06:20:00 $
+*  $Revision: 1.149 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1094,7 +1094,7 @@ void do_look(COMMAND_ARGS)
 			{
 			    if(number(1, 100) < ch->skills[SKILL_SPY].learned)
 				show = false;
-			    else
+			    else if(ch != tmp_char)
 				LearnFromMistake(ch, SKILL_SPY, true);
 			}
 

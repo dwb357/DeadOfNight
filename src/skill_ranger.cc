@@ -266,6 +266,12 @@ void do_fire(COMMAND_ARGS)
     return;
   }
 
+  if(targ == ch)
+  {
+      send_to_char("Self-abuse is widely frowned upon.\n\r", ch);
+      return;
+  }
+
   if(rng==0) {
     send_to_char("You can only fire at distant targets.\n\r", ch);
     return;

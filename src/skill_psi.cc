@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/01/14 18:49:41 $
-*  $Revision: 1.44 $
+*  $Date: 2000/08/04 05:01:59 $
+*  $Revision: 1.45 $
 */
 #include "config.h"
 
@@ -51,6 +51,12 @@ void do_hypnosis (COMMAND_ARGS)
 
     if (circle_follow(victim, ch)) {
 	send_to_char("Sorry, following in circles cannot be allowed.\n\r", ch);
+	return;
+    }
+
+    if(victim == ch)
+    {
+	send_to_char("Self-hypnosis only works in the movies.\n\r", ch);
 	return;
     }
 
@@ -155,7 +161,13 @@ void do_scry (COMMAND_ARGS)
 	send_to_char ("You can't sense that person anywhere.\n\r",ch);
 	return;
     }
- 
+
+    if(ch == target)
+    {
+	send_to_char("Why don't you just look around?\n\r", ch);
+	return;
+    }
+
     old_location = ch->in_room;
     location = target->in_room;
     rp = real_roomp(location);

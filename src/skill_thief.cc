@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/30 18:10:04 $
-*  $Revision: 1.39.2.1 $
+*  $Date: 2000/01/14 18:49:45 $
+*  $Revision: 1.40 $
 */
 #include "config.h"
 
@@ -1093,7 +1093,9 @@ void do_dirt_throw(COMMAND_ARGS)
 	    FALSE, ch, NULL, opp, TO_ROOM);
 	act("$n tosses some dirt at you.", 
 	    FALSE, ch, NULL, opp, TO_VICT);
-	LearnFromMistake(ch, SKILL_DIRT_THROW, false);
+
+	if(ch != opp)
+	    LearnFromMistake(ch, SKILL_DIRT_THROW, false);
 
 	StartFight(opp, ch, FALSE, FALSE);
     }
@@ -1107,7 +1109,8 @@ void do_dirt_throw(COMMAND_ARGS)
 
 	(new blinded_by_dirt(ch, opp))->requeue();
 
-	StartFight(opp, ch, FALSE, FALSE);
+	if(ch != opp)
+	    StartFight(opp, ch, FALSE, FALSE);
     }
 
     WAIT_STATE(ch, 4);

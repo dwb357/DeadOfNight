@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/08/01 22:19:13 $
-*  $Revision: 1.47 $
+*  $Date: 2000/08/04 05:02:00 $
+*  $Revision: 1.48 $
 */
 #include "config.h"
 
@@ -59,6 +59,12 @@ void do_rescue(COMMAND_ARGS)
     if (ch->fighting == victim->Ident()) {
 	send_to_char("How can you rescue someone you are trying to kill?\n\r",
 		     ch);
+	return;
+    }
+
+    if(victim == ch)
+    {
+	send_to_char("You rescue yourself, how heroic!\n\r", ch);
 	return;
     }
 

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:37 $
-*  $Revision: 1.20.2.1 $
+*  $Date: 1999/12/08 08:57:18 $
+*  $Revision: 1.21 $
 */
 #include "config.h"
 
@@ -116,7 +116,7 @@ void do_bleed(COMMAND_ARGS)
 
     if(vict == ch)
     {
-	send_to_char("You can't reach their neck.\n\r", ch);
+	send_to_char("You can't reach your neck.\n\r", ch);
 	return;
     }
 
