@@ -959,6 +959,7 @@ L 0     100     20          ; pc-imm board
 L 0     404     20          ; fledit board
 O 0     360     1     360    ; builders board
 L 0     360     20          ; builders board
+X 0	381	370
 O 0	381	20    370    ; imm quest board
 M 0     358     1     358    ; builders receptionist
 O 0     367     1     363    ;builders forum board
