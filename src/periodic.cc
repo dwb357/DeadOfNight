@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/05 21:44:23 $
-*  $Revision: 1.55 $
+*  $Date: 1998/11/05 01:33:36 $
+*  $Revision: 1.56 $
 */
 
 #include "config.h"
@@ -281,11 +281,17 @@ void gain_condition(struct char_data *ch,int condition,int value)
 
     switch(condition){
     case FULL :
-	send_to_char("You are hungry.\n\r",ch);
+	if(IsVampire(ch))
+	    send_to_char("You thirst for blood.\n\r", ch);
+	else
+	    send_to_char("You are hungry.\n\r",ch);
 	break;
 	
     case THIRST :
-	send_to_char("You are thirsty.\n\r",ch);
+	if(IsVampire(ch))
+	    send_to_char("You thirst for blood.\n\r", ch);
+	else
+	    send_to_char("You are thirsty.\n\r",ch);
 	break;
 	
     case DRUNK :

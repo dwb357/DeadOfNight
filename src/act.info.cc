@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/30 00:37:37 $
-*  $Revision: 1.127 $
+*  $Date: 1998/12/30 04:36:17 $
+*  $Revision: 1.128 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1451,10 +1451,19 @@ void do_score(char_data *ch, char *argument, int)
     if (!IS_IMMORTAL(ch) && !IS_NPC(ch)) {
 	if (GET_COND(ch,DRUNK)>10)
 	    send_to_char("You are intoxicated.\n\r", ch);
-	if ((GET_COND(ch,FULL)<2) && (GET_COND(ch,FULL) != -1))
-	    send_to_char("You are hungry...\n\r", ch);
-	if ((GET_COND(ch,THIRST)<2) && (GET_COND(ch,THIRST) != -1))
-	    send_to_char("You are thirsty...\n\r", ch);
+	if(IsVampire(ch))
+	{
+	    if((GET_COND(ch, FULL) < 2 && GET_COND(ch, FULL) != -1) ||
+	       (GET_COND(ch, THIRST) < 2 && GET_COND(ch, THIRST) != -1))
+		send_to_char("You thirst for blood...\n\r", ch);
+	}
+	else
+	{
+	    if ((GET_COND(ch,FULL)<2) && (GET_COND(ch,FULL) != -1))
+		send_to_char("You are hungry...\n\r", ch);
+	    if ((GET_COND(ch,THIRST)<2) && (GET_COND(ch,THIRST) != -1))
+		send_to_char("You are thirsty...\n\r", ch);
+	}
     }
   
     print_ch(ch, 
