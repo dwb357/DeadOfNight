@@ -144,7 +144,7 @@ int help_hash(char data)
     }
 }
 
-void help_data::InitHelp2(void)
+void help_data::InitHelp(void)
 {
   Kill();
 
@@ -196,6 +196,9 @@ void help_data::InitHelp2(void)
 
  // since we know helptable to be the root, we can be lazyish
   DOMNode *help_entryX = list->getFirstChild();
+  help_entryX = help_entryX->getNextSibling();
+  XMLTranscode tmp(help_entryX->getNodeName());
+  print_log("InitHelp(%s,help_entry)",tmp.c_str());
   if( 0 == help_entryX ) {
     print_log("InitHelp()::Empty helptable...");
     return;
@@ -204,7 +207,8 @@ void help_data::InitHelp2(void)
     help_data *help_entry = new help_data();
     help_data::ParseXMLhelp_entry(help_entryX, help_entry);
     AddHelp(help_entry);    
-    if( NULL == (help_entryX = help_entryX->getNextSibling()) ) {
+    help_entryX = help_entryX->getNextSibling();
+    if( (help_entryX = help_entryX->getNextSibling()) == NULL ) {
       /* if there are no more siblings, it must be the end *couHACKgh* */
       return;
     }
@@ -212,6 +216,7 @@ void help_data::InitHelp2(void)
 }
 
 void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entry ) {
+  sstring_t tmp_sstring_t = "";
 /*
  * We get a 'help_entry' node here.  we want to go through each child, figure out
  * what it is, and add it to help_entry
@@ -226,6 +231,8 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
     int elementType = 0;
     for( elementType = 0 ; elementType < MAX_ELEMENT_TYPE ; elementType++ ) {
       XMLTranscode name(entryChild->getNodeName());
+      XMLTranscode value(entryChild->getNodeValue());
+      tmp_sstring_t = name.c_str();
       if( 0 == XMLString::compareString(name,help_element_types[elementType]) ) {
         break;
       }
@@ -238,37 +245,163 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
           DOMText*    text = (DOMText*) node;
           keyword += XMLTranscode(text->getNodeValue());
+          print_log("%s",keyword.c_str());
+          for ( unsigned int index = 0;
+                string::npos != (index = keyword.find('\n', index));
+                ++index)
+            keyword.replace(index, 1, "\n\r");
+          help_entry->addKeyword(keyword);
         }
-        for (unsigned int index = 0;
-          string::npos != (index = keyword.find('\n', index));
-          ++index) {
-          keyword.replace(index, 1, "\n\r");
-        }
-        help_entry->addKeyword(keyword);
         break;
       }
       case ELEMENT_SYNTAX:
+      {
+        int t=0;
+        sstring_t syntax = "";
+        if (!setFromAttribute(t, (DOMElement *)node, "minTrust"))
+         t = 0;
+        if(node->getNodeType() == DOMNode::TEXT_NODE) {
+          DOMText*    text = (DOMText*) node;
+          syntax += XMLTranscode(text->getNodeValue());
+          for (unsigned int index = 0;
+             string::npos != (index = syntax.find('\n', index));
+             ++index)
+            syntax.replace(index, 1, "\n\r");
+          help_entry->addSyntax(syntax, t);
+        } 
         break;
+      }
       case ELEMENT_LEVEL:
+      {
+        sstring_t clss = "";
+        sstring_t levs = "";
+        int lev = 0;
+        if (!setFromAttribute(clss, (DOMElement *) node, "class"))
+          clss += "ANY";
+        if (!setFromAttribute(lev, (DOMElement*) node, "lev"))
+          lev = -1;
+        help_entry->addLevel(lev,clss);
         break;
+      }
       case ELEMENT_MANA:
+      {
+        sstring_t mana = "";
+        if(node->getNodeType() == DOMNode::TEXT_NODE) {
+          DOMText *text = (DOMText *) node;
+          mana += XMLTranscode(text->getNodeValue());
+          for( unsigned int index=0;
+               string::npos != (index = mana.find('\n',index));
+               ++index )
+               mana.replace(index,1,"\n\r");
+          help_entry->setMana(mana);
+        }
         break;
+      }
       case ELEMENT_MOVE:
+      {
+        sstring_t move = "";
+        if(node->getNodeType() == DOMNode::TEXT_NODE) {
+          DOMText *text = (DOMText *) node;
+          move += XMLTranscode(text->getNodeValue());
+          for( unsigned int index=0;
+             string::npos != (index = move.find('\n',index));
+             ++index )
+             move.replace(index,1,"\n\r");
+          help_entry->setMove(move);
+        }
         break;
+      }
       case ELEMENT_RACE:
+      {
+        sstring_t race = "";
+        if(node->getNodeType() == DOMNode::TEXT_NODE) {
+          DOMText*    text = (DOMText*) node;
+          race += XMLTranscode(text->getNodeValue());
+          for ( unsigned int index = 0;
+                string::npos != (index = race.find('\n', index));
+                ++index)
+            race.replace(index, 1, "\n\r");
+          help_entry->addRace(race);
+        }
         break;
+      }
       case ELEMENT_TYPE:
+      {
+        sstring_t typ = "";
+        if(node->getNodeType() == DOMNode::TEXT_NODE) {
+          DOMText *text = (DOMText *) node;
+          typ += XMLTranscode(text->getNodeValue());
+          for( unsigned int index=0;
+             string::npos != (index = typ.find('\n',index));
+             ++index)
+            typ.replace(index,1,"\n\r");
+          help_entry->setType(typ);
+        }
         break;
+      }
       case ELEMENT_DURATION:
+      {
+        sstring_t duration = "";
+        if(node->getNodeType() == DOMNode::TEXT_NODE) {
+          DOMText *text = (DOMText *) node;
+          duration += XMLTranscode(text->getNodeValue());
+          for( unsigned int index=0;
+               string::npos != (index = duration.find('\n',index));
+               duration.replace(index,1,"\n\r") );
+            help_entry->setDuration(duration);
+        }
         break;
+      }
       case ELEMENT_DAMAGE:
+      {
+        sstring_t damage = "";
+        if(node->getNodeType() == DOMNode::TEXT_NODE) {
+          DOMText *text = (DOMText *) node;
+          damage += XMLTranscode(text->getNodeValue());
+          for( unsigned int index=0;
+               string::npos != (index = damage.find('\n',index));
+               ++index )
+            damage.replace(index,1,"\n\r");
+          help_entry->setDamage(damage);
+        }
         break;
+      }
       case ELEMENT_HELPDESC:
+      {
+print_log("helpdesc");
+        int t = 0;
+        if (!setFromAttribute(t, (DOMElement *) node, "minTrust"))
+          t = 0;
+print_log("minTrust:%d",t);
+        sstring_t desc = "";
+        if(node->getNodeType() == DOMNode::TEXT_NODE) {
+          DOMText *text = (DOMText *) node;
+          desc += XMLTranscode(text->getNodeValue());
+          for (unsigned int index = 0;
+               string::npos != (index = desc.find('\n', index));
+               ++index)
+            desc.replace(index, 1, "\n\r");
+          help_entry->addDescription(desc, t);
+        } 
         break;
+      }
       case ELEMENT_SEEALSO:
+      {
+        sstring_t salso = "";
+        if(node->getNodeType() == DOMNode::TEXT_NODE) {
+          DOMText *text = (DOMText *) node;
+          salso += XMLTranscode(text->getNodeValue());
+          for ( unsigned int index = 0;
+               string::npos != (index = salso.find('\n', index));
+               ++index)
+              salso.replace(index, 1, "\n\r");
+          help_entry->addSeealso(salso);
+        }
         break;
+      }
       default:
-        break;
+	print_log("unknown type:%s",tmp_sstring_t.c_str());
+	break;
     }
     if( NULL == (entryChild = entryChild->getNextSibling()) ) {
       /* if there are no more siblings, it must be the end of this help_entry */
@@ -277,7 +410,7 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
   }
 }
 
-void help_data::InitHelp(void)
+void help_data::InitHelp2(void)
 {
     int keywordCounter=0;
     Kill();
