@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1997/03/14 08:08:24 $						  *
-*  $Revision: 1.72 $							  *
+*  $Date: 1997/03/15 07:42:54 $						  *
+*  $Revision: 1.73 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -397,22 +397,23 @@ void GrowPlants(int nothing)
     *plant,
     plants[] =
     {
-	{ OBJ_FIRST_PLANT + 3,	1299,	2 }, /* goosefoot, pond */
-	{ OBJ_FIRST_PLANT + 8,	3261,	2 }, /* cockscomb, hobbit farm */
+	{ OBJ_REAGENT_CL,	3755,	2 },	/* ginseng */
+	{ OBJ_REAGENT_CS,	1299,	2 },	/* goosefoot */
+	{ OBJ_REAGENT_CB,	3466,	2 },	/* hellebore  */
+	{ OBJ_REAGENT_STR,	2651,	2 },	/* mistletoe */
+	{ OBJ_REAGENT_REFR,	3261,	2 },	/* cockscomb  */
+	{ OBJ_REAGENT_CC,	2055,	3 },	/* camphor */
+	{ OBJ_REAGENT_HEAL,	31231,	4 },	/* juniper */
+	{ OBJ_REAGENT_CP,	3124,	4 },	/* jewel weed */
+
+	{ OBJ_FIRST_PLANT + 4,	703,	2 },	/* reed */
 #if 0
-	{ OBJ_FIRST_PLANT,	6021,	2 }, /* nightshade, dense forest */
-	{ OBJ_FIRST_PLANT + 1,	6019,	2 }, /* midnight, dense forest */
-	{ OBJ_FIRST_PLANT + 2,	6007,	2 }, /* ginseng, dense forest */
-	{ OBJ_FIRST_PLANT + 4,	16608,	2 }, /* reed, beach */
-	{ OBJ_FIRST_PLANT + 5,	20197,	2 }, /* hellebore, cemetary */
-	{ OBJ_FIRST_PLANT + 6,	15803,	2 }, /* mistletoe, in ancient tree */
-	{ OBJ_FIRST_PLANT + 7,	13654,	3 }, /* stoneweed, in the mountains */
-	{ OBJ_FIRST_PLANT + 9,	15300,	3 }, /* black lotus, mirkwood */
-	{ OBJ_FIRST_PLANT + 10,	4064,	3 }, /* crimson weed, moria */
-	{ OBJ_FIRST_PLANT + 11,	5036,	3 }, /* camphor, desert */
-	{ OBJ_FIRST_PLANT + 12,	6674,	4 }, /* silver rose, lair of beast */
-	{ OBJ_FIRST_PLANT + 13,	16139,	4 }, /* juniper, swamp */
-	{ OBJ_FIRST_PLANT + 14,	6202,	4 }, /* jewel weed, sinister grove */
+	{ OBJ_FIRST_PLANT,	6021,	2 },	/* nightshade */
+	{ OBJ_FIRST_PLANT + 1,	6019,	2 },	/* midnight  */
+	{ OBJ_FIRST_PLANT + 7,	13654,	3 },	/* stoneweed  */
+	{ OBJ_FIRST_PLANT + 9,	15300,	3 },	/* black lotus */
+	{ OBJ_FIRST_PLANT + 10,	4064,	3 },	/* crimson weed */
+	{ OBJ_FIRST_PLANT + 12,	6674,	4 },	/* silver rose */
 #endif
 	{ 0,	0,	0 }
     };

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/03/03 07:12:56 $
-*  $Revision: 1.18 $
+*  $Date: 1997/03/26 22:13:01 $
+*  $Revision: 1.19 $
 */
 
 #ifndef VNUM_H
@@ -173,12 +173,12 @@
 #define	OBJ_FIRST_PLANT		455
 #define	OBJ_REAGENT_CL		457
 #define	OBJ_REAGENT_CS		458
-#define	OBJ_REAGENT_CC		466
-#define	OBJ_REAGENT_HEAL	468
-#define	OBJ_REAGENT_CP		469
 #define	OBJ_REAGENT_CB		460
 #define	OBJ_REAGENT_STR		461
 #define	OBJ_REAGENT_REFR	463
+#define	OBJ_REAGENT_CC		466
+#define	OBJ_REAGENT_HEAL	468
+#define	OBJ_REAGENT_CP		469
 
 #define	OBJ_POTION_CL		444
 #define	OBJ_POTION_CS		446
