@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/09/24 04:48:58 $
-*  $Revision: 1.67 $
+*  $Date: 1996/11/16 07:15:30 $
+*  $Revision: 1.68 $
  ***************************************************************************/
 
 #include "config.h"
@@ -141,7 +141,10 @@ void show_equiped(struct char_data *looker, struct char_data *lookee)
       found=TRUE;
       print_ch(looker, "[%2d] %sformed armor plating\n\r", i, where[i]);
     }
-    else if (lookee->equipment[i]) {
+    else if (lookee->equipment[i] && 
+	     ((lookee == looker) ||
+	      (CAN_SEE_OBJ(looker, lookee->equipment[i]))))
+    {
       found=TRUE;
       if (i==WEAR_OFFHAND)
       {
@@ -164,9 +167,8 @@ void show_equiped(struct char_data *looker, struct char_data *lookee)
       
       if (CAN_SEE_OBJ(looker, lookee->equipment[i])) {
         show_obj_to_char(lookee->equipment[i], looker,1);
-      } else if (looker==lookee) {
+      } else
  	send_to_char("Something\n\r",looker);
-      }
     }
   }
   if (!found)
