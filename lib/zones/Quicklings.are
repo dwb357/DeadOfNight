@@ -4,8 +4,8 @@ quickling commoner~
 a quickling commoner~
 A quickling commoner is here, running circles around you.
 ~
-The quickling commoner is extremely fast, you almost break you neck
-trying to turn your head as fast as he moves.
+The quickling commoner is extremely fast; you almost break you neck
+trying to turn your head to follow how fast as he moves.
 ~
 100 262144 -350 A 0
 10 11 11 10d8+41 1d8+6
@@ -20,7 +20,7 @@ F
 #3124
 quickling raider~
 a quickling raider~
-A quickling raider stands here blurring into an attack position.
+A quickling raider blurs from one attack position to the next.
 ~
 The quickling raider attacks you with a frenzied blood-lust.
 ~
@@ -38,11 +38,11 @@ F
 ~
 #3125
 quickling baby~
-A baby quickling~
+a baby quickling~
 A baby quickling is  here, running around looking for someone to "play" with.
 ~
-The baby quicklings look kind of cute, but you are not deceived their
-obviously malicious intent.
+The baby quicklings look kind of cute, but you are not deceived.  Their
+intent is obviously malicious.
 ~
 38 262144 -300 A 0
 5 16 16 20 1d8+1
@@ -56,10 +56,10 @@ F
 ~
 #3126
 queen quickling~
-The Queen of the quicklings~
-The Queen of the quicklings here ignores you as she orders commoners around.
+the queen of the quicklings~
+The queen of the quicklings here ignores you as she orders commoners around.
 ~
-The Queen of the quicklings does not appear to acknowledge your existence
+The queen of the quicklings does not appear to acknowledge your existence
 as she orders quickling commoners to do their menial tasks.
 ~
 38 262144 -800 A 1
@@ -111,7 +111,7 @@ F
 ~
 #3129
 tephanis king quickling~
-Tephanis, King of the quicklings~
+Tephanis, king of the quicklings~
 Tephanis glares at you with unconcealed hatred blazing in his eyes.
 ~
 Tephanis is the biggest, fastest, most dangerous quickling you've ever 
@@ -132,9 +132,9 @@ F
 #3130
 guard quickling~
 the quickling look-out guard~
-The quickling guard here assigned to spy on Midgaard ignores you completely.
+The quickling guard here, assigned to spy on Midgaard ignores you completely.
 ~
-He is hunched over some sort of spy glass which is looks through.  It 
+He is hunched over some sort of spy glass which he looks through.  It 
 appears to be pointed in the direction of Midgaard.
 ~
 38 262144 -500 A 1
@@ -150,7 +150,7 @@ F
 #OBJECTS
 #3123
 quickling bracers~
-some Quickling Bracers~
+some quickling bracers~
 Someone, in their haste, has forget to pick up the bracers lying here.
 ~
 ~
@@ -185,8 +185,8 @@ A
 18 2
 #3126
 short sword of speed~
-a Short sword of Speed~
-a Short sword of Speed lies here.
+a short sword of speed~
+A short sword of speed lies here.
 ~
 ~
 5 65 8193 65
@@ -207,13 +207,13 @@ A magical eyeglass is lying here.
 5 6000 6000
 #ROOMS
 #3123
-The sinister forest path~
+The Sinister Forest Path~
   You feel a strange difference in the forest.  You have left the
-friendly forest of rabbits behind.  Ahead you sense the presence
-of malicious and cruel monsters ahead, reflected in the way the
-plants have twisted into spiky bizarre growths you don't recognize.
-You can continue down the path to the east or retreat back to the west.
-There is a wooden sign here. 
+friendly forest of rabbits behind.  Ahead you sense the presence of
+malicious and cruel monsters, reflected in the way the plants have
+twisted into spiky bizarre growths you don't recognize.  You can continue
+down the path to the east or retreat back to the west.  There is a wooden
+sign here. 
 ~
 40 4 3
 D1
@@ -228,22 +228,22 @@ You see the forest near John's cabin.
 0 -1 3015
 E
 sign~
-                                                   Warning!
+                            WARNING!
 
-You are about to enter the lands of the quicklings.  They
-don't take kindly to visitors.  Be very careful around the
-quickling raiders, for they are trained soldiers.
+You are about to enter the lands of the quicklings.  They don't take
+kindly to visitors.  Be very careful around the quickling raiders, for
+they are trained soldiers.
 
-                                                               -John the Lumberjack
+                             -John the Lumberjack
 ~
 S
 #3124
-The sinister grove.~
+The Sinister Grove~
   You are in a grove surrounded by twisted vine-like plants with
 pointed needles covering them.  You feel uncomfortable in the revealing
 grove, as if somebody was watching you.  You can continue east down
-the path or go along a path to the south.  The vines appear to be
-thick to the north but, you might be able to push your way through. 
+the path or go along another path to the south.  The vines appear to be
+thick to the north but you might be able to push your way through. 
 ~
 40 0 3
 D0
@@ -269,16 +269,16 @@ You see a sinister looking path to the east.
 0 -1 3123
 E
 vine~
-The vines here are covered with pointed spikes, don't touch!
+  The vines here are covered with pointed spikes, don't touch!
 ~
 E
 vines~
-The vines here are covered with pointed spikes, don't touch!
+  The vines here are covered with pointed spikes, don't touch!
 ~
 S
 #3125
-Thick vines~
-  The vines are very thick here, you think you can manage to push your
+Thick Vines~
+  The vines are very thick here; you think you can manage to push your
 way north again though. 
 ~
 40 0 3
@@ -295,10 +295,9 @@ You see the sinister grove to the south.
 0 -1 3124
 S
 #3126
-More thick vines~
-  You manage to shove your way through more vines only to find
-more vines!  You can continue north, go back, or push your way to
-the east. 
+More Thick Vines~
+  You manage to shove your way through more vines only to find more
+vines!  You can try to push your way to the east, south or north. 
 ~
 40 0 3
 D0
@@ -318,27 +317,23 @@ Through the vines you can catch glimpses of the grove.
 ~
 0 -1 3124
 E
-vine~
-The vines are covered with pointed spikes, don't touch!
+vine vines~
+  The vines are covered with pointed spikes, don't touch!
 ~
 E
-vines~
-The vines are covered with pointed spikes, don't touch!
-~~
-E
 foliage~
-The foliage (mostly vines) is very thick.
+  The foliage (mostly vines) is very thick.
 ~
 S
 #3127
-The grove of the baby Quicklings.~
-  You push through the dense foliage to find a carefully grown grove
-of trees.  The trees surround the grove perfectly in a neat circle.
-In the grove you see several small rapidly moving baby quicklings
-speeding around.  There are several corpses of young human children
-littered about the room in various states of decomposition.  One says
-in a high pitched voice, "Ohboy!  Bigpeople havecometoplaywithus!
-" They start poking you with their toys (knives)! 
+The Grove of the Baby Quicklings~
+  You push through the dense foliage to find a carefully grown grove of
+trees.  The trees surround the grove perfectly in a neat circle.  In the
+grove you see several small rapidly moving baby quicklings speeding
+around.  There are several corpses of young human children littered about
+the room in various states of decomposition.  One baby quickling says in
+a high pitched voice, "Ohboy!  Bigpeople havecometoplaywithus!"  They
+start poking you with their toys (knives)! 
 ~
 40 0 3
 D2
@@ -347,23 +342,18 @@ To the south you see dense foliage.
 ~
 0 -1 3126
 E
-corpse~
-The human corpses look like they have been play things for the
-young quicklings.
-~
-E
-corpses~
-The human corpses look like they have been play things for the
+corpse corpses~
+  The human corpses look like they have been play things for the
 young quicklings.
 ~
 S
 #3128
-The Queen Quickling's Grove.~
-  The Queen Quickling blurs about the room ignoring you as she gives
-orders to quickling servants.  "Givetheyoungmorehumanstokill," says
-the Queen.  The servant says, "Yesmyqueen.  " Everybody just ignores
-you as they blur about talking about how to train the proper evilness
-into the young. 
+The Queen Quickling's Grove~
+  The queen quickling blurs about the room, ignoring you as she gives
+orders to quickling servants.  "Givetheyoungmorehumanstokill," says the
+queen.  The servant says, "Yesmyqueen."  Everybody just ignores you as
+they blur about talking about how to train the proper evilness into the
+young. 
 ~
 40 0 3
 D3
@@ -373,11 +363,11 @@ To the west you see dense foliage.
 0 -1 3126
 S
 #3129
-The widening path.~
-  The path widens here with a branch going north along with it
-continuing to the east.  Quickling commoners blur along the path, not
-paying any attention to you.  They move so quickly you wouldn't have
-a chance to attack them if you wanted to. 
+The Widening Path~
+  The path widens here with a branch going north along with it continuing
+to the east.  Quickling commoners blur along the path, not paying any
+attention to you.  They move so quickly it might be difficult to attack
+them if you wanted to. 
 ~
 40 0 3
 D1
@@ -397,11 +387,10 @@ You see a sinister grove to the east.
 0 -1 3124
 S
 #3130
-The Busy Intersection.~
-  Everywhere you look you see quicklings speeding around, going
-north, east, west, or up a rope ladder to the tops of the trees.
-The quicklings climb the ladder so quickly it looks like they fly
-straight up! 
+The Busy Intersection~
+  Everywhere you look you see quicklings speeding around, going north,
+east, west, or up a rope ladder to the tops of the trees.  The quicklings
+climb the ladder so quickly it looks like they fly straight up! 
 ~
 40 0 3
 D0
@@ -428,17 +417,17 @@ You can't see anything up the tree through the dense leaves.
 0 -1 3142
 E
 ladder~
-The latter looks a little small but, it appears to be made out of
-a strong material.  It looks fairly safe.
+  The ladder looks a little small but, it appears to be made out of a
+strong material.  It looks fairly safe.
 ~
 S
 #3131
-The Quickling Raiders' Barrack.~
-  This is where the Raiders talk about all the great things they have
-stolen from nearby towns.  There is a chart on the wall with the names
-of different quicklings on it, along with how much they have stolen
-from Midgaard.  The captain of the guard shouts out in a high voice,
-"Hey! Youpeopleshouldnotbehere!  Preparetodie!  " 
+The Quickling Raiders' Barracks~
+  This is where the raiders talk about all the great things they have
+stolen from nearby towns.  There is a chart on the wall with the names of
+different quicklings on it, along with how much they have stolen from
+Midgaard.  The captain of the guard shouts out in a high voice, "Hey!
+Youpeopleshouldnotbehere!  Preparetodie!" 
 ~
 40 0 3
 D3
@@ -448,15 +437,15 @@ To the west you see a busy intersection.
 0 -1 3130
 E
 chart~
-The chart shows a ranking of all the quicklings that go on raids.
-At the top is the King of the Quicklings, Tephanis.
+  The chart shows a ranking of all the quicklings that go on raids.  At
+the top is the king of the quicklings, Tephanis.
 ~
 S
 #3132
-The red stone path.~
-  This path has been set with beautiful red stones.  It feels like
-this path is good enough for royalty to walk on.  The path bends off
-to the east.  You can see a small sign tacked to a tree nearby. 
+The Red Stone Path~
+  This path has been set with beautiful red stones.  It feels like this
+path is good enough for royalty to walk on.  The path bends off to the
+east and to the south.
 ~
 40 0 1
 D1
@@ -472,11 +461,11 @@ South you see a busy intersection.
 0 -1 3130
 S
 #3133
-Tephanis's Clearing.~
-  You have entered a splendid clearing with a ornate oaken throne in
-the middle.  Tephanis looks at you angrily from his throne and says,
-"Soyouhavedecidedtoentermyclearing..  DIE!  " He rushes you so quickly
-it is awe inspiring. 
+Tephanis's Clearing~
+  You have entered a splendid clearing with a ornate oaken throne in the
+middle.  Tephanis looks at you angrily from his throne and says,
+"Soyouhavedecidedtoentermyclearing..  DIE!  " He rushes you so quickly it
+is awe inspiring.
 ~
 40 0 1
 D3
@@ -486,12 +475,12 @@ To the west you see a red stone path.
 0 -1 3132
 E
 throne~
-The throne is a beautiful piece of work that was probably stolen by
-the quicklings, it's unlikely that they could make something so beautiful.
+  The throne is a beautiful piece of work that was probably stolen by the
+quicklings.  It's unlikely that they could make something so beautiful.
 ~
 S
 #3134
-A sinister path.~
+A Sinister Path~
   You are on a sinister path running north. 
 ~
 40 0 3
@@ -507,7 +496,7 @@ You see a sinister path to the east.
 0 -1 3135
 S
 #3135
-A sinister path.~
+A Sinister Path~
   You are on a sinister path running east. 
 ~
 40 0 3
@@ -518,7 +507,7 @@ To the east you see a sinister path.
 0 -1 3136
 S
 #3136
-A sinister path.~
+A Sinister Path~
   You are walking along a sinister path running east/west. 
 ~
 40 0 3
@@ -534,7 +523,7 @@ You see a sinister path to the west.
 0 -1 3135
 S
 #3137
-A sinister path.~
+A Sinister Path~
   To the north you see a twisting path, to the south there is a
 dark road.  You can also head along the sinister path to the west. 
 ~
@@ -556,7 +545,7 @@ To the south you see a dark road.
 0 -1 3141
 S
 #3138
-A twisting path.~
+A Twisting Path~
   You are walking on a twisting path that goes north and east. 
 ~
 40 0 3
@@ -572,7 +561,7 @@ The twisting path continues to the east.
 0 -1 3139
 S
 #3139
-A twisting path.~
+A Twisting Path~
   You are on a twisting path running east/west. 
 ~
 40 0 3
@@ -588,7 +577,7 @@ To the west you see a twisting path.
 0 -1 3138
 S
 #3140
-A twisting path.~
+A Twisting Path~
   You are on a twisting path that goes to the south and west. 
 ~
 40 0 3
@@ -604,10 +593,9 @@ To the west you see a twisting path.
 0 -1 3139
 S
 #3141
-A dark road.~
-  You are on a dark road, the road continues to the south.  You feel
-very uncomfortable on this road, as if there was a great evil at its
-end. 
+A Dark Road~
+  You are on a dark road that leads north-south.  You feel very
+uncomfortable on this road, as if there was a great evil at its end. 
 ~
 40 4 1
 D0
@@ -622,12 +610,11 @@ The dark road continues to the south.
 0 -1 3143
 S
 #3142
-The lookout tree.~
-  You climb up to a platform hidden in the leaves.  You can see a
-great distance from so high up.  To the east you can see the town of
-Midgaard, to the west you see high trees with silky strands between
-them, to the south all you can see is a dark area, it makes you
-shiver. 
+The Lookout Tree~
+  You climb up to a platform hidden in the leaves.  You can see a great
+distance from so high up.  To the east you can see the town of Midgaard,
+to the west you see high trees with silky strands between them, to the
+south all you can see is an ominous dark area. 
 ~
 40 0 3
 D5
@@ -638,7 +625,7 @@ dense.
 0 -1 3130
 S
 #3143
-The shore of the dark river~
+The Shore of the Dark River~
   You're still beneath almost impenetrable forests.  The path proceeds
 north and east from here.
 ~
