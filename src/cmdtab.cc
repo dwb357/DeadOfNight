@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:00:51 $
+*  $Revision: 1.99 $
  */
 
 #include "system.h"
@@ -270,7 +270,7 @@ command_info cmd_list[] = {
     { "finger", 196, WHILE_DEAD, do_finger, 1, GCMD_DEBUG },
     { "worship", 197, WHILE_RESTING | whMounted | whBusy, do_action, 0, 0 },
     { "yodel", 198, WHILE_RESTING | whMounted | whBusy, do_action, 0, 0 },
-    { "brief", 199, WHILE_DEAD, do_brief, 0, 0 },
+    { "notes", 199, WHILE_DEAD, do_notes, 1, GCMD_BASIC },
     { "wizlist", 200, WHILE_DEAD, do_wizlist, 0, 0 },
     { "consider", 201, WHILE_RESTING | whMounted | whBusy, do_consider, 1, 0 },
     { "group", 202, WHILE_RESTING | whMounted | whFighting | whBusy, do_group, 1, 0 },
@@ -284,7 +284,7 @@ command_info cmd_list[] = {
     { "noshout", 210, WHILE_DEAD, do_noshout, 1, GCMD_BASIC },
     { "wizhelp", 211, WHILE_DEAD, do_wizhelp, 1, GCMD_BASIC },
     { "credits", 212, WHILE_DEAD, do_credits, 0, 0 },
-    { "compact", 213, WHILE_DEAD, do_compact, 0, 0 },
+    /* HOLE */
     { ":", 214, WHILE_SLEEPING | whMounted | whFighting | whBusy, do_emote, 1, 0 },
     { "deafen", 215, WHILE_SLEEPING | whMounted | whFighting | whBusy, do_deafen, 1, 0 },
     { "slay", 216, WHILE_STANDING | whMounted | whBusy, do_kill, 1, GCMD_SLAY },
@@ -409,18 +409,17 @@ command_info cmd_list[] = {
     { "run", 334, WHILE_STANDING | whBusy, do_run, 1, 0 },
     { "cls", 335, WHILE_DEAD, do_cls, 0, 0 },
     { "noise", 336, WHILE_DEAD, do_beep, 1, 0 },
-    { "display", 337, WHILE_DEAD, do_display, 0, 0 },
-    { "aggressive", 338, WHILE_DEAD, do_aggressive, 0, 0 },
+    /* HOLE */
     { "freeze", 339, WHILE_DEAD, do_freeze, 1, GCMD_FREEZE },
     { "exp", 340, WHILE_DEAD, do_expset, 1, GCMD_EXP},
-    { "color", 341, WHILE_DEAD, do_color, 0, 0 },
+    /* HOLE */
     { "describe", 342, WHILE_DEAD, do_describe, 0, 0 },
     /* HOLE */
     { "log", 346, WHILE_DEAD, do_comm, 1, GCMD_BASIC },
-    { "notell", 347, WHILE_DEAD, do_notell, 0, 0 },
+    /* HOLE */
     { "flags", 348, WHILE_DEAD, do_flags, 0, 0 },
     { "chomp", 349, WHILE_DEAD, do_purge, 1, GCMD_PURGE },
-    { "autoexit", 350, WHILE_DEAD, do_autoexit, 1, 0 },
+    /* HOLE */
     { "helptopics", 351, WHILE_DEAD, do_helptopics, 0, 0 },
     { "csocket", 352, WHILE_DEAD, do_csocket, 1, GCMD_CSOCKET },
     { "tag", 353, WHILE_RESTING | whMounted | whBusy, do_tag, 1, 0 },
@@ -430,7 +429,7 @@ command_info cmd_list[] = {
     { "slurp", 357, WHILE_RESTING | whMounted | whBusy, do_action, 0, 0 },
     { "strip", 358, WHILE_RESTING | whMounted | whBusy, do_action, 0, 0 },
     { "sad", 359, WHILE_RESTING | whMounted | whBusy, do_action, 0, 0 },
-    /*   { "hunt", 360, WHILE_STANDING | whMounted, do_hunt, 1, 0 }, */
+    /* HOLE */
     { "thrust", 361, WHILE_STANDING | whFighting, do_thrust, 1, 0 },
     { "ration", 362, WHILE_STANDING | whBusy, do_ration, 1, 0 },
     { "stun", 363, WHILE_STANDING | whFighting, do_stun, 1, 0 },

@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 02:00:14 $
-*  $Revision: 1.203 $
+*  $Date: 2002/10/22 10:38:25 $
+*  $Revision: 1.204 $
 ************************************************************************* */
 
 #include "system.h"
@@ -4041,5 +4041,74 @@ void do_bolt(COMMAND_ARGS) {
         END;
     } else {
         send_to_char("Oh no you don't!\n\r", ch);
+    }
+}
+
+void do_notes(COMMAND_ARGS) 
+{
+    char	name[MAX_INPUT_LENGTH];
+    char_data*	victim;
+
+    argument = one_argument(argument, name);
+    if(!*name)
+    {
+	send_to_char("Who do you wish to be nosy about?\n\r", ch);
+	return;
+    }
+
+    if(NULL == (victim = get_char_vis_world(ch, name, NULL)))
+    {
+	send_to_char("Can't find 'em\n\r", ch);
+	return;
+    }
+
+    // make sure we're operating on the real thing, not the cheap
+    // immitation of a shift or poly
+    victim = real_character(victim);
+
+    if(GET_TRUST(victim) > GET_TRUST(ch))
+    {
+	send_to_char("Yeah... right... go home... you annoy me.\n\r", ch);
+	return;
+    }
+
+    while(isspace(*argument))
+	argument++;
+
+    if(*argument)
+    {
+	if(!strcmp(argument, "edit") && GET_TRUST(ch) >= TRUST_IMP)
+	{
+	    descriptor_data* desc = FindDescriptor(ch->desc);
+	    if(desc)
+	    {
+		desc->sstr = &ch->notes;
+		desc->max_str = 32768;
+	    }
+	}
+	else
+	{
+	    time_t ct	= time(0);
+	    char		buf[32];
+	    strftime(buf, sizeof(buf), "%m/%d/%Y: ", localtime(&ct));
+
+	    victim->notes += buf;
+	    victim->notes += argument;
+	    victim->notes += " - ";
+	    victim->notes += GET_REAL_NAME(ch);
+	    victim->notes += "\n\r";
+
+	    string_block	sb(victim->notes);
+	    sb.page_string(ch);
+	}
+    }
+    else if(victim->notes)
+    {
+	string_block	sb(victim->notes);
+	sb.page_string(ch);
+    }
+    else
+    {
+	send_to_char("No notes\n\r", ch);
     }
 }

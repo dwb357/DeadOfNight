@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 02:00:15 $
-*  $Revision: 1.140 $
+*  $Date: 2002/10/22 09:33:00 $
+*  $Revision: 1.141 $
  */
 
 
@@ -46,7 +46,7 @@
 #include "comm.h"
 #include "CGuild.h"
 
-const int PLAYER_VERSION	= 21;
+const int PLAYER_VERSION	= 22;
 
 #define TANNED_GEAR_WEAPON      6648
 
@@ -825,64 +825,65 @@ int write_player(char_data* ch, FILE* fp) {
 
     player_off = ftell(fp);
     if(putdword(ch->rent_cost, fp) || /* place holder for rent per day */
-            putsstring(ch->name, fp) ||
-            putsstring(ch->short_descr, fp) ||
-            putsstring(ch->description, fp) ||
-            putsstring(ch->title, fp) ||
-            putbytearray(ch->talks, MAX_TONGUE, fp) ||
-            putsstring(ch->password, fp) ||
-            putdword(ch->birth, fp) ||
-            putdword(ch->played, fp) ||
-            putdword(ch->logon, fp) ||
-            putdword(GET_HOME(ch), fp) ||
-            putdword(ch->in_room, fp) ||
-            putword(ch->weight, fp) ||
-            putword(ch->height, fp) ||
-            putbyte(GET_SEX(ch), fp) ||
-            putword(ch->clss, fp) ||
-            putbytearray(ch->level, MAX_CLASS, fp) ||
-            putbytearray(ch->high_level, MAX_CLASS, fp) ||
-            putbyte(ch->trust, fp) ||
-            putword(GET_RACE(ch), fp) ||
-            putabilities(&ch->abilities, fp) ||
-            putword(ch->mana, fp) ||
-            putword(ch->max_mana, fp) ||
-            putword(ch->hit, fp) ||
-            putword(ch->max_hit, fp) ||
-            putword(ch->flee, fp) ||
-            putword(ch->move, fp) ||
-            putword(ch->max_move, fp) ||
-            putword(ch->armor, fp) ||
-            putdword(ch->gold, fp) ||
-            putdword(ch->bankgold, fp) ||
-            putdword(ch->exp, fp) ||
-            putbyte(ch->hitroll, fp) ||
-            putbyte(ch->damroll, fp) ||
-            putword(ch->alignment, fp) ||
-            putbyte(ch->spells_to_learn, fp) ||
-            putqword(ch->god_cmds, fp) ||
-            putdword(ch->flags, fp) ||
-            putbyte(ch->invis_level, fp) ||
-            putskills(ch->skills, fp) ||
-            putwordarray(ch->apply_saving_throw, 5, fp) ||
-            putbytearray(ch->conditions, 3, fp) ||
-            putaffects(ch->affected, fp) ||
-            putword(ch->delete_flag, fp) ||
-            putsstring(ch->prompt, fp) ||
-            putdword(ch->channels, fp) ||
-            putsstring(ch->hostname, fp) ||
-            putbyte(ch->res_info.valid, fp) ||
-            (ch->res_info.valid &&
-             (putbyte(ch->res_info.clss, fp) ||
-              putbyte(ch->res_info.level, fp) ||
-              putdword(ch->res_info.exp, fp))) ||
-            putdword(ch->motd, fp) ||
-            putdword(ch->imotd, fp) ||
-            putword(ch->c_alignment, fp) ||
-            putword(ch->prompt_delay, fp) ||
-            putword(ch->guild, fp) ||
-            putword(ch->guild_level, fp)
-      )
+       putsstring(ch->name, fp) ||
+       putsstring(ch->short_descr, fp) ||
+       putsstring(ch->description, fp) ||
+       putsstring(ch->title, fp) ||
+       putbytearray(ch->talks, MAX_TONGUE, fp) ||
+       putsstring(ch->password, fp) ||
+       putdword(ch->birth, fp) ||
+       putdword(ch->played, fp) ||
+       putdword(ch->logon, fp) ||
+       putdword(GET_HOME(ch), fp) ||
+       putdword(ch->in_room, fp) ||
+       putword(ch->weight, fp) ||
+       putword(ch->height, fp) ||
+       putbyte(GET_SEX(ch), fp) ||
+       putword(ch->clss, fp) ||
+       putbytearray(ch->level, MAX_CLASS, fp) ||
+       putbytearray(ch->high_level, MAX_CLASS, fp) ||
+       putbyte(ch->trust, fp) ||
+       putword(GET_RACE(ch), fp) ||
+       putabilities(&ch->abilities, fp) ||
+       putword(ch->mana, fp) ||
+       putword(ch->max_mana, fp) ||
+       putword(ch->hit, fp) ||
+       putword(ch->max_hit, fp) ||
+       putword(ch->flee, fp) ||
+       putword(ch->move, fp) ||
+       putword(ch->max_move, fp) ||
+       putword(ch->armor, fp) ||
+       putdword(ch->gold, fp) ||
+       putdword(ch->bankgold, fp) ||
+       putdword(ch->exp, fp) ||
+       putbyte(ch->hitroll, fp) ||
+       putbyte(ch->damroll, fp) ||
+       putword(ch->alignment, fp) ||
+       putbyte(ch->spells_to_learn, fp) ||
+       putqword(ch->god_cmds, fp) ||
+       putdword(ch->flags, fp) ||
+       putbyte(ch->invis_level, fp) ||
+       putskills(ch->skills, fp) ||
+       putwordarray(ch->apply_saving_throw, 5, fp) ||
+       putbytearray(ch->conditions, 3, fp) ||
+       putaffects(ch->affected, fp) ||
+       putword(ch->delete_flag, fp) ||
+       putsstring(ch->prompt, fp) ||
+       putdword(ch->channels, fp) ||
+       putsstring(ch->hostname, fp) ||
+       putbyte(ch->res_info.valid, fp) ||
+       (ch->res_info.valid &&
+	(putbyte(ch->res_info.clss, fp) ||
+	 putbyte(ch->res_info.level, fp) ||
+	 putdword(ch->res_info.exp, fp))) ||
+       putdword(ch->motd, fp) ||
+       putdword(ch->imotd, fp) ||
+       putword(ch->c_alignment, fp) ||
+       putword(ch->prompt_delay, fp) ||
+       putword(ch->guild, fp) ||
+       putword(ch->guild_level, fp) ||
+       putsstring(ch->notes, fp)
+       )
         status = 10;
 
 wrapup:
@@ -923,10 +924,10 @@ int read_player(char_data* ch, FILE* fp, int flags) {
     status = 0;
 
     if(getdword(&magic, fp) ||
-            getdword(&file_version, fp) ||
-            getdword(&player_off, fp) ||
-            getdword(&objects_off, fp) ||
-            getdword(&aliases_off, fp))
+       getdword(&file_version, fp) ||
+       getdword(&player_off, fp) ||
+       getdword(&objects_off, fp) ||
+       getdword(&aliases_off, fp))
         return 8;
 
     if((magic != PLAYER_MAGIC) || (file_version > PLAYER_VERSION))
@@ -943,67 +944,69 @@ int read_player(char_data* ch, FILE* fp, int flags) {
         ch->in_room = 0;
 
         if(getdword(&ch->rent_cost, fp) || /* important to leave this first */
-                getsstring(ch->name, fp) ||
-                getsstring(ch->short_descr, fp) ||
-                getsstring(ch->description, fp) ||
-                getsstring(ch->title, fp) ||
-                getbytearray(ch->talks, MAX_TONGUE, fp) ||
-                getsstring(ch->password, fp) ||
-                getdword(&ch->birth, fp) ||
-                getdword(&ch->played, fp) ||
-                getdword(&ch->logon, fp) ||
-                getdword(&GET_HOME(ch), fp) ||
-                getdword(&ch->in_room, fp) ||
-                getword(&ch->weight, fp) ||
-                getword(&ch->height, fp) ||
-                getbyte(&GET_SEX(ch), fp) ||
-                getword(&ch->clss, fp) ||
-                getbytearray(ch->level, MAX_CLASS, fp) ||
-                getbytearray(ch->high_level, MAX_CLASS, fp) ||
-                (file_version <= 14 && getbyte(&ch->max_level, fp)) ||
-                (file_version < 4 && getbyte(&tmp, fp)) ||
-                (file_version > 3 && getbyte(&ch->trust, fp)) ||
-                getword(&GET_RACE(ch), fp) ||
-                getabilities(&ch->abilities, fp) ||
-                getword(&ch->mana, fp) ||
-                getword(&ch->max_mana, fp) ||
-                getword(&ch->hit, fp) ||
-                getword(&ch->max_hit, fp) ||
-                (file_version > 0 && getword(&ch->flee, fp)) ||
-                getword(&ch->move, fp) ||
-                getword(&ch->max_move, fp) ||
-                getword(&ch->armor, fp) ||
-                getdword(&ch->gold, fp) ||
-                getdword(&ch->bankgold, fp) ||
-                getdword(&ch->exp, fp) ||
-                getbyte(&ch->hitroll, fp) ||
-                getbyte(&ch->damroll, fp) ||
-                getword(&ch->alignment, fp) ||
-                getbyte(&ch->spells_to_learn, fp) ||
-                (file_version > 3 && getqword(&ch->god_cmds, fp)) ||
-                getdword(&ch->flags, fp) ||
-                getbyte(&ch->invis_level, fp) ||
-                getskills(ch, fp) ||
-                getwordarray(ch->apply_saving_throw, 5, fp) ||
-                getbytearray(ch->conditions, 3, fp) ||
-                getaffects(ch, fp) ||
-                getword(&ch->delete_flag, fp) ||
-                getsstring(ch->prompt, fp) ||
-                getdword(&ch->channels, fp) ||
-                getsstring(ch->hostname, fp) ||
-                getbyte(&ch->res_info.valid, fp) ||
-                (ch->res_info.valid &&
-                 (getbyte(&ch->res_info.clss, fp) ||
-                  getbyte(&ch->res_info.level, fp) ||
-                  getdword(&ch->res_info.exp, fp))) ||
-                getdword(&ch->motd, fp) ||
-                (file_version > 15 && getdword(&ch->imotd, fp)) ||
-                getword(&ch->c_alignment, fp) ||
-                getword(&ch->prompt_delay, fp) ||
-                (file_version > 7 &&
-                 (getword(&ch->guild, fp) ||
-                  getword(&ch->guild_level, fp)))
-          )
+	   getsstring(ch->name, fp) ||
+	   getsstring(ch->short_descr, fp) ||
+	   getsstring(ch->description, fp) ||
+	   getsstring(ch->title, fp) ||
+	   getbytearray(ch->talks, MAX_TONGUE, fp) ||
+	   getsstring(ch->password, fp) ||
+	   getdword(&ch->birth, fp) ||
+	   getdword(&ch->played, fp) ||
+	   getdword(&ch->logon, fp) ||
+	   getdword(&GET_HOME(ch), fp) ||
+	   getdword(&ch->in_room, fp) ||
+	   getword(&ch->weight, fp) ||
+	   getword(&ch->height, fp) ||
+	   getbyte(&GET_SEX(ch), fp) ||
+	   getword(&ch->clss, fp) ||
+	   getbytearray(ch->level, MAX_CLASS, fp) ||
+	   getbytearray(ch->high_level, MAX_CLASS, fp) ||
+	   (file_version <= 14 && getbyte(&ch->max_level, fp)) ||
+	   (file_version < 4 && getbyte(&tmp, fp)) ||
+	   (file_version > 3 && getbyte(&ch->trust, fp)) ||
+	   getword(&GET_RACE(ch), fp) ||
+	   getabilities(&ch->abilities, fp) ||
+	   getword(&ch->mana, fp) ||
+	   getword(&ch->max_mana, fp) ||
+	   getword(&ch->hit, fp) ||
+	   getword(&ch->max_hit, fp) ||
+	   (file_version > 0 && getword(&ch->flee, fp)) ||
+	   getword(&ch->move, fp) ||
+	   getword(&ch->max_move, fp) ||
+	   getword(&ch->armor, fp) ||
+	   getdword(&ch->gold, fp) ||
+	   getdword(&ch->bankgold, fp) ||
+	   getdword(&ch->exp, fp) ||
+	   getbyte(&ch->hitroll, fp) ||
+	   getbyte(&ch->damroll, fp) ||
+	   getword(&ch->alignment, fp) ||
+	   getbyte(&ch->spells_to_learn, fp) ||
+	   (file_version > 3 && getqword(&ch->god_cmds, fp)) ||
+	   getdword(&ch->flags, fp) ||
+	   getbyte(&ch->invis_level, fp) ||
+	   getskills(ch, fp) ||
+	   getwordarray(ch->apply_saving_throw, 5, fp) ||
+	   getbytearray(ch->conditions, 3, fp) ||
+	   getaffects(ch, fp) ||
+	   getword(&ch->delete_flag, fp) ||
+	   getsstring(ch->prompt, fp) ||
+	   getdword(&ch->channels, fp) ||
+	   getsstring(ch->hostname, fp) ||
+	   getbyte(&ch->res_info.valid, fp) ||
+	   (ch->res_info.valid &&
+	    (getbyte(&ch->res_info.clss, fp) ||
+	     getbyte(&ch->res_info.level, fp) ||
+	     getdword(&ch->res_info.exp, fp))) ||
+	   getdword(&ch->motd, fp) ||
+	   (file_version > 15 && getdword(&ch->imotd, fp)) ||
+	   getword(&ch->c_alignment, fp) ||
+	   getword(&ch->prompt_delay, fp) ||
+	   (file_version > 7 &&
+	    (getword(&ch->guild, fp) ||
+	     getword(&ch->guild_level, fp))) ||
+	   (file_version > 21 &&
+	    getsstring(ch->notes, fp))
+	   )
             return 10;
 
         if(ch->guild) {

@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:07:25 $
+*  $Revision: 1.95 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -628,6 +628,8 @@ public:
     vector<SpecialProc>		specials;
 
     GAMEDATA			Ident(void);
+
+    sstring_t			notes;
 
 private:
     void clear(void);

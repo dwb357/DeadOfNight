@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.51.4.1 $
+*  $Date: 2002/06/12 08:32:09 $
+*  $Revision: 1.52 $
 */
 
 #include "structs.h"
@@ -26,7 +26,6 @@ ADD_COMMAND(action);
 ADD_COMMAND(adrenalize);
 ADD_COMMAND(advance);
 ADD_COMMAND(afk);
-ADD_COMMAND(aggressive);
 ADD_COMMAND(alias);
 ADD_COMMAND(animal_friendship);
 ADD_COMMAND(ansum);
@@ -37,7 +36,6 @@ ADD_COMMAND(at);
 ADD_COMMAND(attach);
 ADD_COMMAND(attribute);
 ADD_COMMAND(auth);
-ADD_COMMAND(autoexit);
 ADD_COMMAND(backstab);
 ADD_COMMAND(bash);
 ADD_COMMAND(beep);
@@ -51,7 +49,6 @@ ADD_COMMAND(bowyery);
 ADD_COMMAND(brainstorm);
 ADD_COMMAND(breath);
 ADD_COMMAND(brew);
-ADD_COMMAND(brief);
 ADD_COMMAND(bug);
 ADD_COMMAND(camouflage);
 ADD_COMMAND(canibalize);
@@ -66,10 +63,8 @@ ADD_COMMAND(climb);
 ADD_COMMAND(close);
 ADD_COMMAND(cls);
 ADD_COMMAND(cocoon);
-ADD_COMMAND(color);
 ADD_COMMAND(comm);
 ADD_COMMAND(commands);
-ADD_COMMAND(compact);
 ADD_COMMAND(compare);
 ADD_COMMAND(consecrate);
 ADD_COMMAND(consider);
@@ -88,7 +83,6 @@ ADD_COMMAND(diagnose);
 ADD_COMMAND(dirt_throw);
 ADD_COMMAND(disarm);
 ADD_COMMAND(dispel);
-ADD_COMMAND(display);
 ADD_COMMAND(donate);
 ADD_COMMAND(doorbash);
 ADD_COMMAND(drain_mana);
@@ -180,7 +174,7 @@ ADD_COMMAND(news);
 ADD_COMMAND(nohassle);
 ADD_COMMAND(noshout);
 ADD_COMMAND(not_here);
-ADD_COMMAND(notell);
+ADD_COMMAND(notes);
 ADD_COMMAND(offer);
 ADD_COMMAND(ongoing_mana);
 ADD_COMMAND(open);

@@ -1790,6 +1790,20 @@ Syntax: oset <player> noshout [on|off]
 status.  A player with their noshout status set will be unable to use
 any channels.
 #
+"NOTES"
+Level:  Immortal Only!
+Syntax: notes <player>
+        notes <player> <text to add>
+
+  This command allows an immortal to either view a players PERMANENT
+comments or add PERMANENT comments to the players record.  As comments
+are permanent the immortal should make certain they are relevant.  The
+date and immortals name will be added to the comment text.
+  All disciplinary actions taken against a player should be commented
+with the notes command.
+  Positive comments may be made under extreme cases, but please, make
+sure they're relevant.
+#
 "RESTORE"
 Level:  Immortal Only!
 Syntax: restore <player|room|all>

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:00:31 $
+*  $Revision: 1.89 $
 ************************************************************************* */
 
 #include "system.h"
@@ -400,19 +400,6 @@ void do_afk(COMMAND_ARGS) {
     END;
 }
 
-void do_brief(COMMAND_ARGS) {
-    send_to_char("use \"set brief\" instead\n\r", ch);
-}
-
-
-void do_compact(COMMAND_ARGS) {
-    send_to_char("use \"set compact\" instead\n\r", ch);
-}
-
-void do_notell(COMMAND_ARGS) {
-    send_to_char("use \"set notell\" instead\n\r", ch);
-}
-
 void do_flags(COMMAND_ARGS) {
     char buf [512];
 
@@ -421,27 +408,6 @@ void do_flags(COMMAND_ARGS) {
     send_to_char(buf, ch);
     send_to_char("\n\r", ch);
 }
-
-
-void do_aggressive(COMMAND_ARGS) {
-    send_to_char("use \"set aggressive\" instead\n\r", ch);
-}
-
-
-void do_display(COMMAND_ARGS) {
-    send_to_char("use \"set display\" instead\n\r", ch);
-}
-
-
-void do_autoexit(COMMAND_ARGS) {
-    send_to_char("use \"set autoexit\" instead\n\r", ch);
-}
-
-
-void do_color(COMMAND_ARGS) {
-    send_to_char("use \"set color\" instead\n\r", ch);
-}
-
 
 void do_tag(COMMAND_ARGS) {
     char name[MAX_STRING_LENGTH];
