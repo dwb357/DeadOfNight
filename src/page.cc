@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/04/15 19:12:59 $
-*  $Revision: 1.12 $
+*  $Date: 1998/11/05 01:33:36 $
+*  $Revision: 1.13 $
  */
 
 #include <stdio.h>
@@ -297,7 +297,10 @@ void remove_page(page_t* page)
 
     for(it = gPageList.begin() ; it != gPageList.end() ; ++it)
 	if(*it == page)
+	{
 	    gPageList.erase(it);
+	    break;
+	}
 }
 
 page_t* find_page(sstring_t* pager, sstring_t* pagee)
