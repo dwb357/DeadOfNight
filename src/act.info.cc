@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/17 20:34:25 $
-*  $Revision: 1.63 $
+*  $Date: 1996/05/24 04:40:53 $
+*  $Revision: 1.64 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2503,10 +2503,26 @@ void do_levels(struct char_data *ch, char *argument, int cmd)
     int total = 0;
     int end = 50;
     
-    if(GET_MAX_LEVEL(ch) > 40)
+    argument = one_argument(argument, buf);
+    if(*buf)
+    {
+	start = atoi(buf);
+	argument = one_argument(argument, buf);
+	if(*buf)
+	    end = atoi(buf);
+	else
+	    end = start + 10;
+    }
+    else if(GET_MAX_LEVEL(ch) > 40)
     {
 	start = GET_MAX_LEVEL(ch);
 	end = start + 20;
+    }
+
+    if(start < 0 || end < 0)
+    {
+	send_to_char("level start end\n\r", ch);
+	return;
     }
     
     while(start++ < end)
