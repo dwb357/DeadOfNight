@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/10 09:59:27 $
-*  $Revision: 1.43 $
+*  $Date: 2002/12/12 13:30:40 $
+*  $Revision: 1.44 $
  ************************************************************************* */
 
 #include "system.h"
@@ -91,7 +91,7 @@ void do_kill(COMMAND_ARGS) {
             false, ch, 0, victim, TO_CHAR);
         act("$N chops you to pieces!", false, victim, 0, ch, TO_CHAR);
         act("$n brutally slays $N", false, ch, 0, victim, TO_NOTVICT);
-        raw_kill(victim);
+        die(victim, false);
     }
 }
 

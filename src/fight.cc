@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2003/01/26 15:10:54 $
-*  $Revision: 1.301 $
+*  $Date: 2003/02/01 07:30:56 $
+*  $Revision: 1.302 $
 */
 
 #include "system.h"
@@ -1123,7 +1123,7 @@ void raw_kill(char_data *ch) {
         extract_char(ch);
 }
 
-void die(char_data *ch) {
+void die(char_data *ch, bool loselevel) {
     char_data *pers;
     int i, clss;
 
@@ -1152,7 +1152,7 @@ void die(char_data *ch) {
         }
     }
 
-    if(IS_PC(ch) && (GET_MAX_LEVEL(ch) >= 5) && !IS_IMMORTAL(ch)) {
+    if(loselevel && IS_PC(ch) && (GET_MAX_LEVEL(ch) >= 5) && !IS_IMMORTAL(ch)) {
         int lev;
 
         for(i = 0, clss = -1, lev = 0 ; i <= MAX_LEVEL_IND ; ++i) {
