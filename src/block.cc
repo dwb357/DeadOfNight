@@ -1,6 +1,6 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/04/26 06:29:50 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:27 $
 *  $Revision: 1.13 $
 */
 #include "config.h"
@@ -138,6 +138,12 @@ int abyss_block(struct char_data *c, struct char_data *v)
     return (TRUE);
 }
 
+int camelot_block(strut char_data*c, struct char_data*v )
+{
+    do_say(ch, "I'm not dead yet!", 0);
+    return (TRUE);
+}
+
 /* here's the actual blocking routine */
 int blocker(struct char_data *targ, struct char_data* ch,
 	    OccurType type, int cmd, const void *arg, SpecialProc *sp)
@@ -190,9 +196,10 @@ int blocker(struct char_data *targ, struct char_data* ch,
 	{ 3081,  3121,  DOWN,  ranger_block },
 
 	/* misc blockers */
-	{ 5516,  5507, NORTH,  abyss_block },
-	{ 5516,  5500, DOWN,   abyss_block },
+	{ 5516,  5507,  NORTH, abyss_block },
+	{ 5516,  5500,  DOWN,  abyss_block },
 	{ 1126,  1173,  WEST,  sisyphus_block },
+	{ 6663,  6669,  NORTH, camelot_block },
 
 	{ 0, 0, 0, NULL }
     };
