@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/12/17 21:33:32 $
-*  $Revision: 1.111 $
+*  $Date: 1998/01/10 05:36:44 $
+*  $Revision: 1.112 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3140,8 +3140,6 @@ void do_start(struct char_data *ch)
     ch->max_mana = 0;
     ch->max_move = GET_CON(ch) + number(1,20) - 9;
     
-    ch->armor = 200;
-    
     if (!ch->skills)
 	SpaceForSkills(ch);
     
@@ -3179,6 +3177,8 @@ void do_start(struct char_data *ch)
     GET_HIT(ch) = GET_MAX_HIT(ch);
     GET_MANA(ch) = GET_MAX_MANA(ch);
     GET_MOVE(ch) = GET_MAX_MOVE(ch);
+
+    ch->armor = default_ac(ch);
 }
 
 
