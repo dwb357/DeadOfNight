@@ -38,6 +38,8 @@ create CGuild
 	name		"T.H.U.G.S."
 	master		"Calibos"
 	entry		15
+	level		7
+	enlist		6
 end
 create CGuild
 	number	10

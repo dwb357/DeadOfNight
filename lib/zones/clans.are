@@ -2957,7 +2957,7 @@ can write a note to the general clan population.
 0 0 0 0
 10000 0 0
 P
-board
+board -guild T.H.U.G.S -remove 6 -read 1 -write 1
 #7658
 thugs complaint board~
 complaint board~
@@ -2969,7 +2969,7 @@ leave me any problems/suggestions you have for the clan.
 0 0 0 0
 10000 0 0
 P
-board
+board -guild T.H.U.G.S -remove 6 -read 1 -write 1
 #7659
 potion sanctuary sanc solarian glowing white~
 a glowing white potion~
