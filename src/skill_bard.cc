@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: sedmonds $
-*  $Date: 2001/09/27 03:59:44 $
-*  $Revision: 1.56 $
+*  $Date: 2001/09/30 22:25:37 $
+*  $Revision: 1.57 $
 */
 #include "config.h"
 
@@ -2058,6 +2058,8 @@ crashing mud) */
 
 	int delay = number(PULSE_VIOLENCE / 2, PULSE_VIOLENCE * 2);
 	delay += GET_INT(ch) - GET_INT(victim);
+// real fix for mud crasher...
+	delay = max(delay,1);
 
 	WAIT_STATE(victim, delay);
 	WAIT_STATE(ch, PULSE_VIOLENCE / 2);
