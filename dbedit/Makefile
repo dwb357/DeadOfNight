@@ -64,7 +64,7 @@ TAGS:	$(SRCS) $(HDRS)
 
 %.o: %.cc
 	$(CXX) -c $(CPPFLAGS) $(CXXFLAGS) $< -o $@
-	$(CXX) -MM $(CPPFLAGS) $(CXXFLAGS) $< -o .$*.d
+	@$(CXX) -MM $(CPPFLAGS) $(CXXFLAGS) $< -o .$*.d
 
 install:$(BIN)/dbedit
 
