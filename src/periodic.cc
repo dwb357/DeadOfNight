@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/10/06 10:19:14 $
-*  $Revision: 1.70 $
+*  $Author: dwb $
+*  $Date: 2001/10/06 10:22:44 $
+*  $Revision: 1.71 $
 */
 
 #include "config.h"
@@ -187,10 +187,6 @@ int hit_gain(struct char_data *ch)
 	    gain *= 2;
     }
 
-    if( MobVnum( ch ) == MOB_COCOON )
-      gain = gain * 3 / 2;
-
-    
     return (gain);
 }
 
