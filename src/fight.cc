@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/04/15 12:57:56 $
-*  $Revision: 1.220 $
+*  $Date: 2001/04/16 09:01:43 $
+*  $Revision: 1.221 $
 */
 
 #include "config.h"
@@ -3340,87 +3340,124 @@ int DamagedByAttack(char_data* ch, obj_data *i, int dam_type)
 int WeaponCheck(char_data *ch, char_data *v,
 		int type, int dam, obj_data* wpn)
 {
-  int Immunity, total, j;
+    int Immunity;
   
-  Immunity = -1;
-  if(IS_SET(v->immune, IMM_NONMAG)) {
-    Immunity = 0;
-  }
-  if(IS_SET(v->immune, IMM_PLUS1)) {
-    Immunity = 1;
-  }
-  if(IS_SET(v->immune, IMM_PLUS2)) {
-    Immunity = 2;
-  }
-  if(IS_SET(v->immune, IMM_PLUS3)) {
-    Immunity = 3;
-  }
-  if(IS_SET(v->immune, IMM_PLUS4)) {
-    Immunity = 4;
-  }
+    Immunity = -1;
+
+    if(IS_SET(v->immune, IMM_NONMAG))
+	Immunity = 0;
+    if(IS_SET(v->immune, IMM_PLUS1))
+	Immunity = 1;
+    if(IS_SET(v->immune, IMM_PLUS2))
+	Immunity = 2;
+    if(IS_SET(v->immune, IMM_PLUS3))
+	Immunity = 3;
+    if(IS_SET(v->immune, IMM_PLUS4))
+	Immunity = 4;
   
-  if(Immunity < 0)
-    return(dam);
-  
-  if((type < TYPE_HIT) || (type > TYPE_RANGEWEAPON))  {
-    return(dam);
-  } else {
-    if(IS_NPC(ch)) {
-      return (GET_MAX_LEVEL(ch) > (10*Immunity)+1) ? dam : IMMUNE_DAMAGE(dam);
-    } else {
-      total = 0;
-      if(!wpn)
-	return(0);
-      for(j=0; j<MAX_OBJ_AFFECT; j++)
-	if((wpn->affected[j].location == APPLY_HITROLL) ||
-	    (wpn->affected[j].location == APPLY_HITNDAM)) {
-	  total += wpn->affected[j].modifier;
-	}
-      if(total > Immunity) {
-	return(dam);
-      } else {
+    // no immunity, why bother
+    if(Immunity < 0)
+	return dam;
+
+    // spells do full damage
+    if((type >= FIRST_WEAPON_DAMAGE) && (type <= LAST_WEAPON_DAMAGE))
+	return dam;
+
+    // npcs get to pretend they have a magic weapon, they can hit
+    // non-magic at level 15, and then they get a further +1 for each
+    // 15 levels they advance
+    if(IS_NPC(ch))
+	return (GET_MAX_LEVEL(ch) >= (15 * (Immunity + 1)))
+	    ? dam : IMMUNE_DAMAGE(dam);
+
+    // no weapon, obviously it's not magic
+    if(0 == wpn)
 	return IMMUNE_DAMAGE(dam);
-      }     
-    }
-  }
+
+    // if they are immune to non-magic, then the item must have
+    // a MAGIC flag
+    if(IS_SET(v->immune, IMM_NONMAG) &&
+       !IS_SET(wpn->extra_flags, ITEM_MAGIC))
+	return IMMUNE_DAMAGE(dam);
+
+    // add up all the plusses to hit on the weapon
+    int total = 0;
+    for(int j = 0 ; j < MAX_OBJ_AFFECT ; j++)
+	if((wpn->affected[j].location == APPLY_HITROLL) ||
+	   (wpn->affected[j].location == APPLY_HITNDAM)) 
+	    total += wpn->affected[j].modifier;
+
+    // they get to do damage if the pluses are at least as much as the
+    // immunity
+    return (total >= Immunity) ? IMMUNE_DAMAGE(dam) : dam;
 }
 
 
 void DamageStuff(char_data *v, int type, int dam)
 {
-  int num, dam_type;
-  obj_data *obj;
+    int threshold = 0;
   
-  if(dam <= 0)
-    return;
+    // no damage done, can't scrap
+    if(dam <= 0)
+	return;
   
-  if(type >= TYPE_HIT && type <= TYPE_SMITE) {
-    num = number(3,17);/* wear_neck through hold */
-    if(v->equipment[num]) {
-      if((type == TYPE_BLUDGEON && dam > 10) ||
-	  (type == TYPE_CRUSH && dam > 10) ||
-	  (type == TYPE_SMASH && dam > 15) ||
-	  (type == TYPE_BITE && dam > 20) ||
-	  (type == TYPE_CLAW && dam > 25) ||
-	  (type == TYPE_SLASH && dam > 40) ||
-	  (type == TYPE_SMITE && dam > 5) ||
-	  (type == TYPE_HIT && dam > 30)) {
-	if(DamageOneItem(v, BLOW_DAMAGE, v->equipment[num])) {
-	  if((obj = unequip_char(v,num))!=NULL) {
-	    MakeScrap(v, obj, BLOW_DAMAGE);
-	  }
-	}
-      }
+    // type of damage determines minimum damage necessary to scrap
+    switch(type)
+    {
+    case TYPE_SMITE:
+	threshold = 5;
+	break;
+
+    case TYPE_BLUDGEON:
+    case TYPE_CRUSH:
+	threshold = 10;
+	break;
+
+    case TYPE_SMASH:
+	threshold = 15;
+	break;
+
+    case TYPE_BITE:
+	threshold = 20;
+	break;
+
+    case TYPE_CLAW:
+	threshold = 25;
+	break;
+
+    case TYPE_HIT:
+	threshold = 30;
+	break;
+
+    case TYPE_SLASH:
+	threshold = 40;
+	break;
+
+    default:
+	// other weapons don't scrap
+	if(type >= FIRST_WEAPON_DAMAGE && type <= LAST_WEAPON_DAMAGE)
+	    return;
+
+	// spells have a chance of scrapping everything
+	int dam_type = GetItemDamageType(type);
+	if(dam_type && !IsImmune(v, damage_immunities[dam_type]))
+	    DamageAllStuff(v, dam_type);
     }
-  }
-  else
-  {
-    dam_type = GetItemDamageType(type);
-    if(dam_type && !IsImmune(v, damage_immunities[dam_type])) {
-      DamageAllStuff(v, dam_type);
-    }
-  }
+
+    // if not enough damage was done, nothing's hurt
+    if(dam < threshold)
+	return;
+
+    // find an equipment slot neck through held
+    int num = number(3,17);
+
+    // attempt to damage the item, if it's broken, scrap it
+    obj_data* obj;
+    if(DamageOneItem(v, BLOW_DAMAGE, v->equipment[num]) &&
+       0 != (obj = unequip_char(v,num)))
+	MakeScrap(v, obj, BLOW_DAMAGE);
 }
+
 
 
 int GetItemDamageType(int type)
