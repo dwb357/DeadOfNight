@@ -294,8 +294,8 @@ L
 75
 #ROOMS
 #7850
-An elven tree house~
-The Llanowar carry few items in their small houses, save for the
+An Elven Tree House~
+  The Llanowar carry few items in their small houses, save for the
 necessary and that which they cannot provide for themselves from nature.
 This particular dwelling houses a small pile of clay pottery and some
 extra firewood, taken from the already dead trees that litter the forest
@@ -308,13 +308,13 @@ D2
 0 -1 7852
 S
 #7851
-Entrance to the wood elf village~
-Huge, ancient trees tower to the heavens around you at the edge of this
+Entrance to the Wood Elf Village~
+  Huge, ancient trees tower to the heavens around you at the edge of this
 small settlement.  The forest about you seems serene and crystal clear to
-your eyes as you wander aimlessly about. Small faerie folk flit among the
-trees, playing some form of hide and seek that never ends. The wood elf
-denizens all wear a type of face paint on their bodies and faces, marking
-this as the legendary Llanowar forest.
+your eyes as you wander aimlessly about.  Small faerie folk flit among
+the trees, playing some form of hide and seek that never ends.  The wood
+elf denizens all wear a type of face paint on their bodies and faces,
+marking this as the legendary Llanowar forest.
 ~
 60 0 3
 D1
@@ -327,10 +327,10 @@ D3
 0 0 99999
 S
 #7852
-A path through the trees~
-Small woodland dwellings surround you as you wander through this mighty
-forest. Elven children play alongside the warriors in full battle gear,
-always on guard from roving monsters and the dreaded Thalids. Tiny
+A Path through the Trees~
+  Small woodland dwellings surround you as you wander through this mighty
+forest.  Elven children play alongside the warriors in full battle gear,
+always on guard from roving monsters and the dreaded Thalids.  Tiny
 sprites flit in and out of knotholes in the large trees, their wings
 beating a humming tune that mingles with the myriad of sounds emitted by
 the forest.
@@ -354,10 +354,10 @@ D3
 0 -1 7851
 S
 #7853
-A path through the trees~
-This small dirt path looks to have been through hell and back. Trees are
-scratched and their bark is torn from the trunk. Small plants lie
-trampled around this once beautiful path. Even the ever-merry elves seem
+A Path through the Trees~
+  This small dirt path looks to have been through hell and back.  Trees
+are scratched and their bark is torn from the trunk.  Small plants lie
+trampled around this once beautiful path.  Even the ever-merry elves seem
 to be silent and respectful in this area, where a battle was recently
 fought against a Thorn Thalid, the giant fungi-monster created as a food
 source but turned to evil.
@@ -381,10 +381,10 @@ D3
 0 -1 7852
 S
 #7854
-Nearing the giant Yavimaya~
-Deeper into the forest, you can see an extremely large tree, though the
+Nearing the Giant Yavimaya~
+  Deeper into the forest, you can see an extremely large tree, though the
 area immediately near you is full of natural gardens and beautiful, if
-wild, flowers. The elven folk and their faerie allies treat their home,
+wild, flowers.  The elven folk and their faerie allies treat their home,
 this forest, with great respect and worship.
 ~
 60 0 3
@@ -398,8 +398,8 @@ D3
 0 -1 7853
 S
 #7855
-An elven tree house~
-The Llanowar carry few items in their small houses, save for the
+An Elven Tree House~
+  The Llanowar carry few items in their small houses, save for the
 necessary and that which they cannot provide for themselves from nature.
 This particular dwelling houses a small pile of clay pottery and some
 extra firewood, taken from the already dead trees that litter the forest
@@ -412,9 +412,9 @@ D0
 0 -1 7852
 S
 #7856
-Nearing the giant Yavimaya~
->From here, the gigantic Yavimaya tree seems very near and very large. 
-You are currently very close to the palace of the Llanowar people. The
+Nearing the Giant Yavimaya~
+  From here, the gigantic Yavimaya tree seems very near and very large. 
+You are currently very close to the palace of the Llanowar people.  The
 trees in the area stand silent vigil over the path leading to the Palace.
 ~
 60 0 3
@@ -428,8 +428,8 @@ D1
 0 -1 7857
 S
 #7857
-At the base of the tree~
-The entrance to the grand palace of the Llanowar people is nothing more
+At the Base of the Tree~
+  The entrance to the grand palace of the Llanowar people is nothing more
 than a natural knothole, the size of a small house, ripped into the side
 of this giant Yavimaya.  Elven rangers and druids stand in the area
 before it, awaiting entrance to the palace.
@@ -449,12 +449,12 @@ D0
 0 0 7880
 S
 #7858
-The grand staircase~
-This entire staircase leading to the upper floors of the palace is
-fashioned entirely of the giant Yavimaya. It seems to be crafted expertly
-with the growing of the palace, making you wonder whether a powerful
-druid assisted, or if the Llanowar people received this palace as a gift
-for their work to preserve the forest.
+The Grand Staircase~
+  This entire staircase leading to the upper floors of the palace is
+fashioned entirely of the giant Yavimaya.  It seems to be crafted
+expertly with the growing of the palace, making you wonder whether a
+powerful druid assisted, or if the Llanowar people received this palace
+as a gift for their work to preserve the forest.
 ~
 60 8 0
 D2
@@ -467,11 +467,11 @@ D4
 0 -1 7863
 S
 #7859
-The entrance hall~
-Inside the Yavimaya, you see that it appears to be a palace made entirely
-of wood elf magic and the wonders of nature. The entire place seems to
-have been blended into the growing of this tree, developing a visual
-display of wonder and awe that is unmatched.
+The Entrance Hall~
+  Inside the Yavimaya, you see that it appears to be a palace made
+entirely of wood elf magic and the wonders of nature.  The entire place
+seems to have been blended into the growing of this tree, developing a
+visual display of wonder and awe that is unmatched.
 ~
 60 8 0
 D0
@@ -484,11 +484,11 @@ D4
 0 -1 7860
 S
 #7860
-An intersection~
-Small thorns litter the ground in this large intersection. The room is
+An Intersection~
+  Small thorns litter the ground in this large intersection.  The room is
 full of large works of natural art, including a rare, dormant egg of a
 forest dragon standing alongside the pictures of the Llanowar kings of
-yore. The trail of thorns leads east, while to the north and south you
+yore.  The trail of thorns leads east, while to the north and south you
 notice a grand staircase.
 ~
 60 8 0
@@ -510,10 +510,10 @@ D5
 0 -1 7859
 S
 #7861
-The dungeon room~
-The room is filled with a stench of something rotting and old. Thorns
+The Dungeon Room~
+  The room is filled with a stench of something rotting and old.  Thorns
 litter the ground all about you and you hear a grunting noise from the
-rear end of the room. You hear the rattle of chains and then notice
+rear end of the room.  You hear the rattle of chains and then notice
 something huge come crashing at you, preparing to crush you with his
 mighty bulk!
 ~
@@ -524,12 +524,12 @@ D3
 1 -1 7860
 S
 #7862
-The grand staircase~
-This entire staircase leading to the upper floors of the palace is
-fashioned entirely of the giant Yavimaya. It seems to be crafted expertly
-with the growing of the palace, making you wonder whether a powerful
-druid assisted, or if the Llanowar people received this palace as a gift
-for their work to preserve the forest.
+The Grand Staircase~
+  This entire staircase leading to the upper floors of the palace is
+fashioned entirely of the giant Yavimaya.  It seems to be crafted
+expertly with the growing of the palace, making you wonder whether a
+powerful druid assisted, or if the Llanowar people received this palace
+as a gift for their work to preserve the forest.
 ~
 60 8 0
 D0
@@ -542,12 +542,12 @@ D4
 0 -1 7869
 S
 #7863
-The grand staircase~
-This entire staircase leading to the upper floors of the palace is
-fashioned entirely of the giant Yavimaya. It seems to be crafted expertly
-with the growing of the palace, making you wonder whether a powerful
-druid assisted, or if the Llanowar people received this palace as a gift
-for their work to preserve the forest.
+The Grand Staircase~
+  This entire staircase leading to the upper floors of the palace is
+fashioned entirely of the giant Yavimaya.  It seems to be crafted
+expertly with the growing of the palace, making you wonder whether a
+powerful druid assisted, or if the Llanowar people received this palace
+as a gift for their work to preserve the forest.
 ~
 60 8 0
 D2
@@ -560,8 +560,8 @@ D5
 0 -1 7858
 S
 #7864
-The royal guest chambers~
-This room is small and sparsely furnished. The small, moss-covered bed
+The Royal Guest Chambers~
+  This room is small and sparsely furnished.  The small, moss-covered bed
 sits towards the back while a small wash basin sits near the entrance.
 The room looks ready to be used, and the soft comforts of nature call you
 to take a quick nap before continuing on.
@@ -573,11 +573,11 @@ door~
 1 -1 7867
 S
 #7865
-The king's bedroom~
-This room is mainly centered upon the giant bed of leaves and soft mosses
-of the sort that the Llanowar people prefer to sleep on. The king keeps a
-small desk with a mirror upon it towards the back of the room and not
-much else. Obviously, the King does not often bring company to his
+The King's Bedroom~
+  This room is mainly centered upon the giant bed of leaves and soft
+mosses of the sort that the Llanowar people prefer to sleep on.  The king
+keeps a small desk with a mirror upon it towards the back of the room and
+not much else.  Obviously, the King does not often bring company to his
 personal chambers.
 ~
 60 8 0
@@ -587,9 +587,9 @@ door~
 1 -1 7868
 S
 #7866
-An intersection~
-This intersection leads east, to the guest rooms and recreation rooms,
-and up to the royal hall. Elven attendants and faerie servants flitter
+An Intersection~
+  This intersection leads east, to the guest rooms and recreation rooms,
+and up to the royal hall.  Elven attendants and faerie servants flitter
 about the area noiselessly, cleaning and making sure the palace stays in
 good health.
 ~
@@ -612,9 +612,9 @@ D4
 0 -1 7873
 S
 #7867
-A natural hallway~
-This hallway leads deeper into the living quarters of the palace. To the
-north and south you notice small rooms with softly glowing fireflies
+A Natural Hallway~
+  This hallway leads deeper into the living quarters of the palace.  To
+the north and south you notice small rooms with softly glowing fireflies
 lighting them, while to the east and west are the ends of the hallway.
 ~
 60 8 0
@@ -636,13 +636,13 @@ D3
 0 -1 7866
 S
 #7868
-End of the hallway~
-A large tapestry dominates the eastern wall, depicting the king in full
-armor battling against the Thalid army. The mural shows the king to be a
+End of the Hallway~
+  A large tapestry dominates the eastern wall, depicting the king in full
+armor battling against the Thalid army.  The mural shows the king to be a
 strong and fearless leader, and also the savior of the Llanowar people
-from ultimate destruction. To the north and south lie the living quarters
-of the king and queen of the Llanowar elves. A slight creaking noise
-comes from the floor above you.
+from ultimate destruction.  To the north and south lie the living
+quarters of the king and queen of the Llanowar elves.  A slight creaking
+noise comes from the floor above you.
 ~
 60 8 0
 D0
@@ -663,12 +663,12 @@ D4
 11 0 7877
 S
 #7869
-The grand staircase~
-This entire staircase leading to the upper floors of the palace is
-fashioned entirely of the giant Yavimaya. It seems to be crafted expertly
-with the growing of the palace, making you wonder whether a powerful
-druid assisted, or if the Llanowar people received this palace as a gift
-for their work to preserve the forest.
+The Grand Staircase~
+  This entire staircase leading to the upper floors of the palace is
+fashioned entirely of the giant Yavimaya.  It seems to be crafted
+expertly with the growing of the palace, making you wonder whether a
+powerful druid assisted, or if the Llanowar people received this palace
+as a gift for their work to preserve the forest.
 ~
 60 8 0
 D0
@@ -681,8 +681,8 @@ D5
 0 -1 7862
 S
 #7870
-The royal guest chambers~
-This room is small and sparsely furnished. The small, moss-covered bed
+The Royal Guest Chambers~
+  This room is small and sparsely furnished.  The small, moss-covered bed
 sits towards the back while a small wash basin sits near the entrance.
 The room looks ready to be used, and the soft comforts of nature call you
 to take a quick nap before continuing on.
@@ -694,11 +694,11 @@ door~
 1 -1 7867
 S
 #7871
-The queen's room~
-This room is full of luxury and looks often occupied. A beautiful dresser
-stands half-open towards the back of the room, revealing lovely gowns of
-the finest silks. You hear a soft humming come from the back of the room,
-where you suppose the queen must be dressing to meet company.
+The Queen's Room~
+  This room is full of luxury and looks often occupied.  A beautiful
+dresser stands half-open towards the back of the room, revealing lovely
+gowns of the finest silks.  You hear a soft humming come from the back of
+the room, where you suppose the queen must be dressing to meet company.
 ~
 60 8 0
 D0
@@ -707,11 +707,12 @@ door~
 1 -1 7868
 S
 #7872
-The wood elf shamans room~
-This is the room of the royal healer to the Llanowar people. The room's
-occupants seem to be more than just elves though, as you notice that even
-woodland creatures come to the healer for assistance. Everyone seems to
-be treated equally, animal and elf-kin, in this small yet organized room.
+The Wood Elf Shamans Room~
+  This is the room of the royal healer to the Llanowar people.  The
+room's occupants seem to be more than just elves though, as you notice
+that even woodland creatures come to the healer for assistance.  Everyone
+seems to be treated equally, animal and elf-kin, in this small yet
+organized room.
 ~
 60 8 0
 D2
@@ -720,9 +721,9 @@ D2
 0 -1 7874
 S
 #7873
-The hallway before the throne room~
-You are at the top of a living staircase in a hallway lighted by small
-sprites carrying lanterns. The majesty of this tree-palace is not marred
+The Hallway Before the Throne Room~
+  You are at the top of a living staircase in a hallway lighted by small
+sprites carrying lanterns.  The majesty of this tree-palace is not marred
 by the presence of termites or other things normally inhabiting trees of
 this size and kind.
 ~
@@ -737,8 +738,8 @@ D5
 0 -1 7866
 S
 #7874
-A well lighted intersection~
-Small sprites float around the area, carrying refreshments and lighting
+A Well Lighted Intersection~
+  Small sprites float around the area, carrying refreshments and lighting
 to all who need it, and to the north, you notice a sign claiming that the
 healer lies that way.  To the south, you hear the chirping of birds and
 the soft hum that tells of the presence of a myriad of natures creatures.
@@ -762,11 +763,11 @@ D3
 0 -1 7873
 S
 #7875
-The chamber of the wood elf king~
-You arrive in the throne room of the king of all Llanowar forest. The
+The Chamber of the Wood Elf King~
+  You arrive in the throne room of the king of all Llanowar forest.  The
 large throne is made entirely of the Yavimayas own roots and branches,
-twisted and shaped into a magnifecent throne. The throne sits in the
-middle of the room. Anyone sitting upon the throne would be visible and
+twisted and shaped into a magnifecent throne.  The throne sits in the
+middle of the room.  Anyone sitting upon the throne would be visible and
 audible throughout the room.
 ~
 60 8 0
@@ -780,12 +781,12 @@ D1
 11 -1 7877
 S
 #7876
-The chambers of the High druid~
-The vast openness of this room overwhelms you as do the hundreds of
-animal noises coming from all around. A few owls hoot somewhere above,
-while wolves yelp playfully somewhere beyond your sight. This must be the
-high druid's room, where he goes for deep meditations and to preserve
-nature's wonder. All in this room act in perfect harmony.
+The Chambers of the High Druid~
+  The vast openness of this room overwhelms you as do the hundreds of
+animal noises coming from all around.  A few owls hoot somewhere above,
+while wolves yelp playfully somewhere beyond your sight.  This must be
+the high druid's room, where he goes for deep meditations and to preserve
+nature's wonder.  All in this room act in perfect harmony.
 ~
 60 8 3
 D0
@@ -794,9 +795,9 @@ D0
 0 -1 7874
 S
 #7877
-The secret staircase~
-This small room must be the king's quick escape to his room, or to the
-comforts of his queen's room. It was obviously designed to keep people
+The Secret Staircase~
+  This small room must be the king's quick escape to his room, or to the
+comforts of his queen's room.  It was obviously designed to keep people
 from noticing it from outside, yet still seems to fit in with the grand
 tree-palace as do the other rooms.
 ~
@@ -811,8 +812,8 @@ D3
 11 0 7875
 S
 #7878
-An elven tree house~
-The Llanowar carry few items in their small houses, save for the
+An Elven Tree House~
+  The Llanowar carry few items in their small houses, save for the
 necessary and that which they cannot provide for themselves from nature.
 This particular dwelling houses a small pile of clay pottery and some
 extra firewood, taken from the already dead trees that litter the forest
@@ -825,8 +826,8 @@ D2
 0 -1 7853
 S
 #7879
-An elven tree house~
-The Llanowar carry few items in their small houses, save for the
+An Elven Tree House~
+  The Llanowar carry few items in their small houses, save for the
 necessary and that which they cannot provide for themselves from nature.
 This particular dwelling houses a small pile of clay pottery and some
 extra firewood, taken from the already dead trees that litter the forest
@@ -839,10 +840,10 @@ D0
 0 -1 7853
 S
 #7880
-A plowed down field~
-Once the breeding grounds of the thalids, it has since been converted to
-the feeding and breeding grounds of the Aurochs, Llanowars source of meat
-and fur.  The ground is torn and and trampled by the aurochs mighty
+A Plowed Down Field~
+  Once the breeding grounds of the thalids, it has since been converted
+to the feeding and breeding grounds of the Aurochs, Llanowars source of
+meat and fur.  The ground is torn and and trampled by the aurochs mighty
 hooves, while a small stream is almost dried up from the beasts constant
 drinking.
 ~
@@ -912,9 +913,9 @@ M 0     7861     12     7868    load scryb sprites
 M 0     7861     12     7858    load scryb sprites
 M 0     7861     12     7860    load scryb sprites
 M 0     7860     1     7880    load elvish herder
-C 1     7856     3          load and charm aurochies
-C 2     7856     3          load and charm aurochies
-C 3     7856     3          load and charm aurochies
+C 1     7856     3     0    load and charm aurochies
+C 2     7856     3     0    load and charm aurochies
+C 3     7856     3     0    load and charm aurochies
 M 0     7855     1     7867    load the lyrist :P
 E 1     7851     10     16    wield the singy swordie!
 *                      sorry about all the wierd comments after, bored here :P

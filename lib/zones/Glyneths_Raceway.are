@@ -327,7 +327,7 @@ L
 #ROOMS
 #10050
 Off to the Races~
-    The path here appears to be a mosaic of rounded onyx stones, and each
+  The path here appears to be a mosaic of rounded onyx stones, and each
 side is marked by a large pewter figurine of a running panther.  To the
 north a large set of double doors grabs your attention.  One of the doors
 is decorated with a flawless polished sign of engraved silver.
@@ -347,11 +347,11 @@ May you be blessed with a bit of luck and a lovely time.~
 S
 #10051
 Main Lobby~
-    Here people of all races crowd about, whispering furtively to each
+  Here people of all races crowd about, whispering furtively to each
 other - possibly tips about the potential winner of the upcoming race? 
 The floor is of smooth black marble and glows with a soft sheen.  Plush
 velvet couches are gathered around elegant oaken tables throughout the
-lobby, providing a place for gamblers to discuss their racing strategies. 
+lobby, providing a place for gamblers to discuss their racing strategies.
 Pictures of past champions adorn the walls, encircled by wide frames
 plated in solid gold.  Large double doors dominate the southern wall.  To
 the west you see a long white counter attended by employees of the
@@ -380,7 +380,7 @@ plaque reads, 'Parthetariat'.~
 S
 #10052
 Glyneth's Lounge~
-    Lush carpet of dark green and velvet chairs of navy blue lend to the
+  Lush carpet of dark green and velvet chairs of navy blue lend to the
 warm though somewhat pompous atmosphere of this lounge.  Ladies in
 evening gowns flirt with men in finely tailored suits as they sip on mint
 juleps.  A massive window takes up the entire north wall, providing the
@@ -398,7 +398,7 @@ D3
 S
 #10053
 Betting Counter~
-    An immaculate counter of white spans the length of this room. 
+  An immaculate counter of white spans the length of this room. 
 Attendants are stationed at various points along the counter, recording
 bets of the customers who have been waiting patiently in line.  A crowd
 is gathered before a huge chart adorning the eastern wall.  Upon closer
@@ -420,8 +420,8 @@ D0
 S
 #10054
 The Grandstand~
-   A broad expanse of seating is becoming quickly filled by the crowd
-that filters in.  If you'd like a good seat, you'd better claim one soon! 
+  A broad expanse of seating is becoming quickly filled by the crowd that
+filters in.  If you'd like a good seat, you'd better claim one soon! 
 Just in front of the grandstand, benches line the siderail of the dirt
 raceway.  You notice a young boy and girl fighting over who gets the last
 open spot on these benches.  Just beyond the siderail, a massive black
@@ -444,12 +444,12 @@ D1
 S
 #10055
 The Grandstand~
-   A broad expanse of seating is becoming quickly filled by the crowd
-that filters in.  If you would like a good seat, you'd better claim one
-soon!  Just in front of the grandstand, benches line the siderail of the
-dirt raceway.  To your west, you see a small arena where jockeys mount
-their panthers and head out to the track for the next race. The arena is
-left open to the raceway on its northern end.
+  A broad expanse of seating is becoming quickly filled by the crowd that
+filters in.  If you would like a good seat, you'd better claim one soon! 
+Just in front of the grandstand, benches line the siderail of the dirt
+raceway.  To your west, you see a small arena where jockeys mount their
+panthers and head out to the track for the next race. The arena is left
+open to the raceway on its northern end.
 ~
 0 524288 1
 D1
@@ -463,13 +463,13 @@ D3
 S
 #10056
 The Grandstand~
-   A broad expanse of seating is becoming quickly filled by the crowd
-that filters in.  If you would like a good seat, you'd better claim one
-soon!  Just in front of the grandstand, benches line the siderail of the
-dirt raceway.  Small children crowd onto the benches, filling every last
-spot.  Just beyond the siderail, a fair skinned elven jockey leads his
-young, toned panther to the outer edge of the track.  Children stand on
-the benches, leaning over the siderail to talk to the jockey and pet his
+  A broad expanse of seating is becoming quickly filled by the crowd that
+filters in.  If you would like a good seat, you'd better claim one soon! 
+Just in front of the grandstand, benches line the siderail of the dirt
+raceway.  Small children crowd onto the benches, filling every last spot.
+Just beyond the siderail, a fair skinned elven jockey leads his young,
+toned panther to the outer edge of the track.  Children stand on the
+benches, leaning over the siderail to talk to the jockey and pet his
 sleek grey steed.
 ~
 0 524288 1
@@ -480,7 +480,7 @@ D3
 S
 #10057
 A Small Arena~
-    A few anxious jockeys rush to hop onto their panthers as the call to
+  A few anxious jockeys rush to hop onto their panthers as the call to
 post is made.  Trainers yell out their last reminders from the meeting
 area to the south.  Jockey silks and panther hides combine to form a
 rainbow of colors, adding to the charged atmosphere of the area.  One
@@ -503,13 +503,13 @@ D2
 S
 #10058
 Bend in the Racetrack~
-    This track is huge!  It sure is a good thing the panthers have to
-race on it and not you.  A quick scan down the length of the track
-reveals quite a bit of activity - some jockeys show their steeds to the
-crowd, and some get tossed from their errant panthers in a hopeless
-attempt to warm up for the race.  Wait a minute, is that a house you see
-alongside the track to the east?  Just past the curious building, a tall
-red post marks the location of the finish line.
+  This track is huge!  It sure is a good thing the panthers have to race
+on it and not you.  A quick scan down the length of the track reveals
+quite a bit of activity - some jockeys show their steeds to the crowd,
+and some get tossed from their errant panthers in a hopeless attempt to
+warm up for the race.  Wait a minute, is that a house you see alongside
+the track to the east?  Just past the curious building, a tall red post
+marks the location of the finish line.
 ~
 0 0 2
 D2
@@ -527,7 +527,7 @@ D1
 S
 #10059
 The Racetrack~
-    The ground here is extremely soft.  It's no surprise to you really,
+  The ground here is extremely soft.  It's no surprise to you really,
 once you consider how many massive panther paws have stirred it up time
 and time again.  The inner side of the rail is decorated by splashes of
 displaced dirt, and the length of the track is accentuated by the
@@ -545,12 +545,12 @@ D0
 S
 #10060
 Bend in the Racetrack~
-   Thankfully, the constant chatter seems to fade as you put some
-distance between yourself and the grandstands.  However, things are far
-from peaceful here.  A quick scan along the length of the track reveals
-quite a bit of activity - some jockeys fire their panthers up by urging
-them to full speed, and some get tossed from the more delinquent panthers
-in a hopeless attempt to warm up for the race.  
+  Thankfully, the constant chatter seems to fade as you put some distance
+between yourself and the grandstands.  However, things are far from
+peaceful here.  A quick scan along the length of the track reveals quite
+a bit of activity - some jockeys fire their panthers up by urging them to
+full speed, and some get tossed from the more delinquent panthers in a
+hopeless attempt to warm up for the race.  
 ~
 0 0 2
 D2
@@ -564,7 +564,7 @@ D1
 S
 #10061
 The Racetrack~
-    The ground here is extremely soft.  It's no surprise to you really,
+  The ground here is extremely soft.  It's no surprise to you really,
 once you consider how many massive panther paws have stirred it up time
 and time again.  The inner side of the rail is decorated by splashes of
 displaced dirt, and the length of the track is accentuated by the
@@ -582,7 +582,7 @@ D3
 S
 #10062
 The Racetrack~
-    The ground here is extremely soft.  It's no surprise to you really,
+  The ground here is extremely soft.  It's no surprise to you really,
 once you consider how many massive panther paws have stirred it up time
 and time again.  The inner side of the rail is decorated by splashes of
 displaced dirt, and the length of the track is accentuated by the
@@ -600,7 +600,7 @@ D1
 S
 #10063
 The Racetrack~
-    The ground here is extremely soft.  It's no surprise to you really,
+  The ground here is extremely soft.  It's no surprise to you really,
 once you consider how many massive panther paws have stirred it up time
 and time again.  The inner side of the rail is decorated by splashes of
 displaced dirt, and the length of the track is accentuated by the
@@ -618,8 +618,8 @@ D1
 S
 #10064
 Bend in the Racetrack~
-    You try to convince yourself that you're supposed to be on this
-track, as no exits are within the reaches of your gaze.  It's a rather
+  You try to convince yourself that you're supposed to be on this track,
+as no exits are within the reaches of your gaze.  It's a rather
 impossible task to achieve, however, as all other people within the metal
 side rails wear brightly colored silks.  Perhaps you should find a
 similar outfit so you fit in, or maybe you should just find a way back to
@@ -637,7 +637,7 @@ D2
 S
 #10065
 The Racetrack~
-    The ground here is extremely soft.  It's no surprise to you really,
+  The ground here is extremely soft.  It's no surprise to you really,
 once you consider how many massive panther paws have stirred it up time
 and time again.  The inner side of the rail is decorated by splashes of
 displaced dirt, and the length of the track is accentuated by the
@@ -655,7 +655,7 @@ D2
 S
 #10066
 Bend in the Racetrack~
-   You look to the south and see the large window of Glyneth's lounge. 
+  You look to the south and see the large window of Glyneth's lounge. 
 You see some people crowded at the window and wave happily in their
 direction.  You squint your eyes, as you try to look closer.  Well, they
 sure have some nerve!  Why are they laughing at you??
@@ -672,7 +672,7 @@ D3
 S
 #10067
 The Gates~
-    This appears to be where the next race will begin.  Scrolls of paper
+  This appears to be where the next race will begin.  Scrolls of paper
 rest on the ground just outside the rail, and you figure they are
 probably the notes of judges who try to assure that the races are fair. 
 With the way they're left abandoned, though, you can't help but wonder
@@ -692,7 +692,7 @@ D3
 S
 #10068
 The Finish Line~
-    The crowd behind the rail seems thickest at this point.  A large red
+  The crowd behind the rail seems thickest at this point.  A large red
 post marks this as the finishing point of all panther races.  To the
 northeast a solitary building seems to stand watch over the entire dirt
 track, and to the north a veritable fountain of beautiful yellow roses
@@ -714,7 +714,7 @@ D0
 S
 #10069
 The Racetrack~
-    The ground here is extremely soft.  It's no surprise to you really,
+  The ground here is extremely soft.  It's no surprise to you really,
 once you consider how many massive panther paws have stirred it up time
 and time again.  A house borders the northern rail of the track.  That
 seems rather odd, what would a house be doing out here?
@@ -735,7 +735,7 @@ red door~
 S
 #10070
 The Winner's Circle~
-    Cascades of yellow roses adorn every portion of the rail encircling
+  Cascades of yellow roses adorn every portion of the rail encircling
 this area.  Unlike the dirt that makes up the rest of the track, this
 circle is carpeted by lush green grass.  Everything about this area seems
 to be meticulously well kept, right down to the ground beneath your feet.
@@ -748,7 +748,7 @@ D2
 S
 #10071
 Meeting Area~
-   This area is devoted to providing trainers and jockeys with a last
+  This area is devoted to providing trainers and jockeys with a last
 place to exchange tips and tactics before the race.   A small building
 marks the eastern edge of the area, and you see a large stable to the
 south.
@@ -769,7 +769,7 @@ D2
 S
 #10072
 Dressing Room~
-   This room is abandoned, as all of the jockeys are heading out onto the
+  This room is abandoned, as all of the jockeys are heading out onto the
 track for the upcoming race.  Lockers line each of the four walls,
 containing a dizzying array of jockey silks.  Each pattern of silks
 represents a different stable.  Many of these stables bring their
@@ -784,7 +784,7 @@ D3
 S
 #10073
 Glyneth's Stable~
-    Here is where the trainers keep their panthers when they are not
+  Here is where the trainers keep their panthers when they are not
 racing.  A long aisleway is lined on both sides with numerous stalls,
 many of them occupied by panthers who are resting up for their next
 chance to prove their worth.  The floor consists of soft dirt, and the
@@ -811,7 +811,7 @@ D2
 S
 #10074
 A Panther Stall~
-    Although this stall is unoccupied, it looks as though it hasn't been
+  Although this stall is unoccupied, it looks as though it hasn't been
 that way for long.  An unfinished piece of meat is heaped into the back
 corner, next to a metal trough of water.  This panther must be one of
 higher stature, as its trainer has provided it with a plush floor mat to
@@ -825,10 +825,10 @@ D3
 S
 #10075
 A Panther Stall~
-    You take a couple steps and trip over an oversized cat toy.  As you
+  You take a couple steps and trip over an oversized cat toy.  As you
 regain your balance, you look about to see the scattered remnants of a
 cut of meat and an empty water trough.  The walls are spotless, save an
-occasional claw mark here or there.  The damage makes you wonder...  who
+occasional claw mark here or there.  The damage makes you wonder... who
 would want to ride a creature with such capabilities for destruction?
 ~
 0 8 0
@@ -839,7 +839,7 @@ D1
 S
 #10076
 Glyneth's Stable~
-    Here is where the trainers keep their panthers when they are not
+  Here is where the trainers keep their panthers when they are not
 racing.  A long aisleway is lined on both sides with numerous stalls,
 many of them occupied by panthers who are resting up for their next
 chance to prove their worth.  The floor consists of soft dirt, and the
@@ -866,7 +866,7 @@ D2
 S
 #10077
 A Panther Stall~
-    Although this stall is unoccupied, it looks as though it hasn't been
+  Although this stall is unoccupied, it looks as though it hasn't been
 that way for long.  An unfinished piece of meat is heaped into the back
 corner, next to a metal trough of water.  A large red ribbon adorns the
 door, suggesting that this panther gets some extra special care.
@@ -879,7 +879,7 @@ D3
 S
 #10078
 A Panther Stall~
-    Although this stall is unoccupied, it looks as though it hasn't been
+  Although this stall is unoccupied, it looks as though it hasn't been
 that way for long.  An unfinished piece of meat is heaped into the back
 corner, next to a metal trough of water.  Other than the provided
 necessities, this stall looks unusually bare.
@@ -892,7 +892,7 @@ D1
 S
 #10079
 Glyneth's Stable~
-    Here is where the trainers keep their panthers when they are not
+  Here is where the trainers keep their panthers when they are not
 racing.  A long aisleway is lined on both sides with numerous stalls,
 some of them occupied by panthers who are resting up for their next
 chance to prove their worth.  The floor consists of soft dirt, and the
@@ -915,7 +915,7 @@ D3
 S
 #10080
 Parthetariat's Stall~
-    Unlike the soft dirt that lines the floor of the other stalls, this
+  Unlike the soft dirt that lines the floor of the other stalls, this
 stall is lined with plush black carpet.  In one corner, the carpet looks
 to be torn by razor sharp claws.  In the other corner, a prime cut of
 meat adorns a silver platter.  Next to the platter is an incredibly large
@@ -929,7 +929,7 @@ D3
 S
 #10081
 A Panther Stall~
-    Although this stall is unoccupied, it looks as though it hasn't been
+  Although this stall is unoccupied, it looks as though it hasn't been
 that way for long.  An unfinished piece of meat is heaped into the back
 corner, next to a metal trough of water.  The dirt floor looks incredibly
 agitated, perhaps this is home to one of the more high strung panthers?
@@ -942,12 +942,12 @@ D1
 S
 #10082
 Glyneth's House~
-    What an unusual location for a house!  You pause in disbelief, but
-your eyes soon affirm for you what your mind could not.  Hardwood floors
-frame the delightful rug beneath your feet.  Oversized plush chairs are
-in each corner of this main room, and a table at the room's center is
-covered with edible delights.  Just beyond the table, a spiral staircase
-leads upwards.
+  What an unusual location for a house!  You pause in disbelief, but your
+eyes soon affirm for you what your mind could not.  Hardwood floors frame
+the delightful rug beneath your feet.  Oversized plush chairs are in each
+corner of this main room, and a table at the room's center is covered
+with edible delights.  Just beyond the table, a spiral staircase leads
+upwards.
 ~
 0 8 0
 D2
@@ -961,7 +961,7 @@ D4
 S
 #10083
 Glyneth's Loft~
-    As you climb up into the simple though elegantly furnished loft, the
+  As you climb up into the simple though elegantly furnished loft, the
 resoning behind Glyneth's choice of location becomes clear to you. 
 Windows line all of the walls, providing an uninhibited view of the
 entire track.  You're certain you've just found the best seats around,
