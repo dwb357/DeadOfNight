@@ -2803,8 +2803,8 @@ map~
 Stores          Guilds
 S1--Potions     G1--Mage                        C Castle
 S2--Scrolls     G2--Psionist                    T Temple
-S3--Weapons     G3--Druid                       N Inn
-S4--Armor       G4--Ranger                      I Ivory Tower
+S3--Weapons     G3--Ranger                      N Inn
+S4--Armor       G4--Druid                       I Ivory Tower
 S5--Leather     G5--Warrior                     W Warehouse
 S6--Grocer      G6--Thief                       D Dock
 S7--Store       G7--Paladin (in temple)         P Park
