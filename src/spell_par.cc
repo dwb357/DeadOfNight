@@ -3,9 +3,9 @@
  *  Usage : Interpreter of spells                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwbx $
-*  $Date: 1998/06/23 03:03:17 $
-*  $Revision: 1.40 $
+*  $Author: dwb $
+*  $Date: 1998/08/02 21:12:40 $
+*  $Revision: 1.41 $
  ************************************************************************* */
 
 #include "config.h"
@@ -557,8 +557,10 @@ void do_myspells(struct char_data *ch, char *argument, int cmd)
     {
 	spell_info* spell = (*i).second;
 
-	if (CanLearn(ch, spell) && (ch->skills[spell->skill].learned > 0))
-	    sb.printf("%-20s  Mana: %3d,%s\n\r",
+	if (CanLearn(ch, spell) &&
+	    (ch->skills[spell->skill].learned > 0) &&
+	    spell->type() == SPELL_TYPE_SPELL)
+	    sb.printf("%-20s  Mana: %3d, %s\n\r",
 		      spell->name, USE_MANA(ch, spell), 
 		      how_good(ch->skills[spell->skill].learned));
     }
