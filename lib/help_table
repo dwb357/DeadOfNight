@@ -5004,7 +5004,7 @@ Class:  cleric
 
   It's a well-known and under-utilized fact, that undead cannot
 countenance the presence of sacred soil.  With this skill a cleric can
-either bless the current room or remove it's blessing.
+either bless the current room or remove its blessing.
 
 See also: LASTRITE
 #
@@ -5012,7 +5012,7 @@ See also: LASTRITE
 Syntax: lastrite <corpse>
 Class:  cleric
 
-  This skill can be used to lay a soul to rest, thus insuring it's
+  This skill can be used to lay a soul to rest, thus insuring its
 long and peaceful slumber.
 
 See also:  CONSECRATE, DESECRATE
@@ -5089,7 +5089,7 @@ Syntax: class <chosen class>
 you must select a class.  Your class is chosen from:
         warrior, paladin, ranger, mage, druid, cleric, thief,
         shapeshifter (shifter) or psionist (psi)
-Each class has it's special abilities, which define what you will become.
+Each class has its special abilities, which define what you will become.
 
 See also: WARRIOR, PALADIN, RANGER, MAGE, DRUID, CLERIC, THIEF
             SHIFTER, PSI, RACE, RACES, SEX, CREATION
