@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1997/09/18 18:00:50 $
-*  $Revision: 1.33 $
+*  $Author: egreen $
+*  $Date: 1997/11/25 08:34:07 $
+*  $Revision: 1.34 $
 */
 
 #include "config.h"
@@ -47,26 +47,17 @@ extern "C"
 }
 #endif
 
+/*
+ * auto and default rent rates
+ */
+rent_info_t auto_rent_info =  {	0, 50 };
+rent_info_t default_rent_info = { 0, 35 };
+
 int House(struct room_data* rp, struct char_data *ch,
 	  OccurType type, int cmd, void *arg, SpecialProc *sp);
 int receptionist(struct char_data* targ, struct char_data *ch,
 		 OccurType type, int cmd, const void *arg, SpecialProc *sp);
 static void drop_unrented_obj(struct char_data* ch, struct obj_data* obj);
-
-rent_info_t rent_info[] = 
-{
-  {	 3224,	 	 0,	28	}, // gypsy
-  {	 3675,	 	 0,	29	}, // python
-  {	 1211,	 	 0,	30	}, // midgaard
-  {	 1476,	 	 0,     29	}, // mordilnia
-  {	 1601,	 	 0,     27	}, // new thalos
-  {	 3156,	 	 0,     26	}, // paladins
-  {	 3815,	 	 0,     31	}, // pangaea
-  {	 7157,		 0,	28	}, // fort kalos
-  {	 7639,		 0,	25	}, // solarian guild
-  { AUTO_RENT,		 0,	50	}, // auto-rent
-  {	    0,		 0,	35 	}  // default
-};
 
 int SaveChar(struct char_data* recep, struct char_data* ch,
 	     int in_room, int get_offer)
@@ -273,16 +264,20 @@ int OfferChar(struct char_data* recep, struct char_data* ch,
 	      rent_info_t* ri)
 {
     char buf[256];
-    int i, everything;
+    int i;
   
     cost->total_cost = 0;
     cost->no_carried = 0;
     cost->lims = 0;
 
     if(!ri)
-	for(ri = rent_info ; ri->in_room && (ri->in_room != room) ; ri++)
-	    ;
-  
+    {
+	if(room == AUTO_RENT)
+	    ri = &auto_rent_info;
+	else
+	    ri = &default_rent_info;
+    }
+
     for(i = 0 ; i < MAX_WEAR ; ++i)
     {
 	if(ch->equipment[i])
@@ -309,36 +304,6 @@ int OfferChar(struct char_data* recep, struct char_data* ch,
     
     ch->rent_cost = cost->total_cost;
     
-    everything = GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0);
-    if (cost->total_cost > everything)
-    {
-	if (!IS_GOD(ch))
-	{
-	    if(recep)
-		act("$n tells you 'Which I can see you can't afford'",
-		    FALSE,recep,0,ch,TO_VICT);
-	    return 1;
-	}
-	else
-	{
-	    if(recep)
-		act("$n tells you 'Well, since you're a God, I guess it's okay'",
-		    FALSE,recep,0,ch,TO_VICT);
-	    cost->total_cost = 0;
-	}
-    }
-    
-    if (cost->no_carried > MAX_OBJ_SAVE)
-    {
-	if (recep) {
-	    sprintf(buf,
-		    "$n tells you 'Sorry, but I can't store more than %d items.  You have %d items.",
-		    MAX_OBJ_SAVE, cost->no_carried);
-	    act(buf,FALSE,recep,0,ch,TO_VICT);
-	}
-	return 2;
-    }
-    
     return 0;
 }
 
@@ -356,6 +321,7 @@ protected:
     rent_info_t	mRate;
     long	mRentLimit;
     int		mLimitedLimit;
+    int		mLimit;
 
 public:
     player_house(room_data* rp, char*& options = "")
@@ -365,10 +331,10 @@ public:
 	one_argument(rp->name, arg);
 	mOwner = ss_make(arg);
 	mFlags = 0;
-	mRate.normal = 0;
-	mRate.limited = 30;
+	mRate = default_rent_info;
 	mRentLimit = 1000000;
 	mLimitedLimit = 22;
+	mLimit = MAX_OBJ_SAVE;
 
 	while(*options)
 	{
@@ -386,6 +352,8 @@ public:
 		    mRentLimit = strtol(options, &options, 10);
 		else if(!strcmp(arg, "-limitcap"))
 		    mLimitedLimit = strtol(options, &options, 10);
+		else if(!strcmp(arg, "-limit"))
+		    mLimit = strtol(options, &options, 10);
 		else
 		{
 		    print_log("Unknown player_house arg: %s", arg);
@@ -515,17 +483,68 @@ int House(struct room_data *targ, struct char_data *ch,
     return false;
 }
 
-int receptionist(struct char_data *targ, struct char_data *ch,
-		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
+/*
+  receptionist object
+  */
+class receptionist_object
 {
-    struct obj_cost cost;
-  
-    switch(type)
+protected:
+    rent_info_t	mRate;
+    int		mLimit;
+
+public:
+    receptionist_object(char_data* rp, char*& options = "")
     {
-    case occurCommand:
-	if(!IS_PC(ch))
-	    return FALSE;
-  
+	char arg[MAX_INPUT_LENGTH];
+
+	mRate = default_rent_info;
+	mLimit = MAX_OBJ_SAVE;
+
+	while(*options)
+	{
+	    options = one_argument(options, arg);
+	    if(*arg == '-')
+	    {
+		if(!strcmp(arg, "-normal"))
+		    mRate.normal = strtol(options, &options, 10);
+		else if(!strcmp(arg, "-limited"))
+		    mRate.limited = strtol(options, &options, 10);
+		else if(!strcmp(arg, "-limit"))
+		    mLimit = strtol(options, &options, 10);
+		else
+		{
+		    print_log("Unknown receptionist arg: %s", arg);
+		    break;
+		}
+	    }
+	}
+    }
+
+    virtual ~receptionist_object(void)
+    {
+    }
+
+    virtual bool handle_occur(struct char_data *targ, struct char_data* ch,
+			      OccurType type, int cmd, const void *arg,
+			      SpecialProc *sp)
+    {
+	if(type == occurCommand)
+	    return do_command(targ, ch, type, cmd, arg, sp);
+	    
+	return false;
+    }
+
+    virtual bool do_command(struct char_data *targ, 
+			    struct char_data *ch,
+			    OccurType type,
+			    int cmd,
+			    void const *arg,
+			    SpecialProc *sp)
+    {
+	struct obj_cost cost;
+	int everything;
+
+	// if (cmd != rent) ignore
 	if(cmd != 92 && cmd != 177 && cmd != 93)
 	    return FALSE;
     
@@ -552,32 +571,63 @@ int receptionist(struct char_data *targ, struct char_data *ch,
     
 	switch(cmd)
 	{
-	case 92:		/* rent */
+	case 92:
+	    // can't rent while you're tagged
 	    if(IS_SET(ch->mob_act, ACT_IT))
 	    {
-		send_to_char("You can not rent now!  Tag someone first!\n\r", ch);
+		send_to_char("You can not rent now!  Tag someone first!!\n\r",
+			     ch);
 		return TRUE;
 	    }
-	    if(!OfferChar(targ, ch, &cost, ch->in_room, TRUE))
-	    {
-		act("$n stores your stuff in the safe, and helps you into your chamber.",
-		    FALSE, targ, 0, ch, TO_VICT);
-		act("$n helps $N into $S private chamber.",FALSE, targ,0,ch,TO_NOTVICT);
-      
-		ch->hometown = ch->in_room;
-		
-		if(SaveChar(targ, ch, ch->in_room, FALSE))
-		    return TRUE;
 
-		connected--;
+	    // figure out how much it'll be
+	    if(OfferChar(targ, ch, &cost, ch->in_room, TRUE, &mRate))
+		return TRUE;
 	    
-		drop_unrented(ch);
-    
-		print_log("%s renting out", GET_NAME(ch));
-    
-		extract_char(ch);
+	    everything = GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0);
+
+	    if (cost.total_cost > everything)
+	    {
+		if (!IS_GOD(ch))
+		{
+		    act("$n tells you 'Which I can see you can't afford'",
+			FALSE,targ,0,ch,TO_VICT);
+		    return 1;
+		}
+		else
+		{
+		    act("$n tells you 'Well, since you're a God, I guess it's okay'",
+			FALSE,targ,0,ch,TO_VICT);
+		    cost.total_cost = 0;
+		}
 	    }
-	    return TRUE;
+    
+	    if (cost.no_carried > mLimit)
+	    {
+		char buf[256];
+		sprintf(buf,
+			"$n tells you 'Sorry, but I can't store more than %d items.  You have %d items.",
+			MAX_OBJ_SAVE, cost.no_carried);
+		act(buf,FALSE,targ,0,ch,TO_VICT);
+		return TRUE;
+	    }
+    
+	    act("$n stores your stuff in the safe, and helps you into your chamber.",
+		FALSE, targ, 0, ch, TO_VICT);
+	    act("$n helps $N into $S private chamber.",FALSE, targ,0,ch,TO_NOTVICT);
+      
+	    ch->hometown = ch->in_room;
+		
+	    if(SaveChar(targ, ch, ch->in_room, FALSE))
+		return TRUE;
+
+	    connected--;
+	    
+	    drop_unrented(ch);
+    
+	    print_log("%s renting out", GET_NAME(ch));
+    
+	    extract_char(ch);
 	    break;
 
 	case 177:
@@ -587,89 +637,104 @@ int receptionist(struct char_data *targ, struct char_data *ch,
 			     ch);
 		return TRUE;
 	    }
-	    if(!OfferChar(targ, ch, &cost, ch->in_room, TRUE))
+
+	    if(OfferChar(targ, ch, &cost, ch->in_room, TRUE, &mRate))
+		return TRUE;
+
+	    if(GET_GOLD(ch) < cost.total_cost)
 	    {
-		if(GET_GOLD(ch) < cost.total_cost)
-		{
-		    act("$n tells you 'You can't afford long-term rent now.'",
-			FALSE, targ, 0, ch, TO_VICT);
-		    return TRUE;
-		}
-		GET_GOLD(ch) -= cost.total_cost;
-
-		ch->rent_cost = 0;
-      
-		act("$n tells you 'You will be put into long-term rent now.'",
+		act("$n tells you 'You can't afford long-term rent now.'",
 		    FALSE, targ, 0, ch, TO_VICT);
-		act("$n stores your stuff in the safe, and helps you into your chamber.",
-		    FALSE, targ, 0, ch, TO_VICT);
-		act("$n helps $N into $S private chamber.",
-		    FALSE, targ,0,ch,TO_NOTVICT);
-      
-		if(!IS_SET(ch->delete_flag, HOUSED))
-		    SET_BIT(ch->delete_flag, HOUSED);
-
-		ch->hometown = ch->in_room;
-		
-		if(SaveChar(targ, ch, ch->in_room, FALSE))
-		    return TRUE;
-
-		connected--;
-
-		drop_unrented(ch);
-    
-		print_log("%s checking out", GET_NAME(ch));
-    
-		extract_char(ch);
+		return TRUE;
 	    }
-	    return TRUE;
+	    GET_GOLD(ch) -= cost.total_cost;
+
+	    ch->rent_cost = 0;
+      
+	    act("$n tells you 'You will be put into long-term rent now.'",
+		FALSE, targ, 0, ch, TO_VICT);
+	    act("$n stores your stuff in the safe, and helps you into your chamber.",
+		FALSE, targ, 0, ch, TO_VICT);
+	    act("$n helps $N into $S private chamber.",
+		FALSE, targ,0,ch,TO_NOTVICT);
+      
+	    if(!IS_SET(ch->delete_flag, HOUSED))
+		SET_BIT(ch->delete_flag, HOUSED);
+
+	    ch->hometown = ch->in_room;
+		
+	    if(SaveChar(targ, ch, ch->in_room, FALSE))
+		return TRUE;
+
+	    connected--;
+
+	    drop_unrented(ch);
+    
+	    print_log("%s checking out", GET_NAME(ch));
+    
+	    extract_char(ch);
 	    break;
-	
+
 	case 93:
-	    OfferChar(targ, ch, &cost, ch->in_room, TRUE);
+	    OfferChar(targ, ch, &cost, ch->in_room, TRUE, &mRate);
 	    act("$N gives $n an offer.", FALSE, ch, 0, targ, TO_ROOM);
-	    return TRUE;
 	    break;
 	}
-    }  
 
-    return FALSE;
+	return TRUE;
+    }
+};
+
+int receptionist(struct char_data *targ, struct char_data *ch,
+		 OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    receptionist_object* house = (receptionist_object*) sp->extra;
+
+    if(house)
+	return house->handle_occur(targ, ch, type, cmd, arg, sp);
+    else if(type == occurInit)
+    {
+	char* args = (char*) arg;
+	sp->extra = (dword) new receptionist_object(targ, args);
+    }
+
+    return false;
 }
 
 void drop_unrented(struct char_data* ch)
 {
-  int i;
+    int i;
   
-  drop_unrented_obj(ch, ch->carrying);
+    drop_unrented_obj(ch, ch->carrying);
 
-  for(i = 0 ; i < MAX_WEAR ; ++i)
-  {
-    if(ch->equipment[i])
-      drop_unrented_obj(ch, ch->equipment[i]);
-  }
+    for(i = 0 ; i < MAX_WEAR ; ++i)
+    {
+	if(ch->equipment[i])
+	    drop_unrented_obj(ch, ch->equipment[i]);
+    }
 }
 
 static void drop_unrented_obj(struct char_data* ch, struct obj_data* obj)
 {
-  struct obj_data* no;
+    struct obj_data* no;
 
-  while(obj)
-  {
-    no = obj->next_content;
-    if(obj->cost_per_day < 0)
+    while(obj)
     {
-      if(obj->in_obj)
-	obj_from_obj(obj);
-      else if(obj->carried_by)
-	obj_from_char(obj);
-      else if(obj->equipped_by)
-	unequip_char(obj->equipped_by, obj->eq_pos);
-      obj_to_room(obj, ch->in_room);
+	no = obj->next_content;
+	if(obj->cost_per_day < 0)
+	{
+	    if(obj->in_obj)
+		obj_from_obj(obj);
+	    else if(obj->carried_by)
+		obj_from_char(obj);
+	    else if(obj->equipped_by)
+		unequip_char(obj->equipped_by, obj->eq_pos);
+	    obj_to_room(obj, ch->in_room);
+	}
+	else
+	    drop_unrented_obj(ch, obj->contains);
+	obj = no;
     }
-    else
-      drop_unrented_obj(ch, obj->contains);
-    obj = no;
-  }
 }    
 
 int ChargeRent(struct char_data* ch)

@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/29 16:22:55 $
-*  $Revision: 1.3.8.1 $
+*  $Date: 1997/09/30 01:34:03 $
+*  $Revision: 1.5 $
 */
 
 #ifndef DB_H
@@ -13,7 +13,6 @@
 
 typedef struct 
 {
-  int	in_room;
   int	normal;
   int	limited;
 } rent_info_t;

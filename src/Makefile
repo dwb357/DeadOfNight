@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1997/10/03 03:40:08 $
-#  $Revision: 1.49 $
+#  $Date: 1997/12/08 02:48:32 $
+#  $Revision: 1.50 $
 #
 
 C = cc
@@ -279,8 +279,6 @@ $(LIB_DBMS) : $(DB_O)
 	rm -f $(LIB_DBMS)
 	ar cq $(LIB_DBMS) $(DB_O)
 	$(RANLIB) $(LIB_DBMS)
-
-$(DMS_O) :: system.h
 
 tar:
 	tar cf - $(ALL_FILES) | gzip > $(TAR_FILE)

@@ -2,13 +2,14 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/06/24 01:29:48 $
-*  $Revision: 1.23 $
+*  $Date: 1997/09/30 01:33:48 $
+*  $Revision: 1.25 $
  */
 
 #include "system.h"
 #include "structs.h"
 #include "config.h"
+#include "recept.h"
 
 /*
  *  Default port to use
