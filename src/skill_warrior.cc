@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/23 08:36:25 $
-*  $Revision: 1.31 $
+*  $Date: 1998/11/05 01:33:41 $
+*  $Revision: 1.32 $
 */
 #include "config.h"
 
@@ -981,19 +981,17 @@ void christen_weapon(struct char_data *ch, char* args)
     }
 
     char message[MAX_STRING_LENGTH];
-    sprintf(message, "$n christens %s '$p'.", 
-	    ss_data(weapon->short_description));
+    snprintf(message, MAX_STRING_LENGTH - 1,
+	     "$n christens %s '$p'.", 
+	     ss_data(weapon->short_description));
 
     // set it's short name
     ss_free(weapon->short_description);
     weapon->short_description = ss_make(buf);
 
-    // set it's keywords, append new name to old keywords
-    sprintf(buf, "%s %s", 
-	    ss_data(weapon->short_description),
-	    ss_data(weapon->name));
+    // set it's keywords
     ss_free(weapon->name);
-    weapon->name = ss_make(buf);
+    weapon->name = ss_share(weapon->short_description);
 
     act(message, TRUE, ch, weapon, NULL, TO_ROOM);
     act("You christen it '$p'.", TRUE, ch, weapon, NULL, TO_CHAR);
