@@ -664,13 +664,23 @@ pangaean stadium sign~
 the sign~
 A large sign proclaiming ALL COMBATANTS MUST READ THIS! is here.
 ~
+NOTICE: All battles waged in this arena shall be kept in this arena.
+Once a combatant has fled the arena you shall NOT pursue into the
+streets.  Failure to abide by this rule shall result in notification
+of the bounty hunters as to your identity.
+
+NOTICE: All battles waged in this arena are done so ONLY with
+agreement of both parties.  The combatants assume all risks and
+responsibilities and will NOT be reimbursed for any damages incurred
+during battle.
+  
 ~
 16 0 0 0
 0 0 0 0
 1000 0 0
 E
 sign~
-NOTICE:  Due to abuse, the arena has been closed until further notice.
+
 ~
 #ZONE
 #370
