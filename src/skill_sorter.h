@@ -50,13 +50,14 @@ public:
 
 	for(it = spell_info::begin() ; it != spell_info::end() ; ++it)
 	{
-	    spell = *it;
-	
-	    if(!spell->min_level[clss])
-		continue;
+	    if((spell = *it) != NULL)
+	    {
+		if(!spell->min_level[clss])
+		    continue;
 
-	    if(max == -1 || spell->min_level[clss] <= max)
-		push(spell);
+		if(max == -1 || spell->min_level[clss] <= max)
+		    push(spell);
+	    }
 	}
     }
 };
