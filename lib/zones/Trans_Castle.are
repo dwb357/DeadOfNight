@@ -1293,14 +1293,20 @@ M 0     11694     8     11723    load vampire guard
 M 0     11694     8     11716    load vampire guard
 M 0     11709     1     11723    load vampire captain
 E 1     11705     5     11    load stripes
-D 0     11693     0     2    close and lock entrance (outside)
-D 0	11694	  2	2    close and lock entrance (inside)
-D 0     11708     5     1    close door down
-D 0	11713	  4	1    close door up
-D 0     11708     3     1    close door west
-D 0	11712	  1	1    close door east
+D 0     11694     0     2    close and lock entrance (outside gate)
+D 0	11696	  2	2    close and lock entrance (inside gate)
+D 0	11696	  3	1    close door west (outside closet)
+D 0	11702	  1	1    close door east (inside closet)
+D 0	11696	  1	1    close door east (outside dark hallway)
+D 0	11697	  3	1    close door west (inside dark hallway)
+D 0	11697	  0	1    close door north (outside maids room)
+D 0	11701	  2	1    close door south (inside maids room)
 D 0     11702     0     1    close door north (outside secret passage)
-D 0	11703	  2	1    close door south (inside secret passage)
+D 0     11703     2     1    close door south (inside secret passage)
+D 0     11708     5     1    close door down (to pit)
+D 0	11713	  4	1    close door up (from pit)
+D 0     11708     3     1    close door west (to patio)
+D 0	11712	  1	1    close door east (from patio)
 D 0     11705     0     1    close door north (outside temple of moon)
 D 0	11706	  2	1    close door south (inside temple of moon)
 M 0     11710     2     11716    load wolf
