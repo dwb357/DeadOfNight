@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2001/05/01 02:25:54 $
-*  $Revision: 1.148 $
+*  $Date: 2001/05/26 03:01:30 $
+*  $Revision: 1.149 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3638,7 +3638,7 @@ void spell_dispel_magic(byte level, char_data *ch, int type,
 
     agg = FALSE;
 
-    if(IS_PC(victim) &&
+    if(!IS_PC(victim) &&
        check_peaceful(ch, "Impolite magic is banned here.\n\r"))
 	return;
     
