@@ -15,6 +15,10 @@
 	helpdesc+,
 	seealso*
 )>
+<!ATTLIST	helpentry
+	godcmd		CDATA	"0"
+        mintrust	CDATA	"0"
+>
 
 <!ELEMENT	helpdesc	(#PCDATA)>
 <!ATTLIST	helpdesc

@@ -64,6 +64,11 @@ public:
     void setDuration( const sstring_t& );
     void addRace(const sstring_t& );
 
+    void setGcmd( int );
+    uqword getGcmd();
+
+    void setMinTrust( int );
+
     int descCount(void) const;
     const trustDesc& getTrustDesc(int) const;
 
@@ -104,6 +109,7 @@ private:
     sstring_t duration;
     sstring_t damage;
     int entryMinTrust;
+    int gcmd;
 };
 
 class helpMatch {
@@ -239,10 +245,18 @@ inline const sstring_t& help_data::getDamage(void) const
     return damage;
 }
 
+inline uqword help_data::getGcmd(void)
+{
+    return gcmd;
+}
+
 inline int help_data::minTrust(void) const
 {
   int _syntax = -1;
   int _desc = -1;
+
+  if( entryMinTrust )
+    return entryMinTrust;
 
   for( int _minTrustSyntax = 0 ;
        _minTrustSyntax < syntaxCount() ;

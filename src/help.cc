@@ -99,6 +99,16 @@ void help_data::setType(const sstring_t& typ)
     type = typ;
 }
 
+void help_data::setGcmd( int i )
+{
+    gcmd = i;
+}
+
+void help_data::setMinTrust( int i )
+{
+    entryMinTrust = i;
+}
+
 int help_hash(char data)
 {
     if (data == 0)
@@ -172,6 +182,8 @@ void do_helptopics(COMMAND_ARGS) {
     help_data* helpentry = hm->getHelpData();
     if (helpentry->minTrust() > GET_TRUST(ch))
       continue;
+    if( (helpentry->getGcmd() != 0) && !IS_SET(ch->god_cmds, helpentry->getGcmd() ) )
+      continue;
     trusted.push_back(hm);
   }
 
@@ -223,6 +235,8 @@ void do_help(COMMAND_ARGS) {
     helpMatch* hm = &(results[i]);
     help_data* helpentry = hm->getHelpData();
     if (helpentry->minTrust() > GET_TRUST(ch))
+      continue;
+    if( (helpentry->getGcmd() != 0) &&  !IS_SET(ch->god_cmds, helpentry->getGcmd() ) )
       continue;
     bool trustedmatch = false;
     for (unsigned int tms = 0; !trustedmatch && tms < trusted.size(); tms++)
@@ -495,7 +509,18 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
 /*
  * We get a 'help_entry' node here.  we want to go through each child, figure out
  * what it is, and add it to help_entry
+ * We also want to get gcmd attribute value, if it applies.. just for fun!
  */
+
+  uqword gcmdval = 0;
+  if( !(setFromAttribute(gcmdval, (DOMElement*) helpEntryNode, "gcmd") ) )
+    gcmdval = 0;
+  help_entry->setGcmd(gcmdval);
+
+  int mtrust = 0;
+  if( !(setFromAttribute(mtrust, (DOMElement*) helpEntryNode, "mintrust") ) )
+    mtrust = 0;
+  help_entry->setMinTrust( mtrust );
 
   for(DOMNode* entryChild = helpEntryNode->getFirstChild() ;
       NULL != entryChild ;
@@ -643,7 +668,8 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       case ELEMENT_HELPDESC:
       {
         int t = 0;
-        setFromAttribute(t, (DOMElement *) entryChild, "mintrust");
+        if( !(setFromAttribute(t, (DOMElement *) entryChild, "mintrust") ) )
+          t = 0;
         sstring_t desc = "";
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
           DOMText *text = (DOMText *) node;
