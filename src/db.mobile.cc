@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/09/29 17:14:55 $
-*  $Revision: 1.46.2.4 $
+*  $Date: 1997/09/30 01:33:51 $
+*  $Revision: 1.50 $
  */
 
 #include "config.h"
@@ -207,7 +207,6 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
     
 	GETN(lev);
 	GET_LEVEL(mob, WARRIOR_LEVEL_IND) = lev;
-	mob->max_level = lev;
 
 	/* lets give these guys some random stats to make things interesting */
 	if(lev<10) 
@@ -341,7 +340,6 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
     
 	GETN(lev);
 	GET_LEVEL(mob, WARRIOR_LEVEL_IND) = lev;
-	mob->max_level = lev;
 	
 	/* lets give these guys some random stats to make things interesting */
 	if(lev<10) 
@@ -552,7 +550,6 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 	mob->clss = 0;
 	
 	GETN(GET_LEVEL(mob, WARRIOR_LEVEL_IND));
-	mob->max_level = GET_LEVEL(mob, WARRIOR_LEVEL_IND);
 
 	GETN(cnt);
 	mob->birth = time(0);
@@ -606,6 +603,9 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 	print_log("%s has gold > level * 1500 (%ld)", GET_NAME(mob),
 		mob->gold);
     }
+
+    /* make sure max level is recorded correctly */
+    mob->max_level = GetMaxLevel(mob);
 
     /* set up distributed movement system */
 

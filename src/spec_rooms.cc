@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:59 $
-*  $Revision: 1.28.2.2 $
+*  $Date: 1997/09/30 01:34:14 $
+*  $Revision: 1.35 $
 */
 #include "config.h"
 
@@ -49,10 +49,7 @@ int pet_shops(struct room_data* targ, struct char_data *ch,
 	return FALSE;
     
     if(!IS_PC(ch))
-    {
-	send_to_char("Not in my store!\n\r", ch);
-	return TRUE;
-    }
+	return FALSE;
 
     pet_room = targ->number + 1;
   
