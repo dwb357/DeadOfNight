@@ -1325,6 +1325,10 @@ D1
 ~
 ropemaker's street~
 0 0 12013
+D3
+~
+~
+0 0 12101
 S
 #12002
 Tanner's Row~
@@ -2963,18 +2967,18 @@ S
 12016
 12017
 0
-0.6
 1.25
+0.6
 17
 19
 8
 0
 0
-%s You don't have that!~
 %s I don't have that!~
+%s You don't have that!~
 %s Try somewhere else.~
-%s Sorry, I don't have that much gold!~
 %s You want something, you have to pay for it.~
+%s Sorry, I don't have that much gold!~
 %s That'll be %d gold.~
 %s Here's %d gold for your trouble.~
 1
@@ -2992,18 +2996,18 @@ S
 12019
 12020
 0
-0.7
 1.25
+0.7
 19
 17
 8
 0
 0
-%s You don't seem to have that on you Sugar.~
 %s I don't have anything like that Sweetie.~
+%s You don't seem to have that on you Sugar.~
 %s You'll have to go see someone else about that.~
-%s Sorry, I just don't carry that much gold with me.~
 %s Sorry Sweetheart, you can't afford that.~
+%s Sorry, I just don't carry that much gold with me.~
 %s Thank you Sweetheart.~
 %s Here's %d gold for your trouble.~
 1
@@ -3021,18 +3025,18 @@ S
 12029
 12030
 0
-0.7
 1.25
+0.7
 5
 6
 7
 8
 0
-%s You can't sell what you ain't got.~
 %s I just ain't got it.~
+%s You can't sell what you ain't got.~
 %s Try somebody who cares.~
-%s Sorry, but I just can't afford it right now.~
 %s Be nice if you had the cash, freak.~
+%s Sorry, but I just can't afford it right now.~
 %s That'll be %d gold.~
 %s Here's %d gold for your trouble.~
 0
@@ -3050,18 +3054,18 @@ S
 12033
 12034
 0
-0.7
 1.25
+0.7
 11
 9
 0
 0
 0
-%s You can't sell what you ain't got.~
 %s I just ain't got it.~
+%s You can't sell what you ain't got.~
 %s Try somebody who cares.~
-%s Sorry, but I just can't afford it right now.~
 %s Be nice if you had the cash, freak.~
+%s Sorry, but I just can't afford it right now.~
 %s That'll be %d gold.~
 %s Here's %d gold for your trouble.~
 0
@@ -3079,18 +3083,18 @@ S
 12038
 12039
 0
-0.65
 1.25
+0.65
 11
 9
 8
 0
 0
+%s Oh, go away.  I don't have that!~
 %s Next you'll try to sell me air!~
-%s Oh go away, I don't have that.~
 %s Try somebody who cares.~
-%s What do you think I am?  A gold mine?~
 %s Be nice if you had the cash, freak.~
+%s What do you think I am?  A gold mine?~
 %s That'll be %d gold.~
 %s Here's %d gold for your trouble.~
 0
