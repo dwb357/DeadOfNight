@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:38 $
-*  $Revision: 1.10.2.1 $
+*  $Date: 1999/12/08 08:57:18 $
+*  $Revision: 1.11 $
 */
 #include "config.h"
 
@@ -53,13 +53,13 @@ void breath_weapon(struct char_data *ch, int mana_cost, int numb)
                do_flee(tmp, "", 0);
         END;
 
-        act("You breath...", TRUE,ch,0,0,TO_CHAR);
+        act("You breathe...", TRUE,ch,0,0,TO_CHAR);
         act("$n breathes...",TRUE,ch,0,0,TO_ROOM);
 
 	spell->spell(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, 0, 0);
 	use_mana(ch, mana_cost);
     } else {
-        act("You breath... cough and sputter...", TRUE,ch,0,0,TO_CHAR);
+        act("You breathe... cough and sputter...", TRUE,ch,0,0,TO_CHAR);
         act("$n breathes... coughs and sputters...",TRUE,ch,0,0,TO_ROOM);
     }
 }
