@@ -2,8 +2,8 @@
 **  magicutils -- stuff that makes the magic files easier to read.
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:27 $
-*  $Revision: 1.12 $
+*  $Date: 1997/12/19 20:50:34 $
+*  $Revision: 1.13 $
 */
 
 #include "config.h"
@@ -121,8 +121,15 @@ void SwitchStuff( struct char_data *giver, struct char_data *taker)
     taker->flags = giver->flags;
     taker->guild = giver->guild;
     taker->guild_level = giver->guild_level;
-    
+
     trans_affects(giver, taker);
+
+    /*
+     * transfer some ACT_* flags
+     */
+#define PORT_FLAGS	ACT_IT
+    taker->mob_act = ((taker->mob_act & ~PORT_FLAGS) |
+		      (giver->mob_act & PORT_FLAGS));
 }
 
 
