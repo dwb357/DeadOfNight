@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:28 $
-*  $Revision: 1.133.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -505,7 +505,7 @@ int replicant(char_data* targ,  char_data *ch,
         if((ch = FindChar(targ->fighting)) != NULL) {
             AddHated(targ, ch);
             AddHated(mob, ch);
-            StartFight(mob, ch, false, true, mob);
+            StartFight(mob, ch, false, true);
         }
         return TRUE;
     }
@@ -1564,7 +1564,7 @@ int StatTeller(char_data* targ, char_data *ch,
         /*
          **  in combat, issues a more potent curse.
          */
-        if(ch && !IS_AFFECTED(targ, AFF_CHARM) && StartFight(targ, ch, false, false, ch)) {
+        if(ch && !IS_AFFECTED(targ, AFF_CHARM) && StartFight(targ, ch, false, false)) {
             act("$n gives you the evil eye!  You feel your vitality ebbing away",
                 FALSE, targ, 0, ch, TO_VICT);
             act("$n gives $N the evil eye!  $N seems weaker!",
@@ -2024,7 +2024,7 @@ int trapper(char_data* targ, char_data *ch,
         CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
         if(targ != tch && !IS_IMMORTAL(tch) &&
                 !IS_AFFECTED(tch,AFF_FLYING)) {
-            set_fighting(targ,tch, targ);
+            set_fighting(targ,tch);
             return TRUE;
         }
         END;

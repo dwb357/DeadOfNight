@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:27 $
-*  $Revision: 1.24.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -83,7 +83,7 @@ void do_heroic_rescue(COMMAND_ARGS) {
             act("$n rescues $N!",TRUE,ch,0,dude,TO_NOTVICT);
             stop_fighting(dude);
             stop_fighting(enemy);
-            StartFight(ch, enemy, 0, false, ch);
+            StartFight(ch, enemy, 0, false);
 
             /* figure relative alignments */
             align = GET_ALIGNMENT(dude) - GET_ALIGNMENT(enemy) / 2;

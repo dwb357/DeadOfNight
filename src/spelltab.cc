@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:28 $
-*  $Revision: 1.61.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -219,7 +219,7 @@ staff:
             !IS_SET(targets, TAR_AREA) &&
             (ch != victim) &&
             victim &&
-            !StartFight(ch, victim, 1, false, ch))
+            !StartFight(ch, victim, 1, false))
         return;
 
     spell(level, ch, type, target);

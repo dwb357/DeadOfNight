@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.58.2.2 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -117,8 +117,8 @@ void do_rescue(COMMAND_ARGS) {
     if (ch->fighting)
         stop_fighting(ch);
 
-    set_fighting(ch, tmp_ch, ch);
-    set_fighting(tmp_ch, ch, ch);
+    set_fighting(ch, tmp_ch);
+    set_fighting(tmp_ch, ch);
 }
 
 void do_kick(COMMAND_ARGS) {
@@ -262,7 +262,7 @@ void do_push(COMMAND_ARGS) {
             act("You become very angry as $n tries to push you around!",TRUE,ch,0,victim,TO_VICT);
             act("$n tries to push $N but only manages to anger $M!", TRUE,ch,0,victim,TO_ROOM);
             AddHated(victim, ch);
-            StartFight(ch, victim, 0, false, ch);
+            StartFight(ch, victim, 0, false);
             return;
         }
     }
@@ -278,7 +278,7 @@ void do_push(COMMAND_ARGS) {
             act("$n is tired of being pushed around and attacks!",TRUE,victim,0,0,TO_ROOM);
             send_to_char("You're tired of being pushed around and attack!\n\r", victim);
             AddHated(victim, ch);
-            StartFight(ch, victim, 0, true, ch);
+            StartFight(ch, victim, 0, true);
             return;
         }
         push_message(ch,victim,dr,TRUE);
@@ -520,7 +520,7 @@ void do_disarm(COMMAND_ARGS) {
         return;
     }
 
-    if(!StartFight(ch, victim, 1, false, ch))
+    if(!StartFight(ch, victim, 1, false))
         return;
 
     mods = dex_app[GET_DEX(victim)].reaction - dex_app[GET_DEX(ch)].reaction;
@@ -558,7 +558,7 @@ void do_disarm(COMMAND_ARGS) {
     }
 
     if (GET_POS(victim) > POSITION_SLEEPING && !victim->fighting)
-        set_fighting(victim, ch, ch);
+        set_fighting(victim, ch);
 
     WAIT_STATE(ch, 4);
 }
@@ -663,7 +663,7 @@ void do_charge(COMMAND_ARGS) {
     {
         int thaco = CalcThaco(ch, wielded);
 
-        StartFight(ch, targ, 0, false, ch);
+        StartFight(ch, targ, 0, false);
 
         if(HitOrMiss(ch, targ, thaco) > 1) {
             int dam = GetWeaponDam(ch, targ, wielded, w_type);

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:27 $
-*  $Revision: 1.67.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -723,7 +723,7 @@ void do_bind (COMMAND_ARGS) {
         return;
     }
 
-    if(!StartFight(ch, victim, 1, true, ch))
+    if(!StartFight(ch, victim, 1, true))
         return;
 
     charge_mana(ch, SKILL_BIND, TRUE);

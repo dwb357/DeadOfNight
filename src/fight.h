@@ -3,9 +3,9 @@
 
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:47 $
-*  $Revision: 1.25 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "structs.h"
 
@@ -27,10 +27,10 @@ int damage(char_data* ch, char_data* vict,
            int dam, int attacktype, obj_data* wpn);
 int DamageOneItem(char_data* ch, int dam_type, obj_data* obj);
 void stop_fighting(char_data* ch);
-void set_fighting(char_data* ch, char_data* opp, char_data* bad_guy);
-void switch_fighting(char_data* ch, char_data* opp, char_data* bad_guy);
+void set_fighting(char_data* ch, char_data* opp);
+void switch_fighting(char_data* ch, char_data* opp);
 void stop_opponents(char_data* ch, int was_room);
-int StartFight(char_data* ch, char_data* opp, bool verbose, bool attack, char_data* bad_guy);
+int StartFight(char_data* ch, char_data* opp, bool verbose, bool attack);
 void shoot(char_data* ch, char_data* victim);
 void update_pos(char_data* vict);
 void death_cry(char_data* ch);
@@ -58,7 +58,7 @@ int get_speed(char_data* ch);
 int Getw_type(obj_data *wielded);
 bool IsPiercing(obj_data* weapon);
 bool IsPiercing(int dam_type);
-void player_attack(char_data* ch, char_data* vict, char_data* bad_guy);
+void player_attack(char_data* ch, char_data* vict);
 
 extern char PeacefulFlag;
 

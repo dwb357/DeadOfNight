@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.63.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -620,7 +620,7 @@ void wear(char_data *ch, obj_data *obj_object, int keyword) {
         do_say(ch, "I've heard of these bedamned things", 0);
         bit_affect_from_char(ch, AFF_CHARM);
         if(ch->master)
-            StartFight(ch, FindChar(ch->master), false, true, FindChar(ch->master));
+            StartFight(ch, FindChar(ch->master), false, true);
         return;
     }
 

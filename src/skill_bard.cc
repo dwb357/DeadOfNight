@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:27 $
-*  $Revision: 1.69.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -1018,7 +1018,7 @@ public:
             act("$n's eyes fill with rage as they attack $N.",
                 FALSE, victim, NULL, opp, TO_ROOM);
 
-            StartFight(victim, opp, false, false, ch);
+            StartFight(victim, opp, false, false);
         }
     }
 };
@@ -1039,7 +1039,7 @@ public:
 
         if(victim->in_room == bard->in_room) {
             do_say(victim, "You foul, lying scum!  You'll die for that!", 0);
-            StartFight(victim, bard, false, false, bard);
+            StartFight(victim, bard, false, false);
         } else {
             do_say(victim, "I'll kill that lying scum!", 0);
             AddHated(victim, bard);
@@ -1076,7 +1076,7 @@ public:
             return;
 
         // start the fight immediately
-        StartFight(victim, opp, false, false, ch);
+        StartFight(victim, opp, false, false);
     }
 };
 REGISTER_SONG(judas, 49);
@@ -1291,7 +1291,7 @@ public:
                         APPLY_LAST);
 
         // start the fight immediately
-        StartFight(victim, ch, false, false, ch);
+        StartFight(victim, ch, false, false);
     }
 };
 REGISTER_SONG(silence, 61);
@@ -1461,7 +1461,7 @@ public:
 
         if(victim->in_room == bard->in_room) {
             do_say(victim, "You foul, lying scum!  You'll die for that!", 0);
-            StartFight(victim, bard, false, false, bard);
+            StartFight(victim, bard, false, false);
         } else {
             do_say(victim, "I'll moiderize the bum!", 0);
             AddHated(victim, bard);
@@ -1800,7 +1800,7 @@ void MakeSwindler(char_data* ch, char_data* victim) {
         do_shout(victim, buf, 0);
 
         if(!check_peaceful(ch, NULL)) {
-            StartFight(victim, ch, TRUE, TRUE, ch);
+            StartFight(victim, ch, TRUE, TRUE);
         }
     }
 
@@ -1964,7 +1964,9 @@ void do_taunt(COMMAND_ARGS) {
         if(victim->fighting)
             stop_fighting(victim);
 
-        StartFight(victim, ch, TRUE, TRUE, ch);
+        player_attack(ch, victim);
+
+        StartFight(victim, ch, TRUE, TRUE);
 
         use_mana(ch, 15);
         use_move(ch, 5);

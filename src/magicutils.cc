@@ -3,9 +3,9 @@
 *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/20 22:20:25 $
-*  $Revision: 1.32 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -151,6 +151,37 @@ void SwitchStuff( char_data *giver, char_data *taker) {
 
     taker->mob_act = ((taker->mob_act & ~PORT_FLAGS) |
                       (giver->mob_act & PORT_FLAGS));
+}
+
+
+void FailCharm(char_data *victim, char_data *ch) {
+    if (IS_NPC(victim)) {
+        StartFight(ch, victim, 0, true);
+    } else {
+        send_to_char("You feel charmed, but the feeling fades.\n\r",victim);
+    }
+}
+
+void FailSleep(char_data *victim, char_data *ch) {
+
+    send_to_char("You feel sleepy for a moment,but then you recover\n\r",victim);
+    if (IS_NPC(victim))
+        if ((!victim->fighting) && (GET_POS(victim) > POSITION_SLEEPING))
+            StartFight(ch, victim, 0, true);
+}
+
+
+void FailPara(char_data *victim, char_data *ch) {
+    send_to_char("You feel frozen for a moment,but then you recover\n\r",victim);
+    if (IS_NPC(victim))
+        if ((!victim->fighting) && (GET_POS(victim) > POSITION_SLEEPING))
+            StartFight(ch, victim, 0, true);
+}
+
+void FailCalm(char_data *victim, char_data *ch) {
+    send_to_char("You feel happy and easygoing, but the effect soon fades.\n\r",victim);
+    if (IS_NPC(victim))
+        StartFight(ch, victim, 0, true);
 }
 
 int summon_check(char_data* ch) {
