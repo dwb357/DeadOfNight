@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/01 05:46:36 $
-*  $Revision: 1.96 $
+*  $Date: 1997/04/07 17:31:13 $
+*  $Revision: 1.97 $
 ************************************************************************* */
 
 #include "config.h"
@@ -4177,5 +4177,7 @@ void do_skills(struct char_data *ch, char *argument, int cmd)
     print_ch(ch, "%19s %3d%c\n\r", 
 	     sinfo->name,
 	     victim->skills[sinfo->number].learned,
-	     CanLearn(victim, sinfo) ? " " : "*");
+	     CanLearn(victim, sinfo) ? ' ' : '*');
 }
+
+
