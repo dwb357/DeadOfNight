@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2000/10/20 17:02:50 $						  *
-*  $Revision: 1.34 $							  *
+*  $Author: smith $							  *
+*  $Date: 2001/12/09 14:23:28 $						  *
+*  $Revision: 1.35 $							  *
 */
 
 #include "config.h"
@@ -232,7 +232,7 @@ char *lower(const char *s)
 
 char *capitalize(const char *s)
 {
-  strcpy(lu_buffer, s);
+  strncpy(lu_buffer, s,sizeof(lu_buffer));
   lu_buffer[0] = toupper(lu_buffer[0]);
   
   return lu_buffer;
@@ -306,10 +306,10 @@ int isname(const char *str, const char *namelist)
   int	argc, xargc, i,j, exact;
   char	buf[MAX_INPUT_LENGTH], names[MAX_INPUT_LENGTH], *s;
   
-  strcpy(buf, str);
+  strncpy(buf, str,sizeof(buf));
   argc = split_string(buf, "- \t\n\r,", argv);
   
-  strcpy(names, namelist);
+  strncpy(names, namelist,sizeof(names));
   xargc = split_string(names, "- \t\n\r,", xargv);
   
   s = argv[argc-1];

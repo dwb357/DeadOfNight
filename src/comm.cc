@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:03 $
-*  $Revision: 1.55.2.1 $
+*  $Date: 2002/01/14 06:20:34 $
+*  $Revision: 1.56 $
 ************************************************************************* */
 
 #include "config.h"
@@ -229,7 +229,8 @@ char *caret_fix(char *prev, char *curr)
 		return (0);	/* make sure its not too long */
 	    else
 	    {
-		strcpy(buff, mark + strlen(curr)); /* copy stuff after target to buff */
+		strncpy(buff, mark + strlen(curr),sizeof(buff)); /* copy stuff after target to buff */
+		// - potential buffer overrun? probably not ...
 		strcpy(mark, replacer);
 		strcat(mark, buff);
 		return (prev);
@@ -542,7 +543,7 @@ int process_input(descriptor_data *t)
 	{
 	    tmp[k] = 0;
 	    if(*tmp == '!')
-		strcpy(tmp,t->last_input);
+		strncpy(tmp,t->last_input,sizeof(tmp));
 	    else
 		strcpy(t->last_input,tmp);
 
@@ -952,7 +953,7 @@ void act_to_char(char_data* to, const char* str, int hide_invisible,
 
     expand_act(to, str, buf, sizeof(buf), ch, obj, vict_obj);
 
-    strcat(buf, "\n\r");
+    strncat(buf, "\n\r",sizeof(buf));
 
     send_to_char(buf, to);
 }
@@ -1218,27 +1219,25 @@ void immortal_prompt(descriptor_data* point)
         return;  // probably should abort even, this would be rather serious.
     }
     room_data* rm = real_roomp(ch->in_room);
-    char promptbuf[80], *prompt;
+    char promptbuf[80];
     
-    prompt = promptbuf;
-    *prompt = 0;
+    promptbuf[0]='\0';
     
     if(GET_HIT(ch) < GET_MAX_HIT(ch)) {
 	if (CheckColor(ch))
-	    sprintf(prompt, "%sH:%d%s ",
+	    snprintf(promptbuf, sizeof(promptbuf), "%s%sH:%d%s ",promptbuf, 
 		    ANSI_RED, GET_HIT(ch), ANSI_NORMAL);
 	else
-	    sprintf(prompt, "H:%d ", GET_HIT(ch));
-	prompt += strlen(prompt);
+	    snprintf(promptbuf, sizeof(promptbuf), "%sH:%d ", promptbuf, GET_HIT(ch));
     }
 
     if (CheckColor(ch)) {
-	sprintf(prompt, "%sR:%ld%s I:%d %c> ",
+	snprintf(promptbuf, sizeof(promptbuf), "%s%sR:%ld%s I:%d %c> ",promptbuf,
 		ANSI_BLUE, rm->number, ANSI_NORMAL,
 		ch->invis_level,
 		IS_SET(ch->flags, PLR_STEALTH) ? 'S' : 's');
     } else {
-	sprintf(prompt, "R:%ld I:%d %c> ",
+	snprintf(promptbuf, sizeof(promptbuf), "%sR:%ld I:%d %c> ",promptbuf,
 		rm->number,
 		ch->invis_level,
 		IS_SET(ch->flags, PLR_STEALTH) ? 'S' : 's');
@@ -1255,43 +1254,38 @@ void mortal_prompt(descriptor_data* point)
         return; // probably should abort, this is seriously stuffed;
     }
     char promptbuf[80];
-    char* prompt;
     int display;
 
     display = IS_SET(ch->flags, PLR_DISPLAY);
 
-    prompt = promptbuf;
-    *prompt = 0;
+    promptbuf[0]='\0';
     
     if(display || (GET_HIT(ch) < GET_MAX_HIT(ch)))
     {
 	if(CheckColor(ch))
-	    sprintf(prompt, "%sH:%d%s ", ANSI_RED, GET_HIT(ch), ANSI_NORMAL);
+	    snprintf(promptbuf, sizeof(promptbuf),"%s%sH:%d%s ", promptbuf, ANSI_RED, GET_HIT(ch), ANSI_NORMAL);
 	else
-	    sprintf(prompt, "H:%d ", GET_HIT(ch));
-	prompt += strlen(prompt);
+	    snprintf(promptbuf, sizeof(promptbuf),"%sH:%d ", promptbuf, GET_HIT(ch));
     }
 
     if(display || (GET_MANA(ch) < GET_MAX_MANA(ch)))
     {
 	if(CheckColor(ch))
-	    sprintf(prompt, "%sM:%d%s ",
+	    snprintf(promptbuf, sizeof(promptbuf), "%s%sM:%d%s ", promptbuf,
 		    ANSI_VIOLET, GET_MANA(ch), ANSI_NORMAL);
 	else
-	    sprintf(prompt, "M:%d ", GET_MANA(ch));
-	prompt += strlen(prompt);
+	    snprintf(promptbuf, sizeof(promptbuf), "%sM:%d ", promptbuf, GET_MANA(ch));
     }
 
     if(display || (GET_MOVE(ch) < GET_MAX_MOVE(ch)))
     {
 	if(CheckColor(ch))
-	    sprintf(prompt, "%sV:%d%s ", ANSI_CYAN, GET_MOVE(ch), ANSI_NORMAL);
+	    snprintf(promptbuf, sizeof(promptbuf), "%s%sV:%d%s ", promptbuf, ANSI_CYAN, GET_MOVE(ch), ANSI_NORMAL);
 	else
-	    sprintf(prompt, "V:%d ", GET_MOVE(ch));
-	prompt += strlen(prompt);
+	    snprintf(promptbuf, sizeof(promptbuf), "%sV:%d ", promptbuf, GET_MOVE(ch));
     }
 
-    strcpy(prompt, "> ");
+    strncat(promptbuf, "> ",sizeof(promptbuf));
     
     write_to_descriptor(point->descriptor, promptbuf);
 }
@@ -1305,7 +1299,7 @@ void mobile_prompt(descriptor_data* point)
     }
     char promptbuf[80];
 
-    sprintf(promptbuf,"*H:%d V:%d> ",
+    snprintf(promptbuf,sizeof(promptbuf),"*H:%d V:%d> ",
 	    ch->hit,
 	    ch->move);
 

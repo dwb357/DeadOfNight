@@ -4,8 +4,8 @@
 *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:34 $
-*  $Revision: 1.3.2.1 $
+*  $Date: 1999/12/08 08:57:16 $
+*  $Revision: 1.4 $
 ************************************************************************* */
 
 #include "config.h"
@@ -259,7 +259,7 @@ int java(game_data* targ, char_data *ch,
 	// object itself
 
 	// get the class name
-	strcpy(buf, "com.greenwing.mud.");
+	strncpy(buf, "com.greenwing.mud.",sizeof(buf));
 	argument = get_quoted((char*) arg, buf + strlen(buf));
 
 	// find the actual class

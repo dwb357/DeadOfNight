@@ -3,8 +3,8 @@
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:01 $
-*  $Revision: 1.20.2.2 $
+*  $Date: 2002/01/14 06:20:34 $
+*  $Revision: 1.21 $
 */
 
 #include "config.h"
@@ -187,34 +187,34 @@ void TrapDam(char_data *v, int damtype, int amnt, obj_data *t)
     /* easier than dealing with message(ug) */
     switch(damtype) {
     case TRAP_DAM_PIERCE:
-	strcpy(desc,"pierced");
+	strncpy(desc,"pierced",sizeof(desc));
 	break;
     case TRAP_DAM_SLASH:
-	strcpy(desc,"sliced");
+	strncpy(desc,"sliced",sizeof(desc));
 	break;
     case TRAP_DAM_BLUNT:
-	strcpy(desc,"pounded");
+	strncpy(desc,"pounded",sizeof(desc));
 	break;
     case TRAP_DAM_FIRE:
-	strcpy(desc,"seared");
+	strncpy(desc,"seared",sizeof(desc));
 	break;
     case TRAP_DAM_COLD:
-	strcpy(desc, "frozen");
+	strncpy(desc, "frozen",sizeof(desc));
 	break;
     case TRAP_DAM_ACID:
-	strcpy(desc, "corroded");
+	strncpy(desc, "corroded",sizeof(desc));
 	break;
     case TRAP_DAM_ENERGY:
-	strcpy(desc, "blasted");
+	strncpy(desc, "blasted",sizeof(desc));
 	break;
     case TRAP_DAM_SLEEP:
-	strcpy(desc, "knocked out");
+	strncpy(desc, "knocked out",sizeof(desc));
 	break;
     case TRAP_DAM_TELEPORT:
-	strcpy(desc, "transported");
+	strncpy(desc, "transported",sizeof(desc));
 	break;
     default:
-	strcpy(desc, "blown away");
+	strncpy(desc, "blown away",sizeof(desc));
 	break;
     }
    

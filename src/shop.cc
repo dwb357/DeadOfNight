@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:04 $
-*  $Revision: 1.38.2.1 $
+*  $Date: 2002/01/14 06:20:35 $
+*  $Revision: 1.39 $
 ************************************************************************* */
 
 #include "config.h"
@@ -160,7 +160,7 @@ void shopping_buy( char *arg, char_data *ch,
     };
   
     if ((num = getabunch(argm,newarg)) != 0)
-	strcpy(argm,newarg);
+	strncpy(argm,newarg,sizeof(argm));
     if (num == 0) num = 1;
   
     if(!(temp1 = get_obj_in_list_vis(ch,argm,keeper->carrying)))
@@ -662,7 +662,7 @@ void show_bought(char_data* who, obj_data* what,
     {
 	snprintf(buf, sizeof(buf),  "$n %ss $p (%d).", how, howmany);
 	act(buf, FALSE, who, what, NULL, TO_ROOM);
-	sprintf(buf, "You %s $p (%d).", how, howmany);
+	snprintf(buf, sizeof(buf), "You %s $p (%d).", how, howmany);
 	act(buf, FALSE, who, what, NULL, TO_CHAR);
     }
 }

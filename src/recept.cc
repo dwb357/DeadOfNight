@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:04 $
-*  $Revision: 1.68.2.1 $
+*  $Date: 2002/01/14 06:20:35 $
+*  $Revision: 1.69 $
 */
 
 #include "config.h"
@@ -892,12 +892,12 @@ int ChargeRent(char_data* ch)
     if(IS_SET(ch->delete_flag, HOUSED))
     {
 	total_rent = 0;
-	strcpy(buf, "Char reconnected from check-in");
+	strncpy(buf, "Char reconnected from check-in",sizeof(buf));
     }
     else if(ch->in_room == CRASH_RENT)
     {
 	total_rent = 0;
-	strcpy(buf, "Char reconnecting after crash-rent");
+	strncpy(buf, "Char reconnecting after crash-rent", sizeof(buf));
     }
     else
     {
@@ -912,7 +912,7 @@ int ChargeRent(char_data* ch)
    
     slog(buf);
     WriteToImmort(buf, ch->invis_level);
-    strcat(buf, "\n\r");
+    strncat(buf, "\n\r",sizeof(buf));
     send_to_char(buf, ch);
 
     gold = GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0);

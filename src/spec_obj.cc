@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:05 $
-*  $Revision: 1.34.2.1 $
+*  $Date: 2002/01/14 06:20:35 $
+*  $Revision: 1.35 $
 */
 #include "config.h"
 
@@ -110,7 +110,7 @@ int nodrop(obj_data* targ, char_data *ch,
 	num = IS_CARRYING_N(ch);
     }
     else {
-	strcpy(buf,obj_name);
+	strncpy(buf,obj_name, sizeof(buf));
 	name = buf;
 	if(!(num = get_number(&name))) return(FALSE);
     }
@@ -264,7 +264,7 @@ int obj_hero_ring(obj_data* targ, char_data *ch,
 	num = IS_CARRYING_N(ch);
     }
     else {
-	strcpy(buf,obj_name);
+	strncpy(buf,obj_name,sizeof(buf));
 	name = buf;
 	if(!(num = get_number(&name))) return(FALSE);
     }

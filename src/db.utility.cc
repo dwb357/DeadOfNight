@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/01/14 18:49:27 $
-*  $Revision: 1.30 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.31 $
 */
 
 #include "config.h"
@@ -49,7 +49,7 @@ char *__fread_string(FILE *fl, char* file, int line)
 	    log("fread_string: string too large (db.c)");
 	    exit(0);
 	} else
-	    strcat(buf, tmp);
+	    strncat(buf, tmp, sizeof(buf));
     
 	for (point = buf + strlen(buf) - 2; point >= buf && isspace(*point);
 	     point--);		

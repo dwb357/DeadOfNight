@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2002/01/08 15:03:10 $
-*  $Revision: 1.163 $
+*  $Author: smith $
+*  $Date: 2002/01/14 06:20:34 $
+*  $Revision: 1.164 $
  ***************************************************************************/
 
 #include "config.h"
@@ -499,57 +499,57 @@ void show_char_to_char(char_data *i,
 	{
 	    if (!IS_NPC(i)) 
 	    {
-		strcpy(buffer, GET_NAME(i));
-		strcat(buffer, " ");
+		strncpy(buffer, GET_NAME(i), sizeof(buffer));
+		strncat(buffer, " ", sizeof(buffer));
 		if (GET_TITLE(i)) /* strcat barfs on NULL */
-		    strcat(buffer, GET_TITLE(i));
+		    strncat(buffer, GET_TITLE(i), sizeof(buffer));
 	    }
 	    else
 	    {
-		strcpy(buffer, GET_NAME(i));
+		strncpy(buffer, GET_NAME(i),sizeof(buffer));
 		*buffer = toupper(*buffer);
 	    }
       
 	    switch(GET_POS(i)) 
 	    {
 	    case POSITION_STUNNED: 
-		strcat(buffer," is lying here, stunned.");
+		strncat(buffer," is lying here, stunned.",sizeof(buffer));
 		break;
 	    case POSITION_INCAP: 
-		strcat(buffer," is lying here, incapacitated.");
+		strncat(buffer," is lying here, incapacitated.",sizeof(buffer));
 		break;
 	    case POSITION_MORTALLYW: 
-		strcat(buffer," is lying here, mortally wounded.");
+		strncat(buffer," is lying here, mortally wounded.",sizeof(buffer));
 		break;
 	    case POSITION_DEAD: 
-		strcat(buffer," is lying here, almost dead.");
+		strncat(buffer," is lying here, almost dead.",sizeof(buffer));
 		break;
 	    case POSITION_STANDING:
                 if(IS_AFFECTED(i, AFF_FLYING))
-		    strcat(buffer," is hovering here.");
+		    strncat(buffer," is hovering here.",sizeof(buffer));
                 else 
-		    strcat(buffer," is standing here.");
+		    strncat(buffer," is standing here.",sizeof(buffer));
 		break;
 	    case POSITION_SITTING:
                 if(IS_AFFECTED(i, AFF_FLYING))
-		    strcat(buffer," is hovering here in an invisible chair.");
+		    strncat(buffer," is hovering here in an invisible chair.",sizeof(buffer));
                 else 
-		    strcat(buffer," is sitting here.");
+		    strncat(buffer," is sitting here.",sizeof(buffer));
 		break;
 	    case POSITION_RESTING: 
 	        if(IS_AFFECTED(i, AFF_FLYING))
-		    strcat(buffer," is hovering here, resting.");
+		    strncat(buffer," is hovering here, resting.",sizeof(buffer));
                 else
-		    strcat(buffer," is resting here.");
+		    strncat(buffer," is resting here.",sizeof(buffer));
 		break;
 	    case POSITION_SLEEPING:
                 if(IS_AFFECTED(i, AFF_FLYING))
-		    strcat(buffer," is hovering here, sleeping.");
+		    strncat(buffer," is hovering here, sleeping.",sizeof(buffer));
                 else 
-		    strcat(buffer," is sleeping here.");
+		    strncat(buffer," is sleeping here.",sizeof(buffer));
 		break;
 	    default:
-		strcat(buffer," is floating here.");
+		strncat(buffer," is floating here.",sizeof(buffer));
 		break;
 	    }
 
@@ -558,14 +558,14 @@ void show_char_to_char(char_data *i,
 		char	tmp[32];
 		
 		snprintf(tmp, sizeof(tmp), " [%d]", num);
-		strcat(buffer, tmp);
+		strncat(buffer, tmp,sizeof(buffer));
 	    }
 	}
 	else
 	{			/* npc with long */
 	    char*	ptr;
 	    
-	    strcpy(buffer, i->long_descr);
+	    strncpy(buffer, i->long_descr,sizeof(buffer));
 
 	    for(ptr = buffer + strlen(buffer) - 1 ; ptr > buffer ; --ptr)
 		if(*ptr != '\r' && *ptr != '\n' && *ptr != ' ')
@@ -573,36 +573,36 @@ void show_char_to_char(char_data *i,
 	    *++ptr = 0;
 	    
 	    if(num > 1)
-		sprintf(ptr, " [%d]", num);
+		snprintf(ptr,sizeof(buffer)-(ptr-buffer), " [%d]", num);
 	}
     
 	if(IS_AFFECTED(ch, AFF_SENSE_AURA))
 	{
 	    if(IS_EVIL(i))
-		strcat(buffer," (dark aura)");
+		strncat(buffer," (dark aura)",sizeof(buffer));
 	    else if(IS_GOOD(i))
-		strcat(buffer," (light aura)");
+		strncat(buffer," (light aura)",sizeof(buffer));
 	}
 	if ( IS_AFFECTED(i,AFF_INVISIBLE))
-	    strcat(buffer," (invisible)");
+	    strncat(buffer," (invisible)",sizeof(buffer));
 	if ( IS_SET(i->mob_act, ACT_POLYSELF))
-	    strcat(buffer," (polymorphed)");
+	    strncat(buffer," (polymorphed)",sizeof(buffer));
 	if ((!(i->desc)) && (!IS_NPC(i)))
-	    strcat(buffer," (linkdead)");
+	    strncat(buffer," (linkdead)",sizeof(buffer));
 	if ( IS_AFFECTED(i,AFF_HIDE))
-	    strcat(buffer," (hidden)");
+	    strncat(buffer," (hidden)",sizeof(buffer));
 	if ( IS_AFFECTED(i,AFF_CHARM))
-	    strcat(buffer," (charmed)");
+	    strncat(buffer," (charmed)",sizeof(buffer));
 	if ( i->invis_level > 0 && IS_IMMORTAL(ch))
 	{  
-	    sprintf(buf, " (I: %d)", i->invis_level);
-	    strcat(buffer, buf);
+	    snprintf(buf, sizeof(buf), " (I: %d)", i->invis_level);
+	    strncat(buffer, buf,sizeof(buffer));
 	}   
 	if(IS_AFK(i))
-	    strcat(buffer, " (AFK)");
+	    strncat(buffer, " (AFK)",sizeof(buffer));
 	if(IS_WRITING(i))
-	    strcat(buffer, " (WRITING)");
-	strcat(buffer, "\n\r");
+	    strncat(buffer, " (WRITING)",sizeof(buffer));
+	strncat(buffer, "\n\r",sizeof(buffer));
 	send_to_char(buffer, ch);
 	
 	if (IS_SET(i->mob_act, ACT_IT))
@@ -655,24 +655,24 @@ void show_char_to_char(char_data *i,
 	else
 	    percent = -1;	/* How could MAX_HIT be < 1?? */
     
-	strcpy(buffer, PERS(i, ch));
+	strncpy(buffer, PERS(i, ch),sizeof(buffer));
     
 	if (percent >= 100)
-	    strcat(buffer, " is in top form.\n\r");
+	    strncat(buffer, " is in top form.\n\r",sizeof(buffer));
 	else if (percent >= 75)
-	    strcat(buffer, " is barely scratched.\n\r");
+	    strncat(buffer, " is barely scratched.\n\r",sizeof(buffer));
 	else if (percent >= 50)
-	    strcat(buffer, " is weakening.\n\r");
+	    strncat(buffer, " is weakening.\n\r",sizeof(buffer));
 	else if (percent >= 40)
-	    strcat(buffer, " is wounded.\n\r");
+	    strncat(buffer, " is wounded.\n\r",sizeof(buffer));
 	else if (percent >= 30)
-	    strcat(buffer, " looks seriously injured.\n\r");
+	    strncat(buffer, " looks seriously injured.\n\r",sizeof(buffer));
 	else if (percent >= 25)
-	    strcat(buffer, " looks very bad.\n\r");
+	    strncat(buffer, " looks very bad.\n\r",sizeof(buffer));
 	else if (percent >= 0)
-	    strcat(buffer, " is in awful condition.\n\r");
+	    strncat(buffer, " is in awful condition.\n\r",sizeof(buffer));
 	else
-	    strcat(buffer, " is about to be welcomed to DIKU!!\n\r");
+	    strncat(buffer, " is about to be welcomed to DIKU!!\n\r",sizeof(buffer));
     
 	send_to_char(buffer, ch);
     
@@ -1409,9 +1409,9 @@ void do_exits(COMMAND_ARGS)
 					"%s - %s", dirs[door],
 					to->name.data());
 			    if(IS_SET(exitdata->exit_info, EX_ISDOOR))
-				strcat(buf, " (door)");
+				strncat(buf, " (door)",sizeof(buf));
 			}
-			strcat(buf, "\n\r");
+			strncat(buf, "\n\r",sizeof(buf));
 		    }
 		}
 		else if (IS_IMMORTAL(ch))
@@ -1421,10 +1421,10 @@ void do_exits(COMMAND_ARGS)
 			    "%s - %s [%ld]", dirs[door],
 			    to->name.data(), exitdata->to_room);   
 		    if (IS_SET(exitdata->exit_info, EX_CLOSED))
-			strcat(buf, " (closed)");
+			strncat(buf, " (closed)",sizeof(buf));
 		    if (IS_SET(exitdata->exit_info, EX_SECRET))
-			strcat(buf, " (secret)");
-		    strcat(buf, "\n\r");
+			strncat(buf, " (secret)",sizeof(buf));
+		    strncat(buf, "\n\r",sizeof(buf));
 		}
 	    }
 	}
@@ -1930,36 +1930,36 @@ void do_who(COMMAND_ARGS)
 		    player->title.data());
 
 	    if(strlen(buf) > 70)
-		strcpy(buf + 67, "...");
+		strncpy(buf + 67, "...",sizeof(buf)-67);
 
 	    if(IS_GOD(ch) && person->invis_level > 0)
 	    {
 		char invis[32];
-		sprintf(invis, " (I:%d)", person->invis_level);
-		strcat(buf, invis);
+		snprintf(invis, sizeof(invis), 	" (I:%d)", person->invis_level);
+		strncat(buf, invis,sizeof(buf));
 	    }
 
 	    if(IS_GOD(ch) || wanted)
 	    {
 		if(IS_SET(person->flags, PLR_LOSER))
-		    strcat(buf, " (OPEN)");
+		    strncat(buf, " (OPEN)",sizeof(buf));
 		if(IS_SET(person->flags, PLR_PKILLER))
-		    strcat(buf, " (KILLER)");
+		    strncat(buf, " (KILLER)",sizeof(buf));
 		if(IS_SET(person->flags, PLR_THIEF))
-		    strcat(buf, " (THIEF)");
+		    strncat(buf, " (THIEF)",sizeof(buf));
 	    }
 	    
 	    if(IS_AFK(player))
-                strcat(buf, " (AFK)");
+                strncat(buf, " (AFK)",sizeof(buf));
             if(IS_WRITING(player))
-                strcat(buf, " (WRITING)");
+                strncat(buf, " (WRITING)",sizeof(buf));
 	    if(IS_SET(player->mob_act, ACT_IT))
-		strcat(buf, " (IT)");
+		strncat(buf, " (IT)",sizeof(buf));
 
 	    if(strlen(buf) > 76)
 		buf[76] = 0;
 
-            strcat(buf, "\n\r");     
+            strncat(buf, "\n\r",sizeof(buf));     
 	    sb.append(buf);
 	}
 	else
@@ -2058,7 +2058,7 @@ void do_users(COMMAND_ARGS)
     if(!ch->desc)
 	return;
     
-    strcpy(buf, "Connections:\n\r------------\n\r");
+    strncpy(buf, "Connections:\n\r------------\n\r",sizeof(buf));
     
     argument = skip_spaces(argument);
   
@@ -2154,7 +2154,7 @@ char *numbered_person(char_data *ch,
 	snprintf(buf, max, "%d.%s", which_number_mobile(ch, person),
 		GET_REAL_NAME(person));
     } else {
-	strcpy(buf, PERS(person, ch));
+	strncpy(buf, PERS(person, ch),max);
     }
     return buf;
 }
@@ -2729,7 +2729,7 @@ void do_attribute(COMMAND_ARGS)
     {
 	send_to_char("\n\rAffects Summary:\n\r----------------\n\r", ch);
 	sprintbit(ch->affected_by & ~(AFF_SNEAK | AFF_HIDE),affected_bits,buf);
-	strcat(buf,"\n\r");
+	strncat(buf,"\n\r",sizeof(buf));
 	send_to_char(buf, ch);
     }
 
@@ -2739,17 +2739,17 @@ void do_attribute(COMMAND_ARGS)
     /* immunities */
     send_to_char("\n\rYou are immune to:  ",ch); 
     sprintbit(ch->immune, immunity_names, buf);
-    strcat(buf,".\n\r");
+    strncat(buf,".\n\r",sizeof(buf));
     send_to_char(buf,ch);
     /* resistances */
     send_to_char("You are resistant to:  ",ch); 
     sprintbit(ch->resist, immunity_names, buf);
-    strcat(buf,".\n\r");
+    strncat(buf,".\n\r",sizeof(buf));
     send_to_char(buf,ch);
     /* Susceptible */
     send_to_char("You are susceptible to:  ",ch); 
     sprintbit(ch->susc, immunity_names, buf);
-    strcat(buf,".\n\r");
+    strncat(buf,".\n\r",sizeof(buf));
     send_to_char(buf,ch);
 }
 
@@ -2813,51 +2813,51 @@ void do_terrain (COMMAND_ARGS)
     char buf[MAX_STRING_LENGTH];
 
     if (OUTSIDE(ch))
-	strcpy(buf, "The terrain of this outdoor area is ");
+	strncpy(buf, "The terrain of this outdoor area is ",sizeof(buf));
     else
-	strcpy(buf, "The terrain of this indoor area is ");
+	strncpy(buf, "The terrain of this indoor area is ",sizeof(buf));
 
 
     switch (real_roomp(ch->in_room)->sector_type) {
     case SECT_INSIDE:
-	strcat(buf, "inside");
+	strncat(buf, "inside",sizeof(buf));
 	break;
     case SECT_CITY:
-	strcat(buf, "city");
+	strncat(buf, "city",sizeof(buf));
 	break;
     case SECT_FIELD:
-	strcat(buf, "field");
+	strncat(buf, "field",sizeof(buf));
 	break;
     case SECT_FOREST:
-	strcat(buf, "forest");
+	strncat(buf, "forest",sizeof(buf));
 	break;
     case SECT_HILLS:
-	strcat(buf, "hills");
+	strncat(buf, "hills",sizeof(buf));
 	break;
     case SECT_MOUNTAIN:
-	strcat(buf, "mountain");
+	strncat(buf, "mountain",sizeof(buf));
 	break;
     case SECT_WATER_SWIM:
-	strcat(buf, "water");
+	strncat(buf, "water",sizeof(buf));
 	break;
     case SECT_WATER_NOSWIM:
-	strcat(buf, "river");
+	strncat(buf, "river",sizeof(buf));
 	break;
     case SECT_AIR:
-	strcat(buf, "air");
+	strncat(buf, "air",sizeof(buf));
 	break;
     case SECT_UNDERWATER:
-	strcat(buf, "underwater");
+	strncat(buf, "underwater",sizeof(buf));
 	break;
     case SECT_DESERT:  
-	strcat(buf, "desert");
+	strncat(buf, "desert",sizeof(buf));
 	break;
     default:
 	print_log("Illegal sector type in room %ld", ch->in_room); 
-	strcpy(buf, "Ack! Please report this room to a god, it's undefined");
+	strncpy(buf, "Ack! Please report this room to a god, it's undefined",sizeof(buf));
 	break;
     }
-    strcat(buf, ".\n\r");
+    strncat(buf, ".\n\r",sizeof(buf));
     send_to_char(buf, ch);
 }
 
@@ -2883,24 +2883,24 @@ void do_diagnose(COMMAND_ARGS)
 	else
 	    percent = -1;	/* How could MAX_HIT be < 1?? */
     
-        strcpy(buffer, PERS(vict, ch));
+        strncpy(buffer, PERS(vict, ch),sizeof(buffer));
     
 	if (percent >= 100)
-	    strcat(buffer, " is in top form.\n\r");
+	    strncat(buffer, " is in top form.\n\r",sizeof(buffer));
 	else if (percent >= 75)
-	    strcat(buffer, " is barely scratched.\n\r");
+	    strncat(buffer, " is barely scratched.\n\r",sizeof(buffer));
 	else if (percent >= 50)
-	    strcat(buffer, " is weakening.\n\r");
+	    strncat(buffer, " is weakening.\n\r",sizeof(buffer));
 	else if (percent >= 40)
-	    strcat(buffer, " is wounded.\n\r");
+	    strncat(buffer, " is wounded.\n\r",sizeof(buffer));
         else if (percent >= 30)
-	    strcat(buffer, " looks seriously injured.\n\r");
+	    strncat(buffer, " looks seriously injured.\n\r",sizeof(buffer));
 	else if (percent >= 25)
-	    strcat(buffer, " looks very bad.\n\r");
+	    strncat(buffer, " looks very bad.\n\r",sizeof(buffer));
 	else if (percent >= 0)
-	    strcat(buffer, " is in awful condition.\n\r");
+	    strncat(buffer, " is in awful condition.\n\r",sizeof(buffer));
 	else
-	    strcat(buffer, " is about to be welcomed to DIKU!!\n\r");
+	    strncat(buffer, " is about to be welcomed to DIKU!!\n\r",sizeof(buffer));
 
 	(void) CAP(buffer);
         send_to_char(buffer, ch);

@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:21:13 $
-*  $Revision: 1.39.2.3 $
+*  $Date: 2002/01/14 06:20:35 $
+*  $Revision: 1.40 $
  */
 
 #include "config.h"
@@ -143,7 +143,7 @@ public:
 	char_data*	m = mob();
 	char		died[256];
     
-	strcpy(died, GET_NAME(m));
+	strncpy(died, GET_NAME(m),sizeof(died));
     
 	BEGIN_ACTOR(m)
 	    {

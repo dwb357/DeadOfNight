@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2001/12/26 16:21:13 $						  *
-*  $Revision: 1.164.2.3 $							  *
+*  $Date: 2002/01/14 06:20:35 $						  *
+*  $Revision: 1.165 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1698,8 +1698,8 @@ int CheckForBlockedMove(char_data *ch, int cmd,
   if (cmd>6 || cmd<1)
     return(FALSE);
   
-  strcpy(buf,  "The guard humiliates you, and block your way.\n\r");
-  strcpy(buf2, "The guard humiliates $n, and blocks $s way.");
+  strncpy(buf,  "The guard humiliates you, and block your way.\n\r",sizeof(buf));
+  strncpy(buf2, "The guard humiliates $n, and blocks $s way.",sizeof(buf2));
   
   if ((IS_NPC(ch) && (IS_POLICE(ch))) || (GET_TRUST(ch) >= TRUST_DEMIGOD) ||
       (IS_AFFECTED(ch, AFF_SNEAK)))

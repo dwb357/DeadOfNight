@@ -6,9 +6,9 @@
 *		      robert@diku.dk (Robert Martin-Legene),             *
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2000/10/18 23:16:53 $						  *
-*  $Revision: 1.11 $							  *
+*  $Author: smith $							  *
+*  $Date: 2001/12/09 14:23:28 $						  *
+*  $Revision: 1.12 $							  *
 \************************************************************************/
 
 #include "config.h"
@@ -139,7 +139,7 @@ void do_whod (struct char_data *ch, const char *arg, int cmd)
   if (!*buf) {
     send_to_char("Current WHOD mode:\n\r------------------\n\r", ch);
     sprintbit((long) whod_mode,modes, buf);
-    strcat(buf,"\n\r");
+    strncat(buf,"\n\r",sizeof(buf));
     send_to_char(buf,ch);
     return;
   }
@@ -148,10 +148,10 @@ void do_whod (struct char_data *ch, const char *arg, int cmd)
     send_to_char("That mode does not exist.\n\rAvailable modes are:\n\r", ch);
     *buf='\0';
     for (bit = 0; *modes [bit] != '\n'; bit++) {
-      strcat(buf,modes[bit]);
-      strcat(buf," ");
+      strncat(buf,modes[bit],sizeof(buf));
+      strncat(buf," ",sizeof(buf));
     }
-    strcat(buf,"\n\r");
+    strncat(buf,"\n\r",sizeof(buf));
     send_to_char(buf,ch);
     return;
   }
@@ -339,14 +339,14 @@ void whod_loop(void)
 		        tmp[0]='\0';
 			if (IS_SET((SHOW_LEVEL | SHOW_CLASS),whod_mode))
 			{
-			    strcat(buf,"[");
+			    strncat(buf,"[",sizeof(buf));
 			    if (!IS_SET(SHOW_WIZLEVEL,whod_mode) &&
 				(GET_MAX_LEVEL(ch) >= WIZ_MIN_LEVEL))
 			    {
 				if (IS_SET(SHOW_LEVEL,whod_mode) &&
 				    IS_SET(SHOW_CLASS,whod_mode))
-				    strcat(tmp,"-GOD-");
-				else strcat(tmp,"GOD");
+				    strncat(tmp,"-GOD-",sizeof(buf));
+				else strncat(tmp,"GOD",sizeof(buf));
 			    }
 			    else
 			    {
@@ -359,43 +359,43 @@ void whod_loop(void)
 				    {
 				      snprintf(tmpbuf,sizeof(tmpbuf),
 					       "%c",clss[i]);
-				      strcat(tmp,tmpbuf);
+				      strncat(tmp,tmpbuf,sizeof(tmp));
 				    }
 				  }
 				}
 				if (IS_SET(SHOW_CLASS,whod_mode) &&
 				    IS_SET(SHOW_LEVEL,whod_mode))
 				{
-				    strcat(tmp," ");
+				    strncat(tmp," ",sizeof(tmp));
 				}
 				if (IS_SET(SHOW_LEVEL,whod_mode))
 				{
 				  snprintf(tmpbuf,sizeof(tmpbuf),
 					   "%2d",GET_MAX_LEVEL(ch));
-				  strcat(tmp,tmpbuf);
+				  strncat(tmp,tmpbuf,sizeof(tmp));
 				}
 			    }
 			    spaces=(8-strlen(tmp))/2;
          		    for(i=1;i<(8-spaces-(int)strlen(tmp));i++)
-			      strcat(buf," ");
-			    strcat(buf,tmp);
+			      strncat(buf," ",sizeof(buf));
+			    strncat(buf,tmp,sizeof(buf));
 			    for(i=1;i<spaces;i++)
-			      strcat(buf," ");
-			    strcat(buf,"] ");
+			      strncat(buf," ",sizeof(buf));
+			    strncat(buf,"] ",sizeof(buf));
 			}
 
 			if(IS_SET(SHOW_NAME,whod_mode))
 			{
 			  snprintf(tmp,sizeof(tmp),"%-16s",GET_REAL_NAME(ch));
-			  strcat(buf,tmp);
+			  strncat(buf,tmp,sizeof(buf));
 			}
 			
 			    
 
 			if (IS_SET(SHOW_TITLE,whod_mode))
 			{
-			    strcat(buf," ");
-			    strcat(buf,GET_TITLE(ch));
+			    strncat(buf," ",sizeof(buf));
+			    strncat(buf,GET_TITLE(ch),sizeof(buf));
 			}
 			if (IS_SET(SHOW_SITE,whod_mode))
 			{
@@ -409,10 +409,10 @@ void whod_loop(void)
 				       " [ ** Unknown ** ]");
 			  else
 			    snprintf(tmp,sizeof(tmp)," [ ** Unknown ** ]");
-			  strcat(buf,tmp);
+			  strncat(buf,tmp,sizeof(buf));
 			}
 	      
-			strcat(buf,"\n\r");
+			strncat(buf,"\n\r",sizeof(buf));
 			if (GET_MAX_LEVEL(ch) >= WIZ_MIN_LEVEL)
 			    gods++;
 			else
@@ -425,7 +425,7 @@ void whod_loop(void)
 	    END;
 	    snprintf(tmp,sizeof(tmp),
 		     "\n\rPlayers : %d     Gods : %d\n\r\n\r",players,gods);
-	    strcat(buf, tmp);
+	    strncat(buf, tmp,sizeof(buf));
 	
 	    WRITE(newdesc,buf);
 

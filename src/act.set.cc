@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: sedmonds $
-*  $Date: 2001/12/20 22:29:02 $
-*  $Revision: 1.46 $
+*  $Date: 2001/12/21 18:34:13 $
+*  $Revision: 1.47 $
 */
 
 #include "config.h"
@@ -538,7 +538,7 @@ static int var_name(struct char_data* ch,
 	       (repl != buf) && (repl[-1] != ' '))
 		*repl++ = ' ';
 
-	    strcpy(repl, GET_REAL_NAME(ch));
+	    strncpy(repl, GET_REAL_NAME(ch),sizeof(buf)-(repl-buf));
 	    while(*repl)
 		repl++;
 
@@ -559,7 +559,7 @@ static int var_name(struct char_data* ch,
 	{
 	    if(GET_TRUST(ch) < TRUST_GOD)
 		*repl++ = ' ';
-	    strcpy(repl, GET_REAL_NAME(ch));
+	    strncpy(repl, GET_REAL_NAME(ch),sizeof(buf)-(repl-buf));
 	}
 
 	if(strlen(buf) > MAX_NAME_LEN)

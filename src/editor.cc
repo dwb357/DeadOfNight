@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:03 $
-*  $Revision: 1.10.2.1 $
+*  $Date: 2002/01/14 06:20:34 $
+*  $Revision: 1.11 $
 */
 
 #include "config.h"
@@ -59,7 +59,7 @@ void editor_prompt(struct descriptor_data* point)
 		    if(*editorStrPtr == '\n') editor_line_count++;
 	}
     
-	sprintf(promptbuf, "%02d] ", editor_line_count);
+	snprintf(promptbuf, sizeof(promptbuf), "%02d] ", editor_line_count);
  	  
 	write_to_descriptor(point->descriptor, promptbuf);
     }
@@ -219,6 +219,7 @@ void editor_list_lines(struct descriptor_data* d,
     int line_count, look_at;
     char *lines[512];
     char_data* d_char = d->character;
+    int bufsize;
     
     line_count = split_lines(d, lines, sizeof(lines) / sizeof(*lines));
     if(line_count <= 0)
@@ -226,28 +227,34 @@ void editor_list_lines(struct descriptor_data* d,
 
     bound_check(line_count, &lineNo1, &lineNo2, TRUE);
 	
-    if(withPause)
+    if(withPause) {
 	ptr = bigbuf;
-    else
+	bufsize = sizeof(bigbuf);
+	ptr='\0';
+    }
+    else {
 	ptr = buf;
+	bufsize = sizeof(buf);
+    }
     
     
     for(look_at = lineNo1 ; look_at <= lineNo2 ; ++look_at)
     {
 	if(withNumbers)
-	    sprintf(ptr, "%2d] %s\n\r", look_at + 1, lines[look_at]);
+	    snprintf(ptr, bufsize, "%s%2d] %s\n\r", ptr, look_at + 1, lines[look_at]);
 	else
-	    sprintf(ptr, "%s\n\r", lines[look_at]);
+	    snprintf(ptr, bufsize, "%s%s\n\r", ptr, lines[look_at]);
 
-	if(withPause)
-	    ptr += strlen(ptr);
-	else if(d_char)
+	if(withPause) {
+	}
+	else if(d_char) {
 	    send_to_char(ptr, d_char);
+	    ptr='\0';
+	}
     }
 
     if(withPause)
     {
-	*ptr = 0;
 	page_string(d, bigbuf, 0);
     }
 
@@ -378,18 +385,15 @@ int merge_lines(struct descriptor_data* d, char** lines, int line_cnt)
 	ptr = buf = new char[size + 1];
     else
 	return 0;
-    
+    *ptr = 0;    
     for(i = 0 ; i < line_cnt ; ++i)
 	if(lines[i])
 	{
-	    strcpy(ptr, lines[i]);
-	    ptr += strlen(lines[i]);
-	    *ptr++ = '\n';
-	    *ptr++ = '\r';
+	    strncat(ptr, lines[i],size+1);
+	    strncat(ptr, "\n\r",size +1);
 	    FREE(lines[i]);
 	}
 
-    *ptr = 0;
 
     if(d->sstr)
     {

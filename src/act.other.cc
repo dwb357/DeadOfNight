@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/12/20 21:07:24 $
-*  $Revision: 1.79 $
+*  $Author: smith $
+*  $Date: 2002/01/14 06:20:34 $
+*  $Revision: 1.80 $
 ************************************************************************* */
 
 #include "config.h"
@@ -141,10 +141,10 @@ void do_junk(COMMAND_ARGS)
   if (*targ) {
     if (getall(targ,newarg)) {
       num = -1;
-      strcpy(targ,newarg);
+      strncpy(targ,newarg,sizeof(targ));
     } else if ((p = getabunch(targ,newarg)) != 0) {
       num = p;                     
-      strcpy(targ,newarg);
+      strncpy(targ,newarg,sizeof(targ));
     } else {
       num = 1;  
     }
@@ -401,13 +401,13 @@ void do_afk(COMMAND_ARGS)
     {
         send_to_char("You are now AFK.\n\r", ch);
         SET_BIT(ch->flags, PLR_AFK);
-        strcpy(message, "$n steps away from the keyboard.");
+        strncpy(message, "$n steps away from the keyboard.",sizeof(message));
     }
     else 
     {
         send_to_char("You return to the keyboard.\n\r", ch);
         REMOVE_BIT(ch->flags, PLR_AFK);
-        strcpy(message, "$n returns to the keyboard.");
+        strncpy(message, "$n returns to the keyboard.", sizeof(message));
     }   
         
     CHAR_IN_CHARLIST(v, real_roomp(ch->in_room)->people)

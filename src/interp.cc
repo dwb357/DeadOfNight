@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/12/14 22:25:26 $
-*  $Revision: 1.98 $
+*  $Author: smith $
+*  $Date: 2002/01/14 06:20:35 $
+*  $Revision: 1.99 $
 */
 
 #include "config.h"
@@ -194,7 +194,7 @@ void command_interpreter(char_data *ch, char *argument, int expand)
        word of ' doesn't get lowercased */
     if(*input == '\'')
     {
-	strcpy(command, "say");
+	strncpy(command, "say",sizeof(command));
 	arg = input + 1;
     }
     else

@@ -5,8 +5,8 @@
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:06 $
-*  $Revision: 1.61.2.1 $
+*  $Date: 2002/01/14 06:20:35 $
+*  $Revision: 1.62 $
  ************************************************************************* */
 
 #include "config.h"
@@ -403,15 +403,15 @@ void say_spell( char_data *ch, spell_info* spell)
     {"v", "z"},{"w","x"},{"x","n"},{"y","l"},{"z","k"}, {"",""}
   };
 
-  strcpy(buf, "");
-  strcpy(splwd, spell->name);
+  strncpy(buf, "",sizeof(buf));
+  strncpy(splwd, spell->name,sizeof(splwd));
 
   offs = 0;
 
   while(*(splwd+offs)) {
     for(j=0; *(syls[j].org); j++)
       if (strncmp(syls[j].org, splwd+offs, strlen(syls[j].org))==0) {
-	strcat(buf, syls[j].repl);
+	strncat(buf, syls[j].repl,sizeof(buf));
 	if (strlen(syls[j].org))
 	  offs+=strlen(syls[j].org);
 	else

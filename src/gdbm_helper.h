@@ -25,7 +25,7 @@ public:
     GDBM_Datum(const char* string) {
 	dsize = strlen(string);
 	dptr = (char*) malloc(dsize + 1);
-	strcpy(dptr, string);
+	strncpy(dptr, string, dsize+1);
     }
     GDBM_Datum(const GDBM_Datum& src) {
 	dsize = src.dsize;
@@ -75,7 +75,7 @@ public:
 
 	dsize = strlen(value);
 	dptr = (char*) malloc(dsize + 1);
-	strcpy(dptr, value);
+	strncpy(dptr, value, dsize + 1);
 
 	return *this;
     }

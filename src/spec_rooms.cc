@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:21:13 $
-*  $Revision: 1.65.2.2 $
+*  $Date: 2002/01/14 06:20:35 $
+*  $Revision: 1.66 $
 */
 #include "config.h"
 
@@ -318,8 +318,8 @@ int pray_for_items(room_data* rp, char_data *ch,
   
     key_room = 1 + rp->number;
   
-    strcpy(buf, "item_for_");
-    strcat(buf, GET_NAME(ch));
+    strncpy(buf, "item_for_",sizeof(buf));
+    strncat(buf, GET_NAME(ch),sizeof(buf));
   
     gold = 0;
     found = FALSE;

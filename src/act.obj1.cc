@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/24 09:29:15 $
-*  $Revision: 1.40 $
+*  $Date: 2002/01/14 06:20:34 $
+*  $Revision: 1.41 $
 ************************************************************************* */
 
 #include "config.h"
@@ -269,10 +269,10 @@ void do_get(COMMAND_ARGS)
 	found = FALSE;
 	fail = FALSE;
 	if (getall(arg1,newarg)) {
-	    strcpy(arg1,newarg);
+	    strncpy(arg1,newarg,sizeof(arg1));
 	    num = -1;
 	} else if ((p = getabunch(arg1,newarg)) != 0) {
-	    strcpy(arg1,newarg);
+	    strncpy(arg1,newarg,sizeof(arg1));
 	    num = p;
 	} else {
 	    num = 1;
@@ -357,10 +357,10 @@ void do_get(COMMAND_ARGS)
 		    num = 0;
 		} else if (getall(arg1,newarg)) {
 		    num = -1;
-		    strcpy(arg1,newarg);
+		    strncpy(arg1,newarg,sizeof(arg1));
 		} else if ((p = getabunch(arg1,newarg)) != 0) {
 		    num = p;                     
-		    strcpy(arg1,newarg);
+		    strncpy(arg1,newarg,sizeof(arg1));
 		} else {
 		    num = 1;
 		}
@@ -520,10 +520,10 @@ void do_drop(COMMAND_ARGS)
 	    /* &&&&&& */
 	    if (getall(targ, newarg)) {
 		num = -1;
-		strcpy(targ, newarg);
+		strncpy(targ, newarg,sizeof(targ));
 	    } else if ((p = getabunch(argument,newarg)) != 0) {
 		num = p;                     
-		strcpy(targ,newarg);
+		strncpy(targ,newarg,sizeof(targ));
 	    } else {
 		num = 1;  
 	    }
@@ -620,12 +620,12 @@ void do_put(COMMAND_ARGS)
 	if (getall(arg1, newarg)) 
 	{
 	    num = -1;
-	    strcpy(arg1, newarg);
+	    strncpy(arg1, newarg,sizeof(arg1));
 	}
 	else if ((p = getabunch(arg1,newarg)) != 0) 
 	{
 	    num = p;                     
-	    strcpy(arg1, newarg);
+	    strncpy(arg1, newarg,sizeof(arg1));
 	}
 	else
 	    num = 1;  
@@ -927,12 +927,12 @@ void do_give(COMMAND_ARGS)
 	if (getall(obj_name,newarg)) 
 	{
 	    num = -1;
-	    strcpy(obj_name,newarg);
+	    strncpy(obj_name,newarg,sizeof(obj_name));
 	}
 	else if ((p = getabunch(obj_name,newarg)) != 0) 
 	{
 	    num = p;                     
-	    strcpy(obj_name,newarg);
+	    strncpy(obj_name,newarg,sizeof(obj_name));
 	}
 	else
 	    num = 1;  

@@ -1,9 +1,9 @@
 /*************************************************************************
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:18 $
-*  $Revision: 1.4 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.5 $
  ************************************************************************* */
 
 #include "config.h"
@@ -69,7 +69,7 @@ void base_special_procedure::set_defaults(option_list* options)
 	    if(o->mDef.mStr)
 	    {
 		CREATE(this->*o->mVar.mStr, char, strlen(o->mDef.mStr) + 1);
-		strcpy(this->*o->mVar.mStr, o->mDef.mStr);
+		strncpy(this->*o->mVar.mStr, o->mDef.mStr, strlen(o->mDef.mStr) + 1);
 	    }
 	    else
 		this->*o->mVar.mStr = 0;
@@ -143,7 +143,7 @@ bool base_special_procedure::parse_int(const char* option, const char* arg, opti
 bool base_special_procedure::parse_str(const char* option, const char* arg, option_list* o)
 {
     CREATE(this->*o->mVar.mStr, char, strlen(arg) + 1);
-    strcpy(this->*o->mVar.mStr, arg);
+    strncpy(this->*o->mVar.mStr, arg, strlen(arg) + 1);
 
     return true;
 }

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/26 09:55:05 $
-*  $Revision: 1.53.2.2 $
+*  $Date: 2002/01/14 06:20:35 $
+*  $Revision: 1.54 $
 */
 #include "config.h"
 
@@ -411,12 +411,12 @@ void slam_into_wall( struct char_data *ch, struct room_direction_data *exitp)
   
   if (exitp->keyword && *exitp->keyword) {
     if (IS_SET(exitp->exit_info, EX_SECRET)) {
-      strcpy(doorname, "wall");
+      strncpy(doorname, "wall",sizeof(doorname));
     } else {
-      strcpy(doorname, fname(exitp->keyword));
+      strncpy(doorname, fname(exitp->keyword),sizeof(doorname));
     }
   } else {
-    strcpy(doorname, "barrier");
+    strncpy(doorname, "barrier",sizeof(doorname));
   }
   print_ch(ch, "You slam against the %s with no effect\n\r", doorname);
   send_to_char("OUCH!  That REALLY Hurt!\n\r", ch);

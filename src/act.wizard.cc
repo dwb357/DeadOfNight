@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/01/08 01:53:32 $
-*  $Revision: 1.181 $
+*  $Author: smith $
+*  $Date: 2002/01/14 06:20:34 $
+*  $Revision: 1.182 $
 ************************************************************************* */
 
 #include "config.h"
@@ -369,7 +369,7 @@ void do_passwd(COMMAND_ARGS)
    }
    else
    {
-       strcpy(npasswd, name);
+       strncpy(npasswd, name,sizeof(npasswd));
        player = ch;
    }
    
@@ -452,7 +452,7 @@ void do_instazone(COMMAND_ARGS)
 				arg1 = ObjVnum(item);
 				arg2 = obj_index[item->item_number].number;
 				arg3 = j;
-				strcpy(buf, OBJ_SHORT(item));
+				strncpy(buf, OBJ_SHORT(item),sizeof(buf));
 				Zwrite(fp, com,1,arg1, arg2, arg3, 
 				       buf);
 				RecZwriteObj(fp, item);
@@ -576,7 +576,7 @@ void do_rload(COMMAND_ARGS)
   }
 
   if (sscanf(argument,"%d %d %s", &start, &end, fname) < 3)
-    strcpy(fname, GET_IDENT(ch));
+    strncpy(fname, GET_IDENT(ch),sizeof(fname));
       
   if ((start <= end) && (start != -1) && (end != -2)) {
     RoomLoad(ch,start,end,fname);
@@ -598,7 +598,7 @@ void do_rsave(COMMAND_ARGS)
 	return;
     }
     if (sscanf(argument,"%d %d %s", &start, &end, fname) < 3)
-	strcpy(fname, GET_IDENT(ch));
+	strncpy(fname, GET_IDENT(ch),sizeof(fname));
 
     if(strchr(fname, '/'))
     {
@@ -1534,7 +1534,7 @@ void do_stat(COMMAND_ARGS)
 	    }
 	    sb.append("----------\n\r");
 	} else {
-	    strcpy(buf,"Extra description keyword(s): None\n\r");
+	    strncpy(buf,"Extra description keyword(s): None\n\r",sizeof(buf));
 	    sb.append(buf);
 	}
       
@@ -2850,12 +2850,12 @@ void do_make(COMMAND_ARGS)
 	act("$n waves $s hands and out of the smoke steps $N!",
 	    TRUE, ch, 0, victim, TO_ROOM);
     } else {
-        strcpy(buf, "Usage: load (object|mobile) (number|name)\n\r"
-                        "       load room start [end [filename]]\n\r");
+        strncpy(buf, "Usage: load (object|mobile) (number|name)\n\r"
+                        "       load room start [end [filename]]\n\r",sizeof(buf));
         if(GET_TRUST(ch) > TRUST_GRGOD)
-                strcat(buf, "       load file <filename>\n\r");
+                strncat(buf, "       load file <filename>\n\r",sizeof(buf));
         if(GET_TRUST(ch) > TRUST_LORD)
-                strcat(buf, "       load player <player_name>\n\r");
+                strncat(buf, "       load player <player_name>\n\r",sizeof(buf));
         send_to_char(buf, ch);
     }
 }

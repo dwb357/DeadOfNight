@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.18 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.19 $
 */
 
 #include "config.h"
@@ -58,7 +58,7 @@ void string_block::append(const char *str)
     
     require(cur + slen + 1);
 
-    strcpy(data + cur, str);
+    strncpy(data + cur, str, slen+1);
     cur += slen;
 }
 

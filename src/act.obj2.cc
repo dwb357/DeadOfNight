@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/26 16:21:11 $
-*  $Revision: 1.56.2.2 $
+*  $Date: 2002/01/14 06:20:34 $
+*  $Revision: 1.57 $
 ************************************************************************* */
 
 #include "config.h"
@@ -81,7 +81,7 @@ void name_from_drinkcon(obj_data *obj)
 	while(isspace(*ptr))
 	    ptr++;
 
-	strcat(buf, ptr);
+	strncat(buf, ptr,sizeof(buf));
 	
 	obj->name = buf;
     }

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/13 21:56:20 $
-*  $Revision: 1.17 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.18 $
 ************************************************************************ */
 
 #include "config.h"
@@ -139,7 +139,7 @@ void string_add(struct descriptor_data *d, char *str)
     terminator = 0;
     
     /* determine if this is the terminal string, and truncate if so */
-    strcpy(buf, str);
+    strncpy(buf, str,sizeof(buf));
     len = strlen(buf);
     
     if((len > 0) && (buf[len - 1] == '@'))
@@ -174,7 +174,7 @@ void string_add(struct descriptor_data *d, char *str)
         else
 	{
 	    RECREATE(*d->str, char, olen + len + 1);
-	    strcpy(*d->str + olen, buf);
+	    strncpy(*d->str + olen, buf, len+1);
 	}
 
     }
@@ -186,8 +186,8 @@ void string_add(struct descriptor_data *d, char *str)
 	{
 	    char temp[olen + len + 1];
 
-	    strcpy(temp, *d->sstr);
-	    strcpy(temp + olen, buf);
+	    strncpy(temp, *d->sstr,sizeof(temp));
+	    strncpy(temp + olen, buf,sizeof(temp)-olen);
 
 	    *d->sstr = temp;
 	}
@@ -266,7 +266,7 @@ void edit_string(
 	}
 	
 	CREATE(*target, char, strlen(source) + 1);
-	strcpy(*target, source);
+	strncpy(*target, source, strlen(source)+1);
 
 	send_to_char("Ok.\n\r", ch);
     }
@@ -634,7 +634,7 @@ void do_edit(COMMAND_ARGS)
 	break;
     
     case 4:
-	strcpy(dirstr, "");
+	strncpy(dirstr, "",sizeof(dirstr));
 	dflags = 0;
 	dkey = 0;
 	exroom = -1;
@@ -688,7 +688,7 @@ void do_edit(COMMAND_ARGS)
     
     case 5:
 	dir = -1;
-	strcpy(dirstr,"");
+	strncpy(dirstr,"",sizeof(dirstr));
 	sscanf(string,"%s", dirstr);
 	if((dir = search_block(dirstr, dirs, 0)) == -1)
 	{
@@ -737,7 +737,7 @@ void do_edit(COMMAND_ARGS)
 	break;
 
     case 7:
-	strcpy(dirstr, ""); rspeed = -1; rdir = -1;
+	strncpy(dirstr, "",sizeof(dirstr)); rspeed = -1; rdir = -1;
 	sscanf(string,"%s %d", dirstr, &rspeed);
 	if((rdir = search_block(dirstr, dirs, 0)) == -1)
 	{

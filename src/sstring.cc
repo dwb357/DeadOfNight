@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/05/26 03:01:30 $
-*  $Revision: 1.11 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.12 $
  */
 
 #include "config.h"
@@ -174,7 +174,7 @@ sstring_ref::sstring_ref(const char* src)
 {
     mLength = strlen(src) + 1;
     mData = new char[mLength];
-    strcpy(mData, src);
+    strncpy(mData, src,mLength);
     mLinks = 0;
 }
 
@@ -182,7 +182,7 @@ sstring_ref::sstring_ref(const sstring_ref& src)
 {
     mLength = src.mLength;
     mData = new char[mLength];
-    strcpy(mData, src.mData);
+    strncpy(mData, src.mData,mLength);
     mLinks = 0;
 }
 

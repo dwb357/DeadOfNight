@@ -4,9 +4,9 @@
 *         Controls earthquakes now too.                                   *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2001/12/09 14:23:28 $						  *
-*  $Revision: 1.28 $							  *
+*  $Author: sedmonds $							  *
+*  $Date: 2001/12/20 21:07:25 $						  *
+*  $Revision: 1.29 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -149,15 +149,15 @@ void another_hour(int mode)
 
 	case 22 :
 	    if (moontype < 4) {
-		strcpy(moon, "new");
+		strncpy(moon, "new",sizeof(moon));
 	    } else if (moontype < 12) {
-		strcpy(moon, "waxing");
+		strncpy(moon, "waxing",sizeof(moon));
 	    } else if (moontype < 20) {
-		strcpy(moon, "full");
+		strncpy(moon, "full",sizeof(moon));
 	    } else  if (moontype < 28) {
-		strcpy(moon, "waning");
+		strncpy(moon, "waning",sizeof(moon));
 	    } else {
-		strcpy(moon, "new");
+		strncpy(moon, "new",sizeof(moon));
 	    }
 	    snprintf(buf, sizeof(buf), "The %s moon rises in the eastern horizon.\n\r",moon);
 	    send_to_outdoor(buf);
