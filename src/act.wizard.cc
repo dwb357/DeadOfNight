@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/03 03:16:12 $
-*  $Revision: 1.118 $
+*  $Date: 1998/03/03 23:59:03 $
+*  $Revision: 1.119 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2704,6 +2704,10 @@ void do_make(struct char_data *ch, char *argument, int cmd)
 	    motd.load(MOTD_FILE);
 	    motd_time = file_mtime(MOTD_FILE);
 	    send_to_char("MOTD re-loaded.\n\r", ch);
+	} else if(is_abbrev(num, "imotd")) {
+	    motd.load(IMOTD_FILE);
+	    motd_time = file_mtime(IMOTD_FILE);
+	    send_to_char("IMOTD re-loaded.\n\r", ch);
 	} else if(is_abbrev(num, "help")) {
 	    help.load(HELP_PAGE_FILE);
 	    send_to_char("Help re-loaded.\n\r", ch);

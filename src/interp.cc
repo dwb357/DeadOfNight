@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/03 03:16:18 $
-*  $Revision: 1.67 $
+*  $Date: 1998/03/03 23:59:09 $
+*  $Revision: 1.68 $
 */
 
 #include "config.h"
@@ -771,7 +771,7 @@ int show_motd(struct descriptor_data* d)
 
 int show_imotd(struct descriptor_data* d)
 {
-    if(d->character->imotd < imotd_time)
+    if(GET_TRUST(d->character) && (d->character->imotd < imotd_time))
     {
 	d->character->imotd = imotd_time;
 	imotd.send(d);
