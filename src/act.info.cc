@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/14 23:43:32 $
-*  $Revision: 1.82.2.3 $
+*  $Date: 1997/06/25 06:21:50 $
+*  $Revision: 1.88 $
  ***************************************************************************/
 
 #include "config.h"
@@ -535,7 +535,7 @@ void show_char_to_char(struct char_data *i,
 		strcat(buffer," is lying here, mortally wounded.");
 		break;
 	    case POSITION_DEAD: 
-		strcat(buffer," is lying here, dead.");
+		strcat(buffer," is lying here, almost dead.");
 		break;
 	    case POSITION_STANDING:
                 if(IS_AFFECTED(i, AFF_FLYING))
@@ -1553,8 +1553,6 @@ void do_score(struct char_data *ch, char *argument, int)
 	  
 	send_to_char("\n\r", ch);
     }
-  
-    print_ch(ch,"This ranks you as %s %s.\n\r", GET_NAME(ch), GET_TITLE(ch));
   
     playing_time = real_time_passed((time(0)-ch->logon) +
 				    ch->played, 0);
