@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/23 06:10:06 $
-*  $Revision: 1.23 $
+*  $Date: 1998/11/05 01:33:19 $
+*  $Revision: 1.24 $
 ************************************************************************* */
 
 #include "config.h"
@@ -107,32 +107,40 @@ bool get_object(struct char_data* ch,
 		struct obj_data* sub_object,
 		bool hide_from_others)
 {
-  /*
-    check for a trap (traps fire often)
+    /*
+      check for a trap (traps fire often)
     */
-  if(!IsLevelOk(ch, obj, false))
-    return FALSE;
+    if(!IsLevelOk(ch, obj, false))
+	return FALSE;
   
-  if (CheckForAnyTrap(ch, obj)) 
-    return FALSE;
+    if (CheckForAnyTrap(ch, obj)) 
+	return FALSE;
 
-  if ((IS_CARRYING_N(ch) + 1) > CAN_CARRY_N(ch)) {
-    print_ch(ch, "%s : You can't carry that many items.\n\r", OBJ_SHORT(obj));
-    return FALSE;
-  }
+    // bypass normal carrying restrictions for money
+    if(obj->type_flag != ITEM_MONEY) 
+    {
+	if ((IS_CARRYING_N(ch) + 1) > CAN_CARRY_N(ch)) 
+	{
+	    print_ch(ch, "%s : You can't carry that many items.\n\r", 
+		     OBJ_SHORT(obj));
+	    return FALSE;
+	}
 
-  if ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) > CAN_CARRY_W(ch)) {
-    print_ch(ch,"%s : You can't carry that much weight.\n\r", 
-	     OBJ_SHORT(obj));
-    return FALSE;
-  }
-  
-  if (!CAN_WEAR(obj,ITEM_TAKE) && (GET_TRUST(ch)<=TRUST_SAINT)) {
-    send_to_char("You can't take that!\n\r", ch);
-    return FALSE;
-  }
+	if ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) > CAN_CARRY_W(ch)) 
+	{
+	    print_ch(ch,"%s : You can't carry that much weight.\n\r", 
+		     OBJ_SHORT(obj));
+	    return FALSE;
+	}
+    }
 
-  return get(ch, obj, sub_object, hide_from_others);
+    if (!CAN_WEAR(obj,ITEM_TAKE) && (GET_TRUST(ch)<=TRUST_SAINT)) 
+    {
+	send_to_char("You can't take that!\n\r", ch);
+	return FALSE;
+    }
+
+    return get(ch, obj, sub_object, hide_from_others);
 }
 
 void do_get(struct char_data *ch, char *argument, int cmd)
