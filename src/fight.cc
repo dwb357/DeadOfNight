@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/09/27 04:42:16 $
-*  $Revision: 1.245 $
+*  $Author: dwb $
+*  $Date: 2001/10/29 04:04:38 $
+*  $Revision: 1.245.2.1 $
 */
 
 #include "config.h"
@@ -1616,7 +1616,8 @@ bool dance_check(char_data* attack, char_data* vict, int type)
 	
     if(!NewSkillSave(vict, attack, SKILL_DANCE, mod, 0))
     {
-	if(!NewSkillSave(vict, attack, SKILL_DANCE, mod, 0))
+	if(!NewSkillSave(vict, attack, SKILL_DANCE, mod, 0)
+		&& vict->in_room==attack->in_room)
 	{
 	    ring_log(NULL, "dance: %s return %s\n", GET_NAME(vict), GET_NAME(attack));
 	    act("You skillfully return $N's attack.",
