@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/23 08:36:24 $
-*  $Revision: 1.39 $
+*  $Date: 1998/11/05 01:33:23 $
+*  $Revision: 1.40 $
 ************************************************************************* */
 
 #include "config.h"
@@ -652,6 +652,10 @@ void close_socket(descriptor_data *d)
 	    extract_char(d->character);
 	}
     }
+
+    descriptor_list.erase(d);
+
+    delete_list.push_back(d);
 }
 
 
