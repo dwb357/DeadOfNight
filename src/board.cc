@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/10/18 03:36:53 $
-*  $Revision: 1.28.2.1 $
+*  $Date: 2000/10/18 23:16:50 $
+*  $Revision: 1.29 $
 */
 
 #include "config.h"
@@ -511,13 +511,10 @@ bool Board::check_limits(char_data* ch, int min)
     else
 	level = GET_TRUST(ch);
 
-// if -builder is on proc line, check if its a builder or a god, otherwise
-// check if level (trust, or glevel) is less than specified
-    if( mBuilder ? !IS_SET(ch->flags, PLR_BUILDER) && !IS_GOD(ch) :
-       (level < min) )
-/*
-    if((mBuilder && !IS_SET(ch->flags, PLR_BUILDER) && !IS_GOD(ch)) ||
-       (level < min)) */
+    // if the builder flag is set they must either be a builder or an
+    // immortal.  In any case, check that their level is sufficient.
+    if((mBuilder && !IS_SET(ch->flags, PLR_BUILDER) && !IS_GOD(ch))
+       || (level < min))
     {
 	send_to_char("You don't have the authority to do that.\n\r", ch);
 	return 0;
