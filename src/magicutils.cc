@@ -3,9 +3,9 @@
 *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:50 $
-*  $Revision: 1.35 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -201,7 +201,7 @@ void identify(char_data* ch, obj_data* obj) {
 
     send_to_char("You feel informed:\n\r", ch);
 
-    print_ch(ch, "Object '%s', Item type: ", OBJ_NAME(obj));
+    print_ch(ch, "Object '%s', Item type: ", OBJ_NAME(obj).c_str());
     snprinttype(GET_ITEM_TYPE(obj),item_types,buf,sizeof(buf));
     send_to_char(buf, ch);
     send_to_char("\n\r", ch);

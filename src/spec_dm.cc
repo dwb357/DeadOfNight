@@ -60,7 +60,7 @@ public:
     int		min_affect;
     experience_t exp;
     int		gold;
-    sstring_t	demand;
+    const char*	demand;
     int		obj_count;
     dm_obj_info	obj_info[MAX_DM_OBJ];
 };

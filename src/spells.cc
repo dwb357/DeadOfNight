@@ -62,16 +62,16 @@ public:
                     send_to_char(error, ch);
                 else if(obj) {
                     if (obj->type_flag != ITEM_CONTAINER) {
-                        print_ch(ch,"%s is not a container.\n\r ",OBJ_NAME(obj));
+                        print_ch(ch,"%s is not a container.\n\r ",OBJ_NAME(obj).c_str());
                     } else if (!IS_SET(obj->value[1], CONT_CLOSED)) {
                         print_ch(ch, "Silly! %s isn't even closed!\n\r ",
-                                 OBJ_NAME(obj));
+                                 OBJ_NAME(obj).c_str());
                     } else if (obj->value[2] < 0) {
-                        print_ch(ch,"%s doesn't have a lock...\n\r",OBJ_NAME(obj));
+                        print_ch(ch,"%s doesn't have a lock...\n\r",OBJ_NAME(obj).c_str());
                     } else if (!IS_SET(obj->value[1], CONT_LOCKED)) {
-                        print_ch(ch,"Hehe.. %s wasn't even locked.\n\r",OBJ_NAME(obj));
+                        print_ch(ch,"Hehe.. %s wasn't even locked.\n\r",OBJ_NAME(obj).c_str());
                     } else if (IS_SET(obj->value[1], CONT_PICKPROOF)) {
-                        print_ch(ch,"%s resists your magic.\n\r",OBJ_NAME(obj));
+                        print_ch(ch,"%s resists your magic.\n\r",OBJ_NAME(obj).c_str());
                     } else {
                         REMOVE_BIT(obj->value[1], CONT_LOCKED);
                         send_to_char("<Click>\n\r", ch);
@@ -163,7 +163,7 @@ REGISTER_SPELL(creation, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 
 class PolyType {
 public:
-    sstring_t name;
+    const char* name;
     int  level;
     int  number;
 };
@@ -238,7 +238,6 @@ public:
     }
 
     void polymorph(char_data *ch, char_data *mob) {
-        char buf[256];
         int room = ch->in_room;
 
         assert(ch);
@@ -273,8 +272,8 @@ public:
         start_eating(mob);
 
         /* combine names of poly and player */
-        snprintf(buf, sizeof(buf), "%s %s", GET_IDENT(mob), GET_IDENT(ch));
-        mob->name = buf;
+	mob->name += ' ';
+	mob->name += GET_IDENT(ch);
 
         /* set the polymorphed flag on the player */
         mob->mob_act=0;

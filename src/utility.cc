@@ -2,11 +2,11 @@
 *  file: utility.c, Utility module.                       Part of DIKUMUD *
 *  Usage: Utility procedures                                              *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
-*  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
+*  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/10/12 09:32:52 $						  *
-*  $Revision: 1.177 $							  *
+*  $Author$							  *
+*  $Date$						  *
+*  $Revision$							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -370,7 +370,7 @@ void GrowPlants(int nothing) {
             }
             obj_to_room(obj, plant->room);
             print_room(plant->room ,"All of a sudden, %s sprouts up!\n\r",
-                       OBJ_SHORT(obj));
+                       OBJ_SHORT(obj).c_str());
         }
     }
 
@@ -581,26 +581,24 @@ bool CAN_GO_HUMAN(room_data* rp, int door) {
 }
 
 int WeaponImmune(char_data *ch) {
-    if (IS_SET(IMM_NONMAG, ch->immune) ||
-            IS_SET(IMM_PLUS1, ch->immune) ||
-            IS_SET(IMM_PLUS2, ch->immune) ||
-            IS_SET(IMM_PLUS3, ch->immune) ||
-            IS_SET(IMM_PLUS4, ch->immune))
-        return(TRUE);
-    return(FALSE);
-
+    return (IS_SET(ch->immune, IMM_NONMAG) ||
+	    IS_SET(ch->immune, IMM_PLUS1) ||
+	    IS_SET(ch->immune, IMM_PLUS2) ||
+	    IS_SET(ch->immune, IMM_PLUS3) ||
+	    IS_SET(ch->immune, IMM_PLUS4));
 }
 
 int IsImmune(char_data *ch, int bit) {
-    return(IS_SET(bit, ch->immune));
+    return IS_SET(ch->immune, bit);
 }
 
 int IsResist(char_data *ch, int bit) {
-    return(IS_SET(bit, ch->resist));
+    // only resistant if NOT immune
+    return IS_SET(ch->resist, bit) && !IS_SET(ch->immune, bit);
 }
 
 int IsSusc(char_data *ch, int bit) {
-    return(IS_SET(bit, ch->susc));
+    return IS_SET(ch->susc, bit);
 }
 
 void WriteToImmort(const char *str, int level) {
@@ -830,7 +828,7 @@ void RoomSave(char_data *ch, int start, int end, const char *fname) {
     room_data	*rp;
     room_direction_data	*rdd;
 
-    snprintf(buf, sizeof(buf),  "world/%s", fname ? fname : GET_IDENT(ch));
+    snprintf(buf, sizeof(buf),  "world/%s", fname ? fname : GET_IDENT(ch).c_str());
 
     if ((fp = fopen(buf,"w")) == NULL) {
         send_to_char("Can't write to disk now..try later \n\r",ch);
@@ -868,7 +866,7 @@ void RoomSave(char_data *ch, int start, int end, const char *fname) {
         }
         temp[x] = '\0';
 
-        fprintf(fp,"#%ld\n%s~\n%s~\n",rp->number,rp->name.data(),temp);
+        fprintf(fp,"#%ld\n%s~\n%s~\n",rp->number,rp->name.c_str(),temp);
 
         if (!rp->tele_targ) {
             fprintf(fp,"%d %ld %d",rp->zone, rp->room_flags, rp->sector_type);
@@ -916,13 +914,15 @@ void RoomSave(char_data *ch, int start, int end, const char *fname) {
 
                 if (rdd->keyword) {
                     if (strlen(rdd->keyword)>0)
-                        fprintf(fp, "%s~\n",rdd->keyword.data());
+                        fprintf(fp, "%s~\n",rdd->keyword.c_str());
                 } else {
                     fprintf(fp, "~\n");
                 }
 
-                fprintf(fp, "%d %ld %ld\n",
-                        rdd->exit_info & ~EX_CLOSED, rdd->key, rdd->to_room);
+                fprintf(fp, "%lud %ld %ld\n",
+                        rdd->exit_info & ~EX_CLOSED,
+			rdd->key,
+			rdd->to_room);
             }
         }
 
@@ -936,12 +936,12 @@ void RoomSave(char_data *ch, int start, int end, const char *fname) {
             const char*	desc = 0;
             x = 0;
 
-            for(desc = (*exptr).description.data() ; *desc ; desc++)
+            for(desc = (*exptr).description.c_str() ; *desc ; desc++)
                 if(*desc != '\r')
                     temp[x++] = *desc;
             temp[x] = '\0';
 
-            fprintf(fp,"E\n%s~\n%s~\n", (*exptr).keyword.data(), temp);
+            fprintf(fp,"E\n%s~\n%s~\n", (*exptr).keyword.c_str(), temp);
         }
 
         fprintf(fp,"S\n");
@@ -959,7 +959,7 @@ void RoomLoad(char_data *ch, int start, int end, const char *fname) {
     char buf[256], *ptr;
     room_data *rp, *dummy;
 
-    snprintf(buf, sizeof(buf),  "world/%s", fname ? fname : GET_IDENT(ch));
+    snprintf(buf, sizeof(buf),  "world/%s", fname ? fname : GET_IDENT(ch).c_str());
 
     if ((fp = fopen(buf,"r")) == NULL) {
         send_to_char("You don't appear to have an area...\n\r",ch);
@@ -1343,8 +1343,8 @@ void SetHunting(char_data *ch, char_data *tch) {
 
     if (ch->hunt_info && IS_GOD(tch)) {
         print_ch(tch, ">>%s is hunting you from %s\n\r",
-                 GET_NAME(ch),
-                 real_roomp(ch->in_room)->name.data());
+                 GET_NAME(ch).c_str(),
+                 real_roomp(ch->in_room)->name.c_str());
     }
 
     queue_mobile_activity(ch);
@@ -1431,7 +1431,7 @@ void FighterMove(char_data *ch) {
     if (num == 2) {
         if (!GET_SKILL(ch, SKILL_BASH))
             SET_SKILL(ch, SKILL_BASH, 10 + GET_MAX_LEVEL(ch)*4);
-        do_bash(ch, (char*) GET_NAME(vict), 0);
+        do_bash(ch, GET_NAME(vict), 0);
     } else if (num == 1) {
         if ((!IS_SET(ch->mob_act,ACT_WIMPY)) ||
                 (number(1,15)==5)) {
@@ -2217,7 +2217,7 @@ void check_hostname(descriptor_data* d) {
     if(tmp_ch && tmp_ch->hostname != d->hostname) {
         if(tmp_ch->hostname)
             print_ch(tmp_ch, "\n\rLast connected from: %s\n\r",
-                     tmp_ch->hostname.data());
+                     tmp_ch->hostname.c_str());
 
         update_hostname(d);
     }
@@ -2267,9 +2267,8 @@ string_block wizlist;
 void boot_players(const char* dir) {
     /* generate index table for the player file */
 #define GODS_PER_LEVEL 5
-booted=false;
     static struct wiz_info {
-        sstring_t title;
+        const char* title;
         int number;
         sstring_t members[GODS_PER_LEVEL];
     }
@@ -2287,7 +2286,6 @@ booted=false;
             {	"Supreme Taco" 	},
             {	(const char*) 0		}
         };
-booted=true;
 
     char_data* ch;
     PlayerDir* pd;
@@ -2320,15 +2318,13 @@ booted=true;
                     int len = strlen(GET_NAME(ch)) + strlen(GET_TITLE(ch)) + 4;
 
                     line = new char[len];
-#ifndef USE_GC
 
+#ifndef USE_GC
                     mm_perm(line, 1);
 #endif
 
-                    snprintf(line, len, "%s %s\n\r", GET_NAME(ch), GET_TITLE(ch));
-booted=false;
+                    snprintf(line, len, "%s %s\n\r", GET_NAME(ch).c_str(), GET_TITLE(ch).c_str());
                     ptr->members[ptr->number++] = line;
-booted=true;
                     delete[] line;
                 }
             } else {
@@ -2744,19 +2740,15 @@ void ConditionMessages(char_data* ch) {
     }
 }
 
-int get_raw_con(char_data* ch) {
-    obj_data* char_eq[MAX_WEAR];
-
-    /* in order to get their RAW con we remove all equipment
-       and then disable any spells on them */
-    disable_equipment(ch, char_eq);
+int get_raw_con(char_data* ch) 
+{
+    /* in order to get their RAW con we remove all affects first */
     enable_affects(ch, false);
 
     int con = GET_CON(ch);
 
     /* reenable affects and equipment */
     enable_affects(ch, true);
-    enable_equipment(ch, char_eq);
 
     return con;
 }
@@ -2835,7 +2827,7 @@ void advance_level(char_data *ch, int clss) {
                bug then let 'em lose hps, but log why */
             if(add_hp <= 0) {
                 print_log("%s con(%d) losing %d hps at level",
-                          GET_REAL_NAME(ch), get_raw_con(ch), add_hp);
+                          GET_REAL_NAME(ch).c_str(), get_raw_con(ch), add_hp);
 
                 /* let them know why */
                 send_to_char("Your health is rapidly failing you.\n\r", ch);
@@ -2930,13 +2922,13 @@ void	CreateUndead(int room, int vnum) {
         zombie->mult_att = 1;
 
     // fix up the strings
-    snprintf(buf, sizeof(buf), "The corpse of %s", mob->short_descr.data());
+    snprintf(buf, sizeof(buf), "The corpse of %s", mob->short_descr.c_str());
     zombie->short_descr = buf;
 
     strncat(buf, " is here, slowly animating\n\r", sizeof(buf));
     zombie->long_descr = buf;
 
-    snprintf(buf, sizeof(buf), "corpse zombie %s", mob->name.data());
+    snprintf(buf, sizeof(buf), "corpse zombie %s", mob->name.c_str());
     zombie->name = buf;
 
     // now tone 'em down a bit
@@ -3100,7 +3092,7 @@ bool	can_carry_gold(char_data* ch, char_data* giver, int gold, bool verbose) {
             if((ch != giver) && (0 != giver))
                 print_ch(giver,
                          "%s can not possibly carry any more coins!\n\r",
-                         GET_NAME(ch));
+                         GET_NAME(ch).c_str());
         }
 
         return false;

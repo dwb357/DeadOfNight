@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:52 $
-*  $Revision: 1.135 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -1599,7 +1599,7 @@ int ThrowChar(char_data *ch, char_data *v, int dir) {
             stop_fighting(v);
         }
         print_ch(ch, "%s picks you up and throws you %s\n\r",
-                 GET_NAME(ch), (const char*) dirs[dir]);
+                 GET_NAME(ch).c_str(), dirs[dir]);
         old_room = v->in_room;
         char_from_room(v);
         char_to_room(v,(real_roomp(old_room))->dir_option[dir]->to_room);
@@ -3263,7 +3263,7 @@ int mob_hero_ring(char_data* targ, char_data *ch,
         act("$N smiles as $n bows to $M.",
             TRUE,ch,0,targ,TO_ROOM);
         snprintf(buf, sizeof(buf), "%s, I am looking for the hero of the land.",
-                 GET_REAL_NAME(ch));
+                 GET_REAL_NAME(ch).c_str());
         do_say(targ, buf, 0);
         do_say(targ, "Have you seen such a one?", 0);
         break;
@@ -3371,21 +3371,21 @@ int pawn_owner (char_data* owner, char_data *ch,
 
     switch(cmd) {
     case 56:
-        snprintf(buf, sizeof(buf),  "%s Sorry bud, I only BUY stuff!!", GET_REAL_NAME(ch));
+        snprintf(buf, sizeof(buf),  "%s Sorry bud, I only BUY stuff!!", GET_REAL_NAME(ch).c_str());
         do_tell(owner, buf, 19);
         break;
 
     case 58:
         only_argument((char *) arg, argm);
         if(!(*argm)) {
-            snprintf(buf, sizeof(buf),  "%s What do you want to value??", GET_REAL_NAME(ch));
+            snprintf(buf, sizeof(buf),  "%s What do you want to value??", GET_REAL_NAME(ch).c_str());
             do_tell(owner, buf, 19);
             return TRUE;
         }
 
         if (!( obj = get_obj_in_list_vis(ch, argm ,ch->carrying))) {
             snprintf(buf, sizeof(buf),  "%s You are not carrying that item!",
-                     GET_REAL_NAME(ch));
+                     GET_REAL_NAME(ch).c_str());
             do_tell(owner, buf, 19);
             return TRUE;
         }
@@ -3398,7 +3398,7 @@ int pawn_owner (char_data* owner, char_data *ch,
         if (!obj->contains.empty()) {
             snprintf(buf, sizeof(buf),
                      "%s Perhaps you would like to empty it before selling it?",
-                     GET_REAL_NAME(ch));
+                     GET_REAL_NAME(ch).c_str());
             do_tell(owner, buf, 19);
             return TRUE;
         }
@@ -3417,7 +3417,7 @@ int pawn_owner (char_data* owner, char_data *ch,
         }
 
         snprintf(buf, sizeof(buf),  "%s I value this item at %d to %d coins.",
-                 GET_REAL_NAME(ch), vone, vtwo);
+                 GET_REAL_NAME(ch).c_str(), vone, vtwo);
         do_tell(owner, buf, 19);
         break;
 
@@ -3425,14 +3425,14 @@ int pawn_owner (char_data* owner, char_data *ch,
         only_argument((char *) arg, argm);
 
         if(!(*argm)) {
-            snprintf(buf, sizeof(buf),  "%s What do you want to pawn??", GET_REAL_NAME(ch));
+            snprintf(buf, sizeof(buf),  "%s What do you want to pawn??", GET_REAL_NAME(ch).c_str());
             do_tell(owner, buf, 19);
             return TRUE;
         }
 
         if (!( obj = get_obj_in_list_vis(ch, argm, ch->carrying))) {
             snprintf(buf, sizeof(buf),  "%s You are not carrying that item!",
-                     GET_REAL_NAME(ch));
+                     GET_REAL_NAME(ch).c_str());
             do_tell(owner, buf, 19);
             return TRUE;
         }
@@ -3445,7 +3445,7 @@ int pawn_owner (char_data* owner, char_data *ch,
         if (!obj->contains.empty()) {
             snprintf(buf, sizeof(buf),
                      "%s Perhaps you would like to empty it before selling it?",
-                     GET_REAL_NAME(ch));
+                     GET_REAL_NAME(ch).c_str());
             do_tell(owner, buf, 19);
             return TRUE;
         }
@@ -3656,8 +3656,8 @@ protected:
             if (!check_soundproof(targ)) {
                 snprintf(buf, sizeof(buf),
                          "%s, give me %s.",
-                         GET_NAME(victim),
-                         OBJ_SHORT(obj)
+                         GET_NAME(victim).c_str(),
+                         OBJ_SHORT(obj).c_str()
                         );
                 do_say(targ, buf, 0);
             } else {
@@ -3680,8 +3680,8 @@ protected:
                 if (!check_soundproof(targ)) {
                     snprintf(buf, sizeof(buf),
                              "%s, give me %s *NOW*.",
-                             GET_NAME(victim),
-                             OBJ_SHORT(obj)
+                             GET_NAME(victim).c_str(),
+                             OBJ_SHORT(obj).c_str()
                             );
                     do_say(targ, buf, 0);
                 } else {

@@ -4,9 +4,9 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:27 $
-*  $Revision: 1.47.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -237,7 +237,7 @@ void mobile_activity(char_data *ch) {
     // has the mob croaked already and it got missed?
     if(ch->Ident() == -1) {
         print_log("mobile_activity: %s says, \"But I'm dead!\"",
-                  GET_NAME(ch));
+                  GET_NAME(ch).c_str());
         return;
     }
 
@@ -246,14 +246,14 @@ void mobile_activity(char_data *ch) {
         return;
 
     if(IS_PC(ch)) {
-        print_log("mobile_activity: %s is a pc!", GET_NAME(ch));
+        print_log("mobile_activity: %s is a pc!", GET_NAME(ch).c_str());
         return;
     }
 
     /* some status checking for errors */
     if(!real_roomp(ch->in_room)) {
         print_log("Room %d nonexistent: moving %s to RECALL",
-                  ch->in_room, GET_NAME(ch));
+                  ch->in_room, GET_NAME(ch).c_str());
         char_from_room(ch);
         char_to_room(ch, ROOM_RECALL);
     }
@@ -270,7 +270,7 @@ void mobile_activity(char_data *ch) {
         return;
 
     /* check to see if the monster is possessed */
-    ring_log(0, "Doing mob actions: %s\n", GET_NAME(ch));
+    ring_log(0, "Doing mob actions: %s\n", GET_NAME(ch).c_str());
 
     /* if we're already fighting or sleeping don't do any of this stuff */
     if(ch->fighting)
@@ -531,7 +531,7 @@ int mobile_sounds(char_data* ch) {
                  * snore 
                  */
                 snprintf(buf, sizeof(buf),
-                         "%s snores loudly.\n\r", GET_NAME(ch));
+                         "%s snores loudly.\n\r", GET_NAME(ch).c_str());
                 MakeNoise(ch->in_room, buf,
                           "You hear a loud snore nearby.\n\r");
             }

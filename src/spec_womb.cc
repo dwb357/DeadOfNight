@@ -49,12 +49,12 @@ enum
     need_start = need_class | need_race | need_sex
 };
 
-static sstring_t state_names[] = {
-                                       "class",
-                                       "race",
-                                       "sex",
-                                       "\n"
-                                   };
+static const char* state_names[] = {
+    "class",
+    "race",
+    "sex",
+    "\n"
+};
 
 typedef map<GAMEDATA, dword, less<GAMEDATA>, ptrfree>	womb_states_t;
 womb_states_t	womb_states;
@@ -78,7 +78,7 @@ int womb(room_data* targ, char_data *ch,
 
     case occurEnter:
         if(!GET_CLASS(ch)) {
-            print_log("%s enters the womb", GET_NAME(ch));
+            print_log("%s enters the womb", GET_NAME(ch).c_str());
 
             add_womb(ch);
 
@@ -174,11 +174,11 @@ void womb_fetuses(char_data* ch) {
         char_data*	who = FindChar((*it).first);
         char		buf[256];
 
-        snprintbit((*it).second, state_names, buf,sizeof(buf));
+        snprintbit((*it).second, state_names, buf, sizeof(buf));
 
         if(who)
             print_ch(ch, "%-15.15s  %2d - %s\n\r",
-                     GET_NAME(who), (*it).second, buf);
+		      GET_NAME(who).c_str(), (*it).second, buf);
         else
             print_ch(ch, "#%-15ld  %2d - %s\n\r",
                      (*it).first, (*it).second, buf);
@@ -194,7 +194,7 @@ int womb_quit(char_data* ch) {
     }
     ch->desc = 0;
 
-    print_log("%s stillborn", GET_NAME(ch));
+    print_log("%s stillborn", GET_NAME(ch).c_str());
 
     extract_char(ch);
 
@@ -219,7 +219,7 @@ void	womb_class(char_data* ch, const char* cmd) {
         ch->clss = GET_RACE(ch) == RACE_LYCANTH ? CLASS_SHIFTER : 0;
 
         do {
-            const sstring_t*	names;
+            const char**	names;
 
             cmd = one_argument(cmd, buf);
 
@@ -329,7 +329,7 @@ void womb_done(char_data* ch, const char* cmd) {
     if(womb_states[ch->Ident()] != 0) {
         print_ch(ch,"You aren't ready to go yet.\n\r");
     } else {
-        print_log("%s entering game", GET_NAME(ch));
+        print_log("%s entering game", GET_NAME(ch).c_str());
 
         char_from_room(ch);
         char_from_world(ch);

@@ -2,11 +2,11 @@
 #define __VALUES_H
 
 /* ************************************************************************
- * Copyright 1995-9 - David W. Berry - All Rights Reserved
+ * Copyright 1995-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/22 06:23:28 $
-*  $Revision: 1.54.4.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -79,28 +79,28 @@
 #define TRUST_IMP	8
 #define MAX_TRUST	9
 
-#define IMM_FIRE           1
-#define IMM_COLD           2
-#define IMM_ELEC           4
-#define IMM_ENERGY         8
-#define IMM_BLUNT       0x10
-#define IMM_PIERCE      0x20
-#define IMM_SLASH       0x40
-#define IMM_ACID        0x80
-#define IMM_POISON     0x100
-#define IMM_DRAIN      0x200
-#define IMM_SLEEP      0x400
-#define IMM_CHARM      0x800
-#define IMM_HOLD      0x1000
-#define IMM_NONMAG    0x2000
-#define IMM_PLUS1     0x4000
-#define IMM_PLUS2     0x8000
-#define IMM_PLUS3    0x10000
-#define IMM_PLUS4    0x20000
-#define IMM_FEAR     0x40000
-#define IMM_PSIONIC  0x80000
-#define IMM_SHIFT   0x100000
-#define IMM_SONIC   0x200000
+#define IMM_FIRE	((FLAGS) 1)
+#define IMM_COLD        ((FLAGS) 2)
+#define IMM_ELEC        ((FLAGS) 4)
+#define IMM_ENERGY      ((FLAGS) 8)
+#define IMM_BLUNT	((FLAGS) 0x10)
+#define IMM_PIERCE      ((FLAGS) 0x20)
+#define IMM_SLASH       ((FLAGS) 0x40)
+#define IMM_ACID        ((FLAGS) 0x80)
+#define IMM_POISON	((FLAGS) 0x100)
+#define IMM_DRAIN	((FLAGS) 0x200)
+#define IMM_SLEEP	((FLAGS) 0x400)
+#define IMM_CHARM	((FLAGS) 0x800)
+#define IMM_HOLD	((FLAGS) 0x1000)
+#define IMM_NONMAG	((FLAGS) 0x2000)
+#define IMM_PLUS1	((FLAGS) 0x4000)
+#define IMM_PLUS2	((FLAGS) 0x8000)
+#define IMM_PLUS3	((FLAGS) 0x10000)
+#define IMM_PLUS4	((FLAGS) 0x20000)
+#define IMM_FEAR	((FLAGS) 0x40000)
+#define IMM_PSIONIC	((FLAGS) 0x80000)
+#define IMM_SHIFT	((FLAGS) 0x100000)
+#define IMM_SONIC	((FLAGS) 0x200000)
 
 #define MESS_ATTACKER 		1
 #define MESS_VICTIM   		2
@@ -153,72 +153,73 @@
 
 /* Bitvector For 'wear_flags' */
 
-#define ITEM_TAKE              1
-#define ITEM_WEAR_FINGER       2
-#define ITEM_WEAR_NECK         4
-#define ITEM_WEAR_BODY         8
-#define ITEM_WEAR_HEAD        16
-#define ITEM_WEAR_LEGS        32
-#define ITEM_WEAR_FEET        64
-#define ITEM_WEAR_HANDS      128
-#define ITEM_WEAR_ARMS       256
-#define ITEM_WEAR_ABOUT     1024
-#define ITEM_WEAR_WAISTE    2048
-#define ITEM_WEAR_WRIST     4096
-#define ITEM_WEAR_ONHAND    8192
-#define ITEM_WEAR_OFFHAND  16384
-#define ITEM_THROW         32768
-#define ITEM_WEAR_BACK    131072
-#define ITEM_WEAR_EAR	  262144
-#define ITEM_WEAR_EYE     524288
-#define ITEM_WEAR_HOVER  1048576
+#define ITEM_TAKE		((FLAGS) 1)
+#define ITEM_WEAR_FINGER	((FLAGS) 2)
+#define ITEM_WEAR_NECK		((FLAGS) 4)
+#define ITEM_WEAR_BODY		((FLAGS) 8)
+#define ITEM_WEAR_HEAD		((FLAGS) 16)
+#define ITEM_WEAR_LEGS		((FLAGS) 32)
+#define ITEM_WEAR_FEET		((FLAGS) 64)
+#define ITEM_WEAR_HANDS		((FLAGS) 128)
+#define ITEM_WEAR_ARMS		((FLAGS) 256)
+#define ITEM_WEAR_ABOUT		((FLAGS) 1024)
+#define ITEM_WEAR_WAISTE	((FLAGS) 2048)
+#define ITEM_WEAR_WRIST		((FLAGS) 4096)
+#define ITEM_WEAR_ONHAND	((FLAGS) 8192)
+#define ITEM_WEAR_OFFHAND	((FLAGS) 16384)
+#define ITEM_THROW		((FLAGS) 32768)
+#define ITEM_WEAR_BACK		((FLAGS) 131072)
+#define ITEM_WEAR_EAR		((FLAGS) 262144)
+#define ITEM_WEAR_EYE		((FLAGS) 524288)
+#define ITEM_WEAR_HOVER		((FLAGS) 1048576)
 
 /* Bitvector for 'extra_flags' */
 
-#define ITEM_GLOW	   (1<<0)
-#define ITEM_HUM           (1<<1)
-#define ITEM_METAL         (1<<2)  /* undefined...  */
-#define ITEM_MINERAL       (1<<3)  /* undefined?    */
-#define ITEM_ORGANIC       (1<<4) /* undefined?    */
-#define ITEM_INVISIBLE     (1<<5)
-#define ITEM_MAGIC         (1<<6)
-#define ITEM_NODROP        (1<<7)
-#define ITEM_BLESS         (1<<8)
-#define ITEM_NOPURGE	   (1<<9)
-#define ITEM_BRITTLE       (1<<16) /* weapons that break after 1 hit */
-/* armor that breaks when hit?    */
-#define ITEM_RARE	   (1<<25)
-#define ITEM_RESISTANT	   (1<<26)
-#define ITEM_IMMUNE	   (1<<27)
-#define ITEM_NO_LOCATE	   (1<<28)
-#define ITEM_TWO_HANDED	   (1<<29)
-#define ITEM_PLAYER_MADE   (1<<30) // don't update stats, they were
-// level based
+#define ITEM_GLOW		((FLAGS) 1<<0)
+#define ITEM_HUM		((FLAGS) 1<<1)
+#define ITEM_METAL		((FLAGS) 1<<2)  /* undefined...  */
+#define ITEM_MINERAL		((FLAGS) 1<<3)  /* undefined?    */
+#define ITEM_ORGANIC		((FLAGS) 1<<4) /* undefined?    */
+#define ITEM_INVISIBLE		((FLAGS) 1<<5)
+#define ITEM_MAGIC		((FLAGS) 1<<6)
+#define ITEM_NODROP		((FLAGS) 1<<7)
+#define ITEM_BLESS		((FLAGS) 1<<8)
+#define ITEM_NOPURGE		((FLAGS) 1<<9)
+#define ITEM_BRITTLE		((FLAGS) 1<<16)
+				/* weapons that break after 1 hit */
+				/* armor that breaks when hit?    */
+#define ITEM_RARE		((FLAGS) 1<<25)
+#define ITEM_RESISTANT		((FLAGS) 1<<26)
+#define ITEM_IMMUNE		((FLAGS) 1<<27)
+#define ITEM_NO_LOCATE		((FLAGS) 1<<28)
+#define ITEM_TWO_HANDED		((FLAGS) 1<<29)
+#define ITEM_PLAYER_MADE	((FLAGS) 1<<30)
+				// don't update stats, they were level-based
 
 // restrictions
-#define REST_ANTI_MAGE	   (1 << MAGE_LEVEL_IND)
-#define REST_ANTI_CLERIC   (1 << CLERIC_LEVEL_IND)
-#define REST_ANTI_WARRIOR  (1 << WARRIOR_LEVEL_IND)
-#define REST_ANTI_THIEF    (1 << THIEF_LEVEL_IND)
-#define REST_ANTI_PALADIN  (1 << PALADIN_LEVEL_IND)
-#define REST_ANTI_DRUID    (1 << DRUID_LEVEL_IND)
-#define REST_ANTI_PSI      (1 << PSI_LEVEL_IND)
-#define REST_ANTI_RANGER   (1 << RANGER_LEVEL_IND)
-#define REST_ANTI_SHIFTER  (1 << SHIFTER_LEVEL_IND)
-#define REST_ANTI_BARD     (1 << BARD_LEVEL_IND)
+#define REST_ANTI_MAGE	   ((FLAGS) 1 << MAGE_LEVEL_IND)
+#define REST_ANTI_CLERIC   ((FLAGS) 1 << CLERIC_LEVEL_IND)
+#define REST_ANTI_WARRIOR  ((FLAGS) 1 << WARRIOR_LEVEL_IND)
+#define REST_ANTI_THIEF    ((FLAGS) 1 << THIEF_LEVEL_IND)
+#define REST_ANTI_PALADIN  ((FLAGS) 1 << PALADIN_LEVEL_IND)
+#define REST_ANTI_DRUID    ((FLAGS) 1 << DRUID_LEVEL_IND)
+#define REST_ANTI_PSI      ((FLAGS) 1 << PSI_LEVEL_IND)
+#define REST_ANTI_RANGER   ((FLAGS) 1 << RANGER_LEVEL_IND)
+#define REST_ANTI_SHIFTER  ((FLAGS) 1 << SHIFTER_LEVEL_IND)
+#define REST_ANTI_BARD     ((FLAGS) 1 << BARD_LEVEL_IND)
 // gap here allocate additional restrictions from top down, leaving
 //	further class restrictions to come up from bottom
-#define REST_ONLY_CLASS	   (1 << 21)
-#define REST_ANTI_MEN	   (1 << 22)
-#define REST_ANTI_WOMEN	   (1 << 23)
-#define REST_GREATER10	   (1 << 24)
-#define REST_GREATER20	   (1 << 25)
-#define REST_GREATER30	   (1 << 26)
-#define REST_GREATER40	   (1 << 27)
-#define REST_GREATER50	   (1 << 28)
-#define REST_ANTI_NEUTRAL  (1 << 29)
-#define REST_ANTI_EVIL	   (1 << 30)
-#define REST_ANTI_GOOD	   (1 << 31)
+#define REST_ONLY_CLASS	   ((FLAGS) 1 << 21)
+#define REST_ANTI_MEN	   ((FLAGS) 1 << 22)
+#define REST_ANTI_WOMEN	   ((FLAGS) 1 << 23)
+#define REST_GREATER10	   ((FLAGS) 1 << 24)
+#define REST_GREATER20	   ((FLAGS) 1 << 25)
+#define REST_GREATER30	   ((FLAGS) 1 << 26)
+#define REST_GREATER40	   ((FLAGS) 1 << 27)
+#define REST_GREATER50	   ((FLAGS) 1 << 28)
+#define REST_ANTI_NEUTRAL  ((FLAGS) 1 << 29)
+#define REST_ANTI_EVIL	   ((FLAGS) 1 << 30)
+#define REST_ANTI_GOOD	   ((FLAGS) 1 << 31)
 
 
 /* Some different kind of liquids */
@@ -260,27 +261,27 @@
 
 /* Bitvector For 'room_flags' */
 
-#define DARK		1
-#define DEATH		2
-#define NO_MOB		4
-#define INDOORS		8
-#define PEACEFUL	16  /* No fighting */
-#define NOSTEAL		32  /* No Thieving */
-#define NO_TRAVEL_OUT	64  /* no summoning */
-#define NO_MAGIC	128
-#define TUNNEL		256 /* ? */
-#define NO_TRAVEL_IN	512
-#define SILENCE		1024
-#define NO_PUSH		2048
-#define IMMORT_RM	4096
-#define GOD_RM		8192
-#define NO_RECALL	16384
-#define	HOSPITAL	32768
-#define LARGE_RM	(1 << 16)
-#define NO_DEATH	(1 << 17)
-#define SACRED		(1 << 18)
-#define CIVILIZED	(1 << 19)
-#define NO_SUMMON	(1 << 20)
+#define DARK		((FLAGS) 1)
+#define DEATH			((FLAGS) 2)
+#define NO_MOB			((FLAGS) 4)
+#define INDOORS			((FLAGS) 8)
+#define PEACEFUL		((FLAGS) 16  /* No fighting */)
+#define NOSTEAL			((FLAGS) 32  /* No Thieving */)
+#define NO_TRAVEL_OUT		((FLAGS) 64  /* no summoning */)
+#define NO_MAGIC		((FLAGS) 128)
+#define TUNNEL			((FLAGS) 256 /* ? */)
+#define NO_TRAVEL_IN		((FLAGS) 512)
+#define SILENCE			((FLAGS) 1024)
+#define NO_PUSH			((FLAGS) 2048)
+#define IMMORT_RM		((FLAGS) 4096)
+#define GOD_RM			((FLAGS) 8192)
+#define NO_RECALL		((FLAGS) 16384)
+#define	HOSPITAL		((FLAGS) 32768)
+#define LARGE_RM		((FLAGS) 1 << 16)
+#define NO_DEATH		((FLAGS) 1 << 17)
+#define SACRED			((FLAGS) 1 << 18)
+#define CIVILIZED		((FLAGS) 1 << 19)
+#define NO_SUMMON		((FLAGS) 1 << 20)
 
 /* For 'dir_option' */
 
@@ -291,13 +292,13 @@
 #define UP             4
 #define DOWN           5
 
-#define EX_ISDOOR      	1
-#define EX_CLOSED      	2
-#define EX_LOCKED      	4
-#define EX_SECRET	8
-#define EX_RSLOCKED	16
-#define EX_PICKPROOF    32
-#define EX_CLIMB	64
+#define EX_ISDOOR		((FLAGS) 1)
+#define EX_CLOSED		((FLAGS) 2)
+#define EX_LOCKED		((FLAGS) 4)
+#define EX_SECRET		((FLAGS) 8)
+#define EX_RSLOCKED		((FLAGS) 16)
+#define EX_PICKPROOF		((FLAGS) 32)
+#define EX_CLIMB		((FLAGS) 64)
 
 /* For 'Sector types' */
 
@@ -313,10 +314,10 @@
 #define SECT_UNDERWATER      9
 #define SECT_DESERT          10
 
-#define TELE_LOOK            1
-#define TELE_COUNT           2
-#define TELE_RANDOM          4
-#define TELE_SPIN            8
+#define TELE_LOOK		((FLAGS) 1)
+#define TELE_COUNT		((FLAGS) 2)
+#define TELE_RANDOM		((FLAGS) 4)
+#define TELE_SPIN		((FLAGS) 8)
 
 /* For 'equipment' */
 
@@ -350,38 +351,38 @@
 #define THIRST       2
 
 /* Bitvector for 'affected_by' */
-#define AFF_BLIND             0x00000001
-#define AFF_INVISIBLE         0x00000002
-#define AFF_REGENERATE        0x00000004
-#define AFF_DETECT_INVISIBLE  0x00000008
-#define AFF_SENSE_AURA        0x00000010
-#define AFF_SENSE_LIFE        0x00000020
-#define AFF_LIFE_PROT         0x00000040
-#define AFF_SANCTUARY         0x00000080
-#define AFF_GROUP             0x00000100
-#define AFF_BERSERK           0x00000200
-#define AFF_CURSE             0x00000400
-#define AFF_FLYING            0x00000800
-#define AFF_POISON            0x00001000
-#define AFF_ILLUSION          0x00002000
-#define AFF_PARALYSIS         0x00004000
-#define AFF_INFRAVISION       0x00008000
-#define AFF_WATERBREATH       0x00010000
-#define AFF_SLEEP             0x00020000
-#define AFF_DODGE             0x00040000
-#define AFF_SNEAK             0x00080000
-#define AFF_HIDE              0x00100000
-#define AFF_SILENCE           0x00200000
-#define AFF_CHARM             0x00400000
-#define AFF_ANIMAL_INVIS      0x00800000	// UNIMPL
-#define AFF_MASQUERADE        0x01000000
-#define AFF_TRUE_SIGHT        0x02000000
-#define AFF_HOLY_VEIL         0x04000000
-#define AFF_FIRESHIELD        0x08000000
-#define AFF_FREEACTION	      0x10000000
-#define AFF_MEDITATE          0x20000000
-#define AFF_GREAT_SIGHT       0x40000000
-#define AFF_DANCING	      0x80000000
+#define AFF_BLIND		((FLAGS) 0x00000001)
+#define AFF_INVISIBLE		((FLAGS) 0x00000002)
+#define AFF_REGENERATE		((FLAGS) 0x00000004)
+#define AFF_DETECT_INVISIBLE	((FLAGS) 0x00000008)
+#define AFF_SENSE_AURA		((FLAGS) 0x00000010)
+#define AFF_SENSE_LIFE		((FLAGS) 0x00000020)
+#define AFF_LIFE_PROT		((FLAGS) 0x00000040)
+#define AFF_SANCTUARY		((FLAGS) 0x00000080)
+#define AFF_GROUP		((FLAGS) 0x00000100)
+#define AFF_BERSERK		((FLAGS) 0x00000200)
+#define AFF_CURSE		((FLAGS) 0x00000400)
+#define AFF_FLYING		((FLAGS) 0x00000800)
+#define AFF_POISON		((FLAGS) 0x00001000)
+#define AFF_ILLUSION		((FLAGS) 0x00002000)
+#define AFF_PARALYSIS		((FLAGS) 0x00004000)
+#define AFF_INFRAVISION		((FLAGS) 0x00008000)
+#define AFF_WATERBREATH		((FLAGS) 0x00010000)
+#define AFF_SLEEP		((FLAGS) 0x00020000)
+#define AFF_DODGE		((FLAGS) 0x00040000)
+#define AFF_SNEAK		((FLAGS) 0x00080000)
+#define AFF_HIDE		((FLAGS) 0x00100000)
+#define AFF_SILENCE		((FLAGS) 0x00200000)
+#define AFF_CHARM		((FLAGS) 0x00400000)
+#define AFF_ANIMAL_INVIS	((FLAGS) 0x00800000	// UNIMPL)
+#define AFF_MASQUERADE		((FLAGS) 0x01000000)
+#define AFF_TRUE_SIGHT		((FLAGS) 0x02000000)
+#define AFF_HOLY_VEIL		((FLAGS) 0x04000000)
+#define AFF_FIRESHIELD		((FLAGS) 0x08000000)
+#define AFF_FREEACTION		((FLAGS) 0x10000000)
+#define AFF_MEDITATE		((FLAGS) 0x20000000)
+#define AFF_GREAT_SIGHT		((FLAGS) 0x40000000)
+#define AFF_DANCING		((FLAGS) 0x80000000)
 
 /* modifiers to char's abilities */
 
@@ -444,19 +445,21 @@
 #define APPLY_HUNGER           54
 #define APPLY_DRUNK	       55
 #define APPLY_LIGHT            56
+#define APPLY_RACIAL_WEAPON    57
 #define APPLY_BIGGEST          APPLY_LIGHT
+
 /* 'class' for PC's */
-#define CLASS_MAGIC_USER  1
-#define CLASS_CLERIC      2
-#define CLASS_WARRIOR     4
-#define CLASS_THIEF       8
-#define CLASS_PALADIN     16
-#define CLASS_DRUID       32
-#define CLASS_PSI         64
-#define CLASS_RANGER      128
-#define CLASS_SHIFTER     256
-#define CLASS_BARD	  512
-#define CLASS_MASK	  0x3ff
+#define CLASS_MAGIC_USER		((FLAGS) 1)
+#define CLASS_CLERIC			((FLAGS) 2)
+#define CLASS_WARRIOR			((FLAGS) 4)
+#define CLASS_THIEF			((FLAGS) 8)
+#define CLASS_PALADIN			((FLAGS) 0x10)
+#define CLASS_DRUID			((FLAGS) 0x20)
+#define CLASS_PSI			((FLAGS) 0x40)
+#define CLASS_RANGER			((FLAGS) 0x80)
+#define CLASS_SHIFTER			((FLAGS) 0x100)
+#define CLASS_BARD			((FLAGS) 0x200)
+#define CLASS_MASK			((FLAGS) 0x3ff)
 
 /* sex */
 #define SEX_NEUTRAL   0
@@ -482,64 +485,64 @@
 
 
 /* for mobile actions: mob_act */
-#define ACT_IDLE       (1<<0)  /* special routine gets idle time          */
-#define ACT_SENTINEL   (1<<1)  /* this mobile not to be moved             */
-#define ACT_SCAVENGER  (1<<2)  /* pick up stuff lying around              */
-#define ACT_ISNPC      (1<<3)  /* This bit is set for use with IS_NPC()   */
-#define ACT_NICE_THIEF (1<<4)  /* Set if a thief should NOT be killed     */
-#define ACT_AGGRESSIVE (1<<5)  /* Set if automatic attack on NPC's        */
-#define ACT_STAY_ZONE  (1<<6)  /* MOB Must stay inside its own zone       */
-#define ACT_WIMPY      (1<<7)  /* MOB Will flee when injured, and if      */
-/* aggressive only attack sleeping players */
-#define ACT_ANNOYING   (1<<8)  /* MOB is so utterly irritating that other */
-/* monsters will attack it...              */
-#define ACT_HATEFUL    (1<<9)  /* MOB will attack a PC or NPC matching a  */
-/* specified name                          */
-#define ACT_AFRAID    (1<<10)  /* MOB is afraid of a certain PC or NPC,   */
-/* and will always run away ....           */
-#define ACT_IMMORTAL  (1<<11)  /* MOB is a natural event, can't be kiled  */
-#define ACT_ILLUSION  (1<<12)  /* used to be ACT_HUNTING */
-#define ACT_DEADLY    (1<<13)  /* MOB has deadly poison                   */
-#define ACT_POLYSELF  (1<<14)  /* MOB is a polymorphed person             */
-#define ACT_META_AGG  (1<<15)  /* MOB is _very_ aggressive                */
-#define ACT_GUARDIAN  (1<<16)  /* MOB will guard master                   */
-#define ACT_IT        (1<<17)  /* this player is IT                       */
-#define ACT_PATTACK   (1<<18)  /* initiated player combat                 */
-#define ACT_LIQUID    (1<<19)  /* is in liquid form                       */
-#define ACT_SHIFTER   (1<<20)  /* is a shapeshifter                       */
-#define ACT_STEED     (1<<21)  /* MOB can be used as a mount              */
-#define ACT_HUGE      (1<<22)  /* too big to go indoors                   */
-#define ACT_LURKER    (1<<23)  /* not actually in the room		  */
-#define ACT_INTER     (1<<24)  // hitting us stops action
-#define ACT_IMMOBILE  (1<<25)  /* we don't move for NOBODY */
-#define ACT_TRAILING  (1<<26)  // trailing, not following
-#define ACT_CONCEN    (1<<27)  // concentrating, limit action selection
-#define ACT_SWINDLER  (1<<28)	// been caught swindling lately?
+#define ACT_IDLE       ((FLAGS)1<<0)  /* special routine gets idle time          */
+#define ACT_SENTINEL   ((FLAGS)1<<1)  /* this mobile not to be moved             */
+#define ACT_SCAVENGER  ((FLAGS)1<<2)  /* pick up stuff lying around              */
+#define ACT_ISNPC      ((FLAGS)1<<3)  /* This bit is set for use with IS_NPC()   */
+#define ACT_NICE_THIEF ((FLAGS)1<<4)  /* Set if a thief should NOT be killed     */
+#define ACT_AGGRESSIVE ((FLAGS)1<<5)  /* Set if automatic attack on NPC's        */
+#define ACT_STAY_ZONE  ((FLAGS)1<<6)  /* MOB Must stay inside its own zone       */
+#define ACT_WIMPY      ((FLAGS)1<<7)  /* MOB Will flee when injured, and if      */
+			       /* aggressive only attack sleeping players */
+#define ACT_ANNOYING   ((FLAGS)1<<8)  /* MOB is so utterly irritating that other */
+			       /* monsters will attack it...              */
+#define ACT_HATEFUL    ((FLAGS)1<<9)  /* MOB will attack a PC or NPC matching a  */
+			       /* specified name                          */
+#define ACT_AFRAID    ((FLAGS)1<<10)  /* MOB is afraid of a certain PC or NPC,   */
+			       /* and will always run away ....           */
+#define ACT_IMMORTAL  ((FLAGS)1<<11)  /* MOB is a natural event, can't be kiled  */
+#define ACT_ILLUSION  ((FLAGS)1<<12)  /* used to be ACT_HUNTING */
+#define ACT_DEADLY    ((FLAGS)1<<13)  /* MOB has deadly poison                   */
+#define ACT_POLYSELF  ((FLAGS)1<<14)  /* MOB is a polymorphed person             */
+#define ACT_META_AGG  ((FLAGS)1<<15)  /* MOB is _very_ aggressive                */
+#define ACT_GUARDIAN  ((FLAGS)1<<16)  /* MOB will guard master                   */
+#define ACT_IT        ((FLAGS)1<<17)  /* this player is IT                       */
+#define ACT_PATTACK   ((FLAGS)1<<18)  /* initiated player combat                 */
+#define ACT_LIQUID    ((FLAGS)1<<19)  /* is in liquid form                       */
+#define ACT_SHIFTER   ((FLAGS)1<<20)  /* is a shapeshifter                       */
+#define ACT_STEED     ((FLAGS)1<<21)  /* MOB can be used as a mount              */
+#define ACT_HUGE      ((FLAGS)1<<22)  /* too big to go indoors                   */
+#define ACT_LURKER    ((FLAGS)1<<23)  /* not actually in the room		  */
+#define ACT_INTER     ((FLAGS)1<<24)  // hitting us stops action
+#define ACT_IMMOBILE  ((FLAGS)1<<25)  /* we don't move for NOBODY */
+#define ACT_TRAILING  ((FLAGS)1<<26)  // trailing, not following
+#define ACT_CONCEN    ((FLAGS)1<<27)  // concentrating, limit action selection
+#define ACT_SWINDLER  ((FLAGS)1<<28)	// been caught swindling lately?
 
 /* For players : flags */
-#define PLR_BRIEF     (1<<0)
-#define PLR_CONTINUOUS (1<<1)  /* don't page output... */
-#define PLR_COMPACT   (1<<2)
-#define PLR_PKILLER   (1<<3)   /* player has pkilled */
-#define PLR_LOSER     (1<<4)	/* player can be killed at will w/no flag */
-#define PLR_NOHASSLE  (1<<5) /* char won't be attacked by aggressives.      */
-#define PLR_STEALTH   (1<<6) /* char won't be announced in a variety of situations */
-#define PLR_WIMPY     (1<<7)
-#define PLR_THIEF     (1<<8)	/* player has stolen from other players */
-#define PLR_ECHO      (1<<9) /* Messages (tells, shout,etc) echo back */
-#define PLR_DISPLAY   (1<<10)/* chnages prompt to hp,mana,move being showed */
-#define PLR_AGGR      (1<<11)/* makes the player aggr to aggr mobs */
-// #define PLR_MASK      (1<<13) /* immortal is masked to players */
-#define PLR_COLOR     (1<<12) /* ANSI color mode */
-#define PLR_NOSHOUT   (1<<14)/* the player is not allowed to shout */
-#define PLR_BUILDER   (1<<15)	/* the player is a builder */
-#define PLR_NOTELL    (1<<16) /* the player won't receive ANY tells */
-#define PLR_AUTOEXIT  (1<<17) /* the player will see visible exits */
-#define PLR_AFK       (1<<18) /* for the AFK code */
-#define PLR_LOGALL    (1<<19) /* log all commands by player */
-#define PLR_LEGEND    (1<<20) /* player is a legend */
-#define PLR_NOTITLE   (1<<21) /* player is not allowed to set title/name*/
-#define PLR_UID_WHERE (1<<22) /* player will (or not) see uid's in 'where'*/
+#define PLR_BRIEF     ((FLAGS)1<<0)
+#define PLR_CONTINUOUS ((FLAGS)1<<1)  /* don't page output... */
+#define PLR_COMPACT   ((FLAGS)1<<2)
+#define PLR_PKILLER   ((FLAGS)1<<3)   /* player has pkilled */
+#define PLR_LOSER     ((FLAGS)1<<4)	/* player can be killed at will w/no flag */
+#define PLR_NOHASSLE  ((FLAGS)1<<5) /* char won't be attacked by aggressives.      */
+#define PLR_STEALTH   ((FLAGS)1<<6) /* char won't be announced in a variety of situations */
+#define PLR_WIMPY     ((FLAGS)1<<7)
+#define PLR_THIEF     ((FLAGS)1<<8)	/* player has stolen from other players */
+#define PLR_ECHO      ((FLAGS)1<<9) /* Messages (tells, shout,etc) echo back */
+#define PLR_DISPLAY   ((FLAGS)1<<10)/* chnages prompt to hp,mana,move being showed */
+#define PLR_AGGR      ((FLAGS)1<<11)/* makes the player aggr to aggr mobs */
+#define PLR_COLOR     ((FLAGS)1<<12) /* ANSI color mode */
+// #define PLR_MASK      ((FLAGS)1<<13) /* immortal is masked to players */
+#define PLR_NOSHOUT   ((FLAGS)1<<14)/* the player is not allowed to shout */
+#define PLR_BUILDER   ((FLAGS)1<<15)	/* the player is a builder */
+#define PLR_NOTELL    ((FLAGS)1<<16) /* the player won't receive ANY tells */
+#define PLR_AUTOEXIT  ((FLAGS)1<<17) /* the player will see visible exits */
+#define PLR_AFK       ((FLAGS)1<<18) /* for the AFK code */
+#define PLR_LOGALL    ((FLAGS)1<<19) /* log all commands by player */
+#define PLR_LEGEND    ((FLAGS)1<<20) /* player is a legend */
+#define PLR_NOTITLE   ((FLAGS)1<<21) /* player is not allowed to set title/name*/
+#define PLR_UID_WHERE ((FLAGS)1<<22) /* player will (or not) see uid's in 'where'*/
 
 /* These are for the deletion flag of a character */
 #define DELETE        1
@@ -551,9 +554,9 @@
 #define SUN_DARK	0
 #define SUN_RISE	1
 #define SUN_LIGHT	2
-#define SUN_SET	3
-#define MOON_SET       4
-#define MOON_RISE      5
+#define SUN_SET		3
+#define MOON_SET	4
+#define MOON_RISE	5
 
 /* And how is the sky ? */
 

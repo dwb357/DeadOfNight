@@ -46,10 +46,10 @@ public:
     }
     SiteBan(void) {
         mAllow = false;
-        mSite = 0;
-        mName = 0;
+        mSite = "";
+        mName = "";
         mTrust = 0;
-        mComment = 0;
+        mComment = "";
 
     }
     SiteBan(const SiteBan& src) {

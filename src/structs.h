@@ -5,11 +5,11 @@
  *  file: structs.h , Structures        .                  Part of DIKUMUD *
  *  Usage: Declarations of central data structures                         *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
-*  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
+*  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:52 $
-*  $Revision: 1.93 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -280,7 +280,7 @@ public:
         return DATATYPE_OBJ;
     };
     const char*		GetName(void)		{
-        return name;
+        return name.c_str();
     };
     void affect_modify(byte loc, long mod, long bitv, bool add);
 
@@ -364,7 +364,7 @@ public:
         return DATATYPE_ROOM;
     };
     const char *GetName(void) {
-        return name;
+        return name.c_str();
     };
     GAMEDATA Ident() {
         return GlobalIdent();
@@ -450,7 +450,7 @@ public:
         return DATATYPE_CHAR;
     };
     const char *GetName(void) {
-        return name;
+        return name.c_str();
     };
     void affect_modify(byte loc, long mod, long bitv, bool add);
 
@@ -467,6 +467,10 @@ public:
     FLAGS resist;		/* Resistances                  */
     FLAGS immune;		/* Meta Immunities             */
     FLAGS susc;			/* susceptibilities            */
+
+    FLAGS i_resist;		// inherent resists and susc
+    FLAGS i_immune;
+    FLAGS i_susc;
 
     word nr;			/* monster nr (pos in file)    */
     word mult_att;		/* the number of attacks       */
@@ -568,6 +572,7 @@ public:
     uqword god_cmds;		/* Bitvector of god commands               */
 
     FLAGS affected_by;		/* Bitvector for spells/skills affected by */
+    FLAGS i_affected_by;	/* affects not from spells or equipment */
 
     FLAGS mob_act;		/* flags for NPC behavior                  */
     FLAGS flags;		/* pc flags, used to be shared with act */
@@ -681,7 +686,7 @@ public:
         return DATATYPE_DESC;
     };
     const char*		GetName(void)		{
-        return hostname;
+        return hostname.c_str();
     };
     void affect_modify(byte loc, long mod, long bitv, bool add);
 

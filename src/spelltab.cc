@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:52 $
-*  $Revision: 1.63 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -137,14 +137,16 @@ spell_info* spell_info::SpellByName(const char* name, bool* oAmbig) {
             /* check for exact, full match */
             if((match = matchlen(name, info->name)) == len) {
                 /* exact match? */
-                if(info->name[len] == 0)
+		if((int) strlen(info->name) == len)
                     return info;
 
                 /* partial match */
-                if(found) {
+                if(found)
+		{
                     if(oAmbig)
                         *oAmbig = true;
-                } else
+                }
+		else
                     found = info;
             }
         }
@@ -226,7 +228,7 @@ staff:
 }
 
 void spell_info::spell(SPELL_ARGS) {
-    print_log("invalid spell invoked: %s by %s", (const char*) name, GET_REAL_NAME(ch));
+    print_log("invalid spell invoked: %s by %s", name, GET_REAL_NAME(ch).c_str());
 }
 
 int spell_info::logic(char_data *ch, char_data *vict) {
@@ -234,7 +236,7 @@ int spell_info::logic(char_data *ch, char_data *vict) {
 }
 
 void spell_info::pre_call(char_data *ch, char_data *vict) {
-    print_log("invalid spell autoed: %s by %s", (const char*) name, GET_REAL_NAME(ch));
+    print_log("invalid spell autoed: %s by %s", name, GET_REAL_NAME(ch).c_str());
 }
 
 bool spell_info::CanLearn(char_data* ch) {
@@ -262,7 +264,7 @@ void spell_info::do_area_attack(byte level, char_data* ch, int type) {
 
     if(!(roomp = real_roomp(ch->in_room))) {
         print_log("%s used area affect in non-existent room: %ld",
-                  GET_NAME(ch), ch->in_room);
+                  GET_NAME(ch).c_str(), ch->in_room);
     }
 
     CHAR_IN_GDLIST(victim, roomp->people)
@@ -276,7 +278,7 @@ void spell_info::do_area_spell(byte level, char_data* ch, int type) {
 
     if(!(roomp = real_roomp(ch->in_room))) {
         print_log("%s used area affect in non-existent room: %ld",
-                  GET_NAME(ch), ch->in_room);
+                  GET_NAME(ch).c_str(), ch->in_room);
     }
 
     CHAR_IN_GDLIST(victim, roomp->people)

@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
- *  $Author: smith $
- *  $Date: 2002/10/12 09:32:52 $
- *  $Revision: 1.45 $
+ *  $Author$
+ *  $Date$
+ *  $Revision$
  */
 
 #include "system.h"
@@ -132,7 +132,7 @@ int GainLevel(char_data *ch, int clss, char_data* mast) {
     {
         char	buf[256];
         snprintf(buf, sizeof(buf),  "%s, congratulations on your advancement!",
-                 GET_NAME(ch));
+                 GET_NAME(ch).c_str());
         do_comm(mast, buf, 416);
     }
 

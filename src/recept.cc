@@ -123,7 +123,7 @@ int SaveChar(char_data* recep, char_data* ch,
     ch->in_room = in_room;
 
     if(write_player(rch, fp) || (fflush(fp), ferror(fp))) {
-        print_log("%s: Error saving %s", strerror(errno), GET_NAME(ch));
+        print_log("%s: Error saving %s", strerror(errno), GET_NAME(ch).c_str());
         status = -1;
     }
 
@@ -257,7 +257,7 @@ void add_obj_cost(char_data *ch, char_data *re,
             cost->total_cost += temp;
             if (re && temp > 0) {
                 print_ch(ch, "%30s : %6d coins/day%s\n\r",
-                         OBJ_SHORT(obj), temp,
+                         OBJ_SHORT(obj).c_str(), temp,
                          IS_SET(obj->extra_flags, ITEM_RARE) ?
                          "    (limited item)" : "");
             }
@@ -338,7 +338,7 @@ protected:
 public:
     player_house(room_data* rp, const char*& options)
             : special_procedure<room_data>(rp) {
-        mOwner = NULL;
+        mOwner = "";
 
         if(!parse_options(options, mOptions)) {
             usage(rp);
@@ -375,7 +375,7 @@ public:
         }
 
         // verify the owner
-        if(mOwner != ch->name) {
+        if(mOwner != ch->name.lower()) {
             send_to_char("Sorry, you'll have to find your own house.\n\r",ch);
             return(FALSE);
         }
@@ -431,7 +431,7 @@ public:
 
         print_see_log(ch,
                       "rent: %s: house: offer: %d  gold: %ld  room: %d",
-                      GET_REAL_NAME(ch), ch->rent_cost,
+                      GET_REAL_NAME(ch).c_str(), ch->rent_cost,
                       GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
                       ch->in_room);
 
@@ -470,7 +470,7 @@ int House(room_data *targ, char_data *ch,
 class receptionist_purge_timer : public event_t {
 public:
     receptionist_purge_timer(char_data* recept)
-            : event_t("receptionist purge: %s", GET_NAME(recept)) {
+            : event_t("receptionist purge: %s", GET_NAME(recept).c_str()) {
         mRecept = recept->Ident();
     }
 
@@ -668,7 +668,7 @@ public:
 
             print_see_log(ch,
                           "rent: %s: receptionist: offer: %d  gold: %ld  room: %d",
-                          GET_REAL_NAME(ch), ch->rent_cost,
+                          GET_REAL_NAME(ch).c_str(), ch->rent_cost,
                           GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
                           ch->in_room);
 
@@ -730,7 +730,7 @@ public:
 
             print_see_log(ch,
                           "rent: %s: checkout: offer: %d  gold: %ld  room: %d",
-                          GET_REAL_NAME(ch), ch->rent_cost,
+                          GET_REAL_NAME(ch).c_str(), ch->rent_cost,
                           GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
                           ch->in_room);
 

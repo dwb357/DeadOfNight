@@ -67,7 +67,7 @@ int pet_shops(room_data* targ, char_data *ch,
         send_to_char("Available pets are:\n\r", ch);
         CHAR_IN_GDLIST(pet, real_roomp(pet_room)->people)
         if(!IS_PC(pet) && (6 * GET_EXP(pet)) > 0)
-            print_ch(ch, "%8ld - %s\n\r", 6*GET_EXP(pet), GET_NAME(pet));
+            print_ch(ch, "%8ld - %s\n\r", 6*GET_EXP(pet), GET_NAME(pet).c_str());
         END;
         return(TRUE);
     } else if (cmd==56) {	/* Buy */
@@ -113,25 +113,25 @@ int pet_shops(room_data* targ, char_data *ch,
         char_to_room(pet, ch->in_room);
 
         if (*pet_name) {
-            snprintf(buf, sizeof(buf),"%s %s", GET_IDENT(pet), pet_name);
-            pet->name = buf;
+	    pet->name += ' ';
+	    pet->name += pet_name;
 
             snprintf(buf, sizeof(buf),
                      "%s"
                      "A small sign on a chain around the neck says:\n\r"
                      "  My Name is %s\n\r"
                      "  I belong to %s\n\r",
-                     pet->description.data(),
+                     pet->description.c_str(),
                      pet_name,
-                     GET_REAL_NAME(ch));
+                     GET_REAL_NAME(ch).c_str());
             pet->description = buf;
         } else {
             snprintf(buf, sizeof(buf),
                      "%s"
                      "A small sign on a chain around the neck says:\n\r"
                      "  I belong to %s\n\r",
-                     pet->description.data(),
-                     GET_REAL_NAME(ch));
+                     pet->description.c_str(),
+                     GET_REAL_NAME(ch).c_str());
             pet->description = buf;
         }
 
@@ -691,7 +691,7 @@ public:
             char			mesg[256];
 
             snprintf(mesg, sizeof(mesg),
-                     "The %s closes.\n\r", exit->keyword.data());
+                     "The %s closes.\n\r", exit->keyword.c_str());
             SET_BIT(exit->exit_info, EX_CLOSED);
             send_to_room(mesg, rp->number);
 
@@ -844,7 +844,7 @@ public:
             char		mesg[256];
 
             snprintf(mesg, sizeof(mesg),
-                     "The %s opens.\n\r", exit->keyword.data());
+                     "The %s opens.\n\r", exit->keyword.c_str());
             REMOVE_BIT(exit->exit_info, EX_CLOSED);
             send_to_room(mesg, mRoom->number);
 

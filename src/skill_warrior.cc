@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.60 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -309,7 +309,7 @@ void do_berserk(COMMAND_ARGS) {
 
     if (victim->in_room != ch->in_room) {
         print_log("do_berserk found %s fighting mob that's gone",
-                  GET_NAME(ch));
+                  GET_NAME(ch).c_str());
         send_to_char("Your opponent isn't here anymore...\n\r", ch);
         return;
     }
@@ -367,7 +367,7 @@ void raw_open_door(char_data *ch, int dir)
 
     rp = real_roomp(ch->in_room);
     if (rp==NULL) {
-        print_log("NULL rp in open_door() for %s.", PERS(ch,ch));
+        print_log("NULL rp in open_door() for %s.", PERS(ch,ch).c_str());
     }
 
     exitp = rp->dir_option[dir];
@@ -829,7 +829,7 @@ craft_stage	forge_craft::stages[] =
 
 class forge_info_t {
 public:
-    sstring_t	keyword;
+    const char*	keyword;
     int		vnum;
     int		ore;
 };
@@ -941,7 +941,7 @@ void christen_weapon(char_data *ch, const char* args) {
     char message[MAX_STRING_LENGTH];
     snprintf(message, MAX_STRING_LENGTH - 1,
              "$n christens %s '$p'.",
-             weapon->short_description.data());
+             weapon->short_description.c_str());
 
     // set it's short name
     weapon->short_description = buf;
