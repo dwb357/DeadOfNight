@@ -19,7 +19,7 @@ public:
     File(void) { }
     File(const char* n, BaseListEditor* e)
     {
-	name = n;
+	name = strdup(n);
 	editor = e;
     }
     ~File(void)
@@ -54,7 +54,10 @@ public:
     void		DeleteItem(int item);
     void		CreateItem(void);
     void		CloneItem(int item);
-
+    void		AppendItem(File* item);
+    
+    void		AddFile(const char* file);
+    
 private:
     File**		list;
 };
@@ -85,6 +88,7 @@ protected:
     virtual void	DoSimulate(void);
 };
 
+int CheckCreate(const char* name);
 
 main(int argc, char** argv)
 {
@@ -100,52 +104,68 @@ main(int argc, char** argv)
 FileList::FileList(int argc, char** argv)
     : BaseListEditor("files", 0, argc - 1)
 {
-    int i, cnt;
+    int i;
     
-    list = new File*[argc - 1];
+    list = new File*[(argc - 1) * 5];
     
     elems = list;
 
-    for(i = 1, cnt = 0 ; argv[i] ; ++i)
+    Items(0);
+    
+    for(i = 1 ; argv[i] ; ++i)
+	AddFile(argv[i]);
+}
+
+void FileList::AddFile(const char* name)
+{
+    const char* suffix = strrchr(name, '.');
+    BaseListEditor*	editor = 0;
+
+    if(!suffix)
     {
-	const char* suffix = strrchr(argv[i], '.');
-	BaseListEditor*	editor = 0;
+	char *suffixes[] = 
+	{
+	    "obj", "wld", "mob", "shp", 0
+	    };
+	
+	for(char** suff = suffixes ; *suff ; suff++)
+	{
+	    char	buf[256];
+	    sprintf(buf, "%s.%s", name, *suff);
+	    AddFile(buf);
+	}
 
-	if(!suffix)
-	    goto unknown;
-	else if(!strcmp(suffix, ".obj"))
-	{
-	    editor = new ObjectListEditor(argv[i], 30000);
-	}
-	else if(!strcmp(suffix, ".wld"))
-	{
-	    editor = new RoomListEditor(argv[i], 30000);
-	}
-	else if(!strcmp(suffix, ".mob"))
-	{
-	    editor = new MobileListEditor(argv[i], 30000);
-	}
-	else if(!strcmp(suffix, ".shp"))
-	{
-	    editor = new ShopListEditor(argv[i], 30000);
-	}
-	else
-	{
-	unknown:
-	    cerr << "Unknown file type: " << argv[i] << "\n";
-	    continue;
-	}
-	
-	if(editor->Read())
-	{
-	    delete editor;
-	    continue;
-	}
-	
-	list[cnt++] = new File(argv[i], editor);
+	return;
     }
-
-    Items(cnt);
+    else if(!strcmp(suffix, ".obj"))
+    {
+	editor = new ObjectListEditor(name, 30000);
+    }
+    else if(!strcmp(suffix, ".wld"))
+    {
+	editor = new RoomListEditor(name, 30000);
+    }
+    else if(!strcmp(suffix, ".mob"))
+    {
+	editor = new MobileListEditor(name, 30000);
+    }
+    else if(!strcmp(suffix, ".shp"))
+    {
+	editor = new ShopListEditor(name, 30000);
+    }
+    else
+    {
+	cerr << "Unknown file type: " << name << "\n";
+	return;
+    }
+	
+    if(editor->Read() && !CheckCreate(name))
+    {
+	delete editor;
+	return;
+    }
+	
+    AppendItem(new File(name, editor));
 }
 
 FileList::~FileList(void)
@@ -188,6 +208,11 @@ void FileList::CloneItem(int)
 {
 }
 
+void FileList::AppendItem(File* file)
+{
+    list[items++] = file;
+}
+
 
 
 RoomListEditor::RoomListEditor(const char* name, int max)
@@ -218,4 +243,9 @@ void RoomListEditor::DoSimulate(void)
 
     DrawFrame();
     DrawItems();
+}
+
+int CheckCreate(const char* name)
+{
+    return 1;
 }
