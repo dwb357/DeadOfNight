@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/04/19 07:24:27 $
-*  $Revision: 1.154 $
+*  $Author: smith $
+*  $Date: 2001/04/21 13:54:48 $
+*  $Revision: 1.155 $
  ***************************************************************************/
 
 #include "config.h"
@@ -255,13 +255,36 @@ void show_obj_to_char(obj_data *object, char_data *ch, int mode)
 	    if (object->value[0] < (object->value[1] / 4))
 		sb.append( " (falling apart)");
 	    else if (object->value[0] < (object->value[1] / 3))
-		sb.append( " (much repair)");
+		sb.append( " (repair needed)");
 	    else if (object->value[0] < (object->value[1] / 2))
 		sb.append( " (fair condition)");
 	    else if  (object->value[0] < object->value[1])
 		sb.append( " (good condition)");
 	    else
 		sb.append( " (excellent condition)");
+	}
+	// Weapon Damage status - Smith
+	else if ((object->type_flag == ITEM_WEAPON) && 
+		 (!IS_SET(object->extra_flags, ITEM_PLAYER_MADE)) ) 
+	{
+	    int rl = object->item_number;
+	    // assume its already loaded, if not assume we dont want to
+	    // know - Smith
+	    if((rl >=0) && (rl < (int) obj_index.size()) &&
+	       obj_index[rl].proto) 
+	    {
+		int oldvalue = obj_index[rl].proto->value[2];
+		if (object->value[2] < (oldvalue / 4))
+		    sb.append( " (falling apart)");
+		else if (object->value[2] < (oldvalue / 3))
+		    sb.append( " (repair needed)");
+		else if (object->value[2] < (oldvalue / 2))
+		    sb.append( " (fair condition)");
+		else if  (object->value[2] < oldvalue)
+		    sb.append( " (good condition)");
+		else
+		    sb.append( " (excellent condition)");
+	    }
 	}
 	else if (object->type_flag == ITEM_INSTRUMENT) 
 	{
