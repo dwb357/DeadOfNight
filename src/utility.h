@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/02 03:13:52 $
-*  $Revision: 1.8 $
+*  $Date: 1996/04/07 20:59:50 $
+*  $Revision: 1.9 $
 */
 
 void slog(const char* str);
@@ -126,5 +126,7 @@ int LegitImp( struct char_data *ch);
 
 #define UseColor(vict, color)	\
 	(IS_SET(vict->flags, PLR_COLOR) ? color : "")
+
+void update_hostname(struct descriptor_data* desc, struct char_data* ch);
 
 #endif

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/04/02 03:13:51 $						  *
-*  $Revision: 1.53 $							  *
+*  $Date: 1996/04/07 20:59:50 $						  *
+*  $Revision: 1.54 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2309,4 +2309,12 @@ int IS_POLICE(struct char_data* ch)
     }
     
     return false;
+}
+
+void update_hostname(struct descriptor_data* desc, struct char_data* ch)
+{
+    if(ch->hostname)
+	FREE(ch->hostname);
+    
+    ch->hostname = str_dup(desc->host);
 }

@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/03/28 21:41:52 $
-*  $Revision: 1.37 $
+*  $Author: egreen $
+*  $Date: 1996/04/03 04:51:06 $
+*  $Revision: 1.38 $
 */
 
 #include "config.h"
@@ -392,17 +392,6 @@ int parse_name(const char *arg, char *name)
 }
 
 
-void update_hostname(struct descriptor_data* desc, struct char_data* ch)
-{
-    if(ch->hostname)
-    {
-	print_ch(ch, "\n\rLast connected from: %s\n\r", ch->hostname);
-	FREE(ch->hostname);
-    }
-    
-    ch->hostname = str_dup(desc->host);
-}
-
 /* deal with newcomers and other non-playing sockets */
 void nanny(struct descriptor_data *d, const char *arg)
 {
@@ -452,7 +441,6 @@ void nanny_name(struct descriptor_data* d, const char* arg)
 	    clear_char(d->character);
 	    clear_aliases(d->character);
 	    set_descriptor(d->character, d);
-	    update_hostname(d, d->character);
 	}
 	    
 	if(LoadChar(d->character, name, READ_FIRST))
@@ -503,12 +491,19 @@ void nanny_password(struct descriptor_data* d, const char* arg)
 	write(d->descriptor, mesg, sizeof(mesg) - 1);
 	close_socket(d);
     }
-    else if(!check_reconnect(d))
-    {				// enter game
-	if(show_motd(d, false))
-	    STATE(d) = CON_MOTD;
-	else
-	    enter_game(d, d->character->hometown);
+    else
+    {
+	if(d->character->hostname)
+	    print_ch(d->character, "\n\rLast connected from: %s\n\r", 
+		     d->character->hostname);
+
+	if(!check_reconnect(d))
+	{				// enter game
+	    if(show_motd(d, false))
+		STATE(d) = CON_MOTD;
+	    else
+		enter_game(d, d->character->hometown);
+	}
     }
 }
 
@@ -629,8 +624,6 @@ void reconnect(struct descriptor_data* d, struct char_data* ch)
 	"$n shudders and screams in agony as $s mind is taken over." :
 	"$n has reconnected.",
 	TRUE, ch, 0, 0, TO_ROOM);
-
-    update_hostname(d, d->character);
 
     sprintf(buf, "%s(%s) has reconnected.",
 	    GET_REAL_NAME(ch), d->host);
