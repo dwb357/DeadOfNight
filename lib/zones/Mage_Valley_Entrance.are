@@ -1321,33 +1321,6 @@ D1
 ~
 ~
 0 -1 2119
-D3
-~
-~
-0 -1 2123
-S
-#2123
-Mountain Trail~
-  The ground flattens out here for once, and the inexorable climb
-becomes more of a leisurely stroll.  The wind that had been whipping
-down the path has lessened now, and without it the bitter cold of
-past traveling has given way to more moderate chilly temperatures.
-You can go down the path to the north, up to the south, and there is
-also a small trail leading to the east. 
-~
-62 0 1
-D0
-~
-~
-0 -1 21251
-D1
-~
-~
-0 -1 2122
-D2
-~
-~
-0 -1 21252
 S
 #2124
 An Icy Death~
@@ -1411,12 +1384,11 @@ D3
 S
 #2128
 Primary Riverbed~
-  The river route is a bit narrower here than it is to the north,
-and it looks like it narrows even further to the south.  The tunnel
-here is rougher going than to the north, as there are obstinate rock
-outcroppings that have managed to stave off erosion and snag your
-clothes when you pass.  There is a small hole in the ceiling of the
-tunnel here, in addition to the tunnel leading north and south. 
+  The river route is a bit narrower here than it is to the north, and it
+looks like it narrows even further to the south.  The tunnel here is
+rougher going than to the north, as there are obstinate rock outcroppings
+that have managed to stave off erosion and snag your clothes when you
+pass.
 ~
 62 9 4
 D0
@@ -1427,10 +1399,6 @@ D2
 ~
 ~
 0 -1 2129
-D4
-~
-hole~
-0 -1 21215
 S
 #2129
 Primary Riverbed~
@@ -1830,24 +1798,18 @@ D0
 S
 #2147
 On the Shore of the Dark Lake~
-  You are on the shore of a dark underground lake, which stretches
-away from you to the east.  The cavern that houses it is large, but
-your light source shows you its limits, and there are no apparent
-exits other that a wide tunnel that lies further up the rocky shore
-to the west. There are a few signs that others have stood where
-you are now - a bit of broken bone here and a scrap of metal there.
-Perhaps this lake is used as a source of water for someone.  The tunnel
-to the west beckons invitingly to satisfy your curiousity. 
+  You are on the shore of a dark underground lake, which stretches away
+from you to the east.  The cavern that houses it is large, but your light
+source shows you its limits, and there are no apparent exits. There are a
+few signs that others have stood where you are now - a bit of broken bone
+here and a scrap of metal there. Perhaps this lake is used as a source of
+water for someone.
 ~
 62 13 4
 D1
 ~
 ~
 0 -1 2150
-D3
-~
-~
-0 -1 21231
 E
 bone~
 It looks bleached and broken.
@@ -2157,23 +2119,19 @@ D2
 S
 #2164
 Old River Bed~
-  You are sweating a bit under your armor now, as the temperature
-in this dry river bed is excruciatingly hot.  It isn't hard to see
-why, either, as the white sand along on the river bed reflects the
-sunlight back off the cliffs that rise above you to the east and west.
-The breeze you had noticed before has disappeared as mysteriously as
-it came, leaving the area in a sweltering calm.  This place is even
-hot at night!  You can exit north and south along the river bed. 
+  You are sweating a bit under your armor now, as the temperature in this
+dry river bed is excruciatingly hot.  It isn't hard to see why, either,
+as the white sand along on the river bed reflects the sunlight back off
+the cliffs that rise above you to the east and west. The breeze you had
+noticed before has disappeared as mysteriously as it came, leaving the
+area in a sweltering calm.  This place is even hot at night!  You can
+only return from whence you came.
 ~
 62 0 4
 D0
 ~
 ~
 0 -1 2163
-D2
-~
-~
-0 -1 21262
 S
 #MOBILES
 #2065
