@@ -2462,6 +2462,7 @@ in one hand!
 20 4 4 320 3d3+12
 -1 4000 55000 19
 8 8 2
+#OBJECTS
 #ZONE
 #37
 Old Arena~
@@ -2760,4 +2761,4 @@ M 0 3726 6 3825   ; the roper
 M 0 3726 6 3825   ; the roper
 M 0 3726 6 3825   ; the roper
 M 0 3726 6 3825   ; the roper
-S
+#SHOPS

@@ -1,0 +1,322 @@
+#ROOMS
+#15000
+Southern Path~
+  This path leads south straight into a large, dark forest, and north
+to a crossroads.  There is another path to the east. 
+~
+64 0 2
+D0
+~
+~
+0 0 3502
+D1
+~
+~
+0 -1 15002
+D2
+~
+~
+0 0 15001
+S
+#15001
+Entrance to Mirkwood~
+  You are in a dark forest.  Why is it called Mirkwood?  You'll see
+in a little while. 
+~
+64 0 2
+D0
+~
+~
+0 0 15000
+D2
+~
+~
+0 0 400
+S
+#15002
+Southern Path~
+  The southern path continues..  er...  East.  And, er...  west. 
+~
+64 0 2
+D1
+~
+~
+0 -1 15003
+D3
+~
+~
+0 -1 15000
+S
+#15003
+Southern Path~
+  The path has finally partially straightened itself out, and now
+goes south and west. 
+~
+64 0 2
+D2
+~
+~
+0 -1 15004
+D3
+~
+~
+0 -1 15002
+S
+#15004
+Southern Path~
+  The path leads north and south, as a southern path should.  To the
+south, you can see a large castle. 
+~
+64 0 2
+D0
+~
+~
+0 -1 15003
+D2
+~
+~
+0 -1 11018
+S
+#15100
+In Mirkwood~
+  You are deep in the heart of the forest of Mirkwood.  Your passage
+south is blocked by a large, dark river.  You must turn back or find
+someway to traverse the river. 
+~
+64 0 2
+D0
+~
+~
+0 0 400
+D2
+~
+~
+0 0 13669
+S
+#15101
+A dark path~
+  You are standing on a path, which leads north to the dark river,
+and south towards some sort of building, although you are not sure
+of the type.  The trees tower above you, and block all light,
+making it impossible to see without the aid of light or magic.
+You hear scurrying all around, as small creatures rush through the
+undergrowth. 
+~
+64 9 0
+D0
+~
+~
+0 -1 13669
+D2
+~
+~
+0 -1 15102
+S
+#15102
+An ancient tollbooth~
+  You are standing outside an ancient tollbooth, which must have once
+served to charge travellers on their journeys through the forest of
+Mirkwood.  Now, 100 years of neglect have left nothing but the walls of
+the place still standing.  The path it guards leads north and south. 
+~
+64 9 0
+D0
+~
+~
+0 -1 15101
+D1
+~
+~
+0 -1 15110
+D2
+~
+~
+0 -1 15103
+S
+#15103
+On a dark road~
+  You are standing on a dark road, that leads north and south through
+the forest of Mirkwood.  To the north, you can barely make out some
+sort of building, while to the south you can see the road continue
+cutting its way through the forest. 
+~
+64 9 0
+D0
+~
+~
+0 -1 15102
+D2
+~
+~
+0 -1 15104
+S
+#15104
+A Dark crossroad~
+  You are standing at the intersection of two roads, in the form of a
+T. A large sign sits at the edge of the road, pointing north, south,
+and west.  The road continues in each of those directions. 
+~
+64 9 0
+D0
+~
+~
+0 -1 15103
+D2
+~
+~
+0 -1 15108
+D3
+~
+~
+0 -1 15105
+E
+sign post~
+The sign is barely legible, but you manage to decipher the worn letters:
+                       North:        The Hamlet of Midgaard
+                       South:        The city of Auros
+                       West:         Mindflayer way
+~
+S
+#15105
+Mindflayer way~
+  You are standing on Mindflayer way, a fearsomely named road
+indeed! The road continues to the east and west, and you can see a
+large swamp to the south.  The swamp looks quite impassible. 
+~
+64 9 0
+D1
+~
+~
+0 -1 15104
+D3
+~
+~
+0 -1 15106
+S
+#15106
+Mindflayer way~
+  You are standing in the middle of Mindflayer way, which leads east
+and west through Mirkwood.  To the south, you hear strange noises,
+slithers and splashes, as if huge creatures were wandering through
+the swamp.  It would appear that there is no way to reach the swamp
+from here, the water is too deep.  Perhaps you should be thankful
+for that! 
+~
+64 9 0
+D1
+~
+~
+0 -1 15105
+D3
+~
+~
+0 -1 15107
+S
+#15107
+Mindflayer way~
+  You are standing at the temporary end of Mindflayer way.  Not that
+it has actually ended, mind you, but the passage is blocked by huge
+trees that have fallen and completely blocked passage to the west.
+It looks like someone has halfheartedly tried to chop a path through
+the tree trunks, but it looks like it will be years before they are
+completely chopped through. 
+~
+64 9 0
+D1
+~
+~
+0 -1 15106
+D2
+A great evil lies this way, be most prepared.
+~
+~
+7 8704 6649
+S
+#15108
+Dark Road~
+  You are standing on Dark Road, which cuts its way north and south
+through the forest of Mirkwood.  You hear the sounds of animals
+scurrying all around, and the occasional howl of some fearsome forest
+beast. 
+~
+64 9 0
+D0
+~
+~
+0 -1 15104
+D2
+~
+~
+0 -1 15109
+S
+#15109
+Dark Road~
+  You are standing on Dark Road, which cuts its way north and
+south through the forest of Mirkwood.  To the south, you notice
+that the obliterated remains of a city lie in rubble throughout the
+forest. There are blackened, blasted corpses hanging from the trees
+above you, and you shiver in fear.  It has been said that the mystical
+were-beings that once inhabitted the area south of here were punished
+by the gods for their repeated offenses against the other lycanthropic
+races.  You can hear the sounds of forest creatures all around. 
+~
+64 9 0
+D0
+~
+~
+0 -1 15108
+S
+#15110
+An ancient tollbooth~
+  You are standing inside the crumbling walls of an ancient tollbooth,
+put here to charge travellers for the use of the dark road that splits
+through the forest of Mirkwood.  But this place has stood abandoned
+for at least 100 years, and is barely more than a heap of stones.
+Above you, you can see the trees sway gently, for the roof has long
+since rotted away. 
+~
+64 9 1
+D3
+~
+~
+0 -1 15102
+S
+#15300
+In Mirkwood~
+  You thankfully leave Arachnos.  You can return North into Arachnos,
+or you can head East back into Mirkwood. 
+~
+64 0 2
+D0
+~
+~
+0 0 20001
+D1
+~
+~
+0 0 15100
+S
+#15301
+On a rocky shore~
+  You come to a huge expanse of spider webs.  Icky.  Now you start to
+think that Arachnos would be a good name for this place...  You can
+go north into Arachnos or East back onto the river. 
+~
+64 0 2
+D0
+~
+~
+0 0 20001
+D1
+~
+~
+0 0 6150
+S
+#MOBILES
+#OBJECTS
+#ZONE
+#1510
+Mirkwood & junk~
+15799 60 2
+S
+#SHOPS

@@ -3111,7 +3111,7 @@ MaYuan dagger~
 A barely visible black form lies on the ground.
 ~
 ~
-5 129 40961 2684354643
+5 129 57345 2684354643
 0 4 4 10
 10 10000 17500
 A
@@ -4021,7 +4021,7 @@ A skinning knife~
 A sharp, small knife is lying here
 ~
 ~
-5 0 8193 0
+5 0 24577 0
 0 1 6 11
 3 40 10
 #9461
@@ -4351,7 +4351,7 @@ the chaos shiv~
 A long sharp shiv is lying on the ground here.
 ~
 ~
-5 33554496 8193 2751463856
+5 33554496 24577 2751463856
 0 1 23 11
 2 50000 75000
 A
@@ -4676,7 +4676,7 @@ a hunter's knife~
 a hunter's knife lies here.
 ~
 ~
-5 65603 8193 570425469
+5 65603 24577 570425469
 0 5 3 1
 15 30000 15000
 A
@@ -5258,7 +5258,7 @@ a crysknife~
 A tooth shaped knife.
 ~
 ~
-5 0 8193 0
+5 0 24577 0
 0 6 2 1
 9 6000 8765
 #16754

@@ -2054,7 +2054,7 @@ a jewelled dagger~
 A small dagger, encrusted with jewels lies here.
 ~
 ~
-5 64 8193 67109012
+5 64 24577 67109012
 0 3 8 11
 5 100000 25000
 A
@@ -2125,7 +2125,7 @@ runed key~
 A Runed Key~
 A small rune covered key lies here in the dirt.~
 ~
-18 0 16385
+18 0 16385 0
 5525 0 0 0
 1 0 -1
 E
@@ -2137,8 +2137,8 @@ runed key~
 A Runed Key~
 A small runed key lies here in the dirt.~
 ~
-18 0 16385
-5526 0 0 0 
+18 0 16385 0
+5526 0 0 0
 1 0 -1
 E
 runed key~
@@ -2149,7 +2149,7 @@ runed key~
 A Runed Key~
 A rune covered key lies here in the dirt.~
 ~
-18 0 16385
+18 0 16385 0
 5527 0 0 0
 1 0 -1
 E
