@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.36.2.1 $
+*  $Date: 2002/06/12 08:32:10 $
+*  $Revision: 1.37 $
 */
 
 #include "system.h"
@@ -105,7 +105,7 @@ Board::~Board(void) {
     for(int i = 0 ; i < mCount ; ++i) {
         FREE(mHead[i]);
     }
-
+    kill_options(mOptions);
     if(mMsgs)
         delete[] mMsgs;
     if(mHead)
