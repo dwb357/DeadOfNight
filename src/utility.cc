@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1997/03/15 07:42:54 $						  *
-*  $Revision: 1.73 $							  *
+*  $Date: 1997/04/26 02:26:01 $						  *
+*  $Revision: 1.74 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -406,10 +406,10 @@ void GrowPlants(int nothing)
 	{ OBJ_REAGENT_HEAL,	31231,	4 },	/* juniper */
 	{ OBJ_REAGENT_CP,	3124,	4 },	/* jewel weed */
 
-	{ OBJ_FIRST_PLANT + 4,	703,	2 },	/* reed */
 #if 0
 	{ OBJ_FIRST_PLANT,	6021,	2 },	/* nightshade */
 	{ OBJ_FIRST_PLANT + 1,	6019,	2 },	/* midnight  */
+	{ OBJ_FIRST_PLANT + 4,	703,	2 },	/* reed */
 	{ OBJ_FIRST_PLANT + 7,	13654,	3 },	/* stoneweed  */
 	{ OBJ_FIRST_PLANT + 9,	15300,	3 },	/* black lotus */
 	{ OBJ_FIRST_PLANT + 10,	4064,	3 },	/* crimson weed */
