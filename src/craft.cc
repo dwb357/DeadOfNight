@@ -98,7 +98,7 @@ void craft_event::requeue(void)
     SET_BIT(ch->mob_act, ACT_IMMOBILE);
     SET_BIT(ch->mob_act, ACT_INTERRUPTIBLE);
 
-    queue(next_pulse(m_stage->duration), NULL);
+    queue(next_pulse(m_stage->duration), TRUE);
 }
 
 void abort_craft(struct char_data* ch)

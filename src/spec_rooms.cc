@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:14 $
-*  $Revision: 1.35 $
+*  $Date: 1997/09/30 05:28:56 $
+*  $Revision: 1.36 $
 */
 #include "config.h"
 
@@ -653,7 +653,7 @@ int room_saver(struct room_data* rp, struct char_data *ch,
 	if(!loading && !sp->extra)
 	{
 	    rs_event_t*	event = new rs_event_t(rp->number, sp);
-	    event->queue(next_pulse(1));
+	    event->queue(next_pulse(1), TRUE);
 	    sp->extra = (dword) event;
 	}
 	return TRUE;

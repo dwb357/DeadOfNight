@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/03 00:10:12 $
-*  $Revision: 1.10 $
+*  $Date: 1997/09/30 01:34:06 $
+*  $Revision: 1.12 $
 */
 #include "config.h"
 
@@ -119,7 +119,7 @@ public:
 	if(IS_SET(song->flags, SONG_CONCENTRATE))
 	    WAIT_STATE(ch, song->tempo);
 
-	queue(next_pulse(song->tempo));
+	queue(next_pulse(song->tempo), TRUE);
     }
 
 protected:
@@ -349,7 +349,7 @@ public:
 
     void	requeue(void)
     {
-	queue(next_pulse(duration()));
+	queue(next_pulse(duration()), TRUE);
     }
 };
 
