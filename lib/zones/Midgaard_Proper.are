@@ -1511,6 +1511,8 @@ A large fountain is here, gurgling out an endless stream of water
 5000 10 100000
 P
 Fountain
+L
+1
 #1210
 beer barrel~
 a barrel~
@@ -1520,6 +1522,8 @@ A beer barrel has been left here.
 17 0 1 0
 50 50 1 0
 65 300 10
+L
+1
 #1211
 beer bottle~
 a bottle~
@@ -1529,6 +1533,8 @@ A beer bottle has been left here.
 17 0 1 0
 8 8 1 0
 1 20 10
+L
+1
 #1212
 firebreather bottle~
 a firebreather~
@@ -1538,6 +1544,8 @@ A firebreather has been left here.
 17 0 1 0
 8 8 7 0
 10 50 30
+L
+1
 #1213
 local bottle~
 a bottle~
@@ -1547,6 +1555,8 @@ A dark bottle has been left here.
 17 0 1 0
 8 8 8 0
 1 20 10
+L
+1
 #1214
 bread~
 a bread~
@@ -1556,6 +1566,8 @@ A loaf of bread has been left here.
 19 0 1 0
 12 0 0 0
 1 10 5
+L
+1
 #1215
 danish pastry~
 a danish pastry~
@@ -1565,6 +1577,8 @@ A nice looking delicious danish pastry has been placed here.
 19 0 1 0
 5 0 0 0
 1 5 3
+L
+1
 #1216
 dagger~
 a dagger~
@@ -1574,6 +1588,8 @@ A dagger with a long thin blade is here.
 5 0 8193 0
 0 1 4 11
 1 20 10
+L
+1
 #1217
 sword small~
 a small sword~
@@ -1583,6 +1599,8 @@ A small sword lies here.
 5 0 8193 0
 0 1 6 1
 4 80 10
+L
+1
 #1218
 sword long~
 a long sword~
@@ -1592,6 +1610,8 @@ A long sword has been left here.
 5 0 8193 0
 0 1 8 3
 6 250 35
+L
+1
 #1219
 club wooden~
 a wooden club~
@@ -1601,6 +1621,8 @@ A simple looking wooden club is here.
 5 0 8193 0
 0 1 3 7
 3 10 5
+L
+1
 #1220
 warhammer hammer~
 a warhammer~
@@ -1610,6 +1632,8 @@ A medium sized warhammer is here.
 5 0 8193 0
 0 1 5 7
 5 40 10
+L
+1
 #1221
 torch~
 a torch~
@@ -1619,6 +1643,8 @@ A large torch.
 1 0 65537 0
 0 0 24 0
 1 10 5
+L
+1
 #1222
 lantern brass hooded~
 a lantern~
@@ -1628,6 +1654,8 @@ A hooded brass lantern.
 1 0 65537 0
 0 0 96 0
 1 70 35
+L
+1
 #1223
 bag~
 a bag~
@@ -1637,6 +1665,8 @@ A small bag.
 15 0 16385 0
 50 0 0 0
 2 2 1
+L
+1
 #1224
 breast plate~
 a breast plate~
@@ -1646,6 +1676,8 @@ A breast plate is lying on the ground.
 9 0 9 73
 7 7 0 0
 32 2000 250
+L
+1
 #1225
 chain mail shirt~
 a chain mail shirt~
@@ -1655,6 +1687,8 @@ A chain mail shirt is lying on the ground.
 9 0 9 73
 5 5 0 0
 16 450 60
+L
+1
 #1226
 jacket studded~
 a studded leather jacket~
@@ -1664,6 +1698,8 @@ A studded leather jacket is lying on the ground.
 9 0 9 65
 2 2 0 0
 20 150 20
+L
+1
 #1227
 jacket scale mail~
 a scale mail jacket~
@@ -1673,6 +1709,8 @@ A scale mail jacket is lying on the ground.
 9 0 9 73
 4 4 0 0
 28 250 40
+L
+1
 #1228
 bronze breast plate~
 a bronze breast plate~
@@ -1682,6 +1720,8 @@ A bronze breast plate is lying on the ground.
 9 0 9 73
 6 6 0 0
 29 550 75
+L
+1
 #1229
 scroll identify~
 a scroll of identify~
@@ -1691,6 +1731,8 @@ A scroll has carelessly been left here.
 2 64 16385 0
 12 53 -1 -1
 1 2000 950
+L
+1
 #1230
 potion yellow~
 a yellow potion of see invisible~
@@ -1700,6 +1742,8 @@ A small yellow potion has carelessly been left here.
 10 64 16385 0
 12 19 -1 -1
 1 600 350
+L
+1
 #1231
 scroll recall~
 a scroll of recall~
@@ -1709,6 +1753,8 @@ A scroll has carelessly been left here.
 2 64 16385 0
 12 42 -1 -1
 4 3200 1600
+L
+1
 #1232
 staff sleep~
 a staff of sleep~
@@ -1718,6 +1764,8 @@ A staff has carelessly been left here.
 4 64 16385 0
 12 10 10 38
 7 25000 4000
+L
+1
 #1233
 potion white cure poison~
 a white potion~
@@ -1727,6 +1775,8 @@ A small white potion rests here.
 10 64 16385 0
 12 43 -1 -1
 1 1800 950
+L
+1
 #1234
 potion healing golden~
 a golden potion~
@@ -1736,6 +1786,8 @@ A small golden potion rests here.
 10 64 16385 0
 12 15 -1 -1
 1 5500 950
+L
+1
 #1235
 raft~
 a raft~
@@ -1745,6 +1797,8 @@ A raft has been left here.
 22 0 1 0
 0 0 0 0
 100 400 50
+L
+1
 #1236
 canoe~
 a canoe~
@@ -1754,6 +1808,8 @@ A canoe has been left here.
 22 0 1 0
 0 0 0 0
 32 1000 125
+L
+1
 #1237
 gauntlets bronze~
 a pair of bronze gauntlets~
@@ -1763,6 +1819,8 @@ A pair of bronze gauntlets is lying on the ground.
 9 0 129 73
 6 6 0 0
 4 100 16
+L
+1
 #1238
 gauntlets chain~
 a pair of chain gauntlets~
@@ -1772,6 +1830,8 @@ A pair of chain gauntlets is lying on the ground.
 9 0 129 73
 5 5 0 0
 3 100 15
+L
+1
 #1239
 gauntlets plate~
 a pair of plate gauntlets~
@@ -1781,6 +1841,8 @@ A pair of plate gauntlets is lying on the ground.
 9 0 129 73
 7 7 0 0
 8 500 70
+L
+1
 #1240
 helmet bronze~
 a bronze helmet~
@@ -1790,6 +1852,8 @@ A bronze helmet is lying on the ground.
 9 0 17 73
 5 5 0 0
 4 150 20
+L
+1
 #1241
 steel helm~
 a steel helm~
@@ -1799,6 +1863,8 @@ A steel helm is lying here on the ground.
 9 0 17 73
 7 7 0 0
 8 500 70
+L
+1
 #1242
 chain helm~
 a chain helm~
@@ -1808,6 +1874,8 @@ A chain helm is lying here on the ground.
 9 0 17 73
 5 5 0 0
 5 100 15
+L
+1
 #1243
 leggings bronze~
 a pair of bronze leggings~
@@ -1817,6 +1885,8 @@ A pair of bronze leggings is lying on the ground.
 9 0 33 73
 6 6 0 0
 4 100 16
+L
+1
 #1244
 plate leggings~
 a pair of plate leggings~
@@ -1826,6 +1896,8 @@ A pair of plate leggings is lying here on the ground.
 9 0 33 73
 7 7 0 0
 8 500 70
+L
+1
 #1245
 chain leggings~
 a pair of chain leggings~
@@ -1835,6 +1907,8 @@ A pair of chain leggings is lying here on the ground.
 9 0 33 73
 5 5 0 0
 3 50 8
+L
+1
 #1246
 sleeves bronze~
 a pair of bronze sleeves~
@@ -1844,6 +1918,8 @@ A pair of bronze sleeves is lying on the ground.
 9 0 257 73
 6 6 0 0
 4 100 16
+L
+1
 #1247
 sleeves chain~
 a pair of chain sleeves~
@@ -1853,6 +1929,8 @@ a pair of chain sleeves is lying on the ground.
 9 0 257 73
 5 5 0 0
 3 50 7
+L
+1
 #1248
 sleeves plate~
 a pair of plate sleeves~
@@ -1862,6 +1940,8 @@ a pair of plate sleeves is lying here.
 9 0 257 73
 7 7 0 0
 8 500 70
+L
+1
 #1249
 grand plan book binder~
 A big binder~
