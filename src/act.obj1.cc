@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/02/18 01:12:27 $
-*  $Revision: 1.45 $
+*  $Author: sedmonds $
+*  $Date: 2002/03/05 22:10:02 $
+*  $Revision: 1.46 $
 ************************************************************************* */
 
 #include "config.h"
@@ -761,7 +761,7 @@ bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide) {
 
     if( !IS_PC( vict ) &&
 	rp &&
-	obj->type_flag == ITEM_KEY &&
+	obj->cost_per_day == -1 &&
 	IS_SET( rp->room_flags, PEACEFUL ) )
 	print_log("%s just gave %s to a mob in a peace room.",
 		GET_REAL_NAME(ch), OBJ_NAME( obj ) );
