@@ -1,8 +1,8 @@
 #MOBILES
 #15125
-merchant travelling~
-a travelling merchant~
-A travelling merchant stops at your presence and tries to show you his wares.
+merchant traveling~
+a traveling merchant~
+A traveling merchant stops at your presence and tries to show you his wares.
 ~
 He has a dishonest look in his eyes, and seems a little too eager to make
 a deal.  Pulling out all sorts of junk from the back of his wagon, he
@@ -21,7 +21,7 @@ F
 #ROOMS
 #15125
 The Beaten Path to Freeholding~
-  The Beaten Path is hardly beaten at all on this south end!  The port of
+  The beaten path is hardly beaten at all on this south end!  The port of
 Freeholding lies directly to the south, but you are unable to see even a
 single building for all the growth along the road.  You are forced to
 hack your way through, as it seems that the brush has a mind of its own,
@@ -40,7 +40,7 @@ S
 #15126
 The Beaten Path to Freeholding~
   The brush grows thickly along the pathway, all but blocking the way
-south to the port of Freeholding.  The Beaten Path widens out a bit to
+south to the port of Freeholding.  The beaten path widens out a bit to
 the north, but you still find yourself having to force your way through
 the thicket.  The place does seem alive, however, as sounds from the
 surrounding forest greet your ears.
@@ -75,8 +75,8 @@ S
 #15128
 The Beaten Path to Freeholding~
   Freeholding lies directly to your south, but the forest growth makes it
-impossible to see.  The Beaten Path continues to the north, obviously a
-well-travelled passage, providing the main accessway north and south on
+impossible to see.  The beaten path continues to the north, obviously a
+well-traveled passage, providing the main accessway north and south on
 the land of Shaddath.  The path takes a northwest turn from here.
 ~
 0 0 3
@@ -91,9 +91,9 @@ D2
 S
 #15129
 The Beaten Path South~
-  You are on the southern end of The Beaten Path, the main passageway
+  You are on the southern end of the beaten path, the main passageway
 north and south on the land of Shaddath.  The trees open up a bit more to
-the northwest,  and a refreshing breeze blows your way from that
+the northwest and a refreshing breeze blows your way from that
 direction.  The path continues northwest and southeast from here.
 ~
 0 0 3
@@ -111,7 +111,7 @@ The Beaten Path South~
   The Beaten Path takes a southeasterly turn from here, leading into a
 bit thicker forest.  A pleasant breeze whisks by, and the scent of the
 huge cedar trees in the surrounding forest fills your nostrils with a
-clean, pleasant odor.  To the north, the Beaten Path continues through a
+clean, pleasant odor.  To the north, the beaten path continues through a
 bit lighter forest.
 ~
 0 0 3
@@ -126,7 +126,7 @@ D1
 S
 #15131
 The Beaten Path South~
-  The Beaten Path continues north and south from here, turning eastward
+  The beaten path continues north and south from here, turning eastward
 further to the south.  The lay of the land is relatively flat, and the
 ground somewhat sandy.  A cool whiff of salty sea air catches your
 breath, as if sensing that you may need refreshment to prepare for your
@@ -144,7 +144,7 @@ D2
 S
 #15132
 The Beaten Path South~
-  The Beaten Path continues north from here through more thin forest, and
+  The beaten path continues north from here through more thin forest, and
 south toward the port of Freeholding.  The road is beaten down from its
 ages of travel, as it is the main vein of traffic between the continent's
 two principal cities: Shaddathdale and Freeholding.  
@@ -161,7 +161,7 @@ D2
 S
 #15133
 The Beaten Path South~
-  The Beaten Path turns west and south from here.  The ground is flat and
+  The beaten path turns west and south from here.  The ground is flat and
 sandy, and the surrounding forest is fairly thin with little undergrowth. 
 A slight whiff of sea air reaches you, carried from the south by a cool,
 refreshing breeze.  The port of Freeholding lies to the south, and far to
@@ -184,7 +184,7 @@ The Beaten Path South~
 the further north you see, and to denser forest further to the south. 
 Recent rains have covered most tracks in the sandy soil, but were unable
 to hide completely the wear of ages of traffic.  There are large potholes
-in places, making it hard for the travelling merchants to maneuver their
+in places, making it hard for the traveling merchants to maneuver their
 carts and wagons through without spilling contents.
 ~
 0 0 3
@@ -218,7 +218,7 @@ D1
 S
 #15136
 The Beaten Path~
-  The wear of ages of traffic along this Beaten Path shows in the deep
+  The wear of ages of traffic along this beaten path shows in the deep
 ruts and potholes that make it near impassable in places.  The beauty of
 the surrounding forest still makes the journey quite enjoyable, however,
 as a refreshing breeze heads your way from the south.  The path continues
@@ -238,7 +238,7 @@ S
 The Beaten Path~
   The scenery takes on a new beauty as the thicker forest to the south
 gives way to sandy flatland to the north.  A slight breeze comes from the
-south, where the Beaten Path eventually leads to the port of Freeholding
+south, where the beaten path eventually leads to the port of Freeholding
 and beyond that to the sea.  The path turns in a roughly north and
 southeasterly direction from here.
 ~
@@ -255,7 +255,7 @@ S
 #15138
 The Beaten Path~
   Through the sparse foliage you are able to see a mountain range far,
-far to the north, stretching across the entire horizon.  This beaten Path
+far to the north, stretching across the entire horizon.  This beaten path
 is said to lead into its heart to the city of Shaddathdale.  To the
 south, thinning trees give way to a thick forest in the distance.  Just
 to the east, a small path leads through the thin forest into a grove of
@@ -350,7 +350,7 @@ D2
 S
 #15143
 The Beaten Path~
-  Just to the north, the Beaten Path splits, leading east or west.  To
+  Just to the north, the beaten path splits, leading east or west.  To
 the south, the path continues across fields and eventually through
 forests and to the port of Freeholding.  The air here is still, with
 hardly a breeze to ruffle your hair.  In the distant fields, wildlife
@@ -367,8 +367,8 @@ D2
 0 0 15142
 S
 #15144
-Intersection of The Beaten Paths~
-  Here, the path leads in 3 directions.  You may travel west through
+Intersection of the Beaten Paths~
+  Here, the path leads in three directions.  You may travel west through
 fields of grass, northeast through the hills toward a towering mountain
 range in the distance, or south toward thick forests.  The path to the
 west seems a little less travelled than the other two, but the occasional
@@ -393,7 +393,8 @@ sign~
 The Beaten Path  --  NE/S
 Off the Beaten Path  --  W
 Shaddathdale  --  NE
-Freeholding  --  S~
+Freeholding  --  S
+~
 S
 #15145
 The Beaten Path~
@@ -403,8 +404,7 @@ Shaddathdale.  The path through the hills to the north is said to be a
 treacherous one, taking you through steep and slippery canyons before
 reaching town.  To the south, however, a pleasant journey would seem to
 await, as the land is flat and empty as far as the eye can see.  The road
-takes a slight western turn from here, to connect with Off the Beaten
-Path.
+takes a slight western turn from here, to head off the beaten path.
 ~
 0 0 3
 D0
@@ -473,7 +473,7 @@ S
 #15149
 The Beaten Path~
   The path here is sloped, as you are at the beginning of a series of
-foothills that lead the Beaten Path deep into the heart of the Great
+foothills that lead the beaten path deep into the heart of the Great
 Turvey Mountains.  South leads the path back to flat ground.
 ~
 0 0 3
@@ -543,7 +543,7 @@ S
 The Beaten Path North~
   A steep slope is to the south, taking the path downward a good 40 feet
 or so.  Recent rains have made it somewhat slippery, so watch your step! 
-The Beaten Path trails off to the northeast as well, winding its way
+The beaten path trails off to the northeast as well, winding its way
 through the hills.
 ~
 0 0 5
@@ -558,7 +558,7 @@ D5
 S
 #15154
 The Beaten Path North~
-  The Beaten Path continues to wind its way around hills, turning to the
+  The beaten path continues to wind its way around hills, turning to the
 east and south at this point.  The air is very chilly, fed by a cold wind
 blowing down from the mountains to the northeast.  A few aspens line the
 sides of the road, thoroughly enjoying the cold wind and spreading their
@@ -614,9 +614,9 @@ S
 The Beaten Path North~
   The view is breathtaking.  From here you are able to see far to the
 south to the flat plains below.  A stiff wind from the north makes it
-difficult to breath deeply, however, and therefore uncomfortable to stand
-and marvel at the beauty.  The path continues northward or down a steep
-slope to the south.
+difficult to breathe deeply, however, and therefore uncomfortable to
+stand and marvel at the beauty.  The path continues northward or down a
+steep slope to the south.
 ~
 0 0 5
 D0
@@ -656,7 +656,7 @@ The Beaten Path North~
 view of the realms below.  Just to the south are the foothills of the
 mountain range, with miles of flat rolling plains behind it.  Far, far to
 the distant south, you are barely able to spy the port city of
-Freeholding, and the sea stretching out beyond it.  The path curves
+Freeholding and the sea stretching out beyond it.  The path curves
 eastward from here, and appears to head toward one of the highest peaks
 to the northeast.
 ~
@@ -745,7 +745,7 @@ D0
 S
 #15164
 Off the Beaten Path East~
-  The path appears to intersect with a more-travelled way just to the
+  The path appears to intersect with a more-traveled way just to the
 east and turn to the north and south.  Far to the northeast, you are able
 to catch glimpses of the Great Turvey Mountains, but feel no hint of
 their snow-capped grandeur here in this still grassland.  The path
@@ -851,8 +851,8 @@ S
 Off the Beaten Path~
   The sandy path continues its boring trek through the grasslands.  A
 remote grove of trees stands alone to the northwest, and is the only
-thing of slight interest for miles.  Off the Beaten Path runs east and
-west as far as the eye can see.
+thing of slight interest for miles.  This trail, off the beaten path,
+runs east and west as far as the eye can see.
 ~
 0 0 2
 D1
@@ -866,10 +866,10 @@ D3
 S
 #15171
 Off the Beaten Path~
-  Off the Beaten Path continues east and west as far as the eye can see. 
-A small trail leads off to the north into a grove of odd-looking trees
-that aren't like any others you've seen in the realms.  They seem a touch
-out of place, as if they are intentionally hiding something.  
+  This rarely-used path continues east and west as far as the eye can
+see.  A small trail leads off to the north into a grove of odd-looking
+trees that aren't like any others you've seen in the realms.  They seem a
+touch out of place, as if they are intentionally hiding something.  
 ~
 0 0 2
 D1
@@ -888,7 +888,7 @@ S
 #15172
 Off the Beaten Path~
   The sandy path continues east for miles, but forks just to the west. 
-The sparse plantlife thins out further to the north, lending to a more
+The sparse plant life thins out further to the north, lending to a more
 desert-like area.  To the south, the grassy flatlands continue endlessly.
 ~
 0 0 2
@@ -902,10 +902,10 @@ D3
 0 0 15173
 S
 #15173
-A Fork Off the Beaten Path~
+A Fork off the Beaten Path~
   The road forks to the north and south.  The path to the south looks a
 bit more worn, and leads off through the grasslands to the southwest. 
-The path to the south seems less travelled-by, and winds its way
+The path to the south seems less traveled-by, and winds its way
 northwest out of sight.  An old sign is lying on the ground, almost
 hidden and hardly readable.
 ~
@@ -930,7 +930,7 @@ Of  th   e ten Pa       SE/
 S
 #15174
 Off the Beaten Path~
-  Off the Beaten Path continues southwest through grasslands and toward
+  This sandy path continues southwest through grasslands and toward
 patchy groves of trees.  The climate here is quite moderate and
 comfortable, with just a light breeze floating by from the southwest. 
 Just to the north is a split in the road.
@@ -965,7 +965,7 @@ D3
 S
 #15176
 Off the Beaten Path~
-  Off the Beaten Path continues northeast and southwest.  Tracks on the
+  This sandy path continues northeast and southwest.  Tracks on the
 ground indicate recent travel, apparently by a large party.  A few trees
 begin to line the road and grow thicker to the west, while to the north
 is simply grassland as far as the eye can see.
@@ -983,7 +983,7 @@ S
 #15177
 Off the Beaten Path~
   The path continues west for miles, hooded in places by trees at the
-side that allow their boughs to provide shade to weary travellers.  It
+side that allow their boughs to provide shade to weary travelers.  It
 turns to the northeast from here, through endless grasslands.  A gentle
 breeze flows from the southwest, carrying with it a hint of salty air.
 ~
@@ -1021,10 +1021,11 @@ D2
 S
 #15179
 Off the Beaten Path~
-  Off the Beaten Path continues east and west for miles.  A slight breeze
-from the southwest brings a coolness with it, and a trace of salt from
-the ocean.  The squirrels in the surrounding trees seem to be enjoying
-it, as they chatter on incessantly in their never-ending search for food.
+  This rarely-used trail continues east and west for miles.  A slight
+breeze from the southwest brings coolness with it, and a trace of salt
+from the ocean.  The squirrels in the surrounding trees seem to be
+enjoying it, as they chatter on incessantly in their never-ending search
+for food.
 ~
 0 0 2
 D1
@@ -1095,7 +1096,7 @@ S
 Off the Beaten Path~
   The path continues east and west, with the trees thinning out a bit to
 the west.  To the east, the road is shaded for miles by stands of large
-oaks, spreading their branches out to accommodate weary travellers.
+oaks, spreading their branches out to accommodate weary travelers.
 ~
 0 0 2
 D1
@@ -1126,11 +1127,11 @@ D3
 S
 #15185
 Off the Beaten Path~
-  Off the Beaten Path turns to the south here, and heads down toward the
-ocean.  To the west, the path continues for miles toward a thin forest. 
-The ocean air is quite refreshing, and makes for easy travel.  The soil
-is slightly sandy, and shows recent tracks, possibly from the infamous
-pirates that are said to have a camp on the coast.
+  The path turns to the south here, and heads down toward the ocean.  To
+the west, the path continues for miles toward a thin forest.  The ocean
+air is quite refreshing, and makes for easy travel.  The soil is slightly
+sandy, and shows recent tracks, possibly from the infamous pirates that
+are said to have a camp on the coast.
 ~
 0 0 2
 D1
@@ -1161,10 +1162,10 @@ D2
 S
 #15187
 Off the Beaten Path~
-  Off the Beaten Path leads due west to the ocean, and turns northeast
-through grasslands to take you further inland.  A dock is barely visible
-on the coastline, surrounded by miles of beautiful beach and glistening
-blue water beyond.
+  The path leads due west to the ocean, and turns northeast through
+grasslands to take you further inland.  A dock is barely visible on the
+coastline, surrounded by miles of beautiful beach and glistening blue
+water beyond.
 ~
 0 0 2
 D0
@@ -1214,9 +1215,10 @@ S
 #15190
 West Shaddath Docks~
   The dock extends only a few feet out into the ocean, large enough to
-accommodate only 2 or 3 small ships.  Only one is moored at the moment,
-and it has "Hyborea" written on a sign at its bow.  It teeters above the
-waves, anxious for you to board and let it lead you to its destination!
+accommodate only two or three small ships.  Only one is moored at the
+moment, and it has "Hyborea" written on a sign at its bow.  It teeters
+above the waves, anxious for you to board and let it lead you to its
+destination!
 ~
 0 0 2
 D1
@@ -1230,10 +1232,10 @@ D3
 S
 #15191
 Off the Unbeaten Path~
-  This small, untravelled path trails off to the northwest.  It is
+  This small, unraveled path trails off to the northwest.  It is
 somewhat overgrown from disuse, and is barely visible in places.  Quiet
 noises float through the air, coming from the east.  The trail appears to
-intersect with a more-travelled way to the south.
+intersect with a more-traveled way to the south.
 ~
 0 0 2
 D2
@@ -1254,7 +1256,7 @@ S
 Off the Unbeaten Path~
   The faint trail leads southeast toward rolling grasslands and northwest
 toward rocky crevices in the distance.  There is nothing of interest to
-either side, and in fact the trail itself almost disappears in places.
+either side and, in fact, the trail itself almost disappears in places.
 ~
 0 0 2
 D1

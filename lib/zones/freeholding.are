@@ -80,7 +80,7 @@ howler monkey~
 the monkey~
 A large monkey howls at you from the highest thing it could climb onto.
 ~
-This is a very large monkey, and the noise it makes is blood curdling.
+This is a very large monkey, and the noise it makes is blood-curdling.
 ~
 64 0 0 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -165,9 +165,9 @@ F
 
 ~
 #15009
- pigmy dwarf~
+ pygmy dwarf~
 the dwarf~
-A pigmy dwarf stands here, brandishing a spear.
+A pygmy dwarf stands here, brandishing a spear.
 ~
 Talk about going native!  This dwarf has bits of foliage in its hair and
 beard and wears nothing more complicated than a loincloth.
@@ -187,7 +187,7 @@ priest man~
 the priest~
 A priest of some sect or another stands here.
 ~
-His rainment proclaims his title as holy to some order, but the odd
+His raiment proclaims his title as holy to some order, but the odd
 markings and talismans defy definition.
 ~
 64 0 0 A 2
@@ -228,7 +228,7 @@ high priestess woman~
 the priestess~
 An older woman gazes around with too wise eyes.
 ~
-She has all the trappings of a high priestes.  The talismans and symbols
+She has all the trappings of a high priestess.  The talismans and symbols
 are a bit odd though, hard to say what sect she belongs to.
 ~
 64 0 0 A 3
@@ -268,7 +268,7 @@ slave woman~
 the slave~
 A woman is hobbled here.
 ~
-She shuffles around, looking despondant as she goes about whatever
+She shuffles around, looking despondent as she goes about whatever
 business she has been ordered to do.
 ~
 192 0 0 A 3
@@ -286,7 +286,7 @@ slave child~
 the slave~
 A child with dull eyes stands here.
 ~
-The poor things spirit has been broken, you watch as it tries to clear
+The poor thing's spirit has been broken, you watch as it tries to clear
 away some of the new growth using only its hands.
 ~
 192 0 0 A 2
@@ -320,7 +320,7 @@ F
 ~
 #15017
 warrior woman amazon~
-the amazon~
+the Amazon~
 A woman in armor stands here, spear at the ready.
 ~
 She is dressed scantily in metal bits that could be construed as armor,
@@ -344,7 +344,7 @@ governor tilly man~
 the governor~
 A man sits here, oblivious to his surroundings.
 ~
-He is watching the wall, how very...absorbing it seems to him.  His eyes
+He is watching the wall, how very... absorbing it seems to him.  His eyes
 would be glassy, but since they are coated with dust like the rest of
 him, they do not reflect enough light to look glassy.
 ~
@@ -382,7 +382,7 @@ dorin man~
 Dorin~
 A man in comfortable clothes lounges here.
 ~
-He is wearing ecletic clothing drawn from many different cultures, they
+He is wearing eclectic clothing drawn from many different cultures.  They
 should clash, but instead meld nicely.
 ~
 64 0 500 A 3
@@ -400,8 +400,8 @@ F
 
 ~
 #15021
-embassador man~
-the embassador~
+ambassador man~
+the ambassador~
 A man in official looking clothing looks officiously at you.
 ~
 His fine clothing defines him as a man of some rank, the purple slash
@@ -423,7 +423,7 @@ the tourist~
 A sightseer stands here, seeing the sights.
 ~
 If he was any louder in his clothing choice, you would be able to hear
-him in the next port.  He rubber necks, looking at everything he can,
+him in the next port.  He rubbernecks, looking at everything he can,
 sketching some of it for posterity.
 ~
 448 0 0 A 3
@@ -480,7 +480,7 @@ the noble~
 A native man stands here, proud in his bright clothing.
 ~
 With feathers in his hair and on his clothing, it would be hard to miss
-this young man in a crowd...unless that crowd was likewise garbed...
+this young man in a crowd... unless that crowd was likewise garbed...
 ~
 192 0 0 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -512,7 +512,7 @@ F
 
 ~
 #15027
-shopkeeper bob~
+shopkeeper bob man~
 Bob~
 An older man stands here, polishing rocks.
 ~
@@ -538,7 +538,7 @@ the man~
 A man sits here, looking inward.
 ~
 You look more closely at his clothing and the trinkets he wears and
-realize he is a practioner of Voodoo...of course we all know it isn't
+realize he is a practitioner of Voodoo...of course we all know it isn't
 real, just mumbo jumbo...
 ~
 64 1024 0 A 4
@@ -557,7 +557,7 @@ the leopard~
 A large spotted cat lounges here.
 ~
 The dappling of his coat and the dappling of the light help it blend into
-the background...and what a pretty coat.
+the background... and what a pretty coat.
 ~
 64 1048576 0 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -574,8 +574,8 @@ snake bird feathered~
 the feathered snake~
 A snaky looking dragon with feathers stuck all over it stands here.
 ~
-Wait, no...not a dragon...no legs...it is a snake with feathers all over
-it.  And what beautiful feathers, they are iridescent, reflecting
+Wait, no... not a dragon... no legs... it is a snake with feathers all
+over it.  And what beautiful feathers, they are iridescent, reflecting
 rainbows back at you.
 ~
 118 0 0 A 4
@@ -620,6 +620,8 @@ An ornate dagger gleams at you from the ground.
 5 65540 24577 0
 0 1 6 1
 3 10000 10000
+A
+57 3
 L
 30
 #15003
@@ -701,6 +703,8 @@ A blob of metal and jade in the shape of a dagger lays here.
 8 12 1 0
 0 0 0 0
 3 10000 10000
+A
+57 3
 L
 30
 #15010
@@ -778,7 +782,7 @@ L
 #15016
 brass small key~
 the key~
-A small brass key lays here, with no door to open.
+A small brass key lies here, with no door to open.
 ~
 ~
 18 4 16385 0
@@ -839,9 +843,9 @@ docks~
 0 0 15001
 E
 stairs stair~
-You look down the stairs and realize there is
-no way you will be able to enter the hold.
-It is stacked floor to ceiling with cargo.~
+  You look down the stairs and realize there is no way you will be able
+to enter the hold.  It is stacked floor-to-ceiling with cargo.
+~
 S
 #15003
 Docks~
@@ -941,10 +945,10 @@ D3
 S
 #15009
 Docks~
-  Talk about taking a long walk off a...okay, well maybe it's not a pier,
-just a dock.  The floating dock bucks and heaves under you to the time of
-the waves.  You can see the Boardwalk to the north, while the docks
-continue to the south.
+  Talk about taking a long walk off a... okay, well maybe it's not a
+pier, just a dock.  The floating dock bucks and heaves under you to the
+time of the waves.  You can see the boardwalk to the north, while the
+docks continue to the south.
 ~
 0 0 1
 D2
@@ -958,7 +962,7 @@ boardwalk~
 S
 #15010
 Docks~
-  The wooden planks of the dock here are particularily long.  If you've
+  The wooden planks of the dock here are particularly long.  If you've
 seen the other parts of the dock, you might estimate them to be twice as
 long as the other sections.  In comparison to the other docks of this
 bay, this floating dock is rather stable.  The large dock continues to
@@ -1042,15 +1046,18 @@ docks~
 0 0 15009
 E
 plaque sign bronze~
-The plaque reads as follows:
-Do not tresspass, by order of the Govenor.
-Property of Govenor Tilly.
-Signed, Govenor Tilly.~
+  The plaque reads as follows:
+
+Do not trespass, by order of the Governor.
+Property of Governor Tilly.
+
+Signed, Governor Tilly.
+~
 S
 #15014
 Boardwalk~
   The hard, dark wood that makes up the slats of this walkway absorbs all
-vibration, making no noise  when walked upon.  The walk continues to the
+vibration, making no noise when walked upon.  The walk continues to the
 east and west.  You can see a big house to the west, and a slightly
 smaller one is to the northeast.
 ~
@@ -1067,8 +1074,8 @@ S
 #15015
 Boardwalk~
   If you look down, you will notice that the wood that this walk consists
-of is a jet black, very hard wood. Stomping upon the walk will yeild no
-noise nor will the walk give in any way to such voilence.  You see a
+of is a jet black, very hard wood.  Stomping upon the walk will yield no
+noise nor will the walk give in any way to such violence.  You see a
 large house to the north.  It has a brass plaque stuck in the front yard,
 just before the door.
 ~
@@ -1087,11 +1094,13 @@ boardwalk~
 0 0 15016
 E
 plaque bronze sign~
-The plaque reads as follows:
-Govenor Tilly is a prig.
-Come on in and we'll play a round
-of Billiards.  Everyone invited, except
-Govenor Tilly.  Dorin the wayfinder~
+  The plaque reads as follows:
+
+Governor Tilly is a prig.  Come on in and we'll play a round of
+Billiards.  Everyone invited, except Governor Tilly.  
+
+- Dorin the Wayfinder
+~
 S
 #15016
 Boardwalk~
@@ -1180,7 +1189,7 @@ boardwalk~
 S
 #15020
 Boardwalk~
-  The wood of this walk is a jet black color...it wouldn't show any dark
+  The wood of this walk is a jet black color... it wouldn't show any dark
 stains...probably not even blood.  This lovely walkway continues to the
 east and west, while to the north you can see a road heading off into the
 foliage.
@@ -1222,11 +1231,13 @@ single door~
 3 0 15034
 E
 brass plaque sign~
-The sign reads as follows:
+  The sign reads as follows: 
+
 Property of the Port City of Seaside.
-Embassy of Seaside.  Enter and
-tred upon the ground of Seaside.
-signed Lord Foss~
+Embassy of Seaside.  Enter and tread upon the ground of Seaside.
+
+signed, Lord Foss
+~
 S
 #15022
 Boardwalk~
@@ -1296,20 +1307,20 @@ receiving room~
 0 0 15023
 E
 wine racks rack~
-You search long and hard, but nary
-a bottle is to be found.~
+  You search long and hard, but nary a bottle is to be found.
+~
 E
 barrel barrels~
-The barrels are clearly marked, although
-they appear to be empty just now.  You
-see labels for pickles, salted herring, and
-other such foodstuffs.~
+  The barrels are clearly marked, although they appear to be empty just
+now.  You see labels for pickles, salted herring, and other such
+foodstuffs.
+~
 E
 holding boxes box~
-You closely examine the holding boxes
-to see them marked 'potatoes' and 'sugar'
-and 'salt' and other such staples.  They
-all appear to be empty at the present.~
+  You closely examine the holding boxes to see them marked 'potatoes' and
+'sugar' and 'salt' and other such staples.  They all appear to be empty
+at the present.
+~
 S
 #15025
 Kitchen~
@@ -1325,7 +1336,7 @@ dining room~
 0 0 15026
 D1
 ~
-recieving room~
+receiving room~
 0 0 15023
 S
 #15026
@@ -1366,7 +1377,7 @@ S
 #15028
 Breakfast Nook~
   The large windows in this room convert it into a solar of sorts.  A
-small table sits in the middle of the floor surrounded by 6 chairs.  A
+small table sits in the middle of the floor surrounded by six chairs.  A
 much more informal affair than the dining room.  The odd thing is that
 when you look closely at the furniture, you see a thin coating of dust
 over everything.
@@ -1428,31 +1439,29 @@ front room~
 0 0 15029
 E
 symbols sigils symbol sigil~
-The markings differ from each other as
-well as differing from trader symbols.
-Some appear to be wardings, while
-others appear to be foreign script,
-perhaps just marking what's inside.~
+  The markings differ from each other as well as differing from trader
+symbols.  Some appear to be wardings, while others appear to be foreign
+script, perhaps just marking what's inside.
+~
 E
 bale bales barrel barrels~
-Well, you might want to reconsider trying to
-take any of these things.  The full bales and
-containers each weigh a considerable amount,
-certainly you can find something of better worth
-and easier transport!~
+  Well, you might want to reconsider trying to take any of these things. 
+The full bales and containers each weigh a considerable amount, certainly
+you can find something of better worth and easier transport!
+~
 E
 ledger~
-The ledger is written in some foreign script,
-but it may be a list of what is in this room.
-The odd little demarkations beside the
-script may be numbers perhaps?~
+  The ledger is written in some foreign script, but it may be a list of
+what is in this room.  The odd little demarcations beside the script may
+be numbers perhaps?
+~
 S
 #15032
 Dining Room~
   This informal little dining room has a small table that could seat
-perhaps 40 people.  You can see a larger table neatly folded against the
-wall, for yet larger gatherings.  Some lovely smells seem to be coming
-from the west.
+perhaps forty people.  You can see a larger table neatly folded against
+the wall, for yet larger gatherings.  Some lovely smells seem to be
+coming from the west.
 ~
 0 8 0
 D3
@@ -1466,12 +1475,12 @@ front room~
 S
 #15033
 Kitchen~
-  The kitchen, some say, is the heart of the home...or is that the hearth
-of the home?  Well anyway.  The delicious smells of baking and cooking
-seems to have permeated the walls of this room.  The room is filled with
-large ovens and fire pits.  Big tables for cutting and preparing foods
-line the walls between the cooking spaces.  If you look about, perhaps
-you can find a bite to hold you over until your next meal.
+  The kitchen, some say, is the heart of the home... or is that the
+hearth of the home?  Well anyway.  The delicious smells of baking and
+cooking seems to have permeated the walls of this room.  The room is
+filled with large ovens and fire pits.  Big tables for cutting and
+preparing foods line the walls between the cooking spaces.  If you look
+about, perhaps you can find a bite to hold you over until your next meal.
 ~
 0 8 0
 D1
@@ -1483,7 +1492,7 @@ S
 Front Room~
   The front room, is clearly marked 'embassy' on many surfaces in many
 different languages.  There is even a small list of rules just inside the
-door in Trader Speak.  This room manages to look very officious. A large
+door in Trader Speak.  This room manages to look very officious.  A large
 oak desk presides over several oak chairs in the corner.  You can see and
 smell a delightful garden to the north through an archway.  There is a
 doorway to the east and south as well.
@@ -1503,11 +1512,12 @@ chat room~
 0 0 15035
 E
 sign rules list~
-This is the embassy of Lord Foss of Seaside.
-On it's grounds you are officially in Seaside.
-All rules and regulations that preside over
+  This is the embassy of Lord Foss of Seaside.  On its grounds you are
+officially in Seaside.  All rules and regulations that preside over
 Seaside preside here.
-signed Lord Foss~
+
+signed, Lord Foss
+~
 S
 #15035
 Chat Room~
@@ -1559,7 +1569,7 @@ Clearing~
   This spot has been cleared of almost all the weeds and undergrowth that
 surrounds the city.  In places you can see where some of the growth has
 been repeatedly cut back.  You can see a large hole in the easternmost
-side of this clearing that may explain why the Boardwalk to the west has
+side of this clearing that may explain why the boardwalk to the west has
 not been extended any further than it is.  It looks like you would just
 fit into the hole, if you really felt the need to try it.  A faint odor
 of roasting meat lingers in the still air of the clearing.
@@ -1576,10 +1586,10 @@ pit~
 S
 #15039
 Pit~
- This pit is damp and dark.  You can see rich loamy topsoil even this far
-underground.  If you jump up, you can just reach the edges of the hole in
-the clearing and pull yourself up.  Otherwise, you could slide your way
-to the east where it looks like the pit may open up a bit.
+  This pit is damp and dark.  You can see rich loamy topsoil even this
+far underground.  If you jump up, you can just reach the edges of the
+hole in the clearing and pull yourself up.  Otherwise, you could slide
+your way to the east where it looks like the pit may open up a bit.
 ~
 0 13 0
 D1
@@ -1628,7 +1638,7 @@ Temple Square~
   You stand in the center of a more or less cleared space.  There is a
 very large statue to some sort of god here.  Or maybe it is to a goddess. 
 Kind of hard to make out any details on its worn and weathered features. 
-The rain forest growth seems particularily heavy near the large worked
+The rain forest growth seems particularly heavy near the large worked
 stone.
 ~
 0 0 1
@@ -1650,18 +1660,18 @@ temple square~
 0 0 15045
 E
 statue~
-Well, the stone was carved at one time.  It
-is a bleached white color and thus stands 
-out from the growth that covers it rather well.
-It is very difficult to make out any details as
-the weather and jungle growth has taken its toll.~
+  Well, the stone was carved at one time.  It is a bleached white color
+and thus stands out from the growth that covers it rather well.  It is
+very difficult to make out any details as the weather and jungle growth
+have taken their toll.
+~
 S
 #15043
 Temple Square~
   You can see old paving stones crumbling away beneath your feet, but
 just barely through the creepers on the walk.  You can see where someone
 has burned and cut a great deal of vegetation away from the cobbles to
-make this large clearing.  It looks to be a neverending job as the
+make this large clearing.  It looks to be a never-ending job as the
 creeper vines and other low-lying plants are already taking over the
 square.
 ~
@@ -1728,11 +1738,13 @@ temple square~
 0 0 15046
 E
 brass plaque sign~
-You brush away the growth over the
-plaque and read: This space has been
-cleared and rededicated to the old Gods
-that once ruled this area.  May they rest
-forever in peace.  signed Lord Foss~
+  You brush away the growth over the plaque and read: 
+
+This space has been cleared and rededicated to the old Gods that once
+ruled this area.  May they rest forever in peace.  
+
+signed, Lord Foss
+~
 S
 #15046
 Temple Square~
@@ -1752,11 +1764,10 @@ temple square~
 0 0 15045
 E
 white deposit deposits caked~
-Upon closer examination, you can see that
-the white granuals are in all actuality salt.
-It is said that highly salting an area will
-prevent new plant growth...obviously
-someone forgot to tell the plants here that.~
+  Upon closer examination, you can see that the white granules are in all
+actuality salt.  It is said that highly salting an area will prevent new
+plant growth... obviously someone forgot to tell the plants here that.
+~
 S
 #15047
 Temple Square~
@@ -1850,7 +1861,7 @@ Temple Road~
 see evidence of recent attempts to keep the vegetation of the lush rain
 forest at bay.  A soft humming can be heard to the east, where you spy a
 shop.  To the south you can see a large clear area.  To the north you spy
-a step pryamid.
+a step pyramid.
 ~
 0 0 1
 D0
@@ -1870,8 +1881,8 @@ S
 Temple Road~
   At this place, where the road and two alleyways converge, the creepers
 and undergrowth have been cleared pretty well.  You can see the crumbling
-stones under your feet.  Appearantly there was a road here a very long
-time ago.  The step pryamid to the north appears very large and imposing,
+stones under your feet.  Apparently there was a road here a very long
+time ago.  The step pyramid to the north appears very large and imposing,
 the top of it towering far overhead.
 ~
 0 0 1
@@ -1894,7 +1905,7 @@ alley~
 S
 #15053
 Temple Road~
-  You are very close to the step pryamid here, you could almost reach out
+  You are very close to the step pyramid here, you could almost reach out
 and touch its white stone surface.  You can see stairs leading up, up, up
 to an entrance.  The sounds of the city, never loud because of the
 encroaching forest, seem even farther away.
@@ -1939,7 +1950,7 @@ S
 Dorin Row~
   The large trees that line this path seem to loom in, trying to reclaim
 the route and reabsorb it into the forest.  Long creepers and vines
-dangle from the  trees to brush against you as you pass.  The path
+dangle from the trees to brush against you as you pass.  The path
 continues to the north and south.
 ~
 0 0 1
@@ -2017,7 +2028,7 @@ S
 #15060
 Temple Way~
   The path is less overgrown here, perhaps because the forest is so busy
-to the east in the large clearing. The signs of machetes at work can be
+to the east in the large clearing.  The signs of machetes at work can be
 seen everywhere, yet they have not cleared the area well enough to allow
 access to any direction besides east and west.
 ~
@@ -2075,7 +2086,7 @@ S
 #15063
 Temple Way~
   The path is fairly overrun here by the creepers and vines that the
-forest sends out over the slim route. To the east, the path seems even
+forest sends out over the slim route.  To the east, the path seems even
 more densely crowded by the forest, while it opens up to the west.
 ~
 0 0 1
@@ -2242,8 +2253,8 @@ S
 #15072
 Tilly Row~
   The way is all but impassable here, let's hope you don't need to turn
-around too quickly...was that a noise?  The path continues getting more
-overgrown to the east...at least you think it continues to the east. 
+around too quickly... was that a noise?  The path continues getting more
+overgrown to the east... at least you think it continues to the east. 
 While to the south it widens out slightly.
 ~
 0 0 1
@@ -2369,7 +2380,7 @@ Ruins~
   The building that once stood here must have been of a goodly size.  You
 can see the crumbling white rock on every side.  There are openings in
 the rock to the north, south, and west.  The forest has draped green over
-all the rock, trying to complete its reclaimation of this area.
+all the rock, trying to complete its reclamation of this area.
 ~
 0 0 3
 D0
@@ -2424,7 +2435,7 @@ S
 Ruins~
   You stand at the northwestern corner of the ruined white stone
 building.  An odd flat metallic tang that is tasted as much as smelled
-hangs heavy in the air here.  A black sludgey substance coats some of the
+hangs heavy in the air here.  A black sludgy substance coats some of the
 walls.  You can see openings in the tumbled down walls to the south and
 to the east.
 ~
@@ -2438,12 +2449,12 @@ D2
 ruins~
 0 0 15083
 E
-black sludgey substance blood~
-As you peer closely at the sludge, you realize
-that it has an incredible simularity to old blood
-that has not dried.  The sludge is everywhere
-here, something big (or several smaller somethings)
-must have been messily killed here.~
+black sludgy substance blood~
+  As you peer closely at the sludge, you realize that it has an
+incredible similarity to old blood that has not dried.  The sludge is
+everywhere here, something big (or several smaller somethings) must have
+been messily killed here.
+~
 S
 #15083
 Ruins~
@@ -2467,7 +2478,7 @@ S
 Ruins~
   Winding your way through the ruined white walls of the ancient
 building, you can see some color marking the northern wall.  The deep
-green vines and creepers obscure most of the wall from your sight. You
+green vines and creepers obscure most of the wall from your sight.  You
 can go west, east, or south.
 ~
 0 0 3
@@ -2485,18 +2496,17 @@ ruins~
 0 0 15085
 E
 wall color mural~
-There was once a mural on this wall.
-Now most of the picture is missing,
-even if you brush away all the creepers,
-you cannot see what the mural was
-supposed to represent.~
+  There was once a mural on this wall.  Now most of the picture is
+missing, even if you brush away all the creepers, you cannot see what the
+mural was supposed to represent.
+~
 S
 #15085
 Ruins~
   You stand in a small clearing demarcated by vine draped white stone
 'walls' on three sides.  There is a small hole on the southern most wall
 of this small ancient room.  The hole is much too small to enter, unless
-you were a snake...but it doesn't look like it goes very far...wait...is
+you were a snake... but it doesn't look like it goes very far...wait...is
 that a hissing sound you hear?
 ~
 0 0 3
@@ -2586,11 +2596,11 @@ ruins~
 0 0 15086
 E
 thread black~
-As you brush away the undergrowth, touching
-the black stone, you feel a slight tingle in your
-fingertips, the feeling is easily dismissed as
-imagination.  The black stone is no more than
-a couple inches across and a few feet long.~
+  As you brush away the undergrowth, touching the black stone, you feel a
+slight tingle in your fingertips, the feeling is easily dismissed as
+imagination.  The black stone is no more than a couple inches across and
+a few feet long.
+~
 S
 #15090
 Ruins~
@@ -2641,11 +2651,10 @@ ruins~
 0 0 15091
 E
 black altar~
-Whatever the altar is made of, it appears
-to be rather resistant to decay and forest
-growth.  There is none of the signs of
-age, nor any vines, creepers, or even
-decay or debris upon the altar.~
+  Whatever the altar is made of, it appears to be rather resistant to
+decay and forest growth.  There is none of the signs of age, nor any
+vines, creepers, or even decay or debris upon the altar.
+~
 S
 #15093
 Out to Sea~
@@ -2694,7 +2703,7 @@ S
 Out to Sea~
   As the boat speeds away from the bay, you find yourself surrounded by
 water, no land in sight in any direction.  Good thing no one has tampered
-with the compass...you haven't tampered with the compass have you?
+with the compass... you haven't tampered with the compass, have you?
 ~
 0 0 -1 32 15098 3 32 1
 S

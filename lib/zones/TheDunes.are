@@ -219,7 +219,7 @@ the nomad mage~
 A mage stands here, looking like a storybook picture.
 ~
 With long grey hair and a wizard's cap, he looks like a character
-straight out of a storybook!  Except more smelly...
+straight out of a storybook!  Except smellier...
 ~
 34 33555456 0 A 3
 65 -20 -20 65d8+2954 7d8+34
@@ -258,7 +258,7 @@ harem girl~
 a harem girl~
 A young nude girl sits here.
 ~
-Yep, she's naked!  Not necessarily attractive, but who cares.. she's
+Yep, she's naked!  Not necessarily attractive, but who cares... she's
 naked!
 ~
 2 262144 0 A 4
@@ -317,7 +317,7 @@ skriaxit~
 the skriaxit~
 A monstrous skriaxit looms before you.
 ~
-Fiery eyes peer at you from this monstrous blackstorm of ferociousness,
+Fiery eyes peer at you from this monstrous black storm of ferociousness,
 as this elemental immediately engulfs you in his maddened fire and wind!
 ~
 32770 262184 -1000 A 3
@@ -587,7 +587,7 @@ harem girl~
 a harem girl~
 A young nude girl sits here.
 ~
-Yep, she's naked!  Not necessarily attractive, but who cares.. she's
+Yep, she's naked!  Not necessarily attractive, but who cares... she's
 naked!
 ~
 2 262144 0 A 5
@@ -1306,7 +1306,7 @@ S
 The Dunes~
   You find yourself surrounded by beautiful sand dunes that seem to
 constantly shift around you.  You quickly lose perception of direction
-and place with the changing landscape.  But wait!  what is that to the
+and place with the changing landscape.  But wait!  What is that to the
 south?  Somewhat of a pit?  Or is the shifting scenery playing tricks on
 your eyes?...
 ~
@@ -1846,7 +1846,7 @@ The Dunes~
   You find yourself surrounded by beautiful sand dunes that seem to
 constantly shift around you.  You quickly lose perception of direction
 and place with the changing landscape.  But wait!  The shifting scenery
-seems to reveal a dark area to your west..  Doesn't look inviting...
+seems to reveal a dark area to your west...  Doesn't look inviting...
 ~
 0 0 4
 D0
@@ -1868,7 +1868,7 @@ D3
 S
 #15241
 Entrance to the Lair~
-  What the...? This is not quite what you'd call an oasis, that's for
+  What the...?  This is not quite what you'd call an oasis, that's for
 sure.  From below ascends a not-so-pleasant smell that does anything but
 beckon you downward, but to continue in any other direction means to
 become lost once again in the ever-changing sandy scenery.  What to do,
@@ -2247,7 +2247,7 @@ D3
 S
 #15256
 The Dunes~
-  The sands continue to shift ....  but wait!  Is that a camp of some
+  The sands continue to shift... but wait!  Is that a camp of some
 sort to the east?  At last!  Perhaps you will find shelter from the
 blistering sun and cool refreshing water!  But then again, who would have
 a camp in the middle of the desert?  Will they be friend or foe?  The
@@ -2830,7 +2830,7 @@ D4
 0 0 15241
 S
 #15282
-Guards'  Quarters~
+Guards' Quarters~
   You have entered what appears to be a barracks-type room.  From the
 looks of things, a couple of guards routinely protect that passageway to
 the east.  You could flee back in the direction from which you came, or
@@ -2904,7 +2904,7 @@ S
 #15286
 Hallway~
   Wow, you'd think such large creatures would burrow larger tunnels!  
-Downright terrifying to one who hs ever been claustrophobic, although
+Downright terrifying to one who has ever been claustrophobic, although
 much of this is enough to bring out the worst of phobias in anyone!
 ~
 0 269 0 3
@@ -2937,7 +2937,7 @@ S
 #15288
 The Workshop~
   What is this?  Of all things, the least one would expect to see here: 
-artwork!  Formidable as they may be,  these monsters are quite talented
+artwork!  Formidable as they may be, these monsters are quite talented
 with a chisel and stone.  Beautiful sculptures adorn this room, carved
 from the finest quality ivory, marble, quartz, granite, and many others. 
 It is puzzling to ponder where these creatures obtained such beautiful
@@ -2978,10 +2978,10 @@ S
 Combat Arena~
   Uh-oh, maybe you should've chosen the other direction!  You mean these
 guys actually practice being gruesome?!  Apparently so, because you've
-just entered their training grounds!  This appears to be a training
-ground for fighting.  Blood is spattered about the room, and clawmarks
-clutter the walls as if a thousand creatures were trapped and trying
-desperately to claw their way out.
+just entered their training grounds!  This appears to be a
+training-ground for fighting.  Blood is spattered about the room, and
+claw marks clutter the walls as if a thousand creatures were trapped and
+trying desperately to claw their way out.
 ~
 0 8 0
 D1
@@ -2990,9 +2990,9 @@ D1
 0 0 15289
 S
 #15291
-Store Room~
-  Eeewww...  so this is what these creatures eat!  The room is filled
-with various carrion, much of it older than would suit the palate of
+Storeroom~
+  Eeewww... so this is what these creatures eat!  The room is filled with
+various bits of carrion, much of it older than would suit the palate of
 anything civilized.  The stench is enough to make one decide that maybe
 breath is not so precious after all!  And this is the pantry?  Wonder if
 you'll be invited to stay for dinner...
@@ -3009,10 +3009,10 @@ D0
 S
 #15292
 Feasting Room~
-  Somewhat out of place:  an elegant dining table set with fine
+  Somewhat out of place: an elegant dining table set with fine
 dinnerware.  Lovely sculptures adorn the walls, and you notice that in
-fact the table itself with its chairs are part of this collection!  What
-talent!  Indeed, this room is adorned as for royalty.  Yes, a..... King? 
+fact the table itself with its chairs is part of this collection!  What
+talent!  Indeed, this room is adorned as for royalty.  Yes, a... King? 
 Perhaps the grand stairwell before you will lead you down to the answer.
 ~
 0 12 0
@@ -3045,7 +3045,7 @@ D1
 S
 #15294
 Priest's Quarters~
-  Aah yes.  Lovely.  Just what one would expect to find: evidence of a
+  Ah yes.  Lovely.  Just what one would expect to find: evidence of a
 priest.  Religious symbols and holy writings adorn the walls.  There is a
 room to the south, the contents of which the priest who dwells here seems
 intended to guard.
@@ -3117,7 +3117,7 @@ S
 Entrance to the Nomad Camp~
   As you peer into the camp to the east, you see where the sounds
 originated... the gnomish mothers scolding the laughing children that are
-hanging from their skirttails.  They are not aware of your presence, and
+hanging from their skirt-tails.  They are not aware of your presence, and
 scurry about preparing for the next meal.
 ~
 0 4 4
@@ -3188,8 +3188,8 @@ S
 #15302
 Livestock Pen~
   Here the nomadic gnomes keep their livestock.  Makeshift boxes
-apparently contain feed for the animals. To the south, east, and west you
-see fenced-in livestock, some of them looking quite massive for such
+apparently contain feed for the animals.  To the south, east, and west
+you see fenced-in livestock, some of them looking quite massive for such
 small owners!
 ~
 0 0 4
@@ -3224,7 +3224,10 @@ D1
 0 0 15302
 E
 pyrolisk~
-Glorified chicken, you think to yourself!  Head and body of one, with bat-like reddish wings and a lizard's tail tipped with a single red feather.~
+  Glorified chicken, you think to yourself!  Head and body of one, with
+bat-like reddish wings and a lizard's tail tipped with a single red
+feather.
+~
 S
 #15304
 Hippogriff Cage~
@@ -3239,11 +3242,13 @@ D0
 0 0 15302
 E
 hippogriff~
-Hybrid of horse and eagle, with the head and front legs of an eagle and the torso and hind legs of a horse.  Quite ugly, in your opinion.~
+  Hybrid of horse and eagle, with the head and front legs of an eagle and
+the torso and hind legs of a horse.  Quite ugly, in your opinion.
+~
 S
 #15305
 Camel Pen~
-   Of course, what desert camp would be complete without a small herd of
+  Of course, what desert camp would be complete without a small herd of
 camels?  The stench from their waste is enough to ward away any
 intruders, but apparently their gnomish owners feel right at home.
 ~
@@ -3254,7 +3259,8 @@ D3
 0 0 15302
 E
 camels~
-Yep, still ordinary-looking camels...~
+  Yep, still ordinary-looking camels...
+~
 S
 #15306
 The Nomad Camp~
@@ -3305,7 +3311,7 @@ S
 #15309
 A Nomad Tent~
   Yet another ordinary tent.  Made from thick hide to keep out the sand
-and wind, and hardly decorated. Only a few simple provisions lie around,
+and wind, and hardly decorated.  Only a few simple provisions lie around,
 as well as some make-shift weapons; quite odd-looking weapons, as a
 matter of fact.
 ~
@@ -3356,7 +3362,7 @@ The Nomad Camp~
 with every slight gust of wind, and the tiny particles are really
 beginning to irritate your throat!  You choke back the discomfort, and
 notice another tent to the east.  More of the males head your way from
-the north...  word has spread of your intrusion!
+the north... word has spread of your intrusion!
 ~
 0 0 4
 D0
@@ -3465,7 +3471,7 @@ campfire~
 S
 #15318
 Large Tent Entrance~
-  Hmm.. this is quite a large tent, perhaps placed at the back of the
+  Hmm... this is quite a large tent, perhaps placed at the back of the
 camp to divert one's attention from it?  Wonder what might be housed
 here?  The decoration is a bit more ornament, for a tent anyway. 
 Doorways to the north and south beckon you onward inside to learn of its
@@ -3565,7 +3571,7 @@ the air around you seems suddenly and mysteriously purified.  Holy
 writings are stacked neatly in a corner, and a few religious symbols
 neatly adorn the walls.  An eerie quiet surrounds you, as if you have
 suddenly been cast into a large tomb and your every sound will
-reverberate a thousand times.   The door to the east may lead you to more
+reverberate a thousand times.  The door to the east may lead you to more
 answers...
 ~
 0 520 0
@@ -3584,7 +3590,7 @@ Guard Barracks~
 rest of the camp; their barracks are in incredible disarray, and the
 smell of their filthy bodies permeates the air.  Strategically placed
 they are, however, for you must pass through their home before continuing
-through the dooway to the east!
+through the doorway to the east!
 ~
 0 520 0
 D1
@@ -3633,7 +3639,9 @@ D5
 11 0 15327
 E
 rug~
-Upon closer examination, it seems to have a hard time lying on the floor.  It's as if something were underneath it...~
+  Upon closer examination, it seems to have a hard time lying on the
+floor.  It's as if something were underneath it...
+~
 S
 #15327
 Carved Underground Archway~
@@ -3651,7 +3659,9 @@ D3
 11 0 15328
 E
 stone~
-The stone is large and round, and the markings on the floor reveal that it gets rolled around quite often.~
+  The stone is large and round, and the markings on the floor reveal that
+it gets rolled around quite often.
+~
 S
 #15328
 Downward Tunnel~
@@ -4098,7 +4108,7 @@ sound?
 S
 #15357
 Skriaxit Lair~
- Your precious breath is sucked from your lungs by the raging hot wind
+  Your precious breath is sucked from your lungs by the raging hot wind
 that swirls around you in all directions.  Although you find it
 impossible to see through the dense darkness, you feel yourself pulled
 into its depths by the wind.  The heat is intolerable, as the very walls
@@ -4112,7 +4122,7 @@ D1
 S
 #15358
 Small Cache~
-  A roughly-hewn trunk sits in this small cache.   You catch a glimpse of
+  A roughly-hewn trunk sits in this small cache.  You catch a glimpse of
 light from above.
 ~
 0 8 0
@@ -4141,7 +4151,7 @@ D5
 S
 #15360
 A Slight Breeze~
-  After the stillness of the musty tunnels thusfar, the slight breeze you
+  After the stillness of the musty tunnels thus far, the slight breeze you
 detect is a welcome one.  You may further explore its source to the west,
 or retreat into the tunnels back to the south.
 ~
@@ -4201,7 +4211,7 @@ S
 #15364
 Tempestuous Domain~
   The stiff breeze has become a maddened tempest that howls at
-ear-shattering decibals.  The freezing wind wraps around you in a
+ear-shattering decibels.  The freezing wind wraps around you in a
 life-sucking grip, turning and twisting you into flips and throwing you
 about.  The very walls seem to shout your demise into the darkness,
 urging you to turn tail and flee if you are able!
@@ -4265,9 +4275,10 @@ S
 Sandy Path~
   You are on a sandy path, crowded by odd-looking trees on each side. 
 The faint markings on the gentle sand below you suggest the recent tread
-of something... something.. well, you're not sure what!  Is this the path
-to some ancient civilization occupied only by the local wildlife?  Or do
-these soft indentions in the path indicate something much more ominous?
+of something... something... well, you're not sure what!  Is this the
+path to some ancient civilization occupied only by the local wildlife? 
+Or do these soft indentions in the path indicate something much more
+ominous?
 ~
 0 4 4
 D0
@@ -4281,8 +4292,8 @@ D2
 S
 #15369
 The Path Broadens~
-  The plantlife lining the path seems to clear some, enabling you to
-detect a large clearing  ahead.  It seems peaceful enough; in fact the
+  The plant life lining the path seems to clear some, enabling you to
+detect a large clearing ahead.  It seems peaceful enough; in fact the
 mysterious tranquility of the area pulls you forward as though with some
 magnet.  Besides, the sunlight ahead is much more welcoming than the
 eerie trail you are leaving behind!

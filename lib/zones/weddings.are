@@ -44,8 +44,8 @@ goat mountain~
 the mountain goat~
 A mountain goat is here hopping from boulder to boulder.
 ~
-This a a big smelly mountain goat.  He has curly horns and a dirty little
-beard.  His hooves look awfully sharp.
+This is a big smelly mountain goat.  He has curly horns and a dirty
+little beard.  His hooves look awfully sharp.
 ~
 2097216 0 0 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -114,7 +114,7 @@ A fluted glass rests here, full of wine.
 ~
 ~
 17 16 1 0
- 2 2 2 0
+2 2 2 0
 3 200 200
 L
 1
@@ -162,7 +162,9 @@ A tarnished key makes you want to look at it.
 1 100 -1
 E
 tarnished key~
-This is the key to the north guest room.  Please leave it in the room with the door unlocked when you are done.~
+  This is the key to the north guest room.  Please leave it in the room
+with the door unlocked when you are done.
+~
 L
 1
 #15706
@@ -176,7 +178,9 @@ A small key makes you want to look at it.
 1 100 -1
 E
 small key~
-This is the key to the south guest room.  Please leave it in the room with the door unlocked when you're done.~
+  This is the key to the south guest room.  Please leave it in the room
+with the door unlocked when you're done.
+~
 L
 1
 #15707
@@ -353,7 +357,7 @@ S
 #15708
 A Ledge~
   The ledge continues here to the east.  A branch lies in the middle of
-the path doing absolutely nothing. A couple stray leaves dangle off of
+the path doing absolutely nothing.  A couple stray leaves dangle off of
 it.  You stare at it and move on.
 ~
 0 0 5
@@ -365,7 +369,7 @@ S
 #15709
 A Ledge~
   A small ledge, here, extends off to the east as you continue on your
-journey.  You hear the bleating of mounain goats nearby and hope that
+journey.  You hear the bleating of mountain goats nearby and hope that
 there is nothing worse inhabiting these mountains.  
 ~
 0 0 5
@@ -384,9 +388,9 @@ D4
 S
 #15710
 A Ledge~
-  The rock you stand on gets a bit more slippery and a bit more narrow. 
+  The rock you stand on gets a bit more slippery and a bit narrower. 
 The wall you stick close to is also getting smoother, which leaves you
-less handholds.  Carry on.
+fewer handholds.  Carry on.
 ~
 0 0 5
 D4
@@ -422,7 +426,7 @@ S
 #15712
 A Ledge~
   The ledge bends here and as you stand at the outermost corner, you look
-down and see a forest below you.  Far...far...below you.
+down and see a forest below you.  Far... far... below you.
 ~
 0 0 5
 D1
@@ -438,7 +442,7 @@ S
 A Ledge~
   From here you can take the ledge to the south, a small dead ended one
 to the east, or go on a very steep climb upwards.  The air is chilly and
-the wind blows pretty hard up here.  Your nose is a bit red.
+the wind blows pretty hard up here. 
 ~
 0 0 5
 D2
@@ -484,7 +488,8 @@ D1
 1 0 15716
 E
 sign~
-The lodge to the east is peaceful, and no animals are allowed into it.~
+  The lodge to the east is peaceful, and no animals are allowed into it.
+~
 S
 #15716
 The Front Hall~
@@ -615,7 +620,7 @@ S
 The Hall~
   The ceilings here are very high above the dark wood rafters.  Large
 windows in the north wall light a sort of dais.  The dais holds an altar
-of sorts and the entire room is painted a pale blue.  Banners withe
+of sorts and the entire room is painted a pale blue.  Banners with
 beautiful embroidery hang on the walls, and you get the impression that
 this room is used for weddings.
 ~
@@ -713,7 +718,7 @@ D1
 S
 #15729
 A Guest Room~
-  A big feather matress lies on a four posted bed, covered with a heavy
+  A big feather mattress lies on a four posted bed, covered with a heavy
 wool blanket.  There is a small wardrobe next to the window and a
 fireplace is on the north wall.  You don't doubt that this room stays
 warm at night.  
@@ -739,7 +744,7 @@ D1
 S
 #15731
 A Cozy Room~
-  The receptionist and propietor of the lodge is here, waiting to cater
+  The receptionist and proprietor of the lodge is here, waiting to cater
 to your needs.  You can have your supplies stored and take a good rest in
 this cozy lodge, or you might just pass on through.  This room seems to
 practically keep itself warm.  
@@ -829,7 +834,7 @@ S
 24
 #ZONE
 #15700
-Wedding Lodge and mountains~
+Wedding Lodge and Mountains~
 15749 30 2
 * AUTHOR: Tamrissa
 *                      Mobs
