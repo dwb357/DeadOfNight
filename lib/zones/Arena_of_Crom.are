@@ -8,7 +8,7 @@ Ciele is young but her eyes immediately let you know she's not so naive!
 She is a celestial being conjured by Conan to serve refreshments and keep
 the peace during tournament parties.
 ~
-2050 1411189500 0 A 9
+67586 1411189500 0 A 9
 127 -20 -20 127d8+11550 13d8+69
 0 0
 7 7 5 0 1842688 0
@@ -264,6 +264,29 @@ S
 F
 
 ~
+#16763
+magnus~
+Magnus~
+A massive, bulging, dirty man wearing a mask hulks before you.
+~
+Meet Magnus. Magnus is wearing a black, metal mask with holes for his
+eyes and a slit for his mouth. Magnus is big. Magnus is bald. Magnus is
+mad.
+~
+64 1344209408 0 A 9
+127 -20 -20 127d8+11550 13d8+69
+-1 0 0 19
+7 7 4 0 1842688 0
+P
+generic_ranger
+P
+generic_warrior
+S
+
+~
+F
+
+~
 #OBJECTS
 #16750
 trophy medallion heavy~
@@ -271,7 +294,7 @@ the Medallion of Champions~
 This unblemished medallion hovering here belongs to a tournament champion.
 ~
 use~
-11 134218500 18461 0
+11 134218244 18461 0
 0 0 0 0
 1 0 0
 A
@@ -297,7 +320,7 @@ the Medallion of Champions~
 This unblemished medallion hovering here belongs to a tournament champion.
 ~
 use~
-11 134218500 18461 0
+11 134218244 18461 0
 0 0 0 0
 1 0 0
 A
@@ -323,7 +346,7 @@ the Medallion of Champions~
 This unblemished medallion hovering here belongs to a tournament champion.
 ~
 use~
-11 134218500 18461 0
+11 134218244 18461 0
 0 0 0 0
 1 0 0
 A
@@ -349,7 +372,7 @@ the Blade of the Champion~
 A shimmering blade belonging to a tournament champion hovers here.
 ~
 use~
-5 134218564 24577 0
+5 134218308 24577 0
 0 8 8 3
 2 0 0
 A
@@ -366,7 +389,7 @@ the Blade of the Champion~
 A shimmering blade belonging to a tournament champion hovers here.
 ~
 use~
-5 134218564 24577 0
+5 134218308 24577 0
 0 7 8 3
 2 0 0
 A
@@ -383,7 +406,7 @@ the Blade of the Champion~
 A shimmering blade belonging to a tournament champion hovers here.
 ~
 use~
-5 134218564 24577 0
+5 134218308 24577 0
 0 6 6 3
 2 0 0
 A
@@ -400,7 +423,7 @@ the fighting gloves of the Champion~
 A pair of unique gloves belonging to a tournament champion hovers here.
 ~
 use~
-11 134218576 129 0
+11 134218320 129 0
 0 0 0 0
 0 0 0
 A
@@ -417,7 +440,7 @@ the fighting gloves of the Champion~
 A pair of unique gloves belonging to a tournament champion hovers here.
 ~
 use~
-11 134218576 129 0
+11 134218320 129 0
 0 0 0 0
 0 0 0
 A
@@ -434,7 +457,7 @@ the fighting gloves of the Champion~
 A pair of unique gloves belonging to a tournament champion hovers here.
 ~
 use~
-11 134218576 129 0
+11 134218320 129 0
 0 0 0 0
 0 0 0
 A
@@ -451,7 +474,7 @@ the Orb Arcana of Champions~
 The mysterious orb you see hovering here belongs to a tournament champion.
 ~
 use~
-11 134218569 1064961 0
+11 134218313 1064961 0
 0 0 0 0
 0 0 0
 A
@@ -470,7 +493,7 @@ the Orb Arcana of Champions~
 The mysterious orb you see hovering here belongs to a tournament champion.
 ~
 use~
-11 201327433 1064961 0
+11 134218313 1064961 0
 0 0 0 0
 0 0 0
 A
@@ -489,7 +512,7 @@ the Orb Arcana of Champions~
 The mysterious orb you see hovering here belongs to a tournament champion.
 ~
 use~
-11 134218569 1064961 0
+11 134218313 1064961 0
 0 0 0 0
 0 0 0
 A
@@ -508,7 +531,7 @@ the Fountain of Fire~
 The Fountain of Fire here is dedicated to tournament fighters.
 ~
 use~
-17 201327389 0 0
+17 134218261 0 0
 24 24 0 2
 10000 0 0
 P
@@ -521,7 +544,7 @@ a mug of Champion's Brew~
 An ornate mug containing a rich amber brew waits to be guzzled!
 ~
 use~
-17 24 1 0
+17 16 1 0
 3 3 3 0
 0 1 0
 L
@@ -532,7 +555,7 @@ a cold glass of sweet iced tea~
 A tantalizing glass of cold iced tea waits to satisfy someone.
 ~
 use~
-17 280 1 0
+17 16 1 0
 6 6 11 0
 0 1 0
 E
@@ -547,7 +570,7 @@ a big, fat slice of pizza~
 A hot, cheesy slice of pizza fit for a champion sits here steaming!
 ~
 use~
-19 272 1 0
+19 16 1 0
 3 0 0 0
 0 1 0
 E
@@ -562,7 +585,7 @@ a mouth-watering slice of double chocolate cake~
 A slice of the chocolatiest of chocolate cakes waits to attack your teeth!
 ~
 use~
-19 272 0 0
+19 16 0 0
 2 0 0 0
 0 1 0
 L
@@ -573,7 +596,7 @@ a souvenir tournament shirt~
 A novelty tournament shirt with some writing on it lies folded here.
 ~
 use~
-11 272 8 0
+11 16 8 0
 0 0 0 0
 0 200 0
 E
@@ -589,7 +612,7 @@ Ciele's party key~
 A key that smells like women's perfume lies here.
 ~
 use~
-18 268435972 1 0
+18 268435972 0 0
 0 0 0 0
 0 0 -1
 L
@@ -677,24 +700,47 @@ The craftsmanship of this armor is unmatched.  This particular suit was created 
 for his Celestial Gladiators!~
 L
 20
+#16774
+spectator key~
+the spectator key~
+A volume of clear liquid here is suspended in the shape of a key.
+~
+use~
+18 268435984 0 0
+0 0 0 0
+0 0 900000
+E
+spectator key~
+This peculiar key appears to be made of a trickle of water, sloshing around in place but never losing its perfect shape.~
+L
+75
 #ROOMS
 #16750
 Hall of Champions~
 This room contains the history of Conan's tournaments.  Statues bearing
 the names and accomplishments of each elite champion can be found here. 
-Among these are: Drizzit. 
+Among these are: Drizzit. At the south end of the room is a door that is
+consumed in flames but never burns.
 ~
 0 2064 0
 D0
 ~
 ~
 0 0 16751
+D2
+~
+~
+39 16774 16768
 E
 drizzit~
 This statue of Drizzit Do'Urden is the first to grace the Hall of Champions.  Drizzit put on
 a dazzling show when he came from behind, facing elimination, to defeat an undefeated
 opponent in the final two matches.  Drizzit has also successfully defended his title, 
 becoming the first two-time Champion in the elite class. ~
+E
+door flames~
+In the midst of the flames you see the words "Spectator's Entrance". There is but one
+blue flame among the others in the shape of a keyhole.~
 S
 #16751
 Arena of Crom Antechamber~
@@ -1071,6 +1117,20 @@ So before you stand victorious over a slain foe outside the arena, consider thes
 -Do you place more value on your life than the lives of others? -Did somene you love suffer in order for you to defeat your foe?
 -Did you HAVE to fight?~
 S
+#16768
+Spectator's Entrance~
+This entrance into the arena is opened for tournaments in which
+spectators are safe and welcome! During fights where innocent persons or
+thier belongings may be harmed, this door will remain locked and the
+arena secured. Please be patient while a celestial hostess teleports you
+to the fighting area.
+~
+0 131592 -1 32 16752 3 32 0
+D0
+~
+~
+39 16774 16750
+S
 #LAYOUT
 16750 1 416 100 466 150
 16751 1 351 100 401 150
@@ -1090,6 +1150,7 @@ S
 16765 1 100 404 150 454
 16766 1 480 405 530 455
 16767 1 284 100 334 150
+16768 0 0 0 0 0
 ~
 #SHOPS
 #16750
@@ -1138,41 +1199,45 @@ E 6     16772     1     5    celestial armor heavy
 E 7     16769     1     16    celestial sword heavy
 E 8     16769     1     17    celestial sword heavy offhand
 M 0     16751     0     16767    novice male gladiator
-E 1     16771     1     16    celestial sword light
-E 2     16773     1     5    celestial armor light
+E 1     16771     9999     16    celestial sword light
+E 2     16773     9999     5    celestial armor light
 M 0     16752     0     16767    novice female gladiator
-E 1     16771     1     16    celestial sword light
-E 2     16773     1     5    celestial armor light
+E 1     16771     9999     16    celestial sword light
+E 2     16773     9999     5    celestial armor light
 M 0     16753     0     16767    intermediate male gladiator
-E 1     16771     1     16    celestial sword light
-E 2     16773     1     5    celestial armor light
+E 1     16771     9999     16    celestial sword light
+E 2     16773     9999     5    celestial armor light
 M 0     16754     0     16767    intermediate female gladiator
-E 1     16771     1     16    celestial sword light
-E 2     16773     1     5    celestial armor light
+E 1     16771     9999     16    celestial sword light
+E 2     16773     9999     5    celestial armor light
 M 0     16755     0     16767    advanced male gladiator
-E 1     16770     1     16    celestial sword medium
-E 2     16772     1     5    celestial armor heavy
+E 1     16770     9999     16    celestial sword medium
+E 2     16772     9999     5    celestial armor heavy
 M 0     16756     0     16767    advanced female gladiator
-E 1     16770     1     16    celestial sword medium
-E 2     16772     1     5    celestial armor heavy
+E 1     16770     9999     16    celestial sword medium
+E 2     16772     9999     5    celestial armor heavy
 M 0     16757     0     16767    expert male gladiator
-E 1     16770     1     16    celestial sword medium
-E 2     16772     1     5    celestial armor heavy
+E 1     16770     9999     16    celestial sword medium
+E 2     16772     9999     5    celestial armor heavy
 M 0     16758     0     16767    expert female gladiator
-E 1     16770     1     16    celestial sword medium
-E 2     16772     1     5    celestial armor heavy
+E 1     16770     9999     16    celestial sword medium
+E 2     16772     9999     5    celestial armor heavy
 M 0     16759     0     16767    elite male gladiator
-E 1     16769     1     16    celestial sword heavy
-E 2     16772     1     5    celestial armor heavy
+E 1     16769     9999     16    celestial sword heavy
+E 2     16772     9999     5    celestial armor heavy
 M 0     16760     0     16767    elite female gladiator
-E 1     16769     1     16    celestial sword heavy
-E 2     16772     1     5    celestial armor heavy
+E 1     16769     9999     16    celestial sword heavy
+E 2     16772     9999     5    celestial armor heavy
 M 0     16761     0     16767    master male gladiator
-E 1     16769     1     16    celestial sword heavy
-E 2     16772     1     5    celestial armor heavy
+E 1     16769     9999     16    celestial sword heavy
+E 2     16772     9999     5    celestial armor heavy
 M 0     16762     0     16767    master female gladiator
-E 1     16769     1     16    celestial sword heavy
-E 2     16772     1     5    celestial armor heavy
+E 1     16769     9999     16    celestial sword heavy
+E 2     16772     9999     5    celestial armor heavy
 D 0     16767     2     2    party chamber exit
 D 0     16751     0     2    party chamber entrance
+O 0     16768     1     16751    party key
+D 0     16768     0     2    spectator room exit
+D 0     16751     2     2    spectator room entrance
+O 0     16774     1     16751    spectator key
 S
