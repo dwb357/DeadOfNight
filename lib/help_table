@@ -4002,10 +4002,10 @@ hitting and hitting harder than normally.
 
 The enchantment will modify the weapon as:
 
-	Level   Hit Roll  Damage
-	< 21      +1        +1
-	< 41      +2        +2
-	>=41      +3        +3
+        Level   Hit Roll  Damage
+        < 21      +1        +1
+        < 41      +2        +2
+        >=41      +3        +3
 
   Immortals get a +1 bonus above mortals.
 
@@ -5779,7 +5779,7 @@ can set:
   home, delete, damnodice, damsizedice, move, mmove, help, trust,
   godcmd	
 #
-CLIMB
+"CLIMB"
 Type:   skill
 Class:  thief
 Level:  3
