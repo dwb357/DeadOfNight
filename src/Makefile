@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/03/06 23:00:24 $
-#  $Revision: 1.89 $
+#  $Date: 1999/03/07 05:06:14 $
+#  $Revision: 1.90 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -163,8 +163,8 @@ FILES_c =  \
 	skill_shifter.cc \
 	skill_thief.cc \
 	skill_util.cc \
-	skill_warrior.cc \
 	skill_vampire.cc \
+	skill_warrior.cc \
 	smart_mobs.cc \
 	spec.cc \
 	spec_ass.cc \
