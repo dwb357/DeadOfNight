@@ -34,7 +34,7 @@
 #include "mobact.h"
 #include "ringlog.h"
 
-#define MOB_HASH	16383
+#define OBJ_HASH	16383
 OBJECT			next_obj = 1;
 hash_header		obj_hash;
 array_t			object_list;
@@ -70,7 +70,7 @@ void obj_to_world(struct obj_data* obj)
     {
 	initted++;
 	array_init(&object_list, 8196, 1024);
-	init_hash_table(&obj_hash, 0, MOB_HASH);
+	init_hash_table(&obj_hash, 0, OBJ_HASH);
     }
     
     array_insert(&object_list, obj);
