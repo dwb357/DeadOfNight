@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/07 04:40:42 $
-*  $Revision: 1.78 $
+*  $Date: 1998/01/10 05:36:54 $
+*  $Revision: 1.79 $
 ************************************************************************* */
 
 #include "config.h"
@@ -115,6 +115,7 @@ public:
 
     void	do_expire(void)
     {	// mobs should have a chance of exacting revenge here...
+	stop_follower(holder(), true);
     }
 
 protected:
@@ -133,7 +134,7 @@ void MakeCharmed(struct char_data* caster, struct char_data* victim,
 	RemHated(victim, caster);
 
     /* make sure they're not following no more */
-    stop_follower(victim, "", 0);
+    stop_follower(victim, false);
 
     /* make sure they're following */
     add_follower(victim, caster);
@@ -1502,7 +1503,7 @@ void spell_poly_self(byte level, struct char_data *ch, int type,
 
     /* stop following whomever we were */
     if (ch->master)
-	stop_follower(ch, NULL, 0);
+	stop_follower(ch, false);
     stop_all_followers(ch);
 
     /* bring the poly form into the room */
@@ -1516,7 +1517,7 @@ void spell_poly_self(byte level, struct char_data *ch, int type,
      */
     mob->damnodice=1;
     mob->damsizedice=2;
-    mob->armor=200;
+    mob->armor=default_ac(mob);
     mob->hitroll=mob->damroll=0;
     mob->apply_saving_throw[0]=0;
     mob->apply_saving_throw[1]=0;

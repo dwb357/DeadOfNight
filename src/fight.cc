@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/10 04:11:30 $
-*  $Revision: 1.115 $
+*  $Date: 1998/01/10 05:36:51 $
+*  $Revision: 1.116 $
 */
 
 #include "config.h"
@@ -1562,7 +1562,7 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
     int exp, lvls;
 
     if (v->master == ch)
-	stop_follower(v, NULL, 0);
+	stop_follower(v, false);
 
     if (IS_AFFECTED(ch, AFF_MEDITATE)) {
 	bit_affect_from_char(ch, AFF_MEDITATE);
@@ -2325,10 +2325,8 @@ int HitOrMiss(struct char_data *ch, struct char_data *victim, int calc_thaco)
       calc_thaco -= 4;
   
   diceroll  = number(1,40 /*30*/); /* a little more random */
-  victim_ac = (GET_AC(victim)+dex_app[GET_DEX(victim)].defensive)/10;
-  if(GET_POS(victim) != POSITION_STANDING)
-      victim_ac += 4;
-  victim_ac = MAX(-20, MIN(20, victim_ac));  /* -20 to +20 */
+  victim_ac = GET_AC(victim);
+  victim_ac /= 10;
   if (diceroll<30 && (diceroll==1 || (calc_thaco-diceroll)>victim_ac))
     return(0); /* missed */
   else {
@@ -2547,11 +2545,7 @@ void range_hit(struct char_data *ch, struct char_data *targ,
    if (GET_POS(targ)<=POSITION_SITTING)
      calc_thaco += 5;
 
-   victim_ac  = targ->armor;
-   /* if they aren't awake, they don't get defensive bonus */
-   if (!AWAKE(targ))
-     victim_ac -= dex_app[GET_DEX(targ)].defensive;
-   victim_ac  = MAX(-20, MIN(20, victim_ac/10)); /* -20 to +20 */
+   victim_ac  = GET_AC(targ) / 10;
 
    if ((calc_thaco-number(1,20))>victim_ac || IsImmune(ch,IMM_PIERCE)) {
      obj_to_room(missile, targ->in_room);

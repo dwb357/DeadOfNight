@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/10 05:36:44 $
-*  $Revision: 1.112 $
+*  $Date: 1998/01/10 05:39:54 $
+*  $Revision: 1.113 $
 ************************************************************************* */
 
 #include "config.h"
@@ -83,7 +83,7 @@ void stop_all_followers(struct char_data *ch)
 
   EACH_CHARACTER(m_iter, i) {
     if (i->master==ch)
-      stop_follower(i, NULL, 0);
+      stop_follower(i, false);
   }
   END_AITER(m_iter);
 }
@@ -1270,7 +1270,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		  GET_MOVE(k),move_limit(k),move_gain(k) );
       
 	sb.printf("AC:[%d(%d)]  Coins: [%ld]  Exp: [%ld]",
-		  GET_AC(k), k->armor,
+		  GET_AC(k), GET_RAW_AC(k),
 		  GET_GOLD(k),
 		  GET_EXP(k) );
 	if(IS_PC(k))
