@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:08:59 $
-*  $Revision: 1.9 $
+*  $Date: 1998/02/16 00:05:46 $
+*  $Revision: 1.10 $
  */
 
 #include "config.h"
@@ -55,12 +55,14 @@ int NewSkillSave(struct char_data* ch, struct char_data* vic,
 	}
     }
 
+#if 0
     print_slog("NS: %20.20s(%2d) %20.20s(%2d) %10.10s(%2d) %2d %s",
 	       GET_NAME(ch), GET_MAX_LEVEL(ch),
 	       GET_NAME(vic), GET_MAX_LEVEL(vic),
 	       skillNo ? spell_name(skillNo) : "general",
 	       skillNo ? ch->skills[skillNo].learned : 0,
 	       chance, succ ? "S" : "F");
+#endif
 
     return succ;
 }
