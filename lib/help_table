@@ -427,11 +427,12 @@ Level:  1
 Syntax: hide
 
   When you type hide you might be able to hide in a room.  If hidden,
-you can only be seen by the 'sense life' spell. Even if seen your
-identity remains hidden.  This skill works only if stationary, though
-there are a limited number of commands you may perform and still stay
-hidden. Remember that it is very important to suppress as much noise
-as possible when trying to hide yourself, otherwise people may hear you!
+you can only be seen by the trained mental skill of a psionist, or
+the 'sense life' spell. Even if seen your identity remains hidden.  This
+skill works only if stationary, though there are a limited number of
+commands you may perform and still stay hidden. Remember that it is very
+important to suppress as much noise as possible when trying to hide
+yourself, otherwise people may hear you!
 
 See also:  SNEAK, STEALTH 
            SENSE LIFE, FAERIE FOG
