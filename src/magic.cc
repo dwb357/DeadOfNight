@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/26 07:22:58 $
-*  $Revision: 1.120 $
+*  $Date: 1999/01/26 07:52:38 $
+*  $Revision: 1.121 $
 ************************************************************************* */
 
 #include "config.h"
@@ -86,6 +86,8 @@ public:
 	m_save_bonus = bonus;
 	m_duration = ((GET_MAX_LEVEL(caster) + GET_INT(caster)) -
 		      (GET_MAX_LEVEL(victim) + GET_INT(victim)) - bonus);
+	if(m_duration < 0)
+	    m_duration = 0;
 	m_summoned = summoned;
     }
 
