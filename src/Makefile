@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1995/11/25 14:37:58 $
-#  $Revision: 1.18 $
+#  $Date: 1995/12/03 08:12:37 $
+#  $Revision: 1.19 $
 #
 
 C = cc
@@ -295,7 +295,7 @@ system.h :  $(SYS_HEADER)
 depends:$(HDRS) $(SRCS) Makefile
 	gcc -M $(CXXFLAGS) $(SRCS) > Depends
 
-TAGS:	$(HDRS) $(SRCS) system.h
-	etags $(HDRS) $(SRCS)
+TAGS:	$(SRCS) $(HDRS) system.h
+	etags $(SRCS) $(HDRS)
 
 -include Depends
