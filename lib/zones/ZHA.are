@@ -1,33 +1,3 @@
-#ROOMS
-#30700
-Zombie Haters Anonymous Guild Hall~
-  The Hall inspires a feeling of peace and tranquility in all who enter. 
-As your gaze wonders around the room you notice many paintings of high
-quality.  The Guildmaster is rumored to have a fine taste in the arts,
-but don't let him hear you say that.
-~
-0 584 0
-D0
-~
-~
-0 0 1227
-D3
-~
-~
-0 0 30701
-S
-#30701
-Donation Room~
-  This is where members can leave equipment they would like to not be
-carrying around.  Also, this are is percieved as a donation room for
-those who need it.
-~
-0 576 0
-D1
-~
-~
-0 0 30700
-S
 #MOBILES
 #30700
 zha guard van helsing~
@@ -73,13 +43,43 @@ atm machine~
 ~
 P
 atm_machine
+#ROOMS
+#30700
+Zombie Haters Anonymous Guild Hall~
+  The Hall inspires a feeling of peace and tranquility in all who enter. 
+As your gaze wonders around the room you notice many paintings of high
+quality.  The Guildmaster is rumored to have a fine taste in the arts,
+but don't let him hear you say that.
+~
+0 584 0
+D0
+~
+~
+0 0 1227
+D3
+~
+~
+0 0 30701
+S
+#30701
+Donation Room~
+  This is where members can leave equipment they would like to not be
+carrying around.  Also, this are is percieved as a donation room for
+those who need it.
+~
+0 576 0
+D1
+~
+~
+0 0 30700
+S
 #ZONE
-#1
+#30700
 ZHA~
 30724 10 2
-* zha
-M 0 30700 1 30700		; zha guard
-O 0 30700 1 30700		; zha fountain
-O 0 30701 1 30700		; zha atm machine
-* All Done, All Through
+*                      zha
+M 0     30700     1     30700    ; zha guard
+O 0     30700     1     30700    ; zha fountain
+O 0     30701     1     30700    ; zha atm machine
+*                      All Done, All Through
 S
