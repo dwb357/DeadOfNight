@@ -5,9 +5,9 @@
 *  file: db.h , Database module.                          Part of DIKUMUD *
 *  Usage: Loading/Saving chars booting world.                             *
 *
-*  $Author: dwb $
-*  $Date: 1996/02/24 08:44:43 $
-*  $Revision: 1.9 $
+*  $Author: fl $
+*  $Date: 1996/02/28 20:09:11 $
+*  $Revision: 1.10 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -159,11 +159,9 @@ struct zone_data
 /* element in monster and object index-tables   */
 struct index_data
 {
-	int virt;		/* virtual number of this mob/obj           */
 	long pos;		/* file position of this field              */
 	int number;		/* number of existing units of this mob/obj */
 	int limit;		/* maximum to load */
-	SpecialProc* specials;
 	sstring_t *name;
 	void* proto;
 };
@@ -209,6 +207,12 @@ void RoomSave(struct char_data* ch, int start, int end, const char* fname);
 
 int real_object(int virt);
 int real_mobile(int virt);
+int virt_object(int real);
+int virt_mobile(int real);
+int ObjVnum(struct obj_data *o);
+int MobVnum(struct mob_data *m);
+
+
 void init_world(void);
 void close_world(void);
 

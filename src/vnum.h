@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/02/07 15:31:56 $
-*  $Revision: 1.5 $
+*  $Date: 1996/03/09 04:12:34 $
+*  $Revision: 1.6 $
 */
 
 #ifndef VNUM_H
@@ -95,13 +95,13 @@
 
 #define Necklace 21122
 
-#define	ROOM_NULL	0
-#define	ROOM_VOID      	1
-#define	ROOM_STORAGE	3
-#define	ROOM_IMMORT_HOME	1000
-#define ROOM_RECALL	3008
-#define ROOM_PORTAL	3001
-#define DONATION_ROOM 2625
+#define	ROOM_NULL		0
+#define	ROOM_VOID      		1
+#define	ROOM_STORAGE		3
+#define ROOM_PORTAL		5
+#define	ROOM_IMMORT_HOME	100
+#define ROOM_RECALL		1208
+#define DONATION_ROOM		1186
 
 #define	MOB_UNDEAD	32000
 
