@@ -4,7 +4,7 @@ kluennh high warrior guildmaster~
 Kluennh the warrior~
 Kluennh, the warrior guildmaster, is here instructing students.
 ~
-This is the great Kluennh, huge, strong, and bulging with muscle. 
+This is the great Kluennh; huge, strong, and bulging with muscle. 
 Several scars across his body attest to the mighty warrior life Kluennh
 has led.
 ~
@@ -92,8 +92,8 @@ mimic chest~
 the mimic~
 A strong chest lies in one corner of the room.
 ~
-A strong, wooden chest bound with iron straps and a heavy padlock on the
-front.
+A strong, wooden chest bound with iron straps and bearing a heavy padlock
+on the front.
 ~
 2 4 10 A 1
 15 6 6 15d8+123 2d8+6
@@ -110,7 +110,7 @@ mimic boulder~
 the mimic~
 Two skeletons lie crushed under a large boulder.
 ~
-Something odd about this boulder...
+Something is odd about this boulder...
 ~
 2 4 -10 A 1
 15 6 6 15d8+123 2d8+6
@@ -127,7 +127,7 @@ mimic floor~
 the mimic~
 The stone floor of this house has been ripped apart.
 ~
-Something odd about this floor...
+Something is odd about this floor...
 ~
 2 4 0 A 1
 15 6 6 15d8+123 2d8+6
@@ -144,7 +144,7 @@ mimic pottery~
 the mimic~
 Some broken shards of pottery lie strewn about the floor.
 ~
-Something odd about this pottery...
+Something is odd about this pottery...
 ~
 2 4 200 A 1
 15 6 6 15d8+123 2d8+6
@@ -161,7 +161,7 @@ mimic planks~
 the mimic~
 A few wooden planks lie stacked on a low shelf.
 ~
-Something odd about these planks...
+Something is odd about these planks...
 ~
 2 4 0 A 1
 15 6 6 15d8+123 2d8+6
@@ -178,7 +178,7 @@ lizard horned~
 the horned lizard~
 A small horned lizard flicks his tongue and slithers away.
 ~
-A cute little lizard, that is, if you like reptiles!
+A cute little lizard - that is, if you like reptiles!
 ~
 192 0 0 A 0
 3 18 18 3d6 1d6
@@ -196,7 +196,7 @@ the stone golem~
 In the corner you see a large, stone golem faithfully standing watch.
 ~
 It is a big chunk of rock that has been magically formed into a giant
-stone creature.  He stands here still guarding the city.
+stone creature.  It stands here, still guarding the city.
 ~
 2 0 0 A 1
 20 1 1 20d8+241 2d8+11
@@ -255,7 +255,7 @@ guildguard high level warrior amcathra~
 Amcathra~
 Amcathra, the warrior guildguard, slashes a huge bastard sword through the air!
 ~
-This huge man is clad in an extremely fine suit of armor, he wields a
+This huge man is clad in an extremely fine suit of armor.  He wields a
 large bastard sword and looks as though he has killed countless numbers
 with this blade.
 ~
@@ -765,8 +765,8 @@ The desert sands stretch on for miles and miles.
 ~
 0 0 2052
 D3
-You see devastation everywhere. Houses lie in ruin and skeletons litter
-the streets. You see strange beasts stalking the shadows.
+You see devastation everywhere.  Houses lie in ruin and skeletons litter
+the streets.  You see strange beasts stalking the shadows.
 ~
 ~
 64 0 2239
@@ -832,7 +832,7 @@ S
 #2241
 A Garden Path~
   A circular path surrounds a magnificent domed temple in the center of
-the city.  Flowers have withered away and the once lush trees are bare.
+the city.  Flowers have withered away and the once lush trees are are.  
 Vines and ivy snake up the sides of the temple and entangle themselves
 around your feet.  A sudden volley of howls pierce the air. 
 ~
@@ -1116,13 +1116,13 @@ and south.
 ~
 35 0 1
 D0
+
 ~
 ~
 0 0 2250
 D1
-From the looks of it, this was once a two story abode. The entire
-second
-floor has collapsed leaving a very little part of the bar still
+From the looks of it, this was once a two story abode.  The entire
+second floor has collapsed, leaving a very small part of the bar still
 free from debris.
 ~
 ~
@@ -1132,8 +1132,8 @@ D2
 ~
 0 0 2252
 D3
-This seems to be the only guild house in the entire city. It's dark
-nature makes you wonder about its' origins.
+This seems to be the only guild house in the entire city.  Its dark
+nature makes you wonder about its origins.
 ~
 ~
 0 0 2257
@@ -1235,7 +1235,7 @@ A tall watchtower stands a silent vigil over the city.
 S
 #2257
 The Guild House~
-  You are standing in what once was this city's ONLY guild house.  Tables
+  You are standing in what once was this city's only guild house.  Tables
 and chairs have been smashed and broken weapons lie strewn about the
 floor as if some massive battle had taken place here.  Draped along the
 back wall is a tattered, jet-black banner with the symbol of the Darkside
@@ -1401,8 +1401,7 @@ S
 An Abandoned Shop~
   From the outside this place looks like an ordinary pile of rubble, but
 inside these cramped quarters you discover what used to be a shop filled
-with armor, weapons, and various other goods.  A small sign flutters in
-the wind. 
+with armor, weapons, and various other goods.  
 ~
 35 8 1
 D3
@@ -1448,11 +1447,11 @@ D1
 S
 #2270
 The City Hall~
-  This is the main reception area of Thalos' city hall.  The walls have
-been charred and scored massively and debris is spread from wall to wall.
-A large gaping hole in the west wall allows you to see out to one of the
-city's side streets.  Obviously no one will be seeing you through today. 
-Hallways lead south and east. 
+  This is the main reception area of the Thalos city hall.  The walls
+have been charred and scored massively and debris is spread from wall to
+wall.  A large gaping hole in the west wall allows you to see out to one
+of the city's side streets.  Obviously no one will be seeing you through
+it today!  Hallways lead south and east. 
 ~
 35 72 1
 D0
@@ -1542,9 +1541,9 @@ S
 #2275
 A Tall Dwelling~
   This seems to be the tallest structure remaining in the city.  At one
-time this could have been an inn of some sort, but now it's just a mess.
+time this could have been an inn of some sort, but now it's just a mess. 
 The back wall as been completely knocked down revealing an entrance into
-another building through yet another collapsed wall. Between the two
+another building through yet another collapsed wall.  Between the two
 buildings are a few blast craters and boulders.
 ~
 35 8 1
@@ -1636,8 +1635,8 @@ A Bath House~
 water still wells up from a hole in the floor.  Obviously there is a hot
 spring located under the city (making the decision to put a city here
 seem much more reasonable).  Closer inspection of the water yields a dead
-body floating around in it, skin melted away from months of floating in
-there.  The west wall has collapsed revealing another collapsed house. 
+body floating around in it, skin melted away from months of immersion. 
+The west wall has collapsed revealing another collapsed house. 
 ~
 35 8 1
 D0
@@ -1737,7 +1736,7 @@ S
 #2286
 The Northeast Watchtower~
   You stand atop one of the city watchtowers.  The view is magnificent
-from here and you can see a great floating pyramid to the northeast.
+from here and you can see a great floating pyramid to the northeast. 
 Desert sand stretches to the horizon.  No wonder this place stood for so
 long. 
 ~
@@ -1785,8 +1784,11 @@ S
 !!!!!!!  UH O  !!!!!!!!~
   WOW!!!  Its dark.  You know the high level warrior guildmaster is
 around here somewhere, but where?  This room looks simple enough...
-WAIT...  what was that...
-  ... CLICK CLICK ...  WHOOSH!!! 
+WAIT...  
+
+what was that??
+
+... CLICK CLICK ... WHOOSH!!! 
 ~
 35 589 -1 6 2238 1 0
 D0
@@ -1801,7 +1803,7 @@ S
 #2291
 Challenge!!!~
   The walls seems to encase you in a tomb of rock.  It is very tight
-in here.  Wait was that a movement?  You can see a glowing light
+in here.  Wait, was that a movement?  You can see a glowing light
 below. 
 ~
 35 589 1
@@ -1820,8 +1822,9 @@ Entrance to the Warriors' Guild~
 pictures of great warriors of times past.  The layout of the sparse
 furniture is such that any combat favors the defender and the weapons on
 the walls are all attached firmly so as not to be of any use to an
-attacker. Although, given that this is the warriors' guild, the defenders
-probably don't really need any help to keep the main training hall safe.
+attacker.  Although, given that this is the warriors' guild, the
+defenders probably don't really need any help to keep the main training
+hall safe.
 ~
 35 588 0
 D1
@@ -1837,12 +1840,11 @@ S
 The Pancea Gymnasium~
   This room serves as the main training hall for the greatest warriors of
 the lands.  An assortment of training weapons is laid out next to a
-training ring.  The dirt in the training ring shows the footmarks from
-the movements of many warriors that have come and trained here.  A
-practice forge is set in one corner with a chimney which allows the smoke
-and some of the hot air to escape out through the roof.  The temperature
-is very warm all the same, perhaps it helps to stress the trainees in
-their combat.
+training ring.  The dirt in the training ring shows footmarks from the
+movements of many warriors who have trained here.  A practice forge is
+set in one corner with a chimney which allows the smoke and some of the
+hot air to escape out through the roof.  The temperature is very warm all
+the same; perhaps it helps to stress the trainees in their combat.
 ~
 35 588 0
 D0
