@@ -2944,14 +2944,6 @@ pangaea map~
 a map of Pangaea~
 A map of Pangaea is curled up here on the floor.
 ~
-~
-16 0 1 0
-0 0 0 0
-0 0 0
-L
-1
-E
-map~
                         The City of Pangaea
 
 	C       H       T       E       M   M   M
@@ -2977,7 +2969,6 @@ map~
     |       |       |       |       |       |
     D       D       D       D       D       D
 
-
 Stores          Guilds
 S1--Potions     G1--Mage                        C Castle
 S2--Scrolls     G2--Psionist                    T Temple
@@ -2990,8 +2981,12 @@ S8--Boat Maker  G8--Cleric (in temple)          E Gate
                 G9--Shifter (in ivory tower)    Z Zoo
                                                 B City Hall
                                                 X Dump
-
 ~
+16 0 1 0
+0 0 0 0
+0 0 0
+L
+1
 #3728
 raft~
 a raft~
