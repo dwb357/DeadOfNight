@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/01/10 06:06:38 $						  *
-*  $Revision: 1.84 $							  *
+*  $Date: 1998/01/10 06:33:50 $						  *
+*  $Revision: 1.85 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -564,8 +564,8 @@ int CAN_SEE(struct char_data *s, struct char_data *o)
     if(s == o)
 	return TRUE;
 
-    if(GET_INVIS_LEV(o) > GET_TRUST(s)) /* multiple */
-	return(FALSE);			  /* levels of invis */
+    if(GET_INVIS_LEV(o) > GET_TRUST(s))		/* multiple */
+	return(FALSE);				/* levels of invis */
 
     if (IS_IMMORTAL(s))
 	return(TRUE);
@@ -581,7 +581,10 @@ int CAN_SEE(struct char_data *s, struct char_data *o)
 
     if(IsUndead(s) && IS_AFFECTED(o, AFF_HOLY_VEIL))
 	return FALSE;
-    
+
+    if(IS_SET(o->mob_act, ACT_LURKER))		// mortals can't see lurkers
+	return FALSE;
+
     if (IS_AFFECTED(s, AFF_GREAT_SIGHT))
         return(TRUE);
  

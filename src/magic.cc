@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:30:52 $
-*  $Revision: 1.80 $
+*  $Date: 1998/01/11 22:56:53 $
+*  $Revision: 1.81 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2097,6 +2097,7 @@ void spell_empathic_heal(byte level, struct char_data *ch, int type,
 /****************************************/
 /*** transportation and summon spells ***/
 /****************************************/
+
 
 void spell_astral_walk(byte level, struct char_data *ch, int type,
   struct char_data *victim, struct obj_data *obj)
