@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/25 14:31:38 $
-*  $Revision: 1.59 $
+*  $Author: sedmonds $
+*  $Date: 2002/01/25 23:31:03 $
+*  $Revision: 1.60 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1155,7 +1155,7 @@ void mortal_prompt(descriptor_data* point) {
             snprintf(tempbuf, sizeof(tempbuf),"%sH:%d%s ", ANSI_RED, GET_HIT(ch), ANSI_NORMAL);
         else
             snprintf(tempbuf, sizeof(tempbuf),"H:%d ", GET_HIT(ch));
-        strncat(promptbuf,tempbuf,sizeof(tempbuf));
+        strncat(promptbuf,tempbuf,sizeof(promptbuf));
     }
 
     if(display || (GET_MANA(ch) < GET_MAX_MANA(ch))) {
@@ -1164,7 +1164,7 @@ void mortal_prompt(descriptor_data* point) {
                      ANSI_VIOLET, GET_MANA(ch), ANSI_NORMAL);
         else
             snprintf(tempbuf, sizeof(tempbuf), "M:%d ", GET_MANA(ch));
-        strncat(promptbuf,tempbuf,sizeof(tempbuf));
+        strncat(promptbuf,tempbuf,sizeof(promptbuf));
     }
 
     if(display || (GET_MOVE(ch) < GET_MAX_MOVE(ch))) {
@@ -1172,7 +1172,7 @@ void mortal_prompt(descriptor_data* point) {
             snprintf(tempbuf, sizeof(tempbuf), "%sV:%d%s ", ANSI_CYAN, GET_MOVE(ch), ANSI_NORMAL);
         else
             snprintf(tempbuf, sizeof(tempbuf), "V:%d ", GET_MOVE(ch));
-        strncat(promptbuf,tempbuf,sizeof(tempbuf));
+        strncat(promptbuf,tempbuf,sizeof(promptbuf));
     }
 
     strncat(promptbuf, "> ",sizeof(promptbuf));
