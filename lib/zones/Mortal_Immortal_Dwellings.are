@@ -493,7 +493,7 @@ Mortal/Immortal Dwellings~
 L 0     400     20          ; pc board
 L 0     401     20          ; quest board
 L 0     402     20          ; wiz board
-L 0     403     20          ; pc-imm board
+L 0     100     20          ; pc-imm board
 L 0     404     20          ; fledit board
 O 0     360     1     360    ; builders board
 L 0     360     20          ; builders board
