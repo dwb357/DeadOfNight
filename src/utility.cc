@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/08/15 07:35:32 $						  *
-*  $Revision: 1.104 $							  *
+*  $Date: 1998/08/15 19:25:47 $						  *
+*  $Revision: 1.105 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -613,6 +613,9 @@ int CAN_SEE(struct char_data *s, struct char_data *o)
 
     if (IS_AFFECTED(o, AFF_INVISIBLE) && !IS_AFFECTED(s, AFF_DETECT_INVISIBLE))
 	return(FALSE);
+
+    if(IS_AFFECTED(o, AFF_MASQUERADE) && IS_NPC(s))
+	return FALSE;
 
     if(IS_AFFECTED(s, AFF_INFRAVISION))
 	return TRUE;
