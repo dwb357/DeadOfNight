@@ -18,3 +18,9 @@ clean:
 	for dir in $(SRCDIRS) ; do \
 		make -C $$dir clean ; \
 	done
+
+distclean:
+	for dir in $(SRCDIRS) ; do \
+		make -C $$dir distclean ; \
+	done
+

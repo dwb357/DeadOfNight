@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:19 $
-*  $Revision: 1.35.2.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.36 $
 */
 
 #include "system.h"
@@ -57,7 +57,9 @@ void __debug_check(void* ptr, const char* file, int line)
 #include <malloc.h>
 #endif
 
+#ifndef USING_VG
 #define DEBUG 2
+#endif
 
 static int		mem_debug_level = 0;
 static ring_log_t*	mem_log;

@@ -1,9 +1,9 @@
 #
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
-#  $Author: dwb $
-#  $Date: 2002/06/12 08:32:09 $
-#  $Revision: 1.106 $
+#  $Author: smith $
+#  $Date: 2002/08/10 14:54:53 $
+#  $Revision: 1.107 $
 #
 
 ifndef gcc3
@@ -279,9 +279,14 @@ $(LIB) : $(DB_O)
 	ar cq $@ $(DB_O)
 	$(RANLIB) $(LIB)
 
-clean : 
+clean: 
+	rm -rf $(OBJDIR)*.o gc/*.o
+	rm -rf $(OBJDIR)dmserver $(LIB) system.h
+	rm -rf $(MUDJAVA_zip) com $(MUDJAVA_h)
+
+distclean : 
 	rm -rf $(OBJDIR) gc
-	rm -rf dmserver $(LIB) system.h
+	rm -rf $(OBJDIR)dmserver $(LIB) system.h
 	rm -rf $(MUDJAVA_zip) com $(MUDJAVA_h)
 
 system.h :  $(SYS_HEADER)

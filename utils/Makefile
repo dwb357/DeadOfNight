@@ -91,8 +91,11 @@ install: $(DIRS) $(addprefix $(OBJDIR),$(BINS)) $(INST_BIN)
 tar:
 	tar cvf - $(FILES) | gzip > $(TAR_FILE)
 
-clean:
+distclean:
 	rm -rf $(OBJDIR)
+
+clean:
+	rm -rf $(OBJDIR)*.o
 
 $(OBJDIR)renum:		$(OBJDIR)renum.o $(OBJDIR)safe_ofstream.o
 $(OBJDIR)findobj:	$(OBJDIR)findobj.o $(LIB_DB)
