@@ -7,8 +7,8 @@
 *  violating our copyright.                                               *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/02 03:31:58 $
-*  $Revision: 1.34 $
+*  $Date: 1998/03/03 23:59:06 $
+*  $Revision: 1.35 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1106,7 +1106,7 @@ void sub_write_to_char(char_data *ch, char *tokens[],
 	    if (!otokens[i])
 		sb.append("someone's");
 	    else if (otokens[i] == ch)
-		sb.append("yours");
+		sb.append("your");
 	    else
 	    {
 		sb.append(PERS((char_data *) otokens[i], ch));
