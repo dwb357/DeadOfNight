@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:36 $
-*  $Revision: 1.61 $
+*  $Date: 2002/12/12 13:30:41 $
+*  $Revision: 1.62 $
 */
 
 #include "system.h"
@@ -541,6 +541,9 @@ void Channel::Action(char_data* ch, char_data* vict,
         format = (ch == vict) ? action->char_found : action->others_found;
 
     if(!format)
+        return;
+
+    if(*format=='\0')
         return;
 
     expand_act(vict, format, buf, sizeof(buf), ch, NULL, target);
