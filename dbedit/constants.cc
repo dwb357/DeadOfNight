@@ -252,7 +252,7 @@ const char *affected_bits[] =
     "TRUESIGHT",
     "HOLY-VEIL",
     "FIRESHIELD",
-    "BLACKMANTLE",
+    "FREEACTION",
     "MEDITATE",
     "GREAT-SIGHT",
     "BLADE-BARRIER"
@@ -510,7 +510,9 @@ const char* race_names[] =
     "RODENT",
     "GITHYANKI",
     "TREANT",
-    "HALFOGRE"
+    "HUMAAN",
+    "SERPENT",
+    "VAMPIRE"
 };
 TABLE_SIZE(race_names);
 
