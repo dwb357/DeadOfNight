@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:34 $
-*  $Revision: 1.81 $
+*  $Date: 2002/01/18 15:54:46 $
+*  $Revision: 1.82 $
  */
 
 #include "config.h"
@@ -622,10 +622,7 @@ void ComputeExp(char_data* mob) {
     int			bonus;
 
     // base exp is 5% of exp for level
-    if(GET_MAX_LEVEL(mob) <= 10)
-        base /= 5.;
-    else
-        base /= 10.;
+    base /= 20.
 
     // give a 2% bonus for each resist, 4% per immune
     // deduct 2% for each susc
