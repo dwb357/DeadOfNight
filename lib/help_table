@@ -206,11 +206,10 @@ when someone tries to tell/whisper/ask to you, the message will be
 sent, but the sender will also be notified that you are away from the
 keyboard and may not receive the message.
 
-  To return to the keyboard, you must type AFK again.
+  You will be returned to the keyboard on sending a command.
 
   When you go AFK, you will still be dealt with as if you are playing,
-and idle. "Therefore", don't stay away too long, or you may be pulled
-into the void.
+and idle.  Don't stay away too long, or you may be pulled into the void.
 
 #
 "ROOMTELEPORT"
@@ -250,13 +249,9 @@ Special Syntax for 56+
 
 #
 "HOUSE"
-Type:   GENERAL INFORMATION
-Duration:       permanent to highest bidder at a house auction.
 
-  Houses allow a character who owns it to rent free.  The character
-enters the house, and types rent.  No one else can rent in that room.
-The house must be geographically correct - i.e. all exits must be in
-the same zone.  NOTE: you may rent only 18 limited at a house.
+  Houses become available mainly via quest token lotteries and provide a
+private residence, with some renting advantages, to the owner.
 #
 "ZONES" "ZONE" "AREAS"
    
@@ -473,16 +468,17 @@ See Also:  BLEED, SHAPESHIFT
 "BLEED"
 Syntax:  bleed <victim>
 
-  The only way a vampire can gain sustenance is by bleeding the blood
-from a corpse or preferably from a live victim.  Each successful
-attempt at bleeding a victim provides a bit of sustenance as well as
-rejuvenating the vampire a bit.
+  The only way a vampire can gain sustenance is by drinking blood; 
+preferably from a live victim but young vampires have been known to
+drink from corpses. Each successful attempt at bleeding a victim provides
+a bit of sustenance as well as rejuvenating the vampire a bit.
 
 See Also:  VAMPIRE
 #
 "SHAPESHIFT"
 Syntax:  shape < wolf | bat | mist >
 Mana:	 30
+
   A vampire has the natural ability to change his form into that of
 various creatures of the night.  Each form yields some advantage to
 the vampire:
@@ -553,11 +549,11 @@ Syntax: hide
 
   When you type hide you might be able to hide in a room.  If hidden,
 you can only be seen by those under the effect of 'great sight' or
-affected by the 'sense life' spell,  even if seen your identity remains
-hidden.  This skill works only if stationary, though there are a limited
-number of commands you may perform and still stay hidden. Remember that it
-is very important to suppress as much noise as possible when trying to
-hide yourself, otherwise people may hear you!
+sensed by those affected by the 'sense life' spell.  This skill works
+only if stationary, though there are a limited number of commands you may
+perform and still stay hidden.  Remember that it is very important to
+suppress as much noise as possible when trying to hide yourself, otherwise
+people may hear you!
 
 See Also:  SNEAK, STEALTH 
            SENSE LIFE, FAERIE FOG
@@ -687,23 +683,18 @@ See Also: REIMB
 #
 "INVENTORY"
 
-  If you are uncertain about what you are carrying, or simply want to
-check that no thieves have pilfered from your backpack.
+  Use the command 'inventory' if you are uncertain about what you are
+carrying, or simply want to check that no thieves have pilfered from your
+backpack.
 
 See Also: EQUIPMENT, RESTRICTIONS, REPAIR, LEVELS, IDENTIFY, REIMB
 #
 "EQUIPMENT"
 
   By typing Eq you can see what you are actually wearing and using and
-what condition it is in. Equipment can be damaged in battle via
-spellcasting or simple wear and tear so you should use the command
+what condition it is in. Equipment can be damaged in battle, via
+spellcasting, or simple wear and tear so you should use the command
 regularly to see when you need to repair it!
-
-*** LIMITED EQUIPMENT ***
-
-  Expensive equipment i.e.: over 19,999 coins is considered limited.
-This means that it is rare and that there won't be too many of this
-item in the game. So take care of your equipment accordingly!
 
 See Also: INVENTORY, REPAIR, RESTRICTIONS, LEVELS, IDENTIFY, REIMB
 #
@@ -732,7 +723,7 @@ See Also: ATTRIBUTE, HP, MOVEMENT, MANA, AGE
 
   If you consider communicating with other beings, you might be
 understood better if you start your sentences with either
-say,tell,whisper or shout.
+say,tell,whisper or ask.
 
 i.e.: say I'm a jerk
     tell unclesam You're dead meat - sucker!
@@ -796,8 +787,8 @@ See Also: RULES
   This command shows various information about your character such as,
 Armor class, Stats, Hit and Damage, etc... You see more and more
 information as your levels increase. You should be able to see your
-stats at level 12. Hit and Damage by 14th level which should be the
-highest level from which information is concealed.
+stats at level 12 and Hit and Damage by 14th level, after which no
+more information will be concealed.
 
 See Also: TOHIT, DAMAGE, RESISTANCES, IMMUNITIES, ARMOR CLASS,
                    SAVING THROWS, ALIGNMENT, WISDOM, INTELLIGENCE, 
@@ -823,7 +814,7 @@ Syntax: ba <victim>
 "piercing" weapon in his back, at exactly the point where it does most
 damage. A successful backstab gives a damage multiplier, depending on
 the level of the thief. This multiplier is applied to the base weapon
-damage plus strength bonuses, damage bonuses are applied after the
+damage plus strength bonuses; damage bonuses are applied after the
 multiplier.
 
   The chance of successfully backstabbing a person depends on how well
@@ -1044,7 +1035,8 @@ See Also: PRACTICE, RESTRICTIONS, LEVELS, CAST, SPELLS, RULES, ATTACKS
 "MAGE" "MAGIC USER"
 
   This is the class of powerful and violent magic, but the magic user
-does not control the nature, and can therefore not bless and such. You
+does not control nature nor commune with higher powers and so is
+limited in areas such as healing and weather control. You
 can improve your spells by using the practice command.
 
 See Also: PRACTICE, RESTRICTIONS, LEVELS, CAST, SPELLS, RULES,
@@ -1125,13 +1117,13 @@ See Also: OFFER, RENT, CHECKIN
 "OFFER" "RENT" "CHECKIN"
 
   For use in the receptions of inns. The command 'offer' will make the
-innkeeper tell you the cost of storing your carried items for one day.
-'rent' will store the items and make you leave the game. The next time
+innkeeper tell you the cost of storing your carried items.
+'Rent' will store the items and make you leave the game. The next time
 you enter, you will start out in the reception where you left. The inn
 will store your items as long as you have the gold to pay the rent.
-'checkin' will store your items, charge you a bit more money and waive
+'Checkin' will store your items, charge you a bit more money and waive
 the daily rent charges.  Characters that have been rented with
-check-in are also safe from purges for longer.
+checkin are also safe from purges for longer.
 
 See Also: INN, PURGE
 #
@@ -1213,7 +1205,7 @@ and, IF there is a suitable exit nearby, and IF that exit does not
 simply take you out of the frying pan and into the fire... but then,
 who wants to live forever?
 
-NOTE:  fleeing is not guaranteed under any circumstances, and is, in
+NOTE:  fleeing is not guaranteed under any circumstances, and is in
        fact not particularly reliable.
 
 See Also: HP, SET FLEE
@@ -1232,10 +1224,10 @@ See Also: PAGE, BUG, IDEA, TYPO, WRITE
 "GUILD"
 
   The Guildhouse is the place where mortals may go to escape the
-troubles and perils of a cruel world. Each guild is heavily guarded so
-that only members may enter the building. Guilds are also the places
-where people come to learn and practice the skills of their trade. As
-your increase in powers your local guildmaster will not be able to
+troubles and perils of a cruel world.  Each guild is heavily guarded so
+that only members may enter the building.  Guilds are also the places
+where people come to learn and practice the skills of their trade.  As
+your increase in powers, your local guildmaster will not be able to
 help you anymore and you must search for a new guildmaster to study
 under.
 
@@ -1273,7 +1265,10 @@ See Also: IMMWHO
 #
 "LEVELS"
 
-  Lists the levels of your class. 
+  Lists the experience required to gain a level at a specific level.
+  levels	- lists 1-20
+  levels n	- lists n-n+10
+  levels a b	- lists a-b
 
 See Also: RESTRICTIONS, ATTACKS
 #
@@ -1317,11 +1312,11 @@ See Also: SET NAME, SET TITLE, SET DELAY, SET BRIEF, SET CONTINUOUS,
 "SET BRIEF" "BRIEF"
 
   Toggle "brief mode". When in brief mode, you do not see the
-descriptions of the room you are in; only the name of the room, and
+descriptions of the room you are in; only the name of the room and
 the people and objects in there. Unless you are very familiar with the
 area in which you travel, however, it is not advisable to use this
 command. Frequently, you will find small, but vital hints in the
-descriptions of the rooms: An extra peek at your surroundings could
+descriptions of the rooms; an extra peek at your surroundings could
 mean the difference between life and death!
 
 Usage: set brief < on | off >
@@ -1330,7 +1325,7 @@ See Also: COMPACT, FLAGS, SET
 #
 "!"
 
-  Repeat the last command typed at the keyboard.
+  Repeats the last command typed at the keyboard.
 #
 "CONSIDER"
 Syntax: con <monster>
@@ -1357,10 +1352,10 @@ Syntax: ungroup <player>|"all"
 
   If you are a group member, then you will share experience points for
 killing monsters among the group.  Experience points will only
-be shared among group members that are in the same location, at the
-time of the killing blow. Sharing is regardless of whether the group
+be shared among group members that are in the same location at the
+time of the killing blow.  Sharing is regardless of whether the group
 members have been participating in the fight.  The precise split of
-exp depends on the relative levels of those involved.
+exp, depends on the relative levels of those involved.
 
   Group with no argument show a list of people with whom you are
 grouped.
@@ -1391,10 +1386,9 @@ See Also: XP EXPERIENCE, RESTRICTIONS, LEVELS,
 #
 "GROUP TELL"
 
-  This command is to tell all the members of your group no matter
-where they are in the game a message. The message will only be heard
-by group members.  The Format for its use is tell group (message) or
-gt (message).
+  This command lets you speak to all the members of your group no matter
+where they are in the game. The message will only be heard by group
+members.  The format for its use is tell group (message) or gt (message).
 #
 "QUAFF POTIONS"
 Syntax: quaff <potion>
@@ -1523,8 +1517,8 @@ Usage: set display < on | off >
 
   This command is used to toggle your prompt on or off.  Your prompt
 will display Hitpoints, Mana and Movement (H M V) according to your
-class.  Players who are able to cast spells will see all three,
-while non casting players will see only Hitpoints and Movement.
+current status.  If you are at your maximum for a given value you
+will not see it.
 
 See Also: SET
 #
@@ -1631,8 +1625,12 @@ Syntax: edit ex <dir> <doorflags> <key> <to_room>
 
   Doorflags are the sum of:
   EX_ISDOOR		1
+  EX_CLOSED		2
+  EX_LOCKED		4
   EX_SECRET		8
+  EX_RSLOCKED		16
   EX_PICKPROOF		32
+  EX_CLIMB		64
 
   So a visible pickproof door would have flags of 33.  If door isn't
 set then the rest of the flags are meaningless.
@@ -1654,15 +1652,21 @@ NO_MOB and INDOORS you would add the flag's together i.e.... edit fs 12
    INDOORS        8 /* makes a room permanently lit */
    PEACEFUL      16 /* No fighting */
    NOSTEAL       32 /* No Thieving */ Does not work (yet)
-   NO_SUM        64 /* No summoning of creatures in these rooms */
+   !OUT          64 
    NO_MAGIC     128 /* No magic spells of any kind will function here */
    TUNNEL       256 /* only X people in room (X set by edit tunn) */
-   PRIVATE      512 /*no teleport to this room, no goto when more than 2 people
+   !IN          512
    SILENCE     1024 /* No communication possible in this room
    NO_PUSH     2048 /* No pushing monsters in this room
    IMM_RM      4096 /* Must be level 51 + to get in this room
    GOD_RM      8192 /* This room is for IMPs only
    NO_RECALL  16384 /* Does not allow you to recall out of the room */
+   HOSPITAL   32768 /* 4* healing rate */
+   LARGE_RM    2^16
+   NO_DEATH    2^17
+   SACRED      2^18
+   CIVILIZED   2^19
+   NO_SUMMON   2^20
 
 See Also: REDIT, ROOMSECTOR, ROOMFLAGS, ROOMTELEPORT, RSAVE 
                RLOAD, INSTAZONE
@@ -1671,40 +1675,14 @@ See Also: REDIT, ROOMSECTOR, ROOMFLAGS, ROOMTELEPORT, RSAVE
 
   The breath command allows you to use a breath weapon on another
 monster.  The only way to get a breath weapon is to either be a
-monster with such an ability (dragons usually have one) or quaff a
-potion of fire/ice/acid/gas/lightning breath.
-
-  If you are already fighting, breath without any arguments will
-breath on the monster you are fighting.  If you are NOT fighting you
-must supply the name of a target to breath on.
+monster with such an ability (dragons usually have one).
 
   Breath weapons are terrifying and most opponents will flee before
-you get a chance to breath on them.  However, you may blast bystanders
-with the same breath.
+you get a chance to breath on them.  If they do not flee the damage
+sustained is related to the breath weapon users hit points.
 
-  This means breath weapons are not terribly accurate.  You will
-always hit the monster you target and will usually hit his group,
-followers and his leader.  You will also probably blast anyone
-currently hitting on you.  You also have a small chance (less than
-half) of hitting each bystander (someone not covered above).  They
-will not appreciate this and will probably decide to beat the snot out
-of you.
-
-  When quaffed breath potions modify you so that you can breath ONE
-time.  If you do not breath in 2-3 rounds the potion will explode
-inside you causing half of its normal damage.  These potions also
-reduce your CON for the duration of the spell.  You therefore cannot
-quaff more breath weapon levels than you have constitution.  You also
-cannot quaff more breath weapon levels than you have levels.
-
-  The damage of a breath weapon is a function of its level, your
-level, and your hitpoints.  If your level is equal to the breath
-weapon's level it will do your hitpoints worth of damage to the
-target.  If your level is double the level of the breath weapon it
-will only do half your hitpoints of damage.  Monsters natural breath
-weapons exceed the CON restriction and even a 50th level monster can
-do full damage.  Since most huge monsters have huge hitpoints, this
-can be a LOT of damage.  Do not ever fight a titanium dragon.
+  Breath weapons are area affecting and so as with all such affects should
+be used wisely.
 
 See Also: KILL, QUAFF, AREAAFFECT, RULES
 #
@@ -1783,8 +1761,8 @@ See Also: TRANSFER
 "FOOD"
 
   Even adventurers must eat, therefore in most towns in the Lands you
-can find bakers, and various other shops to buy food....  Pls note
-that you can be poisoned by the wrong food! So be careful what you
+can find bakers, and various other shops to buy food...  Please note
+that you can be poisoned by the wrong food!  So be careful what you
 pick up for food!
 
 See Also: BUY, TASTE
@@ -1808,7 +1786,7 @@ See Also:  GUILD, ATTRIBUTE, CONSTITUTION, WISDOM, INTELLIGENCE
   When doing the SCORE command, if your alignment is negative, this
 means you are evil, and positive alignment means you are good.
 Neutral alignment is any alignment between -350 and +350.  Some
-objects in the game are aligned one way or another meaning you can not
+objects in the game are aligned one way or another, meaning you can not
 use them if you are the improper alignment. Your alignment changes
 based on your level, class and the level and alignment of what you are
 fighting.
@@ -1833,9 +1811,9 @@ Mana:   10
 Move:   10
 Syntax: berserk
 
-  Practicing this skills enables you to BERSERK while in combat.
-Doing this will make it where you do MUCH greater damage to the
-monster you are fighting because of your great adrenaline rush.
+  Practicing this skill enables you to BERSERK while in combat.
+Doing this will cause you to do MUCH greater damage to the monster you are
+fighting because of your great adrenaline rush.
 However, you can not flee while in the BERSERK mode of combat.
 
 See Also: MANA
@@ -1854,13 +1832,13 @@ variety of situations.
 "ALIAS" "UNALIAS"
  
   These commands are for creating/removing aliases.  They are stored
-WHEN YOU RENT.
+WHEN YOU SAVE or rent/quit/checkin.
 
 For example:
   alias km kill monster
   alias gc get all corpse
  
-  For then on, when you type km it will execute the command kill
+  From then on, when you type km it will execute the command kill
 monster, and gc will execute the command get all corpse... kind of
 like macros.
  
@@ -2121,7 +2099,7 @@ This command beeps your terminal.
 Usage: set aggressive < on | off >
 
   This command toggles your aggressiveness towards aggressive monsters.
-Be careful this is a dangerous command if you don’t know what area you
+Be careful - this is a dangerous command if you don’t know what area you
 are going into! No reimbursements will be given for a misused
 aggressive command.
 
@@ -2185,7 +2163,7 @@ See Also: MANA, HPS, MOVEMENT
 "DRUID"
 
   Being mystically more in tune with nature than the rest of the world,
-the druid spends his time healing nature of the wounds the rest of
+the Druid spends his time healing nature of the wounds the rest of
 mankind has inflicted upon it. They are very reclusive and would
 rather be out in the woods and other natural environs than creeping
 around in a dank dungeon or strange town. As the keepers of the
@@ -2193,8 +2171,8 @@ wilderness the Druid is a friend of all things natural. Druids,
 therefore, are far more powerful outdoors, although some of their
 abilities will function anywhere.
 
-  Druids have many skills to assist them in their pursuits, though
-limited by their beliefs they are still a formidable foe in their
+  Druids have many skills to assist them in their pursuits; though
+limited by their beliefs, they are still a formidable foe in their
 natural surroundings.  As well as their skills, the Druids can also
 use some magic.
 
@@ -2323,7 +2301,7 @@ Mana:   10
 Syntax: constrict <victim>
 Damage: levelD3
 
-  With focused psychic power, the psionist can constrict a victims
+  With focused psychic power, the psionist can constrict a victim's
 throat, cutting off their air and strangling them.
 
 See Also: BRAINSTORM, MINDBLAST, COMBUST, THOUGHT THROW
@@ -2344,10 +2322,10 @@ Level:  5
 Mana:   25
 Syntax: hypno <victim>
 
-  The power of hypnosis uses the Psionists will of mind to control the
+  The power of hypnosis uses the psionist's will of mind to control the
 mind of another. This skill allows the psionist to control a follower
-for a period of time related to the strength of the psionists mind. A
-word of warning though some creatures may be of too low an intelligence
+for a period of time related to the strength of the psionist's mind. A
+word of warning though: some creatures may be of too low an intelligence
 to be hypnotized.
 
 *note* A failed attempt at hypnosis may enrage the victim!
@@ -2392,7 +2370,7 @@ Level:  22
 Mana:   15+4/hr
 Syntax: adren <target>
 
-  The Psionist uses his mind to excite the recipients mind in such a
+  The Psionist uses his mind to excite the recipient's mind in such a
 way that adrenaline is released into the their system. The rush of
 adrenaline puts the target in a frenzy causing them to fight fiercely.
 
@@ -2404,11 +2382,11 @@ Level:  15
 Mana:   100
 Syntax: lgate <target>
 
-  The gateway skill is one of the psionists greatest powers. Through
+  The gateway skill is one of the psionists greatest powers.  Through
 his mental prowess, the psionist can open a dimensional gateway to
-other beings in the world. Once open, the gateway can be used from
-either the psionists end or the targets end. Gateways are utilized by
-"enter"ing them. You can also "look" into a gateway to see where it
+other beings in the world.  Once open, the gateway can be used from
+either the psionists end or the targets end.  Gateways are utilized by
+entering them.  You can also look into a gateway to see where it
 leads.
 
 *note* Lesser gateways collapse after their first use, or after a short
@@ -2428,7 +2406,7 @@ Syntax: ggate <target>
 
   Similar to lesser gateways, greater gateways are more stable in that
 they allow multiple usage and only collapse after a small period of
-time.  This characteristic allows the psionists group members to all
+time.  This characteristic allows more then one creature/player to
 utilize the gateway.
 
 *warning* We are not responsible for death or mishap due to gateways.
@@ -2455,7 +2433,7 @@ Level:  17
 Mana:   0
 Syntax: can <hp to take>
 
-  This Skill allows the Psionist to draw upon what little physical
+  This skill allows the Psionist to draw upon what little physical
 reserves he has to augment his mental skills. In a time of need it
 could be either your savior or your death.
 #
@@ -2480,7 +2458,7 @@ Syntax: great
 
   This is perhaps the most powerful vision ability in the world.  With
 great sight enabled, not even hidden creatures can escape the
-Psionist's watchful eyes. This skill will also allow the psionist to
+psionist's watchful eyes. This skill will also allow the psionist to
 look into adjoining rooms and see what they look like. Type look <dir>
 to use this.
 
@@ -2537,7 +2515,7 @@ Syntax: lay <target>
 
   The Goodness and Holiness of the Paladin is evident in this
 skill. The Paladin calls upon the Gods to heal a person of the
-Paladins choice. The power of the healing is drawn from the Purity and
+Paladin's choice. The power of the healing is drawn from the Purity and
 Power of the Paladin, and cannot be used upon creatures evil in
 nature.
 
@@ -2639,7 +2617,7 @@ Level:  12
 Mana:   10
 Syntax: brew <type | help>
 
-  Bubble, Bubble, toil and trouble, fire burn and cauldron bubble.
+  Bubble, Bubble, toil and trouble; fire burn and cauldron bubble!
 Brewing is the art of mixing reagents together to make various useful
 potions.
 
@@ -2689,30 +2667,6 @@ more skilled the tanner, the more powerful armor they can make.
 animal/creature.  Things like Undead have no skin and cannot be made
 into armor.
 #
-"CASINO"
- 
-  The Midgaard Casino commands for Blackjack are as follows:
-
-sit - to sit down at the blackjack table.
-bet ### - to bet an amount of gold.
-hit - to draw another card.
-stay - to not draw another card.
-peek - to take a peek at your cards.
-stand - to leave the casino table.
-
-  The Midgaard Casino has a bank limit at each reboot, once that bank
-is broken (i.e.. no more money), I can no longer cover your bets in
-blackjack.
- 
-  The Midgaard Casino has a minimum bet of 1000, and a maximum bet of
-10000 for each game of blackjack.
- 
-  Thank you for your support,
-
-  the ghostly casino dealer
-
-See Also: BANK
-#
 "RECALL"
 
   Recall allows a person to either transport oneself back to the place
@@ -2752,7 +2706,8 @@ See Also: HP, MOVEMENT, MANA, GAIN
 "DEXTERITY"
 
   Dexterity is the attribute of the player that works with AC and
-DODGE.  The higher your Dexterity the more effective dodge is.
+DODGE.  The higher your dexterity the more effective dodge is.
+Dexterity may also have an affect on other skills.
 
 See Also: ATTRIBUTES, DODGE, AC
 #
@@ -2876,7 +2831,7 @@ See Also: REDIT, RSAVE, RLOAD, ROOMTELEPORT, ROOMSECOTR, ROOMFLAGS
 
   Area affects are weapons/spells/skills that will affect EVERYONE in
 the room you are in when you utilize them. Offensive area affects are
-prohibited in pc populated areas i.e..... Migaard.
+highly discouraged in pc populated areas such as Pangaea.
 
 See Also: RULES, CAST, SPELLS
 #
@@ -2912,14 +2867,14 @@ See Also:  GROUP, EQUIPMENT, WEAR, WIELD, LEVELS, IDENTIFY
   Banks are located in Migaard, New Thalos and other towns; you may
 deposit, withdraw, and check your balance at ANY bank. You can only
 carry a max. of 2 million coins on you at once so it would be best to
-deposit surplus funds.  Sorry with today's economy we can not offer
-you interest on your deposits :)
+deposit surplus funds.  Sorry, with today's economy we can not offer
+you interest on your deposits! :)
 #
 "AGE"
 
   The age of your char plays an important role in gameplay.  Age
-determines how fast you will recover mana and hit points and how
-much movement you have.  Generally the older you are the faster
+determines how fast you will recover mana and hit points, and how
+much movement you have.  Generally, the older you are the faster
 you will regain mana but the slower your hit points will recover.
 
 See Also: SCORE, MANA, MOVEMENT
@@ -2928,7 +2883,7 @@ See Also: SCORE, MANA, MOVEMENT
 
   Identify, specifically the identify scroll, is extremely useful. 
 By typing recite identify <object> you can find out all the 
-information on the item in question.  Including damage, tohit, 
+information on the item in question, including damage, tohit, 
 rent cost, ac, etc.
 
 See Also: KNOWLEDGE, RECITE, SCROLLS, SHOPS, INVENTORY
@@ -3011,7 +2966,7 @@ See Also: SET
   All potential clans must find an immortal sponsor.  In other words, if
 you have an idea for a clan, and the 50 million coin bribe with which to
 purchase a clan, you should try to convince one of the immortals to
-sponsor your clan.  They will have a part in the ongoing maintainence of
+sponsor your clan.  They will have a part in the ongoing maintenance of
 the clan, insofar as they will have the authority to ensure that the clans
 follow their chosen path.  An immortal may sponsor only one clan.  To find
 out which immortals are already formally sponsoring a clan, make use of
@@ -3050,7 +3005,7 @@ known that the undead do not coexist well with nature.  Since Amazons is
 partly a nature clan, vampires cannot be accepted.
 #
 "CHANNELS" "THINK" "LOG" "SHOUT" "AUCTION" "RUMOR" "CLAN" "OOC"
-Usage:  <channel>                   toggle whether you here the channel
+Usage:  <channel>                   toggle whether you hear the channel
         <channel> [message]         channel the message
         <channel> who               who's on the channel
         <channel> :[message]        channel an emote
@@ -3084,19 +3039,19 @@ provide a better atmosphere for role playing.  Clans will be expected
 to be based on role-playing, such that clans will not exist for purely 
 out of character goals.
   During the approval process, the sponsor and leader should both be 
-available to speak with Seth, to discuss the workings of  the clan.  Our
-purpose is to identify potential problems, and address solutions.  The
-clan charter will also be discussed.  This is a  document which outlines
+available to speak with Conan, to discuss the workings of  the clan.  Our
+purpose is to identify potential problems and address solutions.  The
+clan charter will also be discussed.  This is a document which outlines
 the inner workings of the clan more specifically than the help file.
 Inner workings include, but are not restricted to: the differences between
 various aclan levels within the clan, and  a mechanism for change of
 leadership.  Among other things, this document includes what is expected
-of its members, and sponsor.  This need not be  available outside the
+of its members and sponsor.  This need not be available outside the
 clan, but is required before the clan will be created.
   Further, each of the aclan commands, unless the defaults are 
 sufficient, should have an associated aclan level requirement.  The max 
 aclan level is also alterable, if that is also needed to fit your 
-needs.
+clan.
 
 #
 "BURNING HANDS"
@@ -3296,9 +3251,6 @@ Damage: levelD8
   Energy drain directly attacks the life force of the victim,
 literally draining their energy away.
 
-*note* There is a greater chance of scrapping the equipment of a victim
-       with this spell.
-
 See Also: VAMPYRIC TOUCH
 #
 "VAMPYRIC TOUCH"
@@ -3478,11 +3430,12 @@ Mana:   15
 Syntax: cas 'call' <victim>
 Damage: levelD6 indoors, levelD8 outdoors
 
-  Perhaps the most powerful spell in druids arsenal. Call lightning
+  Perhaps the most powerful spell in a druids arsenal. Call lightning
 harnesses the strength of one of natures most powerful and violent
 forces, directing all its fury at a single victim.
 
-*note* This spell may only be performed at poor weather condition times.
+*note* This spell may only be performed when weather conditions are
+poor.
 
 See Also: WIND STORM, GEYSER, EARTHQUAKE, CONTROL WEATHER, SUNRAY
 #
@@ -3620,7 +3573,7 @@ Level:  4/14
 Mana:   5
 Syntax: cas 'cure bl' <target>
 
-  This spell will cure a person affected by the "blindness" spell, it
+  This spell will cure a person affected by the "blindness" spell.  It
 cannot remove blindness caused as an affect by equipped items.
 
 See Also: BLINDNESS
@@ -3869,7 +3822,6 @@ Type:     mage
 Level:    35
 Mana:     20+10/hr
 Syntax:   cas 'firesh'
-Duration: 3 hours
 
   When protected by this powerful spell, the benefactor inflicts
 damage on an attacker as his fireshield burns the attacker during
@@ -3919,8 +3871,8 @@ Mana:   50
 Syntax: cas 'group recall'
 
   The caster will be transferred back to the last place where they
-last rented or quit from the game, along with everyone in the same
-room who is grouped with the caster.
+rented, along with everyone in the same room who is grouped with the
+caster.
 
 See Also: RECALL, WORD OF RECALL, SUCCOR
 #
@@ -4074,7 +4026,7 @@ Mana:   15
 Syntax: cas 'fear' <victim>
 
   Casting this spell on a creature has a chance of causing it to be
-afraid of you and fleeing from the area.
+afraid of you and flee from the area.
 
 *note* This spell has no affect on the undead.
 
@@ -4252,7 +4204,7 @@ Mana:   15
 Syntax: cas 'calm' <victim>
 
   This spell allows the caster a chance to calm an aggressive monster.
-However, this spell will fail to calm those creatures which are
+However, this spell will fail to calm those creatures that are
 hostile to everything.
 #
 "STONE SKIN"
@@ -4297,11 +4249,11 @@ grey stone      - earth elementals
 clear stone     - air   elementals
 
   Each elemental has its own unique abilities, strengths, and of
-course weaknesses. The hit points of the elemental are proportional
+course weaknesses.  The hit points of the elemental are proportional
 to the level of the caster.
 
-*note* You must be "hold"ing the stone of the desired elemental that
-       you wish to conjure. the elemental will remain loyal for as
+*note* You must be holding the stone of the desired elemental that
+       you wish to conjure.  The elemental will remain loyal for as
        long as the caster maintains charm (see LEECH).
 
 See Also: GROUP, ORDER
@@ -4327,10 +4279,9 @@ Syntax:   cas 'group sight'
 Duration: 2*level (max 100 hours)      
 
   True sight allows you to see in the dark, as well as invisible
-creatures. While true sight allows you to see invisible creatures it
-will not allow you to see hidden ones, the sense life spell is needed
-for this. The spell will affect everyone in the room who is grouped
-with the caster.
+creatures.  While true sight allows you to see invisible creatures it
+will not allow you to see hidden ones.  The spell will affect everyone in
+the room who is grouped with the caster.
 
 See Also: INFRAVISION, DETECT INVISIBILITY, TRUE SIGHT, SENSE LIFE,
                  SENSE AURA, GROUP DETECT INVISIBILITY
@@ -4511,7 +4462,7 @@ Level:  38
 Mana:   30
 Syntax: cas 'know'
 
-  This spell creates a scroll of identify for the use of identifying
+  This spell creates a scroll of identify which will identify
 properties of objects.
 
 See Also: IDENTIFY
@@ -4527,7 +4478,8 @@ drop 6 pieces of armor on the ground, and create a golem from them.
 These 6 pieces represent the different body sections and include items
 that can be worn on the legs, feet, arms, hands, head, and chest.  The
 strength of the armor is said to correlate with the strength of the
-armor golem that mystically pieces itself together.  This spell can
+armor golem that mystically pieces itself together. In addition thw power
+of the druid also affects the strength of the armor golem.  This spell can
 only be cast in the wilderness, for all of Mother Nature's power of
 creation must be called upon and used.
 
@@ -4702,7 +4654,7 @@ See Also:  LEECHES, DISPEL
 Type:   thief
 Level:  26
 Move:   10
-Syntax: circle
+Syntax: circle [target]
 
   This skill allows a thief a chance of circling around an opponent
 while engaged in combat and get a chance at another backstab.  Any
@@ -4710,9 +4662,9 @@ attempt to circle an opponent will incur his full wrath and result in
 his undivided attention.
 
   This skill may only be used on an opponent who is not currently
-attacking you. Your chance of success is proportional to the number of
-opponents your victim is fighting (distracting his attention while you
-circle around), as well as your dexterity.
+attacking you or can't see you. Your chance of success is proportional
+to the number of opponents your victim is fighting (distracting his
+attention while you circle around), as well as your dexterity.
 
 See Also: BACKSTAB
           ATTRIBUTE, DEXTERITY
@@ -4816,7 +4768,7 @@ Syntax: judge <who> <guilty|notguilty|loser|noloser|thief|nothief|innocent>
   Using this command a god can change the pkill flags on a character.
 guilty and notguilty change the PKILL flag.  Loser and noloser affect
 the open season flag.  Thief and nothief change the thief flag.
-Innocent will clear all the p-agression flags.
+Innocent will clear all the p-aggression flags.
 
 #
 "TERRAIN"
@@ -4950,7 +4902,7 @@ Syntax:   cham
 Duration: type "cham" to return to normal
 
   Shapeshifters can take on the properties of chameleons and meld into
-the surroundings, becoming virtually undetectable. They find it more
+their surroundings, becoming virtually undetectable. They find it more
 difficult to accurately mimic their surroundings when their equipment
 or inventory is particularly noticeable or loud.
 
@@ -4980,14 +4932,14 @@ Mana:     0
 Syntax:   cocoon
 Duration: type "return" to return to normal state
 
-  The shapeshifter can enter a hibernative state in which physical
-recovery is very rapid. While in this state, the shifter can do very
+  The shapeshifter can enter a state of hibernation in which physical
+recovery is very rapid.  While in this state, the shifter can do very
 little but wait and regenerate.
 #
 "DEATH"
 
   According to the Christians, death is when you meet your maker and
-find out whether you spend eternity comfortable or hot.  The vikings
+find out whether you spend eternity comfortable or hot.  The Vikings
 say that it's when you get to go to Valhalla and an eternity of
 fighting glorious battles.
 
@@ -5414,7 +5366,7 @@ Syntax:   @set <field> <char> <value>
   @set is used for setting field values.  Here is the list of fields you 
 can set:   
   
-  startlev, startgold, chaos, disaster, casino, align,
+  startlev, startgold, chaos, disaster, align,
   c_align, class, exp, level, sex, race, hitpts, mhitpts, board,
   tohit, todam, armorclass, bank, gold, practice, age, str, int,
   wis, dex, con, peaceful, mana, mmana, thirst, hunger, drunk,
@@ -5437,6 +5389,7 @@ openable and will not open the gate.
 Class:  Thief
 Level:  4
 Syntax: dirt [<opponent>]
+
   The thief picks up a handful of dirt and debris and attempts to
 blind his opponent.
 
@@ -5487,6 +5440,7 @@ See Also:  PALM, PUT, SLEIGHT
 Class:  Thief
 Level:  10
 Syntax: spy <person>
+
   The thief attempts to subtlely evaluate a targets worthiness for
 future attention.  In otherwords, what's the mark got on him?
 
@@ -5497,6 +5451,7 @@ See Also:  LOOK
 Class:  Thief
 Level:  20
 Syntax: trail <person>
+
   Similar to follow except the trailer attempts to remain a discrete
 distance behind is victim.
 
@@ -5512,7 +5467,7 @@ Syntax: forge dagger|sword|mace|spear|axe
   Forging is the art of making weapons from simple ores.  You can use
 this skill to make either a dagger, sword, mace, spear, or axe.  This
 skill can only be used with ores at a forge.  The strength of the
-weapon is based on the warriors level.
+weapon is based on the warrior's level.
 
 See Also:  CHRISTEN
 #
@@ -5576,9 +5531,9 @@ Type:    immortal
 Syntax:  blacklist
          blacklist <name> [<days>]
 
-  blacklist is used to display and/or update the list of blacklisted
+  Blacklist is used to display and/or update the list of blacklisted
 names.  New characters will not be able to create characters with
-names on the blacklist.  Any character that is "delete"d, whether by
+names on the blacklist.  Any character that is deleted, whether by
 their own hand or an imms, will be automatically added to the
 blacklist for 15 days.
   The first option will display the list of blacklisted names and
@@ -5779,7 +5734,7 @@ Syntax:  sing silence
 Inst:    any
 
   This song throws a pall of silence upon those around the bard.
-Those affected by the silence may neither talk, nor cast until the
+Those affected by the silence may neither talk nor cast until the
 affect dissipates.
 #
 "HI HO"
@@ -5813,7 +5768,7 @@ Syntax:  sing 'brain d'
 Inst:    brass
 
   This attack song causes intense pain and agony to those surrounding
-the bard.  The blinding headache suffered by the survivers severely
+the bard.  The blinding headache suffered by the survivors severely
 impedes their thought processes.
 #
 "BRING HIM HOME" "HOME"
@@ -5845,7 +5800,7 @@ Level:   25
 Syntax:  sing gift
 Inst:    string
 
-  This song substantially increases the bards ability to resist magic
+  This song substantially increases the bard's ability to resist magic
 and other harmful effects.
 #
 "DANCE ALL NIGHT" "DANCING"
@@ -5868,7 +5823,7 @@ Inst:    percussion
 
   This song has been described by one faithful as a Grateful Dead
 concert.  To quote, "You eat something weird, dance alot, get tired,
-but feel real magical."  The something wierd is a sprig of mistletoe.
+but feel real magical."  The something weird is a sprig of mistletoe.
 The really magical is a restoration of mana.  Dancing alot and getting
 tired you can hopefully figure out on your own.
 #
@@ -5877,7 +5832,7 @@ Type:    riddle
 Class:   bard
 Level:   23
 Syntax:  riddle <victim>
-Inst:     
+
   With this command the bard poses a riddle to his victim.  If the
 bard is successful in his endeavor, the victim will stop it's every
 action in an attempt to resolve the quandry.
@@ -5905,8 +5860,8 @@ Level:   57
 Syntax:  Automatic
 
   This skill comes from the courtly dancing that the bard learns as he
-Travels and performs in court. The bard is lighter on their feet and
-can dance aside twirling and occasionally get in an extra strike with
+travels and performs in court. The bard is lighter on their feet and
+can dance aside, twirling and occasionally getting in an extra strike with
 the hilt of their weapon. If they fail they have a chance to fall
 tripping over their own feet.
 #
@@ -5919,38 +5874,38 @@ other skill which makes you invisible to others.
 #
 "Kindred" "KIN"
 
-  In the year 26, when Old Thalos was still in the makings, a plague
+  In the year 26 when Old Thalos was still in the makings, a plague
 spread death across lands, killing millions.  The world smelled of
-rotted flesh, as the evil hordes became to fight over the few
-remaining cities.  From this evil rapture arose a new species, unlike
-any other to have walked the lands, the vampire.  They multiplied
+rotted flesh, as the evil hordes came to fight over the few
+remaining cities.  From this evil turmoil arose a new species, unlike
+any other to have walked the lands: the vampire.  They multiplied
 quickly and soon were the dominant force throughout the realms.  Few
 survived battles with vampires and the ones that did were made into
 slaves.  The gods were not blind to this new race of vampires.  In
 fact, Alstran, Ruler of the Heavens was infuriated.  He was disgusted
-at the boastful egos and demonic ways of the Vampires cast a curse
+at the boastful egos and demonic ways of the Vampires and cast a curse
 upon entire race.  From that day forward all vampires faced certain
 death when caught in the rays of the sun.  Vampires across the lands
 were devastated; their ashes decorated the landscape.  Many took to
-caves and subterranean tunnels, in hopes of survival. Bounties were
+caves and subterranean tunnels in hopes of survival. Bounties were
 put on their heads and the Paladins of the lands quickly made their
-profits. After a few years, only one Vampire remained Grathuk.
-Grathuk pleaded to the gods daily for mercy offering many gifts of
-gold and flesh to them.  Alstran's evil brother, Kronas was pleased by
+profits. After a few years, only one Vampire remained: Grathuk.
+Grathuk pleaded to the gods daily for mercy, offering many gifts of
+gold and flesh to them.  Alstran's evil brother, Kronas, was pleased by
 Grathuk's offerings, but could not directly interfere with his
-brothers magic.  Kronas went to the god Kajl for assistance in working
+brother's magic.  Kronas went to the god Kajl for assistance in working
 against his brother.  Kajl's magic was very powerful.  He used his
 powers to weave a spell that took the very essence of the night and
 instilled it onto Grathuk, granting him all of his descendents
 immortality.  But Kajl's magic was not powerful enough to counteract
-Alstran's curse, so this remained the only known way to destroy on of
+Alstran's curse, so this remained the only known way to destroy one of
 the Grathuk and his kindred.  Years passed, cities rose and cities
-fell and all the while Grathuk stayed hidden underground where he
+fell, and all the while Grathuk stayed hidden underground where he
 raised a small family.  After many years, Vampires were thought only
 to be myths, but Grathuk had not forgotten.  He still remembered the
 pain and misery that the ancient holy crusaders had brought upon him
 and his Kindred, and sworn his vengeance to all that was holy and
-good.  He plotted there fates everyday.  After several hundreds years,
+good.  He plotted their fates everyday.  After several hundred years,
 the caves he lived in were transformed into underground fortresses.
 Grathuk gathered together huge caches of armor and weapons in
 preparation for the day when he would lead his family to victory.
@@ -5967,7 +5922,7 @@ evil-aligned characters do have the opportunity to join, but can not
 gain past aclan level 4.)
 3.  The Kindred is our home and we help our own kind.  All kindred are
 required to help others of the bloodline.
-4.  Once a Kindred Always a Kindred.  Any members that leave the clan
+4.  Once a Kindred, always a Kindred.  Any members that leave the clan
 or members that are expelled from the clan will be executed.
 #
 "La Cosa Nostra" "LCN"
