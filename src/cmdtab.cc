@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 12:18:27 $
-*  $Revision: 1.100 $
+*  $Date: 2002/10/23 22:51:22 $
+*  $Revision: 1.101 $
  */
 
 #include "system.h"
@@ -246,7 +246,7 @@ command_info cmd_list[] = {
     { "where", 173, WHILE_DEAD, do_where, 1, GCMD_BASIC },
     { "levels", 174, WHILE_DEAD, do_levels, 0, 0 },
     { "reroll", 175, WHILE_DEAD, do_reroll, 1, GCMD_REROLL },
-    { "pray", 176, WHILE_DEAD, do_not_here, 1, 0 },
+    // GAP
     { "checkin", 177, WHILE_STANDING | whMounted | whBusy, do_not_here, 1, 0 },
     { "beg", 178, WHILE_RESTING | whMounted | whBusy, do_action, 0, 0 },
     { "kill", 179, WHILE_STANDING | whFighting | whBusy, do_kill, 1, 0 },
