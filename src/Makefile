@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1995/11/12 07:35:35 $
-#  $Revision: 1.16 $
+#  $Date: 1995/11/24 06:21:49 $
+#  $Revision: 1.17 $
 #
 
 C = cc
@@ -32,7 +32,7 @@ SYS_HEADER = s-linux.h
 SYS_LDFLAGS =
 RANLIB = ranlib
 ##
-PROFILE = -p
+PROFILE =
 OPTIMIZE = -O2
 SYMBOLS = -g
 LIBRARIES =
