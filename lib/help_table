@@ -1202,22 +1202,24 @@ breaths fire, etc.)
 #
 "EXPERIENCE" "XP"
 
-  Whenever you kill a monster, you earn experience points.  When
-enough experience points are earned, you raise a level.
+  Whenever you kill or injure a monster, you earn experience points.
+When enough experience points are earned, you raise a level.
 
   We strongly discourage killing of other players.  It also doesn't
 get you any experience.
 
 See Also: GROUP, RESTRICTIONS, LEVELS
 #
-"GROUP"
-Syntax: group <player>
+"GROUP" "UNGROUP"
+Syntax: group <player>|"all"
+Syntax: ungroup <player>|"all"
 
   If you are a group member, then you will share experience points for
-killing monsters equally among the group. Experience points will only
+killing monsters among the group.  Experience points will only
 be shared among group members that are in the same location, at the
 time of the killing blow. Sharing is regardless of whether the group
-members have been participating in the fight.
+members have been participating in the fight.  The precise split of
+exp depends on the relative levels of those involved.
 
   Group with no argument show a list of people with whom you are
 grouped.
@@ -1241,7 +1243,7 @@ Example:
  Dragon  : "group quifael"
 
   Later when Dragon gets upset at Quifael (because he is sleeping all
-the time) he types : "group Quifael" to kick Quifael out of the group.
+the time) he types : "ungroup Quifael" to kick Quifael out of the group.
 
 See Also: XP EXPERIENCE, RESTRICTIONS, LEVELS,
                    GROUP SPELLS, ORDER
