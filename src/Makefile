@@ -1,9 +1,9 @@
 #
 # Copr. 1994-2002 David W. Berry -- All Rights Reserved
 #
-#  $Author: dwb $
-#  $Date: 2002/11/06 19:24:19 $
-#  $Revision: 1.115 $
+#  $Author$
+#  $Date$
+#  $Revision$
 #
 
 ifndef gcc3
@@ -91,9 +91,9 @@ FILES_c =  \
 	magicutils.cc \
 	mobact.cc \
 	modify.cc \
+	newsaves.cc \
 	ns.cc \
 	occur.cc \
-	newsaves.cc \
 	page.cc \
 	parse.cc \
 	periodic.cc \
