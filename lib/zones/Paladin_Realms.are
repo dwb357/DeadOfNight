@@ -586,6 +586,36 @@ S
 F
 
 ~
+#3157
+paladin guardsman korta~
+a paladin guardsman~
+The paladin guardsman Korta is here.
+~
+He looks very skilled in combat, and is clad heavy, metal armor. Strapped
+to his right arm is a heavy, golden shield with the insignia of the guild
+of paladins engraved into it.
+~
+66 0 1000 A 2
+25 -4 -4 25d8+396 3d8+12
+1200 0
+7 7 4 0 1051648 0
+P
+generic_paladin
+#3158
+paladin guardsman alathra~
+a paladin guardsman~
+The paladin guardsman Korta is here.
+~
+He looks very skilled in combat, and is clad heavy, metal armor. Strapped
+to his right arm is a heavy, golden shield with the insignia of the guild
+of paladins engraved into it.
+~
+66 0 1000 A 2
+25 -4 -4 25d8+396 3d8+12
+1200 0
+7 7 4 0 1051648 0
+P
+generic_paladin
 #OBJECTS
 #3150
 crystal key~
@@ -645,11 +675,13 @@ M 0     3154     20     3152    ; the Paladin Guardsman
 M 0     3154     20     3153    ; the Paladin Guardsman
 M 0     3154     20     3153    ; the Paladin Guardsman
 D 0     3154     1     2    ; Atop the Marble Staircase
-O 0     3150     1     3154    ; the key to get in
+M 0	3157	 1	3154	; guardsman to hold crystal key
+G 1     3150	 1    ; the crystal key to get in
 M 0     3154     20     3155    ; the Paladin Guardsman
 M 0     3154     20     3155    ; the Paladin Guardsman
 D 0     3155     3     2    ; The Hall of Paladins
 M 0     3151     1     3156    receptionist
+M 0	3158	 1	3157	; guardsman to hold silvery key
 E 1     3151     1     17    key to paladin guild
 D 0     3157     5     2    ; Meditation Chamber
 M 0     3154     20     3158    ; the Paladin Guardsman
