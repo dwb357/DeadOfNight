@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/06/07 03:08:54 $
-*  $Revision: 1.47 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:11 $
+*  $Revision: 1.48 $
 */
 
 #include "config.h"
@@ -392,9 +392,14 @@ int parse_name(const char *arg, char *name)
     /* skip whitespaces */
     for (; isspace(*arg); arg++);
     
-    for (i = 0; (*name = *arg) != 0 ; arg++, i++, name++) 
-	if ((*arg <0) || !isalpha(*arg) || i > MAX_NAME_LEN)
-	    return(1); 
+    for(i = 0 ; *arg ; i++)
+    {
+	if(!isalpha(*arg) || i >= MAX_NAME_LEN)
+	    return 1;
+	*name++ = *arg++;
+    }
+    
+    *name = 0;
     
     if (!i)
 	return(1);
@@ -441,7 +446,7 @@ void nanny_name(struct descriptor_data* d, const char* arg)
 	SEND_TO_Q("Name: ", d);
     else if(parse_name(arg, name))
     {
-	SEND_TO_Q("Illegal name, please try another.", d);
+	SEND_TO_Q("Illegal name, please try another.\n\r", d);
 	SEND_TO_Q("Name: ", d);
     }
     else
