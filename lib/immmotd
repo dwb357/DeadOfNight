@@ -1,11 +1,11 @@
 			 ** IMMORTAL MOTD **
-			     14 Sept 1999
+			     30 Nov 1999
 				   
 Reminder, if you're seeing this it's changed, so READ it.
 
-The bug with siteban causing crashes is fixed.
-
 Many code changes, including the following:
+  +  Fixed problem with Thrust getting the wrong person wanted.
+  +  The bug with siteban causing crashes is fixed.
   +  Maximum speed of players is 5.
   +  Maximum damroll of players is 65.
   +  Short description of rations fixed.
