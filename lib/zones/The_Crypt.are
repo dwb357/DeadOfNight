@@ -136,10 +136,12 @@ use~
 3 1000 500
 E
 book~
-Behold the ancient tomb of the Zakreen. An ancient civilization which made an evil  
-pact with a sinister being. Though they flourished for years due to it, they soon met their  
-doom since they all died of an ancient curse. This curse  has forced them to walk the earth forever as unholy slaves of the evil 
-being which tricked them. ~
+  Behold the ancient tomb of the Zakreen. An ancient civilization
+which made an evil pact with a sinister being. Though they flourished
+for years due to it, they soon met their doom since they all died of
+an ancient curse. This curse has forced them to walk the earth forever
+as unholy slaves of the evil being which tricked them.
+~
 #11581
 gold ring bleeder~
 the Bleeder~
@@ -194,7 +196,7 @@ D4
 0 0 11578
 S
 #11580
-A Winding Staircase ~
+A Winding Staircase~
   Finally, after going  about 40 feet down, you see where the staircase
 separates. It now  levels off to a hallway to your north, and also
 continues downwards. As you look down the hallway you see that it goes on
@@ -903,7 +905,7 @@ D3
 0 0 11619
 S
 #11619
-A Small Staircase ~
+A Small Staircase~
   You have walked into a tiny area where there is a small staircase
 leading down. How far down does it go and where does it lead to? You
 don’t know. You only hope it's out of this horrible place.
