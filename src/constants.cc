@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/24 00:22:55 $
-*  $Revision: 1.66 $
+*  $Date: 1998/08/24 00:28:54 $
+*  $Revision: 1.67 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1179,7 +1179,7 @@ const int race_app[NCLASS][MAX_PC_RACE + 1] =
     {0,  -5,  20,  20,  -5,   0,  10,   30  },	// psi
     {0,  -5,  20,   5,  25,   0,  -5,    0  },	// ranger
     {0,   0,   0,   0,   0,   0,   0,    0  },	// shifter
-    {0,  10, -10,  10,  -5,   0,   5,  -20  }	// bard
+    {0, -10,  10, -10,   5,   0,  -5,   20  }	// bard
 };
 
 const struct race_info race_info[] =
