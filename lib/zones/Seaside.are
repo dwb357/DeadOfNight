@@ -3195,7 +3195,7 @@ G 4     12017     99
 M 0     12012     5     12032    Dog
 M 0     12010     2     12033    Crier
 E 1     12026     10     5    robe of office
-G 0     12008     99          scroll
+G 2     12008     99          scroll
 M 0     12002     20     12034    Guard
 E 1     12002     99     16    short sword
 M 0     12002     20     12034    Guard
