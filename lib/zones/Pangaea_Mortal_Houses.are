@@ -1,3 +1,184 @@
+#OBJECTS
+#7950
+luther holli ugluk mortal key 2143~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7951
+mortal key 2144~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7952
+mortal key 2145~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7953
+mortal key 2146~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7954
+mortal key 2147~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7955
+mortal key 2148~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7956
+mortal key 2149~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7957
+mortal key 2150~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7958
+mortal key 2151~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7959
+mortal key 2152~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7960
+mortal key 2153~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7961
+mortal key 2154~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7962
+mortal key 2155~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7963
+mortal key 2156~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7964
+mortal key 2157~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7965
+mortal key 2158~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7966
+quen lavendar mortal key 2159~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7967
+mortal key 2160~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7968
+elsdragon mortal key 2161~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#7969
+mortal key 2162~
+a Pangaean key~
+A key of Pangaean make lies here.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
 #ROOMS
 #7946
 The Kitchen~
@@ -83,6 +264,10 @@ D2
 ~
 ~
 55 7951 7953
+D3
+~
+~
+0 0 10843
 S
 #7951
 Vilas Road~
@@ -1004,7 +1189,6 @@ D0
 ~
 3 0 7981
 S
-#MOBILES
 #OBJECTS
 #7950
 luther holli ugluk mortal key 2143~
@@ -1185,99 +1369,97 @@ A key of Pangaean make lies here.
 use~
 18 0 1 0
 0 0 0 0
-1 200000 1
 #ZONE
 #1
 Pangaea Mortal Houses~
 8000 10 2
-*front doors (outside)
-D 0 7950 0 2
-D 0 7950 2 2
-D 0 7951 0 2
-D 0 7951 2 2
-D 0 7956 0 2
-D 0 7956 2 2
-D 0 7959 0 2
-D 0 7959 2 2
-D 0 7962 0 2
-D 0 7962 2 2
-D 0 7967 0 2
-D 0 7967 2 2
-D 0 7970 0 2
-D 0 7970 2 2
-D 0 7973 0 2
-D 0 7973 2 2
-D 0 7976 0 2
-D 0 7976 2 2
-D 0 7979 0 2
-D 0 7979 2 2
-*front door (inside)
-D 0 7952 0 2
-D 0 7954 0 2
-D 0 7957 0 2
-D 0 7960 0 2
-D 0 7963 0 2
-D 0 7968 0 2
-D 0 7971 0 2
-D 0 7974 0 2
-D 0 7977 0 2
-D 0 7980 0 2
-D 0 7953 2 2
-D 0 7955 2 2
-D 0 7958 2 2
-D 0 7961 2 2
-D 0 7966 2 2
-D 0 7969 2 2
-D 0 7972 2 2
-D 0 7975 2 2
-D 0 7978 2 2
-D 0 7981 2 2
-*bedroom doors (outside)
-D 0 7952 0 1
-D 0 7952 5 1
-D 0 7952 4 1
-D 0 7954 0 1
-D 0 7957 0 1
-D 0 7960 0 1
-D 0 7963 0 1
-D 0 7968 0 1
-D 0 7971 0 1
-D 0 7974 0 1
-D 0 7977 0 1
-D 0 7980 0 1
-D 0 7953 2 1
-D 0 7955 2 1
-D 0 7958 2 1
-D 0 7961 2 1
-D 0 7966 2 1
-D 0 7969 2 1
-D 0 7972 2 1
-D 0 7975 2 1
-D 0 7978 2 1
-D 0 7981 2 1
-*bedroom doors (inside)
-D 0 7948 5 1
-D 0 7949 4 1
-D 0 7964 2 1
-D 0 7982 2 1
-D 0 7984 2 1
-D 0 7986 2 1
-D 0 7988 2 1
-D 0 7990 2 1
-D 0 7992 2 1
-D 0 7994 2 1
-*D 0 7996 2 1
-D 0 7998 2 1
-D 0 7965 0 1
-D 0 7983 0 1
-D 0 7985 0 1
-D 0 7987 0 1
-D 0 7989 0 1
-D 0 7991 0 1
-D 0 7993 0 1
-D 0 7995 0 1
-*D 0 7997 0 1
-D 0 7999 0 1
-*All done, All through
+*                      front doors (outside)
+D 0     7950     0     2
+D 0     7950     2     2
+D 0     7951     0     2
+D 0     7951     2     2
+D 0     7956     0     2
+D 0     7956     2     2
+D 0     7959     0     2
+D 0     7959     2     2
+D 0     7962     0     2
+D 0     7962     2     2
+D 0     7967     0     2
+D 0     7967     2     2
+D 0     7970     0     2
+D 0     7970     2     2
+D 0     7973     0     2
+D 0     7973     2     2
+D 0     7976     0     2
+D 0     7976     2     2
+D 0     7979     0     2
+D 0     7979     2     2
+*                      front door (inside)
+D 0     7952     0     2
+D 0     7954     0     2
+D 0     7957     0     2
+D 0     7960     0     2
+D 0     7963     0     2
+D 0     7968     0     2
+D 0     7971     0     2
+D 0     7974     0     2
+D 0     7977     0     2
+D 0     7980     0     2
+D 0     7953     2     2
+D 0     7955     2     2
+D 0     7958     2     2
+D 0     7961     2     2
+D 0     7966     2     2
+D 0     7969     2     2
+D 0     7972     2     2
+D 0     7975     2     2
+D 0     7978     2     2
+D 0     7981     2     2
+*                      bedroom doors (outside)
+D 0     7952     0     1
+D 0     7952     5     1
+D 0     7952     4     1
+D 0     7954     0     1
+D 0     7957     0     1
+D 0     7960     0     1
+D 0     7963     0     1
+D 0     7968     0     1
+D 0     7971     0     1
+D 0     7974     0     1
+D 0     7977     0     1
+D 0     7980     0     1
+D 0     7953     2     1
+D 0     7955     2     1
+D 0     7958     2     1
+D 0     7961     2     1
+D 0     7966     2     1
+D 0     7969     2     1
+D 0     7972     2     1
+D 0     7975     2     1
+D 0     7978     2     1
+D 0     7981     2     1
+*                      bedroom doors (inside)
+D 0     7948     5     1
+D 0     7949     4     1
+D 0     7964     2     1
+D 0     7982     2     1
+D 0     7984     2     1
+D 0     7986     2     1
+D 0     7988     2     1
+D 0     7990     2     1
+D 0     7992     2     1
+D 0     7994     2     1
+*                      D 0 7996 2 1
+D 0     7998     2     1
+D 0     7965     0     1
+D 0     7983     0     1
+D 0     7985     0     1
+D 0     7987     0     1
+D 0     7989     0     1
+D 0     7991     0     1
+D 0     7993     0     1
+D 0     7995     0     1
+*                      D 0 7997 0 1
+D 0     7999     0     1
+*                      All done, All through
 S
-#SHOPS
