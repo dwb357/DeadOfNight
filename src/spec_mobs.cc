@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/16 03:32:25 $
-*  $Revision: 1.78 $
+*  $Date: 1998/07/16 05:38:56 $
+*  $Revision: 1.79 $
 */
 
 #include "config.h"
@@ -177,7 +177,9 @@ int RepairGuy(struct char_data* targ,  struct char_data *ch,
 
     obj = (struct obj_data*) cmd;
     
-    if(ITEM_TYPE(obj) != ITEM_ARMOR || obj->value[1] <= 0)
+    if(ITEM_TYPE(obj) != ITEM_ARMOR ||
+       obj->value[1] <= 0 ||
+       obj->level > GET_MAX_LEVEL(ch))
     {
 	if (check_soundproof(targ))
 	    act("$N shakes $S head.\n\r", 
@@ -292,7 +294,7 @@ int WeaponGuy(struct char_data* targ,  struct char_data *ch,
 
     obj = (struct obj_data*) cmd;
     
-    if(ITEM_TYPE(obj) != ITEM_WEAPON)
+    if(ITEM_TYPE(obj) != ITEM_WEAPON || obj->level > GET_MAX_LEVEL(ch))
     {
 	if (check_soundproof(targ))
 	    act("$N shakes $S head.\n\r", 
