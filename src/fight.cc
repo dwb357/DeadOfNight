@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/06/28 01:01:10 $
-*  $Revision: 1.236 $
+*  $Date: 2001/06/28 01:29:06 $
+*  $Revision: 1.237 $
 */
 
 #include "config.h"
@@ -2019,10 +2019,15 @@ void DamageMessages(char_data *ch, char_data *v, int dam,
 	    if(number(1,2)==2)
 		act("You wish that your wounds would stop BLEEDING so much!",
 		    FALSE,v,0,0,TO_CHAR);
-      
-	    if(IS_SET(v->mob_act, ACT_WIMPY) ||
+
+// Add condition where berserk mob ought not to stand/flee
+// add condition where attack type bash and trip should not cause stand/flee
+// 9/26/2001
+	    if((IS_SET(v->mob_act, ACT_WIMPY) &&
+		!IS_AFFECTED(v, AFF_BERSERK)) ||
 	       (IS_SET(v->flags, PLR_WIMPY) &&
-		!IS_AFFECTED(v, AFF_BERSERK)))
+		!IS_AFFECTED(v, AFF_BERSERK)) ||
+		!(attacktype == SKILL_BASH || attacktype == SKILL_TRIP ))
 	    {
 		if(GET_POS(v) != POSITION_STANDING)
 		    StandUp(v);
