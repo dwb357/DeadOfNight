@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/03/31 21:19:10 $						  *
-*  $Revision: 1.50 $							  *
+*  $Date: 1996/04/01 01:16:26 $						  *
+*  $Revision: 1.51 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1999,68 +1999,76 @@ void ObjFromCorpse( struct obj_data *c)
 
 void gain_exp(struct char_data *ch, int gain)
 {
-  int i;
-  int maxed = 0, next, exp;
+    int i;
+    int maxed = 0, next, exp;
   
-  if (!IS_IMMORTAL(ch))
-  {
-    if (gain >= 0)
+    if (!IS_IMMORTAL(ch))
     {
-      gain = MIN(MaxExpPerKill, gain);
+	if (gain >= 0)
+	{
+	    gain = MIN(MaxExpPerKill, gain);
   
-      if (GET_MAX_LEVEL(ch) == 1)
-	gain *= 2;
+	    if (GET_MAX_LEVEL(ch) == 1)
+		gain *= 2;
 
-      exp = GET_EXP(ch);
-      next = exp + gain;
+	    exp = GET_EXP(ch);
+	    next = exp + gain;
       
-      if(IS_PC(ch))
-      {
-	if(IS_AFFECTED(ch, AFF_GROUP))
-	{
-	    print_ch(ch, "You get your share of %d experience.\n\r", gain);
-	}
+	    if(IS_PC(ch))
+	    {
+		if(IS_AFFECTED(ch, AFF_GROUP))
+		{
+		    print_ch(ch, "You get your share of %d experience.\n\r", 
+			     gain);
+		}
       
-	for (i = 0; i <= MAX_LEVEL_IND; i++)
-	{
-	  int level = GET_LEVEL(ch, i);
-	  int need = EXP_TO_LEVEL(level) + EXP_TO_LEVEL(level + 1);
+		for (i = 0; i <= MAX_LEVEL_IND; i++)
+		{
+		    int level = GET_LEVEL(ch, i) + 1;
+		    int need = EXP_TO_LEVEL(level) + EXP_TO_LEVEL(level + 1);
 	  
-	  if (level && (level < MAX_LEVEL) && (next > need))
-	  {
-	    maxed = 1;
-	    next = need - 1;
-	  }
-	}
+		    if (level > 1 && (level < MAX_LEVEL) && (next > need))
+		    {
+			maxed = 1;
+			next = need - 1;
+		    }
+		}
 
-	if(maxed)
-	  send_to_char("You must go gain before you can gain any more experience.\n\r", ch);
-
-	for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
-	{
-	  int level = GET_LEVEL(ch, i);
+		if(maxed)
+		    send_to_char(
+"You must go gain before you can gain any more experience.\n\r", ch);
+		else
+		{
+		    for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
+		    {
+			int level = GET_LEVEL(ch, i) + 1;
 	  
-	  if(level &&
-	     (exp < EXP_TO_LEVEL(level)) &&
-	     (next >= EXP_TO_LEVEL(level)))
-	  {
-	      send_to_char("You have received enough exp to level.\n\r", ch);
-	  }
-	}
-      }
+			if(level > 1 &&
+			   (exp < EXP_TO_LEVEL(level)) &&
+			   (next >= EXP_TO_LEVEL(level)))
+			{
+			    send_to_char(
+"You have received enough exp to level.\n\r", ch);
+			    break;
+			}
+		    }
+		}
+	    }
 
-      GET_EXP(ch) = next;
+	    GET_EXP(ch) = next;
+	}
+	else if (gain < 0)
+	{
+	    GET_EXP(ch) += gain;
+	    if (GET_EXP(ch) < 0)
+		GET_EXP(ch) = 0;
+	}
     }
-    else if (gain < 0)
+
+    if(!IS_NPC(ch)) 
     {
-      GET_EXP(ch) += gain;
-      if (GET_EXP(ch) < 0)
-	GET_EXP(ch) = 0;
-    }
-  }
-  if(!IS_NPC(ch)) {
-      add_char_to_hero_list(ch);
-      equip_align_update(ch);
+	add_char_to_hero_list(ch);
+	equip_align_update(ch);
     }
 }
 
@@ -2146,8 +2154,8 @@ int total_exp(int level)
 {
     int		i, exp;
 
-    for(i = 0, exp = 0 ; i < level ; ++i)
-	exp += EXP_TO_LEVEL(level);
+    for(i = 1, exp = 0 ; i <= level ; ++i)
+	exp += EXP_TO_LEVEL(i);
 
     return exp;
 }

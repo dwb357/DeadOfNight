@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/03/31 21:45:41 $
-*  $Revision: 1.51 $
+*  $Date: 1996/04/01 01:16:22 $
+*  $Revision: 1.52 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1514,7 +1514,7 @@ void do_score(struct char_data *ch, char *argument, int)
       if(GET_LEVEL(ch,idx)>0) \
       { \
 	    print_ch(ch, #name ":%ld  ", \
-		     EXP_TO_LEVEL(GET_LEVEL(ch, idx)) - GET_EXP(ch)); \
+		     EXP_TO_LEVEL(GET_LEVEL(ch, idx) + 1) - GET_EXP(ch)); \
       }
   SHOW_EXP_TO_LEVEL(Ma, MAGE_LEVEL_IND);
   SHOW_EXP_TO_LEVEL(Cl, CLERIC_LEVEL_IND);
@@ -2497,44 +2497,41 @@ void do_where(struct char_data *ch, char *argument, int cmd)
 
 void do_levels(struct char_data *ch, char *argument, int cmd)
 {
-    int i, clss, total;
-    char buf[200];
-    char bigbuf[MAX_STRING_LENGTH*2];
-  
-    if(GET_TRUST(ch) < TRUST_IMP)
-    {
-	send_to_char("levels is currently non-functioning\n", ch);
-	return;
-    }
-
+    char 		buf[200];
+    string_block	sb;
+    
     if (IS_NPC(ch))
     {
 	send_to_char("You ain't nothin' but a hound-dog.\n\r", ch);
 	return;
     }
   
-    *buf = '\0';
-    /*
-     **  get the class
-     */
-
-    for (;isspace(*argument);argument++);
-
-    if (!*argument || (clss = WhichClass(*argument)) < 0)
-    {
-	send_to_char("You must supply a class!\n\r", ch);
-	return;
-    }
-
-    sprintf(bigbuf,"\n\r");
-    for (total = 0, i = 1; i <= 50; i++)
-    {
-	total += EXP_TO_LEVEL(i);
-	sprintf(buf, "[%2d] %9d %9d\n\r", i, EXP_TO_LEVEL(i), total);
+    init_string_block(&sb);
     
-	strcat(bigbuf,buf);
+    int	start = 0;
+    int total = 0;
+    int end = 50;
+    
+    if(GET_MAX_LEVEL(ch) > 40)
+    {
+	start = GET_MAX_LEVEL(ch);
+	end = start + 20;
     }
-    if(ch->desc) page_string(ch->desc,bigbuf,1);
+    
+    while(start++ < end)
+    {
+	total += EXP_TO_LEVEL(start);
+	if(GET_TRUST(ch))
+	    sprintf(buf, "[%2d] %9d %9d\n\r", 
+		    start, EXP_TO_LEVEL(start), total);
+	else
+	    sprintf(buf, "[%2d] %9d\n\r", start, EXP_TO_LEVEL(start));
+    
+	append_to_string_block(&sb, buf);
+    }
+
+    page_string_block(&sb, ch);
+    destroy_string_block(&sb);
 }
 
 

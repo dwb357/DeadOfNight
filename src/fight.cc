@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/03/31 04:15:32 $
-*  $Revision: 1.67 $
+*  $Date: 1996/04/01 01:16:25 $
+*  $Revision: 1.68 $
 */
 
 #include "config.h"
@@ -1069,48 +1069,51 @@ void die(struct char_data *ch)
 
 void group_gain(struct char_data *ch, struct char_data *victim)
 {
-  int no_members, share;
-  struct char_data *k;
-  struct follow_type *f;
-  int total;
+    int no_members;
+    double share;
+    struct char_data *k;
+    struct follow_type *f;
   
-  if (!(k=ch->master))
-    k = ch;
+    if (!(k=ch->master))
+	k = ch;
   
-  /* can't get exp for killing players */
-  if (IS_AFFECTED(k, AFF_GROUP) &&
-      (k->in_room == ch->in_room))
-    no_members = GET_MAX_LEVEL(k);
-  else
-    no_members = 0;
+    /* can't get exp for killing players */
+    if (IS_AFFECTED(k, AFF_GROUP) &&
+	(k->in_room == ch->in_room))
+	no_members = GET_MAX_LEVEL(k) * GET_MAX_LEVEL(k);
+    else
+	no_members = 0;
   
-  for (f=k->followers; f; f=f->next)
-    if (IS_AFFECTED(f->follower, AFF_GROUP) &&
-	(f->follower->in_room == ch->in_room))
-	no_members += GET_MAX_LEVEL(f->follower) * GET_MAX_LEVEL(f->follower);
+    for (f=k->followers; f; f=f->next)
+	if (IS_AFFECTED(f->follower, AFF_GROUP) &&
+	    (f->follower->in_room == ch->in_room))
+	    no_members += GET_MAX_LEVEL(f->follower) * 
+		GET_MAX_LEVEL(f->follower);
   
-  if (no_members >= 1)
-    share = (GET_EXP(victim)/no_members);
-  else
-    share = 0;
+    if (no_members >= 1)
+	share = (double) GET_EXP(victim) / (double) no_members;
+    else
+	share = 0.;
   
-  share = MIN(share, 500000);
-  
-  if (IS_AFFECTED(k, AFF_GROUP) && (k->in_room == ch->in_room))
-  {
-    total = share * GET_MAX_LEVEL(k) * GET_MAX_LEVEL(k);
-    gain_exp(k, total);
-    change_alignment(k, victim);
-  }
-  
-  for (f=k->followers; f; f=f->next) {
-    if (IS_AFFECTED(f->follower, AFF_GROUP) &&
-	(f->follower->in_room == ch->in_room)) {
-      total = share * GET_MAX_LEVEL(f->follower) * GET_MAX_LEVEL(f->follower);
-      gain_exp(f->follower, total);
-      change_alignment(f->follower, victim);
+    if (IS_AFFECTED(k, AFF_GROUP) && (k->in_room == ch->in_room))
+    {
+	gain_exp(k, (int)
+		 ((double) (GET_MAX_LEVEL(k) * GET_MAX_LEVEL(k)) * share));
+	
+	change_alignment(k, victim);
     }
-  }
+  
+    for (f=k->followers; f; f=f->next) 
+    {
+	if (IS_AFFECTED(f->follower, AFF_GROUP) &&
+	    (f->follower->in_room == ch->in_room)) 
+	{
+	    gain_exp(f->follower, (int)
+		     ((double) (GET_MAX_LEVEL(f->follower) *
+			       GET_MAX_LEVEL(f->follower)) * share));
+	    change_alignment(f->follower, victim);
+	}
+    }
 }
 
 char *replace_string(char *str, char *weapon, char *weapon_s)
