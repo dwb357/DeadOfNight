@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2001/10/01 21:28:53 $						  *
-*  $Revision: 1.158 $							  *
+*  $Author: sedmonds $							  *
+*  $Date: 2001/10/09 23:35:08 $						  *
+*  $Revision: 1.159 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -290,10 +290,9 @@ void DoesDisruptSpellAff(char_data *ch, obj_data *obj, int flag, int skillnum, i
 int CountFollowers(char_data *ch, char_data* victim)
 {
     int count = 0;
-    char_data *k;
     int	levels = 0;
     
-    CHAR_IN_LIST(k, ch->followers) {
+    EACH_FOLLOWER(ch, k) {
 	count++;
 
 	if (IS_AFFECTED(k, AFF_CHARM) &&
@@ -316,7 +315,7 @@ int CountFollowers(char_data *ch, char_data* victim)
 	return FALSE;
     }
 
-    CHAR_IN_LIST(k, ch->followers) {
+    EACH_FOLLOWER(ch, k) {
 	count++;
     } END;
 
@@ -851,10 +850,10 @@ char in_group (char_data *ch1, char_data *ch2)
     if ((!ch1->master) && (!ch2->master))
 	return(0);
 
-    if (ch2->master && IS_AFFECTED(ch2, AFF_GROUP) && (ch1 == ch2->master))
+    if (ch2->master && IS_AFFECTED(ch2, AFF_GROUP) && (ch1->Ident() == ch2->master))
 	return(1);
 
-    if (ch1->master && IS_AFFECTED(ch1, AFF_GROUP) && (ch2 == ch1->master))
+    if (ch1->master && IS_AFFECTED(ch1, AFF_GROUP) && (ch2->Ident() == ch1->master))
 	return(1);
 
     if (ch2->master && ch1->master
@@ -3338,3 +3337,29 @@ char *ClassNames( char_data *ch, char* buf)
     
     return(buf);
 }
+
+bool	can_carry_gold(char_data* ch, char_data* giver, int gold, bool verbose)
+{
+    if(!HARD_CARRY_LIMIT)
+	gold = 0;
+
+    if((GET_TRUST(ch) <= TRUST_SAINT) && (GET_GOLD(ch) + gold > CARRY_GOLD))
+    {
+	if(verbose)
+	{
+	    send_to_char(
+"You can not possibly carry any more coins!  Visit a bank.\n\r", 
+ch);
+
+	    if((ch != giver) && (0 != giver))
+		print_ch(giver,
+"%s can not possibly carry any more coins!\n\r",
+			 GET_NAME(ch));
+	}
+
+	return false;
+    }
+
+    return true;
+}
+

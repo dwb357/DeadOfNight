@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/09/30 23:50:05 $
-*  $Revision: 1.58 $
+*  $Date: 2001/09/30 23:53:54 $
+*  $Revision: 1.59 $
 */
 #include "config.h"
 
@@ -937,7 +937,7 @@ REGISTER_SONG(brain_damage, 67);
 bool can_attack(char_data* ch, char_data* victim)
 {
     return ((victim != ch) &&
-	    (victim->master != ch) &&
+	    (victim->master != ch->Ident()) &&
 	    !IS_SET(victim->flags, PLR_NOHASSLE) &&
 	    !IS_SET(victim->mob_act, ACT_LIQUID) &&
 	    !sneak_test(ch, victim) &&

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/04/15 12:57:56 $
-*  $Revision: 1.35 $
+*  $Author: sedmonds $
+*  $Date: 2001/10/08 03:19:58 $
+*  $Revision: 1.36 $
 ************************************************************************* */
 
 #include "config.h"
@@ -308,13 +308,6 @@ void shopping_sell( char *arg, char_data *ch,
     return;
   }
 
-  if (GET_GOLD(ch) >= CARRY_GOLD) 
-  {
-      send_to_char(
-"You can not possibly carry any more coins!  Visit the bank.\n\r", ch);
-      return;
-  }
-  
   cost = temp1->cost;
   
   if ((ITEM_TYPE(temp1) == ITEM_WAND) ||
@@ -334,13 +327,19 @@ void shopping_sell( char *arg, char_data *ch,
     }
   }
   
-  temp1->cost = cost;
+  cost = (int) ((double) cost * shop->profit_sell);
+
+  if(!can_carry_gold(ch, NULL, cost, true))
+  {
+      send_to_char(
+"You can not possibly carry any more coins!  Visit the bank.\n\r", ch);
+      return;
+  }
   
   act("$n sells $p.", FALSE, ch, temp1, 0, TO_ROOM);
   
   snprintf(buf, sizeof(buf), shop->message_sell,
-	  GET_REAL_NAME(ch),(int) (temp1->cost*
-			      shop->profit_sell));
+	   GET_REAL_NAME(ch), cost);
   
   do_tell(keeper,buf,19);
   
@@ -354,10 +353,8 @@ void shopping_sell( char *arg, char_data *ch,
     return;
   }
   
-  GET_GOLD(ch) += (int) (temp1->cost*
-			 shop->profit_sell);
-  GET_GOLD(keeper) -= (int) (temp1->cost*
-			     shop->profit_sell);
+  GET_GOLD(ch) += cost;
+  GET_GOLD(keeper) -= cost;
   
   obj_from_char(temp1);
   if (temp1 == NULL) {

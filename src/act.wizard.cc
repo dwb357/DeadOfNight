@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2001/10/05 07:35:56 $
-*  $Revision: 1.174 $
+*  $Date: 2001/10/08 07:59:48 $
+*  $Revision: 1.175 $
 ************************************************************************* */
 
 #include "config.h"
@@ -84,7 +84,7 @@ void stop_all_followers(char_data *ch)
   register char_data *i;
 
   EACH_CHARACTER(i) {
-    if (i->master==ch)
+    if (i->master==ch->Ident())
       stop_follower(i, false);
   }
   END;
@@ -992,7 +992,6 @@ void do_stat(COMMAND_ARGS)
     int i2, count;
     bool found;
     string_block	sb;
-    char_data*		fol;
 
     only_argument(argument, arg1);
 
@@ -1365,17 +1364,24 @@ void do_stat(COMMAND_ARGS)
 		      k->conditions[FULL],
 		      k->conditions[DRUNK]);
 
-	sb.printf("Master is '%s'\n\r",
-		  ((k->master) ? GET_NAME(k->master) : "NOBODY"));
-	sb.append("Followers are:");
-	CHAR_IN_LIST(fol, k->followers)
-	    if(CAN_SEE(k, fol))
+	{
+	    char_data* leader = FindChar(k->master);
+	    sb.printf("Master is '%s'\n\r",
+		      (leader ? GET_NAME(leader) : "NOBODY"));
+	    sb.append("Followers are:");
+	    for(std::vector<CHARACTER>::iterator it = k->followers.begin() ;
+		it != k->followers.end() ;
+		++it)
 	    {
-		sb.append("\n\r    ");
-		sb.append(GET_NAME(fol));
+		char_data* fol = FindChar(*it);
+		if(CAN_SEE(k, fol))
+		{
+		    sb.append("\n\r    ");
+		    sb.append(GET_NAME(fol));
+		}
 	    }
-	END;
-	
+	}	
+
 	/* immunities */
 	sb.append("\n\r\n\rImmune to: "); 
 	sprintbit(k->immune, immunity_names, buf);

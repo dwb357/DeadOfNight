@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2000/10/17 21:12:20 $
-*  $Revision: 1.22 $
+*  $Author: sedmonds $
+*  $Date: 2001/10/07 08:40:46 $
+*  $Revision: 1.23 $
 */
 #include "config.h"
 
@@ -128,7 +128,7 @@ void do_bleed(COMMAND_ARGS)
     }
 
     // if victim ain't charmed this is an aggressive action
-    bool aggr = !IS_AFFECTED(vict, AFF_CHARM) || (vict->master != ch);
+    bool aggr = !IS_AFFECTED(vict, AFF_CHARM) || (vict->master != ch->Ident());
 
     // check saving throw
     if(NewSkillSave(ch, vict, SKILL_BLEED, aggr ? 0 : -4, 0))

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/04/16 09:01:44 $
-*  $Revision: 1.35 $
+*  $Author: dwb $
+*  $Date: 2001/05/26 03:01:30 $
+*  $Revision: 1.36 $
 */
 #include "config.h"
 
@@ -202,7 +202,7 @@ public:
 		if(RoomHasProc(rp, god_protected))
 		{
 		    if(IS_AFFECTED(ch, AFF_CHARM))
-			ch = ch->master;
+			ch = FindChar(ch->master);
 		    act("$n is hit by a bolt of lightning from the blue.",
 			FALSE, ch, NULL, NULL, TO_ROOM);
 		    act("A lightning bolt strikes you from above.",

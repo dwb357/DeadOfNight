@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:19 $
-*  $Revision: 1.59 $
+*  $Date: 2000/08/04 04:40:08 $
+*  $Revision: 1.60 $
 */
 #include "config.h"
 
@@ -82,7 +82,7 @@ int pet_shops(room_data* targ, char_data *ch,
 	if(!CountFollowers(ch, NULL))
 	    return(TRUE);
 
-	CHAR_IN_LIST(pet, ch->followers)
+	EACH_FOLLOWER(ch, pet)
 	    if (!IS_PC(pet))
 		count++;
 	END;
@@ -425,14 +425,13 @@ int bank (room_data* rp, char_data *ch,
 	    send_to_char("Go away, you bother me.\n\r", ch);
 	    return(TRUE);
 	} else {
-	    if((GET_GOLD(ch)<CARRY_GOLD) || (GET_TRUST(ch)>TRUST_SAINT)) {
+	    if(can_carry_gold(ch, NULL, money, true))
+	    {
 		send_to_char("Thank you.\n\r",ch);
 		GET_GOLD(ch) = GET_GOLD(ch) + money;
 		GET_BANK(ch) = GET_BANK(ch) - money;
 		print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
 		return(TRUE);
-	    } else {
-		send_to_char("You can not possibly carry any more coins!  Make a deposit.\n\r", ch);
 	    }
 	}
     } else if (cmd == 221) {
@@ -519,12 +518,6 @@ int pawnshop (room_data* rp, char_data *ch,
 	    return TRUE;
 	}
 
-	if (GET_GOLD(ch) >= CARRY_GOLD) 
-	{
-	    send_to_char("My, your pouch is full, visit a bank.\n\r", ch);
-	    return TRUE;
-	}
-
 	cost = temp1->cost;
 	discount = 7 + number(7,24);
 	cost = cost * discount / 100;
@@ -533,6 +526,9 @@ int pawnshop (room_data* rp, char_data *ch,
 
 	if(cost>100000)
 	    cost=100000;
+
+	if(!can_carry_gold(ch, NULL, cost, true))
+	    return true;
 
 	print_ch(ch,"Slick Willy gives you %d coins!\n\r", cost);
 	act("$n pawns $p.", FALSE, ch, temp1, 0, TO_ROOM);

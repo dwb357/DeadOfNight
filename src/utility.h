@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/04/23 01:31:28 $
-*  $Revision: 1.49 $
+*  $Author: dwb $
+*  $Date: 2001/09/24 20:22:16 $
+*  $Revision: 1.50 $
 */
 
 void slog(const char* str);
@@ -200,5 +200,7 @@ void	count_spirit(obj_data* obj);
 bool	IsPhysicalDamage(int type);
 
 char*	ClassNames( char_data *ch, char* buf);
+
+bool	can_carry_gold(char_data* ch, char_data* giver, int gold, bool verbose);
 
 #endif

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/01/28 00:43:43 $
-*  $Revision: 1.24 $
+*  $Author: smith $
+*  $Date: 2001/04/16 09:01:43 $
+*  $Revision: 1.25 $
  ************************************************************************* */
 
 #include "config.h"
@@ -144,7 +144,6 @@ void tell_one(struct char_data *ch, struct char_data *vict,
 void do_tell_group(COMMAND_ARGS)
 {
     char_data*	leader;
-    char_data*	f;
 
     if(!IS_AFFECTED(ch, AFF_GROUP))
     {
@@ -164,13 +163,13 @@ void do_tell_group(COMMAND_ARGS)
     act("You tell the group '$T'",
 	FALSE, ch, NULL, argument, TO_CHAR);
     
-    leader = ch->master;
+    leader = FindChar(ch->master);
     if(!leader)
 	leader = ch;
     
     tell_one(ch, leader, argument, 1);
     
-    CHAR_IN_LIST(f, leader->followers)
+    EACH_FOLLOWER(leader, f)
 	if(IS_AFFECTED(f, AFF_GROUP))
 	    tell_one(ch, f, argument, 1);
     END;

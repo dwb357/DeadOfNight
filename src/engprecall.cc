@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:32 $
-*  $Revision: 1.16.2.1 $
+*  $Date: 1999/12/08 08:57:15 $
+*  $Revision: 1.17 $
 */
 
 #include <stdio.h>
@@ -302,15 +302,13 @@ void pre_vampyric_touch (char_data *ch, char_data *vict)
 
 void pre_monsum (char_data *ch, char_data *vict)
 {
-    char_data*	dude;
-
     act("$n conjures assistance with an utterance of 'monsum'.",
 	TRUE, ch, 0, 0, TO_ROOM);
 
     spell_info* spell = spell_by_number(SPELL_MONSUM);
     spell->cast(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict, 0);
 
-    CHAR_IN_LIST(dude, ch->followers)
+    EACH_FOLLOWER(ch, dude)
 	if (IS_AFFECTED(dude, AFF_CHARM))
 	{
 	    if (!IS_SET(dude->mob_act, ACT_GUARDIAN))
@@ -482,8 +480,6 @@ void pre_sunray (char_data *ch, char_data *vict)
 
 void pre_ansum (char_data *ch, char_data *vict)
 {
-    char_data*	dude;
-
     act("$n conjures assistance from the wilds with an utterance of 'ansum'.",
 	TRUE, ch, 0, 0, TO_ROOM);
 
@@ -491,7 +487,7 @@ void pre_ansum (char_data *ch, char_data *vict)
     cast_spell(SPELL_ANSUM, GET_MAX_LEVEL(ch), ch, "",
 	       SPELL_TYPE_SPELL, vict, 0);
 
-    CHAR_IN_LIST(dude, ch->followers)
+    EACH_FOLLOWER(ch, dude)
 	if (IS_AFFECTED(dude, AFF_CHARM))
 	{
 	    if (!IS_SET(dude->mob_act, ACT_GUARDIAN))

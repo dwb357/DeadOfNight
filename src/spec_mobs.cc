@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2001/04/21 23:30:27 $
-*  $Revision: 1.119 $
+*  $Date: 2001/05/05 09:23:32 $
+*  $Revision: 1.120 $
 */
 
 #include "config.h"
@@ -799,7 +799,7 @@ int NudgeNudge(char_data* targ, char_data *ch,
 	if (!check_soundproof(targ))
 	    do_say (targ, "Good Evenin' Squire!" , 0 );
 	act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-	act ("$n nudges $N.", FALSE, targ, 0, targ->master, TO_ROOM);
+	act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
 	break;
     case NN_FOLLOW:
         // Special case - mob has lost follow but still thinks it is
@@ -813,17 +813,17 @@ int NudgeNudge(char_data* targ, char_data *ch,
 	    if (!check_soundproof(targ))
 		do_say  (targ, "Is your wife a goer?  Know what I mean, eh?", 0 );
 	    act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-	    act ("$n nudges $N.", FALSE, targ, 0, targ->master, TO_ROOM);
+	    act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
 	    break;
 	case 1:
 	    act ("$n winks at you.", FALSE, targ, 0, 0, TO_CHAR);
 	    act ("$n winks at you.", FALSE, targ, 0, 0, TO_CHAR);
-	    act ("$n winks at $N.", FALSE, targ, 0, targ->master, TO_ROOM);
-	    act ("$n winks at $N.", FALSE, targ, 0, targ->master, TO_ROOM);
+	    act ("$n winks at $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
+	    act ("$n winks at $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
 	    act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-	    act ("$n nudges $N.", FALSE, targ, 0, targ->master, TO_ROOM);
+	    act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
 	    act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-	    act ("$n nudges $N.", FALSE, targ, 0, targ->master, TO_ROOM);
+	    act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
 	    if (!check_soundproof(targ))
 		do_say  (targ, "Say no more!  Say no MORE!", 0);   
 	    break;
@@ -833,25 +833,25 @@ int NudgeNudge(char_data* targ, char_data *ch,
 		do_say  (targ, "...I mean you've ..... done it, eh?", 0);
 	    }
 	    act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-	    act ("$n nudges $N.", FALSE, targ, 0, targ->master, TO_ROOM);
+	    act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
 	    act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-	    act ("$n nudges $N.", FALSE, targ, 0, targ->master, TO_ROOM);
+	    act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
 	    break;
 	case 3:
 	    if (!check_soundproof(targ))
 		do_say  (targ, "A nod's as good as a wink to a blind bat, eh?", 0);  
 	    act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-	    act ("$n nudges $N.", FALSE, targ, 0, targ->master, TO_ROOM);
+	    act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
 	    act ("$n nudges you.", FALSE, targ, 0, 0, TO_CHAR);
-	    act ("$n nudges $N.", FALSE, targ, 0, targ->master, TO_ROOM);
+	    act ("$n nudges $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
 	    break;
 	case 4:
 	    if (!check_soundproof(targ))
 		do_say  (targ, "You're WICKED, eh!  WICKED!", 0);
 	    act ("$n winks at you.", FALSE, targ, 0, 0, TO_CHAR);
 	    act ("$n winks at you.", FALSE, targ, 0, 0, TO_CHAR);
-	    act ("$n winks at $N.", FALSE, targ, 0, targ->master, TO_ROOM);
-	    act ("$n winks at $N.", FALSE, targ, 0, targ->master, TO_ROOM);
+	    act ("$n winks at $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
+	    act ("$n winks at $N.", FALSE, targ, 0, FindChar(targ->master), TO_ROOM);
 	    break;
 	case 5:
 	    if (!check_soundproof(targ))
@@ -929,7 +929,7 @@ int cityguard(char_data* targ, char_data *ch,
 		if (IS_NPC(tch) &&
 		    IsUndead(tch) &&
 		    CAN_SEE(targ, tch) &&
-		    targ->master != tch) 
+		    targ->master != tch->Ident()) 
 		{
 		    if (!check_soundproof(targ))
 			act("$n screams 'EVIL!!!  BANZAI!  SPOOON!'", 
@@ -960,7 +960,7 @@ int cityguard(char_data* targ, char_data *ch,
 			if (!check_soundproof(targ))
 			    act("$n screams 'PROTECT THE INNOCENT! BANZAI!!! CHARGE!!! SPOON!'", 
 				FALSE, targ, 0, 0, TO_ROOM);
-			if(targ->master == evil)
+			if(targ->master == evil->Ident())
 			    do_action(targ, fname(GET_NAME(evil)), 130);
 			else
 			    hit(targ, evil, TYPE_UNDEFINED);
@@ -977,7 +977,7 @@ int cityguard(char_data* targ, char_data *ch,
 
 			if (!targ->skills[SKILL_RESCUE].learned)
 			    targ->skills[SKILL_RESCUE].learned = GET_MAX_LEVEL(targ)*3+30;
-			if(targ->master == evil)
+			if(targ->master == evil->Ident())
 			    do_action(targ, fname(GET_NAME(evil)), 130);
 			else
 			    do_rescue(targ, GET_NAME(vict), 0);
@@ -2429,7 +2429,7 @@ int keystone(char_data* targ, char_data *ch,
 	if((vict = FindChar(targ->fighting))) {
 	    if(IS_NPC(vict) &&
 	       !IS_SET(vict->mob_act,ACT_POLYSELF))
-		if((master = vict->master) && CAN_SEE(targ,master)) {
+		if((master = FindChar(vict->master)) && CAN_SEE(targ,master)) {
 		    stop_fighting(targ);
 		    hit(targ, master, TYPE_UNDEFINED);
 		}
@@ -2491,7 +2491,7 @@ int ghostsoldier(char_data* targ, char_data *ch,
 	if((vict = FindChar(targ->fighting))) {
 	    if(IS_NPC(vict) &&
 	       !IS_SET(vict->mob_act,ACT_POLYSELF))
-		if((master = vict->master) && CAN_SEE(targ,master)) {
+		if((master = FindChar(vict->master)) && CAN_SEE(targ,master)) {
 		    stop_fighting(targ);
 		    hit(targ, master, TYPE_UNDEFINED);
 		}
@@ -3025,7 +3025,7 @@ int wild_undead(char_data* targ, char_data *ch,
 	// if we found somebody to be a boss and it isn't
 	//  and we aren't already following them, then
 	//  follow them and join their group 
-	if(boss && (boss != targ) && (targ->master != boss))
+	if(boss && (boss != targ) && (targ->master != boss->Ident()))
 	{
 	    if(targ->master)
 		stop_follower(targ, false);
@@ -3628,14 +3628,6 @@ int pawn_owner (char_data* owner, char_data *ch,
 	    return TRUE;
 	}
 
-	if (GET_GOLD(ch)>=CARRY_GOLD) 
-	{
-	    snprintf(buf, sizeof(buf),  "%s My, your pouch is full.  Visit a bank!",
-		    GET_REAL_NAME(ch));
-	    do_tell(owner, buf, 19);
-	    return TRUE;
-	}
-
 	cost = obj->cost;
 	discount = 7 + number(7,24);
 	cost = cost * discount / 100;
@@ -3644,6 +3636,9 @@ int pawn_owner (char_data* owner, char_data *ch,
 
 	if(cost > 100000)
 	    cost = 100000;
+
+	if(!can_carry_gold(ch, NULL, cost, true))
+	    return true;
 
 	snprintf(buf, sizeof(buf),  "$N gives you %d coins for $p.", cost);
 	act(buf, FALSE, ch, obj, owner, TO_CHAR);
@@ -3781,7 +3776,7 @@ public:
 		       int cmd, const void* arg,
 		       SpecialProc* sp) {
 	while(ch->master && IS_AFFECTED(ch, AFF_CHARM))
-	    ch = ch->master;
+	    ch = FindChar(ch->master);
 	act(mShout, FALSE, targ, NULL, ch,
 	    TO_WORLD | ACT_TO_ROOM | ACT_TO_CHAR);
 	return false;

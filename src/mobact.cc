@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.41 $
+*  $Date: 1999/12/13 21:56:19 $
+*  $Revision: 1.42 $
  ************************************************************************* */
 
 #include "config.h"
@@ -85,24 +85,31 @@ int mobile_guardian(char_data *ch)
     if (ch->in_room > -1) {
 	if ((!ch->master) || (!IS_AFFECTED(ch, AFF_CHARM)))
 	    return FALSE;
-	if (ch->master->fighting) { /**/
-	    for(i=0; i<10 ;i++) {
-		if((targ = FindAnAttacker(ch->master)))
+	char_data* master = FindChar(ch->master);
+	if (master->fighting)
+	{
+	    for(i=0; i<10 ;i++) 
+	    {
+		if((targ = FindAnAttacker(master)))
 		    break;
 	    }
       
 	    if(!targ)
 		return FALSE;
 	    
-	    if (!SameRace(targ, ch)) {
-		if (IsHumanoid(ch)) {
+	    if (!SameRace(targ, ch)) 
+	    {
+		if (IsHumanoid(ch)) 
+		{
 		    act("$n screams 'I must protect my master!'", 
 			FALSE, ch, 0, 0, TO_ROOM);
-		} else {
+		} 
+		else 
+		{
 		    act("$n growls angrily!", 
 			FALSE, ch, 0, 0, TO_ROOM);
 		}
-		if ((CAN_SEE(ch, targ)) && (ch->in_room == ch->master->in_room))
+		if ((CAN_SEE(ch, targ)) && (ch->in_room == master->in_room))
 		{
 		    hit(ch, targ,0);
 		    return TRUE;
@@ -446,7 +453,7 @@ int AssistFriend( char_data *ch)
 	targ = FindAnAttacker(damsel);
 	if (targ && targ->fighting && (targ->in_room == ch->in_room))
 	{
-	    if (!IS_AFFECTED(ch, AFF_CHARM) || ch->master != targ) 
+	    if (!IS_AFFECTED(ch, AFF_CHARM) || ch->master != targ->Ident()) 
 	    {
 		hit(ch, targ, 0);
 		return TRUE;
@@ -546,7 +553,7 @@ void FindABetterWeapon(char_data *mob)
 
 int MobFriend( char_data *ch, char_data *f)
 {
-    if(ch->master == f)	
+    if(ch->master == f->Ident())	
 	return TRUE;
     
     if (SameRace(ch, f)) {

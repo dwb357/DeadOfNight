@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/04/16 09:01:44 $
-*  $Revision: 1.56 $
+*  $Author: dwb $
+*  $Date: 2001/04/18 02:37:34 $
+*  $Revision: 1.57 $
  ************************************************************************* */
 
 #include "config.h"
@@ -46,13 +46,13 @@
 #define MANA_CL 1
 
 /* forward declarations */
-int CanLearn(struct char_data* ch, struct spell_info* spell);
+int CanLearn(char_data* ch, spell_info* spell);
 
 /* 100 is the MAX_MANA for a character */
 #define USE_MANA(ch, si) (si->min_usesmana)
 
 
-int saving_para(struct char_data *ch)
+int saving_para(char_data *ch)
 {
     int save = 100;
 
@@ -79,7 +79,7 @@ int saving_para(struct char_data *ch)
 }
 
 
-int saving_rod(struct char_data *ch)
+int saving_rod(char_data *ch)
 {
     int save = 100;
 
@@ -106,7 +106,7 @@ int saving_rod(struct char_data *ch)
 }
 
 
-int saving_petri(struct char_data *ch)
+int saving_petri(char_data *ch)
 {
     int save = 100;
 
@@ -133,7 +133,7 @@ int saving_petri(struct char_data *ch)
 }
 
 
-int saving_breath(struct char_data *ch)
+int saving_breath(char_data *ch)
 {
     int save = 100;
 
@@ -160,7 +160,7 @@ int saving_breath(struct char_data *ch)
 }
 
 
-int saving_spell(struct char_data *ch)
+int saving_spell(char_data *ch)
 {
     int save = 100;
 
@@ -187,7 +187,7 @@ int saving_spell(struct char_data *ch)
 }
 
 
-byte saving_throws(struct char_data *ch, byte type)
+byte saving_throws(char_data *ch, byte type)
 {
     char buf[100];
     int save;
@@ -240,7 +240,7 @@ byte saving_throws(struct char_data *ch, byte type)
 
 
 
-int SPELL_LEVEL(struct char_data *ch, struct spell_info* spell)
+int SPELL_LEVEL(char_data *ch, spell_info* spell)
 {
     int i, lev = 61, mask = 1;
     
@@ -257,11 +257,11 @@ int SPELL_LEVEL(struct char_data *ch, struct spell_info* spell)
 
 /* Check if making CH follow VICTIM will create an illegal */
 /* Follow "Loop/circle"                                    */
-bool circle_follow(struct char_data *ch, struct char_data *victim)
+bool circle_follow(char_data *ch, char_data *victim)
 {
-	struct char_data *k;
+	char_data *k;
 
-	for(k=victim; k; k=k->master) {
+	for(k=victim; k; k= FindChar(k->master)) {
 		if (k == ch)
 			return(TRUE);
 	}
@@ -271,18 +271,20 @@ bool circle_follow(struct char_data *ch, struct char_data *victim)
 
 /* Called when stop following persons, or stopping charm */
 /* This will NOT do if a character quits/dies!!          */
-void stop_follower(struct char_data *ch, bool expire)
+void stop_follower(char_data *ch, bool expire)
 {
-    if (!ch->master) return;
+    char_data* master = FindChar(ch->master);
 
-    act("You stop following $N.", FALSE, ch, 0, ch->master, TO_CHAR);
+    if (!master) return;
+
+    act("You stop following $N.", FALSE, ch, 0, master, TO_CHAR);
 
     if (IS_AFFECTED(ch, AFF_CHARM)) 
     {
 	act("$n no longer follows $N!",
-	    FALSE, ch, 0, ch->master, TO_ROOM);
+	    FALSE, ch, 0, master, TO_ROOM);
 	act("$n no longer follows you!",
-	    FALSE, ch, 0, ch->master, TO_VICT);
+	    FALSE, ch, 0, master, TO_VICT);
 
 	if(!expire)
 	    bit_affect_from_char(ch, AFF_CHARM);
@@ -291,32 +293,34 @@ void stop_follower(struct char_data *ch, bool expire)
 	     !IS_SET(ch->mob_act, ACT_TRAILING))
     {
 	act("$n stops following $N.", 
-	    FALSE, ch, 0, ch->master, TO_NOTVICT);
+	    FALSE, ch, 0, master, TO_NOTVICT);
 	act("$n stops following you.",
-	    FALSE, ch, 0, ch->master, TO_VICT);
+	    FALSE, ch, 0, master, TO_VICT);
     }
   
-    ch->master->followers.erase(ch);
+    std::vector<CHARACTER>::iterator it = find(master->followers.begin(),
+					       master->followers.end(),
+					       ch->Ident());
+    if(it != master->followers.end())
+	master->followers.erase(it);
 
-    ch->master = 0;
+    master = 0;
 
     REMOVE_BIT(ch->affected_by, AFF_CHARM | AFF_GROUP);
     REMOVE_BIT(ch->mob_act, ACT_TRAILING);
 
-    OccurToMob(ch, ch->master, occurAbandon, 0, NULL);
+    OccurToMob(ch, master, occurAbandon, 0, NULL);
 }
 
 
 
 /* Called when a character that follows/is followed dies */
-void die_follower(struct char_data *ch)
+void die_follower(char_data *ch)
 {
-    char_data*		dude;
-
     if (ch->master)
 	stop_follower(ch, false);
 
-    CHAR_IN_LIST(dude, ch->followers)
+    EACH_FOLLOWER(ch, dude)
 	stop_follower(dude, false);
     END;
 }
@@ -325,13 +329,13 @@ void die_follower(struct char_data *ch)
 
 /* Do NOT call this before having checked if a circle of followers */
 /* will arise. CH will follow leader                               */
-void add_follower(struct char_data *ch, struct char_data *leader, bool quiet)
+void add_follower(char_data *ch, char_data *leader, bool quiet)
 {
     assert(!ch->master);
 
-    ch->master = leader;
+    ch->master = leader->Ident();
 
-    leader->followers.push_back(ch);
+    leader->followers.push_back(ch->Ident());
 
     act("You now follow $N.", FALSE, ch, 0, leader, TO_CHAR);
 
@@ -345,13 +349,13 @@ void add_follower(struct char_data *ch, struct char_data *leader, bool quiet)
     }
 }
 
-void say_spell( struct char_data *ch, struct spell_info* spell)
+void say_spell( char_data *ch, spell_info* spell)
 {
   char buf[MAX_STRING_LENGTH], splwd[MAX_BUF_LENGTH];
   char buf2[MAX_STRING_LENGTH];
 
   int j, offs;
-  struct char_data *temp_char;
+  char_data *temp_char;
 
   struct syllable {
     char org[10];
@@ -423,7 +427,7 @@ void say_spell( struct char_data *ch, struct spell_info* spell)
   END;
 }
 
-bool saves_spell(struct char_data *ch,
+bool saves_spell(char_data *ch,
 		 word save_type,
 		 long immune_type)
 {
@@ -463,7 +467,7 @@ bool saves_spell(struct char_data *ch,
   return FALSE;
 }
 
-bool ImpSaveSpell(struct char_data *ch, word save_type,
+bool ImpSaveSpell(char_data *ch, word save_type,
 		  int mod, long immune_type)
 {
   int save;
@@ -556,9 +560,9 @@ void do_myspells(COMMAND_ARGS)
 
 void do_cast(COMMAND_ARGS)
 {
-    struct obj_data *tar_obj;
-    struct char_data *tar_char;
-    struct spell_info *spell;
+    obj_data *tar_obj;
+    char_data *tar_char;
+    spell_info *spell;
     char	buffer[256];
 
     if (!IsHumanoid(ch) && !IS_IMMORTAL(ch) &&
@@ -714,9 +718,9 @@ void do_cast(COMMAND_ARGS)
     }
 }
 
-bool spell_target(struct char_data* ch,
+bool spell_target(char_data* ch,
 		  int targets, const char* args,
-		  struct char_data** tar_char, struct obj_data** tar_obj)
+		  char_data** tar_char, obj_data** tar_obj)
 {
   static char name[MAX_INPUT_LENGTH];
   
@@ -773,7 +777,7 @@ bool spell_target(struct char_data* ch,
 	}
 	else if (IS_SET(targets, TAR_NAME))
 	{
-	    *tar_obj = (struct obj_data*)name;
+	    *tar_obj = (obj_data*)name;
 	}
     }
     else if(IS_SET(targets, TAR_SELF_ONLY))
@@ -826,7 +830,7 @@ bool spell_target(struct char_data* ch,
 	}
 	if(IS_AFFECTED(ch, AFF_CHARM) &&
 	   IS_SET(targets, TAR_VIOLENT) &&
-	   (ch->master == *tar_char)) {
+	   (ch->master == (*tar_char)->Ident())) {
 	    send_to_char("You are afraid that it could harm your master.\n\r",
 			 ch);
 	    return FALSE;
@@ -860,9 +864,9 @@ void do_dispel(COMMAND_ARGS)
 {
     char		targ[MAX_INPUT_LENGTH];
     char		spell[MAX_INPUT_LENGTH];
-    struct char_data*	tar;
-    struct spell_info*	si;
-    struct affected_type*	aff;
+    char_data*	tar;
+    spell_info*	si;
+    affected_type*	aff;
     int			snum, count, type;
     
     argument = one_argument(argument, targ);
@@ -931,14 +935,14 @@ void do_dispel(COMMAND_ARGS)
     }
 }
 
-void show_ongoing(struct char_data* ch, struct char_data* vict,
+void show_ongoing(char_data* ch, char_data* vict,
 		  int type, int cost);
 
 void do_ongoing_mana(COMMAND_ARGS)
 {
     int				total = 0;
-    struct affected_type*	aff;
-    struct char_data*		targ;
+    affected_type*	aff;
+    char_data*		targ;
     
     EACH_CHARACTER(targ) {
 	for(aff = targ->affected ; aff ; aff = aff->next())
@@ -955,7 +959,7 @@ void do_ongoing_mana(COMMAND_ARGS)
     print_ch(ch, "%-20s %3d\n\r", "Total:", total);
 }
 
-void show_ongoing(struct char_data* ch, struct char_data* vict,
+void show_ongoing(char_data* ch, char_data* vict,
 		  int type, int cost)
 {
   if(type && cost)

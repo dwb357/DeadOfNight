@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/30 18:09:14 $
-*  $Revision: 1.29.2.1 $
+*  $Date: 2000/01/14 18:49:23 $
+*  $Revision: 1.30 $
  ************************************************************************* */
 
 #include "config.h"
@@ -66,7 +66,7 @@ void do_hit(COMMAND_ARGS)
     {
 	send_to_char("Leave the gods alone.\n\r", ch);
     }
-    else if (IS_AFFECTED(ch, AFF_CHARM) && (ch->master == victim)) 
+    else if (IS_AFFECTED(ch, AFF_CHARM) && (ch->master == victim->Ident())) 
     {
 	act("$N is just such a good friend, you simply can't hit $M.",
 	    FALSE, ch,0,victim,TO_CHAR);
@@ -120,7 +120,7 @@ static void order_follower(struct char_data* ch,
     char buf[MAX_STRING_LENGTH];
 
     if(check_soundproof(victim) ||
-       (victim->master!=ch) ||
+       (victim->master!=ch->Ident()) ||
        !IS_AFFECTED(victim, AFF_CHARM))
 	act("$n has an indifferent look.", FALSE, victim, 0, 0, TO_ROOM);
     else
@@ -143,7 +143,6 @@ void do_order(COMMAND_ARGS)
     bool found = FALSE;
     int org_room;
     char_data* victim = 0;
-    char_data* dude;
     int all_f = 0;
 
     if (apply_soundproof(ch))
@@ -174,7 +173,7 @@ void do_order(COMMAND_ARGS)
       
 	org_room = ch->in_room;
       
-	CHAR_IN_LIST(dude, ch->followers)
+	EACH_FOLLOWER(ch, dude)
 	    if(org_room == dude->in_room &&
 	       IS_AFFECTED(dude, AFF_CHARM) &&
 	       (!name || isname(name, GET_IDENT(dude))))

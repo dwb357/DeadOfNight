@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2001/10/05 06:33:24 $
-*  $Revision: 1.66 $
+*  $Date: 2001/10/12 04:36:19 $
+*  $Revision: 1.67 $
  ************************************************************************* */
 
 #include "config.h"
@@ -167,11 +167,12 @@ int RawMove(char_data *ch, int dir)
 	return(FALSE); 
     }
   
-    if (IS_AFFECTED(ch, AFF_CHARM) && (ch->master) && 
-	(ch->in_room == ch->master->in_room)) {
+    char_data* master = FindChar(ch->master);
+    if (IS_AFFECTED(ch, AFF_CHARM) && (master) && 
+	(ch->in_room == master->in_room)) {
 	act("$n bursts into tears.", FALSE, ch, 0, 0, TO_ROOM);
 	act("You burst into tears at the thought of leaving $N",
-	    FALSE, ch, 0, ch->master, TO_CHAR);
+	    FALSE, ch, 0, master, TO_CHAR);
     
 	return(FALSE);
     }
@@ -421,7 +422,6 @@ void MoveGroup(char_data *ch, int dir)
 {
     char_data* heap_ptr[50];
     int was_in, i, heap_top, heap_tot[50];
-    char_data* dude;
   
     /*
      *   move the leader. (leader never duplicates)
@@ -432,7 +432,7 @@ void MoveGroup(char_data *ch, int dir)
 	DisplayOneMove(ch, dir, was_in);
 	if (!ch->followers.empty()) {
 	    heap_top = 0;
-	    CHAR_IN_LIST(dude, ch->followers)
+	    EACH_FOLLOWER(ch, dude)
 		/*
 		 *  compose a list of followers, w/heaping
 		 */
@@ -469,7 +469,7 @@ void MoveGroup(char_data *ch, int dir)
 	    }
 
 	    // drag along the trailers
-	    CHAR_IN_LIST(dude, ch->followers) {
+	    EACH_FOLLOWER(ch, dude) {
 		room_data*	rp;
 
 		if(IS_SET(dude->mob_act, ACT_TRAILING) &&
@@ -760,11 +760,12 @@ void do_run(COMMAND_ARGS)
 	return;
     }
   
-    if (IS_AFFECTED(ch, AFF_CHARM) && (ch->master) && 
-	(ch->in_room == ch->master->in_room)) {
+    char_data* master = FindChar(ch->master);
+    if (IS_AFFECTED(ch, AFF_CHARM) && (master) && 
+	(ch->in_room == master->in_room)) {
 	act("$n bursts into tears.", FALSE, ch, 0, 0, TO_ROOM);
 	act("You burst into tears at the thought of running away from $N",
-	    FALSE, ch, 0, ch->master, TO_CHAR);
+	    FALSE, ch, 0, master, TO_CHAR);
 	return;
     }
 
@@ -1369,68 +1370,64 @@ void do_wake(COMMAND_ARGS)
 
 void do_follow(COMMAND_ARGS)
 {
-  char name[MAX_STRING_LENGTH];
-  char_data *leader;
-  bool quiet = false;
+    char name[MAX_STRING_LENGTH];
+    char_data *leader;
+    bool quiet = false;
 
-  only_argument(argument, name);
+    only_argument(argument, name);
   
-  if (*name) {
-    if (!(leader = get_char_room_vis(ch, name))) {
-      send_to_char("I see no person by that name here!\n\r", ch);
-      return;
-    }
-  } else {
-	char buf[256];
-	snprintf( buf, sizeof(buf), "You are currently following: %s.\n\r", 
-		ch->master ? GET_NAME( real_character(ch->master) ) : "yourself" );
-	send_to_char( buf, ch );
-//    send_to_char("Who do you wish to follow?\n\r", ch);
-    return;
-  }
-  
-  if (IS_AFFECTED(ch, AFF_CHARM) && (ch->master)) {
-    
-    act("But you only feel like following $N!",
-	FALSE, ch, 0, ch->master, TO_CHAR);
-    
-  } else if (leader == ch) {
-    if (!ch->master) {
-      send_to_char("You are already following yourself.\n\r", ch);
-      return;
-    }
-    stop_follower(ch, false);
-  } else {
-    if(!CountFollowers(leader, NULL)) {
-      send_to_char("That person already has way too many followers.\n\r",
-		   ch);
-      return;
-    }
-    if (circle_follow(ch, leader)) {
-      send_to_char("Sorry, but following in 'loops' is not allowed.\n\r",
-                   ch);
-      return;
-    }
-
-    if(!CanFollow(ch, leader))
-	return;
-    
-    if (ch->master)
-      stop_follower(ch, false);
-      
-    if(cmd == 450 && can_do(ch, SKILL_TRAIL, true))
+    if(!*name) 
     {
-	if(number(1, 100) < ch->skills[SKILL_TRAIL].learned)
-	{
-	    quiet = true;
-	    SET_BIT(ch->mob_act, ACT_TRAILING);
-	}
-	else if(ch != leader)
-	    LearnFromMistake(ch, SKILL_TRAIL, true);
+	leader = FindChar(ch->master);
+	print_ch(ch, "You are currently following: %s.\n\r", 
+		 ch->master ? GET_NAME(real_character(leader)) : "yourself");
     }
+    else if (!(leader = get_char_room_vis(ch, name))) 
+    {
+	send_to_char("I see no person by that name here!\n\r", ch);
+    }
+    else if (IS_AFFECTED(ch, AFF_CHARM) && (ch->master)) 
+    {
+	leader = FindChar(ch->master);
+	act("But you only feel like following $N!",
+	    FALSE, ch, 0, leader, TO_CHAR);
+    
+    } 
+    else if (leader == ch) 
+    {
+	if (!ch->master) 
+	    send_to_char("You are already following yourself.\n\r", ch);
+	else
+	    stop_follower(ch, false);
+    }
+    else if(!CountFollowers(leader, NULL)) 
+    {
+	send_to_char("That person already has way too many followers.\n\r",
+		     ch);
+    }
+    else if (circle_follow(ch, leader)) 
+    {
+	send_to_char("Sorry, but following in 'loops' is not allowed.\n\r",
+		     ch);
+    }
+    else if(CanFollow(ch, leader))
+    {
+	if (ch->master)
+	    stop_follower(ch, false);
+      
+	if(cmd == 450 && can_do(ch, SKILL_TRAIL, true))
+	{
+	    if(number(1, 100) < ch->skills[SKILL_TRAIL].learned)
+	    {
+		quiet = true;
+		SET_BIT(ch->mob_act, ACT_TRAILING);
+	    }
+	    else if(ch != leader)
+		LearnFromMistake(ch, SKILL_TRAIL, true);
+	}
 
-    add_follower(ch, leader, quiet);
-  }
+	add_follower(ch, leader, quiet);
+    }
 }
 
 int CanFollow(char_data* ch, char_data* leader)

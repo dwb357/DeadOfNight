@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/04/16 09:01:43 $
-*  $Revision: 1.53 $
+*  $Date: 2001/07/04 04:52:03 $
+*  $Revision: 1.54 $
 ************************************************************************* */
 
 #include "config.h"
@@ -651,7 +651,7 @@ void wear(char_data *ch, obj_data *obj_object, int keyword)
 	do_say(ch, "I've heard of these bedamned things", 0);
 	bit_affect_from_char(ch, AFF_CHARM);
 	if(ch->master)
-	    StartFight(ch, ch->master, false, true);
+	    StartFight(ch, FindChar(ch->master), false, true);
 	return;
     }
 
