@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:31 $
-*  $Revision: 1.28.2.1 $
+*  $Date: 1999/12/08 08:57:15 $
+*  $Revision: 1.29 $
 */
 
 #include "config.h"
@@ -556,6 +556,46 @@ int logic_trip(char_data *ch, char_data *vict)
 
    val=min(75,100-val);
    return (val/25);
+}
+
+int logic_dirt_throw( char_data *ch, char_data *vict)
+{
+    obj_data*   wpn = ch->equipment[WEAR_ONHAND];
+ 
+    if( GET_POS(ch) < POSITION_STANDING ||
+	!CAN_SEE(vict, ch ) ||
+	!wpn )
+	return(0);
+
+   if(wpn->value[3] != 11 &&
+       wpn->value[3] != 1  &&
+       wpn->value[3] != 10)
+      return (0);
+
+    return(logic_new_skill_saves(ch, vict, SKILL_DIRT_THROW, 0, 0));	
+}
+
+int logic_circle( char_data *ch, char_data *vict)
+{
+    obj_data*	wpn = ch->equipment[WEAR_ONHAND];
+
+    if(GET_POS(ch) < POSITION_STANDING)
+	return (0);
+
+    if( !wpn ||
+	CAN_SEE(vict, ch) ||
+	MOUNTED(vict) || IsImmune(vict, IMM_PIERCE) ||
+	GET_MOVE(ch) < 15 ||
+	vict->attackers >= 3 ||
+	(IS_SET(vict->mob_act, ACT_HUGE) && !IS_AFFECTED(ch, AFF_FLYING)))
+	return(0);
+
+   if(wpn->value[3] != 11 &&
+       wpn->value[3] != 1  &&
+       wpn->value[3] != 10)
+      return (0);
+
+   return (3);
 }
 
 int logic_backstab(char_data *ch, char_data *vict)

@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2001/10/05 07:35:56 $
-*  $Revision: 1.174 $
+*  $Date: 2001/10/08 07:59:48 $
+*  $Revision: 1.175 $
 ************************************************************************* */
 
 #include "config.h"
@@ -835,6 +835,7 @@ void do_goto(COMMAND_ARGS)
     char_data *target_mob, *v;
     obj_data *target_obj;
     room_data* rp;
+    bool new_room = FALSE;
     
     if (IS_NPC(ch))
 	return;
@@ -869,7 +870,8 @@ void do_goto(COMMAND_ARGS)
 #endif
 		    send_to_char("You form order out of chaos.\n\r", ch);
 		    CreateOneRoom(loc_nr);
-
+// the room we're going to is new
+		    new_room = TRUE;
 #if HASH
 #else
 		} else {
@@ -919,6 +921,10 @@ void do_goto(COMMAND_ARGS)
 	print_log("goto %d: room doesn't exist", location);
 	return;
     }
+
+// if the room we're going to is a new room, make it an immortal room
+    if (new_room)
+	SET_BIT(rp->room_flags, IMMORT_RM);
   
     if (IS_SET(rp->room_flags, IMMORT_RM) &&
 	(!IS_GOD(ch))) {

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2001/10/01 21:28:53 $						  *
-*  $Revision: 1.158 $							  *
+*  $Author: sedmonds $							  *
+*  $Date: 2001/10/09 23:35:08 $						  *
+*  $Revision: 1.159 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2234,6 +2234,9 @@ int EXP_TO_LEVEL(char_data* ch, int level)
 int travel_check(char_data* ch, char_data* vict)
 {
     room_data* rp;
+
+    if( CAN_SEE( ch, vict ) || GET_TRUST( ch ) < GET_TRUST( vict ) )
+	return 0;
 
     if(!(rp = real_roomp(ch->in_room)) ||
        IS_SET(rp->room_flags, NO_TRAVEL_OUT))

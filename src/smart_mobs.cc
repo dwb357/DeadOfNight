@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/30 02:45:28 $
-*  $Revision: 1.15.2.2 $
+*  $Date: 1999/12/08 08:57:18 $
+*  $Revision: 1.16 $
 */
 #include "config.h"
 #include "structs.h"
@@ -237,7 +237,7 @@ int generic_thief(struct char_data *targ, struct char_data *ch,
 		  OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     static int fight[][MAX_SET_SIZE] = {
-	{SKILL_BACKSTAB, SKILL_CIRCLE, 0},
+	{SKILL_BACKSTAB, SKILL_CIRCLE, SKILL_DIRT_THROW, 0},
 	{SKILL_DISARM, SKILL_TRIP, 0},
 	{0}
     };

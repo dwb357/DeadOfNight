@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:31 $
-*  $Revision: 1.6.2.1 $
+*  $Date: 1999/12/08 08:57:15 $
+*  $Revision: 1.7 $
 */
 
 #ifndef ENG_PROCS_H
@@ -78,6 +78,8 @@ MAKE_ENG_PROC(wind_storm)
 
 /* skills */
 MAKE_ENG_PROC(backstab)
+MAKE_ENG_PROC(circle)
+MAKE_ENG_PROC(dirt_throw)
 MAKE_ENG_PROC(bash)
 MAKE_ENG_PROC(berserk)
 MAKE_ENG_PROC(disarm)
