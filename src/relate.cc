@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:45 $
-*  $Revision: 1.6 $
+*  $Date: 1999/03/05 06:56:11 $
+*  $Revision: 1.28 $
  */
 
 #include "config.h"
@@ -940,7 +940,9 @@ void affected_type::pay_costs(void)
 
 	if(c && 
 	   GET_MANA(c) > m_mana_cost &&
-	   same_zone(h, c))
+	   same_zone(h, c) &&
+	   number(1, 100) < c->skills[m_type].learned
+	    )
 	    use_mana(c, m_mana_cost);
 	else
 	    m_duration = -1;
