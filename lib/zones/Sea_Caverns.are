@@ -1,0 +1,1748 @@
+#MOBILES
+#7650
+siren mermaid~
+the siren~
+A siren relaxes on a rock, singing an enchanting melody.
+~
+A mermaid with flowing coral-colored hair that matches her scaled fish
+tail.  The sound of her song fills you with an unexplainable longing,
+meant to draw you near to her.
+~
+2 33882240 -1000 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 9361 0 11
+7 7 5 1034 1052672 1
+P
+generic_bard
+S
+
+~
+F
+
+~
+#7651
+catfish fish~
+a catfish~
+A catfish is resting here.
+~
+The catfish lies curled up in the center of the bed purring.  It squints
+sleepily around then drops its head and closes its eyes once again.
+~
+2 33882112 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 11
+7 7 4 6144 1835008 1024
+S
+
+~
+F
+
+~
+#7652
+dogfish fish guard~
+a dogfish~
+A dogfish barks ferociously at you.
+~
+He flattens his gills and growls menacingly as you approach.  This little
+fellow would be cute if it weren't for the multiple rows of serrated
+teeth he is baring.
+~
+34 33882112 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 11
+7 7 4 3082 262144 0
+P
+generic_warrior
+P
+fido
+S
+
+~
+F
+
+~
+#7653
+sea cow beast~
+the sea cow~
+A strange beast stands here, grazing on seaweed.
+~
+An odd creature, it looks like a cross between some sort of bovine and a
+large fish.  It looks around with huge brown eyes and chews contentedly
+on a piece of seaweed.
+~
+4194496 329728 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 11
+7 7 2
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#7654
+starfish~
+a starfish~
+A many armed creature glows with a dim phosphorescent light.
+~
+This strange sea creature glows faintly as it clings to the cavern wall.
+~
+64 337920 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 11
+7 7 0
+P
+sugar_plum
+S
+
+~
+F
+
+~
+#7655
+mussel fish~
+a mussel~
+A mussel is firmly attached to a nearby rock.
+~
+It looks very strong.
+~
+2 34408448 0 A 2
+23 -2 -2 23d8+330 3d8+10
+-1 0 0 11
+7 7 3 793712 0 645
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#7656
+bull fish cowfish~
+a male cowfish~
+A large creature with a ring through its nose snorts aggressively.
+~
+It looks a lot like the cowfish - except bigger, stronger, and with a
+much nastier temper.
+~
+4194400 329856 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 11
+7 7 4 6170 0 32
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#7657
+spelunker caver man~
+a spelunker~
+A man is here exploring the caves.
+~
+One of those people who like to explore caves.  He's covered in mud and
+grime and looks like he's having the time of his life.
+~
+64 262208 0 A 2
+23 -2 -2 23d8+330 3d8+10
+4631 0
+7 7 1
+S
+
+~
+F
+
+~
+#7658
+hippocampus fish~
+a hippocampus~
+A fishy looking horse stands here.
+~
+A strange hybrid of horse and fish, this creature has fins instead of
+hooves and scales instead of hair.
+~
+2097216 33622016 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 0 11
+7 7 2
+S
+
+~
+F
+
+~
+#7659
+goldfish fish~
+a fish~
+A small nondescript brown fish swims about here.
+~
+It's just a fish, like any other fish - you couldn't pick it out of a
+school.  The only thing odd about it is it seems to swim very slowly and
+close to the ground.
+~
+64 862210 0 A 6
+20 1 1 20d8+241 2d8+11
+-1 26194 0 11
+7 7 0
+S
+
+~
+F
+
+~
+#7660
+eel electric fish~
+an eel~
+A long sinuous creature swims among the rocks.
+~
+It occasionally emits blue sparks from its skin and the hair on the back
+of your neck stands on end when you get too close to it.
+~
+64 34408448 0 A 2
+24 -3 -3 24d8+363 3d8+11
+-1 0 0 11
+7 7 3 0 4 0
+P
+eleccaster
+S
+
+~
+F
+
+~
+#7661
+blowfish fish~
+a blowfish~
+A fish whose body is inflated with air swims around you.
+~
+Its body is covered with short spikes and it has blown itself up like an
+inflated balloon.
+~
+64 33884160 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 11
+7 7 0
+P
+air_elemental
+S
+
+~
+F
+
+~
+#7662
+eel moray fish~
+an eel~
+A long sinuous creature swims among the rocks.
+~
+It has a face that consists almost exclusively of needle sharp teeth.
+~
+64 33892352 0 A 4
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 11
+7 7 0
+S
+
+~
+F
+
+~
+#7663
+fruit bat~
+a fruit bat~
+A small brown bat hangs from the ceiling
+~
+It looks like a small brown mouse with wings and a very strange looking
+nose.
+~
+192 788488 0 A 1
+18 3 3 18d8+190 2d8+9
+-1 0 0 15
+7 7 3 7200 0 524306
+S
+
+~
+F
+
+~
+#7664
+sun fish sunfish~
+a sunfish~
+A large fish glows with a blinding light!
+~
+It is far too bright to look at directly!
+~
+2 168099968 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 11
+7 7 3 0 262149 2
+P
+sugar_plum
+P
+generic_mage
+S
+
+~
+F
+
+~
+#OBJECTS
+#7650
+coral lyre~
+a coral lyre~
+A stringed instrument carved from coral rests against a wall.
+~
+use~
+25 33554448 16385 2147484159
+2 0 0 0
+5 20000 10000
+A
+1 2
+A
+29 67584
+E
+coral lyre~
+  A delicate instrument carved from a single piece of rose-colored coral,
+its sound is sweet and delicate.
+~
+L
+35
+#7651
+cavers helmet~
+a cavers helmet~
+A hard helmet with a small glowing light on the front illuminates the room.
+~
+use~
+9 5 17 0
+15 15 0 0
+5 7000 7000
+A
+34 -10
+A
+40 2
+L
+23
+#7652
+eelskin bracelet~
+an eelskin bracelet~
+A small circlet of soft eelskin lies almost hidden in a corner
+~
+use~
+11 16 4097 99
+0 0 0 0
+1 10000 10000
+A
+2 2
+L
+25
+#7653
+utility knife~
+a utility knife~
+A serviceable looking knife is stuck into a piece of wood.
+~
+use~
+5 167772164 57345 0
+0 8 3 11
+4 8000 8000
+A
+1 -1
+A
+2 2
+L
+23
+#7654
+earring shell~
+a shell earring~
+An iridescent seashell earring has been left here.
+~
+use~
+11 33554705 262145 4194436
+0 0 0 0
+1 25000 25000
+A
+12 15
+A
+3 1
+A
+4 1
+L
+35
+#ROOMS
+#7650
+Rocky Path~
+  The forest gives way to rockier terrain and the path you are on heads
+steeply uphill toward the rocky cliffs to the south.  Here and there you
+can see dark openings that may be animal burrows or small openings to the
+caves that riddle these cliffs, but most of them are far too small for
+you to squeeze into.
+~
+0 65536 4
+D2
+
+~
+south~
+0 -1 7651
+D0
+
+~
+~
+0 0 31113
+S
+#7651
+A Dark Hole~
+  A pile of rocks has fallen from a recent avalanche, and to the side of
+one huge boulder you can see a dark opening.  A blast of cool air emerges
+from it, indicating that perhaps the hole may continue into caves beneath
+the hills. 
+~
+0 0 4
+D2
+~
+south~
+0 -1 7652
+D0
+~
+north~
+0 -1 7650
+S
+#7652
+A Tight Squeeze~
+  You squeeze your way between the rocks, nearly tearing your clothes as
+you pass through.  To the south the rocks seem to be further apart;
+perhaps there is even a cavern there.  To the north you hear the rush of
+wind and feel the occasional gust of warmer air.
+~
+0 269 0 3
+D0
+~
+north~
+0 -1 7651
+D2
+
+~
+south~
+0 -1 7653
+S
+#7653
+A Large Cavern~
+  You are in the northeast corner of a huge cavern, with stalactites
+descending nearly to the floor and stalagmites rising to meet them. 
+There is a steady dripping sound coming from all around you and the floor
+is slippery with water.
+~
+0 65545 0
+D0
+~
+north~
+0 -1 7652
+D3
+~
+west~
+0 -1 7654
+D2
+~
+south~
+0 -1 7656
+E
+stalactite~
+  It looks like a huge icicle of calcite hanging down from the ceiling.
+~
+S
+#7654
+A Large Cavern~
+  The cavern ceiling gets lower and lower to the west until there is no
+room to stand, but widens to the east and south.  It is chilly and damp
+in here, and while the calcite formations are beautiful the constant
+dripping of the water becomes unnerving after a time.
+~
+0 65545 0
+D1
+~
+east~
+0 -1 7653
+D2
+~
+south~
+0 -1 7655
+S
+#7655
+A Large Cavern~
+  To the west a huge flow of calcite stops your progress.  It is
+extraordinarily beautiful, white with veins of pink and red throughout. 
+This large chamber continues to the northeast and a small path winds
+around calcite columns to the south.
+~
+0 65545 0
+D0
+~
+north~
+0 -1 7654
+D2
+~
+south~
+0 -1 7672
+D1
+~
+east~
+0 -1 7656
+S
+#7656
+A Large Cavern~
+  This is the southeast corner of a large cavern that continues to the
+northwest.  The footing in this corner is rockier and some of the
+formations are little more than rubble.  A small passage leads off behind
+some broken stalactites to the west but the footing is treacherous and
+caution would be advised.
+~
+0 65545 0
+D0
+~
+north~
+0 -1 7653
+D3
+~
+west~
+0 -1 7655
+D1
+~
+east~
+0 -1 7657
+S
+#7657
+Behind the Stalactites~
+  You find yourself in a narrow alcove, with stalactites hanging
+prominently to your west.  The ground slopes down very sharply to the
+east and the floor is wet and covered with debris.  A faint smell of sea
+life comes from that direction as well.
+~
+0 9 0
+D1
+~
+east ~
+0 -1 7658
+D3
+~
+west~
+0 -1 7656
+S
+#7658
+Loose Rocks~
+  This area of the cavern slopes sharply downward and with the moisture
+from the cavern and the loose rocks it is difficult to keep your footing. 
+The ground to the west looks safer, I'd head back that way if I were you.
+~
+0 13 -1 20 7659 3 20 0
+D3
+~
+west~
+0 -1 7657
+S
+#7659
+Rockslide!~
+  Uh-oh, you've lost your footing!  You scrabble for anything solid, but
+the calcite you grab onto breaks off in your hand.  You start sliding
+down the steep embankment...
+~
+0 9 -1 20 7660 3 20 0
+S
+#7660
+Sliding!~
+  You are sliding quickly down a steep rocky embankment, the rubble
+around you battering you as you fall.  There is nothing solid to grab to
+slow or block your fall.
+~
+0 9 -1 10 7661 3 10 0
+S
+#7661
+Bottom of Slide~
+  You land with a thump at the bottom of the rockslide, a little bruised
+but not much the worse for wear.  Unfortunately the way you came is far
+too steep and slippery to climb.  There is a huge boulder leaning
+precariously against the southern wall and the smell of the ocean is
+stronger coming from that direction.
+~
+0 841 0 1
+D2
+It's a huge rock, but from the way it's braced against the wall you think
+you might be able to move it aside.
+~
+boulder~
+11 -1 7662
+S
+#7662
+Small Tunnel~
+  As you squeeze into the narrow crevasse, the faint sound of music
+reaches your ears.  It sounds hauntingly familiar and you strain to
+listen but it is always just out of range.  Perhaps if you went further
+to the east you'd find whatever was creating this beautiful sound.
+~
+0 841 0 1
+D0
+A huge boulder blocks the tunnel to the south.  It leans precariously
+against the wall and you think maybe with the right leverage you might be
+able to move it.
+~
+boulder~
+11 -1 7661
+D1
+~
+east~
+0 -1 7663
+S
+#7663
+Small Tunnel~
+  The music in the distance is soft and its faint melody calls to you. 
+It is so familiar, you can almost remember where you heard it before.  It
+grows a little louder to the east, and the smell of the sea is stronger
+in that direction as well.
+~
+0 841 0 1
+D1
+~
+east ~
+0 -1 7664
+D3
+~
+west~
+0 -1 7662
+S
+#7664
+Small Cavern~
+  The air is chilly here and smells strongly of ocean brine.  Algae and
+lichen grow heavily along the floor and walls of the tunnel, which slope
+sharply downhill to the south.  Haunting music faintly echoes against the
+stone and mixes with the soft sound of water in the distance. 
+~
+0 589 0
+D3
+~
+west~
+0 -1 7663
+D2
+~
+south~
+0 -1 7665
+S
+#7665
+Edge of the Water~
+  A short stone wall, obviously built with some purpose, makes a barrier
+between the water and the dry part of the cavern.  You can climb over it
+easily and splash into the shallows, if you don't mind the cold water
+quickly filling your boots and sending chills up your spine.  The soft
+echo of the waves against the walls almost hides the faint sound of a
+song - perhaps it is coming from further out on the water - or under it.
+~
+0 585 0
+D0
+~
+north~
+0 -1 7664
+D1
+~
+east~
+0 -1 7666
+S
+#7666
+Shallow Water~
+  The soft waves lap gently against the surface of water-worn stones, and
+phosphorescent algae give off a soft glow.  The cold water is fairly deep
+here, and if you go much further south you will have to swim.  Near the
+edge of the cavern is a large, flat stone thickly covered with a soft bed
+of algae.  It looks like someone has been resting there.  A screen of
+algae covers a small entrance to the south.
+~
+0 584 0
+D3
+~
+west~
+0 -1 7665
+D2
+
+~
+south~
+0 -1 7667
+E
+algae screen~
+  Obviously placed there purposefully, it is thick and richly green, and
+blocks all view of whatever is to the south, like a curtain.
+~
+S
+#7667
+Siren's Caves~
+  This small cavern is no more than 30 feet across.  The walls have been
+polished to an opalescent sheen by the hands of an master craftsman. 
+Small phosphorescent fish swimming behind transparent bubbles of rock
+provide a comfortable light.  The only furnishings are a stone couch, a
+sealed terrarium and a bookcase set into the wall.
+~
+0 584 9 0 0
+D0
+~
+north~
+0 -1 7666
+D2
+
+~
+~
+3 -1 7685
+D1
+~
+east~
+0 0 7668
+E
+terrarium~
+  This is a small enclosed area designed to provide a dry environment for
+small land pets.  It is filled with twigs, grass, dirt and air.  In one
+corner there is a small carved chest.  A small bird is perched on one of
+the twigs.  A small white mouse runs through the grass.
+~
+E
+chest~
+  The lid of this chest pops open, then drops closed again and again. 
+Each time it opens, it releases a few drops of water, keeping the plants
+and animals from dehydrating.
+~
+E
+mouse~
+  A small white mouse scampers through the grass and leaves greedily
+snatching up seeds and stuffing its face.
+~
+E
+bird~
+  This petite colorful finch looks sickly and has some sort of fungus
+growing on its feathers.
+~
+S
+#7668
+Siren's Kitchen~
+  This must be where whomever owns this place does their cooking.  A
+small volcanic vent in one corner spews hot water upward into a natural
+chimney.  There are various utensils in the vent right now, probably
+being cleaned.  The shelves seem rather bare; apparently a trip to the
+grocer is in order.
+~
+0 584 9 0 0
+D0
+~
+north~
+0 -1 7669
+D1
+~
+east~
+0 -1 7671
+D3
+~
+west~
+0 -1 7667
+S
+#7669
+Siren's Bedchamber~
+  The dominant feature here is the seaweed bed which fills the middle of
+the room.  You can tell that the sounds of singing are coming from small
+channels set high in the walls of the room, but whatever is producing the
+sound you can't tell.  To the east there is a doorway hidden behind
+fronds of kelp.
+~
+0 584 9 0 0
+D2
+~
+south~
+0 -1 7668
+D1
+
+~
+east~
+0 -1 7670
+S
+#7670
+Siren's Boudoir~
+  A small table with a comfortable stool sits against one wall, covered
+with vials and tins containing colored pastes and combs and brushes of
+all types.  Huge mirrors of highly polished metal hang on the walls,
+positioned so that the siren can admire herself from every angle.
+~
+0 584 9 0 0
+D3
+
+~
+west~
+0 -1 7669
+S
+#7671
+Treasure Chamber~
+  You are almost blinded from the shimmering glow reflected from the
+items in this room.  This is the Siren's treasure chamber - it holds
+wealth beyond your wildest dreams!  Well, that is if you consider
+trinkets, mirrors, bits of colored glass and other pretty items scavenged
+from sunken ships to be treasure.
+~
+0 584 9 0 0
+D3
+
+~
+west~
+0 -1 7668
+E
+mirror~
+  You admire your reflection in the mirror.  Looking good!
+~
+E
+trinket~
+  A small something-or-other scavenged from a sunken ship.  Who knows
+what its original purpose was, but it's kind of neat looking.
+~
+E
+glass~
+  A translucent hard material in various different colors, its sharp
+edges worn smooth by the action of sand and water.  Haven't you ever seen
+glass before?
+~
+S
+#7672
+Steep Incline~
+  A path leads away from the cavern, sloping steeply downhill and winding
+around the stalagmites and stalactites.  It is a bit slippery from the
+water which continuously drips from the ceiling, but you can make your
+way if you're careful.
+~
+0 9 0
+D0
+~
+north~
+0 -1 7655
+D2
+~
+south~
+0 -1 7673
+S
+#7673
+Steep Incline~
+  The narrow path winds steeply downhill among the calcite flows.  Pyrite
+- or maybe even gold - sparkles in the dim light and here and there you
+can see the dim glow of phosphorescent fungi.  The air is bracing and
+damp, and carries the faint smell of salt.
+~
+0 9 0
+D0
+~
+north~
+0 -1 7672
+D1
+~
+east~
+0 -1 7674
+S
+#7674
+Cavern Tunnel~
+  The smell of the sea is stronger, and now you can hear a faint lapping
+sound like waves upon rock.  The cavern walls and stones are thickly
+covered with algae, some of which glows very faintly.  The floor and
+lower cavern walls are worn smooth, making walking somewhat easier.
+~
+0 265 0 4
+D3
+~
+west~
+0 -1 7673
+D2
+~
+south~
+0 -1 7675
+S
+#7675
+Edge of the Water~
+  You stand at the edge of an ocean inlet, with waves gently lapping at
+your feet.  The floor and walls are worn smooth from the work of the
+tides.  When you wade into the shallow water your movement leaves a
+glowing phosphorescent trail behind you.  After only a few feet of
+shallow water you feel a ledge drop off sharply - if you can breathe
+underwater you can continue on, otherwise the way is completely
+impassable.
+~
+0 13 0
+D0
+~
+north~
+0 -1 7674
+D1
+
+~
+east~
+0 -1 7676
+S
+#7676
+Underwater Caverns~
+  The tunnel here splits off in several directions, the ways to the west
+and east heading vaguely upward while the southern tunnel continues
+slowly downhill.  Oddly enough the water seems warmer as you go deeper;
+perhaps there is a tropical current coming in from that direction.
+~
+0 585 9 0 0
+D3
+~
+west~
+0 -1 7675
+D2
+~
+north~
+0 -1 7677
+D1
+~
+east~
+0 -1 7678
+S
+#7677
+Underwater Caverns~
+  Brightly colored anemones cling to the cavern walls, and small fish
+dart daringly close to their grasping tentacles.  Tiny iridescent
+jellyfish float around you, glowing with an eerie light.  The water is
+warmer here, and the currents move softly downward to the east.
+~
+0 585 9 0 0
+D0
+~
+north~
+0 -1 7676
+D1
+~
+east~
+0 -1 7686
+S
+#7678
+Underwater Caverns~
+  You swim through the chilly water, sometimes pulling yourself along by
+grasping water-worn stones and ledges.  Tunnels and holes far too small
+for you to enter lead off occasionally, homes for various small sea
+creatures.  A larger opening leads off the main tunnel to the north, and
+again the water feels much warmer from that direction.
+~
+0 585 9 0 0
+D0
+~
+north~
+0 -1 7679
+D1
+~
+east~
+0 -1 7682
+D3
+~
+west~
+0 -1 7676
+E
+tunnel~
+  A round blue and yellow fish looks back at you with big goggly eyes.
+~
+E
+fish~
+  It is blue and yellow and has big goggly eyes.  Weren't you listening?
+~
+S
+#7679
+Underwater Caverns~
+  The water continues to grow warmer in this direction and the algae
+along the walls is thicker.  Tiny fish dart in and out of the greenery,
+far too small to be of any threat.  The tunnel you are in continues
+uphill to the north.
+~
+0 585 9 0 0
+D0
+~
+north~
+0 -1 7680
+D2
+~
+south~
+0 -1 7678
+S
+#7680
+Underwater Caverns~
+  The tunnel reaches the top of a rise and heads down in both directions. 
+The water is almost tropically warm here, and the vegetation is so thick
+you have to push your way through it.  To the west the water is even
+warmer, perhaps there is a volcanic vent or something in that direction.
+~
+0 585 9 0 0
+D2
+~
+south~
+0 -1 7679
+D1
+~
+east~
+0 0 7681
+S
+#7681
+Underwater Caverns~
+  The eastern side of this large cavern is filled with lush vegetation
+while the western side is nearly barren rock.  The bright red carapaces
+of dead stone crabs lie scattered across that side, strangely enough they
+look like they have been boiled to death.  The water is beyond tropical,
+almost uncomfortably warm.
+~
+0 585 9 0 0
+D3
+~
+west~
+0 -1 7680
+S
+#7682
+Underwater Caverns~
+  You stand in the northern end of a large cavern.  A path marked by
+white rocks begins here, heading off to the north.  To the south seaweed,
+anemones and rocks are arranged to form an undersea garden, with strands
+of tall sea grass waving softly in the mild current.  It's beautiful but
+an odd sensation, almost as if you were looking at an aquarium from the
+inside.  The garden continues to the south.
+~
+0 585 9 0 0
+D3
+~
+west~
+0 -1 7678
+D2
+~
+south~
+0 -1 7683
+D1
+~
+east~
+0 -1 7684
+S
+#7683
+Underwater Caverns~
+  Pleasantly cool water swirls tall fronds of seaweed, giving just enough
+current to keep the water from growing stagnant.  Blue, purple and orange
+anemones are arranged like flowers on the rocks and floor of the cavern. 
+A small bench of coral is off to one side, a safe place to stop and rest.
+~
+0 51805 9 0 0
+D0
+~
+north~
+0 -1 7682
+S
+#7684
+Underwater Caverns~
+  The white stone path continues, curving around from west to north. 
+Along one stone wall of the tunnel barnacles, clams and mussels have been
+coaxed to grow in a mosaic pattern.  Between the path and the other wall
+is a planted bed of undersea plants - or perhaps they are creatures?
+~
+0 585 9 0 0
+D3
+~
+west~
+0 -1 7682
+D0
+~
+north~
+0 -1 7685
+E
+plant~
+  A pretty yellow thing that looks like a flower.  As you watch a fish
+casually swims among its 'petals' - and the petals close swiftly around
+it, trapping the fish for dinner.
+~
+E
+mosaic~
+  The finished pattern is of a mermaid reclining on a rock, playing some
+sort of instrument.
+~
+S
+#7685
+Underwater Caverns~
+  The path ends at a stone wall with a small coral door set into it.  To
+one side is a small stone structure, a box of some sorts with a slanted
+roof and an arched opening cut into the front.  Attached to the front of
+the box is a long chain with a collar on it, and there is a small sign
+fixed right above the arched hole.
+~
+0 585 9 0 0
+D0
+
+~
+north~
+3 -1 7667
+D2
+~
+south~
+0 -1 7684
+E
+sign~
+  The sign reads, "Spot".
+~
+S
+#7686
+Underwater Caverns~
+  This large cavern narrows considerably to the south, almost like a
+funnel.  The currents are stronger here, almost drawing you into the
+mouth of the funnel.  There is far less plant and sea life, though you
+still see the occasional fish swim by.
+~
+0 585 9 0 0
+D3
+~
+west~
+0 -1 7677
+D2
+~
+south~
+0 -1 7687
+S
+#7687
+Small Tunnel~
+  The walls narrow further to form a small tunnel strewn with fallen
+rocks.  It gets even narrower to the south, though there is a pale
+greenish glow coming from that direction.  You might be able to squeeze
+through in that direction, but then again you might get stuck.
+~
+0 841 9 0 0 1
+D0
+~
+north~
+0 -1 7686
+D2
+~
+south~
+0 -1 7688
+S
+#7688
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds that stretch all the way from the canyon wall to the north
+all the way to the distant walls to the south and east.  To the west is a
+tall fence made of coral, obviously designed to block the only entrance
+to the blind canyon.  In the canyon wall to the north you can see a small
+tunnel that you think you might be able to squeeze into.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7687
+D2
+~
+south~
+0 -1 7693
+D1
+~
+east~
+0 -1 7689
+S
+#7689
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds that stretch all the way from the canyon wall to the north
+all the way to the distant walls to the south and east.  All around you
+can be heard the soft mooing of the sea cows as they contentedly graze
+and chew their cud.
+~
+0 65536 9 0 0
+D3
+~
+west~
+0 -1 7688
+D1
+~
+east~
+0 -1 7690
+D2
+~
+south~
+0 -1 7692
+S
+#7690
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds that stretches from the canyon wall immediately to the
+south all the way to the distant north and eastern walls.  All around you
+can be heard the soft mooing of the sea cows as they contentedly graze
+and chew their cud.
+~
+0 65536 9 0 0
+D3
+~
+west~
+0 -1 7689
+D2
+~
+south~
+0 -1 7691
+D1
+~
+east~
+0 0 7710
+S
+#7691
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds.  Off to the north, east and south you can see the walls of
+the chasm rising up toward the muted light of the surface world.  All
+around you can be heard the soft mooing of the sea cows as they
+contentedly graze and chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7690
+D2
+~
+south~
+0 -1 7698
+D3
+~
+west~
+0 -1 7692
+D1
+~
+east~
+0 0 7709
+S
+#7692
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds.  Off to the north, east and south you can see the walls of
+the chasm rising up toward the muted light of the surface world.  All
+around you can be heard the soft mooing of the sea cows as they
+contentedly graze and chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7689
+D1
+~
+east~
+0 -1 7691
+D3
+~
+west~
+0 -1 7693
+D2
+~
+south~
+0 -1 7697
+S
+#7693
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds that stretches all the way to the distant canyon walls.  To
+the west is a tall fence made of coral, obviously designed to block the
+only entrance to the blind canyon.  All around you can be heard the soft
+mooing of the sea cows as they contentedly graze and chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7688
+D2
+~
+south~
+0 -1 7694
+D1
+~
+east~
+0 -1 7692
+S
+#7694
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds that stretches all the way to the distant canyon walls.  To
+the west is a tall fence made of coral, obviously designed to block the
+only entrance to the blind canyon.  All around you can be heard the soft
+mooing of the sea cows as they contentedly graze and chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7693
+D2
+~
+south~
+0 -1 7695
+D1
+~
+east~
+0 -1 7697
+S
+#7695
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds that stretches all the way to the distant canyon walls.  To
+the immediate west there is a gate in the tall fence that blocks the
+canyon's only entrance.  All around you can be heard the soft mooing of
+the sea cows as they contentedly graze and chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7694
+D2
+~
+south~
+0 -1 7702
+D1
+~
+east~
+0 -1 7699
+D3
+It is obviously designed to keep the sea cows from getting out of their
+pasture, but you wonder why they don't just swim over the top.
+~
+gate~
+67 -1 7696
+S
+#7696
+Coral Gate~
+  The vegetation here is scraggly and sparse in comparison to the lush
+verdant seaweed pastures to the east.  The few pitiful weeds look as
+though they have been ridden into the seabed by something, or many
+somethings, passing through here often.  To the west the cavern
+continues.  Your way to the greener pastures is blocked by a coral fence,
+with a sturdy gate immediately to the east.
+~
+0 65536 9 0 0
+D1
+It is a gate obviously constructed to keep something inside of the blind
+canyon to the north.
+~
+east~
+67 -1 7695
+D3
+
+~
+~
+0 0 7725
+S
+#7697
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds.  Off to the north, east and south you can see the walls of
+the chasm rising up toward the muted light of the surface world.  All
+around you can be heard the soft mooing of the sea cows as they
+contentedly graze and chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7692
+D2
+~
+south~
+0 -1 7699
+D1
+~
+east~
+0 -1 7698
+D3
+~
+west~
+0 -1 7694
+S
+#7698
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds.  Off to the north, east and south you can see the walls of
+the chasm rising up toward the muted light of the surface world.  All
+around you can be heard the soft mooing of the sea cows as they
+contentedly graze and chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7691
+D3
+~
+west~
+0 -1 7697
+D2
+~
+south~
+0 -1 7700
+D1
+~
+east~
+0 0 7708
+S
+#7699
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds.  Off to the north, east and south you can see the walls of
+the chasm rising up toward the muted light of the surface world.  All
+around you can be heard the soft mooing of the sea cows as they
+contentedly graze and chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7697
+D2
+~
+south~
+0 -1 7703
+D1
+~
+east~
+0 -1 7700
+D3
+~
+west~
+0 -1 7695
+S
+#7700
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds.  Off to the north, east and south you can see the walls of
+the chasm rising up toward the muted light of the surface world.  All
+around you can be heard the soft mooing of the sea cows as they
+contentedly graze and chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7698
+D2
+~
+south~
+0 -1 7704
+D1
+~
+east~
+0 -1 7701
+D3
+~
+west~
+0 -1 7699
+S
+#7701
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds.  Off to the north, east and south you can see the walls of
+the chasm rising up toward the muted light of the surface world.  All
+around you can be heard the soft mooing of the sea cows as they
+contentedly graze and chew their cud.
+~
+0 65536 9 0 0
+D2
+~
+south~
+0 -1 7705
+D1
+~
+east~
+0 -1 7707
+D3
+~
+west~
+0 -1 7700
+D0
+~
+north~
+0 0 7708
+S
+#7702
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds that stretches from the canyon wall immediately to the
+south all the way to the distant north and eastern walls.  To the west a
+tall coral fence blocks your progress, but you can see a gate to the
+north.  All around you can be heard the soft mooing of the sea cows as
+they contentedly graze and chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7695
+D1
+~
+east~
+0 -1 7703
+S
+#7703
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds that stretches from the canyon wall immediately to the
+south all the way to the distant north and eastern walls.  All around you
+can be heard the soft mooing of the sea cows as they contentedly graze
+and chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7699
+D3
+~
+west~
+0 -1 7702
+D1
+~
+east~
+0 -1 7704
+S
+#7704
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds that stretches from the canyon wall immediately to the
+south all the way to the distant north and eastern walls.  All around you
+can be heard the soft mooing of the sea cows as they contentedly graze
+and chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7700
+D1
+~
+east~
+0 -1 7705
+D3
+~
+west~
+0 -1 7703
+S
+#7705
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds that stretches from the canyon wall immediately to the
+south all the way to the distant north and eastern walls.  All around you
+can be heard the soft mooing of the sea cows as they contentedly graze
+and chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7701
+D1
+~
+east~
+0 -1 7706
+D3
+~
+west~
+0 -1 7704
+S
+#7706
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds that stretches from the canyon walls immediately to the
+south and east all the way to the distant northern wall.  All around you
+can be heard the soft mooing of the sea cows as they contentedly graze
+and chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7707
+D3
+~
+west~
+0 -1 7705
+S
+#7707
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds that stretches from the canyon wall immediately to the east
+all the way to the distant north and southern walls.  All around you can
+be heard the soft mooing of the sea cows as they contentedly graze and
+chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7708
+D2
+~
+south~
+0 -1 7706
+D3
+~
+west~
+0 -1 7701
+S
+#7708
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds that stretches from the canyon wall immediately to the east
+all the way to the distant north and southern walls.  All around you can
+be heard the soft mooing of the sea cows as they contentedly graze and
+chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7709
+D2
+~
+south~
+0 -1 7707
+D3
+~
+weat~
+0 0 7698
+S
+#7709
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds that stretches from the canyon wall immediately to the east
+all the way to the distant north and southern walls.  All around you can
+be heard the soft mooing of the sea cows as they contentedly graze and
+chew their cud.
+~
+0 65536 9 0 0
+D0
+~
+north~
+0 -1 7710
+D2
+~
+south~
+0 -1 7708
+D3
+~
+west~
+0 -1 7691
+S
+#7710
+Seaweed Pasture~
+  Lush green seaweed grows from the ocean floor, a carpet of gently
+waving fronds that stretches from the canyon walls immediately to the
+north and east all the way to the distant southern wall.  All around you
+can be heard the soft mooing of the sea cows as they contentedly graze
+and chew their cud.
+~
+0 65536 9 0 0
+D2
+~
+south~
+0 -1 7709
+D3
+~
+west~
+0 -1 7690
+S
+#LAYOUT
+7650 1 100 159 150 209
+7651 1 163 161 213 211
+7652 1 228 163 278 213
+7653 1 284 163 334 213
+7654 1 285 100 335 150
+7655 1 347 102 397 152
+7656 1 347 165 397 215
+7657 1 346 229 396 279
+7658 1 352 292 402 342
+7659 1 353 352 403 402
+7660 1 353 410 403 460
+7661 1 351 469 401 519
+7662 1 412 470 462 520
+7663 1 413 539 463 589
+7664 1 411 607 461 657
+7665 1 472 609 522 659
+7666 1 469 679 519 729
+7667 1 537 679 587 729
+7668 1 536 745 586 795
+7669 1 471 747 521 797
+7670 1 471 808 521 858
+7671 1 537 807 587 857
+7672 1 499 103 549 153
+7673 1 617 103 667 153
+7674 1 618 381 668 431
+7675 1 685 383 735 433
+7676 1 681 455 731 505
+7677 1 776 456 826 506
+7678 1 679 535 729 585
+7679 1 611 536 661 586
+7680 1 546 533 596 583
+7681 1 545 605 595 655
+7682 1 677 613 727 663
+7683 1 765 612 815 662
+7684 1 675 677 725 727
+7685 1 601 678 651 728
+7686 1 774 531 824 581
+7687 1 844 532 894 582
+7688 1 917 529 967 579
+7689 1 915 606 965 656
+7690 1 912 697 962 747
+7691 1 986 688 1036 738
+7692 1 983 605 1033 655
+7693 1 987 523 1037 573
+7694 1 1061 521 1111 571
+7695 1 1130 526 1180 576
+7696 1 1127 441 1177 491
+7697 1 1063 598 1113 648
+7698 1 1061 683 1111 733
+7699 1 1132 597 1182 647
+7700 1 1132 681 1182 731
+7701 1 1131 778 1181 828
+7702 1 1196 523 1246 573
+7703 1 1196 600 1246 650
+7704 1 1199 681 1249 731
+7705 1 1198 778 1248 828
+7706 1 1200 859 1250 909
+7707 1 1131 857 1181 907
+7708 1 1060 778 1110 828
+7709 1 984 782 1034 832
+7710 1 905 782 955 832
+~
+#ZONE
+#7650
+Undersea caverns~
+7724 30 2
+* AUTHOR: Gwyneth  (email karenlgarner@hotmail.com)
+*                      Doors
+D 0     7661     2     1    boulder door (secret) closed
+D 0     7662     0     1    boulder door (secret) closed
+D 0     7667     2     1    isdoor closed - Siren's house.
+D 0     7696     1     1    isdoor closed - gate
+D 0     7695     3     1    isdoor closed - gate
+D 0     7685     0     1    isdoor closed - Siren's house
+*                      Mobiles
+M 0     7650     1     7666    Siren
+E 1     7650     20     17    lyre
+E 2     7654     20     19    earring
+M 0     7651     3     7669    catfish
+M 0     7652     1     7685    dogfish
+M 0     7661     3     7676    blowfish
+M 0     7662     2     7679    moray eel
+M 0     7660     2     7680    electric eel
+M 0     7660     2     7675    electric eel
+E 1     7652     50     14    bracelet
+M 0     7656     1     7706    bull fish
+M 0     7658     6     7664    hippocampus
+M 0     7657     6     7657    caver
+E 1     7653     30     17    knife
+M 0     7657     6     7654    caver
+E 1     7651     30     6    caver's helmet
+M 0     7655     10     7684    mussel
+M 0     7655     10     7677    mussel
+M 0     7654     6     7678    starfish
+M 0     7653     20     7702    more cows
+M 0     7663     6     7657    bat
+M 0     7654     6     7677    starfish
+M 0     7653     20     7693    sea cow
+M 0     7653     20     7708    sea cow
+M 0     7658     6     7700    hippocampus
+M 0     7653     20     7697    sea cow
+M 0     7659     2     7686    goldfish
+S

@@ -1,0 +1,1417 @@
+#MOBILES
+#7725
+sea dragon male~
+a sea dragon~
+A ferocious looking sea dragon bares his sharp teeth at you.
+~
+A huge water dragon, its scales glistening like jewels in the clear
+water, writhes sinuously around the rocks looking for prey.
+~
+4194400 33884160 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 2612 0 24
+7 7 4 33 0 6
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#7726
+sea dragonet dragon ~
+a sea dragonet~
+A newly hatched dragonet looks around hungrily.
+~
+Baby dragons are ravenous when they're just hatched, and this one seems
+to be no exception.  It is small for a dragon - only about the size of a
+horse - but its teeth look very sharp.
+~
+192 33884160 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 7624 0 24
+7 7 4 1 0 6
+S
+
+~
+F
+
+~
+#7727
+sea dragon blue~
+a blue sea dragon~
+A blue sea dragon tastes the water with her serpentine tongue.
+~
+You can tell this is a female dragon because of its size, and the way it
+seems to be looking around for its hatchlings.
+~
+4194368 33884160 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 12610 0 24
+7 7 5 4097 32 524294
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#7728
+hippocampus horse mare~
+a hippocampus mare~
+A strange looking half-horse half-fish creature waits patiently here.
+~
+The hippocampus has the forehalf and mane of a horse, but with a scaly
+hide instead of fur.  Where a normal horse would have front hooves, it
+has flippers.  Its hind end resembles a large fish or perhaps a dolphin.
+~
+2097216 33884160 0 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 0 0 11
+7 7 5 1 0 4
+S
+
+~
+F
+
+~
+#7729
+hippocampus horse stallion~
+a hippocampus stallion~
+A majestic hippocampus stallion paces impatiently around the room.
+~
+The hippocampus has the forehalf and mane of a horse, but with a scaly
+hide instead of fur.  Where a normal horse would have front hooves, it
+has flippers.  Its hind end resembles a large fish or perhaps a dolphin.
+~
+2097216 33884160 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 0 11
+7 7 4 1 0 4
+S
+
+~
+F
+
+~
+#7730
+hippocampus horse foal~
+a hippocampus foal~
+A newborn hippocampus foal looks around for its mother.
+~
+An adorable little newborn sea-horse.  Its mane is short and very curly,
+and its tail and legs seem too long for its body. 
+~
+192 33884160 0 A 1
+25 1 1 20d8+241 2d8+11
+-1 0 0 11
+7 7 5 1 0 4
+S
+
+~
+F
+
+~
+#7731
+merman rancher~
+a merman~
+A merman takes a break from caring for the animals.
+~
+This merman's upper body is that of a muscular young man, and his lower
+body is silver-scaled and ending in a powerful fish tail.
+~
+64 362496 200 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 5205 0 11
+7 7 4 1 1050624 4
+S
+
+~
+F
+
+~
+#7732
+mermaid rancher~
+a mermaid~
+A mermaid swims busily about, looking for animals that have strayed.
+~
+This fish-woman has long hair that flows in the water and is the same
+shade of coral as her flowing tail-fin.  She looks around for sea-cows -
+and the occasional hippocampus - that have strayed from their pens.
+~
+64 362496 150 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 5500 0 11
+7 7 5 1 1050624 4
+S
+
+~
+F
+
+~
+#7733
+cook merman~
+a merman~
+A merman floats next to the counter, chopping fish for dinner.
+~
+He works busily at preparing dinner for the rest of the ranch staff,
+swimming between one counter and another.  He doesn't even seem to notice
+you except to give you a dirty look when you get in his way.
+~
+66 33884160 150 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 6850 0 11
+7 7 4 1 1054720 4
+S
+
+~
+F
+
+~
+#7734
+merman rancher nerath~
+Nerath~
+Nerath, the owner of the ranch, is here preparing to take a nap.
+~
+He looks tired, like he's had a hard day.  He also seems a little annoyed
+that you've come into his bedroom uninvited.
+~
+66 33884704 220 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 12950 0 11
+7 7 4 1 1055744 4
+S
+
+~
+F
+
+~
+#7735
+merman hunter~
+a hunter~
+This merman stands ready to destroy any threat.
+~
+He is a strong young merman, and moves with the agility of a hunter.  His
+job is to find and kill any creature that might threaten the ranch.
+~
+96 33884160 -400 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 13000 0 11
+7 7 4 4097 1050624 4
+P
+generic_ranger
+S
+
+~
+F
+
+~
+#7736
+mermaid tracker~
+a tracker~
+This mermaid studies her surroundings for traces of dangerous beasts.
+~
+She looks over her surroundings in exquisite detail, her eyes not missing
+a single thing that could indicate the presence of a threat.
+~
+96 33884160 -350 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 13000 0 11
+7 7 5 4097 1051648 4
+P
+generic_druid
+S
+
+~
+F
+
+~
+#7737
+merman foreman~
+the foreman~
+The foreman is here, making sure everything - and everyone - is working well.
+~
+He is an older merman, but still quite powerful, with steel-blue scales
+on his tail fin and no hair whatsoever.
+~
+64 34015744 300 A 0
+30 20 20 1d4 1d3
+-1 9300 0 11
+7 7 4 1 1051648 4
+S
+
+~
+F
+
+~
+#OBJECTS
+#7725
+harpoon~
+a harpoon~
+A wicked looking harpoon has been left here.
+~
+use~
+5 33554438 57345 627
+0 7 4 13
+10 10000 10000
+L
+35
+#7726
+knife sharp~
+a sharp knife~
+This knife looks very sharp - careful you don't cut yourself!
+~
+use~
+5 33554500 57345 0
+0 4 6 1
+7 15000 10000
+E
+knife~
+  It's a fairly small knife, made of some unidentifiable metal, and it
+looks VERY sharp.
+~
+L
+30
+#7727
+seaweed entrails fish~
+some fish entrail wrapped in seaweed~
+A small packet made of seaweed and smelling of fish smells up the room.
+~
+use~
+19 16 1 0
+10 0 0 0
+1 0 0
+#7728
+iridescent scale baldric~
+an iridescent dragon-scale baldric~
+A long loop of linked dragon scales lays in a pile.
+~
+use~
+9 33554434 1025 2098076
+20 20 0 0
+7 15000 50000
+A
+2 1
+A
+1 1
+A
+40 1
+E
+iridescent scale baldric~
+  It is composed of many dragons scales linked together, and is worn over
+one shoulder hanging down across the body to the opposite hip.  This is
+an ornamental baldric, and not designed to hold a weapon.  
+~
+L
+35
+#7729
+treasure gold coins~
+a dragon hoard~
+A pile of golden treasure is here.  Watch out for the dragons!
+~
+use~
+20 0 1 0
+100000 0 0 0
+1 0 0
+L
+1
+#7730
+key small~
+a small key~
+A small key is barely visible on the ground.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 0 -1
+L
+1
+#ROOMS
+#7725
+Path through the Canyon~
+  You push your way through the water along this barren path, noticing
+that the seaweed has either been eaten or beaten down by the passage of
+many creatures.  In the distance to the east you can see a gate, and hear
+a soft musical lowing.  To the west is the mouth of the canyon.
+~
+0 0 9 0 0
+D3
+
+~
+~
+0 -1 7726
+D1
+
+~
+~
+0 0 7696
+S
+#7726
+Path through the Canyon~
+  The path continues both east and west through the canyon, widening
+toward its mouth to the west.  Far beyond the canyon mouth you see tall
+seaweed growths, which at this distance is reminiscent of a forest.  The
+canyon walls tower high above you, and the faint light from above the
+surface is barely visible.
+~
+0 0 9 0 0
+D1
+
+~
+~
+0 -1 7725
+D3
+
+~
+~
+0 -1 7727
+S
+#7727
+Mouth of the Canyon~
+  You've entered the mouth of the canyon, and here the east-west path
+intersects with a short north-south path.  To the south, low coral
+structures are visible while to the northeast and southeast, the cliffs
+tower above you broken only by the open canyon immediately to the east.
+To the west is a plain of sorts, with short bluish-green lichen clinging
+to the sandy sea bottom, and further to the west you can see taller
+seaweed growths.
+~
+0 0 9 0 0
+D0
+
+~
+~
+0 -1 7730
+D2
+~
+~
+0 -1 7728
+D1
+~
+~
+0 -1 7726
+D3
+~
+~
+0 -1 7729
+S
+#7728
+Approaching the Ranch House~
+  The canyon walls tower high above you to the east, providing some
+protection for the building to the south.  This close, it is recognizable
+as a house of some sort, made entirely of coral.  The door, which is
+immediately to the south, is large and heavy and has a stout lock on it.
+~
+0 0 9 0 0
+D0
+
+~
+~
+0 0 7727
+D2
+A large heavy door, it appears to be made of some sort of white stone.
+~
+door~
+7 7730 7742
+S
+#7729
+Undersea Plains~
+  You are on the very eastern edge of a vast expanse of underwater
+plains.  Low-growing seaweed and lichen spread to the north and south as
+far as the eye can see.  To the west is a faint trail leading off into
+the plains, and in the far western distance you can see tall seaweed
+growths that look oddly like a forest.  The path is clearer to the east,
+and in that direction you see a coral building and beyond that, sheer
+cliff walls.
+~
+0 0 9 0 0
+D1
+~
+~
+0 -1 7727
+D3
+~
+~
+0 -1 7749
+S
+#7730
+Trail~
+  This small trail leads from the main path, which you can see to the
+south, to a large open fenced area a short way to the north.  The
+vegetation here has been cropped short, which gives you hope that
+whatever creatures you may find here prefer seaweed to adventurers for
+their meals.
+~
+0 0 9 0 0
+D0
+
+~
+~
+0 0 7731
+D2
+~
+~
+0 -1 7727
+S
+#7731
+Corral Gate~
+  This small trail leads from the main path, which you can see to the
+south, to a large open fenced area north of you.  The vegetation here has
+been cropped short, which gives you hope that whatever creatures you may
+find here prefer seaweed to adventurers for their meals.  Immediately to
+the north is a white gate that appears to be made from whalebone.
+~
+0 0 9 0 0
+D0
+
+~
+~
+3 0 7732
+D2
+
+~
+~
+0 0 7730
+S
+#7732
+Corral~
+  You are inside a large corral, fenced with whalebone.  All the
+vegetation here has been either trampled or eaten, leaving only the sandy
+sea bottom.  A loose net of woven sea-grass floats above you, suspended
+by reeds; you assume it is to prevent whatever creatures are kept here
+from just swimming up over the fences.  There is a whalebone gate
+immediately to the south.
+~
+0 0 9 0 0
+D1
+
+~
+~
+0 0 7769
+D0
+
+~
+~
+0 0 7736
+D2
+
+~
+~
+3 0 7731
+D3
+
+~
+~
+0 0 7733
+S
+#7733
+Corral~
+  You are inside a large corral, fenced with whalebone.  All the
+vegetation here has been either trampled or eaten, leaving only the sandy
+sea bottom.  A loose net of woven sea-grass floats above you, suspended
+by reeds; you assume it is to prevent whatever creatures are kept here
+from just swimming up over the fences.
+~
+0 0 9 0 0
+D0
+~
+~
+0 0 7734
+D1
+
+~
+~
+0 0 7732
+S
+#7734
+Corral~
+  You are inside a large corral, fenced with whalebone.  All the
+vegetation here has been either trampled or eaten, leaving only the sandy
+sea bottom.  A loose net of woven sea-grass floats above you, suspended
+by reeds; you assume it is to prevent whatever creatures are kept here
+from just swimming up over the fences.
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 7733
+D1
+~
+~
+0 0 7736
+D0
+~
+~
+0 0 7739
+S
+#7735
+Corral~
+  You are inside a large corral, fenced with whalebone.  All the
+vegetation here has been either trampled or eaten, leaving only the sandy
+sea bottom.  A loose net of woven sea-grass floats above you, suspended
+by reeds; you assume it is to prevent whatever creatures are kept here
+from just swimming up over the fences.
+~
+0 0 9 0 0
+D2
+
+~
+~
+0 0 7769
+D3
+~
+~
+0 0 7736
+D0
+~
+~
+0 0 7737
+S
+#7736
+Corral~
+  You are inside a large corral, fenced with whalebone.  All the
+vegetation here has been either trampled or eaten, leaving only the sandy
+sea bottom.  A loose net of woven sea-grass floats above you, suspended
+by reeds; you assume it is to prevent whatever creatures are kept here
+from just swimming up over the fences.
+~
+0 0 9 0 0
+D1
+~
+~
+0 0 7735
+D3
+~
+~
+0 0 7734
+D0
+~
+~
+0 0 7738
+D2
+
+~
+~
+0 0 7732
+S
+#7737
+Corral~
+  You are inside a large corral, fenced with whalebone.  All the
+vegetation here has been either trampled or eaten, leaving only the sandy
+sea bottom.  A loose net of woven sea-grass floats above you, suspended
+by reeds; you assume it is to prevent whatever creatures are kept here
+from just swimming up over the fences.
+~
+0 0 9 0 0
+D3
+~
+~
+0 0 7738
+D2
+~
+~
+0 0 7735
+S
+#7738
+Corral~
+  You are inside a large corral, fenced with whalebone.  All the
+vegetation here has been either trampled or eaten, leaving only the sandy
+sea bottom.  A loose net of woven sea-grass floats above you, suspended
+by reeds; you assume it is to prevent whatever creatures are kept here
+from just swimming up over the fences.
+~
+0 0 9 0 0
+D3
+~
+~
+0 0 7739
+D1
+~
+~
+0 0 7737
+D2
+~
+~
+0 0 7736
+S
+#7739
+Corral~
+  You are inside a large corral, fenced with whalebone.  All the
+vegetation here has been either trampled or eaten, leaving only the sandy
+sea bottom.  A loose net of woven sea-grass floats above you, suspended
+by reeds; you assume it is to prevent whatever creatures are kept here
+from just swimming up over the fences.
+~
+0 0 9 0 0
+D2
+~
+~
+0 0 7734
+D1
+~
+~
+0 0 7738
+S
+#7740
+Hallway~
+  You are currently in a wide hallway in the coral building which is
+barren of furniture, but some large iridescent shells of a type you have
+never seen have been hung on the wall as ornamentation.  The hallway
+continues to the south, and there is a room to the west as well as the
+large entry to the east.
+~
+0 584 9 0 0
+D1
+~
+~
+0 -1 7742
+D3
+
+~
+~
+0 -1 7741
+D2
+~
+~
+0 -1 7743
+S
+#7741
+Sitting Room~
+  This is a room mostly used for relaxing and reading.  This can be
+guessed from the soft, seal-hide sofa againt one wall and the shelves of
+sharkskin scrolls covered with some strange writing.  Most of the items
+in this room appear as if they are carefully maintained and are probably
+very valuable to the owners.
+~
+0 584 9 0 0
+D1
+~
+~
+0 -1 7740
+S
+#7742
+Entryway~
+  This is the entryway to a large house made entirely of coral - the
+heavy door to the north looks like it might lead back outside.  There are
+hallways to the west and east, and swinging doors leading to a room to
+the south.
+~
+0 584 9 0 0
+D1
+~
+~
+0 -1 7757
+D3
+~
+~
+0 -1 7740
+D0
+A large heavy door, it appears to be made of some sort of white stone.
+~
+door~
+7 7730 7728
+D2
+
+~
+~
+0 -1 7745
+S
+#7743
+Hallway~
+  You are currently in a wide hallway in the coral building which is
+barren of furniture, but the horns of some unknown beast have been hung
+on the wall as ornamentation.  There is a door to the west, and the
+hallway continues north and south.
+~
+0 584 9 0 0
+D0
+~
+~
+0 -1 7740
+D3
+
+~
+~
+3 -1 7744
+D2
+~
+~
+0 -1 7746
+S
+#7744
+Bedroom~
+  This appears to be a sleeping area - woven rope hammocks are hung
+against each of the three walls.  In the center of the room is a
+combination dresser/table with drawers both front and back.
+~
+0 584 9 0 0
+D1
+
+~
+~
+3 -1 7743
+E
+dresser table~
+  Leave it alone, it isn't yours.
+~
+S
+#7745
+Dining Room~
+  You are in a wide hall with walls of stone and coral.  Two large
+trestle tables are surrounded by comfortable chairs, and on the tables
+you can see various dishes and utensils for dining.  Through the swinging
+doors to the north is the entrance to the house, and you can catch the
+aroma of cooking from the east.
+~
+0 584 9 0 0
+D0
+
+~
+~
+0 -1 7742
+D1
+
+~
+~
+3 -1 7758
+S
+#7746
+Hallway~
+  You are currently in a wide hallway in the coral building which is
+barren of furniture, but a woven seaweed harness has been hung on the
+wall as ornamentation.  There are doors to the east and west.
+~
+0 584 9 0 0
+D0
+~
+~
+0 -1 7743
+D1
+
+~
+~
+3 -1 7747
+D3
+
+~
+~
+3 -1 7748
+S
+#7747
+Bedroom~
+  This must be the master bedroom; it has a large double bed with a
+padded seaweed mattress and a soft sealskin coverlet.  There is a stone
+dresser along one wall with a mirror attached.
+~
+0 584 9 0 0
+D3
+
+~
+~
+3 -1 7746
+E
+mirror~
+  You see yourself.  What did you expect?
+~
+E
+dresser~
+  There's nothing in it but work clothes.  Or rather, what passes for
+clothes among the mer-folk.
+~
+S
+#7748
+Bedroom~
+  This appears to be a sleeping area - woven rope hammocks are hung
+against each of the three walls.  In the center of the room is a
+combination dresser/table with drawers both front and back.
+~
+0 584 9 0 0
+D1
+
+~
+~
+3 -1 7746
+E
+dresser table~
+  Leave it alone, it isn't yours.
+~
+S
+#7749
+Plains~
+  There's a reason they call them 'plains' - there isn't a whole lot to
+see.  The major difference between these and the grassy plains outside of
+New Thalos is that you're under a hundred feet of water.  Oh, and the
+low-growing seaweed is bluish-green rather than the golden brown of
+prairie grass.  Off to the east you can see a couple of coral growths
+that look oddly symmetrical, and beyond them the tall walls of a cliff.
+~
+0 0 9 0 0
+D0
+An endless expanse of short blue-green seaweed and lichen.
+~
+~
+0 -1 7749
+D2
+An endless expanse of blue-green seaweed and lichen.
+~
+~
+0 -1 7749
+D1
+
+~
+~
+0 -1 7729
+D3
+
+~
+~
+0 -1 7750
+S
+#7750
+Plains~
+  There's a reason they call them 'plains' - there isn't a whole lot to
+see.  The major difference between these and the grassy plains outside of
+New Thalos is that you're under a hundred feet of water.  Oh, and the
+low-growing seaweed is bluish-green rather than the golden brown of
+prairie grass.  Far off to the west you can see a seaweed forest.  
+~
+0 0 9 0 0
+D0
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7751
+D1
+~
+~
+0 -1 7749
+D3
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7750
+S
+#7751
+Plains~
+  There's a reason they call them 'plains' - there isn't a whole lot to
+see.  The major difference between these and the grassy plains outside of
+New Thalos is that you're under a hundred feet of water.  Oh, and the
+low-growing seaweed is bluish-green rather than the golden brown of
+prairie grass.  
+~
+0 0 9 0 0
+D0
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7752
+D2
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7750
+D1
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7751
+D3
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7751
+S
+#7752
+Plains~
+  There's a reason they call them 'plains' - there isn't a whole lot to
+see.  The major difference between these and the grassy plains outside of
+New Thalos is that you're under a hundred feet of water.  Oh, and the
+low-growing seaweed is bluish-green rather than the golden brown of
+prairie grass.
+~
+0 0 9 0 0
+D0
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7753
+D2
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7751
+D1
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7752
+D3
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7752
+S
+#7753
+Plains~
+  There's a reason they call them 'plains' - there isn't a whole lot to
+see.  The major difference between these and the grassy plains outside of
+New Thalos is that you're under a hundred feet of water.  Oh, and the
+low-growing seaweed is bluish-green rather than the golden brown of
+prairie grass.
+~
+0 0 9 0 0
+D1
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7753
+D3
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7754
+D0
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7753
+D2
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7752
+S
+#7754
+Plains~
+  There's a reason they call them 'plains' - there isn't a whole lot to
+see.  The major difference between these and the grassy plains outside of
+New Thalos is that you're under a hundred feet of water.  Oh, and the
+low-growing seaweed is bluish-green rather than the golden brown of
+prairie grass.
+~
+0 0 9 0 0
+D3
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7755
+D0
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7754
+D2
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7754
+D1
+~
+~
+0 -1 7753
+S
+#7755
+Plains~
+  There's a reason they call them 'plains' - there isn't a whole lot to
+see.  The major difference between these and the grassy plains outside of
+New Thalos is that you're under a hundred feet of water.  The seaweed
+forest that you've seen off to the west seems closer, as do the cliff
+walls to the east; in fact, if you strain to see to the north it looks
+like they meet in that direction.
+~
+0 0 9 0 0
+D0
+
+~
+~
+0 -1 7756
+D2
+An endless expanse of blue-green seaweed and lichen.
+~
+~
+0 -1 7755
+D3
+An endless expanse of blue-green seaweed and lichen.
+~
+~
+0 -1 7755
+D1
+An endless expanse of blue-green seaweed and lichen.
+~
+~
+0 -1 7754
+S
+#7756
+Edge of the Plains~
+  The plains are very narrow here, with the seaweed forest growing right
+up to the cliff wall immediately to the north.  The seaweed grows far too
+thick for you to enter the forest, but on the side of the cliff you see
+where a recent rockslide has opened a small hole into an underwater
+cavern.
+~
+0 0 9 0 0
+D2
+An endless expanse of blue-green seaweed and lichen.~
+~
+0 -1 7755
+D1
+~
+~
+0 -1 7760
+S
+#7757
+Hallway~
+  You are currently in a wide hallway in the coral building which is
+barren of furniture, but the jaws of a huge shark have been hung on the
+wall as ornamentation.  The hallway continues to the west, and
+you...smell...taste on the water...well, whatever - you sense that food
+has been recently prepared nearby.
+~
+0 584 9 0 0
+D3
+
+~
+~
+0 -1 7742
+D2
+
+~
+~
+0 -1 7758
+S
+#7758
+Kitchen~
+  This room is where food is prepared - if you want to call it food, that
+is.  Mer-folk eat most of their food raw, though occasionally items are
+cooked with magic fire as a delicacy.  There is a counter along the wall
+with cutting implements upon it, and the remains of the latest meal yet
+to be cleaned up.
+~
+0 584 9 0 0
+D0
+
+~
+~
+0 -1 7757
+D2
+
+~
+~
+3 -1 7759
+D3
+
+~
+~
+3 0 7745
+S
+#7759
+Pantry~
+  There are racks of containers on shelves against the wall, each of
+which holds a different type of...well...food, for want of a better word. 
+Some of it you recognize, for example the many different types of
+preserved fish.  Some of it you don't and wouldn't want to.
+~
+0 584 9 0 0
+D0
+
+~
+~
+3 -1 7758
+S
+#7760
+Between the Rocks~
+  You are in a tight spot between some large rocks that appear to have
+been dislodged in a slide.  It looks like you can squeeze through in
+several different directions.
+~
+0 265 9 0 0 2
+D5
+~
+~
+0 0 7767
+D3
+~
+~
+0 -1 7756
+D2
+~
+~
+0 -1 7761
+D1
+~
+~
+0 0 7765
+S
+#7761
+Rocky Caverns~
+  You are in a large natural cave under the water.  It looks recently
+disturbed by a rockslide or earthquake of some sorts.  There are
+clawmarks on the stone here and there, and the occasional iridescent
+scale litters the floor.
+~
+0 65545 9 0 0
+D0
+~
+~
+0 -1 7760
+D5
+~
+~
+0 0 7765
+S
+#7762
+Rocky Caverns~
+  You are in a large natural cave under the water.  It looks recently
+disturbed by a rockslide or earthquake of some sorts.  There are
+clawmarks on the stone here and there, and the occasional iridescent
+scale litters the floor.
+~
+0 65545 9 0 0
+D3
+~
+~
+0 0 7766
+D0
+
+~
+~
+0 0 7764
+S
+#7763
+Rocky Caverns~
+  You are in a large natural cave under the water.  It looks recently
+disturbed by a rockslide or earthquake of some sorts.  There are
+clawmarks on the stone here and there, and the occasional iridescent
+scale litters the floor.
+~
+0 65545 9 0 0
+D0
+~
+~
+0 0 7768
+D1
+~
+~
+0 0 7766
+S
+#7764
+Rocky Caverns~
+  You are in a large natural cave under the water.  It looks recently
+disturbed by a rockslide or earthquake of some sorts.  There are
+clawmarks on the stone here and there, and the occasional iridescent
+scale litters the floor.
+~
+0 65545 9 0 0
+D2
+~
+~
+0 0 7762
+D3
+~
+~
+0 0 7768
+S
+#7765
+Rocky Caverns~
+  You are in a large natural cave under the water.  It looks recently
+disturbed by a rockslide or earthquake of some sorts.  There are
+clawmarks on the stone here and there, and the occasional iridescent
+scale litters the floor.
+~
+0 65545 9 0 0
+D3
+~
+~
+0 0 7760
+D4
+~
+~
+0 0 7761
+S
+#7766
+Rocky Caverns~
+  You are in a large natural cave under the water.  It looks recently
+disturbed by a rockslide or earthquake of some sorts.  There are
+clawmarks on the stone here and there, and the occasional iridescent
+scale litters the floor.
+~
+0 65545 9 0 0
+D3
+~
+~
+0 0 7763
+D0
+~
+~
+0 0 7767
+D1
+~
+~
+0 0 7762
+S
+#7767
+Rocky Caverns~
+  You are in a large natural cave under the water.  It looks recently
+disturbed by a rockslide or earthquake of some sorts.  There are
+clawmarks on the stone here and there, and the occasional iridescent
+scale litters the floor.
+~
+0 65545 9 0 0
+D4
+~
+~
+0 -1 7760
+D1
+~
+~
+0 -1 7768
+D2
+~
+~
+0 0 7766
+S
+#7768
+Rocky Cavern~
+  You are in a large natural cave under the water.  It looks recently
+disturbed by a rockslide or earthquake of some sorts.  There are
+clawmarks on the stone here and there, and the occasional iridescent
+scale litters the floor.
+~
+0 65545 9 0 0
+D3
+~
+~
+0 -1 7767
+D2
+~
+~
+0 0 7763
+D1
+~
+~
+0 0 7764
+S
+#7769
+Corral~
+  You are inside a large corral, fenced with whalebone.  All the
+vegetation here has been either trampled or eaten, leaving only the sandy
+sea bottom.  A loose net of woven sea-grass floats above you, suspended
+by reeds; you assume it is to prevent whatever creatures are kept here
+from just swimming up over the fences.
+~
+0 0 9 0 0
+D0
+
+~
+~
+0 0 7735
+D3
+
+~
+~
+0 0 7732
+S
+#LAYOUT
+7725 1 720 730 770 780
+7726 1 720 660 770 710
+7727 1 720 590 770 640
+7728 1 790 590 840 640
+7729 1 720 520 770 570
+7730 1 650 590 700 640
+7731 1 580 590 630 640
+7732 1 510 590 560 640
+7733 1 510 510 560 560
+7734 1 440 510 490 560
+7735 1 440 670 490 720
+7736 1 440 590 490 640
+7737 1 360 670 410 720
+7738 1 360 590 410 640
+7739 1 360 510 410 560
+7740 1 860 520 910 570
+7741 1 860 440 910 490
+7742 1 860 590 910 640
+7743 1 930 520 980 570
+7744 1 930 440 980 490
+7745 1 930 590 980 640
+7746 1 990 520 1040 570
+7747 1 990 590 1040 640
+7748 1 990 440 1040 490
+7749 1 720 450 770 500
+7750 1 720 360 770 410
+7751 1 630 360 680 410
+7752 1 540 360 590 410
+7753 1 430 360 480 410
+7754 1 430 240 480 290
+7755 1 430 100 480 150
+7756 1 100 100 150 150
+7757 1 860 660 910 710
+7758 1 930 660 980 710
+7759 1 990 660 1040 710
+7760 1 100 240 150 290
+7761 1 180 240 230 290
+7762 1 350 310 400 360
+7763 1 350 130 400 180
+7764 1 250 310 300 360
+7765 1 100 330 150 380
+7766 1 350 220 400 270
+7767 1 250 130 300 180
+7768 1 250 220 300 270
+7769 1 510 670 560 720
+~
+#ZONE
+#7725
+Mer Ranch~
+7799 30 2
+* AUTHOR: Kyara (kyaraeleonis@yahoo.com)
+*                      This is the connecting zone to gwyneth.are - it should connect
+*                      from room 1000 here to the room past the gate in the other zone.
+*                      Zone is level 25-40, mostly basic stuff.  Eventually designed to
+*                      lead to a mer city - but god only knows when I'll get that done :)
+*                      --Ky
+*
+*                      single load merfolk mobiles
+M 0     7734     1     7747    Nerath in Master Bedroom
+M 0     7737     1     7725    foreman
+G 1     7730     1          key to ranch house loads on foreman
+M 0     7733     1     7758    cook in kitchen
+E 1     7726     20     16    cook wields sharp knife
+*                      changed my mind and decided to make up to three tracker/hunter pairs.
+M 0     7736     3     7755    Mermaid - Tracker
+E 1     7728     10     12    tracker wears baldric about
+C 2     7735     3     65536    hunter following tracker
+E 1     7725     10     16    hunter wielding harpoon
+*                      various mermen/mermaids - limit 8 each
+M 0     7731     8     7741    mermaid rancher
+M 0     7731     8     7725    mermaid rancher
+M 0     7731     8     7727    mermaid rancher
+M 0     7731     8     7769    mermaid rancher
+M 0     7732     8     7730    merman rancher
+M 0     7732     8     7742    merman rancher
+M 0     7732     8     7743    merman rancher
+M 0     7732     8     7729    merman rancher
+*                      Hippocampi in corral
+M 0     7729     1     7726    Stallion - only one
+M 0     7728     8     7735    Hippocampus mare
+C 1     7730     8     0    foal following mare
+M 0     7728     8     7737    Hippocampus mare
+C 1     7730     8     0    foal following mare
+M 0     7728     8     7731    Hippocampus mare
+C 1     7730     8     0    foal following mare
+M 0     7728     8     7739    Hippocampus mare
+C 1     7730     8     0    foal following mare
+*                      sea dragons
+M 0     7725     15     7765    male sea dragon
+M 0     7725     15     7766    male sea dragon
+M 0     7725     15     1046    male sea dragon
+M 0     7727     4     7765    mother sea dragon
+C 1     7726     8     0    baby dragons follow mother
+C 2     7726     8     0    baby dragons follow mother
+M 0     7727     4     7763    mother sea dragon
+C 1     7726     8     0    baby dragons follow mother
+C 2     7726     8     0    baby dragons follow mother
+*                      Doors
+D 0     7731     0     1    outside corral gate closed
+D 0     7732     2     1    inside corral gate closed
+D 0     7728     2     2    front door to ranch closed/locked
+D 0     7742     0     2    inside front door set closed/locked
+D 0     7758     3     1    kitchen to dining room closed
+D 0     7745     1     1    dining room to kitchen closed
+D 0     7758     2     1    kitchen to pantry closed
+D 0     7759     0     1    pantry to kitchen closed
+D 0     7747     3     1    inside master bedroom door closed
+D 0     7746     1     1    outside master bedroom door closed
+D 0     7746     3     1    outside bedroom door closed
+D 0     7748     1     1    inside bedroom door closed
+D 0     7743     3     1    outside bedroom door closed
+D 0     7744     1     1    inside bedroom door closed
+*                      Miscellaneous objects
+X 0     7729     7765          Remove old treasure
+O 0     7729     999     7765    treasure - one only
+O 0     1033     4     7728    food loading in kitchen
+S

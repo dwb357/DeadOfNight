@@ -241,8 +241,9 @@ D2
 S
 #31113
 A Path on the Island~
-  Who woulda thunk it, you're on a path on the island.  You can go east
-or west.  As a bonus there is an exit to the north.  Have a nice day.
+  The trees covering this island continue to the north and the south. 
+The main path across the island stretchs to the east and west while
+smaller paths lead off north and south.
 ~
 91 0 2
 D1
@@ -257,6 +258,11 @@ D0
 ~
 ~
 0 0 10422
+D2
+
+~
+~
+0 0 7650
 S
 #31114
 On the Path~
