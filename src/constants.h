@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/06/04 21:33:19 $
-*  $Revision: 1.12 $
+*  $Date: 1996/12/19 05:49:15 $
+*  $Revision: 1.13 $
 */
 
 #ifndef CONSTANTS_H
@@ -88,5 +88,6 @@ extern const char *zn_door_states[];
 extern const char *tel_types[];
 extern const char *contain_bits[];
 extern const char* moon_stages[];
+extern const char* instrument_types[];
 
 #endif

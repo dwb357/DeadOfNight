@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/19 01:14:55 $
-*  $Revision: 1.38 $
+*  $Date: 1996/12/19 05:49:15 $
+*  $Revision: 1.39 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1350,3 +1350,11 @@ const char* moon_stages[] =
     "a waning sliver of a moon",	// 31
 };
 
+const char* instrument_types[] = 
+{
+    "NONE",
+    "WIND",
+    "STRING",
+    "PERCUSSION",
+    "PIANO"
+    };

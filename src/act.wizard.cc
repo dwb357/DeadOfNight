@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/30 03:31:19 $
-*  $Revision: 1.90 $
+*  $Date: 1997/01/02 02:44:36 $
+*  $Revision: 1.91 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1619,6 +1619,10 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	    sb.printf("Makes full : %ld\n\rPoisoned : %ld",
 		      j->value[0],
 		      j->value[3]);
+	    break;
+	case ITEM_INSTRUMENT:
+	    sprinttype(j->value[0], instrument_types, buf2);
+	    sb.printf("Type: %s", buf2);
 	    break;
 	default:
 	    sb.printf("Values 0-3 : [%ld] [%ld] [%ld] [%ld]",
