@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/12 13:30:48 $
-*  $Revision: 1.92 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 11:04:35 $
+*  $Revision: 1.93 $
 **************************************************************************/
 
 #include "system.h"
@@ -256,7 +256,7 @@ bool AddProc(__type* target, const char* full, proc_assoc<__type> list[])
     SpecialProc<__type>*	it = &target->specials.back();
 
     if(it->interest & interestInit)
-	(it->proc)(target, NULL, occurInit, cmd_fake, name, it);
+	(it->proc)(target, NULL, occurInit, cmd_fake, args, it);
 
     return true;
 }
