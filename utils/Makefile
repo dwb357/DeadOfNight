@@ -84,9 +84,9 @@ TAR_FILE = ../utils.tar.z
 
 DIRS =	$(BINDIR) $(OBJDIR) $(LIBDIR)
 
-all:	$(DIRS) $(BINS)
+all:	$(DIRS) $(addprefix $(OBJDIR),$(BINS))
 
-install: $(DIRS) $(INST_BIN)
+install: $(DIRS) $(addprefix $(OBJDIR),$(BINS)) $(INST_BIN)
 
 tar:
 	tar cvf - $(FILES) | gzip > $(TAR_FILE)
