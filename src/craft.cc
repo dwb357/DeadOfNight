@@ -3,8 +3,8 @@
  *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:45 $
-*  $Revision: 1.6 $
+*  $Date: 1999/03/05 06:56:04 $
+*  $Revision: 1.19 $
 ************************************************************************* */
 
 #include "config.h"
@@ -145,6 +145,7 @@ void do_craft(char_data *ch, char *arg, int cmd)
 	{ "flute",	craft_instrument,	OBJ_FLUTE	},
 	{ "pipes",	craft_instrument,	OBJ_PIPES	},
 	{ "harp",	craft_instrument,	OBJ_HARP	},
+	{ "drum",	craft_instrument,	OBJ_DRUM	},
 	{ NULL,		NULL }
     };
     craft_types_t*	type;

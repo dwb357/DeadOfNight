@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/02/19 23:12:15 $
-*  $Revision: 1.28 $
+*  $Date: 1999/03/05 06:56:18 $
+*  $Revision: 1.29 $
 */
 
 #ifndef VNUM_H
@@ -215,6 +215,7 @@
 #define OBJ_LUTE		515
 #define OBJ_FLUTE		516
 #define OBJ_HARP		517
+#define OBJ_DRUM		520
 
 #define	OBJ_LOAF		1108
 #define	OBJ_BISCUIT		1109

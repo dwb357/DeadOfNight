@@ -2120,6 +2120,17 @@ message, respectively.
 ~
 P
 board
+#520
+drum handcrafted~
+a handcrafted drum~
+A handcrafted drum has been carelessly discarded.
+~
+~
+25 1610612752 24577 0
+4 3 3 0
+2 0 1
+L
+1
 #ZONE
 #400
 system objects~
