@@ -3070,10 +3070,13 @@ out of character goals.
 available to speak with Valasar and Sadis, to discuss the workings of 
 the clan.  Our purpose is to identify potential problems, and address 
 solutions.  The clan charter will also be discussed.  This is a 
-document which outlines the clan more specifically than the help file.
-Among other things, this document includes what is expected of its 
-members, and sponsor.  This need not be available outside the clan, but 
-is required before the clan will be created.
+document which outlines the inner workings of the clan more specifically
+than the help file.  Inner workings include, but are not restricted
+to: the differences between various aclan levels within the clan, and 
+a mechanism for change of leadership.  Among other things, this document
+includes what is expected of its members, and sponsor.  This need not be 
+available outside the clan, but is required before the clan will be
+created.
   Further, each of the aclan commands, unless the defaults are 
 sufficient, should have an associated aclan level requirement.  The max 
 aclan level is also alterable, if that is also needed to fit your 
