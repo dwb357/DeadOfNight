@@ -33,6 +33,7 @@
 #define HAVE_srand		1
 #define HAVE_getdtablesize	1
 #undef HAVE_sbrk		1
+#undef HAVE_end			1
 
 //
 // define existence of some fields

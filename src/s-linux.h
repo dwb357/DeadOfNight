@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-7 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/19 13:28:42 $
-*  $Revision: 1.7.12.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 //
@@ -32,7 +32,7 @@
 #define HAVE_inet_ntoa		1
 #define HAVE_srand		1
 #define HAVE_getdtablesize	1
-
+#if !defined(__GLIBC__) || (__GLIBC__ < 2)
 #define HAVE_sbrk		1
 #define HAVE_end		1
 #endif
