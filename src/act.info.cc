@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/04/13 21:36:24 $
-*  $Revision: 1.106 $
+*  $Date: 1998/06/03 00:00:11 $
+*  $Revision: 1.107 $
  ***************************************************************************/
 
 #include "config.h"
@@ -956,338 +956,346 @@ void do_farlook(struct char_data *ch, char *argument, int)
 
 void do_look(struct char_data *ch, char *argument, int)
 {
-  char buffer[MAX_STRING_LENGTH];
-  char arg1[MAX_STRING_LENGTH];
-  char arg2[MAX_STRING_LENGTH];
-  char buf[256];
-  int keyword_no;
-  int j, bits, temp;
-  int numberofexits=0;
-  int door;
-  struct room_data *rp;
-  struct obj_data *tmp_object, *found_object;
-  struct char_data *tmp_char;
-  struct room_direction_data	*exitdata;
-  char *tmp_desc;
+    char buffer[MAX_STRING_LENGTH];
+    char arg1[MAX_STRING_LENGTH];
+    char arg2[MAX_STRING_LENGTH];
+    char buf[256];
+    int keyword_no;
+    int j, bits, temp;
+    int numberofexits=0;
+    int door;
+    struct room_data *rp;
+    struct obj_data *tmp_object, *found_object;
+    struct char_data *tmp_char;
+    struct room_direction_data	*exitdata;
+    char *tmp_desc;
   
-  if (!ch->desc)
-    return;
+    if (!ch->desc)
+	return;
 
-  rp = real_roomp(ch->in_room);
+    rp = real_roomp(ch->in_room);
   
-  if (GET_POS(ch) < POSITION_SLEEPING)
-    send_to_char("You can't see anything but stars!\n\r", ch);
-  else if (GET_POS(ch) == POSITION_SLEEPING)
-    send_to_char("You can't see anything, you're sleeping!\n\r", ch);
-  else if ( IS_AFFECTED(ch, AFF_BLIND) )
-    send_to_char("You can't see a damn thing, you're blinded!\n\r", ch);
-  else if (IS_DARK(ch->in_room) && !IS_IMMORTAL(ch) && 
-	   !IS_AFFECTED(ch, AFF_GREAT_SIGHT)
-	   && !IS_AFFECTED(ch, AFF_TRUE_SIGHT)) {
-    send_to_char("It is very dark in here...\n\r", ch);
-    if (IS_AFFECTED(ch, AFF_INFRAVISION)) {
-      list_char_in_room(rp->people, ch);
-    }
-  } else {
+    if (GET_POS(ch) < POSITION_SLEEPING)
+	send_to_char("You can't see anything but stars!\n\r", ch);
+    else if (GET_POS(ch) == POSITION_SLEEPING)
+	send_to_char("You can't see anything, you're sleeping!\n\r", ch);
+    else if ( IS_AFFECTED(ch, AFF_BLIND) )
+	send_to_char("You can't see a damn thing, you're blinded!\n\r", ch);
+    else if (IS_DARK(ch->in_room) && !IS_IMMORTAL(ch) && 
+	     !IS_AFFECTED(ch, AFF_GREAT_SIGHT)
+	     && !IS_AFFECTED(ch, AFF_TRUE_SIGHT)) {
+	send_to_char("It is very dark in here...\n\r", ch);
+	if (IS_AFFECTED(ch, AFF_INFRAVISION)) {
+	    list_char_in_room(rp->people, ch);
+	}
+    } else {
 
-    only_argument(argument, arg1);
+	only_argument(argument, arg1);
 
-    if(!strn_cmp(arg1, "at ", 3))
-    {
-      only_argument(argument+3, arg2);
-      keyword_no = 7;
-    }
-    else if(!strn_cmp(arg1, "in ", 3))
-    {
-      only_argument(argument+3, arg2);
-      keyword_no = 6;
-    }
-    else if(!str_cmp(arg1, "room"))
-    {
-      keyword_no = 9;
-    }
-    else if(!*arg1)
-    {
-      keyword_no = 8;
-    }
-    else
-    {
-      keyword_no = search_block(arg1, dirs, FALSE);
-    }
+	if(!strn_cmp(arg1, "at ", 3))
+	{
+	    only_argument(argument+3, arg2);
+	    keyword_no = 7;
+	}
+	else if(!strn_cmp(arg1, "in ", 3))
+	{
+	    only_argument(argument+3, arg2);
+	    keyword_no = 6;
+	}
+	else if(!str_cmp(arg1, "room"))
+	{
+	    keyword_no = 9;
+	}
+	else if(!*arg1)
+	{
+	    keyword_no = 8;
+	}
+	else
+	{
+	    keyword_no = search_block(arg1, dirs, FALSE);
+	}
 
-    if (keyword_no == -1) {
-      keyword_no = 7;
-      only_argument(argument, arg2);
-    }
+	if (keyword_no == -1) {
+	    keyword_no = 7;
+	    only_argument(argument, arg2);
+	}
     
 
-    tmp_object = 0;
-    tmp_char	 = 0;
-    tmp_desc	 = 0;
+	tmp_object = 0;
+	tmp_char	 = 0;
+	tmp_desc	 = 0;
     
-    switch(keyword_no) {
-      /* look <dir> */
-    case 0 :
-    case 1 :
-    case 2 : 
-    case 3 : 
-    case 4 :
-    case 5 : {   
-      struct room_direction_data	*exitp;
-      exitp = EXIT(rp, keyword_no);
-      if (exitp) {
-	if (exitp->general_description) {
-	  send_to_char(exitp-> general_description, ch);
-	  send_to_char("\n\r", ch);
-	} else {
-	  send_to_char("You see nothing special.\n\r", ch);
-	}
-	
-	if (IS_SET(exitp->exit_info, EX_CLOSED) && 
-	    (exitp->keyword)) {
-	  if (!IS_SET(exitp->exit_info, EX_SECRET)) {
-	      print_ch(ch, "The %s is closed.\n\r", 
-		       fname(exitp->keyword));
-	  } 
-	} else {
-	  if (IS_SET(exitp->exit_info, EX_ISDOOR) &&
-	      exitp->keyword) {
-	      print_ch(ch, "The %s is open.\n\r",
-		       fname(exitp->keyword));
-	  }
-	}
-      } else {
-	send_to_char("You see nothing special.\n\r", ch);
-      }
-      if (IS_IMMORTAL(ch) || IS_AFFECTED(ch, AFF_GREAT_SIGHT)) {
-	struct room_data	*rp;
-	print_ch(ch, "You look %swards.\n\r", dirs[keyword_no]);
-	if (!exitp || !exitp->to_room) {
-	  send_to_char("You see nothing special.",ch);
-	  return;
-	}
-	rp = real_roomp(exitp->to_room);
-	if (!rp) {
-	  send_to_char("You see swirling chaos.\n\r", ch);
-	  print_slog("Character is in room %ld with FAULTY exits!",
-		      ch->in_room);
-	} else if(exitp) {
-	  sprintf(buffer, "%ld look", exitp->to_room);
-	  do_at(ch, buffer, 0);
-	} else {
-	  send_to_char("You see nothing special.\n\r", ch);
-	}
-      }
-    }
-      break;
-      
-      /* look 'in'	*/
-    case 6: {
-      if (*arg2) {
-	/* Item carried */
-	bits = generic_find(arg2, FIND_OBJ_INV | FIND_OBJ_ROOM |
-			    FIND_OBJ_EQUIP, ch, &tmp_char, &tmp_object);
-	
-	if (bits) {		/* Found something */
-	  if (GET_ITEM_TYPE(tmp_object)== ITEM_DRINKCON) 	{
-	    if (tmp_object->value[1] <= 0) {
-	      act("It is empty.", FALSE, ch, 0, 0, TO_CHAR);
-	    } else {
-	      temp=((tmp_object->value[1]*3)/tmp_object->value[0]);
-	      print_ch(ch,"It's %sfull of a %s liquid.\n\r",
-		       fullness[temp],color_liquid[tmp_object->value[2]]);
-	    }
-	  } else if (GET_ITEM_TYPE(tmp_object) == ITEM_CONTAINER) {
-	    if (!IS_SET(tmp_object->value[1],CONT_CLOSED)) {
-	      send_to_char(fname(OBJ_NAME(tmp_object)), ch);
-	      switch (bits) {
-	      case FIND_OBJ_INV :
-		send_to_char(" (carried) : \n\r", ch);
-		break;
-	      case FIND_OBJ_ROOM :
-		send_to_char(" (here) : \n\r", ch);
-		break;
-	      case FIND_OBJ_EQUIP :
-		send_to_char(" (used) : \n\r", ch);
-		break;
-	      }
-	      list_obj_in_heap(tmp_object->contains, ch);
-	    } else
-	      send_to_char("It is closed.\n\r", ch);
-	  } else {
-	    send_to_char("That is not a container.\n\r", ch);
-	  }
-	} else {		/* wrong argument */
-	  send_to_char("You do not see that item here.\n\r", ch);
-	}
-      } else {			/* no argument */
-	send_to_char("Look in what?!\n\r", ch);
-      }
-    }
-      break;
-      
-      /* look 'at'	*/
-    case 7 : {
-      if (*arg2) {
-	bits = generic_find(arg2, FIND_OBJ_INV | FIND_OBJ_ROOM |
-			    FIND_OBJ_EQUIP | FIND_CHAR_ROOM, 
-			    ch, &tmp_char, &found_object);
-	if (tmp_char) {
-	  show_char_to_char(tmp_char, ch, 1, 1);
-	  if (ch != tmp_char) {
-	    act("$n looks at you.", TRUE, ch, 0, tmp_char, TO_VICT);
-	    act("$n looks at $N.", TRUE, ch, 0, tmp_char, TO_NOTVICT);
-	  }
-	  return;
-	}
-	/* 
-	   Search for Extra Descriptions in room and items 
-	   */
-	
-	/* Extra description in room?? */
-	tmp_desc = find_ex_description(arg2, 
-					 rp->ex_description);
-	  if (tmp_desc) {
-	    page_string(ch->desc, tmp_desc, 1);
-	    return; 
-	  }
-	
-	/* extra descriptions in items */
-	
-	/* Equipment Used */
-	  for (j = 0; j< MAX_WEAR ; j++) {
-	    if (ch->equipment[j] && CAN_SEE_OBJ(ch,ch->equipment[j])) {
-		tmp_desc = find_ex_description(arg2, 
-				       ch->equipment[j]->ex_description);
-		if (tmp_desc) {
-		  page_string(ch->desc, tmp_desc, 1);
-		  return;
+	switch(keyword_no) {
+	    /* look <dir> */
+	case 0 :
+	case 1 :
+	case 2 : 
+	case 3 : 
+	case 4 :
+	case 5 : {   
+	    struct room_direction_data	*exitp;
+	    exitp = EXIT(rp, keyword_no);
+	    if (IS_IMMORTAL(ch) || IS_AFFECTED(ch, AFF_GREAT_SIGHT)) {
+		struct room_data	*rp;
+		print_ch(ch, "You look %swards.\n\r", dirs[keyword_no]);
+		if (!exitp || !exitp->to_room) {
+		    send_to_char("You see nothing special.",ch);
+		    return;
+		}
+		rp = real_roomp(exitp->to_room);
+		if (!rp) {
+		    send_to_char("You see swirling chaos.\n\r", ch);
+		    print_slog("Character is in room %ld with FAULTY exits!",
+			       ch->in_room);
+		} else if(exitp) {
+		    /* a location has been found. */
+		    dword original_loc = ch->in_room;
+		    char_from_room(ch);
+		    char_to_room(ch, exitp->to_room);
+
+		    do_look(ch, "", 0);
+
+		    char_from_room(ch);
+		    char_to_room(ch, original_loc);
+		} else {
+		    send_to_char("You see nothing special.\n\r", ch);
 		}
 	    }
-	  }
-
-	/* In inventory */
-	  for(tmp_object = ch->carrying; 
-	      tmp_object ; 
-	      tmp_object = tmp_object->next_content) {
-	    if (CAN_SEE_OBJ(ch, tmp_object)) {
-	      tmp_desc = find_ex_description(arg2, 
-					     tmp_object->ex_description);
-	      if (tmp_desc) {
-		page_string(ch->desc, tmp_desc, 1);
-		return;
-	      }
-	    }
-	  }
-
-	/* Object In room */
-	  for(tmp_object = rp->contents; 
-	      tmp_object ; 
-	      tmp_object = tmp_object->next_content) {
-	    if (CAN_SEE_OBJ(ch, tmp_object)) {
-	      tmp_desc = find_ex_description(arg2, 
-					     tmp_object->ex_description);
-	      if (tmp_desc) {
-		page_string(ch->desc, tmp_desc, 1);
-		return;
-	      }
-	    }
-	  }
-
-	/* wrong argument */
-	if (bits) {		/* If an object was found */
-	    show_obj_to_char(found_object, ch, 5); 
-	  /* Find hum, glow etc */
-	} else {
-	  send_to_char("You do not see that here.\n\r", ch);
-	}
-      } else {
-	/* no argument */	
-	send_to_char("Look at what?\n\r", ch);
-      }
-    }
-      break;
-      
-      /* look ''		*/ 
-    case 8 : {
-      send_to_char(rp->name, ch);
-      if (IS_IMMORTAL(ch)) {
-	print_ch(ch, " [%d]\n\r", rp->number); /* rm #'s */
-        print_ch(ch, "Sector: %s\n\r", sector_types[rp->sector_type]);
-        send_to_char("Roomflags: ",ch);
-	sprintbit((long) rp->room_flags, room_bits, buf);
-	send_to_char(buf, ch);
-      }
-      send_to_char("\n\r", ch);
-      if (!IS_SET(ch->flags, PLR_BRIEF))
-	send_to_char(rp->description, ch);
-
-      if(IS_SET(ch->flags, PLR_AUTOEXIT))
-      {
-	*buf = '\0';
-	for (door = 0; door <= 5; door++) {
-	  exitdata = EXIT(rp,door);
-	  if (exitdata) {
-	    if (exitdata->to_room != NOWHERE &&
-		(!IS_SET(exitdata->exit_info, EX_SECRET) ||
-		 !IS_SET(exitdata->exit_info, EX_CLOSED)))
+	    else if (exitp) 
 	    {
-		if(numberofexits++ == 0)
-		    print_ch(ch, "%sExits:", UseColor(ch, ANSI_ORANGE));
-		    
-		print_ch(ch, "  %s%s", 
-			 dirs[door],
-			 IS_SET(exitdata->exit_info, EX_CLOSED)
-			     ? " (closed)" : "");
+		if (exitp->general_description) {
+		    send_to_char(exitp-> general_description, ch);
+		    send_to_char("\n\r", ch);
+		}
+		else
+		    send_to_char("You see nothing special.\n\r", ch);
+	
+		if (IS_SET(exitp->exit_info, EX_CLOSED) && 
+		    (exitp->keyword)) {
+		    if (!IS_SET(exitp->exit_info, EX_SECRET)) {
+			print_ch(ch, "The %s is closed.\n\r", 
+				 fname(exitp->keyword));
+		    } 
+		} else {
+		    if (IS_SET(exitp->exit_info, EX_ISDOOR) &&
+			exitp->keyword) {
+			print_ch(ch, "The %s is open.\n\r",
+				 fname(exitp->keyword));
+		    }
+		}
 	    }
-	  }
+	    else
+		send_to_char("You see nothing special.\n\r", ch);
 	}
-	send_to_char("\n\r", ch);
-	if (numberofexits>0) {
-	  if (CheckColor(ch))
-	    send_to_char(ANSI_NORMAL,ch);
+	break;
+      
+	/* look 'in'	*/
+	case 6: {
+	    if (*arg2) {
+		/* Item carried */
+		bits = generic_find(arg2, FIND_OBJ_INV | FIND_OBJ_ROOM |
+				    FIND_OBJ_EQUIP, ch, &tmp_char, &tmp_object);
+	
+		if (bits) {		/* Found something */
+		    if (GET_ITEM_TYPE(tmp_object)== ITEM_DRINKCON) 	{
+			if (tmp_object->value[1] <= 0) {
+			    act("It is empty.", FALSE, ch, 0, 0, TO_CHAR);
+			} else {
+			    temp=((tmp_object->value[1]*3)/tmp_object->value[0]);
+			    print_ch(ch,"It's %sfull of a %s liquid.\n\r",
+				     fullness[temp],color_liquid[tmp_object->value[2]]);
+			}
+		    } else if (GET_ITEM_TYPE(tmp_object) == ITEM_CONTAINER) {
+			if (!IS_SET(tmp_object->value[1],CONT_CLOSED)) {
+			    send_to_char(fname(OBJ_NAME(tmp_object)), ch);
+			    switch (bits) {
+			    case FIND_OBJ_INV :
+				send_to_char(" (carried) : \n\r", ch);
+				break;
+			    case FIND_OBJ_ROOM :
+				send_to_char(" (here) : \n\r", ch);
+				break;
+			    case FIND_OBJ_EQUIP :
+				send_to_char(" (used) : \n\r", ch);
+				break;
+			    }
+			    list_obj_in_heap(tmp_object->contains, ch);
+			} else
+			    send_to_char("It is closed.\n\r", ch);
+		    } else {
+			send_to_char("That is not a container.\n\r", ch);
+		    }
+		} else {		/* wrong argument */
+		    send_to_char("You do not see that item here.\n\r", ch);
+		}
+	    } else {			/* no argument */
+		send_to_char("Look in what?!\n\r", ch);
+	    }
 	}
-	else {
-	  if (CheckColor(ch)) {
-	    send_to_char(ANSI_RED,ch);
-	    send_to_char("Exits: none!\n\r",ch);
-	    send_to_char(ANSI_NORMAL,ch);
-	  }
-	  else
-	    send_to_char("Exits: none!\n\r",ch);
-	}
-      }
+	break;
       
-      list_obj_in_room(rp->contents, ch);
-      list_char_in_room(rp->people, ch);
-      
-    }
-      break;
-      
-      /* wrong arg	*/
-    case -1 : 
-      send_to_char("Sorry, I didn't understand that!\n\r", ch);
-      break;
-      
-      /* look 'room' */
-    case 9 : {
-      
-      send_to_char(rp->name, ch);
-      if (IS_IMMORTAL(ch)) {
-	print_ch(ch, " [%d] ", rp->number); /* rm #'s */
-	sprintbit((long) rp->room_flags, room_bits, buf);
-	send_to_char(buf, ch);
-      }
-      send_to_char("\n\r", ch);
-      send_to_char(rp->description, ch);
+	/* look 'at'	*/
+	case 7 : {
+	    if (*arg2) {
+		bits = generic_find(arg2, FIND_OBJ_INV | FIND_OBJ_ROOM |
+				    FIND_OBJ_EQUIP | FIND_CHAR_ROOM, 
+				    ch, &tmp_char, &found_object);
+		if (tmp_char) {
+		    show_char_to_char(tmp_char, ch, 1, 1);
+		    if (ch != tmp_char) {
+			act("$n looks at you.", TRUE, ch, 0, tmp_char, TO_VICT);
+			act("$n looks at $N.", TRUE, ch, 0, tmp_char, TO_NOTVICT);
+		    }
+		    return;
+		}
+		/* 
+		   Search for Extra Descriptions in room and items 
+		*/
+	
+		/* Extra description in room?? */
+		tmp_desc = find_ex_description(arg2, 
+					       rp->ex_description);
+		if (tmp_desc) {
+		    page_string(ch->desc, tmp_desc, 1);
+		    return; 
+		}
+	
+		/* extra descriptions in items */
+	
+		/* Equipment Used */
+		for (j = 0; j< MAX_WEAR ; j++) {
+		    if (ch->equipment[j] && CAN_SEE_OBJ(ch,ch->equipment[j])) {
+			tmp_desc = find_ex_description(arg2, 
+						       ch->equipment[j]->ex_description);
+			if (tmp_desc) {
+			    page_string(ch->desc, tmp_desc, 1);
+			    return;
+			}
+		    }
+		}
 
-      list_obj_in_room(rp->contents, ch);
-      list_char_in_room(rp->people, ch);
+		/* In inventory */
+		for(tmp_object = ch->carrying; 
+		    tmp_object ; 
+		    tmp_object = tmp_object->next_content) {
+		    if (CAN_SEE_OBJ(ch, tmp_object)) {
+			tmp_desc = find_ex_description(arg2, 
+						       tmp_object->ex_description);
+			if (tmp_desc) {
+			    page_string(ch->desc, tmp_desc, 1);
+			    return;
+			}
+		    }
+		}
+
+		/* Object In room */
+		for(tmp_object = rp->contents; 
+		    tmp_object ; 
+		    tmp_object = tmp_object->next_content) {
+		    if (CAN_SEE_OBJ(ch, tmp_object)) {
+			tmp_desc = find_ex_description(arg2, 
+						       tmp_object->ex_description);
+			if (tmp_desc) {
+			    page_string(ch->desc, tmp_desc, 1);
+			    return;
+			}
+		    }
+		}
+
+		/* wrong argument */
+		if (bits) {		/* If an object was found */
+		    show_obj_to_char(found_object, ch, 5); 
+		    /* Find hum, glow etc */
+		} else {
+		    send_to_char("You do not see that here.\n\r", ch);
+		}
+	    } else {
+		/* no argument */	
+		send_to_char("Look at what?\n\r", ch);
+	    }
+	}
+	break;
       
+	/* look ''		*/ 
+	case 8 : {
+	    send_to_char(rp->name, ch);
+	    if (IS_IMMORTAL(ch)) {
+		print_ch(ch, " [%d]\n\r", rp->number); /* rm #'s */
+		print_ch(ch, "Sector: %s\n\r", sector_types[rp->sector_type]);
+		send_to_char("Roomflags: ",ch);
+		sprintbit((long) rp->room_flags, room_bits, buf);
+		send_to_char(buf, ch);
+	    }
+	    send_to_char("\n\r", ch);
+	    if (!IS_SET(ch->flags, PLR_BRIEF))
+		send_to_char(rp->description, ch);
+
+	    if(IS_SET(ch->flags, PLR_AUTOEXIT))
+	    {
+		*buf = '\0';
+		for (door = 0; door <= 5; door++) {
+		    exitdata = EXIT(rp,door);
+		    if (exitdata) {
+			if (exitdata->to_room != NOWHERE &&
+			    (!IS_SET(exitdata->exit_info, EX_SECRET) ||
+			     !IS_SET(exitdata->exit_info, EX_CLOSED)))
+			{
+			    if(numberofexits++ == 0)
+				print_ch(ch, "%sExits:", UseColor(ch, ANSI_ORANGE));
+		    
+			    print_ch(ch, "  %s%s", 
+				     dirs[door],
+				     IS_SET(exitdata->exit_info, EX_CLOSED)
+				     ? " (closed)" : "");
+			}
+		    }
+		}
+		send_to_char("\n\r", ch);
+		if (numberofexits>0) {
+		    if (CheckColor(ch))
+			send_to_char(ANSI_NORMAL,ch);
+		}
+		else {
+		    if (CheckColor(ch)) {
+			send_to_char(ANSI_RED,ch);
+			send_to_char("Exits: none!\n\r",ch);
+			send_to_char(ANSI_NORMAL,ch);
+		    }
+		    else
+			send_to_char("Exits: none!\n\r",ch);
+		}
+	    }
+      
+	    list_obj_in_room(rp->contents, ch);
+	    list_char_in_room(rp->people, ch);
+      
+	}
+	break;
+      
+	/* wrong arg	*/
+	case -1 : 
+	    send_to_char("Sorry, I didn't understand that!\n\r", ch);
+	    break;
+      
+	    /* look 'room' */
+	case 9 : {
+      
+	    send_to_char(rp->name, ch);
+	    if (IS_IMMORTAL(ch)) {
+		print_ch(ch, " [%d] ", rp->number); /* rm #'s */
+		sprintbit((long) rp->room_flags, room_bits, buf);
+		send_to_char(buf, ch);
+	    }
+	    send_to_char("\n\r", ch);
+	    send_to_char(rp->description, ch);
+
+	    list_obj_in_room(rp->contents, ch);
+	    list_char_in_room(rp->people, ch);
+      
+	}
+	break;
+	}
     }
-      break;
-    }
-  }
 }
 
 /* end of look */
