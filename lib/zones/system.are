@@ -1465,5 +1465,52 @@ A small bag.
 15 0 16385 0
 50 0 0 0
 2 2 1
+#489
+bottle vodka~
+a bottle of absolute vodka~
+a bottle of absolute vodka is here begging to be drank~
+~
+17 0 16385 0
+25 25 5 0
+25 1 1
+#490
+pizza slice~
+A slice of pizza~
+A slice of pizza is here looking very tasty~
+~
+19 0 1 0
+15 0 0 0
+1 12 3
+#491
+clue~
+a very obvious clue~
+You see a small piece of paper that looks important.~
+~
+12 65 16385 0
+0 0 0 0
+1 0 -1
+E
+clue~
+The butler did it~
+#492
+donut~
+a powdered donut~
+A powdered donut is here, waiting for a cityguard.
+~
+~
+19 0 0 0
+1 0 0 0
+1 10 1
+#493
+life~
+an insignificant life~
+You see an insignificant detail on the ground.  Perhaps it's a life?~
+~
+8 65 1 0
+0 0 0 0
+1 10000 -1
+E
+clue~
+The butler did it~
 #ZONE
 #SHOPS
