@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/06/07 22:01:50 $
-*  $Revision: 1.89.2.4 $
+*  $Date: 2002/06/12 08:32:19 $
+*  $Revision: 1.90 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -127,7 +127,7 @@ public:
     GAMEDATA GlobalIdent() const{
         return mGlobalIdent;
     }
-    virtual void affect_modify(byte loc, long mod, long bitv, bool add) = 0;
+    virtual void affect_modify(byte loc, long mod, long bitv, bool add);
     static long currentMax;
     static map<GAMEDATA, game_data*> game_hash; 
     static game_data* FindGame(GAMEDATA in) {

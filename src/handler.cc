@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:12 $
-*  $Revision: 1.72 $
+*  $Author: smith $
+*  $Date: 2002/06/22 06:40:46 $
+*  $Revision: 1.73 $
  ************************************************************************* */
 
 #include "system.h"
@@ -43,6 +43,12 @@
 #include "occur.h"
 #include "periodic.h"
 #include <cstdarg>
+
+void game_data::affect_modify(byte loc, long mod, long bitv, bool add) {
+    // If this gets called it almost certainly means someone has applied
+    // an affect to something after its died.  
+    log("affect_modify stub called - see code for details.");
+}
 
 void char_data::affect_modify(byte loc, long mod,
                    long bitv, bool add) {
