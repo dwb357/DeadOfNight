@@ -33,37 +33,6 @@ D2
 ~
 1 -1 1174
 S
-#1176
-Entrance to the Shapeshifter Guild.~
-  The walls to this room have been painted with what appears to be a
-motley of colors untill you look up.  You then realize that the colors
-make up the chest of the fabeled Rainbow Dragon, the largest and most
-lethal of all the dragons, and the ceiling shows the head looking right
-at you.  You also notice that the guard standing in front of you is
-wearing a motley colored tunic and is also looking right at you. 
-~
-21 588 1
-D0
-~
-~
-1 -1 7236
-D3
-~
-~
-1 -1 1177
-S
-#1177
-Shapeshifter Guildmaster's Room~
-  The walls of this room are chillingly bare of decoration.
-You realize that the man in front of you could shift into anything
-he chose by just thinking about the monster. 
-~
-21 588 1
-D1
-~
-~
-1 -1 1176
-S
 #1178
 Entrance to Paladin's Guild~
   This area is immaculately clean!  There are pews and an altar
@@ -820,22 +789,6 @@ of his features as he turns to face you.
 8 8 2
 P
 shifter_guildmasters
-#1188
-Eldor mid shifter guildmaster~
-Eldor~
-Eldor, the shifter guildmaster, melds in and out of the background.
-~
-Your guildmaster looks remarkably normal, though you know this plain
-exterior hides a master of the art of skin change. He is wearing a
-woven tunic made of fine animal hair, and you notice a subtle altering
-of his features as he turns to face you.
-~
-3 0 1000 A 1
-35 -8 -8 980 4d4+21
--1 7000 160000 5
-8 8 2
-P
-shifter_guildmasters
 #OBJECTS
 #ZONE
 #692
@@ -854,7 +807,6 @@ M 0 1184 1 1193
 M 0 1185 1 1193
 M 0 1186 1 1193
 M 0 1187 1 1175                         Agara - shifter guildmaster
-M 0 1188 1 1177                         Eldor - shifter guildmaster
 M 0 1183 4 1188       Honor Tw sq
 S
 #SHOPS

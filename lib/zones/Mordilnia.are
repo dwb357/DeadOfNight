@@ -999,7 +999,7 @@ to the south of you.
 D2
 ~
 ~
-1 -1 2613
+1 -1 1542
 D3
 ~
 ~
@@ -1817,6 +1817,37 @@ D3
 gate~
 1 -1 1511
 S
+#1542
+Entrance to the Shapeshifter Guild.~
+  The walls to this room have been painted with what appears to be a
+motley of colors untill you look up.  You then realize that the colors
+make up the chest of the fabeled Rainbow Dragon, the largest and most
+lethal of all the dragons, and the ceiling shows the head looking right
+at you.  You also notice that the guard standing in front of you is
+wearing a motley colored tunic and is also looking right at you. 
+~
+21 588 1
+D0
+~
+~
+1 -1 1502
+D3
+~
+~
+1 -1 1543
+S
+#1543
+Shapeshifter Guildmaster's Room~
+  The walls of this room are chillingly bare of decoration.
+You realize that the man in front of you could shift into anything
+he chose by just thinking about the monster. 
+~
+21 588 1
+D1
+~
+~
+1 -1 1542
+S
 #MOBILES
 #1450
 jinchin mid mage guildmaster~
@@ -2344,6 +2375,22 @@ The fence scratches his chin and looks at you warily.
 10 9 12 90 1d10+2
 200 6666
 7 7 1
+#1484
+Eldor mid shifter guildmaster~
+Eldor~
+Eldor, the shifter guildmaster, melds in and out of the background.
+~
+Your guildmaster looks remarkably normal, though you know this plain
+exterior hides a master of the art of skin change. He is wearing a
+woven tunic made of fine animal hair, and you notice a subtle altering
+of his features as he turns to face you.
+~
+3 0 1000 A 1
+35 -8 -8 980 4d4+21
+-1 7000 160000 5
+8 8 2
+P
+shifter_guildmasters
 #OBJECTS
 #1450
 tool picks lock~
@@ -2862,6 +2909,7 @@ M 0 1467 1 1456                       Manshoon - psionist guildguard
 D 0 1494 0 2		Door to Thieves Guild
 M 0 1483 1 1494       Fence
 E 1 1482 1 17          holds dark metal key
+M 0 1484 1 1543                         Eldor - shifter guildmaster
 S
 #SHOPS
 #1458~
