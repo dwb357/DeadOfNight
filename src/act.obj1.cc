@@ -5,8 +5,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/26 10:23:35 $
-*  $Revision: 1.44 $
+*  $Date: 2002/02/18 01:12:27 $
+*  $Revision: 1.45 $
 ************************************************************************* */
 
 #include "config.h"
@@ -730,6 +730,8 @@ int clearpath(char_data *ch, int room, int direc) {
 }
 
 bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide) {
+    room_data*	rp=real_roomp(vict->in_room);
+
     if (IS_OBJ_STAT(obj, ITEM_NODROP) && !IS_IMMORTAL(ch)) {
         send_to_char("You can't let go of it, it must be CURSED!\n\r", ch);
         return false;
@@ -756,6 +758,14 @@ bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide) {
 
     obj_from_char(obj);
     obj_to_char(obj, vict);
+
+    if( !IS_PC( vict ) &&
+	rp &&
+	obj->type_flag == ITEM_KEY &&
+	IS_SET( rp->room_flags, PEACEFUL ) )
+	print_log("%s just gave %s to a mob in a peace room.",
+		GET_REAL_NAME(ch), OBJ_NAME( obj ) );
+	
 
     if(!hide) {
         act("$n gives $p to $N.", 1, ch, obj, vict, TO_NOTVICT);
