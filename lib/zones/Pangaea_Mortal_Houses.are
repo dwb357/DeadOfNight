@@ -46,7 +46,7 @@ D5
 ~
 3 0 7952
 P
-house -limited=50 -normal=18 ugluk
+house ugluk
 S
 #7949
 A bedroom~
@@ -60,7 +60,7 @@ D4
 ~
 3 0 7952
 P
-house -limited=50 -normal=18 Luther
+house Luther
 S
 #7950
 Vilas Road~
@@ -397,7 +397,7 @@ D2
 ~
 3 0 7952
 P
-house -limited=50 -normal=18 holli
+house holli
 S
 #7965
 A bedroom~
@@ -411,7 +411,7 @@ D0
 ~
 3 0 7953
 P
-house -limited=50 -normal=18 seth
+house seth
 S
 #7966
 2152 Vilas Road~
@@ -806,7 +806,7 @@ D0
 ~
 3 0 7955
 P
-house -limited=50 -normal=18 mo
+house mo
 S
 #7984
 A bedroom~
@@ -966,9 +966,9 @@ D3
 ~
 0 0 7977
 P
-house -limited=50 -normal=18 aviendah
+house aviendah
 P
-house -limited=50 -normal=18 nhan
+house nhan
 S
 #7997
 A bedroom~
@@ -994,7 +994,7 @@ D2
 ~
 3 0 7980
 P
-house -limited=50 -normal=18 elsdragon
+house elsdragon
 S
 #7999
 A bedroom~
