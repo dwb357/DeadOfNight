@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/28 15:08:46 $
-*  $Revision: 1.93 $
+*  $Date: 2002/10/29 13:53:56 $
+*  $Revision: 1.94 $
  */
 
 #include "system.h"
@@ -204,7 +204,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         /* The new easy monsters */
 
         GETN(lev);
-        GET_LEVEL(mob, WARRIOR_LEVEL_IND) = lev;
+        SET_LEVEL(mob, WARRIOR_LEVEL_IND, lev);
 
         SetAttributes(mob);
 
@@ -298,7 +298,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         /* The new easy monsters */
 
         GETN(lev);
-        GET_LEVEL(mob, WARRIOR_LEVEL_IND) = lev;
+        SET_LEVEL(mob, WARRIOR_LEVEL_IND, lev);
         /* lets give these guys some random stats to make things interesting */
         if(lev<10) {
             mob->abilities.str  = number(9,13);
@@ -491,7 +491,8 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         GETN(mob->clss);
         mob->clss = 0;
 
-        GETN(GET_LEVEL(mob, WARRIOR_LEVEL_IND));
+        GETN(lev);
+	SET_LEVEL(mob, WARRIOR_LEVEL_IND, lev);
 
         GETN(cnt);
         mob->birth = time(0);
@@ -552,6 +553,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
     /* make sure max level is recorded correctly */
     SET_MAX_LEVEL(mob);
     SET_MOB_LEVEL(mob);
+
     // Level Dependence so moved here;
     SetRacialAttribs(mob);
 

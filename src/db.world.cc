@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/29 13:54:03 $
-*  $Revision: 1.74 $
+*  $Date: 2002/10/29 17:44:11 $
+*  $Revision: 1.75 $
  */
 
 #include "system.h"
@@ -31,6 +31,8 @@
 #include "vnum.h"
 #include "util_num.h"
 #include "multiclass.h"
+#include "smart_mobs.h"
+#include "spec.h"
 
 #define QUEUE_RESETS	1
 
@@ -1060,14 +1062,29 @@ room_data::~room_data(void) {
 void randomize_mob(char_data* mob)
 {
     /* randomize attributes 10% so everything isn't the same */
-    int random = number(80, 120);
+    int random = number(90, 110);
 
-    mob->level[WARRIOR_LEVEL_IND] = (mob->level[WARRIOR_LEVEL_IND]
-				     * random / 100);
-    SET_MAX_LEVEL(mob);
+    // a few mobs shouldn't have their levels tweaked, probably should
+    // add a flag for this or something
+    if(!MobHasProc(mob, mage_guildmasters) &&
+       !MobHasProc(mob, cleric_guildmasters) &&
+       !MobHasProc(mob, thief_guildmasters) &&
+       !MobHasProc(mob, warrior_guildmasters) &&
+       !MobHasProc(mob, paladin_guildmasters) &&
+       !MobHasProc(mob, druid_guildmasters) &&
+       !MobHasProc(mob, psi_guildmasters) &&
+       !MobHasProc(mob, ranger_guildmasters) &&
+       !MobHasProc(mob, shifter_guildmasters) &&
+       !MobHasProc(mob, bard_guildmasters) &&
+       !MobHasProc(mob, RepairGuy) &&
+       !MobHasProc(mob, WeaponGuy))
+    {
+	SET_LEVEL(mob, WARRIOR_LEVEL_IND,
+		  max(GET_LEVEL(mob, WARRIOR_LEVEL_IND) * random / 100, 1));
 
-    SetRacialAttribs(mob);
-    SetAttributes(mob);
+	SetRacialAttribs(mob);
+	SetAttributes(mob);
+    }
 
     mob->max_hit = max(mob->max_hit * random / 100, 1);
     mob->hit = mob->max_hit;

@@ -4,8 +4,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 23:01:48 $
-*  $Revision: 1.40 $
+*  $Date: 2002/10/27 13:40:04 $
+*  $Revision: 1.41 $
 */
 
 #include "system.h"
@@ -101,6 +101,7 @@ void SwitchStuff( char_data *giver, char_data *taker) {
             taker->high_level[j] = giver->high_level[j];
         }
         SET_MAX_LEVEL(taker);
+	SET_MOB_LEVEL(taker);
 
         // reset racial abilities, some may be level-specific
         SetRacialAttribs(taker);

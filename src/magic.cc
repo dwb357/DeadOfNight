@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 02:00:16 $
-*  $Revision: 1.166 $
+*  $Date: 2002/10/23 22:40:15 $
+*  $Revision: 1.167 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1337,11 +1337,10 @@ void spell_resurrection(SPELL_ARGS) {
             }
 
             tmp_ch->exp = tmp_ch->res_info.exp;
-            GET_LEVEL(tmp_ch, (int) tmp_ch->res_info.clss) =
-                tmp_ch->res_info.level;
+            SET_LEVEL(tmp_ch, (int) tmp_ch->res_info.clss,
+		      tmp_ch->res_info.level);
             tmp_ch->res_info.valid = 0;
-            SET_MAX_LEVEL(tmp_ch);
-            SET_MOB_LEVEL(tmp_ch);
+
             add_char_to_hero_list(tmp_ch);
 
             tmp_ch->abilities.con -= 1;
@@ -2417,18 +2416,17 @@ void spell_animate_dead(SPELL_ARGS) {
              "%s is here, slowly animating\n\r",OBJ_SHORT(corpse).c_str());
     mob->long_descr = buf;
 
+    SET_LEVEL(mob, WARRIOR_LEVEL_IND, GET_MAX_LEVEL(ch));
+
+    // Level Dependence so recheck.
+    SetRacialAttribs(mob);
+
     mob->max_hit = dice((level+1),8);
     mob->hit = (int)(mob->max_hit/2);
-    mob->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
-    SET_MAX_LEVEL(mob);
-    SET_MOB_LEVEL(mob);
     mob->exp = 0;
 
     GET_RACE(mob) = RACE_UNDEAD;
     mob->sex = 0;
-
-    // Level Dependence so recheck.
-    SetRacialAttribs(mob);
 
     MakeCharmed(ch, mob, level, SPELL_ANIMATE_DEAD, -4, TRUE);
 
@@ -2503,8 +2501,7 @@ void spell_possession(SPELL_ARGS) {
     mob->hitroll=mob->damroll=GET_MAX_LEVEL(ch)/5;
     mob->damnodice=mob->damsizedice=GET_MAX_LEVEL(ch)/10;
     mob->mult_att=max(1, GET_MAX_LEVEL(ch)/10);
-    mob->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
-    mob->max_level = GET_MAX_LEVEL(ch);
+    SET_LEVEL(mob, WARRIOR_LEVEL_IND, GET_MAX_LEVEL(ch));
     mob->exp = 0;
 
     // level dependence so redone.
@@ -2617,10 +2614,8 @@ void spell_golem(SPELL_ARGS) {
     gol->hitroll=gol->damroll=armor/10;
     gol->damnodice=gol->damsizedice=GET_MAX_LEVEL(ch)/10;
     gol->mult_att=max(1, GET_MAX_LEVEL(ch)/15);
-    gol->level[WARRIOR_LEVEL_IND]=GET_MAX_LEVEL(ch);
+    SET_LEVEL(gol, WARRIOR_LEVEL_IND, GET_MAX_LEVEL(ch));
     gol->exp = 0;
-    SET_MAX_LEVEL(gol);
-    SET_MOB_LEVEL(gol);
     SetRacialAttribs(gol);
 
     act("$n waves $s hands over a pile of armor on the ground...",TRUE,ch,0,0,TO_ROOM);

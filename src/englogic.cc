@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:50 $
-*  $Revision: 1.37 $
+*  $Author: dwb $
+*  $Date: 2002/10/20 02:17:33 $
+*  $Revision: 1.38 $
 */
 
 #include "system.h"
@@ -70,9 +70,9 @@ int logic_skill_saves(int clss, char_data *ch, char_data *vict) {
     int save;
 
     save=60;
-    if(ch->level[clss]>GET_MAX_LEVEL(vict))
+    if(GET_LEVEL(ch, clss)>GET_MAX_LEVEL(vict))
         save=70;
-    else if(ch->level[clss]<GET_MAX_LEVEL(vict))
+    else if(GET_LEVEL(ch, clss)<GET_MAX_LEVEL(vict))
         save=40;
 
     if(GET_INT(ch)>GET_WIS(vict))

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/27 13:40:08 $
-*  $Revision: 1.64 $
+*  $Date: 2002/10/28 00:53:08 $
+*  $Revision: 1.65 $
 */
 #include "system.h"
 
@@ -748,17 +748,18 @@ public:
                 return;
             }
 
-	    SetObjectLevel(obj, GET_LEVEL(ch, WARRIOR_LEVEL_IND) - OBJ_LEVEL_SLOP);
+	    int level = GET_LEVEL(ch, WARRIOR_LEVEL_IND);
+	    SetObjectLevel(obj, level - OBJ_LEVEL_SLOP);
 
             obj->cost_per_day = (GetObjectLevel(obj) - 25) * 1000;
-            obj->cost = GetObjectLevel(obj) * 1000;
+            obj->cost = level * 1000;
             if(IS_SET(obj->wear_flags, ITEM_WEAR_OFFHAND)) {			// off-hand weapon
-                obj->value[1] = ((GetObjectLevel(obj) - 25) *
+                obj->value[1] = ((level - 25) *
                                  GET_SKILL(ch, SKILL_FORGE)
                                  / 1000);
                 obj->value[2] = obj->value[1];
             } else {			// primary weapon
-                obj->value[1] = ((GetObjectLevel(obj) - 25) *
+                obj->value[1] = ((level - 25) *
                                  GET_SKILL(ch, SKILL_FORGE) /
                                  500);
                 obj->value[2] = obj->value[1];
@@ -768,7 +769,7 @@ public:
 
             for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i) {
                 if(obj->affected[i].location == APPLY_HITNDAM)
-                    obj->affected[i].modifier = (GetObjectLevel(obj) - 50) / 20;
+                    obj->affected[i].modifier = (level - 50) / 20;
             }
 
             obj_to_char(obj, ch);

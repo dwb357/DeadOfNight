@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/10/24 11:39:25 $						  *
-*  $Revision: 1.185 $							  *
+*  $Date: 2002/10/26 05:21:39 $						  *
+*  $Revision: 1.186 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -2757,19 +2757,17 @@ int get_raw_con(char_data* ch)
 /* Gain maximum in various points */
 void advance_level(char_data *ch, int clss) {
     int add_hp;
+    int level = GET_LEVEL(ch, clss) + 1;
 
-    GET_LEVEL(ch, clss) += 1;
-
-    if(GET_LEVEL(ch, clss) > GET_HIGH_LEVEL(ch, clss)) {
-        GET_HIGH_LEVEL(ch, clss) = GET_LEVEL(ch, clss);
-
+    if(level > GET_HIGH_LEVEL(ch, clss)) 
+    {
         add_hp = con_app[GET_CON(ch)].hitp;
 
         switch(clss) {
 
         case MAGE_LEVEL_IND:
         case PSI_LEVEL_IND: {
-                if (GET_LEVEL(ch, clss) < 50)
+                if (level < 50)
                     add_hp += number(1, 8);
                 else
                     add_hp += 2;
@@ -2778,7 +2776,7 @@ void advance_level(char_data *ch, int clss) {
 
         case CLERIC_LEVEL_IND:
         case DRUID_LEVEL_IND: {
-                if (GET_LEVEL(ch, clss) < 50)
+                if (level < 50)
                     add_hp += number(1, 12);
                 else
                     add_hp += 3;
@@ -2787,7 +2785,7 @@ void advance_level(char_data *ch, int clss) {
 
         case THIEF_LEVEL_IND:
         case BARD_LEVEL_IND: {
-                if (GET_LEVEL(ch, clss) < 50)
+                if (level < 50)
                     add_hp += number(1, 16);
                 else
                     add_hp += 4;
@@ -2797,7 +2795,7 @@ void advance_level(char_data *ch, int clss) {
         case PALADIN_LEVEL_IND :
         case RANGER_LEVEL_IND :
         case SHIFTER_LEVEL_IND : {
-                if(GET_LEVEL(ch, clss) < 50)
+                if(level < 50)
                     add_hp += number(1, 20);
                 else
                     add_hp += 5;
@@ -2805,7 +2803,7 @@ void advance_level(char_data *ch, int clss) {
             break;
 
         case WARRIOR_LEVEL_IND : {
-                if (GET_LEVEL(ch, clss) < 50)
+                if (level < 50)
                     add_hp += number(1, 24);
                 else
                     add_hp += 6;
@@ -2843,11 +2841,10 @@ void advance_level(char_data *ch, int clss) {
 
         if (ch->spells_to_learn < 240)
             ch->spells_to_learn += max(2, wis_app[GET_WIS(ch)].bonus);
-
     }
 
-    SET_MAX_LEVEL(ch);
-    SET_MOB_LEVEL(ch);
+    SET_LEVEL(ch, clss, level);
+
     SetClassAttribs(ch);
 
     add_char_to_hero_list(ch);
@@ -2933,12 +2930,10 @@ void	CreateUndead(int room, int vnum)
     zombie->name.replace(0, 0, "corpse zombie ");
 
     // now tone 'em down a bit
-    for(int i = 0 ; i < MAX_LEVEL_IND ; ++i) {
-        int	l = mob->level[i] * UNDEAD_SCALE;
-        if(mob->level[i] && (l < 1))
-            l = 1;
-        if(l > zombie->level[i])
-            zombie->level[i] = l;
+    for(int i = 0 ; i < MAX_LEVEL_IND ; ++i) 
+    {
+	if(mob->level[i])
+	    zombie->level[i] = max(mob->level[i] * UNDEAD_SCALE, 1);
     }
     SET_MAX_LEVEL(zombie);
     SET_MOB_LEVEL(zombie);

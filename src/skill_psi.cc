@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/07/27 06:47:25 $
-*  $Revision: 1.61 $
+*  $Author: dwb $
+*  $Date: 2002/10/20 02:17:54 $
+*  $Revision: 1.62 $
 */
 #include "system.h"
 
@@ -473,9 +473,7 @@ void do_phantasmal_killer (COMMAND_ARGS) {
             killer->damsizedice = min(10, (GET_MAX_LEVEL(ch) + 9) / 10);
         killer->mult_att = min((GET_MAX_LEVEL(ch) + 9) / 10, 6);
         killer->exp = 0;
-        killer->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
-        SET_MAX_LEVEL(killer);
-        SET_MOB_LEVEL(killer);
+        SET_LEVEL(killer,WARRIOR_LEVEL_IND, GET_MAX_LEVEL(ch));
         SetRacialAttribs(killer);
         // they ain't got no mana so they can't be drained
         killer->max_mana -= GET_MAX_MANA(killer);

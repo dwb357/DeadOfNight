@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/20 02:17:33 $
-*  $Revision: 1.14 $
+*  $Date: 2002/10/22 02:00:15 $
+*  $Revision: 1.15 $
 */
 
 #include "system.h"
@@ -24,7 +24,8 @@ void init_skills(char_data *ch, int clss) {
 
     if(!(ch->clss & (1 << clss))) {
         ch->clss |= 1 << clss;
-        level = ch->level[clss] = GET_MAX_LEVEL(ch);
+        level = GET_MAX_LEVEL(ch);
+	SET_LEVEL(ch, clss, level);
 
         if(ch->skills.empty())
             SpaceForSkills(ch);

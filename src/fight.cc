@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/28 09:34:41 $
-*  $Revision: 1.283 $
+*  $Date: 2002/10/28 15:08:49 $
+*  $Revision: 1.284 $
 */
 
 #include "system.h"
@@ -1144,9 +1144,7 @@ void die(char_data *ch) {
         ch->res_info.exp = GET_EXP(ch);
 
         /* lose a level */
-        GET_LEVEL(ch, clss) = lev - 1;
-        SET_MAX_LEVEL(ch);
-        SET_MOB_LEVEL(ch);
+        SET_LEVEL(ch, clss, lev - 1);
 
         /* if we could gain before, set exp to 1 shy of gaining, otherwise 0 */
         if(GET_EXP(ch) > EXP_TO_LEVEL(ch, lev))

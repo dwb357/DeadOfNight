@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/27 13:39:48 $
-*  $Revision: 1.216 $
+*  $Date: 2002/10/28 15:08:42 $
+*  $Revision: 1.217 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1813,12 +1813,10 @@ void do_set(COMMAND_ARGS) {
 
         if(parm2 == -1) {
             for (parm2 = 0; parm2 <= MAX_LEVEL_IND; parm2++)
-                GET_LEVEL(mob, parm2) = parm;
+		SET_LEVEL(mob, parm2, parm);
         } else
-            GET_LEVEL(mob, parm2) = parm;
+            SET_LEVEL(mob, parm2, parm);
 
-        SET_MAX_LEVEL(mob);
-        SET_MOB_LEVEL(mob);
         update_speed(mob);
     } else if (is_abbrev(field, "sex")) {
         if (is_number(parmstr)) {
@@ -3048,16 +3046,13 @@ void do_start(char_data *ch) {
 
     if(!no_pscan && player_count++ < 1) {
         for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
-            GET_LEVEL(ch,i) = 1;
+            SET_LEVEL(ch, i, 1);
         ch->trust = MAX_TRUST;
         ch->god_cmds = ~0;
     } else
         StartLevels(ch);
 
     set_title(ch);
-
-    SET_MAX_LEVEL(ch);
-    SET_MOB_LEVEL(ch, GET_MAX_LEVEL(ch));
 
     if (ch->skills.empty())
         SpaceForSkills(ch);

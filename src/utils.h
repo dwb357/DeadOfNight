@@ -8,8 +8,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:07:32 $
-*  $Revision: 1.48 $
+*  $Date: 2002/10/22 02:00:21 $
+*  $Revision: 1.49 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -58,15 +58,58 @@ bool is_light(room_data* rp);
 
 #define RM_FLAGS(i)  ((real_roomp(i))?real_roomp(i)->room_flags:0)
 
-#define GET_LEVEL(ch, i)   ((ch)->level[i])
+inline void SET_MAX_LEVEL(char_data* ch, int l = -1) {
+    if(l <= 0)
+    {
+	for(int i = 0 ; i < MAX_LEVEL_IND ; ++i)
+	    if(ch->level[i] > l)
+		l = ch->level[i];
+    }
 
-#define GET_HIGH_LEVEL(ch, i)	((ch)->high_level[i])
+    ch->max_level = l;
+}
 
-inline int GET_MAX_LEVEL(char_data* ch) {
+inline void SET_MOB_LEVEL(char_data* ch, int l = -1) {
+    if(l <= 0)
+        l = ch->max_level;
+    ch->mob_level = l;
+}
+
+inline void SET_LEVEL(char_data* ch, int index, int level)
+{
+    ch->level[index] = level;
+    
+    if(level > ch->max_level)
+	ch->max_level = level;
+    else
+	SET_MAX_LEVEL(ch);
+
+    if(level > ch->mob_level)
+	ch->mob_level = level;
+    else
+	SET_MOB_LEVEL(ch);
+
+    if(ch->level[index] > ch->high_level[index])
+	ch->high_level[index] = ch->level[index];
+}
+
+inline int GET_LEVEL(const char_data* ch, int index)
+{
+    return ch->level[index];
+}
+
+inline int GET_HIGH_LEVEL(const char_data* ch, int index)
+{
+    return ch->high_level[index];
+}
+
+inline int GET_MAX_LEVEL(const char_data* ch) 
+{
     return ch->max_level;
 }
 
-inline int GET_MOB_LEVEL(char_data* ch) {
+inline int GET_MOB_LEVEL(const char_data* ch) 
+{
     if(IS_AFFECTED(ch, AFF_CHARM))
         return ch->mob_level / 2;
     else

@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:19 $
-*  $Revision: 1.10.4.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.11 $
 */
 
 #include "structs.h"
@@ -27,18 +27,6 @@ int GetTotLevel(char_data *ch);
 void StartLevels(char_data *ch);
 int ParseSingleClass(char_data *ch);
 int WhichClass(char abbr);
-
-inline void SET_MAX_LEVEL(char_data* ch, int l = -1) {
-    if(l <= 0)
-        l = GetMaxLevel(ch);
-    ch->max_level = l;
-}
-
-inline void SET_MOB_LEVEL(char_data* ch, int l = -1) {
-    if(l <= 0)
-        l = ch->max_level;
-    ch->mob_level = l;
-}
 
 
 #endif
