@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:09:00 $
-*  $Revision: 1.7 $
+*  $Date: 1998/03/29 22:58:05 $
+*  $Revision: 1.8 $
 */
 #include "config.h"
 
@@ -223,7 +223,10 @@ void do_tan (struct char_data *ch, char *argument, int cmd)
     obj->action_description=ss_make(buffer);
     ss_free(obj->description);
     obj->description=ss_make(buffer2);
-  
+    obj->level = GET_MAX_LEVEL(ch) - 10;
+    if(obj->level <= 0)
+	obj->level = 1;
+
     obj_to_char(obj,ch);
     act("$n carefully crafts $p out of flesh.", TRUE, ch, obj, 0, TO_ROOM);
     act("You ply your trade, and the result is $p.", TRUE, ch, obj, 0, TO_CHAR);
