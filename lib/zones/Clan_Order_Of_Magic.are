@@ -49,7 +49,7 @@ ribald magi~
 Ribald the shopkeeper~
 Ribald the shopkeeper stands here, awaiting his next sale.
 ~
-This is a short stocky wisened human.  He wears black robes with platinum
+This is a short stocky wizened human.  He wears black robes with platinum
 trim.  He has a bald head, brown eyes and a placid look.
 ~
 2 33554432 0 A 0
@@ -284,7 +284,7 @@ A small cyan potion lies on the ground.
 use~
 10 1 16385 958
 50 85 0 0
-1 5000 500
+1 15000 500
 L
 1
 #30505
@@ -420,15 +420,15 @@ book
 #30500
 Atop the Tower~
   This is the very top of the tower.  It is situated above the clouds and
-therefore gets an unobstructed view of the sky.  The floor is made up of
-the same rock the rest of the tower is and appears about fifty feet in
-diameter.  The edges to this platform have no railings and there are
-signs marking the floor that many a magical battle has taken place here. 
-There is a hole in the middle of the floor leading to the inside of the
-tower.  There are, however, no stairs or other means of going down to the
-next level.
+therefore gets an unobstructed view of the sky, though it is shrouded
+with a spell of darkness.  The floor is made up of the same rock the rest
+of the tower is and appears about fifty feet in diameter.  The edges to
+this platform have no railings and there are signs marking the floor that
+many a magical battle has taken place here.  There is a hole in the
+middle of the floor leading to the inside of the tower.  There are,
+however, no stairs or other means of going down to the next level.
 ~
-0 197120 8
+0 197121 8
 D5
 
 ~
@@ -476,9 +476,9 @@ D5
 S
 #30502
 Headmaster's Study~
-  This room is damp and dimmly lit.  A table rests in the corner covered
+  This room is damp and dimly lit.  A table rests in the corner covered
 in a great variety of scrolls and inks.  Opposite of it an old bookcase
-is cluttered with an assortment of worn, and musty tomes.  In the far
+is cluttered with an assortment of worn and musty tomes.  In the far
 back corner is a straw bed laid upon the floor.  A small glowing mesphit
 sleeps, perched atop the rafters.  The only exit from the chamber is to
 the south.
@@ -513,8 +513,8 @@ House -limited=25 varkhohs
 S
 #30504
 Special Collection Library~
-  This is an extremely large room, the walls are covered with shelf after
-shelf of tome, scroll and spellbook.  The shelves go from the floor to
+  This is an extremely large room; the walls are covered with shelf after
+shelf of tome, scroll and spell book.  The shelves go from the floor to
 the ceiling, twenty feet up.  The center of the room has a very thick
 carpet, upon which are many chairs and low tables sit.  Hundreds of
 little pixies fly through the air and, in good humor, pester the evil,
@@ -646,7 +646,7 @@ P
 House -limited=25 soloman
 S
 #30510
-The Study of the Master of Item Reaserch~
+The Study of the Master of Item Research~
   There is a solid wooden desk in the middle of the room upon which are
 some papers scrolls and one really big map.  The western wall has maps of
 the southern continent and the Shaddath continent.  The eastern wall has
@@ -741,7 +741,7 @@ S
 The Stick and Broom Inn~
   There is a long bar counter that goes along the western and southern
 wall, behind which are bottle after bottle of rare liquors.  There are
-many tables scattered arround the room, one of which is in a dark corner. 
+many tables scattered around the room, one of which is in a dark corner. 
 The room is lit with oil lamps that hang from the walls and ceiling. 
 There is a sign on the northern wall warning about the dangers of
 drinking and flying.
@@ -862,7 +862,7 @@ Main Library~
   Books line the walls and bookcases fill the middle of this room.  Some
 desks are scattered amid the bookcases, upon which are scrolls, ink
 bottles and yet more books.  Little mephits scurry about on the floor,
-returning books to their rightfull places on the shelves.  There is a
+returning books to their rightful places on the shelves.  There is a
 sign on the eastern wall, amid the books, reading:
 "North: Wizard and related, South: Psion and related."
 The ceiling of this room is giving off an odd glow, effectively lighting
@@ -969,8 +969,8 @@ S
 #30524
 Magi Supplies~
   This room is lit with a small orb fastened to the ceiling.  There is a
-sign on the southern wall with a shop picture and an arrow west, Also one
-with a junk symbol and an arrow pointing east.
+sign on the southern wall with a shop picture and an arrow west, and also
+one with a junk symbol and an arrow pointing east.
 ~
 0 520 0
 D0
@@ -993,8 +993,8 @@ S
 Magi Supplies~
   This is a little shop selling basic items to Magi in need.  There is a
 desk in the eastern wall, upon which are a staff of white-gold, a plain
-yellow robe, a spell component pouch, a scrying stone, and a leather
-bound book.  This room is lit with one small glowing orb fastened to the
+yellow robe, a spell component pouch, a scrying stone and a leather-bound
+book.  This room is lit with one small glowing orb fastened to the
 ceiling.
 ~
 0 520 0
@@ -1072,7 +1072,7 @@ D0
 S
 #30529
 Meditation Area~
-  This place is very calm, the scent of potions bubling to the north is
+  This place is very calm, the scent of potions bubbling to the north is
 mingling with the refreshing nature scent coming from the south.  The
 potions seem to be winning out.  The floor is a solid, smooth marble in
 this area, and there are some benches along the western wall.  There is
@@ -1137,7 +1137,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.  Up further, the staircase
@@ -1162,7 +1162,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1186,7 +1186,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1210,7 +1210,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1234,7 +1234,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1258,7 +1258,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1282,7 +1282,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1306,7 +1306,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1330,7 +1330,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1354,7 +1354,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1378,7 +1378,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1400,7 +1400,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1422,7 +1422,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1444,7 +1444,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1466,7 +1466,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1488,7 +1488,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1510,7 +1510,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1532,7 +1532,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1554,7 +1554,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1576,7 +1576,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1598,7 +1598,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1620,7 +1620,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1642,7 +1642,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1664,7 +1664,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1686,7 +1686,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1709,7 +1709,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1731,7 +1731,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1753,7 +1753,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1775,7 +1775,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1797,7 +1797,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1819,7 +1819,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1841,7 +1841,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1863,7 +1863,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1885,7 +1885,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1907,7 +1907,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1929,7 +1929,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1951,7 +1951,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1973,7 +1973,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -1995,7 +1995,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -2017,7 +2017,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -2039,7 +2039,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -2061,7 +2061,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -2083,7 +2083,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -2105,7 +2105,7 @@ staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, covered with an opaue
+windows every now and then along the wall, covered with an opaque
 substance that lets in practically no light at all.  The water that fills
 this tower has no effect of wear on the rocks, however it is gently
 flowing downwards, making travel difficult.
@@ -2122,14 +2122,14 @@ D5
 S
 #30576
 Stairway within the Tower~
-  The center of the tower is hollow.  Arround the edges is a spiral
+  The center of the tower is hollow.  Around the edges is a spiral
 staircase that twists upwards.  This staircase is made of the same stone
 as the walls beside it.  There are no railings on the staircase, just a
 sheer drop to the bottom of the tower that is shrouded in darkness.  At
 this point the top of the tower is also shrouded in darkness.  There are
-windows every now and then along the wall, they are covered with an opaue
-substance that lets in practically no light at all.  There are two very
-large double doors to the north.
+windows every now and then along the wall, they are covered with an
+opaque substance that lets in practically no light at all.  There are two
+very large double doors to the north.
 ~
 0 521 9 0 0
 D4
@@ -2303,8 +2303,8 @@ D1
 S
 #30585
 Along an Obscure Structure~
-  The path in this section is made of marble stones interspursed with
-gemstones and bitsa of coral.  Off to the side is a large patch of very
+  The path in this section is made of marble stones interspersed with
+gemstones and bits of coral.  Off to the side is a large patch of very
 low seaweed.  Amid the seaweed is a little clump of eggs.
 ~
 0 512 9 0 0
@@ -2680,8 +2680,8 @@ S
 30502
 30503
 30504
-1.4
-0.6
+1.5
+0.5
 10
 15
 17
@@ -2699,18 +2699,18 @@ S
 30501
 0
 30513
-1
-23
-1
-23
+6
+22
+8
+20
 #30502
 30505
 30506
 30507
 30508
 30509
-1.4
-0.6
+1.5
+0.5
 2
 3
 4
@@ -2728,10 +2728,10 @@ S
 30502
 0
 30525
-1
-23
-1
-23
+6
+22
+8
+20
 #ZONE
 #30500
 Order of Magic Clan Hall~

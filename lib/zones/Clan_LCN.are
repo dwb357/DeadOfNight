@@ -5,13 +5,13 @@ the assassin~
 A figure crouches in the shadows.
 ~
 This cloaked figure waits in the shadows for people who go where they
-shouldn't. Scars on his face indicate that many have tried to pass him,
+shouldn't.  Scars on his face indicate that many have tried to pass him,
 but his existence proves many have failed.
 ~
-65538 1048576 -1000 A 2
+65538 33554432 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
 -1 0 0 1
-7 7 4 0 1051648 0
+7 7 4 0 1055744 0
 P
 blocker clan north 9
 P
@@ -29,10 +29,10 @@ A shadow flickers against the wall.
 ~
 The only thing you notice about this shadow is that it isn't yours.
 ~
-65538 1075052544 0 A 4
+65538 33554432 0 A 4
 50 -20 -20 50d8+1721 5d8+28
 -1 0 0 1
-7 7 3 0 1051648 0
+7 7 3 0 1055744 0
 P
 blocker clan down 9
 P
@@ -48,15 +48,15 @@ receptionist smuggler~
 the receptionist~
 A man stands here, ready to take your things.
 ~
-The receptionist's eyes dart about, glancing often at your belongings. He
-would like nothing more than for you to run out of money while staying
-here. There's something about this receptionist that doesn't look quite
+The receptionist's eyes dart about, glancing often at your belongings. 
+He would like nothing more than for you to run out of money while staying
+here.  There's something about this receptionist that doesn't look quite
 right.
 ~
-2 0 0 A 0
+2 33554432 0 A 0
 1 20 20 1d4 1d3
 -1 0 0 3
-7 7 4 0 1051648 0
+7 7 4 0 1055744 0
 P
 receptionist -limited=45 -guild=9
 S
@@ -70,14 +70,14 @@ receptionist smuggler~
 the receptionist~
 A man stands here, ready to take your things.
 ~
-The receptionist's eyes dart about, glancing often at your belongings. He
-would like nothing more than for you to run out of money while staying
+The receptionist's eyes dart about, glancing often at your belongings. 
+He would like nothing more than for you to run out of money while staying
 here.
 ~
-2 0 0 A 0
+2 33554432 0 A 0
 1 20 20 1d4 1d3
 -1 0 0 3
-7 7 4 0 1051648 0
+7 7 4 0 1055744 0
 P
 receptionist -limited=25 -guild=9
 S
@@ -94,10 +94,10 @@ A figure stands here, cloaked in darkness.
 You see nothing about this strange figure, but you can feel hate
 radiating from it.
 ~
-65538 1075052544 0 A 6
+65538 33554432 0 A 6
 75 -20 -20 75d8+3960 8d8+39
 -1 0 0 1
-7 7 3 0 1051648 0
+7 7 3 0 1055744 0
 P
 blocker clan down 9
 P
@@ -115,13 +115,13 @@ A grubby looking individual stands here.
 ~
 The shopkeeper looks a bit grubby and constantly has an expression on his
 face that makes you think he is figuring out exactly how much he could
-buy you and your possessions for..... and then how much he could sell
-them on for.
+buy you and your possessions for... and then how much he could sell them
+on for.
 ~
-2 0 -500 A 0
+2 33554432 -500 A 0
 1 20 20 1d4 1d3
 12000 0
-7 7 1
+7 7 4 0 1055744 0
 P
 shop_keeper
 S
@@ -139,7 +139,7 @@ A book with thousands of pages rests here.
 ~
 12 0 0 0
 0 0 0 0
-10000 0 0
+10000 0 -1
 E
 board book clan cosa nostra~
 You don't have the authority to do that.
@@ -152,7 +152,7 @@ A book with thousands of pages rests here.
 ~
 24 0 0 0
 0 0 0 0
-0 0 0
+10000 0 -1
 P
 board -guild=9 -remove=5 -read=1 -write=1
 #30902
@@ -171,7 +171,7 @@ L
 #30903
 scroll recall thin~
 a recall scroll~
-a thin parchment scroll lies here with a small black seal.
+A thin parchment scroll lies here with a small black seal.
 ~
 ~
 2 80 1 0
@@ -198,7 +198,7 @@ A small grey potion bottle sits here.
 ~
 10 64 1 0
 50 85 0 0
-1 5000 500
+1 15000 500
 L
 1
 #30906
@@ -209,7 +209,7 @@ A drinking fountain stands here.
 ~
 12 8 0 0
 0 0 0 0
-0 0 0
+0 0 -1
 P
 Fountain
 L
@@ -217,8 +217,8 @@ L
 #ROOMS
 #30900
 Above the Assassin's Guild~
-You have found a secret room above the Assassin's Guild! This is where
-its members keep their ill-gotten rewards. Unfortunately, there doesn't
+  You have found a secret room above the Assassin's Guild!  This is where
+its members keep their ill-gotten rewards.  Unfortunately, there doesn't
 seem to be anything here right now.
 ~
 0 9 0
@@ -234,10 +234,10 @@ D5
 S
 #30901
 Hallway~
-You have entered a long corridor. There is absolutely no light here,
+  You have entered a long corridor.  There is absolutely no light here,
 presumably to hide this room from outsiders.
 ~
-0 601 0
+0 585 0
 D2
 ~
 ~
@@ -249,10 +249,10 @@ D0
 S
 #30902
 Hallway~
-The hallway continues north and south. You can see a bit more light to
+  The hallway continues north and south.  You can see a bit more light to
 the north, and the room dives into total darkness to the south.
 ~
-0 601 0
+0 585 0
 D2
 ~
 ~
@@ -264,10 +264,10 @@ D0
 S
 #30903
 Hallway~
-Two torches line the walls here, each casting eerie shadows on the
-opposite wall. The hallway continues south and north.
+  Two torches line the walls here, each casting eerie shadows on the
+opposite wall.  The hallway continues south and north.
 ~
-0 600 0
+0 584 0
 D2
 ~
 ~
@@ -279,10 +279,10 @@ D0
 S
 #30904
 Hallway~
-Two torches line the walls here, each casting eerie shadows on the
-opposite wall. The hallway continues south and north.
+  Two torches line the walls here, each casting eerie shadows on the
+opposite wall.  The hallway continues south and north.
 ~
-0 601 0
+0 585 0
 D2
 ~
 ~
@@ -298,11 +298,11 @@ D5
 S
 #30905
 The Order of the Cosa Nostra~
-Sounds echo around the room here due to the vaulted ceiling. In the
+  Sounds echo around the room here due to the vaulted ceiling.  In the
 center of the room is a platform holding a book and stylus meant to send
 messages to the clan's members.
 ~
-0 66136 0
+0 66120 0
 D4
 ~
 ~
@@ -322,13 +322,13 @@ D1
 S
 #30906
 Smuggler's Den~
-Here a receptionist eyes you carefully. Though his rates are better than
-most, he certainly doesn't mind taking your money. There are several
-safes for holding the belongings of the den's customers, and a larger
-safe in the back for holding the belongings of those who could not afford
-their rent.
+  Here a receptionist eyes you carefully.  Though his rates are better
+than most, he certainly doesn't mind taking your money.  There are
+several safes for holding the belongings of the den's customers, and a
+larger safe in the back for holding the belongings of those who could not
+afford their rent.
 ~
-0 66280 0
+0 66136 0
 D1
 ~
 ~
@@ -336,23 +336,23 @@ D1
 S
 #30907
 Vault~
-Here many items lay on shelves. Potions, rings, amulets, and many other
-things line the walls of this place, while larger things rest on the
-floor. This is the vault of the Cosa Nostra, and anything put here can be
-used to further the clan's purposes.
+  Here many items lay on shelves.  Potions, rings, amulets, and many
+other things line the walls of this place, while larger things rest on
+the floor.  This is the vault of the Cosa Nostra, and anything put here
+can be used to further the clan's purposes.
 ~
-0 66136 0
+0 66120 0
 D3
 ~
 ~
 0 0 30905
 S
 #30908
-Below the Arena~
-This tiny room lies below the arena. The door to the arena should stay
+Below the Training Area~
+  This tiny room lies below the area.  The door to the arena should stay
 closed at all times.
 ~
-0 1050441 0 3
+0 1049161 0
 D4
 ~
 ~
@@ -364,7 +364,7 @@ D5
 S
 #30909
 Hall Entrance~
-You stand at the entrance of the Cosa Nostra's hall. A sturdy ladder
+  You stand at the entrance of the Cosa Nostra's hall.  A sturdy ladder
 leads up out of the hall, while a door lies to the east.
 ~
 0 520 0
@@ -379,7 +379,7 @@ D1
 S
 #30910
 The Order of the Cosa Nostra~
-Sounds echo around the room here due to the vaulted ceiling. In the
+  Sounds echo around the room here due to the vaulted ceiling.  In the
 center of the room is a platform holding a book and stylus meant to send
 messages to the clan's members.
 ~
@@ -403,11 +403,11 @@ D2
 S
 #30911
 Smuggler's Den~
-Here a receptionist eyes you carefully. Though his rates are better than
-most, he certainly doesn't mind taking your money. There are several
-safes for holding the belongings of the den's customers, and a larger
-safe in the back for holding the belongings of those who could not afford
-their rent.
+  Here a receptionist eyes you carefully.  Though his rates are better
+than most, he certainly doesn't mind taking your money.  There are
+several safes for holding the belongings of the den's customers, and a
+larger safe in the back for holding the belongings of those who could not
+afford their rent.
 ~
 0 66072 0
 D2
@@ -417,9 +417,10 @@ D2
 S
 #30912
 The Order of the Cosa Nostra~
-Your own footsteps echo around this large room. To the north lies the
-clan vault, while to the south you smell the familiar scent of money. Off
-to the east, you can see a small counter with someone standing behind it.
+  Your own footsteps echo around this large room.  To the north lies the
+clan vault, while to the south you smell the familiar scent of money. 
+Off to the east, you can see a small counter with someone standing behind
+it.
 ~
 0 66056 0
 D3
@@ -441,13 +442,13 @@ D1
 S
 #30913
 Meeting Room~
-While the Grandmaster's chamber is to the east, this is the heart of the
-hall. You take your seat at the large table in the center of the room.
-Here, clan business can be discussed in privacy, allowing you to feel
-very relaxed. In fact, you feel more relaxed here than in any other part
-of the hall. However, a large black door lies in the ceiling, and it's
-best not to know what lies on the other side.  Off to the south, there is
-a small alcove and the faint sound of running water.
+  While the Grandmaster's chamber is to the east, this is the heart of
+the hall.  You take your seat at the large table in the center of the
+room.  Here, clan business can be discussed in privacy, allowing you to
+feel very relaxed.  In fact, you feel more relaxed here than in any other
+part of the hall.  However, a large black door lies in the ceiling, and
+it's best not to know what lies on the other side.  Off to the south,
+there is a small alcove and the faint sound of running water.
 ~
 0 33288 0
 D0
@@ -469,10 +470,10 @@ D2
 S
 #30914
 Vault~
-Here many items lay on shelves. Potions, rings, amulets, and many other
-things line the walls of this place, while larger things rest on the
-floor. This is the vault of the Cosa Nostra, and anything put here can be
-used to further the clan's purposes.
+  Here many items lay on shelves.  Potions, rings, amulets, and many
+other things line the walls of this place, while larger things rest on
+the floor.  This is the vault of the Cosa Nostra, and anything put here
+can be used to further the clan's purposes.
 ~
 0 1049096 0
 D2
@@ -484,9 +485,9 @@ room_saver
 S
 #30915
 Bank~
-This is the Cosa Nostra's bureaucratic link to the outside world. Funds
+  This is the Cosa Nostra's bureaucratic link to the outside world. Funds
 deposited here can be sent to any bank in Pancea via a large network of
-spies. Though the teller seems a bit nervous, you can be sure your money
+spies.  Though the teller seems a bit nervous, you can be sure your money
 is safe here.
 ~
 0 520 0
@@ -499,12 +500,12 @@ bank
 S
 #30916
 The Gatekeeper of Hell's Portal~
-Here the sweltering heat envelops you. As you stand in the room, sweat
-washes down your face, soaking your clothes. A large altar stands in the
-center of the room. A huge chair rests behind the altar, inviting a
+  Here the sweltering heat envelops you.  As you stand in the room, sweat
+washes down your face, soaking your clothes.  A large altar stands in the
+center of the room.  A huge chair rests behind the altar, inviting a
 closer look with its engravings.
 ~
-0 66265 0
+0 66121 0
 D5
 ~
 ~
@@ -520,10 +521,10 @@ This solid bone altar is dedicated to Sensi, the Gatekeeper of Hell.
 S
 #30917
 The Grandmaster's Chamber~
-The walls here are covered with thick tapestries, more likely for keeping
-sounds from outside ears than for mere decoration. There is very little
-else in the room. A small table sits at the rear of the room, with a
-single chair for the Grandmaster.
+  The walls here are covered with thick tapestries, more likely for
+keeping sounds from outside ears than for mere decoration.  There is very
+little else in the room.  A small table sits at the rear of the room,
+with a single chair for the Grandmaster.
 ~
 0 2632 0
 D3
@@ -532,9 +533,9 @@ D3
 3 0 30913
 S
 #30918
-Further Below the Arena~
-As you crawl into this tight space, the passage behind you shifts to a
-new location. This room looks as though no one has been in it for a long
+Further Below the Training Area~
+  As you crawl into this tight space, the passage behind you shifts to a
+new location.  This room looks as though no one has been in it for a long
 time.
 ~
 0 1050441 0 2
@@ -548,11 +549,11 @@ D5
 0 0 30909
 S
 #30919
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D5
 ~
 ~
@@ -575,11 +576,11 @@ D3
 0 0 30920
 S
 #30920
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D0
 ~
 ~
@@ -598,11 +599,11 @@ D3
 0 0 30922
 S
 #30921
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D0
 ~
 ~
@@ -621,11 +622,11 @@ D3
 0 0 30920
 S
 #30922
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D0
 ~
 ~
@@ -644,11 +645,11 @@ D3
 0 0 30922
 S
 #30923
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D0
 ~
 ~
@@ -667,11 +668,11 @@ D3
 0 0 30922
 S
 #30924
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D0
 ~
 ~
@@ -690,11 +691,11 @@ D3
 0 0 30923
 S
 #30925
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D0
 ~
 ~
@@ -713,11 +714,11 @@ D3
 0 0 30924
 S
 #30926
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D0
 ~
 ~
@@ -736,11 +737,11 @@ D3
 0 0 30923
 S
 #30927
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D0
 ~
 ~
@@ -759,11 +760,11 @@ D3
 0 0 30923
 S
 #30928
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D0
 ~
 ~
@@ -782,11 +783,11 @@ D3
 0 0 30925
 S
 #30929
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D0
 ~
 ~
@@ -805,11 +806,11 @@ D3
 0 0 30923
 S
 #30930
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D0
 ~
 ~
@@ -828,11 +829,11 @@ D3
 0 0 30927
 S
 #30931
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D0
 ~
 ~
@@ -851,11 +852,11 @@ D3
 0 0 30931
 S
 #30932
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D0
 ~
 ~
@@ -874,11 +875,11 @@ D3
 0 0 30933
 S
 #30933
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D0
 ~
 ~
@@ -897,11 +898,11 @@ D3
 0 0 30927
 S
 #30934
-Training Arena~
-This is where members of the clan hone their fighting skills. Fresh blood
-stains the floor, and the stench makes your head spin.
+Training Area~
+  This is where members of the clan hone their fighting skills.  Fresh
+blood stains the floor, and the stench makes your head spin.
 ~
-0 197120 0
+0 66048 0
 D0
 ~
 ~
@@ -922,18 +923,18 @@ S
 #30935
 La Cosa Nostra Provisions Store~
   This small alcove of the hall is blocked off by a large solid wooden
-counter, behind which stands a small grubby looking person. behind him,
+counter, behind which stands a small grubby looking person. Behind him,
 filling multiple shelves and boxes, are a bewildering array of potions,
 scrolls and other trinkets and provisions.
 ~
-0 536 0
+0 520 0
 D3
 ~
 ~
 0 0 30912
 S
 #30936
-a Small Water Fountain~
+A Small Water Fountain~
   This small alcove contains a constantly trickling stream of water that
 flows into a large bowl before draining away.  A small cup hangs from a
 chain for your use if you want something to drink.
@@ -949,43 +950,43 @@ This small tin cup is quite battered but has no holes.
 ~
 S
 #LAYOUT
-30900 1 2509 1401 2559 1451
-30901 1 2309 1401 2359 1451
-30902 1 2111 1468 2161 1518
-30903 1 1997 1419 2047 1469
-30904 1 1896 1344 1946 1394
-30905 1 1707 1275 1757 1325
-30906 1 1686 1107 1736 1157
-30907 1 1706 1432 1756 1482
-30908 0 1609 1501 1659 1551
-30909 -1 1824 1168 1874 1218
-30910 -1 1661 1641 1711 1691
-30911 -1 1509 1640 1559 1690
-30912 -1 1706 1807 1756 1857
-30913 -1 1971 1596 2021 1646
-30914 -1 1509 1801 1559 1851
-30915 -1 1919 1812 1969 1862
-30916 0 1809 1701 1859 1751
-30917 1 1979 1721 2029 1771
-30918 1 1515 974 1565 1024
-30919 2 1243 1480 1293 1530
-30920 2 1491 1275 1541 1325
-30921 2 1409 1501 1459 1551
-30922 2 1459 889 1509 939
-30923 2 1399 1039 1449 1089
-30924 2 1297 823 1347 873
-30925 2 1283 955 1333 1005
-30926 2 1133 912 1183 962
-30927 2 1141 1044 1191 1094
-30928 2 1151 1523 1201 1573
-30929 2 1410 1117 1460 1167
-30930 1 1118 825 1168 875
-30931 1 100 100 150 150
-30932 2 1409 1501 1459 1551
-30933 2 1327 1134 1377 1184
-30934 2 1409 1501 1459 1551
-30935 1 1705 1896 1755 1946
-30936 1 2050 1597 2100 1647
+30900 1 1564 678 1614 728
+30901 1 1364 678 1414 728
+30902 1 1166 745 1216 795
+30903 1 1052 696 1102 746
+30904 1 951 621 1001 671
+30905 1 762 552 812 602
+30906 1 741 384 791 434
+30907 1 761 709 811 759
+30908 0 664 778 714 828
+30909 -1 879 445 929 495
+30910 -1 716 918 766 968
+30911 -1 564 917 614 967
+30912 -1 761 1084 811 1134
+30913 -1 1026 873 1076 923
+30914 -1 564 1078 614 1128
+30915 -1 974 1089 1024 1139
+30916 0 864 978 914 1028
+30917 1 1034 998 1084 1048
+30918 1 570 251 620 301
+30919 2 298 757 348 807
+30920 2 546 552 596 602
+30921 2 464 778 514 828
+30922 2 514 166 564 216
+30923 2 454 316 504 366
+30924 2 352 100 402 150
+30925 2 338 232 388 282
+30926 2 188 189 238 239
+30927 2 196 321 246 371
+30928 2 206 800 256 850
+30929 2 465 394 515 444
+30930 1 173 102 223 152
+30931 1 100 537 150 587
+30932 2 464 778 514 828
+30933 2 382 411 432 461
+30934 2 464 778 514 828
+30935 1 760 1173 810 1223
+30936 1 1105 874 1155 924
 ~
 #SHOPS
 #30900
@@ -994,8 +995,8 @@ S
 30905
 0
 0
-1.4
-0.6
+1.5
+0.5
 2
 10
 0
@@ -1013,8 +1014,8 @@ S
 30905
 0
 30935
-1
-23
+6
+2200
 0
 0
 #ZONE

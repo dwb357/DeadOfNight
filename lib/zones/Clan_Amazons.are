@@ -5,13 +5,13 @@ Kechara~
 a young girl waits to show you to your bed.
 ~
 With her colorful beads strung into her hair, Kechara looks every bit an
-amazon warrior woman. Once she is fully grown, she will no doubt be a
+Amazon warrior woman.  Once she is fully grown, she will no doubt be a
 fine addition to the tribe.
 ~
-2 32776 0 A 0
+2 33554432 0 A 0
 1 20 20 1d4 1d3
 -1 0 0 1
-7 7 2
+7 7 5 0 1055744 0
 P
 receptionist -limited=25 -guild=7
 S
@@ -26,8 +26,8 @@ Tsallandria~
 You hear a soft rustle off to your left.
 ~
 She has blonde hair and a dark tan from many days under the sun.  As you
-look into her pale blue eyes, you see years of pain...a brief image of a
-man with a knife...She and her twin sister bear small matching scars. 
+look into her pale blue eyes, you see years of pain... a brief image of a
+man with a knife...  She and her twin sister bear small matching scars. 
 ~
 65538 33554432 0 A 6
 75 -20 -20 75d8+3960 8d8+39
@@ -49,9 +49,9 @@ Aviananne~
 You feel a brush of air as something moves in behind you.
 ~
 Ice blue eyes look you up and down.  Her armor consists of a long leather
-skirt and a chestpiece crafted of bone beads.  Aviananne's golden hair is
-woven into many tiny braids which are looped into  elaborate coils about
-her head.
+skirt and a chest piece crafted of bone beads.  Aviananne's golden hair
+is woven into many tiny braids which are looped into elaborate coils
+about her head.
 ~
 65538 33554432 0 A 6
 75 -20 -20 75d8+3960 8d8+39
@@ -117,11 +117,11 @@ P
 atm_machine
 #ROOMS
 #30400
-A tree with a view~
-A tree with a  lookout point rises here. Looking southwards, you can just
-make out the shape of Pangaea on the horizon, off to the west you can
-just catch a glimpse of some ruins in the forest and off to the north a
-small mountainous region pokes it's way from the forest.
+A Tree with a View~
+  A tree with a lookout point rises here.  Looking southwards, you can
+just make out the shape of Pangaea on the horizon, off to the west you
+can just catch a glimpse of some ruins in the forest and off to the north
+a small mountainous region pokes its way from the forest.
 ~
 0 0 3
 D5
@@ -134,8 +134,8 @@ D4
 11 0 30401
 S
 #30401
-Entrance to City~
-Before you you see the remains of an ancient city in the trees. 
+Entrance to the City~
+  Before you see the remains of an ancient city in the trees.  
 Countless pontoon bridges criss-cross the area, leading to huts of all
 different sizes.  The canopy is very thick and you have no idea how far
 off the ground you are.  A junction of bridges lies to the north.
@@ -152,7 +152,7 @@ D5
 S
 #30402
 Junction in Bridges~
-Some pontoon bridges intersect here, there are many running in all
+  Some pontoon bridges intersect here; there are many running in all
 directions.  Some long, some short.  The forest looks the same in all
 directions and the sun barely peeks through the thick trees.  Some small
 bridges lead to crude looking but sturdy huts where the ancient
@@ -178,11 +178,11 @@ D0
 S
 #30403
 Pontoon Bridge~
-A pontoon bridge stretches between two of the many tall trees.  Bridges
-lie above below and all around. You wonder what kind of devilish mind
+  A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around.  You wonder what kind of devilish mind
 could have created such a city and wonder how the inhabitants ever found
-their way home. Other bridges intersect this one, and you better watch
-your step as there is nothing to hold onto....
+their way home.  Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto...
 ~
 0 512 3
 D3
@@ -200,11 +200,11 @@ D2
 S
 #30404
 Pontoon Bridge~
-A pontoon bridge stretches between two of the many tall trees.  Bridges
-lie above below and all around. You wonder what kind of devilish mind
+  A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around.  You wonder what kind of devilish mind
 could have created such a city and wonder how the inhabitants ever found
-their way home. Other bridges intersect this one, and you better watch
-your step as there is nothing to hold onto....
+their way home.  Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto...
 ~
 0 512 3
 D1
@@ -218,7 +218,7 @@ D3
 S
 #30405
 Junction in Bridges~
-Some pontoon bridges intersect here, there are many running in all
+  Some pontoon bridges intersect here; there are many running in all
 directions.  Some long some short.  The forest looks the same in all
 directions and the sun barely peeks through the thick trees.  Some small
 bridges lead to crude looking but sturdy huts where the ancient
@@ -236,11 +236,11 @@ D2
 S
 #30406
 Pontoon Bridge~
-A pontoon bridge stretches between two of the many tall trees.  Bridges
-lie above below and all around. You wonder what kind of devilish mind
+  A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around.  You wonder what kind of devilish mind
 could have created such a city and wonder how the inhabitants ever found
-their way home. Other bridges intersect this one, and you better watch
-your step as there is nothing to hold onto....
+their way home.  Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto...
 ~
 0 512 3
 D0
@@ -258,11 +258,11 @@ D3
 S
 #30407
 Pontoon Bridge~
-A pontoon bridge stretches between two of the many tall trees.  Bridges
-lie above below and all around. You wonder what kind of devilish mind
+  A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around.  You wonder what kind of devilish mind
 could have created such a city and wonder how the inhabitants ever found
-their way home. Other bridges intersect this one, and you better watch
-your step as there is nothing to hold onto....
+their way home.  Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto...
 ~
 0 512 3
 D3
@@ -284,11 +284,11 @@ D2
 S
 #30408
 Pontoon Bridge~
-A pontoon bridge stretches between two of the many tall trees.  Bridges
-lie above below and all around. You wonder what kind of devilish mind
+  A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around.  You wonder what kind of devilish mind
 could have created such a city and wonder how the inhabitants ever found
-their way home. Other bridges intersect this one, and you better watch
-your step as there is nothing to hold onto....
+their way home.  Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto...
 ~
 0 512 3
 D2
@@ -310,7 +310,7 @@ D1
 S
 #30409
 Junction in Bridges~
-Some pontoon bridges intersect here, there are many running in all
+  Some pontoon bridges intersect here; there are many running in all
 directions.  Some long some short.  The forest looks the same in all
 directions and the sun barely peeks through the thick trees.  Some small
 bridges lead to crude looking but sturdy huts where the ancient
@@ -324,11 +324,11 @@ D3
 S
 #30410
 Pontoon Bridge~
-A pontoon bridge stretches between two of the many tall trees.  Bridges
-lie above below and all around. You wonder what kind of devilish mind
+  A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around.  You wonder what kind of devilish mind
 could have created such a city and wonder how the inhabitants ever found
-their way home. Other bridges intersect this one, and you better watch
-your step as there is nothing to hold onto....
+their way home.  Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto...
 ~
 0 512 3
 D2
@@ -350,11 +350,11 @@ D3
 S
 #30411
 Pontoon Bridge~
-A pontoon bridge stretches between two of the many tall trees.  Bridges
-lie above below and all around. You wonder what kind of devilish mind
+  A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around.  You wonder what kind of devilish mind
 could have created such a city and wonder how the inhabitants ever found
-their way home. Other bridges intersect this one, and you better watch
-your step as there is nothing to hold onto....
+their way home.  Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto...
 ~
 0 512 3
 D3
@@ -373,10 +373,15 @@ D0
 ~
 ~
 0 0 30462
+D5
+
+~
+~
+9 0 30420
 S
 #30412
 Junction in Bridges~
-Some pontoon bridges intersect here, there are many running in all
+  Some pontoon bridges intersect here; there are many running in all
 directions.  Some long some short.  The forest looks the same in all
 directions and the sun barely peeks through the thick trees.  Some small
 bridges lead to crude looking but sturdy huts where the ancient
@@ -402,11 +407,11 @@ D0
 S
 #30413
 Pontoon Bridge~
-A pontoon bridge stretches between two of the many tall trees.  Bridges
-lie above below and all around. You wonder what kind of devilish mind
+  A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around.  You wonder what kind of devilish mind
 could have created such a city and wonder how the inhabitants ever found
-their way home. Other bridges intersect this one, and you better watch
-your step as there is nothing to hold onto....
+their way home.  Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto...
 ~
 0 512 3
 D3
@@ -424,7 +429,7 @@ D0
 S
 #30414
 Junction in Bridges~
-Some pontoon bridges intersect here, there are many running in all
+  Some pontoon bridges intersect here; there are many running in all
 directions.  Some long some short.  The forest looks the same in all
 directions and the sun barely peeks through the thick trees.  Some small
 bridges lead to crude looking but sturdy huts where the ancient
@@ -441,32 +446,28 @@ D0
 0 0 30413
 S
 #30415
-You fall to your bloody death~
-WHOOPS!.... You make a wrong turn and fall off the bridge.  You plummet
-through the forest, branches scraping you all the way down.  My the
+You Fall to your Bloody Death~
+  WHOOPS! ... You make a wrong turn and fall off the bridge.  You plummet
+through the forest, branches scraping you all the way down.  My, the
 ground is approaching awful fast, time to break out the old recall?
 ~
-0 576 -1 0 30462 2 25 3
-D5
-~
-~
-11 0 30420
+0 576 -1 0 30425 3 25 3
 S
 #30416
-You fall to your bloody death~
-WHOOPS!.... You make a wrong turn and fall off the bridge.  You plummet
-through the forest, branches scraping you all the way down.  My the
+You Fall to your Bloody Death~
+  WHOOPS! ... You make a wrong turn and fall off the bridge.  You plummet
+through the forest, branches scraping you all the way down.  My, the
 ground is approaching awful fast, time to break out the old recall?
 ~
 0 576 3
 S
 #30417
 Pontoon Bridge~
-A pontoon bridge stretches between two of the many tall trees.  Bridges
-lie above below and all around. You wonder what kind of devilish mind
+  A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around.  You wonder what kind of devilish mind
 could have created such a city and wonder how the inhabitants ever found
-their way home. Other bridges intersect this one, and you better watch
-your step as there is nothing to hold onto....
+their way home.  Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto...
 ~
 0 512 3
 D1
@@ -484,7 +485,7 @@ D3
 S
 #30418
 Junction in Bridges~
-Some pontoon bridges intersect here, there are many running in all
+  Some pontoon bridges intersect here; there are many running in all
 directions.  Some long some short.  The forest looks the same in all
 directions and the sun barely peeks through the thick trees.  Some small
 bridges lead to crude looking but sturdy huts where the ancient
@@ -502,11 +503,11 @@ D2
 S
 #30419
 Pontoon Bridge~
-A pontoon bridge stretches between two of the many tall trees.  Bridges
-lie above below and all around. You wonder what kind of devilish mind
+  A pontoon bridge stretches between two of the many tall trees.  Bridges
+lie above below and all around.  You wonder what kind of devilish mind
 could have created such a city and wonder how the inhabitants ever found
-their way home. Other bridges intersect this one, and you better watch
-your step as there is nothing to hold onto....
+their way home.  Other bridges intersect this one, and you better watch
+your step as there is nothing to hold onto...
 ~
 0 512 3
 D0
@@ -520,29 +521,30 @@ D3
 S
 #30420
 The Ground~
-*THUD* You land on a well placed bed of leaves on the forest floor.   A
+  *THUD* You land on a well placed bed of leaves on the forest floor.  A
 path leads north to a meadow of some sort.  You wonder what land you have
 entered, and you have a new and very compelling urge to explore.  Please
-do explore...the wind makes a noise that sounds unmistakeably like
+do explore... the wind makes a noise that sounds unmistakably like
 laughter...
 ~
 0 512 3
-D4
-~
-~
-3 0 30415
 D0
 ~
 ~
 0 0 30422
+D4
+
+~
+~
+9 0 30411
 S
 #30421
 Beneath a Maple Tree~
-Above you lace the branches of a huge maple tree.  There are black
+  Above you lace the branches of a huge maple tree.  There are black
 raspberry bushes on the far side of the tree from you and you're tempted
 to stuff a few in your mouth.  I don't think the berries would appreciate
-that though...they don't know where your mouth has been.  The path to the
-west seems go to slightly downhill, while the path to the east is up.
+that though... they don't know where your mouth has been.  The path to
+the west seems go to slightly downhill, while the path to the east is up.
 ~
 0 512 3
 D2
@@ -560,14 +562,13 @@ D3
 S
 #30422
 A Field of Poppies~
-You find yourself facing a vast field of red flowers.  Bees float gently
-from one to another gathering nectar for their honey.  The dull buzzing
-is extremely lulling.  The sky above you has opened up and is a clear
-blue full of picturesque, cotton-candy clouds.  Off in the distance . . .
-what's that shining green shape on the horizon?  You look at your
-companions and find them not as they were . . . the scent of the blossoms
-seems to permeate your body and you feel so peaceful . . . so sleepy . .
-.
+  You find yourself facing a vast field of red flowers.  Bees float
+gently from one to another gathering nectar for their honey.  The dull
+buzzing is extremely lulling.  The sky above you has opened up and is a
+clear blue full of picturesque, cotton-candy clouds.  Off in the distance
+... what's that shining green shape on the horizon?  You look at your
+companions and find them not as they were ... the scent of the blossoms
+seems to permeate your body and you feel so peaceful ... so sleepy ...
 ~
 0 512 -1 12 30425 3 8 2
 D2
@@ -581,13 +582,13 @@ D0
 S
 #30423
 The Dense Forest~
-You are suddenly back in a dense forest but can't remember how you got
-here.  Things are strangely silent , as if the forest animals feel the
+  You are suddenly back in a dense forest but can't remember how you got
+here.  Things are strangely silent, as if the forest animals feel the
 presence of a predator.  You, too, sense something out there.  The
 hairs on the back of your neck stand on end as you stand, afraid to move,
 waiting for something to pounce...
 ~
-0 263680 3
+0 512 3
 D2
 ~
 ~
@@ -599,11 +600,11 @@ gate~
 S
 #30424
 Southern Training Area~
-You have entered the village of the Amazons.  They do not like outsiders
-visiting, so intruders beware.  You stand in the southern area of a field
-that seems to be the common area of the village.  From here you can see
-that around the field is a semicircle of straw huts.  The gate is to the
-south.  
+  You have entered the village of the Amazons.  They do not like
+outsiders visiting, so intruders beware.  You stand in the southern area
+of a field that seems to be the common area of the village.  From here
+you can see that around the field is a semicircle of straw huts.  The
+gate is to the south.  
 ~
 0 512 2
 D2
@@ -625,22 +626,23 @@ D3
 S
 #30425
 DRAT!~
-What the..?  Snow?  Darn her to heck.  She just ruins everything for
-me...go on.  Wake up.
+  What the...?  Snow?  Darn her to heck.  She just ruins everything for
+me... go on.  Wake up.
 ~
 0 576 -1 8 30401 3 4 2
 S
 #30426
 A Ring of Stones~
-You are in the center of the field.  This area is perfectly circular and
-its bounds are marked by smooth white stones the size of a woman's fist. 
-There are some scuff marks in the grass here that show you that someone
-was fighting here.  There are benches at opposite edges of the circle
-which are probably for combatants to sit on and rest.  There are also
-ashes on the ground, which tell you that this might be the site of Amazon
-ceremonies.   All around you is the training ground for young warriors.
+  You are in the center of the field.  This area is perfectly circular
+and its bounds are marked by smooth white stones the size of a woman's
+fist.  There are some scuff marks in the grass here that show you that
+someone was fighting here.  There are benches at opposite edges of the
+circle which are probably for combatants to sit on and rest.  There are
+also ashes on the ground, which tell you that this might be the site of
+Amazon ceremonies.  All around you is the training ground for young
+warriors.
 ~
-0 131840 2 2
+0 131584 2
 D2
 ~
 ~
@@ -660,7 +662,7 @@ D0
 S
 #30427
 Southeastern Training Area~
-This is the southeastern corner of the central field.  Nearby, you see
+  This is the southeastern corner of the central field.  Nearby, you see
 some girls around three or four years old being taught how to mix body
 paints.  You smile as you realize that they have been given a task that
 can be messed up pretty badly and still be salvageable.  
@@ -681,11 +683,12 @@ D0
 S
 #30428
 Southwestern Training Area~
-In this area of the training grounds, a small group of musicians practice
-for a festival that appears to be coming up.  A hobbit woman plays the
-pipe, a gnome plays the drums, and a half-elf plays a lute of some sort. 
-To the west you see a very large hut.  You note that the women inside the
-hut, like you, cannot help to dance to the enchanting rhythm.
+  In this area of the training grounds, a small group of musicians
+practice for a festival that appears to be coming up.  A hobbit woman
+plays the pipe, a gnome plays the drums, and a half-elf plays a lute of
+some sort.  To the west you see a very large hut.  You note that the
+women inside the hut, like you, cannot help to dance to the enchanting
+rhythm.
 ~
 0 512 2
 D1
@@ -703,9 +706,9 @@ D3
 S
 #30429
 Eastern Training Area~
-This is the eastern section of the main field.  From here you can see the
-stone circle to the west and a strange thatched pavilion to the east.  A
-very pregnant woman sits here mending armor, while other women work on
+  This is the eastern section of the main field.  From here you can see
+the stone circle to the west and a strange thatched pavilion to the east. 
+A very pregnant woman sits here mending armor, while other women work on
 preparing the next meal.  This seems to be the dining area.  
 ~
 0 512 2
@@ -727,18 +730,18 @@ D0
 0 0 30437
 E
 woman pregnant~
-When you see this woman, you can tell that she is due soon.  As a
+  When you see this woman, you can tell that she is due soon.  As a
 matter of fact, there seems to be a lot of children around.  And yet
 you haven't seen a single man.  Hmmm...
 ~
 S
 #30430
-the Nursery~
-Here is where the Amazons' small children are cared for.  The babies seem 
-happy chewing on their toes, while the toddlers hold little battles with 
-their dolls.  The women of the tribe take turns caring for the children.  
-Each girl bonds closely with her mother, but also with the other women
-and girls of the tribe.  
+The Nursery~
+  Here is where the Amazons' small children are cared for.  The babies
+seem  happy chewing on their toes, while the toddlers hold little battles
+with  their dolls.  The women of the tribe take turns caring for the
+children.   Each girl bonds closely with her mother, but also with the
+other women and girls of the tribe.  
 ~
 0 520 0
 D3
@@ -748,7 +751,7 @@ D3
 S
 #30431
 A Mud Bath~
-Six thick posts surround this natural mud bath and support the straw
+  Six thick posts surround this natural mud bath and support the straw
 roofing that keeps the harsh sun out.  The lack of walls lets a cool
 breeze through as you sink to your shoulders in the warm mud.  From the
 nearby forest, you hear birdcalls and in the distance you hear gentle
@@ -756,7 +759,7 @@ thunder.  You feel completely at home and back to nature here, and your
 leather armor lies safely on the stones near the bath.  This is the place
 to relax, heal, and anticipate the next battle. 
 ~
-0 295428 3
+0 33284 3
 D3
 ~
 ~
@@ -764,7 +767,7 @@ D3
 S
 #30432
 Western Training Area~
-The sparring ring is to the east of here and you see a large hut to the
+  The sparring ring is to the east of here and you see a large hut to the
 southwest.  In this area of the field, girls of about seven or eight
 years of age are fletching arrows with amazing efficiency.  The girls
 chatter excitedly about their first archery lesson, which will take place
@@ -789,17 +792,20 @@ D0
 0 0 30435
 E
 girl amazon~
-She pauses in her work to give you a bright smile.  Her eyes are a pale green that pose a vivid contrast to her midnight hair.  She looks back to the arrow she had been working on, and her hands become a blur.~
+  She pauses in her work to give you a bright smile.  Her eyes are a pale
+green that pose a vivid contrast to her midnight hair.  She looks back to
+the arrow she had been working on, and her hands become a blur.
+~
 S
 #30433
 A Large Hut~
-Here you can set down what little baggage you have and settle in for a
+  Here you can set down what little baggage you have and settle in for a
 nice long rest.  It isn't the most luxurious place you've ever stayed in,
 but it's dry and will keep the wild animals away.  The woven mats on the
 floor give the place a cared-for feeling.  Then you realize that those
-are the beds.  Well...at least it's cheap.
+are the beds.  Well... at least it's cheap.
 ~
-0 652 0
+0 540 0
 D1
 ~
 ~
@@ -807,10 +813,9 @@ D1
 S
 #30434
 Donation Room~
-This seems to be the junk hut.  Things of all natures lie about this
+  This seems to be the junk hut.  Things of all natures lie about this
 place.  You see old spears and shields but also bits of armor, food, and
-plant matter.  What is going on in here anyway? There is a large glowing
-sign floating in mid air here.
+plant matter.  What is going on in here anyway?
 ~
 0 524 0
 D1
@@ -818,20 +823,20 @@ D1
 ~
 0 0 30432
 E
-bits~
-This used to be a room full of masks and costumes for the amazons rituals.  What happened here is that a wild boar got into the village and laid waste to this room before it was killed.  Since then, they Amazons have put random stuff in here.~
-E
-sign~
-Please don't use this donation room to store items. A strange tear in the fabric of the Realms is present here and will be fixed soon..
-Alicia~
+bits junk~
+  This used to be a room full of masks and costumes for the amazons
+rituals.  What happened here is that a wild boar got into the village and
+laid waste to this room before it was killed.  Since then, they Amazons
+have put random stuff in here.
+~
 P
 room_saver
 S
 #30435
 Northwestern Training Area~
-In the northwestern part of the training ground, young women are being
+  In the northwestern part of the training ground, young women are being
 trained in spear fighting.  Each one is paired with an experienced
-warrior, and they have practice battles.  The grunts of effort are
+warrior and they have practice battles.  The grunts of effort are
 occasionally punctuated by an exclamation as someone is cut with an
 unblunted edge. 
 ~
@@ -855,11 +860,11 @@ D3
 S
 #30436
 Northern Training Area~
-You have reached the Northernmost part of the field.  The girls here are
-around eleven or twelve.  This particular group is hearing a storytelling
-that teaches them why men are not to be trusted.  They listen intently as
-the storyteller weaves a special innate magic.  To the girls, her word
-is truth as sure as there are stars in the sky.
+  You have reached the northernmost part of the field.  The girls here
+are around eleven or twelve.  This particular group is hearing a
+storytelling that teaches them why men are not to be trusted.  They
+listen intently as the storyteller weaves a special innate magic.  To the
+girls, her word is truth as sure as there are stars in the sky.
 ~
 0 512 2
 D2
@@ -880,11 +885,15 @@ D0
 0 0 30443
 E
 storyteller~
-She wears colored robes with tiny charms hung off it that chime against each other when she moves.  Her hair is pulled back into warriors' braids and it looks like this middle-aged woman could still pose a challenge to you.  ~
+  She wears colored robes with tiny charms hung off it that chime against
+each other when she moves.  Her hair is pulled back into warriors' braids
+and it looks like this middle-aged woman could still pose a challenge to
+you.  
+~
 S
 #30437
 Northeastern Training Area~
-In this corner of the field, the adult women practice.  Some spar with
+  In this corner of the field, the adult women practice.  Some spar with
 spear or sword, while others practice archery.  A small group set apart
 from the others practices martial arts.  You can see them practice throws
 from where you stand and you hope never to be on the receiving end of
@@ -910,12 +919,12 @@ D0
 S
 #30438
 Recreation Hut~
-You look around this room and see women of all ages enjoying some fun and
-games after a hard day of hunt or practice.  At one table, two redheaded
-dwarves play dice, while a crowd of half-orcs in the far corner are
-watching an armwrestling match.  You notice the table next to you move a
-little and realize that under it, an elf and a human are kissing
-passionately.   Maybe this wouldn't be such a bad place to have a private
+  You look around this room and see women of all ages enjoying some fun
+and games after a hard day of hunt or practice.  At one table, two
+redheaded dwarves play dice, while a crowd of half-orcs in the far corner
+are watching an arm-wrestling match.  You notice the table next to you
+move a little and realize that under it, an elf and a human are kissing
+passionately.  Maybe this wouldn't be such a bad place to have a private
 conversation.  Everyone around here is too busy to listen anyway...
 ~
 0 512 0
@@ -926,12 +935,12 @@ D3
 S
 #30439
 Clan Meeting Hall~
-This hut holds tables and cabinets full of maps and essays on strategy. 
+  This hut holds tables and cabinets full of maps and essays on strategy. 
 In times of war, the tribe leaders gather here to discuss battle plans. 
 During peacetime, this is simply where the tribe will meet to conduct
 official business like trials, mediations, or some votes.  
 ~
-0 528 0
+0 512 0
 D2
 ~
 ~
@@ -939,12 +948,12 @@ D2
 S
 #30440
 Valkyerie's Quarters~
-This is where the tribes second in command lives.  It was designed with
+  This is where the tribes second in command lives.  It was designed with
 practicality in mind but also with a tasteful eye.  The straw pallet in
-the corner is overlaid with a featherbed which is clothed in deep green
+the corner is overlaid with a featherbed that is clothed in deep green
 silk.  The floor is packed dirt, but with patterned woven mats covering
 it.  The leather flap by the door is well made and painted with symbols
-of protection, and a delicate glass windchime hangs near it.  It's
+of protection, and a delicate glass wind chime hangs near it.  It's
 tinkling sound carries into the room and makes it feel light and airy.  
 ~
 0 512 0
@@ -957,14 +966,14 @@ House -limited=25 atalanta
 S
 #30441
 Queen's Quarters~
-This is, without a doubt, very mundane for royalty.  The Queen sleeps on
-a large straw pallet, which has been wrapped in linen.  Her blankets are
-of plain cotton but are not really necessary in this part of the forest. 
-The packed dirt floor is swept clean and the walls of the hut are thick
-and strong.  There are two luxuries afforded the Queen.  She keeps an oil
-lamp, but even better, a bamboo pipe comes through her wall at about
-chest level.  The pipe is as big around as a baby's wrist and is
-stoppered with a piece of cork.   It holds cold, clear, water that is
+  This is, without a doubt, very mundane for royalty.  The Queen sleeps
+on a large straw pallet, which has been wrapped in linen.  Her blankets
+are of plain cotton but are not really necessary in this part of the
+forest.  The packed dirt floor is swept clean and the walls of the hut
+are thick and strong.  There are two luxuries afforded the Queen.  She
+keeps an oil lamp, but even better, a bamboo pipe comes through her wall
+at about chest level.  The pipe is as big around as a baby's wrist and is
+stoppered with a piece of cork.  It holds cold, clear, water that is
 pumped in from a nearby stream.  
 ~
 0 512 0
@@ -977,32 +986,36 @@ D3
 ~
 0 0 30442
 P
-House -limited=25 tamrissa
+House -limited=25 cas
 S
 #30442
 The Queen's Private Garden~
-This is where the Queen can go to relax but still be near in case she is
-needed.  Here she can absorb the beauty of nature in so many of its
+  This is where the Queen can go to relax but still be near in case she
+is needed.  Here she can absorb the beauty of nature in so many of its
 forms.  Walled in by thorny hedges, the garden consists of a tiny spring,
 and many colors of flowers on the garden's trellises.  The spring holds
 barely a double handful of water and is sometimes still enough to be used
 as a magic mirror.  All around are the golds, pinks, and peaches of
 climbing vine flowers.  
 ~
-0 528 3
+0 512 3
 D1
 ~
 ~
 0 0 30441
 E
 spring water mirror~
-You gaze into its clear waters and suddenly the bottom seems fathoms away.  Before your eyes are images of shadow intruders in the Amazon village.  These intruders set straw huts ablaze...the water bursts into flames!~
+  You gaze into its clear waters and suddenly the bottom seems fathoms
+away.  Before your eyes are images of shadow intruders in the Amazon
+village.  These intruders set straw huts ablaze...the water bursts into
+flames!
+~
 S
 #30443
 An Ivied Archway~
-Here you find what seems to be an entrance of some sort.  There is an arch
-made completely of ivy that shades this area from the burning sun.  There
-must be a trellis under there somewhere but if there is, it's been
+  Here you find what seems to be an entrance of some sort.  There is an
+arch made completely of ivy that shades this area from the burning sun. 
+There must be a trellis under there somewhere but if there is, it's been
 covered for years.  Benches have been placed inside either end of the
 archway and have been kept completely free of ivy.  To the north you see
 what appears to be a reserve of some sort. 
@@ -1018,13 +1031,13 @@ D0
 0 0 30421
 S
 #30444
-Up a small hill~
-Your feet take to the gentle slope here, and your breath in the fragrance
-of the scented grasses that you tread on.  It's an all around beautiful
-day and you can't help but enjoy the fresh air and light exercise.  Some
-insect-eating birds dart overhead chasing things that you cannot see.  To
-the east the ground gets a bit steeper, and back to the west you see a
-large tree.  
+Up a Small Hill~
+  Your feet take to the gentle slope here, and your breath in the
+fragrance of the scented grasses that you tread on.  It's an all around
+beautiful day and you can't help but enjoy the fresh air and light
+exercise.  Some insect-eating birds dart overhead chasing things that you
+cannot see.  To the east the ground gets a bit steeper, and back to the
+west you see a large tree.  
 ~
 0 512 2
 D3
@@ -1037,8 +1050,8 @@ D1
 0 0 30445
 S
 #30445
-The ground gets steeper~
-You're definitely going up a really big hill now.  The terrain gets
+The Ground Gets Steeper~
+  You're definitely going up a really big hill now.  The terrain gets
 rockier and most of the plants you see are flowering weeds that grow in
 rock crevices.  To the north, the going gets a little more challenging,
 but certainly isn't impossible, while to the east you can head back to
@@ -1056,11 +1069,11 @@ D0
 S
 #30446
 A Pleasant Hike~
-You adjust your pack to accommodate a bit of a climb.  At this point, you
-are pretty much climbing over boulders, but in your fit condition, it's
-not a problem.  You suddenly notice a cave to the north of you that seems
-to go straight through the top of the hill.  The air at this altitude is
-pleasantly cooler than the air of the forest floor. 
+  You adjust your pack to accommodate a bit of a climb.  At this point,
+you are pretty much climbing over boulders, but in your fit condition,
+it's not a problem.  You suddenly notice a cave to the north of you that
+seems to go straight through the top of the hill.  The air at this
+altitude is pleasantly cooler than the air of the forest floor. 
 ~
 0 512 4
 D2
@@ -1074,9 +1087,9 @@ D0
 S
 #30447
 A Dry Cave~
-Even your magic sight can't penetrate the deepest parts of this cavern
-and you wonder what wildlife makes their home here.  The cave is
-surprisingly dry.  To the north you see light.  
+  Even magic sight can't penetrate the deepest parts of this cavern and
+you wonder what wildlife makes their home here.  The cave is surprisingly
+dry.  To the north you see light.  
 ~
 0 513 0
 D2
@@ -1090,7 +1103,7 @@ D0
 S
 #30448
 A Great View~
-You stand on a breezy cliff that faces south.  It is more than wide
+  You stand on a breezy cliff that faces south.  It is more than wide
 enough to make you feel safe, and you can see all of the reserve and the
 village from here.  Far to the south you can just make out a semicircle
 of huts, while closer is the wooded part of the reserve.  Just below you
@@ -1108,10 +1121,10 @@ D5
 0 0 30450
 S
 #30449
-The cave opens up~
-You have reached a point at which you are still walled in, but the sky is
-open to you.  You cannot see what lied ahead because the passage you are
-in turns due west about thirty feet in front of you.  
+The Cave Opens Up~
+  You have reached a point at which you are still walled in, but the sky
+is open to you.  You cannot see what lied ahead because the passage you
+are in turns about thirty feet in front of you.  
 ~
 0 512 5
 D2
@@ -1124,8 +1137,8 @@ D3
 0 0 30448
 S
 #30450
-On the trail~
-You start down the path but it seems you were mistaken.  You lose your
+On the Trail~
+  You start down the path but it seems you were mistaken.  You lose your
 footing after only a few steps and begin to slide down the cliff face on
 your thickly armored behind.  You'll probably come out ok with minor cuts
 and bruises, but a very sore bottom.
@@ -1138,8 +1151,8 @@ D5
 S
 #30451
 A Flowery Field~
-The flowers here are simply extraordinary.  The patch you stand in now is
-in all shades of blues and violets.  There are bluebells, asters,
+  The flowers here are simply extraordinary.  The patch you stand in now
+is in all shades of blues and violets.  There are bluebells, asters,
 crocuses and violets but surprisingly no bees.  Perhaps, by some freak of
 nature, they found a place with more choice flowers than this.  You stand
 near a large flat rock that is only inches above the ground.  It looks
@@ -1159,7 +1172,7 @@ D3
 S
 #30452
 A Corner of the Meadow~
-The flowers here are in bright shades of red, orange, yellow and pink. 
+  The flowers here are in bright shades of red, orange, yellow and pink. 
 You note buttercups and pink clover, though most of the others are
 unfamiliar to you.  There is a small pond here that is fed by a brook and
 a baby weeping willow shades one mossy bank.  You think you can get
@@ -1178,7 +1191,7 @@ D2
 S
 #30453
 The Edge of the Orchard~
-This is where the trees end and the flowers begin.  Or the other way
+  This is where the trees end and the flowers begin.  Or the other way
 around.  In any case, the trees thicken to the west and are absent in the
 east. 
 ~
@@ -1194,7 +1207,7 @@ D3
 S
 #30454
 The Lemon Orchard~
-Lemons? Hmm...this is a little silly.  What could anyone use all these
+  Lemons?  Hmm...this is a little silly.  What could anyone use all these
 lemons for?  Maybe they're used for poisons or body paints.  Who knows? 
 These trees are all under fifteen years old, but to the south you spot a
 really big one.  
@@ -1215,7 +1228,7 @@ D3
 S
 #30455
 Under a HUGE Lemon Tree~
-WOW.  You didn't know lemon trees could grow this big...but then again
+  WOW.  You didn't know lemon trees could grow this big... but then again
 you didn't even know lemons grew on trees.  There is a wooden bench here
 whose seat is some kind of animal hide.  This seems like a peaceful
 enough spot.  When you look up you spy lots of lemons.  And lots of
@@ -1233,11 +1246,11 @@ D4
 S
 #30456
 The Secret Treehouse~
-It was awfully lucky of you to find this place.  You look around and see
-some dolls that must have belonged to some little girls years ago.  There
-is a small window in each wall of the treehouse and they all show you the
-leaves and lemons of the tree.  Strange, though.  This place is awfully
-clean and well kept.  
+  It was awfully lucky of you to find this place.  You look around and
+see some dolls that must have belonged to some little girls years ago. 
+There is a small window in each wall of the treehouse and they all show
+you the leaves and lemons of the tree.  Strange, though.  This place is
+awfully clean and well kept.  
 ~
 0 512 0
 D5
@@ -1247,7 +1260,7 @@ D5
 S
 #30457
 The Peach Orchard~
-There are lovely ripe peaches growing on trees all around you.  Their
+  There are lovely ripe peaches growing on trees all around you.  Their
 rosy spots remind you of a beautiful girl you once knew who blushed a
 lot.  You really like peaches, so you pull one off a nearby branch.  You
 take a big bite and groan at the juicy sweetness like none you have ever
@@ -1270,13 +1283,12 @@ D2
 S
 #30458
 A Small Shrine~
-This is a small decorated hut dedicated to the worship of the Amazons'
+  This is a small decorated hut dedicated to the worship of the Amazons'
 goddess, Alicia.  There is a small icon of her on an altar and there are
 fresh flowers strewn about the floor.  A fountain of rose water burbles
 softly by the altar and a light amber incense fills the room.  The straw
 walls are laced here and there with a token of victory.  The ring of a
-slain enemy is pinned into the wall, here.  You kneel to pay your
-respects to the Goddess.  
+slain enemy is pinned into the wall, here. 
 ~
 0 262656 0
 D2
@@ -1285,18 +1297,24 @@ D2
 0 0 30457
 E
 ring wall~
-Among the many shiny prizes here is a large masculine ring.  A faceted ruby is set into the open mouth of a dragon.  Truly revolting. ~
+  Among the many shiny prizes here is a large masculine ring.  A faceted
+ruby is set into the open mouth of a dragon.  Truly revolting. 
+~
 E
 altar~
-As you gaze at the altar, a feeling of serenity flows over you. You smile to yourself as thoughts of warmth, happiness and home fill your soul as the spirit of the Goddess Alicia envelops you.~
+  As you gaze at the altar, a feeling of serenity flows over you.  You
+smile to yourself as thoughts of warmth, happiness and home fill your
+soul as the spirit of the Goddess Alicia envelops you.
+~
 S
 #30459
 The Pear Orchard~
-This is the first of a set of orchards.  Here grow many luscious pears on
-trees that seem to shift silver-green when the wind rustles their leaves. 
-The trees here are not very tall or very old.  The ground is littered
-with twigs and leaves, but not with a single wasted fruit.  To the north,
-the orchards continue, and to the south, there is a swamp of some sort.
+  This is the first of a set of orchards.  Here grow many luscious pears
+on trees that seem to shift silver-green when the wind rustles their
+leaves.  The trees here are not very tall or very old.  The ground is
+littered with twigs and leaves, but not with a single wasted fruit.  To
+the north, the orchards continue, and to the south, there is a swamp of
+some sort.
 ~
 0 512 3
 D0
@@ -1310,7 +1328,7 @@ D2
 S
 #30460
 A Marsh~
-You traverse a narrow board walkway here which was designed to keep a
+  You traverse a narrow board walkway here which was designed to keep a
 wanderer's feet dry.  Near you in the water float lilies.  They are
 mostly white and are as large as your head.  There are cattails and reeds
 here as well as bamboo.  All these things are used by the amazons in one
@@ -1327,8 +1345,8 @@ D1
 0 0 30461
 S
 #30461
-The ground gets softer~
-As you head away from the tree you notice that the ground gets a little
+The Ground Gets Softer~
+  As you head away from the tree you notice that the ground gets a little
 softer.  It is actually close to muddy.  Here grow many long-stalked
 flowers like irises and tiger lilies, with a wild daffodil or two thrown
 in for variety.  Further west the ground reaches a low point and the turf
@@ -1346,12 +1364,12 @@ D1
 0 0 30421
 S
 #30462
-You fall to your bloody death~
-WHOOPS!.... You make a wrong turn and fall off the bridge.  You plummet
-through the forest, branches scraping you all the way down.  My the
-ground is approaching awful fast, time to break out the old recall?
+You Fall to your Bloody Death~
+  WHOOPS! ...  You make a wrong turn and fall off the bridge.  You
+plummet through the forest, branches scraping you all the way down.  My
+the ground is approaching awful fast, time to break out the old recall?
 ~
-0 576 -1 20 30415 2 50 3
+0 576 -1 20 30425 2 50 3
 S
 #LAYOUT
 30400 1 1850 1100 1900 1150
@@ -1452,4 +1470,6 @@ D 0     30400     4     1    entrance door
 D 0     30415     5     1
 D 0     30420     4     1
 D 0     30401     5     1    entrance door
+D 0     30411     5     1    secret door down
+D 0     30420     4     1    secret door up
 S

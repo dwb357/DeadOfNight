@@ -7,10 +7,10 @@ A slender woman in flowing robes stands here.
 Her brown eyes are wide and far apart, giving her broad face a rather
 bovine appearance.  Soft brown curls fall around her face.
 ~
-66 0 0 A 4
+66 33554432 0 A 4
 41 -20 -20 41d8+1138 5d8+19
 0 0
-7 7 2
+7 7 5 0 1055744 0
 P
 generic_cleric
 P
@@ -29,10 +29,10 @@ A bored looking old guy stands here.
 Yup, he sure looks bored, he fingers the 'gone fishing' sign as he tries
 to ignore you.  His grey hair matches his eyes perfectly.
 ~
-66 0 0 A 0
+66 33554432 0 A 0
 10 11 11 10d8+41 1d8+6
 0 0
-7 7 1
+7 7 4 0 1055744 0
 P
 shop_keeper
 S
@@ -50,10 +50,10 @@ His youth seems to be at least part deception as his eyes look much wiser
 than his unwrinkled face would suggest.  He has long blonde hair and soft
 blue eyes.
 ~
-66 0 0 A 6
+66 33554432 0 A 6
 75 -20 -20 75d8+3960 8d8+39
 0 0
-7 7 1
+7 7 4 0 1055744 0
 P
 shop_keeper
 S
@@ -72,10 +72,10 @@ eyes keep wandering from the paper.  Her long blonde hair seems to be
 habitually getting into those soft brown eyes, as she flips it out of the
 way.
 ~
-66 0 0 A 2
+66 33554432 0 A 2
 25 -4 -4 25d8+396 3d8+12
 0 0
-7 7 2
+7 7 5 0 1055744 0
 P
 receptionist -limited=25 -guild=10
 S
@@ -93,7 +93,7 @@ A large scroll, attached to an elaborate carving.
 ~
 24 0 0 0
 0 0 0 0
-10000 0 0
+10000 0 -1
 P
 board -guild=10 -write=1 -read=1 -remove=6
 #30201
@@ -104,7 +104,7 @@ A fountain sprays clear water into the air.
 ~
 17 24 0 0
 24 24 0 2
-10000 0 0
+10000 0 -1
 P
 Fountain
 L
@@ -117,7 +117,7 @@ An ATM lurks here.
 ~
 13 4 0 0
 0 0 0 0
-10000 0 0
+10000 0 -1
 P
 atm_machine
 #30203
@@ -145,7 +145,7 @@ L
 #30205
 haven cookie sandwich~
 a sandwich cookie~
-Two chocolate cookies with icing between them lies here.
+Two chocolate cookies with icing between them lie here.
 ~
 ~
 19 16 1 0
@@ -172,9 +172,9 @@ A translucent potion rests here on the ground.
 ~
 10 16 1 0
 20 85 0 0
-1 6500 0
+1 10000 0
 L
-75
+50
 #30209
 haven recall scroll~
 a recall scroll~
@@ -227,7 +227,7 @@ breath as you spin closer and closer to the eye of the pool.  Small
 boards from long dead ships bump against you with amazing force.  As you
 pull near the center a particularly large board comes crashing into your
 skull with a resounding *thud*.  You blackout and the last thing you see
-is the center of the pool, drifting closer and closer......
+is the center of the pool, drifting closer and closer...
 ~
 0 513 -1 36 30221 1 9 0 0
 D0
@@ -259,7 +259,7 @@ small plank in this subterranean dock.  One of the men turns and beckons
 you to follow him across the docks towards a large building in the
 distance.
 ~
-0 72 0
+0 584 0
 D0
 ~
 ~
@@ -297,7 +297,7 @@ D2
 0 0 30210
 E
 sign~
-Scribbled on the sign you see:
+  Scribbled on the sign you see:
 "Do not jump off the bridge, jumpers do so at their own risk as well as
 risking the wrath of the caretaker you HAVE been warned.  Once again, do
 not jump off the bridge"
@@ -338,7 +338,7 @@ D2
 0 0 30206
 E
 sign~
-Scribbled on the sign you see:
+  Scribbled on the sign you see:
 "Do not jump off the bridge, jumpers do so at their own risk as well as
 risking the wrath of the caretaker you HAVE been warned.  Once again, do
 not jump off the bridge"
@@ -370,7 +370,7 @@ D2
 0 0 30208
 E
 sign~
-Scribbled on the sign you see:
+  Scribbled on the sign you see:
 "Do not jump off the bridge, jumpers do so at their own risk as well as
 risking the wrath of the caretaker you HAVE been warned.  Once again, do
 not jump off the bridge"
@@ -406,7 +406,7 @@ D4
 11 0 30211
 E
 sign~
-Scribbled on the sign you see:
+  Scribbled on the sign you see:
 "Do not jump off the bridge, jumpers do so at their own risk as well as
 risking the wrath of the caretaker you HAVE been warned.  Once again, do
 not jump off the bridge"
@@ -542,8 +542,8 @@ Hall of the Flame~
   Small shelves line the walls of this hallway, these are being utilized
 currently to hold the various spell components used by the members of the
 order of the flame.  A scent of guano and sulfur fills the immediate
-area, reminding you of close brushes with fireballs.  To the west is the
-chambers of the flame and south is back to the central part of the lodge.
+area, reminding you of close brushes with fireballs.  To the west are the
+chambers of the flame and south leads back to the central part of the lodge.
 ~
 0 520 0
 D2
@@ -557,7 +557,7 @@ D3
 S
 #30218
 Chambers of the Flame~
-  Small pedestals fill the room, each ready to hold a spellbook or other
+  Small pedestals fill the room, each ready to hold a spell book or other
 magical component.  Small scorch marks line the walls where old
 experiments took place.  The center of the room is taken up by a large
 circle, meant for summoning denizens of lower planes and other
@@ -587,9 +587,10 @@ D5
 0 0 30212
 E
 tapestry~
-This long tapestry hangs from the ceiling, its ends dangling at the
+  This long tapestry hangs from the ceiling, its ends dangling at the
 floor and its top 20 feet above the ground.  Upon the tapestry is
-a shield with a scroll in front of it, each floating above a blue flame~
+a shield with a scroll in front of it, each floating above a blue flame
+~
 S
 #30220
 Haven's Reception Area~
@@ -647,7 +648,7 @@ D2
 0 0 30223
 E
 sign~
-Scribbled on the sign you see:
+  Scribbled on the sign you see:
 "Do not jump off the bridge, jumpers do so at their own risk as well as
 risking the wrath of the caretaker you HAVE been warned.  Once again, do
 not jump off the bridge"
@@ -679,7 +680,7 @@ D2
 0 0 30222
 E
 sign~
-Scribbled on the sign you see:
+  Scribbled on the sign you see:
 "Do not jump off the bridge, jumpers do so at their own risk as well as
 risking the wrath of the caretaker you HAVE been warned.  Once again, do
 not jump off the bridge"
@@ -750,7 +751,7 @@ you think the mad scientist look is fancy.  Glass decanters, beakers, and
 tubing connect to each other in various different ways.  The clutter
 makes even entering the store a bit of a hazard.
 ~
-0 536 0
+0 520 0
 D1
 ~
 ~
@@ -763,7 +764,7 @@ a few different items upon the shelves for any customers that might
 enter.  The shopkeeper looks less than enthused about the trade he might
 do.  A 'gone fishing' sign is in plain view and looks to be well used.
 ~
-0 536 0
+0 520 0
 D3
 ~
 ~
@@ -777,7 +778,7 @@ could not entirely make up her mind as to who she should worship, and so
 covered all the bases.  Various statues, holy relics, candles, and other
 religious paraphernalia litter this small room.
 ~
-0 536 0
+0 520 0
 D0
 ~
 ~
@@ -968,7 +969,7 @@ redwood pervades your nostrils through the hall.  Paintings of great
 heroes of the land rest upon the wall, each lit by its own small light on
 a pedestal beneath it.
 ~
-0 0 0
+0 520 0
 D2
 ~
 ~
@@ -999,7 +1000,7 @@ D3
 S
 #30243
 A Bed of Roses~
-  The cavern extends deeper into the wall of rock, yet the artifical
+  The cavern extends deeper into the wall of rock, yet the artificial
 lighting stays the same.  This area of the garden is dominated entirely
 by roses.  The roses are of so many shapes, sizes, and colors the effect
 is of a tiny rainbow painted along the trail, their flowery smell
@@ -1016,8 +1017,10 @@ D0
 0 0 30244
 E
 rose roses flowers~
-Many exotic flowers are blooming wildly here, from the common red rose, to the beautiful
-white rose, to even the rare and exotic night-blooming black roses.~
+  Many exotic flowers are blooming wildly here, from the common red rose,
+to the beautiful white rose, to even the rare and exotic night-blooming
+black roses.
+~
 S
 #30244
 A Small Pond~
@@ -1065,7 +1068,8 @@ D5
 11 0 30245
 E
 scribble table~
-B + R 4ever~
+  B + R 4ever
+~
 S
 #30247
 A Small Dock~
@@ -1158,8 +1162,8 @@ S
 30205
 0
 0
-1.2
-0.8
+1.5
+0.5
 15
 1
 19
@@ -1177,8 +1181,8 @@ S
 30201
 0
 30229
-8
-20
+6
+22
 0
 0
 #30202
@@ -1187,8 +1191,8 @@ S
 30208
 30209
 0
-1.2
-0.8
+1.5
+0.5
 10
 2
 0
@@ -1206,8 +1210,8 @@ S
 30202
 0
 30228
-8
-20
+6
+22
 0
 0
 #ZONE
@@ -1234,4 +1238,5 @@ M 0     30203     1     30220    Lirra (receptionist, level 25)
 L 0     30210     9999          charter load limit - so they can be made easily
 D 0     30210     4     1    Door Up in 30210
 D 0     30211     5     1    Door Down - 30211
+*                      changes 12/7/2 Kyara - removed peace from all rooms but receptionist, made mobs !stun !charm !shift !hold, corrected typos.
 S

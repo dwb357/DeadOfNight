@@ -8,10 +8,10 @@ A small elf boy, no more than 15 in age, stands before you wearing forest
 clothes.  He seems to only want to help you and keep the room in orderly
 condition.
 ~
-2 524288 1000 A 0
+2 33554432 1000 A 0
 1 20 20 1d4 1d3
 -1 0 0 1
-7 7 1
+7 7 4 0 1055744 0
 P
 receptionist -limited=25 -guild=11
 S
@@ -29,10 +29,10 @@ A young Rebel in training, this elven girl is dressed in forest clothes.
 Her long dark hair is pulled back and tied with vines.  Her dark eyes
 have a slight upward tilt to them.  
 ~
-2 524288 1000 A 0
+2 33554432 1000 A 0
 35 20 20 1d4 1d3
 -1 0 0 1
-7 7 2
+7 7 5 0 1055744 0
 P
 shop_keeper
 S
@@ -43,7 +43,7 @@ F
 ~
 #OBJECTS
 #30100
-pond~
+rebel pond~
 the pond~
 A small pond, formed by the waterfall, is here sparkling.
 ~
@@ -54,7 +54,7 @@ A small pond, formed by the waterfall, is here sparkling.
 P
 Fountain
 #30101
-clan board~
+rebel clan board~
 the clan board~
 A quill is sitting here, near a large scroll surrounded by vines.
 ~
@@ -65,7 +65,7 @@ A quill is sitting here, near a large scroll surrounded by vines.
 P
 board -guild=11 -write=1 -read=1 -remove=5
 #30102
-quest board~
+rebel quest board~
 the quest board~
 A large scroll filled with quests and ideas is mounted on the wall here.
 ~
@@ -77,7 +77,7 @@ P
 board -guild=11 -write=1 -read=1 -remove=5
 #30103
 rebel charter~
-a santified scroll~
+a sanctified scroll~
 A sanctified scroll was carelessly left here.
 ~
 ~
@@ -87,7 +87,7 @@ A sanctified scroll was carelessly left here.
 P
 book
 #30104
-money tree~
+rebel money tree~
 the money tree~
 A large money tree grows here.
 ~
@@ -98,40 +98,40 @@ A large money tree grows here.
 P
 atm_machine
 #30105
-crystal blue potion heal~
+rebel crystal blue potion heal~
 a crystal-blue potion~
 A crystal-blue potion with shimmering specs of red within it lies here.
 ~
 ~
 10 16 1 0
 35 28 0 0
-1 5000 850
+1 8000 850
 L
 35
 #30106
-pale rose potion refresh~
+rebel pale rose potion refresh~
 a pale rose potion~
 A potion of the palest rose lies on its side.
 ~
 ~
 10 16 1 0
 25 85 0 0
-1 3000 850
+1 10000 850
 L
 35
 #30107
-leaf recall~
+rebel leaf recall~
 a recall leaf~
 A large green leaf with scribbling on upon it lies here.
 ~
 ~
 2 16 1 0
 12 42 0 0
-1 2000 850
+1 3200 850
 L
 35
 #30108
-identify leaf~
+rebel identify leaf~
 a leaf of identification~
 A leaf with identifying marks upon it lies here.
 ~
@@ -141,6 +141,15 @@ A leaf with identifying marks upon it lies here.
 1 2000 850
 L
 35
+#30109
+rebel canoe~
+a canoe~
+A canoe has been left here
+~
+use~
+22 0 1 0
+0 0 0 0
+32 1000 1000
 #ROOMS
 #30100
 In the Clouds~
@@ -151,7 +160,7 @@ it, the waterfall seems to continue its plummet toward the earth, but the
 cessation cannot be seen from this location.  The water is a pure,
 crystalline blue - a gift from the Gods.
 ~
-0 49680 3
+0 33280 8
 D5
 ~
 ~
@@ -165,7 +174,7 @@ long, outstretched limbs of the tree seem to sing out a haunting melody
 every time the wind blows even a little.  There is a rope bridge here,
 leading to a wooden hut to the east.
 ~
-0 16896 3
+0 512 3
 D4
 ~
 ~
@@ -187,7 +196,7 @@ branches below and above all look similar, and woodland animals scurry to
 and fro from one branch to the next.  The branches also block out most of
 the sunlight, making this place a small, shaded hollow.      
 ~
-0 16896 3
+0 512 3
 D4
 ~
 ~
@@ -200,12 +209,12 @@ S
 #30103
 Before an Ancient Tree~
   Being one of the oldest trees on Pancea, this ancient redwood tree
-stands over one hundred and ten metres.  The tree itself tells a tale of
+stands over one hundred and ten meters.  The tree itself tells a tale of
 more than fifteen centuries.  Looking more observantly at it, a rope
 ladder can be seen hanging down nearly to the ground.  The ladder extends
 far up into the tree, its exact destination unknown.
 ~
-0 16896 3
+0 512 3
 D4
 ~
 ~
@@ -224,7 +233,7 @@ stunningly majestic trees.  The rope bridge goes both to the east and
 west.  To the west is a beaten path while to the east lies an enormous
 redwood tree.
 ~
-0 16896 3
+0 512 3
 D1
 ~
 ~
@@ -241,7 +250,7 @@ and then back up would take days, so a rope bridge was built long ago to
 facilitate traveling.  The bridge looks almost as ancient as the trees
 that surround it.  To the west is a small trail leading into the forest.
 ~
-0 16896 3
+0 512 3
 D1
 ~
 ~
@@ -258,7 +267,7 @@ forest is dense, surrounding the path on both sides.  Dark green,
 beautiful ferns grow on either side of the path.  To the east there seems
 to be a clearing, while to the north only more trees can be seen.
 ~
-0 16896 3
+0 512 3
 D1
 ~
 ~
@@ -276,7 +285,7 @@ distance is a beautiful waterfall coming from the very heavens.  To the
 south there is only more trees, while to the west is the faint outline of
 some structure.
 ~
-0 16896 3
+0 512 3
 D2
 ~
 ~
@@ -293,7 +302,7 @@ Inside, rock stairs lead downward into the oblivion.  A few torches can
 be seen hanging on one side of the wall.  While looking out to the east
 there is a small, beaten path that heads into the forest.
 ~
-0 16904 0
+0 520 0
 D1
 ~
 ~
@@ -311,7 +320,7 @@ them from wear.  The walls are also lined with stones that have been
 smoothed out to make them one solid wall.  Upwards, there is light
 shining from the exit, while downwards nothing can be seen.
 ~
-0 16904 0
+0 520 0
 D5
 ~
 ~
@@ -335,7 +344,7 @@ To the south lies the chambers for Paladins who wish to practice their
 skills.  Though this is underground, the air is still filled with the
 smell of trees and nature.
 ~
-0 16904 0
+0 520 0
 D4
 ~
 ~
@@ -356,7 +365,7 @@ hallway runs both to the east and to the west.  To the south is a short
 hallway leading to the Thieves' Den.  A small shrine sits against the
 wall here.
 ~
-0 16904 0
+0 520 0
 D3
 ~
 ~
@@ -383,7 +392,7 @@ stone hallway, while to the south is a shop of some sort.  To the north,
 a glimmer of water can be seen.  A small shrine sits against the northern
 wall.
 ~
-0 16904 0
+0 520 0
 D3
 ~
 ~
@@ -409,14 +418,14 @@ S
 #30113
 A Wooden Hut in the Trees~
   This is a rather large tree house, built using sticks bound together by
-the careful craftmanship of rangers.  There are a few windows, making the
+the careful craftsmanship of rangers.  There are a few windows, making the
 hut cool and breezy within.  Off toward the back are several rooms.  A
-small boy, dressed in forest clothes, goes hither and tither attending
+small boy, dressed in forest clothes, goes hither and thither attending
 anyone who passes by.  There is a small exit to the east leading to a
 rope bridge.  Another bridge to the south connects directly to a small
 hut.
 ~
-0 668 0
+0 2748 0
 D3
 ~
 ~
@@ -438,7 +447,7 @@ of the Bearer of the Wolf's Crest, while to the south lies the resting
 chamber of the Bearer of the Leopard's Crest.  To the east is the Bearer
 of the Lion's Crest's chambers.
 ~
-0 16968 0
+0 520 0
 D3
 ~
 ~
@@ -458,19 +467,19 @@ D2
 S
 #30115
 The Chamber of the Bearer of the Lion's Crest~
-  A large wooden bed with the tanned hide of a lion laying upon it sits
+  A large wooden bed with the tanned hide of a lion lying upon it sits
 near the northeast corner, below a small window.  The walls are adorned
 with many hides and sacred symbols.  Chests for personal belongings sit
 near the eastern wall.  The only exit is to the west, where a rope bridge
 can be seen.
 ~
-0 600 0
+0 520 0
 D3
 ~
 ~
 0 0 30114
 P
-House -limited=25% Delmir
+House -limited=25% Tahir
 S
 #30116
 Hallway~
@@ -480,7 +489,7 @@ hallway.  At almost all times of the day, beautiful enchanting songs can
 be heard filling the air from the Bard's Song.    A small shrine sits
 against the wall here.
 ~
-0 16904 0
+0 520 0
 D3
 ~
 ~
@@ -495,7 +504,7 @@ D2
 0 0 30154
 E
 shrine~
-  This shrine of the Lionness was designed by the Rebels and dedicated to
+  This shrine of the Lioness was designed by the Rebels and dedicated to
 all the Goddesses of the Light.
 ~
 S
@@ -503,10 +512,10 @@ S
 Hallway~
   Torches burning brightly line the southern side of the wall.  The stone
 hallway runs to the east and west, and also a short hallway to the south. 
-Ringing of metal against metal usually arrises from the south - the
+Ringing of metal against metal usually arises from the south - the
 Warrior Battlegrounds.  A small shrine sits against the wall here.
 ~
-0 16904 0
+0 520 0
 D3
 ~
 ~
@@ -531,7 +540,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D0
 
 ~
@@ -562,7 +571,7 @@ is filled with enchanting sounds from the waterfall, leaving a person
 feeling complacent.  The stone hallway goes off to the south and east
 from here.
 ~
-0 16904 0
+0 520 0
 D1
 ~
 ~
@@ -583,7 +592,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D1
 ~
 ~
@@ -611,7 +620,7 @@ popular among the group.  Many shelves toward the back are stacked with
 different objects.  To the north is the hallway while to the east is a
 short hallway to the Archery room.
 ~
-0 16920 0
+0 520 0
 D0
 ~
 ~
@@ -628,7 +637,7 @@ cascade down upon this shrine dedicated to everything pure.  Its shape
 changes with the eye as it emits a warm, sanctifying glow.  Clerics spend
 much of their time praying here.
 ~
-0 16896 0
+0 512 0
 D3
 ~
 ~
@@ -644,7 +653,7 @@ Hallway~
 can normally be heard sounds of laughter from those practicing their
 archery.  Northwards lies a room for recreational activities.
 ~
-0 16904 0
+0 520 0
 D3
 ~
 ~
@@ -669,7 +678,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 584 7 20 1
+0 520 7 20 1
 D3
 
 ~
@@ -700,7 +709,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 584 7 20 1
+0 520 7 20 1
 D0
 ~
 ~
@@ -725,7 +734,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 584 7 20 1
+0 520 7 20 1
 D3
 
 ~
@@ -755,7 +764,7 @@ as though they have been applied using plants from the woods.  Near the
 front wall, several bows and arrows have been left lying on the ground. 
 To the west is the store, while to the north is a long stone hallway.
 ~
-0 16904 0
+0 520 0
 D3
 ~
 ~
@@ -776,7 +785,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D3
 
 ~
@@ -795,7 +804,7 @@ been covered with dirt, packed down softly by dances held in the room's
 center.  Small wooden tables are strewn about the edges of the room. 
 There is an exit to the south and west.
 ~
-0 16904 0
+0 520 0
 D2
 ~
 ~
@@ -821,7 +830,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D1
 ~
 ~
@@ -848,7 +857,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D0
 ~
 ~
@@ -873,7 +882,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D1
 
 ~
@@ -900,7 +909,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D1
 ~
 ~
@@ -923,35 +932,35 @@ D3
 S
 #30134
 The Chambers of the Bearer of the Wolf's Crest~
-  A large wooden bed with the tanned hide of a wolf laying upon it sits
+  A large wooden bed with the tanned hide of a wolf lying upon it sits
 near the northeast corner, below a small window.  The walls of bamboo are
 adorned with many hides and sacred symbols.  Chests for personal
 belongings sit near the northern wall.  The only exit is to the south,
 where a rope bridge can be seen.
 ~
-0 600 0
+0 520 0
 D2
 ~
 ~
 0 0 30114
 P
-House -limited=25% CHARNAME
+House -limited=25% Lysaer
 S
 #30135
 The Chambers of the Bearer of the Leopard's Crest~
-  A large wooden bed with the tanned hide of a leopard laying upon it
+  A large wooden bed with the tanned hide of a leopard lying upon it
 sits near the northeast corner, below a small window.  The walls of
 bamboo are adorned with many hides and sacred symbols.  Chests for
 personal belongings sit near the southern wall.  The only exit is to the
 north, where a rope bridge can be seen.
 ~
-0 600 0
+0 520 0
 D0
 ~
 ~
 0 0 30114
 P
-House -limited=25% Alexis
+House -limited=25% Rallis
 S
 #30136
 An Underground Catacomb of Rivers~
@@ -959,7 +968,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D0
 ~
 ~
@@ -985,7 +994,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D0
 
 ~
@@ -1013,7 +1022,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D0
 
 ~
@@ -1041,7 +1050,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D0
 
 ~
@@ -1069,7 +1078,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D0
 
 ~
@@ -1097,7 +1106,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D0
 
 ~
@@ -1130,7 +1139,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D0
 
 ~
@@ -1158,7 +1167,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D0
 
 ~
@@ -1186,7 +1195,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D1
 ~
 ~
@@ -1212,7 +1221,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D0
 
 ~
@@ -1238,7 +1247,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D3
 
 ~
@@ -1266,7 +1275,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D1
 
 ~
@@ -1294,7 +1303,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D2
 
 ~
@@ -1321,7 +1330,7 @@ An Underground Catacomb of Rivers~
 similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.
 ~
-0 1049161 7 20 1
+0 1049097 7 20 1
 D0
 
 ~
@@ -1350,7 +1359,7 @@ similar looking places - the same as this place.  The walls are a light
 brown, and the water is crystal clear.  There is a small crack in the
 ceiling letting in a beam of light.
 ~
-0 1049157 0
+0 1049093 0
 D0
 
 ~
@@ -1379,7 +1388,7 @@ odds and ends that the Rebels have collected over time.  The room has an
 opening to the outside, letting a beam of light shine in when the weather
 is right.  
 ~
-0 1049157 0
+0 1049093 0
 D4
 
 ~
@@ -1395,7 +1404,7 @@ birch bark is pinned to the southern wall.  The wall is made out of
 golden colored shoots of bamboo.  The only exit a small rope bridge to
 the north.
 ~
-0 16904 0
+0 520 0
 D0
 ~
 ~
@@ -1413,14 +1422,14 @@ coins.
 ~
 S
 #30153
-Warrior Battlegrounds - (Arena)~
+Warrior Battleground Arena~
   Swords, shields, sheaths, and all other sorts of warrior equipment lie
 here on the ground.  Suits of armor stand tall against the western wall,
 waiting to be worn and used for battle.  The walls covered in ancient
 weaponry, once owned by a significant being.  The only exit from this
 room is a short hallway to the north.
 ~
-0 147976 0
+0 131592 0
 D0
 ~
 ~
@@ -1441,7 +1450,7 @@ armor suit~
 ~
 S
 #30154
-Bard's Song - (Arena)~
+Bard's Song~
   This room was crafted carefully for the bards to sing and write their
 songs.  Sheets of paper lie all over the floor, and some sheets are left
 upon instruments.  There is a trumpet in the southeastern corner, a harp
@@ -1473,14 +1482,14 @@ finest material.
 ~
 S
 #30155
-Thieves' Den - (Arena)~
+Thieves' Den~
   This room has several small daggers lying on a wooden bench.  The
 daggers are of different lengths and weights, dependent upon if the
 dagger is used for throwing or backstabbing...  Light armor is also
 strewn about here, darkened to help with hiding.  Targets are lined up
 against the back wall for dagger throwing.
 ~
-0 147976 0
+0 16904 0
 D0
 ~
 ~
@@ -1488,7 +1497,7 @@ D0
 E
 dagger~
   This particular dagger is long in length.  It has a beautiful silver
-blade bowed slightly.
+blade that is slightly curved.
 ~
 E
 knife~
@@ -1497,13 +1506,13 @@ hitting targets with ease.
 ~
 S
 #30156
-Paladins' Chamber - (Arena)~
+Paladins' Chamber~
   This room is filled with swords and shields, and also armor for the
 majestic horses the paladins ride.  A shield, with two swords crossed
 below it, hangs on the southern wall.  The only exit from this room is a
 short hallway to the north.    
 ~
-0 147976 0
+0 16904 0
 D0
 ~
 ~
@@ -1525,7 +1534,7 @@ Underwater~
 returns you to where you came, while the other four directions are
 unknown.
 ~
-0 1049161 9 0 0
+0 1049097 9 0 0
 D4
 
 ~
@@ -1562,7 +1571,7 @@ S
 30101 1 230 699 278 750
 30102 1 377 649 427 699
 30103 1 505 598 555 648
-30104 1 523 456 573 506
+30104 1 502 456 552 506
 30105 1 501 322 551 372
 30106 1 473 227 523 277
 30107 1 337 226 387 276
@@ -1620,14 +1629,14 @@ S
 #SHOPS
 #30101
 30105
-0
+30109
 30107
 30106
 30108
-1.2
-0.8
+1.5
+35
 10
-0
+12
 2
 10
 2
@@ -1636,15 +1645,15 @@ S
 %s Try somebody who cares.~
 %s Sorry, but I just can't afford it right now.~
 %s I only accept gold, sorry.~
-%s Thank you, that costed %d gold.~
+%s Thank you, that cost %d gold.~
 %s Here's %d gold for your trouble.~
 0
 0
 30101
 0
 30121
-5
-24
+6
+22
 0
 0
 #ZONE
@@ -1666,6 +1675,7 @@ G 1     30107     999          gives Rivenia recalls
 G 2     30108     999          gives Rivenia identifies
 G 3     30106     999          gives Rivenia pale rose potion
 G 4     30105     999          gives Rivenia crystal blue potion
+G 5     30109     9999          give Rivenia canoe
 D 0     30124     5     1    door down
 D 0     30151     4     1    door up
 D 0     30141     5     1    door down
