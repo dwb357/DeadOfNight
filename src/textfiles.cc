@@ -1,9 +1,9 @@
 /*************************************************************************
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:19 $
-*  $Revision: 1.12 $
+*  $Author: smith $
+*  $Date: 2002/08/18 22:43:56 $
+*  $Revision: 1.12.2.1 $
  ************************************************************************* */
 
 #include "system.h"
@@ -207,13 +207,13 @@ void do_help(COMMAND_ARGS) {
 
     start_match(0, help_index[0]);
     for (unsigned int i=0;i<help_index.size();i++) {
-         if (exact_match(argument, help_index[i])) {
+         if (!exact_match(argument, help_index[i])) {
              it=&help_index[i];
              break;
          }
     }
     for (unsigned int i=0;it==0 && i<help_index.size();i++) {
-         if (start_match(argument, help_index[i])) {
+         if (!start_match(argument, help_index[i])) {
              it=&help_index[i];
              break;
          }
