@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 03:56:41 $
-*  $Revision: 1.70 $
+*  $Date: 1997/09/30 05:28:55 $
+*  $Revision: 1.71 $
 ************************************************************************* */
 
 #include "config.h"
@@ -131,6 +131,9 @@ void MakeCharmed(struct char_data* caster, struct char_data* victim,
     /* make sure the charmee doesn't still hate the charmer */
     if(!IS_PC(victim))
 	RemHated(victim, caster);
+
+    /* make sure they're not following no more */
+    stop_follower(victim, "", 0);
 
     /* make sure they're following */
     add_follower(victim, caster);
