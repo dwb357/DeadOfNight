@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/28 03:20:34 $
-*  $Revision: 1.41 $
+*  $Date: 1996/05/28 03:24:53 $
+*  $Revision: 1.42 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -366,7 +366,7 @@ public:
     byte tick;			/* the tick that the mob/player is on  */
     byte position;		/* Standing or ...                         */
     byte default_pos;		/* Default position for NPC                */
-    byte spells_to_learn;	/* How many can you learn yet this level   */
+    ubyte spells_to_learn;	/* How many can you learn yet this level   */
     byte carry_items;		/* Number of items carried                 */
     byte damnodice;		/* The number of damage dice's            */
     byte damsizedice;		/* The size of the damage dice's          */
