@@ -187,7 +187,7 @@ the elite hill giant~
 There is a very large hill giant standing here.
 ~
 A 14 foot tall humanoid stands before you.  He has reddish brown skin,
-black hair and red rimmed eyes.  He is wearing the hides of some large
+black hair and red-rimmed eyes.  He is wearing the hides of some large
 creature.  He, strangely, appears a bit more alert than your average hill
 giant.
 ~
@@ -222,9 +222,9 @@ F
 
 ~
 #3912
-hill giant chieftess~
-the hill giant chieftess~
-The chieftess of the hill giants is standing here.
+hill giant chieftainess~
+the hill giant chieftainess~
+The chieftainess of the hill giants is standing here.
 ~
 The largest female you have ever seen stands before you.  She has a moose
 skin wrapped around her shoulders.  You smell the scent of "Eau de Giant"
@@ -437,7 +437,7 @@ F
 
 ~
 #3923
-manticore~
+mantic ore~
 a manticore~
 A manticore stands here, tail thrashing.
 ~
@@ -716,7 +716,7 @@ A giant's club lies here.
 #3920
 giant two handed sword~
 a giant two handed sword~
-A very large two handed sword lies here.
+A very large two-handed sword lies here.
 ~
 ~
 5 536870915 8193 99
@@ -1066,7 +1066,7 @@ S
 Hallway~
   A torch burns brightly from its holder in the east wall.  Through a
 large square opening to the south, you see a room that looks like a
-barracks of some type.  The hallways leads off to the north and west. 
+barracks of some type.  The hallways lead off to the north and west. 
 ~
 52 8 0
 D0
@@ -1487,8 +1487,8 @@ S
 #3940
 End of Hallway~
   The hallway ends here.  A door lies to the west and an opening to the
-north reveal open areas.  The hallway continues on to the south.  There
-is a large tapestry on the eastern wall 
+north reveals an open area.  The hallway continues on to the south. 
+There is a large tapestry on the eastern wall 
 ~
 52 8 0
 D0
@@ -1531,7 +1531,7 @@ D3
 S
 #3942
 Study~
-  A huge easy chair sits in front of a gigantic fireplace.  A bear-skin
+  A huge easy chair sits in front of a gigantic fireplace.  A bearskin
 rug lies on the floor in front of the chair.  Several old and rusty
 weapons sit in holders all along the walls.  A door leads to the south
 and to the east. 
@@ -1552,7 +1552,7 @@ secret grate west w~
 E
 fireplace~
   As you examine the fireplace, you suddenly notice a secret grate
-leading to to the west.
+leading to the west.
 ~
 S
 #3943
@@ -1655,10 +1655,10 @@ D2
 S
 #3948
 Entryway to a Large Open Area~
-  In front of you lies to a large open area.  Two large buildings lie to
-the north.  A watch-tower lies to the northwest.  The sound of dogs
-barking alerts you to a kennel of some type to the west.  A thirty foot
-high log wall surrounds the entire area. 
+  In front of you lies a large open area.  Two large buildings lie to the
+north.  A watch-tower lies to the northwest.  The sound of dogs barking
+alerts you to a kennel of some type to the west.  A thirty-foot high log
+wall surrounds the entire area. 
 ~
 52 8 0
 D0
@@ -1691,9 +1691,9 @@ D1
 S
 #3950
 End of Hallway~
-  You are at the end of the hallway.  A torch burns in a sconce to
-the east.  A strong odor comes out of the room to the south.  To the
-north, you hear a rumbling sound. 
+  You are at the end of the hallway.  A torch burns in a sconce to the
+east.  A strong odor comes out of the room to the south.  To the north,
+you hear a rumbling sound. 
 ~
 52 8 0
 D0
@@ -1711,8 +1711,8 @@ D3
 S
 #3951
 Hallway~
-  The hallway leads off to the east and south.  A swinging door lies
-to the west. 
+  The hallway leads off to the east and south.  A swinging door lies to
+the west. 
 ~
 52 4 0
 D1
@@ -1730,8 +1730,8 @@ D3
 S
 #3952
 Storage Room~
-  Barrels and sacks fill this room.  A swinging door lies to the
-east.  To the south, you hear the clanging of metal. 
+  Barrels and sacks fill this room.  A swinging door lies to the east. 
+To the south, you hear the clanging of metal. 
 ~
 52 8 0
 D1
@@ -1781,7 +1781,7 @@ D3
 S
 #3955
 Base of a Watch-tower~
-  A huge rope ladder leads up into a log watch-tower.  The rope is as
+  A huge rope ladder leads up into a log watchtower.  The rope is as
 thick as your arm.  You think you could climb it with some difficulty. 
 ~
 52 0 0
@@ -1936,8 +1936,8 @@ S
 #3964
 Vestry~
   The visible walls of this place bear faint traces of disgusting murals
-and bas relief depictions of nasty things.  A flight of ridged, step-like
-stones slants steeply downwards towards the south, but this way is
+and bas-relief depictions of nasty things.  A flight of ridged, step-like
+stones slants steeply downward towards the south, but this way is
 completely blocked by tons of stone blocks and rubble. 
 ~
 52 9 0
@@ -2067,7 +2067,7 @@ S
 #3971
 Armory and Smithy~
   Here are stacks of giant arms and armor, being repaired or fabricated.
-There are many huge spears, some giant sized battle axes, many three
+There are many huge spears, some giant sized battle-axes, many three
 handed swords, and other weapons usable only by giants.  There are
 various pieces of armor lying here and there.  Two huge forges and
 bellows sit in the middle of this room.  The heat from this room is
@@ -2528,7 +2528,7 @@ S
 #3996
 Large Tunnel~
   You are in an extremely large tunnel.  Your movement frightens small
-rats and bats which flee from you.  To the north, the tunnel continues on
+rats and bats that flee from you.  To the north, the tunnel continues on
 for a long time.  A small branch leads off to the east. 
 ~
 52 13 0
@@ -2547,9 +2547,9 @@ D3
 S
 #3997
 Row of Cells~
-  You walk down a narrow hallway.  A large cage which serves as a cell of
+  You walk down a narrow hallway.  A large cage that serves as a cell of
 some type lies to the north.  The stench from the cage is unbearable. 
-Blood stains are located at the bottom of the cage.  Another cage lies to
+Bloodstains are located at the bottom of the cage.  Another cage lies to
 the east.  The main room lies to the west. 
 ~
 52 8 0
@@ -2619,13 +2619,13 @@ No!!  It's a trick!!!!  I'll never talk.....  NEVER!!!"
 With this he grabs at the bars on the cage.  One of the metal bands
 breaks and he uses this new 'weapon' to take his own life.  Meanwhile,
 the manticores have been making a great deal of noise in their attempt to
-get at you....  Suddenly, the chain, pressed pass its limits, snaps!! 
+get at you....  Suddenly, the chain, pressed past its limits, snaps!! 
 ~
 52 13 -1 40 4035 1 0
 S
 #4002
 Slave Cell~
-  A thin layer of damp straw cover the floor.  Several piles of chains
+  A thin layer of damp straw covers the floor.  Several piles of chains
 lie in piles on the floor.  The strong smell of orc fills this area. 
 ~
 52 8 0
@@ -2697,7 +2697,7 @@ S
 #4006
 Natural Hallway~
   As you are walking down this hallway, you notice that it starts taking
-on a more natural appearance: the walls appears less smooth, the ceiling
+on a more natural appearance: the walls appear less smooth, the ceiling
 is uneven, the floor isn't as smooth.  Small piles of rubble are pushed
 to the sides revealing a path that leads to the north.  The hallway also
 leads back to the west. 
@@ -3067,7 +3067,7 @@ D3
 S
 #4027
 Rubble Filled Marble Hallway~
-  You are in a hallway which has not been cleared out fully.  Piles of
+  You are in a hallway that has not been cleared out fully.  Piles of
 rock are pushed up against both sides of the hallway, clearing a rough
 path to the north.  What little of the floor you see is remarkably smooth
 and finished.  Strange that there would be debris scattered on it.  A
@@ -3310,7 +3310,7 @@ Cage~
   You are in a filthy cage.  Bloodstains are everywhere.  A thin layer of
 mildewed straw lines the floor of this cell.  You see the places where
 people have tried to saw through the cage using whatever they can get
-ahold of. 
+hold of. 
 ~
 52 8 0
 D2
