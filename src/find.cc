@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:57 $
-*  $Revision: 1.9 $
+*  $Date: 1998/06/11 03:36:14 $
+*  $Revision: 1.10 $
 */
 
 #include "config.h"
@@ -713,4 +713,22 @@ int generic_find(char *arg, int bitvector, char_data *ch,
     }
   
     return(0);
+}
+
+int find_exit(char_data* ch, char* arg)
+{
+    room_data* rp = real_roomp(ch->in_room);
+    int dir;
+
+    if(!rp)
+	return -1;
+
+    if((dir = search_block(arg, dirs, false)) != -1)
+	return dir;
+
+    for(dir = 0 ; dir < 6 ; ++dir)
+	if(rp->dir_option[dir] && isname(arg, rp->dir_option[dir]->keyword))
+	    return dir;
+
+    return -1;
 }

@@ -1,7 +1,7 @@
 /*
 *  $Author: egreen $
-*  $Date: 1996/06/11 04:41:39 $
-*  $Revision: 1.3 $
+*  $Date: 1996/06/13 20:17:00 $
+*  $Revision: 1.4 $
 */
 
 /* objects */
@@ -36,6 +36,8 @@ char_data* find_player_in_world(const char* name);
 
 /* rooms */
 room_data *get_room(char *name);
+
+int find_exit(char_data* ch, char* name);
 
 /* Generic Find */
 
