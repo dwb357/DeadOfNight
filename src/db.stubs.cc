@@ -22,6 +22,7 @@
 #include "handler.h"
 #include "spelltab.h"
 #include "CGuild.h"
+#include "recept.h"
 
 #include <cstdarg>
 
@@ -299,4 +300,12 @@ void SwitchStuff(char_data* from, char_data* to)
 
 void die(char_data *ch, bool loselevel) {
     fprintf(stderr, "die(\"%s\", %d)\n", ch->GetName(), loselevel);
+}
+
+void OfferChar(char_data* ch,
+	       int in_room,
+	       char_data* recept,
+	       obj_cost* cost,
+	       rent_info_t* rate)
+{
 }
