@@ -442,6 +442,4 @@ void SetPlayerDatabase(const sstring_t& dir);
 char_data* LoadChar(sstring_t name, sstring_t file = "");
 int SaveChar(char_data* ch, int in_room);
 
-void save_all(int room);
-
 #endif

@@ -3217,3 +3217,17 @@ bool Breaths(const char_data* ch) {
         break;
     }
 }
+
+void save_all(int room)
+{
+    char_data* ch;
+
+    EACH_CHARACTER(ch) {
+        if(IS_PC(ch))
+	{
+	    ch->set_modified();
+	    OfferChar(ch, room);
+            SaveChar(ch, room);
+        }
+    } END;
+}
