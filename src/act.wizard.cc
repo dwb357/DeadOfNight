@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/06 20:13:28 $
-*  $Revision: 1.158 $
+*  $Date: 1999/06/08 03:52:10 $
+*  $Revision: 1.159 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3109,19 +3109,6 @@ void do_start(char_data *ch)
     ch->played = 0;
     ch->logon = time(0);
     
-    if(!no_pscan && player_count++ < 1)
-    {
-	for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
-	    GET_LEVEL(ch,i) = 1;
-	ch->trust = MAX_TRUST;
-	ch->god_cmds = ~0;
-    }
-    else
-	StartLevels(ch);
-    
-    SET_MAX_LEVEL(ch);
-    SET_MOB_LEVEL(ch, GET_MAX_LEVEL(ch));
-
     set_title(ch);
     
     GET_EXP(ch) = 0;
@@ -3143,6 +3130,19 @@ void do_start(char_data *ch)
     ch->max_mana = 0;
     ch->max_move = GET_CON(ch) + number(1,20) - 9;
     
+    if(!no_pscan && player_count++ < 1)
+    {
+	for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
+	    GET_LEVEL(ch,i) = 1;
+	ch->trust = MAX_TRUST;
+	ch->god_cmds = ~0;
+    }
+    else
+	StartLevels(ch);
+    
+    SET_MAX_LEVEL(ch);
+    SET_MOB_LEVEL(ch, GET_MAX_LEVEL(ch));
+
     if (!ch->skills)
 	SpaceForSkills(ch);
     
