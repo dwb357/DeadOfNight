@@ -89,10 +89,10 @@ create CGuild
 	master		"Omega"
 	entry		15
 end
-create CGuilde
-number		18
-name		"Defenders"
-master		"Gionatello"
-entry		35
+create CGuild
+	number		18
+	name		"Defenders"
+	master		"Gionatello"
+	entry		35
 end
 
