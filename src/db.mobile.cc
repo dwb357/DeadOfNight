@@ -1363,7 +1363,7 @@ DOMElement* char_data::buildDOM(DOMDocument* doc)
 	    if(NULL != obj)
 	    {
 		DOMElement*	eElt = obj->buildDOM(doc);
-		if(NULL != obj)
+		if(NULL != eElt)
 		{
 		    DOMElement*	wElt = doc->createElement(gWornName);
 		
