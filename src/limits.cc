@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/06/12 08:32:12 $
-*  $Revision: 1.21 $
+*  $Date: 2002/10/22 02:00:16 $
+*  $Revision: 1.22 $
  ************************************************************************* */
 
 #include "system.h"
@@ -135,74 +135,30 @@ int IsRideable( char_data *ch) {
     return IS_SET(ch->mob_act, ACT_STEED);
 }
 
-void use_mana(char_data* ch, int mana) {
-    if(mana > 0) {
-        int	lim = GET_MANA(ch);
+void use_mana(char_data* ch, word mana) 
+{
+    ch->mana = bound((word) 0, (word) (ch->mana - mana), GET_MAX_MANA(ch));
 
-        if(mana > lim)
-            mana = lim;
-	ch->mana -= mana;
-    } else if(mana < 0) {
-        mana *= -1;
-
-        int	lim = GET_MAX_MANA(ch) - GET_MANA(ch);
-
-        if(mana > lim)
-            mana = lim;
-
-	ch->mana += mana;
-    }
-
-    OccurToMob(ch, NULL, occurDamage, updateMana, (const char*) mana);
+    OccurToMob(ch, NULL, occurDamage, updateMana, (const char*) (int) mana);
 
     update_regens(ch, updateMana);
 }
 
-void use_move(char_data* ch, int move) {
-    if(move > 0) {
-        int	lim = GET_MOVE(ch);
+void use_move(char_data* ch, word move) 
+{
+    ch->move = bound((word) 0, (word) (ch->move - move), GET_MAX_MOVE(ch));
 
-        if(move > lim)
-            move = lim;
-
-	ch->move -= move;
-    } else if(move < 0) {
-        move *= -1;
-
-        int	lim = GET_MAX_MOVE(ch) - GET_MOVE(ch);
-
-        if(move > lim)
-            move = lim;
-	
-	ch->move += move;
-    }
-
-    OccurToMob(ch, NULL, occurDamage, updateMove, (const char*) move);
+    OccurToMob(ch, NULL, occurDamage, updateMove, (const char*) (int) move);
 
     update_regens(ch, updateMove);
 }
 
 
-void use_hp(char_data* ch, int hit) {
-    if(hit > 0) {
-        int	lim = GET_HIT(ch) + 10;
+void use_hp(char_data* ch, word hit) 
+{
+    ch->hit = bound((word) -10, (word) (ch->hit - hit), GET_MAX_HIT(ch));
 
-        if(hit > lim)
-            hit = lim;
-
-	ch->hit -= hit;
-    } else if(hit < 0) {
-        hit *= -1;
-
-        int	lim = GET_MAX_HIT(ch) - GET_HIT(ch);
-
-        if(hit > lim)
-            hit = lim;
-
-	ch->hit += hit;
-    }
-
-    OccurToMob(ch, NULL, occurDamage, updateHP, (const char*) hit);
+    OccurToMob(ch, NULL, occurDamage, updateHP, (const char*) (int) hit);
 
     update_regens(ch, updateHP);
 }

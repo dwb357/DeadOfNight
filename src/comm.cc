@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:01:01 $
+*  $Revision: 1.71 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1209,8 +1209,8 @@ void mobile_prompt(descriptor_data* point) {
     char promptbuf[80];
 
     snprintf(promptbuf,sizeof(promptbuf),"*H:%d V:%d> ",
-             ch->hit,
-             ch->move);
+             GET_HIT(ch),
+             GET_MOVE(ch));
 
     write_to_descriptor(point->descriptor, promptbuf);
 }

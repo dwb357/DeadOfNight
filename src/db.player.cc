@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:02:47 $
-*  $Revision: 1.139 $
+*  $Date: 2002/10/22 02:00:15 $
+*  $Revision: 1.140 $
  */
 
 
@@ -1047,7 +1047,12 @@ int read_player(char_data* ch, FILE* fp, int flags) {
         if(!IS_GOD(ch))
             ch->flags &= ~GOD_FLAGS;
 
-        ch->affected_by &= ~AFF_MEDITATE;
+	// ignore saved affects and immunities, should be zero, but
+	// older file versions might be bugged
+	ch->affected_by = 0;
+	ch->immune = 0;
+	ch->resist = 0;
+	ch->susc = 0;
 
         SET_MAX_LEVEL(ch);
         SET_MOB_LEVEL(ch);
@@ -1522,42 +1527,55 @@ int RacialAttackType ( char_data *ch) {
 void SetClassAttribs(char_data* ch) {
     if (HasClass(ch, CLASS_PALADIN) && GET_MAX_LEVEL(ch) > 20)
         if (!IS_AFFECTED(ch, AFF_SENSE_AURA))
+	{
             SET_BIT(ch->affected_by, AFF_SENSE_AURA);
+            SET_BIT(ch->i_affected_by, AFF_SENSE_AURA);
+	}
 
     if (HasClass(ch, CLASS_PALADIN) && GET_MAX_LEVEL(ch) < 25)
+    {
         SET_BIT(ch->resist, IMM_FEAR);
+        SET_BIT(ch->i_resist, IMM_FEAR);
+    }
     else if(HasClass(ch, CLASS_PALADIN) && GET_MAX_LEVEL(ch) >= 25)
+    {
         SET_BIT(ch->immune, IMM_FEAR);
-
-    ch->i_affected_by = ch->affected_by;
-    ch->i_resist = ch->resist;
-    ch->i_immune = ch->immune;
-    ch->i_susc = ch->i_susc;
+        SET_BIT(ch->i_immune, IMM_FEAR);
+    }
 }
 
 void AddWeaponsImmunities(char_data* ch, long bits) {
     int	level = GET_MAX_LEVEL(ch);
 
-    if(level >= 20)
-	ch->immune |= bits & IMM_NONMAG;
+    if(level >= 20 && (bits & IMM_NONMAG))
+    {
+	ch->immune |= IMM_NONMAG;
+	ch->i_immune |= IMM_NONMAG;
+    }
 
-    if(level >= 40)
-	ch->immune |= bits & IMM_PLUS1;
+    if(level >= 40 && (bits & IMM_PLUS1))
+    {
+	ch->immune |= IMM_PLUS1;
+	ch->i_immune |= IMM_PLUS1;
+    }
 
-    if(level >= 60)
-	ch->immune |= bits & IMM_PLUS2;
+    if(level >= 60 && (bits & IMM_PLUS2))
+    {
+	ch->immune |= IMM_PLUS2;
+	ch->i_immune |= IMM_PLUS2;
+    }
 
-    if(level >= 80)
-	ch->immune |= bits & IMM_PLUS3;
+    if(level >= 80 && (bits & IMM_PLUS3))
+    {
+	ch->immune |= IMM_PLUS3;
+	ch->i_immune |= IMM_PLUS3;
+    }
 
-    if(level >= 100)
-	ch->immune |= bits & IMM_PLUS4;
-
-    ch->i_immune |= ch->immune & (IMM_NONMAG |
-				  IMM_PLUS1 |
-				  IMM_PLUS2 |
-				  IMM_PLUS3 |
-				  IMM_PLUS4);
+    if(level >= 100 && (bits & IMM_PLUS4))
+    {
+	ch->immune |= IMM_PLUS4;
+	ch->i_immune |= IMM_PLUS4;
+    }
 }
 
 inline void SetMinSkill(char_data* ch, int skill_no, int value)
@@ -1572,234 +1590,273 @@ void SetRacialAttribs ( char_data *ch) {
 
     switch(GET_RACE(ch)) {
     case RACE_ELF:
-        SET_BIT(ch->immune, IMM_SLEEP);
-        SET_BIT(ch->immune, IMM_CHARM);
+        SET_BIT(ch->immune, IMM_SLEEP | IMM_CHARM);
+        SET_BIT(ch->i_immune, IMM_SLEEP | IMM_CHARM);
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         if (IS_PC(ch) && HasClass(ch, CLASS_RANGER))
 	    SetMinSkill(ch, SKILL_ARCHERY, 10);
         break;
     case RACE_DWARF:
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         SET_BIT(ch->resist, IMM_POISON);
+        SET_BIT(ch->i_resist, IMM_POISON);
         if(IS_PC(ch) && HasClass(ch, CLASS_WARRIOR))
 	    SetMinSkill(ch, SKILL_FORGE, 10);
         break;
     case RACE_HOBBIT:
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         SET_BIT(ch->resist, IMM_POISON);
+        SET_BIT(ch->i_resist, IMM_POISON);
         if (IS_PC(ch) && HasClass(ch, CLASS_THIEF))
 	    SetMinSkill(ch, SKILL_THROW, 10);
         break;
     case RACE_GNOME:
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         break;
     case RACE_LYCANTH:
         AddWeaponsImmunities(ch, IMM_NONMAG);
         break;
     case RACE_HALFELF:
-        SET_BIT(ch->resist, IMM_SLEEP);
-        SET_BIT(ch->resist, IMM_CHARM);
+        SET_BIT(ch->resist, IMM_SLEEP | IMM_CHARM);
+        SET_BIT(ch->i_resist, IMM_SLEEP | IMM_CHARM);
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         break;
     case RACE_HALFORC:
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         if(IS_PC(ch) && HasClass(ch, CLASS_THIEF))
 	    SetMinSkill(ch, SKILL_BACKSTAB, 20);
         break;
     case RACE_VAMPIRE:
         SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
+        SET_BIT(ch->i_affected_by, AFF_TRUE_SIGHT);
         SET_BIT(ch->immune, IMM_CHARM | IMM_SLEEP);
+        SET_BIT(ch->i_immune, IMM_CHARM | IMM_SLEEP);
         AddWeaponsImmunities(ch, IMM_NONMAG);
 	SetMinSkill(ch, SKILL_BLEED, 20 + GET_INT(ch));
 	SetMinSkill(ch, SKILL_SHAPESHIFT, 20 + GET_INT(ch));
         break;
     case RACE_REPTILE:
         SET_BIT(ch->resist, IMM_FIRE);
+        SET_BIT(ch->i_resist, IMM_FIRE);
         SET_BIT(ch->susc, IMM_COLD);
+        SET_BIT(ch->i_susc, IMM_COLD);
         break;
     case RACE_INSECT:
         SET_BIT(ch->affected_by, AFF_FLYING);
+        SET_BIT(ch->i_affected_by, AFF_FLYING);
         SET_BIT(ch->resist, IMM_CHARM);
+        SET_BIT(ch->i_resist, IMM_CHARM);
         break;
     case RACE_AVIAN:
         SET_BIT(ch->affected_by, AFF_FLYING);
+        SET_BIT(ch->i_affected_by, AFF_FLYING);
         break;
     case RACE_MARINE:
         SET_BIT(ch->affected_by, AFF_WATERBREATH);
+        SET_BIT(ch->i_affected_by, AFF_WATERBREATH);
         break;
     case RACE_AMPHIBIAN:
         SET_BIT(ch->affected_by, AFF_WATERBREATH);
+        SET_BIT(ch->i_affected_by, AFF_WATERBREATH);
         break;
     case RACE_FLORA:
         SET_BIT(ch->susc, IMM_FIRE);
+        SET_BIT(ch->i_susc, IMM_FIRE);
         ch->max_move -= 50;
         break;
     case RACE_ELEMENTAL:
         AddWeaponsImmunities(ch, IMM_NONMAG | IMM_PLUS1);
         SET_BIT(ch->resist, IMM_SHIFT);
+        SET_BIT(ch->i_resist, IMM_SHIFT);
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         break;
     case RACE_OGRE:
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         SET_BIT(ch->resist, IMM_POISON);
+        SET_BIT(ch->i_resist, IMM_POISON);
         break;
     case RACE_GIANT:
         break;
     case RACE_TROLL:
-        SET_BIT(ch->affected_by, AFF_INFRAVISION);
-        SET_BIT(ch->affected_by, AFF_REGENERATE);
+        SET_BIT(ch->affected_by, AFF_INFRAVISION | AFF_REGENERATE);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION | AFF_REGENERATE);
         SET_BIT(ch->immune, IMM_POISON);
+        SET_BIT(ch->i_immune, IMM_POISON);
         SET_BIT(ch->resist, IMM_COLD);
-        SET_BIT(ch->susc, IMM_ACID);
-        SET_BIT(ch->susc, IMM_FIRE);
+        SET_BIT(ch->i_resist, IMM_COLD);
+        SET_BIT(ch->susc, IMM_ACID | IMM_FIRE);
+        SET_BIT(ch->i_susc, IMM_ACID | IMM_FIRE);
         break;
     case RACE_ORC:
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         break;
     case RACE_GOBLIN:
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         break;
     case RACE_DRAGON:
-        SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
-        SET_BIT(ch->affected_by, AFF_FLYING);
+        SET_BIT(ch->affected_by, AFF_TRUE_SIGHT | AFF_FLYING);
+        SET_BIT(ch->i_affected_by, AFF_TRUE_SIGHT | AFF_FLYING);
         AddWeaponsImmunities(ch, IMM_NONMAG);
         SET_BIT(ch->resist, IMM_CHARM);
+        SET_BIT(ch->i_resist, IMM_CHARM);
         SET_BIT(ch->immune, IMM_POISON);
+        SET_BIT(ch->i_immune, IMM_POISON);
         SET_BIT(ch->susc, IMM_SLEEP);
+        SET_BIT(ch->i_susc, IMM_SLEEP);
         break;
     case RACE_GHOST:
         ch->weight = number(1, 5);
-        SET_BIT(ch->resist, IMM_SLASH);
-        SET_BIT(ch->resist, IMM_PIERCE);
+        SET_BIT(ch->resist, IMM_SLASH | IMM_PIERCE);
+        SET_BIT(ch->i_resist, IMM_SLASH | IMM_PIERCE);
         // NOTE: Fall through
     case RACE_UNDEAD:
-        SET_BIT(ch->immune, IMM_DRAIN);
-        SET_BIT(ch->immune, IMM_SLEEP);
-        SET_BIT(ch->immune, IMM_HOLD);
-        SET_BIT(ch->immune, IMM_CHARM);
-        SET_BIT(ch->immune, IMM_SHIFT);
-        SET_BIT(ch->immune, IMM_PSIONIC);
-        /* SET_BIT(ch->immune, IMM_SONIC); no reason so removed */
+        SET_BIT(ch->immune, IMM_DRAIN | IMM_SLEEP | IMM_HOLD | IMM_CHARM | IMM_SHIFT | IMM_PSIONIC);
+        SET_BIT(ch->i_immune, IMM_DRAIN | IMM_SLEEP | IMM_HOLD | IMM_CHARM | IMM_SHIFT | IMM_PSIONIC);
         AddWeaponsImmunities(ch, IMM_NONMAG);
-        SET_BIT(ch->affected_by, AFF_SENSE_LIFE);
-        SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
+        SET_BIT(ch->affected_by, AFF_SENSE_LIFE | AFF_TRUE_SIGHT);
+        SET_BIT(ch->i_affected_by, AFF_SENSE_LIFE | AFF_TRUE_SIGHT);
         SET_BIT(ch->susc, IMM_FIRE);
+        SET_BIT(ch->i_susc, IMM_FIRE);
         break;
     case RACE_UNDERWORLD:
     case RACE_HEAVEN:
     case RACE_PLANAR:
-        SET_BIT(ch->immune, IMM_SLEEP);
-        SET_BIT(ch->immune, IMM_CHARM);
-        SET_BIT(ch->immune, IMM_DRAIN);
-        SET_BIT(ch->resist, IMM_SHIFT);
+        SET_BIT(ch->immune, IMM_SLEEP | IMM_CHARM | IMM_DRAIN | IMM_SHIFT);
+        SET_BIT(ch->i_immune, IMM_SLEEP | IMM_CHARM | IMM_DRAIN | IMM_SHIFT);
         AddWeaponsImmunities(ch, IMM_NONMAG | IMM_PLUS1);
         break;
     case RACE_DROW:
-        SET_BIT(ch->affected_by, AFF_INFRAVISION);
-        SET_BIT(ch->affected_by, AFF_DETECT_INVISIBLE);
-        SET_BIT(ch->affected_by, AFF_SENSE_LIFE);
-        SET_BIT(ch->immune, IMM_SLEEP);
-        SET_BIT(ch->immune, IMM_CHARM);
+        SET_BIT(ch->affected_by, AFF_INFRAVISION | AFF_DETECT_INVISIBLE | AFF_SENSE_LIFE);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION | AFF_DETECT_INVISIBLE | AFF_SENSE_LIFE);
+        SET_BIT(ch->immune, IMM_SLEEP | IMM_CHARM);
+        SET_BIT(ch->i_immune, IMM_SLEEP | IMM_CHARM);
         break;
     case RACE_GOLEM:
         if(GET_MAX_LEVEL(ch) > 15) {
-            SET_BIT(ch->resist, IMM_CHARM);
-            SET_BIT(ch->resist, IMM_HOLD);
-            SET_BIT(ch->resist, IMM_SLEEP);
-            SET_BIT(ch->resist, IMM_FIRE);
-            SET_BIT(ch->resist, IMM_COLD);
-            SET_BIT(ch->resist, IMM_ENERGY);
-            SET_BIT(ch->resist, IMM_ELEC);
-            SET_BIT(ch->resist, IMM_ACID);
+            SET_BIT(ch->resist, IMM_CHARM | IMM_HOLD | IMM_SLEEP | IMM_FIRE | IMM_COLD | IMM_ENERGY | IMM_ELEC | IMM_ACID);
+            SET_BIT(ch->i_resist, IMM_CHARM | IMM_HOLD | IMM_SLEEP | IMM_FIRE | IMM_COLD | IMM_ENERGY | IMM_ELEC | IMM_ACID);
         }
         SET_BIT(ch->immune, IMM_PSIONIC);
+        SET_BIT(ch->i_immune, IMM_PSIONIC);
         AddWeaponsImmunities(ch, IMM_NONMAG);
         break;
     case RACE_ENFAN:
         SET_BIT(ch->affected_by, AFF_DETECT_INVISIBLE);
+        SET_BIT(ch->i_affected_by, AFF_DETECT_INVISIBLE);
         break;
     case RACE_MINOTAUR:
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         break;
     case RACE_CYCLOPS:
         break;
     case RACE_MINDFLAYER:
         if(GET_MAX_LEVEL(ch) >= 25)
+	{
             SET_BIT(ch->affected_by, AFF_ILLUSION);
+            SET_BIT(ch->i_affected_by, AFF_ILLUSION);
+	}
         AddWeaponsImmunities(ch, IMM_NONMAG);
-        SET_BIT(ch->immune, IMM_CHARM);
-        SET_BIT(ch->immune, IMM_SLEEP);
+        SET_BIT(ch->immune, IMM_CHARM | IMM_SLEEP);
+        SET_BIT(ch->i_immune, IMM_CHARM | IMM_SLEEP);
         SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
+        SET_BIT(ch->i_affected_by, AFF_TRUE_SIGHT);
         break;
     case RACE_GARGOYLE:
         SET_BIT(ch->resist, IMM_PIERCE);
+        SET_BIT(ch->i_resist, IMM_PIERCE);
         AddWeaponsImmunities(ch, IMM_NONMAG);
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         break;
     case RACE_SKEXIE:
         SET_BIT(ch->affected_by, AFF_FLYING);
+        SET_BIT(ch->i_affected_by, AFF_FLYING);
         SET_BIT(ch->susc, IMM_FIRE);
+        SET_BIT(ch->i_susc, IMM_FIRE);
         break;
     case RACE_TROGLODYTE:
         SET_BIT(ch->affected_by, AFF_WATERBREATH);
+        SET_BIT(ch->i_affected_by, AFF_WATERBREATH);
         if(number(1,3) == 1)
+	{
             SET_BIT(ch->affected_by, AFF_HIDE);
+            SET_BIT(ch->i_affected_by, AFF_HIDE);
+	}
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         break;
     case RACE_GNOLL:
         break;
     case RACE_SLIME:
-        SET_BIT(ch->immune, IMM_BLUNT);
-        SET_BIT(ch->immune, IMM_PIERCE);
-        SET_BIT(ch->resist, IMM_SLASH);
-        SET_BIT(ch->immune, IMM_CHARM);
-        SET_BIT(ch->immune, IMM_SLEEP);
-        SET_BIT(ch->immune, IMM_SHIFT);
-        SET_BIT(ch->immune, IMM_PSIONIC);
-        SET_BIT(ch->resist, IMM_HOLD);
+        SET_BIT(ch->immune, IMM_BLUNT | IMM_PIERCE | IMM_CHARM | IMM_SLEEP | IMM_SHIFT | IMM_PSIONIC);
+        SET_BIT(ch->i_immune, IMM_BLUNT | IMM_PIERCE | IMM_CHARM | IMM_SLEEP | IMM_SHIFT | IMM_PSIONIC);
+        SET_BIT(ch->resist, IMM_SLASH | IMM_HOLD);
+        SET_BIT(ch->i_resist, IMM_SLASH | IMM_HOLD);
         break;
     case RACE_QUICKLING:
         SET_BIT(ch->affected_by, AFF_DODGE);
+        SET_BIT(ch->i_affected_by, AFF_DODGE);
         SET_BIT(ch->immune, IMM_HOLD);
+        SET_BIT(ch->i_immune, IMM_HOLD);
         break;
     case RACE_TYTAN:
         SET_BIT(ch->affected_by, AFF_REGENERATE);
+        SET_BIT(ch->i_affected_by, AFF_REGENERATE);
         break;
     case RACE_KOBOLD:
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         break;
     case RACE_RODENT:
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
+        SET_BIT(ch->i_affected_by, AFF_INFRAVISION);
         break;
     case RACE_TREANT:
         SET_BIT(ch->affected_by, AFF_SENSE_LIFE);
+        SET_BIT(ch->i_affected_by, AFF_SENSE_LIFE);
         SET_BIT(ch->susc, IMM_FIRE);
+        SET_BIT(ch->i_susc, IMM_FIRE);
         AddWeaponsImmunities(ch, IMM_NONMAG | IMM_PLUS1);
         break;
     case RACE_HALFOGRE:
-        SET_BIT(ch->affected_by, AFF_REGENERATE);
-        SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
-        SET_BIT(ch->resist, IMM_PIERCE);
-        SET_BIT(ch->resist, IMM_SLASH);
+        SET_BIT(ch->affected_by, AFF_REGENERATE | AFF_TRUE_SIGHT);
+        SET_BIT(ch->i_affected_by, AFF_REGENERATE | AFF_TRUE_SIGHT);
+        SET_BIT(ch->resist, IMM_PIERCE | IMM_SLASH);
+        SET_BIT(ch->i_resist, IMM_PIERCE | IMM_SLASH);
         break;
 
     default:
         break;
     }
-
-    ch->i_affected_by = ch->affected_by;
-    ch->i_resist = ch->resist;
-    ch->i_immune = ch->immune;
-    ch->i_susc = ch->i_susc;
 }
 
-/* This function is entirely dependent upon the item file. If the item
-file is changed such that vnums change or weapons are added, this function
-needs to be updated. This is the hacked solution to our lack of individual
-weapon types such as TYPE_LONG_SWORD. */
+// this function is outdated, no longer in use, and merely here to
+// maintain the list of vnums until somebody gets the weapons all
+// flagged with APPLY_RACIAL_WEAPON
+bool IsRacialWeapon(char_data *ch, obj_data *weapon) 
+{
+    if(weapon->type_flag != ITEM_WEAPON)
+	return false;
 
-bool IsRacialWeapon(char_data *ch, obj_data *weapon) {
+    for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
+	if(weapon->affected[i].location == APPLY_RACIAL_WEAPON &&
+	   weapon->affected[i].modifier == GET_RACE(ch))
+	    return true;
 
+    return false;
+
+#if 0
     int virt;
 
     virt = ObjVnum(weapon);
@@ -1853,7 +1910,7 @@ bool IsRacialWeapon(char_data *ch, obj_data *weapon) {
     }
 
     return(FALSE);
-
+#endif
 }
 
 char_data* real_character(char_data* ch) {

@@ -5,8 +5,8 @@
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:03:16 $
-*  $Revision: 1.79 $
+*  $Date: 2002/10/22 02:00:16 $
+*  $Revision: 1.80 $
  ************************************************************************* */
 
 #include "system.h"
@@ -557,7 +557,7 @@ void equip_char(char_data *ch, obj_data *obj, int pos) {
     }
 
     if(GET_ITEM_TYPE(obj) == ITEM_WEAPON &&
-            (pos == WEAR_ONHAND || pos == WEAR_OFFHAND)) {
+       (pos == WEAR_ONHAND || pos == WEAR_OFFHAND)) {
         if(IsRacialWeapon(ch, obj))
             send_to_char("Your confidence swells as you wield the weaponry of your ancestors.\n\r", ch);
     }

@@ -8,8 +8,8 @@
 * Copyright 1997 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/06/12 08:32:13 $
-*  $Revision: 1.4 $
+*  $Date: 2002/10/22 02:00:19 $
+*  $Revision: 1.5 $
 ************************************************************************* */
 
 /* Public Procedures */
@@ -19,8 +19,8 @@ word move_limit(char_data* ch);
 
 int graf(int age, int p0, int p1, int p2, int p3, int p4, int p5, int p6);
 
-void use_mana(char_data* ch, int mana);
-void use_hp(char_data* ch, int hp);
-void use_move(char_data* ch, int mv);
+void use_mana(char_data* ch, word mana);
+void use_hp(char_data* ch, word hp);
+void use_move(char_data* ch, word mv);
 
 #endif
