@@ -1,0 +1,22 @@
+<!--
+"-//dead.greenwing.com//Help Table 1.0//EN"
+-->
+
+<!ELEMENT	helptable
+			(helpentry+)
+>
+<!ATTLIST	helptable
+			helpmaster	CDATA	#REQUIRED
+>
+
+<!ELEMENT	helpentry
+			keyword+,
+			helpdesc+,
+			seealso*
+>
+<!ELEMENT	seealso		(#PCDATA)>
+<!ELEMENT	keyword		(#PCDATA)>
+<!ELEMENT	helpdesc	(#PCDATA)>
+<!ATTLIST	helpdesc
+			mintrust	CDATA	"0"
+>
