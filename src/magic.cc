@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:39 $
-*  $Revision: 1.174 $
+*  $Date: 2002/12/12 13:30:44 $
+*  $Revision: 1.175 $
 ************************************************************************* */
 
 #include "system.h"
@@ -2238,12 +2238,15 @@ void spell_teleport(SPELL_ARGS) {
 
     assert(ch && victim);
 
+    // allow higher trust to auto success.
     if (victim != ch) {
-        if (saves_spell(victim,SAVING_SPELL, IMM_HOLD) || IS_IMMORTAL(victim)) {
-            send_to_char("Your spell has no effect.\n\r",ch);
-            return;
-        } else
-            send_to_char("You feel momentarily disoriented.\n\r",victim);
+        if (GET_TRUST(ch)<=GET_TRUST(victim)) {
+            if (saves_spell(victim,SAVING_SPELL, IMM_HOLD) || IS_IMMORTAL(victim)) {
+                send_to_char("Your spell has no effect.\n\r",ch);
+                return;
+            }
+        } 
+        send_to_char("You feel momentarily disoriented.\n\r",victim);
     } else
         victim = ch;		/* the caster is the actual target then */
 
@@ -2254,10 +2257,11 @@ void spell_teleport(SPELL_ARGS) {
     }
 
     /*** find a non-private room to dump them in ***/
+    // unless they are a god - then let it be any room.
     do {
         to_room = number(0, top_of_world);
         room = real_roomp(to_room);
-    } while (!room || IS_SET(room->room_flags, NO_TRAVEL_IN));
+    } while (!room || (IS_SET(room->room_flags, NO_TRAVEL_IN) && !IS_GOD(ch)));
 
     act("$n slowly fades out of existence.", true, victim,0,0,TO_ROOM);
     char_from_room(victim);
