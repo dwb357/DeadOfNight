@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/20 21:46:33 $
+*  $Revision: 1.29 $
 */
 
 #include "system.h"
@@ -328,7 +328,7 @@ void pre_astral_walk(char_data* ch, char_data* vict) {
 void pre_nature_walk(char_data* ch, char_data* vict)
 {
     sstring_t buf(GET_NAME(vict));
-    buf +=  "%s, you shall return the dirt!";
+    buf +=  ", you shall return the dirt!";
 
     do_comm(ch, buf, 416);
 
@@ -340,7 +340,7 @@ void pre_lesser_gate(char_data* ch, char_data* vict)
 {
     {
 	sstring_t buf(GET_NAME(vict));
-	buf += "%s, prepare to meet your maker!";
+	buf += ", prepare to meet your maker!";
 	do_comm(ch, buf, 416);
     }
 
