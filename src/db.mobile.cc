@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:24 $
-*  $Revision: 1.65 $
+*  $Date: 1998/12/02 03:33:59 $
+*  $Revision: 1.66 $
  */
 
 #include "config.h"
@@ -52,49 +52,45 @@
 #define PROMPT_DELAY		3
 
 /* globals */
-long mob_count=0;
+index_table<char_data*> mob_index;
+long mob_count = 0;
 long unique_mob = 0;
 FILE *mob_f;			/* file containing mob prototypes  */
-struct index_data *mob_index;	/* index table for mobile file     */
-int top_of_mobt = 10000;	/* top of mobile index table       */
 
 /*
 **  distributed monster stuff
 */
 
 /* forward declarations */
-struct char_data* read_mobile(int nr);
-struct char_data* parse_mobile(FILE* fp, int nr);
-struct char_data* create_mobile(void);
+char_data* read_mobile(int nr);
+char_data* parse_mobile(FILE* fp, int nr);
+char_data* create_mobile(void);
 void clone_opinion(Opinion* op);
 
-void cancel_mobile_activity(struct char_data* mobile);
-void queue_mobile_activity(struct char_data* mob);
-int next_mobile_activity(struct char_data* mob);
+void cancel_mobile_activity(char_data* mobile);
+void queue_mobile_activity(char_data* mob);
+int next_mobile_activity(char_data* mob);
 
-void ComputeExp(struct char_data* mob);
+void ComputeExp(char_data* mob);
 
 DEFINE_CLASS(char_data);
 
 void boot_mobiles(const char* file)
 {
-    if (!(mob_f = fopen(file, "r"))) {
+    if (!(mob_f = fopen(file, "r"))) 
+    {
 	perror(file);
 	exit(0);
     }
     
-    mob_index = generate_indices(mob_f, &top_of_mobt, "mobile");
-
-    for(int i = top_of_mobt - 1 ; i >= 0 ; --i)
-	if(mob_index[i].name)
-	    unique_mob++;
+    unique_mob = mob_index.generate(mob_f, "mobile");
 }
 
 /* create a new mobile */
-struct char_data* make_mobile(int nr, int type)
+char_data* make_mobile(int nr, int type)
 {
     int rl;
-    struct char_data* mob;
+    char_data* mob;
     
     if (type == VIRTUAL)
     {
@@ -106,14 +102,14 @@ struct char_data* make_mobile(int nr, int type)
     else
 	rl = nr;
     
-    if((rl < 0) || (rl > top_of_mobt))
+    if((rl < 0) || (rl > (int) mob_index.size()))
 	return NULL;
 
     if(!mob_index[rl].proto)
 	mob_index[rl].proto = read_mobile(rl);
     
     if(mob_index[rl].proto)
-	mob = new char_data((struct char_data*) mob_index[rl].proto);
+	mob = new char_data(mob_index[rl].proto);
     else
 	mob = 0;
     
@@ -124,7 +120,7 @@ struct char_data* make_mobile(int nr, int type)
 }
 
 /* read a mobile from MOB_FILE */
-struct char_data *read_mobile(int nr)
+char_data *read_mobile(int nr)
 {
     fseek(mob_f, mob_index[nr].pos, 0);
     return parse_mobile(mob_f, nr);
@@ -149,10 +145,10 @@ struct char_data *read_mobile(int nr)
 }
 
 /* read a mobile from a file, starting where we're pointing right now */
-struct char_data* parse_mobile(FILE* mob_f, int nr)
+char_data* parse_mobile(FILE* mob_f, int nr)
 {
     int i;
-    struct char_data *mob;
+    char_data *mob;
     char buf[256];
     char* ptr;
     char letter;
@@ -678,37 +674,15 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 /* returns the real number of the monster with given virtual number */
 int real_mobile(int virt)
 {
-#if 0
-    int bot, top, mid;
-
-    bot = 0;
-    top = top_of_mobt;
-
-    /* perform binary search on mob-table */
-    for (;;)
-    {
-	mid = (bot + top) / 2;
-
-	if ((mob_index + mid)->virt == virt)
-	    return(mid);
-	if (bot > top)
-	    return(-1);
-	if ((mob_index + mid)->virt > virt)
-	    top = mid - 1;
-	else
-	    bot = mid + 1;
-    }
-#else
-    return (virt >= 0 && virt < top_of_mobt && mob_index[virt].name) ? virt : -1;
-#endif
+    return mob_index.vtor(virt);
 }
 
 int virt_mobile(int real)
 {
-    return (real >= 0 && real < top_of_mobt && mob_index[real].name) ? real : -1;
+    return mob_index.rtov(real);
 }
 
-int MobVnum( struct char_data *c)
+int MobVnum(char_data *c)
 {
   if (IS_NPC(c)) {
       return(virt_mobile(c->nr));
@@ -732,7 +706,7 @@ int CountBitsSet(unsigned long val)
     return set;
 }
 
-void ComputeExp(struct char_data* mob)
+void ComputeExp(char_data* mob)
 {
     double		base = (double) EXP_TO_LEVEL(NULL, GET_MAX_LEVEL(mob));
     int			bonus;
@@ -831,7 +805,7 @@ void char_data::clear(void)
     played = 0;
     motd = 0;
     
-    memset(&abilities, 0, sizeof(struct char_ability_data));
+    memset(&abilities, 0, sizeof(char_ability_data));
     
     flee = 0;
     
@@ -1082,9 +1056,9 @@ void char_data::CopyFields(char_data* ch)
     
     if(ch->skills)
     {
-	CREATE(skills, struct char_skill_data, MAX_SKILLS);
+	CREATE(skills, char_skill_data, MAX_SKILLS);
 	memcpy(skills, ch->skills, 
-	       MAX_SKILLS * sizeof(struct char_skill_data));
+	       MAX_SKILLS * sizeof(char_skill_data));
     }
     
     freeze = ch->freeze;
@@ -1116,8 +1090,8 @@ void char_data::CopyFields(char_data* ch)
 
 char_data::~char_data(void)
 {
-    struct obj_data* obj;
-    struct affected_type* aff;
+    obj_data* obj;
+    affected_type* aff;
     int i;
 
     assert(!RIDDEN(this) &&

@@ -2,9 +2,12 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1998/12/12 01:12:23 $
-#  $Revision: 1.68 $
+#  $Date: 1998/12/12 03:20:46 $
+#  $Revision: 1.69 $
 #
+
+# gc=true
+# leaks=true
 
 #
 # Basic Options
@@ -16,11 +19,7 @@ SYS		:= -Wall -Wno-switch -Wno-unused -fexceptions
 JOBS		:= -pipe
 INCS		:= 
 DEFS		:=
-CFLAGS		:= $(INCS) $(OPT) $(SYM) $(PROF) $(SYS) $(DEFS) $(JOBS)
-CXXFLAGS	:= $(CFLAGS)
-CPPFLAGS	:= $(DEFS)
-LDFLAGS		:= $(SYM) $(PROF)
-
+LSYS		:=
 
 ## for PC running RedHat Linux 5.0 (with glibc2)
 OTHER_CFLAGS	+= -m486 
@@ -34,10 +33,23 @@ ifeq ($(efence), true)
 LIBRARIES	+= -lefence
 endif
 
-ifeq ($(gc), true)
-LIBRARIES	+= -lgc
-DEFS		+= -DUSE_GC
+ifeq ($(leaks), true)
+LIBRARIES	+= ../gc/gc.a
 endif
+
+ifeq ($(gc), true)
+LIBRARIES	+= ../gc/gc.a
+DEFS		+= -DUSE_GC
+#LSYS		+= -Wl,-defsym,_DYNAMIC=0 -static
+endif
+
+#
+# composite options
+#
+CFLAGS		:= $(INCS) $(OPT) $(SYM) $(PROF) $(SYS) $(JOBS)
+CXXFLAGS	:= $(CFLAGS)
+CPPFLAGS	:= $(DEFS)
+LDFLAGS		:= $(SYM) $(PROF) $(LSYS)
 
 #
 # target names
@@ -82,7 +94,6 @@ DB_C = \
 FILES_c =  \
 	$(DB_C) \
 	main.cc \
-	Heap.cc \
 	Sound.cc \
 	Trap.cc \
 	act.comm.cc \
@@ -147,7 +158,6 @@ FILES_c =  \
 	spec_ass.cc \
 	spec_ast.cc \
 	spec_bre.cc \
-	spec_dm.cc \
 	spec_gm.cc \
 	spec_mobs.cc \
 	spec_obj.cc \

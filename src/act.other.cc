@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/09/29 02:38:24 $
-*  $Revision: 1.58 $
+*  $Date: 1998/11/05 01:33:20 $
+*  $Revision: 1.59 $
 ************************************************************************* */
 
 #include "config.h"
@@ -36,7 +36,6 @@
 #include "util_str.h"
 #include "find.h"
 #include "interp.h"
-#include "ringlog.h"
 #include "race.h"
 #include "util_mem.h"
 #include "utils.h"
@@ -1183,48 +1182,3 @@ void do_mount(char_data *ch, char *arg, int cmd)
     }
 }
 
-/* borrowed from Sloth */
-void panic_save(int signo)
-{
-    static interlock = 0;
-    
-    struct descriptor_data *i;
-    char_data *c;
-  
-    if(interlock++)
-    {
-	fprintf(stderr, "interlock already set, looping...\n");
-	signal(signo, SIG_DFL);
-	kill(getpid(), signo);
-	kill(getpid(), SIGKILL);
-    }
-    
-    rl_dump(0);
-    fprintf(stderr, "In panic save...  signo %d\n", signo);
-
-    EACH_DESCRIPTOR(i)
-    {
-	if ((i->connected==CON_PLAYING) && 
-	    (i->character)&&(IS_PC(i->character)))
-	{
-	    do_save(i->character,"",0);
-	}
-    }
-    END;
-
-    EACH_CHARACTER(c)
-    {
-	if((IS_PC(c))&&(!c->desc)) {
-	    do_save(c,"",0);
-	}
-    }
-    END;
-		
-    log("BUG BUG BUG BUG BUG BUG BUG BUG");
-    kill(getpid(), SIGKILL);
-}
-
-void abort(void)
-{
-    panic_save(-1);
-}

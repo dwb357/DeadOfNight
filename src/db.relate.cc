@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/28 06:46:33 $
-*  $Revision: 1.33 $
+*  $Date: 1998/11/05 01:33:26 $
+*  $Revision: 1.34 $
  */
 
 #include "config.h"
@@ -287,7 +287,7 @@ void char_from_room(char_data *ch)
     {
 	if(IS_PC(ch))
 	{
-	    if(zone_table)
+	    if(rp->zone < (int) zone_table.size())
 		zone_table[rp->zone].pcs_in_zone--;
 	    rp->pcs_in_room--;
 	}
@@ -384,7 +384,7 @@ void char_to_room(char_data *ch, int room)
 
     if(IS_PC(ch))
     {
-	if(zone_table)
+	if(rp->zone < (int) zone_table.size())
 	    zone_table[rp->zone].pcs_in_zone++;
 	rp->pcs_in_room++;
     }

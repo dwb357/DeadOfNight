@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/23 06:10:07 $
-*  $Revision: 1.20 $
+*  $Date: 1998/11/18 05:15:30 $
+*  $Revision: 1.21 $
 */
 
 #include "config.h"
@@ -20,66 +20,14 @@
 #include "util_mem.h"
 #include "utils.h"
 #include "constants.h"
+#include "util_str.h"
+#include "scripts.h"
+
+#ifdef USE_GC
+#include "gc.h"
+#endif
 
 vector<game_data*>	delete_list;
-
-/* generate index table for object or monster file */
-struct index_data *generate_indices(FILE *fl, int *top, const char* type)
-{
-    long virt;
-    long bc = *top;
-    struct index_data *index = 0;
-    char buf[MAX_INPUT_LENGTH];
-  
-    rewind(fl);
-  
-    CREATE(index, struct index_data, bc + 1);
-
-    while (fgets(buf, sizeof(buf), fl))
-    {
-	if (*buf == '#')
-	{
-	    virt = atoi(buf + 1);
-	    
-	    while(virt >= bc)
-	    {
-		bc = (virt / 1000 + 1) * 1000;
-		RECREATE(index, struct index_data, bc + 1);
-	    }
-
-	    if(index[virt].pos)
-	    {
-		print_log("Duplicate %s #%d defined", type, virt);
-	    }
-	    else
-	    {
-		index[virt].pos = ftell(fl);
-		index[virt].limit = -1;
-		index[virt].name = ss_fread(fl);
-	    }
-	}
-    }
-
-    *top = bc;
-    
-    return(index);
-}
-
-void kill_index(struct index_data* the_index, int top)
-{
-    struct index_data*	idx;
-    int			i;
-    
-    for(i = 0, idx = the_index ; i <= top ; ++i, ++idx)
-    {
-	if(idx->name)
-	    ss_free(idx->name);
-	if(idx->proto)
-	    delete idx->proto;
-    }
-
-    FREE(the_index);
-}
 
 /* read and allocate space for a '~'-terminated string from a given file */
 char *__fread_string(FILE *fl, char* file, int line)
@@ -124,7 +72,11 @@ char *__fread_string(FILE *fl, char* file, int line)
     /* do the allocate boogie  */
   
     if (strlen(buf) > 0)    {
+#ifdef USE_GC
+	rslt = (char*) GC_debug_malloc_atomic(strlen(buf) + 1, file, line);
+#else
 	rslt = (char*) __debug_calloc(1, strlen(buf) + 1, file, line);
+#endif
 	strcpy(rslt, buf);
     }  else
 	rslt = 0;

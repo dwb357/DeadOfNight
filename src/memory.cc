@@ -1,11 +1,10 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/18 20:33:27 $
-*  $Revision: 1.22 $
+*  $Date: 1998/12/12 03:20:50 $
+*  $Revision: 1.23 $
 */
 
 #include <stdio.h>
-#include <malloc.h>
 #include <stdlib.h>
 #include <features.h>
 #include <errno.h>
@@ -15,6 +14,37 @@
 #include "util_mem.h"
 #include "ringlog.h"
 #include "util_str.h"
+
+#ifdef USE_GC
+
+#include "gc.h"
+
+void* __debug_calloc(size_t sz, int cnt, const char* file, int line)
+{
+    return GC_debug_malloc(sz * cnt, (char*) file, line);
+}
+
+void* __debug_realloc(void* ptr, size_t sz, int cnt, const char* file, int line)
+{
+    return GC_debug_realloc(ptr, sz * cnt, (char*) file, line);
+}
+
+void __debug_free(void* ptr, const char* file, int line)
+{
+    GC_debug_free(ptr);
+}
+
+void check_allocs(void)
+{
+}
+
+void __debug_check(void* ptr, const char* file, int line)
+{
+}
+
+#else
+
+#include <malloc.h>
 
 #define DEBUG 2
 
@@ -429,27 +459,6 @@ void __malloc_debug(int level, const char* file, int line)
 }
 
 
-void *operator new(size_t size)
-{
-    void *p;
-
-    CREATE(p, byte, size);
-
-    return p;
-}
-
-
-void operator delete(void *p)
-{
-    FREE(p);
-}
-
-void operator delete(void *p, size_t size)
-{
-    FREE(p);
-}
-
-
 const char* __mm_file(void* ptr)
 {
     mem_head* head = ((mem_head*) ptr) - 1;
@@ -462,3 +471,29 @@ int __mm_line(void* ptr)
     return head->line;
 }
 
+#endif
+
+void* operator new(size_t size)
+{
+    return __debug_calloc(1, size, __FILE__, __LINE__);
+}
+
+void* operator new[](size_t size)
+{
+    return __debug_calloc(1, size, __FILE__, __LINE__);
+}
+
+void operator delete(void *p)
+{
+    __debug_free(p, __FILE__, __LINE__);
+}
+
+void operator delete(void *p, size_t size)
+{
+    __debug_free(p, __FILE__, __LINE__);
+}
+
+void operator delete[](void* obj)
+{
+    __debug_free(obj, __FILE__, __LINE__);
+}

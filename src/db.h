@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:24 $
-*  $Revision: 1.39 $
+*  $Date: 1998/11/23 21:40:41 $
+*  $Revision: 1.40 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -55,8 +55,6 @@ void cleanout_room(struct room_data* rp);
 void set_title(struct char_data* ch);
 void reset_zone(int zone, int init);
 int load_one_room(FILE* fl, struct room_data* p);
-struct index_data* generate_indices(FILE* fl, int* top, const char* type);
-void kill_index(struct index_data* index, int top);
 int UnderLimit(int rnum, int most, int init);
 void extract_obj(struct obj_data *obj);
 struct obj_data *get_obj_num(int nr);
@@ -95,14 +93,18 @@ int read_player(struct char_data* ch, FILE* fp, int parts);
 /* structure for the reset commands */
 struct reset_com
 {
-	char command;   /* current command                      */ 
-	char if_flag;   // relative index of command back to cond on
-	bool succ;	// TRUE if this command succeeded
-	int arg1;       /*                                      */
-	int arg2;       /* Arguments to the command             */
-	int arg3;       /*                                      */
+    char command;   /* current command                      */ 
+    char if_flag;   // relative index of command back to cond on
+    bool succ;	// TRUE if this command succeeded
+    int arg1;       /*                                      */
+    int arg2;       /* Arguments to the command             */
+    int arg3;       /*                                      */
 
-	/* 
+    reset_com(void) {
+	command = 0;
+    }
+
+    /* 
 	*  Commands:              *
 	*  'M': Read a mobile     *
 	*  'O': Read an object    *
@@ -125,10 +127,14 @@ struct zone_data
     int top;			/* upper limit for rooms in this zone */
 
     int reset_mode;		/* conditions for reset (see below)   */
-    struct reset_com *cmd;	/* command table for reset	           */
+    vector<reset_com> cmd;
 
     int pcs_in_zone;		/* count of pc's in this zone	      */
     
+    zone_data(void) {
+	name = 0;
+    }
+
     /*
      *  Reset mode:                              *
      *  0: Don't reset, and don't update age.    *
@@ -139,13 +145,35 @@ struct zone_data
 
 
 /* element in monster and object index-tables   */
-struct index_data
+template <class T> struct index_entry
 {
-	long pos;		/* file position of this field              */
-	int number;		/* number of existing units of this mob/obj */
-	int limit;		/* maximum to load */
-	sstring_t *name;
-	game_data* proto;
+    long pos;		/* file position of this field              */
+    int number;		/* number of existing units of this mob/obj */
+    int limit;		/* maximum to load */
+    sstring_t *name;
+    T proto;
+
+    index_entry(void) {
+	pos = 0;
+	number = 0;
+	limit = 0;
+	name = 0;
+	proto = 0;
+    }
+};
+
+template <class T> class index_table : public vector<index_entry<T> >
+{
+public:
+    index_table(void) {}
+
+    int generate(FILE* fl, const char* type);
+    void kill(void);
+
+    dword vtor(dword virt);
+    dword rtov(dword real);
+
+    dword lookup(const char* name);
 };
 
 void update_time(void);
@@ -251,25 +279,20 @@ extern char_list character_list;
 //	}
 //	END_CIZ
 
-extern struct index_data* mob_index;
-extern int top_of_mobt;
+extern index_table<char_data*> mob_index;
 extern long mob_count;
 extern long unique_mob;
-extern int top_of_p_table;
-extern int top_of_p_file;
 
 extern obj_list	object_list;
 #define EACH_OBJECT(obj)	OBJ_IN_LIST(obj, object_list)
 
-extern struct index_data* obj_index;
-extern int top_of_objt;
+extern index_table<obj_data*> obj_index;
 extern long obj_count;
 extern long unique_obj;
 
-extern struct index_data* script_index;
-extern int top_of_scriptt;
-extern long script_count;
+extern index_table<script_data*> script_index;
 extern long unique_script;
+extern long script_count;
 
 #if HASH
 extern struct hash_header room_db;
@@ -279,8 +302,7 @@ extern struct room_data *room_db[];
 extern int top_of_world;
 extern long room_count;
 
-extern int top_of_zone_table;
-extern struct zone_data* zone_table;
+extern vector<zone_data> zone_table;
 
 extern int player_count;
 
@@ -323,6 +345,89 @@ int putstring(const char* string, FILE* fp);
 
 extern const int PLAYER_VERSION;
 
+/* generate index table for object or monster file */
+template <class T> 
+int index_table<T>::generate(FILE *fl, const char* type)
+{
+    index_entry<T>	entry;
+
+    long virt;
+    char buf[MAX_INPUT_LENGTH];
+  
+    rewind(fl);
+  
+    resize(WORLD_SIZE);
+
+    while (fgets(buf, sizeof(buf), fl))
+    {
+	if (*buf == '#')
+	{
+	    virt = atoi(buf + 1);
+	    
+	    if((*this)[virt].pos)
+	    {
+		print_log("Duplicate %s #%d defined", type, virt);
+	    }
+	    else
+	    {
+		(*this)[virt].pos = ftell(fl);
+		(*this)[virt].limit = -1;
+		(*this)[virt].name = ss_fread(fl);
+	    }
+	}
+    }
+
+    int unique = 0;
+
+    for(iterator it = begin() ; it != end() ; ++it)
+	if((*it).name)
+	    unique++;
+
+    return unique;
+}
+
+template <class T>
+void index_table<T>::kill(void)
+{
+    for(iterator it = begin() ; it != end() ; ++it)
+    {
+	if((*it).name)
+	    ss_free((*it).name);
+	if((*it).proto)
+	    delete (*it).proto;
+    }
+
+    erase(begin(), end());
+}
+
+template <class T>
+dword index_table<T>::vtor(dword virt)
+{
+    if(virt < 0 || virt >= (dword) size() || !(*this)[virt].name)
+	return -1;
+    else
+	return virt;
+}
+
+template <class T>
+dword index_table<T>::rtov(dword real)
+{
+    if(real < 0 || real >= (dword) size() || !(*this)[real].name)
+	return -1;
+    else
+	return real;
+}
+
+template <class T>
+dword index_table<T>::lookup(const char* name)
+{
+    iterator	it;
+
+    for(it = begin() ; it != end() ; ++it)
+	if((*it).name && isname(name, ss_data((*it).name)))
+	   return it - begin();
+
+    return -1;
+}
+
 #endif
-
-

@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/13 04:49:04 $
-*  $Revision: 1.121 $
+*  $Date: 1998/11/18 03:54:43 $
+*  $Revision: 1.122 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2604,7 +2604,7 @@ void do_world(char_data *ch, char *argument, int cmd)
   print_ch(ch, "Total number of rooms in world: %ld\n\r", room_count);
 #endif
   print_ch(ch, "Total number of zones in world: %d\n\r\n\r",
-	   top_of_zone_table + 1);
+	   zone_table.size());
   print_ch(ch, "Total number of distinct mobiles in world: %d\n\r",
 	  unique_mob);
   print_ch(ch, "Total number of distinct objects in world: %d\n\r",

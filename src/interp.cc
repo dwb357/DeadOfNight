@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 22:19:04 $
-*  $Revision: 1.78 $
+*  $Date: 1998/12/02 03:34:00 $
+*  $Revision: 1.79 $
 */
 
 #include "config.h"
@@ -400,13 +400,7 @@ int parse_name(const char *arg, char *name)
 /* returns true if name is the name of a mob */
 int is_mobname(char *name)
 {
-    for (int i = 0; i <= top_of_mobt; i++)
-    {
-	if (mob_index[i].name && isname(name, ss_data(mob_index[i].name)))
-	    return TRUE;
-    }
-  
-    return FALSE;
+    return mob_index.lookup(name) != -1;
 }
 
 struct con_state

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 04:48:56 $
-*  $Revision: 1.28 $
+*  $Date: 1998/11/23 21:40:41 $
+*  $Revision: 1.29 $
 ***************************************************************************/
 
 #include "config.h"
@@ -128,7 +128,7 @@ void boot_db(void)
     log("Load clans.");
     CGuild::InitGuilds();
     
-    for (i = 0; i <= top_of_zone_table; i++)
+    for (i = 0; i < zone_table.size(); i++)
     {
 	char	*s;
 	int	d,e;

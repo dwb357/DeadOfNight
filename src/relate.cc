@@ -269,7 +269,7 @@ void purge_mobiles(void)
     }
     END;
 
-    kill_index(mob_index, top_of_mobt);
+    mob_index.kill();
 }
 
 
@@ -339,7 +339,7 @@ void purge_objects(void)
     }
     END;
 
-    kill_index(obj_index, top_of_objt);
+    obj_index.kill();
 }
 
 /*search the entire world for an object number, and return a pointer  */
@@ -682,25 +682,27 @@ private:
 /* update zone ages, queue for reset if necessary, and dequeue when possible */
 void zone_update(void)
 {
-    int i;
+    int i = 0;
+    vector<zone_data>::iterator	zone;
+
     /* enqueue zones */
   
-    for (i = 0; i <= top_of_zone_table; i++)
+    for(zone = zone_table.begin() ; zone != zone_table.end() ; ++zone, ++i)
     {
-	if(!zone_table[i].reset_mode)
+	if(!(*zone).reset_mode)
 	    continue;
 
-	if((zone_table[i].age != ZO_DEAD) &&
-	   (zone_table[i].age++ > zone_table[i].lifespan))
+	if(((*zone).age != ZO_DEAD) &&
+	   ((*zone).age++ > (*zone).lifespan))
 	{
 #if QUEUE_RESETS
 	    reset_q_element *update_u = new reset_q_element(i);
 
-	    zone_table[i].age = ZO_DEAD;
+	    (*zone).age = ZO_DEAD;
 
 	    update_u->queue(next_pulse(number(1, PULSE_PER_MUD_HOUR)));
 #else
-	    if(zone_table[i].reset_mode == 2 || is_empty(i))
+	    if((*zone).reset_mode == 2 || is_empty(i))
 		reset_zone(i, 0);
 #endif
 	}

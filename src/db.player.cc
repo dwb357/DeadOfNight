@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/11/20 01:53:16 $
-*  $Revision: 1.94 $
+*  $Date: 1998/12/03 20:35:26 $
+*  $Revision: 1.95 $
  */
 
 
@@ -59,12 +59,7 @@ int getint(uqword* number, int bytes, FILE* fp);
 void SetRacialAttribs ( char_data *ch);
 
 /* object mapping stuff */
-typedef struct
-{
-    obj_data**	objects;
-    int			count;
-    int			max;
-} object_map;
+typedef map<int,obj_data*>	object_map;
 
 object_map* new_object_map(void);
 void kill_object_map(object_map* map);
@@ -766,7 +761,7 @@ int putobjects(char_data* ch, FILE* fp)
     end = ftell(fp);
     fseek(fp, start, 0);
     
-    putword(map->count, fp);
+    putword(map->size(), fp);
 
     fseek(fp, end, 0);
     
@@ -1361,56 +1356,36 @@ void advance_level(char_data *ch, int clss)
 
 object_map* new_object_map(void)
 {
-    object_map*		map;
-
-    CREATE(map, object_map, 1);
-
-    map->max = MAX_OBJ_SAVE;
-    map->count = 0;
-    CREATE(map->objects, obj_data*, map->max);
-
-    return map;
+    return new object_map;
 }
 
 void kill_object_map(object_map* map)
 {
-    FREE(map->objects);
-    FREE(map);
+    delete map;
 }
 
 int map_add_object(object_map* map, obj_data* obj)
 {
-    if(map->count >= map->max)
-    {
-	map->max += MAX_OBJ_SAVE;
-	RECREATE(map->objects, obj_data*, map->max);
-    }
+    int		index = map->size();
 
-    map->objects[map->count] = obj;
+    (*map)[index] = obj;
 
-    return map->count++;
+    return index;
 }
 
 void map_add_ident(object_map* map, int index, obj_data* obj)
 {
-    if(index >= map->max)
-    {
-	map->max = index + MAX_OBJ_SAVE;
-	RECREATE(map->objects, obj_data*, map->max);
-    }
-
-    map->objects[index] = obj;
-
-    if(index > map->count)
-	map->count = index;
+    (*map)[index] = obj;
 }
 
 obj_data* map_map_ident(object_map* map, int index)
 {
-    if(index >= map->count)
-	return 0;
+    object_map::iterator	it = map->find(index);
 
-    return map->objects[index];
+    if(it != map->end())
+	return (*it).second;
+    else
+	return NULL;
 }
 
 #define UPDATE_STRING(sa, sb)	\

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/02 20:49:47 $
-*  $Revision: 1.47 $
+*  $Date: 1998/12/03 20:35:26 $
+*  $Revision: 1.48 $
 */
 
 #include "config.h"
@@ -43,17 +43,15 @@
 #include "CTaggedFactory.h"
 
 /* globals */
-struct index_data *obj_index;	/* index table for object file     */
-long obj_count=0;
-long unique_obj=0;
-long total_obc=0;
+index_table<obj_data*> obj_index;
+long obj_count = 0;
+long unique_obj = 0;
+FILE *obj_f;			/* file containing mob prototypes  */
 int count_objects = TRUE;
-int top_of_objt = 10000;	/* top of object index table       */
-FILE* obj_f;			/* obj prototypes                  */
 
 /* forward declarations */
-struct obj_data* read_object(int nr);
-struct obj_data* parse_object(FILE* obj_f, int nr);
+obj_data* read_object(int nr);
+obj_data* parse_object(FILE* obj_f, int nr);
 
 #define ITEM_WEAR_SHIELD     512
 #define ITEM_WEAR_LIGHT	     65536
@@ -62,24 +60,21 @@ DEFINE_CLASS(obj_data);
 
 void boot_objects(const char* file)
 {
-    if (!(obj_f = fopen(file, "r")))	{
+    if (!(obj_f = fopen(file, "r")))	
+    {
 	perror(file);
 	exit(0);
     }
 
-    obj_index = generate_indices(obj_f, &top_of_objt, "object");
-
-    for(int i = top_of_objt - 1 ; i >= 0 ; --i)
-	if(obj_index[i].name)
-	    unique_obj++;
+    unique_obj = obj_index.generate(obj_f, "object");
 }
 
 
 /* create a new instance of an object */
-struct obj_data* make_object(int nr, int type)
+obj_data* make_object(int nr, int type)
 {
     int rl;
-    struct obj_data* obj;
+    obj_data* obj;
     
     if(type == VIRTUAL)
     {
@@ -92,7 +87,7 @@ struct obj_data* make_object(int nr, int type)
     else
 	rl = nr;
 
-    if((rl < 0) || (rl > top_of_objt))
+    if((rl < 0) || (rl > (int) obj_index.size()))
 	return NULL;
     
     if(!obj_index[rl].proto)
@@ -102,7 +97,7 @@ struct obj_data* make_object(int nr, int type)
     }
     
     if(obj_index[rl].proto)
-	obj = new obj_data((struct obj_data*) obj_index[rl].proto);
+	obj = new obj_data(obj_index[rl].proto);
     else
 	obj = 0;
 
@@ -113,7 +108,7 @@ struct obj_data* make_object(int nr, int type)
 }
 
 /* read an object from OBJ_FILE */
-struct obj_data *read_object(int nr)
+obj_data *read_object(int nr)
 {
     fseek(obj_f, obj_index[nr].pos, 0);
     return parse_object(obj_f, nr);
@@ -172,7 +167,7 @@ void fix_bits(FLAGS* oP, FLAGS* nP, bit_fix* fix)
 #define ITEM_ANTI_SHIFTER  (1<<30)
 #define ITEM_GREATER50     (1<<31)
 
-void split_object_flags(struct obj_data* obj)
+void split_object_flags(obj_data* obj)
 {
     bit_fix bits_fixed[] =
     {
@@ -224,18 +219,18 @@ dword kludge_rest_flags(dword r)
     return r;
 }
 
-struct obj_data* parse_object(FILE* obj_f, int nr)
+obj_data* parse_object(FILE* obj_f, int nr)
 {
-    struct obj_data *obj;
+    obj_data *obj;
     long bc;
     char buf[256];
     char* ptr;
-    struct extra_descr_data *new_descr;
+    extra_descr_data *new_descr;
     int aff_cnt;
     int virt;
 
     obj = new obj_data;
-    bc = sizeof(struct obj_data);
+    bc = sizeof(obj_data);
     
     virt = virt_object(nr);
     
@@ -299,8 +294,8 @@ struct obj_data* parse_object(FILE* obj_f, int nr)
 	switch(*ptr)
 	{
 	case 'E':
-	    CREATE(new_descr, struct extra_descr_data, 1);
-	    bc += sizeof(struct extra_descr_data);
+	    CREATE(new_descr, extra_descr_data, 1);
+	    bc += sizeof(extra_descr_data);
 	    new_descr->keyword = ss_fread(obj_f);
 	    bc += ss_length(new_descr->keyword);
 	    new_descr->description = ss_fread(obj_f);
@@ -356,7 +351,6 @@ struct obj_data* parse_object(FILE* obj_f, int nr)
 #if BYTE_COUNT
     fprintf(stderr, "Object [%d] uses %d bytes\n", obj_index[nr].virt, bc);
 #endif
-    total_obc += bc;
     return (obj);  
 }
 
@@ -364,46 +358,24 @@ struct obj_data* parse_object(FILE* obj_f, int nr)
 /* returns the real number of the object with given virtual number */
 int real_object(int virt)
 {
-#if 0
-    int bot, top, mid;
-
-    bot = 0;
-    top = top_of_objt;
-
-    /* perform binary search on obj-table */
-    for (;;)
-    {
-	mid = (bot + top) / 2;
-
-	if ((obj_index + mid)->virt == virt)
-	    return(mid);
-	if (bot > top)
-	    return(-1);
-	if ((obj_index + mid)->virt > virt)
-	    top = mid - 1;
-	else
-	    bot = mid + 1;
-    }
-#else
-    return (virt >= 0 && virt < top_of_objt && obj_index[virt].name) ? virt : -1;
-#endif
+    return obj_index.vtor(virt);
 }
 
 int virt_object(int real)
 {
-    return (real >= 0 && real < top_of_objt && obj_index[real].name) ? real : -1;
+    return obj_index.rtov(real);
 }
 
 
 void object_iterate(obj_iterate_func func, void *cdata)
 {
+    index_table<obj_data*>::iterator it;
     register int i;
 
-    for (i = 0; i <= top_of_objt; i++)
+    for(it = obj_index.begin(), i = 0  ; it != obj_index.end() ; ++it, ++i)
     {
 	obj_data *temp;
-  
-	if ((temp = (obj_data *) obj_index[i].proto) != 0)
+	if((temp = (*it).proto) != 0)
 	    (func)(i, temp, cdata);
     }
 }
@@ -424,7 +396,7 @@ int UnderLimit(int rnum, int most, int init)
 	return 1;
 }
 
-int ObjVnum( struct obj_data *o)
+int ObjVnum(obj_data *o)
 {
   if (o->item_number >= 0)
       return(virt_object(o->item_number));
@@ -432,7 +404,7 @@ int ObjVnum( struct obj_data *o)
 }
 
 /* Extract an object from the world */
-void count_spirit(struct obj_data* obj)
+void count_spirit(obj_data* obj)
 {
     if(obj->type_flag == ITEM_CONTAINER &&
        obj->value[3] &&
@@ -440,7 +412,7 @@ void count_spirit(struct obj_data* obj)
        obj->char_vnum)
     {
 	int			rm = room_of_object(obj);
-	struct room_data*	rp = real_roomp(rm);
+	room_data*	rp = real_roomp(rm);
 	mob_death*		md;
 	
 	if(rp)
@@ -463,9 +435,9 @@ void count_spirit(struct obj_data* obj)
     }
 }
 
-void extract_obj(struct obj_data *obj)
+void extract_obj(obj_data *obj)
 {
-    struct obj_data *temp1, *temp2;
+    obj_data *temp1, *temp2;
 
     count_spirit(obj);
     
@@ -504,10 +476,10 @@ void extract_obj(struct obj_data *obj)
     actor_died(obj);
 }
 
-struct obj_data *create_money( int amount )
+obj_data *create_money(int amount )
 {
-    struct obj_data *obj;
-    struct extra_descr_data *new_descr;
+    obj_data *obj;
+    extra_descr_data *new_descr;
     char buf[80];
   
     if(amount<=0) {
@@ -516,7 +488,7 @@ struct obj_data *create_money( int amount )
     }
   
     obj = new obj_data;
-    CREATE(new_descr, struct extra_descr_data, 1);
+    CREATE(new_descr, extra_descr_data, 1);
   
     if(amount==1){
 	ss_free(obj->name);
@@ -573,7 +545,7 @@ struct obj_data *create_money( int amount )
     return(obj);
 }
 
-int getFreeAffSlot( struct obj_data *obj)
+int getFreeAffSlot(obj_data *obj)
 {
   int i;
 
@@ -621,7 +593,7 @@ void obj_data::clear(void)
     rest_flags = 0;
     
     in_room = NOWHERE;
-    memset(affected, 0, sizeof(struct obj_affected_type) * MAX_OBJ_AFFECT);
+    memset(affected, 0, sizeof(obj_affected_type) * MAX_OBJ_AFFECT);
     
     name = NULL;
     description = NULL;
@@ -715,9 +687,9 @@ void obj_data::CopyFields(obj_data* obj)
     for(extra_descr_data* descr = obj->ex_description ; 
 	descr ; descr = descr->next)
     {
-	struct extra_descr_data* new_descr;
+	extra_descr_data* new_descr;
 	
-	CREATE(new_descr, struct extra_descr_data, 1);
+	CREATE(new_descr, extra_descr_data, 1);
 	new_descr->keyword = ss_share(descr->keyword);
 	new_descr->description = ss_share(descr->description);
 	new_descr->next = ex_description;
@@ -745,7 +717,7 @@ void obj_data::CopyFields(obj_data* obj)
 
 obj_data::~obj_data(void)
 {
-    struct extra_descr_data *ptr, *next_one;
+    extra_descr_data *ptr, *next_one;
 
     obj_count--;
     

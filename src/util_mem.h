@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/09 03:23:46 $
-*  $Revision: 1.3 $
+*  $Date: 1998/01/21 05:48:43 $
+*  $Revision: 1.4 $
 */
 
 #ifndef __UTIL_MEM
@@ -56,49 +56,5 @@ do { \
 
 #include <limits.h>
 #include <defalloc.h>
-
-template <class T> 
-class debug_allocator
-{
-public:
-    // required typedefs
-    typedef T		value_type;
-    typedef T*		pointer;
-    typedef const T*	const_pointer;
-    typedef T&		reference;
-    typedef const T&	const_reference;
-    typedef size_t	size_type;
-    typedef ptrdiff_t	difference_type;
-
-    // basic allocation
-    static pointer allocate(size_type n) {
-	return (pointer) debug_calloc(sizeof(T), n);
-    }
-
-    static void deallocate(pointer p) {
-	debug_free(p);
-    }
-
-    static pointer address(reference x) {
-	return (pointer) &x;
-    }
-
-    static const_pointer const_address(const_reference x) {
-	return (const_pointer) &x;
-    }
-
-    static size_type init_page_size(void) {
-	return size_type(4096 / sizeof(T));
-    }
-
-    static size_type max_size(void) {
-	return size_type(UINT_MAX / sizeof(T));
-    }
-};
-
-class debug_allocator<void> {
-public:
-    typedef void* pointer;
-};
 
 #endif

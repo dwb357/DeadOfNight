@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:44 $
-*  $Revision: 1.20 $
+*  $Date: 1998/12/12 03:20:52 $
+*  $Revision: 1.21 $
 */
 #include "config.h"
 
@@ -596,8 +596,7 @@ public:
     void	read(char_data* ch, const char* name, const char* arg);
 
 private:
-    int		iChapCount;
-    sstring_t**	iChapText;
+    vector<sstring_t*>	iChapText;
 };
 
 int book(obj_data* obj, char_data *ch,
@@ -636,7 +635,6 @@ int book(obj_data* obj, char_data *ch,
 book_data::book_data(int vnum) {
     char		buf[256];
     FILE*		fp;
-    sstring_t**		chapters = 0;
     int			max = 0, cnt = 1;
     string_block	sb;
     string_block	titles;
@@ -646,30 +644,21 @@ book_data::book_data(int vnum) {
     
     if(!(fp = fopen(buf, "r"))) {
 	print_log("Can't open book datafile: %s", buf);
-	CREATE(iChapText, sstring_t*, 1);
-	iChapText[0] = ss_make("You seem to have found an empty book");
-	iChapCount = 1;
+	iChapText.push_back(ss_make("You seem to have found an empty book"));
 	return;
     }
 
     while(fgets(buf, sizeof(buf), fp)) {
 	if(!strcmp(buf, "#\n")) {
 	    if(titled) {
-		if(cnt >= max) {
-		    if((max += 10) <= 10) {
-			CREATE(chapters, sstring_t*, max);
-		    } else {
-			RECREATE(chapters, sstring_t*, max);
-		    }
-		}
-		chapters[cnt++] = sb.make_string();
+		iChapText.push_back(sb.make_string());
 		sb.empty();
 		titled = false;
 	    }
 	} else {
 	    if(!titled) {
 		titled = true;
-		titles.printf("%2d.  %s\r", cnt, buf);
+		titles.printf("%2d.  %s\r", iChapText.size() + 1, buf);
 	    }
 
 	    sb.append(buf);
@@ -678,34 +667,29 @@ book_data::book_data(int vnum) {
     }
 
     if(titled) {
-	if(cnt >= max) {
-	    if((max += 10) <= 10) {
-		CREATE(chapters, sstring_t*, max);
-	    } else {
-		RECREATE(chapters, sstring_t*, max);
-	    }
-	}
-	chapters[cnt++] = sb.make_string();
+	iChapText.push_back(sb.make_string());
 	sb.empty();
     }
 
-    chapters[0] = titles.make_string();
-    iChapCount = cnt;
-    iChapText = chapters;
+    iChapText.insert(iChapText.begin(), titles.make_string());
 
     fclose(fp);
 }
 
-book_data::~book_data(void) {
-    for(int i = 0 ; i < iChapCount ; ++i)
-	ss_free(iChapText[i]);
-    FREE(iChapText);
+book_data::~book_data(void) 
+{
+    vector<sstring_t*>::iterator	it;
+
+    for(it = iChapText.begin() ; it != iChapText.end() ; ++it)
+	ss_free(*it);
+
+    iChapText.erase(iChapText.begin(), iChapText.end());
 }
 
 void book_data::read(char_data* ch, const char* name, const char* arg) {
     int	idx = atoi(arg);
     
-    if(idx < 0 || idx > iChapCount)
+    if(idx < 0 || idx >= (int) iChapText.size())
 	idx = 0;
 
     send_to_char(ss_data(iChapText[idx]), ch);

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/12/02 21:23:27 $						  *
-*  $Revision: 1.117 $							  *
+*  $Date: 1998/12/12 01:12:24 $						  *
+*  $Revision: 1.118 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2239,18 +2239,11 @@ int EXP_TO_LEVEL(char_data* ch, int level)
     static int*	cache = 0;
     static int	max_cache = 0;
     
-    if(level > 127)
-	return (level * level *
-		(-75 + level * (100 + level))) * MultiScale(ch);
-
-    if(level >= max_cache)
+    if(max_cache == 0)
     {
-	int	max = level + 5;
+	int	max = 128;
 	
-	if(!cache)
-	    CREATE(cache, int, max);
-	else
-	    RECREATE(cache, int, max);
+	CREATE(cache, int, max);
 	
 	while(max_cache < max)
 	{
@@ -2259,6 +2252,10 @@ int EXP_TO_LEVEL(char_data* ch, int level)
 	    max_cache++;
 	}
     }
+
+    if(level >= max_cache)
+	return (level * level *
+		(-75 + level * (100 + level))) * MultiScale(ch);
 
     return cache[level] * MultiScale(ch);
 }
@@ -2525,7 +2522,9 @@ void boot_players(const char* dir)
 		    CREATE(line, char, 
 			   strlen(GET_NAME(ch)) +
 			   strlen(GET_TITLE(ch)) + 4);
+#ifndef USE_GC
 		    mm_perm(line, 1);
+#endif
 		    sprintf(line, "%s %s\n\r", GET_NAME(ch), GET_TITLE(ch));
 		    ptr->members[ptr->number++] = line;
 		}

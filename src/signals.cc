@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/01 06:27:17 $
-*  $Revision: 1.6 $
+*  $Date: 1996/05/17 20:34:36 $
+*  $Revision: 1.4 $
 ************************************************************************* */
 
 #include "config.h"
@@ -22,6 +22,10 @@
 #include "utility.h"
 #include "signals.h"
 #include "process.h"
+#include "ringlog.h"
+#include "utils.h"
+#include "act.h"
+#include "db.h"
 
 void shutdown_request(int signo);
 void hupsig(int signo);
@@ -102,23 +106,21 @@ void signal_setup(void)
     signal_intr(SIGCHLD, cleanup_kiddies);
 }
 
-
-
 void checkpointing(int signo)
 {
-  	if (!tics)
-	{
-		log("CHECKPOINT shutdown: tics not updated");
-		abort();
-	}
-	else
-		tics = 0;
+    if (!tics)
+    {
+	log("CHECKPOINT shutdown: tics not updated");
+	abort();
+    }
+    else
+	tics = 0;
 }
 
 void shutdown_request(int signo)
 {
-	log("Received USR2 - shutdown request");
-	goaway = 1;
+    log("Received USR2 - shutdown request");
+    goaway = 1;
 }
 
 
@@ -126,14 +128,58 @@ void shutdown_request(int signo)
 /* kick out players etc */
 void hupsig(int signo)
 {
-	log("Received SIGHUP, SIGINT, or SIGTERM. Shutting down");
+    log("Received SIGHUP, SIGINT, or SIGTERM. Shutting down");
 
-	goaway = 1;
+    goaway = 1;
 }
-
-
 
 void logsig(int signo)
 {
-	log("Signal received. Ignoring.");
+    log("Signal received. Ignoring.");
+}
+
+/* borrowed from Sloth */
+void panic_save(int signo)
+{
+    static interlock = 0;
+    
+    struct descriptor_data *i;
+    char_data *c;
+  
+    if(interlock++)
+    {
+	fprintf(stderr, "interlock already set, looping...\n");
+	signal(signo, SIG_DFL);
+	kill(getpid(), signo);
+	kill(getpid(), SIGKILL);
+    }
+    
+    rl_dump(0);
+    fprintf(stderr, "In panic save...  signo %d\n", signo);
+
+    EACH_DESCRIPTOR(i)
+    {
+	if ((i->connected==CON_PLAYING) && 
+	    (i->character)&&(IS_PC(i->character)))
+	{
+	    do_save(i->character,"",0);
+	}
+    }
+    END;
+
+    EACH_CHARACTER(c)
+    {
+	if((IS_PC(c))&&(!c->desc)) {
+	    do_save(c,"",0);
+	}
+    }
+    END;
+		
+    log("BUG BUG BUG BUG BUG BUG BUG BUG");
+    exit(1);
+}
+
+void abort(void)
+{
+    panic_save(-1);
 }

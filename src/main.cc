@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/18 05:15:30 $
-*  $Revision: 1.31 $
+*  $Date: 1998/11/23 21:40:42 $
+*  $Revision: 1.32 $
 */
 
 #include "config.h"
@@ -56,6 +56,10 @@
 static void game_loop(int s);
 static void run_the_game(int port);
 
+#ifdef USE_GC
+#include "gc.h"
+#endif
+
 #ifdef __cplusplus
 extern "C"
 {
@@ -97,6 +101,12 @@ int main (int argc, char **argv)
 #endif
     FILE* fp;
     
+#ifdef USE_GC
+    GC_init();
+    GC_enable_incremental();
+    GC_dump();
+#endif
+
     ring_init();
     
     srand(time(0));
@@ -262,11 +272,13 @@ void run_the_game(int port)
     
 	close_world();
 
+#ifndef USE_GC
 	log("remaining strings");
 	ss_audit(stderr);
     
 	log("remaining allocations");
 	dump_allocs(stderr);
+#endif
     }
 
     if (goaway < 0)  

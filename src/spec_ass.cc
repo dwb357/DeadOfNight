@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/10/25 06:54:55 $
-*  $Revision: 1.60 $
+*  $Date: 1998/12/02 21:25:18 $
+*  $Revision: 1.61 $
 **************************************************************************/
 
 #include "config.h"
@@ -72,8 +72,6 @@ mob_proc_associations[] =
     MAKE_PROC(delivery_beast, interestIdle),
     MAKE_PROC(delivery_elf, interestIdle),
     MAKE_PROC(druid_guildmasters, interestGM),
-    MAKE_PROC(dungeon_master,
-	      interestReceive | interestCommand | interestIdle),
     MAKE_PROC(earth_elemental, interestCombat),
     MAKE_PROC(eleccaster, interestCombat),
     MAKE_PROC(fido, interestIdle),

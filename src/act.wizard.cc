@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/02 03:33:58 $
-*  $Revision: 1.143 $
+*  $Date: 1998/12/12 03:20:47 $
+*  $Revision: 1.144 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2577,9 +2577,9 @@ void do_zreset(char_data *ch, char *argument, int cmd)
   z = atoi(argument);
   
   if (z == -1)
-    for (i = 0; i <= top_of_zone_table; i++)
+    for (i = 0; i < (int) zone_table.size() ; i++)
       reset_zone(i, 0);
-  else if (z >= 0 && z < top_of_zone_table)
+  else if (z >= 0 && z < (int) zone_table.size())
     reset_zone(z, 0);
   else {
     send_to_char("That's not a real zone.\n\r", ch);
@@ -2607,21 +2607,19 @@ void do_make(char_data *ch, char *argument, int cmd)
     else
 	number = -1;
   
-    if (is_abbrev(type, "mobile"))	{
-	if (number<0) {
-	    for (number = 0; number<=top_of_mobt; number++)
-		if (mob_index[number].name && 
-		    isname(num, ss_data(mob_index[number].name)))
-		    break;
-	    if (number>top_of_mobt)
-		number = -1;
-	} else {
+    if (is_abbrev(type, "mobile"))	
+    {
+	if (number<0)
+	    number = mob_index.lookup(num);
+	else
 	    number = real_mobile(number);
-	}
-	if ( number<0 || number>top_of_mobt) {
+
+	if ( number<0)
+	{
 	    send_to_char("There is no such monster.\n\r", ch);
 	    return;
 	}
+
 	if(!(mob = make_mobile(number, REAL)))
 	{
 	    send_to_char("Internal Errors Occured\n\r", ch);
@@ -2632,18 +2630,16 @@ void do_make(char_data *ch, char *argument, int cmd)
 	act("$n has summoned $N from the ether!", FALSE, ch, 0, mob, TO_ROOM);
 	act("You load $N.", FALSE, ch, 0, mob, TO_CHAR);
     
-    } else if (is_abbrev(type, "object"))	{
-	if (number<0) {
-	    for (number = 0; number<=top_of_objt; number++)
-		if (obj_index[number].name &&
-		    isname(num, ss_data(obj_index[number].name)))
-		    break;
-	    if (number>top_of_objt)
-		number = -1;
-	} else {
+    }
+    else if (is_abbrev(type, "object"))	
+    {
+	if (number<0)
+	    number = obj_index.lookup(num);
+	else
 	    number = real_object(number);
-	}
-	if ( number<0 || number>top_of_objt) {
+
+	if ( number<0) 
+	{
 	    send_to_char("There is no such object.\n\r", ch);
 	    return;
 	}
@@ -3537,7 +3533,8 @@ void do_show(char_data *ch, char *argument, int cmd)
 {
     int	zone;
     char buf[MAX_STRING_LENGTH], zonenum[MAX_INPUT_LENGTH];
-    index_data	*which_i = 0;
+    index_table<game_data*> *which_i = 0;
+    index_table<game_data*>::iterator it;
     int	bottom = 0, top = 0, topi = 0;
     string_block	sb;
     
@@ -3547,45 +3544,50 @@ void do_show(char_data *ch, char *argument, int cmd)
     argument = one_argument(argument, buf);
     
     if (is_abbrev(buf, "zones")) {
-	zone_data	*zd;
-	
+	vector<zone_data>::iterator	zd;
+	int				zone = 0;
+
 	bottom = 0;
 	sb.append(
  "# Zone   name                        lifespan age     rooms     reset   pcs"
 	    "\n\r");
 	
-	for(zone=0; zone<=top_of_zone_table; zone++) {
+	for(zd = zone_table.begin() ; zd != zone_table.end() ; zd++, zone++)
+	{
 	    char	*mode;
 	    
-	    zd = zone_table+zone;
-	    switch(zd->reset_mode) {
+	    switch((*zd).reset_mode) {
 	    case 0: mode = "never";      break;
-		case 1: mode = "ifempty";    break;
-		case 2: mode = "always";     break;
-		default: mode = "!unknown!"; break;
-		}
+	    case 1: mode = "ifempty";    break;
+	    case 2: mode = "always";     break;
+	    default: mode = "!unknown!"; break;
+	    }
 	    sb.printf("%4d %-32s %4dm %4dm %6d-%-6d %-8.8s %d\n\r",
-		      zone, zd->name, zd->lifespan, zd->age, bottom, zd->top,
-		      mode, zd->pcs_in_zone);
-	    bottom = zd->top+1;
+		      zone, (*zd).name, (*zd).lifespan, 
+		      (*zd).age, bottom, (*zd).top,
+		      mode, (*zd).pcs_in_zone);
+	    bottom = (*zd).top+1;
 	}
-	
-	
     }
-    else if ((is_abbrev(buf, "objects") &&
-	      (which_i=obj_index,topi=top_of_objt)) ||
-	     (is_abbrev(buf, "mobiles") &&
-	      (which_i=mob_index,topi=top_of_mobt)) ||
-	     (is_abbrev(buf, "scripts") &&
-	      (which_i=script_index,topi=top_of_scriptt)))
+    else if(is_abbrev(buf, "objects"))
     {
-	int		objn;
-	index_data	*oi;
-	
+	which_i = (index_table<game_data*>*) &obj_index;
+	goto do_list;
+    }
+    else if(is_abbrev(buf, "mobiles"))
+    {
+	which_i = (index_table<game_data*>*) &mob_index;
+	goto do_list;
+    }
+    else if(is_abbrev(buf, "scripts"))
+    {
+	which_i = (index_table<game_data*>*) &script_index;
+
+    do_list:
 	only_argument(argument, zonenum);
 	zone = -1;
 	if (1==sscanf(zonenum,"%d", &zone) &&
-	    ( zone<0 || zone>top_of_zone_table ))
+	    ( zone<0 || zone > (int) zone_table.size()))
 	    sb.append("That is not a valid zone_number\n\r");
 
 	else
@@ -3597,15 +3599,17 @@ void do_show(char_data *ch, char *argument, int cmd)
 	    }
 
 	    sb.append("VNUM  count limit names\n\r");
-	    for (oi = which_i, objn=0; objn<=topi; objn++, oi++)
-		if(oi->pos)
+	    int objn = 0;
+	    for(it = which_i->begin() ; it != which_i->end() ; ++it, ++objn)
+		if((*it).pos)
 		{
 		    if((zone >= 0) ? (objn<bottom || objn>top)
-		       : !isname(zonenum, ss_data(oi->name)))
+		       : !isname(zonenum, ss_data((*it).name)))
 			continue;	/* optimize later*/
 		    
 		    sprintf(buf,"%5d %4d %4d  %s\n\r", 
-			    objn, oi->number, oi->limit, ss_data(oi->name));
+			    objn, (*it).number, (*it).limit,
+			    ss_data((*it).name));
 		    sb.append(buf);
 		}
 	}
@@ -3622,7 +3626,7 @@ void do_show(char_data *ch, char *argument, int cmd)
 	} else if (is_abbrev(zonenum, "nomagic")) {
 	    room_iterate(print_nomagic_room, &sb);
 	} else if (1!=sscanf(zonenum,"%d", &zone) ||
-		   zone<0 || zone>top_of_zone_table) {
+		   zone<0 || zone>(int) zone_table.size()) {
 	    sb.append("I need a zone number with this command\n\r");
 	    
 	    
@@ -3766,8 +3770,12 @@ void do_debug(char_data *ch, char *argument, int cmd)
     switch(atoi(arg))
     {
     case 1:
+#ifndef USE_GC
 	one_argument(argument, arg);
 	malloc_debug(atoi(arg));
+#else
+	send_to_char("memory debugging disabled with GC in use\n\r", ch);
+#endif
 	break;
 	
     case 2:
@@ -3889,18 +3897,20 @@ void CreateOneRoom(dword loc_nr)
     rp = room_find_or_create(loc_nr);
     
     rp->number = loc_nr;
-    if (top_of_zone_table >= 0) {
-	int	zone;
-	
-	for (zone=0;
-	     rp->number > zone_table[zone].top && zone<=top_of_zone_table;
-	     zone++);
-	if (zone > top_of_zone_table) {
-	    fprintf(stderr, 
-		    "Room %ld is outside of any zone.\n", rp->number);
-	    zone--;
+    if(zone_table.size() > 0) {
+	vector<zone_data>::iterator it;
+
+	/* OBS: Assumes ordering of input rooms */
+	for(it = zone_table.begin() ;
+	    it != zone_table.end() && rp->number > (*it).top ;
+	    ++it)
+	    ;
+
+	if(it == zone_table.end()) {
+	    fprintf(stderr, "Room %ld is outside of any zone.\n", rp->number);
 	}
-	rp->zone = zone;
+
+	rp->zone = it - zone_table.begin();
     }
     sprintf(buf, "%ld", loc_nr);
     rp->name = (char *)str_dup(buf);

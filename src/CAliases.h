@@ -2,7 +2,6 @@
 #define __CAliases_h__
 
 #include "util_mem.h"
-#define Allocator debug_allocator
 #include <map>
 
 #include <stdio.h>

@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/10/16 04:55:08 $
-*  $Revision: 1.47 $
+*  $Date: 1998/11/05 01:33:44 $
+*  $Revision: 1.48 $
 */
 #include "config.h"
 
@@ -537,7 +537,7 @@ int pawnshop (room_data* rp, char_data *ch,
 void SaveRoomObjects(room_data* rp)
 {    
     char	buf[256];
-    CBitMap	map(top_of_objt);
+    CBitMap	map(mob_index.size());
     obj_data*	obj;
 
     sprintf(buf, "rooms/%ld", rp->number);

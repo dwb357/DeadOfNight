@@ -4,8 +4,8 @@
 *  Usage: contains general functions for using scripts.                   *
 *                                                                         *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:33:54 $
-*  $Revision: 1.15 $
+*  $Date: 1998/11/05 01:33:27 $
+*  $Revision: 1.16 $
 **************************************************************************/
 
 #include "config.h"
@@ -28,20 +28,20 @@
 #include "cmdtab.h"
 
 /* globals */
-long script_count=0;
+index_table<script_data*> script_index;
+long script_count = 0;
 long unique_script = 0;
-FILE *script_f;				/* file containing script prototypes */
-struct index_data *script_index;	/* index table for script file       */
-int top_of_scriptt = 10000;		/* top of script index table         */
+FILE *script_f;			/* file containing mob prototypes  */
+
 game_list<script_data>	script_list;
 
-struct script_data *read_script(int nr);
-struct script_data *clone_script(struct script_data *script);
-struct script_data *parse_script(FILE *script_f, int nr);
+script_data *read_script(int nr);
+script_data *clone_script(script_data *script);
+script_data *parse_script(FILE *script_f, int nr);
 byte parse_script_type(char *str);
-struct trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc);
+trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc);
 
-struct trig_type_table trig_types[] = {
+trig_type_table trig_types[] = {
     { "command"	, 0, 1 },
     { "create"	, 0, 0 },
     { ""	, 0, 0 },
@@ -69,26 +69,18 @@ void boot_scripts(const char* file)
 	exit(0);
     }
     
-    script_index = generate_indices(script_f, &top_of_scriptt, "script");
-
-    for(int i = top_of_scriptt - 1 ; i >= 0 ; --i)
-	if(script_index[i].name)
-	    unique_script++;
+    unique_script = script_index.generate(script_f, "script");
 }
 
 void kill_scripts(void)
 {
-    for(int i = top_of_scriptt - 1 ; i >= 0 ; --i)
-	if(script_index[i].proto)
-	    FREE(script_index[i].proto);
-
-    kill_index(script_index, top_of_scriptt);
+    script_index.kill();
 }
 
-struct script_data* make_script(int nr, int type)
+script_data* make_script(int nr, int type)
 {
     int rl;
-    struct script_data* script;
+    script_data* script;
     
     if (type == VIRTUAL)
     {
@@ -105,7 +97,7 @@ struct script_data* make_script(int nr, int type)
 	script_index[rl].proto = read_script(rl);
     
     if(script_index[rl].proto)
-	script = new script_data((script_data*) script_index[rl].proto);
+	script = new script_data(script_index[rl].proto);
     else
 	script = NULL;
     
@@ -120,22 +112,22 @@ struct script_data* make_script(int nr, int type)
 
 
 /* read a script from SCRIPT_FILE */
-struct script_data *read_script(int nr)
+script_data *read_script(int nr)
 {
     fseek(script_f, script_index[nr].pos, 0);
     return parse_script(script_f, nr);
 }
 
 
-struct script_data *parse_script(FILE *script_f, int nr)
+script_data *parse_script(FILE *script_f, int nr)
 {
-    struct script_data *script;
-    struct trigger_data *tr, **last_tr;
+    script_data *script;
+    trigger_data *tr, **last_tr;
     long bc;
     int virt;
     char buf[256], *p;
     
-    bc = sizeof(struct script_data);
+    bc = sizeof(script_data);
 
     virt = virt_script(nr);
 
@@ -218,10 +210,10 @@ byte parse_script_type(char *str)
 }
 
 
-struct trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc)
+trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc)
 {
-    struct trigger_data *trg;
-    struct cmdlist_element *cl, **cl_end;
+    trigger_data *trg;
+    cmdlist_element *cl, **cl_end;
     char str[256], *arg;
     int i;
     
@@ -233,10 +225,10 @@ struct trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc)
     if (*trig_types[i].name == '\n')
 	return NULL;
 
-    CREATE(trg, struct trigger_data, 1);
+    CREATE(trg, trigger_data, 1);
     trg->interest = 1 << i;
     
-    *bc += sizeof(struct trigger_data);
+    *bc += sizeof(trigger_data);
 
     if (trig_types[i].narg)
     {
@@ -268,8 +260,8 @@ struct trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc)
 		break;
 	}
 
-	CREATE(cl, struct cmdlist_element, 1);
-	*bc += sizeof(struct cmdlist_element);
+	CREATE(cl, cmdlist_element, 1);
+	*bc += sizeof(cmdlist_element);
 	cl->cmd = ss_make(str);
 	*bc += ss_length(cl->cmd);
 	*cl_end = cl;
@@ -279,7 +271,7 @@ struct trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc)
     /* Convert command name to number for efficient lookups */
     if (i == occurCommand)
     {
-	struct command_info *cmd;
+	command_info *cmd;
 
 	if ((cmd = lookup_command(TRIG_SARG(trg), 0)))
 	    TRIG_NARG(trg) = cmd->index;
@@ -292,13 +284,13 @@ struct trigger_data *parse_trigger(FILE *script_f, char *buf, long *bc)
 /* returns the real number of the script with given virtual number */
 int real_script(int virt)
 {
-    return (virt >= 0 && virt < top_of_scriptt && script_index[virt].name) ? virt : -1;
+    return script_index.vtor(virt);
 }
 
 
 int virt_script(int real)
 {
-    return (real >= 0 && real < top_of_scriptt && script_index[real].name) ? real : -1;
+    return script_index.rtov(real);
 }
 
 
@@ -313,7 +305,7 @@ script_data::script_data(void)
 
 script_data::script_data(script_data* script)
 {
-    struct trigger_data **last, *i, *j;
+    trigger_data **last, *i, *j;
 
     if (script->name)
 	name = ss_share(script->name);
@@ -327,7 +319,7 @@ script_data::script_data(script_data* script)
     last = &trig_list;
     for (i = script->trig_list; i; i = i->next)
     {
-	CREATE(j, struct trigger_data, 1);
+	CREATE(j, trigger_data, 1);
 	j->interest = i->interest;
 	j->cmdlist = i->cmdlist; // cmdlist is shared
 	j->narg = i->narg;
@@ -340,9 +332,9 @@ script_data::script_data(script_data* script)
     }
 }
 
-void free_var_list(struct trig_var_data *var_list)
+void free_var_list(trig_var_data *var_list)
 {
-    struct trig_var_data *vd, *vd_next;
+    trig_var_data *vd, *vd_next;
 
     for (vd = var_list; vd; vd = vd_next)
     {
@@ -358,7 +350,7 @@ void free_var_list(struct trig_var_data *var_list)
 /* release memory allocated for an script struct */
 script_data::~script_data(void)
 {
-    struct trigger_data *trg, *next_trg, *proto_trg = NULL;
+    trigger_data *trg, *next_trg, *proto_trg = NULL;
 
     script_count--;
 
@@ -380,7 +372,7 @@ script_data::~script_data(void)
 	/* free command list */
 	if (!proto_trg || (trg->cmdlist != proto_trg->cmdlist))
 	{
-	    struct cmdlist_element *cl, *cl_next;
+	    cmdlist_element *cl, *cl_next;
 	    for (cl = trg->cmdlist; cl; cl = cl_next)
 	    {
 		cl_next = cl->next;
@@ -400,21 +392,5 @@ script_data::~script_data(void)
 
 int script_rnum_from_name(char *name)
 {
-    int i = 0, n, found = 0;
-
-    if (!strstr(name, ".") && isdigit(*name))
-	return real_script(atoi(name));
-
-    else if ((n = get_number(&name)) > 0)
-	while (i <= top_of_scriptt)
-	{
-	    if (script_index[i].name &&
-		isname(name, ss_data(script_index[i].name)))
-		if (++found == n)
-		    return i;
-	    
-	    i++;
-	}
-
-    return -1;
+    return script_index.lookup(name);
 }

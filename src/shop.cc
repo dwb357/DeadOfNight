@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/23 08:36:25 $
-*  $Revision: 1.22 $
+*  $Date: 1998/11/05 01:33:38 $
+*  $Revision: 1.23 $
 ************************************************************************* */
 
 #include "config.h"
@@ -39,7 +39,7 @@
 #define MAX_TRADE 5
 #define MAX_PROD 5
 
-void show_bought(struct char_data* who, struct obj_data* what,
+void show_bought(char_data* who, obj_data* what,
 		 const char* how, int howmany);
 
 struct shop_data
@@ -64,77 +64,81 @@ struct shop_data
 	int close1,close2;	/* When does the shop close?		*/
 };
 
-struct shop_data *shop_index;
-int number_of_shops;
+vector<shop_data>	shop_index;
 
 int shop_find(int nr);
 
-int is_ok(struct char_data *keeper, struct char_data *ch, int shop_nr)
+int is_ok(char_data *keeper, char_data *ch, int shop_nr)
 {
-	if (shop_index[shop_nr].open1>time_info.hours){
-		do_say(keeper,
-		"Come back later!",17);
-		return(FALSE);
-	} else if (shop_index[shop_nr].close1<time_info.hours)
-		if (shop_index[shop_nr].open2>time_info.hours){
-			do_say(keeper,
-			"Sorry, we have closed, but come back later.",17);
-			return(FALSE);
-		} else if (shop_index[shop_nr].close2<time_info.hours){
-			do_say(keeper,
-			"Sorry, come back tomorrow.",17);
-			return(FALSE);
-		};
+    shop_data* shop = &shop_index[shop_nr];
 
-	if(!(CAN_SEE(keeper,ch)))	{
-		do_say(keeper,
-		"I don't trade with someone I can't see!",17);
-		return(FALSE);
+    if (shop->open1>time_info.hours){
+	do_say(keeper,
+	       "Come back later!",17);
+	return(FALSE);
+    } else if (shop->close1<time_info.hours)
+	if (shop->open2>time_info.hours){
+	    do_say(keeper,
+		   "Sorry, we have closed, but come back later.",17);
+	    return(FALSE);
+	} else if (shop->close2<time_info.hours){
+	    do_say(keeper,
+		   "Sorry, come back tomorrow.",17);
+	    return(FALSE);
 	};
 
-	if(check_convict(ch, keeper))
-	    return FALSE;
+    if(!(CAN_SEE(keeper,ch)))	{
+	do_say(keeper,
+	       "I don't trade with someone I can't see!",17);
+	return(FALSE);
+    };
+
+    if(check_convict(ch, keeper))
+	return FALSE;
 	
-	switch(shop_index[shop_nr].with_who){
-		case 0 : return(TRUE);
-		case 1 : return(TRUE);
-		default : return(TRUE);
-	};
+    switch(shop->with_who){
+    case 0 : return(TRUE);
+    case 1 : return(TRUE);
+    default : return(TRUE);
+    };
 }
 
-int trade_with(struct obj_data *item, int shop_nr)
+int trade_with(obj_data *item, int shop_nr)
 {
-	int counter;
+    shop_data* shop = &shop_index[shop_nr];
+    int counter;
 
-   if(item->cost < 1) return(FALSE);
+    if(item->cost < 1) return(FALSE);
 
-	for(counter=0;counter<MAX_TRADE;counter++)
-		if(shop_index[shop_nr].type[counter]==item->type_flag)
-			return(TRUE);
-	return(FALSE);
+    for(counter=0;counter<MAX_TRADE;counter++)
+	if(shop->type[counter]==item->type_flag)
+	    return(TRUE);
+
+    return(FALSE);
 }
 
-int shop_producing(struct obj_data *item, int shop_nr)
+int shop_producing(obj_data *item, int shop_nr)
 {
-	int counter;
+    shop_data* shop = &shop_index[shop_nr];
+    int counter;
 
-	if(item->item_number<0) return(FALSE);
+    if(item->item_number<0) return(FALSE);
 
-	for(counter=0;counter<MAX_PROD;counter++)
-		if (shop_index[shop_nr].producing[counter] == item->item_number)
-			return(TRUE);
-	return(FALSE);
+    for(counter=0;counter<MAX_PROD;counter++)
+	if (shop->producing[counter] == item->item_number)
+	    return(TRUE);
+    return(FALSE);
 }
 
-void shopping_buy( char *arg, struct char_data *ch,
-		  struct char_data *keeper, int shop_nr)
+void shopping_buy( char *arg, char_data *ch,
+		  char_data *keeper, int shop_nr)
 {
     char argm[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH], newarg[MAX_INPUT_LENGTH];
     int num = 1, cnt = 0, total = 0;
-    struct obj_data *temp1;
-    struct obj_data *it;
-    struct shop_data* the_shop;
-    struct obj_data *last;
+    obj_data *temp1;
+    obj_data *it;
+    shop_data* the_shop;
+    obj_data *last;
     int bought;
     
     if(!(is_ok(keeper,ch,shop_nr)))
@@ -253,13 +257,14 @@ void shopping_buy( char *arg, struct char_data *ch,
     GET_GOLD(ch) -= total;
 }
 
-void shopping_sell( char *arg, struct char_data *ch,
-		   struct char_data *keeper,int shop_nr)
+void shopping_sell( char *arg, char_data *ch,
+		   char_data *keeper,int shop_nr)
 {
   char argm[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH];
   int cost;
-  struct obj_data *temp1;
-  
+  obj_data *temp1;
+  shop_data* shop = &shop_index[shop_nr];
+
   if(!(is_ok(keeper,ch,shop_nr)))
     return;
   
@@ -273,7 +278,7 @@ void shopping_sell( char *arg, struct char_data *ch,
   }
   
   if (!( temp1 = get_obj_in_list_vis(ch,argm,ch->carrying))) {
-    sprintf(buf, shop_index[shop_nr].no_such_item2,GET_REAL_NAME(ch));
+    sprintf(buf, shop->no_such_item2,GET_REAL_NAME(ch));
     do_tell(keeper,buf,19);
     return;
   }
@@ -285,15 +290,15 @@ void shopping_sell( char *arg, struct char_data *ch,
   }
 
   if (!(trade_with(temp1,shop_nr))||(temp1->cost<1)) {
-    sprintf(buf,shop_index[shop_nr].do_not_buy,
+    sprintf(buf,shop->do_not_buy,
 	    GET_REAL_NAME(ch));
     do_tell(keeper,buf,19);
     return;
   }
   
   if (GET_GOLD(keeper)<(int) (temp1->cost*
-			      shop_index[shop_nr].profit_sell)) {
-    sprintf(buf,shop_index[shop_nr].missing_cash1
+			      shop->profit_sell)) {
+    sprintf(buf,shop->missing_cash1
 	    ,GET_REAL_NAME(ch));
     do_tell(keeper,buf,19);
     return;
@@ -327,26 +332,26 @@ void shopping_sell( char *arg, struct char_data *ch,
   
   act("$n sells $p.", FALSE, ch, temp1, 0, TO_ROOM);
   
-  sprintf(buf,shop_index[shop_nr].message_sell,
+  sprintf(buf,shop->message_sell,
 	  GET_REAL_NAME(ch),(int) (temp1->cost*
-			      shop_index[shop_nr].profit_sell));
+			      shop->profit_sell));
   
   do_tell(keeper,buf,19);
   
   print_ch(ch,"The shopkeeper now has %s.\n\r", OBJ_SHORT(temp1));
   
   if (GET_GOLD(keeper)<(int) (temp1->cost*
-			      shop_index[shop_nr].profit_sell)) {
-    sprintf(buf,shop_index[shop_nr].missing_cash1
+			      shop->profit_sell)) {
+    sprintf(buf,shop->missing_cash1
 	    ,GET_REAL_NAME(ch));
     do_tell(keeper,buf,19);
     return;
   }
   
   GET_GOLD(ch) += (int) (temp1->cost*
-			 shop_index[shop_nr].profit_sell);
+			 shop->profit_sell);
   GET_GOLD(keeper) -= (int) (temp1->cost*
-			     shop_index[shop_nr].profit_sell);
+			     shop->profit_sell);
   
   obj_from_char(temp1);
   if (temp1 == NULL) {
@@ -361,64 +366,59 @@ void shopping_sell( char *arg, struct char_data *ch,
   }
 }
 
-void shopping_value( char *arg, struct char_data *ch, 
-		    struct char_data *keeper, int shop_nr)
+void shopping_value( char *arg, char_data *ch, 
+		    char_data *keeper, int shop_nr)
 {
-  char argm[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH];
-  struct obj_data *temp1;
+    char argm[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH];
+    obj_data *temp1;
+    shop_data* shop = &shop_index[shop_nr];
   
-  if(!(is_ok(keeper,ch,shop_nr)))
-    return;
+    if(!(is_ok(keeper,ch,shop_nr)))
+	return;
   
-  only_argument(arg, argm);
+    only_argument(arg, argm);
   
-  if(!(*argm))
+    if(!(*argm))
     {
-      sprintf(buf,"%s What do you want me to valuate??",
-	      GET_REAL_NAME(ch));
-      do_tell(keeper,buf,19);
-      return;
+	sprintf(buf,"%s What do you want me to valuate??",
+		GET_REAL_NAME(ch));
+	do_tell(keeper,buf,19);
+	return;
     }
   
-  if(!( temp1 = get_obj_in_list_vis(ch,argm,ch->carrying)))
+    if(!( temp1 = get_obj_in_list_vis(ch,argm,ch->carrying)))
     {
-      sprintf(buf,shop_index[shop_nr].no_such_item2,
-	      GET_REAL_NAME(ch));
-      do_tell(keeper,buf,19);
-      return;
+	sprintf(buf,shop->no_such_item2,
+		GET_REAL_NAME(ch));
+	do_tell(keeper,buf,19);
+	return;
     }
   
-  if(!(trade_with(temp1,shop_nr)))
+    if(!(trade_with(temp1,shop_nr)))
     {
-      sprintf(buf,
-	      shop_index[shop_nr].do_not_buy,
-	      GET_REAL_NAME(ch));
-      do_tell(keeper,buf,19);
-      return;
+	sprintf(buf, shop->do_not_buy, GET_REAL_NAME(ch));
+	do_tell(keeper,buf,19);
+	return;
     }
   
-  sprintf(buf,"%s I'll give you %d gold coins for that!",
-	  GET_REAL_NAME(ch),(int) (temp1->cost*
-			      shop_index[shop_nr].profit_sell));
-  do_tell(keeper,buf,19);
+    sprintf(buf,"%s I'll give you %d gold coins for that!",
+	    GET_REAL_NAME(ch),(int) (temp1->cost * shop->profit_sell));
+    do_tell(keeper,buf,19);
 }
 
-void shopping_list( char *arg, struct char_data *ch,
-		   struct char_data *keeper, int shop_nr)
+void shopping_list( char *arg, char_data *ch,
+		   char_data *keeper, int shop_nr)
 {
     obj_data* temp1;
-    int found_obj;
+    int found_obj = FALSE;
     double cost, fac;
-    struct shop_data* shop;
+    shop_data* shop = &shop_index[shop_nr];
     char buf[MAX_STRING_LENGTH];
     
     if(!(is_ok(keeper,ch,shop_nr)))
 	return;
   
     send_to_char("You can buy:\n\r", ch);
-    found_obj = FALSE;
-
-    shop = shop_index + shop_nr;
     
     OBJ_IN_LIST(temp1, keeper->carrying)
 	if((CAN_SEE_OBJ(ch,temp1)) && (temp1->cost>0))
@@ -449,8 +449,8 @@ void shopping_list( char *arg, struct char_data *ch,
 	send_to_char("Nothing!!\n\r", ch);
 }
 
-void shopping_kill( char *arg, struct char_data *ch,
-		   struct char_data *keeper, int shop_nr)
+void shopping_kill( char *arg, char_data *ch,
+		   char_data *keeper, int shop_nr)
 {
   char buf[100];
   
@@ -474,7 +474,7 @@ void shopping_kill( char *arg, struct char_data *ch,
 }
 
 
-int shop_keeper(struct char_data *targ, struct char_data *ch,
+int shop_keeper(char_data *targ, char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     char argm[MAX_INPUT_LENGTH];
@@ -584,80 +584,54 @@ void boot_the_shops(void)
 	exit(0);
     }
   
-    number_of_shops = 0;
-  
     while(fgets(buf, sizeof(buf), shop_f))
     {
 	if(*buf == '#')		/* a new shop */
 	{
-	    if(!number_of_shops) /* first shop */
-		CREATE(shop_index, struct shop_data, 1);
-	    else
-		RECREATE(shop_index, struct shop_data, number_of_shops + 1);
-	  
+	    shop_data	shop;
+
 	    for(count=0;count<MAX_PROD;count++)
 	    {
 		fscanf(shop_f,"%d \n", &temp);
 		if (temp >= 0)
-		    shop_index[number_of_shops].producing[count]=
-			real_object(temp);
+		    shop.producing[count]= real_object(temp);
 		else
-		    shop_index[number_of_shops].producing[count]= temp;
+		    shop.producing[count]= temp;
 	    }
-	    fscanf(shop_f,"%lf \n",
-		   &shop_index[number_of_shops].profit_buy);
-	    fscanf(shop_f,"%lf \n",
-		   &shop_index[number_of_shops].profit_sell);
+	    fscanf(shop_f,"%lf \n", &shop.profit_buy);
+	    fscanf(shop_f,"%lf \n", &shop.profit_sell);
 	    for(count=0;count<MAX_TRADE;count++)
 	    {
 		fscanf(shop_f,"%d \n", &temp);
-		shop_index[number_of_shops].type[count] =
-		    (byte) temp;
+		shop.type[count] = (byte) temp;
 	    }
-	    shop_index[number_of_shops].no_such_item1 =
-		fread_string(shop_f);
-	    shop_index[number_of_shops].no_such_item2 =
-		fread_string(shop_f);
-	    shop_index[number_of_shops].do_not_buy =
-		fread_string(shop_f);
-	    shop_index[number_of_shops].missing_cash1 =
-		fread_string(shop_f);
-	    shop_index[number_of_shops].missing_cash2 =
-		fread_string(shop_f);
-	    shop_index[number_of_shops].message_buy =
-		fread_string(shop_f);
-	    shop_index[number_of_shops].message_sell =
-		fread_string(shop_f);
-	    fscanf(shop_f,"%d \n",
-		   &shop_index[number_of_shops].temper1);
-	    fscanf(shop_f,"%d \n",
-		   &shop_index[number_of_shops].temper2);
-	    fscanf(shop_f,"%d \n",
-		   &shop_index[number_of_shops].keeper);
+	    shop.no_such_item1 = fread_string(shop_f);
+	    shop.no_such_item2 = fread_string(shop_f);
+	    shop.do_not_buy = fread_string(shop_f);
+	    shop.missing_cash1 = fread_string(shop_f);
+	    shop.missing_cash2 = fread_string(shop_f);
+	    shop.message_buy = fread_string(shop_f);
+	    shop.message_sell = fread_string(shop_f);
+	    fscanf(shop_f,"%d \n", &shop.temper1);
+	    fscanf(shop_f,"%d \n", &shop.temper2);
+	    fscanf(shop_f,"%d \n", &shop.keeper);
 	  
-	    rm = real_mobile(shop_index[number_of_shops].keeper);
+	    rm = real_mobile(shop.keeper);
 	    if(rm <= 0)
 	    {
-		print_log("Non-existent shopkeeper vnum = %d",
-			  shop_index[number_of_shops].keeper);
+		print_log("Non-existent shopkeeper vnum = %d", shop.keeper);
 		rm = 0;
 	    }
-	    shop_index[number_of_shops].keeper = rm;
+	    shop.keeper = rm;
 	  
-	    fscanf(shop_f,"%d \n",
-		   &shop_index[number_of_shops].with_who);
-	    fscanf(shop_f,"%d \n",
-		   &shop_index[number_of_shops].in_room);
-	    fscanf(shop_f,"%d \n",
-		   &shop_index[number_of_shops].open1);
-	    fscanf(shop_f,"%d \n",
-		   &shop_index[number_of_shops].close1);
-	    fscanf(shop_f,"%d \n",
-		   &shop_index[number_of_shops].open2);
-	    fscanf(shop_f,"%d \n",
-		   &shop_index[number_of_shops].close2);
+	    fscanf(shop_f,"%d \n", &shop.with_who);
+	    fscanf(shop_f,"%d \n", &shop.in_room);
+	    fscanf(shop_f,"%d \n", &shop.open1);
+	    fscanf(shop_f,"%d \n", &shop.close1);
+	    fscanf(shop_f,"%d \n", &shop.open2);
+	    fscanf(shop_f,"%d \n", &shop.close2);
 	  
-	    number_of_shops++;
+	    shop_index.push_back(shop);
 	}
 	else if(*buf == '$')	/* EOF */
 	    break;
@@ -668,23 +642,23 @@ void boot_the_shops(void)
 
 void kill_shops(void)
 {
-    int			i;
-    struct shop_data*	shop;
+    vector<shop_data>::iterator	it;
     
-    for(i = number_of_shops - 1, shop = shop_index ; i >= 0 ; --i, ++shop)
+    for(it = shop_index.begin() ; it != shop_index.end() ; ++it)
     {
-	if(shop->no_such_item1)	FREE(shop->no_such_item1);
-	if(shop->no_such_item2)	FREE(shop->no_such_item2);
-	if(shop->missing_cash1)	FREE(shop->missing_cash1);
-	if(shop->missing_cash2)	FREE(shop->missing_cash2);
-	if(shop->do_not_buy)	FREE(shop->do_not_buy);
-	if(shop->message_buy)	FREE(shop->message_buy);
-	if(shop->message_sell)	FREE(shop->message_sell);
+	if((*it).no_such_item1)	FREE((*it).no_such_item1);
+	if((*it).no_such_item2)	FREE((*it).no_such_item2);
+	if((*it).missing_cash1)	FREE((*it).missing_cash1);
+	if((*it).missing_cash2)	FREE((*it).missing_cash2);
+	if((*it).do_not_buy)	FREE((*it).do_not_buy);
+	if((*it).message_buy)	FREE((*it).message_buy);
+	if((*it).message_sell)	FREE((*it).message_sell);
     }
-    FREE(shop_index);
+
+    shop_index.erase(shop_index.begin(), shop_index.end());
 }
 
-void show_bought(struct char_data* who, struct obj_data* what,
+void show_bought(char_data* who, obj_data* what,
 		 const char* how, int howmany)
 {
     char buf[256];
@@ -707,14 +681,16 @@ void show_bought(struct char_data* who, struct obj_data* what,
 
 int shop_find(int nr)
 {
-    int	shop_nr;
-    
-    for(shop_nr = number_of_shops -1 ;
-	shop_nr >= 0 && shop_index[shop_nr].keeper != nr; 
-	shop_nr--)
-	;
+    vector<shop_data>::iterator	it;
 
-    return shop_nr;
+    for(it = shop_index.begin() ; it != shop_index.end() ; ++it)
+	if((*it).keeper == nr)
+	    break;
+
+    if(it == shop_index.end())
+	return -1;
+
+    return it - shop_index.begin();
 }
 
 void check_shops(char_data* ch)
@@ -727,13 +703,15 @@ void check_shops(char_data* ch)
     {
 	if(MobHasProc(mob, proc))
 	{
-	    shop_data*	data = shop_index + shop_find(mob->nr);
+	    int		shop_nr;
 
-	    if(data < shop_index)
+	    if((shop_nr = shop_find(mob->nr)) < 0)
 		sb.printf("Mob %d is shop_keeper but no shop\n\r", 
 			  MobVnum(mob));
 	    else
 	    {
+		shop_data*	data = &shop_index[shop_nr];
+
 		for(int i = 0 ; i < MAX_PROD ; ++i)
 		{
 		    if(data->producing[i] > 0)

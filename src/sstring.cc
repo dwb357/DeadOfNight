@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/12/16 05:55:58 $
-*  $Revision: 1.5 $
+*  $Date: 1998/01/21 05:48:42 $
+*  $Revision: 1.6 $
  */
 
 #include "config.h"
@@ -16,8 +16,11 @@
 #include "util_str.h"
 #include "util_mem.h"
 
-#undef	SS_MAX_INLINE	(32 - sizeof(sstring_t) + sizeof(char*))
 #define SS_HASH		8197
+
+#ifdef USE_GC
+#include "gc.h"
+#endif
 
 sstring_t*	ss_hash_table[SS_HASH];
 
@@ -49,24 +52,11 @@ sstring_t* __ss_empty(int len, char* file, int line)
 {
     sstring_t*	ss;
     
-#ifdef SS_MAX_INLINE
-    if(len < SS_MAX_INLINE)
-#endif
-    {
-	int size;
-
-	size = sizeof(sstring_t) + len - sizeof(ss->data);
-	
-	ss = (sstring_t*) __debug_calloc(1, size, file, line);
-	ss->is_inline = 1;
-    }
-#ifdef SS_MAX_INLINE
-    else
-    {
-	CREATE(ss, sstring_t, 1);
-	CREATE(ss->data.as_string, char, len);
-	ss->is_inline = 0;
-    }
+    CREATE(ss, sstring_t, 1);
+#ifdef USE_GC
+    ss->data = (char*) GC_debug_malloc_atomic(len, __FILE__, __LINE__);
+#else
+    CREATE(ss->data, char, len);
 #endif
     
     ss->byte_count = len;
@@ -114,8 +104,7 @@ void ss_free(sstring_t* ss)
 	if(ss->is_hashed)
 	    ss_delete_hash(ss);
 
-	if(!ss->is_inline)
-	    FREE(ss->data.as_string);
+	FREE(ss->data);
 	FREE(ss);
     }
 }
@@ -231,6 +220,7 @@ void hash_check(void)
   }
 }
 
+#ifndef USE_GC
 void ss_audit(FILE* fp)
 {
     int		i;
@@ -246,6 +236,7 @@ void ss_audit(FILE* fp)
 	}
     }
 }
+#endif
 
 int ss_match(sstring_t* a, sstring_t* b, int ignore_case)
 {
@@ -260,5 +251,3 @@ int ss_match(sstring_t* a, sstring_t* b, int ignore_case)
     else
 	return strcmp(ss_data(a), ss_data(b)) == 0;
 }
-
-	    

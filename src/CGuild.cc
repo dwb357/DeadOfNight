@@ -12,7 +12,6 @@
 #include "stdlib.h"
 
 #include "util_mem.h"
-#define Allocator debug_allocator
 #include <vector>
 
 static vector<CGuild*>			gGuilds;
@@ -54,6 +53,8 @@ CGuild* CGuild::FindGuild(int num)
 
     return NULL;
 }
+
+extern "C" void GC_print_static_roots();
 
 void CGuild::InitGuilds(void)
 {

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:27 $
-*  $Revision: 1.44 $
+*  $Date: 1998/11/05 04:48:56 $
+*  $Revision: 1.45 $
  */
 
 #include "config.h"
@@ -38,9 +38,7 @@ struct hash_header	room_db;
 struct room_data        *room_db[WORLD_SIZE];
 #endif
 
-zone_data *zone_table;         /* table of reset data             */
-int top_of_zone_table = 0;
-long total_bc = 0;
+vector<zone_data>	zone_table;
 
 long room_count=0;
 
@@ -162,23 +160,25 @@ int load_one_room(FILE *fl, room_data *rp)
     
     ptr = fgets(buf, sizeof(buf), fl);
     
-    if (top_of_zone_table >= 0)
+    if(zone_table.size())
     {
-	int	zone;
-	
+	vector<zone_data>::iterator it;
+
 	GETN(tmp);
 	
 	/* OBS: Assumes ordering of input rooms */
 	
-	for (zone=0;
-	     rp->number > zone_table[zone].top && zone<=top_of_zone_table;
-	     zone++)
+	for(it = zone_table.begin() ;
+	    it != zone_table.end() && rp->number > (*it).top ;
+	    ++it)
 	    ;
-	if (zone > top_of_zone_table) {
+
+	if(it == zone_table.end()) {
 	    fprintf(stderr, "Room %ld is outside of any zone.\n", rp->number);
 	    return 0;
 	}
-	rp->zone = zone;
+
+	rp->zone = it - zone_table.begin();
     }
     
     GETN(rp->room_flags);
@@ -275,7 +275,6 @@ int load_one_room(FILE *fl, room_data *rp)
     if (bc >= 1000)
 	fprintf(stderr, "Byte count for this room[%d]: %d\n",rp->number,  bc);
 #endif
-    total_bc += bc;
 
     OccurToRoom(rp, 0, occurCreate, 0, NULL);
     
@@ -317,6 +316,9 @@ void boot_world(const char* file)
 	    rp = room_find_or_create(virtual_nr);
 	    rp->number = virtual_nr;
 	    load_one_room(fl, rp);
+#ifdef USE_GC
+	    GC_gcollect();
+#endif
 	}
 	else if(!strncmp(ptr, "$~", 2))
 	    break;
@@ -368,126 +370,133 @@ int setup_dir(FILE *fl, int room, int dir)
 }
 
 
-#define LOG_ZONE_ERROR(type, zone, cmd) \
-	print_log(\
+#define LOG_ZONE_ERROR(type, zone, cmd)					 \
+	print_log(							 \
 		"error resolving %s number: zone %s: cmd (%c %d %d %d)", \
-		type, zone_table[zone].name, \
-		cmd->command, cmd->arg1, cmd->arg2, cmd->arg3)
+		type, (*zone).name,					 \
+		(*cmd).command, (*cmd).arg1, (*cmd).arg2, (*cmd).arg3)
+
 void renum_zone_table(void)
 {
-    int zone, comm, rnum, rnum2;
-    reset_com *cmd;
+    int rnum, rnum2;
+    vector<zone_data>::iterator	zone;
+    vector<reset_com>::iterator	comm;
 
-    for (zone = 0; zone <= top_of_zone_table; zone++)
-	for (comm = 0; zone_table[zone].cmd[comm].command != 'S'; comm++)
-	    switch((cmd = zone_table[zone].cmd +comm)->command) {
+    for(zone = zone_table.begin() ; zone != zone_table.end() ; ++zone)
+    {
+	for(comm = (*zone).cmd.begin() ; comm != (*zone).cmd.end() ; ++comm)
+	{
+	    switch((*comm).command)
+	    {
 	    case 'M':
-		rnum = real_mobile(cmd->arg1);
+		rnum = real_mobile((*comm).arg1);
 		if (rnum<0)
-		    LOG_ZONE_ERROR("mobile", zone, cmd);
+		    LOG_ZONE_ERROR("mobile", zone, comm);
 		else
 		{
-		    if(cmd->arg3<0)
-			LOG_ZONE_ERROR("room", zone, cmd);
-		    if(cmd->arg2 > mob_index[rnum].limit)
-			mob_index[rnum].limit = cmd->arg2;
+		    if((*comm).arg3<0)
+			LOG_ZONE_ERROR("room", zone, comm);
+		    if((*comm).arg2 > mob_index[rnum].limit)
+			mob_index[rnum].limit = (*comm).arg2;
 		}
-		cmd->arg1 = rnum;
+		(*comm).arg1 = rnum;
 		break;
 	    case 'C':
-		rnum = real_mobile(cmd->arg1);
+		rnum = real_mobile((*comm).arg1);
 		if(rnum<0)
-		    LOG_ZONE_ERROR("mobile", zone, cmd);
+		    LOG_ZONE_ERROR("mobile", zone, comm);
 		else
 		{
-		    if(cmd->arg3<0)
-			LOG_ZONE_ERROR("room", zone, cmd);
+		    if((*comm).arg3<0)
+			LOG_ZONE_ERROR("room", zone, comm);
 		}
-		cmd->arg1 = rnum;
+		(*comm).arg1 = rnum;
 		break;
 	    case 'L':
-		rnum = real_object(cmd->arg1);
+		rnum = real_object((*comm).arg1);
 		if(rnum < 0)
-		    LOG_ZONE_ERROR("object", zone, cmd);
-		else if(cmd->arg2 > obj_index[rnum].limit)
-		    obj_index[rnum].limit = cmd->arg2;
-		cmd->arg1 = rnum;
+		    LOG_ZONE_ERROR("object", zone, comm);
+		else if((*comm).arg2 > obj_index[rnum].limit)
+		    obj_index[rnum].limit = (*comm).arg2;
+		(*comm).arg1 = rnum;
 		break;
 	    case 'O':
-		rnum = real_object(cmd->arg1);
+		rnum = real_object((*comm).arg1);
 		if(rnum<0)
-		    LOG_ZONE_ERROR("object", zone, cmd);
+		    LOG_ZONE_ERROR("object", zone, comm);
 		else
 		{
-		    if((cmd->arg3 != NOWHERE) && (cmd->arg3<0))
-			LOG_ZONE_ERROR("room", zone, cmd);
-		    if(cmd->arg2 > obj_index[rnum].limit)
-			obj_index[rnum].limit = cmd->arg2;
+		    if(((*comm).arg3 != NOWHERE) && ((*comm).arg3<0))
+			LOG_ZONE_ERROR("room", zone, comm);
+		    if((*comm).arg2 > obj_index[rnum].limit)
+			obj_index[rnum].limit = (*comm).arg2;
 		}
-		cmd->arg1 = rnum;
+		(*comm).arg1 = rnum;
 		break;
 	    case 'G':
-		rnum = real_object(cmd->arg1);
+		rnum = real_object((*comm).arg1);
 		if(rnum<0)
-		    LOG_ZONE_ERROR("object", zone, cmd);
+		    LOG_ZONE_ERROR("object", zone, comm);
 		else
 		{
-		    if(cmd->arg2 > obj_index[rnum].limit)
-			obj_index[rnum].limit = cmd->arg2;
+		    if((*comm).arg2 > obj_index[rnum].limit)
+			obj_index[rnum].limit = (*comm).arg2;
 		}
-		cmd->arg1 = rnum;
+		(*comm).arg1 = rnum;
 		break;
 	    case 'E':
-		rnum = real_object(cmd->arg1);
+		rnum = real_object((*comm).arg1);
 		if(rnum<0)
-		    LOG_ZONE_ERROR("object", zone, cmd);
+		    LOG_ZONE_ERROR("object", zone, comm);
 		else
 		{
-		    if(cmd->arg2 > obj_index[rnum].limit)
-			obj_index[rnum].limit = cmd->arg2;
+		    if((*comm).arg2 > obj_index[rnum].limit)
+			obj_index[rnum].limit = (*comm).arg2;
 		}
-		cmd->arg1 = rnum;
+		(*comm).arg1 = rnum;
 		break;
 	    case 'P':
-		rnum = real_object(cmd->arg1);
+		rnum = real_object((*comm).arg1);
 		rnum2 = 0;
 		if(rnum<0)
-		    LOG_ZONE_ERROR("object", zone, cmd);
+		    LOG_ZONE_ERROR("object", zone, comm);
 		else
 		{
-		    rnum2 = real_object(cmd->arg3);
+		    rnum2 = real_object((*comm).arg3);
 		    if(rnum2<0)
-			LOG_ZONE_ERROR("object", zone, cmd);
-		    if(cmd->arg2 > obj_index[rnum].limit)
-			obj_index[rnum].limit = cmd->arg2;
+			LOG_ZONE_ERROR("object", zone, comm);
+		    if((*comm).arg2 > obj_index[rnum].limit)
+			obj_index[rnum].limit = (*comm).arg2;
 		}
 		
-		cmd->arg1 = rnum;
-		cmd->arg3 = rnum2;
+		(*comm).arg1 = rnum;
+		(*comm).arg3 = rnum2;
 		break;					
 	    case 'D':
-		if(cmd->arg1<0)
-		    LOG_ZONE_ERROR("room", zone, cmd);
+		if((*comm).arg1<0)
+		    LOG_ZONE_ERROR("room", zone, comm);
 		break;
 	    case 'X':
-		if(cmd->arg2<0)
-		    LOG_ZONE_ERROR("room", zone, cmd);
+		if((*comm).arg2<0)
+		    LOG_ZONE_ERROR("room", zone, comm);
 		break;
-		rnum = real_object(cmd->arg1);
+		rnum = real_object((*comm).arg1);
 		if(rnum<0)
-		    LOG_ZONE_ERROR("object", zone, cmd);
-		cmd->arg1 = rnum;
+		    LOG_ZONE_ERROR("object", zone, comm);
+		(*comm).arg1 = rnum;
 		break;
 	    case 'Z':
 		zone_flag zflag;
 
-		zflag.add_flags = cmd->arg1;
-		zflag.del_flags = cmd->arg2;
-		zflag.zone = zone;
+		zflag.add_flags = (*comm).arg1;
+		zflag.del_flags = (*comm).arg2;
+		zflag.zone = zone - zone_table.begin();
 		
 		room_iterate((room_iterate_func) zone_room_flags, &zflag);
 		break;
 	    }
+	}
+    }
 }
 
 
@@ -515,6 +524,8 @@ void boot_zones(const char* file)
   
     for(zon = 0, zc = 0 ; ; )
     {
+	zone_data	zone;
+
 	if(!(ptr = fgets(buf, sizeof(buf), fl)))
 	    break;
 
@@ -527,29 +538,22 @@ void boot_zones(const char* file)
 	GETN(ignored);
 	
 	/* alloc a new zone */
-	if (!zon)
-	{
-	    zc = 100;
-	    CREATE(zone_table, zone_data, zc);
-	}
-	else if (zon >= zc) {
-	    zc += 10;
-	    RECREATE(zone_table, zone_data, zc);
-	}
-    
-	zone_table[zon].name = fread_string(fl);
+	zone.name = fread_string(fl);
 	if(!(ptr = fgets(buf, sizeof(buf), fl)))
 	    break;
 
-	GETN(zone_table[zon].top);
-	GETN(zone_table[zon].lifespan);
-	GETN(zone_table[zon].reset_mode);
+	GETN(zone.top);
+	GETN(zone.lifespan);
+	GETN(zone.reset_mode);
 
-	zone_table[zon].cmd = 0;
-	
+	zone.pcs_in_zone = 0;
+	zone.age = 0;
+
 	/* read the command table */
 	for(cmd_no = 0, cc = 0 ; ; )
 	{
+	    reset_com	cmd;
+
 	    if(!(ptr = fgets(buf, sizeof(buf), fl)))
 		break;
       
@@ -559,40 +563,29 @@ void boot_zones(const char* file)
 	    if(*ptr == '*')
 		continue;
       
-	    if (!zone_table[zon].cmd)
-	    {
-		cc = 50;
-		CREATE(zone_table[zon].cmd, reset_com, cc);
-	    }
-	    else if (cmd_no >= cc)
-	    {
-		cc += 20;
-		RECREATE(zone_table[zon].cmd, reset_com, cc);
-	    }
-
-	    zone_table[zon].cmd[cmd_no].command = *ptr;
+	    cmd.command = *ptr;
 
 	    if(*ptr++ == 'S')
 		break;
       
-	    GETN(zone_table[zon].cmd[cmd_no].if_flag);
-	    GETN(zone_table[zon].cmd[cmd_no].arg1);
-	    GETN(zone_table[zon].cmd[cmd_no].arg2);
+	    GETN(cmd.if_flag);
+	    GETN(cmd.arg1);
+	    GETN(cmd.arg2);
       
-	    if(zone_table[zon].cmd[cmd_no].command == 'M' ||
-	       zone_table[zon].cmd[cmd_no].command == 'O' ||
-	       zone_table[zon].cmd[cmd_no].command == 'C' ||
-	       zone_table[zon].cmd[cmd_no].command == 'E' ||
-	       zone_table[zon].cmd[cmd_no].command == 'P' ||
-	       zone_table[zon].cmd[cmd_no].command == 'D')
-		GETN(zone_table[zon].cmd[cmd_no].arg3);
+	    if(cmd.command == 'M' ||
+	       cmd.command == 'O' ||
+	       cmd.command == 'C' ||
+	       cmd.command == 'E' ||
+	       cmd.command == 'P' ||
+	       cmd.command == 'D')
+		GETN(cmd.arg3);
 
-	    cmd_no++;
+	    zone.cmd.push_back(cmd);
 	}
-	zon++;
+
+	zone_table.push_back(zone);
     }
 
-    top_of_zone_table = --zon;
 
     fclose(fl);
 
@@ -608,15 +601,12 @@ void boot_zones(const char* file)
 
 void kill_zones(void)
 {
-    int			zone;
-    zone_data*	z;
+    vector<zone_data>::iterator	it;
+	
+    for(it = zone_table.begin() ; it != zone_table.end() ; ++it)
+	FREE((*it).name);
     
-    for(zone = top_of_zone_table, z = zone_table ; zone >= 0 ; --zone, ++z)
-    {
-	FREE(z->cmd);
-	FREE(z->name);
-    }
-    FREE(zone_table);
+    zone_table.erase(zone_table.begin(), zone_table.end());
 }
 
 /* execute the reset command table of a given zone */
@@ -626,41 +616,43 @@ void reset_zone(int zone, int init)
     char_data *master;
     room_data	*rp;
     int low, high;
-    zone_data*	z = zone_table + zone;
-    reset_com*	cmd;
+    zone_data*	z = &zone_table[zone];
     obj_data* obj;
+    vector<reset_com>::iterator cmd;
 
     low = zone > 0 ? zone_table[zone - 1].top + 1 : 0;
-    high = zone_table[zone].top;
+    high = z->top;
     
     mob = 0;
     master = 0;
     
-    for (cmd = z->cmd ; cmd->command != 'S' ; cmd++) 
+    for(cmd = z->cmd.begin() ;
+	cmd != z->cmd.end() && (*cmd).command != 'S' ;
+	cmd++)
     {
-	cmd->succ = 0;		// assume failure
+	(*cmd).succ = 0;		// assume failure
 
-	if(cmd->if_flag && !cmd[-cmd->if_flag].succ)
+	if((*cmd).if_flag && !cmd[-(*cmd).if_flag].succ)
 	    continue;
 	
-	switch(cmd->command) 
+	switch((*cmd).command) 
 	{
 	case 'M':		/* read a mobile */
-	    if(cmd->arg3 < low || cmd->arg3 > high)
+	    if((*cmd).arg3 < low || (*cmd).arg3 > high)
 	    {
 		print_log("Loading mob out of zone: #%d: #%d",
-			  zone, cmd->arg3);
+			  zone, (*cmd).arg3);
 	    }
-	    if(!real_roomp(cmd->arg3))
+	    if(!real_roomp((*cmd).arg3))
 	    {
 		print_log("Loading mob in non-existent room: #%d",
-			  cmd->arg3);
+			  (*cmd).arg3);
 	    }
-	    else if((mob_index[cmd->arg1].number < cmd->arg2) &&
-		    (mob = make_mobile(cmd->arg1, REAL)))
+	    else if((mob_index[(*cmd).arg1].number < (*cmd).arg2) &&
+		    (mob = make_mobile((*cmd).arg1, REAL)))
 	    {
-		char_to_room(mob, cmd->arg3);
-		cmd->succ = 1;
+		char_to_room(mob, (*cmd).arg3);
+		(*cmd).succ = 1;
 		master = mob;
 	    }
 	    break;
@@ -669,10 +661,10 @@ void reset_zone(int zone, int init)
 	    if(!master)
 	    {
 		print_log("Loading charmed with no master: #%d",
-			  virt_mobile(cmd->arg1));
+			  virt_mobile((*cmd).arg1));
 	    }
-	    else if((mob_index[cmd->arg1].number < cmd->arg2) &&
-		    (mob = make_mobile(cmd->arg1, REAL)))
+	    else if((mob_index[(*cmd).arg1].number < (*cmd).arg2) &&
+		    (mob = make_mobile((*cmd).arg1, REAL)))
 	    {
 		char_to_room(mob, master->in_room);
 		/*
@@ -680,64 +672,64 @@ void reset_zone(int zone, int init)
 		   */
 		add_follower(mob, master, false);
 		SET_BIT(mob->affected_by, AFF_CHARM);
-		SET_BIT(mob->mob_act, cmd->arg3);
-		cmd->succ = 1;
+		SET_BIT(mob->mob_act, (*cmd).arg3);
+		(*cmd).succ = 1;
 	    }
 	    break;
 	    
 	case 'L':		/* set limit, we did this already so ignore */
 	case 'Z':		// set roomflags, already done
-	    cmd->succ = 1;
+	    (*cmd).succ = 1;
 	    break;
 		
 	case 'O':		/* read an object */
-	    if(cmd->arg3 < low || cmd->arg3 > high)
+	    if((*cmd).arg3 < low || (*cmd).arg3 > high)
 	    {
 		print_log("Loading obj out of zone: #%d: #%d",
-			  zone, cmd->arg3);
+			  zone, (*cmd).arg3);
 	    }
-	    if(!real_roomp(cmd->arg3))
+	    if(!real_roomp((*cmd).arg3))
 	    {
 		print_log("Loading object in nonexistent room #%d",
-			  cmd->arg3);
+			  (*cmd).arg3);
 	    }
-	    else if(UnderLimit(cmd->arg1, cmd->arg2, init))
+	    else if(UnderLimit((*cmd).arg1, (*cmd).arg2, init))
 	    {
 		obj_data* obj;
 
-		if((obj = make_object(cmd->arg1, REAL)) == NULL)
+		if((obj = make_object((*cmd).arg1, REAL)) == NULL)
 		{
 		    print_log("Problem loading object %d",
-			      virt_object(cmd->arg1));
+			      virt_object((*cmd).arg1));
 		}
 		else
 		{
-		    obj_to_room(obj, cmd->arg3);
-		    cmd->succ = 1;
+		    obj_to_room(obj, (*cmd).arg3);
+		    (*cmd).succ = 1;
 		}
 	    }
 	    break;
 	    
 	case 'P':		/* object to object */
-	    if(UnderLimit(cmd->arg1, cmd->arg2, init))
+	    if(UnderLimit((*cmd).arg1, (*cmd).arg2, init))
 	    {
 		obj_data* obj;
 		obj_data* obj_to;
 
-		if((obj = make_object(cmd->arg1, REAL)) == NULL)
+		if((obj = make_object((*cmd).arg1, REAL)) == NULL)
 		{
 		    print_log("Problem loading object %d",
-			      virt_object(cmd->arg1));
+			      virt_object((*cmd).arg1));
 		}
-		else if((obj_to = get_obj_num(cmd->arg3)) == NULL)
+		else if((obj_to = get_obj_num((*cmd).arg3)) == NULL)
 		{
 		    print_log("No object #%d for new object",
-			      virt_object(cmd->arg3));
+			      virt_object((*cmd).arg3));
 		}
 		else
 		{
 		    obj_to_obj(obj, obj_to);
-		    cmd->succ = 1;
+		    (*cmd).succ = 1;
 
 		    SetObjectLevel(obj, obj_to->level);
 		}
@@ -748,21 +740,21 @@ void reset_zone(int zone, int init)
 	    if(!mob)
 	    {
 		print_log("No mob to give #%d to", 
-			  virt_object(cmd->arg1));
+			  virt_object((*cmd).arg1));
 	    }
-	    else if(UnderLimit(cmd->arg1, cmd->arg2, init))
+	    else if(UnderLimit((*cmd).arg1, (*cmd).arg2, init))
 	    {
 		obj_data* obj;
 
-		if((obj = make_object(cmd->arg1, REAL)) == NULL)
+		if((obj = make_object((*cmd).arg1, REAL)) == NULL)
 		{
 		    print_log("Problem loading object: %d",
-			      virt_object(cmd->arg1));
+			      virt_object((*cmd).arg1));
 		}
 		else
 		{
 		    obj_to_char(obj, mob);
-		    cmd->succ = 1;
+		    (*cmd).succ = 1;
 
 		    SetObjectLevel(obj, GET_MAX_LEVEL(mob));
 		}
@@ -773,12 +765,12 @@ void reset_zone(int zone, int init)
 	    if(!mob)
 	    {
 		print_log("Nobody gets a hatred! (%d, %d)",
-			  cmd->arg1, cmd->arg2);
+			  (*cmd).arg1, (*cmd).arg2);
 	    }
 	    else
 	    {
-		AddHatred(mob, cmd->arg1, cmd->arg2);
-		cmd->succ = 1;
+		AddHatred(mob, (*cmd).arg1, (*cmd).arg2);
+		(*cmd).succ = 1;
 	    }
 	    break;
 	    
@@ -786,12 +778,12 @@ void reset_zone(int zone, int init)
 	    if(!mob)
 	    {
 		print_log("Nobody gets a fear! (%d, %d)",
-			  cmd->arg1, cmd->arg2);
+			  (*cmd).arg1, (*cmd).arg2);
 	    }
 	    else
 	    {
-		AddFears(mob, cmd->arg1, cmd->arg2);
-		cmd->succ = 1;
+		AddFears(mob, (*cmd).arg1, (*cmd).arg2);
+		(*cmd).succ = 1;
 	    }
 	    break;
 	    
@@ -799,30 +791,30 @@ void reset_zone(int zone, int init)
 	    if(!mob)
 	    {
 		print_log("Nobody equipped with %d (%d)",
-			  virt_object(cmd->arg1), cmd->arg3);
+			  virt_object((*cmd).arg1), (*cmd).arg3);
 	    }
-	    else if(UnderLimit(cmd->arg1, cmd->arg2, init))
+	    else if(UnderLimit((*cmd).arg1, (*cmd).arg2, init))
 	    {
-		if(mob->equipment[cmd->arg3])
+		if(mob->equipment[(*cmd).arg3])
 		{
 		    print_log(
 			      "Error in zone file: mob %d equips location %d more than once",
-			      virt_mobile(mob->nr), cmd->arg3);
+			      virt_mobile(mob->nr), (*cmd).arg3);
 		}
-		else if(cmd->arg3 < 1 || cmd->arg3 >= MAX_WEAR)
+		else if((*cmd).arg3 < 1 || (*cmd).arg3 >= MAX_WEAR)
 		{
 		    print_log("Object %d equipped illegal pos #%d",
-			      cmd->arg1, cmd->arg3);
+			      (*cmd).arg1, (*cmd).arg3);
 		}
-		else if(!(obj = make_object(cmd->arg1, REAL)))
+		else if(!(obj = make_object((*cmd).arg1, REAL)))
 		{
 		    print_log("Problem making object: %d",
-			      virt_object(cmd->arg1));
+			      virt_object((*cmd).arg1));
 		}
 		else
 		{
-		    equip_char(mob, obj, cmd->arg3);
-		    cmd->succ = 1;
+		    equip_char(mob, obj, (*cmd).arg3);
+		    (*cmd).succ = 1;
 		    
 		    SetObjectLevel(obj, GET_MAX_LEVEL(mob));
 		}
@@ -830,75 +822,75 @@ void reset_zone(int zone, int init)
 	    break;
 	    
 	case 'D':		/* set state of door */
-	    if(cmd->arg1 < low || cmd->arg1 > high)
+	    if((*cmd).arg1 < low || (*cmd).arg1 > high)
 	    {
 		print_log("Door command out of zone: #%d: #%d",
-			  zone, cmd->arg1);
+			  zone, (*cmd).arg1);
 	    }
-	    if((rp = real_roomp(cmd->arg1)) == NULL)
+	    if((rp = real_roomp((*cmd).arg1)) == NULL)
 	    {
 		print_log("Setting door in non-existent room: %d",
-			  cmd->arg1);
+			  (*cmd).arg1);
 	    }
-	    else if(rp->dir_option[cmd->arg2] == NULL)
+	    else if(rp->dir_option[(*cmd).arg2] == NULL)
 	    {
 		print_log("Setting non existent door in room: %d,%d",
-			  cmd->arg1, cmd->arg2);
+			  (*cmd).arg1, (*cmd).arg2);
 	    }
 	    else
 	    {
-		switch (cmd->arg3) 
+		switch ((*cmd).arg3) 
 		{
 		case 0:
-		    REMOVE_BIT(rp->dir_option[cmd->arg2]->exit_info,
+		    REMOVE_BIT(rp->dir_option[(*cmd).arg2]->exit_info,
 			       EX_LOCKED);
-		    REMOVE_BIT(rp->dir_option[cmd->arg2]->exit_info,
+		    REMOVE_BIT(rp->dir_option[(*cmd).arg2]->exit_info,
 			       EX_CLOSED);
 		    break;
 		case 1:
-		    SET_BIT(rp->dir_option[cmd->arg2]->exit_info,
+		    SET_BIT(rp->dir_option[(*cmd).arg2]->exit_info,
 			    EX_CLOSED);
-		    REMOVE_BIT(rp->dir_option[cmd->arg2]->exit_info,
+		    REMOVE_BIT(rp->dir_option[(*cmd).arg2]->exit_info,
 			       EX_LOCKED);
 		    break;
 		case 2:
-		    SET_BIT(rp->dir_option[cmd->arg2]->exit_info,
+		    SET_BIT(rp->dir_option[(*cmd).arg2]->exit_info,
 			    EX_LOCKED);
-		    SET_BIT(rp->dir_option[cmd->arg2]->exit_info,
+		    SET_BIT(rp->dir_option[(*cmd).arg2]->exit_info,
 			    EX_CLOSED);
 		    break;
 		}
-		cmd->succ = 1;
+		(*cmd).succ = 1;
 	    }
 	    break;
 
 	case 'R':
-	    cmd->succ = number(1, cmd->arg1) < cmd->arg2;
+	    (*cmd).succ = number(1, (*cmd).arg1) < (*cmd).arg2;
 	    break;
 
 	case 'X': /* rem obj from room */
-	    if(cmd->arg2 < low || cmd->arg2 > high)
+	    if((*cmd).arg2 < low || (*cmd).arg2 > high)
 	    {
 		print_log("Remove command out of zone: #%d: #%d",
-			  zone, cmd->arg2);
+			  zone, (*cmd).arg2);
 	    }
-	    if((rp = real_roomp(cmd->arg2)) == NULL)
+	    if((rp = real_roomp((*cmd).arg2)) == NULL)
 	    {
 		print_log("Removing object in non-existent room: %d",
-			  cmd->arg2);
+			  (*cmd).arg2);
 	    }
-	    else if ((obj = get_obj_in_list_num(cmd->arg1,
+	    else if ((obj = get_obj_in_list_num((*cmd).arg1,
 						rp->contents)) != NULL)
 	    {
 		obj_from_room(obj);
 		extract_obj(obj);
-		cmd->succ = 1;
+		(*cmd).succ = 1;
 	    }
 	    break;
 	    
 	default:
 	    print_log("Undefd cmd in reset table; zone %d cmd %d.",
-		      zone, cmd - z->cmd);
+		      zone, cmd - z->cmd.begin());
 	    break;
 	}
     }

@@ -1,8 +1,8 @@
 /*
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/11/05 01:33:47 $						  *
-*  $Revision: 1.27 $							  *
+*  $Date: 1998/12/02 03:55:23 $						  *
+*  $Revision: 1.28 $							  *
 */
 
 #include "config.h"
@@ -19,6 +19,10 @@
 #include "utils.h"
 #include "utility.h"
 
+#ifdef USE_GC
+#include "gc.h"
+#endif
+
 /* Create a duplicate of a string */
 char *__strdup(const char* source, char* file, int line)
 {
@@ -27,8 +31,12 @@ char *__strdup(const char* source, char* file, int line)
     if(!source)
 	return 0;
     
+#ifdef USE_GC
+    ptr = (char*) GC_debug_malloc_atomic(strlen(source) + 1, file, line);
+#else
     ptr = (char*) __debug_calloc(1, strlen(source) + 1, file, line);
-    
+#endif
+
     if(ptr)
 	strcpy(ptr, source);
     
