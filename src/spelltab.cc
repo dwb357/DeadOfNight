@@ -1,9 +1,9 @@
 /*
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1998/06/20 02:23:48 $
-*  $Revision: 1.38 $
+*  $Author: dwbx $
+*  $Date: 1998/06/23 02:17:04 $
+*  $Revision: 1.39 $
  */
 
 #include "config.h"
@@ -961,7 +961,7 @@ struct spell_info spell_list[] =
           NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
           { 0, 0, 0, 3, 0, 0, 0, 0, 0 }},
     { "dirt throw", SKILL_DIRT_THROW, 1, WHILE_STANDING, 0,
-          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
+          NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH | TAR_VIOLENT,
           { 0, 0, 0, 4, 0, 0, 0, 0, 0 }},
     { "appraise", SKILL_APPRAISE, 12, WHILE_STANDING, 0,
           NULL, NULL, NULL, TAR_SKILL | TAR_NOTEACH,
