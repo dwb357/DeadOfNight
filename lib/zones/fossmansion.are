@@ -1912,7 +1912,7 @@ D2
 
 ~
 ~
-0 0 12051
+0 0 9550
 S
 #10892
 Greensward~
@@ -2935,11 +2935,13 @@ enough for a person to slip through.
 ~
 0 0 2
 D0
-The lawn continues.~
+The lawn continues.
+~
 greensward~
 0 0 10940
 D3
-The lawn continues.~
+The lawn continues.
+~
 greensward~
 0 0 10924
 S
@@ -5898,6 +5900,11 @@ D3
 The wash room continues.~
 wash room~
 0 0 11096
+D5
+
+~
+~
+0 0 7214
 S
 #11106
 Wash Room~
@@ -6054,7 +6061,7 @@ handiwork.  It looks as if the hedge here has been grown to form a maze.
 If you go to the east you can enter it.  To the west is the back entrance
 to the mansion.
 ~
-0 4 1
+0 4 2
 D3
 A single door.~
 single door~
@@ -6112,7 +6119,7 @@ S
 10893 1 1018 546 1068 596
 10894 1 1079 549 1129 599
 10895 1 1145 479 1195 529
-10896 1 1212 480 1262 530
+10896 1 1212 481 1262 531
 10897 1 1143 548 1193 598
 10898 1 1215 546 1265 596
 10899 1 1272 549 1322 599

@@ -1,0 +1,2910 @@
+#MOBILES
+#9550
+groom man~
+the groom~
+A man stands here, brush in hand.
+~
+He looks slightly bored, with the expression of one that has waited too
+long on the whims of others.
+~
+64 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+2500 0
+7 7 1
+S
+
+~
+F
+
+~
+#9551
+stable boy~
+the stable boy~
+A boy stands here, sweeping away.
+~
+He is bent industriously at his task.  He has several bruises on his
+face, slowly fading and healing.
+~
+68 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+900 0
+7 7 1
+S
+
+~
+F
+
+~
+#9552
+farrier man~
+the farrier~
+A man stands here, hoofpick in hand.
+~
+He looks like someone that gets paid by the hour - bored and not very
+motivated.
+~
+64 0 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+5000 0
+7 7 1
+S
+
+~
+F
+
+~
+#9553
+horse~
+the horse~
+A horse stands here, chewing on some hay.
+~
+It looks like a pampered pet.  Its coat shines with attention and good
+health.
+~
+2097218 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 0 0 14
+7 7 0
+S
+
+~
+F
+
+~
+#9554
+war horse warhorse stallion~
+the warhorse~
+A huge specimen of a horse paws the ground.
+~
+He looks a bit demonic with his black coat, tail, and mane.  He snorts
+and paws the ground in an aggressive manner, looking for something to
+fight.
+~
+2097250 262656 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 14
+7 7 1
+S
+
+~
+F
+
+~
+#9555
+cat~
+the cat~
+A cat sashays around.
+~
+It might be looking for mice, that is the supposed function of these
+animals.
+~
+64 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 0 0 13
+7 7 3 0 1574912 1024
+S
+
+~
+F
+
+~
+#9556
+kitten~
+the kitten~
+A baby cat pounces around.
+~
+It is soooo cute!  All it needs to be even cuter is a bow around its
+neck.  Of course, the little hairball would probably try to eat it if you
+managed to get a ribbon around its neck.
+~
+66 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 0 13
+7 7 3 1574912 0 1024
+S
+
+~
+F
+
+~
+#9557
+spider~
+the spider~
+An eight legged, fanged creature lurks here.
+~
+It's an extremely large spider... surely they don't get that size
+naturally?  Better watch out, it looks hungry!
+~
+32834 1835040 -1000 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 0 0 9
+7 7 0
+S
+
+~
+F
+
+~
+#9558
+rider woman girl~
+the rider~
+A young woman rides by.
+~
+She sits in her saddle in a most ladylike way.  The horse beneath her is
+a well behaved mare.
+~
+64 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+4000 0
+7 7 2
+S
+
+~
+F
+
+~
+#9559
+rider man boy~
+the rider~
+A young man rides by.
+~
+He sits erect in the saddle, as if he believes he will score points or
+something.  The gelding beneath him seems unimpressed.
+~
+64 0 0 A 4
+45 -20 -20 45d8+1383 5d8+23
+6000 0
+7 7 1
+S
+
+~
+F
+
+~
+#9560
+path raker boy~
+the path raker~
+A boy is raking the ground.
+~
+He looks like he'd rather be doing anything else, but he carefully does
+not look too sullen.
+~
+68 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+400 0
+7 7 1
+S
+
+~
+F
+
+~
+#9561
+gardener man~
+a gardener~
+A man with dirty hands kneels here.
+~
+He looks very carefully at the soil and the plants.
+~
+64 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+1000 0
+6 6 1
+P
+generic_druid
+S
+
+~
+F
+
+~
+#9562
+priest man~
+the priest~
+A holy looking man stands here.
+~
+He has his eyes raised to heaven, so perhaps he won't see so much sin...
+or something.
+~
+66 0 -500 A 4
+50 -20 -20 45d8+1383 5d8+23
+6000 0
+7 7 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#9563
+priest assistant man~
+the assistant~
+A priest's assistant thumps his bible.
+~
+Well, you're pretty sure he's an assistant - his clothes are not nearly
+as nice as the priest's, but they are the same flat black.
+~
+64 0 -500 A 3
+40 -19 -19 40d8+1081 4d8+22
+1000 0
+7 7 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#9564
+worshiper man~
+the man~
+A man kneels here, repenting his sins.
+~
+He looks like one of the servants, but dressed in his very best clothes.
+~
+194 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+500 0
+6 6 1
+S
+
+~
+F
+
+~
+#9565
+worshiper woman~
+the woman~
+A woman with roughened hands kneels here.
+~
+She doesn't look all that repentant, her sullen eyes downcast to examine
+the floor.
+~
+194 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+500 0
+6 6 2
+S
+
+~
+F
+
+~
+#9566
+man victim~
+the man~
+A man in chains whimpers here.
+~
+He looks like he's not too far from becoming a ghost.
+~
+66 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+0 0
+7 7 1
+S
+
+~
+F
+
+~
+#9567
+victim woman lady~
+a victim~
+A downtrodden piece of humanity cringes in the dirt.
+~
+She's seen much better days, or at least you can hope for her sake that
+she has.  She doesn't look terribly sane with her red ringed eyes.
+~
+66 0 1000 A 4
+45 -20 -20 45d8+1383 5d8+23
+0 0
+5 5 2
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#9568
+victim noble man~
+a victim~
+A man in silk and satin rags rests here.
+~
+His head is bowed in deep sorrow.
+~
+66 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+0 0
+5 5 1
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#9569
+pilgrim~
+the pilgrim~
+A person in very worn clothing slouches here.
+~
+Its gender is difficult to determine, it looks defeated and unhappy.
+~
+192 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+1 0
+7 7 0
+S
+
+~
+F
+
+~
+#9570
+unstable boy~
+the unstable boy~
+A boy stands here with a pitchfork and a far off look.
+~
+His eyes see things that no one else can, which is okay, because he also
+hears things that no one else hears.  And since his mind is so well
+occupied, he seldom actually does anything with that pitchfork.
+~
+64 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+0 0
+7 7 1
+P
+generic_psi
+S
+
+~
+F
+
+~
+#9571
+charger horse stallion~
+the charger~
+A fine-looking golden horse proudly arches his neck.
+~
+A fine specimen of horseflesh.  It seems to glow from within.  An
+uncommon intelligence lurks in those eyes.
+~
+2097218 262160 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 0 0 14
+7 7 4 1057801 0 514
+P
+firecaster
+S
+
+~
+F
+
+~
+#OBJECTS
+#9550
+small gold key~
+the small gold key~
+A small golden key in the shape of a cross lays here.
+~
+use~
+18 4 1 0
+0 0 0 0
+1 0 -1
+L
+35
+#9551
+small silver key~
+the small silver key~
+A small silver key in the shape of a cross lays here.
+~
+use~
+18 4 1 0
+0 0 0 0
+1 0 -1
+L
+35
+#9552
+iron chest~
+the iron bound chest~
+A chest lays here, bound in iron.
+~
+use~
+15 4 0 0
+200 15 9553 0
+250 20000 -1
+L
+35
+#9553
+iron key~
+the iron key~
+An iron key lays here, slowly rusting.
+~
+use~
+18 4 1 0
+0 0 0 0
+1 0 -1
+L
+35
+#9554
+saddle~
+the saddle~
+A travel-worn saddle lays in the dust.
+~
+use~
+12 16 16385 0
+0 0 0 0
+15 1500 1500
+A
+47 15
+L
+30
+#9555
+change stone changestone~
+a pretty stone~
+A pretty stone lays here, shifting through a spectrum of colors.
+~
+use~
+12 33554504 1064961 1610613503
+0 0 0 0
+5 50000 50000
+A
+29 10878991
+A
+29 11075599
+L
+30
+#9556
+white gloves~
+a pair of heavy white gloves~
+Some heavy white gloves lay here, a sunburst emblazoned upon them.
+~
+use~
+11 33554768 129 1610613743
+0 0 0 0
+5 50000 50000
+A
+29 9764879
+A
+29 9633807
+A
+1 2
+L
+50
+#9557
+sunburst medallion sun~
+the sunburst medallion~
+A golden medallion in the shape of a sunburst lays here.
+~
+use~
+11 33554756 16389 1610613743
+0 0 0 0
+5 50000 50000
+A
+29 9699343
+A
+50 1
+A
+12 25
+L
+50
+#9558
+white boots~
+a pair of white boots~
+A pair of heavy white boots lay here.
+~
+use~
+11 33554768 65 1610613743
+0 0 0 0
+10 50000 50000
+A
+33 15
+A
+2 2
+A
+14 15
+L
+50
+#9559
+rake~
+a rake~
+A rake lays here, ready for the unwary.
+~
+use~
+13 20 16385 0
+0 0 0 0
+5 0 0
+#9560
+quirt whip~
+the quirt~
+A small leather whip lays here.
+~
+use~
+5 16 24577 0
+0 2 4 2
+5 50000 50000
+#ROOMS
+#9550
+Path~
+  You are upon a gravel path.  Carefully cultivated flowers and grasses
+grow on either side of the path.  Even the gravel has been groomed -
+small ridges can be seen, left from the raking.
+~
+0 4 1
+D2
+
+~
+~
+0 0 9551
+D0
+
+~
+~
+0 0 10891
+S
+#9551
+Path~
+  The gravel path forks here.  This well maintained path continues to the
+east, west and north.  To the east you can see a small building, to the
+west is a much larger building, while to the north a very large lawn
+leads to a mansion.
+~
+0 0 1
+D0
+
+~
+~
+0 0 9550
+D3
+
+~
+~
+0 0 9552
+D1
+
+~
+~
+0 0 9618
+S
+#9552
+Path~
+  This gravel path is groomed and maintained.  Small lines in the gravel
+mark where someone has raked it.  A profusion of flowers grow to either
+side of the path.
+~
+0 0 1
+D3
+
+~
+~
+0 0 9553
+D1
+
+~
+~
+0 0 9551
+S
+#9553
+Path~
+  This gravel path is beautiful in its unmarred finish.  No hoof or
+footprint is allowed to mark the path for very long.  The flowers beside
+the path are almost too lovely - they manage to look artificial in their
+perfection.
+~
+0 0 1
+D1
+
+~
+~
+0 0 9552
+D3
+
+~
+~
+0 0 9554
+S
+#9554
+Path~
+  The gravel here has been raked to within an inch of its rocky life. 
+Someone has had fun making swirls and abstract patterns.  While it is
+possible to undo this work, the army of rake-carrying gardeners will set
+things back quickly enough.  The gravel of this path gives way to dirt
+just to the west.
+~
+0 4 1
+D3
+
+~
+~
+0 0 9555
+D1
+
+~
+~
+0 0 9553
+S
+#9555
+Bridle Path~
+  You stand upon a bridle path.  Hoofprints show in the dirt of the path. 
+But even these prints show how well the horses are cared for.  The prints
+are without any blemish, each hoof has apparently been trimmed recently. 
+To the south you see a stable, to the east a gravel path, and the bridle
+path continues to the west.
+~
+0 0 2
+D3
+
+~
+~
+0 0 9585
+D1
+
+~
+~
+0 0 9554
+D2
+
+~
+~
+0 0 9556
+S
+#9556
+Bridle Path~
+  The ground here is hard-packed dirt.  The many hoofmarks show just how
+well-traveled it is.  To the south you can see the huge double doors of a
+large stable.  The path continues to the north and the east.
+~
+0 4 2
+D0
+
+~
+~
+0 0 9555
+D2
+
+~
+doors~
+3 0 9557
+D1
+
+~
+~
+0 0 9616
+S
+#9557
+Alley~
+  You stand inside a large wooden stable.  A long alley stretches out to
+the south.  There are a pair of huge double doors just north of you.  A
+small door stands to the east.  A large stall is to the west.
+~
+0 8 0
+D0
+
+~
+doors~
+3 0 9556
+D2
+
+~
+~
+0 0 9558
+D3
+
+~
+~
+0 0 9565
+D1
+
+~
+~
+0 0 9577
+S
+#9558
+Alley~
+  The wooden floor is littered with pieces of straw and hay.  The fresh
+scent of newly cut hay fills the air.  A ladder leads up into the loft. 
+A small stall is just to the east.
+~
+0 8 0
+D0
+
+~
+~
+0 0 9557
+D2
+
+~
+~
+0 0 9559
+D1
+
+~
+~
+0 0 9578
+D4
+
+~
+~
+0 0 9648
+S
+#9559
+Alley~
+  The alley of this stable is very wide, it could easily accommodate a
+full size merchant's wagon, complete with a team of draft horses.  There
+is a small stall to the east and a large one to the west.
+~
+0 8 0
+D0
+
+~
+~
+0 0 9558
+D2
+
+~
+~
+0 0 9560
+D3
+
+~
+~
+0 0 9567
+D1
+
+~
+~
+0 0 9579
+S
+#9560
+Alley~
+  The wood floor beneath you is littered with bits of straw and hay, but
+thankfully no manure.  The stable boys must work hard, keeping the stable
+as clean as this.  The fresh scent of newly cut hay fills the air.
+~
+0 8 0
+D0
+
+~
+~
+0 0 9559
+D2
+
+~
+~
+0 0 9561
+D1
+
+~
+~
+0 0 9580
+S
+#9561
+Alley~
+  You are in a long alley in a large wooden stable.  The floor here has
+been swept clean.  The small sconces that hold the light sources have
+been carefully cleaned and gleam faintly.  A large stall is just to the
+west and a small one is to the east.
+~
+0 8 0
+D0
+
+~
+~
+0 0 9560
+D2
+
+~
+~
+0 0 9562
+D3
+
+~
+~
+0 0 9569
+D1
+
+~
+~
+0 0 9581
+S
+#9562
+Alley~
+  You are in a large wooden stable.  The floor beneath you has been
+scrubbed recently and smells slightly of lye.  To the east is a small
+stall.  The long alley continues north and south.
+~
+0 8 0
+D0
+
+~
+~
+0 0 9561
+D2
+
+~
+~
+0 0 9563
+D1
+
+~
+~
+0 0 9582
+S
+#9563
+Alley~
+  This section of the alley fairly gleams with cleanliness.  The floor
+has not only been swept and scrubbed, but buffed as well.  How they
+managed to get a shine like that without making the floor slippery is a
+modern mystery.  The large stall to the west has been heaped with fresh
+and fragrant straw.
+~
+0 8 0
+D0
+
+~
+~
+0 0 9562
+D2
+
+~
+~
+0 0 9564
+D3
+
+~
+~
+0 0 9571
+D1
+
+~
+~
+0 0 9583
+S
+#9564
+Alley~
+  This large stable appears to be the epitome of cleanliness. 
+Considering the number of animals that enter and leave the area, the
+stable boys must have their hands full, yet the floor gleams from a
+recent scrubbing.  A pair of huge double doors are just south of here. 
+To the east is a small stall.
+~
+0 8 0
+D0
+
+~
+~
+0 0 9563
+D2
+
+~
+doors~
+3 0 9617
+D1
+
+~
+~
+0 0 9584
+S
+#9565
+Large Stall~
+  This stall would be large enough for a small herd.  The inside portion
+of the stall continues to the south, while a swinging push door allows
+animals access to a small corral to the west.  This portion of the stall
+is given over to feeding by the looks of it.  Hay is held in a net beside
+a trough of fresh water.  A smaller bin is currently empty but for a few
+forlorn bits of grain.
+~
+0 8 0
+D2
+
+~
+~
+0 0 9566
+D1
+
+~
+~
+0 0 9557
+D3
+
+~
+~
+0 0 9573
+S
+#9566
+Large Stall~
+  This portion of the stall appears to be for sleeping.  A large amount
+of fresh straw is layered upon the floor.  Not a speck of manure has been
+allowed to accumulate.
+~
+0 8 0
+D0
+
+~
+~
+0 0 9565
+S
+#9567
+Large Stall~
+  This stall is HUGE - a couple of elephants could easily bed down here
+and not feel the least bit crowded.  This portion of the stall has hay
+held up in some netting, a trough of fresh water, and a small bin for
+grain or other treats.  A push door keeps the weather out, but allows the
+animals in the stall the freedom of a small corral to the west.
+~
+0 8 0
+D2
+~
+~
+0 0 9568
+D3
+~
+~
+0 0 9574
+D1
+~
+~
+0 0 9559
+S
+#9568
+Large Stall~
+  This section of this huge stall has been given over to sleep.  The
+floor has been layered in fresh straw.  The bedding is several inches
+deep, a fitting bed for the pickiest of equines.
+~
+0 8 0
+D0
+~
+~
+0 0 9567
+S
+#9569
+Large Stall~
+  This stall would be large enough for a small herd.  The inside portion
+of the stall continues to the south, while a swinging push door allows
+animals access to a small corral to the west.  This portion of the stall
+is given over to feeding by the looks of it.  Hay is held in a net beside
+a trough of fresh water.  A smaller bin is currently empty but for a few
+forlorn bits of grain.
+~
+0 8 0
+D3
+~
+~
+0 0 9575
+D1
+~
+~
+0 0 9561
+D2
+~
+~
+0 0 9570
+S
+#9570
+Large Stall~
+  This portion of the stall appears to be for sleeping.  A large amount
+of fresh straw is layered upon the floor.  Not a speck of manure has been
+allowed to accumulate.
+~
+0 8 0
+D0
+~
+~
+0 0 9569
+S
+#9571
+Large Stall~
+  This stall is most regally appointed.  The hay is kept in a special
+silk netting.  The water trough has been embossed with silver.  The grain
+bin glitters as only gold does.  Hm... I wonder what you would find if
+you swept aside some of the straw?
+~
+0 8 0
+D2
+~
+~
+0 0 9572
+D3
+~
+~
+0 0 9576
+D1
+~
+~
+0 0 9563
+E
+floor sweep straw~
+  How odd.  It's just floor.  A nice wooden floor.  Scrubbed to within an
+inch of its wooden life... but none the less, just wood.
+~
+S
+#9572
+Large Stall~
+  This portion of the stall is for a horse to sleep like a king.  Would a
+horse actually sleep on a bed?  Well there's a bed here just in case it
+wants to.  The bed is made of a dark wood, the headboard and floorboards
+are understated.  The mattress is raised only an inch or so above the
+floorboards.
+~
+0 8 0
+D0
+~
+~
+0 0 9571
+S
+#9573
+Paddock~
+  You are in a large area, enclosed with a split rail fence.  The fence
+is tall enough that most horses would not attempt the jump.  Bits of
+straw and hay litter the packed earthen ground.  The roof of the stable
+extends over part of the paddock to give the animals a bit of shade on
+particularly sunny days.
+~
+0 0 2
+D1
+~
+~
+0 0 9565
+S
+#9574
+Paddock~
+  This large area is enclosed with a split rail fence.  The roof of the
+barn extends over about half of the paddock to give some shade and
+protection to the animals outside.  There is a push door on the eastern
+side of the paddock, inset in the stable wall.
+~
+0 0 2
+D1
+~
+~
+0 0 9567
+S
+#9575
+Paddock~
+  This large enclosed area could keep several horses happy.  There is
+enough room to trot in here.  In fact, the paddock would be about the
+perfect size for a training circle.
+~
+0 0 2
+D1
+~
+~
+0 0 9569
+S
+#9576
+Paddock~
+  This paddock has been built with an eye to style.  The fence has been
+fashioned of some sort of shiny metal, the ground has been lined with
+moss.  A small apple tree has been planted in the center of the ring. 
+The wall of the stable has bits of silver and engravings upon it.
+~
+0 0 2
+D1
+~
+~
+0 0 9571
+E
+apple tree~
+  The horse has been eating at it.  The stable hands have done their
+best to make the tree look healthy, but frankly, they'll have to
+replace it in a week or so.
+~
+E
+fence shiny metal~
+  It looks at first glance as if the entire fence has been fashioned
+of silver.  But on closer inspection, you see that the silvery
+finish is a coating of some sort of metallic paint.
+~
+E
+silver engravings wall~
+  The wall has been engraved and some of the etchings filled with silver. 
+It declares the lineage of the noble beast that lives in this paddock and
+stall.  It's quite a long list.  Even if the beast is not well bred, at
+least everyone knows who its great great great great grandsire is.
+~
+S
+#9577
+Tack Room~
+  This crowded room is filled with saddles, blankets, reins, ropes,
+brushes, and other less identifiable horse-type paraphernalia.  Cleaning
+supplies have also been stacked here.  A large grain barrel presides in
+the northwest corner.  The room is neat, but overfilled with the
+necessary items to keep a large stable running and clean.
+~
+0 8 0
+D3
+~
+~
+0 0 9557
+S
+#9578
+Stall~
+  This stall is only small in relation to the stalls across the alley. 
+In many stables it would be considered large enough to be a birthing
+stall.  Fresh hay is in the netting, fresh water in the trough, and fresh
+straw upon the floor.  Any steed that may be housed in this stall will
+not go wanting!
+~
+0 8 0
+D3
+~
+~
+0 0 9558
+S
+#9579
+Stall~
+  This stall is only small in relation to the stalls across the alley. 
+In many stables it would be considered large enough to be a birthing
+stall.  Fresh hay is in the netting, fresh water in the trough, and fresh
+straw upon the floor.  Any steed that may be housed in this stall will
+not go wanting!
+~
+0 8 0
+D3
+~
+~
+0 0 9559
+S
+#9580
+Stall~
+  This stall is only small in relation to the stalls across the alley. 
+In many stables it would be considered large enough to be a birthing
+stall.  Fresh hay is in the netting, fresh water in the trough, and fresh
+straw upon the floor.  Any steed that may be housed in this stall will
+not go wanting!
+~
+0 8 0
+D3
+~
+~
+0 0 9560
+S
+#9581
+Stall~
+  This stall is only small in relation to the stalls across the alley. 
+In many stables it would be considered large enough to be a birthing
+stall.  Fresh hay is in the netting, fresh water in the trough, and fresh
+straw upon the floor.  Any steed that may be housed in this stall will
+not go wanting!
+~
+0 8 0
+D3
+~
+~
+0 0 9561
+S
+#9582
+Stall~
+  This stall is only small in relation to the stalls across the alley. 
+In many stables it would be considered large enough to be a birthing
+stall.  Fresh hay is in the netting, fresh water in the trough, and fresh
+straw upon the floor.  Any steed that may be housed in this stall will
+not go wanting!
+~
+0 8 0
+D3
+~
+~
+0 0 9562
+S
+#9583
+Stall~
+  This stall is only small in relation to the stalls across the alley. 
+In many stables it would be considered large enough to be a birthing
+stall.  Fresh hay is in the netting, fresh water in the trough, and fresh
+straw upon the floor.  Any steed that may be housed in this stall will
+not go wanting!
+~
+0 8 0
+D3
+~
+~
+0 0 9563
+S
+#9584
+Stall~
+  This stall is only small in relation to the stalls across the alley. 
+In many stables it would be considered large enough to be a birthing
+stall.  Fresh hay is in the netting, fresh water in the trough, and fresh
+straw upon the floor.  Any steed that may be housed in this stall will
+not go wanting!
+~
+0 8 0
+D3
+~
+~
+0 0 9564
+S
+#9585
+Bridle Path~
+  This dirt path has been marked by many hooves.  Grass grows on either
+side of the path, but the flowers that can be seen just to the east are
+completely missing here.  You can see the entrance to a large stable to
+the southeast.
+~
+0 0 2
+D3
+~
+~
+0 0 9586
+D1
+~
+~
+0 0 9555
+S
+#9586
+Bridle Path~
+  This path has been traveled by many different types of steed.  Small
+and large hoofmarks can be seen in the packed dirt.  Hm... either that's
+a scuff where a steed stumbled, or one of the creatures that came this
+way had really large claws...
+~
+0 0 2
+D3
+~
+~
+0 0 9587
+D1
+~
+~
+0 0 9585
+S
+#9587
+Bridle Path~
+  The dirt path turns here.  To the east you just see where a gravel path
+meets up with the bridle path.  To the south the bridle path continues in
+a winding track.
+~
+0 0 2
+D1
+~
+~
+0 0 9586
+D2
+~
+~
+0 0 9588
+S
+#9588
+Bridle Path~
+  This dirt path is well used, as evidenced by the way the dirt is packed
+down hard, but still shows the marks of many travelers.  You can see some
+odd scuffmarks on the path.  There are some large trees to the south,
+obscuring the path from your sight.
+~
+0 0 2
+D0
+~
+~
+0 0 9587
+D3
+~
+~
+0 0 9589
+S
+#9589
+Bridle Path~
+  The path twists and turns.  You can see some large trees just to the
+south, oak and maple for the most part.  The wind rustles through the
+branches of the nearby trees, causing strange sound effects.  It almost
+sounds like the breathing of a large animal.
+~
+0 0 2
+D1
+~
+~
+0 0 9588
+D2
+~
+~
+0 0 9590
+S
+#9590
+Bridle Path~
+  Large trees line the dirt path on either side.  You cannot even see the
+stables that lay directly east of the path.  You can hear an occasional
+whinny and hoofmarks mar the dirt path.  However, it seems that the path
+rakers have been busy here as there is no sign of the usual debris a
+horse leaves behind...
+~
+0 0 3
+D0
+~
+~
+0 0 9589
+D2
+~
+~
+0 0 9591
+S
+#9591
+Bridle Path~
+  Large trees line the path, making any guesses about the path ahead just
+that... guesses.  However, you can hear what sounds like a small stream
+to the west.  The maple and oak trees have been carefully maintained so
+that nothing as... common... as a broken branch is anywhere in evidence.
+~
+0 0 3
+D0
+~
+~
+0 0 9590
+D3
+~
+~
+0 0 9592
+S
+#9592
+Bridle Path~
+  The path twists and turns.  A small wooden bridge has been built here
+to cross a little stream.  It's all for show though, you could easily
+step across the rill.  It looks as if the riders that frequent this path
+don't even use the bridge at all.  Semi-circular depressions mar the
+bottom of the stream, showing where the riders crossed.
+~
+0 0 3
+D1
+~
+~
+0 0 9591
+D2
+~
+~
+0 0 9593
+S
+#9593
+Bridle Path~
+  A well-traveled dirt path runs between massive oak and maple trees. 
+You can hear the faint sounds of running water to the north.  The only
+thing spoiling the illusion of being in a deep forest is the occasional
+sound of city bustle that makes it through the buffer of the trees.
+~
+0 0 3
+D0
+~
+~
+0 0 9592
+D2
+~
+~
+0 0 9594
+S
+#9594
+Bridle Path~
+  The path takes a turn here, winding between some particularly massive
+oak and maple trees.  Some adventuresome youth has managed to get past
+all the path rakers and gardeners and has made a mark on one of the old
+trees.
+~
+0 0 3
+D0
+~
+~
+0 0 9593
+D1
+~
+~
+0 0 9595
+E
+mark~
+  It's your basic 'Sandy loves Leo' type of mark, only the person that
+made it was illiterate, so it's up to some interpretation as to who
+loves whom.
+~
+E
+tree trees~
+  No doofus!  You're looking at the wrong tree!  That one over there has
+the mark.  If you'd just look at the mark and not the trees you'd see it!
+~
+S
+#9595
+Bridle Path~
+  The path twists and turns, wandering between the large trees on either
+side of it.  Here and there a small patch of sunlight finds its way
+through the branches, creating a rather nice effect of light and shadow.
+~
+0 0 3
+D3
+~
+~
+0 0 9594
+D2
+~
+~
+0 0 9596
+S
+#9596
+Bridle Path~
+  The path straightens out a bit here, giving the more adventurous rider
+a place for a short gallop if they have the mind (and the nerve) to do
+so.  Gouges in the hard packed dirt testify to the fact that more than
+one rider gave in to the impulse for speed.
+~
+0 0 3
+D0
+~
+~
+0 0 9595
+D2
+~
+~
+0 0 9597
+S
+#9597
+Bridle Path~
+  Large oak and maple trees line the path here.  Further to the north the
+trees get even larger, while they seem to thin out somewhat to the
+southwest.  Far off sounds of a bustling city can be heard, though the
+trees muffle the noise.
+~
+0 0 3
+D0
+~
+~
+0 0 9596
+D3
+~
+~
+0 0 9598
+S
+#9598
+Bridle Path~
+  This dirt path is well traveled, as you can see by the hoof prints and
+how nicely packed the trail is.  Large trees line the path.  The trees
+thin out to the south.  Strangely, all the trees seem to be maple and
+oak, no other variety is in evidence.
+~
+0 0 3
+D1
+~
+~
+0 0 9597
+D2
+~
+~
+0 0 9599
+S
+#9599
+Bridle Path~
+  You stand on a hard packed dirt path.  A few trees line the sides of
+the wide path.  It looks like a thick forest is just north of here.
+~
+0 0 3
+D0
+~
+~
+0 0 9598
+D2
+~
+~
+0 0 9600
+S
+#9600
+Bridle Path~
+  The path turns here, to the north you can see a burgeoning forest,
+while to the east you can see some paddocks.
+~
+0 0 2
+D0
+~
+~
+0 0 9599
+D1
+~
+~
+0 0 9601
+S
+#9601
+Bridle Path~
+  The bridle path takes a sharp turn here.  You can see a small shrine
+set up in a tiny clearing just off the path.  Considering how sharp this
+turning is, perhaps it's a shrine to all those riders that took the curve
+too fast and had an accident...
+~
+0 0 2
+D3
+~
+~
+0 0 9600
+D2
+~
+~
+0 0 9602
+E
+shrine clearing~
+  As you approach the shrine you can see it is a shrine dedicated to
+those that travel by horse.  Small offerings are draped over the shrine.
+~
+S
+#9602
+Bridle Path~
+  The path meanders through a field of soft green grass.  An occasional
+small tree breaks the monotony of the tiny glen.  You can hear water
+running just east of here.
+~
+0 0 2
+D0
+~
+~
+0 0 9601
+D1
+~
+~
+0 0 9603
+S
+#9603
+Bridle Path~
+  A small stream crosses the path here.  A decorative wooden bridge
+crosses it.  The bridge is more decorative than functional as even a very
+small person could easily step across the water.  Going by the
+indentations in the bed of the stream, it looks like very few riders
+cross on the bridge.
+~
+0 0 2
+D3
+~
+~
+0 0 9602
+D2
+~
+~
+0 0 9604
+S
+#9604
+Bridle Path~
+  The path turns sharply here.  To the north you can see a field and
+beyond it a forest of large trees.  To the east you see a large wooden
+building.  Assorted horse sounds come from that direction.
+~
+0 0 2
+D0
+~
+~
+0 0 9603
+D1
+~
+~
+0 0 9605
+S
+#9605
+Bridle Path~
+  You are on a well traveled, hard dirt path.  The back of a large stable
+is clearly visible to the northeast.  The huge double doors are large
+enough for an elephant or two to enter side by side.  How very odd, did
+you just hear a trumpet?
+~
+0 0 2
+D3
+~
+~
+0 0 9604
+D1
+~
+~
+0 0 9606
+S
+#9606
+Bridle Path~
+  The path is very well packed here indeed.  This appears to be the place
+where all riders exit the stables to the north, and enter the bridle path
+for their rides.  A few pieces of straw have been missed by the ever
+attentive path rakers.
+~
+0 0 2
+D3
+~
+~
+0 0 9605
+D1
+~
+~
+0 0 9607
+D0
+~
+~
+0 0 9617
+S
+#9607
+Bridle Path~
+  You are on a well-traveled dirt path.  Hoofmarks mar the hard packed
+trail.  To the northwest you can see a large stable.  The path curves
+through a large field of grass.
+~
+0 0 2
+D3
+~
+~
+0 0 9606
+D1
+~
+~
+0 0 9608
+S
+#9608
+Bridle Path~
+  The path turns sharply here.  It looks like there is a long
+straightaway to the north, and by the looks of the ground, several riders
+have used this as a race track.  To the northwest you can see the back of
+a large stable.
+~
+0 0 2
+D0
+~
+~
+0 0 9609
+D3
+~
+~
+0 0 9607
+S
+#9609
+Bridle Path~
+  You are on a well-traveled, straight dirt trail.  The path here is
+churned up by the hooves of many animals in a very great hurry.
+~
+0 0 2
+D0
+~
+~
+0 0 9610
+D2
+~
+~
+0 0 9608
+S
+#9610
+Bridle Path~
+  The path beneath you is a mess.  Bits of debris and dirt have been
+thrown everywhere by the hooves of running horses.  If you look closely,
+you can see some half hearted rake marks, but even the faithful path
+rakers can't make this path pristine.
+~
+0 0 2
+D0
+~
+~
+0 0 9611
+D2
+~
+~
+0 0 9609
+S
+#9611
+Bridle Path~
+  The dirt beneath you is loose and churned up, as if many animals came
+this way in a great hurry.  You can hear running water to the north.
+~
+0 0 2
+D0
+~
+~
+0 0 9612
+D2
+~
+~
+0 0 9610
+S
+#9612
+Bridle Path~
+  This path looks as if the riders have been using it as a race track!  A
+small stream burbles happily to itself just to the east.  Beyond the
+brook, you can see a small stone building.
+~
+0 0 2
+D0
+~
+~
+0 0 9613
+D2
+~
+~
+0 0 9611
+S
+#9613
+Bridle Path~
+  The path is churned up and makes for difficult walking.  To the south
+you can hear running water.  Off to the east you can see a small stone
+building.  A large stable looms to the west.
+~
+0 0 2
+D2
+~
+~
+0 0 9612
+D0
+~
+~
+0 0 9614
+S
+#9614
+Bridle Path~
+  The path takes a sharp turn here.  By the marks in the dirt, it looks
+like the riders on the bridle path must take advantage of the long
+straight path to the south to race their steeds.  You can see the front
+of a large stable to the west.
+~
+0 0 2
+D2
+~
+~
+0 0 9613
+D3
+~
+~
+0 0 9615
+S
+#9615
+Bridle Path~
+  The dirt of this path is hard packed and well traveled.  You can see
+several hoofmarks from the many riders that frequent this path.  You can
+see the front of a large wooden building to the south.  An occasional
+whinny comes from it.
+~
+0 0 2
+D3
+~
+~
+0 0 9616
+D1
+~
+~
+0 0 9614
+S
+#9616
+Bridle Path~
+  The dirt here is packed down so hard it would be as hard to dig in as a
+cobble road.  Shiny skidmarks show where some of the more adventurous
+riders reined in their horses.  To the southwest you can see the entrance
+to a large stable.
+~
+0 0 2
+D1
+~
+~
+0 0 9615
+D3
+~
+~
+0 0 9556
+S
+#9617
+Path~
+  A short, unassuming bit of path.  The only function of this small bit
+of hard packed dirt seems to be to connect the back of the stables with
+the bridle path.  The double doors of the back of the stables are to the
+north, the bridle path to the south.
+~
+0 4 2
+D0
+
+~
+double doors~
+3 0 9564
+D2
+~
+~
+0 0 9606
+S
+#9618
+Path~
+  This gravel pathway has been carefully manicured.  The small lines in
+the gravel speak of long hours with a rake.  Brightly colored flowers
+line the sides of the path.
+~
+0 0 1
+D3
+~
+~
+0 0 9551
+D1
+~
+~
+0 0 9619
+S
+#9619
+Path~
+  This gravel path has been raked and smoothed and gently manicured.  The
+width does not vary by so much as an inch.  The flowers that line the
+path are arranged by height and color.  Much more arrangement here and
+you'll know that someone anal is in charge of keeping this pathway.  The
+path curves gently, leading to the temple to the south or the stables to
+the west.
+~
+0 0 1
+D3
+
+~
+~
+0 0 9618
+D2
+~
+~
+0 0 9620
+S
+#9620
+Path~
+  This lovely gravel path is nice and domestic, well behaved, and trained
+to sit and beg.  Well okay, maybe not that well trained, but someone has
+been raking all the life out of it.  To the south you can see a small
+wooden building.
+~
+0 0 1
+D0
+~
+~
+0 0 9619
+D2
+~
+~
+0 0 9621
+S
+#9621
+Path~
+  A nicely manicured gravel path is beneath you.  To the north, the path
+continues.  A small wooden building confronts you to the south.
+~
+0 4 1
+D0
+~
+~
+0 0 9620
+D2
+~
+single door~
+3 0 9622
+S
+#9622
+Aisle~
+  Soft blue carpet shimmers beneath you.  Hard oak benches extend to the
+east and west.  A small, unassuming altar stands a short distance to the
+south.  Directly north is a wooden door.  Beside the door are large
+stained glass windows, depicting scenes of a man building a great city.
+~
+0 8 0
+D0
+~
+single door~
+3 0 9621
+D2
+~
+~
+0 0 9623
+D3
+~
+~
+0 0 9626
+D1
+~
+~
+0 0 9630
+E
+stained glass window windows~
+  Oh look!  Doesn't he look holy and benign and... wait!  That's
+Foss!  Lord of this Mansion!  What's he doing in a holy scene?
+~
+S
+#9623
+Aisle~
+  The blue carpet that lines this aisle is soft, thick, and luxurious
+enough for a private room.  The hard, oak benches are a stark contrast to
+the comfort of the plush aisle.  An altar stands to the south, and a
+small door leading out of the building stands to the north.
+~
+0 8 0
+D0
+~
+~
+0 0 9622
+D2
+~
+~
+0 0 9624
+D3
+~
+~
+0 0 9627
+D1
+~
+~
+0 0 9631
+S
+#9624
+Aisle~
+  The carpet is soft and thick beneath you, deep enough that a person
+could lay down and sleep on it if they were minded to.  The oak benches
+to either side appear hard and unyielding in comparison... until you
+reach the very front pew.  From the back it looks the same as the others,
+but from the front you can see the profusion of velvet cushions and
+pillows that would make worship much easier on the Lord and Lady of the
+House.  A small altar is just to the south.
+~
+0 8 0
+D0
+~
+~
+0 0 9623
+D2
+~
+~
+0 0 9625
+D3
+~
+~
+0 0 9628
+D1
+~
+~
+0 0 9632
+S
+#9625
+Altar~
+  The altar is small, unassuming, and a perfect place for a priest to
+stand while haranguing... ah... instructing the flock on their religious
+duties.  The altar itself is set in the center of a raised dias where the
+priest would stand.  When you look at the back of the altar you can see
+it is hollow and filled with the paraphernalia that a priest needs to
+conduct the different ceremonies.
+~
+0 8 0
+D0
+~
+~
+0 0 9624
+D2
+~
+~
+0 0 9636
+D3
+~
+~
+0 0 9629
+D1
+~
+~
+0 0 9633
+S
+#9626
+Pews~
+  Oh isn't this nice?  Hard oak benches are set close enough together to
+make movement through them difficult, but far enough apart that,
+theoretically, a person could sit on the bench with their legs between
+the seat and the back of the next bench.
+~
+0 8 0
+D2
+~
+~
+0 0 9627
+D1
+~
+~
+0 0 9622
+S
+#9627
+Pews~
+  The benches here are hard oak, a very useful feature if one must keep
+awake during a long sermon.  They are spaced just perfectly to make it
+difficult, but not quite impossible, to slide sideways between them and
+assume a seat further along the bench.
+~
+0 8 0
+D0
+~
+~
+0 0 9626
+D2
+~
+~
+0 0 9628
+D1
+~
+~
+0 0 9623
+S
+#9628
+Pews~
+  Here you are at the front of the benches.  This front bench is nice. 
+While constructed of the same hard oak as the ones behind, it is covered
+with nice comfy velvet cushions and pillows.  Because it is the front
+bench, there is of course plenty of leg room for any people that may sit
+here.  The organ is just south of here.
+~
+0 8 0
+D0
+~
+~
+0 0 9627
+D2
+
+~
+~
+0 0 9629
+D1
+~
+~
+0 0 9624
+S
+#9629
+Organ~
+  A lovely piece of musical work.  Many pipes, pedals, and keys confront
+you.  It looks like this is one of those 'pump organs' which produces
+music with the help of air... a great deal of air.  Large bellows are
+artfully concealed in some fretwork near the organ.
+~
+0 8 0
+D0
+~
+~
+0 0 9628
+D1
+~
+~
+0 0 9625
+S
+#9630
+Pews~
+  These hard oak benches look just the thing to keep a person
+uncomfortably awake during a long ceremony.  They are long and heavy and
+spaced so it would be difficult to move between the rows.  Despite their
+weight and spacing, it seems someone must fear their theft.  If you look
+at the base of the benches, you see that they have been firmly bolted
+into the floor.
+~
+0 8 0
+D3
+~
+~
+0 0 9622
+D2
+~
+~
+0 0 9631
+S
+#9631
+Pews~
+  Despite the name, these benches do not smell badly... however they are
+about as comfortable as a spavined, sway-backed zebra going at a trot.  A
+small aisle has been left between two of the benches to allow slightly
+easier access to the confessional on the eastern wall.
+~
+0 8 0
+D0
+~
+~
+0 0 9630
+D2
+~
+~
+0 0 9632
+D3
+~
+~
+0 0 9623
+D1
+~
+~
+0 0 9634
+S
+#9632
+Pews~
+  The hardwood benches are just as hard as they look.  But the very front
+one is covered in velvet cushions and pillows to make the sitting
+experience a bit easier.  Some fur throws have been attached to the
+benches as well, in case the gentry get a chill.  On the eastern wall is
+a confessional, to the south is the confirmation area.
+~
+0 8 0
+D0
+~
+~
+0 0 9631
+D2
+
+~
+~
+0 0 9633
+D3
+
+~
+~
+0 0 9624
+D1
+
+~
+~
+0 0 9635
+S
+#9633
+Confirmation~
+  This area has a long cushion running the entire east-west length of the
+area.  A rail is in front of the cushion for the more infirm to grasp. 
+There is a small area between the rail and the southern wall, just wide
+enough for a priest to walk between the rail and the wall.
+~
+0 8 0
+D0
+
+~
+~
+0 0 9632
+D3
+
+~
+~
+0 0 9625
+S
+#9634
+Confessional~
+  This small box is separated from the rest of the room with a wooden
+grill and a curtain.  If the wooden grill had the slats closer together,
+it might actually serve to hide any people in this box.  A much closer
+knit mesh of wood is set about eye level in the eastern wall.  There is a
+cushion on the floor for those that wish to kneel.
+~
+0 8 0
+D3
+
+~
+~
+0 0 9631
+D2
+
+~
+door small~
+11 0 9653
+S
+#9635
+Confessional~
+  This small box is separated from the rest of the room with a wooden
+grill and a curtain.  If the wooden grill had the slats closer together,
+it might actually serve to hide any people in this box.  A much closer
+knit mesh of wood is set about eye level in the eastern wall.  There is a
+cushion on the floor for those that wish to kneel.
+~
+0 8 0
+D3
+~
+~
+0 0 9632
+D0
+
+~
+door small~
+11 0 9653
+S
+#9636
+Hall~
+  You are in a bare stone hallway just south of the altar.  This hallway
+turns here, a short section of it is to the south, a longer section
+extends east.  The hall is bare of any adornments whatsoever, keeping the
+mind focused firmly upon the non-material.
+~
+0 12 0
+D0
+
+~
+~
+0 0 9625
+D2
+
+~
+~
+0 0 9637
+D1
+
+~
+~
+0 0 9652
+S
+#9637
+Hall~
+  You are in a small section of bare stone hallway.  Its sole purpose
+seems to be to separate the rooms on either side.  There is a small cell
+to the west, with a larger room to the east.  The hall continues north
+and south.
+~
+0 8 0
+D0
+
+~
+~
+0 0 9636
+D2
+
+~
+~
+0 0 9638
+D3
+
+~
+~
+0 0 9639
+D1
+
+~
+~
+0 0 9641
+S
+#9638
+Hall~
+  The bare, unadorned, stone hallway ends here.  The flagstones have been
+recently scrubbed and gleam faintly.  A small cell for traveling
+religious type pilgrims stands to the west.
+~
+0 8 0
+D0
+
+~
+~
+0 0 9637
+D3
+
+~
+~
+0 0 9640
+S
+#9639
+Cell~
+  While it is not a prison type of cell, it resembles one in many ways. 
+It has bare stone floors and walls, no windows, and the only furnishing
+is a primitive-looking cot.  The pilgrims that come this way must bring
+their own blankets.  There is no door to give a person privacy while
+using this room.
+~
+0 8 0
+D1
+~
+~
+0 0 9637
+S
+#9640
+Cell~
+  While it is not a prison type of cell, it resembles one in many ways. 
+It has bare stone floors and walls, no windows, and the only furnishing
+is a primitive looking cot.  The pilgrims that come this way must bring
+their own blankets.  There is no door to give an occupant privacy.
+~
+0 8 0
+D1
+~
+~
+0 0 9638
+S
+#9641
+Office~
+  This room has a nice blue rug covering the floor.  It is not as opulent
+as the one in the temple itself, but nice enough in a blue way.  A large
+desk with an equally impressive chair takes up most of one wall.  A small
+cabinet sits beside the desk.  There are no other chairs, anyone coming
+to visit his holiness must stand on protocol it seems.  There is a door
+to the south, and an entranceway leading to the hall to the west.
+~
+0 8 0
+D3
+~
+~
+0 0 9637
+D2
+
+~
+single door~
+3 9550 9642
+S
+#9642
+Bedroom~
+  This bedroom is rather comfortable for a priest.  The mattress of the
+bed is stuffed full of goose feathers, and goose down quilts are strewn
+haphazardly across the bed.  The blue carpet underfoot is soft and deep. 
+A large wardrobe rests against the west wall, its doors flung open to
+reveal its contents.
+~
+0 8 0
+D0
+
+~
+single door~
+3 9550 9641
+D1
+~
+~
+0 0 9643
+E
+wardrobe~
+  Well, if no one has greedily stolen them, there should be
+several lovely black priest robes in there.
+~
+S
+#9643
+Bath~
+  This room is unashamedly blue, with a blue porcelain tub, blue
+carpeting, blue paint on the walls, blue washstand, and blue buckets to
+fill the tub with.  If someone would paint a few clouds, perhaps it would
+be like being up in the sky.  A ball of continual light has been
+suspended in a blue ceiling to enhance the effect.
+~
+0 8 0
+D3
+~
+~
+0 0 9642
+S
+#9644
+Loft~
+  Bales of hay are stacked here.  Bits of twine, wire, and other debris
+litter the floor.  Dust and cobwebs are in abundance.  Apparently, the
+lord of the manor does not deign to inspect this place for cleanliness.
+~
+0 8 0
+D2
+~
+~
+0 0 9645
+D1
+~
+~
+0 0 9648
+S
+#9645
+Loft~
+  Straw and hay bales are stacked here in separate rows.  Holes have been
+cut in the floor, so you may wish to watch your step.
+~
+0 8 0
+D0
+~
+~
+0 0 9644
+D2
+~
+~
+0 0 9646
+D1
+~
+~
+0 0 9649
+E
+holes floor hole~
+  Yup, it's a large hole in the floor.  As you peer through,
+you can see the stall below.
+~
+S
+#9646
+Loft~
+  Large bales of hay and straw have been stacked here.  Someone had a
+slight sense of fun when they did the stacking, two of the stacks lean
+together at their apex to form an archway.  Large holes have been cut in
+the wooden floor.
+~
+0 8 0
+D0
+~
+~
+0 0 9645
+D2
+~
+~
+0 0 9647
+D1
+~
+~
+0 0 9650
+E
+floor hole holes~
+  As you peer through the hole, you see a stall below.
+~
+S
+#9647
+Loft~
+  An amazing thought hits like lightning!  This must be where they store
+the hay and the straw!  Large bales of the stuff are stacked against the
+walls and against each other.  You may want to avoid the holes in the
+floor...
+~
+0 8 0
+D0
+~
+~
+0 0 9646
+D1
+~
+~
+0 0 9651
+E
+holes hole floor~
+  Oh look!  It's a large hole in the floor!  And right above a stall...
+~
+S
+#9648
+Loft~
+  Large bales of hay and straw are stacked here.  The floor has been
+swept... sometime last century at the very latest!  Dust, straw and hay
+bits, twine, and other less identifiable debris litters the floor.
+~
+0 12 0
+D5
+~
+~
+0 0 9558
+D2
+~
+~
+0 0 9649
+D3
+~
+~
+0 0 9644
+S
+#9649
+Loft~
+  The hay and straw bales are stacked neatly and appear to be fresh
+enough.  However, the cobwebs that cling to the ceiling and the walls are
+very thick here.  You may want to watch your step, there are several
+large holes in the floor.
+~
+0 8 0
+D0
+~
+~
+0 0 9648
+D2
+~
+~
+0 0 9650
+D3
+~
+~
+0 0 9645
+E
+hole holes floor~
+  These holes seem to lead down into the stalls below.  There
+seems to be two holes per small stall.  One is situated above
+the hay netting, the other against the eastern wall of the stall.
+~
+S
+#9650
+Loft~
+  The bales of hay and straw have been carefully arranged to leave a nice
+cozy spot open.  Bits of cloth and well chewed leather can be found in
+the little cozy den.  Large holes in the floor have been covered over
+with planks of wood, but can easily be pulled aside if you wish to look
+at them.
+~
+0 8 0
+D0
+~
+~
+0 0 9649
+D2
+~
+~
+0 0 9651
+D3
+~
+~
+0 0 9646
+E
+hole holes floor~
+  These holes seem to lead down into the stalls below.  There
+seems to be two holes per small stall.  One is situated above
+the hay netting, the other against the eastern wall of the stall.
+~
+S
+#9651
+Loft~
+  The straw and hay stacked in this corner seem a bit musty and dusty. 
+The bales are not stacked very carefully at all, more as if someone had
+hauled them over here and dumped them any which way.  The spiders have
+really taken a liking to this corner and have filled it with their
+webbing.  A few fresher bales of hay and straw stand sentry next to some
+large holes in the floor.
+~
+0 8 0
+D0
+~
+~
+0 0 9650
+D3
+~
+~
+0 0 9647
+E
+hole holes floor~
+  These holes seem to lead down into the stalls below.  There
+seems to be two holes per small stall.  One is situated above
+the hay netting, the other against the eastern wall of the stall.
+~
+S
+#9652
+Hall~
+  The bare stone hallway takes a turn here.  A short section leads to the
+north, a longer section leads off to the west.  If it weren't for the
+wall sconces, ready to hold a torch or two, the hall would be completely
+without feature.
+~
+0 8 0
+D0
+~
+~
+0 0 9654
+D3
+~
+~
+0 0 9636
+S
+#9653
+Confessor~
+  Ah, so this is where the priest stands to hear the confessions.  This
+small room has a tight-woven wooden grill to the north and the south. 
+>From this end, you can see the mesh can be used as a door.  This gives
+the priest access, should he need it, to the confessionals.  A nice
+comfortable chair presides in the center of this small room, giving the
+priest somewhere to sit for those lengthy confessions.
+~
+0 8 0
+D0
+
+~
+small door~
+3 0 9634
+D2
+
+~
+small door~
+3 0 9635
+D1
+~
+single door~
+0 0 9654
+S
+#9654
+Hall~
+  You are in a very small section of hallway, to the west is a small
+door.  The bare stone hall continues south.  Strangely, you can hear what
+sounds suspiciously like muffled screams coming from somewhere nearby.
+~
+0 12 0
+D3
+
+~
+single door~
+0 0 9653
+D2
+~
+~
+0 0 9652
+D0
+
+~
+single door~
+15 9550 9655
+S
+#9655
+Secret Hall~
+  This small bit of hallway is dingy, dark, and judging from the number
+of footprints on the dirty stone floor, very well traveled.  There are
+small, barred doors to the north, west, and east.
+~
+0 9 0
+D2
+
+~
+single door~
+7 9550 9654
+D3
+
+~
+single door~
+7 9551 9658
+D1
+
+~
+single door~
+7 9551 9657
+D0
+
+~
+single door~
+7 9551 9656
+S
+#9656
+Cell~
+  This small room contains many items that a gentle priest should not
+know the uses of.  There are manacles on the wall, a small brazier
+complete with iron implements, and bits and pieces of leather and iron
+that look most menacing.
+~
+0 9 0
+D2
+
+~
+single door~
+7 9551 9655
+S
+#9657
+Cell~
+  This small room contains many items that a gentle priest should not
+know the uses of.  There are manacles on the wall, a small brazier
+complete with iron implements, and bits and pieces of leather and iron
+that look most menacing.
+~
+0 9 0
+D3
+
+~
+single door~
+7 9551 9655
+S
+#9658
+Cell~
+  This small room contains many items that a gentle priest should not
+know the uses of.  There are manacles on the wall, a small brazier
+complete with iron implements, and bits and pieces of leather and iron
+that look most menacing.
+~
+0 9 0
+D1
+
+~
+single door~
+7 9551 9655
+S
+#LAYOUT
+9550 1 100 961 150 1011
+9551 1 165 963 215 1013
+9552 1 165 899 215 949
+9553 1 166 837 216 887
+9554 1 165 774 215 824
+9555 1 166 712 216 762
+9556 1 226 712 276 762
+9557 1 284 712 334 762
+9558 1 345 713 395 763
+9559 1 406 714 456 764
+9560 1 467 715 517 765
+9561 1 525 716 575 766
+9562 1 585 716 635 766
+9563 1 646 717 696 767
+9564 1 709 717 759 767
+9565 1 283 645 333 695
+9566 1 345 647 395 697
+9567 1 407 648 457 698
+9568 1 468 647 518 697
+9569 1 527 647 577 697
+9570 1 586 647 636 697
+9571 1 646 646 696 696
+9572 1 710 644 760 694
+9573 1 283 579 333 629
+9574 1 406 582 456 632
+9575 1 527 581 577 631
+9576 1 645 580 695 630
+9577 1 284 779 334 829
+9578 1 348 779 398 829
+9579 1 406 779 456 829
+9580 1 467 782 517 832
+9581 1 526 783 576 833
+9582 1 584 782 634 832
+9583 1 644 784 694 834
+9584 1 707 784 757 834
+9585 1 167 648 217 698
+9586 1 166 585 216 635
+9587 1 166 521 216 571
+9588 1 226 521 276 571
+9589 1 226 457 276 507
+9590 1 284 456 334 506
+9591 1 342 456 392 506
+9592 1 342 396 392 446
+9593 1 402 398 452 448
+9594 1 460 397 510 447
+9595 1 461 458 511 508
+9596 1 521 459 571 509
+9597 1 581 457 631 507
+9598 1 581 398 631 448
+9599 1 641 397 691 447
+9600 1 701 398 751 448
+9601 1 702 461 752 511
+9602 1 761 460 811 510
+9603 1 762 524 812 574
+9604 1 822 524 872 574
+9605 1 822 614 872 664
+9606 1 825 718 875 768
+9607 1 819 819 869 869
+9608 1 818 904 868 954
+9609 1 705 904 755 954
+9610 1 608 903 658 953
+9611 1 495 903 545 953
+9612 1 382 903 432 953
+9613 1 301 901 351 951
+9614 1 225 901 275 951
+9615 1 226 836 276 886
+9616 1 226 775 276 825
+9617 1 766 718 816 768
+9618 1 165 1059 215 1109
+9619 1 164 1160 214 1210
+9620 1 224 1162 274 1212
+9621 1 285 1162 335 1212
+9622 1 347 1161 397 1211
+9623 1 411 1161 461 1211
+9624 1 474 1162 524 1212
+9625 1 535 1162 585 1212
+9626 1 346 1099 396 1149
+9627 1 412 1097 462 1147
+9628 1 473 1098 523 1148
+9629 1 534 1095 584 1145
+9630 1 348 1229 398 1279
+9631 1 410 1229 460 1279
+9632 1 474 1229 524 1279
+9633 1 534 1229 584 1279
+9634 1 411 1300 461 1350
+9635 1 476 1300 526 1350
+9636 1 598 1164 648 1214
+9637 1 659 1164 709 1214
+9638 1 720 1165 770 1215
+9639 1 661 1103 711 1153
+9640 1 722 1103 772 1153
+9641 1 659 1229 709 1279
+9642 1 722 1228 772 1278
+9643 1 723 1290 773 1340
+9644 1 202 100 252 150
+9645 1 266 103 316 153
+9646 1 332 101 382 151
+9647 1 400 104 450 154
+9648 1 201 164 251 214
+9649 1 266 166 316 216
+9650 1 333 166 383 216
+9651 1 400 167 450 217
+9652 1 596 1459 646 1509
+9653 1 443 1380 493 1430
+9654 1 443 1458 493 1508
+9655 1 371 1459 421 1509
+9656 1 309 1461 359 1511
+9657 1 370 1526 420 1576
+9658 1 371 1380 421 1430
+~
+#ZONE
+#9550
+Foss Stable~
+9699 30 2
+* AUTHOR: Stormy
+*                      Room #1000 is to be connected to existing room #10891
+*                      The exit 'north' from room #12051 needs to be deleted.
+*                      As it connects currently to #10891.
+*                      Here Come the Doors!
+*                      First the Barn
+D 0     9556     2     1    From Bridle Path to Barn
+D 0     9557     0     1    From Barn to Bridle Path
+D 0     9564     2     1    From Barn to Path
+D 0     9617     0     1    From Path to Barn
+*                      Now the Confessionals/Confessor
+D 0     9634     2     1    From First Confessional to Confessor
+D 0     9653     0     1    From Confessor to First Confessional
+D 0     9635     0     1    From Second Confessional to Confessor
+D 0     9653     2     1    From Confessor to Second Confessional
+*                      Doors to Separate the Priests office from his bedroom
+D 0     9641     2     1    From Office to Bedroom
+D 0     9642     0     1    From Bedroom to Office
+*                      How about a Secret door in the Temple?
+D 0     9654     0     2    Hall to Secret Hall
+D 0     9655     2     2    Secret Hall to Hall
+*                      Suppose we better have some holding cells
+D 0     9655     0     2    Secret Hall to North Holding Cell
+D 0     9656     2     2    North Holding Cell to Secret Hall
+D 0     9655     1     2    Secret Hall to East Holding Cell
+D 0     9657     3     2    East Holding Cell to Secret Hall
+D 0     9655     3     2    Secret Hall to West Holding Cell
+D 0     9658     1     2    West Holding Cell to Secret Hall
+*                      Better Have Some Creatures and People
+M 0     9561     6     9551    Gardener on the Path
+M 0     9560     8     9552    Path Raker on the Path
+E 1     9559     99     17    Rake for Path Raker
+M 0     9560     8     9554    Path Raker on the Path
+E 1     9559     99     17    Rake for Path Raker
+M 0     9550     4     9558    Groom in the Barn
+M 0     9551     8     9559    Stable boy in the Barn
+M 0     9551     8     9559    Stable boy in the Barn
+M 0     9552     2     9560    Farrier in the Barn
+M 0     9550     4     9562    Groom in the Barn
+M 0     9553     16     9565    Horse in Barn
+M 0     9551     8     9566    Stable boy in the Barn
+M 0     9551     8     9566    Stable boy in the Barn
+M 0     9553     16     9568    Horse in Barn
+M 0     9553     16     9570    Horse in Barn
+M 0     9554     1     9572    War Horse in Barn
+M 0     9553     16     9574    Horse in Barn
+X 0     9554     9577          Remove Extra Saddles if still there
+O 0     9554     99     9577    Put a Saddle in the Tack Room
+M 0     9553     16     9578    Horse in Barn
+M 0     9553     16     9580    Horse in Barn
+M 0     9553     16     9581    Horse in Barn
+M 0     9553     16     9583    Horse in Barn
+M 0     9571     1     9584    Charger in the Barn
+M 0     9558     14     9586    Woman Rider on Bridle Path
+E 1     9560     99     17    Quirt for the Lady
+M 0     9558     14     9588    Woman Rider on Bridle Path
+M 0     9559     14     9590    Man Rider on the Bridle Path
+M 0     9560     8     9592    Path Raker on the Bridle Path
+E 1     9559     99     17    Rake for Path Raker
+M 0     9559     14     9594    Man Rider on the Bridle Path
+M 0     9555     6     9596    Cat on Bridle Path
+M 0     9558     14     9597    Woman Rider on Bridle Path
+M 0     9559     14     9597    Man Rider on the Bridle Path
+M 0     9558     14     9599    Woman Rider on Bridle Path
+M 0     9558     14     9599    Woman Rider on Bridle Path
+M 0     9559     14     9601    Man Rider on the Bridle Path
+M 0     9559     14     9601    Man Rider on the Bridle Path
+X 0     9552     9601          Remove Extra Iron Chest
+O 0     9552     1     9601    Iron Chest
+P 1     9555     8     9552    Changestone
+P 2     9556     8     9552    White Gloves
+P 3     9557     8     9552    Sunburst Medallion
+P 4     9558     8     9552    White Boots
+M 0     9561     6     9603    Gardener on the Bridle Path
+M 0     9558     14     9605    Woman Rider on Bridle Path
+E 1     9560     99     17    Quirt for the Lady
+M 0     9559     14     9607    Man Rider on the Bridle Path
+M 0     9560     8     9608    Path Raker on the Bridle Path
+E 1     9559     99     17    Rake for Path Raker
+M 0     9560     8     9610    Path Raker on the Bridle Path
+E 1     9559     99     17    Rake for Path Raker
+M 0     9558     14     9611    Woman Rider on Bridle Path
+M 0     9559     14     9611    Man Rider on the Bridle Path
+M 0     9561     6     9613    Gardener on the Bridle Path
+M 0     9561     6     9615    Gardener on the Bridle Path
+M 0     9570     1     9618    Unstable Boy on Path
+G 1     9553     1          Iron Key for Iron Chest
+M 0     9560     8     9619    Path Raker on the Bridle Path
+E 1     9559     99     17    Rake for Path Raker
+M 0     9561     6     9620    Gardener on the Bridle Path
+M 0     9564     6     9624    Male Worshipper in the Church
+M 0     9562     1     9625    Head Priest at the Altar
+G 1     9550     1          The gold key of course!
+M 0     9564     6     9626    Male Worshipper in the Church
+M 0     9565     6     9627    Female Worshipper in the Church
+M 0     9563     3     9629    Assistant Priest at the Organ
+M 0     9564     6     9630    Male Worshipper in the Church
+M 0     9569     8     9631    Pilgrim in the Pews
+M 0     9565     6     9632    Female Worshipper in the Church
+M 0     9563     3     9633    Assistant Priest in Confirmation area
+M 0     9565     6     9637    Female Worshipper in the Church Hall
+M 0     9569     8     9639    Pilgrim in a Cell (room)
+M 0     9569     8     9640    Pilgrim in a Cell (room)
+M 0     9569     8     9641    Pilgrim in the Head Priests Office
+M 0     9563     3     9653    Assistant Priest in Confessor Room
+G 1     9551     1          Silver Key for this happy camper
+M 0     9566     1     9656    Victim-Man in Torture Cell
+M 0     9567     2     9657    Victim-Woman in Torture Cell
+M 0     9567     2     9657    Victim-Woman in Torture Cell
+M 0     9568     1     9658    Victim-Noble Man in Torture Cell
+M 0     9555     6     9644    Cat in hayloft (barn)
+M 0     9555     6     9646    Cat in hayloft (barn)
+M 0     9556     6     9646    Kittens! (in hayloft)
+M 0     9556     6     9646    Kittens! (in hayloft)
+M 0     9556     6     9649    Kittens! (in hayloft)
+M 0     9556     6     9649    Kittens! (in hayloft)
+M 0     9557     1     9651    Spider in hayloft
+S
