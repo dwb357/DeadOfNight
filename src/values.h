@@ -549,6 +549,7 @@
 #define	CON_MOTD	5
 #define	CON_IMOTD	6
 #define CON_IDENTD	7
+#define CON_RECONNECT	8	// really this one's fake...
 
 /* god commands */  
 #define GCMD_CMDSET 	((uqword) 1 << 1)

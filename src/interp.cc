@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/28 06:46:37 $
-*  $Revision: 1.64 $
+*  $Date: 1998/02/02 08:08:55 $
+*  $Revision: 1.65 $
 */
 
 #include "config.h"
@@ -42,7 +42,10 @@
 #include "timers.h"
 #include "CAliases.h"
 
-#define STATE(d) ((d)->connected)
+inline int STATE(descriptor_data* d)
+{
+    return d->connected;
+}
 
 #define	MAX_NAME_LEN	15
 
@@ -56,7 +59,8 @@ void nanny_auth(struct descriptor_data* d, const char* arg);
 void nanny_motd(struct descriptor_data* d, const char* arg);
 void nanny_imotd(struct descriptor_data* d, const char* arg);
 
-bool show_motd(struct descriptor_data* d, bool imm);
+int show_motd(struct descriptor_data* d);
+void show_imotd(struct descriptor_data* d);
 void request_auth(struct descriptor_data* d);
 int check_reconnect(struct descriptor_data* d);
 void reconnect(struct descriptor_data* d, struct char_data* ch);
@@ -99,8 +103,6 @@ char* AUTH_MESSAGE =
 "we value you as a player and look forward to seeing you again!\n\r\n\r"
 
 "PLEASE BE PATIENT AND ALLOW AN IMMORTAL TO REVIEW YOUR CASE AND AUTHORIZE YOU!\n\r\n\r";
-
-int TimeCheck(struct descriptor_data* desc);
 
 void hide_test(struct char_data *ch, int cmd)
 {
@@ -405,6 +407,80 @@ int is_mobname(char *name)
     return FALSE;
 }
 
+struct con_state
+{
+    int echo;
+    const char* mesg;
+}
+con_states[] = 
+{
+    { 1, NULL},					// CON_PLAYING
+    { 1, "Name: "},				// CON_NAME
+    { 0, "Password: "},				// CON_PASSWORD
+    { 0, "New Character, Verify Password: "},	// CON_CONFIRM
+    { 1, AUTH_MESSAGE },			// CON_AUTH
+    { 1, "Type Enter to Continue:"},		// CON_MOTD
+    { 1, "Type Enter to Continue:"},		// CON_IMOTD
+    { 1, "Site Authorization, please wait:" }	// CON_IDENTD
+};
+
+void set_connected(descriptor_data* d, int state)
+{
+    if(state == CON_AUTH)
+    {
+	if(AUTH_PLAYER == 0 || player_count <= 0)
+	{
+	    create_player(d->character);
+	    return;
+	}
+
+	d->auth_state = NEWBIE_CHANCES;
+
+	request_auth(d);
+    }
+
+    if(state == CON_MOTD)
+	state = show_motd(d);
+    
+    if(state == CON_IMOTD)
+	state = CON_PLAYING;
+
+    if(state >= 0 && state <= CON_IDENTD)
+    {
+	con_state*	s = con_states + state;
+
+	SEND_TO_Q(s->echo ? echo_on : echo_off, d);
+	if(s->mesg)
+	    SEND_TO_Q(s->mesg, d);
+    }
+
+    switch(state)
+    {
+    case CON_PLAYING:
+	enter_game(d, d->character->hometown);
+	break;
+
+    case CON_NAME:
+	if(d->character)
+	{
+	    if(d->character->password)
+	    {
+		ss_free(d->character->password);
+		d->character->password = 0;
+	    }
+
+	    delete d->character;
+	    d->character = 0;
+	}
+	break;
+
+    case CON_RECONNECT:
+	state = CON_PLAYING;
+	break;
+    }
+
+    d->connected = state;
+}
 
 /* deal with newcomers and other non-playing sockets */
 void nanny(struct descriptor_data *d, const char *arg)
@@ -412,8 +488,6 @@ void nanny(struct descriptor_data *d, const char *arg)
     ring_log(0, "nanny: name=%s: state=%d: %s\n",
 	     d->character ? GET_NAME(d->character) : "unnamed",
 	     STATE(d), STATE(d) == CON_PASSWORD ? ">>SECRET<<" : arg);
-    
-    SEND_TO_Q(echo_on, d);
     
     switch (STATE(d))
     {
@@ -429,7 +503,7 @@ void nanny(struct descriptor_data *d, const char *arg)
     case CON_AUTH:	nanny_auth(d, arg);	break;
     case CON_MOTD:	nanny_motd(d, arg);	break;
     case CON_IMOTD:	nanny_imotd(d, arg);	break;
-	
+
     default:
 	log("Nanny: illegal state of con'ness");
 	break;
@@ -441,11 +515,11 @@ void nanny_name(struct descriptor_data* d, const char* arg)
     char	name[MAX_NAME_LEN + 1];
 
     if(!*arg)
-	SEND_TO_Q("Name: ", d);
+	set_connected(d, CON_NAME);
     else if(parse_name(arg, name))
     {
 	SEND_TO_Q("Illegal name, please try another.\n\r", d);
-	SEND_TO_Q("Name: ", d);
+	set_connected(d, CON_NAME);
     }
     else
     {
@@ -463,7 +537,7 @@ void nanny_name(struct descriptor_data* d, const char* arg)
 	    if (is_mobname(name))
 	    {
 		SEND_TO_Q("Illegal name, please try another.\n\r", d);
-		SEND_TO_Q("Name: ", d);
+		set_connected(d, CON_NAME);
 		return;
 	    }
 	    ss_free(d->character->name);
@@ -473,88 +547,61 @@ void nanny_name(struct descriptor_data* d, const char* arg)
 	    d->character->short_descr = ss_share(d->character->name);
 	}
 	    
-	STATE(d) = CON_PASSWORD;
-	SEND_TO_Q(echo_off, d);
-	SEND_TO_Q("Password: ", d);
+	set_connected(d, CON_PASSWORD);
     }
 }
 
 void nanny_password(struct descriptor_data* d, const char* arg)
 {
     if (!*arg)
-	STATE(d) = CON_DISCONNECT;
+	set_connected(d, CON_DISCONNECT);
     else if(!d->character->password)
     {				// new character
 	if(AUTH_PLAYER == -1 || WizLock)
 	{
-	    static char mesg[] = 
-		"\n\rNew characters are not being allowed at this time.\n\r";
-	    
-	    write(d->descriptor, mesg, sizeof(mesg) - 1);
-	    STATE(d) = CON_DISCONNECT;
+	    SEND_TO_Q(
+"\n\rNew characters are not being allowed at this time.\n\r", d);
+	    set_connected(d, CON_DISCONNECT);
 	}
 	else
 	{
 	    d->character->password = ss_make(arg);
-	    SEND_TO_Q(echo_off, d);
-	    SEND_TO_Q("New Character, Verify Password: ", d);
-	    STATE(d) = CON_CONFIRM;
+	    set_connected(d, CON_CONFIRM);
 	}
     }
     else if(strcmp(ss_data(d->character->password),
 		   crypt(arg, ss_data(d->character->password))))
     {				// password mismatch
-	SEND_TO_Q(echo_off, d);
-	SEND_TO_Q("Password: ", d);
+	set_connected(d, CON_NAME);
     }
     else if(GET_TRUST(d->character) < WizLock)
     {
-	static char mesg[] =
-	    "\n\rThe game is locked.  Please try again later.\n\r";
-	
-	write(d->descriptor, mesg, sizeof(mesg) - 1);
-	STATE(d) = CON_DISCONNECT;
+	SEND_TO_Q("\n\rThe game is locked.  Please try again later.\n\r", d);
+	set_connected(d, CON_DISCONNECT);
     }
     else
     {
-	if(!check_reconnect(d) && !show_motd(d, false))
-	    enter_game(d, d->character->hometown);
+	if(!check_reconnect(d))
+	    set_connected(d, CON_MOTD);
     }
 }
 
 void nanny_motd(struct descriptor_data* d, const char* arg)
 {
-    if(show_motd(d, true))
-	STATE(d) = CON_IMOTD;
-    else
-	enter_game(d, d->character->hometown);
+    set_connected(d, CON_IMOTD);
 }
 
 void nanny_imotd(struct descriptor_data* d, const char* arg)
 {
-    enter_game(d, d->character->hometown);
+    set_connected(d, CON_PLAYING);
 }
 
 void nanny_confirm(struct descriptor_data* d, const char* arg)
 {
     if(strcmp(ss_data(d->character->password), arg))
-    {				// mismatch, start over
-	ss_free(d->character->password);
-	d->character->password = 0;
-	STATE(d) = CON_NAME;
-	SEND_TO_Q("Name: ", d);
-    }
-    else if(AUTH_PLAYER == 0 || player_count <= 0)
-    {				// make new char, drop them in the womb
-	create_player(d->character);
-    }
+	set_connected(d, CON_NAME);
     else
-    {
-	SEND_TO_Q(AUTH_MESSAGE, d);
-	STATE(d) = CON_AUTH;
-	d->auth_state = NEWBIE_CHANCES;
-	request_auth(d);
-    }
+	set_connected(d, CON_AUTH);
 }
 
 void nanny_auth(struct descriptor_data* d, const char* arg)
@@ -651,7 +698,7 @@ void reconnect(struct descriptor_data* d, struct char_data* ch)
 
     connected++;
 
-    STATE(d) = CON_PLAYING;
+    set_connected(ch->desc, CON_RECONNECT);
 }
 
 void create_player(struct char_data* ch)
@@ -659,7 +706,6 @@ void create_player(struct char_data* ch)
     char*	pwd = crypt(ss_data(ch->password), GET_NAME(ch));
     struct char_data*		tch = 0;
     
-
     // do one last check for player dupping before entering the game
     // We can't just use the check reconnect, because the passwds might
     // be different (different people creating same char at same time)
@@ -678,40 +724,51 @@ void create_player(struct char_data* ch)
 	// Theres a double!  Start over
 	SEND_TO_Q("Someone just stole your name!  Try again.\n\rName: ",
 		  ch->desc);
-	STATE(ch->desc) = CON_NAME;
-	ch->desc->character = NULL;
-	delete ch;
+	set_connected(ch->desc, CON_NAME);
     }
     else
     {
+	print_log("%s(%s) New Character", 
+		  GET_IDENT(ch), ss_data(ch->hostname));
+
 	ss_free(ch->password);
 	ch->password = ss_make(pwd);
 
-	STATE(ch->desc) = CON_PLAYING;
-    
 	ch->desc->prompt_timer = 1;
 	
 	char_to_world(ch);
 	char_to_room(ch, ROOM_WOMB);
 
+	set_connected(ch->desc, CON_RECONNECT);
+    
 	do_look(ch, "", 0);
     }
 }	
 
-bool show_motd(struct descriptor_data* d, bool imm)
+int show_motd(struct descriptor_data* d)
 {
-    if(imm)			// never an imotd for now
-	return false;
-    
     if(d->character->motd < motd_time)
     {
 	d->character->motd = motd_time;
-	SEND_TO_Q(motd, d);
-	STATE(d) = CON_MOTD;
-	return true;
+	motd.send(d);
+	return CON_MOTD;
     }
-    
-    return false;
+
+    return CON_IMOTD;
+}
+
+int show_imotd(struct descriptor_data* d, bool imm)
+{
+#if 0
+    if(d->character->imotd < imotd_time)
+    {
+	d->character->imotd = imotd_time;
+	SEND_TO_Q(imotd, d);
+	return CON_IMOTD;
+    }
+#endif
+
+    return CON_PLAYING;
 }
 
 void enter_game(struct descriptor_data* d, int to_room)
@@ -720,6 +777,8 @@ void enter_game(struct descriptor_data* d, int to_room)
     int time_off;
     struct char_data* ch = d->character;
     
+    print_log("%s(%s) connected", GET_IDENT(ch), ss_data(d->hostname));
+
     sprintf(buf, "Loading %s's equipment", GET_IDENT(ch));
     slog(buf);
     WriteToImmort(buf, ch->invis_level);
@@ -829,43 +888,4 @@ void enter_game(struct descriptor_data* d, int to_room)
     
     // start up periodic actions
     start_eating(ch);
-    
-    STATE(d) = CON_PLAYING;
-}
-
-static char TimeMessage[] =
-"Unfortunately, Drexel has required that we not accept connections\n\r"
-"from mortals during the hours of 8 AM - 6 PM, Mon - Fri.  While these\n\r"
-"restrictions are in place, rent on items that are not limited has\n\r"
-"eliminated.  Please call back after 6.\n\r";
-
-int TimeCheck(struct descriptor_data* desc)
-{
-    time_t	now;
-    struct tm*	tm;
-    char* 	tstr;
-    extern int	lawful;
-    
-    if(!lawful)
-	return 0;
-    
-    if(desc->character && IS_GOD(desc->character))
-	return 0;
-    
-    time(&now);
-    tm = localtime(&now);
-    
-    if((tm->tm_wday > 0) &&	/* sunday */
-       (tm->tm_wday < 6) &&	/* saturday */
-       (tm->tm_hour > 8) &&	/* 8 AM */
-       (tm->tm_hour < 18))	/* 6 PM */
-    {
-	write(desc->descriptor, TimeMessage, sizeof(TimeMessage) - 1);
-	tstr = ctime(&now);
-	write(desc->descriptor, tstr, strlen(tstr));
-	write(desc->descriptor, "\n\r\n\r", 4);
-	return 1;
-    }
-    
-    return 0;
 }

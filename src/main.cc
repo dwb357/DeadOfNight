@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 15:12:33 $
-*  $Revision: 1.24 $
+*  $Date: 1998/02/24 00:08:50 $
+*  $Revision: 1.25 $
 */
 
 #include "config.h"
@@ -453,6 +453,9 @@ void game_loop(int s)
 	tr_start(busy_times + 0);
 	EACH_DESCRIPTOR(d_iter, point)
 	{
+	    if(point->connected == CON_IDENTD)
+		continue;
+
 	    ring_log(0, "check line from %s\n", STATE_NAME(point));
 	    if(((--point->wait <= 0) &&
 		get_from_q(&point->input, comm, sizeof(comm))) ||

@@ -5,13 +5,14 @@
 *  file: Interpreter.h , Command interpreter module.      Part of DIKUMUD *
 *  Usage: Procedures interpreting user command                            *
 *
-*  $Author: dwb $
-*  $Date: 1996/03/26 18:46:12 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:33 $
 *  $Revision: 1.8 $
 ************************************************************************* */
 
 void command_interpreter(struct char_data *ch, char *argument, int expand);
 void argument_interpreter(char *argument, char *first_arg, char *second_arg);
+void set_connected(descriptor_data* d, int state);
 void nanny(struct descriptor_data *d, const char *arg);
 int special(struct char_data *ch, int cmd, char *arg);
 int parse_name(const char* arg, char* name);

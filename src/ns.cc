@@ -4,8 +4,8 @@
 *  Usage: contains functions ns lookup and ident
 *
 *  $Author: dwb $
-*  $Date: 1997/08/24 04:04:54 $
-*  $Revision: 1.12.4.1 $
+*  $Date: 1997/09/30 01:34:03 $
+*  $Revision: 1.15 $
 **************************************************************************/
 
 #include "config.h"
@@ -29,6 +29,7 @@
 #include "util_str.h"
 #include "util_mem.h"
 #include "siteban.h"
+#include "interp.h"
 
 #define IDENT	"../bin/ident"
 
@@ -75,9 +76,6 @@ bool start_name_server(struct descriptor_data* desc, struct sockaddr_in* peer)
     
     desc->hostname = ss_make(inet_ntoa(peer->sin_addr));
     
-    if(BanCheck(desc))
-	return true;
-    
     if ((ns_proc = process_create(NULL,
 				  &name_server_died,
 				  &name_server_input,
@@ -89,7 +87,10 @@ bool start_name_server(struct descriptor_data* desc, struct sockaddr_in* peer)
 	log("Couldn't launch name server");
     }
     else
+    {
 	desc->ns_proc = ns_proc;
+	set_connected(desc, CON_IDENTD);
+    }
 
     return false;
 }
@@ -100,8 +101,11 @@ void finish_name_server(struct descriptor_data* desc)
     if(!desc)
 	return;
     
-    if(!BanCheck(desc) && desc->character)
-	update_hostname(desc);
+    if(!BanCheck(desc))
+    {
+	desc->ns_proc = NULL;
+	set_connected(desc, CON_NAME);
+    }
 }
 
 
