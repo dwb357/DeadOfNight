@@ -219,7 +219,7 @@ A deadly viper has decided you are too close!
 scales seem to turn colors with its surroundings, much like that of a
 chameleon!
 ~
-34 1314816 0 A 2
+34 1310720 0 A 2
 30 -9 -9 30d8+588 3d8+17
 -1 0 0 8
 7 7 0
@@ -1054,27 +1054,6 @@ S
 F
 
 ~
-#15928
-zor primos~
-Zor Primos~
-Zor Primos stands here memorizing spells.
-~
-He stands over 6 feet tall, and is thin with black hair and long, skinny
-beard.  He is momentarily unaware of your presence, it seems, and is
-concentrating heavily on memorization.
-~
-2 0 300 A 5
-55 -20 -20 55d8+2095 6d8+28
-4375 0
-7 7 1
-P
-generic_mage
-S
-
-~
-F
-
-~
 #15929
 pig~
 a pig~
@@ -1700,19 +1679,6 @@ A
 41 2
 L
 40
-#15915
-robe archmagi~
-the Robe of the Archmagi~
-A regal robe is hung here, fit only for an archmagi.
-~
-use~
-11 67 1033 924
-0 0 0 0
-4 175000 5000
-A
-12 40
-L
-40
 #15916
 vase antique~
 an antique vase~
@@ -2331,7 +2297,7 @@ Shaddath Walk~
 wooden bench here for those not fond of walking or who are not able to
 walk much. Many of the townsfolk send their children her to play despite
 the objections of the Lords, knowing that the area is well-protected and
-guarded, and there's no chnce of them wandering off and getting lost. 
+guarded, and there's no chance of them wandering off and getting lost. 
 ~
 0 524288 1
 D0
@@ -4312,7 +4278,7 @@ a new sound coming from within the Keep- a horse and carriage! It is
 coming toward the gatekeep, apparently leaving. This may be your only
 chance to sneak in! The portcullis slowly begins to rise...
 ~
-0 524800 -1 32 16002 2 32 5
+0 524800 -1 32 16002 3 32 5
 D2
 ~
 ~
@@ -4732,7 +4698,7 @@ D3
 D0
 ~
 ~
-0 0 222
+0 0 16048
 S
 #16023
 Northeast Corner of Ka'Heen~
@@ -5284,7 +5250,7 @@ D4
 D2
 ~
 ~
-0 0 196
+0 0 16022
 S
 #16049
 Upper Northeast Tower~
@@ -5987,7 +5953,7 @@ S
 16019 1 210 1292 260 1342
 16020 1 440 1292 490 1342
 16021 1 513 1292 563 1342
-16022 1 513 1424 563 1474
+16022 1 513 1393 563 1443
 16023 1 513 1567 563 1617
 16024 1 594 1567 644 1617
 16025 1 705 1567 755 1617
@@ -6063,8 +6029,8 @@ S
 %s I only deal with fresh fruits.~
 %s Are you sure you have enough to pay for it?~
 %s I just don't have the money today, hon.~
-%s Why, thank you!  Here's %d coins for you.~
 %s That'll be %d coins, please.  Hope you enjoy it!~
+%s Why, thank you!  Here's %d coins for you.~
 1
 0
 15910
@@ -6092,8 +6058,8 @@ S
 %s Too bad, hon, I just can't use it today.~
 %s And were you planning on paying me for that?~
 %s I'm fresh outta money today, hon!~
-%s That's mighty nice of you!  Here, take these %d coins.~
 %s I'll take those %d coins, and do come again!~
+%s That's mighty nice of you!  And here, take these %d coins.~
 1
 0
 15911
@@ -6109,7 +6075,7 @@ S
 15887
 15888
 15889
-1.1
+1.2
 0.8
 11
 0
@@ -6121,8 +6087,8 @@ S
 %s Only the finest clothes here!~
 %s I'm sorry, but I do not accept credit.  Cash only.~
 %s I haven't had a sale yet today, come back later!~
+%s Thank you, and do spread the word of our fine products!~
 %s I know just the person who could use this!  Here's %d coins.~
-%s Thank you, and do spread the word of our fine products.~
 1
 0
 15912
@@ -6150,8 +6116,8 @@ S
 %s It's awfully pretty, but what could I use it for?~
 %s Let me count again.  Are you sure you had enough?~
 %s Aww, sweetie, I just can't today.~
+%s Thank you, and please use it carefully!~
 %s Thank you so much!  I've been looking all over for this!~
-%s Please use it carefully.  Thank you!~
 1
 0
 15914
@@ -6179,8 +6145,8 @@ S
 %s Only the freshest baked goods in town here!~
 %s Now, now, how were you gonna pay for that?~
 %s Darnitall, I left my purse at home.~
-%s I just might try one of those!  Here's %d coins for it.~
 %s Hope you enjoy!~
+%s I just might try one of those!  Here's %d coins for it.~
 1
 0
 15915
@@ -6208,8 +6174,8 @@ S
 %s Hey, only the finest wines in the land here!~
 %s No credit here!~
 %s Don't have my purse, catch you next time?~
-%s I think I might just try this.  Here's %d coins for it.~
 %s Don't drink it all at one time, now, you hear?~
+%s I think I might just try this.  Here's %d coins for it.~
 0
 0
 15916
@@ -6237,8 +6203,8 @@ S
 %s Only the finest quality genuine antiques in this shop!~
 %s How you gonna pay for that, laddie?~
 %s Let me make a bit of money first.~
-%s That's mighty nice of you.  Here's %d coins.~
 %s Thank you now!~
+%s That's mighty nice of you.  Here's %d coins.~
 1
 0
 15918
@@ -6266,8 +6232,8 @@ S
 %s Only the finest leather goods in the land here!~
 %s Hey, you ain't got the cash, do you?!~
 %s Lemme make a sale real quick first.~
-%s Why, thanks!  Here's %d coins.~
 %s See you 'round!~
+%s Why, thanks!  Here's %d coins.~
 0
 0
 15919
@@ -6341,7 +6307,7 @@ M 0     15887     1     15952    polar bear
 M 0     15888     3     15952    penguin
 M 0     15889     1     15957    Chef Beauyardie
 M 0     15890     1     15974    Javon Goldtooth
-G 1     15911     0          gloves of pickpocketing
+E 1     15911     0     9    gloves of pickpocketing
 M 0     15891     1     15970    Dustin Spurhassle
 E 1     15912     0     8    boots of stealth
 M 0     15892     5     15963    gnomish hireling
@@ -6462,35 +6428,24 @@ G 5     15924     999          leather hat
 M 0     15920     1     15919    Angus Blackhand
 M 0     15921     1     15920    Anheiser the Barkeep
 M 0     15922     1     15921    Mariott the Innkeeper
-M 0     15923     10     15877    peacekeeper
-M 0     15923     10     15884    peacekeeper
-M 0     15923     10     15892    peacekeeper
-M 0     15923     10     15900    peacekeeper
-M 0     15923     10     15908    peacekeeper
-M 0     15923     10     15925    peacekeeper
-M 0     15923     10     1060    peacekeeper
-M 0     15923     10     1069    peacekeeper
-M 0     15923     10     1074    peacekeeper
-M 0     15923     10     15897    peacekeeper
-M 0     15924     5     1076    townsman
-M 0     15924     5     1078    townsman
+M 0     15923     7     15877    peacekeeper
+M 0     15923     7     15884    peacekeeper
+M 0     15923     7     15892    peacekeeper
+M 0     15923     7     15900    peacekeeper
+M 0     15923     7     15908    peacekeeper
+M 0     15923     7     15925    peacekeeper
+M 0     15923     7     15897    peacekeeper
 M 0     15924     5     15894    townsman
 M 0     15924     5     15923    townsman
 M 0     15924     5     15885    townsman
-M 0     15925     5     1077    townswoman
-M 0     15925     5     1079    townswoman
 M 0     15925     5     15892    townswoman
 M 0     15925     5     15899    townswoman
 M 0     15925     5     15881    townswoman
-M 0     15926     5     1076    child
-M 0     15926     5     1079    child
 M 0     15926     5     15883    child
 M 0     15926     5     15889    child
 M 0     15926     5     15898    child
 M 0     15927     1     15916    Lunk the Aged
-E 1     1054     0     13    fur loincloth
-M 0     15928     1     1059    Zor Primos
-G 1     1055     0          robe of the archmagi
+E 1     15914     0     13    fur loincloth
 *                      livestock store
 M 0     15929     1     15913    pig
 M 0     15930     1     15913    cow
