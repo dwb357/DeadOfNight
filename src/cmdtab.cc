@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/04 22:56:29 $
-*  $Revision: 1.104 $
+*  $Date: 2002/11/10 02:22:55 $
+*  $Revision: 1.105 $
  */
 
 #include "system.h"
@@ -541,6 +541,7 @@ command_info cmd_list[] = {
     { "legendlist", 461, WHILE_DEAD, do_legendlist, 0, 0 },
     { "isay", 462, WHILE_RESTING | whMounted | whFighting | whBusy , do_comm, 2, 0 },
     { "osay", 463, WHILE_RESTING | whMounted | whFighting | whBusy , do_comm, 2, 0 },
+    { "secho", 464, WHILE_DEAD, do_echo, 1, GCMD_BASIC2 },
 
     { (const char*) 0 }
 };

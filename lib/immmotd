@@ -3,6 +3,8 @@
 				   
 	      ** ALL PAGES MUST BE ANSWERED PROMPTLY **
 
+  Added new command secho - echo to a single target.
+  echo now supports \ escaping and ` for a newline.
   Pages should be working again now, deal with 'em.
   NEW COMMAND -- notes -- see the help page, KNOW IT, USE IT
   Fixed the bug preventing at 3 <command> from working if 3 was aliased.

@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/10 09:59:27 $
-*  $Revision: 1.230 $
+*  $Date: 2002/11/11 11:47:56 $
+*  $Revision: 1.231 $
 ************************************************************************* */
 
 #include "system.h"
@@ -593,28 +593,74 @@ void do_emote(COMMAND_ARGS) {
     }
 }
 
+// function for expanding echo/secho/system input.
+void echo_expand(const char* buf,char* outbuf, int size) {
+    const char* ptr=buf;
+    char* ptr2=outbuf;
+    while(*ptr != '\0' && size >1) {
+        if (*ptr == '\\') {
+            ptr++;
+            if (*ptr != '\0') {
+                *ptr2++ = *ptr++;
+                size--;
+            }
+        } else if (*ptr == '`') {
+            *ptr2++ = '\n';
+            size--;
+            if (size<=1)
+                continue;
+            *ptr2++ = '\r';
+            size--;
+            ptr++;
+        } else {
+            *ptr2++ = *ptr++;
+            size--;
+        }
+    }
+    *ptr2= '\0';
+}
 
 
 void do_echo(COMMAND_ARGS)
 {
     char buf[MAX_INPUT_LENGTH + 3];
+    char outbuf[MAX_INPUT_LENGTH*3];
+
+    if (cmd==464) {
+        argument=one_argument(argument,buf);
+
+        while(isspace(*argument))
+            argument++;
+                
+        char_data* victim;
+        if ((*buf != '\0') && ((victim = get_char(buf))!=NULL)) {
+            snprintf(buf,sizeof(buf),"%s\n\r", argument);
+            echo_expand(buf,outbuf,sizeof(outbuf));
+            send_to_char(outbuf, victim);
+            send_to_char("Ok.\n\r", ch);
+        } else {
+            send_to_char("secho who??\n\r", ch);
+        }
+        return;
+    }
+    
+    // must be echo ...
 
     while(isspace(*argument))
         argument++;
-
+        
     snprintf(buf,sizeof(buf),"%s\n\r", argument);
+    echo_expand(buf,outbuf,sizeof(outbuf));
     if(!IS_SET(ch->flags, PLR_ECHO))
-	send_to_room_except(buf, ch->in_room, ch);
+        send_to_room_except(outbuf, ch->in_room, ch);
     else
-	send_to_room(buf,ch->in_room);
+        send_to_room(outbuf,ch->in_room);
     send_to_char("Ok.\n\r", ch);
 }
 
 void do_system(COMMAND_ARGS) {
-    char buf[256];
-
-    if (IS_NPC(ch))
-        return;
+    char buf[MAX_INPUT_LENGTH + 5];
+    char outbuf[MAX_INPUT_LENGTH*3];
 
     while(isspace(*argument))
         argument++;
@@ -623,7 +669,8 @@ void do_system(COMMAND_ARGS) {
         send_to_char("That must be a mistake...\n\r", ch);
     else	{
         snprintf(buf,sizeof(buf),"\n\r%s\n\r", argument);
-        send_to_all_regardless(buf);
+        echo_expand(buf,outbuf,sizeof(outbuf));
+        send_to_all_regardless(outbuf);
     }
 }
 
