@@ -6,8 +6,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/06/29 20:43:11 $						  *
-*  $Revision: 1.19 $							  *
+*  $Date: 1999/07/20 05:59:42 $						  *
+*  $Revision: 1.20 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -145,7 +145,7 @@ void another_hour(int mode)
 	    break;
 #endif
 	case 7 :		// daylight used to begin here.
-	    ;
+	    break;
 	case 8 :
 	    weather_info.sunlight = SUN_LIGHT;
 	    switch_light(SUN_LIGHT);
