@@ -1,6 +1,9 @@
-DEAD OF NIGHT NEWS                               Updated:  21 Oct 2002
+DEAD OF NIGHT NEWS                               Updated:  27 Oct 2002
 
 			    ** Changes **
++  Item levels have been updated.  The item level will now display as
+   the miniumum level required to wear the object.  Some items had
+   erroneous levels which have been fixed.
 +  Weapon spells have improved somewhat.
 +  The long-standing problem with losing affects you have from
    multiple sources has been fixed.
@@ -12,8 +15,6 @@ DEAD OF NIGHT NEWS                               Updated:  21 Oct 2002
 +  For those who have them, save rooms are now a tiny bit less
    dangerous, caution should still apply.
 +  Fireshield now scraps like it was supposed to.
-+  Channel emotes are now targetable, as per normal emotes.  See help 
-   emote for details.
 +  Remember, balance changes are constant.  Be careful out there.
 +  Read help rules.
 

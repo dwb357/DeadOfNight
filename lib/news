@@ -1,5 +1,10 @@
 			  Dead of Night News
-			 Updated: 10/21/2002
+			 Updated: 10/27/2002
+
+Changes as of 10/27/02
+1)  Item levels have been updated.  The item level will now display as
+    the miniumum level required to wear the object.  Some items had
+    erroneous levels which have been fixed.
 
 Changes as of 10/21/02
 1)  The long-standing problem with losing affects you have from
