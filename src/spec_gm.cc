@@ -2,8 +2,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
  *  $Author: sedmonds $
- *  $Date: 2001/11/16 04:09:33 $
- *  $Revision: 1.38 $
+ *  $Date: 2001/11/24 06:52:50 $
+ *  $Revision: 1.39 $
  */
 
 #include "config.h"
@@ -91,10 +91,11 @@ int GuildMaster(struct char_data* mast, struct char_data* ch,
 		    arg++;
 		if(!*arg)
 		    ShowPracs(ch, max, clss);
-		else
+		else {
 // unhide the character (since practice command not unhiding them)
 		    unhide(ch);
 		    PracSpell(ch, max, clss, arg);
+		    }
 		break;
 	    }
 	    return TRUE;
