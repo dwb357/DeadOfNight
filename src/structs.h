@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:43 $
-*  $Revision: 1.102 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -102,7 +102,7 @@ class game_data {
 protected:
     game_data(bool iStack = false) {
         game_hash.insert(pair<long,game_data*>(currentMax,this));
-        mGlobalIdent=currentMax;
+        mIdent=currentMax;
         currentMax++;
         mLive = true;
         mStack = iStack;
@@ -127,9 +127,11 @@ public:
     bool	stack(void) const {
         return mStack;
     }
-    GAMEDATA GlobalIdent() const{
-        return mGlobalIdent;
+    GAMEDATA Ident() const{
+        return mIdent;
     }
+    const sstring_t&	StrIdent(void) const;
+
     virtual void affect_modify(byte loc, long mod, long bitv, bool add);
     static long currentMax;
     static map<GAMEDATA, game_data*> game_hash;
@@ -144,9 +146,10 @@ public:
     list<affected_type*> affected;
 
 private:
-    GAMEDATA	mGlobalIdent;
+    GAMEDATA	mIdent;
     bool	mLive;
     bool	mStack;
+    sstring_t	mStrIdent;
 };
 
 class obj_data;
@@ -213,7 +216,7 @@ typedef std::vector<GAMEDATA>	GAMEDATAS;
 #define EACH_FOLLOWER(ch, follower)					\
 {									\
     GAMEDATAS	__list = ch->followers;					\
-    GAMEDATA __tempIdent = ch->Ident();				\
+    GAMEDATA __tempIdent = ch->Ident();					\
     for(GAMEDATAS::iterator __it = __list.begin() ; __it != __list.end() ; ++__it) \
     {									\
 	char_data* follower = FindChar(*__it);				\
@@ -349,8 +352,6 @@ public:
 
     vector<SpecialProc>	specials;
 
-    GAMEDATA		Ident(void) const;
-
 private:
     void clear(void);
 };
@@ -421,9 +422,6 @@ public:
     };
     const char *GetName(void) const {
         return name.c_str();
-    };
-    GAMEDATA Ident() const {
-        return GlobalIdent();
     };
     void affect_modify(byte loc, long mod, long bitv, bool add);
 
@@ -686,8 +684,6 @@ public:
 
     vector<SpecialProc>		specials;
 
-    GAMEDATA			Ident(void) const;
-
     sstring_t			notes;
 
 private:
@@ -773,10 +769,6 @@ public:
     int pwd_attempt;
     int auth_state;		// how authorized are they
     process_t*	ns_proc;
-
-    int Ident(void) const {
-        return GlobalIdent();
-    }
 
 };
 

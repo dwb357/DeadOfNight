@@ -582,7 +582,7 @@ void do_emote(COMMAND_ARGS) {
     if(!*argument)
         send_to_char("Yes.. But what?\n\r", ch);
     else {
-        snprintf(buf,sizeof(buf),"~#c%ld %s", ch->Ident(), escape(argument));
+        snprintf(buf,sizeof(buf),"~%s %s", ch->StrIdent().c_str(), escape(argument));
         sub_write(buf, ch, false, TO_ROOM);
         if(IS_SET(ch->flags, PLR_ECHO)) {
             snprintf(buf, sizeof(buf), "%s %s", GET_NAME(ch).c_str(), escape(argument));
@@ -1192,7 +1192,7 @@ void do_stat(COMMAND_ARGS) {
 
         sb.append("\n\r");
 
-        sb.printf("Unique ID: #c%ld\n\r", k->Ident());
+        sb.printf("Unique ID: %s\n\r", k->StrIdent().c_str());
 
         if (!IS_MOB(k))
             sb.printf("File version: %d", k->file_version);
@@ -1474,7 +1474,7 @@ void do_stat(COMMAND_ARGS) {
         sb.append(buf2);
         sb.append("\n\r");
 
-        sb.printf("Unique ID: #o%ld\n\r", j->Ident());
+        sb.printf("Unique ID: %s\n\r", j->StrIdent().c_str());
 
         sb.printf("Short description: %s\n\rLong description:\n\r%s\n\r",
                   (OBJ_SHORT(j) ? OBJ_SHORT(j).c_str() : "None"),
@@ -2588,7 +2588,7 @@ void do_make(COMMAND_ARGS) {
 	act("$n has summoned $N from the ether!", false, ch, 0, mob, TO_ROOM);
 	print_ch(ch, "You load %s.", GET_NAME(mob).c_str());
 	if(IS_SET(ch->flags, PLR_UID_WHERE))
-	    print_ch(ch, " (#c%ld)\n", mob->GlobalIdent());
+	    print_ch(ch, " (%s)\n", mob->StrIdent().c_str());
 	else
 	    print_ch(ch, "\n");
     } else if (is_abbrev(type, "object")) {
@@ -2650,7 +2650,7 @@ void do_make(COMMAND_ARGS) {
 	act("$n grabs $p from nothingness!", false, ch, obj, 0, TO_ROOM);
 	print_ch(ch, "You now have %s.", OBJ_SHORT(obj).c_str());
 	if(IS_SET(ch->flags, PLR_UID_WHERE))
-	    print_ch(ch, " (#o%ld)\n", obj->GlobalIdent());
+	    print_ch(ch, " (%s)\n", obj->StrIdent().c_str());
 	else
 	    print_ch(ch, "\n");
     } else if (is_abbrev(type, "room")) {

@@ -714,7 +714,7 @@ void affected_type::init(
     assert(holder_in);
 
     m_holder = 0;
-    m_caster = caster_in ? caster_in->GlobalIdent() : 0;
+    m_caster = caster_in ? caster_in->Ident() : 0;
     m_type = aff_type;
 
     if(mana_cost_in &&
@@ -764,7 +764,7 @@ void affected_type::set_affects(int count_in, raw_affect* affs) {
 void affected_type::apply(game_data* ch) {
     ch->affected.push_front(this);
 
-    m_holder = ch->GlobalIdent();
+    m_holder = ch->Ident();
 
     affect();
 }
@@ -793,8 +793,8 @@ void affected_type::remove(void) {
 
 void affected_type::transfer(game_data* to, game_data* from) {
     // move the caster if need be
-    if(from && m_caster == from->GlobalIdent())
-        m_caster = to->GlobalIdent();
+    if(from && m_caster == from->Ident())
+        m_caster = to->Ident();
 
     // unaffect the old char
     remove();

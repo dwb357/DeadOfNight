@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:55 $
-*  $Revision: 1.27 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -344,11 +344,7 @@ void pre_lesser_gate(char_data* ch, char_data* vict)
 	do_comm(ch, buf, 416);
     }
 
-    {
-	char buf[32];
-	snprintf(buf, sizeof(buf), " #c%ld", vict->Ident());
-	do_gateway(ch, buf, 383);
-    }
+    do_gateway(ch, vict->StrIdent(), 383);
 
     command_interpreter(ch, "enter gate", false);
 

@@ -2060,7 +2060,7 @@ char *numbered_person(char_data *ch,
 
 static void do_where_person(char_data *ch, char_data *person, string_block *sb) {
     if( IS_SET(ch->flags, PLR_UID_WHERE))
-        sb->printf("{#c%-7ld} - ", person->Ident());
+        sb->printf("{%-9.9s} - ", person->StrIdent().c_str());
     sb->printf("%-23s- %s ", PERS(person, ch).c_str(),
                (person->in_room > -1 ? real_roomp(person->in_room)->name.c_str() : "Nowhere"));
 
@@ -2076,7 +2076,7 @@ static void do_where_object(char_data *ch, obj_data *obj, int recurse,
     obj_data* container;
     char buf[MAX_STRING_LENGTH];
     if( IS_SET(ch->flags, PLR_UID_WHERE))
-        sb->printf("{#o%-7ld} - ", obj->Ident());
+        sb->printf("{%-9.9s} - ", obj->StrIdent().c_str());
     if (obj->in_room != NOWHERE) { /* object in a room */
         sb->printf("%-30s- %s [%d]",
                    OBJ_SHORT(obj).c_str(),
@@ -2135,7 +2135,7 @@ void do_where(COMMAND_ARGS) {
                     if (tmp_char->orig) /* If switched */
                     {
                         if( IS_SET(ch->flags, PLR_UID_WHERE))
-                            sb.printf("{#c%-7ld} - ", tmp_char->Ident() );
+                            sb.printf("{%-9.9s} - ", tmp_char->StrIdent().c_str() );
                         sb.printf("%-20s - %s [%ld] In body of %s.\n\r",
                                   GET_REAL_NAME(tmp_char).c_str(),
                                   real_roomp(tmp_char->in_room)->name.c_str(),
@@ -2143,7 +2143,7 @@ void do_where(COMMAND_ARGS) {
                                   GET_NAME(tmp_char).c_str());
                     } else if (GET_TRUST(ch) >= tmp_char->invis_level) {
                         if( IS_SET(ch->flags, PLR_UID_WHERE))
-                            sb.printf("{#c%-7ld} - ", tmp_char->Ident()
+                            sb.printf("{%-9.9s} - ", tmp_char->StrIdent().c_str()
 );
                         sb.printf("%-20s - %s [%ld]\n\r",
                                   GET_REAL_NAME(tmp_char).c_str(),

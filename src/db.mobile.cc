@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:36 $
-*  $Revision: 1.101 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -635,11 +635,6 @@ void ComputeExp(char_data* mob) {
     GET_EXP(mob) = (experience_t) base;
 }
 
-
-GAMEDATA char_data::Ident(void) const {
-
-    return GlobalIdent();
-}
 
 void char_data::clear(void) {
     int i;

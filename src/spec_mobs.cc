@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 07:00:05 $
-*  $Revision: 1.142 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -3606,7 +3606,7 @@ bool caster_for_hire(char_data* targ, char_data *ch,
     GET_GOLD(ch) -= cost;
 
     /* last but not least, cast it */
-    snprintf(buf, sizeof(buf),  " '%s' #c%ld", (const char*) info->name, ch->Ident());
+    snprintf(buf, sizeof(buf),  " '%s' %s", info->name, ch->StrIdent().c_str());
     do_cast(targ, buf, 0);
 
     return true;

@@ -4,9 +4,9 @@
 /* ************************************************************************
  * Copyright 1995-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:15:02 $
-*  $Revision: 1.62 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -633,10 +633,10 @@
 #define INSTRUMENT_PERCUSSION	4
 
 /* data type (game_data) */
-#define DATATYPE_OBJ	0
-#define DATATYPE_CHAR	1
-#define DATATYPE_ROOM	2
-#define DATATYPE_DESC   3
+#define DATATYPE_OBJ	'o'
+#define DATATYPE_CHAR	'c'
+#define DATATYPE_ROOM	'r'
+#define DATATYPE_DESC   'd'
 
 /* data files used by the game system */
 #define WORLD_FILE        "tinyworld.wld" /* room definitions           */

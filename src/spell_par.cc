@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:43 $
-*  $Revision: 1.75 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -806,7 +806,7 @@ bool has_an_affect_of_chars(const char_data* ch, const game_data* targ) {
     list<affected_type*>::const_iterator      aff;
    
     for(aff = targ->affected.begin() ; aff !=targ->affected.end(); aff++) {
-        if(ch->GlobalIdent() == (*aff)->caster_id()) {
+        if(ch->Ident() == (*aff)->caster_id()) {
             return true;
         }
     }
@@ -867,7 +867,7 @@ void do_dispel(COMMAND_ARGS) {
     type = 0;
     bool progressed=false;
     for(aff = tar->affected.begin() ; aff != tar->affected.end(); aff++) {
-        if(((*aff)->caster_id() == ch->GlobalIdent()) && (*aff)->mana_cost() &&
+        if(((*aff)->caster_id() == ch->Ident()) && (*aff)->mana_cost() &&
                 ((snum == -1) || (snum == (*aff)->type()))) {
             char buf[256];
             progressed=true;
@@ -893,7 +893,7 @@ void show_ongoing(char_data* ch, game_data* vict,
 class RoomOngoingMana : public RoomIterator
 {
 public:
-    RoomOngoingMana(char_data* ch) : mChar(ch->GlobalIdent()), mSum(0) {}
+    RoomOngoingMana(char_data* ch) : mChar(ch->Ident()), mSum(0) {}
 
     bool operator()(room_data* rp)
     {
@@ -927,7 +927,7 @@ void do_ongoing_mana(COMMAND_ARGS)
 
     EACH_CHARACTER(targ) {
         for(aff = targ->affected.begin() ; aff !=targ->affected.end(); aff++) {
-            if(ch->GlobalIdent() == (*aff)->caster_id()) {
+            if(ch->Ident() == (*aff)->caster_id()) {
                 show_ongoing(ch, (*aff)->holder(), (*aff)->type(), (*aff)->mana_cost());
                 total += (*aff)->mana_cost();
             }
@@ -935,7 +935,7 @@ void do_ongoing_mana(COMMAND_ARGS)
     } END
     EACH_OBJECT(targ) {
         for(aff = targ->affected.begin() ; aff !=targ->affected.end(); aff++) {
-            if(ch->GlobalIdent() == (*aff)->caster_id()) {
+            if(ch->Ident() == (*aff)->caster_id()) {
                 show_ongoing(ch, (*aff)->holder(), (*aff)->type(), (*aff)->mana_cost());
                 total += (*aff)->mana_cost();
             }

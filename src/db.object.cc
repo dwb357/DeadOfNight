@@ -471,11 +471,6 @@ obj_data *create_money(int amount ) {
     return obj;
 }
 
-GAMEDATA obj_data::Ident(void) const {
-    return GlobalIdent();
-}
-
-
 void obj_data::clear(void) {
 
     item_number = -1;
@@ -602,8 +597,8 @@ void weight_change_object(obj_data *obj, int weight)
     if(obj->weight < 1)
     {
 	obj->weight = 1;
-        print_log("Bad weight change on an object %s #%d #o%ld",
-		  obj->GetName(), ObjVnum(obj), obj->GlobalIdent());
+        print_log("Bad weight change on an object %s #%d %s",
+		  obj->GetName(), ObjVnum(obj), obj->StrIdent().c_str());
     }
 
     if(NULL != (tmp_obj = FindObject(obj->in_obj)))
@@ -629,8 +624,8 @@ void contweight_change_object(obj_data *obj, int weight)
     if(obj->cont_weight < 0)
     {
 	obj->cont_weight = 0;
-        print_log("Bad cont_weight change on an object %s #%d #o%ld",
-		  obj->GetName(), ObjVnum(obj), obj->GlobalIdent());
+        print_log("Bad cont_weight change on an object %s #%d %s",
+		  obj->GetName(), ObjVnum(obj), obj->StrIdent().c_str());
     }
 
     if(NULL != (tmp_obj = FindObject(obj->in_obj)))
@@ -827,8 +822,8 @@ obj_data::obj_data(DOMElement* node)
     }
     else if(getIntAttribute(node, "type", type_flag) != type_flag)
     {
-        print_slog("%s: Object changed type: #o%ld",
-		   OBJ_NAME(this).c_str(), Ident());
+        print_slog("%s: Object changed type: %s",
+		   OBJ_NAME(this).c_str(), StrIdent().c_str());
     }
     else
     {

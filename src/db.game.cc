@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:45 $
-*  $Revision: 1.12 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -30,7 +30,7 @@ game_data::~game_data(void) {
             delete aff;
     }
 
-    game_hash.erase(mGlobalIdent);
+    game_hash.erase(mIdent);
     if(!mLive)
         delete_list.erase(this);
 }
@@ -42,6 +42,17 @@ void game_data::kill(void) {
     }
 }
 
+const sstring_t& game_data::StrIdent(void) const {
+    if(mStrIdent == "")
+    {
+	char		buf[32];
+
+	snprintf(buf, sizeof(buf), "#%c%ld", type(), Ident());
+	const_cast<game_data*>(this)->mStrIdent = buf;
+    }
+
+    return mStrIdent;
+}
 
 descriptor_data::descriptor_data(bool stack_in)
         : game_data(stack_in) {
