@@ -1,4 +1,9 @@
 create CGuild
+	number	1
+	name	"Immortals"
+	master	"Malice"
+end
+create CGuild
 	number 	12
 	name	"Builders"
 	master	"Mbuna"
