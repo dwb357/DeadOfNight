@@ -5,7 +5,7 @@ endif
 DIRS = src utils lib dbedit
 
 install:
-	test -d bin || install -d bin
+	install -d bin log
 	make -C src install
 	make -C utils install
 	make -C lib install
