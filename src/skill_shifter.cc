@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/09 05:39:37 $
-*  $Revision: 1.43 $
+*  $Date: 1998/11/09 19:54:15 $
+*  $Revision: 1.44 $
 */
 #include "config.h"
 
@@ -232,7 +232,7 @@ void do_melt(struct char_data *ch, char *arg, int cmd)
   }
 
   if (GET_GOLD(mob)>0) {
-    obj_to_room(create_money(GET_GOLD(mob)), mob->in_room);
+    obj_to_room(create_money(GET_GOLD(mob)), ch->in_room);
     GET_GOLD(mob)=0;
   }
 
