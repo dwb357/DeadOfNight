@@ -4,6 +4,12 @@ create CGuild
 	master		"Malice"
 end
 create CGuild
+	number		2
+	name		"Black-Furies"
+	master		"Lilian"
+	entry		10
+end
+create CGuild
 	number		3
 	name		"SOLARIAN"
 	master		"Stormy"
@@ -23,7 +29,7 @@ create CGuild
 end
 create CGuild
 	number		6
-	name		"Natural Order"
+	name		"Natural-Order"
 	master		"Essex"
 	entry		15
 end
