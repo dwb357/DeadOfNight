@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/12/04 04:38:23 $
-*  $Revision: 1.122 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.123 $
 */
 
 #include "config.h"
@@ -2608,16 +2608,12 @@ int constrictor_snake(char_data* targ, char_data *ch, OccurType type,
     if (!AWAKE(targ))
         return (FALSE);
 
-// not fighting, then we do nothin
-    if( (type != occurCombat && type != occurBindAction ) 
-	|| !targ->fighting )
+    if( !targ->fighting )
 	return (FALSE);
 
-// make a victim of whoever it is we're fighting
     if (!(vict = FindChar(targ->fighting)))
         return (FALSE);
 
-// get off our ass, if necessary
     if(GET_POS(targ)<POSITION_STANDING) {
         if (IS_PC(targ))
             return (FALSE);
@@ -2625,44 +2621,49 @@ int constrictor_snake(char_data* targ, char_data *ch, OccurType type,
         return (TRUE);
     }
 
-   if (type == occurBindAction ) {
-     if( vict->binded_by && targ->binding == vict ) {
-// if its already bound, constrict it.
-        dam=dice(GET_MAX_LEVEL(targ), 10);
-
-        send_to_char("You contract...\n\r", targ);
-        act("$n contracts...",TRUE,targ,0,0,TO_ROOM);
-        if (saves_spell(vict, SAVING_SPELL, 0))
-          dam/=2;
-
-        damage(targ, vict, dam, SKILL_CONTRACT, NULL);
-        return (TRUE);
-     }
-     print_log("BindAction: mob->fighting not mob->binded");
-     return (FALSE);
-   }
-
-// someone else beat us to it, we can't wrap em up :(
-    if( vict->binded_by && vict->binded_by != targ)
-	return (FALSE);
+    switch (type) {
+	case (occurCombat):
+	  if( vict->binded_by && vict->binded_by != targ)
+	    return (FALSE);
 
 // if we're not bound to the victim, try to bind around the victim
-    if( !targ->binding && !vict->binded_by && ( number( 1, 5 ) >= 4 ) ) {
-      if (NewSkillSave(targ, vict, SKILL_BIND, 0, IMM_HOLD)) {
-        act("You try to wrap yourself around $N but $E throws you off!",FALSE,targ,0,vict,TO_CHAR);
-        act("$n tries to wrap around you but you throw $m off!",FALSE,targ,0,vict,TO_VICT);
-        act("$n tries to wrap around $N but gets thrown off!",TRUE,targ,0,vict,TO_ROOM);
-        SET_POS(targ, POSITION_SITTING);
-	}
-      else {
-	act("You manage to wrap yourself around $N!",FALSE,targ,0,vict,TO_CHAR);
-	act("$n manages to wrap $mself around you!",FALSE,targ,0,vict,TO_VICT);
-	act("$n wraps $mself around $N!",TRUE,targ,0,vict,TO_ROOM);
+	  if( !targ->binding && !vict->binded_by && ( number( 1, 5 ) >= 4 ) ) {
+	    if (NewSkillSave(targ, vict, SKILL_BIND, 0, IMM_HOLD)) {
+	      act("You try to wrap yourself around $N but $E throws you off!",FALSE,targ,0,vict,TO_CHAR);
+	      act("$n tries to wrap around you but you throw $m off!",FALSE,targ,0,vict,TO_VICT);
+	      act("$n tries to wrap around $N but gets thrown off!",TRUE,targ,0,vict,TO_ROOM);
+	      SET_POS(targ, POSITION_SITTING);
+	      }
+	    else {
+	      act("You manage to wrap yourself around $N!",FALSE,targ,0,vict,TO_CHAR);
+	      act("$n manages to wrap $mself around you!",FALSE,targ,0,vict,TO_VICT);
+	      act("$n wraps $mself around $N!",TRUE,targ,0,vict,TO_ROOM);
+ 
+	      targ->binding=vict;
+	      vict->binded_by=targ;
+	    }
+	    return (TRUE);
+	  }
 
-        targ->binding=vict;
-        vict->binded_by=targ;
-        }
-      return (TRUE);
+	  break;
+	case (occurBindAction):
+	  if( vict->binded_by && targ->binding == vict ) {
+// if its already bound, constrict it.
+	    dam=dice(GET_MAX_LEVEL(targ), 10);
+
+	    send_to_char("You contract...\n\r", targ);
+	    act("$n contracts...",TRUE,targ,0,0,TO_ROOM);
+	    if (saves_spell(vict, SAVING_SPELL, 0))
+	      dam/=2;
+
+	    damage(targ, vict, dam, SKILL_CONTRACT, NULL);
+	    return (TRUE);
+	  }
+	  print_log("BindAction: mob->fighting not mob->binded");
+	  return (FALSE);
+	  break;
+	default:
+	  return (FALSE);
     }
     return (FALSE);
 }
@@ -2890,6 +2891,9 @@ int web_slinger(char_data* targ, char_data *ch,
 	StandUp(targ);
 	return (TRUE);
     }
+
+    if( number(0,5) <= 4 )
+	return (FALSE);
 
     act("$n throws sticky webs at $N!", TRUE, targ, 0, vict, TO_NOTVICT);
     act("$n throws sticky webs at you!", TRUE, targ, 0, 0, TO_VICT);
