@@ -1,18 +1,6 @@
-#OBJECTS
-#386
-banzai key~
-A skeleton key~
-A large key made of bone.
-~
-~
-18 268435456 16385 0
-0 0 0 0
-1 0 0
-L
-122
 #MOBILES
 #358
-The Burly Construction Worker's Receptionist~
+the burly construction worker's receptionist~
 the receptionist~
 A petite lady is here waiting to take you to your room.
 ~
@@ -25,6 +13,12 @@ of silver.
 7 7 2
 P
 receptionist -limited=20 -builder
+S
+
+~
+F
+
+~
 #359
 snuffleupagus~
 Snuffleupagus~
@@ -49,12 +43,12 @@ Sady~
 Sady lays here, purring contentedly.
 ~
 Through partially open eyes Sady gazes at you intently, trying to figure
-out whether your friend or foe.If your her friend and she likes you, she
-will  rub against you and purr happily. Lets hope she likes you. If
-not...oh boy, i think you might be feeling a bit of pain soon... You
+out whether your friend or foe.  If your her friend and she likes you,
+she will rub against you and purr happily.  Lets hope she likes you.  If
+not... oh boy, I think you might be feeling a bit of pain soon...  You
 glance down at her very small paws with the sharpened claws hidden within
-and shiver nervously... Guess its her choice though. Let's hope she likes
-you! 
+and shiver nervously...  Guess its her choice though.  Let's hope she
+likes you! 
 ~
 66 0 0 A 0
 1 20 20 1d4 1d3
@@ -71,9 +65,9 @@ nemo amazon parrot bird~
 Nemo~
 Nemo rests on his perch screeching loudly.
 ~
-Nemo is a brightly colored amazon parrot with an attitude. If he's not
+Nemo is a brightly colored amazon parrot with an attitude.  If he's not
 squawking up a storm, you might here him say 'hello' or a few other more
-colorful sayings. Anyways please don't put your fingers near him, he
+colorful sayings.  Anyways please don't put your fingers near him, he
 might just decide their food and take one off!  
 ~
 66 0 0 A 0
@@ -92,13 +86,13 @@ Tigger~
 A huge ginger tomcat lies here, purring to himself.
 ~
 Huge and fluffy, Tigger is Alicia's pet cat and looks harmless enough as
-long as his claws stay sheathed. Looking at him, you get an overwhelming
+long as his claws stay sheathed.  Looking at him, you get an overwhelming
 urge to stroke his fur and tickle his tummy.
 ~
-2 1476395140 1000 A 7
-85 -20 -20 85d8+5112 9d8+45
+2 1476395140 1000 A 8
+110 -20 -20 110d8+8633 11d8+61
 -1 0 0 13
-5 5 4 0 1059840 0
+5 5 4 0 1063936 0
 S
 
 ~
@@ -116,7 +110,30 @@ sings with all its heart.
 2 2048 0 A 4
 50 -20 -20 50d8+1721 5d8+28
 -1 0 0 10
-7 7 0
+7 7 3 0 1055744 0
+S
+
+~
+F
+
+~
+#389
+penthesilea snake~
+Penthesilea~
+A five foot boa constrictor lies entwined about its latest perch.
+~
+Elegant markings in brown and black lend an air of dignity to this great
+reptile as she wraps herself around any available object.  As her forked
+black tongue flicks from her mouth, she tastes your approach.
+~
+66 786592 0 A 7
+100 -20 -20 100d8+7115 10d8+55
+-1 0 0 8
+5 5 5 0 1048576 0
+P
+snake
+P
+generic_warrior
 S
 
 ~
@@ -134,7 +151,7 @@ A board labeled "Imm/Builders" is on the wall.
 0 0 0 0
 1000 0 0
 P
-board -builder -remove=2 -read=1 -write=1
+board -builder -remove=1 -read=0 -write=1
 #361
 rose god~
 an incredibly beautiful rose~
@@ -149,7 +166,7 @@ candy cane~
 a red and white striped candy cane~
 A red and white striped candy cane is here.
 ~
-~
+use~
 19 16 1 0
 4 4 0 0
 1 0 0
@@ -163,7 +180,7 @@ A board labeled "Builders Exchange" is on the wall.
 0 0 0 0
 1000 0 0
 P
-board -builder -remove=2 -read=0 -write=0
+board -builder -remove=1 -read=0 -write=0
 #368
 gold wedding ring~
 a gold wedding band~
@@ -178,7 +195,7 @@ dry-erase board dry erase~
 the dry-erase board~
 A white dry erase board with a black marker hangs from this wall.
 ~
-~
+use~
 24 0 0 0
 0 0 0 0
 5000 0 0
@@ -189,7 +206,7 @@ rose flower~
 a red rose~
 A red rose with a lovely fragrence grows here.
 ~
-~
+use~
 12 16 16385 0
 0 0 0 0
 1 0 0
@@ -200,7 +217,7 @@ board notes noteboard~
 Alicia's noteboard~
 A large board with lots of sticky yellow notes stuck to it stands here.
 ~
-~
+use~
 24 268435560 0 0
 0 0 0 0
 1 0 0
@@ -217,6 +234,26 @@ A board labeled "Imm Quest" is on the wall.
 1000 0 0
 P
 board -read=1 -write=1
+#386
+banzai key~
+A skeleton key~
+A large key made of bone.
+~
+use~
+18 268435456 16385 0
+0 0 0 0
+1 0 0
+L
+122
+#387
+angel apple~
+an apple for an angel~
+An exceptional apple fit for an angel's consumption lies here, misplaced.
+~
+use~
+19 0 16385 0
+4 4 0 0
+0 0 0
 #ROOMS
 #357
 Malice's Office~
@@ -256,7 +293,7 @@ D5
 S
 #359
 The Company Library~
-You enter a quaint little room that is absolutely silent.  This looks
+  You enter a quaint little room that is absolutely silent.  This looks
 like a good place to sit and think about your area.
 ~
 0 528124 0
@@ -267,8 +304,8 @@ D2
 S
 #360
 The Board Room~
-You've entered a room with a large bulletin board on the wall.  There are
-messages from  the boss posted on the board.
+  You've entered a room with a large bulletin board on the wall.  There
+are messages from the boss posted on the board.
 ~
 0 20220 0
 D0
@@ -282,10 +319,10 @@ D1
 S
 #361
 Mbuna's Office~
-You walk into a small but elegantly decorated office.  It is dominated by
-a large oak desk that must have come from trees in the old forest north
-of Pangaea.  Behind the desk is a large leather chair that looks plush
-and soft.  On the wall behind the desk is a large portrait of Lord
+  You walk into a small but elegantly decorated office.  It is dominated
+by a large oak desk that must have come from trees in the old forest
+north of Pangaea.  Behind the desk is a large leather chair that looks
+plush and soft.  On the wall behind the desk is a large portrait of Lord
 Malice.  His evil stare appears to be keeping an eye on the builders of
 the world.
 ~
@@ -297,7 +334,7 @@ D5
 S
 #363
 The Lounge~
-You've entered a cozy lounge with a nice leather sofa and matching
+  You've entered a cozy lounge with a nice leather sofa and matching
 recliners.  There's a solid  oak coffee table to put your feet up on and
 a large message board labeled "For Builder Exchange".
 ~
@@ -309,9 +346,9 @@ D3
 S
 #364
 Orff's Office~
-This room seems to stretch into infinity.  Surely no room could be this
-large... yet you don't feel like trying to walk to a wall. The floor is a
-shiny obsidian black, yet feels exactly like plush carpeting.  A huge
+  This room seems to stretch into infinity.  Surely no room could be this
+large... yet you don't feel like trying to walk to a wall.  The floor is
+a shiny obsidian black, yet feels exactly like plush carpeting.  A huge
 black oak desk occupies the immediate floor space.  It is stack high with
 what looks like piles of black papers, but on closer examination, the
 piles are a single piece.  They just look like many different papers.
@@ -324,17 +361,18 @@ D5
 S
 #365
 Lord Calibos and Lady Katelynn's Office~
-  You enter the office of Lord Calibos and Lady Katelynn. It's a place of
-comfortable elegance. A colorful prayer rug has been placed in front of a
-mahogany desk that is shared by them.  On both sides of the desk are
-comfortable  dark green leather chairs. On the top of the desk is a 
-picture of Calibos and Kate smiling happily at each other. There is a
+  You enter the office of Lord Calibos and Lady Katelynn.  It's a place
+of comfortable elegance.  A colorful prayer rug has been placed in front
+of a mahogany desk that is shared by them.  On both sides of the desk are
+comfortable  dark green leather chairs.  On the top of the desk is a 
+picture of Calibos and Kate smiling happily at each other.  There is a
 bobby pin, gold letter opener and miscellaneous  papers they have been
-working on in a neat stack on the corner of the desk. Also on the desk is
-a bright red heart from Calibos to Kate with a simple inscription on it
-"To the light of my life, I love you." In a corner is a bird cage with a
-colorful parrot in it by the name of Nemo. Book shelves line the wall,
-opposite the desk, filled with books read and enjoyed by both of them.  
+working on in a neat stack on the corner of the desk.  Also on the desk
+is a bright red heart from Calibos to Kate with a simple inscription on
+it "To the light of my life, I love you."  In a corner is a bird cage
+with a colorful parrot in it by the name of Nemo. Book shelves line the
+wall, opposite the desk, filled with books read and enjoyed by both of
+them.  
 ~
 0 1131104 0
 D2
@@ -354,22 +392,22 @@ bank
 S
 #366
 The Bedroom~
- This room is where Katelynn and Calibos take their rest. The center of
-the room is dominated by a cherry queen size bed. It has four posts and a
-light wooden frame supporting a sheer white canopy. The bed spread is a
-layer of cream silk on white cotton. The sheets and blankets, which are
-exposed by the turned up corner of one side of the bed, are also cream
-colored.  Along one wall is a bureau with a large mirror. On the bureau
-is a sandalwood jewelry box. It is open and some light tinkling music is
-heard.  Against the far wall is a large free-standing wardrobe. Its oaken
-doors are slightly ajar.  There is an open window with a wonderful view
-of a natural pool and an ancient forest. This pool is surrounded by
-smooth rock shelves, some just below the waterline. On either side of the
-bed are matching nightstands with gold touch-lamps on them. They have
-darken shades so either side can be on without disturbing the other
-sleeper. Under each lamp is a book with a bookmark placed somewhere in
-it. One of the books is open and you peer closer trying to make out the
-words.
+  This room is where Katelynn and Calibos take their rest.  The center of
+the room is dominated by a cherry queen size bed.  It has four posts and
+a light wooden frame supporting a sheer white canopy.  The bed spread is
+a layer of cream silk on white cotton.  The sheets and blankets, which
+are exposed by the turned up corner of one side of the bed, are also
+cream colored.  Along one wall is a bureau with a large mirror. On the
+bureau is a sandalwood jewelry box.  It is open and some light tinkling
+music is heard.  Against the far wall is a large free-standing wardrobe.
+Its oaken doors are slightly ajar.  There is an open window with a
+wonderful view of a natural pool and an ancient forest.  This pool is
+surrounded by smooth rock shelves, some just below the waterline.  On
+either side of the bed are matching nightstands with gold touch-lamps on
+them.  They have darken shades so either side can be on without
+disturbing the other sleeper.  Under each lamp is a book with a bookmark
+placed somewhere in it.  One of the books is open and you peer closer
+trying to make out the words.
 ~
 0 21056 0
 D0
@@ -382,20 +420,20 @@ book~
 S
 #367
 The Gazebo~
-  An open room with two sets of glass doors. They have many small panes
-of glass. The room is white with a wood parquet floor. There are several
-comfortable wicker chairs scattered around the room, most of which are in
-a semi-circle facing the doors. The room has a small chandelier, but it
-is seldom used as sunlight floods in through the doors and lights it with
-a cheerful glow. There are some rubber plant between the two doors, their
-broad leaves creating interesting interplays of shadows on the floor. The
-large window opposite the door to the office is framed in a climbing rose
-bush. The roses are a delicate shell pink just turning white at the tip
-of the petals. The fresh scent from them fills the room. Other plants are
-placed in decorous locations about the room. In a warm square of sunlight
-rests a mostly gray cat. Her fur has patches of lighter and darker gray,
-as well as some peach and cream. She studiously ignores your presence and
-continues sunning herself.
+  An open room with two sets of glass doors.  They have many small panes
+of glass.  The room is white with a wood parquet floor.  There are
+several comfortable wicker chairs scattered around the room, most of
+which are in a semi-circle facing the doors.  The room has a small
+chandelier, but it is seldom used as sunlight floods in through the doors
+and lights it with a cheerful glow.  There are some rubber plant between
+the two doors, their broad leaves creating interesting interplays of
+shadows on the floor.  The large window opposite the door to the office
+is framed in a climbing rose bush.  The roses are a delicate shell pink
+just turning white at the tip of the petals.  The fresh scent from them
+fills the room.  Other plants are placed in decorous locations about the
+room. In a warm square of sunlight rests a mostly gray cat.  Her fur has
+patches of lighter and darker gray, as well as some peach and cream. She
+studiously ignores your presence and continues sunning herself.
 ~
 0 82520 0
 D1
@@ -405,8 +443,8 @@ D1
 S
 #368
 The Artifact Room~
-Many artifacts lay around this room.  This is where the immortals come to
-get them when it is quest time.
+  Many artifacts lay around this room.  This is where the immortals come
+to get them when it is quest time.
 ~
 0 21058 0
 D3
@@ -437,15 +475,15 @@ D5
 S
 #370
 Sensi's Room~
-As you enter Sensi's office your sense of smell is assaulted by the
-pungent odor of sulfur and brimstone. Your ears ring with the anguished
-cries of the eternally damned. Approaching closer to his desk, you see it
-is the source of the cries. Its very substance is made up of the howling 
-and tortured  souls of the lost. Your eyes scan across the walls and see
-blood-caked weapons, implements of pain and torture, and ancient tomes of
-the darkest of magic.  Against one wall a trophy cabinet is filled with
-various shriveled and decaying  mortal heads. You gasp in astonishment
-and wonder if that one could be yours........
+  As you enter Sensi's office your sense of smell is assaulted by the
+pungent odor of sulfur and brimstone.  Your ears ring with the anguished
+cries of the eternally damned.  Approaching closer to his desk, you see
+it is the source of the cries.  Its very substance is made up of the
+howling  and tortured  souls of the lost.  Your eyes scan across the
+walls and see blood-caked weapons, implements of pain and torture, and
+ancient tomes of the darkest of magic.  Against one wall a trophy cabinet
+is filled with various shriveled and decaying  mortal heads.  You gasp in
+astonishment and wonder if that one could be yours........
 ~
 0 545360 0
 D4
@@ -461,34 +499,39 @@ bank
 S
 #371
 Deschamp's Office~
-  This is a spartan office. There are not many decorations in this room.
+  This is a spartan office.  There are not many decorations in this room.
 There's only a portrait of cavalry men wearing scarlet jackets and blue
-trousers on the wall. At the bottom of the portrait, written in golden
-calligraphy, are the words  "The Mounties". In a corner stands a desk and
-a chair, both wooden and worn out. The beauty of the craftsmanship on
+trousers on the wall.  At the bottom of the portrait, written in golden
+calligraphy, are the words "The Mounties".  In a corner stands a desk and
+a chair, both wooden and worn out.  The beauty of the craftsmanship on
 them indicates that no one but a sophisticated carpenter can produce such
-wonder. On the desk there is an oil lamp, burning and flickering forever.
-A yellow candle is also burning on the desk, releasing a relaxing
-fragrance of musk. Laying along side the lamp and the candle is some
-papyri and an ink pen with a long feather. Barely legible handwritings
-are on one of the papyri. At the other end of the room is a bookshelf
-that is stuffed neatly with various books about animals, plants and
-geography.
+wonder.  On the desk there is an oil lamp, burning and flickering
+forever.  A yellow candle is also burning on the desk, releasing a
+relaxing fragrance of musk.  Laying along side the lamp and the candle is
+some papyri and an ink pen with a long feather.  Barely legible
+handwritings are on one of the papyri.  At the other end of the room is a
+bookshelf that is stuffed neatly with various books about animals, plants
+and geography.
 ~
 0 1053276 0
 E
 portrait mounties~
-This picture depicts a troop of fine looking young men riding on horses, fighting fiercely against the monstrous
-enemies. All of them are in the same uniform: a low, brimmed hat, a scarlet jacket with large
-golden buttons and tassels,  trousers with a yellow stripe on the side, and brown mud-stained
-boots.~
+  This picture depicts a troop of fine looking young men riding on
+horses, fighting fiercely against the monstrous enemies.  All of them are
+in the same uniform: a low, brimmed hat, a scarlet jacket with large
+golden buttons and tassels, trousers with a yellow stripe on the side,
+and brown mud-stained boots.
+~
 E
 desk~
-This old wooden desk looks like at least one hundred years old. However, the passage
-of time does not wash away its fineness. The legs of the desk are crafted in the image of
-four serpents. Each one has different features, and each one looks like it is alive.
-On one side of the desk, an insignia "Deschamp" is crafted with deliberate delicacy and
-on the top of it, to the right is crafted a pegasus and to the left, a unicorn.~
+  This old wooden desk looks like at least one hundred years old.
+However, the passage of time does not wash away its fineness.  The legs
+of the desk are crafted in the image of four serpents.  Each one has
+different features, and each one looks like it is alive.  On one side of
+the desk, an insignia "Deschamp" is crafted with deliberate delicacy and
+on the top of it, to the right is crafted a pegasus and to the left, a
+unicorn.
+~
 S
 #372
 The Loft of Lady Kitiara~
@@ -539,12 +582,12 @@ S
 #374
 Seth's Office~
   You feel very warm and safe in this room. Many different suits of armor
-line the walls, along with many swords. You see a large wooden desk with
-many papers on it. On the other side of the room you see a bookshelf with
-a variety of books to read. On Seth's desk there is a picture of his
-beloved wife, Stormy. The room is filled with a holy light and you can
-almost hear angels singing. You think to yourself,"Wow, this guy sure is
-a weirdo". 
+line the walls, along with many swords.  You see a large wooden desk with
+many papers on it.  On the other side of the room you see a bookshelf
+with a variety of books to read.  On Seth's desk there is a picture of
+his beloved wife, Stormy.  The room is filled with a holy light and you
+can almost hear angels singing.  You think to yourself, "Wow, this guy
+sure is a weirdo". 
 ~
 0 53952 0
 D0
@@ -566,10 +609,10 @@ D5
 S
 #375
 Lobby~
-   You seem to have been consigned to the waiting room.  This doesn't
-look like it's a good thing.  There is dust and cobwebs everywhere.  You
-find yourself sneezing and coughing before long.  It looks like your
-exhalations are the first this room has seen in far too long. Peering
+  You seem to have been consigned to the waiting room.  This doesn't look
+like it's a good thing.  There is dust and cobwebs everywhere.  You find
+yourself sneezing and coughing before long.  It looks like your
+exhalations are the first this room has seen in far too long.  Peering
 through the dust cloud you have created, you realize the dim shapes could
 be people.  Coming closer to the forms you see that these have been made
 to wait for a bit too long.  Mummified corpses stare emptily across the
@@ -579,15 +622,17 @@ hidden from casual view by the dust and cobwebs.
 0 1624 0
 E
 desk~
-On top of this clutter desk is a simple name plate which reads 'Hellen Waite'~
+  On top of this clutter desk is a simple name plate which reads 'Hellen
+Waite'
+~
 S
 #376
 Stormy's Office~
-   You find yourself in Stormy's Office.  You realize that fairly quickly
+  You find yourself in Stormy's Office.  You realize that fairly quickly
 as the big desk with a large nameplate doesn't leave much doubt in your
 mind.  As you glance around you notice that one wall is entirely filled
-with a Mosaic of the proverbial knight in shining armor killing a dragon. 
-You hear a soft crinkling sound as you step nearer to the desk. Now why
+with a Mosaic of the proverbial knight in shining armor killing a dragon.  
+You hear a soft crinkling sound as you step nearer to the desk.  Now why
 would there be a large tarp right in front of the desk?  You can see a
 rather lovely rug under the tarp.
 ~
@@ -602,28 +647,28 @@ tea room~
 0 0 377
 E
 desk~
-This is indeed is an imposing piece of furniture.
-Huge wooden legs, carved to resemble dragons,
-hold up a thick slab of ebony.  The top of the
-desk is scarred with tiny scratches, and
-stained with some dark red material.~
+  This is indeed is an imposing piece of furniture.  Huge wooden legs,
+carved to resemble dragons, hold up a thick slab of ebony.  The top of
+the desk is scarred with tiny scratches, and stained with some dark red
+material.
+~
 E
 nameplate~
-What do you think?  It's a huge golden
-nameplate that says 'Stormy'!  Really,
-some people!~
+  What do you think?  It's a huge golden nameplate that says 'Stormy'! 
+Really, some people!
+~
 E
 mosaic wall picture knight~
-As you lean closer to the incredibly detailed mosaic,
-you realize that the 'tiles' are the heads of different
-creatures, cunningly preserved to keep their natural
-color.  Ewwww!!!!  Did one just wink at you?!?!~
+  As you lean closer to the incredibly detailed mosaic, you realize that
+the 'tiles' are the heads of different creatures, cunningly preserved to
+keep their natural color.  Ewwww!!!!  Did one just wink at you?!?!
+~
 E
 rug~
-This rug is beautiful. The colors are very vivid.
-The design is one of circles and flowers.  It
-would really be a terrible shame to have
-anything stain such a lovely rug.~
+  This rug is beautiful. The colors are very vivid.  The design is one of
+circles and flowers.  It would really be a terrible shame to have
+anything stain such a lovely rug.
+~
 S
 #377
 Tea Room~
@@ -649,22 +694,23 @@ this room.  A large and complex Diagram is laid out on the floor.  There
 is a work bench filled with all manner of oddities, some of the debris is
 flowing onto the floor.  There are several benches and chairs, but no
 place to sit!  There are books, maps, bottles filled with glowing
-liquids. Well, just about everything you would come to expect in a
+liquids.  Well, just about everything you would come to expect in a
 summoning room, filling every available space.  The only clear area is
 the Diagram on the floor.
 ~
 0 584 0
 E
 diagram~
-A large chalk layout of some obscure rite...
-No wait...this doesn't look right...is that
-a shopping list in the left hand corner?~
+  A large chalk layout of some obscure rite...  No wait... this doesn't
+look right... is that a shopping list in the left hand corner?
+~
 S
 #379
 The Armory~
-    As  you gaze around you notice the fabulous swords and armors which
-adorn the walls. A man sits in the center of the room making various
-things. You think to yourself,"Wow, Seth must really like his weaponry".
+  As you gaze around you notice the fabulous swords and armors which
+adorn the walls.  A man sits in the center of the room making various
+things.  You think to yourself, "Wow, Seth must really like his
+weaponry".
 ~
 0 4672 0
 D0
@@ -675,7 +721,7 @@ S
 #380
 Training Room~
   You have entered a rather plain room with nothing in it but a large
-dummy. This is where Seth works to make himself a better warrior and
+dummy.  This is where Seth works to make himself a better warrior and
 magician. 
 ~
 0 135744 0
@@ -686,9 +732,9 @@ D3
 S
 #381
 Seth's Forest~
-   You see a glade with numerous tree's in it. You know this is here
-because Seth is a nature lover. You see a fountain in the middle of the
-forest. Maybe it would be nice to take a drink. 
+  You see a glade with numerous trees in it.  You know this is here
+because Seth is a nature lover.  You see a fountain in the middle of the
+forest.  Maybe it would be nice to take a drink. 
 ~
 0 545360 0
 D2
@@ -698,9 +744,9 @@ D2
 S
 #382
 Alicia's Office~
-A study in organized chaos, Alicia's office is seemingly under siege by
+  A study in organized chaos, Alicia's office is seemingly under siege by
 multiple tomes of magic, treatises on various creatures of the realms and
-masses of rolled up blueprints. Stuck to almost every flat surface are
+masses of rolled up blueprints.  Stuck to almost every flat surface are
 hundreds of small yellow sticky notes with cryptic reminders scrawled on
 them.
 ~
@@ -719,11 +765,10 @@ D5
 0 0 100
 S
 #383
-A restful lounge~
-This large room is warmed by a huge roaring fire set into the north wall.
-You can see several large comfy looking sofas and chairs in here. On the
-walls, you spot several pictures of Alicia's friends including a huge
-portrait of Alicia and Cyprian on their wedding day.
+A Restful Lounge~
+  This large room is warmed by a huge roaring fire set into the north
+wall.  You can see several large comfy looking sofas and chairs in here.
+On the walls, you spot several pictures of Alicia's friends.
 ~
 0 1626744 0
 D3
@@ -732,10 +777,10 @@ D3
 0 0 382
 S
 #384
-a small forest~
-Trees surround you on every side and you can hear the sounds of many
-forest animals calling around you. Looking to your south, there is a huge
-glowing portal there leading somewhere.
+A Small Forest~
+  Trees surround you on every side and you can hear the sounds of many
+forest animals calling around you.  Looking to your south, there is a
+huge glowing portal there leading somewhere.
 ~
 0 86592 3
 D2
@@ -744,17 +789,17 @@ D2
 0 0 382
 S
 #385
-A vast arena~
-A huge room with walls that are barely visible in the distance. Fine
+A Vast Arena~
+  A huge room with walls that are barely visible in the distance.  Fine
 white sand covers the floor and a strange calm fills the place as you
-await your challenge
+await your challenge.
 ~
 0 197224 0
 S
 #386
 Banzai's Cloud Seven~
-   Six portals line a transluscent dome, faintly tinted green, that
-floats high in the upper atmosphere of Pancea.  You feel a deep sense of
+  Six portals line a transluscent dome, faintly tinted green, that floats
+high in the upper atmosphere of Pancea.  You feel a deep sense of
 whatever it is you were already feeling.  Don't make me spoonfeed you.
 ~
 0 82508 0
@@ -783,36 +828,98 @@ D5
 ~
 0 0 5
 S
+#387
+Smith's Sunny Study~
+  Slight, solid stainless steel skylight shows streaming sunlight. 
+Bathed below, beautiful baskets contain copious cooled fresh fruits from
+far fields.  Deep, dark desk draws dedicated attention at an actual
+angel.  Architected as alabaster, an angel appreciates an apple.  Less
+lovely lifeless, lifelike loses real revelation reality releases.  An
+angel achingly associates real resonant remembrances etching elven
+existence, Jean.
+~
+0 639608 0
+D3
+A dazzling dimensional doorway provides powerful progressment pangaea way
+while washing worthlessness all away.
+~
+dazzling dimensional doorway door~
+0 0 3815
+S
+#388
+Onigami's Dojo~
+  The walls are lined with various weapons and training devices separated
+by tall banners, each conveying a lesson vital to any warrior.  A large
+training mat covers most of the hard wooden floor in the center of the
+room.  Beyond that, you can see a relatively empty space on the wall,
+bearing only two swords.  The silver katana Tenshiyuki rests next to a
+small inscription.  Beneath Tenshiyuki is another much older katana,
+which seems to have a soul of its own.
+~
+0 37608 0
+E
+tenshiyuki inscription~
+The inscription reads:
+   It slew a hundred evil beasts
+   To rescue humankind.
+   And in the dark, this sword released
+   The ghost they left behind.
+~
+S
+#389
+Under an Open Pavilion~
+  Yards of fuscia silk stretch above you, shielding this area from sun
+and rain while jem-colored ribbons flutter at the four support poles. 
+Beneath your feet lie mats of fresh, bright straw, but most of the floor
+is covered with cushions... cusions of every shape, every size, and every
+shade of pink, purple, blue, orange, and yellow visible to the mortal
+eye.  In the far corner of the tent stand a small desk and chair, both
+with delicate, spindly legs, and near you is a stone basin filled with
+sand and dancing flames.  Lush green grass and leafy trees surround the
+pavilion, and some sort of perch has been constructed around one support
+pole.
+~
+0 545360 0
+E
+fire flames basin garden~
+  Blue, pink, green, and yellow flames burn intricately knotted patterns
+over the surface of the sand as they slowly consume carefully laid out
+designs of colored dust.
+~
+S
 #LAYOUT
-357 1 250 450 300 500
-358 1 300 450 350 500
-359 1 100 450 150 500
-360 1 500 450 550 500
-361 1 500 300 550 350
-362 1 500 300 550 350
-363 1 500 650 550 700
-364 1 500 300 550 350
-365 1 500 300 550 350
-366 1 700 300 750 350
-367 1 500 100 550 150
-368 1 500 300 550 350
-369 1 500 100 550 150
-370 1 500 300 550 350
-371 1 500 300 550 350
-372 1 500 300 550 350
-373 1 500 500 550 550
-374 1 500 300 550 350
-375 1 500 300 550 350
-376 1 500 300 550 350
-377 1 700 300 750 350
-378 1 500 300 550 350
-379 1 700 100 750 150
-380 1 700 100 750 150
-381 1 700 100 750 150
-382 1 700 100 750 150
-383 1 700 300 750 350
-384 1 500 100 550 150
-385 1 700 100 750 150
+357 1 440 335 490 385
+358 1 524 185 624 285
+359 1 291 201 391 301
+360 1 645 186 745 286
+361 1 595 782 681 865
+363 1 634 445 734 545
+364 1 667 910 740 977
+365 1 100 851 173 926
+366 1 224 850 282 923
+367 1 101 702 176 781
+368 1 336 975 395 1030
+369 1 335 823 404 898
+370 1 467 445 527 509
+371 1 395 135 474 226
+372 1 229 363 297 444
+373 1 294 536 366 623
+374 1 463 672 532 745
+375 1 741 1071 805 1129
+376 1 767 945 831 1004
+377 1 867 941 922 998
+378 1 803 516 866 573
+379 1 548 678 609 747
+380 1 467 775 530 841
+381 1 358 679 416 735
+382 1 824 729 888 801
+383 1 832 833 889 890
+384 1 732 702 799 756
+385 1 807 601 860 657
+386 1 442 956 495 1012
+387 1 846 202 896 252
+388 1 843 100 893 150
+389 1 676 121 726 171
 ~
 #ZONE
 #200
@@ -824,23 +931,26 @@ L 0     402     20          ; wiz board
 L 0     100     20          ; pc-imm board
 L 0     404     20          ; fledit board
 X 0     360     360
-O 0     360     20    360    ; builders board
+O 0     360     20     360    ; builders board
 L 0     360     20          ; builders board
 X 0     381     370
-O 0     381     20    370    ; imm quest board
+O 0     381     20     370    ; imm quest board
 M 0     358     1     358    ; builders receptionist
-O 0     367     1     363    ;builders forum board
+O 0     367     20     363    ;builders forum board
 M 0     359     1     361    Putting Snuffleupagus in Mbuna's Office
 X 0     369     365          remove board
-O 0     369     20    365    calibos and katelynns dry-erase board
+O 0     369     20     365    calibos and katelynns dry-erase board
 M 0     365     1     367    Sady 
 M 0     366     1     365    Nemo
 M 0     367     1     383    tigger
 M 0     368     3     384    bird
 X 0     370     384          rose
-O 0     370     5     384    rose
+O 0     370     99     384    rose
 X 0     371     382          notes board
-O 0     371     1     382    notes board
+O 0     371     20     382    notes board
 X 0     386     386          nuke banzai's key
 O 0     386     1     386    load banzai's key
+L 0     366     999          Candy cane
+L 0     361     99          god's rose
+M 0     389     1     389    pet snake Penthesilea
 S
