@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/04/07 23:28:19 $
-*  $Revision: 1.39 $
+*  $Author: egreen $
+*  $Date: 1996/04/11 04:09:17 $
+*  $Revision: 1.40 $
 */
 
 #include "config.h"
@@ -465,7 +465,7 @@ void nanny_password(struct descriptor_data* d, const char* arg)
     if (!*arg)
 	close_socket(d);
     
-    if(!d->character->pwd)
+    else if(!d->character->pwd)
     {				// new character
 	if(AUTH_PLAYER == -1 || WizLock)
 	{
