@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/02/25 06:34:10 $
-*  $Revision: 1.80 $
+*  $Author: smith $
+*  $Date: 2003/03/05 10:09:29 $
+*  $Revision: 1.81 $
 ************************************************************************* */
 
 #include "system.h"
@@ -401,6 +401,8 @@ int process_output(descriptor_data *t) {
         char_data* snooper;
         descriptor_data* tmp_desc;
         if ((snooper=FindChar(t->snoop.snoop_by)) && (tmp_desc = FindDescriptor(snooper->desc))) {
+	    if(t->snoop.snoop_by != tmp_desc->snoop.snooping )
+              tmp_desc->snoop.snooping = t->character;
             write_to_q("% ",&tmp_desc->output);
             write_to_q(i,&tmp_desc->output);
         }
