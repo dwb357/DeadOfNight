@@ -401,7 +401,7 @@ seashells pink~
 a pair of seashells~
 A couple of large, pink scallop shells are here with a bit of sand on them.
 ~
-~
+use~
 11 100663305 9 6292467
 0 0 0 0
 3 50000 40000
@@ -418,7 +418,7 @@ watch golden~
 a wristwatch~
 A piece of golden jewelry sits here making an odd noise.
 ~
-~
+use~
 11 33554442 4097 536871554
 0 0 0 0
 1 50000 45000
@@ -431,12 +431,12 @@ shell necklace~
 a shell necklace~
 Tiny and pink, a spiral shell is in danger of being trampled.
 ~
-~
+use~
 11 33554440 5 156
 0 0 0 0
 1 30000 25000
 A
-41 4
+41 2
 L
 45
 #9068
@@ -444,7 +444,7 @@ silver fish skin blank~
 a silver fish skin~
 The silver scales of a fish rest here, glowing with a soft luster.
 ~
-~
+use~
 16 65552 1 0
 0 0 0 0
 1 200 0
@@ -455,7 +455,7 @@ golden fish skin recall~
 a golden fish skin~
 The golden scales of a fish rest here, glowing with a soft luster.
 ~
-~
+use~
 2 65552 1 0
 50 42 0 0
 1 4000 0
@@ -466,7 +466,7 @@ copper fish skin heal~
 a copper fish skin~
 The copper scales of a fish rest here, glowing with a soft luster.
 ~
-~
+use~
 2 65552 1 0
 40 28 0 0
 1 6000 1500
@@ -477,7 +477,7 @@ scarlet fish skin waterbreath~
 a scarlet fish skin~
 The scarlet scales of a fish rest here, glowing with a soft luster.
 ~
-~
+use~
 2 65552 1 0
 40 68 0 0
 1 8000 2000
@@ -488,7 +488,7 @@ coral fountain pen~
 a coral fountain pen~
 A long piece of orange coral with a black tip rests here.
 ~
-~
+use~
 21 65552 1 0
 0 0 0 0
 1 250 0
@@ -499,7 +499,7 @@ kelp wafer~
 a kelp wafer~
 A thin circular wafer with a shiny green tint lies here.
 ~
-~
+use~
 19 65552 1 0
 1 0 0 0
 1 100 0
@@ -515,7 +515,7 @@ tulime fruit~
 a tulime~
 A spherical yellow fruit rests near your feet.
 ~
-~
+use~
 19 16 1 0
 2 0 0 0
 3 2500 0
@@ -530,7 +530,7 @@ bottle sea foam fly~
 a bottle of sea foam~
 This tiny red bottle is filled with sea foam.
 ~
-~
+use~
 10 2 1 0
 30 69 0 0
 2 5000 1000
@@ -546,7 +546,7 @@ bottle tulime wine~
 a bottle of tulime wine~
 A bottle of tulime wine rests here.
 ~
-~
+use~
 17 16 1 0
 2 2 2 0
 2 8000 0
@@ -561,7 +561,7 @@ bottle saltwater cherry~
 a bottle of cherry flavored saltwater~
 A bottle of cherry flavored saltwater lies here.
 ~
-~
+use~
 17 0 1 0
 2 1 14 0
 2 900 0
@@ -572,7 +572,7 @@ invitation blank~
 an invitation~
 An invitation sits here, inviting you to pick it up.
 ~
-~
+use~
 16 65552 1 0
 0 0 0 0
 1 700 0
@@ -583,7 +583,7 @@ birthday card blank~
 a birthday card~
 A card bearing a picture of a birthday cake lies on the floor.
 ~
-~
+use~
 16 65552 1 0
 0 0 0 0
 1 3900 750
@@ -594,7 +594,7 @@ thankyou card blank~
 a thank you card~
 A blue card lies here, with the words 'Thank you!' scrawled across its cover.
 ~
-~
+use~
 16 65552 1 0
 0 0 0 0
 1 1900 500
@@ -605,7 +605,7 @@ crystalline dolphin figurine~
 a crystalline figurine of a dolphin~
 This translucent crystal has been carved into the shape of a dolphin.
 ~
-~
+use~
 8 65 16385 0
 0 0 0 0
 4 25000 15000
@@ -622,7 +622,7 @@ crystalline seahorse figurine~
 a crystalline figurine of a seahorse~
 This translucent crystal has been carved into the shape of a seahorse.
 ~
-~
+use~
 8 65 16385 0
 0 0 0 0
 4 25000 15000
@@ -639,7 +639,7 @@ pearl white comb~
 a pearly white comb~
 A delicate comb of white pearl lies on the floor.
 ~
-~
+use~
 8 65544 1 0
 0 0 0 0
 2 5000 1000
@@ -656,7 +656,7 @@ string black pearl~
 a string of black pearls~
 A necklace with beads of black pearl is here.
 ~
-~
+use~
 11 67108872 5 0
 0 0 0 0
 2 7500 450
@@ -669,7 +669,7 @@ glowing body paint~
 glowing body paint~
 A tiny canister filled with strangely glowing paint sits on the floor.
 ~
-~
+use~
 11 65 659949 0
 0 0 0 0
 3 14000 3500
@@ -686,7 +686,7 @@ indigo hair ribbon~
 an indigo hair ribbon~
 A ribbon of deep blue with silver embroidering is crumpled up near your feet.
 ~
-~
+use~
 11 0 17 4194304
 0 0 0 0
 1 4000 0
@@ -703,7 +703,7 @@ scabbard black leather~
 a silver-tooled black leather scabbard~
 A black leather scabbard with silver tooling catches your eye.
 ~
-~
+use~
 15 67108864 2049 0
 1 0 0 0
 5 20000 10000
@@ -722,7 +722,7 @@ golden trident~
 a golden trident~
 A gold plated weapon with three sharp prongs lies here.
 ~
-~
+use~
 5 4 8193 0
 0 3 2 13
 14 14000 8000
@@ -733,7 +733,7 @@ black pearl necklace~
 a black pearl necklace~
 A string of black pearls is here on the ground.
 ~
-~
+use~
 11 100663305 5 2097763
 0 0 0 0
 1 35000 20000

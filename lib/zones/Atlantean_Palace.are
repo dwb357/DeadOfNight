@@ -213,7 +213,7 @@ crystalline tiara~
 a crystalline tiara~
 A sapphire studded crystalline tiara sparkles from its place upon the ground.
 ~
-~
+use~
 11 33554505 17 4194309
 0 0 0 0
 3 80000 72000
@@ -234,7 +234,7 @@ golden trident~
 a golden trident~
 A gold plated weapon with three sharp prongs lies here.
 ~
-~
+use~
 5 4 8193 0
 0 3 2 13
 14 14000 8000
@@ -245,7 +245,7 @@ tourmaline starburst~
 a tourmaline starburst~
 A blue-green gem cut into the shape of a star rests here.
 ~
-~
+use~
 8 8 16385 0
 0 0 0 0
 3 35000 20000
@@ -256,7 +256,7 @@ pearl white comb~
 a pearly white comb~
 A delicate comb of white pearl lies on the floor.
 ~
-~
+use~
 8 65544 16385 0
 0 0 0 0
 2 5000 1000
@@ -273,7 +273,7 @@ tialep wand waterbreath~
 a tialep~
 This lovely flower has white petals with blue pointed tips.
 ~
-~
+use~
 3 65552 16385 0
 40 8 6 68
 3 8700 4000

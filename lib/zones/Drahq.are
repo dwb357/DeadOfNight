@@ -30,7 +30,7 @@ It slithers around, gazing hungrily at you.
 96 33587204 -1000 A 4
 30 -20 -20 50d8+1721 5d8+28
 -1 0 0 13
-7 7 3 0 1048641 2097168
+7 7 3 0 1050689 2097168
 P
 generic_thief
 S
@@ -87,43 +87,45 @@ druid druidic aura endurance~
 a druidic aura of endurance~
 A strange, glowing green cloud of pure energy hovers here.
 ~
-~
+use~
 11 167772195 1049601 67109855
 0 0 0 0
-0 0 100000
+1 0 100000
 A
-13 60
+13 45
 E
 druid druidic aura endurance green~
   This strange cloud of energy sizzles and crackles with power.  It seems
 to be almost alive the way it shimmers and dances about.
 ~
 L
-30
+45
 #12616
 druid druidic aura focus blue~
 a druidic aura of focus~
 A strange, glowing blue cloud of pure energy hovers here.
 ~
-~
+use~
 11 167772195 1049601 67109855
 0 0 0 0
 0 0 100000
 A
 41 2
+A
+25 3
 E
 druid druidic aura focus blue cloud~
   This strange cloud of energy sizzles and crackles with power.  It seems
 to be almost alive the way it shimmers and dances about.
 ~
 L
-30
+45
 #12617
 ring druidic spell focus~
 ring of druidic spell focus~
 A strange, glowing green band of pure energy hovers here.
 ~
-~
+use~
 11 436207651 3 67109855
 0 0 0 0
 0 0 100000
@@ -139,25 +141,25 @@ band energy spell focus~
 finger. 
 ~
 L
-30
+45
 #12618
 ring animal friendship~
 ring of animal friendship~
 A strange ring, made of pure energy, hovers here.
 ~
-~
+use~
 11 167772195 3 67109855
 0 0 0 0
 0 0 100000
 A
-29 10027023
+45 10027023
 E
 band energy spell focus~
   This strange little band of pure energy is just the right size for your
 finger. 
 ~
 L
-30
+45
 #ROOMS
 #12615
 A Large, Smoldering, Wrought-Iron Gate~
@@ -1590,10 +1592,8 @@ M 0     12616     30     12621    Worm
 M 0     12616     30     12621    Worm
 M 0     12616     30     12645    Worm
 G 1     12617     0          This is supposed to add +5% to nature walk, creeping doom, and befriend.
-G 2     12617     0          This is supposed to add +5% to nature walk, creeping doom, and befriend
 M 0     12616     30     12645    Worm
 G 1     12617     0          This is supposed to add +5% to nature walk, creeping doom, and befriend.
-G 2     12617     0          This is supposed to add +5% to nature walk, creeping doom, and befriend
 M 0     12616     30     12645    Worm
 M 0     12616     30     12648    Worm
 M 0     12616     30     12648    Worm
