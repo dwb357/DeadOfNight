@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/04/10 12:32:19 $
-*  $Revision: 1.193 $
+*  $Author: smith $
+*  $Date: 2003/04/26 16:09:32 $
+*  $Revision: 1.194 $
  ***************************************************************************/
 
 #include "system.h"
@@ -25,6 +25,7 @@
 #ifdef HAVE_ERRNO_H
 #include <cerrno>
 #endif
+#include <sys/time.h>
 
 #include "structs.h"
 #include "config.h"
@@ -54,7 +55,6 @@
 #include "recept.h"
 #include "magicutils.h"
 #include "utils.h"
-#include <sys/time.h>
 #include "weather.h"
 #include "CGuild.h"
 #include "util_num.h"

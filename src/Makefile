@@ -1,9 +1,9 @@
 #
 # Copr. 1994-2002 David W. Berry -- All Rights Reserved
 #
-#  $Author: sedmonds $
-#  $Date: 2003/03/02 22:35:55 $
-#  $Revision: 1.119 $
+#  $Author: dwb $
+#  $Date: 2003/03/05 10:35:58 $
+#  $Revision: 1.120 $
 #
 
 ifndef gcc3
@@ -33,7 +33,6 @@ LIB		= $(OBJDIR)db.a
 DB_C = \
 	config.cc \
 	Opinion.cc \
-	actor.cc \
 	constants.cc \
 	db.game.cc \
 	db.mobile.cc \
@@ -231,8 +230,6 @@ SYS_HDRS = \
 DB_O =	$(addprefix $(OBJDIR),$(DB_C:.cc=.o) db.stubs.o)
 
 FILES_d = $(addprefix $(OBJDIR),$(FILES_c:.cc=.d) db.stubs.d)
-ifeq ($(mudjava),true)
-endif
 
 FILES_o = $(addprefix $(OBJDIR),$(FILES_c:.cc=.o))
 
@@ -257,8 +254,6 @@ MUDJAVA_h =	$(MUDJAVA_cc:.cc=.h)
 MUDJAVA_o =	$(addprefix $(OBJDIR),$(MUDJAVA_cc:.cc=.o))
 MUDJAVA_zip =	classes.zip
 FILES_c +=	java.cc
-CXXFLAGS +=	-DJAVA -I/usr/local/include/kaffe
-LIBRARIES +=	-lkaffevm
 FILES_o +=	$(addprefix $(OBJDIR),$(MUDJAVA_cc:.cc=.o))
 FILES_d +=	$(addprefix $(OBJDIR),$(MUDJAVA_cc:.cc=.d))
 INSTALLJAVA =	$(LIBDIR) $(LIBDIR)classes.zip $(MUDJAVA_h)
@@ -283,12 +278,16 @@ $(LIB) : $(DB_O)
 clean: 
 	rm -rf $(OBJDIR)*.o gc/*.o
 	rm -rf $(OBJDIR)dmserver $(LIB) system.h
+ifeq ($(mudjava), true)
 	rm -rf $(MUDJAVA_zip) com $(MUDJAVA_h)
+endif
 
 distclean : 
 	rm -rf $(OBJDIR) gc
 	rm -rf $(OBJDIR)dmserver $(LIB) system.h
+ifeq ($(mudjava), true)
 	rm -rf $(MUDJAVA_zip) com $(MUDJAVA_h)
+endif
 
 system.h :  $(SYS_HEADER)
 	rm -f system.h

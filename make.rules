@@ -1,8 +1,11 @@
 
 vpath %.o	$(OBJDIR)
+ifeq ($(mudjava), true)
 vpath %.java	.
+endif
 vpath %.class	$(CLASSDIR)
 vpath %.cc	.
+vpath %.pch	$(OBJDIR)
 vpath %		$(OBJDIR)
 
 $(OBJDIR) $(LIBDIR) $(BINDIR):
@@ -14,10 +17,20 @@ $(BINDIR)% : %.sh
 $(BINDIR)% : %.pl
 	install $(BINSTALL_FLAGS) $< $@
 
+ifdef PRECOMP_CC
+$(PRECOMP_PCH):	$(PRECOMP_CC)
+	$(CXX) $(CXXFLAGS) --dump-pch $(PRECOMP_PCH) $(PRECOMP_CC)
+	@$(CXX) -MM $(CPPFLAGS) $(CXXFLAGS) $< | \
+		sed -e 's^\(.*:\)^$(OBJDIR)&^' > $(OBJDIR)$*.d
+
+$(OBJDIR)%.o:	%.cc $(INCDIR)system.h $(PRECOMP_PCH)
+	$(CXX) -c -o $@ $(CPPFLAGS) $(CXXFLAGS) --load-pch $(PRECOMP_PCH) $<
+else
 $(OBJDIR)%.o:	%.cc $(INCDIR)system.h
 	$(CXX) -c -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
 	@$(CXX) -MM $(CPPFLAGS) $(CXXFLAGS) $< | \
 		sed -e 's^\(.*:\)^$(OBJDIR)&^' > $(OBJDIR)$*.d
+endif
 
 $(OBJDIR)%.o:	%.c $(INCDIR)system.h
 	$(CC) -c -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
@@ -31,6 +44,7 @@ $(BINDIR)% : $(OBJDIR)%
 $(OBJDIR)%:	$(OBJDIR)%.o
 	$(CXX) $(LDFLAGS) -o $@ $^ $(LIBRARIES)
 
+ifeq ($(mudjava), true)
 $(MUDJAVA_zip):	$(MUDJAVA_java)
 	rm -f $(MUDJAVA_zip)
 	javac -d . -classpath .:$(CLASSES_zip) $(MUDJAVA_java)
@@ -42,3 +56,6 @@ $(CLASSDIR)%.class: %.java
 
 com_greenwing_mud_%.h:	$(CLASSDIR)%.class
 	kaffeh -jni -classpath .:/usr/local/share/kaffe/Klasses.jar $(<:.class=)
+endif
+
+

@@ -2,8 +2,8 @@
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:04:53 $
-*  $Revision: 1.22 $
+*  $Date: 2003/04/10 11:03:19 $
+*  $Revision: 1.23 $
 */
 
 #include "system.h"
@@ -13,14 +13,20 @@
 #include <cstdlib>
 #include <cstring>
 
+#ifdef HAVE_UNISTD_H
+#include <unistd.h>
+#endif
+
 #include "ringlog.h"
 #include "util_mem.h"
 
 #define RL_COUNT	4096
 
+#ifndef HAVE_UNISTD_H
 extern "C" {
     size_t write(int, const void*, size_t);
 };
+#endif
 
 static ring_log_t	*RingLog;
 
@@ -88,15 +94,15 @@ void ring_log(ring_log_t* log, const char* fmt, ...) {
 void rl_dump(ring_log_t* log) {
     char* ptr;
     int fd = fileno(stderr);
-    static const char START[] = ">>>>> Dumping Ring Log <<<<<\n";
-    static const char END[] = ">>>>> End of Ring Log <<<<<\n";
+    static const char kStartStr[] = ">>>>> Dumping Ring Log <<<<<\n";
+    static const char kEndStr[] = ">>>>> End of Ring Log <<<<<\n";
 
     if(!log)
         log = RingLog;
     if(!log)
         return;
 
-    write(fd, START, sizeof(START) - 1);
+    write(fd, kStartStr, sizeof(kStartStr) - 1);
 
     /* dump the last half, (ie., oldest) portion of the buffer */
     ptr = log->lines + log->next + 1;
@@ -106,5 +112,5 @@ void rl_dump(ring_log_t* log) {
     ptr = log->lines;
     write(fd, ptr, strlen(ptr));
 
-    write(fd, END, sizeof(END) - 1);
+    write(fd, kEndStr, sizeof(kEndStr) - 1);
 }
