@@ -576,6 +576,18 @@ void set_fighting(char_data *ch, char_data *vict)
 	act("$n stops sneaking...",true,vict,0,0,TO_ROOM);
     }
 
+    if(IS_AFFECTED(ch, AFF_INVISIBLE)) {
+	bit_affect_from_char(ch, AFF_INVISIBLE);
+	send_to_char("You fade into sight.\n\r", ch);
+	act("$n fades into sight.", true, ch, 0, 0, TO_ROOM);
+    }
+
+    if(IS_AFFECTED(vict, AFF_INVISIBLE)) {
+	bit_affect_from_char(vict, AFF_INVISIBLE);
+	send_to_char("You fade into sight.\n\r", vict);
+	act("$n fades into sight.", true, vict, 0, 0, TO_ROOM);
+    }
+
     // we and all our masters lose holy veil, presumably they ordered
     // to this unfriendly act
     if(IsUndead(vict)) {

@@ -1828,13 +1828,8 @@ void spell_faerie_fog (SPELL_ARGS) {
     CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people) {
         if (!in_group(tch, ch) && !IS_IMMORTAL(tch)) {
             found=false;
-            if (affected_by_spell(tch,SPELL_INVISIBLE)) {
-                affect_from_char(tch,SPELL_INVISIBLE);
-                found=true;
-            }
             if (IS_AFFECTED(tch, AFF_INVISIBLE)) {
-                REMOVE_BIT(tch->affected_by, AFF_INVISIBLE);
-                REMOVE_BIT(tch->i_affected_by, AFF_INVISIBLE);
+		bit_affect_from_char(tch, AFF_INVISIBLE);
                 found=true;
             }
             if (affected_by_spell(tch,SKILL_CHAMELEON)) {
@@ -1846,8 +1841,7 @@ void spell_faerie_fog (SPELL_ARGS) {
                 found=true;
             }
             if (IS_AFFECTED(tch, AFF_HIDE)) {
-                REMOVE_BIT(tch->affected_by, AFF_HIDE);
-                REMOVE_BIT(tch->i_affected_by, AFF_HIDE);
+		bit_affect_from_char(tch, AFF_HIDE);
                 found=true;
             }
             if (affected_by_spell(tch,SKILL_SNEAK)) {
@@ -1855,8 +1849,7 @@ void spell_faerie_fog (SPELL_ARGS) {
                 found=true;
             }
             if (IS_AFFECTED(tch, AFF_SNEAK)) {
-                REMOVE_BIT(tch->affected_by, AFF_SNEAK);
-                REMOVE_BIT(tch->i_affected_by, AFF_SNEAK);
+		bit_affect_from_char(tch, AFF_SNEAK);
                 found=true;
             }
             if (found)
