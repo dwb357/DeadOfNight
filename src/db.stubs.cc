@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/10 09:59:29 $
-*  $Revision: 1.59 $
+*  $Date: 2002/12/12 13:30:43 $
+*  $Revision: 1.60 $
 */
 
 #include "system.h"
@@ -283,4 +283,8 @@ sstring_t ClassTitles(char_data *ch)
 
 void randomize_mob(char_data*)
 {
+}
+
+void die(char_data *ch, bool loselevel) {
+    fprintf(stderr, "die(\"%s\", %d)\n", ch->GetName(), loselevel);
 }
