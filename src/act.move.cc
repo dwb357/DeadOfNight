@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/05/22 05:01:39 $
-*  $Revision: 1.30 $
+*  $Date: 1996/11/30 06:01:59 $
+*  $Revision: 1.31 $
  ************************************************************************* */
 
 #include "config.h"
@@ -33,6 +33,7 @@
 #include "periodic.h"
 #include "constants.h"
 #include "vnum.h"
+#include "track.h"
 
 /* forward declarations */
 int CanFollow(struct char_data* ch, struct char_data* leader);
@@ -381,6 +382,7 @@ int RawMove(struct char_data *ch, int dir)
     {
 	if(IS_PC(ch))
 	    send_to_char("You search for a trail.\n\r", ch);
+	track(ch);
 	WAIT_STATE(ch, PULSE_VIOLENCE);
     }
 

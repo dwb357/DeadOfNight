@@ -4,8 +4,8 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/11/19 23:13:20 $
-*  $Revision: 1.21 $
+*  $Date: 1996/12/06 07:44:19 $
+*  $Revision: 1.22 $
  ************************************************************************* */
 
 #include "config.h"
@@ -178,6 +178,9 @@ int MobHunt(struct char_data *ch)
   int res, dest;
   struct char_data* vict;
   
+  if(IS_PC(ch))
+      return 0;
+
   if(!ch->hunt_info)
     return 0;
   
@@ -250,6 +253,16 @@ void mobile_activity(struct char_data *ch)
 {
     struct char_data *tmp_ch = 0;
  
+    /* polies don't do auto actions */
+    if(IS_SET(ch->mob_act, ACT_POLYSELF))
+	return;
+
+    if(IS_PC(ch)) 
+    {
+	print_log("mobile_activity: %s is a pc!", GET_NAME(ch));
+	return;
+    }
+
     /* some status checking for errors */
     if(!real_roomp(ch->in_room))
     {
@@ -262,10 +275,6 @@ void mobile_activity(struct char_data *ch)
     if (ch->binded_by)
 	return;
     
-    /* polies don't do auto actions */
-    if(IS_SET(ch->mob_act, ACT_POLYSELF))
-	return;
-
     /* neither do lurkers */
     if(IS_SET(ch->mob_act, ACT_LURKER))
 	return;

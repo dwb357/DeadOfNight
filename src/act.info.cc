@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/03/24 08:08:49 $
-*  $Revision: 1.75 $
+*  $Date: 1997/03/27 20:49:30 $
+*  $Revision: 1.76 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1262,8 +1262,6 @@ void do_look(struct char_data *ch, char *argument, int)
 	}
       }
       
-      track(ch);
-      
       list_obj_in_room(rp->contents, ch);
       list_char_in_room(rp->people, ch);
       
@@ -1287,8 +1285,6 @@ void do_look(struct char_data *ch, char *argument, int)
       send_to_char("\n\r", ch);
       send_to_char(rp->description, ch);
 
-      track(ch);
-      
       list_obj_in_room(rp->contents, ch);
       list_char_in_room(rp->people, ch);
       
