@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/07/16 06:16:19 $						  *
-*  $Revision: 1.40 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/09/01 18:47:17 $						  *
+*  $Revision: 1.41 $							  *
 */
 
 #include "system.h"
@@ -397,38 +397,33 @@ char *one_argument(const char *argument, char *first_arg ) {
 
 /* same as one_argument except that it doesn't ignore fill words */
 char *any_one_arg(const char *argument, char *first_arg) {
-    char* arg;
-
     /* Find first non blank */
     while(isspace(*argument))
         argument++;
 
     /* Find length of first word */
-    for(arg = first_arg ; *argument && !isspace(*argument) ; arg++, argument++)
-        *arg = LOWER(*argument);
-    *arg = '\0';
+    for( ; *argument && !isspace(*argument) ; first_arg++, argument++)
+        *first_arg = LOWER(*argument);
+    *first_arg = '\0';
 
-    return argument;
+    return const_cast<char*>(argument);
 }
 
 
 /* same as any_one_arg except that it stops at punctuation */
 char *any_one_name(const char *argument, char *first_arg) {
-    char* arg;
-
     /* Find first non blank */
     while(isspace(*argument))
         argument++;
 
     /* Find length of first word */
-    for(arg = first_arg ;
-            *argument && !isspace(*argument) &&
+    for( ; *argument && !isspace(*argument) &&
             (!ispunct(*argument) || *argument == '#' || *argument == '-') ;
-            arg++, argument++)
-        *arg = *argument;
-    *arg = '\0';
+            first_arg++, argument++)
+        *first_arg = *argument;
+    *first_arg = '\0';
 
-    return argument;
+    return const_cast<char*>(argument);
 }
 
 
