@@ -2,9 +2,12 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:13 $
-*  $Revision: 1.18 $
+*  $Date: 2000/07/30 22:55:40 $
+*  $Revision: 1.19 $
  */
+
+#ifndef CONFIG_H
+#define CONFIG_H
 
 #include "system.h"
 
@@ -194,3 +197,4 @@ extern bool	HARD_CARRY_LIMIT;
 // how long to blacklist names for by default
 extern int	DEFAULT_BLACKLIST;
 
+#endif /* CONFIG_H */

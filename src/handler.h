@@ -4,9 +4,12 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:16 $
-*  $Revision: 1.21 $
+*  $Date: 2001/10/07 08:59:59 $
+*  $Revision: 1.22 $
 ************************************************************************* */
+
+#ifndef HANDLER_H
+#define HANDLER_H
 
 #include "events.h"
 #include "db.h"
@@ -125,3 +128,5 @@ void update_speed(char_data* ch);
 
 void disable_equipment(char_data* ch, obj_data** objects);
 void enable_equipment(char_data* ch, obj_data** objects);
+
+#endif /* HANDLER_H */
