@@ -101,6 +101,8 @@ sub do_mobiles {
 
     print OUT "\$~\n";
     close OUT;
+
+    print "WARNING: Don't forget to set damage, exp, and hps on mobs\n";
 }
 
 sub fix_mob_act {
