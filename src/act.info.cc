@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/24 03:48:59 $
-*  $Revision: 1.78 $
+*  $Date: 1997/04/29 22:10:47 $
+*  $Revision: 1.79 $
  ***************************************************************************/
 
 #include "config.h"
@@ -3069,7 +3069,7 @@ void do_delete(struct char_data* ch, char* arg, int cmd)
 	return;
     }
     else if(!strcmp(arg, "yes"))
-	delete_player(GET_NAME(ch), ch);
+	delete_player(GET_IDENT(ch), ch);
     else if(GET_TRUST(ch) < TRUST_IMP)
     {
 	send_to_char("To delete yourself you must use \"delete yes\"\n\r", ch);
