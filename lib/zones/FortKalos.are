@@ -48,10 +48,10 @@ An open door leads outside to the small compound.~
 S
 #7152
 A Road~
-  The palisade walls have been extended westward, to make room for the
-new two story building being constructed to the south.  To the north,
-Dundred Kalos has expanded his garden to take advantage of the extra
-room.  The road goes west out of the compound, and east towards an
+  The palisade walls have been extended westward, to make room for the 
+two story Black Moon Inn recently constructed to the south.  To the
+north, Dundred Kalos has expanded his garden to take advantage of the
+extra room.  The road goes west out of the compound, and east towards an
 intersection.
 ~
 0 524292 1
@@ -65,6 +65,10 @@ The road heads towards the center of the compound.
 ~
 ~
 0 -1 7150
+D2
+Smells of good food and sounds of laughter drift through the door.~
+~
+0 0 7154
 D3
 The road leads out of the gate and onto Tyrsis.
 ~
@@ -89,23 +93,51 @@ The road lies to the south of this garden.
 0 -1 7152
 S
 #7154
-name~
-description
+The Black Moon Tavern~
+  The room is mostly filled with several wooden tables surrounded with
+crude chairs.  A polished bar sets near the western wall of this room. 
+The pleasent smell of a home cooked mean drifts through the kitchen
+entrance behind the bar.  The north wall is taken up by a flight of
+stairs leading up to the receptionist and private rooms.
 ~
-0 0 0
+0 524312 0
+D0
+The door leads out onto the dusty fort road.~
+~
+0 0 7152
+D1
+A doorway leads into the inn's quieter common room.~
+door~
+0 0 7155
+D4
+A wooden staircase leads up to the private rooms of the inn.~
+stair staircase~
+0 0 7157
 S
 #7155
-name~
-description
+The Common Room~
+  A low fire burns in the large fireplace is set in the southern wall of
+the room.  Several chairs are gathered around the hearth, and wide
+benches line the walls.  Several tired travelers occupy some of the
+seats, talking quietly among a small group or lying on a bench attempting
+to catch a short nap.
 ~
-0 0 0
+0 524316 0
+D1
+A doorway leads out into the dusty streets of the fort.~
+~
+0 0 7156
+D3
+The doorway leads into the tavern.~
+~
+0 0 7154
 S
 #7156
 A Road~
   The road heads north to an intersection, and south out the gates and
 into the swamplands beyond.  The palisade has recently been extended,
-expanding south to allow room for a two story building under construction
-to the west.
+expanding south to allow room for a two story inn recently constructed to
+the west.
 ~
 0 524292 1
 D0
@@ -119,12 +151,22 @@ A heavy wooden gate protects the compounds from the roaming monsters.
 gate
 ~
 0 0 31143
+D3
+A door leads into the inn.~
+~
+0 0 7155
 S
 #7157
-name~
-description
+The Black Moon Reception~
+  The top floor of the Inn consists of private rooms for overnight
+visitors.  A small desk sets at the top of the stairs for the
+receptionist to sit.  A short hallway leads to the locked rooms.
 ~
-0 0 0
+0 524828 0
+D5
+~
+~
+0 0 7154
 S
 #MOBILES
 #7150
@@ -146,6 +188,35 @@ P
 generic_warrior
 P
 shop_keeper
+#7151
+Lars Drepper innkeeper receptionist~
+Lars~
+A young innkeeper sits behind the desk.~
+Lars Drepper is the inn owner's son.  He gets the boring job of watching
+the desk, checking in new customers and keeping an eye on things.  His
+lax duties as the innkeeper has not made him fat or lazy; no one in part
+of the real survives long if they do.
+~
+2 33554432 325 A 3
+50 10 5 20d10 4d8
+500 20000
+6 6 1
+P
+receptionist
+#7152
+Ulrich Drepper bartender~
+Ulrich~
+Ulrich the bartender is here cleaning up the bar.~
+Ulirch Drepper is another brave frontiersmen who has decided to set up an
+inn in this small fort.  His sparse hair and worn face shows his age, but
+his muscular frame tells you he can handle the dangers of living on the
+frontier.~
+2 0 325 A 4
+50 5 0 80d20+50 5d8
+1000 1000000
+7 7 1
+P
+generic_warrior
 #OBJECTS
 #7150
 water well drink~
@@ -306,6 +377,10 @@ G 19 7158 9999		#  Scroll of recall
 G 20 7158 9999		#  Scroll of recall
 G 21 7158 9999		#  Scroll of recall
 O 0 7150 1 7150		# Well in front of store
+X 0 401 7155
+O 0 401 99 7155		# PC Board
+M 0 7151 1 7157		# Lars the Receptionist
+M 0 7152 1 7154		# Ulrich the Bartender
 S
 #SHOPS
 #7150
