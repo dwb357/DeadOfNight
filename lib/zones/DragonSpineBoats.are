@@ -10,11 +10,11 @@ very far.  To the south is the boat and to the north is the Seaside dock.
 D2
 ~
 ~
-0 0 16326
+0 0 16332
 D0
 ~
 ~
-0 0 16350
+0 0 12121
 S
 #16326
 On a Small Fishing Boat~
@@ -24,10 +24,6 @@ substance, and the nets have been cleaned, untangled, and folded since
 you got off the boat.  Everything appears to be in good order.
 ~
 0 0 -1 36 16327 3 36 1
-D0
-~
-~
-0 0 16325
 S
 #16327
 Picking Up Speed~
@@ -60,7 +56,7 @@ While you were watching the fishermen, the coastline seems to have crept
 up on the boat.  In just a few more minutes, you should be able to
 continue your adventures.
 ~
-0 0 -1 30 16331 3 30 1
+0 0 -1 30 16325 3 30 1
 S
 #16331
 A Ship at Dock~
@@ -68,11 +64,11 @@ You stand on the deck of a small fishing boat that is headed out to sea.
 It appears weathered, but in fair condition.  If you aren't in a fishing
 mood, you'd best get off before it sets sail.
 ~
-0 0 -1 40 16332 3 40 1
+0 0 -1 40 16326 3 40 1
 D0
 ~
 ~
-0 0 12121
+0 0 16350
 S
 #16332
 Setting Sail~
@@ -115,21 +111,21 @@ The shark breaks free of the nets, ripping them in the process.  The boat
 returns to an upright position, but begins to leak a bit more
 enthusiastically.  Fortunately, you are nearing the beach of an island.
 ~
-0 0 -1 32 16325 3 32 1
+0 0 -1 32 16331 3 32 1
 S
 #LAYOUT
-16325 1 100 100 150 150
-16326 1 171 178 221 228
-16327 1 171 251 221 301
-16328 1 171 326 221 376
-16329 1 171 397 221 447
-16330 1 171 469 221 519
-16331 1 131 543 181 593
-16332 1 100 469 150 519
-16333 1 100 397 150 447
-16334 1 100 325 150 375
-16335 1 100 251 150 301
-16336 1 100 177 150 227
+16325 1 100 628 150 678
+16326 1 242 190 292 240
+16327 1 243 278 293 328
+16328 1 244 374 294 424
+16329 1 244 463 294 513
+16330 1 243 552 293 602
+16331 1 189 100 239 150
+16332 1 164 551 214 601
+16333 1 164 464 214 514
+16334 1 164 373 214 423
+16335 1 164 277 214 327
+16336 1 163 188 213 238
 ~
 #ZONE
 #16325
