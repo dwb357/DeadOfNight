@@ -1,12 +1,11 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/06/02 03:48:21 $
-*  $Revision: 1.15 $
+*  $Author: egreen $
+*  $Date: 1996/10/18 05:38:14 $
+*  $Revision: 1.16 $
 */
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #include <ctype.h>
 #if USE_stdlib
 #include <stdlib.h>
@@ -22,6 +21,7 @@
 #include "utils.h"
 #include "spec.h"
 #include "act.h"
+#include "CGuild.h"
 
 /* a blocker will intercept a move command to see if it leads to a room   */
 /* he is blocking. the block routine is the one used to determine who is  */
@@ -37,6 +37,24 @@ int mage_block(struct char_data *c, struct char_data *v)
     return (TRUE);
   }
   return (FALSE);
+}
+
+
+int clan_block(struct char_data *c, struct char_data *v)
+{
+    CGuild*	guild = CGuild::FindGuild(c);
+    
+    if(guild && !guild->IsMember(v))
+    {
+	act("$n steps forward and refuses to let you pass.",
+	    FALSE,c,0,v,TO_VICT);
+	act("$n steps forward and refuses to let $N pass.",
+	    FALSE,c,0,v,TO_ROOM);
+	act("You step forward and bar $N's passage.", 
+	    FALSE,c,0,v,TO_CHAR);
+	return (TRUE);
+    }
+    return (FALSE);
 }
 
 int cleric_block(struct char_data *c, struct char_data *v)

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1996/05/19 05:06:24 $
-*  $Revision: 1.34 $
+*  $Author: egreen $
+*  $Date: 1996/05/24 04:40:55 $
+*  $Revision: 1.35 $
  */
 
 #include "config.h"
@@ -635,6 +635,10 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 		*ptr = 0;
 	    if(!AddMobProc(mob, buf))
 		print_log("mob %d has unknown proc: %s", virt, buf);
+	    break;
+
+	case 'G':
+	    GETN(mob->guild);
 	    break;
 
 	case 'S':

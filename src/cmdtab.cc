@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: egreen $
-*  $Date: 1996/06/09 07:44:27 $
-*  $Revision: 1.38 $
+*  $Date: 1996/07/14 02:15:00 $
+*  $Revision: 1.39 $
  */
 
 #include "config.h"
@@ -509,8 +509,10 @@ struct command_info cmd_list[] = {
   { "craft", 437, WHILE_STANDING, do_craft, 0, 0 },
   { "agree", 438, WHILE_RESTING | whMounted, do_action, 0, 0 },
   { "abort", 439, WHILE_DEAD | whActing, do_abort, 0, 0 },
-  { "sstat", 440, WHILE_DEAD, do_sstat, 0, GCMD_BASIC2 },
-
+  { "clan", 440, WHILE_DEAD, do_comm, 0, 0 },
+  { "aclan", 441, WHILE_DEAD, do_clan, 0, 0 },
+  { "clans", 442, WHILE_DEAD, do_clans, 0, GCMD_BASIC },
+  
   { 0 }
 };
 

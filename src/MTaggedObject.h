@@ -1,0 +1,28 @@
+#ifndef __MTaggedObject_H
+#define __MTaggedObject_H
+
+#include <string>
+
+class CTaggedFile;
+
+class MTaggedObject
+{
+private:
+    void*		base;
+    string		type;
+    
+public:
+    MTaggedObject(const string& iType, void* iBase)
+    {
+	type = iType;
+	base = iBase;
+    }
+    
+    void*		GetBase(void)	{ return base; }
+    string&		GetClass(void)	{ return type; }
+    
+	
+    virtual int		SetField(const string& iField, CTaggedFile* iFile) = 0;
+};
+
+#endif

@@ -2,7 +2,7 @@
 **  magicutils -- stuff that makes the magic files easier to read.
 *
 *  $Author: egreen $
-*  $Date: 1996/05/06 02:29:48 $
+*  $Date: 1996/05/17 20:34:33 $
 *  $Revision: 1.9 $
 */
 
@@ -128,7 +128,9 @@ void SwitchStuff( struct char_data *giver, struct char_data *taker)
      *  transfer special flags and all affects
      */
     taker->flags = giver->flags;
-
+    taker->guild = giver->guild;
+    taker->guild_level = giver->guild_level;
+    
     trans_affects(giver, taker);
 }
 

@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/28 03:20:32 $
-*  $Revision: 1.21 $
+*  $Date: 1996/06/05 00:28:57 $
+*  $Revision: 1.22 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -40,6 +40,7 @@
 #define BAN_FILE          "ban.list"      /* to save wizlock list       */
 #define GREETING	  "greeting"	  /* connection banner		*/
 #define	SONG_FILE	  "songs"	  /* bardic songs and lyrics    */
+#define CLAN_FILE	  "clan"	  /* clan definitions		*/
 
 #define WORLD_SIZE 50000
 

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/07/09 22:48:43 $
-*  $Revision: 1.48 $
+*  $Date: 1996/09/24 04:49:01 $
+*  $Revision: 1.49 $
  */
 
 
@@ -40,7 +40,7 @@
 #include "timers.h"
 #include "periodic.h"
 
-#define PLAYER_VERSION		7
+#define PLAYER_VERSION		8
 #define TANNED_GEAR_WEAPON      6648
 #define BOWYERY_WEAPON          6657
 #define FLETCHERY_ARROW         6659
@@ -170,6 +170,9 @@ void reset_char(struct char_data *ch)
 
     for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i)
 	ch->timers[0] = 0;
+
+    ch->guild = 0;
+    ch->guild_level = 0;
 }
 
 
@@ -968,7 +971,9 @@ int write_player(struct char_data* ch, FILE* fp)
 	 putdword(ch->res_info.exp, fp))) ||
        putdword(ch->motd, fp) ||
        putword(ch->c_alignment, fp) ||
-       putword(ch->prompt_delay, fp)
+       putword(ch->prompt_delay, fp) ||
+       putword(ch->guild, fp) ||
+       putword(ch->guild_level, fp)
        )
 	status = 10;
 
@@ -1095,7 +1100,10 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
 	 getdword(&ch->res_info.exp, fp))) ||
        getdword(&ch->motd, fp) ||
        getword(&ch->c_alignment, fp) ||
-       getword(&ch->prompt_delay, fp)
+       getword(&ch->prompt_delay, fp) ||
+       (file_version > 7 &&
+	(getword(&ch->guild, fp) ||
+	 getword(&ch->guild_level, fp)))
        )
       return 10;
 

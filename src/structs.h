@@ -5,9 +5,9 @@
  *  file: structs.h , Structures        .                  Part of DIKUMUD *
  *  Usage: Declarations of central data structures                         *
 *
-*  $Author: egreen $
-*  $Date: 1996/06/10 03:51:01 $
-*  $Revision: 1.47 $
+*  $Author: dwb $
+*  $Date: 1996/07/09 22:48:44 $
+*  $Revision: 1.48 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -441,6 +441,9 @@ public:
     int freeze;			/* char cant do anything      */
     
     FLAGS channels;		/* channels this character has blocked */
+
+    word guild;			// guild membership
+    word guild_level;		// guild level
     
     struct 
     {

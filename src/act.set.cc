@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:26 $
-*  $Revision: 1.20 $
+*  $Author: dwb $
+*  $Date: 1996/09/24 04:48:59 $
+*  $Revision: 1.21 $
 */
 
 #include "config.h"
@@ -162,6 +162,14 @@ Variable Variables[] =
     },
     {	"trust",	"",
 	vtByte,		CHAROFF(trust),	0,	MAX_TRUST,	NULL,
+	0,	0,	MAX_TRUST
+    },
+    {	"guild",	"",
+	vtWord,		CHAROFF(guild),	0,	0,	NULL,
+	0,	0,	MAX_TRUST
+    },
+    {	"glevel",	"",
+	vtWord,		CHAROFF(guild_level),	0,	0,	NULL,
 	0,	0,	MAX_TRUST
     },
     

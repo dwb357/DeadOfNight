@@ -3,15 +3,14 @@
  *  Usage : Informative commands.                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/06/08 22:41:58 $
-*  $Revision: 1.66 $
+*  $Author: dwb $
+*  $Date: 1996/09/24 04:48:58 $
+*  $Revision: 1.67 $
  ***************************************************************************/
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #include <ctype.h>
 #include <time.h>
 #if USE_stdlib
@@ -49,6 +48,7 @@
 #include "utils.h"
 #include <sys/time.h>
 #include "weather.h"
+#include "CGuild.h"
 
 /* external functions we shouldn't have to declare... */
 #ifdef __cplusplus
@@ -1945,8 +1945,16 @@ void do_who(struct char_data *ch, char *argument, int cmd)
 	else if(!godwho)
 	{
 	    char invis[] = "";
-
-	    sprintf(buf, "%s %s", GET_NAME(player),
+	    char *ptr = buf;
+	    CGuild* guild = CGuild::FindGuild(player);
+	    
+	    if(guild)
+	    {
+		sprintf(buf, "[%s] ", ss_data(guild->Name()));
+		ptr = buf + strlen(buf);
+	    }
+	    
+	    sprintf(ptr, "%s %s", GET_NAME(player),
 		    ss_data(player->title));
 	    
 	    if(IS_GOD(ch))

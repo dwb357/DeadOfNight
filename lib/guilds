@@ -1,0 +1,10 @@
+create CGuild
+	number	1
+	name	"Immortals"
+	master	"Malice"
+end
+create CGuild
+	number	2
+	name	"Chaos Order"
+	master	"Kewl"
+end

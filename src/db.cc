@@ -3,15 +3,14 @@
 *  Usage: Loading/Saving chars, booting world, resetting etc.             *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
-*  $Author: dwb $
-*  $Date: 1996/06/03 19:13:01 $
-*  $Revision: 1.12 $
+*  $Author: egreen $
+*  $Date: 1996/07/14 02:15:04 $
+*  $Revision: 1.13 $
 ***************************************************************************/
 
 #include "config.h"
 
 #include <stdio.h>
-#include <string.h>
 #include <ctype.h>
 #include <time.h>
 #if USE_stdlib
@@ -47,6 +46,7 @@
 #include "util_mem.h"
 #include "siteban.h"
 #include "scripts.h"
+#include "CGuild.h"
 
 /**************************************************************************
 *  declarations of most of the 'global' variables                         *
@@ -146,6 +146,9 @@ void boot_db(void)
     
     log("Loading songs.");
     boot_songs(SONG_FILE);
+    
+    log("Load clans.");
+    CGuild::InitGuilds();
     
     for (i = 0; i <= top_of_zone_table; i++)
     {

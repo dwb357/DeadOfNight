@@ -2946,7 +2946,7 @@ set name with no arguments will display what your current short name.
 
 See also: SET
 #
-"CHANNELS" "THINK" "LOG" "SHOUT" "AUCTION" "RUMOR"
+"CHANNELS" "THINK" "LOG" "SHOUT" "AUCTION" "RUMOR" "CLAN"
 
   Most mass communications are now done by way of channels.  What this
 means to you the player is that you have more say in what
@@ -2959,6 +2959,7 @@ implemented channels, more may be coming later:
    shout     You know what this is.
    auction   If you've got something for sale, use this channel.
    rumor     If you want to shoot the bull, this is where to do it.
+   clan      Private to your can if you're in one.
 
 - To toggle whether or not you hear a channel just type the name of
   the channel.
@@ -5330,4 +5331,18 @@ Each class has it's special abilities, which define what you will become.
 
 See also: WARRIOR, PALADIN, RANGER, MAGE, DRUID, CLERIC, THIEF
             SHIFTER, PSI, RACE, RACES, SEX, CREATION
+#
+"ACLAN"
+
+Syntax: aclan <enlist|eject|resign|level> <player>
+
+aclan enlist and aclan eject are used by your clan leaders to enlist
+people in your clan and eject them from it.  Qualifications for clan
+membership are entirely up to the individual clans.
+
+If you find yourself in a clan you can no longer stomach, the
+appropriate command is "aclan resign"
+
+Your clan level is used to determine what aclan commands you have
+access to and may have other importance based on the clan itself.
 #~

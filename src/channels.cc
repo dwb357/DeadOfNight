@@ -1,6 +1,6 @@
 /*
 *  $Author: egreen $
-*  $Date: 1996/03/26 05:10:13 $
+*  $Date: 1996/05/17 20:34:28 $
 *  $Revision: 1.9 $
 */
 
@@ -17,6 +17,7 @@
 #include "util_str.h"
 #include "multiclass.h"
 #include "utils.h"
+#include "CGuild.h"
 
 typedef struct
 {
@@ -36,6 +37,7 @@ static int flt_imp(struct char_data* sender, struct char_data* receiver);
 static int flt_shout(struct char_data* sender, struct char_data* receiver);
 static int flt_auction(struct char_data* sender, struct char_data* receiver);
 static int flt_rumor(struct char_data* sender, struct char_data* receiver);
+static int flt_clan(struct char_data* sender, struct char_data* receiver);
 static void tell_channel(struct char_data* ch,
 			 channel_info* channel,
 			 char* argument);
@@ -55,6 +57,8 @@ static channel_info channels[] =
 	  "rumor",   1, COM_RUMOR},
     { 346, flt_think,   0, "[%s %s]\n\r",
 	  "log",     1, COM_LOG},
+    { 440, flt_clan,	0, "%s%s tells the clan '%s'\n\r",
+	  "clan",    1, COM_CLAN},
     {   0, 0,           0, 0,
 	   0,        0, 0}
 };
@@ -108,6 +112,20 @@ int flt_rumor (struct char_data *ch, struct char_data *vict)
 	   (GET_POS(vict) >= POSITION_RESTING));
 }
 
+int flt_clan (struct char_data *ch, struct char_data *vict)
+{
+    struct room_data* rp = 0;
+    struct CGuild* guild;
+    
+    if(!ch)
+	return CGuild::FindGuild(vict) != 0;
+
+    return(!IS_AFFECTED(vict, AFF_SILENCE) &&
+	   (rp = real_roomp(vict->in_room)) &&
+	   !IS_SET(rp->room_flags, SILENCE) &&
+	   ((guild = CGuild::FindGuild(vict)) &&
+	    guild->IsMember(ch)));
+}
 
 void do_comm(struct char_data *ch, char *argument, int cmd)
 {

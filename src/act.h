@@ -2,9 +2,9 @@
 #define ACT_H
 
 /*
-*  $Author: dwb $
-*  $Date: 1996/05/22 05:01:35 $
-*  $Revision: 1.16 $
+*  $Author: egreen $
+*  $Date: 1996/06/09 07:44:25 $
+*  $Revision: 1.17 $
 */
 
 int shifter_form_test(int position);
@@ -48,6 +48,8 @@ void do_canibalize(struct char_data *ch, char *arg, int cmd);
 void do_cast(struct char_data *ch, char *arg, int cmd);
 void do_chameleon(struct char_data *ch, char *argument, int cmd);
 void do_circle(struct char_data *ch, char *arg, int cmd);
+void do_clan(struct char_data* ch, char* arg, int cmd);
+void do_clans(struct char_data* ch, char* arg, int cmd);
 void do_close(struct char_data *ch, char *arg, int cmd);
 void do_cls(struct char_data *ch, char *arg, int cmd);
 void do_cocoon(struct char_data *ch, char *argument, int cmd);
