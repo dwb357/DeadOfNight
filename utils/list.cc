@@ -1,18 +1,21 @@
 /*
  * Copr 1994. David W. Berry, All Rights Reserved
  */
-#include "config.h"
+#include "system.h"
 
 #include <stdio.h>
 #include <time.h>
+#ifdef HAVE_getopt_h
+#include <getopt.h>
+#endif
+#include <stdlib.h>
 
 #include "structs.h"
+#include "config.h"
 #include "db.h"
 #include "multiclass.h"
 #include "utils.h"
 #include "libdb.h"
-#include "stdlib.h"
-#include "getopt.h"
 
 #define GET_SEX_TEXT(s)            \
 	(s == SEX_NEUTRAL ? 'N' :  \
@@ -145,7 +148,7 @@ void ListDirectory(void)
     if(!(dir = db_open_players()))
 	return;
 
-    while(ch = ReadPlayer(dir, READ_PLAYER))
+    while(0 != (ch = ReadPlayer(dir, READ_PLAYER)))
     {
 	show(ch);
 
@@ -157,9 +160,8 @@ void ListDirectory(void)
 
 void show(char_data *ch)
 {
-    char *point;
     char class_text[MAX_LEVEL_IND + 2];
-    int num, days;
+    int days;
     long played;
 
     played = 0;
@@ -288,10 +290,10 @@ void show(char_data *ch)
 	       ch->hostname ? ch->hostname.data() : "**UNKNOWN**");
 
     if(flags & DoExperience)
-	printf(" %9d", ch->exp);
+	printf(" %9ld", ch->exp);
 
     if(flags & DoPlayTime)
-	printf(" %3d days", ch->played / SECS_PER_REAL_DAY);
+	printf(" %3ld days", ch->played / SECS_PER_REAL_DAY);
 
     if(flags & DoGuild)
 	printf(" %2d %d", ch->guild, ch->guild_level);

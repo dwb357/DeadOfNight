@@ -66,7 +66,7 @@ void freerent(const char* file)
     }
     else if(hdr.version > PLAYER_VERSION)
     {
-	fprintf(stderr, "%s: version number to high... %d\n", 
+	fprintf(stderr, "%s: version number to high... %ld\n", 
 		file, hdr.version);
     }
     else if(offset = hdr.p_offset, lseek(fd, offset, 0) != offset)

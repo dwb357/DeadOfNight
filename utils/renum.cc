@@ -1,6 +1,10 @@
-#include <stream.h>
-#include <fstream.h>
+#include "system.h"
+
+#include <iostream>
+#include <fstream>
+#ifdef HAVE_getopt_h
 #include <getopt.h>
+#endif
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -128,7 +132,7 @@ void MapSimple(const char* basename, char type, const char* suffix)
 	    if(verbose)
 		cerr << "#" << was << "\r";
 	    
-	    sprintf(buf, "#%d", now);
+	    sprintf(buf, "#%ld", now);
 	}
 	
 	out << buf << '\n';
@@ -139,7 +143,6 @@ void MapRoom(ifstream& inp, ofstream& out, char* buf)
 {
     int		zone, flags, type;
     char	cmd;
-    char*	str;
     int		vnum;
 
     vnum = Map::Lookup('r', atoi(buf + 1));
@@ -266,7 +269,8 @@ void MapRooms(const char* basename)
 	    if(buf[0] == '#')
 	    {
 		int	o = atoi(buf + 1);
-		int	n = Map::Remap('r', atoi(buf + 1));
+		
+		Map::Remap('r', atoi(buf + 1));
 
 		if(verbose)
 		    cerr << "#" << o << "\r";
@@ -319,7 +323,6 @@ void MapZones(const char* basename)
 {
     char	file[256];
     char	buf[256];
-    char*	ptr;
     int		max, delay, flags;
 
     sprintf(file, "%s.zon", basename);
@@ -516,7 +519,7 @@ void MapShops(const char* basename)
     }
 }
 
-main(int argc, char** argv)
+int main(int argc, char** argv)
 {
     int			option;
     extern char*	optarg;

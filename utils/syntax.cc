@@ -1,14 +1,17 @@
 /*
  * Copr 1994. David W. Berry, All Rights Reserved
  */
-#include "config.h"
+#include "system.h"
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/time.h>
+#ifdef HAVE_getopt_h
 #include <getopt.h>
+#endif
 
 #include "structs.h"
+#include "config.h"
 #include "utils.h"
 #include "db.h"
 #include "util_str.h"
@@ -29,8 +32,6 @@ int main(int argc, char* argv[])
     int do_obj = 0;
     int do_mob = 0;
     int option;
-    
-    extern char* optarg;
     
     srand(time(0));
     
@@ -73,11 +74,10 @@ int main(int argc, char* argv[])
 void load_objects(void)
 {
     struct obj_data* obj;
-    int i;
     
     db_boot_objects();
 
-    for(i = 1 ; i < obj_index.size() ; ++i)
+    for(size_t i = 1 ; i < obj_index.size() ; ++i)
     {
 	obj = make_object(i, REAL);
 	if(obj)
@@ -88,11 +88,10 @@ void load_objects(void)
 void load_mobiles(void)
 {
     struct char_data* mob;
-    int i;
 
     db_boot_mobiles();
 
-    for(i = 1 ; i < mob_index.size() ; ++i)
+    for(size_t i = 1 ; i < mob_index.size() ; ++i)
     {
 	mob = make_mobile(i, REAL);
 	if(mob)

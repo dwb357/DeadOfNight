@@ -1,15 +1,18 @@
 /*
  * Copr 1994. David W. Berry, All Rights Reserved
  */
-#include "config.h"
+#include "system.h"
 
 #include <stdio.h>
 #include <time.h>
+#ifdef HAVE_getopt_h
 #include <getopt.h>
+#endif
 #include <ctype.h>
 #include <stdlib.h>
 
 #include "structs.h"
+#include "config.h"
 #include "db.h"
 #include "utils.h"
 #include "util_str.h"
@@ -74,7 +77,7 @@ void WhereDirectory(void)
     if(!(dir = db_open_players()))
 	return;
 
-    while(ch = ReadPlayer(dir, READ_PLAYER|READ_OBJECTS))
+    while(0 != (ch = ReadPlayer(dir, READ_PLAYER|READ_OBJECTS)))
     {
 	search_player(ch);
 	delete ch;
@@ -92,7 +95,7 @@ void search_player(char_data* ch)
 
     for(i = 0 ; i < MAX_WEAR ; ++i)
     {
-	if(obj = FindObject(ch->equipment[i]))
+	if(0 != (obj = FindObject(ch->equipment[i])))
 	    search_object(ch, obj);
     }
 }

@@ -1,13 +1,17 @@
 /*
  * Copr 1994. David W. Berry, All Rights Reserved
  */
-#include "config.h"
+#include "system.h"
 
 #include <stdio.h>
 #include <time.h>
 #include <unistd.h>
+#ifdef HAVE_getopt_h
+#include <getopt.h>
+#endif
 
 #include "structs.h"
+#include "config.h"
 #include "db.h"
 #include "utils.h"
 #include "util_str.h"
@@ -39,7 +43,6 @@ void Usage(const char* name)
 int main(int argc, char **argv)
 {
     int opt;
-    extern int optind;
     extern char* optarg;
     long now;
     struct tm* tm;
@@ -111,7 +114,7 @@ void PurgeDirectory(void)
 
     total = deleted = 0;
     
-    while(ch = ReadPlayer(dir, READ_PLAYER))
+    while(0 != (ch = ReadPlayer(dir, READ_PLAYER)))
     {
 	total++;
 	if(purge(ch))
@@ -129,7 +132,7 @@ void PurgeDirectory(void)
 
 int purge(struct char_data *ch)
 {
-    int prot, maxlevel, del, days, bound;
+    int maxlevel, del, days, bound;
     const char* name = ch->name.data();
     
     if(IS_SET(ch->delete_flag, PROTECT))

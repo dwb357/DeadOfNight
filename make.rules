@@ -1,0 +1,44 @@
+
+vpath %.o	$(OBJDIR)
+vpath %.java	.
+vpath %.class	$(CLASSDIR)
+vpath %.cc	.
+vpath %		$(OBJDIR)
+
+$(OBJDIR) $(LIBDIR) $(BINDIR):
+	install -d $@
+
+$(BINDIR)% : %.sh
+	install $(BINSTALL_FLAGS) $< $@
+
+$(BINDIR)% : %.pl
+	install $(BINSTALL_FLAGS) $< $@
+
+$(OBJDIR)%.o:	%.cc $(INCDIR)system.h
+	$(CXX) -c -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
+	@$(CXX) -MM $(CPPFLAGS) $(CXXFLAGS) $< | \
+		sed -e 's^\(.*:\)^$(OBJDIR)&^' > $(OBJDIR)$*.d
+
+$(OBJDIR)%.o:	%.c $(INCDIR)system.h
+	$(CC) -c -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
+	@$(CC) -MM $(CPPFLAGS) $(CXXFLAGS) $< | \
+		sed -e 's^\(.*:\)^$(OBJDIR)&^' > $(OBJDIR)$*.d
+
+$(BINDIR)% : $(OBJDIR)%
+	strip $< -o $@
+	chmod 775 $@
+
+$(OBJDIR)%:	$(OBJDIR)%.o
+	$(CXX) $(LDFLAGS) -o $@ $^ $(LIBRARIES)
+
+$(MUDJAVA_zip):	$(MUDJAVA_java)
+	rm -f $(MUDJAVA_zip)
+	javac -d . -classpath .:$(CLASSES_zip) $(MUDJAVA_java)
+	zip -q0 $(MUDJAVA_zip) $(MUDJAVA_class)
+
+$(CLASSDIR)%.class: %.java
+	javac -d . -classpath .:$(CLASSES_zip) $<
+	guavac -d . -M -classpath .:$(CLASSES_zip) $< > $(OBJDIR)$*.d
+
+com_greenwing_mud_%.h:	$(CLASSDIR)%.class
+	kaffeh -jni -classpath .:/usr/local/share/kaffe/Klasses.jar $(<:.class=)

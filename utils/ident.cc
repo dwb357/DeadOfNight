@@ -4,8 +4,8 @@
 *  Usage: utility used by the MUD to resolve host names and user names    *
 *                                                                         *
 *  $Author: smith $
-*  $Date: 2001/12/10 03:36:58 $
-*  $Revision: 1.5.2.3 $
+*  $Date: 2002/01/14 06:20:09 $
+*  $Revision: 1.6 $
 ************************************************************************ */
 
 #include <netdb.h>
@@ -42,7 +42,6 @@ int main(int argc, char* argv[])
     long			d_host;
     int				d_port;
     const struct hostent*	hp;
-    const struct servent*	sp;
     char			hostname[256];
     char			username[256] = "???";
 
@@ -79,7 +78,6 @@ void getremoteuser(
     int			sock;
     struct sockaddr_in	sa;
     int			len;
-    int			rc;
     int			flags;
     char*		ptr;
     struct servent*	sp;
@@ -87,7 +85,7 @@ void getremoteuser(
     int			retn;
     fd_set		rset, wset;
     struct timeval 	tval;
-    socklen_t		len2;
+    int			len2;
 
     // create a socket
     if((sock = socket(PF_INET, SOCK_STREAM, 0)) < 0)

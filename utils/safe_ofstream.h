@@ -1,7 +1,7 @@
 #ifndef SAFE_OFSTREAM
 #define SAFE_OFSTREAM
 
-#include <fstream.h>
+#include <fstream>
 
 using namespace std;
 

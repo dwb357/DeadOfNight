@@ -129,7 +129,7 @@ char *get_text(char *fname)
 
 
 /* clean up our zombie kids to avoid defunct processes */
-reap()
+reap(void)
 {
   while (waitpid(-1, NULL, WNOHANG) > 0)
     ;

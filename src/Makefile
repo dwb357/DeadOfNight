@@ -2,95 +2,25 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 2002/05/19 11:29:02 $
-#  $Revision: 1.102 $
+#  $Date: 2002/05/20 23:45:42 $
+#  $Revision: 1.103 $
 #
 
-# options to be set either by uncommenting or on the command line
-#gc=true
-#prof=true
-#leaks=true
-#mudjava=true
-#gcc3=true
+SRCDIR		=
+BINDIR		= ../bin/
+LIBDIR		= ../lib/
+INCDIR		=
 
-#
-# Basic Options
-#
-PROF		:=
-OPT		:= -O2
-SYM		:= -g
-SYS		:= -Wall -Wno-switch -fexceptions
-JOBS		:= -pipe
-INCS		:= 
-DEFS		:=
-LSYS		:=
-DEPS		:=
-OBJDIR		:= obj
+BINS		= dmserver
+SCRS		=
+PROGS		= $(BINS) $(SCRS)
 
-BINSTALL_FLAGS	= -m 0775
-
-UNAME		= $(shell uname | tr \[:upper:\] \[:lower:\])
-
-SYS_HEADER	= s-$(UNAME).h
-SYS_LDFLAGS	=
-LIBRARIES	=
-
-## for PC running RedHat Linux 5.0 (with glibc2)
-ifeq ($(UNAME), linux)
-OTHER_CFLAGS	+= -mcpu=i586
-LIBRARIES	+= -lgdbm -lcrypt
-endif
-
-## Apple OSX/Darwin
-ifeq ($(UNAME), darwin)
-endif
-
-ifeq ($(efence), true)
-LIBRARIES	+= -lefence
-endif
-
-ifeq ($(leaks), true)
-LIBRARIES	+= ../gc/gc.a
-DEPS		+= ../gc/gc.a
-DEFS		+= -DUSE_GC
-OBJDIR		= gc
-endif
-
-ifeq ($(gc), true)
-LIBRARIES	+= -lgc
-DEFS		+= -DUSE_GC
-INCS		+= -I../gc
-OBJDIR		= gc
-endif
-
-ifeq ($(prof), true)
-PROF		= -pg
-OBJDIR		= prof
-endif
-
-ifeq ($(gcc3), true)
-CC		= gcc3
-CXX		= g++3
-OBJDIR		:= $(OBJDIR)_3
-endif
- 
-#
-# composite options
-#
-CFLAGS		:= $(INCS) $(OPT) $(SYM) $(PROF) $(SYS) $(JOBS) $(OTHER_CFLAGS)
-CXXFLAGS	:= $(CFLAGS)
-CPPFLAGS	:= $(DEFS)
-LDFLAGS		:= $(SYM) $(PROF) $(LSYS)
+include ../make.config
 
 #
 # target names
 #
-LIB		= $(OBJDIR)/db.a
-BINS		= dmserver
-SCRS		= autorun
-PROGS		= $(BINS) $(SCRS)
-BINDIR		= ../bin/
-INST_BIN	= $(addprefix $(BINDIR), $(PROGS))
+LIB		= $(OBJDIR)db.a
 
 #
 # source files
@@ -123,8 +53,7 @@ DB_C = \
 
 ## all the source files we use
 FILES_c =  \
-	$(DB_C) \
-	main.cc \
+	dmserver.cc \
 	Sound.cc \
 	Trap.cc \
 	act.comm.cc \
@@ -208,6 +137,7 @@ FILES_c =  \
 	weather.cc \
 	whod.cc \
 	CGuild.cc \
+	$(DB_C) \
 
 ## headers
 FILES_h = \
@@ -293,13 +223,13 @@ SYS_HDRS = \
 	s-ultrix.h
 
 ##
-DB_O =	$(addprefix $(OBJDIR)/,$(DB_C:.cc=.o) db.stubs.o)
+DB_O =	$(addprefix $(OBJDIR),$(DB_C:.cc=.o) db.stubs.o)
 
-FILES_d = $(addprefix $(OBJDIR)/,$(FILES_c:.cc=.d) db.stubs.d)
+FILES_d = $(addprefix $(OBJDIR),$(FILES_c:.cc=.d) db.stubs.d)
 ifeq ($(mudjava),true)
 endif
 
-FILES_o = $(addprefix $(OBJDIR)/,$(FILES_c:.cc=.o))
+FILES_o = $(addprefix $(OBJDIR),$(FILES_c:.cc=.o))
 
 ifeq ($(mudjava),true)
 CLASSDIR	= com/greenwing/mud
@@ -317,44 +247,33 @@ MUDJAVA_cc =	com_greenwing_mud_Mobile.cc \
 		com_greenwing_mud_Room.cc \
 		com_greenwing_mud_Special.cc \
 		com_greenwing_mud_Thing.cc
-MUDJAVA_class =	$(addprefix $(CLASSDIR)/, $(MUDJAVA_java:.java=.class))
+MUDJAVA_class =	$(addprefix $(CLASSDIR), $(MUDJAVA_java:.java=.class))
 MUDJAVA_h =	$(MUDJAVA_cc:.cc=.h)
-MUDJAVA_o =	$(addprefix $(OBJDIR)/,$(MUDJAVA_cc:.cc=.o))
+MUDJAVA_o =	$(addprefix $(OBJDIR),$(MUDJAVA_cc:.cc=.o))
 MUDJAVA_zip =	classes.zip
 FILES_c +=	java.cc
 CXXFLAGS +=	-DJAVA -I/usr/local/include/kaffe
 LIBRARIES +=	-lkaffevm
-LIBDIR =	../lib
-FILES_o +=	$(addprefix $(OBJDIR)/,$(MUDJAVA_cc:.cc=.o))
-FILES_d +=	$(addprefix $(OBJDIR)/,$(MUDJAVA_cc:.cc=.d))
-INSTALLJAVA =	$(LIBDIR) $(LIBDIR)/classes.zip $(MUDJAVA_h)
+FILES_o +=	$(addprefix $(OBJDIR),$(MUDJAVA_cc:.cc=.o))
+FILES_d +=	$(addprefix $(OBJDIR),$(MUDJAVA_cc:.cc=.d))
+INSTALLJAVA =	$(LIBDIR) $(LIBDIR)classes.zip $(MUDJAVA_h)
 endif
 
-all: $(OBJDIR) $(MUDJAVA_zip) $(MUDJAVA_h) $(OBJDIR)/dmserver $(LIB) $(MUDJAVA_zip)
+all: $(OBJDIR) $(MUDJAVA_zip) $(MUDJAVA_h) $(OBJDIR)dmserver $(LIB) $(MUDJAVA_zip)
 
 java: $(MUDJAVA_zip) $(MUDJAVA_h)
 
 install: $(OBJDIR) $(INSTALLJAVA) $(INST_BIN) $(LIB)
 
-$(OBJDIR) $(LIBDIR):
-	install -d $(OBJDIR)
-
-$(BINDIR)% : %.sh
-	install $(BINSTALL_FLAGS) $< $@
-
-$(LIBDIR)/classes.zip: classes.zip
+$(LIBDIR)classes.zip: classes.zip
 	install classes.zip $(LIBDIR)
 
-$(BINDIR)% : %
-	strip $< -o $@
-	chmod 775 $@
-
-$(OBJDIR)/dmserver : $(FILES_o) $(DEPS)
-	$(CXX) $(LDFLAGS) -o $@ $(FILES_o) $(LIBRARIES)
+$(OBJDIR)dmserver: $(FILES_o) $(DEPS)
 
 $(LIB) : $(DB_O)
 	rm -f $@
 	ar cq $@ $(DB_O)
+	$(RANLIB) $(LIB)
 
 clean : 
 	rm -rf obj gc
@@ -368,31 +287,11 @@ system.h :  $(SYS_HEADER)
 spell_glue.inc: MakeSpellGlue spell_list
 	./MakeSpellGlue spell_list > spell_glue.inc
 
-$(OBJDIR)/spell_glue.o: spell_glue.cc spell_glue.inc
+$(OBJDIR)spell_glue.o: spell_glue.cc spell_glue.inc
 
-vpath %.o	$(OBJDIR)
-vpath %		$(OBJDIR)
-vpath %.java	.
-vpath %.class	$(CLASSDIR)
-
-$(OBJDIR)/%.o:	%.cc system.h
-	$(CXX) -c -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
-	@$(CXX) -MM $(CPPFLAGS) $(CXXFLAGS) $< | \
-		sed -e 's/\(.*:\)/$(OBJDIR)\/&/' > $(OBJDIR)/$*.d
-
-$(MUDJAVA_zip):	$(MUDJAVA_java)
-	rm -f $(MUDJAVA_zip)
-	javac -d . -classpath .:$(CLASSES_zip) $(MUDJAVA_java)
-	zip -q0 $(MUDJAVA_zip) $(MUDJAVA_class)
-
-$(CLASSDIR)/%.class: %.java
-	javac -d . -classpath .:$(CLASSES_zip) $<
-	guavac -d . -M -classpath .:$(CLASSES_zip) $< > $(OBJDIR)/$*.d
-
-com_greenwing_mud_%.h:	$(CLASSDIR)/%.class
-	kaffeh -jni -classpath .:/usr/local/share/kaffe/Klasses.jar $(<:.class=)
+include ../make.rules
 
 TAGS:	system.h $(FILES_c) $(FILES_h)
 	etags $(FILES_c) $(FILES_h)
 
--include $(OBJDIR)/*.d
+-include $(wildcard $(OBJDIR)*.d)

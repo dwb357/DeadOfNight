@@ -1,13 +1,16 @@
 /*
  * Copr 1994. David W. Berry, All Rights Reserved
  */
-#include "config.h"
+#include "system.h"
 
 #include <stdio.h>
 #include <time.h>
+#ifdef HAVE_getopt_h
 #include <getopt.h>
+#endif
 
 #include "structs.h"
+#include "config.h"
 #include "db.h"
 #include "utils.h"
 #include "recept.h"
@@ -77,7 +80,7 @@ void EquipAllPlayers(void)
     if(!(dir = db_open_players()))
 	return;
     
-    while(ch = ReadPlayer(dir, READ_PLAYER | READ_OBJECTS))
+    while(0 != (ch = ReadPlayer(dir, READ_PLAYER | READ_OBJECTS)))
     {
 	equip(ch);
 	delete ch;
@@ -140,7 +143,7 @@ void show_equip(char_data* ch, const obj_data* obj, int indent)
 	    loader_found = TRUE;
 	}
 	    
-	printf("%.*s%-5d %-40.40s",
+	printf("%.*s%-5ld %-40.40s",
 	       indent * 2, spaces, obj->item_number, obj->name.data());
 
 	if(show_loader)

@@ -1,10 +1,15 @@
-#include "config.h"
+#include "system.h"
 
 #include <stdio.h>
 #include <time.h>
+
+#ifdef HAVE_getopt_h
 #include <getopt.h>
+#endif
 
 #include "structs.h"
+#include "config.h"
+
 #include "db.h"
 #include "security.h"
 #include "libdb.h"

@@ -1,7 +1,10 @@
-#include "config.h"
+#include "system.h"
+
 #include <stdio.h>
 #include <time.h>
+
 #include "structs.h"
+#include "config.h"
 #include "db.h"
 #include "utils.h"
 #include "stdlib.h"
@@ -40,7 +43,6 @@ int db_arg(int opt)
 void db_init(void)
 {
     static char inited = 0;
-    char	buf[256];
 
     if(inited)
 	return;

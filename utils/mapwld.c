@@ -1,8 +1,11 @@
 
-/* $Id: mapwld.c,v 1.1 1995/06/01 22:07:12 neil Exp $ */
+/* $Id: mapwld.c,v 1.1 1998/06/26 16:51:26 dwb Exp $ */
 
 /*
  * $Log: mapwld.c,v $
+ * Revision 1.1  1998/06/26 16:51:26  dwb
+ * add mapwld
+ *
  * Revision 1.1  1995/06/01  22:07:12  neil
  * Initial revision
  *
@@ -10,6 +13,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #define NORTH 0
 #define EAST 1
@@ -17,8 +21,6 @@
 #define WEST 3
 #define UP 4
 #define DOWN 5
-
-/* #define DEBUG /*  debug info  */
 
 int nrooms, vmax, vmin;
 int minx, miny, minz, maxx, maxy, maxz;
@@ -185,6 +187,7 @@ readworld (char *filename)
   dir_flag = 0;
   done_flag = 0;
   vmin = vmax = -1;
+  count = 0;
   rooms = calloc (size_rooms, sizeof (roomdata));
   trans_table = (int *) calloc (size_rooms, sizeof (int));
   if ((infile = fopen (filename, "r")) == NULL)
@@ -254,35 +257,28 @@ readworld (char *filename)
  */
 
 void
-writetable (char *filename, int oflg)
+writetable (char *filename)
 {
-  int i, j;
+  int i;
   FILE *outfile;
 
-  if (oflg)
-    {
-      /*      12345678 12345678 12345678 12345678 12345678 12345678 1235468 */
-      printf ("**Room**    North     East    South     West       Up    Down\n");
-    }
+  if(filename)
+      outfile = fopen(filename, "w");
   else
-    {
-      outfile = fopen (filename, "w");
-      fprintf (outfile, "**Room**    North     East    South     West       Up    Down\n");
-    }
+      outfile = stdout;
+
+  fprintf (outfile, "**Room**    North     East    South     West       Up    Down\n");
 
   for (i = 0; i < nrooms; i++)
     {
-      if (oflg)
-	printf ("%8d %8d %8d %8d %8d %8d %8d\n", rooms[i].vnum,
-		rooms[i].dirs[NORTH], rooms[i].dirs[EAST],
-		rooms[i].dirs[SOUTH], rooms[i].dirs[WEST],
-		rooms[i].dirs[UP], rooms[i].dirs[DOWN]);
-      else
 	fprintf (outfile, "%8d %8d %8d %8d %8d %8d %8d\n", rooms[i].vnum,
 		 rooms[i].dirs[NORTH], rooms[i].dirs[EAST],
 		 rooms[i].dirs[SOUTH], rooms[i].dirs[WEST],
 		 rooms[i].dirs[UP], rooms[i].dirs[DOWN]);
     }
+
+  if(outfile != stdout)
+      fclose(outfile);
 }
 
 /*
@@ -323,20 +319,19 @@ findcoords (int x, int y, int z)
  */
 
 void
-writemap (char *filename, int oflg)
+writemap (char *filename)
 {
-  int i, j, k, level, x, y, rnum, foundline;
+  int i, level, x, y, rnum, foundline;
   char line1[1000], line2[1000], line3[1000], numstr[10];
   FILE *outfile;
 
-  if (!oflg)
+  if (NULL != filename)
     outfile = fopen (filename, "w");
+  else
+      outfile = stdout;
 
   for (level = minz; level <= maxz; level++)
     {
-      if (oflg)
-	printf ("Level %d:\n\n", level);
-      else
 	fprintf (outfile, "Level %d:\n\n", level);
       for (y = maxy; y >= miny; y--)
 	{
@@ -403,18 +398,12 @@ writemap (char *filename, int oflg)
 		strcat (line3, "       ");
 	      }
 	  if (foundline)
-	    if (oflg)
-	      printf ("%s\n%s\n%s\n", line1, line2, line3);
-	    else
 	      fprintf (outfile, "%s\n%s\n%s\n", line1, line2, line3);
 	}
-      if (oflg)
-	printf ("\n\n");
-      else
 	fprintf (outfile, "\n\n");
     }
 
-  if (!oflg)
+  if(outfile != stdout)
     fclose (outfile);
 }
 
@@ -425,7 +414,6 @@ writemap (char *filename, int oflg)
 int
 main (int argc, char *argv[])
 {
-  char filename[80];
   int i, startz;
 
   rooms = NULL;
@@ -462,14 +450,16 @@ main (int argc, char *argv[])
 #endif /* DEBUG */
 
   if (argc < 3)
-    writetable (" ", 1);
+      writetable (NULL);
   else
-    writetable (argv[2], 0);
+    writetable (argv[2]);
 
   writecoordinates ();
 
   if (argc < 4)
-    writemap (" ", 1);
+    writemap (NULL);
   else
-    writemap (argv[3], 0);
+    writemap (argv[3]);
+
+  return 0;
 }
