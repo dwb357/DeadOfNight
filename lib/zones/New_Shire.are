@@ -2220,10 +2220,10 @@ from a recent storm.
 S
 #3292
 The Windmill Attic~
-  You are in the attic of the windmill.  It smells musty due to the
-rains pouring in from outside.  You see large Raven feathers scattered
-about the room and recall that ravens are notorious scavengers and
-thieves.  Above you is the hole leading to the top of the windmill. 
+  You are in the attic of the windmill.  It smells musty due to the rains
+pouring in from outside.  You see large Raven feathers scattered about
+the room and recall that ravens are notorious scavengers and thieves. 
+Above you is the hole leading to the top of the windmill. 
 ~
 7 581 0
 D4
@@ -2231,6 +2231,10 @@ The top of the windmill is up.
 ~
 ~
 0 -1 3291
+D5
+~
+~
+11 0 30650
 E
 hole~
   The hole is charred. It is probably the result of a lightning strike
@@ -5179,4 +5183,5 @@ E 1     3276     30     5    ;equip silver shirt on elrond (body)
 M 0     3299     1     3397    ;gandalf the wizard
 E 1     3275     10     16    ;equip wicked mage staff on gandalf (wield)
 L 0     3275     10          LIMIT ON STAFF BEST
+D 0     3292     5     1    close outside of black furies entrance
 S
