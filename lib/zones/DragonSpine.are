@@ -79,9 +79,9 @@ F
 #16429
 great white stag~
 a white stag~
-A great white antlered creature graces gracefully on mountain laurel.
+A great white antlered creature grazes gracefully on mountain laurel.
 ~
-Though he calmly nibbles leaves, this stag has a nervous look in his eye. 
+Though he calmly nibbles leaves, this stag has a nervous look in his eye.
 Perhaps he is being hunted?
 ~
 2097216 33554560 0 A 5
@@ -121,7 +121,7 @@ a small frog~
 A little green amphibian hops the path here.
 ~
 He has little brownish spots on his back and 'ribbit's rather forlornly. 
-He wears a little crown....get the point?
+He wears a little crown... get the point?
 ~
 64 33554432 0 A 4
 45 -20 -20 45d8+1383 5d8+23
@@ -152,7 +152,7 @@ L
 #ROOMS
 #16425
 The Path~
-Here, the path into the mountains begins to climb.  A purplish light is
+  Here, the path into the mountains begins to climb.  A purplish light is
 reflected off the slanted parts of rock, while the relatively flat
 sections of the mountain have been covered with about six inches of
 topsoil.  In the small amount of soil, some flowers and weeds and even
@@ -171,7 +171,7 @@ D2
 S
 #16426
 The Path Continues~
-The dirt is packed hard here, and you see no tracks in it.  Some wiry
+  The dirt is packed hard here, and you see no tracks in it.  Some wiry
 shrubs grow up a steep incline, giving you handholds for climbing.
 ~
 0 0 5
@@ -186,8 +186,8 @@ D4
 S
 #16427
 Another Path~
-To the south is a wall of stone that prevents you from going that
-way...as a matter of fact, your only options are to go north or down
+  To the south is a wall of stone that prevents you from going that
+way... as a matter of fact, your only options are to go north or down
 towards the forest.
 ~
 0 0 5
@@ -202,10 +202,10 @@ D0
 S
 #16428
 The Path Through the Mountains~
-What did that sign mean about the mountains anyway?  'They and their
-inhabitants are enchanted.'  How can mountains be enchanted?  All these
-mountains seem to be is shiny and purple.  Strange? yes. Enchanted? no. 
-As for the mountain's inhabitants...
+  What did that sign mean about the mountains anyway?  "They and their
+inhabitants are enchanted."  How can mountains be enchanted?  All these
+mountains seem to be is shiny and purple.  Strange?  Yes.  Enchanted? 
+No.  As for the mountain's inhabitants...
 ~
 0 0 5
 D2
@@ -219,7 +219,7 @@ D3
 S
 #16429
 On the Path~
-You continue your wanderings through the mountains...well the one long
+  You continue your wanderings through the mountains... well the one long
 mountain with many peaks.  This mountain has so many levels that you
 can't see very much around you.  If there are any big mean animals
 around, you might not see them coming.
@@ -236,8 +236,8 @@ D0
 S
 #16430
 On a North-South Path~
-You continue on this north-south path.  There are still bushes and grass
-and rocks and that sort of thing.
+  You continue on this north-south path.  There are still bushes and
+grass and rocks and that sort of thing.
 ~
 0 0 5
 D2
@@ -251,7 +251,7 @@ D0
 S
 #16431
 On the Path~
-I could tell you that you're still going, but you already know that.  A
+  I could tell you that you're still going, but you already know that.  A
 butterfly floats past you on the breeze.  It's the first one you've seen
 in days, and you ponder the amazingly tiny details of this tiny, colorful
 piece of the universe.
@@ -268,10 +268,11 @@ D1
 S
 #16432
 A Split in the Path~
-The path divides here, and allows you three choices.  You may go west and
-take the path towards the forest, south towards a steep path, or north
-where things look a bit less welcoming.  The temptation of adventure has
-been laid out before you.  All that remains is for you to choose.
+  The path divides here, and allows you three choices.  You may go west
+and take the path towards the forest, south towards a steep path, or
+north where things look a bit less welcoming.  The temptation of
+adventure has been laid out before you.  All that remains is for you to
+choose.
 ~
 0 0 5
 D3
@@ -289,8 +290,8 @@ D0
 S
 #16433
 A Twist in the Path~
-The path takes a turn upwards, and you stare up at the rocky face of the
-mountain.  You think you see a steady heaving of the solid rock, but
+  The path takes a turn upwards, and you stare up at the rocky face of
+the mountain.  You think you see a steady heaving of the solid rock, but
 maybe your head isn't that stable.
 ~
 0 0 5
@@ -305,7 +306,7 @@ D4
 S
 #16434
 A Split in the Path~
-The path divides again, giving you yet another tough decision to make. 
+  The path divides again, giving you yet another tough decision to make. 
 In the north, the path goes sharply upwards, while to the south, it
 begins to twist and turn.  Down, on the other hand, is back towards the
 hills and the forest.
@@ -326,8 +327,8 @@ D0
 S
 #16435
 A Twisty Path~
-This branch of the mountain path twists repeatedly.  It almost makes you
-dizzy just looking at it.  
+  This branch of the mountain path twists repeatedly.  It almost makes
+you dizzy just looking at it.  
 ~
 0 0 5
 D0
@@ -341,7 +342,7 @@ D1
 S
 #16436
 A Twist in the Path~
-You wander along the twisted path taking a mental inventory of your
+  You wander along the twisted path taking a mental inventory of your
 supplies when you take a sudden step down.  While you weren't watching
 your feet, you stepped in a very deep footprint.  It's a bit larger than
 your head and a few inches deep.  Hmmm.
@@ -358,7 +359,7 @@ D2
 S
 #16437
 The Twisty Path Continues~
-Those footprints sure were creepy, eh?  Well they didn't look too fresh
+  Those footprints sure were creepy, eh?  Well they didn't look too fresh
 so maybe whatever made them has passed along since then.  
 ~
 0 0 5
@@ -373,7 +374,7 @@ D3
 S
 #16438
 Still on the Twisty Path~
-You try to classify the rock that constitutes this mountain, but fail. 
+  You try to classify the rock that constitutes this mountain, but fail. 
 It just doesn't look like much of anything you've ever seen before. 
 Island mountains like these are most often formed by volcanic activity,
 but you haven't seen any signs of that so far.
@@ -390,9 +391,9 @@ D2
 S
 #16439
 A Split in the Path~
-Oh look, another fork in the trail.  What to do, what to do.  Well, you
+  Oh look, another fork in the trail.  What to do, what to do.  Well, you
 can go up, down, or north.  There doesn't seem to be much downwards from
-here, and you've already been north...why not try up?
+here, and you've already been north... why not try up?
 ~
 0 0 6
 D0
@@ -410,7 +411,7 @@ D5
 S
 #16440
 A Level Path~
-Hmm, this path appears to stay level for a good long while, at least in
+  Hmm, this path appears to stay level for a good long while, at least in
 comparison to all the climbing you've been doing.  When you look to the
 far south, you see a couple wisps of smoke that thicken and thin
 periodically.  Maybe that's your volcanic activity.
@@ -427,8 +428,8 @@ D1
 S
 #16441
 A Tiny Ledge~
-A small ledge juts out from the mountain's side and is harshly exposed to
-the elements.  The only way off this ledge is to climb back up to the
+  A small ledge juts out from the mountain's side and is harshly exposed
+to the elements.  The only way off this ledge is to climb back up to the
 main path, and as the wind whips through your heavy garments, it seems
 that turning back might be a good idea.
 ~
@@ -440,8 +441,8 @@ D4
 S
 #16442
 A Straight Path~
-You can see pretty far to the north when you take a look at this path. 
-Gee, not only level but straight, too!  How...mmm...boring.  Some grass
+  You can see pretty far to the north when you take a look at this path. 
+Gee, not only level but straight, too!  How... mmm... boring.  Some grass
 grows on this stretch of the trail, and in it you can see some
 footprints.  They don't appear to have been made by a humanoid.
 ~
@@ -457,8 +458,8 @@ D0
 S
 #16443
 Along the Path~
-You meander along this nice flat trail...lalala...The crisp mountain air
-rushes into your lungs and fills you with a sense of exhileration.  A
+  You meander along this nice flat trail... lalala...  The crisp mountain
+air rushes into your lungs and fills you with a sense of exhileration.  A
 cricket chirps at you from a nearby bush, and you throw a rock at it.
 ~
 0 0 5
@@ -473,7 +474,7 @@ D0
 S
 #16444
 Still Walking~
-As you walk along, you notice in the wall of rock next to you some
+  As you walk along, you notice in the wall of rock next to you some
 cracks.  Now, normally, that would be nothing special, but these cracks
 are smooth and they form a regular criss-cross pattern.  You take a step
 away from the wall and look up.  Heh, the mountain looks sort of
@@ -491,7 +492,7 @@ D0
 S
 #16445
 A Split in the Path~
-A tiny bit of the path branches straight off to the west as some stable
+  A tiny bit of the path branches straight off to the west as some stable
 ground juts out away from the body of the mountain.  There doesn't appear
 to be much of anything over there, and there's nothing to hold on to, so
 maybe you should just stick to the main trail.
@@ -512,10 +513,10 @@ D0
 S
 #16446
 A Tiny Ledge~
-This little part of the trail isn't really level.  It rather curves down
-towards the sea all around making the part that joins to the main path
-the highest section.  Seems like you should get back on the path before
-something unfortunate happens.
+  This little part of the trail isn't really level.  It rather curves
+down towards the sea all around making the part that joins to the main
+path the highest section.  Seems like you should get back on the path
+before something unfortunate happens.
 ~
 0 0 5
 D1
@@ -525,7 +526,7 @@ D1
 S
 #16447
 A Steep Path~
-For a while further, you can see that the path goes up and to the north
+  For a while further, you can see that the path goes up and to the north
 rather steeply.  There are few shrubs along the path to use as hand and
 footholds and the soil here is rather loose and sandy.  
 ~
@@ -541,7 +542,7 @@ D4
 S
 #16448
 In the Incline~
-As the trail leads up and to the north, you think back once more to the
+  As the trail leads up and to the north, you think back once more to the
 signs that warned you about the mountain.  Oooh.  So that's what they
 meant.
 ~
@@ -557,8 +558,8 @@ D0
 S
 #16449
 On the Incline~
-If it weren't for the brisk mountain air, you might be sweating.  This is
-a pretty rough climb, and there isn't much to hold onto.  A nice cool
+  If it weren't for the brisk mountain air, you might be sweating.  This
+is a pretty rough climb, and there isn't much to hold onto.  A nice cool
 glass of lemonade would really hit the spot right about now.  
 ~
 0 0 5
@@ -573,7 +574,7 @@ D4
 S
 #16450
 Top of the Incline~
-The path is done going up, now.
+  The path is done going up, now.
 ~
 0 0 5
 D5
@@ -587,7 +588,7 @@ D0
 S
 #16451
 The Path Descends~
-Bah, all these hills!  Silly mountain.  Getting in the way of your
+  Bah, all these hills!  Silly mountain.  Getting in the way of your
 hunting/exploring/transit.  Perhaps you should suggest that it get up and
 move?
 ~
@@ -603,7 +604,7 @@ D5
 S
 #16452
 A Small, Flat Stretch~
-The trail on which you walk levels out for just a bit before rising
+  The trail on which you walk levels out for just a bit before rising
 drastically to the south and splitting to the north.  A tiny tree grows
 out of the drifted soil that lies here and leans pitifully towards the
 body of the mountain.  It makes passing the trail a bit difficult and you
@@ -621,10 +622,10 @@ D0
 S
 #16453
 A Split in the Path~
-The path divides vertically here.  A narrow path begins just below you
+  The path divides vertically here.  A narrow path begins just below you
 and continues off to the north, while above you, a very steep trail
-ascends.  Go on...pick.  Up...or down.  Up...or down...up, down, up
-down....AAAARGH! MAKE THE VOICES STOP!!!
+ascends.  Go on... pick.  Up... or down.  Up... or down... up, down, up
+down... AAAARGH! MAKE THE VOICES STOP!!!
 ~
 0 0 5
 D2
@@ -642,9 +643,9 @@ D4
 S
 #16454
 The Beginning of a Narrow Path~
-A narrow little path goes off to the north.  It follows a straight line,
-but goes up and down as it traverses the many connected peaks of the
-Dragon Spine Mountains.
+  A narrow little path goes off to the north.  It follows a straight
+line, but goes up and down as it traverses the many connected peaks of
+the Dragon Spine Mountains.
 ~
 0 0 5
 D4
@@ -658,9 +659,9 @@ D0
 S
 #16455
 On the Path~
-The path has not yet begun to rise and dip as you see that it soon will.
-Some grass and bushes have taken root in this fairly flat part of the
-trail and you even spot a couple rodent holes in the thin soil.
+  The path has not yet begun to rise and dip as you see that it soon
+will.  Some grass and bushes have taken root in this fairly flat part of
+the trail and you even spot a couple rodent holes in the thin soil.
 ~
 0 0 5
 D2
@@ -674,8 +675,9 @@ D0
 S
 #16456
 End of the Level Path~
-You've reached the end of the level path as the path ceases to be level. 
-Not that the path has ended, it just isn't flat anymore.  Going up?
+  You've reached the end of the level path as the path ceases to be
+level.  Not that the path has ended, it just isn't flat anymore.  Going
+up?
 ~
 0 0 5
 D2
@@ -689,7 +691,7 @@ D4
 S
 #16457
 Another Level~
-Here, you've reached yet another level of the trail as you climb up the
+  Here, you've reached yet another level of the trail as you climb up the
 big purple mountain.  Unfortunately, it doesn't look as if this path
 leads very much of anywhere.
 ~
@@ -705,7 +707,7 @@ D2
 S
 #16458
 A Green Patch~
-You've come along a small patch of green on the mountain trail and you
+  You've come along a small patch of green on the mountain trail and you
 stop to examine what is growing here.  A sneeze overtakes you as you
 inhale the pollen of some bright wildflowers which are interspersed among
 the herbs.
@@ -722,8 +724,8 @@ D2
 S
 #16459
 End of the Path~
-The path ends here with walls to the east and south, air to the west, and
-path to the north.  Not much here.  Just a couple scuff marks in the
+  The path ends here with walls to the east and south, air to the west,
+and path to the north.  Not much here.  Just a couple scuff marks in the
 loose and dusty dirt.  
 ~
 0 0 5
@@ -734,8 +736,8 @@ D0
 S
 #16460
 A Foreboding Path~
-The shrubs that line the path here seem to have been killed recently.  By
-what, it's hard to tell.  They seem sort of wilted as if they died of
+  The shrubs that line the path here seem to have been killed recently. 
+By what, it's hard to tell.  They seem sort of wilted as if they died of
 thirst, but they are a darker color than normal dried leaves and they
 smell acidic.  The soil is strangely colored.
 ~
@@ -751,7 +753,7 @@ D1
 S
 #16461
 A Twist in the Path~
-Small bones litter the path here, as if a large predator had some
+  Small bones litter the path here, as if a large predator had some
 squirrels over for lunch.  Your boots stick to some spots in the trail.  
 ~
 0 0 5
@@ -766,7 +768,7 @@ D0
 S
 #16462
 Another Twist~
-As the path twists and turns about you, you wonder what could be around
+  As the path twists and turns about you, you wonder what could be around
 the next bend.  Whatever has been ravaging this part of the mountain
 probably isn't very nice.  Now, we know you're friendly and all, but you
 probably can't get this thing to invite you in for tea.  
@@ -783,10 +785,10 @@ D3
 S
 #16463
 The Path Narrows~
-Stone walls press closer on both sides of you, and you have no choice but
-forwards or backwards.  The path bends in both directions.  In the time
-you've been walking, something could have snuck up behind you.  A chilly
-wind blows through your cloak.
+  Stone walls press closer on both sides of you, and you have no choice
+but forwards or backwards.  The path bends in both directions.  In the
+time you've been walking, something could have snuck up behind you.  A
+chilly wind blows through your cloak.
 ~
 0 0 5
 D1
@@ -800,10 +802,10 @@ D0
 S
 #16464
 A Dip in the Trail~
-You turn a bend and do not find an idiot in the middle of the road.  No,
-actually, the level of the path drops slightly, and if you continue, you
-will find yourself at a secluded beach.  Sounds, romantic, eh?  You step
-in another pile of that sticky stuff.
+  You turn a bend and do not find an idiot in the middle of the road. 
+No, actually, the level of the path drops slightly, and if you continue,
+you will find yourself at a secluded beach.  Sounds, romantic, eh?  You
+step in another pile of that sticky stuff.
 ~
 0 0 5
 D2
@@ -817,11 +819,11 @@ D5
 S
 #16465
 On a Rocky Beach~
-A thin strip of rocky beach flanks the western side of the island for not
-more than a mile.  Four evenly sized and shaped rocks are nearby.  They
-lie in a neat row and are the same purple shiny stone as the mountain.  A
-ways off to the south you can see a cave; it emits a strange clicking
-sound, and looks pretty uninviting.
+  A thin strip of rocky beach flanks the western side of the island for
+not more than a mile.  Four evenly sized and shaped rocks are nearby. 
+They lie in a neat row and are the same purple shiny stone as the
+mountain.  A ways off to the south you can see a cave; it emits a strange
+clicking sound, and looks pretty uninviting.
 ~
 0 0 2
 D4
@@ -835,7 +837,7 @@ D2
 S
 #16466
 Approaching the Cave~
-You are very near to the cave now.  It is very deep and very dark and
+  You are very near to the cave now.  It is very deep and very dark and
 appears to have been formed when a crevice in the rock of the mountain
 was roofed over by debris.  As you ponder the origins of the formation, a
 high pitched scream reaches your ears.  It's coming from in there...
@@ -852,7 +854,7 @@ D2
 S
 #16467
 A Dark Cave~
-Watch out!  You feel something large moving around the cave in the
+  Watch out!  You feel something large moving around the cave in the
 darkness that surrounds you.  It doesn't seem very happy to have company,
 that's for sure!
 ~
@@ -864,7 +866,7 @@ D0
 S
 #16468
 Before a Rise~
-The path here takes a turn uphill.  You are about to begin your travels
+  The path here takes a turn uphill.  You are about to begin your travels
 over the multiple peaks of the Dragon Spine mountains.  Don't you feel
 honored?
 ~
@@ -880,8 +882,8 @@ D4
 S
 #16469
 On the Climb~
-The trail starts climbing here.  Though it is comfortably wide, there is
-a sheer drop for about seven meters down on either side of the path. 
+  The trail starts climbing here.  Though it is comfortably wide, there
+is a sheer drop for about seven meters down on either side of the path. 
 Best not fall, now.
 ~
 0 0 5
@@ -896,9 +898,9 @@ D0
 S
 #16470
 The Path Ascends~
-The path ascends, here, as you can plainly see.  You turn to look behind
-you and note that your footsteps have raised a low cloud of dust all
-along the path.  This should be fun.
+  The path ascends, here, as you can plainly see.  You turn to look
+behind you and note that your footsteps have raised a low cloud of dust
+all along the path.  This should be fun.
 ~
 0 0 5
 D2
@@ -912,9 +914,9 @@ D4
 S
 #16471
 The Path Narrows~
-Momentarily, the path becomes less wide.  It looks as if large chunks of
-stone were chiseled out of the surface.  You look down to either side of
-you and get a bit of vertigo.
+  Momentarily, the path becomes less wide.  It looks as if large chunks
+of stone were chiseled out of the surface.  You look down to either side
+of you and get a bit of vertigo.
 ~
 0 0 5
 D5
@@ -928,7 +930,7 @@ D0
 S
 #16472
 Going Higher~
-As you walk along this dusty and lengthy path, you notice that the view
+  As you walk along this dusty and lengthy path, you notice that the view
 gets better and better the higher you go.  Maybe you'll see something
 truly amazing from one of the peaks.  Maybe you'll be able to spot
 another island!
@@ -945,7 +947,7 @@ D4
 S
 #16473
 The Top of a Small Peak~
-You stand on one of the many peaks of the Dragon Spine mountains.  All
+  You stand on one of the many peaks of the Dragon Spine mountains.  All
 around you is the mountain, but if you look further, you see miles and
 miles of deep blue sea.  Off to the north are more small peaks and the
 tapered end of the island, while to the south is the main part of the
@@ -964,7 +966,7 @@ D0
 S
 #16474
 Along the Peak~
-Still on the first small peak in the series, you look out at the path
+  Still on the first small peak in the series, you look out at the path
 before you and get nearly seasick at the sight of all those ups and
 downs.  Maybe it'd be easier to go back through the woods.
 ~
@@ -980,9 +982,9 @@ D5
 S
 #16475
 Going Downhill~
-The path goes down a very steep slope here.  You wonder at the fact that
-erosion formed this path.  To either side of you is a vertical drop. 
-It's just so hard to understand...far below you, something moves.
+  The path goes down a very steep slope here.  You wonder at the fact
+that erosion formed this path.  To either side of you is a vertical drop.
+It's just so hard to understand... far below you, something moves.
 ~
 0 0 5
 D4
@@ -996,7 +998,7 @@ D0
 S
 #16476
 A Slight Quiver~
-The path continues to grow slowly and steadily narrower as you approach
+  The path continues to grow slowly and steadily narrower as you approach
 the northern tip of the island. You are trying to figure out why the
 water around the island seems so empty when you feel a slight tremor of
 the ground.  You lose your balance for a moment, then quickly regain it
@@ -1014,9 +1016,9 @@ D5
 S
 #16477
 Along the Path~
-Come to think of it, seismic disturbance would explain the strange ridge
-on which you walk.  Picture a big zipper in the earth's crust...being
-zipped, that is.
+  Come to think of it, seismic disturbance would explain the strange
+ridge on which you walk.  Picture a big zipper in the earth's crust...
+being zipped, that is.
 ~
 0 0 5
 D4
@@ -1030,9 +1032,9 @@ D0
 S
 #16478
 The Path Descends Again~
-Umm...you're walking downhill.  A sudden gust of wind blows up into your
-face from the bottom of the cliff bringing with it the smell of the sea
-and even a bit of the wetness.
+  Umm... you're walking downhill.  A sudden gust of wind blows up into
+your face from the bottom of the cliff bringing with it the smell of the
+sea and even a bit of the wetness.
 ~
 0 0 5
 D2
@@ -1046,7 +1048,7 @@ D5
 S
 #16479
 A Small Valley~
-You've reached a low point in the trail.  From here, you could almost
+  You've reached a low point in the trail.  From here, you could almost
 jump safely to the rocky beach below.  Well, ok, not really.  
 ~
 0 0 5
@@ -1061,8 +1063,8 @@ D0
 S
 #16480
 In the Valley~
-It's cool and relatively sheltered from the wind in here, but the path to
-the north is already beginning to climb again.  Some driftwood lies on
+  It's cool and relatively sheltered from the wind in here, but the path
+to the north is already beginning to climb again.  Some driftwood lies on
 the rocks neaby where the water must have flooded during a storm. Those
 island storms sure are dreadful, eh?
 ~
@@ -1078,10 +1080,10 @@ D4
 S
 #16481
 Going Uphill~
-The path is going up again, and you begin to wonder if it will ever end. 
-Your feet are getting sweaty and tired, and this slope sure isn't
+  The path is going up again, and you begin to wonder if it will ever
+end.  Your feet are getting sweaty and tired, and this slope sure isn't
 helping.  Your leaden footsteps cause little clouds of dust to come up
-off the path...dust which then sticks to your sweaty skin and hair.
+off the path... dust which then sticks to your sweaty skin and hair.
 ~
 0 0 5
 D5
@@ -1095,9 +1097,9 @@ D0
 S
 #16482
 Along the Path~
-As the path continues to rise, you notice a bush that blocks a large
+  As the path continues to rise, you notice a bush that blocks a large
 portion of the path.  From it comes a loud chirping.  You stand over the
-bush now, and peer down into it.  Oh look...a nest of ugly little baby
+bush now, and peer down into it.  Oh look... a nest of ugly little baby
 birds screaming for their mommy.  Alright let's move along, now.
 ~
 0 0 5
@@ -1112,8 +1114,8 @@ D4
 S
 #16483
 The Rising Trail~
-There are some strange markings in the dirt here.  The ground is very
-hard so they aren't very deep...but it sure looks like something big was
+  There are some strange markings in the dirt here.  The ground is very
+hard so they aren't very deep... but it sure looks like something big was
 here.
 ~
 0 0 5
@@ -1128,10 +1130,10 @@ D0
 S
 #16484
 Nearing Another Peak~
-Just above and to the north of you lies another peak of the Dragon Spine
-Mountains, visible from almost anywhere in Pancea.  Maybe you should stop
-and make a sketch, then reproduce it many times and sell them as
-'postcards.'
+  Just above and to the north of you lies another peak of the Dragon
+Spine Mountains, visible from almost anywhere in Pancea.  Maybe you
+should stop and make a sketch, then reproduce it many times and sell them
+as "postcards".
 ~
 0 0 5
 D2
@@ -1145,7 +1147,7 @@ D4
 S
 #16485
 The Top of Another Peak~
-Gee, how much more picturesque could it get.  Blue sea, yellow sun,
+  Gee, how much more picturesque could it get.  Blue sea, yellow sun,
 orangy-brown earth and stone.  Almost makes you want to gag.  Well at
 least there aren't any rainbows.  
 ~
@@ -1161,7 +1163,7 @@ D0
 S
 #16486
 Looking Down the Path~
-Your heart sinks as you realize that the path drops and rises yet again
+  Your heart sinks as you realize that the path drops and rises yet again
 before your very eyes.  You take a deep breath and let it out in a sigh. 
 Ah well.  Sooner you start the sooner you reach the end.
 ~
@@ -1177,7 +1179,7 @@ D5
 S
 #16487
 On the Path~
-If nothing else, it is a lovely day.  The weather is just the way you
+  If nothing else, it is a lovely day.  The weather is just the way you
 like it and you have new and hopefully exciting places lying before you. 
 A great sense of adventure sweeps over you as you begin to hum a cheerful
 tune.
@@ -1194,11 +1196,11 @@ D0
 S
 #16488
 Walking on the Trail~
-You walk along with a bit of bounce in your step despite the weariness of
-your feet and legs.  Suddenly, a huge wave crashes against the vertical
-and cliff-like sides of the trail, shaking the earth.  You stay calm and
-on your feet, but wonder if maybe the movement of the ground was a little
-more than a wave would account for.
+  You walk along with a bit of bounce in your step despite the weariness
+of your feet and legs.  Suddenly, a huge wave crashes against the
+vertical and cliff-like sides of the trail, shaking the earth.  You stay
+calm and on your feet, but wonder if maybe the movement of the ground was
+a little more than a wave would account for.
 ~
 0 0 5
 D2
@@ -1212,7 +1214,7 @@ D5
 S
 #16489
 Still on the Path~
-As you continue on your way towards...well...something.  Anyway, as
+  As you continue on your way towards... well... something.  Anyway, as
 you're heading there, you notice something shiny in the dirt.  It's a
 cute little pebble.  You leave it to cheer up the next traveler that
 comes along.
@@ -1229,7 +1231,7 @@ D0
 S
 #16490
 The Path Descends~
-The air cools a bit as you fall into the shadow of the higher parts of
+  The air cools a bit as you fall into the shadow of the higher parts of
 the path.  The ground here is a bit damp from the sea water.  You find
 the dusty air of the higher trail conspicuously absent.
 ~
@@ -1245,7 +1247,7 @@ D5
 S
 #16491
 A Smaller Valley~
-You've reached a little valley in the path again.  This one is smaller
+  You've reached a little valley in the path again.  This one is smaller
 than the last, but it's a bit higher above the water.  Just to the north
 you notice a large amount of plant life.
 ~
@@ -1261,7 +1263,7 @@ D0
 S
 #16492
 A Very Steep Path~
-The trail here is really nothing more than a clear series of hand and
+  The trail here is really nothing more than a clear series of hand and
 footholds over which you can progress.  You grip a bit of sand on the
 ledge above you and nearly slip.  Better be more careful.
 ~
@@ -1277,7 +1279,7 @@ D4
 S
 #16493
 Hand and Footholds~
-The trail has disappeared entirely and only cracks in the accumulated
+  The trail has disappeared entirely and only cracks in the accumulated
 dirt allow you to keep going.  Here, you can only go down or to the
 south.
 ~
@@ -1293,9 +1295,9 @@ D2
 S
 #16494
 A Split in the Path~
-The so called 'path' splits here allowing you to go back to the north, to
-the south, or up.  You should probably move along as quickly as possible
-so you can reach stable ground before your arms give out.
+  The so called "path" splits here allowing you to go back to the north,
+to the south, or up.  You should probably move along as quickly as
+possible so you can reach stable ground before your arms give out.
 ~
 0 0 5
 D0
@@ -1313,7 +1315,7 @@ D4
 S
 #16495
 Getting Tired~
-You're starting to get a burning sensation in your arms and legs as you
+  You're starting to get a burning sensation in your arms and legs as you
 support yourself by gripping cracks in the side of the mountain. 
 Admittedly not a very bright idea on your part, but hey, it's your own
 fault.  Just in time, you see a ledge a little bit above you, and you
@@ -1331,7 +1333,7 @@ D4
 S
 #16496
 A Ledge~
-Whew.  Just made it.  You collapse onto the ground and breathe heavily. 
+  Whew.  Just made it.  You collapse onto the ground and breathe heavily.
 Time to get up and go on, now.
 ~
 0 0 5
@@ -1346,7 +1348,7 @@ D2
 S
 #16497
 On a Straight Path~
-Here you are...on a straight path...obviously.  There are some bushes
+  Here you are... on a straight path... obviously.  There are some bushes
 nearby that are perched precariously close to the precipice.  It would
 probably be highly imprudent to take a peek.
 ~
@@ -1362,8 +1364,8 @@ D2
 S
 #16498
 A Split in the Path~
-The path divides here and you have to choose between going north or
-south...wait just a gosh darn minute...
+  The path divides here and you have to choose between going north or
+south... wait just a gosh darn minute...
 ~
 0 0 5
 D0
@@ -1377,8 +1379,8 @@ D2
 S
 #16499
 A Lovely Walk in the Mountains~
-You walk along the path... ah what wonderful clean cool air.  Nothing in
-the world could possibly trouble you except maybe your sweaty clothes. 
+  You walk along the path... ah what wonderful clean cool air.  Nothing
+in the world could possibly trouble you except maybe your sweaty clothes.
 Oh and your aching feet.  Your pack is pretty heavy too.  Come to think
 of it, maybe things aren't so great.
 ~
@@ -1394,7 +1396,7 @@ D2
 S
 #16500
 On the Path~
-As the path drops down a steep slope, you notice that there seem to be
+  As the path drops down a steep slope, you notice that there seem to be
 more big green bushes around here.  You look down and find the soil to be
 dark, rich, and moist.  No erosion problems here.  
 ~
@@ -1410,10 +1412,10 @@ D5
 S
 #16501
 A Small Ledge~
-At the bottom of the slope you find yourself on a small ledge that wraps
-around sort of a corner in the mountain.  There's enough room for you to
-stand comfortably and even to maneuver a bit, though you might have to
-scrape your elbow to draw your weapon.
+  At the bottom of the slope you find yourself on a small ledge that
+wraps around sort of a corner in the mountain.  There's enough room for
+you to stand comfortably and even to maneuver a bit, though you might
+have to scrape your elbow to draw your weapon.
 ~
 0 0 5
 D4
@@ -1427,7 +1429,7 @@ D2
 S
 #16502
 The Corner of the Ledge~
-You stand at a rather square corner of the mountain.  Your back is up
+  You stand at a rather square corner of the mountain.  Your back is up
 against it, while before you is a drop straight to the sea.  It's a very
 long way down, and the ledge is very narrow right here, so you inch your
 way past this spot with the greatest possible care.
@@ -1444,8 +1446,8 @@ D1
 S
 #16503
 A Dead End Ledge~
-As you get around the corner, the ledge comes to an end.  What a total
-waste of time.  Ah well...guess it's time to turn around very slowly and
+  As you get around the corner, the ledge comes to an end.  What a total
+waste of time.  Ah well... guess it's time to turn around very slowly and
 carefully and go back the way you came.  You take a few deep breaths and
 try not to look down.
 ~
@@ -1457,11 +1459,11 @@ D3
 S
 #16504
 The Top of a Ridge~
-Whew.  You pause and massage your aching forearms while surveying what
+  Whew.  You pause and massage your aching forearms while surveying what
 lies before you.  You stand atop a narrow ridge of stone.  As you look
 out to the east, you see blue ocean clear to the horizon.  To the west,
 you see the steep slope of the mountain criss-crossed by the many paths
-you took to get here. Down the eastern side of the mountain is a nearly
+you took to get here.  Down the eastern side of the mountain is a nearly
 vertical drop.
 ~
 0 0 5
@@ -1476,9 +1478,9 @@ D5
 S
 #16505
 The Top of a Twisted Path~
-Here, the ridge drops off to the north, but below you, you see what might
-be a path that zigzags down the face of the cliff.  It's very narrow but
-probably passable.  To the south, the ridge goes on a bit.
+  Here, the ridge drops off to the north, but below you, you see what
+might be a path that zigzags down the face of the cliff.  It's very
+narrow but probably passable.  To the south, the ridge goes on a bit.
 ~
 0 0 5
 D2
@@ -1492,7 +1494,7 @@ D5
 S
 #16506
 A Wall of Thick Brush~
-The path here is obscured by a wall of thick, dry brush.  You might be
+  The path here is obscured by a wall of thick, dry brush.  You might be
 able to push through it and continue on your way.
 ~
 0 0 5
@@ -1507,7 +1509,7 @@ D4
 S
 #16507
 On the Narrow Path~
-The path continues here on its up and down journey.  In order to enter
+  The path continues here on its up and down journey.  In order to enter
 the little valley below you, you have to create an opening in a line of
 thick brush.
 ~
@@ -1523,7 +1525,7 @@ D0
 S
 #16508
 Approaching a Small Hill~
-The path leads upwards again, but this slope seems smaller than the
+  The path leads upwards again, but this slope seems smaller than the
 previous ones.  Maybe the path is near its end?
 ~
 0 0 5
@@ -1538,7 +1540,7 @@ D4
 S
 #16509
 Atop a Small Hill~
-You stand atop what appears to be the last rise in the path.  It's a
+  You stand atop what appears to be the last rise in the path.  It's a
 relatively small one and the path grows less and less wide the farther
 north you go.  
 ~
@@ -1554,7 +1556,7 @@ D0
 S
 #16510
 Before the Descent~
-Before you, the path descends towards the water, though from your high
+  Before you, the path descends towards the water, though from your high
 viewpoint, you see that a dense thicket lies between you and the end of
 the path.  The sea breeze tugs strongly at your clothes.
 ~
@@ -1570,7 +1572,7 @@ D5
 S
 #16511
 At a Thicket~
-Here, you come to a thorny thicket that prevents you from heading north
+  Here, you come to a thorny thicket that prevents you from heading north
 along the path.  A lot of dirt seems to have accumulated here, as the
 plants are firmly rooted.  Perhaps this one big plant could be pushed
 aside...
@@ -1587,7 +1589,7 @@ D0
 S
 #16512
 One Side of a Thicket~
-A thicket to the south of you covers the path and makes it impassible,
+  A thicket to the south of you covers the path and makes it impassible,
 though the path downwards is clear.  You think you might see a place
 where you can push through the thicket without getting too scratched.
 ~
@@ -1603,7 +1605,7 @@ D5
 S
 #16513
 Near the End of the Cliffs~
-The path gets very narrow here.  It is but six or seven meters across,
+  The path gets very narrow here.  It is but six or seven meters across,
 and it's mildly surprising that erosion hasn't washed the entire landform
 into the sea.  Perhaps it's because you're walking on naked purplish
 stone.
@@ -1620,9 +1622,9 @@ D0
 S
 #16514
 The First of the Trail~
-Hmm.  This looks like it's going to be difficult.  You lean away from the
-stone wall for a minute and catch a bit of movement out of the corner of
-your eye.  Well, whatever that was, it was probably far down the
+  Hmm.  This looks like it's going to be difficult.  You lean away from
+the stone wall for a minute and catch a bit of movement out of the corner
+of your eye.  Well, whatever that was, it was probably far down the
 mountain.  I guess you can burn that bridge when you come to it.
 ~
 0 0 5
@@ -1637,8 +1639,8 @@ D2
 S
 #16515
 On the Path~
-The path here is very very smooth and therefore slippery.  That purplish
-metallic stone is under your feet as you look down, paying close
+  The path here is very very smooth and therefore slippery.  That
+purplish metallic stone is under your feet as you look down, paying close
 attention to your steps.
 ~
 0 0 5
@@ -1653,7 +1655,7 @@ D5
 S
 #16516
 On the Path~
-Whoops, watch your step there.  Fortunately this big rock broke your
+  Whoops, watch your step there.  Fortunately this big rock broke your
 fall.  That'll leave a mark for sure, but it's better than falling off
 the path to the sea.  Be more careful next time.
 ~
@@ -1669,7 +1671,7 @@ D0
 S
 #16517
 Still Zig-zagging~
-Having fun yet?  Back and forth, back and forth across the great purple
+  Having fun yet?  Back and forth, back and forth across the great purple
 cliff.  Does this thing ever end?
 ~
 0 0 5
@@ -1684,9 +1686,9 @@ D5
 S
 #16518
 On the Path~
-The path here is sandy and offers good traction.  A little brownish bird
-is perched on the edge of the path.  He looks at you as if you are crazy. 
-Are you?
+  The path here is sandy and offers good traction.  A little brownish
+bird is perched on the edge of the path.  He looks at you as if you are
+crazy.  Are you?
 ~
 0 0 5
 D4
@@ -1700,7 +1702,7 @@ D2
 S
 #16519
 Walking Down the Cliff~
-You're starting to get sort of dizzy from all this turning.  Your are,
+  You're starting to get sort of dizzy from all this turning.  Your are,
 however, getting closer and closer to the water.
 ~
 0 0 5
@@ -1715,8 +1717,8 @@ D5
 S
 #16520
 Something New Finally~
-Just as the path was getting really really boring, a bird came along and
-delivered a little present to the top of your head. 
+  Just as the path was getting really really boring, a bird came along
+and delivered a little present to the top of your head. 
 ~
 0 0 5
 D4
@@ -1730,10 +1732,10 @@ D0
 S
 #16521
 On the Path~
-You wander along the path wondering when you'll finally reach the bottom. 
-It's almost tempting to just jump off the side of the mountain, land in
-the ocean, and swim to the beach, but really...who knows what's in that
-water.  There could be sharks or giant squid or worse!
+  You wander along the path wondering when you'll finally reach the
+bottom.  It's almost tempting to just jump off the side of the mountain,
+land in the ocean, and swim to the beach, but really... who knows what's
+in that water.  There could be sharks or giant squid or worse!
 ~
 0 0 5
 D2
@@ -1747,7 +1749,7 @@ D5
 S
 #16522
 Almost There~
-You're getting really close to the bottom of the cliff.  Won't it be
+  You're getting really close to the bottom of the cliff.  Won't it be
 great when you get there?  Maybe you could sit and take a rest before
 heading back up!
 ~
@@ -1763,8 +1765,8 @@ D2
 S
 #16523
 Still Almost There~
-Just a little bit further...would it just stink if there was nothing at
-the bottom of the cliff?  Heh.  Naaah.  There must be something there.
+  Just a little bit further... would it just stink if there was nothing
+at the bottom of the cliff?  Heh.  Naaah.  There must be something there.
 ~
 0 0 5
 D0
@@ -1778,7 +1780,7 @@ D5
 S
 #16524
 At the Sea~
-You stand, now, in the southern corner of this tiny beach.  To the west
+  You stand, now, in the southern corner of this tiny beach.  To the west
 is a cliff face, to the east is the sea, and in the north, this small
 stretch of sand is continued.  A path climbs above you and zig zags
 sharply up the cliff face.
@@ -1795,7 +1797,7 @@ D0
 S
 #16525
 On the Beach~
-The sand beneath your feet is a fine white powder that gets into your
+  The sand beneath your feet is a fine white powder that gets into your
 boots and scrubs between your toes.  When you look out to the east, the
 sea reaches all the way to the horizon and is a blue only a few shades
 deeper than the sky.  Cliff faces corner the beach in the north and the
@@ -1809,11 +1811,11 @@ D2
 S
 #16526
 The End of a Narrow Bluff~
-There is nothing to restrain you on either side as the cliffs on your
+  There is nothing to restrain you on either side as the cliffs on your
 left and right come together only meters from your feet.  You see below
-you a fall of about...oh, maybe three seconds, and it terminates in a bed
-of sharp black rocks.  Behind you, the stone ledge widens.  Just as you
-consider returning whence you came, the ground lurches violently...
+you a fall of about... oh, maybe three seconds, and it terminates in a
+bed of sharp black rocks.  Behind you, the stone ledge widens.  Just as
+you consider returning whence you came, the ground lurches violently...
 ~
 0 4 -1 40 16527 3 40 5
 D2
@@ -1823,71 +1825,71 @@ D2
 S
 #16527
 Your Death~
-Your soul is wrenched away as reality shifts...
+  Your soul is wrenched away as reality shifts...
 ~
 0 0 -1 20 16528 3 20 8
 S
 #16528
 Just Kidding~
-Haha.
+  Haha.
 ~
 0 0 -1 20 16529 3 20 8
 S
 #16529
-Boy, am I sick, or what?~
-Yeah well anyway, you're really flying through the air after getting
-flicked off the island by...well from above it looks like a tail...come
-to think of it...that island really does look like a dragon!
+Boy, am I Sick, or What?~
+  Yeah well anyway, you're really flying through the air after getting
+flicked off the island by... well from above it looks like a tail... come
+to think of it... that island really does look like a dragon!
 ~
 0 0 -1 32 16530 3 32 8
 S
 #16530
 Flying...~
-It appears that you are about to reach your peak height...ah there you
-go.  Now you're falling.  Quickly.  You cry out with an echoing "Wah hoo
-hoo hoo..."
+  It appears that you are about to reach your peak height...ah there you
+go.  Now you're falling.  Quickly.  You cry out with an echoing 'Wah hoo
+hoo hoo...'
 ~
 0 0 -1 32 16531 3 32 8
 S
 #16531
 Nearing Sea Level~
-You look down and see the bright blue of the sea fast approaching...wow
-this is really going to hurt.
+  You look down and see the bright blue of the sea fast approaching...
+wow this is really going to hurt.
 ~
 0 0 -1 28 16532 3 28 8
 S
 #16532
 SPLASH!~
-Yep.  You were right.  That really hurt.  Anyway, you force your arms to
-stroke upward as you head for the surface.  
+  Yep.  You were right.  That really hurt.  Anyway, you force your arms
+to stroke upward as you head for the surface.  
 ~
 0 0 -1 24 16533 3 24 6
 S
 #16533
 Bobbing~
-You have reached the surface of the water, now but a strong current pulls
-you in one direction.  Best just go along with it.
+  You have reached the surface of the water, now but a strong current
+pulls you in one direction.  Best just go along with it.
 ~
 0 0 -1 24 16534 3 24 6
 S
 #16534
 Floating Along~
-You're um...floating along in the ocean...is that land over there?  And
-the current seems to be pulling you straight towards it!  What luck!
+  You're um... floating along in the ocean... is that land over there? 
+And the current seems to be pulling you straight towards it!  What luck!
 ~
 0 0 -1 32 16535 3 32 6
 S
 #16535
 In Sight of Land~
-You get closer and closer to the land mass.  You see beaches, forests,
+  You get closer and closer to the land mass.  You see beaches, forests,
 hills and great towering mountains, but you aren't sure exactly what
-place this is...Hope whatever lives there is hospitable.
+place this is... Hope whatever lives there is hospitable.
 ~
 0 0 -1 32 16536 3 32 6
 S
 #16536
 Nearing the Shore~
-You are in much shallower water now, though walking in it is still an
+  You are in much shallower water now, though walking in it is still an
 impossibility.  Dark shapes float through the water which is now less
 clear than it was before.  You feel something slippery against your foot
 and start swimming faster.
@@ -1896,7 +1898,7 @@ and start swimming faster.
 S
 #16537
 The Beach~
-You land on the beach of this unknown land and kiss the sand in thanks. 
+  You land on the beach of this unknown land and kiss the sand in thanks.
 Ick.  You get up to figure out where you are.
 ~
 0 0 2

@@ -218,7 +218,7 @@ D2
 S
 #31259
 The River of Lost Souls~
-  The river flows south in the southern end of this wide valley. The
+  The river flows south in the southern end of this wide valley.  The
 walls of the valley close in to the south. 
 ~
 61 0 7 15 2
@@ -282,7 +282,7 @@ A Split in the River~
   The waters of the river crash down upon a rock and splits into two
 bodies of water.  The river you are on continues its southern course and
 the new river heads off to the east.  To your west you notice a flat area
-in the sheer rock where it would be possible to shore your craft. The
+in the sheer rock where it would be possible to shore your craft.  The
 River of lost souls also continues to the north. 
 ~
 61 0 7 15 2
@@ -395,7 +395,7 @@ D3
 S
 #31270
 Ishtar River~
-  The river meanders through the foothills of the eastern mountains. The
+  The river meanders through the foothills of the eastern mountains.  The
 air is dryer on this side of the continental divide and it seems a bit
 warmer. 
 ~
@@ -411,9 +411,9 @@ D3
 S
 #31271
 Ishtar River~
-  The river continues its journey eastward flowing through the plains. To
-the west you see the peaks of large snow capped mountains and to the east
-you see the outline of a large city. 
+  The river continues its journey eastward flowing through the plains. 
+To the west you see the peaks of large snow capped mountains and to the
+east you see the outline of a large city. 
 ~
 61 0 7 30 1
 D1
@@ -454,9 +454,9 @@ D3
 0 -1 31272
 S
 #31274
-In the mountains~
+In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike 
+Ishtar and Dark rivers.  It's funny how all the rocks look alike.
 ~
 61 0 5
 D0
@@ -477,9 +477,9 @@ D3
 0 -1 31280
 S
 #31275
-In the mountains~
+In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike 
+Ishtar and Dark rivers.  It's funny how all the rocks look alike.
 ~
 61 0 5
 D0
@@ -500,9 +500,9 @@ D3
 0 -1 31274
 S
 #31276
-In the mountains~
+In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike 
+Ishtar and Dark rivers.  It's funny how all the rocks look alike.
 ~
 61 1 5
 D0
@@ -523,9 +523,9 @@ D3
 0 -1 31280
 S
 #31277
-In the mountains~
+In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike 
+Ishtar and Dark rivers.  It's funny how all the rocks look alike.
 ~
 61 0 5
 D0
@@ -546,9 +546,9 @@ D3
 0 -1 31283
 S
 #31278
-In the mountains~
+In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike 
+Ishtar and Dark rivers.  It's funny how all the rocks look alike.
 ~
 61 0 5
 D0
@@ -569,9 +569,9 @@ D3
 0 -1 31277
 S
 #31279
-In the mountains~
+In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike 
+Ishtar and Dark rivers.  It's funny how all the rocks look alike.
 ~
 61 0 0
 D0
@@ -592,7 +592,7 @@ D3
 0 -1 31274
 S
 #31280
-In the mountains~
+In the Mountains~
   You are walking over rocks and stones through the mountains between the
 Ishtar and Dark rivers.  It's funny how all the rocks look alike. 
 ~
@@ -611,9 +611,9 @@ D3
 0 -1 31277
 S
 #31281
-In the mountains~
+In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike 
+Ishtar and Dark rivers.  It's funny how all the rocks look alike.
 ~
 61 0 5
 D0
@@ -634,9 +634,9 @@ D3
 0 -1 31277
 S
 #31282
-In the mountains~
+In the Mountains~
   You are walking over rocks and stones through the mountains between the
-Ishtar and Dark rivers.  It's funny how all the rocks look alike 
+Ishtar and Dark rivers.  It's funny how all the rocks look alike.
 ~
 61 0 5
 D0
@@ -871,7 +871,7 @@ D3
 S
 #31297
 On the Dark River~
-  The river continues east and west meandering through the woods. You
+  The river continues east and west meandering through the woods.  You
 hear the sounds of chopping wood far off in the distance. 
 ~
 61 1 7 45 3
@@ -900,7 +900,7 @@ D2
 S
 #31299
 Ishtar River~
-  The river broadens even more here and the waters become murky. The
+  The river broadens even more here and the waters become murky.  The
 smell of saltwater has reached you from the east.  The Dragon Sea cannot
 be far away.  To the east you can see the faint outline of a city and to
 the north you see a large expanse of grass. 
@@ -916,12 +916,12 @@ D3
 0 -1 31257
 S
 #31300
-The river delta~
-  This is where the river empties out into the Dragon Sea. The back rush
+The River Delta~
+  This is where the river empties out into the Dragon Sea.  The back rush
 of water has kicked up a lot of sand and the blue sea is stained where
-the river empties.  Looking west all you can see is water..  all the way
+the river empties.  Looking west all you can see is water... all the way
 to the horizon.  North of here is a small dock you think you should be
-able to reach with out too much trouble. The river stretches off to the
+able to reach with out too much trouble.  The river stretches off to the
 west back towards New Thalos. 
 ~
 61 0 7 60 1
@@ -1027,7 +1027,7 @@ D5
 0 -1 31313
 S
 #31305
-On a road~
+On a Road~
   The people of New Thalos take great pride in the services their city
 may provide.  One of these services is the construction crews the go to
 great lengths to keep all the roads in order.  Although the taxes in New
@@ -1045,7 +1045,7 @@ D3
 0 -1 1877
 S
 #31306
-On a road~
+On a Road~
   You walk along a well used road with beautiful scenery.  To the north
 tall pine trees form a wall that goes on for miles.  Between the road and
 the trees lies a great expanse of grassy plains.  South of here, beyond
@@ -1063,7 +1063,7 @@ D3
 0 -1 31305
 S
 #31307
-On a road~
+On a Road~
   The Dragon Sea can be seen to the east now spreading out to unknown
 lands.  The road continues east and west.  To the south you hear the
 sounds of boats traveling the Ishtar delivering goods. 
@@ -1079,9 +1079,9 @@ D3
 0 -1 31306
 S
 #31308
-On a road~
-  This is the man land route through the land.  Merchants can bring their
-goods to the coastline and have them ferried onto ships for export. 
+On a Road~
+  This is the main land route through the land.  Merchants can bring
+their goods to the coastline and have them ferried onto ships for export.
 Travel by foot west will take you through New Thalos up and over the
 Eastern Mountains and down into Midgaard. 
 ~
@@ -1096,7 +1096,7 @@ D3
 0 -1 31307
 S
 #31309
-Near the shore~
+Near the Shore~
   The road ends here turning into a small dirt path leading down the
 beach and onto a dock.  To the north and south you see the coastline
 stretching out before you.  West of here the lowlands roll up into huge
@@ -1113,7 +1113,7 @@ D3
 0 -1 31308
 S
 #31310
-On a dock~
+On a Dock~
   You stand on a simple wooden dock that acts as an extension of the road
 to the west.  The dock seems to have been here for quite a long time but
 is still sturdy.  A small ladder has been built on the eastern end to
@@ -1186,7 +1186,7 @@ D3
 0 -1 31303
 S
 #31313
-Under the dock~
+Under the Dock~
   You are swimming underneath the dock.  You can see the four wooden
 pylons that support the structure.  The murky water clouds you vision as
 you gaze westward, but you think you can make out an iron grating in that

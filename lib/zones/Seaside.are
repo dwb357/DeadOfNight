@@ -24,7 +24,7 @@ pigeon bird~
 the pigeon~
 A smallish fat bird pecks for insects here.
 ~
-The soft 'cooing' noises and the hungry way it regards you should tell
+The soft "cooing" noises and the hungry way it regards you should tell
 you that it is that bane of all park benches, the pigeon!
 ~
 192 0 0 A 2
@@ -62,7 +62,7 @@ cat~
 the cat~
 A slim cat eyes you knowingly.
 ~
-She seems to know exactly what you have done recently...and it's very
+She seems to know exactly what you have done recently... and it's very
 clear she does not approve of you at all.
 ~
 192 0 0 A 2
@@ -306,8 +306,8 @@ rat~
 the rat~
 A rat quietly gnaws at a scrap of food.
 ~
-This ugly disgusting rodent...well maybe he isn't that bad, but those red
-eyes make him look evil anyway.
+This ugly disgusting rodent... well maybe he isn't that bad, but those
+red eyes make him look evil anyway.
 ~
 100 0 0 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -345,7 +345,7 @@ the receptionist~
 A young lady sits behind a desk, waiting for customers.
 ~
 She looks like she'd rather be washing her auburn hair, but you can't
-blame a girl...at least she's working at an honest trade!
+blame a girl... at least she's working at an honest trade!
 ~
 66 0 0 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -464,7 +464,7 @@ You see a bird like creature standing here.
 ~
 This creature resembles a very large puffin, but its legs are longer and
 its wings much larger.  Its beak is also less conspicious, resembling a
-nose...almost.
+nose... almost.
 ~
 192 0 0 A 2
 35 -14 -14 35d8+816 4d8+17
@@ -536,7 +536,7 @@ F
 #12028
 head master trinist man~
 the master~
-A slight man stands here, concentrating on...something.
+A slight man stands here, concentrating on... something.
 ~
 He has grey and silver in his hair and wrinkles on his face, but his
 hands are as supple as they ever were, allowing him the full range of
@@ -714,7 +714,7 @@ the bunny~
 A cute little bunny hops slowly around, looking for clover.
 ~
 It wiggles its nose and hops about, the cute little fluff ball tail
-bobbing up and down to its motions...It is sooooo CUTE! 
+bobbing up and down to its motions...  It is sooooo CUTE! 
 ~
 192 0 0 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -782,7 +782,7 @@ L
 #12001
 cloak cloth blue~
 the cloak~
-A pile of blue material lies here in a heap
+A pile of blue material lies here in a heap.
 ~
 use~
 11 112 1029 924
@@ -1144,8 +1144,8 @@ A
 14 10
 E
 leather boots~
-You see a pair of boots fashioned of leather with
-steel reinforcements (most notably at the toe).
+You see a pair of boots fashioned of leather with steel reinforcements
+(most notably at the toe).
 ~
 L
 30
@@ -1207,9 +1207,9 @@ A
 40 2
 E
 blood bloody dagger~
-The blood on this dagger seems very fresh,
-but no amount of rubbing seems to be able
-to clean it off.~
+The blood on this dagger seems very fresh, but no amount of rubbing seems
+to be able to clean it off.
+~
 L
 30
 #12036
@@ -1227,8 +1227,9 @@ A
 35 20
 E
 cloak leather scraps~
-This cloak is all pieced together from different
-hides giving it a rather uneven appearance.~
+This cloak is all pieced together from different hides giving it a rather
+uneven appearance.
+~
 L
 30
 #12037
@@ -1275,11 +1276,11 @@ L
 #ROOMS
 #12000
 City Gates~
-There are some very massive gates here, too bad the wall doesn't look all
-that insurmountable.  These huge iron gates would keep out a horde, if
-they didn't climb over the 7 foot wall.  If you peer through the gates,
-you see a small portside city.  You don't have to look at all to know
-it's a port city though, what a ripe smell!
+  There are some very massive gates here, too bad the wall doesn't look
+all that insurmountable.  These huge iron gates would keep out a horde,
+if they didn't climb over the 7 foot wall.  If you peer through the
+gates, you see a small portside city.  You don't have to look at all to
+know it's a port city though, what a ripe smell!
 ~
 0 524288 1
 D1
@@ -1304,7 +1305,7 @@ uneven with a brick missing here and there.~
 S
 #12001
 Ropemaker's Street and Tanner's Row~
-As you stand on the cobble paved street, you can see the huge gates of
+  As you stand on the cobble paved street, you can see the huge gates of
 the city to the north.  This part of the city looks very new and nice;
 the houses are painted bright colors, even the cobbles in the street look
 polished.  To the east, Ropermaker's Street continues.  It is the
@@ -1332,7 +1333,7 @@ D3
 S
 #12002
 Tanner's Row~
-You can see the huge iron gates of the city to the north, while to the
+  You can see the huge iron gates of the city to the north, while to the
 east is a large, imposing building.  Squinting at the highly polished
 brass sign, you see that the building is the Hall of Records.  Your nose
 is giving you hints as to why this road is called Tanner's Row, the sharp
@@ -1354,7 +1355,7 @@ hall of records~
 S
 #12003
 Tanner's Row~
-Here the smell of tanning hides overpowers even the fish stink of the
+  Here the smell of tanning hides overpowers even the fish stink of the
 nearby wharves.  You see workshops lining both sides of the road.  Vats
 of chemicals and piles of hides are everywhere.  Some of the piles extend
 into the street itself.  Lines of drying hides are strung between the
@@ -1376,7 +1377,7 @@ workshop~
 S
 #12004
 Tanner's Row and Royal Way~
-The smell of the Tanning industry is not as intense here as it is
+  The smell of the Tanning industry is not as intense here as it is
 directly to the north, your eyes only water a little at it.  You can see
 that this is where many of the treated hides are dyed, a large open air
 building to the west seems to be the processing center for this portion
@@ -1402,7 +1403,7 @@ dying compound~
 S
 #12005
 Tanner's Row~
-The horrible smells of the Tanner's guild are almost overcome by the
+  The horrible smells of the Tanner's guild are almost overcome by the
 stench of the wharves here.  To the north, you can see where the tanners
 work.  To the east is a small shop for local trade of leathers.  To the
 south, the cobbled road continues.
@@ -1423,7 +1424,7 @@ leather shop~
 S
 #12006
 Tanner's Row~
-You can hear the bleat of goats and the lowing of cattle here, but you
+  You can hear the bleat of goats and the lowing of cattle here, but you
 see no sign of them.  The buildings on either side of the road are large
 and barnlike.  They must be where the animals are kept for slaughter,
 before the leatherworkers get the hides.  You can see the harbor to the
@@ -1441,13 +1442,13 @@ foss road~
 S
 #12007
 Tanner's Row and Foss Road~
-From here, you can see where the money ran out on building the wall that
-encircles the city.  The 'wall' to the south is no more then 4 feet high
-at its highest parts, you can see the rolling hills beyond it.  To the
-north, you can see (and smell!) Tanner's Row, where the tanners' guilds
-process all their leather goods.  To the west, you can see the docks,
-lots of boats are here on trading runs.  Glancing off to the east, you
-can see that the city becomes more prosperous in that area.
+  From here, you can see where the money ran out on building the wall
+that encircles the city.  The "wall" to the south is no more then 4 feet
+high at its highest parts, you can see the rolling hills beyond it.  To
+the north, you can see (and smell!) Tanner's Row, where the tanners'
+guilds process all their leather goods.  To the west, you can see the
+docks, lots of boats are here on trading runs.  Glancing off to the east,
+you can see that the city becomes more prosperous in that area.
 ~
 0 524288 1
 D0
@@ -1461,7 +1462,7 @@ foss road~
 S
 #12008
 Foss Road~
-The cobbles have been polished to a high sheen on this section of
+  The cobbles have been polished to a high sheen on this section of
 roadway.  Looking to the south, you can see that 'protective' wall that
 encircles the city, it looks to be just over 4 feet tall here.  To the
 north you can see some tumbled down stones that run parallel to Wall
@@ -1483,12 +1484,12 @@ wall road~
 S
 #12009
 Wall Road~
-As you walk down this short street, you see how it came about its name. 
+  As you walk down this short street, you see how it came about its name.
 A low, very old section of wall is displayed to the east.  Several signs
 in many different languages warn you of the consequences of touching the
-'wall'.  To the north, you can see a large brass plaque opposite a row of
+"wall".  To the north, you can see a large brass plaque opposite a row of
 benches.  To the south you can see Foss Road.  Just before the begining
-of the tumbled stone 'wall' is a small path leading into a forested
+of the tumbled stone "wall" is a small path leading into a forested
 parklike area.
 ~
 0 524288 1
@@ -1507,7 +1508,7 @@ park road~
 S
 #12010
 Wall Road~
-To the east is a line of tumbled down stone, that may have been a wall. 
+  To the east is a line of tumbled down stone, that may have been a wall.
 Several signs warn you to not touch the stones.  A large brass plaque is
 set opposite some benches near the wall.  To the south, Wall Road
 continues, to the north you can see Royal Way.
@@ -1530,12 +1531,12 @@ mark this ancient conflict.~
 S
 #12011
 Royal Way~
-As you walk down this road, you realize that the cobbles have been edged
-with a glittering silver substance.  To the south you can see Wall Road,
-with a pile of stones tumbled beside it.  The trees of the park near the
-'wall' is clearly visible over the roofs of the houses here.  Royal Way
-continues to the east and west.  To the north you can see an imposing
-structure with runes carved over the doorways and windows.
+  As you walk down this road, you realize that the cobbles have been
+edged with a glittering silver substance.  To the south you can see Wall
+Road, with a pile of stones tumbled beside it.  The trees of the park
+near the "wall" is clearly visible over the roofs of the houses here. 
+Royal Way continues to the east and west.  To the north you can see an
+imposing structure with runes carved over the doorways and windows.
 ~
 0 524288 1
 D0
@@ -1557,7 +1558,7 @@ royal way~
 S
 #12012
 Crofter's Hold~
-The inhabitants of this small hold (more of a large house really), have
+  The inhabitants of this small hold (more of a large house really), have
 kept the place very neat.  The floors are swept, furnishings dusted, even
 the fireplace has been cleaned recently.  The furnishings are not very
 expensive looking, consisting mainly of finely worked pine.  You are
@@ -1573,7 +1574,7 @@ twill circle~
 S
 #12013
 Ropemaker's Street~
-You are on a very long, very straight street.  The street continues to
+  You are on a very long, very straight street.  The street continues to
 the east and west.  You can see large spools of hemp and other rope
 making materials in front of the large buildings that line this street. 
 There are even a couple works in progress lining the street.
@@ -1590,7 +1591,7 @@ ropemaker's street~
 S
 #12014
 Ropemaker's Street~
-Yup, a long straight street.  With rope being made here.  The smell of
+  Yup, a long straight street.  With rope being made here.  The smell of
 hemp fills the air and makes you just a little bit giddy.
 ~
 0 524288 1
@@ -1605,10 +1606,10 @@ ropemaker's street~
 S
 #12015
 Twill Circle~
-The road circles around here, to allow carts to turn around more easily. 
-To the west is a small holding, more of a large house.  To the south you
-can see Royal Way.  An overgrown thicket that has not yet been cleared
-away lies to the east.
+  The road circles around here, to allow carts to turn around more
+easily.  To the west is a small holding, more of a large house.  To the
+south you can see Royal Way.  An overgrown thicket that has not yet been
+cleared away lies to the east.
 ~
 0 524288 1
 D3
@@ -1626,11 +1627,11 @@ royal way~
 S
 #12016
 Royal Way~
-This has to be one of the cleanest streets you've ever seen, the cobbles
-fairly sparkle.  Royal Way continues to the east and the west.  To the
-south, you can see a beautiful park path, inviting you to tarry just a
-bit.  To the north is a large circle of cobbles for carts and wagons to
-turn around.
+  This has to be one of the cleanest streets you've ever seen, the
+cobbles fairly sparkle.  Royal Way continues to the east and the west. 
+To the south, you can see a beautiful park path, inviting you to tarry
+just a bit.  To the north is a large circle of cobbles for carts and
+wagons to turn around.
 ~
 0 524288 1
 D3
@@ -1652,7 +1653,7 @@ twill circle~
 S
 #12017
 Doris' Delicious Deli~
-Oh the smells in this place could make a person fat!  A lovely lady
+  Oh the smells in this place could make a person fat!  A lovely lady
 stands behind the counter, waiting for you to decide on just what
 delicacy you would like.  Tables and chairs invite a patron to enjoy his
 meal in the establishment.  Large, clear, glass windows allow you
@@ -1666,7 +1667,7 @@ fountain square~
 S
 #12018
 Foss Road~
-This street is flanked by the city wall to the south and runs east and
+  This street is flanked by the city wall to the south and runs east and
 west.  To the north is an odd cone shaped building, reminding you of an
 upside down wasp nest.  There are twisted shapes all over its exterior,
 blending one into another.
@@ -1694,11 +1695,12 @@ like a hurricane hit a bunch of different animals really.~
 S
 #12019
 Foss Road~
-The wall to the south that encircles the city is nearly 5 feet tall here. 
-A certain determent to all who would enter without using the gates, or
-perhaps not.  Foss Road continues to the west and east.  The houses that
-line this street look larger and nicer to the east.  To the north, you
-can see a large marble fountain, merrily spraying water up in an arch.
+  The wall to the south that encircles the city is nearly 5 feet tall
+here.  A certain determent to all who would enter without using the
+gates, or perhaps not.  Foss Road continues to the west and east.  The
+houses that line this street look larger and nicer to the east.  To the
+north, you can see a large marble fountain, merrily spraying water up in
+an arch.
 ~
 0 524288 1
 D0
@@ -1716,11 +1718,11 @@ foss road~
 S
 #12020
 Fountain Square~
-A lovely Marble fountain dominates this square.  Wooden and stone benches
-line the square, facing the fountain.  To the west you can smell exotic
-food cooking.  To the south is Foss Road, to the north you can spy the
-sparkle of Royal Way.  To the east you can hear the clink of glass and
-some merry drinking songs.
+  A lovely Marble fountain dominates this square.  Wooden and stone
+benches line the square, facing the fountain.  To the west you can smell
+exotic food cooking.  To the south is Foss Road, to the north you can spy
+the sparkle of Royal Way.  To the east you can hear the clink of glass
+and some merry drinking songs.
 ~
 0 524288 1
 D0
@@ -1742,7 +1744,7 @@ the dude dropped inn~
 S
 #12021
 Royal Way~
-As you look down, you realize that all that sparkles is not gold.  No,
+  As you look down, you realize that all that sparkles is not gold.  No,
 these sparkling cobbles are edged with silver.  Too bad there doesn't
 seem to be an easy way to scrape up the silver for your own use.  The
 sparkling road continues to the east and west.  To the east, you can just
@@ -1767,9 +1769,9 @@ royal way~
 S
 #12022
 Thicket~
-You push your way through a dense thicket, wondering where the path in it
-may lead.  Peering through the foliage, you can just make out a road to
-the west and a clearing of sorts to the east.
+  You push your way through a dense thicket, wondering where the path in
+it may lead.  Peering through the foliage, you can just make out a road
+to the west and a clearing of sorts to the east.
 ~
 0 524292 3
 D3
@@ -1783,9 +1785,9 @@ shadowed glen~
 S
 #12023
 Ropemaker's Street~
-Did you notice how long and very straight the street is?  Must be so they
-can make those long ropes you see lining the roads.  To the south, you
-notice a large pink building with white gutters, shutters, and trim
+  Did you notice how long and very straight the street is?  Must be so
+they can make those long ropes you see lining the roads.  To the south,
+you notice a large pink building with white gutters, shutters, and trim
 covering the front of it.  Yes, it does look a bit like a cake with pink
 frosting and white icing...
 ~
@@ -1805,7 +1807,7 @@ ginger's house~
 S
 #12024
 Ropemaker's Street~
-As you step over pieces of hemp, you can just see a corner of a large
+  As you step over pieces of hemp, you can just see a corner of a large
 mansion to the east.  As you look east, you see that the shops are giving
 way to residential houses.  The street continues to the east and west.
 ~
@@ -1821,7 +1823,7 @@ ropemaker's street~
 S
 #12025
 Shadowed Glen~
-You stand in a lovely glen, you can hear the trickle of water nearby,
+  You stand in a lovely glen, you can hear the trickle of water nearby,
 there must be a stream.  To the west is a thicket, to the east you see a
 burrow with an opening just large enough to crawl through.
 ~
@@ -1837,7 +1839,7 @@ burrow~
 S
 #12026
 Burrow~
-This burrow is certainly more than it seems from the outside!  It is
+  This burrow is certainly more than it seems from the outside!  It is
 large enough for several people to stand and fight, which could come in
 handy if any of the inhabitants happen to be home...
 ~
@@ -1849,9 +1851,9 @@ shadowed glen~
 S
 #12027
 Royal Way~
-The sparkling cobbles beneath your feet become more heavily gilded to the
-east, where you can see a huge mansion rising above the other residential
-houses.  Royal Way continues to the east and west.
+  The sparkling cobbles beneath your feet become more heavily gilded to
+the east, where you can see a huge mansion rising above the other
+residential houses.  Royal Way continues to the east and west.
 ~
 0 524288 1
 D3
@@ -1865,7 +1867,7 @@ royal way~
 S
 #12028
 The Dude Dropped Inn~
-After a quick look around, you can almost guess how this Inn got its
+  After a quick look around, you can almost guess how this Inn got its
 name.  A large, vaguely humanoid shaped, hole is in the ceiling.  After
 you gaze at it for a moment, you realize someone has covered the hole
 with glass somehow, creating a window in the ceiling!  The dark polished
@@ -1885,7 +1887,7 @@ the dude dropped inn pub~
 S
 #12029
 Foss Road~
-The wall that marches beside this road slowly gains height to the east,
+  The wall that marches beside this road slowly gains height to the east,
 and loses height to the west.  Right here it is about 6 feet high in the
 highest portions.  The houses along this road are richer as you go east
 as well.  Foss road continues east and west.
@@ -1902,7 +1904,7 @@ foss road~
 S
 #12030
 Foss Road~
-There are some really nice houses with manicured lawns beside the road. 
+  There are some really nice houses with manicured lawns beside the road.
 As you look north, you see Chela Circle, a wide side road, constructed so
 that carts and wagons could turn around here.  Foss Road continues east
 and west.
@@ -1923,7 +1925,7 @@ chela circle~
 S
 #12031
 Chela Circle~
-This lovely little side road connects Foss Road and Royal Way.  It is
+  This lovely little side road connects Foss Road and Royal Way.  It is
 shaded by large willow trees on either side.  To the south is Foss Road. 
 To the east, the Circle continues.
 ~
@@ -1939,7 +1941,7 @@ chela circle~
 S
 #12032
 The Dude Dropped Inn Pub~
-The large counter is made of oak and glass.  There is a coin collection
+  The large counter is made of oak and glass.  There is a coin collection
 under the glass.  A mirror runs the length of the room behind the
 counter, allowing patrons to watch themselves get drunk.  Large wooden
 kegs are lined up just in front of the mirror.
@@ -1959,19 +1961,19 @@ cellar~
 8 0 12058
 E
 coin collection counter~
-Under the glass of the counter, you see the currancy
-of every nation that trades with Seaside, and a few
-that do not.  The owner must have spent years
-amassing such a collection.  If you try to pry up the
-glass you find it to be fixed permenantly to the counter.~
+  Under the glass of the counter, you see the currancy of every nation
+that trades with Seaside, and a few that do not.  The owner must have
+spent years amassing such a collection.  If you try to pry up the
+glass you find it to be fixed permenantly to the counter.
+~
 S
 #12033
 Royal Way and Torry Way~
-From here, you can see the huge white colonades of the Mansion that lays
-to the east.  The cobbles are brightly polished here, showing off their
-silver filigree.  Royal Way continues to the east and west.  A large
-wooden building from which you can hear laughter is to the south.  Torry
-Way is to the north.
+  From here, you can see the huge white colonades of the Mansion that
+lays to the east.  The cobbles are brightly polished here, showing off
+their silver filigree.  Royal Way continues to the east and west.  A
+large wooden building from which you can hear laughter is to the south. 
+Torry Way is to the north.
 ~
 0 524288 1
 D3
@@ -1993,9 +1995,9 @@ chela circle~
 S
 #12034
 Torry Way~
-This short side street connects Ropemaker's Street to the north and Royal
-Way to the south.  While the area is primarily residential here, you see
-a couple shops to the west and the east.
+  This short side street connects Ropemaker's Street to the north and
+Royal Way to the south.  While the area is primarily residential here,
+you see a couple shops to the west and the east.
 ~
 0 524288 1
 D0
@@ -2017,10 +2019,10 @@ point's points~
 S
 #12035
 Torry Way~
-This cobble paved road isn't very wide, but carts and wagons still insist
-on trying to fit through, going north to Ropemaker's Street or south to
-Royal Way.  In the busiest part of the day, it can be quite an effort to
-walk this street.
+  This cobble paved road isn't very wide, but carts and wagons still
+insist on trying to fit through, going north to Ropemaker's Street or
+south to Royal Way.  In the busiest part of the day, it can be quite an
+effort to walk this street.
 ~
 0 524288 1
 D0
@@ -2034,10 +2036,10 @@ torry way~
 S
 #12036
 Ropemaker's Street and Torry Way~
-You are coming to the end of this street.  The mansion to the east looks
-fairly impressive, from here you can just make out some of the gargoyles
-that line the roof as rain gutters.  To the south is Torry Way, the
-street continues east and west.
+  You are coming to the end of this street.  The mansion to the east
+looks fairly impressive, from here you can just make out some of the
+gargoyles that line the roof as rain gutters.  To the south is Torry Way,
+the street continues east and west.
 ~
 0 524288 1
 D2
@@ -2055,8 +2057,8 @@ ropemaker's street~
 S
 #12037
 Ropemaker's Street~
-Large spools to wind the rope on litter the sides of the street, most of
-the spools are empty right now.  You are nearly to the east end of the
+  Large spools to wind the rope on litter the sides of the street, most
+of the spools are empty right now.  You are nearly to the east end of the
 long street.  The houses that line this street are pretty fancy, you
 might want to check your hair in case someone looks at you.
 ~
@@ -2072,7 +2074,7 @@ ropemaker's street~
 S
 #12038
 Keelen Corner~
-This wide circle connects Royal Way with Foss Path allowing the larger
+  This wide circle connects Royal Way with Foss Path allowing the larger
 traffic more room to turn around. To the north, you can see an odd
 building made all of white and black stone.  The building is pyramidal in
 shape and the stones have been arranged in geometric patterns.  Royal Way
@@ -2094,10 +2096,10 @@ foss path~
 S
 #12039
 Royal Way~
-This lovely road is kept polished and as spotless as possible this close
-to the Manor (which you can see to the east).  The tannery to the west is
-so far away that you can't even smell it, a blessing in itself!  You can
-see Keelen Corner to the north.
+  This lovely road is kept polished and as spotless as possible this
+close to the Manor (which you can see to the east).  The tannery to the
+west is so far away that you can't even smell it, a blessing in itself! 
+You can see Keelen Corner to the north.
 ~
 0 524288 1
 D0
@@ -2115,11 +2117,12 @@ royal way~
 S
 #12040
 Chela Circle~
-This rather large circle is a road in itself.  It was originally designed
-to help those with large deliveries for the Temple to turn around more
-easily when they were done with the unloading.  It is now a rather nice
-park-like area for those residences with more wealth.  As close as it is
-to the Temple and the Manor, it is much sought-after property indeed.
+  This rather large circle is a road in itself.  It was originally
+designed to help those with large deliveries for the Temple to turn
+around more easily when they were done with the unloading.  It is now a
+rather nice park-like area for those residences with more wealth.  As
+close as it is to the Temple and the Manor, it is much sought-after
+property indeed.
 ~
 0 524288 1
 D2
@@ -2133,7 +2136,7 @@ foss path~
 S
 #12041
 Chela Circle~
-This lovely little turn around is a road in its own right.  Lined with
+  This lovely little turn around is a road in its own right.  Lined with
 large houses and mature landscaping, it is obviously a place much
 sought-after by the well-to-do.
 ~
@@ -2149,9 +2152,9 @@ chela circle~
 S
 #12042
 Foss Road~
-The houses on this stretch of Foss Road are really getting more upscale,
-rare is the house without a wrought iron gate and pillars supporting a
-large front porch.  The road continues to the east and west.
+  The houses on this stretch of Foss Road are really getting more
+upscale, rare is the house without a wrought iron gate and pillars
+supporting a large front porch.  The road continues to the east and west.
 ~
 0 524288 1
 D3
@@ -2165,9 +2168,9 @@ foss road~
 S
 #12043
 Foss Road~
-The road goes only west from here, but Foss Path continues to the north. 
-Also to the north you can see a large sprawling building done all in
-white marble.
+  The road goes only west from here, but Foss Path continues to the
+north.  Also to the north you can see a large sprawling building done all
+in white marble.
 ~
 0 524288 1
 D0
@@ -2181,8 +2184,8 @@ foss road~
 S
 #12044
 Foss Path~
-A large, beautiful white marble building lies directly east of you.  The
-building sprawls over a large amount of terrain, with incredible
+  A large, beautiful white marble building lies directly east of you. 
+The building sprawls over a large amount of terrain, with incredible
 landscaping around it.
 ~
 0 524288 1
@@ -2201,7 +2204,7 @@ foss road~
 S
 #12045
 Foss Path~
-You see a wide avenue to the west, allowing carts and wagons space to
+  You see a wide avenue to the west, allowing carts and wagons space to
 turn around after delivering their loads to this part of the city.  To
 the north you can see Foss Manor, what an imressive building!  To the
 south you can see the white marble of the Temple.  The whole area reeks
@@ -2223,7 +2226,7 @@ chela circle~
 S
 #12046
 Royal Way~
-This is the easternmost corner of Royal Way.  You can see the sparkling
+  This is the easternmost corner of Royal Way.  You can see the sparkling
 road winding its way west from here.  To the south and north are sections
 of Foss Path.
 ~
@@ -2243,8 +2246,8 @@ royal way~
 S
 #12047
 Foss Path~
-This section of the path is hemmed in on the south by Royal Way and the
-north by Ropemaker's Street. To the east, you can peer through the
+  This section of the path is hemmed in on the south by Royal Way and the
+north by Ropemaker's Street.  To the east, you can peer through the
 wrought iron fence and see a lovely landscaped yard in front of a huge
 mansion.  To the west, you can see a wide avenue allowing larger traffic
 more room to turn around.
@@ -2265,8 +2268,8 @@ ropemaker's street~
 S
 #12048
 Ropemaker's Street~
-You can see a long straight street to the west, lined with rope in the
-making.  To the south is Foss Path. However, the most remarkable feature
+  You can see a long straight street to the west, lined with rope in the
+making.  To the south is Foss Path.  However, the most remarkable feature
 you can see from here is a palatial mansion to the east.
 ~
 0 524288 1
@@ -2281,7 +2284,7 @@ ropemaker's street~
 S
 #12049
 Ginger's House~
-The entrance to this large pink house is every bit as confectionary as
+  The entrance to this large pink house is every bit as confectionary as
 the outside would suggest.  The smell of sweets, including gingerbread,
 wafts through the air.  The tables are all covered with frilly lace
 doilies, topped with exquisite figurines.  The chairs are so frail
@@ -2299,33 +2302,31 @@ kitchen~
 0 0 12050
 E
 tables table~
-These fragile looking wooden creations
-have slender, exquisitely carved legs
-and carefully enameled tops.~
+These fragile looking wooden creations have slender, exquisitely carved
+legs and carefully enameled tops.
+~
 E
 chairs chair~
-You know the story about the three
-bears and how the baby bear's chair
-broke...well baby bear's chair would
-be a monolith in comparison to these
-delicately carved cherry wood sculptures.~
+You know the story about the three bears and how the baby bear's chair
+broke... well baby bear's chair would be a monolith in comparison to
+these delicately carved cherry wood sculptures.
+~
 E
 doilies doily~
-Large, lacy, and in many different
-colors and shapes.  They have
-been starched so stiffly that you
-wonder if they would hold more
-weight than the delicate tables!~
+Large, lacy, and in many different colors and shapes.  They have been
+starched so stiffly that you wonder if they would hold more weight than
+the delicate tables!
+~
 E
 figurines statues figurine statue~
-They come from a variety of places, by looking
-at the differences in style, color and theme.
-The only thing that unifies them is their
-apparant fragility.~
+They come from a variety of places, by looking at the differences in
+style, color and theme.  The only thing that unifies them is their
+apparant fragility.
+~
 S
 #12050
 Kitchen~
-Ah, so this is where all those incredible smells are coming from!  The
+  Ah, so this is where all those incredible smells are coming from!  The
 oven looks to be full of some delicacy or the other, while other sweets
 cool on racks beside the mammoth oven.  The furniture in this room, at
 least, looks substantial enough for people to use.  A large block table
@@ -2338,15 +2339,14 @@ ginger's house~
 0 0 12049
 E
 table block~
-This table has a thick wooden top.  By
-the scarred look of it, it has seen many
-cleavers throughout the years.  If you
-peer close enough, you can just make
-out where someone has carved G&F.~
+This table has a thick wooden top.  By the scarred look of it, it has
+seen many cleavers throughout the years.  If you peer close enough, you
+can just make out where someone has carved G&F.
+~
 S
 #12051
 Temple Entrance~
-As you stand in the entrance to the Temple, you feel peace slowly steal
+  As you stand in the entrance to the Temple, you feel peace slowly steal
 over you.  You can see a door to what looks like an indoor stable to the
 south.  Further into the building you can see pews and the corner of a
 raised dias where an altar is likely located.
@@ -2367,7 +2367,7 @@ temple chambers~
 S
 #12052
 Temple Stables~
-There is an incredible calm quality to this place.  Steeds and pets of
+  There is an incredible calm quality to this place.  Steeds and pets of
 all sorts share stalls without any fear or aggression apparant in their
 actions.
 ~
@@ -2383,7 +2383,7 @@ tack room~
 S
 #12053
 Tack Room~
-As you look over this room, you realize this is where the grooms relax. 
+  As you look over this room, you realize this is where the grooms relax.
 There is a table, of just the right size for gaming, in the middle of
 this small room.  There are signs that the grooms engage in behavior the
 Temple may not approve of while in here.  Someone has been too hasty in
@@ -2398,10 +2398,10 @@ temple stables~
 S
 #12054
 Temple Chambers~
-This large chamber echoes with the sound of the faithful as they shuffle
-about to worship.  The vaulted ceiling, alabastar altar, and massive
-stained glass windows, all serve to inspire feelings of awe in the
-masses.
+  This large chamber echoes with the sound of the faithful as they
+shuffle about to worship.  The vaulted ceiling, alabastar altar, and
+massive stained glass windows, all serve to inspire feelings of awe in
+the masses.
 ~
 0 885372 0
 D3
@@ -2415,7 +2415,7 @@ priest chambers~
 S
 #12055
 Priest's Chambers~
-How dare you violate this most sacred of places?!  This is obviously
+  How dare you violate this most sacred of places?!  This is obviously
 where the priest speaks with the Gods themselves.  While not very large a
 room, it does have all the equipment necessary for a worthy soul to seek
 enlightenment.  A small duplicate of the altar downstairs rests in a
@@ -2430,7 +2430,7 @@ temple chambers~
 S
 #12056
 Trinist~
-The inside of this odd building is fairly large, as you stare up at the
+  The inside of this odd building is fairly large, as you stare up at the
 domed roof, you can see spirals running along the inside of the room,
 climbing up to meet at the peek of the pyramid.  The black and white
 stone designs have been duplicated on the inside of this building.  Oddly
@@ -2447,8 +2447,8 @@ secret chamber~
 8 0 12057
 S
 #12057
-secret chamber~
-The geometric patterns on the inside walls of the Trinist distort the
+Secret Chamber~
+  The geometric patterns on the inside walls of the Trinist distort the
 look of the room enough that this small niche could be overlooked.  A
 fact that someone was obviously counting on.  The patterns inset into the
 walls of this room almost make sense.  If you just stare at them long
@@ -2462,7 +2462,7 @@ trinist~
 S
 #12058
 Cellar~
-The cellar of the pub is rather dusty.  The footprints and clear spaces
+  The cellar of the pub is rather dusty.  The footprints and clear spaces
 show you where the Tavern Keeper and his assistants have come down and
 rearranged the contents of the cellar as wine or beer has been needed
 above.  You can smell an odd flat, rusty scent coming from the east.
@@ -2479,8 +2479,8 @@ cellar~
 S
 #12059
 Cellar~
-As you wander further into the cellar, the scent gets clearer.  Isn't
-that the smell of...blood?  Oh oh.
+  As you wander further into the cellar, the scent gets clearer.  Isn't
+that the smell of... blood?  Oh oh.
 ~
 0 524296 0
 D3
@@ -2490,8 +2490,8 @@ cellar~
 S
 #12060
 Jojo's House~
-This large dwelling has lots of 'atmosphere' in it, enough to satisfy any
-bard.  The fire barely lights the room, leaving more shadows than it
+  This large dwelling has lots of "atmosphere" in it, enough to satisfy
+any bard.  The fire barely lights the room, leaving more shadows than it
 dispells.  The large, dark furnishings further help along the sinister
 feeling to the room.  Heavy curtains block the large windows.
 ~
@@ -2507,7 +2507,7 @@ jojo's house~
 S
 #12061
 Laboratory~
-You blink as you enter this room, nearly blinded by the intense mage
+  You blink as you enter this room, nearly blinded by the intense mage
 lights that fill the room.  After you can see properly, there are plenty
 of distractions for the eye.  Beakers of bubbling, strangely colored
 liquids are connected by lines of glass in an intricate maze that defies
@@ -2522,7 +2522,7 @@ jojo's house~
 S
 #12062
 Torvish Embassy~
-This large airy room has been cheerfully arranged so that guests of all
+  This large airy room has been cheerfully arranged so that guests of all
 nationalities may feel at ease.  Different styles of chairs and tables
 are artfully arranged so as not to clash.  The large windows are
 uncovered to allow the most outside light inside and allowing the guests
@@ -2540,7 +2540,7 @@ embassy gardens~
 S
 #12063
 Embassy Gardens~
-The gardens which could be seen from the western windows are even more
+  The gardens which could be seen from the western windows are even more
 beautiful up close.  Through the use of a glass enclosure, the embassy is
 able to maintain several varieties of tropical and seasonal plants year
 round.  A splashing water garden in the northern corner completes the
@@ -2554,7 +2554,7 @@ torvish embassy~
 S
 #12064
 Hall of Records~
-The walls of this stately building are covered with pictures and words
+  The walls of this stately building are covered with pictures and words
 depicting the building of the port city of Seaside.  If you read the
 script, Foss is the big hero of the day for the city.  He brought
 civilization where it was deeply needed and single handedly built the
@@ -2577,7 +2577,7 @@ D3
 S
 #12065
 Petitioners Room~
-The peace and quiet of this small room give it the feel of a sacred
+  The peace and quiet of this small room give it the feel of a sacred
 place.  The colors of the walls are a nice neutral color, a beigy, tan,
 brown, whitish color.  This is where you can speak to the very Gods
 themselves, or so it is said...
@@ -2590,7 +2590,7 @@ hall of records~
 S
 #12066
 Gossip Room~
-Looking around, this room looks perfect for gossip sessions.  There are
+  Looking around, this room looks perfect for gossip sessions.  There are
 comfortable looking chairs facing each other for those who wish to
 converse.  There is also a place to put messages for those that are not
 present.
@@ -2603,8 +2603,8 @@ hall of records~
 S
 #12067
 Parkway~
-This path winds through some trees.  Flowers grow on either side of the
-path, beautifying the park and helping to hide the odors of the city..
+  This path winds through some trees.  Flowers grow on either side of the
+path, beautifying the park and helping to hide the odors of the city...
 ~
 0 524292 3
 D3
@@ -2618,8 +2618,8 @@ parkway~
 S
 #12068
 Parkway~
-The path winds through the trees; soon all signs of civilization are lost
-among the foliage.
+  The path winds through the trees; soon all signs of civilization are
+lost among the foliage.
 ~
 0 524288 3
 D3
@@ -2633,7 +2633,7 @@ parkway~
 S
 #12069
 Parkway~
-The trees shelter the path, giving a feeling of being in a wild wood. 
+  The trees shelter the path, giving a feeling of being in a wild wood. 
 You can't even smell or hear the city in this small forest.
 ~
 0 524288 3
@@ -2648,8 +2648,8 @@ parkway~
 S
 #12070
 Parkway~
-The trees shelter the path, giving you the feel of being in a wild wood. 
-You can't even smell or hear the city from this small forest.
+  The trees shelter the path, giving you the feel of being in a wild
+wood.  You can't even smell or hear the city from this small forest.
 ~
 0 524288 3
 D2
@@ -2663,7 +2663,7 @@ parkway~
 S
 #12071
 Parkway~
-The forest is particularly dense here.  You can hardly see the hand in
+  The forest is particularly dense here.  You can hardly see the hand in
 front of your face as you walk between the large trees.
 ~
 0 524297 3
@@ -2678,9 +2678,9 @@ parkway~
 S
 #12072
 Parkway~
-The trees are crowding each other over the pathway, creating an arch that
-blocks out most of the sun.  The smell of humus and decay is heavy in
-this place.
+  The trees are crowding each other over the pathway, creating an arch
+that blocks out most of the sun.  The smell of humus and decay is heavy
+in this place.
 ~
 0 524297 3
 D1
@@ -2694,8 +2694,8 @@ parkway~
 S
 #12073
 Parkway~
-Trees line the path with wild flowers growing between them.  The chirping
-of birds complete the forest scene.
+  Trees line the path with wild flowers growing between them.  The
+chirping of birds complete the forest scene.
 ~
 0 524288 3
 D2
@@ -2709,7 +2709,7 @@ parkway~
 S
 #12074
 Parkway~
-It is hard to believe this lovely park is surrounded by a bustling port
+  It is hard to believe this lovely park is surrounded by a bustling port
 city.  The large trees cut out much of the noise and smell of the port.
 ~
 0 524288 3
@@ -2724,7 +2724,7 @@ parkway~
 S
 #12075
 Parkway~
-The trees and wild flowers lining the path freshen the air around you,
+  The trees and wild flowers lining the path freshen the air around you,
 helping you forget the tannery and fishery that is so close to the park.
 ~
 0 524288 3
@@ -2739,7 +2739,7 @@ parkway~
 S
 #12076
 Parkway~
-The path is very close to the road here.  You can see Royal Way to the
+  The path is very close to the road here.  You can see Royal Way to the
 north.  The park with all its trees and flowers urge you to explore the
 park pathway that wanders off to the west.
 ~
@@ -2755,11 +2755,11 @@ parkway~
 S
 #12077
 Leather Workshop~
-This workshop is filled with vats of obnoxious smelling chemicals and
+  This workshop is filled with vats of obnoxious smelling chemicals and
 strung end to end with drying hides.  Thankfully, the hides have already
-been cleaned by the time they reach this building...not that the chemical
-smell wouldn't completely mask that stench as it has the fish stench of
-the nearby wharves.
+been cleaned by the time they reach this building... not that the
+chemical smell wouldn't completely mask that stench as it has the fish
+stench of the nearby wharves.
 ~
 0 589832 0
 D3
@@ -2769,7 +2769,7 @@ tanner's row~
 S
 #12078
 Leather Dye Compound~
-This building is not nearly as noisome as the actual tanning workshop. 
+  This building is not nearly as noisome as the actual tanning workshop. 
 Yarn and leather compete for space on the drying racks and lines.  Other
 articles are soaking up dye in huge vats of different colored liquid. 
 Next to the vats are bins, barrels, and tubs of vegetable matter, crushed
@@ -2783,7 +2783,7 @@ tanner's row~
 S
 #12079
 Leather Shop~
-This is where all the finished product from the row is sold to the
+  This is where all the finished product from the row is sold to the
 locals.  There doesn't seem to be much in stock, most of the leather
 goods must be by special order or shipped out to other locations.  The
 only chair in the place is set behind the counter for the shopkeeper.  It
@@ -2797,10 +2797,10 @@ tanner's row~
 S
 #12080
 Defensive Destruction~
-All manner of armor and defensive objects are displayed along the walls. 
-Most of the items seem to be a personal collection, and not for sale. 
-The items for sale under the glass of the counter look effective enough,
-perhaps it was worth coming in after all.
+  All manner of armor and defensive objects are displayed along the
+walls.  Most of the items seem to be a personal collection, and not for
+sale.  The items for sale under the glass of the counter look effective
+enough, perhaps it was worth coming in after all.
 ~
 0 524296 0
 D3
@@ -2810,7 +2810,7 @@ torry way~
 S
 #12081
 Point's Points~
-The sheer number and variety of killing implements in this shop boggle
+  The sheer number and variety of killing implements in this shop boggle
 the mind.  Put on the walls in a loving display, that only a true
 aficionado of the cause of killing could show, is nearly every variety of
 personal killing tool you have ever heard of.  Several mass killing
@@ -2825,7 +2825,7 @@ torry way~
 S
 #12082
 Plains Road~
-Traveling along this road, you see a port city to the west and a ferry
+  Traveling along this road, you see a port city to the west and a ferry
 crossing to the east.  The high calls of sea birds can be heard over the
 far off sounds of a busy city.  A faint tang of salt tickles your tongue
 and nose.
@@ -2842,9 +2842,9 @@ plains road~
 S
 #12083
 Plains Road~
-A very busy port city is not far off to the west.  You can already smell
-the offensive mingling of fish, processed animals, and the stench of
-several hundred people living closely together.
+  A very busy port city is not far off to the west.  You can already
+smell the offensive mingling of fish, processed animals, and the stench
+of several hundred people living closely together.
 ~
 0 0 2
 D3
@@ -2858,10 +2858,10 @@ plains road~
 S
 #12084
 Before the City Gates~
-Just to the west of here you see a pair of imposing city gates and a low
-defensive wall.  The tops of the buildings peek over the wall giving you
-a tantalizing glimpse of the city itself.  The road continues on to the
-east.
+  Just to the west of here you see a pair of imposing city gates and a
+low defensive wall.  The tops of the buildings peek over the wall giving
+you a tantalizing glimpse of the city itself.  The road continues on to
+the east.
 ~
 0 4 2
 D3

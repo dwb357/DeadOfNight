@@ -44,7 +44,7 @@ black dragon~
 a black dragon~
 A large black dragon grins at you devilishly. 
 ~
-You have the sudden urge to run, screaming in terror.  His black scales
+You have the sudden urge to run screaming in terror.  His black scales
 are dulled with age and dirt but his eyes glow with an inner flame that
 makes your knees knock. 
 ~
@@ -123,7 +123,7 @@ Krell, master at arms~
 Krell, master at arms, stands here guarding the way to his lord. 
 ~
 Krell is a large man clad in once fine armor.  He looks haggard and
-doesn't fight with the same vigor he once had... 
+doesn't fight with the same vigor he once had.
 ~
 35 0 -400 A 2
 29 -8 -8 29d8+547 3d8+16
@@ -375,7 +375,7 @@ A small, engraved ebony key is here.
 2 500 -1
 #ROOMS
 #2350
-On a sandy bank~
+On a Sandy Bank~
   You stand at the edge of the mighty Ishtar river.  Trees loom overhead,
 weaving a covering canopy of branches.  A small forest path leads to the
 east. 
@@ -407,14 +407,14 @@ D3
 0 -1 2350
 E
 sign~
-You are now entering Loring's Wood.
-Turn Back Now!
-Get out while you still can!
+  You are now entering Loring's Wood.
+           Turn Back Now!
+     Get out while you still can!
 ~
 S
 #2352
 Creek Crossing~
-  The forest path you have been following turns toward a creek. Here, a
+  The forest path you have been following turns toward a creek.  Here, a
 huge tree trunk spans the water, its ends buried in the brush and trees
 on either side.  The path continues on the other side, winding further
 into Loring's Wood.  The paving stones of an old road can be seen there. 
@@ -430,13 +430,15 @@ D3
 0 -1 2351
 E
 tree~
-It looks like this oak tree is firmly embedded in either side of the creek.
+  It looks like this oak tree is firmly embedded in either side of the
+creek.
 ~
 S
 #2353
-Fork in the path~
-  After leaving the creek, the trail winds through the forest. Occasional
-paving stones reveal that you are still on the old trade route. 
+Fork in the Path~
+  After leaving the creek, the trail winds through the forest. 
+Occasional paving stones reveal that you are still on the old trade
+route. 
 ~
 14 0 2
 D1
@@ -453,12 +455,12 @@ D3
 0 -1 2352
 S
 #2354
-Left path~
+Left Path~
   The left path leads deeper into the forest.  The foliage is quite
 thick, completely blocking sunlight and the air is still and
-musty-smelling.  On all sides, huge, ropy vines hang from the trees, some
-tightly stretched.  A vague feeling of uneasiness hangs over each of you,
-as if you were being watched. 
+musty-smelling.  On all sides huge, ropy vines hang from the trees, some
+tightly stretched.  A vague feeling of uneasiness hangs over you, as if
+you were being watched. 
 ~
 14 1 3
 D1
@@ -471,7 +473,7 @@ D3
 0 -1 2353
 S
 #2355
-Path through the forest~
+Path Through the Forest~
   The forest path twists and turns, rises and falls as it negotiates
 increasingly rougher terrain.  The forest growth is thick, though it is
 not difficult to see clearly some distance into it. 
@@ -487,7 +489,7 @@ D3
 0 -1 2354
 S
 #2356
-Path through the forest~
+Path Through the Forest~
   The forest path leads deeper and deeper into the forest.  The growth is
 thick and the air is still.  You feel as if you are being watched by a
 demented, twisted evil force. 
@@ -507,7 +509,7 @@ D3
 0 -1 2355
 S
 #2357
-Path through the forest~
+Path Through the Forest~
   The forest path twists and turns, rises and falls as it negotiates
 increasingly rougher terrain.  The forest growth is thick, though it is
 not difficult to see clearly some distance into it. 
@@ -523,7 +525,7 @@ D2
 0 -1 2356
 S
 #2358
-Path through the forest~
+Path Through the Forest~
   The forest path leads deeper and deeper into the forest.  The growth is
 thick and the air is still.  You feel as if you are being watched by a
 demented, twisted evil force. 
@@ -539,7 +541,7 @@ D3
 0 -1 2357
 S
 #2359
-Path through the forest~
+Path Through the Forest~
   The forest path twists and turns, rises and falls as it negotiates
 increasingly rougher terrain.  The forest growth is thick, though it is
 not difficult to see clearly some distance into it. 
@@ -555,7 +557,7 @@ D3
 0 -1 2358
 S
 #2360
-Approaching a mountain cave~
+Approaching a Mountain Cave~
   The crumbling paving stones swing in a wide curve around the foot of a
 hill.  Before you, the road runs straight through a narrow passage,
 heading sharply upwards.  Ahead, you can make out the mouth of a cave.
@@ -573,11 +575,11 @@ D3
 0 -1 2359
 S
 #2361
-Inside a mountain cave~
+Inside a Mountain Cave~
   As you enter the cave the roar becomes louder.  The cave is too dark
 for you to see where it is coming from.  While you search the cave you
-hear the serpentine voice of the black dragon that resides here. "Leave
-my lair, ants, or suffer the consequences!" 
+hear the serpentine voice of the black dragon that resides here.  'Leave
+my lair, ants, or suffer the consequences!' 
 ~
 14 521 4
 D1
@@ -590,7 +592,7 @@ D3
 0 -1 2360
 S
 #2362
-Right path~
+Right Path~
   The old road leads straight south through Loring's Wood.  You notice
 that there are fewer game animals about, and their signs are quite
 scarce.  Here and there it looks as if something large has broken down
@@ -608,7 +610,7 @@ D2
 0 -1 2363
 S
 #2363
-Path through the forest~
+Path Through the Forest~
   The forest path twists and turns, rises and falls as it negotiates
 increasingly rougher terrain.  The forest growth is thick, though it is
 not difficult to see clearly some distance into it. 
@@ -628,7 +630,7 @@ D2
 0 0 10616
 S
 #2364
-Path through the forest~
+Path Through the Forest~
   The forest path leads deeper and deeper into the forest.  The growth is
 thick and the air is still.  You feel as if you are being watched by a
 demented, twisted evil force. 
@@ -648,7 +650,7 @@ D3
 0 -1 2363
 S
 #2365
-Path through the forest~
+Path Through the Forest~
   The forest path twists and turns, rises and falls as it negotiates
 increasingly rougher terrain.  The forest growth is thick, though it is
 not difficult to see clearly some distance into it. 
@@ -668,11 +670,12 @@ D3
 0 -1 2364
 E
 door~
-There is a large wooden door to the north. On it is painted a silver crescent.
+  There is a large wooden door to the north.  On it is painted a silver
+crescent.
 ~
 S
 #2366
-Path through the forest~
+Path Through the Forest~
   The forest path leads deeper and deeper into the forest.  The growth is
 thick and the air is still.  You feel as if you are being watched by a
 demented, twisted evil force. 
@@ -688,7 +691,7 @@ D3
 0 -1 2365
 S
 #2367
-Path through the forest~
+Path Through the Forest~
   The forest path twists and turns, rises and falls as it negotiates
 increasingly rougher terrain.  The forest growth is thick, though it is
 not difficult to see clearly some distance into it. 
@@ -704,7 +707,7 @@ D2
 0 -1 2366
 S
 #2368
-A stone cairn~
+A Stone Cairn~
   As you round the shoulder of a small hill, a beautiful glen opens
 before you.  It is covered with a thick turf of lush grass.  Near, but
 not exactly in, the center of the glen is a copse of small beeches, whose
@@ -718,21 +721,21 @@ D0
 0 -1 2364
 E
 cairn~
-Set amid a drift of leaves, the cairn has been built in the form of a
-truncated cone. There is a shallow depression in the top of the cairn
+  Set amid a drift of leaves, the cairn has been built in the form of a
+truncated cone.  There is a shallow depression in the top of the cairn
 that holds a clear, watery liquid.
 ~
 E
 rocks~
-Set amid a drift of leaves, the cairn has been built in the form of a
-truncated cone. There is a shallow depression in the top of the cairn
+  Set amid a drift of leaves, the cairn has been built in the form of a
+truncated cone.  There is a shallow depression in the top of the cairn
 that holds a clear, watery liquid.
 ~
 S
 #2369
-Silvanus's Cottage~
+Silvanus' Cottage~
   Inside this small cottage you catch the smells of the forest mingled
-with brewing stew.  The interior is decorated in a rustic manner. By the
+with brewing stew.  The interior is decorated in a rustic manner.  By the
 fireplace sits Silvanus, God of Nature.  At his feet sits a giant
 wolf-hound. 
 ~
@@ -747,13 +750,13 @@ D3
 0 -1 2370
 S
 #2370
-Silvanus's Grove~
+Silvanus' Grove~
   As you step through the doorway, a beautiful grove opens before you.
 The perimeter is ringed with stately beech trees that must be at least
 300 years old.  Near the center of the glen is an altar made out of oak.
 This is where Silvanus brings his followers when he wishes to talk to
-them of if they need to be restored to full life. You feel an
-overwhelming sense of peace.  As if no one could ever harm you in this
+them or if they need to be restored to full life.  You feel an
+overwhelming sense of peace, as if no one could ever harm you in this
 place. 
 ~
 14 2625 2
@@ -781,14 +784,14 @@ secret crack~
 1 -1 2361
 E
 stones stone circle~
-The tall stones form a rough circle, and enough of them have lintels
+  The tall stones form a rough circle, and enough of them have lintels
 bridging the tops of two uprights that is possible to imagine that all
 the monoliths were once so capped. the hub of the circle is dominated
 by a huge stone disc, deeply carved with symbols and runes and mounted
-horizontally on carved representations of serpents. In the center of the
-disc is a pinnacle topped by a crystal. Emanating from this crystal are
+horizontally on carved representations of serpents.  In the center of the
+disc is a pinnacle topped by a crystal.  Emanating from this crystal are
 two brilliant beams of light though the source of the illumination is
-not visible. The vivid shafts of sparkling light strike the rim of the
+not visible.  The vivid shafts of sparkling light strike the rim of the
 disc at two distinct and separate points.
 ~
 S
@@ -799,11 +802,11 @@ the center of the room is a boulder.  A human-like nose and mouth are
 evident, and eyes as well, which are closed.  The surface of the stone is
 translucent, and vague shapes can be seen, dimly and infrequently.  Once
 you are inside, the rock opens its eyes and, with a bemused expression on
-its stone lips, it speaks.  "You have done well to make it this far.  I
+its stone lips, it speaks.  'You have done well to make it this far.  I
 have but three simple questions to ask, and if all are answered
-correctly, you will be allowed to enter Loring's Manor. There is but one
+correctly, you will be allowed to enter Loring's Manor.  There is but one
 problem, if your answer is incorrect you will be sent back to the Creek
-Crossing." 
+Crossing.' 
 ~
 14 8 -1 60 2373 1 0
 D3
@@ -813,7 +816,7 @@ door portal~
 S
 #2373
 The First Riddle~
-  "What is deaf, dumb and blind and always tells the truth?" If you
+  'What is deaf, dumb and blind and always tells the truth?'  If you
 answer "nothing" go north.  If you answer "Puff" go east.  If you answer
 "a mirror" go south. 
 ~
@@ -833,25 +836,25 @@ D2
 S
 #2374
 Nothing~
-  "That is an incorrect answer." 
+  'That is an incorrect answer.' 
 ~
 14 12 -1 30 2352 1 0
 S
 #2375
 Puff~
-  "That is an incorrect answer." 
+  'That is an incorrect answer.'
 ~
 14 12 -1 30 2352 1 0
 S
 #2376
-A mirror~
-  "That is a correct answer.  And now the second riddle." 
+A Mirror~
+  'That is a correct answer.  And now the second riddle.'
 ~
 14 12 -1 40 2377 1 0
 S
 #2377
 The Second Riddle~
-  "What is always in front of you but cannot be seen?" If you answer
+  'What is always in front of you but cannot be seen?'  If you answer
 "nothing" go west.  If you answer "your shadow" go south.  If you answer
 "the future" go east. 
 ~
@@ -876,23 +879,23 @@ Nothing~
 14 12 -1 30 2352 1 0
 S
 #2379
-Your shadow~
+Your Shadow~
   "That is an incorrect answer." 
 ~
 14 12 -1 30 2352 1 0
 S
 #2380
-The future~
+The Future~
   "That is a correct answer.  And now the third riddle." 
 ~
 14 12 -1 40 2381 1 0
 S
 #2381
 The Third Riddle~
-  "What does man love more than life, hate more than death or mortal
+  'What does man love more than life, hate more than death or mortal
 strife; that which contented men desire, the poor have, the rich require;
 the miser spends, the spendthrift saves, and all men carry to their
-graves?" If you answer "nothing" go west.  If you answer "money" go
+graves?'  If you answer "nothing" go west.  If you answer "money" go
 south.  If you answer "love" go east. 
 ~
 14 8 0
@@ -911,20 +914,20 @@ D3
 S
 #2382
 Nothing~
-  "That is a correct answer.  I have enjoyed your company immensely, and
-wish you god-speed on your journey." 
+  'That is a correct answer.  I have enjoyed your company immensely, and
+wish you god-speed on your journey.' 
 ~
 14 12 -1 40 2385 1 0
 S
 #2383
 Money~
-  "That is an incorrect answer." 
+  'That is an incorrect answer.'
 ~
 14 12 -1 30 2352 1 0
 S
 #2384
 Love~
-  "That is an incorrect answer." 
+  'That is an incorrect answer.'
 ~
 14 12 -1 30 2352 1 0
 S
@@ -932,7 +935,7 @@ S
 Loring's Manor~
   You are in a large chamber overrun with plants and various vegetation.
 There are two guards here.  Each wears a black surcoat over his armor
-with a crimson panther emblem on the left breast. The room is lit by six
+with a crimson panther emblem on the left breast.  The room is lit by six
 oil lamps, one on either side of each door. 
 ~
 14 520 2
@@ -966,9 +969,9 @@ D2
 0 -1 2385
 S
 #2387
-Mess hall~
+Mess Hall~
   This large hall was designed for the use of Loring's men but now it
-resembles a green house.  The vegetation in here is thick, much like an
+resembles a greenhouse.  The vegetation in here is thick, much like an
 indoor jungle. 
 ~
 14 520 2
@@ -982,9 +985,9 @@ D2
 0 -1 2386
 S
 #2388
-Mess hall~
+Mess Hall~
   This large hall was designed for the use of Loring's men, but now it
-resembles a green house.  The vegetation in here is thick, much like an
+resembles a greenhouse.  The vegetation in here is thick, much like an
 indoor jungle. 
 ~
 14 520 2
@@ -1163,7 +1166,7 @@ to have been untouched for years.
 ~
 S
 #2397
-Guard's Quarters~
+Guards' Quarters~
   This room, like all the others, is overrun with vegetation.  The room
 is furnished with three tables, twelve chairs and nine bunkbeds. 
 ~
@@ -1248,7 +1251,7 @@ S
 #2402
 Hallway~
   This hallway runs east and west.  There are doors to the north and to
-the south.  The hallway is overgrown with mold and fungus. From the west
+the south.  The hallway is overgrown with mold and fungus.  From the west
 you can hear someone chanting. 
 ~
 14 520 3
@@ -1271,7 +1274,7 @@ D3
 S
 #2403
 Loring's Bedroom~
-  This elegant room was once decorated in the most contemporary fashion's
+  This elegant room was once decorated in the most contemporary fashions
 of the day.  Now the floors and walls can hardly be seen through the
 curtains of moss and fungus. 
 ~
@@ -1286,7 +1289,7 @@ Laboratory~
   This was once Lord Krell's laboratory.  It too would be teeming with
 plant life if it wasn't so black and charred.  The remnants of test tubes
 and beakers are strewn across the floor.  From the corner you hear a
-ticking sound...  as if one of the experiments is coming to a climax... 
+ticking sound, as if one of the experiments is coming to a climax... 
 ~
 14 520 -1 15 2406 1 3
 D2
@@ -1313,10 +1316,10 @@ door west~
 S
 #2406
 KA-BOOM!!!!!~
-  Well...  looks like the old loony had one last kick left in him. As you
+  Well... looks like the old loony had one last kick left in him.  As you
 soar through the stratosphere you think about the family you never had
-and about the little puppy that ran away when you were a child. Lucky for
-you, you land in a bed of fungus near the edge of the forest. 
+and about the little puppy that ran away when you were a child.  Lucky
+for you, you land in a bed of fungus near the edge of the forest. 
 ~
 14 516 -1 55 2352 1 3
 S
