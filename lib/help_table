@@ -2692,14 +2692,6 @@ Syntax: exp <player> [amt of exps]
 
 Note the max. exps (normally) that can be added each time is 100,000.
 #
-"REPAIR"
-
-  Equipment in the course of battles get damaged and thus loses its
-protective benefits. As long as the equipment is not utterly scrapped
-you can take your equip to your local Repair or Super Repair Guy to
-fix your armor and weapons for a fee. be warned that the Repair is not
-as reliable as the Super Repair Guy!
-#
 "RSAVE"
 Type:    Saves a block of rooms you are editing
 Level:   Immortals Only!
@@ -5745,4 +5737,19 @@ the opponent will likely be knocked to the ground for a short time.
   The wise warrior will immediately dismount and continue the fight
 afoot.
 
+#
+"REPAIR"
+Type:    warrior
+Level:   60
+Syntax:  repair <weapon>
+
+  Equipment in the course of battles get damaged and thus loses its
+protective benefits.  As long as the equipment is not utterly scrapped
+it can be repaired.
+  Warriors of sufficient experience are able to repair their own
+equipment at a forge by typing using the "repair" command.
+  Non-warriors must rely on the services of the local Repair or Super
+Repair Guy to fix your armor and weapons for a fee.  Be warned that the
+Repair is not as reliable as the Super Repair Guy!
 #~
+
