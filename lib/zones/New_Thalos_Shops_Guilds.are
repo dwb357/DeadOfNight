@@ -108,7 +108,7 @@ The retired thief guildmaster stands here.
 ~
 A small hobbit dressed in black rests in the corner.  As you enter he
 grabs a knife and throws it at you.  It sticks in the wall next to your
-left ear.  'We will now begin', is all he says.
+left ear.  'We will now begin,' is all he says.
 ~
 3 0 1000 A 1
 20 2 3 388 3d3+14
@@ -126,7 +126,7 @@ F
 ~
 #1700
 thalos baker~
-the new Thalos baker~
+the New Thalos baker~
 The baker stands here playing solitaire.
 ~
 You see a large man in a white apron covered in flour from head to toe.
@@ -147,7 +147,7 @@ F
 ~
 #1701
 shopkeeper~
-the new Thalos shopkeeper~
+the New Thalos shopkeeper~
 The shopkeeper stands here.
 ~
 You see a half-elf sitting on a stool behind his counter.
@@ -214,7 +214,7 @@ butch~
 Butch the meat cutter~
 Butch the meat cutter stands here in his bloodied apron.
 ~
-This stocky dwarf has a mad glint in his eye as he twirls his clever
+This stocky dwarf has a mad glint in his eye as he twirls his cleaver
 carelessly into the air.
 ~
 3 32768 0 A 1
@@ -357,7 +357,7 @@ F
 ~
 #1712
 sultan~
-the new Thalos Sultan~
+the New Thalos Sultan~
 The Sultan rests here on his throne.
 ~
 You see a large wealthy man in red robes smiling at you.
@@ -394,7 +394,7 @@ F
 ~
 #1714
 jailor~
-the new Thalos jailor~
+the New Thalos jailor~
 The Jailor sleeps here, snoring loudly.
 ~
 You see a pathetic soul lying here. Some ex-nobleman that has fallen out
@@ -411,9 +411,9 @@ F
 
 ~
 #1715
-eunich~
-a eunich~
-A eunich stands here watching over the girls.
+eunuch~
+a eunuch~
+A eunuch stands here watching over the girls.
 ~
 You see a large man whose only duty is to protect the harem.  He has been
 castrated for the ladies safety.
@@ -435,7 +435,7 @@ sultans favorite girl nichole~
 Nichole, the sultan's favorite~
 Nichole, the sultan's favorite girl rests on a mound of pillows.
 ~
-You see the most beautiful arabian girl that has ever meet your eyes. 
+You see the most beautiful Arabian girl that has ever meet your eyes. 
 Too bad she's about to kill you.
 ~
 162 0 100 A 0
@@ -635,7 +635,7 @@ F
 ~
 #1726
 blacksmith~
-the new Thalos blacksmith~
+the New Thalos blacksmith~
 The blacksmith stands here pumping air into his fire.
 ~
 You see a large human, dripping in sweat, standing before you.  He takes
@@ -660,7 +660,7 @@ horse~
 a horse~
 A horse stands here.
 ~
-You see one of the fine arabian beasts known about the land.
+You see one of the fine Arabian beasts known about the land.
 ~
 2097282 0 0 A 0
 10 11 11 10d8+41 1d8+6
@@ -918,7 +918,7 @@ F
 ~
 #1741
 stitch~
-Stitch, the leather dude.~
+Stitch, the leather dude~
 Stitch, the leather dude reclines in his chair.
 ~
 You see a small hobbit with his feet kicked up on his desk waiting for
@@ -1014,7 +1014,7 @@ F
 ~
 #1746
 mayor~
-the new Thalos mayor~
+the New Thalos mayor~
 The Mayor of New Thalos stands here.
 ~
 You see a chubby hobbit dressed in his best suit.
@@ -1070,7 +1070,7 @@ F
 ~
 #OBJECTS
 #1694
-berry fruit travel astral food~
+berry fruit travel astral~
 a travel berry~
 A strangely glowing piece of fruit lies here.
 ~
@@ -1094,7 +1094,7 @@ A loaf of bread has been left here.
 #1696
 bag~
 a bag~
-A small bag.
+A small bag is here.
 ~
 ~
 15 0 16385 0
@@ -1135,7 +1135,7 @@ A cup has been set here.
 17 2 1
 #1701
 city key~
-the key to the City of New Thalos~
+the key to the city of New Thalos~
 The heavy city key lies here in the dust
 ~
 ~
@@ -1574,7 +1574,7 @@ L
 #1740
 bread~
 a bread~
-A bread lies here.
+A loaf of bread lies here.
 ~
 ~
 19 0 1 0
@@ -1607,7 +1607,7 @@ L
 #1743
 nuts~
 some nuts~
-Some nuts lies scatterd on the ground.
+Some nuts lie scatterd on the ground.
 ~
 ~
 19 0 1 0
@@ -1640,7 +1640,7 @@ L
 #1746
 carrot~
 a carrot~
-a carrot lies here.
+A carrot lies here.
 ~
 ~
 19 0 1 0
@@ -1651,7 +1651,7 @@ L
 #1747
 tomato~
 a tomatoe~
-a tomato lies here.
+A tomato lies here.
 ~
 ~
 19 0 1 0
@@ -1662,7 +1662,7 @@ L
 #1748
 fig~
 a fig~
-a fig lies here.
+A fig lies here.
 ~
 ~
 19 0 1 0
@@ -1673,7 +1673,7 @@ L
 #1749
 dates~
 some dates~
-a bunch of dates lies here.
+A bunch of dates lie here.
 ~
 ~
 19 0 1 0
@@ -1684,7 +1684,7 @@ L
 #1750
 leg lamb~
 a leg of lamb~
-a leg of lamb lies here.
+A leg of lamb lies here.
 ~
 ~
 19 0 1 0
@@ -1695,7 +1695,7 @@ L
 #1751
 side beef~
 a side of beef~
-a side of beef lies here.
+A side of beef lies here.
 ~
 ~
 19 0 1 0
@@ -1706,7 +1706,7 @@ L
 #1752
 whole chicken~
 a whole chicken~
-a whole skinned chicken lies here.
+A whole skinned chicken lies here.
 ~
 ~
 19 0 1 0
@@ -1728,7 +1728,7 @@ L
 #1754
 potion refresh deep green~
 a deep-green potion~
-a deep-green potion lies here.
+A deep-green potion lies here.
 ~
 ~
 10 64 16385 0
@@ -1847,7 +1847,7 @@ A meat cleaver lies here.
 #1765
 horse shoe~
 a horse shoe~
-a horse shoe lies here.
+A horse shoe lies here.
 ~
 ~
 9 66 16389 0
@@ -1858,7 +1858,7 @@ L
 #1766
 saddle~
 a saddle~
-a saddle lies here.
+A saddle lies here.
 ~
 ~
 12 0 1 0
@@ -1869,7 +1869,7 @@ L
 #1767
 crop riding~
 a riding crop~
-a riding crop lies here.
+A riding crop lies here.
 ~
 ~
 5 0 8193 0
@@ -1880,7 +1880,7 @@ L
 #1768
 key~
 the jail key~
-the key to the jail lies here.
+The key to the jail lies here.
 ~
 ~
 18 0 16385 0
@@ -1911,7 +1911,7 @@ An iron sceptre lies on the ground.
 #1771
 sesame seed~
 a sesame seed~
-a sesame seed lies here.
+A sesame seed lies here.
 ~
 ~
 18 0 1 0
@@ -1941,7 +1941,7 @@ S
 Chamber of the High Priest~
   You have entered the chamber of the holiest man in New Thalos.  The
 High Priest advises the Sultan on all matters in the world of the sacred.
-From what you have heard however, this holy man has a bit of a temper,
+>From what you have heard however, this holy man has a bit of a temper,
 and he doesn't look very happy that you've disturbed his prayers.  The
 only obvious exit is south. 
 ~
@@ -1955,7 +1955,7 @@ S
 By the Altar~
   You are by the temple altar in the northern end of Temple of New
 Thalos.  A huge altar made of highly polished black onyx is standing in
-front of you.  Behind this altar sits a twelve foot tall statue. 
+front of you.  Behind this altar sits a twelve-foot-tall statue. 
 ~
 61 524364 0
 D2
@@ -2017,11 +2017,12 @@ S
 #1818
 Inside the Temple~
   Huge marble pillars rise on either side of you and grab hold of the
-ceiling.  Between each of these, fine softstone frescoes have been carved
-depicting scenes from the religious history of New Thalos.  Rows of pews
-face forward giving their full attention to the pulpit rising high above
-the ground.  The deep red carpeting underfoot shows not a speck of wear
-or dirt.  It's obvious that New Thalonians take religion seriously. 
+ceiling.  Between each of these, fine soft stone frescoes have been
+carved depicting scenes from the religious history of New Thalos.  Rows
+of pews face forward giving their full attention to the pulpit rising
+high above the ground.  The deep red carpeting underfoot shows not a
+speck of wear or dirt.  It's obvious that New Thalonians take religion
+seriously. 
 ~
 61 524492 0
 D0
@@ -2077,7 +2078,7 @@ S
 Entrance to the Guild of Clerics~
   This hall pales in comparison to that of the main hall, but is
 beautiful in its own right.  Shaven heads and brown robes can be seen
-milling about quitely talking to each other.  North is back inside the
+milling about quietly talking to each other.  North is back inside the
 temple proper, and south is the entrance to the cleric's bar. 
 ~
 61 524296 0
@@ -2234,7 +2235,7 @@ S
 #1830
 The Bank~
   You stand in a large building decorated with black marble and red
-satin.  Huge pillars support an arched ceiling far above your head. You
+satin.  Huge pillars support an arched ceiling far above your head.  You
 wonder at the skill the dwarves have for detail as you examine the trim. 
 Fine silver separates the polished blocks that make up the floor. 
 ~
@@ -2260,7 +2261,7 @@ D3
 0 -1 1616
 E
 vat~
-You think you hear noises from the vat....nah.
+You think you hear noises from the vat... nah.
 ~
 S
 #1832
@@ -2268,8 +2269,8 @@ The Witch's Brew~
   The first thing you notice as you walk into this spacious shop is the
 hundreds of candles that line the shelves.  The swirling mist that
 surrounds your feet makes it seem that you have stepped into a gateway to
-another plane.  A tall brunette stands behind her clattered table unaware
-of your entrance. 
+another plane.  A tall brunette stands behind her cluttered table,
+unaware of your entrance. 
 ~
 61 524344 0
 D2
@@ -2331,7 +2332,7 @@ S
 The Repair Shop~
   One of the most popular in New Thalos, this shop is always a hive of
 activity.  It is almost inhuman the way one man can fix all the area's
-armor singlehandedly.  If you have an item in need of repair simply give
+armor single-handedly.  If you have an item in need of repair simply give
 it to the man behind the counter. 
 ~
 61 524296 0
@@ -2437,7 +2438,7 @@ S
 #1843
 Tournament and Practice Yard~
   This is a wide expanse of grass filled with dummies, punching bags and
-swordpupils.  To the north you see a man dressed in black robes unlike
+sword-pupils.  To the north you see a man dressed in black robes unlike
 his iron clad comrades, who you assume to be your master. 
 ~
 61 524412 0
@@ -2494,7 +2495,7 @@ D1
 S
 #1847
 Smuggler's Inn~
-  You are inside a filthy inn, that seemingly hasn't been cleaned in
+  You are inside a filthy inn that seemingly hasn't been cleaned in
 decades.  Poker tables line the walls and everyone stares at you as you
 walk in, you don't feel very welcome.  The bar has numerous knife holes
 in it and the bartender leans over waiting for your order. 
@@ -2541,7 +2542,7 @@ D2
 S
 #1850
 Warehouse~
-  Men walk to and fro counting crates and writing down their findings.
+  Men walk to and fro, counting crates and writing down their findings.
 This area of the warehouse is used for storing the raw materials brought
 in from areas outside the city.  These goods are then delivered to the
 various guilds.  The export area of the warehouses is to the south. 
@@ -2559,7 +2560,7 @@ S
 #1851
 Shipwright~
   The wood under you feet creaks from years of being soaked in saltwater.
-An old man with a curly, grey beard stand behind a small counter waiting
+An old man with a curly, grey beard stands behind a small counter waiting
 to take your order.  Behind him are mounted various model sailboats and
 large fish. 
 ~
@@ -2728,10 +2729,10 @@ D1
 S
 #1862
 Jail~
-  You are in jail.  For some reason the god's feel you've been a very bad
-boy and should be put away safely for a while. 
+  You are in jail.  For some reason the gods feel you've been a very bad
+person and should be put away safely for a while. 
 ~
-61 524408 0
+61 540792 0
 D0
 ~
 secret gate~
@@ -2812,7 +2813,7 @@ S
 North-West Tower~
   You stand on one of the four towers guarding the city.  The view from
 here is great!  To the west you see the tall mountains that make up the
-divide between here an Midgaard.  The Ishtar river slowly flows from that
+divide between here an Midgaard.  The Ishtar River slowly flows from that
 direction.  South you can see the entire city of New Thalos and the Great
 Eastern Desert to the south. 
 ~
@@ -2868,7 +2869,7 @@ D5
 S
 #1872
 Hall~
-  You are at the eastern end of the southern hallway.  A small servants
+  You are at the eastern end of the southern hallway.  A small servants’
 entrance give access to the kitchen and the hall continues west. 
 ~
 61 524296 0
@@ -2922,7 +2923,7 @@ S
 Shrine of Allah~
   As you step into this room you seem to leave the material plane.  The
 walls here are decorated with beautiful, multi-colored tiles.  There is a
-strange stillness about the air.  You sense the presence of an all mighty
+strange stillness about the air.  You sense the presence of an almighty
 being. 
 ~
 61 524296 0
@@ -3265,10 +3266,10 @@ door~
 S
 #1895
 Guard Room~
-  This is living quarters for the guards of the palace.  Barren compared
-to the rest of the palace, you see only cots and footlockers here.  On
-the walls you see pictures of well known knights who have give a proud
-name to the Sultan's Guard. 
+  These are living quarters for the guards of the palace.  Barren
+compared to the rest of the palace, you see only cots and footlockers
+here.  On the walls you see pictures of well known knights who have give
+a proud name to the Sultan's Guard. 
 ~
 61 524296 0
 D0
@@ -3317,8 +3318,8 @@ S
 Throne Room~
   You stand in the throne room of the mighty Sultan of New Thalos. 
 Guards stand at attention near his side ready to make the ultimate
-sacrifice for their beloved leader.  The gold inlaid throne studded with
-jewels stands upon a marble dais.  The Sultan is not a man to be trifled
+sacrifice for their beloved leader.  The gold inlaid throne, studded with
+jewels, stands upon a marble dais.  The Sultan is not a man to be trifled
 with. 
 ~
 61 524296 0
@@ -3834,7 +3835,7 @@ S
 11
 9
 16
-21
+-1
 %s I haven't got that kind of a clothing~
 %s You don't carry that item~
 %s I only buy things you wear~
@@ -3975,7 +3976,7 @@ S
 0
 1.54
 0.56
-22
+-1
 0
 0
 0

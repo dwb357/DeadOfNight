@@ -451,7 +451,7 @@ You Fall to your Bloody Death~
 through the forest, branches scraping you all the way down.  My, the
 ground is approaching awful fast, time to break out the old recall?
 ~
-0 576 -1 0 30425 3 25 3
+0 576 3
 S
 #30416
 You Fall to your Bloody Death~
@@ -1369,7 +1369,7 @@ You Fall to your Bloody Death~
 plummet through the forest, branches scraping you all the way down.  My
 the ground is approaching awful fast, time to break out the old recall?
 ~
-0 576 -1 20 30425 2 50 3
+0 576 -1 20 30415 2 50 3
 S
 #LAYOUT
 30400 1 1850 1100 1900 1150
@@ -1394,7 +1394,7 @@ S
 30419 2 1950 1400 2000 1450
 30420 0 2100 700 2150 750
 30421 0 700 700 750 750
-30422 0 1900 700 1950 750
+30422 0 1899 700 1949 750
 30423 0 1700 700 1750 750
 30424 0 1500 700 1550 750
 30425 1 2150 100 2200 150
@@ -1467,8 +1467,6 @@ D 0     30438     3     0    rec hut exit
 D 0     30455     4     1    treehouse entrance
 D 0     30456     5     1    treehouse exit
 D 0     30400     4     1    entrance door
-D 0     30415     5     1
-D 0     30420     4     1
 D 0     30401     5     1    entrance door
 D 0     30411     5     1    secret door down
 D 0     30420     4     1    secret door up
