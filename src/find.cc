@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:15 $
-*  $Revision: 1.18 $
+*  $Date: 1999/12/13 21:56:19 $
+*  $Revision: 1.19 $
 */
 
 #include "config.h"
@@ -641,49 +641,46 @@ int generic_find(const char *arg, int bitvector, char_data *ch,
 	"on",
 	"at",
 	"\n" };
-  
-    int i;
     char name[256];
-    bool found;
-  
-    found = FALSE;
-  
-    /* Eliminate spaces and "ignore" words */
-    while (*arg && !found)
-    {
-	for(; *arg == ' '; arg++)
-	    ;
-    
-	for(i=0; (name[i] = *(arg+i)) && (name[i]!=' '); i++)
-	    ;
-	name[i] = 0;
-	arg+=i;
-	if (search_block(name, ignore, TRUE) > -1)
-	    found = TRUE;
-    }
-  
-    if (!name[0])
-	return(0);
   
     if(tar_ch)	*tar_ch  = 0;
     if(tar_obj)	*tar_obj = 0;
   
+    /* Eliminate spaces and "ignore" words */
+    while(*arg)
+    {
+	char* dest;
+
+	while(isspace(*arg))
+	    arg++;
+    
+	for(dest = name ; *arg && !isspace(*arg) ; )
+	    *dest++ = *arg++;
+	*dest++ = 0;
+
+	if(search_block(name, ignore, TRUE) == -1)
+	    break;
+    }
+  
+    if (!name[0])
+	return 0;
+  
     if (IS_SET(bitvector, FIND_CHAR_ROOM)) { /* Find person in room */
 	if ((*tar_ch = get_char_room_vis(ch, name)) != 0) {
-	    return(FIND_CHAR_ROOM);
+	    return FIND_CHAR_ROOM;
 	}
     }
   
     if (IS_SET(bitvector, FIND_CHAR_WORLD))
     {
 	if ((*tar_ch = get_char_vis(ch, name)) != 0) {
-	    return(FIND_CHAR_WORLD);
+	    return FIND_CHAR_WORLD;
 	}
     }
   
     if (IS_SET(bitvector, FIND_OBJ_EQUIP)) {
 	if ((*tar_obj = get_obj_equip(ch, name)) != 0)
-	    return(FIND_OBJ_EQUIP);
+	    return FIND_OBJ_EQUIP;
     }
   
     if (IS_SET(bitvector, FIND_OBJ_INV)) {
@@ -693,20 +690,20 @@ int generic_find(const char *arg, int bitvector, char_data *ch,
 	    }
 	} else {
 	    if ((*tar_obj = get_obj_in_list_vis(ch, name, ch->carrying)) != 0) {
-		return(FIND_OBJ_INV);
+		return FIND_OBJ_INV;
 	    }
 	}
     }
   
     if (IS_SET(bitvector, FIND_OBJ_ROOM)) {
 	if ((*tar_obj = get_obj_in_list_vis(ch, name, real_roomp(ch->in_room)->contents)) != 0) {
-	    return(FIND_OBJ_ROOM);
+	    return FIND_OBJ_ROOM;
 	}
     }
   
     if (IS_SET(bitvector, FIND_OBJ_WORLD)) {
 	if ((*tar_obj = get_obj_vis(ch, name)) != 0) {
-	    return(FIND_OBJ_WORLD);
+	    return FIND_OBJ_WORLD;
 	}
     }
   
