@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/19 05:49:13 $
-*  $Revision: 1.23 $
+*  $Date: 1997/03/31 05:15:48 $
+*  $Revision: 1.24 $
 ************************************************************************* */
 
 #include "config.h"
@@ -943,6 +943,7 @@ void do_wear(struct char_data *ch, char *argument, int cmd)
 	    if (CAN_WEAR(obj_object,ITEM_WEAR_EAR)) keyword = WEAR_EAR_R;
 	    if (CAN_WEAR(obj_object,ITEM_WEAR_EYE)) keyword = WEAR_EYES;
 	    if (CAN_WEAR(obj_object,ITEM_WEAR_HOVER)) keyword = WEAR_HOVER;
+
 	    if (keyword != -2)
 	    {
 		print_ch(ch,"%s :", OBJ_SHORT(obj_object));
@@ -984,7 +985,7 @@ void do_wear(struct char_data *ch, char *argument, int cmd)
 	if (CAN_WEAR(obj_object,ITEM_WEAR_ONHAND)) keyword = WEAR_ONHAND;
 	if (CAN_WEAR(obj_object,ITEM_WEAR_OFFHAND)) keyword = WEAR_OFFHAND;
 	if (CAN_WEAR(obj_object,ITEM_WEAR_BACK)) keyword = WEAR_BACK;
-	if (CAN_WEAR(obj_object,ITEM_WEAR_BACK)) keyword = WEAR_BACK;
+	if (CAN_WEAR(obj_object,ITEM_WEAR_EAR)) keyword = WEAR_EAR_R;
 	if (CAN_WEAR(obj_object,ITEM_WEAR_EYE)) keyword = WEAR_EYES;
 	if (CAN_WEAR(obj_object,ITEM_WEAR_HOVER)) keyword = WEAR_HOVER;
 	  

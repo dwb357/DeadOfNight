@@ -161,7 +161,7 @@
 #define ITEM_WEAR_BACK    131072
 #define ITEM_WEAR_EAR	  262144
 #define ITEM_WEAR_EYE     524288
-#define ITEM_WEAR_HOVER	 1048576
+#define ITEM_WEAR_HOVER  1048576
 
 /* Bitvector for 'extra_flags' */
 
