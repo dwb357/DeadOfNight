@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.35 $
 ************************************************************************* */
 
 #include "system.h"
@@ -254,7 +254,7 @@ void SiteBan::remove(const char* site) {
 // member functions
 //
 bool SiteBan::read(istream& str) {
-    char	buf[MAX_STRING_LENGTH];
+    char	buf[MAX_STRING_LENGTH], *ptr;
     bool	done = false;
 
     str >> buf;
@@ -281,8 +281,9 @@ bool SiteBan::read(istream& str) {
         mName = buf;
 
     str.getline(buf, sizeof(buf));
-    if(*buf != 0)
-        mComment = buf;
+    for(ptr = buf ; isspace(*ptr) ; ++ptr)
+	;
+    mComment = ptr;
 
     mSite.lcase();
     mName.lcase();
