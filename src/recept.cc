@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/30 23:52:11 $
-*  $Revision: 1.40 $
+*  $Date: 1998/04/20 19:02:50 $
+*  $Revision: 1.41 $
 */
 
 #include "config.h"
@@ -475,6 +475,7 @@ class receptionist_object : public special_procedure<char_data>
 protected:
     rent_info_t	mRate;
     int		mLimit;
+    int		mHome;
 
 public:
     receptionist_object(char_data* rp, char*& options = "")
@@ -484,6 +485,7 @@ public:
 
 	mRate = default_rent_info;
 	mLimit = MAX_OBJ_SAVE;
+	mHome = 0;
 
 	while(*options)
 	{
@@ -496,6 +498,8 @@ public:
 		    mRate.limited = strtol(options, &options, 10);
 		else if(!strcmp(arg, "-limit"))
 		    mLimit = strtol(options, &options, 10);
+		else if(!strcmp(arg, "-home"))
+		    mHome = strtol(options, &options, 10);
 		else
 		{
 		    print_log("Unknown receptionist arg: %s", arg);
@@ -508,6 +512,16 @@ public:
     ~receptionist_object(void) {
     }
 
+    virtual bool enter(char_data* targ, char_data* ch,
+		       int cmd, const void* arg,
+		       SpecialProc* sp)
+    {
+	if(!mHome)
+	    mHome = ch->in_room;
+
+	return false;
+    }
+
     virtual bool command(struct char_data *targ, 
 			    struct char_data *ch,
 			    int cmd,
@@ -518,7 +532,7 @@ public:
 	int everything;
 
 	// if (cmd != rent) ignore
-	if(cmd != 92 && cmd != 177 && cmd != 93)
+	if(cmd != 92 && cmd != 177 && cmd != 93 && mHome != targ->in_room)
 	    return FALSE;
     
 	if (!AWAKE(targ))
