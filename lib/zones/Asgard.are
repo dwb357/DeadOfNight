@@ -603,7 +603,7 @@ Light shines off a small key on the ground.
 ~
 18 0 16385 0
 2 0 0 0
-0 0 -1
+1 0 -1
 #2570
 key frigga room~
 the key to Frigga's room~
@@ -612,7 +612,7 @@ A key with the name Frigga inscribed on it rests here.
 ~
 18 0 16385 0
 2 0 0 0
-0 0 -1
+1 0 -1
 #2571
 key thor room~
 the key to Thor's room~
@@ -621,7 +621,7 @@ A key with the name Thor inscribed on it rests here.
 ~
 18 0 16385 0
 2 0 0 0
-0 0 -1
+1 0 -1
 #2572
 key needle~
 a long needle-shaped key~
@@ -631,7 +631,7 @@ here.
 ~
 18 0 16385 0
 2 0 0 0
-0 0 -1
+1 0 -1
 #2573
 red orb~
 a glowing red orb~
