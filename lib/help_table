@@ -3258,7 +3258,7 @@ coexist well with nature.  Since Amazons is partly a nature clan,
 vampires cannot be accepted.
 
 #
-"CHANNELS" "THINK" "LOG" "SHOUT" "AUCTION" "RUMOR" "CLAN" "OOC"
+"CHANNELS" "THINK" "LOG" "SHOUT" "AUCTION" "RUMOR" "CLAN" "OOC" "BUILDER" "ISAY"
 Syntax: <channel>                   toggle whether you hear the channel
         <channel> <message>         channel the message
         <channel> who               who's on the channel
@@ -3267,7 +3267,7 @@ Syntax: <channel>                   toggle whether you hear the channel
 
   Most mass communications are now done by way of channels.  What this
 means to you the player is that you have more say in what communications
-you'll hear from other players.  At present there are 6 implemented
+you'll hear from other players.  At present there are 9 implemented
 channels, more may be coming later:
 
    think     God channel we use to talk about you mere mortals behind
@@ -3281,6 +3281,9 @@ channels, more may be coming later:
    clan      Private to your clan if you're in one.
    shout     This channel is only here so that true newbies can
 	     'shout help' and have it do something productive.
+   builder   Private to the builders if you happen to be one.
+   isay      If you want to send a message specifically in character
+             to everyone in the room.
 
 See Also: DEAFEN
 #

@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:29 $
-*  $Revision: 1.6.2.1 $
+*  $Date: 1999/12/08 08:57:13 $
+*  $Revision: 1.7 $
 */
 
 #define COM_THINK	0x001
@@ -18,7 +18,8 @@
 #define COM_CLAN	0x040
 #define COM_OOC		0x080
 #define COM_BUILDERS	0x100
+#define COM_ISAY        0x200
 
-#define COM_DEAF_MASK	(COM_SHOUT|COM_AUCTION|COM_RUMOR|COM_OOC)
+#define COM_DEAF_MASK	(COM_SHOUT|COM_AUCTION|COM_RUMOR|COM_OOC|COM_ISAY)
 
 #endif

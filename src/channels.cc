@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:16 $
-*  $Revision: 1.38.2.2 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:10 $
+*  $Revision: 1.39 $
 */
 
 #include "system.h"
@@ -526,8 +526,23 @@ class Gossip : public Channel {
 public:
     Gossip(void) :
     Channel("ooc", 186, 0, "%s%s gossips (ooc) '%s'\n\r", false, COM_OOC) {}
-}
-;
+};
+
+//
+// local rumor - ic messages for a single room.
+//
+class LRumor : public Channel {
+public:
+    LRumor(void) :
+    Channel("isay", 462, 0, "%s%s says (ic) '%s'\n\r", false, COM_ISAY) {}
+
+    bool Filter(char_data *ch, char_data *vict, const char* mess) const {
+        if(!Channel::Filter(ch, vict, mess))
+            return false;
+
+        return vict->in_room == ch->in_room;
+    }
+};
 
 
 //
@@ -679,6 +694,7 @@ ChannelList::ChannelList(void) {
     new Clan;
     new Gossip;
     new Builders;
+    new LRumor;
 };
 
 //
