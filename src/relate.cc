@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/07 06:46:35 $
-*  $Revision: 1.29 $
+*  $Date: 1999/06/07 08:27:40 $
+*  $Revision: 1.30 $
  */
 
 #include "config.h"
@@ -946,8 +946,11 @@ void affected_type::pay_costs(void)
 
 	    spell_info* info = spell_by_number(m_type);
 
-	    int max = (info && info->type() == SPELL_TYPE_SPELL) ?
-		MaxSpell : MaxSkill;
+	    // the numbers below are targeted at giving duals a 60%
+	    // chance of keeping spells/skills for 1 game day.  This
+	    // also assumes a reasonable race/class combo.  Combos
+	    // with a penalty will obviously fail more often.
+	    int max = (info && info->type() == SPELL_TYPE_SPELL) ? 87 : 82;
 
 	    if(number(1, max) > c->skills[m_type].learned)
 		m_duration = -1;
