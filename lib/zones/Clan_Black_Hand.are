@@ -342,7 +342,7 @@ atm_machine
 #ZONE
 #1000
 small lair~
-30415 30 2
+30499 30 2
 * AUTHOR: Dalamar
 M 0 30400 1 30409    the box-man (shop keeper)
 G 1 30401 999           Scroll of Recall
