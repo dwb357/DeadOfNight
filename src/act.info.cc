@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/01/09 22:59:48 $
-*  $Revision: 1.144.4.2 $
+*  $Date: 2000/01/14 18:49:09 $
+*  $Revision: 1.145 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2534,62 +2534,68 @@ void do_spells(COMMAND_ARGS)
 
 void do_world(COMMAND_ARGS)
 {
-  long ct, ot;
-  char *tmstr, *otmstr;
-  tm* tm;
-  char* tz;
+    long ct, ot;
+    char *tmstr, *otmstr;
+    tm* tm;
+    char* tz;
 
-  ot = Uptime;
-  otmstr = asctime(tm = localtime(&ot));
+    ot = Uptime;
+    otmstr = asctime(tm = localtime(&ot));
 #if defined(HAVE_TM_ZONE)
-  tz = tm->tm_zone;
+    tz = tm->tm_zone;
 #elif defined(HAVE_TZNAME)
-  tz = tzname[tm->tm_isdst];
+    tz = tzname[tm->tm_isdst];
 #else
-  tz = TM_ZONE;
+    tz = TM_ZONE;
 #endif
-  *(otmstr + strlen(otmstr) - 1) = '\0';
-  print_ch(ch, "Start time was: %s (%s)\n\r", otmstr, tz);
+    *(otmstr + strlen(otmstr) - 1) = '\0';
+    print_ch(ch, "Start time was: %s (%s)\n\r", otmstr, tz);
   
-  ct = time(0);
-  tmstr = asctime(tm = localtime(&ct));
-  *(tmstr + strlen(tmstr) - 1) = '\0';
-  print_ch(ch, "Current time is: %s (%s)\n\r", tmstr, tz);
+    ct = time(0);
+    tmstr = asctime(tm = localtime(&ct));
+    *(tmstr + strlen(tmstr) - 1) = '\0';
+    print_ch(ch, "Current time is: %s (%s)\n\r", tmstr, tz);
 
 #if HASH  
-  print_ch(ch, "Total number of rooms in world: %d\n\r", room_db.klistlen);
+    print_ch(ch, "Total number of rooms in world: %d\n\r", room_db.klistlen);
 #else
-  print_ch(ch, "Total number of rooms in world: %ld\n\r", room_count);
+    print_ch(ch, "Total number of rooms in world: %ld\n\r", room_count);
 #endif
-  print_ch(ch, "Total number of zones in world: %d\n\r\n\r",
-	   zone_table.size());
-  print_ch(ch, "Total number of distinct mobiles in world: %d\n\r",
-	  unique_mob);
-  print_ch(ch, "Total number of distinct objects in world: %d\n\r",
-	  unique_obj);
-  print_ch(ch, "Total number of registered players: %d\n\r",player_count);
+    print_ch(ch, "Total number of zones in world: %d\n\r\n\r",
+	     zone_table.size());
+    print_ch(ch, "Total number of distinct mobiles in world: %d\n\r",
+	     unique_mob);
+    print_ch(ch, "Total number of distinct objects in world: %d\n\r",
+	     unique_obj);
+
+    print_ch(ch, "Total number of registered players: %d\n\r", player_count);
   
-  print_ch(ch,  "Total number of monsters in game: %ld\n\r", mob_count);
+    print_ch(ch,  "Total number of monsters in game: %ld\n\r", mob_count);
+    if (GET_TRUST(ch) >= TRUST_IMP)
+	print_ch(ch, "sizeof(character_list) = %d\n\r", character_list.size());
 
-  print_ch(ch,  "Total number of objects in game: %ld\n\r", obj_count);
+    print_ch(ch,  "Total number of objects in game: %ld\n\r", obj_count);
+    if (GET_TRUST(ch) >= TRUST_IMP)
+	print_ch(ch, "sizeof(object_list) = %d\n\r", object_list.size());
 
-  if (IS_GOD(ch))
-  {
-      print_ch(ch, "Current amount of gold in Casino Bank: %d\n\r", 
-	      CASINO_BANK);
-      print_ch(ch, "Amount of gold earned at the Pawn Shop: %d\n\r", 
-	      PAWN_SHOP);
-      print_ch(ch, "Chaos variables: %s\n\r", CHAOS ? "ON" : "OFF");
-      print_ch(ch, "Maximum exp command limit: %d\n\r", MAX_EXP_REIMB);
-  }
-  if (GET_TRUST(ch) >= TRUST_LORD) {
-    print_ch(ch, "Perform pirate quest: %d  How many executed: %d\n\r",
-          PIRATEQST, PIRATENUM);
-    print_ch(ch, "Perform disaster: %d  How many executed: %d\n\r",
-          DISASTER, DISASTERNUM);
-    print_ch(ch, "Amount of gold given at womb: %d\n\r", START_GOLD);
-    print_ch(ch, "Amount of levels given at womb: %d\n\r", START_LEVEL);
-  }
+    if (IS_GOD(ch))
+    {
+	print_ch(ch, "Current amount of gold in Casino Bank: %d\n\r", 
+		 CASINO_BANK);
+	print_ch(ch, "Amount of gold earned at the Pawn Shop: %d\n\r", 
+		 PAWN_SHOP);
+	print_ch(ch, "Chaos variables: %s\n\r", CHAOS ? "ON" : "OFF");
+	print_ch(ch, "Maximum exp command limit: %d\n\r", MAX_EXP_REIMB);
+    }
+
+    if (GET_TRUST(ch) >= TRUST_LORD) {
+	print_ch(ch, "Perform pirate quest: %d  How many executed: %d\n\r",
+		 PIRATEQST, PIRATENUM);
+	print_ch(ch, "Perform disaster: %d  How many executed: %d\n\r",
+		 DISASTER, DISASTERNUM);
+	print_ch(ch, "Amount of gold given at womb: %d\n\r", START_GOLD);
+	print_ch(ch, "Amount of levels given at womb: %d\n\r", START_LEVEL);
+    }
 }
 
 void do_attribute(COMMAND_ARGS)
