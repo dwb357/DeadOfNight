@@ -163,7 +163,7 @@ quest_zone			29000-29999
 #Clan Halls			30000-30999
 Clan_Martyr                     30300-30399
 Clan_Amazons			30400-30499
-Clan_Watchers			30500-30599
+#Clan_Watchers			30500-30599
 Clan_Kindred			30600-30699
 Clan_Magic_Empire		30700-30799
 #Clan_Solarian			30800-30899
