@@ -2836,7 +2836,7 @@ sharp.  VERY large.~
 L
 20
 #9026
-clear salve~
+potion sense life clear salve~
 a clear solve~
 A clear solve with an "A" on it lays here.
 ~
@@ -2850,14 +2850,14 @@ A clear salve that  you can rub in your eyes.  Go ahead - try it! he he~
 L
 10
 #9027
-green flask~
+potion refresh green flask~
 a green flask~
 A green flask with an "A" on it lays here.
 ~
 ~
 10 16 16385 0
 19 85 0 0
-3 2000 1000
+3 5000 1000
 E
 green flask~
 A green flask with what looks like herbal seeds floating in it.  Who
@@ -2865,7 +2865,7 @@ knows what they will do to you.  Go ahead and try it.~
 L
 30
 #9029
-small flask~
+potion stone skin small flask~
 a small flask~
 A small flask with an "A" on it lays here.
 ~
@@ -2879,7 +2879,7 @@ A flask of brownish looking sludge.  Go ahead - try it!~
 L
 20
 #9030
-large flask~
+potion cure serious large flask~
 a large flask~
 A large flask with an "A" on it lays here.
 ~
