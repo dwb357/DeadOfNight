@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/29 04:51:37 $
-*  $Revision: 1.40 $
+*  $Date: 1998/06/11 06:58:28 $
+*  $Revision: 1.41 $
  ************************************************************************* */
 
 #include "config.h"
@@ -800,25 +800,14 @@ const char* find_container(struct char_data* ch,
     if((rp = real_roomp(ch->in_room)) == NULL)
 	return "can't find it";
     
-    /* is it a named door? */
-    for(dir = 0 ; dir < 6 ; ++dir)
-	if((exit = EXIT(rp, dir)) != NULL &&
-	   exit->keyword &&
-	   isname(word, exit->keyword))
-	{
-	    *dirP = dir;
-	    return NULL;
-	}
-    
-    /* is it a direction to a door? */
-    if((dir = search_block(word, dirs, false)) >= 0 &&
-       (exit = EXIT(rp, dir)) != NULL)
+    if((dir = find_exit(ch, word)) >= 0 && EXIT(rp, dir))
     {
 	*dirP = dir;
 	return NULL;
     }
 
-    /* last shot, support anachronistic "open door east" */
+    /* last shot, support anachronistic "open door east" 
+       NOTE:  SHOULD MOVE THIS INTO find_exit */
     if(*word && !strcmp(word, "door"))
     {
 	argument = one_argument(argument, word);
