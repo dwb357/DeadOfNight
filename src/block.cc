@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/27 05:45:37 $
-*  $Revision: 1.26 $
+*  $Date: 1997/08/08 20:58:38 $
+*  $Revision: 1.27 $
 */
 #include "config.h"
 
@@ -110,7 +110,7 @@ public:
 			  SpecialProc* sp)
     {
 	if(ch == NULL && !m_inroom)
-	    m_inroom = ch->in_room;
+	    m_inroom = targ->in_room;
 	return false;
     }
 

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/25 06:22:02 $
-*  $Revision: 1.43 $
+*  $Date: 1997/07/25 20:40:42 $
+*  $Revision: 1.44 $
 **************************************************************************/
 
 #include "config.h"
@@ -57,7 +57,7 @@ mob_proc_associations[] =
     MAKE_PROC(air_elemental, interestCombat),
     MAKE_PROC(astral_pool, interestCommand),
     MAKE_PROC(blink, interestCombat),
-    MAKE_PROC(blocker, interestCommand | interestInit),
+    MAKE_PROC(blocker, interestCommand | interestInit | interestEnter),
     MAKE_PROC(bounty_hunter, interestIdle),
     MAKE_PROC(BreathWeapon, interestCombat | interestFume),
     MAKE_PROC(CarrionCrawler, interestCombat | interestFume),
