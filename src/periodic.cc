@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/01 02:49:04 $
-*  $Revision: 1.41 $
+*  $Date: 1997/10/01 05:46:37 $
+*  $Revision: 1.42 $
 */
 
 #include "config.h"
@@ -397,9 +397,13 @@ public:
 	m_which = which;
 	m_rate = rate;
 	player->timers[which] = this;
+
+	linkcheck();
     }
     ~regen_event(void)
     {
+	linkcheck();
+
 	struct char_data*	ch = FindChar(m_player);
 	if(ch)
 	    ch->timers[m_which] = 0;
@@ -408,8 +412,18 @@ public:
     int		rate(void) const	{ return m_rate; }
     void	rate(int r)		{ m_rate = r; }
 
+    void linkcheck(void)
+    {
+	char_data*		ch = FindChar(m_player);
+
+	if(!ch || (ch->timers[m_which] != this))
+	    log("link check failed");
+    }
+
     void process(int now)
     {
+	linkcheck();
+
 	struct char_data*	ch;
 	bool			done = false;
     
