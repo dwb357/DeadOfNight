@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/02/25 06:34:12 $
-*  $Revision: 1.178 $
+*  $Date: 2003/04/10 11:01:04 $
+*  $Revision: 1.179 $
 ************************************************************************* */
 
 #include "system.h"
@@ -704,10 +704,10 @@ void spell_invisibility(SPELL_ARGS) {
 
 	act("$n slowly fades out of existence.", true, victim,0,0,TO_ROOM);
 	send_to_char("You vanish.\n\r", victim);
-    }
 
-    MakeAffect(ch, victim, type, SPELL_INVISIBLE, level * 2, 1,
-               APPLY_NONE, 0, AFF_INVISIBLE, APPLY_LAST);
+	MakeAffect(ch, victim, type, SPELL_INVISIBLE, level * 2, 1,
+		   APPLY_NONE, 0, AFF_INVISIBLE, APPLY_LAST);
+    }
 }
 
 void spell_holy_veil(SPELL_ARGS) {

@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $							  *
-*  $Date: 2002/06/12 08:32:19 $						  *
-*  $Revision: 1.10 $							  *
+*  $Date: 2003/04/10 11:05:09 $						  *
+*  $Revision: 1.11 $							  *
 */
 #include "system.h"
 
@@ -23,6 +23,9 @@
 #include <sys/time.h>
 #include <signal.h>
 #include <cstdlib>
+#ifdef HAVE_UNISTD_H
+#include <unistd.h>
+#endif
 
 void stat_collector(int signo);
 

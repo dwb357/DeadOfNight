@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2003/01/20 01:54:22 $
-*  $Revision: 1.83 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 11:03:27 $
+*  $Revision: 1.84 $
 */
 #include "system.h"
 
@@ -494,7 +494,7 @@ bool SongInfo::affect(char_data* ch) {
 
         // give them a chance to improve one of the skills, but
         // they can't improve both from one attempt
-        (void) (
+	(
             LearnFromMistake(ch, SKILL_SING, false) ||
             LearnFromMistake(ch, skill, false) ||
             !alt ||

@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2003/02/25 06:34:11 $
-*  $Revision: 1.18 $
+*  $Date: 2003/04/10 10:59:59 $
+*  $Revision: 1.19 $
 */
 
 #include "system.h"
@@ -245,7 +245,9 @@ int run_the_game(int port) {
     {
         extern int end;
         print_log("Final sbrk = %lx, size = %lx",
-                  (long) sbrk(0), (long) sbrk(0) - (long) &end);
+                  reinterpret_cast<long>(sbrk(0)), 
+		  reinterpret_cast<long>(sbrk(0)) -
+		  reinterpret_cast<long>(&end));
     }
 #endif
 
@@ -344,8 +346,8 @@ void game_loop(int s) {
 	whod_loop();
 
         ring_log(0, "select timeout = %d.%06d\n",
-                 reinterpret_cast<int>(timeout.tv_sec),
-		 reinterpret_cast<int>(timeout.tv_usec));
+                 static_cast<int>(timeout.tv_sec),
+		 static_cast<int>(timeout.tv_usec));
         cnt = select(maxdesc + 1, &input_set, &output_set, &exc_set, &timeout);
         ring_log(0, "select found %d\n", cnt);
 

@@ -18,17 +18,17 @@ public:
     }
     GDBM_Datum(int value) {
         dsize = sizeof(value);
-        dptr = (char*) malloc(sizeof(value));
-        *(int*)dptr = htonl(value);
+        dptr = reinterpret_cast<char*>(malloc(sizeof(value)));
+        *reinterpret_cast<int*>(dptr) = htonl(value);
     }
     GDBM_Datum(const char* string) {
         dsize = strlen(string);
-        dptr = (char*) malloc(dsize + 1);
+        dptr = reinterpret_cast<char*>(malloc(dsize + 1));
         strncpy(dptr, string, dsize+1);
     }
     GDBM_Datum(const GDBM_Datum& src) {
         dsize = src.dsize;
-        dptr = (char*) malloc(dsize);
+        dptr = reinterpret_cast<char*>(malloc(dsize));
         memcpy(dptr, src.dptr, dsize);
     }
     GDBM_Datum(const datum& src) {
@@ -48,7 +48,7 @@ public:
     operator int(void) const {
         if(0 == dptr || sizeof(int) != dsize)
             return 0;
-        return ntohl(* (int*) dptr);
+        return ntohl(* reinterpret_cast<int*>(dptr));
     }
 
     operator const char*(void) const {
@@ -61,8 +61,8 @@ public:
             free(dptr);
 
         dsize = sizeof(value);
-        dptr = (char*) malloc(sizeof(value));
-        *(int*)dptr = htonl(value);
+        dptr = reinterpret_cast<char*>(malloc(sizeof(value)));
+        *reinterpret_cast<int*>(dptr) = htonl(value);
 
         return *this;
     }
@@ -72,7 +72,7 @@ public:
             free(dptr);
 
         dsize = strlen(value);
-        dptr = (char*) malloc(dsize + 1);
+        dptr = reinterpret_cast<char*>(malloc(dsize + 1));
         strncpy(dptr, value, dsize + 1);
 
         return *this;
@@ -83,7 +83,7 @@ public:
             free(dptr);
 
         dsize = src.dsize;
-        dptr = (char*) malloc(dsize);
+        dptr = reinterpret_cast<char*>(malloc(dsize));
         memcpy(dptr, src.dptr, dsize);
 
         return *this;

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/12 13:30:44 $
-*  $Revision: 1.27 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 11:01:01 $
+*  $Revision: 1.28 $
  ************************************************************************* */
 
 #include "system.h"
@@ -142,7 +142,7 @@ void use_mana(char_data* ch, word mana)
 		     GET_MAX_MANA(ch));
 
     OccurToMob(ch, NULL, occurDamage,
-	       static_cast<CmdType>(updateMana),
+	       static_cast<CmdType>(static_cast<int>(updateMana)),
 	       reinterpret_cast<const char*>(mana));
 
     update_regens(ch, updateMana);
@@ -155,7 +155,7 @@ void use_move(char_data* ch, word move)
 		     GET_MAX_MOVE(ch));
 
     OccurToMob(ch, NULL, occurDamage,
-	       static_cast<CmdType>(updateMove),
+	       static_cast<CmdType>(static_cast<int>(updateMove)),
 	       reinterpret_cast<const char*>(move));
 
     update_regens(ch, updateMove);
@@ -169,7 +169,7 @@ void use_hp(char_data* ch, word hit)
 		    GET_MAX_HIT(ch));
 
     OccurToMob(ch, NULL, occurDamage,
-	       static_cast<CmdType>(updateHP),
+	       static_cast<CmdType>(static_cast<int>(updateHP)),
 	       reinterpret_cast<const char*>(hit));
 
     update_regens(ch, updateHP);

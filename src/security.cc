@@ -1,9 +1,9 @@
 /*
  * Copr. 2000 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:12 $
+*  $Revision: 1.10 $
 */
 
 #include "system.h"
@@ -50,11 +50,11 @@ bool track_bad_password(descriptor_data* d, const char* guess) {
 
 #ifdef HAVE_GDBM_H
     // track how often this site has been dumped for bad attempts
-    GDBM_FILE	file = gdbm_open(BAD_PASSWORDS,
-                               2048,
-                               GDBM_WRCREAT,
-                               0666,
-                               0);
+    GDBM_FILE	file = gdbm_open(const_cast<char*>(BAD_PASSWORDS),
+				 2048,
+				 GDBM_WRCREAT,
+				 0666,
+				 0);
 
     // search for an existing entry
     GDBM_Datum	key(d->hostname.c_str());

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/02/25 06:34:09 $
-*  $Revision: 1.191 $
+*  $Date: 2003/04/10 10:58:06 $
+*  $Revision: 1.192 $
  ***************************************************************************/
 
 #include "system.h"
@@ -2754,7 +2754,7 @@ void do_diagnose(COMMAND_ARGS) {
         else
             strncat(buffer, " is about to be welcomed to DIKU!!\n\r",sizeof(buffer));
 
-        (void) CAP(buffer);
+        CAP(buffer);
         send_to_char(buffer, ch);
     } else
         send_to_char("Who would you like to diagnose?\n\r", ch);
