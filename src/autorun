@@ -1,0 +1,53 @@
+#!/bin/csh
+#
+# CircleMUD 2.0 autorun script
+# Originally by Fred C. Merkel
+# Copyright (c) 1993 The Trustees of The Johns Hopkins University
+# All Rights Reserved
+# See license.doc for more information
+
+# If .fastboot exists, the script will sleep for only 5 seconds between reboot
+# attempts.  If .killscript exists, the script commit suicide (and remove
+# .killscript).  If pause exists, the script will repeatedly sleep for
+# 60 seconds and will not restart the mud until pause is removed.
+
+# we want coredumps
+limit	coredumpsize unlimited
+
+# let other's in group read files too
+umask	7
+
+# bin/sign 5000 bin/brb.sign
+
+# basic options
+set PORT=5000
+set FLAGS=''
+
+while (1)
+
+  if ( -f syslog ) then
+    rm -f log/syslog.1.gz
+    mv -f log/syslog.2.gz log/syslog.1.gz
+    mv -f log/syslog.3.gz log/syslog.2.gz
+    mv -f log/syslog.4.gz log/syslog.3.gz
+    mv -f log/syslog.5.gz log/syslog.4.gz
+    mv -f log/syslog.6.gz log/syslog.5.gz
+    mv -f syslog          log/syslog.6
+    gzip                  log/syslog.6
+  endif
+
+  echo "autoscript starting game `date`" >> syslog
+
+  bin/dmserver $FLAGS $PORT >>& syslog
+  set ret = $status
+
+  if ($ret == 0) then
+    echo "Nightrun terminating." >> syslog
+    exit
+  else
+    sleep 5
+  end
+
+end
+
+
