@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/10 22:54:39 $
-*  $Revision: 1.65 $
+*  $Date: 1999/03/04 21:58:57 $
+*  $Revision: 1.66 $
 **************************************************************************/
 
 #include "config.h"
@@ -25,6 +25,10 @@
 #include "utils.h"
 #include "comm.h"
 #include "find.h"
+
+#ifdef JAVA
+#include "mudjava.h"
+#endif
 
 MobOccurHandler		MobProcByName(const char* name);
 RoomOccurHandler	RoomProcByName(const char* name);
@@ -95,6 +99,9 @@ mob_proc_associations[] =
 #endif
     MAKE_PROC(herohunter, interestIdle | interestDelete),
     MAKE_PROC(janitor, interestIdle),
+#ifdef JAVA
+    MAKE_PROC(java_char, interestCreate | interestInit),
+#endif
     MAKE_PROC(jugglernaut, interestIdle),
 #ifdef TROG_SHAMAN
     MAKE_PROC(keystone, interestIdle | interestCombat),

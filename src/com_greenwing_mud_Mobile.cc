@@ -2,10 +2,13 @@
 #include "structs.h"
 #include "db.h"
 #include "comm.h"
-
-#include "com_greenwing_mud_Mobile.h"
+#include "occur.h"
+#include "util_str.h"
+#include "interp.h"
 
 #include "mudjava.h"
+
+#include "com_greenwing_mud_Mobile.h"
 
 #define MNAME(foo) Java_com_greenwing_mud_Mobile_##foo
 
@@ -13,6 +16,7 @@
 // with .so's calling back into the main program so we have to do it
 // the manual way.
 JNINativeMethod gMobileNatives[] = {
+    {	"DoCommand",	"(Ljava/lang/String;)V",	MNAME(DoCommand) },
     {	"Name",		"()Ljava/lang/String;",		MNAME(Name) },
     {	"Title",	"()Ljava/lang/String;",		MNAME(Title) },
     {	"LongDesc",	"()Ljava/lang/String;",		MNAME(LongDesc) },
@@ -29,9 +33,13 @@ static char_data*	FindMobile(JNIEnv* env, jobject obj)
 {
     // lookup the ident field
     jfieldID	fld = env->GetFieldID(gMobileClass, "mIdent", "I");
+    if(env->ExceptionOccurred())
+	return NULL;
 
     // fetch the ident value
     CHARACTER	id = env->GetIntField(obj, fld);
+    if(env->ExceptionOccurred())
+	return NULL;
 
     // lookup the character given the id
     char_data*	mob = FindChar(id);
@@ -114,3 +122,108 @@ jstring Java_com_greenwing_mud_Mobile_ShortDesc(JNIEnv* env, jobject obj)
 
     return mob->short_descr ? env->NewStringUTF(ss_data(mob->short_descr)) : 0;
 }
+
+#define HANDLE_PROTO \
+"(Lcom/greenwing/mud/MudData;Lcom/greenwing/mud/Mobile;IILjava/lang/Object;)I"
+#define INIT_PROTO	"(Lcom/greenwing/mud/MudData;Ljava/lang/String;I)V"
+
+int java_char(struct char_data* targ, struct char_data *ch,
+	      OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    jobject	obj = (jobject) sp->extra;
+    jmethodID	method;
+    jclass	clazz;
+    char	buf[256];
+    int		rval = 0;
+    const char*	argument;
+    jobject	extra = NULL;
+
+    switch(type)
+    {
+    case occurInit:
+	// get the class name
+	strcpy(buf, "com.greenwing.mud.");
+	argument = get_quoted((char*) arg, buf + strlen(buf));
+
+	// find the actual class
+	clazz = gJNI->FindClass(buf);
+	if(gJNI->ExceptionOccurred())
+	{
+	exception:
+	    print_exception(ch, gJNI);
+	    return rval;
+	}
+
+	// find the init method
+	method = gJNI->GetMethodID(clazz, "<init>", INIT_PROTO);
+	if(gJNI->ExceptionOccurred())
+	    goto exception;
+
+	// create and initialize the new object
+	obj = gJNI->NewObject(clazz, method, JavaMobile(targ),
+			      gJNI->NewStringUTF(argument), sp);
+	if(gJNI->ExceptionOccurred())
+	    goto exception;
+	
+	// save it away for future reference
+	sp->extra = (int) gJNI->NewGlobalRef(obj);
+	break;
+
+    case occurCommand:
+    case occurHuh:
+	extra = gJNI->NewStringUTF((const char*) arg);
+	break;
+
+#if 0
+    case occurReceive:
+	extra = JavaThing((obj_data*) arg);
+	break;
+#endif
+
+    case occurPay:
+	extra = JavaInteger((int) arg);
+	break;
+
+    case occurDamage:
+	extra = JavaInteger((int) arg);
+	break;
+    }
+
+    clazz = gJNI->GetObjectClass(obj);
+    if(gJNI->ExceptionOccurred())
+	goto exception;
+
+    method = gJNI->GetMethodID(clazz, "Handle", HANDLE_PROTO);
+    if(gJNI->ExceptionOccurred())
+	goto exception;
+
+    rval = gJNI->CallIntMethod(obj, method,
+			       JavaMobile(targ), JavaMobile(ch),
+			       type, cmd, extra);
+    if(gJNI->ExceptionOccurred())
+	goto exception;
+
+    return rval;
+}
+
+void Java_com_greenwing_mud_Mobile_DoCommand(JNIEnv* env, jobject obj, 
+					     jstring command)
+{
+    char_data*	mob = FindMobile(env, obj);
+    if(!mob)
+	return;
+
+    jboolean	isCopy;
+    const char*	com = env->GetStringUTFChars(command, &isCopy);
+    if(!com)
+	return;
+    
+    char	buf[256];
+    strncpy(buf, com, sizeof(buf));
+    buf[sizeof(buf)] = 0;
+
+    env->ReleaseStringUTFChars(command, com);
+
+    command_interpreter(mob, buf, FALSE);
+}
+

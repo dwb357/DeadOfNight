@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/08 19:31:20 $
-*  $Revision: 1.99 $
+*  $Date: 1999/02/16 05:16:32 $
+*  $Revision: 1.100 $
 */
 
 #include "config.h"
@@ -175,7 +175,7 @@ int RepairGuy(char_data* targ,  char_data *ch,
     if (!AWAKE(targ))
 	return(FALSE);
 
-    obj = (obj_data*) cmd;
+    obj = (obj_data*) arg;
     
     if(ITEM_TYPE(obj) != ITEM_ARMOR ||
        obj->value[1] <= 0 ||
@@ -293,7 +293,7 @@ int WeaponGuy(char_data* targ,  char_data *ch,
     if (!AWAKE(targ))
 	return(FALSE);
 
-    obj = (obj_data*) cmd;
+    obj = (obj_data*) arg;
     
     if(ITEM_TYPE(obj) != ITEM_WEAPON ||
        obj->level > GET_MAX_LEVEL(ch) ||
@@ -2226,7 +2226,7 @@ int lattimore(char_data* targ, char_data *ch,
 	else
 	    mem = (memory *) sp->extra;
 
-	obj = (obj_data*) cmd;
+	obj = (obj_data*) arg;
 	
 	switch(obj->type_flag) {
 	    

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:09:06 $
-*  $Revision: 1.11 $
+*  $Date: 1998/11/05 01:33:42 $
+*  $Revision: 1.12 $
  */
 
 #include "config.h"
@@ -173,7 +173,7 @@ int dungeon_master(struct char_data* targ, struct char_data *ch,
     switch(type)
     {
     case occurReceive:
-	return dm_do_give(targ, ch, (struct obj_data*) cmd, sp);
+	return dm_do_give(targ, ch, (struct obj_data*) arg, sp);
 	
     case occurCommand:
 	if(cmd == 59)

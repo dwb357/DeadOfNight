@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/25 05:59:53 $
-*  $Revision: 1.27 $
+*  $Date: 1999/01/25 06:13:34 $
+*  $Revision: 1.28 $
 ************************************************************************* */
 
 #include "config.h"
@@ -852,7 +852,7 @@ bool give_object(char_data* ch, obj_data* obj, char_data* vict, bool hide)
     }
     act("You give $p to $N", 0, ch, obj, vict, TO_CHAR);
             
-    OccurToMob(vict, ch, occurReceive, (long) obj, NULL);
+    OccurToMob(vict, ch, occurReceive, 0, (const char*) obj);
 	    
     if(ScanAffects(vict,obj))
 	send_to_char("Your stealth is disrupted by your newfound item...\n\r", vict);
@@ -929,7 +929,7 @@ void do_give(char_data *ch, char *argument, int cmd)
 		GET_GOLD(ch)-=amount;
 	    GET_GOLD(vict)+=amount;
 
-	    OccurToMob(vict, ch, occurPay, amount, NULL);
+	    OccurToMob(vict, ch, occurPay, 0, (const char*) amount);
 	    
 	    SaveChar(NULL, ch, AUTO_RENT, 0);
 

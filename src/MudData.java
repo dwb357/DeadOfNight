@@ -14,6 +14,11 @@ abstract class MudData {
 	public MudData() {
 	}
 
+	// standard operator so string + MudData will work
+	public String toString() {
+		return UID();
+	}
+
 	// what type of thing are we
 	public String				Type() {
 		return "#undef";
@@ -27,8 +32,4 @@ abstract class MudData {
 	// accessors for the only common field these things really have,
 	// the name
 	public abstract String		Name();
-
-//	static {
-//		System.loadLibrary("mudjava");
-//	}
 }

@@ -1,11 +1,11 @@
 /*************************************************************************
-*  file: actwiz.c , Implementation of commands.           Part of DIKUMUD *
-*  Usage : Wizard Commands.                                               *
-*  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
+*  file: act.java.cc
+*  Usage : java special proc interface
+*  Copyright (C) 1999
 *
 *  $Author: dwb $
-*  $Date: 1999/02/11 00:12:35 $
-*  $Revision: 1.152 $
+*  $Date: 1999/03/04 02:07:27 $
+*  $Revision: 1.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -13,23 +13,29 @@
 #include "utility.h"
 #include "util_str.h"
 #include "comm.h"
+#include "occur.h"
 
 #include <jni.h>
 
 #include "mudjava.h"
 
+JNIEnv*			gJNI;
+
 static JavaVM*		gJVM;
-static JNIEnv*		gJNI;
 static JavaVMInitArgs	gVMArgs;
 static char_data*	gJavaActor = 0;
-jclass			gJavaLangString;
+
 jclass			gMobileClass;
 jfieldID		gMobileInit;
 
-void print_exception(char_data* ch, jthrowable error)
+jclass			gSpecialClass;
+
+#define MAIN_PROTO	"(Lcom/greenwing/mud/Mobile;[Ljava/lang/String;)V"
+
+void print_exception(char_data* ch, JNIEnv* env)
 {
-    gJNI->ExceptionDescribe();
-    gJNI->ExceptionClear();
+    env->ExceptionDescribe();
+    env->ExceptionClear();
 }
 
 int java_vfprintf(FILE* fp, const char* fmt, va_list args)
@@ -50,7 +56,7 @@ int java_vfprintf(FILE* fp, const char* fmt, va_list args)
 
 void start_java(void)
 {
-    print_log("Starting JVM\n");
+    print_log("Starting JVM");
 
     // we use 1.1 of the interface
     gVMArgs.version = 0x00010001;
@@ -68,50 +74,47 @@ void start_java(void)
     // create the JVM
     JNI_CreateJavaVM(&gJVM, &gJNI, &gVMArgs);
 
-    // locate the string class
-    gJavaLangString = gJNI->FindClass("java.lang.String");
-
-    // define the call-backs
+    // define the Mobile call-backs
     gMobileClass = gJNI->FindClass("com.greenwing.mud.Mobile");
     gJNI->RegisterNatives(gMobileClass, gMobileNatives, gMobileNativeCount);
 
-    // prefetch a few key classes
-    fprintf(stderr, "<init>\n");
+    // define the Special call-backs
+    gSpecialClass = gJNI->FindClass("com.greenwing.mud.Special");
+    gJNI->RegisterNatives(gSpecialClass, gSpecialNatives, gSpecialNativeCount);
+
+    // prefetch a few key methods
     gMobileInit = gJNI->GetMethodID(gMobileClass, "<init>", "(I)V");
 }
 
 void kill_java(void)
 {
-    print_log("Killing JVM\n");
+    print_log("Killing JVM");
 
     (gJVM->functions->DestroyJavaVM)(gJVM);
 }
 
 void do_java(char_data *ch, char *argument, int cmd)
 {
-    char	buf[256];
+    char	buf[256] = "com.greenwing.mud.";
     jthrowable	error;
 
     gJavaActor = ch;
 
     // get the class name
-    argument = get_quoted(argument, buf);
+    argument = get_quoted(argument, buf + strlen(buf));
 
     // find the actual class
     jclass	clazz = gJNI->FindClass(buf);
     if((error = gJNI->ExceptionOccurred()) != NULL)
     {
     exception:
-	print_exception(ch, error);
+	print_exception(ch, gJNI);
 	gJavaActor = NULL;
 	return;
     }
 
     // get the main method to invoke
-    jmethodID	method = gJNI->GetStaticMethodID(clazz, 
-						 "main",
-						 "(Lcom/greenwing/mud/Mobile;"
-						 "[Ljava/lang/String;)V");
+    jmethodID	method = gJNI->GetStaticMethodID(clazz, "main", MAIN_PROTO);
     if((error = gJNI->ExceptionOccurred()) != NULL)
 	goto exception;
 
@@ -122,7 +125,8 @@ void do_java(char_data *ch, char *argument, int cmd)
 	argc++;
 
     // create the string vector
-    jobject	args = gJNI->NewObjectArray(argc, gJavaLangString, 0);
+    jclass	string = gJNI->FindClass("java.lang.String");
+    jobject	args = gJNI->NewObjectArray(argc, string, 0);
     if((error = gJNI->ExceptionOccurred()) != NULL)
 	goto exception;
 
@@ -144,9 +148,7 @@ void do_java(char_data *ch, char *argument, int cmd)
     }
 
     // create the Mobile
-    jobject	mob = gJNI->NewObject(gMobileClass, 
-				      gMobileInit, 
-				      ch->Ident());
+    jobject	mob = JavaMobile(ch);
     if((error = gJNI->ExceptionOccurred()) != NULL)
 	goto exception;
 
@@ -156,4 +158,22 @@ void do_java(char_data *ch, char *argument, int cmd)
 	goto exception;
 
     gJavaActor = NULL;
+}
+
+// create a java object corresponding to a mobile
+jobject JavaMobile(char_data* ch)
+{
+    if(!ch)
+	return NULL;
+
+    return gJNI->NewObject(gMobileClass, gMobileInit, ch->Ident());
+}
+
+// create a java integer object corresponding to a mobile
+jobject JavaInteger(int value)
+{
+    jclass	clazz = gJNI->FindClass("java/lang/Integer");
+    jmethodID	init = gJNI->GetMethodID(clazz, "<init>", "(I)V");
+
+    return gJNI->NewObject(clazz, init, value);
 }

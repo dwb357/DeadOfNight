@@ -2,15 +2,15 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/03/04 02:07:27 $
-#  $Revision: 1.79 $
+#  $Date: 1999/03/04 21:58:54 $
+#  $Revision: 1.80 $
 #
 
 # options to be set either by uncommenting or on the command line
 #gc=true
 #prof=true
 #leaks=true
-#mudjava=true
+mudjava=true
 
 #
 # Basic Options
@@ -287,15 +287,17 @@ MUDJAVA_java =	\
 		MudData.java \
 		Mobile.java \
 		MudException.java \
-		Hello.java
-MUDJAVA_cc =	com_greenwing_mud_Mobile.cc
+		Special.java \
+		CharSpecial.java \
+		Slapper.java
+MUDJAVA_cc =	com_greenwing_mud_Mobile.cc \
+		com_greenwing_mud_Special.cc
 MUDJAVA_class =	$(addprefix $(CLASSDIR)/, $(MUDJAVA_java:.java=.class))
-MUDJAVA_h =	$(addprefix com_greenwing_mud_, $(MUDJAVA_java:.java=.h))
+MUDJAVA_h =	$(MUDJAVA_cc:.cc=.h)
 MUDJAVA_o =	$(addprefix $(OBJDIR)/,$(MUDJAVA_cc:.cc=.o))
-MUDJAVA_lib =	$(OBJDIR)/libmudjava.so
 MUDJAVA_zip =	classes.zip
 FILES_c +=	act.java.cc
-CXXFLAGS +=	-DJAVA -fPIC -I/usr/local/include/kaffe
+CXXFLAGS +=	-DJAVA -I/usr/local/include/kaffe
 LIBRARIES +=	-lkaffevm
 LIBDIR =	../lib
 FILES_o +=	$(addprefix $(OBJDIR)/,$(MUDJAVA_cc:.cc=.o))
@@ -303,11 +305,11 @@ FILES_d +=	$(addprefix $(OBJDIR)/,$(MUDJAVA_cc:.cc=.d))
 INSTALLJAVA =	$(LIBDIR) $(LIBDIR)/classes.zip
 endif
 
-all: $(OBJDIR) $(OBJDIR)/dmserver $(LIB) $(MUDJAVA_zip) $(MUDJAVA_lib)
+all: $(OBJDIR) $(OBJDIR)/dmserver $(LIB) $(MUDJAVA_zip)
 
-java: $(MUDJAVA_zip) $(MUDJAVA_h) $(MUDJAVA_lib)
+java: $(MUDJAVA_zip) $(MUDJAVA_h)
 
-install: $(INST_BIN) $(LIB) $(INSTALLJAVA)
+install: $(OBJDIR) $(INST_BIN) $(LIB) $(INSTALLJAVA)
 
 $(OBJDIR) $(LIBDIR):
 	install -d $(OBJDIR)
@@ -317,9 +319,6 @@ $(BINDIR)% : %.sh
 
 $(LIBDIR)/classes.zip: classes.zip
 	install classes.zip $(LIBDIR)
-
-$(LIBDIR)/libmudjava.so: $(MUDJAVA_lib)
-	install $(MUDJAVA_lib) $(LIBDIR)
 
 $(BINDIR)% : %
 	strip $< -o $@
@@ -359,10 +358,6 @@ $(OBJDIR)/%.o:	%.cc system.h
 $(MUDJAVA_zip):	$(MUDJAVA_class)
 	rm -f $(MUDJAVA_zip)
 	zip -0 $(MUDJAVA_zip) $(MUDJAVA_class)
-
-$(MUDJAVA_lib): $(MUDJAVA_o)
-	rm -f $(MUDJAVA_lib)
-	ld -r -o $(MUDJAVA_lib) $(MUDJAVA_o)
 
 $(CLASSDIR)/%.class: %.java
 	guavac -d . -classpath .:$(CLASSES_zip) $<

@@ -10,16 +10,27 @@ class Mobile extends MudData {
 	// ever be created from java...  They should probably have to be
 	// created by the VM and returned, most likely through the
 	// "FindChar" static methods.
-
 	public Mobile(int iIdent) {
 		mIdent = iIdent;
 	}
 
+	// what type of thing are we
 	public String				Type() {
 		return "#MOBILE";
 	}
 
-	// create and return the universal accessor
+	// comparison
+	public boolean				equals(Object foo) {
+		// must be same class
+		if(getClass() != foo.getClass())
+			return false;
+
+		// and the magic # gotta match too
+		return mIdent == ((Mobile) foo).mIdent;
+	}
+
+	// create and return the universal accessor, this is also used by
+	// the toString function in MudData.
 	public String				UID() {
 		return "#c" + mIdent;
 	}
@@ -27,7 +38,11 @@ class Mobile extends MudData {
 	// send a message to this character
 	native public void			Send(String str);
 
-	// accessors for some common fields
+	// have this character execute a command
+	native public void			DoCommand(String str);
+
+	// accessors for some common fields, no sets for now, I'm really
+	// not sure how good an idea that is yet.
 	native public String		Keywords();
 	native public String		Name();
 	native public String		Title();
@@ -37,5 +52,3 @@ class Mobile extends MudData {
 	// our identifying key 
 	private int					mIdent;
 }
-
-
