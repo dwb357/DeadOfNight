@@ -781,7 +781,7 @@ M 0     17151     1     17160    the arch bishop
 E 1     17154     15     17    the bishop's staff
 M 0     17150     1     17160    black king
 E 1     17150     15     6    circlet on king
-O 0     17152     1     17166    leopard-skin boots on ground
+* O 0     17152     1     17166    leopard-skin boots on ground
 X 0     17153     17154          remove old tome
 O 0     17153     99     17154    Tome hints of secret room
 M 0     17158     1     17155    blood ghost
