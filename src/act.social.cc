@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:00:40 $
+*  $Revision: 1.24 $
 ************************************************************************* */
 
 #include "system.h"
@@ -30,24 +30,33 @@
 #include "cmdtab.h"
 #include "util_num.h"
 #include "act.h"
+#include "ringlog.h"
 
 #include <vector>
 
 typedef	vector<social_messg, collectable>	soc_mess_list_t;
 soc_mess_list_t	soc_mess_list;
 
-class pose_type {
+class pose_type 
+{
 public:
-    int level;			/* minimum level for poser */
-    sstring_t poser_msg[MAX_CLASS];		/* message to poser        */
-    sstring_t room_msg[MAX_CLASS];		/* message to room         */
+    pose_type(void) : level(-1) {}
+    pose_type(const pose_type& pose) : level(pose.level)
+    {
+	for(int i = 0 ; i < MAX_CLASS ; ++i)
+	{
+	    poser_msg[i] = pose.poser_msg[i];
+	    room_msg[i] = pose.room_msg[i];
+	}
+    }
+	
+    int level;				/* minimum level for poser */
+    sstring_t poser_msg[MAX_CLASS];	/* message to poser        */
+    sstring_t room_msg[MAX_CLASS];	/* message to room         */
 };
 
 typedef	vector<pose_type, collectable>	pose_mess_list_t;
 pose_mess_list_t	pose_messages;
-
-static int pose_count;
-
 
 void fread_action(FILE *fl, sstring_t& target) 
 {
@@ -242,61 +251,86 @@ void kill_pose_messages(void) {
 
 void boot_pose_messages(void) {
     FILE *fl;
-    int counter;
-    int clss;
 
-    if (!(fl = fopen(POSEMESS_FILE, "r"))) {
+    if (!(fl = fopen(POSEMESS_FILE, "r")))
+    {
         perror("boot_pose_messages");
         exit(0);
     }
-    pose_type temp;
-    for (counter = 0;counter<MAX_MESSAGES;counter++) {
-        temp.level=-1;
-        fscanf(fl, " %d ", &temp.level);
-        if (temp.level < 0)
-            break;
-        for (clss = 0;clss < NCLASS;clss++) {
-            fread_action(fl, temp.poser_msg[clss]);
-            fread_action(fl, temp.room_msg[clss]);
+
+    while(!feof(fl))
+    {
+	pose_type	temp;
+	char		buf[MAX_STRING_LENGTH];
+	char*		ptr;
+
+	if(NULL == fgets(buf, sizeof(buf), fl))
+	    break;
+
+	temp.level = strtol(buf, &ptr, 10);
+	if(buf == ptr || *ptr != '\n')
+	{
+	    print_log("poses: syntax error at %s: expected number\n", buf);
+	    break;
+	}
+
+        for(int clss = 0 ; clss < NCLASS ; clss++) 
+	{
+	    if(NULL == fgets(buf, sizeof(buf), fl))
+	    {
+		print_log("poses: early EOF\n");
+		break;
+	    }
+            temp.poser_msg[clss] = buf;
+
+	    if(NULL == fgets(buf, sizeof(buf), fl))
+	    {
+		print_log("poses: early EOF\n");
+		break;
+	    }
+            temp.room_msg[clss] = buf;
         }
+
         pose_messages.push_back(temp);
     }
-    pose_count = counter;
 
     fclose(fl);
 }
 
-void do_pose(COMMAND_ARGS) {
-    int to_pose, counter, level;
-
-#ifdef MAX_LEVEL
+void do_pose(COMMAND_ARGS) 
+{
+    unsigned int max;
+    int level;
 
     level = IS_GOD(ch) ? MAX_LEVEL : GET_MAX_LEVEL(ch);
-#else
 
-    level = GET_MAX_LEVEL(ch);
-#endif
-
-    if ((level < pose_messages[0].level) || IS_NPC(ch))	{
+    if ((level < pose_messages[0].level) || !IS_PC(ch))	
+    {
         send_to_char("You can't do that.\n\r", ch);
         return;
     }
 
-    for (counter = 0; (pose_messages[counter].level < level) &&
-            (pose_messages[counter].level > 0); counter++)
+    for (max = 0 ;
+	 max < pose_messages.size() && pose_messages[max].level < level ;
+	 max++)
         ;
-    counter--;
 
-    to_pose = number(0, counter);
+    int to_pose = number(0, max - 1);
     
     vector<int> ch_classes;
     for (int i=0;i<NCLASS;i++) 
         if(HasClass(ch,1<<i))
             ch_classes.push_back(i);
-    int pose_num = number(0,ch_classes.size()-1);
-    int pose_class = ch_classes[pose_num];
-    act(pose_messages[to_pose].poser_msg[pose_class], FALSE, ch, 0, 0, TO_CHAR);
-    act(pose_messages[to_pose].room_msg[pose_class], FALSE, ch, 0, 0, TO_ROOM);
+    int pose_class = ch_classes[number(0,ch_classes.size() - 1)];
 
+    ring_log(NULL, "pose %d/%d class %d\n", to_pose, max, pose_class);
+    ring_log(NULL, "poser %s\n", 
+	     pose_messages[to_pose].poser_msg[pose_class].c_str());
+    ring_log(NULL, "room %s\n",
+	     pose_messages[to_pose].room_msg[pose_class].c_str());
 
+    act(pose_messages[to_pose].poser_msg[pose_class],
+	FALSE, ch, 0, 0, TO_CHAR);
+    act(pose_messages[to_pose].room_msg[pose_class],
+	FALSE, ch, 0, 0, TO_ROOM);
 }
