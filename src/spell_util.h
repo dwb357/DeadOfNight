@@ -2,13 +2,13 @@
 #define SPELL_UTIL_H
 
 /*
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:39 $
-*  $Revision: 1.5 $
+*  $Author: dwb $
+*  $Date: 1996/05/22 05:01:54 $
+*  $Revision: 1.6 $
 */
 
 bool saves_spell(struct char_data* ch, word save_type, long immune_type);
-void stop_follower(struct char_data* ch, char* arg, int cmd);
+void stop_follower(struct char_data* ch);
 bool circle_follow(struct char_data* ch, struct char_data* vict);
 void add_follower(struct char_data* ch, struct char_data* leader);
 void die_follower(struct char_data* ch);

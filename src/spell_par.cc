@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:15 $
-*  $Revision: 1.31 $
+*  $Date: 1997/10/03 01:31:44 $
+*  $Revision: 1.32 $
  ************************************************************************* */
 
 #include "config.h"
@@ -267,7 +267,7 @@ bool circle_follow(struct char_data *ch, struct char_data *victim)
 
 /* Called when stop following persons, or stopping charm */
 /* This will NOT do if a character quits/dies!!          */
-void stop_follower(struct char_data *ch, char* args, int cmd)
+void stop_follower(struct char_data *ch)
 {
     if (!ch->master) return;
 
@@ -305,11 +305,11 @@ void die_follower(struct char_data *ch)
     char_data*		dude;
 
     if (ch->master)
-	stop_follower(ch, NULL, 0);
+	stop_follower(ch);
 
     EACH_FOLLOWER(iter, dude, ch)
 	{
-	    stop_follower(dude, NULL, 0);
+	    stop_follower(dude);
 	}
     END_AITER(iter);
 }
