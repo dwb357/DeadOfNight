@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/03 23:59:03 $
-*  $Revision: 1.119 $
+*  $Date: 1998/03/04 05:28:10 $
+*  $Revision: 1.120 $
 ************************************************************************* */
 
 #include "config.h"
@@ -358,6 +358,11 @@ void do_passwd(struct char_data *ch, char *argument, int cmdnum)
 	   send_to_char("You can't do that!\n\r", ch);
 	   return;
        }
+   }
+   else if(IS_AFFECTED(ch, AFF_CHARM))
+   {
+       send_to_char("You should wait till your in your right mind.\n\r", ch);
+       return;
    }
    else
    {
