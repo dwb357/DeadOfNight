@@ -1,9 +1,9 @@
 #
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
-#  $Author: egreen $
-#  $Date: 1996/05/17 20:34:23 $
-#  $Revision: 1.33 $
+#  $Author: dwb $
+#  $Date: 1996/05/19 05:06:23 $
+#  $Revision: 1.34 $
 #
 
 C = cc
@@ -52,8 +52,8 @@ DB_C = \
 	actor.$C \
 	array.$C \
 	constants.$C \
+	db.game.$C \
 	db.mobile.$C \
-	db.$C \
 	db.object.$C \
 	db.player.$C \
 	db.relate.$C \
@@ -94,6 +94,7 @@ DMS_C =  \
 	cmdtab.$C \
 	comm.$C \
 	craft.$C \
+	db.$C \
 	editor.$C \
 	engine.$C \
 	enginit.$C \

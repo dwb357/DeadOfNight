@@ -3,9 +3,9 @@
 *  Usage: Loading/Saving chars, booting world, resetting etc.             *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
-*  $Author: dwb $
-*  $Date: 1996/05/20 07:10:12 $
-*  $Revision: 1.10 $
+*  $Author: egreen $
+*  $Date: 1996/06/03 04:41:26 $
+*  $Revision: 1.11 $
 ***************************************************************************/
 
 #include "config.h"
@@ -305,20 +305,4 @@ void update_time(void)
     fprintf(f1, "%d\n", time_info.year);
 
     fclose(f1);
-}
-
-
-void *game_data::operator new(size_t size)
-{
-    void *p;
-
-    CREATE(p, byte, size);
-
-    return p;
-}
-
-
-void game_data::operator delete(void *p, size_t size)
-{
-    FREE(p);
 }
