@@ -1,0 +1,401 @@
+#ROOMS
+#30400
+A small alcove~
+You emerge from the water and surface in a small underground pond. As you
+step out of the water and take a look around you see that you are in a
+small alcove with a strange glow that lights the room just barely enough
+to make your way around. You notice a small pile of rocks in the corner,
+but other then that the room is pretty empty and apparently the only way
+out of here is through the water.
+~
+0 520 0
+D5
+~
+~
+11 1 30401
+S
+#30401
+A small passageway~
+You climb down into a small natural passageway which continues down
+towards the east. There seems to be odd markings every once in a while on
+the walls but you can't seem to make heads or tails out of any of them.
+~
+0 520 0
+D1
+~
+~
+0 0 30402
+D4
+~
+~
+0 0 30400
+S
+#30402
+A small passageway~
+You continue along the natural passageway noticing the strange markings
+every once in a while. It seems to continue towards the east.
+~
+0 520 0
+D3
+~
+~
+0 0 30401
+D1
+~
+~
+0 0 30403
+S
+#30403
+A small passageway~
+You continue wandering down the passageway and begin to give up hope that
+it even leads anywhere, the markings have apparantly stopped appearing
+and you consider heading back,  however you feel and overwhelming urge to
+continue to see the end of this strange passage.
+~
+0 520 0
+D3
+~
+~
+0 0 30402
+D1
+~
+~
+0 0 30404
+S
+#30404
+A strange room~
+You arrive at the end of the natural passage which seems to open up into
+this room. There appears to be a small grouping of those funny markings
+on the southern wall of the room in here, but as you study them a bit you
+still cant seem to make sense out of any of them. You notice a door at
+the other end of the room and a natural downgrade which goes into a room
+below.
+~
+0 520 0
+D3
+~
+~
+0 0 30403
+D2
+~
+~
+11 0 30405
+D5
+~
+~
+0 0 30406
+D1
+~
+~
+3 0 30410
+S
+#30405
+A small room~
+Intresting, you think, as walk into a small lounge. You wonder what this
+obvously man-made room is doing in such a natural looking cave. A few
+small tables are attached to the wall with benches lying on either side
+of the tables. Near the back of the room appears to be a square piece of
+corkwood attached to the wall with different papers attached to it by
+knives and such. The only exit lies back to the north.
+~
+0 33288 0
+D0
+~
+~
+0 0 30404
+S
+#30406
+A natural cave~
+As your feet touch the floor of this room, you can instantly tell this
+wasn't man-made. A few piles of straw lie away from each other against
+the north and west walls of the room. There are some bones on the floor
+and the smell in here easily identifies it as some strange animals hidden
+abode. There is also a natural rock formation artistically carved in
+formation of a fountain and appears to be gurgling natural spring waters.
+Aside from the way back up there is not much else in this room.
+~
+0 520 0
+D4
+~
+~
+0 0 30404
+D0
+~
+~
+11 0 30407
+D3
+~
+~
+11 0 30409
+S
+#30407
+A storage room~
+This room seems to be gloriously empty with the exception of a small both
+in the wall. A person is sitting behind the booth, writing out some paper
+work, and storing some gold pieces in the safe. The two exits consist of
+the one to the south, and the one to the west.
+~
+0 520 0
+D2
+~
+~
+0 0 30406
+D3
+~
+~
+0 0 30408
+S
+#30408
+A small library ~
+There appear to be a few book shelves along the far walls in this room,
+as well as many piles of books nearby it. In the center stands a small
+bookstand with a cloaked figure reading from a book. As you try to make
+eye contact with him you find your efforts are futile. Curious of this
+strange man you walk around him a few times. Unable to think of anything
+else to do, you walk out of the room.
+~
+0 536 0
+D1
+~
+~
+0 0 30407
+D2
+~
+~
+0 0 30409
+S
+#30409
+A small shop~
+A dwarf greets you with a grunt as you walk into the room. You stop and
+look around the room, glancing apon the different items on the walls. It
+dawns on you that this is probably a store. One item catches your eye and
+as you try to examine it, the clerk says 'only the things on this table
+are for sale', which annoys you to a great extent.
+~
+0 536 0
+D0
+~
+~
+0 0 30408
+D1
+~
+~
+0 0 30406
+S
+#30410
+A marble hallway~
+You arrive in a hallway that is carpeted and has marble walls. A very
+strange contrast to the passage you were just in. You are very curious to
+find out how it got here, or who put it here, the hallway continues to
+the east. There are doors to the west, north, and south.
+~
+0 520 0
+D3
+~
+~
+3 0 30404
+D2
+~
+~
+3 0 30411
+D0
+~
+~
+3 0 30412
+D1
+~
+~
+0 0 30413
+S
+#30411
+A small room~
+This room appears to be a small room with crates stacked against the
+walls. A few of the crates have strange markings on them,  but you don't
+recognize the symbol. satisfied, you turn back into the corridor.
+~
+0 520 0
+D0
+~
+~
+3 0 30410
+S
+#30412
+A small room~
+This room appears to be a small room with crates stacked against the
+walls. A few of the crates have strange markings on them,  but you don't
+recognize the symbol. satisfied, you turn back into the corridor.
+~
+0 520 0
+D2
+~
+~
+3 0 30410
+S
+#30413
+A marble hallway~
+The marble hallway seems to come to an end, however there is a staircase
+heading down.
+~
+0 520 0
+D5
+~
+~
+0 0 30414
+D3
+~
+~
+0 0 30410
+S
+#30414
+A small chamber~
+This room is cluttered with junk, papers litter the floor and a desk
+covered in papers and books rests in the corner.
+~
+0 520 0
+D4
+~
+~
+0 0 30413
+S
+#MOBILES
+#30400
+the box-man~
+Handy~
+There is a gnarly looking dwarf sitting behind a counter.
+~
+Here stand a filthy looking dwarf with an inordinant amound of scars all
+over his face. He snarls at you and asks if you plan on buying anything.
+~
+66 0 0 A 4
+50 -29 -29 50d8+1721 5d8+28
+-1 0 0 2
+7 7 4 0 1051648 0
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#OBJECTS
+#30400
+charter black hand faq~
+the charter of the Black Hand~
+A scroll bound with a thick black ribbon is here.
+~
+a charter of the Black Hand~
+12 0 1 0
+0 0 0 0
+5 1 1
+P
+book
+#30401
+scroll recall~
+A scroll of recall~
+A scroll of recall lies on the ground.
+~
+a scroll of recall~
+2 0 1 0
+20 42 0 0
+1 3000 0
+L
+1
+#30402
+board bh~
+a bulletin board~
+Several notes are pinned on to the wall here.
+~
+use~
+24 512 0 0
+0 0 0 0
+1000 0 0
+P
+board
+P
+board -guild=7 -remove=6 -read=1 -write=1
+#30403
+earring bh~
+an earring~
+An earring with a wrinkled hand lies here.
+~
+use~
+11 0 262145 0
+0 0 0 0
+1 10000 10000
+E
+black hand earring~
+~
+L
+15
+#30404
+atm bh~
+A piggy bank~
+A piggy bank lies here on the ground.
+~
+use~
+0 0 0 0
+0 0 0 0
+10000 0 0
+P
+atm_machine
+#ZONE
+#1000
+small lair~
+30415 30 2
+* AUTHOR: Dalamar
+M 0 30400 1 30409    the box-man (shop keeper)
+G 1 30401 999           Scroll of Recall
+G 2 30403 999           black hand earring
+X 0	1004	 1005	       remove board
+O 0 30402 10 30405    The board
+O 0 30404 1 30407    ATM
+L 0 30403 999           black hand earring limit
+S
+#SHOPS
+#30400
+999
+999
+0
+0
+0
+1
+1
+2
+11
+0
+0
+0
+%s You can't sell what you ain't got.~
+%s I just ain't got it.~
+%s Try somebody who cares.~
+%s Sorry, but I just can't afford that item at this time.~
+%s Be nice if you had the cash, bub.~
+%s Here's %d gold for your trade.~
+%s That'll be %d gold.~
+0
+0
+30400
+0
+30409
+8
+20
+0
+0
+#LAYOUT
+1000 1 100 100 167 165
+1001 1 254 112 325 190
+1002 1 252 313 327 396
+1003 1 258 510 321 578
+1004 1 258 654 321 719
+1005 1 386 652 436 718
+1006 1 495 422 560 488
+1007 1 372 409 445 487
+1008 1 376 282 448 361
+1009 1 493 287 561 371
+1010 1 265 757 315 807
+1011 1 398 773 448 823
+1012 1 135 756 185 806
+1013 1 267 908 317 958
+1014 1 367 923 417 973
+~
