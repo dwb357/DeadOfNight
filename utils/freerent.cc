@@ -28,7 +28,7 @@ typedef struct
 
 void freerent(const char* file);
 
-void main(int argc, char* argv[])
+int main(int argc, char* argv[])
 {
     while(*++argv)
 	freerent(*argv);

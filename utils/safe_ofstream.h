@@ -3,10 +3,12 @@
 
 #include <fstream.h>
 
+using namespace std;
+
 class safe_ofstream : public ofstream
 {
 public:
-    safe_ofstream(const char* name, int mode = ios::out, int prot = 0664);
+    safe_ofstream(const char* name, openmode mode = ios::out, int prot = 0664);
     ~safe_ofstream(void);
     
 private:

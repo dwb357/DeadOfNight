@@ -102,7 +102,7 @@ void equip(char_data* ch)
 {
     int		i;
     
-    if(find_loader == 0)
+    if(find_loader == (const char*) 0)
     {
 	loader_found = TRUE;
 	printf("%s\n", ch->name.data());
@@ -132,7 +132,7 @@ void show_equip(char_data* ch, const obj_data* obj, int indent)
     if(!obj)
 	return;
 
-    if(find_loader == 0 || find_loader == obj->loader)
+    if(find_loader == (const char*) 0 || find_loader == obj->loader)
     {
 	if(!loader_found)
 	{

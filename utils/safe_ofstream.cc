@@ -4,14 +4,14 @@
 #include <unistd.h>
 #include <string.h>
 
-safe_ofstream::safe_ofstream(const char* name, int mode, int prot)
+safe_ofstream::safe_ofstream(const char* name, openmode mode, int prot)
 : ofstream()
 {
     sprintf(temp_name, "%s+", name);
     strcpy(file_name, name);
     sprintf(back_name, "%s~", name);
 
-    open(temp_name, mode, prot);
+    open(temp_name, mode);
 }
 
 safe_ofstream::~safe_ofstream(void)
