@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/25 04:35:59 $
-*  $Revision: 1.157 $
+*  $Date: 1998/10/25 06:32:36 $
+*  $Revision: 1.158 $
 */
 
 #include "config.h"
@@ -830,7 +830,7 @@ void stop_fighting(struct char_data *ch)
     update_regens(ch, updateAll);
 }
 
-#define MAX_NPC_CORPSE_TIME 5
+#define MAX_NPC_CORPSE_TIME 3
 #define MAX_PC_CORPSE_TIME 15
 
 class corpse_timer : public object_event
