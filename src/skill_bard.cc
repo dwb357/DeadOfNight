@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/29 10:14:45 $
-*  $Revision: 1.71 $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.72 $
 */
 #include "system.h"
 
@@ -1241,6 +1241,7 @@ public:
                     FALSE, ch, 0, victim, TO_VICT);
 
             use_hp(victim, -hp);
+            update_pos(victim);
         } else if(!IS_PC(ch) && (victim == ch)) {
             //if mob is singing angel and is fully healed
             //wait a pulse, then stop singing
