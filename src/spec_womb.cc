@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/11/20 01:53:17 $
-*  $Revision: 1.23 $
+*  $Date: 1998/12/02 03:34:00 $
+*  $Revision: 1.24 $
 */
 #include "config.h"
 
@@ -31,6 +31,7 @@
 #include "periodic.h"
 
 #include <ctype.h>
+#include <map.h>
 
 #define	DEF_WOMB_COUNT	10
 
@@ -46,7 +47,7 @@ enum
     need_start = need_class | need_race | need_sex
     };
 
-const char* womb_states[] = 
+static const char* state_names[] = 
 {
     "class",
     "race",
@@ -54,56 +55,33 @@ const char* womb_states[] =
     "\n"
     };
 
-struct womb_state
-{
-    CHARACTER	id;
-    dword	state;
-};
+map<CHARACTER, dword>	womb_states;
 
-struct womb_info
-{
-    int		size;
-    womb_state	states[0];
-};
+void		add_womb(char_data* ch);
+void		remove_womb(char_data* ch);
 
-womb_info*	make_womb_info(int size, womb_info* old);
-womb_info*	add_womb(womb_info* info, char_data* ch);
-void		remove_womb(womb_info* info, char_data* ch);
-womb_state*	find_womb(womb_info* info, char_data* ch);
-int		womb_huh(womb_state* info, char_data* ch, 
-			 const char* cmd);
-void		womb_fetuses(womb_info* info, char_data* ch);
-int		womb_quit(womb_info* info, char_data* ch);
+int		womb_huh(char_data* ch, const char* cmd);
+void		womb_fetuses(char_data* ch);
+int		womb_quit(char_data* ch);
 
-void		womb_class(womb_state* info, char_data* ch, const char* cmd);
-void		womb_race(womb_state* info, char_data* ch, const char* cmd);
-void		womb_sex(womb_state* info, char_data* ch, const char* cmd);
-void		womb_done(womb_state* info, char_data* ch, const char* cmd);
-void		womb_status(womb_state* info, char_data* ch);
+void		womb_class(char_data* ch, const char* cmd);
+void		womb_race(char_data* ch, const char* cmd);
+void		womb_sex(char_data* ch, const char* cmd);
+void		womb_done(char_data* ch, const char* cmd);
+void		womb_status(char_data* ch);
 
 int womb(struct room_data* targ, char_data *ch,
 	 OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
-    womb_info*		info = (womb_info*) sp->extra;
-    womb_state*		state = 0;
-    
-    if(info && ch)
-	state = find_womb(info, ch);
-
     switch(type)
     {
-    case occurCreate:
-	sp->extra = (dword) make_womb_info(DEF_WOMB_COUNT, 0);
-	break;
 	
     case occurEnter:
 	if(!GET_CLASS(ch))
 	{
 	    print_log("%s enters the womb", GET_NAME(ch));
 
-	    info = add_womb(info, ch);
-	    sp->extra = (dword) info;
-	    state = find_womb(info, ch);
+	    add_womb(ch);
 	    
 	    /* everybody needs a title now and then */
 	    ch->title = ss_make("the unborn");
@@ -123,34 +101,33 @@ int womb(struct room_data* targ, char_data *ch,
 	    update_regens(ch, updateAll);
 
 	    /* show what they have yet to do (everything :) */
-	    womb_status(state, ch);
+	    womb_status(ch);
 	}
 	break;
 
     case occurHuh:
-	if(state)
-	    return womb_huh(state, ch, (char *) arg);
+	return womb_huh(ch, (char *) arg);
 	break;
 	
     case occurLeft:
-	remove_womb(info, ch);
+	remove_womb(ch);
 	break;
 
     case occurCommand:
 	switch(cmd)
 	{
 	case 59:		// list
-	    womb_fetuses(info, ch);
+	    womb_fetuses(ch);
 	    return 1;
 	    break;
 
 	case 73:		// quit, don't save if they aren't complete!
-	    return womb_quit(info, ch);
+	    return womb_quit(ch);
 	    break;
 
 	case 7:			// enter
 	case 103:		// leave
-	    womb_done(state, ch, (const char*) arg);
+	    womb_done(ch, (const char*) arg);
 	    return 1;
 	}
     }
@@ -158,115 +135,64 @@ int womb(struct room_data* targ, char_data *ch,
     return 0;
 }
 
-womb_info*	make_womb_info(int size, womb_info* old)
+void add_womb(char_data* ch)
 {
-    int		cnt;
-    
-    if(old)
-    {
-	if(size > old->size)
-	{
-	    cnt = sizeof(womb_info) + sizeof(womb_state) * size;
-	    old = (womb_info*) debug_realloc(old, cnt, 1);
-	    old->size = size;
-	}
-    }
-    else
-    {
-	cnt = sizeof(womb_info) + sizeof(womb_state) * size;
-	old = (womb_info*) debug_calloc(cnt, 1);
-	old->size = size;
-    }
-
-    return old;
+    womb_states[ch->Ident()] = need_start;
 }
 
-womb_info*	add_womb(womb_info* info, char_data* ch)
+void remove_womb(char_data* ch)
 {
-    int		i;
-    
-    for(i = 0 ; i < info->size ; ++i)
-    {
-	if(!info->states[i].id)
-	    break;
-    }
+    map<CHARACTER, dword>::iterator	it = womb_states.find(ch->Ident());
 
-    if(i >= info->size)
-	info = make_womb_info(info->size + 1, info);
-    
-    info->states[i].id = ch->Ident();
-    info->states[i].state = need_start;
-
-    return info;
+    if(it != womb_states.end())
+	womb_states.erase(it);
 }
 
-void		remove_womb(womb_info* info, char_data* ch)
-{
-    for(int i = 0 ; i < info->size ; ++i)
-    {
-	if(info->states[i].id == ch->Ident())
-	{
-	    info->states[i].id = 0;
-	    info->states[i].state = 0;
-	    break;
-	}
-    }
-}
-
-int womb_huh(womb_state* info, char_data* ch, const char* cmd)
+int womb_huh(char_data* ch, const char* cmd)
 {
     char	com[MAX_STRING_LENGTH];
     
     cmd = one_argument(cmd, com);
     
     if(is_abbrev(com, "class"))
-	womb_class(info, ch, cmd);
+	womb_class(ch, cmd);
     else if(is_abbrev(com, "race"))
-	womb_race(info, ch, cmd);
+	womb_race(ch, cmd);
     else if(is_abbrev(com, "sex"))
-	womb_sex(info, ch, cmd);
+	womb_sex(ch, cmd);
     else if(is_abbrev(com, "done"))
-	womb_done(info, ch, cmd);
+	womb_done(ch, cmd);
     else
 	return 0;
 
-    womb_status(info, ch);
+    womb_status(ch);
     
     return 1;
 }
 
-void womb_fetuses(womb_info* info, char_data* ch)
+void womb_fetuses(char_data* ch)
 {
-    int		count = 0;
-    
+    map<CHARACTER, dword>::const_iterator	it;
+
     print_ch(ch, "Name              State\n\r");
 
-    for(int i = 0 ; i < info->size ; ++i)
+    for(it = womb_states.begin() ; it != womb_states.end() ; it++)
     {
-	if(info->states[i].id)
-	{
-	    char_data*	who = FindChar(info->states[i].id);
-	    char*		name;
-	    char		buf[32];
+	char_data*	who = FindChar((*it).first);
+	char		buf[256];
 	    
-	    if(who)
-		name = GET_NAME(who);
-	    else
-	    {
-		sprintf(buf, "#%ld", info->states[i].id);
-		name = buf;
-	    }
-	    
-	    print_ch(ch, "%-15.15s %d\n\r", name, info->states[i].state);
+	sprintbit((*it).second, state_names, buf);
 
-	    count++;
-	}
+	if(who)
+	    print_ch(ch, "%-15.15s  %2d - %s\n\r",
+		     GET_NAME(who), (*it).second, buf);
+	else
+	    print_ch(ch, "#%-15ld  %2d - %s\n\r", 
+		     (*it).first, (*it).second, buf);
     }
-
-    print_ch(ch, "Using %d/%d slots\n\r", count, info->size);
 }
 
-int		womb_quit(womb_info* info, char_data* ch)
+int womb_quit(char_data* ch)
 {
     connected--;
 
@@ -283,7 +209,7 @@ int		womb_quit(womb_info* info, char_data* ch)
 }
 
 
-void	womb_class(womb_state* state, char_data* ch, const char* cmd)
+void	womb_class(char_data* ch, const char* cmd)
 {
     char		buf[256];
     
@@ -343,7 +269,7 @@ void	womb_class(womb_state* state, char_data* ch, const char* cmd)
 		if(clss == SHIFTER_LEVEL_IND)
 		{
 		    GET_RACE(ch) = RACE_LYCANTH;
-		    state->state &= ~need_race;
+		    womb_states[ch->Ident()] &= ~need_race;
 		}
 
 		GET_CLASS(ch) |= 1 << clss;
@@ -354,18 +280,18 @@ void	womb_class(womb_state* state, char_data* ch, const char* cmd)
 	} while(*cmd);
 
 	if(ch->clss)
-	    state->state &= ~need_class;
+	    womb_states[ch->Ident()] &= ~need_class;
     }
 }
 
-void	womb_race(womb_state* state, char_data* ch, const char* cmd)
+void	womb_race(char_data* ch, const char* cmd)
 {
     while(isspace(*cmd))
 	cmd++;
     
     if(!*cmd)
     {
-	if(state->state & need_race)
+	if(womb_states[ch->Ident()] & need_race)
 	{
 	    print_ch(ch, "You have not yet chosen a race\n\r");
 	}
@@ -399,31 +325,31 @@ void	womb_race(womb_state* state, char_data* ch, const char* cmd)
 	    int		race = (info - race_info);
 
 	    GET_RACE(ch) = race;
-	    state->state &= ~need_race;
+	    womb_states[ch->Ident()] &= ~need_race;
 
 	    if(race == RACE_LYCANTH)
 	    {
 		GET_CLASS(ch) |= CLASS_SHIFTER;
-		state->state &= ~need_class;
+		womb_states[ch->Ident()] &= ~need_class;
 	    }
 	    else if(GET_CLASS(ch) & CLASS_SHIFTER)
 	    {
 		GET_CLASS(ch) &= ~CLASS_SHIFTER;
 		if(!GET_CLASS(ch))
-		    state->state |= need_class;
+		    womb_states[ch->Ident()] |= need_class;
 	    }
 	}
     }
 }
 
-void	womb_sex(womb_state* state, char_data* ch, const char* cmd)
+void	womb_sex(char_data* ch, const char* cmd)
 {
     while(isspace(*cmd))
 	cmd++;
     
     if(!*cmd)
     {
-	if(state->state & need_sex)
+	if(womb_states[ch->Ident()] & need_sex)
 	{
 	    print_ch(ch, "You have not yet chosen a sex.\n\r");
 	}
@@ -435,12 +361,12 @@ void	womb_sex(womb_state* state, char_data* ch, const char* cmd)
     else if(is_abbrev(cmd, "male"))
     {
 	GET_SEX(ch) = SEX_MALE;
-	state->state &= ~need_sex;
+	womb_states[ch->Ident()] &= ~need_sex;
     }
     else if(is_abbrev(cmd, "female"))
     {
 	GET_SEX(ch) = SEX_FEMALE;
-	state->state &= ~need_sex;
+	womb_states[ch->Ident()] &= ~need_sex;
     }
     else
     {
@@ -449,9 +375,9 @@ void	womb_sex(womb_state* state, char_data* ch, const char* cmd)
     }
 }
 
-void womb_done(womb_state* state, char_data* ch, const char* cmd)
+void womb_done(char_data* ch, const char* cmd)
 {
-    if(state->state)
+    if(womb_states[ch->Ident()] != 0)
     {
 	print_ch(ch,"You aren't ready to go yet.\n\r");
     }
@@ -488,24 +414,12 @@ void womb_done(womb_state* state, char_data* ch, const char* cmd)
     }
 }
 
-void	womb_status(womb_state* state, char_data* ch)
+void	womb_status(char_data* ch)
 {
     if(!GET_CLASS(ch))
-	state->state |= need_class;
+	womb_states[ch->Ident()] |= need_class;
     
-    womb_class(state, ch, "");
-    womb_race(state, ch, "");
-    womb_sex(state, ch, "");
-}
-
-womb_state* find_womb(womb_info* info, char_data* ch)
-{
-    int		cnt;
-    womb_state*	state;
-    
-    for(cnt = info->size, state = info->states ; cnt > 0 ; cnt--, state++)
-	if(state->id == ch->Ident())
-	    return state;
-    
-    return 0;
+    womb_class(ch, "");
+    womb_race(ch, "");
+    womb_sex(ch, "");
 }
