@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:14 $
-*  $Revision: 1.10 $
+*  $Date: 1998/04/15 02:16:11 $
+*  $Revision: 1.11 $
  */
 
 #include <stdio.h>
@@ -214,6 +214,8 @@ void add_page(struct char_data* from, char* to, char* message)
 		ss_data(tok), message);
 	WriteToImmort(msg, 0);
 	to = 0;
+	ss_free(tok);
+	tok = 0;
     }
     else
     {
