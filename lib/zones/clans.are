@@ -1496,14 +1496,10 @@ D3
 ~
 ~
 0 0 7500
-D5
-~
-~
-0 0 7665
 S
 #7685
 Desert Island~
-You are standing on a desert island.  Inface, it looks exactly as a
+You are standing on a desert island.  Infact, it looks exactly as a
 desert island should.  There is a small palm tree in the center with
 exactly 2 coconuts on it.
 ~
@@ -2099,7 +2095,7 @@ A large fountain is here.
 P
 fountain
 #7619
-diablo clan board~
+board diablo clan~
 a bulletin board~
 A board labelled Clan Leaders Board is on the wall.
 ~
@@ -2161,7 +2157,7 @@ A
 L
 15
 #7624
-diablo member board~
+board diablo member~
 a bulletin board~
 A board labelled clan member to clan member is here.
 ~
@@ -2204,7 +2200,7 @@ downstream!).
 P
 fountain
 #7627
-sherwood tree board ~
+board sherwood tree~
 a bulletin board~
 A tree is here with messages posted to it.
 ~
@@ -2332,7 +2328,7 @@ A large message board hangs on the wall.
 P
 board
 #7639
-black hand board~
+board black hand~
 a bulletin board~
 A large board sits here, emblazoned with a black hand.
 ~
@@ -2352,7 +2348,7 @@ a small brass key~
 0 0 0 0
 1 0 0
 #7641
-board Lunarians~
+board lunarians~
 action~
 A board covered with mystical carvings hangs on one wall.
 ~
