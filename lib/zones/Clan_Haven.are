@@ -1213,7 +1213,7 @@ S
 #ZONE
 #30200
 Haven~
-30248 30 2
+30299 30 2
 * AUTHOR: Bhaaaaaaaaaaaaaal
 X 0     30200     30212          Remove Board
 O 0     30200     99     30212    Clan Board
@@ -1231,7 +1231,7 @@ G 1     30206     999          Blue Potion (heal)
 G 2     30207     999          Translucent Potion (refresh)
 G 3     30209     999          Recall Scroll
 M 0     30203     1     30220    Lirra (receptionist, level 25)
-L 0     1010     9999          charter load limit - so they can be made easily
+L 0     30010     9999          charter load limit - so they can be made easily
 D 0     30210     4     1    Door Up in 30210
 D 0     30211     5     1    Door Down - 30211
 S
