@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: sedmonds $
-*  $Date: 2001/10/05 06:32:18 $
-*  $Revision: 1.68 $
+*  $Date: 2001/10/06 08:38:55 $
+*  $Revision: 1.69 $
 */
 
 #include "config.h"
@@ -120,15 +120,12 @@ int hit_gain(struct char_data *ch)
     if(IS_NPC(ch))
     {
 	/* based on mob levels now bh */
-	gain = GET_MAX_LEVEL(ch) / 10;
-
-	if( MobVnum( ch ) == MOB_COCOON )
-	    gain = gain * 3 / 2;
+	gain = (GET_MAX_LEVEL(ch) + 9) / 10;
 
 	/* non-charmed, non-polies heal FAST */
 	if(!IS_AFFECTED(ch, AFF_CHARM) &&
 	   !IS_SET(ch->mob_act, ACT_POLYSELF))
-	    gain = 2 * gain;
+	    gain *= 2 * gain;
     }
     else
     {
@@ -141,17 +138,19 @@ int hit_gain(struct char_data *ch)
 	
 	/* Position calculations    */
 
-	switch (GET_POS(ch)) {
-	case POSITION_SLEEPING:
-	    gain = gain * 2;
-	    break;
-	case POSITION_RESTING:
-	    gain = gain * 3 / 2;
-	    break;
-	case POSITION_SITTING:
-	    gain = gain * 5 / 4;
-	    break;
-	}
+    }
+
+
+    switch (GET_POS(ch)) {
+      case POSITION_SLEEPING:
+        gain = gain * 2;
+        break;
+      case POSITION_RESTING:
+        gain = gain * 3 / 2;
+        break;
+      case POSITION_SITTING:
+        gain = gain * 5 / 4;
+        break;
     }
 
     if (GET_RACE(ch) == RACE_DWARF)
@@ -189,6 +188,10 @@ int hit_gain(struct char_data *ch)
 	else
 	    gain *= 2;
     }
+
+    if( MobVnum( ch ) == MOB_COCOON )
+      gain = gain * 3 / 2;
+
     
     return (gain);
 }
