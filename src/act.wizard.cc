@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:45 $
-*  $Revision: 1.184 $
+*  $Date: 2002/01/26 10:23:35 $
+*  $Revision: 1.185 $
 ************************************************************************* */
 
 #include "config.h"
@@ -60,6 +60,7 @@
 #include "find.h"
 #include "textfiles.h"
 #include "opinion.h"
+#include "CGuild.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -2183,490 +2184,493 @@ void trans_fights(char_data *old, char_data *to) {
 }
 
 void do_return(COMMAND_ARGS) {
-                  char_data *per;
-
-                  if (!ch->desc)
-                      return;
-
-                  if (!(per = pop_character(ch))) {
-                      send_to_char("Arglebargle, glop-glyf!?!\n\r", ch);
-                      return;
-                  }
-
-                  if (cmd>=0) {
-                      if(MobHasProc(per, liquid_proc))
-                          send_to_char("You solidify and return to your original form.\n\r", per);
-                      else if(MobHasProc(per, cocoon_proc))
-                          send_to_char("You come out of your regenerative cocoon.\n\r", per);
-                      else
-                          send_to_char("You return to your original form.\n\r", per);
-                  }
-
-                  if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
-
-                      if (affected_by_spell (ch, SKILL_SHIFT))
-                          affect_from_char (ch, SKILL_SHIFT);
-
-                      char_from_room(per);
-                      char_to_room(per, ch->in_room);
-
-                      per->flags = ch->flags;
-
-                      SwitchStuff(ch, per);
-
-                      if (cmd>=0) {
-                          if(MobHasProc(per, liquid_proc))
-                              act("$n begins to stir and solidify, reforming as $N.",TRUE,ch,0,per,TO_ROOM);
-                          else if(MobHasProc(per, cocoon_proc))
-                              act("$n liquifies and shifts, reforming as $N.",TRUE,ch,0,per,TO_ROOM);
-                          else
-                              act("$n turns liquid, and reforms as $N",TRUE,ch,0,per,TO_ROOM);
-                      }
-
-                      trans_fights(ch, per);
-
-                      extract_char(ch);
-                      do_save(per, "", 0);
-                  }
-
-                  WAIT_STATE(per, 18);
-              }
-
-              void do_force(COMMAND_ARGS) {
-                  descriptor_data *i;
-                  char_data *vict;
-                  char name[MAX_INPUT_LENGTH], to_force[MAX_INPUT_LENGTH];
-                  char buf[MAX_INPUT_LENGTH];
-
-                  if (IS_NPC(ch) && (cmd != 0))
-                      return;
-
-                  half_chop(argument, name, to_force);
-
-                  snprintf(buf, sizeof(buf), "$n has forced you to '%s'.", to_force);
-
-                  if (!*name || !*to_force)
-                      send_to_char("Who do you wish to force to do what?\n\r", ch);
-                  else if (*(to_force) == '!')
-                      send_to_char("You can't force someone to do that!\n\r", ch);
-                  else if (!str_cmp("all", name))	// force all
-                  {
-                      EACH_DESCRIPTOR(i) {
-                          if (i->character != ch && i->connected == CON_PLAYING) {
-                              vict = i->character;
-                              if ((GET_TRUST(ch) > GET_TRUST(vict))) {
-                                  act(buf, FALSE, ch, 0, vict, TO_VICT);
-                                  command_interpreter(vict, to_force, 1);
-                              }
-                          }
-                      }
-                      END;
-                      send_to_char("Ok.\n\r", ch);
-                  } else if(!str_cmp("room", name))	// force room
-                  {
-                      room_data*	rp = real_roomp(ch->in_room);
-
-                      if(!rp) {
-                          send_to_char("I haven't a clue where you are.\n\r", ch);
-                          return;
-                      }
-
-                      CHAR_IN_CHARLIST(vict, rp->people)
-                      if(IS_PC(vict) && GET_TRUST(ch) > GET_TRUST(vict)) {
-                          act(buf, FALSE, ch, 0, vict, TO_VICT);
-                          command_interpreter(vict, to_force, 1);
-                      }
-                      END;
-                      send_to_char("Ok.\n\r", ch);
-                  } else				// force <name>
-                  {
-                      if (!(vict = get_char_vis(ch, name)) ||
-                              (!IS_NPC(vict) && (!CAN_SEE(ch,vict))))
-                          send_to_char("No-one by that name here..\n\r", ch);
-                      else if ((GET_TRUST(ch) <= GET_TRUST(vict)))
-                          send_to_char("Oh no you don't!!\n\r", ch);
-                      else {
-                          act(buf, FALSE, ch, 0, vict, TO_VICT);
-                          command_interpreter(vict, to_force, 1);
-                          send_to_char("Ok.\n\r", ch);
-                      }
-                  }
-              }
-
-
-
-              void do_expset(COMMAND_ARGS) {
-                  char name[MAX_INPUT_LENGTH], parmstr[MAX_INPUT_LENGTH];
-                  char_data *mob;
-                  int parm;
-
-                  argument = one_argument(argument, name);
-                  argument = one_argument(argument, parmstr);
-
-                  parm = atoi(parmstr);
-
-                  if (!name[0] || !parmstr[0] || !strcmp(name,"help")) {
-                      send_to_char(" exp player value  adds on to players experience the amount of value.\n\r",ch);
-                      send_to_char(" exp amount will give you the current max.\n\r",ch);
-                      send_to_char(" exp auth will allow you to change the current max.\n\r", ch);
-                      return;
-                  } else if ((!strcmp(name,"auth")) && (GET_TRUST(ch) >= TRUST_LORD)) {
-                      MAX_EXP_REIMB = parm;
-                      print_ch(ch,"Max exp reimb set to %d. \n\r",MAX_EXP_REIMB);
-                      return;
-                  } else if (!strcmp(name,"amount")) {
-                      print_ch(ch,"Max exp reimb is %d. \n\r",MAX_EXP_REIMB);
-                      return;
-                  }
-
-                  if (((mob = get_char_vis(ch, name)) == NULL) || (!CAN_SEE(ch,mob))) {
-                      send_to_char("That player is not around \n\r",ch);
-                      return;
-                  }
-
-                  if (!IS_PC(mob)) {
-                      send_to_char("Only players need to be reimbursed \n\r",ch);
-                      return;
-                  }
-
-                  if (parm > MAX_EXP_REIMB) {
-                      send_to_char("Value is too high. \n\r",ch);
-                      return;
-                  }
-
-                  if ((GET_EXP(mob) += parm) >= 150000000) {
-                      send_to_char("That character doesn't need reimbursing! \n\r",ch);
-                      GET_EXP(mob) -= parm;
-                  } else
-                      send_to_char("Done \n\r",ch);
-
-                  if (GET_EXP(mob)<0)
-                      GET_EXP(mob)=0;
-              }
-
-
-              void do_csocket(COMMAND_ARGS) {
-                  int i;
-                  descriptor_data *d;
-
-                  i = 0;
-                  if(!scan_number(argument, &i))
-                      send_to_char("You must supply a number that's in the users list.\n\r",
-                                   ch);
-                  else if (i <= 0)
-                      send_to_char("Number must be greater than 0.\n\r", ch);
-                  else {
-                      EACH_DESCRIPTOR(d) {
-                          if (d->descriptor == i) {
-                              if((d->character) && GET_TRUST(ch) < GET_TRUST(d->character))
-                                  send_to_char("No, that's violent.\n\r", ch);
-                              else {
-                                  print_see_log(ch, "CSOCKET: %s.", GET_NAME(ch));
-                                  close_socket(d);
-                              }
-
-                              return;
-                          }
-                      }
-                      END;
-
-                      send_to_char("Sorry, I couldn't find that socket.\n\r", ch);
-                  }
-              }
-
-
-              void do_freeze(COMMAND_ARGS) {
-                  char_data *mob;
-                  char name[MAX_INPUT_LENGTH],*arg2;
-
-                  arg2 = one_argument(argument, name);
-                  if (!(mob=get_char_vis(ch,name)))
-                      send_to_char("You can't seem to find anyone by that name!\n\r",ch);
-                  else if (GET_TRUST(mob)>=GET_TRUST(ch))
-                      send_to_char("I don't think so!\n\r",ch);
-                  else if(mob->freeze) {
-                      send_to_char("Unfrozen.\n\r",ch);
-                      mob->freeze=0;
-                  } else {
-                      mob->freeze=1;
-                      send_to_char("Frozen. (freeze again to unfreeze)\n\r",ch);
-                  }
-              }
-
-
-              void do_zreset(COMMAND_ARGS) {
-                  int z, i;
-
-                  z = atoi(argument);
-
-                  if (z == -1)
-                      for (i = 0; i < (int) zone_table.size() ; i++)
-                          reset_zone(i, 0);
-                  else if (z >= 0 && z < (int) zone_table.size())
-                      reset_zone(z, 0);
-                  else {
-                      send_to_char("That's not a real zone.\n\r", ch);
-                      return;
-                  }
-                  send_to_char("The zone is now loaded and reset.\n\r", ch);
-              }
-
-
-              void do_make(COMMAND_ARGS) {
-                  char_data *mob;
-                  obj_data *obj;
-                  char type[MAX_INPUT_LENGTH], num[MAX_INPUT_LENGTH], fname[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH];
-                  int number;
-
-                  if (IS_NPC(ch))
-                      return;
-
-                  argument = one_argument(argument, type);
-
-                  only_argument(argument, num);
-                  if (isdigit(*num))
-                      number = atoi(num);
-                  else
-                      number = -1;
-
-                  if (is_abbrev(type, "mobile")) {
-                      if (number<0)
-                          number = mob_index.lookup(num);
-                      else
-                          number = real_mobile(number);
-
-                      if ( number<0) {
-                          send_to_char("There is no such monster.\n\r", ch);
-                          return;
-                      }
-
-                      if(!(mob = make_mobile(number, REAL))) {
-                          send_to_char("Internal Errors Occured\n\r", ch);
-                          return;
-                      }
-                      char_to_room(mob, ch->in_room);
-
-                      act("$n has summoned $N from the ether!", FALSE, ch, 0, mob, TO_ROOM);
-                      act("You load $N.", FALSE, ch, 0, mob, TO_CHAR);
-
-                  } else if (is_abbrev(type, "object")) {
-                      if (number<0)
-                          number = obj_index.lookup(num);
-                      else
-                          number = real_object(number);
-
-                      if ( number<0) {
-                          send_to_char("There is no such object.\n\r", ch);
-                          return;
-                      }
-
-                      switch(virt_object(number)) {
-                          /* IMP BOARD */
-                      case 3095:
-
-                          /* SILVER LONG SWORDS */
-                      case 24000:
-                      case 24001:
-                      case 24002:
-                      case 24003:
-                      case 24004:
-                      case 24005:
-                      case 24006:
-                      case 24007:
-                      case 24008:
-                      case 24009:
-                      case 24010:
-                      case 29000:
-
-                          if (GET_TRUST(ch)< TRUST_LORD) {
-                              send_to_char("*cackle*  Your not an IMP!\n\r", ch);
-                              return;
-                          }
-                          break;
-
-                          /* DWB PERSONAL ITEMS */
-                      case 32000:
-                          if(GET_TRUST(ch) < MAX_TRUST) {
-                              send_to_char("Better luck next time!\n\r", ch);
-                              return;
-                          }
-                      }
-                      if(((obj_index[number].number>=obj_index[number].limit)
-                              || (obj_index[number].limit < 0))
-                              && (GET_TRUST(ch) < TRUST_GOD)) {
-                          send_to_char("It takes REAL power to make non-loading items\n\r",
-                                       ch);
-                          return;
-                      }
-
-                      if(!(obj = make_object(number, REAL))) {
-                          send_to_char("Internal Errors Occured.\n\r", ch);
-                          return;
-                      }
-
-                      obj_to_char(obj, ch);
-                      act("$n grabs $p from nothingness!", FALSE, ch, obj, 0, TO_ROOM);
-                      act("You now have $p.", FALSE, ch, obj, 0, TO_CHAR);
-                  } else if (is_abbrev(type, "room")) {
-                      int	start, end;
-
-                      if (GET_TRUST(ch) < TRUST_CREATOR)
-                          return;
-
-                      switch (sscanf(num, "%d %d %s", &start, &end, fname)) {
-                      case 3:			/* 2 numbers and a filename */
-                          RoomLoad(ch, start, end, fname);
-                          break;
-                      case 2:			/* we got both numbers */
-                          RoomLoad(ch, start, end, GET_NAME(ch));
-                          break;
-                      case 1:			/* we only got one, load it */
-                          RoomLoad(ch, start, start, GET_NAME(ch));
-                          break;
-                      default:
-                          send_to_char("Load? Fine!  Load we must, But what?\n\r", ch);
-                          break;
-                      }
-                  } else if (is_abbrev(type, "file")) {
-                      if (GET_TRUST(ch) < TRUST_LORD) {
-                          send_to_char("Sorry, you cannot do this.\n\r", ch);
-                          return;
-                      }
-
-                      if(!*num) {
-                          print_ch(ch, "Usage: load file <filename>\n\r"
-                                   "  where <filename> is one of these: actions, motd, help, "
-                                   "helptable, info,\n\r  credits, message, news, policy, "
-                                   "greeting, or poses\n\r");
-                          return;
-                      }
-
-                      if(is_abbrev(num, "actions") || is_abbrev(num, "socials")) {
-                          boot_social_messages();
-                          send_to_char("Actions/Socials re-loaded.\n\r", ch);
-                      } else if(is_abbrev(num, "motd")) {
-                          motd.load(MOTD_FILE);
-                          motd_time = file_mtime(MOTD_FILE);
-                          send_to_char("MOTD re-loaded.\n\r", ch);
-                      } else if(is_abbrev(num, "imotd")) {
-                          imotd.load(IMOTD_FILE);
-                          imotd_time = file_mtime(IMOTD_FILE);
-                          send_to_char("IMOTD re-loaded.\n\r", ch);
-                      } else if(is_abbrev(num, "help")) {
-                          help.load(HELP_PAGE_FILE);
-                          send_to_char("Help re-loaded.\n\r", ch);
-                      } else if(is_abbrev(num, "helptable")) {
-                          delete_help_index();
-                          build_help_index();
-                          send_to_char("Help Table Reloaded\n\r", ch);
-                      } else if(is_abbrev(num, "credits")) {
-                          credits.load(CREDITS_FILE);
-                          send_to_char("Credits re-loaded.\n\r", ch);
-                      } else if(is_abbrev(num, "info")) {
-                          info.load(INFO_FILE);
-                          send_to_char("Info re-loaded.\n\r", ch);
-                      } else if(is_abbrev(num, "message")) {
-                          load_messages();
-                          send_to_char("Messages re-loaded.\n\r", ch);
-                      } else if(is_abbrev(num, "news")) {
-                          news.load(NEWS_FILE);
-                          send_to_char("News re-loaded.\n\r", ch);
-                      } else if(is_abbrev(num, "policy")) {
-                          policy.load(POLICY_FILE);
-                          send_to_char("Policy re-loaded.\n\r", ch);
-                      } else if(is_abbrev(num, "poses")) {
-                          boot_pose_messages();
-                          send_to_char("Poses re-loaded.\n\r", ch);
-                      } else if(is_abbrev(num, "greeting")) {
-                          greeting.load(GREETING);
-                          send_to_char("Greeting re-loaded.\n\r", ch);
-                      } else
-                          send_to_char("I don't recognize that name.\n\r", ch);
-                  } else if(is_abbrev(type, "player")) {
-                      char_data* victim;
-
-                      if(GET_TRUST(ch) < TRUST_IMP) {
-                          send_to_char("You want a player loaded, go log him in...\n\r", ch);
-                          return;
-                      }
-
-                      if(!*num) {
-                          send_to_char("Load who?\n\r", ch);
-                          return;
-                      }
-
-                      if((victim = get_player(NULL, num)) != 0) {
-                          send_to_char("That would be bad.  They're already playing.\n\r",
-                                       ch);
-                          send_to_char("You feel a cold chill up your spine.\n\r", victim);
-                          return;
-                      }
-
-                      if(!(victim = LoadChar(0, num, READ_ALL))) {
-                          send_to_char("No player by that name.\n\r", ch);
-                          return;
-                      }
-
-                      char_to_world(victim);
-
-                      char_to_room(victim, ch->in_room);
-
-                      act("You wave your hands and out of the smoke steps $N!",
-                          TRUE, ch, 0, victim, TO_CHAR);
-                      act("$n waves $s hands and out of the smoke steps $N!",
-                          TRUE, ch, 0, victim, TO_ROOM);
-                  } else {
-                      strncpy(buf, "Usage: load (object|mobile) (number|name)\n\r"
-                              "       load room start [end [filename]]\n\r",sizeof(buf));
-                      if(GET_TRUST(ch) > TRUST_GRGOD)
-                          strncat(buf, "       load file <filename>\n\r",sizeof(buf));
-                      if(GET_TRUST(ch) > TRUST_LORD)
-                          strncat(buf, "       load player <player_name>\n\r",sizeof(buf));
-                      send_to_char(buf, ch);
-                  }
-              }
-
-
-
-              static void purge_one_room(int rnum, room_data *rp, int *range) {
-                  char_data	*ch;
-                  obj_data	*obj;
-
-                  if (rnum==0 ||		/* purge the void?  I think not */
-                          rnum < range[0] || rnum > range[1])
-                      return;
-
-                  while(!rp->people.empty()) {
-                      ch = FindChar(rp->people.back());
-                      if (ch) {
-                          send_to_char("A god strikes the heavens making the ground around you erupt into a\n\r", ch);
-                          send_to_char("fluid fountain boiling into the ether.  All that's left is the Void\n\r.", ch);
-                          char_from_room(ch);
-                          char_to_room(ch, ROOM_NULL);	/* send character to the void */
-                          do_look(ch, "", 15);
-                          act("$n tumbles into the Void.", TRUE, ch, 0, 0, TO_ROOM);
-                      } else {
-                          print_log("Bad stuff happening in purge_one_room with people");
-                          rp->people.pop_back();
-                      }
-                  }
-
-                  while (!rp->contents.empty()) {
-                      obj = FindObject(rp->contents.back());
-                      if (obj) {
-                          obj_from_room(obj);
-                          obj_to_room(obj, ROOM_NULL);	/* send item to the void */
-                      } else {
-                          print_log("Bad stuff happening in purge_one_room with contents");
-                          rp->contents.pop_back();
-                      }
-                  }
-
-                  completely_cleanout_room(rp); /* clear out the pointers */
-                  room_remove(rnum);
-              }
-
-              void purge_char(char_data* vict);
+    char_data *per;
+
+    if (!ch->desc)
+	return;
+
+    if (!(per = pop_character(ch))) {
+	send_to_char("Arglebargle, glop-glyf!?!\n\r", ch);
+	return;
+    }
+
+    if (cmd>=0) {
+	if(MobHasProc(per, liquid_proc))
+	    send_to_char("You solidify and return to your original form.\n\r", per);
+	else if(MobHasProc(per, cocoon_proc))
+	    send_to_char("You come out of your regenerative cocoon.\n\r", per);
+	else
+	    send_to_char("You return to your original form.\n\r", per);
+    }
+
+    if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
+
+	if (affected_by_spell (ch, SKILL_SHIFT))
+	    affect_from_char (ch, SKILL_SHIFT);
+
+	char_from_room(per);
+	char_to_room(per, ch->in_room);
+
+	per->flags = ch->flags;
+
+	SwitchStuff(ch, per);
+
+	if (cmd>=0) {
+	    if(MobHasProc(per, liquid_proc))
+		act("$n begins to stir and solidify, reforming as $N.",TRUE,ch,0,per,TO_ROOM);
+	    else if(MobHasProc(per, cocoon_proc))
+		act("$n liquifies and shifts, reforming as $N.",TRUE,ch,0,per,TO_ROOM);
+	    else
+		act("$n turns liquid, and reforms as $N",TRUE,ch,0,per,TO_ROOM);
+	}
+
+	trans_fights(ch, per);
+
+	extract_char(ch);
+	do_save(per, "", 0);
+    }
+
+    WAIT_STATE(per, 18);
+}
+
+void do_force(COMMAND_ARGS) {
+    descriptor_data *i;
+    char_data *vict;
+    char name[MAX_INPUT_LENGTH], to_force[MAX_INPUT_LENGTH];
+    char buf[MAX_INPUT_LENGTH];
+
+    if (IS_NPC(ch) && (cmd != 0))
+	return;
+
+    half_chop(argument, name, to_force);
+
+    snprintf(buf, sizeof(buf), "$n has forced you to '%s'.", to_force);
+
+    if (!*name || !*to_force)
+	send_to_char("Who do you wish to force to do what?\n\r", ch);
+    else if (*(to_force) == '!')
+	send_to_char("You can't force someone to do that!\n\r", ch);
+    else if (!str_cmp("all", name))	// force all
+    {
+	EACH_DESCRIPTOR(i) {
+	    if (i->character != ch && i->connected == CON_PLAYING) {
+		vict = i->character;
+		if ((GET_TRUST(ch) > GET_TRUST(vict))) {
+		    act(buf, FALSE, ch, 0, vict, TO_VICT);
+		    command_interpreter(vict, to_force, 1);
+		}
+	    }
+	}
+	END;
+	send_to_char("Ok.\n\r", ch);
+    } else if(!str_cmp("room", name))	// force room
+    {
+	room_data*	rp = real_roomp(ch->in_room);
+
+	if(!rp) {
+	    send_to_char("I haven't a clue where you are.\n\r", ch);
+	    return;
+	}
+
+	CHAR_IN_CHARLIST(vict, rp->people)
+	    if(IS_PC(vict) && GET_TRUST(ch) > GET_TRUST(vict)) {
+		act(buf, FALSE, ch, 0, vict, TO_VICT);
+		command_interpreter(vict, to_force, 1);
+	    }
+	END;
+	send_to_char("Ok.\n\r", ch);
+    } else				// force <name>
+    {
+	if (!(vict = get_char_vis(ch, name)) ||
+	    (!IS_NPC(vict) && (!CAN_SEE(ch,vict))))
+	    send_to_char("No-one by that name here..\n\r", ch);
+	else if ((GET_TRUST(ch) <= GET_TRUST(vict)))
+	    send_to_char("Oh no you don't!!\n\r", ch);
+	else {
+	    act(buf, FALSE, ch, 0, vict, TO_VICT);
+	    command_interpreter(vict, to_force, 1);
+	    send_to_char("Ok.\n\r", ch);
+	}
+    }
+}
+
+
+
+void do_expset(COMMAND_ARGS) {
+    char name[MAX_INPUT_LENGTH], parmstr[MAX_INPUT_LENGTH];
+    char_data *mob;
+    int parm;
+
+    argument = one_argument(argument, name);
+    argument = one_argument(argument, parmstr);
+
+    parm = atoi(parmstr);
+
+    if (!name[0] || !parmstr[0] || !strcmp(name,"help")) {
+	send_to_char(" exp player value  adds on to players experience the amount of value.\n\r",ch);
+	send_to_char(" exp amount will give you the current max.\n\r",ch);
+	send_to_char(" exp auth will allow you to change the current max.\n\r", ch);
+	return;
+    } else if ((!strcmp(name,"auth")) && (GET_TRUST(ch) >= TRUST_LORD)) {
+	MAX_EXP_REIMB = parm;
+	print_ch(ch,"Max exp reimb set to %d. \n\r",MAX_EXP_REIMB);
+	return;
+    } else if (!strcmp(name,"amount")) {
+	print_ch(ch,"Max exp reimb is %d. \n\r",MAX_EXP_REIMB);
+	return;
+    }
+
+    if (((mob = get_char_vis(ch, name)) == NULL) || (!CAN_SEE(ch,mob))) {
+	send_to_char("That player is not around \n\r",ch);
+	return;
+    }
+
+    if (!IS_PC(mob)) {
+	send_to_char("Only players need to be reimbursed \n\r",ch);
+	return;
+    }
+
+    if (parm > MAX_EXP_REIMB) {
+	send_to_char("Value is too high. \n\r",ch);
+	return;
+    }
+
+    if ((GET_EXP(mob) += parm) >= 150000000) {
+	send_to_char("That character doesn't need reimbursing! \n\r",ch);
+	GET_EXP(mob) -= parm;
+    } else
+	send_to_char("Done \n\r",ch);
+
+    if (GET_EXP(mob)<0)
+	GET_EXP(mob)=0;
+}
+
+
+void do_csocket(COMMAND_ARGS) {
+    int i;
+    descriptor_data *d;
+
+    i = 0;
+    if(!scan_number(argument, &i))
+	send_to_char("You must supply a number that's in the users list.\n\r",
+		     ch);
+    else if (i <= 0)
+	send_to_char("Number must be greater than 0.\n\r", ch);
+    else {
+	EACH_DESCRIPTOR(d) {
+	    if (d->descriptor == i) {
+		if((d->character) && GET_TRUST(ch) < GET_TRUST(d->character))
+		    send_to_char("No, that's violent.\n\r", ch);
+		else {
+		    print_see_log(ch, "CSOCKET: %s.", GET_NAME(ch));
+		    close_socket(d);
+		}
+
+		return;
+	    }
+	}
+	END;
+
+	send_to_char("Sorry, I couldn't find that socket.\n\r", ch);
+    }
+}
+
+
+void do_freeze(COMMAND_ARGS) {
+    char_data *mob;
+    char name[MAX_INPUT_LENGTH],*arg2;
+
+    arg2 = one_argument(argument, name);
+    if (!(mob=get_char_vis(ch,name)))
+	send_to_char("You can't seem to find anyone by that name!\n\r",ch);
+    else if (GET_TRUST(mob)>=GET_TRUST(ch))
+	send_to_char("I don't think so!\n\r",ch);
+    else if(mob->freeze) {
+	send_to_char("Unfrozen.\n\r",ch);
+	mob->freeze=0;
+    } else {
+	mob->freeze=1;
+	send_to_char("Frozen. (freeze again to unfreeze)\n\r",ch);
+    }
+}
+
+
+void do_zreset(COMMAND_ARGS) {
+    int z, i;
+
+    z = atoi(argument);
+
+    if (z == -1)
+	for (i = 0; i < (int) zone_table.size() ; i++)
+	    reset_zone(i, 0);
+    else if (z >= 0 && z < (int) zone_table.size())
+	reset_zone(z, 0);
+    else {
+	send_to_char("That's not a real zone.\n\r", ch);
+	return;
+    }
+    send_to_char("The zone is now loaded and reset.\n\r", ch);
+}
+
+
+void do_make(COMMAND_ARGS) {
+    char_data *mob;
+    obj_data *obj;
+    char type[MAX_INPUT_LENGTH], num[MAX_INPUT_LENGTH], fname[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH];
+    int number;
+
+    if (IS_NPC(ch))
+	return;
+
+    argument = one_argument(argument, type);
+
+    only_argument(argument, num);
+    if (isdigit(*num))
+	number = atoi(num);
+    else
+	number = -1;
+
+    if (is_abbrev(type, "mobile")) {
+	if (number<0)
+	    number = mob_index.lookup(num);
+	else
+	    number = real_mobile(number);
+
+	if ( number<0) {
+	    send_to_char("There is no such monster.\n\r", ch);
+	    return;
+	}
+
+	if(!(mob = make_mobile(number, REAL))) {
+	    send_to_char("Internal Errors Occured\n\r", ch);
+	    return;
+	}
+	char_to_room(mob, ch->in_room);
+
+	act("$n has summoned $N from the ether!", FALSE, ch, 0, mob, TO_ROOM);
+	act("You load $N.", FALSE, ch, 0, mob, TO_CHAR);
+
+    } else if (is_abbrev(type, "object")) {
+	if (number<0)
+	    number = obj_index.lookup(num);
+	else
+	    number = real_object(number);
+
+	if ( number<0) {
+	    send_to_char("There is no such object.\n\r", ch);
+	    return;
+	}
+
+	switch(virt_object(number)) {
+	    /* IMP BOARD */
+	case 3095:
+
+	    /* SILVER LONG SWORDS */
+	case 24000:
+	case 24001:
+	case 24002:
+	case 24003:
+	case 24004:
+	case 24005:
+	case 24006:
+	case 24007:
+	case 24008:
+	case 24009:
+	case 24010:
+	case 29000:
+
+	    if (GET_TRUST(ch)< TRUST_LORD) {
+		send_to_char("*cackle*  Your not an IMP!\n\r", ch);
+		return;
+	    }
+	    break;
+
+	    /* DWB PERSONAL ITEMS */
+	case 32000:
+	    if(GET_TRUST(ch) < MAX_TRUST) {
+		send_to_char("Better luck next time!\n\r", ch);
+		return;
+	    }
+	}
+	if(((obj_index[number].number>=obj_index[number].limit)
+	    || (obj_index[number].limit < 0))
+	   && (GET_TRUST(ch) < TRUST_GOD)) {
+	    send_to_char("It takes REAL power to make non-loading items\n\r",
+			 ch);
+	    return;
+	}
+
+	if(!(obj = make_object(number, REAL))) {
+	    send_to_char("Internal Errors Occured.\n\r", ch);
+	    return;
+	}
+
+	obj_to_char(obj, ch);
+	act("$n grabs $p from nothingness!", FALSE, ch, obj, 0, TO_ROOM);
+	act("You now have $p.", FALSE, ch, obj, 0, TO_CHAR);
+    } else if (is_abbrev(type, "room")) {
+	int	start, end;
+
+	if (GET_TRUST(ch) < TRUST_CREATOR)
+	    return;
+
+	switch (sscanf(num, "%d %d %s", &start, &end, fname)) {
+	case 3:			/* 2 numbers and a filename */
+	    RoomLoad(ch, start, end, fname);
+	    break;
+	case 2:			/* we got both numbers */
+	    RoomLoad(ch, start, end, GET_NAME(ch));
+	    break;
+	case 1:			/* we only got one, load it */
+	    RoomLoad(ch, start, start, GET_NAME(ch));
+	    break;
+	default:
+	    send_to_char("Load? Fine!  Load we must, But what?\n\r", ch);
+	    break;
+	}
+    } else if (is_abbrev(type, "file")) {
+	if (GET_TRUST(ch) < TRUST_LORD) {
+	    send_to_char("Sorry, you cannot do this.\n\r", ch);
+	    return;
+	}
+
+	if(!*num) {
+	    print_ch(ch, "Usage: load file <filename>\n\r"
+		     "  where <filename> is one of these: actions, motd, help, "
+		     "helptable, info,\n\r  credits, message, news, policy, "
+		     "greeting, or poses\n\r");
+	    return;
+	}
+
+	if(is_abbrev(num, "actions") || is_abbrev(num, "socials")) {
+	    boot_social_messages();
+	    send_to_char("Actions/Socials re-loaded.\n\r", ch);
+	} else if(is_abbrev(num, "motd")) {
+	    motd.load(MOTD_FILE);
+	    motd_time = file_mtime(MOTD_FILE);
+	    send_to_char("MOTD re-loaded.\n\r", ch);
+	} else if(is_abbrev(num, "imotd")) {
+	    imotd.load(IMOTD_FILE);
+	    imotd_time = file_mtime(IMOTD_FILE);
+	    send_to_char("IMOTD re-loaded.\n\r", ch);
+	} else if(is_abbrev(num, "help")) {
+	    help.load(HELP_PAGE_FILE);
+	    send_to_char("Help re-loaded.\n\r", ch);
+	} else if(is_abbrev(num, "helptable")) {
+	    delete_help_index();
+	    build_help_index();
+	    send_to_char("Help Table Reloaded\n\r", ch);
+	} else if(is_abbrev(num, "credits")) {
+	    credits.load(CREDITS_FILE);
+	    send_to_char("Credits re-loaded.\n\r", ch);
+	} else if(is_abbrev(num, "info")) {
+	    info.load(INFO_FILE);
+	    send_to_char("Info re-loaded.\n\r", ch);
+	} else if(is_abbrev(num, "message")) {
+	    load_messages();
+	    send_to_char("Messages re-loaded.\n\r", ch);
+	} else if(is_abbrev(num, "news")) {
+	    news.load(NEWS_FILE);
+	    send_to_char("News re-loaded.\n\r", ch);
+	} else if(is_abbrev(num, "policy")) {
+	    policy.load(POLICY_FILE);
+	    send_to_char("Policy re-loaded.\n\r", ch);
+	} else if(is_abbrev(num, "poses")) {
+	    boot_pose_messages();
+	    send_to_char("Poses re-loaded.\n\r", ch);
+	} else if(is_abbrev(num, "greeting")) {
+	    greeting.load(GREETING);
+	    send_to_char("Greeting re-loaded.\n\r", ch);
+	} else if(is_abbrev(num, "guilds")) {
+	    CGuild::InitGuilds();
+	    send_to_char("Guilds re-loaded.\n\r", ch);
+	} else
+	    send_to_char("I don't recognize that name.\n\r", ch);
+    } else if(is_abbrev(type, "player")) {
+	char_data* victim;
+
+	if(GET_TRUST(ch) < TRUST_IMP) {
+	    send_to_char("You want a player loaded, go log him in...\n\r", ch);
+	    return;
+	}
+
+	if(!*num) {
+	    send_to_char("Load who?\n\r", ch);
+	    return;
+	}
+
+	if((victim = get_player(NULL, num)) != 0) {
+	    send_to_char("That would be bad.  They're already playing.\n\r",
+			 ch);
+	    send_to_char("You feel a cold chill up your spine.\n\r", victim);
+	    return;
+	}
+
+	if(!(victim = LoadChar(0, num, READ_ALL))) {
+	    send_to_char("No player by that name.\n\r", ch);
+	    return;
+	}
+
+	char_to_world(victim);
+
+	char_to_room(victim, ch->in_room);
+
+	act("You wave your hands and out of the smoke steps $N!",
+	    TRUE, ch, 0, victim, TO_CHAR);
+	act("$n waves $s hands and out of the smoke steps $N!",
+	    TRUE, ch, 0, victim, TO_ROOM);
+    } else {
+	strncpy(buf, "Usage: load (object|mobile) (number|name)\n\r"
+		"       load room start [end [filename]]\n\r",sizeof(buf));
+	if(GET_TRUST(ch) > TRUST_GRGOD)
+	    strncat(buf, "       load file <filename>\n\r",sizeof(buf));
+	if(GET_TRUST(ch) > TRUST_LORD)
+	    strncat(buf, "       load player <player_name>\n\r",sizeof(buf));
+	send_to_char(buf, ch);
+    }
+}
+
+
+
+static void purge_one_room(int rnum, room_data *rp, int *range) {
+    char_data	*ch;
+    obj_data	*obj;
+
+    if (rnum==0 ||		/* purge the void?  I think not */
+	rnum < range[0] || rnum > range[1])
+	return;
+
+    while(!rp->people.empty()) {
+	ch = FindChar(rp->people.back());
+	if (ch) {
+	    send_to_char("A god strikes the heavens making the ground around you erupt into a\n\r", ch);
+	    send_to_char("fluid fountain boiling into the ether.  All that's left is the Void\n\r.", ch);
+	    char_from_room(ch);
+	    char_to_room(ch, ROOM_NULL);	/* send character to the void */
+	    do_look(ch, "", 15);
+	    act("$n tumbles into the Void.", TRUE, ch, 0, 0, TO_ROOM);
+	} else {
+	    print_log("Bad stuff happening in purge_one_room with people");
+	    rp->people.pop_back();
+	}
+    }
+
+    while (!rp->contents.empty()) {
+	obj = FindObject(rp->contents.back());
+	if (obj) {
+	    obj_from_room(obj);
+	    obj_to_room(obj, ROOM_NULL);	/* send item to the void */
+	} else {
+	    print_log("Bad stuff happening in purge_one_room with contents");
+	    rp->contents.pop_back();
+	}
+    }
+
+    completely_cleanout_room(rp); /* clear out the pointers */
+    room_remove(rnum);
+}
+
+void purge_char(char_data* vict);
 
 /* clean a room of all mobiles and objects */
 void do_purge(COMMAND_ARGS) {
@@ -2760,13 +2764,13 @@ void do_purge(COMMAND_ARGS) {
                 FALSE, ch, 0, 0, TO_ROOM);
 
         CHAR_IN_CHARLIST(vict, real_roomp(ch->in_room)->people)
-        if(!IS_PC(vict))
-            purge_char(vict);
+	    if(!IS_PC(vict))
+		purge_char(vict);
         END;
 
         OBJ_IN_OBJLIST(obj, real_roomp(ch->in_room)->contents)
-        if(!IS_OBJ_STAT(obj, ITEM_NOPURGE) || all)
-            extract_obj(obj);
+	    if(!IS_OBJ_STAT(obj, ITEM_NOPURGE) || all)
+		extract_obj(obj);
         END;
 
         send_to_room("The world is cleaner.\n\r", ch->in_room);
@@ -2791,23 +2795,23 @@ struct class_info {
 ;
 
 const class_info class_info[] = {				// str int wis dex con
-                                    {
-                                        CLASS_MAGIC_USER,	{   5,	1,  3,  2,  4	}
-                                    },
-                                    {	CLASS_CLERIC,		{   2,	4,  1,  5,  3	}},
-                                    {	CLASS_THIEF,		{   4,	2,  5,  1,  3	}},
-                                    {	CLASS_WARRIOR,		{   1,	5,  4,  3,  2	}},
+    {
+	CLASS_MAGIC_USER,	{   5,	1,  3,  2,  4	}
+    },
+    {	CLASS_CLERIC,		{   2,	4,  1,  5,  3	}},
+    {	CLASS_THIEF,		{   4,	2,  5,  1,  3	}},
+    {	CLASS_WARRIOR,		{   1,	5,  4,  3,  2	}},
 
-                                    {	CLASS_PALADIN,		{   1,	5,  3,  4,  2	}},
-                                    {	CLASS_RANGER,		{   2,	3,  5,  4,  1	}},
-                                    {	CLASS_PSI,		{   4,	1,  2,  3,  5	}},
-                                    {	CLASS_DRUID,		{   4,	2,  1,  5,  3	}},
-                                    {	CLASS_SHIFTER,		{   2,	5,  4,  3,  1	}},
+    {	CLASS_PALADIN,		{   1,	5,  3,  4,  2	}},
+    {	CLASS_RANGER,		{   2,	3,  5,  4,  1	}},
+    {	CLASS_PSI,		{   4,	1,  2,  3,  5	}},
+    {	CLASS_DRUID,		{   4,	2,  1,  5,  3	}},
+    {	CLASS_SHIFTER,		{   2,	5,  4,  3,  1	}},
 
-                                    {	CLASS_BARD,		{   5,	1,  3,  2,  4	}},
+    {	CLASS_BARD,		{   5,	1,  3,  2,  4	}},
 
-                                    {	0,			{   1,	2,  3,  4,  5	}}
-                                };
+    {	0,			{   1,	2,  3,  4,  5	}}
+};
 
 void roll_abilities(char_data *ch) {
     int			i, j;
@@ -2860,17 +2864,17 @@ void equip_newbie(char_data* ch) {
                          NEWBIE_FAQ,
                          0 };
     int class_objs[MAX_LEVEL_IND + 1][MAX_CLASS_OBJ] = {
-                { NEWBIE_DAGGER, 0 },					// mage
-                { NEWBIE_HAMMER, NEWBIE_JACKET, NEWBIE_SHIELD, 0 },	// cleric
-                { NEWBIE_L_SWORD, NEWBIE_JACKET, NEWBIE_SHIELD, 0 },	// warrior
-                { NEWBIE_DAGGER, NEWBIE_JACKET, NEWBIE_SHIELD, 0 },	// thief
-                { NEWBIE_L_SWORD, NEWBIE_JACKET, NEWBIE_SHIELD, 0 },	// paladin
-                { NEWBIE_CLUB, NEWBIE_JACKET, 0 },			// druid
-                { NEWBIE_DAGGER, 0 },					// psi
-                { NEWBIE_L_SWORD, NEWBIE_JACKET, NEWBIE_SHIELD, 0 },	// ranger
-                { NEWBIE_S_SWORD, 0 },					// shifter
-                { NEWBIE_L_SWORD, NEWBIE_JACKET, NEWBIE_SHIELD, 0 }	// bard
-            };
+	{ NEWBIE_DAGGER, 0 },					// mage
+	{ NEWBIE_HAMMER, NEWBIE_JACKET, NEWBIE_SHIELD, 0 },	// cleric
+	{ NEWBIE_L_SWORD, NEWBIE_JACKET, NEWBIE_SHIELD, 0 },	// warrior
+	{ NEWBIE_DAGGER, NEWBIE_JACKET, NEWBIE_SHIELD, 0 },	// thief
+	{ NEWBIE_L_SWORD, NEWBIE_JACKET, NEWBIE_SHIELD, 0 },	// paladin
+	{ NEWBIE_CLUB, NEWBIE_JACKET, 0 },			// druid
+	{ NEWBIE_DAGGER, 0 },					// psi
+	{ NEWBIE_L_SWORD, NEWBIE_JACKET, NEWBIE_SHIELD, 0 },	// ranger
+	{ NEWBIE_S_SWORD, 0 },					// shifter
+	{ NEWBIE_L_SWORD, NEWBIE_JACKET, NEWBIE_SHIELD, 0 }	// bard
+    };
     int*		ptr;
     obj_data*	obj;
 
@@ -2956,8 +2960,8 @@ void do_start(char_data *ch) {
     GET_COND(ch, THIRST) = (GET_TRUST(ch) > TRUST_GOD ? -1 : 24);
 
     /*
-       outfit char with valueless items
-       */
+      outfit char with valueless items
+    */
     equip_newbie(ch);
 
     if(IS_SET(ch->clss,CLASS_PALADIN))
@@ -3152,8 +3156,8 @@ void do_restore(COMMAND_ARGS) {
         }
 
         CHAR_IN_CHARLIST(victim, rp->people)
-        if(IS_PC(victim))
-            restore_one(victim, ch);
+	    if(IS_PC(victim))
+		restore_one(victim, ch);
         END;
     } else if(!(victim = get_char_vis(ch, buf)))
         send_to_char("No-one by that name in the world.\n\r",ch);
@@ -3215,7 +3219,7 @@ static void show_room_zone(int rnum, room_data *rp, void* data) {
         srzs->blank = 0;
     }
     if (1==sscanf(rp->name, "%d", &srzs->lastblank) &&
-            srzs->lastblank==rp->number) {
+	srzs->lastblank==rp->number) {
         if (!srzs->blank) {
             srzs->startblank = srzs->lastblank;
             srzs->blank = 1;
@@ -3287,7 +3291,7 @@ static void show_obj_key(int rnum, obj_data *obj, void *data) {
     show_int_struct *sis = (show_int_struct *) data;
 
     if (obj->type_flag == ITEM_CONTAINER &&
-            obj->value[2] == sis->num)
+	obj->value[2] == sis->num)
         sis->sb->printf("  Key to object %d.\n\r", ObjVnum(obj));
 }
 
@@ -3343,11 +3347,11 @@ void do_show(COMMAND_ARGS) {
     } else if(is_abbrev(buf, "mobiles")) {
         which_i = (index_table<game_data*>*) &mob_index;
 
-do_list:
+    do_list:
         only_argument(argument, zonenum);
         zone = -1;
         if (1==sscanf(zonenum,"%d", &zone) &&
-                ( zone<0 || zone > (int) zone_table.size()))
+	    ( zone<0 || zone > (int) zone_table.size()))
             sb.append("That is not a valid zone_number\n\r");
 
         else {
@@ -3361,7 +3365,7 @@ do_list:
             for(it = which_i->begin() ; it != which_i->end() ; ++it, ++objn)
                 if((*it).pos) {
                     if((zone >= 0) ? (objn<bottom || objn>top)
-                            : !isname(zonenum, (*it).name))
+		       : !isname(zonenum, (*it).name))
                         continue;	/* optimize later*/
 
                     sb.printf("%5d %4d %4d  %s\n\r",
@@ -3455,7 +3459,7 @@ extern int			busy_count;
 class pulse_timer : public event_t {
 public:
     pulse_timer(char_data* who, int pulse)
-            : event_t("Pulse Timer") {
+	: event_t("Pulse Timer") {
         m_who = who->Ident();
         m_pulse = pulse;
         gettimeofday(&m_start, NULL);
@@ -3520,33 +3524,33 @@ void do_debug(COMMAND_ARGS) {
     case 2:
 #ifdef HAVE_MALLINFO
 
-        {
-            mallinfo	mi;
-            mi = mallinfo();
+    {
+	mallinfo	mi;
+	mi = mallinfo();
 
-            print_ch(ch, "arena:        %x\n\r", mi.arena);
-            print_ch(ch, "ordblks:      %x\n\r", mi.ordblks);
-            print_ch(ch, "smblks:       %x\n\r", mi.smblks);
-            print_ch(ch, "hblks:        %x\n\r", mi.hblks);
-            print_ch(ch, "hblkhd:       %x\n\r", mi.hblkhd);
-            print_ch(ch, "usmblks:      %x\n\r", mi.usmblks);
-            print_ch(ch, "fsmblks:      %x\n\r", mi.fsmblks);
-            print_ch(ch, "uordblks:     %x\n\r", mi.uordblks);
-            print_ch(ch, "fordblks:     %x\n\r", mi.fordblks);
-            print_ch(ch, "keepcost:     %x\n\r", mi.keepcost);
-            print_ch(ch, "mxfast:       %x\n\r", mi.mxfast);
-            print_ch(ch, "nlblks:       %x\n\r", mi.nlblks);
-            print_ch(ch, "grain:        %x\n\r", mi.grain);
-            print_ch(ch, "uordbytes:    %x\n\r", mi.uordbytes);
-            print_ch(ch, "allocated:    %x\n\r", mi.allocated);
-            print_ch(ch, "treeoverhead: %x\n\r", mi.treeoverhead);
-        }
+	print_ch(ch, "arena:        %x\n\r", mi.arena);
+	print_ch(ch, "ordblks:      %x\n\r", mi.ordblks);
+	print_ch(ch, "smblks:       %x\n\r", mi.smblks);
+	print_ch(ch, "hblks:        %x\n\r", mi.hblks);
+	print_ch(ch, "hblkhd:       %x\n\r", mi.hblkhd);
+	print_ch(ch, "usmblks:      %x\n\r", mi.usmblks);
+	print_ch(ch, "fsmblks:      %x\n\r", mi.fsmblks);
+	print_ch(ch, "uordblks:     %x\n\r", mi.uordblks);
+	print_ch(ch, "fordblks:     %x\n\r", mi.fordblks);
+	print_ch(ch, "keepcost:     %x\n\r", mi.keepcost);
+	print_ch(ch, "mxfast:       %x\n\r", mi.mxfast);
+	print_ch(ch, "nlblks:       %x\n\r", mi.nlblks);
+	print_ch(ch, "grain:        %x\n\r", mi.grain);
+	print_ch(ch, "uordbytes:    %x\n\r", mi.uordbytes);
+	print_ch(ch, "allocated:    %x\n\r", mi.allocated);
+	print_ch(ch, "treeoverhead: %x\n\r", mi.treeoverhead);
+    }
 
 #else
-        send_to_char("Memory usage info disabled for this platform\n\r", ch);
+    send_to_char("Memory usage info disabled for this platform\n\r", ch);
 #endif
 
-        break;
+    break;
 
     case 3:
         for(int i = 0 ; i < busy_count ; ++i)
@@ -3642,8 +3646,8 @@ void CreateOneRoom(dword loc_nr) {
 
         /* OBS: Assumes ordering of input rooms */
         for(it = zone_table.begin() ;
-                it != zone_table.end() && rp->number > (*it).top ;
-                ++it)
+	    it != zone_table.end() && rp->number > (*it).top ;
+	    ++it)
             ;
 
         if(it == zone_table.end()) {
@@ -3679,17 +3683,17 @@ void do_judge(COMMAND_ARGS) {
     char	buf[MAX_INPUT_LENGTH];
     struct	char_data* victim;
     flag_table	judge_table[] =
-        {
-            { "killer",	0,		PLR_PKILLER,	"a killer" },
-            { "nokiller",	PLR_PKILLER,	0,		"not a killer" },
-            { "loser",	0,		PLR_LOSER,	"open season" },
-            { "noloser",	PLR_LOSER,	0,		"not open season" },
-            { "thief",	0,		PLR_THIEF,	"a thief" },
-            { "nothief",	PLR_THIEF,	0,		"not a thief" },
-            { "innocent",	PLR_THIEF | PLR_PKILLER | PLR_LOSER,
-              0,		"innocent" },
-            { NULL }
-        };
+    {
+	{ "killer",	0,		PLR_PKILLER,	"a killer" },
+	{ "nokiller",	PLR_PKILLER,	0,		"not a killer" },
+	{ "loser",	0,		PLR_LOSER,	"open season" },
+	{ "noloser",	PLR_LOSER,	0,		"not open season" },
+	{ "thief",	0,		PLR_THIEF,	"a thief" },
+	{ "nothief",	PLR_THIEF,	0,		"not a thief" },
+	{ "innocent",	PLR_THIEF | PLR_PKILLER | PLR_LOSER,
+	  0,		"innocent" },
+	{ NULL }
+    };
     flag_table	*the_flag;
     int	tflag;
     char_data *i;
@@ -3753,10 +3757,10 @@ void do_judge(COMMAND_ARGS) {
         act(buf, FALSE, ch, NULL, victim, TO_WORLD_NOTVICT);
 
         if( (IS_SET( tflag, PLR_PKILLER) || IS_SET( tflag, PLR_LOSER) ||
-                IS_SET( tflag, PLR_THIEF) ) &&
-                !(IS_SET(victim->flags, PLR_PKILLER) ||
-                  IS_SET(victim->flags, PLR_LOSER) ||
-                  IS_SET(victim->flags, PLR_THIEF) ) ) {
+	     IS_SET( tflag, PLR_THIEF) ) &&
+	    !(IS_SET(victim->flags, PLR_PKILLER) ||
+	      IS_SET(victim->flags, PLR_LOSER) ||
+	      IS_SET(victim->flags, PLR_THIEF) ) ) {
 
             EACH_CHARACTER(i) {
                 if( i->specials )
@@ -3846,7 +3850,7 @@ void do_skills(COMMAND_ARGS) {
             spell_info*	skill;
 
             if(victim->skills[i].learned > 0 &&
-                    (skill = spell_by_number(i)) != NULL) {
+	       (skill = spell_by_number(i)) != NULL) {
                 sb.printf("%3d%c%-19s%s",
                           victim->skills[i].learned,
                           CanLearn(victim, skill) ? ' ' : '*',
@@ -3925,7 +3929,7 @@ void do_bolt(COMMAND_ARGS) {
     }
 
     if(GET_TRUST(victim) > GET_TRUST(ch) ||
-            ((GET_TRUST(victim) == GET_TRUST(ch)) && (number(1, 2) == 1))) {
+       ((GET_TRUST(victim) == GET_TRUST(ch)) && (number(1, 2) == 1))) {
         act("They carelessly return your lightning bolt.",
             FALSE, ch, NULL, victim, TO_CHAR);
         act("$n throws a lightning bolt at $N who casually returns it.",
