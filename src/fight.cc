@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/06/07 19:58:59 $
-*  $Revision: 1.262.2.4 $
+*  $Date: 2002/06/08 05:23:30 $
+*  $Revision: 1.262.2.5.2.2 $
 */
 
 #include "system.h"
@@ -1990,6 +1990,9 @@ int LifeSavers(char_data* ch) {
 int DamageEpilog(char_data *ch, char_data *victim, int death_type) {
     int dead = 0;
 
+    if(IS_PC(victim)&&GET_POS(victim) == POSITION_DEAD)
+        died_attacks(victim);
+
     if(!AWAKE(victim))
         if(victim->fighting)
             stop_fighting(victim);
@@ -3776,10 +3779,16 @@ void player_attack(char_data* ch, char_data* vict, char_data* bad_guy) {
     
     if (rp && IS_SET(rp->room_flags, CIVILIZED) && (IS_PC(vict)||IS_PC(ch))) {
         char_data* master;
-        char_data* real_bad_guy;
-        if (IS_PC(bad_guy)&&!IS_AFFECTED(bad_guy, AFF_CHARM))
-            real_bad_guy=bad_guy;
-        else if((master = FindChar(bad_guy->master)) && IS_PC(master))
+        char_data* real_bad_guy=bad_guy;
+        if (!ch->p_bads.empty()&&vict->p_bads.empty())
+            real_bad_guy=ch;
+        else if (ch->p_bads.empty()&&!vict->p_bads.empty())
+            real_bad_guy=vict;
+        else if (!ch->p_bads.empty()&&!vict->p_bads.empty())
+            return;
+        if (IS_PC(real_bad_guy)&&!IS_AFFECTED(real_bad_guy, AFF_CHARM))
+            real_bad_guy=real_bad_guy;
+        else if((master = FindChar(real_bad_guy->master)) && IS_PC(master))
             real_bad_guy=master;
         else
             return;
