@@ -941,7 +941,7 @@ A
 25 -2
 #4404
 longsword commoner~
-A commoner's longsword~
+a commoner's longsword~
 A commoner's longsword made of adamantite has been left here.
 ~
 slash~
@@ -958,7 +958,7 @@ A
 57 1
 #4405
 longsword noble~
-A noble's longsword~
+a noble's longsword~
 A drow noble's longsword made of adamantite lies here.
 ~
 slash~
@@ -973,7 +973,7 @@ A
 57 1
 #4406
 leggings iron~
-A set of iron leggings~
+a set of iron leggings~
 A set of iron leggings lie here unattended.
 ~
 ~
@@ -1068,7 +1068,7 @@ A
 19 1
 #4415
 drow chain shirt~
-A drow chain shirt~
+a drow chain shirt~
 A drow chain shirt lies here.
 ~
 ~
@@ -1222,7 +1222,7 @@ A
 40 1
 #4429
 sticky spider web~
-The sticky spider web~
+the sticky spider web~
 There are sticky spider webs all over the roof in here.
 ~
 ~
@@ -1238,7 +1238,7 @@ out.
 ~
 #4430
 troglodyte corpse~
-The drained troglodyte corpse~
+the drained troglodyte corpse~
 There is a corpse of a troglodyte here.
 ~
 ~
@@ -1247,7 +1247,7 @@ There is a corpse of a troglodyte here.
 80 1 1
 #4431
 elf corpse~
-The corpse of an elven adventurer~
+the corpse of an elven adventurer~
 An elven adventurer's corpse, covered with bite marks, is here.  
 ~
 ~
@@ -1380,7 +1380,7 @@ A very small bone rests here, almost unnoticeably.
 1 0 -1
 #4444
 quarter staff quarterstaff~
-A quarterstaff~
+a quarterstaff~
 A solid quarterstaff, finely cut, is sitting here.
 ~
 ~

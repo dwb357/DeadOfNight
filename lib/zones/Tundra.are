@@ -46,7 +46,7 @@ finest dead grass the arctic has to offer.
 64 0 0 A 2
 35 -9 -9 30d8+588 3d8+17
 -1 0 0 14
-7 7 2
+7 7 1
 S
 
 ~
@@ -74,7 +74,7 @@ F
 ~
 #12704
 woolly mammoth tundra~
-A large hairy elephant~
+a large hairy elephant~
 A large hairy elephant paws at the ground, looking for tasty bits to eat.
 ~
 This is a large, hairy elephant, with long, heavy tusks and a terrible
@@ -92,7 +92,7 @@ F
 ~
 #12705
 woolly rhinoceros rhino tundra~
-A large hairy rhino~
+a large hairy rhino~
 A large hairy rhinoceros digs at the ground with his horn.
 ~
 This is a large, hairy rhino, with a thick, stout horn and a terrible
@@ -111,7 +111,7 @@ F
 ~
 #12706
 lemming rodent tundra~
-A funny, round little lemming~
+a funny, round little lemming~
 An odd, extremely chubby rodent of some sort sits here looking nervous.
 ~
 This is a funny little rodent.  He is extremely rotund and rather
@@ -129,7 +129,7 @@ F
 ~
 #12707
 polar bear tundra~
-A huge white bear~
+a huge white bear~
 A massive pure white bear stands up on his hind legs and roars and roars!
 ~
 This is a very large, very hungry-looking white bear.  He stands proudly
@@ -149,7 +149,7 @@ F
 ~
 #12708
 white dragon tundra~
-A large, scaly white lizard~
+a large, scaly white lizard~
 A large white dragon growls angrily at you.
 ~
 This is a large white dragon, similar in many respects to his cousins
@@ -2564,7 +2564,7 @@ constantly.  There are a few bare patches where the wind has blown the
 snow away, exposing a few struggling blades of grass and odd, miniature
 willow trees.  Tiny little white wildflowers sprout up out of the bare
 patches of earth, almost invisible against the still, white snowy
-background of the tundra.  Wierd, sharp, twisted ice sculptures, carved
+background of the tundra.  Weird, sharp, twisted ice sculptures, carved
 by nature herself, warn all that the arctic winds that carved this ice
 will freeze the unprepared adventurer in minutes.
 ~
@@ -2585,7 +2585,7 @@ bitter-cold, icy wind blows constantly.  There are a few bare patches
 where the wind has blown the snow away, exposing a few struggling blades
 of grass and odd, miniature willow trees.  Tiny little pink wildflowers
 sprout up out of the bare patches of earth, both out of place in the snow
-yet somehow very much at home.  Wierd, sharp, twisted ice sculptures,
+yet somehow very much at home.  Weird, sharp, twisted ice sculptures,
 carved by nature herself, warn all that the arctic winds that carved this
 ice will freeze the unprepared adventurer in minutes.
 ~

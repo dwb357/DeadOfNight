@@ -27,7 +27,7 @@ A quivering wingtip sticks out from a hiding place.
 ~
 This small fairy boy could easily fit into the palm of your hand.  His
 skin, though very pale, is rather dirty and is dotted with many freckles. 
-From beneath bright red hair, a pair of green eyes peer at you shyly as
+>From beneath bright red hair, a pair of green eyes peer at you shyly as
 he hovers at the level of your shoulder on platinum moth wings.
 ~
 64 33826832 1000 A 2
@@ -205,9 +205,9 @@ the fairy queen~
 A lovely blond fairy woman enters on the arm of the king.
 ~
 The fairest of all the fair folk, the great queen flaps dove wings to
-keep her dainty feet off of the ground. She wears a silken gown of
+keep her dainty feet off of the ground.  She wears a silken gown of
 midnight blue and her only crown is of unearthly light.  She smiles
-warmingly at the assembled council before turning her gaze to her
+warmly at the assembled council before turning her gaze to her
 husband.
 ~
 66 33826832 1000 A 2
@@ -304,9 +304,9 @@ L
 #ROOMS
 #12551
 A Faint Trail~
-A faint trail leads away from the road and into the forest.  Oaks,
+  A faint trail leads away from the road and into the forest.  Oaks,
 maples, and sweet gum trees line the path and form a canopy that grows
-more and more dense the further you travel from the main road.  Though
+more and denser the further you travel from the main road.  Though
 slightly damp, the air is the comfortable temperature of a late spring
 evening.
 ~
@@ -321,8 +321,8 @@ D3
 0 0 2450
 S
 #12552
-Further Into the Forest~
-As you approach, a small brown rabbit bounds off the trail and into the
+Further into the Forest~
+  As you approach, a small brown rabbit bounds off the trail and into the
 underbrush that nearly glows green in the half-light under the canopy.  A
 burst of high, tinkling laughter sounds out from somewhere to the left of
 the path, but all you see is a flash of movement between the tree trunks. 
@@ -340,11 +340,11 @@ D2
 S
 #12553
 The Woods Darken~
-The path goes north and east from here, for a path it now is, and a trail
-no longer.  Ivy and tiny seedlings cover the forest floor and surround
-the trunks of great deciduous trees.  Deeper into the forest, the trees
-seem larger.  Though you know what time it ought to be, this forest
-appears to be frozen just after sunset.
+  The path goes north and east from here, for a path it now is, and a
+trail no longer.  Ivy and tiny seedlings cover the forest floor and
+surround the trunks of great deciduous trees.  Deeper into the forest,
+the trees seem larger.  Though you know what time it ought to be, this
+forest appears to be frozen just after sunset.
 ~
 0 0 3
 D0
@@ -358,7 +358,7 @@ D1
 S
 #12554
 A Sign in the Path~
-A small, worn, wooden sign is stuck in the ground to the south side of
+  A small, worn, wooden sign is stuck in the ground to the south side of
 the path.  It reads 'Welcome to the Twilight Forest' in spidery, glowing
 letters.  As a matter of fact, the letters glow the same green as some
 shelf mushrooms on a tree a few feet away.  
@@ -375,9 +375,9 @@ D1
 S
 #12555
 The Twilight Forest~
-All around you, different colored flowers and fungi glow brightly in the
-twilight of the woods.  Pink and blue blossoms and yellow moss all lend
-to the fantastic scenery.  From somewhere far off the path, you hear
+  All around you, different colored flowers and fungi glow brightly in
+the twilight of the woods.  Pink and blue blossoms and yellow moss all
+lend to the fantastic scenery.  From somewhere far off the path, you hear
 children shouting. 
 ~
 0 0 3
@@ -392,9 +392,9 @@ D1
 S
 #12556
 The Twilight Forest~
-The path continues to the east in a nearly straight line.  A ways through
-the trees, however, you see a strange yellow light, and you hear a shrill
-voice call 'Dinner!'
+  The path continues to the east in a nearly straight line.  A ways
+through the trees, however, you see a strange yellow light, and you hear
+a shrill voice call 'Dinner!'
 ~
 0 0 3
 D3
@@ -408,10 +408,10 @@ D1
 S
 #12557
 Towards the Light~
-The path narrows, here, and the trees are grown closer together creating
-something of a grove to the east.  You hear the sound of a briskly
-flowing stream and the crickets in the foliage around you are chirping
-sweetly.  Again, you hear ethereal laughter.
+  The path narrows, here, and the trees are grown closer together
+creating something of a grove to the east.  You hear the sound of a
+briskly flowing stream and the crickets in the foliage around you are
+chirping sweetly.  Again, you hear ethereal laughter.
 ~
 0 0 3
 D3
@@ -425,7 +425,7 @@ D1
 S
 #12558
 Inside the Grove~
-This secret grove in the Twilight Forest simply abounds with a sense of
+  This secret grove in the Twilight Forest simply abounds with a sense of
 life.  The path beneath your feet has changed into a sort of road paved
 with luminescent white pebbles, and to either side of this path there are
 twinkling lamps on posts.  Upon closer inspection, you see that the lamps
@@ -444,7 +444,7 @@ D1
 S
 #12559
 The Twilight Grove~
-As you continue along the road, which is no wider than the path through
+  As you continue along the road, which is no wider than the path through
 the forest was, you are surrounded by thousands of fireflies that chase
 each other through the air in a mating dance.  Their great numbers allow
 them to light the grove rather well.  Voices float in from the east.
@@ -461,7 +461,7 @@ D1
 S
 #12560
 The Town Commons~
-The pebble-paved path widens into a circle, and the thick tree trunks
+  The pebble-paved path widens into a circle and the thick tree trunks
 that border it form a sort of courtyard.  The stream that you heard from
 the woods runs north-south through the commons, while a little stone
 bridge crosses it.  Many of the trees have holes in their trunks and a
@@ -479,7 +479,7 @@ D1
 S
 #12561
 Amongst the Trees~
-The path continues here, and many ancient trees line the way.  Openings
+  The path continues here, and many ancient trees line the way.  Openings
 in the trees are large and appear to be natural, though bright,
 phosphorescent light comes from inside them.  To the east, you hear the
 sounds of a large gathering.
@@ -504,7 +504,7 @@ D1
 S
 #12562
 Inside an Ancient Tree~
-This tree appears to be the one-room home of a small family of fairies. 
+  This tree appears to be the one-room home of a small family of fairies. 
 A large glowing chunk of fungus is attached to the ceiling above a
 miniature table and chairs.  Against opposite walls are beds covered with
 silken spiderweb blankets.
@@ -517,7 +517,7 @@ D2
 S
 #12563
 Inside an Ancient Tree~
-A small bouquet of glowing flowers lights a tiny room strewn with books
+  A small bouquet of glowing flowers lights a tiny room strewn with books
 and parchment.  The large mound in the center of the room suggests a
 table, and though you can't see it, there must be a bed in here.  The
 walls are lined with bookshelves.
@@ -530,7 +530,7 @@ D0
 S
 #12564
 Before a Great Tree~
-All around you, the grove opens to form a great, perfectly circular
+  All around you, the grove opens to form a great, perfectly circular
 clearing.  The ground is covered with smaller pebbles of the same glowing
 white stone that was present in the rest of the forest.  Pairs of fairies
 dance through the air in graceful loops, while above you, a swirling
@@ -557,11 +557,11 @@ D2
 S
 #12565
 In the Council Chamber~
-Strange natural ridges ring the inside of the tree in tiers that continue
-all the way up the main trunk.  Older fairies stand or are seated on
-these ridges, and they speak in hushed tones as they wait for something
-to begin.  In the center of the chamber, on the floor, stands a very
-large mushroom with two small cushions placed on it.
+  Strange natural ridges ring the inside of the tree in tiers that
+continue all the way up the main trunk.  Older fairies stand or are
+seated on these ridges and they speak in hushed tones as they wait for
+something to begin.  In the center of the chamber, on the floor, stands a
+very large mushroom with two small cushions placed on it.
 ~
 0 8 0
 D3
@@ -571,11 +571,11 @@ D3
 S
 #12566
 In the Clearing~
-The majority of the party-goers mill around this section of the clearing
-nibbling refreshments and chatting. Nearby, someone concludes a humorous
-story and a small group of fairies break into merry laughter, while
-others look on and smile.  Everyone is dressed in soft flowing fabrics of
-dark or pale shades, nothing bright.  
+  The majority of the party-goers mill around this section of the
+clearing nibbling refreshments and chatting.  Nearby, someone concludes a
+humorous story and a small group of fairies break into merry laughter,
+while others look on and smile.  Everyone is dressed in soft flowing
+fabrics of dark or pale shades, nothing bright.  
 ~
 0 0 3
 D2
@@ -589,11 +589,11 @@ D1
 S
 #12567
 In the Clearing~
-As the party swirls around you, an exceptionally loud shriek of laughter
-draws your attention to the north where you see an opening in a very tall
-hedge.  Peering into the gap, more hedges are visible, though much of the
-light is dimmed, there.  To the east, you see a group of musicians, while
-to the south lies one side of the great tree.
+  As the party swirls around you, an exceptionally loud shriek of
+laughter draws your attention to the north where you see an opening in a
+very tall hedge.  Peering into the gap, more hedges are visible, though
+much of the light is dimmed, there.  To the east, you see a group of
+musicians, while to the south lies one side of the great tree.
 ~
 0 0 3
 D3
@@ -611,8 +611,8 @@ D0
 S
 #12568
 At a Reception~
-A small band of fairies plays in this corner of the clearing; one plays a
-flute-like instrument, another a lute, and another a drum.  Their
+  A small band of fairies plays in this corner of the clearing; one plays
+a flute-like instrument, another a lute, and another a drum.  Their
 delicate melodies and soft drum beat lend themselves to the airborne
 dances of the creatures around you.  The ground here is covered in very
 fine white sand that is marked with spirals and arcs from being skimmed
@@ -630,11 +630,11 @@ D2
 S
 #12569
 At the Dais~
-A sort of stage is set up here at the rim of the clearing, its front edge
-draped in mint green silk. Rows of chairs upholstered in the same fabric
-stand facing the stage as if waiting for someone to stand up and speak. 
-Strands of silver thread dangle from nearby tree boughs and catch the
-breeze, sparkling.
+  A sort of stage is set up here at the rim of the clearing, its front
+edge draped in mint green silk.  Rows of chairs upholstered in the same
+fabric stand facing the stage as if waiting for someone to stand up and
+speak.  Strands of silver thread dangle from nearby tree boughs and catch
+the breeze, sparkling.
 ~
 0 0 3
 D0
@@ -648,10 +648,11 @@ D2
 S
 #12570
 At a Reception~
-Many miniature stone trestle tables are scattered around this part of the
-clearing, and they are covered with an array of fairy delicacies.  Though
-some of the food consists of chocolate or caramel, the majority of it
-seems to be a variety of tiny glowing flowers crystallized in pure sugar. 
+  Many miniature stone trestle tables are scattered around this part of
+the clearing and they are covered with an array of fairy delicacies. 
+Though some of the food consists of chocolate or caramel, the majority of
+it seems to be a variety of tiny glowing flowers crystallized in pure
+sugar. 
 ~
 0 0 3
 D0
@@ -665,9 +666,9 @@ D3
 S
 #12571
 In the Clearing~
-Here, the air is not teeming with lightning bugs.  Instead, they rest on
-shimmering spiders' threads that have been laced back and forth from the
-great tree to the trees at the edge of the clearing.  As the insects
+  Here, the air is not teeming with lightning bugs.  Instead, they rest
+on shimmering spiders' threads that have been laced back and forth from
+the great tree to the trees at the edge of the clearing.  As the insects
 blink randomly above you in the half-light after sunset, they give the
 impression of twinkling stars.
 ~
@@ -683,7 +684,7 @@ D3
 S
 #12572
 In the Clearing~
-This seems to be the quietest corner of the clearing.  Benches situated
+  This seems to be the quietest corner of the clearing.  Benches situated
 barely inside the clearing seat young couples of fairies that whisper to
 each other in near darkness, while some older fairies stroll by on their
 way to the council chamber whose entrance is just to the north.  Barely
@@ -701,9 +702,9 @@ D0
 S
 #12573
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -726,9 +727,9 @@ D0
 S
 #12574
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -743,9 +744,9 @@ D1
 S
 #12575
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -760,9 +761,9 @@ D0
 S
 #12576
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -781,9 +782,9 @@ D3
 S
 #12577
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -798,9 +799,9 @@ D3
 S
 #12578
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -815,9 +816,9 @@ D2
 S
 #12579
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -832,9 +833,9 @@ D1
 S
 #12580
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -849,9 +850,9 @@ D3
 S
 #12581
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -866,9 +867,9 @@ D0
 S
 #12582
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -883,9 +884,9 @@ D3
 S
 #12583
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -904,9 +905,9 @@ D0
 S
 #12584
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -917,9 +918,9 @@ D0
 S
 #12585
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -934,9 +935,9 @@ D0
 S
 #12586
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -951,9 +952,9 @@ D1
 S
 #12587
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -968,9 +969,9 @@ D0
 S
 #12588
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -989,9 +990,9 @@ D0
 S
 #12589
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1006,9 +1007,9 @@ D0
 S
 #12590
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1019,9 +1020,9 @@ D2
 S
 #12591
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1036,9 +1037,9 @@ D1
 S
 #12592
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1057,9 +1058,9 @@ D2
 S
 #12593
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1074,9 +1075,9 @@ D2
 S
 #12594
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1091,9 +1092,9 @@ D3
 S
 #12595
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1112,9 +1113,9 @@ D2
 S
 #12596
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1133,9 +1134,9 @@ D1
 S
 #12597
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1154,9 +1155,9 @@ D2
 S
 #12598
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1167,9 +1168,9 @@ D1
 S
 #12599
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1184,9 +1185,9 @@ D1
 S
 #12600
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1201,9 +1202,9 @@ D2
 S
 #12601
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1222,9 +1223,9 @@ D1
 S
 #12602
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1235,9 +1236,9 @@ D0
 S
 #12603
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1256,9 +1257,9 @@ D0
 S
 #12604
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1269,9 +1270,9 @@ D3
 S
 #12605
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1286,9 +1287,9 @@ D1
 S
 #12606
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1303,9 +1304,9 @@ D0
 S
 #12607
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
@@ -1320,9 +1321,9 @@ D3
 S
 #12608
 Inside a Hedge Maze~
-All around you, thick walls of hedges stand ten feet high.  You cannot
+  All around you, thick walls of hedges stand ten feet high.  You cannot
 see through their dense leaves, though they are very neatly trimmed. 
-From somewhere up ahead, you see a flash of movement, and the shouts and
+>From somewhere up ahead, you see a flash of movement, and the shouts and
 laughter of children fill the air.
 ~
 0 0 3
