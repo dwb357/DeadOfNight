@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:17 $
-*  $Revision: 1.120 $
+*  $Date: 1998/11/13 04:49:04 $
+*  $Revision: 1.121 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1349,6 +1349,16 @@ void do_exits(char_data *ch, char *argument, int)
   
     *buf = '\0';
   
+    // make sure they've got some minimal amount of vision here
+    if((IS_DARK(ch->in_room) && !(IS_AFFECTED(ch, AFF_GREAT_SIGHT) ||
+				  IS_AFFECTED(ch, AFF_TRUE_SIGHT) ||
+				  IS_IMMORTAL(ch))) ||
+       IS_AFFECTED(ch, AFF_BLIND))
+    {
+	send_to_char("You can't see a thing right now.\n\r", ch);
+	return;
+    }
+
     for (door = 0; door <= 5; door++) {
 	exitdata = EXIT(rp,door);
 	if (exitdata) {
