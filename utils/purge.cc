@@ -91,8 +91,9 @@ int main(int argc, char **argv)
     time(&now);
     tm = localtime(&now);
     
-    fprintf(sfp, "tar cf - %s %s | gzip > purged/purged-%02d%02d%02d.tar.gz\n",
-	    script, backup_dir, tm->tm_year, tm->tm_mon + 1, tm->tm_mday);
+    fprintf(sfp, "tar czf purged/purged-%04d%02d%02d.tar.gz %s %s\n",
+	    script, backup_dir, 
+	    1900 + tm->tm_year, tm->tm_mon + 1, tm->tm_mday);
     fprintf(sfp, "rm -rf %s\n", backup_dir);
     fprintf(sfp, "mkdir %s\n", backup_dir);
 
