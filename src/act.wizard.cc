@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/08/10 15:32:16 $
-*  $Revision: 1.194 $
+*  $Date: 2002/08/12 12:48:05 $
+*  $Revision: 1.195 $
 ************************************************************************* */
 
 #include "system.h"
@@ -325,6 +325,7 @@ void do_passwd(COMMAND_ARGS) {
         */
         if(GET_TRUST(ch) <= GET_TRUST(player)) {
             send_to_char("You can't do that!\n\r", ch);
+            delete player; //clean up.
             return;
         }
     } else if(IS_AFFECTED(ch, AFF_CHARM)) {
