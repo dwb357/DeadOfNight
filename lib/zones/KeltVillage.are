@@ -2,7 +2,7 @@
 #12225
 dark servant~
 the dark servant~
-A small beautiful lady stands here, looking at you with a smile.
+A small, beautiful lady stands here, looking at you with a smile.
 ~
 She wears a black silk dress, which most have only dreamed of.  She looks
 at you, smiles, and starts to walk toward you.
@@ -21,7 +21,7 @@ F
 ~
 #12226
 eric~
-eric the cleric~
+Eric the cleric~
 A small man sits here, praying.
 ~
 This man looks like he has seen many things.  Time has taken its toll on
@@ -44,12 +44,12 @@ F
 ~
 #12227
 kelt woman~
-kelt woman~
+a Keltic woman~
 A lady screams as she lunges at you!
 ~
-A kelt that hasn't died through the trials that all kelts pass. She might
-have had children, but you don't know, the skin near her eyes and a bit
-away is colored in a deep blue.
+A Kelt that hasn't died through the trials that all Kelts pass.  She
+might have had children, but you don't know, the skin near her eyes and a
+bit away is colored in a deep blue.
 ~
 100 295172 -500 A 6
 62 -20 -20 62d8+2681 7d8+31
@@ -65,7 +65,7 @@ F
 ~
 #12228
 kelt warrior~
-keltish warrior~
+a Keltic warrior~
 A huge man lunges at you, screaming!
 ~
 A stout man here, a warrior by trade, and he seems to do it all the time.
@@ -85,11 +85,11 @@ F
 ~
 #12229
 kelt bodyguard~
-the kelt bodyguard~
+the Kelt bodyguard~
 A rather large man stands here, guarding the door.
 ~
-As you look at him, he seems a rather burly man.  He looks at you sternly,
-and you get the idea you're not supposed to be here.
+As you look at him, he seems a rather burly man.  He looks at you
+sternly, and you get the idea you're not supposed to be here.
 ~
 32770 4 -1000 A 6
 72 -20 -20 72d8+3643 8d8+36
@@ -105,10 +105,10 @@ F
 ~
 #12230
 kelt leader~
-the kelt leader~
-The leader of all the kelts stands here, preparing to charge you!
+the Kelt leader~
+The leader of all the Kelts stands here, preparing to charge you!
 ~
-This man is very large, and has a skull for a helmet. He has no weapons,
+This man is very large, and has a skull for a helmet.  He has no weapons,
 but from the size of his hands, you can see he doesn't need any.
 ~
 34 4 -1000 A 6
@@ -125,8 +125,8 @@ F
 ~
 #12231
 kelt shaman~
-the kelt shaman~
-The Keltic Shaman stands here, throwing things into a pot and chanting.
+the Kelt shaman~
+The Keltic shaman stands here, throwing things into a pot and chanting.
 ~
 He has a necklace made of human heads, and is very large in size.
 ~
@@ -146,11 +146,11 @@ F
 ~
 #12232
 kelt harlot~
-the kelt harlot~
+the Kelt harlot~
 An almost naked girl stands here, looking at you in fear and surprise
 ~
 A lovely woman, having curves in all the right places, stands here,
-almost naked. Her blue eyes glitter at you both in surprise and fear.
+almost naked.  Her blue eyes glitter at you both in surprise and fear.
 ~
 64 262148 -740 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -169,7 +169,7 @@ dire wolf~
 the dire wolf~
 A huge wolf stands here, blood dripping off its fangs
 ~
-A wolf of immense size, and it's jaws gaping open, waiting for you to
+A wolf of immense size, and its jaws gaping open, waiting for you to
 move.
 ~
 96 4 0 A 6
@@ -185,7 +185,7 @@ F
 #OBJECTS
 #12225
 kelt sword~
-the kelt sword~
+the Keltic sword~
 A crude blade sits embedded into the ground.
 ~
 ~
@@ -201,7 +201,7 @@ L
 #12226
 kelt shaman staff~
 the shaman's staff~
-The staff of the Shaman lies in the dirt here.
+The staff of the shaman lies in the dirt here.
 ~
 ~
 5 33554817 24577 2415919481
@@ -273,7 +273,7 @@ S
 The Forest Lightens~
   As you finally creep your way past the grove, you resume on the trail,
 but something seems different.  The trees are thinning out, and there is
-no sight nor sound of any animal life.  The place has an awful smoky
+neither sight nor sound of any animal life.  The place has an awful smoky
 smell to it, as if something has been burning nearby. 
 ~
 0 0 3
@@ -287,11 +287,11 @@ D0
 0 0 12229
 S
 #12229
-The forest clears~
-  As you finally clear the forest, you spot a field;  well, the remains of
-a field.  This place has been burnt many times, or so it looks like.  Many
-old bones lie here in piles, but they do not appear to be human remains. 
-Still, though, it is curious what has been burned and why.  
+The Forest Clears~
+  As you finally clear the forest, you spot a field; well, the remains of
+a field.  This place has been burnt many times, or so it looks like. 
+Many old bones lie here in piles, but they do not appear to be human
+remains.  Still, though, it is curious what has been burned and why.  
 ~
 0 65536 2
 D2
@@ -305,12 +305,12 @@ D0
 S
 #12230
 A Small Clearing~
-  As some of the burnt field gives way, you find yourself in a small
-clearing.  It's been cleaned, and looks completely spotless.  A small fire
-burns here, and it is very comforting.  You can either decide to stop
-here, and rest and forget your troubles for a while, or proceed.  A small
-place to rest from the rain stands up here, and on one of the poles has a
-small note attached to it.
+  As some of the burned field gives way, you find yourself in a small
+clearing.  It's been cleaned, and looks completely spotless.  A small
+fire burns here, and it is very comforting.  You can either decide to
+stop here, and rest and forget your troubles for a while, or proceed.  A
+small place to rest from the rain stands up here, and on one of the poles
+has a small note attached to it.
 ~
 0 524288 2
 D2
@@ -327,11 +327,10 @@ D0
 74 0 12232
 E
 note~
-It reads:
-  Come and rest here for a time, you will need it. Beyond this
-clearing is the city of the Kelts.  All those that are brave of heart
-and an experienced adventurer can enter. All those that  don't fill
-these requirements, do not enter unless you have a deathwish.
+  Come and rest here for a time, you will need it.  Beyond this clearing
+is the city of the Kelts.  All those that are brave of heart and are
+experienced adventurers can enter.  All those that don't fill these
+requirements, do not enter unless you have a death wish.
 ~
 S
 #12231
@@ -340,7 +339,7 @@ End to the Field~
 worsened.  All around you, black charred things lie, slowly turning to
 dust.  Even the ground seems to have been charred from an intense fire.
 Your nose picks up a smell from here, and your stomach is not happy with
-the fowl odor that touches it.  A lone sign stands here, not even
+the foul odor that touches it.  A lone sign stands here, not even
 charred.
 ~
 0 65536 2
@@ -354,7 +353,9 @@ D0
 0 0 12233
 E
 sign~
-BEWARE! This is for the most seasoned of warriors.  Enter at your own risk. ~
+  BEWARE!  This is for the most seasoned of warriors.  Enter at your own
+risk. 
+~
 S
 #12232
 A Small Hut~
@@ -374,9 +375,9 @@ S
 #12233
 Entrance to the Kelt Village~
   As you enter the village, a pile of skulls adorns the sign that has
-written upon it, 'Kelt Village'.  You look around and see that many things
-are made of decaying skins.  The stench is stifling, and makes your
-stomach want to relieve itself of its last meal!
+written upon it, 'Kelt Village'.  You look around and see that many
+things are made of decaying skins.  The stench is stifling, and makes
+your stomach want to relieve itself of its last meal!
 ~
 0 0 2
 D2
@@ -477,9 +478,9 @@ D5
 S
 #12239
 Leader's Secret Chamber~
-  As you clear a pile of furs away, you spot an opening!  Descending down,
-you see a few pieces of ladies' clothing scattered about.  Not much to
-speak of, and even if worn they would barely cover the essentials.  An
+  As you clear a pile of furs away, you spot an opening!  Descending
+down, you see a few pieces of ladies' clothing scattered about.  Not much
+to speak of, and even if worn they would barely cover the essentials.  An
 enticing drift of fine perfume whiffs by your nose, and beckons you to
 stay around to meet the inhabitants.
 ~

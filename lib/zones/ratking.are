@@ -1,8 +1,8 @@
 #MOBILES
 #12250
 rat small~
-The small rat~
-The Rat is here running around in circles.
+the small rat~
+The rat is here running around in circles.
 ~
 A simple rat, kinda ugly!
 ~
@@ -18,7 +18,7 @@ F
 ~
 #12251
 rat medium~
-A rat~
+a rat~
 This rat looks large enough to eat a small dog.
 ~
 This is a decent sized rat.  Kind of scary that something grew this big
@@ -36,7 +36,7 @@ F
 ~
 #12252
 rat large~
-A gaint rat~
+a giant rat~
 The giant rat has a sword drawn ready for battle.
 ~
 This rat is as big as most humans.  It has its sword drawn ready for you.
@@ -53,7 +53,7 @@ F
 ~
 #12253
 rat guard~
-A guard rat~
+a guard rat~
 The rat guard draws his deadly battle axe!
 ~
 This rat looks angry!
@@ -70,10 +70,10 @@ F
 ~
 #12254
 rat hero~
-The rat~
+the rat~
 This rat looks like it has seen a few battles.
 ~
-A rat with one ear, and one hand.  He does look rather powerful though.
+A rat with one ear and one hand.  He does look rather powerful, though.
 ~
 96 33554480 -1000 A 5
 60 -20 -20 60d8+2507 6d8+33
@@ -87,7 +87,7 @@ F
 ~
 #12255
 rat king~
-The rat king~
+the rat king~
 The rat king sits here reading and playing his flute.
 ~
 This is the rat king.  He looks like a pied piper on crack!
@@ -174,13 +174,17 @@ L
 10
 #12255
 axe battle~
-a rats axe~
+a rat's axe~
 An axe of the rat kingdom is hanging on the wall.
 ~
 ~
 5 536871044 8193 2147483755
 0 8 8 3
 16 15000 15000
+A
+57 2
+A
+57 32
 L
 46
 #12256
@@ -200,10 +204,10 @@ L
 50
 #ROOMS
 #12250
-Downwards Into the Rat Hole~
-  The sound of soft music and rats running around can be heard from here.
+Downwards into the Rat Hole~
+  The sound of soft music and rats running around can be heard from here. 
 There is a small path downwards that the noise seems to be coming from. 
-Back up is the sewers.
+Back up are the sewers.
 ~
 0 1 0
 D4
@@ -216,10 +220,10 @@ D5
 0 0 12251
 S
 #12251
-Down Below the Sewers~
-  Below the sewers is very dank and musty.  There is pitter patter of
-little feet all around.  There are also bones lying around that look to
-be from past adventurers.
+Down below the Sewers~
+  The area below the sewers is very dank and musty.  There is pitter
+patter of little feet all around.  There are also bones lying around that
+look to be from past adventurers.
 ~
 0 1 0
 D0
@@ -232,12 +236,12 @@ D4
 0 0 12250
 S
 #12252
-Going Down the Basement Hallway~
+Going down the Basement Hallway~
   Down the pathway there are more pathways on both sides.  The hallway
 dims as the forks in the path draw near.  There is low music playing in
-the distance.  Its melody is hypnotic.  What an odd place for music, it
-seems.  You are surrounded by sounds of tiny creatures scurrying past, in
-a hurry to get away from you.  Or are they headed toward you?
+the distance.  Its melody is hypnotic.  What an odd place for music!  You
+are surrounded by sounds of tiny creatures scurrying past, frantic to get
+away from you.  Or are they headed toward you?
 ~
 0 1 0
 D2
@@ -273,7 +277,7 @@ D0
 0 0 12258
 S
 #12254
-Going Up the Hill~
+Going up the Hill~
   The hill goes higher and higher.  One would think that soon there would
 be a break through to the ground above!  Still the path leads east and
 west, however, remaining underground.
@@ -304,7 +308,7 @@ D3
 0 0 12254
 S
 #12256
-Going Down the Hill~
+Going down the Hill~
   This hill is descending quickly.  It seems to be getting steeper by the
 moment.  You can feel a buzzing in your head.  The farther down the hall
 you move, the stronger it gets.
@@ -332,7 +336,7 @@ D1
 0 0 12256
 S
 #12258
-Rats!  An illusion!~
+Rats!  An Illusion!~
   The door was just an illusion.  There are just more hallways to the
 north.  Back to the south is the intersection.  
 ~
@@ -409,8 +413,8 @@ D0
 S
 #12262
 Rounding the Turn~
-  The patter of dancing feet stops abruptly as you round the turn, as if
-many eyes are watching you and react in turn.  The walls, floor, and
+  The patter of dancing feet stops abruptly as you round the corner, as
+if many eyes are watching you and react in turn.  The walls, floor, and
 ceiling themselves seem to move, though in the dim light it is difficult
 to see clearly whether or not it is simply an illusion.  
 ~
@@ -425,7 +429,7 @@ D3
 0 0 12264
 S
 #12263
-Music to Your Ears~
+Music to your Ears~
   The hallway is completely dark, save small red dots that surround you
 in every direction but provide no light to your path.  A hypnotic melody
 drones on in the distance, and the small red lights sway in rhythmic
@@ -523,7 +527,7 @@ S
 Eastern Side of the Throne Room~
   The throne is to the west and to the south is some rotting flesh.  To
 the north is the largest junk pile yet.  There is no apparent reason for
-the junkpile, other than that the inhabitants of this room just plain
+the junk pile, other than that the inhabitants of this room just plain
 like junk! 
 ~
 0 1 0
@@ -569,7 +573,8 @@ S
 West Side of the Throne~
   From here you can see quite a few rats running around.  There seems to
 be a waterfall to the north and east from here.  Directly to the east is
-the throne of who or whatever lives here.  And to the south is a big pit.  
+the throne of whom or whatever lives here.  And to the south is a big
+pit.  
 ~
 0 1 0
 D1
@@ -587,8 +592,8 @@ D0
 S
 #12271
 The Giant Pit~
-  There is a giant pit here.  The ledge doesn't seem to secure.  Maybe
-you shouldn't stand here to long!
+  There is a giant pit here.  The ledge doesn't seem too secure.  Maybe
+you shouldn't stand here too long!
 ~
 0 5 -1 24 12276 3 24 0
 D1
@@ -640,7 +645,7 @@ The Giant Pile of Junk~
   What a pile of junk!  No useful objects to be seen, perhaps you'd care
 to poke around and see what might be found?  There is something in the
 junk.  It is shiny and looks as though it has some purpose. 
-Unfortunately, there is also a couple of giant rats running around.
+Unfortunately, there are also a couple of giant rats running around.
 ~
 0 1 0
 D3
@@ -686,12 +691,12 @@ S
 #12278
 The Rat King's Room~
   This is apparently the lair of the Rat King himself.  It looks like the
-room of a deranged being -- junk scattered about, with meaningless
+room of a deranged being - junk scattered about, with meaningless
 trinkets displayed in the oddest collections.  Nothing makes sense, the
 pad in the corner, obviously meant to be a bed, is decorated with junk,
-placed carefully in its sporadic pattern and not to be disturbed.  A pile
-of rags lie in the corner, covered with coarse gray hairs and awfully
-smelly!  
+placed carefully in a sporadic pattern and not meant to be disturbed.  A
+pile of rags lie in the corner, covered with coarse gray hairs and
+awfully smelly!  
 ~
 0 1 0
 D2
@@ -736,7 +741,7 @@ ratking~
 12299 12 2
 * AUTHOR: Val
 *                      This is the first of five zones for this set.
-*                      Connects down from room 4744 in the tyris sewers.
+*                      Connects down from room 4744 in the tyrsis sewers.
 M 0     12253     4     12265    rat guard
 E 1     12251     15     7    junk leggings
 E 2     12252     15     10    junk armlets
