@@ -1059,7 +1059,7 @@ as well as defensive spells make him a formidable opponent.
 4400 65000
 8 8 1
 P
-blocker
+blocker guild north mage
 P
 generic_mage
 #1219
@@ -1075,7 +1075,7 @@ offensive and defensive magical abilities make him a formidable opponent.
 4400 65000
 8 8 1
 P
-blocker
+blocker guild north cleric
 P
 generic_cleric
 #1220
@@ -1092,7 +1092,7 @@ opponent.
 4600 70000
 8 8 1
 P
-blocker
+blocker guild east thief
 P
 generic_thief
 #1221
@@ -1109,7 +1109,7 @@ skills, combined with his experience, makes him a deadly opponent.
 4400 65000
 8 8 1
 P
-blocker
+blocker guild north warrior
 P
 generic_warrior
 #1222

@@ -3279,7 +3279,7 @@ This man looks like a strong mage, I wouldn't mess with him.
 4000 55000
 8 8 1
 P
-blocker
+blocker guild north mage
 P
 generic_mage
 #1719
@@ -3294,7 +3294,7 @@ This man looks like a strong cleric, I wouldn't mess with him.
 4000 55000
 8 8 1
 P
-blocker
+blocker guild south cleric
 P
 generic_cleric
 #1720
@@ -3309,7 +3309,7 @@ The man looks like Conan's cousin, I wouldn't mess with him.
 4000 55000
 8 8 1
 P
-blocker
+blocker guild south warrior
 P
 generic_warrior
 #1721
@@ -3325,7 +3325,7 @@ and steps to bar your way.  You notice his hands resting on two sheaths.
 4000 55000
 8 8 1
 P
-blocker
+blocker guild south thief
 P
 generic_thief
 #1722

@@ -1788,7 +1788,9 @@ He guards the portal beyond him angrily.
 5000 80000
 8 8 1
 P
-blocker
+blocker abyss north 5507
+P
+blocker abyss down 5500
 P
 generic_warrior
 #5517

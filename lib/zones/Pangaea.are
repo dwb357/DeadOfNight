@@ -2487,7 +2487,7 @@ The guild guard stands here looking stern.
 0 0
 7 7 1
 P
-blocker
+blocker guild west mage
 P
 generic_mage
 #3711
@@ -2501,7 +2501,7 @@ The guild guard stands here looking stern.
 0 0
 7 7 1
 P
-blocker
+blocker guild north cleric
 P
 generic_cleric
 #3712
@@ -2515,7 +2515,7 @@ The guild guard stands here looking stern.
 0 0
 7 7 1
 P
-blocker
+blocker guild south warrior
 P
 generic_warrior
 #3713
@@ -2529,7 +2529,7 @@ The guild guard stands here looking stern.
 0 0
 7 7 1
 P
-blocker
+blocker guild north thief
 P
 generic_thief
 #3714
@@ -2543,7 +2543,7 @@ The guild guard stands here looking stern.
 0 0
 7 7 1
 P
-blocker
+blocker guild up paladin
 P
 generic_paladin
 #3715
@@ -2557,7 +2557,7 @@ The guild guard stands here looking stern.
 0 0
 7 7 1
 P
-blocker
+blocker guild east druid
 P
 generic_druid
 #3716
@@ -2571,7 +2571,7 @@ The guild guard stands here looking stern.
 0 0
 7 7 1
 P
-blocker
+blocker guild east psi
 P
 generic_psi
 #3717
@@ -2585,7 +2585,7 @@ The guild guard stands here looking stern.
 0 0
 7 7 1
 P
-blocker
+blocker guild north ranger
 P
 generic_ranger
 #3718
@@ -2599,7 +2599,7 @@ The guild guard stands here looking stern.
 0 0
 7 7 1
 P
-blocker
+blocker guild north shifter
 P
 generic_shifter
 #3719

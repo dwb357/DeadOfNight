@@ -2061,7 +2061,7 @@ him a deadly opponent.
 4600 70000
 8 8 1
 P
-blocker
+blocker guild up paladin
 P
 generic_paladin
 #1465
@@ -2077,7 +2077,7 @@ make him a deadly opponent.
 4600 70000
 8 8 1
 P
-blocker
+blocker guild south ranger
 P
 generic_ranger
 #1466
@@ -2093,7 +2093,7 @@ and cunning make him a deadly opponent.
 4600 70000
 8 8 1
 P
-blocker
+blocker guild sout druid
 P
 generic_druid
 #1467
@@ -2109,7 +2109,7 @@ prowess in combat.  His superior psychic powers make him a deadly opponent.
 4600 70000
 8 8 1
 P
-blocker
+blocker guild down psi
 P
 generic_psi
 #1468
@@ -2126,7 +2126,7 @@ offensive as well as defensive spells make him a deadly opponent.
 4600 70000
 8 8 1
 P
-blocker
+blocker guild west mage
 P
 generic_mage
 #1469
@@ -2143,7 +2143,7 @@ opponent.
 4600 70000
 8 8 1
 P
-blocker
+blocker guild east cleric
 P
 generic_cleric
 #1470
@@ -2161,7 +2161,7 @@ deadly opponent.
 4600 70000
 8 8 1
 P
-blocker
+blocker guild north thief
 P
 generic_thief
 #1471
@@ -2178,7 +2178,7 @@ skill combined with his combat experience makes him a deadly opponent.
 4600 70000
 8 8 1
 P
-blocker
+blocker guild south warrior
 P
 generic_warrior
 #1472

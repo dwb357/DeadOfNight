@@ -496,7 +496,7 @@ his life.  His superior knowledge of combat make him a deadly opponent.
 4400 65000
 8 8 1
 P
-blocker
+blocker guild up paladin
 P
 generic_paladin
 #1180
@@ -512,7 +512,7 @@ will guard the ranger's guild with all his strength, do not misjudge him.
 4400 65000
 8 8 1
 P
-blocker
+blocker guild north ranger
 P
 generic_ranger
 #1181
@@ -529,7 +529,7 @@ his powers.
 4400 65000
 8 8 1
 P
-blocker
+blocker guild up druid
 P
 generic_druid
 #1182
@@ -546,7 +546,7 @@ formidable, so do not anger him.
 4400 65000
 8 8 1
 P
-blocker
+blocker guild up psi
 P
 generic_psi
 #1183
