@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/04/25 18:46:25 $
-*  $Revision: 1.232 $
+*  $Date: 2001/05/26 03:01:30 $
+*  $Revision: 1.233 $
 */
 
 #include "config.h"
@@ -1048,13 +1048,15 @@ void change_alignment(char_data *ch, char_data *victim)
 
 void death_cry(char_data *ch)
 {
-    int door, was_in;
+    // use actionnum to makesure surrounding sounds match sound in room
+    // also that each surrounding room gets same sound - Smith
+    int door, was_in, actionNum;
     room_data* rp;
   
     if(ch->in_room == -1)
 	return;
-
-    switch (number(0, 13)) 
+    actionNum = number(0, 13);
+    switch (actionNum) 
     {
     case 0:
 	act("$n falls to the ground, splattering blood on your armor.", FALSE, ch,0,0,TO_ROOM);
@@ -1094,7 +1096,7 @@ void death_cry(char_data *ch)
     for (door = 0; door <= 5; door++) {
 	if(CAN_GO(rp, door))	{
 	    ch->in_room = rp->dir_option[door]->to_room;
-	    switch (number(0, 13)) {
+	    switch (actionNum) {
 	    case 0:
 		act("Blood splatters into the room.", FALSE, ch,0,0,TO_ROOM);
 		break;
