@@ -5,9 +5,9 @@
 *  file: db.h , Database module.                          Part of DIKUMUD *
 *  Usage: Loading/Saving chars booting world.                             *
 *
-*  $Author: egreen $
-*  $Date: 1996/06/05 00:28:57 $
-*  $Revision: 1.22 $
+*  $Author: dwb $
+*  $Date: 1996/11/16 07:15:31 $
+*  $Revision: 1.23 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -208,8 +208,8 @@ int MobVnum(struct char_data* ch);
 void Zwrite(FILE* fp, char chmd, int tf, int a1, int a2, int a3,
 	    const char* desc);
 void RecZwriteObj(FILE* fp, struct obj_data* o);
-void RoomLoad(struct char_data* ch, int start, int end, const char* fname);
-void RoomSave(struct char_data* ch, int start, int end, const char* fname);
+void RoomLoad(char_data* ch, int start, int end, const char* fname);
+void RoomSave(char_data* ch, int start, int end, const char* fname);
 
 int real_object(int virt);
 int real_mobile(int virt);
@@ -219,20 +219,20 @@ int virt_mobile(int real);
 int virt_script(int real);
 int ObjVnum(struct obj_data *o);
 int MobVnum(struct mob_data *m);
-
+typedef void (*obj_iterate_func)(int index, obj_data* obj, void *c_data);
+void object_iterate(obj_iterate_func func, void *cdata);
 
 void init_world(void);
 void close_world(void);
 
-struct room_data *real_roomp(int virt);
-int room_enter(int key, struct room_data *rp);
-struct room_data *room_find_or_create(int key);
+room_data *real_roomp(int virt);
+int room_enter(int key, room_data *rp);
+room_data *room_find_or_create(int key);
 int room_remove(int key);
-typedef void (*room_iterate_func)(int index, struct room_data* rd,
-				  void* c_data);
+typedef void (*room_iterate_func)(int index, room_data* rd, void* c_data);
 void room_iterate(room_iterate_func func, void *cdata);
-int same_zone(struct char_data* ch, struct char_data* vict);
-int room_of_object(struct obj_data* obj);
+int same_zone(char_data* ch, char_data* vict);
+int room_of_object(obj_data* obj);
 void free_dir(struct room_direction_data *dir);
 void free_extra_descr(struct extra_descr_data *extra);
 

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 21:05:15 $
-*  $Revision: 1.32 $
+*  $Date: 1996/12/09 19:12:47 $
+*  $Revision: 1.33 $
 */
 
 #include "config.h"
@@ -398,7 +398,22 @@ int virt_object(int real)
 {
     return (real >= 0 && real < top_of_objt && obj_index[real].name) ? real : -1;
 }
-    
+
+
+void object_iterate(obj_iterate_func func, void *cdata)
+{
+    register int i;
+
+    for (i = 0; i <= top_of_objt; i++)
+    {
+	obj_data *temp;
+  
+	if ((temp = (obj_data *) obj_index[i].proto) != 0)
+	    (func)(i, temp, cdata);
+    }
+}
+
+
 int UnderLimit(int rnum, int most, int init)
 {
     if(most == ONCE_PER_REBOOT)

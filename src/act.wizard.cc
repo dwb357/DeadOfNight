@@ -3,9 +3,9 @@
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/11/30 06:02:02 $
-*  $Revision: 1.84 $
+*  $Author: egreen $
+*  $Date: 1996/12/04 04:46:55 $
+*  $Revision: 1.85 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3415,7 +3415,7 @@ static void show_room_zone(int rnum, struct room_data *rp, void* data)
 }
 
 
-void show_room_errors(int rnum, room_data *rp, void* data)
+static void show_room_errors(int rnum, room_data *rp, void* data)
 {
     string_block *sb = (string_block *) data;
     struct room_direction_data *exitp;
@@ -3434,9 +3434,55 @@ void show_room_errors(int rnum, room_data *rp, void* data)
 	}
     }
 
-    if (rp->tele_time > 0 && real_roomp(rp->tele_targ) < 0)
+    if (rp->tele_time > 0 && real_roomp(rp->tele_targ) == NULL)
 	sb->printf("  %d: invalid teleport target %d.\n\r",
 		   rp->number, rp->tele_targ);
+}
+
+struct show_int_struct
+{
+    int num;
+    string_block *sb;
+};
+
+
+static void show_room_exits(int rnum, room_data *rp, void *data)
+{
+    struct show_int_struct *sis = (struct show_int_struct *) data;
+    int i;
+
+    for (i = 0; i < 6; i++)
+    {
+	if (EXIT(rp, i) && EXIT(rp, i)->to_room == sis->num)
+	    sis->sb->printf("  %d:  %s exit.\n\r", rp->number, dirs[i]);
+    }
+
+    if (rp->tele_time > 0 && rp->tele_targ == sis->num)
+	sis->sb->printf("  %d:  teleports.\n\r", rp->number);
+}
+
+
+static void show_room_key(int rnum, room_data *rp, void *data)
+{
+    struct show_int_struct *sis = (struct show_int_struct *) data;
+    int i;
+
+    for (i = 0; i < 6; i++)
+    {
+	if (EXIT(rp, i) && EXIT(rp, i)->key == sis->num)
+	    sis->sb->printf("  %d: %s door.\n\r", rp->number, dirs[i]);
+    }
+}
+
+
+static void show_obj_key(int rnum, obj_data *obj, void *data)
+{
+    struct show_int_struct *sis = (struct show_int_struct *) data;
+    int i;
+
+    if (obj->type_flag == ITEM_CONTAINER &&
+	obj->value[2] == sis->num)
+	sis->sb->printf("  Key to object %d.\n\r", ObjVnum(obj));
 }
 
 
@@ -3492,33 +3538,35 @@ void do_show(char_data *ch, char *argument, int cmd)
 	only_argument(argument, zonenum);
 	zone = -1;
 	if (1==sscanf(zonenum,"%d", &zone) &&
-	    ( zone<0 || zone>top_of_zone_table )) {
+	    ( zone<0 || zone>top_of_zone_table ))
 	    sb.append("That is not a valid zone_number\n\r");
-	    return;
-	}
-	
-	if (zone>=0) {
-	    bottom = zone ? (zone_table[zone-1].top+1) : 0;
-	    top = zone_table[zone].top;
-	}
-	
-	sb.append("VNUM  count limit names\n\r");
-	for (oi = which_i, objn=0; objn<=topi; objn++, oi++) {
-	    if(oi->pos)
+
+	else
+	{
+	    if (zone>=0)
 	    {
-		if((zone >= 0) ? (objn<bottom || objn>top)
-		   : !isname(zonenum, ss_data(oi->name)))
-		    continue;	/* optimize later*/
-	    
-		sprintf(buf,"%5d %4d %4d  %s\n\r", 
-			objn, oi->number, oi->limit, ss_data(oi->name));
-		sb.append(buf);
+		bottom = zone ? (zone_table[zone-1].top+1) : 0;
+		top = zone_table[zone].top;
 	    }
+
+	    sb.append("VNUM  count limit names\n\r");
+	    for (oi = which_i, objn=0; objn<=topi; objn++, oi++)
+		if(oi->pos)
+		{
+		    if((zone >= 0) ? (objn<bottom || objn>top)
+		       : !isname(zonenum, ss_data(oi->name)))
+			continue;	/* optimize later*/
+		    
+		    sprintf(buf,"%5d %4d %4d  %s\n\r", 
+			    objn, oi->number, oi->limit, ss_data(oi->name));
+		    sb.append(buf);
+		}
 	}
 	
 	
-    } else if (is_abbrev(buf, "rooms")) {
-	
+    }
+    else if (is_abbrev(buf, "rooms"))
+    {
 	only_argument(argument, zonenum);
 	
 	sb.append("VNUM  rnum type         name [BITS]\n\r");
@@ -3554,13 +3602,53 @@ void do_show(char_data *ch, char *argument, int cmd)
 	sb.printf("Room Errors\n\r-----------\n\r");
 	room_iterate(show_room_errors, &sb);
     }
+    
+    else if (is_abbrev(buf, "exits"))
+    {
+	struct show_int_struct sis;
+	
+	only_argument(argument, zonenum);
+	if (!*zonenum || !isdigit(*zonenum))
+	    sb.append("That is not a valid room number.\n\r");
+
+	else
+	{
+	    sis.num = atoi(zonenum);
+	    sis.sb = &sb;
+	    sb.printf("Rooms with exit to room %d:\n\r", sis.num);
+	    
+	    room_iterate(show_room_exits, &sis);
+	}
+    }
+    
+    else if (is_abbrev(buf, "key"))
+    {
+	struct show_int_struct sis;
+	
+	only_argument(argument, zonenum);
+	if (!*zonenum || !isdigit(*zonenum))
+	    sb.append("That is not a valid key number.\n\r");
+
+	else
+	{
+	    sis.num = atoi(zonenum);
+	    sis.sb = &sb;
+	    sb.printf("Locks which fit key %d:\n\r", sis.num);
+
+	    room_iterate(show_room_key, &sis);
+	    object_iterate(show_obj_key, &sis);	    
+	}
+    }
+
     else
     {
 	sb.append("Usage:\n\r"
 		  "  show zones\n\r"
 		  "  show (objects|mobiles|scripts) (zone#|name)\n\r"
 		  "  show rooms (zone#|death|private)\n\r"
-                  "  show errors\n\r");
+                  "  show errors\n\r"
+		  "  show exits <room number>\n\r"
+		  "  show key <key number>\n\r");
     }
     sb.page_string(ch);
 }
