@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:15 $
-*  $Revision: 1.31 $
+*  $Date: 1997/03/15 07:58:43 $
+*  $Revision: 1.32 $
 */
 
 #include "config.h"
@@ -173,17 +173,10 @@ int hit_gain(struct char_data *ch)
 	    gain = gain * 5 / 4;
 	    sender=1;
 	}
-	if(sender==1)
-            send_to_char("Being in your natural environment causes you to feel stronger.
-\n\r", ch);
     }
 
     if(time_info.month == 15)
 	gain = gain * 3 / 2;
-
-#if 0
-    gain += CheckMeditating(ch);
-#endif
 
     if(IS_AFFECTED(ch, AFF_REGENERATE))
     {

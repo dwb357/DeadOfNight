@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:01:59 $
-*  $Revision: 1.31 $
+*  $Date: 1997/04/09 05:08:00 $
+*  $Revision: 1.32 $
  ************************************************************************* */
 
 #include "config.h"
@@ -365,8 +365,13 @@ int RawMove(struct char_data *ch, int dir)
 	char_from_room(ch);
 	char_to_room(ch, new_r);
     }
+
     do_look(ch, "\0",15);
   
+    if(wilderness(ch) &&
+       (HasClass(ch, CLASS_DRUID) || HasClass(ch, CLASS_RANGER)))
+	send_to_char("Your natural environment causes you to feel stronger.\n\r", ch);
+	
     if (IS_SET(to_here->room_flags, DEATH) && !IS_IMMORTAL(ch)) {
 
 	do_death_trap(ch);
