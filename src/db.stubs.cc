@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/10 09:59:29 $
-*  $Revision: 1.59 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -221,7 +221,7 @@ void char_to_world(char_data* ch) {}
 
 void char_from_world(char_data* ch) {}
 
-void obj_to_world(obj_data* ch) {}
+void obj_to_world(obj_data* ch, bool recurse) {}
 
 void obj_from_world(obj_data* ch) {}
 
@@ -282,5 +282,9 @@ sstring_t ClassTitles(char_data *ch)
 }
 
 void randomize_mob(char_data*)
+{
+}
+
+void SwitchStuff(char_data* from, char_data* to)
 {
 }

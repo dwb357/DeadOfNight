@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:56 $
-*  $Revision: 1.30 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -220,7 +220,7 @@ void add_page(char_data* from, const char* to, const char* message) {
                 print_ch(play, "[Page: %s %s %s]\n\r",
                          sender.c_str(), tok.c_str(), message);
             }
-        } else if((tmp_ch = LoadChar(0, to, READ_PLAYER)) != 0) {
+        } else if((tmp_ch = LoadChar(to)) != 0) {
             found = IS_GOD(tmp_ch);
             delete tmp_ch;
             if(!found) {

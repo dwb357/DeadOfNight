@@ -1,9 +1,9 @@
 /*
  * Copr. 1996-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/20 21:46:33 $
-*  $Revision: 1.58 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -185,18 +185,29 @@ public:
     }
 };
 
-void obj_to_world(obj_data* obj) {
+void obj_to_world(obj_data* obj, bool deep)
+{
+    if(find(object_list.begin(), object_list.end(), obj) != object_list.end())
+	return;
+
     object_list.push_front(obj);
 
     if((ITEM_TYPE(obj) == ITEM_AUDIO) && obj->value[0])
-        (new obj_sound_event(obj))->requeue();
+	(new obj_sound_event(obj))->requeue();
 
     if(obj->item_number > 0) {
-        if(count_objects)
-            obj_index[obj->item_number].number++;
+	if(count_objects)
+	    obj_index[obj->item_number].number++;
     }
 
     OccurToObj(obj, 0, occurCreate, cmd_fake, NULL);
+
+    if(deep)
+    {
+	OBJ_IN_GDLIST(o, obj->contains) {
+	    obj_to_world(o, true);
+	} END;
+    }
 }
 
 void obj_from_world(obj_data* obj) {

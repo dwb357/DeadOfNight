@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2002/12/10 22:38:20 $
-*  $Revision: 1.296 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -1092,8 +1092,8 @@ void raw_kill(char_data *ch) {
         REMOVE_BIT(ch->mob_act, ACT_PATTACK);
 
         // and finally save them to avoid duplication issues
-        SaveChar(NULL, ch, AUTO_RENT, true);
-
+	OfferChar(ch, AUTO_RENT);
+        SaveChar(ch, AUTO_RENT);
     } else
         extract_char(ch);
 }

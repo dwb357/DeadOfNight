@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/12/12 09:25:49 $
-*  $Revision: 1.29 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************ */
 
 #include "system.h"
@@ -95,15 +95,6 @@ size_t room_length[] =
         50,
         100,
         50
-    };
-
-const char* skill_fields[] =
-    {
-        "learned",
-        "affected",
-        "duration",
-        "recognize",
-        "\n"
     };
 
 int max_value[] =

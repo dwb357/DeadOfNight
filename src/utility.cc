@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/12/12 13:30:50 $						  *
-*  $Revision: 1.202 $							  *
+*  $Author$							  *
+*  $Date$						  *
+*  $Revision$							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -2271,7 +2271,7 @@ void boot_players(const char* dir) {
         exit(1);
     }
 
-    while((ch = ReadPlayer(pd, READ_ALL | READ_DO_COUNT)) != 0) {
+    while((ch = ReadPlayer(pd)) != 0) {
         player_count++;
         count_by_version[file_version]++;
 

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/10 09:59:29 $
-*  $Revision: 1.71 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -205,6 +205,9 @@ obj_data *unequip_char(char_data *ch, int pos)
     room_data* rp;
 
     assert(pos>0 && pos<MAX_WEAR);
+
+    if(!ch->equipment[pos])
+	return NULL;
 
     if(NULL == (obj = FindObject(ch->equipment[pos])))
     {

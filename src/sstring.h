@@ -21,7 +21,7 @@ class sstring_t : public string
 {
 public:
     sstring_t(void) {}
-    sstring_t(const char* src) : string(src) {}
+    sstring_t(const char* src) : string(src ? src : "") {}
     sstring_t(const XMLCh* src);
     sstring_t(const string& src) : string(src) {}
     sstring_t(FILE* fp);
@@ -34,6 +34,11 @@ public:
 
     bool	ends_with(const char* str) const;
     bool	ends_with(const string& str) const;
+
+    sstring_t& operator=(const char* src);
+    sstring_t& operator=(const sstring_t& src);
+    sstring_t& operator=(const XMLCh* src);
+    sstring_t& operator=(const string& src);
 
     operator const char*(void) const {
 	return c_str();

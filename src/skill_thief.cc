@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/10 09:59:30 $
-*  $Revision: 1.67 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -144,7 +144,7 @@ void do_retreat(COMMAND_ARGS) {
     }
 
     if (GET_POS(fighting)<POSITION_STANDING) {
-        if (number(1, 101) > min(100,ch->skills[SKILL_RETREAT].learned+10)) {
+        if (number(1, 101) > min(100,GET_SKILL(ch, SKILL_RETREAT)+10)) {
             LearnFromMistake(ch, SKILL_RETREAT, 1);;
             act("You try to make a hasty retreat but trip over $N!",false,ch,0,fighting,TO_CHAR);
             act("$n tries to make a hasty retreat but $e trips over you!",false,ch,0,fighting,TO_VICT);
@@ -152,7 +152,7 @@ void do_retreat(COMMAND_ARGS) {
             return;
         }            
     } else {
-        if (number(1, 101) > min(100,ch->skills[SKILL_RETREAT].learned)) {
+        if (number(1, 101) > min(100,GET_SKILL(ch, SKILL_RETREAT))) {
             LearnFromMistake(ch, SKILL_RETREAT, 1);
             act("You try to make a hasty retreat but $N cuts you off!",false,ch,0,fighting,TO_CHAR);
             act("$n tries to make a hasty retreat but you cut $m off!",false,ch,0,fighting,TO_VICT);

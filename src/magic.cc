@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/25 05:17:28 $
-*  $Revision: 1.176 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -1304,7 +1304,8 @@ void spell_resurrection(SPELL_ARGS) {
             /* find them already playing */
             if((tmp_ch = get_player(NULL, obj->char_name)) != 0)
                 in_game = 1;
-            else if(!ALLOW_RES_NOT_PLAYING || !(tmp_ch = LoadChar(0, obj->char_name, READ_ALL))) {
+            else if(!ALLOW_RES_NOT_PLAYING ||
+		    !(tmp_ch = LoadChar(obj->char_name))) {
                 print_log("Ressing non existent char: %s",
                           obj->char_name.c_str());
                 send_to_char("That's doesn't appear to be possible.\n\r", ch);
@@ -1348,7 +1349,7 @@ void spell_resurrection(SPELL_ARGS) {
             add_char_to_hero_list(tmp_ch);
 
             tmp_ch->abilities.con -= 1;
-            SaveChar(NULL, tmp_ch, AUTO_RENT, 0);
+            SaveChar(tmp_ch, AUTO_RENT);
 
             act("A clear bell rings throughout the heavens",
                 true, ch, 0, 0, TO_CHAR);

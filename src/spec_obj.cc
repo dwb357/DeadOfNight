@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/11 06:38:52 $
-*  $Revision: 1.51 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -569,7 +569,8 @@ bool atm_machine(SPEC_OBJ_ARGS) {
             GET_GOLD(ch) = GET_GOLD(ch) - money;
             GET_BANK(ch) = GET_BANK(ch) + money;
             print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
-            SaveChar(NULL, ch, ch->in_room, false);
+	    OfferChar(ch, AUTO_RENT);
+            SaveChar(ch, AUTO_RENT);
         }
         break;
 

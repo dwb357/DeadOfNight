@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:43 $
-*  $Revision: 1.47 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -346,7 +346,8 @@ void womb_done(char_data* ch, const char* cmd) {
             print_ch(ch,
                      "You've been granted %ld exp, go to your guild and gain\n\r", GET_EXP(ch));
 
-        SaveChar(NULL, ch, AUTO_RENT, true);
+	OfferChar(ch, AUTO_RENT);
+        SaveChar(ch, AUTO_RENT);
 
         char_to_world(ch);
         char_to_room(ch, ROOM_PORTAL);

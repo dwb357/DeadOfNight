@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:38 $
-*  $Revision: 1.89 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -701,7 +701,10 @@ void update_speed(char_data* ch) {
     for(aff = ch->affected.begin() ; aff != ch->affected.end() ; aff++)
         for(int i = 0 ; i < (*aff)->count() ; ++i)
             if((*aff)->location(i) == APPLY_SPEED)
+	    {
                 ch->mult_att += (*aff)->modifier(i);
+		break;
+	    }
 
     // update for object affects
     for(int i = 1 ; i < MAX_WEAR ; ++i) {
@@ -709,7 +712,10 @@ void update_speed(char_data* ch) {
         if(obj) {
             for(unsigned int j = 0 ; j < obj->affected.size() ; ++j) {
                 if(obj->affected[j].location == APPLY_SPEED)
+		{
                     ch->mult_att += obj->affected[j].modifier;
+		    break;
+		}
             }
         }
     }

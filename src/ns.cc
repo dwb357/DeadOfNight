@@ -5,9 +5,9 @@
 *
 *  Usage: contains functions ns lookup and ident
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:56 $
-*  $Revision: 1.29 $
+*  $Author$
+*  $Date$
+*  $Revision$
 **************************************************************************/
 
 #include "system.h"
@@ -112,7 +112,7 @@ void finish_name_server(descriptor_data* desc) {
 
     desc->ns_proc = NULL;
 
-    if(BanCheck(desc, checkConnect)) {
+    if(BanCheck(desc, FindChar(desc->character), checkConnect)) {
         SEND_TO_Q("Your site has been banned.\n\r", desc);
         set_connected(desc, CON_DISCONNECT);
     } else

@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/16 20:04:20 $
-*  $Revision: 1.41 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -434,15 +434,15 @@ void do_siteban(COMMAND_ARGS) {
     }
 }
 
-bool BanCheck(descriptor_data* desc, CheckBans check) {
+bool BanCheck(descriptor_data* desc, char_data* ch, CheckBans check) {
     const char* site = index(desc->hostname, '@');
 
     if(!site)
         site = desc->hostname;
     else
         site++;			// skip the '@'
-    char_data* tmp_char = FindChar(desc->character);
-    return !SiteBan::allow(check, site, tmp_char);
+
+    return !SiteBan::allow(check, site, ch);
 }
 
 void add_ban(bool allow, const char* site, const char* name, int trust, const char* comment) {
