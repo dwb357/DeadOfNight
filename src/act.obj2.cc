@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 01:17:19 $
-*  $Revision: 1.72 $
+*  $Date: 2002/10/23 20:49:10 $
+*  $Revision: 1.73 $
 ************************************************************************* */
 
 #include "system.h"
@@ -652,7 +652,7 @@ void wear(char_data *ch, obj_data *obj_object, int keyword) {
         return;
     }
 
-    if(GET_RACE(ch) == RACE_VAMPIRE &&
+    if(IsVampire(ch) &&
             (IS_SET(obj_object->rest_flags, REST_ANTI_EVIL) ||
              IS_SET(obj_object->extra_flags, ITEM_BLESS))) {
         send_to_char("That seems incredibly unwise.\n\r", ch);
