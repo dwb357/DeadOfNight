@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:19 $
-*  $Revision: 1.134 $
+*  $Date: 1998/06/23 06:23:44 $
+*  $Revision: 1.135 $
 */
 
 #include "config.h"
@@ -1638,6 +1638,7 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
 
     if(IS_PC(v) &&
        ((!v->desc) && !IS_IMMORTAL(v))) {
+	v->was_fighting = ch->myIdent;
 	act("$n is rescued by divine forces.", FALSE, v, 0, 0, TO_ROOM);
 	v->was_in_room = v->in_room;
 	if (v->in_room != NOWHERE)

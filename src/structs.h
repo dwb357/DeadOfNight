@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/06/16 06:40:28 $
-*  $Revision: 1.63 $
+*  $Date: 1998/06/18 20:15:40 $
+*  $Revision: 1.64 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -389,7 +389,8 @@ public:
     
     CHARACTER	fighting;	/* Opponent                             */
     CHARACTER	hunting;	/* Hunting person..                     */
-    
+    CHARACTER	was_fighting;	// who was beating on us when we lost link
+
     char_data*	binding;	/* binding shapeshifter */
     char_data*	binded_by;	/* bound */
     char_data*	ridden_by;
