@@ -6152,7 +6152,7 @@ See Also:  TRACK, FOLLOW
 Type:   skill
 Class:  warrior
 Level:  50
-Cost:   50 mana
+Mana:   50
 Syntax: forge dagger|sword|mace|spear|axe
 
   Forging is the art of making weapons from simple ores.  You can use
@@ -6190,7 +6190,7 @@ and pieces of armor.
 Type:   skill
 Class:  warrior
 Level:  30
-Cost:   20 move
+Move:   20
 Syntax: charge <target>
 
   This skill is allows a warrior to enter combat while mounted by
@@ -6243,7 +6243,6 @@ default blacklist duration of 30 days to be applied.
 Type:   skill
 Class:  bard
 Level:  1
-Cost:	per song
 Syntax:	sing <song name>
 
   Beginning skill in singing.  Allows you to sing the songs for
