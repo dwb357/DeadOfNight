@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2000/07/30 22:55:40 $
-*  $Revision: 1.147 $
+*  $Date: 2000/08/04 05:01:59 $
+*  $Revision: 1.148 $
  ***************************************************************************/
 
 #include "config.h"
@@ -652,7 +652,7 @@ void show_char_to_char(char_data *i,
 	send_to_char(buffer, ch);
     
 	if(i == ch)
-	    send_to_char(ch, "You are using:");
+	    send_to_char("You are using:\n\r", ch);
 	else
 	    act("$n is using:", FALSE, i, 0, ch, TO_VICT);
         show_equiped(ch, i);
@@ -2834,7 +2834,7 @@ void do_diagnose(COMMAND_ARGS)
 	else
 	    strcat(buffer, " is about to be welcomed to DIKU!!\n\r");
 
-	CAP(buffer);
+	(void) CAP(buffer);
         send_to_char(buffer, ch);
   } 
   else
