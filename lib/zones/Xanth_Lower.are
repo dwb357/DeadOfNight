@@ -4,8 +4,8 @@ dragon xanth~
 a dragon~
 A dragon stands here, ready to engage in battle.
 ~
-The dragon's scales reflect the sunlight, making a rainbow of colors. 
-Its forked-tongue hisses at you.
+The dragon's scales reflect the sunlight, making a rainbow of colors.  It
+hisses at you with a forked tongue.
 ~
 4194306 128 -1000 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -45,7 +45,7 @@ a giant ogre~
 An extremely large ogre stands here, towering above you.
 ~
 This ogre is dressed in leather battle gear.  It looks like a
-blood-thirsty opponent.  It wields a blade made of pure duritium.
+bloodthirsty opponent.  It wields a blade made of pure duritium.
 ~
 101 0 -1000 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -62,11 +62,11 @@ F
 #6403
 ogre lord xanth~
 the Ogre Lord~
-The Ogre Lord looks at you hungrily.
+The ogre Lord looks at you hungrily.
 ~
-The prime ruler of all ogre's looks at you with a glint of evil in his
-eyes.  His blood line is that of the eldest ogre's known to exist before
-man walked  the face of the earth.
+The prime ruler of all ogres looks at you with a glint of evil in his
+eyes.  His bloodline is that of the eldest ogres known to exist, from
+long before man walked the face of the earth.
 ~
 39 128 -1000 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -85,10 +85,10 @@ tangle tree~
 the tangle tree~
 The tangle tree tries desperately to get its grips on you.
 ~
-This tree seems to be animated by evil forces, it walks along on its
-mangled roots. There is a hole in the tree with sharp vampire like teeth
-protruding from it. Various magic items hang from its branches.
-Obviously, spoils from past victories.  It looks like there were LOTS of
+This tree seems to be animated by evil forces; it walks along on its
+mangled roots.  There is a hole in the tree with sharp vampire-like teeth
+protruding from it.  Various magic items hang from its branches -
+obviously, spoils from past victories.  It looks like there were LOTS of
 victories!!
 ~
 4194343 33554432 -750 A 4
@@ -106,10 +106,10 @@ F
 #6405
 maniacal summoner xanth~
 the maniacal summoner~
-A crazed looking man is here rattling off mantras. 
+A crazed looking man is here, rattling off mantras. 
 ~
-This man seems to have completely lost his mind, he talks in
-inconsistencies, and then laughs hysterically. You can tell this man is
+This man seems to have completely lost his mind.  He talks in
+inconsistencies, and then laughs hysterically.  You can tell this man is
 very crafty and is most likely up to no good!
 ~
 35 8 -800 L 3
@@ -131,10 +131,10 @@ You hear hysterical laughing nearby.
 #6406
 female ogre xanth~
 a female ogre~
-A large female ogre stands here grinning at you with yellowed teeth.
+A large female ogre stands here, grinning at you with yellowed teeth.
 ~
-You fail to see the attraction that the male ogre's have for these
-wretched beasts. Her skin is grey, and her teeth are very sharp and
+You fail to see the attraction that the male ogres have for these
+wretched beasts.  Her skin is grey, and her teeth are very sharp and
 yellow.
 ~
 68 0 -1000 A 2
@@ -152,9 +152,9 @@ nicklepede xanth~
 a nicklepede~
 A long scaly rope is lying here.
 ~
-You see a 5 foot long, scaly creature with literally thousands of feet. 
-It had 2 long pincers and that's about all you can see before it attacks
-you.
+You see a 5-foot long, scaly creature with literally thousands of feet. 
+It had two long pincers and that's about all you can see before it
+attacks you.
 ~
 96 0 0 A 0
 10 11 11 10d8+41 1d8+6
@@ -347,7 +347,7 @@ A
 #6413
 titan plate~
 some Titan Plate~
-A titan breast plate lies here.
+A titan breastplate lies here.
 ~
 ~
 9 0 9 107
@@ -369,11 +369,11 @@ A strange wand lies here glowing.
 #ROOMS
 #6400
 Climbing into Darkness~
-  It is much darker at this point of the climb, you still may
-have enough strength to pull your way out if you choose to do so.
-Clouds rotate in a huge tornado like fashion and light up with
-electrical energy!  You sense great evil from the darkness below you
-and it feels like someone is in your head. 
+  It is much darker at this point of the climb, though you still have
+enough strength to pull your way out if you choose to do so.  Clouds
+rotate in a huge tornado-like fashion and light up with electrical
+energy!  You sense great evil from the darkness below you and it feels
+like someone is in your head. 
 ~
 50 576 2
 D4
@@ -387,28 +387,25 @@ D5
 S
 #6401
 Sticking Point~
-  You are stuck and unable to move either up or down, the clouds
-circle at your feet and lightning bolts streak through the darkness.
-You ponder the situation and know you cannot hold on to this cliff
-forever! 
+  You are stuck and unable to move either up or down; the clouds circle
+at your feet and lightning bolts streak through the darkness. 
+Unfortunately, you cannot hold on to this cliff forever! 
 ~
 50 517 -1 60 6402 1 2
 S
 #6402
 YOU LOSE YOUR GRIP!~
-  You are falling at an incredible rate of speed, as you fall through
-the cloud's lightning strikes all around you.  Your heart is racing
-as you brace for the impact but you cannot see the ground anywhere
-in sight. 
+  You are falling at an incredible rate of speed, and as you fall through
+the cloud's lightning strikes all around you.  Your heart is racing as
+you brace for the impact but you cannot see the ground anywhere in sight. 
 ~
 50 580 -1 1 6403 1 0
 S
 #6403
 FREEFALLING!~
-  You have been falling for a few minutes now and can still not see
-the ground in sight.  You are terrified thinking about the impact
-and the wait to hit the ground is the worst torture, knowing you're
-going to die. 
+  You have been falling for a few minutes now and can still not see the
+ground in sight.  Thinking about the impact and the wait to hit the
+ground is torture, since nothing could survive a fall like this.
 ~
 50 517 -1 10 6404 1 2
 S
@@ -416,26 +413,26 @@ S
 FREEFALLING!~
   You are flying through the air at a great rate of speed, you could
 not see because of the darkness but spot the ground coming up on you
-fast. You are so scared at this point you feel and little woozie and
-you BLACK OUT! 
+fast.  The darkness and movement is disorienting, and you are close to
+passing out.
 ~
 50 517 -1 10 6405 1 2
 S
 #6405
-You Feel a little Groggy.~
-  You are waking up and the last thing you remember was plummeting
-to your death.  You look around and a cool breeze hits your face, you
-think where can I be now?  Am I dead?  You yourself will have to find
+You Feel a Little Groggy~
+  Upon re-orienting yourself you find the last thing you remember was
+plummeting to your death.  You look around and a cool breeze hits your
+face, you think, where can I be now?  Am I dead?  You will have to find
 the answers to these questions on your own. 
 ~
 50 580 -1 10 6406 1 0
 S
 #6406
 Deserted Field~
-  You are standing in a deserted field, you see the clouds swirling
-above you and can't believe you survived the fall.  The clouds swirl
-above you into the vastness.  You are very lost and shaken up at
-the point.  You see a castle in the distance. 
+  You are standing in a deserted field; you see the clouds swirling above
+you and can't believe you survived the fall.  The clouds writhe like
+living creatures above you into the vastness.  You see a castle in the
+distance. 
 ~
 50 577 2
 D2
@@ -449,10 +446,8 @@ D3
 S
 #6407
 Deserted Field~
-  You are standing in a deserted field, you feel evil all around
-you. The wind blows dirt in lonely circles on the ground.  You are
-feeling very scared about what is to come of you, and try to muster
-up what courage you have left to move on. 
+  You are standing in a deserted field, the feel of evil all around you.
+The wind blows dirt in lonely circles on the ground.  
 ~
 50 580 2
 D0
@@ -466,8 +461,8 @@ D1
 S
 #6408
 Tall Grass~
-  You are standing in dry dead grass, it looks a little yellowed from
-lack of sunshine, it is about waist high.  You see movement in the
+  You are standing in dry dead grass, which looks a little yellowed from
+lack of sunshine.  It is about waist high.  You see movement in the
 grass!!! 
 ~
 50 512 2
@@ -487,9 +482,9 @@ S
 #6409
 Tall Grass~
   The grass is dead and yellowed here, it stands about waist high and
-sways with the cool breeze.  You sense the forces of evil all around
-you making you feel cold inside.  You hear rustling in the grass then
-a very still silence permeates the air. 
+sways with the cool breeze.  You sense the forces of evil all around you
+making you feel cold inside.  You hear rustling in the grass, then a very
+still silence permeates the air. 
 ~
 50 512 2
 D0
@@ -503,10 +498,9 @@ D1
 S
 #6410
 Standing Stones~
-  You are standing among huge stones made of a dark granite like
-substance.  The ground is a little lighter coloured and it has a huge
-pentagram filling the perimeter that looks as if it has been written
-in blood.  This room is obviously used for magical purposes. 
+  You are standing among huge stones made of a dark, granite-like
+substance.  The ground is a little lighter colored and a huge pentagram
+place is obviously used for magical purposes. 
 ~
 50 512 2
 D1
@@ -518,17 +512,18 @@ D2
 ~
 0 -1 6409
 D3
+
 ~
 ~
-0 -1 6548
+0 -1 6550
 S
 #6411
 Tall Grass~
-  You are standing among dead yellow grass, it comes about waist
-high. You feel very lost and long to be safe at home.  You look all
-around and try to decide which way to go but it all looks so confusing.
-You see a castle in the distance with strange shadows swirling around
-its mighty keep. 
+  You are standing among dead yellow grass, which comes about waist high.
+You feel very lost and long to be safe at home.  You look all around and
+try to decide which way to go but it all looks so confusing.  You see a
+castle in the distance, with strange shadows swirling around its mighty
+keep. 
 ~
 50 512 2
 D2
@@ -542,12 +537,12 @@ D3
 S
 #6412
 Faint Trail~
-  You are on a faint trail that branches off to the east and to
-the south.  To the east you see a castle that's condition looks
-sort of like a ruin, yet it still holds a majestic appearance.
-It looks a bit sinister and you feel the presence of evil all around.
-Southward you see what looks to be a marsh area but you notice it is
-the run off from the huge moat surrounding the castle. 
+  You are on a faint trail that branches off to the east and to the
+south.  To the east you see a castle whose condition looks sort of like a
+ruin, yet it still holds a majestic appearance.  It looks a bit sinister,
+and you feel the presence of evil all around.  Southward you see what
+looks to be a marshy area, but you notice it is the runoff from the huge
+moat surrounding the castle. 
 ~
 50 512 2
 D0
@@ -565,11 +560,11 @@ D2
 S
 #6413
 Faint Trail South~
-  You are going south on what looks to be a trail, but you wonder
-what sort of creature has created these trails?  Probably the same
-ones who have desecrated this land.  You notice huge holes in the
-earth measuring five feet in diameter.  The land seems to be getting
-muddy as your feet sink in the grass slightly. 
+  You are on what looks to be a trail heading north-south, but you wonder
+what sort of creature has created these trails?  Probably the same ones
+who have desecrated this land.  You notice huge holes in the earth
+measuring five feet in diameter.  The land seems to be getting muddy and
+your feet sink in the grass slightly. 
 ~
 50 512 2
 D0
@@ -582,12 +577,11 @@ D2
 0 -1 6414
 S
 #6414
-Wet Lands~
-  The ground here is sopping wet, it is caused by the castle moat's run
-off and the water is very still and quite stagnant.  Strange flies buzz
-around your head, and very large holes are all over this place. You
-wonder what kind of wraith has been unleashed upon this place to
-cause such destruction. 
+Wetlands~
+  The ground here is sopping wet, caused by the castle moat's runoff, and
+the water is very still and quite stagnant.  Strange flies buzz around
+your head, and very large holes are all over this place.  What kind of
+wrath has been unleashed upon this place to cause such destruction?
 ~
 50 512 2
 D0
@@ -605,10 +599,9 @@ D3
 S
 #6415
 Sloppy Bog~
-  You are standing in wet stagnant earth, you sink in the muddy grass
+  You are standing in wet stagnant earth - you sink in the muddy grass
 three inches with every step.  You notice huge holes in the earth all
-over the place.  You also see a sign leaning sideways in the mud, it
-looks very torn up. 
+over the place.  
 ~
 50 512 2
 D1
@@ -621,11 +614,11 @@ D2
 0 -1 6416
 S
 #6416
-Wet Lands~
-  The land is very wet and a stench arises from the earth, your
-feet sink slightly into the saturated ground.  Many holes are in
-the ground here you have to watch your step as not to fall in them.
-You hear noises to the south, sounds like grunting and snorting. 
+Wetlands~
+  The land is very wet, and a stench arises from the earth.  Your feet
+sink slightly into the saturated ground.  Many holes are in the ground
+here, and you have to watch your step as not to fall in them.  You hear
+noises to the south, sounds like grunting and snorting. 
 ~
 50 512 2
 D0
@@ -642,13 +635,13 @@ D2
 0 -1 6417
 S
 #6417
-Ogre's Fen Ogre~
-  You are standing amongst huge Ogres, much much larger than your
-average ogre.  They must be ancient relatives to your every day
-ogre. This looks like an Ogre village.  There are questionable
-substances cooking over an open flame.  Ogre's have never been know
-for there hospitality, and if they ask to have you for dinner they
-probably mean it literally. 
+Ogre Fen Ogres~
+  You are standing amongst huge ogres - much, much larger than your
+average ogre.  They must be ancient relatives to your every day ogre.
+This looks like an ogre village.  There are questionable substances
+cooking over an open flame.  Ogres have never been known for their
+hospitality, and if they ask to have you for dinner they probably mean it
+literally. 
 ~
 50 512 2
 D0
@@ -670,13 +663,13 @@ D3
 S
 #6418
 Ogre Fen~
-  You are amongst huge ogre's, these don't look like your every
-day ogre.  I suppose their diet of centaurs and humans and anything
-they can get there hands on makes them a bit larger.  This must be
-a compound where the ogre's live which is very unusual since ogres
-mainly travel in groups and don't have any home base.  There is a
-huge campfire blazing and unidentified remains are being cooked and
-consumed right before your eyes. 
+  You are amongst huge ogres - these don't look like your everyday ogre. 
+I suppose their diet of centaurs and humans and anything they can get
+their hands on makes them a bit larger.  This must be a compound where
+the ogres live, which is very unusual since ogres mainly travel in groups
+and don't have any home base.  There is a huge campfire blazing and
+unidentified remains are being cooked and consumed right before your
+eyes. 
 ~
 50 512 2
 D3
@@ -686,11 +679,11 @@ D3
 S
 #6419
 Ogre Fen~
-  Many large ogre's are wandering around here grunting and snorting
-in their native tongue.  You hope you haven't been spotted because a
-run in with these guys definitely would not be pleasant.  There is
-a fire going surrounded by bricks and a metal skewer lies over the
-flame with foreign substances hanging off of it. 
+  Many large ogres are wandering around here grunting and snorting in
+their native tongue.  You hope you haven't been spotted because a run-in
+with these guys definitely would not be pleasant.  There is a fire going,
+surrounded by bricks, and a metal skewer lies over the flame with foreign
+substances hanging off of it. 
 ~
 50 512 2
 D1
@@ -700,12 +693,11 @@ D1
 S
 #6420
 Ogre Dwelling~
-  This must be where these disgusting beasts sleep, this room
-has been carved out of solid rock in the face of the mountain.
-Bodies and skeletons lay strewn across the floor, blood stains
-redden the earth. You see a pile of human bodies lying in the corner.
-The sight horrifies you: men, women, and children ripped to shreds
-and piled up like cattle. 
+  This must be where these disgusting beasts sleep.  This room has been
+carved out of solid rock in the face of the mountain.  Bodies and
+skeletons lay strewn across the floor, bloodstains redden the earth.  You
+see a pile of human bodies lying in the corner.  The sight is horrifying:
+men, women, and children ripped to shreds and piled up like cattle. 
 ~
 50 512 2
 D0
@@ -714,13 +706,12 @@ D0
 0 -1 6417
 S
 #6421
-Wet Lands~
+Wetlands~
   Your feet sink slightly in the saturated grass, the odor here raises
-quite a stench!  You notice a huge castle dominating the eastern
-skies, it looks very run down.  You can still see where this was once
-a majestic area but some sort of dark forces must have taken hold.
-Large holes are all over like huge boring creatures have made this
-there home. 
+quite a stench!  You notice a huge castle dominating the eastern skies,
+it looks very run down.  You can still see where this was once a majestic
+area but some sort of dark force must have taken hold.  Large holes are
+all over, like huge boring creatures have made this there home. 
 ~
 50 512 2
 D0
@@ -737,12 +728,11 @@ D3
 0 -1 6416
 S
 #6422
-Wading in the Run Off~
-  The water stands here about a foot deep, it has saturated the land
-to the west.  Parasites swim freely in this stagnant moat, a green
-slime covers the top of the water that surrounds the massive castle.
-You see movement underneath the water, maybe a crocodile left from
-ages past? 
+Wading in the Runoff~
+  The water stands here about a foot deep, it has saturated the land to
+the west.  Parasites swim freely in this stagnant moat, a green slime
+covers the top of the water that surrounds the massive castle.  You see
+movement underneath the water, maybe a crocodile left from ages past? 
 ~
 50 512 2
 D0
@@ -755,12 +745,12 @@ D3
 0 -1 6421
 S
 #6423
-In the Run Off~
-  You are standing in about a foot of stagnant water, the water is
-very murky and you can't even see where your legs break the water's
-skin. A castle lies in ruins to your east, strange shadows swirl about
-its once mighty keep.  You see ripples in the water like something
-is disturbing the water depths. 
+In the Runoff~
+  You are standing in about a foot of stagnant water.  The water is very
+murky and you can't even see where your legs break the water's skin.  A
+castle lies in ruins to your east; strange shadows swirl about its once
+mighty keep.  You see ripples in the water like something is disturbing
+the water depths. 
 ~
 50 516 0
 D1
@@ -774,11 +764,10 @@ D2
 S
 #6424
 The Moat~
-  You are swimming in the still stagnant waters of the moat of
-Castle Roogna.  You feel things swimming around your body and the
-waters stench is so over powering you can barely stand it.  The Moat
-circles the castle but it looks like it was not enough to keep the
-evil forces out. 
+  You are swimming in the still, stagnant waters of the moat of Castle
+Roogna.  You feel things swimming around your body and the water's stench
+is so overpowering you can barely stand it.  The moat circles the castle
+but it looks like it was not enough to keep the evil forces out. 
 ~
 50 577 9 0 0
 D0
@@ -796,12 +785,11 @@ D3
 S
 #6425
 The Moat~
-  It is hard to keep your head above the water with the weight of
-your equipment and the density of the water.  It is probably laden
-with the blood of many good souls.  You notice a little movement under
-the waters surface, but the water is so murky it is impossible to see
-an inch below the surface.  The moat runs the full distance around
-Castle Roogna. 
+  It is hard to keep your head above the water with the weight of your
+equipment and the density of the water.  It is probably laden with the
+blood of many good souls.  You notice a little movement under the water's
+surface, but it is so murky it is impossible to see an inch below the
+surface.  The moat runs the full distance around Castle Roogna. 
 ~
 50 577 9 0 0
 D0
@@ -816,8 +804,8 @@ S
 #6426
 The Moat~
   You swim in this stagnant water and notice the east bank to Castle
-Roogna is much too high to access.  You notice slight movement under
-the waters surface but the water is much to murky too see anything. 
+Roogna is much too high to access.  You notice slight movement under the
+water's surface but it is much to murky too see anything. 
 ~
 50 577 9 0 0
 D0
@@ -831,11 +819,10 @@ D2
 S
 #6427
 Faint Trail East~
-  You are heading eastward on a trail towards a very run down castle,
-yet it still holds an inner majestic beauty.  It seems to have a
-darkness about it and you notice that it is surrounded by a huge
-moat. You see the drawbridge in the distance, you wonder what sort
-of creatures inhabit it now? 
+  You are on a trail that leads towards a very run down castle, yet it
+still holds an inner majestic beauty.  It seems to have a darkness about
+it and you notice that it is surrounded by a huge moat.  You see the
+drawbridge in the distance.  What sort of creatures inhabit it now? 
 ~
 50 512 2
 D1
@@ -849,11 +836,11 @@ D3
 S
 #6428
 Faint Trail East~
-  The trail through the grass here seems to be a little more distinct
-as the grass gives a little to show the earth.  A silhouette of
-a castle is seen in the eastern skies.  It looks as if some great
-battle must have taken place here long ago...  and it looks like the
-inhabitants of the castle lost out. 
+  The trail through the grass here seems to be a little more distinct as
+the grass gives a little to show the earth.  The silhouette of a castle
+is visible in the eastern skies.  It looks as if some great battle must
+have taken place here long ago... and it looks like the inhabitants of
+the castle lost out. 
 ~
 50 512 2
 D1
@@ -868,12 +855,12 @@ S
 #6429
 Distinct Trail~
   The faint trail opens up to a small dirt road that is very noticeable
-from here.  It looks as if this road had been well traveled in its
-time but now the grasses try and cover this memory.  You are very
-near the once great Castle Roogna, which has fallen to evil forces.
-You recall as a child the stories of the day the sky turned red with
-blood, and that Xanth was only a days journey from Midgaard and had
-fallen into the ocean. 
+from here.  It looks as if this road had been well traveled in its time
+but now the grasses try and cover this memory.  You are very near the
+once great Castle Roogna, which has fallen to evil forces.  You recall as
+a child the stories of the day the sky turned red with blood, and that
+Xanth was only a day's journey from Midgaard and had fallen into the
+ocean. 
 ~
 50 512 2
 D0
@@ -887,10 +874,10 @@ D3
 S
 #6430
 Dusty Trail~
-  You are on the road toward Castle Roogna, it looks as if has been
+  You are on the road toward Castle Roogna, which looks as if it has been
 rampaged.  It lies in ruins amongst a field of dead grass, the earth
-still looks somewhat scorched.  You wonder what sort of violence must
-have taken place here, what sort of wraith was unleashed. 
+still looks somewhat scorched.  What sort of violence must have taken
+place here, what sort of wrath was unleashed?
 ~
 50 512 2
 D1
@@ -903,12 +890,11 @@ D2
 0 -1 6429
 S
 #6431
-Before The Ruins~
-  Castle Roogna lies directly east, you are in amazement at the
-immense size of this castle, yet a large part of it is completely
-destroyed. You try and imagine what could have done such damage.
-A chill runs down your back as you look at these ruins, and you feel
-an evil so powerful it almost takes your breath. 
+Before the Ruins~
+  Castle Roogna lies directly east, amazing in its immense size even
+though a large part of it is completely destroyed.  What could have done
+such damage?  A chill runs down your back as you look at these ruins, and
+you feel an evil so powerful it almost takes your breath. 
 ~
 50 512 2
 D1
@@ -920,6 +906,40 @@ D3
 ~
 0 -1 6430
 S
+#LAYOUT
+6400 1 150 600 200 650
+6401 0 250 500 300 550
+6402 1 300 500 350 550
+6403 1 350 500 400 550
+6404 1 400 500 450 550
+6405 1 450 500 500 550
+6406 1 500 500 550 550
+6407 1 500 300 550 350
+6408 1 300 300 350 350
+6409 1 300 100 350 150
+6410 1 100 100 150 150
+6411 1 100 300 150 350
+6412 1 700 500 750 550
+6413 1 900 500 950 550
+6414 1 1100 500 1150 550
+6415 1 1100 300 1150 350
+6416 1 1300 300 1350 350
+6417 1 1500 300 1550 350
+6418 1 1500 500 1550 550
+6419 1 1500 100 1550 150
+6420 1 1700 300 1750 350
+6421 1 1300 500 1350 550
+6422 1 1300 700 1350 750
+6423 1 1100 700 1150 750
+6424 1 1100 900 1150 950
+6425 1 900 900 950 950
+6426 1 1300 900 1350 950
+6427 1 700 700 750 750
+6428 1 700 900 750 950
+6429 1 700 1100 750 1150
+6430 1 500 1100 550 1150
+6431 1 500 1300 550 1350
+~
 #ZONE
 #1460
 Xanth Lower~
@@ -994,3 +1014,4 @@ M 0     6407     10     6431    ; nicklepede
 M 0     6407     10     6431    ; nicklepede
 M 0     6401     9     6431    ; a wiggle
 S
+

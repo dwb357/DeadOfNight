@@ -103,6 +103,48 @@ S
 F
 
 ~
+#29005
+zhara woman~
+Zhara~
+A young woman rushes about, sorting things into boxes and bins.
+~
+  This woman is human, and looks to be in her early twenties.  She has
+short, tousled brown hair and green eyes, and looks extremely frustrated
+as she tries to keep track of all the things the gods might need for
+their quests.
+~
+2 1073741824 1000 A 9
+127 -20 -20 127d8+11550 13d8+69
+100000 0
+7 7 2
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#29006
+zeek man slave~
+Zeek~
+A young man desperately searches for the latest quest requirement.
+~
+This young half-elven man looks very harried, as he scurries around
+trying to fulfil the demands of the gods.
+~
+2 1073741824 -1000 A 9
+127 -20 -20 127d8+11550 13d8+69
+-1 100000 0 6
+7 7 1
+P
+shop_keeper
+S
+
+~
+F
+
+~
 #OBJECTS
 #29000
 quest gem 1~
@@ -115,9 +157,7 @@ use~
 0 0 0
 E
 gem~
-As you look at the gem, the light it emits seems to pulse slightly
-every second or so. Exactly like a heart beat.
-~
+As you look at the gem, the light it emits seems to pulse slightly every second or so. Exactly like a heart beat.~
 #29001
 quest gem 2~
 a glowing yellow gem~
@@ -129,9 +169,7 @@ use~
 0 0 0
 E
 gem~
-As you look at the gem, the light it emits seems to pulse slightly
-every second or so. Exactly like a heart beat.
-~
+As you look at the gem, the light it emits seems to pulse slightly every second or so. Exactly like a heart beat.~
 #29002
 quest gem 5~
 a glowing blue gem~
@@ -143,9 +181,7 @@ use~
 0 0 0
 E
 gem~
-As you look at the gem, the light it emits seems to pulse slightly
-every second or so. Exactly like a heart beat.
-~
+As you look at the gem, the light it emits seems to pulse slightly every second or so. Exactly like a heart beat.~
 #29003
 quest gem 10~
 a glowing red gem~
@@ -157,9 +193,7 @@ use~
 0 0 0
 E
 gem~
-As you look at the gem, the light it emits seems to pulse slightly
-every second or so. Exactly like a heart beat.
-~
+As you look at the gem, the light it emits seems to pulse slightly every second or so. Exactly like a heart beat.~
 #29004
 quest gem 15~
 a glowing purple gem~
@@ -171,9 +205,7 @@ use~
 0 0 0
 E
 gem~
-As you look at the gem, the light it emits seems to pulse slightly
-every second or so. Exactly like a heart beat.
-~
+As you look at the gem, the light it emits seems to pulse slightly every second or so. Exactly like a heart beat.~
 #29005
 quest gem 20~
 a glowing orange gem~
@@ -185,9 +217,7 @@ use~
 0 0 0
 E
 gem~
-As you look at the gem, the light it emits seems to pulse slightly
-every second or so. Exactly like a heart beat.
-~
+As you look at the gem, the light it emits seems to pulse slightly every second or so. Exactly like a heart beat.~
 #29006
 quest gem 50~
 a glowing white gem~
@@ -199,24 +229,948 @@ use~
 0 0 0
 E
 gem~
-As you look at the gem, the light it emits seems to pulse slightly
-every second or so. Exactly like a heart beat.
+As you look at the gem, the light it emits seems to pulse slightly every second or so. Exactly like a heart beat.~
+#29007
+quest token 5 five~
+a 5 point quest token~
+A quest token worth 5 points is here
 ~
-#ZONE
-#290
-quest mobs and items~
-29999 15 2
-* AUTHOR: Alicia
-*      This Zone has been made primarily to define the mobiles and
-*      items that were needed for my big Halloween quest but also
-*      for expansion at a later date to include other specially designed
-*      mobiles or items that may be needed for quests, Tournement
-*      prizes etc etc
-L 0 29000 9999          quest gem 1
-L 0 29001 9999          quest gem 2
-L 0 29002 9999          quest gem 5
-L 0 29003 9999          quest gem 10
-L 0 29004 9999          point gem 15
-L 0 29005 9999          quest gem 20
-L 0 29006 9999          quest gem 50
+use~
+12 0 16385 0
+0 0 0 0
+1 100 0
+L
+1
+#29008
+quest token 1 one~
+a 1 point quest token~
+A 1 point quest token is here.
+~
+use~
+12 0 16385 0
+0 0 0 0
+1 100 0
+L
+1
+#29009
+immortal potion mana~
+an Immortal Potion of Energy~
+An Immortal Potion of Energy lies on the ground.
+~
+use~
+10 0 16385 0
+50 100 0 0
+1 100 0
+L
+1
+#29010
+immortal potion sanctuary~
+an Immortal Potion of Sanctuary~
+An Immortal Potion of Sanctuary lies on the ground.
+~
+use~
+10 0 16385 0
+50 36 0 0
+1 100 0
+L
+1
+#29011
+immortal potion refresh~
+an Immortal Potion of Refresh~
+An Immortal Potion of Refresh lies on the ground.
+~
+use~
+10 0 16385 0
+50 85 0 0
+1 100 0
+#29012
+immortal potion heal~
+an Immortal Potion of Healing~
+An Immortal Potion of Healing lies on the floor.
+~
+use~
+10 0 16385 0
+50 28 28 28
+1 100 0
+#29013
+quest clue scroll~
+a clue scroll~
+A not so subtle clue is here on the ground.
+~
+use~
+16 268435456 0 0
+0 0 0 0
+1 100 0
+#29014
+quill pen~
+a quill pen~
+A large feather floats slowly toward the ground.
+~
+use~
+21 0 1 0
+0 0 0 0
+1 100 0
+#29015
+quest bag baggie~
+a clear plastic baggie~
+A clear plastic baggie isn't lying on the ground.
+~
+use~
+15 268435456 1 0
+300 0 0 0
+1 100 -1
+#ROOMS
+#29000
+The Questing Shop~
+  A battered counter bars the way to a room filled with shelves and racks
+of various differing items used to send mortals any wild-goose-chase
+imaginable.  Against one wall are two huge stone coffers, each filled to
+the brim with glittering golden quest tokens.  Rolls of bound scrolls
+fill another bin, and on the largest set of shelves are bottles of every
+size, shape and color.  The room is very large and extends to off to the
+east.
+~
+0 1069820 0
+D3
+
+~
+~
+0 0 29001
+E
+counter~
+It is battered and worn, but looks quite serviceable.
+~
+E
+coffer coffers~
+They are open, and very near to the counter - you could probably reach
+them if you tried hard enough.  I guess the gods don't worry too much
+about thieves up here.
+~
+E
+shelf shelves~
+There certainly are a lot of them.  Beyond the more obvious scrolls and
+bottles and the like are stranger objects - baskets of fruit, severed
+heads, strange translucent bags... and wait, is there something MOVING
+back there?
+~
 S
+#29001
+The Questing Shop~
+  A battered counter bars the way to a room filled with shelves and racks
+of various differing items used to send mortals any wild-goose-chase
+imaginable.  Against one wall are two huge stone coffers, each filled to
+the brim with glittering golden quest tokens.  Rolls of bound scrolls
+fill another bin, and on the largest set of shelves are bottles of every
+size, shape and color.  The room is very large and extends to off to the
+west.
+~
+0 23292 0
+D3
+
+~
+~
+0 0 29000
+E
+counter~
+It is battered and worn, but looks quite serviceable.
+~
+E
+coffer coffers~
+They are open, and very near to the counter - you could probably reach
+them if you tried hard enough.  I guess the gods don't worry too much
+about thieves up here.
+~
+E
+shelf shelves~
+There certainly are a lot of them.  Beyond the more obvious scrolls and
+bottles and the like are stranger objects - baskets of fruit, severed
+heads, strange translucent bags... and wait, is there something MOVING
+back there?
+~
+S
+#29002
+unnamed~
+
+~
+0 0 0
+S
+#29003
+unnamed~
+
+~
+0 0 0
+S
+#29004
+unnamed~
+
+~
+0 0 0
+S
+#29005
+unnamed~
+
+~
+0 0 0
+S
+#29006
+unnamed~
+
+~
+0 0 0
+S
+#29007
+unnamed~
+
+~
+0 0 0
+S
+#29008
+unnamed~
+
+~
+0 0 0
+S
+#29009
+unnamed~
+
+~
+0 0 0
+S
+#29010
+unnamed~
+
+~
+0 0 0
+S
+#29011
+unnamed~
+
+~
+0 0 0
+S
+#29012
+unnamed~
+
+~
+0 0 0
+S
+#29013
+unnamed~
+
+~
+0 0 0
+S
+#29014
+unnamed~
+
+~
+0 0 0
+S
+#29015
+unnamed~
+
+~
+0 0 0
+S
+#29016
+unnamed~
+
+~
+0 0 0
+S
+#29017
+unnamed~
+
+~
+0 0 0
+S
+#29018
+unnamed~
+
+~
+0 0 0
+S
+#29019
+unnamed~
+
+~
+0 0 0
+S
+#29020
+unnamed~
+
+~
+0 0 0
+S
+#29021
+unnamed~
+
+~
+0 0 0
+S
+#29022
+unnamed~
+
+~
+0 0 0
+S
+#29023
+unnamed~
+
+~
+0 0 0
+S
+#29024
+unnamed~
+
+~
+0 0 0
+S
+#29025
+unnamed~
+
+~
+0 0 0
+S
+#29026
+unnamed~
+
+~
+0 0 0
+S
+#29027
+unnamed~
+
+~
+0 0 0
+S
+#29028
+unnamed~
+
+~
+0 0 0
+S
+#29029
+unnamed~
+
+~
+0 0 0
+S
+#29030
+unnamed~
+
+~
+0 0 0
+S
+#29031
+unnamed~
+
+~
+0 0 0
+S
+#29032
+unnamed~
+
+~
+0 0 0
+S
+#29033
+unnamed~
+
+~
+0 0 0
+S
+#29034
+unnamed~
+
+~
+0 0 0
+S
+#29035
+unnamed~
+
+~
+0 0 0
+S
+#29036
+unnamed~
+
+~
+0 0 0
+S
+#29037
+unnamed~
+
+~
+0 0 0
+S
+#29038
+unnamed~
+
+~
+0 0 0
+S
+#29039
+unnamed~
+
+~
+0 0 0
+S
+#29040
+unnamed~
+
+~
+0 0 0
+S
+#29041
+unnamed~
+
+~
+0 0 0
+S
+#29042
+unnamed~
+
+~
+0 0 0
+S
+#29043
+unnamed~
+
+~
+0 0 0
+S
+#29044
+unnamed~
+
+~
+0 0 0
+S
+#29045
+unnamed~
+
+~
+0 0 0
+S
+#29046
+unnamed~
+
+~
+0 0 0
+S
+#29047
+unnamed~
+
+~
+0 0 0
+S
+#29048
+unnamed~
+
+~
+0 0 0
+S
+#29049
+unnamed~
+
+~
+0 0 0
+S
+#29050
+unnamed~
+
+~
+0 0 0
+S
+#29051
+unnamed~
+
+~
+0 0 0
+S
+#29052
+unnamed~
+
+~
+0 0 0
+S
+#29053
+unnamed~
+
+~
+0 0 0
+S
+#29054
+unnamed~
+
+~
+0 0 0
+S
+#29055
+unnamed~
+
+~
+0 0 0
+S
+#29056
+unnamed~
+
+~
+0 0 0
+S
+#29057
+unnamed~
+
+~
+0 0 0
+S
+#29058
+unnamed~
+
+~
+0 0 0
+S
+#29059
+unnamed~
+
+~
+0 0 0
+S
+#29060
+unnamed~
+
+~
+0 0 0
+S
+#29061
+unnamed~
+
+~
+0 0 0
+S
+#29062
+unnamed~
+
+~
+0 0 0
+S
+#29063
+unnamed~
+
+~
+0 0 0
+S
+#29064
+unnamed~
+
+~
+0 0 0
+S
+#29065
+unnamed~
+
+~
+0 0 0
+S
+#29066
+unnamed~
+
+~
+0 0 0
+S
+#29067
+unnamed~
+
+~
+0 0 0
+S
+#29068
+unnamed~
+
+~
+0 0 0
+S
+#29069
+unnamed~
+
+~
+0 0 0
+S
+#29070
+unnamed~
+
+~
+0 0 0
+S
+#29071
+unnamed~
+
+~
+0 0 0
+S
+#29072
+unnamed~
+
+~
+0 0 0
+S
+#29073
+unnamed~
+
+~
+0 0 0
+S
+#29074
+unnamed~
+
+~
+0 0 0
+S
+#29075
+unnamed~
+
+~
+0 0 0
+S
+#29076
+unnamed~
+
+~
+0 0 0
+S
+#29077
+unnamed~
+
+~
+0 0 0
+S
+#29078
+unnamed~
+
+~
+0 0 0
+S
+#29079
+unnamed~
+
+~
+0 0 0
+S
+#29080
+unnamed~
+
+~
+0 0 0
+S
+#29081
+unnamed~
+
+~
+0 0 0
+S
+#29082
+unnamed~
+
+~
+0 0 0
+S
+#29083
+unnamed~
+
+~
+0 0 0
+S
+#29084
+unnamed~
+
+~
+0 0 0
+S
+#29085
+unnamed~
+
+~
+0 0 0
+S
+#29086
+unnamed~
+
+~
+0 0 0
+S
+#29087
+unnamed~
+
+~
+0 0 0
+S
+#29088
+unnamed~
+
+~
+0 0 0
+S
+#29089
+unnamed~
+
+~
+0 0 0
+S
+#29090
+unnamed~
+
+~
+0 0 0
+S
+#29091
+unnamed~
+
+~
+0 0 0
+S
+#29092
+unnamed~
+
+~
+0 0 0
+S
+#29093
+unnamed~
+
+~
+0 0 0
+S
+#29094
+unnamed~
+
+~
+0 0 0
+S
+#29095
+unnamed~
+
+~
+0 0 0
+S
+#29096
+unnamed~
+
+~
+0 0 0
+S
+#29097
+unnamed~
+
+~
+0 0 0
+S
+#29098
+unnamed~
+
+~
+0 0 0
+S
+#29099
+unnamed~
+
+~
+0 0 0
+S
+#29100
+unnamed~
+
+~
+0 0 0
+S
+#LAYOUT
+29000 1 100 100 150 150
+29001 1 100 100 200 200
+29002 1 100 100 250 250
+29003 1 100 100 300 300
+29004 1 100 100 350 350
+29005 1 100 100 400 400
+29006 1 100 100 450 450
+29007 1 100 100 500 500
+29008 1 100 100 550 550
+29009 1 100 100 600 600
+29010 1 100 100 650 650
+29011 1 100 100 700 700
+29012 1 100 100 750 750
+29013 1 100 100 800 800
+29014 1 100 100 850 850
+29015 1 100 100 900 900
+29016 1 100 100 950 950
+29017 1 100 100 1000 1000
+29018 1 100 100 1050 1050
+29019 1 100 100 1100 1100
+29020 1 100 100 1150 1150
+29021 1 100 100 1200 1200
+29022 1 100 100 1250 1250
+29023 1 100 100 1300 1300
+29024 1 100 100 1350 1350
+29025 1 100 100 1400 1400
+29026 1 100 100 1450 1450
+29027 1 100 100 1500 1500
+29028 1 100 100 1550 1550
+29029 1 100 100 1600 1600
+29030 1 100 100 1650 1650
+29031 1 100 100 1700 1700
+29032 1 100 100 1750 1750
+29033 1 100 100 1800 1800
+29034 1 100 100 1850 1850
+29035 1 100 100 1900 1900
+29036 1 100 100 1950 1950
+29037 1 100 100 2000 2000
+29038 1 100 100 2050 2050
+29039 1 100 100 2100 2100
+29040 1 100 100 2150 2150
+29041 1 100 100 2200 2200
+29042 1 100 100 2250 2250
+29043 1 100 100 2300 2300
+29044 1 100 100 2350 2350
+29045 1 100 100 2400 2400
+29046 1 100 100 2450 2450
+29047 1 100 100 2500 2500
+29048 1 100 100 2550 2550
+29049 1 100 100 2600 2600
+29050 1 100 100 2650 2650
+29051 1 100 100 2700 2700
+29052 1 100 100 2750 2750
+29053 1 100 100 2800 2800
+29054 1 100 100 2850 2850
+29055 1 100 100 2900 2900
+29056 1 100 100 2950 2950
+29057 1 100 100 3000 3000
+29058 1 100 100 3050 3050
+29059 1 100 100 3100 3100
+29060 1 100 100 3150 3150
+29061 1 100 100 3200 3200
+29062 1 100 100 3250 3250
+29063 1 100 100 3300 3300
+29064 1 100 100 3350 3350
+29065 1 100 100 3400 3400
+29066 1 100 100 3450 3450
+29067 1 100 100 3500 3500
+29068 1 100 100 3550 3550
+29069 1 100 100 3600 3600
+29070 1 100 100 3650 3650
+29071 1 100 100 3700 3700
+29072 1 100 100 3750 3750
+29073 1 100 100 3800 3800
+29074 1 100 100 3850 3850
+29075 1 100 100 3900 3900
+29076 1 100 100 3950 3950
+29077 1 100 100 4000 4000
+29078 1 100 100 4050 4050
+29079 1 100 100 4100 4100
+29080 1 100 100 4150 4150
+29081 1 100 100 4200 4200
+29082 1 100 100 4250 4250
+29083 1 100 100 4300 4300
+29084 1 100 100 4350 4350
+29085 1 100 100 4400 4400
+29086 1 100 100 4450 4450
+29087 1 100 100 4500 4500
+29088 1 100 100 4550 4550
+29089 1 100 100 4600 4600
+29090 1 100 100 4650 4650
+29091 1 100 100 4700 4700
+29092 1 100 100 4750 4750
+29093 1 100 100 4800 4800
+29094 1 100 100 4850 4850
+29095 1 100 100 4900 4900
+29096 1 100 100 4950 4950
+29097 1 100 100 5000 5000
+29098 1 100 100 5050 5050
+29099 1 100 100 5100 5100
+29100 1 100 100 5150 5150
+~
+#SHOPS
+#29000
+29015
+29014
+29013
+29007
+29008
+1
+1
+15
+16
+12
+0
+0
+%s You do not seem to have that.~
+%s I am sorry, we do not carry that item.~
+%s I don't believe I have any need for that.~
+%s Sorry, but I just can't afford it right now.~
+%s But you don't have any money!~
+%s That will be %d coins.~
+%s Here are %d coins for your item.~
+1
+0
+29005
+0
+29000
+0
+24
+0
+0
+#29001
+29009
+29010
+29011
+29012
+0
+1
+1
+10
+0
+0
+0
+0
+%s You don't have it!~
+%s I haven't got that!~
+%s Sorry, potions only.  Talk to Zhara.~
+%s You've got to be kidding - I don't have that much money!~
+%s Be nice if you had the cash, freak.~
+%s That will be %d gold.~
+%s Here's %d gold for your trouble.~
+1
+0
+29006
+0
+29001
+0
+24
+0
+0
+#ZONE
+#29000
+quest mobs and items~
+29100 15 2
+* AUTHOR: Alicia
+*                      This Zone has been made primarily to define the mobiles and
+*                      items that were needed for my big Halloween quest but also
+*                      for expansion at a later date to include other specially designed
+*                      mobiles or items that may be needed for quests, Tournement
+*                      prizes etc etc
+L 0     29000     9999          quest gem 1
+L 0     29001     9999          quest gem 2
+L 0     29002     9999          quest gem 5
+L 0     29003     9999          quest gem 10
+L 0     29004     9999          point gem 15
+L 0     29005     9999          quest gem 20
+L 0     29006     9999          quest gem 50
+M 0     29005     1     29000    Zhara in the questing shop, west
+G 1     29007     9999          5 point quest token
+G 2     29008     9999          one point quest token
+G 3     29013     9999          clue scroll
+G 4     29015     9999          plastic baggie
+G 5     29014     9999          pen
+M 0     29006     1     29001    Zeek in the Questing Shop, east
+G 1     29009     9999          mana potion
+G 2     29010     9999          sanc potion
+G 3     29011     9999          refresh potion
+G 4     29012     9999          heal potion
+S
+
