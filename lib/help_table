@@ -213,32 +213,48 @@ the same zone.  NOTE: you may rent only 18 limited at a house.
 #
 "ZONES" "ZONE" "AREAS"
    
-  Abyss                   (25-50)         Arachnos                (5-50)
-  Asgard                  (40-50)         Astral Plane            (40-50)
-  Camelot                 (18-50)         Carnival                (1-8)
-  Castle Mistamere        (5-20)          Castle Python           (5-30)
-  Caverns of Death        (10-35)         Cemetary                (7-30)
-  Chessboard              (1-9)           Cloud Giant City        (10-40)
-  Cloud Giant Fortress    (20-35)         Constellations          (30-50)
-  Cthulhu                 (37-50)         Draconian Tower         (30-50)
-  Drow City               (20-50)         Enfan City              (10-30)
-  Fire Giant Castle       (35-45)         Frost Giant Rifts       (25-40)
-  Frost Mountain          (5-20)          Gelfling                (10-25)
-  Gnome Caves             (15-25)         Hill Giant Compound     (15-30)
-  Loring's Wood           (15-25)         Lycanthropia            (8-20)
-  Mage Valley             (20-40)         Mahn-tor Keep           (30-50)
-  Monk Monastery          (10-50)         Mordilnia               (15-40)
-  Moria                   (1-20)          Mt. Olympus             (35-50)
-  New Shire               (5-50)          New Thalos              (5-50)
-  Oasis                   (5-15)          Old Thalos              (10-20)
-  Paladin Realms          (35-50)         Pangaea Zoo             (1-25)
-  Paramor                 (15-50)         Sea Elf                 (45-50)
-  Sewers                  (5-20)          Skexies                 (5-50)
-  Souk                    (15-40)         Temple Annex            (1-10)
-  The Pyramid             (15-30)         Thieve's Guild          (25-50)
-  Troglodyte Caves        (10-30)         Troy                    (10-50)
-  Tyrsis                  (35-50)         Undercaves              (20-40)
-  Viking Homlet           (10-25)         Xanth                   (30-50)
+  Abyss                   (25-50)         Monk Monastery          (10-50)         
+  Achuindoun              (25-50)	  Mordilnia               (15-40)
+  Arachnos                (5-50)	  Moria                   (1-20)          
+  Asgard                  (40-50)         Mt. Olympus             (35-50)
+  Astral Plane            (40-50)	  New Shire               (5-50)          
+  Bart's Manor            (20-30)	  New Thalos              (5-50)
+  Bone Forest		  (50-80)	  Oasis                   (5-15)          
+  Camelot                 (18-50)         Old Thalos              (10-20) 
+  Carnival                (5-15)	  Orchard                 (1-10)
+  castle                  (40-60)	  Paladin Realms          (35-50)         
+  Castle Greyskull        (20-35)	  Pangaea Zoo             (1-25)
+  Castle Mistamere        (5-20)          Paramor                 (15-50)        
+  Castle Python           (5-30)	  Ruined Temple           (1-10)
+  Caverns of Death        (10-35)         Saughin Palace          (60-80)
+  Celtic Village          (50-75)	  Sea Elf                 (45-50)
+  Cemetary                (7-30)	  Sewers                  (5-20)          
+  Chessboard              (1-9)           Sherwood ferry          (20-40)
+  City of Trell           (1-10)	  Sherwood Forest         (20-40)
+  Cloud Giant City        (10-40)	  Skexies                 (5-50)
+  Cloud Giant Fortress    (20-35)         Souk                    (15-40)         
+  Constellations          (30-50)	  Temple Annex            (1-10)
+  Cthulhu                 (37-50)         The Pyramid             (15-30)         
+  Draconian Tower         (30-50)	  Thief Guild             (5-30)
+  Drow City               (20-50)         Thieve's Guild          (25-50)
+  Dwarven Mine            (5-15)	  Tower forest            (15-30)
+  Elven_Forest            (1-10)	  Troglodyte Caves        (10-30)         
+  Enfan City              (10-30)	  Troy                    (10-50)
+  Fire Giant Castle       (35-45)         Twisted caves           (40-60)
+  Fisben's Manor          (10-20)	  Tyrsis                  (35-50)         
+  Frost Giant Rifts       (25-40)	  Undercaves              (20-40)
+  Frost Mountain          (5-20)          Underdark               (20-30)
+  Gelfling                (10-25)	  Viking Homlet           (10-25)         
+  Gnome Caves             (15-25)         Xanth                   (30-50)
+  Half Orc Town           (70-100)	
+  Hell_limbo         	  (20-40)	
+  Hill Giant Compound     (15-30)	
+  Honey Island Swamp      (20-40)	
+  Loring's Wood           (15-25)         
+  Lycanthropia            (8-20)	
+  Mage Valley             (20-40)         
+  Mahn-tor Keep           (30-50)	
+  
 
 #
 "SPELLS"
@@ -427,12 +443,11 @@ Level:  1
 Syntax: hide
 
   When you type hide you might be able to hide in a room.  If hidden,
-you can only be seen by the trained mental skill of a psionist, or
-the 'sense life' spell. Even if seen your identity remains hidden.  This
-skill works only if stationary, though there are a limited number of
-commands you may perform and still stay hidden. Remember that it is very
-important to suppress as much noise as possible when trying to hide
-yourself, otherwise people may hear you!
+you can only be seen by the 'sense life' spell. Even if seen your
+identity remains hidden.  This skill works only if stationary, though
+there are a limited number of commands you may perform and still stay
+hidden. Remember that it is very important to suppress as much noise
+as possible when trying to hide yourself, otherwise people may hear you!
 
 See also:  SNEAK, STEALTH 
            SENSE LIFE, FAERIE FOG
@@ -2756,6 +2771,17 @@ Type:   holds a problem player in place!
 Level:  Immortals Only!
 Syntax: freeze <player>
 #
+"RESTRICTIONS"
+
+There is only one restriction on the mud currently.
+1) There level restrictions on items...You may have to be a certain
+   level to be able to use an item.
+
+  These restrictions are subject to change so see the latest NEWS for
+current info.
+
+See also:  GROUP, EQUIPMENT, WEAR, WIELD, LEVELS, IDENTIFY
+#
 "BANK"
 
   Banks are located in Migaard, New Thalos and other towns; you may
@@ -2974,7 +3000,7 @@ See also: SHOCKING GRASP, ELECTRIC FIRE, CHAIN ELECTROCUTION
 Type:   mage
 Level:  21
 Mana:   15
-Syntax: cas 'electric f' <victim>
+Syntax: cas 'electri' <victim>
 Damage: levelD9
 
   Electric fire surrounds the victim with a crackling mass of
@@ -3113,7 +3139,7 @@ Syntax:   cas 'poison' <victim | object>
 Duration: level hours (permanent on food or drink items)
 
    A victim who is poisoned suffers from very slow hp recovery, and
-in some cases may lose hp every hour. Poison spells are cumulative,
+in some cases my lose hp every hour. Poison spells are cumulative,
 so repeated poisonings can be deadly.
 
 *note* All poison spells have a chance of paralyzing the victim as the
@@ -4287,17 +4313,6 @@ Monsters: The spell costs 2,000 gold coins per level of monster.
 See also: CONSTITUTION, GROUP, ORDER
 
 #
-"RESTRICTIONS"
-
-There is only one restriction on the mud currently.
-1) There level restrictions on items...You may have to be a certain
-   level to be able to use an item.
-
-  These restrictions are subject to change so see the latest NEWS for
-current info.
-
-See also:  GROUP, EQUIPMENT, WEAR, WIELD, LEVELS, IDENTIFY
-#
 "HEROES FEAST"
 Type:   cleric
 Level:  39
@@ -5341,21 +5356,6 @@ their time of need the clan is opening it's doors to other clans in
 the hopes that if they set an example the others will follow, and that
 this will help revive their shrinking numbers in the final showdown
 for nature lands.
-#
-"Sumerians"
-A civilazation that lives in peace. People of
-extraordianary intellect, their pursuits are of
-the mind instead of conquering and fighting. They
-have a secret complex to train and practice their
-skills of logic and reason. Using technoliges and
-anicet magic long since forgotten, they consturct
-devices of incredible ingenuity. Those who enter
-the domain of Sumerians, keepers of the Oracle,
-and complete the tasks given to them will go on to
-greatness. Those who fail, will be lost forever.
-This structure, lost to the archeoligical record,
-has been sought for a millennia but never found,
-Until now.
 #
 "Black Furies"
 
