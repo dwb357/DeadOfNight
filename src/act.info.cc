@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/02 03:31:53 $
-*  $Revision: 1.104 $
+*  $Date: 1998/03/03 23:59:01 $
+*  $Revision: 1.105 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1550,11 +1550,13 @@ void do_score(struct char_data *ch, char *argument, int)
 	send_to_char("\n\r", ch);
     }
   
+#if 0
     playing_time = real_time_passed((time(0)-ch->logon) +
 				    ch->played, 0);
     print_ch(ch,"You have been playing for %d days and %d hours.\n\r",
 	     playing_time.day,
 	     playing_time.hours);		
+#endif
   
     switch(GET_POS(ch)) {
     case POSITION_DEAD : 

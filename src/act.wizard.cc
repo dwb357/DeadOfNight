@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/24 02:46:13 $
-*  $Revision: 1.122 $
+*  $Date: 1998/04/13 21:25:48 $
+*  $Revision: 1.123 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1228,6 +1228,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 
 	sb.printf("Birth:  %s\r", ctime(&k->birth));
 	sb.printf("Logon:  %s\r", ctime(&k->logon));
+#if 0
 #define SECSPERMIN	60
 #define SECSPERHOUR	(60 * SECSPERMIN)
 #define	SECSPERDAY	(24 * SECSPERHOUR)
@@ -1241,6 +1242,7 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		      k->played / SECSPERDAY, 
 		      k->played % SECSPERDAY / SECSPERHOUR,
 		      k->played % SECSPERHOUR / SECSPERMIN);
+#endif
       
 	sb.printf("Age: %d Years,  %d Months,  %d Days,  %d Hours\n\r",
 		  age(k).year, age(k).month, age(k).day, age(k).hours);
