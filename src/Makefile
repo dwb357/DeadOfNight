@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1995/10/31 02:39:41 $
-#  $Revision: 1.15 $
+#  $Date: 1995/11/12 07:35:35 $
+#  $Revision: 1.16 $
 #
 
 C = cc
@@ -29,16 +29,17 @@ MAKEDEP=gcc
 ## for PC running some linux
 SYS_CFLAGS = -m486
 SYS_HEADER = s-linux.h
-SYS_LDFLAGS = 
+SYS_LDFLAGS =
 RANLIB = ranlib
 ##
+PROFILE = -p
 OPTIMIZE = -O2
 SYMBOLS = -g
 LIBRARIES =
 OTHER_CFLAGS =
-CFLAGS = $(OPTIMIZE) $(SYMBOLS) $(SYS_CFLAGS) $(OTHER_CFLAGS)
+CFLAGS = $(OPTIMIZE) $(SYMBOLS) $(PROFILE) $(SYS_CFLAGS) $(OTHER_CFLAGS)
 CXXFLAGS = $(CFLAGS)
-LDFLAGS = $(SYS_LDFLAGS)
+LDFLAGS = $(PROFILE) $(SYS_LDFLAGS)
 CPP_FLAGS = $(CFLAGS)
 ##
 LIB_DBMS = db.a
