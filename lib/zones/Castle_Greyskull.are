@@ -1007,11 +1007,10 @@ E 1 8007 2 16      ;Wield Dragon Sword
 M 0 8005 1 8038    ;Rat
 M 0 8002 1 8006    ;Cook
 M 0 8003 2 8007    ;Servant
-G 0 8004 4         ;Give dried meat to the servant
+G 0 8004 4 8003    ;Give dried meat to the servant
 M 0 8004 2 8005    ;Maid
 O 0 8001 1 8032    ;Tome of magic
 O 0 8004 4 8027    ;Stick of meat
-
 D 0 8004 0 2
 D 0 8005 2 2
 D 0 8008 3 2
