@@ -1,9 +1,13 @@
 			  Dead of Night News
-			 Updated: 1/23/2003
+			 Updated: 1/30/2003
+
+Changes as of 1/30/03
+1)  New old zone (figure that one out!) - Malvaria and Goblin Lair.
 
 Changes as of 1/23/03
 1)  Fixed long standing (but until recently hidden) bug with -hp
     equipment and polymorph during death.
+2)  Fixed resultant bug from fixing that one.
 
 Changes as of 12/27/02
 1)  A few races stoped breathing, allowing underwater trips.

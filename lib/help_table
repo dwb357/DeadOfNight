@@ -1,4 +1,5 @@
-"PKILLING" "PLAYER KILL" "PLOOT" "PLAYER LOOT" "PSTEAL" "PLAYER STEAL" "ANTISOCIAL BEHAVIOR" "ABUSE"
+"PKILLING" "PLAYER KILL" "PLOOT" "PLAYER LOOT" "PSTEAL" "PLAYER STEAL"
+"ANTISOCIAL BEHAVIOR" "ABUSE"
 
   Pkilling, pstealing, and plooting are the acts of killing, stealing
 from, or looting the corpses of other playing characters.  While these
@@ -430,12 +431,13 @@ Chessboard               Pangaea Zoo
 
   Very Low Level Zones (approx. levels 5-25):
 
-Arachnos                 Elven Forest            Old Thalos
-Bart's Manor             Farmers' Market         Pangaea Sewers
-Castle Python            Gelflings               The Pit
-Deadly Creatures Exhibit Great Eastern Desert    Temple Annex
-Desert Caverns           Haon-Dor Forest         Trail to Arctica
+Arachnos                 Farmers' Market         Old Thalos
+Bart's Manor             Gelflings               Pangaea Sewers
+Castle Python            Great Eastern Desert    The Pit
+Deadly Creatures Exhibit Haon-Dor Forest         Temple Annex
+Desert Caverns           Malvaria and Golin Lair Trail to Arctica
 Desert Nomad Camp        Moria                   Wild Grove
+Elven Forest
 
   Low Level Zones (approx. levels 20-40):
 
