@@ -38,8 +38,5 @@ players.d:	DeadOfNight.dtd
 		ln -sf ../../DeadOfNight.dtd players.d/$$i ; \
 	done
 
-help_table.xml:	help_table
-	../bin/help2xml
-
 vpath %.are zones
 
