@@ -6,7 +6,7 @@ A merchant stands here looking pale and gaunt.
 ~
 This man looks desperate.  Trying not to look poor, he wears colorful
 clothes that are too big for his emaciated figure.  His hair lies limp on
-his white head, and he wrings his hands.
+his white head and he wrings his hands.
 ~
 66 33554432 0 A 5
 60 -20 -20 60d8+2507 6d8+33
@@ -23,7 +23,7 @@ F
 #15601
 haunt citizen ghost~
 the ghost of a citizen~
-Aha!  A ghost of a citizen haunts the streets.
+Aha!  The ghost of a citizen haunts the streets.
 ~
 You've finally got one in your sights.  It wasn't your imagination, after
 all.  The ghost looks truly miserable.
@@ -104,9 +104,9 @@ D2
 S
 #15601
 The Gan Garee River~
-  As you continue on the river you notice the large fish that inhabit the
+  As you float above the river you notice the large fish that inhabit the
 water below you.  You watch them eat smaller fish and get eaten by larger
-fish.  It sort of makes you think about the world in which you live. You
+fish.  It sort of makes you think about the world in which you live.  You
 hear a noise like thunder to the south.
 ~
 0 0 7 20 2
@@ -121,7 +121,7 @@ D0
 S
 #15602
 A Bend in the River~
-  The current flows south, here, but there is more river to the east.  If
+  The current flows south here, but there is more river to the east.  If
 you go east it will take a lot more energy, and you'd best mind that big
 rock over there, too.
 ~
@@ -163,9 +163,9 @@ D3
 S
 #15604
 Along the North Bank~
-  To the west is the river bend, to the south is the center of the river,
+  To the west is the river bend; to the south is the center of the river,
 and to the east is more of the north bank.  The current tries to carry
-you swiftly downstream, and it takes a large amount of strength to
+you swiftly downstream and it takes a large amount of strength to
 continue east.
 ~
 0 0 7 20 3
@@ -183,10 +183,10 @@ D3
 0 0 15602
 S
 #15605
-Further Along the North Bank~
+Further along the North Bank~
   As you move through the river, the current tries to pull you westward. 
 The muddy river bottom is stirred by the flow of water, and you
-distinctively hear the wind whispering.  
+distinctly hear the wind whispering.  
 ~
 0 0 7 20 3
 D1
@@ -200,9 +200,9 @@ D3
 S
 #15606
 Under a Bridge~
-  Here, the Gan Garee River passes under an old wooden bridge.  The
+  Here, the Gan Garee river passes under an old wooden bridge.  The
 bridge is high enough above you that there is no worry about hitting your
-head, but low enough that it darkens the water around you. The bridge
+head, but low enough that it darkens the water around you.  The bridge
 continues over the river to the southwest.
 ~
 0 0 7 20 3
@@ -254,9 +254,8 @@ S
 #15609
 A Twisted Part of the River~
   It is very difficult to navigate now, especially if you try to go
-upstream.  You wonder how this river came to be the shape that it is but
-can only conclude that some strange god made it so.  You pray for your
-safety and continue onward.
+upstream.  Strange how this river came to be the shape that it is...
+perhaps some strange god made it so.  
 ~
 0 0 7 20 1
 D0
@@ -290,8 +289,8 @@ S
 On the Gan Garee River~
   The river moves a bit more slowly here, but the wind seems to have
 picked up.  An odd moaning noise fills the air around you.  You see some
-trees to the north of you bend.  Perhaps that was the sound of bending
-wood.
+trees to the north of you bend slightly in the breeze.  Perhaps that was
+the sound of bending wood.
 ~
 0 0 7 20 1
 D2
@@ -385,7 +384,7 @@ S
 Along the South Bank~
   To the south, you see the muddy riverbank, and to the north, deeper
 water.  Further to the east, you see some buildings on the shore that
-might have been part of the city.  You see that on the river bottom, no
+might have been part of the city.  You see that, on the river bottom, no
 plants can survive in this strong westward current.
 ~
 0 0 7 24 3
@@ -424,7 +423,7 @@ D5
 0 0 15669
 S
 #15618
-Further Along the South Bank~
+Further along the South Bank~
   As always, the river tries to pull you downstream.  You can see birds
 on the bank to the south and some in the shallows.  They are mostly ducks
 and geese, but there is one crane arching its beautiful neck into the
@@ -501,7 +500,7 @@ S
 On a Bridge~
   From here you can see a good bit of the river as it rushes to the west. 
 Some small dark birds flit overhead and you imagine soaring through the
-sky....the bridge continues to the south or you can head down a very
+sky... the bridge continues to the south or you can head down a very
 steep set of stairs to the street level.
 ~
 0 0 1
@@ -533,8 +532,8 @@ S
 #15624
 A Twist in the Street~
   The street winds a bit and comes to another bridge over the Gan Garee
-River.  This all must have been part of the great city, at one time. 
-Here, you can go up another delapidated set of stairs or go back to the
+river.  This all must have been part of the great city, at one time. 
+Here, you can go up another dilapidated set of stairs or go back to the
 west.
 ~
 0 0 1
@@ -572,8 +571,8 @@ S
 #15626
 On a Bridge~
   This section of bridge seems to be in slightly better repair than the
-other parts you've seen.  The stairs especially look well cared for, and
-you decide to take a look down there.
+other parts you've seen.  The stairs especially look well cared for. 
+Maybe you should take a look down there.
 ~
 0 0 1
 D5
@@ -588,7 +587,7 @@ S
 #15627
 A Narrow Street~
   You look around and notice that almost all the buildings around you are
-nothing but shacks.   There are a few trees here that look as if they've
+nothing but shacks.  There are a few trees here that look as if they've
 been watered, but you think that there might be something alive to the
 east.
 ~
@@ -661,7 +660,7 @@ D1
 0 0 15647
 S
 #15632
- The Canal~
+The Canal~
   Water flows from the dam to the east in a westward direction.  The
 buildings on the banks of the canal seem to be offices.  Perhaps this was
 once the district for municipal workers.
@@ -678,8 +677,8 @@ D3
 S
 #15633
 On the Canal~
-  The canal continues in the same direction it's been going...you hear a
-strange noise from the banks, and your head snaps around.  You see
+  The canal continues in the same direction it's been going... you hear a
+strange noise from the banks and your head snaps around.  You see
 nothing unexpected.
 ~
 0 0 7 24 3
@@ -693,9 +692,9 @@ D3
 0 0 15634
 S
 #15634
-The Canal Near the Park~
+The Canal near the Park~
   This bit of canal seems to wind through what used to be a park.  Here
-and there, benches can be found in the thich brush that has grown since
+and there, benches can be found in the thick brush that has grown since
 the city's abandonment.
 ~
 0 0 7 24 2
@@ -728,7 +727,7 @@ S
 By a Landing~
   The current of the canal flows to the south, but to the east is a
 floating platform of some sort.  To the north of you, you see what used
-to be an athletic field.  Now, it is full of tall grasses and brush.
+to be an athletic field.  Now it is full of tall grasses and brush.
 ~
 0 0 7 24 2
 D3
@@ -746,8 +745,8 @@ D2
 S
 #15637
 A Landing~
-  Here, you can enter or exit the water.  To the west is a canal, to the
-east is the Gan Garee River, and upwards is a bridge.  The bridge is
+  Here you can enter or exit the water.  To the west is a canal, to the
+east is the Gan Garee river, and upwards is a bridge.  The bridge is
 stabilized by posts to the bottom of the canal, and a ladder drops to the
 floating platform.
 ~
@@ -789,7 +788,7 @@ S
 A Large Pond~
   The canal forms a pool here.  The banks of the pond are mossy and the
 water is clear.  You can see straight to the signifigantly distant bottom
-through the glassy surface and you are tempted to stay a while and take a
+through the glassy surface and it is tempting to stay a while and take a
 swim.
 ~
 0 0 7 0 0
@@ -799,10 +798,10 @@ D1
 0 0 15638
 S
 #15640
-Passing Under a Bridge~
-  As the current pulls insistantly southward, you notice a high bridge
-overhead.  It's seems terribly narrow, but perhaps that is only because
-of its distance from you.  Empty warehouses line this part of the river.
+Passing under a Bridge~
+  As the current pulls insistently southward, you notice a high bridge
+overhead.  It seems terribly narrow, but perhaps that is only because of
+its distance from you.  Empty warehouses line this part of the river.
 ~
 0 0 7 30 2
 D2
@@ -834,7 +833,7 @@ S
 Bend in the River~
   The river bends from north to west here and the current is quite
 strong.  Some sharp looking rocks in the water make traveling risky at
-best, and the foam off the rocks certainly doesn't help.
+best and the foam off the rocks certainly doesn't help.
 ~
 0 0 7 30 3
 D3
@@ -848,7 +847,7 @@ D0
 S
 #15643
 On the Gan Garee River~
-  Water rushes past you as you attmpt to maintain your heading in the
+  Water rushes past you as you attempt to maintain your heading in the
 water.  Branches reach out at you from the banks of the river and seem to
 snag you.  An ancient little man sits on the bank with his feet in the
 icy water; he is fishing.
@@ -955,7 +954,7 @@ A Small Dock~
   A wooden dock juts into the canal here.  To the north is the paved
 street and a bridge system.  You imagine that this dock was an integral
 part of Gan Garee's humming trade business and it seems rather amazing
-how easily propserity can be lost.
+how easily prosperity can be lost.
 ~
 0 0 1
 D2
@@ -972,7 +971,7 @@ D0
 0 0 15663
 S
 #15650
-The Water gets Rough~
+The Water Gets Rough~
   The current picks up drastically here, as you float down the canal.   
 ~
 0 0 7 20 0
@@ -986,8 +985,8 @@ D0
 0 0 15651
 S
 #15651
-Nearing a Whirpool~
-  You are nearing a whirlpool...best head back as fast as you can!
+Nearing a Whirlpool~
+  You are nearing a whirlpool... best head back as fast as you can!
 ~
 0 0 7 20 1
 D2
@@ -1010,7 +1009,7 @@ S
 Inside the Whirlpool~
   You see water spin around you in a raging vortex.  A few times you
 think you even see yourself spin around you.  Your life flashes before
-your eyes, and you cry for your mommy.
+your eyes.
 ~
 0 576 7 0 0
 D5
@@ -1020,7 +1019,7 @@ D5
 S
 #15654
 A Stagnant Canal~
-  This branch of the canal seems to be poorly engineered.  It gets very
+  This branch of the canal seems to be poorly engineered.  It gets very,
 very little of the water that originally flowed from the reservoir.  A
 bridge passes overhead.
 ~
@@ -1054,8 +1053,8 @@ S
 A Narrow Street~
   The buildings loom very close overhead allowing almost no light in. 
 The empty windows seem to stare out at you, though their broken glass was
-swept away in the wind long ago.  You are startled by a skittering noise,
-but it was only a leaf.
+swept away in the wind long ago.  You hear a skittering noise nearby, but
+it is only a broken leaf
 ~
 0 0 1
 D2
@@ -1086,8 +1085,8 @@ S
 A Bridge~
   The bridge grows very narrow, here as it passes over the western dam
 off the reservoir.  It also gets a bit higher off the water in order to
-avoid getting sprayed by the splashing below. The bridge bends to the
-east here, and heads over the Gan Garee River.
+avoid getting sprayed by the splashing below.  The bridge bends to the
+east here, and heads over the Gan Garee river.
 ~
 0 0 1
 D2
@@ -1272,8 +1271,7 @@ S
 An Underground River~
   The current pulls you swiftly through the twisting tunnels, and more
 than once, you've narrowly avoided being smashed into the walls.  In
-spots, the current seems to pull you in different directions.  All in
-all, you're feeling pretty lost.
+spots, the current seems to pull you in different directions.  
 ~
 0 1 9 20 2
 D2
@@ -1289,8 +1287,7 @@ S
 An Underground River~
   The current pulls you swiftly through the twisting tunnels, and more
 than once, you've narrowly avoided being smashed into the walls.  In
-spots, the current seems to pull you in different directions.  All in
-all, you're feeling pretty lost.
+spots, the current seems to pull you in different directions. 
 ~
 0 1 9 20 2
 D3
@@ -1310,8 +1307,7 @@ S
 An Underground River~
   The current pulls you swiftly through the twisting tunnels, and more
 than once, you've narrowly avoided being smashed into the walls.  In
-spots, the current seems to pull you in different directions.  All in
-all, you're feeling pretty lost.
+spots, the current seems to pull you in different directions. 
 ~
 0 1 9 20 1
 D0
@@ -1331,8 +1327,7 @@ S
 An Underground River~
   The current pulls you swiftly through the twisting tunnels, and more
 than once, you've narrowly avoided being smashed into the walls.  In
-spots, the current seems to pull you in different directions.  All in
-all, you're feeling pretty lost.
+spots, the current seems to pull you in different directions. 
 ~
 0 1 9 20 2
 D3
@@ -1348,8 +1343,7 @@ S
 An Underground River~
   The current pulls you swiftly through the twisting tunnels, and more
 than once, you've narrowly avoided being smashed into the walls.  In
-spots, the current seems to pull you in different directions.  All in
-all, you're feeling pretty lost.
+spots, the current seems to pull you in different directions. 
 ~
 0 1 9 20 2
 D2
@@ -1369,8 +1363,7 @@ S
 An Underground River~
   The current pulls you swiftly through the twisting tunnels, and more
 than once, you've narrowly avoided being smashed into the walls.  In
-spots, the current seems to pull you in different directions.  All in
-all, you're feeling pretty lost.
+spots, the current seems to pull you in different directions. 
 ~
 0 1 9 24 2
 D2
@@ -1390,8 +1383,7 @@ S
 An Underground River~
   The current pulls you swiftly through the twisting tunnels, and more
 than once, you've narrowly avoided being smashed into the walls.  In
-spots, the current seems to pull you in different directions.  All in
-all, you're feeling pretty lost.
+spots, the current seems to pull you in different directions.  
 ~
 0 1 9 24 1
 D1
@@ -1407,8 +1399,7 @@ S
 An Underground River~
   The current pulls you swiftly through the twisting tunnels, and more
 than once, you've narrowly avoided being smashed into the walls.  In
-spots, the current seems to pull you in different directions.  All in
-all, you're feeling pretty lost.
+spots, the current seems to pull you in different directions.
 ~
 0 1 9 4 1
 D1
@@ -1424,8 +1415,7 @@ S
 An Underground River~
   The current pulls you swiftly through the twisting tunnels, and more
 than once, you've narrowly avoided being smashed into the walls.  In
-spots, the current seems to pull you in different directions.  All in
-all, you're feeling pretty lost.
+spots, the current seems to pull you in different directions.
 ~
 0 1 9 24 1
 D1
@@ -1445,8 +1435,7 @@ S
 An Underground River~
   The current pulls you swiftly through the twisting tunnels, and more
 than once, you've narrowly avoided being smashed into the walls.  In
-spots, the current seems to pull you in different directions.  All in
-all, you're feeling pretty lost.
+spots, the current seems to pull you in different directions.
 ~
 0 1 9 24 1
 D1
@@ -1462,8 +1451,7 @@ S
 An Underground River~
   The current pulls you swiftly through the twisting tunnels, and more
 than once, you've narrowly avoided being smashed into the walls.  In
-spots, the current seems to pull you in different directions.  All in
-all, you're feeling pretty lost.
+spots, the current seems to pull you in different directions. 
 ~
 0 1 9 24 0
 D0
@@ -1479,8 +1467,7 @@ S
 An Underground River~
   The current pulls you swiftly through the twisting tunnels, and more
 than once, you've narrowly avoided being smashed into the walls.  In
-spots, the current seems to pull you in different directions.  All in
-all, you're feeling pretty lost.
+spots, the current seems to pull you in different directions.
 ~
 0 1 9 24 3
 D3
@@ -1496,8 +1483,7 @@ S
 An Underground River~
   The current pulls you swiftly through the twisting tunnels, and more
 than once, you've narrowly avoided being smashed into the walls.  In
-spots, the current seems to pull you in different directions.  All in
-all, you're feeling pretty lost.
+spots, the current seems to pull you in different directions.
 ~
 0 1 9 0 0
 D1
@@ -1562,7 +1548,7 @@ D0
 S
 #15687
 Over the Cliffs~
-  You are weightless once more, as the Gan Garee River gushes out over a
+  You are weightless once more, as the Gan Garee river gushes out over a
 rocky cliff.  It's quite a long way down.  Have a nice day.
 ~
 0 0 -1 20 15688 3 20 9 0 0
@@ -1578,7 +1564,7 @@ beautiful the cliffs are.
 S
 #15689
 Still Falling~
-  You're...still falling.
+  You're... still falling.
 ~
 0 0 -1 30 15690 1 9 0 0
 S
@@ -1595,9 +1581,9 @@ The Gan Garee ~
   The river flows down from the towering peaks, winding and twisting its
 way south to the ocean.  The water is freezing, as only its own momentum
 keeps it from freezing and in fact you spot thin coats of ice around its
-edges.  To the eastern side, a small platform stretches out from the
-rocky shoreline and leads to a set of steps that climb steeply up the
-side of a rocky peak.
+edges.  To the eastern side a small platform stretches out from the rocky
+shoreline and leads to a set of steps that climb steeply up the side of a
+rocky peak.
 ~
 0 0 6
 D2
