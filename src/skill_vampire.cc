@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/02/12 03:35:35 $
-*  $Revision: 1.15 $
+*  $Date: 1999/03/05 06:56:13 $
+*  $Revision: 1.16 $
 */
 #include "config.h"
 
@@ -131,7 +131,7 @@ void do_bleed(char_data *ch, char* args, int cmdNo)
     bool aggr = !IS_AFFECTED(vict, AFF_CHARM) || (vict->master != ch);
 
     // check saving throw
-    if(NewSkillSave(ch, vict, SKILL_BLEED, aggr ? 0 : 4, 0))
+    if(NewSkillSave(ch, vict, SKILL_BLEED, aggr ? 0 : -4, 0))
     {
 	act("You fail to bleed $M.", FALSE, ch, NULL, vict, TO_CHAR);
 	act("$n fails to bleed $N.", FALSE, ch, NULL, vict, TO_ROOM);

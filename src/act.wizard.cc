@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 21:58:55 $
-*  $Revision: 1.153 $
+*  $Date: 1999/03/05 06:56:03 $
+*  $Revision: 1.154 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1437,6 +1437,12 @@ void do_stat(char_data *ch, char *argument, int cmd)
 			      aff->mana_cost(),
 			      caster ? GET_NAME(caster) : "disconnected...");
 		}
+		else if(aff->caster())
+		{
+		    char_data* caster = aff->caster();
+		    sb.printf("     Caster: %s\n\r",
+			      caster ? GET_NAME(caster) : "disconnected...");
+		}
 		if(aff->duration())
 		{
 		    sb.printf("     Expires in %d %s\n\r", 
@@ -1444,7 +1450,6 @@ void do_stat(char_data *ch, char *argument, int cmd)
 			      ((spell && spell->type() == SPELL_TYPE_SONG)
 			       ? "pulses" : "hours"));
 		}
-//		sb.printf("     Save Bonus: %d\n\r", aff->save_bonus);
 		for(i = 0 ; i < aff->count() ; ++i)
 		{
 		    switch(aff->location(i))

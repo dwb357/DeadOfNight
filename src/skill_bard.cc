@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/02/19 23:12:14 $
-*  $Revision: 1.36 $
+*  $Date: 1999/03/05 06:56:12 $
+*  $Revision: 1.37 $
 */
 #include "config.h"
 
@@ -736,7 +736,7 @@ class SPELL_CLASS(sugar_plum) : public SongInfo
 	act("$N suddenly appears in the room.", FALSE, ch, 0, mob, TO_ROOM);
 	act("$N suddenly appears in the room.", FALSE, ch, 0, mob, TO_CHAR);
 
-	MakeCharmed(ch, mob, level, SONG_SUGAR_PLUM, 0, TRUE);
+	MakeCharmed(ch, mob, level, SONG_SUGAR_PLUM, -4, TRUE);
 
 	mob->exp = 0;
     }

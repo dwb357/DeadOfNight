@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/02/12 03:35:34 $
-*  $Revision: 1.46 $
+*  $Date: 1999/03/05 06:56:13 $
+*  $Revision: 1.34 $
 */
 #include "config.h"
 
@@ -509,36 +509,50 @@ bool IsCivilized(int room)
 void FailSteal(char_data* ch, char_data* victim, int percent,
                char* mVict, char* mOthers)
 {
-    act("Oops..", FALSE, ch,0,0,TO_CHAR);
+    send_to_char("Oops...", ch);
 
+    // should really update all this code to give each individual in
+    // the room that's not otherwise occupied a chance of noticing the
+    // failed attempt
+    switch(GET_POS(victim))
+    {
+    case POSITION_DEAD:		// incapacitate or worse there's no
+    case POSITION_MORTALLYW:	// chance you'll get caught
+    case POSITION_INCAP:
+	return;
+
+    default:			// victims alert, see if they caught us
+	if(!NewSkillSave(ch, victim, SKILL_STEAL, percent, 0))
+	    return;		// didn't notice
+	break;
+
+    case POSITION_STUNNED:	// victim's stunned, it's a bit
+				// tougher for them to notice
+	if(!NewSkillSave(ch, victim, SKILL_STEAL, percent - 4, 0))
+	    return;		// didn't notice
+	update_pos(victim);
+	if(GET_POS(victim) > POSITION_STUNNED)
+	    act("In your clumsiness, you arouse $N!",
+		TRUE, ch, 0, victim, TO_CHAR);
+        break;
+
+    case POSITION_SLEEPING:	// if they're sleeping they're real
+				// unlikely to notice
+	if(!NewSkillSave(ch, victim, SKILL_STEAL, percent - 8, 0))
+	    return;		// didn't notice
+	if(IS_AFFECTED(victim, SPELL_SLEEP))
+	    affect_from_char(victim, SPELL_SLEEP);
+	GET_POS(victim) = POSITION_SITTING;
+	act("In your clumsiness, you awaken $N!",
+	    TRUE, ch, 0, victim, TO_CHAR);
+        break;
+
+    }
+
+    // don't flag 'em a thief unless they actually get caught
     if(IS_PC(ch) && IS_PC(victim) && IsCivilized(ch->in_room))
 	SET_BIT(ch->flags, PLR_THIEF);
     
-    switch(GET_POS(victim))
-    {
-    case POSITION_STUNNED:
-	if(NewSkillSave(ch, victim, SKILL_STEAL, -percent - 40, 0))
-        {
-            update_pos(victim);
-            if(GET_POS(victim) > POSITION_STUNNED)
-                act("In your clumsiness, you arouse $N!",
-                    TRUE, ch, 0, victim, TO_CHAR);
-        }
-        break;
-
-    case POSITION_SLEEPING:
-	if(NewSkillSave(ch, victim, SKILL_STEAL, -percent - 20, 0))
-        {
-            if(IS_AFFECTED(victim, SPELL_SLEEP))
-                affect_from_char(victim, SPELL_SLEEP);
-            GET_POS(victim) = POSITION_SITTING;
-            act("In your clumsiness, you awaken $N!",
-                TRUE, ch, 0, victim, TO_CHAR);
-        }
-
-        break;
-    }
-
     act(mOthers, FALSE, ch, 0, victim, TO_NOTVICT);
 
     if(AWAKE(victim))
@@ -560,7 +574,7 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
             do_shout(victim, buf, 0);
             send_to_char("Don't you ever do that again!\n\r", ch);
         }
-	else if(IS_NPC(victim)) 
+	else if(!IS_PC(victim)) 
 	{
             hit(victim, ch, TYPE_UNDEFINED);
         }
@@ -638,15 +652,15 @@ void do_steal(char_data *ch, char *argument, int cmd)
             return;
         }
 
-        percent -= GET_OBJ_WEIGHT(obj); /* Make heavy harder */
+        percent += GET_OBJ_WEIGHT(obj); /* Make heavy harder */
     }
 
 	/* 101% is a complete failure */
-    percent += dex_app_skill[GET_DEX(ch)].p_pocket;
+    percent -= dex_app_skill[GET_DEX(ch)].p_pocket;
  
     percent /= 5;
 
-    if(NewSkillSave(ch, victim, SKILL_STEAL, -percent, 0))
+    if(NewSkillSave(ch, victim, SKILL_STEAL, percent, 0))
     {
 	if(obj)
 	    FailSteal(ch, victim, percent,

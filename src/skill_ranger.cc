@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/05 06:56:13 $
-*  $Revision: 1.56 $
+*  $Date: 1999/03/14 03:33:18 $
+*  $Revision: 1.57 $
 */
 #include "config.h"
 
@@ -300,11 +300,13 @@ void do_fire(struct char_data *ch, char *argument, int cmd)
 class stun_event : public affected_type
 {
 public:
-    stun_event(char_data* stuner, char_data* stunee, int skill, int bonus = 0)
+    stun_event(char_data* stuner, char_data* stunee, int skill, 
+	       int bonus = 0, int immunities = 0)
 	: affected_type(stunee, stuner, SPELL_TYPE_SPELL, skill, 0, 0,
 			APPLY_NONE, 0, AFF_PARALYSIS, APPLY_LAST)
     {
 	m_save_bonus = bonus;
+	m_immunities = immunities | IMM_HOLD;
     }
 
     void process(int now)
@@ -314,7 +316,8 @@ public:
     
 	if(!stuner || !stunee)
 	    expire();
-	else if(NewSkillSave(stuner, stunee, m_type, m_save_bonus, IMM_HOLD))
+	else if(NewSkillSave(stuner, stunee, m_type,
+			     m_save_bonus, m_immunities))
 	    expire();
 	else
 	{
@@ -326,7 +329,8 @@ public:
     void weaken(int damage)
     {
 	m_save_bonus += damage * 100 / GET_MAX_HIT(holder());
-	if(NewSkillSave(caster(), holder(), m_type, m_save_bonus, IMM_HOLD))
+	if(NewSkillSave(caster(), holder(), m_type, 
+			m_save_bonus, m_immunities))
 	    expire();
     }
 
@@ -366,6 +370,7 @@ public:
 
 private:
     int m_save_bonus;
+    int m_immunities;
 };
 
 void weaken_stun(struct char_data* ch, int damage)
@@ -387,7 +392,8 @@ void weaken_stun(struct char_data* ch, int damage)
 void stun_opponent(struct char_data* ch,
 		   struct char_data* victim,
 		   int skill,
-		   int bonus)
+		   int bonus,
+		   int immunities)
 {
     affected_type *af;
 
@@ -404,7 +410,7 @@ void stun_opponent(struct char_data* ch,
 	return;
     
     /* create and initialize the affect */
-    af = new stun_event(ch, victim, skill, bonus);
+    af = new stun_event(ch, victim, skill, bonus, immunities);
     af->requeue();
 }
 
@@ -583,7 +589,7 @@ void do_stun(struct char_data *ch, char *argument, int command)
 	    }
 	}
 
-	stun_opponent(ch, target, SKILL_STUN, -4);
+	stun_opponent(ch, target, SKILL_STUN, -4, 0);
 	GET_POS(target) = POSITION_STUNNED;
     }
 }  
@@ -662,7 +668,7 @@ void do_animal_friendship(struct char_data *ch, char *argument,int command)
   act ("You make friends with $N!",TRUE,ch,0,target,TO_CHAR);
   act ("$n puts out $s hands to make friends with $N and is successful!",TRUE,ch,0,target,TO_ROOM);
  
-  MakeCharmed(ch, target, GET_MAX_LEVEL(ch), SKILL_ANIMAL_FRIENDSHIP, 12, FALSE);
+  MakeCharmed(ch, target, GET_MAX_LEVEL(ch), SKILL_ANIMAL_FRIENDSHIP, 0, FALSE);
 
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }

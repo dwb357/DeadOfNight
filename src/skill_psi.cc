@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/02/12 03:35:34 $
-*  $Revision: 1.31 $
+*  $Date: 1999/03/05 06:56:13 $
+*  $Revision: 1.32 $
 */
 #include "config.h"
 
@@ -752,7 +752,7 @@ void do_psi_attack (struct char_data *ch, char *arg, int cmd)
           act("$N suddenly grabs $S head in pain!",TRUE,ch,0,victim,TO_ROOM);
         else
           act("$N suddenly crumples to the ground, $S body convulsing",TRUE,ch,0,victim,TO_ROOM);
-        stun_opponent(ch, victim, SKILL_PSIONIC_BLAST, 0);
+        stun_opponent(ch, victim, SKILL_PSIONIC_BLAST, 0, IMM_PSIONIC);
       } else if(IsResist(victim, IMM_PSIONIC)) {
         act("$N grunts as $S deflects your attack.",TRUE,ch,0,victim,TO_CHAR);
         if(IsHumanoid(victim))
@@ -761,10 +761,10 @@ void do_psi_attack (struct char_data *ch, char *arg, int cmd)
           act("$N shivers for a moment...",TRUE,ch,0,victim,TO_ROOM);
       } else if(IsSusc(victim, IMM_PSIONIC)) {
         do_action(victim,"",32);
-        stun_opponent(ch, victim, SKILL_PSIONIC_BLAST, -8);
+        stun_opponent(ch, victim, SKILL_PSIONIC_BLAST, 0, IMM_PSIONIC);
       } else {
         do_action(victim,"",272);
-        stun_opponent(ch, victim, SKILL_PSIONIC_BLAST, -4);
+        stun_opponent(ch, victim, SKILL_PSIONIC_BLAST, 0, IMM_PSIONIC);
       }
     }
   }      

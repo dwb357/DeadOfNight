@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/02/17 22:17:15 $
-*  $Revision: 1.126 $
+*  $Date: 1999/03/05 06:56:08 $
+*  $Revision: 1.127 $
 ************************************************************************* */
 
 #include "config.h"
@@ -216,10 +216,10 @@ void poison_effect(byte	level, char_data *ch, char_data *victim)
 	     APPLY_STR, -1, AFF_POISON, APPLY_LAST);
 
   if (!IS_AFFECTED(victim, AFF_PARALYSIS)) {
-    if (!saves_spell(victim, SAVING_SPELL, IMM_HOLD)) { 
+    if (!saves_spell(victim, SAVING_SPELL, IMM_HOLD | IMM_POISON)) { 
       send_to_char("The poison overcomes you!", victim);
       act("$n is paralyzed by the poison!",TRUE,victim,0,0,TO_ROOM);
-      stun_opponent(ch, victim, SPELL_POISON, 0);
+      stun_opponent(ch, victim, SPELL_POISON, 0, IMM_POISON);
     }
   }
 }
@@ -1875,7 +1875,7 @@ void spell_paralyze(byte level, char_data *ch, int type,
   act("Your limbs freeze in place!",FALSE,victim,0,0,TO_CHAR);
   act("$n is paralyzed!",TRUE,victim,0,0,TO_ROOM);
 
-  stun_opponent(ch, victim, SPELL_PARALYSIS, 0);
+  stun_opponent(ch, victim, SPELL_PARALYSIS, 0, 0);
 }
 
 void spell_curse(byte level, char_data *ch, int type,
@@ -2583,7 +2583,7 @@ void spell_animate_dead(byte level, char_data *ch, int type,
     GET_RACE(mob) = RACE_UNDEAD;
     mob->sex = 0;
 
-    MakeCharmed(ch, mob, level, SPELL_ANIMATE_DEAD, 0, TRUE);
+    MakeCharmed(ch, mob, level, SPELL_ANIMATE_DEAD, -4, TRUE);
 
     /* transfer items from the corpse to the zombie */
     IS_CARRYING_W(mob) = 0;
@@ -2660,7 +2660,7 @@ void spell_possession(byte level, char_data *ch, int type,
     GET_RACE(mob) = RACE_UNDEAD;
     mob->sex = 0;
     
-    MakeCharmed(ch, mob, level, SPELL_POSSESSION, 0, TRUE);
+    MakeCharmed(ch, mob, level, SPELL_POSSESSION, -4, TRUE);
 
     /* transfer items from the corpse to the possesser */
     IS_CARRYING_W(mob) = 0;
@@ -2816,7 +2816,7 @@ void spell_golem(byte level, char_data *ch, int type,
 
     fix_mob_bits(gol);
 
-    MakeCharmed(ch, gol, level, SPELL_GOLEM, 0, TRUE);
+    MakeCharmed(ch, gol, level, SPELL_GOLEM, -4, TRUE);
 }
 
 void spell_charm(byte level, char_data *ch, int type,
@@ -3257,6 +3257,7 @@ void spell_poison_gas(byte level, char_data *ch, int type,
 		send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
 	    else
 	    {
+		StartFight(vict, ch, false, false);
 		poison_effect (level, ch, vict);
 	    }
 	}

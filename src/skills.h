@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1998/02/16 00:05:49 $
-*  $Revision: 1.4 $
+*  $Date: 1999/03/05 06:56:14 $
+*  $Revision: 1.5 $
 */
 
 int go_direction(struct char_data* ch, int dir, int tracking);
@@ -74,7 +74,8 @@ void fix_mob_bits(struct char_data *mob);
 void stun_opponent(struct char_data* ch,
 		   struct char_data* victim,
 		   int skill,
-		   int duration);
+		   int bonus,
+		   int immunities);
 void weaken_stun(char_data* ch, int damage);
 void charge_mana(struct char_data *ch, int skill, int success);
 
