@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/19 03:39:50 $
-*  $Revision: 1.25.2.1 $
+*  $Date: 1997/06/25 06:22:05 $
+*  $Revision: 1.28 $
  ************************************************************************* */
 
 #include "config.h"
@@ -732,12 +732,13 @@ void do_cast(struct char_data *ch, char *argument, int cmd)
 	    }
 	}
     
-
+/*
 	if(tar_char && (GET_POS(tar_char) == POSITION_DEAD))
 	{
 	    send_to_char("The magic fizzles against the dead body\n", ch);
 	    return;
 	}
+	*/
 
 	send_to_char("Ok.\n\r",ch);
 

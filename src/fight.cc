@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/06/25 06:21:55 $
-*  $Revision: 1.97 $
+*  $Date: 1997/06/28 02:13:35 $
+*  $Revision: 1.98 $
 */
 
 #include "config.h"
@@ -2125,8 +2125,10 @@ int HitCheckDeny(struct char_data *ch, struct char_data *victim, int type)
 	return(TRUE);
     }
 
+#if 0
     if (GET_POS(victim) == POSITION_DEAD)
 	return(TRUE);
+#endif
 
     if (MOUNTED(ch)) {
 	if (!RideCheck(ch, -5)) {
