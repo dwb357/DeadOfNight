@@ -897,7 +897,7 @@ D3
 S
 #1275
 Bear Exhibit~
-  There are bears here.  You can north or south. 
+  There are bears here.  You can go north or south. 
 ~
 20 524288 1
 D0
@@ -911,7 +911,7 @@ D2
 S
 #1276
 Bear Exhibit~
-  There are bears here.  You can north or south. 
+  There are bears here.  You can go north or south. 
 ~
 20 524288 1
 D0
@@ -925,7 +925,7 @@ D2
 S
 #1277
 Bear Exhibit~
-  There are bears here.  You can north. 
+  There are bears here.  You can go north. 
 ~
 20 524288 1
 D0

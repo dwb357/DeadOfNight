@@ -1028,7 +1028,7 @@ See Also: GROUP, RESTRICTIONS, BANK
   Bards follow in the Celtic tradition of wandering keepers of oral
 tradition.  The primary skill of a bard is his ability to weave a
 magical tune.  As most of the songs of a bard affect groups of people,
-bards are at their most effective in groups.  As a side affect of
+bards are at their most effective in groups.  As a side effect of
 their many travels, bards also pick up skills both from warriors and
 from thieves.
 
@@ -4544,14 +4544,9 @@ if you are successful.  Failures can be because you are trying to
 astral walk to a monster or player in a private room, or simply
 because you just failed and need to try again.
 
-*note* No one is responsible if you astral to a destination and
-       then subsequently killed... whether it was a pkill in an area
-       affect that you unfortunately walked into does not make a
-       difference. We make no warranties or guarantees, it is at 
-       your own risk that you use this spell!
+*note* You are responsible for your own safety when you use this spell.
 
-See Also: RULES
-          NATURE WALK
+See Also: RULES, NATURE WALK
 #
 "NATURE WALK"
 Type:   druid
@@ -4560,21 +4555,12 @@ Mana:   100
 Syntax: cas 'nature' <target>
  
   This spell enables you to walk to any monster or player in the game,
-if you are successful.  Failures can be because you are trying to
-nature walk to a monster or player in a private room, or simply
-because you just failed and need to try again.
+as long as both you and they are in a natural environment.
 
-*note* Both the caster and the target must be in wilderness areas
-       for this spell to succeed. At higher levels, the druid has
-       a chance of penetrating private rooms as well.
+*note* You are responsible for your own safety when you use this spell.
 
-*note* No one is responsible if you nature to a destination and
-       then subsequently killed... whether it was a pkill in an area
-       affect that you unfortunately walked into does not make a
-       difference.
 
-See Also: RULES
-          ASTRAL WALK
+See Also: RULES, ASTRAL WALK
 #
 "RESURRECTION"
 Type:   cleric
@@ -4897,7 +4883,7 @@ Syntax: donate <item name>
 
   Use this command to generously donate any items you wish. The items
 will be taken automatically from your inventory and dropped off in the
-donation room of Midgaard regardless of your current location.
+donation room of Pangaea regardless of your current location.
 #
 "^" "CARET"
 Syntax: ^<old_text>^<new_text>

@@ -5,7 +5,7 @@ Thulsa Doom~
 Thulsa Doom glares at you with deep, cold eyes!
 ~
 Thulsa Doom is wearing light armor and wears a constrictor around his
-neck. He has long, black hair and a look of contempt on his face.
+neck.  He has long, black hair and a look of contempt on his face.
 ~
 2 262656 -1000 A 4
 55 -20 -20 55d8+2095 6d8+28
@@ -664,7 +664,7 @@ L
 #15378
 wineskin skin large~
 a large wineskin~
-This wineskin has a sholder strap and looks to hold plenty of drink!
+This wineskin has a shoulder strap and looks to hold plenty of drink!
 ~
 use~
 17 16 1 0
