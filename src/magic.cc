@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/12/19 20:50:32 $
-*  $Revision: 1.77 $
+*  $Date: 1998/01/07 04:40:42 $
+*  $Revision: 1.78 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2618,7 +2618,7 @@ void spell_golem(byte level, struct char_data *ch, int type,
           gloves->value[0] + (leggings->value[0]*2) +
           (sleeves->value[0]*2) + (jacket->value[0]*3);
 
-  GET_AC(gol)-=armor;
+  gol->armor -= armor;
   gol->max_hit=gol->hit=dice(armor/5, GET_MAX_LEVEL(ch));
   gol->hitroll=gol->damroll=armor/10;
   gol->damnodice=gol->damsizedice=GET_MAX_LEVEL(ch)/10;

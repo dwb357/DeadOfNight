@@ -3,8 +3,8 @@
 *  Usage: Utility macros                                                  *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 01:31:04 $
-*  $Revision: 1.22 $
+*  $Date: 1997/10/03 03:40:28 $
+*  $Revision: 1.23 $
 ************************************************************************* */
 
 int CAN_SEE(struct char_data *s, struct char_data *o);
@@ -112,7 +112,7 @@ bool is_light(struct room_data* rp);
 
 #define GET_CON(ch)     (IS_GOD(ch) ? 30 : STAT_BOUND(ch, con))
 
-#define GET_AC(ch)      ((ch)->armor)
+#define GET_AC(ch)      (MAX(-200, MIN(200, (ch)->armor)))
 
 #define GET_HIT(ch)     ((ch)->hit)
 

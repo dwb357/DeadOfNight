@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/05 02:45:27 $
-*  $Revision: 1.114 $
+*  $Date: 1997/12/10 04:11:30 $
+*  $Revision: 1.115 $
 */
 
 #include "config.h"
@@ -2547,9 +2547,10 @@ void range_hit(struct char_data *ch, struct char_data *targ,
    if (GET_POS(targ)<=POSITION_SITTING)
      calc_thaco += 5;
 
-   victim_ac  = GET_AC(targ);
-   if (AWAKE(targ))
-     victim_ac += dex_app[GET_DEX(targ)].defensive;
+   victim_ac  = targ->armor;
+   /* if they aren't awake, they don't get defensive bonus */
+   if (!AWAKE(targ))
+     victim_ac -= dex_app[GET_DEX(targ)].defensive;
    victim_ac  = MAX(-20, MIN(20, victim_ac/10)); /* -20 to +20 */
 
    if ((calc_thaco-number(1,20))>victim_ac || IsImmune(ch,IMM_PIERCE)) {

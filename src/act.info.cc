@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 03:40:10 $
-*  $Revision: 1.99 $
+*  $Date: 1997/12/10 00:45:25 $
+*  $Revision: 1.100 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2815,7 +2815,7 @@ void do_attribute(struct char_data *ch, char *argument, int cmd)
     if((GET_MAX_LEVEL(ch) <= 5) && !IS_GOD(ch))
 	return;
   
-    print_ch(ch,"Your armor is %d (-200 to 200).\n\r",MAX(-200, MIN(200, ch->armor)));
+    print_ch(ch,"Your armor is %d (-200 to 200).\n\r", GET_AC(ch));
 
     if((GET_MAX_LEVEL(ch) <= 8) && !IS_GOD(ch))
 	return;

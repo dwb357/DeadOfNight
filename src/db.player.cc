@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/12/10 00:45:28 $
-*  $Revision: 1.65 $
+*  $Date: 1998/01/08 07:40:38 $
+*  $Revision: 1.66 $
  */
 
 
@@ -39,7 +39,7 @@
 #include "timers.h"
 #include "periodic.h"
 
-#define PLAYER_VERSION		11
+#define PLAYER_VERSION		12
 #define TANNED_GEAR_WEAPON      6648
 
 static long file_version;
@@ -77,6 +77,14 @@ struct obj_data* map_map_ident(object_map* map, int index);
 *  stuff related to the save/load player system
 *********************************************************************** */
 
+int default_ac(char_data* ch)
+{
+    int ac = 200;
+
+    ac += dex_app[GET_DEX(ch)].defensive;
+
+    return ac;
+}
 
 /* clear some of the the working variables of a char */
 void reset_char(struct char_data *ch)
@@ -124,10 +132,8 @@ void reset_char(struct char_data *ch)
     ch->fears.clist = 0;
   
     /* AC adjustment */
-    GET_AC(ch) = 200;
-    GET_AC(ch) += dex_app[GET_DEX(ch)].defensive;
-    if (GET_AC(ch) > 200)
-	GET_AC(ch) = 200;
+    ch->armor = default_ac(ch);
+
     for(i = 0 ; i < 5 ; ++i)
 	ch->apply_saving_throw[i] = 0;
     
@@ -171,7 +177,6 @@ void reset_char(struct char_data *ch)
     ch->guild = 0;
     ch->guild_level = 0;
 }
-
 
 void clear_aliases(struct char_data *ch)
 {
@@ -1042,7 +1047,6 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
   int	status;
   dword	player_off, objects_off, aliases_off;
   dword	magic;
-  word armor;
   byte  tmp;
   
   status = 0;
@@ -1098,7 +1102,7 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
        (file_version > 0 && getword(&ch->flee, fp)) ||
        getword(&ch->move, fp) ||
        getword(&ch->max_move, fp) ||
-       getword(&armor, fp) ||
+       getword(&ch->armor, fp) ||
        getdword(&ch->gold, fp) ||
        getdword(&ch->bankgold, fp) ||
        getdword(&ch->exp, fp) ||
@@ -1139,18 +1143,21 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
     SetRacialAttribs(ch);
     SetClassAttribs(ch);
 
-    if(armor != ch->armor)
     {
-	if(file_version > 10)
-	{
-	    print_log("%s has invalid ac %d should be %d",
-		      GET_NAME(ch), armor, ch->armor);
-	    ch->armor = armor;
-	}
-	else
-	    print_log("%s has invalid ac %d should be %d (fixed)",
-		      GET_NAME(ch), armor, ch->armor);
+	int armor = default_ac(ch);
 
+	if(ch->armor != armor)
+	{
+	    if(file_version > 11)
+		print_log("%s has invalid ac %d should be %d",
+			  GET_NAME(ch), ch->armor, armor);
+	    else
+	    {
+		print_log("%s has invalid ac %d should be %d (fixed)",
+			  GET_NAME(ch), ch->armor, armor);
+		ch->armor = armor;
+	    }
+	}
     }
   }
 

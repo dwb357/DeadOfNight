@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/04 18:39:17 $
-*  $Revision: 1.110 $
+*  $Date: 1997/12/17 21:33:32 $
+*  $Revision: 1.111 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1269,8 +1269,8 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 		  GET_HIT(k),hit_limit(k),hit_gain(k),
 		  GET_MOVE(k),move_limit(k),move_gain(k) );
       
-	sb.printf("AC:[%d/20]  Coins: [%ld]  Exp: [%ld]",
-		  GET_AC(k),
+	sb.printf("AC:[%d(%d)]  Coins: [%ld]  Exp: [%ld]",
+		  GET_AC(k), k->armor,
 		  GET_GOLD(k),
 		  GET_EXP(k) );
 	if(IS_PC(k))
@@ -1902,7 +1902,7 @@ void do_set(struct char_data *ch, char *argument, int cmd)
     } else if (is_abbrev(field, "todam")) {
 	GET_DAMROLL(mob)=atoi(parmstr);
     } else if (is_abbrev(field, "armorclass")) {
-	GET_AC(mob)=atoi(parmstr);
+	mob->armor = atoi(parmstr);
     } else if (is_abbrev(field, "bank")) {
 	GET_BANK(mob) = atoi(parmstr);
     } else if (is_abbrev(field, "gold")) {

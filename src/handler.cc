@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/03 01:58:09 $
-*  $Revision: 1.43 $
+*  $Date: 1997/12/10 04:11:32 $
+*  $Revision: 1.44 $
  ************************************************************************* */
 
 #include "config.h"
@@ -166,7 +166,7 @@ void affect_modify(struct char_data *ch,byte loc, long mod,
 	    break;
 	    
 	case APPLY_AC:
-	    GET_AC(ch) += mod;
+	    ch->armor += mod;
 	    break;
 	    
 	case APPLY_HITROLL:
@@ -556,8 +556,6 @@ void extract_char(struct char_data *ch)
     /* pull the char from the list */
     char_from_world(ch);
     
-    GET_AC(ch) = 100;
-  
     t_desc = ch->desc;
 
     affect_remove_all(ch);
