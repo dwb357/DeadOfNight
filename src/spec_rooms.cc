@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/06/24 00:48:05 $
-*  $Revision: 1.23.2.4 $
+*  $Date: 1997/06/25 06:22:05 $
+*  $Revision: 1.29 $
 */
 #include "config.h"
 
@@ -527,15 +527,22 @@ void SaveRoomObjects(room_data* rp)
 {    
     char	buf[256];
     CBitMap	map(top_of_objt);
-    
+    obj_data*	next;
+    obj_data*	obj;
+
     sprintf(buf, "rooms/%ld", rp->number);
     
     fstream	stream(buf, ios::out);
     CTaggedFile	file(&stream);
     
-    for(obj_data* obj = rp->contents ; obj ; obj = obj->next_content)
+    for(obj = rp->contents ; obj ; obj = next)
     {
-	if(!map[obj->item_number])
+	next = obj->next_content;
+	
+	if(!obj->cost || !obj->cost_per_day || 
+	   obj->type_flag == ITEM_KEY || obj->type_flag == ITEM_TRASH)
+	    extract_obj(obj);
+	else if(!map[obj->item_number])
 	{
 	    map.Set(obj->item_number);
 	    obj->WriteObject(file);
@@ -621,6 +628,14 @@ int room_saver(struct room_data* rp, struct char_data *ch,
 	    extract_obj(obj);
 	    return TRUE;
 	}
+	if(obj->type_flag == ITEM_TRASH || !obj->cost || !obj->cost_per_day)
+	{
+	    send_to_room("The trash disappears as it hits the floor.\n\r",
+			 rp->number);
+	    extract_obj(obj);
+	    return TRUE;
+	}
+
 	// fall through
     }
 
