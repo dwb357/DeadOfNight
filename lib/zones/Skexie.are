@@ -661,7 +661,7 @@ queeklor champion~
 the champion of Queeklor~
 The champion of Queeklor is here guarding the statue.
 ~
-He is a ten foot tall golem with the head of a rat.  His fists are the
+He is a ten-foot tall golem with the head of a rat.  His fists are the
 size of an average shield!  He hits really hard!
 ~
 2 0 -1000 A 2
@@ -679,7 +679,7 @@ rugrat champion~
 the champion of Rugrat~
 The champion of Rugrat is here guarding the statue.
 ~
-He is a ten foot tall golem with the head of a rat.  His fists are the
+He is a ten-foot tall golem with the head of a rat.  His fists are the
 size of an average shield!  He hits really hard!
 ~
 2 0 0 A 2
@@ -905,7 +905,7 @@ The key to the skexie palace is stuck in the mud.
 5 3000 -1
 #ROOMS
 #2650
-On An Ancient Path~
+On an Ancient Path~
   This is an ancient path.  Rocks and boulders are strewn about, yet the
 middle of the path shows signs of wear from the many travelers and horses
 that have passed this way throughout the ages.  The path is dim, and some
@@ -1053,7 +1053,7 @@ look underneath.  But the smell... Yikes!
 S
 #2657
 Inside a Pit~
-  This is the den of some vile creature.  Bones and and trash lie strewn
+  This is the den of some vile creature.  Bones and trash lie strewn
 about.  The den is really small, with only room for really yourself. The
 ceiling is low, only about five feet tall, and the stench makes you feel
 like you might rehash your lunch. 
@@ -1208,7 +1208,7 @@ A Domed Skexie Chamber~
   You are now inside the palace of the skexies.  Sconces line the muddy
 walls every fifteen feet, and support torches.  The effect is dim light,
 that is soothing to the eyes.  The smell is acrid and stale. The area is
-well kept however,and no metal scraps protrude from the muddy walls.
+well kept however, and no metal scraps protrude from the muddy walls.
 There is an occasional feather lying about.  A long dimly lit hallway is
 to the south, and there are passages here both west and east. 
 ~
@@ -1414,7 +1414,7 @@ S
 #2671
 Palthor's Chamber~
   You have entered the chamber of Palthor, the Sergeant-at-Arms of the
-skexies.  Pathor's numerous stuffed accomplishments adorn the walls. 
+skexies.  Palthor's numerous stuffed accomplishments adorn the walls. 
 Several gelfling warriors have fallen to Palthor and his armies.  Palthor
 is highly regarded among skexies for he is among their best tacticians
 and fighters.  The room is colored a lustrous blue.  Several nests are
@@ -1460,21 +1460,21 @@ E
 implements~
   These implements and mixtures constitute the necessary items for
 Wegendel to complete various illusions and disguises.  They include
-spider legs, frogs eyes, feathers of various types, dragon scales,
+spider legs, frogs' eyes, feathers of various types, dragon scales,
 scrapers, mashers, pastes, and glues.
 ~
 E
 unknown~
   These implements and mixtures constitute the necessary items for
 Wegendel to complete various illusions and disguises. They include spider
-legs, frogs eyes, feathers of various types, dragon scales, scrapers,
+legs, frogs' eyes, feathers of various types, dragon scales, scrapers,
 mashers, pastes, and glues.
 ~
 E
 mixtures~
   These implements and mixtures constitute the necessary items for
 Wegendel to complete various illusions and disguises. They include spider
-legs, frogs eyes, feathers of various types, dragon scales, scrapers,
+legs, frogs' eyes, feathers of various types, dragon scales, scrapers,
 mashers, pastes, and glues.
 ~
 S
@@ -1566,9 +1566,9 @@ west wood~
 S
 #2677
 Alastair's Chamber~
-  This is the chamber of Alastair, the leader of the skexies.  Several
-nests lie about for his many maidens.  Three large tusks protrude from
-the northern wall.  A sash of fine red silk streams across the tusks
+  This is the chamber of Alastair, the leader of the skexies.
+Several nests lie about for his many maidens.  Three large tusks protrude
+from the northern wall.  A sash of fine red silk streams across the tusks
 forming a canopy over the largest nest in the room. 
 ~
 64 0 0
@@ -1626,10 +1626,10 @@ D3
 S
 #2680
 A Cacophony of Voices~
-  This room has an expansive high ceiling and really loud echos. 
-Apparently the room is still echoing from previous conversations here -
-the noise is deafening!  You move your hands to cover your ears.  Best
-return east to discuss anything. 
+  This room has an expansive high ceiling and really loud
+echoes.  Apparently the room is still echoing from previous
+conversations here - the noise is deafening!  You move your hands to
+cover your ears.  Best return east to discuss anything. 
 ~
 64 0 0
 D1
@@ -1687,10 +1687,10 @@ D1
 S
 #2684
 Eastern Skexie Passage~
-  This passage leads to the general quarters for the skexies.  Normally,
-skexie men who are not in power are slaves to those who are.  The skexie
-culture is hardly monogamous, and the skexie maidens are public domain. 
-Skexie children are left to caretakers. 
+  This passage leads to the general quarters for the skexies.
+Normally, skexie men who are not in power are slaves to those who are. 
+The skexie culture is hardly monogamous, and the skexie maidens are
+public domain.  Skexie children are left to caretakers. 
 ~
 64 0 0
 D1
@@ -1804,7 +1804,7 @@ Home of the Skexie Bard~
   This room is the home of the skexie bard.  In the room there is a nest,
 a small table and chair, a stool, and a rather long counter.  Behind the
 counter you notice some liquors - this is a makeshift bar!  On the
-opposite wall there is a case which contains musical instruments. 
+opposite wall there is a case that contains musical instruments. 
 ~
 64 0 0
 D3
@@ -1980,7 +1980,7 @@ The Skexie Counsel Room~
 are made here.  This is where one skexie might issue a challenge to
 another skexie, or where the skexie might discuss treaties, armistices,
 or declarations of war.  The large room is nearly filled by the huge
-table which occupies the room.  The middle of the table has been removed,
+table that occupies the room.  The middle of the table has been removed,
 leaving the table as a large hollow rectangle.  The walls are adorned
 with curtains and tapestries.  This is perhaps the richest room in all
 the skexie palace.  Your most chivalrous and appropriate behavior is
@@ -2027,7 +2027,7 @@ S
 #2698
 The Statue of Rugrat~
   In this room is a monstrous statue of Rugrat the skexie.  Rugrat is
-revered among skexies as the most noble skexie to have ever lived. Rugrat
+revered among skexies as the noblest skexie to have ever lived. Rugrat
 is rumored to be living in the lap of luxury somewhere nearby.  Rugrat
 gained fame and fortune by defeating the Shattenalfen invasion in the
 Year of the Dragon.  Rugrat's fighting techniques are still taught, and
@@ -2204,9 +2204,9 @@ door~
 S
 #2705
 A Skexie Quarters Hallway~
-  This hallway is rather messy.  There is trash and secrant droppings
-everywhere.  There are feathers lying all around the floor.  The hallway
-continues north and south. 
+  This hallway is rather messy.  There is trash and secrant
+droppings everywhere.  There are feathers lying all around the floor. 
+The hallway continues north and south. 
 ~
 64 0 0
 D0
@@ -2220,9 +2220,9 @@ D2
 S
 #2706
 A Skexie Quarters Hallway~
-  This hallway is rather messy.  There is trash and secrant droppings
-everywhere.  There are feathers lying all around the floor.  The hallway
-continues north and south. 
+  This hallway is rather messy.  There is trash and secrant
+droppings everywhere.  There are feathers lying all around the floor. 
+The hallway continues north and south. 
 ~
 64 0 0
 D0
@@ -2236,9 +2236,9 @@ D2
 S
 #2707
 A Skexie Quarters Hallway~
-  This hallway is rather messy.  There is trash and secrant droppings
-everywhere.  There are feathers lying all around the floor.  The hallway
-continues west and east. 
+  This hallway is rather messy.  There is trash and secrant
+droppings everywhere.  There are feathers lying all around the floor. 
+The hallway continues west and east. 
 ~
 64 0 0
 D1
@@ -2252,10 +2252,11 @@ D3
 S
 #2708
 A Skexie Quarters Hallway~
-  This hallway is rather messy.  There are trash and secrant droppings
-everywhere.  There are feathers lying all around the floor.  The hallway
-has an iron door to the north and a wood door to the south, there is a
-swinging door to the east, and a ladder leading up to the storage room. 
+  This hallway is rather messy.  There are trash and secrant
+droppings everywhere.  There are feathers lying all around the floor. 
+The hallway has an iron door to the north and a wood door to the south,
+there is a swinging door to the east, and a ladder leading up to the
+storage room. 
 ~
 64 0 0
 D0
@@ -2355,7 +2356,7 @@ S
 The Skexie Storage Room~
   This large room holds the food stores of the skexies.  There are huge
 barrels of wine, vinegar, flour, wheat, nuts, preserved meats, pickled
-cabbage, and other food stuffs.  The smell of the old food gives the room
+cabbage, and other foodstuffs.  The smell of the old food gives the room
 a particularly nasty scent.  There is one barrel that hides a small
 passage. 
 ~
@@ -2370,7 +2371,7 @@ D5
 0 -1 2708
 E
 barrel~
-  This large barrel hides a passage way. The dust nearby is covered with
+  This large barrel hides a passageway. The dust nearby is covered with
 small humanoid footprints.
 ~
 S
@@ -2419,10 +2420,10 @@ have ever seen before.
 S
 #2714
 A Skexie Quarters Hallway~
-  This hallway is rather messy.  There is trash and secrant droppings
-everywhere.  There are feathers lying all around the floor.  The hallway
-has a wood door to the west and an iron door to the east, the hallway
-continues to the south. 
+  This hallway is rather messy.  There is trash and secrant
+droppings everywhere.  There are feathers lying all around the floor. 
+The hallway has a wood door to the west and an iron door to the east, the
+hallway continues to the south. 
 ~
 64 0 0
 D0
@@ -2468,10 +2469,10 @@ door~
 S
 #2717
 A Skexie Quarters Hallway~
-  This hallway is rather messy.  There is trash and secrant droppings
-everywhere.  There are feathers lying all around the floor. The hallway
-has a wood door to the west and an iron door to the east, the hallway
-continues to the south. 
+  This hallway is rather messy.  There is trash and secrant
+droppings everywhere.  There are feathers lying all around the floor. The
+hallway has a wood door to the west and an iron door to the east, the
+hallway continues to the south. 
 ~
 64 0 0
 D0
@@ -2519,7 +2520,7 @@ S
 A Skexie Quarters Hallway~
   This hallway is rather messy.  There are trash and secrant droppings
 everywhere.  There are feathers lying all around the floor.  The hallway
-has a wood door to the west, and an iron door to the east. 
+has a wooden door to the west, and an iron door to the east. 
 ~
 64 0 0
 D0
@@ -2567,9 +2568,9 @@ door~
 S
 #2723
 A Skexie Quarters Hallway~
-  This hallway is rather messy.  There are trash and secrant droppings
-everywhere.  There are feathers lying all around the floor.  The hallway
-continues north and south. 
+  This hallway is rather messy.  There are trash and secrant
+droppings everywhere.  There are feathers lying all around the floor. 
+The hallway continues north and south. 
 ~
 64 0 0
 D0
@@ -2583,7 +2584,7 @@ D2
 S
 #2724
 A Skexie Quarters Hallway~
-  This hallway is rather messy.  There is trash and secrant droppings
+  This hallway is rather messy.  There are trash and secrant droppings
 everywhere.  There are feathers lying all around the floor.  There is a
 metal door to the north, a wooden door to the west, and an iron door to
 the east.  There are signs on the doors to the west and east. 
@@ -2666,9 +2667,9 @@ the Skexies.
 S
 #2727
 The Skexie Maidens' Chambers Entryway~
-  This is the entrance to the chambers of the skexie maidens.  The
-passages west and east lead to the chambers.  There is a picture on the
-wall here with some poorly done embroidery. 
+  This is the entrance to the chambers of the skexie maidens.
+The passages west and east lead to the chambers.  There is a picture on
+the wall here with some poorly done embroidery. 
 ~
 64 0 0
 D1
@@ -2687,7 +2688,7 @@ S
 #2728
 The Skexie Maidens' Hallway~
   The hallway ends here, with doors to the north and south.  There
-nothing particularly interesting here otherwise except the usual
+is nothing particularly interesting here otherwise except the usual
 feathers.  In general, the skexie females seem a bit more concerned about
 hygiene than the males, so it is a bit cleaner here than in other parts
 of the palace. 
@@ -2816,7 +2817,7 @@ have a theme, and no two are alike.
 E
 instruments~
   These are used for grooming the feathers of the Skexie maidens.  Some
-of them look rather painful.  Some have pointed teethlike combs, others
+of them look rather painful.  Some have pointed teeth like combs, others
 are somewhat like brushes. These grooming instruments have been passed
 down for generations.
 They show a great deal of use. After all, the maidens need all the
@@ -2868,9 +2869,10 @@ murky waters.  From below, you hear the stirring of a hungry beast!
 S
 #2735
 Inside a Skexie Fireplace~
-  This is the inside of a huge fireplace.  Tucked deep in one corner, not
-visible from the outside, is a small hole about two feet in diameter.  In
-the soot you see the tracks of a humanoid.  Someone lives down there! 
+  This is the inside of a huge fireplace.  Tucked deep in one
+corner, not visible from the outside, is a small hole about two feet in
+diameter.  In the soot you see the tracks of a humanoid.  Someone lives
+down there! 
 ~
 64 0 0
 D1
@@ -3192,3 +3194,4 @@ M 0     2660     21     2732    ; the Skexie Maiden
 M 0     2660     21     2733    ; the Skexie Maiden
 M 0     2660     21     2733    ; the Skexie Maiden
 S
+
