@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:46 $
-*  $Revision: 1.24 $
+*  $Date: 1997/06/07 02:07:41 $
+*  $Revision: 1.25 $
 */
 #include "config.h"
 
@@ -67,6 +67,12 @@ int pet_shops(struct room_data* targ, struct char_data *ch,
 	return(TRUE);
     } else if (cmd==56) {	/* Buy */
     
+	if(!IS_PC(ch))
+	{
+	    send_to_char("Not in my store!\n\r", ch);
+	    return TRUE;
+	}
+
 	argument = one_argument((char *)arg, buf);
 	only_argument(argument, pet_name);
 	/* Pet_Name is for later use when I feel like it */
