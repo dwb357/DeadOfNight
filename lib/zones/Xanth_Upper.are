@@ -188,7 +188,7 @@ the acid dragon~
 The acid dragon lurks in the shadows.
 ~
 Steams rises from the acid dragon nostrils as you peer into his yellow
-eyes. Acid oozes from underneath his scales, rusting your armor.
+eyes.  Acid oozes from underneath his scales, rusting your armor.
 ~
 4194338 0 -1000 A 4
 45 -20 -20 45d8+1383 5d8+23
@@ -262,7 +262,7 @@ a weakened warrior~
 A bloody adventurer crawls in the dirt begging for help.
 ~
 This brave soul looks like was once a valiant knight, he is mangled
-beyond   belief. He has a horrified look in his eyes and seems utterly
+beyond belief.  He has a horrified look in his eyes and seems utterly
 speechless.
 ~
 35 0 900 L 1
@@ -287,7 +287,7 @@ the Purple Spotted Snorklewacker~
 A huge grotesque beast is enraged by your presence!
 ~
 This beast has dark purple skin with a scaly texture, large yellow spots
-of many different sizes cover its flesh. It has four huge eyes at the
+of many different sizes cover its flesh.  It has four huge eyes at the
 center of its head making you unable to hide from it.
 ~
 32807 1073741952 -1000 L 4
@@ -370,13 +370,13 @@ limb druid high guildguard~
 A stout limb~
 A stout limb blocks your way.
 ~
-A thick limb with long leafy branches blocks your way along the tree. The
-bark looks a little bit smoother than the rest of the tree, and it sways
-slightly against the breeze.
+A thick limb with long leafy branches blocks your way along the tree. 
+The bark looks a little bit smoother than the rest of the tree, and it
+sways slightly against the breeze.
 ~
 3 0 0 A 4
 50 -20 -20 50d8+1721 5d8+28
-0 0
+-1 0 0 48
 7 7 0
 P
 blocker guild west druid
@@ -504,7 +504,7 @@ A
 #6425
 staff magi~
 a staff of the magi~
-A wicked looking staff, with a huge, pulsating crystal atop it rests
+A wicked looking staff, with a huge, pulsating crystal atop it rests.
 here.
 ~
 ~
@@ -544,9 +544,9 @@ A
 #ROOMS
 #6432
 Sandy Beach~
-  You see many footprints in the sand leading off in all
-directions. You see a glow through the trees.  You must be the only
-one to have survived the shipwreck, for you see no one else in sight. 
+  You see many footprints in the sand leading off in all directions.  You
+see a glow through the trees.  You must be the only one to have survived
+the shipwreck, for you see no one else in sight. 
 ~
 51 0 0
 D3
@@ -555,10 +555,10 @@ D3
 0 -1 6433
 S
 #6433
-Near some trees~
+Near Some Trees~
   You are next to some tall skinny trees with odd looking fruit hanging
-from its branches.  You see a peculiar looking trail to your north,
-and a glowing light from that direction as well. 
+from its branches.  You see a peculiar looking trail to your north, and a
+glowing light from that direction as well. 
 ~
 51 0 0
 D0
@@ -572,9 +572,9 @@ D1
 S
 #6434
 Strange Path~
-  You are walking between odd looking trees, you see the beach off
-to your south.  A weird glow is coming directly north of you, you
-hear a strange humming sound. 
+  You are walking between odd looking trees, you see the beach off to
+your south.  A weird glow is coming directly north of you, you hear a
+strange humming sound. 
 ~
 51 0 0
 D0
@@ -588,10 +588,10 @@ D2
 S
 #6435
 The Magical Barrier~
-  You are in front of a scorched line of earth that runs east and
-west for miles on end.  You see a small bird fly into the barrier and
-it is reduced to an oily stain that soon falls to the ground.  As a
-matter of fact there seem to be many oily stains if you look closely. 
+  You are in front of a scorched line of earth that runs east and west
+for miles on end.  You see a small bird fly into the barrier and it is
+reduced to an oily stain that soon falls to the ground.  As a matter of
+fact there seem to be many oily stains if you look closely. 
 ~
 49 512 2
 D0
@@ -613,9 +613,9 @@ D3
 0 -1 6435
 S
 #6436
-A Swirling Chaotic plane~
+A Swirling Chaotic Plane~
   The wind blows in gusts that nearly make you fall and it is desolate
-for miles around.  Strange bee-like creatures BUZZ!  your ears in
+for miles around.  Strange bee-like creatures BUZZ! in your ears with
 sounds that you swear sound like BEWARE!? 
 ~
 49 512 2
@@ -640,9 +640,9 @@ D3
 0 -1 6441
 S
 #6437
-A Swirling Chaotic plane~
+A Swirling Chaotic Plane~
   The wind blows at speeds that cut right through you.  You hear a
-strange humming noise through all the chaos.  Can all this be real? Is
+strange humming noise through all the chaos.  Can all this be real?  Is
 this really happening? 
 ~
 49 512 0
@@ -684,10 +684,10 @@ D3
 0 -1 6437
 S
 #6439
-A Swirling Chaotic plane~
-  You are tossed and turned every which way, and it is very hard to
-stay oriented in your actual location.  Can all this be real or is
-it some sort of dream or NIGHTMARE? 
+A Swirling Chaotic Plane~
+  You are tossed and turned every which way, and it is very hard to stay
+oriented in your actual location.  Can all this be real or is it some
+sort of dream or NIGHTMARE? 
 ~
 49 512 2
 D0
@@ -708,10 +708,10 @@ D3
 0 -1 6444
 S
 #6440
-A Swirling Chaotic plane~
-  The wind howls around you like a pack of wolves, dirt blows in
-your eyes making it hard to see.  You wonder to yourself where is
-this place?  No legends can you recall of such a world. 
+A Swirling Chaotic Plane~
+  The wind howls around you like a pack of wolves, dirt blows in your
+eyes making it hard to see.  You wonder to yourself where is this place? 
+No legends can you recall of such a world. 
 ~
 49 512 2
 D0
@@ -728,10 +728,10 @@ D3
 0 -1 6436
 S
 #6441
-A Swirling Chaotic plane~
-  The wind is blowing so hard you can barely stand.  Your only concern
-is to get some sort of relief from this shear MADNESS!  You see some
-trees in the distance which may be your only salvation. 
+A Swirling Chaotic Plane~
+  The wind is blowing so hard you can barely stand.  Your only concern is
+to get some sort of relief from this shear MADNESS!  You see some trees
+in the distance which may be your only salvation. 
 ~
 49 512 2
 D0
@@ -750,10 +750,10 @@ S
 #6442
 Nearing a Huge Hypno-Gourd~
   You are getting near a huge Hypno-gourd where the winds swirl around
-you and straight down into it.  It looks as if the fabric of the
-earth opened wide and swallowed this land.  You sense the presence
-of evil from this gorde and it makes you feel cold inside, it feels
-as if something is trying to control your mind. 
+you and straight down into it.  It looks as if the fabric of the earth
+opened wide and swallowed this land.  You sense the presence of evil from
+this gorde and it makes you feel cold inside, it feels as if something is
+trying to control your mind. 
 ~
 49 512 2
 D0
@@ -794,9 +794,9 @@ D1
 S
 #6444
 Edge of the Cliff!~
-  Watch your Step!  You are looking over the edge of a rocky cliff,
-as you look down all you see is darkness.  You drop a rock over the
-edge but never hear it hit bottom. 
+  Watch your Step!  You are looking over the edge of a rocky cliff, as
+you look down all you see is darkness.  You drop a rock over the edge but
+never hear it hit bottom. 
 ~
 49 512 2
 D0
@@ -815,16 +815,16 @@ S
 #6445
 Mid-air~
   You are flying above a great chasm of total darkness.  All is well
-until your leg is suddenly grabbed and you are pulled into the depths
-of the chasm below, making yourself dinner for whatever great beast
-that has pulled you down. 
+until your leg is suddenly grabbed and you are pulled into the depths of
+the chasm below, making yourself dinner for whatever great beast that has
+pulled you down. 
 ~
 49 516 8
 S
 #6446
 Edge of a Cliff!~
-  You are at the Edge of a cliff and you can't seem to see any land
-on the other side.  All you see below is total darkness. 
+  You are at the Edge of a cliff and you can't seem to see any land on
+the other side.  All you see below is total darkness. 
 ~
 49 512 2
 D0
@@ -845,11 +845,11 @@ D5
 0 -1 6493
 S
 #6447
-Next to a Grove of trees.~
-  You are nearing a grove of huge trees, you could swear you heard one
-of them make a noise, but you figure it's your imagination getting
-the best of you.  This surely has been an adventure but you feel it
-is far from being over. 
+Next to a Grove of Trees.~
+  You are nearing a grove of huge trees, you could swear you heard one of
+them make a noise, but you figure it's your imagination getting the best
+of you.  This surely has been an adventure but you feel it is far from
+being over. 
 ~
 49 512 2
 D0
@@ -871,9 +871,9 @@ D3
 S
 #6448
 Through the Trees~
-  You are making your way through some very LARGE trees.  They seem
-to be moving or maybe its your imagination?  You could even swear
-you heard one of them speak. 
+  You are making your way through some very LARGE trees.  They seem to be
+moving or maybe its your imagination?  You could even swear you heard one
+of them speak. 
 ~
 49 516 2
 D0
@@ -891,10 +891,10 @@ D3
 S
 #6449
 Middle of a Grove~
-  You are standing in a small grove of trees.  These towering
-feats of nature make you aware of just how mortal you really are.
-You hear weird noises all about and try to make them out but they
-are not audible enough for you to make out any distinguishing sounds. 
+  You are standing in a small grove of trees.  These towering feats of
+nature make you aware of just how mortal you really are.  You hear weird
+noises all about and try to make them out but they are not audible enough
+for you to make out any distinguishing sounds. 
 ~
 49 512 2
 D0
@@ -916,9 +916,9 @@ D3
 S
 #6450
 The Lair of Arachnos~
-  You are on a Swirling Chaotic plane, you seem to get a sense of
-deja-vu as if you have been here before.  You think to yourself
-'Nahh it couldn't be!?  ' 
+  You are on a Swirling Chaotic plane, you seem to get a sense of deja-vu
+as if you have been here before.  You think to yourself 'Nahh it couldn't
+be!?'. 
 ~
 49 576 2
 D1
@@ -931,10 +931,10 @@ D5
 0 -1 6451
 S
 #6451
-A Swirling Chaotic plane~
-  A Chaotic plane of madness!  You get a strange sense of deja-vu
-like you are in some sort of bad dream!  The wind blows you hard and
-keeps you constantly off balance. 
+A Swirling Chaotic Plane~
+  A Chaotic plane of madness!  You get a strange sense of deja-vu like
+you are in some sort of bad dream!  The wind blows you hard and keeps you
+constantly off balance. 
 ~
 49 2624 2
 D0
@@ -956,8 +956,8 @@ D5
 S
 #6452
 YOUR WORST NIGHTMARE!~
-  You are in the lair of The Purple Spotted Snorklewacker!  It is
-all of your worst nightmares rolled in to one HORRIBLE creature! 
+  You are in the lair of The Purple Spotted Snorklewacker!  It is all of
+your worst nightmares rolled in to one HORRIBLE creature! 
 ~
 49 580 2
 D4
@@ -967,9 +967,9 @@ D4
 S
 #6453
 The Grove~
-  You are in a grove where the grass is very plush, there is a
-slight breeze blowing here.  You hear the sounds of people singing
-and frolicking. 
+  You are in a grove where the grass is very plush, there is a slight
+breeze blowing here.  You hear the sounds of people singing and
+frolicking. 
 ~
 49 512 2
 D0
@@ -987,9 +987,9 @@ D3
 S
 #6454
 The Grove~
-  You are standing in a lush grove surrounded by huge trees, you hear
-the sounds of laughing and general horsing around.  Could all this
-be real or is it just some strange dream? 
+  You are standing in a lush grove surrounded by huge trees, you hear the
+sounds of laughing and general horsing around.  Could all this be real or
+is it just some strange dream? 
 ~
 49 512 2
 D0
@@ -1030,10 +1030,9 @@ D3
 S
 #6456
 Where the Grass isn't so Green~
-  You are standing in an area where the grass seems a little
-discolored, you could say it even looks a little burned.  To your
-west the whole area looks as if a huge fire had once been and the
-land has yet to recover. 
+  You are standing in an area where the grass seems a little discolored,
+you could say it even looks a little burned.  To your west the whole area
+looks as if a huge fire had once been and the land has yet to recover. 
 ~
 49 512 0
 D1
@@ -1051,10 +1050,10 @@ D3
 S
 #6457
 Blackened Field~
-  You are in a spot in the grove where there is no sign of life,
-burned grass and strewn rocks lie all around you.  It looks as if
-there has been some sort of great fire here but it was cut short
-before any damage had been done to the rest of the grove. 
+  You are in a spot in the grove where there is no sign of life, burned
+grass and strewn rocks lie all around you.  It looks as if there has been
+some sort of great fire here but it was cut short before any damage had
+been done to the rest of the grove. 
 ~
 49 512 2
 D0
@@ -1076,9 +1075,9 @@ D3
 S
 #6458
 Base of Acid Hill~
-  You are the base of a hill oozing acid from the seams, Your armor
-rusts a little as a spew of acid sprays you.  You feel very frightened
-at the sight of this hill.  Everything within 20 feet of it is dead! 
+  You are the base of a hill oozing acid from the seams, Your armor rusts
+a little as a spew of acid sprays you.  You feel very frightened at the
+sight of this hill.  Everything within 20 feet of it is dead! 
 ~
 49 512 2
 D1
@@ -1094,9 +1093,9 @@ S
 Climbing Acid Hill~
   You are climbing up this very steep incline and it is hard to get a
 foot hold on these loose and melted rocks.  You are afraid to touch
-anything with your bare hands in fear of getting this highly toxic
-acid on them.  Your only protection is your armor which seems to have
-lost some of its luster. 
+anything with your bare hands in fear of getting this highly toxic acid
+on them.  Your only protection is your armor which seems to have lost
+some of its luster. 
 ~
 49 516 2
 D4
@@ -1110,9 +1109,9 @@ D5
 S
 #6460
 Atop Acid Hill~
-  You are at the highest point of Acid Hill, everything within 20
-feet of this place is either dead or blackened.  The thought of what
-monsters must live here makes you shiver uncomfortably. 
+  You are at the highest point of Acid Hill, everything within 20 feet of
+this place is either dead or blackened.  The thought of what monsters
+must live here makes you shiver uncomfortably. 
 ~
 49 512 2
 D0
@@ -1138,8 +1137,8 @@ D5
 S
 #6461
 Northern Edge of Acid Hill~
-  You are at the northern most point of Acid Hill, everything within
-20 feet of this place is dead and blackened. 
+  You are at the northern most point of Acid Hill, everything within 20
+feet of this place is dead and blackened. 
 ~
 49 512 2
 D2
@@ -1149,9 +1148,9 @@ D2
 S
 #6462
 Southern Edge of Acid Hill~
-  You are at the southern most point of Acid Hill, this place smells
-of sulphur and the air makes you want to cough.  To the south you
-can make out the outline of what looks like a castle. 
+  You are at the southern most point of Acid Hill, this place smells of
+sulphur and the air makes you want to cough.  To the south you can make
+out the outline of what looks like a castle. 
 ~
 49 512 2
 D0
@@ -1161,9 +1160,9 @@ D0
 S
 #6463
 Eastern Edge of Acid Hill~
-  You are on the Eastern plateau of Acid Hill, the smell here makes
-you feel extremely sick.  It's either that or the terrible fear of
-death that you can't seem to shake. 
+  You are on the Eastern plateau of Acid Hill, the smell here makes you
+feel extremely sick.  It's either that or the terrible fear of death that
+you can't seem to shake. 
 ~
 49 512 2
 D3
@@ -1173,9 +1172,9 @@ D3
 S
 #6464
 Western Edge of Acid Hill~
-  You are at the Western most point of Acid Hill, you see an opening
-in the earth to the north.  Strange breathing noises can be heard
-from inside the opening. 
+  You are at the Western most point of Acid Hill, you see an opening in
+the earth to the north.  Strange breathing noises can be heard from
+inside the opening. 
 ~
 49 512 2
 D0
@@ -1189,8 +1188,8 @@ D1
 S
 #6465
 A Large Cave~
-  You are in the Cave of the Acid Dragon, it is a fierce beast that
-is as vicious and deadly as the fire it breathes! 
+  You are in the Cave of the Acid Dragon, it is a fierce beast that is as
+vicious and deadly as the fire it breathes! 
 ~
 49 521 2
 D2
@@ -1200,10 +1199,10 @@ D2
 S
 #6466
 Grassy Knoll~
-  You are on a grassy knoll where the Centaurs graze and the grass
-has direct sunlight, unobstructed by the huge trees that surround
-the grove.  The Centaurs do not seem to mind your presence but still
-continue to eye you cautiously. 
+  You are on a grassy knoll where the Centaurs graze and the grass has
+direct sunlight, unobstructed by the huge trees that surround the grove. 
+The Centaurs do not seem to mind your presence but still continue to eye
+you cautiously. 
 ~
 49 512 2
 D0
@@ -1225,9 +1224,9 @@ D3
 S
 #6467
 The Grove~
-  You are standing in the Grove.  Everything here seems so peaceful
-and tranquil you feel as if you would not mind spending the rest of
-your life here...  on second thought, you may have too! 
+  You are standing in the Grove.  Everything here seems so peaceful and
+tranquil you feel as if you would not mind spending the rest of your life
+here... on second thought, you may have too! 
 ~
 49 512 0
 D0
@@ -1249,9 +1248,9 @@ D3
 S
 #6468
 The Grove~
-  You are in a part of the grove that inclines slightly to the north,
-it is very peaceful here...  not too cold, not to hot, everything
-seems perfect.  Maybe things seem a little too perfect perhaps? 
+  You are in a part of the grove that inclines slightly to the north, it
+is very peaceful here... not too cold, not to hot, everything seems
+perfect.  Maybe things seem a little too perfect perhaps? 
 ~
 49 512 2
 D0
@@ -1273,11 +1272,11 @@ D3
 S
 #6469
 By a Stream~
-  You are next to the most beautiful stream you have ever laid your
-eyes upon.  The fish in the stream seem to jump right into your hands
-begging to be caught.  You hear a strange instrument being played
-but can't make out the general direction of the music, it sounds as
-if it is coming directly from the water. 
+  You are next to the most beautiful stream you have ever laid your eyes
+upon.  The fish in the stream seem to jump right into your hands begging
+to be caught.  You hear a strange instrument being played but can't make
+out the general direction of the music, it sounds as if it is coming
+directly from the water. 
 ~
 49 512 2
 D0
@@ -1295,11 +1294,10 @@ D3
 S
 #6470
 Under a GIGANTIC Tree~
-  You are underneath the limbs of the biggest tree you have ever
-seen. Its majestic beauty leaves you in awe as it creaks and groans
-as the wind sways it back and forth.  Every once in a while you hear
-a voice, could it be the trees?  We all know trees can't talk, or
-can they? 
+  You are underneath the limbs of the biggest tree you have ever seen.
+Its majestic beauty leaves you in awe as it creaks and groans as the wind
+sways it back and forth.  Every once in a while you hear a voice, could
+it be the trees?  We all know trees can't talk, or can they? 
 ~
 49 512 2
 D0
@@ -1325,9 +1323,9 @@ D4
 S
 #6471
 Climbing a GIGANTIC Tree!~
-  You struggle to get a foothold on the huge bark of this tree.
-You look down and you feel your heart race in excitement!  A fall
-from this height would certainly result in certain death. 
+  You struggle to get a foothold on the huge bark of this tree.  You look
+down and you feel your heart race in excitement!  A fall from this height
+would certainly result in certain death. 
 ~
 49 516 2
 D4
@@ -1342,9 +1340,9 @@ S
 #6472
 Behind the Waterfall~
   You are behind a spectacular waterfall, it roars with power.  A small
-man is here sitting on a rock playing a flute.  He stops playing a
-second and winks at you as if he knows something you don't, then he
-continues playing a song that gives you a sense of peace inside. 
+man is here sitting on a rock playing a flute.  He stops playing a second
+and winks at you as if he knows something you don't, then he continues
+playing a song that gives you a sense of peace inside. 
 ~
 49 512 2
 D3
@@ -1354,9 +1352,9 @@ D3
 S
 #6473
 Limbs of a GIGANTIC Tree~
-  You are in the limbs of this humongous tree, you see clouds brush
-right below your feet.  The air is very thin at this height and find
-breathing a chore, the ground looks like a tiny speck below. 
+  You are in the limbs of this humongous tree, you see clouds brush right
+below your feet.  The air is very thin at this height and find breathing
+a chore, the ground looks like a tiny speck below. 
 ~
 49 512 2
 D3
@@ -1374,10 +1372,10 @@ D5
 S
 #6474
 Almost to the Top!~
-  Yes you are almost to the top of the monstrous tree.  If you fell
-it would take you at least ten minutes to hit the ground.  You are
-higher than most birds can fly, even the birds would have a little
-high anxiety at this point. 
+  Yes you are almost to the top of the monstrous tree.  If you fell it
+would take you at least ten minutes to hit the ground.  You are higher
+than most birds can fly, even the birds would have a little high anxiety
+at this point. 
 ~
 49 512 2
 D4
@@ -1392,11 +1390,11 @@ S
 #6475
 The Top of the Tree!~
   You are at the top and completely exhausted from the climb.  At this
-high up you can't see the ground because it is obscured by clouds. You
+high up you can't see the ground because it is obscured by clouds.  You
 feel very light headed and it is extremely hard to get a good breath of
 air.  You are frightened to death and your smartest move would to climb
 down as soon as possible or, if you choose, you can hop to that nearby
-cloud. It does look like an easy jump up for you.
+cloud.  It does look like an easy jump up for you.
  
 ~
 49 512 2
@@ -1411,12 +1409,12 @@ D4
 S
 #6476
 Blackened Field~
-  You are amidst a part of scorched earth strewn with lose rocks
-and debris.  A toxic gas seems to roll across this area in a constant
-flow making you feel like you are choking or have something in your
-throat. This area is quite a contrast from the lush grove to your east.
-You see the outline of a darkened hill to your west where strange
-shadows move about it. 
+  You are amidst a part of scorched earth strewn with lose rocks and
+debris.  A toxic gas seems to roll across this area in a constant flow
+making you feel like you are choking or have something in your throat. 
+This area is quite a contrast from the lush grove to your east.  You see
+the outline of a darkened hill to your west where strange shadows move
+about it. 
 ~
 49 516 2
 D2
@@ -1427,10 +1425,10 @@ S
 #6477
 Blackened Field~
   You are amidst a completely dead area void of any natural life,
-unnatural life may be a completely different story.  The area seems
-dead and toxic gases that stream from the shadowy hill to your west
-make you feel like you are choking.  This area is quite a contrast
-from the lush grove to your east. 
+unnatural life may be a completely different story.  The area seems dead
+and toxic gases that stream from the shadowy hill to your west make you
+feel like you are choking.  This area is quite a contrast from the lush
+grove to your east. 
 ~
 49 516 -1 50 6478 1 2
 D0
@@ -1439,10 +1437,10 @@ D0
 0 -1 6457
 S
 #6478
-You stumble in to a camp of Rogues!~
-  You have wandered into a camp of rogues who are sitting next to a
-camp fire roasting what looks like what is left of a centaur.  If I
-were you I wouldn't hang around too long you may be the main course! 
+You Stumble in to a Camp of Rogues!~
+  You have wandered into a camp of rogues who are sitting next to a camp
+fire roasting what looks like what is left of a centaur.  If I were you I
+wouldn't hang around too long you may be the main course! 
 ~
 49 516 2
 D0
@@ -1451,10 +1449,10 @@ D0
 0 -1 6457
 S
 #6479
-A small pond~
+A Small Pond~
   You are standing next to a small pond where the Centaurs talk of the
-legendary Unicorn that comes to bath.  Many have seen it yet legend
-also says you must be pure of heart and soul to catch such a beast. 
+legendary Unicorn that comes to bath.  Many have seen it yet legend also
+says you must be pure of heart and soul to catch such a beast. 
 ~
 49 512 2
 D0
@@ -1475,11 +1473,11 @@ D3
 0 -1 6467
 S
 #6480
-Wading in the pond~
-  You stand here wading your blistered feet in the cool clear waters
-of the pond.  You notice some strange splashing about in the water
-but can't seem to make an image out.  A white blur catches your eye
-every now and then but nothing distinguishing. 
+Wading in the Pond~
+  You stand here wading your blistered feet in the cool clear waters of
+the pond.  You notice some strange splashing about in the water but can't
+seem to make an image out.  A white blur catches your eye every now and
+then but nothing distinguishing. 
 ~
 49 512 -1 60 6481 1 2
 D3
@@ -1488,10 +1486,10 @@ D3
 0 -1 6479
 S
 #6481
-You spot the Unicorn!~
-  The legend crosses your mind and makes you question how pure your
-soul is.  You remember the beast will not be seen again by you unless
-your heart and soul are pure! 
+You Spot the Unicorn!~
+  The legend crosses your mind and makes you question how pure your soul
+is.  You remember the beast will not be seen again by you unless your
+heart and soul are pure! 
 ~
 49 512 2
 D3
@@ -1501,9 +1499,9 @@ D3
 S
 #6482
 The Grove~
-  You are standing amidst beautiful scenery, everything is so
-tranquil. It is everything you feel heaven should be like, the Centaurs
-play and frolic in the nearby stream and graze in the grove. 
+  You are standing amidst beautiful scenery, everything is so tranquil. 
+It is everything you feel heaven should be like, the Centaurs play and
+frolic in the nearby stream and graze in the grove. 
 ~
 49 512 2
 D0
@@ -1521,10 +1519,9 @@ D3
 S
 #6483
 Northwest Corner of the Grove~
-  You are the north western part of this lush grove, a cool breeze
-blows by you.  This looks like a good place to relax and maybe set
-up camp for the night, but who knows what dangers may lie when the
-sun goes down. 
+  You are the north western part of this lush grove, a cool breeze blows
+by you.  This looks like a good place to relax and maybe set up camp for
+the night, but who knows what dangers may lie when the sun goes down. 
 ~
 49 512 2
 D2
@@ -1556,9 +1553,9 @@ S
 #6485
 East Mustering Ground~
   Dust flies all about you making your eyes tear, the hooves of the
-Centaurs beat the ground rhythmically as they prove their strength. The
-Chief keeps a close eye on every battle and keeps his best champion
-by his side. 
+Centaurs beat the ground rhythmically as they prove their strength.  The
+Chief keeps a close eye on every battle and keeps his best champion by
+his side. 
 ~
 49 512 2
 D2
@@ -1604,11 +1601,11 @@ D1
 0 -1 6466
 S
 #6488
-A Swirling Chaotic plane~
-  You are a stranger to this land but keep getting a deep sense
-of deja-vu.  The winds howl and blow in your face making it very
-disorienting.  You wonder how you got here and what strange forces
-must be behind all this madness?! 
+A Swirling Chaotic Plane~
+  You are a stranger to this land but keep getting a deep sense of
+deja-vu.  The winds howl and blow in your face making it very
+disorienting.  You wonder how you got here and what strange forces must
+be behind all this madness?! 
 ~
 49 512 2
 D0
@@ -1625,12 +1622,11 @@ D3
 0 -1 6492
 S
 #6489
-A Swirling Chaotic plane~
-  The wind swirls around you and small tornadoes form in the dust,
-you wonder where you are and most important how you get back home.
-You have never heard of these lands and they are uncharted on any
-of your maps.  You look to the heavens and notice there are two suns
-obscured by clouds. 
+A Swirling Chaotic Plane~
+  The wind swirls around you and small tornadoes form in the dust, you
+wonder where you are and most important how you get back home.  You have
+never heard of these lands and they are uncharted on any of your maps. 
+You look to the heavens and notice there are two suns obscured by clouds. 
 ~
 49 512 2
 D1
@@ -1647,12 +1643,12 @@ D3
 0 -1 6491
 S
 #6490
-Inside a Crude shelter~
-  You are in a crude shelter that is falling apart, there are bones
-here that resemble human bones?!  This makes your heart race, obviously
-you are not the first adventurer to stumble across this strange land.
-The limbs of the bones are crushed and picked clean of any meat,
-hopefully you will be luckier than him. 
+Inside a Crude Shelter~
+  You are in a crude shelter that is falling apart, there are bones here
+that resemble human bones?!  This makes your heart race, obviously you
+are not the first adventurer to stumble across this strange land.  The
+limbs of the bones are crushed and picked clean of any meat, hopefully
+you will be luckier than him. 
 ~
 49 512 2
 D3
@@ -1661,7 +1657,7 @@ D3
 0 -1 6489
 S
 #6491
-A Swirling Chaotic plane~
+A Swirling Chaotic Plane~
   You are a stranger in an even stranger land, you try to make out
 your coordinates but as you look skyward you notice two suns halfway
 obscured by black smoky clouds.  You get a strange sense of deja-vu as
@@ -1678,11 +1674,11 @@ D2
 0 -1 6492
 S
 #6492
-A Swirling Chaotic place~
+A Swirling Chaotic Place~
   The winds swirl about your feet making small dust tornadoes on the
-ground.  You are still a little woozie from the boat ride and feel
-very disoriented with all this wind blowing your face.  You look sky
-wards and see two suns obscured by smoky black clouds. 
+ground.  You are still a little woozie from the boat ride and feel very
+disoriented with all this wind blowing your face.  You look sky wards and
+see two suns obscured by smoky black clouds. 
 ~
 49 512 0
 D0
@@ -1700,10 +1696,9 @@ D2
 S
 #6493
 A Small Ledge~
-  You are standing on a small ledge that seems a little more stable
-than it looks, a dark cave is to your east but it is too dark to
-see into it.  You look over the edge of the ledge and you can see no
-bottom. 
+  You are standing on a small ledge that seems a little more stable than
+it looks, a dark cave is to your east but it is too dark to see into it. 
+You look over the edge of the ledge and you can see no bottom. 
 ~
 49 512 0
 D1
@@ -1722,9 +1717,8 @@ S
 #6494
 Rock Troll's lair~
   You are in the cave of a Troll that is not very polite to unexpected
-guests.  He loves to feast on human flesh and by the scattered bones
-that clutter the cave he would have no qualms about adding you to
-the menu. 
+guests.  He loves to feast on human flesh and by the scattered bones that
+clutter the cave he would have no qualms about adding you to the menu. 
 ~
 49 580 0
 D3
@@ -1734,13 +1728,13 @@ D3
 S
 #6495
 Descending the Gorde~
-  You are descending a shear cliff wall, your foothold seems stable
-but the high winds rushing into the gorde could make you lose your
-balance easily.  You look down into the darkness and see the clouds
-circling in a whirlpool fashion.  You think to yourself if this is a
-smart move, you can still get out from this point but any lower and
-it may not be possible.  You sense great evil from the depths and it
-makes you feel cold inside. 
+  You are descending a shear cliff wall, your foothold seems stable but
+the high winds rushing into the gorde could make you lose your balance
+easily.  You look down into the darkness and see the clouds circling in a
+whirlpool fashion.  You think to yourself if this is a smart move, you
+can still get out from this point but any lower and it may not be
+possible.  You sense great evil from the depths and it makes you feel
+cold inside. 
 ~
 49 580 2
 D4
@@ -1753,8 +1747,13 @@ D5
 0 -1 6400
 S
 #6496
-On a limb~
-description
+On a Limb~
+  The wafting scents from further down this limb are easily detected
+here, with a second set of scents from the immediate surrounds.  These
+are easily noticible by their acrid nature.  The plants appear poised,
+facing the eastern side of the branch.  A hanging limb here apears poised
+like the plants, almost seeming watching the east direction attently, not
+likely to allow just anyone, or anything for that matter, past.
 ~
 49 580 3
 D1
@@ -1767,8 +1766,14 @@ D3
 0 0 6497
 S
 #6497
-Out on a limb~
-description
+Out on a Limb~
+  The smell of herbs, flowers and ripe fruits fills the air of this lush
+branch high in the tree.  Exceptionally large leaves lie out flat to form
+natural tables upon which many kinds of reagents and the wooden brewing
+equipment are placed.  These are apprently owned by the old man who
+practices his druidic arts here.  The old man breaks off from what he
+appears to have thought was a inspiring conversation with a piece of moss
+and a small fern, to see what it is you are after.
 ~
 49 580 3
 D1
