@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/01/23 07:29:39 $
-#  $Revision: 1.75 $
+#  $Date: 1999/01/24 07:15:41 $
+#  $Revision: 1.76 $
 #
 
 #gc=true
@@ -317,7 +317,7 @@ spell_glue.o: spell_glue.cc spell_glue.inc
 vpath %.o	$(OBJDIR)
 vpath %		$(OBJDIR)
 
-$(OBJDIR)/%.o:	%.cc system.h
+$(OBJDIR)/%.o:	%.cc system.h $(OBJDIR)
 	$(CXX) -c -o $@ $(CPPFLAGS) $(CXXFLAGS) $<
 	@$(CXX) -MM $(CPPFLAGS) $(CXXFLAGS) $< | \
 		sed -e 's/\(.*:\)/$(OBJDIR)\/&/' > $(OBJDIR)/$*.d
