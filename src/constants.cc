@@ -5,8 +5,8 @@
 * Copyright 1995-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:01:04 $
-*  $Revision: 1.92 $
+*  $Date: 2002/10/26 02:03:33 $
+*  $Revision: 1.93 $
 ************************************************************************* */
 
 #include "system.h"
@@ -896,6 +896,7 @@ const char* player_bits[] = {
     "NOTITLE",
     "UID",
     "ANON",
+    "SAY-IC" 
     "\n"
 };
 
