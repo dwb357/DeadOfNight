@@ -1,10 +1,14 @@
 			 ** IMMORTAL MOTD **
-			      2 Mar 1998
+			      5 Mar 1998
 
-1.  As you may have noticed, there's now an immortal motd in addition
+1.  The new siteban command is fully in place now.  Try help siteban
+    for more information.  What it boils down to is we have much more
+    control over banning sites/people from sites.
+
+2.  As you may have noticed, there's now an immortal motd in addition
     to the normal mortal version.
 
-2.  wizlock has been split into 2 separate commands wizlock which sets
+3.  wizlock has been split into 2 separate commands wizlock which sets
     the trust necessary to enter the game (wizlock #, wizlock on,
     wizlock off)  Site bans are now maintained by the siteban command.
     And sitebans for specific sites (those without a * in them) should

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/03 23:59:09 $
-*  $Revision: 1.68 $
+*  $Date: 1998/03/04 05:28:11 $
+*  $Revision: 1.69 $
 */
 
 #include "config.h"
@@ -42,6 +42,7 @@
 #include "timers.h"
 #include "CAliases.h"
 #include "textfiles.h"
+#include "siteban.h"
 
 inline int STATE(descriptor_data* d)
 {
@@ -437,15 +438,21 @@ void set_connected(descriptor_data* d, int state)
 	break;
 
     case CON_AUTH:
-	if(AUTH_PLAYER == 0 || player_count <= 0)
+	if(BanCheck(d, checkCreate))
+	{
+	    SEND_TO_Q("Your site has been banned.\n\r", d);
+	    state = CON_DISCONNECT;
+	}
+	else if(AUTH_PLAYER == 0 || player_count <= 0)
 	{
 	    create_player(d->character);
 	    return;
 	}
-
-	d->auth_state = NEWBIE_CHANCES;
-
-	request_auth(d);
+	else
+	{
+	    d->auth_state = NEWBIE_CHANCES;
+	    request_auth(d);
+	}
 	break;
 
     case CON_MOTD:
@@ -455,6 +462,7 @@ void set_connected(descriptor_data* d, int state)
     case CON_IMOTD:
 	state = show_imotd(d);
 	break;
+
     }
 
     if(state >= 0 && state <= CON_GREETING)
@@ -589,6 +597,11 @@ void nanny_password(struct descriptor_data* d, const char* arg)
     else if(GET_TRUST(d->character) < WizLock)
     {
 	SEND_TO_Q("\n\rThe game is locked.  Please try again later.\n\r", d);
+	set_connected(d, CON_DISCONNECT);
+    }
+    else if(BanCheck(d, checkLogin))
+    {
+	SEND_TO_Q("Your site has been banned.\n\r", d);
 	set_connected(d, CON_DISCONNECT);
     }
     else
@@ -741,7 +754,7 @@ void create_player(struct char_data* ch)
     else
     {
 	print_log("%s(%s) New Character", 
-		  GET_IDENT(ch), ss_data(ch->hostname));
+		  GET_IDENT(ch), ss_data(ch->desc->hostname));
 
 	ss_free(ch->password);
 	ch->password = ss_make(pwd);

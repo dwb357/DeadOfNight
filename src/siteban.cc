@@ -14,212 +14,404 @@
 #include "siteban.h"
 #include "interp.h"
 
+#include <list.h>
+#include <fstream.h>
+#include <strstream.h>
 
-void do_siteban(struct char_data *ch, char *argument, int cmd)
+class SiteBan : public mem_debug
 {
-    FILE *fp;
-    char *test;
-    int a, length, b, i;
-    char buf[MAX_INPUT_LENGTH];
-
-    /* 4 commands */
-    /* all,  add (place),  list,  rem  (place) */
-
-    /*
-     **  get first piece..
-     */
-
-    argument = one_argument(argument, buf);
-
-    if(SITELOCK)
+public:
+    SiteBan(bool allow, const char* site, const char* name, int trust)
     {
-	if (!*buf) 
+	mAllow = allow;
+	mSite = site ? str_dup(site) : 0;
+	mName = (name && *name) ? str_dup(name) : 0;
+	mTrust = trust;
+    }
+    SiteBan(void)
+    {
+	mAllow = false;
+	mSite = NULL;
+	mName = NULL;
+	mTrust = 0;
+    }
+    SiteBan(const SiteBan& src)
+    {
+	mAllow = src.mAllow;
+	mSite = src.mSite ? str_dup(src.mSite) : 0;
+	mName = src.mName ? str_dup(src.mName) : 0;
+	mTrust = src.mTrust;
+    }
+    ~SiteBan(void)
+    {
+	if(mSite)	FREE(mSite);
+	if(mName)	FREE(mName);
+    }
+
+    static void read(const char* file = BAN_FILE);
+    static void write(const char* file = BAN_FILE);
+    static void writeall(ostream& str, const char* term = "\n");
+    static void kill(void);
+    static bool	allow(CheckBans check,
+		      const char* site,
+		      const char_data* ch);
+
+    static void add(SiteBan* ban);
+    static void remove(const char* site);
+
+    bool allow(void) const {
+	return mAllow;
+    }
+
+private:
+    bool	read(istream& str);
+    bool	write(ostream& str) const;
+
+    bool	applies(const char* site, 
+			const char* name,
+			int trust) const;
+
+    bool	mAllow;		// is this an "allow" as opposed to "deny"
+    char*	mSite;		// site pattern this refers to
+    int		mTrust;		// trust required for match (-1 for new)
+    char*	mName;		// char name to apply
+
+    typedef list<SiteBan*>		ban_list;
+    typedef ban_list::iterator		iterator;
+    typedef ban_list::const_iterator	const_iterator;
+
+    static ban_list	gAllows;
+    static ban_list	gDenies;
+};
+
+SiteBan::ban_list	SiteBan::gAllows;
+SiteBan::ban_list	SiteBan::gDenies;
+
+
+
+//
+// static functions, these are the ones that really do the
+//	majority of the work involved...
+//
+void SiteBan::read(const char* name)
+{
+    ifstream	str(name);
+
+    if(!str.is_open())
+	return;
+
+    while(!str.rdstate())
+    {
+	SiteBan		ban;
+
+	if(ban.read(str))
 	{
-	    send_to_char("siteban {add <host>|rem <host>|list}\n\r", ch);
-	} 
-	else if (is_abbrev(buf, "add")) 
-	{
-	    argument = one_argument(argument,buf);
-	    if (!*buf) 
-	    {
-		send_to_char("Wizlock add <host_name>\n\r", ch);
-		return;
-	    }
-	    length = strlen(buf);
-	    if ((length <= 3) || (length >= 30)) 
-	    {
-		send_to_char("Host is too long or short, please try again\n\r", ch);
-		return;
-	    } 
-	    for( a = 0 ; a < numberhosts ; a++) 
-	    {
-		if (strncmp(hostlist[a],buf,length) == 0) 
-		{
-		    send_to_char("Host is already in database\n\r", ch);
-		    return;
-		}
-	    }
-	    hostlist[numberhosts] = str_dup(buf);
-	    print_log("%s has added host %s to the access denied list.",
-		      GET_NAME(ch),hostlist[numberhosts]);
-	    numberhosts++;
-
-	    if(!(fp=fopen(BAN_FILE, "wb"))) 
-	    {
-		perror("do_wizlock (BAN_FILE)");
-		exit(0);
-	    } 
-	    for(i=0; i<numberhosts; i++)
-		fprintf(fp, "%s\n", hostlist[i]);
-	    fclose(fp);
-
-	    return;
-
-	}
-	else if (is_abbrev(buf, "rem")) 
-	{
-	    if (numberhosts < 0) 
-	    {
-		send_to_char("Host list is empty.\n\r", ch);
-		return;
-	    }
-
-	    for(test = argument; *test && isspace(*test) ; test++);
-	    if (!*test) 
-	    {
-		send_to_char("Wizlock rem <host_name>\n\r", ch);
-		return;
-	    }
-	    argument = test;
-
-	    argument = one_argument(argument, buf);
-
-	    if (!*buf) 
-	    {
-		send_to_char("Wizlock rem <host_name>\n\r", ch);
-		return;
-	    }
-
-	    length = strlen(buf);
-	    if ((length <= 3) || (length >= 30)) 
-	    {
-		send_to_char("Host length is bad, please try again\n\r", ch);
-		return;
-	    }
- 
-	    for( a = 0 ; a < numberhosts ; a++) 
-	    {
-		if (strncmp(hostlist[a],buf,length) == 0) 
-		{
-		    print_log("%s has removed host %s from the access denied list.",
-			      GET_NAME(ch),hostlist[a]);
-		    FREE(hostlist[a]);
-		    for( b = a ; b < numberhosts - 1 ; b++) 
-			hostlist[b] = hostlist[b + 1];
-		    numberhosts--;
-		    if(!(fp=fopen(BAN_FILE, "wb"))) 
-		    {
-			perror("do_wizlock (BAN_FILE)");
-			exit(0);
-		    }
-		    for(i=0; i<numberhosts; i++)
-			fprintf(fp, "%s\n", hostlist[i]);
-		    fclose(fp);
-		    return;
-		}
-	    }
-	    send_to_char("Host is not in database\n\r", ch);
-	    return;
-
-	}
-	else if (is_abbrev(buf, "list")) 
-	{
-	    if (numberhosts <= 0) 
-	    {
-		send_to_char("Host list is empty.\n\r", ch);
-		return;
-	    }
-
-	    for( a = 0 ; a < numberhosts ; a++) 
-	    {
-		print_ch(ch,"Host: %s\n",hostlist[a]);
-	    }
-	    return;
-
-	}
-	else 
-	{
-	    send_to_char("Wizlock {all | add <host> | rem <host> | list}\n\r", ch);
-	    return;
+	    if(ban.allow())
+		gAllows.push_back(new SiteBan(ban));
+	    else
+		gDenies.push_back(new SiteBan(ban));
 	}
     }
 }
 
+void SiteBan::write(const char* name)
+{
+    const_iterator	it;
+    ofstream		str(name);
+
+    if(!str.is_open())
+	return;
+
+    writeall(str);
+}
+
+void SiteBan::writeall(ostream& str, const char* term)
+{
+    const_iterator	it;
+
+    for(it = gAllows.begin() ; it != gAllows.end() ; ++it)
+    {
+	(**it).write(str);
+	str << term;
+    }
+
+    for(it = gDenies.begin() ; it != gDenies.end() ; ++it)
+    {
+	(**it).write(str);
+	str << term;
+    }
+}
+
+void SiteBan::kill(void)
+{
+    while(!gAllows.empty())
+    {
+	delete gAllows.back();
+	gAllows.pop_back();
+    }
+
+    while(!gDenies.empty())
+    {
+	delete gDenies.back();
+	gDenies.pop_back();
+    }
+}
+
+bool SiteBan::allow(CheckBans check,
+		    const char* site,
+		    const char_data* ch)
+{
+    const_iterator	it;
+    const char*		name;
+    int			trust;
+
+    if(check == checkConnect)
+    {
+	for(it = gAllows.begin() ; it != gAllows.end() ; ++it)
+	    if(wildcmp((**it).mSite, site))
+	    {
+		print_log("connection(%s) allowed by %s",
+			  site, (**it).mSite);
+		return true;
+	    }
+
+	for(it = gDenies.begin() ; it != gDenies.end() ; ++it)
+	{
+	    if(wildcmp((**it).mSite, site) &&
+	       (**it).mName == NULL &&
+	       (**it).mTrust == -1)
+	    {
+		print_log("connection(%s) denied by %s",
+			  site, (**it).mSite);
+		return false;
+	    }
+	}
+
+	return true;
+    }
+    else if(check == checkCreate)
+    {
+	trust = -1;
+	name = NULL;
+    }
+    else
+    {
+	name = GET_IDENT(ch);
+	trust = GET_TRUST(ch);
+    }
+
+    // first see if there's a rule to explicitly allow this
+    for(it = gAllows.begin() ; it != gAllows.end() ; ++it)
+	if((**it).applies(site, name, trust))
+	{
+	    print_log("%s(%s) allowed by %s",
+		      check == checkCreate ? "create" : "login",
+		      site, (**it).mSite);
+	    return true;
+	}
+
+    // now check to see if there's a rule to deny
+    for(it = gDenies.begin() ; it != gDenies.end() ; ++it)
+	if((**it).applies(site, name, trust))
+	{
+	    print_log("%s(%s) denied by %s",
+		      check == checkCreate ? "create" : "login",
+		      site, (**it).mSite);
+	    return false;
+	}
+
+    // if they're not mentioned anywhere it's kewl with us
+    return true;
+}
+
+void SiteBan::add(SiteBan* ban)
+{
+    if(ban->allow())
+	gAllows.push_back(ban);
+    else
+	gDenies.push_back(ban);
+}
+
+void SiteBan::remove(const char* site)
+{
+    iterator it;
+
+    // this is rather clumsy because erase can move the list...
+    for(it = gAllows.begin() ; it != gAllows.end() ; )
+	if(!strcmp((**it).mSite, site))
+	{
+	    delete *it;
+	    gAllows.erase(it);
+	    it = gAllows.begin();
+	}
+	else
+	    it++;
+
+    // this is rather clumsy because erase can move the list...
+    for(it = gDenies.begin() ; it != gDenies.end() ; )
+	if(!strcmp((**it).mSite, site))
+	{
+	    delete *it;
+	    gDenies.erase(it);
+	    it = gDenies.begin();
+	}
+	else
+	    it++;
+}
+
+
+
+
+//
+// member functions
+//
+bool SiteBan::read(istream& str)
+{
+    char	buf[MAX_STRING_LENGTH];
+    bool	done = false;
+
+    str >> buf;
+
+    if(str.rdstate())
+	return false;
+
+    if(!strcmp(buf, "deny"))
+	mAllow = false;
+    else if(!strcmp(buf, "allow"))
+	mAllow = true;
+    else
+    {
+	print_log("SiteBan::read illegal key: %s", buf);
+	goto gobble;
+    }
+
+    str >> buf;
+    mSite = str_dup(buf);
+
+    str >> mTrust;
+
+    str >> buf;
+    if(*buf != '*')
+	mName = str_dup(buf);
+    else
+	mName = 0;
+
+    done = true;
+
+ gobble:
+    str.getline(buf, sizeof(buf));
+
+    return done;
+}
+
+bool SiteBan::write(ostream& str) const
+{
+    str << (mAllow ? "allow " : "deny ") << mSite << ' ' << mTrust;
+    str << ' ' << (mName ? mName : "*");
+
+    return true;
+}
+
+bool SiteBan::applies(const char* site, const char* name, int trust) const
+{
+    if(!wildcmp(mSite, site))
+	return false;
+
+    if(mName && name && !strcasecmp(name, mName))
+	return true;
+
+    return trust >= mTrust;
+}
+
+
+
+//
+// external interface functions, the outside world calls these
+//	go get things done
+//
 void boot_bans(void)
 {
-    FILE*	fp;
-    int		a;
-    
-    if(SITELOCK)
-    {
-	char	buf[MAX_STRING_LENGTH];
-
-	log("Blanking denied hosts.");
-	
-	CREATE(hostlist, char*, MAX_BAN_HOSTS);
-	numberhosts = 0;
-	if(!(fp=fopen(BAN_FILE, "rb"))) {
-	    perror(BAN_FILE);
-	    exit(0);
-	}
-	a = 0;
-	while(fgets(buf, sizeof(buf), fp))
-	{
-	    char* ptr = strchr(buf, '\n');
-	    if(ptr)
-		*ptr = 0;
-	    if(a >= MAX_BAN_HOSTS)
-	    {
-		print_log("Max banned hosts exceeded\n");
-		break;
-	    }
-	    if(buf[0])
-		hostlist[a++] = str_dup(buf);
-	}
-	
-	fclose(fp);       
-	numberhosts = a;
-	print_log("Number of denied hosts: %d", numberhosts);
-    }
+    SiteBan::read(BAN_FILE);
 }
 
 void kill_bans(void)
 {
-    FREE(hostlist);
+    // this is really redundant since the destructor will do it
+    //	but this makes the memory leak detection happy.
+    SiteBan::kill();
+}
+
+void do_siteban(struct char_data *ch, char *argument, int cmdno)
+{
+    char	cmd[MAX_STRING_LENGTH];
+
+    argument = one_argument(argument, cmd);
+
+    if(is_abbrev(cmd, "list"))
+    {
+	ostrstream	s;
+
+	SiteBan::writeall(s, "\n\r");
+
+	char*		str = s.str() + s.pcount();
+
+	*str = 0;
+
+	send_to_char(s.str(), ch);
+    }
+    else if(is_abbrev(cmd, "remove"))
+    {
+	while(isspace(*argument))
+	    argument++;
+	SiteBan::remove(argument);
+	SiteBan::write();
+    }
+    else
+    {
+	char	site[MAX_STRING_LENGTH];
+	char	name[MAX_STRING_LENGTH];
+	bool	allow;
+	int	trust;
+
+	name[0] = 0;
+	trust = -1;
+
+	if(is_abbrev(cmd, "allow"))
+	    allow = true;
+	else if(is_abbrev(cmd, "deny"))
+	    allow = false;
+	else
+	{
+	usage:
+	    send_to_char(
+		"Usage: siteban list\n\r"
+		"       siteban remove <site>\n\r"
+		"       siteban deny|allow <site> [new|<trust>|<cname>]\n\r",
+		ch);
+	    goto usage;
+	}
+
+	argument = one_argument(argument, site);
+	
+	argument = one_argument(argument, cmd);
+
+	if(!*cmd)
+	    ;
+	else if(!strcmp(cmd, "new"))
+	    trust = -1;
+	else if(isdigit(*cmd))
+	    trust = strtol(cmd, NULL, 0);
+	else
+	    strcpy(name, cmd);
+
+	SiteBan::add(new SiteBan(allow, site, name, trust));
+	SiteBan::write();
+    }
 }
 
 bool BanCheck(struct descriptor_data* desc, CheckBans check)
 {
-    /* determine if the site is banned */
-    if(SITELOCK)
-    {
-	char*	host;
-	
-	if(!(host = strchr(ss_data(desc->hostname), '@')))
-	    host = ss_data(desc->hostname);
-	else
-	    host += 1;
-
-	for(int a = 0 ; a < numberhosts ; a++)
-	{
-	    if (wildcmp(hostlist[a], host)) 
-	    {
-		print_log("Host (%s) denied under restriction (%s)",
-			  ss_data(desc->hostname), hostlist[a]);
-		return true;
-	    }
-	} 
-    }
-    
-    return false;
+    return !SiteBan::allow(check, 
+			   index(ss_data(desc->hostname), '@') + 1,
+			   desc->character);
 }

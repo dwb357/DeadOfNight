@@ -5468,4 +5468,38 @@ Syntax:   cast 'slow' <target>
 combat round.
 
 See Also: haste
+#
+"SITEBAN"
+Type:     immortal
+Syntax:   siteban list
+          siteban remove <site>\n\r"
+          siteban deny|allow <site> [new|<trust>|<cname>]\n\r",
+
+  The siteban command is used to maintain the site ban list.  The list
+itself has 2 primary types of entries, deny and allow.  "deny" entries
+deny access to matching sites that are don't match "allow" entries.
+
+  Entries can apply to either levels of trust or to specific character
+names.  In general nothing more specific than denying a given site
+mask is necessary.
+
+  To deny all connections from the site mask *.itis.com, you would use
+the command:
+          siteban deny *.itis.com
+
+  To allow furu to log in even though he's from itis.com, you could
+add the command:
+          siteban allow *.itis.com furu
+
+  To deny immortal connections from itis.com, try:
+          siteban deny *.itis.com 1
+
+  To prevent new characters from being created from itis.com:
+          siteban deny *.itis.com new
+this is equivalent to (and list will show:)
+          siteban deny *.itis.com -1
+          siteban allow *.itis.com 0
+The net affect is to deny all old and new characters (trust -1 is
+equivalent to new characters) and then explicitly allow already
+existing characters (trust 0).
 #~
