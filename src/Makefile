@@ -2,8 +2,8 @@
 # Copr. 1994 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1996/03/09 02:34:32 $
-#  $Revision: 1.27 $
+#  $Date: 1996/03/09 04:29:25 $
+#  $Revision: 1.28 $
 #
 
 C = cc
@@ -57,6 +57,7 @@ DB_C = \
 	db.object.$C \
 	db.player.$C \
 	db.relate.$C \
+	db.script.$C \
 	db.utility.$C \
 	db.world.$C \
 	handler.$C \
@@ -194,6 +195,7 @@ HDRS =	\
 	recept.h \
 	ringlog.h \
 	sblock.h \
+	scripts.h \
 	shop.h \
 	signals.h \
 	skills.h \
