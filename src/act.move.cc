@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/04/16 09:01:43 $
-*  $Revision: 1.62 $
+*  $Date: 2001/04/24 03:58:01 $
+*  $Revision: 1.63 $
  ************************************************************************* */
 
 #include "config.h"
@@ -196,11 +196,6 @@ int RawMove(char_data *ch, int dir)
 	send_to_char("As you move, the globe around you flares and dies!\n\r",ch);
     }
 
-    if(affected_by_spell(ch, SKILL_CAMOUFLAGE) && !wilderness(ch)) {
-	send_to_char("As you leave the wilds, your camouflage is lost.\n\r",ch);
-	affect_from_char(ch, SKILL_CAMOUFLAGE);
-    }
-      
     if (to_here==NULL) {
 	char_from_room(ch);
 	char_to_room(ch, ROOM_NULL);
@@ -379,6 +374,13 @@ int RawMove(char_data *ch, int dir)
     }
 
     do_look(ch, "\0",15);
+
+    //moved so that camo is lost on entering not exiting.
+    if(affected_by_spell(ch, SKILL_CAMOUFLAGE) && !wilderness(ch)) {
+	send_to_char("As you leave the wilds, your camouflage is lost.\n\r",ch);
+	affect_from_char(ch, SKILL_CAMOUFLAGE);
+    }
+      
   
     if(wilderness(ch) &&
        (HasClass(ch, CLASS_DRUID) || HasClass(ch, CLASS_RANGER)))
