@@ -36,13 +36,5 @@ without stuffing up how it was just fixed.
 of the affect removal annoyances.  consider set class attribs as well -
 not that anyone plays paladins :P
 
-- redo racial and other affects and stuff to get rid of annoying
-cancelation of affects while items are still on - or given by race - fix
-racial bonuses to skills at the same time. - give shifters 'race ' which
-is modified - rather then modifying the immunities.
-
 - save causes shifters to get their mobs racial attribs back. including
 racial immunities. - would be fixed by above point.
-
-- stupifyingly long term - change area database to be file sepearted
-and at least versioned - if not extensible format.
