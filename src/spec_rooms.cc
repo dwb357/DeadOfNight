@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/04/10 11:05:02 $
-*  $Revision: 1.96 $
+*  $Author: sedmonds $
+*  $Date: 2003/04/14 21:33:34 $
+*  $Revision: 1.97 $
 */
 #include "system.h"
 
@@ -16,6 +16,10 @@
 #endif
 
 #include <map>
+#include <fstream>
+#include <xercesc/dom/DOM.hpp>
+#include <xercesc/util/XMLUniDefs.hpp>
+#include <iostream>
 
 #include "structs.h"
 #include "config.h"
@@ -33,7 +37,6 @@
 #include "spell_util.h"
 #include "occur.h"
 #include "vnum.h"
-#include <fstream>
 #include "util_mem.h"
 #include "constants.h"
 #include "spec.h"
@@ -42,9 +45,56 @@
 #include "magicutils.h"
 #include "XMLFile.h"
 #include "XMLTranscode.h"
-#include <xercesc/dom/DOM.hpp>
-#include <xercesc/util/XMLUniDefs.hpp>
-#include <iostream>
+
+void DumpBag(room_data* rp, obj_data* obj)
+{
+    if(obj->type_flag == ITEM_CONTAINER) 
+    {
+	char_data* ch = FindChar(rp->people.front());
+
+	if(NULL != ch)
+	    send_to_room("The container spills as it hits the floor.\n\r",
+			 rp->number);
+
+	OBJ_IN_GDLIST(obj2, obj->contains) {
+	    if(NULL != ch)
+		act("$p falls to the ground.",true,ch,obj2,0,TO_ROOM);
+	    obj_from_obj(obj2);
+	    obj_to_room(obj2, rp->number);
+	} END;
+    }
+}
+
+bool DumpTrash(room_data* rp, obj_data* obj)
+{
+    if(obj->type_flag == ITEM_KEY)
+	send_to_room("The key shatters as it hits the floor.\n\r",
+		     rp->number);
+    else if(obj->type_flag == ITEM_TRASH || !obj->cost || !obj->cost_per_day)
+	send_to_room("The trash disappears as it hits the floor.\n\r",
+		     rp->number);
+    else
+	return false;
+
+    print_slog("Trash nuked: %s", obj->name.c_str());
+    extract_obj(obj);
+
+    return true;
+}
+
+void DumpDuplicates(room_data* rp, obj_data* obj)
+{
+    if(0 == obj->item_number || -1 == obj->item_number)
+	return;
+
+    OBJ_IN_GDLIST(obj2, rp->contents) {
+	if(obj != obj2 && obj->item_number == obj2->item_number)
+	{
+	    extract_obj(obj2);
+	    break;
+	}
+    } END;
+}
 
 /* ********************************************************************
 *  Special procedures for rooms                                       *
@@ -213,24 +263,52 @@ bool dump(SPEC_ROOM_ARGS) {
 }
 
 
-
 /*
 **  donation room
 */
-bool Donation(SPEC_ROOM_ARGS) {
+bool Donation(SPEC_ROOM_ARGS)
+{
     char check[MAX_INPUT_LENGTH], *tmp;
 
-    if ((type != occurCommand) || ((cmd != cmdGet) && (cmd != cmdTake)))
-        return false;
+    switch(type)
+    {
+    case occurCommand:
+	switch(cmd)
+	{
+	case cmdGet:
+	case cmdTake:
+	    tmp = one_argument(reinterpret_cast<const char*>(arg), check);
 
-    tmp = one_argument(reinterpret_cast<const char*>(arg), check);
+	    if (*check)
+	    {
+		if (strncmp(check, "all", 3)==0)
+		{
+		    send_to_char("Now now, that would be greedy!\n\r", ch);
+		    return true;
+		}
+	    }
+	    break;
+	default:
+	    break;
+	}
+	break;
 
-    if (*check) {
-        if (strncmp(check, "all", 3)==0) {
-            send_to_char("Now now, that would be greedy!\n\r", ch);
-            return true;
-        }
+    case occurDropped:
+	{
+            const obj_data* obj_tmp =
+		reinterpret_cast<const obj_data*>(arg);
+            obj_data* obj = const_cast<obj_data*>(obj_tmp);
+
+	    DumpBag(targ, obj);
+	    if(!DumpTrash(targ, obj))
+		DumpDuplicates(targ, obj);
+	    break;
+	}
+
+    default:
+	break;
     }
+
     return false;
 }
 
@@ -617,24 +695,13 @@ void LoadRoomObjects(room_data* rp)
 
     for(node = list->getFirstChild() ; node ; node = node->getNextSibling())
     {
-        int duplicate = 0;
 	if(node->getNodeType() == DOMNode::ELEMENT_NODE &&
 	   0 == XMLString::compareString(node->getNodeName(), objEltName))
 	{
 	    obj_data*	obj = new obj_data(dynamic_cast<DOMElement*>(node));
 
-            OBJ_IN_GDLIST(tobj, rp->contents) {
-              if( ObjVnum(tobj) == ObjVnum(obj) ) {
-                obj_to_world(obj,true);
-                extract_obj(obj);
-                duplicate=1;
-              }
-            } END;
-
-            if( !duplicate ) {
-	        obj_to_world(obj, true);
-                obj_to_room(obj, rp->number);
-	    }
+	    obj_to_world(obj, true);
+	    obj_to_room(obj, rp->number);
 	}
     }
 }
@@ -682,40 +749,15 @@ bool room_saver(SPEC_ROOM_ARGS) {
         loading--;
         break;
 
-    case occurDropped: {
+    case occurDropped:
+	{
             const obj_data* obj_tmp =
 		reinterpret_cast<const obj_data*>(arg);
             obj_data* obj = const_cast<obj_data*>(obj_tmp);
-            
-            if(obj->type_flag == ITEM_CONTAINER) {
-                send_to_room("The container spills as it hits the floor.\n\r",
-                             targ->number);
-                char_data* ch2 = 0;
-                if (!targ->people.empty())
-                    ch2 = FindChar(targ->people.front());
-                OBJ_IN_GDLIST(obj2, obj->contains) {
-                    if(ch2)
-                        act("$p falls to the ground.",true,ch2,obj2,0,TO_ROOM|TO_CHAR);
-                   
-                    obj_from_obj(obj2);
-                    obj_to_room(obj2, targ->number);
-                } END;
-            }
-            if(obj->type_flag == ITEM_KEY) {
-                send_to_room("The key shatters as it hits the floor.\n\r",
-                             targ->number);
-                extract_obj(obj);
-                return true;
-            }
-            if(obj->type_flag == ITEM_TRASH || !obj->cost || !obj->cost_per_day) {
-                send_to_room("The trash disappears as it hits the floor.\n\r",
-                             targ->number);
-		print_slog("Trash nuked: %s\n", obj->name.c_str());
-                extract_obj(obj);
-                return true;
-            }
 
-            // fall through
+	    DumpBag(targ, obj);
+	    if(!DumpTrash(targ, obj))
+		DumpDuplicates(targ, obj);
         }
 
     case occurPicked:
