@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:18 $
-*  $Revision: 1.15 $
+*  $Date: 2000/10/17 21:12:20 $
+*  $Revision: 1.16 $
 */
 #include "config.h"
 
@@ -272,12 +272,15 @@ void do_holy_warcry (COMMAND_ARGS)
     if (!(dude=set_target(ch, argument, SKILL_HOLY_WARCRY)))
 	return;
 
+    if (apply_soundproof(ch)) 
+	return;
+
     if(GET_ALIGNMENT(ch) < 350) {
 	send_to_char("You're too ashamed of your behavior to warcry.\n\r",ch);
 	return;
     }
 
-    if(NewSkillSave(ch, dude, SKILL_HOLY_WARCRY, 0, 0))
+    if(NewSkillSave(ch, dude, SKILL_HOLY_WARCRY, 0, IMM_SONIC))
     {
 	charge_mana(ch, SKILL_HOLY_WARCRY, FALSE);
 	send_to_char(
