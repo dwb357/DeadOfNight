@@ -581,6 +581,8 @@ void extract_char(char_data *ch) {
     char_data *k;
     int was_in, j;
 
+    ch->clr_modified();
+
     ring_log(NULL,"Extract: start\n");
 
     if(ch!=FindChar(ch->Ident())) {

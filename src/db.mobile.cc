@@ -1426,23 +1426,17 @@ public:
 	return pulse >= when;
     }
 
+    GAMEDATA Ident(void) const
+    {
+	return ident;
+    }
+
     bool operator==(GAMEDATA id) const
     {
 	return ident == id;
     }
 
-    void Process(void)
-    {
-	char_data*	ch = FindChar(ident);
-
-	if(NULL != ch)
-	{
-	    OfferChar(ch, AUTO_RENT);
-	    SaveChar(ch, AUTO_RENT);
-
-	    send_to_char("Saved.\n\r", ch);
-	}
-    }
+    void Process(void);
 
 private:
     GAMEDATA ident;
@@ -1451,6 +1445,25 @@ private:
 
 std::list<SaveRequest>		gSaveList;
 
+void SaveRequest::Process(void)
+{
+    char_data*	ch = FindChar(ident);
+
+    if(NULL != ch)
+    {
+	OfferChar(ch, AUTO_RENT);
+	SaveChar(ch, AUTO_RENT);
+
+	send_to_char("Saved.\n\r", ch);
+    }
+
+    std::list<SaveRequest>::iterator it;
+
+    while((it = find(gSaveList.begin(), gSaveList.end(), ident))
+	  != gSaveList.end())
+	gSaveList.erase(it);
+}
+
 bool char_data::is_modified(void) const
 {
     return modified;
@@ -1458,25 +1471,28 @@ bool char_data::is_modified(void) const
 
 void char_data::set_modified(void)
 {
+    if(!IS_PC(this))
+	return;
+
+    modified = true;
 
     if(find(gSaveList.begin(), gSaveList.end(), Ident()) == gSaveList.end())
     {
-	send_to_char("Triggering autosave\n\r", this);
+	print_ch(this, "Triggering autosave\n\r");
 	gSaveList.push_back(SaveRequest(Ident()));
     }
     else
-	send_to_char("Retriggering autosave\n\r", this);
+	print_ch(this, "Retriggering autosave\n\r");
 }
 
 void char_data::clr_modified(void)
 {
     modified = false;
 
-    std::list<SaveRequest>::iterator it = find(gSaveList.begin(),
-					       gSaveList.end(),
-					       Ident());
+    std::list<SaveRequest>::iterator it;
 
-    if(it != gSaveList.end())
+    while((it = find(gSaveList.begin(), gSaveList.end(), Ident()))
+	  != gSaveList.end())
 	gSaveList.erase(it);
 }
 
@@ -1486,14 +1502,12 @@ void char_data::save_modified(void)
 
     while(!gSaveList.empty())
     {
-	SaveRequest	request(gSaveList.front());
+	SaveRequest	req(gSaveList.front());
 
-	if(!request.Ready())
+	if(!req.Ready())
 	    break;
 
-	gSaveList.pop_front();
-
-	request.Process();
+	req.Process();
 
 	if(saved >= kMaxSave)
 	    break;
