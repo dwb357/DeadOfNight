@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:24 $
+*  $Revision: 1.29.2.1 $
  ************************************************************************* */
 
 #include "system.h"
@@ -48,7 +48,7 @@ void do_say(COMMAND_ARGS) {
 }
 
 
-void tell_one(struct char_data *ch, struct char_data *vict,
+void tell_one(char_data *ch, char_data *vict,
               const char *message, int groupflag) {
     char buf[MAX_STRING_LENGTH];
     char buf2[MAX_STRING_LENGTH];
@@ -162,7 +162,7 @@ void do_tell_group(COMMAND_ARGS) {
 }
 
 void do_tell(COMMAND_ARGS) {
-    struct char_data *vict;
+    char_data *vict;
     char name[MAX_STRING_LENGTH], message[MAX_STRING_LENGTH];
 
     if (apply_soundproof(ch))
@@ -207,7 +207,7 @@ void do_tell(COMMAND_ARGS) {
 
 
 void do_whisper(COMMAND_ARGS) {
-    struct char_data *vict;
+    char_data *vict;
     char name[MAX_STRING_LENGTH], message[MAX_STRING_LENGTH];
     char buf[MAX_STRING_LENGTH],*mess;
 
@@ -250,7 +250,7 @@ void do_whisper(COMMAND_ARGS) {
 
 
 void do_ask(COMMAND_ARGS) {
-    struct char_data *vict;
+    char_data *vict;
     char name[MAX_STRING_LENGTH], message[MAX_STRING_LENGTH];
     char buf[MAX_STRING_LENGTH],*mess;
 
@@ -294,7 +294,7 @@ void do_ask(COMMAND_ARGS) {
 #define MAX_NOTE_LENGTH 1000      /* arbitrary */
 
 void do_write(COMMAND_ARGS) {
-    struct obj_data *paper = 0, *pen = 0;
+    obj_data *paper = 0, *pen = 0;
     char papername[MAX_INPUT_LENGTH], penname[MAX_INPUT_LENGTH];
 
     argument_interpreter(argument, papername, penname);

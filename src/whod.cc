@@ -6,9 +6,9 @@
 *		      robert@diku.dk (Robert Martin-Legene),             *
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
-*  $Author$							  *
-*  $Date$						  *
-*  $Revision$							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/05/22 06:23:28 $						  *
+*  $Revision: 1.18.2.1 $							  *
 \************************************************************************/
 
 #include "system.h"
@@ -38,8 +38,8 @@
 #include "util_str.h"
 #include "utility.h"
 
-void printhostaddr(struct in_addr* addr, char* buf);
-void printhost(struct in_addr* addr, char* buf);
+void printhostaddr(in_addr* addr, char* buf);
+void printhost(in_addr* addr, char* buf);
 
 /************************************************************************\
 *                                                                        *
@@ -114,7 +114,7 @@ static int    whod_port;
  * Returns    : --
  * Description: MUD command to set the mode of the WHOD-connection according
  *              to the command string.                                  */
-void do_whod (struct char_data *ch, const char *arg, int cmd) {
+void do_whod (char_data *ch, const char *arg, int cmd) {
     char buf [256];
     char tmp [MAX_STRING_LENGTH];
     int  bit;
@@ -247,11 +247,11 @@ void whod_loop(void) {
     u_long  hostlong;
     long    plyr_class;
     int	    spaces;
-    struct  timeval timeout;
-    struct  sockaddr_in newaddr;
+     timeval timeout;
+     sockaddr_in newaddr;
     char    buf[MAX_STRING_LENGTH], tmp[80], tmpbuf[80];
-    struct  char_data *ch;
-    struct  hostent *hent;
+     char_data *ch;
+     hostent *hent;
     char temphost[255], temphostaddr[255];
 
     static  int newdesc;
@@ -278,15 +278,15 @@ void whod_loop(void) {
 
         if (FD_ISSET(s,&in)) {
             size = sizeof(newaddr);
-            getsockname(s,(struct sockaddr*) &newaddr,&size);
+            getsockname(s,(sockaddr*) &newaddr,&size);
 
-            if ((newdesc = accept(s,(struct sockaddr*) &newaddr,&size)) < 0) {
+            if ((newdesc = accept(s,(sockaddr*) &newaddr,&size)) < 0) {
                 perror("WHOD - Accept");
                 return;
             }
 
             /* find info */
-            if (getpeername(newdesc, (struct sockaddr*) &newaddr, &size) < 0) {
+            if (getpeername(newdesc, (sockaddr*) &newaddr, &size) < 0) {
                 perror("getpeername");
                 return;
             } else if(SITELOCK) {

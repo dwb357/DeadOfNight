@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/05/20 22:20:27 $
-*  $Revision: 1.83 $
+*  $Author: sedmonds $
+*  $Date: 2002/05/21 22:20:52 $
+*  $Revision: 1.84 $
 **************************************************************************/
 
 #include "system.h"
@@ -260,7 +260,7 @@ RoomOccurHandler	RoomProcByName(const char* name) {
 }
 
 
-int AddMobProc(struct char_data* mob, const char* full) {
+int AddMobProc(char_data* mob, const char* full) {
     proc_assoc*		assoc;
     char		proc[80];
     const char*		name;
@@ -290,7 +290,7 @@ int AddMobProc(struct char_data* mob, const char* full) {
     return 1;
 }
 
-int AddObjProc(struct obj_data* obj, const char* full) {
+int AddObjProc(obj_data* obj, const char* full) {
     proc_assoc*		assoc;
     char		proc[80];
     const char*		name;
@@ -314,7 +314,7 @@ int AddObjProc(struct obj_data* obj, const char* full) {
 }
 
 
-int AddRoomProc(struct room_data* room, const char* full) {
+int AddRoomProc(room_data* room, const char* full) {
     proc_assoc*		assoc;
     char		proc[80];
     const char*		name;
@@ -337,7 +337,7 @@ int AddRoomProc(struct room_data* room, const char* full) {
     return 1;
 }
 
-int MobHasProc(struct char_data* mob, MobOccurHandler proc) {
+int MobHasProc(char_data* mob, MobOccurHandler proc) {
     SpecialProc*	spec;
 
     for(spec = mob->specials ; spec ; spec = spec->next)
@@ -346,7 +346,7 @@ int MobHasProc(struct char_data* mob, MobOccurHandler proc) {
     return 0;
 }
 
-int ObjHasProc(struct obj_data* obj, ObjOccurHandler proc) {
+int ObjHasProc(obj_data* obj, ObjOccurHandler proc) {
     SpecialProc*	spec;
 
     for(spec = obj->specials ; spec ; spec = spec->next)
@@ -355,7 +355,7 @@ int ObjHasProc(struct obj_data* obj, ObjOccurHandler proc) {
     return 0;
 }
 
-int RoomHasProc(struct room_data* room, RoomOccurHandler proc) {
+int RoomHasProc(room_data* room, RoomOccurHandler proc) {
     SpecialProc*	spec;
 
     for(spec = room->specials ; spec ; spec = spec->next)
@@ -390,7 +390,7 @@ usage:
 
         one_argument(argument, pname);
 
-        struct obj_data*	obj = get_obj_vis_world(ch, name, NULL);
+        obj_data*	obj = get_obj_vis_world(ch, name, NULL);
         ObjOccurHandler		hnd = ObjProcByName(pname);
 
         if(!obj)
@@ -412,7 +412,7 @@ usage:
 
         one_argument(argument, pname);
 
-        struct char_data*	mob = get_char_vis_world(ch, name, NULL);
+        char_data*	mob = get_char_vis_world(ch, name, NULL);
         MobOccurHandler		hnd = MobProcByName(pname);
 
         if(!mob)
@@ -430,7 +430,7 @@ usage:
     } else if(is_abbrev(type, "room")) {
         one_argument(argument, pname);
 
-        struct room_data*	room = real_roomp(ch->in_room);
+        room_data*	room = real_roomp(ch->in_room);
         RoomOccurHandler	hnd = RoomProcByName(pname);
 
         if(!room)

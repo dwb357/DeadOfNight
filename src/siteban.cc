@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.31.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -450,7 +450,7 @@ void do_siteban(COMMAND_ARGS) {
     }
 }
 
-bool BanCheck(struct descriptor_data* desc, CheckBans check) {
+bool BanCheck(descriptor_data* desc, CheckBans check) {
     const char* site = index(desc->hostname, '@');
 
     if(!site)

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:24 $
+*  $Revision: 1.38.2.1 $
 */
 
 #include "system.h"
@@ -208,7 +208,7 @@ void Channel::Toggle(char_data* ch) {
 // List who's currently listening in on the channel
 //
 void Channel::Who(char_data* ch) {
-    struct descriptor_data* i;
+    descriptor_data* i;
     char_data* vict;
     int	god_flag = IS_GOD(ch);
 
@@ -235,7 +235,7 @@ void Channel::Who(char_data* ch) {
 // send a message to everybody listening in on the channel
 //
 void Channel::TellAll(char_data* ch, const char* mesg) {
-    struct descriptor_data* i;
+    descriptor_data* i;
     char_data* vict = 0;
 
     EACH_DESCRIPTOR(i) {
@@ -253,7 +253,7 @@ void Channel::TellAll(char_data* ch, const char* mesg) {
 // send a message to everybody listening in on the channel
 //
 void Channel::EmoteAll(char_data* ch, const char* mesg) {
-    struct descriptor_data* i;
+    descriptor_data* i;
     char_data* vict = 0;
 
     EACH_DESCRIPTOR(i) {
@@ -271,7 +271,7 @@ void Channel::EmoteAll(char_data* ch, const char* mesg) {
 // send a message to everybody listening in on the channel
 //
 void Channel::ActionAll(char_data* ch, const char* mesg) {
-    struct descriptor_data* i;
+    descriptor_data* i;
     char_data* vict = 0;
     char buf[MAX_INPUT_LENGTH];
     social_messg* action = NULL;

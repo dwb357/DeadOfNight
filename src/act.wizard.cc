@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:24 $
+*  $Revision: 1.189.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -2814,13 +2814,14 @@ void purge_char(char_data* vict) {
 }
 
 /* Give pointers to the five abilities */
-struct class_info {
+struct class_info_struct {
     uword			clss;
-    struct char_ability_data	prio; // stat rankings
+    char_ability_data	prio; // stat rankings
 }
 ;
 
-const class_info class_info[] = {				// str int wis dex con
+const class_info_struct class_info[] = {			
+                                // str int wis dex con
     {
 	CLASS_MAGIC_USER,	{   5,	1,  3,  2,  4	}
     },
@@ -2842,8 +2843,8 @@ const class_info class_info[] = {				// str int wis dex con
 void roll_abilities(char_data *ch) {
     int			i, j;
     ubyte		rolls[5];
-    const struct class_info*		ci;
-    const struct race_info*		ri;
+    const class_info_struct*		ci;
+    const race_info_struct*		ri;
 
     for(i = 0 ; i < 5 ; ++i)
         rolls[i] = 6 + roll_drop(3, 6, 1);
@@ -2917,7 +2918,7 @@ void equip_newbie(char_data* ch) {
 
 void do_start(char_data *ch) {
     int i;
-    const size_info *si;
+    const size_info_struct *si;
 
     send_to_char("Welcome to the MUD.  Enjoy the game...\n\r",ch);
 
@@ -3521,7 +3522,7 @@ public:
     }
 
 private:
-    struct timeval	m_start;
+    timeval		m_start;
     long		m_pulse;
     GAMEDATA		m_who;
 };

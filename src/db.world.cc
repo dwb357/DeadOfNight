@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:24 $
+*  $Revision: 1.65.2.1 $
  */
 
 #include "system.h"
@@ -35,9 +35,9 @@
 
 int top_of_world = 0;                 /* ref to the top element of world */
 #if HASH
-struct hash_header	room_db;
+hash_header	room_db;
 #else
-struct room_data        *room_db[WORLD_SIZE];
+room_data        *room_db[WORLD_SIZE];
 #endif
 
 vector<zone_data, collectable>	zone_table;

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:47 $
-*  $Revision: 1.5 $
+*  $Author: dwb $
+*  $Date: 2002/05/20 22:20:25 $
+*  $Revision: 1.6 $
 */
 
 #include "system.h"
@@ -15,7 +15,7 @@
 
 /*-------------------- EXAMPLE SPEC_PROC DEFINITIONS -------------------*/
 
-int sample_magic_user_npc (struct char_data *ch, char* arg, int cmd)
+int sample_magic_user_npc (char_data *ch, char* arg, int cmd)
 {
     int fight[][MAX_SET_SIZE] = {         /*** abilities to perform ***/
                                     {52},                              /*** while fighting       ***/
@@ -32,7 +32,7 @@ int sample_magic_user_npc (struct char_data *ch, char* arg, int cmd)
     return (do_abilities(ch, fight, peace, cmd));
 }
 
-int sample_psi_npc (struct char_data *ch, char* arg, int cmd) {
+int sample_psi_npc (char_data *ch, char* arg, int cmd) {
     int fight[][MAX_SET_SIZE] = {
                                     {142},  /*** mindblast     ***/
                                     {136},  /*** phantomkiller ***/
@@ -52,7 +52,7 @@ int sample_psi_npc (struct char_data *ch, char* arg, int cmd) {
 }
 
 
-int lava_man_npc (struct char_data *ch, char* arg, int cmd) {
+int lava_man_npc (char_data *ch, char* arg, int cmd) {
     int fight[][MAX_SET_SIZE] = {
                                     {3, 49, -102},
                                     {0}

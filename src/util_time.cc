@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1996 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/01/18 15:54:52 $						  *
-*  $Revision: 1.9 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/05/20 22:20:31 $						  *
+*  $Revision: 1.10 $							  *
 */
 
 #include "system.h"
@@ -19,7 +19,7 @@
 #include "utils.h"
 #include "utility.h"
 
-struct timeval timediff(struct timeval a, struct timeval b) {
+timeval timediff(timeval a, timeval b) {
     a.tv_usec -= b.tv_usec;
     while(a.tv_usec < 0) {
         a.tv_usec += 1000000;
@@ -35,7 +35,7 @@ struct timeval timediff(struct timeval a, struct timeval b) {
 }
 
 
-struct timeval timeadd(struct timeval a, struct timeval b) {
+timeval timeadd(timeval a, timeval b) {
     a.tv_usec += b.tv_usec;
     a.tv_sec += b.tv_sec;
 
@@ -47,23 +47,23 @@ struct timeval timeadd(struct timeval a, struct timeval b) {
     return a;
 }
 
-double tv_double(struct timeval a) {
+double tv_double(timeval a) {
     return (double) a.tv_sec + (double) a.tv_usec / 1000000.;
 }
 
-void tr_reset(struct time_record* rec, char* name) {
+void tr_reset(time_record* rec, char* name) {
     timerclear(&rec->time);
     rec->count = 0;
     if(name)
         rec->name = str_dup(name);
 }
 
-void tr_start(struct time_record* rec) {
+void tr_start(time_record* rec) {
     gettimeofday(&rec->start, NULL);
 }
 
-void tr_end(struct time_record* rec) {
-    struct timeval	end;
+void tr_end(time_record* rec) {
+    timeval	end;
 
     gettimeofday(&end, NULL);
     end = timediff(end, rec->start);
@@ -71,14 +71,14 @@ void tr_end(struct time_record* rec) {
     rec->count++;
 }
 
-double tr_average(struct time_record* rec) {
+double tr_average(time_record* rec) {
     if(rec->count)
         return tv_double(rec->time) / (double) rec->count;
     else
         return 0.;
 }
 
-void tr_dump_char(struct char_data* ch, struct time_record* rec, int count) {
+void tr_dump_char(char_data* ch, time_record* rec, int count) {
     int		i;
 
     for(i = 0 ; i < count ; ++rec, ++i) {

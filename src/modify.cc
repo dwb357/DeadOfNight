@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.22.2.1 $
 ************************************************************************ */
 
 #include "system.h"
@@ -46,7 +46,7 @@
 #define TP_ERROR  2
 
 /* globals */
-struct room_data *world;              /* dyn alloc'ed array of rooms     */
+room_data *world;              /* dyn alloc'ed array of rooms     */
 
 const char *string_fields[] = {
                                   "name",
@@ -119,7 +119,7 @@ int max_value[] =
 ************************************************************************ */
 
 /* Add user input to the 'current' string (as defined by d->str) */
-void string_add(struct descriptor_data *d, char *str) {
+void string_add(descriptor_data *d, char *str) {
     int terminator = 0, len;
     int olen = 0;
     char buf[256];
@@ -262,8 +262,8 @@ void do_string(COMMAND_ARGS) {
     char name[MAX_STRING_LENGTH], string[MAX_STRING_LENGTH];
     vector<extra_descr_data>::iterator	ed;
     int field, type;
-    struct char_data *mob;
-    struct obj_data *obj;
+    char_data *mob;
+    obj_data *obj;
     if (IS_NPC(ch))
         return;
 
@@ -500,7 +500,7 @@ void do_edit(COMMAND_ARGS) {
     int s_type;
     char string[512], dirstr[MAX_INPUT_LENGTH];
     vector<extra_descr_data>::iterator ed;
-    struct room_data *rp;
+    room_data *rp;
 
     rp = real_roomp(ch->in_room);
 
@@ -581,7 +581,7 @@ void do_edit(COMMAND_ARGS) {
             return;
         } else {
             send_to_char("New exit.\n\r",ch);
-            CREATE(rp->dir_option[dir], struct room_direction_data, 1);
+            CREATE(rp->dir_option[dir], room_direction_data, 1);
             rp->dir_option[dir]->exit_info = dflags;
             rp->dir_option[dir]->key = dkey;
             rp->dir_option[dir]->to_room = exroom;
@@ -607,7 +607,7 @@ void do_edit(COMMAND_ARGS) {
         }
         string[0] = 0;
         if (!rp->dir_option[dir])
-            CREATE(rp->dir_option[dir], struct room_direction_data, 1);
+            CREATE(rp->dir_option[dir], room_direction_data, 1);
 
         edit_string(ch, &rp->dir_option[dir]->general_description,
                     string, room_length[field - 1]);
@@ -726,7 +726,7 @@ void do_edit(COMMAND_ARGS) {
 /* One_Word is like one_argument, execpt that words in quotes "" are */
 /* regarded as ONE word                                              */
 
-void page_string(struct descriptor_data *d, const char *str, int keep_internal) {
+void page_string(descriptor_data *d, const char *str, int keep_internal) {
     if (!d)
         return;
     char_data* tmp_char = FindChar(d->character);
@@ -748,7 +748,7 @@ void page_string(struct descriptor_data *d, const char *str, int keep_internal) 
 
 
 
-void show_string(struct descriptor_data *d, const char *input) {
+void show_string(descriptor_data *d, const char *input) {
     register char *src;
     int lines = 0;
 

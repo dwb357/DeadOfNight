@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.12.2.1 $
 */
 #include "system.h"
 
@@ -27,7 +27,7 @@
 #include "util_str.h"
 #include "timers.h"
 
-bool SkillSave (int clss,struct char_data *ch,struct char_data *target) {
+bool SkillSave (int clss,char_data *ch,char_data *target) {
     int rand,border;
 
     if (ch->level[clss]>GET_MAX_LEVEL(target))
@@ -58,8 +58,8 @@ bool SkillSave (int clss,struct char_data *ch,struct char_data *target) {
         return (FALSE);
 }
 
-int can_do(struct char_data *ch, int skill, bool quiet, bool concentration) {
-    struct spell_info *ability;
+int can_do(char_data *ch, int skill, bool quiet, bool concentration) {
+    spell_info *ability;
     int x, flag=FALSE;
 
     if(concentration && ch->timers[CRAFT_TIMER]) {
@@ -108,7 +108,7 @@ int can_do(struct char_data *ch, int skill, bool quiet, bool concentration) {
     return(TRUE);
 }
 
-struct char_data *set_target(char_data *ch, const char *arg, int skill) {
+char_data *set_target(char_data *ch, const char *arg, int skill) {
     char_data *victim;
     game_data* target;
     spell_info *ability;

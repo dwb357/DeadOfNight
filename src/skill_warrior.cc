@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.58.2.1 $
 */
 #include "system.h"
 
@@ -50,7 +50,7 @@
 /*** support routines ***/
 /*** skill procs ***/
 void do_rescue(COMMAND_ARGS) {
-    struct char_data *victim, *tmp_ch;
+    char_data *victim, *tmp_ch;
 
     if (!can_do(ch, SKILL_RESCUE, FALSE))
         return;
@@ -122,7 +122,7 @@ void do_rescue(COMMAND_ARGS) {
 }
 
 void do_kick(COMMAND_ARGS) {
-    struct char_data *victim;
+    char_data *victim;
     int percent;
 
     if (!can_do(ch, SKILL_KICK, FALSE))
@@ -166,7 +166,7 @@ void do_kick(COMMAND_ARGS) {
     }
 }
 
-void push_message(struct char_data *ch, struct char_data *victim, int cmd, bool succeed) {
+void push_message(char_data *ch, char_data *victim, int cmd, bool succeed) {
 
     char buf[MAX_STRING_LENGTH];
     if (succeed) {
@@ -189,10 +189,10 @@ void push_message(struct char_data *ch, struct char_data *victim, int cmd, bool 
 }
 
 void do_push(COMMAND_ARGS) {
-    struct char_data *victim;
+    char_data *victim;
     char name[MAX_INPUT_LENGTH], dir[MAX_INPUT_LENGTH];
     int dr, ch_str, ch_wt, vi_wt;
-    struct room_data* rp;
+    room_data* rp;
 
     if (!can_do(ch, SKILL_PUSH, FALSE))
         return;
@@ -291,7 +291,7 @@ void do_push(COMMAND_ARGS) {
 }
 
 void do_berserk(COMMAND_ARGS) {
-    struct char_data*	victim = FindChar(ch->fighting);
+    char_data*	victim = FindChar(ch->fighting);
 
     if (!can_do(ch, SKILL_BERSERK, FALSE))
         return;
@@ -341,10 +341,10 @@ void do_berserk(COMMAND_ARGS) {
 
 /*** doorbash procs ***/
 
-void raw_unlock_door( struct char_data *ch,
-                      struct room_direction_data *exitp, int door) {
-    struct room_data *rp;
-    struct room_direction_data *back = 0;
+void raw_unlock_door( char_data *ch,
+                      room_direction_data *exitp, int door) {
+    room_data *rp;
+    room_direction_data *back = 0;
 
     REMOVE_BIT(exitp->exit_info, EX_LOCKED);
     /* now for unlocking the other side, too */
@@ -359,10 +359,10 @@ void raw_unlock_door( struct char_data *ch,
     }
 }
 
-void raw_open_door(struct char_data *ch, int dir)
+void raw_open_door(char_data *ch, int dir)
 /* remove all necessary bits and send messages */ {
-    struct room_direction_data *exitp, *back = 0;
-    struct room_data	*rp;
+    room_direction_data *exitp, *back = 0;
+    room_data	*rp;
     char	buf[MAX_INPUT_LENGTH];
 
     rp = real_roomp(ch->in_room);
@@ -389,7 +389,7 @@ void raw_open_door(struct char_data *ch, int dir)
     }
 }
 
-void slam_into_wall( struct char_data *ch, struct room_direction_data *exitp) {
+void slam_into_wall( char_data *ch, room_direction_data *exitp) {
     char doorname[128];
     char buf[256];
 
@@ -415,9 +415,9 @@ void slam_into_wall( struct char_data *ch, struct room_direction_data *exitp) {
 
 void do_doorbash(COMMAND_ARGS) {
     int dir;
-    struct room_direction_data *exitp;
+    room_direction_data *exitp;
     int roll;
-    struct room_data* rp = real_roomp(ch->in_room);
+    room_data* rp = real_roomp(ch->in_room);
 
     if (!can_do(ch, SKILL_DOORBASH, FALSE))
         return;
@@ -501,8 +501,8 @@ void do_doorbash(COMMAND_ARGS) {
 
 void do_disarm(COMMAND_ARGS) {
     int mods;
-    struct char_data *victim;
-    struct obj_data *w;
+    char_data *victim;
+    obj_data *w;
 
     if (!can_do(ch, SKILL_DISARM, FALSE))
         return;
@@ -735,8 +735,8 @@ public:
     ~forge_craft(void) {}
 
     void complete(bool success) {
-        struct obj_data*	obj;
-        struct char_data*	ch = player();
+        obj_data*	obj;
+        char_data*	ch = player();
 
         if(!ch)
             return;
@@ -843,7 +843,7 @@ const forge_info_t forge_info[] = {
                                       { NULL }
                                   };
 
-void forge_weapon(struct char_data *ch, char* args) {
+void forge_weapon(char_data *ch, char* args) {
     const forge_info_t* info;
     char buf[MAX_INPUT_LENGTH];
 
@@ -901,7 +901,7 @@ void forge_weapon(struct char_data *ch, char* args) {
     (new forge_craft(ch, info->vnum, args))->process(0);
 }
 
-void christen_weapon(struct char_data *ch, const char* args) {
+void christen_weapon(char_data *ch, const char* args) {
     if(!can_do(ch, SKILL_FORGE, false))
         return;
 
@@ -1026,7 +1026,7 @@ void repair_armor(char_data* ch, obj_data* obj) {
     }
 }
 
-void warrior_repair(struct char_data *ch, char* args) {
+void warrior_repair(char_data *ch, char* args) {
     char buf[MAX_INPUT_LENGTH];
     args = one_argument(args, buf);
     if(!*buf) {
@@ -1052,7 +1052,7 @@ void warrior_repair(struct char_data *ch, char* args) {
     }
 }
 
-int forge(struct room_data* rp, struct char_data *ch,
+int forge(room_data* rp, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char buf[MAX_INPUT_LENGTH];
     char* args = (char*) arg;

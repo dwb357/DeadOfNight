@@ -1,9 +1,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:24 $
+*  $Revision: 1.19.2.1 $
 */
 
 #include "system.h"
@@ -26,20 +26,20 @@
 #include "util_mem.h"
 
 /* forward declaration */
-void editor_list_lines(struct descriptor_data* d,
+void editor_list_lines(descriptor_data* d,
                        int lineNo1, int lineNo2,
                        int withNumbers, int withPause);
-void editor_replace_lines(struct descriptor_data* d,
+void editor_replace_lines(descriptor_data* d,
                           int lineNo1, int lineNo2, char* repl);
-void editor_insert_line(struct descriptor_data* d, int lineNo1, char* text);
-int merge_lines(struct descriptor_data* d, char* lines[], int line_cnt);
-int split_lines(struct descriptor_data* d, char* lines[], int max_lines);
+void editor_insert_line(descriptor_data* d, int lineNo1, char* text);
+int merge_lines(descriptor_data* d, char* lines[], int line_cnt);
+int split_lines(descriptor_data* d, char* lines[], int max_lines);
 void kill_lines(char* lines[]);
 void bound_check(int max, int* lineNo1, int* lineNo2, int defAll);
 void editor_get_arguments(char *linePtr, int *lineNo1,
                           int *lineNo2, char **text);
 
-void editor_prompt(struct descriptor_data* point) {
+void editor_prompt(descriptor_data* point) {
     if(LINE_EDITOR) {
         char promptbuf[80];
         const char* editorStrPtr;
@@ -75,7 +75,7 @@ void editor_prompt(struct descriptor_data* point) {
  *
  *                                                             -jwoodall
  */
-int editor_parser(struct descriptor_data *d, char *str) {
+int editor_parser(descriptor_data *d, char *str) {
     /* obtain help screen on editor. */
     /* If the name changes in        */
     /* 'help_table', it must be also */
@@ -200,7 +200,7 @@ void editor_get_arguments(char *linePtr, int *lineNo1,
 
 }
 
-void editor_list_lines(struct descriptor_data* d,
+void editor_list_lines(descriptor_data* d,
                        int lineNo1, int lineNo2,
                        int withNumbers, int withPause) {
     char bigbuf[8192];
@@ -248,7 +248,7 @@ void editor_list_lines(struct descriptor_data* d,
     kill_lines(lines);
 }
 
-void editor_insert_line(struct descriptor_data* d, int lineNo1, char* text) {
+void editor_insert_line(descriptor_data* d, int lineNo1, char* text) {
     int line_count, src, dst;
     char* lines[512];
 
@@ -272,7 +272,7 @@ void editor_insert_line(struct descriptor_data* d, int lineNo1, char* text) {
         send_to_char("\n\rLine inserted...\n\r", d_char);
 }
 
-void editor_replace_lines(struct descriptor_data* d,
+void editor_replace_lines(descriptor_data* d,
                           int lineNo1, int lineNo2, char* repl) {
     int line_count, src, dst;
     char* lines[512];
@@ -306,7 +306,7 @@ void editor_replace_lines(struct descriptor_data* d,
                  lineNo2 - lineNo1 + 1, repl ? "replaced" : "deleted");
 }
 
-int split_lines(struct descriptor_data* d, char* lines[], int max_lines) {
+int split_lines(descriptor_data* d, char* lines[], int max_lines) {
     const char* ptr;
     const char* end;
     int endLineNo = 0;
@@ -343,7 +343,7 @@ int split_lines(struct descriptor_data* d, char* lines[], int max_lines) {
     return endLineNo;
 }
 
-int merge_lines(struct descriptor_data* d, char** lines, int line_cnt) {
+int merge_lines(descriptor_data* d, char** lines, int line_cnt) {
     int size;
     int	i;
     char* ptr = 0;

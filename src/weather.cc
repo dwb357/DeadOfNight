@@ -4,9 +4,9 @@
 *         Controls earthquakes now too.                                   *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/01/18 15:54:53 $						  *
-*  $Revision: 1.31 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/05/20 22:20:31 $						  *
+*  $Revision: 1.32 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -56,7 +56,7 @@ void weather_and_time(int mode) {
 
 void another_hour(int mode) {
     char moon[20], buf[200];
-    struct char_data* mob;
+    char_data* mob;
 
     time_info.hours++;
 

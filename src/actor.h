@@ -5,8 +5,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:24 $
-*  $Revision: 1.8 $
+*  $Date: 2002/01/18 15:54:45 $
+*  $Revision: 1.9 $
 */
 
 #include <csetjmp>
@@ -46,7 +46,7 @@ do {					\
 	actor_died(failure);		\
 } while(0);
 
-void	actor_died(struct game_data* ch);
+void	actor_died(game_data* ch);
 
 extern Actor*	curr_actor;
 

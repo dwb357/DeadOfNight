@@ -2,9 +2,9 @@
  *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.13.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -13,10 +13,10 @@
 #include "utils.h"
 #include "db.h"
 
-bool OccurToPresent(struct char_data* ch, OccurType type,
+bool OccurToPresent(char_data* ch, OccurType type,
                     int subType, const char* argument) {
     obj_data* obj;
-    struct room_data* rp;
+    room_data* rp;
 
     if (ch->in_room == NOWHERE)
         return 0;
@@ -72,8 +72,8 @@ bool OccurToPresent(struct char_data* ch, OccurType type,
     return(0);
 }
 
-bool OccurToMob(struct char_data* targ,
-                struct char_data* sender,
+bool OccurToMob(char_data* targ,
+                char_data* sender,
                 OccurType type,
                 long subType,
                 const char* argument) {
@@ -91,8 +91,8 @@ bool OccurToMob(struct char_data* targ,
     return FALSE;
 }
 
-bool OccurToObj(struct obj_data* targ,
-                struct char_data* sender,
+bool OccurToObj(obj_data* targ,
+                char_data* sender,
                 OccurType type,
                 long subType,
                 const char* argument) {
@@ -110,8 +110,8 @@ bool OccurToObj(struct obj_data* targ,
     return FALSE;
 }
 
-bool OccurToRoom(struct room_data* targ,
-                 struct char_data* sender,
+bool OccurToRoom(room_data* targ,
+                 char_data* sender,
                  OccurType type,
                  long subType,
                  const char* argument) {

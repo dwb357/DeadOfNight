@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:28 $
+*  $Revision: 1.16.2.1 $
 */
 #include "system.h"
 
@@ -30,7 +30,7 @@ struct breaths {
 };
 
 /* 5 breath types ranked in ascending order of strength */
-static struct breaths bweapons[] = {    /* func, mana cost */
+static breaths bweapons[] = {    /* func, mana cost */
                                        { SPELL_POISON_GAS_BREATH, 10 },
                                        { SPELL_FROST_BREATH, 20 },
                                        { SPELL_LIGHTNING_BREATH, 30 },
@@ -38,7 +38,7 @@ static struct breaths bweapons[] = {    /* func, mana cost */
                                        { SPELL_FIRE_BREATH, 50 }
                                    };
 
-void breath_weapon(struct char_data *ch, int mana_cost, int numb) {
+void breath_weapon(char_data *ch, int mana_cost, int numb) {
     spell_info*		spell;
 
     act("You rear back and inhale...", TRUE,ch,0,0,TO_CHAR);
@@ -62,7 +62,7 @@ void breath_weapon(struct char_data *ch, int mana_cost, int numb) {
     }
 }
 
-int BreathWeapon(struct char_data* targ, struct char_data *ch,
+int BreathWeapon(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if(type != occurCombat || type != occurFume)
         return FALSE;
@@ -80,7 +80,7 @@ void do_breath(COMMAND_ARGS) {
     WAIT_STATE(ch, PULSE_VIOLENCE);
 }
 
-bool use_breath(struct char_data* ch, const char* argument, int cmd) {
+bool use_breath(char_data* ch, const char* argument, int cmd) {
     int index;
 
     if (check_peaceful(ch,"That wouldn't be nice at all.\n\r"))

@@ -4,12 +4,12 @@
 /*
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.6 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:49 $
+*  $Revision: 1.7 $
  */
 
-typedef struct parse_table parse_table;
+struct parse_table;
 
 typedef struct {
     int			same_len;

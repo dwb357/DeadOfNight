@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:28 $
+*  $Revision: 1.66.2.1 $
  ************************************************************************* */
 
 #include "system.h"
@@ -356,7 +356,7 @@ void say_spell( char_data *ch, spell_info* spell) {
         char repl[10];
     };
 
-    struct syllable syls[] = {
+    syllable syls[] = {
                                  { " ", " "
                                  },
                                  { "ar", "abra"   },

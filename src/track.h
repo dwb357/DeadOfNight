@@ -4,9 +4,9 @@
 /*
  * Copr. 1994-6 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:28 $
+*  $Revision: 1.8.4.1 $
  */
 
 typedef struct track_step {
@@ -40,7 +40,7 @@ track_path*	path_to_name(int in_room, char* name,
                          int depth, int flags);
 track_path*	path_to_full_name(int in_room, char* name,
                               int depth, int flags);
-track_path*	path_to_char(int in_room, struct char_data* ch,
+track_path*	path_to_char(int in_room, char_data* ch,
                          int depth, int flags);
 track_path*	path_to_room(int in_room, int to_room,
                          int depth, int flags);
@@ -60,8 +60,8 @@ track_path*	path_build(int in_room, build_path_func predicate,
 track_path*	path_rebuild(int in_room, track_path* path);
 
 /* do ongoing maintenance of an in-progress track */
-int track(struct char_data* ch);
+int track(char_data* ch);
 
-void		do_path(struct char_data* ch, const char* arg, int cmd);
+void		do_path(char_data* ch, const char* arg, int cmd);
 
 #endif

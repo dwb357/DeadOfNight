@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
+*  $Author: dwb $
 */
 #include "system.h"
 
@@ -40,9 +40,9 @@
 /*** ranger skills ***/
 
 void do_thrust (COMMAND_ARGS) {
-    struct char_data *target;
+    char_data *target;
     int dam,w_type;
-    struct obj_data *wielded;
+    obj_data *wielded;
 
     if (!can_do(ch, SKILL_THRUST, FALSE))
         return;
@@ -85,8 +85,8 @@ void do_ration(COMMAND_ARGS) {
     char arg1[MAX_INPUT_LENGTH];
     char arg2[MAX_INPUT_LENGTH];
     char buffer[MAX_STRING_LENGTH];
-    struct obj_data *corpse;
-    struct obj_data *food;
+    obj_data *corpse;
+    obj_data *food;
     int i;
 
     if (!can_do(ch, SKILL_RATION, FALSE))
@@ -137,10 +137,10 @@ void do_ration(COMMAND_ARGS) {
 }
 
 void do_fire(COMMAND_ARGS) {
-    struct obj_data *weapon, *missile;
+    obj_data *weapon, *missile;
     char arg[MAX_INPUT_LENGTH];
     int rng, dr;
-    struct char_data *targ;
+    char_data *targ;
 
     if (!can_do(ch, SKILL_ARCHERY, FALSE))
         return;
@@ -272,7 +272,7 @@ private:
     int m_immunities;
 };
 
-void weaken_stun(struct char_data* ch, int damage) {
+void weaken_stun(char_data* ch, int damage) {
     for(list<affected_type*>::iterator hjp = ch->affected.begin() ; hjp !=ch->affected.end(); hjp++) {
         for(int i = 0 ; i < (*hjp)->count() ; ++i) {
             if((*hjp)->bitvector(i) & AFF_PARALYSIS) {
@@ -284,8 +284,8 @@ void weaken_stun(struct char_data* ch, int damage) {
     }
 }
 
-void stun_opponent(struct char_data* ch,
-                   struct char_data* victim,
+void stun_opponent(char_data* ch,
+                   char_data* victim,
                    int skill,
                    int bonus,
                    int immunities) {
@@ -361,7 +361,7 @@ void do_camouflage(COMMAND_ARGS) {
 }
 
 void do_stun(COMMAND_ARGS) {
-    struct char_data *target;
+    char_data *target;
     int x;
 
     if (!can_do(ch, SKILL_STUN, FALSE))
@@ -480,7 +480,7 @@ void do_stun(COMMAND_ARGS) {
 }
 
 void do_animal_friendship(COMMAND_ARGS) {
-    struct char_data *target;
+    char_data *target;
 
     if (!can_do(ch, SKILL_ANIMAL_FRIENDSHIP, FALSE))
         return;
@@ -677,8 +677,8 @@ void do_track(COMMAND_ARGS) {
     WAIT_STATE(ch, PULSE_VIOLENCE*1);
 }
 
-int track(struct char_data *ch) {
-    struct char_data* vict;
+int track(char_data *ch) {
+    char_data* vict;
     int code;
 
     if(!ch)

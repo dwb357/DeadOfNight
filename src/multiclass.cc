@@ -3,16 +3,16 @@
 * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.16 $
+*  $Date: 2002/05/20 22:20:26 $
+*  $Revision: 1.17 $
 ************************************************************************* */
 
 /*
 **  Levels:  int levels[8]
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.16 $
+*  $Date: 2002/05/20 22:20:26 $
+*  $Revision: 1.17 $
 */
 
 /*
@@ -44,10 +44,10 @@
 #include "utils.h"
 
 /* forward declarations */
-int GetALevel(struct char_data *ch, int which);
+int GetALevel(char_data *ch, int which);
 
 
-int GetClassLevel(struct char_data *ch, int clss) {
+int GetClassLevel(char_data *ch, int clss) {
 
     if (IS_SET(ch->clss, clss)) {
         return(GET_LEVEL(ch, ClassIndex(clss)));
@@ -66,11 +66,11 @@ int ClassIndex(int clss) {
     return -1;
 }
 
-int OnlyClass( struct char_data *ch, int clss) {
+int OnlyClass( char_data *ch, int clss) {
     return (ch->clss ^ clss) == 0;
 }
 
-int HowManyClasses(struct char_data *ch) {
+int HowManyClasses(char_data *ch) {
     short i, tot=0;
     uword clss;
 
@@ -82,7 +82,7 @@ int HowManyClasses(struct char_data *ch) {
 }
 
 
-int BestFightingClass(struct char_data *ch) {
+int BestFightingClass(char_data *ch) {
     if (GET_LEVEL(ch, WARRIOR_LEVEL_IND))
         return(WARRIOR_LEVEL_IND);
     if (GET_LEVEL(ch, PALADIN_LEVEL_IND))
@@ -110,7 +110,7 @@ int BestFightingClass(struct char_data *ch) {
     return(1);
 }
 
-int BestMagicClass(struct char_data *ch) {
+int BestMagicClass(char_data *ch) {
 
     if (GET_LEVEL(ch, MAGE_LEVEL_IND))
         return(MAGE_LEVEL_IND);
@@ -139,11 +139,11 @@ int BestMagicClass(struct char_data *ch) {
     return(1);
 }
 
-int GetSecMaxLev(struct char_data *ch) {
+int GetSecMaxLev(char_data *ch) {
     return(GetALevel(ch, 2));
 }
 
-int GetALevel(struct char_data *ch, int which) {
+int GetALevel(char_data *ch, int which) {
     byte ind[8];
     int i,j,k;
 
@@ -172,11 +172,11 @@ int GetALevel(struct char_data *ch, int which) {
     return 0;
 }
 
-int GetThirdMaxLev(struct char_data *ch) {
+int GetThirdMaxLev(char_data *ch) {
     return(GetALevel(ch, 3));
 }
 
-int GetMaxLevel(struct char_data *ch) {
+int GetMaxLevel(char_data *ch) {
     register int max=0, i;
 
     for (i=0; i<= MAX_LEVEL_IND; i++) {
@@ -187,7 +187,7 @@ int GetMaxLevel(struct char_data *ch) {
     return(max);
 }
 
-int GetTotLevel(struct char_data *ch) {
+int GetTotLevel(char_data *ch) {
     int x, tot=0;
 
     for (x=0; x<=MAX_LEVEL_IND; x++)
@@ -196,7 +196,7 @@ int GetTotLevel(struct char_data *ch) {
     return (tot);
 }
 
-int BestClass(struct char_data *ch) {
+int BestClass(char_data *ch) {
 
     int max=0, clss=0, i;
 
@@ -213,7 +213,7 @@ int BestClass(struct char_data *ch) {
 
 }
 
-int ParseSingleClass(struct char_data *ch) {
+int ParseSingleClass(char_data *ch) {
     int	i;
 
     for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)

@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:16 $
-*  $Revision: 1.20 $
+*  $Date: 2002/05/20 22:20:21 $
+*  $Revision: 1.21 $
 ************************************************************************* */
 
 #include "system.h"
@@ -158,8 +158,8 @@ social_messg* find_action(const char* name) {
 
 void do_action(COMMAND_ARGS) {
     char buf[MAX_INPUT_LENGTH];
-    struct social_messg *action;
-    struct char_data *vict;
+    social_messg *action;
+    char_data *vict;
 
     if ((action = find_action(cmd)) == NULL) {
         send_to_char("That action is not supported.\n\r", ch);
@@ -203,7 +203,7 @@ void do_action(COMMAND_ARGS) {
 
 void do_insult(COMMAND_ARGS) {
     char targ[MAX_STRING_LENGTH];
-    struct char_data *victim;
+    char_data *victim;
 
     only_argument(argument, targ);
 
@@ -257,7 +257,7 @@ void do_insult(COMMAND_ARGS) {
 
 void kill_pose_messages(void) {
     int cnt, clss;
-    struct pose_type	*msg;
+    pose_type	*msg;
 
     for(msg = pose_messages, cnt = pose_count ; cnt > 0 ; msg++, --cnt) {
         for(clss = 0 ; clss < 4 ; clss++) {

@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:28 $
+*  $Revision: 1.13.10.1 $
 */
 
 #include "structs.h"
@@ -147,11 +147,11 @@ MAKE_SPELL(wind_storm)
 MAKE_SPELL(windwalk)
 MAKE_SPELL(word_of_recall)
 
-void cast_minor_track(byte level, struct char_data *ch, char *arg, int type,
-                      struct char_data *tar_ch, struct obj_data *tar_obj);
-void cast_major_track(byte level, struct char_data *ch, char *arg, int type,
-                      struct char_data *tar_ch, struct obj_data *tar_obj);
-void spell_track(byte level, struct char_data *ch, int type,
-                 struct char_data *victim, int major);
+void cast_minor_track(byte level, char_data *ch, char *arg, int type,
+                      char_data *tar_ch, obj_data *tar_obj);
+void cast_major_track(byte level, char_data *ch, char *arg, int type,
+                      char_data *tar_ch, obj_data *tar_obj);
+void spell_track(byte level, char_data *ch, int type,
+                 char_data *victim, int major);
 
 #endif

@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.19 $
+*  $Date: 2002/05/20 22:20:25 $
+*  $Revision: 1.20 $
  ************************************************************************* */
 
 #include "system.h"
@@ -59,7 +59,7 @@ int graf(int age, int p0, int p1, int p2, int p3, int p4, int p5, int p6) {
 
 /* The three MAX functions define a characters Effective maximum */
 /* Which is NOT the same as the ch->max_xxxx !!!          */
-int mana_limit(struct char_data *ch) {
+int mana_limit(char_data *ch) {
     int max;
 
     max = 100;
@@ -92,7 +92,7 @@ int mana_limit(struct char_data *ch) {
 }
 
 
-int hit_limit(struct char_data *ch) {
+int hit_limit(char_data *ch) {
     int max;
 
     if (IS_PC(ch))
@@ -110,7 +110,7 @@ int hit_limit(struct char_data *ch) {
 }
 
 
-int move_limit(struct char_data *ch) {
+int move_limit(char_data *ch) {
     int max;
 
     if (IS_PC(ch))
@@ -131,11 +131,11 @@ int move_limit(struct char_data *ch) {
     return (max);
 }
 
-int IsRideable( struct char_data *ch) {
+int IsRideable( char_data *ch) {
     return IS_SET(ch->mob_act, ACT_STEED);
 }
 
-void use_mana(struct char_data* ch, int mana) {
+void use_mana(char_data* ch, int mana) {
     if(mana > 0) {
         int	lim = GET_MANA(ch);
 
@@ -157,7 +157,7 @@ void use_mana(struct char_data* ch, int mana) {
     update_regens(ch, updateMana);
 }
 
-void use_move(struct char_data* ch, int move) {
+void use_move(char_data* ch, int move) {
     if(move > 0) {
         int	lim = GET_MOVE(ch);
 
@@ -180,7 +180,7 @@ void use_move(struct char_data* ch, int move) {
 }
 
 
-void use_hp(struct char_data* ch, int hit) {
+void use_hp(char_data* ch, int hit) {
     if(hit > 0) {
         int	lim = GET_HIT(ch) + 10;
 

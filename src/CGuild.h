@@ -4,15 +4,15 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.18 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:44 $
+*  $Revision: 1.19 $
  */
 
 #include "MTaggedObject.h"
 #include "sstring.h"
 
-struct char_data;
+class char_data;
 class CTaggedFile;
 
 class CGuild : public MTaggedObject {

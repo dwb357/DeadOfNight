@@ -4,9 +4,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/12/04 04:38:23 $
-*  $Revision: 1.21 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:49 $
+*  $Revision: 1.22 $
  */
 #ifndef __EVENTS__
 #include "events.h"
@@ -90,57 +90,57 @@ enum InterestType
     interestAll = -1
 };
 
-typedef int (*MobOccurHandler)(struct char_data* target,
-                               struct char_data* sender,
+typedef int (*MobOccurHandler)(char_data* target,
+                               char_data* sender,
                                OccurType type,
                                int subType,
                                const void* argument,
                                SpecialProc *sp);
 
-typedef int (*ObjOccurHandler)(struct obj_data* target,
-                               struct char_data* sender,
+typedef int (*ObjOccurHandler)(obj_data* target,
+                               char_data* sender,
                                OccurType type,
                                int subType,
                                const void* argument,
                                SpecialProc *sp);
 
-typedef int (*RoomOccurHandler)(struct room_data* target,
-                                struct char_data* sender,
+typedef int (*RoomOccurHandler)(room_data* target,
+                                char_data* sender,
                                 OccurType type,
                                 int subType,
                                 const void* argument,
                                 SpecialProc *sp);
 
-bool OccurToPresent(struct char_data* ch, // check everything in same room
+bool OccurToPresent(char_data* ch, // check everything in same room
                     OccurType type,
                     int subType,
                     const char* argument);
 
-bool OccurToMob(struct char_data* targ,
-                struct char_data* sender,
+bool OccurToMob(char_data* targ,
+                char_data* sender,
                 OccurType type,
                 long subType,
                 const char* argument);
 
-bool OccurToObj(struct obj_data* targ,
-                struct char_data* sender,
+bool OccurToObj(obj_data* targ,
+                char_data* sender,
                 OccurType type,
                 long subType,
                 const char* argument);
 
-bool OccurToRoom(struct room_data* targ,
-                 struct char_data* sender,
+bool OccurToRoom(room_data* targ,
+                 char_data* sender,
                  OccurType type,
                  long subType,
                  const char* argument);
 
-int	AddMobProc(struct char_data* mob, const char* name);
-int	AddObjProc(struct obj_data* obj, const char* name);
-int	AddRoomProc(struct room_data* room, const char* name);
+int	AddMobProc(char_data* mob, const char* name);
+int	AddObjProc(obj_data* obj, const char* name);
+int	AddRoomProc(room_data* room, const char* name);
 
-int	MobHasProc(struct char_data* mob, MobOccurHandler proc);
-int	ObjHasProc(struct obj_data* obj, ObjOccurHandler proc);
-int	RoomHasProc(struct room_data* room, RoomOccurHandler proc);
+int	MobHasProc(char_data* mob, MobOccurHandler proc);
+int	ObjHasProc(obj_data* obj, ObjOccurHandler proc);
+int	RoomHasProc(room_data* room, RoomOccurHandler proc);
 
 MobOccurHandler		MobProcByName(const char* name);
 ObjOccurHandler		ObjProcByName(const char* name);

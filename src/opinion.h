@@ -4,25 +4,25 @@
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.5 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:49 $
+*  $Revision: 1.6 $
 */
 
-int RemHated( struct char_data *ch, struct char_data *pud);
-int AddHated( struct char_data *ch, struct char_data *pud);
-void AddHatred( struct char_data *ch, int parm_type, int parm);
-void RemHatred( struct char_data *ch, unsigned short bitv);
-void FreeHates( struct char_data *ch);
-int Hates( struct char_data *ch, struct char_data *v);
-struct char_data *FindAHatee( struct char_data *ch);
+int RemHated( char_data *ch, char_data *pud);
+int AddHated( char_data *ch, char_data *pud);
+void AddHatred( char_data *ch, int parm_type, int parm);
+void RemHatred( char_data *ch, unsigned short bitv);
+void FreeHates( char_data *ch);
+int Hates( char_data *ch, char_data *v);
+char_data *FindAHatee( char_data *ch);
 
-int RemFeared( struct char_data *ch, struct char_data *pud);
-void AddFears( struct char_data *ch, int parm_type, int parm);
-int AddFeared( struct char_data *ch, struct char_data *pud);
-int RemFears( struct char_data *ch, unsigned short bitv);
-void FreeFears( struct char_data *ch);
-int Fears( struct char_data *ch, struct char_data *v);
-struct char_data *FindAFearee( struct char_data *ch);
+int RemFeared( char_data *ch, char_data *pud);
+void AddFears( char_data *ch, int parm_type, int parm);
+int AddFeared( char_data *ch, char_data *pud);
+int RemFears( char_data *ch, unsigned short bitv);
+void FreeFears( char_data *ch);
+int Fears( char_data *ch, char_data *v);
+char_data *FindAFearee( char_data *ch);
 
 #endif

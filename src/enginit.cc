@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:47 $
-*  $Revision: 1.10 $
+*  $Author: dwb $
+*  $Date: 2002/05/20 22:20:25 $
+*  $Revision: 1.11 $
 */
 
 #include "system.h"
@@ -19,7 +19,7 @@
 
 /*------------------------ CLASS INIT ROUTINE -------------------------*/
 
-void init_skills(struct char_data *ch, int clss) {
+void init_skills(char_data *ch, int clss) {
     int			level;
 
     if(!(ch->clss & (1 << clss))) {
@@ -32,7 +32,7 @@ void init_skills(struct char_data *ch, int clss) {
         spell_info::iterator it;
 
         for(it = spell_info::begin() ; it != spell_info::end() ; ++it) {
-            struct spell_info	*spell = *it;
+            spell_info	*spell = *it;
 
             if(spell && level >= spell->min_level[clss]) {
                 ch->skills[spell->skill].learned =
@@ -44,7 +44,7 @@ void init_skills(struct char_data *ch, int clss) {
 
 /*-------------------------- MOB INIT ROUTINE -------------------------*/
 
-void init_atts(struct char_data *ch, int mana, int move) {
+void init_atts(char_data *ch, int mana, int move) {
     ch->max_mana=mana;      /* note: these values are in addition to */
     ch->max_move=move;      /* the mana and move mobs get based on   */
     GET_MANA(ch)=GET_MAX_MANA(ch); /* level and class. */

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:25 $
+*  $Revision: 1.71.2.1 $
  ************************************************************************* */
 
 #include "system.h"
@@ -383,7 +383,7 @@ void affect_from_char(char_data *ch, short skill) {
     }
 }
 
-void bit_affect_from_char(struct char_data* ch, long bits) {
+void bit_affect_from_char(char_data* ch, long bits) {
     list<affected_type*>::iterator blah;
     list<affected_type*>::iterator blah2;
     for(blah=ch->affected.begin(); blah != ch->affected.end(); blah=blah2) {
@@ -399,7 +399,7 @@ void bit_affect_from_char(struct char_data* ch, long bits) {
     REMOVE_BIT(ch->affected_by, bits);
 }
 
-void bit_affect_from_room(struct room_data* ch, long bits) {
+void bit_affect_from_room(room_data* ch, long bits) {
     list<affected_type*>::iterator blah;
     list<affected_type*>::iterator blah2;
     for(blah=ch->affected.begin(); blah != ch->affected.end(); blah=blah2) {
@@ -427,7 +427,7 @@ bool affected_by_spell(game_data *ch, short skill ) {
     return FALSE;
 }
 
-void enable_affects(struct game_data* ch, bool enable) {
+void enable_affects(game_data* ch, bool enable) {
     list<affected_type*>::iterator aff;
 
     for(aff = ch->affected.begin() ; aff != ch->affected.end(); aff++)
@@ -437,7 +437,7 @@ void enable_affects(struct game_data* ch, bool enable) {
             (*aff)->unaffect();
 }
 
-void affect_remove_all(struct game_data* ch) {
+void affect_remove_all(game_data* ch) {
     while(!ch->affected.empty())
         delete ch->affected.front();
 }
@@ -472,7 +472,7 @@ int apply_ac(obj_data* obj) {
 /* Cycles through the equipped gear and checks to see if anything is of
    the wrong alignment or of the wrong power level. - Rob */
 
-void equip_align_update(struct char_data *ch) {
+void equip_align_update(char_data *ch) {
     int pos;
     obj_data* item;
     for (pos = 1; pos < MAX_WEAR; pos++)
@@ -493,7 +493,7 @@ void equip_align_update(struct char_data *ch) {
                     }
 }
 
-int equip_align_fail(struct char_data *ch, struct obj_data *obj) {
+int equip_align_fail(char_data *ch, obj_data *obj) {
     if (((IS_SET(obj->rest_flags, REST_ANTI_EVIL) && IS_EVIL(ch)) ||
             (IS_SET(obj->rest_flags, REST_ANTI_GOOD) && IS_GOOD(ch)) ||
             (IS_SET(obj->rest_flags, REST_ANTI_NEUTRAL) && IS_NEUTRAL(ch))) &&
@@ -511,7 +511,7 @@ int equip_align_fail(struct char_data *ch, struct obj_data *obj) {
 }
 
 
-void equip_char(struct char_data *ch, struct obj_data *obj, int pos) {
+void equip_char(char_data *ch, obj_data *obj, int pos) {
     assert(pos>0 && pos<MAX_WEAR);
     assert(!(ch->equipment[pos]));
 
@@ -541,8 +541,8 @@ void equip_char(struct char_data *ch, struct obj_data *obj, int pos) {
 }
 
 /* Extract a ch completely from the world, and leave his stuff behind */
-void extract_char(struct char_data *ch) {
-    struct char_data *k;
+void extract_char(char_data *ch) {
+    char_data *k;
     int was_in, j;
 
     if(ch!=FindChar(ch->Ident())) {
@@ -641,7 +641,7 @@ void extract_char(struct char_data *ch) {
 }
 
 
-void AddAffects( struct char_data *ch, struct obj_data *o) {
+void AddAffects( char_data *ch, obj_data *o) {
     int i;
 
     for (i=0;i<MAX_OBJ_AFFECT;i++) {
@@ -654,7 +654,7 @@ void AddAffects( struct char_data *ch, struct obj_data *o) {
     }
 }
 
-void update_speed(struct char_data* ch) {
+void update_speed(char_data* ch) {
     list<affected_type*>::iterator	aff;
 
     if(!IS_PC(ch))
@@ -671,7 +671,7 @@ void update_speed(struct char_data* ch) {
 
     // update for object affects
     for(int i = 1 ; i < MAX_WEAR ; ++i) {
-        struct obj_data* obj	= FindObject(ch->equipment[i]);
+        obj_data* obj	= FindObject(ch->equipment[i]);
         if(obj) {
             for(int j = 0 ; j < MAX_OBJ_AFFECT ; ++j) {
                 if(obj->affected[j].location == APPLY_SPEED)

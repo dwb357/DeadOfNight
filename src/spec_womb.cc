@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:28 $
+*  $Revision: 1.36.2.1 $
 */
 #include "system.h"
 
@@ -72,7 +72,7 @@ void		womb_sex(char_data* ch, const char* cmd);
 void		womb_done(char_data* ch, const char* cmd);
 void		womb_status(char_data* ch);
 
-int womb(struct room_data* targ, char_data *ch,
+int womb(room_data* targ, char_data *ch,
          OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     switch(type) {
 
@@ -265,7 +265,7 @@ void	womb_race(char_data* ch, const char* cmd) {
                      race_info[GET_RACE(ch)].name);
         }
     } else {
-        const struct race_info*	info;
+        const race_info_struct*	info;
         int		cnt;
 
         for(cnt = MAX_RACE, info = race_info ; cnt >= 0 ; cnt--, info++) {

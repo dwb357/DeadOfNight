@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author$							  *
-*  $Date$						  *
-*  $Revision$							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/05/22 06:23:28 $						  *
+*  $Revision: 1.173.2.1 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -2892,7 +2892,7 @@ void advance_level(char_data *ch, int clss) {
     update_speed(ch);
 }
 
-void StartLevels(struct char_data *ch) {
+void StartLevels(char_data *ch) {
     int i;
 
     for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
@@ -2942,14 +2942,14 @@ void count_spirit(obj_data* obj) {
 
 void	CreateUndead(int room, int vnum) {
     char		buf[256];
-    struct char_data*	mob = make_mobile(vnum, VIRTUAL);
+    char_data*	mob = make_mobile(vnum, VIRTUAL);
 
     if(!mob) {
         print_log("Problem creating mob vnum %d for CreateUndead", vnum);
         return;
     }
 
-    struct char_data*	zombie = make_mobile(MOB_UNDEAD, VIRTUAL);
+    char_data*	zombie = make_mobile(MOB_UNDEAD, VIRTUAL);
     if(!zombie) {
         print_log("Can't make zombies!");
         extract_char(mob);
@@ -3020,7 +3020,7 @@ void	RaiseUndead(void) {
     print_log("Creating undead in %d rooms", death_rooms.size());
 
     for(rn = death_rooms.begin() ; rn != death_rooms.end() ; rn++) {
-        struct room_data*	rp = real_roomp(*rn);
+        room_data*	rp = real_roomp(*rn);
 
         if(rp) {
             if(!IS_SET(rp->room_flags, SACRED) &&

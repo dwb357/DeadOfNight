@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:24 $
+*  $Revision: 1.1.4.1 $
 */
 
 #include "system.h"
@@ -73,7 +73,7 @@ extern "C" {
     to be anywhere I can find */
 #ifndef HPUX
     int select(int width, fd_set* readfds, fd_set* writefds,
-               fd_set* exceptfds, struct timeval* timeout);
+               fd_set* exceptfds, timeval* timeout);
 #endif
 #ifdef __cplusplus
 };
@@ -84,7 +84,7 @@ extern int maxdesc, avail_descs;
 int port;
 
 #define MAX_BUSY	6
-struct time_record	busy_times[MAX_BUSY];
+time_record	busy_times[MAX_BUSY];
 int			busy_count = MAX_BUSY;
 
 /* *********************************************************************
@@ -98,7 +98,7 @@ int main (int argc, char **argv) {
     char *dir;
 #ifdef RLIMIT_NOFILE
 
-    struct rlimit rl;
+    rlimit rl;
     int res;
 #endif
 
@@ -296,11 +296,11 @@ int run_the_game(int port) {
 
 void game_loop(int s) {
     fd_set input_set, output_set, exc_set;
-    struct timeval next_time, now, timeout, opt_time;
+    timeval next_time, now, timeout, opt_time;
     char comm[MAX_INPUT_LENGTH];
     int mask;
-    void (*f)(struct char_data *, char *);
-    struct descriptor_data* point;
+    void (*f)(char_data *, char *);
+    descriptor_data* point;
     int cnt;
 
     opt_time.tv_usec = OPT_USEC; /* Init time values */

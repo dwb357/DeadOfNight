@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.80.2.1 $
 */
 
 #include "system.h"
@@ -33,12 +33,12 @@
 #include "vnum.h"
 #include "weather.h"
 
-void gain_condition(struct char_data *ch,int condition,int value);
+void gain_condition(char_data *ch,int condition,int value);
 
 /* manapoint gain pr. game hour */
-int mana_gain(struct char_data *ch) {
+int mana_gain(char_data *ch) {
     int gain;
-    struct room_data* rp;
+    room_data* rp;
 
     if(IS_NPC(ch) && !IS_SET(ch->mob_act, ACT_SHIFTER)) {
         gain = GetTotLevel(ch);
@@ -106,11 +106,11 @@ int mana_gain(struct char_data *ch) {
 }
 
 
-int hit_gain(struct char_data *ch)
+int hit_gain(char_data *ch)
 /* Hitpoint gain pr. game hour */ {
     int gain;
     int sender=0;
-    struct room_data* rp;
+    room_data* rp;
 
     if(FIGHTING(ch))
         return 0;
@@ -185,10 +185,10 @@ int hit_gain(struct char_data *ch)
     return gain;
 }
 
-int move_gain(struct char_data *ch)
+int move_gain(char_data *ch)
 /* move gain pr. game hour */ {
     int gain;
-    struct room_data* rp;
+    room_data* rp;
 
     if(!IS_PC(ch)) {
         if(IsRideable(ch))
@@ -251,7 +251,7 @@ int move_gain(struct char_data *ch)
     return gain;
 }
 
-void gain_condition(struct char_data *ch,int condition,int value) {
+void gain_condition(char_data *ch,int condition,int value) {
     bool intoxicated;
 
     if(GET_COND(ch, condition) == -1) /* No change */
@@ -297,14 +297,14 @@ public:
         player->timers[FOOD_TIMER] = this;
     }
     ~food_event(void) {
-        struct char_data*	ch = FindChar(m_player);
+        char_data*	ch = FindChar(m_player);
         if(ch)
             ch->timers[FOOD_TIMER] = 0;
     }
 
     void	process(int when) {
-        struct char_data*	ch = FindChar(m_player);
-        struct room_data*	rp;
+        char_data*	ch = FindChar(m_player);
+        room_data*	rp;
 
         if(!ch) {
             delete this;
@@ -354,7 +354,7 @@ protected:
     GAMEDATA		m_player;
 };
 
-void start_eating(struct char_data* ch) {
+void start_eating(char_data* ch) {
     if(!ch->timers[FOOD_TIMER]) {
         food_event* evt = new food_event(ch);
         evt->queue(next_pulse(PULSE_PER_MUD_HOUR - 20 + number(0, 40)),
@@ -381,7 +381,7 @@ public:
     ~regen_event(void) {
         linkcheck();
 
-        struct char_data*	ch = FindChar(m_player);
+        char_data*	ch = FindChar(m_player);
 
         if(ch)
             ch->timers[m_which] = 0;
@@ -409,7 +409,7 @@ public:
     void process(int now) {
         linkcheck();
 
-        struct char_data*	ch;
+        char_data*	ch;
         bool			redo = false;
 
         if((ch = FindChar(m_player)) != NULL) {
@@ -457,7 +457,7 @@ protected:
     int			m_carry_rate;
 };
 
-void update_one_regen(struct char_data* ch, int index,
+void update_one_regen(char_data* ch, int index,
                       int gain, word& cur, int max) {
     assert(gain >= 0);
 
@@ -492,7 +492,7 @@ void update_one_regen(struct char_data* ch, int index,
     }
 }
 
-void update_regens(struct char_data* ch, int which) {
+void update_regens(char_data* ch, int which) {
     if(!real_roomp(ch->in_room))
         return;
 

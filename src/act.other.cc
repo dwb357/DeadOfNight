@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:24 $
+*  $Revision: 1.85.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -500,7 +500,7 @@ void do_report(COMMAND_ARGS) {
 void do_commands(COMMAND_ARGS) {
     string_block sb;
     int no;
-    struct command_info* c;
+    command_info* c;
 
     if (IS_NPC(ch))
         return;
@@ -785,7 +785,7 @@ void do_quaff(COMMAND_ARGS) {
 
     for (i=1; i<4; i++)
         if (temp->value[i] >= 1) {
-            struct spell_info* spell;
+            spell_info* spell;
             if(!(spell = spell_by_number(temp->value[i]))) {
                 print_log("Illegal Potion Spell: %ld on %s",
                           temp->value[i], OBJ_NAME(temp));
@@ -808,7 +808,7 @@ void do_recite(COMMAND_ARGS) {
     obj_data *scroll;
     game_data *target;
     int i, bits, equipped;
-    struct spell_info* spell;
+    spell_info* spell;
 
     equipped = FALSE;
     target = 0;
@@ -876,7 +876,7 @@ void do_recite(COMMAND_ARGS) {
     if(!check_nomagic(ch)) {
         for (i=1; i<4; i++)
             if (scroll->value[i] >= 1) {
-                struct spell_info* spell;
+                spell_info* spell;
                 if((spell = spell_by_number(scroll->value[i]))) {
                     if(IS_SET(spell->targets, TAR_VIOLENT) &&
                             check_peaceful(ch, "Impolite magic is banned here.\n\r"))
@@ -896,7 +896,7 @@ void do_use(COMMAND_ARGS) {
     char buf[MAX_INPUT_LENGTH];
     game_data* tmp_target;
     obj_data* stick;
-    struct spell_info* spell;
+    spell_info* spell;
 
     argument = one_argument(argument,buf);
 

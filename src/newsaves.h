@@ -4,14 +4,14 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.4 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:49 $
+*  $Revision: 1.5 $
  */
 
 /* positive extraMods makes the save easier, decreasing
    the chance of successful skill usage */
-int NewSkillSave(struct char_data* ch, struct char_data* vic,
+int NewSkillSave(char_data* ch, char_data* vic,
                  int skillNo, int extraMods, long immunes);
 
 #endif

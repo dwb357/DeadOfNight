@@ -1,9 +1,9 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $							  *
-*  $Date: 2002/01/18 15:54:52 $						  *
-*  $Revision: 1.8 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/05/20 22:20:31 $						  *
+*  $Revision: 1.9 $							  *
 */
 #include "system.h"
 
@@ -119,7 +119,7 @@ void stat_collector(int signo) {
 }
 
 void stop_stats(void) {
-    struct itimerval timer;
+    itimerval timer;
 
     timerclear(&timer.it_value);
     timerclear(&timer.it_interval);
@@ -131,7 +131,7 @@ void stop_stats(void) {
 }
 
 void start_stats(int interval) {
-    struct itimerval timer;
+    itimerval timer;
 
     timer.it_value.tv_sec = interval;
     if(!timer.it_value.tv_sec)

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/20 22:20:25 $
-*  $Revision: 1.34 $
+*  $Date: 2002/05/20 23:45:42 $
+*  $Revision: 1.35 $
 */
 
 #include "system.h"
@@ -76,10 +76,12 @@ extern "C"
 #endif
 };
 
+struct mem_head;
+
 typedef struct 
 {
     unsigned long 	magic[TAIL_MAGIC_CNT];
-    struct mem_head	*head;
+    mem_head	*head;
 }
 mem_tail;
 
@@ -90,8 +92,8 @@ typedef struct mem_head
     unsigned long 	magic[HEAD_MAGIC_CNT];
 #if DEBUG >= 3
 #define PAD_SIZE 7
-    struct mem_head*	next;
-    struct mem_head*	prev;
+    mem_head*	next;
+    mem_head*	prev;
     char		perm;
     char                pad[PAD_SIZE];
 #endif

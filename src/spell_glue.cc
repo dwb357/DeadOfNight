@@ -1,9 +1,9 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:28 $
+*  $Revision: 1.8.2.1 $
  */
 
 #include "system.h"
@@ -23,8 +23,8 @@
 #include "multiclass.h"
 
 typedef  void (*spell_proc)(SPELL_ARGS);
-typedef int  (*logic_proc)(struct char_data *ch, struct char_data *vict);
-typedef void (*pre_call_proc)(struct char_data *ch, struct char_data *vict);
+typedef int  (*logic_proc)(char_data *ch, char_data *vict);
+typedef void (*pre_call_proc)(char_data *ch, char_data *vict);
 
 class GlueSpell_t : public spell_info {
 public:

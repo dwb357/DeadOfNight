@@ -7,16 +7,16 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:28 $
+*  $Revision: 1.43.2.1 $
 ************************************************************************* */
 
 #include "constants.h"
 #include "db.h"
 
-int CAN_SEE(struct char_data *s, struct char_data *o);
-int CAN_SEE_OBJ(struct char_data *ch, struct obj_data *obj);
+int CAN_SEE(char_data *s, char_data *o);
+int CAN_SEE_OBJ(char_data *ch, obj_data *obj);
 
 #define LOWER(c) (((c)>='A'  && (c) <= 'Z') ? ((c)+('a'-'A')) : (c))
 
@@ -45,7 +45,7 @@ inline bool IS_WRITING(char_data* ch) {
 
 #define IS_AFFECTED(ch,skill) ( IS_SET((ch)->affected_by, (skill)) )
 
-bool is_light(struct room_data* rp);
+bool is_light(room_data* rp);
 #define is_dark(rp)		!is_light(rp)
 
 #define IS_LIGHT(room)		is_light(real_roomp(room))
@@ -213,7 +213,7 @@ inline int GET_DAMROLL(char_data* ch) {
 
 #define GET_TRUST(ch)	(IS_GOD(ch) ? (ch)->trust : 0)
 
-void WAIT_STATE(struct char_data* ch, int cycle);
+void WAIT_STATE(char_data* ch, int cycle);
 
 /* Object And Carry related macros */
 
@@ -277,7 +277,7 @@ inline bool CanHurt(char_data* ch, char_data* vict) {
     return GET_TRUST(ch) && GET_TRUST(ch) >= GET_TRUST(vict);
 }
 
-int IS_POLICE(struct char_data* ch);
+int IS_POLICE(char_data* ch);
 
 #define IS_CORPSE(obj) (GET_ITEM_TYPE((obj))==ITEM_CONTAINER && \
 			(obj)->value[3] && \
@@ -285,9 +285,9 @@ int IS_POLICE(struct char_data* ch);
 
 #define EXIT(rp, door)  ((rp)->dir_option[door])
 
-int exit_ok(struct room_direction_data *, struct room_data **);
-bool CAN_GO(struct room_data* rp, int door);
-bool CAN_GO_HUMAN(struct room_data* rp, int door);
+int exit_ok(room_direction_data *, room_data **);
+bool CAN_GO(room_data* rp, int door);
+bool CAN_GO_HUMAN(room_data* rp, int door);
 
 #define GET_ALIGNMENT(ch) ((ch)->alignment)
 #define GET_CHOSEN_ALIGNMENT(ch)  ((ch)->c_alignment)
@@ -305,7 +305,7 @@ bool CAN_GO_HUMAN(struct room_data* rp, int door);
 
 #define FIGHTING(ch)	((ch)->fighting != 0)
 
-extern experience_t EXP_TO_LEVEL(struct char_data* ch, int level);
+extern experience_t EXP_TO_LEVEL(char_data* ch, int level);
 
 #define IS_UID_CHAR(str)	((str)[0] == '#' && (str)[1] == 'c')
 #define IS_UID_ROOM(str)	((str)[0] == '#' && (str)[1] == 'r')

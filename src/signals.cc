@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.15.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -101,8 +101,8 @@ void signal_setup(void) {
     /* set up the deadlock-protection */
 #if defined(ITIMER_VIRTUAL) && !defined(HPUX)
     {
-        struct itimerval itime;
-        struct timeval interval;
+        itimerval itime;
+        timeval interval;
 
         interval.tv_sec = 900;
         interval.tv_usec = 0;
@@ -147,7 +147,7 @@ void logsig(int signo) {
 void panic_save(int signo) {
     static int interlock = 0;
 
-    struct descriptor_data *i;
+    descriptor_data *i;
     char_data *c;
 
     if(interlock++) {

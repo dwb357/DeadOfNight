@@ -4,9 +4,9 @@
 /*
 * Copyright 1997 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.8 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:49 $
+*  $Revision: 1.9 $
 */
 
 #ifndef DB_H
@@ -19,14 +19,14 @@ typedef struct {
 }
 rent_info_t;
 
-struct char_data* LoadChar(struct char_data* ch, const char* name, int parts);
-int SaveChar(struct char_data* recept, struct char_data* ch,
+char_data* LoadChar(char_data* ch, const char* name, int parts);
+int SaveChar(char_data* recept, char_data* ch,
              int in_room, int get_offer);
-int OfferChar(struct char_data* recept, struct char_data* ch,
-              struct obj_cost*, int in_room, int noisy,
+int OfferChar(char_data* recept, char_data* ch,
+              obj_cost*, int in_room, int noisy,
               rent_info_t* rate = 0);
-int ChargeRent(struct char_data* ch);
-void drop_unrented(struct char_data* ch);
+int ChargeRent(char_data* ch);
+void drop_unrented(char_data* ch);
 
 #endif
 

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:24 $
+*  $Revision: 1.48.2.1 $
 */
 
 #include "system.h"
@@ -74,37 +74,37 @@ void slog(const char* mess) {
     fprintf(stderr, "SLOG: %s\n", mess);
 }
 
-int get_speed(struct char_data*) {
+int get_speed(char_data*) {
     return 1;
 }
 
-void InitABoard(struct obj_data* obj) {}
+void InitABoard(obj_data* obj) {}
 
 void act(const char *str, int hide_invisible, char_data *ch,
          obj_data *obj, const void *vict_obj, int type) {}
 
-void add_follower(struct char_data* mob, struct char_data* master, bool quiet) {
+void add_follower(char_data* mob, char_data* master, bool quiet) {
     log("add_follower stub called!  You said that would never happen");
     abort();
 }
 
-void send_to_char(const char* mesg, struct char_data* ch) {
+void send_to_char(const char* mesg, char_data* ch) {
     fprintf(stderr, "%s: %s", GET_NAME(ch), mesg);
 }
 
-void do_return(struct char_data* ch, const char* arg, int cmd) {}
+void do_return(char_data* ch, const char* arg, int cmd) {}
 
 void write_to_q(const char *txt, txt_q *queue) {}
 
-int CAN_SEE(struct char_data* ch, struct char_data* vict) {
+int CAN_SEE(char_data* ch, char_data* vict) {
     return 1;
 }
 
 
 /* Calculate the MUD time passed over the last t2-t1 centuries (secs) */
-struct time_info_data mud_time_passed(time_t t2, time_t t1) {
+time_info_data mud_time_passed(time_t t2, time_t t1) {
     long secs;
-    struct time_info_data now;
+    time_info_data now;
 
     secs = (long) (t2 - t1);
 
@@ -124,8 +124,8 @@ struct time_info_data mud_time_passed(time_t t2, time_t t1) {
 
 
 
-struct time_info_data age(struct char_data *ch) {
-    struct time_info_data player_age;
+time_info_data age(char_data *ch) {
+    time_info_data player_age;
 
     player_age = mud_time_passed(time(0),ch->birth);
 
@@ -134,15 +134,15 @@ struct time_info_data age(struct char_data *ch) {
     return(player_age);
 }
 
-void stop_fighting(struct char_data* ch) {}
+void stop_fighting(char_data* ch) {}
 
-void die_follower(struct char_data* ch) {}
+void die_follower(char_data* ch) {}
 
-void Dismount(struct char_data* ch, int pos) {}
+void Dismount(char_data* ch, int pos) {}
 
-void ThrowRider(struct char_data* ch, int pos) {}
+void ThrowRider(char_data* ch, int pos) {}
 
-struct char_data* pop_character(struct char_data* ch) {
+char_data* pop_character(char_data* ch) {
     return NULL;
 }
 
@@ -158,20 +158,20 @@ int total_exp(int level) {
 }
 #endif
 
-int NewSkillSave(struct char_data* ch, struct char_data* vict,
+int NewSkillSave(char_data* ch, char_data* vict,
 		 int skillNo, int extraMods, long immunes) {
     return 0;
 }
 
-void do_look(struct char_data* ch, char* arg, int cmd) {}
+void do_look(char_data* ch, char* arg, int cmd) {}
 
-void do_death_trap(struct char_data* v) {}
+void do_death_trap(char_data* v) {}
 
-void stop_follower(struct char_data* ch, bool expire) {}
+void stop_follower(char_data* ch, bool expire) {}
 
 void path_kill(track_path* path) {}
 
-void stop_opponents(struct char_data* ch, int was_room) {}
+void stop_opponents(char_data* ch, int was_room) {}
 
 int next_pulse(int wait) {
     return 0;
@@ -201,29 +201,29 @@ bool OccurToRoom(room_data*, char_data*, OccurType, long, const char*) {
     return false;
 }
 
-experience_t EXP_TO_LEVEL(struct char_data* ch, int level) {
+experience_t EXP_TO_LEVEL(char_data* ch, int level) {
     return 0;
 }
 
-void add_char_to_hero_list(struct char_data *ch) {}
+void add_char_to_hero_list(char_data *ch) {}
 
-void add_char_to_legend_list(struct char_data *ch) {}
+void add_char_to_legend_list(char_data *ch) {}
 
-void char_to_world(struct char_data* ch) {}
+void char_to_world(char_data* ch) {}
 
-void char_from_world(struct char_data* ch) {}
+void char_from_world(char_data* ch) {}
 
-void obj_to_world(struct obj_data* ch) {}
+void obj_to_world(obj_data* ch) {}
 
-void obj_from_world(struct obj_data* ch) {}
+void obj_from_world(obj_data* ch) {}
 
-void update_regens(struct char_data* ch, int flags) {}
+void update_regens(char_data* ch, int flags) {}
 
-void stop_charging(struct char_data* ch) {}
+void stop_charging(char_data* ch) {}
 
-void queue_mobile_activity(struct char_data* ch) {}
+void queue_mobile_activity(char_data* ch) {}
 
-struct obj_data* get_obj_num(int id) {
+obj_data* get_obj_num(int id) {
     return 0;
 }
 
@@ -236,13 +236,13 @@ void affected_type::unaffect(void) {}
 
 void affected_type::affect(void) {}
 
-int print_ch(struct char_data* ch, const char* fmt, ...) {
+int print_ch(char_data* ch, const char* fmt, ...) {
     return 0;
 }
 
-void ClearHunt(struct char_data* ch) {}
+void ClearHunt(char_data* ch) {}
 
-int SkillCap(struct char_data* ch, int sknum) {
+int SkillCap(char_data* ch, int sknum) {
     return 100;
 }
 

@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:28 $
+*  $Revision: 1.89.2.1 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -84,7 +84,7 @@ struct SpecialProc {
     }
     ~SpecialProc(void) {}
 
-    struct SpecialProc*	next;
+    SpecialProc*	next;
     sstring_t		name;
     void*		proc;	// type checked BEFORE we create
     dword		interest;
@@ -299,7 +299,7 @@ public:
     FLAGS rest_flags;		// restrictions
 
     int in_room;		/* In what room -1 when conta/carr  */
-    struct obj_affected_type
+    obj_affected_type
                 affected[MAX_OBJ_AFFECT]; /* Which abilities in PC to change  */
 
     sstring_t name;		/* Title of object :get etc.        */
@@ -385,7 +385,7 @@ public:
     sstring_t name;		/* Rooms name 'You are ...'           */
     sstring_t description;	/* Shown when entered                 */
     vector<extra_descr_data>	ex_descriptions;
-    struct room_direction_data *dir_option[6]; /* Directions           */
+    room_direction_data *dir_option[6]; /* Directions           */
     FLAGS room_flags;		/* DEATH,DARK ... etc                 */
 
     SpecialProc* specials;	// special proc list
@@ -427,6 +427,8 @@ bool recognize :
 
 /* ================== Structure for player/non-player ===================== */
 class CAliases;
+class Board;
+struct track_path;
 
 class char_data : public game_data, virtual public MTaggedObject {
 public:
@@ -451,7 +453,7 @@ public:
     sstring_t	password;
 
     dword in_room;		/* Location                    */
-    struct Board* board;
+    Board* board;
 
     FLAGS resist;		/* Resistances                  */
     FLAGS immune;		/* Meta Immunities             */
@@ -502,7 +504,7 @@ public:
     time_t motd;		/* PC last time we saw the motd		*/
     time_t imotd;		/* PC last time we saw the imotd	*/
 
-    struct char_ability_data abilities;	/* Abilities                  */
+    char_ability_data abilities;	/* Abilities                  */
 
     word flee;			// hp flee threshold
 
@@ -567,7 +569,7 @@ public:
     sstring_t	prompt;
     sstring_t	hostname;
 
-    struct char_skill_data *skills; /* Skills                     */
+    char_skill_data *skills; /* Skills                     */
 
     GAMEDATA equipment[MAX_WEAR]; /* Equipment array            */
 
@@ -601,7 +603,7 @@ public:
 
     event_t*			timers[MAX_CHAR_TIMERS];
 
-    struct track_path*		hunt_info;
+    track_path*		hunt_info;
 
     GAMEDATA			other_gate;
 
@@ -676,7 +678,7 @@ public:
     char *showstr_point;	/*       -                    */
     int max_str;		/* -                          */
     sstring_t* sstr;		/* alternate form...		*/
-    void (*input_fun)(struct char_data *, char *);
+    void (*input_fun)(char_data *, char *);
     /* for editors etc.           */
     short prompt_timer;	/* control of prompt-printing */
     char buf[MAX_STRING_LENGTH]; /* buffer for raw input       */
@@ -686,7 +688,7 @@ public:
 
     GAMEDATA character;       /* linked to char             */
 
-    struct snoop_data snoop;	       /* to snoop people.	    */
+    snoop_data snoop;	       /* to snoop people.	    */
     int pwd_attempt;
     int auth_state;		// how authorized are they
     process_t*	ns_proc;
@@ -704,18 +706,18 @@ struct msg_type {
 };
 
 struct message_type {
-    struct msg_type die_msg;	/* messages when death            */
-    struct msg_type miss_msg;	/* messages when miss             */
-    struct msg_type hit_msg;	/* messages when hit              */
-    struct msg_type sanctuary_msg; /* messages when hit on sanctuary */
-    struct msg_type god_msg;	   /* messages when hit on god       */
-    struct message_type *next;	   /* to next messages of this kind.*/
+    msg_type die_msg;	/* messages when death            */
+    msg_type miss_msg;	/* messages when miss             */
+    msg_type hit_msg;	/* messages when hit              */
+    msg_type sanctuary_msg; /* messages when hit on sanctuary */
+    msg_type god_msg;	   /* messages when hit on god       */
+    message_type *next;	   /* to next messages of this kind.*/
 };
 
 struct message_list {
     int a_type;			/* Attack type */
     int number_of_attacks;	/* How many attack messages to chose from. */
-    struct message_type *msg;	/* List of messages. */
+    message_type *msg;	/* List of messages. */
 };
 
 struct dex_skill_type {

@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:28 $
+*  $Revision: 1.54.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -49,8 +49,8 @@ public:
 
     void cast(SPELL_CLASS_CAST_ARGS) {
         int door, other_room;
-        struct room_direction_data *back;
-        struct obj_data *obj;
+        room_direction_data *back;
+        obj_data *obj;
         const char* error;
 
         switch(type) {
@@ -79,7 +79,7 @@ public:
                     }
                     return;
                 } else if(door >= 0) {
-                    struct room_direction_data* exit =
+                    room_direction_data* exit =
                                     EXIT(real_roomp(ch->in_room), door);
                     if (!IS_SET(exit->exit_info, EX_ISDOOR))
                         send_to_char("That's absurd.\n\r", ch);
@@ -126,7 +126,7 @@ public:
     void cast(SPELL_CLASS_CAST_ARGS) {
         char buffer[MAX_STRING_LENGTH];
         int obj;
-        struct obj_data *o;
+        obj_data *o;
 
         one_argument(arg,buffer);
 
@@ -208,7 +208,7 @@ public:
     void cast(SPELL_CLASS_CAST_ARGS) {
         char buffer[40];
         int vnum;
-        struct char_data *mob;
+        char_data *mob;
 
         one_argument(arg, buffer);
 
@@ -236,7 +236,7 @@ public:
         polymorph(ch, mob);
     }
 
-    void polymorph(struct char_data *ch, struct char_data *mob) {
+    void polymorph(char_data *ch, char_data *mob) {
         char buf[256];
         int room = ch->in_room;
 
@@ -311,7 +311,7 @@ public:
     }
 };
 
-static const struct PolyType PolyList[] = {
+static const PolyType PolyList[] = {
             {"hawk", 8, MOB_FIRST_POLY
             }
             ,
@@ -342,7 +342,7 @@ public:
                              WHILE_STANDING, TAR_IGNORE, levels, NULL) {}
 
     void cast(SPELL_CLASS_CAST_ARGS) {
-        struct char_data *mob;
+        char_data *mob;
 
         if (IS_NPC(ch)) {
             send_to_char("You don't really want to do that.\n\r",ch);
@@ -465,7 +465,7 @@ private:
 };
 
 
-const struct PolyType monsum_list[] = {
+const PolyType monsum_list[] = {
                                           { "goblin",		5, MOB_FIRST_MONSUM
                                           },
                                           { "orc",		10, MOB_FIRST_MONSUM + 1 },
@@ -484,7 +484,7 @@ static SPELL_CLASS(summoning) monsum_register(
 );
 
 
-static const struct PolyType ansum_list[] = {
+static const PolyType ansum_list[] = {
             { "fox",		5,  MOB_FIRST_ANSUM + 0
             },
             { "owl",		10, MOB_FIRST_ANSUM + 1 },
@@ -514,7 +514,7 @@ class SPELL_CLASS(conjure_elemental) : public SPELL_CLASS(summoning) {
     void cast(SPELL_CLASS_CAST_ARGS)	{
         char buffer[40];
         int mob, obj;
-        struct obj_data *sac;
+        obj_data *sac;
 
         one_argument(arg,buffer);
 

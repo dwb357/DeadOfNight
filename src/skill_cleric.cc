@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:27 $
+*  $Revision: 1.43.2.1 $
 */
 #include "system.h"
 
@@ -173,13 +173,13 @@ public:
     }
 
     void complete(bool success) {
-        struct char_data*	ch = player();
+        char_data*	ch = player();
 
         if(!ch)
             return;
 
         if(success) {
-            struct room_data*	rp = real_roomp(ch->in_room);
+            room_data*	rp = real_roomp(ch->in_room);
 
             if(!rp)
                 return;
@@ -217,7 +217,7 @@ private:
 };
 
 void do_consecrate(COMMAND_ARGS) {
-    struct room_data*	rp = real_roomp(ch->in_room);
+    room_data*	rp = real_roomp(ch->in_room);
 
     if(!rp) {
         send_to_char("Where are you anyway?\n\r", ch);
@@ -236,7 +236,7 @@ void do_consecrate(COMMAND_ARGS) {
 }
 
 void do_desecrate(COMMAND_ARGS) {
-    struct room_data*	rp = real_roomp(ch->in_room);
+    room_data*	rp = real_roomp(ch->in_room);
 
     if(!rp) {
         send_to_char("Where are you anyway?\n\r", ch);
@@ -281,13 +281,13 @@ public:
     }
 
     void complete(bool success) {
-        struct char_data*	ch = player();
+        char_data*	ch = player();
 
         if(!ch)
             return;
 
         if(success) {
-            struct obj_data*	obj = FindObject(m_corpse);
+            obj_data*	obj = FindObject(m_corpse);
 
             if(obj) {
                 obj->char_vnum = 0;	// prevent spirit counting
@@ -302,8 +302,8 @@ private:
 };
 
 void do_last_rite(COMMAND_ARGS) {
-    struct obj_data*	corpse;
-    struct room_data*	rp = real_roomp(ch->in_room);
+    obj_data*	corpse;
+    room_data*	rp = real_roomp(ch->in_room);
 
     if(!rp) {
         send_to_char("Where are you anyway?\n\r", ch);

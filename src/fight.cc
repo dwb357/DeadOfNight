@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/05/22 06:23:25 $
+*  $Revision: 1.262.2.1 $
 */
 
 #include "system.h"
@@ -1350,7 +1350,7 @@ void dam_message(int dam, char_data *ch, char_data *victim,
                             "The last thing you see is $n deliver a horrific #w to your head.."}
 
                     };
-    struct dam_weapon_type misses[] = {
+    dam_weapon_type misses[] = {
                                           {
                                               0,
                                               "$n misses $N.",

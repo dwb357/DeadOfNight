@@ -4,9 +4,9 @@
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.5 $
 */
 
 #define TRAP_EFFECT_TYPE   0
@@ -44,15 +44,15 @@
 #define GET_TRAP_DAM_TYPE(obj) (obj)->value[TRAP_DAM_TYPE]
 
 
-void do_death_trap(struct char_data* v);
-int CheckForMoveTrap(struct char_data *ch, int dir);
-int CheckForGetTrap(struct char_data *ch, struct obj_data *i);
-int CheckForAnyTrap(struct char_data *ch, struct obj_data *i);
-void FindTrapDamage( struct char_data *v, struct obj_data *i);
-void TrapDamage(struct char_data *v,int damtype, int amnt, struct obj_data *t);
-void TrapDam(struct char_data *v, int damtype, int amnt, struct obj_data *t);
-void TrapTeleport(struct char_data *v);
-void TrapSleep(struct char_data *v);
-void InformMess( struct char_data *v);
+void do_death_trap(char_data* v);
+int CheckForMoveTrap(char_data *ch, int dir);
+int CheckForGetTrap(char_data *ch, obj_data *i);
+int CheckForAnyTrap(char_data *ch, obj_data *i);
+void FindTrapDamage( char_data *v, obj_data *i);
+void TrapDamage(char_data *v,int damtype, int amnt, obj_data *t);
+void TrapDam(char_data *v, int damtype, int amnt, obj_data *t);
+void TrapTeleport(char_data *v);
+void TrapSleep(char_data *v);
+void InformMess( char_data *v);
 
 #endif

@@ -4,28 +4,28 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.9 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:49 $
+*  $Revision: 1.10 $
 */
 
 #include "structs.h"
 
-int GetClassLevel(struct char_data *ch, int clss);
+int GetClassLevel(char_data *ch, int clss);
 int ClassIndex(int num);
-int OnlyClass( struct char_data *ch, int clss);
+int OnlyClass( char_data *ch, int clss);
 #define HasClass(__ch, __clss)	IS_SET((__ch)->clss, __clss)
-int HowManyClasses(struct char_data *ch);
-int BestClass(struct char_data* ch);
-int BestFightingClass(struct char_data *ch);
-int BestMagicClass(struct char_data *ch);
-int GetMaxLevel(struct char_data *ch);
-int GetSecMaxLev(struct char_data* ch);
-int GetThirdMaxLev(struct char_data* ch);
+int HowManyClasses(char_data *ch);
+int BestClass(char_data* ch);
+int BestFightingClass(char_data *ch);
+int BestMagicClass(char_data *ch);
+int GetMaxLevel(char_data *ch);
+int GetSecMaxLev(char_data* ch);
+int GetThirdMaxLev(char_data* ch);
 
-int GetTotLevel(struct char_data *ch);
-void StartLevels(struct char_data *ch);
-int ParseSingleClass(struct char_data *ch);
+int GetTotLevel(char_data *ch);
+void StartLevels(char_data *ch);
+int ParseSingleClass(char_data *ch);
 int WhichClass(char abbr);
 
 inline void SET_MAX_LEVEL(char_data* ch, int l = -1) {
