@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2000/01/14 18:49:45 $
-*  $Revision: 1.40 $
+*  $Date: 2000/10/17 21:12:20 $
+*  $Revision: 1.41 $
 */
 #include "config.h"
 
@@ -1095,9 +1095,10 @@ void do_dirt_throw(COMMAND_ARGS)
 	    FALSE, ch, NULL, opp, TO_VICT);
 
 	if(ch != opp)
+	{
 	    LearnFromMistake(ch, SKILL_DIRT_THROW, false);
-
-	StartFight(opp, ch, FALSE, FALSE);
+	    StartFight(opp, ch, FALSE, FALSE);
+	}
     }
     else if(!parry_check(ch, opp, SKILL_DIRT_THROW))
     {
