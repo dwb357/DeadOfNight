@@ -3715,10 +3715,25 @@ A map of Pangaea is curled up here on the floor.
 ~
                         The City of Pangaea
 
+Stores          Guilds
+S1--Potions     G1--Mage                        C Castle
+S2--Scrolls     G2--Psionist                    T Temple
+S3--Weapons     G3--Ranger                      N Inn
+S4--Armor       G4--Druid                       I Ivory Tower
+S5--Leather     G5--Warrior                     W Warehouse
+S6--Grocer      G6--Thief                       D Dock
+S7--Pet Store   G7--Paladin (in temple)         E Gate
+S8--Boat Maker  G8--Cleric (in temple)          Z Zoo
+S9--Bank        G9--Shifter (in ivory tower)    B City Hall
+                                                F Stable
+						S Stadium
+						X Dump      
+                                                Q Market Square
+
 
         C       F       T       E       M   M   M     RAMBLERS
         |       |       |       |       |   |   |      HAVEN
-      B-+-------+-------+ BROCK +-------+---+---+--+----+--+--+
+      B-+--+----+-------+ BROCK +-------+---+---+--+----+--+--+
            |    C       |       |       |       B  |    |     |
         H  S G1-A-G2    |   S1  |   S2  |   S3  A  |    |     |
         |       R       |   |   |   |   |   |   R  |    |     |
@@ -3738,22 +3753,6 @@ A map of Pangaea is curled up here on the floor.
     |       |       |       |       |       |
     D       D       D       D       D       D
 
-
-
-Stores          Guilds
-S1--Potions     G1--Mage                        C Castle
-S2--Scrolls     G2--Psionist                    T Temple
-S3--Weapons     G3--Ranger                      N Inn
-S4--Armor       G4--Druid                       I Ivory Tower
-S5--Leather     G5--Warrior                     W Warehouse
-S6--Grocer      G6--Thief                       D Dock
-S7--Pet Store   G7--Paladin (in temple)         E Gate
-S8--Boat Maker  G8--Cleric (in temple)          Z Zoo
-S9--Bank        G9--Shifter (in ivory tower)    B City Hall
-                                                F Stable
-						S Stadium
-						X Dump      
-                                                Q Market Square
 ~
 16 0 1 0
 0 0 0 0
