@@ -18,16 +18,22 @@ void Usage(const char* name);
 void equip(struct char_data* ch);
 void show_equip(struct obj_data* obj, int indent);
 
+bool	show_loader = FALSE;
+
 int main(int argc, char** argv)
 {
     int opt;
     extern int optind;
     extern char* optarg;
     
-    while((opt = getopt(argc, argv, "l:d:o:f")) != EOF)
+    while((opt = getopt(argc, argv, "l:d:o:fL")) != EOF)
     {
 	switch(opt)
 	{
+	case 'L':
+	    show_loader = !show_loader;
+	    break;
+	    
 	default:
 	    if(db_arg(opt))
 		continue;
@@ -79,8 +85,11 @@ void show_equip(struct obj_data* obj, int indent)
 
     while(obj)
     {
-	printf("%.*s%-5d %s\n",
+	printf("%.*s%-5d %-40.40s",
 	       indent * 2, spaces, obj->item_number, ss_data(obj->name));
+	if(show_loader)
+	    printf(" %s", ss_data(obj->loader));
+	printf("\n");
 	show_equip(obj->contains, indent + 1);
 	obj = obj->next_content;
     }
