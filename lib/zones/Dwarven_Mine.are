@@ -905,7 +905,7 @@ F
 
 ~
 #10794
-mimic~
+ore rock mimic~
 the mimic~
 A funny black rock rests here half buried in the dirt.
 ~
@@ -950,6 +950,8 @@ ore rock~
 a metallic rock~
 A funny black rock rests here half buried in the dirt. 
 ~
+  This rock is metallic and parts of it are smooth and shiny. You wonder
+what it could be made of.
 ~
 8 33619976 16385 268436475
 0 0 0 0
