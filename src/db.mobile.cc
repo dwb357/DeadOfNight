@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dead $
-*  $Date: 2003/02/26 12:10:12 $
-*  $Revision: 1.107 $
+*  $Author: dwb $
+*  $Date: 2003/02/26 12:57:19 $
+*  $Revision: 1.108 $
  */
 
 #include "system.h"
@@ -1101,7 +1101,8 @@ char_data::char_data(DOMElement* node)
     setFromAttribute(logon, node, "logon");
     setFromAttribute(birth, node, "birth");
     setFromAttribute(hometown, node, "home");
-    setFromAttribute(in_room, node, "room");
+// settting room without a char_to_room call isnt a valid idea - Smith.
+//    setFromAttribute(in_room, node, "room"); 
     setFromAttribute(weight, node, "weight");
     setFromAttribute(height, node, "height");
     setFromAttribute(clss, node, "class");
