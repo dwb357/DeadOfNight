@@ -2,8 +2,8 @@
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/08 05:46:44 $
-*  $Revision: 1.75 $
+*  $Date: 2002/11/09 05:14:58 $
+*  $Revision: 1.76 $
 */
 #include "system.h"
 
@@ -560,7 +560,7 @@ public:
         char_data*	h = dynamic_cast<char_data*>(holder());
 
         delete this;
-        if (h) 
+        if (h)
             do_return(h, "", 0);
     }
 };

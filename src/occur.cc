@@ -3,8 +3,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.15 $
+*  $Date: 2002/11/09 05:14:56 $
+*  $Revision: 1.16 $
 ************************************************************************* */
 
 #include "system.h"
@@ -47,26 +47,26 @@ bool OccurToPresent(char_data* ch, OccurType type,
         }
     }
 #else
-    OBJ_IN_GDLIST(obj, ch->carrying)
+    OBJ_IN_GDLIST(obj, ch->carrying) {
         if(OccurToObj(obj, ch, type, subType, argument))
             return true;
-    END;
+    } END;
 #endif
 
     /* special in mobile present? */
     if(rp) {
-        CHAR_IN_GDLIST(mob, rp->people)
+        CHAR_IN_GDLIST(mob, rp->people) {
             if(IS_MOB(mob) && OccurToMob(mob, ch, type, subType, argument))
                 return true;
-        END;
+	} END;
     }
 
     /* special in object present? */
     if(rp) {
-        OBJ_IN_GDLIST(obj, rp->contents)
+        OBJ_IN_GDLIST(obj, rp->contents) {
             if(OccurToObj(obj, ch, type, subType, argument))
                 return true;
-        END;
+	} END;
     }
 
     return false;

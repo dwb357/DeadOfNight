@@ -1,9 +1,9 @@
 /*************************************************************************
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:52 $
+*  $Revision: 1.13 $
  ************************************************************************* */
 
 #include "system.h"
@@ -122,7 +122,7 @@ void build_help_index(void) {
 
     /* we might as well sort the stuff */
     sort(help_index.begin(),help_index.end());
-   
+  
     top_of_helpt = nr - 1;
 }
 

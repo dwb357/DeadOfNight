@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 05:46:44 $
-*  $Revision: 1.140 $
+*  $Date: 2002/11/09 05:14:59 $
+*  $Revision: 1.141 $
 */
 
 #include "system.h"
@@ -280,7 +280,7 @@ bool WeaponGuy(char_data* targ,  char_data *ch,
 
     if(ITEM_TYPE(obj) != ITEM_WEAPON ||
        GetObjectLevel(obj) > GET_MAX_LEVEL(ch) ||
-       IS_SET(obj->extra_flags, ITEM_PLAYER_MADE)) 
+       IS_SET(obj->extra_flags, ITEM_PLAYER_MADE))
     {
         if (check_soundproof(targ))
             act("$N shakes $S head.\n\r",
@@ -418,15 +418,15 @@ bool green_slime(char_data* targ, char_data *ch,
     bool found = false;
 
     if(type == occurIdle && AWAKE(targ)) {
-        CHAR_IN_GDLIST(cons, real_roomp(targ->in_room)->people)
-        if((!IS_NPC(cons)) && !IS_IMMORTAL(cons)) {
-            send_to_char(
-                "A mass of slime erupts, covering your body!", cons);
-            cast_spell(SPELL_ACID_BLAST, GET_MAX_LEVEL(targ), targ,
-                       "", SPELL_TYPE_SPELL, cons);
-            found = true;
-        }
-        END;
+        CHAR_IN_GDLIST(cons, real_roomp(targ->in_room)->people) {
+	    if((!IS_NPC(cons)) && !IS_IMMORTAL(cons)) {
+		send_to_char("A mass of slime erupts, covering your body!",
+			     cons);
+		cast_spell(SPELL_ACID_BLAST, GET_MAX_LEVEL(targ), targ,
+			   "", SPELL_TYPE_SPELL, cons);
+		found = true;
+	    }
+        } END;
     }
 
     return found;
@@ -435,14 +435,14 @@ bool green_slime(char_data* targ, char_data *ch,
 bool thief(char_data* targ, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     if(type == occurIdle && AWAKE(targ) && GET_POS(targ) == POSITION_STANDING) {
-        CHAR_IN_GDLIST(cons, real_roomp(targ->in_room)->people)
-        if(!IS_NPC(cons) &&
-                !IS_IMMORTAL(cons) &&
-                (number(1,5)<=2) && CAN_SEE(targ, cons)) {
-            npc_steal(targ, cons);
-            return true;
-        }
-        END;
+        CHAR_IN_GDLIST(cons, real_roomp(targ->in_room)->people) {
+	    if(!IS_NPC(cons) &&
+	       !IS_IMMORTAL(cons) &&
+	       (number(1,5)<=2) && CAN_SEE(targ, cons)) {
+		npc_steal(targ, cons);
+		return true;
+	    }
+        } END;
     }
 
     return false;
@@ -515,32 +515,32 @@ bool fido(char_data* targ, char_data *ch,
     register room_data *rp = 0;
 
     if (type != occurIdle ||
-            !AWAKE(targ) ||
-            (rp = real_roomp(targ->in_room)) == 0)
+	!AWAKE(targ) ||
+	(rp = real_roomp(targ->in_room)) == 0)
         return false;
 
-    OBJ_IN_GDLIST(i, rp->contents)
-    if (GET_ITEM_TYPE(i)==ITEM_CONTAINER && i->value[3]) {
-        obj_data* temp;
+    OBJ_IN_GDLIST(i, rp->contents) {
+	if (GET_ITEM_TYPE(i)==ITEM_CONTAINER && i->value[3]) {
+	    obj_data* temp;
 
-        act("$n savagely devours a corpse.", false, targ, 0, 0, TO_ROOM);
+	    act("$n savagely devours a corpse.", false, targ, 0, 0, TO_ROOM);
 
-        while(!i->contains.empty()) {
-            temp = FindObject(i->contains.back());
-            if (temp) {
-                obj_from_obj(temp);
-                obj_to_room(temp, targ->in_room);
-            } else {
-                print_log("Bad things happening with corpse contents in fido proc");
-                i->contains.pop_back();
-            }
-        }
+	    while(!i->contains.empty()) {
+		temp = FindObject(i->contains.back());
+		if (temp) {
+		    obj_from_obj(temp);
+		    obj_to_room(temp, targ->in_room);
+		} else {
+		    print_log("Bad things happening with corpse contents in fido proc");
+		    i->contains.pop_back();
+		}
+	    }
 
-        extract_obj(i);
+	    extract_obj(i);
 
-        return true;
-    }
-    END;
+	    return true;
+	}
+    } END;
 
     return false;
 }
@@ -553,19 +553,19 @@ bool janitor(char_data* targ, char_data *ch,
         return false;
 
     rp = real_roomp(targ->in_room);
-    OBJ_IN_GDLIST(i, rp->contents)
-    if (IS_SET(i->wear_flags, ITEM_TAKE) &&
+    OBJ_IN_GDLIST(i, rp->contents) {
+	if (IS_SET(i->wear_flags, ITEM_TAKE) &&
             ((i->type_flag == ITEM_DRINKCON) ||
              (i->cost <= 10))) {
-        act("$n picks up some trash.", false, targ, 0, 0, TO_ROOM);
+	    act("$n picks up some trash.", false, targ, 0, 0, TO_ROOM);
 
-        obj_from_room(i);
-        obj_to_char(i, targ);
-        if((!CAN_WEAR(i, ITEM_WEAR_ONHAND)) && (can_wear_test(targ,i)))
-            do_wear(targ,fname(OBJ_NAME(i)),0);
-        return true;
-    }
-    END;
+	    obj_from_room(i);
+	    obj_to_char(i, targ);
+	    if((!CAN_WEAR(i, ITEM_WEAR_ONHAND)) && (can_wear_test(targ,i)))
+		do_wear(targ,fname(OBJ_NAME(i)),0);
+	    return true;
+	}
+    } END;
 
     return false;
 }
@@ -592,7 +592,7 @@ bool RustMonster(char_data* targ, char_data *ch,
 
     /*
      **   choose an item of armor or a weapon that is metal
-     **  since metal isn't defined, we'll just use armor and weapons   
+     **  since metal isn't defined, we'll just use armor and weapons  
      */
 
     /*
@@ -681,22 +681,22 @@ bool temple_labrynth_sentry(char_data* targ, char_data *ch,
 
     /* Find a dude to do very evil things upon ! */
 
-    CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
-    if( GET_MAX_LEVEL(tch)>10 && CAN_SEE(targ, tch)) {
-        act("The sentry snaps out of his trance and ...",
-            1, targ, 0, 0, TO_ROOM);
-        do_say(targ, "You will die for your insolence, pig-dog!", 0);
-        if ( GET_POS(tch) > POSITION_SITTING)
-            cast_spell(SPELL_FIREBALL, 15, targ, "", SPELL_TYPE_SPELL,
-                       tch);
-        return true;
-    } else {
-        act("The sentry looks concerned and continues to push you away",
-            1, targ, 0, 0, TO_ROOM);
-        do_say(targ,
-               "Leave me alone. My vows do not permit me to kill you!", 0);
-    }
-    END;
+    CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people) {
+	if( GET_MAX_LEVEL(tch)>10 && CAN_SEE(targ, tch)) {
+	    act("The sentry snaps out of his trance and ...",
+		1, targ, 0, 0, TO_ROOM);
+	    do_say(targ, "You will die for your insolence, pig-dog!", 0);
+	    if ( GET_POS(tch) > POSITION_SITTING)
+		cast_spell(SPELL_FIREBALL, 15, targ, "", SPELL_TYPE_SPELL,
+			   tch);
+	    return true;
+	} else {
+	    act("The sentry looks concerned and continues to push you away",
+		1, targ, 0, 0, TO_ROOM);
+	    do_say(targ,
+		   "Leave me alone. My vows do not permit me to kill you!", 0);
+	}
+    } END;
 
     return false;
 }
@@ -851,32 +851,32 @@ bool cityguard(char_data* targ, char_data *ch,
         evil = 0;
 
         if (!check_peaceful(targ, "")) {
-            CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
-            if (!IS_PC(tch) &&
+            CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people) {
+		if (!IS_PC(tch) &&
                     IsUndead(tch) &&
                     CAN_SEE(targ, tch) &&
                     targ->master != tch->Ident()) {
-                if (!check_soundproof(targ))
-                    act("$n screams 'EVIL!!!  BANZAI!  SPOOON!'",
-                        false, targ, 0, 0, TO_ROOM);
-                hit(targ, tch, TYPE_UNDEFINED);
-                return true;
-            }
-            if((vict = FindChar(tch->fighting))) {
-                if ((GET_ALIGNMENT(tch) < max_evil) &&
+		    if (!check_soundproof(targ))
+			act("$n screams 'EVIL!!!  BANZAI!  SPOOON!'",
+			    false, targ, 0, 0, TO_ROOM);
+		    hit(targ, tch, TYPE_UNDEFINED);
+		    return true;
+		}
+		if((vict = FindChar(tch->fighting))) {
+		    if ((GET_ALIGNMENT(tch) < max_evil) &&
                         (IS_NPC(tch) || IS_NPC(vict))) {
-                    max_evil = GET_ALIGNMENT(tch);
-                    evil = tch;
-                }
-            }
-            END;
+			max_evil = GET_ALIGNMENT(tch);
+			evil = tch;
+		    }
+		}
+            } END;
 
             if(evil) {
                 vict = FindChar(evil->fighting);
 
                 if (GET_ALIGNMENT(vict) >= 0) {
                     if (GET_HIT(vict) > GET_HIT(targ) ||
-                            (vict->attackers > 3)) {
+			(vict->attackers > 3)) {
                         if (!check_soundproof(targ))
                             act("$n screams 'PROTECT THE INNOCENT! BANZAI!!! CHARGE!!! SPOON!'",
                                 false, targ, 0, 0, TO_ROOM);
@@ -894,7 +894,7 @@ bool cityguard(char_data* targ, char_data *ch,
                             SpaceForSkills(targ);
 
                         if (!GET_SKILL(targ, SKILL_RESCUE))
-                            SET_SKILL(targ, SKILL_RESCUE, 
+                            SET_SKILL(targ, SKILL_RESCUE,
 				      GET_MAX_LEVEL(targ)*3+30);
                         if(targ->master == evil->Ident())
                             do_action(targ, fname(GET_NAME(evil)), 130);
@@ -943,9 +943,9 @@ bool banana(char_data* targ, char_data *ch,
 }
 
 /***********************************************************************
- 
+
 			   CHESSBOARD PROCS
- 
+
  ***********************************************************************/
 
 /*
@@ -971,12 +971,12 @@ bool jugglernaut(char_data* targ, char_data *ch,
             return false;
 
         i = number(0,IS_CARRYING_N(targ));
-        OBJ_IN_GDLIST(obj, targ->carrying)
-        if(--i <= 0) {
-            tmp_obj=obj;
-            break;
-        }
-        END;
+        OBJ_IN_GDLIST(obj, targ->carrying) {
+	    if(--i <= 0) {
+		tmp_obj=obj;
+		break;
+	    }
+	} END;
 
         if (number(0,6)) {
             if (number(0,2)) {
@@ -1159,7 +1159,7 @@ bool Keftab(char_data* targ, char_data *ch,
         /* find a victim */
 
         found = false;
-        EACH_CHARACTER(i)
+        EACH_CHARACTER(i) {
             if (!IS_NPC(targ)) {
                 for(targ_item = SWORD_ANCIENTS ;
                         !found && (targ_item <= SWORD_ANCIENTS + 20);
@@ -1172,7 +1172,7 @@ bool Keftab(char_data* targ, char_data *ch,
                     }
                 }
             }
-        END;
+	} END;
 
     } else {
 
@@ -1426,22 +1426,22 @@ bool SultanGuard(char_data* targ, char_data *ch,
         if (check_peaceful(targ, ""))
             return false;
 
-        CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
-        if(IS_SET(tch->flags, PLR_PKILLER)) {
-            if(!check_soundproof(targ))
-                act("$n screams 'MURDERER!!!'",
-                    false, targ, 0, 0, TO_ROOM);
-            hit(targ, tch, TYPE_UNDEFINED);
-            return true;
-        }
-        if ((vict = FindChar(tch->fighting))) {
-            if ((GET_ALIGNMENT(tch) < max_evil) &&
+        CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people) {
+	    if(IS_SET(tch->flags, PLR_PKILLER)) {
+		if(!check_soundproof(targ))
+		    act("$n screams 'MURDERER!!!'",
+			false, targ, 0, 0, TO_ROOM);
+		hit(targ, tch, TYPE_UNDEFINED);
+		return true;
+	    }
+	    if ((vict = FindChar(tch->fighting))) {
+		if ((GET_ALIGNMENT(tch) < max_evil) &&
                     (IS_NPC(tch) || IS_NPC(vict))) {
-                max_evil = GET_ALIGNMENT(tch);
-                evil = tch;
-            }
-        }
-        END;
+		    max_evil = GET_ALIGNMENT(tch);
+		    evil = tch;
+		}
+	    }
+        } END;
 
         if (evil && (GET_ALIGNMENT(FindChar(evil->fighting)) >= 0)) {
             if (!check_soundproof(targ)) {
@@ -1488,22 +1488,22 @@ bool MordGuard(char_data* targ, char_data *ch,
         if (check_peaceful(targ, ""))
             break;
 
-        CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
-        if(IS_SET(tch->flags, PLR_PKILLER)) {
-            if(!check_soundproof(targ))
-                act("$n screams 'MURDERER!!!'",
-                    false, targ, 0, 0, TO_ROOM);
-            hit(targ, tch, TYPE_UNDEFINED);
-            return true;
-        }
-        if (tch->fighting) {
-            if ((GET_ALIGNMENT(tch) < max_evil) &&
+        CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people) {
+	    if(IS_SET(tch->flags, PLR_PKILLER)) {
+		if(!check_soundproof(targ))
+		    act("$n screams 'MURDERER!!!'",
+			false, targ, 0, 0, TO_ROOM);
+		hit(targ, tch, TYPE_UNDEFINED);
+		return true;
+	    }
+	    if (tch->fighting) {
+		if ((GET_ALIGNMENT(tch) < max_evil) &&
                     (IS_NPC(tch) || IS_NPC(FindChar(tch->fighting)))) {
-                max_evil = GET_ALIGNMENT(tch);
-                evil = tch;
-            }
-        }
-        END;
+		    max_evil = GET_ALIGNMENT(tch);
+		    evil = tch;
+		}
+	    }
+        } END;
 
         if (evil && (GET_ALIGNMENT(FindChar(evil->fighting)) >= 0)) {
             if (!check_soundproof(targ)) {
@@ -2019,13 +2019,13 @@ bool trapper(char_data* targ, char_data *ch,
     switch(type) {
     case occurIdle:
         // attack anybody walking on us
-        CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
-        if(targ != tch && !IS_IMMORTAL(tch) &&
-                !IS_AFFECTED(tch,AFF_FLYING)) {
-            set_fighting(targ,tch);
-            return true;
-        }
-        END;
+        CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people) {
+	    if(targ != tch && !IS_IMMORTAL(tch) &&
+	       !IS_AFFECTED(tch,AFF_FLYING)) {
+		set_fighting(targ,tch);
+		return true;
+	    }
+        } END;
         return false;
 
     case occurCombat:
@@ -2081,15 +2081,15 @@ bool trogcook(char_data* targ, char_data *ch,
     if(type != occurIdle)
         return false;
 
-    CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
-    if(IS_NPC(tch) && IsAnimal(tch) && CAN_SEE(targ, tch)) {
-        if (!check_soundproof(targ))
-            act("$n cackles 'Something else for the pot!'",
-                false,targ,0,0,TO_ROOM);
-        hit(targ, tch, TYPE_UNDEFINED);
-        return true;
-    }
-    END;
+    CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people) {
+	if(IS_NPC(tch) && IsAnimal(tch) && CAN_SEE(targ, tch)) {
+	    if (!check_soundproof(targ))
+		act("$n cackles 'Something else for the pot!'",
+		    false,targ,0,0,TO_ROOM);
+	    hit(targ, tch, TYPE_UNDEFINED);
+	    return true;
+	}
+    } END;
 
     corpse = get_obj_in_list_vis(targ,"corpse",
                                  real_roomp(targ->in_room)->contents);
@@ -2199,13 +2199,13 @@ bool troguard(char_data* targ, char_data *ch,
         max_good = -1001;
         good = 0;
 
-        CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people)
-        if ((GET_ALIGNMENT(tch) > max_good) && !IS_IMMORTAL(tch) &&
+        CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people) {
+	    if ((GET_ALIGNMENT(tch) > max_good) && !IS_IMMORTAL(tch) &&
                 (!IS_NPC(tch) || (IS_NPC(tch) && (GET_RACE(tch) != RACE_TROGLODYTE)))) {
-            max_good = GET_ALIGNMENT(tch);
-            good = tch;
-        }
-        END;
+		max_good = GET_ALIGNMENT(tch);
+		good = tch;
+	    }
+	} END;
 
         if (check_peaceful(targ, ""))
             return false;
@@ -2352,35 +2352,35 @@ bool lone_troll (char_data* targ, char_data *ch,
 
     /*** go through contents of room ***/
     rp = real_roomp(targ->in_room);
-    OBJ_IN_GDLIST(i, rp->contents)
-    /*** check for a corpse ***/
-    if (GET_ITEM_TYPE(i)==ITEM_CONTAINER && i->value[3]) {
-        act("$n plunders a corpse and then hungrily devours it!",
-            false, targ, 0, 0, TO_ROOM);
+    OBJ_IN_GDLIST(i, rp->contents) {
+	/*** check for a corpse ***/
+	if (GET_ITEM_TYPE(i)==ITEM_CONTAINER && i->value[3]) {
+	    act("$n plunders a corpse and then hungrily devours it!",
+		false, targ, 0, 0, TO_ROOM);
 
-        OBJ_IN_GDLIST(temp, i->contains)
-        /*** take item from corpse if possible ***/
-        if (IS_SET(temp->wear_flags, ITEM_TAKE)) {
-            obj_from_obj(temp);
-            obj_to_char(temp,targ);
+	    OBJ_IN_GDLIST(temp, i->contains) {
+		/*** take item from corpse if possible ***/
+		if (IS_SET(temp->wear_flags, ITEM_TAKE)) {
+		    obj_from_obj(temp);
+		    obj_to_char(temp,targ);
 
-            /*** wear item if not a weapon ***/
-            if((!CAN_WEAR(temp, ITEM_WEAR_ONHAND)) &&
-                    (can_wear_test(targ,temp)))
-                do_wear(targ,fname(OBJ_NAME(temp)),0);
+		    /*** wear item if not a weapon ***/
+		    if((!CAN_WEAR(temp, ITEM_WEAR_ONHAND)) &&
+		       (can_wear_test(targ,temp)))
+			do_wear(targ,fname(OBJ_NAME(temp)),0);
 
-            /*** cannot take item, so transfer from corpse to room ***/
-        } else {
-            obj_from_obj(temp);
-            obj_to_room(temp,targ->in_room);
-        }
-        END;
+		    /*** cannot take item, so transfer from corpse to room ***/
+		} else {
+		    obj_from_obj(temp);
+		    obj_to_room(temp,targ->in_room);
+		}
+	    } END;
 
-        /*** destroy the corpse ***/
-        extract_obj(i);
-        return true;
-    }
-    END;
+	    /*** destroy the corpse ***/
+	    extract_obj(i);
+	    return true;
+	}
+    } END;
 
     return false;
 }
@@ -2716,7 +2716,7 @@ bool web_slinger(char_data* targ, char_data *ch,
 
 bool mindflayer(char_data* targ, char_data *ch,
                OccurType type, int cmd, const void *arg, SpecialProc *sp) {
-    int real_mana; 
+    int real_mana;
     bool flag=false;
 
     if (type != occurCombat || !AWAKE(targ))
@@ -2767,36 +2767,36 @@ bool attack_evil (char_data* targ, char_data *ch,
 
     /*** find the most evil pc or npc in the room (except for gods :) ***/
     evilch=NULL;
-    CHAR_IN_GDLIST(tempch, real_roomp(targ->in_room)->people)
-    if(IS_SET(tempch->flags, PLR_PKILLER)) {
-        if(!check_soundproof(targ))
-            act ("$n screams 'Thou art a murderer and must be DESTROYED!'",
-                 false, targ, 0, 0, TO_ROOM);
-        hit(targ, tempch, TYPE_UNDEFINED);
-        return true;
-    }
-    if(IS_SET(tempch->flags, PLR_THIEF)) {
-        if(!check_soundproof(targ))
-            act ("$n screams 'Thou are a thief and must be DESTROYED!'",
-                 false, targ, 0, 0, TO_ROOM);
-        hit(targ, tempch, TYPE_UNDEFINED);
-        return true;
-    }
-    if(IS_SET(tempch->flags, PLR_LOSER)) {
-        if(!check_soundproof(targ)) {
-            do_action(targ,"",27);
-            act ("$n says 'We don't need your kind around here BOY'",
-                 false, targ, 0, 0, TO_ROOM);
-        }
-        hit(targ, tempch, TYPE_UNDEFINED);
-        return true;
-    }
+    CHAR_IN_GDLIST(tempch, real_roomp(targ->in_room)->people) {
+	if(IS_SET(tempch->flags, PLR_PKILLER)) {
+	    if(!check_soundproof(targ))
+		act ("$n screams 'Thou art a murderer and must be DESTROYED!'",
+		     false, targ, 0, 0, TO_ROOM);
+	    hit(targ, tempch, TYPE_UNDEFINED);
+	    return true;
+	}
+	if(IS_SET(tempch->flags, PLR_THIEF)) {
+	    if(!check_soundproof(targ))
+		act ("$n screams 'Thou are a thief and must be DESTROYED!'",
+		     false, targ, 0, 0, TO_ROOM);
+	    hit(targ, tempch, TYPE_UNDEFINED);
+	    return true;
+	}
+	if(IS_SET(tempch->flags, PLR_LOSER)) {
+	    if(!check_soundproof(targ)) {
+		do_action(targ,"",27);
+		act ("$n says 'We don't need your kind around here BOY'",
+		     false, targ, 0, 0, TO_ROOM);
+	    }
+	    hit(targ, tempch, TYPE_UNDEFINED);
+	    return true;
+	}
 
-    if (GET_ALIGNMENT(tempch)<=evil_align && (!IS_IMMORTAL(tempch)) && CAN_SEE(targ,tempch)) {
-        evil_align=GET_ALIGNMENT(tempch);
-        evilch=tempch;
-    }
-    END;
+	if (GET_ALIGNMENT(tempch)<=evil_align && (!IS_IMMORTAL(tempch)) && CAN_SEE(targ,tempch)) {
+	    evil_align=GET_ALIGNMENT(tempch);
+	    evilch=tempch;
+	}
+    } END;
 
     /*** if we found an evil pc or npc then attack it ***/
     if (evilch && (!check_peaceful(targ,""))) {
@@ -2825,15 +2825,15 @@ bool possession_mob (char_data* targ, char_data *ch,
     case occurIdle:
         // possession zombies can't abide the presence of other
         //  undead, rather jealous chaps you might say...
-        CHAR_IN_GDLIST(tempch, real_roomp(targ->in_room)->people)
-        if(targ != tempch &&
-                tempch->race == RACE_UNDEAD &&
-                !IS_IMMORTAL(tempch) &&
-                CAN_SEE(targ, tempch)) {
-            vict = tempch;
-            break;
-        }
-        END;
+        CHAR_IN_GDLIST(tempch, real_roomp(targ->in_room)->people) {
+	    if(targ != tempch &&
+	       tempch->race == RACE_UNDEAD &&
+	       !IS_IMMORTAL(tempch) &&
+	       CAN_SEE(targ, tempch)) {
+		vict = tempch;
+		break;
+	    }
+	} END;
         break;
 
     case occurCombat:
@@ -2871,21 +2871,21 @@ bool wild_undead(char_data* targ, char_data *ch,
         // search the room for both the highest level
         //  similar undead in the room and the first
         //  player.
-        CHAR_IN_GDLIST(tempch, real_roomp(targ->in_room)->people)
-        if(CAN_SEE(targ, tempch) &&
-                !IS_SET(tempch->flags, PLR_NOHASSLE)) {
-            if(targ->nr == tempch->nr) {
-                if(GET_MAX_LEVEL(tempch) > boss_level) {
-                    boss = tempch;
-                    boss_level = GET_MAX_LEVEL(tempch);
-                }
-            } else if(!vict &&
-                      !IS_NPC(tempch) &&
-                      !IsVampire(tempch)) {
-                vict = tempch;
-            }
-        }
-        END;
+        CHAR_IN_GDLIST(tempch, real_roomp(targ->in_room)->people) {
+	    if(CAN_SEE(targ, tempch) &&
+	       !IS_SET(tempch->flags, PLR_NOHASSLE)) {
+		if(targ->nr == tempch->nr) {
+		    if(GET_MAX_LEVEL(tempch) > boss_level) {
+			boss = tempch;
+			boss_level = GET_MAX_LEVEL(tempch);
+		    }
+		} else if(!vict &&
+			  !IS_NPC(tempch) &&
+			  !IsVampire(tempch)) {
+		    vict = tempch;
+		}
+	    }
+        } END;
 
         // if we found somebody to be a boss and it isn't
         //  and we aren't already following them, then
@@ -3039,7 +3039,7 @@ bool bounty_hunter(char_data* targ, char_data* ch,
         found = NULL;
         level = 0;
 
-        EACH_DESCRIPTOR(i) 
+        EACH_DESCRIPTOR(i) {
             char_data*	ch = NULL;
 
             if(i->connected == CON_PLAYING &&
@@ -3062,7 +3062,7 @@ bool bounty_hunter(char_data* targ, char_data* ch,
                         can_do(targ, SPELL_NATURE_WALK, true))
                     AddHated(targ, ch);
             }
-        END;
+	} END;
 
         if(targ->hunt_info)
             return true;
@@ -3751,7 +3751,7 @@ protected:
             chances = 0;
             trackedId = 0;
 
-            EACH_OBJECT(obj) 
+            EACH_OBJECT(obj) {
                 // if it's not an object we care about, skip it
                 if(!IsTrackedObject(obj))
                     continue;
@@ -3761,7 +3761,7 @@ protected:
                     trackedId = obj->Ident();
                     break;
                 }
-            END;
+	    } END;
 
             // nothing to fetch
             if(0 == trackedId)

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/03 00:31:40 $
-*  $Revision: 1.22 $
+*  $Author: smith $
+*  $Date: 2002/11/07 13:13:00 $
+*  $Revision: 1.23 $
  */
 
 #include "system.h"
@@ -37,7 +37,7 @@ sstring_t::sstring_t(const XMLCh* strX)
     assign(str);
 }
 
-void sstring_t::fread(FILE* fp) 
+void sstring_t::fread(FILE* fp)
 {
     assign("");
 
@@ -68,7 +68,7 @@ void sstring_t::fread(FILE* fp)
     }
 }
 
-sstring_t& sstring_t::make_lower(void) 
+sstring_t& sstring_t::make_lower(void)
 {
     char	temp[size() + 1];
 

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/23 06:35:40 $
-*  $Revision: 1.82 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:57 $
+*  $Revision: 1.83 $
 */
 
 #include "system.h"
@@ -223,9 +223,9 @@ void add_obj_cost(char_data *ch, char_data *re,
 void add_obj_cost(char_data *ch, char_data *re,
                   GDLIST& list, obj_cost *cost,
                   int rent_reg, int rent_lim) {
-    OBJ_IN_GDLIST(obj, list)
+    OBJ_IN_GDLIST(obj, list) {
         add_obj_cost(ch, re, obj, cost, rent_reg, rent_lim);
-    END;
+    } END;
 }
 
 void add_obj_cost(char_data *ch, char_data *re,
@@ -447,7 +447,7 @@ protected:
     }
 };
 
-base_special_procedure::option_list	player_house::mOptions[] = 
+base_special_procedure::option_list	player_house::mOptions[] =
 {
     BSP_BOOL("-norent", player_house::mNoRent, 0),
     BSP_INT("-normal", player_house::mNormal, DEFAULT_RENT_NORMAL),
@@ -487,7 +487,7 @@ public:
         }
 
         {
-            CHAR_IN_GDLIST(mob, rp->people) 
+            CHAR_IN_GDLIST(mob, rp->people) {
                 if(mob != ch && !IS_PC(mob) && !MobHasProc(mob, bounty_hunter)) {
                     act("You shoo $N from the inn.",
                         true, ch, NULL, mob, TO_CHAR);
@@ -498,7 +498,7 @@ public:
 
                     extract_char(mob);
                 }
-            END;
+	    } END;
         }
 
         if(rp->contents.size() != 0) {
@@ -507,9 +507,9 @@ public:
             act("$n busily cleans up the inn.",
                 true, ch, NULL, NULL, TO_ROOM);
 
-            OBJ_IN_GDLIST(obj, rp->contents)
-            extract_obj(obj);
-            END;
+            OBJ_IN_GDLIST(obj, rp->contents) {
+		extract_obj(obj);
+            } END;
         }
         delete this;
     }
@@ -752,7 +752,7 @@ protected:
     }
 };
 
-base_special_procedure::option_list	receptionist_object::mOptions[] = 
+base_special_procedure::option_list	receptionist_object::mOptions[] =
 {
     BSP_INT("-normal", receptionist_object::mNormal, DEFAULT_RENT_NORMAL),
     BSP_INT("-limited", receptionist_object::mLimited, DEFAULT_RENT_LIMITED),
@@ -799,9 +799,9 @@ void drop_unrented(char_data* ch) {
 }
 
 static void drop_unrented_obj(char_data* ch, GDLIST& list) {
-    OBJ_IN_GDLIST(obj, list)
+    OBJ_IN_GDLIST(obj, list) {
         drop_unrented_obj(ch, obj);
-    END;
+    } END;
 }
 
 static void drop_unrented_obj(char_data* ch, obj_data* obj) {

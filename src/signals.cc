@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/08/10 09:58:31 $
-*  $Revision: 1.17 $
+*  $Date: 2002/11/09 05:14:57 $
+*  $Revision: 1.18 $
 ************************************************************************* */
 
 #include "system.h"
@@ -162,19 +162,19 @@ void panic_save(int signo) {
     rl_dump(0);
     fprintf(stderr, "In panic save...  signo %d\n", signo);
 
-    EACH_DESCRIPTOR(i) 
+    EACH_DESCRIPTOR(i) {
         char_data* tmp_char;
         if ((i->connected==CON_PLAYING) &&
             (tmp_char=FindChar(i->character)) && (IS_PC(tmp_char))) {
             do_save(tmp_char,"",0);
         }
-    END;
+    } END;
 
-    EACH_CHARACTER(c) 
+    EACH_CHARACTER(c) {
         if((IS_PC(c))&&(!c->desc)) {
             do_save(c,"",0);
         }
-    END;
+    } END;
 
     log("BUG BUG BUG BUG BUG BUG BUG BUG");
     exit(1);

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/08 05:46:44 $
-*  $Revision: 1.16 $
+*  $Date: 2002/11/09 05:14:59 $
+*  $Revision: 1.17 $
 */
 #include "system.h"
 
@@ -62,7 +62,7 @@ bool SkillSave (int clss,char_data *ch,char_data *target) {
 
 bool can_do(char_data *ch, int skill, bool quiet, bool concentration) {
     spell_info *ability;
-    int x; 
+    int x;
     bool flag=false;
 
     if(concentration && ch->timers[CRAFT_TIMER]) {

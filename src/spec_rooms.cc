@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 05:46:45 $
-*  $Revision: 1.88 $
+*  $Date: 2002/11/09 05:15:00 $
+*  $Revision: 1.89 $
 */
 #include "system.h"
 
@@ -67,10 +67,10 @@ bool pet_shops(room_data* targ, char_data *ch,
 
     if (cmd==59) {		/* List */
         send_to_char("Available pets are:\n\r", ch);
-        CHAR_IN_GDLIST(pet, real_roomp(pet_room)->people)
+        CHAR_IN_GDLIST(pet, real_roomp(pet_room)->people) {
             if(!IS_PC(pet) && (6 * GET_EXP(pet)) > 0)
                 print_ch(ch, "%8ld - %s\n\r", 6*GET_EXP(pet), GET_NAME(pet).c_str());
-        END;
+	} END;
         return true;
     } else if (cmd==56) {	/* Buy */
 
@@ -86,10 +86,10 @@ bool pet_shops(room_data* targ, char_data *ch,
         if(!CountFollowers(ch, NULL))
             return true;
 
-        EACH_FOLLOWER(ch, pet)
+        EACH_FOLLOWER(ch, pet) {
             if (!IS_PC(pet))
                 count++;
-        END;
+        } END;
 
         if (count>=3) {
             send_to_char("Sorry, but SPCA rules forbid ownership of more than three pets.\n\r", ch);
@@ -246,10 +246,10 @@ obj_data *find_key(char_data *ch, int key) {
         if(ObjVnum(o) == key)
             return o;
 
-    OBJ_IN_GDLIST(o, ch->carrying)
+    OBJ_IN_GDLIST(o, ch->carrying) {
         if(ObjVnum(o) == key)
             return o;
-    END;
+    } END;
 
     return NULL;
 }
@@ -334,7 +334,7 @@ bool pray_for_items(room_data* rp, char_data *ch,
                 gold += obj->cost;
                 found = true;
             }
-    END;
+    END
 
 
     if (found) {
@@ -550,7 +550,7 @@ static void DumpNode(const DOMNode* node, int indent = 0)
 	DumpNode(node, indent + 2);
 }
 
-void SaveRoomObjects(room_data* rp) 
+void SaveRoomObjects(room_data* rp)
 {
     XMLFile		writer;
 
@@ -573,7 +573,7 @@ void SaveRoomObjects(room_data* rp)
 	    list->appendChild(doc->createTextNode(lf));
 	    list->appendChild(obj->buildDOM(doc));
 	}
-    END;
+    END
 
     list->appendChild(doc->createTextNode(lf));
 
@@ -584,7 +584,7 @@ void SaveRoomObjects(room_data* rp)
 	print_log("%s", writer.GetError().c_str());
 }
 
-void LoadRoomObjects(room_data* rp) 
+void LoadRoomObjects(room_data* rp)
 {
     char		buf[256];
     snprintf(buf, sizeof(buf),  "rooms/%ld.xml", rp->number);
@@ -607,7 +607,7 @@ void LoadRoomObjects(room_data* rp)
 	   0 == XMLString::compareString(node->getNodeName(), objEltName))
 	{
 	    obj_data*	obj = new obj_data((DOMElement*) node);
-	    
+	   
 	    obj_to_world(obj);
 	    obj_to_room(obj, rp->number);
 	}
@@ -660,20 +660,20 @@ bool room_saver(room_data* rp, char_data *ch,
 
     case occurDropped: {
             obj_data* obj = (obj_data*) arg;
-            
+           
             if(obj->type_flag == ITEM_CONTAINER) {
-                send_to_room("The container spills as it hits the floor.\n\r", 
+                send_to_room("The container spills as it hits the floor.\n\r",
                              rp->number);
                 char_data* ch2 = 0;
                 if (!rp->people.empty())
                     ch2 = FindChar(rp->people.front());
-                OBJ_IN_GDLIST(obj2, obj->contains) 
+                OBJ_IN_GDLIST(obj2, obj->contains)
                     if(ch2)
                         act("$p falls to the ground.",true,ch2,obj2,0,TO_ROOM|TO_CHAR);
-                    
+                   
                     obj_from_obj(obj2);
                     obj_to_room(obj2, rp->number);
-                END;
+                END
             }
             if(obj->type_flag == ITEM_KEY) {
                 send_to_room("The key shatters as it hits the floor.\n\r",
@@ -905,13 +905,13 @@ protected:
     void error(room_data* rp, const char* error, int mesg) {
         print_log("password(%d): %s: %d", rp->number, error, mesg);
     }
-    
+   
     bool gaincheck(char_data* ch) {
         if (!mGain)
             return false;
         for(int i = 0 ; i <= MAX_LEVEL_IND ; ++i) {
             int level = GET_LEVEL(ch, i) + 1;
-            if(level > 1 && (GET_EXP(ch) >= EXP_TO_LEVEL(ch, level))) 
+            if(level > 1 && (GET_EXP(ch) >= EXP_TO_LEVEL(ch, level)))
                return false;
         }
         return true;

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/30 20:57:40 $
-*  $Revision: 1.63 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:58 $
+*  $Revision: 1.64 $
 */
 #include "system.h"
 
@@ -783,7 +783,7 @@ void do_brainstorm (COMMAND_ARGS) {
         true,ch,0,0,TO_ROOM);
 
     rp = real_roomp(ch->in_room);
-    CHAR_IN_GDLIST(vict, rp->people)
+    CHAR_IN_GDLIST(vict, rp->people) {
         if(ch!=vict && !in_group(ch,vict)) {
             if(!CanHurt(ch, vict))
                 send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
@@ -793,7 +793,7 @@ void do_brainstorm (COMMAND_ARGS) {
                 damage(ch, vict, PsiDamageSave(ch, vict, dam),
                        SKILL_BRAINSTORM, NULL);
         }
-    END;
+    } END;
 
     act("Your head reels as intense pain shoots through your mind!",
         false,ch,0,0,ACT_TO_ZONE);

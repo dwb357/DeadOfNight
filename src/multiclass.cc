@@ -3,16 +3,16 @@
 * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:21 $
-*  $Revision: 1.20 $
+*  $Date: 2002/11/09 05:14:56 $
+*  $Revision: 1.21 $
 ************************************************************************* */
 
 /*
 **  Levels:  int levels[8]
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:21 $
-*  $Revision: 1.20 $
+*  $Date: 2002/11/09 05:14:56 $
+*  $Revision: 1.21 $
 */
 
 /*
@@ -21,7 +21,7 @@
 */
 
 /*
-**  
+**
 */
 
 #include "system.h"

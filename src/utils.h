@@ -7,9 +7,9 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/08 19:23:48 $
-*  $Revision: 1.51 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:15:02 $
+*  $Revision: 1.52 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -78,7 +78,7 @@ inline void SET_MOB_LEVEL(char_data* ch, int l = -1) {
 inline void SET_LEVEL(char_data* ch, int index, int level)
 {
     ch->level[index] = level;
-    
+   
     if(level > ch->max_level)
 	ch->max_level = level;
     else
@@ -103,12 +103,12 @@ inline int GET_HIGH_LEVEL(const char_data* ch, int index)
     return ch->high_level[index];
 }
 
-inline int GET_MAX_LEVEL(const char_data* ch) 
+inline int GET_MAX_LEVEL(const char_data* ch)
 {
     return ch->max_level;
 }
 
-inline int GET_MOB_LEVEL(const char_data* ch) 
+inline int GET_MOB_LEVEL(const char_data* ch)
 {
     if(IS_AFFECTED(ch, AFF_CHARM))
         return ch->mob_level / 2;
@@ -369,7 +369,7 @@ extern experience_t EXP_TO_LEVEL(char_data* ch, int level);
 
 #include "regen.h"
 
-inline int GET_SKILL(char_data* ch, int skill_no) 
+inline int GET_SKILL(char_data* ch, int skill_no)
 {
     if(skill_no < 0 || skill_no >= (int) ch->skills.size())
         return IS_PC(ch) ? 0 : GET_MAX_LEVEL(ch);

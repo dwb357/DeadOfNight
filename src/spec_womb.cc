@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/08 19:21:24 $
-*  $Revision: 1.44 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:15:00 $
+*  $Revision: 1.45 $
 */
 #include "system.h"
 
@@ -350,7 +350,7 @@ void womb_done(char_data* ch, const char* cmd) {
 
         do_look(ch, "", 0);
         descriptor_data* tmp_desc = FindDescriptor(ch->desc);
-        if (tmp_desc) 
+        if (tmp_desc)
             tmp_desc->prompt_timer = 1;
         else
             print_log("Odd stuff in womb_done");

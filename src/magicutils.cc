@@ -3,9 +3,9 @@
 *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/03 00:31:32 $
-*  $Revision: 1.43 $
+*  $Author: smith $
+*  $Date: 2002/11/08 14:38:20 $
+*  $Revision: 1.44 $
 */
 
 #include "system.h"
@@ -324,8 +324,8 @@ void identify(char_data* ch, obj_data* obj) {
 	    if (applyspell)
 		print_ch(ch, "    Affects: %s %s by %d\n\r",
 			 buf2, applyspell->name, aff->modifier & 0xffff);
-	    else 
-		print_ch(ch, "    Affects: %s no. %d by %d\n\r", 
+	    else
+		print_ch(ch, "    Affects: %s no. %d by %d\n\r",
 			 buf2, (aff->modifier >> 16) & 0xffff,
 			 aff->modifier & 0xffff);
 	    break;

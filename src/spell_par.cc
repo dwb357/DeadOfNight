@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/27 05:48:03 $
-*  $Revision: 1.72 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:15:00 $
+*  $Revision: 1.73 $
  ************************************************************************* */
 
 #include "system.h"
@@ -422,7 +422,7 @@ void say_spell( char_data *ch, spell_info* spell) {
                 act(buf2, false, ch, 0, temp_char, TO_VICT);
 
     }
-    END;
+    END
 }
 
 bool saves_spell(char_data *ch,
@@ -731,7 +731,7 @@ bool spell_target(char_data* ch,
             (*target = get_obj_vis(ch, name))) {}
         else if(IS_SET(targets, TAR_OBJ_EQUIP) &&
             (*target = get_obj_in_equip_vis(ch, name))) {}
-        else if (IS_SET(targets, TAR_ROOM)) 
+        else if (IS_SET(targets, TAR_ROOM))
             if (!str_cmp(name,"room"))
                 *target = real_roomp(ch->in_room);
     } else if(IS_SET(targets, TAR_SELF_ONLY)) {
@@ -749,7 +749,7 @@ bool spell_target(char_data* ch,
         send_to_char("What should this be done to?\n\r", ch);
         return false;
     }
-    
+   
     if (*target && typeid(**target)==typeid(char_data))		/* if we're returning a character
         				   make sure it's ok to cast magic
         				   at them. */
@@ -807,10 +807,10 @@ bool spell_target(char_data* ch,
 
 bool has_an_affect_of_chars(char_data* ch, game_data* targ) {
     list<affected_type*>::iterator      aff;
-    
+   
     for(aff = targ->affected.begin() ; aff !=targ->affected.end(); aff++) {
         if(ch->GlobalIdent() == (*aff)->caster_id()) {
-            return true; 
+            return true;
         }
     }
     return false;
@@ -922,28 +922,28 @@ private:
     int mSum;
 };
 
-void do_ongoing_mana(COMMAND_ARGS) 
+void do_ongoing_mana(COMMAND_ARGS)
 {
     int				total = 0;
     list<affected_type*>::iterator	aff;
     game_data*		targ;
 
-    EACH_CHARACTER(targ) 
+    EACH_CHARACTER(targ) {
         for(aff = targ->affected.begin() ; aff !=targ->affected.end(); aff++) {
             if(ch->GlobalIdent() == (*aff)->caster_id()) {
                 show_ongoing(ch, (*aff)->holder(), (*aff)->type(), (*aff)->mana_cost());
                 total += (*aff)->mana_cost();
             }
         }
-    END;
-    EACH_OBJECT(targ) 
+    } END
+    EACH_OBJECT(targ) {
         for(aff = targ->affected.begin() ; aff !=targ->affected.end(); aff++) {
             if(ch->GlobalIdent() == (*aff)->caster_id()) {
                 show_ongoing(ch, (*aff)->holder(), (*aff)->type(), (*aff)->mana_cost());
                 total += (*aff)->mana_cost();
             }
         }
-    END;
+    } END
 
     RoomOngoingMana rooms(ch);
 

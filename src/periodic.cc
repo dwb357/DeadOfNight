@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/08 19:21:11 $
-*  $Revision: 1.87 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:56 $
+*  $Revision: 1.88 $
 */
 
 #include "system.h"
@@ -493,7 +493,7 @@ void update_one_regen(char_data* ch, int index,
 
     if(gain == 0 || cur >= max)	// fully healed, cancel any events
     {
-        if(ch->timers[index]) 
+        if(ch->timers[index])
 	{
             event_t* temp;
             FindTypedEvent(ch->timers[index], temp);
@@ -509,9 +509,9 @@ void update_one_regen(char_data* ch, int index,
 	gain = bound(PULSE_PER_MUD_HOUR,
 		     gain,
 		     (PULSE_PER_MUD_HOUR*PULSE_PER_MUD_HOUR));
-        
-        if(!(event = FindTypedEvent(ch->timers[index], event))) 
-	{ 
+       
+        if(!(event = FindTypedEvent(ch->timers[index], event)))
+	{
 	    // not yet healing, queue new event
             event = new regen_event(ch, index, gain);
             event->queue(next_pulse(gain/PULSE_PER_MUD_HOUR), true);

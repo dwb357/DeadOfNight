@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 05:46:44 $
-*  $Revision: 1.48 $
+*  $Date: 2002/11/09 05:14:57 $
+*  $Revision: 1.49 $
 ************************************************************************* */
 
 #include "system.h"
@@ -471,7 +471,7 @@ void shopping_list( char *arg, char_data *ch,
 
     send_to_char("You can buy:\n\r", ch);
 
-    OBJ_IN_GDLIST(temp1, keeper->carrying)
+    OBJ_IN_GDLIST(temp1, keeper->carrying) {
         if((CAN_SEE_OBJ(ch,temp1)) && (temp1->cost>0)) {
             if(!found_obj)
                 print_ch(ch, "Lev  Gold Item\n\r");
@@ -483,7 +483,7 @@ void shopping_list( char *arg, char_data *ch,
             print_ch(ch, "%3d %5d %s\n\r",
                      GetObjectLevel(temp1), cost, OBJ_SHORT(temp1).c_str());
         }
-    END;
+    } END;
 
     if(!found_obj)
         send_to_char("Nothing!!\n\r", ch);
@@ -698,7 +698,7 @@ void check_shops(char_data* ch) {
     MobOccurHandler	proc = MobProcByName("shop_keeper");
     string_block	sb;
 
-    EACH_CHARACTER(mob) 
+    EACH_CHARACTER(mob) {
         if(MobHasProc(mob, proc)) {
             shop_data*	shop = shop_find(mob->nr);
 
@@ -710,12 +710,12 @@ void check_shops(char_data* ch) {
                     if(shop->producing[i] > 0) {
                         bool found = false;
 
-                        OBJ_IN_GDLIST(obj, mob->carrying)
-                        if(obj->item_number == shop->producing[i]) {
-                            found = true;
-                            break;
-                        }
-                        END;
+                        OBJ_IN_GDLIST(obj, mob->carrying) {
+			    if(obj->item_number == shop->producing[i]) {
+				found = true;
+				break;
+			    }
+                        } END;
 
                         if(!found)
                             sb.printf("Mob %d doesn't have %d\n\r",
@@ -724,7 +724,7 @@ void check_shops(char_data* ch) {
                 }
             }
         }
-    END;
+    } END;
 
     sb.page_string(ch);
 }

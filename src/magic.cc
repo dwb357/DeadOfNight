@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:20 $
-*  $Revision: 1.171 $
+*  $Date: 2002/11/09 05:14:56 $
+*  $Revision: 1.172 $
 ************************************************************************* */
 
 #include "system.h"
@@ -83,7 +83,7 @@ affected_type* MakeAffect(game_data* caster,
                           int duration,
 			  int mana_cost,
                           // int location, int modifier, int bitvector,
-                          ...) 
+                          ...)
 {
     affected_type*	aff;
     va_list		args;
@@ -276,10 +276,10 @@ void area_affect(int level, int dam, char_data *ch,
 
     rp = real_roomp(ch->in_room);
 
-    CHAR_IN_GDLIST(vict, rp->people)
+    CHAR_IN_GDLIST(vict, rp->people) {
         if(ch != vict && !in_group(ch, vict))
             targets.push_back(vict->Ident());
-    END;
+    } END;
 
     for(it = targets.begin() ; it != targets.end() ; ++it) {
         if(NULL == (vict = FindChar(*it)))
@@ -701,7 +701,7 @@ void spell_invisibility(SPELL_ARGS) {
 
 void spell_holy_veil(SPELL_ARGS) {
     char_data* victim = dynamic_cast<char_data*>(target);
-    
+   
     assert(ch && victim);
     assert(level >= 0);
 
@@ -807,7 +807,7 @@ void spell_detect_poison(SPELL_ARGS) {
     }
     assert(typeid(*target)==typeid(obj_data));
     obj_data* obj = (obj_data*) target;
-    
+   
 
     if ((obj->type_flag == ITEM_DRINKCON) ||
             (obj->type_flag == ITEM_FOOD)) {
@@ -1049,7 +1049,7 @@ void spell_bless(SPELL_ARGS) {
     char_data* victim = dynamic_cast<char_data*>(target);
     assert(level >= 0);
 
-    if (victim->fighting || 
+    if (victim->fighting ||
 	affected_by_spell(victim, SPELL_BLESS) ||
 	affected_by_spell(victim, SKILL_BLESSING))
         return;
@@ -1069,7 +1069,7 @@ void spell_strength(SPELL_ARGS) {
     assert(level >= 0);
 
     if(affected_by_spell(victim,SPELL_STRENGTH) ||
-	affected_by_spell(victim, SKILL_BLESSING)) 
+	affected_by_spell(victim, SKILL_BLESSING))
     {
         act("Nothing seems to happen.", false, ch,0,0,TO_CHAR);
         return;
@@ -1119,7 +1119,7 @@ void spell_remove_curse(SPELL_ARGS) {
         return;
     } else {
 	char_data* victim = dynamic_cast<char_data*>(target);
-    
+   
         int cursed = 0;
         obj_data* eq;
 
@@ -1144,17 +1144,17 @@ void spell_remove_curse(SPELL_ARGS) {
                 }
             }
 
-            OBJ_IN_GDLIST(eq, victim->carrying)
-            if(IS_SET(eq->extra_flags, ITEM_NODROP)) {
-                act("$p glows with a pink light and $n throws it down.",
-                    true, victim, eq, 0, TO_ROOM);
-                act("$p glows with a pink light and you throw it down.",
-                    true, victim, eq, 0, TO_CHAR);
-                obj_from_char(eq);
-                obj_to_room(eq, victim->in_room);
-                cursed++;
-            }
-            END;
+            OBJ_IN_GDLIST(eq, victim->carrying) {
+		if(IS_SET(eq->extra_flags, ITEM_NODROP)) {
+		    act("$p glows with a pink light and $n throws it down.",
+			true, victim, eq, 0, TO_ROOM);
+		    act("$p glows with a pink light and you throw it down.",
+			true, victim, eq, 0, TO_CHAR);
+		    obj_from_char(eq);
+		    obj_to_room(eq, victim->in_room);
+		    cursed++;
+		}
+            } END;
         }
 
         if(!cursed) {
@@ -1503,10 +1503,10 @@ void spell_heroes_feast(SPELL_ARGS) {
         if (!real_roomp(ch->in_room))
             return;
 
-        CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
-        if ((in_group(tch, ch)) && (GET_POS(ch) > POSITION_SLEEPING))
-            give_feast(level, ch, type, tch);
-        END;
+        CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people) {
+	    if ((in_group(tch, ch)) && (GET_POS(ch) > POSITION_SLEEPING))
+		give_feast(level, ch, type, tch);
+        } END;
     } else
         give_feast(level, ch, type, target);
 }
@@ -1597,7 +1597,7 @@ public:
 
         j=level>>1;
 
-        EACH_OBJECT(i)
+        EACH_OBJECT(i) {
             if(isname(name, OBJ_NAME(i)) &&
                     CAN_SEE_OBJ(ch, i) &&
                     can_locate(ch, i)) {
@@ -1625,7 +1625,7 @@ public:
                 if(--j <= 0)
                     break;
             }
-        END;
+	} END;
 
         if(j<=0)
             send_to_char("You are very confused.\n\r",ch);
@@ -1817,7 +1817,7 @@ void spell_faerie_fog (SPELL_ARGS) {
     send_to_char("A redish glowing fog envelops the area.\n\r",ch);
     act("A redish glowing fog envelops the area.",false,ch,0,0,TO_ROOM);
 
-    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people) {
         if (!in_group(tch, ch) && !IS_IMMORTAL(tch)) {
             found=false;
             if (affected_by_spell(tch,SPELL_INVISIBLE)) {
@@ -1855,7 +1855,7 @@ void spell_faerie_fog (SPELL_ARGS) {
                 send_to_char("You are revealed!\n\r", tch);
             act("$n is revealed!",true,tch,0,0,TO_ROOM);
         }
-    END;
+    } END;
 }
 
 void spell_weakness(SPELL_ARGS) {
@@ -2317,10 +2317,10 @@ void RawSummon(char_data *victim, char_data *ch) {
                 }
             }
 
-            OBJ_IN_GDLIST(obj, victim->carrying)
+            OBJ_IN_GDLIST(obj, victim->carrying) {
             obj_from_char(obj);
             extract_obj(obj);
-            END;
+            } END;
 
             /* our mob is not happy being summoned by such a lowly mortal */
             AddHated(victim, ch);
@@ -2538,7 +2538,7 @@ void spell_golem(SPELL_ARGS) {
     helm=jacket=leggings=sleeves=gloves=boots=0;
     rp=real_roomp(ch->in_room);
 
-    OBJ_IN_GDLIST(o, rp->contents)
+    OBJ_IN_GDLIST(o, rp->contents) {
     if (ITEM_TYPE(o) == ITEM_ARMOR) {
         if (IS_SET(o->wear_flags, ITEM_WEAR_HEAD)) {
             if (!helm) {
@@ -2583,7 +2583,7 @@ void spell_golem(SPELL_ARGS) {
             }
         }
     }
-    END;
+    } END;
 
     if (!boots || !sleeves || !gloves || !helm || !jacket || !leggings) {
         send_to_char("You don't have all the correct pieces of armor!\n\r", ch);
@@ -2912,7 +2912,7 @@ void spell_implode(SPELL_ARGS) {
 
 void spell_disintegrate(SPELL_ARGS) {
     int dam;
-    
+   
     char_data* victim = dynamic_cast<char_data*>(target);
 
     assert(ch);
@@ -3037,7 +3037,7 @@ void spell_poison_gas(SPELL_ARGS) {
     act("A billowing green cloud of poison gas envelops the area!",
         true, ch, 0, 0, TO_ROOM);
 
-    CHAR_IN_GDLIST(vict, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(vict, real_roomp(ch->in_room)->people) {
         if (ch!=vict && !in_group(ch,vict)) {
             if(!CanHurt(ch, vict))
                 send_to_char( "Some puny mortal tries to hurt you.\n\r", vict);
@@ -3049,7 +3049,7 @@ void spell_poison_gas(SPELL_ARGS) {
                 poison_effect (level, ch, vict);
             }
         }
-    END;
+    } END;
 
     act("You feel nauseated as you catch the scent of poison gas!",
         false, ch, 0, 0, ACT_TO_ZONE);
@@ -3205,11 +3205,11 @@ void spell_fly_group(SPELL_ARGS) {
     if (!real_roomp(ch->in_room))
         return;
 
-    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people) {
         if (in_group(ch, tch)) {
             spell_flying(level, ch, type, tch);
         }
-    END;
+    } END;
 }
 
 void spell_armor_group(SPELL_ARGS) {
@@ -3218,11 +3218,11 @@ void spell_armor_group(SPELL_ARGS) {
     if (!real_roomp(ch->in_room))
         return;
 
-    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people) {
         if (in_group(ch, tch)) {
             spell_armor (level, ch, type, tch);
         }
-    END;
+    } END;
 }
 
 void spell_invis_group(SPELL_ARGS) {
@@ -3231,11 +3231,11 @@ void spell_invis_group(SPELL_ARGS) {
     if (!real_roomp(ch->in_room))
         return;
 
-    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people) {
         if (in_group(ch, tch)) {
             spell_invisibility (level, ch, type, tch);
         }
-    END;
+    } END;
 }
 
 void spell_dinvis_group(SPELL_ARGS) {
@@ -3244,11 +3244,11 @@ void spell_dinvis_group(SPELL_ARGS) {
     if (!real_roomp(ch->in_room))
         return;
 
-    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people) {
         if (in_group(ch, tch)) {
             spell_detect_invisibility (level, ch, type, tch);
         }
-    END;
+    } END;
 }
 
 void spell_true_seeing_group(SPELL_ARGS) {
@@ -3257,11 +3257,11 @@ void spell_true_seeing_group(SPELL_ARGS) {
     if (!real_roomp(ch->in_room))
         return;
 
-    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people) {
         if (in_group(ch, tch)) {
             spell_true_seeing(level, ch, type, tch);
         }
-    END;
+    } END;
 }
 
 void spell_cure_light_group(SPELL_ARGS) {
@@ -3270,11 +3270,11 @@ void spell_cure_light_group(SPELL_ARGS) {
     if (!real_roomp(ch->in_room))
         return;
 
-    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people) {
         if (in_group(ch, tch)) {
             spell_cure_light (level, ch, type, tch);
         }
-    END;
+    } END;
 }
 
 void spell_waterbreath_group(SPELL_ARGS) {
@@ -3283,11 +3283,11 @@ void spell_waterbreath_group(SPELL_ARGS) {
     if (!real_roomp(ch->in_room))
         return;
 
-    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people) {
         if (in_group(ch, tch)) {
             spell_water_breath (level, ch, type, tch);
         }
-    END;
+    } END;
 }
 
 void spell_recall_group(SPELL_ARGS) {
@@ -3313,7 +3313,7 @@ void spell_recall_group(SPELL_ARGS) {
         return;
     }
 
-    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people) {
         if (ch!=tch && in_group(ch, tch)) {
             if(!tch->fighting) {
                 act("$n disappears in a puff of smoke!",
@@ -3325,7 +3325,7 @@ void spell_recall_group(SPELL_ARGS) {
                 do_look(tch, "",15);
             }
         }
-    END;
+    } END;
 
     if(!ch->fighting) {
         act("$n disappears in a puff of smoke!", true, ch, 0, 0, TO_ROOM);

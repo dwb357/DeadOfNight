@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/31 17:30:44 $
-*  $Revision: 1.42 $
+*  $Date: 2002/11/01 17:32:35 $
+*  $Revision: 1.43 $
 */
 
 #include "system.h"
@@ -28,22 +28,22 @@
 
 #include "gc.h"
 
-void* __debug_calloc(size_t sz, int cnt, const char* file, int line) 
+void* __debug_calloc(size_t sz, int cnt, const char* file, int line)
 {
     return GC_debug_malloc(sz * cnt, (char*) file, line);
 }
 
-void* __debug_realloc(void* ptr, size_t sz, int cnt, const char* file, int line) 
+void* __debug_realloc(void* ptr, size_t sz, int cnt, const char* file, int line)
 {
     return GC_debug_realloc(ptr, sz * cnt, (char*) file, line);
 }
 
-void __debug_free(void* ptr, const char* file, int line) 
+void __debug_free(void* ptr, const char* file, int line)
 {
     GC_debug_free(ptr);
 }
 
-void check_allocs(void) 
+void check_allocs(void)
 {
 }
 
@@ -74,7 +74,7 @@ static ring_log_t*	mem_log;
 #define TAIL_MAGIC	0xEA11EA11
 #define FREED_MAGIC	0xFEEDFEED
 
-extern "C" 
+extern "C"
 {
 #if !defined(__GLIBC__) || (__GLIBC__ < 2)
     extern int		end;
@@ -120,17 +120,17 @@ static void alloc_delete(mem_head* head);
 #endif
 
 #if defined(DEBUG) && DEBUG > 0
-static void set_magic(unsigned long* addr, int count, unsigned long magic) 
+static void set_magic(unsigned long* addr, int count, unsigned long magic)
 {
-    while(count-- > 0) 
+    while(count-- > 0)
     {
         *addr++ = magic;
     }
 }
 
-static int check_magic(unsigned long* addr, int count, unsigned long magic) 
+static int check_magic(unsigned long* addr, int count, unsigned long magic)
 {
-    while(count-- > 0) 
+    while(count-- > 0)
     {
         if(*addr++ != magic)
             return 1;
@@ -139,7 +139,7 @@ static int check_magic(unsigned long* addr, int count, unsigned long magic)
     return 0;
 }
 
-static unsigned long checksum(unsigned long* start, unsigned long* end) 
+static unsigned long checksum(unsigned long* start, unsigned long* end)
 {
     unsigned long sum;
 
@@ -149,9 +149,9 @@ static unsigned long checksum(unsigned long* start, unsigned long* end)
 }
 
 static void check_head(mem_head* head, const char* when,
-                       const char* file, int line) 
+                       const char* file, int line)
 {
-    if(!check_magic(head->magic, HEAD_MAGIC_CNT, FREED_MAGIC)) 
+    if(!check_magic(head->magic, HEAD_MAGIC_CNT, FREED_MAGIC))
     {
         if(mem_log)
             rl_dump(mem_log);
@@ -166,7 +166,7 @@ static void check_head(mem_head* head, const char* when,
 
         abort();
     }
-    else if(head->checksum != checksum(head->magic, &head->checksum)) 
+    else if(head->checksum != checksum(head->magic, &head->checksum))
     {
         if(mem_log)
             rl_dump(mem_log);
@@ -192,9 +192,9 @@ static void check_head(mem_head* head, const char* when,
 }
 
 static void check_tail(mem_tail* tail, const char* when,
-                       const char* file, int line) 
+                       const char* file, int line)
 {
-    if(!check_magic(tail->magic, TAIL_MAGIC_CNT, FREED_MAGIC)) 
+    if(!check_magic(tail->magic, TAIL_MAGIC_CNT, FREED_MAGIC))
     {
         if(mem_log)
             rl_dump(mem_log);
@@ -209,7 +209,7 @@ static void check_tail(mem_tail* tail, const char* when,
 
         abort();
     }
-    else if(check_magic(tail->magic, TAIL_MAGIC_CNT, TAIL_MAGIC)) 
+    else if(check_magic(tail->magic, TAIL_MAGIC_CNT, TAIL_MAGIC))
     {
         if(mem_log)
             rl_dump(mem_log);
@@ -231,7 +231,7 @@ static void check_tail(mem_tail* tail, const char* when,
 static bool mem_log_created=false;
 #endif
 
-void* __debug_calloc(size_t size, int count, const char* file, int line) 
+void* __debug_calloc(size_t size, int count, const char* file, int line)
 {
 #if !defined(DEBUG) || (DEBUG <= 0)
     return calloc(size, count);
@@ -247,7 +247,7 @@ void* __debug_calloc(size_t size, int count, const char* file, int line)
     mem_head*	head;
     size_t	sz = (size * count + 7) & ~7;
 
-    if(sizeof(mem_head) & 7) 
+    if(sizeof(mem_head) & 7)
     {
 	fprintf(stderr, "File \"%s\";Line %d\n", __FILE__, __LINE__);
 	fprintf(stderr, "sizeof(mem_head) is not a multiple of 8\n");
@@ -281,7 +281,7 @@ void* __debug_calloc(size_t size, int count, const char* file, int line)
 	head->pad[i]=0;
     alloc_insert(head, file, line);
     head->perm = 0;
-#else 
+#else
 #if DEBUG >= 2
 
     head->file=file;
@@ -298,7 +298,7 @@ void* __debug_calloc(size_t size, int count, const char* file, int line)
 }
 
 void* __debug_realloc(void* ptr, size_t size, int count,
-                      const char* file, int line) 
+                      const char* file, int line)
 {
 #if !defined(DEBUG) || (DEBUG <= 0)
     return realloc(ptr, size * count);
@@ -315,7 +315,7 @@ void* __debug_realloc(void* ptr, size_t size, int count,
     check_head(head, "realloc", file, line);
     check_tail(head->tail, "realloc", file, line);
 
-    if((new_block = __debug_calloc(size, count, file, line)) == NULL) 
+    if((new_block = __debug_calloc(size, count, file, line)) == NULL)
     {
 	if(mem_log)
 	    rl_dump(mem_log);
@@ -343,7 +343,7 @@ void* __debug_realloc(void* ptr, size_t size, int count,
 #endif
 }
 
-void __debug_free(void* ptr, const char* file, int line) 
+void __debug_free(void* ptr, const char* file, int line)
 {
 #if !defined(DEBUG) || (DEBUG <= 0)
     free(ptr);
@@ -387,9 +387,9 @@ void __debug_free(void* ptr, const char* file, int line)
 }
 
 #if DEBUG >= 3
-static void alloc_insert(mem_head* head, const char* file, int line) 
+static void alloc_insert(mem_head* head, const char* file, int line)
 {
-    if(alloc_head) 
+    if(alloc_head)
     {
         check_head(alloc_head, "alloc_insert", file, line);
         alloc_head->prev = head;
@@ -404,17 +404,17 @@ static void alloc_insert(mem_head* head, const char* file, int line)
     alloc_head = head;
 }
 
-static void alloc_delete(mem_head* head) 
+static void alloc_delete(mem_head* head)
 {
     mem_head* link;
 
-    if((link = head->next)) 
+    if((link = head->next))
     {
         check_head(link, "alloc_delete", link->file, link->line);
         link->prev = head->prev;
         link->checksum = checksum(link->magic, &link->checksum);
     }
-    if((link = head->prev)) 
+    if((link = head->prev))
     {
         check_head(link, "alloc_delete", link->file, link->line);
         link->next = head->next;
@@ -425,12 +425,12 @@ static void alloc_delete(mem_head* head)
 }
 #endif
 
-void __debug_check(void* ptr, const char* file, int line) 
+void __debug_check(void* ptr, const char* file, int line)
 {
 #if defined(DEBUG) && DEBUG > 0
     mem_head*		head;
 
-    if(!ptr) 
+    if(!ptr)
     {
         fprintf(stderr, "File \"%s\";Line %d # NIL pointer\n",
                 file, line);
@@ -441,7 +441,7 @@ void __debug_check(void* ptr, const char* file, int line)
     {
 	extern void* end;
 	unsigned long addr = (unsigned long) ptr;
-	if((addr & 7) || (ptr < end) || (ptr > sbrk(0))) 
+	if((addr & 7) || (ptr < end) || (ptr > sbrk(0)))
 	{
 	    fprintf(stderr, "File \"%s\";Line %d # invalid pointer (0x%lx)\n",
 		    file, line, addr);
@@ -456,12 +456,12 @@ void __debug_check(void* ptr, const char* file, int line)
 #endif
 }
 
-void check_allocs(void) 
+void check_allocs(void)
 {
 #if defined(DEBUG) && (DEBUG >= 3)
     mem_head*	head;
 
-    for(head = alloc_head ; head ; head = head->next) 
+    for(head = alloc_head ; head ; head = head->next)
     {
         check_head(head, "check", head->file, head->line);
         check_tail(head->tail, "check", head->file, head->line);
@@ -469,16 +469,16 @@ void check_allocs(void)
 #endif
 }
 
-void dump_allocs(FILE* fp) 
+void dump_allocs(FILE* fp)
 {
 #if defined(DEBUG) && (DEBUG >= 3)
     mem_head*	head;
 
-    for(head = alloc_head ; head ; head = head->next) 
+    for(head = alloc_head ; head ; head = head->next)
     {
         check_head(head, "check", head->file, head->line);
         check_tail(head->tail, "check", head->file, head->line);
-        if(!head->perm) 
+        if(!head->perm)
 	{
             char*	addr = (char*) (head + 1);
             long	size = (long) head->tail - (long) (addr);
@@ -491,7 +491,7 @@ void dump_allocs(FILE* fp)
             if(size > DUMP_LIMIT)
                 size = DUMP_LIMIT;
 
-            for(int i = 0 ; i < size ; ++i) 
+            for(int i = 0 ; i < size ; ++i)
 	    {
                 fputc(isprint(*addr) ? *addr : '.', fp);
                 addr++;
@@ -504,7 +504,7 @@ void dump_allocs(FILE* fp)
 #endif
 }
 
-void __mm_perm(void* ptr, char perm, const char* file, int line) 
+void __mm_perm(void* ptr, char perm, const char* file, int line)
 {
 #if defined(DEBUG) && DEBUG >= 3
     mem_head*	head;
@@ -517,14 +517,14 @@ void __mm_perm(void* ptr, char perm, const char* file, int line)
 #endif
 }
 
-void __malloc_debug(int level, const char* file, int line) 
+void __malloc_debug(int level, const char* file, int line)
 {
     mem_debug_level = level;
     check_allocs();
 }
 
 
-const char* __mm_file(void* ptr) 
+const char* __mm_file(void* ptr)
 {
 #if defined(DEBUG) && DEBUG >= 2
     mem_head* head = ((mem_head*) ptr) - 1;
@@ -534,7 +534,7 @@ const char* __mm_file(void* ptr)
 #endif
 }
 
-int __mm_line(void* ptr) 
+int __mm_line(void* ptr)
 {
 #if defined(DEBUG) && DEBUG >= 2
     mem_head* head = ((mem_head*) ptr) - 1;
@@ -546,29 +546,29 @@ int __mm_line(void* ptr)
 
 #endif
 
-void* operator new(size_t size) 
+void* operator new(size_t size)
 {
     return __debug_calloc(size, 1, __FILE__, __LINE__);
 }
 
-void* operator new[](size_t size) 
+void* operator new[](size_t size)
 {
     return __debug_calloc(size, 1, __FILE__, __LINE__);
 }
 
-void operator delete(void *p) 
+void operator delete(void *p)
 {
     if(0 != p)
         __debug_free(p, __FILE__, __LINE__);
 }
 
-void operator delete(void *p, size_t size) 
+void operator delete(void *p, size_t size)
 {
     if(0 != p)
         __debug_free(p, __FILE__, __LINE__);
 }
 
-void operator delete[](void* obj) 
+void operator delete[](void* obj)
 {
     if(0 != obj)
         __debug_free(obj, __FILE__, __LINE__);

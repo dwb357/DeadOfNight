@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/10/21 22:07:26 $						  *
-*  $Revision: 1.18 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/11/09 05:15:01 $						  *
+*  $Revision: 1.19 $							  *
  */
 
 #include "system.h"
@@ -37,7 +37,7 @@ static bool named_char_in_room(int room_nr, void* c_data) {
                 ncir->victim = ch->Ident();
                 return true;
             }
-        END;
+        END
     }
 
     return false;
@@ -72,7 +72,7 @@ static bool full_name_in_room(int room_nr, void* c_data) {
                 fnir->victim = ch->Ident();
                 return true;
             }
-        END;
+        END
     }
 
     return false;
@@ -102,7 +102,7 @@ static bool char_in_room(int room_nr, void* c_data) {
         CHAR_IN_GDLIST(ch, roomp->people)
             if(ch == (char_data*) c_data)
                 return true;
-        END;
+        END
     }
 
     return false;

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/20 02:17:53 $
-*  $Revision: 1.26 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:58 $
+*  $Revision: 1.27 $
 */
 #include "system.h"
 
@@ -40,12 +40,12 @@ void do_heroic_rescue(COMMAND_ARGS) {
         return;
 
     enemy = 0;
-    CHAR_IN_GDLIST(dude, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(dude, real_roomp(ch->in_room)->people) {
         if(dude->fighting && dude->fighting != ch->Ident()) {
             enemy = dude;
             break;
         }
-    END;
+    } END;
 
     if (!enemy) {
         send_to_char("But there is no battle here!?!?\n\r",ch);
@@ -68,12 +68,12 @@ void do_heroic_rescue(COMMAND_ARGS) {
         act("$n leaps heroically to the front of the battle!",false,ch,0,0,TO_ROOM);
         send_to_char("You heroically leap to the front of the battle!\n\r", ch);
 
-        CHAR_IN_GDLIST(enemy, real_roomp(ch->in_room)->people)
+        CHAR_IN_GDLIST(enemy, real_roomp(ch->in_room)->people) {
             if(enemy != ch && 			/* if it isn't me */
-                    (dude = FindChar(enemy->fighting)) &&	/* is fighting */
-                    (dude != ch) &&			/* isn't fighting me */
-                    !in_group(ch, enemy) &&		/* not in my group */
-                   in_group(dude, ch))		/* fighting my group */
+	       (dude = FindChar(enemy->fighting)) &&	/* is fighting */
+	       (dude != ch) &&			/* isn't fighting me */
+	       !in_group(ch, enemy) &&		/* not in my group */
+	       in_group(dude, ch))		/* fighting my group */
             {
                 int align;
 
@@ -93,11 +93,11 @@ void do_heroic_rescue(COMMAND_ARGS) {
 
                WAIT_STATE (dude,PULSE_VIOLENCE);
             }
-        END;
+	} END;
     }
 }
 
-void do_blessing(COMMAND_ARGS) 
+void do_blessing(COMMAND_ARGS)
 {
     int rating,level,mana;
     char_data *dude;
@@ -110,19 +110,19 @@ void do_blessing(COMMAND_ARGS)
 
     mana = min(50, GET_MAX_LEVEL(ch));
 
-    if (ch->alignment<350) 
+    if (ch->alignment<350)
     {
         send_to_char ("You are despised by your deity.\n\r",ch);
         return;
     }
 
-    if (dude->alignment<0) 
+    if (dude->alignment<0)
     {
         send_to_char ("That person is too evil to deserve blessing.\n\r",ch);
         return;
     }
 
-    if (GET_MANA(ch) < mana) 
+    if (GET_MANA(ch) < mana)
     {
         send_to_char("You haven't the spiritual resources to do that now.\n\r",
 		     ch);
@@ -135,7 +135,7 @@ void do_blessing(COMMAND_ARGS)
 
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
 
-    if (number(1,101)>GET_SKILL(ch, SKILL_BLESSING) || rating == 0) 
+    if (number(1,101)>GET_SKILL(ch, SKILL_BLESSING) || rating == 0)
     {
         send_to_char ("You fail in the bestowal of your blessing\n\r",ch);
         use_mana(ch, mana / 2);
@@ -175,7 +175,7 @@ void do_blessing(COMMAND_ARGS)
 	    affects[aff_count].m_location = APPLY_AC;
 	    affects[aff_count].m_modifier = -10 - level;
 	    affects[aff_count++].m_bitvector = 0;
-	}	    
+	}
 
 	if (rating>=30 && !affected_by_spell(dude,SPELL_STRENGTH))
 	{
@@ -186,7 +186,7 @@ void do_blessing(COMMAND_ARGS)
 	    else
 		affects[aff_count].m_modifier = max(level / 11, 1);
 	    affects[aff_count++].m_bitvector = 0;
-	}	    
+	}	   
 
 	if(rating >= 40 && !IS_AFFECTED(dude, AFF_SANCTUARY))
 	{
@@ -199,12 +199,12 @@ void do_blessing(COMMAND_ARGS)
 
     if(aff_count > 0)
     {
-	if (ch == dude) 
+	if (ch == dude)
 	{
 	    send_to_char("You bless yourself.\n\r", ch);
 	    act("$n blesses $mself.",true,ch,0,0,TO_ROOM);
 	}
-	else 
+	else
 	{
 	    act ("$n blesses $N!",true,ch,0,dude,TO_ROOM);
 	    act ("You bless $N!",true,ch,0,dude,TO_CHAR);

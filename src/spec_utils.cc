@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:18 $
-*  $Revision: 1.25 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:15:00 $
+*  $Revision: 1.26 $
 */
 #include "system.h"
 
@@ -166,7 +166,7 @@ start_fighting:
             why = "$n screams 'You pathetic thieving scumbag!'";
             goto start_fighting;
         }
-    END;
+    END
 
     return false;
 }

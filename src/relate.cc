@@ -1,9 +1,9 @@
 /*
  * Copr. 1996-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:04:50 $
-*  $Revision: 1.52 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:57 $
+*  $Revision: 1.53 $
  */
 
 #include "system.h"
@@ -90,7 +90,7 @@ public:
                     MakeNoise(ch->in_room, ch->sounds, ch->distant_snds);
                 } else if (GET_POS(ch) == POSITION_SLEEPING) {
                     /*
-                     * snore 
+                     * snore
                      */
                     snprintf(buffer, sizeof(buffer),
                              "%s snores loudly.\n\r", GET_NAME(ch).c_str());
@@ -204,7 +204,7 @@ void obj_from_world(obj_data* obj) {
 
     object_list.erase(obj);
     event_t* temp;
-    if(obj->corpse_timer && FindTypedEvent(obj->corpse_timer,temp)) 
+    if(obj->corpse_timer && FindTypedEvent(obj->corpse_timer,temp))
         delete temp;
 
     if(obj->sound_timer && FindTypedEvent(obj->sound_timer,temp))
@@ -277,10 +277,10 @@ void char_from_world(char_data* ch) {
 void purge_objects(void) {
     obj_data*	obj;
 
-    EACH_OBJECT(obj) 
+    EACH_OBJECT(obj) {
         fprintf(stderr, "Undeleted object: %s\n", OBJ_NAME(obj).c_str());
         extract_obj(obj);
-    END;
+    } END;
 
     obj_index.kill();
 }
@@ -289,10 +289,10 @@ void purge_objects(void) {
 obj_data *get_obj_num(int nr) {
     obj_data *i;
 
-    EACH_OBJECT(i) 
+    EACH_OBJECT(i) {
         if (i->item_number == nr)
             return i;
-    END;
+    } END;
 
     return NULL;
 }
@@ -332,10 +332,10 @@ int next_mobile_activity(char_data* mob) {
            target, but... */
         flags = flags != ACT_AGGRESSIVE;
 
-        CHAR_IN_GDLIST(targ, rp->people)
+        CHAR_IN_GDLIST(targ, rp->people) {
             if((targ != mob) && (flags || IS_PC(targ)))
                 return MOBILE_TIME;
-        END;
+	} END;
     }
 
     /* wandering mobs always get pulses, this should probably
@@ -519,7 +519,7 @@ clear_river:
 
             snprintf(buf, sizeof(buf),  "You drift %s\n\r", (const char*) dirs[rd]);
 
-            CHAR_IN_GDLIST(ch, rp->people)
+            CHAR_IN_GDLIST(ch, rp->people) {
                 if(MOUNTED(ch) ||	/* wait for mount */
                          IS_AFFECTED(ch, AFF_FLYING)) /* flyers don't drift */
                     continue;
@@ -534,7 +534,7 @@ clear_river:
                     char_to_room(c, targ);
                     do_look(c, "", 15);
                 }
-            END;
+	    } END;
         }
 
         if(!rp->people.empty()||!rp->contents.empty())	/* if anything still in room resched */
@@ -589,7 +589,7 @@ void queue_teleports(room_data* rp, obj_data* obj) {
                 when = next_pulse(rp->tele_cnt);
             else
                 when = next_pulse(rp->tele_time);
-            event_t* temp = new tele_event_t(rp->number); 
+            event_t* temp = new tele_event_t(rp->number);
             rp->tele_event = temp->EventIdent();
             temp->queue(when, true);
         }
@@ -784,7 +784,7 @@ void affected_type::remove(void) {
 
     enable_affects(ch, false);
 
-    if(*ptr == this) 
+    if(*ptr == this)
         ch->affected.erase(ptr);
 
     enable_affects(ch, true);
@@ -879,12 +879,12 @@ char_data* choosePayer(game_data* in) {
     room_data* roomin = dynamic_cast<room_data*>(in);
     if (roomin) {
         charin=NULL;
-        CHAR_IN_GDLIST(tempchar, roomin->people) 
-            if (charin&&(charin->mana + IS_PC(charin)?200:0< tempchar->mana + IS_PC(tempchar)?200:0)) 
+        CHAR_IN_GDLIST(tempchar, roomin->people) {
+            if (charin&&(charin->mana + IS_PC(charin)?200:0< tempchar->mana + IS_PC(tempchar)?200:0))
                 charin=tempchar;
             else if(!charin)
                 charin=tempchar;
-        END;
+	} END;
         return charin;
     }
 #endif
@@ -894,7 +894,7 @@ char_data* choosePayer(game_data* in) {
 
 bool same_zone_game(game_data* g, char_data* c) {
     char_data* gc = dynamic_cast<char_data*>(g);
-    if (gc) 
+    if (gc)
         return same_zone(gc,c);
     room_data* gr = dynamic_cast<room_data*>(g);
     room_data* cr = real_roomp(c->in_room);
@@ -917,7 +917,7 @@ bool same_zone_game(game_data* g, char_data* c) {
         }
         room_data* gor2 = real_roomp(go->in_room);
         return cr && gor2 && (cr->zone == gor2->zone);
-        
+       
     }
     return false;
 }

@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2002/11/03 02:08:53 $
-*  $Revision: 1.29 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:56 $
+*  $Revision: 1.30 $
  */
 
 #include "system.h"
@@ -204,12 +204,12 @@ void add_page(char_data* from, const char* to, const char* message) {
         WriteToImmort(msg, 0);
     } else {
         /* check for an active player first */
-        EACH_DESCRIPTOR(desc) 
+        EACH_DESCRIPTOR(desc) {
             char_data* tmp_char = FindChar(desc->character);
             if((play = tmp_char) && tok == real_character(play)->name)
                 break;
             play = 0;
-        END;
+	} END;
 
         /* found an active player, see if they're a god... */
         if(play) {

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/08 19:21:23 $
-*  $Revision: 1.45 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:15:00 $
+*  $Revision: 1.46 $
 */
 #include "system.h"
 
@@ -122,7 +122,7 @@ bool nodrop(obj_data* targ, char_data *ch,
     if(cmd == 10) {
         room_data* rp = real_roomp(ch->in_room);
         j = 1;
-        OBJ_IN_GDLIST(i, rp->contents)
+        OBJ_IN_GDLIST(i, rp->contents) {
             if (i->item_number>=0)
                 if (do_all || isname(name, OBJ_NAME(i)))
                     if(do_all || j == num) {
@@ -132,7 +132,7 @@ bool nodrop(obj_data* targ, char_data *ch,
                         }
                     } else
                         ++j;
-        END;
+	} END;
     }
 
     /* Check the character's inventory for give, drop, steal. */
@@ -141,7 +141,7 @@ bool nodrop(obj_data* targ, char_data *ch,
         if(cmd == 10)
             return false;
 
-    OBJ_IN_GDLIST(i, ch->carrying)
+    OBJ_IN_GDLIST(i, ch->carrying) {
         if (i->item_number>=0)
             if (do_all || isname(name, OBJ_NAME(i)))
                 if(do_all || j == num) {
@@ -152,7 +152,7 @@ bool nodrop(obj_data* targ, char_data *ch,
                         return false;
                 } else
                     ++j;
-    END;
+    } END;
 
     /* Musta been something else */
     if(!obj)
@@ -282,7 +282,7 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
         room_data* rp = real_roomp(ch->in_room);
 
         j = 1;
-        OBJ_IN_GDLIST(i, rp->contents)
+        OBJ_IN_GDLIST(i, rp->contents) {
             if (i->item_number>=0)
                 if (do_all || isname(name, OBJ_NAME(i)))
                     if(do_all || j == num) {
@@ -292,7 +292,7 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
                         }
                     } else
                         ++j;
-        END;
+	} END;
     }
 
     /* Check the character's inventory for give, drop, steal. */
@@ -302,7 +302,7 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
             return false;
 
     j = 1;
-    OBJ_IN_GDLIST(i, ch->carrying)
+    OBJ_IN_GDLIST(i, ch->carrying) {
         if (i->item_number>=0)
             if (do_all || isname(name, OBJ_NAME(i)))
                 if(do_all || j == num) {
@@ -313,7 +313,7 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
                         return false;
                 } else
                     ++j;
-    END;
+    } END;
 
     /* Musta been something else unless cmd==USE of course.*/
     if( (!obj) && (cmd!=172) )

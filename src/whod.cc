@@ -6,9 +6,9 @@
 *		      robert@diku.dk (Robert Martin-Legene),             *
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/10/21 22:07:35 $						  *
-*  $Revision: 1.21 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/11/09 05:15:02 $						  *
+*  $Revision: 1.22 $							  *
 \************************************************************************/
 
 #include "system.h"
@@ -318,7 +318,7 @@ void whod_loop(void) {
 
             snprintf(buf, sizeof(buf), "\n\r***  Active players on %s:\n\r\n\r",MUDNAME);
 
-            EACH_CHARACTER(ch) 
+            EACH_CHARACTER(ch) {
                 if ((! IS_NPC(ch)) && (DISPLAY_LINKDEAD || ch->desc)) {
                     if ( (IS_SET(SHOW_INVIS,whod_mode) &&
                             (GET_MAX_LEVEL(ch) < WIZ_MIN_INVIS)) ||
@@ -397,7 +397,7 @@ void whod_loop(void) {
                         *buf='\0';
                     }
                 }
-            END;
+	    } END
             snprintf(tmp,sizeof(tmp),
                      "\n\rPlayers : %d     Gods : %d\n\r\n\r",players,gods);
             strncat(buf, tmp,sizeof(buf));
@@ -449,9 +449,9 @@ void whod_loop(void) {
 /* ***  availeble too.						     *** */
 /*
 WHOD
- 
+
 The who daemon is run a seperate port. The following commands exists:
- 
+
 name    : Toggles peoples name on/off the list (useless)
 class   : Toggles peoples level on/off the list
 title   : Toggles peoples title on/off the list
@@ -460,7 +460,7 @@ site    : Toggles peoples site names on/off the list
 wizlevel: Toggles whether or not to show wizards class and level
 on      : Turns the whod on, and thereby opens the port
 off     : Turns the whod off, and thereby closes the port
- 
+
 NOTE:     The on/off feature is only made to use, if someone starts polling
 	a few times a second or the like, and thereby abusing the net. You
 	might then want to shut down the daemon for 15 minutes or so.

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:54 $
+*  $Revision: 1.25 $
 ************************************************************************ */
 
 #include "system.h"
@@ -155,7 +155,7 @@ void string_add(descriptor_data *d, char *str) {
 
     if ((len + olen) > d->max_str) {
         char_data* tmp_char = FindChar(d->character);
-        if (tmp_char) 
+        if (tmp_char)
             send_to_char("String too long - Truncated.\n\r", tmp_char);
         else
             print_log("Odd stuff in string_add");
@@ -229,7 +229,7 @@ void do_describe(COMMAND_ARGS) {
     if (tmp_desc) {
         tmp_desc->sstr = &ch->description;
         tmp_desc->max_str = 256;
-    } else 
+    } else
         print_log("do_describe having problems");
 }
 
@@ -615,7 +615,7 @@ void do_edit(COMMAND_ARGS) {
 
     case 6:
         /*
-           extra descriptions 
+           extra descriptions
         */
         if (!*string) {
             send_to_char("Usage: edit extra <keyword>\n\r", ch);

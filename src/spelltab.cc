@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:07:22 $
+*  $Revision: 1.65 $
  */
 
 #include "system.h"
@@ -270,7 +270,7 @@ void spell_info::do_area_attack(byte level, char_data* ch, int type) {
     CHAR_IN_GDLIST(victim, roomp->people)
     if (CanHurt(ch, victim) && !in_group(ch, victim))
         spell(level, ch, type, victim);
-    END;
+    END
 }
 
 void spell_info::do_area_spell(byte level, char_data* ch, int type) {
@@ -284,6 +284,6 @@ void spell_info::do_area_spell(byte level, char_data* ch, int type) {
     CHAR_IN_GDLIST(victim, roomp->people)
     if(in_group(ch, victim))
         spell(level, ch, type, victim);
-    END;
+    END
 }
 

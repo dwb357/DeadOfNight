@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/26 05:21:13 $
-*  $Revision: 1.62 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:58 $
+*  $Revision: 1.63 $
 */
 #include "system.h"
 
@@ -521,7 +521,7 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
         room_data* room = real_roomp(victim->in_room);
         const char* where = room ? room->name.c_str() : "nowhere";
         print_log("%s noticed %s's attempted steal in room %s(%d) - flagged THIEF.",
-                  GET_NAME(victim).c_str(), GET_NAME(ch).c_str(), 
+                  GET_NAME(victim).c_str(), GET_NAME(ch).c_str(),
                   where, victim->in_room);
     }
 
@@ -811,10 +811,10 @@ void search_room(char_data* ch, int chance) {
         if(search_exit(ch, rp, dir, chance))
             found++;
 
-    OBJ_IN_GDLIST(obj, rp->contents)
+    OBJ_IN_GDLIST(obj, rp->contents) {
         if(search_object(ch, obj, chance))
             found++;
-    END;
+    } END;
 
     if(!found) {
         LearnFromMistake(ch, SKILL_SEARCH, false);

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:21 $
-*  $Revision: 1.50 $
+*  $Date: 2002/11/09 05:14:56 $
+*  $Revision: 1.51 $
  ************************************************************************* */
 
 #include "system.h"
@@ -55,7 +55,7 @@ char_data *aggro_scan(char_data *mob, int range, int cnd, int *tdr) {
             if (clearpath(mob, rm,i)) {
                 rm = real_roomp(rm)->dir_option[i]->to_room;
                 r++;
-                CHAR_IN_GDLIST(spud, real_roomp(rm)->people)
+                CHAR_IN_GDLIST(spud, real_roomp(rm)->people) {
                     if(CAN_SEE(mob, spud) &&
                             !IS_MOB(spud) &&
                             !IS_GOD(spud) &&
@@ -66,7 +66,7 @@ char_data *aggro_scan(char_data *mob, int range, int cnd, int *tdr) {
                         if (cnd==0)
                             return spud;
                     }
-                END;
+		} END;
             } else {
                 r = range + 1;
             }
@@ -201,14 +201,14 @@ bool MobScavenge(char_data *ch) {
         int max = 1;
         obj_data *best_obj = 0;
 
-        OBJ_IN_GDLIST(obj, rp->contents)
+        OBJ_IN_GDLIST(obj, rp->contents) {
             if (CAN_GET_OBJ(ch, obj)) {
                 if (obj->cost > max) {
                     best_obj = obj;
                     max = best_obj->cost;
                 }
             }
-        END;
+	} END;
 
         if (best_obj) {
             if (CheckForAnyTrap(ch, best_obj))
@@ -392,7 +392,7 @@ bool AssistFriend( char_data *ch) {
        find the people who are fighting
        */
 
-    CHAR_IN_GDLIST(tmp_ch, rp->people)
+    CHAR_IN_GDLIST(tmp_ch, rp->people) {
         char_data*	race = NULL;
 
         if(tmp_ch->fighting && CAN_SEE(ch, tmp_ch)) {
@@ -405,7 +405,7 @@ bool AssistFriend( char_data *ch) {
 
         if(!damsel)
             damsel = race;
-    END;
+    } END;
 
     if (damsel) {
         /*
@@ -435,7 +435,7 @@ obj_data* FindABetterWeapon(char_data *mob, obj_data* best, obj_data* obj) {
 obj_data* FindABetterWeapon(char_data *mob, obj_data* best, GDLIST& list) {
     int		dam = best ? GetDamage(best, mob) : 0;
 
-    OBJ_IN_GDLIST(obj, list)
+    OBJ_IN_GDLIST(obj, list) {
         if(IS_WEAPON(obj)) {
             int		t = GetDamage(obj, mob);
 
@@ -444,7 +444,7 @@ obj_data* FindABetterWeapon(char_data *mob, obj_data* best, GDLIST& list) {
                 dam = t;
             }
         }
-    END;
+    } END;
 
     return best;
 }
@@ -501,7 +501,7 @@ void FindABetterWeapon(char_data *mob) {
 
 /*
   check to see if a mob is a friend
- 
+
 */
 
 
@@ -527,7 +527,7 @@ bool mobile_sounds(char_data* ch) {
                 MakeNoise(ch->in_room, ch->sounds, ch->distant_snds);
             else if (GET_POS(ch) == POSITION_SLEEPING) {
                 /*
-                 * snore 
+                 * snore
                  */
                 snprintf(buf, sizeof(buf),
                          "%s snores loudly.\n\r", GET_NAME(ch).c_str());

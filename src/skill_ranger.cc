@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
+*  $Author: smith $
 */
 #include "system.h"
 
@@ -699,7 +699,7 @@ void do_track(COMMAND_ARGS) {
 	return -1; \
 }
 
-int track(char_data *ch) 
+int track(char_data *ch)
 {
     char_data*  vict = NULL;
     const char*	mesg;
@@ -731,7 +731,7 @@ int track(char_data *ch)
     }
 
     // if we're just moving to a room, see if we've gotten there
-    else if(ch->in_room == ch->hunt_info->dest) 
+    else if(ch->in_room == ch->hunt_info->dest)
 	TRACK_SUCCESS(ch);
 
     // check the cached path info to see if we can figure out an
@@ -740,7 +740,7 @@ int track(char_data *ch)
     if(-1 == (code = path_dir(ch->in_room, ch->hunt_info)))
 	TRACK_FAILURE(ch);
 
-    // we have a direction, figure out what kind of trail it is 
+    // we have a direction, figure out what kind of trail it is
     TRACK_CHECK(ch);
     if(0 != vict)
     {

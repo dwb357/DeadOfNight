@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/11/08 19:23:46 $						  *
-*  $Revision: 1.194 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/11/09 05:15:01 $						  *
+*  $Revision: 1.195 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -173,7 +173,7 @@ void CountInvBits(char_data *ch, int flag, int fail, int *count) {
     OBJ_IN_GDLIST(o, ch->carrying)
         if(IS_SET(o->extra_flags, flag))
             *count += 1;
-    END;
+    END
 
     if(*count > fail)
         *count = fail;
@@ -267,14 +267,14 @@ bool CountFollowers(char_data *ch, char_data* victim) {
     int count = 0;
     int	levels = 0;
 
-    EACH_FOLLOWER(ch, k) 
+    EACH_FOLLOWER(ch, k) {
         count++;
 
         if (IS_AFFECTED(k, AFF_CHARM) &&
                 affected_by_spell(k, SPELL_CHARM)) {
             levels += GET_MAX_LEVEL(k);
         }
-    END;
+    } END
 
     /* limit charmed followers to 6*level */
     if((levels + (victim ? GET_MAX_LEVEL(victim) : 1)) >
@@ -288,9 +288,9 @@ bool CountFollowers(char_data *ch, char_data* victim) {
         return false;
     }
 
-    EACH_FOLLOWER(ch, k) 
+    EACH_FOLLOWER(ch, k) {
         count++;
-    END;
+    } END
 
     if(count > 49) {
         send_to_char("You cannot possibly control more followers.\n\r", ch);
@@ -606,13 +606,13 @@ void WriteToImmort(const char *str, int level) {
 
     if (str)
         snprintf(buf, sizeof(buf), "[%s]\n\r",str);
-    EACH_DESCRIPTOR(i) 
+    EACH_DESCRIPTOR(i) {
         char_data* tmp_char = FindChar(i->character);
         if ((i->connected == CON_PLAYING) && tmp_char && (IS_GOD(tmp_char)) &&
                 (GET_TRUST(tmp_char) >= level) &&
                 (!IS_SET(tmp_char->channels, COM_LOG)))
             write_to_q(buf, &i->output);
-    END;
+    } END
 }
 
 static	char	print_buffer[MAX_STRING_LENGTH];
@@ -693,14 +693,14 @@ void log(const char *str) {
     if(!descriptor_list.empty()) {
         snprintf(buf, sizeof(buf), "[%s]\n\r",str);
 
-        EACH_DESCRIPTOR(i) 
+        EACH_DESCRIPTOR(i) {
             char_data* tmp_char = FindChar(i->character);
             if (i->connected == CON_PLAYING &&
                     tmp_char &&
                     IS_GOD(tmp_char) &&
                     (!IS_SET(tmp_char->channels, COM_LOG)))
                 write_to_q(buf, &i->output);
-        END;
+	} END
     }
 }
 
@@ -770,10 +770,10 @@ bool in_group (char_data *ch1, char_data *ch2) {
       1.  char is char2's master
       2.  char2 is char's master
       3.  char and char2 follow same.
-      
-      
+     
+     
       otherwise not true.
-      
+     
       */
     if (ch1 == ch2)
         return true;
@@ -804,7 +804,7 @@ bool in_group (char_data *ch1, char_data *ch2) {
 
 
 /*
-  more new procedures 
+  more new procedures
 */
 
 bool access_check(char_data* ch, char* file) {
@@ -1377,7 +1377,7 @@ void CallForGuard(char_data *ch, char_data *vict,
         break;
     }
 
-    CHAR_IN_ZONE(ch->in_room, i) 
+    CHAR_IN_ZONE(ch->in_room, i)
         if (!IS_PC(i) &&
                 (i != ch) &&
                 !i->fighting &&
@@ -1481,7 +1481,7 @@ void DevelopHatred(char_data *ch, char_data *v) {
 
 }
 
-obj_data* HasObject(char_data *ch, int obj_num) 
+obj_data* HasObject(char_data *ch, int obj_num)
 {
     obj_data* obj;
 
@@ -1496,7 +1496,7 @@ obj_data* HasObject(char_data *ch, int obj_num)
     OBJ_IN_GDLIST(i, ch->carrying)
 	if(0 != (obj = ObjectInTree(i, obj_num)))
 	    break;
-    END;
+    END
 
     return obj;
 }
@@ -1516,7 +1516,7 @@ obj_data* ObjectInTree(obj_data* parent, int obj_vnum)
 	OBJ_IN_GDLIST(it, parent->contains)
 	    if(0 != (obj = ObjectInTree(it, obj_vnum)))
 		break;
-	END;
+	END
     }
 
     return obj;
@@ -1655,7 +1655,7 @@ void NailThisSucker(char_data *ch) {
 
     if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
         /*
-         *   take char from storage, to room     
+         *   take char from storage, to room    
          */
         pers = pop_character(ch);
 
@@ -1712,7 +1712,7 @@ void push_character(char_data* ch, char_data* new_ch) {
     descriptor_data* tmp_desc = FindDescriptor(ch->desc);
     if(tmp_desc) {
         tmp_desc->character = new_ch->Ident();
-        descriptor_data* god_desc;    
+        descriptor_data* god_desc;   
         if((god = FindChar(tmp_desc->snoop.snoop_by)) != 0 && (god_desc = FindDescriptor(god->desc)))
             god_desc->snoop.snooping = new_ch->Ident();
 
@@ -2417,7 +2417,7 @@ int GetHandDamage(char_data *ch) {
     /*
        return the hand damage of the weapon, with plusses.
        dam += dice(ch->damnodice, ch->damsizedice);
-       
+      
        */
 
     num  = ch->damnodice;
@@ -2521,7 +2521,7 @@ char_data* FindAnnoy(char_data* ch) {
     CHAR_IN_GDLIST(tar, rp->people)
         if(ch != tar && CAN_SEE(ch, tar) && !IS_NPC(tar) && !IS_IMMORTAL(tar))
             count++;
-    END;
+    END
 
     // if we can't find any, just punt
     if(!count)
@@ -2536,7 +2536,7 @@ char_data* FindAnnoy(char_data* ch) {
             if(count-- >= 0)
                 break;
         }
-    END;
+    END
 
     return tar;
 }
@@ -2731,7 +2731,7 @@ void ConditionMessages(char_data* ch) {
     }
 }
 
-int get_raw_con(char_data* ch) 
+int get_raw_con(char_data* ch)
 {
     /* in order to get their RAW con we remove all affects first */
     enable_affects(ch, false);
@@ -2749,7 +2749,7 @@ void advance_level(char_data *ch, int clss) {
     int add_hp;
     int level = GET_LEVEL(ch, clss) + 1;
 
-    if(level > GET_HIGH_LEVEL(ch, clss)) 
+    if(level > GET_HIGH_LEVEL(ch, clss))
     {
         add_hp = con_app[GET_CON(ch)].hitp;
 
@@ -2890,7 +2890,7 @@ void count_spirit(obj_data* obj) {
 
 #define	UNDEAD_SCALE	3 / 4
 
-void	CreateUndead(int room, int vnum) 
+void	CreateUndead(int room, int vnum)
 {
     char_data*	mob = make_mobile(vnum, VIRTUAL);
 
@@ -2920,7 +2920,7 @@ void	CreateUndead(int room, int vnum)
     zombie->name.replace(0, 0, "corpse zombie ");
 
     // now tone 'em down a bit
-    for(int i = 0 ; i < MAX_LEVEL_IND ; ++i) 
+    for(int i = 0 ; i < MAX_LEVEL_IND ; ++i)
     {
 	if(mob->level[i])
 	    zombie->level[i] = max(mob->level[i] * UNDEAD_SCALE, 1);
@@ -3000,7 +3000,7 @@ void	RaiseUndead(void) {
 
     raised = 0;
 
-    EACH_CHARACTER(mob) 
+    EACH_CHARACTER(mob) {
         if(IS_SET(mob->mob_act, ACT_LURKER)) {
             int	room = mob->in_room;
 
@@ -3010,7 +3010,7 @@ void	RaiseUndead(void) {
                 false, mob, NULL, NULL, TO_ROOM);
             raised++;
         }
-    END;
+    } END
 
     print_log("%d zombies raised from the earth", raised);
 }
@@ -3019,7 +3019,7 @@ void	SettleUndead(void) {
     int retreated = 0;
     char_data* mob;
 
-    EACH_CHARACTER(mob)
+    EACH_CHARACTER(mob) {
         if(MobVnum(mob) == MOB_UNDEAD) {
             int room = mob->in_room;
 
@@ -3029,7 +3029,7 @@ void	SettleUndead(void) {
             char_lurk_room(mob, room);
             retreated++;
         }
-    END;
+    } END
 
     print_log("%d zombies retreated to the earth", retreated);
 }
@@ -3072,14 +3072,14 @@ experience_t MaxExpPerKill(char_data*)
 }
 
 
-sstring_t ClassTitles(char_data *ch) 
+sstring_t ClassTitles(char_data *ch)
 {
     int i;
     sstring_t	buf;
 
-    for(i = 0 ; i <= MAX_LEVEL_IND ; i++) 
+    for(i = 0 ; i <= MAX_LEVEL_IND ; i++)
     {
-        if (GET_LEVEL(ch, i)) 
+        if (GET_LEVEL(ch, i))
 	{
 	    if(buf.size())
 		buf += '/';

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/28 00:53:05 $
-*  $Revision: 1.29 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:58 $
+*  $Revision: 1.30 $
 */
 #include "system.h"
 
@@ -145,7 +145,7 @@ void do_tan(COMMAND_ARGS) {
         int		vnum;
     };
 
-    const tan_type_t tan_types[]= 
+    const tan_type_t tan_types[]=
 	{
 	    { "leggings",	OBJ_TANNED_LEGGINGS },
 	    { "sleeves",	OBJ_TANNED_SLEEVES },
@@ -227,7 +227,7 @@ void do_tan(COMMAND_ARGS) {
 	snprintf(buffer2, sizeof(buffer2),
 		 "A %s made of %s hide is lying on the ground.\n\r",
 		 type->name, OBJ_SHORT(corpse).c_str() + 14);
-    
+   
         obj->short_description = buffer;
         obj->action_description = buffer;
         obj->description = buffer2;

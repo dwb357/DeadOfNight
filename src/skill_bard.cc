@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:05:00 $
-*  $Revision: 1.78 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:58 $
+*  $Revision: 1.79 $
 */
 #include "system.h"
 
@@ -100,13 +100,13 @@ public:
         tempo = 0;
         instrument = 0;
     }
-    
+   
     ~SongInfo() {
         while (!lines.empty()) {
             lines.pop_back();
         }
     }
-    
+   
     // basic interface for the sing command.  Once we've found the
     // song we wind up in sing(...) for further processing.  This
     // allows individual songs to add conditions.
@@ -328,7 +328,7 @@ retry:
         // move along - nothing to see here.
         lines = fread_string(fp);
         delete[] lines;
-        
+       
         /* free the memory we came to free */
         while(!song->lines.empty()) {
             song->lines.pop_back();
@@ -1019,7 +1019,7 @@ char_data*	RandomOpponent(char_data* ch, char_data* cont) {
         return NULL;
 
     points = 0;
-    CHAR_IN_GDLIST(victim, rp->people)
+    CHAR_IN_GDLIST(victim, rp->people) {
         if(!can_attack(ch, victim) ||
                 victim == cont ||
                 in_group(victim, cont))
@@ -1035,10 +1035,10 @@ char_data*	RandomOpponent(char_data* ch, char_data* cont) {
         // this guy's not paying attention
         if(!AWAKE(victim))
             points++;
-    END;
+    } END;
 
     points = number(0, points);
-    CHAR_IN_GDLIST(victim, rp->people)
+    CHAR_IN_GDLIST(victim, rp->people) {
         if(!can_attack(ch, victim) ||
                 victim == cont ||
                 in_group(victim, cont))
@@ -1057,7 +1057,7 @@ char_data*	RandomOpponent(char_data* ch, char_data* cont) {
 
         if(points <= 0)
             return victim;
-    END;
+    } END;
 
     return NULL;
 }
@@ -1532,7 +1532,7 @@ public:
         char_data*	bard = dynamic_cast<char_data*>(caster());
         if (!victim || !bard)
             return;
-          
+         
         stop_fighting(victim);
 
         if(victim->in_room == bard->in_room) {

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/10/12 09:32:52 $
-*  $Revision: 1.19 $
+*  $Date: 2002/11/09 05:14:59 $
+*  $Revision: 1.20 $
 */
 #include "system.h"
 
@@ -47,10 +47,10 @@ void breath_weapon(char_data *ch, int mana_cost, int numb) {
 
     if ((spell = spell_info::SpellByNumber(numb)) != NULL) {
         /* give the suckers a chance to get away */
-        CHAR_IN_GDLIST(tmp, real_roomp(ch->in_room)->people)
+        CHAR_IN_GDLIST(tmp, real_roomp(ch->in_room)->people) {
             if (tmp!=ch && !IS_IMMORTAL(tmp) && AWAKE(tmp) && !IsImmune(tmp, IMM_FEAR))
                 do_flee(tmp, "", 0);
-        END;
+	} END;
 
         act("You breathe...", true,ch,0,0,TO_CHAR);
         act("$n breathes...",true,ch,0,0,TO_ROOM);

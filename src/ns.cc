@@ -5,9 +5,9 @@
 *
 *  Usage: contains functions ns lookup and ident
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:03:57 $
-*  $Revision: 1.28 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:56 $
+*  $Revision: 1.29 $
 **************************************************************************/
 
 #include "system.h"
@@ -148,10 +148,10 @@ void name_server_error(process_t* proc, char* buf, int len) {
 descriptor_data*	find_ns_desc(process_t* proc) {
     descriptor_data*	d;
 
-    EACH_DESCRIPTOR(d) 
+    EACH_DESCRIPTOR(d) {
         if (d->ns_proc == proc)
             return d;
-    END;
+    } END;
 
     return NULL;
 }

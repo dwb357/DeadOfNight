@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/08 05:46:44 $
-*  $Revision: 1.40 $
+*  $Date: 2002/11/09 05:14:59 $
+*  $Revision: 1.41 $
 */
 #include "system.h"
 
@@ -400,12 +400,12 @@ public:
         if(what && DamageEpilog(NULL, ch, death_type)) {
             /*	    print_log("%s killed by %s at %s",
             		      GET_REAL_NAME(ch), what, rp->name.c_str());
-             
-            	    EACH_DESCRIPTOR(i) 
+            
+            	    EACH_DESCRIPTOR(i) {
             		if(i->character != ch &&
             		   i->connected == CON_PLAYING &&
             		   !IS_SET(i->character->channels, COM_SHOUT) &&
-            		   !check_soundproof(i->character)) 
+            		   !check_soundproof(i->character))
             		{
             		    if(CheckColor(i->character))
             			send_to_char(ANSI_RED, i->character);
@@ -414,7 +414,7 @@ public:
             			send_to_char(ANSI_NORMAL, i->character);
             		    send_to_char("\n\r", i->character);
             		}
-            	    END;
+		    } END;
             */
             redo = false;
         }
@@ -440,9 +440,9 @@ void StartVampire(room_data* rp) {
     if(!rp)
         return;
 
-    CHAR_IN_GDLIST(ch, rp->people) 
+    CHAR_IN_GDLIST(ch, rp->people) {
         StartVampire(ch);
-    END;
+    } END;
 }
 
 void StartVampire(char_data* ch) {

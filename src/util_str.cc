@@ -2,8 +2,8 @@
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2002/11/07 13:13:00 $						  *
-*  $Revision: 1.48 $							  *
+*  $Date: 2002/11/09 05:15:01 $						  *
+*  $Revision: 1.49 $							  *
 */
 
 #include "system.h"
@@ -182,7 +182,7 @@ FLAGS getbit(const char* string, const char* names[])
 	if(*names[i] == '\n')
 	    return (FLAGS) -1;
     }
-    
+   
     return bits;
 }
 
@@ -264,7 +264,7 @@ void centern(char* buf, char* str, int width, int bufsize) {
 const char* space(int len) {
     int i;
     static char buf[80];
-    
+   
 
     for(i = 0 ; i < len && i < (int) sizeof(buf); ++i)
         buf[i] = ' ';

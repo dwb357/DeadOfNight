@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/03 00:31:42 $
+*  $Revision: 1.100 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -54,7 +54,7 @@ public:
 };
 
 /*
- * memory stuff 
+ * memory stuff
  */
 class Opinion {
 public:
@@ -132,7 +132,7 @@ public:
     }
     virtual void affect_modify(byte loc, long mod, long bitv, bool add);
     static long currentMax;
-    static map<GAMEDATA, game_data*> game_hash; 
+    static map<GAMEDATA, game_data*> game_hash;
     static game_data* FindGame(GAMEDATA in) {
          if (in==0) return NULL;
          map<GAMEDATA, game_data*>::iterator temp = game_hash.find(in);
@@ -854,7 +854,7 @@ public:
     /* No argument was supplied */
     sstring_t char_no_arg;
     sstring_t others_no_arg;
-    
+
     bool short_version;
     /* An argument was there, and a victim was found */
     sstring_t char_found;		/* if NULL, read no further, ignore args */
