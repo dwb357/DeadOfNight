@@ -1,9 +1,9 @@
 /*************************************************************************
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 07:00:17 $
-*  $Revision: 1.14 $
+*  $Author: sedmonds $
+*  $Date: 2003/03/10 02:25:16 $
+*  $Revision: 1.15 $
  ************************************************************************* */
 
 #include "system.h"
@@ -167,6 +167,7 @@ void do_imotd(COMMAND_ARGS) {
     ch->imotd = imotd_time;
 }
 
+/*
 static int start_match(const char* a, help_index_element& pb) {
     static const char* key = 0;
     static int len;
@@ -186,7 +187,7 @@ static int start_match(const char* a, help_index_element& pb) {
 static int exact_match(const char* a, help_index_element& pb) {
     return strcasecmp(a, pb.keyword);
 }
-/*
+
 void do_help(COMMAND_ARGS) {
     char buf[MAX_STRING_LENGTH];
     help_index_element* it = 0;
