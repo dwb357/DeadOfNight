@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/04 21:58:56 $
-*  $Revision: 1.26 $
+*  $Date: 1999/03/05 06:56:06 $
+*  $Revision: 1.27 $
 */
 
 #include "config.h"
@@ -148,6 +148,12 @@ int parse_dice(const char* file, int ident,
     }
     else if(!parse_number(file, "die mod", ident, ptr, mod))
 	return 0;
+
+    if(*size <= 0)
+	print_log("%s: %d: die size == 0", file, ident);
+
+    if(*cnt <= 0)
+	print_log("%s: %d: die count == 0", file, ident);
 
     return 1;
 }
