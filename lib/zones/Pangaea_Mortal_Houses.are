@@ -342,7 +342,7 @@ D0
 ~
 3 0 7953
 P
-house -limited=45 lee
+house -limited=40 chronos
 S
 #7966
 2152 Vilas Road~
@@ -945,7 +945,7 @@ use~
 0 0 0 0
 1 200000 1
 #7951
-lee mortal key 2144~
+chronos mortal key 2144~
 a Pangaean key~
 A key of Pangaean make lies here.
 ~
