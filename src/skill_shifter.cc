@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:18 $
-*  $Revision: 1.50 $
+*  $Date: 1999/12/13 21:56:20 $
+*  $Revision: 1.51 $
 */
 #include "config.h"
 
@@ -559,6 +559,9 @@ void do_shift(COMMAND_ARGS)
 
     if (!can_do(ch, SKILL_SHIFT, FALSE))
 	return;
+
+    while(isspace(*argument))
+	argument++;
 
     if (!*argument) 
     {
