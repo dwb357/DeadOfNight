@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:27 $
-*  $Revision: 1.28 $
+*  $Date: 1999/01/23 07:29:39 $
+*  $Revision: 1.29 $
 */
 
 #include "config.h"
@@ -331,5 +331,9 @@ spell_info* spell_info::SpellByNumber(int iNumber)
 }
 
 void StartVampire(char_data* rp)
+{
+}
+
+void die(char_data* ch)
 {
 }
