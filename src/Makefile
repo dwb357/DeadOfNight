@@ -2,8 +2,8 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 1999/03/05 06:21:02 $
-#  $Revision: 1.82 $
+#  $Date: 1999/03/05 06:56:01 $
+#  $Revision: 1.83 $
 #
 
 # options to be set either by uncommenting or on the command line
@@ -302,14 +302,14 @@ LIBRARIES +=	-lkaffevm
 LIBDIR =	../lib
 FILES_o +=	$(addprefix $(OBJDIR)/,$(MUDJAVA_cc:.cc=.o))
 FILES_d +=	$(addprefix $(OBJDIR)/,$(MUDJAVA_cc:.cc=.d))
-INSTALLJAVA =	$(LIBDIR) $(LIBDIR)/classes.zip
+INSTALLJAVA =	$(LIBDIR) $(MUDJAVA_h) $(LIBDIR)/classes.zip
 endif
 
-all: $(OBJDIR) $(OBJDIR)/dmserver $(LIB) $(MUDJAVA_zip)
+all: $(OBJDIR) $(MUDJAVA_zip) $(MUDJAVA_h) $(OBJDIR)/dmserver $(LIB) $(MUDJAVA_zip)
 
 java: $(MUDJAVA_zip) $(MUDJAVA_h)
 
-install: $(OBJDIR) $(INST_BIN) $(LIB) $(INSTALLJAVA)
+install: $(OBJDIR) $(INSTALLJAVA) $(INST_BIN) $(LIB)
 
 $(OBJDIR) $(LIBDIR):
 	install -d $(OBJDIR)
