@@ -189,7 +189,8 @@ const char *room_bits[] =
     "LARGE",
     "!DEATH",
     "SACRED",
-    "CIVILIZED"
+    "CIVILIZED",
+    "!SUMMON"
     };
 TABLE_SIZE(room_bits);
 

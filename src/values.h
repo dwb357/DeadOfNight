@@ -266,6 +266,7 @@
 #define NO_DEATH	(1 << 17)
 #define SACRED		(1 << 18)
 #define CIVILIZED	(1 << 19)
+#define NO_SUMMON	(1 << 20)
 
 /* For 'dir_option' */
 

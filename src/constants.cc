@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/10/01 01:32:15 $
-*  $Revision: 1.50 $
+*  $Date: 1997/10/03 03:40:16 $
+*  $Revision: 1.51 $
 ************************************************************************* */
 
 #include "config.h"
@@ -625,6 +625,7 @@ const char *room_bits[] =
     "!DEATH",
     "SACRED",
     "CIVILIZED",
+    "!SUMMON",
     "\n"
     };
 

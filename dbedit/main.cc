@@ -120,11 +120,16 @@ void terminate(int signo);
 main(int argc, char** argv)
 {
     int	opt;
+    int lines = -1, cols = -1;
 
-    while((opt = getopt(argc, argv, "vr:c:")) != EOF)
+    while((opt = getopt(argc, argv, "vl:c:")) != EOF)
     {
+	extern char* optarg;
+
 	switch(opt) {
 	case 'v':	gVerbose++;		break;
+	case 'l':	lines = atoi(optarg);	break;
+	case 'c':	cols = atoi(optarg);	break;
 	default:
 	    fprintf(stderr, "%s: unknown option '%c'\n", argv[0], opt);
 	    return -1;
@@ -133,6 +138,11 @@ main(int argc, char** argv)
 
     initscr();
 	    
+    if(lines > 0)
+	LINES = lines;
+    if(cols > 0)
+	COLS = cols;
+
     catch_signal(SIGTSTP, suspend);	// catch ^Z
     catch_signal(SIGINT, terminate);	// catch interrupts
     
