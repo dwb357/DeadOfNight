@@ -2586,8 +2586,11 @@ void do_make(COMMAND_ARGS) {
 	char_to_room(mob, ch->in_room);
 
 	act("$n has summoned $N from the ether!", false, ch, 0, mob, TO_ROOM);
-	print_ch(ch, "You load %s. #m%ld\n",
-		 GET_NAME(mob).c_str(), mob->GlobalIdent());
+	print_ch(ch, "You load %s.", GET_NAME(mob).c_str());
+	if(IS_SET(ch->flags, PLR_UID_WHERE))
+	    print_ch(ch, " (#c%ld)\n", mob->GlobalIdent());
+	else
+	    print_ch(ch, "\n");
     } else if (is_abbrev(type, "object")) {
 	if (number<0)
 	    number = obj_index.lookup(num);
@@ -2645,8 +2648,11 @@ void do_make(COMMAND_ARGS) {
 
 	obj_to_char(obj, ch);
 	act("$n grabs $p from nothingness!", false, ch, obj, 0, TO_ROOM);
-	print_ch(ch, "You now have %s. #o%ld\n",
-		 OBJ_SHORT(obj).c_str(), obj->GlobalIdent());
+	print_ch(ch, "You now have %s.", OBJ_SHORT(obj).c_str());
+	if(IS_SET(ch->flags, PLR_UID_WHERE))
+	    print_ch(ch, " (#o%ld)\n", obj->GlobalIdent());
+	else
+	    print_ch(ch, "\n");
     } else if (is_abbrev(type, "room")) {
 	int	start, end;
 
