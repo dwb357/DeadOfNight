@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: egreen $
-*  $Date: 1996/03/26 05:10:20 $
-*  $Revision: 1.31 $
+*  $Date: 1996/04/03 07:23:59 $
+*  $Revision: 1.32 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2375,6 +2375,7 @@ void spell_animate_dead(byte level, struct char_data *ch, int type,
     }
 
     /* get rid of corpse */
+    corpse->char_vnum = 0; // prevent zombification
     extract_obj(corpse);
 }
 
