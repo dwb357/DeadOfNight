@@ -471,7 +471,7 @@ D2
 D0
 ~
 gate~
-67 513 10845
+67 10856 10845
 E
 gate~
 This massive gate is in fact locked... but you can't seem to find a locking mechanism.~
@@ -496,7 +496,7 @@ lavendar's garden~
 D2
 ~
 ~
-0 0 10844
+65 10856 10844
 S
 #10846
 Lavendar's garden~
