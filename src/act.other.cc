@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/03/31 21:12:01 $
-*  $Revision: 1.22 $
+*  $Date: 1996/04/07 21:18:07 $
+*  $Revision: 1.23 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1250,16 +1250,20 @@ void do_mount(struct char_data *ch, char *arg, int cmd)
 	    send_to_char("You can't ride that!\n\r", ch);
 	    return;
 	}
-    } else if (cmd == 395) {
-	horse = MOUNTED(ch);
-
+    }
+    else if(!(horse = MOUNTED(ch)))
+    {
+	send_to_char("You hop of your hobbyhorse with remarkable agility.\n\r",
+		     ch);
+    }
+    else if (cmd == 395) 
+    {
 	act("You dismount from $N.", FALSE, ch, 0, horse, TO_CHAR);
 	act("$n dismounts from $N.", FALSE, ch, 0, horse, TO_NOTVICT);
 	act("$n dismounts from you", FALSE, ch, 0, horse, TO_VICT);
-	Dismount(ch, MOUNTED(ch), POSITION_STANDING);
+	Dismount(ch, horse, POSITION_STANDING);
 	return;
     }
-
 }
 
 /* borrowed from Sloth */
