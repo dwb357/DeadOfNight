@@ -410,6 +410,17 @@ use~
 5000 0 0
 P
 Fountain
+#381
+board bulletin imm quest~
+a immortal questing board~
+A board labeled "Imm Quest" is on the wall.
+~
+~
+-1 0 1 0
+0 0 0 0
+1000 0 0
+P
+board -read=1 -write=1
 #ROOMS
 #357
 Malice's Office~
@@ -948,6 +959,7 @@ L 0     100     20          ; pc-imm board
 L 0     404     20          ; fledit board
 O 0     360     1     360    ; builders board
 L 0     360     20          ; builders board
+O 0	381	20    370    ; imm quest board
 M 0     358     1     358    ; builders receptionist
 O 0     367     1     363    ;builders forum board
 M 0     359     1     361    Putting Snuffleupagus in Mbuna's Office
