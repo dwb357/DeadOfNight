@@ -261,13 +261,14 @@ DOMElement*	BuildDOMEntry(FILE* fp, DOMDocument* document)
 	      if( t ) {
 		inSyntax=0;
 		text += buffer;
+	      } else {
+		eatSpace(buffer,sbuf);
+		tbuf = sbuf;
+		DOMElement*	tgSE = document->createElement(gSyntaxElement);
+		tgSE->appendChild(document->createTextNode(XMLTranscode(tbuf)));
+		entry->appendChild(tgSE);
+		entry->appendChild(document->createTextNode(gLF));
 	      }
-	      eatSpace(buffer,sbuf);
-	      tbuf = sbuf;
-	      DOMElement*	tgSE = document->createElement(gSyntaxElement);
-	      tgSE->appendChild(document->createTextNode(XMLTranscode(tbuf)));
-	      entry->appendChild(tgSE);
-	      entry->appendChild(document->createTextNode(gLF));
 	    } else if(see_also.size()) {
 		see_also += ',';
 		see_also += buffer;
