@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/30 05:18:30 $
-*  $Revision: 1.71 $
+*  $Date: 1996/12/30 05:22:06 $
+*  $Revision: 1.72 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1474,27 +1474,50 @@ void do_score(struct char_data *ch, char *argument, int)
 	       race_info[GET_RACE(ch)].name);
   }
 
-  send_to_char("Your levels:  ", ch);
+  send_to_char("Levels:  ", ch);
   if(GET_LEVEL(ch,MAGE_LEVEL_IND)>0)
-    print_ch(ch, "Ma:%d  ",GET_LEVEL(ch,MAGE_LEVEL_IND));
+    print_ch(ch, "Ma:%2d ",GET_LEVEL(ch,MAGE_LEVEL_IND));
   if(GET_LEVEL(ch,CLERIC_LEVEL_IND)>0)
-    print_ch(ch, "Cl:%d  ",GET_LEVEL(ch,CLERIC_LEVEL_IND));
+    print_ch(ch, "Cl:%2d ",GET_LEVEL(ch,CLERIC_LEVEL_IND));
   if(GET_LEVEL(ch,WARRIOR_LEVEL_IND)>0)
-    print_ch(ch, "Wa:%d  ",GET_LEVEL(ch,WARRIOR_LEVEL_IND));
+    print_ch(ch, "Wa:%2d ",GET_LEVEL(ch,WARRIOR_LEVEL_IND));
   if(GET_LEVEL(ch,THIEF_LEVEL_IND)>0)
-    print_ch(ch, "Th:%d  ",GET_LEVEL(ch,THIEF_LEVEL_IND));
+    print_ch(ch, "Th:%2d ",GET_LEVEL(ch,THIEF_LEVEL_IND));
   if(GET_LEVEL(ch,PALADIN_LEVEL_IND)>0)
-    print_ch(ch, "Pa:%d  ",GET_LEVEL(ch,PALADIN_LEVEL_IND));
+    print_ch(ch, "Pa:%2d ",GET_LEVEL(ch,PALADIN_LEVEL_IND));
   if(GET_LEVEL(ch,DRUID_LEVEL_IND)>0)
-    print_ch(ch, "Dr:%d  ",GET_LEVEL(ch,DRUID_LEVEL_IND));
+    print_ch(ch, "Dr:%2d ",GET_LEVEL(ch,DRUID_LEVEL_IND));
   if(GET_LEVEL(ch,PSI_LEVEL_IND)>0)
-    print_ch(ch, "Ps:%d  ",GET_LEVEL(ch,PSI_LEVEL_IND));
+    print_ch(ch, "Ps:%2d ",GET_LEVEL(ch,PSI_LEVEL_IND));
   if(GET_LEVEL(ch,RANGER_LEVEL_IND)>0)
-    print_ch(ch, "Ra:%d  ",GET_LEVEL(ch,RANGER_LEVEL_IND));
+    print_ch(ch, "Ra:%2d ",GET_LEVEL(ch,RANGER_LEVEL_IND));
   if(GET_LEVEL(ch,SHIFTER_LEVEL_IND)>0)
-    print_ch(ch, "Sh:%d  ",GET_LEVEL(ch,SHIFTER_LEVEL_IND));
+    print_ch(ch, "Sh:%2d ",GET_LEVEL(ch,SHIFTER_LEVEL_IND));
   if(GET_LEVEL(ch,BARD_LEVEL_IND)>0)
-    print_ch(ch, "Ba:%d  ",GET_LEVEL(ch,BARD_LEVEL_IND));
+    print_ch(ch, "Ba:%2d ",GET_LEVEL(ch,BARD_LEVEL_IND));
+  send_to_char("\n\r",ch);
+
+  send_to_char("Maxes:   ", ch);
+  if(GET_LEVEL(ch,MAGE_LEVEL_IND)>0)
+    print_ch(ch, "Ma:%2d ",GET_HIGH_LEVEL(ch,MAGE_LEVEL_IND));
+  if(GET_LEVEL(ch,CLERIC_LEVEL_IND)>0)
+    print_ch(ch, "Cl:%2d ",GET_HIGH_LEVEL(ch,CLERIC_LEVEL_IND));
+  if(GET_LEVEL(ch,WARRIOR_LEVEL_IND)>0)
+    print_ch(ch, "Wa:%2d ",GET_HIGH_LEVEL(ch,WARRIOR_LEVEL_IND));
+  if(GET_LEVEL(ch,THIEF_LEVEL_IND)>0)
+    print_ch(ch, "Th:%2d ",GET_HIGH_LEVEL(ch,THIEF_LEVEL_IND));
+  if(GET_LEVEL(ch,PALADIN_LEVEL_IND)>0)
+    print_ch(ch, "Pa:%2d ",GET_HIGH_LEVEL(ch,PALADIN_LEVEL_IND));
+  if(GET_LEVEL(ch,DRUID_LEVEL_IND)>0)
+    print_ch(ch, "Dr:%2d ",GET_HIGH_LEVEL(ch,DRUID_LEVEL_IND));
+  if(GET_LEVEL(ch,PSI_LEVEL_IND)>0)
+    print_ch(ch, "Ps:%2d ",GET_HIGH_LEVEL(ch,PSI_LEVEL_IND));
+  if(GET_LEVEL(ch,RANGER_LEVEL_IND)>0)
+    print_ch(ch, "Ra:%2d ",GET_HIGH_LEVEL(ch,RANGER_LEVEL_IND));
+  if(GET_LEVEL(ch,SHIFTER_LEVEL_IND)>0)
+    print_ch(ch, "Sh:%2d ",GET_HIGH_LEVEL(ch,SHIFTER_LEVEL_IND));
+  if(GET_LEVEL(ch,BARD_LEVEL_IND)>0)
+    print_ch(ch, "Ba:%2d ",GET_HIGH_LEVEL(ch,BARD_LEVEL_IND));
   send_to_char("\n\r",ch);
 
   if(GET_TRUST(ch) == 0)

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/01/02 02:44:36 $
-*  $Revision: 1.91 $
+*  $Date: 1997/01/06 06:58:55 $
+*  $Revision: 1.92 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1232,16 +1232,25 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	sb.append("Class: ");
 	sprintbit(k->clss,pc_class_types, buf);
 	sb.append(buf);
-      
-	sb.printf("\n\rLevel [M:%d / C:%d / W:%d / T:%d / P:%d / D:%d / S:%d / R:%d / H:%d / B:%d]\n\rAlign[%d]  Chosen Align[%d]  Practices[%d]\n\r",
+
+	sb.printf("\n\rLevel [M:%2d C:%2d W:%2d T:%2d P:%2d D:%2d S:%2d R:%2d H:%2d B:%2d]",
 		  k->level[0], k->level[1], 
 		  k->level[2], k->level[3], 
 		  k->level[4], k->level[5],
 		  k->level[6], k->level[7],
-		  k->level[8], k->level[9],
+		  k->level[8], k->level[9]);
+
+	sb.printf("\n\rMax   [M:%2d C:%2d W:%2d T:%2d P:%2d D:%2d S:%2d R:%2d H:%2d B:%2d]\n\r",
+		  k->high_level[0], k->high_level[1], 
+		  k->high_level[2], k->high_level[3], 
+		  k->high_level[4], k->high_level[5],
+		  k->high_level[6], k->high_level[7],
+		  k->high_level[8], k->high_level[9]);
+
+	sb.printf("\n\rAlign[%d]  Chosen Align[%d]  Practices[%d]\n\r",
 		  GET_ALIGNMENT(k),
 		  GET_CHOSEN_ALIGNMENT(k), k->spells_to_learn);
-      
+
 	sb.printf("Birth : [%ld]secs, Logon[%ld]secs, Played[%ld]secs\n\r", 
 		  k->birth,
 		  k->logon,
