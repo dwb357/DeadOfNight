@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/09/08 06:46:20 $
-*  $Revision: 1.120 $
+*  $Date: 2001/09/26 03:33:16 $
+*  $Revision: 1.121 $
  */
 
 
@@ -1798,7 +1798,6 @@ void SetRacialAttribs ( char_data *ch)
     case RACE_PLANAR:
 	SET_BIT(ch->immune, IMM_SLEEP);
 	SET_BIT(ch->immune, IMM_CHARM);
-	SET_BIT(ch->immune, IMM_NONMAG);
 	SET_BIT(ch->immune, IMM_DRAIN);
 	SET_BIT(ch->resist, IMM_SHIFT);
 	AddWeaponsImmunities(ch, IMM_NONMAG | IMM_PLUS1);
