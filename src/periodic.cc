@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/22 02:00:18 $
-*  $Revision: 1.84 $
+*  $Date: 2002/10/22 10:29:47 $
+*  $Revision: 1.85 $
 */
 
 #include "system.h"
@@ -471,9 +471,6 @@ void update_one_regen(char_data* ch, int index,
                 delete temp;
             ch->timers[index] = 0;
         }
-
-        if(cur > max)
-            cur = max;
     }
     else
     {				// need healing
@@ -508,23 +505,14 @@ void update_regens(char_data* ch, int which) {
         return;
 
     if(which & updateHP)
-    {
-	ch->hit = GET_HIT(ch);
         update_one_regen(ch, HP_TIMER,
                          hit_gain(ch), ch->hit, GET_MAX_HIT(ch));
-    }
 
     if(which & updateMana)
-    {
-	ch->mana = GET_MANA(ch);
         update_one_regen(ch, MANA_TIMER,
                          mana_gain(ch), ch->mana, GET_MAX_MANA(ch));
-    }
 
     if(which & updateMove)
-    {
-	ch->move = GET_MOVE(ch);
         update_one_regen(ch, MOVE_TIMER,
                          move_gain(ch), ch->move, GET_MAX_MOVE(ch));
-    }
 }
