@@ -13,13 +13,21 @@
 #include <sys/errno.h>
 #include <ctype.h>
 #include <arpa/telnet.h>
+#include <getopt.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <string.h>
 
 #include "structs.h"
 #include "db.h"
 #include "utils.h"
 #include "libdb.h"
 
-extern char* crypt(const char*, const char*);
+extern "C"
+{
+    char* crypt(const char*, const char*);
+    int mkdir(const char*, int mode);
+}
 
 char*	dirPath = NULL;
 
@@ -30,6 +38,7 @@ void run_fledit(int fd);
 int validate(const char* user, const char* pwd);
 void sigchld(int signo);
 char* getstr(char* buf);
+int init_socket(int port);
 
 char echo_on[]  = {IAC, WONT, TELOPT_ECHO, 0 };
 char echo_off[] = {IAC, WILL, TELOPT_ECHO, 0 };
@@ -89,7 +98,7 @@ int server(int port)
     {
 	pid = sizeof(addr);
 	
-	if((new_fd = accept(socket, &addr, &pid)) < 0)
+	if((new_fd = accept(socket, (sockaddr*) &addr, &pid)) < 0)
 	{
 	    if(errno == EINTR)
 		continue;
@@ -171,7 +180,7 @@ int init_socket(int port)
 
     done = 6;
     while (1) {
-	if (bind(s, &sa, sizeof(sa)) < 0)	{
+	if (bind(s, (sockaddr*) &sa, sizeof(sa)) < 0)	{
 	    perror("bind");
 	    if(--done < 0)
 	    {

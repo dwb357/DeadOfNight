@@ -1,9 +1,12 @@
 int			db_arg(int opt);
 void			db_init(void);		/* note: call AFTER db_arg */
-void			db_path(char** path, char* dir, char* file);
+void			db_path(char** path, 
+				const char* dir,
+				const char* file);
 void			db_boot_mobiles(void);
 void			db_boot_objects(void);
-struct char_data*	db_load_player(char* name, int parts);
+void			db_boot_spells(void);
+struct char_data*	db_load_player(const char* name, int parts);
 PlayerDir*		db_open_players(void);
 
 extern char*	lib_dir;
