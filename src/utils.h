@@ -374,7 +374,7 @@ inline int GET_SKILL(char_data* ch, int skill_no)
     if(skill_no < 0 || skill_no >= (int) ch->skills.size())
         return IS_PC(ch) ? 0 : GET_MAX_LEVEL(ch);
 
-    return ch->skills[skill_no].learned;
+    return ch->skills[skill_no];
 }
 
 inline bool IS_RECOGNIZED(char_data* ch, int skill_no)
@@ -382,16 +382,7 @@ inline bool IS_RECOGNIZED(char_data* ch, int skill_no)
     if(skill_no < 0 || skill_no >= (int) ch->skills.size())
 	return !IS_PC(ch);
 
-    return ch->skills[skill_no].recognize;
-}
-
-inline void SET_SKILL(char_data* ch, int skill_no, int skill, bool recog)
-{
-    if(skill_no < 0 || skill_no >= (int) ch->skills.size())
-	return;
-
-    ch->skills[skill_no].learned = skill;
-    ch->skills[skill_no].recognize = recog;
+    return ch->skills[skill_no] > 0;
 }
 
 inline void SET_SKILL(char_data* ch, int skill_no, int skill)
@@ -399,7 +390,7 @@ inline void SET_SKILL(char_data* ch, int skill_no, int skill)
     if(skill_no < 0 || skill_no >= (int) ch->skills.size())
 	return;
 
-    ch->skills[skill_no].learned = skill;
+    ch->skills[skill_no] = skill;
 }
 
 inline void ADD_SKILL(char_data* ch, int skill_no, int amt)
@@ -407,7 +398,7 @@ inline void ADD_SKILL(char_data* ch, int skill_no, int amt)
     if(skill_no < 0 || skill_no >= (int) ch->skills.size())
 	return;
 
-    ch->skills[skill_no].learned += amt;
+    ch->skills[skill_no] += amt;
 }
 
 bool has_instrument(char_data* ch, int instrument);

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/12/10 21:04:20 $
-*  $Revision: 1.92 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -332,9 +332,6 @@ public:
 	    ring_log(NULL, "non-existent character\n");
             return;
 	}
-
-        if (GET_TRUST(ch) < TRUST_DEMIGOD)
-            check_idling(ch);
 
         // check and see if we idled into oblivion, if so just exit
         // up the call chain

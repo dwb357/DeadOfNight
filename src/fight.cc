@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2003/02/01 07:30:56 $
-*  $Revision: 1.302 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -507,7 +507,8 @@ bool StartFight(char_data* ch, char_data* opp,
 }
 
 /* start one char fighting another (yes, it is horrible, I know... )  */
-void set_fighting(char_data *ch, char_data *vict) {
+void set_fighting(char_data *ch, char_data *vict) 
+{
     if(!ch || !vict)
         return;
 
@@ -518,72 +519,89 @@ void set_fighting(char_data *ch, char_data *vict) {
         return;
 
     if(affected_by_spell(ch, SKILL_CHAMELEON)) {
-        affect_from_char(ch, SKILL_CHAMELEON);
-        send_to_char("You reveal yourself...\n\r", ch);
-        act("$n reveals $mself...",true,ch,0,0,TO_ROOM);
+	affect_from_char(ch, SKILL_CHAMELEON);
+	send_to_char("You reveal yourself...\n\r", ch);
+	act("$n reveals $mself...",true,ch,0,0,TO_ROOM);
     }
-
+ 
     if(affected_by_spell(vict, SKILL_CHAMELEON)) {
-        affect_from_char(vict, SKILL_CHAMELEON);
-        send_to_char("You reveal yourself...\n\r", vict);
-        act("$n reveals $mself...",true,vict,0,0,TO_ROOM);
+	affect_from_char(vict, SKILL_CHAMELEON);
+	send_to_char("You reveal yourself...\n\r", vict);
+	act("$n reveals $mself...",true,vict,0,0,TO_ROOM);
     }
-
+ 
     if(affected_by_spell(ch, SKILL_CAMOUFLAGE)) {
-        affect_from_char(ch, SKILL_CAMOUFLAGE);
-        send_to_char("You reveal yourself...\n\r", ch);
-        act("$n reveals $mself...",true,ch,0,0,TO_ROOM);
+	affect_from_char(ch, SKILL_CAMOUFLAGE);
+	send_to_char("You reveal yourself...\n\r", ch);
+	act("$n reveals $mself...",true,ch,0,0,TO_ROOM);
     }
-
+ 
     if(affected_by_spell(vict, SKILL_CAMOUFLAGE)) {
-        affect_from_char(vict, SKILL_CAMOUFLAGE);
-        send_to_char("You reveal yourself...\n\r", vict);
-        act("$n reveals $mself...",true,vict,0,0,TO_ROOM);
+	affect_from_char(vict, SKILL_CAMOUFLAGE);
+	send_to_char("You reveal yourself...\n\r", vict);
+	act("$n reveals $mself...",true,vict,0,0,TO_ROOM);
     }
-
+ 
     if(IS_AFFECTED(ch, AFF_HIDE)) {
-        REMOVE_BIT(ch->affected_by, AFF_HIDE);
-        send_to_char("You come out of hiding...\n\r", ch);
-        act("$n comes out of hiding...",true,ch,0,0,TO_ROOM);
+	bit_affect_from_char(ch, AFF_HIDE);
+	send_to_char("You come out of hiding...\n\r", ch);
+	act("$n comes out of hiding...",true,ch,0,0,TO_ROOM);
     }
-
-    if(affected_by_spell(vict, SONG_DANCING)) {
-        REMOVE_BIT(vict->affected_by, AFF_DANCING);
-        act("$n stops dancing.", true, vict, 0, 0, TO_ROOM);
-    }
-
+ 
     if(IS_AFFECTED(vict, AFF_HIDE)) {
-        REMOVE_BIT(vict->affected_by, AFF_HIDE);
-        send_to_char("You come out of hiding...\n\r", vict);
-        act("$n comes out of hiding...",true,vict,0,0,TO_ROOM);
+	bit_affect_from_char(vict, AFF_HIDE);
+	send_to_char("You come out of hiding...\n\r", vict);
+	act("$n comes out of hiding...",true,vict,0,0,TO_ROOM);
     }
-
+ 
+    if(affected_by_spell(ch, SONG_DANCING)) {
+	bit_affect_from_char(ch, AFF_DANCING);
+	act("$n stops dancing.", true, ch, 0, 0, TO_ROOM);
+    }
+ 
+    if(affected_by_spell(vict, SONG_DANCING)) {
+	bit_affect_from_char(vict, AFF_DANCING);
+	act("$n stops dancing.", true, vict, 0, 0, TO_ROOM);
+    }
+ 
     if(IS_AFFECTED(ch, AFF_SNEAK)) {
-        REMOVE_BIT(ch->affected_by, AFF_SNEAK);
-        send_to_char("You stop sneaking...\n\r", ch);
-        act("$n stops sneaking...",true,ch,0,0,TO_ROOM);
+	bit_affect_from_char(ch, AFF_SNEAK);
+	send_to_char("You stop sneaking...\n\r", ch);
+	act("$n stops sneaking...",true,ch,0,0,TO_ROOM);
     }
-
+ 
     if(IS_AFFECTED(vict, AFF_SNEAK)) {
-        REMOVE_BIT(vict->affected_by, AFF_SNEAK);
-        send_to_char("You stop sneaking...\n\r", vict);
-        act("$n stops sneaking...",true,vict,0,0,TO_ROOM);
+	bit_affect_from_char(vict, AFF_SNEAK);
+	send_to_char("You stop sneaking...\n\r", vict);
+	act("$n stops sneaking...",true,vict,0,0,TO_ROOM);
     }
 
-    player_attack(ch, vict);
+    if(IS_AFFECTED(ch, AFF_INVISIBLE)) {
+	bit_affect_from_char(ch, AFF_INVISIBLE);
+	send_to_char("You fade into sight.\n\r", ch);
+	act("$n fades into sight.", true, ch, 0, 0, TO_ROOM);
+    }
+
+    if(IS_AFFECTED(vict, AFF_INVISIBLE)) {
+	bit_affect_from_char(vict, AFF_INVISIBLE);
+	send_to_char("You fade into sight.\n\r", vict);
+	act("$n fades into sight.", true, vict, 0, 0, TO_ROOM);
+    }
 
     // we and all our masters lose holy veil, presumably they ordered
     // to this unfriendly act
     if(IsUndead(vict)) {
         for(char_data* m = ch ; m ; ) {
-            if(IS_AFFECTED(m, AFF_HOLY_VEIL)) {
-                bit_affect_from_char(m, AFF_HOLY_VEIL);
-                send_to_char("You abandon your holy protection.\n\r", m);
-            }
+	    if(IS_AFFECTED(m, AFF_HOLY_VEIL)) {
+		bit_affect_from_char(m, AFF_HOLY_VEIL);
+		send_to_char("You abandon your holy protection.\n\r", m);
+	    }
 
             m = IS_AFFECTED(m, AFF_CHARM) ? FindChar(m->master) : 0;
         }
     }
+
+    player_attack(ch, vict);
 
     if(ch->fighting) {
         print_log("Fighting %s set to fighting another.",
@@ -948,6 +966,11 @@ void change_alignment(char_data *ch, char_data *victim) {
         GET_ALIGNMENT(ch) = -1000;
     else if(GET_ALIGNMENT(ch) > 1000)
         GET_ALIGNMENT(ch) = 1000;
+
+    equip_align_update(ch);
+
+    if(IS_AFFECTED(ch, AFF_MASQUERADE) && !IS_NEUTRAL(ch))
+        bit_affect_from_char(ch, AFF_MASQUERADE);
 }
 
 
@@ -1117,8 +1140,7 @@ void raw_kill(char_data *ch) {
         REMOVE_BIT(ch->mob_act, ACT_PATTACK);
 
         // and finally save them to avoid duplication issues
-        SaveChar(NULL, ch, AUTO_RENT, true);
-
+	ch->set_modified();
     } else
         extract_char(ch);
 }

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/10 09:59:28 $
-*  $Revision: 1.51 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ***************************************************************************/
 
 #include "system.h"
@@ -48,7 +48,6 @@
 #include "util_mem.h"
 #include "siteban.h"
 #include "CGuild.h"
-#include "CGuildMember.h"
 #include "textfiles.h"
 #include "util_num.h"
 #include "page.h"
@@ -156,8 +155,6 @@ void close_world(void) {
     kill_hero_list();
     log("kill legend list");
     kill_legend_list();
-    log("kill clan member list");
-    kill_clan_member_list();
     log("kill command pointers");
     kill_command_pointers();
     log("kill shops");

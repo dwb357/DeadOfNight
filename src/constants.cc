@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/04 13:02:15 $
-*  $Revision: 1.94 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -838,6 +838,8 @@ const char* pc_class_plurals[] = {
     "\n"
 };
 
+const char* pc_class_abbrev = "mcwtpdsrhb";
+
 const char* action_bits[] = {
     "SPEC",
     "SENTINEL",
@@ -1399,3 +1401,17 @@ const attack_hit_type attack_hit_text[] = {
     {"spear",  "spears"},	// TYPE_SPEAR
     {"hit",    "hits"}		/* TYPE_HIT      */
 };
+
+const char* wizard_titles[MAX_TRUST + 1] = {
+    "Mortal",
+    "Creator",
+    "Saint",
+    "Demi-God",
+    "Lesser God",
+    "God",
+    "Greater God",
+    "Lord",
+    "Implementor",
+    "Supreme Taco"
+};
+

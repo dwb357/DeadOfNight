@@ -93,6 +93,9 @@ install: $(DIRS) $(addprefix $(OBJDIR),$(BINS)) $(INST_BIN)
 tar:
 	tar cvf - $(FILES) | gzip > $(TAR_FILE)
 
+library:
+	make -C $(INCDIR) $(OBJDIR)db.a
+
 distclean:
 	rm -rf $(OBJDIR)
 

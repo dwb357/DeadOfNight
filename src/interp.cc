@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:38 $
-*  $Revision: 1.123 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -73,7 +73,7 @@ void nanny_imotd(descriptor_data* d, const char* arg);
 int show_motd(descriptor_data* d);
 int show_imotd(descriptor_data* d);
 void request_auth(descriptor_data* d);
-bool check_reconnect(descriptor_data* d);
+char_data* find_connected(const char* name);
 void reconnect(descriptor_data* d, char_data* ch);
 void create_player(char_data* ch);
 
@@ -408,7 +408,7 @@ void set_connected(descriptor_data* d, int state) {
         break;
 
     case CON_AUTH:
-        if(BanCheck(d, checkCreate)) {
+        if(BanCheck(d, NULL, checkCreate)) {
             SEND_TO_Q("Your site has been banned.\n\r", d);
             state = CON_DISCONNECT;
         } else if((AUTH_PLAYER == 0 || player_count <= 0)) {
@@ -509,83 +509,123 @@ void nanny(descriptor_data *d, const char *arg) {
     }
 }
 
-void nanny_name(descriptor_data* d, const char* arg) {
+void nanny_name(descriptor_data* d, const char* arg) 
+{
     char	name[MAX_NAME_LEN + 1];
 
     if(!*arg)
         set_connected(d, CON_NAME);
-    else if(parse_name(arg, name)) {
+    else if(parse_name(arg, name))
+    {
         SEND_TO_Q("Illegal name, please try another.\n\r", d);
         set_connected(d, CON_NAME);
-    } else {
-        char_data* tmp_char = FindChar(d->character);
-        if(!tmp_char) {
-            tmp_char = new char_data;
-            d->character = tmp_char->Ident();
-            set_descriptor(tmp_char, d);
-        }
-        if(LoadChar(tmp_char, name, READ_FIRST))
-            tmp_char->desc = d->Ident();
-        else {
-            /* new character */
-            if (!legal_name(name)) {
-                SEND_TO_Q("Illegal name, please try another.\n\r", d);
-                set_connected(d, CON_NAME);
-                return;
-            }
-            name[0] = toupper(name[0]);
-            tmp_char->name = name;
-            tmp_char->short_descr = tmp_char->name;
-        }
-
+    }
+    else
+    {
+	d->name = name;
         set_connected(d, CON_PASSWORD);
     }
 }
 
-void nanny_password(descriptor_data* d, const char* arg) {
-    char_data* tmp_char = FindChar(d->character);
+void nanny_password(descriptor_data* d, const char* arg) 
+{
     if (!*arg)
+    {
         set_connected(d, CON_DISCONNECT);
-    else if(tmp_char && !tmp_char->password) {   // new character
-        if(AUTH_PLAYER == -1 || WizLock) {
-            SEND_TO_Q(
-                "\n\rNew characters are not being allowed at this time.\n\r", d);
-            set_connected(d, CON_DISCONNECT);
-        } else {
-            tmp_char->password = arg;
-            set_connected(d, CON_CONFIRM);
-        }
-    } else if(tmp_char && strcmp(tmp_char->password, crypt(arg, tmp_char->password))) {				// password mismatch
+	return;
+    }
+
+    char_data*	tmp_char;
+    bool	loaded = false;
+
+    if(NULL == (tmp_char = find_connected(d->name)))
+    {
+	if(NULL == (tmp_char = LoadChar(d->name)))
+	{
+	    if(AUTH_PLAYER == -1 || WizLock) 
+	    {
+		SEND_TO_Q(
+"\n\rNew characters are not being allowed at this time.\n\r", d);
+		set_connected(d, CON_DISCONNECT);
+                return;
+	    }
+	    else if(!legal_name(d->name))
+	    {
+		SEND_TO_Q("\n\rIllegal name, please choose another.\n\r", d);
+		set_connected(d, CON_NAME);
+                return;
+	    }
+	    else
+	    {
+		tmp_char = new char_data;
+		tmp_char->name = d->name;
+		tmp_char->short_descr = d->name.capitalize();
+		tmp_char->password = arg;
+
+		set_descriptor(tmp_char, d);
+		set_connected(d, CON_CONFIRM);
+		return;
+	    }
+	}
+	loaded = true;
+    }
+
+    if(strcmp(tmp_char->password, crypt(arg, tmp_char->password)))
+    {
         track_bad_password(d, arg);
-    } else if(tmp_char && GET_TRUST(tmp_char) < WizLock) {
+	if(loaded)
+	    extract_char(tmp_char);
+    }
+    else if(GET_TRUST(tmp_char) < WizLock) 
+    {
         SEND_TO_Q("\n\rThe game is locked.  Please try again later.\n\r", d);
         set_connected(d, CON_DISCONNECT);
-    } else if(BanCheck(d, checkLogin)) {
+	if(loaded)
+	    extract_char(tmp_char);
+    }
+    else if(BanCheck(d, tmp_char, checkLogin))
+    {
         SEND_TO_Q("Your site has been banned.\n\r", d);
         set_connected(d, CON_DISCONNECT);
-    } else {
-        if(!check_reconnect(d))
-            set_connected(d, CON_MOTD);
+	if(loaded)
+	    extract_char(tmp_char);
+    }
+    else
+    {
+	if(loaded)
+	{
+	    set_descriptor(tmp_char, d);
+	    set_connected(d, CON_MOTD);
+	}
+	else
+	    reconnect(d, tmp_char);
     }
 }
 
-void nanny_motd(descriptor_data* d, const char* arg) {
+void nanny_motd(descriptor_data* d, const char* arg) 
+{
     set_connected(d, CON_IMOTD);
 }
 
-void nanny_imotd(descriptor_data* d, const char* arg) {
+void nanny_imotd(descriptor_data* d, const char* arg) 
+{
     set_connected(d, CON_PLAYING);
 }
 
-void nanny_confirm(descriptor_data* d, const char* arg) {
+void nanny_confirm(descriptor_data* d, const char* arg) 
+{
     char_data* tmp_char = FindChar(d->character);
+
     if(strcmp(tmp_char->password, arg))
+    {
         set_connected(d, CON_NAME);
+    }
     else
         set_connected(d, CON_AUTH);
 }
 
-void nanny_auth(descriptor_data* d, const char* arg) {
+void nanny_auth(descriptor_data* d, const char* arg) 
+{
     char_data* tmp_char = FindChar(d->character);
     if(tmp_char && d->auth_state == NEWBIE_START)
         create_player(tmp_char);
@@ -608,27 +648,17 @@ void request_auth(descriptor_data* d) {
     WriteToImmort(buf, 0);
 }
 
-bool check_reconnect(descriptor_data* d) {
-    char_data* tmp_char = FindChar(d->character);
-    if (!tmp_char) {
-        print_log("bad stuff in check_reconnect");
-        return false;
-    }
-    const char*	conn = GET_REAL_NAME(tmp_char);
+char_data* find_connected(const char* name)
+{
     char_data*	ch = 0;
 
     EACH_CHARACTER(ch) {
-        descriptor_data* tmp_desc = FindDescriptor(ch->desc);
-        if(tmp_desc != d &&
-                ch != tmp_char &&
-                IS_PC(ch) &&
-                !str_cmp(conn, GET_REAL_NAME(ch))) {
-            reconnect(d, ch);
-            return true;
-        }
+	if(IS_PC(ch) && !strcasecmp(name, GET_REAL_NAME(ch)))
+	    break;
+	ch = 0;
     } END;
 
-    return false;
+    return ch;
 }
 
 void reconnect(descriptor_data* d, char_data* ch) {
@@ -784,12 +814,7 @@ void enter_game(descriptor_data* d, int to_room) {
         print_see_log(ch, "%s has illegal guild: %d",
                       GET_IDENT(ch).c_str(), ch->guild);
 
-    if(ChargeRent(ch))
-        /* if they run out of rent, just load the aliases */
-        LoadChar(ch, GET_IDENT(ch), READ_ALIASES);
-    else
-        /* otherwise we load everything else in the file */
-        LoadChar(ch, GET_IDENT(ch), READ_SECOND);
+    ChargeRent(ch);
 
     /* if we crashed or shutdown while they were link dead, the invis
        level will have been saved as WizInvis, fix it here */
@@ -841,7 +866,7 @@ void enter_game(descriptor_data* d, int to_room) {
     }
 
     /* save to make sure everything's still consistent */
-    SaveChar(NULL, ch, AUTO_RENT, true);
+    ch->set_modified();
 
     char_to_world(ch);
 

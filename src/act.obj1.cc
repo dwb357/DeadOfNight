@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:34 $
-*  $Revision: 1.56 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -123,11 +123,13 @@ bool get_object(char_data* ch,
             return false;
         }
 
-        if ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) > CAN_CARRY_W(ch)) {
-            print_ch(ch,"%s : You can't carry that much weight.\n\r",
-                     OBJ_SHORT(obj).c_str());
-            return false;
-        }
+	if((get_obj_owner(obj) != ch) &&
+	   ((IS_CARRYING_W(ch) + GET_OBJ_WEIGHT(obj)) > CAN_CARRY_W(ch)))
+	{
+	    print_ch(ch,"%s : You can't carry that much weight.\n\r",
+		     OBJ_SHORT(obj).c_str());
+	    return false;
+	}
     }
 
     if (!CAN_WEAR(obj,ITEM_TAKE) && (GET_TRUST(ch)<=TRUST_SAINT)) {
@@ -159,12 +161,10 @@ void do_get(COMMAND_ARGS) {
             return;
         }
 
-        // find the top-level object
-        for(sub = obj ; FindObject(sub->in_obj) ; sub = FindObject(sub->in_obj))
-            ;
-
         // make sure it's not something bigger than we are
-        if((carrier=FindChar(sub->carried_by)) && (GET_TRUST(carrier) > GET_TRUST(ch))) {
+	if((NULL != (carrier = get_obj_owner(obj))) &&
+	   (GET_TRUST(carrier) > GET_TRUST(ch)))
+	{
             send_to_char("They'd probably be annoyed.\n\r", ch);
             return;
         }
@@ -478,6 +478,7 @@ void do_drop(COMMAND_ARGS) {
         tmp = create_money(amount);
         obj_to_room(tmp,ch->in_room);
         GET_GOLD(ch)-=amount;
+	ch->set_modified();
         return;
     }
 
@@ -489,9 +490,6 @@ void do_drop(COMMAND_ARGS) {
                 OBJ_IN_GDLIST(tmp2, ch->carrying) {
                     drop_object(ch, tmp2, false);
                 } END;
-
-                if(NODUPLICATES)
-                    do_save(ch, "", cmd_fake);
             }
         } else {
             /* &&&&&& */
@@ -519,8 +517,6 @@ void do_drop(COMMAND_ARGS) {
                 if (num > 0)
                     num--;
             }
-            if(NODUPLICATES)
-                do_save(ch, "", cmd_fake);
         }
     } else {
         send_to_char("Drop what?\n\r", ch);
@@ -611,8 +607,6 @@ void do_put(COMMAND_ARGS) {
                 }
                 num--;
             }
-            if(NODUPLICATES)
-                do_save(ch, "", cmd_fake);
         }
     }
 }
@@ -844,7 +838,8 @@ void do_give(COMMAND_ARGS) {
 
             OccurToMob(vict, ch, occurPay, cmd_fake, (const char*) amount);
 
-            SaveChar(NULL, ch, AUTO_RENT, 0);
+	    ch->set_modified();
+	    vict->set_modified();
 
             if ((GET_GOLD(vict) >= 500000) &&
                     (amount > 100000) &&
@@ -914,11 +909,6 @@ void do_give(COMMAND_ARGS) {
 
         if(!found)
             send_to_char("You do not seem to have that.\n\r", ch);
-
-        if(NODUPLICATES) {
-            do_save(ch, "", cmd_fake);
-            do_save(vict, "", cmd_fake);
-        }
     }
 }
 

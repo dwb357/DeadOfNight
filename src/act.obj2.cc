@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/01/19 10:27:10 $
-*  $Revision: 1.83 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -1205,6 +1205,8 @@ void do_empty(COMMAND_ARGS) {
                 container->contains.pop_back();
             }
         }
+/* autosave since objects go to ground */
+	ch->set_modified();
     } else
         send_to_char("You can't figure out how to empty that.\n\r", ch);
 }

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/20 21:46:34 $
-*  $Revision: 1.77 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -352,41 +352,63 @@ void say_spell( char_data *ch, spell_info* spell) {
 
     class syllable {
     public:
-        char org[10];
-        char repl[10];
+	const char* org;
+	const char* repl;
     };
 
     syllable syls[] = {
-                                 { " ", " "
-                                 },
-                                 { "ar", "abra"   },
-                                 { "au", "kada"    },
-                                 { "bless", "fido" },
-                                 { "blind", "nose" },
-                                 { "bur", "mosa" },
-                                 { "cu", "judi" },
-                                 { "ca", "jedi" },
-                                 { "de", "oculo"},
-                                 { "en", "unso" },
-                                 { "light", "dies" },
-                                 { "lo", "hi" },
-                                 { "mor", "zak" },
-                                 { "move", "sido" },
-                                 { "ness", "lacri" },
-                                 { "ning", "illa" },
-                                 { "per", "duda" },
-                                 { "ra", "gru"   },
-                                 { "re", "candus" },
-                                 { "son", "sabru" },
-                                 { "se",  "or"},
-                                 { "tect", "infra" },
-                                 { "tri", "cula" },
-                                 { "ven", "nofo" },
-                                 {"a", "a"},{"b","b"},{"c","q"},{"d","e"},{"e","z"},{"f","y"},{"g","o"},
-                                 {"h", "p"},{"i","u"},{"j","y"},{"k","t"},{"l","r"},{"m","w"},{"n","i"},
-                                 {"o", "a"},{"p","s"},{"q","d"},{"r","f"},{"s","g"},{"t","h"},{"u","j"},
-                                 {"v", "z"},{"w","x"},{"x","n"},{"y","l"},{"z","k"}, {"",""}
-                             };
+	{ " ", " " },
+	{ "ar", "abra" },
+	{ "au", "kada"  },
+	{ "bless", "fido" },
+	{ "blind", "nose" },
+	{ "bur", "mosa" },
+	{ "cu", "judi" },
+	{ "ca", "jedi" },
+	{ "de", "oculo"},
+	{ "en", "unso" },
+	{ "light", "dies" },
+	{ "lo", "hi" },
+	{ "mor", "zak" },
+	{ "move", "sido" },
+	{ "ness", "lacri" },
+	{ "ning", "illa" },
+	{ "per", "duda" },
+	{ "ra", "gru"   },
+	{ "re", "candus" },
+	{ "son", "sabru" },
+	{ "se",  "or"},
+	{ "tect", "infra" },
+	{ "tri", "cula" },
+	{ "ven", "nofo" },
+	{"a", "a"},
+	{"b","b"},
+	{"c","q"},
+	{"d","e"},
+	{"e","z"},
+	{"f","y"},
+	{"g","o"},
+	{"h", "p"},
+	{"i","u"},
+	{"j","y"},
+	{"k","t"},
+	{"l","r"},
+	{"m","w"},
+	{"n","i"},
+	{"o", "a"},
+	{"p","s"},
+	{"q","d"},
+	{"r","f"},
+	{"s","g"},
+	{"t","h"},
+	{"u","j"},
+	{"v", "z"},
+	{"w","x"},
+	{"x","n"},
+	{"y","l"},
+	{"z","k"},
+	{"",""}
+    };
 
     strncpy(buf, "",sizeof(buf));
     strncpy(splwd, spell->name,sizeof(splwd));
@@ -406,18 +428,14 @@ void say_spell( char_data *ch, spell_info* spell) {
 
 
     snprintf(buf2, sizeof(buf2), "$n utters the words, '%s'", buf);
-    snprintf(buf, sizeof(buf), "$n utters the words, '%s'", (const char*) spell->name);
+    snprintf(buf, sizeof(buf), "$n utters the words, '%s'", spell->name);
 
     CHAR_IN_GDLIST(temp_char, real_roomp(ch->in_room)->people) {
         if(temp_char != ch) {
-            /*
-             **  Remove-For-Multi-Class
-             */
-            if (ch->clss == temp_char->clss)
-                act(buf, false, ch, 0, temp_char, TO_VICT);
-            else
+	    if(!IS_RECOGNIZED(temp_char, spell->skill))
                 act(buf2, false, ch, 0, temp_char, TO_VICT);
-
+            else
+                act(buf, false, ch, 0, temp_char, TO_VICT);
         } 
     } END;
 }

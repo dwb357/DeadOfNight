@@ -49,7 +49,7 @@ int main(int argc, char**argv)
     extern char* optarg;
     int opt;
 
-    while((opt = getopt(argc, argv, "d:p:")) != EOF)
+    while((opt = getopt(argc, argv, DBARGS "d:p:")) != EOF)
     {
 	switch(opt)
 	{
@@ -255,7 +255,7 @@ int validate(const char* name, const char* pwd)
     int ok = 0;
     struct char_data*	ch;
     
-    if(!(ch = db_load_player(name, READ_PLAYER)))
+    if(!(ch = db_load_player(name)))
 	return 0;
     
     if(!strncmp(ch->pwd, crypt(pwd, ch->pwd), 10))

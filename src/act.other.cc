@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/12 13:30:40 $
-*  $Revision: 1.98 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -214,7 +214,8 @@ void do_quit(COMMAND_ARGS) {
 
     StuffToRoom(ch, ch->in_room);
 
-    if(SaveChar(NULL, ch, AUTO_RENT, true)) {
+    OfferChar(ch, NOWHERE);
+    if(SaveChar(ch, NOWHERE, true)) {
         send_to_char("!!! SAVE FAILED !!!\n\r", ch);
         return;
     }
@@ -242,10 +243,17 @@ void do_save(COMMAND_ARGS) {
 
     equip_align_update(ch);
 
+    if(!ch->is_modified())
+    {
+	send_to_char("Don't be annoying.\n\r", ch);
+	return;
+    }
+
     if(cmd != cmd_fake)
         send_to_char("Saving.\n\r", ch);
 
-    if(SaveChar(NULL, ch, CRASH_RENT, true) && (cmd!=cmd_fake))
+    OfferChar(ch, CRASH_RENT);
+    if(SaveChar(ch, CRASH_RENT, false) && (cmd!=cmd_fake))
         send_to_char("!!!SAVE FAILED!!!\n\r", ch);
 }
 
@@ -667,13 +675,15 @@ void do_split(COMMAND_ARGS) {
 
     EACH_FOLLOWER(leader, dude) {
         if(IS_AFFECTED(dude, AFF_GROUP) &&
-                dude->in_room == ch->in_room &&
-                IS_PC(dude) &&
-                can_carry_gold(dude, ch, split, true)) {
+	   dude->in_room == ch->in_room &&
+	   IS_PC(dude) &&
+	   (dude != ch) &&
+	   can_carry_gold(dude, ch, split, true)) {
             GET_GOLD(dude) += split;
             GET_GOLD(ch) -= split;
-            if(ch != dude)
-                send_to_char(buf, dude);
+	    send_to_char(buf, dude);
+	    dude->set_modified();
+	    ch->set_modified();
         }
     } END;
 }
@@ -885,6 +895,7 @@ void do_use(COMMAND_ARGS) {
                     ch, "", SPELL_TYPE_STAFF, 0);
 
         stick->value[2]--;
+	ch->set_modified();
     } else if (stick->type_flag == ITEM_WAND) {
         if(!(spell = spell_by_number(stick->value[3]))) {
             print_log("Illegal spell %ld on %s",
@@ -929,6 +940,7 @@ void do_use(COMMAND_ARGS) {
             return;
 
         stick->value[2]--;
+	ch->set_modified();
 
         spell->cast((byte) stick->value[0],
                     ch, argument, SPELL_TYPE_WAND,

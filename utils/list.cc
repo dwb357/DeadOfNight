@@ -88,7 +88,7 @@ int main(int argc, char **argv)
     extern int optind;
     extern char* optarg;
     
-    while((opt = getopt(argc, argv, "d:f?claxhrvepmC:gb")) != EOF)
+    while((opt = getopt(argc, argv, DBARGS "claxhrvepmC:gb")) != EOF)
     {
 	switch(opt)
 	{
@@ -132,7 +132,7 @@ void ListPlayer(char* name)
 {
     char_data* ch;
     
-    if(!(ch = db_load_player(name, READ_PLAYER)))
+    if(!(ch = db_load_player(name)))
     {
 	fprintf(stderr, "Error reading %s\n", name);
 	return;
@@ -151,7 +151,7 @@ void ListDirectory(void)
     if(!(dir = db_open_players()))
 	return;
 
-    while(0 != (ch = ReadPlayer(dir, READ_PLAYER)))
+    while(0 != (ch = ReadPlayer(dir)))
     {
 	show(ch);
 

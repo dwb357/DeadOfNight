@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/25 05:17:28 $
-*  $Revision: 1.176 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -1304,7 +1304,8 @@ void spell_resurrection(SPELL_ARGS) {
             /* find them already playing */
             if((tmp_ch = get_player(NULL, obj->char_name)) != 0)
                 in_game = 1;
-            else if(!ALLOW_RES_NOT_PLAYING || !(tmp_ch = LoadChar(0, obj->char_name, READ_ALL))) {
+            else if(!ALLOW_RES_NOT_PLAYING ||
+		    !(tmp_ch = LoadChar(obj->char_name))) {
                 print_log("Ressing non existent char: %s",
                           obj->char_name.c_str());
                 send_to_char("That's doesn't appear to be possible.\n\r", ch);
@@ -1348,7 +1349,9 @@ void spell_resurrection(SPELL_ARGS) {
             add_char_to_hero_list(tmp_ch);
 
             tmp_ch->abilities.con -= 1;
-            SaveChar(NULL, tmp_ch, AUTO_RENT, 0);
+
+	    OfferChar(tmp_ch, CRASH_RENT);
+            SaveChar(tmp_ch, CRASH_RENT, true);
 
             act("A clear bell rings throughout the heavens",
                 true, ch, 0, 0, TO_CHAR);
@@ -1824,13 +1827,8 @@ void spell_faerie_fog (SPELL_ARGS) {
     CHAR_IN_GDLIST(tch, real_roomp(ch->in_room)->people) {
         if (!in_group(tch, ch) && !IS_IMMORTAL(tch)) {
             found=false;
-            if (affected_by_spell(tch,SPELL_INVISIBLE)) {
-                affect_from_char(tch,SPELL_INVISIBLE);
-                found=true;
-            }
             if (IS_AFFECTED(tch, AFF_INVISIBLE)) {
-                REMOVE_BIT(tch->affected_by, AFF_INVISIBLE);
-                REMOVE_BIT(tch->i_affected_by, AFF_INVISIBLE);
+		bit_affect_from_char(tch, AFF_INVISIBLE);
                 found=true;
             }
             if (affected_by_spell(tch,SKILL_CHAMELEON)) {
@@ -1842,8 +1840,7 @@ void spell_faerie_fog (SPELL_ARGS) {
                 found=true;
             }
             if (IS_AFFECTED(tch, AFF_HIDE)) {
-                REMOVE_BIT(tch->affected_by, AFF_HIDE);
-                REMOVE_BIT(tch->i_affected_by, AFF_HIDE);
+		bit_affect_from_char(tch, AFF_HIDE);
                 found=true;
             }
             if (affected_by_spell(tch,SKILL_SNEAK)) {
@@ -1851,8 +1848,7 @@ void spell_faerie_fog (SPELL_ARGS) {
                 found=true;
             }
             if (IS_AFFECTED(tch, AFF_SNEAK)) {
-                REMOVE_BIT(tch->affected_by, AFF_SNEAK);
-                REMOVE_BIT(tch->i_affected_by, AFF_SNEAK);
+		bit_affect_from_char(tch, AFF_SNEAK);
                 found=true;
             }
             if (found)

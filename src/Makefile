@@ -1,9 +1,9 @@
 #
 # Copr. 1994-2002 David W. Berry -- All Rights Reserved
 #
-#  $Author: smith $
-#  $Date: 2002/11/09 05:14:51 $
-#  $Revision: 1.116 $
+#  $Author$
+#  $Date$
+#  $Revision$
 #
 
 ifndef gcc3
@@ -91,9 +91,9 @@ FILES_c =  \
 	magicutils.cc \
 	mobact.cc \
 	modify.cc \
+	newsaves.cc \
 	ns.cc \
 	occur.cc \
-	newsaves.cc \
 	page.cc \
 	parse.cc \
 	periodic.cc \
@@ -140,7 +140,6 @@ FILES_c =  \
 	weather.cc \
 	whod.cc \
 	CGuild.cc \
-	CGuildMember.cc \
 	$(DB_C) \
 ## headers
 FILES_h = \
@@ -214,7 +213,6 @@ FILES_h = \
         vnum.h \
 	CAliases.h \
 	CGuild.h \
-	CGuildMember.h \
 	XMLFile.h \
 	XMLTranscode.h \
 	XMLUtils.h \

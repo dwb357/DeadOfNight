@@ -1,18 +1,30 @@
 			 ** IMMORTAL MOTD **
-			     27 Oct 2002
-				   
-	      ** ALL PAGES MUST BE ANSWERED PROMPTLY **
-
-  Added new command secho - echo to a single target.
-  echo now supports \ escaping and ` for a newline.
-  Pages should be working again now, deal with 'em.
-  NEW COMMAND -- notes -- see the help page, KNOW IT, USE IT
-  Fixed the bug preventing at 3 <command> from working if 3 was aliased.
-  Judge should now properly clear hatred status as needed.
-  "load file guilds" is now implemented so changes to lib/guilds can
-be imported without a reboot.
-  Siteban has undergone some changes.  You can now (in fact SHOULD)
-comment your bans with the syntax:
-	site deny <site> "<comment>"
-	site allow <site> "<comment>"
-	site new <site> "<comment>"
+			     20 Feb 2003
+  Fixed spell message garbled text to be shown to right people.
+  Emptying an item container triggers save
+  Using wand/staff triggers save				   
+  Split now triggers save
+  Fixed an old bug with removing things from containers your carrying
+and weight limits.
+  Characters will always be saved now on shutdown/reboot.
+  Crashes and reboots should result in crash rent.  Autorent should
+only happen when a character autorents.
+  Fixed an old bug that prevented removing effects when equipped gear
+was fragged.
+  conjure elemental should now trigger an autosave (related to above)
+  Fixed practicing skills.
+  Hopefully fixed save/restore of poly's.  Previously gear didn't get
+saved while you were polymorphed.
+  Fixed problems with hide-class effects not going away at combat
+start.
+  Think the problem with saves not actually happening should be
+resolved.
+  Autosaves will now be delayed (I think by 15 seconds, not sure)
+still need to make sure they happen everywhere appropriate.
+  Added exp gains to save triggers.
+  Shouldn't be able to abuse save now.  In fact it probably will
+always tell you to bugger off.  Make note of any times your character
+is markedly changed and NOT immediately saved.
+  Fixed new char name capitalization.
+  Aliases should be saving now.
+  Fixed bug with rent time not being correctly saved.

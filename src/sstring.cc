@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/12 17:41:59 $
-*  $Revision: 1.26 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -35,6 +35,38 @@ sstring_t::sstring_t(const XMLCh* strX)
 {
     XMLTranscode	str(strX);
     assign(str);
+}
+
+
+sstring_t& sstring_t::operator=(const char* src)
+{
+    string::operator=(src ? src : "");
+    return *this;
+}
+
+sstring_t& sstring_t::operator=(const sstring_t& src)
+{
+    string::operator=(src);
+    return *this;
+}
+
+sstring_t& sstring_t::operator=(const XMLCh* src)
+{
+    if(NULL != src)
+    {
+	XMLTranscode	str(src);
+	string::operator=(str.c_str());
+    }
+    else
+	assign("");
+
+    return *this;
+}
+
+sstring_t& sstring_t::operator=(const string& src)
+{
+    string::operator=(src);
+    return *this;
 }
 
 void sstring_t::fread(FILE* fp)

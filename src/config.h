@@ -4,9 +4,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:42 $
-*  $Revision: 1.29 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 /*
@@ -41,11 +41,6 @@ extern int	PLAYER_AUTH;
 ##  To add some commands for locking out specific hosts
 */
 extern bool	SITELOCK;
-
-/*
-##  To modify some commands to make item duplication near impossible:
-*/
-extern bool	NODUPLICATES;
 
 /*
 ## from here on down is various maximum table sizes and other
@@ -125,11 +120,6 @@ extern int	ONCE_PER_REBOOT;
  */
 extern int	RANDOM_LOAD_PERCENT;
 extern int	OVERLOAD_PERCENT;
-
-/*
- * turn whod on and off
- */
-extern bool	USE_whod;
 
 /*
  * turn off imp site checks

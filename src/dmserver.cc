@@ -233,8 +233,7 @@ int run_the_game(int port) {
 
     boot_db();
 
-    if(USE_whod)
-        init_whod(port);
+    init_whod(port);
 
     init_pages();
 
@@ -250,9 +249,11 @@ int run_the_game(int port) {
 
     game_loop(s);
 
+    save_all(CRASH_RENT);
+
     close_sockets(s);
-    if(USE_whod)
-        close_whod();
+
+    close_whod();
 
 #ifndef USE_GC
     if(CHECK_MEMORY_LEAKS) {
@@ -337,10 +338,8 @@ void game_loop(int s) {
         timeout = timediff(next_time, now);
 
         /* Daemon for WHO calls */
-        if(USE_whod) {
-            ring_log(0, "whod_loop\n");
-            whod_loop();
-        }
+	ring_log(0, "whod_loop\n");
+	whod_loop();
 
         ring_log(0, "select timeout = %d.%06d\n",
                  (int) timeout.tv_sec, (int) timeout.tv_usec);
@@ -549,13 +548,20 @@ void game_loop(int s) {
             tr_end(busy_times + 4);
         }
 
+	ring_log(0, "check_idling\n");
+	if(0 == (pulse % PULSE_PER_MUD_HOUR))
+	    check_idling();
+
+	ring_log(0, "auto saves\n");
+	char_data::save_modified();
+
+        // kill everything in the delete list
+        ring_log(0, "purge_deleted\n");
+        purge_deleted();
+
         tics++;			/* tics since last checkpoint signal */
 
         tr_end(busy_times + 5);
-
-        ring_log(0, "purge_deleted\n");
-        // kill everything in the delete list
-        purge_deleted();
 
 #ifdef USE_GC
         GC_collect_a_little();

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/12/28 09:45:50 $						  *
-*  $Revision: 1.203 $							  *
+*  $Author$							  *
+*  $Date$						  *
+*  $Revision$							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -59,7 +59,7 @@
 #include "craft.h"
 #include "smart_mobs.h"
 #include "spec.h"
-#include "CGuildMember.h"
+#include "CGuild.h"
 
 /* forward declarations */
 obj_data* ObjectInTree(obj_data* obj, int obj_num);
@@ -1800,79 +1800,90 @@ void ObjFromCorpse(obj_data *c) {
     extract_obj(c);
 }
 
-void gain_exp(char_data *ch, experience_t gain, bool quiet) {
+void gain_exp(char_data *ch, experience_t gain, bool quiet) 
+{
     int i;
     room_data* rp = real_roomp(ch->in_room);
 
     // no pain, no gain
-    if(!rp || IS_SET(rp->room_flags, NO_DEATH)) {
+    if(!rp || IS_SET(rp->room_flags, NO_DEATH)) 
+    {
         if(!quiet)
             send_to_char("No pain, no gain!\n\r", ch);
         return;
     }
 
-    if (!IS_IMMORTAL(ch)) {
-        if (gain >= 0) {
-            if (IS_PC(ch) && (GET_MAX_LEVEL(ch) <= 10))
-                gain *= 2;
+    if(0 == gain || IS_IMMORTAL(ch))
+	return;
 
-            gain = min(MaxExpPerKill(ch), gain);
+    if (gain > 0) 
+    {
+	if (IS_PC(ch) && (GET_MAX_LEVEL(ch) <= 10))
+	    gain *= 2;
 
-	    experience_t exp = GET_EXP(ch);
-            experience_t next = exp + gain;
+	gain = min(MaxExpPerKill(ch), gain);
 
-            if(IS_PC(ch)) {
-		bool maxxed = false;
+	experience_t exp = GET_EXP(ch);
+	experience_t next = exp + gain;
 
-                if(!quiet)
-                    print_ch(ch, "You get your share of %ld experience.\n\r",
-                             gain);
+	if(IS_PC(ch))
+	{
+	    bool maxxed = false;
 
-                for (i = 0; i <= MAX_LEVEL_IND; i++) {
-                    int level = GET_LEVEL(ch, i) + 1;
-                    experience_t need = (EXP_TO_LEVEL(ch, level) +
-					 EXP_TO_LEVEL(ch, level + 1));
+	    if(!quiet)
+		print_ch(ch, "You get your share of %ld experience.\n\r",
+			 gain);
 
-                    if (level > 1 && (next > need)) {
-			maxxed = true;
-                        next = need - 1;
-                    }
-                }
+	    for (i = 0; i <= MAX_LEVEL_IND; i++) 
+	    {
+		int level = GET_LEVEL(ch, i) + 1;
+		experience_t need = (EXP_TO_LEVEL(ch, level) +
+				     EXP_TO_LEVEL(ch, level + 1));
 
-                if(maxxed) {
-                    if(!quiet)
-                        send_to_char(
-                            "You must go gain before you can gain any more experience.\n\r", ch);
-                } else {
-                    for(i = 0 ; i <= MAX_LEVEL_IND ; ++i) {
-                        int level = GET_LEVEL(ch, i) + 1;
+		if (level > 1 && (next > need)) 
+		{
+		    maxxed = true;
+		    next = need - 1;
+		}
+	    }
 
-                        if(level > 1 &&
-                                (exp < EXP_TO_LEVEL(ch, level)) &&
-                                (next >= EXP_TO_LEVEL(ch, level))) {
-                            send_to_char(
-                                "You have received enough exp to level.\n\r", ch);
-                            break;
-                        }
-                    }
-                }
-            }
+	    if(maxxed)
+	    {
+		if(!quiet)
+		    send_to_char(
+"You must go gain before you can gain any more experience.\n\r", ch);
+	    }
+	    else
+	    {
+		for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
+		{
+		    int level = GET_LEVEL(ch, i) + 1;
 
-            GET_EXP(ch) = next;
-        } else if (gain < 0) {
-            GET_EXP(ch) += gain;
-            if (GET_EXP(ch) < 0)
-                GET_EXP(ch) = 0;
-        }
+		    if(level > 1 &&
+		       (exp < EXP_TO_LEVEL(ch, level)) &&
+		       (next >= EXP_TO_LEVEL(ch, level))) 
+		    {
+			send_to_char(
+"You have received enough exp to level.\n\r", ch);
+			break;
+		    }
+		}
+	    }
+	}
+
+	GET_EXP(ch) = next;
+    }
+    else if (gain < 0) 
+    {
+	GET_EXP(ch) += gain;
+	if (GET_EXP(ch) < 0)
+	    GET_EXP(ch) = 0;
     }
 
-    if(IS_PC(ch)) {
+    if(IS_PC(ch))
         add_char_to_hero_list(ch);
-        equip_align_update(ch);
-    }
 
-    if(IS_AFFECTED(ch, AFF_MASQUERADE) && !IS_NEUTRAL(ch))
-        bit_affect_from_char(ch, AFF_MASQUERADE);
+    ch->set_modified();
 }
 
 bool check_convict(char_data* ch, char_data* keeper) {
@@ -1981,6 +1992,10 @@ int LearnModifier(const char_data *ch, int skillno) {
 
 int SkillCap(char_data* ch, int sknum) {
     spell_info*	info = spell_by_number(sknum);
+    
+    if(IS_SET(info->targets, TAR_NOCAP))
+	return 100;
+
     int		cap = IS_SET(info->targets, TAR_SKILL) ? MaxSkill : MaxSpell;
 
     cap -= LearnModifier(ch, sknum);
@@ -2235,70 +2250,41 @@ string_block wizlist;
 
 void boot_players(const char* dir) {
     /* generate index table for the player file */
-#define GODS_PER_LEVEL 5
-    static struct wiz_info {
-        const char* title;
-        int number;
-        sstring_t members[GODS_PER_LEVEL];
-    }
-    wizards[] =
-        {
-            {	"Immortal" 	},
-            {	"Creator" 	},
-            {	"Saint" 	},
-            {	"Demi-God" 	},
-            {	"Lesser God" 	},
-            {	"God" 		},
-            {	"Greater God" 	},
-            {	"Lord" 		},
-            {	"Implementor" 	},
-            {	"Supreme Taco" 	},
-            {	(const char*) 0		}
-        };
-
+    std::vector<sstring_t> wizards[MAX_TRUST + 1];
     char_data* ch;
     PlayerDir* pd;
-    wiz_info* ptr;
     char buf[256];
-    int i, max;
+    int wiz_count;
     int count_by_version[PLAYER_VERSION + 1];
     extern long file_version;
 
-    for(i = 0 ; i <= PLAYER_VERSION ; ++i)
+    for(int i = 0 ; i <= PLAYER_VERSION ; ++i)
         count_by_version[i] = 0;
 
-    if(!(pd = OpenPlayers(dir))) {
+    if(!(pd = OpenPlayers(dir)))
+    {
         perror(dir);
         exit(1);
     }
 
-    while((ch = ReadPlayer(pd, READ_ALL | READ_DO_COUNT)) != 0) {
+    while((ch = ReadPlayer(pd)) != 0)
+    {
         player_count++;
         count_by_version[file_version]++;
 
-        if(IS_GOD(ch)) {
-            ptr = wizards + GET_TRUST(ch);
+        if(IS_GOD(ch))
+	{
+	    sstring_t	line(GET_NAME(ch));
 
-            if(ptr->number >= GODS_PER_LEVEL)
-                print_log("Too many gods at level %d", GET_TRUST(ch));
-            else {
-                char* line;
-                int len = strlen(GET_NAME(ch)) + strlen(GET_TITLE(ch)) + 4;
-
-                line = new char[len];
-
-#ifndef USE_GC
-                mm_perm(line, 1);
-#endif
-
-                snprintf(line, len, "%s %s\n\r", GET_NAME(ch).c_str(), GET_TITLE(ch).c_str());
-                ptr->members[ptr->number++] = line;
-                delete[] line;
-            }
-        } else {
+	    line += ' ';
+	    line += GET_TITLE(ch);
+	    wizards[GET_TRUST(ch)].push_back(line);
+        }
+	else
+	{
             add_char_to_hero_list(ch);
             add_char_to_legend_list(ch);
-            add_char_to_clan_member_list(ch);
+	    CGuild::AddMember(ch);
         }
         extract_char(ch);
         purge_deleted();
@@ -2306,33 +2292,45 @@ void boot_players(const char* dir) {
 
     ClosePlayers(pd);
 
-    for(i = 0 ; i < PLAYER_VERSION + 1 ; ++i)
-        if(count_by_version[i]) {
+    for(int i = 0 ; i < PLAYER_VERSION + 1 ; ++i)
+        if(count_by_version[i])
+	{
             print_log("Version %d player files: %d",
                       i, count_by_version[i]);
         }
 
-    for(ptr = &wizards[MAX_TRUST] ; ptr >= wizards ; ptr--) {
-        if(ptr->number > 0) {
+    wiz_count = 0;
+    for(int i = MAX_TRUST ; i > 0 ; --i)
+    {
+	const std::vector<sstring_t>& lev(wizards[i]);
+
+        if(lev.size())
+	{
+            snprintf(buf, sizeof(buf),
+		     "%s%s (%d) [%d]",
+		     wizard_titles[i],
+		     (lev.size() > 1) ? "s" : "",
+		     i,
+		     (int) lev.size());
+            wizlist.center(buf, 78);
+	    wizlist.append("\n\r");
+
+	    std::vector<sstring_t>::const_iterator it;
+	    for(it = lev.begin() ; it != lev.end() ; ++it)
+	    {
+                wizlist.center((*it).c_str(), 78);
+		wizlist.append("\n\r");
+	    }
+
             wizlist.append("\n\r");
 
-            snprintf(buf, sizeof(buf),  "%s%s (%d) [%d]\n\r",
-                     (const char*) ptr->title, (ptr->number > 1) ? "s" : "",
-                     (int) (ptr - wizards), ptr->number);
-            wizlist.center(buf, 78);
-
-            for(i = 0 ; i < ptr->number ; ++i)
-                wizlist.center(ptr->members[i], 78);
+	    wiz_count += lev.size();
         }
     }
 
     wizlist.append("\n\r");
 
-    max = 0;
-    for(i = 0; i <= 9; i++)
-        max += wizards[i].number;
-
-    snprintf(buf, sizeof(buf),  "Total Immortals: %d\n\r", max);
+    snprintf(buf, sizeof(buf),  "Total Immortals: %d\n\r", wiz_count);
     wizlist.center(buf, 78);
 
     wizlist.append("\n\r");
@@ -3218,4 +3216,17 @@ bool Breaths(const char_data* ch) {
         return true;
         break;
     }
+}
+
+void save_all(int room)
+{
+    char_data* ch;
+
+    EACH_CHARACTER(ch) {
+        if(IS_PC(ch))
+	{
+	    OfferChar(ch, room);
+            SaveChar(ch, room, true);
+        }
+    } END;
 }

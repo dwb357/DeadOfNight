@@ -6,9 +6,9 @@
 *  Usage: Prototypes for the common functions in comm.c                   *
 * Copyright 1998-2001 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/10 09:59:28 $
-*  $Revision: 1.16 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "structs.h"
@@ -95,7 +95,7 @@ bool get_from_q(txt_q* queue, char* txt, int max);
 int init_socket(int port);
 void close_sockets(int s);
 void close_socket(descriptor_data* d);
-void check_idling(char_data* ch);
+void check_idling(void);
 int new_descriptor(int s);
 int process_input(descriptor_data *t);
 int process_output(descriptor_data *t);

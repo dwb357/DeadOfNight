@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/02/11 05:57:19 $
-*  $Revision: 1.61 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -22,6 +22,7 @@
 #include "handler.h"
 #include "spelltab.h"
 #include "CGuild.h"
+#include "recept.h"
 
 #include <cstdarg>
 
@@ -221,7 +222,7 @@ void char_to_world(char_data* ch) {}
 
 void char_from_world(char_data* ch) {}
 
-void obj_to_world(obj_data* ch) {}
+void obj_to_world(obj_data* ch, bool recurse) {}
 
 void obj_from_world(obj_data* ch) {}
 
@@ -272,6 +273,14 @@ CGuild* CGuild::FindGuild(int num) {
     return 0;
 }
 
+void CGuild::AddMember(char_data* ch)
+{
+}
+
+void CGuild::RemoveMember(char_data* ch)
+{
+}
+
 bool wilderness(char_data* in) {
     return false;
 }
@@ -285,6 +294,18 @@ void randomize_mob(char_data*)
 {
 }
 
+void SwitchStuff(char_data* from, char_data* to)
+{
+}
+
 void die(char_data *ch, bool loselevel) {
     fprintf(stderr, "die(\"%s\", %d)\n", ch->GetName(), loselevel);
+}
+
+void OfferChar(char_data* ch,
+	       int in_room,
+	       char_data* recept,
+	       obj_cost* cost,
+	       rent_info_t* rate)
+{
 }

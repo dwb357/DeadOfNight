@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2003/01/28 12:50:36 $
-*  $Revision: 1.75 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -32,7 +32,7 @@
 #include "legend.h"
 #include "hero.h"
 #include "CGuild.h"
-#include "CGuildMember.h"
+
 #define MAX_NAME_LEN	20
 
 enum VariableType
@@ -780,12 +780,14 @@ static bool var_guild(char_data* ch,
     if((ch->trust < TRUST_LORD) && !CGuild::IsClanMaster(ch))
         send_to_char("Only the clan imm and those of high trust can do this.\n\r", ch);
     else
+    {
+	if(0 != vict->guild)
+	    CGuild::RemoveMember(vict);
+
         vict->guild = guild;
 
-    if( guild == 0 ) {
-      remove_char_from_clan_member_list(ch);
-    } else {
-      add_char_to_clan_member_list(ch);
+	if(0 != vict->guild)
+	    CGuild::AddMember(vict);
     }
 
     return true;
@@ -799,9 +801,13 @@ static bool var_glevel(char_data* ch,
     if((ch->trust < TRUST_LORD) && !CGuild::IsClanMaster(ch))
         send_to_char("Only the clan imm and those of high trust can do this.\n\r", ch);
     else
+    {
+	CGuild::RemoveMember(vict);
+
         vict->guild_level = guild_level;
 
-    add_char_to_clan_member_list(ch);
+	CGuild::AddMember(vict);
+    }
   
     return true;
 }

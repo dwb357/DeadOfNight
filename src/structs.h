@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/01/20 01:54:23 $
-*  $Revision: 1.106 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -361,6 +361,8 @@ public:
 
     vector<SpecialProc>	specials;
 
+    void		set_modified(void);
+
 private:
     void clear(void);
 };
@@ -481,7 +483,6 @@ public:
 
 /* The following defs and structures are related to char_data   */
 
-#define MAX_TONGUE  3
 #define MAX_AFFECT  25
 
 class char_ability_data {
@@ -493,12 +494,6 @@ public:
     byte con;
 };
 #define MAX_STAT	30
-
-class char_skill_data {
-public:
-    word learned :   15;  /* % chance for success 0 = not learned   */
-    bool recognize : 1;	  /* If you can recognise the scroll etc.   */
-};
 
 /* ================== Structure for player/non-player ===================== */
 class CAliases;
@@ -564,7 +559,6 @@ public:
     byte mob_level;		// level of corpse
     byte trust;			/* trust, for gods                      */
 
-    byte talks[MAX_TONGUE];	/* PC s Tounges 0 for NPC           */
     byte file_version;
     byte sex;			/* PC / NPC s sex                       */
     byte   attackers;
@@ -649,7 +643,7 @@ public:
     sstring_t	prompt;
     sstring_t	hostname;
 
-    vector<char_skill_data> skills; /* Skills                     */
+    vector<word> skills;	/* Skills                     */
 
     GAMEDATA equipment[MAX_WEAR]; /* Equipment array            */
 
@@ -695,8 +689,15 @@ public:
 
     sstring_t			notes;
 
+    static void			save_modified(void);
+
+    bool			is_modified(void) const;
+    void			set_modified(void);
+    void			clr_modified(void);
+
 private:
     void clear(void);
+    bool			modified;
 };
 
 
@@ -757,6 +758,7 @@ public:
     void affect_modify(byte loc, long mod, long bitv, bool add);
 
     int descriptor;		/* file descriptor for socket */
+    sstring_t	name;
     sstring_t	hostname;
     int connected;		/* mode of 'connectedness'    */
     int wait;			/* wait for how many loops    */

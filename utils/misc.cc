@@ -12,13 +12,17 @@
 
 #include "libdb.h"
 
-const char*	lib_dir = NULL;
-char*	player_dir = NULL;
-char*	obj_file = NULL;
-char*	mob_file = NULL;
-char*	wld_file = NULL;
-char*	zon_file = NULL;
-char	by_file = 0;
+#include <string>
+
+#include <xercesc/util/PlatformUtils.hpp>
+
+std::string	lib_dir;
+std::string	player_dir;
+std::string	obj_file;
+std::string	mob_file;
+std::string	wld_file;
+std::string	zon_file;
+bool		by_file = false;
 
 int db_arg(int opt)
 {
@@ -26,9 +30,9 @@ int db_arg(int opt)
     
     switch(opt)
     {
-    case 'l':	lib_dir = optarg;		break;
+    case 'L':	lib_dir = optarg;		break;
     case 'd':	player_dir = optarg;		break;
-    case 'f':	by_file = 1;			break;
+    case 'f':	by_file = true;			break;
     case 'o':	obj_file = optarg;		break;
     case 'm':	mob_file = optarg;		break;
     case 'w':	wld_file = optarg;		break;
@@ -47,30 +51,45 @@ void db_init(void)
     if(inited)
 	return;
     
-    if(!lib_dir)
+    try
     {
-	if(!(lib_dir = getenv("DIKULIB")))
-	    lib_dir = DFLT_DIR;
+	XMLPlatformUtils::Initialize();
+    }
+    catch (const XMLException& toCatch)
+    {
+	char* message = XMLString::transcode(toCatch.getMessage());
+	fprintf(stderr, "Error during XML initialization: %s\n", message);
+	delete [] message;
+	return;
+    }
+ 	
+    if(lib_dir == "")
+    {
+	char*	dir = getenv("DIKULIB");
+
+	lib_dir = dir ? dir : DFLT_DIR;
     }
 
-    db_path(&player_dir, lib_dir, PLAYER_DIR);
-    db_path(&mob_file, lib_dir, MOB_FILE);
-    db_path(&obj_file, lib_dir, OBJ_FILE);
-    db_path(&wld_file, lib_dir, WORLD_FILE);
-    db_path(&zon_file, lib_dir, ZONE_FILE);
+    db_path(player_dir, lib_dir, PLAYER_DIR);
+    db_path(mob_file, lib_dir, MOB_FILE);
+    db_path(obj_file, lib_dir, OBJ_FILE);
+    db_path(wld_file, lib_dir, WORLD_FILE);
+    db_path(zon_file, lib_dir, ZONE_FILE);
+
+    SetPlayerDatabase(player_dir);
 
     inited = 1;
 }
 
-void db_path(char** path, const char* dir, const char* file)
+void db_path(std::string& path, 
+	     const std::string& dir,
+	     const std::string& file)
 {
-    char buf[256];
-    
-    if(!*path)
+    if(path == "")
     {
-	sprintf(buf, "%s/%s", dir, file);
-	*path = (char*) calloc(sizeof(char), strlen(buf) + 1);
-	strcpy(*path, buf);
+	path = dir;
+	path += '/';
+	path += file;
     }
 }
 
@@ -81,7 +100,7 @@ void db_boot_objects(void)
     if(!objs_in)
     {
 	db_init();
-	boot_objects(obj_file);
+	boot_objects(obj_file.c_str());
 	objs_in = 1;
     }
 }
@@ -93,51 +112,30 @@ void db_boot_mobiles(void)
     if(!mobs_in)
     {
 	db_init();
-	boot_mobiles(mob_file);
+	boot_mobiles(mob_file.c_str());
 	mobs_in = 1;
     }
 }
 
-struct char_data* db_load_player(const char* name, int parts)
+struct char_data* db_load_player(const char* name)
 {
-    char		path[256];
-    FILE		*fp;
+    std::string		path(name);
     struct char_data*	ch;
     
-    db_init();
-    
-    if(parts & READ_OBJECTS)
-	db_boot_objects();
+    db_boot_objects();
 
-    if(!by_file)
-    {
-	sprintf(path, "%s/%c/%s", player_dir, name[0], name);
-	name = path;
-    }
+    if(by_file)
+	ch = LoadChar(name, path);
+    else
+	ch = LoadChar(name);
 
-    if(!(fp = fopen(name, "r")))
-    {
-	perror(name);
-	return NULL;
-    }
-
-    ch = new char_data;
-    SpaceForSkills(ch);
-
-    if(read_player(ch, fp, parts))
-    {
-	fprintf(stderr, "Error reading %s\n", name);
-	fclose(fp);
-	delete ch;
-	return NULL;
-    }
-    
     return ch;
 }
 
 PlayerDir* db_open_players(void)
 {
-    db_init();
-    return OpenPlayers(player_dir);
+    db_boot_objects();
+
+    return OpenPlayers(player_dir.c_str());
 }
 

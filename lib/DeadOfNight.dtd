@@ -31,35 +31,105 @@
 	object*
 )>
 <!ENTITY	% mobile.fields	'
-	vnum	CDATA			#REQUIRED
 	name	NMTOKENS		#REQUIRED
-	level	CDATA			#REQUIRED
+	level	CDATA			#IMPLIED
 	damage	CDATA			#IMPLIED
 	speed	CDATA			#IMPLIED
-	immune	CDATA			"0"
-	resist	CDATA			"0"
-	susc	CDATA			"0"
-	affected CDATA			"0"
-	acts	CDATA			"0"
-	sex	(male|female|neuter)	#REQUIRED
+	immune	CDATA			#IMPLIED
+	resist	CDATA			#IMPLIED
+	susc	CDATA			#IMPLIED
+	affected CDATA			#IMPLIED
+	acts	CDATA			#IMPLIED
+	sex	(0|1|2|male|female|neuter)	#REQUIRED
 	str	CDATA			#IMPLIED
 	dex	CDATA			#IMPLIED
 	con	CDATA			#IMPLIED
 	int	CDATA			#IMPLIED
 	wis	CDATA			#IMPLIED
 	mana	CDATA			#IMPLIED
+	mmana	CDATA			#IMPLIED
 	hits	CDATA			#IMPLIED
+	mhits	CDATA			#IMPLIED
 	move	CDATA			#IMPLIED
+	mmove	CDATA			#IMPLIED
 	armor	CDATA			#IMPLIED
 	tohit	CDATA			#IMPLIED
 	todam	CDATA			#IMPLIED
 	damtype	CDATA			#IMPLIED
 	gold	CDATA			#IMPLIED
-	position %positions;		"standing"
-	defpos	%positions;		"standing"
-	align	CDATA			"0"
+	position %positions;		#IMPLIED
+	defpos	%positions;		#IMPLIED
+	align	CDATA			#IMPLIED
+	race	CDATA			#REQUIRED
 '>
-<!ATTLIST	mobile			%mobile.fields;>
+<!ATTLIST	mobile
+	vnum	CDATA			#REQUIRED
+	%mobile.fields;
+>
+
+<!ELEMENT	player		(
+	short,
+	description,
+	password,
+	title,
+	class*,
+	resinfo?,
+	aliases?,
+	notes?,
+	skill*,
+	worn*,
+	object*
+)>
+<!ATTLIST	player			
+	%mobile.fields;
+	played	CDATA		#REQUIRED
+	logon	CDATA		#REQUIRED
+	rent	CDATA		"0"
+	birth	CDATA		#REQUIRED
+	home	CDATA		#REQUIRED
+	room	CDATA		#REQUIRED
+	weight	CDATA		#REQUIRED
+	height	CDATA		#REQUIRED
+	class	CDATA		#REQUIRED
+	trust	CDATA		#REQUIRED
+	flee	CDATA		"0"
+	bank	CDATA		"0"
+	exp	CDATA		"0"
+	prac	CDATA		"0"
+	godcmds	CDATA		"0"
+	invis	CDATA		"0"
+	delete	CDATA		"0"
+	chans	CDATA		"0"
+	host	CDATA		#IMPLIED
+	motd	CDATA		"0"
+	imotd	CDATA		"0"
+	promptdelay	CDATA		"3"
+	guild	CDATA		#IMPLIED
+	glevel	CDATA		#IMPLIED
+	hunger	CDATA		"0"
+	drunk	CDATA		"0"
+	thirst	CDATA		"0"
+>
+
+<!ELEMENT	skill		EMPTY>
+<!ATTLIST	skill
+	index	CDATA		#REQUIRED
+	learned	CDATA		#REQUIRED
+>
+
+<!ELEMENT	class		EMPTY>
+<!ATTLIST	class
+	index	CDATA		#REQUIRED
+	level	CDATA		#REQUIRED
+	max	CDATA		#REQUIRED
+>
+
+<!ELEMENT	resinfo		EMPTY>
+<!ATTLIST	resinfo
+	class	CDATA		#REQUIRED
+	level	CDATA		#REQUIRED
+	exp	CDATA		#REQUIRED
+>
 
 <!ELEMENT	sound		(#PCDATA)>
 <!ATTLIST	sound
@@ -69,6 +139,13 @@
 <!ELEMENT	worn		(object)>
 <!ATTLIST	worn
 	where	CDATA			#REQUIRED
+>
+
+<!ELEMENT	aliases		(alias*)>
+
+<!ELEMENT	alias		(#PCDATA)>
+<!ATTLIST	alias
+	key	CDATA			#REQUIRED
 >
 
 <!ELEMENT	object_list		(object*)>
@@ -84,16 +161,16 @@
 	vnum	CDATA			#REQUIRED
 	name	NMTOKENS		#REQUIRED
 	type	CDATA			#REQUIRED
-	wearable CDATA			"0"
-	extra	CDATA			"0"
-	rest	CDATA			"0"
+	wearable CDATA			#IMPLIED
+	extra	CDATA			#IMPLIED
+	rest	CDATA			#IMPLIED
 	weight	CDATA			#REQUIRED
 	rent	CDATA			#REQUIRED
 	value	CDATA			#REQUIRED
-	value0	CDATA			"0"
-	value1	CDATA			"0"
-	value2	CDATA			"0"
-	value3	CDATA			"0"
+	value0	CDATA			#IMPLIED
+	value1	CDATA			#IMPLIED
+	value2	CDATA			#IMPLIED
+	value3	CDATA			#IMPLIED
 	level	CDATA			#IMPLIED
 	loader	CDATA			#IMPLIED
 >
@@ -155,6 +232,9 @@
 <!ELEMENT	description	(#PCDATA)>
 <!ELEMENT	action		(#PCDATA)>
 <!ELEMENT	proc		(#PCDATA)>
+<!ELEMENT	title		(#PCDATA)>
+<!ELEMENT	notes		(#PCDATA)>
+<!ELEMENT	password	(#PCDATA)>
 
 <!ELEMENT	book		(chapter+)>
 <!ELEMENT	chapter		(#PCDATA)>

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/12 13:30:39 $
-*  $Revision: 1.189 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ***************************************************************************/
 
 #include "system.h"
@@ -57,7 +57,6 @@
 #include <sys/time.h>
 #include "weather.h"
 #include "CGuild.h"
-#include "CGuildMember.h"
 #include "util_num.h"
 
 /* intern functions */
@@ -373,7 +372,7 @@ void list_obj_in_room(GDLIST& list, char_data *ch) {
                     (GET_TRAP_CHARGES(cond_ptr[k]) > 0)) {
                 num = number(1,100);
 		if(num < GET_SKILL(ch, SKILL_SEARCH) / 10)
-                if (!ch->skills.empty() && num < ch->skills[SKILL_SEARCH].learned/10)
+                if (!ch->skills.empty() && num < ch->skills[SKILL_SEARCH]/10)
                     if (cond_tot[k] > 1) {
                         print_ch(ch, "[%2d] ",Inventory_Num++);
                         show_mult_obj_to_char(cond_ptr[k],ch,0,cond_tot[k]);
@@ -1959,7 +1958,6 @@ int users_by_name(user_info* a, user_info* b) {
 
 void do_users(COMMAND_ARGS) {
     char buf[MAX_STRING_LENGTH];
-    const char* name;
     int arg_len;
     descriptor_data *d;
     user_info	infos[256];
@@ -1980,19 +1978,25 @@ void do_users(COMMAND_ARGS) {
         info->socket = d->descriptor;
         info->connected = d->connected;
         char_data* tmp_char = FindChar(d->character);
-        if ((tmp_char) && GET_REAL_NAME(tmp_char)) {
-            name = GET_REAL_NAME(tmp_char);
+
+	if(!tmp_char)
+	    info->name = d->name;
+	else
+	{
+            info->name = GET_REAL_NAME(tmp_char);
 
             /* check name start  and visibility */
             if((arg_len &&
-                    strn_cmp(argument, name, arg_len)) ||
-                    (tmp_char->invis_level > GET_TRUST(ch)))
+		strn_cmp(argument, info->name, arg_len)) ||
+	       (tmp_char->invis_level > GET_TRUST(ch)))
                 continue;
+        }
 
-            info->name = name;
-        } else if(*argument)	/* specified a name pattern, but no name */
-            continue;
-        else
+	/* specified a name pattern, but no name */
+	if(*argument && strncasecmp(argument, info->name, strlen(argument)))
+	    continue;
+
+	if(!info->name)
             info->name = "[UNKNOWN]";
 
         if (d->hostname)
@@ -2623,7 +2627,7 @@ void do_last(COMMAND_ARGS) {
         loaded = false;
 
         if(!(target = get_player(ch, name))) {
-            if(!(target = LoadChar(NULL, name, READ_PLAYER))) {
+            if(!(target = LoadChar(name))) {
                 print_ch(ch, "%s: No Such Player\n\r", name);
                 continue;
             }
@@ -2761,6 +2765,13 @@ void delete_player(const char* name, char_data* ch) {
     }
 
     print_log("%s has been deleted", path);
+
+    snprintf(path, sizeof(path), "players.d/%c/%s.xml", *n, n);
+    if(unlink(path) && (errno != ENOENT)) {
+        print_log("%s: %s", path, strerror(errno));
+    }
+
+    print_log("%s has been deleted", path);
     print_log("%s has been deleted", name);
 
     // blacklist the name
@@ -2773,7 +2784,7 @@ void delete_player(const char* name, char_data* ch) {
 
         remove_char_from_legend_list(ch);
         remove_char_from_hero_list(ch);
-        remove_char_from_clan_member_list(ch);
+	CGuild::RemoveMember(ch);
         extract_char(ch);
     }
 }

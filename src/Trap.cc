@@ -2,9 +2,9 @@
   Various utilities for handling traps
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:34 $
-*  $Revision: 1.32 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -361,7 +361,7 @@ void do_death_trap(char_data* v) {
     send_to_char("You bite the big one in a DT!\n\r", v);
     char_to_room(v, ROOM_PORTAL);
 
-    SaveChar(NULL, v, AUTO_RENT, true);
+    v->set_modified();
 }
 
 

@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/20 21:46:34 $
-*  $Revision: 1.144 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -2718,7 +2718,7 @@ bool mindflayer(SPEC_MOB_ARGS) {
     if (!(targ->clss & CLASS_PSI)) { /* should'nt be necessary, but */
         targ->clss += CLASS_PSI;	   /* will do it just to be safe  */
         targ->level[PSI_LEVEL_IND]=GET_MAX_LEVEL(targ);
-	SET_SKILL(targ, SKILL_PSIONIC_BLAST, 101, true);
+	SET_SKILL(targ, SKILL_PSIONIC_BLAST, 101);
         flag=true;
     }
 
@@ -3009,8 +3009,17 @@ bool bounty_hunter(SPEC_MOB_ARGS) {
     char_data *found;
     int level, my_lev = GET_MAX_LEVEL(targ);
 
-    if(type != occurIdle || targ->fighting)
+    if(type != occurIdle)
         return false;
+
+    if (GET_POS(targ)<POSITION_STANDING)
+    {
+        StandUp(targ);
+        return true;
+    }
+
+    if(targ->fighting)
+	return false;
 
     if(attack_convict(targ))	/* if we've found one */
     {

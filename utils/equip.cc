@@ -36,11 +36,11 @@ int main(int argc, char** argv)
     extern int optind;
     extern char* optarg;
     
-    while((opt = getopt(argc, argv, "l:d:o:fLF:")) != EOF)
+    while((opt = getopt(argc, argv, DBARGS "lF:")) != EOF)
     {
 	switch(opt)
 	{
-	case 'L':
+	case 'l':
 	    show_loader = !show_loader;
 	    break;
 	    
@@ -83,7 +83,7 @@ void EquipAllPlayers(void)
     if(!(dir = db_open_players()))
 	return;
     
-    while(0 != (ch = ReadPlayer(dir, READ_PLAYER | READ_OBJECTS)))
+    while(0 != (ch = ReadPlayer(dir)))
     {
 	equip(ch);
 	delete ch;
@@ -96,7 +96,7 @@ void EquipPlayer(char* name)
 {
     char_data* ch;
     
-    if(!(ch = db_load_player(name, READ_PLAYER | READ_OBJECTS)))
+    if(!(ch = db_load_player(name)))
 	return;
 
     equip(ch);

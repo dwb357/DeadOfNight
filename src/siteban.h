@@ -5,9 +5,9 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:13 $
-*  $Revision: 1.11 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 void add_ban(bool allow, const char* site, const char* name, int trust, const char* comment);
@@ -21,6 +21,6 @@ enum CheckBans {
     checkLogin			// can site login old chars
 };
 
-bool BanCheck(descriptor_data* data, CheckBans check);
+bool BanCheck(descriptor_data* data, char_data* ch, CheckBans check);
 
 #endif

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/01/20 11:15:41 $
-*  $Revision: 1.91 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include "system.h"
@@ -402,8 +402,8 @@ void bit_affect_from_char(char_data* ch, long bits) {
             }
     }
 
-    REMOVE_BIT(ch->affected_by, bits);
-    ch->affected_by |= ch->i_affected_by;
+    ch->affected_by &= ~bits;
+    ch->i_affected_by &= ~bits;
 }
 
 void bit_affect_from_room(room_data* ch, long bits) {
@@ -512,6 +512,7 @@ int apply_ac(const obj_data* obj) {
 void equip_align_update(char_data *ch) {
     int pos;
     obj_data* item;
+
     for (pos = 1; pos < MAX_WEAR; pos++)
         if ((item=FindObject(ch->equipment[pos])))
             if (equip_align_fail(ch, item)) {
@@ -580,6 +581,8 @@ void equip_char(char_data *ch, obj_data *obj, int pos) {
 void extract_char(char_data *ch) {
     char_data *k;
     int was_in, j;
+
+    ch->clr_modified();
 
     ring_log(NULL,"Extract: start\n");
 
@@ -720,7 +723,10 @@ void update_speed(char_data* ch) {
     for(aff = ch->affected.begin() ; aff != ch->affected.end() ; aff++)
         for(int i = 0 ; i < (*aff)->count() ; ++i)
             if((*aff)->location(i) == APPLY_SPEED)
+	    {
                 ch->mult_att += (*aff)->modifier(i);
+		break;
+	    }
 
     // update for object affects
     for(int i = 1 ; i < MAX_WEAR ; ++i) {
@@ -728,7 +734,10 @@ void update_speed(char_data* ch) {
         if(obj) {
             for(unsigned int j = 0 ; j < obj->affected.size() ; ++j) {
                 if(obj->affected[j].location == APPLY_SPEED)
+		{
                     ch->mult_att += obj->affected[j].modifier;
+		    break;
+		}
             }
         }
     }

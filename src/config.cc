@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/09 06:55:41 $
-*  $Revision: 1.42 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -34,11 +34,6 @@ int AUTH_PLAYER		= 0;
 ##  To add some commands for locking out specific hosts
 */
 bool SITELOCK		= true;
-
-/*
-##  To modify some commands to make item duplication near impossible:
-*/
-bool NODUPLICATES	= true;
 
 /*
 ## from here on down is various maximum table sizes and other
@@ -124,11 +119,6 @@ int ONCE_PER_REBOOT	= 0;
  */
 int RANDOM_LOAD_PERCENT	= 20;
 int OVERLOAD_PERCENT	= 5;
-
-/*
- * turn whod on and off
- */
-bool USE_whod		= false;
 
 /*
  * turn off imp site checks

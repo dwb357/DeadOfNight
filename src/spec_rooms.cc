@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/12 13:30:49 $
-*  $Revision: 1.93 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "system.h"
 
@@ -395,6 +395,7 @@ bool bank (SPEC_ROOM_ARGS) {
         send_to_char("I'm sorry, but we can no longer hold more than 800000 coins per level.\n\r", ch);
         GET_GOLD(ch) += GET_BANK(ch)-GET_MAX_LEVEL(ch)*800000;
         GET_BANK(ch) = GET_MAX_LEVEL(ch)*800000;
+	ch->set_modified();
     }
 
     /*deposit*/
@@ -413,7 +414,7 @@ bool bank (SPEC_ROOM_ARGS) {
             GET_GOLD(ch) = GET_GOLD(ch) - money;
             GET_BANK(ch) = GET_BANK(ch) + money;
             print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
-            SaveChar(NULL, ch, ch->in_room, false);
+	    ch->set_modified();
             return true;
         }
         /*withdraw*/
@@ -432,6 +433,7 @@ bool bank (SPEC_ROOM_ARGS) {
                 GET_GOLD(ch) = GET_GOLD(ch) + money;
                 GET_BANK(ch) = GET_BANK(ch) - money;
                 print_ch(ch,"Your balance is %ld.\n\r", GET_BANK(ch));
+		ch->set_modified();
                 return true;
             }
         }
@@ -569,6 +571,8 @@ void SaveRoomObjects(room_data* rp)
 
     XMLCh		lf[] = { chLF, chNull };
 
+    list->appendChild(doc->createTextNode(lf));
+
     OBJ_IN_GDLIST(obj, rp->contents) {
 	if(!obj->cost ||
 	   !obj->cost_per_day ||
@@ -577,12 +581,15 @@ void SaveRoomObjects(room_data* rp)
 	    extract_obj(obj);
 	else
 	{
-	    list->appendChild(doc->createTextNode(lf));
-	    list->appendChild(obj->buildDOM(doc));
+	    DOMElement*	elt = obj->buildDOM(doc);
+	    if(NULL != elt)
+	    {
+		list->appendChild(elt);
+		list->appendChild(doc->createTextNode(lf));
+	    }
 	}
     } END;
 
-    list->appendChild(doc->createTextNode(lf));
 
     char	buf[256];
     snprintf(buf, sizeof(buf),  "rooms/%ld.xml", rp->number);
@@ -615,7 +622,7 @@ void LoadRoomObjects(room_data* rp)
 	{
 	    obj_data*	obj = new obj_data((DOMElement*) node);
 	   
-	    obj_to_world(obj);
+	    obj_to_world(obj, true);
 	    obj_to_room(obj, rp->number);
 	}
     }

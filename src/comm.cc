@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/09 16:59:29 $
-*  $Revision: 1.78 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -99,7 +99,6 @@ int tics = 0;        /* for extern checkpointing */
 void flush_queues(descriptor_data *d);
 void nonblock(int s);
 void parse_name(descriptor_data *desc, char *arg);
-void save_all(void);
 void mobile_prompt(descriptor_data* point);
 void mortal_prompt(descriptor_data* point);
 void immortal_prompt(descriptor_data* point);
@@ -585,7 +584,6 @@ void close_socket(descriptor_data *d) {
                     tmp_char->invis_level = GET_TRUST(tmp_char);
                 else
                     tmp_char->invis_level = 1;
-                do_save(tmp_char, "", cmd_fake);
                 set_descriptor(tmp_char, 0);
                 if(tmp_char->board)
                     tmp_char->board->done();
@@ -637,17 +635,6 @@ void send_to_char(const char *messg, const char_data *ch) {
     }
 }
 
-
-void save_all(void) {
-    descriptor_data *i;
-
-    EACH_DESCRIPTOR(i) {
-        char_data* tmp_char = FindChar(i->character);
-        if ((tmp_char)) {
-            SaveChar(NULL, tmp_char, AUTO_RENT, true);
-        }
-    } END;
-}
 
 void send_to_all_regardless(const char *messg) {
     descriptor_data *i;
@@ -1233,55 +1220,75 @@ void player_prompt(descriptor_data* point) {
 
 
 
-void check_idling(char_data *ch) {
-    descriptor_data* d;
+void check_idling(void)
+{
+    char_data* ch;
 
-    if(!IS_PC(ch))
-        return;
+    EACH_CHARACTER(ch) {
+	if(!IS_PC(ch))
+	    return;
 
-    if(++ch->timer > 27) {
-        obj_cost cost;
+	++ch->timer;
 
-        if(ch->in_room == ROOM_STORAGE)
-            return;
+	if(GET_TRUST(ch) >= TRUST_DEMIGOD)
+	    return;
 
-        OfferChar(NULL, ch, &cost, AUTO_RENT);
+	if(ch->timer > 27)
+	{
+	    obj_cost cost;
 
-        if(SaveChar(NULL, ch, AUTO_RENT, false)) {
-            print_log("%s just failed an autosave, we'll try again",
-                      GET_REAL_NAME(ch).c_str());
-        } else {
-            print_see_log(ch,
-                          "rent: %s: autorent: offer: %d  gold: %ld  room: %ld",
-                          GET_REAL_NAME(ch).c_str(), cost.total_cost,
-                          GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
-                          ch->was_in_room);
+	    if(ch->in_room == ROOM_STORAGE)
+		return;
 
-            drop_unrented(ch);
+	    OfferChar(ch, AUTO_RENT, NULL, &cost);
+	    if(SaveChar(ch, AUTO_RENT, true))
+	    {
+		print_log("%s just failed an autosave, we'll try again",
+			  GET_REAL_NAME(ch).c_str());
+	    }
+	    else
+	    {
+		print_see_log(ch,
+			      "rent: %s: auto: offer: %d  gold: %ld  room: %ld",
+			      GET_REAL_NAME(ch).c_str(), cost.total_cost,
+			      GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
+			      ch->was_in_room);
 
-            d = FindDescriptor(ch->desc);
+		drop_unrented(ch);
 
-            extract_char(ch);
+		descriptor_data* d = FindDescriptor(ch->desc);
 
-            if(d)
-                close_socket(d);
-        }
-    } else if(ch->timer > 7 &&
-              ch->in_room != ROOM_VOID &&
-              ch->in_room != ROOM_STORAGE &&
-              ch->in_room != ROOM_COMBAT_STORAGE) {
-        if(ch->in_room == ROOM_WOMB && !ch->desc)
-            extract_char(ch);
-        else {
-            ch->was_in_room = ch->in_room;
-            stop_fighting(ch);
-            do_save(ch, "", cmd_fake);
-            act("$n disappears into the void.", true, ch, 0, 0, TO_ROOM);
-            send_to_char("You have been idle, and are pulled into a void.\n\r",
-                         ch);
-            char_from_room(ch);
-            char_to_room(ch, ROOM_VOID);	/* Into room number 1 */
-        }
-    }
+		extract_char(ch);
+
+		if(d)
+		    close_socket(d);
+	    }
+	}
+	else if(ch->timer > 7)
+	{
+	    switch(ch->in_room)
+	    {
+	    case ROOM_VOID:
+	    case ROOM_STORAGE:
+	    case ROOM_COMBAT_STORAGE:
+		break;
+	    
+	    case ROOM_WOMB:
+		if(!ch->desc)
+		    extract_char(ch);
+		break;
+
+	    default:
+		ch->was_in_room = ch->in_room;
+		stop_fighting(ch);
+		act("$n disappears into the void.", true, ch, 0, 0, TO_ROOM);
+		send_to_char("You have been idle, and are pulled into a void.\n\r",
+			     ch);
+		char_from_room(ch);
+		char_to_room(ch, ROOM_VOID);	/* Into room number 1 */
+		break;
+	    }
+	}
+    } END;
 }
 
