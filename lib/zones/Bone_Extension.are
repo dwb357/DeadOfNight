@@ -10,22 +10,22 @@ were here.  You feel an urgency to seek shelter before a local predator
 finds you easy prey.
 ~
 0 4 2
-D2
-~
-~
-0 0 10142
-D1
-~
-~
-0 0 10139
-D3
-~
-~
-0 0 10138
 D0
 ~
 ~
 0 0 10185
+D1
+~
+~
+0 0 10139
+D2
+~
+~
+0 0 10142
+D3
+~
+~
+0 0 10138
 S
 #10139
 Grasslands~
@@ -38,22 +38,22 @@ were here.  You feel an urgency to seek shelter before a local predator
 finds you easy prey.
 ~
 0 4 2
-D2
-~
-~
-0 0 10143
-D1
-~
-~
-0 0 10140
-D3
-~
-~
-0 0 10138
 D0
  ~
 ~
 0 0 10186
+D1
+~
+~
+0 0 10140
+D2
+~
+~
+0 0 10143
+D3
+~
+~
+0 0 10138
 S
 #10140
 Grasslands~
@@ -66,6 +66,14 @@ you were here.  You feel an urgency to seek shelter before a local
 predator finds you easy prey.
 ~
 0 4 2
+D0
+~
+~
+0 0 10187
+D1
+~
+~
+0 0 10141
 D2
 ~
 ~
@@ -74,14 +82,6 @@ D3
 ~
 ~
 0 0 10139
-D1
-~
-~
-0 0 10141
-D0
-~
-~
-0 0 10187
 S
 #10141
 Grasslands~
@@ -94,6 +94,14 @@ you were here.  You feel an urgency to seek shelter before a local
 predator finds you easy prey.
 ~
 0 4 2
+D0
+~
+~
+0 0 10188
+D1
+~
+~
+0 0 10141
 D2
 ~
 ~
@@ -102,14 +110,6 @@ D3
 ~
 ~
 0 0 10140
-D1
-~
-~
-0 0 10141
-D0
-~
-~
-0 0 10188
 S
 #10142
 Grasslands~
@@ -431,14 +431,14 @@ D1
 ~
 ~
 0 0 10157
-D3
-~
-~
-0 0 10147
 D2
 ~
 ~
 0 0 10111
+D3
+~
+~
+0 0 10147
 S
 #10154
 Thick Brush~
@@ -526,14 +526,14 @@ D0
 ~
 ~
 0 0 10158
-D3
-~
-~
-0 0 10146
 D2
 ~
 ~
 0 0 10157
+D3
+~
+~
+0 0 10146
 S
 #10158
 Mountain~
@@ -586,14 +586,14 @@ D0
 ~
 jagged entrance~
 0 0 10161
-D2
-~
-towards the light~
-0 0 10163
 D1
 ~
 Strange glow~
 0 0 10159
+D2
+~
+towards the light~
+0 0 10163
 S
 #10161
 A Dry Place~
@@ -681,14 +681,14 @@ Maybe you should follow the stream west, out of here, or east, to prove
 to yourself what kind of adventurer you are....
 ~
 0 1 0
-D3
-~
-towards the entrance~
-0 0 10164
 D1
 ~
 to the bubbling sound~
 0 0 10166
+D3
+~
+towards the entrance~
+0 0 10164
 S
 #10166
 waterfall ~
@@ -701,6 +701,10 @@ head falls down the waterfall. You become quite certain that finding out
 what lurks up top can be left top someone else.
 ~
 0 1 0
+D1
+~
+~
+0 0 10167
 D3
 ~
 ~
@@ -709,10 +713,6 @@ D4
 ~
 upwards~
 0 0 10170
-D1
-~
-~
-0 0 10167
 S
 #10167
 Sandy shore~
@@ -724,14 +724,14 @@ smell of decomposition rises from beneath the sand and you know from past
 experiences that an undead creature is nearby.
 ~
 0 1 0
-D3
-~
-to old fountain location~
-0 0 10166
 D2
 ~
 ~
 0 0 10168
+D3
+~
+to old fountain location~
+0 0 10166
 S
 #10168
 Before an Oak Door~
@@ -763,14 +763,14 @@ Atonement, Discipline, Trinity, and Tribulation.   Maybe you should lie
 down on that bed before your head hurts any more. 
 ~
 0 65596 0
-D3
-~
-Inn Entrance~
-55 1002 10168
 D1
 ~
 ~
 8 0 10182
+D3
+~
+Inn Entrance~
+55 1002 10168
 P
 House
 S
@@ -784,10 +784,6 @@ north, where the water flows from, and south onto a high rocky ledge that
 offers dry ground.
 ~
 0 9 0
-D5
-~
-to below~
-0 0 10166
 D0
 ~
 Rough northerly hole~
@@ -796,6 +792,10 @@ D2
 ~
 ~
 0 0 10176
+D5
+~
+to below~
+0 0 10166
 S
 #10171
 Along the Stream~
@@ -844,6 +844,10 @@ to be a large curtain, draped across an opening on a ledge slightly about
 you.
 ~
 0 1 0
+D0
+~
+~
+0 0 10183
 D2
 ~
 ~
@@ -852,10 +856,6 @@ D3
 ~
 ~
 0 0 10174
-D0
-~
-~
-0 0 10183
 S
 #10174
 On rock ledge~
@@ -978,7 +978,7 @@ to imprison the creatures they despise.
 D2
 ~
 Base of Tunnel~
-1 0 10178
+3 0 10178
 S
 #10180
 Elf Dungeon ~
@@ -993,7 +993,7 @@ to imprison the creatures they despise.
 D3
 ~
 Tunnel Base ~
-1 0 10178
+3 0 10178
 S
 #10181
 Hobbit Dungeon ~
@@ -1008,7 +1008,7 @@ to imprison the creatures they despise.
 D0
 ~
 Tunnel Base~
-1 0 10178
+3 0 10178
 S
 #10182
 Lycanthrope Dungeon~
@@ -1023,7 +1023,7 @@ to imprison creatures they despise.
 D1
 ~
 Tunnel Base ~
-1 0 10178
+3 0 10178
 D3
 ~
 ~
@@ -1038,8 +1038,7 @@ centre of the room with runic writing wrapped around the sides.  A corpse
 of the latest victom droops  over the altar - head, arms, legs, all
 hanging over the sides.  Blood pours from the throat, onto the ground,
 and drains out of the room to be washed away by the stream outside. You
-REALLY wish     
- you hadn't seen this site.  
+REALLY wish you hadn't seen this site.  
 ~
 0 8 0
 D2
@@ -1097,7 +1096,7 @@ A reincarnated creature searches for life
 This undead beast is the remains of some unfortunate creature, now
 inhabited by a spirit from beyond.
 ~
-32834 33554432 -1000 A 6
+98 33554432 -1000 A 6
 80 -20 -20 80d8+4518 8d8+44
 -1 0 0 25
 7 7 3 245760 802592 1
@@ -1169,12 +1168,12 @@ injured gnome~
 An injured gnome~
 An injured gnome is sleeping here
 ~
-She looks near death with her hair matted with blood from many boot blows
-.  She is lucky to have escaped with her life.  Her prized large round
-nose is disjointed and bloody.  Maybe, before here atrocious pummeling,
-she might have looked pretty.
+She looks near death with her hair matted with blood from many boot
+blows.  She is lucky to have escaped with her life.  Her prized large
+round nose is disjointed and bloody.  Maybe, before here atrocious
+pummeling, she might have looked pretty.
 ~
-0 0 700 A 5
+2 0 700 A 5
 70 -49 -49 70d8+3439 7d8+39
 -1 0 0 4
 4 4 2
@@ -1300,7 +1299,7 @@ almost enough to make you want to flee.  The only reason he hasn't killed
 you yet, is becuase he's still trying to decide if wants your skull
 intact for a trophy.
 ~
-4 295424 100 A 5
+68 295424 100 A 5
 80 -59 -59 80d8+4518 8d8+44
 -1 12647 0 7
 7 7 4 245760 8192 0
@@ -1317,8 +1316,8 @@ massive halforc warrior~
 A violent warrior~
 A massive HalfOrc warrior awaits battle
 ~
-A HalfOrc Warrior is covered in battle scars.  She wears a large metal
-helm on his head with massive horns.  Her odour is overwhelming, which is
+A HalfOrc Warrior is covered in battle scars.  She wears a large metal    
+helm on her head with massive horns.  Her odour is overwhelming, which is
 almost enough to make you want to flee.  The only reason she hasn't
 killed you yet, is becuase she's still trying to decide if she wants your
 skull for a trophy.
@@ -1336,7 +1335,7 @@ F
 
 ~
 #10152
-alpha orc female~
+alpha orc female woman~
 A massive Orc~
 A foul smelling Orc stands here
 ~
@@ -1360,7 +1359,7 @@ F
 
 ~
 #10153
-angry human warrior~
+angry man warrior human~
 An angry man~
 A man is resting here
 ~
@@ -1390,7 +1389,7 @@ An enormous stag is before you, flesh hanging loosely from its
 decomposing body.  Dried blood soaks its coat, and lends to its look of
 terror.
 ~
-262184 33817088 -1000 A 5
+40 33817088 -1000 A 5
 60 -20 -20 60d8+2507 6d8+33
 -1 0 0 25
 7 7 4 196704 61440 0
@@ -1408,7 +1407,7 @@ A half orc blends in with the surroundings.
 This muscular half-orc seems to be hunting a prey of some sort.  Perhaps
 you?
 ~
-32776 262696 250 A 6
+8 262696 250 A 6
 80 -20 -20 80d8+4518 8d8+44
 -1 13923 0 7
 7 7 4 581632 10240 0
@@ -1429,7 +1428,7 @@ Blood drips from the jaw of this undead beast.  Standing 12 feet to the
 shoulder, it would pose a formidable opponent to even the bravest of
 adventurers.
 ~
-262184 33817088 -1000 A 6
+40 33817088 -1000 A 6
 65 -20 -20 65d8+2954 7d8+34
 -1 0 0 25
 7 7 5 65632 61440 0
@@ -1446,7 +1445,7 @@ A savage mountain lion stealthily stalks you.
 ~
 An enourmous cougar looks you over, searching for a weakness to explot.
 ~
-262184 34341408 0 A 7
+40 34341408 0 A 7
 90 -20 -20 90d8+5743 9d8+50
 -1 0 0 13
 7 7 4 229376 24576 0
@@ -1561,7 +1560,7 @@ L
 #ZONE
 #10138
 castle~
-10184 30 2
+10184 65 2
 * AUTHOR: Kajl
 O 0     10138     1     10175    fountain
 M 0     10138     1     10178    Dungeon Keeper
@@ -1586,8 +1585,17 @@ M 0     10150     2     10174    male warrrior South of lake
 M 0     10151     2     10184    female warrior outside cave
 M 0     10154     6     10147    load bone stags
 M 0     10154     6     10154    load bone stags
+M 0     10154     6     10155	 load bone stags
 M 0     10156     4     10146    load bone meese
 M 0     10156     4     10152    load bone mooses
 M 0     10157     2     10158
+D 0 10178 0 1
+D 0 10178 1 1
+D 0 10178 2 1
+D 0 10178 3 1
+D 0 10179 2 1
+D 0 10180 3 1
+D 0 10181 0 1
+D 0 10182 1 1
 S
 #SHOPS
