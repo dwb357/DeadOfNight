@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1999/06/06 20:13:30 $						  *
-*  $Revision: 1.129 $							  *
+*  $Date: 1999/06/11 22:28:04 $						  *
+*  $Revision: 1.130 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -3000,3 +3000,22 @@ void ConditionMessages(char_data* ch)
 	    send_to_char("You are hungry...\n\r", ch);
     }
 }
+
+int get_raw_con(char_data* ch)
+{
+    obj_data* char_eq[MAX_WEAR];
+    
+    /* in order to get their RAW con we remove all equipment
+       and then disable any spells on them */
+    disable_equipment(ch, char_eq);
+    enable_affects(ch, false);
+
+    int con = GET_CON(ch);
+
+    /* reenable affects and equipment */
+    enable_affects(ch, true);
+    enable_equipment(ch, char_eq);
+
+    return con;
+}
+
