@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/13 04:41:30 $
-*  $Revision: 1.12 $
+*  $Date: 1998/04/07 04:37:42 $
+*  $Revision: 1.13 $
 */
 
 #include "config.h"
@@ -16,6 +16,7 @@
 #include "sblock.h"
 #include "utility.h"
 #include "comm.h"
+#include "util_str.h"
 
 #define	SIZE_INCR	1024
 #define SIZE_MASK	1023
@@ -59,8 +60,14 @@ void string_block::append(const char *str)
 
 void string_block::center(const char* str, int width)
 {
-    int pad = (width - strlen(str)) / 2;
-    printf("%-*.*s%s", pad, pad, "", str);
+    int len;
+    
+    len = strlen(str);
+    if((len = (width - len) / 2) < 0)
+	len = 0;
+    
+    append(space(len));
+    append(str);
 }
 
 void string_block::page_string(char_data *ch)

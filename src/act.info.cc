@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/03 23:59:01 $
-*  $Revision: 1.105 $
+*  $Date: 1998/04/13 21:36:24 $
+*  $Revision: 1.106 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2111,8 +2111,8 @@ void do_herolist(struct char_data *ch, char *argument, int cmd)
 {
   int i;
   char buf[MAX_STRING_LENGTH];
-  static string_block *herolist = new string_block;
-  static string_block *immherolist = new string_block;
+  static string_block herolist;
+  static string_block immherolist;
   struct hero_info *info;
   int days_off;
 
@@ -2120,39 +2120,34 @@ void do_herolist(struct char_data *ch, char *argument, int cmd)
   {
     herolist_changed=0;
 
-    delete immherolist;
-    immherolist = new string_block;
+    herolist.empty();
+    immherolist.empty();
 
-    delete herolist;
-    herolist = new string_block;
-    
-    center(buf, "*** HEROES OF PANCEA ***\n\r", 41);
-    immherolist->append(buf);
-    herolist->append(buf);
+    immherolist.center("*** HEROES OF PANCEA ***\n\r", 41);
+    herolist.center("*** HEROES OF PANCEA ***\n\r", 41);
         
     for(i = 1, info = heroes ; info->name && i <= MAX_HEROES ; info++, i++)
     {
       days_off=(time(0) - info->logon) / (60*60*24);
 
-      immherolist->printf("%2i [%2i days] %3i %5.1f mil  %s the %s %s\n\r",
+      immherolist.printf("%2i [%2i days] %3i %5.1f mil  %s the %s %s\n\r",
 			   i, days_off, info->level, info->exp / 1000000.,
 			   ss_data(info->name),info->race,info->titles);
 
-      herolist->printf("%2i %3i %5.1f mil  %s the %s %s\n\r",
+      herolist.printf("%2i %3i %5.1f mil  %s the %s %s\n\r",
 	      i, info->level, info->exp / 1000000.,
 	      ss_data(info->name),
 	      info->race,info->titles);
     }
 
-    center(buf, "***** *****  ***** *****\n\r", 41);
-    immherolist->append(buf);
-    herolist->append(buf);
+    immherolist.center("***** *****  ***** *****\n\r", 78);
+    herolist.center("***** *****  ***** *****\n\r", 78);
   }
 
   if (IS_GOD(ch))
-    immherolist->page_string(ch);
+    immherolist.page_string(ch);
   else
-    herolist->page_string(ch);
+    herolist.page_string(ch);
 }
 
 
