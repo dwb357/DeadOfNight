@@ -127,9 +127,9 @@ main(int argc, char** argv)
 	extern char* optarg;
 
 	switch(opt) {
-	case 'v':	gVerbose++;		break;
-	case 'l':	lines = atoi(optarg);	break;
-	case 'c':	cols = atoi(optarg);	break;
+	case 'v':	gVerbose++;				break;
+	case 'l':	lines = strtol(optarg, NULL, 10);	break;
+	case 'c':	cols = strtol(optarg, NULL, 10);	break;
 	default:
 	    fprintf(stderr, "%s: unknown option '%c'\n", argv[0], opt);
 	    return -1;

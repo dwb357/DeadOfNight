@@ -657,7 +657,9 @@ NumberEditor::NumberEditor(long* v, const char* title)
 
 NumberEditor::~NumberEditor(void)
 {
-    *value = strtol(buffer, NULL, 10);
+    char* ptr;
+
+    *value = strtol(buffer, &ptr, 0);
 }
 
 
@@ -676,5 +678,5 @@ DoubleEditor::DoubleEditor(double* v, const char* title)
 
 DoubleEditor::~DoubleEditor(void)
 {
-    *value = atof(buffer);
+    *value = strtod(buffer, NULL);
 }
