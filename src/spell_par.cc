@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/30 00:37:40 $
-*  $Revision: 1.48 $
+*  $Date: 1999/01/01 02:47:00 $
+*  $Revision: 1.49 $
  ************************************************************************* */
 
 #include "config.h"
@@ -55,23 +55,23 @@ int saving_para(struct char_data *ch)
     int save = 100;
 
     if (HasClass(ch, CLASS_MAGIC_USER))
-	save = min(save, 70 - GET_LEVEL(ch, CLASS_MAGIC_USER));
+	save = min(save, 70 - GET_LEVEL(ch, MAGE_LEVEL_IND));
     if (HasClass(ch, CLASS_CLERIC))
-	save = min(save, 75 - GET_LEVEL(ch, CLASS_CLERIC));
+	save = min(save, 75 - GET_LEVEL(ch, CLERIC_LEVEL_IND));
     if (HasClass(ch, CLASS_WARRIOR))
-	save = min(save, 80 - GET_LEVEL(ch, CLASS_WARRIOR));
+	save = min(save, 80 - GET_LEVEL(ch, WARRIOR_LEVEL_IND));
     if (HasClass(ch, CLASS_THIEF))
-	save = min(save, 75 - GET_LEVEL(ch, CLASS_THIEF));
+	save = min(save, 75 - GET_LEVEL(ch, THIEF_LEVEL_IND));
     if (HasClass(ch, CLASS_PALADIN))
-	save = min(save, 80 - GET_LEVEL(ch, CLASS_PALADIN));
+	save = min(save, 80 - GET_LEVEL(ch, PALADIN_LEVEL_IND));
     if (HasClass(ch, CLASS_DRUID))
-	save = min(save, 70 - GET_LEVEL(ch, CLASS_DRUID));
+	save = min(save, 70 - GET_LEVEL(ch, DRUID_LEVEL_IND));
     if (HasClass(ch, CLASS_PSI))
-	save = min(save, 70 - GET_LEVEL(ch, CLASS_PSI));
+	save = min(save, 70 - GET_LEVEL(ch, PSI_LEVEL_IND));
     if (HasClass(ch, CLASS_RANGER))
-	save = min(save, 80 - GET_LEVEL(ch, CLASS_RANGER));
+	save = min(save, 80 - GET_LEVEL(ch, RANGER_LEVEL_IND));
     if (HasClass(ch, CLASS_SHIFTER))
-	save = min(save, 75 - GET_LEVEL(ch, CLASS_SHIFTER));
+	save = min(save, 75 - GET_LEVEL(ch, SHIFTER_LEVEL_IND));
 
     return save;
 }
@@ -82,23 +82,23 @@ int saving_rod(struct char_data *ch)
     int save = 100;
 
     if (HasClass(ch, CLASS_MAGIC_USER))
-	save = min(save, 80 - GET_LEVEL(ch, CLASS_MAGIC_USER));
+	save = min(save, 80 - GET_LEVEL(ch, MAGE_LEVEL_IND));
     if (HasClass(ch, CLASS_CLERIC))
-	save = min(save, 80 - GET_LEVEL(ch, CLASS_CLERIC));
+	save = min(save, 80 - GET_LEVEL(ch, CLERIC_LEVEL_IND));
     if (HasClass(ch, CLASS_WARRIOR))
-	save = min(save, 80 - GET_LEVEL(ch, CLASS_WARRIOR));
+	save = min(save, 80 - GET_LEVEL(ch, WARRIOR_LEVEL_IND));
     if (HasClass(ch, CLASS_THIEF))
-	save = min(save, 80 - GET_LEVEL(ch, CLASS_THIEF));
+	save = min(save, 80 - GET_LEVEL(ch, THIEF_LEVEL_IND));
     if (HasClass(ch, CLASS_PALADIN))
-	save = min(save, 80 - GET_LEVEL(ch, CLASS_PALADIN));
+	save = min(save, 80 - GET_LEVEL(ch, PALADIN_LEVEL_IND));
     if (HasClass(ch, CLASS_DRUID))
-	save = min(save, 80 - GET_LEVEL(ch, CLASS_DRUID));
+	save = min(save, 80 - GET_LEVEL(ch, DRUID_LEVEL_IND));
     if (HasClass(ch, CLASS_PSI))
-	save = min(save, 80 - GET_LEVEL(ch, CLASS_PSI));
+	save = min(save, 80 - GET_LEVEL(ch, PSI_LEVEL_IND));
     if (HasClass(ch, CLASS_RANGER))
-	save = min(save, 80 - GET_LEVEL(ch, CLASS_RANGER));
+	save = min(save, 80 - GET_LEVEL(ch, RANGER_LEVEL_IND));
     if (HasClass(ch, CLASS_SHIFTER))
-	save = min(save, 80 - GET_LEVEL(ch, CLASS_SHIFTER));
+	save = min(save, 80 - GET_LEVEL(ch, SHIFTER_LEVEL_IND));
 
     return save;
 }
@@ -109,23 +109,23 @@ int saving_petri(struct char_data *ch)
     int save = 100;
 
     if (HasClass(ch, CLASS_MAGIC_USER))
-	save = min(save, 80 - GET_LEVEL(ch, CLASS_MAGIC_USER));
+	save = min(save, 80 - GET_LEVEL(ch, MAGE_LEVEL_IND));
     if (HasClass(ch, CLASS_CLERIC))
-	save = min(save, 75 - GET_LEVEL(ch, CLASS_CLERIC));
+	save = min(save, 75 - GET_LEVEL(ch, CLERIC_LEVEL_IND));
     if (HasClass(ch, CLASS_WARRIOR))
-	save = min(save, 70 - GET_LEVEL(ch, CLASS_WARRIOR));
+	save = min(save, 70 - GET_LEVEL(ch, WARRIOR_LEVEL_IND));
     if (HasClass(ch, CLASS_THIEF))
-	save = min(save, 75 - GET_LEVEL(ch, CLASS_THIEF));
+	save = min(save, 75 - GET_LEVEL(ch, THIEF_LEVEL_IND));
     if (HasClass(ch, CLASS_PALADIN))
-	save = min(save, 70 - GET_LEVEL(ch, CLASS_PALADIN));
+	save = min(save, 70 - GET_LEVEL(ch, PALADIN_LEVEL_IND));
     if (HasClass(ch, CLASS_DRUID))
-	save = min(save, 80 - GET_LEVEL(ch, CLASS_DRUID));
+	save = min(save, 80 - GET_LEVEL(ch, DRUID_LEVEL_IND));
     if (HasClass(ch, CLASS_PSI))
-	save = min(save, 80 - GET_LEVEL(ch, CLASS_PSI));
+	save = min(save, 80 - GET_LEVEL(ch, PSI_LEVEL_IND));
     if (HasClass(ch, CLASS_RANGER))
-	save = min(save, 70 - GET_LEVEL(ch, CLASS_RANGER));
+	save = min(save, 70 - GET_LEVEL(ch, RANGER_LEVEL_IND));
     if (HasClass(ch, CLASS_SHIFTER))
-	save = min(save, 75 - GET_LEVEL(ch, CLASS_SHIFTER));
+	save = min(save, 75 - GET_LEVEL(ch, SHIFTER_LEVEL_IND));
 
     return save;
 }
@@ -136,23 +136,23 @@ int saving_breath(struct char_data *ch)
     int save = 100;
 
     if (HasClass(ch, CLASS_MAGIC_USER))
-	save = min(save, 75 - (GET_LEVEL(ch, CLASS_MAGIC_USER) >> 1));
+	save = min(save, 75 - (GET_LEVEL(ch, MAGE_LEVEL_IND) >> 1));
     if (HasClass(ch, CLASS_CLERIC))
-	save = min(save, 75 - GET_LEVEL(ch, CLASS_CLERIC));
+	save = min(save, 75 - GET_LEVEL(ch, CLERIC_LEVEL_IND));
     if (HasClass(ch, CLASS_WARRIOR))
-	save = min(save, 70 - (3 * (GET_LEVEL(ch, CLASS_WARRIOR) >> 1)));
+	save = min(save, 70 - (3 * (GET_LEVEL(ch, WARRIOR_LEVEL_IND) >> 1)));
     if (HasClass(ch, CLASS_THIEF))
-	save = min(save, 75 - GET_LEVEL(ch, CLASS_THIEF));
+	save = min(save, 75 - GET_LEVEL(ch, THIEF_LEVEL_IND));
     if (HasClass(ch, CLASS_PALADIN))
-	save = min(save, 70 - (3 * (GET_LEVEL(ch, CLASS_PALADIN) >> 1)));
+	save = min(save, 70 - (3 * (GET_LEVEL(ch, PALADIN_LEVEL_IND) >> 1)));
     if (HasClass(ch, CLASS_DRUID))
-	save = min(save, 80 - (GET_LEVEL(ch, CLASS_DRUID) >> 1));
+	save = min(save, 80 - (GET_LEVEL(ch, DRUID_LEVEL_IND) >> 1));
     if (HasClass(ch, CLASS_PSI))
-	save = min(save, 80 - (GET_LEVEL(ch, CLASS_PSI) >> 1));
+	save = min(save, 80 - (GET_LEVEL(ch, PSI_LEVEL_IND) >> 1));
     if (HasClass(ch, CLASS_RANGER))
-	save = min(save, 70 - (3 * (GET_LEVEL(ch, CLASS_RANGER) >> 1)));
+	save = min(save, 70 - (3 * (GET_LEVEL(ch, RANGER_LEVEL_IND) >> 1)));
     if (HasClass(ch, CLASS_SHIFTER))
-	save = min(save, 75 - GET_LEVEL(ch, CLASS_SHIFTER));
+	save = min(save, 75 - GET_LEVEL(ch, SHIFTER_LEVEL_IND));
 
     return save;
 }
@@ -163,23 +163,23 @@ int saving_spell(struct char_data *ch)
     int save = 100;
 
     if (HasClass(ch, CLASS_MAGIC_USER))
-	save = min(save, 75 - (3 * (GET_LEVEL(ch, CLASS_MAGIC_USER) >> 1)));
+	save = min(save, 75 - (3 * (GET_LEVEL(ch, MAGE_LEVEL_IND) >> 1)));
     if (HasClass(ch, CLASS_CLERIC))
-	save = min(save, 75 - (3 * (GET_LEVEL(ch, CLASS_CLERIC) >> 1)));
+	save = min(save, 75 - (3 * (GET_LEVEL(ch, CLERIC_LEVEL_IND) >> 1)));
     if (HasClass(ch, CLASS_WARRIOR))
-	save = min(save, 75 - (GET_LEVEL(ch, CLASS_WARRIOR) >> 1));
+	save = min(save, 75 - (GET_LEVEL(ch, WARRIOR_LEVEL_IND) >> 1));
     if (HasClass(ch, CLASS_THIEF))
-	save = min(save, 75 - (GET_LEVEL(ch, CLASS_THIEF) >> 1));
+	save = min(save, 75 - (GET_LEVEL(ch, THIEF_LEVEL_IND) >> 1));
     if (HasClass(ch, CLASS_PALADIN))
-	save = min(save, 75 - GET_LEVEL(ch, CLASS_PALADIN));
+	save = min(save, 75 - GET_LEVEL(ch, PALADIN_LEVEL_IND));
     if (HasClass(ch, CLASS_DRUID))
-	save = min(save, 75 - (3 * (GET_LEVEL(ch, CLASS_DRUID) >> 1)));
+	save = min(save, 75 - (3 * (GET_LEVEL(ch, DRUID_LEVEL_IND) >> 1)));
     if (HasClass(ch, CLASS_PSI))
-	save = min(save, 75 - (3 * (GET_LEVEL(ch, CLASS_PSI) >> 1)));
+	save = min(save, 75 - (3 * (GET_LEVEL(ch, PSI_LEVEL_IND) >> 1)));
     if (HasClass(ch, CLASS_RANGER))
-	save = min(save, 75 - GET_LEVEL(ch, CLASS_RANGER));
+	save = min(save, 75 - GET_LEVEL(ch, RANGER_LEVEL_IND));
     if (HasClass(ch, CLASS_SHIFTER))
-	save = min(save, 75 - GET_LEVEL(ch, CLASS_SHIFTER));
+	save = min(save, 75 - GET_LEVEL(ch, SHIFTER_LEVEL_IND));
 
     return save;
 }
@@ -439,9 +439,6 @@ bool saves_spell(struct char_data *ch,
   
   /* Negative apply_saving_throw makes saving throw better! */
   save = ch->apply_saving_throw[save_type] * 2;
-
-  if (immune_type==IMM_CHARM || immune_type==IMM_HOLD)
-    save -= 2 * (GET_MAX_LEVEL(ch)/5);
 
   if (!IS_NPC(ch)) {
     /*
