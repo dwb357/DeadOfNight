@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/04/10 11:00:44 $
-*  $Revision: 1.127 $
+*  $Date: 2003/04/17 12:39:33 $
+*  $Revision: 1.128 $
 */
 
 #include "system.h"
@@ -19,6 +19,9 @@
 #endif
 #ifdef HAVE_TIME_H
 #include <time.h>
+#endif
+#ifdef NEED_CRYPT_H
+#include <crypt.h>
 #endif
 
 #include "structs.h"

@@ -2,8 +2,8 @@
  * Copr. 1994-7 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/08/10 10:03:17 $
-*  $Revision: 1.1 $
+*  $Date: 2002/08/12 12:56:38 $
+*  $Revision: 1.2 $
  */
 
 //
@@ -47,6 +47,7 @@
  * if some things are builtin or not..
  */
 #define NEED_STRDUP	0
+#define NEED_CRYPT_H    1
 
 #define MAX_OPEN_FILES	128
 

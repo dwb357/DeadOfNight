@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2003/03/10 02:25:15 $
-*  $Revision: 1.249 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 10:58:53 $
+*  $Revision: 1.250 $
 ************************************************************************* */
 
 #include "system.h"
@@ -22,6 +22,9 @@
 #include <sys/time.h>
 #ifdef HAVE_MALLOC_H
 #include <malloc.h>
+#endif
+#ifdef NEED_CRYPT_H
+#include <crypt.h>
 #endif
 
 #include "structs.h"
