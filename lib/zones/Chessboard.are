@@ -1,8 +1,8 @@
 #MOBILES
 #1106
 rook black chess~
-the black Rook~
-A black Rook stands here, prepared for battle.
+the black rook~
+A black rook stands here, prepared for battle.
 ~
 It reminds of you a stone golem, but quite a bit smaller.
 ~
@@ -18,10 +18,10 @@ F
 ~
 #1107
 knight black chess~
-the black Knight~
-There is a scraggly Knight dressed in black here.
+the black knight~
+There is a scraggly knight dressed in black here.
 ~
-This is most certainly not the black Knight of legendary fame.
+This is most certainly not the black knight of legendary fame.
 ~
 2 0 -500 A 0
 4 17 17 13 1d8+0
@@ -35,10 +35,10 @@ F
 ~
 #1108
 bishop black chess~
-the black Bishop~
-There is a Bishop dressed in black standing here.
+the black bishop~
+There is a bishop dressed in black standing here.
 ~
-Hmm, maybe it's an arch bishop.  Or an arch arch bishop.
+Hmm, maybe it's an archbishop.  Or an arch-archbishop.
 ~
 2 0 -500 A 0
 4 17 17 13 1d8+0
@@ -52,8 +52,8 @@ F
 ~
 #1109
 queen black chess~
-the black Queen~
-There is a Queen dressed in black standing here.
+the black queen~
+There is a queen dressed in black standing here.
 ~
 She looks rather fearsome.
 ~
@@ -71,10 +71,10 @@ F
 ~
 #1110
 king black chess~
-the black King~
+the black king~
 The King, Ruler of Darkness, is standing here.
 ~
-He is a far cry from the white haired wizened old man you might expect.
+He is a far cry from the white-haired, wizened old man you might expect.
 It looks as though he could put up a good fight.
 ~
 3 0 -1000 A 0
@@ -91,8 +91,8 @@ F
 ~
 #1111
 pawn black chess~
-the black Pawn~
-A statuesque black Pawn stands here.
+the black pawn~
+A statuesque black pawn stands here.
 ~
 Though this scrawny fighter is not an impressive sight, he is obedient to
 his master.
@@ -112,7 +112,7 @@ juggler jugglernaut~
 the jugglernaut~
 The jugglernaut is here, juggling madly.
 ~
-It is kind of large, some 10 yds in length, walking on several hundred 
+It is kind of large, some 10 yards in length, walking on several hundred 
 tiny legs.  It is metallic-looking, with large spots of corrosion marring
 its angular skin.  On its sides are large signs, written in a completely
 incomprehensible language.  On its top, a small eye cluster swivels back 
@@ -122,7 +122,7 @@ blur of objects.
 69 0 0 A 0
 5 16 16 20 1d8+1
 1000 500
--1 -1 1
+-1 -1 0
 P
 jugglernaut
 S
@@ -136,7 +136,7 @@ mutterfly butterfly fly~
 the mutterfly~
 An ugly butterfly-like thing is here, muttering about its problems.
 ~
-It is ugly, and unfriendly.
+It is ugly and unfriendly.
 ~
 68 0 -1000 L 0
 5 16 16 20 1d8+1
@@ -154,7 +154,7 @@ You hear angry muttering from nearby.
 ~
 #1114
 pawn white chess~
-the white Pawn~
+the white pawn~
 A statuesque white pawn stands here.
 ~
 Though this scrawny fighter is not an impressive sight, he is obedient to
@@ -172,8 +172,8 @@ F
 ~
 #1115
 rook white chess~
-the white Rook~
-A white Rook stands here, prepared for battle.
+the white rook~
+A white rook stands here, prepared for battle.
 ~
 It reminds of you a stone golem, but quite a bit smaller.  He matches the
 white marble quite nicely.
@@ -190,8 +190,8 @@ F
 ~
 #1116
 knight white chess~
-the white Knight~
-There is a scraggly Knight dressed in white here.
+the white knight~
+There is a scraggly knight dressed in white here.
 ~
 You're not so sure that you'd want *him* to come to your rescue.
 ~
@@ -207,10 +207,10 @@ F
 ~
 #1117
 bishop white chess~
-the white Bishop~
-There is a Bishop dressed in white standing here.
+the white bishop~
+There is a bishop dressed in white standing here.
 ~
-Hmm, maybe it's an arch bishop.  Or an arch arch bishop.
+Hmm, maybe it's an archbishop.  Or an arch-archbishop.
 ~
 2 0 500 A 0
 4 17 17 13 1d8+0
@@ -224,8 +224,8 @@ F
 ~
 #1118
 queen white chess~
-the white Queen~
-There is a Queen dressed in white standing here.
+the white queen~
+There is a queen dressed in white standing here.
 ~
 She looks rather fearsome.
 ~
@@ -243,8 +243,8 @@ F
 ~
 #1119
 king white chess~
-the white King~
-The King, Protector of the flame, is standing here.
+the white king~
+The King, Protector of the Flame, is standing here.
 ~
 He is a far cry from the white haired wizened old man you might expect.
 It looks as though he could put up a good fight.
@@ -266,12 +266,13 @@ jabberwocky~
 the jabberwocky~
 The jabberwocky stands here, prepared to maul you.
 ~
-It is big, and alien in appearance.  Probably not here for a cup of tea.
+It is big, and alien in appearance.  It is probably not here for a cup of
+tea.
 ~
 39 0 -900 L 0
 10 11 11 10d8+41 1d8+6
 -1 2000 5000 13
--1 -1 1
+-1 -1 0
 The jabberwocky burbles.
 ~
 You hear a burbling sound.
@@ -349,7 +350,7 @@ F
 #1124
 elf~
 the delivery elf~
-An elf is here, making deliveries for the Market Place bakery.
+An elf is here, making deliveries for the Market Place Bakery.
 ~
 He's just your everyday kind of elf.
 ~
@@ -387,8 +388,8 @@ sisyphus~
 Sisyphus~
 Sisyphus of Corinth stands here, guarding the gate.
 ~
-The once tyrannical King of Corinth has been consigned to barring
-unqualified characters from entering the Tower.  A Sisyphean task indeed.
+The once tyrannical cing of Corinth has been consigned to barring
+unqualified characters from entering the tower.  A Sisyphean task indeed.
 ~
 3 0 1000 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -586,7 +587,7 @@ S
 A White Square~
   You are standing on a gleaming white marble plaza.  This is the
 northwest corner of a slime mold factory.  Malodorous toxic fumes assault
-your sense of smell.  Toxic mushrooms and half empty beer barrels are
+your sense of smell.  Toxic mushrooms and half-empty beer barrels are
 strewn about. 
 ~
 8 524296 1
@@ -610,8 +611,8 @@ S
 A Black Square~
   You are standing on a gleaming black marble plaza.  This is the
 northeast corner of a slime mold factory.  There is a large vat of slime
-bubbling juice here.  You can feel your appetite wilting away as an Oil
-Beast tosses some rotting corpses and poisonous mushrooms into the vat. 
+bubbling juice here.  You can feel your appetite wilting away as an oil
+beast tosses some rotting corpses and poisonous mushrooms into the vat. 
 ~
 8 524296 1
 D2
@@ -700,7 +701,7 @@ S
 #1117
 A White Square~
   You are standing on a gleaming white marble plaza.  Ornate patterns of
-inlaid gold and silver in the marble glitter in the light.  Sure is
+inlaid gold and silver in the marble glitter in the light.  It sure is
 filthy here! 
 ~
 8 524296 1
@@ -785,7 +786,7 @@ S
 A Black Square~
   You are standing on a gleaming black marble plaza.  This is the
 southwest corner of a slime mold factory.  Some molds have been stacked
-here ready for shipment.  You involuntarily hold your breath. 
+here, ready for shipment. 
 ~
 8 524296 1
 D0
@@ -812,8 +813,8 @@ S
 #1121
 A White Square~
   You are standing on a gleaming white marble plaza.  This is the
-southeast corner of a slime mold factory.  Rotting corpses and half dried
-slime molds litter the floor.  Oil Beasts slither about, leaving shiny
+southeast corner of a slime mold factory.  Rotting corpses and half-dried
+slime molds litter the floor.  Oil beasts slither about, leaving shiny
 trails of ooze behind them. 
 ~
 8 524296 1
@@ -1826,7 +1827,7 @@ S
 A White Square~
   You are standing on a gleaming white marble plaza.  Ornate patterns of
 inlaid gold and silver in the marble glitter in the light.  The plaza has
-a large white gladioli painted on it. 
+large white gladioli painted on it. 
 ~
 8 524296 1
 D0
@@ -1910,7 +1911,7 @@ S
 A Black Square~
   You are standing on a gleaming black marble plaza.  Ornate patterns of
 inlaid gold and silver in the marble glitter in the light.  The plaza is
-wet, and you can see your reflection in the floor. 
+wet and you can see your reflection in the floor. 
 ~
 8 524296 1
 D0
@@ -1932,7 +1933,7 @@ S
 #1162
 A Black Square~
   You are standing on a gleaming black marble plaza.  This is the
-southwest corner of a bread factory.  You see a large clay oven watched
+southwest corner of a bread factory.  You see a large, clay oven watched
 carefully by frantic elves.  The smell of bread is overpowering. 
 ~
 8 524296 1
@@ -2111,10 +2112,10 @@ The plaza continues onward.
 S
 #1170
 Lair of the Jabberwocky~
-  It is dark and muggy in here.  The walls have a dim luminescent blue
-glow, but the room itself seems to absorb the light.  From somewhere in
+  It is dark and muggy in here.  The walls have a dim, luminescent, blue
+glow but the room itself seems to absorb the light.  From somewhere in
 here you hear water dripping, and what might be the sound of a monster
-breathing.  A debris covered slope allows you return upwards to the
+breathing.  A debris-covered slope allows you return upwards to the
 surface. 
 ~
 8 13 2
@@ -2126,7 +2127,7 @@ You see an opening in the plaza floor above you.
 S
 #1171
 Tempietto~
-  You are in a small circular chapel.  There is a dome above you with
+  You are in a small, circular chapel.  There is a dome above you with
 colorful frescoes on it depicting robed clerics driving back the warriors
 of evil with a wall of flame.  The walls have ornately carved niches
 occupied by small statues of ancient saints.  The plaza is to the north. 

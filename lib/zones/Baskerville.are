@@ -34,11 +34,11 @@ F
 You hear a howling in the distance.
 ~
 #11639
-guy guard~
+man guard~
 a guard~
 A guard is on guard here.
 ~
-A nice guy when off duty.
+He's a nice guy when off duty.
 ~
 66 516 -1000 A 6
 70 -20 -20 70d8+3439 7d8+39
@@ -77,7 +77,7 @@ F
 #11637
 studded collar~
 a studded collar~
-A studded collar lays here.
+A studded collar lies here.
 ~
 ~
 9 33554432 4101 268435563
@@ -94,7 +94,7 @@ L
 #11638
 large razor~
 a large razor~
-A large razor lays here.
+A large razor lies here.
 ~
 ~
 5 33554496 8193 268435707
@@ -152,8 +152,9 @@ L
 #ROOMS
 #11637
 Baskerville's Office~
-This is where Baskerville decides whom to send his hounds after.  You
-tremble at the thought of those evil creatures on your trail.
+  This is where Baskerville decides who to send his hounds after.  The
+thought of those evil creatures at hunt could make even a brave man
+tremble.
 ~
 0 8 0
 D2
@@ -163,8 +164,9 @@ D2
 S
 #11638
 Baskerville's Foyer~
-To the north is the entrance to Baskerville's office.  There are several
-chairs here, although you have no idea who would want to see this man.
+  To the north is the entrance to Baskerville's office.  There are
+several chairs here, although you have no idea who would want to see this
+man.
 ~
 0 8 0
 D0
@@ -178,8 +180,8 @@ D2
 S
 #11639
 Guard Post~
-To the north you see a steel girded door.  Two alert sentinels stand to
-either side of the door, their hounds sitting faithfully at their sides.
+  To the north you see a steel girded door.  Here is where Baskerville's
+guards are often stationed, their well-trained dogs waiting at heel.
 ~
 0 1 0
 D0
@@ -193,8 +195,8 @@ D2
 S
 #11640
 Kennel Exit~
-This is the exit to the kennel.  The door is closed, but not locked. 
-Once past this door the hounds will not pursue you.
+  This is the exit to the kennel.  The door is never locked.  Once past
+this door the hounds will not pursue you.
 ~
 0 1 0
 D0
@@ -208,8 +210,8 @@ D2
 S
 #11641
 Baskerville's Kennel~
-You stand in the middle of Baskerville's kennel.  This is where he keeps
-his feared and famed hounds.  You hear a terrible howling in the
+  You stand in the middle of Baskerville's kennel.  This is where he
+keeps his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
 0 1 0
@@ -224,8 +226,8 @@ D1
 S
 #11642
 Baskerville's Kennel~
-You stand in the middle of Baskerville's kennel.  This is where he keeps
-his feared and famed hounds.  You hear a terrible howling in the
+  You stand in the middle of Baskerville's kennel.  This is where he
+keeps his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
 0 1 0
@@ -244,8 +246,8 @@ D2
 S
 #11643
 Baskerville's Kennel~
-You stand in the middle of Baskerville's kennel.  This is where he keeps
-his feared and famed hounds.  You hear a terrible howling in the
+  You stand in the middle of Baskerville's kennel.  This is where he
+keeps his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
 0 1 0
@@ -260,8 +262,8 @@ D1
 S
 #11644
 Baskerville's Kennel~
-You stand in the middle of Baskerville's kennel.  This is where he keeps
-his feared and famed hounds.  You hear a terrible howling in the
+  You stand in the middle of Baskerville's kennel.  This is where he
+keeps his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
 0 1 0
@@ -276,8 +278,8 @@ D3
 S
 #11645
 Baskerville's Kennel~
-You stand in the middle of Baskerville's kennel.  This is where he keeps
-his feared and famed hounds.  You hear a terrible howling in the
+  You stand in the middle of Baskerville's kennel.  This is where he
+keeps his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
 0 1 0
@@ -296,8 +298,8 @@ D3
 S
 #11646
 Baskerville's Kennel~
-You stand in the middle of Baskerville's kennel.  This is where he keeps
-his feared and famed hounds.  You hear a terrible howling in the
+  You stand in the middle of Baskerville's kennel.  This is where he
+keeps his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
 0 1 0
@@ -312,8 +314,8 @@ D3
 S
 #11647
 Baskerville's Kennel~
-You stand in the middle of Baskerville's kennel.  This is where he keeps
-his feared and famed hounds.  You hear a terrible howling in the
+  You stand in the middle of Baskerville's kennel.  This is where he
+keeps his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
 0 1 0
@@ -336,8 +338,8 @@ D0
 S
 #11648
 Baskerville's Kennel~
-You stand in the middle of Baskerville's kennel.  This is where he keeps
-his feared and famed hounds.  You hear a terrible howling in the
+  You stand in the middle of Baskerville's kennel.  This is where he
+keeps his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
 0 1 0
@@ -360,8 +362,8 @@ D3
 S
 #11649
 Baskerville's Kennel~
-You stand in the middle of Baskerville's kennel.  This is where he keeps
-his feared and famed hounds.  You hear a terrible howling in the
+  You stand in the middle of Baskerville's kennel.  This is where he
+keeps his feared and famed hounds.  You hear a terrible howling in the
 not-so-distant distance.
 ~
 0 1 0
@@ -383,9 +385,9 @@ D1
 0 0 11646
 S
 #11650
-Turn in the corridor~
-As you peer around the corner, you see a door guarded by several large
-dogs.  They seem to be waiting for you to come around the corner.
+Turn in the Corridor~
+  As you peer around the corner, you see a steel door.  Be careful that
+you aren't surprised by waiting hounds!
 ~
 0 1 0
 D0
@@ -399,9 +401,9 @@ D3
 S
 #11651
 Kennel Entrance~
-Before you is a wooden door.  Beyond it you can hear a muted baying.  You
-do not have much time to examine the door before you are attacked by the
-guards.
+  Before you is a wooden door.  Beyond it you can hear a muted baying. 
+You may not have much time to examine the door before you are attacked by
+the guards.
 ~
 0 9 0
 D0
@@ -415,8 +417,8 @@ D2
 S
 #11652
 Stone Corridor~
-You are walking down a long stone corridor.  Eerily, your footsteps make
-no noise.  The air smells heavily of dog.
+  You are walking down a long stone corridor.  Eerily, your footsteps
+make no noise.  The air smells heavily of dog.
 ~
 0 9 0
 D1
@@ -430,9 +432,9 @@ D3
 S
 #11653
 Unadorned Wall~
-A strange wall is directly to your west.  There seems to be no reason for
-its existence, yet it is here.  You catch a faint hint of a foul odor,
-but cannot place it.
+  A strange wall is directly to your west.  There seems to be no reason
+for its existence, yet it is here.  You catch a faint hint of a foul
+odor, but cannot place it.
 ~
 0 0 0
 D1
@@ -445,7 +447,8 @@ D3
 0 0 4670
 E
 wall strange~
-There seems to be a rectangular crack on the wall, closely resembling a door.
+  There seems to be a rectangular crack on the wall, closely resembling a
+door.
 ~
 S
 #LAYOUT

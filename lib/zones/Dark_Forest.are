@@ -9,7 +9,7 @@ You look at a black owl.  His eyes glow yellow in the dark.
 72 33554432 -1000 A 1
 17 4 4 17d8+166 2d8+8
 -1 0 132990 10
-7 7 0
+7 7 1
 S
 
 ~
@@ -21,12 +21,12 @@ dark bear~
 an evil bear~
 A huge black bear growls at you.
 ~
-You see a 6 foot tall black bear and boy does he look mad.
+You see a six-foot-tall black bear - and boy does he look mad.
 ~
 96 2097152 -1000 A 2
 26 -5 -5 26d8+432 3d8+13
 -1 0 209021 13
-7 7 0
+7 7 1
 S
 
 ~
@@ -61,7 +61,7 @@ back and forth as he growls.
 104 0 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
 -1 0 324212 13
-7 7 0
+7 7 1
 S
 
 ~
@@ -73,13 +73,13 @@ dark deer buck~
 A large buck~
 A large deer trots about.
 ~
-You look at a big deer.  His antlers must be 2 ft across with 15 or 20
-spikes on them.  He grunts at you when he sees you.
+You look at a big deer.  His antlers must be two feet across with fifteen
+or twenty spikes on them.  He grunts at you when he sees you.
 ~
 72 0 -1000 A 1
 17 4 4 17d8+166 2d8+8
 -1 0 254902 14
-7 7 0
+7 7 1
 S
 
 ~
@@ -97,7 +97,7 @@ you can really see are a bunch of teeth.
 72 0 -1000 A 1
 15 6 6 15d8+123 2d8+6
 -1 0 154094 13
-7 7 0
+7 7 1
 S
 
 ~
@@ -109,13 +109,13 @@ dark snake~
 a large snake~
 A large snake slithers about the tree.
 ~
-You see a very large snake.  His 15 ft long body winds its way through
-the tree branches.
+You see a very large snake.  His fifteen-foot-long body winds its way
+through the tree branches.
 ~
 72 524288 -1000 A 1
 20 1 1 20d8+241 2d8+11
 -1 0 321349 13
-7 7 0
+7 7 1
 S
 
 ~
@@ -133,7 +133,7 @@ woods.
 72 0 -1000 A 1
 20 1 1 20d8+241 2d8+11
 -1 0 346432 13
-7 7 0
+7 7 1
 S
 
 ~
@@ -143,7 +143,7 @@ F
 #1008
 dark aardvark~
 an odd looking animal~
-An odd looking animal, maybe it's an aardvark, sits on a rock.
+An odd looking animal, maybe an aardvark, sits on a rock.
 ~
 You see a small critter with lots of scales.
 ~
@@ -168,7 +168,7 @@ rip you in two.
 42 0 -1000 A 2
 24 -3 -3 24d8+363 3d8+11
 -1 0 450909 10
-7 7 0
+7 7 1
 S
 
 ~
@@ -185,7 +185,7 @@ You look at a nice little mouse.  He looks so cute!
 72 0 -1000 A 1
 18 3 3 18d8+190 2d8+9
 -1 0 345673 15
-7 7 0
+7 7 1
 S
 
 ~
@@ -213,7 +213,7 @@ F
 #ROOMS
 #1000
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -228,7 +228,7 @@ D2
 S
 #1001
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -251,7 +251,7 @@ D3
 S
 #1002
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -274,7 +274,7 @@ D3
 S
 #1003
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -297,7 +297,7 @@ D3
 S
 #1004
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -320,7 +320,7 @@ D3
 S
 #1005
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -343,7 +343,7 @@ D3
 S
 #1006
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -366,7 +366,7 @@ D3
 S
 #1007
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -389,7 +389,7 @@ D3
 S
 #1008
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -412,7 +412,7 @@ D3
 S
 #1009
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -435,7 +435,7 @@ D3
 S
 #1010
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -458,7 +458,7 @@ D3
 S
 #1011
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -480,8 +480,8 @@ D3
 0 0 1013
 S
 #1012
-The clearing~
-You've stumbled upon a clearing in the forest.
+The Clearing~
+  You've stumbled upon a clearing in the forest.
 ~
 0 1 3
 D0
@@ -491,7 +491,7 @@ D0
 S
 #1013
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -514,7 +514,7 @@ D3
 S
 #1014
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -537,7 +537,7 @@ D3
 S
 #1015
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -564,8 +564,8 @@ D4
 S
 #1016
 The Old Oak Tree~
-You've climbed up into an old oak tree.  Maybe you can see the end of the
-forest from here?
+  You've climbed up into an old oak tree.  Maybe you can see the end of
+the forest from here?
 ~
 0 1 3
 D4
@@ -579,8 +579,8 @@ D5
 S
 #1017
 The Old Oak Tree~
-You climb higher in hopes that you'll be able to get out of this infernal
-forest.
+  You climb higher in hopes that you'll be able to get out of this
+infernal forest.
 ~
 0 1 3
 D1
@@ -597,8 +597,8 @@ D5
 0 0 1016
 S
 #1018
-Out on a limb~
-You slide out onto a limb.  Are you sure it'll hold your weight?
+Out on a Limb~
+  You slide out onto a limb.  Are you sure it'll hold your weight?
 ~
 0 1 3
 D3
@@ -607,9 +607,9 @@ D3
 0 0 1017
 S
 #1019
-The Top of The Tree~
-You've reached the top of the tree.  Maybe now you can see the end of the
-forest.  That is if that bird doesn't feed you to his young.
+The Top of the Tree~
+  You've reached the top of the tree.  Maybe now you can see the end of
+the forest.  That is, if that bird doesn't feed you to his young.
 ~
 0 1 3
 D5
@@ -619,7 +619,7 @@ D5
 S
 #1020
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -642,7 +642,7 @@ D3
 S
 #1021
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -669,7 +669,7 @@ D5
 S
 #1022
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -692,7 +692,7 @@ D3
 S
 #1023
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -714,8 +714,8 @@ D3
 0 0 1020
 S
 #1024
-A dark hole~
-You've crawled into a dark hole.  It smells like some sort of den.
+A Dark Hole~
+  You've crawled into a dark hole.  It smells like some sort of den.
 ~
 0 1 3
 D4
@@ -725,7 +725,7 @@ D4
 S
 #1025
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -748,7 +748,7 @@ D3
 S
 #1026
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -771,7 +771,7 @@ D3
 S
 #1027
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -794,7 +794,7 @@ D3
 S
 #1028
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
@@ -817,7 +817,7 @@ D3
 S
 #1029
 The Dark Forest~
-You've entered a deep dark forest.  All the trees look the same and you
+  You've entered a deep dark forest.  All the trees look the same and you
 get a creepy feeling that you should turn around while you can.
 ~
 0 1 3
