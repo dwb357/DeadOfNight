@@ -1551,7 +1551,7 @@ happen to you.  You notice all the strange plants that grow around you,
 and one in particular catches your attention.  The fabled Kiwi Tree grows
 only here, perhaps you would be allowed to munch on a kiwi.
 ~
-0 33352 0
+0 33368 0
 D0
 ~
 ~
@@ -1560,10 +1560,22 @@ D1
 ~
 ~
 0 0 7688
+D2
+~
+~
+0 0 7698
 D3
 ~
 ~
 0 0 7694
+D4
+~
+~
+0 0 7696
+D5
+~
+~
+0 0 7695
 S
 #7688
 Potions and Stuff~
@@ -1658,6 +1670,67 @@ D1
 0 0 7687
 P
 bank
+S
+#7695
+Moon Crater~
+This natural crater was formed by a piece of the moon falling, and
+striking the earth.  It forms a perfect hemisphere, lined entirely with
+silver.  You notice, on closer inspection, many runes adorning the
+lining.  Maybe in time, you might decipher them.
+~
+0 584 0
+D4
+~
+~
+0 0 7687
+E
+rune runes~
+The meaning of the runes becomes obvious as you inspect them.  This place
+will survive even the moon striking the Earth.
+~
+S
+#7696
+Moonlight Inn~
+This inn is really a small hut.  As you look around, you notice this
+doesn't resemble the island on which you landed.  You begin to wonder
+just how far you walked underground.
+~
+0 584 0
+D0
+~
+~
+0 0 7697
+D5
+~
+~
+0 0 7687
+S
+#7697
+Garden of the Stonehand~
+You enter the garden, and immediately notice the large stonehand.  It is
+rumored that this came about from a god frozen in stone for his crimes
+against Bannor, in another realm.  His pennance has been to shade the
+repair man.
+~
+0 576 0
+D2
+~
+~
+0 0 7696
+S
+#7698
+Nightbreak Cafe~
+As you enter this cafe, you realize it can only be Nightbreak.  It is
+finely decorated, however you notice a giant wierdo, drinking jugs of
+coffee.  You quickly realize that this must be another of Bannors family. 
+After all, who else would work these hours?  Well, only the insane, you
+suppose.
+~
+0 584 0
+D0
+~
+~
+0 0 7687
 S
 #MOBILES
 #7600
@@ -1980,6 +2053,54 @@ P
 generic_cleric
 P
 shop_keeper
+#7624
+lunarians repair tree giant~
+an arboreal repair guy~
+A giant animated tree wanders about.
+~
+You look at this tree and notice that it is alive.  He seems to be
+repairing some armor.  You see bursts of green light as he concentrates
+intensely on working the dings and dents out of some armor.  Bannor must
+have some druidic lore to craft such a servant!
+~
+10 0 0 A 4
+50 -29 -29 50d8+1721 5d8+28
+-1 1500 1300000 48
+7 7 4 0 0 1
+P
+RepairGuy
+P
+generic_warrior
+#7625
+lunarians shopkeeper kimdo~
+Kimdo~
+An jittery man stands before you, reaking of coffee.
+~
+This tall, thin man has green hair, and orange eyes.  You think briefly,
+but decide against questioning Bannors family members.  You notice he
+drinks an incredible amount of coffee, and wonder if he makes any money
+in this business.
+~
+10 0 0 A 2
+20 1 1 20d8+241 2d8+11
+0 130000
+7 7 0
+P
+shop_keeper
+#7626
+lunarians receptionist~
+receptionist~
+A hyperactive innkeeper fiddles with a picture on the wall.
+~
+This is your run of the mill receptionist, well, almost.  He seems to be
+incredibly hyperactive.
+~
+10 0 0 A 2
+25 -4 -4 25d8+396 3d8+12
+1500 160000
+7 7 1
+P
+receptionist
 #7661
 black hand thief guard~
 A Thief Guard~
@@ -2559,7 +2680,7 @@ This potion looks to contain the very essence of light itself.
 ~
 10 81 16385 0
 20 36 0 0
-1 12500 0
+1 37500 0
 #7646
 lunarians diana touch cure critic potion~
 a phial containing the touch of Diana~
@@ -2586,7 +2707,7 @@ A potion sits here, looking to be trapped moonbeams.
 ~
 10 81 16385 0
 20 94 0 0
-1 12500 0
+1 25000 0
 #7649
 mystics key vault~
 a mystical key~
@@ -2651,6 +2772,15 @@ use~
 10 0 16385 0
 20 94 0 0
 1 6800 0
+#7656
+lunarians coffee jug~
+jug of coffee~
+A small jug full of a hot, brown liquid sits here.
+~
+use~
+17 0 1 0
+5 5 12 0
+10 150 0
 #ZONE
 #1
 Clan Halls~
@@ -2769,6 +2899,14 @@ G 3 7646 1000 7623	; cure critic potion
 G 4 7647 50 7623	; fly potion
 G 5 7648 25 7623	; true sight potion
 G 6 7617 1000 7623	; scroll of recall
+M 0 7625 1 7698		; shopkeeper kimdo
+G 1 7656 1000 7625	; coffee jug
+G 2 7617 1000 7625	; scroll of recall
+G 3 7646 1000 7625	; cure critic potion
+G 4 7647 50 7625	; fly potion
+G 5 7645 25 7625	; sanc potion
+M 0 7624 1 7697		; repair guy
+M 0 7626 1 7696		; receptionist
 * All Done, All Through
 S
 #SHOPS
@@ -2919,7 +3057,7 @@ Thanks.~
 0
 #7623
 7644
-7645
+0
 7646
 7647
 7648
@@ -2944,5 +3082,34 @@ It's been a pleasure doing business with you.~
 7688
 6
 21
+0
+0
+#7625
+7656
+7617
+7646
+7647
+7648
+0.8
+1
+19
+2
+10
+0
+0
+You want what?!?~
+I suppose you're going to make that for me, right?~
+I don't buy such garbage!~
+Sorry man, if only I could afford it!~
+What are you going to pay me with, labour?~
+Thank you, come again!~
+Thank you, come again!~
+0
+0
+7625
+0
+7698
+21
+8
 0
 0
