@@ -1351,81 +1351,6 @@ with him.
 8 8 1
 P
 generic_paladin
-#1238
-bounty hunter pkill 10~
-a bounty hunter~
-A disreputable bounty hunter is here, scanning faces all around him.
-~
-What do you expect?  He's battle scarred and war torn.
-~
-1 128 500 A 0
-10 12 12 80 2d2+6
-2000 5000
-8 8 1
-P
-bounty_hunter
-P
-generic_warrior
-#1239
-bounty hunter pkill 20~
-a bounty hunter~
-A bounty hunter is here, scanning faces all around him.
-~
-What do you expect?  He's battle scarred and war torn.
-~
-1 128 500 A 1
-20 4 4 320 3d3+12
-4000 55000
-8 8 1
-P
-bounty_hunter
-P
-generic_warrior
-#1240
-bounty hunter pkill 30~
-a bounty hunter~
-A veteran bounty hunter is here, scanning faces all around him.
-~
-What do you expect?  He's battle scarred and war torn.
-~
-1 128 500 A 2
-30 -4 -4 720 4d4+18
-6000 110000
-8 8 1
-P
-bounty_hunter
-P
-generic_warrior
-#1241
-bounty hunter pkill 40~
-a bounty hunter~
-A reputable bounty hunter is here, scanning faces all around him.
-~
-What do you expect?  He's battle scarred and war torn.
-~
-1 128 500 A 2
-40 -12 -12 1280 5d5+24
-8000 220000
-8 8 1
-P
-bounty_hunter
-P
-generic_warrior
-#1242
-bounty hunter pkill 50~
-a bounty hunter~
-A famous bounty hunter is here, scanning faces all around him.
-~
-What do you expect?  He's battle scarred and war torn.
-~
-1 128 500 A 3
-50 -20 -20 2000 6d6+30
-10000 500000
-8 8 1
-P
-bounty_hunter
-P
-generic_warrior
 #OBJECTS
 #1204
 bow crossbow compression~
@@ -1947,11 +1872,6 @@ M 0 1205 1 1208		Mulac
 E 1 1249 0 17		Grand Plan
 M 0 1236 4 1208       Honor Ft sq
 O 0 1209 0 1208		Fountain at Temple Square
-M 0 1238 3 1228    Hunter
-M 0 1239 3 1228    Hunter
-M 0 1240 3 1228    Hunter
-M 0 1241 3 1228    Hunter
-M 0 1242 3 1228    Hunter
 M 0 1236 4 1236       Honor west gate
 M 0 1236 4 1237       Honor east gate
 M 0 1237 1 1217       Honor Mk sq

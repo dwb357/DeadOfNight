@@ -564,6 +564,158 @@ A glowing sprite lights up the room.
 7 7 5 0 281600 0
 P
 sugar_plum
+#446
+bounty hunter pkill 10~
+a bounty hunter~
+A disreputable bounty hunter is here, scanning faces all around him.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 500 A 0
+10 12 12 80 2d2+6
+2000 5000
+8 8 1
+P
+bounty_hunter
+P
+generic_warrior
+#447
+bounty hunter pkill 20~
+a bounty hunter~
+A bounty hunter is here, scanning faces all around him.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 500 A 1
+20 4 4 320 3d3+12
+4000 55000
+8 8 1
+P
+bounty_hunter
+P
+generic_warrior
+#448
+bounty hunter pkill 30~
+a bounty hunter~
+A veteran bounty hunter is here, scanning faces all around him.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 500 A 2
+30 -4 -4 720 4d4+18
+6000 110000
+8 8 1
+P
+bounty_hunter
+P
+generic_warrior
+#449
+bounty hunter pkill 40~
+a bounty hunter~
+A reputable bounty hunter is here, scanning faces all around him.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 500 A 2
+40 -12 -12 1280 5d5+24
+8000 220000
+8 8 1
+P
+bounty_hunter
+P
+generic_warrior
+#450
+bounty hunter pkill 50~
+a bounty hunter~
+A famous bounty hunter is here, scanning faces all around him.
+~
+What do you expect?  He's battle scarred and war torn.
+~
+1 128 500 A 3
+50 -20 -20 2000 6d6+30
+10000 500000
+8 8 1
+P
+bounty_hunter
+P
+generic_warrior
+#451
+bounty hunter pkill 60~
+a bounty hunter~
+A bounty hunter is here scanning faces.
+~
+He looks like he's fought and won many battles.
+~
+1 128 1000 A 3
+60 -39 -39 60d8+2507 6d8+33
+3410 0
+7 7 1
+P
+bounty_hunter
+P
+generic_warrior
+#452
+bounty hunter pkill 70~
+a bounty hunter~
+A large bounty hunter looks intently at you.
+~
+As you look at him you realize he is comparing your face against others
+that only he knows.  You hope he doesn't recognize you.
+~
+1 128 1000 A 6
+70 -49 -49 70d8+3439 7d8+39
+8933 600000
+7 7 1
+P
+bounty_hunter
+P
+generic_warrior
+#453
+bounty hunter pkill 80~
+a bounty hunter~
+A bounty hunter glares at you.~
+You look at a large man with scars on his face and hands.  He's obviously
+fought some difficult battles
+~
+1 128 1000 A 6
+80 -69 -69 90d8+5743 9d8+50
+12000 0
+7 7 1
+P
+bounty_hunter
+P
+generic_warrior
+#454
+bounty hunter pkill 90~
+a bounty hunter~
+A very successful bounty hunter stands here.
+~
+Now this guy looks like he gets the job done.  You're sure glad he's not
+after you.
+~
+1 128 1000 A 6
+90 -69 -69 90d8+5743 9d8+50
+12984 0
+7 7 1
+P
+bounty_hunter
+P
+generic_warrior
+#455
+bounty hunter pkill 100~
+a bounty hunter~
+The master hunter looks around for traces of the wanted.~
+This is the best of the best.  It's rumored that he has never failed to
+get the one he's hunted.
+~
+1 128 1000 A 6
+100 -79 -79 100d8+7115 10d8+55
+15000 0
+7 7 1
+P
+bounty_hunter
+P
+generic_warrior
 #OBJECTS
 #400
 board bulletin imp~
