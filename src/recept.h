@@ -3,20 +3,30 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Date: 1995/10/08 06:10:00 $
+*  $Revision: 1.3 $
 */
 
 #ifndef DB_H
 #include "db.h"
 #endif
 
+typedef struct 
+{
+  int	in_room;
+  int	normal;
+  int	limited;
+} rent_info_t;
+
 struct char_data* LoadChar(struct char_data* ch, const char* name, int parts);
 int SaveChar(struct char_data* recept, struct char_data* ch,
 	     int in_room, int get_offer);
 int OfferChar(struct char_data* recept, struct char_data* ch,
-	      struct obj_cost*, int in_room, int noisy);
+	      struct obj_cost*, int in_room, int noisy, 
+	      rent_info_t* rate = 0);
 int ChargeRent(struct char_data* ch);
 void drop_unrented(struct char_data* ch);
 
 #endif
+
+

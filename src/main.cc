@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:12 $
-*  $Revision: 1.19 $
+*  $Date: 1997/06/25 06:21:57 $
+*  $Revision: 1.21 $
 */
 
 #include "config.h"
@@ -450,8 +450,9 @@ void game_loop(int s)
 	EACH_DESCRIPTOR(d_iter, point)
 	{
 	    ring_log(0, "check line from %s\n", STATE_NAME(point));
-	    if ((point->connected >= 0) && (--point->wait <= 0) &&
-		get_from_q(&point->input, comm, sizeof(comm)))
+	    if(((--point->wait <= 0) &&
+		get_from_q(&point->input, comm, sizeof(comm))) ||
+	       (point->connected < 0))
 	    {
 		if (point->character && point->connected == CON_PLAYING &&
 		    point->character->was_in_room != NOWHERE)

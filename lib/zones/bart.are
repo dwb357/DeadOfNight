@@ -561,7 +561,7 @@ D1
 east vault~
 57 7900 7934
 P
-house
+house bart -norent
 S
 #7934
 Vault~

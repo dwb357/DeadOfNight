@@ -6,9 +6,9 @@
 #endif
 
 /*
-*  $Author: dwb $
-*  $Date: 1997/07/25 20:40:42 $
-*  $Revision: 1.28 $
+*  $Author: egreen $
+*  $Date: 1997/08/22 04:08:52 $
+*  $Revision: 1.29 $
 */
 
 /*  structures */
@@ -251,8 +251,6 @@ int pawnshop(struct room_data* targ,  struct char_data* ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int womb(struct room_data* targ,  struct char_data* ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-int rent_house(struct room_data* targ,  struct char_data *ch,
-	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int room_saver(struct room_data* targ,  struct char_data* ch,
 	     OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int diablo_gate(struct room_data* targ,  struct char_data* ch,

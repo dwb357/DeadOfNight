@@ -3,9 +3,9 @@
 *  Usage: Procedures assigning function pointers.                         *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1997/08/13 03:30:33 $
-*  $Revision: 1.45 $
+*  $Author: egreen $
+*  $Date: 1997/08/22 04:08:52 $
+*  $Revision: 1.46 $
 **************************************************************************/
 
 #include "config.h"
@@ -184,14 +184,13 @@ struct room_proc_assoc
 room_proc_associations[] =
 {
     MAKE_PROC(Donation, interestCommand),
-    MAKE_PROC(House, interestCommand),
+    MAKE_PROC(House, interestCommand | interestInit),
     MAKE_PROC(bank, interestCommand),
     MAKE_PROC(diablo_gate, interestHuh),
     MAKE_PROC(dump, interestCommand | interestLeft),
     MAKE_PROC(pawnshop, interestCommand),
     MAKE_PROC(pet_shops, interestCommand),
     MAKE_PROC(pray_for_items, interestCommand),
-    MAKE_PROC(rent_house, interestCommand),
     MAKE_PROC(room_saver, interestDropped | interestPicked | interestDelete | interestCreate),
     MAKE_PROC(womb, interestCommand | interestHuh | interestEnter | interestCreate | interestLeft),
     MAKE_PROC(lunar_boat, interestInit | interestCommand)

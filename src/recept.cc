@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1997/06/25 06:21:59 $
-*  $Revision: 1.30 $
+*  $Author: egreen $
+*  $Date: 1997/06/29 22:15:41 $
+*  $Revision: 1.31 $
 */
 
 #include "config.h"
@@ -52,13 +52,6 @@ int House(struct room_data* rp, struct char_data *ch,
 int receptionist(struct char_data* targ, struct char_data *ch,
 		 OccurType type, int cmd, const void *arg, SpecialProc *sp);
 static void drop_unrented_obj(struct char_data* ch, struct obj_data* obj);
-
-typedef struct 
-{
-  int	in_room;
-  int	normal;
-  int	limited;
-} rent_info_t;
 
 rent_info_t rent_info[] = 
 {
@@ -275,167 +268,251 @@ void add_obj_cost(struct char_data *ch, struct char_data *re,
 }
 
 int OfferChar(struct char_data* recep, struct char_data* ch,
-	      struct obj_cost* cost, int room, int noisy)
+	      struct obj_cost* cost, int room, int noisy,
+	      rent_info_t* ri)
 {
-  char buf[256];
-  int i, everything;
-  rent_info_t* ri;
+    char buf[256];
+    int i, everything;
   
-  cost->total_cost = 0;
-  cost->no_carried = 0;
-  cost->lims = 0;
+    cost->total_cost = 0;
+    cost->no_carried = 0;
+    cost->lims = 0;
 
-  for(ri = rent_info ; ri->in_room && (ri->in_room != room) ; ri++)
-    ;
+    if(!ri)
+	for(ri = rent_info ; ri->in_room && (ri->in_room != room) ; ri++)
+	    ;
   
-  for(i = 0 ; i < MAX_WEAR ; ++i)
-  {
-    if(ch->equipment[i])
-      add_obj_cost(ch, recep, ch->equipment[i], cost, ri->normal, ri->limited);
-  }
+    for(i = 0 ; i < MAX_WEAR ; ++i)
+    {
+	if(ch->equipment[i])
+	    add_obj_cost(ch, recep, ch->equipment[i], cost, 
+			 ri->normal, ri->limited);
+    }
     
-  if(ch->carrying)
-    add_obj_cost(ch, recep, ch->carrying, cost, ri->normal, ri->limited);
+    if(ch->carrying)
+	add_obj_cost(ch, recep, ch->carrying, cost, ri->normal, ri->limited);
     
-  if(recep)
-  {
-    sprintf(buf, "$n tells you 'Rent is now at %d%% for regular items, %d%% for limited items!'", ri->normal, ri->limited);
-    act(buf, FALSE, recep, 0, ch, TO_VICT);
-    sprintf(buf,
-	    "$n tells you 'It will cost you %d coins per day'\n\r"
-	    "$n tells you 'or %d to checkin for long-term storage'",
-	    cost->total_cost, cost->total_cost * LONG_TERM_MULT);
-    act(buf,FALSE,recep,0,ch,TO_VICT);
+    if(recep)
+    {
+	sprintf(buf, "$n tells you 'Rent is now at %d%% for regular items, %d%% for limited items!'", ri->normal, ri->limited);
+	act(buf, FALSE, recep, 0, ch, TO_VICT);
+	sprintf(buf,
+		"$n tells you 'It will cost you %d coins per day'\n\r"
+		"$n tells you 'or %d to checkin for long-term storage'",
+		cost->total_cost, cost->total_cost * LONG_TERM_MULT);
+	act(buf,FALSE,recep,0,ch,TO_VICT);
 
-    if(ri->limited > 0)
-	send_to_char("", ch);
-  }
+	if(ri->limited > 0)
+	    send_to_char("", ch);
+    }
     
-  ch->rent_cost = cost->total_cost;
+    ch->rent_cost = cost->total_cost;
     
-  everything = GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0);
-  if (cost->total_cost > everything)
-  {
-    if (!IS_GOD(ch))
+    everything = GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0);
+    if (cost->total_cost > everything)
     {
-      if(recep)
-	act("$n tells you 'Which I can see you can't afford'",
-	    FALSE,recep,0,ch,TO_VICT);
-      return 1;
+	if (!IS_GOD(ch))
+	{
+	    if(recep)
+		act("$n tells you 'Which I can see you can't afford'",
+		    FALSE,recep,0,ch,TO_VICT);
+	    return 1;
+	}
+	else
+	{
+	    if(recep)
+		act("$n tells you 'Well, since you're a God, I guess it's okay'",
+		    FALSE,recep,0,ch,TO_VICT);
+	    cost->total_cost = 0;
+	}
     }
-    else
+    
+    if (cost->no_carried > MAX_OBJ_SAVE)
     {
-      if(recep)
-	act("$n tells you 'Well, since you're a God, I guess it's okay'",
-	    FALSE,recep,0,ch,TO_VICT);
-      cost->total_cost = 0;
+	if (recep) {
+	    sprintf(buf,
+		    "$n tells you 'Sorry, but I can't store more than %d items.  You have %d items.",
+		    MAX_OBJ_SAVE, cost->no_carried);
+	    act(buf,FALSE,recep,0,ch,TO_VICT);
+	}
+	return 2;
     }
-  }
     
-  if (cost->no_carried > MAX_OBJ_SAVE)
-  {
-    if (recep) {
-      sprintf(buf,
-	      "$n tells you 'Sorry, but I can't store more than %d items.  You have %d items.",
-	      MAX_OBJ_SAVE, cost->no_carried);
-      act(buf,FALSE,recep,0,ch,TO_VICT);
-    }
-    return 2;
-  }
-    
-  return 0;
+    return 0;
 }
 
 /*
   house routine for saved items.
   */
-int private_rent(struct room_data *targ, struct char_data *ch,
-		 OccurType type, int cmd, void const *arg, SpecialProc *sp,
-		 bool charge) 
+class player_house 
 {
-    struct obj_cost cost;
+protected:
+    sstring_t*	mOwner;
+    enum house_flags {
+	bRentFree = 1
+    };
+    long	mFlags;
+    rent_info_t	mRate;
+    long	mRentLimit;
+    int		mLimitedLimit;
 
-    if(type != occurCommand)
-	return FALSE;
-    
-    if (IS_NPC(ch)) return(FALSE);
-  
-    /* if (cmd != rent) ignore */
-    if (cmd != 92)
-	return(FALSE);
-    
-    /*  verify the owner */
-    if (strncmp(GET_IDENT(ch), targ->name, 
-		strlen(GET_IDENT(ch)))) {
-	send_to_char("Sorry, you'll have to find your own house.\n\r",ch);
-	return(FALSE);
-    }
+public:
+    player_house(room_data* rp, char*& options = "")
+    {
+	char	arg[80];
 
-    if(IS_SET(ch->mob_act,ACT_IT))
-    {
-	send_to_char("You can not rent now!  Tag someone first!!\n\r", ch);
-	return TRUE;
-    }
-    
-    OfferChar(NULL, ch, &cost, targ->number, 0);
-    
-    if(!charge)
-    {
-	if (cost.lims > 22)
+	one_argument(rp->name, arg);
+	mOwner = ss_make(arg);
+	mFlags = 0;
+	mRate.normal = 0;
+	mRate.limited = 30;
+	mRentLimit = 1000000;
+	mLimitedLimit = 22;
+
+	while(*options)
 	{
-	    send_to_char("I'm sorry, but you have more than 22 \n\r", ch);
-	    send_to_char("limited items.  Due to hoarding problems\n\r", ch);
-	    send_to_char("I have been forced to restrict the houses\n\r", ch);
+	    options = one_argument(options, arg);
+	    if(*arg == '-')
+	    {
+		if(!strcmp(arg, "-norent"))
+		    mFlags |= bRentFree;
+		else if(!strcmp(arg, "-rate"))
+		{
+		    mRate.normal = strtol(options, &options, 10);
+		    mRate.limited = strtol(options + 1, &options, 10);
+		}
+		else if(!strcmp(arg, "-rentcap"))
+		    mRentLimit = strtol(options, &options, 10);
+		else if(!strcmp(arg, "-limitcap"))
+		    mLimitedLimit = strtol(options, &options, 10);
+		else
+		{
+		    print_log("Unknown player_house arg: %s", arg);
+		    break;
+		}
+	    }
+	    else
+	    {
+		if(mOwner)
+		    ss_free(mOwner);
+		mOwner = ss_make(arg);
+	    }
+	}
+    }
+
+    virtual ~player_house(void)
+    {
+	if(mOwner)
+	    ss_free(mOwner);
+    }
+
+    virtual bool handle_occur(struct room_data *targ, struct char_data* ch,
+			      OccurType type, int cmd, const void *arg,
+			      SpecialProc *sp)
+    {
+	if(type == occurCommand)
+	    return do_command(targ, ch, type, cmd, arg, sp);
+	    
+	return false;
+    }
+
+    virtual bool do_command(struct room_data *targ, 
+			    struct char_data *ch,
+			    OccurType type,
+			    int cmd,
+			    void const *arg,
+			    SpecialProc *sp)
+    {
+	struct obj_cost cost;
+
+	// if (cmd != rent) ignore
+	if(cmd != 92)
+	    return(FALSE);
+    
+	// at least make 'em return first
+	if(IS_NPC(ch))
+	{
+	    send_to_char("Mobs can't rent!\n\r", ch);
+	    return(FALSE);
+	}
+
+	// verify the owner
+	if(!ss_match(mOwner, ch->name, 1))
+	{
+	    send_to_char("Sorry, you'll have to find your own house.\n\r",ch);
+	    return(FALSE);
+	}
+
+	// can't rent while you're tagged
+	if(IS_SET(ch->mob_act, ACT_IT))
+	{
+	    send_to_char("You can not rent now!  Tag someone first!!\n\r", ch);
 	    return TRUE;
 	}
 
-	if (cost.total_cost > 1000000)
+	// figure out how much it'll be
+	OfferChar(NULL, ch, &cost, targ->number, 0, &mRate);
+    
+	if(mFlags & bRentFree)
 	{
-	    send_to_char("Only 1.0 million coins rent is free\n\r", ch);
-	    cost.total_cost -= 1000000;
+	    if (cost.lims > mLimitedLimit)
+	    {
+		send_to_char("I'm sorry, but you have more than 22 \n\r", ch);
+		send_to_char("limited items.  Due to hoarding problems\n\r", ch);
+		send_to_char("I have been forced to restrict the houses\n\r", ch);
+		return TRUE;
+	    }
+
+	    if (cost.total_cost > mRentLimit)
+	    {
+		send_to_char("Only 1.0 million coins rent is free\n\r", ch);
+		cost.total_cost -= 1000000;
+		print_ch(ch, "It will cost you %d coins per day\n\r",
+			 cost.total_cost);
+	    }
+	    else
+		cost.total_cost = 0;
+	}
+	else
+	{
 	    print_ch(ch, "It will cost you %d coins per day\n\r",
 		     cost.total_cost);
 	}
-	else
-	    cost.total_cost = 0;
-    }
-    else
-    {
-	print_ch(ch, "It will cost you %d coins per day\n\r",
-		 cost.total_cost);
-    }
 
-    ch->rent_cost = cost.total_cost;
+	ch->rent_cost = cost.total_cost;
     
-    ch->hometown = ch->in_room;
+	ch->hometown = ch->in_room;
     
-    if(SaveChar(NULL, ch, ch->in_room, FALSE))
+	if(SaveChar(NULL, ch, ch->in_room, FALSE))
+	    return TRUE;
+
+	connected--;
+
+	drop_unrented(ch);
+    
+	print_log("%s housing out", GET_NAME(ch));
+    
+	extract_char(ch);
+    
 	return TRUE;
-
-    connected--;
-
-    drop_unrented(ch);
-    
-    print_log("%s housing out with%s rent", GET_NAME(ch), 
-	      charge ? "" : "out");
-    
-    extract_char(ch);
-    
-    return TRUE;
-}
+    }
+};
 
 int House(struct room_data *targ, struct char_data *ch,
 	  OccurType type, int cmd, void const *arg, SpecialProc *sp) 
 {
-    return private_rent(targ, ch, type, cmd, arg, sp, FALSE);
-}
+    player_house* house = (player_house*) sp->extra;
 
-int rent_house(struct room_data *targ, struct char_data *ch,
-	       OccurType type, int cmd, void const *arg, SpecialProc *sp) 
-{
-    return private_rent(targ, ch, type, cmd, arg, sp, TRUE);
-}
+    if(house)
+	return house->handle_occur(targ, ch, type, cmd, arg, sp);
+    else if(type == occurInit)
+    {
+	char* args = (char*) arg;
+	sp->extra = (dword) new player_house(targ, args);
+    }
 
+    return false;
+}
 
 int receptionist(struct char_data *targ, struct char_data *ch,
 		 OccurType type, int cmd, const void *arg, SpecialProc *sp)

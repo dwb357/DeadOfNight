@@ -68,7 +68,7 @@ D2
 ~
 55 7950 7950
 P
-rent_house
+House
 S
 #7953
 2144 Vilas Road~
@@ -112,7 +112,7 @@ D2
 ~
 55 7952 7951
 P
-rent_house
+House
 S
 #7955
 2146 Vilas Road~
@@ -182,7 +182,7 @@ D2
 ~
 55 7954 7956
 P
-rent_house
+House
 S
 #7958
 2148 Vilas Road~
@@ -252,7 +252,7 @@ D2
 ~
 55 7956 7959
 P
-rent_house
+House
 S
 #7961
 2150 Vilas Road~
@@ -322,7 +322,7 @@ D2
 ~
 55 7958 7962
 P
-rent_house
+House
 S
 #7964
 A bedroom~
@@ -336,7 +336,7 @@ D2
 ~
 3 0 7952
 P
-rent_house
+House
 S
 #7965
 A bedroom~
@@ -350,7 +350,7 @@ D0
 ~
 3 0 7953
 P
-rent_house
+House
 S
 #7966
 2152 Vilas Road~
@@ -420,7 +420,7 @@ D2
 ~
 55 7960 7967
 P
-rent_house
+House
 S
 #7969
 2154 Vilas Road~
@@ -490,7 +490,7 @@ D2
 ~
 55 8062 7970
 P
-rent_house
+House
 S
 #7972
 2156 Vilas Road~
@@ -560,7 +560,7 @@ D2
 ~
 55 7964 7973
 P
-rent_house
+House
 S
 #7975
 2158 Vilas Road~
@@ -630,7 +630,7 @@ D2
 ~
 55 7966 7976
 P
-rent_house
+House
 S
 #7978
 2160 Vilas Road~
@@ -700,7 +700,7 @@ D2
 ~
 55 7968 7979
 P
-rent_house
+House jertyr
 S
 #7981
 2162 Vilas Road~
@@ -735,7 +735,7 @@ D2
 ~
 3 0 7954
 P
-rent_house
+House
 S
 #7983
 A bedroom~
@@ -749,7 +749,7 @@ D0
 ~
 3 0 7955
 P
-rent_house
+House
 S
 #7984
 A bedroom~
@@ -763,7 +763,7 @@ D2
 ~
 3 0 7957
 P
-rent_house
+House
 S
 #7985
 A bedroom~
@@ -777,7 +777,7 @@ D0
 ~
 3 0 7958
 P
-rent_house
+House
 S
 #7986
 A bedroom~
@@ -791,7 +791,7 @@ D2
 ~
 3 0 7960
 P
-rent_house
+House
 S
 #7987
 A bedroom~
@@ -805,7 +805,7 @@ D0
 ~
 3 0 7961
 P
-rent_house
+House
 S
 #7988
 A bedroom~
@@ -819,7 +819,7 @@ D2
 ~
 3 0 7963
 P
-rent_house
+House
 S
 #7989
 A bedroom~
@@ -833,7 +833,7 @@ D0
 ~
 3 0 7966
 P
-rent_house
+House
 S
 #7990
 A bedroom~
@@ -847,7 +847,7 @@ D2
 ~
 3 0 7968
 P
-rent_house
+House
 S
 #7991
 A bedroom~
@@ -861,7 +861,7 @@ D0
 ~
 3 0 7969
 P
-rent_house
+House
 S
 #7992
 A bedroom~
@@ -875,7 +875,7 @@ D2
 ~
 3 0 7971
 P
-rent_house
+House
 S
 #7993
 A bedroom~
@@ -889,7 +889,7 @@ D0
 ~
 3 0 7972
 P
-rent_house
+House
 S
 #7994
 A bedroom~
@@ -903,7 +903,7 @@ D2
 ~
 3 0 7974
 P
-rent_house
+House
 S
 #7995
 A bedroom~
@@ -917,7 +917,7 @@ D0
 ~
 3 0 7975
 P
-rent_house
+House
 S
 #7996
 A bedroom~
@@ -931,7 +931,7 @@ D2
 ~
 3 0 7977
 P
-rent_house
+House
 S
 #7997
 A bedroom~
@@ -945,7 +945,7 @@ D0
 ~
 3 0 7978
 P
-rent_house
+House
 S
 #7998
 A bedroom~
@@ -959,7 +959,7 @@ D2
 ~
 3 0 7980
 P
-rent_house
+House jertyr
 S
 #7999
 A bedroom~
@@ -973,7 +973,7 @@ D0
 ~
 3 0 7981
 P
-rent_house
+House
 S
 #MOBILES
 #OBJECTS

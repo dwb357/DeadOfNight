@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/07/09 22:31:29 $
-*  $Revision: 1.95 $
+*  $Date: 1997/07/24 04:09:52 $
+*  $Revision: 1.96 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2306,7 +2306,7 @@ void do_herolist(struct char_data *ch, char *argument, int cmd)
 
 static int which_number_mobile(struct char_data *ch, struct char_data *mob)
 {
-    struct char_data	*i;
+    struct char_data	*i = 0;
     char *name;
     int	number = 0;
   
