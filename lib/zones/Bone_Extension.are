@@ -753,7 +753,7 @@ Inn Entrance~
 1 0 10169
 S
 #10169
-Kajl'sSleeping Quarters~
+Sleeping Quarters~
 This is not a natural cavern.  The walls are square and almost smooth, as
 some half-orc must have learned how to use a hammer and pick.  On the far
 side of the room there is a bed made from luxurious mahogani with bear
@@ -1608,5 +1608,9 @@ D 0     10179     2     1
 D 0     10180     3     1
 D 0     10181     0     1
 D 0     10182     1     1
+D 0     10169	  1	1
+D 0	10169	  3	1
+D 0 	10168	  1	1
+D 0	10182	  3	1
 S
 #SHOPS
