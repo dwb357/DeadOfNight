@@ -2195,11 +2195,11 @@ D 0 7660 2 1
 D 0 7659 0 1
 * thugs
 D 0 7665 4 1
-*black hand
+* black hand
 D 0 7661 4 1
 O 0 7639 1 7664		; board
 O 0 7601 2 7665
-#Natural order
+* Natural order
 M 0 7662 1 7673		; ewok cleric caster 
 D 0 7667 5 1
 * Lunarians
