@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:35 $
-*  $Revision: 1.30 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:15 $
+*  $Revision: 1.31 $
 */
 
 #include "config.h"
@@ -554,6 +554,8 @@ void	CreateUndead(int room, int vnum)
     for(int i = 0 ; i < MAX_LEVEL_IND ; ++i)
     {
 	int	l = mob->level[i] * UNDEAD_SCALE;
+	if(mob->level[i] && (l < 1))
+	    l = 1;
 	if(l > zombie->level[i])
 	    zombie->level[i] = l;
     }
@@ -567,7 +569,8 @@ void	CreateUndead(int room, int vnum)
     if((zombie->damsizedice = mob->damsizedice * UNDEAD_SCALE) < 1)
 	zombie->damsizedice = 1;
 
-    zombie->max_hit = mob->max_hit * UNDEAD_SCALE;
+    if((zombie->max_hit = mob->max_hit * UNDEAD_SCALE) < 1)
+       zombie->max_hit = 1;
     zombie->hit = GET_MAX_HIT(mob);
 
     zombie->exp = mob->exp * UNDEAD_SCALE;
