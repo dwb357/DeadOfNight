@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/27 13:39:57 $
-*  $Revision: 1.72 $
+*  $Date: 2002/10/28 00:53:03 $
+*  $Revision: 1.73 $
  */
 
 #include "system.h"
@@ -30,6 +30,7 @@
 #include "occur.h"
 #include "vnum.h"
 #include "util_num.h"
+#include "multiclass.h"
 
 #define QUEUE_RESETS	1
 
@@ -46,6 +47,7 @@ long room_count=0;
 
 int setup_dir(FILE *fl, room_data* rp, int dir);
 int is_empty(int zone_nr);
+void randomize_mob(char_data* ch);
 
 /* for setting zone flags */
 class zone_flag : public RoomIterator 
@@ -570,6 +572,7 @@ void reset_zone(int zone, int init) {
                           (*cmd).arg3);
             } else if((mob_index[(*cmd).arg1].number < (*cmd).arg2) &&
                       (mob = make_mobile((*cmd).arg1, REAL))) {
+		randomize_mob(mob);
                 char_to_room(mob, (*cmd).arg3);
                 (*cmd).succ = 1;
                 master = mob;
@@ -582,6 +585,7 @@ void reset_zone(int zone, int init) {
                           virt_mobile((*cmd).arg1));
             } else if((mob_index[(*cmd).arg1].number < (*cmd).arg2) &&
                       (mob = make_mobile((*cmd).arg1, REAL))) {
+		randomize_mob(mob);
                 char_to_room(mob, master->in_room);
                 /*
                    add the charm bit to the dude.
@@ -1051,4 +1055,27 @@ room_data::~room_data(void) {
     specials.erase(specials.begin(),specials.end());
 
     room_count--;
+}
+
+void randomize_mob(char_data* mob)
+{
+    /* randomize attributes 10% so everything isn't the same */
+    int random = number(80, 120);
+
+    mob->level[WARRIOR_LEVEL_IND] = (mob->level[WARRIOR_LEVEL_IND]
+				     * random / 100);
+    SET_MAX_LEVEL(mob);
+
+    SetRacialAttribs(mob);
+    SetAttributes(mob);
+
+    mob->max_hit = mob->max_hit * random / 100;
+    mob->hit = mob->max_hit;
+
+    mob->gold = mob->gold * random / 100;
+
+    mob->armor -= 10 * random / 100;
+    mob->hitroll = mob->hitroll * random / 100;
+    mob->damroll = mob->damroll * random / 100;
+    ComputeExp(mob);
 }

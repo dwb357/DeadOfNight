@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 02:00:14 $
-*  $Revision: 1.92 $
+*  $Date: 2002/10/28 15:08:46 $
+*  $Revision: 1.93 $
  */
 
 #include "system.h"
@@ -115,6 +115,9 @@ char_data* make_mobile(int nr, int type) {
     else
         mob = 0;
 
+    if(!mob)
+	return 0;
+
     if(mob)
         char_to_world(mob);
 
@@ -155,7 +158,6 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
     int lev;
     int cnt, size, mod;
     int virt;
-    int random;
 
     virt = virt_mobile(nr);
 
@@ -536,7 +538,6 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
 	SET_BIT(mob->mob_act, ACT_AGGRESSIVE);
 
 #if 0
-
     if (!IS_SET(mob->mob_act, ACT_HUGE) && IsGiantish(mob))
         SET_BIT(mob->mob_act, ACT_HUGE);
 #endif
@@ -553,24 +554,12 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
     SET_MOB_LEVEL(mob);
     // Level Dependence so moved here;
     SetRacialAttribs(mob);
-#if BYTE_COUNT
 
+#if BYTE_COUNT
     fprintf(stderr,"Mobile [%d]: byte count: %d\n", mob_index[nr].virt, bc);
 #endif
 
-    /* let's randomize hp, gold, and exp by 20% so everything isn't the same */
-    random = (int)((double)(mob->max_hit) * 0.2);
-    mob->max_hit += number(0, 2 * random) - random;
-    mob->hit = mob->max_hit;
-
-    random = (int)((double)(mob->gold) * 0.2);
-    random = number(0, 2 * random) - random;
-    mob->gold += random;
-
     ComputeExp(mob);
-
-    random = (int)((double)(GET_EXP(mob)) * 0.2);
-    GET_EXP(mob) += number(0, 2 * random) - random;
 
     while((ptr = fgets(buf, sizeof(buf), mob_f)) &&
             (*ptr != '#') && (*ptr != '$')) {
