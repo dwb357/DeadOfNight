@@ -2,9 +2,13 @@
 # Copr. 1994-9 David W. Berry -- All Rights Reserved
 #
 #  $Author: dwb $
-#  $Date: 2002/05/20 23:45:42 $
-#  $Revision: 1.103 $
+#  $Date: 2002/05/21 21:52:29 $
+#  $Revision: 1.104 $
 #
+
+ifndef gcc3
+gcc3=true
+endif
 
 SRCDIR		=
 BINDIR		= ../bin/

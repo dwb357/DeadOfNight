@@ -2,6 +2,10 @@
 # Copr 1994. David W. Berry, All Rights Reserved
 #
 
+ifndef gcc3
+gcc3=true
+endif
+
 SRCDIR		=
 BINDIR		= ../bin/
 LIBDIR		= ../lib/

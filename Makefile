@@ -1,3 +1,7 @@
+ifndef gcc3
+gcc3=true
+endif
+
 DIRS = src utils lib dbedit
 
 install:
