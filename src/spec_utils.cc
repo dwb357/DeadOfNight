@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:38 $
-*  $Revision: 1.10 $
+*  $Date: 1998/11/05 01:33:44 $
+*  $Revision: 1.11 $
 */
 #include "config.h"
 
@@ -201,18 +201,20 @@ void npc_steal(struct char_data *ch,struct char_data *victim)
 int bestlevel(int spellno);
 int choose_best(struct char_data *ch, int spell_list[])
 {
-  int x, temp, best;
+    int best_spell = -1, best_rate = 0;
+    spell_info* info = 0;
+    char_data* victim = FindChar(ch->fighting);
+ 
+    for(int i = 0 ; spell_list[i] ; ++i)
+	if((GET_MAX_LEVEL(ch) >= bestlevel(spell_list[i])) &&
+	   (info = spell_by_number(spell_list[i])) != 0 &&
+	   (info->logic(ch, victim) > best_rate))
+	{
+	    best_rate = info->logic(ch, victim);
+	    best_spell = i;
+	}
 
-  best=spell_list[0];
-  x=1;
-  while (spell_list[x]) {
-    temp=bestlevel(spell_list[x]);
-    if (GET_MAX_LEVEL(ch)>=temp && temp>bestlevel(best))
-      best=spell_list[x];
-    x++;
-  }
-
-  return (best);
+    return best_spell;
 }
 
 int typecaster(struct char_data *ch, int area_affect, int spell_list[],
@@ -237,20 +239,24 @@ int typecaster(struct char_data *ch, int area_affect, int spell_list[],
 	return (TRUE);
     }
 
-    act(buf, TRUE, ch, 0, 0, TO_ROOM);
-
     choice=0;
-    if (area_affect>0)
-	if (ch->attackers>1 && GET_MAX_LEVEL(ch)>=bestlevel(area_affect))
-	    choice=area_affect;
+    if (area_affect > 0 &&
+	ch->attackers > 1 &&
+	GET_MAX_LEVEL(ch)>=bestlevel(area_affect) &&
+	(ability = spell_by_number(area_affect)) != 0 &&
+	ability->logic(ch, FindChar(ch->fighting)) > 0)
+	choice = area_affect;
+    else
+	choice = choose_best(ch, spell_list);
 
-    if (choice==0)
-	choice=choose_best(ch, spell_list);
+    if((ability = spell_by_number(choice)) != 0)
+    {
+	act(buf, TRUE, ch, 0, 0, TO_ROOM);
+	ability->cast(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict, 0);
+	return TRUE;
+    }
 
-    ability=spell_by_number(choice);
-    ability->cast(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict, 0);
-
-    return(TRUE);
+    return FALSE;
 }
 
 
