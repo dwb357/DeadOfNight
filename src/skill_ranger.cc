@@ -66,7 +66,7 @@ void do_thrust (COMMAND_ARGS) {
         SET_POS(ch, POSITION_SITTING);
         if (GET_POS(target)>POSITION_SLEEPING) {
             act ("$n returns the attack!",TRUE,target,0,ch,TO_ROOM);
-            w_type = GetWeaponType (target,&wielded);
+            w_type = GetWeaponType (target,&wielded, false);
             dam = GetWeaponDam (target,ch,wielded,w_type);
             player_attack(ch, target);
             damage(target, ch, dam, w_type, wielded);
@@ -77,7 +77,7 @@ void do_thrust (COMMAND_ARGS) {
         act ("You take a wild lunge at $N!",TRUE,ch,0,target,TO_CHAR);
         act ("$n takes a wild lunge at $N!",TRUE,ch,0,target,TO_ROOM);
         act ("$n lunges at you!",TRUE,ch,0,target,TO_VICT);
-        w_type = GetWeaponType (ch,&wielded);
+        w_type = GetWeaponType (ch,&wielded, false);
         dam = GetWeaponDam (ch,target,wielded,w_type) * 2;
         damage(ch, target, dam, w_type, wielded);
     }

@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/22 02:00:15 $
-*  $Revision: 1.276 $
+*  $Date: 2002/10/23 20:15:51 $
+*  $Revision: 1.277 $
 */
 
 #include "system.h"
@@ -2149,17 +2149,14 @@ int damage(char_data *ch, char_data *victim,
     return FALSE;		/* not dead */
 }
 
-int GetWeaponType(char_data *ch, obj_data **wielded) {
+int GetWeaponType(char_data *ch, obj_data **wielded, bool offhand) 
+{
     int w_type;
+    int slot = offhand ? WEAR_OFFHAND : WEAR_ONHAND;
+    obj_data* item = FindObject(ch->equipment[slot]);
 
-    obj_data* item;
-    if((item =FindObject(ch->equipment[WEAR_ONHAND])) &&
-            (item->type_flag == ITEM_WEAPON)) {
-
-        *wielded = item;
-        w_type = Getw_type(*wielded);
-
-    } else {
+    if(NULL == item)
+    {
         if(ch->attack_type > TYPE_HIT)
             w_type = ch->attack_type;
         else
@@ -2167,11 +2164,22 @@ int GetWeaponType(char_data *ch, obj_data **wielded) {
 
         *wielded = 0;  /* no weapon */
     }
+    else if(item->type_flag != ITEM_WEAPON)
+    {
+	*wielded = 0;
+	w_type = TYPE_SMASH;
+    }
+    else
+    {
+        *wielded = item;
+        w_type = Getw_type(*wielded);
+    }
 
     return w_type;
 }
 
-int Getw_type(obj_data* obj) {
+int Getw_type(obj_data* obj)
+{
     if(!obj)
         return TYPE_HIT;
 
@@ -2588,29 +2596,22 @@ void hit(char_data *ch, char_data *victim, int type) {
     if(HitCheckDeny(ch, victim, type))
         return;
 
-    wielded = FindObject(ch->equipment[WEAR_ONHAND]);
-    if(type == SKILL_DUAL_WIELD) {
-        wielded = FindObject(ch->equipment[WEAR_OFFHAND]);
-        if(!wielded) {
-            print_log("%s: using dual wield without a weapon...",
-                      GET_REAL_NAME(ch).c_str());
-            return;
-        }
+    w_type = GetWeaponType(ch, &wielded, type == SKILL_DUAL_WIELD);
+    if(type == SKILL_DUAL_WIELD)
+    {
+	if(NULL == wielded)
+	{
+	    print_log("%s: using dual wield without a weapon...",
+		      GET_REAL_NAME(ch).c_str());
+	    return;
+	}
+
         if(!HasClass(ch, CLASS_RANGER))
             thaco = +5;		/* offhand has a -5 penalty */
     }
 
-    if(!wielded)
-        w_type = ch->attack_type;
-    else if(wielded->type_flag != ITEM_WEAPON)	// not a weapon,
-        // they're just smashing away
-    {
-        w_type = TYPE_SMASH;
-        wielded = NULL;
-    } else {
-        w_type = Getw_type(wielded);
+    if(wielded)
         thaco += CalcThaco(ch, wielded);
-    }
 
     StartFight(ch, victim, 0, false);
 

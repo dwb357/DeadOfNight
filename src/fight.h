@@ -4,15 +4,15 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *  $Author: dwb $
-*  $Date: 2002/06/07 22:01:49 $
-*  $Revision: 1.25.4.2 $
+*  $Date: 2002/06/12 08:32:12 $
+*  $Revision: 1.26 $
 */
 #include "structs.h"
 
 int MissileDamage(char_data *ch, char_data *victim,
                   int dam, int attacktype, obj_data* wpn);
 void perform_violence(int pulse);
-int GetWeaponType(char_data*ch, obj_data **wielded);
+int GetWeaponType(char_data*ch, obj_data **wielded, bool offhand);
 int GetWeaponDam(char_data*ch, char_data* vic,
                  obj_data* wielded, int w_type);
 int PreProcDam(char_data* ch, int type, int dam);

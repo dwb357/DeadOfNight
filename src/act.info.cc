@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 02:48:59 $
-*  $Revision: 1.176 $
+*  $Date: 2002/10/23 22:52:07 $
+*  $Revision: 1.177 $
  ***************************************************************************/
 
 #include "system.h"
@@ -2371,9 +2371,9 @@ void do_consider(COMMAND_ARGS) {
         send_to_char("As far as hit points go, this mobile blows you away!\n\r", ch);
 
     for (i=0; i<10; i++) {
-        w_typem = GetWeaponType(victim, &wieldedm);
+        w_typem = GetWeaponType(victim, &wieldedm, false);
         damm += GetWeaponDam(victim, ch, wieldedm,w_typem);
-        w_typec = GetWeaponType(ch, &wieldedc);
+        w_typec = GetWeaponType(ch, &wieldedc, true);
         damc += GetWeaponDam(ch, victim, wieldedc,w_typec);
     }
     damm /= i;
