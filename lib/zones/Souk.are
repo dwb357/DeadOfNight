@@ -2918,18 +2918,47 @@ D 0 6861 2 1	; close the other side as well
 S
 #SHOPS
 #6236
-3617
-21003
-21005
-5109
+6758
+6751
+6753
+0
 0
 1.20
 0.60
-6238
-21003
-21005
-3617
-5109
+6
+5
+0
+0
+0
+%s I'm afraid I do not have the item~
+%s I'm afraid you do not have that item~
+%s I'm sorry but I do not buy that~
+%s I cannot afford that I'm afraid~
+%s You cannot afford it!~
+%s You will get %d coins for that!~
+%s You will get %d coins for it!~
+1
+1
+6764
+0
+6811
+0
+24
+0
+0
+#6235
+6781
+6782
+6752
+0
+0
+1.20
+0.60
+9
+11
+0
+0
+0
 %s I don't have that item~
 %s You don't have that item~
 %s I only buy armor~
@@ -2937,27 +2966,27 @@ S
 %s You're out of money~
 %s That will cost you %d coins~
 %s Here's %d coins for it~
-1
-1
-6236
 0
-6234
+1
+6763
+0
+6813
 0
 24
 0
 0
-#6235
-6227
-3614
-0
-0
+#6237
+6759
+6760
+6761
+6750
 0
 1.20
 0.60
-6227
-3614
-21014
-5313
+10
+0
+0
+0
 0
 %s I am afraid I do not have that item~
 %s I am afraid you do not have that item~
@@ -2968,38 +2997,9 @@ S
 %s You will get %d coins for it~
 0
 1
-6235
+6765
 0
-6236
-0
-24
-0
-0
-#6237
-6228
-6229
-6230
-3055
-0
-1.20
-0.60
-5228
-6228
-6229
-6230
-3055
-%s I'm afraid I do not have the item~
-%s I'm afraid you do not have that item~
-%s I'm sorry but I do not buy that~
-%s I cannot afford that I'm afraid~
-%s You cannot afford it!~
-%s You will get %d coins for that!~
-%s You will get %d coins for it!~
-0
-1
-6237
-0
-6251
+6828
 0
 24
 0
