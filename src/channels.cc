@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/06/22 10:01:52 $
-*  $Revision: 1.41 $
+*  $Date: 2002/06/22 11:57:59 $
+*  $Revision: 1.42 $
 */
 
 #include "system.h"
@@ -539,8 +539,9 @@ public:
     bool Filter(char_data *ch, char_data *vict, const char* mess) const {
         if(!Channel::Filter(ch, vict, mess))
             return false;
-
-        return (GET_POS(vict) >= POSITION_RESTING) && (ch!=NULL) && (vict->in_room == ch->in_room);
+        if (ch==NULL)
+            return (GET_POS(vict) >= POSITION_RESTING);
+        return (GET_POS(vict) >= POSITION_RESTING) && (vict->in_room == ch->in_room);
     }
 };
 
