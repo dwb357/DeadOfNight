@@ -410,6 +410,11 @@ sub do_resets {
 
     open OUT, ">$basename.zon" || die "$basename.zon: $!\n";
 
+    open OUT, "$basename~\n";
+    open OUT, "0 60 2\n";
+
+    print "WARNING:  Don't forget to set name and reset info in .zon\n";
+
   LOOP: 
     while(<>) {
 	last LOOP if /^S$/;
