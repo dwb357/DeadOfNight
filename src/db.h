@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1996/03/18 01:43:11 $
-*  $Revision: 1.14 $
+*  $Date: 1996/03/18 23:35:39 $
+*  $Revision: 1.15 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -95,6 +95,7 @@ struct obj_data* clone_object(struct obj_data* obj);
 
 struct script_data* make_script(int nr, int type);
 void free_script(struct script_data *script);
+int script_rnum_from_name(char *name);
 
 void obj_to_room(struct obj_data *object, int room);
 void obj_from_room(struct obj_data *object);
