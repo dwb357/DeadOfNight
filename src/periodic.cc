@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/22 10:29:47 $
-*  $Revision: 1.85 $
+*  $Date: 2002/10/30 22:27:37 $
+*  $Revision: 1.86 $
 */
 
 #include "system.h"
@@ -32,6 +32,7 @@
 #include "util_mem.h"
 #include "vnum.h"
 #include "weather.h"
+#include "ringlog.h"
 
 void gain_condition(char_data *ch,int condition,int value);
 
@@ -254,28 +255,45 @@ word move_gain(char_data *ch)
 void gain_condition(char_data *ch,int condition,int value) {
     bool intoxicated;
 
+    ring_log(NULL, "gain_condition(%s, %d, %d)\n",
+	     GET_NAME(ch).c_str(), condition, value);
+
     if(GET_COND(ch, condition) == -1) /* No change */
+    {
+	ring_log(NULL, "invariant\n");
         return;
+    }
 
     intoxicated = GET_COND(ch, DRUNK) > 0;
 
-    GET_COND(ch,condition) = bound(0, GET_COND(ch,condition) + value, 24);
+    ring_log(NULL, "old value: %d\n", GET_COND(ch, condition));
+    SET_COND(ch,condition,bound(0, GET_COND(ch,condition) + value, 24));
+    ring_log(NULL, "new value: %d\n", GET_COND(ch, condition));
 
     if((condition != DRUNK) && IS_NPC(ch) && GET_COND(ch, condition) < 1)
-        GET_COND(ch, condition) = 1;
+    {
+        SET_COND(ch, condition, 1);
+	ring_log(NULL, "new value: %d\n", GET_COND(ch, condition));
+    }
 
+    ring_log(NULL, "update_regens\n");
     update_regens(ch, updateAll);
 
     if(GET_COND(ch,condition))
+    {
+	ring_log(NULL, "not empty\n");
         return;
+    }
 
     switch(condition) {
     case FULL :
+	ring_log(NULL, "condition == FULL\n");
         if(!IsVampire(ch))
             send_to_char("You are hungry.\n\r",ch);
         break;
 
     case THIRST :
+	ring_log(NULL, "condition == THIRST\n");
         if(IsVampire(ch))
             send_to_char("You thirst for blood.\n\r", ch);
         else
@@ -283,10 +301,13 @@ void gain_condition(char_data *ch,int condition,int value) {
         break;
 
     case DRUNK :
+	ring_log(NULL, "condition == DRUNK\n");
         if(intoxicated)
             send_to_char("You are now sober.\n\r",ch);
         break;
     }
+
+    ring_log(NULL, "gain_condition: done\n");
 }
 
 class food_event : public event_t {
@@ -306,10 +327,11 @@ public:
         char_data*	ch = FindChar(m_player);
         room_data*	rp;
 
-        if(!ch) {
-            delete this;
+        if(!ch)
+	{
+	    ring_log(NULL, "non-existent character\n");
             return;
-        }
+	}
 
         if (GET_TRUST(ch) < TRUST_DEMIGOD)
             check_idling(ch);
@@ -317,10 +339,15 @@ public:
         // check and see if we idled into oblivion, if so just exit
         // up the call chain
         if(!(ch = FindChar(m_player)))
+	{
+	    ring_log(NULL, "character idled out\n");
             return;
+	}
 
         // end of out of place code, this is what we're really here for
         if((rp = real_roomp(ch->in_room)) != NULL) {
+	    ring_log(NULL, "name(%s) room(%d) sector_type(%d)\n",
+		     GET_NAME(ch).c_str(), ch->in_room, rp->sector_type);
             switch(rp->sector_type) {
             case SECT_WATER_SWIM:
             case SECT_WATER_NOSWIM:
@@ -346,7 +373,10 @@ public:
                 gain_condition(ch,THIRST,-1);
             }
         }
+	else
+	    ring_log(NULL, "char in non-existent room: %d\n", ch->in_room);
 
+	ring_log(NULL, "requeueing\n");
         queue(next_pulse(PULSE_PER_MUD_HOUR - 20 + number(0, 40)), TRUE);
     }
 

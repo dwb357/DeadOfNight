@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/22 02:00:20 $
-*  $Revision: 1.43 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:44 $
+*  $Revision: 1.44 $
 */
 #include "system.h"
 
@@ -513,12 +513,12 @@ int Fountain(obj_data* targ, char_data *ch,
 
         if(!IsVampire(ch)) {
             if (GET_COND(ch,THIRST) != -1)
-                GET_COND(ch,THIRST) = 24;
+                SET_COND(ch,THIRST, 24);
             if (GET_COND(ch,FULL) != -1)
-                GET_COND(ch,FULL)+=12;
+                SET_COND(ch,FULL,GET_COND(ch, FULL) + 12);
 
             if (GET_COND(ch,FULL)>24)
-                GET_COND(ch,FULL)=24;
+                SET_COND(ch,FULL,24);
         }
 
         if(GET_COND(ch,THIRST)>20)

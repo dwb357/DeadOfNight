@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/11/03 00:31:43 $						  *
-*  $Revision: 1.192 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/11/08 05:46:45 $						  *
+*  $Revision: 1.193 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -1551,12 +1551,12 @@ void RestoreChar(char_data *ch) {
     update_regens(ch, updateAll);
     if (!IS_GOD(ch)) {
         if (GET_COND(ch,THIRST) != -1)
-            GET_COND(ch,THIRST) = 24;
+            SET_COND(ch,THIRST, 24);
         if (GET_COND(ch,FULL) != -1)
-            GET_COND(ch,FULL) = 24;
+            SET_COND(ch,FULL,24);
     } else {
-        GET_COND(ch,THIRST) = -1;
-        GET_COND(ch,FULL) = -1;
+        SET_COND(ch,THIRST,-1);
+        SET_COND(ch,FULL,-1);
     }
 
 }

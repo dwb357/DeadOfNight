@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/03 00:31:14 $
-*  $Revision: 1.96 $
+*  $Author: smith $
+*  $Date: 2002/11/08 05:46:41 $
+*  $Revision: 1.97 $
  */
 
 #include "system.h"
@@ -275,7 +275,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         mob->binded_by=0;
 
         for (i = 0; i < 3; i++)
-            GET_COND(mob, i) = -1;
+            SET_COND(mob, i, -1);
 
         for (i = 0; i < 5; i++)
             mob->apply_saving_throw[i] = max(50-GET_LEVEL(mob, WARRIOR_LEVEL_IND), 2);
@@ -437,7 +437,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         mob->height = 198;
 
         for (i = 0; i < 3; i++)
-            GET_COND(mob, i) = -1;
+            SET_COND(mob, i, -1);
 
         for (i = 0; i < 5; i++)
             mob->apply_saving_throw[i] = max(50-GET_LEVEL(mob, WARRIOR_LEVEL_IND), 2);
@@ -500,7 +500,9 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         ptr = fgets(buf, sizeof(buf), mob_f);
 
         for (i = 0; i < 3; i++) {
-            GETN(GET_COND(mob, i));
+	    int value;
+	    GETN(value);
+            SET_COND(mob, i, value);
         }
 
         ptr = fgets(buf, sizeof(buf), mob_f);

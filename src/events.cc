@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/07 23:06:59 $
-*  $Revision: 1.38 $
+*  $Date: 2002/11/08 05:46:42 $
+*  $Revision: 1.39 $
  */
 
 #include "system.h"
@@ -120,12 +120,15 @@ void event_t::process_all(long when, bool pulse) {
 
         if(event->m_when > when)
             break;
+
         event->describe(buf,sizeof(buf));
-        ring_log(NULL,"processing event - %s",buf);
+        ring_log(NULL,"processing event - %s\n",buf);
+
         list->pop_front();
         event->m_queue = 0;
         event->handle(when);
-        ring_log(NULL,".\n");
+
+        ring_log(NULL,"processed event - %s\n");
     }
 }
 
@@ -185,7 +188,7 @@ void event_t::cancel(void) {
 }
 
 void event_t::describe(char* buf, int max) const {
-    snprintf(buf, max, "%08lx %10.10ld %s\n\r",
+    snprintf(buf, max, "%08lx %10.10ld %s",
              (long) this, m_when, m_tag ? (const char*) m_tag : "no tag");
 }
 
@@ -230,6 +233,7 @@ void do_events(COMMAND_ARGS) {
                 if(ev && !strncmp(ev->tag(), mask, mask_len)) {
                     ev->describe(line, sizeof(line));
                     sb.append(line);
+		    sb.append("\n\r");
                 }
             }
         }
@@ -246,6 +250,7 @@ void do_events(COMMAND_ARGS) {
             if(ev && !strncmp(ev->tag(), mask, mask_len)) {
                 ev->describe(line, sizeof(line));
                 sb.append(line);
+		sb.append("\n\r");
             }
         }
 
@@ -266,6 +271,7 @@ void do_events(COMMAND_ARGS) {
             if((event = FindTypedEvent(mob->timers[i],event)) != NULL) {
                 event->describe(line, sizeof(line));
                 sb.append(line);
+		sb.append("\n\r");
             }
         }
 

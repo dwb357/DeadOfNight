@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/08 05:46:42 $
-*  $Revision: 1.287 $
+*  $Date: 2002/11/08 14:38:19 $
+*  $Revision: 1.288 $
 */
 
 #include "system.h"
@@ -1094,9 +1094,9 @@ void raw_kill(char_data *ch) {
           give them some food and water so they don't whine.
         */
         if(GET_COND(ch,THIRST) != -1)
-            GET_COND(ch,THIRST) = 12;
+            SET_COND(ch,THIRST, 12);
         if(GET_COND(ch,FULL) != -1)
-            GET_COND(ch,FULL) = 12;
+            SET_COND(ch,FULL, 12);
 
         char_from_room(ch);
         char_to_room(ch, ROOM_PORTAL);

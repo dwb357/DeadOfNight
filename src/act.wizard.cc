@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/07 13:12:59 $
-*  $Revision: 1.222 $
+*  $Date: 2002/11/08 14:38:17 $
+*  $Revision: 1.223 $
 ************************************************************************* */
 
 #include "system.h"
@@ -3073,9 +3073,9 @@ void do_start(char_data *ch) {
     for (i = 0; i < 5; i++)
         ch->apply_saving_throw[i] = 0;
 
-    GET_COND(ch, DRUNK) = 0;
-    GET_COND(ch, FULL) = (GET_TRUST(ch) > TRUST_GOD ? -1 : 24);
-    GET_COND(ch, THIRST) = (GET_TRUST(ch) > TRUST_GOD ? -1 : 24);
+    SET_COND(ch, DRUNK, 0);
+    SET_COND(ch, FULL, GET_TRUST(ch) > TRUST_GOD ? -1 : 24);
+    SET_COND(ch, THIRST, GET_TRUST(ch) > TRUST_GOD ? -1 : 24);
 
     /*
       outfit char with valueless items
@@ -3209,12 +3209,12 @@ void restore_one(char_data* victim, char_data* ch) {
     if (IS_PC(victim)) {
         if (!IS_GOD(victim)) {
             if (GET_COND(victim,THIRST) != -1)
-                GET_COND(victim,THIRST) = 24;
+                SET_COND(victim,THIRST, 24);
             if (GET_COND(victim,FULL) != -1)
-                GET_COND(victim,FULL) = 24;
+                SET_COND(victim,FULL, 24);
         } else {
-            GET_COND(victim,THIRST) = -1;
-            GET_COND(victim,FULL) = -1;
+            SET_COND(victim,THIRST, -1);
+            SET_COND(victim,FULL, -1);
         }
 
         if (GET_TRUST(victim) >= TRUST_CREATOR) {

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 06:35:40 $
-*  $Revision: 1.42 $
+*  $Date: 2002/10/23 23:03:31 $
+*  $Revision: 1.43 $
 */
 #include "system.h"
 
@@ -90,9 +90,9 @@ int womb(room_data* targ, char_data *ch,
             ch->title = "the unborn";
 
             /* make sure they're not needy for a while */
-            GET_COND(ch, DRUNK) = 0;
-            GET_COND(ch, FULL) = (GET_TRUST(ch) > TRUST_GOD ? -1 : 24);
-            GET_COND(ch, THIRST) = (GET_TRUST(ch) > TRUST_GOD ? -1 : 24);
+            SET_COND(ch, DRUNK, 0);
+            SET_COND(ch, FULL, GET_TRUST(ch) > TRUST_GOD ? -1 : 24);
+            SET_COND(ch, THIRST, GET_TRUST(ch) > TRUST_GOD ? -1 : 24);
 
             /* set up flags correctly */
             ch->flags = PLR_ECHO | PLR_WIMPY | PLR_AUTOEXIT;

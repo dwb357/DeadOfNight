@@ -8,8 +8,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 02:00:21 $
-*  $Revision: 1.49 $
+*  $Date: 2002/10/30 20:57:49 $
+*  $Revision: 1.50 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -146,7 +146,21 @@ inline int GET_POS(char_data* ch) {
 }
 extern void SET_POS(char_data* ch, int position);
 
-#define GET_COND(ch, i) ((ch)->conditions[(i)])
+inline int GET_COND(char_data* ch, int index)
+{
+    if(index < 0 || index > 3)
+	return 0;
+    else
+	return ch->conditions[index];
+}
+
+inline void SET_COND(char_data* ch, int index, int value)
+{
+    if(index < 0 || index > 3)
+	;
+    else
+	ch->conditions[index] = value;
+}
 
 #define GET_IDENT(ch)	((ch)->name.lower())
 

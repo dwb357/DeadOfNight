@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/23 22:51:59 $
-*  $Revision: 1.91 $
+*  $Author: smith $
+*  $Date: 2002/11/07 13:12:59 $
+*  $Revision: 1.92 $
 ************************************************************************* */
 
 #include "system.h"
@@ -712,7 +712,7 @@ void do_quaff(COMMAND_ARGS) {
             return;
         } else {
             if(GET_COND(ch, THIRST) != -1 && (number(1, 2) == 2))
-                GET_COND(ch, THIRST) += 1;
+                SET_COND(ch, THIRST, GET_COND(ch, THIRST) + 1);
         }
     }
 
