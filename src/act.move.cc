@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/18 04:13:05 $
-*  $Revision: 1.49 $
+*  $Date: 1998/12/27 09:02:25 $
+*  $Revision: 1.50 $
  ************************************************************************* */
 
 #include "config.h"
@@ -105,7 +105,7 @@ int ValidMove( struct char_data *ch, int cmd)
 	return FALSE;
     }
   
-    if(IsUndead(ch) && IS_SET(rp->room_flags, SACRED))
+    if((IsUndead(ch) || IsVampire(ch)) && IS_SET(rp->room_flags, SACRED))
     {
 	send_to_char("You shrink away from the holy ground\n\r", ch);
 	return FALSE;
