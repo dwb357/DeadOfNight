@@ -3,9 +3,9 @@
  *  usage: procedures generating 'intelligent' behavior in the mobiles.    *
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1998/06/11 06:57:49 $
-*  $Revision: 1.29 $
+*  $Author: dwbx $
+*  $Date: 1998/06/23 20:27:23 $
+*  $Revision: 1.30 $
  ************************************************************************* */
 
 #include "config.h"
@@ -42,9 +42,6 @@
 int AssistFriend( struct char_data *ch);
 int SameRace( struct char_data *ch1, struct char_data *ch2);
 int MobFriend( struct char_data *ch, struct char_data *f);
-int GetDamage(struct obj_data *w, struct char_data *ch);
-int GetDamBonus(struct obj_data *w);
-int GetHandDamage (struct char_data *ch);
 int mobile_sounds(struct char_data* ch);
 
 struct char_data *aggro_scan(struct char_data *mob, int range, int cnd, int *tdr) 
@@ -555,71 +552,6 @@ void FindABetterWeapon(struct char_data *mob)
   }
 }
       
-int GetDamage(struct obj_data *w, struct char_data *ch) 
-{
-    int ave;
-    struct char_data*	victim = FindChar(ch->fighting);
-    
-    /*
-       return the average damage of the weapon, with plusses.
-       */
-
-    ave = (int) (((double) w->value[2]/2.0 + 0.5) *
-		 (double) w->value[1]);
-  
-    ave += GetDamBonus(w);
-
-    /*
-       check for immunity:
-       */
-    if (victim)
-    {
-	ave = PreProcDam(victim, ITEM_TYPE(w), ave);
-	ave = WeaponCheck(ch, victim, ITEM_TYPE(w), ave, w);
-    }
-    return(ave);
-}
-      
-int GetDamBonus(struct obj_data *w)
-{
-   int j, tot=0;
-
-    /* return the damage bonus from a weapon */
-   for(j=0; j<MAX_OBJ_AFFECT; j++) {
-      if (w->affected[j].location == APPLY_DAMROLL || 
-	  w->affected[j].location == APPLY_HITNDAM) {
-	  tot += w->affected[j].modifier;	
-	}
-    }
-    return(tot);
-}
-	      
-int GetHandDamage(struct char_data *ch) 
-{
-    int num, size, ave;
-    struct char_data*	victim = FindChar(ch->fighting);
-
-    /*
-       return the hand damage of the weapon, with plusses.
-       dam += dice(ch->damnodice, ch->damsizedice);
-       
-       */
-
-    num  = ch->damnodice;
-    size = ch->damsizedice;
-  
-    ave = (int) (((double) size/2.0 + 0.5) * (double) num);
-
-    /*
-       check for immunity:
-       */
-    if (victim) {
-	ave = PreProcDam(victim, TYPE_HIT, ave);
-	ave = WeaponCheck(ch, victim, TYPE_HIT, ave, NULL);
-    }
-    return(ave);
-}
-
 /*
   check to see if a mob is a friend
 

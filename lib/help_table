@@ -5699,4 +5699,39 @@ distance behind is victim.
 
 See Also:  TRACK, FOLLOW
 
+#
+FORGE
+Type:   warrior
+Level:  50
+Cost:   50 mana
+Syntax: forge dagger|sword|mace|spear|axe
+
+  Forging is the art of making weapons from simple ores.  You can use
+this skill to make either a dagger, sword, mace, spear, or axe.  This
+skill can only be used with ores at a forge.  The strength of the
+weapon is based on the warriors level.
+
+#
+COMPARE
+Type:   warrior
+Level:  1
+Syntax: compare <item1> <item2>
+
+  This command allows a warrior to utilize his vast expertise with
+weapons and armor to determine the relative merits of various weapons
+and pieces of armor.
+#
+CHARGE
+Type:   warrior
+Level:  30
+Cost:   20 move
+Syntax: charge <target>
+
+  This skill is allows a warrior to enter combat while mounted by
+charging into opponents in adjacent rooms wielding a spear or lance.
+The resultant attack does much damage than normal if successful and
+the opponent will likely be knocked to the ground for a short time.
+  The wise warrior will immediately dismount and continue the fight
+afoot.
+
 #~

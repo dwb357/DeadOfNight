@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/17 00:28:51 $
-*  $Revision: 1.29 $
+*  $Date: 1998/07/17 07:35:28 $
+*  $Revision: 1.30 $
 */
 
 int shifter_form_test(int position);
@@ -61,6 +61,7 @@ ADD_COMMAND(cocoon);
 ADD_COMMAND(color);
 ADD_COMMAND(commands);
 ADD_COMMAND(compact);
+ADD_COMMAND(compare);
 ADD_COMMAND(consecrate);
 ADD_COMMAND(consider);
 ADD_COMMAND(contract);

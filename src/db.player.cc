@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/07/16 07:28:50 $
-*  $Revision: 1.83 $
+*  $Date: 1998/07/18 05:02:28 $
+*  $Revision: 1.84 $
  */
 
 
@@ -1662,6 +1662,9 @@ void SetRacialAttribs ( struct char_data *ch)
     case RACE_DWARF:
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);
 	SET_BIT(ch->immune, IMM_POISON);
+	if(IS_PC(ch) && HasClass(ch, CLASS_WARRIOR) &&
+	   ch->skills[SKILL_FORGE].learned == 0)
+	    ch->skills[SKILL_FORGE].learned = 10;
 	break;
     case RACE_HOBBIT:
 	SET_BIT(ch->affected_by, AFF_INFRAVISION);

@@ -1,8 +1,8 @@
 /*
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/06/06 03:26:19 $						  *
-*  $Revision: 1.20 $							  *
+*  $Date: 1998/06/11 06:56:47 $						  *
+*  $Revision: 1.21 $							  *
 */
 
 #include "config.h"
@@ -629,4 +629,18 @@ char* strn_cat(char* dest, const char* src, int max)
     int len = strlen(dest);
 
     return strncat(dest + len, src, max - len);
+}
+
+void strip_pad(char* buf)
+{
+    char* ptr;
+
+    for(ptr = buf ; isspace(*ptr) ; ptr++)
+	;
+
+    if(ptr != buf)
+	strcpy(buf, ptr);
+
+    for(ptr = buf + strlen(buf) - 1 ; ptr >= buf && isspace(*ptr) ; --ptr)
+	*ptr = 0;
 }

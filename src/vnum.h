@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:19 $
-*  $Revision: 1.22 $
+*  $Date: 1998/07/18 00:19:37 $
+*  $Revision: 1.23 $
 */
 
 #ifndef VNUM_H
@@ -207,5 +207,11 @@
 #define VNUM_SUGAR_PLUM		445
 
 #define VNUM_FORGE_ORE		10793
+#define VNUM_FORGE_FIRST	498
+#define VNUM_FORGE_DAGGER	498
+#define VNUM_FORGE_MACE		499
+#define VNUM_FORGE_SWORD	500
+#define VNUM_FORGE_SPEAR	501
+#define VNUM_FORGE_AXE		502
 
 #endif

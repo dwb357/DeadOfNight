@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/16 06:21:27 $
-*  $Revision: 1.36 $
+*  $Date: 1998/07/06 23:56:16 $
+*  $Revision: 1.37 $
 */
 
 /*  structures */
@@ -235,6 +235,8 @@ int book(struct obj_data* targ,  struct char_data *ch,
     /* rooms */
 int dump(struct room_data* targ, struct char_data *ch,
 	 OccurType type, int cmd, const void *arg, SpecialProc *sp);
+int forge(struct room_data* targ, struct char_data *ch,
+	  OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int kings_hall(struct room_data* targ, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int pet_shops(struct room_data* targ, struct char_data *ch,

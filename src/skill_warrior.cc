@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/17 00:29:03 $
-*  $Revision: 1.24 $
+*  $Date: 1998/07/17 07:35:36 $
+*  $Revision: 1.25 $
 */
 #include "config.h"
 
@@ -39,6 +39,7 @@
 #include "multiclass.h"
 #include "utils.h"
 #include "occur.h"
+#include "craft.h"
 
 /*** forward declarations ***/
 /*** support routines ***/
@@ -768,4 +769,360 @@ void do_charge(char_data *ch, char *argument, int cmd)
     }
 }
 
+class forge_craft : public craft_event
+{
+private:
+    static craft_stage	stages[];
+    int			mVNum;
+
+public:
+    forge_craft(char_data* player, int vnum, const char* name = NULL)
+	: craft_event(player, stages)
+    {
+	mVNum = vnum;
+    }
+
+    ~forge_craft(void) {
+    }
+
+    void complete(bool success)
+    {
+	struct obj_data*	obj;
+	struct char_data*	ch = player();
+    
+	if(!ch)
+	    return;
+    
+	if(success)
+	{
+	    /* build the final result */
+	    if(!(obj = make_object(mVNum, VIRTUAL)))
+	    {
+		log("Serious screwup in do_forge");
+		return; 
+	    }
+
+	    obj->level = GET_LEVEL(ch, WARRIOR_LEVEL_IND);
+
+	    obj->cost_per_day = (obj->level - 25) * 1000;
+	    obj->cost = obj->level * 1000;
+	    if(IS_SET(obj->wear_flags, ITEM_WEAR_OFFHAND))
+	    {			// off-hand weapon
+		obj->value[1] = ((obj->level - 25) *
+				 ch->skills[SKILL_FORGE].learned
+				 / 1000);
+		obj->value[2] = obj->value[1];
+	    }
+	    else
+	    {			// primary weapon
+		obj->value[1] = ((obj->level - 25) *
+				 ch->skills[SKILL_FORGE].learned /
+				 500);
+		obj->value[2] = obj->value[1];
+		if(IS_SET(obj->extra_flags, ITEM_TWO_HANDED))
+		    obj->value[1] += 2;
+	    }
+
+	    for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
+	    {
+		if(obj->affected[i].location == APPLY_HITNDAM)
+		    obj->affected[i].modifier = (obj->level - 50) / 20;
+	    }
+
+	    obj_to_char(obj, ch);
+	}
+	else
+	{
+	    LearnFromMistake(ch, SKILL_FORGE, 1);
+	}
+    }
+};
+
+craft_stage	forge_craft::stages[] =
+{
+    {
+	PULSE_VIOLENCE,		SKILL_FORGE,	20,
+
+	"You begin to refine the ore into iron.\n\r",
+	"$n begins to refine the ore into iron.",
+
+	"You fail to get any useful iron.\n\r",
+	"$n grunts and places $s hands on $s hips in exasperation.",
+
+	"You manage to refine the ore.\n\r",
+	"$n manages to produce iron from the ore."
+    },
+    {
+	PULSE_VIOLENCE,		SKILL_FORGE,	20,
+
+	"You begin to hammer the iron into shape.\n\r",
+	"$n begins to hammer the iron into shape.",
+
+	"You fracture the iron in the attempt.\n\r",
+	"$n strikes the iron and fractures it into scraps.",
+
+	"You successfully rough-shape the weapon.\n\r",
+	"$n manages to produce a rough weapon."
+    },
+    {
+	PULSE_VIOLENCE,		SKILL_FORGE,	10,
+
+	"You begin to hone and polish the weapon.\n\r",
+	"$n begins to hone and polish the weapon.",
+
+	"You fracture the weapon in the attempt.\n\r",
+	"$n snaps the weapon in two in frustration.",
+
+	"You produce a fine weapon.\n\r",
+	"$n sighs and inspects $s newly made weapon."
+    },
+    {
+	0,			0,			0
+    }
+};
+
+struct forge_info_t {
+    const char*	keyword;
+    int		vnum;
+    int		ore;
+};
+
+const forge_info_t forge_info[] =
+{
+    { "dagger",	VNUM_FORGE_DAGGER,	1 },
+    { "mace",	VNUM_FORGE_MACE,	2 },
+    { "sword",	VNUM_FORGE_SWORD,	2 },
+    { "spear",	VNUM_FORGE_SPEAR,	3 },
+    { "axe",	VNUM_FORGE_AXE,		3 },
+    { NULL }
+};
+
+void forge_weapon(struct char_data *ch, char* args)
+{
+    const forge_info_t* info;
+    char buf[MAX_INPUT_LENGTH];
+
+    if(!can_do(ch, SKILL_FORGE, true)) // can they even use the forge skill?
+	return;
+
+    args = one_argument(args, buf); // find out what they want to make
+    if(!buf[0])
+    {
+	send_to_char("forge what?\n\r", ch);
+	return;
+    }
+
+    // see if it's something we know about
+    for(info = forge_info ;
+	info->keyword && strcmp(info->keyword, buf) ;
+	++info)
+	;
+    if(!info->keyword)
+    {
+	send_to_char("You can't figure out how to forge that.\n\r", ch);
+	return;
+    }
+
+    // see if they have the requisite ORE here...
+    {
+	obj_data*	ores[10];
+	int		count = 0;
+	obj_data*	ptr;
+
+	// find enough ore to make the item
+	for(ptr = ch->carrying ;
+	    ptr && count < info->ore ;
+	    ptr = ptr->next_content)
+	    if(ObjVnum(ptr) == VNUM_FORGE_ORE)
+		ores[count++] = ptr;
+
+	// did they have it?
+	if(count < info->ore)
+	{
+	    send_to_char("You haven't got enough ore to make that.\n\r", ch);
+	    return;
+	}
+
+	// extract all the ore we found
+	for(int i = 0 ; i < count ; ++i)
+	    extract_obj(ores[i]);
+    }
+
+    // see if they're naming it
+    while(isspace(*args))
+	args++;
+    if(!*args)
+	args = NULL;
+
+    // start the creation process
+    (new forge_craft(ch, info->vnum, args))->process(0);
+}
+
+void christen_weapon(struct char_data *ch, char* args)
+{
+    if(!can_do(ch, SKILL_FORGE, false))
+	return;
+
+    // find out what they want to christen
+    char buf[MAX_INPUT_LENGTH];
+    args = one_argument(args, buf);
+    if(!*buf)
+    {
+	send_to_char(
+"Yes, yes, christen it we must, but what must we christen?\n\r", ch);
+	return;
+    }
+
+    // see if they've got it
+    obj_data* weapon = get_obj_vis_accessible(ch, buf);
+    if(!weapon)
+    {
+	send_to_char("You don't seem to have one handy.\n\r", ch);
+	return;
+    }
+
+    // make sure they made it
+    if(!IS_SET(weapon->extra_flags, ITEM_PLAYER_MADE) ||
+       !ss_match(weapon->loader, real_character(ch)->name, 1))
+    {
+	send_to_char("You can only christen weapons you made.\n\r", ch);
+	return;
+    }
+
+    // find out what they want to call it
+    args = get_quoted(args, buf);
+    strip_pad(buf);
+    if(!*buf)
+    {
+	send_to_char("Har har, I get to make up me own name fer it?\n\r",
+		     ch);
+	return;
+    }
+
+    char message[MAX_STRING_LENGTH];
+    sprintf(message, "$n christens %s '$p'.", 
+	    ss_data(weapon->short_description));
+
+    // set it's short name
+    ss_free(weapon->short_description);
+    weapon->short_description = ss_make(buf);
+
+    // set it's keywords, append new name to old keywords
+    sprintf(buf, "%s %s", 
+	    ss_data(weapon->short_description),
+	    ss_data(weapon->name));
+    ss_free(weapon->name);
+    weapon->name = ss_make(buf);
+
+    act(message, TRUE, ch, weapon, NULL, TO_ROOM);
+    act("You christen it '$p'.", TRUE, ch, weapon, NULL, TO_CHAR);
+}
+
+void repair_weapon(struct char_data *ch, char* args)
+{
+    send_to_char("repair don't work yet.\n\r", ch);
+}
+
+int forge(struct room_data* rp, struct char_data *ch,
+	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    char buf[MAX_INPUT_LENGTH];
+    char* args = (char*) arg;
+
+    if(type != occurHuh)
+	return false;
+
+    args = one_argument(args, buf);
+
+    if(!strcmp(buf, "forge"))
+	forge_weapon(ch, args);
+    else if(!strcmp(buf, "christen"))
+	christen_weapon(ch, args);
+    else if(!strcmp(buf, "repair"))
+	repair_weapon(ch, args);
+    else
+	return false;
+
+    return true;
+}
+
+void do_compare(struct char_data *ch, char* args, int cmdNo)
+{
+    char buf[MAX_INPUT_LENGTH];
+    obj_data* item1;
+    obj_data* item2;
+
+    if(!HasClass(ch, CLASS_WARRIOR))
+    {
+	send_to_char("You don't have the experience necessary to judge.\n\r", 
+		     ch);
+	return;
+    }
+
+    args = one_argument(args, buf);
+    if(!*buf)
+    {
+	send_to_char("Compare what?\n\r", ch);
+	return;
+    }
+    if((item1 = get_obj_vis_accessible(ch, buf)) == NULL)
+    {
+	print_ch(ch, "You can't find %s\n\r", buf);
+	return;
+    }
+
+    args = one_argument(args, buf);
+    if(!*buf)
+    {
+	send_to_char("Compare it to what?\n\r", ch);
+	return;
+    }
+    if((item2 = get_obj_vis_accessible(ch, buf)) == NULL)
+    {
+	print_ch(ch, "You can't find %s\n\r", buf);
+	return;
+    }
+
+    if(item1->type_flag != item2->type_flag)
+    {
+	send_to_char("You can't compare them.\n\r", ch);
+	return;
+    }
+
+    int		cmp = 0;
+
+    switch(item1->type_flag)
+    {
+    case ITEM_WEAPON:
+    case ITEM_MISSILE:
+    case ITEM_FIREWEAPON:
+	cmp = GetDamage(item1, ch) - GetDamage(item2, ch);
+	break;
+
+    case ITEM_ARMOR:
+	cmp = GetArmor(item1, ch) - GetArmor(item2, ch);
+	break;
+
+    default:
+	send_to_char("You can't compare them.\n\r", ch);
+	return;
+    }
+
+    if(cmp > 0)
+	act("You think $p would serve you better.",
+	    FALSE, ch, item1, NULL, TO_CHAR);
+    else if(cmp < 0)
+	act("You think $p would serve you better.",
+	    FALSE, ch, item2, NULL, TO_CHAR);
+    else
+	send_to_char("You think they'd serve you equally well.\n\r", ch);
+
+    if(item1->affected[0].location != 0)
+	act("$p seems to have some magical properties.",
+	    FALSE, ch, item1, NULL, TO_CHAR);
+
+    if(item2->affected[0].location != 0)
+	act("$p seems to have some magical properties.",
+	    FALSE, ch, item2, NULL, TO_CHAR);
+}
 

@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/04/20 19:02:53 $
-*  $Revision: 1.24 $
+*  $Date: 1998/06/23 06:10:08 $
+*  $Revision: 1.25 $
 */
 
 void slog(const char* str);
@@ -129,5 +129,10 @@ int wilderness(struct char_data *ch);
 int underwater(struct char_data *ch);
 
 void ClearHunt (struct char_data *ch);
+
+int GetDamage(struct obj_data *w, struct char_data *ch);
+int GetArmor(struct obj_data *w, struct char_data *ch);
+int GetDamBonus(struct obj_data *w);
+int GetHandDamage(struct char_data *ch);
 
 #endif

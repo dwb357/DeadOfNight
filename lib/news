@@ -1,10 +1,24 @@
 			  Dead of Night News
-			   Updated: 7/6/98
+			   Updated: 7/19/98
 
 		       ****** IMPORTANT ******
 Just a reminder.  ANYBODY that I catch intentionally crashing the mud
 will be IMMEDIATELY AND PERMANENTLY site-banned and deleted.  This is
 your first last and only warning.
+
+Changes as of 7/18/98
+1)  Warriors can now use their experience with weapons to judge
+    relative merit.  See "help compare"
+2)  Two-handed has been implemented, so you won't be able to wield or
+    carry something besides that great sword.
+3)  Anchouding has had a slight facelift, and some repairs done to
+    the bone forest, again.
+4)  New areas: Bone forest extension, halforc town.  Some slight
+    modifications to the bone forest to accomodate new zones.
+5)  Some old bugs with ranger-made weapons have been fixed.  You'll find
+    their bows no longer work well for hand-to-hand.
+6)  New thief skills are in: climb, dirt throw, appraise, sleight, spy, 
+    and trail.  Forgotten recompile, these are now REALLY available.
 
 Changes as of 7/6/98
 1)  Some old bugs with ranger-made weapons have been fixed.  You'll find

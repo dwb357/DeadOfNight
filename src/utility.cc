@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/07/16 00:54:46 $						  *
-*  $Revision: 1.97 $							  *
+*  $Date: 1998/07/16 03:32:27 $						  *
+*  $Revision: 1.98 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -408,14 +408,9 @@ void GrowPlants(int nothing)
 	{ OBJ_REAGENT_CP,	3124,	4 },	/* jewel weed */
 
 #if 0
-	{ OBJ_FIRST_PLANT,	6021,	2 },	/* nightshade */
-	{ OBJ_FIRST_PLANT + 1,	6019,	2 },	/* midnight  */
-	{ OBJ_FIRST_PLANT + 4,	703,	2 },	/* reed */
-	{ OBJ_FIRST_PLANT + 7,	13654,	3 },	/* stoneweed  */
-	{ OBJ_FIRST_PLANT + 9,	15300,	3 },	/* black lotus */
-	{ OBJ_FIRST_PLANT + 10,	4064,	3 },	/* crimson weed */
-	{ OBJ_FIRST_PLANT + 12,	6674,	4 },	/* silver rose */
+	{ VNUM_FORGE_ORE,	????,	5 },	// ore for warriors forge
 #endif
+
 	{ 0,	0,	0 }
     };
     
@@ -2564,4 +2559,114 @@ void boot_players(const char* dir)
 
     wizlist.append("\n\r");
 }
+
+int GetDamage(struct obj_data *w, struct char_data *ch) 
+{
+    int ave;
+    struct char_data*	victim = FindChar(ch->fighting);
+    
+    /*
+       return the average damage of the weapon, with plusses.
+       */
+
+    switch(w->type_flag)
+    {
+    case ITEM_WEAPON:
+    case ITEM_MISSILE:
+	ave = (int) (((double) w->value[2]/2.0 + 0.5) *
+		     (double) w->value[1]);
+	break;
+
+    case ITEM_FIREWEAPON:
+	ave = w->value[2];
+	break;
+
+    default:
+	ave = 0;
+    }
+  
+    ave += GetDamBonus(w);
+
+    /*
+       check for immunity:
+       */
+    if (victim)
+    {
+	ave = PreProcDam(victim, ITEM_TYPE(w), ave);
+	ave = WeaponCheck(ch, victim, ITEM_TYPE(w), ave, w);
+    }
+    return(ave);
+}
+      
+int GetDamBonus(struct obj_data *w)
+{
+   int j, tot=0;
+
+    /* return the damage bonus from a weapon */
+   for(j=0; j<MAX_OBJ_AFFECT; j++) {
+      if (w->affected[j].location == APPLY_DAMROLL || 
+	  w->affected[j].location == APPLY_HITNDAM) {
+	  tot += w->affected[j].modifier;	
+	}
+    }
+    return(tot);
+}
+	      
+int GetHandDamage(struct char_data *ch) 
+{
+    int num, size, ave;
+    struct char_data*	victim = FindChar(ch->fighting);
+
+    /*
+       return the hand damage of the weapon, with plusses.
+       dam += dice(ch->damnodice, ch->damsizedice);
+       
+       */
+
+    num  = ch->damnodice;
+    size = ch->damsizedice;
+  
+    ave = (int) (((double) size/2.0 + 0.5) * (double) num);
+
+    /*
+       check for immunity:
+       */
+    if (victim) {
+	ave = PreProcDam(victim, TYPE_HIT, ave);
+	ave = WeaponCheck(ch, victim, TYPE_HIT, ave, NULL);
+    }
+    return(ave);
+}
+
+int GetArmor(obj_data* armor, char_data* ch)
+{
+    int	ac = 0;
+
+    if(IS_SET(armor->wear_flags, ITEM_WEAR_BODY))
+	ac = 3 * armor->value[0];
+    else if(IS_SET(armor->wear_flags, ITEM_WEAR_HEAD))
+	ac = 2 * armor->value[0];
+    else if(IS_SET(armor->wear_flags, ITEM_WEAR_LEGS))
+	ac = 2 * armor->value[0];
+    else if(IS_SET(armor->wear_flags, ITEM_WEAR_FEET))
+	ac = armor->value[0];
+    else if(IS_SET(armor->wear_flags, ITEM_WEAR_HANDS))
+	ac = armor->value[0];
+    else if(IS_SET(armor->wear_flags, ITEM_WEAR_ARMS))
+	ac = armor->value[0];
+    else if(IS_SET(armor->wear_flags, ITEM_WEAR_OFFHAND))
+	ac = armor->value[0];
+
+    for(int j = 0 ; j < MAX_OBJ_AFFECT ; j++) 
+    {
+	if (armor->affected[j].location == APPLY_AC)
+	    ac -= armor->affected[j].modifier;	
+    }
+
+    return ac;
+}
+
+
+
+
 
