@@ -11,7 +11,12 @@
 #include <fstream.h>
 #include <unistd.h>
 #include <linux/termios.h>
+
+extern "C" 
+{
 #include <curses.h>
+#include <signal.h>
+};
 
 class File
 {
@@ -90,16 +95,51 @@ protected:
 
 int CheckCreate(const char* name);
 
+inline void catch_signal(int signo, __sighandler_t handler)
+{
+    struct sigaction	action = { handler, 0, 0, 0 };
+    
+    sigaction(signo, &action, NULL);
+}
+
+void suspend(int signo);
+void terminate(int signo);
+
 main(int argc, char** argv)
 {
     initscr();
 	    
     FileList		files(argc, argv);
 
+    catch_signal(SIGTSTP, suspend);	// catch ^Z
+    catch_signal(SIGINT, terminate);	// catch interrupts
+    
     if(files.Items() > 0)
 	files.Edit();
     
     endwin();
+}
+
+void suspend(int)
+{
+    endwin();				// clean up the screen
+
+    kill(0, SIGSTOP);			// actually suspend process
+
+    touchwin(curscr);			// redisplay the screen
+    wrefresh(curscr);
+    cbreak();
+
+    catch_signal(SIGTSTP, suspend);	// catch future ^Z's
+}
+
+void terminate(int signo)
+{
+    endwin();				// clean up the screen
+
+    catch_signal(signo, SIG_DFL);	// so we really quit
+   
+    kill(0, signo);
 }
 
 FileList::FileList(int argc, char** argv)
