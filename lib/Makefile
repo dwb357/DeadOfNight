@@ -6,8 +6,10 @@ FILES.null =	ban.list
 
 install:	tinyworld.zon $(FILES.null) players.d
 
+include ../make.config
+
 tinyworld.zon: $(FILE.lst) $(FILES.are)
-	../bin/maketiny $(FILE.lst)
+	$(PERL) ../bin/maketiny $(FILE.lst)
 
 $(FILES.null):
 	cp /dev/null $@

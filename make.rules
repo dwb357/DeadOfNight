@@ -25,7 +25,7 @@ $(OBJDIR)%.o:	%.c $(INCDIR)system.h
 		sed -e 's^\(.*:\)^$(OBJDIR)&^' > $(OBJDIR)$*.d
 
 $(BINDIR)% : $(OBJDIR)%
-	strip $<$(EXT) -o $@$(EXT)
+	$(STRIP) $<$(EXT) $(STRIP_FLAG) $@$(EXT)
 	chmod 775 $@
 
 $(OBJDIR)%:	$(OBJDIR)%.o
