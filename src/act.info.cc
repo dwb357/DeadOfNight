@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/25 06:21:50 $
-*  $Revision: 1.88 $
+*  $Date: 1997/06/28 02:12:54 $
+*  $Revision: 1.89 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2736,6 +2736,9 @@ void do_world(struct char_data *ch, char *argument, int cmd)
   char *tmstr, *otmstr;
   struct tm* tm;
   char* tz;
+
+  extern event_t *shutdown_event;
+  extern int shutdown_time;
   
   ot = Uptime;
   otmstr = asctime(tm = localtime(&ot));
@@ -2753,6 +2756,14 @@ void do_world(struct char_data *ch, char *argument, int cmd)
   tmstr = asctime(tm = localtime(&ct));
   *(tmstr + strlen(tmstr) - 1) = '\0';
   print_ch(ch, "Current time is: %s (%s)\n\r", tmstr, tz);
+
+  if (shutdown_event)
+  {
+      int stm = shutdown_event->when - pulse;
+      print_ch(ch, "Automatic reboot will occur in %.1f minutes.\n\r",
+	       (float) stm / (60 * PULSE_PER_REAL_SEC) +
+	       (float) shutdown_time);
+  }
 #if HASH  
   print_ch(ch, "Total number of rooms in world: %d\n\r", room_db.klistlen);
 #else
