@@ -2068,7 +2068,7 @@ A Diablo watchman keeps an eye out for intruders.
   You see a short stout dwarf scanning the crowd.  He looks mean and
 you're glad you are a clan member and not an intruder.
 ~
-76 33817088 -1000 A 2
+78 33817088 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
 -1 1200 300000 2
 7 7 4 0 2048 0
@@ -2161,7 +2161,7 @@ A man dressed completely in grey stands here.
 An intelligent looking man stands here, dressed from head to toe in a
 grey garb, indicitive of his beliefs.
 ~
-65546 1610612736 0 A 4
+65550 0 0 A 4
 50 -29 -29 50d8+1721 5d8+28
 -1 0 0 1
 7 7 4 0 7168 0
@@ -2176,7 +2176,7 @@ A man dressed completely in grey leaps to attack.~
 A muscular man of faith stands before you, bulging with muscles.  His
 armor is all a uniform grey color, symbolizing his beliefs.
 ~
-65546 100925568 0 A 4
+65550 67371136 0 A 4
 50 -29 -29 50d8+1721 5d8+28
 -1 0 0 1
 7 7 4 0 7168 0
@@ -2273,7 +2273,7 @@ A man draped in grey robes stands before you.
 This man looks rather strong, and well versed in the way of combat.  You
 would best off not to tangle with him.
 ~
-33619978 8 0 A 5
+33619982 262144 0 A 5
 100 -79 -79 100d8+7115 10d8+55
 25000 8000000
 7 7 1
@@ -2305,7 +2305,7 @@ This large thief looks mean.  He is covered in dirt and looks like he
 hasn't taken a bath in months.  He is very alert and watches your every
 movement.  Just being in the same room with such a person gives you a
 chill down your spine.~
-2 0 0 A 1
+22 0 0 A 1
 1 20 20 1d4 1d3
 100 99
 7 7 1
@@ -2326,12 +2326,12 @@ caster_for_hire
 P
 generic_cleric
 #7665
-Mad Max~
+thugs Mad Max~
 action~
 view~
 Maf Max has a strange look in his eyes. When he catches sight of you he
 grins madly, and challenges you to a race.~
-2 1107296256 -345 A 4
+2 0 -345 A 4
 30 -19 -19 40d8+1081 4d8+22
 -1 6000 150000 5
 7 7 4 2 3072 524557
