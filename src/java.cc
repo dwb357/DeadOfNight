@@ -4,12 +4,13 @@
 *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/03/07 05:06:15 $
-*  $Revision: 1.1 $
+*  $Date: 1999/03/14 03:32:12 $
+*  $Revision: 1.2 $
 ************************************************************************* */
 
 #include "config.h"
 #include "structs.h"
+#include "utils.h"
 #include "utility.h"
 #include "util_str.h"
 #include "comm.h"

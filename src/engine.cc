@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/02/16 05:16:31 $
-*  $Revision: 1.20 $
+*  $Date: 1999/03/05 06:56:06 $
+*  $Revision: 1.21 $
 */
 
 #include "config.h"
@@ -18,11 +18,11 @@
 #include "fight.h"
 #include "spells.h"
 #include "engine.h"
+#include "utils.h"
 #include "utility.h"
 #include "act.h"
 #include "util_num.h"
 #include "skills.h"
-#include "utils.h"
 #include "db.h"
 #include "opinion.h"
 

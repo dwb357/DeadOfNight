@@ -2,8 +2,8 @@
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:44 $
-*  $Revision: 1.15 $
+*  $Date: 1999/03/05 06:56:10 $
+*  $Revision: 1.16 $
  */
 
 #include <stdio.h>
@@ -16,12 +16,12 @@
 #include "config.h"
 #include "structs.h"
 #include "comm.h"
+#include "utils.h"
 #include "utility.h"
 #include "multiclass.h"
 #include "db.h"
 #include "recept.h"
 #include "util_str.h"
-#include "utils.h"
 
 #include <list>
 
