@@ -52,28 +52,28 @@ gate~
 0 4651 4654
 E
 gate~
-It is a set of very big double doors made from hard wood.  They have been
-reinforced with large iron bands to make them even more sturdy.  These gates
-have only failed once and that was against the awesome armies of the Warlock
-Lord in ages past.
+  It is a set of very big double doors made from hard wood.  They have
+been reinforced with large iron bands to make them even more sturdy.
+These gates have only failed once and that was against the awesome
+armies of the Warlock Lord in ages past.
 ~
 E
 wall~
-The Outer Wall is built from large gray rocks that have been fastened to
-each other with some kind of mortar.  It is a full 100 feet high.  They have
-only been breached once and that was by the awesome army of the Warlock Lord
-in ages past.
+  The Outer Wall is built from large gray rocks that have been
+fastened to each other with some kind of mortar.  It is a full 100
+feet high.  They have only been breached once and that was by the
+awesome army of the Warlock Lord in ages past.
 ~
 S
 #4656
 Inside West Gate of Tyrsis~
   You are inside the city gates of Tyrsis.  Several federation guards
 are here inspecting everyone seeking to leave the city.  It seems that
-it is easier to get into Tyrsis than it is to get out.  There are
-a few of the dreaded seekers aiding in the search as well.  If you
-are planning on leaving any time soon, better find another way out.
-You can see the beginning of the Tyrsian Way to the east.  On either
-side of you are guard towers and a catwalk above connecting them. 
+it is easier to get into Tyrsis than it is to get out.  There are a
+few of the dreaded seekers aiding in the search as well.  If you are
+planning on leaving any time soon, better find another way out.  You
+can see the beginning of the Tyrsian Way to the east.  On either side
+of you are guard towers and a catwalk above connecting them.
 ~
 16 0 1
 D0
@@ -97,27 +97,28 @@ D3
 0 -1 4711
 E
 gate~
-It is a set of very big double doors made from hard wood.  They have been
-reinforced with large iron bands to make them even more sturdy.  These gates
-have only failed once and that was against the awesome armies of the Warlock
-Lord in ages past.
+  It is a set of very big double doors made from hard wood.  They have
+been reinforced with large iron bands to make them even more sturdy.
+These gates have only failed once and that was against the awesome
+armies of the Warlock Lord in ages past.
 ~
 E
 wall~
-The Outer Wall is built from large gray rocks that have been fastened to
-each other with some kind of mortar.  It is a full 100 feet high.  They have
-only been breached once and that was by the awesome army of the Warlock Lord
-in ages past.
+  The Outer Wall is built from large gray rocks that have been
+fastened to each other with some kind of mortar.  It is a full 100
+feet high.  They have only been breached once and that was by the
+awesome army of the Warlock Lord in ages past.
 ~
 E
 catwalk~
-It is too high up to reach but it looks as if one easily could walk across it
-from one tower to the other.
+  It is too high up to reach but it looks as if one easily could walk
+across it from one tower to the other.
 ~
 E
 tower towers~
-Both of the guard towers are built from large gray rocks that have been
-fastened to each other with some kind of mortar, just like the outer wall.
+  Both of the guard towers are built from large gray rocks that have
+been fastened to each other with some kind of mortar, just like the
+outer wall.
 ~
 S
 #4657
@@ -390,9 +391,10 @@ gate~
 0 -1 4667
 E
 park people people's~
-  The People's Park was built long ago before the Federation came.  It was a
-tribute to the freedom of the people.  Now, under the tyranny of Federation
-rule, it is a ludicrously outdated symbol which hardly anyone still remembers.
+  The People's Park was built long ago before the Federation came.  It
+was a tribute to the freedom of the people.  Now, under the tyranny of
+Federation rule, it is a ludicrously outdated symbol which hardly
+anyone still remembers.
 ~
 E
 vault shannara~
@@ -406,7 +408,7 @@ overhead stretching east over a wide ravine and to the Palace of the
 Kings of Tyrsis.  The park is a carefully trimmed stretch of lawn with
 broad-leafed trees that spread away towards a low wall to the east and
 a cluster of buildings.  Beyond that a forest threatens to rise up out
-of the ravine and beyond that lies the Palace of the Kings of Tyrsis. 
+of the ravine and beyond that lies the Palace of the Kings of Tyrsis.
 ~
 16 0 2
 D0
@@ -431,18 +433,19 @@ D5
 1 -1 4725
 E
 park people people's~
-  The People's Park was built long ago before the Federation came.  It was a
-tribute to the freedom of the people.  Now, under the tyranny of Federation
-rule, it is a ludicrously outdated symbol which hardly anyone still remembers.
+  The People's Park was built long ago before the Federation came.  It
+was a tribute to the freedom of the people.  Now, under the tyranny of
+Federation rule, it is a ludicrously outdated symbol which hardly
+anyone still remembers.
   The Vault of the Shannarra's is here.
 ~
 E
 vault shannara~
-The vault of the Shannarra is something of a national monument.  It symbolizes
-the combined strength of the four races, human, elf, dwarf, and troll.  It is a
-white marble construction. A stone door leads into it. There is nothing inside
-really.  Not even artwork or carved stonework. Even the Sword of Shannarra
-disappeared from here ages ago.
+  The vault of the Shannarra is something of a national monument.  It
+symbolizes the combined strength of the four races, human, elf, dwarf,
+and troll.  It is a white marble construction. A stone door leads into
+it. There is nothing inside really.  Not even artwork or carved
+stonework. Even the Sword of Shannarra disappeared from here ages ago.
 ~
 S
 #4670
@@ -453,7 +456,7 @@ Kings of Tyrsis.  The park is a carefully trimmed stretch of lawn with
 broad-leafed trees that spread away towards a low wall to the east and
 a cluster of buildings.  Immediately to the east is a that a forest
 threatens to rise up out of the ravine and beyond that lies the Palace
-of the Kings of Tyrsis.  A guard tower looms above you to the south. 
+of the Kings of Tyrsis.  A guard tower looms above you to the south.
 ~
 16 0 2
 D0
@@ -470,9 +473,10 @@ gate~
 0 -1 4669
 E
 park people people's~
-  The People's Park was built long ago before the Federation came.  It was a
-tribute to the freedom of the people.  Now, under the tyranny of Federation
-rule, it is a ludicrously outdated symbol which hardly anyone still remembers.
+  The People's Park was built long ago before the Federation came.  It
+was a tribute to the freedom of the people.  Now, under the tyranny of
+Federation rule, it is a ludicrously outdated symbol which hardly
+anyone still remembers.
 ~
 E
 vault shannara~
@@ -480,33 +484,36 @@ The vault can clearly be seen to the west.
 ~
 E
 ravine pit~
-  The ravine below drops away sharply into a mass of trees and scrub that have
-grown so thick it seems to be choking on itself.  Mist curls through the
-wilderness with an insistence that is unsettling, clinging to even the
-uppermost reaches of the trees.  The ravine stretches away for perhaps a mile
-on either side and a quarter of that distance to where the palace stands.
-  There seems to be something else just beyond the mist hard to see. perhaps
-you should look closer.
+  The ravine below drops away sharply into a mass of trees and scrub
+that have grown so thick it seems to be choking on itself.  Mist curls
+through the wilderness with an insistence that is unsettling, clinging
+to even the uppermost reaches of the trees.  The ravine stretches away
+for perhaps a mile on either side and a quarter of that distance to
+where the palace stands.
+  There seems to be something else just beyond the mist hard to
+see. perhaps you should look closer.
 ~
 E
 closer~
   As you take a closer look you see something just below the Federation
-gate house which wards the Bridge of Sendic you see a scattering of huge stone
-blocks just barely peeking out of the forest.  Can it be?  Is that the remains
-of the Bridge of Sendic which was collapsed during the assault of the Warlock
-Lord so many years ago?  And if it is,  that means the real People's Park is
-down there.  And that means, the real Vault of the Shannarra is down there too!
-Could the Sword of the Shannarra still be inside?  You can only hope.  What an
-insidious propaganda campaign the Federation must have made to keep this a
+gate house which wards the Bridge of Sendic you see a scattering of
+huge stone blocks just barely peeking out of the forest.  Can it be?
+Is that the remains of the Bridge of Sendic which was collapsed during
+the assault of the Warlock Lord so many years ago?  And if it is, that
+means the real People's Park is down there.  And that means, the real
+Vault of the Shannarra is down there too!  Could the Sword of the
+Shannarra still be inside?  You can only hope.  What an insidious
+propaganda campaign the Federation must have made to keep this a
 secret!
 ~
 E
 palace~
-  The palace looms just across the ravine.  All its doors and windows are
-shuttered.  The stones of the palace are scared and dirty, and the whole of it
-has the look of something that has not been in use for decades.  Yet ever
-since the Federation took over the city they have occupied the Palace of the
-Kings of Tyrsis but no one seems to know what they use it for.
+  The palace looms just across the ravine.  All its doors and windows
+are shuttered.  The stones of the palace are scared and dirty, and the
+whole of it has the look of something that has not been in use for
+decades.  Yet ever since the Federation took over the city they have
+occupied the Palace of the Kings of Tyrsis but no one seems to know
+what they use it for.
 ~
 S
 #4671
@@ -606,8 +613,8 @@ You see the Tyrsian Way.
 0 -1 4658
 E
 home resident residential~
-  Its just a normal house.  Nothing of interest.  Surely you don't want to rob
-some poor guys home do you?!?
+  Its just a normal house.  Nothing of interest.  Surely you don't
+want to rob some poor guys home do you?!?
 ~
 S
 #4676
@@ -628,8 +635,8 @@ D2
 0 -1 4697
 E
 home resident residential~
-  Its just a normal house.  Nothing of interest.  Surely you don't want to rob
-some poor guys home do you?!?
+  Its just a normal house.  Nothing of interest.  Surely you don't
+want to rob some poor guys home do you?!?
 ~
 S
 #4677
@@ -650,8 +657,8 @@ D2
 0 -1 4738
 E
 home resident residential~
-  Its just a normal house.  Nothing of interest.  Surely you don't want to rob
-some poor guys home do you?!?
+  Its just a normal house.  Nothing of interest.  Surely you don't
+want to rob some poor guys home do you?!?
 ~
 S
 #4678
@@ -672,8 +679,8 @@ You see the Tyrsian Way.
 0 -1 4660
 E
 home resident residential~
-  Its just a normal house.  Nothing of interest.  Surely you don't want to rob
-some poor guys home do you?!?
+  Its just a normal house.  Nothing of interest.  Surely you don't
+want to rob some poor guys home do you?!?
 ~
 S
 #4679
@@ -844,17 +851,17 @@ You see a guard tower.
 0 -1 4686
 E
 gate~
-It is a set of very big double doors made from hard wood.  They have been
-reinforced with large iron bands to make them even more sturdy.  These gates
-have only failed once and that was against the awesome armies of the Warlock
-Lord in ages past.
+  It is a set of very big double doors made from hard wood.  They have
+been reinforced with large iron bands to make them even more sturdy.
+These gates have only failed once and that was against the awesome
+armies of the Warlock Lord in ages past.
 ~
 E
 wall~
-The Outer Wall is built from large gray rocks that have been fastened to
-each other with some kind of mortar.  It is a full 100 feet high.  They have
-only been breached once and that was by the awesome army of the Warlock Lord
-in ages past.
+  The Outer Wall is built from large gray rocks that have been
+fastened to each other with some kind of mortar.  It is a full 100
+feet high.  They have only been breached once and that was by the
+awesome army of the Warlock Lord in ages past.
 ~
 S
 #4688
@@ -876,17 +883,17 @@ You see a guard tower.
 0 -1 4686
 E
 wall~
-The Outer Wall is built from large gray rocks that have been fastened to
-each other with some kind of mortar.  It is a full 100 feet high.  They have
-only been breached once and that was by the awesome army of the Warlock Lord
-in ages past.
+  The Outer Wall is built from large gray rocks that have been
+fastened to each other with some kind of mortar.  It is a full 100
+feet high.  They have only been breached once and that was by the
+awesome army of the Warlock Lord in ages past.
 ~
 E
 gate~
-It is a set of very big double doors made from hard wood.  They have been
-reinforced with large iron bands to make them even more sturdy.  These gates
-have only failed once and that was against the awesome armies of the Warlock
-Lord in ages past.
+  It is a set of very big double doors made from hard wood.  They have
+been reinforced with large iron bands to make them even more sturdy.
+These gates have only failed once and that was against the awesome
+armies of the Warlock Lord in ages past.
 ~
 S
 #4689
@@ -908,17 +915,17 @@ You see a parapet.
 0 -1 4690
 E
 wall~
-The Outer Wall is built from large gray rocks that have been fastened to
-each other with some kind of mortar.  It is a full 100 feet high.  They have
-only been breached once and that was by the awesome army of the Warlock Lord
-in ages past.
+  The Outer Wall is built from large gray rocks that have been
+fastened to each other with some kind of mortar.  It is a full 100
+feet high.  They have only been breached once and that was by the
+awesome army of the Warlock Lord in ages past.
 ~
 E
 gate~
-It is a set of very big double doors made from hard wood.  They have been
-reinforced with large iron bands to make them even more sturdy.  These gates
-have only failed once and that was against the awesome armies of the Warlock
-Lord in ages past.
+  It is a set of very big double doors made from hard wood.  They have
+been reinforced with large iron bands to make them even more sturdy.
+These gates have only failed once and that was against the awesome
+armies of the Warlock Lord in ages past.
 ~
 S
 #4690
@@ -941,17 +948,17 @@ You see a parapet.
 0 -1 4688
 E
 wall~
-The Outer Wall is built from large gray rocks that have been fastened to
-each other with some kind of mortar.  It is a full 100 feet high.  They have
-only been breached once and that was by the awesome army of the Warlock Lord
-in ages past.
+  The Outer Wall is built from large gray rocks that have been
+fastened to each other with some kind of mortar.  It is a full 100
+feet high.  They have only been breached once and that was by the
+awesome army of the Warlock Lord in ages past.
 ~
 E
 gate~
-It is a set of very big double doors made from hard wood.  They have been
-reinforced with large iron bands to make them even more sturdy.  These gates
-have only failed once and that was against the awesome armies of the Warlock
-Lord in ages past.
+  It is a set of very big double doors made from hard wood.  They have
+been reinforced with large iron bands to make them even more sturdy.
+These gates have only failed once and that was against the awesome
+armies of the Warlock Lord in ages past.
 ~
 S
 #4691
@@ -2892,8 +2899,8 @@ D3
 0 0 4771
 S
 #4771
-On the Docks of Tarsis~
-You are standing on the docks of the famous seaport of Tarsis.  From here,
+On the Docks of Tyrsis~
+You are standing on the docks of the famous seaport of Tyrsis.  From here,
 travellers from all over the world can voyage to the lands to the north, and
 these docks recieve travellers from all parts of the world.  A boat is tied
 to the west.
@@ -2950,8 +2957,8 @@ Your boat manuvers itself into landing.
 6 0 -1 30 3794 1 0
 S
 #4778
-The boat to Tarsis~
-You stand upon a boat that will take you to the famous seaport to Tarsis.
+The boat to Tyrsis~
+You stand upon a boat that will take you to the famous seaport to Tyrsis.
 ~
 6 0 -1 30 4779 1 0
 D1
@@ -2974,13 +2981,13 @@ You lose sight of land and you realize that there is no turning back.
 S
 #4781
 Land sighted!~
-You come within sight of the Southern Continent, the skyline of Tarsis
+You come within sight of the Southern Continent, the skyline of Tyrsis
 is just barely visable.
 ~
 6 0 -1 30 4782 1 0
 S
 #4782
-Nearing the docks of Tarsis~
+Nearing the docks of Tyrsis~
 Your boat pulls alongside the docks, preparing to land.
 ~
 6 0 -1 30 4771 1 0
