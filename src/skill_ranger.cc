@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/18 20:15:32 $
-*  $Revision: 1.47 $
+*  $Date: 1998/07/16 03:32:22 $
+*  $Revision: 1.48 $
 */
 #include "config.h"
 
@@ -477,6 +477,7 @@ void do_stun(struct char_data *ch, char *argument, int command)
     }
 
     use_move(ch, MOVE_STUN);
+    WAIT_STATE(ch, 5);
 
     if(NewSkillSave(ch, target, SKILL_STUN, 0, IMM_HOLD))
     {
