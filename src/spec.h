@@ -8,11 +8,12 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:18 $
-*  $Revision: 1.54 $
+*  $Author: smith $
+*  $Date: 2002/08/18 22:43:54 $
+*  $Revision: 1.54.2.1 $
 */
 
+#ifdef LATTIMORE
 /*  structures */
 //FIXME: this struct needs more work.
 class memory {
@@ -23,10 +24,11 @@ public:
     short index;
     short c;
 };
-
-char* how_good(int percent);
 int affect_status(memory *mem, char_data* ch,
                   char_data* t, int aff_status);
+#endif
+
+char* how_good(int percent);
 int GuildMaster(char_data* ch, int cmd, char* arg,
                 int clss, char_data* mast);
 
