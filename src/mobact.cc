@@ -4,8 +4,8 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/09/30 01:34:02 $
-*  $Revision: 1.26 $
+*  $Date: 1998/02/06 01:47:32 $
+*  $Revision: 1.27 $
  ************************************************************************* */
 
 #include "config.h"
@@ -146,15 +146,6 @@ int mobile_wander(struct char_data *ch)
     }
 
     return FALSE;
-}
-
-void ClearHunt (struct char_data *ch)
-{
-    if(ch->hunt_info)
-    {
-	path_kill(ch->hunt_info);
-	ch->hunt_info = 0;
-    }
 }
 
 void FoundHated (struct char_data *ch, struct char_data *targ)
