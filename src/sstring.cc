@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/12/12 08:52:41 $
-*  $Revision: 1.25 $
+*  $Author: smith $
+*  $Date: 2002/12/12 17:41:59 $
+*  $Revision: 1.26 $
  */
 
 #include "system.h"
@@ -105,8 +105,8 @@ sstring_t sstring_t::capitalize(void) const
 bool sstring_t::ends_with(const char *str) const
 {
     sstring_t::size_type sizetmp = size();
-    long sizetmp2 = strlen(str);
-    if ((sizetmp-sizetmp2)>=0)
+    unsigned long sizetmp2 = strlen(str);
+    if (sizetmp>=sizetmp2)
         return rfind(str) == (sizetmp - sizetmp2);
     else
         return false;
@@ -116,7 +116,7 @@ bool sstring_t::ends_with(const string& str) const
 {
     sstring_t::size_type sizetmp = size();
     sstring_t::size_type sizetmp2 = str.size();
-    if ((sizetmp-sizetmp2)>=0)
+    if (sizetmp>=sizetmp2)
         return rfind(str) == (sizetmp - sizetmp2);
     else
         return false;
