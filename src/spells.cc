@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/04/22 08:07:57 $
-*  $Revision: 1.48 $
+*  $Author: sedmonds $
+*  $Date: 2001/10/05 06:56:09 $
+*  $Revision: 1.49 $
 ************************************************************************* */
 
 #include "config.h"
@@ -269,22 +269,23 @@ public:
 	    stop_follower(ch, false);
 	stop_all_followers(ch);
 
+	/*
+	 *  set saving throws, etc of mob
+	 *  Do it before switchstuff, so that affects get
+	 *  transfered properly for expiration
+	 */
+        mob->damnodice=1;
+        mob->damsizedice=2;
+        mob->armor=default_ac(mob);
+        mob->hitroll=mob->damroll=0;
+        mob->apply_saving_throw[0]=0;
+        mob->apply_saving_throw[1]=0;
+        mob->apply_saving_throw[2]=0;
+        mob->apply_saving_throw[3]=0;
+        mob->apply_saving_throw[4]=0;
+
 	/* give all the chars eq/etc to the poly */
 	SwitchStuff(ch, mob);
-
-	/*
-	 *  set savings throws, etc, if going into a mob
-	 */
-// saving damnodice and damsize dice -> negative BHD when you return
-//	mob->damnodice=1;
-//	mob->damsizedice=2;
-	mob->armor=default_ac(mob);
-	mob->hitroll=mob->damroll=0;
-	mob->apply_saving_throw[0]=0;
-	mob->apply_saving_throw[1]=0;
-	mob->apply_saving_throw[2]=0;
-	mob->apply_saving_throw[3]=0;
-	mob->apply_saving_throw[4]=0;
 
 	/* stat the poly eating */
 	start_eating(mob);

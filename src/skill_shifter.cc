@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/10/07 08:40:46 $
-*  $Revision: 1.58 $
+*  $Author: dwb $
+*  $Date: 2001/10/07 09:27:04 $
+*  $Revision: 1.59 $
 */
 #include "config.h"
 
@@ -337,6 +337,14 @@ void do_cocoon(COMMAND_ARGS)
   if (ch->master)
     stop_follower(ch, false);
   stop_all_followers(ch);
+// moved this up so that any spells which affect these attributes
+// don't get confused when affects wear off
+  mob->abilities.str=ch->abilities.str;
+  mob->abilities.wis=ch->abilities.wis;
+  mob->abilities.intel=ch->abilities.intel;
+  mob->abilities.dex=ch->abilities.dex;
+  mob->abilities.con=ch->abilities.con;
+
 
   SwitchStuff(ch, mob);
 
@@ -368,11 +376,13 @@ void do_cocoon(COMMAND_ARGS)
   mob->birth = ch->birth;
   mob->logon = ch->logon;
   mob->played = ch->played;
+/* Moved this upward, before switchstuff so that affects transfer properly
   mob->abilities.str=ch->abilities.str;
   mob->abilities.wis=ch->abilities.wis;
   mob->abilities.intel=ch->abilities.intel;
   mob->abilities.dex=ch->abilities.dex;
   mob->abilities.con=ch->abilities.con;
+*/
   mob->birth=ch->birth;
 
   char_to_room(mob, room);
