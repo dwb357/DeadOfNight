@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: egreen $
-*  $Date: 1996/04/19 05:47:11 $
-*  $Revision: 1.39 $
+*  $Date: 1996/04/19 08:14:04 $
+*  $Revision: 1.40 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1209,7 +1209,7 @@ void spell_resurrection(byte level, struct char_data *ch, int type,
 	 should be charmed and follower ch
 	 */
 
-      if(NewSkillSave(ch, victim, SPELL_RESURRECTION, +7, IMM_CHARM))
+      if(NewSkillSave(ch, victim, SPELL_RESURRECTION, -7, IMM_CHARM))
       {
 	do_say(victim, "Thank you very much!", 0);
 	GET_HIT(victim) = GET_MAX_HIT(victim) / 2;
