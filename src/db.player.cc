@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/10/01 04:32:00 $
-*  $Revision: 1.64 $
+*  $Date: 1997/12/10 00:45:28 $
+*  $Revision: 1.65 $
  */
 
 
@@ -39,7 +39,7 @@
 #include "timers.h"
 #include "periodic.h"
 
-#define PLAYER_VERSION		10
+#define PLAYER_VERSION		11
 #define TANNED_GEAR_WEAPON      6648
 
 static long file_version;
@@ -1042,6 +1042,7 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
   int	status;
   dword	player_off, objects_off, aliases_off;
   dword	magic;
+  word armor;
   byte  tmp;
   
   status = 0;
@@ -1097,7 +1098,7 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
        (file_version > 0 && getword(&ch->flee, fp)) ||
        getword(&ch->move, fp) ||
        getword(&ch->max_move, fp) ||
-       getword(&ch->armor, fp) ||
+       getword(&armor, fp) ||
        getdword(&ch->gold, fp) ||
        getdword(&ch->bankgold, fp) ||
        getdword(&ch->exp, fp) ||
@@ -1137,6 +1138,20 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
 
     SetRacialAttribs(ch);
     SetClassAttribs(ch);
+
+    if(armor != ch->armor)
+    {
+	if(file_version > 10)
+	{
+	    print_log("%s has invalid ac %d should be %d",
+		      GET_NAME(ch), armor, ch->armor);
+	    ch->armor = armor;
+	}
+	else
+	    print_log("%s has invalid ac %d should be %d (fixed)",
+		      GET_NAME(ch), armor, ch->armor);
+
+    }
   }
 
   if(flags & READ_ALIASES)
