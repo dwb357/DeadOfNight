@@ -301,12 +301,12 @@ F
 #ROOMS
 #7200
 Water Cavern~
-Underwater, in a tunnel.  What could be nicer?  Well, maybe if the water
-weren't so murky and filled with so many things that a person really
-doesn't want to look too closely at... but at least the water is warmer
-than a person would expect, what with it being underground and all. 
-However, the water flow is pretty strong, that could explain some of the
-warmth.
+  Underwater, in a tunnel.  What could be nicer?  Well, maybe if the
+water weren't so murky and filled with so many things that a person
+really doesn't want to look too closely at... but at least the water is
+warmer than a person would expect, what with it being underground and
+all.  However, the water flow is pretty strong, that could explain some
+of the warmth.
 ~
 0 9 -1 60 7201 2 0 9 0 0
 D2
@@ -666,7 +666,7 @@ sewer~
 0 0 7231
 S
 #7222
-Walkway ledge~
+Walkway Ledge~
   You are on a narrow walkway that is slick with sludge.  Just to the
 south of you, you see a flowing river of what might be water with a whole
 lot of garbage in it.  You can see some light shining down on the walkway

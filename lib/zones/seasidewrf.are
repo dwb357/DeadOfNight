@@ -245,14 +245,19 @@ L
 Pit~
   A really big hole has been dug, or found at the northern end of this
 street.  You can hear odd grumbling noises coming from the open pit.  The
-opening for the pit seems too narrow to fit your form however.  To the
-south is the rest of the wharves.
+opening for the pit seems it might be too narrow to fit your form.  To
+the south is the rest of the wharves.
 ~
 0 524288 1
 D2
 ~
 wharves~
 0 0 12101
+D5
+
+~
+~
+0 0 7205
 S
 #12101
 Wharves~
