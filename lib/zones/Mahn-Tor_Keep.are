@@ -814,11 +814,19 @@ a golden breastplate~
 A golden breastplate lies here.
 ~
 ~
-9 0 9 65
+9 33554692 9 1610613483
 15 15 0 0
-18 35000 6500
+18 35000 40000
 A
 13 25
+A
+1 2
+A
+36 10
+A
+18 2
+A
+19 2
 #5862
 cape white silk~
 a billowing white cape~
@@ -961,9 +969,15 @@ a golden holy symbol~
 A small holy symbol on a golden chain lies here.
 ~
 ~
-9 0 5 0
+9 33554432 5 1610613741
 10 10 0 0
-3 10000 1000
+3 10000 35000
+A
+45 9633802
+A
+45 11534346
+A
+45 9699338
 #5875
 ring marble thick~
 a thick marble ring~
@@ -1364,7 +1378,7 @@ a pair of steel vambraces~
 A gleaming pair of vambraces lies here.
 ~
 ~
-9 0 256 73
+9 0 257 73
 10 10 0 0
 7 5000 450
 #5914
@@ -3685,6 +3699,7 @@ A grey door leads west.
 ~
 12 585 0
 D3
+
 ~
 grey door~
 39 5908 5947
@@ -3698,6 +3713,7 @@ brown door leads east.
 ~
 12 585 0
 D1
+
 ~
 brown door~
 33 5904 5947
@@ -4034,7 +4050,8 @@ D 0     5939     3     2
 D 0     5942     1     2
 D 0     5942     3     2
 D 0     5947     1     2
+D 0     5947     3     2
 D 0     5948     3     2
-D 0     5948     3     2
+D 0     5949     1     2
 D 0     5912     2     1
 S

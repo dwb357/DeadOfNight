@@ -120,7 +120,7 @@ F
 #11699
 new vampire~
 a weak vampire~
-A newly made vampire stumbles toward you for it's first meal.
+A newly made vampire stumbles toward you for its first meal.
 ~
 Just minutes ago this thing was a living, breathing human, but no more.
 There is a ragged hole in its neck that is already healing, and at a
@@ -142,13 +142,13 @@ F
 #11700
 lunar moon mage~
 a lunar mage~
-A dark being, illuminated by the light of the moon, calls you to it's cause.
+A dark being, illuminated by the light of the moon, calls you to its cause.
 ~
 Apparently, the Moon Mage council thought that a good place to start its
 expansion would be Transylvania.  The representative they sent did not
 count on the the powers of Dracula... and it is now a vampire, albeit a
 very strong one.  It is in charge of pulling new victims into the ranks,
-but still retains its loyalty to the moon and it's power.  You can hear
+but still retains its loyalty to the moon and its power.  You can hear
 its voice in your head, calling for you to join it.
 ~
 32802 33554436 -1000 A 3
@@ -194,7 +194,7 @@ jounhol~
 the jounhol~
 A furry red man-thing swings a clawed hand at you.
 ~
-The jounhol is a thing of Ancient Times, used as tanks by the Mages of
+The jounhol is a thing of ancient times, used as tanks by the mages of
 old who eventually brought about the Breaking.  It is shaped much like a
 man, but is stockier with red curly hair all over its body.  Its hands
 also wield fierce claws.
@@ -215,10 +215,10 @@ Count Dracula~
 The ruler of the undead stands ready to welcome you to his ranks.
 ~
 He's about 6'5", and rather thin.  He shows enormous power, however, by
-embedding a steel knife where your head was moments ago inches into the
-stone.  He is the ruler of the Castle, and these realms, and together
-with the Moon Mages intends to turn the surrounding lands into his
-personal Empire.
+embedding a steel knife several inches into the stone where your head was
+moments ago.  He is the ruler of the castle, and these realms, and
+together with the Moon Mage intends to turn the surrounding lands into
+his personal empire.
 ~
 32770 33554564 -1000 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -240,9 +240,9 @@ the ancient guard~
 A castle guard is here, manning the watch.
 ~
 This guard is as old as Dracula himself, and is said to have been made a
-vampire the same night the Count himself was.  He is forever loyal, and
-is more than strong enough to rip your head off of your shoulders with
-one swoop, if you aren't careful.
+vampire the same night as the Count himself.  He is forever loyal, and is
+more than strong enough to rip your head off of your shoulders with one
+swoop, if you aren't careful.
 ~
 32770 33554436 -1000 A 4
 45 -20 -20 45d8+1383 5d8+23
@@ -299,9 +299,9 @@ F
 #11707
 dracula torturer~
 a muscular torturer~
-A halforc smiles at you, and gets you ready for the rack.
+A half-orc smiles at you, and gets you ready for the rack.
 ~
-A typical halforc, big, slow, and stupid.  The big part you are going to
+A typical half-orc, big, slow, and stupid.  The big part you are going to
 have to worry about, though, because if you get caught by this guy your
 life will hit an abrupt stop.
 ~
@@ -378,7 +378,7 @@ F
 #OBJECTS
 #11693
 gate dracula key~
-a gatekey~
+a gate key~
 A large metal key with the emblem of the Count Dracula is hidden away here.
 ~
 ~
@@ -416,7 +416,7 @@ L
 #11696
 soft leather jacket~
 a leather jacket~
-A well weathered but soft leather jacket has been left here by it's owner.
+A well weathered but soft leather jacket has been left here by its owner.
 ~
 ~
 9 16 9 67
@@ -429,7 +429,7 @@ L
 #11697
 black dracula sword~
 a black sword~
-A pitch black sword has bloody streaks going down it's razor sharp blade.
+A pitch black sword has bloody streaks going down its razor-sharp blade.
 ~
 ~
 5 33554502 8193 99
@@ -443,8 +443,8 @@ L
 40
 #11698
 moon earring~
-a moon shaped earring~
-A moon shaped earring reflects the light of the sun.
+a moon-shaped earring~
+A moon-shaped earring reflects the light of the sun.
 ~
 ~
 11 1 262145 0
@@ -457,7 +457,7 @@ L
 #11699
 mage hat~
 a mage's hat~
-A hat of incredible magic abilities has been ripped off it's dead owner.
+A hat of incredible magic abilities has been ripped off its dead owner.
 ~
 ~
 11 75 17 2097219
@@ -470,7 +470,7 @@ L
 #11700
 stone arm plates~
 some arm plates~
-A set of black stone armplates, here to be taken.
+A set of black stone arm plates are here to be taken.
 ~
 ~
 9 33554504 257 2097556
@@ -502,7 +502,7 @@ L
 #11702
 forsaken dagger~
 a long dagger~
-A dagger of the traitor, stolen from it's owner.
+A dagger of the traitor, stolen from its owner.
 ~
 ~
 5 33554438 16385 2098076
@@ -539,10 +539,10 @@ L
 #11705
 captains jacket~
 a jacket~
-A jacket with many many pockets.
+A jacket with many many pockets is crumpled on the ground.
 ~
 ~
-15 33554432 1033 2097156
+15 33554432 1033 2097556
 100 0 0 0
 25 20000 90000
 A
@@ -552,15 +552,13 @@ L
 #ROOMS
 #11693
 Approaching Castle Dracula's Gates~
-  You reach the end of the Main Street and come up to the gates of the
-castle.  The building is truely enormous, reaching such a height that you
-can't see the top of it.  The cold black stone is chilling, and sends
-shivers up your spine, but the wind is growing worse and you have heard
-rumors of people freezing to death in this country at night.  You go to
-the guards, who are nothing more than frightened villagers huddling
-around a fire, and ask to be let in.  Immediately, they insist that you
-leave from this place and never come back.  You're in a bind now... you
-can't feel your fingers.
+  You are the end of the Main Street and upon the gates of the castle. 
+The building is truely enormous, reaching such a height that you can't
+see the top of it.  The cold black stone is chilling, and sends shivers
+up your spine, but the wind is growing worse and you have heard rumors of
+people freezing to death in this country at night.  The guards, who are
+nothing more than frightened villagers huddling around a fire, insist
+that you leave from this place and never come back.  
 ~
 0 0 0
 D0
@@ -574,13 +572,11 @@ D2
 S
 #11694
 At the Gates of Dracula's Castle~
-  Using your wits and getting past the guards wasn't easy, but you
-finally did it.  As you get up close to the doors, you see a gargoyle's
-head, made of pure gold, nailed to the front of the eight foot tall door.
-You can easily get through the door, but do you really want to go in?
-Something suddenly snorts in the darkness, and you turn around with your
-weapon ready to bear.  As soon as you see it's just the stable you are
-glad there's no-one about.
+  Up close to the doors, you see a gargoyle's head, made of pure gold,
+nailed to the front of the eight foot tall door.  You can easily get
+through the door, but do you really want to go in?  Something suddenly
+snorts in the darkness, but upon turning around you can see it's just the
+noises of the stable.
 ~
 0 1 0
 D0
@@ -599,9 +595,8 @@ S
 #11695
 Stables~
   The Count Dracula is obviously a lover of horses... these are some of
-the finest animals you have ever seen.  No-one is here this late at
-night, but the intense staring of a huge black stallion makes you
-uncomfortable.
+the finest animals you have ever seen.  No-one is here this late at night
+except for the huge black stallion staring intently at you.
 ~
 0 1 0
 D3
@@ -611,12 +606,12 @@ D3
 S
 #11696
 Hallway~
-  A servant looks your way as you walk in, but since you look like quite
-a fearsome person, he doesn't bother you.  The hallway ceiling lays many
-feet above your head, and the carpet under your feet is three inches
-thick.  The incredible splendor here is accented by the many beautiful
-paintings, each worth millions of gold coins each.  As big as it is, the
-hallway is pretty straightforward.  The only open exit lays north.
+  A servant looks your way, but since you look like quite a fearsome
+person, he doesn't bother you.  The hallway ceiling lays many feet above
+your head, and the carpet under your feet is three inches thick.  The
+incredible splendor here is accented by the many beautiful paintings,
+each worth millions of gold coins each.  As big as it is, the hallway is
+pretty straightforward.
 ~
 0 1 0
 D0
@@ -663,9 +658,7 @@ Sleeping Quarters~
   The three walls that face you when you walk in are covered floor to
 ceiling with bunk beds that are bolted to the face of the wall.  There is
 one off duty guard here, sharpening his rather pitiful blade.  Several
-people lay sleeping, all with armor and swor ds within easy reach.  The
-guard's sleeping quarters are quiet, at least until one awake guard
-wields his sword and tells you to get out.
+people lie sleeping, all with armor and swords within easy reach.
 ~
 0 1 0
 D2
@@ -675,12 +668,10 @@ D2
 S
 #11699
 Training Area~
-  You walk into a small jousting area, where the local peasents are
-trained to be the Castle guards.  A straw filled mat covers the entire
+  You walk into a small jousting area, where the local peasants are
+trained to be the castle guards.  A straw-filled mat covers the entire
 middle area of the room, and cheap weapons cover the walls.  The place is
-empty now, and you go over to a corner to lay  down and rest.  All of a
-sudden, though, a figure clothed in black knocks you to the ground!  As
-you slowly stand up, it circles you, and then strikes!
+empty now, at least at first glance.
 ~
 0 1 0
 D0
@@ -713,10 +704,10 @@ D0
 0 0 11699
 S
 #11701
-Maid's Room~
-  Walking in here brings upon you several shrieks.  This is the maid's
-room., and several are standing around in states of undress.  They don't
-care much for this dark stranger, and start pushing you out the door.
+Maids' Room~
+  Walking in here brings upon you several shrieks.  This is the maids'
+room, and several are standing around in various states of undress.  They
+don't care much for much care for your company, apparently.
 ~
 0 1 0
 D2
@@ -727,8 +718,8 @@ S
 #11702
 Closet~
   Nothing more than a smallish closet, it has the wrappings and coats of
-the people hanging in it.  You do notice one very beautiful cloak, and
-wonder if you could get away with taking it.
+several people hanging in it.  You do notice one very beautiful cloak...
+maybe you could get away with taking it?
 ~
 0 1 0
 D0
@@ -742,10 +733,10 @@ D1
 S
 #11703
 Secret Passage~
-  You have opened a secret passage leading from the closet and walked
-into it.  The space between the walls here is extremely narrow, and the
-walls themselves are sharp, uncovered rock.  Unless there's some might
-good treasure up ahead, coming down this way just isn't worth it.
+  You are in a secret passage leading from a closet off the hallway.  The
+space between the walls here is extremely narrow, and the walls
+themselves are sharp, uncovered rock.  Unless there's some mighty good
+treasure up ahead, coming down this way just isn't worth it.
 ~
 0 1 0
 D1
@@ -759,10 +750,10 @@ D2
 S
 #11704
 Secret Passage~
-  It only gets narrower as you keep going.  Also, this part of the
-passage seems to have bats... it obviously hasn't been used in a long
-time, if it is infested with vermin.  You hear a faint mumbling coming
-from not too far ahead.
+  This part of the passage is narrow and rocky... not to mention infested
+with bats.  It obviously hasn't been used in a long time, if it is
+infested with vermin.  You hear a faint mumbling coming from not too far
+to the east.
 ~
 0 1 0
 D1
@@ -776,13 +767,11 @@ D3
 S
 #11705
 Closed Doors~
-  A certain bat flies through the passage very fast, and you decide to
-follow it.  Quickly, the passage widens out until you come out into a
-large space, where a set of double doors are closed.  The doors are made
-of the same black stone as the castle, but the most disturbing aspect is 
-the insignia on it.  Beyond those doors is a temple of the dreaded Moon
-Mages.  Could you have made a life ending mistake just by entering the
-castle?  Your thoughts are cut short as two pale guards rush you.
+  The passage here widens out until you come out into a large space,
+where a set of double doors are closed.  The doors are made of the same
+black stone as the castle, but the most disturbing aspect is the insignia
+on it.  Beyond those doors is a temple of the dreaded Moon Mages.  Could
+you have made a life ending mistake just by entering the castle?
 ~
 0 1 0
 D0
@@ -799,12 +788,10 @@ Temple of the Moon~
   The first thing you see is blood.  The second thing you see is the full
 moon, shining through a large window in the top of the room.  This is the
 temple of the Moon, a place made by the Guild of the Moon Mages to  
-worship and make sacrifices to the Moon to gain its power.  You are 
-shocked that the Count Dracula would allow something like this in his
-castle, but you no longer wonder of the people's fear.  The only people
-in here are yourself and the Moon Mage.  As you look closer you see it is
-drinking a body's blood!  This whole place is a hole of vampires... and
-it looks as if the undead Mage intends to make you one too!
+worship and make sacrifices to the moon to gain its power.  As you look
+closer you see on the floor a still body, very pale and with two small
+punctures on its throat.  This whole place is a nest of vampires... even
+the Moon Mage!
 ~
 0 1 0
 D2
@@ -814,11 +801,9 @@ D2
 S
 #11707
 Hallway~
-  Nothing much has changed here, there is as much luxury as before.  You
-notice the wooden walls are enscribed with pictures well known for being
-made by the dwarven craftsman Howrang.  He was a good friend of yours,
-and before his disappearance years ago he never mentioned coming to
-Transylvania.  Maybe if you can meet the Count he would talk about it.
+  Nothing much has changed here, there is luxury everywhere.  You notice
+the wooden walls are enscribed with pictures well known for being made by
+the reknown dwarven craftsman Howrang.  
 ~
 0 1 0
 D0
@@ -833,9 +818,9 @@ S
 #11708
 Stairs~
   At the end of the hallway lies a staircase.  There are also several
-doors leading off to different places on this level of the castle.  Your
-main concern, however, are the two huge guards rushing you, intent on
-killing the intruder.
+doors leading off to different places on this level of the castle.  This
+is also a guardpost, where the Count's loyal servents wait to stop people
+like you from bothering him with your petty concerns.
 ~
 0 1 0
 D1
@@ -861,15 +846,14 @@ D5
 S
 #11709
 Parlor~
-  This room, where Dracula keeps his guests, is truely magnificent.
-Large, luxorious couches lined with velvet are across the room from the
-one wall which has a window, showing the gardens and tonight's full moon.
-A large picture of whom you take to be the Count is over the fireplace...
-he has the face of one who could be anywhere from age twenty to sixty. 
-Although the room has no lights, the moon illuminates it enough to see. 
-Taking a moment to look out the window at the estates's large gardens,
-you catcha fleeting movement of gray cross the edge of the Green.  Was
-that a wolf?
+  This room, where Dracula keeps his guests, is truly magnificent. 
+Large, luxurious couches lined with velvet are across the room from the
+one wall which has a window, showing the gardens below.  A large picture,
+which presumably is of the Count, is over the fireplace... he has the
+face of one who could be anywhere from age twenty to sixty.  Although the
+room has no lights, it is illuminated enough to see.  Taking a moment to
+look out the window at the estates's large gardens, you catcha fleeting
+movement of gray cross the edge of the Green.  Was that a wolf?
 ~
 0 0 0
 D1
@@ -888,7 +872,7 @@ plundering mood, you could probably lift a few pieces of silverware out
 of the cabinets.  A large, rectangular oak table lies in the middle of
 the room, with a captain's chair laying at the head of it.  The whole
 place looks as if it hasn't been used in quite a while, although the
-maid's have done their job well; not a speck of dust lays on anything.
+maids have done their job well; not a speck of dust lies on anything.
 ~
 0 1 0
 D1
@@ -919,13 +903,12 @@ S
 Patio~
   A wooden patio is here, perfect for overlooking the garden.  Ornate
 rocking chairs are kept here, and unlike other things in this creepy
-place they look as if they have been used quite a bit.  You sit and rest
-your bones, taking in the breathtakingly beautiful sight of the moon-lit
-gardens.  From edge to edge, the place must be at least two acres across.
-While small parts of it are used to grow food like corn and wheat, the
-vast majority is used to grow flowers.  Taking all this in, you notice
-two strange things about the flowers... one, they haven't died from many
-days in the freeze, and two, they would be downright ugly in the sun.
+place they look as if they have been used quite a bit.  From edge to
+edge, the garden must be at least two acres across.  While small parts of
+it are used to grow food like corn and wheat, the vast majority is used
+to grow flowers.  Taking all this in, you notice two strange things about
+the flowers... one, they haven't died from many days in the freeze, and
+two, they would be downright ugly in the sun.
 ~
 0 0 0
 D1
@@ -939,11 +922,12 @@ D3
 S
 #11713
 Pit~
-  All the charm this place had to this moment slips out in the second it
-takes to jump down here.  A damp, stinking, dreary pit, everywhere you
-look rats are jumping around.  Faintly, you hear screams, and decide to
-get out of here.  Looking up, however, you see that only someone with
-phenominal climbing skills or the ability to fly could get up there. 
+  All the charm this place had until this moment slips out in the second
+it takes to jump down here.  A damp, stinking, dreary pit, everywhere you
+look rats are jumping around.  Faintly you hear screams... maybe it would
+be a good idea to get out of here?  Looking up, however, you see that
+only someone with phenominal climbing skills or the ability to fly could
+get up there. 
 ~
 0 1 0
 D0
@@ -958,10 +942,10 @@ S
 #11714
 Middle of Garden~
   You stand in the garden, surrounded by thousands of flowers.  None of
-them are yellow, or red, like most flowers, but are blue, black, and some
-a strange silver color.  Normally drab colors, they reflect the moon like
-mirrors, and are enough to take your breath away.  The Count Dracula is
-definetely a creature of the night....
+them are yellow or red, like most flowers, but are blue, black, and some
+a strange silver color.  Normally drab colors, they reflect moonlight
+like mirrors, and are enough to take your breath away.  The Count Dracula
+is definately a creature of the night...
 ~
 0 0 2
 D0
@@ -974,14 +958,13 @@ D1
 0 0 11712
 S
 #11715
-Corn fields~
+Corn Fields~
   Being a smart and experienced noble, the Count grows his own food
 instead of importing it.  The plants growing here, like all the others,
-don't seem to be effected by the frost.  The only other place you have
+don't seem to be affected by the frost.  The only other place you have
 seen that in is the King of Pangaea's fields, and it takes ten of the
-most powerful druids and mages to control the elements to that extent. 
-Suddenly, with nothing more than an animal grunt to announce it's
-presence, a huge jounhol attacks from the left.
+most powerful druids and mages to control the elements to that extent.  
+>From somewhere nearby you can hear some sort of animal grunting.
 ~
 0 0 2
 D1
@@ -999,15 +982,10 @@ D3
 S
 #11716
 The Green~
-  This smallish part of the Garden is boarded on one side by the
+  This smallish part of the garden is boarded on one side by the
 Transylvania forest and on the others by the food fields.  It has been
 left entirely for grass to grow, and you guess it is used as an
-occasional pasture for the horses.  A voice speaking direct ly behind you
-startles you, making you rush around like a first leveled Commoner. 
-Standing there is a vampire, rather normal looking apart from the fact
-that his eyes glow bright yellow, like a wolves.  Speaking of wolves,
-five large specimens detach thems elves from the shadows of the forest
-and at his command, leap for your throat with him.
+occasional pasture for the horses.  
 ~
 0 0 0
 D3
@@ -1017,11 +995,11 @@ D3
 S
 #11717
 Bench~
-  A lone bench sits in this part of the Garden, and to your surprise you
+  A lone bench sits in this part of the garden, and to your surprise you
 see lover's initials carved into it.  Apparently there were other owners
 of this castle before Dracula took over.  Despite all that has gone on,
-this gives you a feeling of peace, and you feel like you could finally
-just rest for a few minutes, despite tonight's ongoing nightmare.
+this is a comforting reminder that not all places are like this ongoing
+nightmare.
 ~
 0 32784 0
 D1
@@ -1034,8 +1012,8 @@ Pit~
   The pit continues on here.  As disgusting as ever, you know for sure
 now that what you hear is distant screams.  Not all of them sound human,
 either.  A small stream runs beside you, and its not until you lean over
-to wash the sweat and dirt off of your face that you see it is blood. 
-You look away, trying to quell the rising vomit in your throat.
+to wash the sweat and dirt off of your face that you see it is not water
+but blood.
 ~
 0 1 0
 D2
@@ -1049,14 +1027,10 @@ D3
 S
 #11719
 Torture Room~
-  Walking at a quicker pace now, you burst into the room where the people
-are being tortured.  Several racks lay around, more than half occupied
-with people.  A large fire gives the room warmth as well as serving as a
-heating device for the brands and pokers.  Everyone who is conscious
-screams at you for help, but most of your attention is focused on the
-huge halforc torturer standing in the middle of the room.  He smiles and
-says 'He usually sends guards along with fresh meat, but it makes no
-difference.'
+  Several racks lay around, more than half occupied with people.  A large
+fire gives the room warmth as well as serving as a heating device for the
+brands and pokers.  Everyone who is conscious screams at you for help, or
+warns you of the huge half-orc torturer responsible for this place.
 ~
 0 1 0
 D1
@@ -1072,8 +1046,8 @@ S
 Coffins~
   Coffins... nothing but what looks like dozens of coffins.  This must be
 where the vampires currently roaming the castle sleep in the day, safely
-out of the way.  Fortunetely for you, most are gone right now, but there
-are a few left and they are coming right at you!
+out of the way.  Fortunetely for you, most are gone right now, but you'd
+better watch out... there may be a few nearby!
 ~
 0 1 0
 D1
@@ -1083,12 +1057,11 @@ D1
 S
 #11721
 Curving Stairs~
-  This staircase must go up at least thirty feet.  It curves as it goes
-up, so by the time you reach this point you are starting to get slightly
-nautious.  By this time you have plenty to talk to the Count about, and
-you intend on seeing him whether he wants to or not.  A horrific scream
-almost makes you loose your balance and topple down the stairs... a man's
-voice then shouts out 'GET OUT OF MY CASTLE, MORTAL!'
+  This staircase must go up at least thirty feet, curving slightly as it
+stretches toward the ceiling.  By this time I'm sure you have plenty to
+talk to the Count about - but are you really certain you want to?  A
+horrific scream almost makes you lose your balance and topple down the
+stairs, and a man's voice shouts out 'GET OUT OF MY CASTLE, MORTAL!'
 ~
 0 1 0
 D4
@@ -1105,11 +1078,9 @@ Top of the Stairs~
   The top of the staircase doesn't come up all the way to level with the
 top floor.  You have to jump from the nearest stair to grab hold of the
 edge and pull yourself up.  What you see isn't pretty.  Everywhere you
-look there are bloodstains, old and new. Right next to a guard corpse you
-see written in blood "Leave my castle and you live...do not, and join me
-for all eternity."  You go to investigate the strange scratching heard
-from the room to the east, but a sudden rush of guards from the north and
-south do more to worry you.
+look there are bloodstains, old and new.  Right next to a guard corpse
+you see written in blood "Leave my castle and you live...do not, and join
+me for all eternity."  
 ~
 0 0 0
 D0
@@ -1135,11 +1106,10 @@ D5
 S
 #11723
 Guard Barracks~
-  A number of undead guards look up in surprise when you walk in.  Any
-normal person would have been felled by the sheer number of vampires
-between here and the front door.  A vampire with Captain's stripes on his
-collar points at you and utters a gutteral snarl.  At once you are
-attacked at all sides.
+  This is a chamber for Dracula's vampyric guards.  A number of coffins
+line the windowless room, and sharp weapons line the walls.  Not that
+weapons are really necessary for *these* guards - their fangs are quite
+enough for most intruders!
 ~
 0 1 0
 D2
@@ -1149,15 +1119,14 @@ D2
 S
 #11724
 Feeding Room~
-  Your heart jumps into your throat when you walk in here.  Attached to
-the Walls are about two dozen crucifixes, each with a person nailed to
-it.  Several have their throats town open. and you know that for each of
-those one vampire has eaten it's fill tonight.  The only explanation you
-can think of is that at this point of his plan Dracula doesn't want
-vampires roaming the town and further, spreading more rumors than
-necessary.  One of the people brings you out of your thoughts by groaning
-loudly.  Maybe the best thing to do would be to end these people's
-misery?
+  Attached to the walls are about two dozen crucifixes, each with a
+person nailed to it.  Several have their throats torn open. and you know
+that for each of those one vampire has eaten its fill tonight.  The only
+explanation you can think of is that at this point of his plan Dracula
+doesn't want vampires roaming the town any further, spreading more rumors
+than necessary.  One of the people brings you out of your thoughts by
+groaning loudly.  Maybe the best thing to do would be to end these
+people's misery?
 ~
 0 1 0
 D0
@@ -1167,13 +1136,10 @@ D0
 S
 #11725
 Unfinished Room~
-  As you walk in here the scratching sound only gets louder.  When you
-finally get a good look, you see that this room does not have the
-characteristic wall scrollings of the other rooms, and someone is right
-here finishing them. Wait... that figure looks familiar... could it by
-Howrang?  You call his name and he turns around, but he is no longer as
-you knew him.  He bares his canines and snarls, and an instant later 
-leaps for you.
+  A scratching sound barely audible at the doorway gets louder toward the
+far side of the room.  When you finally get a good look, you see that
+this room does not have the characteristic wall scrollings of the other
+rooms, and someone has been recently here finishing them. 
 ~
 0 1 0
 D3
@@ -1184,12 +1150,11 @@ S
 #11726
 Black Corrider~
   The decorations end here.  An incredible evil fills every inch of the
-air you breath, and some strange force seems to be trying to keep you
-from moving forward, but you manage to push through it.  Even with the
-advanced vision your equipment loans you, you can't see more than two
-feet in front of you.  Even if for some reason Dracula doesn't want to
-see you, the laugh he lets out as you reach the entryway into the next
-room almost makes you let loose your bowels.
+air you breathe and some strange force seems to be trying to keep you
+from moving forward, but you manage to push through it.  It's difficult
+to see even two feet in front of you.  A maniacal laugh as you reach the
+entryway into the next room is almost enough to make a seasoned
+adventurer let loose his bowels.
 ~
 0 16513 0
 D1
@@ -1204,10 +1169,8 @@ S
 #11727
 Dracula's Suite~
   Hardly anything at all is in here, save the black onyx coffin in the
-middle of the room.  Just as you walk in  you see a black shape jump
-through a square hole in the roof.  All that is left to face you are two
-ancient looking guards, both eight feet tall and both moving so fast you
-can only make out the glint of teeth and the flap of a cloak.
+middle of the room.  Just as you enter, you see a black shape jump
+through a square hole in the roof.  
 ~
 0 1 0
 D1
@@ -1221,16 +1184,11 @@ D4
 S
 #11728
 Moonlit Tower~
-  This smallish tower has no roof, and is let open to allow the moonlight
-to flood the area.  As you climb up, a leather covered foot hits you
-directly below the chin, slamming you into a wall and almost knocking you
-unconcious.  Shaking away the cobwebs, you turn to face the master of the
-manor.  Count Dracula is almost normal looking, except for his outlandish
-clothes and the thick, bloody canines that show over his lips.  Before he
-attacks, he utters these words, 'A prophet told me a person would once
-storm the castle, kill the guards, and destroy me... before I killed her.
-I'm going to make sure that never comes true... welcome, to the Eternal
-Darkness.'
+  This smallish tower has no roof, and is let open to allow moonlight to
+flood the area at night.  A voice coming from all around you says, 'A
+prophet told me, before I killed her, that a person would once storm the
+castle, kill the guards, and destroy me...  I'm going to make sure that
+never comes true.  Welcome, to the Eternal Darkness.'
 ~
 0 1 0
 D5
