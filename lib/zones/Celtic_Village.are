@@ -4,7 +4,7 @@ celtic duck~
 a large duck~
 A large duck waddles about the park.
 ~
-You see a large bird with a flat beak.  It's orange legs end with large
+You see a large bird with a flat beak.  Its orange legs end with large
 feet with webbed toes, ideal for swimming.
 ~
 0 0 0 A 3
@@ -22,7 +22,7 @@ celtic pigeon~
 a small pigeon~
 A small pigeon hops about looking for food.
 ~
-  Although a small bird it's quite plump.  You wonder if it would make a
+Although a small bird, it's quite plump.  You wonder if it would make a
 good meal.
 ~
 0 0 0 A 3
@@ -71,7 +71,7 @@ F
 ~
 #10004
 celtic bar-maid~
-a pretty bar-maid~
+a pretty barmaid~
 A barmaid scurries about bringing fresh pints to the patrons.
 ~
 You look at a small lass with bright eyes.
@@ -202,10 +202,10 @@ F
 ~
 #10011
 celtic alchemist kari~
-The alchemist~
+the alchemist~
 The alchemist is here mixing up some unknown potion.
 ~
-You gaze upon a ravishing beauty.  Heir long brown hair shines in the
+You gaze upon a ravishing beauty.  Her long brown hair shines in the
 light from the window.  As you look into her blue eyes you see a glint of
 mischievousness that makes you wonder what she's thinking.
 ~
@@ -284,7 +284,7 @@ celtic maiden woman~
 a celtic maiden~
 A fair maiden walks about.
 ~
-Her long red hair sets your heart a flutter.
+Her long red hair sets your heart a-flutter.
 ~
 16 0 1000 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -332,7 +332,7 @@ F
 ~
 #10018
 celtic mother woman~
-a mother to be~
+a mother-to-be~
 A woman who is obviously with child stands here.
 ~
 
@@ -446,8 +446,8 @@ A potion is here, looking like it used to be yellow.
 L
 1
 #10004
-potion healing~
-a Potion of Healing~
+potion healing heal~
+a potion of healing~
 A vial with an international white and red label is here.
 ~
 ~
@@ -538,7 +538,7 @@ L
 #10012
 celtic work gloves~
 a pair of work gloves~
-A pair of worn work gloves is on the ground.
+A pair of worn work gloves are on the ground.
 ~
 ~
 11 33554432 129 0
@@ -566,9 +566,9 @@ A
 L
 50
 #10014
-celtic sword~
+celtic sword fine~
 a fine sword~
-A sword with celtic knot-work engraved in the blade is here.
+A sword with celtic knotwork engraved in the blade is here.
 ~
 ~
 5 33554501 8193 268435563
@@ -585,7 +585,7 @@ L
 #10015
 celtic body armor~
 some silver armor~
-Some silver armor with celtic knot-work engraved on it is here.
+Some silver armor with celtic knotwork engraved on it is here.
 ~
 ~
 9 33554437 9 73
@@ -646,7 +646,7 @@ L
 #ROOMS
 #10000
 A Small Cobblestone Path~
-  You walk along a small path.  Its' red stones make an uneven surface and
+  You walk along a small path.  Its red stones make an uneven surface and
 you pity those coming by wagon.  The trees that line the road are thick
 and you peer into them, wondering if you are alone.
 ~
@@ -661,11 +661,10 @@ D1
 0 0 4741
 S
 #10001
-A Small cobblestone Path~
-  You walk along a small path.  Its' red stones make an uneven surface and
+A Small Cobblestone Path~
+  You walk along a small path.  Its red stones make an uneven surface and
 you pity those coming by wagon.  The trees that line the road are thick
 and you peer into them, wondering if you are alone.
-
 ~
 0 0 3
 D0
@@ -682,10 +681,10 @@ D2
 0 0 10000
 S
 #10002
-A Small cobblestone Path~
-  You walk along a small path.  Its' red stones make an uneven surface and
-you pity those coming by wagon.  The trees that line the road are thick
-and you peer into them, wondering if you are alone. 
+A Small Cobblestone Path~
+  You walk along a small path.  Its' red stones make an uneven surface
+and you pity those coming by wagon.  The trees that line the road are
+thick and you peer into them, wondering if you are alone. 
 ~
 0 0 3
 D0
@@ -699,9 +698,9 @@ D2
 S
 #10003
 A Small Cobblestone Path~
-  You walk along a small path.  Its' red stones make an uneven surface and
-you pity those coming by wagon.  The trees that line the road are thick
-and you peer into them, wondering if you are alone. 
+  You walk along a small path.  Its' red stones make an uneven surface
+and you pity those coming by wagon.  The trees that line the road are
+thick and you peer into them, wondering if you are alone. 
 ~
 0 0 3
 D1
@@ -716,8 +715,8 @@ S
 #10004
 Baltic Avenue~
   You walk along a small street.  The north side is lined with identical
-small houses.  The south side is a long wall along it and you wonder what
-is on the other side of the wall.
+small houses.  The south side is a long wall along it.  Wonder what is on
+the other side of the wall?
 ~
 0 0 1
 D0
@@ -736,8 +735,8 @@ S
 #10005
 Baltic Avenue~
   You walk along a small street.  The north side is lined with identical
-small houses.  The south side is a long wall along it and you wonder what
-is on the other side of the wall. 
+small houses.  The south side is a long wall along it.  Wonder what is on
+the other side of the wall?
 ~
 0 0 1
 D0
@@ -760,8 +759,8 @@ S
 #10006
 Baltic Avenue~
   You walk along a small street.  The north side is lined with identical
-small houses.  The south side is a long wall along it and you wonder what
-is on the other side of the wall.
+small houses.  The south side is a long wall along it.  Wonder what is on
+the other side of the wall?
 ~
 0 0 1
 D0
@@ -784,8 +783,8 @@ S
 #10007
 Baltic Avenue~
   You walk along a small street.  The north side is lined with identical
-small houses.  The south side is a long wall along it and you wonder what
-is on the other side of the wall. 
+small houses.  The south side is a long wall along it.  Wonder what is on
+the other side of the wall?
 ~
 0 0 1
 D0
@@ -803,9 +802,9 @@ D3
 S
 #10008
 The Alley~
-  You walk into a small alley that runs to the north of Baltic Avenue.  It
-smells dank and you can barely make out something scurrying away in the
-darkness.
+  You walk into a small alley that runs to the north of Baltic Avenue. 
+It smells dank and you can barely make out something scurrying away in
+the darkness.
 ~
 0 1 1
 D0
@@ -819,9 +818,8 @@ D2
 S
 #10009
 Baltic Avenue~
-  Baltic Avenue turns to the south and heads toward another larger street. 
-Beyond that you can see what looks like a large park.
-
+  Baltic Avenue turns to the south and heads toward another larger
+street.  Beyond that you can see what looks like a large park.
 ~
 0 0 1
 D0
@@ -858,7 +856,6 @@ The Antrim Road~
   This is a much larger street than Baltic.  It is lined with several
 shops.  There is much activity as people go about their business buying
 things they need.
-
 ~
 0 0 0
 D0
@@ -883,7 +880,6 @@ The Antrim Road~
   This is a much larger street than Baltic.  It is lined with several
 shops.  There is much activity as people go about their business buying
 things they need.
-
 ~
 0 0 0
 D0
@@ -908,7 +904,6 @@ The Antrim Road~
   This is a much larger street than Baltic.  It is lined with several
 shops.  There is much activity as people go about their business buying
 things they need.
-
 ~
 0 0 0
 D0
@@ -933,7 +928,6 @@ The Antrim Road~
   This is a much larger street than Baltic.  It is lined with several
 shops.  There is much activity as people go about their business buying
 things they need.
-
 ~
 0 0 0
 D1
@@ -956,11 +950,10 @@ D2
 S
 #10016
 A Small House~
-  This house is larger than others on the street.  It's bare floors look
+  This house is larger than others on the street.  Its bare floors look
 to have been soaked in oil to keep the dust down.  Along the wall are
 several sconces with candles burning in them lighting the room.  There's
 a large fireplace on the far wall with a healthy fire burning in it.
-
 ~
 0 0 0
 D0
@@ -980,7 +973,6 @@ S
 A Small House~
   Another small house similar to the rest on this street.  There is a
 fire going and it's nice and cozy in here. 
-
 ~
 0 0 0
 D2
@@ -993,7 +985,6 @@ The Hole in the Wall~
   You walk into a small pub, aptly named the hole in the wall.  The
 bartender is busy poring drinks for the few patrons that are here.  Off
 to one side is a barmaid talking to a young man.
-
 ~
 0 4 0
 D0
@@ -1007,7 +998,7 @@ D1
 S
 #10019
 The Alley~
-The alley turns to the west here and appears to run behind the row of
+  The alley turns to the west here and appears to run behind the row of
 houses you saw on Baltic.  It is flanked by a tall stone wall to your
 left as you walk down the alley.
 ~
@@ -1039,10 +1030,9 @@ D3
 S
 #10021
 The Alley~
-You've come to the end of the alley.  To the south is a door that looks
-like it leads into none of the houses you walked by.  There's some garbage
+  You've come to the end of the alley.  To the south is a door that looks
+like it leads into one of the houses you walked by.  There's some garbage
 scattered about the ground and you wonder what this alley is used for.
-
 ~
 0 1 1
 D1
@@ -1056,9 +1046,8 @@ D2
 S
 #10022
 The Stairs~
- You climb the stairs.  As you walk they creak slightly and you wonder
+  You climb the stairs.  As you walk they creak slightly and you wonder
 how well this old place is made.
-
 ~
 0 0 0
 D3
@@ -1073,9 +1062,8 @@ S
 #10023
 The Bedroom~
   The bedroom is large and brightly light from the several glass windows
-to the south.  It has a small fireplace that is stacked with coal waiting
-for the master to light it for the night.
-
+to the south.  It has a small fireplace that is stacked with coal,
+waiting for the master to light it for the night.
 ~
 0 0 0
 D1
@@ -1084,10 +1072,9 @@ D1
 0 0 10022
 S
 #10024
-On top of the Wall~
+On Top of the Wall~
   You stand on top of the wall.  From this vantage you can see a small
 lot to the south.
-
 ~
 0 4 1
 D2
@@ -1100,10 +1087,9 @@ D5
 0 0 10005
 S
 #10025
-On top of the Wall~
+On Top of the Wall~
   You look down into a spare lot littered with garbage.  To the north you
 can see a small street.
-
 ~
 0 4 1
 D0
@@ -1117,7 +1103,7 @@ D5
 S
 #10026
 A Spare Lot~
-  You find yourself in a spare lot.  Its' gravel surface is littered with
+  You find yourself in a spare lot.  Its gravel surface is littered with
 bits of garbage and refuse.  You look around and wonder if there's
 anything of value here.
 ~
@@ -1141,7 +1127,7 @@ D4
 S
 #10027
 A Spare Lot~
-  You find yourself in a spare lot.  Its' gravel surface is littered with
+  You find yourself in a spare lot.  Its gravel surface is littered with
 bits of garbage and refuse.  You look around and wonder if there's
 anything of value here.
 ~
@@ -1157,7 +1143,7 @@ D3
 S
 #10028
 A Spare Lot~
-  You find yourself in a spare lot.  Its' gravel surface is littered with
+  You find yourself in a spare lot.  Its gravel surface is littered with
 bits of garbage and refuse.  You look around and wonder if there's
 anything of value here. 
 ~
@@ -1173,7 +1159,7 @@ D2
 S
 #10029
 A Spare Lot~
-  You find yourself in a spare lot.  Its' gravel surface is littered with
+  You find yourself in a spare lot.  Its gravel surface is littered with
 bits of garbage and refuse.  You look around and wonder if there's
 anything of value here. 
 ~
@@ -1193,7 +1179,7 @@ D3
 S
 #10030
 A Spare Lot~
-  You find yourself in a spare lot.  Its' gravel surface is littered with
+  You find yourself in a spare lot.  Its gravel surface is littered with
 bits of garbage and refuse.  You look around and wonder if there's
 anything of value here. 
 ~
@@ -1209,7 +1195,7 @@ D3
 S
 #10031
 A Spare Lot~
-  You find yourself in a spare lot.  Its' gravel surface is littered with
+  You find yourself in a spare lot.  Its gravel surface is littered with
 bits of garbage and refuse.  You look around and wonder if there's
 anything of value here. 
 ~
@@ -1229,7 +1215,6 @@ A Frontage House~
 see by the fine stonework that the owner is wealthy.  It has several
 large windows with stained glass figures in them.  The doorway is large
 and arched with a strong wooden door in it.
-
 ~
 0 0 0
 D1
@@ -1247,10 +1232,9 @@ D3
 S
 #10033
 Kathleen's Scrolls~
- This is a small shop with only a counter and a wee table.  Kathleen is
+  This is a small shop with only a counter and a wee table.  Kathleen is
 bent over the table carefully transcribing some unknown phrases.  She
 looks up as you enter and studies your face.
-
 ~
 0 0 0
 D2
@@ -1273,8 +1257,7 @@ S
 #10035
 Maureen's Fruits and Veggies~
   This is a small fruit and veggie shop.  It has several stands that are
-loaded with potatoes and strawberries among other things.
-
+loaded with potatoes and strawberries, among other things.
 ~
 0 0 0
 D2
@@ -1286,10 +1269,9 @@ S
 A Frontage House~
   You stand in the front parlor of this large house.  The owner must be
 one of the shop owners from across the way.  The floor is made of stones
-that have been carefully placed so that you can just barely seem the
-seems.  There is a large fireplace on the south wall piled high with
+that have been carefully placed so that you can just barely see the
+seams.  There is a large fireplace on the south wall piled high with
 coal.
-
 ~
 0 0 0
 D0
@@ -1299,10 +1281,9 @@ D0
 S
 #10037
 A Frontage House~
- You walk into a large house.  The front parlor has a wonderful marble
+  You walk into a large house.  The front parlor has a wonderful marble
 floor with veins of green and white running through it.  There is a large
-fireplace with a marble mantel along the south wall.  
-
+fireplace with a marble mantle along the south wall.  
 ~
 0 0 0
 D0
@@ -1349,7 +1330,6 @@ The Water Works~
 it.  You see kids playing in the water trying to catch minnows with small
 nets.  The grass is a luxurious green and you wonder how it would feel on
 your bare feet. 
-
 ~
 0 0 2
 D2
@@ -1367,7 +1347,6 @@ The Water Works~
 it.  You see kids playing in the water trying to catch minnows with small
 nets.  The grass is a luxurious green and you wonder how it would feel on
 your bare feet. 
-
 ~
 0 0 2
 D1
@@ -1385,7 +1364,6 @@ The Water Works~
 it.  You see kids playing in the water trying to catch minnows with small
 nets.  The grass is a luxurious green and you wonder how it would feel on
 your bare feet. 
-
 ~
 0 0 2
 D0
@@ -1407,7 +1385,6 @@ The Water Works~
 it.  You see kids playing in the water trying to catch minnows with small
 nets.  The grass is a luxurious green and you wonder how it would feel on
 your bare feet. 
-
 ~
 0 0 2
 D0
@@ -1425,7 +1402,6 @@ The Water Works~
 it.  You see kids playing in the water trying to catch minnows with small
 nets.  The grass is a luxurious green and you wonder how it would feel on
 your bare feet. 
-
 ~
 0 0 2
 D0
@@ -1442,7 +1418,6 @@ The Kitchen~
   The kitchen is small but practical.  It has a large fireplace with a
 cooking pan in it.  The smells of frying pork meet your nose and you feel
 your stomach grumble in response.
-
 ~
 0 0 0
 D3
@@ -1452,7 +1427,7 @@ D3
 S
 #10045
 A Bedroom~
-  You walk into a large bedroom.  The master bed must be 6 feet across
+  You walk into a large bedroom.  The master bed must be six feet across
 and is covered in several fine blankets.  There is a roaring fire in the
 fireplace and a fine chair sitting facing the fire.  A reading lamp hangs
 above the chair and an old book sits on the seat of the chair. 
@@ -1465,10 +1440,9 @@ D1
 S
 #10046
 The Kitchen~
- The kitchen smells of apple pie and you wonder where the cook is.  
+  The kitchen smells of apple pie and you wonder where the cook is.  
 There is a small fireplace that is obviously used for cooking the meals. 
 In the corner is a small pump that must bring in the water for the home.
-
 ~
 0 0 0
 D3
@@ -1482,7 +1456,6 @@ A Bedroom~
 of the room piled high with blankets and furs.  The fire is roaring,
 making the room almost too hot for comfort.  Along the wall is a row of
 shelves with books bound in leather.
-
 ~
 0 0 0
 D1
@@ -1496,7 +1469,6 @@ The Back Room~
 sitting playing dominoes.  Everyone seems to be having a good time, even
 with the dreary weather outside.  Perhaps it's the strange dark brew they
 are drinking.
-
 ~
 0 0 0
 D3
