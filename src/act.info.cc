@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/03/08 04:47:33 $
-*  $Revision: 1.74 $
+*  $Date: 1997/03/24 08:08:49 $
+*  $Revision: 1.75 $
  ***************************************************************************/
 
 #include "config.h"
@@ -652,13 +652,13 @@ void show_char_to_char(struct char_data *i,
 
 	if (MOUNTED(i)) 
 	{
-	    sprintf(buffer,"$n is mounted on %s.", PERS(ch, MOUNTED(i)));
+	    sprintf(buffer,"$n is mounted on %s.", PERS(MOUNTED(i), ch));
 	    act(buffer, FALSE, i, 0, ch, TO_VICT);
 	}
     
 	if (RIDDEN(i)) 
 	{
-	    sprintf(buffer,"$n is ridden by %s.", PERS(ch, RIDDEN(i)));
+	    sprintf(buffer,"$n is ridden by %s.", PERS(RIDDEN(i), ch));
 	    act(buffer, FALSE, i, 0, ch, TO_VICT);
 	}
 
