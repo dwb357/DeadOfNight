@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/05/22 05:01:56 $
-*  $Revision: 1.21 $
+*  $Date: 1996/06/04 06:56:26 $
+*  $Revision: 1.22 $
  */
 
 #include "config.h"
@@ -933,7 +933,7 @@ struct spell_info spell_list[] =
 	  cast_valor, 0, 0,
 	  TAR_SONG | TAR_AREA,
 	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
-    { "sugar plum", SONG_SUGAR_PLUM, 12, WHILE_STANDING, 2,
+    { "faerie light", SONG_SUGAR_PLUM, 12, WHILE_STANDING, 2,
 	  cast_sugar_plum, 0, 0,
 	  TAR_SONG,
 	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
