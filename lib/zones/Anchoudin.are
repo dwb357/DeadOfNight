@@ -1,6 +1,520 @@
+#ROOMS
+#10415
+Before a Great Altar~
+  With pews beside you on each side, you don't have much room to move.
+There are young priests and altar boys here praying to their God. They
+barely notice you as you pass by. 
+~
+0 263168 0
+D0
+Close to the altar~
+the altar~
+0 0 10424
+D2
+Heading back towards reception.~
+front door~
+0 0 10423
+S
+#10416
+The Secret Guard~
+  The Secret Guard of the Temple. It seem to be a huge statue of an
+Angel. It is carved of pure marble. It is the kind of statue that seems
+to watch you as you walk around.  As you look around, the statue seems to
+move. You glance back, no.. it seems the same as before.  You ponder the
+situation. Maybe you should Leave...... Quickly!!!
+~
+0 330240 0
+D2
+Back to the altar~
+the altar~
+8 0 10424
+S
+#10417
+Training Arena~
+  Here is one of the training rooms of this temple.  Here you see a
+Paladin Sergeant yelling at his recruits and breaking down their pride.
+He seems angry that you are intruding on his exercises. With all these
+recruits around, do you think you can show him up??? 
+~
+0 0 0
+D0
+~
+training arena~
+0 0 10434
+D1
+~
+training arena~
+0 0 10433
+D2
+~
+training arena~
+0 0 10427
+D3
+~
+training arena~
+0 0 10428
+S
+#10418
+Training Arena~
+  Here is one of the training rooms of this temple.  Here you see a
+Paladin Sergeant yelling at his recruits and breaking down their pride.
+He seems angry that you are intruding on his exercises. With all these
+recruits around, do you think you can show him up??? 
+~
+0 0 0
+D2
+~
+training arena~
+0 0 10429
+D3
+~
+training arena~
+0 0 10438
+S
+#10419
+Entering the throne.~
+  The throne is getting closer. the man sitting there seems to be
+aggravated. You don't know if you should  keep on going forward or turn
+away and run. Anyway, This room is very humid. The iron rods that line
+the ceiling have started to corrode.
+~
+0 0 0
+D0
+~
+asha's throne~
+0 0 10440
+D2
+~
+before a great throne room.~
+0 0 10439
+S
+#10420
+A room in the Barracks~
+  This room is set neatly in order. It seems that all the beds are in
+order and all the foot lockers and cabinets are cleaned spotless.
+Actually, this seems to be a really dull room.
+~
+0 0 0
+D0
+~
+a room in the barracks~
+0 0 10436
+D2
+~
+a room in the barracks~
+0 0 10441
+S
+#10421
+Cookery~
+  ACK!!!... you seem to have found the source of the stench. Here a burly
+man sits paring fruit and throwing it in a boiling pot. WHEWW.. this room
+stinks.... 
+~
+0 0 0
+D3
+~
+cafeteria~
+0 0 10443
+S
+#10422
+Forest clearing~
+  The canopy of trees blocks out almost all of the light available in
+this area. You see a small stream that leads to the west. There is a
+small sign with no words, just an arrow pointing down the stream.
+Apparently, this stream and the south are the only exits.           
+  
+~
+0 1 3
+D2
+~
+~
+0 0 31113
+D3
+~
+a small stream.~
+0 0 10430
+S
+#10423
+Front door~
+  As you enter you see a receptionist. Receptionist??? in a temple?? This
+is strange. You hear faint grunts and screams off in the distance.  As
+you scan around, you see a altar a ways in the north, a large door to the
+west, and a small door to the east.
+~
+0 0 0
+D0
+Towards the altar~
+towards the altar~
+0 0 10415
+D1
+in the Barracks~
+small door~
+3 0 10425
+D2
+back to the front of the temple~
+back to front door.~
+0 0 10430
+D3
+Entering the arena~
+large door~
+3 0 10435
+S
+#10424
+The Altar~
+  This is where the High Priest gives his sermon and blesses every
+recruit before practice.  The altar is decorated with fine silk and
+satin. It is cornered with gold and silver and has a large crest that
+signifies the legendary Paladin creed.  The only exit seems to be to the
+south. Maybe your wrong though.
+~
+0 263168 0
+D0
+The Guard of the Temple~
+the temple guard~
+8 0 10416
+D2
+Before the Altar~
+before the altar~
+0 0 10415
+D5
+High Priests Personal room~
+altar trapdoor~
+11 0 10431
+S
+#10425
+Entrance to the Barracks~
+  As you enter, you are overcome by a fowl stench. You thought Paladins
+were taught to live cleanly. Well apparently not. But as you enter it
+seems clean.
+~
+0 0 0
+D1
+~
+~
+0 0 10441
+D3
+The front door~
+the front door~
+3 0 10423
+S
+#10426
+Training Arena~
+  Here is one of the training rooms of this temple.  Here you see a
+Paladin Sergeant yelling at his recruits and breaking down their pride.
+He seems angry that you are intruding on his exercises. With all these
+recruits around, do you think you can show him  up??? 
+~
+0 0 0
+D0
+~
+training arena~
+0 0 10433
+D1
+~
+training arena~
+0 0 10432
+D3
+~
+training arena~
+0 0 10427
+S
+#10427
+Training Arena~
+  Here is one of the training rooms of this temple.  Here you see a
+Paladin Sergeant yelling at his recruits and breaking down their pride.
+He seems angry that you are intruding on his exercises. With all these
+recruits around, do you think you can show him up??? 
+~
+0 0 0
+D0
+~
+training arena~
+0 0 10417
+D1
+~
+training arena~
+0 0 10426
+S
+#10428
+Zombie pen~
+  Oh Great!! a horde of zombies are sitting here. Although .. they seem
+to be afraid of you. Ahh.. now you see.. these are here for the Paladin
+recruits to train on.
+~
+0 0 0
+D1
+~
+training arena~
+0 0 10417
+S
+#10429
+Training Arena~
+  Here is one of the training rooms of this temple.  Here you see a
+Paladin Sergeant yelling at his recruits and breaking down their pride.
+He seems angry that you are intruding on his exercises. With all these
+recruits around, do you think you can show him up??? 
+~
+0 0 0
+D0
+~
+training arena~
+0 0 10418
+D2
+~
+training arena~
+0 0 10432
+D3
+~
+training arena~
+0 0 10433
+S
+#10430
+End of the stream~
+  It is getting a little bit lighter as you find the end of this stream.
+As you pass the end, you see a small temple. It seems very small and the
+walls look very brittle. It has been rumored that there was a great
+temple that held wealth in abundance near these parts.  Could this be
+that temple: Auchindoun, the training ground of the Paladins???  Surely
+not.. it is too small.
+~
+0 1 3
+D0
+~
+the door of the temple~
+0 0 10423
+D1
+~
+back down the stream~
+0 0 10422
+S
+#10431
+High Priests Room~
+  This Is the High Priests Personal room. Here he worships his god one on
+one, practices his speeches, studies his bible, and spends the allocated
+funds on recruiting. As you enter, you see a large cabinet. Beside this
+cabinet is a small bed with a very  large headboard. Here sits a large, 
+cunning old man. He seems to be praying. He notices you as you enter.
+Here is your chance... Repent for your sins.. or be forever doomed!!
+~
+0 0 0
+D4
+The Altar~
+altar secret~
+3 0 10424
+S
+#10432
+Training Arena~
+  Here is one of the training rooms of this temple.  Here you see a
+Paladin Sergeant yelling at his recruits and breaking down their pride.
+He seems angry that you are intruding on his exercises. With all these
+recruits around, do you think you can show him up??? 
+~
+0 0 0
+D0
+~
+training arena~
+0 0 10429
+D1
+~
+to the entrance of the training arena~
+0 0 10435
+D3
+~
+training arena~
+0 0 10426
+S
+#10433
+Training Arena~
+  Here is one of the training rooms of this temple.  Here you see a
+Paladin Sergeant yelling at his recruits and breaking down their pride.
+He seems angry that you are intruding on his exercises. With all these
+recruits around, do you think you can show him up??? 
+~
+0 0 0
+D0
+~
+training arena~
+0 0 10438
+D1
+~
+training arena~
+0 0 10429
+D2
+~
+training arena~
+0 0 10426
+D3
+~
+training arena~
+0 0 10417
+S
+#10434
+Training Arena~
+  Here is one of the training rooms of this temple.  Here you see a
+Paladin Sergeant yelling at his recruits and breaking down their pride.
+He seems angry that you are intruding on his exercises. With all these
+recruits around, do you think you can show him up??? 
+~
+0 0 0
+D1
+~
+training arena~
+0 0 10438
+D2
+~
+training arena~
+0 0 10417
+S
+#10435
+Entrance to the Training Arena~
+  This room is very dusty. Far off you hear Grunts and Screams. You
+wonder what you could be getting yourself into.
+~
+0 0 0
+D1
+~
+back to the front door~
+3 0 10423
+D3
+~
+training arena~
+0 0 10432
+S
+#10436
+A room in the Barracks~
+  This room is set neatly in order. It seems that all the beds are in
+order and all the foot lockers and cabinets are cleaned spotless.
+Actually, this seems to be a very dull room.
+~
+0 0 0
+D0
+~
+cafeteria~
+0 0 10443
+D2
+~
+a room in the barracks ~
+0 0 10441
+S
+#10437
+Treasure room~
+  This room seems vacant. To your stature, it is not much of a treasure
+room. Wait.... what is that glowing near the back???   Oh Boy!! you just
+hit the Jackpot!!!!
+~
+0 0 0
+D2
+~
+cafeteria~
+0 0 10443
+S
+#10438
+Training Arena~
+  Here is one of the training rooms of this temple.  Here you see a
+Paladin Sergeant yelling at his recruits and breaking down their pride.
+He seems angry that you are intruding on his exercises. With all these
+recruits around, do you think you can show him up??? 
+~
+0 0 0
+D0
+~
+before a great throne~
+0 0 10439
+D1
+~
+training arena~
+0 0 10418
+D2
+~
+training arena~
+0 0 10433
+D3
+~
+training arena~
+0 0 10434
+S
+#10439
+Before a HUGE throne room.~
+  You step from the training area into a large, glorious room. It seems
+to large to be able to fit in this temple. Far off, you see a man sitting
+at a throne.
+~
+0 0 0
+D0
+~
+closer to the throne~
+0 0 10419
+D2
+~
+training arena~
+0 0 10438
+S
+#10440
+Asha's throne~
+  Oh Great... He seems MAD!!... You don't have much time to think.. You
+should either Flee... or fight... What do you choose.
+~
+0 2560 0
+D2
+~
+closer to the throne~
+0 0 10419
+S
+#10441
+A room in the Barracks~
+  This room is set neatly in order. It seems that all the beds are in
+order and all the foot lockers and cabinets are cleaned spotless.
+Actually, this seems to be a really dull room.
+~
+0 0 0
+D0
+~
+a room in the barracks~
+0 0 10420
+D3
+~
+the entrance to the barracks~
+0 0 10425
+S
+#10443
+Cafeteria ~
+  Geez.... this room smells... but not too bad. Most of the smell is
+going north through the drain to the north. Here sits twenty long eating
+tables. It is a large room with trash cans at each ends.
+~
+0 0 0
+D0
+~
+treasure room~
+8 0 10437
+D1
+~
+the cookery~
+0 0 10421
+D2
+~
+a room in the barracks~
+0 0 10436
+D3
+~
+the priest's casting room.~
+0 0 10444
+S
+#10444
+Priest casting room~
+  Here you see a large room with one wall set in stone. This is the
+casting room of the clerics in the Temple. Here they practice most of
+their destructive spells.
+~
+0 262148 0
+D1
+~
+cafeteria~
+0 0 10443
+S
 #MOBILES
 #10415
-high general auchindoun~
+asha high general auchindoun~
 Asha~
 Asha, The General. He looks at you and sighs. Then attacks!!
 ~
@@ -23,7 +537,7 @@ F
 ~
 #10416
 high paladin sergeant~
-Sergeant~
+a paladin sergeant~
 You see a hard beaten man... hired to train these recruits.
 ~
 This man looks like he has been to hell and back(and survived). His job
@@ -43,7 +557,7 @@ F
 ~
 #10417
 priest~
-priest~
+a priest~
 A priest praying to his god.
 ~
 You see a small man, beaten by time, who has devoted his life to god. He
@@ -64,7 +578,7 @@ F
 ~
 #10418
 captured zombie~
-zombie~
+a zombie~
 A small beaten zombie, here for the recruits to train on.
 ~
 He seems scared of you. The Paladins have created him for their own
@@ -83,7 +597,7 @@ F
 
 ~
 #10419
-high priest auchindoun~
+kasi high priest auchindoun~
 Kasi~
 Here prays Kasi, High Priest of Auchindoun
 ~
@@ -110,7 +624,7 @@ A young woman stands here greeting people.
 ~
 She is very attractive and smiles warmly at you.
 ~
-64 136 500 A 4
+66 136 500 A 4
 50 -20 -20 50d8+1721 5d8+28
 4000 0
 7 7 5 0 262145 0
@@ -122,7 +636,7 @@ F
 ~
 #10421
 priest~
-priest~
+a priest~
 A priest praying to his god.
 ~
 You see a small man, beaten by time, who has devoted his life to god. He
@@ -143,7 +657,7 @@ F
 ~
 #10422
 paladin captain~
-Captain~
+a paladin captain~
 You see a Paladin Captain.. He observes the training of the recruits.
 ~
 This guy commands all the Sergeants, which whom trains the cadets.
@@ -162,7 +676,7 @@ F
 ~
 #10423
 high paladin sergeant~
-Sergeant~
+a paladin sergeant~
 You see a hard beaten man... hired to train these recruits.
 ~
 This man looks like he has been to hell and back(and survived). His job
@@ -182,7 +696,7 @@ F
 ~
 #10424
 paladin captain~
-Captain~
+a paladin captain~
 You see a Paladin Captain.. He observes the training of the recruits.
 ~
 This guy commands all the Sergeants, which whom trains the cadets.
@@ -201,7 +715,7 @@ F
 ~
 #10425
 captured zombie~
-zombie~
+a zombie~
 A Small beaten zombie, here for the recruits to train on.
 ~
 He seems scared of you. The Paladins have created him for their own
@@ -221,7 +735,7 @@ F
 ~
 #10426
 altar boy~
-Boy~
+an altar boy~
 A small boy saved by faith.
 ~
 He is a young boy, learning the clerical ways. He was "given" to the
@@ -239,7 +753,7 @@ F
 ~
 #10427
 altar boy~
-Boy~
+an altar boy~
 A small boy saved by faith.
 ~
 He is a young boy, learning the clerical ways. He was "given" to the
@@ -257,7 +771,7 @@ F
 ~
 #10428
 altar boy~
-Boy~
+an altar boy~
 A small boy saved by faith.
 ~
 He is a young boy, learning the clerical ways. He was "given" to the
@@ -275,7 +789,7 @@ F
 ~
 #10429
 captured zombie~
-zombie~
+a zombie~
 A Small beaten zombie, here for the recruits to train on.
 ~
 He seems scared of you. The Paladins have created him for their own
@@ -295,8 +809,8 @@ F
 ~
 #10430
 paladin recruit~
-Recruit~
-a young recruit
+a young recruit~
+A young recruit, training to join the ranks.
 ~
 This young man is here training to be a Paladin. He looks bruised and
 beaten.
@@ -315,7 +829,7 @@ F
 ~
 #10431
 the temple guard~
-guard~
+a temple guard~
 You see a HUGE statue, intricately carved, that seems to watch you.
 ~
 It is an ancient statue, almost angelic, carved before the temple was
@@ -340,7 +854,7 @@ F
 ~
 #10432
 the cook~
-cook~
+the old cook~
 A small knobby old man. He is hurrying to get all the cooking done.
 ~
 You look at the old man and notice that his hands are old and cramped.
@@ -359,8 +873,8 @@ F
 ~
 #10433
 paladin recruit~
-Recruit~
-a young recruit
+a young recruit~
+A young recruit, training to join the ranks.
 ~
 This young man is here training to be a Paladin. He looks bruised and
 beaten.
@@ -622,520 +1136,6 @@ A
 29 195
 L
 70
-#ROOMS
-#10415
-Before a Great Altar~
-  With pews beside you on each side, you don't have much room to move.
-There are young priests and altar boys here praying to their God. They
-barely notice you as you pass by. 
-~
-0 263168 0
-D0
-Close to the altar~
-the altar~
-0 0 10424
-D2
-Heading back towards reception.~
-front door~
-0 0 10423
-S
-#10416
-The Secret Guard~
-  The Secret Guard of the Temple. It seem to be a huge statue of an
-Angel. It is carved of pure marble. It is the kind of statue that seems
-to watch you as you walk around.  As you look around, the statue seems to
-move. You glance back, no.. it seems the same as before.  You ponder the
-situation. Maybe you should Leave...... Quickly!!!
-~
-0 330240 0
-D2
-Back to the altar~
-the altar~
-8 0 10424
-S
-#10417
-Training Arena~
-  Here is one of the training rooms of this temple.  Here you see a
-Paladin Sergeant yelling at his recruits and breaking down their pride.
-He seems angry that you are intruding on his exercises. With all these
-recruits around, do you think you can show him up??? 
-~
-0 0 0
-D3
-~
-training arena~
-0 0 10428
-D2
-~
-training arena~
-0 0 10427
-D1
-~
-training arena~
-0 0 10433
-D0
-~
-training arena~
-0 0 10434
-S
-#10418
-Training Arena~
-  Here is one of the training rooms of this temple.  Here you see a
-Paladin Sergeant yelling at his recruits and breaking down their pride.
-He seems angry that you are intruding on his exercises. With all these
-recruits around, do you think you can show him up??? 
-~
-0 0 0
-D2
-~
-training arena~
-0 0 10429
-D3
-~
-training arena~
-0 0 10438
-S
-#10419
-Entering the throne.~
-  The throne is getting closer. the man sitting there seems to be
-aggravated. You don't know if you should  keep on going forward or turn
-away and run. Anyway, This room is very humid. The iron rods that line
-the ceiling have started to corrode.
-~
-0 0 0
-D0
-~
-asha's throne~
-0 0 10440
-D2
-~
-before a great throne room.~
-0 0 10439
-S
-#10420
-A room in the Barracks~
-  This room is set neatly in order. It seems that all the beds are in
-order and all the foot lockers and cabinets are cleaned spotless.
-Actually, this seems to be a really dull room.
-~
-0 0 0
-D0
-~
-a room in the barracks~
-0 0 10436
-D2
-~
-a room in the barracks~
-0 0 10441
-S
-#10421
-Cookery~
-  ACK!!!... you seem to have found the source of the stench. Here a burly
-man sits paring fruit and throwing it in a boiling pot. WHEWW.. this room
-stinks.... 
-~
-0 0 0
-D3
-~
-cafeteria~
-0 0 10443
-S
-#10422
-Forest clearing~
-  The canopy of trees blocks out almost all of the light available in
-this area. You see a small stream that leads to the west. There is a
-small sign with no words, just an arrow pointing down the stream.
-Apparently, this stream and the south are the only exits.           
-  
-~
-0 1 3
-D3
-~
-a small stream.~
-0 0 10430
-D1
-~
-~
-0 0 30000
-S
-#10423
-Front door~
-  As you enter you see a receptionist. Receptionist??? in a temple?? This
-is strange. You hear faint grunts and screams off in the distance.  As
-you scan around, you see a altar a ways in the north, a large door to the
-west, and a small door to the east.
-~
-0 0 0
-D0
-Towards the altar~
-towards the altar~
-0 0 10415
-D1
-in the Barracks~
-to the barracks~
-0 0 10425
-D2
-back to the front of the temple~
-back to front door.~
-0 0 10430
-D3
-Entering the arena~
-entering the arena~
-0 0 10435
-S
-#10424
-The Altar~
-  This is where the High Priest gives his sermon and blesses every
-recruit before practice.  The altar is decorated with fine silk and
-satin. It is cornered with gold and silver and has a large crest that
-signifies the legendary Paladin creed.  The only exit seems to be to the
-south. Maybe your wrong though.
-~
-0 263168 0
-D5
-High Priests Personal room~
-high priests personal room~
-0 0 10431
-D2
-Before the Altar~
-before the altar~
-0 0 10415
-D0
-The Guard of the Temple~
-the temple guard~
-8 0 10416
-S
-#10425
-Entrance to the Barracks~
-  As you enter, you are overcome by a fowl stench. You thought Paladins
-were taught to live cleanly. Well apparently not. But as you enter it
-seems clean.
-~
-0 0 0
-D3
-The front door~
-the front door~
-0 0 10423
-D1
-~
-~
-0 0 10441
-S
-#10426
-Training Arena~
-  Here is one of the training rooms of this temple.  Here you see a
-Paladin Sergeant yelling at his recruits and breaking down their pride.
-He seems angry that you are intruding on his exercises. With all these
-recruits around, do you think you can show him  up??? 
-~
-0 0 0
-D3
-~
-training arena~
-0 0 10427
-D1
-~
-training arena~
-0 0 10432
-D0
-~
-training arena~
-0 0 10433
-S
-#10427
-Training Arena~
-  Here is one of the training rooms of this temple.  Here you see a
-Paladin Sergeant yelling at his recruits and breaking down their pride.
-He seems angry that you are intruding on his exercises. With all these
-recruits around, do you think you can show him up??? 
-~
-0 0 0
-D1
-~
-training arena~
-0 0 10426
-D0
-~
-training arena~
-0 0 10417
-S
-#10428
-Zombie pen~
-  Oh Great!! a horde of zombies are sitting here. Although .. they seem
-to be afraid of you. Ahh.. now you see.. these are here for the Paladin
-recruits to train on.
-~
-0 0 0
-D1
-~
-training arena~
-0 0 10417
-S
-#10429
-Training Arena~
-  Here is one of the training rooms of this temple.  Here you see a
-Paladin Sergeant yelling at his recruits and breaking down their pride.
-He seems angry that you are intruding on his exercises. With all these
-recruits around, do you think you can show him up??? 
-~
-0 0 0
-D0
-~
-training arena~
-0 0 10418
-D3
-~
-training arena~
-0 0 10433
-D2
-~
-training arena~
-0 0 10432
-S
-#10430
-End of the stream~
-  It is getting a little bit lighter as you find the end of this stream.
-As you pass the end, you see a small temple. It seems very small and the
-walls look very brittle. It has been rumored that there was a great
-temple that held wealth in abundance near these parts.  Could this be
-that temple: Auchindoun, the training ground of the Paladins???  Surely
-not.. it is too small.
-~
-0 1 3
-D0
-~
-the door of the temple~
-0 0 10423
-D1
-~
-back down the stream~
-0 0 10422
-S
-#10431
-High Priests Room~
-  This Is the High Priests Personal room. Here he worships his god one on
-one, practices his speeches, studies his bible, and spends the allocated
-funds on recruiting. As you enter, you see a large cabinet. Beside this
-cabinet is a small bed with a very  large headboard. Here sits a large, 
-cunning old man. He seems to be praying. He notices you as you enter.
-Here is your chance... Repent for your sins.. or be forever doomed!!
-~
-0 0 0
-D4
-The Altar~
-the altar~
-0 0 10424
-S
-#10432
-Training Arena~
-  Here is one of the training rooms of this temple.  Here you see a
-Paladin Sergeant yelling at his recruits and breaking down their pride.
-He seems angry that you are intruding on his exercises. With all these
-recruits around, do you think you can show him up??? 
-~
-0 0 0
-D1
-~
-to the entrance of the training arena~
-0 0 10435
-D3
-~
-training arena~
-0 0 10426
-D0
-~
-training arena~
-0 0 10429
-S
-#10433
-Training Arena~
-  Here is one of the training rooms of this temple.  Here you see a
-Paladin Sergeant yelling at his recruits and breaking down their pride.
-He seems angry that you are intruding on his exercises. With all these
-recruits around, do you think you can show him up??? 
-~
-0 0 0
-D3
-~
-training arena~
-0 0 10417
-D1
-~
-training arena~
-0 0 10429
-D2
-~
-training arena~
-0 0 10426
-D0
-~
-training arena~
-0 0 10438
-S
-#10434
-Training Arena~
-  Here is one of the training rooms of this temple.  Here you see a
-Paladin Sergeant yelling at his recruits and breaking down their pride.
-He seems angry that you are intruding on his exercises. With all these
-recruits around, do you think you can show him up??? 
-~
-0 0 0
-D1
-~
-training arena~
-0 0 10438
-D2
-~
-training arena~
-0 0 10417
-S
-#10435
-Entrance to the Training Arena~
-  This room is very dusty. Far off you hear Grunts and Screams. You
-wonder what you could be getting yourself into.
-~
-0 0 0
-D3
-~
-training arena~
-0 0 10432
-D1
-~
-back to the front door~
-0 0 10423
-S
-#10436
-A room in the Barracks~
-  This room is set neatly in order. It seems that all the beds are in
-order and all the foot lockers and cabinets are cleaned spotless.
-Actually, this seems to be a very dull room.
-~
-0 0 0
-D0
-~
-cafeteria~
-0 0 10443
-D2
-~
-a room in the barracks ~
-0 0 10441
-S
-#10437
-Treasure room~
-  This room seems vacant. To your stature, it is not much of a treasure
-room. Wait.... what is that glowing near the back???   Oh Boy!! you just
-hit the Jackpot!!!!
-~
-0 0 0
-D2
-~
-cafeteria~
-0 0 10443
-S
-#10438
-Training Arena~
-  Here is one of the training rooms of this temple.  Here you see a
-Paladin Sergeant yelling at his recruits and breaking down their pride.
-He seems angry that you are intruding on his exercises. With all these
-recruits around, do you think you can show him up??? 
-~
-0 0 0
-D2
-~
-training arena~
-0 0 10433
-D0
-~
-before a great throne~
-0 0 10439
-D1
-~
-training arena~
-0 0 10418
-D3
-~
-training arena~
-0 0 10434
-S
-#10439
-Before a HUGE throne room.~
-  You step from the training area into a large, glorious room. It seems
-to large to be able to fit in this temple. Far off, you see a man sitting
-at a throne.
-~
-0 0 0
-D0
-~
-closer to the throne~
-0 0 10419
-D2
-~
-training arena~
-0 0 10438
-S
-#10440
-Asha's throne~
-  Oh Great... He seems MAD!!... You don't have much time to think.. You
-should either Flee... or fight... What do you choose.
-~
-0 2560 0
-D2
-~
-closer to the throne~
-0 0 10419
-S
-#10441
-A room in the Barracks~
-  This room is set neatly in order. It seems that all the beds are in
-order and all the foot lockers and cabinets are cleaned spotless.
-Actually, this seems to be a really dull room.
-~
-0 0 0
-D0
-~
-a room in the barracks~
-0 0 10420
-D3
-~
-the entrance to the barracks~
-0 0 10425
-S
-#10443
-Cafeteria ~
-  Geez.... this room smells... but not too bad. Most of the smell is
-going north through the drain to the north. Here sits twenty long eating
-tables. It is a large room with trash cans at each ends.
-~
-0 0 0
-D2
-~
-a room in the barracks~
-0 0 10436
-D3
-~
-the priest's casting room.~
-0 0 10444
-D0
-~
-treasure room~
-8 0 10437
-D1
-~
-the cookery~
-0 0 10421
-S
-#10444
-Priest casting room~
-  Here you see a large room with one wall set in stone. This is the
-casting room of the clerics in the Temple. Here they practice most of
-their destructive spells.
-~
-0 262148 0
-D1
-~
-cafeteria~
-0 0 10443
-S
 #ZONE
 #10415
 Achuindoun~
@@ -1185,4 +1185,11 @@ G 1     10417     1          boots
 E 2     10431     1     18    shield
 E 3     10419     1     17    sword_asha
 M 0     10420     1     10423    receptionist
+D 0 10423 1 1
+D 0 10423 3 1
+D 0 10425 3 1
+D 0 10435 1 1
+D 0 10424 5 1
+D 0 10431 4 1
 S
+#SHOPS
