@@ -470,6 +470,7 @@
 	<area
 		filename="zones/LightMenagerie.are"
 	/>
+	<area	filename="zones/Dark_Menagerie.are" />
 	<area
 		filename="zones/freeholding.are"
 	/>
