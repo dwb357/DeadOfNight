@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/01/10 06:33:50 $						  *
-*  $Revision: 1.85 $							  *
+*  $Date: 1998/01/11 23:20:20 $						  *
+*  $Revision: 1.86 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2017,7 +2017,16 @@ void gain_exp(struct char_data *ch, int gain, bool quiet)
 {
     int i;
     int maxed = 0, next, exp;
-  
+    room_data* rp = real_roomp(ch->in_room);
+
+    // no pain, no gain
+    if(!rp || IS_SET(rp->room_flags, NO_DEATH))
+    {
+	if(!quiet)
+	    send_to_char("No pain, no gain!\n\r", ch);
+	return;
+    }
+
     if (!IS_IMMORTAL(ch))
     {
 	if (gain >= 0)
