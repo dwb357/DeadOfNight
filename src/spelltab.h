@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/11/24 21:06:40 $
-*  $Revision: 1.13.2.1 $
+*  $Date: 1999/12/08 08:57:19 $
+*  $Revision: 1.14 $
 */
 
 #include <map>
@@ -134,8 +134,8 @@ inline void cast_spell(int spellNo, int level, char_data *ch, char *arg,
 		       int type, char_data *tar_ch,
 		       obj_data *tar_obj)
 {
-    if(level > 127)
-	level = 127;
+    if(level > MAX_LEVEL)
+	level = MAX_LEVEL;
     spell_info*	spell = spell_info::SpellByNumber(spellNo);
     if(spell)
 	spell->cast(level, ch, arg, type, tar_ch, tar_obj);
