@@ -1,15 +1,15 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:09 $
-*  $Revision: 1.4 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:44 $
+*  $Revision: 1.5 $
 ************************************************************************* */
 
 #include "CTaggedFactory.h"
 #include "MTaggedObject.h"
 
-#include "iostream.h"
+#include <iostream>
 
 CTaggedFactory* CTaggedFactory::gFactory;
 

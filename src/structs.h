@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:18 $
-*  $Revision: 1.87 $
+*  $Date: 2002/05/20 22:20:31 $
+*  $Revision: 1.88 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -131,7 +131,7 @@ class char_data;
 template <class T, class Alloc = collectable>
 class game_list : public list<T, Alloc> {
 public:
-    typedef list<T, Alloc>::iterator iterator;
+    typedef typename list<T, Alloc>::iterator iterator;
 
     void erase(iterator it) {
         list<T, Alloc>::erase(it);

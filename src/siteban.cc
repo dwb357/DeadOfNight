@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:50 $
-*  $Revision: 1.29 $
+*  $Author: dwb $
+*  $Date: 2002/05/20 22:20:26 $
+*  $Revision: 1.30 $
 ************************************************************************* */
 
 #include "system.h"
@@ -26,7 +26,11 @@
 
 #include <list>
 #include <fstream>
+#ifdef HAVE_strstream
 #include <strstream>
+#else
+#include <sstream>
+#endif
 
 class SiteBan {
 public:
@@ -350,16 +354,30 @@ void do_siteban(COMMAND_ARGS) {
     argument = one_argument(argument, site);
 
     if(is_abbrev(com, "list") || com[0] == 0) {
-        ostrstream	s;
+#ifdef HAVE_strstream
+	ostrstream	s;
+	SiteBan::writeall(s, "\n\r");
+
+	if(0 < s.pcount())
+	{
+	    char*	str = s.str() + s.pcount();
+	    *str = 0;
+	    send_to_char(s.str(), ch);
+	}
+	else
+	    send_to_char("No Bans\n\r", ch);
+#else
+        ostringstream	s;
 
         SiteBan::writeall(s, "\n\r");
 
-        if(s.pcount()) {
-            char*		str = s.str() + s.pcount();
-            *str = 0;
-            send_to_char(s.str(), ch);
-        } else
+	string		str = s.str();
+
+        if(str.size())
+	    send_to_char(str.c_str(), ch);
+        else
             send_to_char("No Bans\n\r", ch);
+#endif
     } else if(GET_TRUST(ch) < 5) {
         send_to_char("Not yet shorty.\n\r", ch);
     } else if(is_abbrev(com, "new")) {

@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.13 $
+*  $Date: 2002/05/20 22:20:26 $
+*  $Revision: 1.14 $
 ************************************************************************* */
 
 #include "system.h"
@@ -76,8 +76,8 @@ void signal_setup(void) {
     /* borrowed from Sloth */
 
     signal_intr(SIGABRT,  panic_save);
-#ifndef USE_GC
 
+#ifndef USE_GC
     signal_intr(SIGBUS,   panic_save);
     signal_intr(SIGSEGV,  panic_save);
 #endif
@@ -87,12 +87,12 @@ void signal_setup(void) {
     /* borrowed from legend */
     signal_intr(SIGILL,   panic_save);
     signal_intr(SIGTRAP,  panic_save);
-#ifdef SIGEMT
 
+#ifdef SIGEMT
     signal_intr(SIGEMT,   panic_save);
 #endif
-#ifdef SIGSYS
 
+#ifdef SIGSYS
     signal_intr(SIGSYS,   panic_save);
 #endif
 

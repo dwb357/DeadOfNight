@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/16 20:05:22 $
-*  $Revision: 1.54 $
+*  $Date: 2002/05/20 22:20:22 $
+*  $Revision: 1.55 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -163,7 +163,7 @@ template <class T>
 class index_table :
     public vector<index_entry<T>, collectable > {
 public:
-    typedef vector<index_entry<T>, collectable >::iterator iterator;
+    typedef typename vector<index_entry<T>, collectable >::iterator iterator;
 
     index_table(void) {}
 

@@ -2,8 +2,8 @@
  * Copr. 1994-7 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/20 22:20:26 $
-*  $Revision: 1.10 $
+*  $Date: 2002/05/20 23:45:42 $
+*  $Revision: 1.11 $
  */
 
 //
@@ -19,6 +19,12 @@
 #define HAVE_GETOPT_H		1
 #define HAVE_ERRNO_H		1
 #define HAVE_GDBM_H		1
+
+#if defined(__GNUG__) && ((__GNUC__ * 1000 + __GNUC_MINOR__) <= 3000)
+#define HAVE_sstream		1
+#else
+#define HAVE_strstream		1
+#endif
 
 //
 // define existence of some specific routines

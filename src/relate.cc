@@ -2,8 +2,8 @@
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.44 $
+*  $Date: 2002/05/20 22:20:26 $
+*  $Revision: 1.45 $
  */
 
 #include "system.h"
@@ -46,7 +46,7 @@ template <class T, class Comp = less<unsigned long>,
 class Alloc = collectable>
 class game_map : public map<unsigned long, T, Comp, Alloc> {
 public:
-    typedef map<unsigned long, T, Comp, Alloc>::iterator iterator;
+    typedef typename map<unsigned long, T, Comp, Alloc>::iterator iterator;
 
     void erase(unsigned long id) {
         iterator it = map<unsigned long, T, Comp, Alloc>::find(id);
