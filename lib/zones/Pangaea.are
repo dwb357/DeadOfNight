@@ -4242,7 +4242,7 @@ M 0     3704     1     3809    paladin guildmaster
 M 0     3705     1     3811    druid guildmaster
 M 0     3706     1     3804    psi guildmaster
 M 0     3707     1     3812    ranger guildmaster
-* M 0     3746     1     3801    bard guildmaster
+M 0     3746     1     3801    bard guildmaster
 M 0     3710     1     3720    mage guildguard (w)
 M 0     3711     1     3806    cleric guildguard (n)
 M 0     3712     1     3743    warrior guildguard (s)
