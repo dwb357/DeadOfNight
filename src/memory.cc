@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/06/22 18:06:45 $
-*  $Revision: 1.19 $
+*  $Date: 1998/10/16 04:55:05 $
+*  $Revision: 1.20 $
 */
 
 #include <stdio.h>
@@ -32,7 +32,6 @@ extern "C"
 #if !defined(__GLIBC__) || (__GLIBC__ < 2)
     extern int		end;
 #endif
-    extern int		sbrk(int);
 };
 
 typedef struct
