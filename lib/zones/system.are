@@ -843,6 +843,59 @@ S
 F
 
 ~
+#459
+vampire bat~
+a bat~
+A bat flutters around in the darkness.
+~
+Small mouse-like critter with leathery wings, what did you expect?
+~
+0 33556480 0 A 0
+1 20 20 1d4 1d3
+-1 0 0 13
+7 7 4 2048 8192 0
+S
+
+~
+F
+
+~
+#460
+vampire wolf~
+a wolf~
+A jet black wolf paces soundlessly.
+~
+
+~
+0 301989888 0 A 0
+1 20 20 1d4 1d3
+-1 0 0 13
+7 7 4 2048 8192 0
+S
+
+~
+F
+
+~
+#461
+vampire mist~
+a fine mist~
+A fine mist fills the room.
+~
+
+~
+0 33556480 0 A 0
+1 20 20 1d4 1d3
+-1 0 0 51
+7 7 4 2048 8192 0
+P
+vampire_mist
+S
+
+~
+F
+
+~
 #OBJECTS
 #400
 board bulletin imp~
