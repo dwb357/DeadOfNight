@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/09 05:15:01 $
-*  $Revision: 1.21 $
+*  $Date: 2002/11/09 16:38:43 $
+*  $Revision: 1.22 $
 */
 
 #include <map>
@@ -36,6 +36,7 @@ makes TAR_AREA iterate the room */
 #define TAR_OBJ_OPTION  (1<<18)	 /* target obj is optional */
 #define TAR_RACIAL	 (1<<19) // racial skill don't show in normal lists
 #define TAR_DEFAULT_ROOM (1<<20) // no arg= curr room.
+#define TAR_NOCAP        (1<<21) // practice level isnt caped by race/class limitations
 
 class spell_info {
 public:

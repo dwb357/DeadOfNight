@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/12/10 21:04:20 $
-*  $Revision: 1.160 $
+*  $Date: 2003/02/01 14:39:11 $
+*  $Revision: 1.161 $
  */
 
 
@@ -458,7 +458,7 @@ int getskills(char_data* ch, FILE* fp) {
             if((info = spell_by_number(i)) != 0) {
                 int max = SkillCap(ch, i);
 
-                if(GET_SKILL(ch, i) > max) {
+                if(GET_SKILL(ch, i) > max && !IS_SET(info->targets, TAR_NOCAP)) {
                     print_see_log(ch, "%s illegal value: %s (%d>%d)",
                                   GET_IDENT(ch).c_str(),
 				  info->name, GET_SKILL(ch, i), max);
