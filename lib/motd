@@ -1,16 +1,17 @@
-DEAD OF NIGHT NEWS                              Updated:  27 December 1998
+DEAD OF NIGHT NEWS                              Updated:  29 December 1998
 
 			    ** Changes **
 +  Remember, balance changes are constant.  Be careful out there.
++  You are advised to get below 50 items and STOP dropping link
+   instead of renting.  Coming soon is a patch to drop random items
+   from your inventory to get your auto-rent to 50 items or less.
+   This will NOT affect crash saves, just auto-rent.  Hoarding will be
+   stopped :)
 +  NEW RACE:  Vampire.  CHECK OUT HELP VAMPIRE BEFORE CREATING A
    VAMPIRE.  Also vampires are being TESTED, this means that they may
    be changed willy-nilly and without warning.  Furthermore at any
    point in time any or all vampires may be deleted.
 +  Added a few more items to the tan repetoire.
-+  The problem with not being able to pick up some piles of gold has
-   been resolved.
-+  Mob corpses that decay will now take their contents with them.
-+  New spell: create darkness
 
 "Nothing's ever new in muds."
         -- Min (4 Mar 95)
