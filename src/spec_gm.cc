@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1998/08/02 21:12:33 $
- *  $Revision: 1.21 $
+ *  $Date: 1998/08/04 05:07:13 $
+ *  $Revision: 1.22 $
  */
 
 #include "config.h"
@@ -71,7 +71,7 @@ public:
 	    if(!spell->min_level[clss])
 		continue;
 
-	    if(max == -1 || spell->min_level[clss] < max)
+	    if(max == -1 || spell->min_level[clss] <= max)
 		push(spell);
 	}
     }
