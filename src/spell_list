@@ -609,7 +609,7 @@
     { "ride", 155, 5, WHILE_STANDING, 0, 0,
 	  0, 0,
 	  TAR_SKILL,
-	  {  5,  5,  5,  5,  5,  5,  5,  5,  5, 0 }},
+	  {  5,  5,  5,  5,  5,  5,  5,  5,  5, 5 }},
     { "doorbash", 156, 5, WHILE_STANDING, 0, 0,
 	  0, 0,
 	  TAR_SKILL,

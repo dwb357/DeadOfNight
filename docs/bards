@@ -1,6 +1,6 @@
 
 
-			   BARD (12/14/99)
+			   BARD (12/22/99)
 
 
 				 TBD
@@ -8,9 +8,8 @@
 1.   Place guildmasters (Alicia)
 2.   Make sure all instruments are available somewhere (Alicia)
 3.   juggle
-4.   riddle
-5.   dancing song
-6.   Go through db and mark appropriate items !BARD.
+4.   dancing song
+5.   Go through db and mark appropriate items !BARD.
 
 
 
@@ -30,7 +29,7 @@
 [17]   hi ho			refresh
 [19]   instrument		basic skill
 [21]  *juggle			income
-[23]  *riddle			stun
+[23]   riddle			stun
 [25]   gift of the bard		buff
 [27]   masquerade		invisibility
 [29]   erik the awful		buff (berserk)
@@ -146,16 +145,15 @@ area.
 
 Riddle -- TBD
 Class: Bard
-Level: 12
+Level: 23
 Cost: 10
 Duration: short amount of time
 Syntax: riddle <target>
 
   This asks the mob or player a riddle, and they pause to figure it
 out.  Length of time paused depends on level of bard, target, int, of
-bard and int of target.  The target will stop if attacked.  Using this
-skill will stop the bard from attacking. Undead are immune to this
-skill.  The maximum delay will be 24 pulses (2 combat rounds)
+bard and int of target.  Undead are immune to this skill.  The maximum
+delay will be 24 pulses (2 combat rounds).
 
 
 Lore
@@ -411,7 +409,7 @@ Syntax: sing gift
 Level 16
 Duration: until dispelled
 
-  As bless
+  Gives a level based bonus to SAVE ALL
 
         flags: 16
                 2

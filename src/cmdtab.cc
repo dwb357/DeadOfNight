@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/10 18:57:32 $
-*  $Revision: 1.80.4.1 $
+*  $Date: 1999/12/22 20:42:56 $
+*  $Revision: 1.81.2.1 $
  */
 
 #include "config.h"
@@ -538,6 +538,7 @@ struct command_info cmd_list[] = {
   { "swindle", 457, WHILE_SITTING, do_swindle, 1, 0 },
   { "sing", 458, WHILE_RESTING | whMounted | whFighting, do_sing, 0, 0 },
   { "taunt", 459, WHILE_RESTING | whMounted | whFighting, do_taunt, 0, 0 },
+  { "riddle", 460, WHILE_RESTING | whMounted, do_riddle, 0, 0 },
 
   { 0 }
 };

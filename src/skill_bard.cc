@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/15 04:30:38 $
-*  $Revision: 1.46.2.4 $
+*  $Date: 1999/12/22 21:36:41 $
+*  $Revision: 1.47.2.4 $
 */
 #include "config.h"
 
@@ -57,7 +57,7 @@ BARD_SKILL(play, SKILL_PLAY, 0, 1);
 BARD_SKILL(tune, SKILL_TUNE, 0, 1);
 // BARD_SKILL(juggle, SKILL_JUGGLE, 0, 23);
 BARD_SKILL(swindle, SKILL_SWINDLE, 0, 35);
-// BARD_SKILL(riddle, SKILL_RIDDLE, 0, 25);
+BARD_SKILL(riddle, SKILL_RIDDLE, 0, 23);
 BARD_SKILL(lore, SKILL_LORE, 0, 37);
 BARD_SKILL(instrument, SKILL_INSTRUMENT, 0, 19);
 BARD_SKILL(taunt, SKILL_TAUNT, 0, 53);
@@ -280,6 +280,13 @@ void SongInfo::sing(char_data* ch, const char* args)
     if(IS_SET(targets, TAR_VIOLENT) &&
        check_peaceful(ch, "Impolite actions are banned here.\n\r"))
     {
+	return;
+    }
+
+    // already singing?
+    if(ch->timers[SING_TIMER])
+    {
+	send_to_char("One at a time, Elvis!\n\r", ch);
 	return;
     }
 
@@ -1143,11 +1150,11 @@ class SPELL_CLASS(angel) : public SongInfo
 
  public:
     SPELL_CLASS(angel)(void)
-	: SongInfo("angel",  SONG_ANGEL, 15, TAR_AREA, levels) {
+	: SongInfo("angel",  SONG_ANGEL, 0, TAR_AREA, levels) {
     }
 
     virtual int UsesMana(char_data* ch) {
-	return min(GET_LEVEL(ch, BARD_LEVEL_IND), 50);
+	return heal(ch);
     }
 
     virtual void cast(byte level, char_data *ch, const char *arg,
@@ -1162,17 +1169,22 @@ class SPELL_CLASS(angel) : public SongInfo
     virtual void spell(byte level, char_data *ch,
 		       int type, char_data *victim,
 		       obj_data *tar_obj) {
-	int	heal = min(GET_LEVEL(ch, BARD_LEVEL_IND) / 2, 25);
-	
+	int	hp = heal(ch);
+
 	if(IsUndead(victim))
-	    heal /= 2;
+	    hp /= 2;
 
 	if(GET_HIT(victim) < GET_MAX_HIT(victim))
 	{
-	    act("The soothing tunes of $n actually heal your wounds.",
+	    act("The soothing tunes of $n heal your wounds.",
 		FALSE, ch, 0, victim, TO_VICT);
-	    use_hp(victim, -heal);
+	    use_hp(victim, -hp);
 	}
+    }
+
+    virtual int heal(char_data* ch) {
+	return 10 + (GET_LEVEL(ch, BARD_LEVEL_IND) 
+		     - levels[BARD_LEVEL_IND]) / 2;
     }
 };
 REGISTER_SONG(angel, 13);
@@ -1288,13 +1300,13 @@ class SPELL_CLASS(life) : public SongInfo
 REGISTER_SONG(life, 51);
 
 
-class SPELL_CLASS(bless) : public SongInfo
+class SPELL_CLASS(gift) : public SongInfo
 {
     static byte levels[NCLASS];
 
  public:
-    SPELL_CLASS(bless)(void)
-	: SongInfo("bless", SONG_BLESS, 30, TAR_AREA, levels) {
+    SPELL_CLASS(gift)(void)
+	: SongInfo("gift", SONG_BLESS, 30, TAR_AREA, levels) {
     }
 
     virtual void spell(byte level, char_data* ch, int type,
@@ -1302,11 +1314,11 @@ class SPELL_CLASS(bless) : public SongInfo
 	add_song_affect(ch, victim,
 			PULSE_PER_MUD_HOUR * (GET_MAX_LEVEL(ch) + 4) / 5,
 			skill,
-			APPLY_SAVING_SPELL, -(max(1, level/10)), 0,
+			APPLY_SAVE_ALL, -(max(1, level/10)), 0,
 			APPLY_LAST);
     }
 };
-REGISTER_SONG(bless, 25);
+REGISTER_SONG(gift, 25);
 
 
 class instrument : public craft_event
@@ -1725,5 +1737,60 @@ void do_taunt(COMMAND_ARGS)
 
 	use_mana(ch, 15);
 	use_move(ch, 5);
+    }
+}
+
+
+void do_riddle(COMMAND_ARGS)
+{
+    char_data*	victim;
+    char	name[MAX_STRING_LENGTH];
+
+    if(!can_do(ch, SKILL_RIDDLE, false))
+	return;
+
+    argument = one_argument(argument, name);
+    if(!name[0])
+    {
+	send_to_char("Ask who a riddle?\n\r", ch);
+    }
+    else if(check_peaceful(ch, "This is a peaceful place.\n\r"))
+	;
+    else if(NULL == (victim = get_char_room_vis(ch, name)))
+    {
+	send_to_char("You can't find them.\n\r", ch);
+    }
+    else if(IsUndead(victim) ||
+	    NewSkillSave(ch, victim, SKILL_RIDDLE, 
+			 GET_INT(victim) - GET_INT(ch), IMM_SONIC))
+    {
+	act("$E laughs at your feeble riddle.",
+	    FALSE, ch, NULL, victim, TO_CHAR);
+	act("You laugh at $n's feeble riddle.",
+	    FALSE, ch, NULL, victim, TO_VICT);
+	act("$N laughs at $n's feeble riddle.",
+	    FALSE, ch, NULL, victim, TO_ROOM);
+
+	LearnFromMistake(ch, SKILL_RIDDLE, false);
+
+	WAIT_STATE(ch, PULSE_VIOLENCE);
+    }
+    else
+    {
+	act("$N stops to ponder your riddle.",
+	    FALSE, ch, NULL, victim, TO_CHAR);
+	act("You stop to ponder $n's riddle.",
+	    FALSE, ch, NULL, victim, TO_VICT);
+	act("$N stops to ponder $n's riddle.",
+	    FALSE, ch, NULL, victim, TO_ROOM);
+
+	if(victim->fighting)
+	    stop_fighting(victim);
+
+	int delay = number(PULSE_VIOLENCE / 2, PULSE_VIOLENCE * 2);
+	delay += GET_INT(ch) - GET_INT(victim);
+
+	WAIT_STATE(victim, delay);
+	WAIT_STATE(ch, PULSE_VIOLENCE / 2);
     }
 }

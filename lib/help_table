@@ -2238,17 +2238,17 @@ See Also: ATTRIBUTE
 #
 "SHAPESHIFTER" "SHIFTER" "LYCANTHROPE"
 
-  Shapeshifters are shrouded in mystery. An offshoot of ancient mages,
-their craft is enigmatic and beyond comprehension. It is believed that
-the various races of were-beasts and folk which inhabit this world are
-their evolutionary descendants.
-
-  Little is known of their secret rites, though folklore and myth say
-they may change form at will and that they also possess some magical
-abilities.
-
-See Also: PRACTICE, GAIN, RESTRICTIONS, RULES, ATTRIBUTE, 
-                   SPELLS, CAST, ATTACKS
+  Shapeshifters are shrouded in mystery.  This truly foreign races
+possesses abilities those of any other known in the realms.  Little is
+known of their secret rites, though folklore and myth say they may
+change form at will.
+ 
+  Since the shapeshifting abilities of a lycanthrope are tied to these
+bodily abilities, only those of the Lycanthrope race may become
+shapeshifters and all Lycanthropes must include shapeshifting in their
+class selection.
+ 
+See Also: PRACTICE, GAIN, RESTRICTIONS, RULES, ATTRIBUTE, ATTACKS
 #
 "BRAINSTORM"
 Class:  psionist
@@ -5959,6 +5959,25 @@ Syntax:  sing life
 around him.
 
 See Also:  SENSE LIFE
+#
+"GIFT OF THE BARD"
+Type:    song
+Class:   bard
+Level:   25
+Syntax:  sing gift
+
+  This song substantially increases the bards ability to resist magic
+and other harmful effects.
+#
+"RIDDLE"
+Type:    riddle
+Class:   bard
+Level:   23
+Syntax:  riddle <victim>
+ 
+  With this command the bard poses a riddle to his victim.  If the
+bard is successful in his endeavor, the victim will stop it's every
+action in an attempt to resolve the quandry.
 #
 "ABORT"
 Type:    command

@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/12/10 18:57:32 $
-*  $Revision: 1.43.4.1 $
+*  $Date: 1999/12/22 20:43:30 $
+*  $Revision: 1.44.2.1 $
 */
 
 int shifter_form_test(int position);
@@ -224,6 +224,7 @@ ADD_COMMAND(rest);
 ADD_COMMAND(restore);
 ADD_COMMAND(retreat);
 ADD_COMMAND(return);
+ADD_COMMAND(riddle);
 ADD_COMMAND(rload);
 ADD_COMMAND(rsave);
 ADD_COMMAND(run);
