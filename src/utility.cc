@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/10/21 22:07:29 $						  *
-*  $Revision: 1.179 $							  *
+*  $Date: 2002/10/22 02:00:20 $						  *
+*  $Revision: 1.180 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -2922,9 +2922,10 @@ void	CreateUndead(int room, int vnum) {
         zombie->mult_att = 1;
 
     // fix up the strings
-    snprintf(buf, sizeof(buf), "The corpse of %s", mob->short_descr.c_str());
+    snprintf(buf, sizeof(buf), "the corpse of %s", mob->short_descr.c_str());
     zombie->short_descr = buf;
 
+    snprintf(buf, sizeof(buf), "The corpse of %s", mob->short_descr.c_str());
     strncat(buf, " is here, slowly animating\n\r", sizeof(buf));
     zombie->long_descr = buf;
 
