@@ -3,9 +3,9 @@
 *  Usage: For constants used by the game.                                 *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1997/03/18 07:03:33 $
-*  $Revision: 1.41 $
+*  $Author: dwb $
+*  $Date: 1997/03/31 05:15:49 $
+*  $Revision: 1.42 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1133,7 +1133,7 @@ const int race_app[MAX_LEVEL_IND + 1][MAX_PC_RACE + 1] =
     {0,   5,  15,  -5,   5,   0,   5,   10  }, // thief
     {0,  25,  15,  30,  25,   0,  15,   40  }, // paladin
     {0,  -5,  20,   0,  20,   0,  -5,   20  }, // druid
-    {0,  -5,  20,  20,  10,   0,  10,   30  }, // psi
+    {0,  -5,  20,  20,  -5,   0,  10,   30  }, // psi
     {0,  -5,  20,   5,  25,   0,  -5,    0  }, // ranger
     {0,   0,   0,   0,   0,   0,   0,    0  }, // shifter
     {0, -10,  15,   0,   5,   0,  -5,   10  }  // thief
