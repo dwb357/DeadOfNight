@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:05:09 $
+*  $Revision: 1.26 $
 */
 #include "system.h"
 
@@ -191,10 +191,6 @@ void do_tan(COMMAND_ARGS) {
         return;
     }
 
-    snprintf(buffer, sizeof(buffer), "a %s made out of %s hide", (const char*) type->name, OBJ_SHORT(corpse).c_str()+14);
-    snprintf(buffer2, sizeof(buffer2), "A %s made of %s hide is lying on the ground.\n\r",
-             (const char*) type->name, OBJ_SHORT(corpse).c_str()+14);
-
     ObjFromCorpse(corpse);	/* loot the corpse 920306 - DWB */
 
     if(number(1,101) > GET_SKILL(ch, SKILL_TAN)) {
@@ -226,6 +222,12 @@ void do_tan(COMMAND_ARGS) {
             break;
         }
 
+	snprintf(buffer, sizeof(buffer), "a %s made out of %s hide",
+		 type->name, OBJ_SHORT(corpse).c_str() + 14);
+	snprintf(buffer2, sizeof(buffer2),
+		 "A %s made of %s hide is lying on the ground.\n\r",
+		 type->name, OBJ_SHORT(corpse).c_str() + 14);
+    
         obj->short_description = buffer;
         obj->action_description = buffer;
         obj->description = buffer2;
