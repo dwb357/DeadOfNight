@@ -6,8 +6,8 @@
 *  Usage: Loading/Saving chars booting world.                             *
 *
 *  $Author: dwb $
-*  $Date: 1996/02/06 05:44:48 $
-*  $Revision: 1.6 $
+*  $Date: 1996/02/06 19:35:51 $
+*  $Revision: 1.7 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -346,6 +346,9 @@ void char_from_world(struct char_data* ch);
 
 struct char_data*	FindChar(CHARACTER id);
 struct obj_data*	FindObject(OBJECT id);
+
+void obj_to_world(struct obj_data* obj);
+void obj_from_world(struct obj_data* obj);
 
 void queue_mobile_activity(struct char_data* mob);
 void cancel_mobile_activity(struct char_data* mobile);
