@@ -147,7 +147,7 @@ int help_hash(char data)
     }
 }
 
-void help_data::RetrievePartials( vector <help_data*>& partials,
+void help_data::RetrievePartials( vector <helpMatch*>& partials,
                                   parse_table* ptable) {
   int i;
   parse_entry* entry;
@@ -157,7 +157,10 @@ void help_data::RetrievePartials( vector <help_data*>& partials,
 
   for(i=0,entry = ptable->entries ; i < ptable->range ; ++i, ++entry ) {
     if(entry->key) {
-      partials.push_back((help_data*)(entry->data));
+      help_data* hd = (help_data*)entry->data;
+      sstring_t key = entry->key;
+      helpMatch* hm = new helpMatch(key,hd);
+      partials.push_back(hm);
       if( entry->next ) {
         RetrievePartials( partials, entry->next );
       }
@@ -167,14 +170,14 @@ void help_data::RetrievePartials( vector <help_data*>& partials,
 
 void help_data::FindHelpEntry( const char* key,
                                help_data*& exact_match,
-                               vector <help_data*>& part_mat ) {
+                               vector <helpMatch*>& part_mat ) {
 
   int match_exact = 0;
   int matched = 0;
   int hash;
   parse_entry* entry;
   parse_table* ptable = helpParseTable;
-  vector <help_data*> partial_matches;
+  vector <helpMatch*> partial_matches;
 
 /*
  * go through the parse table checking all the while if we have an exact 
@@ -190,16 +193,13 @@ void help_data::FindHelpEntry( const char* key,
       return;
     entry = &ptable->entries[hash];
 
-    /*
-     * empty key is something we don't care about .. move outside of 
-     * while loop?
-     */
+    /* if this entry has no key, it can't possibly be a match */
     if( !entry->key )
       return;
     while( ( matched < entry->same_len) &&
            ( toupper(key[matched]) == toupper(entry->key[matched]))) {
       /* this is an exact match? */
-      if( key[matched+1] == 0 ) {
+      if( key[matched+1] == '\0' ) {
         exact_match = (help_data*) entry->data;
         match_exact = 1;
       }
@@ -208,21 +208,24 @@ void help_data::FindHelpEntry( const char* key,
 
     /* if its a partial match, put it on the vector */
     if( !key[matched] ) {
-      RetrievePartials( partial_matches, entry->next );
+      RetrievePartials( part_mat, entry->next );
     }
     ptable = entry->next;
   }
 
-  for( int ptm = 0 ; ptm < partial_matches.size() ; ptm++ ) {
-    for( int pt = 0 ; pt < part_mat.size() ; pt++ ) {
-      if( partial_matches[ptm] != part_mat[pt] )
+  print_log("partial matches: %d",partial_matches.size() );
+  unsigned int partial_matches_s = partial_matches.size();
+  for( unsigned int ptm = 0 ; ptm < partial_matches_s ; ptm++ ) {
+    for( unsigned int pt = 0 ; pt < part_mat.size() ; pt++ ) {
+      if( !(partial_matches[ptm] == part_mat[pt]) )
         part_mat.push_back(partial_matches[ptm]);
     }
   }
+
   return;
 }
 
-void do_help(COMMAND_ARGS) {
+void do_helpxml(COMMAND_ARGS) {
   char buf[MAX_STRING_LENGTH];
   char arg[MAX_STRING_LENGTH];
   
@@ -243,57 +246,84 @@ void do_help(COMMAND_ARGS) {
   if( !*argument )
     argument = "help";
 
-  int u;
-  for( u = 0 ; u < strlen(argument) ; u++ )
+  unsigned int u;
+  unsigned int arglen = strlen(argument);
+  for( u = 0 ; u < arglen ; u++ )
     arg[u] = toupper(argument[u]);
 
   arg[u] = '\0';
 
   help_data* exact = NULL;
-  vector <help_data*> partials;
+  vector <helpMatch*> partials;
   exact->FindHelpEntry( arg, exact , partials );
 
   exact_match = (exact != NULL);
   num_partial = partials.size();
 
-  vector <help_data*> trusted;
-  if( exact_match ) 
-    if( exact->minTrust() <= GET_TRUST(ch) )
-      trusted.push_back(exact);
-
-  for( unsigned int i = 0 ; i < partials.size() ; i++ ) {
-    help_data* hentry = partials[i];
+  vector <helpMatch*> trusted;
+  if( exact_match ) {
+    if( exact->minTrust() <= GET_TRUST(ch) ) {
+      sstring_t arg_s = arg;
+      helpMatch* hpm = new helpMatch(arg_s,exact);
+      trusted.push_back(hpm);
+    }
+  }
+  print_log("Partials: %d\tExact: %s",num_partial, (exact_match) ? "yes" : "no");
+  for( unsigned int i = 0 ; i < num_partial ; i++ ) {
+    helpMatch* hm = partials[i];
+    help_data* hentry = hm->getHelpData();
     if( hentry->minTrust() > GET_TRUST(ch) )
       continue;
-    trusted.push_back(hentry);
+    trusted.push_back(hm);
   }
 
   help_data *help;
-
+  helpMatch* helpm;
   if( trusted.size() <= 0 ) {
     sprintf(buf,"There is no help available for: %s.\n\r",argument);
     send_to_char(buf, ch);
   } else if( trusted.size() == 1 ) {
-    help = trusted[0];
-    help->display_help(ch);
+    helpm = trusted[0];
+    help = helpm->getHelpData();
+    exact->display_help(ch);
   } else if( trusted.size() > 1 ) {
-    help = trusted[0];
-    help->display_help(ch);
+    helpm = trusted[0];
+    help = helpm->getHelpData();
+    string_block sb = help->display_help(ch);
     sprintf(buf,"There are %d other matching help files.\n\r",trusted.size()-1);
-    send_to_char(buf,ch);
+    sb.append(buf);
+    for( unsigned int i = 1 ; i < partials.size() ; i++ ) {
+      helpMatch* helm = trusted[i];
+      sstring_t keyw = helm->getKeyword();
+      sb.append("\t");
+      sb.append(keyw.c_str());
+      sb.append("\n\r");
+    }
+    sb.page_string(ch);
   }
 }
 
-void help_data::display_help( char_data *ch ) {
+string_block help_data::display_help( char_data *ch ) {
   string_block sb;
+  sstring_t line, curr;
   int counter=0;
 /*
  * Keywords
  */
+  line = sstring_t("");
   for( int i = 0 ; i < keywordCount() ; i++ ) {
-    sb.append("\"");
-    sb.append(getKeyword(i).c_str());
-    sb.append("\"");
+// if current line + length of next keyword > 78, add this line, start new
+    curr = getKeyword(i);
+    if( ( line.size() + curr.size() + 2 ) < 79 ) {
+      line += "\"";
+      line += curr;
+      line += "\" ";
+    } else {
+      sb.append(line.c_str());
+      line = sstring_t("\"");
+      line += curr;
+      line += "\" ";
+    }
   }
   
   sb.append("\n\r");
@@ -381,7 +411,9 @@ void help_data::display_help( char_data *ch ) {
     sb.append(getSeealso(counter));
     sb.append("\t");
   }
+  sb.append("\n\r");
 
+  return sb;
   sb.page_string(ch);
 }
 

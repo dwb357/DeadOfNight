@@ -15,6 +15,7 @@
 
 class DOMNode;
 
+
 class syntaxItem {
 public:
     syntaxItem(const sstring_t& str = "", int mT = 0);
@@ -38,7 +39,7 @@ private:
     sstring_t description;
     int minTrust;
 };
-
+class helpMatch;
 class help_data {
 public:
     help_data(void);
@@ -48,9 +49,9 @@ public:
 
     void FindHelpEntry( const char*,
                         help_data*&,
-                        vector <help_data*>&);
+                        vector <helpMatch*>&);
 
-    void RetrievePartials( vector <help_data*>&,
+    void RetrievePartials( vector <helpMatch*>&,
                            parse_table*);
 
 
@@ -96,7 +97,7 @@ public:
 
     const sstring_t& getDamage(void) const;
 
-    void display_help( char_data* );
+    string_block display_help( char_data* );
 
 private:
     vector<sstring_t> kwords;
@@ -113,6 +114,25 @@ private:
     int entryMinTrust;
 };
 
+class helpMatch {
+public:
+       	helpMatch(const sstring_t& key = "", help_data* hd = NULL);
+	bool operator==(const helpMatch&);
+	help_data* getHelpData() { return helpdata; }
+        sstring_t getKeyword() { return keyword; }
+private:
+	sstring_t keyword;
+	help_data* helpdata;
+};
+
+inline bool helpMatch::operator==(const helpMatch& hm) {
+	return (this->helpdata == hm.helpdata);
+}
+
+inline helpMatch::helpMatch(const sstring_t& key, help_data* hd ) {
+	keyword = key;
+	helpdata = hd;
+}
 
 inline syntaxItem::syntaxItem(const sstring_t& str, int mt)
     : syntax(str)
