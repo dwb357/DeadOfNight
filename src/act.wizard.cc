@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/01/16 05:05:50 $
-*  $Revision: 1.93 $
+*  $Date: 1997/03/26 22:12:59 $
+*  $Revision: 1.94 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3031,7 +3031,7 @@ void equip_newbie(struct char_data* ch)
 			 NEWBIE_CUP, NEWBIE_CUP,
 			 NEWBIE_HELM, NEWBIE_LANTERN, 
 			 PANGAEA_MAP,
-//			 NEWBIE_FAQ,
+			 NEWBIE_FAQ,
 			 0 };
     int class_objs[MAX_LEVEL_IND + 1][MAX_CLASS_OBJ] = {
 	{ NEWBIE_DAGGER, 0 },					// mage
