@@ -1,7 +1,7 @@
 /*
-*  $Author: dwbx $
-*  $Date: 1998/07/16 07:37:08 $
-*  $Revision: 1.80 $
+*  $Author: dwb $
+*  $Date: 1998/07/18 05:02:18 $
+*  $Revision: 1.81 $
 */
 
 #include "config.h"
@@ -3296,7 +3296,7 @@ int bounty_hunter(struct char_data* targ, struct char_data* ch,
 	    if(i->connected == CON_PLAYING && 
 	       (ch = i->character) &&
 	       IS_PC(ch) &&
-	       (ch->flags & (PLR_PKILLER | PLR_THIEF | PLR_LOSER)) &&
+	       (ch->flags & (PLR_PKILLER | PLR_THIEF)) &&
 	       (GET_MAX_LEVEL(ch) <= my_lev))
 	    {
 		SetHunting(targ, ch); /* try to set them hunting */
@@ -3319,8 +3319,7 @@ int bounty_hunter(struct char_data* targ, struct char_data* ch,
     {
 	/* check to make sure that the victim still has a pkill bit */
 	if(!IS_SET(targ->hunt_info->victim->flags, PLR_PKILLER) &&
-	   !IS_SET(targ->hunt_info->victim->flags, PLR_THIEF)  &&
-	   !IS_SET(targ->hunt_info->victim->flags, PLR_LOSER))
+	   !IS_SET(targ->hunt_info->victim->flags, PLR_THIEF))
 	{
 	    act("You sense $N has changed their evil ways",
 		TRUE, targ, NULL, targ->hunt_info->victim, TO_CHAR);
