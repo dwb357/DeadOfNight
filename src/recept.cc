@@ -1,7 +1,7 @@
 /*
 *  $Author: egreen $
-*  $Date: 1996/05/17 20:34:35 $
-*  $Revision: 1.13 $
+*  $Date: 1996/05/24 04:40:58 $
+*  $Revision: 1.14 $
 */
 
 #include "config.h"
@@ -359,7 +359,7 @@ int OfferChar(struct char_data* recep, struct char_data* ch,
   */
 
 int House(struct room_data *targ, struct char_data *ch,
-	  OccurType type, int cmd, void *arg, SpecialProc *sp) 
+	  OccurType type, int cmd, void const *arg, SpecialProc *sp) 
 {
     struct obj_cost cost;
 

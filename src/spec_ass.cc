@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/06/04 21:01:42 $
-*  $Revision: 1.29 $
+*  $Date: 1996/09/22 09:38:27 $
+*  $Revision: 1.30 $
 **************************************************************************/
 
 #include "config.h"
@@ -182,6 +182,7 @@ room_proc_associations[] =
     MAKE_PROC(bank, interestCommand),
     MAKE_PROC(Donation, interestCommand),
     MAKE_PROC(dump, interestCommand | interestLeft),
+    MAKE_PROC(House, interestCommand),
     MAKE_PROC(pawnshop, interestCommand),
     MAKE_PROC(pet_shops, interestCommand),
     MAKE_PROC(pray_for_items, interestCommand),
