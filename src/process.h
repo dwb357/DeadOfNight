@@ -1,14 +1,14 @@
+#ifndef __PROCESS_H
+#define __PROCESS_H
+
 /* ************************************************************************
 *  Usage: Contains protos and structs used in handling separate processes *
 * Copyright 1996 - David W. Berry - All Rights Reserved
 *                                                                         *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.4 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************ */
-
-#ifndef __PROCESS_H
-#define __PROCESS_H
 
 #include <sys/types.h>
 

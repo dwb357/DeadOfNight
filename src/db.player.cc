@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/09/26 03:33:16 $
-*  $Revision: 1.121 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 
@@ -103,7 +103,7 @@ void reset_char(char_data *ch)
 
     SetRacialAttribs(ch);    /* This sets intrinsic attributes - Rob */
 
-#ifdef MAX_LEVEL
+#if defined(MAX_LEVEL) && (MAX_LEVEL < 127)
     for (i=0;i<=MAX_CLASS;i++) {
 	if (GET_LEVEL(ch, i) > MAX_LEVEL) {
 	    GET_LEVEL(ch,i) = MAX_LEVEL;

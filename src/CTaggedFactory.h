@@ -1,12 +1,13 @@
+#ifndef __CTaggedFactory_H
+#define __CTaggedFactory_H
+
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:25 $
-*  $Revision: 1.6.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
-#ifndef __CTaggedFactory_H
-#define __CTaggedFactory_H
 
 #include "util_mem.h"
 #include <string>

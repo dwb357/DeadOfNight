@@ -1,12 +1,13 @@
-/*
- * Copyright 1998 - David W. Berry - All Rights Reserved
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:15 $
-*  $Revision: 1.9 $
-*/
-
 #ifndef FIND_H
 #define FIND_H
+
+/*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+*  $Author$
+*  $Date$
+*  $Revision$
+*/
+
 
 #include "structs.h"
 

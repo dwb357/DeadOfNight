@@ -1,13 +1,13 @@
+#ifndef __TRACK__
+#define __TRACK__
+
 /*
  * Copr. 1994-6 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/18 03:36:56 $
-*  $Revision: 1.5.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
-
-#ifndef __TRACK__
-#define __TRACK__
 
 typedef struct track_step
 {

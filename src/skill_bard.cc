@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/11/25 02:19:01 $
-*  $Revision: 1.61 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 #include "config.h"
 
@@ -997,7 +997,7 @@ REGISTER_SONG(brain_damage, 67);
 bool can_attack(char_data* ch, char_data* victim)
 {
     return ((victim != ch) &&
-	    (victim->master != ch) &&
+	    (victim->master != ch->Ident()) &&
 	    !IS_SET(victim->flags, PLR_NOHASSLE) &&
 	    !IS_SET(victim->mob_act, ACT_LIQUID) &&
 	    !sneak_test(ch, victim) &&
@@ -1810,6 +1810,12 @@ void do_sing(COMMAND_ARGS)
 	// if not fall back to the old emote
 	do_action(ch, argument, 129);
 	return;
+    }
+//charmies lose ability to sing
+    if (IS_AFFECTED(ch, AFF_CHARM))
+    {
+        send_to_char("Sorry, you can't pull your thoughts together.\n\r", ch);
+        return;
     }
     
     // find out what to sing

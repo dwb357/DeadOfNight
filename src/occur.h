@@ -1,13 +1,13 @@
-/*
- * Copr. 1994-9 David W. Berry -- All Rights Reserved
-*
-*  $Author: smith $
-*  $Date: 2001/11/25 07:06:22 $
-*  $Revision: 1.18 $
- */
 #ifndef OCCUR_H
 #define OCCUR_H
 
+/*
+ * Copr. 1994-9 David W. Berry -- All Rights Reserved
+*
+*  $Author$
+*  $Date$
+*  $Revision$
+ */
 #ifndef __EVENTS__
 #include "events.h"
 #endif

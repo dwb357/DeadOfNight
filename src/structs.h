@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:16:53 $
-*  $Revision: 1.78 $
+*  $Author$
+*  $Date$
+*  $Revision$
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -148,6 +148,7 @@ public:
 
 typedef game_list<obj_data*>	obj_list;
 typedef game_list<char_data*>	char_list;
+typedef std::vector<CHARACTER>	CHARACTERS;
 
 #define LIVE_IN_LIST(type, obj, list)					\
 {									\
@@ -163,6 +164,13 @@ typedef game_list<char_data*>	char_list;
 
 #define OBJ_IN_LIST(obj, list)	LIVE_IN_LIST(obj_data, obj, list)
 #define CHAR_IN_LIST(ch, list)	LIVE_IN_LIST(char_data, ch, list)
+
+#define EACH_FOLLOWER(ch, follower)					\
+{									\
+    CHARACTERS	__list = ch->followers;					\
+    for(CHARACTERS::iterator it = __list.begin() ; it != __list.end() ; ++it) \
+    {									\
+	char_data* follower = FindChar(*it);				\
 
 extern game_list<game_data*>		delete_list;
 
@@ -502,9 +510,9 @@ public:
     char_data* orig;		/* Special for polymorph      */
     char_data* curr;
     
-    char_list followers;
-    char_data *master;		/* Who is char following?     */
-    
+    CHARACTER master;		// Who is char following?
+    CHARACTERS followers;	// who's following us
+
     dword rent_cost;		/* cost of last offer... */
     
     CAliases *aliases;

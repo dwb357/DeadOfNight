@@ -1,14 +1,14 @@
+#ifndef __skill_sorter
+#define __skill_sorter
+
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *
-*  $Author: dwb $
-*  $Date: 2000/10/18 03:36:55 $
-*  $Revision: 1.6.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
-
-#ifndef __skill_sorter
-#define __skill_sorter
 
 //
 // a couple of utility classes to enable you to get a list of skills

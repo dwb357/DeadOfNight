@@ -1,13 +1,13 @@
+#ifndef STATE_H
+#define STATE_H
+
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/11/25 02:47:17 $
-*  $Revision: 1.5 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef STATE_H
-#define STATE_H
 
 #include "structs.h"
 

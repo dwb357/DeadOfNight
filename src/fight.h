@@ -1,12 +1,12 @@
-/*
- * Copyright 1998 - David W. Berry - All Rights Reserved
-*  $Author: dwb $
-*  $Date: 1999/12/11 20:12:15 $
-*  $Revision: 1.19 $
-*/
-
 #ifndef FIGHT_H
 #define FIGHT_H
+
+/*
+ * Copyright 1998 - David W. Berry - All Rights Reserved
+*  $Author$
+*  $Date$
+*  $Revision$
+*/
 
 #include "structs.h"
 

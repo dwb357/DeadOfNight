@@ -1,13 +1,13 @@
+#ifndef __TIMERS__
+#define __TIMERS__
+
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/10 03:27:45 $
-*  $Revision: 1.8 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
-
-#ifndef __TIMERS__
-#define __TIMERS__
 
 #define	ACTIVITY_TIMER		0
 #define	COMBAT_TIMER		1

@@ -1,12 +1,13 @@
+#ifndef __NS_H
+#define __NS_H
+
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/04/19 03:19:48 $
-*  $Revision: 1.5 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
-#ifndef __NS_H
-#define __NS_H
 
 #include "structs.h"
 #include <netinet/in.h>

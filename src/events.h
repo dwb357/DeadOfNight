@@ -1,13 +1,13 @@
+#ifndef __EVENTS__
+#define __EVENTS__
+
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/10/18 23:16:50 $
-*  $Revision: 1.15 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
-
-#ifndef __EVENTS__
-#define __EVENTS__
 
 #include "util_mem.h"
 #include <deque>

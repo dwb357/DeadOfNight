@@ -1,13 +1,13 @@
+#ifndef __UTIL_TIME_H
+#define __UTIL_TIME_H
+
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:19 $
-*  $Revision: 1.4 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef __UTIL_TIME_H
-#define __UTIL_TIME_H
 
 #include <sys/time.h>
 #include <stdio.h>

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/04/22 06:18:37 $
-*  $Revision: 1.76 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "config.h"
@@ -827,7 +827,7 @@ void char_data::clear(void)
     orig = NULL;
     curr = NULL;
     
-    master = NULL;
+    master = 0;
     
     rent_cost = 0;
     

@@ -1,13 +1,13 @@
+#ifndef MAGICUTILS_H
+#define MAGICUTILS_H
+
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.11 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef MAGICUTILS_H
-#define MAGICUTILS_H
 
 #include "structs.h"
 #include "utils.h"

@@ -1,13 +1,13 @@
+#ifndef __PARSE__
+#define __PARSE__
+
 /*
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:36 $
-*  $Revision: 1.4.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
-
-#ifndef __PARSE__
-#define __PARSE__
 
 typedef struct parse_table parse_table;
 

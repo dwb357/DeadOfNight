@@ -1,13 +1,13 @@
+#ifndef __VALUES_H
+#define __VALUES_H
+
 /* ************************************************************************
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/09/07 11:51:57 $
-*  $Revision: 1.47 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
-
-#ifndef __VALUES_H
-#define __VALUES_H
 
 // max level (this really should be set to 127)
 #define MAX_LEVEL	127

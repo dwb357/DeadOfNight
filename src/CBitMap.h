@@ -1,12 +1,13 @@
+#ifndef __CBitMap__
+#define __CBitMap__
+
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:09 $
-*  $Revision: 1.5 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
-#ifndef __CBitMap__
-#define __CBitMap__
 
 #include "config.h"
 #include "values.h"

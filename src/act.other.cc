@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/04/16 09:01:43 $
-*  $Revision: 1.74 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "config.h"
@@ -86,16 +86,18 @@ void do_guard(COMMAND_ARGS)
       REMOVE_BIT(ch->mob_act, ACT_GUARDIAN);
     } else {
       SET_BIT(ch->mob_act, ACT_GUARDIAN);
-      act("$n alertly watches you.", FALSE, ch, 0, ch->master, TO_VICT);
-      act("$n alertly watches $N.", FALSE, ch, 0, ch->master, TO_NOTVICT);
+      char_data* master = FindChar(ch->master);
+      act("$n alertly watches you.", FALSE, ch, 0, master, TO_VICT);
+      act("$n alertly watches $N.", FALSE, ch, 0, master, TO_NOTVICT);
       send_to_char("You snap to attention\n\r", ch);    
     }  
   } else {
      if (!str_cmp(argument,"on")) {
       if (!IS_SET(ch->mob_act, ACT_GUARDIAN)) {
          SET_BIT(ch->mob_act, ACT_GUARDIAN);
-         act("$n alertly watches you.", FALSE, ch, 0, ch->master, TO_VICT);
-         act("$n alertly watches $N.", FALSE, ch, 0, ch->master, TO_NOTVICT);
+	 char_data* master = FindChar(ch->master);
+         act("$n alertly watches you.", FALSE, ch, 0, master, TO_VICT);
+         act("$n alertly watches $N.", FALSE, ch, 0, master, TO_NOTVICT);
          send_to_char("You snap to attention\n\r", ch);
        }
      } else if (!str_cmp(argument,"off")) {
@@ -587,8 +589,7 @@ void add_group(char_data* leader, char_data* follower)
 void do_group(COMMAND_ARGS)
 {
     char name[MAX_INPUT_LENGTH];
-    char_data *victim, *k;
-    char_data* dude;
+    char_data *victim;
 
     only_argument(argument, name);
   
@@ -602,20 +603,20 @@ void do_group(COMMAND_ARGS)
 	{
 	    send_to_char("Your group consists of:\n\r", ch);
 	    if (ch->master)
-		k = ch->master;
+		victim = FindChar(ch->master);
 	    else
-		k = ch;
+		victim = ch;
       
-	    if (IS_AFFECTED(k, AFF_GROUP)) 
+	    if (IS_AFFECTED(ch, AFF_GROUP)) 
 	    {
 		char buf[MAX_STRING_LENGTH];
 
 		snprintf(buf, sizeof(buf), "     Leader: $N   [%d,%d,%d]",
-			GET_HIT(k),GET_MANA(k),GET_MOVE(k));
-		act(buf,FALSE,ch, 0, k, TO_CHAR);
+			GET_HIT(victim),GET_MANA(victim),GET_MOVE(victim));
+		act(buf,FALSE,ch, 0, victim, TO_CHAR);
 	    }
       
-	    CHAR_IN_LIST(dude, k->followers)
+	    EACH_FOLLOWER(victim, dude)
 		if(IS_AFFECTED(dude, AFF_GROUP)) 
 		{
 		    char buf[256];
@@ -625,31 +626,28 @@ void do_group(COMMAND_ARGS)
 			    GET_MOVE(dude));
 		    act(buf,FALSE,ch, 0, dude, TO_CHAR);
 		}
-	    END;
+	    END
 	}
-    
-	return;
     }
-  
-    if (ch->master) 
+    else if (ch->master) 
     {
 	act("You're busy following somebody else.",
 	    FALSE, ch, 0, 0, TO_CHAR);
     }
     else if(!strcmp(name, "all")) 
     {
-	CHAR_IN_LIST(victim, ch->followers)
-	    if(!IS_AFFECTED(victim, AFF_GROUP) && 
-	       !IS_SET(victim->mob_act, ACT_TRAILING) &&
-	       victim->in_room == ch->in_room)
-		add_group(ch, victim);
-	END;
+	EACH_FOLLOWER(ch, dude)
+	    if(!IS_AFFECTED(dude, AFF_GROUP) && 
+	       !IS_SET(dude->mob_act, ACT_TRAILING) &&
+	       dude->in_room == ch->in_room)
+		add_group(ch, dude);
+	END
     }
     else if (!(victim = get_char_room_vis(ch, name))) 
     {
 	send_to_char("No one here by that name.\n\r", ch);
     }
-    else if(victim != ch && victim->master != ch)
+    else if(victim != ch && victim->master != ch->Ident())
     {
 	if(IS_SET(victim->mob_act, ACT_TRAILING))
 	   act("$N must follow you, to enter the group", 
@@ -705,17 +703,17 @@ void do_ungroup(COMMAND_ARGS)
     }
     else if(!strcmp(name, "all")) 
     {
-	CHAR_IN_LIST(victim, ch->followers)
-	    if(IS_AFFECTED(victim, AFF_GROUP) &&
-	       !IS_SET(victim->mob_act, ACT_TRAILING))
-		remove_group(ch, victim);
+	EACH_FOLLOWER(ch, dude)
+	    if(IS_AFFECTED(dude, AFF_GROUP) &&
+	       !IS_SET(dude->mob_act, ACT_TRAILING))
+		remove_group(ch, dude);
 	END;
     }
     else if (!(victim = get_char_room_vis(ch, name))) 
     {
 	send_to_char("No one here by that name.\n\r", ch);
     }
-    else if((victim != ch && victim->master != ch) ||
+    else if((victim != ch && victim->master != ch->Ident()) ||
 	    !IS_AFFECTED(victim, AFF_GROUP))
     {
 	if(victim == ch)
@@ -729,9 +727,9 @@ void do_ungroup(COMMAND_ARGS)
 
 void do_split(COMMAND_ARGS)
 {
-    char                buf[MAX_INPUT_LENGTH];
-    int                 money, members, split;
-    char_data	*leader, *dude;
+    char	buf[MAX_INPUT_LENGTH];
+    int         money, members, split;
+    char_data	*leader;
 
     only_argument(argument, buf);
 
@@ -741,7 +739,7 @@ void do_split(COMMAND_ARGS)
 	return;
     }
 
-    sscanf(buf, " %d ", &money);
+    money = atol(buf);
     if(money < 0 || money > GET_GOLD(ch))
     {
 	send_to_char("You can't split more than you have !\n\r", ch);
@@ -749,7 +747,7 @@ void do_split(COMMAND_ARGS)
     }
 
     members = 0;
-    leader = ch->master;
+    leader = FindChar(ch->master);
     if(!leader) leader = ch;
 
     /* count the members of our group in the room */
@@ -759,12 +757,12 @@ void do_split(COMMAND_ARGS)
        IS_PC(leader))
 	members++;
 
-    CHAR_IN_LIST(dude, leader->followers)
+    EACH_FOLLOWER(leader, dude)
 	if(IS_AFFECTED(dude, AFF_GROUP) &&
 	   dude->in_room == ch->in_room &&
 	   IS_PC(dude))
 	    members++;
-    END;
+    END
 
     if(!members)
     {
@@ -797,27 +795,16 @@ void do_split(COMMAND_ARGS)
 	    send_to_char(buf, leader);
     }
     
-    CHAR_IN_LIST(dude, leader->followers)
+    EACH_FOLLOWER(leader, dude)
 	if(IS_AFFECTED(dude, AFF_GROUP) &&
 	   dude->in_room == ch->in_room &&
-	   IS_PC(dude))
+	   IS_PC(dude) &&
+	   can_carry_gold(dude, ch, split, true))
 	{
-	    if((GET_GOLD(dude)<CARRY_GOLD) || (GET_TRUST(ch)>TRUST_SAINT) ||
-	       (GET_TRUST(dude)>TRUST_SAINT)) {
-		GET_GOLD(dude) += split;
-		GET_GOLD(ch) -= split;
-		if(ch != dude)
-		    send_to_char(buf, dude);
-	    } else {
-		send_to_char(
-"You can not possibly carry any more coins!  Visit a bank.\n\r", dude);
-
-		if(ch!=dude)
-		    print_ch(ch,"%s can not possibly carry any more coins!\n\r",
-			     GET_NAME(dude));
-	    }
+	    GET_GOLD(dude) += split;
+	    GET_GOLD(ch) -= split;
 	}
-    END;
+    END
 }
 
 void do_quaff(COMMAND_ARGS)

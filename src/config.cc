@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:29 $
-*  $Revision: 1.33.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -194,7 +194,7 @@ int PULSE_SOUND		= 15;
 
 // how much gold a player can carry
 int CARRY_GOLD		= 2000000;
-bool HARD_CARRY_LIMIT	= false;
+bool HARD_CARRY_LIMIT	= FALSE;
 
 
 // how long to blacklist names for by default

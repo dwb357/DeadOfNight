@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/04/21 13:56:33 $
-*  $Revision: 1.36 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "config.h"
@@ -47,10 +47,8 @@ int get(char_data *ch,
     {
 	if (!IS_SET(sub_object->value[1], CONT_CLOSED)) 
 	{
-	    if((obj_object->type_flag == ITEM_MONEY &&
-		((GET_GOLD(ch) < CARRY_GOLD) || 
-		 (GET_TRUST(ch)>TRUST_SAINT))) ||
-	       (obj_object->type_flag != ITEM_MONEY)) 
+	    if((obj_object->type_flag != ITEM_MONEY) ||
+	       can_carry_gold(ch, NULL, obj_object->value[0], true))
 	    {
 		obj_from_obj(obj_object);
 		obj_to_char(obj_object, ch);
@@ -62,8 +60,6 @@ int get(char_data *ch,
 	    }
 	    else 
 	    {
-		send_to_char(
-"You can not possibly carry any more coins!  Visit the bank.\n\r", ch);
 		return 0;
 	    }
 	}
@@ -79,9 +75,8 @@ int get(char_data *ch,
 	if (obj_object->in_room == NOWHERE) 
 	    obj_object->in_room = ch->in_room;
 
-	if((obj_object->type_flag == ITEM_MONEY &&
-	    ((GET_GOLD(ch)<CARRY_GOLD) || (GET_TRUST(ch)>TRUST_SAINT))) ||
-	   (obj_object->type_flag != ITEM_MONEY)) 
+	if((obj_object->type_flag != ITEM_MONEY) ||
+	   can_carry_gold(ch, NULL, obj_object->value[0], true))
 	{
 	    obj_from_room(obj_object);
 	    obj_to_char(obj_object, ch);
@@ -93,8 +88,6 @@ int get(char_data *ch,
 	}
 	else 
 	{
-	    send_to_char(
-"You can not possibly carry any more coins!  Visit the bank.\n\r", ch);
 	    return 0;
 	}
     }
@@ -108,27 +101,7 @@ int get(char_data *ch,
 	else
 	    print_ch(ch, "There were %d coins.\n\r", obj_object->value[0]);
 
-	if(HARD_CARRY_LIMIT &&
-	   (GET_GOLD(ch) + obj_object->value[0]) > CARRY_GOLD &&
-	   (GET_TRUST(ch) <= TRUST_SAINT))
-	{
-	    int	more = CARRY_GOLD - GET_GOLD(ch);
-	    obj_data* money = create_money(obj_object->value[0] - more);
-
-	    GET_GOLD(ch) += more;
-	    obj_object->value[0] = more;
-
-	    print_ch(ch, "You get %d coins and drop the rest.\n\r", more);
-
-	    act("$n drops $p on the ground.", 
-		TRUE, ch, money, NULL, TO_ROOM);
-
-	    obj_to_room(money, ch->in_room);
-	}
-	else
-	{
-	    GET_GOLD(ch) += obj_object->value[0];
-	}
+	GET_GOLD(ch) += obj_object->value[0];
 
 	if(GET_GOLD(ch) > 500000 &&
 	   obj_object->value[0] > 100000 &&
@@ -916,9 +889,7 @@ void do_give(COMMAND_ARGS)
 	    return;
 	}
 
-	if((GET_GOLD(vict) + (HARD_CARRY_LIMIT ? amount : 0) < CARRY_GOLD) ||
-	   (GET_TRUST(vict)>TRUST_SAINT) ||
-	   (GET_TRUST(ch)>TRUST_SAINT))
+	if(can_carry_gold(ch, vict, amount, true))
 	{
 	    send_to_char("Ok.\n\r",ch);
 	    print_ch(vict,"%s gives you %d gold coins.\n\r",
@@ -939,13 +910,6 @@ void do_give(COMMAND_ARGS)
 		print_see_log(ch, "%s gave %d coins to %s",
 			      GET_REAL_NAME(ch), amount, GET_REAL_NAME(vict));
 	    }
-	}
-	else
-	{
-	    send_to_char(
-"That person can not possibly hold that many more coins.\n\r",ch);
-	    send_to_char(
-"You can not possibly hold that many more coins!  Visit a bank.\n\r", vict);
 	}
     }
     else

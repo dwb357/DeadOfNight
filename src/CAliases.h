@@ -1,12 +1,13 @@
+#ifndef __CAliases_h__
+#define __CAliases_h__
+
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:09 $
-*  $Revision: 1.6 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
-#ifndef __CAliases_h__
-#define __CAliases_h__
 
 #include "util_mem.h"
 #include <map>

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/11/29 01:18:32 $
-*  $Revision: 1.247 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "config.h"
@@ -676,7 +676,7 @@ void set_fighting(char_data *ch, char_data *vict)
 		send_to_char("You abandon your holy protection.\n\r", m);
 	    }
 
-	    m = IS_AFFECTED(m, AFF_CHARM) ? m->master : 0;
+	    m = IS_AFFECTED(m, AFF_CHARM) ? FindChar(m->master) : 0;
 	}
     }
 
@@ -691,9 +691,9 @@ void set_fighting(char_data *ch, char_data *vict)
     vict->attackers++;
     
     // break any charm when combat starts not when something get's hit
-    if(ch->master == vict)
+    if(ch->master == vict->Ident())
 	stop_follower(vict, FALSE);
-    if(vict->master == ch)
+    if(vict->master == ch->Ident())
 	stop_follower(ch, FALSE);
 
     if(IS_AFFECTED(ch,AFF_SLEEP))
@@ -1270,12 +1270,13 @@ void die(char_data *ch)
 
 int exp_level(char_data* ch, bool promote)
 {
-    int lev;
+    int lev = GET_MAX_LEVEL(ch);
 
-    if(!promote || IS_PC(ch) || !IS_AFFECTED(ch, AFF_CHARM))
+    if(promote &&
+       !IS_PC(ch) && 
+       IS_AFFECTED(ch, AFF_CHARM) && 
+       (ch = FindChar(ch->master)))
 	lev = GET_MAX_LEVEL(ch);
-    else
-	lev = GET_MAX_LEVEL(ch->master);
 
     return lev * lev;
 }
@@ -1285,9 +1286,8 @@ void group_gain(char_data *ch, char_data *victim)
     int no_members;
     double share;
     char_data *k;
-    char_data *f;
   
-    if(!(k=ch->master))
+    if(!(k= FindChar(ch->master)))
 	k = ch;
   
     /* can't get exp for killing players */
@@ -1296,7 +1296,7 @@ void group_gain(char_data *ch, char_data *victim)
     else
 	no_members = 0;
   
-    CHAR_IN_LIST(f, k->followers)
+    EACH_FOLLOWER(k, f)
 	if(IS_AFFECTED(f, AFF_GROUP) && (f->in_room == ch->in_room))
 	    no_members += exp_level(f, true);
     END;
@@ -1312,7 +1312,7 @@ void group_gain(char_data *ch, char_data *victim)
 	change_alignment(k, victim);
     }
   
-    CHAR_IN_LIST(f, k->followers)
+    EACH_FOLLOWER(k, f)
 	if(IS_AFFECTED(f, AFF_GROUP) && (f->in_room == ch->in_room)) 
 	{
 	    gain_exp(f, (int) ((double) exp_level(f, false) * share), FALSE);
@@ -1618,7 +1618,8 @@ bool dance_check(char_data* attack, char_data* vict, int type)
 	
     if(!NewSkillSave(vict, attack, SKILL_DANCE, mod, 0))
     {
-	if(!NewSkillSave(vict, attack, SKILL_DANCE, mod, 0))
+	if(!NewSkillSave(vict, attack, SKILL_DANCE, mod, 0)
+		&& vict->in_room==attack->in_room)
 	{
 	    ring_log(NULL, "dance: %s return %s\n", GET_NAME(vict), GET_NAME(attack));
 	    act("You skillfully return $N's attack.",
@@ -1744,7 +1745,7 @@ int DamageTrivia(char_data *ch, char_data *v,
 	SetCharFighting(ch, v);
     }
 
-    if(v->master == ch)
+    if(v->master == ch->Ident())
 	stop_follower(v, false);
 
     unmeditate(ch);
@@ -3886,10 +3887,12 @@ void player_attack(char_data* ch, char_data* vict)
 			IS_SET(vict->flags, PLR_LOSER) ||
 			IS_SET(vict->flags, PLR_THIEF)))
     {
+	char_data* master;
+
 	if(IS_PC(ch))
 	    SET_BIT(ch->mob_act, ACT_PATTACK);
-	else if(ch->master && IS_PC(ch->master))
-	    SET_BIT(ch->master->mob_act, ACT_PATTACK);
+	else if((master = FindChar(ch->master)) && IS_PC(master))
+	    SET_BIT(master->mob_act, ACT_PATTACK);
     }
 }
 
@@ -3909,9 +3912,11 @@ void player_kill(char_data* vict, char_data* killer)
     if(IS_SET(vict->mob_act, ACT_PATTACK))
 	return;
     
+    char_data* master;
+
     if(IS_PC(killer))
 	SET_BIT(killer->flags, PLR_PKILLER);
-    else if(killer->master && IS_PC(killer->master))
-	SET_BIT(killer->master->flags, PLR_PKILLER);
+    else if((master = FindChar(killer->master)) && IS_PC(master))
+	SET_BIT(master->flags, PLR_PKILLER);
 }
 

@@ -1,13 +1,13 @@
+#ifndef PERIODIC_H
+#define PERIODIC_H
+
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.7 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef PERIODIC_H
-#define PERIODIC_H
 
 int mana_gain(struct char_data* ch);
 int hit_gain(struct char_data* ch);

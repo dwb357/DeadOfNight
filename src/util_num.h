@@ -1,13 +1,13 @@
+#ifndef UTIL_NUM
+#define UTIL_NUM
+
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:41 $
-*  $Revision: 1.4.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef UTIL_NUM
-#define UTIL_NUM
 
 int number(int from, int to);
 #define dice(a, b)	internal_dice(a, b, __FILE__, __LINE__)

@@ -1,12 +1,13 @@
+#ifndef CRAFT_H
+#define CRAFT_H
+
 /*
  * Copr. 1997-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/01/14 18:49:27 $
-*  $Revision: 1.10 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
-#ifndef CRAFT_H
-#define CRAFT_H
 
 #include "db.h"
 #include "events.h"

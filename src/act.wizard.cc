@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/11/24 10:03:00 $
-*  $Revision: 1.176 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "config.h"
@@ -84,7 +84,7 @@ void stop_all_followers(char_data *ch)
   register char_data *i;
 
   EACH_CHARACTER(i) {
-    if (i->master==ch)
+    if (i->master==ch->Ident())
       stop_follower(i, false);
   }
   END;
@@ -998,7 +998,6 @@ void do_stat(COMMAND_ARGS)
     int i2, count;
     bool found;
     string_block	sb;
-    char_data*		fol;
 
     only_argument(argument, arg1);
 
@@ -1012,18 +1011,18 @@ void do_stat(COMMAND_ARGS)
     else if (!str_cmp("zone", arg1)) 
     {
         rm = real_roomp(ch->in_room);
-        zone_data zone;
-        if (rm->zone<0||rm->zone>=zone_table.size()) 
+        zone_data* zone;
+        if (rm->zone<0||rm->zone>=(int) zone_table.size()) 
         {
             sb.append("You're somewhere funky, here is a less interesting place.\n\r");
-            zone=zone_table[0];
+            zone=&zone_table[0];
         }
         else
-            zone=zone_table[rm->zone];
-        sb.append(zone.name);
+            zone=&zone_table[rm->zone];
+        sb.append(zone->name);
         sb.append("\n\r");
         vector<reset_com>::iterator comm;
-        for(comm = zone.cmd.begin(); comm != zone.cmd.end(); ++comm) 
+        for(comm = zone->cmd.begin(); comm != zone->cmd.end(); ++comm) 
         {
             sb.printf("%c %d %d %d %d \n\r",
               (*comm).command, (*comm).if_flag,
@@ -1392,17 +1391,20 @@ void do_stat(COMMAND_ARGS)
 		      k->conditions[FULL],
 		      k->conditions[DRUNK]);
 
-	sb.printf("Master is '%s'\n\r",
-		  ((k->master) ? GET_NAME(k->master) : "NOBODY"));
-	sb.append("Followers are:");
-	CHAR_IN_LIST(fol, k->followers)
-	    if(CAN_SEE(k, fol))
-	    {
-		sb.append("\n\r    ");
-		sb.append(GET_NAME(fol));
-	    }
-	END;
-	
+	{
+	    char_data* leader = FindChar(k->master);
+	    sb.printf("Master is '%s'\n\r",
+		      (leader ? GET_NAME(leader) : "NOBODY"));
+	    sb.append("Followers are:");
+	    EACH_FOLLOWER(k, fol)
+		if(CAN_SEE(k, fol))
+		{
+		    sb.append("\n\r    ");
+		    sb.append(GET_NAME(fol));
+		}
+	    END
+	}	
+
 	/* immunities */
 	sb.append("\n\r\n\rImmune to: "); 
 	sprintbit(k->immune, immunity_names, buf);

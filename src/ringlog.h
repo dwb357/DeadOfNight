@@ -1,12 +1,13 @@
+#ifndef __RINGLOG__
+#define __RINGLOG__
+
 /*
  * Copr 1994-5 David W. Berry, All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.5 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
-#ifndef __RINGLOG__
-#define __RINGLOG__
 
 #include "config.h"
 #if USE_stdlib

@@ -1,13 +1,13 @@
+#ifndef MULTICLASS_H
+#define MULTICLASS_H
+
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:17 $
-*  $Revision: 1.7 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef MULTICLASS_H
-#define MULTICLASS_H
 
 #include "structs.h"
 

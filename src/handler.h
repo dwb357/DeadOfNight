@@ -1,15 +1,15 @@
+#ifndef HANDLER_H
+#define HANDLER_H
+
 /* ************************************************************************
 *  file: handler.h , Handler module.                      Part of DIKUMUD *
 *  Usage: Various routines for moving about objects/players               *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/10/07 08:59:59 $
-*  $Revision: 1.22 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
-
-#ifndef HANDLER_H
-#define HANDLER_H
 
 #include "events.h"
 #include "db.h"

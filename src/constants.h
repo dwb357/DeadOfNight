@@ -1,13 +1,13 @@
+#ifndef CONSTANTS_H
+#define CONSTANTS_H
+
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:13 $
-*  $Revision: 1.22 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
-
-#ifndef CONSTANTS_H
-#define CONSTANTS_H
 
 #include "structs.h"
 #include "race.h"

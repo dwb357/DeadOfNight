@@ -1,13 +1,13 @@
+#ifndef __TEXTFILES__
+#define __TEXTFILES__
+
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1999/11/24 21:06:41 $
-*  $Revision: 1.2.2.1 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
-
-#ifndef __TEXTFILES__
-#define __TEXTFILES__
 
 #include "sblock.h"
 

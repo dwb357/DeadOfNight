@@ -1,13 +1,13 @@
+#ifndef CONFIG_H
+#define CONFIG_H
+
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/07/30 22:55:40 $
-*  $Revision: 1.19 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
-
-#ifndef CONFIG_H
-#define CONFIG_H
 
 #include "system.h"
 
