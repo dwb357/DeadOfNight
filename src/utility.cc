@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/11/20 01:53:18 $						  *
-*  $Revision: 1.114 $							  *
+*  $Date: 1998/11/23 21:40:45 $						  *
+*  $Revision: 1.115 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1979,19 +1979,23 @@ char* escape(const char* str)
 
 void ObjFromCorpse(obj_data *c)
 {
-    obj_data *jj, *next_thing;
+    obj_data *obj;
 
-    while(!c->contains.empty())
+    // only dump things in the room if it's a pc's corpse
+    if(!c->char_vnum)
     {
-	jj = c->contains.back();
-	obj_from_obj(jj);
+	while(!c->contains.empty())
+	{
+	    obj = c->contains.back();
+	    obj_from_obj(obj);
 
-	if (c->in_obj)
-	    obj_to_obj(jj,c->in_obj);
-	else if (c->carried_by)
-	    obj_to_room(jj,c->carried_by->in_room);
-	else if (c->in_room != NOWHERE)
-	    obj_to_room(jj,c->in_room);
+	    if (c->in_obj)
+		obj_to_obj(obj, c->in_obj);
+	    else if (c->carried_by)
+		obj_to_room(obj, c->carried_by->in_room);
+	    else if (c->in_room != NOWHERE)
+		obj_to_room(obj, c->in_room);
+	}
     }
 
     extract_obj(c);
