@@ -1,90 +1,4 @@
-#MOBILES
-#30925
-mystics knight~
-a mystic knight~
-A Mystic Knight in gleaming armor stands on guard.
-~
-A large knight stands at attention here, carefully inspecting everyone as
-they walk by.  His armor, covered in the markings of the Mystics, sparkle
-in the sunlight.  His hand remains close to his sword, prepared for
-action at any moment.
-~
-66 33816584 1000 A 6
-80 -20 -20 80d8+4518 8d8+44
-0 0
-7 7 1
-P
-blocker clan south mystic
-P
-generic_paladin
-S
-
-~
-F
-
-~
-#OBJECTS
-#30925
-mystics fountain marble~
-a marble fountain~
-A marble dragon rests in a fountain, spitting water into the air.~
-~
-17 0 0 0
-1000 1000 0 0
-0 0 0
-E
-dragon fountain~
-The dragon must have some sort of enchantment which pulls water from the
-pool and ejects it through the mouth of the dragon.~
-P
-fountain
-#30926
-mystics atm machine slots~
-ATM machine~
-A magical device is on the wall here, with slots for coins.~
-~
-13 0 0 0
-0 0 0 0
-0 0 0
-P
-atm_machine
-#30927
-board mystics~
-board~
-A large message board hangs on the wall.
-~
-~
-24 768 0 0
-0 0 0 0
-10000 0 -1
-P
-board -guild=Mystic -remove=6 -read=1 -write=1
-#30928
-mystics key vault~
-a mystical key~
-a key created from a metal unknown to common man
-~
-~
-18 5 1 0
-0 0 0 0
-1 200000 1
 #ROOMS
-#30925
-The Mystic Bridge~
-  Here you walk on a Bridge to what seems to be a castle.  You look
-at
-the Castle and see some runes on it?  The Castle looks a little
-Chaotic, and yet a little dangerous!  Now is the time to go back, you
-look over your shoulder as a black mist starts creeping in from
-behind
-you...ACK!  You start to run back but Suddenly......????
-~
-0 576 0
-D0
-~
-~
-0 0 30825
-S
 #30926
 A Shaded Grove~
 description
@@ -199,6 +113,76 @@ D0
 P
 room_saver
 S
+#MOBILES
+#30925
+mystics knight~
+a mystic knight~
+A Mystic Knight in gleaming armor stands on guard.
+~
+A large knight stands at attention here, carefully inspecting everyone as
+they walk by.  His armor, covered in the markings of the Mystics, sparkle
+in the sunlight.  His hand remains close to his sword, prepared for
+action at any moment.
+~
+66 33816584 1000 A 6
+80 -20 -20 80d8+4518 8d8+44
+0 0
+7 7 1
+P
+blocker clan south mystic
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#OBJECTS
+#30925
+mystics fountain marble~
+a marble fountain~
+A marble dragon rests in a fountain, spitting water into the air.~
+~
+17 0 0 0
+1000 1000 0 0
+0 0 0
+E
+dragon fountain~
+The dragon must have some sort of enchantment which pulls water from the
+pool and ejects it through the mouth of the dragon.~
+P
+fountain
+#30926
+mystics atm machine slots~
+ATM machine~
+A magical device is on the wall here, with slots for coins.~
+~
+13 0 0 0
+0 0 0 0
+0 0 0
+P
+atm_machine
+#30927
+board mystics~
+board~
+A large message board hangs on the wall.
+~
+~
+24 768 0 0
+0 0 0 0
+10000 0 -1
+P
+board -guild=Mystic -remove=6 -read=1 -write=1
+#30928
+mystics key vault~
+a mystical key~
+a key created from a metal unknown to common man
+~
+~
+18 5 1 0
+0 0 0 0
+1 200000 1
 #ZONE
 #1
 Mystics~
@@ -213,3 +197,4 @@ O 0     30926     1     30931    ; mystic atm machine
 O 0     30927     1     30929    ; mystic board
 *                      All Done, All Through
 S
+#SHOPS

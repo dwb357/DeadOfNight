@@ -1,496 +1,3 @@
-#MOBILES
-#30800
-solarian guard~
-The Solarian Guard~
-A Solarian Guard stands here, carefully checking credentials.
-~
-  Tall, handsome, and drop-deadly, you sure don't think you want to fight
-this guy just to get out of some lousy rose garden.
-~
-65562 33554564 1000 A 6
-75 -20 -20 75d8+3960 8d8+39
-0 0
-7 7 4 0 526336 0
-P
-blocker clan north solarian
-P
-generic_paladin
-S
-
-~
-F
-
-~
-#30801
-solarian banfiz mage caster~
-Banfiz~
-The mage Banfiz cheerily greets you.
-~
-  This withered old man appears to be at least a hundred years old.  By
-the hauned look in his eyes you feel certain he has an evil twin
-somewhere in the realms.
-~
-2 0 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
-20000 0
-7 7 1
-P
-generic_mage
-P
-caster_for_hire
-S
-
-~
-F
-
-~
-#30802
-solarian bartender~
-the bartender~
-A swarthy bartender is here.
-~
-  This swarthy gentleman has the look of a retired seasoned adventurer
-about him, you feel it best if you didn't cause much of a scene tonight.
-~
-2 0 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 0
-7 7 1
-P
-shop_keeper
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#30803
-solarian cleric caster~
-a cleric~
-A cleric in white robes stands beside a donation box.
-~
-  To convince this kindly gentleman to cast a spell upon you, all you
-need is make the proper donation.  Ok, all you really need do is type
-"buy <spell>" where <spell> is the name of the spell you wish him to
-cast.  He'll then deduct an appropriate amount from your cash and cast
-the spell.
-~
-2 0 1000 A 4
-41 -20 -20 41d8+1138 5d8+19
-100 0
-7 7 1
-P
-caster_for_hire
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#30804
-solarian receptionist brother henry~
-Brother Henry~
-Brother Henry is patiently awaiting your request.
-~
-  Dressed in the typical brown monks habit, Brother Henry looks to be a
-most patient and helpful chap.
-~
-2 0 1000 A 2
-25 -4 -4 25d8+396 3d8+12
-0 0
-6 6 1
-P
-receptionist -limited=25
-S
-
-~
-F
-
-~
-#30805
-solarian guard~
-The Solarian Guard~
-A Solarian Guard stands here, carefully checking credentials.
-~
-  Tall, handsome, and drop-deadly, you sure don't think you want to fight
-this guy just to get out of some lousy rose garden.
-~
-65562 0 1000 A 0
-5 16 16 5d8+20 1d8+1
-0 0
-7 7 1
-P
-blocker clan up solarian
-P
-generic_paladin
-S
-
-~
-F
-
-~
-#30806
-solarian talan shopkeeper~
-Talan~
-An assuming young man concentrates intently on finishing the scroll.
-~
-A dark young man with tightly curled black hair eyes you suspiciously. 
-You can almost see him counting his inventory.
-~
-74 0 1000 A 1
-20 1 1 20d8+241 2d8+11
--1 1250 25000 1
-7 7 1
-P
-generic_mage
-P
-shop_keeper
-S
-
-~
-F
-
-~
-#30807
-solarian repair man~
-The Solarian repair man~
-A man dressed in light garbs stands here, tinkering.
-~
-  You look at a tall man with nimble fingers.  He is fixing someone's
-armor.
-~
-67 0 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
-3214 1000000
-7 7 1
-P
-RepairGuy
-P
-generic_warrior
-S
-Do you have anything you need repaired?
-~
-F
-
-~
-#OBJECTS
-#30800
-solarian key tiny~
-the Solarian Key~
-A tiny key is here on the ground.
-~
-~
-18 0 1 0
-0 0 0 0
-0 1 1
-#30801
-solarian fountain~
-a fountain~
-  There's an ornate marble fountain here.
-~
-~
-17 0 0 0
-24 24 0 2
-0 0 0
-P
-fountain
-#30802
-board solarian~
-board~
-The solarian bulletin board dominates this silent room.
-~
-~
-24 512 0 0
-0 0 0 0
-10000 0 0
-P
-board -guild=SOLARIAN -remove=6 -read=1 -write=1
-#30803
-solarian rulebook volume book~
-rulebook~
-A large volume, bound in perfect, white leather rests on a stand.
-~
-~
-16 512 0 0
-0 0 0 0
-1000 0 0
-E
-book rulebook volume solarian~
-  As the Solarian path is dedicated to helping all individuals and
-furthering the cause of good in the world, the following requirements
-must be met at all times:
-  1.  Members are required to fight the spread of evil whereever they
-may encounter the scourge.
-  2.  Members are expected to tithe AT LEAST 20% of all income to the
-path to provide for the support and care of the path.
-  3.  Members are forbidden to slay any other players except under
-self-defense or the strictest of circumstances.  Examples of
-circumstances which MIGHT be ruled justifiable are the protection of
-other innocents being unjustly persecuted.
-~
-#30804
-solarian atm machine~
-atm machine~
-An ATM Machine is here, property of the Solarians.
-~
-~
-13 0 0 0
-0 0 0 0
-1000 0 0
-P
-atm_machine
-#30805
-solarian mug ale~
-a mug~
-A pewter mug full of ale.
-~
-~
-17 0 1 0
-4 4 3 0
-1 2 1
-L
-1
-#30806
-solarian barrel water~
-a barrel~
-A barrel of water.
-~
-~
-17 0 1 0
-48 48 0 0
-20 100 1
-L
-1
-#30807
-solarian loaf bread~
-a loaf of bread~
-A loaf of bread sits here.
-~
-~
-19 16 1 0
-12 0 0 0
-1 10 5
-L
-1
-#30808
-solarian seed cake~
-a seed cake~
-A tasty seed cake has been left here.
-~
-~
-19 0 1 0
-12 0 0 0
-2 40 10
-L
-1
-#30809
-sherwood danish pastry~
-a danish pastry~
-A small danish pastry sits here.
-~
-~
-19 16 1 0
-5 0 0 0
-0 5 3
-L
-1
-#30810
-solarian scroll recall~
-a scroll of recall~
-A scroll of recall is here on the ground.
-~
-~
-2 65616 1 0
-50 42 0 0
-1 4603 0
-L
-1
-#30811
-solarian pint beer ~
-a frosty pint~
-You see a pint of dark beer.
-~
-~
-17 16 1 0
-2 2 1 0
-2 100 5
-E
-pint guiness~
-  It has a smooth white head on it.  You take a moment to carve a smiley
-face in the foam with your finger.
-~
-#30812
-solarian shot glass whiskey~
-a crystal shot glass~
-A lovely shot glass with amber liquid sits on the bar.
-~
-~
-17 16 1 0
-1 1 5 0
-1 50 0
-#30813
-solarian key apollyon apartment~
-Apollyon's Key~
-This is the key to Apollyon's apartment.~
-use~
-18 0 1 0
-0 0 0 0
-10 200000 1
-#30814
-solarian key dannar apartment~
-Dannar's Key~
-This is the key to Dannar's apartment.
-~
-use~
-18 0 1 0
-0 0 0 0
-10 200000 1
-#30815
-solarian key kelemvor apartment~
-Kelemvor's Key~
-This is the key to Kelemvor's apartment.
-~
-use~
-18 0 1 0
-0 0 0 0
-10 200000 1
-#30816
-solarian key Alchemy apartment~
-Alchemy's Key~
-This is the key to Alchemy's aparment.
-~
-use~
-18 0 1 0
-0 0 0 0
-10 200000 1
-#30817
-solarian key stormy apartment~
-Stormy's Key~
-This is the key to Stormy's apartment.
-~
-use~
-18 0 1 0
-0 0 0 0
-10 200000 1
-#30818
-solarian entrance key~
-a key of silver and gold~
-a silver and gold key rests here.
-~
-use~
-18 4 1 0
-0 0 0 0
-1 200000 1
-#30819
-solarian key corsair apartment~
-Corsair's Key~
-This is the key to Corsair's bedroom.
-~
-use~
-18 0 1 0
-0 0 0 0
-1 200000 1
-#30820
-potion heal solarian red cross~
-a potion of healing~
-A small potion with a red cross upon its side is here.
-~
-use~
-10 0 16385 0
-40 28 0 0
-1 10000 500
-#30821
-potion refresh solarian greenish~
-a greenish potion~
-A greenish potion lies here.
-~
-use~
-10 0 16385 0
-20 85 0 0
-1 6500 0
-#30822
-potion true sight solarian silver blue~
-a silver-blue potion~
-A silver-blue potion lies here, collecting dust.
-~
-use~
-10 0 16385 0
-20 94 0 0
-1 35000 0
-#30823
-potion sanctuary sanc solarian glowing white~
-a glowing white potion~
-A small glowing white potion lies here.
-~
-~
-10 81 16385 0
-20 36 0 0
-1 37500 0
-#30824
-potion fly solarian cloudy blue~
-a cloudy blue potion~
-A cloudy-blue potion sits here, collecting dust.
-~
-~
-10 81 16385 0
-20 69 0 0
-1 8500 0
-#30825
-potion strength solarian red deep~
-a deep red potion~
-Beneath the dust, a deep red potion lies.
-~
-~
-10 81 16385 0
-20 39 0 0
-1 8500 0
-#30826
-potion invisibility solarian clear viscous~
-a clear, viscous potion~
-A clear, viscous potion lies here in a small glass container.
-~
-~
-10 81 16385 0
-20 69 0 0
-1 8500 0
-#30827
-scroll identify solarian greyish~
-a greyish piece of parchment~
-A greyish scroll lies here in the dust.
-~
-~
-2 65616 1 0
-50 53 0 0
-1 4603 0
-L
-1
-#30828
-solarian bond age~
-A golden sphere on a gold hoop.~
-An image of the sun in purest gold depends from a hoop fashioned of
-golden wire.
-~
-~
-11 68 262145 1610612736
-0 0 0 0
-1 100000 0
-A
-9 25
-#30829
-solarian binding youth~
-A circle of gold on a gold hoop.~
-A stylized sun fashioned of purest gold depends from a gold hoop.
-~
-~
-11 68 262145 1610612736
-0 0 0 0
-1 100000 0
-A
-9 -25
 #ROOMS
 #30800
 Brighly Lit Foyer~
@@ -1019,6 +526,10 @@ D0
 ~
 ~
 0 0 31035
+D1
+~
+~
+0 0 10389
 D2
 ~
 ~
@@ -1026,11 +537,7 @@ D2
 D3
 ~
 ~
-0 0 30807
-D1
-~
-~
-0 0 10389
+11 0 30807
 S
 #30825
 Wagon Trail through Lighter Forest~
@@ -1046,10 +553,6 @@ D1
 ~
 ~
 0 0 31048
-D2
-~
-~
-0 0 30925
 D3
 ~
 ~
@@ -1136,6 +639,543 @@ D5
 ~
 ~
 0 0 30809
+S
+#MOBILES
+#30800
+solarian guard~
+The Solarian Guard~
+A Solarian Guard stands here, carefully checking credentials.
+~
+  Tall, handsome, and drop-deadly, you sure don't think you want to fight
+this guy just to get out of some lousy rose garden.
+~
+65562 33554564 1000 A 6
+75 -20 -20 75d8+3960 8d8+39
+0 0
+7 7 4 0 526336 0
+P
+blocker clan north solarian
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#30801
+solarian banfiz mage caster~
+Banfiz~
+The mage Banfiz cheerily greets you.
+~
+  This withered old man appears to be at least a hundred years old.  By
+the hauned look in his eyes you feel certain he has an evil twin
+somewhere in the realms.
+~
+2 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+20000 0
+7 7 1
+P
+generic_mage
+P
+caster_for_hire
+S
+
+~
+F
+
+~
+#30802
+solarian bartender~
+the bartender~
+A swarthy bartender is here.
+~
+  This swarthy gentleman has the look of a retired seasoned adventurer
+about him, you feel it best if you didn't cause much of a scene tonight.
+~
+2 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#30803
+solarian cleric caster~
+a cleric~
+A cleric in white robes stands beside a donation box.
+~
+  To convince this kindly gentleman to cast a spell upon you, all you
+need is make the proper donation.  Ok, all you really need do is type
+"buy <spell>" where <spell> is the name of the spell you wish him to
+cast.  He'll then deduct an appropriate amount from your cash and cast
+the spell.
+~
+2 0 1000 A 4
+41 -20 -20 41d8+1138 5d8+19
+100 0
+7 7 1
+P
+caster_for_hire
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#30804
+solarian receptionist brother henry~
+Brother Henry~
+Brother Henry is patiently awaiting your request.
+~
+  Dressed in the typical brown monks habit, Brother Henry looks to be a
+most patient and helpful chap.
+~
+2 0 1000 A 2
+25 -4 -4 25d8+396 3d8+12
+0 0
+6 6 1
+P
+receptionist -limited=25
+S
+
+~
+F
+
+~
+#30805
+solarian guard~
+The Solarian Guard~
+A Solarian Guard stands here, carefully checking credentials.
+~
+  Tall, handsome, and drop-deadly, you sure don't think you want to fight
+this guy just to get out of some lousy rose garden.
+~
+65562 0 1000 A 0
+5 16 16 5d8+20 1d8+1
+0 0
+7 7 1
+P
+blocker clan up solarian
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#30806
+solarian talan shopkeeper~
+Talan~
+An assuming young man concentrates intently on finishing the scroll.
+~
+A dark young man with tightly curled black hair eyes you suspiciously. 
+You can almost see him counting his inventory.
+~
+74 0 1000 A 1
+20 1 1 20d8+241 2d8+11
+-1 1250 25000 1
+7 7 1
+P
+generic_mage
+P
+shop_keeper
+S
+
+~
+F
+
+~
+#30807
+solarian repair man~
+The Solarian repair man~
+A man dressed in light garbs stands here, tinkering.
+~
+  You look at a tall man with nimble fingers.  He is fixing someone's
+armor.
+~
+67 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+3214 1000000
+7 7 1
+P
+RepairGuy
+P
+generic_warrior
+S
+Do you have anything you need repaired?
+~
+F
+
+~
+#OBJECTS
+#30800
+solarian key tiny~
+the Solarian Key~
+A tiny key is here on the ground.
+~
+~
+18 0 1 0
+0 0 0 0
+0 1 1
+#30801
+solarian fountain~
+a fountain~
+  There's an ornate marble fountain here.
+~
+~
+17 0 0 0
+24 24 0 2
+0 0 0
+P
+fountain
+#30802
+board solarian~
+board~
+The solarian bulletin board dominates this silent room.
+~
+~
+24 512 0 0
+0 0 0 0
+10000 0 0
+P
+board -guild=SOLARIAN -remove=6 -read=1 -write=1
+#30803
+solarian rulebook volume book~
+rulebook~
+A large volume, bound in perfect, white leather rests on a stand.
+~
+~
+16 512 0 0
+0 0 0 0
+1000 0 0
+E
+book rulebook volume solarian~
+  As the Solarian path is dedicated to helping all individuals and
+furthering the cause of good in the world, the following requirements
+must be met at all times:
+  1.  Members are required to fight the spread of evil whereever they
+may encounter the scourge.
+  2.  Members are expected to tithe AT LEAST 20% of all income to the
+path to provide for the support and care of the path.
+  3.  Members are forbidden to slay any other players except under
+self-defense or the strictest of circumstances.  Examples of
+circumstances which MIGHT be ruled justifiable are the protection of
+other innocents being unjustly persecuted.
+~
+#30804
+solarian atm machine~
+atm machine~
+An ATM Machine is here, property of the Solarians.
+~
+~
+13 0 0 0
+0 0 0 0
+1000 0 0
+P
+atm_machine
+#30805
+solarian mug ale~
+a mug~
+A pewter mug full of ale.
+~
+~
+17 0 1 0
+4 4 3 0
+1 2 1
+L
+1
+#30806
+solarian barrel water~
+a barrel~
+A barrel of water.
+~
+~
+17 0 1 0
+48 48 0 0
+20 100 1
+L
+1
+#30807
+solarian loaf bread~
+a loaf of bread~
+A loaf of bread sits here.
+~
+~
+19 16 1 0
+12 0 0 0
+1 10 5
+L
+1
+#30808
+solarian seed cake~
+a seed cake~
+A tasty seed cake has been left here.
+~
+~
+19 0 1 0
+12 0 0 0
+2 40 10
+L
+1
+#30809
+sherwood danish pastry~
+a danish pastry~
+A small danish pastry sits here.
+~
+~
+19 16 1 0
+5 0 0 0
+0 5 3
+L
+1
+#30810
+solarian scroll recall~
+a scroll of recall~
+A scroll of recall is here on the ground.
+~
+~
+2 65616 1 0
+50 42 0 0
+1 4603 0
+L
+1
+#30811
+solarian pint beer ~
+a frosty pint~
+You see a pint of dark beer.
+~
+~
+17 16 1 0
+2 2 1 0
+2 100 5
+E
+pint guiness~
+  It has a smooth white head on it.  You take a moment to carve a smiley
+face in the foam with your finger.
+~
+#30812
+solarian shot glass whiskey~
+a crystal shot glass~
+A lovely shot glass with amber liquid sits on the bar.
+~
+~
+17 16 1 0
+1 1 5 0
+1 50 0
+#30813
+solarian key apollyon apartment~
+Apollyon's Key~
+This is the key to Apollyon's apartment.~
+use~
+18 0 1 0
+0 0 0 0
+10 200000 1
+#30814
+solarian key dannar apartment~
+Dannar's Key~
+This is the key to Dannar's apartment.
+~
+use~
+18 0 1 0
+0 0 0 0
+10 200000 1
+#30815
+solarian key kelemvor apartment~
+Kelemvor's Key~
+This is the key to Kelemvor's apartment.
+~
+use~
+18 0 1 0
+0 0 0 0
+10 200000 1
+#30816
+solarian key Alchemy apartment~
+Alchemy's Key~
+This is the key to Alchemy's aparment.
+~
+use~
+18 0 1 0
+0 0 0 0
+10 200000 1
+#30817
+solarian key stormy apartment~
+Stormy's Key~
+This is the key to Stormy's apartment.
+~
+use~
+18 0 1 0
+0 0 0 0
+10 200000 1
+#30818
+solarian entrance key~
+a key of silver and gold~
+a silver and gold key rests here.
+~
+use~
+18 4 1 0
+0 0 0 0
+1 200000 1
+#30819
+solarian key corsair apartment~
+Corsair's Key~
+This is the key to Corsair's bedroom.
+~
+use~
+18 0 1 0
+0 0 0 0
+1 200000 1
+#30820
+potion heal solarian red cross~
+a potion of healing~
+A small potion with a red cross upon its side is here.
+~
+use~
+10 0 16385 0
+40 28 0 0
+1 10000 500
+#30821
+potion refresh solarian greenish~
+a greenish potion~
+A greenish potion lies here.
+~
+use~
+10 0 16385 0
+20 85 0 0
+1 6500 0
+#30822
+potion true sight solarian silver blue~
+a silver-blue potion~
+A silver-blue potion lies here, collecting dust.
+~
+use~
+10 0 16385 0
+20 94 0 0
+1 35000 0
+#30823
+potion sanctuary sanc solarian glowing white~
+a glowing white potion~
+A small glowing white potion lies here.
+~
+~
+10 81 16385 0
+20 36 0 0
+1 37500 0
+#30824
+potion fly solarian cloudy blue~
+a cloudy blue potion~
+A cloudy-blue potion sits here, collecting dust.
+~
+~
+10 81 16385 0
+20 69 0 0
+1 8500 0
+#30825
+potion strength solarian red deep~
+a deep red potion~
+Beneath the dust, a deep red potion lies.
+~
+~
+10 81 16385 0
+20 39 0 0
+1 8500 0
+#30826
+potion invisibility solarian clear viscous~
+a clear, viscous potion~
+A clear, viscous potion lies here in a small glass container.
+~
+~
+10 81 16385 0
+20 69 0 0
+1 8500 0
+#30827
+scroll identify solarian greyish~
+a greyish piece of parchment~
+A greyish scroll lies here in the dust.
+~
+~
+2 65616 1 0
+50 53 0 0
+1 4603 0
+L
+1
+#30828
+solarian bond age~
+A golden sphere on a gold hoop.~
+An image of the sun in purest gold depends from a hoop fashioned of
+golden wire.
+~
+~
+11 68 262145 1610612736
+0 0 0 0
+1 100000 0
+A
+9 25
+#30829
+solarian binding youth~
+A circle of gold on a gold hoop.~
+A stylized sun fashioned of purest gold depends from a gold hoop.
+~
+~
+11 68 262145 1610612736
+0 0 0 0
+1 100000 0
+A
+9 -25
+#ZONE
+#1
+Solarian~
+30849 10 2
+*                      solarian
+D 0     30807     5     1    ; to fake guard
+D 0     30826     4     1    ; from fake guard
+D 0     30825     0     1    ; outer entrance
+D 0     30822     2     1    ; inner entrance
+D 0     30807     1     1    ; fake inner entrance
+D 0     30824     3     1    ; fake outer entrance
+D 0     30806     1     2    ; lock vault door inside
+D 0     30804     3     2    ; lock vault door outside
+M 0     30805     2     30826    ; fake guard
+M 0     30805     2     30826    ; fake guard
+M 0     30800     2     30823    ; guard
+M 0     30800     2     30823    ; clan guard
+M 0     30801     1     30809    ; banfiz
+M 0     30806     1     30829    ; talan shopkeeper
+G 1     30820     25          ; heal potion
+G 2     30821     25          ; refresh potion
+G 3     30822     25          ; true sight potion
+G 4     30823     25          ; sanc potion
+G 5     30824     1000          ; fly potion
+G 6     30825     25          ; strength potion
+G 7     30826     1000          ; invis potion
+G 8     30827     1000          ; identify scroll
+G 9     30810     1000          ; recall scroll
+M 0     30807     1     30800    ; repair guy
+M 0     30802     1     30810    ; tavern keeper
+G 1     30805     1000          ; ale
+G 2     30812     1000          ; pint
+G 3     30806     1000          ; barrel
+G 4     30807     1000          ; loaf of bread
+G 5     30808     1000          ; seed cake
+M 0     30803     1     30813    ; cleric
+M 0     30804     1     30811    ; receptionist
+X 0     30801     30800          ; remove fountain
+O 0     30801     4     30800    ; solarian fountain
+O 0     30802     1     30801    ; solarian board
+O 0     30803     1     30801    ; solarian rulebook
+O 0     30804     1     30800    ; solarian atm machine
+*                      All Done, All Through
 S
 #SHOPS
 #30801
@@ -1225,47 +1265,3 @@ Thank you for your patronage, please come again!~
 20
 0
 0
-#ZONE
-#1
-Solarian~
-30849 10 2
-*                      solarian
-D 0     30807     5     1    ; to fake guard
-D 0     30826     4     1    ; from fake guard
-D 0     30825     0     1    ; outer entrance
-D 0     30822     2     1    ; inner entrance
-D 0     30807     1     1    ; fake inner entrance
-D 0     30824     3     1    ; fake outer entrance
-D 0     30806     1     2    ; lock vault door inside
-D 0     30804     3     2    ; lock vault door outside
-M 0     30805     2     30826    ; fake guard
-M 0     30805     2     30826    ; fake guard
-M 0     30800     2     30823    ; guard
-M 0     30800     2     30823    ; clan guard
-M 0     30801     1     30809    ; banfiz
-M 0     30806     1     30829    ; talan shopkeeper
-G 1     30820     25          ; heal potion
-G 2     30821     25          ; refresh potion
-G 3     30822     25          ; true sight potion
-G 4     30823     25          ; sanc potion
-G 5     30824     1000          ; fly potion
-G 6     30825     25          ; strength potion
-G 7     30826     1000          ; invis potion
-G 8     30827     1000          ; identify scroll
-G 9     30810     1000          ; recall scroll
-M 0     30807     1     30800    ; repair guy
-M 0     30802     1     30810    ; tavern keeper
-G 1     30805     1000          ; ale
-G 2     30812     1000          ; pint
-G 3     30806     1000          ; barrel
-G 4     30807     1000          ; loaf of bread
-G 5     30808     1000          ; seed cake
-M 0     30803     1     30813    ; cleric
-M 0     30804     1     30811    ; receptionist
-X 0     30801     30800          ; remove fountain
-O 0     30801     4     30800    ; solarian fountain
-O 0     30802     1     30801    ; solarian board
-O 0     30803     1     30801    ; solarian rulebook
-O 0     30804     1     30800    ; solarian atm machine
-*                      All Done, All Through
-S
