@@ -4,7 +4,7 @@ fire giant sentry~
 A large fire giant~
 A large fire giant sentry eyes you suspiciously.
 ~
-This creature is as large as a house, and as strong as a dragon.  He
+This creature is as large as a house and as strong as a dragon.  He
 stands here guarding his post faithfully.
 ~
 39 134217728 -500 A 2
@@ -22,10 +22,10 @@ F
 #5601
 fire giant lieutenant~
 the fire giant lieutenant~
-A large fire giant is standing here
+A large fire giant is standing here.
 ~
-This is the largest fire giant you have seen yet.  Massive muscles bulge
-from his gargantuan body.  A flaming helm rests atop his monstrous head.
+This is the largest fire giant you have seen.  Massive muscles bulge from
+his gargantuan body.  A flaming helm rests atop his monstrous head.
 ~
 35 134217728 -1000 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -45,8 +45,8 @@ the fire giant general~
 A large fire giant is here, making battle plans.
 ~
 This ugly fire giant is the leader of the fire giant army.  His massive
-uniform is adorned with medals and other decorations, in his hands is a
-very powerful looking battle axe.
+uniform is adorned with medals and other decorations, and in his hands is
+a very powerful looking battle axe.
 ~
 35 134217728 -1000 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -62,11 +62,11 @@ F
 ~
 #5603
 fire giant king~
-the fire giant King~
-The fire giant King is here resting in a large oak chair
+the fire giant king~
+The fire giant king is here, resting in a large oak chair
 ~
 This is a very large obese creature, lines of many years of frustration
-and pain mark his aged skin. He wears a long cloak that covers most of
+and pain mark his aged skin.  He wears a long cloak that covers most of
 his large frame, but you notice a huge greatsword hanging from a jeweled
 scabbard at his side.
 ~
@@ -87,9 +87,9 @@ ancient blue dragon~
 the blue dragon~
 An ancient blue dragon stares at you wisely
 ~
-She is the largest dragon you have ever seen, she has no weapons and the
-only armor she possesses are the shiny blue scales that cover her massive
-body.
+She is the largest dragon you have ever seen.  She has no weapons, and
+the only armor she possesses are the shiny blue scales that cover her
+massive body.
 ~
 4194306 0 0 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -106,9 +106,9 @@ F
 #5605
 fire giant high priest~
 the high priest~
-The high priest is standing here
+The high priest is standing here.
 ~
-He is dressed in back robes and wields a very wicked mace he would give
+He is dressed in back robes and wields a very wicked mace.  He would give
 you a very tough challenge
 ~
 35 167772160 -1000 A 2
@@ -128,8 +128,8 @@ giant flame salamander~
 a giant flame salamander~
 A giant flame salamander slithers here quietly.
 ~
-This is a large snake like creature with flaming small limbs extending
-from its long body, it glares at you hungrily as you approach.
+This is a large, snakelike creature with small, flaming limbs extending
+from its long body.  It glares hungrily as you approach.
 ~
 96 134217728 0 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -148,8 +148,8 @@ giant skeletal~
 a skeletal giant~
 A massive skeletal giant charges at you mindlessly
 ~
-This is the undead remains of a long dead fire giant, its body's flesh
-has decayed many years ago leaving a pile of charred bones and a few
+This is the undead remains of a long dead fire giant.  Its body's flesh
+has decayed many years ago, leaving a pile of charred bones and a few
 scraps of clothing.
 ~
 34 0 -1000 A 2
@@ -166,7 +166,7 @@ F
 #5600
 treasure~
 a huge treasure~
-your eyes fall upon a large mound of coins
+Your eyes fall upon a large mound of coins.
 ~
 ~
 20 0 1 0
@@ -174,8 +174,8 @@ your eyes fall upon a large mound of coins
 1 30000 0
 #5601
 regal robe~
-a Regal Robe~
-An elegant robe lies ruffled at your feet
+a regal robe~
+An elegant robe lies ruffled at your feet.
 ~
 ~
 9 65 1025 0
@@ -189,8 +189,8 @@ L
 43
 #5602
 crimson cloak~
-a Crimson Cloak~
-A Cloak that looks as if it was sewn with blood lies here
+ a crimson cloak~
+A cloak that looks as if it was sewn with blood lies here.
 ~
 ~
 9 66 5 2147483648
@@ -204,8 +204,8 @@ L
 43
 #5603
 regal crown~
-a Regal Crown~
-A Large jeweled crown rests here
+a regal crown~
+A large jeweled crown rests here
 ~
 ~
 9 33554434 17 65
@@ -219,8 +219,8 @@ L
 38
 #5604
 emerald bracelet~
-a Emerald Bracelet~
-A small glinting bracelet lies here in the dirt
+an emerald bracelet~
+A small glinting bracelet lies here in the dirt.
 ~
 ~
 9 65 4097 0
@@ -234,7 +234,7 @@ L
 23
 #5605
 flaming greatsword~
-a Flaming Greatsword~
+a flaming greatsword~
 A huge flaming sword lies here burning furiously.
 ~
 ~
@@ -247,8 +247,8 @@ A
 1 -1
 #5606
 flaming two battle axe~
-a flaming two-handed battle axe~
-A huge Battle Axe rests here
+a flaming, two-handed battle axe~
+A huge battle axe rests here
 ~
 ~
 5 570425347 8193 107
@@ -260,8 +260,8 @@ A
 18 -3
 #5607
 skull ring~
-a Skull Ring~
-A small wicked looking ring lies here
+a skull ring~
+A small, wicked-looking ring lies here.
 ~
 ~
 9 33554433 16387 0
@@ -275,8 +275,8 @@ L
 34
 #5608
 unholy mace~
-an Unholy Mace~
-A wicked looking mace lies against the wall
+an unholy mace~
+A wicked looking mace lies against the wall.
 ~
 ~
 5 33554499 8193 2684355549
@@ -288,8 +288,8 @@ A
 4 -1
 #5609
 scarab death pendant~
-the Scarab of Death~
-A small beetle like pendant lies here
+the scarab of death~
+A small, beetle-like pendant lies here.
 ~
 ~
 9 129 5 0
@@ -301,8 +301,8 @@ A
 3 -8
 #5610
 great axe~
-a Great Axe~
-A very large axe lies here
+a great axe~
+A very large axe lies here.
 ~
 ~
 5 0 8193 107
@@ -313,7 +313,7 @@ A
 #5611
 sword flame tongue~
 the Flame Tongue~
-A Flame Tongue lies here.
+The Flame Tongue lies here.
 ~
 ~
 5 1 8193 65
@@ -326,9 +326,8 @@ A
 #ROOMS
 #5600
 Charred Stairwell~
-  You are descending a steep stairwell.  The steps and stone walls
-have been blackened from the constant scorching heat that erupts from
-below.... 
+  You are on a steep stairwell.  The steps and stone walls have been
+blackened from the constant scorching heat that erupts from below...
 ~
 79 21 0
 D4
@@ -342,10 +341,9 @@ D5
 S
 #5601
 Charred Stairwell~
-  You notice a faint red glow further down the stairwell.  As you
-clamber down the blackened steps a huge flame bursts around you for a
-brief moment, you think this is the end, but then the flame disappears
-leaving your heart pounding. 
+  You notice a faint red glow further down the stairwell.  As you climb
+the blackened steps, a huge flame bursts around you.  For a brief moment
+it appears this may be the end - but then the flame disappears.
 ~
 79 1 0
 D4
@@ -359,10 +357,9 @@ D5
 S
 #5602
 Stairwell's End~
-  You have reached the bottom of the charred stairs.  The heat here
-is almost unbearable, the red glow seems to be emitted from a small
-passage to the west.  To the east you see a large cavern of some
-sort. 
+  You are at the bottom of some charred stairs.  The heat here is almost
+unbearable.  A red glow seems to be emitted from a small passage to the
+west.  To the east you see a large cavern of some sort. 
 ~
 79 1 0
 D1
@@ -380,9 +377,8 @@ D4
 S
 #5603
 Lava Bank~
-  This room is extremely hot, flames leap up from a large lake of
-molten lava.  Far below you a large stone bridge...  stretches across
-the lake. 
+  This room is extremely hot, flames leap up from a large lake of molten
+rock.  Far below you a large stone bridge stretches across the lake. 
 ~
 79 0 0
 D1
@@ -396,10 +392,9 @@ D5
 S
 #5604
 Stone Bridge~
-  As you reach for the rails of this bridge, you immediately draw
-back, the rail being so hot it has seared the flesh from your scorching
-hand. The bridge is extremely hot and seems that it would burst into
-flames at any second. 
+  As you step upon this bridge, you immediately notice the rail is so hot
+it could sear the flesh from your hand.  The bridge is extremely hot and
+seems that it would burst into flames at any second. 
 ~
 79 0 0
 D3
@@ -413,9 +408,9 @@ D4
 S
 #5605
 Blackened Cavern~
-  As you walk into this large cavern, you begin to wonder if this
-entire place is either black or glowing red.  The heat in this cavern
-is a bit cooler than elsewhere, but not much. 
+  As you enter this large cavern, you note this entire place is either
+black or glowing red.  The temperature in this cavern is a bit cooler
+than elsewhere, but not much. 
 ~
 79 1 0
 D1
@@ -430,8 +425,8 @@ S
 #5606
 Lair of the Salamander~
   As you walk in this cavern you notice the charred remains of
-adventurers long past.  As you glance around, you are startled by the
-huge, flaming form of a salamander writhing up from a black pit... 
+adventurers long past.  As you glance around, you see the huge, flaming
+form of a salamander writhing up from a black pit... 
 ~
 79 1 0
 D3
@@ -441,9 +436,9 @@ D3
 S
 #5607
 Steep Passage~
-  A steep passage winds its way through the debris.  Off in the
-distance you see a series of small caverns that have been cut from
-a wall of marble embedded in the mountainside before you. 
+  A steep passage winds its way through the debris.  Off in the distance
+you see a series of small caverns that have been cut from a wall of
+marble embedded in the mountainside. 
 ~
 79 1 0
 D1
@@ -457,10 +452,10 @@ D3
 S
 #5608
 Flaming Pillars~
-  At this point a set of huge stone pillars protrude from the
-fiery depths below, the tops of them seem to form a natural bridge.
-The thought of crossing the pillars sends a shiver through your body,
-for falling would mean certain death! 
+  At this point a set of huge stone pillars protrude from the fiery
+depths below, the tops of them seem to form a natural bridge.  The
+thought of crossing the pillars sends a shiver through your body, for
+falling would mean certain death! 
 ~
 79 0 0
 D1
@@ -474,9 +469,9 @@ D3
 S
 #5609
 Worn Trail~
-  As you cross the last of the pillars, you breath a sigh of relief as
-you step safely, onto the solid ground of a small hillside.  A rather
-worn trail leads west towards the entrance of a small tunnel. 
+  You stand upon the solid ground of a small hillside; east of you a
+bridge of stone pillars makes a precarious path across a canyon.  A
+rather worn trail leads west towards the entrance of a small tunnel. 
 ~
 79 0 0
 D1
@@ -490,9 +485,9 @@ D3
 S
 #5610
 Before the Tunnel~
-  You are standing at the foot of a set of marble stairs, ascending
-far above a flaming lake of molten lava, to a large cave mouth on
-the mountainside before you. 
+  You are standing at the foot of a set of marble stairs, ascending far
+above a flaming lake of molten lava to a large cave mouth on the
+mountainside. 
 ~
 79 1 0
 D1
@@ -506,9 +501,9 @@ D3
 S
 #5611
 The Marble Stairs~
-  You seem to be burning alive by the constant heat surging upward.
-You stagger breathlessly up toward the cave mouth as if it was an
-oasis from the heat. 
+  You seem to be burning alive by the constant heat surging upward. 
+Above you is a cave mouth, perhaps an oasis from the unbearable heat
+below. 
 ~
 133 1 0
 D1
@@ -522,8 +517,9 @@ D4
 S
 #5612
 Entrance to the Tunnel~
-  You finally reach the top of the stairs in anguish you hurry forward
-to escape the burning heat. 
+  You are at the top of a steep stairway, which leads down into
+furnace-like heat below.  West of you is a tunnel into a cave - the air
+is much cooler from that direction.
 ~
 133 1 0
 D3
@@ -537,9 +533,9 @@ D5
 S
 #5613
 Dark Tunnel~
-  You are wondering aimlessly through a long narrow tunnel, the air
-is stale, and much cooler than that of the hell behind you.  You see
-an intersection to the west. 
+  You are wandering through a long narrow tunnel.  The air is stale, and
+much cooler in the east than that which comes from the west.  You see an
+intersection to the west. 
 ~
 79 9 0
 D1
@@ -553,8 +549,8 @@ D3
 S
 #5614
 Deep Inside the Tunnel~
-  As you enter this tunnel you feel a nauseating sense of despair,
-as the tunnels branch off in many directions ahead of you. 
+  Deep within a maze of rock, cavern passages lead in all cardinal
+directions.
 ~
 79 9 0
 D0
@@ -576,8 +572,8 @@ D3
 S
 #5615
 Deep Inside the Tunnel~
-  You feel a brief sensation of fear as you see flames leaping up
-from an exit ahead of you. 
+  You are in a tunnel of rock, deep within the earth.  Occasional spouts
+of flame are visible in the distance.
 ~
 79 9 0
 D0
@@ -591,9 +587,9 @@ D2
 S
 #5616
 Edge of a Cliff~
-  You are amazed by the majestic beauty of an ocean of molten lava
-below.  The heat here is unbearable, and you look around franticly
-for a way to escape it. 
+  You see an ocean of molten rock below, startlingly beautiful in its
+ferocity.  The heat here is unbearable, but there seems to be no way to
+escape it. 
 ~
 79 12 0
 D0
@@ -603,17 +599,17 @@ D0
 S
 #5617
 On the Ocean~
-  You have just made a very unwise choice .  You realize this as a
-huge monster forms shape from the molten lava, grabs you, and brings
-you underneath the lava, charing your body to a crisp! 
+  You have just made a very unwise choice.  You realize this as a huge
+monster forms shape from the molten lava, grabs you, and brings you
+underneath the lava, charring your body to a crisp! 
 ~
 79 4 0
 S
 #5618
 Deep Inside the Tunnel~
-  You enter a large dark tunnel, a huge shadowy form moves its bulk
-across the floor, as it comes into view you see that it is a massive
-Blue Dragon! 
+  You are in a wide cavern deep within the earth.  Bones and bits of
+crushed armor litter the floor - it seems as if something may live here. 
+Whatever it is, it is big!
 ~
 79 9 0
 D1
@@ -627,17 +623,17 @@ D3
 S
 #5619
 Blue Dragon's Lair~
-  You enter the vacant lair of the Blue Dragon his treasures are
-scattered about covering the cavern floor.  As you start to gather
-it a loud crash echo's behind you, as you turn you see that a large
-stone has covered the only exit! 
+  You enter the vacant lair of the blue dragon.  His treasures are
+scattered about covering the cavern floor.  As you look around, a loud
+crash echoes behind you, as you turn you see that a large stone has
+covered the only exit! 
 ~
 79 13 0
 S
 #5620
 Deep Inside the Tunnel~
-  You clamber through the black tunnels, you wonder if it will ever end
-when you fell a blast of fresh air coming from an exit to the west. 
+  You clamber through the black tunnels which seemingly never end.  You 
+can feel a blast of fresh air coming from an exit to the west. 
 ~
 79 9 0
 D0
@@ -651,9 +647,9 @@ D3
 S
 #5621
 Cave Mouth~
-  You stand on a high ledge overlooking a smoking path below.
-Directly behind you are the hideous tunnels.  You hear shouting and
-other signs of inhabitants echoing around you. 
+  You stand on a high ledge overlooking a smoking path below.  Directly
+behind you are the hideous tunnels.  You hear shouting and other signs of
+inhabitants echoing around you. 
 ~
 79 0 0
 D1
@@ -667,8 +663,9 @@ D5
 S
 #5622
 Smoking Path~
-  You are wandering along a path that smokes tremendously, you try
-to pinpoint your location, the smoke dims all sense of direction 
+  You are wandering along a path that smokes tremendously.  It is
+difficult to pinpoint your location, since the smoke dims all sense of
+direction.
 ~
 79 0 0
 D2
@@ -682,8 +679,8 @@ D4
 S
 #5623
 Guard Post~
-  You have come upon a small Fire Giant guard post, set in front of
-a pair of huge granite gates.  This appears to be a watch out for a
+  You have come upon a small fire giant guard post, set in front of a
+pair of huge granite gates.  This appears to be a watch station for a
 strange village to the south. 
 ~
 79 64 0
@@ -698,9 +695,8 @@ D2
 S
 #5624
 Granite Gateway~
-  Before you is a massive wall of granite, a huge gate which looks
-like a human skull carved out of granite rises before you.  There are
-two sentries posted here eyeing you suspiciously. 
+  Before you is a massive wall of granite with a huge gate that looks
+like a human skull carved out of granite rising before you.  
 ~
 79 64 0
 D0
@@ -714,10 +710,9 @@ D2
 S
 #5625
 Cobblestone Path~
-  You are walking along a wide cobblestone path, to the south you
-notice a large building.  You hear shouting coming from all directions
-and you realize that an alarm has been sounded at your entry, you
-quickly walk down the path. 
+  You are walking along a wide cobblestone path, to the south you notice
+a large building.  You hear shouting coming from all directions and you
+realize that an alarm has been sounded at your entry.
 ~
 79 0 0
 D0
@@ -731,9 +726,9 @@ D2
 S
 #5626
 Cobblestone Path~
-  You are walking along a wide cobblestone path, to the south you
-notice that the building is some sort of guard house, while to the
-east a large road leads to a dark keep. 
+  You are walking along a wide cobblestone path.  To the south you notice
+a building that seems to be some sort of guard house, while to the east a
+large road leads to a dark keep. 
 ~
 79 0 0
 D0
@@ -751,13 +746,13 @@ D2
 S
 #5627
 Guard Room~
-  You enter a large guard house, two sentries are here guarding a large
-black iron door.  Two benches have been placed on either side of the
-room for the residents of this village to wait when they have been
+  You enter a large guardhouse, with places for two sentries to guard a
+large black iron door.  Two benches have been placed on either side of
+the room for the residents of this village to wait when they have been
 ordered here to see the General.  A large portrait of a great battle
-between the Fire Giants and Githyanki's rests against the east wall,
-and a large bar with a huge pile of papers stacked upon it spans across
-the center of the room.  The iron door stands ajar to the south. 
+between the fire giants and githyanki rests against the east wall, and a
+large bar with a huge pile of papers stacked upon it spans across the
+center of the room.  The iron door stands ajar to the south. 
 ~
 79 64 0
 D0
@@ -772,12 +767,12 @@ S
 #5628
 Planning Chamber~
   You enter a large chamber with a massive oak table resting in the
-middle of the floor, around the table are many chairs for the officers
-to come and sit.  A large map of Midgaard is unrolled stretching the
-length of the table, on the map there are many circles and X's marking
-Midgaard's weakest points for what seems to be a massive invasion.
-A large painting of an ancient warrior hangs from the ceiling.
-You see exits heading in all directions. 
+middle of the floor.  Around the table are many chairs for the officers
+to come and sit.  A large map of Midgaard is unrolled, stretching the
+length of the table.  On the map there are many circles and X's marking
+Midgaard's weakest points, for what seems to be a massive invasion.  A
+large painting of an ancient warrior hangs from the ceiling.  You see
+exits heading in all directions. 
 ~
 79 8 0
 D0
@@ -799,10 +794,10 @@ D3
 S
 #5629
 Officer's Quarters~
-  You enter a fairly large room with many cots resting against
-either wall.  The chamber is neat and orderly, small chests that
-hold each officer's personal belongings sit at the foot of each cot.
-The only exit lies to the west. 
+  You enter a fairly large room with many cots resting against either
+wall.  The chamber is neat and orderly; small chests that hold each
+officer's personal belongings sit at the foot of each cot.  The only exit
+lies to the west. 
 ~
 79 72 0
 D3
@@ -812,12 +807,12 @@ D3
 S
 #5630
 General's Quarters~
-  You enter the chamber of the Fire Giant General.  You see a large
-black upholstered chair resting behind a huge ivory desk.  You notice
-a rack of weapons with a soft blue aura emitting from it.  You also
-see to your horror a bookshelf with many books covered in human skin.
-On the far wall hangs a grim painting of a decapitated woman, whose
-face lies upward, contorted in agony. 
+  You enter the chamber of the fire giant general.  You see a large black
+upholstered chair resting behind a huge ivory desk.  You notice a rack of
+weapons with a soft blue aura emitting from it.  You also see a bookshelf
+with many books covered in human skin.  On the far wall hangs a grim
+painting of a decapitated woman, whose face lies upward, contorted in
+agony. 
 ~
 79 72 0
 D0
@@ -827,9 +822,9 @@ D0
 S
 #5631
 Guard Quarters~
-  You enter a huge chamber where the army comes to rest.  Many cots
-and tables are scattered about the room in no particular order.
-Lucky for you they must be out training. 
+  You enter a huge chamber where the army comes to rest.  Many cots and
+tables are scattered about the room in no particular order.  Lucky for
+you they must be out training. 
 ~
 79 8 0
 D1
@@ -839,10 +834,8 @@ D1
 S
 #5632
 Checkpoint~
-  You come upon a giant booth standing beside the road.  Further on
-you see an eerie keep rising to the east, just as you are about to
-leave a giant creature steps from the booth bellows an alarm and
-charges at you in crazed hatred. 
+  You come upon a giant booth standing beside the road.  Further on, you
+see an eerie keep rising to the east.
 ~
 79 64 0
 D1
@@ -856,9 +849,9 @@ D3
 S
 #5633
 Keep Entrance~
-  You stand on a wide cobble stone path leading east into a large
-courtyard.  You see human slaves pulling carts of various-  items
-into the keep.  To the west you see a large booth. 
+  You stand on a wide cobblestone path leading east into a large
+courtyard.  You see human slaves pulling carts of various items into the
+keep.  To the west you see a large booth. 
 ~
 79 0 0
 D1
@@ -872,10 +865,10 @@ D3
 S
 #5634
 Large Courtyard~
-  The cobblestone path ends here and a huge courtyard spans out ahead
-of you.  To the north and south towers rise up towards the clouds,
-while to the east the courtyard continues.  The tower to the north
-does not look too stable.  I would watch out. 
+  The cobblestone path ends here and a huge courtyard spans out ahead of
+you.  To the north and south towers rise up towards the clouds, while to
+the east the courtyard continues.  The tower to the north does not look
+too stable.  I would watch out. 
 ~
 79 0 0
 D0
@@ -897,9 +890,8 @@ D3
 S
 #5635
 Base of the Tower~
-  You stand at the base of a strange tower, you stare strait up in
-amazement for the tower seems to rise forever.  A large set of stairs
-lead upward into darkness. 
+  You stand at the base of a strange tower, which seems to rise forever. 
+A large set of stairs lead upward into darkness. 
 ~
 79 0 0
 D0
@@ -913,18 +905,17 @@ D4
 S
 #5636
 Base of the Tower~
-  You stand at the base of a huge tower.  As you begin your climb
-upward the tower begins to shudder releasing large blocks of granite
-hurdling toward you, as you try to escape you are bombarded by many
-of the huge stone blocks. 
+  You stand at the base of a huge tower.  As you begin your climb upward
+the tower begins to shudder, releasing large blocks of granite hurdling
+toward you.
 ~
 79 4 0
 S
 #5637
 Courtyard~
   You stand in the middle of a giant cobblestone courtyard.  Everyone
-must have fled when they heard of your entrance...  Two solid oak
-doors lead east into a large arched hall. 
+must have fled when they heard of your entrance...  Two solid oak doors
+lead east into a large arched hall. 
 ~
 79 0 0
 D1
@@ -938,9 +929,9 @@ D3
 S
 #5638
 Granite Stairwell~
-  You clamber wearily up the large granite stairwell.  The interior
-of the tower is much like the exterior, bleak and gray.  The stairs
-continue upward into darkness. 
+  You clamber wearily up the large granite stairwell.  The interior of
+the tower is much like the exterior, bleak and gray.  The stairs continue
+into darkness, both up and down. 
 ~
 79 8 0
 D4
@@ -954,9 +945,9 @@ D5
 S
 #5639
 Top of the Stairwell~
-  You reach the top of the granite stairwell, gasping wearily for
-air. The top is much different from the rest of the tower, furniture
-and strange tapestries decorate the room, you see a door to the east. 
+  You stand at the top of a granite stairwell.  The top is much different
+from the rest of the tower, with furniture and strange tapestries
+decorating the room.  There is a door to the east.
 ~
 79 8 0
 D1
@@ -970,12 +961,11 @@ D5
 S
 #5640
 High Priest's Chambers~
-  You enter a lavishly decorated room, a jewel encrusted gold desk
-sits in the center of the room, behind it rests a chair formed of
-human bones.  To either wall strange statues of hideous gods, stare
-at you in utter hatred.  On the south wall hangs a huge portrait of
-Sinistrad the Dark Lord..  the portrait seems to be emitting a soft
-red aura...... 
+  You are in a lavishly decorated room.  A jewel-encrusted gold desk sits
+in the center of the room, with a chair formed of human bones resting
+behind it.  To either wall strange statues of hideous gods stare at you
+in utter hatred.  On the south wall hangs a huge portrait of Sinistrad
+the Dark Lord... the portrait seems to be emitting a soft red aura. 
 ~
 79 72 0
 D3
@@ -985,8 +975,8 @@ door~
 S
 #5641
 Guard Post~
-  You enter a small room of the keep.  A lone sentry stands here.
-The room is completely bare save for the guard. 
+  You are in a small room of the keep.  The room is completely bare save
+for a single guardpost. 
 ~
 79 72 0
 D1
@@ -1004,7 +994,7 @@ door oak~
 S
 #5642
 Arched Hallway~
-  Your walking along an arched hallway designed for the guards to
+  You're walking along an arched hallway designed for the guards to
 travel to and from each guard post. 
 ~
 79 8 0
@@ -1018,8 +1008,8 @@ D3
 0 -1 5641
 S
 #5643
-Arched hallway~
-  Your walking along an arched hallway designed for the guards to
+Arched Hallway~
+  You're walking along an arched hallway designed for the guards to
 travel to and from each guard post. 
 ~
 79 8 0
@@ -1034,8 +1024,8 @@ D2
 S
 #5644
 Guard Post~
-  You enter a small room of the keep.  Four sentries are here standing
-guard, the room is completely bare save for the guards. 
+  You are in a small room of the keep.  The room is completely bare save
+for four guard sentry stations.
 ~
 79 72 0
 D2
@@ -1049,9 +1039,9 @@ D3
 S
 #5645
 Arched Hallway~
-  You are walking along an arched hallway that has been designed for
-the guards to travel to and from each guard post, you see a large
-domed chamber to the east. 
+  You are walking along an arched hallway that has been designed for the
+guards to travel to and from each guard post.  You see a large domed
+chamber to the east. 
 ~
 79 8 0
 D0
@@ -1069,8 +1059,8 @@ D2
 S
 #5646
 Guard Post~
-  You enter a small room of the keep.  Four sentries are here
-standing guard.  The room is completely bare save for the guards. 
+  You are in a small room of the keep.  Four sentry posts are here, fr
+guards to keep watch at.
 ~
 79 72 0
 D0
@@ -1099,8 +1089,8 @@ D3
 S
 #5648
 Guard Post~
-  You enter a small room of the keep, a lone sentry stands here.
-The room is completely bare save for the guard 
+  You enter a small room of the keep, with a lone guard post the only
+feature in the room.
 ~
 79 72 0
 D0
@@ -1114,13 +1104,12 @@ D3
 S
 #5649
 Throne Room~
-  You enter a massive chamber a beautiful golden throne sparkles
-in the center of the room.  Portraits of kings long dead decorate
-the walls, while the floor is covered by a giant fur rug of many
-creatures. Windows reminding you of this extremely hot hell, open
-on the west and south wall.  As you start to leave, you feel a gust
-of wind explode from the center of this chamber.  Two sentries are
-here, seemingly guarding something. 
+  You enter a massive chamber; a beautiful golden throne sparkles in the
+center of the room.  Portraits of kings long dead decorate the walls,
+while the floor is covered by a giant fur rug of many creatures.  Windows
+reminding you of this extremely hot hell, open on the west and south
+wall.  Oddly, you can feel a gust of wind explode from the center of this
+chamber.  
 ~
 79 72 0
 D3
@@ -1134,12 +1123,10 @@ secret trap throne~
 S
 #5650
 King's Bedroom~
-  You enter a small bedroom hidden beneath the throne above.  A large
-bed covered with unknown fabrics sits on the south side on the room.
-A small reading desk with a half burnt candle resting atop it sit
-next to the east wall.  The grey walls are bare of portraits and
-tapestries. You see a large obese giant sitting in an oaken chair
-eyeing you in contempt. 
+  You are in a small bedroom hidden beneath the throne above.  A large
+bed covered with unknown fabrics sits on the south side on the room.  A
+small reading desk with a half burnt candle resting atop it sits next to
+the east wall.  The grey walls are bare of portraits and tapestries. 
 ~
 79 73 0
 D4
