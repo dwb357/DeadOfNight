@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/12/30 05:09:03 $
-*  $Revision: 1.86 $
+*  $Date: 1997/01/16 04:20:47 $
+*  $Revision: 1.87 $
 */
 
 #include "config.h"
@@ -440,7 +440,8 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
 {
     CombatEvent*	event;
     char buf[256];
-
+    room_data*		rp;
+    
     if(!ch || !vict)
 	return;
    
@@ -520,6 +521,8 @@ void set_fighting(struct char_data *ch, struct char_data *vict)
     ch->fighting = vict->myIdent;
 
     if(IS_PC(ch) && IS_PC(vict) &&
+       (rp = real_roomp(ch->in_room)) &&
+       !IS_SET(rp->room_flags, CIVILIZED) &&
        !IS_SET(vict->mob_act, ACT_PATTACK))
 	SET_BIT(ch->mob_act, ACT_PATTACK);
 
