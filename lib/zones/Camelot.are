@@ -27,7 +27,7 @@ arthur king~
 King Arthur~
 Arthur, king of the land, sits comfortably on his throne.
 ~
-Arthur rules justly over all of Prydain, but you get the feeling that  he
+Arthur rules justly over all of Prydain, but you get the feeling that he
 has a better grasp of matters of state than he does on the ways of his
 friends and family.
 ~
@@ -162,7 +162,7 @@ The room is guarded by a the royal castle watch.
 ~
 He is liveried in Arthur's colors, and carries himself as though his
 posture were in the job description.  He winks at you and says, "You are
-safe here with me".
+safe here with me."
 ~
 64 0 1000 A 1
 20 1 1 20d8+241 2d8+11
@@ -179,8 +179,9 @@ gawain~
 Sir Gawain~
 Sir Gawain lives here in the lap of luxury.
 ~
-He is well dressed, well groomed, and well trained in fighting.  If he
-can fight half as well as he can curry favor in court, he is darn tough.
+He is well dressed, well groomed, and well trained in fighting.  Even if
+he can fight half as well as he can curry favor in court, he is darn
+tough.
 ~
 3 0 600 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -256,7 +257,7 @@ You hear excited jabberings.
 ~
 #6663
 black knight~
-the black Knight~
+the black knight~
 A mighty warrior clad entirely in black blocks your path.
 ~
 He appears to have all four limbs still attached.
@@ -275,8 +276,8 @@ F
 ~
 #OBJECTS
 #6650
-excaliber sword~
-Excaliber, the Sword of Kings~
+excalibur sword~
+Excalibur, the Sword of Kings~
 A gleaming sword, unblemished by the passage of time lies here.
 ~
 ~
@@ -302,7 +303,7 @@ L
 22
 #6652
 shield pendragon~
-the Shield of the Pendragon~
+the shield of the Pendragon~
 A glorious shield, emblazoned with a golden dragon rampant sits here.
 ~
 ~
@@ -317,7 +318,7 @@ L
 34
 #6653
 mithril battle girth~
-a Mithril Battle Girth~
+a mithril battle girth~
 A beautiful girth fashioned of pure mithril lies unclaimed here.
 ~
 ~
@@ -332,7 +333,7 @@ L
 45
 #6654
 mithril war helm~
-a Mithril War Helm~
+a mithril war helm~
 A war helm of pure mithril has been carelessly dropped here.
 ~
 ~
@@ -347,7 +348,7 @@ L
 45
 #6655
 hole portable~
-a Portable Hole~
+a portable hole~
 There appears to be a hole in the ground here.
 ~
 ~
@@ -401,7 +402,7 @@ S
 #6651
 Guard Room~
   Bunk beds, weapon racks, and card tables fill this room, which is
-obviously where the castle guards spend there time while not out on
+obviously where the castle guards spend their time while not out on
 patrol or at some important post. 
 ~
 43 8 0
@@ -411,11 +412,11 @@ D1
 0 -1 6652
 S
 #6652
-The Gate house~
+The Gate House~
   This solid stone building meets all visitors as they arrive and depart
 noble Camelot.  A great iron portcullis is suspended overhead, ready to
-drop and deny ingress to the enemies of the king, but surely no-one would
-desire as an enemy the good king, Arthur! 
+drop and deny ingress to the enemies of the king - but surely no-one
+would desire as an enemy the good king, Arthur! 
 ~
 43 8 0
 D0
@@ -438,7 +439,7 @@ S
 #6653
 Guard Room~
   Bunk beds, weapon racks, and card tables fill this room, which is
-obviously where the castle guards spend there time while not out on
+obviously where the castle guards spend their time while not out on
 patrol or at some important post. 
 ~
 43 8 0
@@ -453,11 +454,11 @@ D3
 S
 #6654
 The Courtyard of Camelot~
-  This small but busy courtyard opens onto the southern hallway south
-of here, as well as to the gate house to the north.  A door to the
-east leads to the training yard where young squires train for years to
-become knights.  The sun's rays are brilliantly reflected by banners
-of all colors hanging from the high walls on all sides. 
+  This small but busy courtyard opens onto the southern hallway south of
+here, as well as to the gate house to the north.  A door to the east
+leads to the training yard where young squires train for years to become
+knights.  The sun's rays are brilliantly reflected by banners of all
+colors hanging from the high walls on all sides. 
 ~
 43 0 1
 D0
@@ -476,10 +477,10 @@ S
 #6655
 Training Yard~
   The training grounds are littered with broken wooden swords and
-spattered with the blood of the less talented pages.  The old master
-of arms eyes you coolly as he glances up from his efforts to teach a
-particularly hopeless klutz.  You don't think he is in the mood for
-light conversation. 
+spattered with the blood of the less talented pages.  The old master of
+arms eyes you coolly as he glances up from his efforts to teach a
+particularly hopeless klutz.  You don't think he is in the mood for light
+conversation. 
 ~
 43 8 0
 D0
@@ -493,10 +494,10 @@ D3
 S
 #6656
 Servants' Quarters~
-  A large room with a relatively low ceiling.  Several beds and
-dressers stand here and there about the chamber.  Lots of clutter is
-strewn about, and from the looks of things this is where the servants
-live. The smell is not the most pleasant one you've encountered. 
+  A large room with a relatively low ceiling.  Several beds and dressers
+stand here and there about the chamber.  Lots of clutter is strewn about,
+and from the looks of things this is where the servants live.  The smell
+is not the most pleasant one you've encountered. 
 ~
 43 8 0
 D1
@@ -510,9 +511,9 @@ D2
 S
 #6657
 The Hallway~
-  This Hallway has a floor of well-worn flag-stones and a high arched
-ceiling.  Light is provided by torches set in sconces on either wall,
-and there are doors leading both east and west. 
+  This hallway has a floor of well-worn flagstones and a high arched
+ceiling.  Light is provided by torches set in sconces on either wall, and
+there are doors leading both east and west. 
 ~
 43 8 0
 D0
@@ -534,10 +535,10 @@ D3
 S
 #6658
 A Knight's Chamber~
-  A bedroom/meditation chamber for some sort of ascetic knight.
-The Spartan furniture includes only a hard bed and a small foot locker.
-No wall hangings, carpets, or other adornments are present to liven
-up the room. 
+  A bedroom/meditation chamber for some sort of ascetic knight.  The
+Spartan furniture includes only a hard bed and a small foot locker.  No
+wall hangings, carpets, or other adornments are present to liven up the
+room. 
 ~
 43 8 0
 D3
@@ -549,9 +550,8 @@ S
 The Scullery~
   This is the room where food is prepared for service to the knights of
 the round table.  Scullery knaves are busily running about, desperately
-trying to get dinner ready on time.  Occasionally one cries out as
-he burns his fingers trying to stoke the fire under one of the great
-pots. 
+trying to get dinner ready on time.  Occasionally one cries out as he
+burns his fingers trying to stoke the fire under one of the great pots. 
 ~
 43 8 0
 D0
@@ -565,12 +565,12 @@ D1
 S
 #6660
 Hall of the Round Table~
-  The hallway widens here to at least 60 paces, and the ceiling
-rises up as high as well.  A great round table of solid oak dominates
-the chamber, and looks as if it could seat well over a hundred men.
-The tempting smells of a fine meal in preparation waft in from the
-west. You could almost swear that you hear praying through the door
-to the east.  The hallway continues both to the north and south. 
+  The hallway widens here to at least sixty paces, and the ceiling rises
+up as high as well.  A great round table of solid oak dominates the
+chamber, and looks as if it could seat well over a hundred men.  The
+tempting smells of a fine meal in preparation waft in from the west.  You
+could almost swear that you hear praying through the door to the east. 
+The hallway continues both to the north and south. 
 ~
 43 8 0
 D0
@@ -592,10 +592,10 @@ D3
 S
 #6661
 Galahad's Post~
-  This small cell is devoid of all furnishings, and appears to be
-in the nature of a guard point to prevent passage eastward into the
-shrine of the Holy Grail.  Sir Galahad, purest of all men alive,
-rises from where he knelt praying and moves to block your path east. 
+  This small cell is devoid of all furnishings, and appears to be in the
+nature of a guard point to prevent passage eastward into the shrine of
+the Holy Grail.  Sir Galahad, purest of all men alive, rises from where
+he knelt praying and moves to block your path east. 
 ~
 43 8 0
 D1
@@ -609,9 +609,9 @@ D3
 S
 #6662
 Shrine of the Grail~
-  The shrine seems to be illuminated from all directions.  It is as
-if The walls themselves shone with a white light as a result of being
-in the presence of the most Holy Grail. 
+  The shrine seems to be illuminated from all directions.  It is as if
+The walls themselves shone with a white light as a result of being in the
+presence of the most Holy Grail. 
 ~
 43 8 0
 D3
@@ -621,10 +621,10 @@ D3
 S
 #6663
 Gawain's Sanctum~
-  A large and a well appointed chamber.  A shield bearing Gawain's
-colors hangs on the wall.  The floor is richly carpeted with rare
-Persian imports.  Clearly Gawain has the favor of his royal cousin,
-and he chooses to show off his position. 
+  A large and a well appointed chamber.  A shield bearing Gawain's colors
+hangs on the wall.  The floor is richly carpeted with rare Persian
+imports.  Clearly Gawain has the favor of his royal cousin, and he
+chooses to show off his position. 
 ~
 43 8 0
 D1
@@ -658,9 +658,9 @@ D3
 S
 #6665
 Mordred's Room~
-  Black curtains hang by the windows, and black carpet covers the
-floor. A black chair sits in the corner.  As if to hide his evil
-nature, however, Mordred is clad "cap a pie" in armor of purest gold. 
+  Black curtains hang by the windows, and black carpet covers the floor.
+A black chair sits in the corner.  As if to hide his evil nature,
+however, Mordred is clad "cap a pie" in armor of purest gold. 
 ~
 43 8 0
 D3
@@ -670,11 +670,11 @@ D3
 S
 #6666
 Arthur's Throne Room~
-  Here is another hall equal in majesty to the hall of the round
-table. At the southern end of the vault, high on a dais sits Arthur,
-king of of the realm.  Guinevere has her own throne just below
-Arthur's, at his right hand.  The champion's chamber is visible
-through an open doorway to the east. 
+  Here is another hall equal in majesty to the hall of the round table.
+At the southern end of the vault, high on a dais sits Arthur, king of of
+the realm.  Guinevere has her own throne just below Arthur's, at his
+right hand.  The champion's chamber is visible through an open doorway to
+the east. 
 ~
 43 8 0
 D0
@@ -688,13 +688,13 @@ D1
 S
 #6667
 Launcelot's Room~
-  For a knight of his station, Launcelot appears to have rather
-simple tastes.  He has his room furnished only with the basics, and
-no mosaics, hangings or rugs are in evidence.  A large window in the
-southern wall offers a beautiful of the queen's garden.  Launcelot is
-sitting in a sturdy chair by the window.  Despite the far-away look
-on his face, you feel pretty sure that this man has never lost a
-fight and probably never will. 
+  For a knight of his station, Launcelot appears to have rather simple
+tastes.  He has his room furnished only with the basics, and no mosaics,
+hangings or rugs are in evidence.  A large window in the southern wall
+offers a beautiful view of the queen's garden.  Launcelot is sitting in a
+sturdy chair by the window.  Despite the far-away look on his face, you
+feel pretty sure that this man has never lost a fight and probably never
+will. 
 ~
 43 72 0
 D3
@@ -705,10 +705,10 @@ S
 #6668
 A Green Meadow~
   You stand in a grassy meadow with annoyingly cute dandelions growing
-here and there.  You hear the merry bubbling of a brook somewhere
-ahead, and to the north you see a narrow wooden bridge.  The scents of
-perpetual spring either delight or disgust you, depending on whether
-you go for the trite stuff like this. 
+here and there.  You hear the merry bubbling of a brook somewhere ahead,
+and to the north you see a narrow wooden bridge.  The scents of perpetual
+spring either delight or disgust you, depending on whether you go for
+trite stuff like this. 
 ~
 45 0 2
 D0
@@ -722,11 +722,10 @@ D2
 S
 #6669
 The Black Knight's Bridge~
-  A quaint little bridge over the pleasant stream.  To the south
-is a green field and to the north is the southern terminus of the
-King's Road.  The scene would be utterly charming if this were not
-the bridge frequented by the infamous black knight.  He just doesn't
-know when to quit, does he? 
+  A quaint little bridge over a pleasant stream.  To the south is a green
+field and to the north is the southern terminus of the King's Road.  The
+scene would be utterly charming if this were not the bridge frequented by
+the infamous black knight.  He just doesn't know when to quit, does he? 
 ~
 45 0 2
 D0
@@ -742,8 +741,8 @@ S
 The King's Road~
   This is the southern end of the King's Road.  It is a well maintained
 cobblestone road that shows every indication of frequent use.  The road
-continues off to the north, and to the south is a wooden bridge over
-a small stream. 
+continues off to the north, and to the south is a wooden bridge over a
+small stream. 
 ~
 45 0 2
 D0
@@ -757,9 +756,9 @@ D2
 S
 #6671
 The King's Road~
-  The King's Road is the kind of road that merchants love: well used
-and well patrolled by the local authorities to keep thieves away.
-Here it runs from north to south. 
+  The King's Road is the kind of road that merchants love: well used and
+well patrolled by the local authorities to keep thieves away.  Here it
+runs from north to south. 
 ~
 45 0 2
 D0
@@ -774,9 +773,8 @@ S
 #6672
 The King's Road~
   The King's Road bends here from west to south.  The terrain is
-mountainous and stately pine trees rise up to either side of the
-road. There seems to be no directions open to travel other than along
-the road. 
+mountainous and stately pine trees rise up to either side of the road.
+There seems to be no directions open to travel other than along the road. 
 ~
 45 0 5
 D2
@@ -790,12 +788,12 @@ D3
 S
 #6673
 The King's Road~
-  The road winds its way from east to west as it cuts between the
-peaks of the Gwynned Mountains.  Some cheerful traders wave happily
-as they pass you headed in the opposite direction.  They seem to feel
-protected as they travel the King's Road.  A path leads up the side
-of the hill north of the road, and it appears to be wide enough to
-allow humanoid traffic. 
+  The road winds its way from east to west as it cuts between the peaks
+of the Gwynned Mountains.  Some cheerful traders wave happily as they
+pass you headed in the opposite direction.  They seem to feel protected
+as they travel the King's Road.  A path leads up the side of the hill
+north of the road, and it appears to be wide enough to allow humanoid
+traffic. 
 ~
 45 0 5
 D0
@@ -813,9 +811,9 @@ D3
 S
 #6674
 The King's Road~
-  The King's Road here leads both up into the mountains in the east,
-and down into a wide green valley in the west.  The smells and sounds
-of a castle are barely discernible off in the distance. 
+  The King's Road here leads both up into the mountains in the east, and
+down into a wide green valley in the west.  The smells and sounds of a
+castle are barely discernible off in the distance. 
 ~
 45 0 5
 D1
@@ -830,14 +828,15 @@ S
 #6675
 The Northern Path~
   This path seems to be little more than a widened game trail twisting
-around through the mountains, but it does connect the hinterlands of
-the north with the more civilized south. 
+around through the mountains, but it does connect the hinterlands of the
+north with the more civilized south. 
 ~
 45 0 5
 D0
+
 ~
 ~
-0 -1 6671
+0 -1 6683
 D2
 ~
 ~

@@ -21,14 +21,14 @@ F
 #6678
 morganna witch~
 Morganna~
-Morganna interrupts her spell research to notice you, deciding that your ears would make great material components.
+Morganna decides your ears would make great components for her latest spell.
 ~
 She is beautiful, but she is clearly a bitch.
 ~
 35 10 -1000 A 3
 40 -19 -19 40d8+1081 4d8+22
 8000 220000
-8 8 2
+-1 -1 2
 P
 generic_mage
 S
@@ -106,10 +106,10 @@ S
 #6678
 Merlin's Hut~
   Emerging from the dark and confusing wood, you have come to the
-home a Merlin the good wizard.  Experiments too obscure for you to
+home of Merlin the good wizard.  Experiments too obscure for you to
 understand are in progress all over the place.  Merlin seems to have
 developed bad housekeeping habits in his last 800 years of living
-alone: the place hasn't been swept in centuries. 
+alone - the place hasn't been swept in centuries. 
 ~
 44 9 0
 D2
@@ -200,20 +200,26 @@ D1
 S
 #6683
 End of the Northern Path~
-  The path you've been following seems to peter out into nothing here.
+  The path from the south seems to peter out into nothing here, but you
+can see a very faint trail to the west.
 ~
 44 0 4
 D3
 ~
 ~
 0 -1 6682
+D2
+
+~
+~
+0 0 6675
 S
 #6704
 Morganna's Hut~
   You made it out of the confusing forest and are now in a strangely
-arranged hut.  Bizarre smells and sounds come through a door to
-the north.  Morganna the sorceress has many of her arcane art-pieces
-sitting in odd little perches about the room. 
+arranged hut.  Bizarre smells and sounds come through a door to the
+north.  Morganna the sorceress has many of her arcane art-pieces sitting
+in odd little perches about the room. 
 ~
 44 13 0
 D2
@@ -221,6 +227,17 @@ D2
 ~
 0 -1 6676
 S
+#LAYOUT
+6676 1 300 100 350 150
+6677 1 300 300 350 350
+6678 1 300 500 350 550
+6679 1 500 300 550 350
+6680 1 500 500 550 550
+6681 1 300 500 350 550
+6682 1 500 500 550 550
+6683 1 500 700 550 750
+6704 1 100 100 150 150
+~
 #ZONE
 #1255
 Prydain~
