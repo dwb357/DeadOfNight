@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/08 08:57:16 $
-*  $Revision: 1.138 $
+*  $Date: 1999/12/13 21:56:19 $
+*  $Revision: 1.139 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1603,6 +1603,27 @@ void spell_mount(byte level, char_data *ch, int type,
 /*** item spells ***/
 /*******************/
 
+bool can_locate(char_data* ch, obj_data* obj)
+{
+    char_data* vict;
+
+    while(obj)
+    {
+	if(IS_SET(obj->extra_flags, ITEM_NO_LOCATE))
+	    return false;
+
+	if((vict = obj->carried_by) || (vict = obj->equipped_by))
+	{
+	    if(GET_TRUST(vict) > GET_TRUST(ch))
+		return false;
+	}
+
+	obj = obj->in_obj;
+    }
+
+    return true;
+}
+
 class SPELL_CLASS(locate_object) : public SpellInfo
 {
 private:
@@ -1626,13 +1647,9 @@ public:
 
 	EACH_OBJECT(i)
 	{
-	    char_data* vict;
-
 	    if(isname(name, OBJ_NAME(i)) &&
 	       CAN_SEE_OBJ(ch, i) &&
-	       !IS_OBJ_STAT(i, ITEM_NO_LOCATE) &&
-	       ((vict = char_holding(i)) == NULL ||
-		!IS_IMMORTAL(vict)))
+	       can_locate(ch, i))
 	    {
 		if(i->carried_by) {
 		    if (strlen(PERS(i->carried_by, ch))>0) {
