@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/12 11:18:12 $
-*  $Revision: 1.92.2.1 $
+*  $Date: 2002/11/13 06:17:57 $
+*  $Revision: 1.92.2.2 $
 */
 #include "system.h"
 
@@ -686,7 +686,6 @@ bool room_saver(room_data* rp, char_data *ch,
             if(obj->type_flag == ITEM_TRASH || !obj->cost || !obj->cost_per_day) {
                 send_to_room("The trash disappears as it hits the floor.\n\r",
                              rp->number);
-		print_slog("Trash nuked: %s\n", obj->name.c_str());
                 extract_obj(obj);
                 return true;
             }
