@@ -983,7 +983,7 @@ L
 #ZONE
 #1
 apollyon~
-10137 90 2
+10137 68 2
 D 0     10122     2     1    ; close cabin outside door (outside)
 D 0     10123     0     1    ; close cabin outside door (inside)
 D 0     10136     0     1    ; close cabin inside door (inside)

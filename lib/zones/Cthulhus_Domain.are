@@ -1112,7 +1112,7 @@ S
 #ZONE
 #2550
 Cthulhu's Domain~
-6049 60 2
+6049 57 2
 M 0     5956     5     6003    ; The Spawn of Cthulhu
 M 0     5956     5     6004    ; The Spawn of Cthulhu
 G 1     5955     2          ; a glob of sticky goo
