@@ -6,8 +6,8 @@
 *  Usage: Contains routines to handle separate processes
 *
 *  $Author: dwb $
-*  $Date: 2002/05/19 07:49:17 $
-*  $Revision: 1.17 $
+*  $Date: 2002/05/20 22:20:26 $
+*  $Revision: 1.18 $
 ************************************************************************ */
 
 #include "system.h"
@@ -22,7 +22,11 @@
 #include <cstdarg>
 #include <arpa/inet.h>
 #include <netinet/in.h>
+#ifdef HAVE_SIGNAL_H
+#include <signal.h>
+#else
 #include <sys/signal.h>
+#endif
 #ifdef HAVE_ERRNO_H
 #include <cerrno>
 #endif
