@@ -1839,8 +1839,7 @@ See also: ATTRIBUTES, CONSTITUTION, SLEEP, REST, AGE
 health.  When your hits get to 0 or below, you most likely will die,
 unless you get healed by a player. Keep an eye on these points carefully!
 
-See also: WIMPY, FLEE
-          HEAL
+See also: WIMPY, FLEE, HEAL
 #
 "MOVEMENT POINTS"  
 
@@ -1851,8 +1850,7 @@ move points get to 0, you can't move until you rest or sleep to regain
 them.  Wait a while, and you will regain your hits, mana and moves,
 based on your constitution stat.
 
-See also: ATTRIBUTES, CONSTITUTION, SLEEP, REST, AGE
-          REFRESH
+See also: ATTRIBUTES, CONSTITUTION, SLEEP, REST, AGE, REFRESH
 #
 "DAMAGE"
 
@@ -1862,8 +1860,7 @@ or even wield.  The higher the damage you have the harder you hit.
 The message you see is based on the % damage that you are doing
 relative to the current hitpoints of your target.
 
-See also: ATTRIBUTES, TOHIT, IDENTIFY
-          ENCHANT WEAPON
+See also: ATTRIBUTES, TOHIT, IDENTIFY, ENCHANT WEAPON
 #
 "TOHIT"
 
@@ -1871,8 +1868,7 @@ See also: ATTRIBUTES, TOHIT, IDENTIFY
 on your to-hit to the opponants thaco or ac(armor class).  It is affected
 by your attributes, equipment you wear or hold, or even by magical spells.
 
-See also: ATTRIBUTES, DAMAGE, IDENTIFY
-          ENCHANT WEAPON
+See also: ATTRIBUTES, DAMAGE, IDENTIFY, ENCHANT WEAPON
 #
 "FILET"
 
@@ -1941,9 +1937,7 @@ that can be fired at, or thrown at.
  
 Usage: scan <direction - not required>
  
-SEE ALSO: NOTCH, FARLOOK
-          TRUE SIGHT, GREAT SIGHT
-          ARCHERY, THROW
+SEE ALSO: NOTCH, FARLOOK, TRUE SIGHT, GREAT SIGHT, ARCHERY, THROW
 #
 "CLS"
  
