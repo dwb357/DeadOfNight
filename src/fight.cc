@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: sedmonds $
-*  $Date: 2001/09/26 07:52:28 $
-*  $Revision: 1.238 $
+*  $Date: 2001/09/26 08:20:00 $
+*  $Revision: 1.239 $
 */
 
 #include "config.h"
@@ -3356,9 +3356,11 @@ int DamagedByAttack(char_data* ch, obj_data *i, int dam_type)
 int WeaponCheck(char_data *ch, char_data *v,
 		int type, int dam, obj_data* wpn)
 {
-    int Immunity;
+    int Immunity, Resist, Suscept;
   
     Immunity = -1;
+    Resist = -1;
+    Suscept = -1;
 
     if(IS_SET(v->immune, IMM_NONMAG))
 	Immunity = 0;
@@ -3370,9 +3372,32 @@ int WeaponCheck(char_data *ch, char_data *v,
 	Immunity = 3;
     if(IS_SET(v->immune, IMM_PLUS4))
 	Immunity = 4;
+
+    if(IS_SET(v->resist, IMM_NONMAG))
+	Resist=0;
+    if(IS_SET(v->resist, IMM_PLUS1))
+	Resist=1;
+    if(IS_SET(v->resist, IMM_PLUS2))
+	Resist=2;
+    if(IS_SET(v->resist, IMM_PLUS3))
+	Resist=3;
+    if(IS_SET(v->resist, IMM_PLUS4))
+	Resist=4;
+
+    if(IS_SET(v->susc, IMM_NONMAG))
+	Suscept=0;
+    if(IS_SET(v->susc, IMM_PLUS1))
+	Suscept=1;
+    if(IS_SET(v->susc, IMM_PLUS2))
+	Suscept=2;
+    if(IS_SET(v->susc, IMM_PLUS3))
+	Suscept=3;
+    if(IS_SET(v->susc, IMM_PLUS4))
+	Suscept=4;
+
   
     // no immunity, why bother
-    if(Immunity < 0)
+    if(Immunity < 0 && Resist < 0 && Suscept < 0)
 	return dam;
 
     // spells do full damage
@@ -3385,6 +3410,15 @@ int WeaponCheck(char_data *ch, char_data *v,
     int total = 0;
     if(IS_NPC(ch) && ((total = (GET_MAX_LEVEL(ch) / 10)) > Immunity))
        return dam;
+
+    // npcs get to pretend they have magic weapons as above
+    // they do half damage if they aren't magical enough (resistance)
+    // double damage if they aren't magical enough (susceptability)
+    // 9/26/2001
+    if(IS_NPC(ch) && (total < Resist ) )
+	return dam/2;
+    if(IS_NPC(ch) && (total < Suscept ))
+	return dam*2;
 
     // no weapon, obviously it's not magic
     if(0 == wpn)
@@ -3402,6 +3436,14 @@ int WeaponCheck(char_data *ch, char_data *v,
 	   (wpn->affected[j].location == APPLY_HITNDAM)) 
 	    total += wpn->affected[j].modifier;
 
+    // half damage against resists, double damage with susceptability
+    // 9/26/2001
+    if( total < Resist )
+	dam = dam/2;
+    if( total < Suscept )
+	dam = dam*2;
+
+    // immunity flag overrides resist or suscept
     // they get to do damage if the pluses are at least as much as the
     // immunity
     return (total >= Immunity) ? dam : IMMUNE_DAMAGE(dam);
