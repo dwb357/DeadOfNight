@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/08/15 19:25:47 $						  *
-*  $Revision: 1.105 $							  *
+*  $Date: 1998/10/07 01:05:00 $						  *
+*  $Revision: 1.106 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2101,6 +2101,9 @@ void gain_exp(struct char_data *ch, int gain, bool quiet)
 	add_char_to_hero_list(ch);
 	equip_align_update(ch);
     }
+
+    if(IS_AFFECTED(ch, AFF_MASQUERADE) && !IsNeutral(ch))
+	bit_affect_from_char(ch, AFF_MASQUERADE);
 }
 
 
