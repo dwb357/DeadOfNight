@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/27 20:47:53 $
-*  $Revision: 1.23 $
+*  $Date: 1997/04/27 20:52:37 $
+*  $Revision: 1.24 $
 ************************************************************************* */
 
 #include "config.h"
@@ -614,18 +614,17 @@ void cast_tree(byte level, struct char_data *ch, char *arg, int type,
 	return;
     }
 
-    /* customize 'er all up special like */
-    mob->mult_att = MIN(5, MAX(1, (GET_MAX_LEVEL(ch)/12)+1));
-    mob->damnodice = MIN(5, (GET_MAX_LEVEL(ch) / 10) + 1);
-    mob->damsizedice = MIN(6, (GET_MAX_LEVEL(ch) / 10) + 2);
+    /* give 'em appropriate hit pts. */
     mob->max_hit = dice(MIN(GET_MAX_LEVEL(ch), 25), 8) + GET_MAX_LEVEL(ch) * 4;
-
-    /* bigger trees are more stronger */
-    mob->abilities.str = MIN(25, 10 + GET_MAX_LEVEL(ch) / 5);
 
     spell_poly_self(level, ch, type, mob, 0, SPELL_TREE);
 
     /* this has to be done >after< the poly because poly resets it to 200 */
+    mob->hit = mob->max_hit;
+    mob->abilities.str = MIN(25, 10 + GET_MAX_LEVEL(ch) / 5);
+    mob->mult_att = MIN(5, MAX(1, (GET_MAX_LEVEL(ch)/12)+1));
+    mob->damnodice = MIN(5, (GET_MAX_LEVEL(ch) / 10) + 1);
+    mob->damsizedice = MIN(6, (GET_MAX_LEVEL(ch) / 10) + 2);
     mob->hitroll = MIN(50, GET_MAX_LEVEL(ch)) + number(0, 4);
     mob->damroll = MIN(50, GET_MAX_LEVEL(ch)) + number(0, 4);
     mob->armor = MAX(-200, 200 - (GET_MAX_LEVEL(ch) * 6));
