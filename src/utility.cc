@@ -3,9 +3,9 @@
 *  Usage: Utility procedures                                              *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 1996/06/06 03:19:10 $						  *
-*  $Revision: 1.64 $							  *
+*  $Author: egreen $							  *
+*  $Date: 1996/06/08 22:42:02 $						  *
+*  $Revision: 1.65 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2039,7 +2039,7 @@ void gain_exp(struct char_data *ch, int gain)
 		    int need = (EXP_TO_LEVEL(ch, level) + 
 				EXP_TO_LEVEL(ch, level + 1));
 	  
-		    if (level > 1 && (level < MAX_LEVEL) && (next > need))
+		    if (level > 1 && (next > need))
 		    {
 			maxed = 1;
 			next = need - 1;

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: egreen $
-*  $Date: 1996/07/23 02:08:11 $
-*  $Revision: 1.81 $
+*  $Date: 1996/09/20 05:42:03 $
+*  $Revision: 1.82 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1846,8 +1846,6 @@ void do_set(struct char_data *ch, char *argument, int cmd)
 	    return;
 	}
 
-	if(parm>MAX_LEVEL)
-	    parm=MAX_LEVEL;
 	if(parm2 == -1) {
 	    for (parm2 = 0; parm2 <= MAX_LEVEL_IND; parm2++)
 		GET_LEVEL(mob, parm2) = parm;
@@ -3064,7 +3062,7 @@ void do_start(struct char_data *ch)
     if(player_count++ < 1)
     {
 	for(i = 0 ; i <= MAX_LEVEL_IND ; ++i)
-	    GET_LEVEL(ch,i) = MAX_LEVEL;
+	    GET_LEVEL(ch,i) = 1;
 	ch->trust = MAX_TRUST;
 	ch->god_cmds = ~0;
     }
@@ -3203,10 +3201,12 @@ void do_advance(struct char_data *ch, char *argument, int cmd)
 	return;
     }
     
+#ifdef MAX_LEVEL
     if (newlevel>MAX_LEVEL)	{
 	send_to_char("Sorry, thats more than the highest possible level.\n\r", ch);
 	return;
     }
+#endif
     
     send_to_char("You feel generous.\n\r", ch);
     act("$n makes some strange gestures around $N.",FALSE,ch,0,victim,TO_ROOM);

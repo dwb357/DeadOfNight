@@ -57,9 +57,6 @@
 #define OP_GOOD  6
 #define OP_VNUM  7
 
-#define MAX_LEVEL	60		// Max level anyone can be (gods too)
-#define LEVEL_RESERVED	61		// Reserved for greater than possible
-
 #define TRUST_CREATOR	1
 #define TRUST_SAINT	2
 #define TRUST_DEMIGOD	3

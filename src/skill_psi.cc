@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/18 23:18:43 $
-*  $Revision: 1.9 $
+*  $Date: 1996/04/19 03:40:21 $
+*  $Revision: 1.10 $
 */
 #include "config.h"
 
@@ -468,7 +468,7 @@ void do_phantasmal_killer (struct char_data *ch, char *argument, int command)
     killer->damnodice=killer->damsizedice=GET_MAX_LEVEL(ch)/10;
     killer->mult_att=1;
     killer->exp = 0;
-    killer->level[WARRIOR_LEVEL_IND] = MIN (GET_MAX_LEVEL(ch), MAX_LEVEL);
+    killer->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
   }
   WAIT_STATE (ch,PULSE_VIOLENCE*2);
 }

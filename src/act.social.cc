@@ -4,7 +4,7 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: egreen $
-*  $Date: 1996/03/26 05:10:12 $
+*  $Date: 1996/05/17 20:34:26 $
 *  $Revision: 1.4 $
 ************************************************************************* */
 
@@ -352,7 +352,11 @@ void do_pose(struct char_data *ch, char *argument, int cmd)
 {
     int to_pose, counter, level;
 
+#ifdef MAX_LEVEL
     level = IS_GOD(ch) ? MAX_LEVEL : GET_MAX_LEVEL(ch);
+#else
+    level = GET_MAX_LEVEL(ch);
+#endif
     
     if ((level < pose_messages[0].level) || IS_NPC(ch))	{
 	send_to_char("You can't do that.\n\r", ch);

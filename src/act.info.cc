@@ -3,9 +3,9 @@
  *  Usage : Informative commands.                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/06/06 06:09:31 $
-*  $Revision: 1.65 $
+*  $Author: egreen $
+*  $Date: 1996/06/08 22:41:58 $
+*  $Revision: 1.66 $
  ***************************************************************************/
 
 #include "config.h"
@@ -698,7 +698,7 @@ void show_char_to_char(struct char_data *i,
 	    for(tmp_obj = i->carrying; tmp_obj; 
 		tmp_obj = tmp_obj->next_content) {
 		if (CAN_SEE_OBJ(ch, tmp_obj) && 
-		    (number(0,MAX_LEVEL) < GET_MAX_LEVEL(ch))) {
+		    (number(0,GET_MAX_LEVEL(i)) < GET_MAX_LEVEL(ch))) {
 		    show_obj_to_char(tmp_obj, ch, 1);
 		    found = TRUE;
 		}
@@ -1496,7 +1496,7 @@ void do_score(struct char_data *ch, char *argument, int)
     print_ch(ch, "Ba:%d  ",GET_LEVEL(ch,BARD_LEVEL_IND));
   send_to_char("\n\r",ch);
 
-  if(GET_MAX_LEVEL(ch) < MAX_LEVEL)
+  if(GET_TRUST(ch) == 0)
   {
       send_to_char("Experience points till next level:  ", ch);
 

@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1996/07/20 02:44:13 $
-*  $Revision: 1.47 $
+*  $Date: 1996/07/20 02:52:40 $
+*  $Revision: 1.48 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2390,7 +2390,7 @@ void spell_animate_dead(byte level, struct char_data *ch, int type,
 
     mob->max_hit = dice((level+1),8);
     mob->hit = (int)(mob->max_hit/2);
-    mob->level[WARRIOR_LEVEL_IND] = MIN (GET_MAX_LEVEL(ch), MAX_LEVEL);
+    mob->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
     mob->exp = 0;
 
     GET_RACE(mob) = RACE_UNDEAD;
@@ -2453,7 +2453,7 @@ void spell_possession(byte level, struct char_data *ch, int type,
   mob->hitroll=mob->damroll=GET_MAX_LEVEL(ch)/5;
   mob->damnodice=mob->damsizedice=GET_MAX_LEVEL(ch)/10;
   mob->mult_att=MAX(1, GET_MAX_LEVEL(ch)/10);
-  mob->level[WARRIOR_LEVEL_IND] = MIN (GET_MAX_LEVEL(ch), MAX_LEVEL);
+  mob->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
   mob->exp = 0;
   
   GET_RACE(mob) = RACE_UNDEAD;
@@ -2495,7 +2495,7 @@ void spell_conjure_elemental(byte level, struct char_data *ch, int type,
   char_to_room(victim, ch->in_room);
   act("The cloud quickly dissipates revealing $n!",TRUE,victim,0,0,TO_ROOM);
   fix_mob_bits(victim);
-  victim->level[WARRIOR_LEVEL_IND] = MIN (GET_MAX_LEVEL(ch), MAX_LEVEL);
+  victim->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
   GET_MAX_LEVEL(victim) = GetMaxLevel(victim);
   victim->max_hit = victim->hit = dice(GET_MAX_LEVEL(ch), 20);
   victim->exp = 0;
@@ -2590,7 +2590,7 @@ void spell_golem(byte level, struct char_data *ch, int type,
   gol->hitroll=gol->damroll=armor/10;
   gol->damnodice=gol->damsizedice=GET_MAX_LEVEL(ch)/10;
   gol->mult_att=MAX(1, GET_MAX_LEVEL(ch)/15);
-  gol->level[WARRIOR_LEVEL_IND]=MIN(GET_MAX_LEVEL(ch), MAX_LEVEL);
+  gol->level[WARRIOR_LEVEL_IND]=GET_MAX_LEVEL(ch);
   gol->exp = 0;
   
   act("$n waves $s hands over a pile of armor on the ground...",TRUE,ch,0,0,TO_ROOM);

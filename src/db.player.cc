@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/06/02 03:04:10 $
-*  $Revision: 1.47 $
+*  $Date: 1996/07/09 22:48:43 $
+*  $Revision: 1.48 $
  */
 
 
@@ -110,11 +110,13 @@ void reset_char(struct char_data *ch)
 
     SetRacialAttribs(ch);    /* This sets intrinsic attributes - Rob */
 
+#ifdef MAX_LEVEL
     for (i=0;i<=MAX_CLASS;i++) {
 	if (GET_LEVEL(ch, i) > MAX_LEVEL) {
 	    GET_LEVEL(ch,i) = MAX_LEVEL;
 	}
     }
+#endif
 
     if (GET_TRUST(ch) > MAX_TRUST)
       ch->trust = 0;
@@ -534,8 +536,7 @@ int getskills(struct char_data* ch, FILE* fp)
 
 		if (info && p->learned) {
 		    for (x=0, check=FALSE; x<=MAX_LEVEL_IND && !check; x++) {
-			if (info->min_level[x] <= MAX_LEVEL &&
-			    GET_LEVEL(ch, x) > 0)
+			if (GET_LEVEL(ch, x) > 0)
 			    check=TRUE;
 		    }
 		    if (!check) {

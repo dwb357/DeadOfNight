@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/03/31 21:42:09 $
-*  $Revision: 1.22 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:26 $
+*  $Revision: 1.20 $
 */
 
 #include "config.h"
@@ -77,7 +77,7 @@ Variable Variables[] =
 	-1, 12
     },
     {	"home",		"initial room on log in",
-	vtDWord,	CHAROFF(hometown),	LEVEL_RESERVED,	0
+	vtDWord,	CHAROFF(hometown),	0,	0
     },
     {	"brief",	"display brief room descriptions",
 	vtFlag,		CHAROFF(flags),		0,	0,	NULL,
@@ -92,11 +92,11 @@ Variable Variables[] =
 	PLR_COMPACT
     },
     {	"nohassle",	"don't trigger aggressive mobs",
-	vtFlag,		CHAROFF(flags),		LEVEL_RESERVED,	0,	NULL,
+	vtFlag,		CHAROFF(flags),		0,	0,	NULL,
 	PLR_NOHASSLE
     },
     {	"stealth",	"don't show others when entering/leaving a room",
-	vtFlag,		CHAROFF(flags),		LEVEL_RESERVED,	0,	NULL,
+	vtFlag,		CHAROFF(flags),		0,	0,	NULL,
 	PLR_STEALTH
     },
     {	"echo",		"echo commands",
@@ -128,7 +128,7 @@ Variable Variables[] =
     },
 
     {	"noshout",	"block all outbound channel usage",
-	vtFlag,		CHAROFF(flags),		LEVEL_RESERVED,	0,	NULL,
+	vtFlag,		CHAROFF(flags),		0,	0,	NULL,
 	PLR_NOSHOUT
     },
     {	"autoexit",	"display visible exits when displaying room",
@@ -137,31 +137,31 @@ Variable Variables[] =
     },
 
     {	"invis",	"wiz invisibility level",
-	vtByte,		CHAROFF(invis_level),	LEVEL_RESERVED,	MAX_TRUST,
+	vtByte,		CHAROFF(invis_level),	0,	MAX_TRUST,
 	NULL,	0,	0,	MAX_TRUST
     },
 
     {	"logall",	"log all commands",
-	vtFlag,		CHAROFF(flags),		LEVEL_RESERVED,	TRUST_LORD,
+	vtFlag,		CHAROFF(flags),		0,	TRUST_LORD,
 	NULL,	PLR_LOGALL
     },
     {	"strength",	"",
-	vtByte,		CHAROFF(abilities.str),	LEVEL_RESERVED,	TRUST_LORD
+	vtByte,		CHAROFF(abilities.str),	0,	TRUST_LORD
     },
     {	"intelligence",	"",
-	vtByte,		CHAROFF(abilities.intel),LEVEL_RESERVED,TRUST_LORD
+	vtByte,		CHAROFF(abilities.intel),0,TRUST_LORD
     },
     {	"wisdom",	"",
-	vtByte,		CHAROFF(abilities.wis),	LEVEL_RESERVED,	TRUST_LORD
+	vtByte,		CHAROFF(abilities.wis),	0,	TRUST_LORD
     },
     {	"dexterity",	"",
-	vtByte,		CHAROFF(abilities.dex),	LEVEL_RESERVED,	TRUST_LORD
+	vtByte,		CHAROFF(abilities.dex),	0,	TRUST_LORD
     },
     {	"constitution",	"",
-	vtByte,		CHAROFF(abilities.con),	LEVEL_RESERVED,	TRUST_LORD
+	vtByte,		CHAROFF(abilities.con),	0,	TRUST_LORD
     },
     {	"trust",	"",
-	vtByte,		CHAROFF(trust),	LEVEL_RESERVED,	MAX_TRUST,	NULL,
+	vtByte,		CHAROFF(trust),	0,	MAX_TRUST,	NULL,
 	0,	0,	MAX_TRUST
     },
     
@@ -355,7 +355,7 @@ static void show_variables(struct char_data* ch)
     
     for(var = Variables ; var->name ; var++)
     {
-	if((GET_MAX_LEVEL(ch) >= var->level) ||
+	if(var->level && (GET_MAX_LEVEL(ch) >= var->level) ||
 	   (IS_GOD(ch) && (GET_TRUST(ch) >= var->trust)))
 	{
 	    print_ch(ch, "  %-12.12s %s\n\r", var->name, var->desc);
