@@ -47,7 +47,7 @@ pond~
 the pond~
 A small pond, formed by the waterfall, is here sparkling.
 ~
-use~
+~
 12 24 0 0
 0 0 0 0
 10000 0 0
@@ -58,7 +58,7 @@ clan board~
 the clan board~
 A quill is sitting here, near a large scroll surrounded by vines.
 ~
-use~
+~
 24 0 0 0
 0 0 0 0
 10000 0 0
@@ -69,7 +69,7 @@ quest board~
 the quest board~
 A large scroll filled with quests and ideas is mounted on the wall here.
 ~
-use~
+~
 24 0 0 0
 0 0 0 0
 10000 0 0
@@ -80,7 +80,7 @@ rebel charter~
 a santified scroll~
 A sanctified scroll was carelessly left here.
 ~
-use~
+~
 12 0 1 0
 0 0 0 0
 0 0 0
@@ -91,7 +91,7 @@ money tree~
 the money tree~
 A large money tree grows here.
 ~
-use~
+~
 12 0 0 0
 0 0 0 0
 10000 0 0
@@ -102,7 +102,7 @@ crystal blue potion heal~
 a crystal-blue potion~
 A crystal-blue potion with shimmering specs of red within it lies here.
 ~
-use~
+~
 10 16 1 0
 35 28 0 0
 1 5000 850
@@ -113,9 +113,9 @@ pale rose potion refresh~
 a pale rose potion~
 A potion of the palest rose lies on its side.
 ~
-use~
+~
 10 16 1 0
-35 85 0 0
+25 85 0 0
 1 3000 850
 L
 35
@@ -124,10 +124,10 @@ leaf recall~
 a recall leaf~
 A large green leaf with scribbling on upon it lies here.
 ~
-use~
+~
 2 16 1 0
 12 42 0 0
-0 0 0
+1 2000 850
 L
 35
 #30108
@@ -135,7 +135,7 @@ identify leaf~
 a leaf of identification~
 A leaf with identifying marks upon it lies here.
 ~
-use~
+~
 2 16 1 0
 50 53 0 0
 1 2000 850
@@ -786,7 +786,7 @@ D1
 
 ~
 ~
-3 0 2113
+0 0 2113
 S
 #30129
 Recreational Room~
@@ -1669,5 +1669,5 @@ G 4     30105     999          gives Rivenia crystal blue potion
 D 0     30124     5     1    door down
 D 0     30151     4     1    door up
 D 0     30141     5     1    door down
-D 0     30128     1     1    door east
 S
+
