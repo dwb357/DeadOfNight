@@ -469,23 +469,6 @@ D1
 ~
 0 0 10819
 S
-#10813
-The twisted mine~
-  This mine is dark and twisted. You see shafts stretching in two
-directions. Occasionally a dwarf wanders by to occasionally tap on the
-rocks. Like most dwarven works this place is sound. Nowhere do you
-hear the dripping of water or the crash of a rockfall.
-~
-0 897 0 2
-D0
-~
-~
-0 0 10812
-D1
-~
-~
-0 0 10820
-S
 #10814
 The twisted mine~
   This mine is dark and twisted. You see shafts stretching in two
@@ -945,23 +928,6 @@ D0
 ~
 0 0 10839
 S
-#10841
-The twisted mine~
-  This mine is dark and twisted. You see shafts stretching in two
-directions. Occasionally a dwarf wanders by to occasionally tap on the
-rocks. Like most dwarven works this place is sound. Nowhere do you
-hear the dripping of water or the crash of a rockfall.
-~
-0 897 0 2
-D0
-~
-~
-0 0 10840
-D1
-~
-~
-0 0 10834
-S
 #10842
 The Foreman's Office~
   Here the foreman stands over his desk pondering the maps, and in the
@@ -997,8 +963,6 @@ M 0     10792     10     10811
 E 1     10792     0     16
 M 0     10792     10     10806
 E 1     10792     1     16
-M 0     10792     10     10841
-E 1     10792     0     16
 M 0     10792     10     10796
 E 1     10792     0     16
 M 0     10792     10     10836
