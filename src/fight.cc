@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/07 06:24:48 $
-*  $Revision: 1.196 $
+*  $Date: 1999/06/07 18:27:17 $
+*  $Revision: 1.197 $
 */
 
 #include "config.h"
@@ -543,6 +543,20 @@ int thaco(char_data *ch)
 int StartFight(char_data* ch, char_data* opp,
 	       bool verbose, bool attack)
 {
+    room_data*	rp = real_roomp(ch->in_room);
+
+
+    if(!rp || IS_SET(rp->room_flags, PEACEFUL))
+    {
+	if(verbose)
+	{
+	    act("$n growls at $N.", TRUE, ch, 0, vict, TO_ROOM);
+	    act("You growl at $N.", TRUE, ch, 0, vict, TO_CHAR);
+	    act("$n growls at you.", TRUE, ch, 0, vict, TO_VICT);
+	}
+	return 0;
+    }
+
     if(opp == ch)
     {
 	print_log("StartFight: %s hitting themselves",
