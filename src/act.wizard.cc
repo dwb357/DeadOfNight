@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/23 22:27:20 $
-*  $Revision: 1.140 $
+*  $Date: 1998/11/05 01:33:21 $
+*  $Revision: 1.141 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2536,8 +2536,9 @@ void do_csocket(char_data *ch, char *argument, int cmd)
 		    print_see_log(ch, "CSOCKET: %s.", GET_NAME(ch));
 		    close_socket(d);
 		}
+
+		return;
 	    }
-	    return;
 	}
 	END;
 
