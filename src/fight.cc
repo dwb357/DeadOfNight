@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/02 04:07:07 $
-*  $Revision: 1.111 $
+*  $Date: 1997/10/03 03:40:21 $
+*  $Revision: 1.112 $
 */
 
 #include "config.h"
@@ -1782,7 +1782,12 @@ void DamageMessages( struct char_data *ch, struct char_data *v, int dam,
 	    if(IS_SET(v->mob_act, ACT_WIMPY) ||
 	       (IS_SET(v->flags, PLR_WIMPY) &&
 		!IS_AFFECTED(v, AFF_BERSERK)))
-		do_flee(v, "", 0);
+	    {
+		if(GET_POS(v) != POSITION_STANDING)
+		    StandUp(v);
+		else
+		    do_flee(v, "", 0);
+	    }
 	}
 	if (MOUNTED(v)) {
 	    /* chance they fall off */
