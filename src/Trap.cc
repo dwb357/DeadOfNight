@@ -2,8 +2,8 @@
   Various utilities for handling traps
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:35 $
-*  $Revision: 1.9 $
+*  $Date: 1997/09/30 01:33:41 $
+*  $Revision: 1.11 $
 */
 
 #include "config.h"
@@ -27,6 +27,7 @@
 #include "magicutils.h"
 #include "race.h"
 #include "utils.h"
+#include "vnum.h"
 
 /* forward declarations */
 int TriggerTrap( struct char_data *ch, struct obj_data *i);
@@ -351,7 +352,16 @@ void do_death_trap(struct char_data* v)
     }
 
     StuffToRoom(v, v->in_room);
-    SaveChar(NULL, v, AUTO_RENT, TRUE);
+    
+    char_from_room(v);
 
-    extract_char(v);
+    send_to_char("You bite the big one in a DT!\n\r", v);
+    char_to_room(v, ROOM_PORTAL);
+
+    SaveChar(NULL, v, AUTO_RENT, TRUE);
 }
+
+
+
+
+
