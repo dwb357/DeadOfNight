@@ -896,6 +896,7 @@ void do_use(COMMAND_ARGS) {
                     ch, "", SPELL_TYPE_STAFF, 0);
 
         stick->value[2]--;
+	ch->set_modified();
     } else if (stick->type_flag == ITEM_WAND) {
         if(!(spell = spell_by_number(stick->value[3]))) {
             print_log("Illegal spell %ld on %s",
@@ -940,6 +941,7 @@ void do_use(COMMAND_ARGS) {
             return;
 
         stick->value[2]--;
+	ch->set_modified();
 
         spell->cast((byte) stick->value[0],
                     ch, argument, SPELL_TYPE_WAND,
