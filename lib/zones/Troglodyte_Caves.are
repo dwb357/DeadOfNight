@@ -2963,20 +2963,20 @@ M 0 4352 2 4370    ; the cave spider
 X 0 4429 4370
 O 0 4429 0 4370		; The sticky spider web
 P 1 4431 0 4429		; The corpse of an elven adventurer
-P 2 4404 35 4431		; A commoner's longsword
-P 3 4367 32 4431		; a steel helm
-P 4 4445 2 4431		; Boots of sneaking
-P 5 4377 19 4431		; a pair of chain sleeves
-P 6 4413 0 4431		; some leg plates
-P 7 4427 3 4431		; a metallic shield
-P 8 4421 30 4431		; a metal breast plate
+P 1 4404 35 4431		; A commoner's longsword
+P 2 4367 32 4431		; a steel helm
+P 3 4445 2 4431		; Boots of sneaking
+P 4 4377 19 4431		; a pair of chain sleeves
+P 5 4413 0 4431		; some leg plates
+P 6 4427 3 4431		; a metallic shield
+P 7 4421 30 4431		; a metal breast plate
 P 9 4430 0 4429		; The drained troglodyte corpse
-P 10 4383 2 4430		; a bardiche
-P 11 4424 31 4430		; a large, blue-tinted iron shield
-P 12 4376 7 4430		; a pair of leather sleeves
-P 13 4370 13 4430		; a pair of bronze leggings
-P 14 4368 19 4430		; a chain helm
-P 15 4359 35 4430		; a breast plate
+P 1 4383 2 4430		; a bardiche
+P 2 4424 31 4430		; a large, blue-tinted iron shield
+P 3 4376 7 4430		; a pair of leather sleeves
+P 4 4370 13 4430		; a pair of bronze leggings
+P 5 4368 19 4430		; a chain helm
+P 6 4359 35 4430		; a breast plate
 M 0 4353 1 4371    ; The evil troglodyte
 M 0 4354 12 4372   ; the troglodyte guard
 E 1 4393 100 5		; a suit of field plate

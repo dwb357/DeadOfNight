@@ -1724,7 +1724,7 @@ Moria levels 1-4~
 M 0 4250 1 4273     The large snake
 G 1 4256 0 		Carry a goblin corpse
 G 2 4253 100 		white potion
-P 3 4257 5 4256		Which contains 500 coins.
+P 2 4257 5 4256		Which contains 500 coins.
 M 0 4251 10 4268     a green snake
 M 0 4251 10 4268     a green snake
 M 0 4251 10 4258     a green snake
