@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/08 13:13:20 $
-*  $Revision: 1.63 $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.64 $
 */
 #include "config.h"
 
@@ -1033,7 +1033,7 @@ public:
 			 int cmd, const void* arg,
 			 SpecialProc* sp) {
 	if (mValid) {
-	    if(!mEnd||mExit)
+	    if(!mEnd||!mExit)
 	        return false;
 	    if(cmd<1||cmd>6) 
 	        return false;
