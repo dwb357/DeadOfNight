@@ -1135,7 +1135,7 @@ A moon shaped earring reflects the light of the sun.
 ~
 11 1 262145 0
 0 0 0 0
-0 30000 90000
+1 30000 90000
 A
 9 -5
 L
@@ -1176,7 +1176,7 @@ You can feel the evil coming out of this red and black cape.
 ~
 11 33554434 1025 2097556
 0 0 0 0
-5 12000 90000
+10 12000 90000
 A
 40 3
 A
@@ -1229,8 +1229,8 @@ A jacket with many many pockets.
 ~
 ~
 15 33554432 1033 2097156
-250 0 0 0
-0 20000 90000
+100 0 0 0
+25 20000 90000
 A
 40 5
 L

@@ -723,7 +723,7 @@ An earring bearing the insignia of the wolf is here.
 ~
 11 1 262145 1073742220
 0 0 0 0
-0 10000 20000
+1 10000 20000
 A
 12 5
 L
@@ -769,7 +769,7 @@ A ring is here filled with sad memories.
 ~
 11 33554497 3 0
 0 0 0 0
-0 0 20000
+1 0 20000
 A
 29 32
 L

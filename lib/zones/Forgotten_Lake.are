@@ -1,170 +1,3 @@
-#MOBILES
-#11654
-dragon deep mother~
-a Mother Deep Dragon~
-A huge maroon colored dragon stands here.
-~
-This enormous specimen of dragon stands to be about the size of a couple
-of houses.
-~
-37748834 33554432 0 A 6
-70 -20 -20 70d8+3439 7d8+39
--1 15000 0 24
-7 7 2
-P
-BreathWeapon
-S
-
-~
-F
-
-~
-#11655
-dragon deep~
-a Deep Dragon~
-A rather large looking Deep Dragon stands here.
-~
-It's about the size of a house and looks as if it could easily destroy
-quit a few.
-~
-64 33554432 0 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 10000 0 24
-7 7 1
-S
-
-~
-F
-
-~
-#11656
-small deep dragon~
-A small Deep Dragon~
-A small Deep Dragon is here.
-~
-This Dragon appears to be about 30 feet long, and even though it is the
-smallest of the group, it looks to be able to put up a big fight.
-~
-64 33554432 0 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 7000 0 24
-7 7 0
-S
-
-~
-F
-
-~
-#11657
-hero slave~
-an enslaved hero~
-An enslaved hero works his heart out here.
-~
-This poor hero seems to have once been a great explorer, but now seems to
-be just another slave for the Aboleths.
-~
-64 327680 0 A 4
-50 -20 -20 50d8+1721 5d8+28
-0 0
-7 7 1
-S
-
-~
-F
-
-~
-#11658
-female slave~
-a female slave~
-A female slave works here.
-~
-This poor person has fallen victim to these creatures, and now it seems
-she must serve them forever.
-~
-64 65792 0 A 3
-40 -19 -19 40d8+1081 4d8+22
-0 0
-7 7 2
-S
-
-~
-F
-
-~
-#11659
-young slave~
-A young slave~
-A young slave works here.
-~
-This poor person seems to only be about 20 years old, yet it seems they
-must now devote their lives to these creatures.
-~
-64 65792 0 A 3
-35 -14 -14 35d8+816 4d8+17
-0 0
-7 7 1
-S
-
-~
-F
-
-~
-#11660
-aboleth fish~
-an Aboleth~
-A strange fish-like creature swims here, guiding slaves about.
-~
-This fish-like creature is about 20 foot long and seems to be shrouded in
-a cloud of musk.
-~
-96 98304 0 A 5
-55 -20 -20 55d8+2095 6d8+28
--1 0 0 11
-7 7 0
-S
-
-~
-F
-
-~
-#OBJECTS
-#11654
-sword shadow hawk~
-Shadow Hawk~
-Before you hovers a massive black-bladed sword burning with a blue flame.
-~
-use~
-5 33554501 8193 2684355160
-0 8 6 3
-20 50000 75000
-A
-40 3
-A
-1 2
-A
-5 -1
-L
-70
-#11655
-treasure gold huge~
-A Huge Treasure~
-A huge treasure is here.
-~
-use~
-20 0 1 0
-100000 0 0 0
-0 0 0
-#11656
-tentacle~
-huge tentacles~
-Before you lie the dangerous tentacles of an Aboleth.
-~
-use~
-5 33554448 8193 3770679296
-0 6 9 10
-0 0 0
-A
-19 28
 #ROOMS
 #11654
 A Large Cave~
@@ -847,6 +680,214 @@ D3
 ~
 0 0 11687
 S
+#MOBILES
+#11654
+dragon deep mother~
+a Mother Deep Dragon~
+A huge maroon colored dragon stands here.
+~
+This enormous specimen of dragon stands to be about the size of a couple
+of houses.
+~
+37748834 33554432 0 A 6
+70 -20 -20 70d8+3439 7d8+39
+-1 15000 0 24
+7 7 2
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#11655
+dragon deep~
+a Deep Dragon~
+A rather large looking Deep Dragon stands here.
+~
+It's about the size of a house and looks as if it could easily destroy
+quit a few.
+~
+64 33554432 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 0 24
+7 7 1
+S
+
+~
+F
+
+~
+#11656
+small deep dragon~
+A small Deep Dragon~
+A small Deep Dragon is here.
+~
+This Dragon appears to be about 30 feet long, and even though it is the
+smallest of the group, it looks to be able to put up a big fight.
+~
+64 33554432 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 7000 0 24
+7 7 0
+S
+
+~
+F
+
+~
+#11657
+hero slave~
+an enslaved hero~
+An enslaved hero works his heart out here.
+~
+This poor hero seems to have once been a great explorer, but now seems to
+be just another slave for the Aboleths.
+~
+64 327680 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+0 0
+7 7 1
+S
+
+~
+F
+
+~
+#11658
+female slave~
+a female slave~
+A female slave works here.
+~
+This poor person has fallen victim to these creatures, and now it seems
+she must serve them forever.
+~
+64 65792 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+0 0
+7 7 2
+S
+
+~
+F
+
+~
+#11659
+young slave~
+A young slave~
+A young slave works here.
+~
+This poor person seems to only be about 20 years old, yet it seems they
+must now devote their lives to these creatures.
+~
+64 65792 0 A 3
+35 -14 -14 35d8+816 4d8+17
+0 0
+7 7 1
+S
+
+~
+F
+
+~
+#11660
+aboleth fish~
+an Aboleth~
+A strange fish-like creature swims here, guiding slaves about.
+~
+This fish-like creature is about 20 foot long and seems to be shrouded in
+a cloud of musk.
+~
+96 98304 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+-1 0 0 11
+7 7 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#11654
+sword shadow hawk~
+Shadow Hawk~
+Before you hovers a massive black-bladed sword burning with a blue flame.
+~
+use~
+5 33554501 8193 2684355160
+0 8 6 3
+20 50000 75000
+A
+40 3
+A
+1 2
+A
+5 -1
+L
+70
+#11655
+treasure gold huge~
+A Huge Treasure~
+A huge treasure is here.
+~
+use~
+20 0 1 0
+100000 0 0 0
+100 0 0
+#11656
+tentacle~
+huge tentacles~
+Before you lie the dangerous tentacles of an Aboleth.
+~
+use~
+5 33554448 8193 3770679296
+0 6 9 10
+20 0 0
+A
+19 28
+#ZONE
+#11654
+Forgotten Lake~
+11692 43 2
+* AUTHOR: Jason Malcolm       caricature= Cerberus  - The devoted one.           cerberus@iag.net
+M 0     11654     1     11674    Dragon Mother
+E 1     11654     2     16    flame
+M 0     11655     4     11671
+M 0     11655     4     11671
+M 0     11656     3     11675
+M 0     11655     4     11676
+M 0     11656     3     11676
+M 0     11655     4     11678
+M 0     11656     3     11677
+X 0     11655     11674
+O 0     11655     0     11674    gold
+M 0     11659     14     11683    slave
+M 0     11659     14     11685    slave
+M 0     11659     14     11687    slave
+M 0     11659     14     11687    slave
+M 0     11659     14     11690    slave
+M 0     11659     14     11688    slave
+M 0     11659     14     11692    slave
+M 0     11658     10     11683    female slave
+M 0     11658     10     11690    female slave
+M 0     11658     10     11691    female slave
+M 0     11658     10     11685    female slave
+M 0     11658     10     11684    female slave
+M 0     11657     3     11684    hero
+M 0     11657     3     11690    hero
+M 0     11657     3     11686    hero
+M 0     11660     3     11689    Aboleth
+E 1     11656     20     16    tentacle
+M 0     11660     3     11684    Aboleth
+E 1     11656     20     16
+M 0     11660     3     11687    Aboleth
+E 1     11656     20     16
+M 0     11660     3     11690    Aboleth
+E 1     11656     20     16
+S
+#SHOPS
 #LAYOUT
 11654 1 1700 900 1750 950
 11655 1 1500 900 1550 950
@@ -888,43 +929,3 @@ S
 11691 1 1400 800 1450 850
 11692 1 1400 1600 1450 1650
 ~
-#ZONE
-#11654
-Forgotten Lake~
-11692 43 2
-* AUTHOR: Jason Malcolm       caricature= Cerberus  - The devoted one.           cerberus@iag.net
-M 0     11654     1     11674    Dragon Mother
-E 1     11654     2     16    flame
-M 0     11655     4     11671
-M 0     11655     4     11671
-M 0     11656     3     11675
-M 0     11655     4     11676
-M 0     11656     3     11676
-M 0     11655     4     11678
-M 0     11656     3     11677
-X 0     11655     11674
-O 0     11655     0     11674    gold
-M 0     11659     14     11683    slave
-M 0     11659     14     11685    slave
-M 0     11659     14     11687    slave
-M 0     11659     14     11687    slave
-M 0     11659     14     11690    slave
-M 0     11659     14     11688    slave
-M 0     11659     14     11692    slave
-M 0     11658     10     11683    female slave
-M 0     11658     10     11690    female slave
-M 0     11658     10     11691    female slave
-M 0     11658     10     11685    female slave
-M 0     11658     10     11684    female slave
-M 0     11657     3     11684    hero
-M 0     11657     3     11690    hero
-M 0     11657     3     11686    hero
-M 0     11660     3     11689    Aboleth
-E 1     11656     20     16    tentacle
-M 0     11660     3     11684    Aboleth
-E 1     11656     20     16
-M 0     11660     3     11687    Aboleth
-E 1     11656     20     16
-M 0     11660     3     11690    Aboleth
-E 1     11656     20     16
-S
