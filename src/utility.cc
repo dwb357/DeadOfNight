@@ -3,9 +3,9 @@
 *  Usage: Utility procedures                                              *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 1998/04/20 19:02:51 $						  *
-*  $Revision: 1.93 $							  *
+*  $Author: dwbx $							  *
+*  $Date: 1998/06/23 20:29:32 $						  *
+*  $Revision: 1.94 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -116,7 +116,7 @@ void ShifterTargetReaction (struct char_data *ch, struct char_data *targ)
     /* The super brilliant or wise know EXACTLY what is going on */
     if ((GET_INT(targ) > 18) || 
 	(GET_WIS(targ) > 18) ||
-	(GET_MAX_LEVEL(targ) > (GET_MAX_LEVEL(ch) + 20))
+	(GET_MAX_LEVEL(targ) > (GET_MAX_LEVEL(ch) + 20)))
     {
 	do_shout(targ, 
 		 "You vile lycanthropic freaks must be purged from the earth!",
