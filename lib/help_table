@@ -1,5 +1,4 @@
-"PKILLING" "PLAYER KILL" "PLOOT" "PLAYER LOOT" "PSTEAL" "PLAYER STEAL"
-"ANTISOCIAL BEHAVIOR" "ABUSE"
+"PKILLING" "PLAYER KILL" "PLOOT" "PLAYER LOOT" "PSTEAL" "PLAYER STEAL" "ANTISOCIAL BEHAVIOR" "ABUSE"
 
   Pkilling, pstealing, and plooting are the acts of killing, stealing
 from, or looting the corpses of other playing characters.  While these
@@ -47,7 +46,7 @@ involved, saying 'They started it!' is unlikely to help.
 
 See Also:  MULTIPLAY, ROLE PLAY, RULES
 #
-"ROLE PLAY" "RP" "ROLEPLAY"
+"ROLE PLAY" "RP" "ROLEPLAY" "ROLEPLAYING" "ROLE PLAYING"
 
   Role play is the act of making a character as much a 'real' person as
 possible.  To some extent, anyone playing in a MUD role plays, and the
@@ -626,7 +625,7 @@ traditional model of blood-sucking evil creatures of the night.  As
 such, they have super-human characteristics but are incredibly hampered
 by all things holy or even the light of the sun itself.
 
-  Vampires’ naturally high strength and intelligence make them excellent
+  Vampires' naturally high strength and intelligence make them excellent
 mages, warriors, or psionists.  Their inhuman nature makes them
 incredibly unfit for any of the so-called "holy" occupations of cleric,
 druid, paladin, or even ranger.
@@ -1808,7 +1807,7 @@ present.
 Level:  Immortal Only!
 Syntax: oset <player> noshout [on|off]
 
-  This command allows you to view, set or remove a player’s noshout
+  This command allows you to view, set or remove a player's noshout
 status.  A player with their noshout status set will be unable to use
 any channels.
 #
@@ -1818,7 +1817,7 @@ Syntax: notes <player>
         notes <player> <text to add>
 
   This command allows an immortal to either view a player's PERMANENT
-comments or add PERMANENT comments to the player’s record.  As comments
+comments or add PERMANENT comments to the player's record.  As comments
 are permanent the immortal should make certain they are relevant.  The
 date and immortals name will be added to the comment text.
 
@@ -2095,7 +2094,7 @@ Syntax: secho [<flags>] <target> <message>
 
   This command sends the message to a collection of players.  The 
 targets will depend on the flags and target parameter.  Valid targets 
-are room, zone, world or a player’s name.  Valid flags are -i, -o, -d, 
+are room, zone, world or a player's name.  Valid flags are -i, -o, -d, 
 -s and -a.  
 
   Flags i and o select inside or outside players respectively, if 
@@ -3211,7 +3210,7 @@ Syntax: csocket <number of player>
 
   This command is used in conjunction with the Users command.  Type
 users and in the left hand side of the user's name is a number.  That
-number is the player’s socket.  To cut the players link type csocket
+number is the player's socket.  To cut the players link type csocket
 <socket number>.
 
 See Also: USERS, LINK, CHOMP, PURGE, FORCE
@@ -3370,7 +3369,7 @@ See Also: KNOWLEDGE, RECITE, SCROLLS, SHOPS, INVENTORY
   From now on, do not expect to get back game items when you need a
 reimb.  We have gone to a lot of trouble to create special items called
 reimb items!!  These items are balanced for character level.  So, a
-level 3 player won’t get as many items as a level 45 player.  Also, these
+level 3 player won't get as many items as a level 45 player.  Also, these
 items are designed to give the appropriate bonuses at the proper
 levels.  These items are to help the naked character get a good start
 on recovering his equipment.  When you need a reimb ask a god and they
@@ -3389,7 +3388,7 @@ accept it.  These items are very fair!  I will listen to comments on
 how to alter the various items.  Positive feedback is always
 appreciated.
 
-  If you die with any reimb items, you won’t be able to get them from
+  If you die with any reimb items, you won't be able to get them from
 your corpse.  
 There are 2 solutions: 
   1) DON'T DIE until you have replaced most of the reimb armor. 
@@ -3575,7 +3574,7 @@ Koya sees:   Scratch glances at you, silently going through your pockets
 Stormy sees: Scratch glances at Playful Koya, silently going through his 
              pockets while he isn't looking.
 
-  Note that the system won’t automatically determine that some words in 
+  Note that the system won't automatically determine that some words in 
 your message should change - e.g. isn't to aren't.  So if you want it to 
 look flawless you will have to use some skill.
 #
@@ -3896,7 +3895,7 @@ Syntax: cas 'wither' [<victim>]
 Damage: levelD5
 
   This spell causes rapid aging and decay of certain areas of the
-victim’s body, which can result in an agonizing death.
+victim's body, which can result in an agonizing death.
 
 See Also: HARMFUL TOUCH, RUPTURE, IMPLODE, DISINTEGRATE
 #
@@ -4009,7 +4008,7 @@ Mana:   15
 Syntax: cas 'call' [<victim>]
 Damage: levelD6 indoors, levelD18 outdoors
 
-  Perhaps the most powerful spell in a druid’s arsenal.  Call lightning
+  Perhaps the most powerful spell in a druid's arsenal.  Call lightning
 harnesses the strength of one of natures most powerful and violent
 forces, directing all its fury at a single victim.
 
@@ -4811,7 +4810,7 @@ Mana:   20
 Syntax: cas 'succor'
 
   This prayer creates a scroll of recall.  This scroll can be used to
-return to the user’s home room.
+return to the user's home room.
 
 See Also: RECALL, WORD OF RECALL, GROUP RECALL
 #
@@ -6889,4 +6888,3 @@ to dwb@greenwing.com or by check:
 --Lord Malice
 David W. Berry
 #~
-
