@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/06/22 06:59:02 $
-*  $Revision: 1.191 $
+*  $Date: 2002/06/22 07:39:16 $
+*  $Revision: 1.192 $
 ************************************************************************* */
 
 #include "system.h"
@@ -3798,10 +3798,8 @@ void do_judge(COMMAND_ARGS) {
 	      IS_SET(victim->flags, PLR_THIEF) ) ) {
 
             EACH_CHARACTER(i) {
-                if( i->specials )
-                    for(SpecialProc* sp = i->specials ; sp ; sp = sp->next)
-                        if( sp->name == "bounty_hunter" )
-                            RemHated(i, ch );
+                if(MobHasProc(i, bounty_hunter))
+                    RemHated(i, ch );
             }
             END;
         }//end bigass iff
