@@ -251,24 +251,29 @@ D3
 S
 #31017
 Crossroads~
-  You stand at a major crossroads.
+  You stand at a major crossroads.  Well travelled roads with deep ruts
+carved by numberous wagons and carts meet here, coming from the east, west,
+and south.  To the north is a great forest, extending up the mountain
+slopes far to north and west.  A narrow foot trail leads into the darkness
+of the forest.
+  A sign post stands in the center of the intersection.
 ~
 0 0 2
 D0
 ~
-~
+A narrow trail leads north into the dark forest.~
 0 0 31078
 D1
 ~
-~
+A worn road leads to the east.~
 0 0 31059
 D2
 ~
-~
+The road leads south across a bridge towards Pangaea.~
 0 0 31018
 D3
 ~
-~
+The road heads west along the Great Inland Sea.~
 0 0 31016
 E
 sign~
@@ -1171,30 +1176,35 @@ D1
 S
 #31078
 Narrow Trail~
-description
+  A foot path leads through the forest, coming from the Central Highway to
+the south and heading deeper into the woods to the north.  The air is
+filled with the sounds of the wildlife, of birds chirping from their hidden
+nests and small animals rustling the dry underbrush.
 ~
 0 0 0
 D2
 ~
-~
+The trail leads back to the Central Highway.~
 0 0 31017
 D3
 ~
-~
+To the west, the trail plunges deeper into the darkening woods.~
 0 0 31079
 S
 #31079
 Narrow Trail~
-description
+  The foot trail here curves, running north north deeper into the forest
+towards the hills and mountains, and east back towards the Central Highway
+and civilization.
 ~
 0 0 0
 D0
 ~
-~
+The trail heads deeper into the forest.~
 0 0 31080
 D1
 ~
-~
+The trail leads back through the forest to the Central Highway.~
 0 0 31078
 S
 #31080
