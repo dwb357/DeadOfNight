@@ -63,7 +63,7 @@ int main(int argc, char** argv)
     if(optind < argc)
 	while(optind < argc)
 	    EquipPlayer(argv[optind++]);
-    else if(find_loader.length() != 0)
+    else if(find_loader)
 	EquipAllPlayers();
     else
 	Usage(argv[0]);
@@ -108,10 +108,10 @@ void equip(char_data* ch)
 {
     int		i;
     
-    if(find_loader == (const char*) 0)
+    if(!find_loader)
     {
 	loader_found = TRUE;
-	printf("%s\n", ch->name.data());
+	printf("%s\n", ch->name.c_str());
     }	    
     else
 	loader_found = FALSE;
@@ -138,19 +138,19 @@ void show_equip(char_data* ch, const obj_data* obj, int indent)
     if(!obj)
 	return;
 
-    if(find_loader == (const char*) 0 || find_loader == obj->loader)
+    if(!find_loader || find_loader == obj->loader)
     {
 	if(!loader_found)
 	{
-	    printf("%s:\n", ch->name.data());
+	    printf("%s:\n", ch->name.c_str());
 	    loader_found = TRUE;
 	}
 	    
 	printf("%.*s%-5ld %-40.40s",
-	       indent * 2, spaces, obj->item_number, obj->name.data());
+	       indent * 2, spaces, obj->item_number, obj->name.c_str());
 
 	if(show_loader)
-	    printf(" %s", obj->loader.data());
+	    printf(" %s", obj->loader.c_str());
 
 	printf("\n");
     }
