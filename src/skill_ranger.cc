@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
+*  $Author: smith $
 */
 #include "config.h"
 
@@ -613,22 +613,24 @@ void do_track(COMMAND_ARGS)
     
     if (IS_IMMORTAL(ch))
 	dist = MAX_ROOMS;
-    else if (affected_by_spell(ch, SPELL_MINOR_TRACK))
-	dist = GET_MAX_LEVEL(ch) * 5;
     else if (affected_by_spell(ch, SPELL_MAJOR_TRACK))
 	dist = GET_MAX_LEVEL(ch) * 20;
+    else if (affected_by_spell(ch, SPELL_MINOR_TRACK))
+	dist = GET_MAX_LEVEL(ch) * 5;
     else if(!can_do(ch, SKILL_HUNT, false))
 	return;
     else
     {
 	if (IS_SET(ch->clss, CLASS_RANGER))
 	    dist = 10 * GET_LEVEL(ch, RANGER_LEVEL_IND);
+	else if(IS_SET(ch->clss, CLASS_DRUID))
+	    dist = 5 * GET_LEVEL(ch, DRUID_LEVEL_IND);
 	else if (IS_SET(ch->clss, CLASS_THIEF))
 	    dist = 3 * GET_LEVEL(ch, THIEF_LEVEL_IND);
 	else if (IS_SET(ch->clss, CLASS_WARRIOR))
 	    dist = 2 * GET_LEVEL(ch, WARRIOR_LEVEL_IND);
-	else if (IS_SET(ch->clss, CLASS_DRUID))
-	    dist = 2 * GET_LEVEL(ch, DRUID_LEVEL_IND);
+	else if (IS_SET(ch->clss, CLASS_PALADIN))
+	    dist = 2 * GET_LEVEL(ch, PALADIN_LEVEL_IND);
 	else
 	    dist = 0;
 
