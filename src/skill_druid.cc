@@ -1,7 +1,7 @@
 /*
-*  $Author: dwbx $
-*  $Date: 1998/07/16 05:17:08 $
-*  $Revision: 1.11 $
+*  $Author: dwb $
+*  $Date: 1998/07/16 05:38:52 $
+*  $Revision: 1.12 $
 */
 #include "config.h"
 
@@ -27,7 +27,7 @@
 
 /*** druid skills ***/
 
-void do_brew (struct char_data *ch, char *argument, int cmd)
+void do_brew(char_data *ch, char *argument, int cmd)
 {
     static struct brew_stuff
     {
@@ -50,11 +50,11 @@ void do_brew (struct char_data *ch, char *argument, int cmd)
 	{ 0,	    0,	0,	0,      0 }
     };
     int compnum;
-    struct obj_data *obj, *reagent;
+    obj_data *obj, *reagent;
     char name[MAX_INPUT_LENGTH];
-    struct brew_stuff* ptr;
+    brew_stuff* ptr;
 
-    if (!can_do(ch, SKILL_BREW, FALSE))
+    if(!can_do(ch, SKILL_BREW, FALSE))
 	return;
 
     only_argument(argument,name);
@@ -87,7 +87,7 @@ void do_brew (struct char_data *ch, char *argument, int cmd)
   
     compnum=real_object(ptr->reagent);
     reagent=get_obj_in_list_num(compnum,ch->carrying);
-    if (!reagent) 
+    if(!reagent) 
     {
 	send_to_char("You don't seem to have the right reagent to brew this potion.\n\r",ch);
 	return;
@@ -96,14 +96,14 @@ void do_brew (struct char_data *ch, char *argument, int cmd)
     obj_from_char(reagent);
     extract_obj(reagent);
  
-    if (number(1,101)>ch->skills[SKILL_BREW].learned && !IS_IMMORTAL(ch)) 
+    if(number(1,101)>ch->skills[SKILL_BREW].learned && !IS_IMMORTAL(ch)) 
     {
 	charge_mana(ch, SKILL_BREW, FALSE);
 	send_to_char("Oops... you really messed it up this time.\n\r",ch);
 	if(IS_PC(ch))
 	    LearnFromMistake(ch, SKILL_BREW, 0);
 	WAIT_STATE(ch,PULSE_VIOLENCE*2);
-	if (number(1,10)==1) 
+	if(number(1,10)==1) 
 	{
 	    send_to_char("In fact, it blows up right in your face!\n\r",ch);
 	    act("$n brews a volatile potion which blows up!",
@@ -136,114 +136,121 @@ void do_brew (struct char_data *ch, char *argument, int cmd)
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
 
-void do_tan (struct char_data *ch, char *argument, int cmd) 
+void do_tan(char_data *ch, char *argument, int cmd) 
 {
-  struct obj_data *obj, *corpse;
-  char name[MAX_INPUT_LENGTH];
-  char buffer[MAX_STRING_LENGTH];
-  char buffer2[MAX_STRING_LENGTH];
-  int level;
-  int item=-1;
-  int count=0;
- 
-  bool type_found=FALSE; 
-  bool char_corpse=FALSE;
-  bool room_corpse=FALSE;
-  
-  const char *tan_types[]={
-    "leggings",
-    "sleeves",
-    "helm",
-    "gauntlets",
-    "boots",
-    "hauberk",
-    "shield",
-    "whip",
-    "\n"
-  };
+    obj_data *obj, *corpse;
+    char name[MAX_INPUT_LENGTH];
+    char buffer[MAX_STRING_LENGTH];
+    char buffer2[MAX_STRING_LENGTH];
+    int level;
+    struct tan_type_t {
+	const char*	name;
+	int		vnum;
+    };
+    const tan_type_t tan_types[]=
+    {
+	{ "leggings",	OBJ_TANNED_LEGGINGS },
+	{ "sleeves",	OBJ_TANNED_SLEEVES },
+	{ "helm",	OBJ_TANNED_HELM },
+	{ "gauntlets",	OBJ_TANNED_GAUNTLETS },
+	{ "boots",	OBJ_TANNED_BOOTS },
+	{ "hauberk",	OBJ_TANNED_HAUBERK },
+	{ "shield",	OBJ_TANNED_SHIELD },
+	{ "whip",	OBJ_TANNED_WHIP },
+	{ "backpack",	OBJ_TANNED_BACKPACK },
+	{ "bracer",	OBJ_TANNED_BRACER },
+	{ "gorget",	OBJ_TANNED_GORGET },
+	{ NULL }
+    };
+    const tan_type_t* type;
 
-  if (!can_do(ch, SKILL_TAN, FALSE))
-    return;
+    if(!can_do(ch, SKILL_TAN, FALSE))
+	return;
 
-  only_argument(argument,name);
-  if (!name) {
-    send_to_char("Tan what?\n\r",ch);
-    return;
-  }
-  
-  while (!type_found && (count<8)) {
-    if (!strcmp(name,tan_types[count])) {
-      type_found=TRUE;
-      item=count;
-    } else
-      count++;
-  }
-  
-  if (item==-1) {
-    send_to_char("The following are your choices:\n\r",ch);
-    send_to_char("leggings, sleeves, helm, gauntlets, boots, hauberk, shield, or whip\n\r",ch);
-    return;
-  }
-  
-  /*search room*/
-  corpse=get_obj_in_list_vis(ch,"corpse",(real_roomp(ch->in_room)->contents));
-  if (corpse)
-    room_corpse=TRUE;
-  else {
-    /* search char */
-    corpse=get_obj_in_list_vis(ch,"corpse",ch->carrying);
-    if (!corpse) {
-      send_to_char("You need a corpse to tan hides, bub.\n\r",ch);
-      return;
-    }
-    char_corpse=TRUE;
-  }
-  
-  sprintf(buffer ,"a %s made out of %s hide",tan_types[item],
-	  OBJ_SHORT(corpse)+14);
-  sprintf(buffer2,"A %s made of %s hide is lying on the ground.",
-	  tan_types[item],OBJ_SHORT(corpse)+14);
-  
-  ObjFromCorpse(corpse);	/* loot the corpse 920306 - DWB */
-  
-  if (number(1,101) > ch->skills[SKILL_TAN].learned) {
-    charge_mana(ch, SKILL_TAN, FALSE);
-    LearnFromMistake(ch, SKILL_TAN, 0);
-    send_to_char("You botch the effort miserably.\n\r",ch);
-  } else {
-    charge_mana(ch, SKILL_TAN, TRUE);
-    level = GET_MAX_LEVEL(ch) / 5 + dice(1,4) + 1;
-  
-    item += OBJ_FIRST_TANNING;
-    obj=make_object(item,VIRTUAL);
-    if(!obj) {
-	send_to_char("Error occurred in tan.\n", ch);
+    only_argument(argument,name);
+    if(!name) 
+    {
+	send_to_char("Tan what?\n\r",ch);
 	return;
     }
-    obj->cost_per_day = level*100;
-    if (item==OBJ_TANNED_WHIP) {
-        obj->value[1]=3;
-        obj->value[2]=min(( (int) (level/2)-2),4);
-    } else {
-	obj->value[0]=level;
-	obj->value[1]=level;
+  
+    for(type = tan_types ; type->name ; ++type)
+	if(!strcmp(name, type->name))
+	    break;
+  
+    if(!type->name) 
+    {
+	send_to_char("The following are your choices:\n\r", ch);
+	for(type = tan_types ; type->name ; ++type)
+	    print_ch(ch, "\t%s\n\r", type->name);
+	return;
     }
-    
-    ss_free(obj->short_description);
-    obj->short_description=ss_make(buffer);
-    ss_free(obj->action_description);
-    obj->action_description=ss_make(buffer);
-    ss_free(obj->description);
-    obj->description=ss_make(buffer2);
-    obj->level = GET_MAX_LEVEL(ch) - 10;
-    if(obj->level <= 0)
-	obj->level = 1;
+  
+    /*search room*/
+    if((corpse=get_obj_in_list_vis(ch, "corpse", real_roomp(ch->in_room)->contents)))
+	;
+    else if(!(corpse = get_obj_in_list_vis(ch, "corpse", ch->carrying)))
+    {
+	send_to_char("You need a corpse to tan hides, bub.\n\r",ch);
+	return;
+    }
+  
+    sprintf(buffer, "a %s made out of %s hide", type->name, OBJ_SHORT(corpse)+14);
+    sprintf(buffer2, "A %s made of %s hide is lying on the ground.", 
+	    type->name, OBJ_SHORT(corpse)+14);
+  
+    ObjFromCorpse(corpse);	/* loot the corpse 920306 - DWB */
+  
+    if(number(1,101) > ch->skills[SKILL_TAN].learned) 
+    {
+	charge_mana(ch, SKILL_TAN, FALSE);
+	LearnFromMistake(ch, SKILL_TAN, 0);
+	send_to_char("You botch the effort miserably.\n\r",ch);
+    }
+    else 
+    {
+	charge_mana(ch, SKILL_TAN, TRUE);
+	level = GET_MAX_LEVEL(ch) / 5 + dice(1,4) + 1;
+  
+	if(!(obj = make_object(type->vnum, VIRTUAL)))
+	{
+	    send_to_char("Error occurred in tan.\n", ch);
+	    return;
+	}
 
-    obj_to_char(obj,ch);
-    act("$n carefully crafts $p out of flesh.", TRUE, ch, obj, 0, TO_ROOM);
-    act("You ply your trade, and the result is $p.", TRUE, ch, obj, 0, TO_CHAR);
-  }
-  if(!IS_IMMORTAL(ch))
-    WAIT_STATE(ch,PULSE_VIOLENCE*4);
+	obj->cost_per_day = level * 100;
+	switch(type->vnum)
+	{
+	case OBJ_TANNED_WHIP:
+	    obj->value[1]=3;
+	    obj->value[2]=min(((int) (level/2) - 2), 4);
+	    break;
+
+	case OBJ_TANNED_BACKPACK:
+	    break;
+
+	default:
+	    obj->value[0]=level;
+	    obj->value[1]=level;
+	    break;
+	}
+    
+	ss_free(obj->short_description);
+	obj->short_description=ss_make(buffer);
+	ss_free(obj->action_description);
+	obj->action_description=ss_make(buffer);
+	ss_free(obj->description);
+	obj->description=ss_make(buffer2);
+	obj->level = GET_MAX_LEVEL(ch) - 10;
+	if(obj->level <= 0)
+	    obj->level = 1;
+
+	obj_to_char(obj,ch);
+	act("$n carefully crafts $p out of flesh.", TRUE, ch, obj, 0, TO_ROOM);
+	act("You ply your trade, and the result is $p.", TRUE, ch, obj, 0, TO_CHAR);
+    }
+
+    if(!IS_IMMORTAL(ch))
+	WAIT_STATE(ch,PULSE_VIOLENCE*4);
 }
 

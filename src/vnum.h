@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/19 03:41:10 $
-*  $Revision: 1.24 $
+*  $Date: 1998/11/18 20:42:26 $
+*  $Revision: 1.25 $
 */
 
 #ifndef VNUM_H
@@ -191,8 +191,18 @@
 #define	OBJ_POTION_STR		450
 #define	OBJ_POTION_REFR		451
 
-#define	OBJ_FIRST_TANNING	436
+#define OBJ_TANNED_LEGGINGS	436
+#define OBJ_TANNED_SLEEVES	437
+#define OBJ_TANNED_HELM		438
+#define OBJ_TANNED_GAUNTLETS	439
+#define OBJ_TANNED_BOOTS	440
+#define OBJ_TANNED_HAUBERK	441
+#define OBJ_TANNED_SHIELD	442
 #define	OBJ_TANNED_WHIP		443
+#define OBJ_TANNED_BACKPACK	505
+#define OBJ_TANNED_BRACER	506
+#define OBJ_TANNED_GORGET	507
+
 #define	OBJ_RATION		485
 #define	OBJ_ARROW		454
 #define	OBJ_BOW			452
