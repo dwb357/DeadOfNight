@@ -1925,8 +1925,8 @@ level, and your dexterity.
        you are successful or not.
 #
 "TRACK"
-Type:   warrior/thief/paladin/ranger
-Level:  15/10/15/10
+Type:   warrior/thief/paladin/ranger/druid
+Level:  15/10/15/10/18
 Syntax: track <target>
 
   This will let you track down a player or mobile that is in the area.
@@ -1942,7 +1942,7 @@ See Also: MINOR TRACK, MAJOR TRACK
 "MINOR TRACK"
 Type:   mage/druid
 Level:  17/18
-Syntax: cas 'minor tr' <target>
+Syntax: cas 'minor tr'
 
   Through magical means, it is possible to enhance tracking abilities
 and seek out mobs or players.
@@ -1956,7 +1956,7 @@ See Also: TRACK
 "MAJOR TRACK"
 Type:   mage/druid
 Level:  37/38
-Syntax: cas 'major tr' <target>
+Syntax: cas 'major tr'
 
   Through magical means, it is possible to enhance tracking abilities
 and seek out mobs or players.  This is a more powerful version of the
