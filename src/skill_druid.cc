@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:50 $
-*  $Revision: 1.18 $
+*  $Date: 2002/05/07 09:41:53 $
+*  $Revision: 1.19 $
 */
 #include "config.h"
 
@@ -186,8 +186,7 @@ void do_tan(COMMAND_ARGS) {
     }
 
     snprintf(buffer, sizeof(buffer), "a %s made out of %s hide", type->name, OBJ_SHORT(corpse)+14);
-    snprintf(buffer2, sizeof(buffer2), "A %s made of %s hide is lying on
-the ground.\n\r",
+    snprintf(buffer2, sizeof(buffer2), "A %s made of %s hide is lying on the ground.\n\r",
              type->name, OBJ_SHORT(corpse)+14);
 
     ObjFromCorpse(corpse);	/* loot the corpse 920306 - DWB */
