@@ -16,5 +16,6 @@ create CGuild
 	master	"Henry"
 	sponsor	"Stormy"
 	entry	30
+	abbrev	"SOL"
 end
 
