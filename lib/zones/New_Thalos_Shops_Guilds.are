@@ -4206,10 +4206,10 @@ G 3     1751     999          ; a side of beef
 G 4     1750     999          ; a leg of lamb
 M 0     1711     27     1832    ; the vulture
 M 0     1737     1     1832    ; Elvira
-G 1     1694     999          ; Travel berry
-G 2     1755     999          ; a dark blue potion
-G 3     1754     999          ; a deep-green potion
-G 4     1753     999          ; a glowing blue vial
+G 1     1694     100          ; Travel berry
+G 2     1755     100          ; a dark blue potion
+G 3     1754     100          ; a deep-green potion
+G 4     1753     100          ; a glowing blue vial
 L 0     1754     100          ; hard limit on deep-green potions
 M 0     1711     27     1833    ; the vulture
 M 0     1694     14     1833    ; the bodyguard
