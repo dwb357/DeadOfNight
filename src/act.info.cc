@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/06 20:45:05 $
-*  $Revision: 1.134 $
+*  $Date: 1999/06/06 23:14:55 $
+*  $Revision: 1.135 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2385,7 +2385,7 @@ void do_levels(char_data *ch, char *argument, int cmd)
     string_block	sb;
     int			scale;
     
-    if (IS_NPC(ch))
+    if (!IS_PC(ch))
     {
 	send_to_char("You ain't nothin' but a hound-dog.\n\r", ch);
 	return;
