@@ -2244,7 +2244,7 @@ Since you don't fit in either category, the captain has decided to slay you.
 8 8 1
 #OBJECTS
 #6750
-potion white cure poison~
+potion white~
 a white potion~
 A small white potion rests here.
 ~
@@ -2292,7 +2292,7 @@ your eyes fall upon a large mound of coins
 1 30000 0
 #6755
 key warehouse~
-warehouse key~
+a warehouse key~
 A large, chunky looking key lies here.
 ~
 ~
@@ -2301,7 +2301,7 @@ A large, chunky looking key lies here.
 1 1 -1
 #6756
 key chinese~
-chinese quarters key~
+a chinese quarters key~
 A key with Chinese inscriptions on it lies here.
 ~
 ~
@@ -2310,7 +2310,7 @@ A key with Chinese inscriptions on it lies here.
 1 1 -1
 #6757
 key~
-A vault key~
+a vault key~
 A complicated looking key is buried here in the dust.
 ~
 ~
@@ -2319,7 +2319,7 @@ A complicated looking key is buried here in the dust.
 1 1 -1
 #6758
 kris iron~
-iron kris~
+an iron kris~
 A wavy bladed weapon lies here, glinting in the sunlight.
 ~
 ~
@@ -2327,8 +2327,8 @@ A wavy bladed weapon lies here, glinting in the sunlight.
 0 2 4 1
 5 300 50
 #6759
-bitter herb potion~
-bitter herb potion~
+potion bitter herb~
+a bitter herb potion~
 A bitter smelling vial lies here.
 ~
 ~
@@ -2336,8 +2336,8 @@ A bitter smelling vial lies here.
 10 39 -1 -1
 1 500 500
 #6760
-carrot orange potion juice~
-carrot juice~
+potion orange carrot~
+a carrot juice~
 A murky orange potion has been carelessly dropped here.
 ~
 ~
@@ -2345,8 +2345,8 @@ A murky orange potion has been carelessly dropped here.
 15 94 -1 -1
 1 500 1000
 #6761
-bird nest soup potion~
-birds nest soup~
+potion bird nest soup~
+a birds nest soup~
 A bowl of soup made from swallow's nests lies here.
 ~
 ~
@@ -2355,7 +2355,7 @@ A bowl of soup made from swallow's nests lies here.
 1 500 2000
 #6762
 steel longsword sword~
-steel longsword~
+a steel longsword~
 A steel longsword lies here glinting in the sunlight.
 ~
 ~
@@ -2366,7 +2366,7 @@ A
 40 1
 #6763
 steel plate breast~
-steel breast plate~
+a steel breast plate~
 A glinting piece of steel lies here, slowly getting dirty
 ~
 ~
@@ -2377,7 +2377,7 @@ A
 40 1
 #6764
 sash yellow~
-yellow sash~
+a yellow sash~
 A strip of yellow cloth lies trampled into the dirt.
 ~
 ~
@@ -2388,7 +2388,7 @@ A
 9 10
 #6765
 grey elven robe~
-grey elven robe~
+a grey elven robe~
 A grey, intricately woven piece of cloth lies here.
 ~
 ~
@@ -2399,7 +2399,7 @@ A
 40 1
 #6766
 red sash~
-red sash~
+a red sash~
 A red strip of cloth lies here, slowly getting muddied.
 ~
 ~
@@ -2410,7 +2410,7 @@ A
 3 2
 #6767
 blue sash~
-blue sash~
+a blue sash~
 A glorious strip of blue cloth is slowly being dirtied here.
 ~
 ~
@@ -2421,7 +2421,7 @@ A
 26 32
 #6768
 temang sari kris~
-Temang Sari~
+the Temang Sari~
 The legendary Temang Sari lies here on the ground.
 ~
 ~
@@ -2434,7 +2434,7 @@ A
 40 2
 #6769
 silver chain mail~
-silver chain mail~
+some silver chain mail~
 Some finely interwoven silver links lie here tarnishing away.
 ~
 ~
@@ -2445,7 +2445,7 @@ A
 2 1
 #6770
 palace key~
-Palace key~
+the Palace key~
 The key to the Soukn palace lies here.
 ~
 ~
@@ -2454,7 +2454,7 @@ The key to the Soukn palace lies here.
 1 1 -1
 #6771
 boots levitation~
-boots of levitation~
+some boots of levitation~
 Some strange boots are hovering above the groun here.
 ~
 ~
@@ -2476,7 +2476,7 @@ A
 40 3
 #6773
 helm sight~
-helm of sight~
+a helm of sight~
 A conspicuos helm lies here.
 ~
 ~
@@ -2541,7 +2541,7 @@ a pair of metal sleeves is lying here.
 8 500 70
 #6780
 shield blue iron~
-blue-tinted iron shield~
+a blue-tinted iron shield~
 A large, blue-tinted iron shield has been left here.
 ~
 ~

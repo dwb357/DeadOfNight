@@ -1109,7 +1109,7 @@ L
 40
 #435
 ring hero~
-Hero's ring~
+a Hero's ring~
 The ring of hero's lies here.
 ~
 ~
@@ -1132,7 +1132,7 @@ P
 obj_hero_ring
 #436
 leggings leather druid~
-druid leather leggings~
+some druid leather leggings~
 A fine pair of leather leggings.
 ~
 ~
@@ -1141,7 +1141,7 @@ A fine pair of leather leggings.
 5 500 100
 #437
 sleeves leather druid~
-druid leather sleeves~
+some druid leather sleeves~
 A fine pair of leather sleeves.
 ~
 ~
@@ -1159,7 +1159,7 @@ A fine leather helm.
 5 500 100
 #439
 gauntlets leather druid~
-druid leather gauntlets~
+some druid leather gauntlets~
 A fine pair of leather gauntlets.
 ~
 ~
@@ -1168,7 +1168,7 @@ A fine pair of leather gauntlets.
 5 500 100
 #440
 boots leather druid~
-druid leather boots~
+some druid leather boots~
 A fine pair of leather boots.
 ~
 ~

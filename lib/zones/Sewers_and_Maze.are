@@ -4230,7 +4230,7 @@ the size of your head looking very nasty.
 8 8 1
 #OBJECTS
 #2756
-potion white cure poison~
+potion white~
 a white potion~
 A small white potion rests here.
 ~
@@ -4309,7 +4309,7 @@ A
 A
 17 -10
 #2763
-potion blue~
+potion neon blue~
 an neon blue potion~
 A neon blue potion stands on the floor.
 ~

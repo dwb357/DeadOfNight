@@ -2942,7 +2942,7 @@ fun to stare at like this.  People are looking at you.
 #OBJECTS
 #3900
 bag holding~
-a Bag of Holding~
+a bag of holding~
 a Large bag lies here at your feet.
 ~
 ~
@@ -3070,7 +3070,7 @@ A large round shield has been left here.
 10 100 8
 #3914
 silver key~
-The silver key~
+the silver key~
 The silver key lies here shining brightly.
 ~
 ~
@@ -3087,8 +3087,8 @@ A silver chest stands in the middle of the room.
 100 15 3914 0
 18 100 3000
 #3916
-Giant Bronze Key~
-A giant bronze key~
+giant bronze key~
+a giant bronze key~
 A very large bronze key lies on the ground here.
 ~
 ~
@@ -3096,8 +3096,8 @@ A very large bronze key lies on the ground here.
 0 0 0 0
 10 0 -1
 #3917
-Giant Key Chain~
-A ring of giant keys~
+giant key chain~
+a ring of giant keys~
 A large ring of giant key lies on the ground here.
 ~
 ~
@@ -3105,8 +3105,8 @@ A large ring of giant key lies on the ground here.
 0 0 0 0
 20 0 -1
 #3918
-Bone Key~
-A large bone shaped into a strange key~
+bone key~
+a large bone shaped into a strange key~
 A bone shaped into a key lies on the ground.
 ~
 ~
@@ -3114,8 +3114,8 @@ A bone shaped into a key lies on the ground.
 0 0 0 0
 2 0 -1
 #3919
-Giant Club~
-The Giant Club~
+giant club~
+the giant club~
 A giant's club lies here.
 ~
 ~
@@ -3123,8 +3123,8 @@ A giant's club lies here.
 0 2 6 7
 30 800 200
 #3920
-Giant Two Handed Sword~
-A giant two handed sword~
+giant two handed sword~
+a giant two handed sword~
 A very large two handed sword lies here.
 ~
 ~
@@ -3134,8 +3134,8 @@ A very large two handed sword lies here.
 A
 40 2
 #3921
-Giant Hide Armor~
-A giant's hide armor~
+giant hide armor~
+a giant's hide armor~
 A large hide from some type of large creature is lying in a pile here.
 ~
 ~
@@ -3143,8 +3143,8 @@ A large hide from some type of large creature is lying in a pile here.
 6 6 0 0
 25 500 250
 #3922
-Blue Dragon Scale shirt~
-A Shirt of Blue Dragon Scale Armor~
+blue dragon scale shirt~
+a shirt of blue dragon scale armor~
 A shirt made of blue dragon scales lies here.
 ~
 ~
@@ -3158,8 +3158,8 @@ A
 A
 1 4
 #3923
-Ring of Protection~
-A ring of protection~
+ring protection~
+a ring of protection~
 A small gold ring lies here.
 ~
 ~
@@ -3171,8 +3171,8 @@ A
 A
 25 -4
 #3924
-Cloak of Protection~
-A Cloak of Protection~
+cloak protection~
+a cloak of protection~
 A grey cloak lies in a pile on the ground here.
 ~
 ~
@@ -3184,8 +3184,8 @@ A
 A
 25 -2
 #3925
-Dwarven Hammer~
-A Dwarven Hammer~
+dwarven hammer~
+a dwarven hammer~
 A large hammer sits on the floor here.
 ~
 ~

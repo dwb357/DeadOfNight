@@ -1613,7 +1613,7 @@ A
 40 1
 #4252
 battle axe~
-A battle axe~
+a battle axe~
 A battle axe rests here
 ~
 ~
@@ -1621,7 +1621,7 @@ A battle axe rests here
 0 1 10 5
 10 500 1
 #4253
-potion white cure poison~
+potion white~
 a white potion~
 A small white potion rests here.
 ~
@@ -1696,7 +1696,7 @@ A small mushroom is here.
 1 9 3
 #4261
 gloves swordsman~
-swordsman's gloves~
+some swordsman's gloves~
 Some gloves is here.  They look like the right kind of equipment to use
 when fighting.
 ~

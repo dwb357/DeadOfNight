@@ -1370,18 +1370,18 @@ A short sword lies here.
 A
 40 1
 #6901
-potion efervecent~
-an efervecent potion~
-an efervecent potion is bubbling away here
+potion goldenrod~
+a goldenrod potion~
+A goldenrod potion is half covered in dirt.
 ~
 ~
 10 64 1 0
 16 19 19 -1
 2 1000 550
 #6902
-white milky potion~
+potion milky white~
 a milky white potion~
-a milky white potion is here
+A milky white potion sits on the ground.
 ~
 ~
 10 0 1 0
@@ -1493,7 +1493,7 @@ A beer barrel has been left here.
 65 300 10
 #6913
 bread~
-a bread~
+a loaf of bread~
 A loaf of bread has been left here.
 ~
 ~
@@ -1520,7 +1520,7 @@ A bronze breast plate is lying on the ground.
 29 550 75
 #6916
 potion yellow~
-a yellow potion of see invisible~
+a yellow potion~
 A small yellow potion has carelessly been left here.
 ~
 ~
@@ -1528,7 +1528,7 @@ A small yellow potion has carelessly been left here.
 12 19 -1 -1
 1 600 350
 #6917
-potion white cure poison~
+potion white~
 a white potion~
 A small white potion rests here.
 ~
@@ -1600,7 +1600,7 @@ A cup has been set here.
 16 16 0 0
 1 2 1
 #6925
-potion green~
+potion green deep~
 a deep-green potion~
 a deep-green potion lies here.
 ~

@@ -3017,8 +3017,8 @@ P
 shop_keeper
 #OBJECTS
 #3700
-potion invisibility~
-Potion of Invisibility~
+potion clear~
+a clear potion~
 A clear potion lies here.
 ~
 ~
@@ -3028,8 +3028,8 @@ A clear potion lies here.
 L
 1
 #3701
-potion detect invis~
-Potion of Detect Invisibility~
+potion pale yellow~
+a pale yellow potion~
 A potion is here, looking like it used to be yellow.
 ~
 ~
@@ -3040,7 +3040,7 @@ L
 1
 #3702
 potion healing~
-Potion of Healing~
+a Potion of Healing~
 A vial with an international white and red label is here.
 ~
 ~
@@ -3051,7 +3051,7 @@ L
 1
 #3703
 loaf bread~
-A small loaf of bread~
+a loaf of bread~
 A small loaf of bread looks delicious on the ground.
 ~
 ~
@@ -3062,7 +3062,7 @@ L
 1
 #3704
 apple~
-An apple~
+an apple~
 It's big, it's red, it's delicious and it's an apple.
 ~
 ~
@@ -3106,7 +3106,7 @@ L
 1
 #3708
 bronze leggings~
-bronze leggings~
+some bronze leggings~
 Bright shiny bronze leggings lie here.
 ~
 ~
@@ -3117,7 +3117,7 @@ L
 1
 #3709
 bronze arms~
-bronze arms~
+some bronze arms~
 Bright shiny bronze arms lie here.
 ~
 ~
@@ -3139,7 +3139,7 @@ L
 1
 #3711
 bronze plate~
-bronze plate~
+the bronze plate~
 Bright shiny bronze plate lies here.
 ~
 ~
@@ -3150,7 +3150,7 @@ L
 1
 #3712
 scroll recall~
-A scroll of recall~
+a scroll of recall~
 A scroll of recall is here on the ground.
 ~
 ~
@@ -3161,7 +3161,7 @@ L
 1
 #3713
 scroll identify~
-A scroll of identify~
+a scroll of identify~
 A scroll of identify is here on the ground.
 ~
 ~
@@ -3172,7 +3172,7 @@ L
 1
 #3714
 scroll blank~
-A blank scroll~
+a blank scroll~
 A blank scroll is here on the ground.
 ~
 ~
@@ -3183,7 +3183,7 @@ L
 1
 #3715
 pen~
-A pen~
+a pen~
 A pen is here.
 ~
 ~
@@ -3194,7 +3194,7 @@ L
 1
 #3716
 leather leggings~
-leather leggings~
+some leather leggings~
 Soft, supple leather leggings lie here.
 ~
 ~
@@ -3205,7 +3205,7 @@ L
 1
 #3717
 leather sleeves~
-leather sleeves~
+some leather sleeves~
 Soft, supple leather sleeves lie here.
 ~
 ~
@@ -3216,7 +3216,7 @@ L
 1
 #3718
 leather jerkin~
-leather jerkin~
+a leather jerkin~
 A soft, supple leather jerkin lies here.
 ~
 ~
@@ -3238,7 +3238,7 @@ L
 1
 #3720
 ale mug~
-A mug~
+a mug~
 A mug of ale sits all alone.
 ~
 ~
@@ -3249,7 +3249,7 @@ L
 1
 #3721
 beer mug~
-A mug~
+a mug~
 A mug of beer is here, looking for Spuds.
 ~
 ~
@@ -3260,7 +3260,7 @@ L
 1
 #3722
 firebreather mug~
-A mug~
+a mug~
 A mug of noxious boiling brew is here.
 ~
 ~
@@ -3271,7 +3271,7 @@ L
 1
 #3723
 wine barrel~
-A barrel~
+a barrel~
 A large oaken barrel sits on the floor.
 ~
 ~
@@ -3282,7 +3282,7 @@ L
 1
 #3724
 fountain~
-The fountain~
+the fountain~
 A beautiful fountain splashes away here.
 ~
 ~
@@ -3295,7 +3295,7 @@ L
 1
 #3725
 whiskey shot~
-A shot~
+a shot~
 A shot of whiskey.
 ~
 ~

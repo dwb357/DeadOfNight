@@ -955,7 +955,7 @@ They scurry into the shadows and attack en-masse.
 #OBJECTS
 #2294
 stone key~
-A stone key~
+a stone key~
 a roughly hewn stone key lies in the dust here
 ~
 ~
@@ -964,7 +964,7 @@ a roughly hewn stone key lies in the dust here
 1 1000 -1
 #2295
 glowing key~
-A glowing key~
+a glowing key~
 a glowing key emits a strange light
 ~
 ~
@@ -1013,7 +1013,7 @@ A
 18 -1
 #2300
 akinra medallion~
-The medallion of Akinra~
+the medallion of Akinra~
 the ancient medallion of Akinra has been removed from his neck
 ~
 ~
@@ -1052,7 +1052,7 @@ A
 19 -3
 #2303
 coffin inner sarcophagus~
-The inner sarcophagus~
+the inner sarcophagus~
 a smaller duplicate of the outer sarcophagus lie here
 ~
 ~
@@ -1065,7 +1065,7 @@ Looking at Akinra's final resting place you see a small emerald lock.
 ~
 #2304
 coffin outer sarcophagus~
-The outer sarcophagus~
+the outer sarcophagus~
 Resting here you see a huge coffin with the image of the great Akinra.
 ~
 ~

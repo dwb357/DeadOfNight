@@ -607,7 +607,7 @@ firecaster
 #OBJECTS
 #5700
 key black~
-A Black Key~
+a black key~
 A Black Key is lying here.
 ~
 ~
@@ -616,7 +616,7 @@ A Black Key is lying here.
 1 0 -1
 #5701
 key white~
-A white key~
+a white key~
 A white key is lying here.
 ~
 ~
@@ -625,7 +625,7 @@ A white key is lying here.
 1 0 -1
 #5702
 rusty shield~
-A Rusty Shield~
+a rusty shield~
 A Rusty Shield is here.
 ~
 ~
@@ -638,7 +638,7 @@ A
 25 -1
 #5703
 girdle silver~
-A Silver Girdle~
+a silver girdle~
 A Silvery strip of cloth is lying here.
 ~
 ~
@@ -651,7 +651,7 @@ A
 19 1
 #5704
 helm bowl~
-A wooden helm~
+a wooden helm~
 A wooden bowl is lying here.
 ~
 ~
@@ -664,7 +664,7 @@ A
 3 2
 #5705
 carved key~
-A carved key~
+a carved key~
 A carved key is lying here.
 ~
 ~
@@ -673,7 +673,7 @@ A carved key is lying here.
 1 1 -1
 #5706
 moonblade sword~
-The moonblade~
+the moonblade~
 The Moonblade is lying here.
 ~
 ~

@@ -1580,7 +1580,7 @@ F
 #OBJECTS
 #7600
 solarian key tiny~
-The Solarian Key~
+the Solarian Key~
 A tiny key is here on the ground.
 ~
 ~
@@ -1589,7 +1589,7 @@ A tiny key is here on the ground.
 0 1 1
 #7601
 fountain~
-fountain~
+a fountain~
   There's an ornate marble fountain here.
 ~
 ~
@@ -1736,7 +1736,7 @@ L
 20
 #7612
 loaf bread~
-A loaf of bread~
+a loaf of bread~
 A loaf of bread sits here.
 ~
 ~
@@ -1747,7 +1747,7 @@ L
 1
 #7613
 seed cake~
-A seed cake~
+a seed cake~
 A tasty seed cake has been left here.
 ~
 ~
@@ -1758,7 +1758,7 @@ L
 1
 #7614
 danish pastry~
-A danish pastry~
+a danish pastry~
 A small danish pastry sits here.
 ~
 ~
@@ -1768,8 +1768,8 @@ A small danish pastry sits here.
 L
 1
 #7615
-healing potion~
-A Potion of Healing~
+potion healing~
+a potion of healing~
 A vial with an international white and red label is here.
 ~
 ~
@@ -1780,7 +1780,7 @@ L
 1
 #7616
 staff purple black~
-A purple and black staff~
+a purple and black staff~
 A purple and black staff has been carelessly left here.
 ~
 ~
@@ -1793,7 +1793,7 @@ L
 15
 #7617
 scroll recall~
-A scroll of recall~
+a scroll of recall~
 A scroll of recall is here on the ground.
 ~
 ~
@@ -1826,7 +1826,7 @@ P
 board
 #7620
 silky grey gloves~
-silky grey gloves~
+some silky grey gloves~
 A pair of silky grey gloves is on the ground. 
 ~
 ~
@@ -1841,7 +1841,7 @@ L
 20
 #7621
 pint beer ~
-A Frosty Pint~
+a frosty pint~
 You see a pint of dark beer.
 ~
 ~
@@ -1855,7 +1855,7 @@ face in the foam with your finger.
 ~
 #7622
 shot glass whiskey~
-A crystal shot glass~
+a crystal shot glass~
 A lovely shot glass with amber liquid sits on the bar.
 ~
 ~

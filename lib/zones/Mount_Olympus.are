@@ -536,7 +536,7 @@ generic_thief
 #OBJECTS
 #6600
 shield zeus aegis~
-Huge Shield~
+a huge shield~
 Aegis lies here.
 ~
 ~
@@ -549,7 +549,7 @@ A
 17 -50
 #6601
 mirror silver~
-Silver mirror~
+a silver mirror~
 A shining mirror has been left here.
 ~
 ~
@@ -562,7 +562,7 @@ A
 25 -3
 #6602
 necklace~
-plain necklace~
+a plain necklace~
 A pile of beads is lying here.
 ~
 ~
@@ -575,7 +575,7 @@ A
 40 2
 #6603
 sword flaming~
-A flaming sword~
+a flaming sword~
 A fiery hot blade is floating here.
 ~
 ~
@@ -588,7 +588,7 @@ A
 27 2
 #6604
 helm battle~
-A battle helm~
+a battle helm~
 A runed helm made for battle lies here.
 ~
 ~
@@ -601,7 +601,7 @@ A
 1 2
 #6605
 spear athena~
-spear~
+a spear~
 Athena's spear has been left here.
 ~
 ~
@@ -612,8 +612,8 @@ A
 40 2
 #6606
 key god~
-key~
-key of the Gods.
+a key~
+Key of the god's.
 ~
 ~
 18 0 1 0
@@ -621,7 +621,7 @@ key of the Gods.
 1 0 -1
 #6607
 sandals old~
-old sandals~
+a pair of old sandals~
 A pair of old sandals have been discarded here.
 ~
 ~

@@ -1112,7 +1112,8 @@ What did you expect? It's spores galore!
 #2350
 treasure coins gold shire~
 a small treasure~
-A small treasure
+A small treasure has been forgotten.
+
 ~
 ~
 20 0 1 0
@@ -1121,7 +1122,8 @@ A small treasure
 #2351
 scroll old~
 an old scroll~
-an old scroll has been left here
+An old scroll has been left here.
+
 ~
 ~
 2 0 1 0
@@ -1129,7 +1131,7 @@ an old scroll has been left here
 2 500 100
 #2352
 cairn fountain dru~
-A cairn~
+a cairn~
 A stone cairn sits here.
 ~
 ~
@@ -1140,8 +1142,9 @@ P
 Fountain
 #2353
 tunic oak~
-An oak leaf tunic~
-A tunic made from oak leaves lies in the grass.~~
+an oak leaf tunic~
+A tunic made of oak leaves has been left here.
+~
 
 ~
 9 321 9 223
@@ -1157,7 +1160,7 @@ A
 40 5
 #2354
 whip leather~
-A leather whip~
+a leather whip~
 A leather whip lies in the dirt here.
 ~
 ~
@@ -1170,7 +1173,7 @@ A
 1 2
 #2355
 fountain~
-A fountain~
+a fountain~
 A large fountain sits in the center of the garden.
 ~
 ~
@@ -1181,7 +1184,7 @@ P
 Fountain
 #2356
 treasure gold dru~
-A pile of gold~
+a pile of gold~
 A sack of gold sits in the corner gathering dust.
 ~
 ~
@@ -1207,16 +1210,16 @@ A curved desk sits here.
 100 13 2364 0
 0 0 0
 #2359
-potion mana~
-a potion of mana and other good things~
-a potion of mana and other good things has been left here.
+potion ochre~
+an ochre potion~
+An ochre potion is on the ground.
 ~
 ~
 10 0 1 0
 50 100 -1 -1
 1 25 25
 #2360
-grey potion~
+potion grey~
 a grey potion~
 A grey potion has been placed here.
 ~
@@ -1246,7 +1249,7 @@ A lantern made of woven moonbeams lies here.
 1 10 60
 #2363
 black onyx stone~
-A Black Onyx Stone~
+a black onyx stone~
 A black onyx stone lies here.
 ~
 ~
@@ -1259,7 +1262,7 @@ A
 12 10
 #2364
 key ebony~
-An engraved ebony key~
+an engraved ebony key~
 A small, engraved ebony key is here.~
 ~
 18 0 16385 0

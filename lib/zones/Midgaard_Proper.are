@@ -1362,7 +1362,7 @@ generic_paladin
 #OBJECTS
 #1204
 bow crossbow compression~
-high compression crossbow~
+a high compression crossbow~
 A nice crossbow lies discarded in the dust.
 ~
 ~
@@ -1375,7 +1375,7 @@ L
 10
 #1205
 quiver holder~
-A quiver of holding~
+a quiver of holding~
 A quiver of arrows lies discarded here.
 ~
 ~
@@ -1386,7 +1386,7 @@ L
 10
 #1206
 arrow precision~
-An arrow of precision~
+an arrow of precision~
 A very sharp arrow is stuck in the ground here.
 ~
 ~
@@ -1397,7 +1397,7 @@ L
 10
 #1207
 dagger throw~
-A dagger of throwing~
+a dagger of throwing~
 A small dagger lays almost hidden on the ground.
 ~
 ~
@@ -1408,7 +1408,7 @@ L
 10
 #1208
 arrow feathered feather~
-A feathered arrow~
+a feathered arrow~
 An arrow with tattered feathers is stuck in the ground here.
 ~
 ~
@@ -1419,7 +1419,7 @@ L
 10
 #1209
 fountain midgaard drink~
-A fountain~
+a fountain~
 A large fountain is here, gurgling out an endless stream of water
 ~
 ~
@@ -1476,7 +1476,7 @@ L
 1
 #1214
 bread~
-a bread~
+a loaf of bread~
 A loaf of bread has been left here.
 ~
 ~
@@ -1652,7 +1652,7 @@ L
 1
 #1230
 potion yellow~
-a yellow potion of see invisible~
+a yellow potion~
 A small yellow potion has carelessly been left here.
 ~
 ~
@@ -1684,7 +1684,7 @@ A staff has carelessly been left here.
 L
 1
 #1233
-potion white cure poison~
+potion white~
 a white potion~
 A small white potion rests here.
 ~
@@ -1861,7 +1861,7 @@ L
 1
 #1249
 grand plan book binder~
-A big binder~
+a big binder~
 A big binder is here on the ground.  The cover reads, "Mulac's Grand Plan"~
 use~
 16 167772177 16385 0

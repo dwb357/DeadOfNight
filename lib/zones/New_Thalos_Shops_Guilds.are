@@ -3717,7 +3717,7 @@ L
 30
 #1695
 bread~
-a bread~
+a load of bread~
 A loaf of bread has been left here.
 ~
 ~
@@ -3766,7 +3766,7 @@ A cup has been set here.
 1 2 1
 #1701
 city key~
-The Key to the City of New Thalos~
+the key to the City of New Thalos~
 The heavy city key lies here in the dust
 ~
 ~
@@ -4346,9 +4346,9 @@ a whole skinned chicken lies here.
 L
 1
 #1753
-glowing vial blue~
-a glowing blue vial~
-a glowing blue vial lies here.
+potion glowing blue~
+a glowing blue potion~
+A glowing blue potion lies here.
 ~
 ~
 10 65 16385 0
@@ -4357,7 +4357,7 @@ a glowing blue vial lies here.
 L
 20
 #1754
-potion green~
+potion deep green~
 a deep-green potion~
 a deep-green potion lies here.
 ~
@@ -4370,7 +4370,7 @@ L
 #1755
 potion dark blue~
 a dark blue potion~
-a dark blue potion lies here.
+A dark blue potion lies here.
 ~
 ~
 10 0 16385 0
@@ -4381,7 +4381,7 @@ L
 #1756
 beer bottle scorpion flaming~
 a flaming scorpion~
-a bottle of strong beer lies here.
+A bottle of strong beer lies here.
 ~
 ~
 17 0 1 0
@@ -4392,7 +4392,7 @@ L
 #1757
 barrel beer~
 a barrel of beer~
-a barrel of beer lies here.
+A barrel of beer lies here.
 ~
 ~
 17 0 1 0
@@ -4403,7 +4403,7 @@ L
 #1758
 whiskey shot~
 a shot of whiskey~
-a shot of strong liquor lies here.
+A shot of strong liquor lies here.
 ~
 ~
 17 0 1 0
@@ -4414,7 +4414,7 @@ L
 #1759
 scroll recall~
 a scroll of recall~
-a scroll of recall lies here.
+A scroll of recall lies here.
 ~
 ~
 2 64 16385 0
@@ -4425,7 +4425,7 @@ L
 #1760
 wand call lightning~
 a grey-silver wand~
-a grey-silver wand lies here.
+A grey-silver wand lies here.
 ~
 ~
 3 1 16385 477
@@ -4436,7 +4436,7 @@ L
 #1761
 wand detect invis~
 a wand of glinting yellow~
-a wand of glinting yellow lies here.
+A wand of glinting yellow lies here.
 ~
 ~
 3 64 16385 0
@@ -4447,7 +4447,7 @@ L
 #1762
 wand knock~
 a wand of oak~
-a wand of oak lies here.
+A wand of oak lies here.
 ~
 ~
 3 64 16385 0
@@ -4458,7 +4458,7 @@ L
 #1763
 wand faerie fire~
 a pink wand~
-a pink wand lies here
+A pink wand lies here
 ~
 ~
 3 64 16385 0
@@ -4469,7 +4469,7 @@ L
 #1764
 meat cleaver~
 a meat cleaver~
-a meat cleaver lies here
+A meat cleaver lies here.
 ~
 ~
 5 0 8193 1610612736
@@ -4519,7 +4519,7 @@ the key to the jail lies here.
 1 1 -1
 #1769
 daemon claw~
-The Daemon Claw~
+the Daemon Claw~
 A glove with blades mounted on it lies here
 ~
 ~

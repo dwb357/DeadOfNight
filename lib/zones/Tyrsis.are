@@ -3525,7 +3525,7 @@ pawn_owner
 #OBJECTS
 #4650
 sword shannara fed~
-Sword of Shannara~
+the Sword of Shannara~
 An ordinary broadsword lies on the ground.
 ~
 ~
@@ -3538,7 +3538,7 @@ A
 4 2
 #4651
 blade shadowen fed~
-Shadowen Blade~
+a Shadowen Blade~
 A black obsidian sword lies here.
 ~
 ~
@@ -3551,7 +3551,7 @@ A
 9 15
 #4652
 badge yellow fed~
-A yellow Federation badge~
+a yellow Federation badge~
 A tattered piece of cloth lies in the dust.
 ~
 ~
@@ -3562,7 +3562,7 @@ A
 2 2
 #4653
 shroud mirror~
-The Mirror Shroud~
+the Mirror Shroud~
 A black strip of cloth writhes on the ground!
 ~
 ~
@@ -3575,7 +3575,7 @@ A
 19 3
 #4654
 badge red~
-A red Federation badge~
+a red Federation badge~
 A tattered piece of cloth lies in the dust.
 ~
 ~
@@ -3588,7 +3588,7 @@ A
 2 2
 #4655
 badge black fed~
-A black Federation badge~
+a black Federation badge~
 A tattered piece of cloth lies in the dust.
 ~
 ~
@@ -3601,7 +3601,7 @@ A
 40 3
 #4656
 ball crystal fed~
-A crystal ball~
+a crystal ball~
 A clear ball has been left here.
 ~
 ~
@@ -3612,7 +3612,7 @@ A
 3 2
 #4657
 badge wolf fed~
-A Federation Seeker badge~
+a Federation Seeker badge~
 A tattered piece of cloth lies in the dust.
 ~
 ~
@@ -3625,7 +3625,7 @@ A
 12 50
 #4658
 sign tyrsis~
-Sign to Tyrsis~
+the Sign to Tyrsis~
 There is a sign here pointing towards Tyrsis.
 ~
 ~
@@ -3644,7 +3644,7 @@ There is some graffiti on the sign as well.
 ~
 #4659
 key grate fed~
-A grate key~
+a grate key~
 A worn key lies here.
 ~
 ~
@@ -3653,7 +3653,7 @@ A worn key lies here.
 1 0 -1
 #4660
 key slender fed~
-A slender key~
+a slender key~
 A slender key lies here.
 ~
 ~
@@ -3662,7 +3662,7 @@ A slender key lies here.
 1 0 -1
 #4661
 key translucent fed~
-A translucent key~
+a translucent key~
 You think a key is nearby.
 ~
 ~
@@ -3671,7 +3671,7 @@ You think a key is nearby.
 1 0 -1
 #4662
 key city fed~
-The Tyrsis city key~
+the Tyrsis city key~
 A very large key lies here.
 ~
 ~
@@ -3680,7 +3680,7 @@ A very large key lies here.
 1 0 -1
 #4663
 key black fed~
-A twisted black key~
+a twisted black key~
 A twisted chunk of black metal lies here.
 ~
 ~

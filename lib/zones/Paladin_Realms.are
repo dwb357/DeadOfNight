@@ -553,7 +553,7 @@ generic_paladin
 #OBJECTS
 #3150
 crystal key~
-A crystal key~
+a crystal key~
 A crystal key lies here in the dirt.
 ~
 ~
@@ -562,7 +562,7 @@ A crystal key lies here in the dirt.
 1 1 -1
 #3151
 silvery key~
-A silvery key~
+a silvery key~
 A silvery key lies here in the dirt.
 ~
 ~
@@ -571,7 +571,7 @@ A silvery key lies here in the dirt.
 1 0 -1
 #3152
 emerald key~
-An emerald key~
+an emerald key~
 An emerald key lies here in the dirt.
 ~
 ~
@@ -580,7 +580,7 @@ An emerald key lies here in the dirt.
 1 1 -1
 #3153
 diamond key~
-A diamond key~
+a diamond key~
 A diamond key lies here in the dirt.
 ~
 ~

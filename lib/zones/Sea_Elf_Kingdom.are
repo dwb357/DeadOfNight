@@ -2114,7 +2114,7 @@ A
 30 25
 #6052
 gem ruby~
-A large ruby~
+a large ruby~
 A large ruby lies on the ground collecting dust.
 ~
 ~
@@ -2123,7 +2123,7 @@ A large ruby lies on the ground collecting dust.
 1 4000 -1
 #6053
 gem diamond~
-A glittering diamond~
+a glittering diamond~
 A glittering diamond lies at your feet.
 ~
 ~
@@ -2132,7 +2132,7 @@ A glittering diamond lies at your feet.
 1 9500 950
 #6054
 gem sapphire~
-A brilliant sapphire~
+a brilliant sapphire~
 A brilliant sapphire lies here twinkling.
 ~
 ~
@@ -2141,7 +2141,7 @@ A brilliant sapphire lies here twinkling.
 1 3500 350
 #6055
 bracelet minotaur~
-A bracelet~
+a bracelet~
 A worn bracelet has been left here.
 ~
 ~
@@ -2153,7 +2153,7 @@ A
 A
 1 1
 #6056
-sanctuary scroll~
+scroll sanctuary~
 a scroll of sanctuary~
 A scroll has been left here.
 ~
@@ -2385,7 +2385,7 @@ A
 40 1
 #6073
 hide shark~
-shark hide~
+some shark hide~
 Some shark hide lies on the ground.
 ~
 ~
@@ -2480,7 +2480,7 @@ A
 40 -5
 #6080
 amulet pearl~
-A pearl amulet~
+a pearl amulet~
 A pearl amulet lies on the ground.
 ~
 ~

@@ -934,7 +934,7 @@ water_elemental
 #OBJECTS
 #5110
 wand lightning blue silver~
-A silvery blue wand~
+a silvery blue wand~
 A silvery blue wand has been dropped in the dirt
 ~
 ~
@@ -943,7 +943,7 @@ A silvery blue wand has been dropped in the dirt
 1 80000 40000
 #16610
 Crystal Sword~
-The Crystal Sword~
+the Crystal Sword~
 A transparent crystalline sword floats here.
 ~
 ~
@@ -956,7 +956,7 @@ A
 19 2
 #16615
 Talisman medallion amulet~
-Talisman d'Balor~
+the Talisman d'Balor~
 A small round shiny medallion lies here.
 ~
 ~
@@ -969,7 +969,7 @@ A
 3 -2
 #16620
 Whip flaming flail~
-The flaming whip~
+the flaming whip~
 Balor's flaming whip burns here peacefully.
 ~
 ~
@@ -980,7 +980,7 @@ A
 40 4
 #16625
 Key~
-The elven key~
+the elven key~
 A ancient key lies partially buried in the dirt.
 ~
 ~
@@ -989,7 +989,7 @@ A ancient key lies partially buried in the dirt.
 3 5000 -1
 #16630
 wand firestone fireball stick~
-A magical wand~
+a magical wand~
 A small stick of firestone is laying on the ground.
 ~
 ~
@@ -997,7 +997,7 @@ A small stick of firestone is laying on the ground.
 3 7 7 26
 1 2500 1000
 #16635
-potion black bottle pitch vile jar~
+potion black bottle pitch ~
 A pitch black potion~
 A small and delicate pitch black bottle is sitting here on the ground.
 ~

@@ -1659,7 +1659,7 @@ wings.
 #OBJECTS
 #3550
 talonus sword~
-The Sword of Talonus~
+the Sword of Talonus~
 A magical sword lies here!
 ~
 ~
@@ -1674,7 +1674,7 @@ A
 40 2
 #3551
 staff electrum~
-electrum staff~
+an electrum staff~
 A staff huming with power is glowing here.
 ~
 ~
@@ -1683,7 +1683,7 @@ A staff huming with power is glowing here.
 15 12000 5600
 #3552
 tent key~
-tent key~
+a tent key~
 a key enscribed in arabic lays here
 ~
 ~
@@ -1692,7 +1692,7 @@ a key enscribed in arabic lays here
 1 1 -1
 #3553
 dragosani key~
-key~
+a key~
 A key with a bandana wrapped around it is laying here
 ~
 ~
@@ -1710,7 +1710,7 @@ A fabulous treasure lies on the floor!
 1 0 0
 #3555
 talonus key~
-key-shimmering~
+a shimmering key~
 A shimmering, black key lies next to the ground.
 ~
 ~

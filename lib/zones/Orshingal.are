@@ -1356,7 +1356,7 @@ BreathWeapon
 #OBJECTS
 #4150
 trap nitro~
-A nitro trap~
+a nitro trap~
 A nitro trap is here
 ~
 ~
@@ -1365,7 +1365,7 @@ A nitro trap is here
 10 500 500
 #4151
 bag holding~
-a Bag of Holding~
+a bag of holding~
 a Large bag lies here at your feet.
 ~
 ~
@@ -1413,7 +1413,7 @@ A
 17 -25
 #4155
 A heaping pile of gold~
-A heaping pile of gold~
+a heaping pile of gold~
 A heaping pile of gold fills the room.
 ~
 ~
@@ -1433,7 +1433,7 @@ A
 40 2
 #4157
 gauntlets ogre power~
-gauntlets of ogre power~
+the gauntlets of ogre power~
 Some heavy gauntlets lie here.
 ~
 ~
@@ -1511,7 +1511,7 @@ A suit of field plate lies here.
 28 8000 1000
 #4165
 gloves swordsman~
-swordsman's gloves~
+some swordsman's gloves~
 Some gloves is here.  They look like the right kind of equipment to use
 when fighting.
 ~
@@ -1525,7 +1525,7 @@ A
 19 1
 #4166
 banded mail~
-A glowing suit of banded mail~
+a glowing suit of banded mail~
 A glowing suit of banded mail lies on the ground.
 ~
 ~
@@ -1538,7 +1538,7 @@ A
 24 -2
 #4167
 Quickling Bracers~
-Quickling Bracers~
+some Quickling Bracers~
 Someone, in their haste, has forget to pick up the bracers lying here.
 ~
 ~
@@ -1564,7 +1564,7 @@ A
 2 1
 #4169
 gloves dwarf~
-Dwarven gloves~
+some Dwarven gloves~
 Thick dwarven gloves lay here.
 ~
 ~
@@ -1620,7 +1620,7 @@ A
 38 15
 #4173
 duritium blade fighter~
-A duritium blade~
+a duritium blade~
 A blade crafted of fine duritium lies in the dirt.
 ~
 ~
@@ -1644,7 +1644,7 @@ A
 32 35
 #4175
 crown strange medusa~
-A crown~
+a crown~
 A strange crown
 ~
 ~
@@ -1657,7 +1657,7 @@ A
 40 3
 #4176
 sabre fine pirate~
-A sabre~
+a sabre~
 A fine sabre is lying here.
 ~
 ~
@@ -1670,7 +1670,7 @@ A
 9 2
 #4177
 shield buckler pirate~
-A buckler~
+a buckler~
 A buckler is lying here
 ~
 ~
@@ -1683,7 +1683,7 @@ A
 5 1
 #4178
 drow chain shirt~
-A drow chain shirt~
+a drow chain shirt~
 A drow chain shirt lies here
 ~
 ~
@@ -1694,7 +1694,7 @@ A
 17 -10
 #4179
 long leather whip~
-A long leather whip~
+a long leather whip~
 A long leather whip lies in coils on the ground.
 ~
 ~
@@ -1781,7 +1781,7 @@ A
 5 1
 #4188
 galactic claymore~
-A galactic claymore~
+a galactic claymore~
 A galactic claymore sits heavily on the ground.
 ~
 ~
@@ -1809,7 +1809,7 @@ A
 17 -30
 #4190
 opal bracelet~
-opal bracelet~
+an opal bracelet~
 You see an opal bracelet here.
 ~
 ~
@@ -1822,7 +1822,7 @@ A
 40 1
 #4191
 display case~
-display case~
+a display case~
 There is a large display case here.
 ~
 ~
@@ -1833,7 +1833,7 @@ L
 20
 #4192
 key chain~
-key chain~
+a key chain~
 A large chain of keys hangs on the wall
 ~
 ~
@@ -1864,7 +1864,7 @@ A
 40 3
 #4195
 collar dog~
-collar~
+a collar~
 a leather spiked collar sits here.
 ~
 ~
@@ -1877,7 +1877,7 @@ A
 40 1
 #4196
 collar magical~
-collar~
+a collar~
 a leather spiked collar sits here.
 ~
 ~
@@ -1899,7 +1899,7 @@ A key made from oak affixed with a red tag rests here.
 1 1 -1
 #4198
 mesh boots kennel~
-mesh boots~
+some mesh boots~
 A pile of what looks like woven steel rests here.
 ~
 ~
@@ -1965,7 +1965,7 @@ A
 32 20
 #4202
 cloak dark blue~
-A pile of blue silk~
+a pile of blue silk~
 A pile of dark blue silk lies here, rustling slightly.
 ~
 ~
@@ -1978,7 +1978,7 @@ A
 26 4
 #4203
 flaming bracelet~
-A Flaming Bracelet~
+a flaming bracelet~
 A diamond studded bracelet lies here, burning fiercely.
 ~
 ~
@@ -1991,7 +1991,7 @@ A
 25 -3
 #4204
 black onyx ring~
-A Black Onyx Ring~
+a black onyx ring~
 A black onyx ring lies here, just barely visible.
 ~
 ~

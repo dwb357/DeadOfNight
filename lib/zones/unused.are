@@ -2141,8 +2141,8 @@ It seems quite animated, really.
 #OBJECTS
 #17
 potion vial blue~
-A glowing blue vial~
-A glowing blue vial lies here
+A glowing blue potion~
+A glowing blue potion is here.
 ~
 ~
 10 64 16385 0
@@ -2241,7 +2241,7 @@ A
 13 15
 #101
 trap blade~
-A blade trap~
+a blade trap~
 A blade trap is here
 ~
 ~
@@ -2250,7 +2250,7 @@ A blade trap is here
 10 500 500
 #102
 trap fire~
-A fire trap~
+a fire trap~
 A fire trap is here
 ~
 ~
