@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2003/01/02 12:42:17 $
+*  $Revision: 1.124.2.2 $
 */
 
 #include "system.h"
@@ -547,11 +547,13 @@ void nanny_password(descriptor_data* d, const char* arg)
 		SEND_TO_Q(
 "\n\rNew characters are not being allowed at this time.\n\r", d);
 		set_connected(d, CON_DISCONNECT);
+                return;
 	    }
 	    else if(!legal_name(d->name))
 	    {
 		SEND_TO_Q("\n\rIllegal name, please choose another.\n\r", d);
 		set_connected(d, CON_NAME);
+                return;
 	    }
 	    else
 	    {
