@@ -2,17 +2,16 @@ DEAD OF NIGHT NEWS                              Updated:  24 October 1998
 
 			    ** Changes **
 1)  Remember, balance changes are constant.  Be careful out there.
-2)  Holy veil goes away if you attack undead.
-3)  New command: keywords -- lists keywords of all objects and mobiles
+2)  A bug that added restrictions to some objects in guild halls was
+    fixed.
+3)  Holy veil goes away if you attack undead.
+4)  New command: keywords -- lists keywords of all objects and mobiles
     in the room with you.
-4)  Despite complaints, multi's have been significantly reworked.  Try
+5)  Despite complaints, multi's have been significantly reworked.  Try
     help multiclass for more details.
-5)  Fixed several bugs with skill advancement.
-6)  New Areas added: Amils Castle, The Pit, Nameless Castle.
-7)  Three new areas added: Sherwood Ferry, Sherwood Land, Hell/Limbo
-8)  New warrior skills are in, help forge, repair, charge, christen.
-9)  Warriors can now use their experience with weapons to judge
-    relative merit.  See "help compare"
+6)  Fixed several bugs with skill advancement.
+7)  New Areas added: Amils Castle, The Pit, Nameless Castle.
+8)  Three new areas added: Sherwood Ferry, Sherwood Land, Hell/Limbo
 
 "Nothing's ever new in muds."
         -- Min (4 Mar 95)

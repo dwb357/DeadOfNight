@@ -20,7 +20,8 @@ public:
     MTaggedObject*	ReadObject(void);
     string		ReadToken(void);
     string		ReadString(void);
-    int			ReadNumber(void);
+    long		ReadNumber(void);
+    unsigned long	ReadUnsigned(void);
     void		SkipLine(void);
     void		SkipWhite(void);
 

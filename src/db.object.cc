@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/21 05:48:38 $
-*  $Revision: 1.43 $
+*  $Date: 1998/06/18 20:15:18 $
+*  $Revision: 1.44 $
 */
 
 #include "config.h"
@@ -824,8 +824,8 @@ int obj_data::SetField(const string& iField, CTaggedFile* iFile)
 	loader = ss_make(iFile->ReadString().c_str());
     }
     else if(iField == "level")	level = iFile->ReadNumber();
-    else if(iField == "wear")	wear_flags = iFile->ReadNumber();
-    else if(iField == "extra")	extra_flags = iFile->ReadNumber();
+    else if(iField == "wear")	wear_flags = iFile->ReadUnsigned();
+    else if(iField == "extra")	extra_flags = iFile->ReadUnsigned();
     else if(iField == "values")	
     {
 	for(int i = 0 ; i < 4 ; ++i)
@@ -837,7 +837,7 @@ int obj_data::SetField(const string& iField, CTaggedFile* iFile)
     else if(iField == "cost")		cost = iFile->ReadNumber();
     else if(iField == "rent")		cost_per_day = iFile->ReadNumber();
     else if(iField == "timer")		timer = iFile->ReadNumber();
-    else if(iField == "restrictions")	rest_flags = iFile->ReadNumber();
+    else if(iField == "restrictions")	rest_flags = iFile->ReadUnsigned();
     else if(iField == "affect")
     {
 	int	i;

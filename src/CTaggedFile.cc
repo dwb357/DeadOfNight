@@ -142,9 +142,18 @@ string CTaggedFile::ReadString(void)
     return ReadToken();
 }
 
-int CTaggedFile::ReadNumber(void)
+long CTaggedFile::ReadNumber(void)
 {
-    return atoi(ReadToken().c_str());
+    const char* ptr = ReadToken().c_str();
+
+    return strtol(ptr, NULL, 10);
+}
+
+unsigned long CTaggedFile::ReadUnsigned(void)
+{
+    const char* ptr = ReadToken().c_str();
+
+    return strtoul(ptr, NULL, 10);
 }
 
 void CTaggedFile::WriteString(const char* str)

@@ -1,10 +1,15 @@
 			  Dead of Night News
-			   Updated: 10/9/98
+			  Updated: 10/25/98
 
 		       ****** IMPORTANT ******
 Just a reminder.  ANYBODY that I catch intentionally crashing the mud
 will be IMMEDIATELY AND PERMANENTLY site-banned and deleted.  This is
 your first last and only warning.
+
+Changes as of 10/25/98
+1)  A bug that added restrictions to some objects in guild halls was
+    fixed.
+2)  Holy veil goes away if you attack undead.
 
 Changes as of 10/18/98
 1)  New command: keywords -- lists keywords of all objects and mobiles
