@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/05/26 03:01:30 $
-*  $Revision: 1.172 $
+*  $Author: smith $
+*  $Date: 2001/07/04 04:52:03 $
+*  $Revision: 1.173 $
 ************************************************************************* */
 
 #include "config.h"
@@ -94,8 +94,13 @@ void trans_affects(char_data *from, char_data *to)
 {
     affected_type *af;
 
-    while((af = from->affected) != NULL)
-	af->transfer(to, from);
+    while((af = from->affected) != NULL) {
+// form and stone fist should not persist across poly/tree/shift etc.
+	if( af->type() == SKILL_FORM || af->type() == SPELL_STONE_FIST )
+	  af->expire();
+	else
+ 	  af->transfer(to, from);
+    }
 }
 
 void do_reimburse(COMMAND_ARGS)
