@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:09:02 $
-*  $Revision: 1.41 $
+*  $Date: 1998/02/06 01:47:33 $
+*  $Revision: 1.42 $
 */
 #include "config.h"
 
@@ -319,6 +319,13 @@ public:
 	}
     }
 
+    void weaken(int damage)
+    {
+	m_save_bonus += damage * 100 / GET_MAX_HIT(holder());
+	if(NewSkillSave(caster(), holder(), m_type, m_save_bonus, IMM_HOLD))
+	    expire();
+    }
+
     void requeue(void)
     {
 	queue(next_pulse(PULSE_VIOLENCE), TRUE);
@@ -349,12 +356,36 @@ private:
     int m_save_bonus;
 };
 
+void weaken_stun(struct char_data* ch, int damage)
+{
+    for(affected_type* hjp = ch->affected ; hjp ; hjp = hjp->next())
+    {
+	for(int i = 0 ; i < hjp->count() ; ++i)
+	{
+	    if(hjp->bitvector(i) & AFF_PARALYSIS)
+	    {
+		stun_event* evt = (stun_event*) hjp;
+		evt->weaken(damage);
+		break;
+	    }
+	}
+    }
+}
+
 void stun_opponent(struct char_data* ch,
 		   struct char_data* victim,
 		   int skill,
 		   int bonus)
 {
     affected_type *af;
+
+    // break up the fight
+    if(ch->fighting == victim->myIdent)
+	stop_fighting(ch);
+    stop_fighting(victim);
+
+    // victim isn't going to appreciate this in the least...
+    AddHated(ch, victim);
 
     /* if already paralyzed, ignore all this */
     if(IS_SET(victim->affected_by, AFF_PARALYSIS))
@@ -537,7 +568,6 @@ void do_stun(struct char_data *ch, char *argument, int command)
 	    }
 	}
 
-	stop_fighting(target);
 	stun_opponent(ch, target, SKILL_STUN, -4);
 	GET_POS(target) = POSITION_STUNNED;
     }

@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/30 06:21:13 $
-*  $Revision: 1.86 $
+*  $Date: 1998/02/02 08:08:57 $
+*  $Revision: 1.87 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1377,8 +1377,8 @@ void spell_resurrection(byte level, struct char_data *ch, int type,
       GET_LEVEL(tmp_ch, (int) tmp_ch->res_info.clss) =
 	tmp_ch->res_info.level;
       tmp_ch->res_info.valid = 0;
-      if(tmp_ch->res_info.level > GET_MAX_LEVEL(tmp_ch))
-	  GET_MAX_LEVEL(tmp_ch) = tmp_ch->res_info.level;
+      SET_MAX_LEVEL(tmp_ch);
+      SET_MOB_LEVEL(tmp_ch);
       add_char_to_hero_list(tmp_ch);
       
       tmp_ch->abilities.con -= 1;
@@ -2105,7 +2105,9 @@ void spell_empathic_heal(byte level, struct char_data *ch, int type,
 	}
     }
     
-    GET_ALIGNMENT(ch) = min(1000, GET_ALIGNMENT(ch)+20);
+    GET_ALIGNMENT(ch) += 20;
+    if(GET_ALIGNMENT(ch) > 1000)
+	GET_ALIGNMENT(ch) = 1000;
 }
 
 /****************************************/
@@ -2440,7 +2442,9 @@ void spell_animate_dead(byte level, struct char_data *ch, int type,
 
     mob->max_hit = dice((level+1),8);
     mob->hit = (int)(mob->max_hit/2);
-    mob->max_level = mob->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
+    mob->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
+    SET_MAX_LEVEL(mob);
+    SET_MOB_LEVEL(mob);
     mob->exp = 0;
 
     GET_RACE(mob) = RACE_UNDEAD;
@@ -2546,7 +2550,8 @@ void spell_conjure_elemental(byte level, struct char_data *ch, int type,
   char_to_room(victim, ch->in_room);
   act("The cloud quickly dissipates revealing $n!",TRUE,victim,0,0,TO_ROOM);
   victim->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
-  GET_MAX_LEVEL(victim) = GetMaxLevel(victim);
+  SET_MAX_LEVEL(victim);
+  SET_MOB_LEVEL(victim);
   victim->max_hit = victim->hit = dice(GET_MAX_LEVEL(ch), 20);
   victim->exp = 0;
 
@@ -3035,26 +3040,26 @@ void spell_energy_drain(byte level, struct char_data *ch, int type,
 void spell_vampyric_touch(byte level, struct char_data *ch, int type,
                           struct char_data *victim, struct obj_data *obj)
 {
-  int dam, hp_before, hp_after, hp_gain;
+    int dam, hp_before, hp_after, hp_gain;
 
-  assert(victim && ch);
+    assert(victim && ch);
     assert(level >= 0);
 
-  dam = dice(level,6);
+    dam = dice(level,6);
 
-  hp_before=GET_HIT(victim);
-  if(!damage(ch, victim, dam, SPELL_VAMPYRIC_TOUCH, NULL))
-      hp_after=GET_HIT(victim);
-  else
-      hp_after = 0;
+    hp_before=GET_HIT(victim);
+    if(!damage(ch, victim, dam, SPELL_VAMPYRIC_TOUCH, NULL))
+	hp_after=GET_HIT(victim);
+    else
+	hp_after = 0;
 
-  hp_gain=min((int) GET_MAX_LEVEL(victim), (hp_before-hp_after)/2);
-  if (hp_gain <= 0)
-    return;
+    hp_gain = (hp_before - hp_after) / 2;
+    if (hp_gain <= 0)
+	return;
 
-  GET_ALIGNMENT(ch) = max(-1000, GET_ALIGNMENT(ch)-20);
-  equip_align_update(ch);
-  use_hp(ch, -hp_gain);
+    GET_ALIGNMENT(ch) = max(-1000, GET_ALIGNMENT(ch)-20);
+    equip_align_update(ch);
+    use_hp(ch, -hp_gain);
 }
 
 /*********************/
@@ -3729,8 +3734,12 @@ void spell_stone_fist(byte level, struct char_data *ch, int type,
     return;
   }
 
-  mod_amt = min(GET_MAX_LEVEL(victim)/10,GET_MAX_LEVEL(ch)/10);
-  mod_amt = max(1,(mod_amt - 1));
+  mod_amt = GET_MAX_LEVEL(victim);
+  if(mod_amt > GET_MAX_LEVEL(ch))
+      mod_amt = GET_MAX_LEVEL(ch);
+  mod_amt = (mod_amt + 9) / 10;
+  if(mod_amt < 1)
+      mod_amt = 1;
 
   MakeAffect(ch, victim, type, SPELL_STONE_FIST, 3, 10,
 	     APPLY_BHD, mod_amt, 0, APPLY_LAST);

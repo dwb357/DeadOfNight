@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:09:07 $
-*  $Revision: 1.70 $
+*  $Date: 1998/02/06 01:47:35 $
+*  $Revision: 1.71 $
 */
 
 #include "config.h"
@@ -3084,7 +3084,7 @@ int possession_mob (struct char_data* targ, struct char_data *ch,
 
     act ("$n laughs insanely and reaches out with a clawed black hand!",
         TRUE, targ, 0, 0, TO_ROOM);
-    cast_vampyric_touch (GET_MAX_LEVEL(targ), targ, "", 
+    cast_vampyric_touch (GET_MOB_LEVEL(targ), targ, "", 
 			 SPELL_TYPE_SPELL, vict, 0);
 
     return (TRUE);
@@ -3166,7 +3166,7 @@ int wild_undead(struct char_data* targ, struct char_data *ch,
 
     act ("$n laughs insanely and reaches out with a clawed black hand!",
         TRUE, targ, 0, 0, TO_ROOM);
-    cast_vampyric_touch(GET_MAX_LEVEL(targ), targ, "", 
+    cast_vampyric_touch(GET_MOB_LEVEL(targ), targ, "", 
 			 SPELL_TYPE_SPELL, vict, 0);
 
     return (TRUE);
@@ -3185,7 +3185,10 @@ int fire_elemental(struct char_data* targ, struct char_data *ch,
 
     act("$n draws upon its abilities and unleashes a lava storm!",
 	TRUE,targ,0,0,TO_ROOM);
-    cast_lava_storm(GET_MAX_LEVEL(targ)+20, targ, "", SPELL_TYPE_SPELL,
+    int level = GET_MOB_LEVEL(targ);
+    if(!IS_PC(targ))
+	level += 20;
+    cast_lava_storm(level, targ, "", SPELL_TYPE_SPELL,
 		    FindChar(targ->fighting), 0);
 
     return (TRUE);
@@ -3204,7 +3207,10 @@ int water_elemental(struct char_data* targ, struct char_data *ch,
 
     act("$n draws upon its abilities and unleashes a geyser!",
 	TRUE,targ,0,0,TO_ROOM);
-    cast_geyser(GET_MAX_LEVEL(targ)+20, targ, "", SPELL_TYPE_SPELL,
+    int level = GET_MOB_LEVEL(targ);
+    if(!IS_PC(targ))
+	level += 20;
+    cast_geyser(level, targ, "", SPELL_TYPE_SPELL,
 		FindChar(targ->fighting), 0);
 
     return (TRUE);
@@ -3223,7 +3229,10 @@ int air_elemental(struct char_data* targ, struct char_data *ch,
 
     act("$n draws upon its abilities and unleashes a windstorm!",
 	TRUE,targ,0,0,TO_ROOM);
-    cast_wind_storm(GET_MAX_LEVEL(targ)+20, targ, "", SPELL_TYPE_SPELL,
+    int level = GET_MOB_LEVEL(targ);
+    if(!IS_PC(targ))
+	level += 20;
+    cast_wind_storm(level, targ, "", SPELL_TYPE_SPELL,
 		    FindChar(targ->fighting), 0);
 
     return (TRUE);
@@ -3242,7 +3251,11 @@ int earth_elemental(struct char_data* targ, struct char_data *ch,
 
     act("$n draws upon its abilities and ulneashes an earthquake!",
 	TRUE,targ,0,0,TO_ROOM);
-    cast_earthquake(GET_MAX_LEVEL(targ)+20, targ, "", SPELL_TYPE_SPELL,
+    
+    int level = GET_MOB_LEVEL(targ);
+    if(!IS_PC(targ))
+	level += 20;
+    cast_earthquake(level, targ, "", SPELL_TYPE_SPELL,
 		    FindChar(targ->fighting), 0);
 
     return (TRUE);

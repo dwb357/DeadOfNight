@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/04/27 05:41:43 $
-*  $Revision: 1.5 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:34 $
+*  $Revision: 1.4 $
 */
 
 #ifndef MULTICLASS_H
@@ -22,8 +22,20 @@ int GetThirdMaxLev(struct char_data* ch);
 
 int GetTotLevel(struct char_data *ch);
 void StartLevels(struct char_data *ch);
-int GetMaxLevel(struct char_data* ch);
 int ParseSingleClass(struct char_data *ch);
 int WhichClass(char abbr);
+
+inline void SET_MAX_LEVEL(char_data* ch, int l = -1)
+{
+    if(l <= 0) l = GetMaxLevel(ch);
+    ch->max_level = l;
+}
+
+inline void SET_MOB_LEVEL(char_data* ch, int l = -1)
+{
+    if(l <= 0) l = ch->max_level;
+    ch->mob_level = l;
+}
+
 
 #endif

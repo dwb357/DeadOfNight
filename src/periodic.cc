@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:09:00 $
-*  $Revision: 1.51 $
+*  $Date: 1998/02/07 06:40:03 $
+*  $Revision: 1.52 $
 */
 
 #include "config.h"
@@ -580,7 +580,8 @@ void	CreateUndead(int room, int vnum)
 	if(l > zombie->level[i])
 	    zombie->level[i] = l;
     }
-    zombie->max_level = GetMaxLevel(zombie);
+    SET_MAX_LEVEL(zombie);
+    SET_MOB_LEVEL(zombie);
     
     zombie->armor = (mob->armor - 200) * UNDEAD_SCALE + 200;
     zombie->hitroll = mob->hitroll * UNDEAD_SCALE;

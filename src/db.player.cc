@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:08:49 $
-*  $Revision: 1.73 $
+*  $Date: 1998/02/06 01:47:31 $
+*  $Revision: 1.74 $
  */
 
 
@@ -40,7 +40,7 @@
 #include "periodic.h"
 #include "CAliases.h"
 
-#define PLAYER_VERSION		14
+#define PLAYER_VERSION		15
 #define TANNED_GEAR_WEAPON      6648
 
 static long file_version;
@@ -897,7 +897,6 @@ int write_player(struct char_data* ch, FILE* fp)
        putword(ch->clss, fp) ||
        putbytearray(ch->level, MAX_CLASS, fp) ||
        putbytearray(ch->high_level, MAX_CLASS, fp) ||
-       putbyte(ch->max_level, fp) ||
        putbyte(ch->trust, fp) ||
        putword(GET_RACE(ch), fp) ||
        putabilities(&ch->abilities, fp) ||
@@ -1025,7 +1024,7 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
        getword(&ch->clss, fp) ||
        getbytearray(ch->level, MAX_CLASS, fp) ||
        getbytearray(ch->high_level, MAX_CLASS, fp) ||
-       getbyte(&ch->max_level, fp) ||
+       (file_version <= 14 && getbyte(&ch->max_level, fp)) ||
        (file_version < 4 && getbyte(&tmp, fp)) ||
        (file_version > 3 && getbyte(&ch->trust, fp)) ||
        getword(&GET_RACE(ch), fp) ||
@@ -1118,6 +1117,9 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
 
       count_objects = TRUE;
   }
+
+  SET_MAX_LEVEL(ch);
+  SET_MOB_LEVEL(ch);
 
   if(ferror(fp))
     status = 15;
@@ -1474,7 +1476,9 @@ void advance_level(struct char_data *ch, int clss)
   
     }
 
-    GET_MAX_LEVEL(ch) = GetMaxLevel(ch);
+    SET_MAX_LEVEL(ch);
+    SET_MOB_LEVEL(ch);
+
     add_char_to_hero_list(ch);
     
     update_speed(ch);

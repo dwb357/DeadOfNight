@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/04/24 06:02:04 $
-*  $Revision: 1.8 $
+*  $Date: 1998/02/02 08:08:59 $
+*  $Revision: 1.9 $
  */
 
 #include "config.h"
@@ -33,8 +33,8 @@ int NewSkillSave(struct char_data* ch, struct char_data* vic,
       return TRUE;		/* if they don't have the skill yet */
 				/* they automatically fail */
 
-    chance = GET_MAX_LEVEL(ch) - (extraMods + GET_MAX_LEVEL(vic));
-    chance = chance * 100 / 20 + 50;
+    chance = 50 - extraMods * 5 +
+	(5 * (GET_MAX_LEVEL(ch) - GET_MAX_LEVEL(vic)) / 2);
     if(skillNo)
 	chance = chance * ch->skills[skillNo].learned / 100;
     chance = bound(5, chance, 95);
@@ -55,14 +55,12 @@ int NewSkillSave(struct char_data* ch, struct char_data* vic,
 	}
     }
 
-#if 0
     print_slog("NS: %20.20s(%2d) %20.20s(%2d) %10.10s(%2d) %2d %s",
 	       GET_NAME(ch), GET_MAX_LEVEL(ch),
 	       GET_NAME(vic), GET_MAX_LEVEL(vic),
 	       skillNo ? spell_name(skillNo) : "general",
 	       skillNo ? ch->skills[skillNo].learned : 0,
 	       chance, succ ? "S" : "F");
-#endif
 
     return succ;
 }

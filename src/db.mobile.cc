@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/30 06:21:10 $
-*  $Revision: 1.56 $
+*  $Date: 1998/02/02 08:08:48 $
+*  $Revision: 1.57 $
  */
 
 #include "config.h"
@@ -605,7 +605,7 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
     }
 
     /* make sure max level is recorded correctly */
-    mob->max_level = GetMaxLevel(mob);
+    SET_MAX_LEVEL(mob);
 
     /* set up distributed movement system */
 
@@ -1004,7 +1004,9 @@ void char_data::CopyFields(char_data* ch)
 	level[i] = ch->level[i];
     for(i = 0; i < MAX_CLASS; i++)
 	high_level[i] = ch->high_level[i];
-    max_level = ch->max_level;
+    SET_MAX_LEVEL(this);
+    SET_MOB_LEVEL(this);
+
     trust = ch->trust;
 
     for(i = 0; i < MAX_TONGUE; i++)

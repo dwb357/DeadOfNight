@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1997/03/14 08:08:24 $
-*  $Revision: 1.17 $
+*  $Date: 1997/03/14 08:20:39 $
+*  $Revision: 1.18 $
 */
 #include "config.h"
 
@@ -34,7 +34,7 @@
 
 #define	DEF_WOMB_COUNT	10
 
-int START_LEVEL = 5;
+int START_LEVEL = 1;
 int START_GOLD = 2500;
 
 enum

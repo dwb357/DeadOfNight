@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:28:31 $
-*  $Revision: 1.114 $
+*  $Date: 1998/01/27 07:12:58 $
+*  $Revision: 1.115 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1840,7 +1840,8 @@ void do_set(struct char_data *ch, char *argument, int cmd)
 		GET_LEVEL(mob, parm2) = parm;
 	} else	GET_LEVEL(mob, parm2) = parm;
 
-	GET_MAX_LEVEL(mob) = GetMaxLevel(mob);
+	SET_MAX_LEVEL(mob);
+	SET_MOB_LEVEL(mob);
 	update_speed(mob);
     } else if (is_abbrev(field, "sex")) {
 	if (is_number(parmstr)) {
@@ -3092,8 +3093,9 @@ void do_start(struct char_data *ch)
     else
 	StartLevels(ch);
     
-    ch->max_level = GetMaxLevel(ch);
-    
+    SET_MAX_LEVEL(ch);
+    SET_MOB_LEVEL(ch, GET_MAX_LEVEL(ch));
+
     set_title(ch);
     
     GET_EXP(ch) = 0;
@@ -3111,7 +3113,7 @@ void do_start(struct char_data *ch)
     ch->weight = number(si->min_wt, si->max_wt);
     ch->height = number(si->min_ht, si->max_ht);
     
-    ch->max_hit  = 10; /* These are BASE numbers   */
+    ch->max_hit  = 25; /* These are BASE numbers   */
     ch->max_mana = 0;
     ch->max_move = GET_CON(ch) + number(1,20) - 9;
     

@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/22 03:31:14 $
-*  $Revision: 1.58 $
+*  $Date: 1998/02/02 08:09:13 $
+*  $Revision: 1.59 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -323,6 +323,7 @@ public:
     byte level[MAX_CLASS];      /* PC / NPC s level                     */
     byte high_level[MAX_CLASS];	/* Max reached to date */
     byte max_level;		/* current highest level		*/
+    byte mob_level;		// level of corpse
     byte trust;			/* trust, for gods                      */
     
     byte talks[MAX_TONGUE];	/* PC s Tounges 0 for NPC           */

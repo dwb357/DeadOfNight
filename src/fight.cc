@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/08 21:52:39 $
-*  $Revision: 1.128 $
+*  $Date: 1998/02/10 02:51:37 $
+*  $Revision: 1.129 $
 */
 
 #include "config.h"
@@ -1236,7 +1236,8 @@ void die(struct char_data *ch)
 	
 	/* lose a level */
 	GET_LEVEL(ch, clss) = lev - 1;
-	GET_MAX_LEVEL(ch) = GetMaxLevel(ch);
+	SET_MAX_LEVEL(ch);
+	SET_MOB_LEVEL(ch);
 	
 	/* if we could gain before, set exp to 1 shy of gaining, otherwise 0 */
 	if(GET_EXP(ch) > EXP_TO_LEVEL(ch, lev))
@@ -1593,7 +1594,8 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
     if (IS_AFFECTED(ch, AFF_SNEAK)) 
 	affect_from_char(ch, SKILL_SNEAK);
 
-    if (v->parry < pulse &&
+    if ((GET_POS(v) > POSITION_SLEEPING) &&
+	v->parry < pulse &&
 	v->equipment[WEAR_OFFHAND] && 
 	((ITEM_TYPE(v->equipment[WEAR_OFFHAND]) == ITEM_ARMOR) ||
 	 (ITEM_TYPE(v->equipment[WEAR_OFFHAND]) == ITEM_WEAPON)) &&
@@ -1630,6 +1632,9 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
 	if(number(1,2)==2)
 	    send_to_char("You feel a rush of adrenaline as you realize you might die!\n\r", ch);
     }
+
+    if(IS_AFFECTED(ch, AFF_PARALYSIS))
+	weaken_stun(ch, dam);
 
     if(IS_PC(v) &&
        ((!v->desc) && !IS_IMMORTAL(v))) {

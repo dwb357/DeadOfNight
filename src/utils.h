@@ -6,8 +6,8 @@
 *  Usage: Utility macros                                                  *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:34:05 $
-*  $Revision: 1.25 $
+*  $Date: 1998/02/02 08:09:16 $
+*  $Revision: 1.26 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -56,7 +56,9 @@ bool is_light(struct room_data* rp);
 
 #define GET_HIGH_LEVEL(ch, i)	((ch)->high_level[i])
 
-#define GET_MAX_LEVEL(ch)	((ch)->max_level)
+inline int GET_MAX_LEVEL(char_data* ch) { return ch->max_level; }
+
+inline int GET_MOB_LEVEL(char_data* ch) { return ch->mob_level; }
 
 #define GET_CLASS_TITLE(ch, class, lev)   ((ch)->sex ?  \
    (((ch)->sex == 1) ? titles[(class)][(lev)].title_m : \
