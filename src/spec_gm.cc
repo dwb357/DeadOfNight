@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1996/04/01 02:18:13 $
- *  $Revision: 1.13 $
+ *  $Date: 1996/04/18 23:18:45 $
+ *  $Revision: 1.14 $
  */
 
 #include "config.h"
@@ -72,7 +72,9 @@ int GuildMaster(struct char_data* mast, struct char_data* ch,
 
 	    if(max < 50)
 		max -= 10;
-
+	    else
+		max = 127;
+	    
 	    switch(cmd)
 	    {
 	    case 243:		/* gain */
