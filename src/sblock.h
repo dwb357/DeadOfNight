@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Author: egreen $
+*  $Date: 1996/06/08 22:42:01 $
+*  $Revision: 1.3 $
 */
 
 /* string blocks */
@@ -12,6 +12,10 @@ public:
     ~string_block(void);
 
     void append(const char* str);
+    void append(const sstring_t* str)
+    {
+	append(ss_data(str));
+    }
     int printf(const char* fmt, ...);
     void page_string(char_data *ch);
     int is_empty(void);
