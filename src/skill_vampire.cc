@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/28 10:15:16 $
-*  $Revision: 1.5 $
+*  $Date: 1998/12/28 10:16:21 $
+*  $Revision: 1.6 $
 */
 #include "config.h"
 
@@ -142,7 +142,7 @@ void do_bleed(char_data *ch, char* args, int cmdNo)
 	int	bleed = dice(GET_MAX_LEVEL(ch), 6);
 
 	if(bleed > GET_HIT(vict))
-	    bleed = GET_HIT(vict);
+	    bleed = GET_HIT(vict) + 10;
 
 	act("You drain blood from $M.", FALSE, ch, NULL, vict, TO_CHAR);
 	act("$n drains blood from $N.", FALSE, ch, NULL, vict, TO_ROOM);
