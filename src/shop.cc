@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/09 16:38:40 $
-*  $Revision: 1.51 $
+*  $Date: 2002/12/12 13:30:46 $
+*  $Revision: 1.52 $
 ************************************************************************* */
 
 #include "system.h"
@@ -531,11 +531,11 @@ bool shop_keeper(SPEC_MOB_ARGS) {
             if(ch->in_room != shop->in_room)
                 break;
 
+            if(!AWAKE(targ))
+                return false;
+
             switch(cmd) {
             case cmdBuy:		// buy
-                if(!AWAKE(targ))
-                    return false;
-
                 if(FIGHTING(targ)) {
                     do_say(targ, "I'm too busy for that right now", cmd_fake);
                     return true;
@@ -544,9 +544,6 @@ bool shop_keeper(SPEC_MOB_ARGS) {
                 return true;
 
             case cmdSell:		// sell
-                if(!AWAKE(targ))
-                    return false;
-
                 if(FIGHTING(targ)) {
                     do_say(targ, "I'm too busy for that right now", cmd_fake);
                     return true;
@@ -555,9 +552,6 @@ bool shop_keeper(SPEC_MOB_ARGS) {
                 return true;
 
             case cmdValue:		// value
-                if(!AWAKE(targ))
-                    return false;
-
                 if(FIGHTING(targ)) {
                     do_say(targ, "I'm too busy for that right now", cmd_fake);
                     return true;
@@ -566,9 +560,6 @@ bool shop_keeper(SPEC_MOB_ARGS) {
                 return true;
 
             case cmdList:		// list
-                if(!AWAKE(targ))
-                    return false;
-
                 if(FIGHTING(targ)) {
                     do_say(targ, "I'm too busy for that right now", cmd_fake);
                     return true;
