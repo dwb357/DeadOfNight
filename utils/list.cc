@@ -43,7 +43,7 @@
 #define DoExperience	0x0100
 #define DoMultis	0x0200
 #define DoGuild		0x0400
-
+#define DoBuilders	0x0800
 #define	DefaultFlags	(DoClasses|DoLevels|DoAge|DoFlags|DoRaceSex)
 
 int flags = 0;
@@ -67,9 +67,10 @@ void Usage(const char* name)
 	    "	-v	display file version\n"
 	    "	-e	display experience\n"
 	    "	-p	display playing time\n"
-	    "	-m	display multi-classed chars only\n"
 	    "   -g      display guild and level\n"
 	    "	-C <CM>	display only chars matching CM\n" 
+	    "	-m	display multi-classed chars only\n"
+	    "	-b	display builders only\n"
 	    "	default flags are -claxr\n",
 	    name);
     exit(1);
@@ -81,7 +82,7 @@ int main(int argc, char **argv)
     extern int optind;
     extern char* optarg;
     
-    while((opt = getopt(argc, argv, "d:f?claxhrvepmC:g")) != EOF)
+    while((opt = getopt(argc, argv, "d:f?claxhrvepmC:gb")) != EOF)
     {
 	switch(opt)
 	{
@@ -96,6 +97,7 @@ int main(int argc, char **argv)
 	case 'p':	flags |= DoPlayTime;		break;
 	case 'm':	flags |= DoMultis;		break;
 	case 'g':	flags |= DoGuild;		break;
+	case 'b':	flags |= DoBuilders;		break;
 	case 'C':	ClassMask = atoi(optarg);	break;
 	    
 	default:
@@ -168,6 +170,9 @@ void show(char_data *ch)
     if((flags & DoMultis) && (HowManyClasses(ch) == 1))
 	return;
     
+    if((flags & DoBuilders) && (!IS_SET(ch->flags, PLR_BUILDER)))
+	return;
+
     if(flags & DoVersion)
 	printf("(%2d) ", ch->file_version);
     
