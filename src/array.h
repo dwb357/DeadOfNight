@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #ifndef __ARRAY__
@@ -48,12 +48,12 @@ extern void*		aiter_next(array_iterator*);
 extern void*		aiter_prev(array_iterator*);
 
 #define AITER_F(iter, var, type, arr) \
-{ \
+if(arr) { \
     array_iterator* iter = aiter_new(arr); \
     for(var = (type) aiter_first(iter) ; var ; var = (type) aiter_next(iter))
 
 #define AITER_B(iter, var, type, arr) \
-{ \
+if(arr) { \
     array_iterator* iter = aiter_new(arr); \
     for(var = (type) aiter_last(iter) ; var ; var = (type) aiter_prev(iter))
 
