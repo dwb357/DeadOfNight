@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:07:19 $
-*  $Revision: 1.39 $
+*  $Date: 2002/10/22 02:00:20 $
+*  $Revision: 1.40 $
 */
 #include "system.h"
 
@@ -78,6 +78,9 @@ int womb(room_data* targ, char_data *ch,
 
     case occurEnter:
         if(!GET_CLASS(ch)) {
+	    // make sure their name is all lower case and capitalize it
+	    ch->name = ch->name.lower().capitalize();
+
             print_log("%s enters the womb", GET_NAME(ch).c_str());
 
             add_womb(ch);

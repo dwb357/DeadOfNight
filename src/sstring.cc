@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:07:23 $
+*  $Revision: 1.18 $
  */
 
 #include "system.h"
@@ -60,27 +60,31 @@ void sstring_t::fread(FILE* fp)
     }
 }
 
-void sstring_t::lcase(void) 
+sstring_t& sstring_t::lower(void) 
 {
     char	temp[size() + 1];
 
     strcpy(temp, c_str());
     std::lcase(temp);
     assign(temp);
+
+    return *this;
 }
 
-void sstring_t::capitalize(void)
+sstring_t& sstring_t::capitalize(void)
 {
     if(size() > 0)
 	replace(0, 1, 1, toupper(at(0)));
+
+    return *this;
 }
 
 sstring_t sstring_t::lower(void) const
 {
-    char	temp[size() + 1];
+    return sstring_t(*this).lower();
+}
 
-    strcpy(temp, c_str());
-    std::lcase(temp);
-
-    return sstring_t(temp);
+sstring_t sstring_t::capitalize(void) const
+{
+    return sstring_t(*this).capitalize();
 }

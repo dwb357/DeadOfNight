@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:04:58 $
+*  $Revision: 1.37 $
 ************************************************************************* */
 
 #include "system.h"
@@ -41,8 +41,8 @@ public:
         mTrust = trust;
         mComment = comment;
 
-        mSite.lcase();
-        mName.lcase();
+        mSite.lower();
+        mName.lower();
     }
     SiteBan(void) {
         mAllow = false;
@@ -285,8 +285,8 @@ bool SiteBan::read(istream& str) {
 	;
     mComment = ptr;
 
-    mSite.lcase();
-    mName.lcase();
+    mSite.lower();
+    mName.lower();
 
     return true;
 
