@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/27 13:39:54 $
-*  $Revision: 1.74 $
+*  $Date: 2002/10/28 00:52:56 $
+*  $Revision: 1.75 $
 */
 
 #include "system.h"
@@ -849,10 +849,12 @@ void SetObjectLevel(obj_data* obj, int level)
 	    return;
 	}
 
-	if(proto->level)
-	    level = proto->level = min(level, proto->level);
-	else
+	if(0 == proto->level)
 	    proto->level = level;
+	else if(0 == level)
+	    level = proto->level;
+	else
+	    level = proto->level = min(level, proto->level);
     }
 
     obj->level = level;
