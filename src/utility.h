@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 19:25:48 $
-*  $Revision: 1.29 $
+*  $Date: 1998/10/10 03:19:11 $
+*  $Revision: 1.30 $
 */
 
 void slog(const char* str);
@@ -142,5 +142,7 @@ void unsneak(char_data* ch);
 void unhide(char_data* ch);
 
 int SkillCap(struct char_data* ch, int skillno);
+
+char_data* FindAnnoy(char_data* ch);
 
 #endif

@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/10/09 20:38:16 $						  *
-*  $Revision: 1.109 $							  *
+*  $Date: 1998/10/10 03:19:10 $						  *
+*  $Revision: 1.110 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2746,4 +2746,49 @@ void unhide(char_data* ch)
 	act("You notice $n as they step from the shadows.",
 	    TRUE,ch,0,0,TO_ROOM);
     }
+}
+
+char_data* FindAnnoy(char_data* ch)
+{
+    int count;
+    room_data* rp;
+    char_data* tar;
+
+    /* if we aren't in a room, obviously no other victims */
+    if(!(rp = real_roomp(ch->in_room)))
+	return (NULL);
+
+    /* if we're the only one in the room, don't bother */
+    if(rp->mob_count <= 1)
+	return NULL;
+    
+    /* if we're blind, don't bother */
+    if(IS_AFFECTED(ch, AFF_BLIND))
+	return NULL;
+    
+    /* if we don't have special vision and rooms dark, punt */
+    if(!IS_AFFECTED(ch, AFF_TRUE_SIGHT | AFF_GREAT_SIGHT | AFF_INFRAVISION)
+       && is_dark(rp))
+	return NULL;
+    
+    /* count possibilities */
+    for(count = 0, tar = rp->people ; tar ; tar = tar->next_in_room)
+	if(ch != tar && CAN_SEE(ch, tar) && !IS_NPC(tar) && !IS_IMMORTAL(tar))
+	    count++;
+
+    // if we can't find any, just punt 
+    if(!count)
+	return NULL;
+
+    // pick a random target
+    count = number(1, count);
+
+    for(tar = rp->people ; tar ; tar = tar->next_in_room)
+	if(ch != tar && CAN_SEE(ch, tar) && !IS_NPC(tar) && !IS_IMMORTAL(tar))
+	{
+	    if(count-- >= 0)
+		break;
+	}
+
+    return tar;
 }

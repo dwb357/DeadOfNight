@@ -7,8 +7,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:32 $
-*  $Revision: 1.39 $
+*  $Date: 1998/10/16 00:35:41 $
+*  $Revision: 1.40 $
 */
 
 /*  structures */
@@ -27,6 +27,8 @@ int GuildMaster(struct char_data* ch, int cmd, char* arg,
 		int clss, struct char_data* mast);
 
     /* mob special procs */
+int banana(struct char_data* targ, struct char_data *ch,
+	    OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int blocker(struct char_data* targ, struct char_data *ch,
 	    OccurType type, int cmd, const void *arg, SpecialProc *sp);
 int liquid_proc(struct char_data* targ, struct char_data *ch,

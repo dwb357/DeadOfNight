@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/23 08:36:26 $
-*  $Revision: 1.90 $
+*  $Date: 1998/10/16 04:55:07 $
+*  $Revision: 1.91 $
 */
 
 #include "config.h"
@@ -779,7 +779,7 @@ int NudgeNudge(struct char_data* targ, struct char_data *ch,
 	/*
 	 ** find a victim
 	 */
-	vict = FindVictim(targ);
+	vict = FindAnnoy(targ);
 	if (!vict)
 	    return(FALSE);
 	/* start following */
@@ -994,6 +994,25 @@ int cityguard(struct char_data* targ, struct char_data *ch,
     }
     
     return FALSE;
+}
+
+int banana(struct char_data* targ, struct char_data *ch,
+	    OccurType type, int cmd, const void *arg, SpecialProc *sp)
+{
+    if ((cmd >= 1) && (cmd <= 6) &&
+	(GET_POS(ch) == POSITION_STANDING) &&
+	(IS_PC(ch))) {
+	if (!saves_spell(ch, SAVING_PARA, IMM_HOLD)) {
+	    act("$N tries to leave, but slips on a banana and falls.",
+		TRUE, ch, 0, ch, TO_NOTVICT);
+	    act("As you try to leave, you slip on a banana.",
+		TRUE, ch, 0, ch, TO_VICT);
+	    GET_POS(ch) = POSITION_SITTING;
+	    return(TRUE); /* stuck */
+	}
+	return(FALSE);	/* he got away */
+    }
+    return(FALSE);
 }
 
 int Ringwraith(struct char_data* targ,  struct char_data *ch,
