@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:27 $
-*  $Revision: 1.13 $
+*  $Author: dwb $
+*  $Date: 1996/06/02 03:09:15 $
+*  $Revision: 1.14 $
 */
 #include "config.h"
 
@@ -21,6 +21,7 @@
 #include "block.h"
 #include "utils.h"
 #include "spec.h"
+#include "act.h"
 
 /* a blocker will intercept a move command to see if it leads to a room   */
 /* he is blocking. the block routine is the one used to determine who is  */
@@ -138,9 +139,9 @@ int abyss_block(struct char_data *c, struct char_data *v)
     return (TRUE);
 }
 
-int camelot_block(strut char_data*c, struct char_data*v )
+int camelot_block(struct char_data* c, struct char_data* v)
 {
-    do_say(ch, "I'm not dead yet!", 0);
+    do_say(c, "I'm not dead yet!", 0);
     return (TRUE);
 }
 

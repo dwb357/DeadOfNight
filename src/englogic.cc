@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/18 23:18:41 $
-*  $Revision: 1.13 $
+*  $Date: 1996/06/02 02:48:34 $
+*  $Revision: 1.14 $
 */
 
 #include "config.h"
@@ -652,7 +652,7 @@ int logic_thought_fortress (struct char_data *ch, struct char_data *vict)
 
 int logic_psionic_blast (struct char_data *ch, struct char_data *vict)
 {
-    if(IS_UNDEAD(vict))
+    if(IsUndead(vict))
 	return 0;
     return (logic_damage(vict, IMM_PSIONIC));   
 }
