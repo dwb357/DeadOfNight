@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/09/19 04:20:56 $
-*  $Revision: 1.68 $
+*  $Date: 2002/09/28 19:45:22 $
+*  $Revision: 1.69 $
 */
 
 #include "system.h"
@@ -761,7 +761,7 @@ void weight_change_object(obj_data *obj, int weight)
     }
 
     if(NULL != (tmp_obj = FindObject(obj->in_obj)))
-	weight_change_object(tmp_obj, weight);
+	contweight_change_object(tmp_obj, weight);
     else if(NULL != (tmp_ch = FindChar(obj->carried_by)))
     {
         IS_CARRYING_W(tmp_ch) += weight;
