@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/03/16 02:29:41 $
-*  $Revision: 1.30 $
+*  $Date: 1997/03/24 08:08:50 $
+*  $Revision: 1.31 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1282,9 +1282,6 @@ void panic_save(int signo)
     struct descriptor_data *i;
     struct char_data *c;
   
-    print_log("In panic save...  signo %d", signo);
-    rl_dump(0);
-
     if(interlock++)
     {
 	fprintf(stderr, "interlock already set, looping...\n");
@@ -1293,6 +1290,9 @@ void panic_save(int signo)
 	kill(getpid(), SIGKILL);
     }
     
+    print_log("In panic save...  signo %d", signo);
+    rl_dump(0);
+
     EACH_DESCRIPTOR(d_iter, i)
     {
 	if ((i->connected==CON_PLAYING) && 
