@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/10/16 00:35:42 $
-*  $Revision: 1.59 $
+*  $Date: 1998/10/25 06:54:55 $
+*  $Revision: 1.60 $
 **************************************************************************/
 
 #include "config.h"
@@ -196,7 +196,7 @@ room_proc_associations[] =
     MAKE_PROC(pet_shops, interestCommand),
     MAKE_PROC(pray_for_items, interestCommand),
     MAKE_PROC(room_saver, interestDropped | interestPicked | interestDelete | interestCreate),
-    MAKE_PROC(womb, interestCommand | interestHuh | interestEnter | interestCreate | interestLeft)
+    MAKE_PROC(womb, interestCommand | interestHuh | interestEnter | interestLeft)
     };
 const int	room_proc_count = (sizeof(room_proc_associations) /
 				   sizeof(*room_proc_associations));
