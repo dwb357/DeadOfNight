@@ -2,9 +2,9 @@
 #4150
 enfan blue~
 the blue enfan~
-There is an enfan here. It is dressed in a blue suit.
+There is an enfan here.  It is dressed in a blue suit.
 ~
-A small child-like being who struts about rather haughtily.
+This is a small child-like being who struts about rather haughtily.
 ~
 96 0 -400 A 0
 9 12 12 9d8+29 1d8+5
@@ -19,9 +19,9 @@ F
 #4151
 enfan grey~
 the grey enfan~
-There is an enfan here. It is dressed in a grey suit.
+There is an enfan here.  It is dressed in a grey suit.
 ~
-A small child like being who struts about rather haughtily.
+This is a small child-like being who struts about rather haughtily.
 ~
 96 0 -550 A 1
 11 10 10 11d8+55 2d8+2
@@ -36,9 +36,9 @@ F
 #4152
 enfan green~
 the green enfan~
-There is an enfan here. It is dressed in a green suit.
+There is an enfan here.   It is dressed in a green suit.
 ~
-A small child like being who struts about rather haughtily.
+This is a small child-like being who struts about rather haughtily.
 ~
 96 0 -700 A 1
 13 8 8 13d8+86 2d8+4
@@ -53,9 +53,9 @@ F
 #4153
 enfan purple~
 the purple enfan~
-There is an enfan here. It is dressed in a purple suit.
+There is an enfan here.  It is dressed in a purple suit.
 ~
-A small child like being who struts about rather haughtily.
+This is a small child-like being who struts about rather haughtily.
 ~
 96 0 -800 A 1
 15 6 6 15d8+123 2d8+6
@@ -70,9 +70,9 @@ F
 #4154
 enfan yellow~
 the yellow enfan~
-There is an enfan here. It is dressed in a yellow suit.
+There is an enfan here.  It is dressed in a yellow suit.
 ~
-A small child like being who struts about rather haughtily.
+This is a small child-like being who struts about rather haughtily.
 ~
 96 0 -900 A 1
 17 4 4 17d8+166 2d8+8
@@ -106,9 +106,9 @@ F
 #4156
 enfan green enfan~
 the green enfan~
-There is an enfan here. It is dressed in a green suit.
+There is an enfan here.  It is dressed in a green suit.
 ~
-A small child like being who struts about rather haughtily.
+This is a small child-like being who struts about rather haughtily.
 ~
 100 0 -700 A 1
 13 8 8 13d8+86 2d8+4
@@ -123,9 +123,9 @@ F
 #4157
 enfan purple~
 the purple enfan~
-There is an enfan here. It is dressed in a purple suit.
+There is an enfan here.  It is dressed in a purple suit.
 ~
-A small child like being who struts about rather haughtily.
+This is a small child-like being who struts about rather haughtily.
 ~
 96 0 -800 A 1
 15 6 6 15d8+123 2d8+6
@@ -140,9 +140,9 @@ F
 #4158
 enfan yellow~
 the yellow enfan~
-There is an enfan here. It is dressed in a yellow suit.
+There is an enfan here.  It is dressed in a yellow suit.
 ~
-A small child like being who struts about rather haughtily.
+This is a small child-like being who struts about rather haughtily.
 ~
 100 0 -900 A 1
 17 4 4 17d8+166 2d8+8
@@ -159,8 +159,8 @@ gargoyle stone~
 the gargoyle~
 A stone gargoyle stands before you blocking your way.
 ~
-A creature of from nightmares stands here!  It guards the entrance to
-this vile city of treachery, Orshingal.
+A creature from nightmares stands here!  It guards the entrance to this
+vile city of treachery, Orshingal.
 ~
 34 0 -500 A 1
 12 9 9 12d8+70 2d8+3
@@ -177,10 +177,10 @@ guard~
 a guard with a dog~
 A guard with a dog is glaring at you.
 ~
-You are being glared at by a professional thug. His beady little eyes
-burn holes in your soul. He asks you what you are doing here. You notice
-he is having a hard time holding back the dog that wants to rip your
-throat out.
+You are being glared at by a professional thug.  His beady little eyes
+burn holes in your soul.  He asks you what you are doing here.  You
+notice he is having a hard time holding back the dog that wants to rip
+your throat out.
 ~
 2 0 0 A 1
 20 1 1 20d8+241 2d8+11
@@ -197,9 +197,9 @@ guard~
 a guard with a dog~
 A professional guard for hire is standing here.
 ~
-This guard seems to move with fluid grace. She seems to do her work well
-since the dog she is holding hasn't killed you yet. It may be a challenge
-to get by her.
+This guard seems to move with fluid grace.  She seems to do her work
+well, since the dog she is holding hasn't killed you yet.  It may be a
+challenge to get by her.
 ~
 2 0 0 A 2
 22 -1 -1 22d8+299 3d8+9
@@ -216,9 +216,9 @@ dog~
 a large guard dog~
 A large guard dog strains to get at you!
 ~
-The dog is large. It has been bred, you think, from alaskan husky and pit
-bull with a little bit or clydesdale horse thrown in for luck. It doesn't
-look cute, friendly or nice since it wants you for lunch!
+The dog is large.  It has been bred, you think, from alaskan husky and
+pit bull with a little bit of clydesdale horse thrown in for luck.  It
+doesn't look cute, friendly or nice - and it wants you for lunch!
 ~
 96 0 0 A 1
 15 6 6 15d8+123 2d8+6
@@ -233,9 +233,9 @@ F
 #4163
 guard~
 a guard on duty~
-A guard on duty.
+A guard on duty patrols the room.
 ~
-The guard looks relaxed but you notice the weapon is close at hand.  All
+The guard looks relaxed but you notice his weapon is close at hand.  All
 armor and weapons are in excellent condition showing that the funders are
 well financed.
 ~
@@ -252,9 +252,9 @@ F
 #4164
 guard~
 a guard on duty~
-A guard on duty.
+A guard on duty stands at ease, watching the room.
 ~
-The guard looks relaxed but you notice the weapon is close at hand.  All
+The guard looks relaxed but you notice her weapon is close at hand.  All
 armor and weapons are in excellent condition showing that the funders are
 well financed.
 ~
@@ -273,8 +273,8 @@ kennel master~
 the kennel master~
 The kennel master is screaming at you to leave!
 ~
-The kennel master is a burly and hard edged kind of guy. His hands are
-scarred and he seems to have a short temper. He must since he doesn't
+The kennel master is a burly and hard-edged kind of guy.  His hands are
+scarred and he seems to have a short temper.  He must, since he doesn't
 even know you and already he is screaming at you!
 ~
 35 0 0 A 3
@@ -294,10 +294,9 @@ bolgard hero~
 Bolgard the hero~
 A shadow hero is here.
 ~
-A shadow detaches itself from the corner and you see a glimpse.  This
-person knows his way around. He is wearing equipment that is quiet but
-useful. You don't see his face but you do hear a low chuckle as he
-leaves.
+A shadow detaches itself from the corner and you see a glimpse of a
+person who knows his way around.  He is wearing equipment that is quiet
+but useful.  You don't see his face but you do hear a low chuckle.
 ~
 7 0 -500 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -314,7 +313,7 @@ F
 #4167
 sleeping person~
 a sleeping person~
-Someone is sleeping in the bed. Shhhhhhhh.
+Someone is sleeping in the bed.  Shhhhhhhh.
 ~
 At this distance you can't tell who is in the bed.
 ~
@@ -333,10 +332,10 @@ akus talb~
 Akus Talb~
 Akus Talb is reading a large tome quietly by candlelight.
 ~
-Akus is a drow elf. He has been shunned by his kind for years ever since
-he went above ground. He has violet eyes and shocking white hair on a
-deep black brow. He began adventuring over 300 years ago and has decided
-to retire. Here. You see, you are in his house.
+Akus is a drow elf.  He has been shunned by his kind for years ever since
+he went above ground.  He has violet eyes and shocking white hair on a
+deep black brow.  He began adventuring over 300 years ago and has decided
+to retire.  Here.  You see, you are in his house.
 ~
 3 8 0 L 3
 40 -19 -19 40d8+1081 4d8+22
@@ -360,7 +359,7 @@ a small dragon~
 A small dragon sleeps upon a bed of coins.
 ~
 The dragon is golden and it seems to have a faint shimmering about its
-body. You can't really tell what it is from.
+body.  You can't really tell what it is from.
 ~
 2 0 501 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -379,7 +378,7 @@ dragon golden~
 golden dragon~
 A large golden dragon is resting here with wings folded neatly.
 ~
-This dragon is impressive. Perfect form, color and manners.  It first
+This dragon is impressive.  Perfect form, color and manners.  It first
 asks you what you are doing here before it tries to kill you for trying
 to take its precious gold.
 ~
@@ -399,7 +398,7 @@ F
 #4150
 trap nitro~
 a nitro trap~
-A nitro trap is here
+A nitro trap is here.
 ~
 ~
 14 0 1 0
@@ -408,7 +407,7 @@ A nitro trap is here
 #4151
 bag holding~
 a bag of holding~
-a Large bag lies here at your feet.
+A large bag lies here at your feet.
 ~
 ~
 15 66 1 16777216
@@ -418,7 +417,7 @@ L
 1
 #4152
 greaves golden~
-a pair of Golden Greaves~
+a pair of golden greaves~
 A pair of golden greaves lie here.
 ~
 ~
@@ -429,7 +428,7 @@ A
 40 3
 #4153
 armlets golden~
-a pair of Golden Armlets~
+a pair of golden armlets~
 Some golden armlets have been left here.
 ~
 ~
@@ -441,7 +440,7 @@ A
 #4154
 one ring kennel~
 the one true ring~
-The one true Ring is here.
+The one true ring is here.
 ~
 ~
 9 33554496 3 2214593015
@@ -511,7 +510,7 @@ A small silver vial rests here.
 #4160
 gauntlets plate~
 a pair of plate gauntlets~
-A pair of plate gauntlets is lying on the ground.
+A pair of plate gauntlets are lying on the ground.
 ~
 ~
 9 0 129 73
@@ -520,7 +519,7 @@ A pair of plate gauntlets is lying on the ground.
 #4161
 plate leggings~
 a pair of plate leggings~
-A pair of plate leggings is lying here on the ground.
+A pair of plate leggings are lying here on the ground.
 ~
 ~
 9 0 33 73
@@ -529,7 +528,7 @@ A pair of plate leggings is lying here on the ground.
 #4162
 sleeves plate~
 a pair of plate sleeves~
-a pair of plate sleeves is lying here.
+A pair of plate sleeves are lying here.
 ~
 ~
 9 0 257 73
@@ -581,7 +580,7 @@ A
 24 -2
 #4167
 quickling bracers~
-some Quickling Bracers~
+some quickling bracers~
 Someone, in their haste, has forget to pick up the bracers lying here.
 ~
 ~
@@ -594,8 +593,8 @@ A
 17 -2
 #4168
 short sword of speed~
-a Short sword of Speed~
-a Short sword of Speed lies here.
+a short sword of speed~
+a short sword of speed lies here.
 ~
 ~
 5 65 8193 65
@@ -607,7 +606,7 @@ A
 2 1
 #4169
 gloves dwarf~
-some Dwarven gloves~
+some dwarven gloves~
 Thick dwarven gloves lay here.
 ~
 ~
@@ -690,7 +689,7 @@ A
 #4175
 crown strange medusa~
 a crown~
-A strange crown
+A strange crown has been forgotten in a corner.
 ~
 ~
 9 0 17 0
@@ -716,7 +715,7 @@ A
 #4177
 shield buckler pirate~
 a buckler~
-A buckler is lying here
+A buckler is lying here.
 ~
 ~
 9 0 513 0
@@ -729,7 +728,7 @@ A
 #4178
 drow chain shirt~
 a drow chain shirt~
-A drow chain shirt lies here
+A drow chain shirt lies here.
 ~
 ~
 9 64 9 0
@@ -760,7 +759,7 @@ A metal breast plate is lying on the ground.
 #4181
 gauntlets metal~
 a pair of metal gauntlets~
-A pair of metal gauntlets is lying on the ground.
+A pair of metal gauntlets are lying on the ground.
 ~
 ~
 9 0 129 73
@@ -787,7 +786,7 @@ A pair of metal leggings are lying here on the ground.
 #4184
 metal sleeves~
 a pair of metal sleeves~
-a pair of metal sleeves is lying here.
+a pair of metal sleeves are lying here.
 ~
 ~
 9 0 257 73
@@ -796,7 +795,7 @@ a pair of metal sleeves is lying here.
 #4185
 key gold~
 a gold key~
-There is a gold key here
+There is a gold key here.
 ~
 ~
 18 0 1 0
@@ -805,7 +804,7 @@ There is a gold key here
 #4186
 key old~
 an old key~
-There is a old key here
+There is a old key here.
 ~
 ~
 18 0 1 0
@@ -814,7 +813,7 @@ There is a old key here
 #4187
 boots strange~
 a pair of strange boots~
-A pair of strange boots sit on the floor rather correctly
+A pair of strange boots sit on the floor rather correctly.
 ~
 ~
 9 0 65 958
@@ -879,7 +878,7 @@ L
 #4192
 key chain~
 a key chain~
-A large chain of keys hangs on the wall
+A large chain of keys hangs on the wall.
 ~
 ~
 18 0 1 0
@@ -912,7 +911,7 @@ L
 #4195
 collar dog~
 a collar~
-a leather spiked collar sits here.
+A leather spiked collar sits here.
 ~
 ~
 9 0 4101 0
@@ -925,7 +924,7 @@ A
 #4196
 collar magical~
 a collar~
-a leather spiked collar sits here.
+A leather spiked collar sits here.
 ~
 ~
 9 0 4101 0
@@ -964,7 +963,7 @@ A
 #4199
 obsidian circlet kennel~
 a circlet of obsidian~
-a circlet of obsidian rests here.
+A circlet of obsidian rests here.
 ~
 ~
 9 33554464 17 33555244
@@ -993,7 +992,7 @@ A
 27 8
 E
 embossed embossing writing~
-The rod bears the simple inscription:  "The Regulator".
+  The rod bears the simple inscription: "The Regulator".
 ~
 #4201
 thin dirk kennel~
@@ -1052,7 +1051,7 @@ A
 #4205
 ring wizardry kennel~
 Akus Talb's ring of wizardry~
-A signet ring of the great Akus Talb is here!
+The signet ring of the great Akus Talb is here!
 ~
 ~
 9 33554496 3 134218750
@@ -1066,7 +1065,7 @@ A
 40 2
 #4206
 diamond bracelet~
-a Diamond Bracelet~
+a diamond bracelet~
 A diamond bracelet lies here.
 ~
 ~
@@ -1084,14 +1083,15 @@ L
 #ROOMS
 #4150
 Ershteep Road~
-  You are standing on a thin trail only wide enough for two.  The
-trail was once, apparently, the middle of a large and busy thorough-
-fare. It now lies overgrown by thick, impassable forest to the
-east and west. The trail leads further north where a small cottage
-becomes apparent and south back into the darkness of the forest.
+  You are standing on a thin trail only wide enough for two horses to
+pass.  The trail was once, apparently, the middle of a large and busy
+thoroughfare. It now lies overgrown by thick, impassable forest to the
+east and west.  The trail leads further north, where a small cottage
+becomes apparent, and south back into the darkness of the forest.
 ~
 74 0 3
 D0
+
 ~
 ~
 0 -1 4151
@@ -1102,11 +1102,11 @@ D1
 S
 #4151
 Ershteep Road~
-  You are standing on a thin trail only wide enough for two.  The trail
-was once, apparently, the middle of a large and busy thoroughfare.
-It now lies overgrown by thick, impassable forest to the east and
-west. The trail leads further north where a small cottage lies in a
-clearing.
+  You are standing on a thin trail only wide enough for two horses to
+pass.  The trail was once, apparently, the middle of a large and busy
+thoroughfare.  It now lies overgrown by thick, impassable forest to the
+east and west.  The trail leads further north where a small cottage lies
+in a clearing.
 ~
 74 0 3
 D0
@@ -1122,11 +1122,11 @@ More trail
 S
 #4152
 Ershteep Road~
-  You are standing on a bend of a thin trail only wide enough for
-two. The trail was once, apparently, the middle of a large and busy
-thoroughfare.  It now lies overgrown by thick, impassable forest to
-the east.  The trail leads further south and west.  To the north a
-small cottage lies in a natural clearing.  It looks deserted. 
+  You are standing on a bend of a thin trail only wide enough for two
+horses to pass. The trail was once, apparently, the middle of a large and
+busy thoroughfare.  It now lies overgrown by thick, impassable forest to
+the east.  The trail leads further south and west.  To the north a small
+cottage lies in a natural clearing.  It looks deserted. 
 ~
 74 0 3
 D0
@@ -1143,12 +1143,12 @@ A trail through the forest.~
 0 -1 4154
 S
 #4153
-A deserted cottage~
-  Once inside you see that the former inhabitants of this cottage
-left in a hurry.  There seems to be much that was left lying about.
-Now after many years only the things that aren't of much use lie here
-under a thick layer of dust.  There is a fireplace in the north wall
-over which a large painting hangs.  The only apparent exit is south. 
+A Deserted Cottage~
+  Once inside, you see that the former inhabitants of this cottage left
+in a hurry.  There seems to be much that was left lying about.  Now,
+after many years, only the things that aren't of much use remain here
+under a thick layer of dust.  There is a fireplace in the north wall over
+which a large painting hangs.  The only apparent exit is south. 
 ~
 74 8 0
 D0
@@ -1161,25 +1161,26 @@ D2
 0 -1 4152
 E
 fireplace~
-It looks like an ordinary fireplace but then a lock on the
-GRATE catches your eye. You have a distinct feeling they key is
-not here!~
+  It looks like an ordinary fireplace but then a lock on the grate
+catches your eye.
+~
 E
 lock grate~
-A lock made of a fine metal seems to be locking the grate in
-place.~
+  A lock made of a fine metal seems to be locking the grate in place.
+~
 E
 painting picture~
-A wonderfully crafted oil which depicts a scene outside a
-jewelers in a busy city street.~
+  A wonderfully crafted oil which depicts a scene outside a jeweler's
+shop in a busy city street.
+~
 S
 #4154
 Ershteep Road~
-  You are standing on a thin trail only wide enough for two.  The trail
-was once, apparently, the middle of a large and busy thoroughfare.
-It now lies overgrown by thick, impassable forest to the north and
-south. The trail leads further east and west.  To the northeast a
-small cottage lies in a natural clearing.  It looks deserted. 
+  You are standing on a thin trail only wide enough for two horses to
+pass.  The trail was once, apparently, the middle of a large and busy
+thoroughfare.  It now lies overgrown by thick, impassable forest to the
+north and south.  The trail leads further east and west.  To the
+northeast a small cottage lies in a natural clearing.  It looks deserted. 
 ~
 74 0 3
 D1
@@ -1193,11 +1194,11 @@ D3
 S
 #4155
 Fireplace Guard Room~
-  You stand in this small dim fireplace your light source dancing
-merrily and making shadowy pictures on the walls.  The walls seem to
-have been carved from solid stone around you.  There is a table along
-one wall and a few chairs that are presently unoccupied.  The open
-grate lies to your south and there is a passage to the north. 
+  You stand in this small dim fireplace, light dancing merrily and making
+shadowy pictures on the walls.  The walls seem to have been carved from
+solid stone around you.  There is a table along one wall and a few chairs
+that are presently unoccupied.  The open grate lies to your south and
+there is a passage to the north. 
 ~
 74 585 0
 D0
@@ -1211,10 +1212,10 @@ grate door south~
 S
 #4156
 Ershteep Road~
-  You are standing on a thin trail only wide enough for two.  The trail
-was once, apparently, the middle of a large and busy thoroughfare.
-It now lies overgrown by thick, impassable forest to the west and
-south. The trail leads further east and north. 
+  You are standing on a thin trail only wide enough for two horses to
+pass.  The trail was once, apparently, the middle of a large and busy
+thoroughfare.  It now lies overgrown by thick, impassable forest to the
+west and south.  The trail leads further east and north. 
 ~
 74 0 3
 D0
@@ -1228,10 +1229,10 @@ D1
 S
 #4157
 Ready Room~
-  This room is for the guards.  To make them more comfortable on the
-job, beds, tables and chairs have been provided.  By the looks of
-things there seems to be four maybe five guards living here.  There is
-a passage to the south and east and a door in the north wall. 
+  This room is for the guards.  To make them more comfortable on the job,
+beds, tables and chairs have been provided.  By the looks of things,
+there seem to be four, maybe five guards living here.  There is a passage
+to the south and east and a door in the north wall. 
 ~
 74 584 0
 D0
@@ -1249,12 +1250,12 @@ D2
 S
 #4158
 Ershteep Road~
-  You are standing on a thin trail only wide enough for two.  The trail
-was once, apparently, the middle of a large and busy thoroughfare.
-It now lies overgrown by thick, impassable forest to the north and
-east and leads straight up a very large mountain.  The trail leads
-further south and west.  You see a plateau where the trail disappears
-to the west. 
+  You are standing on a thin trail only wide enough for two horses to
+pass.  The trail was once, apparently, the middle of a large and busy
+thoroughfare.  It now lies overgrown by thick, impassable forest to the
+north and east and leads straight up a very large mountain.  The trail
+leads further south and west.  You see a plateau where the trail
+disappears to the west. 
 ~
 74 0 5
 D2
@@ -1268,10 +1269,9 @@ D3
 S
 #4159
 Ershteep Road~
-  You are standing at a triple junction.  To the north you see a
-wide boulevard, to the east a narrow trail leads down the hill and
-to the west there is a large, open field.  The way south is blocked
-by forest. 
+  You are standing at a triple junction.  To the north you see a wide
+boulevard, to the east a narrow trail leads down the hill and to the west
+there is a large, open field.  The way south is blocked by forest. 
 ~
 74 0 5
 D0
@@ -1290,8 +1290,8 @@ S
 #4160
 Ershteep Road~
   The road here is wider and seemingly more traveled.  The road leads
-north and south and is surrounded by impassable forest its the east
-and west sides.  On the horizon you see a large city wall. 
+north and south and is surrounded by impassable forest on the east and
+west sides.  On the horizon you see a large city wall. 
 ~
 74 0 3
 D0
@@ -1304,14 +1304,14 @@ D2
 0 -1 4159
 S
 #4161
-An open field~
-  You stand on one of the many concentric grassy rings of this
-field. In the center of the field a large unfamiliar tree is growing
-surrounded by a ring of earth then a ring of grass and so on so
-that a pattern of concentric circles emerges.  You feel a strange
-power coming from the tree but as you try to approach it you suddenly
-feel quite rejected. There is an exit to the east back to the trail.
-The forest is too thick to penetrate here. 
+An Open Field~
+  You stand on one of the many concentric grassy rings of this field. In
+the center of the field a large unfamiliar tree is growing surrounded by
+a ring of earth then a ring of grass and so on so that a pattern of
+concentric circles emerges.  You feel a strange power coming from the
+tree but as you try to approach it you suddenly feel quite rejected.
+There is an exit to the east back to the trail.  The forest is too thick
+to penetrate here. 
 ~
 74 0 2
 D1
@@ -1320,12 +1320,12 @@ D1
 0 -1 4159
 S
 #4162
-Outside the city wall~
-  As you stand before the city a very strange feeling overwhelms
-you. You get a sensation of great disaster but also a sense of
-lasting peace. The gates stand before you wide open and unattended.
-The road leads south and underneath the bridge you stand on lies a
-moat running east-west. 
+Outside the City Wall~
+  As you stand before the city a very strange feeling overwhelms you. 
+You get a sensation of great disaster but also a sense of lasting peace. 
+The gates stand before you, wide open and unattended.  The road leads
+south and underneath the bridge you stand on lies a moat running
+east-west. 
 ~
 74 0 1
 D0
@@ -1338,16 +1338,17 @@ D2
 0 -1 4160
 E
 moat~
-You look into the murky water below you and surmise that
-jumping in there would not be a wise thing to do. A number of
-rather heavy objects seem to be floating on the surface!~
+  You look into the murky water below you and surmise that jumping in
+there would not be a wise thing to do.  A number of rather heavy objects
+seem to be floating on the surface!
+~
 S
 #4163
 City Gates of Orshingal~
-  You stand inside the wall of the city where thousands of feet
-have trod.  To the south lies the relative safety of Ershteep Road,
-to the east and west are small rooms and to the north you can see into
-the city.  Strangely no normal city sounds seem to come from within! 
+  You stand inside the wall of the city where thousands of feet have
+trod.  To the south lies the relative safety of Ershteep Road, to the
+east and west are small rooms and to the north you can see into the city. 
+Strangely, no normal city sounds seem to come from within! 
 ~
 74 8 0
 D0
@@ -1368,11 +1369,11 @@ D3
 0 -1 4166
 S
 #4164
-Inside the main gates~
-  You stand inside the main gates of Orshingal, a city in ruins.
-The cities invaders seemed to take no care in their attack and bodies
-and rubble line the streets.  From here roads lead north, east and
-west. South leads back to the city gates. 
+Inside the Main Gates~
+  You stand inside the main gates of Orshingal, a city in ruins.  The
+city's invaders seemed to take no care in their attack and dessicated
+bodies and rubble line the streets.  From here roads lead north, east and
+west.  South leads back to the city gates. 
 ~
 74 0 1
 D0
@@ -1393,10 +1394,10 @@ Road~
 0 -1 4172
 S
 #4165
-Weapons' Storage~
-  You stand in an dimly lit room where all who entered the city
-left their weapons.  Shattered racks line the walls and a few broken
-weapons are scattered about.  The only exit is back to the east. 
+Weapon Storage~
+  You stand in an dimly lit room where all who entered the city left
+their weapons.  Shattered racks line the walls and a few broken weapons
+are scattered about.  The only exit is back to the east. 
 ~
 74 8 0
 D3
@@ -1406,8 +1407,8 @@ D3
 S
 #4166
 Guard Room~
-  You stand in what used to be a rest room for the guards watching
-the main gates to the west.  The only exit is to the main gates. 
+  You stand in what used to be a rest room for the guards watching the
+main gates to the west.  The only exit is to the main gates. 
 ~
 74 8 0
 D1
@@ -1417,10 +1418,10 @@ D1
 S
 #4167
 Huge Grotto~
-  The narrow tunnel open up to a huge grotto, at least a couple
-thousand feet wide and high.  You gasp in astonishment at the large
-pile of treasure piled on the ground, but on top of that large pile
-is a large dragon.... 
+  The narrow tunnel opens up to a huge grotto, at least a couple thousand
+feet wide and high.  There is an amazingly large pile of treasure piled
+on the ground, but beware... this is obviously the hoard of a dragon - or
+maybe more than one! 
 ~
 74 585 0
 D1
@@ -1430,8 +1431,8 @@ D1
 S
 #4168
 Narrow Tunnel~
-  The passage becomes natural rather abruptly.  It is a tight squeeze
-to get through, but it can be done. 
+  The passage becomes natural rather abruptly.  It is a tight squeeze to
+get through, but it can be done. 
 ~
 74 841 0 2
 D2
@@ -1445,8 +1446,8 @@ D3
 S
 #4169
 Behind the Secret Passage~
-  This passage seems to have been cut out of rock.  It leads north
-and south back through the secret passage. 
+  This passage seems to have been cut out of rock.  It leads north and
+south back through the secret passage. 
 ~
 74 585 0
 D0
@@ -1460,9 +1461,9 @@ secret false bottom~
 S
 #4170
 A wide street~
-  A cobblestone street, meandering through the town.  To the north is
-a large square dominated by a rather large mound in the center with
-a tree on it.  South is a junction of this street and another road. 
+  A cobblestone street, meandering through the town.  To the north is a
+large square dominated by a rather large mound in the center with a tree
+on it.  South is a junction of this street and another road. 
 ~
 74 0 1
 D0
@@ -1476,9 +1477,9 @@ A junction~
 S
 #4171
 On a Road~
-  You stand on a road which though covered in bodies and rubble
-seems to lead both east and west from here.  To the north is a mystic
-temple, strangely intact. 
+  You stand on a road which, though covered in bodies and rubble, seems
+to lead both east and west from here.  To the north is a mystic temple,
+strangely intact. 
 ~
 74 0 1
 D0
@@ -1496,8 +1497,8 @@ A junction~
 S
 #4172
 On a Road~
-  You stand on a road which leads both east and west from here.
-To the north is a broken down, old building. 
+  You stand on a road which leads both east and west from here.  To the
+north is a broken down, old building. 
 ~
 74 0 1
 D0
@@ -1515,11 +1516,10 @@ Road~
 S
 #4173
 Lounge~
-  This lavishly furnished room was created at great expense.
-Hand carved chairs covered in the finest silk rest on either side of
-the fireplace while above the fireplace hangs an exquisite world map.
-The floor is covered in exotic rugs and the walls appear to be polished
-obsidian. 
+  This lavishly furnished room was created at great expense.  Hand carved
+chairs covered in the finest silk rest on either side of the fireplace,
+while above the fireplace hangs an exquisite world map.  The floor is
+covered in exotic rugs and the walls appear to be polished obsidian. 
 ~
 74 584 0
 D1
@@ -1527,6 +1527,7 @@ D1
 ~
 0 -1 4175
 D2
+
 ~
 door south~
 39 4197 4157
@@ -1537,10 +1538,10 @@ D3
 S
 #4174
 Kennel~
-  From the barking and the smell, this appears to be the kennel for
-the dogs.  In one corner of the room there is a small shed and along
-the other wall are many small houses for the dogs.  The only exit
-you see is west. 
+  From the barking and the smell, this appears to be the kennel for the
+dogs.  In one corner of the room there is a small shed and along the
+other wall are many small houses for the dogs.  The only exit you see is
+west. 
 ~
 74 584 0
 D3
@@ -1550,10 +1551,10 @@ D3
 S
 #4175
 Master Bedroom~
-  This room is sparsely furnished.  Dark cloth covers the walls and
-there is but a single light in the room, a candle.  The candle rests
-on a table next to a rather plain bed.  On the opposite wall as the
-bed, rests a ornate chest that catches your eye. 
+  This room is sparsely furnished.  Dark cloth covers the walls and there
+is but a single light in the room, a candle.  The candle rests on a table
+next to a rather plain bed.  On the opposite wall as the bed rests an
+ornate chest that catches your eye. 
 ~
 74 584 0
 D0
@@ -1566,21 +1567,21 @@ D3
 0 -1 4173
 E
 bottom~
-The bottom of the chest appears to be false. Maybe there is
-a way to open the false bottom of the chest?
+  The bottom of the chest appears to be false.  Maybe there is a way to
+open the false bottom of the chest?
 ~
 E
 chest~
-The chest is highly polished and as you lean over to examine
-it you feel a slight breeze coming from the bottom of it.
+  The chest is highly polished and as you lean over to examine it you
+feel a slight breeze coming from the bottom of it.
 ~
 S
 #4176
 Guest Room~
-  This room is lavished furnished with all the comforts one could
-wish for.  The bed is plush and covered, the chairs all hand-carved,
-the chest of drawers looks to be antique.  There is what appears to
-be a sleeping figure in bed. 
+  This room is lavishly furnished with all the comforts one could wish
+for.  The bed is plush and covered, the chairs all hand-carved, the chest
+of drawers looks to be antique.  The covers of the bed are bunched up and
+disturbed from recent use. 
 ~
 74 584 0
 D1
@@ -1590,9 +1591,9 @@ D1
 S
 #4177
 On a Road~
-  You stand at a corner of a road which follows to city wall
-around. Through huge amounts of rubble to see that the road leads
-north and west from here. 
+  You stand at a corner of a road which follows the city wall around.
+Through huge amounts of rubble you see that the road leads north and west
+from here. 
 ~
 74 0 1
 D0
@@ -1635,11 +1636,11 @@ Road~
 0 -1 4178
 S
 #4180
-Armoury~
-  This ransacked shop once was an armoury and there are many pieces of
-ancient armour all rusting on the floor.  There is a locked cabinet
-on the floor which seems to have been overlooked.  Doors lead to the
-north and south. 
+Armory~
+  This ransacked shop once was an armory and there are many pieces of
+ancient armor all rusting on the floor.  There is a locked cabinet on the
+floor which seems to have been overlooked.  Doors lead to the north and
+south. 
 ~
 74 8 0
 D0
@@ -1652,10 +1653,9 @@ Road~
 0 -1 4172
 S
 #4181
-A small foyer~
-  This is a small room which connects three shops: The Armoury,
-Weaponry and Jewelry.  These lie to the south, west and north
-respectively. 
+A Small Foyer~
+  This is a small room which connects three shops: The Armory, Weaponry
+and Jewelry.  These lie to the south, west and north respectively. 
 ~
 74 8 0
 D0
@@ -1674,10 +1674,10 @@ S
 #4182
 The City Square~
   In the center of this large square, perched on the top of a small
-hillock, is an all to unfamiliar tree.  Radial lines of grass feed
-out from the tree and you feel a sense of power radiating from it.
-Exits lie north and south along a cobblestone street and east and
-west lead into buildings. 
+hillock, is an unfamiliar tree.  Radial lines of grass feed out from the
+tree and you feel a sense of power radiating from it.  Exits lie north
+and south along a cobblestone street and east and west lead into
+buildings. 
 ~
 74 0 1
 D0
@@ -1703,10 +1703,10 @@ D4
 S
 #4183
 South Chapel of the Temple~
-  You are at the south end of the great temple.  It is be-decked with
-many ancient symbols and artifacts.  The strange thing about this
-temple is that unlike the rest of the city it seems to be quite well
-kept.  An exit lies to the south and the main hall lies to the north. 
+  You are at the south end of the great temple.  It is bedecked with many
+ancient symbols and artifacts.  The strange thing about this temple is
+that, unlike the rest of the city, it seems to be quite well kept.  An
+exit lies to the south and the main hall lies to the north. 
 ~
 74 12 0
 D0
@@ -1719,9 +1719,10 @@ An exit back to the street~
 0 -1 4171
 E
 symbols~
-Strange symbols all in yellow and black are written on the walls.  You have
-never seen anything like it before in your life. The strangest thing is
-that you seem to think the symbols say something important.~
+  Strange symbols all in yellow and black are written on the walls.  You
+have never seen anything like it before in your life.  The strangest
+thing is that you seem to think the symbols say something important.
+~
 S
 #4184
 On a Road~
@@ -1740,10 +1741,10 @@ Road~
 S
 #4185
 The Main Hall~
-  Amazing patterns and dazzling images crowd your mind.  Swirling
-visual illusions make you reel and almost fall over.  There are exits
-north and south to small chapel like areas and in the east wall a
-small door leading who knows where? 
+  Amazing patterns and dazzling images crowd your mind.  Swirling visual
+illusions make you reel and almost fall over.  There are exits north and
+south to small chapel-like areas, and in the east wall is a small door
+leading who knows where? 
 ~
 74 8 0
 D0
@@ -1762,8 +1763,8 @@ S
 #4186
 On a Road~
   A bend in the road.  This was obviously where a great battle was
-fought as the stench here is overpowering.  The road continues south
-and east from here. 
+fought, as the stench here is overpowering.  The road continues south and
+east from here. 
 ~
 74 0 1
 D1
@@ -1777,8 +1778,8 @@ D2
 S
 #4187
 On a Road~
-  The road heads north and west at this point because at this point,
-what is left of the city wall dictates that it does. 
+  The road heads north and west at this point, as what is left of the
+city wall dictates that it does. 
 ~
 74 0 1
 D0
@@ -1792,8 +1793,8 @@ D3
 S
 #4188
 On a Road~
-  You stand on a north-south section of the road.  The city wall is
-west of here and an old building lies to the east. 
+  You stand on a north-south section of the road.  The city wall is west
+of here and an old building lies to the east. 
 ~
 74 0 1
 D0
@@ -1811,10 +1812,9 @@ D2
 S
 #4189
 On a Road~
-  At this point you can see through a hole in the wall of the city
-and see that there is a large plain to the east and moving around
-you see a large mountain to the north.  The road turns to the south
-and east here. 
+  At this point you can see through a hole in the wall of the city and
+there is a large plain to the east.  Moving around a bit, you see a large
+mountain to the north.  The road turns to the south and east here. 
 ~
 74 0 1
 D1
@@ -1828,10 +1828,10 @@ D2
 S
 #4190
 Weaponry~
-  This shop has been looted and pillaged many times and now all that
-is left are broken swords and a few scabbards.  There is an awful lot
-of blood on the walls and a pile of bones lies behind the counter.
-There is an exit to the west and a small foyer lies east of here. 
+  This shop has been looted and pillaged many times and now all that is
+left are broken swords and a few scabbards.  There is an awful lot of
+blood on the walls and a pile of bones lies behind the counter.  There is
+an exit to the west and a small foyer lies east of here. 
 ~
 74 8 0
 D1
@@ -1844,14 +1844,14 @@ An exit to the street~
 0 -1 4188
 E
 bones~
-The last remains of the weaponsmith.~
+  The last remains of the weaponsmith.
+~
 S
 #4191
 Jewelry~
-  With little regard for years of timeless work, the cities destroyers
+  With little regard for years of timeless work, the city's destroyers
 have badly damaged this place.  You can see little of any value
-here. The bones of the shopkeeper lie where he fell and they may
-still clutch something! 
+remaining.  The bones of the shopkeeper lie where he fell.
 ~
 74 8 0
 D1
@@ -1864,11 +1864,11 @@ D2
 0 -1 4181
 S
 #4192
-A wide street~
-  A cobblestone street, meandering through the town.  To the south is
-a large square dominated by a rather large mound in the center with
-a tree on it.  North is a junction of this street and another road.
-Small homes can be seen east and west of here. 
+A Wide Street~
+  A cobblestone street, meandering through the town.  To the south is a
+large square dominated by a rather large mound in the center with a tree
+on it.  North is a junction of this street and another road.  Small homes
+can be seen east and west of here. 
 ~
 74 0 1
 D0
@@ -1882,10 +1882,9 @@ D2
 S
 #4193
 North Chapel~
-  The dim candle light and smell of incense makes your head spin and
-you get the feeling that you could very well be in for a bit of peril
-in here!  There is an exit to the west and the Main Hall lies to the
-south. 
+  The dim candlelight and smell of incense makes your head spin and you
+get the feeling that you could very well be in for a bit of peril in
+here!  There is an exit to the west and the main hall lies to the south. 
 ~
 74 8 0
 D2
@@ -1898,9 +1897,9 @@ D3
 0 -1 4182
 S
 #4194
-By the tree~
-  Here, by the tree lie lots of bones and many bodies.  There is an
-exit down.  You might get to use it! 
+By the Tree~
+  Here, by the tree lie lots of bones and many bodies.  There is an exit
+down.  You might even get to use it! 
 ~
 74 0 1
 D5
@@ -1910,10 +1909,9 @@ The square~
 S
 #4195
 Cleric's Sanctum~
-  You feel quite out of place in here.  On the walls lie shelves
-which haven't seen the love of a cleaner in what is apparently
-centuries. Many books lie about them and there are some scrolls on
-the table before you.  You suddenly feel uneasy and you look around. 
+  You feel quite out of place in here.  On the walls lie shelves which
+haven't seen the love of a cleaner in what is apparently centuries.  Many
+books lie about them and there are some scrolls on the table before you. 
 ~
 74 72 0
 D3
@@ -1922,7 +1920,7 @@ door~
 33 -1 4185
 S
 #4196
-A street~
+A Street~
   The road runs north-south here. 
 ~
 74 0 1
@@ -1937,7 +1935,7 @@ D2
 S
 #4197
 On a Road~
-  The rubble lined road leads south and west from here. 
+  The rubble-lined road leads south and west from here. 
 ~
 74 0 1
 D2
@@ -1951,9 +1949,9 @@ D3
 S
 #4198
 On a Road~
-  The rubble lined road leads north and west from here.  Through the
-debris you see that the road leads distantly to the north where the
-remnants of the wall impede its progress and it turns east. 
+  The rubble-lined road leads north and west from here.  To the north
+through the debris you see that the road continues until the remnants of
+the wall impede its progress and it turns east. 
 ~
 74 0 1
 D0
@@ -1967,9 +1965,9 @@ D3
 S
 #4199
 On a Road~
-  The rubble lined road leads north and east from here.  Through the
-debris you see that the road leads distantly to the north where the
-remnants of the wall impede its progress and it turns east. 
+  The rubble-lined road leads north and west from here.  To the north
+through the debris you see that the road continues until the remnants of
+the wall impede its progress and it turns east. 
 ~
 74 0 1
 D0
@@ -1983,7 +1981,7 @@ D1
 S
 #4200
 On a Road~
-  The rubble lined road leads north-south here.  A small house lies
+  The rubble-lined road leads north-south here.  A small house lies
 to the east but no door is apparent in the wall. 
 ~
 74 0 1
@@ -1998,10 +1996,10 @@ D2
 S
 #4201
 On a Road~
-  The road turns here and leads south and east.  To the north the
-city wall lies in complete ruin and all the city which was beyond it
-is now just wasteland.  You get a strange sense of fear as you get
-closer to the wall.  There is no way thru all the rubble, luckily. 
+  The road turns here and leads south and east.  To the north the city
+wall lies in complete ruin and all the city which was beyond it is now
+just wasteland.  You get a strange sense of fear as you get closer to the
+wall.  There is no way through all the rubble, luckily. 
 ~
 74 0 1
 D1
@@ -2015,8 +2013,8 @@ D2
 S
 #4202
 Road Junction~
-  You stand at the junction of the two main roads in Orshingal.
-They lead south and east-west. 
+  You stand at the junction of the two main roads in Orshingal.  They
+lead south and east-west. 
 ~
 74 0 1
 D1
@@ -2034,8 +2032,8 @@ D3
 S
 #4203
 On a Road~
-  The rubble lined road leads north-south here.  A small house lies
-to the west but no door is apparent in the wall. 
+  The rubble-lined road leads north-south here.  A small house lies to
+the west but no door is apparent in the wall. 
 ~
 74 0 1
 D0
@@ -2050,9 +2048,9 @@ S
 #4204
 On a Road~
   The road turns here and leads south and west.  To the north the city
-wall lies in complete ruin and all the city which was beyond it is
-now just wasteland.  You get a strange sense of fear as you get closer
-to the wall.  There is a path leading northwards through the rubble. 
+wall lies in complete ruin and all the city which was beyond it is now
+just wasteland.  You get a strange sense of fear as you get closer to the
+wall.  There is a path leading northwards through the rubble. 
 ~
 74 0 1
 D0
@@ -2089,9 +2087,9 @@ D3
 S
 #4206
 Small House~
-  This small house, once occupied, now lies in ruins.  There are lots
-of food scraps on the floor here and some clothes lie strewn on the
-floor. Looks tidy eh? 
+  This small house, once occupied, now lies in ruins.  There are lots of
+food scraps on the floor here and some clothes lie strewn on the floor. 
+Looks tidy eh? 
 ~
 74 9 0
 D0
@@ -2120,9 +2118,9 @@ D3
 S
 #4208
 Small House~
-  This small house, once occupied, now lies in ruins.  There are lots
-of food scraps on the floor here and some clothes lie strewn on the
-floor. Looks tidy eh? 
+  This small house, once occupied, now lies in ruins.  There are lots of
+food scraps on the floor here and some clothes lie strewn on the floor. 
+Looks tidy eh? 
 ~
 74 9 0
 D0
@@ -2131,10 +2129,10 @@ D0
 0 -1 4207
 S
 #4209
-A pile of rubble~
-  You are standing on top of a pile of rubble.  To the north, a
-trail leads from the ruined city towards a dark forest.  It is very
-frightening to consider what is ahead 
+A Pile of Rubble~
+  You are standing on top of a pile of rubble.  To the north, a trail
+leads from the ruined city towards a dark forest.  It is very frightening
+to consider what might be ahead.
 ~
 74 0 0
 D0
@@ -2147,9 +2145,9 @@ D2
 0 -1 4204
 S
 #4210
-A winding trail~
+A Winding Trail~
   You are on a winding trail, leading from the city of Orshingal
-eastwards, into a dark, and tangled forest. 
+eastwards into a dark, and tangled forest. 
 ~
 74 0 0
 D1
