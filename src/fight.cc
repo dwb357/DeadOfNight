@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/09/27 04:42:16 $
-*  $Revision: 1.245 $
+*  $Author: sedmonds $
+*  $Date: 2001/11/28 18:39:33 $
+*  $Revision: 1.246 $
 */
 
 #include "config.h"
@@ -3849,7 +3849,8 @@ char_data *FindAnAttacker(char_data *ch)
         if(HasClass(tmp_ch, CLASS_WARRIOR) ||
 	    HasClass(tmp_ch, CLASS_PALADIN))
           ftot=2;
-        else if(HasClass(tmp_ch, CLASS_RANGER))
+        else if(HasClass(tmp_ch, CLASS_RANGER) ||
+	    HasClass(tmp_ch, CASS_BARD))
 	  ftot=1;
 
 	if(HasClass(tmp_ch, CLASS_CLERIC))
@@ -3862,8 +3863,7 @@ char_data *FindAnAttacker(char_data *ch)
 	         HasClass(tmp_ch,CLASS_DRUID))
 	  mtot=1;
 
-	if(HasClass(tmp_ch, CLASS_THIEF) ||
-		HasClass(tmp_ch, CLASS_BARD))
+	if(HasClass(tmp_ch, CLASS_THIEF))
 	  ttot=1;
 
         tmp_total=(fjump*ftot)+(cjump*ctot)+(tjump*ttot)+(mjump*mtot);
