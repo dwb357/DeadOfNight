@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/23 23:16:45 $
-*  $Revision: 1.177 $
+*  $Date: 1999/01/23 23:41:01 $
+*  $Revision: 1.178 $
 */
 
 #include "config.h"
@@ -1147,46 +1147,49 @@ void raw_kill(char_data *ch)
 	END;
     }
     
-    /*
-      remove the problem with poison, and other spells
-      */
-    affect_remove_all(ch);
-
-    if(CHAOS==1)
-    {
-	GET_HIT(ch) = GET_MAX_HIT(ch);
-	GET_MANA(ch) = GET_MAX_MANA(ch);
-	GET_MOVE(ch) = GET_MAX_MOVE(ch);
-    }
-    else
-	GET_HIT(ch) = 1;
-    update_pos(ch);
-    update_regens(ch, updateAll);
-    
-    /*
-      give them some food and water so they don't whine.
-      */
-    if(GET_COND(ch,THIRST) != -1)
-	GET_COND(ch,THIRST) = 12;
-    if(GET_COND(ch,FULL) != -1)
-	GET_COND(ch,FULL) = 12;
- 
-    /*
-     *   return them from polymorph
-     */
-  
+    // make the corpse and stuff it with all our belongings
     make_corpse(ch);
 
+    // really shouldn't be anything left, but paranoia reigns supreme
     StuffToRoom(ch, ch->in_room);
-    SaveChar(NULL, ch, AUTO_RENT, TRUE);
 
     if(IS_PC(ch))
     {
+	/*
+	  remove the problem with poison, and other spells
+	*/
+	affect_remove_all(ch);
+
+	// heal them up a bit (or a lot if CHAOS is set)
+	if(CHAOS==1)
+	{
+	    GET_HIT(ch) = GET_MAX_HIT(ch);
+	    GET_MANA(ch) = GET_MAX_MANA(ch);
+	    GET_MOVE(ch) = GET_MAX_MOVE(ch);
+	}
+	else
+	    GET_HIT(ch) = 1;
+	update_pos(ch);
+	update_regens(ch, updateAll);
+    
+	/*
+	  give them some food and water so they don't whine.
+	*/
+	if(GET_COND(ch,THIRST) != -1)
+	    GET_COND(ch,THIRST) = 12;
+	if(GET_COND(ch,FULL) != -1)
+	    GET_COND(ch,FULL) = 12;
+ 
 	char_from_room(ch);
 	char_to_room(ch, ROOM_PORTAL);
 	act("$n appears in a puff of greasy smoke.", TRUE, ch, 0, 0, TO_ROOM);
 	send_to_char("Your soul is wrenched away as reality shifts.\n\r", ch);
 	REMOVE_BIT(ch->mob_act, ACT_PATTACK);
+
+	// and finally save them to avoid duplication issues
+	SaveChar(NULL, ch, AUTO_RENT, TRUE);
+
+	actor_died(ch);
     }
     else
 	extract_char(ch);

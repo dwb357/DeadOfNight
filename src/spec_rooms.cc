@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1999/01/25 02:53:53 $
-*  $Revision: 1.53 $
+*  $Date: 1999/01/25 03:00:51 $
+*  $Revision: 1.54 $
 */
 #include "config.h"
 
@@ -110,8 +110,6 @@ int pet_shops(room_data* targ, char_data *ch,
 
 	char_to_room(pet, ch->in_room);
     
-	MakeCharmed(ch, pet);
-
 	if (*pet_name) {
 	    sprintf(buf,"%s %s", GET_IDENT(pet), pet_name);
 	    ss_free(pet->name);
@@ -123,6 +121,8 @@ int pet_shops(room_data* targ, char_data *ch,
 	    pet->description = ss_make(buf);
 	}
     
+	MakeCharmed(ch, pet);
+
 	IS_CARRYING_W(pet) = 0;
 	IS_CARRYING_N(pet) = 0;
     
