@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2003/04/17 12:39:25 $
-*  $Revision: 1.84 $
+*  $Date: 2003/04/28 12:12:37 $
+*  $Revision: 1.85 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1221,6 +1221,8 @@ void player_prompt(descriptor_data* point) {
 }
 
 
+static int gTimeToVoid = 7;
+static int gTimeToDC = 27;
 
 void check_idling(void)
 {
@@ -1235,7 +1237,7 @@ void check_idling(void)
 	if(GET_TRUST(ch) >= TRUST_DEMIGOD)
 	    continue;
 
-	if(ch->timer > 27)
+	if(ch->timer > gTimeToDC)
 	{
 	    obj_cost cost;
 
@@ -1265,7 +1267,7 @@ void check_idling(void)
 		    close_socket(d);
 	    }
 	}
-	else if(ch->timer > 7)
+	else if(ch->timer > gTimeToVoid)
 	{
 	    switch(ch->in_room)
 	    {
