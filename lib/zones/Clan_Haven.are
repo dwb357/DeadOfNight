@@ -91,7 +91,7 @@ The clan board~
 A large scroll, attached to an elaborate carving.
 ~
 use~
-24 512 0 0
+24 0 0 0
 0 0 0 0
 10000 0 0
 P
@@ -102,7 +102,7 @@ the fountain~
 A fountain sprays clear water into the air.
 ~
 use~
-17 536 0 0
+17 24 0 0
 24 24 0 2
 10000 0 0
 P
@@ -115,7 +115,7 @@ the ATM~
 An ATM lurks here.
 ~
 use~
-13 516 0 0
+13 4 0 0
 0 0 0 0
 10000 0 0
 P
@@ -155,7 +155,7 @@ L
 1
 #30206
 blue potion heal~
-the potion~
+a blue potion~
 A blue potion lays on its side.
 ~
 use~
@@ -166,7 +166,7 @@ L
 20
 #30207
 translucent potion refresh~
-the potion~
+a translucent potion~
 A translucent potion rests here on the ground.
 ~
 use~
@@ -175,20 +175,9 @@ use~
 1 6500 0
 L
 75
-#30208
-pewter potion mana~
-the potion~
-A pewter colored potion sloshes here.
-~
-use~
-10 16 1 0
-50 100 0 0
-1 9543 25
-L
-50
 #30209
 recall scroll~
-the scroll~
+a recall scroll~
 A scroll with tiny writing on it lies here.
 ~
 use~
@@ -284,14 +273,15 @@ S
 The Docks~
   Small crates line the sides of the docks.  The overhang above you reeks
 of fish and other things normal to the sea and its docks.  There is a
-small handwritten sign resting on the docks.
+small handwritten sign resting here and a smaller dock leads off to the
+east.
 ~
 0 512 0
 D1
 
 ~
 ~
-0 0 30224
+0 0 30247
 D0
 ~
 ~
@@ -304,7 +294,7 @@ D3
 D2
 ~
 ~
-0 0 30205
+0 0 30210
 E
 sign~
 Scribbled on the sign you see:
@@ -432,7 +422,7 @@ music and a subtle perfume lends a peaceful air to the lodge.
 D5
 ~
 ~
-3 0 30205
+3 0 30210
 D0
 ~
 ~
@@ -654,7 +644,7 @@ D3
 D2
 ~
 ~
-0 0 30221
+0 0 30223
 E
 sign~
 Scribbled on the sign you see:
@@ -686,7 +676,7 @@ D3
 D2
 ~
 ~
-0 0 30221
+0 0 30222
 E
 sign~
 Scribbled on the sign you see:
@@ -1086,7 +1076,7 @@ It is the main exit for leaving by way of foot, rather than magical.
 D3
 ~
 ~
-0 0 30205
+0 0 30206
 D1
 ~
 ~
@@ -1100,12 +1090,11 @@ properly concealed except when looking straight at it.  The sea rolls
 heavily against the rocks, crashing water alongside it.  You spot what
 appears to be a small island to the north of you.
 ~
-0 512 7 8 2
+0 512 7 4 2
 D2
-
 ~
 ~
-3 0 31327
+0 0 31327
 D0
 ~
 ~
@@ -1117,12 +1106,12 @@ S
 30202 1 1368 388 1418 438
 30203 1 1288 388 1338 438
 30204 1 1227 390 1277 440
-30205 1 1129 392 1179 442
-30206 1 1064 338 1114 388
+30205 1 1142 382 1192 432
+30206 1 1062 339 1112 389
 30207 1 978 100 1028 150
-30208 1 992 389 1042 439
+30208 1 993 386 1043 436
 30209 1 921 388 971 438
-30210 1 848 387 898 437
+30210 1 846 382 896 432
 30211 1 615 447 665 497
 30212 1 429 450 479 500
 30213 1 463 364 513 414
@@ -1133,14 +1122,14 @@ S
 30218 1 339 370 389 420
 30219 1 353 546 403 596
 30220 1 525 415 575 465
-30221 1 1364 254 1414 304
-30222 1 1240 126 1290 176
+30221 1 1372 284 1422 334
+30222 1 1235 211 1285 261
 30223 1 1143 255 1193 305
 30224 1 994 538 1044 588
-30225 1 1169 325 1219 375
+30225 1 1191 318 1241 368
 30226 1 532 343 582 393
 30227 1 747 465 797 515
-30228 1 746 385 796 435
+30228 1 746 367 796 417
 30229 1 745 539 795 589
 30230 1 808 466 858 516
 30231 1 615 375 665 425
@@ -1159,8 +1148,8 @@ S
 30244 1 431 127 481 177
 30245 1 168 456 218 506
 30246 1 100 516 150 566
-30247 1 1132 476 1182 526
-30248 1 1434 586 1484 636
+30247 1 1121 510 1171 560
+30248 1 1437 582 1487 632
 ~
 #SHOPS
 #30201
@@ -1227,11 +1216,11 @@ Haven~
 30248 30 2
 * AUTHOR: Bhaaaaaaaaaaaaaal
 X 0     30200     30212          Remove Board
-O 0     30200     1     30212    Clan Board
+O 0     30200     99     30212    Clan Board
 X 0     30201     30227          Remove Fountain
-O 0     30201     1     30227    Fountain
+O 0     30201     99     30227    Fountain
 X 0     30202     30227          Remove ATM
-O 0     30202     1     30227    ATM
+O 0     30202     99     30227    ATM
 M 0     30200     1     30230    Erika (Cleric Caster, level 41)
 M 0     30201     1     30229    Clark (General Storekeeper, level 10)
 G 1     30203     99          Backpack
@@ -1240,11 +1229,9 @@ G 3     30205     999          Oreo Cookies
 M 0     30202     1     30228    Toto (Potion Storekeeper, level 75)
 G 1     30206     999          Blue Potion (heal)
 G 2     30207     999          Translucent Potion (refresh)
-G 3     30208     999          Pewter Potion (mana)
-G 4     30209     999          Recall Scroll
+G 3     30209     999          Recall Scroll
 M 0     30203     1     30220    Lirra (receptionist, level 25)
 L 0     1010     9999          charter load limit - so they can be made easily
-D 0     30248     2     1    close the 'door'
 D 0     30210     4     1    Door Up in 30210
 D 0     30211     5     1    Door Down - 30211
 S
