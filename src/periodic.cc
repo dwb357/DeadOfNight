@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/04/29 19:54:22 $
-*  $Revision: 1.34 $
+*  $Date: 1997/05/02 05:11:18 $
+*  $Revision: 1.35 $
 */
 
 #include "config.h"
@@ -275,9 +275,16 @@ void gain_condition(struct char_data *ch,int condition,int value)
     GET_COND(ch,condition) = MAX(0,GET_COND(ch,condition));
     GET_COND(ch,condition) = MIN(24,GET_COND(ch,condition));
   
+    if(IS_NPC(ch))
+    {
+	if(GET_COND(ch, condition) < 1)
+	    GET_COND(ch, condition) = 1;
+	return;
+    }
+
     if(GET_COND(ch,condition))
 	return;
-  
+
     switch(condition){
     case FULL :
 	send_to_char("You are hungry.\n\r",ch);
