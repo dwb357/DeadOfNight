@@ -66,13 +66,13 @@ end
 create CGuild
 	number	19
 	name	"Wanderers"
-	master	"Dendrin"
+	master	"Malak"
 	entry	15
 end
 create CGuild
 	number	20
 	name	"Natural Order"
-        master  "Adon"
+        master  "None"
 	entry	15
 end
 create CGuild
@@ -99,6 +99,6 @@ end
 create CGuild
         number  26
         name    "Gaia's Path"
-        master  "Dyne"
+        master  "Regnaltus"
         entry   25
 end
