@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:44 $
-*  $Revision: 1.11 $
+*  $Date: 1998/11/09 19:25:09 $
+*  $Revision: 1.12 $
 */
 #include "config.h"
 
@@ -214,14 +214,14 @@ int choose_best(struct char_data *ch, int spell_list[])
 	    best_spell = i;
 	}
 
-    return best_spell;
+    return spell_list[best_spell];
 }
 
 int typecaster(struct char_data *ch, int area_affect, int spell_list[],
                char *buf, int cmd)
 {
     struct char_data *vict;
-    struct spell_info *ability;
+    struct spell_info *ability = 0;
     int choice;
 
     if (cmd || !AWAKE(ch))
@@ -242,14 +242,14 @@ int typecaster(struct char_data *ch, int area_affect, int spell_list[],
     choice=0;
     if (area_affect > 0 &&
 	ch->attackers > 1 &&
-	GET_MAX_LEVEL(ch)>=bestlevel(area_affect) &&
+	GET_MAX_LEVEL(ch) >= bestlevel(area_affect) &&
 	(ability = spell_by_number(area_affect)) != 0 &&
 	ability->logic(ch, FindChar(ch->fighting)) > 0)
-	choice = area_affect;
+	;
     else
-	choice = choose_best(ch, spell_list);
+	ability = spell_by_number(choose_best(ch, spell_list));
 
-    if((ability = spell_by_number(choice)) != 0)
+    if(ability)
     {
 	act(buf, TRUE, ch, 0, 0, TO_ROOM);
 	ability->cast(GET_MAX_LEVEL(ch), ch, "", SPELL_TYPE_SPELL, vict, 0);
