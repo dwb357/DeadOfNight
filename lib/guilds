@@ -19,4 +19,8 @@ create CGuild
 	entry	30
 	abbrev	"SOL"
 end
-
+create CGuilds
+	number	4
+	name	"Sherwood"
+	master	"Deleted"
+end
