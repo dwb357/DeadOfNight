@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2001/04/17 17:28:05 $
-*  $Revision: 1.114 $
+*  $Date: 2001/04/18 18:43:05 $
+*  $Revision: 1.115 $
  */
 
 
@@ -1452,7 +1452,11 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl)
 		obj->affected[0].modifier = tmpl->affected[0].modifier;
 		
 	}
-
+	else
+	{
+	    // maintain weapon damage - Smith
+	    obj->value[2] = min(obj->value[2],tmpl->value[2]);
+	}
 	/* if the weapon has been enchanted, find the last
 	   HND apply and copy it over */
 	if(!IS_SET(obj->extra_flags, ITEM_MAGIC) &&
