@@ -4,9 +4,9 @@
 *         Controls earthquakes now too.                                   *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: sedmonds $							  *
-*  $Date: 2001/10/01 06:34:28 $						  *
-*  $Revision: 1.27 $							  *
+*  $Author: smith $							  *
+*  $Date: 2001/12/09 14:23:28 $						  *
+*  $Revision: 1.28 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -114,12 +114,10 @@ void another_hour(int mode)
 			    update_pos(mob);
 			    if(GET_POS(mob)==POSITION_DEAD) {
 				/* Colorizes earthquake death messages - Sadis 9/25/01 */
-				act( ACT_RED "### $N was just killed in the earthquake!\n\r" ACT_NORMAL, FALSE, mob, NULL, mob, TO_WORLD | ACT_TO_ROOM );
+//				act( ACT_RED "### $N was just killed in the earthquake!\n\r" ACT_NORMAL, FALSE, mob, NULL, mob, TO_WORLD | ACT_TO_ROOM );
 				/* Spits earthquake deaths to log */
-				print_log( "%s (%s) killed by earthquake at %s(%d).",
-					  GET_NAME( mob ), GET_NAME( real_character(mob) ),
-					 real_roomp( mob->in_room)->name.data(), mob->in_room );
-				DamageEpilog(NULL, mob);
+//				print_log( "%s (%s) killed by earthquake at %s(%d).", GET_NAME( mob ), GET_NAME( real_character(mob) ), real_roomp( mob->in_room)->name.data(), mob->in_room );
+				DamageEpilog(NULL, mob, DEATH_EARTHQUAKE);
 			    }
 			}
 		    }

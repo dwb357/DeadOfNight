@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/12/10 06:28:09 $
-*  $Revision: 1.253 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/12 01:25:56 $
+*  $Revision: 1.254 $
 */
 
 #include "config.h"
@@ -944,12 +944,12 @@ void make_corpse(char_data *ch)
   
     if(IsUndead(ch)) {
 	corpse->name = "dust pile";
-	corpse->description = "A pile of dust is here.";
+	corpse->description = "A pile of dust is here.\n\r";
 	corpse->short_description = "a pile of dust";	   
 	corpse->weight = 1;
     } else if(IsOoze(ch)) {
 	corpse->name = "slime slimey ooze";
-	corpse->description = "A strange slimey ooze covers the ground.";
+	corpse->description = "A strange slimey ooze covers the ground.\n\r";
 	corpse->short_description = "a pile of goopy ooze";
 
 	corpse->weight = 1;
@@ -959,7 +959,7 @@ void make_corpse(char_data *ch)
 	snprintf(buf, sizeof(buf), "corpse %s",GET_REAL_NAME(ch));
 	corpse->name = buf;
     
-	snprintf(buf, sizeof(buf), "The corpse of %s is lying here.", GET_NAME(ch));
+	snprintf(buf, sizeof(buf), "The corpse of %s is lying here.\n\r", GET_NAME(ch));
 	corpse->description = buf;
     
 	snprintf(buf, sizeof(buf), "the corpse of %s", GET_NAME(ch));
@@ -1024,7 +1024,7 @@ void make_head(char_data* ch)
 	o->short_description = buf;
 	o->action_description = buf;
 
-	strn_cat(buf, " is lying on the ground.", sizeof(buf));
+	strn_cat(buf, " is lying on the ground.\n\r", sizeof(buf));
 	o->description = buf;
 
 	o->value[0] = 0;
@@ -2117,7 +2117,7 @@ int LifeSavers(char_data* ch)
     return 1;
 }
 
-int DamageEpilog(char_data *ch, char_data *victim)
+int DamageEpilog(char_data *ch, char_data *victim, int death_type)
 {
     int dead = 0;
     
@@ -2143,7 +2143,7 @@ int DamageEpilog(char_data *ch, char_data *victim)
 		death_exp(ch, victim);
 	    }
 	    else
-		death_cries(ch, victim, DEATH_NORMAL);
+		death_cries(ch, victim, death_type);
 	}
 
 	if(GET_POS(ch) == POSITION_DEAD)
@@ -2156,12 +2156,14 @@ int DamageEpilog(char_data *ch, char_data *victim)
 		death_exp(victim, ch);
 	    }
 	    else
-		death_cries(victim, ch, DEATH_NORMAL);
+		death_cries(victim, ch, death_type);
 	}
     }
 
     if(victim && GET_POS(victim) == POSITION_DEAD)
     {
+	if( IS_PC( victim ) )
+	  death_cries( victim, victim, death_type);
 	die(victim);
 	dead = 1;
     }
@@ -2250,6 +2252,12 @@ void death_cries(char_data* ch, char_data* victim, int death_type)
       case DEATH_SACRED:
 	name = "a SACRED room";
         break;
+      case DEATH_EARTHQUAKE:
+	name = "an earthquake";
+	break;
+      case DEATH_GOD_PROT:
+	name = "a god protected room";
+	break;
       default:
 	name = "an UNDEFINED death type";
 	break;
@@ -2283,8 +2291,14 @@ void death_cries(char_data* ch, char_data* victim, int death_type)
        case DEATH_SACRED:
 	message = ACT_RED "### $n was just burned to death by holy power." ACT_NORMAL;
 	break;
+       case DEATH_EARTHQUAKE:
+	message = ACT_RED "### $n was just killed in the earthquake." ACT_NORMAL;
+	break;
+       case DEATH_GOD_PROT:
+	message = ACT_RED "### $n incurred the wrath of the gods." ACT_NORMAL;
+	break;
        default:
-	message = ACT_RED "### $N was just killed." ACT_NORMAL;
+	message = ACT_RED "### $n was just killed." ACT_NORMAL;
 	break;
    }
     act(message,
@@ -2316,7 +2330,7 @@ int damage(char_data *ch, char_data *victim,
     if(WeaponSpell(ch, victim, attacktype, wpn))
 	return TRUE;
     
-    if(DamageEpilog(ch, victim)) return(TRUE);
+    if(DamageEpilog(ch, victim, DEATH_NORMAL)) return(TRUE);
 
     return(FALSE);		/* not dead */
 }

@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2001/12/09 23:22:00 $
-*  $Revision: 1.124 $
+*  $Author: smith $
+*  $Date: 2001/12/10 06:28:09 $
+*  $Revision: 1.125 $
 */
 
 #include "config.h"
@@ -1683,7 +1683,7 @@ int StatTeller(char_data* targ, char_data *ch,
 		act("$n sucks the last of your body away",
 		    FALSE, targ, 0, ch, TO_VICT);
 	    }
-	    DamageEpilog(targ, ch);
+	    DamageEpilog(targ, ch, DEATH_NORMAL);
 	    return TRUE;
 	}
 	break;
@@ -2210,7 +2210,7 @@ int trapper(char_data* targ, char_data *ch,
 		FALSE, tch, 0, targ, TO_ROOM);
 	    act("$n is dead!", FALSE, tch, 0, targ, TO_ROOM);
 	    SET_POS(tch, POSITION_DEAD);
-	    DamageEpilog(ch, tch);
+	    DamageEpilog(ch, tch, DEATH_NORMAL);
 	}
 	return(TRUE);
     }

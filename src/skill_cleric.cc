@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.37 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:26 $
+*  $Revision: 1.38 $
 */
 #include "config.h"
 
@@ -209,7 +209,7 @@ public:
 			FALSE, ch, NULL, NULL, TO_CHAR);
 		    use_hp(ch, dice(GET_MAX_LEVEL(ch), 24));
 		    update_pos(ch);
-		    DamageEpilog(NULL, ch);
+		    DamageEpilog(NULL, ch, DEATH_GOD_PROT);
 		}
 		else if(IS_SET(rp->room_flags, CIVILIZED))
 		    send_to_char("Nothing happens.\n\r", ch);

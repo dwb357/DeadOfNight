@@ -3,9 +3,9 @@
 
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.21 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/09 09:04:16 $
+*  $Revision: 1.22 $
 */
 
 #include "structs.h"
@@ -50,7 +50,7 @@ int SetVictFighting(char_data *ch, char_data *v);
 int SetCharFighting(char_data *ch, char_data *v);
 void DamageMessages( char_data *ch, char_data *v, int dam,
 		    int attacktype);
-int DamageEpilog(char_data *ch, char_data *victim);
+int DamageEpilog(char_data *ch, char_data *victim, int death_type);
 int is_charging(char_data* charger, char_data* chargee);
 void stop_charging(char_data* charger);
 void set_charging(char_data* ch, char_data* targ, int dir);

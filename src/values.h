@@ -4,9 +4,9 @@
 /* ************************************************************************
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.49 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/09 09:04:16 $
+*  $Revision: 1.50 $
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -710,8 +710,9 @@
 #define SPELL_TYPE_SKILL   5
 #define SPELL_TYPE_SONG	   6
 
-#define DEATH_NORMAL	0
-#define DEATH_SUN	1
-#define DEATH_SACRED	2
-
+#define DEATH_NORMAL		0
+#define DEATH_SUN		1
+#define DEATH_SACRED		2
+#define DEATH_EARTHQUAKE	3
+#define DEATH_GOD_PROT		4
 #endif
