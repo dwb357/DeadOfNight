@@ -765,13 +765,19 @@ void do_search(struct char_data *ch, char *arg, int cmd)
         if((rp = real_roomp(ch->in_room)) == NULL)
             send_to_char("Where are you anyway?\n\r", ch);
         else if(!search_exit(ch, rp, dir, chance))
+	{
+	    LearnFromMistake(ch, SKILL_SEARCH, false);
             send_to_char("You find nothing.\n\r", ch);
+	}
     }
     else if((obj = get_obj_vis(ch, item)) == NULL)
         send_to_char("You can't find it!\n\r", ch);
     else if(!search_object(ch, obj, chance))
+    {
+	LearnFromMistake(ch, SKILL_SEARCH, false);
         send_to_char("It appears to be safe!\n\r", ch);
-
+    }
+    
     charge_mana(ch, SKILL_SEARCH, TRUE);
 
     WAIT_STATE(ch, 2 * PULSE_VIOLENCE);
@@ -823,7 +829,10 @@ void search_room(struct char_data* ch, int chance)
             found++;
 
     if(!found)
+    {
+	LearnFromMistake(ch, SKILL_SEARCH, false);
         send_to_char("You find nothing!\n\r", ch);
+    }
 }
 
 int search_exit(struct char_data* ch, struct room_data* rp,
