@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/03/26 04:43:15 $
-*  $Revision: 1.11 $
+*  $Author: egreen $
+*  $Date: 1996/03/26 08:13:46 $
+*  $Revision: 1.12 $
 */
 
 #ifndef VNUM_H
@@ -20,6 +20,7 @@
 #define	NEWBIE_BREAD		409
 #define	NEWBIE_CUP		410
 #define	NEWBIE_BAG		411
+#define PANGAEA_MAP		3727
 
 /********************
   Used in hero.h
