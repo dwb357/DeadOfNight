@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/03/18 04:49:41 $
-*  $Revision: 1.13.1.1 $
+*  $Author: egreen $
+*  $Date: 1996/03/26 05:10:23 $
+*  $Revision: 1.15 $
 */
 #include "config.h"
 
@@ -513,7 +513,7 @@ void do_fletchery(struct char_data *ch, char *argument, int command)
     }
 
     /* Let's force the people to have "components" for the arrow */
-    if (!(obj = ch->equipment[WEAR_OFFHAND]) || ObjVnum(obj) != 6658)
+    if (!(obj = ch->equipment[WEAR_OFFHAND]) || ObjVnum(obj) != OBJ_FEATHERS)
     {
 	send_to_char("You need to hold some feathers to make arrows.\n\r",ch);
 	return;
