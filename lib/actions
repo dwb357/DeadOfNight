@@ -632,7 +632,17 @@ $n points accusingly at $N.
 $n points accusingly at you.
 Point at who?
 You point at yourself stupidly.
-#
+$n stupidly points the finger at $mself.
+
+190 0 0
+You snarl at everything and everyone.
+$n snarls without target, angry at everything.
+You snarl at $M.
+$n snarls angrily at $N.
+$n snarls angrily at you.
+Snarl at how?
+You snarl at yourself.  Not having a good day?
+$n snarls at $mself, not happy at all.
 
 198 0 0
 You yodel like the best of the Tyrolean mountaineers.
@@ -657,7 +667,7 @@ $n flirts with $N.
 $n flirts with you.
 Flirt with who?
 You flirt with yourself, since you know you'll get lucky!
-$n flirts with $mself... someone is going to get lucky tonight!
+$n flirts with $mself...  Someone is going to get lucky tonight!
 
 263 0 0
 You disagree completely.
@@ -677,7 +687,7 @@ $n ducks out of the way!
 265 0 0
 You go 'duh'.
 $n screams DUUHHHH!!
-You scream DDUUHHH at $M.
+You scream DUUUHHH at $M.
 $n screams DUUUUHHHH!! at $N.
 $n screams DUUHHHH at you.
 DUH WHO?
