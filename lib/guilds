@@ -72,6 +72,12 @@ create CGuild
 	entry	15
 end
 create CGuild
+	number	16
+	name	"Solamnia"
+	master	"Paladine"
+	entry	15
+end
+create CGuild
 	number		17
 	name		"Watchers"
 	master		"Tivao"
