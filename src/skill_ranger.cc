@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/03/14 03:33:18 $
-*  $Revision: 1.57 $
+*  $Date: 1999/03/17 04:25:23 $
+*  $Revision: 1.58 $
 */
 #include "config.h"
 
@@ -219,7 +219,7 @@ void do_ration(struct char_data *ch, char *argument, int cmd)
 	return;
     }
     
-    sprintf(buffer,"a Ration%s",OBJ_SHORT(corpse)+10);
+    sprintf(buffer,"Ration%s",OBJ_SHORT(corpse)+10);
     ss_free(food->short_description);
     food->short_description=ss_make(buffer);
     ss_free(food->action_description);
