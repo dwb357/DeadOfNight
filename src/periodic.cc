@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/19 20:09:09 $
-*  $Revision: 1.91 $
+*  $Author: smith $
+*  $Date: 2002/12/10 21:04:20 $
+*  $Revision: 1.92 $
 */
 
 #include "system.h"
@@ -66,7 +66,9 @@ word mana_gain(char_data *ch) {
                 HasClass(ch, CLASS_PSI))
             gain *= 4;
         else if(HasClass(ch, CLASS_CLERIC)     ||
-                HasClass(ch, CLASS_DRUID)      ||
+                HasClass(ch, CLASS_DRUID))      
+            gain *= 3;
+        else if(HasClass(ch, CLASS_RANGER)     ||
                 HasClass(ch, CLASS_BARD)       ||
                 HasClass(ch, CLASS_PALADIN)    ||
                 HasClass(ch, CLASS_SHIFTER))
