@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:10 $
-*  $Revision: 1.64 $
+*  $Author: smith $
+*  $Date: 2002/08/31 03:23:27 $
+*  $Revision: 1.65 $
 ************************************************************************* */
 
 #include "system.h"
@@ -55,11 +55,18 @@ void weight_change_object(obj_data *obj, int weight) {
 
     obj->weight += weight;
 
-    if((tmp_ch = FindChar(obj->carried_by)) != 0)
+    if(NULL != (tmp_obj = FindObject(obj->in_obj)))
+	weight_change_object(tmp_obj, weight);
+    else if(NULL != (tmp_ch = FindChar(obj->carried_by)))
+    {
         IS_CARRYING_W(tmp_ch) += weight;
-
-    for(tmp_obj = FindObject(obj->in_obj) ; tmp_obj ; tmp_obj = FindObject(tmp_obj->in_obj))
-        tmp_obj->cont_weight += weight;
+	if(IS_CARRYING_W(tmp_ch) < 0)
+	{
+	    print_slog("Bad weight change on character %s.", 
+		       GET_REAL_NAME(tmp_ch));
+	    IS_CARRYING_W(tmp_ch) = 0;
+	}
+    }
 }
 
 
