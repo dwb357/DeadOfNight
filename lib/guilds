@@ -34,6 +34,11 @@ create CGuild
 	entry		15
 end
 create CGuild
+	number		7
+	name		"Watchers"
+	master		"Omega"
+	entry		15
+create CGuild
 	number		8
 	name		"BlOoDMaGeS"
 	master		"Venek"
