@@ -38,7 +38,7 @@ while (1)
   endif
 
   # back up player files
-  tar czf lib/players/`date '+%Y%m%d.%H%M'`.tgz -C lib players.d
+  tar czf lib/players/`date '+%Y%m%d.%H%M'`.tgz -C lib players.d >& syslog
 
   echo "autoscript starting game `date`" >& syslog
 
