@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2003/03/02 10:38:52 $
-*  $Revision: 1.90 $
+*  $Date: 2003/03/03 00:59:11 $
+*  $Revision: 1.91 $
 */
 
 #include "system.h"
@@ -910,8 +910,8 @@ obj_data::obj_data(DOMElement* node)
 	case ITEM_STAFF:
 	case ITEM_WAND:
 	    /* wand and staff charges */
-	    value[1] = min(getIntAttribute(node, "value1", value[1]),
-			   value[2]);
+	    value[2] = min(getIntAttribute(node, "value2", value[2]),
+			   value[1]);
 	    break;
 
 	case ITEM_LIGHT:
