@@ -5,8 +5,8 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2002/01/18 15:21:30 $						  *
-*  $Revision: 1.166 $							  *
+*  $Date: 2002/01/18 15:54:52 $						  *
+*  $Revision: 1.167 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2909,6 +2909,7 @@ void count_spirit(obj_data* obj) {
 
         if(rp &&
                 !IS_SET(rp->room_flags, SACRED) &&
+                !IS_SET(rp->room_flags, PEACEFUL) &&
                 !IS_SET(rp->room_flags, CIVILIZED)) {
             if(rp->deaths.size() == 0)
                 death_rooms.push_back(rm);
