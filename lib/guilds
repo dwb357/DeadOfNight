@@ -22,30 +22,10 @@ create CGuild
 	entry		16
 end
 create CGuild
-	number		5
-	name		"ZHA"
-	master		"Gontano"
-	entry		15
-end
-create CGuild
 	number		6
 	name		"Crusaders"
 	master		"Sagedon"
 	entry		15
-end
-create CGuild
-	number		8
-	name		"BlOoDMaGeS"
-	master		"Venek"
-	entry		15
-end
-create CGuild
-	number		9
-	name		"T.H.U.G.S."
-	master		"Thea"
-	entry		15
-	level		7
-	enlist		6
 end
 create CGuild
 	number	10
@@ -72,18 +52,6 @@ create CGuild
 	entry 	15
 end
 create CGuild
-	number	15
-	name	"Doomguard"
-	master	"Kithkanan"
-	entry	15
-end
-create CGuild
-	number	16
-	name	"Solamnia"
-	master	"Paladine"
-	entry	15
-end
-create CGuild
 	number		17
 	name		"Watchers"
 	master		"Tivao"
@@ -108,12 +76,6 @@ create CGuild
 	entry		15
 end
 create CGuild
-	number		21
-	name		"Rustics"
-	master		"Oberon"
-	entry		15
-end
-create CGuild
 	number		22
 	name		"Five Rings"
 	master		"Devoid"
@@ -123,10 +85,4 @@ create CGuild
 	number		23
 	name		"Inner Sanctum"
 	master		"Rizzen"
-end
-create CGuild
-	number		24
-	name		"Sumerians"
-	master		"Lavendar"
-	entry		30
 end
