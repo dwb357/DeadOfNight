@@ -64,4 +64,8 @@ create CGuild
 	master	"Elyl"
 	entry	15
 end
-
+create CGuild
+	number 	12
+	name	"Builders"
+	master	"Mbuna"
+end
