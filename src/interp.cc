@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:46 $
-*  $Revision: 1.80 $
+*  $Date: 1998/12/30 04:36:18 $
+*  $Revision: 1.81 $
 */
 
 #include "config.h"
@@ -110,35 +110,35 @@ char* AUTH_MESSAGE =
 
 void hide_test(char_data *ch, int cmd)
 {
-  /* for now legal commands include tell/gtell, can be removed later */  
-  static int legal[]={8 /*exits*/, 15 /*look*/, 16 /*score*/, 19 /*tell*/,
-                      20 /*inventory*/, 38 /*help*/, 39 /*who*/,
-                      54 /*news*/, 55 /*equipment*/, 62 /*weather*/,
-                      69 /*save*/, 76 /*time*/, 168 /*info*/,
-                      174 /*levels*/, 199 /*brief*/, 200 /*wizlist*/,
-                      201 /*consider*/, 212 /*credits*/, 213 /*compact*/,
-                      215 /*deafen*/, 217 /*wimpy*/, 233 /*title*/,
-                      236 /*attribute*/, 237 /*world*/, 238 /*allspells*/,
-                      259 /*spells*/, 320 /*commands*/, 323 /*gtell*/,
-                      324 /*alias*/, 325 /*unalias*/, 337 /*display*/,
-                      338 /*aggressive*/, 341 /*color*/, 347 /*notell*/,
-                      348 /*flags*/, 350 /*autoexit*/, 351 /*helptopics*/,
-                      400 /*motd*/, 404 /*page*/, 417 /*channels*/,
-                      234 /*whozone*/, 153 /*hide*/, 41 /*echo*/,
-		      253 /*leeches*/, 0};  
-  int x=0;
+    /* for now legal commands include tell/gtell, can be removed later */  
+    static int legal[]={8 /*exits*/, 15 /*look*/, 16 /*score*/, 19 /*tell*/,
+			20 /*inventory*/, 38 /*help*/, 39 /*who*/,
+			54 /*news*/, 55 /*equipment*/, 62 /*weather*/,
+			69 /*save*/, 76 /*time*/, 168 /*info*/,
+			174 /*levels*/, 199 /*brief*/, 200 /*wizlist*/,
+			201 /*consider*/, 212 /*credits*/, 213 /*compact*/,
+			215 /*deafen*/, 217 /*wimpy*/, 233 /*title*/,
+			236 /*attribute*/, 237 /*world*/, 238 /*allspells*/,
+			259 /*spells*/, 320 /*commands*/, 323 /*gtell*/,
+			324 /*alias*/, 325 /*unalias*/, 337 /*display*/,
+			338 /*aggressive*/, 341 /*color*/, 347 /*notell*/,
+			348 /*flags*/, 350 /*autoexit*/, 351 /*helptopics*/,
+			400 /*motd*/, 404 /*page*/, 417 /*channels*/,
+			234 /*whozone*/, 153 /*hide*/, 41 /*echo*/,
+			253 /*leeches*/, 
+			449, 450,	// spy, trail
+			0};  
+  
 
-  if (!IS_AFFECTED(ch, AFF_HIDE) || affected_by_spell(ch, SKILL_CHAMELEON)
-     || affected_by_spell(ch, SKILL_CAMOUFLAGE))
-    return;
+    if (!IS_AFFECTED(ch, AFF_HIDE) || affected_by_spell(ch, SKILL_CHAMELEON)
+	|| affected_by_spell(ch, SKILL_CAMOUFLAGE))
+	return;
 
-  while (legal[x]) {
-    if (legal[x]==cmd)
-      return;
-    x++;
-  }
+    for(const int* ptr = legal ; *ptr ; ++ptr)
+	if(*ptr == cmd)
+	    return;
 
-  unhide(ch);
+    unhide(ch);
 }
 
 void command_interpreter(char_data *ch, char *argument, int expand)
