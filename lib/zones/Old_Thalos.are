@@ -1776,7 +1776,7 @@ A small, engraved ebony seal is here.~
 ~
 18 0 16385 0
 30 0 0 0
-2 500 20
+2 500 -1
 #2282
 seal ivory~
 an engraved ivory seal~
@@ -1784,7 +1784,7 @@ A small, engraved ivory seal lies here.~
 ~
 18 0 16385 0
 31 0 0 0
-2 500 20
+2 500 -1
 #ZONE
 #950
 Old Thalos~
