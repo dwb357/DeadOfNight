@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/27 13:39:58 $
-*  $Revision: 1.281 $
+*  $Date: 2002/10/28 08:36:15 $
+*  $Revision: 1.282 $
 */
 
 #include "system.h"
@@ -2344,7 +2344,8 @@ int HitCheckDeny(char_data *ch, char_data *victim, int type) {
 }
 
 int IsWeaponTooHeavy(char_data *ch, obj_data* wpn) {
-    return wpn && (GET_OBJ_WEIGHT(wpn) > str_app[GET_STR(ch)].wield_w);
+    return (0 != wpn &&
+	    GET_OBJ_WEIGHT(wpn) > str_app[GET_STR(ch)].wield_w);
 }
 
 /* calculate thaco. the lower the better */
@@ -2353,15 +2354,17 @@ int CalcThaco(char_data *ch, obj_data* wpn) {
     int calc_thaco;
 
     if(!IS_NPC(ch))
-        calc_thaco=thaco(ch);
+        calc_thaco = thaco(ch);
     else
         calc_thaco = 30;	/* mob thaco is in their hitroll */
 
-    if(IsWeaponTooHeavy(ch, wpn)) {
+    if(IsWeaponTooHeavy(ch, wpn))
+    {
         calc_thaco += 3*(GET_OBJ_WEIGHT(wpn) - str_app[GET_STR(ch)].wield_w);
         if(number(1,2) == 1)
             send_to_char(
-                "You grunt with effort as you try to manage that overbearing weapon.\n\r",ch);
+"You grunt with effort as you try to manage that overbearing weapon.\n\r",
+			 ch);
     }
 
     calc_thaco -= str_app[GET_STR(ch)].tohit;
@@ -2632,8 +2635,7 @@ void hit(char_data *ch, char_data *victim, int type) {
             thaco = +5;		/* offhand has a -5 penalty */
     }
 
-    if(wielded)
-        thaco += CalcThaco(ch, wielded);
+    thaco += CalcThaco(ch, wielded);
 
     StartFight(ch, victim, 0, false);
 
