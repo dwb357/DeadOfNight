@@ -2,8 +2,8 @@
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:34 $
-*  $Revision: 1.34 $
+*  $Date: 2002/01/18 07:44:56 $
+*  $Revision: 1.35 $
 */
 
 #include "config.h"
@@ -374,13 +374,12 @@ void Channel::Tell(char_data* ch, char_data* vict, const char* mesg)
     else if(!CAN_SEE(vict, ch))
 	name = "Someone";
     else if(!IS_IMMORTAL(vict) || !IS_SET(ch->mob_act, ACT_POLYSELF))
-	name = toupper(GET_NAME(ch));
+	name = capitalize(GET_NAME(ch));
     else
     {
-	name = toupper(GET_NAME(ch));
+	name = capitalize(GET_NAME(ch));
 	snprintf(poly, sizeof(poly), " (%s)", GET_REAL_NAME(ch));
     }
-
     print_ch(vict, mMesgFormat, name, poly, mesg);
 }
 
@@ -397,10 +396,10 @@ void Channel::Emote(char_data* ch, char_data* vict, const char* mesg)
     else if(!CAN_SEE(vict, ch))
 	name = "Someone";
     else if(!IS_IMMORTAL(vict) || !IS_SET(ch->mob_act, ACT_POLYSELF))
-	name = toupper(GET_NAME(ch));
+	name = capitalize(GET_NAME(ch));
     else
     {
-	name = toupper(GET_NAME(ch));
+	name = capitalize(GET_NAME(ch));
 	snprintf(poly, sizeof(poly), " (%s)", GET_REAL_NAME(ch));
     }
 
@@ -659,10 +658,10 @@ void Tell(char_data* ch, char_data* vict, const char* mesg)
     else if(!CAN_SEE(vict, ch))
 	name = "Someone";
     else if(!IS_IMMORTAL(vict) || !IS_SET(ch->mob_act, ACT_POLYSELF))
-	name = toupper(GET_NAME(ch));
+	name = capitalize(GET_NAME(ch));
     else
     {
-	name = toupper(GET_NAME(ch));
+	name = capitalize(GET_NAME(ch));
 	snprintf(poly, sizeof(poly), " (%s)", GET_REAL_NAME(ch));
     }
 
@@ -689,10 +688,10 @@ void Emote(char_data* ch, char_data* vict, const char* mesg)
     else if(!CAN_SEE(vict, ch))
 	name = "Someone";
     else if(!IS_IMMORTAL(vict) || !IS_SET(ch->mob_act, ACT_POLYSELF))
-	name = toupper(GET_NAME(ch));
+	name = capitalize(GET_NAME(ch));
     else
     {
-	name = toupper(GET_NAME(ch));
+	name = capitalize(GET_NAME(ch));
 	snprintf(poly, sizeof(poly), " (%s)", GET_REAL_NAME(ch));
     }
 
