@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:58 $
-*  $Revision: 1.80 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.81 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -481,8 +481,8 @@ public:
     CHARACTER	hunting;	/* Hunting person..                     */
     CHARACTER	was_fighting;	// who was beating on us when we lost link
 
-    char_data*	binding;	/* binding shapeshifter */
-    char_data*	binded_by;	/* bound */
+    CHARACTER	binding;	/* binding shapeshifter */
+    CHARACTER	binded_by;	/* bound */
     char_data*	ridden_by;
     char_data*	mounted_on;
 

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.78 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:24 $
+*  $Revision: 1.79 $
  */
 
 #include "config.h"
@@ -795,8 +795,8 @@ void char_data::clear(void)
     was_fighting = 0;
     hunting = 0;
     
-    binding = NULL;
-    binded_by = NULL;
+    binding = 0;
+    binded_by = 0;
     ridden_by = NULL;
     mounted_on = NULL;
 

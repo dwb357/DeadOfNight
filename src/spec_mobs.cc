@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.123 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/09 23:22:00 $
+*  $Revision: 1.124 $
 */
 
 #include "config.h"
@@ -2623,7 +2623,7 @@ int constrictor_snake(char_data* targ, char_data *ch, OccurType type,
 
     switch (type) {
 	case (occurCombat):
-	  if( vict->binded_by && vict->binded_by != targ)
+	  if( vict->binded_by && vict->binded_by != targ->Ident())
 	    return (FALSE);
 
 // if we're not bound to the victim, try to bind around the victim
@@ -2639,15 +2639,15 @@ int constrictor_snake(char_data* targ, char_data *ch, OccurType type,
 	      act("$n manages to wrap $mself around you!",FALSE,targ,0,vict,TO_VICT);
 	      act("$n wraps $mself around $N!",TRUE,targ,0,vict,TO_ROOM);
  
-	      targ->binding=vict;
-	      vict->binded_by=targ;
+	      targ->binding=vict->Ident();
+	      vict->binded_by=targ->Ident();
 	    }
 	    return (TRUE);
 	  }
 
 	  break;
 	case (occurBindAction):
-	  if( vict->binded_by && targ->binding == vict ) {
+	  if( vict->binded_by && targ->binding == vict->Ident() ) {
 // if its already bound, constrict it.
 	    dam=dice(GET_MAX_LEVEL(targ), 10);
 

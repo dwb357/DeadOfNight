@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/10/08 07:59:48 $
-*  $Revision: 1.60 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:27 $
+*  $Revision: 1.61 $
 */
 #include "config.h"
 
@@ -725,10 +725,14 @@ void do_bind (COMMAND_ARGS)
     return;
 
   if (ch->fighting && ch->binding) {
-    act("You release $N from your binding grip!",FALSE,ch,0,ch->binding,TO_CHAR);
-    act("$n releases you from $s binding grip!",FALSE,ch,0,ch->binding,TO_VICT);
-    act("$n releases $N from $s binding grip!",TRUE,ch,0,ch->binding,TO_ROOM);
-    ch->binding->binded_by=0;
+    if ((victim = FindChar(ch->binding))) {
+      act("You release $N from your binding grip!",FALSE,ch,0,victim,TO_CHAR);
+      act("$n releases you from $s binding grip!",FALSE,ch,0,victim,TO_VICT);
+      act("$n releases $N from $s binding grip!",TRUE,ch,0,victim,TO_ROOM);
+      victim->binded_by=0;
+    }
+    else 
+      print_log("%s releasing bind on non-existant character.",GET_NAME(ch));
     ch->binding=0;
     return;
   }
@@ -765,8 +769,8 @@ void do_bind (COMMAND_ARGS)
     act("$n pounces on you and binds you in a crushing grip!",FALSE,ch,0,victim,TO_VICT);
     act("$n pounces on $N and binds $M in a crushing grip!",TRUE,ch,0,victim,TO_ROOM);
 
-    ch->binding=victim;
-    victim->binded_by=ch;
+    ch->binding=victim->Ident();
+    victim->binded_by=ch->Ident();
   }
 }
 
@@ -783,7 +787,11 @@ void do_contract (COMMAND_ARGS)
     return;
   }
 
-  victim=ch->binding;
+  if (!(victim=FindChar(ch->binding))) {
+    print_log("%s trying to contract on non-existant character.",GET_NAME(ch));
+    ch->binding=0;
+    return;
+  }
 
   charge_mana(ch, SKILL_CONTRACT, TRUE);
   WAIT_STATE(ch, 4);

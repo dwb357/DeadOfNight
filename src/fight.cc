@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/12/09 09:04:16 $
-*  $Revision: 1.251 $
+*  $Author: smith $
+*  $Date: 2001/12/09 14:23:25 $
+*  $Revision: 1.252 $
 */
 
 #include "config.h"
@@ -219,7 +219,8 @@ public:
 		    stop_fighting(attacker);
 		else if(attacker->binding) {
 		    deal_binding(attacker);
-		    OccurToMob(attacker, attacker->binding, occurBindAction, 0, NULL );
+		    if ((victim = FindChar(attacker->binding)))
+		        OccurToMob(attacker, victim, occurBindAction, 0, NULL );
 		}
 		else if((victim = FindChar(attacker->fighting)))
 		{
@@ -723,11 +724,17 @@ void set_fighting(char_data *ch, char_data *vict)
 
 void deal_binding(char_data* attacker)
 {
-    char_data*	victim = attacker->binding;
+    char_data*	victim = FindChar(attacker->binding);
+    
+    if (!victim) {
+        print_log("%s binding non-existant character.",GET_NAME(attacker));
+        attacker->binding=0;
+        return;
+    }
     
     if(attacker->in_room != victim->in_room ||
-       attacker->fighting != attacker->binding->Ident() ||
-       victim->binded_by != attacker)
+       attacker->fighting != attacker->binding ||
+       victim->binded_by != attacker->Ident())
     {
 	victim->binded_by = 0;
 	attacker->binding = 0;
@@ -736,11 +743,17 @@ void deal_binding(char_data* attacker)
 
 void deal_bound(char_data* attacker)
 {
-    char_data*	victim = attacker->binded_by;
+    char_data*	victim = FindChar(attacker->binded_by);
+    
+    if (!victim) {
+        print_log("%s bound by non existant character",GET_NAME(attacker));
+        attacker->binded_by=0;
+        return;
+    }
     
     if(attacker->in_room != victim->in_room ||
-       attacker->fighting != attacker->binded_by->Ident() ||
-       victim->binding != attacker)
+       attacker->fighting != attacker->binded_by ||
+       victim->binding != attacker->Ident())
     {
 	victim->binding = 0;
 	attacker->binded_by = 0;
@@ -832,13 +845,13 @@ void stop_fighting(char_data *ch)
     }
     ch->fighting = 0;
     
-    if((victim = ch->binding))
+    if((victim = FindChar(ch->binding)))
     {
 	victim->binded_by=0;
 	ch->binding=0;
     }
 
-    if((victim = ch->binded_by))
+    if((victim = FindChar(ch->binded_by)))
     {
 	victim->binding=0;
 	ch->binded_by=0;
