@@ -17,7 +17,7 @@ end
 create CGuild
 	number	7
 	name	"Amazons"
-	master	"Epona"
+	master	"Cas"
 	sponsor	"Alicia"
 	max	6
 	enlist	4
@@ -48,6 +48,5 @@ create CGuild
 	level	5
 	eject	5
 	entry	50	
-	abbrev	"Hav"
 end
 
