@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:31:12 $
-*  $Revision: 1.40 $
+*  $Date: 1998/02/02 08:09:02 $
+*  $Revision: 1.41 $
 */
 #include "config.h"
 
@@ -61,8 +61,7 @@ void do_hunt (struct char_data *ch, char *argument, int command)
  
   if (!IS_LIGHT(ch->in_room) && !IS_AFFECTED(ch, AFF_TRUE_SIGHT) && !IS_AFFECTED(ch, AFF_GREAT_SIGHT))
   {
-      path_kill(ch->hunt_info);
-      ch->hunt_info = NULL;
+      ClearHunt(ch);
       send_to_char("It's too dark in here to track...\n\r",ch);
       return;
   }
@@ -107,6 +106,8 @@ void do_hunt (struct char_data *ch, char *argument, int command)
       send_to_char("The horrible weather blurs the marks on the ground.\n\r", ch);
    } 
 
+  ClearHunt(ch);
+
   ch->hunt_info =
       path_to_name(ch->in_room, name, dist, HUNT_THRU_DOORS | HUNT_GLOBAL);
   
@@ -114,10 +115,7 @@ void do_hunt (struct char_data *ch, char *argument, int command)
 
   if (ch->hunt_info && IS_AFFECTED(ch->hunt_info->victim, AFF_SNEAK) &&
      !IS_IMMORTAL(ch))
-  {
-      path_kill (ch->hunt_info);
-      ch->hunt_info = NULL;
-  }
+      ClearHunt(ch);
  
   if(!ch->hunt_info)
   {
@@ -705,15 +703,14 @@ void do_track(struct char_data *ch, char *argument, int cmd)
 	     affected_by_spell(ch, SPELL_MINOR_TRACK) ||
 	     affected_by_spell(ch, SPELL_MAJOR_TRACK)) & HUNT_GLOBAL;
     
+    ClearHunt(ch);
+
     ch->hunt_info =
 	path_to_name(ch->in_room, name, dist, flags | HUNT_THRU_DOORS);
 
     if (ch->hunt_info && IS_AFFECTED(ch->hunt_info->victim, AFF_SNEAK) &&
        !IS_IMMORTAL(ch))
-    {
-        path_kill (ch->hunt_info);
-        ch->hunt_info = NULL;
-    }
+	ClearHunt(ch);
 
     if(!ch->hunt_info)
     {
@@ -755,10 +752,7 @@ int track(struct char_data *ch)
 	send_to_char("##You have found your target!\n\r",ch);
     killtrack:
 	if(ch->hunt_info)
-	{
-	    path_kill(ch->hunt_info);
-	    ch->hunt_info = 0;
-	}
+	    ClearHunt(ch);
 	return -1;
     }
 

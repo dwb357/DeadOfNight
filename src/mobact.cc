@@ -4,8 +4,8 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/05/30 05:10:42 $
-*  $Revision: 1.24 $
+*  $Date: 1997/09/30 01:34:02 $
+*  $Revision: 1.26 $
  ************************************************************************* */
 
 #include "config.h"
@@ -150,8 +150,11 @@ int mobile_wander(struct char_data *ch)
 
 void ClearHunt (struct char_data *ch)
 {
-    path_kill(ch->hunt_info);
-    ch->hunt_info = 0;
+    if(ch->hunt_info)
+    {
+	path_kill(ch->hunt_info);
+	ch->hunt_info = 0;
+    }
 }
 
 void FoundHated (struct char_data *ch, struct char_data *targ)
@@ -186,8 +189,7 @@ int MobHunt(struct char_data *ch)
   
   if(ch->persist<=0)
   {
-    path_kill(ch->hunt_info);
-    ch->hunt_info = 0;
+    ClearHunt(ch);
     return 0;
   }
 
@@ -204,14 +206,12 @@ int MobHunt(struct char_data *ch)
       {
 	if(Hates(ch, vict))
 	  FoundHated (ch, vict);
-	path_kill(ch->hunt_info);
-	ch->hunt_info = 0;
+	ClearHunt(ch);
       }
     }
     else if(dest == ch->in_room)
     {
-      path_kill(ch->hunt_info);
-      ch->hunt_info = 0;
+      ClearHunt(ch);
     }
     return 1;
   }

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/26 01:48:10 $
-*  $Revision: 1.69 $
+*  $Date: 1998/02/02 08:09:07 $
+*  $Revision: 1.70 $
 */
 
 #include "config.h"
@@ -1368,10 +1368,7 @@ int Keftab(struct char_data* targ, struct char_data *ch,
 		found = TRUE;
 	}
 	if(!found)
-	{
-	    path_kill(targ->hunt_info);
-	    targ->hunt_info = 0;
-	}
+	    ClearHunt(targ);
     }
 
     return found;
@@ -3264,10 +3261,7 @@ int bounty_hunter(struct char_data* targ, struct char_data* ch,
     if(attack_convict(targ))	/* if we've found one */
     {
 	if(targ->hunt_info)	/* cancel any in progress track */
-	{
-	    path_kill(targ->hunt_info);
-	    targ->hunt_info = 0;
-	}
+	    ClearHunt(targ);
 	return 1;
     }
   
@@ -3313,8 +3307,7 @@ int bounty_hunter(struct char_data* targ, struct char_data* ch,
 		TRUE, targ, NULL, targ->hunt_info->victim, TO_CHAR);
 	    act("$n spits in disgust.",
 		TRUE, targ, NULL, NULL, TO_ROOM);
-	    path_kill(targ->hunt_info);
-	    targ->hunt_info = 0;
+	    ClearHunt(targ);
 	}
     }
 

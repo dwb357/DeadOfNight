@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/01/28 05:08:28 $						  *
-*  $Revision: 1.87 $							  *
+*  $Date: 1998/02/02 08:09:15 $						  *
+*  $Revision: 1.88 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -1437,6 +1437,8 @@ void SetHunting( struct char_data *ch, struct char_data *tch)
   if(dist < 50)
     dist = 50;
   
+  ClearHunt(ch);
+x
   ch->hunt_info =
     path_to_char(ch->in_room, tch, dist, HUNT_THRU_DOORS | HUNT_GLOBAL);
 

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/22 03:31:10 $
-*  $Revision: 1.72 $
+*  $Date: 1998/02/02 08:08:49 $
+*  $Revision: 1.73 $
  */
 
 
@@ -145,8 +145,7 @@ void reset_char(struct char_data *ch)
     ch->binding=0;
     ch->binded_by=0;
 
-    path_kill(ch->hunt_info);
-    ch->hunt_info = 0;
+    ClearHunt(ch);
     
     if (GET_HIT(ch) <= 0)
 	GET_HIT(ch) = 1;
