@@ -1,15 +1,15 @@
 			 ** IMMORTAL MOTD **
-			     27 July 2002
+			     1 Sept 2002
 				   
 	      ** ALL PAGES MUST BE ANSWERED PROMPTLY **
 
+  Fixed the bug preventing at 3 <command> from working if 3 was aliased.
   Judge should now properly clear hatred status as needed.
   "load file guilds" is now implemented so changes to lib/guilds can
 be imported without a reboot.
   Renting will no longer reset an immortals home room.  This also has
 the side affect that you can rent at an inn and will log back in in
 your home room.  You should also be able to rent while invisible now.
-
   Siteban has undergone some changes.  You can now (in fact SHOULD)
 comment your bans with the syntax:
 	site deny <site> "<comment>"
