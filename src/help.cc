@@ -299,19 +299,20 @@ string_block help_data::display_help( char_data *ch ) {
 /*
  * Syntaxes
  */
-  if( syntaxCount() > 0 )
-    sb.append("Syntax:     ");
-
+  int synt = 0;
   for( counter = 0 ; counter < syntaxCount() ; counter++ ) {
     syntaxItem si = getSyntaxItem(counter);
     int trust = si.getMinTrust();
     if( trust <= GET_TRUST(ch) ) {
-      if( counter != 0 ) {
+      if( synt == 0 ) {
+        sb.append("Syntax:     ");
+      } else {
         char tbuf[MAX_STRING_LENGTH];
         sprintf(tbuf,"%12s","");
         sb.append(tbuf);
       }
-      if( trust <= GET_TRUST(ch) && trust) {
+      synt++;
+      if( trust) {
         unsigned int trust = si.getMinTrust();
         char tbuf[8];
         sprintf(tbuf,"[%d] ",trust);

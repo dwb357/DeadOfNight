@@ -241,23 +241,25 @@ inline const sstring_t& help_data::getDamage(void) const
 
 inline int help_data::minTrust(void) const
 {
-  int _syntax = 0;
-  int _desc = 0;
+  int _syntax = -1;
+  int _desc = -1;
 
   for( int _minTrustSyntax = 0 ;
        _minTrustSyntax < syntaxCount() ;
        _minTrustSyntax++ )
-    if( _syntax < getSyntaxItem(_minTrustSyntax).getMinTrust() )
+    if( (_syntax == -1) ||
+        _syntax > getSyntaxItem(_minTrustSyntax).getMinTrust() )
       _syntax = getSyntaxItem(_minTrustSyntax).getMinTrust();
 
   for( int _minTrustDesc = 0 ;
        _minTrustDesc < descCount();
        _minTrustDesc++ )
-    if( _desc < getTrustDesc(_minTrustDesc).getMinTrust() )
+    if( (_desc == -1 ) ||
+        _desc > getTrustDesc(_minTrustDesc).getMinTrust() )
       _desc = getTrustDesc(_minTrustDesc).getMinTrust();
 
-  if( syntaxCount() == 0 ) _syntax = MAX_TRUST;
-  if( descCount() == 0 ) _desc = MAX_TRUST;
+  if( syntaxCount() == -1 ) _syntax = MAX_TRUST;
+  if( descCount() == -1 ) _desc = MAX_TRUST;
 
   if( _desc <= _syntax )
     return _desc;
