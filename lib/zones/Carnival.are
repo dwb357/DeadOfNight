@@ -698,7 +698,7 @@ as if he hasn't had a bath in quite awhile.  You spot flies buzzing
 around his head.
 ~
 64 0 100 A 0
-5 16 16 20 1d1+3
+8 13 13 8d8+19 1d8+4
 1000 500
 7 7 1
 #7501
@@ -961,7 +961,7 @@ This knight looks rather valiant.  He is here to test his strength
 against the other competitors.
 ~
 194 0 -300 L 1
-12 10 11 116 2d2+8
+18 3 3 18d8+190 2d8+9
 2400 15000
 7 7 1
 The knight sneers at you and says "You call yourself competition?
@@ -1327,12 +1327,12 @@ M 0 7501 35 7521          ; A carnival visitor
 M 0 7517 30 7521          ; The spectator
 M 0 7517 30 7521          ; The spectator
 M 0 7517 30 7521          ; The spectator
-M 0 7516 25 7522          ; The knight
-M 0 7516 25 7522          ; The knight
-M 0 7516 25 7522          ; The knight
+M 0 7516 15 7522          ; The knight
+M 0 7516 15 7522          ; The knight
+M 0 7516 15 7522          ; The knight
 M 0 7501 35 7523          ; A carnival visitor
 M 0 7527 2 7523           ; a large stallion
-M 0 7516 25 7523          ; The knight
+M 0 7516 15 7523          ; The knight
 M 0 7525 7 7523           ; a horse
 M 0 7525 7 7523           ; a horse
 M 0 7528 3 7524           ; A crying child

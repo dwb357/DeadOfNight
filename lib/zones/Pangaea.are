@@ -2940,7 +2940,7 @@ The janitor quietly cleans up.
 ~
 ~
 196 0 0 A 0
-1 0 0 1d8+4 1d3+3
+1 0 0 10d20+100 1d3+3
 0 0
 7 7 1
 P
@@ -3414,6 +3414,27 @@ A canoe has been left here.
 32 1000 125
 L
 1
+#3730
+pangaean stadium sign~
+the sign~
+A large sign proclaiming ALL COMBATANTS MUST READ THIS! is here.
+~
+~
+16 0 0 0
+0 0 0 0
+1000 0 0
+E
+sign~
+NOTICE:  All battles waged in this arena shall be kept in this arena. 
+Once a combatant has fled the arena you shall NOT pursue into the
+streets.  Failure to abide by this rule shall result in notification of
+the bounty hunters as to your identity.  
+
+NOTICE:  All battles waged in this arena are done so ONLY with agreement
+of both parties.  The combatants assume all risks and responsibilities
+and will NOT be reimbursed for any damages incurred during battle.
+
+~
 #ZONE
 #370
 Pangaea~
@@ -3480,6 +3501,7 @@ X 0 404 3799
 O 0 404 99 3799		Mortal Board
 X 0 401 3813
 O 0 401 99 3813		PC Board
+O 0 3730 1 3821 	Pangaean Stadium Board
 M 0 3734 1 3780		Beggar at dump
 M 0 3735 2 3783		Beggar near docks
 M 0 3735 2 3767		Beggar in market sq
