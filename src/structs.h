@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2003/03/02 20:46:30 $
-*  $Revision: 1.109 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 11:05:09 $
+*  $Revision: 1.110 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -67,8 +67,6 @@ public:
     int    		good;	/* align > good = attack */
 };
 
-class DOMElement;
-class DOMDocument;
 
 template <typename __type>
 class SpecialProc {

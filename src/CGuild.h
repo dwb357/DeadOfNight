@@ -4,16 +4,15 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:09 $
+*  $Revision: 1.27 $
  */
 
 #include "sstring.h"
 #include "cmdtab.h"
 #include <vector>
 
-class DOMElement;
 class char_data;
 
 class CGuild

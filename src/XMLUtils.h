@@ -5,12 +5,12 @@
 #include "XMLTranscode.h"
 
 #include <xercesc/util/XMLString.hpp>
+#include <xercesc/dom/DOMElement.hpp>
+#include <xercesc/dom/DOMAttr.hpp>
+#include <xercesc/dom/DOMDocument.hpp>
+#include <xercesc/dom/DOMNode.hpp>
 #include <iostream>
 
-class DOMAttr;
-class DOMElement;
-class DOMDocument;
-class DOMNode;
 class sstring_t;
 
 template <typename T> inline

@@ -4,6 +4,10 @@
 #include <xercesc/util/XMLString.hpp>
 #include <string>
 
+#ifdef XERCES_HAS_CPP_NAMESPACE
+using namespace xercesc;
+#endif
+
 class XMLTranscode
 {
 public:

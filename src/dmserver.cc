@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2003/04/10 10:59:59 $
-*  $Revision: 1.19 $
+*  $Date: 2003/04/10 12:32:19 $
+*  $Revision: 1.20 $
 */
 
 #include "system.h"
@@ -60,6 +60,10 @@
 
 #include <xercesc/util/PlatformUtils.hpp>
 #include <xercesc/util/XMLString.hpp>
+
+#ifdef XERCES_HAS_CPP_NAMESPACE
+using namespace xercesc;
+#endif
 
 static void game_loop(int s);
 static int run_the_game(int port);

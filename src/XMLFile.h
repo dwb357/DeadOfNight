@@ -4,11 +4,13 @@
 #include <string>
 #include <xercesc/dom/DOMWriterFilter.hpp>
 #include <xercesc/dom/DOMErrorHandler.hpp>
+#include <xercesc/dom/DOMBuilder.hpp>
+#include <xercesc/dom/DOMImplementation.hpp>
+#include <xercesc/dom/DOMWriter.hpp>
 
-class DOMDocument;
-class DOMImplementation;
-class DOMBuilder;
-class DOMWriter;
+#ifdef XERCES_HAS_CPP_NAMESPACE
+using namespace xercesc;
+#endif
 
 class XMLFile :
     public DOMErrorHandler,

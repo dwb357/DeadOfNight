@@ -4,9 +4,9 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2003/02/25 06:34:09 $
+*  $Revision: 1.15 $
  */
 
 #include "util_mem.h"
@@ -15,9 +15,13 @@
 
 #include <cstdio>
 
+#include <xercesc/dom/DOMNode.hpp>
+#include <xercesc/dom/DOMElement.hpp>
+#ifdef XERCES_HAS_CPP_NAMESPACE
+using namespace xercesc;
+#endif
+
 class char_data;
-class DOMElement;
-class DOMDocument;
 
 class CAliases {
 public:

@@ -13,8 +13,6 @@
 
 #include <vector>
 
-class DOMNode;
-
 
 class syntaxItem {
 public:

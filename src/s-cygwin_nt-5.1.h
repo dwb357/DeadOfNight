@@ -2,8 +2,8 @@
  * Copr. 1994-7 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/08/12 12:56:38 $
-*  $Revision: 1.2 $
+*  $Date: 2003/04/21 03:49:58 $
+*  $Revision: 1.1 $
  */
 
 //
@@ -64,4 +64,3 @@ typedef long long	qword;
 typedef unsigned long long uqword;
 
 using namespace std;
-
