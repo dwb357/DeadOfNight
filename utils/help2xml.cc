@@ -336,42 +336,48 @@ DOMElement*	BuildDOMEntry(FILE* fp, DOMDocument* document)
 		    snprintf(valStr, sizeof(valStr), "%d", clvl);
 		    DOMElement* dome=AddTextElement(document, entry, gLevelElement, valStr);
 		    setAttribute(document,dome,"class",classes[k]);
-		    //crosscheck type.  hoorah!
-		    XMLTranscode tig("type");
-		    DOMNodeList* types = entry->getElementsByTagName(tag.xml_str());
-		    for(unsigned int l=0;l<types->getLength();++l) {
-		      int typecheck=0;
-		      DOMNode* elemen=types->item(l);
-		      DOMNode* nod=elemen->getFirstChild();
-		      XMLTranscode fee(nod->getNodeValue());
-		      char stype[10];
-		      if( !strcasecmp(sLItem->type.c_str(),"so")) {
-			strcpy(stype,"song");
-			if( !strcasecmp(fee.c_str(),stype)) {
-			  typecheck=1;
-			}
-		      }
-		      if( !strcasecmp(sLItem->type.c_str(),"sp")) {
-			strcpy(stype,"spell");
-			if( !strcasecmp(fee.c_str(),stype)) {
-			  typecheck=1;
-			}
-		      }
-		      if( !strcasecmp(sLItem->type.c_str(),"sk")) {
-			strcpy(stype,"skill");
-			if( !strcasecmp(fee.c_str(),stype)) {
-			  typecheck=1;
-			}
-		      }
-		      if(!typecheck)
-			DOMElement* domf=AddTextElement(document,entry,gTypeElement, stype );
+		  }
+		//crosscheck type.  hoorah!
+		XMLTranscode tig("type");
+		DOMNodeList* types = entry->getElementsByTagName(tag.xml_str());
+		for(unsigned int l=0;l<types->getLength();++l) {
+		  int typecheck=0;
+		  DOMNode* elemen=types->item(l);
+		  DOMNode* nod=elemen->getFirstChild();
+		  XMLTranscode fee(nod->getNodeValue());
+		  char stype[10];
+		  //racial skills aren't really a skill/spell type
+		  if( !strcasecmp(fee.c_str(),"racial skill") )
+		      continue;
+		  if( !strcasecmp(sLItem->type.c_str(),"so")) {
+		    strcpy(stype,"Song");
+		    if( !strcasecmp(fee.c_str(),stype)) {
+		      typecheck=1;
 		    }
 		  }
+		  if( !strcasecmp(sLItem->type.c_str(),"sp")) {
+		    strcpy(stype,"Spell");
+		    if( !strcasecmp(fee.c_str(),stype)) {
+		      typecheck=1;
+		    }
+		  }
+		  if( !strcasecmp(sLItem->type.c_str(),"sk")) {
+		    strcpy(stype,"Skill");
+		    if( !strcasecmp(fee.c_str(),stype)) {
+		      typecheck=1;
+		    }
+		  }
+		  if(!typecheck) {
+		    eatSpace(stype,stype);
+		    //			setAttribute(document,dome,"type",stype);
+		    DOMElement* domf=AddTextElement(document,entry,gTypeElement, stype );
+		  }
+		}
 	      }
 	    }
 	  }
 	AddTextElement(document, entry, gDescElement, text.c_str());
-
+	
 	if(see_also.size())
 	  SplitSeeAlso(entry, see_also, document);
     }
