@@ -129,7 +129,7 @@ stands to the west, it's roof is supported by corinthian columns.
 D1
 ~
 ~
-0 0 31039
+3 0 31039
 D3
 ~
 ~
@@ -306,7 +306,7 @@ walls and ceiling appear to be stone.  It looks like some sort of check
 point.  You sense you are getting closer to the source of evil.  Are you
 sure you're supposed to be here?
 ~
-0 17228 0 3
+0 17228 0 5
 D0
 A large courtyard is north of here.~
 ~
@@ -345,7 +345,7 @@ The Bakery~
   The smell of freshly baked bread accosts you.  In front of you is a
 large case filled with bakery items.
 ~
-0 33528 0
+0 33384 0
 D0
 ~
 ~
@@ -356,7 +356,7 @@ Kranar's Magic Shop~
   Kranar is here faithfully mixing potions.  You've heard that he is as
 old as the stone you stand on and wonder if his skills are still sharp.
 ~
-0 33528 0
+0 33352 0
 D2
 ~
 ~
@@ -391,7 +391,7 @@ Good Will~
 up to you and asks if you have any items you'd like to donate for the
 less fortunate?
 ~
-0 33404 0
+0 33356 0
 D3
 ~
 ~
@@ -402,7 +402,7 @@ Diablo Bank and Trust~
   A very burly man stands at the counter counting money.  "WELL?  Did you
 need something or not?" he hollars.
 ~
-0 33532 0
+0 33356 0
 D1
 ~
 ~
@@ -480,7 +480,7 @@ S
 Diablo's Bed and Breakfast~
   For such an evil place this looks like a nice place to spend the night.
 ~
-0 33528 0
+0 33352 0
 D0
 ~
 ~
@@ -495,12 +495,12 @@ D3
 0 0 7629
 S
 #7631
-Zifnab's Office~
+Clan Office~
   You enter a large office with a magnificant oaken desk.  It is
-cluttered with papers and other items.  It looks like Zifnab is busy
-planning the future of the clan.
+cluttered with papers and other items.  It looks like the leaders are
+busy planning the future of the clan.
 ~
-0 2616 0
+0 2600 0
 D1
 ~
 ~
@@ -511,7 +511,7 @@ The Vault~
   You've entered a large vault.  It looks as though it's strong enough to
 save things even if the world crashed.
 ~
-0 33404 0
+0 33356 0
 D1
 ~
 ~
@@ -556,7 +556,7 @@ Hall of Commerce~
   This narrow corridor is packed with tiny shops.  The rush of varying
 sights, smells, and sounds is truly dizzying.
 ~
-0 524808 0
+0 524872 0
 D0
 ~
 ~
@@ -735,7 +735,7 @@ Merchant Lane~
 You walk along a small corridor that is brightly lit.  There are shops to
 the north and south with clansmen entering and leaving them.
 ~
-0 760 0
+0 584 0
 D0
 ~
 ~
@@ -758,7 +758,7 @@ Merchant Lane~
 You walk along a small corridor that is brightly lit.  There are shops to
 the north and south with clansmen entering and leaving them.
 ~
-0 2808 0
+0 584 0
 D0
 ~
 ~
@@ -780,7 +780,7 @@ you could buy a spell from him.  There is a large sign to his customers
 on the wall.
 
 ~
-0 51832 0
+0 33352 0
 D0
 ~
 ~
@@ -1069,6 +1069,98 @@ D2
 ~
 3 0 7659
 S
+#7661
+Dark Passage~
+You climb down the trapdoor and enter a dark passage.  Small torches set
+into the rough hewn walls light the way.  To the east you see some light
+and hear some talking.  Bodies of those who have tried to enter and have
+been unworthy litter the ground.
+~
+0 584 0
+D1
+~
+~
+0 0 7662
+D4
+~
+~
+3 0 1847
+S
+#7662
+Main Room~
+You walk into a dimly lit room, it is filled with smoke and you smell
+cheap wine.  Many people walk back and fourth, talking and laughing. 
+This is the main room of The Order of the Black Hand guildhall.  To the
+north you see a large vault, and to the south is the room in which the
+higher ranking members meet and discuss guild matters.
+~
+0 33352 0
+D0
+~
+~
+0 0 7663
+D2
+~
+~
+0 0 7664
+D3
+~
+~
+0 0 7661
+S
+#7663
+Black Hand Vault~
+You stand in a vast steel vault.  Here the members of The Order of the
+Black Hand can come and donate equipment for fellow members.  
+~
+0 584 0
+D2
+~
+~
+0 0 7662
+S
+#7664
+Council Room~
+You stand in a large room with a large oak table and chairs in its
+center.  Symbols of protection and power are carved into the top of the
+table.  Many scrolls and parchment litter the table, they depict maps of 
+cities, names of bribed officials, and names of the people the Order is
+currently hunting.  This room is used by the high ranking members of the
+guild as a council room where they can discuss guild matters.~
+0 584 0
+D0
+~
+~
+0 0 7662
+S
+#7665
+Secret Entrance
+~
+This room is the entrance to the lair of the T.H.U.G.S. To enter you must
+pass 5 tests. The first is the guild Guardian Mad Max. In each room you
+must leave immediatly to the next or you shall be teleported back to the
+entry way. 
+~
+0 0 -1 10 7665 0 0
+D5
+~
+~
+0 0 7666
+S
+#7666
+Guild Hall
+~
+As you enter the room you notice thats all sounds are muffled and die
+quickly. You look around and notice a healer in the center of the room,
+she is tending to those members in need and she comforts your wounds with
+her touch.
+~
+1 33352 0
+D4
+~
+~
+0 0 7665
+S
 #MOBILES
 #7600
 solarian guard~
@@ -1318,7 +1410,7 @@ A large knight stands at attention here, carefully inspecting everyone as
 they walk by.  His armor, covered in the markings of the Mystics, sparkle
 in the sunlight.  His hand remains close to his sword, prepared for
 action at any moment.~
-2 33554564 1000 A 6
+0 0 1000 A 5
 80 -59 -59 80d8+4518 8d8+44
 0 0
 7 7 1
@@ -1326,6 +1418,34 @@ P
 blocker clan south mystic
 P
 generic_paladin
+#7661
+black hand thief guard~
+A Thief Guard~
+A large thief stands here guarding the passage.~
+This large thief looks mean.  He is covered in dirt and looks like he
+hasn't taken a bath in months.  He is very alert and watches your every
+movement.  Just being in the same room with such a person gives you a
+chill down your spine.~
+2 0 0 A 1
+1 20 20 1d4 1d3
+100 99
+7 7 1
+#7665
+Mad Max~
+action~
+view~
+Maf Max has a strange look in his eyes. When he catches sight of you he
+grins madly, and challenges you to a race.~
+2 1107296256 -345 A 4
+30 -19 -19 40d8+1081 4d8+22
+-1 6000 150000 5
+7 7 4 2 3072 524557
+P
+Blocker
+S
+T.H.U.G.S. Forever!~
+F
+~
 #OBJECTS
 #7600
 solarian key tiny~
@@ -1524,7 +1644,7 @@ A vial with an international white and red label is here.
 ~
 10 0 16385 2684354560
 50 15 0 0
-1 4500 0
+1 6800 0
 L
 1
 #7616
@@ -1548,7 +1668,7 @@ A scroll of recall is here on the ground.
 ~
 2 65616 1 2684354560
 50 42 0 0
-1 3200 0
+1 4603 0
 L
 1
 #7618
@@ -1565,7 +1685,7 @@ fountain
 #7619
 diablo clan board~
 a bulletin board~
-A board labelled Zifnab's board is here.
+A board labelled Clan Leaders Board is on the wall.
 ~
 ~
 24 0 0 0
@@ -1795,11 +1915,21 @@ A large message board hangs on the wall.
 10000 0 0
 P
 board
+#7639
+black hand board~
+a bulletin board~
+A large board sits here, emblazoned with a black hand.
+~
+use~
+24 0 0 0
+0 0 0 0
+1 1 0
 #ZONE
 #1
 Clan Halls~
 7799 10 2
 * solarian
+D 0 7607 1 1
 M 0 7600 2 7607		solarian clan guard
 M 0 7600 2 7607		solarian clan guard
 M 0 7601 1 7637		banfiz
@@ -1829,15 +1959,15 @@ O 0 7638 1 7614		mystic board
 * diablos
 M 0 7606 1 7627
 M 0 7607 1 7622
-G 1 7611 1000 7111
-G 2 7615 1000 7111
-G 3 7616 1000 7111
-G 4 7617 1000 7111
-G 5 7620 1000 7111
-M 0 7608 1 7621
-G 1 7612 1000 7112
-G 2 7613 1000 7112
-G 3 7614 1000 7112
+*G 1 7611 1000 7111
+*G 2 7615 1000 7111
+*G 3 7616 1000 7111
+*G 4 7617 1000 7111
+*G 5 7620 1000 7111
+*M 0 7608 1 7621
+*G 1 7612 1000 7112
+*G 2 7613 1000 7112
+*G 3 7614 1000 7112
 M 0 7609 1 7630
 M 0 7610 1 7629         ; Diablo Bartender
 G 1 7621 1000 7124      ; Diablo pint
@@ -1845,16 +1975,16 @@ G 2 7622 1000 7124      ; Diablo shot
 O 0 7624 1 7635         ; Diablo player board.
 O 0 7619 1 7633         ; Diablo clan board.
 M 0 7618 1 7650 	; Diablo cleric.
-M 0 7611 2 7619
-E 1 7620 1000 9
-M 0 7611 2 7619
-E 1 7620 1000 9
-M 0 7612 4 7623
-E 1 7620 1000 9
-M 0 7612 4 7626
-E 1 7620 1000 9
-M 0 7612 4 7626
-E 1 7620 1000 9
+*M 0 7611 2 7619
+*E 1 7620 1000 9
+*M 0 7611 2 7619
+*E 1 7620 1000 9
+*M 0 7612 4 7623
+*E 1 7620 1000 9
+*M 0 7612 4 7626
+*E 1 7620 1000 9
+*M 0 7612 4 7626
+*E 1 7620 1000 9
 M 0 7613 1 7626
 O 0 7618 1 7623			fountain
 M 0 7614 1 7643
@@ -1873,6 +2003,11 @@ D 0 7659 5 2
 * going to Pangaea D 0 1211 4 2
 D 0 7660 2 1
 D 0 7659 0 1
+* thugs
+D 0 7665 1 1
+*black hand
+D 0 7661 4 1
+
 * All Done, All Through
 S
 #SHOPS
