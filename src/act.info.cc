@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/12/30 05:22:06 $
-*  $Revision: 1.72 $
+*  $Date: 1997/01/16 05:05:49 $
+*  $Revision: 1.73 $
  ***************************************************************************/
 
 #include "config.h"
@@ -2487,6 +2487,7 @@ void do_levels(struct char_data *ch, char *argument, int cmd)
 {
     char 		buf[200];
     string_block	sb;
+    int			scale;
     
     if (IS_NPC(ch))
     {
@@ -2519,15 +2520,19 @@ void do_levels(struct char_data *ch, char *argument, int cmd)
 	send_to_char("level start end\n\r", ch);
 	return;
     }
+
+    scale = GET_TRUST(ch) ? 1 : MultiScale(ch);
     
     while(start++ < end)
-    {
-	total += EXP_TO_LEVEL(NULL, start);
+    {  
+	int	need = EXP_TO_LEVEL(NULL, start) * scale;
+	
+	total += need;
 	if(GET_TRUST(ch))
 	    sb.printf("[%2d] %9d %9d\n\r", 
-		      start, EXP_TO_LEVEL(NULL, start), total);
+		      start, need, total);
 	else
-	    sb.printf("[%2d] %9d\n\r", start, EXP_TO_LEVEL(NULL, start));
+	    sb.printf("[%2d] %9d\n\r", start, need);
     }
 
     sb.page_string(ch);

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1995/11/11 20:09:47 $
-*  $Revision: 1.2 $
+*  $Date: 1996/11/30 06:02:20 $
+*  $Revision: 1.3 $
 */
 #include "config.h"
 
@@ -75,7 +75,8 @@ int can_do(struct char_data *ch, int skill, bool quiet)
 
     ability=spell_by_number(skill);
     for (x=0; x<=MAX_LEVEL_IND && !flag; x++) {
-	if (GET_LEVEL(ch, x)>=ability->min_level[x])
+	if (ability->min_level[x] &&
+	    (GET_LEVEL(ch, x)>=ability->min_level[x]))
 	    flag=TRUE;
     }
 

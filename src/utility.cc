@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/12/15 08:00:30 $						  *
-*  $Revision: 1.69 $							  *
+*  $Date: 1996/12/17 03:21:08 $						  *
+*  $Revision: 1.70 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2175,7 +2175,7 @@ int total_exp(int level)
     return exp;
 }
 
-static int MultiScale(struct char_data* ch)
+int MultiScale(struct char_data* ch)
 {
     int	scale[] = { 1, 1, 3, 5, 7, 15, 27, 49, 91, 167, 307 };
     

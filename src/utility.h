@@ -2,9 +2,9 @@
 #define UTILITY_H
 
 /*
-*  $Author: egreen $
-*  $Date: 1996/06/08 22:42:03 $
-*  $Revision: 1.14 $
+*  $Author: dwb $
+*  $Date: 1996/12/17 03:21:08 $
+*  $Revision: 1.15 $
 */
 
 void slog(const char* str);
@@ -127,5 +127,7 @@ int LegitImp( struct char_data *ch);
 
 void update_hostname(struct descriptor_data* desc);
 void check_hostname(struct descriptor_data* desc);
+
+int MultiScale(struct char_data* ch);
 
 #endif
