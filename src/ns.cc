@@ -4,8 +4,8 @@
 *  Usage: contains functions ns lookup and ident
 *
 *  $Author: dwb $
-*  $Date: 1998/03/02 03:33:11 $
-*  $Revision: 1.16 $
+*  $Date: 1998/03/03 23:58:31 $
+*  $Revision: 1.17 $
 **************************************************************************/
 
 #include "config.h"
@@ -85,6 +85,7 @@ bool start_name_server(struct descriptor_data* desc, struct sockaddr_in* peer)
 				  hisPort, NULL)) == NULL)
     {
 	log("Couldn't launch name server");
+	set_connected(desc, CON_GREETING);
     }
     else
     {

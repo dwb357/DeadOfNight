@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/03/28 17:14:03 $
-*  $Revision: 1.16 $
+*  $Date: 1997/04/24 04:22:26 $
+*  $Revision: 1.17 $
 ************************************************************************* */
 
 #include "config.h"
@@ -781,8 +781,8 @@ void do_give(struct char_data *ch, char *argument, int cmd)
 		(amount > 100000) &&
 		(GET_TRUST(ch) < TRUST_IMP))
 	    {
-		print_log("%s gave %d coins to %s",
-			   GET_REAL_NAME(ch), amount, GET_REAL_NAME(vict));
+		print_see_log(ch, "%s gave %d coins to %s",
+			      GET_REAL_NAME(ch), amount, GET_REAL_NAME(vict));
 	    }
 	}
 	else

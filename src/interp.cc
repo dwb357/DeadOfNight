@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/04 05:28:11 $
-*  $Revision: 1.69 $
+*  $Date: 1998/03/05 09:36:45 $
+*  $Revision: 1.70 $
 */
 
 #include "config.h"
@@ -800,11 +800,8 @@ void enter_game(struct descriptor_data* d, int to_room)
     int time_off;
     struct char_data* ch = d->character;
     
-    print_log("%s(%s) connected", GET_IDENT(ch), ss_data(d->hostname));
-
-    sprintf(buf, "Loading %s's equipment", GET_IDENT(ch));
-    slog(buf);
-    WriteToImmort(buf, ch->invis_level);
+    print_see_log(ch, "%s(%s) connected", GET_IDENT(ch), ss_data(d->hostname));
+    print_see_log(ch, "Loading %s's equipment", GET_IDENT(ch));
     
     connected++;
     

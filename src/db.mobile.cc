@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:08:48 $
-*  $Revision: 1.57 $
+*  $Date: 1998/02/16 00:05:38 $
+*  $Revision: 1.58 $
  */
 
 #include "config.h"
@@ -601,7 +601,7 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
   
     if (mob->gold > GET_LEVEL(mob, WARRIOR_LEVEL_IND)*1500) {
 	print_log("%s has gold > level * 1500 (%ld)", GET_NAME(mob),
-		mob->gold);
+		      mob->gold);
     }
 
     /* make sure max level is recorded correctly */

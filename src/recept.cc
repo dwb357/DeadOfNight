@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/22 03:31:13 $
-*  $Revision: 1.39 $
+*  $Date: 1998/03/30 23:52:11 $
+*  $Revision: 1.40 $
 */
 
 #include "config.h"
@@ -453,7 +453,7 @@ public:
 
 	drop_unrented(ch);
     
-	print_log("%s housing out", GET_NAME(ch));
+	print_see_log(ch, "%s housing out", GET_NAME(ch));
     
 	extract_char(ch);
     
@@ -598,7 +598,7 @@ public:
 	    
 	    drop_unrented(ch);
     
-	    print_log("%s renting out", GET_NAME(ch));
+	    print_see_log(ch, "%s renting out", GET_NAME(ch));
     
 	    extract_char(ch);
 	    break;
@@ -653,7 +653,7 @@ public:
 
 	    drop_unrented(ch);
     
-	    print_log("%s checking out", GET_NAME(ch));
+	    print_see_log(ch, "%s checking out", GET_NAME(ch));
     
 	    extract_char(ch);
 	    break;

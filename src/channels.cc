@@ -1,7 +1,7 @@
 /*
-*  $Author: dwbx $
-*  $Date: 1998/03/23 00:31:27 $
-*  $Revision: 1.18 $
+*  $Author: dwb $
+*  $Date: 1998/03/31 01:30:56 $
+*  $Revision: 1.19 $
 */
 
 #include "config.h"
@@ -578,7 +578,7 @@ public:
     // override TellAll to use the actual logging functions
     void	TellAll(char_data* sender, const char* mesg)
     {
-	print_log(mMesgFormat, GET_IDENT(sender), mesg);
+	print_see_log(sender, mMesgFormat, GET_IDENT(sender), mesg);
     }
 };
 

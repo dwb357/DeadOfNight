@@ -3,13 +3,14 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/02/02 08:09:16 $
-*  $Revision: 1.22 $
+*  $Date: 1998/02/06 02:37:32 $
+*  $Revision: 1.23 $
 */
 
 void slog(const char* str);
 void log(const char* str);
 int print_log(const char* fmt, ...);
+int print_see_log(char_data* ch, const char* fmt, ...);
 int print_slog(const char* fmt, ...);
 int print_ch(struct char_data* ch, const char* fmt, ...);
 void RiverPulseStuff(int pulse);

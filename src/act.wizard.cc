@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/04/13 21:25:48 $
-*  $Revision: 1.123 $
+*  $Date: 1998/04/13 21:36:26 $
+*  $Revision: 1.124 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1048,7 +1048,6 @@ void do_stat(struct char_data *ch, char *argument, int cmd)
 	sb.append(buf);
 	if(!IS_SET(rm->room_flags, INDOORS))
 	    sb.printf("+%d\n\r", ambient_light);
-
 	else
 	    sb.append("\n\r");
 		
@@ -2261,8 +2260,8 @@ void do_snoop(struct char_data *ch, char *argument, int cmd)
       if (ch->desc->snoop.snooping->desc)
 	ch->desc->snoop.snooping->desc->snoop.snoop_by = 0;
       else {
-	print_log("caught %s snooping %s who didn't have a descriptor!",
-		  GET_REAL_NAME(ch), GET_NAME(ch->desc->snoop.snooping));
+	print_see_log(ch, "caught %s snooping %s with no descriptor!",
+		      GET_REAL_NAME(ch), GET_NAME(ch->desc->snoop.snooping));
       }
       ch->desc->snoop.snooping = 0;
     }
@@ -2531,7 +2530,7 @@ void do_csocket(struct char_data *ch, char *argument, int cmd)
 	    send_to_char("No, that's violent.\n\r", ch);
 	else
 	{
-	    print_log("CSOCKET - a socket was closed by %s.", GET_NAME(ch));
+	    print_see_log(ch, "CSOCKET: %s.", GET_NAME(ch));
 	    close_socket(d);
 	}
     }

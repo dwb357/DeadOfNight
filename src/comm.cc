@@ -6,9 +6,9 @@
 *  Using *any* part of DikuMud without having read license.doc is         *
 *  violating our copyright.                                               *
 *
-*  $Author: dwb $
-*  $Date: 1998/03/03 23:59:06 $
-*  $Revision: 1.35 $
+*  $Author: dwbx $
+*  $Date: 1998/03/23 01:08:48 $
+*  $Revision: 1.36 $
 ************************************************************************* */
 
 #include "config.h"
@@ -643,8 +643,8 @@ void close_socket(struct descriptor_data *d)
 	    else
 	    {
 		act("$n has lost $s link.", TRUE, d->character, 0, 0, TO_ROOM);
-		print_log("Closing link to: %s.",
-			  GET_REAL_NAME(d->character));
+		print_see_log(d->character, "Closing link to: %s.",
+			      GET_REAL_NAME(d->character));
 		if (IS_GOD(d->character))
 		    d->character->invis_level = GET_TRUST(d->character);
 		else
@@ -1365,23 +1365,23 @@ void check_idling(struct char_data *ch)
 	    switch(res)
 	    {
 	    case 0:
-		print_log("autorent: %s  offer: %d",
-			  GET_REAL_NAME(ch), cost.total_cost);
+		print_see_log(ch, "autorent: %s  offer: %d",
+			      GET_REAL_NAME(ch), cost.total_cost);
 		break;
 
 	    case 1:
 
-		print_log("autorent: %s  offer: %d  gold: %ld",
-			  GET_REAL_NAME(ch), cost.total_cost,
-			  PLUNDER_BANK ? 
-			  GET_BANK(ch) + GET_GOLD(ch) : GET_GOLD(ch)
-			  );
+		print_see_log(ch, "autorent: %s  offer: %d  gold: %ld",
+			      GET_REAL_NAME(ch), cost.total_cost,
+			      PLUNDER_BANK ? 
+			      GET_BANK(ch) + GET_GOLD(ch) : GET_GOLD(ch)
+		    );
 		break;
 
 	    case 2:
-		print_log("autorent: %s  offer: %d  items: %d",
-			  GET_REAL_NAME(ch), cost.total_cost,
-			  cost.no_carried);
+		print_see_log(ch, "autorent: %s  offer: %d  items: %d",
+			      GET_REAL_NAME(ch), cost.total_cost,
+			      cost.no_carried);
 		break;
 	    }
 

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/03/03 23:59:08 $
-*  $Revision: 1.79 $
+*  $Date: 1998/03/04 00:52:14 $
+*  $Revision: 1.80 $
  */
 
 
@@ -505,15 +505,15 @@ int getskills(struct char_data* ch, FILE* fp)
 			max = 0;
 		    if(p->learned > max)
 		    {
-			print_log("%s skill has illegal value: %s (%d)",
-				  GET_IDENT(ch), info->name, p->learned);
+			print_see_log(ch, "%s illegal value: %s (%d)",
+				      GET_IDENT(ch), info->name, p->learned);
 			p->learned = max;
 		    }
 		}
 		else if(p->learned)
 		{
-		    print_log("%s knows non-existent skill: %d, %d",
-			      GET_IDENT(ch), i, p->learned);
+		    print_see_log(ch, "%s knows non-existent skill: %d, %d",
+				  GET_IDENT(ch), i, p->learned);
 		    p->learned = 0;
 		}
 
@@ -1087,11 +1087,11 @@ int read_player(struct char_data* ch, FILE* fp, int flags)
 	if(ch->armor != armor)
 	{
 	    if(file_version > 13)
-		print_log("%s has invalid ac %d should be %d",
+		print_see_log(ch, "%s has invalid ac %d should be %d",
 			  GET_IDENT(ch), ch->armor, armor);
 	    else
 	    {
-		print_log("%s has invalid ac %d should be %d (fixed)",
+		print_see_log(ch, "%s has invalid ac %d should be %d (fixed)",
 			  GET_IDENT(ch), ch->armor, armor);
 		ch->armor = armor;
 	    }
@@ -1440,8 +1440,8 @@ struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl)
     obj = new obj_data(tmpl);
     obj->item_number = -1;
     obj_to_world(obj);
-    print_log("%s: Made %s from whole cloth!",
-	    GET_IDENT(ch), OBJ_NAME(obj));
+    print_see_log(ch, "%s: Made %s from whole cloth!",
+		  GET_IDENT(ch), OBJ_NAME(obj));
   }
 
   UPDATE_STRING(obj->name, tmpl->name);
@@ -1453,8 +1453,8 @@ struct obj_data* object_from_data(struct char_data* ch, struct obj_data* tmpl)
   /* if the old one and the new one aren't the same type, punt it all */
   if(tmpl->type_flag != obj->type_flag)
   {
-    print_log("%s: Object changed type?  %s",
-	      GET_IDENT(ch), OBJ_NAME(obj));
+    print_see_log(ch, "%s: Object changed type?  %s",
+		  GET_IDENT(ch), OBJ_NAME(obj));
     return obj;
   }
   

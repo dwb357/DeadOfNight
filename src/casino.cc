@@ -7,8 +7,8 @@ J. Hendrickson
 
 *
 *  $Author: dwb $
-*  $Date: 1996/01/05 01:15:18 $
-*  $Revision: 1.3 $
+*  $Date: 1996/11/30 06:02:03 $
+*  $Revision: 1.4 $
 
 ******************************************************************/
 
@@ -149,7 +149,7 @@ int do_blackjack_exit ( struct char_data *ch )
   inx = bj_index ( ch );
   if ( inx < 0 )
   {
-    print_log("%s left a table he was not at!", GET_NAME(ch));
+    print_see_log(ch, "%s left a table he was not at!", GET_NAME(ch));
     return 0;
   }
 

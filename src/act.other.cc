@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/30 04:49:12 $
-*  $Revision: 1.50 $
+*  $Date: 1998/03/19 22:30:03 $
+*  $Revision: 1.51 $
 ************************************************************************* */
 
 #include "config.h"
@@ -247,7 +247,7 @@ void do_quit(struct char_data *ch, char *argument, int cmd)
 
     connected--;
 
-    print_log("%s quits", GET_NAME(ch));
+    print_see_log(ch, "%s quits", GET_NAME(ch));
     
     extract_char(ch);
 }

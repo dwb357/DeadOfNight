@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1998/02/08 22:30:38 $						  *
-*  $Revision: 1.91 $							  *
+*  $Date: 1998/03/03 23:59:13 $						  *
+*  $Revision: 1.92 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -694,6 +694,21 @@ int print_log(const char* fmt, ...)
     va_end(args);
     
     log(print_buffer);
+
+    return len;
+}
+
+int print_see_log(char_data* ch, const char* fmt, ...)
+{
+    va_list	args;
+    int		len;
+    
+    va_start(args, fmt);
+    len = vsnprintf(print_buffer, sizeof(print_buffer), fmt, args);
+    va_end(args);
+    
+    WriteToImmort(print_buffer, ch->invis_level);
+    slog(print_buffer);
 
     return len;
 }
