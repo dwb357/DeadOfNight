@@ -645,7 +645,7 @@ A large fountain made of some kind of pearly white stone is here.
 use~
 17 134217736 0 0
 0 0 0 0
-10000 0 0
+10000 0 -1
 P
 Fountain
 #11776
@@ -779,7 +779,7 @@ A small container made of tin is resting here.
 use~
 14 75 16385 0
 21 57 35 10
-3 500 0
+3 500 -1
 #11786
 black wurm fragment~
 A black fragment~
@@ -805,7 +805,7 @@ There is a fairly large pantry made of wood here.
 use~
 15 65552 0 0
 20 5 0 0
-10000 1 0
+10000 1 -1
 E
 pantry~
 This pantry is essentially a large cabinet made for holding food.  It is
@@ -995,7 +995,7 @@ A small woven basket sits here.
 use~
 15 16 1 0
 5 0 0 0
-2 50 0
+2 50 -1
 E
 basket~
 This is a simple basket woven from long thin leaves.  It's good for
@@ -1072,7 +1072,7 @@ A cabinet of dark wood is resting against the wall.
 use~
 15 16 0 0
 7 15 11784 0
-10000 1 0
+10000 1 -1
 E
 cabinet~
 This cabinet of rich dark wood has a door which is closed.  You can see a

@@ -1,3 +1,209 @@
+#MOBILES
+#11415
+pit gargoyle~
+a pit gargoyle~
+A small, horned creature of stone sits crouched under a ledge.
+~
+The skin of this winged horror is rough and gritty. Its wings resembling
+those of a bat or dragon. Only its horn is smooth and polished.
+~
+100 1574912 -650 A 0
+6 15 15 6d8+2 1d8+2
+-1 0 0 35
+6 6 3 112 0 0
+S
+
+~
+F
+
+~
+#11416
+pit gargoyle~
+a pit gargoyle~
+A small, horned creature sits crouched under a ledge.
+~
+The skin of this winged horror is rough and gritty. Its wings resembling
+those of a bat or dragon. Only its horn is smooth and polished.
+~
+100 1574912 -650 A 0
+6 15 15 6d8+2 1d8+2
+-1 0 0 35
+6 6 3 112 0 128
+S
+
+~
+F
+
+~
+#11417
+pit gargoyle~
+a pit gargoyle~
+A small, horned creature sits crouched under a ledge.
+~
+The skin of this winged horror is rough and gritty. Its wings resembling
+those of a bat or dragon. Only its horn is smooth and polished.
+~
+100 1574912 -650 A 0
+6 15 15 6d8+2 1d8+2
+-1 0 0 35
+6 6 0
+S
+
+~
+F
+
+~
+#11418
+pit margoyle~
+a pit margoyle~
+A sneering, horrid gargoyle seeks to torment you!
+~
+A more menacing form of gargoyle. This one is uglier and meaner. He must
+be their leader!
+~
+34 1574912 -700 A 1
+12 9 9 12d8+70 2d8+3
+-1 321 0 35
+6 6 0
+S
+
+~
+F
+
+~
+#11419
+killer frog~
+a killer frog~
+A strange frog with sharp teeth and talons swims around looking for food.
+~
+This freak of nature resembles in every way a normal frog except the fact
+that it has very sharp teeth, talons, and it's very large!
+~
+192 98304 0 A 0
+3 18 18 3d6 1d6
+-1 0 0 12
+7 6 0
+S
+
+~
+F
+
+~
+#11420
+killer frog~
+a killer frog~
+A strange frog with sharp teeth and talons swims around looking for food.
+~
+This freak of nature resembles in every way a normal frog except the fact
+that it has very sharp teeth, talons, and it's very large!
+~
+192 98304 0 A 0
+3 18 18 3d6 1d6
+-1 0 0 12
+7 6 0
+S
+
+~
+F
+
+~
+#11421
+killer frog~
+a killer frog~
+A strange frog with sharp teeth and talons swims around looking for food.
+~
+This freak of nature resembles in every way a normal frog except the fact
+that it has very sharp teeth, talons, and it's very large!
+~
+192 98304 0 A 0
+3 18 18 3d6 1d6
+-1 0 0 12
+7 6 0
+S
+
+~
+F
+
+~
+#11422
+killer frog~
+a killer frog~
+A strange frog with sharp teeth and talons swims around looking for food.
+~
+This freak of nature resembles in every way a normal frog except the fact
+that it has very sharp teeth, talons, and it's very large!
+~
+192 98304 0 A 0
+3 18 18 3d6 1d6
+-1 0 0 12
+7 6 0
+S
+
+~
+F
+
+~
+#11423
+killer frog~
+a killer frog~
+A strange frog with sharp teeth and talons swims around looking for food.
+~
+This freak of nature resembles in every way a normal frog except the fact
+that it has very sharp teeth, talons, and it's very large!
+~
+192 98304 0 A 0
+3 18 18 3d6 1d6
+-1 0 0 12
+7 6 0
+S
+
+~
+F
+
+~
+#11424
+exiled pit fiend~
+a pit fiend~
+A very large, nasty-looking beast looks very displeased with you!
+~
+A giant, winged humanoid creature from hell with, wings that wrap around
+its body and fangs that channel his green drool down his chin.
+~
+546 2103296 -800 A 1
+13 8 8 13d8+86 2d8+4
+-1 1192 0 18
+7 7 3 0 262144 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#11415
+steel- toe boots~
+steel- toe boots~
+A pair of boots with reinforced toes lay here waiting to be worn.
+~
+use~
+11 4 65 1090519403
+0 0 0 0
+15 23000 12500
+A
+33 15
+L
+15
+#11416
+margoyle's gold~
+margoyle's gold~
+A small pile of blood-splattered coins lay here!
+~
+use~
+20 0 1 0
+5000 0 0 0
+5 0 -1
+A
+15 5000
 #ROOMS
 #11415
 The Pit~
@@ -242,212 +448,20 @@ D3
 ~
 3 0 11418
 S
-#MOBILES
-#11415
-pit gargoyle~
-a pit gargoyle~
-A small, horned creature of stone sits crouched under a ledge.
+#LAYOUT
+11415 1 100 1000 150 1050
+11416 1 100 800 150 850
+11417 1 300 800 350 850
+11418 1 300 1000 350 1050
+11419 0 400 900 450 950
+11420 0 400 700 450 750
+11421 0 400 500 450 550
+11422 0 400 300 450 350
+11423 -1 500 200 550 250
+11424 -1 700 200 750 250
+11425 -2 800 100 850 150
+11426 1 300 1200 350 1250
 ~
-The skin of this winged horror is rough and gritty. Its wings resembling
-those of a bat or dragon. Only its horn is smooth and polished.
-~
-100 1574912 -650 A 0
-6 15 15 6d8+2 1d8+2
--1 0 0 35
-6 6 3 112 0 0
-S
-
-~
-F
-
-~
-#11416
-pit gargoyle~
-a pit gargoyle~
-A small, horned creature sits crouched under a ledge.
-~
-The skin of this winged horror is rough and gritty. Its wings resembling
-those of a bat or dragon. Only its horn is smooth and polished.
-~
-100 1574912 -650 A 0
-6 15 15 6d8+2 1d8+2
--1 0 0 35
-6 6 3 112 0 128
-S
-
-~
-F
-
-~
-#11417
-pit gargoyle~
-a pit gargoyle~
-A small, horned creature sits crouched under a ledge.
-~
-The skin of this winged horror is rough and gritty. Its wings resembling
-those of a bat or dragon. Only its horn is smooth and polished.
-~
-100 1574912 -650 A 0
-6 15 15 6d8+2 1d8+2
--1 0 0 35
-6 6 0
-S
-
-~
-F
-
-~
-#11418
-pit margoyle~
-a pit margoyle~
-A sneering, horrid gargoyle seeks to torment you!
-~
-A more menacing form of gargoyle. This one is uglier and meaner. He must
-be their leader!
-~
-34 1574912 -700 A 1
-12 9 9 12d8+70 2d8+3
--1 321 0 35
-6 6 0
-S
-
-~
-F
-
-~
-#11419
-killer frog~
-a killer frog~
-A strange frog with sharp teeth and talons swims around looking for food.
-~
-This freak of nature resembles in every way a normal frog except the fact
-that it has very sharp teeth, talons, and it's very large!
-~
-192 98304 0 A 0
-3 18 18 3d6 1d6
--1 0 0 12
-7 6 0
-S
-
-~
-F
-
-~
-#11420
-killer frog~
-a killer frog~
-A strange frog with sharp teeth and talons swims around looking for food.
-~
-This freak of nature resembles in every way a normal frog except the fact
-that it has very sharp teeth, talons, and it's very large!
-~
-192 98304 0 A 0
-3 18 18 3d6 1d6
--1 0 0 12
-7 6 0
-S
-
-~
-F
-
-~
-#11421
-killer frog~
-a killer frog~
-A strange frog with sharp teeth and talons swims around looking for food.
-~
-This freak of nature resembles in every way a normal frog except the fact
-that it has very sharp teeth, talons, and it's very large!
-~
-192 98304 0 A 0
-3 18 18 3d6 1d6
--1 0 0 12
-7 6 0
-S
-
-~
-F
-
-~
-#11422
-killer frog~
-a killer frog~
-A strange frog with sharp teeth and talons swims around looking for food.
-~
-This freak of nature resembles in every way a normal frog except the fact
-that it has very sharp teeth, talons, and it's very large!
-~
-192 98304 0 A 0
-3 18 18 3d6 1d6
--1 0 0 12
-7 6 0
-S
-
-~
-F
-
-~
-#11423
-killer frog~
-a killer frog~
-A strange frog with sharp teeth and talons swims around looking for food.
-~
-This freak of nature resembles in every way a normal frog except the fact
-that it has very sharp teeth, talons, and it's very large!
-~
-192 98304 0 A 0
-3 18 18 3d6 1d6
--1 0 0 12
-7 6 0
-S
-
-~
-F
-
-~
-#11424
-exiled pit fiend~
-a pit fiend~
-A very large, nasty-looking beast looks very displeased with you!
-~
-A giant, winged humanoid creature from hell with, wings that wrap around
-its body and fangs that channel his green drool down his chin.
-~
-546 2103296 -800 A 1
-13 8 8 13d8+86 2d8+4
--1 1192 0 18
-7 7 3 0 262144 0
-S
-
-~
-F
-
-~
-#OBJECTS
-#11415
-steel- toe boots~
-steel- toe boots~
-A pair of boots with reinforced toes lay here waiting to be worn.
-~
-use~
-11 4 65 1090519403
-0 0 0 0
-15 23000 12500
-A
-33 15
-L
-15
-#11416
-margoyle's gold~
-margoyle's gold~
-A small pile of blood-splattered coins lay here!
-~
-use~
-20 0 1 0
-5000 0 0 0
-5 0 0
-A
-15 5000
 #ZONE
 #11415
 The Pit~
@@ -468,4 +482,3 @@ O 0     11416     1     11426    stash of cash!
 D 0     11418     1     1    door to margoyle's stash
 D 0     11426     3     1    door from margoyles stash
 S
-#SHOPS

@@ -971,7 +971,7 @@ A small treasure is tucked away, nearly out of sight.
 use~
 20 36 1 0
 50000 0 0 0
-10 50000 50000
+10 50000 -1
 #ROOMS
 #10845
 Mansion Entrance~

@@ -187,7 +187,7 @@ An old well draws your attention.
 ~
 15 0 0 0
 100 0 -1 0
-10000 1 0
+10000 1 -1
 #7453
 rusty machete~
 the rusty machete~
@@ -214,7 +214,7 @@ This wooden bench is under a shade branch.
 ~
 13 0 0 0
 0 0 0 0
-10000 1 0
+10000 1 -1
 #7456
 bucket water~
 the water bucket~
