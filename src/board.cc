@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2003/04/10 10:59:35 $
-*  $Revision: 1.51 $
+*  $Date: 2003/04/14 11:03:40 $
+*  $Revision: 1.52 $
 */
 
 #include "system.h"
@@ -177,8 +177,10 @@ bool Board::read(obj_data* obj, char_data* ch, const char* arg)
         return true;
     }
 
-    ring_log(NULL, "board %d: read %lu of %lu\n", 
-	     ObjVnum(obj), msg, mMessages.size());
+    ring_log(NULL, "board %d: read %d of %d\n", 
+	     ObjVnum(obj), 
+	     static_cast<int>(msg),
+	     static_cast<int>(mMessages.size()));
 
     if(msg > mMessages.size())
     {
@@ -188,16 +190,16 @@ bool Board::read(obj_data* obj, char_data* ch, const char* arg)
         return true;
     }
 
-    snprintf(buf, sizeof(buf), "$n reads message %lu titled : %s.",
-	     msg, mMessages[msg - 1].Subject().c_str());
+    snprintf(buf, sizeof(buf), "$n reads message %d titled : %s.",
+	     static_cast<int>(msg), mMessages[msg - 1].Subject().c_str());
     ring_log(NULL, "board %d: %s\n", ObjVnum(obj), buf);
     act(buf, true, ch, 0, 0, TO_ROOM);
 
     string_block	sb;
 
     ring_log(NULL, "board %d: header\n", ObjVnum(obj));
-    sb.printf("Message %lu : %s\n\r",
-	      msg, mMessages[msg - 1].Index().c_str());
+    sb.printf("Message %d : %s\n\r",
+	      static_cast<int>(msg), mMessages[msg - 1].Index().c_str());
 
     ring_log(NULL, "board %d: body ptr = 0x%p\n",
              ObjVnum(obj), mMessages[msg - 1].Body().c_str());
@@ -291,8 +293,8 @@ bool Board::look(obj_data* obj, char_data* ch, const char* arg)
         sb.append("The board is empty.\n\r");
     else
     {
-        sb.printf("There are %lu messages on the board.\n\r",
-		  mMessages.size());
+        sb.printf("There are %d messages on the board.\n\r",
+		  static_cast<int>(mMessages.size()));
 	for(size_t i = 0 ; i < mMessages.size() ; ++i)
             sb.printf("%-2lu : %s\n\r",
 		      i + 1, mMessages[i].Index().c_str());
@@ -337,7 +339,8 @@ bool Board::remove(obj_data* obj, char_data* ch, const char* arg)
 
     send_to_char("Message removed.\n\r", ch);
 
-    snprintf(buf, sizeof(buf), "$n just removed message %lu.", msg);
+    snprintf(buf, sizeof(buf), "$n just removed message %d.", 
+	     static_cast<int>(msg));
     act(buf, false, ch, 0, 0, TO_ROOM);
 
     save();
