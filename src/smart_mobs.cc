@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/10 05:50:14 $
-*  $Revision: 1.12 $
+*  $Date: 1998/12/20 04:10:40 $
+*  $Revision: 1.13 $
 */
 #include "config.h"
 #include "structs.h"
@@ -304,6 +304,7 @@ int generic_psi(struct char_data *targ, struct char_data *ch,
 		OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     static int fight[][MAX_SET_SIZE] = {
+	{SKILL_DRAIN_MANA, 0},
 	{SKILL_PSIONIC_BLAST, SKILL_PHANTASMAL, SPELL_FEAR, 0},  
 	{0}
     };

@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1997/03/08 09:08:02 $
-*  $Revision: 1.3 $
+*  $Author: dwb $
+*  $Date: 1998/12/20 04:10:39 $
+*  $Revision: 1.4 $
 */
 
 #ifndef ENG_PROCS_H
@@ -31,6 +31,7 @@ MAKE_ENG_PROC(curse)
 MAKE_ENG_PROC(decay)
 MAKE_ENG_PROC(disintegrate)
 MAKE_ENG_PROC(dispel_magic)
+MAKE_ENG_PROC(drain_mana)
 MAKE_ENG_PROC(earthquake)
 MAKE_ENG_PROC(electric_fire)
 MAKE_ENG_PROC(electrocute)

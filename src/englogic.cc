@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/20 04:10:39 $
-*  $Revision: 1.22 $
+*  $Date: 1999/01/03 08:00:42 $
+*  $Revision: 1.23 $
 */
 
 #include "config.h"
@@ -671,6 +671,20 @@ int logic_geyser(char_data *ch, char_data *vict)
    if(ch->attackers<2)
       return(0);
    return(2);
+}
+
+int logic_drain_mana(char_data* ch, char_data* vict)
+{
+    double	need = (double) GET_MANA(ch) / (double) GET_MAX_MANA(ch);
+
+    if(IsImmune(vict, IMM_PSIONIC))
+	return 0;
+    else if(IsResist(vict, IMM_PSIONIC))
+	return (int) (2. * need);
+    else if(IsSusc(vict, IMM_PSIONIC))
+	return (int) (8. * need);
+
+    return (int) (4. * need);
 }
 
 int logic_vanish(char_data *ch, char_data *vict)

@@ -567,7 +567,7 @@
           TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
           { 0, 0, 0, 0, 0, 0, 1, 0, 0, 0 }},
     { "drain mana", 157, 5, WHILE_STANDING, 0, 0,
-          0, 0,
+	  logic_drain_mana, pre_drain_mana,
           TAR_SKILL | TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT | TAR_SELF_NONO,
           { 0, 0, 0, 0, 0, 0, 23, 0, 0, 0 }},
     { "layhands", 147, 5, WHILE_STANDING, 35, 0,

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/20 04:10:40 $
-*  $Revision: 1.11 $
+*  $Date: 1998/12/20 05:13:36 $
+*  $Revision: 1.12 $
 */
 
 #include <stdio.h>
@@ -525,6 +525,11 @@ void pre_camouflage (char_data *ch, char_data *vict)
 void pre_geyser (char_data* ch, char_data* vict)
 {
     spell_geyser(GET_MAX_LEVEL(ch), ch, SPELL_TYPE_SPELL, vict, 0);
+}
+
+void pre_drain_mana(char_data* ch, char_data* vict)
+{
+    do_drain_mana(ch, "", 0);
 }
 
 void pre_vanish (char_data *ch, char_data *vict)
