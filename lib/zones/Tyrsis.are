@@ -40,6 +40,10 @@ too interested in their job.  Even if you were up to no good it would
 be easy to get in. 
 ~
 16 0 1
+D0
+~
+~
+0 -1 4783
 D1
 You see the city gates.
 ~
@@ -2879,10 +2883,10 @@ D2
 ~
 0 -1 4768
 D4
-You see the shining of the sun!
+You see the shining of the sun through the bars of a grate!
 ~
-~
-0 -1 4001
+grate up~
+7 4659 4783
 S
 #4770
 By the docks~
@@ -2991,6 +2995,27 @@ Nearing the docks of Tyrsis~
 Your boat pulls alongside the docks, preparing to land.
 ~
 6 0 -1 30 4771 1 0
+S
+#4783
+Outside the Walls of Tyrsis~
+  You stand in a grassy field outside the walls of Tyrsis.  Above you,
+federation guards patrol the parapets, watching for approaching armies.
+The smell of sewage is strong here, originating from a grate in the
+hillside.
+~
+0 0 1
+D2
+~
+~
+0 -1 4655
+D5
+An old grate blocks the entrance into the sewers.~
+grate down~
+15 4659 4769
+E
+grate~
+A rusty grate covers the sewers that run beneath the city.  There is a
+small keyhole in the grate.~
 S
 #MOBILES
 #4650
@@ -3777,5 +3802,7 @@ D 0 4672 0 2
 D 0 4655 1 0
 D 0 4695 5 2
 D 0 4696 4 2
+D 0 4769 4 2
+D 0 4783 5 2
 S
 #SHOPS
