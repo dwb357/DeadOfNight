@@ -3009,8 +3009,17 @@ bool bounty_hunter(SPEC_MOB_ARGS) {
     char_data *found;
     int level, my_lev = GET_MAX_LEVEL(targ);
 
-    if(type != occurIdle || targ->fighting)
+    if(type != occurIdle)
         return false;
+
+    if (GET_POS(targ)<POSITION_STANDING)
+    {
+        StandUp(targ);
+        return true;
+    }
+
+    if(targ->fighting)
+	return false;
 
     if(attack_convict(targ))	/* if we've found one */
     {
