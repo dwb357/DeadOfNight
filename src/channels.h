@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1995/05/02 19:39:48 $
-*  $Revision: 1.2 $
+*  $Date: 1996/11/16 07:15:31 $
+*  $Revision: 1.3 $
 */
 
 #define COM_THINK	0x001
@@ -14,8 +14,9 @@
 #define COM_RUMOR	0x010
 #define COM_LOG		0x020
 #define COM_CLAN	0x040
+#define COM_OOC		0x080
 
-#define COM_DEAF_MASK	(COM_SHOUT|COM_AUCTION|COM_RUMOR)
+#define COM_DEAF_MASK	(COM_SHOUT|COM_AUCTION|COM_RUMOR|COM_OOC)
 
 void do_comm(struct char_data* ch, char* argument, int cmd);
 void do_channels(struct char_data* ch, char* argument, int cmd);

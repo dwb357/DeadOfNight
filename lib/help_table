@@ -601,7 +601,7 @@ or simply want to see how much money you have left.
 
 See also: ATTRIBUTE, HP, MOVEMENT, MANA, AGE
 #
-"SAY" "TELL" "WHISPER" "SHOUT" "ASK"
+"SAY" "TELL" "WHISPER" "ASK"
 
   If you consider communicating with other beings, you might be
 understood better if you start your sentences with either
@@ -2881,12 +2881,12 @@ set name with no arguments will display what your current short name.
 
 See also: SET
 #
-"CHANNELS" "THINK" "LOG" "SHOUT" "AUCTION" "RUMOR" "CLAN"
+"CHANNELS" "THINK" "LOG" "SHOUT" "AUCTION" "RUMOR" "CLAN" "OOC"
 
   Most mass communications are now done by way of channels.  What this
-means to you the player is that you have more say in what
-communications you'll hear from other players.  At present there are 6
-implemented channels, more may be coming later:
+means to you the player is that you have more say in what communications
+you'll hear from other players.  At present there are 6 implemented
+channels, more may be coming later:
 
    think     God channel we use to talk about you mere mortals behind
              your back.
@@ -2894,7 +2894,7 @@ implemented channels, more may be coming later:
    shout     If you want to send a message (in character)
              to everyone in the game.
    auction   If you've got something for sale, use this channel.
-   rumor     If you want to shoot the bull, (out of character) this 
+   ooc       If you want to shoot the bull, (out of character) this 
              is where to do it.
    clan      Private to your clan if you're in one.
 

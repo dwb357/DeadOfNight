@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/16 07:15:31 $
-*  $Revision: 1.10 $
+*  $Date: 1998/01/07 04:13:00 $
+*  $Revision: 1.11 $
 */
 
 #include "config.h"
@@ -36,7 +36,6 @@ static int flt_think(struct char_data* sender, struct char_data* receiver);
 static int flt_imp(struct char_data* sender, struct char_data* receiver);
 static int flt_shout(struct char_data* sender, struct char_data* receiver);
 static int flt_auction(struct char_data* sender, struct char_data* receiver);
-static int flt_rumor(struct char_data* sender, struct char_data* receiver);
 static int flt_clan(struct char_data* sender, struct char_data* receiver);
 static void tell_channel(struct char_data* ch,
 			 channel_info* channel,
@@ -51,9 +50,11 @@ static channel_info channels[] =
           "imp",     0, COM_IMP},
     {  18, flt_shout,   0, "%s%s shouts '%s'\n\r",
 	   "shout",  1, COM_SHOUT},
+    { 186, flt_shout,   0, "%s%s gossips (ooc) '%s'\n\r",
+	   "ooc",    1, COM_OOC},
     { 415, flt_auction, 0, "%s%s auctions '%s'\n\r",
 	  "auction", 1, COM_AUCTION},
-    { 416, flt_rumor,   0, "%s%s rumors '%s'\n\r",
+    { 416, flt_shout,   0, "%s%s rumors '%s'\n\r",
 	  "rumor",   1, COM_RUMOR},
     { 346, flt_think,   0, "[%s %s]\n\r",
 	  "log",     1, COM_LOG},
@@ -100,16 +101,6 @@ int flt_auction (struct char_data *ch, struct char_data *vict)
     return(!IS_AFFECTED(vict, AFF_SILENCE) &&
 	   (rp = real_roomp(vict->in_room)) &&
 	   !IS_SET(rp->room_flags, SILENCE));
-}
-
-int flt_rumor (struct char_data *ch, struct char_data *vict)
-{
-    struct room_data* rp = 0;
-    
-    return(!IS_AFFECTED(vict, AFF_SILENCE) &&
-	   (rp = real_roomp(vict->in_room)) &&
-	   !IS_SET(rp->room_flags, SILENCE) &&
-	   (GET_POS(vict) >= POSITION_RESTING));
 }
 
 int flt_clan (struct char_data *ch, struct char_data *vict)
