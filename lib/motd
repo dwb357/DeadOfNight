@@ -1,6 +1,8 @@
 DEAD OF NIGHT NEWS                               Updated:  27 Oct 2002
 
 			    ** Changes **
++  Formed weapons are no longer treated as BHD.  35d35 seems a little
+   absurd when mobs top out at something in the vacinity of 13d8.
 +  For those of you that asked "help donations"
 +  Item levels have been updated.  The item level will now display as
    the miniumum level required to wear the object.  Some items had

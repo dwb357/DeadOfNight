@@ -2,7 +2,9 @@
 			 Updated: 10/27/2002
 
 Changes as of 10/27/02
-1)  Item levels have been updated.  The item level will now display as
+1)  Formed weapons are no longer treated as BHD.  35d35 seems a little
+    absurd when mobs top out at something in the vacinity of 13d8.
+2)  Item levels have been updated.  The item level will now display as
     the miniumum level required to wear the object.  Some items had
     erroneous levels which have been fixed.
 
