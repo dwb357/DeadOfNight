@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 00:37:26 $
-*  $Revision: 1.41 $
+*  $Date: 2002/10/23 06:35:40 $
+*  $Revision: 1.42 $
 */
 #include "system.h"
 
@@ -296,12 +296,6 @@ void	womb_race(char_data* ch, const char* cmd) {
                 GET_CLASS(ch) &= ~CLASS_SHIFTER;
                 if(!GET_CLASS(ch))
                     womb_states[ch->Ident()] |= need_class;
-            }
-
-            if(race == RACE_VAMPIRE) {
-                send_to_char(
-                    "WARNING:  Vampires are under test.  This character may be deleted\n\r"
-                    "or modified at any time for any or no reason.\n\r", ch);
             }
         }
     }
