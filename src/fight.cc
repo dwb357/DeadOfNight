@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/15 06:43:02 $
-*  $Revision: 1.149 $
+*  $Date: 1998/08/15 19:25:38 $
+*  $Revision: 1.150 $
 */
 
 #include "config.h"
@@ -2898,6 +2898,11 @@ int PreProcDam(struct char_data *ch, int type, int dam)
 	can_save = true;
 	Our_Bit = IMM_POISON;
 	break;
+
+    case SONG_BRAIN_DAMAGE:
+    case SONG_WABBIT:
+	can_save = true;
+	Our_Bit = IMM_SONIC;
 
     default:
 	return(dam);
