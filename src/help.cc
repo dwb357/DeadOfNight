@@ -7,6 +7,7 @@
 #include "utility.h"
 #include "act.h"
 #include "comm.h"
+#include "sblock.h"
 
 #include <string>
 #ifdef HAVE_STDLIB_H
@@ -166,13 +167,14 @@ void help_data::RetrievePartials( vector <help_data*>& partials,
 
 void help_data::FindHelpEntry( const char* key,
                                help_data*& exact_match,
-                               vector <help_data*>& partial_matches ) {
+                               vector <help_data*>& part_mat ) {
 
   int match_exact = 0;
   int matched = 0;
   int hash;
   parse_entry* entry;
   parse_table* ptable = helpParseTable;
+  vector <help_data*> partial_matches;
 
 /*
  * go through the parse table checking all the while if we have an exact 
@@ -194,26 +196,28 @@ void help_data::FindHelpEntry( const char* key,
      */
     if( !entry->key )
       return;
-    print_log("Pattern: %s. Compared against keyword: entry->key %s.", key, entry->key );
     while( ( matched < entry->same_len) &&
            ( toupper(key[matched]) == toupper(entry->key[matched]))) {
       /* this is an exact match? */
-/*      if( key[matched] == 0 ) {
+      if( key[matched+1] == 0 ) {
         exact_match = (help_data*) entry->data;
         match_exact = 1;
-      }*/
+      }
       matched++;
     }
-
-    if( strcmp( key, entry->key ) == 0 && strlen(key) == strlen(entry->key ) )
-      exact_match = (help_data*) (entry->data);
 
     /* if its a partial match, put it on the vector */
     if( !key[matched] ) {
       RetrievePartials( partial_matches, entry->next );
     }
-
     ptable = entry->next;
+  }
+
+  for( int ptm = 0 ; ptm < partial_matches.size() ; ptm++ ) {
+    for( int pt = 0 ; pt < part_mat.size() ; pt++ ) {
+      if( partial_matches[ptm] != part_mat[pt] )
+        part_mat.push_back(partial_matches[ptm]);
+    }
   }
   return;
 }
@@ -264,24 +268,121 @@ void do_help(COMMAND_ARGS) {
     trusted.push_back(hentry);
   }
 
+  help_data *help;
+
   if( trusted.size() <= 0 ) {
     sprintf(buf,"There is no help available for: %s.\n\r",argument);
     send_to_char(buf, ch);
   } else if( trusted.size() == 1 ) {
-    sprintf(buf,"YAY!\n\r");
-    send_to_char(buf,ch);
-  } else if( trusted.size() > 1 && exact_match ) {
-    sprintf(buf,"YAY!\n\r");
-    send_to_char(buf,ch);
+    help = trusted[0];
+    help->display_help(ch);
+  } else if( trusted.size() > 1 ) {
+    help = trusted[0];
+    help->display_help(ch);
     sprintf(buf,"There are %d other matching help files.\n\r",trusted.size()-1);
     send_to_char(buf,ch);
-  } else {
-    sprintf(buf,"There are %d matching help files.\n\r",trusted.size());
-    send_to_char(buf,ch);
+  }
+}
+
+void help_data::display_help( char_data *ch ) {
+  string_block sb;
+  int counter=0;
+/*
+ * Keywords
+ */
+  for( int i = 0 ; i < keywordCount() ; i++ ) {
+    sb.append("\"");
+    sb.append(getKeyword(i).c_str());
+    sb.append("\"");
+  }
+  
+  sb.append("\n\r");
+
+/*
+ * Syntaxes
+ */
+  if( syntaxCount() > 0 )
+    sb.append("Syntax:\t");
+
+  for( counter = 0 ; counter < syntaxCount() ; counter++ ) {
+    syntaxItem si = getSyntaxItem(counter);
+    if( si.getMinTrust() <= GET_TRUST(ch) ) {
+      if( counter != 0 )
+        sb.append("\t\t");
+      sb.append(si.getSyntax().c_str());
+      sb.append("\n\r");
+    }
   }
 
-  sprintf(buf,"You have sufficient trust to view %d help files.\n",trusted.size());
-  send_to_char(buf, ch);
+/*
+ * Level
+ */
+
+/*
+ * Race
+ */
+  for( counter = 0 ; counter < raceCount() ; counter++ ) {
+    sb.append("Race:\t\t");
+    sb.append(getRace(counter).c_str());
+    sb.append("\n\r");
+  }
+/*
+ * Mana Cost
+ */
+  if( strlen( getMana().c_str() ) != 0 ) {
+    sb.append("Mana Cost:\t");
+    sb.append(getMana().c_str() );
+    sb.append("\n\r");
+  }
+
+/*
+ * Move Cost
+ */
+  if( strlen( getMove().c_str() ) != 0 ) {
+    sb.append("Move Cost:\t");
+    sb.append(getMove().c_str() );
+    sb.append("\n\r");
+  }
+/*
+ * Damage
+ */
+  if( strlen( getDamage().c_str() ) != 0 ) {
+    sb.append("Damage:\t");
+    sb.append(getDamage().c_str() );
+    sb.append("\n\r");
+  }
+/*
+ * Duration
+ */
+  if( strlen( getDamage().c_str() ) != 0 ) {
+    sb.append("Duration:\t");
+    sb.append(getDuration().c_str() );
+    sb.append("\n\r");
+  }
+
+/*
+ * Trust based descriptions
+ */
+  for( counter = 0 ; counter < descCount() ; counter ++ ) {
+    trustDesc td = getTrustDesc(counter);
+    if( td.getMinTrust() <= GET_TRUST(ch) ) {
+      sb.append( td.getDescription() );
+      sb.append("\n\r");
+    }
+  }
+
+/*
+ * See Also
+ */
+  if( seeAlsoCount() > 0 )
+    sb.append("\n\r<----------  See Also ---------->\n\r");
+
+  for( counter = 0 ; counter < seeAlsoCount() ; counter++ ) {
+    sb.append(getSeealso(counter));
+    sb.append("\t");
+  }
+
+  sb.page_string(ch);
 }
 
 void help_data::InitHelp(void)

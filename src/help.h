@@ -9,6 +9,7 @@
 #include "sstring.h"
 #include "values.h"
 #include "parse.h"
+#include "sblock.h"
 
 #include <vector>
 
@@ -94,6 +95,8 @@ public:
     const sstring_t& getDuration(void) const;
 
     const sstring_t& getDamage(void) const;
+
+    void display_help( char_data* );
 
 private:
     vector<sstring_t> kwords;
