@@ -5,7 +5,7 @@ A Small Cobblestone Path~
 you pity those coming by wagon.  The trees that line the road are thick
 and you peer into them, wondering if you are alone.
 ~
-0 4 3
+0 516 3
 D0
 ~
 ~
@@ -889,7 +889,7 @@ good meal.
 -1 0 0 10
 7 7 0
 #10002
-celtic bar patron~
+celtic bar patron man~
 a bar patron~
 A man sits at the bar drinking a pint.
 ~
@@ -947,7 +947,7 @@ You see a tall man with shocking red hair and brilliant green eyes.
 P
 generic_mage
 #10007
-celtic guard~
+celtic guard man~
 a guard~
 A large man stands here keeping an eye on things.~
 You see a trained fighter, ready to help those in need.
@@ -970,7 +970,7 @@ You look at a fine white horse.
 -1 0 5000 14
 8 8 1
 #10009
-celtic bouncer~
+celtic bouncer man~
 the bouncer~
 A large man stands here watching the door.
 ~
@@ -1008,7 +1008,7 @@ You gaze upon a ravishing beauty.  Heir long brown hair shines in the
 light from the window.  As you look into her blue eyes you see a glint of
 mischeviousness that makes you wonder what she's thinking.
 ~
-2 0 0 A 3
+2 0 1000 A 3
 50 20 85 150d16+200 5d9+25
 10000 0
 7 7 1
@@ -1053,10 +1053,8 @@ A member of the High Council is here acting important.
 50 -29 -29 50d8+1721 5d8+28
 5902 0
 7 7 2
-P
-pangaea_mayor
 #10015
-celtic maiden~
+celtic maiden woman~
 a celtic maiden~
 A fair maiden walks about.
 ~
@@ -1078,7 +1076,7 @@ You look at a scrawny boy with freckles about his face.
 990 0
 7 7 1
 #10017
-celtic lass~
+celtic lass girl~
 a pretty lass~
 A pretty lass idles down the street singing a song.
 ~
@@ -1291,10 +1289,38 @@ A
 29 16
 L
 50
+#10014
+celtic sword~
+a fine sword~
+A sword with celtic knotwork engraved in the blade is here.
+~
+use~
+5 33554437 8193 267
+0 8 6 3
+20 50984 14039
+A
+40 6
+L
+60
+#10015
+celtic body armor~
+some silver armor~
+Some silver armor with celtic knotwork engraved on it is here.
+~
+use~
+9 5 9 265
+3 5 0 0
+3 59093 10982
+A
+17 -50
+A
+26 5
+L
+60
 #ZONE
 #370
-Pangaea~
-10049 60 2
+Celtic Village~
+10049 45 2
 M 0 10010 1 10035		Maureen
 G 1 10001 9999 10035		Cheese
 G 2 10006 9999 10035		Apple
@@ -1310,7 +1336,7 @@ M 0 10013 1 10018		Bartender
 G 1 10009 9999 10018		Ale
 G 2 10010 9999 10018		Beer
 G 3 10000 9999 10018		Water
-O 0 10011 99 10040		Fountain
+O 0 10011 1  10040		Fountain
 M 0 10008 1 10004		Horse
 M 0 10018 1 10004		Barmaid
 M 0 10001 1 10008		Pidgeon
@@ -1320,17 +1346,21 @@ M 0 10020 1 10011		Beggar
 M 0 10019 1 10012		Lad
 E 1 10012 1 9
 M 0 10017 1 10013 		LASS
-E 1 10013 1 19
+E 1 10013 9 19
 M 0 10016 1 10014		boy
 M 0 10004 1 10018		BARMAID
-M 0 10015 1 10015		Maiden
+M 0 10015 3 10015		Maiden
 M 0 10002 2 10048		Bar Patron
 M 0 10003 2 10048		Bar Patron
 M 0 10004 1 10048		Barmaid
 M 0 10014 1 10013		High Council
 M 0 10007 1 10039		Guard
-M 0 10000 1 10039		Duck
-M 0 10001 1 10040 		Pidgeon
+E 1 10014 5 16			Sword
+E 2 10015 5 5 			Armor
+M 0 10005 2 10011		Merchant
+M 0 10006 1 10010		Mage
+M 0 10000 5 10039		Duck
+M 0 10001 5 10040 		Pidgeon
 M 0 10017 1 10040		Lass
 M 0 10000 2 10041		Duck
 M 0 10001 2 10042		Pidgeon
