@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/31 22:52:03 $
-*  $Revision: 1.26 $
+*  $Date: 1999/03/05 06:56:12 $
+*  $Revision: 1.27 $
 ************************************************************************* */
 
 #include "config.h"
@@ -361,11 +361,11 @@ void shopping_sell( char *arg, char_data *ch,
     send_to_char("As far as I am concerned, you are out..\n\r",ch);
     return;
   }
-  if ((get_obj_in_list(argm,keeper->carrying)) || 
-      (GET_ITEM_TYPE(temp1) == ITEM_TRASH)) {
+  if(shop_producing(temp1, shop_nr) ||
+     (GET_ITEM_TYPE(temp1) == ITEM_TRASH)) {
     extract_obj(temp1);
   } else {
-    obj_to_char(temp1,keeper);
+    obj_to_char(temp1, keeper);
   }
 }
 
