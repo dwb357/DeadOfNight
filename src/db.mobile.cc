@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwbx $
-*  $Date: 1998/06/23 20:49:55 $
-*  $Revision: 1.61 $
+*  $Author: dwb $
+*  $Date: 1998/07/16 07:28:50 $
+*  $Revision: 1.62 $
  */
 
 #include "config.h"
@@ -390,7 +390,15 @@ struct char_data* parse_mobile(FILE* mob_f, int nr)
 	    mob->abilities.dex  = number(20,30);
 	    mob->abilities.con  = number(20,30);
 	}
-    
+	else
+	{
+	    mob->abilities.str    = 30;
+	    mob->abilities.intel  = 30;
+	    mob->abilities.wis  = 30;
+	    mob->abilities.dex  = 30;
+	    mob->abilities.con  = 30;
+	}    
+
 	GETN(mob->hitroll);
 	mob->hitroll = 20 - mob->hitroll;
 	
