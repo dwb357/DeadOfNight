@@ -13,6 +13,24 @@ of silver.
 7 7 2
 P
 receptionist -limited 20
+#359
+snuffleupagus~
+Snuffleupagus~
+You see a large shuffling, furry creature, wandering about the room.
+~
+You look at this large creature and wonder how his fur can be such an odd
+color.
+~
+2 0 0 A 0
+1 20 20 1d4 1d3
+-1 0 0 14
+5 5 1
+S
+
+~
+F
+
+~
 #OBJECTS
 #360
 board bulletin builders~
@@ -188,7 +206,7 @@ the world.
 D5
 ~
 ~
-0 0 1208
+0 0 3703
 S
 #362
 Sadis' Office~
@@ -226,6 +244,21 @@ D3
 ~
 0 0 360
 S
+#364
+Death's Office~
+This room seems to stretch into infinity.  Surely no room could be this
+large... yet you don't feel like trying to walk to a wall. The floor is a
+shiny obsidian black, yet feels exactly like plush carpeting.  A huge
+black oak desk occupies the immediate floor space.  It is stack high with
+what looks like piles of black papers, but on closer examination, the
+piles are a single piece.  They just look like many different papers.
+~
+0 1165864 0
+D5
+~
+~
+0 0 3703
+S
 #ZONE
 #200
 Mortal/Immortal Dwellings~
@@ -239,4 +272,5 @@ O 0     360     1     360    ; builders board
 L 0     360     20          ; builders board
 M 0     358     1     358    ; builders receptionist
 O 0     367     1     363    ;builders forum board
+M 0     359     1     361    Putting Snuffleupagus in Mbuna's Office
 S

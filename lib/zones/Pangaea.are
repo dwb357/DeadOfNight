@@ -3423,9 +3423,10 @@ D3
 S
 #3822
 The Pangaea Construction Company~
-There's a energy about this place as builders and apprentices hustle and bustle about the place.  
-This is the foyer to what looks like a very large company.  You see an ornate oak staircase 
-leading to the second floor.
+There's a energy about this place as builders and apprentices hustle and
+bustle about the place.   This is the foyer to what looks like a very
+large company.  You see an ornate oak staircase  leading to the second
+floor.  There is a large sign on the wall.
 ~
 0 1575676 0
 D1
@@ -3436,6 +3437,11 @@ D4
 You see a large stairwell with dragons carved into the oak banisters.~
 stairs~
 0 0 358
+E
+sign~
+Those interested in working for this company should visit our web page at http://dead.greenwing.com and fill out the builder's application.
+
+~
 S
 #SHOPS
 #3719
