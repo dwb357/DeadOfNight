@@ -3,9 +3,9 @@
 *  Usage : Wizard Commands.                                               *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/07/09 22:48:42 $
-*  $Revision: 1.80 $
+*  $Author: egreen $
+*  $Date: 1996/07/23 02:08:11 $
+*  $Revision: 1.81 $
 ************************************************************************* */
 
 #include "config.h"
@@ -2815,8 +2815,9 @@ void do_purge(struct char_data *ch, char *argument, int cmd)
 	return;
   
     only_argument(argument, name);
-  
-    if (*name) 		/* argument supplied. destroy single object or char */
+
+    /* argument supplied. destroy single object or char */
+    if (*name && str_cmp(name, "all"))
     {
 	if ((vict = get_char_room_vis(ch, name)) != 0)
 	{
@@ -2897,6 +2898,8 @@ void do_purge(struct char_data *ch, char *argument, int cmd)
     } 
     else			/* no argument. clean out the room */
     {
+	int all = !str_cmp(name, "all");
+	
 	if (GET_TRUST(ch) < TRUST_DEMIGOD)
 	    return;
 
@@ -2923,7 +2926,8 @@ void do_purge(struct char_data *ch, char *argument, int cmd)
 	for (obj = real_roomp(ch->in_room)->contents; obj; obj = next_o) 
 	{
 	    next_o = obj->next_content;
-	    extract_obj(obj);
+	    if(!IS_OBJ_STAT(obj, ITEM_NOPURGE) || all)
+		extract_obj(obj);
 	}
 
 	send_to_room("The world is cleaner.\n\r", ch->in_room);

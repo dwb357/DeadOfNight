@@ -176,6 +176,7 @@
 #define ITEM_MAGIC         (1<<6)
 #define ITEM_NODROP        (1<<7)
 #define ITEM_BLESS         (1<<8)
+#define ITEM_NOPURGE	   (1<<9)
 #define ITEM_BRITTLE       (1<<16) /* weapons that break after 1 hit */
 				   /* armor that breaks when hit?    */
 #define ITEM_RARE	   (1<<25)

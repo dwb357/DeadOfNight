@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1996/06/04 21:00:50 $
-*  $Revision: 1.35 $
+*  $Date: 1996/06/04 21:33:19 $
+*  $Revision: 1.36 $
 ************************************************************************* */
 
 #include "config.h"
@@ -557,7 +557,7 @@ const char *extra_bits[] =
     "MAGIC",
     "NODROP",
     "BLESS",
-    "ANTI-GOOD",
+    "NO-PURGE",
     "ANTI-EVIL",
     "ANTI-NEUTRAL",
     "ANTI-CLERIC",
