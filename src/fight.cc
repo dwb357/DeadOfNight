@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.249 $
+*  $Author: sedmonds $
+*  $Date: 2001/12/04 04:38:22 $
+*  $Revision: 1.250 $
 */
 
 #include "config.h"
@@ -69,7 +69,6 @@ int GetItemDamageType(int type);
 void FireShieldCheck(char_data* ch, char_data* v,
 		     int type, int dam);
 void death_exp(char_data* ch, char_data* victim);
-void death_cries(char_data* ch, char_data* victim);
 int IsWeaponTooHeavy(char_data *ch, obj_data* wpn);
 int get_speed(char_data* ch);
 void deal_bound(char_data* attacker);
@@ -2131,7 +2130,7 @@ int DamageEpilog(char_data *ch, char_data *victim)
 		death_exp(ch, victim);
 	    }
 	    else
-		death_cries(ch, victim);
+		death_cries(ch, victim, DEATH_NORMAL);
 	}
 
 	if(GET_POS(ch) == POSITION_DEAD)
@@ -2144,7 +2143,7 @@ int DamageEpilog(char_data *ch, char_data *victim)
 		death_exp(victim, ch);
 	    }
 	    else
-		death_cries(victim, ch);
+		death_cries(victim, ch, DEATH_NORMAL);
 	}
     }
 
@@ -2182,7 +2181,7 @@ void death_exp(char_data* ch, char_data* victim)
     }
 }
 
-void death_cries(char_data* ch, char_data* victim)
+void death_cries(char_data* ch, char_data* victim, int death_type)
 {
     room_data* room = real_roomp(victim->in_room);
     const char* name;
@@ -2202,12 +2201,14 @@ void death_cries(char_data* ch, char_data* victim)
 	ACT_RED "### $N was just massacred to death by $n." ACT_NORMAL,
 	ACT_RED "### $N just became vitality impaired." ACT_NORMAL
 	};
-    
-    player_kill(victim, ch);
+
     REMOVE_BIT(victim->flags, PLR_PKILLER);
     REMOVE_BIT(victim->flags, PLR_THIEF);
-	    
-    if(ch != victim && IS_PC(ch))
+
+  if( !death_type ) {    
+    player_kill(victim, ch);
+  	    
+    if( ch != victim && IS_PC(ch))
     {
 	pkill = " -- <Player kill>";
 	
@@ -2225,7 +2226,23 @@ void death_cries(char_data* ch, char_data* victim)
 	pkill = "";
 	name = GET_NAME(ch);
     }
-      
+  }
+  else
+  {
+    pkill = "";
+    switch( death_type ) {
+      case DEATH_SUN:
+	name = "the sun";
+	break;
+      case DEATH_SACRED:
+	name = "a SACRED room";
+        break;
+      default:
+	name = "an UNDEFINED death type";
+	break;
+    }
+  }
+
     if(IS_NPC(victim))
     {
 	snprintf(victbuf, sizeof(victbuf), "%s (%s)",
@@ -2239,14 +2256,26 @@ void death_cries(char_data* ch, char_data* victim)
     print_log("%s killed by %s at %s(%d)%s",
 	      vict, name, where, victim->in_room, pkill);
 
-    if(ch == victim)
-	message = ACT_RED "### $N passed away in their sleep" ACT_NORMAL;
-    else
-	message = death_messages[number(0, sizeof(death_messages) /
+    switch( death_type ) {
+       case DEATH_NORMAL:
+	if( ch == victim )
+          message = ACT_RED "### $N passed away in their sleep" ACT_NORMAL;
+	else
+          message = death_messages[number(0, sizeof(death_messages) /
 					   sizeof(*death_messages) - 1)];
-
+	break;
+       case DEATH_SUN:
+	message = ACT_RED "### $n was just burned to a crisp by the sun." ACT_NORMAL;
+        break;
+       case DEATH_SACRED:
+	message = ACT_RED "### $n was just burned to death by holy power." ACT_NORMAL;
+	break;
+       default:
+	message = ACT_RED "### $N was just killed." ACT_NORMAL;
+	break;
+   }
     act(message,
-	FALSE, ch, NULL, victim, TO_WORLD | ACT_TO_VICT | ACT_TO_CHAR);
+	FALSE, ch, NULL, NULL, TO_WORLD | ACT_TO_ROOM ); 
 }
 
 int damage(char_data *ch, char_data *victim,

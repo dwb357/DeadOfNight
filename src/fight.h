@@ -3,9 +3,9 @@
 
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:57 $
+*  $Revision: 1.21 $
 */
 
 #include "structs.h"
@@ -35,6 +35,7 @@ int StartFight(char_data* ch, char_data* opp, bool verbose, bool attack);
 void shoot(char_data* ch, char_data* victim);
 void update_pos(char_data* vict);
 void death_cry(char_data* ch);
+void death_cries(char_data* ch, char_data* victim, int death_type);
 void load_messages(void);
 void kill_messages(void);
 char_data* FindAnAttacker(char_data* ch);

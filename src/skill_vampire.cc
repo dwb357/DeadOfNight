@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2001/12/03 20:42:58 $
+*  $Revision: 1.24 $
 */
 #include "config.h"
 
@@ -394,6 +394,7 @@ public:
 	    snprintf(buf, sizeof(buf),
 		     "### %s was just burned to death by holy power.",
 		     GET_NAME(ch));
+            death_cries(ch,ch,DEATH_SACRED);
 
 	    redo = true;
 	}
@@ -412,6 +413,7 @@ public:
 		snprintf(buf, sizeof(buf),
 			 "### %s was just burned to a crisp by the sun.",
 			 GET_NAME(ch));
+		death_cries(ch,ch,DEATH_SUN);
 	    }
 
 	    redo = true;
@@ -420,7 +422,7 @@ public:
 	if(what && DamageEpilog(NULL, ch))
 	{
 	    descriptor_data* i;
-
+/*
 	    print_log("%s killed by %s at %s",
 		      GET_REAL_NAME(ch), what, rp->name.data());
 
@@ -438,7 +440,7 @@ public:
 		    send_to_char("\n\r", i->character);
 		}
 	    } END;
-
+*/
 	    redo = false;
 	}
 
