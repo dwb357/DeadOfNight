@@ -68,7 +68,7 @@ end
 create CGuild
 	number 	14
 	name	"Lunarians"
-	master	"Bannor"
+	master	"Menion"
 	entry 	15
 end
 create CGuild
