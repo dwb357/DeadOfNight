@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/06/23 04:42:18 $
-*  $Revision: 1.73 $
+*  $Date: 2002/06/28 02:29:14 $
+*  $Revision: 1.74 $
 */
 #include "system.h"
 
@@ -100,7 +100,15 @@ public:
         tempo = 0;
         instrument = 0;
     }
-
+    
+    ~SongInfo() {
+        delete title;
+        while (!lines.empty()) {
+            delete lines.back();
+            lines.pop_back();
+        }
+    }
+    
     // basic interface for the sing command.  Once we've found the
     // song we wind up in sing(...) for further processing.  This
     // allows individual songs to add conditions.
@@ -255,8 +263,10 @@ retry:
         } while((ptr = strtok(NULL, "\n")));
 
         /* eliminate any trailing blank lines */
-        while(!song->lines.empty() && (*song->lines.back()) == '\0')
+        while(!song->lines.empty() && (*song->lines.back()) == '\0') {
+            delete song->lines.back();
             song->lines.pop_back();
+        }
 
         FREE(lines);
     }
@@ -446,7 +456,8 @@ void boot_songs(const char* file) {
 
 // doesn't do anything for now, conceptually should go through and
 // unload all the string info
-void unload_songs(void) {}
+void unload_songs(void) {
+}
 
 SongInfo* SongInfo::find(const char* name) {
     SongInfo*	song = (SongInfo*) spell_info::SpellByName(name, NULL);
