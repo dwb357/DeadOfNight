@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: sedmonds $
-*  $Date: 2002/11/04 01:07:12 $
-*  $Revision: 1.41 $
+*  $Date: 2002/11/04 01:57:11 $
+*  $Revision: 1.42 $
 ************************************************************************* */
 
 #include "system.h"
@@ -23,7 +23,7 @@
 #include <vector>
 
 #include <xercesc/dom/DOM.hpp>
-#include "XMLParser.h"
+#include "XMLFile.h"
 #include "XMLTranscode.h"
 
 static vector<CGuild*, collectable>		gGuilds;
@@ -115,7 +115,7 @@ void CGuild::InitGuilds(void)
 {
     Kill();
 
-    XMLParser		parser;
+    XMLFile		parser;
 
     DOMDocument*	doc = parser.parse(GUILD_XML_FILE, "guildlist");
     if(NULL == doc)

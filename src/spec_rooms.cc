@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/11/03 00:31:38 $
+*  $Revision: 1.83 $
 */
 #include "system.h"
 
@@ -41,8 +41,7 @@
 #include "cmdtab.h"
 #include "handler.h"
 #include "magicutils.h"
-#include "XMLWriter.h"
-#include "XMLParser.h"
+#include "XMLFile.h"
 #include "XMLTranscode.h"
 #include "XMLDump.h"
 #include <xercesc/dom/DOM.hpp>
@@ -555,7 +554,7 @@ static void DumpNode(const DOMNode* node, int indent = 0)
 
 void SaveRoomObjects(room_data* rp) 
 {
-    XMLWriter		writer;
+    XMLFile		writer;
 
     DOMDocument*	doc;
     doc = writer.createDocument("object_list", XML_PUBID, XML_SYSID);
@@ -592,7 +591,7 @@ void LoadRoomObjects(room_data* rp)
     char		buf[256];
     snprintf(buf, sizeof(buf),  "rooms/%ld.xml", rp->number);
 
-    XMLParser		parser;
+    XMLFile		parser;
     DOMDocument*	document = parser.parse(buf, "object_list");
     if(!document)
     {

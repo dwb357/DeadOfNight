@@ -12,10 +12,8 @@ typedef ubyte bool;
 #endif
 
 #include <vector>
-#include <xercesc/dom/DOM.hpp>
-#include <xercesc/util/XMLUniDefs.hpp>
-#include "XMLTranscode.h"
-#include "XMLParser.h"
+
+class DOMNode;
 
 class trustDesc {
   public:

@@ -8,6 +8,10 @@
 #include <cstdlib>
 #endif
 #include <cctype>
+
+#include "XMLFile.h"
+#include "XMLTranscode.h"
+
 /*
 template < typename T > inline
     bool setFromAttribute(T & field, DOMElement * node, const char *attr);
