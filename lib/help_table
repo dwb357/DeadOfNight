@@ -5213,15 +5213,28 @@ usage is either craft <bow> or craft <arrow>.
 See also: FLETCHERY
           BOWYERY
 #
-"CONSECRATE" "DESECRATE"
-Syntax: consecrate | desecrate
+"DESECRATE"
+Syntax: desecrate
+Class:  any
+Level:  1
+Mana:   30
+  
+  The counterpart to consecration, desecration can be used by any
+character to desecrate holy ground.
+
+See also: LASTRITE, CONSECTATE
+#
+"CONSECRATE"
+Syntax: consecrate
 Class:  cleric/paladin
 Level:  35/60
+Mana:   300
+
   It's a well-known and under-utilized fact, that undead cannot
 countenance the presence of sacred soil.  With this skill a cleric can
-either bless the current room or remove its blessing.
+either bless the current room.
 
-See also: LASTRITE
+See also: LASTRITE, DESECRATE
 #
 "LAST RITE" "LASTRITE"
 Syntax: lastrite <corpse>
