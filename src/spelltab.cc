@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:31 $
-*  $Revision: 1.48 $
+*  $Date: 1998/12/30 00:37:40 $
+*  $Revision: 1.49 $
  */
 
 #include "config.h"
@@ -144,22 +144,25 @@ spell_info* spell_info::SpellByName(const char* name, bool* oAmbig)
     for(it = spell_list->begin() ; it != spell_list->end() ; ++it)
     {
 	spell_info*	info = *it;
-	int		match;
-
-	/* check for exact, full match */
-	if((match = matchlen(name, info->name)) == len)
+	if(info)
 	{
-	    /* exact match? */
-	    if(info->name[len] == 0)
-		return info;
+	    int		match;
 
-	    /* partial match */
-	    if(found)
+	    /* check for exact, full match */
+	    if((match = matchlen(name, info->name)) == len)
 	    {
-		if(oAmbig) *oAmbig = true;
+		/* exact match? */
+		if(info->name[len] == 0)
+		    return info;
+
+		/* partial match */
+		if(found)
+		{
+		    if(oAmbig) *oAmbig = true;
+		}
+		else
+		    found = info;
 	    }
-	    else
-		found = info;
 	}
     }
 
