@@ -1,13 +1,13 @@
 /**************************************************************************
-*  file: newmagic.c , Implementation of spells.           Forbidden Lands *
-*  Usage : The actual effect of magic.                    (DIKUMUD)       *
+*  file: newmagic.c , Implementation of spells.  Forbidden Lands *
+*  Usage : The actual effect of magic.  (DIKUMUD) *
 *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/06/29 20:43:09 $
-*  $Revision: 1.134 $
+*  $Date: 1999/09/25 03:42:12 $
+*  $Revision: 1.135 $
 ************************************************************************* */
 
 #include "config.h"
@@ -53,7 +53,7 @@
 /************************/
 
 void fix_mob_bits(char_data *mob);
-int web_fire_affect(char_data *ch, char_data *target);
+int fire_affect(char_data *ch, char_data *target, int dam);
 
 affected_type* MakeAffect(char_data* caster,
 			  char_data* target,
@@ -259,10 +259,10 @@ void area_affect(int level, int dam, char_data *ch,
                  long spell, long imm_type,
                  char mes1[MAX_STRING_LENGTH], char mes2[MAX_STRING_LENGTH])
 {
-    char_data *vict;
+    char_data* vict;
     room_data* rp;
-    vector<char_data*, collectable>	targets;
-    vector<char_data*>::iterator	it;
+    vector<CHARACTER> targets;
+    vector<CHARACTER>::iterator	it;
 
     act(mes1, FALSE, ch, 0, 0, TO_CHAR);
     act(mes1, TRUE, ch, 0, 0, TO_ROOM);
@@ -270,31 +270,31 @@ void area_affect(int level, int dam, char_data *ch,
     rp = real_roomp(ch->in_room);
     
     CHAR_IN_LIST(vict, rp->people)
-	targets.push_back(vict);
+	if(ch != vict && !in_group(ch, vict))
+	    targets.push_back(vict->Ident());
     END;
 
     for(it = targets.begin() ; it != targets.end() ; ++it)
     {
-	vict = *it;
-	if(ch != vict && !in_group(ch,vict)) 
+	if(NULL == (vict = FindChar(*it)))
+	    ;
+	else if(!CanHurt(ch, vict))
+	    send_to_char("Some puny mortal tries to hurt you.\n\r", vict);
+	else 
 	{
-	    int done = dam;
-		 
-	    if(!CanHurt(ch, vict))
-		send_to_char(
-			     "Some puny mortal tries to hurt you.\n\r", vict);
-	    else 
-	    {
-		StartFight(ch, vict, 0, false);
+	    StartFight(ch, vict, 0, false);
 
-		if(spell == SPELL_LAVA_STORM)
-		    web_fire_affect(ch, vict);
-		if(!damage(ch, vict, done, spell, NULL)) 
+	    int done = dam;
+
+	    if(spell == SPELL_LAVA_STORM)
+		done = fire_affect(ch, vict, dam);
+
+	    if(!damage(ch, vict, done, spell, NULL)) 
+	    {
+		switch(spell)
 		{
-		    if (spell==SPELL_ICE_STORM)
-			cold_effect (level, vict);
-		    else if (spell==SPELL_WIND_STORM)
-			wind_effect (level, vict);
+		case SPELL_ICE_STORM:   cold_effect(level, vict);	break;
+		case SPELL_WIND_STORM:	wind_effect(level, vict);	break;
 		}
 	    }
 	}
@@ -1003,7 +1003,7 @@ void spell_armor(byte level, char_data *ch, int type,
 void spell_fireshield(byte level, char_data *ch, int type,
                       char_data *victim, obj_data *obj)
 {
-  assert (victim);
+  assert(victim);
   assert(level >= 0);
 
   if (IS_AFFECTED(victim, AFF_FIRESHIELD))
@@ -1019,7 +1019,7 @@ void spell_fireshield(byte level, char_data *ch, int type,
 void spell_sanctuary(byte level, char_data *ch, int type,
 		     char_data *victim, obj_data *obj)
 {
-  assert (victim);
+  assert(victim);
   assert(level >= 0);
 
   if (IS_AFFECTED(victim, AFF_SANCTUARY))
@@ -2220,7 +2220,7 @@ void spell_heal(byte level, char_data *ch, int type,
 void spell_regen(byte level, char_data *ch, int type,
   char_data *victim, obj_data *obj)
 {
-    assert (victim);
+    assert(victim);
     assert(level >= 0);
 
     if (IS_AFFECTED(victim, AFF_REGENERATE))
@@ -2948,7 +2948,7 @@ void spell_electrocute(byte level, char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  dam=dice(level, 6);
+  dam = dice(level, 6);
   if (saves_spell(victim, SAVING_SPELL, IMM_ELEC))
     dam /=2;
   damage(ch, victim, dam, SPELL_ELECTROCUTE, NULL);
@@ -2962,7 +2962,7 @@ void spell_electric_fire(byte level, char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  dam=dice(level, 9);
+  dam = dice(level, 9);
   if (saves_spell(victim, SAVING_SPELL, IMM_ELEC))
     dam /=2;
   damage(ch, victim, dam, SPELL_ELECTRIC_FIRE, NULL);
@@ -2976,7 +2976,7 @@ void spell_chain_electrocution(byte level, char_data *ch, int type,
   assert(ch);
     assert(level >= 0);
 
-  dam=dice(level, 9);
+  dam = dice(level, 9);
   area_affect (level, dam, ch, SPELL_CHAIN_ELECTROCUTION, IMM_ELEC,
     "Blinding bursts of electricity fly wildly everywhere!",
     "You hear the loud crackle of intense electricity nearby!");
@@ -2986,17 +2986,22 @@ void spell_chain_electrocution(byte level, char_data *ch, int type,
 /*** fire spells ***/
 /*******************/
 
-int web_fire_affect(char_data *ch, char_data *target)
+int fire_affect(char_data *ch, char_data *target, int dam)
 {
-  if(affected_by_spell(target, SPELL_WEB)) {
-    affect_from_char(target, SPELL_WEB);
-    act("$N howls in pain as their webbing is incinerated about them!",FALSE,ch,0,target,TO_NOTVICT);
-    act("Your flames incinerate the webbing surrounding $N, burning them severely!",FALSE,ch,0,target,TO_CHAR);
-    act("$n's flames incinerate the webbing surrounding you, burning you severely!",FALSE,ch,0,target,TO_VICT);
-    return(TRUE);
-  }
-  return(FALSE);
+    if(affected_by_spell(target, SPELL_WEB)) {
+	affect_from_char(target, SPELL_WEB);
+	act("$N howls in pain as their webbing is incinerated about them!",
+	    FALSE,ch,0,target,TO_NOTVICT);
+	act("Your flames incinerate the webbing surrounding $N!",
+	    FALSE,ch,0,target,TO_CHAR);
+	act("$n's flames incinerate the webbing surrounding you!",
+	    FALSE,ch,0,target,TO_VICT);
 
+	// do 20% more damage
+	return dam * 120 / 100;
+    }
+
+    return dam;
 }
 
 void spell_burning_hands(byte level, char_data *ch, int type,
@@ -3007,8 +3012,9 @@ void spell_burning_hands(byte level, char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  dam=dice(level, 6);
-  web_fire_affect(ch, victim);
+  dam = dice(level, 6);
+  dam = fire_affect(ch, victim, dam);
+
   damage(ch, victim, dam, SPELL_BURNING_HANDS, NULL);
 }
 
@@ -3020,8 +3026,8 @@ void spell_fire_wind(byte level, char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  dam=dice(level, 9);
-  web_fire_affect(ch, victim);
+  dam = dice(level, 9);
+  dam = fire_affect(ch, victim, dam);
   damage(ch, victim, dam, SPELL_FIRE_WIND, NULL);
 }
 
@@ -3033,8 +3039,8 @@ void spell_flamestrike(byte level, char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  dam=dice(level, 12);
-  web_fire_affect(ch, victim);
+  dam = dice(level, 12);
+  dam = fire_affect(ch, victim, dam);
   damage(ch, victim, dam, SPELL_FLAMESTRIKE, NULL);
 }
 
@@ -3046,8 +3052,8 @@ void spell_fireball(byte level, char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  dam=dice(level, 15);
-  web_fire_affect(ch, victim);
+  dam = dice(level, 15);
+  dam = fire_affect(ch, victim, dam);
   damage(ch, victim, dam, SPELL_FIREBALL, NULL);
 }
 
@@ -3059,7 +3065,7 @@ void spell_lava_storm(byte level, char_data *ch, int type,
   assert(ch);
     assert(level >= 0);
 
-  dam=dice(level, 15);
+  dam = dice(level, 15);
   area_affect (level, dam, ch, SPELL_LAVA_STORM, IMM_FIRE,
     "The skies rain molten rock!",
     "You feel a blast of hot air as the temperature rises dramatically!");
@@ -3103,7 +3109,7 @@ void spell_ice_storm(byte level, char_data *ch, int type,
   assert(ch);
     assert(level >= 0);
 
-  dam=dice(level, 6);
+  dam = dice(level, 6);
   area_affect (level, dam, ch, SPELL_ICE_STORM, IMM_COLD,
     "The air freezes as the surroundings are blasted with ice!",
     "You feel a blast of cold air as the temperature drops dramatically!");
@@ -3121,7 +3127,7 @@ void spell_harmful_touch(byte level, char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  dam=dice(level, 3);
+  dam = dice(level, 3);
   damage(ch, victim, dam, SPELL_HARMFUL_TOUCH, NULL);
 }
 
@@ -3133,7 +3139,7 @@ void spell_decay(byte level, char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  dam=dice(level, 5);
+  dam = dice(level, 5);
   damage(ch, victim, dam, SPELL_WITHER, NULL);
 }
 
@@ -3145,7 +3151,7 @@ void spell_rupture(byte level, char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  dam=dice(level, 7);
+  dam = dice(level, 7);
   damage(ch, victim, dam, SPELL_RUPTURE, NULL);
 }
 
@@ -3157,7 +3163,7 @@ void spell_implode(byte level, char_data *ch, int type,
   assert(ch && victim);
     assert(level >= 0);
 
-  dam=dice(level, 9);
+  dam = dice(level, 9);
   damage(ch, victim, dam, SPELL_IMPLODE, NULL);
 }
 
@@ -3169,7 +3175,7 @@ void spell_disintegrate(byte level, char_data *ch, int type,
   assert(ch);
     assert(level >= 0);
 
-  dam=dice(level, 11);
+  dam = dice(level, 11);
   damage(ch, victim, dam, SPELL_DISINTEGRATE, NULL);
 }
 
@@ -3197,7 +3203,7 @@ void spell_acid_rain(byte level, char_data *ch, int type,
   assert(ch);
     assert(level >= 0);
 
-  dam=dice(level, 9);
+  dam = dice(level, 9);
   area_affect (level, dam, ch, SPELL_ACID_RAIN, IMM_ACID,
     "The surroundings are blackened and scarred by a downpour of acid!",
     "You are nearly overwhelmed by the pungent stench of acid nearby!");
@@ -3215,7 +3221,7 @@ void spell_energy_drain(byte level, char_data *ch, int type,
   assert(victim && ch);
     assert(level >= 0);
 
-  dam=dice(level,8);
+  dam = dice(level,8);
 
   /*** check for immunity and backfire spell if set ***/
   if (IsImmune(victim, IMM_DRAIN) && !IsImmune(ch, IMM_DRAIN) &&
@@ -3327,7 +3333,7 @@ void spell_wind_storm(byte level, char_data *ch, int type,
     assert(ch);
     assert(level >= 1);
 
-    dam=dice(level, 3);
+    dam = dice(level, 3);
 
     area_affect (level, dam, ch, SPELL_WIND_STORM, 0,
         "A windstorm quickly builds and unleashes its fury!",
@@ -3343,9 +3349,9 @@ void spell_geyser(byte level, char_data *ch, int type,
     assert(level >= 1);
 
     if (!OUTSIDE(ch)) 
-       dam=dice(level, 6);
+       dam = dice(level, 6);
     else
-       dam=dice(level, 8);
+       dam = dice(level, 8);
 
     area_affect (level, dam, ch, SPELL_GEYSER, 0,
 		 "A Geyser erupts from the ground in a huge column of searing steam!",
@@ -3361,9 +3367,9 @@ void spell_earthquake(byte level, char_data *ch, int type,
     assert(level >= 0);
 
     if (!OUTSIDE(ch))
-      dam=dice(level, 9);
+      dam = dice(level, 9);
     else
-      dam=dice(level+5, 9);
+      dam = dice(level+5, 9);
 
     area_affect (level, dam, ch, SPELL_EARTHQUAKE, 0,
 		 "Debris flies as the earth cracks and heaves beneath your feet!",
