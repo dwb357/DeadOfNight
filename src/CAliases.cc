@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 21:59:38 $
-*  $Revision: 1.15 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -19,6 +19,11 @@
 #include "util_str.h"
 #include "comm.h"
 #include "act.h"
+
+#include <xercesc/dom/DOM.hpp>
+#include <xercesc/util/XMLUniDefs.hpp>
+#include "XMLTranscode.h"
+#include "XMLUtils.h"
 
 CAliases::CAliases(void) {}
 
@@ -105,18 +110,55 @@ bool CAliases::Read(FILE* fp) {
     return false;
 }
 
-bool CAliases::Write(FILE* fp) const {
-    byte	cnt = min((int)mAliases.size(),127);
+static XMLCh	gLF[] = { chLF, chNull };
+static XMLCh	aliasesEltName[] = {
+    chLatin_a,
+    chLatin_l,
+    chLatin_i,
+    chLatin_a,
+    chLatin_s,
+    chLatin_e,
+    chLatin_s,
+    chNull
+};
 
-    if(fwrite(&cnt, sizeof(byte), 1, fp) != 1)
-        return true;
+CAliases& CAliases::operator=(DOMElement* element)
+{
+    erase();
 
-    for(const_iterator it = mAliases.begin() ; it != mAliases.end() &&cnt>0; it++, cnt--) {
-        if(putsstring((*it).first, fp) || putsstring((*it).second, fp))
-            return true;
+    for(DOMNode* c = element->getFirstChild() ; c ; c = c->getNextSibling())
+    {
+	sstring_t	name(c->getNodeName());
+	DOMElement*	e = dynamic_cast<DOMElement*>(c);
+
+	if(name == "alias")
+	{
+	    sstring_t	key;
+	    sstring_t	alias;
+
+	    setFromAttribute(key, e, "key");
+	    setFromElement(alias, e);
+
+	    mAliases[key] = alias;
+	}
+
     }
 
-    return false;
+    return *this;
+}
+
+DOMElement* CAliases::buildDOM(DOMDocument* doc)
+{
+    DOMElement*		elt = doc->createElement(aliasesEltName);
+
+    elt->appendChild(doc->createTextNode(gLF));
+    for(const_iterator it = mAliases.begin() ; it != mAliases.end() ; ++it)
+    {
+	DOMElement*	a = addTextElement(doc, elt, "alias", (*it).second);
+	setAttribute(doc, a, "key", (*it).first);
+    }
+
+    return elt;
 }
 
 void do_alias(COMMAND_ARGS) {

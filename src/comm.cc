@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/09 16:59:29 $
-*  $Revision: 1.78 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -644,7 +644,8 @@ void save_all(void) {
     EACH_DESCRIPTOR(i) {
         char_data* tmp_char = FindChar(i->character);
         if ((tmp_char)) {
-            SaveChar(NULL, tmp_char, AUTO_RENT, true);
+	    OfferChar(tmp_char, AUTO_RENT);
+            SaveChar(tmp_char, AUTO_RENT);
         }
     } END;
 }
@@ -1245,14 +1246,17 @@ void check_idling(char_data *ch) {
         if(ch->in_room == ROOM_STORAGE)
             return;
 
-        OfferChar(NULL, ch, &cost, AUTO_RENT);
+        OfferChar(ch, AUTO_RENT, NULL, &cost);
 
-        if(SaveChar(NULL, ch, AUTO_RENT, false)) {
+        if(SaveChar(ch, AUTO_RENT))
+	{
             print_log("%s just failed an autosave, we'll try again",
                       GET_REAL_NAME(ch).c_str());
-        } else {
+        }
+	else
+	{
             print_see_log(ch,
-                          "rent: %s: autorent: offer: %d  gold: %ld  room: %ld",
+                          "rent: %s: auto: offer: %d  gold: %ld  room: %ld",
                           GET_REAL_NAME(ch).c_str(), cost.total_cost,
                           GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
                           ch->was_in_room);

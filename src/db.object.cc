@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/20 21:46:33 $
-*  $Revision: 1.86 $
+*  $Author$
+*  $Date$
+*  $Revision$
 */
 
 #include "system.h"
@@ -789,19 +789,33 @@ obj_data::obj_data(DOMElement* node)
 
     ex_descriptions.erase(ex_descriptions.begin(), ex_descriptions.end());
 
-    for(DOMNode* child = node->getFirstChild() ;
-	NULL != child ;
-	child = child->getNextSibling())
+    for(DOMNode* c = node->getFirstChild() ;
+	NULL != c ;
+	c = c->getNextSibling())
     {
-	if(child->getNodeType() != DOMNode::ELEMENT_NODE)
+	DOMElement*	e = dynamic_cast<DOMElement*>(c);
+	if(NULL == e)
 	    continue;
 
-	XMLTranscode	type(child->getNodeName());
+	sstring_t	name(c->getNodeName());
 
-	if(!strcmp(type, "obj_affect"))
-	    affs.push_back(obj_affected_type((DOMElement*) child));
-	else if(!strcmp(type, "extra_desc"))
-	    ex_descriptions.push_back(extra_descr_data((DOMElement*) child));
+	if(name == "short")
+	    setFromElement(short_description, e);
+	else if(name == "long")
+	    setFromElement(description, e);
+	else if(name == "action")
+	    setFromElement(action_description, e);
+	else if(name == "obj_affect")
+	    affs.push_back(obj_affected_type(e));
+	else if(name == "extra_desc")
+	    ex_descriptions.push_back(extra_descr_data(e));
+	else if(name == "object")
+	{
+	    obj_data* obj = (NULL != e) ? new obj_data(e) : 0;
+
+	    if(obj)
+		obj_to_obj(obj, this);
+	}
     }
 
     if(setall)
@@ -934,6 +948,9 @@ obj_data::obj_data(DOMElement* node)
 
 DOMElement* obj_data::buildDOM(DOMDocument* doc)
 {
+    if(cost_per_day < 0)
+	return NULL;
+
     DOMElement*	obj = doc->createElement(objEltName);
 
     setAttribute(doc, obj, "vnum", item_number);
@@ -954,35 +971,43 @@ DOMElement* obj_data::buildDOM(DOMDocument* doc)
 
     obj->appendChild(doc->createTextNode(gLF));
     addTextElement(doc, obj, "short", short_description);
-    obj->appendChild(doc->createTextNode(gLF));
     addTextElement(doc, obj, "long", description);
     if(action_description)
     {
-	obj->appendChild(doc->createTextNode(gLF));
 	addTextElement(doc, obj, "action", action_description);
     }
 
     for(unsigned int i = 0 ; i < affected.size() ; ++i)
 	if(affected[i].location)
 	{
-	    obj->appendChild(doc->createTextNode(gLF));
-	    obj->appendChild(affected[i].buildDOM(doc));
+	    DOMElement*	elt = affected[i].buildDOM(doc);
+	    if(NULL != elt)
+	    {
+		obj->appendChild(elt);
+		obj->appendChild(doc->createTextNode(gLF));
+	    }
 	}
 
     for(vector<extra_descr_data>::iterator it = ex_descriptions.begin() ;
 	it != ex_descriptions.end() ;
 	++it)
     {
-	obj->appendChild(doc->createTextNode(gLF));
-	obj->appendChild((*it).buildDOM(doc));
+	DOMElement* elt = (*it).buildDOM(doc); 
+	if(NULL != elt)
+	{
+	    obj->appendChild(elt);
+	    obj->appendChild(doc->createTextNode(gLF));
+	}
     }
 
     OBJ_IN_GDLIST(sub, contains) {
-	obj->appendChild(doc->createTextNode(gLF));
-	obj->appendChild(sub->buildDOM(doc));
+	DOMElement*	elt = sub->buildDOM(doc);
+	if(NULL != elt)
+	{
+	    obj->appendChild(elt);
+	    obj->appendChild(doc->createTextNode(gLF));
+	}
     } END;
-
-    obj->appendChild(doc->createTextNode(gLF));
 
     return obj;
 }

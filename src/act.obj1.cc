@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 16:38:34 $
-*  $Revision: 1.56 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -844,7 +844,8 @@ void do_give(COMMAND_ARGS) {
 
             OccurToMob(vict, ch, occurPay, cmd_fake, (const char*) amount);
 
-            SaveChar(NULL, ch, AUTO_RENT, 0);
+	    OfferChar(ch, AUTO_RENT);
+            SaveChar(ch, AUTO_RENT);
 
             if ((GET_GOLD(vict) >= 500000) &&
                     (amount > 100000) &&

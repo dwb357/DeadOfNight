@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/10 02:22:55 $
-*  $Revision: 1.97 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -214,7 +214,9 @@ void do_quit(COMMAND_ARGS) {
 
     StuffToRoom(ch, ch->in_room);
 
-    if(SaveChar(NULL, ch, AUTO_RENT, true)) {
+    OfferChar(ch, AUTO_RENT);
+
+    if(SaveChar(ch, AUTO_RENT)) {
         send_to_char("!!! SAVE FAILED !!!\n\r", ch);
         return;
     }
@@ -245,7 +247,9 @@ void do_save(COMMAND_ARGS) {
     if(cmd != cmd_fake)
         send_to_char("Saving.\n\r", ch);
 
-    if(SaveChar(NULL, ch, CRASH_RENT, true) && (cmd!=cmd_fake))
+    OfferChar(ch, CRASH_RENT);
+
+    if(SaveChar(ch, CRASH_RENT) && (cmd!=cmd_fake))
         send_to_char("!!!SAVE FAILED!!!\n\r", ch);
 }
 

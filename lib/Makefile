@@ -26,15 +26,16 @@ $(FILES.null):
 	cp /dev/null $@
 
 $(SUBS):
-	install -d $@
+	install -m2770 -d $@
 
 $(FILES.dtd):
 	ln -sf ../DeadOfNight.dtd $@
 
-players.d:
-	install -d players.d
+players.d:	DeadOfNight.dtd
+	install -m2770 -d players.d
 	for i in a b c d e f g h i j k l m n o p q r s t u v w x y z ; do \
-		install -d players.d/$$i ; \
+		install -m2770 -d players.d/$$i ; \
+		ln -sf ../../DeadOfNight.dtd players.d/$$i ; \
 	done
 
 vpath %.are zones

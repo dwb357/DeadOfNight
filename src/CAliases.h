@@ -16,6 +16,8 @@
 #include <cstdio>
 
 class char_data;
+class DOMElement;
+class DOMDocument;
 
 class CAliases {
 public:
@@ -34,9 +36,10 @@ public:
 
     bool empty() const;
 
-
     bool Read(FILE* fp);
-    bool Write(FILE* fp) const;
+
+    CAliases&		operator=(DOMElement* element);
+    DOMElement*		buildDOM(DOMDocument* doc);
 
     class order {
     public:

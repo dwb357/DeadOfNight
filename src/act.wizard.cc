@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/12/12 13:30:40 $
-*  $Revision: 1.242 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "system.h"
@@ -276,6 +276,7 @@ void do_auth(COMMAND_ARGS) {
 void do_passwd(COMMAND_ARGS) {
     char name[MAX_INPUT_LENGTH], npasswd[MAX_INPUT_LENGTH];
     char_data* player;
+    bool loaded = false;
     char* ptr;
 
     /*
@@ -303,25 +304,23 @@ void do_passwd(COMMAND_ARGS) {
         /*
         * see if they're in the game
         */
-        if((player = get_player(NULL, name)) != 0) {
-            send_to_char("They're in the game.  Chomp them first...\n\r", ch);
-            return;
-        }
-
-        /*
-        *   Look up character
-        */
-        if(!(player = LoadChar(0, name, READ_ALL))) {
-            send_to_char("No such player\n\r", ch);
-            return;
-        }
+        if(NULL == (player = get_player(NULL, name)))
+	{
+	    if(!(player = LoadChar(name))) {
+		send_to_char("No such player\n\r", ch);
+		return;
+	    }
+	    loaded = true;
+	}
 
         /*
         * Check if the guy should be doing this
         */
-        if(GET_TRUST(ch) <= GET_TRUST(player)) {
+        if(GET_TRUST(ch) <= GET_TRUST(player)) 
+	{
             send_to_char("You can't do that!\n\r", ch);
-            delete player; //clean up.
+	    if(loaded)
+		delete player; //clean up.
             return;
         }
     } else if(IS_AFFECTED(ch, AFF_CHARM)) {
@@ -342,18 +341,19 @@ void do_passwd(COMMAND_ARGS) {
         return;
     }
 
-    player->password = crypt(npasswd, GET_NAME(ch));
+    player->password = crypt(npasswd, player->name);
 
     if(player != ch) {
         /*
         *   save char to file
         */
-        SaveChar(NULL, player, player->in_room, 0);
+        SaveChar(player, player->in_room);
 
         /*
         * and delete them from memory
         */
-        delete player;
+	if(loaded)
+	    delete player;
     }
 
     send_to_char("Changed\n\r", ch);
@@ -2971,7 +2971,7 @@ void do_make(COMMAND_ARGS) {
 	    return;
 	}
 
-	if(!(victim = LoadChar(0, num, READ_ALL))) {
+	if(!(victim = LoadChar(num))) {
 	    send_to_char("No player by that name.\n\r", ch);
 	    return;
 	}
@@ -3328,9 +3328,6 @@ void do_start(char_data *ch) {
 
     ch->hometown = ROOM_RECALL;
 
-    for (i = 0; i < MAX_TONGUE; i++)
-        ch->talks[i] = 0;
-
     /* make favors for sex */
     si = &race_info[GET_RACE(ch)].size_info[GET_SEX(ch)];
 
@@ -3356,9 +3353,9 @@ void do_start(char_data *ch) {
 
     for (i = 0; i <= MAX_SKILLS - 1; i++)	{
         if (GET_TRUST(ch) < TRUST_IMP)
-	    SET_SKILL(ch, i, 0, false);
+	    SET_SKILL(ch, i, 0);
 	else
-	    SET_SKILL(ch, i, 100, false);
+	    SET_SKILL(ch, i, 100);
     }
 
     ch->affected_by = 0;
@@ -3519,7 +3516,7 @@ void restore_one(char_data* victim, char_data* ch) {
 
         if (GET_TRUST(victim) >= TRUST_CREATOR) {
             for (i = 0; i < MAX_SKILLS; i++)
-		SET_SKILL(victim, i, 100, true);
+		SET_SKILL(victim, i, 100);
 
             if (GET_TRUST(victim) >= TRUST_GOD) {
                 victim->abilities.intel = MAX_STAT;
@@ -4292,15 +4289,15 @@ void do_skills(COMMAND_ARGS) {
     if(!skill[0]) {
         string_block sb;
         int col, i;
-	vector<char_skill_data>::iterator it = victim->skills.begin();
+	vector<word>::iterator it = victim->skills.begin();
 
         for(i = 0, col = 0 ; it != victim->skills.end() ; ++i, it++) {
             spell_info* skill2;
 
-            if((*it).learned > 0 &&
+            if((*it) > 0 &&
 	       (skill2 = spell_by_number(i)) != NULL) {
                 sb.printf("%3d%c%-19s%s",
-			  (*it).learned,
+			  (*it),
                           CanLearn(victim, skill2) ? ' ' : '*',
                           (const char*) skill2->name,
                           ((col++ % 3) == 2) ? "\n\r" : "   ");

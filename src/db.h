@@ -8,9 +8,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/10 09:59:28 $
-*  $Revision: 1.69 $
+*  $Author$
+*  $Date$
+*  $Revision$
 ************************************************************************* */
 
 #include "structs.h"
@@ -21,14 +21,6 @@ descriptor_data*	FindDescriptor(GAMEDATA id);
 #define WORLD_SIZE 50000
 
 /* info about saving and restoring players */
-#define READ_PLAYER	1
-#define READ_OBJECTS	2
-#define READ_ALIASES	4
-#define READ_DO_COUNT	128
-#define	READ_ALL       	(READ_PLAYER | READ_OBJECTS | READ_ALIASES)
-
-#define READ_FIRST	(READ_PLAYER)
-#define READ_SECOND	(READ_OBJECTS | READ_ALIASES)
 #define PLAYER_MAGIC	0x1badc0de
 
 extern long file_version;
@@ -84,8 +76,7 @@ obj_data *unequip_char(char_data *ch, int pos);
 
 void advance_level(char_data* ch, int clss);
 
-int write_player(char_data* ch, FILE* fp);
-int read_player(char_data* ch, FILE* fp, int parts);
+int read_player(char_data* ch, FILE* fp);
 
 /* structure for the reset commands */
 class reset_com {
@@ -203,9 +194,9 @@ public:
     sstring_t	dirName;
 };
 
-PlayerDir*		OpenPlayers(const char* dirName);
-char_data*	ReadPlayer(PlayerDir* desc, int flags);
-void			ClosePlayers(PlayerDir* desc);
+PlayerDir*	OpenPlayers(const char* dirName);
+char_data*	ReadPlayer(PlayerDir* desc);
+void		ClosePlayers(PlayerDir* desc);
 void SpaceForSkills(char_data* ch);
 FILE* MakeZoneFile(char_data* ch);
 int MobVnum(const char_data* ch);
@@ -349,7 +340,7 @@ char_data*	FindChar(GAMEDATA id);
 obj_data*	FindObject(GAMEDATA id);
 room_data*	FindRoom(GAMEDATA id);
 
-void obj_to_world(obj_data* obj);
+void obj_to_world(obj_data* obj, bool deep = false);
 void obj_from_world(obj_data* obj);
 
 void queue_mobile_activity(char_data* mob);
@@ -366,7 +357,6 @@ int default_ac(const char_data* ch);
 
 SpecialProc*	ProcInList(vector<SpecialProc>& head, void* proc);
 
-int putsstring(const sstring_t& string, FILE* fp);
 int getsstring(sstring_t& string, FILE* fp);
 int getstring(char** string, FILE* fp);
 
@@ -446,5 +436,9 @@ dword index_table<T>::lookup(const char* name) {
 
 void SetObjectLevel(obj_data* obj, int level);
 int GetObjectLevel(const obj_data* obj);
+
+void SetPlayerDatabase(const sstring_t& dir);
+char_data* LoadChar(sstring_t name, sstring_t file = "");
+int SaveChar(char_data* ch, int in_room);
 
 #endif

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/11/20 21:46:33 $
-*  $Revision: 1.103 $
+*  $Author$
+*  $Date$
+*  $Revision$
  */
 
 #include "system.h"
@@ -48,6 +48,12 @@
 #include "CAliases.h"
 #include "util_num.h"
 
+#include <xercesc/dom/DOMDocument.hpp>
+#include <xercesc/dom/DOMElement.hpp>
+#include <xercesc/dom/DOMText.hpp>
+
+#include "XMLUtils.h"
+
 #define PROMPT_DELAY		3
 
 /* globals */
@@ -63,7 +69,6 @@ FILE *mob_f;			/* file containing mob prototypes  */
 /* forward declarations */
 char_data* read_mobile(int nr);
 char_data* parse_mobile(FILE* fp, int nr);
-char_data* create_mobile(void);
 void clone_opinion(Opinion* op);
 
 int next_mobile_activity(char_data* mob);
@@ -678,8 +683,6 @@ void char_data::clear(void) {
     max_level = 0;
     trust = 0;
 
-    for(i = 0; i < MAX_TONGUE; i++)
-        talks[i] = 0;
     file_version = 0;
     sex = 0;
     attackers = 0;
@@ -857,8 +860,6 @@ void char_data::CopyFields(char_data* ch)
 
     trust = ch->trust;
 
-    for(i = 0; i < MAX_TONGUE; i++)
-        talks[i] = ch->talks[i];
     file_version = ch->file_version;
     sex = ch->sex;
     invis_level = ch->invis_level;
@@ -1039,3 +1040,349 @@ void SetAttributes(char_data* mob) {
     }
 }
 
+static XMLTranscode	gPlayerName("player");
+static XMLTranscode	gMobileName("mobile");
+static XMLTranscode	gClassName("class");
+static XMLTranscode	gResInfoName("resinfo");
+static XMLTranscode	gSkillName("skill");
+static XMLTranscode	gWornName("worn");
+static XMLTranscode	gLF("\n");
+
+char_data::char_data(DOMElement* node)
+{
+    clear();
+
+    nr = getIntAttribute(node, "vnum", -1);
+
+    if(-1 != nr)
+    {
+	char_data*	mob = make_mobile(nr, VIRTUAL);
+	if(NULL != mob)
+	    CopyFields(mob);
+	extract_char(mob);
+    }
+
+    setFromAttribute(name, node, "name");
+    setFromAttribute(mob_act, node, "acts");
+    setFromAttribute(flags, node, "flags");
+    setFromAttribute(sex, node, "sex");
+    setFromAttribute(abilities.str, node, "str");
+    setFromAttribute(abilities.intel, node, "int");
+    setFromAttribute(abilities.wis, node, "wis");
+    setFromAttribute(abilities.dex, node, "dex");
+    setFromAttribute(abilities.con, node, "con");
+    setFromAttribute(mana, node, "mana");
+    setFromAttribute(max_mana, node, "mmana");
+    setFromAttribute(hit, node, "hits");
+    setFromAttribute(max_hit, node, "mhits");
+    setFromAttribute(move, node, "move");
+    setFromAttribute(max_move, node, "mmove");
+    setFromAttribute(armor, node, "armor");
+    setFromAttribute(hitroll, node, "tohit");
+    setFromAttribute(damroll, node, "todam");
+    setFromAttribute(race, node, "race");
+    setFromAttribute(alignment, node, "align");
+    setFromAttribute(level[WARRIOR_LEVEL_IND], node, "level");
+    setFromAttribute(mult_att, node, "speed");
+    setFromAttribute(immune, node, "immune");
+    setFromAttribute(resist, node, "resist");
+    setFromAttribute(susc, node, "susc");
+    setFromAttribute(attack_type, node, "damtype");
+    setFromAttribute(position, node, "position");
+    setFromAttribute(default_pos, node, "defpos");
+    setFromAttribute(played, node, "played");
+    setFromAttribute(logon, node, "logon");
+    setFromAttribute(birth, node, "birth");
+    setFromAttribute(hometown, node, "home");
+    setFromAttribute(in_room, node, "room");
+    setFromAttribute(weight, node, "weight");
+    setFromAttribute(height, node, "height");
+    setFromAttribute(clss, node, "class");
+    setFromAttribute(trust, node, "trust");
+    setFromAttribute(flee, node, "flee");
+    setFromAttribute(bankgold, node, "bank");
+    setFromAttribute(exp, node, "exp");
+    setFromAttribute(spells_to_learn, node, "prac");
+    setFromAttribute(god_cmds, node, "godcmds");
+    setFromAttribute(invis_level, node, "invis");
+    setFromAttribute(delete_flag, node, "delete");
+    setFromAttribute(channels, node, "chans");
+    setFromAttribute(hostname, node, "host");
+    setFromAttribute(motd, node, "motd");
+    setFromAttribute(imotd, node, "imotd");
+    setFromAttribute(prompt_delay, node, "promptdelay");
+    setFromAttribute(guild, node, "guild");
+    setFromAttribute(guild_level, node, "glevel");
+    setFromAttribute(conditions[FULL], node, "hunger");
+    setFromAttribute(conditions[THIRST], node, "thirst");
+    setFromAttribute(conditions[DRUNK], node, "drunk");
+    setFromAttribute(rent_cost, node, "rent");
+    setFromAttribute(gold, node, "gold");
+
+    for(DOMNode* c = node->getFirstChild() ; c ; c = c->getNextSibling())
+    {
+	sstring_t	name(c->getNodeName());
+	DOMElement*	e = dynamic_cast<DOMElement*>(c);
+
+	if(name == "short")
+	    setFromElement(short_descr, e);
+	else if(name == "description")
+	    setFromElement(description, e);
+	else if(name == "long")
+	    setFromElement(long_descr, e);
+	else if(name == "password")
+	    setFromElement(password, e);
+	else if(name == "title")
+	    setFromElement(title, e);
+	else if(name == "notes")
+	    setFromElement(notes, e);
+	else if(name == "class")
+	{
+	    int	i = getIntAttribute(e, "index", -1);
+	    int l = getIntAttribute(e, "level", -1);
+	    int m = getIntAttribute(e, "max", l);
+
+	    if(i >= 0 && l > 0)
+	    {
+		level[i] = l;
+		high_level[i] = max(level[i], m);
+	    }
+	}
+	else if(name == "resinfo")
+	{
+	    res_info.clss = getIntAttribute(e, "class", -1);
+	    res_info.level = getIntAttribute(e, "level", -1);
+	    res_info.exp = getIntAttribute(e, "exp", -1);
+	    res_info.valid = (res_info.clss > 0 &&
+			      res_info.level > 0 &&
+			      res_info.exp > 0);
+	}
+	else if(name == "skill")
+	{
+	    int	i = getIntAttribute(e, "index", -1);
+	    int l = getIntAttribute(e, "learned", -1);
+
+	    if(i > 0 && l > 0)
+	    {
+		if(i >= (int) skills.size())
+		    skills.resize(i + 1);
+		skills[i] = l;
+	    }
+	}
+	else if(name == "worn")
+	{
+	    int slot = getIntAttribute(e, "where", -1);
+
+	    if(slot > 0 && slot < MAX_WEAR)
+	    {
+		DOMElement* o =
+		    dynamic_cast<DOMElement*>(getNamedChild(c, "object"));
+		obj_data* obj = (NULL != o) ? new obj_data(o) : 0;
+
+		if(obj)
+		{
+		    obj_to_world(obj, true);
+		    raw_equip(this, obj, slot);
+		}
+	    }
+	}
+	else if(name == "object")
+	{
+	    obj_data* obj = (NULL != e) ? new obj_data(e) : 0;
+
+	    if(obj)
+	    {
+		obj_to_world(obj, true);
+		obj_to_char(obj, this);
+	    }
+	}
+	else if(name == "aliases")
+	{
+	    aliases = e;
+	}
+    }
+
+    SetClassAttribs(this);
+    SetRacialAttribs(this);
+
+    SET_MAX_LEVEL(this);
+    SET_MOB_LEVEL(this);
+
+    update_speed(this);
+}
+
+DOMElement* char_data::buildDOM(DOMDocument* doc)
+{
+    DOMElement*		element = doc->createElement(IS_PC(this) ?
+						     gPlayerName :
+						     gMobileName);
+
+    // turn off all the affects
+    enable_affects(this, false);
+
+    // formatting
+    element->appendChild(doc->createTextNode(gLF));
+
+    // universal attributes
+    setAttribute(doc, element, "name", name);
+    setAttribute(doc, element, "acts", mob_act);
+    setAttribute(doc, element, "sex", sex);
+    setAttribute(doc, element, "str", abilities.str);
+    setAttribute(doc, element, "int", abilities.intel);
+    setAttribute(doc, element, "wis", abilities.wis);
+    setAttribute(doc, element, "dex", abilities.dex);
+    setAttribute(doc, element, "con", abilities.con);
+    setAttribute(doc, element, "mana", mana);
+    setAttribute(doc, element, "mmana", max_mana);
+    setAttribute(doc, element, "hits", hit);
+    setAttribute(doc, element, "mhits", max_hit);
+    setAttribute(doc, element, "move", move);
+    setAttribute(doc, element, "mmove", max_move);
+    setAttribute(doc, element, "armor", armor);
+    setAttribute(doc, element, "tohit", hitroll);
+    setAttribute(doc, element, "todam", damroll);
+    setAttribute(doc, element, "race", race);
+    setAttribute(doc, element, "gold", gold);
+    setAttribute(doc, element, "align", alignment);
+
+    addTextElement(doc, element, "short", short_descr);
+    addTextElement(doc, element, "description", description);
+
+    if(IS_NPC(this))
+    {				// mob-only attributes
+	setAttribute(doc, element, "vnum", nr);
+	setAttribute(doc, element, "level", level[WARRIOR_LEVEL_IND]);
+	setAttribute(doc, element, "speed", mult_att);
+	setAttribute(doc, element, "immune", immune);
+	setAttribute(doc, element, "resist", resist);
+	setAttribute(doc, element, "susc", susc);
+	setAttribute(doc, element, "damtype", attack_type);
+	setAttribute(doc, element, "position", position);
+	setAttribute(doc, element, "defpos", default_pos);
+
+	addTextElement(doc, element, "long", long_descr);
+    }
+    else
+    {				// player-only attributes
+	time_t	now = time(0);
+
+	setAttribute(doc, element, "played", played + now - logon);
+	setAttribute(doc, element, "logon", now);
+	setAttribute(doc, element, "birth", birth);
+	setAttribute(doc, element, "home", hometown);
+	setAttribute(doc, element, "room", in_room);
+	setAttribute(doc, element, "weight", weight);
+	setAttribute(doc, element, "height", height);
+	setAttribute(doc, element, "class", clss);
+	setAttribute(doc, element, "trust", trust);
+	setAttribute(doc, element, "flee", flee);
+	setAttribute(doc, element, "bank", bankgold);
+	setAttribute(doc, element, "exp", exp);
+	setAttribute(doc, element, "prac", spells_to_learn);
+	setAttribute(doc, element, "godcmds", god_cmds);
+	setAttribute(doc, element, "invis", invis_level);
+	setAttribute(doc, element, "flags", flags);
+	setAttribute(doc, element, "delete", delete_flag);
+	setAttribute(doc, element, "chans", channels);
+	setAttribute(doc, element, "host", hostname);
+	setAttribute(doc, element, "motd", motd);
+	setAttribute(doc, element, "imotd", imotd);
+	setAttribute(doc, element, "promptdelay", prompt_delay);
+	setAttribute(doc, element, "guild", guild);
+	setAttribute(doc, element, "glevel", guild_level);
+	setAttribute(doc, element, "hunger", conditions[FULL]);
+	setAttribute(doc, element, "thirst", conditions[THIRST]);
+	setAttribute(doc, element, "drunk", conditions[DRUNK]);
+	setAttribute(doc, element, "rent", rent_cost);
+
+	addTextElement(doc, element, "password", password);
+	addTextElement(doc, element, "title", title);
+
+	for(int i = 0 ; i < MAX_LEVEL_IND ; ++i)
+	{
+	    if(level[i] > 0)
+	    {
+		DOMElement*	cElt = doc->createElement(gClassName);
+
+		setAttribute(doc, cElt, "index", i);
+		setAttribute(doc, cElt, "level", level[i]);
+		if(level[i] != high_level[i])
+		    setAttribute(doc, cElt, "max", high_level[i]);
+
+		element->appendChild(cElt);
+		element->appendChild(doc->createTextNode(gLF));
+	    }
+	}
+
+	if(res_info.valid)
+	{
+	    DOMElement* riElt = doc->createElement(gResInfoName);
+
+	    setAttribute(doc, riElt, "class", res_info.clss);
+	    setAttribute(doc, riElt, "level", res_info.level);
+	    setAttribute(doc, riElt, "exp", res_info.exp);
+	    
+	    element->appendChild(riElt);
+	    element->appendChild(doc->createTextNode(gLF));
+	}
+
+	if(!aliases.empty())
+	{
+	    DOMElement* elt = aliases.buildDOM(doc);
+
+	    element->appendChild(elt);
+	    element->appendChild(doc->createTextNode(gLF));
+	}
+
+	addTextElement(doc, element, "notes", notes);
+
+	for(unsigned int i = 0 ; i < skills.size() ; ++i)
+	{
+	    if(skills[i])
+	    {
+		DOMElement* sElt = doc->createElement(gSkillName);
+
+		setAttribute(doc, sElt, "index", i);
+		setAttribute(doc, sElt, "learned", skills[i]);
+
+		element->appendChild(sElt);
+		element->appendChild(doc->createTextNode(gLF));
+	    }
+	}
+
+	for(int i = 0 ; i < MAX_WEAR ; ++i)
+	{
+	    obj_data*	obj = FindObject(equipment[i]);
+	    if(NULL != obj)
+	    {
+		DOMElement*	eElt = obj->buildDOM(doc);
+		if(NULL != obj)
+		{
+		    DOMElement*	wElt = doc->createElement(gWornName);
+		
+		    setAttribute(doc, wElt, "where", i);
+		    wElt->appendChild(doc->createTextNode(gLF));
+		    wElt->appendChild(eElt);
+		    wElt->appendChild(doc->createTextNode(gLF));
+
+		    element->appendChild(wElt);
+		    element->appendChild(doc->createTextNode(gLF));
+		}
+	    }
+	}
+
+	OBJ_IN_GDLIST(obj, carrying) {
+	    DOMElement*		oElt = obj->buildDOM(doc);
+	    if(NULL != oElt)
+	    {
+		element->appendChild(oElt);
+		element->appendChild(doc->createTextNode(gLF));
+	    }
+	} END;
+    }
+
+    // turn affects back on
+    enable_affects(this, true);
+
+    return element;
+}

@@ -46,12 +46,16 @@ inline DOMAttr* setAttribute(DOMDocument* document,
     return setAttribute(document, element, name, value.c_str());
 }
 
-void addTextElement(DOMDocument* document,
-		    DOMElement* element,
-		    const char* name,
-		    const sstring_t& value);
+DOMElement* addTextElement(DOMDocument* document,
+			   DOMElement* element,
+			   const char* name,
+			   const sstring_t& value);
 
 int getIntAttribute(DOMElement* node, const char* attr, int defValue);
+
+void setFromElement(sstring_t& str, DOMElement* node);
+
+DOMNode* getNamedChild(DOMNode* node, const char* name);
 
 void XMLDump(const DOMNode* node,
 	     int indent = 0,
