@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/25 06:43:24 $
-*  $Revision: 1.61 $
+*  $Date: 2002/10/26 02:01:22 $
+*  $Revision: 1.62 $
 */
 
 #include "system.h"
@@ -730,11 +730,7 @@ static int var_guild(char_data* ch,
                      Variable* var, const char* arg) {
     int		guild = atoi(arg);
 
-    CGuild* tclan = CGuild::FindGuild("Clans");
-    sstring_t clans_leader("");
-    if(tclan)
-        clans_leader = tclan->Master();
-    if((ch->trust < TRUST_LORD) && (ch->name != clans_leader))
+    if((ch->trust < TRUST_LORD) && CGuild::IsClanMaster(ch))
         send_to_char("Only the clan imm and those of high trust can do this.\n\r", ch);
     else
         vict->guild = guild;
@@ -747,11 +743,7 @@ static int var_glevel(char_data* ch,
                      Variable* var, const char* arg) {
     int		guild_level = atoi(arg);
 
-    CGuild* tclan = CGuild::FindGuild("Clans");
-    sstring_t clans_leader("");
-    if(tclan)
-        clans_leader = tclan->Master();
-    if((ch->trust < TRUST_LORD) && (ch->name != clans_leader))
+    if((ch->trust < TRUST_LORD) && !CGuild::IsClanMaster(ch))
         send_to_char("Only the clan imm and those of high trust can do this.\n\r", ch);
     else
         vict->guild_level = guild_level;

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:03:00 $
+*  $Revision: 1.6 $
 */
 
 #include "system.h"
@@ -59,6 +59,9 @@
 #include "process.h"
 #include "state.h"
 
+#include <xercesc/util/PlatformUtils.hpp>
+#include <xercesc/util/XMLString.hpp>
+
 static void game_loop(int s);
 static int run_the_game(int port);
 
@@ -106,6 +109,18 @@ int main (int argc, char **argv) {
     GC_enable_incremental();
 #endif
 
+    try
+    {
+	XMLPlatformUtils::Initialize();
+    }
+    catch (const XMLException& toCatch) 
+    {
+	char* message = XMLString::transcode(toCatch.getMessage());
+	print_log("Error during XML initialization: %s\n", message);
+	delete [] message;
+	return 1;
+    }
+ 	
     ring_init();
 
     srand(time(0));

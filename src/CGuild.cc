@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 21:59:41 $
-*  $Revision: 1.36 $
+*  $Date: 2002/10/24 23:54:37 $
+*  $Revision: 1.37 $
 ************************************************************************* */
 
 #include "system.h"
@@ -24,35 +24,47 @@
 #include "util_mem.h"
 #include <vector>
 
+#include <xercesc/dom/DOM.hpp>
+#include "XMLParser.h"
+#include "XMLTempString.h"
+
 static vector<CGuild*, collectable>		gGuilds;
 typedef vector<CGuild*, collectable>::iterator	GuildListIterator;
 
-DEFINE_CLASS(CGuild);
+static sstring_t				gClanMaster;
 
 void CGuild::AddGuild(CGuild* iGuild) {
-    if(!iGuild->abbrev) {
-        char	buf[4];
-        char*	dst = buf;
-        const char*	src = iGuild->Name();
+    if(!iGuild->abbrev) 
+    {
+	print_log("default abbrev for '%s'", iGuild->name.c_str());
 
-        *dst++ = *src++;
+	if(string::npos == iGuild->Name().find(' '))
+	{
+	    iGuild->abbrev = iGuild->name;
+	    if(iGuild->abbrev.size() > 3)
+		iGuild->abbrev.replace(3, string::npos, "");
+        }
+	else 
+	{
+	    const char*	src = iGuild->Name();
 
-        if((src = strchr(src, ' ')) == NULL) {
-            strncpy(buf, iGuild->Name(), sizeof(buf));
-            buf[sizeof(buf) - 1] = 0;
-        } else {
-            do {
+            do 
+	    {
                 while(isspace(*src))
                     src++;
-                *dst++ = *src++;
-                if(dst >= (buf + sizeof(buf) - 1))
-                    break;
+		if(*src)
+		    iGuild->abbrev += *src;
             } while((src = strchr(src, ' ')) != NULL);
-            *dst++ = 0;
+
+	    if(iGuild->abbrev.size() > 3)
+		iGuild->abbrev.replace(3, string::npos, "");
         }
 
-        iGuild->abbrev = buf;
+	print_log("default abbrev for '%s' = '%s'", 
+		  iGuild->name.c_str(), iGuild->abbrev.c_str());
     }
+    else if(iGuild->abbrev.size() > 4)
+	iGuild->abbrev.replace(4, string::npos, "");
 
     gGuilds.push_back(iGuild);
 }
@@ -104,22 +116,71 @@ CGuild* CGuild::SponsoredBy(char_data* ch) {
 
 extern "C" void GC_print_static_roots();
 
-void CGuild::InitGuilds(void) {
+static void DumpNode(const DOMNode* node, int indent = 0)
+{
+    XMLTempString	name(node->getNodeName());
+    XMLTempString	value(node->getNodeValue());
+
+    for(int i = 0 ; i < indent ; ++i)
+	putchar(' ');
+
+    printf("name='%s' type=%d\n",
+	   name.c_str(), node->getNodeType());
+
+    for(node = node->getFirstChild() ; node ; node = node->getNextSibling())
+	DumpNode(node, indent + 2);
+}
+
+#define GUILD_XML_FILE	"guilds.xml"
+
+void CGuild::InitGuilds(void) 
+{
     Kill();
 
-    CTaggedFile		file("guilds", ios::in, CTaggedFactory::gFactory);
-    CGuild*		obj;
+    XMLParser		parser;
 
-    while((obj = (CGuild*) file.ReadObject()) != NULL) {
-        if(obj->GetClass() != "CGuild")
-            print_log("Guild File: Bad object class: %s",
-                      obj->GetClass().c_str());
-        else
-            CGuild::AddGuild(obj);
+    DOMDocument*	doc = parser.parse(GUILD_XML_FILE, "guildlist");
+    if(NULL == doc)
+    {
+	print_log("%s", parser.GetError().c_str());
+	return;
+    }
+
+    // get the root element (guildlist)
+    DOMElement*		list = doc->getDocumentElement();
+
+    // process root element attributes
+    DOMNamedNodeMap*	attribs = list->getAttributes();
+    for(unsigned int i = 0 ; i < attribs->getLength() ; ++i)
+    {
+	DOMNode*	attr = attribs->item(i);
+	XMLTempString	name(attr->getNodeName());
+	XMLTempString	value(attr->getNodeValue());
+
+	if(0 == XMLString::compareString(name, "clanmaster"))
+	    gClanMaster = value.c_str();
+	else
+	{
+	    print_log("%s: guildlist: illegal attribute: %s",
+		      GUILD_XML_FILE,
+		      name.c_str());
+	}
+    }
+
+    // process each <guild> tag
+    XMLTempString	tag("guild");
+    DOMNodeList*	guilds = list->getElementsByTagName(tag.xml_str());
+    for(unsigned int i = 0 ; i < guilds->getLength() ; ++i)
+    {
+	DOMNode*	element = guilds->item(i);
+	CGuild*		guild = new CGuild(element);
+
+	CGuild::AddGuild(guild);
     }
 }
 
-void CGuild::Kill(void) {
+void CGuild::Kill(void) 
+{
     GuildListIterator i;
 
     while((i = gGuilds.begin()) != gGuilds.end())
@@ -127,9 +188,8 @@ void CGuild::Kill(void) {
 }
 
 
-
-CGuild::CGuild(CTaggedFile*)
-        : MTaggedObject("CGuild", this) {
+CGuild::CGuild(DOMNode* node)
+{
     number = 0;
     name = "unnamed guild";
     abbrev = "";
@@ -140,6 +200,36 @@ CGuild::CGuild(CTaggedFile*)
     eject = 5;
     maxlevel = 7;
     entry = 15;
+
+    DOMNamedNodeMap*	attribs = node->getAttributes();
+    for(unsigned int i = 0 ; i < attribs->getLength() ; ++i)
+    {
+	DOMNode*	node = attribs->item(i);
+	XMLTempString	attr(node->getNodeName());
+
+	if(!strcmp(attr, "number"))
+	    number = XMLString::parseInt(node->getNodeValue());
+	else if(!strcmp(attr, "level"))
+	    level = XMLString::parseInt(node->getNodeValue());
+	else if(!strcmp(attr, "enlist"))
+	    enlist = XMLString::parseInt(node->getNodeValue());
+	else if(!strcmp(attr, "eject"))
+	    eject = XMLString::parseInt(node->getNodeValue());
+	else if(!strcmp(attr, "entry"))
+	    entry = XMLString::parseInt(node->getNodeValue());
+	else if(!strcmp(attr, "max"))
+	    maxlevel = XMLString::parseInt(node->getNodeValue());
+	else if(!strcmp(attr, "name"))
+	    name.assign(XMLTempString(node->getNodeValue()));
+	else if(!strcmp(attr, "master"))
+	    master.assign(XMLTempString(node->getNodeValue()));
+	else if(!strcmp(attr, "abbrev"))
+	    abbrev.assign(XMLTempString(node->getNodeValue()));
+	else if(!strcmp(attr, "sponsor"))
+	    sponsor.assign(XMLTempString(node->getNodeValue()));
+	else
+	    print_log("unknown guild attribute: %s\n", attr.c_str());
+    }
 }
 
 CGuild::~CGuild(void) {
@@ -164,44 +254,6 @@ int CGuild::Level(char_data* ch) {
         return maxlevel + 1;
 
     return 0;
-}
-
-int CGuild::SetField(const string& iName, CTaggedFile* iFile) {
-    if(iName == "number")
-        number = iFile->ReadNumber();
-    else if(iName == "level")
-        level = iFile->ReadNumber();
-    else if(iName == "enlist")
-        enlist = iFile->ReadNumber();
-    else if(iName == "eject")
-        eject = iFile->ReadNumber();
-    else if(iName == "entry")
-        entry = iFile->ReadNumber();
-    else if(iName == "name")
-        name = iFile->ReadString().c_str();
-    else if(iName == "master")
-        master = iFile->ReadString().c_str();
-    else if(iName == "abbrev")
-        abbrev = iFile->ReadString().c_str();
-    else if(iName == "sponsor")
-        sponsor = iFile->ReadString().c_str();
-    else if(iName == "max")
-        maxlevel = iFile->ReadNumber();
-    else
-        return 0;
-    return 1;
-}
-
-void CGuild::WriteFields(CTaggedFile& oFile) {
-    oFile << "number " << number << endl;
-    oFile << "master \"" << master << "\"" << endl;
-    oFile << "sponsor \"" << sponsor << "\"" << endl;
-    oFile << "abbrev \"" << abbrev << "\"" << endl;
-    oFile << "level " << level << endl;
-    oFile << "enlist " << enlist << endl;
-    oFile << "eject " << eject << endl;
-    oFile << "name \"" << name << "\"" << endl;
-    oFile << "max " << maxlevel << endl;
 }
 
 int CGuild::DoCommand(char_data* ch, const char* argument, int cmd) {
@@ -325,6 +377,11 @@ void CGuild::DoResign(char_data* ch, const char* argument) {
     ch->guild_level = 0;
 }
 
+bool CGuild::IsClanMaster(char_data* ch)
+{
+    return IS_IMMORTAL(ch) && ch->name == gClanMaster;
+}
+
 void do_clan(COMMAND_ARGS) {
     CGuild*	guild = IS_IMMORTAL(ch) ? CGuild::SponsoredBy(ch)
                     : CGuild::FindGuild(ch);
@@ -338,6 +395,7 @@ void do_clan(COMMAND_ARGS) {
 }
 
 void do_clans(COMMAND_ARGS) {
+    print_ch(ch, "Clan Master: %s\n", gClanMaster.c_str());
     for(GuildListIterator it = gGuilds.begin() ; it != gGuilds.end() ; it++) {
         print_ch(ch, "%4d %-4s %-20.20s %-20.20s %s\n\r",
                  (*it)->Number(),

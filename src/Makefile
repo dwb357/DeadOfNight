@@ -1,9 +1,9 @@
 #
 # Copr. 1994-2002 David W. Berry -- All Rights Reserved
 #
-#  $Author$
-#  $Date$
-#  $Revision$
+#  $Author: dwb $
+#  $Date: 2002/10/21 21:59:43 $
+#  $Revision: 1.110 $
 #
 
 ifndef gcc3
@@ -53,7 +53,8 @@ DB_C = \
 	CAliases.cc \
 	CTaggedFile.cc \
 	CTaggedFactory.cc \
-	MTaggedObject.cc
+	MTaggedObject.cc \
+	XMLParser.cc
 
 ## all the source files we use
 FILES_c =  \

@@ -1,0 +1,19 @@
+<!ELEMENT	guildlist	
+			(guild+)
+>
+<!ATTLIST	guildlist
+			guildmaster	CDATA	#REQUIRED
+>
+
+<!ELEMENT	guild		EMPTY>
+<!ATTLIST	guild	
+			number		CDATA	#REQUIRED
+			name		CDATA	#REQUIRED
+			master		CDATA	#REQUIRED
+			sponsor		CDATA	#REQUIRED
+			entry		CDATA	"15"
+			enlist		CDATA	"5"
+			eject		CDATA	"5"
+			level		CDATA	"5"
+			max		CDATA	"7"
+>

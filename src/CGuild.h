@@ -4,18 +4,18 @@
 /*
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 21:59:42 $
+*  $Revision: 1.21 $
  */
 
-#include "MTaggedObject.h"
 #include "sstring.h"
 
+class DOMNode;
 class char_data;
-class CTaggedFile;
 
-class CGuild : public MTaggedObject {
+class CGuild
+{
 private:
     int		number;
     int		level;
@@ -30,7 +30,7 @@ private:
 
 public:
     // constructor/destructor
-    CGuild(CTaggedFile* iFile);
+    CGuild(DOMNode* aNode);
     ~CGuild(void);
 
     // guild list management
@@ -74,9 +74,9 @@ public:
     void		DoResign(char_data* ch, const char* argument);
     void		DoLevel(char_data* ch, const char* argument);
 
-    // MTaggedObject methods
-    int			SetField(const string& iName, CTaggedFile* iFile);
-    void		WriteFields(CTaggedFile& oFile);
+    void		SetAttributes(const char* property, const char* value);
+
+    static bool		IsClanMaster(char_data* ch);
 };
 
 #endif
