@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/02 04:09:17 $
-*  $Revision: 1.35 $
+*  $Date: 1998/08/15 19:25:44 $
+*  $Revision: 1.36 $
 */
 #include "config.h"
 
@@ -561,6 +561,14 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
     // force 'em back visible in case they're camouflaged or chameleoned
     unhide(ch);
 
+    // give up any current shape change first
+    if (IS_SET(ch->mob_act, ACT_POLYSELF)) 
+    {
+	char_data* temp_ch = ch->orig;
+	do_return(ch, "", -1);
+	ch = temp_ch;
+    }
+
     if(!corpse && !target) 
     {
 	send_to_char("Shift into what?\n\r",ch);
@@ -585,13 +593,6 @@ void do_shift(struct char_data *ch, char *argument, int cmd)
 	WAIT_STATE(mob, PULSE_VIOLENCE * 2);
 
     charge_mana(ch, SKILL_SHIFT, TRUE);
-
-    if (IS_SET(ch->mob_act, ACT_POLYSELF)) 
-    {
-	char_data* temp_ch = ch->orig;
-	do_return(ch, "", -1);
-	ch = temp_ch;
-    }
 
     if (ch->master)
 	stop_follower(ch, false);
