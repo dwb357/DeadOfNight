@@ -2410,7 +2410,7 @@ E 11     4198     5     8    ;mesh boots
 E 12     4201     2     16    ;DIRK
 E 13     4154     2     1    ;One ring
 M 0     4168     1     4175    ;Akus Talb
-E 1     4170     0     3    ;black hooded cloak
+E 1     4170     0     12    ;black hooded cloak
 E 2     4157     0     9    ;ogre gauntlets
 E 3     4204     0     2    ;black onxy ring
 E 4     4152     0     7    ;golden greaves
