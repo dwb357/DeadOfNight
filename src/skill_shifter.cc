@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/23 04:26:21 $
-*  $Revision: 1.32 $
+*  $Date: 1998/07/23 04:41:04 $
+*  $Revision: 1.33 $
 */
 #include "config.h"
 
@@ -430,7 +430,8 @@ char_data* shift_mob(char_data* ch, char_data* target)
 	}
     }
 
-    if(NewSkillSave(ch, target, SKILL_SHIFT, 0, IMM_SHIFT))
+    if((GET_MAX_LEVEL(target) > GET_LEVEL(ch, SHIFTER_LEVEL_IND)) ||
+       NewSkillSave(ch, target, SKILL_SHIFT, 0, IMM_SHIFT))
     {
 	act("You attempt to assume $N's form and fail.",
 	    FALSE, ch, NULL, target, TO_CHAR);
