@@ -86,9 +86,9 @@ use~
 A
 40 4
 A
-2 3
+2 1
 A
-1 3
+1 1
 L
 70
 #11638
@@ -97,11 +97,11 @@ a large razor~
 A large razor lays here.
 ~
 use~
-5 33554432 8193 268436475
+5 33554496 8193 268436475
 0 7 10 3
 2 35000 20000
 A
-40 4
+40 3
 A
 51 2
 A
@@ -129,11 +129,9 @@ the whistle~
 This is Baskerville's whistle.  It is used to control his hounds.
 ~
 use~
-11 33554432 16389 177
-0 0 0 0
+3 33554432 16389 177
+70 153 5 5
 1 50000 50000
-A
-29 153
 L
 70
 #ROOMS
