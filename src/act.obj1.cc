@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/10/07 01:52:26 $
-*  $Revision: 1.37 $
+*  $Author: dwb $
+*  $Date: 2001/10/29 04:04:37 $
+*  $Revision: 1.37.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -47,8 +47,8 @@ int get(char_data *ch,
     {
 	if (!IS_SET(sub_object->value[1], CONT_CLOSED)) 
 	{
-	    if(obj_object->type_flag != ITEM_MONEY ||
-	       !can_carry_gold(ch, NULL, obj_object->value[0], true))
+	    if((obj_object->type_flag != ITEM_MONEY) ||
+	       can_carry_gold(ch, NULL, obj_object->value[0], true))
 	    {
 		obj_from_obj(obj_object);
 		obj_to_char(obj_object, ch);
@@ -75,8 +75,8 @@ int get(char_data *ch,
 	if (obj_object->in_room == NOWHERE) 
 	    obj_object->in_room = ch->in_room;
 
-	if((obj_object->type_flag == ITEM_MONEY) &&
-	   !can_carry_gold(ch, NULL, obj_object->value[0], true))
+	if((obj_object->type_flag != ITEM_MONEY) ||
+	   can_carry_gold(ch, NULL, obj_object->value[0], true))
 	{
 	    obj_from_room(obj_object);
 	    obj_to_char(obj_object, ch);
