@@ -1,0 +1,893 @@
+#ROOMS
+#10101
+A path through the forest~
+Standing on the path, you can't help but notice the beauty of the
+surroundings.  The forest seems to be the very image that comes to your
+mind when you think of a forest.  A small path has been worn in the
+ground, winding between the trees in a roughly north-south direction.
+~
+0 0 3
+D0
+~
+~
+0 0 10102
+D1
+~
+~
+0 0 10104
+D3
+~
+~
+0 0 10103
+S
+#10102
+A path through the forest~
+Tall trees surround you along this small path.  Reaching up toward the
+skies, the forest shows signs of recent battle.  Trunks are scorched, and
+bark deeply cut.  The serenity of the forest seems to have been violated
+here, as the battle scars marr the otherwise immaculate forest.  Thick
+brush prevents any movement to the east.
+~
+0 0 3
+D2
+~
+~
+0 0 10101
+D3
+~
+~
+0 0 10106
+S
+#10103
+Off the path~
+You stand in a dense forest, enormous trees spring from the earth,
+forming a canopy high above you.  Light filters through the leaves and
+needles of the trees, reaching the ground in a dull green shade.  You
+make out a break in the woods off to the east, and a sheer cliff drops
+from the forest floor to the south.
+~
+0 0 3
+D0
+~
+~
+0 0 10106
+D1
+~
+~
+0 0 10101
+D3
+~
+~
+0 0 10105
+S
+#10104
+Off the path~
+Stepping off the path, you find yourself in a thickly wooded area.  Brush
+covers the ground, making movement any farther from the path impossible. 
+Halting for a moment, you can't help but take in the incredible beauty of
+this forest.
+~
+0 0 3
+D3
+~
+~
+0 0 10101
+S
+#10105
+Deep in the woods~
+Emmersed deep within the forest, you can't help but imprint the
+surroundings into your memory.  The floor is several inches deep in
+fallen leaves and needles from the canopy high above.  The deep scent of
+peat rises from the floor with your every step.  A sharp cliff drops to
+the south, falling down to the ocean far below.
+~
+0 0 3
+D0
+~
+~
+0 0 10108
+D1
+~
+~
+0 0 10103
+D3
+~
+~
+0 0 10112
+S
+#10106
+Off the Path~
+Immersed in the forest, the canopy formed by the trees nearly blocks out
+the sky.  Tall trees of every variety rise to great heights around you,
+implying a great age to these woods.  You can see a break in the forest
+off to the east, while thick trunks spring up everywhere around you.
+~
+0 0 3
+D1
+~
+~
+0 0 10102
+D2
+~
+~
+0 0 10103
+D3
+~
+~
+0 0 10108
+S
+#10107
+Deep in the woods~
+Enormous trees surround you, making it impossible to distinguish any
+sense of direction.  An eerie green light filters down from the canopy
+above.  The ground is covered in needles and leaves, fallen from the huge
+trees of the forest.
+~
+0 0 3
+D0
+~
+~
+0 0 10113
+D1
+~
+~
+0 0 10110
+D2
+~
+~
+0 0 10114
+D3
+~
+~
+0 0 10111
+S
+#10108
+Deep in the woods~
+Large trees rise from the forest floor.  High above, light filters
+through the leaves and needles of the trees, leaving an eerie greenish
+glow.  A thick layer of fallen leaves covers the ground, each step
+releasing the unique aroma of this forest.
+~
+0 0 3
+D0
+~
+~
+0 0 10109
+D1
+~
+~
+0 0 10106
+D2
+~
+~
+0 0 10105
+D3
+~
+~
+0 0 10110
+S
+#10109
+Deep in the woods~
+Thick brush surrounds you, hiding your tracks.  You feel a sense of
+panic, realizing that you cannot see an exit from this small area.  You
+notice that there are no large trees here, only short, inpenetrable
+brush.  The ground beneath you quivers as you step upon it.
+~
+0 0 3
+S
+#10110
+Deep in the woods~
+Enormous trees surround you, making it impossible to distinguish any
+sense of direction.  An eerie green light filters down from the canopy
+above.  The ground is covered in needles and leaves, fallen from the huge
+trees of the forest.
+~
+0 0 3
+D0
+~
+~
+0 0 10111
+D1
+~
+~
+0 0 10108
+D2
+~
+~
+0 0 10112
+D3
+~
+~
+0 0 10110
+S
+#10111
+Deep in the woods~
+Enormous trees surround you, making it impossible to distinguish any
+sense of direction.  An eerie green light filters down from the canopy
+above.  The ground is covered in needles and leaves, fallen from the huge
+trees of the forest.
+~
+0 0 3
+D0
+~
+~
+0 0 10107
+D1
+~
+~
+0 0 10112
+D2
+~
+~
+0 0 10111
+D3
+~
+~
+0 0 10110
+S
+#10112
+Deep in the woods~
+Enormous trees surround you, making it impossible to distinguish any
+sense of direction.  An eerie green light filters down from the canopy
+above.  The ground is covered in needles and leaves, fallen from the huge
+trees of the forest.
+~
+0 0 3
+D0
+~
+~
+0 0 10107
+D1
+~
+~
+0 0 10107
+D2
+~
+~
+0 0 10110
+D3
+~
+~
+0 0 10111
+S
+#10113
+Deep in the woods~
+Enormous trees surround you, making it impossible to distinguish any
+sense of direction.  An eerie green light filters down from the canopy
+above.  The ground is covered in needles and leaves, fallen from the huge
+trees of the forest.
+~
+0 0 3
+D0
+~
+~
+0 0 10112
+D1
+~
+~
+0 0 10114
+D2
+~
+~
+0 0 10113
+D3
+~
+~
+0 0 10107
+S
+#10114
+Deep in the woods~
+Enormous trees surround you, making it impossible to distinguish any
+sense of direction.  An eerie green light filters down from the canopy
+above.  The ground is covered in needles and leaves, fallen from the huge
+trees of the forest.
+~
+0 0 3
+D0
+~
+~
+0 0 10110
+D1
+~
+~
+0 0 10113
+D2
+~
+~
+0 0 10115
+D3
+~
+~
+0 0 10112
+S
+#10115
+Deep in the woods~
+Enormous trees surround you, making it impossible to distinguish any
+sense of direction.  An eerie green light filters down from the canopy
+above.  The ground is covered in needles and leaves, fallen from the huge
+trees of the forest.
+~
+0 0 3
+D0
+~
+~
+0 0 10116
+D1
+~
+~
+0 0 10111
+D2
+~
+~
+0 0 10107
+D3
+~
+~
+0 0 10110
+S
+#10116
+Deep in the woods~
+Enormous trees surround you, making it impossible to distinguish any
+sense of direction.  An eerie green light filters down from the canopy
+above.  The ground is covered in needles and leaves, fallen from the huge
+trees of the forest.
+~
+0 0 3
+D0
+~
+~
+0 0 10105
+D1
+~
+~
+0 0 10117
+D2
+~
+~
+0 0 10107
+D3
+~
+~
+0 0 10112
+S
+#10117
+Deep in the woods~
+Enormous trees surround you, making it impossible to distinguish any
+sense of direction.  An eerie green light filters down from the canopy
+above.  The ground is covered in needles and leaves, fallen from the huge
+trees of the forest.
+~
+0 0 3
+D0
+~
+~
+0 0 10111
+D1
+~
+~
+0 0 10108
+D2
+~
+~
+0 0 10114
+D3
+~
+~
+0 0 10118
+S
+#10118
+Deep in the woods~
+Enormous trees surround you, making it impossible to distinguish any
+sense of direction.  An eerie green light filters down from the canopy
+above.  The ground is covered in needles and leaves, fallen from the huge
+trees of the forest.
+~
+0 0 3
+D0
+~
+~
+0 0 10115
+D1
+~
+~
+0 0 10111
+D2
+~
+~
+0 0 10119
+D3
+~
+~
+0 0 10108
+S
+#10119
+Deep in the woods~
+Enormous trees surround you, making it impossible to distinguish any
+sense of direction.  An eerie green light filters down from the canopy
+above.  The ground is covered in needles and leaves, fallen from the huge
+trees of the forest.
+~
+0 0 3
+D0
+~
+~
+0 0 10120
+D1
+~
+~
+0 0 10118
+D2
+~
+~
+0 0 10113
+D3
+~
+~
+0 0 10112
+S
+#10120
+Deep in the woods~
+Enormous trees surround you, making it impossible to distinguish any
+sense of direction.  An eerie green light filters down from the canopy
+above.  The ground is covered in needles and leaves, fallen from the huge
+trees of the forest.
+~
+0 0 3
+D0
+~
+~
+0 0 10116
+D1
+~
+~
+0 0 10107
+D2
+~
+~
+0 0 10120
+D3
+~
+~
+0 0 10121
+S
+#10121
+Deep in the woods~
+Enormous trees surround you, making it impossible to distinguish any
+sense of direction.  An eerie green light filters down from the canopy
+above.  The ground is covered in needles and leaves, fallen from the huge
+trees of the forest.
+~
+0 0 3
+D0
+~
+~
+0 0 10107
+D1
+~
+~
+0 0 10118
+D2
+~
+~
+0 0 10122
+D3
+~
+~
+0 0 10120
+S
+#10122
+A cabin in the woods~
+You approach the door of a small cabin.  The log cabin looks to have been
+made from hand, from the trees of the very forest you just left.  A small
+bench sits under the stoop of the cabin, looking to be thoroughly worn.
+~
+0 0 1
+D0
+~
+~
+0 0 10121
+D2
+~
+~
+0 0 10123
+S
+#10123
+The cabin foyer~
+You stand in the entryway of the log cabin.  Large cabinets line the
+walls, from floor to ceiling, except where doors lead into and out of
+various parts of the cabin.
+~
+0 8 0
+D0
+~
+~
+0 0 10122
+D1
+~
+~
+0 0 10124
+D3
+~
+~
+0 0 10125
+S
+#10124
+The cabin foyer~
+Large cabinets line the wall, in various stages of disarray.  The wooden
+doors are mostly open, several off their hinges, hanging by seemingly
+nothing.  You see a stairwell to the south, which obviously leeds up to
+the roof.
+~
+0 8 0
+D2
+~
+~
+0 0 10126
+D3
+~
+~
+0 0 10123
+S
+#10125
+The cabin foyer~
+Cabinets cover the walls, from ceiling to floor.  All of them are empty,
+their doors in various states of disrepair.  There is a break in the
+cabinets to the south, seemingly into the livingroom.
+~
+0 8 0
+D1
+~
+~
+0 0 10123
+D3
+~
+~
+0 0 10135
+S
+#10126
+A log stairway~
+You stand at the bottom of a dilapidated log stairway.  The steps are
+well worn, yet covered in filth.  Seemingly not used for years, these
+steps lack that certain element of stability one looks for in such
+things.
+~
+0 8 0
+D0
+~
+~
+0 0 10124
+D4
+~
+~
+0 0 10127
+S
+#10127
+A log stairway~
+The stairway creaks beneath you, as if you might fall through at any
+moment.  The rooftop is at the top of the stairs, the entryway at the
+bottom.  At some point in between, the roof parts, making way for the
+stairway.
+~
+0 8 0
+D4
+~
+~
+0 0 10128
+D5
+~
+~
+0 0 10126
+S
+#10128
+The cabin roof~
+You have reached the top of the stairway between the entryway, and the
+roof.  The roof is in amazingly good condition, with very little apparent
+damage through vandalism, or weather.  The peak of the roof is off to the
+west, and the entryway down the stairs.
+~
+0 0 4
+D3
+~
+~
+0 0 10129
+D5
+~
+~
+0 0 10127
+S
+#10129
+The cabin roof~
+You are at the peak of the roof of the cabin.  Gazing around, you see
+nothing but forest, and the top of the cabin.  You can go down to the
+edges from here, or toward the stairway to the east.
+~
+0 0 4
+D0
+~
+~
+0 0 10130
+D1
+~
+~
+0 0 10128
+D2
+~
+~
+0 0 10131
+D3
+~
+~
+0 0 10132
+S
+#10130
+The cabin roof~
+From the north edge of the roof, you get a close look at the huge trees
+of the forest.  Towering above you, the are quite forboding, and indicate
+the extreme isolation of this home.
+~
+0 0 4
+D2
+~
+~
+0 0 10129
+D3
+~
+~
+0 0 10133
+S
+#10131
+The cabin roof~
+From the southern edge of the cabin, you see closely what lies behind. 
+Amazingly, there is a several thousand foot drop straight down.  What
+holds the cabin here remains a mystery unanswered by mortals.
+~
+0 0 4
+D0
+~
+~
+0 0 10129
+D3
+~
+~
+0 0 10134
+S
+#10132
+The cabin roof~
+From the western edge of the cabin you can see towering mountains over
+the treetops.  The forest seems to go on forever below you, what lies
+within you can only guess.
+~
+0 0 4
+D0
+~
+~
+0 0 10133
+D1
+~
+~
+0 0 10129
+D2
+~
+~
+0 0 10134
+S
+#10133
+The cabin roof~
+The northwest corner of this cabin is in serious disrepair.  It looks as
+though one of the mammoth trees from the forest fell upon it, shattering
+the thick logs.  You look down, and make out a horribly filthy mess in
+the foyer.
+~
+0 0 4
+D1
+~
+~
+0 0 10130
+D2
+~
+~
+0 0 10132
+S
+#10134
+The cabin roof~
+From the southeast corner of the roof, you gaze out across the great
+plains far below.  Far off you can make out the ocean, with the seaport
+Tyrsis at the divider between land and sea.  Looking down you quickly
+step back from the edge, the drop too intimidating for words.
+~
+0 0 4
+D0
+~
+~
+0 0 10132
+D1
+~
+~
+0 0 10131
+S
+#10135
+The cabin foyer~
+You have reached the end of the cabin foyer.  Cabinets sit open, in
+various states of disarray.  The contents spilled out upon the floor. 
+The rest of the entryway is to the east.
+~
+0 8 0
+D1
+~
+~
+0 0 10125
+S
+#10136
+A room in the cabin~
+In the living room of the cabin you see fine furniture, and decor. 
+Several paintings grace the walls, seemingly part of the walls
+themselves.  You get an opportunity to see the grandeur of the owner,
+obviously one of great taste.  The workmanship of the cabin is also
+apparent, as each log is uniform in size and shape, fitted together with
+expert craftsmanship.
+~
+0 8 0
+S
+#10137
+A bedroom~
+You are in the simplest of bedrooms.  Though the crafstmanship of the
+building indicates great pains in construction, the decor here is sadly
+lacking.  The room contains but one bed, even that being poor.  Straw is
+strewn about in a corner, with the imprint of a humanoid impressed upon
+it.
+~
+0 8 0
+S
+#MOBILES
+#10101
+kodiak bear~
+a kodiak bear~
+An enourmous bear stands here, ready to attack!
+~
+This creature looks absolutely ferocious.  Blood hangs from its teeth,
+onto its matted fur.  It looks to be a giant polar bear, though much more
+fierce and deadly.
+~
+4489320 33817092 -1000 A 5
+85 -59 -59 80d8+4518 8d8+44
+-1 0 0 13
+7 7 3 647280 2 128
+#10102
+kodiak cub bear~
+a kodiak bear~
+A large ferocious bear is here, ready to attack!~
+This large bear stands 8' tall when on all fours.  It's huge paws look to
+be forbidable, and quite lethal.  Blood drips from its huge teeth.
+~
+294952 33817088 -1000 A 5
+75 -54 -54 75d8+3960 8d8+39
+-1 0 0 13
+7 7 3 57458 0 128
+#10103
+great kodiak bear~
+a kodiak bear~
+An enourmous bear stands here at the ready.
+~
+This mammoth creature looks to be the lord of the kodiak.  He stands a
+full 20 feet tall when on all four, and looks to be a viscous monster. 
+You ought to think twice about tangling with this beast!
+~
+33849386 33817092 -1000 A 5
+100 -79 -79 100d8+7115 10d8+55
+-1 0 0 13
+7 7 3 196608 584730 128
+#10104
+bone rabbit~
+a bone rabbit~
+A skeletal looking giant rabbit stands here, ready to attack!~
+This rabbit is absolutley huge.  Standing nearly 15' tall, it looks as
+though this would be indeed a fierce foe.
+~
+294952 262656 -1000 A 5
+65 -44 -44 65d8+2954 7d8+34
+-1 0 0 14
+7 7 3 27656 2 128
+#10105
+bone fox~
+a bone fox~
+A skeletal fox is here, ready to kill!
+~
+This fox is enormous.  He looks fierce, and may well shred you to ribbons
+if he so wishes.
+~
+294952 262656 -1000 A 5
+70 -49 -49 70d8+3439 7d8+39
+-1 0 0 13
+7 7 0
+#10106
+bone wolf~
+a bone wolf~
+A skeletal wolf stands here waiting to kill.
+~
+This wolf is huge, towering over you.  You think maybe you should leave
+it alone for your own safety.
+~
+294952 262656 -1000 A 5
+75 -54 -54 75d8+3960 8d8+39
+-1 0 0 13
+7 7 3 229408 27650 128
+#10107
+shaitan madman~
+Shaitan, the madman~
+A raving madman looks at you, and attacks!
+~
+This man looks to be absolutely insane.  You doubt he cares much for
+himself, judging by some obviously self inflicted scars, and the absent
+look in his eyes.
+~
+294954 1074004480 -1000 A 5
+75 -54 -54 75d8+3960 8d8+39
+-1 0 0 1
+7 7 4 142 7168 0
+P
+generic_psi
+#OBJECTS
+#10101
+kodiak fur cloak~
+a fur cloak~
+The fur from the dreaded kodiak lies here in a pile.
+~
+~
+9 167772176 1033 0
+8 8 0 0
+10 360000 360000
+A
+13 30
+A
+40 5
+L
+80
+#10102
+bone dagger~
+a bone dagger~
+A large splinter of bone is here, embedded in the ground.
+~
+~
+5 33554512 24577 0
+0 10 6 11
+13 200000 200000
+A
+40 4
+A
+46 -1
+A
+30 27
+L
+80
+#10103
+hollow bone ring~
+a hollow bone ring~
+A tiny bone circlet lies here under the dust.
+~
+use~
+9 33554448 16387 0
+5 5 0 0
+2 175000 175000
+A
+2 3
+A
+46 1
+L
+70
+#10104
+peaked hat brilliance~
+a peaked hat of brilliance~
+A peaked hat lies on the ground.
+~
+~
+9 33554499 17 924
+12 12 0 0
+5 0 0
+A
+25 -15
+A
+28 524288
+A
+29 8192
+L
+80
