@@ -1,8 +1,8 @@
 /*
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/11/30 06:02:27 $						  *
-*  $Revision: 1.15 $							  *
+*  $Date: 1996/12/15 08:00:29 $						  *
+*  $Revision: 1.16 $							  *
 */
 
 #include "config.h"
@@ -479,7 +479,7 @@ newstrlen (const char *p)
 }
  
  
-const char *fill[]=
+const char *fillers[]=
 { "in",
     "from",
     "with",
@@ -492,7 +492,7 @@ const char *fill[]=
 
 int fill_word(const char *argument)
 {
-  return ( search_block(argument,fill,TRUE) >= 0);
+  return ( search_block(argument,fillers,TRUE) >= 0);
 }
  
  
