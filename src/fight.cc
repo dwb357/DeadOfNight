@@ -2,8 +2,8 @@
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2001/04/18 18:23:33 $
-*  $Revision: 1.224 $
+*  $Date: 2001/04/18 18:51:38 $
+*  $Revision: 1.225 $
 */
 
 #include "config.h"
@@ -3440,8 +3440,9 @@ void DamageStuff(char_data *v, int type, int dam)
     int num = number(3,17);
 
     // attempt to damage the item, if it's broken, scrap it
-    obj_data* obj;
-    if(DamageOneItem(v, BLOW_DAMAGE, v->equipment[num]) &&
+    obj_data* obj = v->equipment[num];
+    if(0 != obj &&
+       DamageOneItem(v, BLOW_DAMAGE, obj) &&
        0 != (obj = unequip_char(v,num)))
 	MakeScrap(v, obj, BLOW_DAMAGE);
 }
