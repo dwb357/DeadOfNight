@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/13 06:14:51 $
-*  $Revision: 1.102.2.4 $
+*  $Date: 2002/11/14 05:54:12 $
+*  $Revision: 1.102.2.5 $
  */
 
 #include "system.h"
@@ -1123,6 +1123,7 @@ char_data::char_data(DOMElement* node)
     setFromAttribute(conditions[THIRST], node, "thirst");
     setFromAttribute(conditions[DRUNK], node, "drunk");
     setFromAttribute(rent_cost, node, "rent");
+    setFromAttribute(gold, node, "gold");
 
     for(DOMNode* c = node->getFirstChild() ; c ; c = c->getNextSibling())
     {
