@@ -16,7 +16,7 @@ limit	coredumpsize	unlimited
 limit	datasize	32M
 
 # let other's in group read files too
-umask	7
+umask	2
 
 # bin/sign 5000 bin/brb.sign
 
