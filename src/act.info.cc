@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/29 22:10:47 $
-*  $Revision: 1.79 $
+*  $Date: 1997/05/02 05:48:44 $
+*  $Revision: 1.80 $
  ***************************************************************************/
 
 #include "config.h"
@@ -1669,15 +1669,39 @@ void do_helptopics(struct char_data *ch, char *, int)
   sb.page_string(ch);
 }
 
+static int exact_match(const char* a, help_index_element* el)
+{
+    return strcmp(a, el->keyword);
+}
+
+static int start_match(const char* a, help_index_element* el)
+{
+    static const char* key = 0;
+    static int len;
+
+    if(!key || key != a)
+    {
+	if(a)
+	    len = strlen(a);
+	key = a;
+    }
+
+    if(!a)
+	return 0;
+
+    return strncmp(a, el->keyword, len);
+}
+
 void do_help(struct char_data *ch, char* argument, int)
 {
-    int chk, bot, top, mid, minlen;
     char buf[MAX_STRING_LENGTH];
+    help_index_element* it;
 
     if (!ch->desc)
 	return;
   
-    if (!help_index) {
+    if (!help_index) 
+    {
 	send_to_char("The help table is currently not available.", ch);
 	return;
     }
@@ -1687,39 +1711,35 @@ void do_help(struct char_data *ch, char* argument, int)
     if (!*argument)
 	argument = "help";
   
-    bot = 0;
-    top = top_of_helpt;
-      
-    for (;;)
+    start_match(0, 0);
+
+    if((it = (help_index_element*) bsearch(argument, help_index, 
+					   top_of_helpt + 1,
+					   sizeof(*help_index), 
+					   exact_match)) == 0)
+	it = (help_index_element*) bsearch(argument, help_index, 
+					   top_of_helpt + 1,
+					   sizeof(*help_index), 
+					   start_match);
+
+    if(it)
     {
-	mid = (bot + top) / 2;
-	minlen = strlen(argument);
+	string_block sb;
 
-	if (!(chk = strn_cmp(argument, help_index[mid].keyword, minlen)))
+	fseek(help_fl, it->pos, 0);
+	for (;;)
 	{
-	    string_block sb;
-
-	    fseek(help_fl, help_index[mid].pos, 0);
-	    for (;;)
-	    {
-		fgets(buf, 80, help_fl);
-		if (*buf == '#')
-		    break;
-		sb.append(buf);
-		sb.append("\r");
-	    }
-	    sb.page_string(ch);
-	    return;
+	    fgets(buf, 80, help_fl);
+	    if (*buf == '#')
+		break;
+	    sb.append(buf);
+	    sb.append("\r");
 	}
-	else if (bot >= top)
-	{
-	    send_to_char("There is no help on that topic.\n\r",ch);
-	    return;
-	}
-	else if (chk > 0)
-	    bot = ++mid;
-	else
-	    top = --mid;
+	sb.page_string(ch);
+    }
+    else
+    {
+	send_to_char("There is no help on that topic.\n\r",ch);
     }
 }
 
