@@ -3,9 +3,9 @@
 *  Usage : Commands mainly moving around objects.                         *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:25 $
-*  $Revision: 1.13 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:00 $
+*  $Revision: 1.14 $
 ************************************************************************* */
 
 #include "config.h"
@@ -238,14 +238,20 @@ void do_get(struct char_data *ch, char *argument, int cmd)
 	sub_object = (struct obj_data *) get_obj_vis_accessible(ch, arg2);
 	if (sub_object) {
 	    if (GET_ITEM_TYPE(sub_object)==ITEM_CONTAINER){
-		for(obj_object = sub_object->contains;
-		    obj_object;
-		    obj_object = next_obj) {
-		    next_obj = obj_object->next_content;
-		    /* check for trap (jdb - 11/9) */
-		    if(CAN_SEE_OBJ(ch, obj_object)){
-			found = TRUE;
-			fail = !try_to_get(ch, obj_object, sub_object);
+		if (IS_SET(sub_object->value[1], CONT_CLOSED)) {
+		    act("$P must be opened first.",1,ch,0,sub_object,TO_CHAR);
+		    fail = TRUE;
+		}
+		else {
+		    for(obj_object = sub_object->contains;
+			obj_object;
+			obj_object = next_obj) {
+			next_obj = obj_object->next_content;
+			/* check for trap (jdb - 11/9) */
+			if(CAN_SEE_OBJ(ch, obj_object)){
+			    found = TRUE;
+			    fail = !try_to_get(ch, obj_object, sub_object);
+			}
 		    }
 		}
 		if (!found && !fail) {
@@ -278,7 +284,11 @@ void do_get(struct char_data *ch, char *argument, int cmd)
 	    get_obj_vis_accessible(ch, arg2);
 	if (sub_object) {
 	    if (GET_ITEM_TYPE(sub_object) == ITEM_CONTAINER) {
-		if (getall(arg1,newarg)) {
+		if (IS_SET(sub_object->value[1], CONT_CLOSED)) {
+		    act("$P must be opened first.",1,ch,0,sub_object,TO_CHAR);
+		    fail = TRUE;
+		    num = 0;
+		} else if (getall(arg1,newarg)) {
 		    num = -1;
 		    strcpy(arg1,newarg);
 		} else if ((p = getabunch(arg1,newarg)) != 0) {
