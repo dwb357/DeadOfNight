@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1998/10/09 20:38:15 $
- *  $Revision: 1.25 $
+ *  $Date: 1998/10/10 03:19:09 $
+ *  $Revision: 1.26 $
  */
 
 #include "config.h"
@@ -162,9 +162,10 @@ void ShowPracs(struct char_data* ch, int max, int clss)
 	{
 	    spell = skills.top();
 	    skills.pop();
-	    print_ch(ch,"[%d] %s (%s)\n\r",
-		     spell->min_level[clss], spell->name,
-		     how_good(ch->skills[spell->skill].learned));
+	    if(spell->CanLearn(ch))
+		print_ch(ch,"[%d] %s (%s)\n\r",
+			 spell->min_level[clss], spell->name,
+			 how_good(ch->skills[spell->skill].learned));
 	} while(!skills.empty() && skills.top()->type() == SPELL_TYPE_SPELL);
 	send_to_char("\n\r", ch);
     }
@@ -175,24 +176,25 @@ void ShowPracs(struct char_data* ch, int max, int clss)
 	{
 	    spell = skills.top();
 	    skills.pop();
-
-	    print_ch(ch,"[%d] %s (%s)\n\r",
-		     spell->min_level[clss], spell->name,
-		     how_good(ch->skills[spell->skill].learned));
+	    if(spell->CanLearn(ch))
+		print_ch(ch,"[%d] %s (%s)\n\r",
+			 spell->min_level[clss], spell->name,
+			 how_good(ch->skills[spell->skill].learned));
 	} while(!skills.empty() && skills.top()->type() == SPELL_TYPE_SKILL);
 	send_to_char("\n\r", ch);
     }
     if(!skills.empty() && skills.top()->type() == SPELL_TYPE_SONG)
     {
-	send_to_char("You can practice the following skills:\n\r", ch);
+	send_to_char("You can practice the following songs:\n\r", ch);
 	do
 	{
 	    spell = skills.top();
 	    skills.pop();
 
-	    print_ch(ch,"[%d] %s (%s)\n\r",
-		     spell->min_level[clss], spell->name,
-		     how_good(ch->skills[spell->skill].learned));
+	    if(spell->CanLearn(ch))
+		print_ch(ch,"[%d] %s (%s)\n\r",
+			 spell->min_level[clss], spell->name,
+			 how_good(ch->skills[spell->skill].learned));
 	} while(!skills.empty() && skills.top()->type() == SPELL_TYPE_SONG);
 	send_to_char("\n\r", ch);
     }
