@@ -32,17 +32,7 @@ create CGuild
 	level	5
 	abbrev	"AMZN"
 end
-create CGuild
-        number  8
-        name    "Martyrs"
-        master  "Monger"
-        sponsor "Smith"
-        max     8
-        enlist  5
-        eject   5
-        level   5
-        abbrev  "Mar"
-end
+# 8 was Martyrs
 create CGuild
 	number 9
 	name	"La Cosa Nostra"
