@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1997/04/29 22:10:24 $
-*  $Revision: 1.34 $
+*  $Date: 1997/06/10 19:44:38 $
+*  $Revision: 1.35.2.1 $
 ************************************************************************* */
 
 #include "config.h"
@@ -548,8 +548,13 @@ void do_tag(struct char_data *ch, char *argument, int cmd)
 	REMOVE_BIT(mob->mob_act,ACT_IT);
     else
 	SET_BIT(mob->mob_act,ACT_IT);
-    act("$n tags $N and yells 'You're IT!' with insane glee.",FALSE,ch,0,mob,TO_ROOM);
-    act("You tag $N and yell 'You're it!'.",FALSE,ch,0,mob,TO_CHAR);
+
+    act("$n tags $N and yells 'You're IT!' with insane glee.",
+	FALSE,ch,0,mob,TO_ROOM);
+    act("You tag $N and yell 'You're it!'.",
+	FALSE,ch,0,mob,TO_CHAR);
+    act("$n tags you and yells 'You're IT!' with insane glee.",
+	FALSE,ch,0,mob,TO_VICT);
 }
 
 void do_report(struct char_data *ch, char *argument, int cmd)

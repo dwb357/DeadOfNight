@@ -21,6 +21,8 @@ while ($#argv > 0)
   endif
 end
 
+set path = (`pwd`/bin $path)
+
 while (1)
 
   # log file shuffle
@@ -41,7 +43,7 @@ while (1)
   make -C lib >>& syslog
 
   # give the mud server a shot
-  bin/dmserver $FLAGS $PORT >>& syslog
+  dmserver $FLAGS $PORT >>& syslog
   set ret = $status
 
   find lib/players.d -name \*.tmp -print | xargs rm -f
