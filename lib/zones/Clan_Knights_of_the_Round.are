@@ -1,0 +1,18 @@
+#OBJECTS
+#30700
+kor faq charter~
+the Knights of the Round charter~
+A grand tome, bearing the signature of a prominant knight is here.
+~
+use~
+12 0 1 0
+0 0 0 0
+5 1 1
+P
+book
+#ZONE
+#30700
+The Knights of the Round Hall~
+0 30 2
+* AUTHOR: Clan Administrator
+S
