@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/10 22:00:00 $
-*  $Revision: 1.117 $
+*  $Date: 1999/01/23 06:50:22 $
+*  $Revision: 1.118 $
 ************************************************************************* */
 
 #include "config.h"
@@ -76,9 +76,10 @@ class charm_affect : public affected_type
 {
 public:
     charm_affect(char_data* caster, char_data* victim,
-		 int level, int spell_type, int bonus)
+		 int level, int spell_type, int bonus,
+		 int mana_cost)
 	: affected_type(victim, caster, SPELL_TYPE_SPELL, spell_type,
-			0, CHARM_COST(victim, caster),
+			0, mana_cost,
 			APPLY_NONE, 0, AFF_CHARM,
 			APPLY_LAST)
     {
@@ -124,7 +125,8 @@ protected:
 };
 
 void MakeCharmed(char_data* caster, char_data* victim,
-		 int level, int spell_type, int bonus)
+		 int level, int spell_type, int bonus,
+		 int mana_cost)
 {
     if(IS_PC(caster) && IS_PC(victim))
 	print_log("%s charming %s", 
@@ -133,19 +135,29 @@ void MakeCharmed(char_data* caster, char_data* victim,
     /* make sure they're not following no more */
     stop_follower(victim, false);
 
-    charm_affect* aff = new charm_affect(caster, victim, level,
-					 spell_type, bonus);
-    aff->requeue();
+    // set-up to charge mana or just flag as charmed...
+    if(mana_cost)
+    {
+	charm_affect* aff = new charm_affect(caster, victim, level,
+					     spell_type, bonus, mana_cost);
+	aff->requeue();
+    }
+    else
+	SET_BIT(victim->affected_by, AFF_CHARM);
 
     /* make sure the charmee doesn't still hate the charmer */
     if(!IS_PC(victim))
 	RemHated(victim, caster);
 
+    // and they shouldn't be fighting them any more either
+    if(victim->fighting == caster->Ident())
+	stop_fighting(victim);
+
     /* make sure they're following */
     add_follower(victim, caster, false);
 
-    if(victim->fighting == caster->Ident())
-	stop_fighting(victim);
+    // make sure they're not aggressive no more
+    fix_mob_bits(victim);
 }
 
 /*** all successful poison spells have the extra capacity of stunning ***/
@@ -205,7 +217,7 @@ void area_affect(int level, int dam, char_data *ch,
                  char mes1[MAX_STRING_LENGTH], char mes2[MAX_STRING_LENGTH])
 {
     char_data *vict;
-    struct room_data* rp;
+    room_data* rp;
     vector<char_data*, collectable>	targets;
     vector<char_data*>::iterator	it;
 
@@ -733,8 +745,8 @@ void spell_identify(byte level, char_data *ch, int type,
 	buf3[MAX_STRING_LENGTH];
     int i;
     bool found;
-    struct obj_affected_type *aff;
-    struct time_info_data age(char_data *ch);
+    obj_affected_type *aff;
+    time_info_data age(char_data *ch);
  
     assert(ch);
 
@@ -1342,7 +1354,7 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	    extract_obj(obj);
 	} else {			/* corpse is a pc  */
 	    int	in_game = 0;
-	    struct descriptor_data* desc;
+	    descriptor_data* desc;
 
 	    /* find them already playing */
 	    if((tmp_ch = find_player_in_world(ss_data(obj->char_name))) != 0)
@@ -2215,7 +2227,7 @@ void spell_word_of_recall(byte level, char_data *ch, int type,
 			  char_data *victim, obj_data *obj)
 {
   int location;
-  struct room_data* rp;
+  room_data* rp;
   
   assert(ch);
 
@@ -2268,7 +2280,7 @@ void spell_word_of_recall(byte level, char_data *ch, int type,
 void spell_nature_walk(byte level, char_data *ch, int type,
                        char_data *victim, obj_data *obj)
 {
-    struct room_data *rp;
+    room_data *rp;
 
     assert(ch && victim);
 
@@ -2308,7 +2320,7 @@ void spell_teleport(byte level, char_data *ch, int type,
                     char_data *victim, obj_data *obj)
 {
     int to_room;
-    struct room_data *room;
+    room_data *room;
 
     assert(ch && victim);
 
@@ -2495,8 +2507,6 @@ void spell_animate_dead(byte level, char_data *ch, int type,
     act("$N slowly rises from the ground.", TRUE, ch, 0, mob, TO_ROOM);
 
     char_to_room(mob, ch->in_room);
-    fix_mob_bits(mob);
-    add_follower(mob, ch, false);
 
     sprintf(buf,"%s is here, slowly animating\n\r",OBJ_SHORT(corpse));
     ss_free(mob->long_descr);
@@ -2511,7 +2521,8 @@ void spell_animate_dead(byte level, char_data *ch, int type,
 
     GET_RACE(mob) = RACE_UNDEAD;
     mob->sex = 0;
-    SET_BIT(mob->affected_by, AFF_CHARM);
+
+    MakeCharmed(ch, mob, level, SPELL_ANIMATE_DEAD, 0);
 
     /* transfer items from the corpse to the zombie */
     IS_CARRYING_W(mob) = 0;
@@ -2570,8 +2581,6 @@ void spell_possession(byte level, char_data *ch, int type,
 	FALSE,ch,0,mob,TO_ROOM);
 
     char_to_room(mob, ch->in_room);
-    fix_mob_bits(mob);
-    add_follower(mob, ch, false);
 
     sprintf(buf,"%s is here, grinning evilly\n\r",OBJ_SHORT(corpse));
     ss_free(mob->long_descr);
@@ -2584,11 +2593,13 @@ void spell_possession(byte level, char_data *ch, int type,
     mob->damnodice=mob->damsizedice=GET_MAX_LEVEL(ch)/10;
     mob->mult_att=max(1, GET_MAX_LEVEL(ch)/10);
     mob->level[WARRIOR_LEVEL_IND] = GET_MAX_LEVEL(ch);
+    mob->max_level = GET_MAX_LEVEL(ch);
     mob->exp = 0;
   
     GET_RACE(mob) = RACE_UNDEAD;
     mob->sex = 0;
-    SET_BIT(mob->affected_by, AFF_CHARM);
+    
+    MakeCharmed(ch, mob, level, SPELL_POSSESSION, 0);
 
     /* transfer items from the corpse to the possesser */
     IS_CARRYING_W(mob) = 0;
@@ -2641,7 +2652,7 @@ void spell_golem(byte level, char_data *ch, int type,
     char_data *gol;
     obj_data *helm, *jacket, *leggings, *sleeves, *gloves, *boots, *o;
 
-    struct room_data *rp;
+    room_data *rp;
     int armor, count=0;
   
     if (!wilderness(ch)) {
@@ -2743,15 +2754,14 @@ void spell_golem(byte level, char_data *ch, int type,
     extract_obj(jacket);
 
     fix_mob_bits(gol);
-    SET_BIT(gol->affected_by, AFF_CHARM);
-    add_follower(gol, ch, false);
+
+    MakeCharmed(ch, gol, level, SPELL_GOLEM, 0);
 }
 
 void spell_charm(byte level, char_data *ch, int type,
                  char_data *victim, obj_data *obj)
 {
   int levels = 0;
-  struct follow_type *k;
   
   assert(ch && victim);
 
@@ -3627,7 +3637,7 @@ void spell_dispel_magic(byte level, char_data *ch, int type,
         SPELL_REGEN, SPELL_STONE_FIST,
 	SPELL_HASTE, SPELL_SLOW,
 	0};
-    struct affected_type *af, *naf;
+    affected_type *af, *naf;
     int i, flag, agg, trust;
 
     assert(victim);

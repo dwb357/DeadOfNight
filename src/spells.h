@@ -3,8 +3,8 @@
 *  Usage : Spells                                                         *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/20 04:10:41 $
-*  $Revision: 1.23 $
+*  $Date: 1998/12/27 09:02:31 $
+*  $Revision: 1.24 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -18,7 +18,6 @@
 #define SPELL_BURNING_HANDS           5 
 #define SPELL_CALL_LIGHTNING          6 
 #define SPELL_CHARM	              7
-#define CHARM_COST(vict, cast) ((GET_MAX_LEVEL(vict) + 9) / 10)
 #define SPELL_CHILL_TOUCH             8 
 #define SPELL_CLONE                   9 
 #define SPELL_CHAIN_ELECTROCUTION    10

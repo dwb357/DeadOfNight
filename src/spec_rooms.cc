@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1998/12/26 22:02:53 $
-*  $Revision: 1.50 $
+*  $Date: 1998/12/31 22:52:34 $
+*  $Revision: 1.51 $
 */
 #include "config.h"
 
@@ -37,6 +37,7 @@
 #include "constants.h"
 #include "spec.h"
 #include "cmdtab.h"
+#include "magicutils.h"
 
 /* ********************************************************************
 *  Special procedures for rooms                                       *
@@ -106,8 +107,9 @@ int pet_shops(room_data* targ, char_data *ch,
     
 	pet = make_mobile(pet->nr, REAL);
 	GET_EXP(pet) = 0;
-	SET_BIT(pet->affected_by, AFF_CHARM);
-    
+
+	MakeCharmed(ch, pet);
+
 	if (*pet_name) {
 	    sprintf(buf,"%s %s", GET_IDENT(pet), pet_name);
 	    ss_free(pet->name);

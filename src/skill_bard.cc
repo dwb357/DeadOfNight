@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/12/27 09:02:29 $
-*  $Revision: 1.32 $
+*  $Date: 1999/01/07 23:01:57 $
+*  $Revision: 1.33 $
 */
 #include "config.h"
 
@@ -734,11 +734,8 @@ class SPELL_CLASS(sugar_plum) : public SongInfo
 	act("$N suddenly appears in the room.", FALSE, ch, 0, mob, TO_ROOM);
 	act("$N suddenly appears in the room.", FALSE, ch, 0, mob, TO_CHAR);
 
-	fix_mob_bits(mob);
-	add_follower(mob, ch, false);
+	MakeCharmed(ch, mob, level, SONG_SUGAR_PLUM, 0);
 
-	SET_BIT(mob->affected_by, AFF_CHARM);
-    
 	mob->exp = 0;
     }
 };

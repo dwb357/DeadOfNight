@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/02 22:27:14 $
-*  $Revision: 1.175 $
+*  $Date: 1999/01/10 21:57:26 $
+*  $Revision: 1.176 $
 */
 
 #include "config.h"
@@ -563,6 +563,12 @@ int StartFight(char_data* ch, char_data* opp,
 	return 0;
     }
     
+    // break any charm when combat starts not when something get's hit
+    if(ch->master == opp)
+	stop_follower(opp, FALSE);
+    if(opp->master == ch)
+	stop_follower(opp, FALSE);
+
     if(!ch->fighting)
 	set_fighting(ch, opp);
     
@@ -660,6 +666,12 @@ void set_fighting(char_data *ch, char_data *vict)
 	return;
     vict->attackers++;
     
+    // break any charm when combat starts not when something get's hit
+    if(ch->master == vict)
+	stop_follower(vict, FALSE);
+    if(vict->master == ch)
+	stop_follower(ch, FALSE);
+
     if(IS_AFFECTED(ch,AFF_SLEEP))
 	affect_from_char(ch,SPELL_SLEEP);
   

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/07/16 05:38:53 $
-*  $Revision: 1.50 $
+*  $Date: 1998/10/16 00:35:41 $
+*  $Revision: 1.51 $
 */
 #include "config.h"
 
@@ -659,9 +659,6 @@ void do_animal_friendship(struct char_data *ch, char *argument,int command)
   act ("You make friends with $N!",TRUE,ch,0,target,TO_CHAR);
   act ("$n puts out $s hands to make friends with $N and is successful!",TRUE,ch,0,target,TO_ROOM);
  
-  if (target->master)
-    stop_follower(target, false);
-
   MakeCharmed(ch, target, GET_MAX_LEVEL(ch), SKILL_ANIMAL_FRIENDSHIP, 12);
 
   WAIT_STATE(ch,PULSE_VIOLENCE*2);
