@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: sedmonds $
-*  $Date: 2003/04/06 06:11:04 $
-*  $Revision: 1.88 $
+*  $Author: dwb $
+*  $Date: 2003/04/10 10:58:16 $
+*  $Revision: 1.89 $
 ************************************************************************* */
 
 #include "system.h"
@@ -398,7 +398,7 @@ void do_sip(COMMAND_ARGS) {
         return;
     }
 
-    act("$n sips from the $o",true,ch,temp,0,TO_ROOM);
+    act("$n sips from the $p",true,ch,temp,0,TO_ROOM);
     print_ch(ch,"It tastes like %s.\n\r", drinknames[temp->value[2]]);
 
     gain_condition(ch, DRUNK,

@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
+*  $Author: dwb $
 */
 #include "system.h"
 
@@ -472,7 +472,7 @@ void do_stun(COMMAND_ARGS) {
                 break;
             default:
                 act("$N staggers as you deliver a tremendous blow to $S torso!",true,ch,0,target,TO_CHAR);
-                act("$n hammers $N's torso with a tremendous blow, stunning $S!",true,ch,0,target,TO_ROOM);
+                act("$n hammers $N's torso with a tremendous blow, stunning $M!",true,ch,0,target,TO_ROOM);
                 act("$n spanks you so hard that you are stunned in ectasy!",true,ch,0,target,TO_VICT);
                 do_action(target,"", cmdGrunt);
                 break;

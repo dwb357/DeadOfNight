@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/04/10 12:32:19 $
-*  $Revision: 1.180 $
+*  $Author: sedmonds $
+*  $Date: 2003/04/14 20:40:09 $
+*  $Revision: 1.181 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1206,6 +1206,7 @@ void spell_remove_poison(SPELL_ARGS)
     {
 	if(IS_AFFECTED(victim,AFF_POISON)) {
 	    affect_from_char(victim,SPELL_POISON);
+	    bit_affect_from_char(victim, AFF_POISON);
 
 	    send_to_char("A pleasant feeling runs through your body.\n\r",
 			 victim);

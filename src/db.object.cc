@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2003/04/10 10:59:50 $
-*  $Revision: 1.94 $
+*  $Author: smith $
+*  $Date: 2003/04/21 17:13:43 $
+*  $Revision: 1.95 $
 */
 
 #include "system.h"
@@ -743,6 +743,7 @@ static XMLCh	affectEltName[] = {
 obj_data::obj_data(DOMElement* node)
 {
     clear();
+    obj_count++;
 
     int			vnum = getIntAttribute(node, "vnum", -1);
     bool		setall = true;
