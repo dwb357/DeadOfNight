@@ -4,7 +4,7 @@ create CGuild
 	number	3
 	name	"Solarians"
 	master	"Leviathan"
-	sponsor	"Stormy"
+	sponsor	"Smith"
 	entry	30
 	eject	5
 	enlist	5
