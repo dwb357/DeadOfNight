@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/04/16 09:01:43 $
-*  $Revision: 1.171 $
+*  $Author: dwb $
+*  $Date: 2001/05/26 03:01:30 $
+*  $Revision: 1.172 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3707,7 +3707,7 @@ void do_show(COMMAND_ARGS)
 	sb.append("Usage:\n\r"
 		  "  show zones\n\r"
 		  "  show (objects|mobiles) (zone#|name)\n\r"
-		  "  show rooms (zone#|death|private)\n\r"
+		  "  show rooms (zone#|death|nomagic)\n\r"
                   "  show errors\n\r"
 		  "  show exits <room number>\n\r"
 		  "  show key <key number>\n\r");

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2000/08/04 05:01:59 $
-*  $Revision: 1.52 $
+*  $Author: smith $
+*  $Date: 2001/04/16 09:01:43 $
+*  $Revision: 1.53 $
 ************************************************************************* */
 
 #include "config.h"
@@ -133,7 +133,7 @@ void do_drink(COMMAND_ARGS)
   
   if (temp->type_flag==ITEM_DRINKCON){
     if (temp->value[1]>0)  /* Not empty */ {
-      act("$n drinks $T from $p",
+      act("$n drinks $T from $p.",
 	  TRUE, ch, temp, (void*) drinknames[temp->value[2]], TO_ROOM);
       print_ch(ch,"You drink the %s.\n\r",drinknames[temp->value[2]]);
       
