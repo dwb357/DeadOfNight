@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:04:54 $
+*  $Revision: 1.29 $
 */
 
 #include "system.h"
@@ -28,6 +28,24 @@
 #define	SIZE_INCR	1024
 #define SIZE_MASK	1023
 #define PRINTF_INCR	128
+
+string_block::string_block(const sstring_t& str)
+{
+    data = 0;
+    size = 0;
+    cur = 0;
+
+    append(str);
+}
+
+string_block::string_block(const char* str)
+{
+    data = 0;
+    size = 0;
+    cur = 0;
+
+    append(str);
+}
 
 string_block::string_block(void) {
     data = 0;

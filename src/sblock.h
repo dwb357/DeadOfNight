@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:04:54 $
+*  $Revision: 1.17 $
 */
 
 #include "structs.h"
@@ -15,6 +15,8 @@
 class string_block {
 public:
     // creation/destruction
+    string_block(const sstring_t& str);
+    string_block(const char* str);
     string_block(void);
     ~string_block(void);
 
