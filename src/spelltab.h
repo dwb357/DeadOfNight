@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/02 21:12:43 $
-*  $Revision: 1.5 $
+*  $Date: 1998/08/04 05:07:18 $
+*  $Revision: 1.6 $
 */
 
 #include <map>
@@ -165,21 +165,6 @@ public:
 	      byte* iLevels)
 	: spell_info(iName, iNumber, iBeats, iMana, 
 		     iMinPos, iFlags & ~(TAR_SKILL | TAR_SONG), iLevels)
-	{
-	}
-};
-
-class SongInfo : public spell_info {
-public:
-    SongInfo(const char* iName,
-	      int iNumber,
-	      int iBeats,
-	      int iMana,
-	      int iMinPos,
-	      int iFlags,
-	      byte* iLevels)
-	: spell_info(iName, iNumber, iBeats, iMana, 
-		     iMinPos, (iFlags | TAR_SONG) & ~TAR_SKILL, iLevels)
 	{
 	}
 };
