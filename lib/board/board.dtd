@@ -2,9 +2,11 @@
 "-//dead.greenwing.com//Board File 1.0//EN"
 -->
 
-<!ELEMENT	board		((message)*)>
+<!ELEMENT	board		
+			(message*)
+>
 
-<!ELEMENT	message		#PCDATA>
+<!ELEMENT	message		(#PCDATA)>
 <!ATTLIST	message
 	author	CDATA		#REQUIRED
 	date	CDATA		#REQUIRED
