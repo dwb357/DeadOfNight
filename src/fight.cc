@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/19 04:03:25 $
-*  $Revision: 1.79 $
+*  $Date: 1996/04/19 18:49:24 $
+*  $Revision: 1.80 $
 */
 
 #include "config.h"
@@ -1486,7 +1486,7 @@ int DamageTrivia(struct char_data *ch, struct char_data *v,
     {
 	int		mod;
 	
-	mod = dex_app[GET_DEX(ch)].reaction - dex_app[GET_DEX(v)].reaction;
+	mod = dex_app[GET_DEX(v)].reaction - dex_app[GET_DEX(ch)].reaction;
 	
 	if(!NewSkillSave(v, ch, SKILL_PARRY, mod, 0))
 	{
