@@ -3,9 +3,9 @@
 *  Usage: For constants used by the game.                                 *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/05/09 08:09:09 $
-*  $Revision: 1.35 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:29 $
+*  $Revision: 1.33 $
 ************************************************************************* */
 
 #include "config.h"
@@ -203,7 +203,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "spell 181 please report.",
     "spell 182 please report.",
     "spell 183 please report.",
-    "spell 184 please report.",
+    "You no longer feel quite as daring.",
     "spell 185 please report.",
     "spell 186 please report.",
     "spell 187 please report.",
@@ -860,7 +860,8 @@ const char *action_bits[] =
     "STEED",
     "HUGE",
     "LURKER",
-    "CONCENTRATE",
+    "INTERRUPTIBLE",
+    "IMMOBILE",
     "\n"
     };
 

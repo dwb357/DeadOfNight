@@ -1,8 +1,8 @@
 /*
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1996/05/09 08:09:08 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:28 $
 *  $Revision: 1.36 $
  */
 
@@ -321,7 +321,7 @@ struct command_info cmd_list[] = {
   { "chpwd", 247, WHILE_DEAD, do_passwd, 0, 0 },
   { "fill", 248, WHILE_SITTING, do_not_here, 1, 0 },
   { "quickdraw", 249, WHILE_STANDING | whMounted | whFighting, do_quick_draw, 1, 0 },
-/* GAP */
+  { "songs", 250, WHILE_DEAD, do_songs, 1, 0 },
   { "path", 251, WHILE_DEAD, do_path, 1, GCMD_DEBUG },
   { "dispel", 252, WHILE_RESTING | whMounted, do_dispel, 1, 0 },
   { "leeches", 253, WHILE_RESTING | whMounted, do_ongoing_mana, 1, 0 },
@@ -510,6 +510,7 @@ struct command_info cmd_list[] = {
   { "fortress", 436, WHILE_STANDING, do_thought_fortress, 0, 0 },
   { "craft", 437, WHILE_STANDING, do_craft, 0, 0 },
   { "agree", 438, WHILE_RESTING | whMounted, do_action, 0, 0 },
+  { "abort", 439, WHILE_DEAD | whActing, do_abort, 0, 0 },
 
   { 0 }
 };

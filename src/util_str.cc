@@ -1,8 +1,8 @@
 /*
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 1996/05/20 07:10:15 $						  *
-*  $Revision: 1.9 $							  *
+*  $Date: 1996/05/20 19:37:13 $						  *
+*  $Revision: 1.10 $							  *
 */
 
 #include "config.h"
@@ -541,7 +541,7 @@ extern "C" char* strdup(const char* src)
     return str_dup(src);
 }
 
-char* get_quoted(const char* src, char* dst)
+char* get_quoted(char* src, char* dst)
 {
     while(isspace(*src))
 	src++;

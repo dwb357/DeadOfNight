@@ -2,9 +2,9 @@
 *  file: spells.h , Implementation of magic spells.       Part of DIKUMUD *
 *  Usage : Spells                                                         *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:39 $
-*  $Revision: 1.6 $
+*  $Author: dwb $
+*  $Date: 1996/05/20 07:10:15 $
+*  $Revision: 1.7 $
 ************************************************************************* */
 
 #define MAX_BUF_LENGTH              240
@@ -207,7 +207,7 @@
 #define SKILL_CONSECRATE	     181
 #define SKILL_LAST_RITE		     182
 #define SKILL_DISARM                 183
-/* GAP */
+#define SONG_VALOR		     184
 #define SKILL_PUSH                   185
 #define SKILL_DODGE                  186
 #define SKILL_BERSERK                187

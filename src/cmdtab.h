@@ -3,7 +3,7 @@
 
 /*
 *  $Author: egreen $
-*  $Date: 1996/03/26 05:10:13 $
+*  $Date: 1996/05/17 20:34:28 $
 *  $Revision: 1.6 $
 */
 
@@ -26,11 +26,12 @@ struct command_info
 #define whSitting	(1 << POSITION_SITTING)
 #define whStanding	(1 << POSITION_STANDING)
 
+#define whActing	(1 << PS_POSITION_ACTING)
 #define whMounted	(1 << PS_POSITION_MOUNTED)
 #define	whFighting	(1 << PS_POSITION_FIGHTING)
 
 /* define a few common abbreviations */
-#define WHILE_DEAD	(-1l)
+#define WHILE_DEAD	(~whActing)
 #define WHILE_AWAKE	(whResting | whSitting | whStanding | \
 			 whMounted | whFighting)
 #define WHILE_SLEEPING	(whSleeping | whResting | whSitting | whStanding)

@@ -454,7 +454,9 @@
 #define POSITION_SITTING	6
 #define POSITION_STANDING	7
 
-#define PS_POSITION_MOUNTED    30 // only used for command bit masks
+ // only used for command bit masks
+#define	PS_POSITION_ACTING     29
+#define PS_POSITION_MOUNTED    30
 #define PS_POSITION_FIGHTING   31
 
 
@@ -487,7 +489,8 @@
 #define ACT_STEED     (1<<21)  /* MOB can be used as a mount              */
 #define ACT_HUGE      (1<<22)  /* too big to go indoors                   */
 #define ACT_LURKER    (1<<23)  /* not actually in the room		  */
-#define ACT_CONCENTRATE (1<<24)	// concentrating, can't be drug out of room
+#define ACT_INTERRUPTIBLE (1<<24)	// concentrating, can't be drug out of room
+#define ACT_IMMOBILE  (1<<25)  /* we don't move for NOBODY */
 
 /* For players : flags */
 #define PLR_BRIEF     (1<<0)
@@ -578,4 +581,13 @@
 #define GCMD_WIZLOCK 	((uqword) 1 << 33)
 #define GCMD_ZRESET 	((uqword) 1 << 34)
 
+/* song flags */
+#define	SONG_CONCENTRATE	1	// can't do anything else
+#define	SONG_INTERRUPTIBLE	2	// broken by attacks
+#define SONG_IMMOBILE		4	// can't move while singing
+#define SONG_REPEAT		8	// song repeats endlessly
+#define SONG_INSTRUMENT		16	// song requires accompaniment
+
 #endif
+
+

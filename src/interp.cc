@@ -1,7 +1,7 @@
 /*
-*  $Author: egreen $
-*  $Date: 1996/05/17 20:34:32 $
-*  $Revision: 1.42 $
+*  $Author: dwb $
+*  $Date: 1996/05/19 05:08:48 $
+*  $Revision: 1.43 $
 */
 
 #include "config.h"
@@ -41,6 +41,7 @@
 #include "util_mem.h"
 #include "utils.h"
 #include "vnum.h"
+#include "timers.h"
 
 #define STATE(d) ((d)->connected)
 
@@ -230,10 +231,10 @@ void command_interpreter(struct char_data *ch, char *argument, int expand)
 	{
 	    send_to_char("Arglebargle, glop-glyf!?!\n\r", ch);
 	}
-	else if ((IS_AFFECTED(ch, AFF_PARALYSIS)) &&
-		 (cmd->minimum_position > POSITION_STUNNED))
+	else if(ch->timers[CRAFT_TIMER] &&
+		!IS_SET(cmd->minimum_position, whActing))
 	{
-	    send_to_char(" You are paralyzed, you can't do much of anything!\n\r", ch);
+	    send_to_char("One thing at a time kimosabe\n\r", ch);
 	}
 	else if(!IS_SET(cmd->minimum_position, 1 << GET_POS(ch)))
 	{
@@ -245,12 +246,16 @@ void command_interpreter(struct char_data *ch, char *argument, int expand)
 	    case POSITION_INCAP:
 	    case POSITION_MORTALLYW:
 		send_to_char(
-			     "You are in a pretty bad shape, unable to do anything!\n\r", ch);
+"You are in a pretty bad shape, unable to do anything!\n\r", ch);
 		break;
 		
 	    case POSITION_STUNNED:
-		send_to_char(
-			     "All you can do right now, is think about the stars!\n\r", ch);
+		if (IS_AFFECTED(ch, AFF_PARALYSIS))
+		    send_to_char(
+"You are paralyzed, you can't do much of anything!\n\r", ch);
+		else
+		    send_to_char(
+"All you can do right now, is think about the stars!\n\r", ch);
 		break;
 	    case POSITION_SLEEPING:
 		send_to_char("In your dreams, or what?\n\r", ch);

@@ -3,9 +3,9 @@
  *  Usage : Movement commands, close/open & lock/unlock doors.             *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: dwb $
-*  $Date: 1996/05/09 08:09:07 $
-*  $Revision: 1.30 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:25 $
+*  $Revision: 1.29 $
  ************************************************************************* */
 
 #include "config.h"
@@ -427,7 +427,7 @@ void MoveGroup( struct char_data *ch, int dir)
 		if (was_in == k->follower->in_room &&
 		    GET_POS(k->follower) >= POSITION_STANDING &&
 		    !k->follower->fighting &&
-		    !IS_SET(k->follower->mob_act, ACT_CONCENTRATE))
+		    !IS_SET(k->follower->mob_act, ACT_IMMOBILE))
 		{
                     hide_test(k->follower, 0);
 		    act("You follow $N.", FALSE, k->follower, 0, ch, TO_CHAR);

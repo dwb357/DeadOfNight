@@ -1,9 +1,9 @@
 /*
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1996/05/09 08:09:10 $
-*  $Revision: 1.21 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:39 $
+*  $Revision: 1.20 $
  */
 
 #include "config.h"
@@ -928,7 +928,11 @@ struct spell_info spell_list[] =
       0, 0,
       TAR_SKILL,
       { 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}},    
-	      
+
+    { "valor", SONG_VALOR, 12, WHILE_STANDING, 2,
+	  cast_valor, 0, 0,
+	  TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
+	  { 0, 0, 0, 0, 0, 0, 0, 0, 0 }},
     { NULL }
 };
 

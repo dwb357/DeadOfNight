@@ -2,8 +2,8 @@
 #define SPELL_PROCS_H
 
 /*
-*  $Author: dwb $
-*  $Date: 1996/04/23 03:52:40 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:38 $
 *  $Revision: 1.5 $
 */
 
@@ -17,13 +17,6 @@ void cast_poly_self(byte level, struct char_data* ch, char* arg, int type,
                      struct char_data* vict, struct obj_data* tar_obj); \
     void spell_##name(byte level, struct char_data* ch, int type, \
                       struct char_data* vict, struct obj_data* obj); 
-
-MAKE_SPELL(ward_fire)
-MAKE_SPELL(ward_cold)
-MAKE_SPELL(ward_elec)
-MAKE_SPELL(ward_energy)
-MAKE_SPELL(ward_acid)
-MAKE_SPELL(stone_fist)
 
 MAKE_SPELL(acid_blast)
 MAKE_SPELL(acid_breath)
@@ -86,10 +79,9 @@ MAKE_SPELL(golem)
 MAKE_SPELL(goodberry)
 MAKE_SPELL(harmful_touch)
 MAKE_SPELL(heal)
-MAKE_SPELL(holy_veil)
-MAKE_SPELL(regen)
 MAKE_SPELL(heat_metal)
 MAKE_SPELL(heroes_feast)
+MAKE_SPELL(holy_veil)
 MAKE_SPELL(ice_storm)
 MAKE_SPELL(identify)
 MAKE_SPELL(implode)
@@ -116,6 +108,7 @@ MAKE_SPELL(poison_gas_breath)
 MAKE_SPELL(possession)
 MAKE_SPELL(recall_group)
 MAKE_SPELL(refresh)
+MAKE_SPELL(regen)
 MAKE_SPELL(remove_curse)
 MAKE_SPELL(remove_paralysis)
 MAKE_SPELL(remove_poison)
@@ -128,6 +121,7 @@ MAKE_SPELL(sense_life)
 MAKE_SPELL(shield)
 MAKE_SPELL(shocking_grasp)
 MAKE_SPELL(sleep)
+MAKE_SPELL(stone_fist)
 MAKE_SPELL(stone_skin)
 MAKE_SPELL(strength)
 MAKE_SPELL(succor)
@@ -139,9 +133,15 @@ MAKE_SPELL(tree)
 MAKE_SPELL(true_seeing)
 MAKE_SPELL(true_seeing_group)
 MAKE_SPELL(turn)
+MAKE_SPELL(valor)
 MAKE_SPELL(vampyric_touch)
 MAKE_SPELL(vine)
 MAKE_SPELL(waindwalk)
+MAKE_SPELL(ward_acid)
+MAKE_SPELL(ward_cold)
+MAKE_SPELL(ward_elec)
+MAKE_SPELL(ward_energy)
+MAKE_SPELL(ward_fire)
 MAKE_SPELL(water_breath)
 MAKE_SPELL(waterbreath_group)
 MAKE_SPELL(weakness)

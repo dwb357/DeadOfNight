@@ -2,8 +2,8 @@
 #define ACT_H
 
 /*
-*  $Author: dwb $
-*  $Date: 1996/05/09 08:09:05 $
+*  $Author: egreen $
+*  $Date: 1996/05/17 20:34:24 $
 *  $Revision: 1.15 $
 */
 
@@ -13,6 +13,7 @@ void trans_affects(struct char_data *from, struct char_data *to);
 void stop_all_followers(struct char_data *ch);
 void hide_test(struct char_data *ch, int cmd);
 
+void do_abort(struct char_data *ch, char *arg, int cmd);
 void do_action(struct char_data *ch, char *arg, int cmd);
 void do_adrenalize(struct char_data *ch, char *arg, int cmd);
 void do_advance(struct char_data *ch, char *arg, int cmd);
@@ -220,6 +221,7 @@ void do_sit(struct char_data *ch, char *argument, int cmd);
 void do_sleep(struct char_data *ch, char *argument, int cmd);
 void do_sneak(struct char_data *ch, char *arg, int cmd);
 void do_snoop(struct char_data *ch, char *argument, int cmd);
+void do_songs(struct char_data *ch, char *argument, int cmd);
 void do_spell_shield(struct char_data *ch, char *arg, int cmd);
 void do_spells(struct char_data *ch, char *arg, int cmd); /* jdb 11-6 */
 void do_split(struct char_data *ch, char *arg, int cmd);

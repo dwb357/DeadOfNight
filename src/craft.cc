@@ -22,7 +22,8 @@ void craft_proc(event_t* e, long now)
 	if(ch)
 	{
 	    ch->timers[CRAFT_TIMER] = 0;
-	    REMOVE_BIT(ch->mob_act, ACT_CONCENTRATE);
+	    REMOVE_BIT(ch->mob_act, ACT_INTERRUPTIBLE);
+	    REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
 	}
 	event_free(e);
 	return;
@@ -96,7 +97,8 @@ void start_craft(craft_event*	event,
 	act(stage->start_to_room, TRUE, ch, 0, 0, TO_ROOM);
     
     WAIT_STATE(ch, stage->duration + 1);
-    SET_BIT(ch->mob_act, ACT_CONCENTRATE);
+    SET_BIT(ch->mob_act, ACT_IMMOBILE);
+    SET_BIT(ch->mob_act, ACT_INTERRUPTIBLE);
     event_queue_pulse((event_t*) event, next_pulse(stage->duration),
 		      craft_proc, NULL);
 }
