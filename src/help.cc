@@ -226,7 +226,7 @@ void do_help(COMMAND_ARGS) {
   char buf[MAX_STRING_LENGTH];
   char arg[MAX_STRING_LENGTH];
   
-  int exact_match = 0;
+  bool exact_match = false;
   int num_partial = 0;
 
   if( !ch->desc )
@@ -249,15 +249,15 @@ void do_help(COMMAND_ARGS) {
 
   arg[u] = '\0';
 
-  help_data* exact = new help_data();
+  help_data* exact = NULL;
   vector <help_data*> partials;
   exact->FindHelpEntry( arg, exact , partials );
 
-  exact_match = exact->keywordCount();
+  exact_match = (exact != NULL);
   num_partial = partials.size();
 
   vector <help_data*> trusted;
-  if( exact_match > 0 ) 
+  if( exact_match ) 
     if( exact->minTrust() <= GET_TRUST(ch) )
       trusted.push_back(exact);
 
@@ -354,7 +354,7 @@ void help_data::display_help( char_data *ch ) {
 /*
  * Duration
  */
-  if( strlen( getDamage().c_str() ) != 0 ) {
+  if( strlen( getDuration().c_str() ) != 0 ) {
     sb.append("Duration:\t");
     sb.append(getDuration().c_str() );
     sb.append("\n\r");
