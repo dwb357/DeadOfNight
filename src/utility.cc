@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: sedmonds $							  *
-*  $Date: 2001/11/24 10:03:01 $						  *
-*  $Revision: 1.160 $							  *
+*  $Author: smith $							  *
+*  $Date: 2001/11/24 11:15:14 $						  *
+*  $Revision: 1.161 $							  *
 ************************************************************************* */
 
 #include "config.h"
@@ -2280,7 +2280,7 @@ int travel_check(char_data* ch, char_data* vict)
 {
     room_data* rp;
 
-    if( CAN_SEE( ch, vict ) || GET_TRUST( ch ) < GET_TRUST( vict ) )
+    if( !CAN_SEE( ch, vict ) || GET_TRUST( ch ) < GET_TRUST( vict ) )
 	return 0;
 
     if(!(rp = real_roomp(ch->in_room)) ||
