@@ -2115,6 +2115,26 @@ minor magic.
 See also: PRACTICE, GAIN, ATTRIBUTES, RESTRCITIONS, LEVELS,
                    CAST, SPELLS, RULES, ATTACKS
 #
+"SHIFT"
+
+Class:    shapeshifter
+Level:    8
+Mana:     20+10/hr
+Syntax:   shift <corpse name || target name>
+Duration: type "return" to return to normal state
+
+  This is the main skill of the shapeshifter. Given a target, the
+shifter can assume the form of the creature by absorbing and thereby
+genetically sampling the corpse. The shifter inherits the physical
+properties of the creature such as attribues, number of attacks, and
+any special affects, but not the skills or abilities of that creature.
+
+*note* The shifter retains his normal hp/mana/move while shifted.
+       Also, the shifter is limited by his level as to what he may
+       shift into.
+
+See also: ATTRIBUTES
+#
 "SHAPESHIFTER" "SHIFTER"
 
   Shapeshifters are shrouded in mystery. An offshoot of ancient mages,
@@ -4992,26 +5012,6 @@ Duration: type "return" to return to normal state
   The shapeshifter can enter a hibernative state in which physical
 recovery is very rapid. While in this state, the shifter can do very
 little but wait and regenerate.
-#
-"SHIFT"
-
-Class:    shapeshifter
-Level:    8
-Mana:     20+10/hr
-Syntax:   shift <corpse name || target name>
-Duration: type "return" to return to normal state
-
-  This is the main skill of the shapeshifter. Given a target, the
-shifter can assume the form of the creature by absorbing and thereby
-genetically sampling the corpse. The shifter inherits the physical
-properties of the creature such as attribues, number of attacks, and
-any special affects, but not the skills or abilities of that creature.
-
-*note* The shifter retains his normal hp/mana/move while shifted.
-       Also, the shifter is limited by his level as to what he may
-       shift into.
-
-See also: ATTRIBUTES
 #
 "DEATH"
 
