@@ -899,7 +899,7 @@ A large cabinet with an intricate keyhole.
 ~
 use~
 15 0 0 0
-50 0 0 0
+50 13 10416 0
 100 0 0
 #10416
 small cabinet key~
@@ -922,11 +922,9 @@ use~
 15 15 0 0
 4 150000 150000
 A
-2 1
+2 3
 A
 33 20
-A
-29 198
 L
 60
 #10418
@@ -936,7 +934,7 @@ A large pile of gold.
 ~
 use~
 20 0 1 0
-200000 0 0 0
+20000 0 0 0
 0 0 0
 #10419
 sword of asha~
@@ -952,7 +950,7 @@ A
 A
 2 2
 A
-29 81
+46 1
 L
 75
 #10420
@@ -999,7 +997,7 @@ A
 A
 12 35
 A
-50 3
+50 2
 L
 80
 #10423
@@ -1009,12 +1007,12 @@ You see a small wand vibrating rapidly.
 ~
 use~
 3 33554432 16385 0
-40 198 9 9
-2 45667 45667
+198 3 3 9
+2 45667 -1
 A
 2 2
 L
-30
+60
 #10424
 potion of salvation~
 potion~
@@ -1022,7 +1020,7 @@ You see a small green and gold speckled potion.
 ~
 use~
 10 33554432 16385 0
-35 56 100 39
+45 56 100 39
 2 100000 100000
 L
 20
@@ -1033,7 +1031,7 @@ You see a small rod. It has crests and jewels imbedded in its side.
 ~
 use~
 4 33554432 16385 0
-41 36 5 5
+30 5 5 5
 8 155000 155000
 A
 9 10
@@ -1072,7 +1070,7 @@ You see a small rusty knife.
 ~
 use~
 5 33554433 24577 134217876
-0 5 7 11
+0 5 6 11
 9 150000 150000
 A
 1 1
@@ -1094,7 +1092,7 @@ A
 A
 12 30
 A
-29 56
+29 4
 L
 71
 #10429
@@ -1131,9 +1129,9 @@ use~
 A
 36 20
 A
-14 50
+14 30
 A
-29 195
+40 3
 L
 70
 #ZONE
@@ -1144,16 +1142,17 @@ Achuindoun~
 M 0     10418     2     10428    zombie
 M 0     10427     2     10415    altar boy
 M 0     10419     1     10431    high priest
-E 1     10427     1     17    rusty knife
-E 2     10422     1     3    amulet
+E 1     10427     0     17    rusty knife
+E 2     10422     0     3    amulet
 M 0     10422     2     10434    captain
 M 0     10423     2     10433    sergeant
 O 0     10415     1     10431    cabinet
-P 1     10424     2     10415    potion
-P 2     10423     1     10415    wand
-P 3     10425     1     10415    staff
+P 1     10424     0     10415    potion
+L 0 10423 5
+P 2     10423     0     10415    wand
+P 3     10425     0     10415    staff
 M 0     10416     1     10426    sergeant
-E 1     10420     1     17    sword
+E 1     10420     0     17    sword
 M 0     10424     1     10418    captain
 M 0     10422     2     10417    captain
 M 0     10433     3     10418    recruit
@@ -1161,29 +1160,29 @@ M 0     10423     2     10418    sergeant
 M 0     10423     1     10432    sergeant
 M 0     10417     1     10424    priest
 M 0     10422     1     10426    captain
-E 1     10420     1     17    sword
+E 1     10420     0     17    sword
 M 0     10416     2     10441    sergeant
-E 1     10420     1     17    sword
+E 1     10420     0     17    sword
 M 0     10416     1     10420    sergeant
-E 1     10420     1     17    sword
+E 1     10420     0     17    sword
 M 0     10422     1     10435    captain
 M 0     10422     1     10419    captain
-E 1     10420     1     17    sword
+E 1     10420     0     17    sword
 M 0     10425     1     10428    zombie
 M 0     10416     1     10418    sergeant
 M 0     10425     2     10428    zombie
 M 0     10418     2     10428    zombie
 M 0     10426     1     10421    COOK
-E 1     10421     1     17    PARING KNIFE
+E 1     10421     0     17    PARING KNIFE
 O 0     10424     4     10443    PEAR
 O 0     10418     2     10437    gold
-O 0     10426     1     10437    GOGGLES
+O 0     10426     0     10437    GOGGLES
 M 0     10431     1     10416    Temple Guard
-G 1     10426     1
+G 1     10426     0
 M 0     10415     1     10440    asha
-G 1     10417     1          boots
-E 2     10431     1     18    shield
-E 3     10419     1     17    sword_asha
+G 1     10417     0          boots
+E 2     10431     0     18    shield
+E 3     10419     0     17    sword_asha
 M 0     10420     1     10423    receptionist
 D 0 10423 1 1
 D 0 10423 3 1
