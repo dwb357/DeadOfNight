@@ -1,11 +1,11 @@
 #MOBILES
 #4850
-body builder str dm~
-a body builder~
-A body builder is here, ready to to pump you up.
+bodybuilder body builder~
+a bodybuilder~
+A bodybuilder is here, ready to pump you up.
 ~
 This guy looks strong enough to wrestle with dragons.  Perhaps he will
-share the secrets of his strength with you... for the right price of
+share the secrets of his strength with you... for the right price, of
 course.
 ~
 2049 0 0 A 4
@@ -22,12 +22,11 @@ F
 ~
 #4851
 balrog~
-the Balrog~
-The Balrog stands here, ready to clean his claws on your corpse!
+the balrog~
+The balrog stands here, ready to clean his claws on your corpse!
 ~
-He is a huge, bat-like creature with fire in his eyes, and a nasty
-looking blade in his hand.  Black from head to toe, he stands about 20
-feet tall.
+He is a huge, bat-like creature with fire in his eyes and a nasty looking
+blade in his hand.  Black from head to toe, he stands about 20 feet tall.
 ~
 32806 134217728 -1000 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -47,7 +46,7 @@ a cloud giant citizen~
 A cloud giant citizen stands here, enjoying the weather.
 ~
 He is 20 feet tall and wearing only a giant toga and sandals for
-clothing. He probably could crush you with his bare hands.
+clothing.  He probably could crush you with his bare hands.
 ~
 196 0 -500 A 1
 15 6 6 15d8+123 2d8+6
@@ -64,7 +63,7 @@ cloud giantess~
 a cloud giantess~
 A cloud giantess is standing here, looking like a whole lot of woman.
 ~
-She is built like a cross between a center-fold model and a mountain.
+She is built like a cross between a centerfold model and a mountain.
 ~
 196 0 -500 A 1
 15 6 6 15d8+123 2d8+6
@@ -140,7 +139,7 @@ F
 #4857
 elmorn cloud mage~
 Elmorn the cloud mage~
-Elmorn, ancient arch mage of the sky, stands here chanting something.
+Elmorn, ancient arch-mage of the sky, stands here chanting something.
 ~
 He looks older than time itself, and has had countless opportunities to
 strengthen himself magically.
@@ -182,8 +181,8 @@ butcher cloud giant~
 the cloud giant butcher~
 Your eyes take in the biggest butcher they have ever seen.
 ~
-He is covered with blood and doesn't seem to care if he has to add a
-little of yours right on top.
+He is covered with blood and doesn't seem to care if he adds a little of
+yours right on top.
 ~
 6 0 -500 A 1
 18 3 3 18d8+190 2d8+9
@@ -201,7 +200,7 @@ Hurk~
 Hurk the cloud giant wonders what you think of his cafe.
 ~
 He is about 19 feet tall, and he is wearing an apron that says "Ask me
-about our stewed elf specialty".
+about our stewed elf specialty."
 ~
 6 0 -500 A 1
 18 3 3 18d8+190 2d8+9
@@ -253,7 +252,7 @@ smarl cloud giant~
 Smarl~
 Smarl the cloud giant is here, hawking his wares.
 ~
-He is well dressed and well groomed, and you didn't think they even made
+He is well dressed and well groomed - and you didn't think they even made
 shirts in XXXXXXXXXXXXL sizes!  He is considerably larger than some of
 the other cloud giants, leading you to suspect that he might have just a
 smidgen of royal blood.
@@ -294,8 +293,7 @@ Kronos the titan is sitting here, thinking how puny cloud giants seem.
 ~
 In all of your life, you never dreamed that a man could be so huge!! 
 Kronos is 30 feet tall if he is an inch, and his physique is the picture
-of muscular perfection.  His eyes are a cold gray, and give you the
-shivers.
+of muscular perfection.  His eyes are a cold gray.
 ~
 39 0 -500 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -311,8 +309,8 @@ F
 ~
 #4866
 gorn giant cloud king~
-Gorn the cloud giant King~
-Gorn, King of the cloud giants, sits comfortably on his throne.
+Gorn the cloud giant king~
+Gorn, king of the cloud giants, sits comfortably on his throne.
 ~
 Gorn is larger than many of his subjects.  On his throne as much because
 of his might as because of his heritage, Gorn commands the respect of all
@@ -374,7 +372,7 @@ F
 
 ~
 #4869
-master garuk wyvernmaster cloud giant~
+master garuk giant~
 WyvernMaster Garuk~
 WyvernMaster Garuk lies here, dreaming of his charges.
 ~
@@ -471,7 +469,7 @@ F
 #OBJECTS
 #4850
 light black orb~
-the Black Light~
+the black light~
 A black orb lies on the floor giving off a strange glow.
 ~
 ~
@@ -484,7 +482,7 @@ A
 3 -1
 #4851
 demon blade~
-the Demon Blade~
+the demon blade~
 You see a blade with demons dancing around it lying in front of you!
 ~
 ~
@@ -576,7 +574,7 @@ L
 #4858
 skyblade sky blade~
 the Skyblade~
-Skyblade has been abandoned here.
+The Skyblade has been abandoned here.
 ~
 ~
 5 65 8193 536870912
@@ -606,7 +604,7 @@ L
 #4860
 wyvern hide skirt~
 a skirt of wyvern hide~
-A pile of well-cured hide.
+A pile of well-cured hide lies on the ground.
 ~
 ~
 9 0 33 0
@@ -630,7 +628,7 @@ A chaotic key lies here.
 #4862
 key giant~
 a giant key~
-A giant key lies here
+A giant key lies here.
 ~
 ~
 18 0 1 0
@@ -654,11 +652,10 @@ L
 #ROOMS
 #4850
 A Giant Stairway~
-  You stand on an enormous stairway hewn out of the side of the
-mountain by ancient laborers.  Usage and weather have worn the steps
-to perilous slipperiness over the ages.  Craning your neck upward, all
-you can see is a vertical wall of rock leading up through a horizontal
-one of clouds. 
+  You stand on an enormous stairway hewn out of the side of the mountain
+by ancient laborers.  Use and weather have worn the steps to perilous
+slipperiness over the ages.  Craning your neck upward, all you can see is
+a vertical wall of rock leading up into the clouds. 
 ~
 25 0 5
 D4
@@ -672,11 +669,10 @@ D5
 S
 #4851
 A Giant Stairway~
-  You stand on an enormous stairway hewn out of the side of the
-mountain by ancient laborers.  Usage and weather have worn the steps
-to perilous slipperiness over the ages.  Craning your neck upward, all
-you can see is a vertical wall of rock leading up through a horizontal
-one of clouds. 
+  You stand on an enormous stairway hewn out of the side of the mountain
+by ancient laborers.  Use and weather have worn the steps to perilous
+slipperiness over the ages.  Craning your neck upward, all you can see is
+a vertical wall of rock leading up into the clouds. 
 ~
 25 0 5
 D4
@@ -690,11 +686,10 @@ D5
 S
 #4852
 A Giant Stairway~
-  You stand on an enormous stairway hewn out of the side of the
-mountain by ancient laborers.  Usage and weather have worn the steps
-to perilous slipperiness over the ages.  Craning your neck upward, all
-you can see is a vertical wall of rock leading up through a horizontal
-one of clouds. 
+  You stand on an enormous stairway hewn out of the side of the mountain
+by ancient laborers.  Use and weather have worn the steps to perilous
+slipperiness over the ages.  Craning your neck upward, all you can see is
+a vertical wall of rock leading up into the clouds. 
 ~
 25 0 5
 D4
@@ -709,8 +704,8 @@ S
 #4853
 In the Clouds~
   Your vision is obscured by the clouds all around you.  This stairway
-is the first one you ever climbed all the way to the sky!  Only time
-will tell what lays beyond the clouds, but it is sure to be exciting. 
+seems to lead all the way into the sky!  Only time will tell what lays
+beyond the clouds, but it is sure to be exciting. 
 ~
 25 0 1
 D4
@@ -725,11 +720,11 @@ S
 #4857
 In the Clouds~
   The visibility here is really terrible due to the fact that you are
-stuck in the clouds-- half way between day and night near the top of
-the world.  A stairway beneath your feet seems to continue both up
-and down. Stray beams of light pierce the dimness from above every
-few minutes, leading you to believe that you are near the upper limit
-of this cloud bank. 
+stuck in the clouds - half way between day and night near the top of the
+world.  A stairway beneath your feet seems to continue both up and down.
+Stray beams of light pierce the dimness from above every few minutes,
+leading you to believe that you are near the upper limit of this
+cloudbank. 
 ~
 25 0 2
 D4
@@ -744,9 +739,9 @@ S
 #4858
 Above the Clouds~
   You are unclear as to whether you stand on a cloud, or on some very
-high peak that is merely covered by cloudy mists.  The stairway below
-is impossible to locate because of the fog, but a path leads along
-the top of the clouds to the west. 
+high peak that is merely covered by cloudy mists.  The stairway below is
+impossible to locate because of the fog, but a path leads along the top
+of the clouds to the west. 
 ~
 25 0 1
 D3
@@ -756,11 +751,10 @@ D3
 S
 #4859
 A Cloudy Path~
-  Curiously enough, the impression that you are standing atop actual
-clouds does not seem to be fading.  Perhaps some freak of science
-allows clouds to support weight in this strange land.  Warm sunlight
-is always on your face, since there are never clouds above you.
-The path continues both to the east and west. 
+  Curiously enough, it appears that you are standing atop actual clouds. 
+Perhaps some freak of science allows clouds to support weight in this
+strange land.  Warm sunlight is always on your face, since there are
+never clouds above you.  The path continues both to the east and west. 
 ~
 25 0 1
 D1
@@ -774,11 +768,10 @@ D3
 S
 #4860
 A Cloudy Path~
-  Your cloudy path seems to be approaching an intersection.  Just to
-the west, you spy a fork in the walkway.  Distant sounds of hustle
-and bustle begin to reach your ears, leading you to suspect that you
-are also nearing some sort of settlement.  A brisk wind whips your
-clothing around you. 
+  Your cloudy path seems to be approaching an intersection.  Just to the
+west, you spy a fork in the walkway.  Distant sounds of hustle and bustle
+begin to reach your ears, leading you to suspect that you are also
+nearing some sort of settlement.  A brisk wind whips around you. 
 ~
 25 0 1
 D1
@@ -792,12 +785,12 @@ D3
 S
 #4861
 A Fork in the Cloudy Path~
-  Three options are available to you in terms of direction of
-travel. East and west forks of the path here seem to be relatively
-small and rarely used branches, but immediately to your north is a
-magnificent gateway, rising proudly up over he clouds.  You can see
-in the distance now many of the people who were making the noises
-you detected-- errr the giants who were making the noise that is. 
+  Three options are available to you in terms of direction of travel. 
+The east and west forks of the path seem to be relatively small and
+rarely used branches, but immediately to your north is a magnificent
+gateway, rising proudly up over he clouds.  You can see in the distance
+now many of the people responsible for the distant noises - errr... the
+giants who were making the noise, that is. 
 ~
 25 0 1
 D0
@@ -815,11 +808,11 @@ D3
 S
 #4862
 Western Cloudy Path~
-  Out here on the western portion of the path, the elements seem
-to be less in check.  A strong wind whips about you, chilling you
-to the bone despite the constant bombardment by the sun's rays.
-The incessant gusting of the wind kicks up furls of mist and obscures
-to a degree the path, which runs both east and west here. 
+  Out here on the western portion of the path, the elements seem to be
+less in check.  A strong wind whips about you, chilling you to the bone
+despite the constant bombardment by the sun's rays.  The incessant
+gusting of the wind kicks up furls of mist and obscures to a degree the
+path, which runs both east and west. 
 ~
 25 0 2
 D1
@@ -833,11 +826,11 @@ D3
 S
 #4863
 Western Cloudy Path~
-  The swirling mist of clouds makes it impossible to see any farther
-than right in front of you, and you are frequently knocked to your
-knees by frightful gusts of wind.  The light of the sun is scarcely
-visible due to the pushing around of fogs by the breeze.  You think
-you can just make out a trail that continues yet west and east. 
+  The swirling mist of clouds makes it impossible to see any farther than
+right in front of you, and you are frequently knocked about by frightful
+gusts of wind.  The light of the sun is scarcely visible due to the
+pushing around of fogs by the breeze.  You think you can just make out a
+trail that continues west and east. 
 ~
 25 0 2
 D1
@@ -851,13 +844,13 @@ D3
 S
 #4864
 End of Navigable Path~
-  The rushing about of wind here has reached a fever pitch, and
-travel any farther west seems suicidal.  It is nearly impossible to
-hear yourself think, let alone anything else, due to the screaming
-torrents of misty wind.  A solid of some sort seems visible to the
-north, with an entryway carved out of it.  Perhaps respite from the
-weather can be found there.  The path can be followed back east, but
-you think it would be a bad idea to take it any farther west. 
+  The rushing about of wind here has reached a fever pitch, and travel
+any farther west seems suicidal.  It is nearly impossible to hear
+yourself think, let alone anything else, due to the screaming torrents of
+misty wind.  A solid of some sort seems visible to the north, with an
+entryway carved out of it.  Perhaps respite from the weather can be found
+there.  The path can be followed back east, but you think it would be a
+bad idea to take it any farther west. 
 ~
 25 0 2
 D0
@@ -881,13 +874,13 @@ Turbulence~
 S
 #4866
 Home of Elmorn the Cloud Mage~
-  Sure enough, this small room seems to be carved out of a mountain
-that protrudes above the clouds.  The winds outside are fierce, but
-they seem unable to affect you in here.  The walls are adorned with
-all manner of interesting artifacts from strange lands far and near.
-A desk in the corner is littered with various manuscripts, and charred
-spots here and there on the floor lead you to suspect that more than
-a few magic experiments have been carried out in this chamber. 
+  Sure enough, this small room seems to be carved out of a mountain that
+protrudes above the clouds.  The winds outside are fierce, but they seem
+unable to affect you in here.  The walls are adorned with all manner of
+interesting artifacts from strange lands far and near.  A desk in the
+corner is littered with various manuscripts, and charred spots here and
+there on the floor lead you to suspect that more than a few magic
+experiments have been carried out in this chamber. 
 ~
 25 8 0
 D2
@@ -897,14 +890,14 @@ D2
 S
 #4867
 Gateway to Cloud City~
-  This magnificent arch rises at least three dozen paces into the
-sky, and is fashioned of stone blocks larger than any horse you have
-seen could pull.  The clouds underfoot from here north seem to take
-on a compressed nature, as if some powerful magic forced them to
-imitate hardwood.  Only once in a while do you see a stray wisp of
-cloudy matter refusing to lie flat.  North through the gateway, you
-spy a city built on a huge scale: Giant figures stroll the boulevards,
-taking steps longer than you are tall. 
+  This magnificent arch rises at least three dozen paces into the sky,
+and is fashioned of stone blocks too large to be pulled by any horse you
+have ever seen.  The clouds underfoot from here north seem to take on a
+compressed nature, as if some powerful magic forced them to imitate
+hardwood.  Only once in a while do you see a stray wisp of cloudy matter
+refusing to lie flat.  North through the gateway, you spy a city built on
+a huge scale.  Giant figures stroll the boulevards, taking steps longer
+than you are tall. 
 ~
 25 0 1
 D0
@@ -918,12 +911,12 @@ D2
 S
 #4868
 Inside the Gate~
-  You now stand inside the Great Gate in the Clouds, and before you
-stretches out the city in the clouds.  A huge town square dominates
-the scene immediately to the north, with busy cloud giants rushing
-about their daily business.  The warm feel of sunshine on your face
-is a pleasure, and the brisk air up here feels cleaner than any other
-you have breathed. 
+  You now stand inside the great gate in the clouds, and before you
+stretches out the city in the clouds.  A huge town square dominates the
+scene immediately to the north, with busy cloud giants rushing about
+their daily business.  The warm feel of sunshine on your face is a
+pleasure, and the brisk air up here feels cleaner than any other you have
+breathed. 
 ~
 25 0 1
 D0
@@ -937,11 +930,11 @@ D2
 S
 #4869
 Town Square~
-  You are on the southern edge of this hub of giant activity.  All of
-the benches and doorways are scaled to a size that far exceeds yours,
-so you find yourself constantly craning your neck upwards.  You keep
-half expecting the ground to shake every time a giant walks anywhere,
-but this cloud-ground seems surprisingly firm. 
+  You are on the southern edge of this hub of giant activity.  All of the
+benches and doorways are scaled to a size that far exceeds yours, so you
+find yourself constantly craning your neck upwards.  You keep half
+expecting the ground to shake every time a giant walks anywhere, but this
+cloud-ground seems surprisingly firm. 
 ~
 25 0 1
 D0
@@ -963,10 +956,10 @@ D3
 S
 #4870
 Town Square~
-  This is the very heart of the cloud city.  Streets lead off away
-from the square in each of the cardinal directions.  The common areas
-of the city seem to be to the east and west, with the fortress of
-the king off to the north.  Not far to the south is the Great Gate. 
+  This is the very heart of the cloud city.  Streets lead off away from
+the square in each of the cardinal directions.  The common areas of the
+city seem to be to the east and west, with the fortress of the king off
+to the north.  Not far to the south is the great gate. 
 ~
 25 0 1
 D0
@@ -988,12 +981,11 @@ D3
 S
 #4871
 Town Square~
-  You are now standing on the northern edge of the square.
-The "uptown" section of cloud city is just north of here, and the
-central fountain is south.  The magnificent fortress of Gorn, king
-of the cloud giants, is visible well to the north.  With no grass of
-any kind growing here, you wonder what these people find to eat...
-humans, maybe? 
+  You are now standing on the northern edge of the square.  The "uptown"
+section of cloud city is just north of here, and the central fountain is
+south.  The magnificent fortress of the king of the cloud giants is
+visible well to the north.  With no vegetation of any kind growing here,
+you wonder what these people find to eat... people, maybe? 
 ~
 25 0 1
 D0
@@ -1017,9 +1009,9 @@ S
 Uptown Cloud City~
   This north-south street runs through the more elite section of the
 city.  The buildings here are of a slightly more intricate workmanship,
-and the giants you pass on the street seem a little better dressed
-than elsewhere.  Just south of here is the town square, and snobby
-giantshops have their wares for sale to the east and west. 
+and the giants you pass on the street seem a little better dressed than
+elsewhere.  Just south of here is the town square, and snobby giant shops
+have their wares for sale to the east and west. 
 ~
 25 0 1
 D0
@@ -1041,11 +1033,11 @@ D3
 S
 #4873
 Uptown Cloud City~
-  Here in upper cloud city, the buildings are all of white marble,
-with sides scrubbed clean daily by peons from the lesser classes.
-Not too much farther north, you spot the walls of the castle of Gorn,
-the king. To the east and west of here are open doorways leading into
-dwellings of well-to-do giants. 
+  Here in upper cloud city, the buildings are all of white marble, with
+sides scrubbed clean daily by peons from the lesser classes.  Not too
+much farther north, you spot the walls of the castle of Gorn, the king.
+To the east and west are open doorways leading into dwellings of
+well-to-do giants. 
 ~
 25 0 1
 D0
@@ -1067,11 +1059,11 @@ D3
 S
 #4874
 The North End of Town~
-  The street through Uptown ends here before a great walled
-fortress. High overhead, pennons in the black and gold of Gorn flutter
-in the breeze.  A monstrous drawbridge leads north into the castle,
-and it looks to be at least 4 feet thick; you would give roughly a
-0% chance for a ram ever to smash through it. 
+  The street through Uptown ends here before a great walled fortress. 
+High overhead, pennants in the black and gold of Gorn flutter in the
+breeze.  A monstrous drawbridge leads north into the castle, and it looks
+to be at least four feet thick; you would give roughly a 0% chance for a
+ram ever to smash through it. 
 ~
 25 0 1
 D0
@@ -1085,11 +1077,11 @@ D2
 S
 #4875
 West End of Main Street~
-  The road ends abruptly here in a wall of clouds, marking the edge
-of town.  A ladder leads up to a watch tower, presumably put here to
-help the town guard keep an eagle eye on the populace in western cloud
-city. Simple but large dwellings stand both north and south of here.
-The Main Street stretches far off to the east from here. 
+  The road ends abruptly here in a wall of clouds, marking the edge of
+town.  A ladder leads up to a watchtower, presumably put here to help the
+town guard keep an eagle eye on the populace in western cloud city. 
+Simple but large dwellings stand both north and south of here.  The main
+street stretches far off to the east from here. 
 ~
 25 0 1
 D0
@@ -1113,9 +1105,9 @@ S
 West Main Street~
   This road is the backbone of business here in cloud city.  Traffic,
 mostly giants on foot, is fairly heavy here, as everybody runs errands
-back and forth between their homes and shops.  The street runs both
-east and west from here.  To the north is a simple, yet sizeable
-giant-holme, and to the south is the Cloud City Meat Shoppe. 
+back and forth between their homes and shops.  The street runs both east
+and west from here.  To the north is a simple, yet sizeable, giant-holme,
+and to the south is the Cloud City Meat Shoppe. 
 ~
 25 0 1
 D0
@@ -1137,11 +1129,11 @@ D3
 S
 #4877
 West Main Street~
-  This venue runs from Town Square to the east off toward the
-western edge of town, and is the main thoroughfare for Cloud City.
-Like everywhere else in the city, the ground is made out of hard-packed
-clouds.  To the north is Hurk's Cafe, and to the south is a warehouse
-for some local business. 
+  This venue runs from Town Square to the east off toward the western
+edge of town, and is the main thoroughfare for Cloud City.  Like
+everywhere else in the city, the ground is made out of hard-packed
+clouds.  To the north is Hurk's Cafe, and to the south is a warehouse for
+some local business. 
 ~
 25 0 1
 D0
@@ -1163,10 +1155,10 @@ D3
 S
 #4878
 Town Square~
-  From here on the western side of the square, you can see down
-west main street, and also east to the fountain in central town
-square. Every minute or so, a flurry of voices arguing over a price
-or some chore becomes audible over the general bustle of the city. 
+  From here on the western side of the square, you can see down west Main
+Street, and also east to the fountain in the central town square.  Every
+minute or so, a flurry of voices arguing over a price or some chore
+becomes audible over the general bustle of the city. 
 ~
 25 0 1
 D0
@@ -1188,11 +1180,11 @@ D3
 S
 #4879
 Town Square~
-  After being interrupted for town square, Main Street once again
-continues east of here.  This open area serves as a meeting area, and
-as a business center for the city.  Temporary stands are erected and
-put away here on a day-to-day basis for small shops that do not have
-a permanent site of their own. 
+  After being interrupted for the town square, Main Street once again
+continues east of here.  This open area serves as a meeting area and as a
+business center for the city.  Temporary stands are erected and put away
+on a day-to-day basis for small shops that do not have a permanent site
+of their own. 
 ~
 25 0 1
 D0
@@ -1214,11 +1206,11 @@ D3
 S
 #4880
 East Main Street~
-  You stand just east of the Cloud City Town Square.  This is the
-working district of the town, where giants earn an honest living,
-unlike the posh neighborhoods of uptown.  Iktham's delivery service's
-doors are always open to the north, and Smarl the merchant keeps a
-humble shop to the south. 
+  You stand just east of the Cloud City town square.  This is the working
+district of the town, where giants earn an honest living, unlike the posh
+neighborhoods of uptown.  Iktham's Delivery Service's doors are always
+open to the north, and Smarl the merchant keeps a humble shop to the
+south. 
 ~
 25 0 1
 D0
@@ -1240,12 +1232,11 @@ D3
 S
 #4881
 East Main Street~
-  This is a fairly busy east-west stretch of Cloud City's Main
-Street. The ground here, as elsewhere in the city, is composed of
-compressed clouds- or so it seems.  The sky above is as blue as pure
-azure, with not a cloud above you to mar the view.  Just north of you
-is the entrance to a humble, yet immense home.  South of here is the
-Grog Stand. 
+  This is a fairly busy east-west stretch of Cloud City's Main Street.
+The ground here, as elsewhere in the city, is composed of compressed
+clouds - or so it seems.  The sky above is as blue as pure azure, with
+not a cloud above to mar the view.  Just north is the entrance to a
+humble, yet immense home.  South of here is the Grog Stand. 
 ~
 25 0 1
 D0
@@ -1267,11 +1258,11 @@ D3
 S
 #4882
 East End of Main Street~
-  You stand now on the eastern edge of the town, in the shadow of a
-tall watch tower.  A ladder leads up to the tower, but the rungs are
-easily 4 feet apart, making it a difficult climb at best.  Houses for
-the local populace dot the area, and entrances to two of them are
-just north and south of your current position. 
+  You stand now on the eastern edge of the town, in the shadow of a tall
+watchtower.  A ladder leads up to the tower, but the rungs are easily
+four feet apart, making it a difficult climb at best.  Houses for the
+local populace dot the area, and entrances to two of them are just north
+and south of your current position. 
 ~
 25 0 1
 D0
@@ -1295,9 +1286,9 @@ S
 Town Square~
   From here at the northeast corner of the square, you can see the
 posh part of town to the north, and the more functional, down to earth
-(hehehe) portions to the east.  A stairway winds its way up into a
-small room from here, and you think you hear the sounds of someone
-getting smooth-talked up there. 
+(haha) portions to the east.  A stairway winds its way up into a small
+room, and you think you hear the sounds of someone getting smooth-talked
+up there. 
 ~
 25 0 1
 D2
@@ -1315,11 +1306,11 @@ D4
 S
 #4884
 The Chapel~
-  This small cell is finely appointed with tapestries and rugs.
-An altar has been built against the north wall, with a bowl prominently
-displayed and marked, "DONATIONS.  " The smell of incense is strong
-on the air, and you figure that this room serves its purpose well:
-to squeeze appropriate contributions out of pious giant citizens. 
+  This small cell is finely appointed with tapestries and rugs.  An altar
+has been built against the north wall, with a bowl prominently displayed
+and marked, "DONATIONS." The smell of incense is strong on the air, and
+you figure that this room serves its purpose well: to squeeze appropriate
+contributions out of pious giant citizens. 
 ~
 25 8 0
 D5
@@ -1330,10 +1321,10 @@ S
 #4885
 Town Square~
   You are now at the northwestern corner of the Town Square of Cloud
-City.  A large sign here has an arrow pointing up, and is marked
-with the words, "TOWN GUARD STATION.  " A stairwell leads up to a
-small office on stilts, probably the local version of the City Watch.
-A beautiful fountain is visible to the southeast. 
+City.  A large sign here has an arrow pointing up, and is marked with the
+words, "TOWN GUARD STATION."  A stairwell leads up to a small office on
+stilts, probably the local version of the city watch.  A beautiful
+fountain is visible to the southeast. 
 ~
 25 0 1
 D1
@@ -1351,11 +1342,11 @@ D4
 S
 #4886
 Town Square~
-  This seems not only to be the southwestern corner of the square,
-but also the southern edge of the town.  An imposing wall of clouds,
-similar in its odd strength to the ground here, lines the south end
-of the clearing.  Off to the northeast, you can make out the enormous
-yet graceful profile of the fountain. 
+  This seems not only to be the southwestern corner of the square, but
+also the southern edge of the town.  An imposing wall of clouds, similar
+in its odd strength to the ground here, lines the south end of the
+clearing.  Off to the northeast, you can make out the enormous yet
+graceful profile of the fountain. 
 ~
 25 0 1
 D0
@@ -1371,11 +1362,11 @@ S
 Town Square~
   Small stands dot the clearing here and there where migrant merchants
 temporarily set up to hawk their wares.  A massive wall of compressed
-clouds lines the southern edge of the square here-- you guess that
-it is the city wall.  The ground under your feet also seems to be
-made out of compressed clouds, but seems firm enough.  You can tell
-that the center of the square is northwest of here, because in that
-direction you spy a magnificent water fountain. 
+clouds lines the southern edge of the square here - you guess that it is
+the city wall.  The ground under your feet also seems to be made out of
+compressed clouds, but seems firm enough.  You can tell that the center
+of the square is northwest of here, because in that direction you spy a
+magnificent water fountain. 
 ~
 25 0 1
 D0
@@ -1390,11 +1381,11 @@ S
 #4888
 A Giant Holme~
   This is an average-looking dwelling, as giant abodes go.  Large beds
-line the western wall, the northern wall has a sort of built-in WC,
-and the east wall has the usual cooking implements.  The open area
-in the middle seems to be a living and dining space, but has no real
-furniture to speak of.  Clearly this is not the home of any fabulously
-wealthy giant. 
+line the western wall, the northern wall has a sort of built-in WC, and
+the east wall has the usual cooking implements.  The open area in the
+middle seems to be a living and dining space, but has no real furniture
+to speak of.  Clearly this is not the home of any fabulously wealthy
+giant. 
 ~
 25 8 0
 D2
@@ -1405,11 +1396,11 @@ S
 #4889
 A Giant Holme~
   This is an average-looking dwelling, as giant abodes go.  Large beds
-line the western wall, the northern wall has a sort of built-in WC,
-and the east wall has the usual cooking implements.  The open area
-in the middle seems to be a living and dining space, but has no real
-furniture to speak of.  Clearly this is not the home of any fabulously
-wealthy giant. 
+line the western wall, the northern wall has a sort of built-in WC, and
+the east wall has the usual cooking implements.  The open area in the
+middle seems to be a living and dining space, but has no real furniture
+to speak of.  Clearly this is not the home of any fabulously wealthy
+giant. 
 ~
 25 8 0
 D2
@@ -1419,11 +1410,11 @@ D2
 S
 #4890
 Hurk's Cafe~
-  You have entered a lunch/dinner diner for the locals.  Tables here
-are 10 feet off of the floor, and the chairs are easily twice as
-tall as you are.  The tempting smells of cooking grease and red meat
-make your mouth water, until you remember that the meat in question
-probably came from a man or similar creature. 
+  You have entered a lunch/dinner diner for the locals.  Tables here are
+10 feet off of the floor, and the chairs are easily twice as tall as you
+are.  The tempting smells of cooking grease and red meat make your mouth
+water, until you remember that the meat in question probably came from a
+man or similar creature. 
 ~
 25 8 0
 D2
@@ -1434,11 +1425,11 @@ S
 #4891
 A Giant Holme~
   This is an average-looking dwelling, as giant abodes go.  Large beds
-line the western wall, the southern wall has a sort of built-in WC,
-and the east wall has the usual cooking implements.  The open area
-in the middle seems to be a living and dining space, but has no real
-furniture to speak of.  Clearly this is not the home of any fabulously
-wealthy giant. 
+line the western wall, the southern wall has a sort of built-in WC, and
+the east wall has the usual cooking implements.  The open area in the
+middle seems to be a living and dining space, but has no real furniture
+to speak of.  Clearly this is not the home of any fabulously wealthy
+giant. 
 ~
 25 8 0
 D0
@@ -1449,11 +1440,11 @@ S
 #4892
 The Cloud City Meat Shoppe~
   Large meat hooks dangle here and there from the ceiling with morsels of
-meat hanging on them...  the fare ranges from elephant to elf, and you
-could swear that you have seen the guy on hook 14 somewhere before. Blood
-is spattered generously on the floor and walls; apparently cleanliness is
-not a priority when these giants get down to the business of slaughtering
-their food. 
+meat hanging on them... the fare ranges from elephant to elf, and you
+could swear that you have seen the guy on hook 14 somewhere before. 
+Blood is spattered generously on the floor and walls; apparently
+cleanliness is not a priority when these giants get down to the business
+of slaughtering their food. 
 ~
 25 8 0
 D0
@@ -1477,12 +1468,11 @@ D0
 S
 #4894
 Iktham's Delivery Service~
-  Carts and packing materials clutter the floor here.  A counter
-near the front of the store is lined with papers describing rates and
-policies.  You hope that Iktham pays more attention to his packages
-than he does to keeping his shop in order.  Two easily visible signs
-read, "HELP WANTED," and, "OPEN TIL SIX-ISH.  " A doorway leads south
-out onto East Main. 
+  Carts and packing materials clutter the floor.  A counter near the
+front of the store is lined with papers describing rates and policies. 
+You hope that Iktham pays more attention to his packages than he does to
+keeping his shop in order.  Two easily visible signs read, "HELP WANTED,"
+and, "OPEN TIL SIX-ISH." A doorway leads south out onto East Main. 
 ~
 25 8 0
 D2
@@ -1493,11 +1483,11 @@ S
 #4895
 A Giant Holme~
   This is an average-looking dwelling, as giant abodes go.  Large beds
-line the western wall, the northern wall has a sort of built-in WC,
-and the east wall has the usual cooking implements.  The open area
-in the middle seems to be a living and dining space, but has no real
-furniture to speak of.  Clearly this is not the home of any fabulously
-wealthy giant. 
+line the western wall, the northern wall has a sort of built-in WC, and
+the east wall has the usual cooking implements.  The open area in the
+middle seems to be a living and dining space, but has no real furniture
+to speak of.  Clearly this is not the home of any fabulously wealthy
+giant. 
 ~
 25 8 0
 D2
@@ -1508,11 +1498,11 @@ S
 #4896
 A Giant Holme~
   This is an average-looking dwelling, as giant abodes go.  Large beds
-line the western wall, the northern wall has a sort of built-in WC,
-and the east wall has the usual cooking implements.  The open area
-in the middle seems to be a living and dining space, but has no real
-furniture to speak of.  Clearly this is not the home of any fabulously
-wealthy giant. 
+line the western wall, the northern wall has a sort of built-in WC, and
+the east wall has the usual cooking implements.  The open area in the
+middle seems to be a living and dining space, but has no real furniture
+to speak of.  Clearly this is not the home of any fabulously wealthy
+giant. 
 ~
 25 8 0
 D2
@@ -1522,12 +1512,12 @@ D2
 S
 #4897
 Smarl's Shop~
-  A tidy scene greets you as you enter this building.  A variety of
-goods scaled to size for giant consumers have all been neatly stacked
-and labelled.  A desk in the corner has no stray sheets of paper,
-just orderly files and ledgers.  Apparently, Smarl runs a tight
-ship here, not allowing any disorder to creep into his business.
-It seems that humans are not the only ones who can be anal. 
+  A tidy scene greets you as you enter this building.  A variety of goods
+scaled to size for giant consumers have all been neatly stacked and
+labeled.  A desk in the corner has no stray sheets of paper, just orderly
+files and ledgers.  Apparently, Smarl runs a tight ship here, not
+allowing any disorder to creep into his business.  It seems that humans
+are not the only ones who can be anal. 
 ~
 25 8 0
 D0
@@ -1539,10 +1529,9 @@ S
 The Grog Stand~
   Obviously, this is where the local giant population comes to have a
 good time.  A bar runs the length of the southern wall, but it is two
-fathoms high- making it impossible for you to order a decent drink.
-Bar stools big enough to serve as scaffolds stand about the place,
-and card tables are supplied for patrons to enjoy the occasional game
-of chance. 
+fathoms high - making it impossible for you to order a decent drink.  Bar
+stools big enough to serve as scaffolds stand about the place, and card
+tables are supplied for patrons to enjoy the occasional game of chance. 
 ~
 25 8 0
 D0
@@ -1553,11 +1542,11 @@ S
 #4899
 A Giant Holme~
   This is an average-looking dwelling, as giant abodes go.  Large beds
-line the western wall, the southern wall has a sort of built-in WC,
-and the east wall has the usual cooking implements.  The open area
-in the middle seems to be a living and dining space, but has no real
-furniture to speak of.  Clearly this is not the home of any fabulously
-wealthy giant. 
+line the western wall, the southern wall has a sort of built-in WC, and
+the east wall has the usual cooking implements.  The open area in the
+middle seems to be a living and dining space, but has no real furniture
+to speak of.  Clearly this is not the home of any fabulously wealthy
+giant. 
 ~
 25 8 0
 D0
@@ -1567,11 +1556,11 @@ D0
 S
 #4900
 A Fine Holme~
-  This dwelling, although it only comprises one room, is the picture
-of luxury.  Expensive tapestries line the walls, and fine rugs line
-the floor.  The furniture is all built on a giant scale, yet carved
-in pain- staking detail.  Everything is tidily put away, leading you
-to guess that house-servants keep this place in order. 
+  This dwelling, although it only comprises one room, is the picture of
+luxury.  Expensive tapestries line the walls, and fine rugs line the
+floor.  The furniture is all built on a giant scale, yet carved in
+painstaking detail.  Everything is tidily put away, leading you to guess
+that house servants keep this place in order. 
 ~
 25 8 0
 D1
@@ -1580,12 +1569,11 @@ D1
 0 -1 4873
 S
 #4901
-The Jeweller's~
-  This store is lined up and down with heavy-duty glass cases filled
-with gorgeous jewelry.  None of it looks small enough for you to
-wear, but it is beautiful nevertheless.  Theft does not seem to be
-a major worry here, since the display cases appear to be at least 5
-inches thick. 
+The Jeweler's~
+  This store is lined up and down with heavy-duty glass cases filled with
+gorgeous jewelry.  None of it looks small enough for you to wear, but it
+is beautiful nevertheless.  Theft does not seem to be a major worry here,
+since the display cases appear to be at least five inches thick. 
 ~
 25 8 0
 D1
@@ -1595,11 +1583,11 @@ D1
 S
 #4902
 A Fine Holme~
-  This dwelling, although it only comprises one room, is the picture
-of luxury.  Expensive tapestries line the walls, and fine rugs line
-the floor.  The furniture is all built on a giant scale, yet carved
-in pain- staking detail.  Everything is tidily put away, leading you
-to guess that house-servants keep this place in order. 
+  This dwelling, although it only comprises one room, is the picture of
+luxury.  Expensive tapestries line the walls, and fine rugs line the
+floor.  The furniture is all built on a giant scale, yet carved in
+painstaking detail.  Everything is tidily put away, leading you to guess
+that house servants keep this place in order. 
 ~
 25 8 0
 D3
@@ -1610,10 +1598,10 @@ S
 #4903
 The Salon~
   Massive barber chairs and other implements fill this shop, which is
-obviously where the locals get their grooming done.  Enormous bins
-are loaded with all the shavings from giant heads, and high up on a
-shelf, you see a monstrous pair of shears.  The scent of hair tonic
-is powerful here, as is the smell of talc. 
+obviously where the locals get their grooming done.  Enormous bins are
+loaded with all the shavings from giant heads, and high up on a shelf,
+you see a monstrous pair of shears.  The scent of hair tonic is powerful
+here, as is the smell of talc. 
 ~
 25 8 0
 D3
@@ -1623,11 +1611,11 @@ D3
 S
 #4904
 Town Guard Post~
-  This is the headquarters for the local constabulary.  Murals of
-epic battles have been painted onto the walls, and the quality of
-the art is actually not too shabby.  A single large desk and chair
-are the only items of furniture here.  The only exit appears to be
-down, and leads onto the northwest corner of the Town Square. 
+  This is the headquarters for the local constabulary.  Murals of epic
+battles have been painted onto the walls, and the quality of the art is
+actually not too shabby.  A single large desk and chair are the only
+items of furniture here.  The only exit appears to be down, and leads
+onto the northwest corner of the town square. 
 ~
 25 8 0
 D5
@@ -1637,12 +1625,12 @@ D5
 S
 #4905
 The Watch Tower~
-  The view from up here is breathtaking: all of Cloud city is spread
-out before you.  Since the tower is built right on the edge of town,
-you can see over the wall and out across the sky.  Mountain peaks
-crop out from the clouds here and there.  The most arresting sight,
-however, is where patches of cloudless sky allow you to peer all the
-way to the earth thousands of feet below. 
+  The view from up here is breathtaking: all of Cloud City is spread out
+before you.  Since the tower is built right on the edge of town, you can
+see over the wall and out across the sky.  Mountain peaks crop out from
+the clouds here and there.  The most arresting sight, however, is where
+patches of cloudless sky allow you to peer all the way to the earth
+thousands of feet below. 
 ~
 25 0 1
 D5
@@ -1652,12 +1640,12 @@ D5
 S
 #4906
 The Watch Tower~
-  The view from up here is breathtaking: all of Cloud city is spread
-out before you.  Since the tower is built right on the edge of town,
-you can see over the wall and out across the sky.  Mountain peaks
-crop out from the clouds here and there.  The most arresting sight,
-however, is where patches of cloudless sky allow you to peer all the
-way to the earth thousands of feet below. 
+  The view from up here is breathtaking: all of Cloud City is spread out
+before you.  Since the tower is built right on the edge of town, you can
+see over the wall and out across the sky.  Mountain peaks crop out from
+the clouds here and there.  The most arresting sight, however, is where
+patches of cloudless sky allow you to peer all the way to the earth
+thousands of feet below. 
 ~
 25 0 1
 D5
@@ -1667,10 +1655,10 @@ D5
 S
 #4907
 The Fortress Threshold~
-  You are just inside a massive drawbridge and south of a tall,
-arched hallway.  At the other end of the hallway, it appears to open
-out onto some sort of outdoor area again.  The walls of Gorn's castle
-rise up around you to heights that boggle your brain. 
+  You are just inside a massive drawbridge and south of a tall, arched
+hallway.  At the other end of the hallway, it appears to open out onto
+some sort of outdoor area again.  The walls of Gorn's castle rise up
+around you to heights that boggle the mind. 
 ~
 23 4 1
 D0
@@ -1686,9 +1674,9 @@ S
 A Majestic Arched Hallway~
   The ceiling here is over 60 feet high, and the walls are built of
 stones no team of 8 horses could pull.  To the south you can see the
-impenetrable drawbridge of the fortress, and just north of here is
-the castle courtyard.  Thunder peals in the distance...  or was that
-the laughter of some giant too powerful to think about? 
+impenetrable drawbridge of the fortress, and just north of here is the
+castle courtyard.  Thunder peals in the distance... or was that the
+laughter of some giant too powerful to think about? 
 ~
 23 8 0
 D0
@@ -1702,12 +1690,12 @@ D2
 S
 #4909
 Southwest Corner of Courtyard~
-  You are in an expansive courtyard, near the southwest corner.
-A doorway to the west opens onto some sort of guard room.  looking up,
-you estimate that this castle's outer walls stretch at least 200 feet
-into the sky.  The ground here is real earth, not the strange cloud
-stuff of the city, and it shakes beneath you from time to time as
-the giant inhabitants of the castle go about their business. 
+  You are in an expansive courtyard, near the southwest corner.  A
+doorway to the west opens onto some sort of guard room.  Looking up, you
+estimate that this castle's outer walls stretch at least 200 feet into
+the sky.  The ground here is real earth, not the strange cloud stuff of
+the city, and it shakes beneath you from time to time as the giant
+inhabitants of the castle go about their business. 
 ~
 23 0 1
 D0
@@ -1725,11 +1713,11 @@ D3
 S
 #4910
 The South End of the Courtyard~
-  As you step out into the courtyard, you get a good idea of the scale
-of the fortress.  The walls tower hundreds of feet into the sky, and
-the enclosure you stand in is a thousand feet on a side.  No longer is
-the ground beneath you made of weird cloud-stuff, but of real earth,
-and it trembles with the activities of giants around the fortress. 
+  As you step out into the courtyard, you get a good idea of the scale of
+the fortress.  The walls tower hundreds of feet into the sky, and the
+enclosure you stand in is a thousand feet on a side.  No longer is the
+ground beneath you made of weird cloud-stuff, but of real earth, and it
+trembles with the activities of giants around the fortress. 
 ~
 23 0 1
 D0
@@ -1753,9 +1741,9 @@ S
 Southeast Corner of Courtyard~
   You are near the southeastern-most corner of a courtyard that spans
 more acreage than some small farms you have seen.  Massive stone walls
-rise up to keep the rest of the world out, taller than the the towers
-in cities like Midgaard or New Thalos.  A room to the east appears
-to be some sort of storage room or armory. 
+rise up to keep the rest of the world out, taller than the towers in
+cities like Midgaard or New Thalos.  A room to the east appears to be
+some sort of storage room or armory. 
 ~
 23 0 1
 D0
@@ -1774,9 +1762,9 @@ S
 #4912
 West End of Courtyard~
   The courtyard of Gorn's fortress spreads out to the north, south, and
-east.  A doorway to the west opens onto what appears to be a barracks
-for the local guards.  Bits of dried blood on the ground tell you that
-more than training with wooden swords takes place in this courtyard. 
+east.  A doorway to the west opens onto what appears to be a barracks for
+the local guards.  Bits of dried blood on the ground tell you that more
+than training with wooden swords takes place in this courtyard. 
 ~
 23 0 1
 D0
@@ -1798,12 +1786,11 @@ D3
 S
 #4913
 The Courtyard~
-  You are out in the center of a huge courtyard.  A great doorway
-well to the north allows entrance to the keep, and off to the south,
-an arched hallway leads away from the enclosure.  Slightly smaller
-doorways hewn from the east and west walls provide access to side
-rooms.  The sound of heavy thumping-giant footsteps reaches your
-ears. 
+  You are out in the center of a huge courtyard.  A great doorway well to
+the north allows entrance to the keep, and off to the south, an arched
+hallway leads away from the enclosure.  Slightly smaller doorways hewn
+from the east and west walls provide access to side rooms.  The sound of
+heavy, thumping, giant footsteps reaches your ears. 
 ~
 23 0 1
 D0
@@ -1825,12 +1812,12 @@ D3
 S
 #4914
 East End of Courtyard~
-  The courtyard of Gorn's fortress lies to your north, south, and
-west. An imposing wall to your east rises up into the sky like a cliff
-face. A small (by giant standards that is) doorway opens onto what
-seems to be the barracks for the local guards.  A few smells reach
-you through the doorway making you want to retch.  Cloud giants have
-terrible odors if they don't bathe! 
+  The courtyard of Gorn's fortress lies to your north, south, and west.
+An imposing wall to your east rises up into the sky like a cliff face.  A
+small (by giant standards that is) doorway opens onto what seems to be
+the barracks for the local guards.  A few smells reach you through the
+doorway, making you want to retch.  Cloud giants have terrible odors if
+they don't bathe! 
 ~
 23 0 1
 D0
@@ -1852,11 +1839,11 @@ D3
 S
 #4915
 Northwest Corner of Courtyard~
-  Two castle walls come together here: to your west is the outer
-wall, which you estimate as easily over 200 feet tall, but to the
-north is the keep proper with height to shame even the outer wall.
-Stretching well out to the south and west is the courtyard.  The ground
-trembles beneath your feet from some terrific pounding somewhere. 
+  Two castle walls come together here: to your west is the outer wall,
+which you estimate as easily over 200 feet tall, but to the north is the
+keep proper with height to shame even the outer wall.  Stretching well
+out to the south and west is the courtyard.  The ground trembles beneath
+your feet from some terrific pounding somewhere. 
 ~
 23 0 1
 D1
@@ -1870,10 +1857,10 @@ D2
 S
 #4916
 The Northern End of the Courtyard~
-  Towering over you to the north is Gorn's keep, with walls that
-seem to reach toward the stars.  A Great doorway opens into it.
-Spreading out in all other directions is the castle courtyard, where
-giants spar with one another and whip slaves into submission. 
+  Towering over you to the north is Gorn's keep, with walls that seem to
+reach toward the stars.  A great doorway opens into it.  Spreading out in
+all other directions is the castle courtyard, where giants spar with one
+another and whip slaves into submission. 
 ~
 23 0 1
 D0
@@ -1896,10 +1883,10 @@ S
 #4917
 Northeast End of Courtyard~
   From here near the corner, you can take in the whole of the courtyard
-in one view.  It dwarfs the market square of Midgaard by a factor
-of ten or so.  Walls far too high to climb hem it in on every side,
-especially on the north.  Carved on the side of the keep about 10 feet
-up is a rough heart with the words "Grik and Muuga" chiseled inside. 
+in one view.  It dwarfs the market square of Midgaard by a factor of ten
+or so.  Walls far too high to climb hem it in on every side, especially
+on the north.  Carved on the side of the keep about 10 feet up is a rough
+heart with the words "Grik and Muuga" chiseled inside. 
 ~
 23 0 1
 D2
@@ -1913,10 +1900,10 @@ D3
 S
 #4918
 Armory~
-  The walls of this room are hung with weapons of all varieties,
-most of which are far too big for you to heft.  The floor is clear
-of any clutter, which seems unlike these giants in most cases...
-they must take their weapons seriously. 
+  The walls of this room are hung with weapons of all varieties, most of
+which are far too big for you to heft.  The floor is clear of any
+clutter, which seems unlike these giants in most cases... they must take
+their weapons seriously. 
 ~
 23 8 0
 D3
@@ -1926,9 +1913,9 @@ D3
 S
 #4919
 Guard Room~
-  A few massive chairs and tables stand about the room which seems
-to be designed just to give the local guards a place to kill time;
-they go outside to kill other things.  The furniture is all of sturdy
+  A few massive chairs and tables stand about the room, which seems to be
+designed just to give the local guards a place to kill time; they go
+outside to kill other things.  The furniture is all of sturdy
 construction to withstand the weight and raucous nature of the fortress
 guards who hang out in here. 
 ~
@@ -1940,7 +1927,7 @@ D1
 S
 #4920
 Barracks~
-  This room has several bunked beds, each about 20 feet in length. Foot
+  This room has several bunkbeds, each about 20 feet in length.  Foot
 lockers are stacked at the end of each bunk.  Dirty clothes are strewn
 about the place, and the smell is intolerable.  This place is in true
 need of a surprise inspection by the guard commander. 
@@ -1953,7 +1940,7 @@ D1
 S
 #4921
 Barracks~
-  This room has several bunked beds, each about 20 feet in length. Foot
+  This room has several bunkbeds, each about 20 feet in length.  Foot
 lockers are stacked at the end of each bunk.  Dirty clothes are strewn
 about the place, and the smell is intolerable.  This place is in true
 need of a surprise inspection by the guard commander. 
@@ -1966,11 +1953,11 @@ D3
 S
 #4922
 Inside the Keep~
-  You are in a voluminous hallway that widens even further to the
-north into a magnificent feast hall.  To your left and right are cells
-where the giants keep their orc slaves pinned up.  To the south is
-the grand courtyard of the fortress.  Torches set in sconces keep
-the hallway well lighted around the clock. 
+  You are in a voluminous hallway that widens even further to the north
+into a magnificent feast hall.  To your left and right are cells where
+the giants keep their orc slaves penned up.  To the south is the grand
+courtyard of the fortress.  Torches set in sconces keep the hallway well
+lighted around the clock. 
 ~
 23 8 0
 D0
@@ -1992,12 +1979,11 @@ D3
 S
 #4923
 Feast Hall of King Gorn~
-  The northern end of the hall here is easily over a hundred feet
-wide, and a long wooden table is set lengthwise along the room.
-A passage runs east to west here, as well as the continuation of the
-main hall to the south.  A head from some huge game beast has been
-stuffed and mounted ceremoniously on the northern wall, just over
-the head of Gorn's chair. 
+  The northern end of the hall here is easily over a hundred feet wide,
+and a long wooden table is set lengthwise along the room.  A passage runs
+east to west here, as well as the continuation of the main hall to the
+south.  A head from some huge game beast has been stuffed and mounted
+ceremoniously on the northern wall, just over the head of Gorn's chair. 
 ~
 23 8 0
 D1
@@ -2014,11 +2000,11 @@ D3
 0 -1 4935
 S
 #4924
-Slave Pin~
+Slave Pen~
   This room is bare of any decorations, and the floor is covered with
-rags and excrement from the orcs that are kept here.  The odor is
-the foulest you have experienced in quite a while.  The only apparent
-exit is to the east 
+rags and excrement from the orcs that are kept here.  The odor is the
+foulest you have experienced in quite a while.  The only apparent exit is
+to the east 
 ~
 23 8 0
 D1
@@ -2027,9 +2013,9 @@ D1
 0 -1 4922
 S
 #4925
-Slave Pin~
+Slave Pen~
   This room is bare of any decorations, and the floor is covered with
-rags and excrement from the orcs that are kept here.  The odor is
+rags and excrement from the orcs that are kept here.  The odor is 
 the foulest you have experienced in quite a while.  The only apparent
 exit is to the west 
 ~
@@ -2041,10 +2027,10 @@ D3
 S
 #4926
 Guest Wing~
-  This hallway opens to the west out onto the great feast hall, and
-also continues eastward.  A door to the north is marked "Flash's Suite.
-" The giants seem to police this hall rather well, as it seems much
-cleaner than the rest of the fortress so far. 
+  This hallway opens to the west out onto the great feast hall, and also
+continues eastward.  A door to the north is marked "Flash's Suite."  The
+giants seem to police this hall rather well, as it seems much cleaner
+than the rest of the fortress. 
 ~
 23 8 0
 D0
@@ -2062,9 +2048,9 @@ D3
 S
 #4927
 Guest Wing~
-  You are in an east-west hallway of a gargantuan scale.  The ceiling
-is about 60 feet overhead, and the walls are at least 25 feet apart.
-A door opens to the north from here. 
+  You are in an east-west hallway of a gargantuan scale.  The ceiling is
+about 60 feet overhead, and the walls are at least 25 feet apart.  A door
+opens to the north from here. 
 ~
 23 8 0
 D0
@@ -2082,10 +2068,10 @@ D3
 S
 #4928
 Guest Wing~
-  This is the eastern end of the guest quarters hallway.  A door to
-the north is marked, "Kronos's Suite, enter at your peril.  " A large
-lantern hanging on the wall here provides enough light to render the
-hall visible, but not enough to make you feel comfortable. 
+  This is the eastern end of the guest quarters hallway.  A door to the
+north is marked, "Kronos' Suite, enter at your peril."  A large lantern
+hanging on the wall here provides enough light to render the hall
+visible, but not enough to make you feel comfortable. 
 ~
 23 8 0
 D0
@@ -2099,11 +2085,10 @@ D3
 S
 #4929
 Flash's Suite~
-  This room seems to be designed for an occupant even larger than
-the giants you have seen so far.  You figure that a 20 foot tall
-cloud giant would need a booster seat to sit at the table in here,
-and his legs would dangle well above the floor if he relaxed in the
-over-stuffed chair. 
+  This room seems to be designed for an occupant even larger than the
+giants you have seen so far.  You figure that a 20 foot tall cloud giant
+would need a booster seat to sit at the table in here, and his legs would
+dangle well above the floor if he relaxed in the overstuffed chair. 
 ~
 23 8 0
 D2
@@ -2113,9 +2098,9 @@ door~
 S
 #4930
 Empty Room~
-  This room does not appear to be in use at the moment.  It is
-devoid of furniture and decor, and the floor is immaculately clean.
-The only exit seems to be the door through which you entered. 
+  This room does not appear to be in use at the moment.  It is devoid of
+furniture and decor, and the floor is immaculately clean.  The only exit
+seems to be the door through which you entered. 
 ~
 23 8 0
 D2
@@ -2124,12 +2109,12 @@ door~
 1 -1 4927
 S
 #4931
-Kronos's Front Room~
-  This room is by far the most extravagant of all the ones you have
-seen thus far in the castle; clearly Kronos enjoys the respect of these
-cloud giants.  Beautiful decorations of a massive size line the walls.
-A door leads south back to the hallway, and there seems to be some
-sort of back room to the north. 
+Kronos' Front Room~
+  This room is by far the most extravagant of all the ones you have seen
+thus far in the castle; clearly Kronos enjoys the respect of these cloud
+giants.  Beautiful decorations of a massive size line the walls.  A door
+leads south back to the hallway, and there seems to be some sort of back
+room to the north. 
 ~
 23 0 0
 D0
@@ -2143,7 +2128,7 @@ door~
 S
 #4932
 The Back Room~
-  three.....  two.....  one.....  What happens when we get to 0 ? 
+  Three...  two...  one...  What happens when we get to 0? 
 ~
 23 8 -1 10 4933 1 0
 D2
@@ -2177,10 +2162,10 @@ D4
 S
 #4935
 Antechamber for Gorn's Room~
-  This chamber opens onto the great feast hall in the east and onto
-the throne room of the king in the west.  A thick carpet covers the
-floor, with scenes of great havoc that could well be Ragnarok itself.
-Torches line the wall at 10 foot intervals. 
+  This chamber opens onto the great feast hall in the east and onto the
+throne room of the king in the west.  A thick carpet covers the floor,
+with scenes of great havoc that could well be Ragnarok itself.  Torches
+line the wall at 10-foot intervals. 
 ~
 23 8 0
 D1
@@ -2194,11 +2179,10 @@ D3
 S
 #4936
 Throne Room of King Gorn~
-  The hallway widens out here again into yet another monstrous hall.
-A huge throne has been carved out of the western wall, and stout
-pillars line the walk up to the throne.  Massive chandeliers hang
-every 15 feet or so from the ceiling, each one carrying at least 100
-candles. 
+  The hallway widens out here again into yet another monstrous hall.  A
+huge throne has been carved out of the western wall, and stout pillars
+line the walk up to the throne.  Massive chandeliers hang every 15 feet
+or so from the ceiling, each one carrying at least 100 candles. 
 ~
 23 8 0
 D1

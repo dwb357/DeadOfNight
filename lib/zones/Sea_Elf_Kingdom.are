@@ -69,7 +69,7 @@ elf guard~
 the sea elf guard~
 A fierce sea elf blocks your way!
 ~
-Dressed in sharkhide and seashell armor, this sea elf stands ready to
+Dressed in shark hide and seashell armor, this sea elf stands ready to
 protect the sea elf palace from all trespassers.  Gripped in his fiercely
 determined hands is an adamantine tipped trident.
 ~
@@ -289,7 +289,7 @@ shark white great~
 the great white shark~
 A gigantic shark rises up before you.
 ~
-Its extra thick hide is covered with sharp ridges which makes it almost
+Its extra thick hide is covered with sharp ridges that make it almost
 impervious to all physical attacks.  And let's not forget the twin sets
 of razor sharp teeth!
 ~
@@ -326,7 +326,7 @@ the mako shark~
 You encounter the mako shark!
 ~
 One of the deadliest sharks in the world.  It is renowned for its
-powerful jaws which can penetrate almost any armor with those great
+powerful jaws that can penetrate almost any armor with those great
 piercing teeth.
 ~
 34 65536 -1000 A 3
@@ -362,7 +362,7 @@ cleric saughin~
 the saughin cleric~
 The saughin cleric begins a death chant.
 ~
-One of the most vile races of the undersea kingdom, this vicious humanoid
+One of the vilest races of the undersea kingdom, this vicious humanoid
 worships the god Talos and would love to dedicate your blood to his
 altar.
 ~
@@ -443,7 +443,7 @@ snake sea~
 a sea snake~
 An enormous sea snake is slithering on the ocean's floor.
 ~
-It is quite similar to its land/air breathing cousins... long, with
+It is quite similar to its land/air-breathing cousins... long, with
 mottled scales, very sharp poisonous fangs, and HUGE!
 ~
 34 65536 -1000 A 3
@@ -721,8 +721,8 @@ A
 A
 14 25
 #6063
-scepter jewelled~
-a jewelled steel scepter~
+scepter jeweled~
+a jeweled steel scepter~
 A gem encrusted scepter lies here.
 ~
 ~
@@ -749,7 +749,7 @@ A
 #6065
 breast plate glowing~
 a glowing breast plate~
-A glowing breast plate is lying here.
+A glowing breastplate is lying here.
 ~
 ~
 9 33554437 9 1610612841
@@ -1275,9 +1275,9 @@ Carried by the Current~
 S
 #6067
 Blocked Pathway~
-  You can not go any further!  Seaweed "trees" have been broken like
-child toys here!  Something very big and very angry tried to pass here,
-but was too large to get through! 
+  You cannot go any further!  Seaweed "trees" have been broken like
+children's toys here!  Something very big and very angry tried to pass
+here, but was too large to get through! 
 ~
 81 577 9 0 0
 D0
@@ -1491,7 +1491,7 @@ Converted Guard Room~
 however, it has been taken over by the fierce and monstrously evil
 saughin warriors!  These monsters (there is no other word) dedicate their
 lives to shedding blood and wreaking chaos in the name of their god
-Talos.  Most likely, adventurer, you had the ill-fortune to stumble upon
+Talos.  Most likely, adventurer, you had the ill fortune to stumble upon
 a secret base of saughin in the midst of preying on their their hated
 foes, the sea elves!  They appear to be guarding a glowing portal of some
 sort. 
@@ -1870,7 +1870,7 @@ S
 #6107
 Pale Hallway~
   This hallway is much more for utility than for display.  The muted
-amber color which is painted thinly on the walls glows with a nice soft
+amber color, which is painted thinly on the walls, glows with a nice soft
 light to see by. 
 ~
 81 584 9 0 0
@@ -1890,7 +1890,7 @@ S
 #6108
 Pale Hallway~
   This hallway is much more for utility than for display.  The muted
-amber color which is painted thinly on the walls glows with a nice soft
+amber color, which is painted thinly on the walls, glows with a nice soft
 light to see by. 
 ~
 81 584 9 0 0
@@ -1909,7 +1909,7 @@ D2
 S
 #6109
 Sleeping Chamber~
-  This spartan but tidy room must belong to one of the guards or servants
+  This Spartan but tidy room must belong to one of the guards or servants
 of this great palace. 
 ~
 81 584 9 0 0
@@ -1921,7 +1921,7 @@ S
 #6110
 Pale Hallway~
   This hallway is much more for utility than for display.  The muted
-amber color which is painted thinly on the walls glows with a nice soft
+amber color, which is painted thinly on the walls, glows with a nice soft
 light to see by. 
 ~
 81 584 9 0 0
@@ -1941,7 +1941,7 @@ S
 #6111
 Pale Hallway~
   This hallway is much more for utility than for display.  The muted
-amber color which is painted thinly on the walls glows with a nice soft
+amber color, which is painted thinly on the walls, glows with a nice soft
 light to see by. 
 ~
 81 584 9 0 0
@@ -1960,7 +1960,7 @@ D2
 S
 #6112
 Sleeping Chamber~
-  This spartan but tidy room must belong to one of the guards or servants
+  This Spartan but tidy room must belong to one of the guards or servants
 of this great palace. 
 ~
 81 584 9 0 0
@@ -1971,7 +1971,7 @@ door~
 S
 #6113
 Sleeping Chamber~
-  This spartan but tidy room must belong to one of the guards or servants
+  This Spartan but tidy room must belong to one of the guards or servants
 of this great palace. 
 ~
 81 584 9 0 0
@@ -2014,7 +2014,7 @@ door~
 S
 #6116
 Sleeping Chamber~
-  This spartan but tidy room must belong to one of the guards or servants
+  This Spartan but tidy room must belong to one of the guards or servants
 of this great palace. 
 ~
 81 584 9 0 0
@@ -2026,7 +2026,7 @@ S
 #6117
 Pale Hallway~
   This hallway is much more for utility than for display.  The muted
-amber color which is painted thinly on the walls glows with a nice soft
+amber color, which is painted thinly on the walls, glows with a nice soft
 light to see by. 
 ~
 81 584 9 0 0
@@ -2045,7 +2045,7 @@ door west~
 S
 #6118
 Sleeping Chamber~
-  This spartan but tidy room must belong to one of the guards or servants
+  This Spartan but tidy room must belong to one of the guards or servants
 of this great palace. 
 ~
 81 584 9 0 0
@@ -2057,8 +2057,8 @@ S
 #6119
 Pale Hallway~
   This hallway is much more for utility than for display.  The muted
-amber color which is painted thinly on the walls glows a nice soft light
-to see by. 
+amber color, which is painted thinly on the walls, glows a nice soft
+light to see by. 
 ~
 81 584 9 0 0
 D0
@@ -2076,7 +2076,7 @@ door west~
 S
 #6120
 Sleeping Chamber~
-  This spartan but tidy room must belong to one of the guards or servants
+  This Spartan but tidy room must belong to one of the guards or servants
 of this great palace. 
 ~
 81 584 9 0 0
@@ -2088,7 +2088,7 @@ S
 #6121
 Pale Hallway~
   This hallway is much more for utility than for display.  The muted
-amber color which is painted thinly on the walls glows with a nice soft
+amber color, which is painted thinly on the walls, glows with a nice soft
 light to see by. 
 ~
 81 584 9 0 0
@@ -2107,7 +2107,7 @@ door west~
 S
 #6122
 Sleeping Chamber~
-  This spartan but tidy room must belong to one of the guards or servants
+  This Spartan but tidy room must belong to one of the guards or servants
 of this great palace. 
 ~
 81 584 9 0 0
@@ -2252,7 +2252,7 @@ S
 #6130
 Southeastern Corner~
   It would appear that all parts of the courtyard are guarded heavily!
-The seafolk keep a tight vigil here to guard their sacred shrine from
+The sea-folk keep a tight vigil here to guard their sacred shrine from
 violation and desecration! 
 ~
 81 584 9 0 0
@@ -2268,7 +2268,7 @@ S
 #6131
 Eastern Courtyard~
   It would appear that all parts of the courtyard are guarded heavily!
-The seafolk keep a tight vigil here to guard their sacred shrine from
+The sea-folk keep a tight vigil here to guard their sacred shrine from
 violation and desecration! 
 ~
 81 584 9 0 0
@@ -2288,7 +2288,7 @@ S
 #6132
 Western Courtyard~
   It would appear that all parts of the courtyard are guarded heavily!
-The seafolk keep a tight vigil here to guard their sacred shrine from
+The sea-folk keep a tight vigil here to guard their sacred shrine from
 violation and desecration! 
 ~
 81 584 9 0 0
@@ -2308,7 +2308,7 @@ S
 #6133
 Southwestern Corner~
   It would appear that all parts of the courtyard are guarded heavily!
-The seafolk keep a tight vigil here to guard their sacred shrine from
+The sea-folk keep a tight vigil here to guard their sacred shrine from
 violation and desecration! 
 ~
 81 584 9 0 0
@@ -2348,7 +2348,7 @@ S
 #6135
 Northeastern Corner~
   It would appear that all parts of the courtyard are guarded heavily!
-The seafolk keep a tight vigil here to guard their sacred shrine from
+The sea-folk keep a tight vigil here to guard their sacred shrine from
 violation and desecration! 
 ~
 81 584 9 0 0
@@ -2364,7 +2364,7 @@ S
 #6136
 Northwestern Corner~
   It would appear that all parts of the courtyard are guarded heavily!
-The seafolk keep a tight vigil here to guard their sacred shrine from
+The sea-folk keep a tight vigil here to guard their sacred shrine from
 violation and desecration! 
 ~
 81 584 9 0 0
@@ -2468,7 +2468,7 @@ begins to worsen to almost disastrous levels of fury!
 S
 #6143
 Treasury~
-  Words can not describe the vast wealth lying in this room! 
+  Words cannot describe the vast wealth lying in this room! 
 ~
 81 584 9 0 0
 D4
@@ -2539,7 +2539,7 @@ D5
 0 0 6148
 S
 #6148
-Shark's Den~
+Sharks' Den~
   You find yourself in the resting place of the greatest predators of the
 deep!  Sharks of every kind inhabit this area! 
 ~
@@ -2566,7 +2566,7 @@ D4
 0 0 6147
 S
 #6149
-Shark's Den~
+Sharks' Den~
   You find yourself in the resting place of the greatest predators of the
 deep!  Sharks of every kind inhabit this area! 
 ~
@@ -2577,7 +2577,7 @@ D1
 0 0 6148
 S
 #6150
-Shark's Den~
+Sharks' Den~
   You find yourself in the resting place of the greatest predators of the
 deep!  Sharks of every kind inhabit this area! 
 ~
@@ -2588,7 +2588,7 @@ D0
 0 0 6148
 S
 #6151
-Shark's Den~
+Sharks' Den~
   You find yourself in the resting place of the greatest predators of the
 deep!  Sharks of every kind inhabit this area! 
 ~
@@ -2599,7 +2599,7 @@ D2
 0 0 6148
 S
 #6152
-Shark's Den~
+Sharks' Den~
   You find yourself in the resting place of the greatest predators of the
 deep!  Sharks of every kind inhabit this area! 
 ~
@@ -2649,7 +2649,7 @@ D5
 S
 #6156
 Challenge!!!~
-  The walls seems to encase you in a tomb of rock.  It is very tight in
+  The walls seem to encase you in a tomb of rock.  It is very tight in
 here.  Wait, was that a movement?  You can see a glowing light below. 
 ~
 81 588 1

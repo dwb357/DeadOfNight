@@ -98,9 +98,9 @@ There is a huge bastard sword here.
 A
 40 2
 #3851
-plate breast~
-a silvery breast plate~
-There is a silvery breast plate on the floor.
+plate breast breastplate~
+a silvery breastplate~
+There is a silvery breastplate on the floor.
 ~
 ~
 9 325 9 1610612843
@@ -302,7 +302,7 @@ The Sitting Room of Naris~
   You are standing in the middle of a really comfortable place.  The
 walls are decorated with paintings of smiling kings and queens.  The most
 attractive picture is one of a prince in shiny armor.  By one of the
-walls there is an old arm-chair.  The only exit is through the aspen wood
+walls there is an old armchair.  The only exit is through the aspen wood
 door to the east. 
 ~
 48 588 0
@@ -551,7 +551,7 @@ D5
 S
 #3870
 Challenge!!!~
-  The walls seems to encase you in a tomb of rock.  It is very tight in
+  The walls seem to encase you in a tomb of rock.  It is very tight in
 here.  Wait, was that a movement?  You can see a glowing light below. 
 ~
 48 589 1
