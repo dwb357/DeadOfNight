@@ -646,7 +646,7 @@ M 0     10502     3     10530    stalag
 M 0     10503     10     10530    mush
 *
 M 0     10501     10     10528    corpse
-G 1     10500     2          ring
+*G 1     10500     2          ring
 M 0     10504     10     10531    big mush
 *
 S
