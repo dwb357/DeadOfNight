@@ -1,0 +1,97 @@
+			       Vampires
+			       11/19/98
+			    David W. Berry
+
+  Vampires on the Dead of Night will follow the more or less
+traditional model of blood-sucking evil creatures of the night.  As
+such they will be incredibly strong, smart, and talented while being
+severly hampered by daylight and holy places or objects.
+
+
+			   Characteristics
+
+  Vampires are very strong with a max strength of 27 and highly
+intelligent as well, having a maximum intelligence of 25.  Otherwise,
+they tend to be rather normal with other characteristics being limited
+to the norm of 22.  They have characterist bonuses of +4 to STR and +2
+to INT.  The size of vampires is identical to that of humans.
+
+
+			       Classes
+	
+  Vampires do well in those classes dependent on strength or
+intelligence, specifically as mage, warrior, thief, or psi.
+Performance in the religion based classes suffers quite dramatically
+however.  It is extremely unlikely you'll find a successful cleric,
+paladin, druid, or ranger that is a vampire.  Vampires have +10 to
+skills as warrior, psi, or mage.  As any of the religious classes they
+have a modifier of -50.
+
+
+			    Racial Talents
+
+Weapons - Vampires are immune to damage from non-magical weapons,
+  having a natural immune IMM_NONMAG.
+
+True Sight - Being creatures of the night and underworld, vampires
+  will have true sight as a natural talent, similar to the infravision
+  that some other races have.
+
+			    Racial Skills
+
+Shapeshift - Vampires have the ability to change shape into mist, a
+  bat, or a wolf.  The affects of changing into each form: 
+
+    Mist - the vampire cannot be attacked but his actions are limited
+      to movement.  The vampire also drops all his possessions when he
+      assumes this form.
+
+    Bat - vampire gains flight.
+
+    Wolf - A vampire in wolf form uses no MV while running or moving
+      around.
+
+  None of the vampire forms can wear equipment or cast magic, though
+  they can continue to carry any equipment they had in any form but a
+  mist.
+
+Bleed - The vampire sucks the blood from his target.  This is
+  considered an attack unless the victim is charmed or hypnotized by
+  the vampire.  The attack does damage to the victim and restores the
+  same amount of hit points to the vampire.  Damage done is relatively
+  small and proportional to the level of the vampire (level d3?)
+  Success of a bleed attack against a non-controlled target is
+  determined by a level based skill roll.  A successful bleed will
+  increase the vampires food and drink by 1 per 2 hps drained.
+  Vampires gain no sustenence from normal food or beverages and must
+  bleed to satisfy hunger and thirst.
+
+
+			  Racial Limitations
+
+SACRED rooms - Vampires have an incredible aversion to all things
+  holy.  As such, they may not enter into rooms that are flagged
+  SACRED.  Should they be tricked into such a place they will take
+  continuous damage while they stay.
+
+BLESSed items - They are also prohibited from wearing items that are
+  flagged as BLESSED.
+
+GOOD items - Vampires may not wear equipment that is !EVIL, regardless
+  of their current alignment.
+
+HOLY_VEIL - A vampire under the affect of HOLY_VEIL will suffer
+  continuous and extreme damage (level d6 per hour?)
+
+daylight - A vampire caught out of doors during daylight hours will
+  suffer continuous and extreme damage (d10 per game minute?)
+
+resurrection - A vampire is undead and hence turns to dust when
+  killed.  As dust cannot be resurrected, neither can a vampire.
+
+healing magics - Vampires being creatures of evil and darkness get
+  half the normal benefit from healing magics and spells.
+
+food and water - As mentioned above, vampires gain no sustenence from
+  normal food and beverages and must drink the blood of a victim
+  (bleed) to counteract hunger and thirst.
