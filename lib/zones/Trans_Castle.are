@@ -695,7 +695,7 @@ times he needs to leave the castle. It is pitch black, and very big, it's
 shoulder reaching upwards of six feet. It bares it's teeth and roll's its
 eyes.
 ~
-2097162 0 0 A 1
+2097154 0 0 A 1
 15 6 6 15d8+123 2d8+6
 -1 0 0 14
 7 7 4 6144 0 0
@@ -715,7 +715,7 @@ substantial differences. For one, he stands much taller. He is also pure
 white, with part of his face starting to rot off. From the way he
 casually tosses aside a table to reach you   , he's immensely strong.
 ~
-32810 33554436 -1000 A 2
+32802 33554436 -1000 A 2
 25 -4 -4 25d8+396 3d8+12
 -1 6000 0 25
 7 7 3 2 8 129
@@ -755,7 +755,7 @@ The gateguard is a a lot more impressively equipped than others you have
 seen around. He is among the elite, but still shares the fear of the
 Count Dracula. Maybe you should listen and leave.
 ~
-65546 32768 100 A 2
+65538 32768 100 A 2
 30 -9 -9 30d8+588 3d8+17
 4987 0
 7 7 1
@@ -813,7 +813,7 @@ There is a ragged hole in it's neck that is already healing, and at a
 gesture from the Moon Mage it comes toward you, eager to test it's new
 powers.
 ~
-32770 33554436 -1000 A 1
+34 33554436 -1000 A 1
 18 3 3 18d8+190 2d8+9
 -1 0 0 25
 7 7 3 524306 0 129
@@ -837,7 +837,7 @@ very strong one. It is in charge of pull ing new victims into the ranks,
 but still retains it's loyalty to the moon and it's power. You can hear
 it's voice in your head, calling for you to join it.
 ~
-32778 33554436 -1000 A 3
+32802 33554436 -1000 A 3
 40 -19 -19 40d8+1081 4d8+22
 -1 12000 0 25
 7 7 4 262162 1580032 1

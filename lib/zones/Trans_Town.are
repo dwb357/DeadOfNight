@@ -410,7 +410,7 @@ A screaming man is here holding his neck.
 ~
 A man holding his bleeding neck
 ~
-128 0 0 A 2
+192 0 0 A 2
 30 -9 -9 30d8+188 3d8+17
 1500 0
 7 7 0
@@ -427,7 +427,7 @@ The Evil Were-Wolf Is here and he is prepared to strike.
 ~
 This is a 100% grade-a  scary were-wolf you think you better run or die.
 ~
-32832 262656 -1000 A 5
+96 262656 -1000 A 5
 60 -20 -20 60d8+2507 6d8+33
 -1 5000 0 5
 7 7 4 0 1310978 524288
@@ -518,7 +518,7 @@ A man in poor clothing stands here.
 ~
 He has nothing to give you but he will try to give you all he has
 ~
-0 0 0 A 3
+64 0 0 A 3
 40 -19 -19 40d8+1081 4d8+22
 0 0
 7 7 1
@@ -552,7 +552,7 @@ A girl is here trying to get home as quickly as possible.
 ~
 She's young and beautiful and very scared.
 ~
-0 0 0 A 3
+64 0 0 A 3
 40 -19 -19 40d8+1081 4d8+22
 0 0
 7 7 0
@@ -637,7 +637,7 @@ A worried father is here telling his tale
 ~
 He has a worried look on his face.
 ~
-0 0 0 A 4
+64 0 0 A 4
 45 -20 -20 45d8+1383 5d8+23
 0 0
 7 7 1
@@ -654,7 +654,7 @@ A patron is here drinking his ale.
 ~
 A man trying to drink away his worries.
 ~
-0 0 0 A 3
+66 0 0 A 3
 35 -14 -14 35d8+816 4d8+17
 0 0
 7 7 1
@@ -672,7 +672,7 @@ The waitress is here and is waiting to serve you.
 She looks like she could use a rest and could stand to loose a few
 pounds.
 ~
-0 0 0 A 3
+2 0 0 A 3
 40 -19 -19 40d8+1081 4d8+22
 0 0
 7 7 0
