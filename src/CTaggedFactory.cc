@@ -11,7 +11,8 @@ CTaggedFactory::CTaggedFactory(void)
     assocList = 0;
 }
 
-MTaggedObject* CTaggedFactory::CreateClass(const string& iName)
+MTaggedObject* CTaggedFactory::CreateClass(const string& iName,
+					   CTaggedFile* iFile)
 {
     CTaggedAssociation*	it;
     
@@ -19,7 +20,7 @@ MTaggedObject* CTaggedFactory::CreateClass(const string& iName)
 	if(it->name == iName)
 	    break;
     
-    return it ? it->Make() : 0;
+    return it ? it->Make(iFile) : 0;
 }
 
 void CTaggedFactory::AddAssoc(CTaggedAssociation* assoc)

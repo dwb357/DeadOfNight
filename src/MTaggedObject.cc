@@ -12,7 +12,9 @@ int MTaggedObject::WriteObject(CTaggedFile& oFile)
 
 void MTaggedObject::WriteHeader(CTaggedFile& oFile)
 {
-    oFile << "create " << GetClass() << "\n";
+    oFile << "create " << GetClass();
+    WriteExtra(oFile);
+    oFile << '\n';
 }
 
 void MTaggedObject::WriteTrailer(CTaggedFile& oFile)

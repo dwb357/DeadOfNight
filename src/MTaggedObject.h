@@ -27,6 +27,7 @@ public:
     
 protected:
     virtual void	WriteHeader(CTaggedFile& oFile);
+    virtual void	WriteExtra(CTaggedFile& oFile) 	{}
     virtual void	WriteFields(CTaggedFile& oFile) = 0;
     virtual void       	WriteTrailer(CTaggedFile& oFile);
 };

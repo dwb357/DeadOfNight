@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/11/30 06:02:05 $
-*  $Revision: 1.31 $
+*  $Date: 1996/11/30 21:05:15 $
+*  $Revision: 1.32 $
 */
 
 #include "config.h"
@@ -632,13 +632,29 @@ obj_data::obj_data(void)
     obj_count++;
 }
 
+obj_data::obj_data(CTaggedFile* iFile)
+    : MTaggedObject("obj_data", this)
+{
+    int		vnum;
+    obj_data*	proto;
+    
+    clear();
+    
+    vnum = iFile->ReadNumber();
+    if(vnum && (proto = make_object(vnum, VIRTUAL)) != 0)
+    {
+	CopyFields(proto);
+	
+	extract_obj(proto);
+    }
+    
+    obj_count++;
+}
+
 
 obj_data::obj_data(obj_data *obj)
     : MTaggedObject("obj_data", this)
 {
-    struct extra_descr_data* descr;
-    int i;
-    
     clear();
     
     CopyFields(obj);
@@ -740,16 +756,7 @@ obj_data::~obj_data(void)
 
 int obj_data::SetField(const string& iField, CTaggedFile* iFile)
 {
-    if(iField == "number")
-    {
-	int		vnum = iFile->ReadNumber();
-	obj_data*	proto = make_object(vnum, VIRTUAL);
-	
-	CopyFields(proto);
-	
-	extract_obj(proto);
-    }
-    else if(iField == "type")
+    if(iField == "type")
     {
 	int		type = iFile->ReadNumber();
 	if(type != type_flag)
@@ -830,10 +837,14 @@ int obj_data::SetField(const string& iField, CTaggedFile* iFile)
     return 1;
 }
 
+void obj_data::WriteExtra(CTaggedFile& oFile)
+{
+    oFile << ' ' << item_number;
+}
+
 void obj_data::WriteFields(CTaggedFile& oFile)
 {
-    oFile << "number " << item_number;
-    oFile << "\ntype " << int(type_flag);
+    oFile << "type " << int(type_flag);
     oFile << "\nname ";
     oFile.WriteString(ss_data(name));
     if(description && *ss_data(description))

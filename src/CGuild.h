@@ -24,7 +24,7 @@ private:
     
 public:
     // constructor/destructor
-    CGuild(void);
+    CGuild(CTaggedFile* iFile);
     ~CGuild(void);
     
     // guild list management

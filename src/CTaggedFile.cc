@@ -24,7 +24,7 @@ MTaggedObject* CTaggedFile::ReadObject(void)
     {
 	string		cname = ReadToken();
 	    
-	if(!(obj = factory->CreateClass(cname)))
+	if(!(obj = factory->CreateClass(cname, this)))
 	{
 	    cerr << "CTaggedFile: illegal class name " << cname << "\n";
 	    return NULL;

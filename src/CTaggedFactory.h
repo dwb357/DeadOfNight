@@ -22,7 +22,7 @@ public:
 
     CTaggedFactory(void);
     
-    MTaggedObject*	CreateClass(const string& iName);
+    MTaggedObject*	CreateClass(const string& iName, CTaggedFile* iFile);
 };
 
 
@@ -36,7 +36,7 @@ private:
 public:
     CTaggedAssociation(const string& iName);
     
-    virtual MTaggedObject*		Make() = 0;
+    virtual MTaggedObject*		Make(CTaggedFile* iFile) = 0;
 
 friend class CTaggedFactory;
 };
@@ -50,9 +50,9 @@ public:
     {
     }
     
-    MTaggedObject*	Make(void)
+    MTaggedObject*	Make(CTaggedFile* iFile)
     {
-	return new T();
+	return new T(iFile);
     }
 };
 

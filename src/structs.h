@@ -6,8 +6,8 @@
  *  Usage: Declarations of central data structures                         *
 *
 *  $Author: dwb $
-*  $Date: 1996/11/16 07:15:33 $
-*  $Revision: 1.49 $
+*  $Date: 1996/11/30 06:02:26 $
+*  $Revision: 1.50 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -115,6 +115,7 @@ class obj_data : public game_data, virtual public MTaggedObject
 {
 public:
     obj_data(void);
+    obj_data(CTaggedFile* iFile);
     obj_data(obj_data *obj);
     virtual ~obj_data(void);
 
@@ -122,6 +123,7 @@ public:
     byte		type(void)		{ return DATATYPE_OBJ; };
     char*		GetName(void)		{ return ss_data(name); };
     
+    void		WriteExtra(CTaggedFile& oFile);
     void		WriteFields(CTaggedFile& oFile);
     int			SetField(const string& iField, CTaggedFile* iFile);
     void		CopyFields(obj_data* src);
@@ -293,16 +295,22 @@ struct alias_data
 };
 
 /* ================== Structure for player/non-player ===================== */
-class char_data : public game_data
+class char_data : public game_data, virtual public MTaggedObject
 {
 public:
     char_data(void);
+    char_data(CTaggedFile* iFile);
     char_data(char_data *ch);
     ~char_data(void);
 
     virtual int cmd_interp(char *arg);
     byte type(void) { return DATATYPE_CHAR; };
     char *GetName(void) { return ss_data(name); };
+    
+    void		WriteExtra(CTaggedFile& oFile);
+    void		WriteFields(CTaggedFile& oFile);
+    int			SetField(const string& iField, CTaggedFile* iFile);
+    void		CopyFields(char_data* src);
     
     CHARACTER		myIdent;
     

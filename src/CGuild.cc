@@ -52,7 +52,7 @@ void CGuild::InitGuilds(void)
 
 
 
-CGuild::CGuild(void)
+CGuild::CGuild(CTaggedFile*)
 : MTaggedObject("CGuild", this) 
 {
     number = 0;

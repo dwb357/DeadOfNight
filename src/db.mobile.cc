@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: egreen $
-*  $Date: 1996/11/29 03:48:31 $
-*  $Revision: 1.37 $
+*  $Author: dwb $
+*  $Date: 1996/11/30 06:02:04 $
+*  $Revision: 1.38 $
  */
 
 #include "config.h"
@@ -46,6 +46,10 @@
 #include "spells.h"
 #include "track.h"
 
+#include <string>
+#include "CTaggedFile.h"
+#include "CTaggedFactory.h"
+
 #define PROMPT_DELAY		3
 
 /* globals */
@@ -72,6 +76,8 @@ void queue_mobile_activity(struct char_data* mob);
 int next_mobile_activity(struct char_data* mob);
 
 void ComputeExp(struct char_data* mob);
+
+DEFINE_CLASS(char_data);
 
 void boot_mobiles(const char* file)
 {
@@ -762,7 +768,6 @@ void ComputeExp(struct char_data* mob)
 void char_data::clear(void)
 {
     int i;
-
     
     myIdent = 0;
     
@@ -928,23 +933,39 @@ void char_data::clear(void)
 
 
 char_data::char_data(void)
+    : MTaggedObject("char_data", this)
 {
     clear();
 }
 
 
 char_data::char_data(char_data *ch)
+    : MTaggedObject("char_data", this)
+{
+    clear();
+    CopyFields(ch);
+}
+
+char_data::char_data(CTaggedFile* iFile)
+    : MTaggedObject("char_data", this)
+{
+    int		vnum;
+    char_data*	proto;
+    
+    vnum = iFile->ReadNumber();
+    if(vnum && (proto = make_mobile(vnum, VIRTUAL)) != 0)
+    {
+	CopyFields(proto);
+	
+	extract_char(proto);
+    }
+}
+
+
+void char_data::CopyFields(char_data* ch)
 {
     int i;
 
-    
-    clear();
-
-    //myIdent
-    //pwd
-    //in_room
-    //board
-    
     immune = ch->immune;
     M_immune = ch->M_immune;
     susc = ch->susc;
@@ -962,9 +983,6 @@ char_data::char_data(char_data *ch)
     fears = ch->fears;
     clone_opinion(&ch->fears);
     
-    //persist
-    //old_room
-
     name = ss_share(ch->name);
     short_descr = ss_share(ch->short_descr);
     long_descr = ss_share(ch->long_descr);
@@ -988,7 +1006,6 @@ char_data::char_data(char_data *ch)
 	talks[i] = ch->talks[i];
     file_version = ch->file_version;
     sex = ch->sex;
-    //attackers
     invis_level = ch->invis_level;
     
     delete_flag = ch->delete_flag;
@@ -1028,33 +1045,20 @@ char_data::char_data(char_data *ch)
     bankgold = ch->bankgold;
     exp = ch->exp;
     
-    //tick
     position = POSITION_STANDING;
     default_pos = POSITION_STANDING;
     spells_to_learn = ch->spells_to_learn;
-    //carry_items
+
     damnodice = ch->damnodice;
     damsizedice = ch->damsizedice;
-    //last_direction
 
     for(i = 0; i < 3; i++)
 	conditions[i] = ch->conditions[i];
     
-    //carry_weight
-    //timer
-    //was_in_room
     attack_type = ch->attack_type;
     alignment = ch->alignment;
     c_alignment = ch->c_alignment;
     
-    //fighting
-    //hunting
-    
-    //binding
-    //binded_by
-    //ridden_by
-    //mounted_on
-
     god_cmds = ch->god_cmds;
     
     affected_by = ch->affected_by;
@@ -1069,8 +1073,6 @@ char_data::char_data(char_data *ch)
     if(ch->prompt)
 	prompt = str_dup(ch->prompt);
     
-    //hostname
-
     if(ch->skills)
     {
 	CREATE(skills, struct char_skill_data, MAX_SKILLS);
@@ -1078,37 +1080,11 @@ char_data::char_data(char_data *ch)
 	       MAX_SKILLS * sizeof(struct char_skill_data));
     }
     
-    //affected
-    //for(i = 0; i < MAX_WEAR; i++)
-    //equipment[i]
-    
-    //carrying
-    //desc
-    //orig
-    //curr
-    
-    //next_in_room
-    
-    //followers
-    //master
-    
-    //rent_cost
-    
-    //aliases
     freeze = ch->freeze;
     
     channels = ch->channels;
 
     res_info = ch->res_info;
-
-    //for(i = 0; i < MAX_CHAR_TIMERS; i++)
-    //timers[i]
-    
-    //hunt_info
-    
-    //other_gate
-    
-    //reply_to
 
     SpecialProc** dest = &specials;
     for(SpecialProc* p = ch->specials ; p ; p = p->next)
@@ -1200,4 +1176,18 @@ char_data::~char_data(void)
 	specials = proc->next;
 	FREE(proc);
     }
+}
+
+int char_data::SetField(const string& iField, CTaggedFile* iFile)
+{
+    return 0;
+}
+
+void char_data::WriteExtra(CTaggedFile& oFile)
+{
+    oFile << ' ' << nr;
+}
+
+void char_data::WriteFields(CTaggedFile& oFile)
+{
 }
