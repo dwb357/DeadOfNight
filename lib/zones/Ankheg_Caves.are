@@ -172,7 +172,7 @@ ankheg shield shell~
 a large Ankheg shell~
 A large shell of some type of bug lies in front of you.
 ~
-use~
+~
 11 33554448 513 67108864
 10 0 0 0
 10 15000 15000
@@ -193,7 +193,7 @@ veil steel helm~
 a veil of steel~
 A large ceremonial helm constructed of shimmering steel lies here.
 ~
-use~
+~
 11 33554757 17 1073742152
 0 0 0 0
 10 25000 25000
@@ -212,7 +212,7 @@ egg~
 an Ankheg egg~
 You see a giant egg lying on the ground.
 ~
-use~
+~
 19 16 16385 0
 5 0 0 0
 3 15 15
@@ -221,7 +221,7 @@ grail king~
 a Grail of Kings~
 A Grail fit only for a king lies here.
 ~
-use~
+~
 8 261 16385 0
 0 0 0 0
 3 10000 0
@@ -235,7 +235,7 @@ shank axe ice~
 an Ice Shank~
 You see a large axe with frost on its blade stuck in the wall here.
 ~
-use~
+~
 5 33554501 8193 256
 0 6 8 5
 15 102300 102300
@@ -252,7 +252,7 @@ valor armor fenix~
 the Fenix's Valor~
 The armor of an ancient king, now long gone, lies here.
 ~
-use~
+~
 9 33554501 9 1610613064
 10 10 0 0
 25 40000 40000

@@ -226,7 +226,7 @@ feeder~
 a feeder~
 A large bird feeder sits here.
 ~
-use~
+~
 15 67108867 1 0
 200 0 0 0
 100 40000 10000
@@ -235,7 +235,7 @@ bird seed~
 some bird seed~
 Some bird seed has been tossed here.
 ~
-use~
+~
 19 0 0 0
 1 0 0 0
 1 50 10
@@ -244,7 +244,7 @@ grill~
 a large grill~
 A large grill sits here putting you in the mood for a cookout!
 ~
-use~
+~
 15 5 1 0
 80 0 0 0
 250 65000 5000
@@ -253,7 +253,7 @@ a large chest~
 a chest full of diving equipment~
 A large wooden chest contains some diving equipment.
 ~
-use~
+~
 15 16 1 0
 75 0 0 0
 50 5000 100
@@ -262,7 +262,7 @@ cabinet~
 a cabinet~
 A decent size cabinet holds drinks of every variety.
 ~
-use~
+~
 15 0 0 0
 240 0 0 0
 250 0 0
@@ -273,7 +273,7 @@ leah mailbox~
 the Leah's mailbox~
 A large mailbox sits here awaiting letters.
 ~
-use~
+~
 15 134217799 0 0
 300 0 0 0
 250 15000 1000
@@ -282,7 +282,7 @@ diving goggles~
 a pair of goggles~
 A pair of goggles and snorkel rests here.
 ~
-use~
+~
 9 0 524289 0
 0 0 0 0
 2 5000 10000
@@ -295,7 +295,7 @@ white swing~
 a white swing~
 A white-wooden swing hangs here, with some fluffy, white pillows lying on it.
 ~
-use~
+~
 12 0 0 0
 0 0 0 0
 100 25000 0
@@ -306,7 +306,7 @@ a white birdcage~
 a birdcage~
 A white birdcage hangs here, with a blue robin chirping happily inside.
 ~
-use~
+~
 15 0 0 0
 10 0 0 0
 25 0 0
@@ -317,7 +317,7 @@ a leather journal~
 a journal~
 A Small Leather Journal lies here tied shut with a soft-purple ribbon.
 ~
-use~
+~
 12 0 0 0
 0 0 0 0
 2 0 0
@@ -336,7 +336,7 @@ red rose~
 a red rose~
 A single Red Rose lies here, taken from Lavendar's Garden.
 ~
-use~
+~
 12 0 16385 0
 0 0 0 0
 2 10000 0
@@ -349,7 +349,7 @@ wine~
 a bottle of wine~
 A sparkling bottle, of the finest most expensive wine in all of Pancea. 
 ~
-use~
+~
 17 0 1 0
 20 2 0 0
 2 2500 0
@@ -360,7 +360,7 @@ leah crystal glass key~
 a crystal glass key~
 A key, made of crystal glass, with M & L engraved on it lies here.
 ~
-use~
+~
 18 0 1 0
 0 0 0 0
 1 0 0
@@ -371,7 +371,7 @@ odie cookie jar~
 a cookie jar~
 A odie shaped, cookie jar sits here filled to the top with sweets.
 ~
-use~
+~
 15 0 16385 0
 50 0 0 0
 10 1000 0
@@ -382,7 +382,7 @@ fudge brownie~
 a fudge brownie~
 A home made brownie from Lavendar's kitchen lies here. 
 ~
-use~
+~
 19 0 1 0
 4 0 0 0
 1 100 0
@@ -393,7 +393,7 @@ apple pie~
 a apple pie~
 A piece of Jaque's Famous Apple Pie lies here.
 ~
-use~
+~
 19 0 1 0
 6 0 0 0
 2 1800 0
@@ -404,7 +404,7 @@ a cookie~
 a chocolate chip cookie~
 A chocolate chip cookie lies here. 
 ~
-use~
+~
 19 0 1 0
 5 0 0 0
 1 50 0
@@ -415,7 +415,7 @@ perfume~
 a bottle of perfume~
 A bottle of Lavendar's favorite & finest perfume lays on the counter.
 ~
-use~
+~
 8 0 1 0
 0 0 0 0
 3 50000 0
@@ -424,7 +424,7 @@ garfield cookie jar~
 a cookie jar~
 A garfield shaped, cookie jar sits here filled to the top with sweets.
 ~
-use~
+~
 15 0 16385 0
 250 0 0 0
 10 75000 0

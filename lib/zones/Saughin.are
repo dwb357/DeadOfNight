@@ -370,7 +370,7 @@ saughin key~
 a small key~
 You see a small key.
 ~
-use~
+~
 18 0 1 0
 0 0 0 0
 1 10000 -1
@@ -379,7 +379,7 @@ leggings saughin greaves~
 a pair of shark skin greaves~
 A set of dark greaves lie here.
 ~
-use~
+~
 9 33554435 33 2415919211
 15 15 0 0
 10 15000 75000
@@ -394,7 +394,7 @@ bracers saughin~
 some saughin bracers~
 A pair of saughin bracers lie gathering dust.
 ~
-use~
+~
 9 33554535 257 2415919211
 15 15 0 0
 7 25000 135000

@@ -1230,7 +1230,7 @@ board sponsor clan~
 sponsor and clan board~
 A board labeled 'Sponsors' is here.
 ~
-use~
+~
 24 0 0 0
 0 0 0 0
 1 1 1
@@ -2144,7 +2144,7 @@ quest token 5~
 a 5 point quest token~
 A quest token worth 5 points is here.
 ~
-use~
+~
 12 0 16385 0
 0 0 0 0
 1 0 0
@@ -2217,7 +2217,7 @@ quest bag baggie~
 a clear plastic baggie~
 A clear plastic baggie isn't lying here on the ground.
 ~
-use~
+~
 15 268435456 16385 0
 300 0 0 0
 1 0 -1

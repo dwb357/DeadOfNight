@@ -293,7 +293,7 @@ trophy medallion heavy~
 the Medallion of Champions~
 This unblemished medallion hovering here belongs to a tournament champion.
 ~
-use~
+~
 11 134218244 18461 0
 0 0 0 0
 1 0 0
@@ -319,7 +319,7 @@ trophy medallion medium~
 the Medallion of Champions~
 This unblemished medallion hovering here belongs to a tournament champion.
 ~
-use~
+~
 11 134218244 18461 0
 0 0 0 0
 1 0 0
@@ -345,7 +345,7 @@ trophy medallion light~
 the Medallion of Champions~
 This unblemished medallion hovering here belongs to a tournament champion.
 ~
-use~
+~
 11 134218244 18461 0
 0 0 0 0
 1 0 0
@@ -371,7 +371,7 @@ sword blade heavy~
 the Blade of the Champion~
 A shimmering blade belonging to a tournament champion hovers here.
 ~
-use~
+~
 5 134218308 24577 0
 0 8 8 3
 2 0 0
@@ -388,7 +388,7 @@ sword blade medium~
 the Blade of the Champion~
 A shimmering blade belonging to a tournament champion hovers here.
 ~
-use~
+~
 5 134218308 24577 0
 0 7 8 3
 2 0 0
@@ -405,7 +405,7 @@ sword blade light~
 the Blade of the Champion~
 A shimmering blade belonging to a tournament champion hovers here.
 ~
-use~
+~
 5 134218308 24577 0
 0 6 6 3
 2 0 0
@@ -422,7 +422,7 @@ fighting gloves heavy~
 the fighting gloves of the Champion~
 A pair of unique gloves belonging to a tournament champion hovers here.
 ~
-use~
+~
 11 134218320 129 0
 0 0 0 0
 0 0 0
@@ -439,7 +439,7 @@ fighting gloves medium~
 the fighting gloves of the Champion~
 A pair of unique gloves belonging to a tournament champion hovers here.
 ~
-use~
+~
 11 134218320 129 0
 0 0 0 0
 0 0 0
@@ -456,7 +456,7 @@ fighting gloves light~
 the fighting gloves of the Champion~
 A pair of unique gloves belonging to a tournament champion hovers here.
 ~
-use~
+~
 11 134218320 129 0
 0 0 0 0
 0 0 0
@@ -473,7 +473,7 @@ orb arcana heavy~
 the Orb Arcana of Champions~
 The mysterious orb you see hovering here belongs to a tournament champion.
 ~
-use~
+~
 11 134218313 1064961 0
 0 0 0 0
 0 0 0
@@ -492,7 +492,7 @@ orb arcana medium~
 the Orb Arcana of Champions~
 The mysterious orb you see hovering here belongs to a tournament champion.
 ~
-use~
+~
 11 134218313 1064961 0
 0 0 0 0
 0 0 0
@@ -511,7 +511,7 @@ orb arcana light~
 the Orb Arcana of Champions~
 The mysterious orb you see hovering here belongs to a tournament champion.
 ~
-use~
+~
 11 134218313 1064961 0
 0 0 0 0
 0 0 0
@@ -530,7 +530,7 @@ fountain water~
 the Fountain of Fire~
 The Fountain of Fire here is dedicated to tournament fighters.
 ~
-use~
+~
 17 134218261 0 0
 24 24 0 2
 10000 0 -1
@@ -543,7 +543,7 @@ champion brew~
 a mug of Champion's Brew~
 An ornate mug containing a rich amber brew waits to be guzzled!
 ~
-use~
+~
 17 16 1 0
 3 3 3 0
 0 1 0
@@ -554,7 +554,7 @@ sweet iced tea~
 a cold glass of sweet iced tea~
 A tantalizing glass of cold iced tea waits to satisfy someone.
 ~
-use~
+~
 17 16 1 0
 6 6 11 0
 0 1 0
@@ -569,7 +569,7 @@ pizza slice~
 a big, fat slice of pizza~
 A hot, cheesy slice of pizza fit for a champion sits here steaming!
 ~
-use~
+~
 19 16 1 0
 3 0 0 0
 0 1 0
@@ -584,7 +584,7 @@ double chocolate cake slice~
 a mouth-watering slice of double chocolate cake~
 A slice of the chocolatiest of chocolate cakes waits to attack your teeth!
 ~
-use~
+~
 19 16 0 0
 2 0 0 0
 0 1 0
@@ -595,7 +595,7 @@ shirt souvenir~
 a souvenir tournament shirt~
 A novelty tournament shirt with some writing on it lies folded here.
 ~
-use~
+~
 11 16 8 0
 0 0 0 0
 0 200 0
@@ -611,7 +611,7 @@ party key~
 Ciele's party key~
 A key that smells like women's perfume lies here.
 ~
-use~
+~
 18 268435972 0 0
 0 0 0 0
 0 0 -1
@@ -622,7 +622,7 @@ sword blade heavy celestial~
 the Blade of the Celestial Gladiator~
 A shimmering blade belonging to a Celestial Gladiator hovers here.
 ~
-use~
+~
 5 436208100 24576 3223322628
 0 8 8 3
 2 0 900000
@@ -639,7 +639,7 @@ sword blade medium celestial~
 the Blade of the Celestial Gladiator~
 A shimmering blade belonging to a Celestial Gladiator hovers here.
 ~
-use~
+~
 5 436208100 24576 3223322628
 0 7 8 3
 2 0 900000
@@ -656,7 +656,7 @@ sword blade light celestial~
 the Blade of the Celestial Gladiator~
 A shimmering blade belonging to a Celestial Gladiator hovers here.
 ~
-use~
+~
 5 503316964 24576 3223322628
 0 6 6 3
 2 0 900000
@@ -671,7 +671,7 @@ celestial armor suit heavy~
 a Celestial Gladiator's armor~
 A suit of Celestial Gladiator armor is hovering here.
 ~
-use~
+~
 9 436208100 8 3223322628
 0 0 0 0
 0 0 900000
@@ -688,7 +688,7 @@ celestial armor suit light~
 a Celestial Gladiator's armor~
 A suit of Celestial Gladiator armor is hovering here.
 ~
-use~
+~
 9 436208100 8 3223322628
 0 0 0 0
 0 0 900000
@@ -705,7 +705,7 @@ spectator key~
 the spectator key~
 A volume of clear liquid here is suspended in the shape of a key.
 ~
-use~
+~
 18 268435984 0 0
 0 0 0 0
 0 0 -1

@@ -128,7 +128,7 @@ trell harness~
 a harness~
 A harness.
 ~
-use~
+~
 15 0 1025 12582912
 20 0 0 0
 1 100 0
@@ -141,7 +141,7 @@ pool~
 a pool~
 The pool shimmers in the light.
 ~
-use~
+~
 17 0 0 0
 0 0 0 0
 999 0 -1
@@ -152,7 +152,7 @@ crystal burger~
 a burger~
 This is disgusting looking.
 ~
-use~
+~
 19 0 0 0
 0 0 0 0
 1 500 0

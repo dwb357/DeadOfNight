@@ -3080,7 +3080,7 @@ sherwood fire~
 a fire~
 A nice fire is centered in the campground.
 ~
-use~
+~
 13 0 0 0
 0 0 0 0
 100000 0 0
@@ -3103,7 +3103,7 @@ L
 solarian key apollyon apartment~
 Apollyon's Key~
 This is the key to Apollyon's apartment.~
-use~
+~
 18 0 1 0
 0 0 0 0
 10 200000 1
@@ -3112,7 +3112,7 @@ solarian key dannar apartment~
 Dannar's Key~
 This is the key to Dannar's apartment.
 ~
-use~
+~
 18 0 1 0
 0 0 0 0
 10 200000 1
@@ -3121,7 +3121,7 @@ solarian key kelemvor apartment~
 Kelemvor's Key~
 This is the key to Kelemvor's apartment.
 ~
-use~
+~
 18 0 1 0
 0 0 0 0
 10 200000 1
@@ -3130,7 +3130,7 @@ solarian key Alchemy apartment~
 Alchemy's Key~
 This is the key to Alchemy's aparment.
 ~
-use~
+~
 18 0 1 0
 0 0 0 0
 10 200000 1
@@ -3139,7 +3139,7 @@ solarian key stormy apartment~
 Stormy's Key~
 This is the key to Stormy's apartment.
 ~
-use~
+~
 18 0 1 0
 0 0 0 0
 10 200000 1
@@ -3148,7 +3148,7 @@ mortals hall key~
 A Mortals Hall Key~
 A key emblazoned with the Mortals emblem is here.
 ~
-use~
+~
 18 0 1 0
 0 0 0 0
 1 200000 1
@@ -3184,7 +3184,7 @@ board black hand~
 a bulletin board~
 A large board sits here, emblazoned with a black hand.
 ~
-use~
+~
 24 512 0 0
 0 0 0 0
 1 1 0
@@ -3215,7 +3215,7 @@ solarian entrance key~
 a key of silver and gold~
 a silver and gold key rests here.
 ~
-use~
+~
 18 4 1 0
 0 0 0 0
 1 200000 1
@@ -3224,7 +3224,7 @@ solarian key corsair apartment~
 Corsair's Key~
 This is the key to Corsair's bedroom.
 ~
-use~
+~
 18 0 1 0
 0 0 0 0
 1 200000 1
@@ -3299,7 +3299,7 @@ a kiwi fruit~
 This brownish fruit grows only on the fableded Kiwi Tree of the
 Lunarians.
 ~
-use~
+~
 19 0 1 0
 10 0 0 0
 1 1 1
@@ -3308,7 +3308,7 @@ lunarians fountain~
 a fountain~
 A marble fountain, colored with swirling white and black is here.
 ~
-use~
+~
 17 0 0 0
 24 24 0 2
 1000000 1 1
@@ -3317,7 +3317,7 @@ potion heal solarian red cross~
 a potion of healing~
 A small potion with a red cross upon its side is here.
 ~
-use~
+~
 10 0 16385 0
 40 28 0 0
 1 10000 500
@@ -3326,7 +3326,7 @@ potion refresh solarian greenish~
 a greenish potion~
 A greenish potion lies here.
 ~
-use~
+~
 10 0 16385 0
 20 85 0 0
 1 6500 0
@@ -3335,7 +3335,7 @@ potion true sight solarian silver blue~
 a silver-blue potion~
 A silver-blue potion lies here, collecting dust.
 ~
-use~
+~
 10 0 16385 0
 20 94 0 0
 1 35000 0
@@ -3344,7 +3344,7 @@ lunarians coffee jug~
 jug of coffee~
 A small jug full of a hot, brown liquid sits here.
 ~
-use~
+~
 17 0 1 0
 2 2 12 0
 10 150 0

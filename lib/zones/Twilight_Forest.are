@@ -267,7 +267,7 @@ book wand old~
 an old book~
 An old volume with yellowing pages and worn cover lies here, open.
 ~
-use~
+~
 3 33554512 16385 12
 25 14 5 5
 1 8000 9000
@@ -278,7 +278,7 @@ crown silver fairy~
 a silver crown~
 A silver crown, inlaid with moonstones, has been laid carefully on the ground
 ~
-use~
+~
 11 4 17 1073742435
 0 0 0 0
 2 30000 10000
@@ -291,7 +291,7 @@ gown midnight blue fairy silk~
 a midnight blue gown~
 A flowing gown of midnight silk lies spread out on the ground.
 ~
-use~
+~
 11 100663377 9 541066012
 0 0 0 0
 3 35000 -1

@@ -642,7 +642,7 @@ fountain~
 a fountain~
 A large fountain made of some kind of pearly white stone is here.
 ~
-use~
+~
 17 134217736 0 0
 0 0 0 0
 10000 0 -1
@@ -653,7 +653,7 @@ corn bread cornbread~
 The Cornbread~
 A small piece of cornbread is sitting here.
 ~
-use~
+~
 19 65552 1 0
 8 0 0 0
 1 30 0
@@ -668,7 +668,7 @@ blue helmet~
 A blue helmet~
 A blue helmet is resting here.
 ~
-use~
+~
 11 69 17 73
 0 0 0 0
 10 7500 2000
@@ -688,7 +688,7 @@ blue armor~
 some blue armor~
 A suit of blue armor is resting here.
 ~
-use~
+~
 9 68 9 65
 20 20 0 0
 15 9000 0
@@ -699,7 +699,7 @@ blue leather~
 some blue leather~
 Some blue leather armor has been left here.
 ~
-use~
+~
 9 65552 9 0
 20 20 0 0
 10 5000 0
@@ -710,7 +710,7 @@ quarterstaff staff quarter~
 a quarterstaff~
 A quarterstaff made of dark wood is resting here.
 ~
-use~
+~
 5 81 24577 0
 0 3 8 7
 6 9500 0
@@ -723,7 +723,7 @@ great oaken staff oak~
 A great staff made of oak~
 A great staff made of dark oak is lying here.
 ~
-use~
+~
 5 81 8193 1073741824
 0 6 6 7
 10 30000 0
@@ -742,7 +742,7 @@ glass key~
 A glass key~
 A key made of glass rests here.
 ~
-use~
+~
 18 65544 1 0
 0 0 0 0
 0 1 -1
@@ -756,7 +756,7 @@ dog key~
 A dog key~
 A key engraved with a dog's image is lying here.
 ~
-use~
+~
 18 8 1 0
 0 0 0 0
 0 1 -1
@@ -765,7 +765,7 @@ bone key~
 A bone key~
 A key made out of bone is resting here.
 ~
-use~
+~
 18 16 1 0
 0 0 0 0
 1 1 -1
@@ -776,7 +776,7 @@ oil can~
 An oil can~
 A small container made of tin is resting here.
 ~
-use~
+~
 14 75 16385 0
 21 57 35 10
 3 500 -1
@@ -785,7 +785,7 @@ black wurm fragment~
 A black fragment~
 A black fragment of Wurm armor is lying here.
 ~
-use~
+~
 8 4 16385 0
 0 0 0 0
 15 10000 0
@@ -802,7 +802,7 @@ pantry~
 the pantry~
 There is a fairly large pantry made of wood here.
 ~
-use~
+~
 15 65552 0 0
 20 5 0 0
 10000 1 -1
@@ -816,7 +816,7 @@ banana~
 A banana~
 A slightly mushy yellow banana is here.
 ~
-use~
+~
 19 65552 16385 0
 5 0 0 0
 1 5 0
@@ -829,7 +829,7 @@ orange~
 An orange~
 A big juicy orange is here, tempting you.
 ~
-use~
+~
 19 65552 16385 0
 5 0 0 0
 1 5 0
@@ -838,7 +838,7 @@ groundhog pendant~
 The groundhog pendant~
 A small jade pendant in the shape of a groundhog is here.
 ~
-use~
+~
 14 9 5 0
 6 38 50 10
 1 1000 0
@@ -849,7 +849,7 @@ green bottle~
 A green bottle~
 A large green bottle is here.
 ~
-use~
+~
 15 33620041 1 0
 1 5 0 0
 7 150000 20000
@@ -863,7 +863,7 @@ black leather armor~
 some black leather armor~
 Some black leather armor has been left here.
 ~
-use~
+~
 9 65552 9 0
 20 20 0 0
 10 5000 0
@@ -874,7 +874,7 @@ black cape~
 a black cape~
 A black cape is pooled here like an opening into the night.
 ~
-use~
+~
 9 80 13 0
 20 20 0 0
 6 6500 0
@@ -887,7 +887,7 @@ claw dagger~
 a claw dagger~
 A monkey claw dagger is here.
 ~
-use~
+~
 5 33554504 24577 0
 0 3 4 1
 4 5000 50000
@@ -906,7 +906,7 @@ claw sword~
 A claw sword~
 A monkey claw sword is lying here.
 ~
-use~
+~
 5 33554504 8193 0
 0 4 6 3
 9 8000 50000
@@ -921,7 +921,7 @@ shining cape~
 the shining cape~
 A shining cape is resting here.
 ~
-use~
+~
 9 19 13 0
 20 20 0 0
 9 12000 0
@@ -934,7 +934,7 @@ brown boots~
 a pair of brown boots~
 A pair of dusty brown boots is resting here.
 ~
-use~
+~
 9 33554448 65 0
 10 10 0 0
 5 4500 20000
@@ -949,7 +949,7 @@ claymore~
 a large claymore~
 A large claymore is resting here.
 ~
-use~
+~
 5 570425416 8193 763
 0 5 8 3
 15 50000 20000
@@ -962,7 +962,7 @@ bulg pike~
 a Bulg Pike~
 The short bulg pike is resting here.
 ~
-use~
+~
 5 33554504 8193 107
 0 5 6 11
 10 5000 40000
@@ -977,7 +977,7 @@ black dagger~
 A black dagger~
 A deadly black dagger is here.
 ~
-use~
+~
 5 33554504 24577 2147484001
 0 2 6 1
 0 60000 25000
@@ -992,7 +992,7 @@ basket~
 A basket~
 A small woven basket sits here.
 ~
-use~
+~
 15 16 1 0
 5 0 0 0
 2 50 -1
@@ -1006,7 +1006,7 @@ dwikaa fruit~
 The dwikaa fruit~
 A dwikaa fruit is sitting here, begging to be eaten.
 ~
-use~
+~
 19 65552 1 0
 10 0 0 0
 5 50 0
@@ -1022,7 +1022,7 @@ bauble~
 A bauble~
 A brightly colored bauble is here, shining faintly.
 ~
-use~
+~
 13 4 1 0
 0 0 0 0
 5 500 0
@@ -1031,7 +1031,7 @@ necronomicon scroll ~
 The Necronomicon~
 A copy of the dreaded Necronomicon is here.
 ~
-use~
+~
 2 65552 1 0
 30 63 0 0
 7 50000 0
@@ -1047,7 +1047,7 @@ brown parchment scroll~
 A brown parchment~
 A brown parchment is here, collecting dust.
 ~
-use~
+~
 2 33619984 1 0
 35 102 0 0
 2 250000 30000
@@ -1058,7 +1058,7 @@ bronze potion~
 A bronze potion~
 A bronze potion is sitting here.
 ~
-use~
+~
 10 65552 1 0
 30 4 17 59
 4 1000 0
@@ -1069,7 +1069,7 @@ cabinet dark~
 the dark cabinet~
 A cabinet of dark wood is resting against the wall.
 ~
-use~
+~
 15 16 0 0
 7 15 11784 0
 10000 1 -1
@@ -1083,7 +1083,7 @@ bone potion~
 a bone colored potion~
 A bone colored potion is resting here.
 ~
-use~
+~
 10 65552 1 0
 40 44 94 0
 3 10000 0
@@ -1098,7 +1098,7 @@ dusty scroll~
 a dusty scroll~
 A dusty scroll is lying here.
 ~
-use~
+~
 2 65552 0 0
 30 137 0 0
 2 15000 0
@@ -1109,7 +1109,7 @@ sweet sweetwater potion~
 a sweetwater potion~
 A sweetwater potion is resting here.
 ~
-use~
+~
 10 65553 1 0
 45 15 0 0
 5 12500 0

@@ -720,7 +720,7 @@ elven blade fine sword~
 an elven blade~
 A beautifully crafted sword lies here, glowing gently.
 ~
-use~
+~
 5 33554437 8193 1140850688
 0 6 6 3
 15 5000 5000
@@ -738,7 +738,7 @@ kiira gem ~
 a Kiira Gem~
 A glittering black gemstone lies here, humming slightly.
 ~
-use~
+~
 11 33554762 1048577 805307326
 0 0 0 0
 5 300000 500000
@@ -760,7 +760,7 @@ elven chain chainmail~
 silver elven chainmail~
 A shirt of shiny silver mail lies on the ground.
 ~
-use~
+~
 9 5 9 1140850761
 40 40 0 0
 20 3000 3000
@@ -775,7 +775,7 @@ dragon scepter~
 a Dragon Scepter~
 A jewelled dragon-shaped scepter is gathering dust here.
 ~
-use~
+~
 3 33554500 16385 956
 50 26 10 10
 5 25000 50000
@@ -789,7 +789,7 @@ moonblade sword~
 a Moonblade~
 An exquisite, rune covered sword with a gemstone in the pommel lies here.
 ~
-use~
+~
 5 33554695 8193 1342177387
 0 8 8 3
 15 100000 200000
@@ -809,7 +809,7 @@ key spindle~
 a spindle of metal~
 A delicate spindle of metal lies here on the ground.
 ~
-use~
+~
 18 103 16385 268435456
 0 0 0 0
 1 0 -1
@@ -823,7 +823,7 @@ moonblade sword dark~
 a corrupted Moonblade~
 An exquisite, rune covered sword with a black gem in the pommel lies here.
 ~
-use~
+~
 5 33554439 8193 2415919211
 0 8 8 3
 15 100000 200000
@@ -843,7 +843,7 @@ crown coronal~
 the Coronal's Crown~
 A jewelled crown glows faintly and hovers above the ground.
 ~
-use~
+~
 9 100663397 17 1342178236
 20 20 0 0
 5 5000 20000
@@ -860,7 +860,7 @@ scroll heal heroes sanctuary~
 a curative scroll~
 A rolled up scroll, covered in runes, lies here.
 ~
-use~
+~
 2 33620048 16385 0
 50 28 36 103
 2 35000 25000
@@ -871,7 +871,7 @@ key ghost~
 a translucent key~
 You think you can see an almost transparent key lying here.
 ~
-use~
+~
 18 106 16385 268435456
 0 0 0 0
 1 0 -1
@@ -882,7 +882,7 @@ ghost chest~
 a faint chest~
 An image of a chest is here, wavering on the edges of your vision.
 ~
-use~
+~
 15 134217840 0 0
 50 15 16634 0
 10000 0 0
@@ -891,7 +891,7 @@ ring treemaster~
 the Treemaster's ring~
 A twig, formed into a circle, lies here in the dust.
 ~
-use~
+~
 11 33554704 3 134218591
 0 0 0 0
 1 10000 10000
@@ -908,7 +908,7 @@ gold treasure~
 a hoard of treasure~
 Gold coins lies here scattered all over the floor.
 ~
-use~
+~
 20 0 1 0
 30000 0 0 0
 1 0 0
@@ -919,7 +919,7 @@ leaf key~
 a golden leaf~
 A golden leaf lies here.
 ~
-use~
+~
 18 81 1 0
 0 0 0 0
 1 0 -1
@@ -930,7 +930,7 @@ skeleton~
 a skeleton~
 A skeleton, picked clean by insects, lies here.
 ~
-use~
+~
 15 16 0 0
 5 0 0 0
 0 0 0
@@ -941,7 +941,7 @@ pouch travel~
 an elven travel pouch~
 A small pouch lies on the ground.
 ~
-use~
+~
 15 80 18433 0
 50 1 0 0
 0 15000 15000
@@ -954,7 +954,7 @@ gold treasure~
 a pile of gold~
 A pile of gold lies here.
 ~
-use~
+~
 20 4 1 0
 30000 0 0 0
 0 0 0
@@ -963,7 +963,7 @@ rations~
 elven rations~
 Small biscuits wrapped in a large leaf lie here.
 ~
-use~
+~
 19 16 1 0
 10 0 0 0
 3 5000 1000
@@ -974,7 +974,7 @@ elverquist~
 a golden bottle~
 A small golden bottle with an intricate stopper gathers dust.
 ~
-use~
+~
 17 69 1 0
 5 5 8 0
 0 10000 10000
@@ -985,7 +985,7 @@ bush~
 berry bush~
 A small bush grows here.
 ~
-use~
+~
 15 16 0 0
 20 0 0 0
 0 0 0
@@ -994,7 +994,7 @@ berries red heal~
 red berries~
 A bunch of red berries lies here.
 ~
-use~
+~
 19 16 1 33554432
 2 0 0 0
 0 0 0

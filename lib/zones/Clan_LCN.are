@@ -173,7 +173,7 @@ scroll recall thin~
 a recall scroll~
 a thin parchment scroll lies here with a small black seal.
 ~
-use~
+~
 2 80 1 0
 50 42 0 0
 1 3200 3200
@@ -184,7 +184,7 @@ potion heal lcn black~
 a small black potion~
 A small black potion bottle sits here.
 ~
-use~
+~
 10 64 1 0
 50 28 0 0
 1 8000 500
@@ -195,7 +195,7 @@ potion grey refresh lcn~
 a small grey potion~
 A small grey potion bottle sits here.
 ~
-use~
+~
 10 64 1 0
 50 85 0 0
 1 5000 500
@@ -206,7 +206,7 @@ fountain bowl lcn~
 a drinking fountain~
 A drinking fountain stands here.
 ~
-use~
+~
 12 8 0 0
 0 0 0 0
 0 0 0

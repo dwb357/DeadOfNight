@@ -767,7 +767,7 @@ key metal~
 a metal key~
 A small metal key lays here.
 ~
-use~
+~
 18 4 1 0
 0 0 0 0
 0 0 -1
@@ -778,7 +778,7 @@ key silver~
 a silver key~
 A small silver key lays here.
 ~
-use~
+~
 18 4 1 0
 0 0 0 0
 0 0 -1
@@ -789,7 +789,7 @@ key brass~
 a brass key~
 A small brass key lays here.
 ~
-use~
+~
 18 4 1 0
 0 0 0 0
 0 0 -1
@@ -800,7 +800,7 @@ lemonade bowl~
 the punch bowl~
 A huge ornate crystal punch bowl sits here.
 ~
-use~
+~
 17 8 0 0
 500 500 6 0
 250 150 -1
@@ -811,7 +811,7 @@ sack small canvas~
 a small sack~
 A small canvas sack lays here, discarded.
 ~
-use~
+~
 15 16 16385 0
 20 0 0 0
 5 5 5
@@ -822,7 +822,7 @@ small shovel~
 a shovel~
 A miniature shovel rests here on the ground.
 ~
-use~
+~
 5 4 24577 0
 0 1 2 7
 5 5 5
@@ -833,7 +833,7 @@ monkey brains~
 a dish of chilled monkey brains~
 A nice dish of chilled monkey brains sits here.
 ~
-use~
+~
 19 16 1 0
 2 0 0 0
 2 150 150
@@ -844,7 +844,7 @@ jellied peacock~
 a dish of jellied peacock~
 A small dish of jellied peacock sits here.
 ~
-use~
+~
 19 16 1 0
 3 0 0 0
 2 500 500
@@ -855,7 +855,7 @@ sword long longsword~
 a longsword~
 A longsword lays here, collecting dust.
 ~
-use~
+~
 5 33554436 8193 841
 0 6 6 3
 15 10000 100000
@@ -870,7 +870,7 @@ breastplate plate metal~
 a large metal breastplate~
 A large metal breastplate lays here.
 ~
-use~
+~
 9 4 9 873
 45 45 0 0
 15 10000 50000
@@ -881,7 +881,7 @@ message scroll~
 a message scroll~
 A small scroll lays here, forgotten.
 ~
-use~
+~
 2 16 1 0
 0 0 0 0
 0 100 100
@@ -897,7 +897,7 @@ gown dress~
 a silk and velvet gown~
 A huge pile of silk and velvet lays here.
 ~
-use~
+~
 11 16 9 4194304
 0 0 0 0
 15 30000 30000
@@ -908,7 +908,7 @@ tuxedo~
 a fine tuxedo~
 A tuxedo lays here, like a deflated penguin.
 ~
-use~
+~
 11 16 9 8388608
 0 0 0 0
 10 15000 15000
@@ -919,7 +919,7 @@ ballgown gown dress~
 a sparkling ballgown~
 A lovely ball gown with lots of sparkles and lace lays here.
 ~
-use~
+~
 11 16 9 4194304
 0 0 0 0
 15 25000 25000
@@ -935,7 +935,7 @@ bathing suit~
 a man's bathing suit~
 A man's bathing suit lays here, all striped and ready.
 ~
-use~
+~
 11 16 9 8388608
 0 0 0 0
 5 5000 5000
@@ -946,7 +946,7 @@ bathing suit~
 a woman's bathing suit~
 A woman's bathing suit lays here, frilling.
 ~
-use~
+~
 11 16 9 4194304
 0 0 0 0
 7 9000 9000
@@ -957,7 +957,7 @@ red silk dress~
 a red silk dress~
 A red silk dress lays here.
 ~
-use~
+~
 11 16 9 4194304
 0 0 0 0
 15 50000 50000
@@ -968,7 +968,7 @@ treasure~
 the treasure~
 A small treasure is tucked away, nearly out of sight.
 ~
-use~
+~
 20 36 1 0
 50000 0 0 0
 10 50000 -1

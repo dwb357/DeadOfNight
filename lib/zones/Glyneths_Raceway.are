@@ -271,7 +271,7 @@ mint julep~
 a mint julep~
 A small drink decorated by a sprig of mint tempts your thirst.
 ~
-use~
+~
 17 0 16385 0
 1 1 5 0
 2 1500 0
@@ -299,7 +299,7 @@ diamond chain~
 a chain of black diamonds~
 A silver chain studded with black diamonds emits an alluring glow.
 ~
-use~
+~
 11 33554433 2049 324
 0 0 0 0
 4 50000 20000
@@ -312,7 +312,7 @@ blue velvet choker~
 a blue velvet choker with a metal clasp~
 A long velvet strip with a metal clasp lies crumpled on the ground.
 ~
-use~
+~
 11 33554464 5 2147484019
 0 0 0 0
 3 15000 10000

@@ -531,7 +531,7 @@ sausage bun~
 a sausage on a bun~
 A sausage in a grease soaked bun lays here uneaten.
 ~
-use~
+~
 19 16 1 0
 12 0 0 0
 1 25 25
@@ -540,7 +540,7 @@ rat stick~
 a rat on a stick~
 A rat that's been skewered on a stick and dipped in ketchup lays here.
 ~
-use~
+~
 19 16 1 0
 12 0 0 0
 1 25 25
@@ -549,7 +549,7 @@ small wooden club~
 a club~
 A small wooden club has been carelessly discarded here.
 ~
-use~
+~
 5 16 8193 0
 0 1 1 4
 5 500 500
@@ -560,7 +560,7 @@ dwarven bread~
 a bread~
 A loaf of something that was meant to resemble bread sits on the floor.
 ~
-use~
+~
 5 8 8193 0
 0 2 4 4
 25 500 500
@@ -573,7 +573,7 @@ leather apron~
 an apron~
 A pile of leather lays on the floor.
 ~
-use~
+~
 9 16 1033 0
 0 0 0 0
 40 750 750
@@ -584,7 +584,7 @@ razor~
 a razor~
 A straight razor glints evilly at you from the floor.
 ~
-use~
+~
 5 4 24577 2684354560
 0 1 3 3
 10 1000 1000
@@ -597,7 +597,7 @@ rock boulder~
 a boulder~
 A really big rock sits here.
 ~
-use~
+~
 8 8 1 0
 0 0 0 0
 250 5 5
@@ -606,7 +606,7 @@ gem stone rock~
 a shiny rock~
 A shiny gem glints at you from the floor.
 ~
-use~
+~
 8 8 1 0
 0 0 0 0
 1 250 250
@@ -615,7 +615,7 @@ display case~
 a case~
 A display case for gemstones sits here.
 ~
-use~
+~
 13 4 0 0
 0 0 0 0
 750 0 -1

@@ -543,7 +543,7 @@ plain white rock~
 a rock~
 A plain white rock sits here.
 ~
-use~
+~
 11 41 1064961 0
 0 0 0 0
 10 10000 4000
@@ -558,7 +558,7 @@ hunter green stone~
 a hunter-green stone~
 A hunter-green stone lies here.
 ~
-use~
+~
 11 41 16385 0
 0 0 0 0
 1 10000 5000
@@ -573,7 +573,7 @@ flying machine~
 a flying machine~
 A small flying machine sits here.
 ~
-use~
+~
 11 33554469 1048577 0
 0 0 0 0
 1 10000 3000
@@ -588,7 +588,7 @@ key silver~
 a silver key~
 A silver key lies here.
 ~
-use~
+~
 18 5 1 0
 0 0 0 0
 5 0 -1
@@ -599,7 +599,7 @@ key bronze~
 a bronze key~
 A bronze key lies here.
 ~
-use~
+~
 18 5 1 0
 0 0 0 0
 5 0 -1
@@ -610,7 +610,7 @@ golem leggings~
 the golem leggings~
 A pair of golem leggings lie here.
 ~
-use~
+~
 9 16 33 16777216
 5 5 0 0
 5 10000 4000
@@ -623,7 +623,7 @@ golem gauntlets~
 the golem gauntlets~
 A pair of golem gauntlets lie here.
 ~
-use~
+~
 9 16 129 16777216
 5 5 0 0
 5 10000 4000
@@ -638,7 +638,7 @@ golem helm~
 the golem helm~
 A golem helm lies here.
 ~
-use~
+~
 9 16 17 16777216
 5 5 0 0
 5 10000 4000
@@ -651,7 +651,7 @@ golem plate~
 the golem plate~
 A golem plate lies here.
 ~
-use~
+~
 9 16 9 16777216
 5 5 0 0
 5 10000 4000
@@ -664,7 +664,7 @@ golem boots~
 the golem boots~
 A pair of golem boots lie here.
 ~
-use~
+~
 9 16 65 16777216
 5 5 0 0
 5 10000 4000
@@ -677,7 +677,7 @@ golem sleeves~
 the golem sleeves~
 A pair of golem sleeves lie here.
 ~
-use~
+~
 9 16 257 16777216
 5 5 0 0
 5 10000 4000
@@ -690,7 +690,7 @@ cursed flying machine~
 a cursed flying machine~
 A toy flying machine lies here.
 ~
-use~
+~
 11 133 1048577 16777216
 0 0 0 0
 0 0 0
@@ -707,7 +707,7 @@ golem sword~
 a golem's sword~
 A red sword lies here.
 ~
-use~
+~
 5 292 8193 16777216
 0 2 6 3
 10 10000 4000
@@ -720,7 +720,7 @@ matron sword~
 the matron's sword~
 A sword lies here.
 ~
-use~
+~
 5 4 8193 0
 0 3 4 3
 10 20000 8000

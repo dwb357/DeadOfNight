@@ -101,7 +101,7 @@ wedding cake slice~
 the slice of wedding cake~
 A slice of wedding cake is here looking delicate and sugary.
 ~
-use~
+~
 19 16 1 0
 2 0 0 0
 1 100 100
@@ -112,7 +112,7 @@ wine glass fluted~
 a fluted glass~
 A fluted glass rests here, full of wine.
 ~
-use~
+~
 17 16 1 0
 2 2 2 0
 1 200 200
@@ -123,7 +123,7 @@ glass milk~
 a glass of milk~
 A glass of milk sits here waiting to strengthen your bones.
 ~
-use~
+~
 10 16 16385 0
 5 39 0 0
 1 1000 1000
@@ -134,7 +134,7 @@ cream puff swan~
 a cream puff swan~
 A swan-shaped cream puff sits here full of chocolate mousse.
 ~
-use~
+~
 19 16 1 0
 2 0 0 0
 1 150 150
@@ -145,7 +145,7 @@ bowl stew~
 a bowl of stew~
 A nice wooden bowl of stew tantalizes your nose.
 ~
-use~
+~
 19 16 1 0
 7 0 0 0
 1 75 75
@@ -156,7 +156,7 @@ north guest key tarnished~
 the tarnished key~
 A tarnished key makes you want to look at it.
 ~
-use~
+~
 18 4 16385 0
 0 0 0 0
 1 100 -1
@@ -170,7 +170,7 @@ south guest key small~
 the small key~
 A small key makes you want to look at it.
 ~
-use~
+~
 18 4 16385 0
 0 0 0 0
 1 100 -1
@@ -184,7 +184,7 @@ blue glass key~
 the blue glass key~
 A tiny glass key lies here shimmering blue.
 ~
-use~
+~
 18 42 16385 0
 0 0 0 0
 1 100 -1
@@ -195,7 +195,7 @@ waterfall pond water~
 the waterfall~
 A small pond with a waterfall tinkles in one corner of the garden.
 ~
-use~
+~
 17 27 0 0
 24 24 0 2
 20000 0 -1

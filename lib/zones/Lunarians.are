@@ -786,7 +786,7 @@ potion lunarians vigor refresh~
 Potion of Vigor~
 A Potion of Vigor Lies here
 ~
-use~
+~
 10 65 1 0
 20 85 0 0
 1 8500 2000
@@ -797,7 +797,7 @@ lunarians moon gem key~
 A Moon gem~
 A Small glittering Moon Gem lies here
 ~
-use~
+~
 18 7 1064961 0
 0 0 0 0
 1 160000 1
@@ -808,7 +808,7 @@ lunarians moonstone box~
 A Moonstone Box~
 You See a small box of milky white stones
 ~
-use~
+~
 15 0 16385 0
 50 0 0 0
 5 1000 1

@@ -487,7 +487,7 @@ cavaliers guards vest~
 An odd vest~
 A odd vest lays here, waiting for someone to use it.
 ~
-use~
+~
 11 0 1033 0
 0 0 0 0
 8 20000 5000
@@ -498,7 +498,7 @@ cavaliers board parchment~
 cavalier board~
 An enormous, glimmering sheet of parchment hovers here.
 ~
-use~
+~
 24 3 0 0
 0 0 0 0
 300 1 -1
@@ -509,7 +509,7 @@ cavaliers atm~
 cavaliers atm~
 A magical money-changer is affixed to the wall.
 ~
-use~
+~
 12 7 0 0
 0 0 0 0
 300 0 0
@@ -520,7 +520,7 @@ cavaliers fountain cooler~
 a water cooler~
 A water cooler rests here, full of rejuvinating mineral water.
 ~
-use~
+~
 17 0 0 0
 0 0 0 0
 300 1 -1
@@ -531,7 +531,7 @@ cavaliers vault key~
 the Cavaliers key~
 A bright, shiny key lies here with an inscription:  reward for return.
 ~
-use~
+~
 18 103 16384 0
 0 0 0 0
 1 1 1

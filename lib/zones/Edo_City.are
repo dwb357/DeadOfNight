@@ -636,7 +636,7 @@ fountain~
 the fountain~
 A beautiful fountain of while marble rests here.
 ~
-use~
+~
 17 0 0 0
 24 24 0 2
 10000 0 0
@@ -649,7 +649,7 @@ coffee cup~
 a coffee cup~
 A coffee cup rests here, freshly brewed.
 ~
-use~
+~
 17 0 1 0
 2 2 12 0
 1 15 10
@@ -660,7 +660,7 @@ sushi fish rice~
 some sushi~
 Some raw fish and sticky rice wrapped in seaweed waits to be eaten.
 ~
-use~
+~
 19 0 1 0
 6 0 0 0
 1 25 10
@@ -671,7 +671,7 @@ okonomiyaki pizza pancake~
 some okonomiyaki~
 An oriental pizza pancake sits here covered in sauce.
 ~
-use~
+~
 19 0 1 0
 12 0 0 0
 2 50 20
@@ -682,7 +682,7 @@ yakitori chicken~
 some marinated yakitori~
 Some delicious grilled chicken makes you hungry.
 ~
-use~
+~
 19 0 1 0
 8 0 0 0
 2 75 50
@@ -693,7 +693,7 @@ rice cakes~
 some rice cakes~
 Litle balls of rice and meat sits on a platter.
 ~
-use~
+~
 19 0 1 0
 6 0 0 0
 1 15 15
@@ -704,7 +704,7 @@ sake jar~
 a jar of Sake~
 A large jar of Sake sits here.
 ~
-use~
+~
 17 0 1 0
 24 24 8 0
 5 500 50
@@ -715,7 +715,7 @@ kirin beer can unicorn~
 a can of kirin beer~
 A can of beer with an oriental unicorn on it looks good and cold.
 ~
-use~
+~
 17 0 1 0
 4 4 1 0
 1 50 50
@@ -726,7 +726,7 @@ haramaki armor~
 a standard haramaki~
 The standard armor of Samurai rests here.
 ~
-use~
+~
 9 0 9 0
 10 10 0 0
 10 1200 500
@@ -739,7 +739,7 @@ hakama pants~
 a set of hakama~
 Wide baggy pants of oriental design await an owner.
 ~
-use~
+~
 11 0 33 0
 8 8 0 0
 2 1100 300
@@ -752,7 +752,7 @@ kimono robe overcoat~
 a kimono~
 An exotic kimono hangs on a rack.
 ~
-use~
+~
 11 0 1033 0
 5 5 0 0
 2 950 150
@@ -765,7 +765,7 @@ obi belt oriental~
 an oriental belt~
 A wide belt made of cloth rests here.
 ~
-use~
+~
 15 0 2049 0
 10 1 0 0
 1 1400 200
@@ -776,7 +776,7 @@ sandals wooden~
 a pair of wooden sandals~
 A pair of wooden sandals with leather straps sits here.
 ~
-use~
+~
 11 0 65 0
 0 0 0 0
 3 400 100
@@ -787,7 +787,7 @@ standard kobuto helm~
 a standard issue kobuto~
 A standard issue helm waits to be taken.
 ~
-use~
+~
 9 0 17 0
 7 7 0 0
 4 1075 175
@@ -800,7 +800,7 @@ boat oar~
 a boat oar~
 The sturdy oar from a boat lies here forgotten.
 ~
-use~
+~
 5 536870928 8193 0
 0 2 4 4
 5 1200 100
@@ -811,7 +811,7 @@ katana sword blade~
 a katana blade~
 The curved sword of Samurai gleams in the light.
 ~
-use~
+~
 5 4 8193 1073741899
 0 3 4 3
 6 20000 10000
@@ -822,7 +822,7 @@ oriental bow yumi~
 an oriental bow~
 A large bow of ancient design rest against a wall.
 ~
-use~
+~
 6 0 8193 67
 10 3 3 3019
 4 8200 4200
@@ -833,7 +833,7 @@ oriental spear yari~
 an oriental spear~
 A spear with a long, groved blade leans against the wall.
 ~
-use~
+~
 5 0 8193 67
 0 2 4 13
 10 20200 5200
@@ -844,7 +844,7 @@ hibana bow~
 the Hibana bow~
 A bow that sparkles like the night rests here.
 ~
-use~
+~
 6 33554443 8193 67
 14 5 3 3021
 3 40000 12000
@@ -857,7 +857,7 @@ fine katana sword~
 a fine katana sword~
 A masterfully refined sword of the Orient waits for its owner.
 ~
-use~
+~
 5 33554436 8193 1610612803
 0 3 6 3
 7 95000 26000
@@ -870,7 +870,7 @@ teaspoon gold~
 a teaspoon~
 A teaspoon made of gold rests in the master's hands.
 ~
-use~
+~
 5 0 24577 0
 0 2 4 7
 1 4500 1000
@@ -881,7 +881,7 @@ lantern light lamp paper~
 a paper lamp~
 A colorful lamp covered in crinkle paper lights the way.
 ~
-use~
+~
 1 1 81921 0
 0 0 0 0
 3 15 25
@@ -892,7 +892,7 @@ tunic shirt~
 a tunic~
 A simple tunic shirt is lying here folded.
 ~
-use~
+~
 11 0 9 0
 2 2 0 0
 4 220 120
@@ -905,7 +905,7 @@ chain whip~
 a chain whip~
 Long links of harsh chain form a brutal whip.
 ~
-use~
+~
 5 0 8193 0
 0 2 6 2
 5 8300 1300
@@ -916,7 +916,7 @@ potion healing incense~
 an incense potion~
 A bottle filled with heady smoke smells good here.
 ~
-use~
+~
 10 64 1 0
 25 15 0 0
 1 5500 5500
@@ -927,7 +927,7 @@ potion ninja shadow~
 a shadow potion~
 A small tube filled with an inky black substance hides here.
 ~
-use~
+~
 10 33554496 1 0
 35 29 0 0
 1 35000 6500
@@ -938,7 +938,7 @@ scroll recall~
 a recall scroll~
 A scroll of recall sits here.
 ~
-use~
+~
 2 64 1 0
 1 42 0 0
 0 3200 3200
@@ -949,7 +949,7 @@ dagger~
 a dagger~
 A dagger glints sharply in the light.
 ~
-use~
+~
 5 0 57345 0
 0 2 4 1
 0 20 120
@@ -960,7 +960,7 @@ scroll identify~
 an identify scroll~
 A scroll of identify sits here.
 ~
-use~
+~
 2 64 1 0
 1 53 0 0
 0 2000 2000
@@ -971,7 +971,7 @@ tea green cup~
 a cup of green tea~
 A cup of green tea steams here.
 ~
-use~
+~
 17 0 1 0
 3 3 11 0
 0 15 150
@@ -980,7 +980,7 @@ star arrow~
 the star arrow~
 An arrow birthed of stars rests here.
 ~
-use~
+~
 7 0 1 0
 30 2 8 3021
 0 100 10000
@@ -991,7 +991,7 @@ potion adren ginseng~
 a vial of ginseng~
 A vial of ginseng extract sits here.
 ~
-use~
+~
 10 64 1 0
 20 28 0 0
 0 12000 1000
@@ -1002,7 +1002,7 @@ arrow edo wood~
 a wooden arrow~
 A wooden arrow points at the ground
 ~
-use~
+~
 7 0 0 0
 20 2 4 3019
 0 1200 550

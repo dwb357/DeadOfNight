@@ -388,7 +388,7 @@ watchers fountain~
 fountain~
 A thin line of light hangs suspended in the air, occasional bursting water.
 ~
-use~
+~
 17 64 0 0
 0 0 0 0
 0 0 0
@@ -404,7 +404,7 @@ watchers treasure chest~
 treasure chest~
 An old treasure chest rests here.
 ~
-use~
+~
 12 0 0 0
 0 0 0 0
 0 0 0
@@ -415,7 +415,7 @@ watchers board silver mirror~
 silver mirror~
 A silver mirror hovers here, showing visions of people and places.
 ~
-use~
+~
 24 0 0 0
 0 0 0 0
 0 0 0

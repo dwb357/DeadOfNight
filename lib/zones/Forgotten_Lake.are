@@ -133,7 +133,7 @@ sword shadow hawk~
 Shadow Hawk~
 Before you hovers a massive black-bladed sword burning with a blue flame.
 ~
-use~
+~
 5 33554501 8193 2684354667
 0 8 6 3
 20 50000 75000
@@ -150,7 +150,7 @@ treasure gold huge~
 A Huge Treasure~
 A huge treasure is here.
 ~
-use~
+~
 20 0 1 0
 100000 0 0 0
 100 0 0
@@ -159,7 +159,7 @@ tentacle~
 huge tentacles~
 Before you lie the dangerous tentacles of an Aboleth.
 ~
-use~
+~
 5 33554448 8193 3770679361
 0 6 9 10
 20 0 0

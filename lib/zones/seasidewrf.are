@@ -208,7 +208,7 @@ sword~
 the sword~
 A large sword lies in the dust.
 ~
-use~
+~
 5 33554436 8193 105
 0 4 8 3
 20 50000 50000
@@ -221,7 +221,7 @@ shield~
 the shield~
 A round disk of metal lies here.
 ~
-use~
+~
 9 33554500 16385 105
 15 15 0 0
 8 50000 50000
@@ -234,7 +234,7 @@ heart stone~
 the heart stone~
 A large clear gem can almost been seen against the ground.
 ~
-use~
+~
 8 40 1048577 2147483648
 0 0 0 0
 1 100000 100000

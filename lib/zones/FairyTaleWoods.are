@@ -351,7 +351,7 @@ witchs staff curse~
 the witch's staff~
 A twisted wooden staff lies here, pulsing.
 ~
-use~
+~
 4 81 16385 2151678876
 30 17 7 7
 4 5000 5000
@@ -366,7 +366,7 @@ basket picnic~
 a picnic basket~
 A wicker basket with goodies looks inviting.
 ~
-use~
+~
 5 33554448 8193 2151677952
 0 4 8 4
 10 4000 14000
@@ -379,7 +379,7 @@ slippers golden~
 the golden slippers~
 A pair of golden slippers lie here with a bit of pitch on them.
 ~
-use~
+~
 11 67108933 65 6292000
 0 0 0 0
 1 15000 10000
@@ -392,7 +392,7 @@ bean magic~
 the magic bean~
 A tiny bean catches your eye.
 ~
-use~
+~
 19 33620051 1 0
 1 0 0 0
 1 30000 30000

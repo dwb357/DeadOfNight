@@ -207,7 +207,7 @@ wooden sword~
 a wooden sword~
 A wooden sword lies here.
 ~
-use~
+~
 5 64 8193 1610612843
 0 2 5 3
 4 1222 1000
@@ -220,7 +220,7 @@ longsword~
 a longsword~
 A longsword is stuck into the dirt here.
 ~
-use~
+~
 5 64 8193 1610612835
 0 3 5 3
 3 5555 5000
@@ -233,7 +233,7 @@ dagger~
 a small dagger~
 A small dagger that looks like it is light and easy to use lies here.
 ~
-use~
+~
 5 0 24577 1610612736
 0 3 3 11
 2 500 1000
@@ -246,7 +246,7 @@ breech cloth~
 a small piece of cloth~
 This is a cloth that is used to cover the genital area.
 ~
-use~
+~
 9 0 9 99
 12 12 0 0
 2 15000 20000
@@ -263,7 +263,7 @@ pole-arm~
 a pole-arm~
 A long pole-arm leans against a wall.
 ~
-use~
+~
 5 0 8193 1610612843
 0 3 5 5
 12 3215 3500
@@ -276,7 +276,7 @@ small fountain~
 a fountain~
 A small burbling fountain is here.
 ~
-use~
+~
 17 0 0 0
 0 0 0 0
 9999 0 -1

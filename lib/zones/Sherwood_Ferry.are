@@ -181,7 +181,7 @@ wedding ring~
 a wedding ring~
 A band of sparkling gold lays on the ground.
 ~
-use~
+~
 11 1 3 0
 0 0 0 0
 1 2000000 0
@@ -200,7 +200,7 @@ engagement ring~
 an engagement ring~
 A gold engagement ring with  a sparkling heart shaped diamond lays here.
 ~
-use~
+~
 11 4 3 0
 0 0 0 0
 1 1000000 0
@@ -219,7 +219,7 @@ wedding dress~
 a satin wedding dress~
 A satin wedding dress lays in a crumpled heap on the ground.
 ~
-use~
+~
 13 0 9 0
 0 0 0 0
 5 10000 5000
@@ -237,7 +237,7 @@ black tuxedo~
 a black tuxedo~
 A black tuxedo lies crumpled in a heap on the ground.
 ~
-use~
+~
 11 0 9 0
 0 0 0 0
 5 10000 5000
@@ -253,7 +253,7 @@ blue garter~
 a blue garter~
 A blue satin garter lays here.
 ~
-use~
+~
 11 0 33 0
 0 0 0 0
 1 2000 1000
@@ -268,7 +268,7 @@ flower bouquet~
 a flower bouquet~
 A flower bouquet made of white roses, pink carnations and baby breath.
 ~
-use~
+~
 12 0 129 0
 0 0 0 0
 1 1000 500
@@ -283,7 +283,7 @@ wedding invitation~
 a wedding invitation~
 A wedding invitation lays here.
 ~
-use~
+~
 16 16 16385 0
 0 0 0 0
 1 50 25
@@ -294,7 +294,7 @@ high-heeled shoes~
 white high-heeled shoes~
 White shoes with very tall heels lay here.
 ~
-use~
+~
 11 0 65 0
 0 0 0 0
 1 5000 2500
@@ -310,7 +310,7 @@ black shoes~
 black shoes~
 A pair of highly polish black shoes lay here.
 ~
-use~
+~
 11 0 65 0
 0 0 0 0
 2 5000 2500
@@ -326,7 +326,7 @@ priests robe~
 a priest's robe~
 A white robe that has been embroidered with a gold design lays here.
 ~
-use~
+~
 11 0 9 0
 0 0 0 0
 5 10000 5000
@@ -342,7 +342,7 @@ slice wedding cake~
 a slice of wedding cake~
 A slice of wedding cake lays here.  It looks like it would taste really good.
 ~
-use~
+~
 19 16 1 0
 12 0 0 0
 1 10 5
@@ -358,7 +358,7 @@ champagne glass~
 a glass of champagne~
 A glass of champagne sits here.
 ~
-use~
+~
 17 0 1 0
 4 4 3 0
 1 25 12
@@ -376,7 +376,7 @@ duck la'orange~
 a roasted duck in an orange sauce~
 A roasted duck covered in a tasty orange sauce lays on a plate here.
 ~
-use~
+~
 19 16 1 0
 12 0 0 0
 2 40 20
@@ -392,7 +392,7 @@ tossed salad~
 a tossed salad~
 A tossed salad lays here.
 ~
-use~
+~
 19 16 1 0
 12 0 0 0
 1 10 5
@@ -408,7 +408,7 @@ prime rib beef~
 a prime rib~
 A tasty piece of beef, delicate roasted to suit your taste buds lays here.
 ~
-use~
+~
 19 16 1 0
 12 0 0 0
 2 40 20
@@ -424,7 +424,7 @@ vault key~
 a vault key~
 A small pewter keys lays here.
 ~
-use~
+~
 18 0 16385 0
 0 0 0 0
 1 0 -1
@@ -440,7 +440,7 @@ suite key~
 a suite key~
 A suite key lays on the floor here.
 ~
-use~
+~
 18 0 16385 0
 0 0 0 0
 1 0 -1

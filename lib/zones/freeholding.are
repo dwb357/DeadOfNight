@@ -594,7 +594,7 @@ stone spear~
 the stone spear~
 A spear made entirely of black stone rests here.
 ~
-use~
+~
 5 8 8193 73
 0 2 8 11
 15 200 200
@@ -605,7 +605,7 @@ spear small~
 the spear~
 A small sharpened bit of wood lies here on the ground.
 ~
-use~
+~
 5 16 57345 73
 0 1 6 11
 10 200 200
@@ -616,7 +616,7 @@ ritual dagger~
 the dagger~
 An ornate dagger gleams at you from the ground.
 ~
-use~
+~
 5 65540 24577 0
 0 1 6 1
 3 10000 10000
@@ -627,7 +627,7 @@ spear~
 the spear~
 A large war spear lies here on the ground.
 ~
-use~
+~
 5 16 8193 73
 0 2 6 11
 22 5000 5000
@@ -638,7 +638,7 @@ shield~
 the shield~
 An oblong piece of iron wood lies upon the ground.
 ~
-use~
+~
 9 16 16385 73
 15 15 0 0
 10 600 600
@@ -651,7 +651,7 @@ flower shirt~
 the shirt~
 A pile of large floral print lies here, glaring at you.
 ~
-use~
+~
 11 16 9 0
 0 0 0 0
 2 400 400
@@ -662,7 +662,7 @@ shorts~
 the shorts~
 A pile of khaki cotton blends with the dust.
 ~
-use~
+~
 11 16 33 0
 0 0 0 0
 2 400 400
@@ -673,7 +673,7 @@ jade necklace~
 the necklace~
 A necklace with jade beads sits here.
 ~
-use~
+~
 11 8 16389 0
 0 0 0 0
 2 5000 5000
@@ -686,7 +686,7 @@ string beads~
 the string of beads~
 A string of beads gleam dully upon the ground.
 ~
-use~
+~
 11 8 16389 0
 0 0 0 0
 2 5000 5000
@@ -697,7 +697,7 @@ sacrificial dagger sacrifice~
 the dagger~
 A blob of metal and jade in the shape of a dagger lays here.
 ~
-use~
+~
 8 12 1 0
 0 0 0 0
 3 10000 10000
@@ -708,7 +708,7 @@ jade figurine~
 the piece of jade~
 A piece of jade sits here, carved into a blob.
 ~
-use~
+~
 8 8 1 0
 0 0 0 0
 3 10000 10000
@@ -719,7 +719,7 @@ amber necklace~
 the necklace~
 A necklace of amber beads sits here.
 ~
-use~
+~
 11 16 16389 0
 0 0 0 0
 2 6000 6000
@@ -730,7 +730,7 @@ silver cross neckchain chain~
 the silver cross~
 A small silver cross on a chain sits here.
 ~
-use~
+~
 11 33554756 5 1073741824
 0 0 0 0
 1 60000 60000
@@ -743,7 +743,7 @@ sigil ring~
 the ring~
 A heavy copper ring sits here.
 ~
-use~
+~
 11 132 3 0
 0 0 0 0
 2 6000 6000
@@ -758,7 +758,7 @@ gold torc golden circlet~
 the torc~
 A circlet of gold lays here in the dirt.
 ~
-use~
+~
 11 4 5 0
 0 0 0 0
 4 5000 5000
@@ -769,7 +769,7 @@ doll straw figure~
 the doll~
 A small straw doll lays here in the dust.
 ~
-use~
+~
 3 144 16385 2147483648
 30 17 3 3
 1 0 0
@@ -780,7 +780,7 @@ brass small key~
 the key~
 A small brass key lays here, with no door to open.
 ~
-use~
+~
 18 4 16385 0
 0 0 0 0
 1 10 -1

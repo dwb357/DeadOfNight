@@ -88,7 +88,7 @@ martyrs charter~
 the Martyrs Charter~
 A finely bound tome bearing the insignia of the Martyrs
 ~
-use~
+~
 12 0 1 0
 0 0 0 0
 1 0 0
@@ -99,7 +99,7 @@ martyrs potion waterbreath~
 a potion of fish scales~
 A bottle that shimmers with the looks of a rainbow.
 ~
-use~
+~
 10 65554 16385 0
 35 68 0 0
 1 2500 1
@@ -110,7 +110,7 @@ martyrs cookie~
 a martyrs cookie~
 a white sugar cookie lies here
 ~
-use~
+~
 19 256 16385 1073741824
 3 0 0 0
 1 10 100
@@ -119,7 +119,7 @@ martyrs potion heal~
 Martyrs' Potion of Justice~
 a pure white potion glows with the light of justice.
 ~
-use~
+~
 10 65554 16385 0
 35 28 0 0
 1 5000 1
@@ -130,7 +130,7 @@ martyrs board~
 the martyrs board~
 A small red log book with a head of a minotaur.
 ~
-use~
+~
 24 512 0 0
 0 0 0 0
 250 0 0
@@ -141,7 +141,7 @@ martyrs inner circle board~
 the board of the Inner-Circle~
 A massive stone slob with etchings on it.
 ~
-use~
+~
 24 512 0 0
 0 0 0 0
 250 0 0
@@ -152,7 +152,7 @@ martyrs fountain~
 a fountain~
 A flowing fountain with crystal clear water.
 ~
-use~
+~
 17 513 0 0
 0 0 0 0
 1000 0 0
@@ -163,7 +163,7 @@ martyrs atm~
 an atm~
 A cash machine is here at your service.
 ~
-use~
+~
 12 512 0 0
 0 0 0 0
 9999 0 0

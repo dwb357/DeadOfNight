@@ -151,7 +151,7 @@ quest gem 1~
 a glowing green gem~
 a small gem, shaped like a heart, lies here glowing a faint green color
 ~
-use~
+~
 12 134217800 16385 0
 0 0 0 0
 0 0 0
@@ -165,7 +165,7 @@ quest gem 2~
 a glowing yellow gem~
 a small gem, shaped like a heart, lies here glowing a faint yellow color
 ~
-use~
+~
 12 134217800 16385 0
 0 0 0 0
 0 0 0
@@ -179,7 +179,7 @@ quest gem 5~
 a glowing blue gem~
 a small gem, shaped like a heart, lies here glowing a faint blue color
 ~
-use~
+~
 12 134217800 16385 0
 0 0 0 0
 0 0 0
@@ -193,7 +193,7 @@ quest gem 10~
 a glowing red gem~
 a small gem, shaped like a heart, lies here glowing a faint red color
 ~
-use~
+~
 12 134217800 16385 0
 0 0 0 0
 0 0 0
@@ -207,7 +207,7 @@ quest gem 15~
 a glowing purple gem~
 a small gem, shaped like a heart, lies here glowing a faint purple color
 ~
-use~
+~
 12 134217800 16385 0
 0 0 0 0
 0 0 0
@@ -221,7 +221,7 @@ quest gem 20~
 a glowing orange gem~
 a small gem, shaped like a heart, lies here glowing a faint orange color
 ~
-use~
+~
 12 134217800 16385 0
 0 0 0 0
 0 0 0
@@ -235,7 +235,7 @@ quest gem 50~
 a glowing white gem~
 a small gem, shaped like a heart, lies here glowing brightly
 ~
-use~
+~
 12 134217800 16385 0
 0 0 0 0
 0 0 0
@@ -249,7 +249,7 @@ quest token 5 five~
 a 5 point quest token~
 A quest token worth 5 points is here
 ~
-use~
+~
 12 0 16385 0
 0 0 0 0
 1 100 0
@@ -260,7 +260,7 @@ quest token 1 one~
 a 1 point quest token~
 A 1 point quest token is here.
 ~
-use~
+~
 12 0 16385 0
 0 0 0 0
 1 100 0
@@ -271,7 +271,7 @@ immortal potion mana~
 an Immortal Potion of Energy~
 An Immortal Potion of Energy lies on the ground.
 ~
-use~
+~
 10 0 16385 0
 50 100 0 0
 1 100 0
@@ -282,7 +282,7 @@ immortal potion sanctuary~
 an Immortal Potion of Sanctuary~
 An Immortal Potion of Sanctuary lies on the ground.
 ~
-use~
+~
 10 0 16385 0
 50 36 0 0
 1 100 0
@@ -293,7 +293,7 @@ immortal potion refresh~
 an Immortal Potion of Refresh~
 An Immortal Potion of Refresh lies on the ground.
 ~
-use~
+~
 10 0 16385 0
 50 85 0 0
 1 100 0
@@ -304,7 +304,7 @@ immortal potion heal~
 an Immortal Potion of Healing~
 An Immortal Potion of Healing lies on the floor.
 ~
-use~
+~
 10 0 16385 0
 50 28 28 28
 1 100 0
@@ -315,7 +315,7 @@ quest clue scroll~
 a clue scroll~
 A not so subtle clue is here on the ground.
 ~
-use~
+~
 16 268435456 0 0
 0 0 0 0
 1 100 0
@@ -326,7 +326,7 @@ quill pen~
 a quill pen~
 A large feather floats slowly toward the ground.
 ~
-use~
+~
 21 0 1 0
 0 0 0 0
 1 100 0
@@ -337,7 +337,7 @@ quest bag baggie~
 a clear plastic baggie~
 A clear plastic baggie isn't lying on the ground.
 ~
-use~
+~
 15 268435456 1 0
 300 0 0 0
 1 100 -1
@@ -412,708 +412,9 @@ heads, strange translucent bags... and wait, is there something MOVING
 back there?
 ~
 S
-#29002
-unnamed~
-
-~
-0 0 0
-S
-#29003
-unnamed~
-
-~
-0 0 0
-S
-#29004
-unnamed~
-
-~
-0 0 0
-S
-#29005
-unnamed~
-
-~
-0 0 0
-S
-#29006
-unnamed~
-
-~
-0 0 0
-S
-#29007
-unnamed~
-
-~
-0 0 0
-S
-#29008
-unnamed~
-
-~
-0 0 0
-S
-#29009
-unnamed~
-
-~
-0 0 0
-S
-#29010
-unnamed~
-
-~
-0 0 0
-S
-#29011
-unnamed~
-
-~
-0 0 0
-S
-#29012
-unnamed~
-
-~
-0 0 0
-S
-#29013
-unnamed~
-
-~
-0 0 0
-S
-#29014
-unnamed~
-
-~
-0 0 0
-S
-#29015
-unnamed~
-
-~
-0 0 0
-S
-#29016
-unnamed~
-
-~
-0 0 0
-S
-#29017
-unnamed~
-
-~
-0 0 0
-S
-#29018
-unnamed~
-
-~
-0 0 0
-S
-#29019
-unnamed~
-
-~
-0 0 0
-S
-#29020
-unnamed~
-
-~
-0 0 0
-S
-#29021
-unnamed~
-
-~
-0 0 0
-S
-#29022
-unnamed~
-
-~
-0 0 0
-S
-#29023
-unnamed~
-
-~
-0 0 0
-S
-#29024
-unnamed~
-
-~
-0 0 0
-S
-#29025
-unnamed~
-
-~
-0 0 0
-S
-#29026
-unnamed~
-
-~
-0 0 0
-S
-#29027
-unnamed~
-
-~
-0 0 0
-S
-#29028
-unnamed~
-
-~
-0 0 0
-S
-#29029
-unnamed~
-
-~
-0 0 0
-S
-#29030
-unnamed~
-
-~
-0 0 0
-S
-#29031
-unnamed~
-
-~
-0 0 0
-S
-#29032
-unnamed~
-
-~
-0 0 0
-S
-#29033
-unnamed~
-
-~
-0 0 0
-S
-#29034
-unnamed~
-
-~
-0 0 0
-S
-#29035
-unnamed~
-
-~
-0 0 0
-S
-#29036
-unnamed~
-
-~
-0 0 0
-S
-#29037
-unnamed~
-
-~
-0 0 0
-S
-#29038
-unnamed~
-
-~
-0 0 0
-S
-#29039
-unnamed~
-
-~
-0 0 0
-S
-#29040
-unnamed~
-
-~
-0 0 0
-S
-#29041
-unnamed~
-
-~
-0 0 0
-S
-#29042
-unnamed~
-
-~
-0 0 0
-S
-#29043
-unnamed~
-
-~
-0 0 0
-S
-#29044
-unnamed~
-
-~
-0 0 0
-S
-#29045
-unnamed~
-
-~
-0 0 0
-S
-#29046
-unnamed~
-
-~
-0 0 0
-S
-#29047
-unnamed~
-
-~
-0 0 0
-S
-#29048
-unnamed~
-
-~
-0 0 0
-S
-#29049
-unnamed~
-
-~
-0 0 0
-S
-#29050
-unnamed~
-
-~
-0 0 0
-S
-#29051
-unnamed~
-
-~
-0 0 0
-S
-#29052
-unnamed~
-
-~
-0 0 0
-S
-#29053
-unnamed~
-
-~
-0 0 0
-S
-#29054
-unnamed~
-
-~
-0 0 0
-S
-#29055
-unnamed~
-
-~
-0 0 0
-S
-#29056
-unnamed~
-
-~
-0 0 0
-S
-#29057
-unnamed~
-
-~
-0 0 0
-S
-#29058
-unnamed~
-
-~
-0 0 0
-S
-#29059
-unnamed~
-
-~
-0 0 0
-S
-#29060
-unnamed~
-
-~
-0 0 0
-S
-#29061
-unnamed~
-
-~
-0 0 0
-S
-#29062
-unnamed~
-
-~
-0 0 0
-S
-#29063
-unnamed~
-
-~
-0 0 0
-S
-#29064
-unnamed~
-
-~
-0 0 0
-S
-#29065
-unnamed~
-
-~
-0 0 0
-S
-#29066
-unnamed~
-
-~
-0 0 0
-S
-#29067
-unnamed~
-
-~
-0 0 0
-S
-#29068
-unnamed~
-
-~
-0 0 0
-S
-#29069
-unnamed~
-
-~
-0 0 0
-S
-#29070
-unnamed~
-
-~
-0 0 0
-S
-#29071
-unnamed~
-
-~
-0 0 0
-S
-#29072
-unnamed~
-
-~
-0 0 0
-S
-#29073
-unnamed~
-
-~
-0 0 0
-S
-#29074
-unnamed~
-
-~
-0 0 0
-S
-#29075
-unnamed~
-
-~
-0 0 0
-S
-#29076
-unnamed~
-
-~
-0 0 0
-S
-#29077
-unnamed~
-
-~
-0 0 0
-S
-#29078
-unnamed~
-
-~
-0 0 0
-S
-#29079
-unnamed~
-
-~
-0 0 0
-S
-#29080
-unnamed~
-
-~
-0 0 0
-S
-#29081
-unnamed~
-
-~
-0 0 0
-S
-#29082
-unnamed~
-
-~
-0 0 0
-S
-#29083
-unnamed~
-
-~
-0 0 0
-S
-#29084
-unnamed~
-
-~
-0 0 0
-S
-#29085
-unnamed~
-
-~
-0 0 0
-S
-#29086
-unnamed~
-
-~
-0 0 0
-S
-#29087
-unnamed~
-
-~
-0 0 0
-S
-#29088
-unnamed~
-
-~
-0 0 0
-S
-#29089
-unnamed~
-
-~
-0 0 0
-S
-#29090
-unnamed~
-
-~
-0 0 0
-S
-#29091
-unnamed~
-
-~
-0 0 0
-S
-#29092
-unnamed~
-
-~
-0 0 0
-S
-#29093
-unnamed~
-
-~
-0 0 0
-S
-#29094
-unnamed~
-
-~
-0 0 0
-S
-#29095
-unnamed~
-
-~
-0 0 0
-S
-#29096
-unnamed~
-
-~
-0 0 0
-S
-#29097
-unnamed~
-
-~
-0 0 0
-S
-#29098
-unnamed~
-
-~
-0 0 0
-S
-#29099
-unnamed~
-
-~
-0 0 0
-S
-#29100
-unnamed~
-
-~
-0 0 0
-S
-#29101
-unnamed~
-~
-0 0 0
-S
 #LAYOUT
 29000 1 160 370 210 420
 29001 1 160 170 210 220
-29002 1 210 170 260 220
-29003 1 260 170 310 220
-29004 1 310 170 360 220
-29005 1 360 170 410 220
-29006 1 410 170 460 220
-29007 1 460 170 510 220
-29008 1 510 170 560 220
-29009 1 560 170 610 220
-29010 1 610 170 660 220
-29011 1 660 170 710 220
-29012 1 710 170 760 220
-29013 1 760 170 810 220
-29014 1 810 170 860 220
-29015 1 860 170 910 220
-29016 1 910 170 960 220
-29017 1 960 170 1010 220
-29018 1 1010 170 1060 220
-29019 1 1060 170 1110 220
-29020 1 1110 170 1160 220
-29021 1 1160 170 1210 220
-29022 1 1210 170 1260 220
-29023 1 1260 170 1310 220
-29024 1 1310 170 1360 220
-29025 1 1360 170 1410 220
-29026 1 1410 170 1460 220
-29027 1 1460 170 1510 220
-29028 1 1510 170 1560 220
-29029 1 1560 170 1610 220
-29030 1 1610 170 1660 220
-29031 1 1660 170 1710 220
-29032 1 1710 170 1760 220
-29033 1 1760 170 1810 220
-29034 1 1810 170 1860 220
-29035 1 1860 170 1910 220
-29036 1 1910 170 1960 220
-29037 1 1960 170 2010 220
-29038 1 2010 170 2060 220
-29039 1 2060 170 2110 220
-29040 1 2110 170 2160 220
-29041 1 2160 170 2210 220
-29042 1 2210 170 2260 220
-29043 1 2260 170 2310 220
-29044 1 2310 170 2360 220
-29045 1 2360 170 2410 220
-29046 1 2410 170 2460 220
-29047 1 2460 170 2510 220
-29048 1 2510 170 2560 220
-29049 1 2560 170 2610 220
-29050 1 2610 170 2660 220
-29051 1 2660 170 2710 220
-29052 1 2710 170 2760 220
-29053 1 2760 170 2810 220
-29054 1 2810 170 2860 220
-29055 1 2860 170 2910 220
-29056 1 2910 170 2960 220
-29057 1 2960 170 3010 220
-29058 1 3010 170 3060 220
-29059 1 3060 170 3110 220
-29060 1 3110 170 3160 220
-29061 1 3160 170 3210 220
-29062 1 3210 170 3260 220
-29063 1 3260 170 3310 220
-29064 1 3310 170 3360 220
-29065 1 3360 170 3410 220
-29066 1 3410 170 3460 220
-29067 1 3460 170 3510 220
-29068 1 3510 170 3560 220
-29069 1 3560 170 3610 220
-29070 1 3610 170 3660 220
-29071 1 3660 170 3710 220
-29072 1 3710 170 3760 220
-29073 1 3760 170 3810 220
-29074 1 3810 170 3860 220
-29075 1 3860 170 3910 220
-29076 1 3910 170 3960 220
-29077 1 3960 170 4010 220
-29078 1 4010 170 4060 220
-29079 1 4060 170 4110 220
-29080 1 4110 170 4160 220
-29081 1 4160 170 4210 220
-29082 1 4210 170 4260 220
-29083 1 4260 170 4310 220
-29084 1 4310 170 4360 220
-29085 1 4360 170 4410 220
-29086 1 4410 170 4460 220
-29087 1 4460 170 4510 220
-29088 1 4510 170 4560 220
-29089 1 4560 170 4610 220
-29090 1 4610 170 4660 220
-29091 1 4660 170 4710 220
-29092 1 4710 170 4760 220
-29093 1 4760 170 4810 220
-29094 1 4810 170 4860 220
-29095 1 4860 170 4910 220
-29096 1 4910 170 4960 220
-29097 1 4960 170 5010 220
-29098 1 5010 170 5060 220
-29099 1 5060 170 5110 220
-29100 1 5110 170 5160 220
-29101 1 100 100 150 150
 ~
 #SHOPS
 #29000

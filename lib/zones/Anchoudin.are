@@ -383,7 +383,7 @@ a large cabinet~
 cabinet~
 A large cabinet with an intricate keyhole.
 ~
-use~
+~
 15 0 0 0
 50 13 10416 0
 100 0 -1
@@ -392,7 +392,7 @@ small cabinet key~
 key~
 A small key with a intricate crest carved in the side.
 ~
-use~
+~
 18 0 16385 0
 0 0 0 0
 1 0 0
@@ -403,7 +403,7 @@ boots bladed asha~
 a pair of bladed boots~
 A pair of razor tipped boots lay on the floor.
 ~
-use~
+~
 9 33554721 65 1610613229
 15 15 0 0
 4 150000 150000
@@ -418,7 +418,7 @@ pile gold treasure~
 gold~
 A large pile of gold.
 ~
-use~
+~
 20 0 1 0
 20000 0 0 0
 20 0 0
@@ -427,7 +427,7 @@ asha sword sharp golden~
 a razor sharp sword~
 It is a razor sharp blade, with a golden hilt, lays here.
 ~
-use~
+~
 5 33554465 8193 1073742827
 0 8 7 5
 18 150000 150000
@@ -444,7 +444,7 @@ crested sword~
 a crested sword~
 It's just a small sword with the crest of the temple on the hilt.
 ~
-use~
+~
 5 0 24577 1073741824
 0 4 4 3
 15 53000 53000
@@ -457,7 +457,7 @@ small paring knife~
 small paring knife~
 You see a small knife used to carve fruits.
 ~
-use~
+~
 5 33554432 24577 0
 0 5 5 11
 4 50000 50000
@@ -472,7 +472,7 @@ amulet auchindoun~
 a cracked amulet~
 A Small crest, cracked and beaten by time, lies here in the dust.
 ~
-use~
+~
 11 33554496 5 1073741832
 12 12 0 0
 5 250000 250000
@@ -489,7 +489,7 @@ wand speed haste~
 wand~
 You see a small wand vibrating rapidly.
 ~
-use~
+~
 3 33554432 16385 0
 6 1 1 198
 2 45667 -1
@@ -502,7 +502,7 @@ potion strength speckled green gold~
 potion~
 You see a small green and gold speckled potion.
 ~
-use~
+~
 10 33554432 16385 0
 45 39 0 0
 2 100000 100000
@@ -513,7 +513,7 @@ staff meek rod~
 a small rod~
 You see a small rod. It has crests and jewels embedded in its side.
 ~
-use~
+~
 4 33554432 16385 0
 30 5 5 5
 8 155000 155000
@@ -532,7 +532,7 @@ collar brace neckbrace~
 the neck brace~
 This collar seems to fluctuate on the ground.
 ~
-use~
+~
 9 33554432 5 1073741824
 20 20 0 0
 4 120000 120000
@@ -552,7 +552,7 @@ rusty knife~
 a rusty knife~
 You see a small rusty knife.
 ~
-use~
+~
 5 33554433 24577 134217876
 0 5 6 11
 9 150000 150000
@@ -567,7 +567,7 @@ goggles of healing~
 a pair of goggles~
 A small pair of goggles, they seem to be changing color.
 ~
-use~
+~
 11 33554432 524289 0
 0 0 0 0
 3 90000 80000
@@ -584,7 +584,7 @@ crested sword~
 a crested sword~
 It's just a small sword with the crest of the temple on the hilt.
 ~
-use~
+~
 5 0 24577 1073741824
 0 4 4 3
 15 3400 3400
@@ -597,7 +597,7 @@ small pear~
 pear~
 It's just a little pear.
 ~
-use~
+~
 19 0 49153 0
 5 0 0 0
 1 15 15
@@ -606,7 +606,7 @@ shield asha gold silver~
 a gold and silver shield~
 A large dish laced with gold and silver.
 ~
-use~
+~
 9 33554465 16897 1073742155
 45 45 0 0
 10 250000 250000

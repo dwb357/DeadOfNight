@@ -377,7 +377,7 @@ key secret~
 a secret key~
 A secret key lies here.
 ~
-use~
+~
 18 32 1 0
 0 0 0 0
 1 0 -1
@@ -386,7 +386,7 @@ key treasury~
 treasury key~
 The key to the treasury lies here.
 ~
-use~
+~
 18 0 1 0
 0 0 0 0
 5 0 -1
@@ -395,7 +395,7 @@ ring one~
 the One Ring~
 The One Ring lies here.
 ~
-use~
+~
 11 33554432 3 134217793
 0 0 0 0
 5 150000 50000
@@ -412,7 +412,7 @@ crown saruman~
 Crown of Saruman~
 A crown with many jewels lies here.
 ~
-use~
+~
 11 32 17 268435456
 0 0 0 0
 0 100000 20000
@@ -427,7 +427,7 @@ sword frodo~
 sword of Frodo~
 An old sword lies here.
 ~
-use~
+~
 5 33554496 8193 270532612
 0 6 7 3
 10 100000 100000
@@ -440,7 +440,7 @@ sword aragorn~
 sword of Aragorn~
 A sword with a finely inscribed blade lies here.
 ~
-use~
+~
 5 33554497 8193 268435523
 0 5 6 3
 10 200000 45000
@@ -453,7 +453,7 @@ ball water metal~
 strange ball of metal~
 A strange ball of metal lies here.
 ~
-use~
+~
 11 33 1048577 33554528
 0 0 0 0
 0 10000 2000
@@ -466,7 +466,7 @@ axe gimli ~
 Gimli's Axe~
 Gimli's Axe lies here.
 ~
-use~
+~
 5 134217793 24577 268435537
 0 4 8 5
 10 200000 20000
@@ -479,7 +479,7 @@ key shelob~
 Key of Shelob~
 An old key lies here, forgotten.
 ~
-use~
+~
 18 134217731 1 0
 0 0 0 0
 5 0 -1
@@ -488,7 +488,7 @@ dagger sam~
 Sam's Dagger~
 Sam's dagger lies here, lost.
 ~
-use~
+~
 5 3 57345 1342177716
 0 5 5 11
 5 150000 25000
@@ -501,7 +501,7 @@ bow legolas~
 Bow of Legolas~
 The bow of Legolas lies here, lost.
 ~
-use~
+~
 6 96 24577 1342177366
 18 4 0 0
 12 250000 25000
@@ -514,7 +514,7 @@ sword dark rider~
 Dark Rider's Sword~
 A Dark Rider's sword lies here, forgotten.
 ~
-use~
+~
 5 33554497 8193 2952790089
 0 5 5 3
 10 200000 40000
@@ -529,7 +529,7 @@ sword king dark rider ~
 King's Sword~
 The Dark Rider King's sword is here, gathering dust.
 ~
-use~
+~
 5 33554529 24577 2952790139
 0 5 8 3
 12 100000 45000
@@ -546,7 +546,7 @@ gauntlets kings dark rider~
 King's Gauntlets~
 The Dark Rider King's gauntlets lie here.
 ~
-use~
+~
 9 33554529 129 2952790131
 10 10 0 0
 5 25000 88000
@@ -563,7 +563,7 @@ spectacles eye glasses~
 All-Seeing Glasses~
 An old pair of spectacles lie here.
 ~
-use~
+~
 11 33554497 524289 268435456
 0 0 0 0
 5 25000 50000
@@ -576,7 +576,7 @@ treasure gold coins~
 An old treasure~
 A treasure lies here, forgotten.
 ~
-use~
+~
 20 0 1 0
 25000 0 0 0
 10 0 0
@@ -585,7 +585,7 @@ huge treasure coins~
 Huge treasure~
 A huge treasure lies here.
 ~
-use~
+~
 20 0 1 0
 50000 0 0 0
 0 0 0
@@ -594,7 +594,7 @@ sword stolen strength~
 Stolen Sword~
 A forgotten sword of strength lies here.
 ~
-use~
+~
 5 33554466 8193 268435521
 0 5 7 3
 10 40000 120000
@@ -609,7 +609,7 @@ eye spuelga~
 Eye of Spuelga~
 The Eye of Spuelga lies here.
 ~
-use~
+~
 11 66 524289 268435555
 0 0 0 0
 5 30000 40000
@@ -622,7 +622,7 @@ armor saruman plate~
 Saruman's Plate~
 An old, scarred breastplate lies here.
 ~
-use~
+~
 9 33 9 270532609
 20 20 0 0
 40 20000 50000
@@ -635,7 +635,7 @@ leggings saruman armor~
 Saruman's leggings~
 A pair of leggings lies here, lost.
 ~
-use~
+~
 9 134217794 33 270532609
 15 15 0 0
 25 20000 50000
@@ -648,7 +648,7 @@ sleeves saruman armor~
 Sleeves of Saruman~
 A pair of sleeves lie here, forgotten long ago.
 ~
-use~
+~
 9 33554496 257 270532609
 15 15 0 0
 15 15000 60000
@@ -661,7 +661,7 @@ helm saruman armor~
 Saruman's Helm~
 A rusted helm lies on the ground.
 ~
-use~
+~
 9 66 17 270532609
 5 5 0 0
 5 18000 60000
@@ -674,7 +674,7 @@ gauntlets saruman armor~
 Saruman's Gauntlets~
 A pair of gauntlets lie here, rusting in the water.
 ~
-use~
+~
 9 65 129 270532609
 10 10 0 0
 5 14000 75000
@@ -687,7 +687,7 @@ potion heal aqua~
 aqua potion~
 An aqua potion lies on the ground.
 ~
-use~
+~
 10 0 1 268435456
 50 28 0 0
 2 15000 15000
@@ -698,7 +698,7 @@ scroll sanctuary~
 scroll of sanctuary~
 An old scroll lies here, glowing.
 ~
-use~
+~
 2 33554433 1 268435456
 60 36 0 0
 1 3000 80000
@@ -709,7 +709,7 @@ legolas arrow~
 Legolas' arrow~
 One of Legolas' arrows lies here.
 ~
-use~
+~
 7 0 1 0
 25 5 5 32
 1 25000 25000

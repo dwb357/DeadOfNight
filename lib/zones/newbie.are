@@ -139,7 +139,7 @@ newbie potpie food chicken~
 a chicken potpie~
 A large chicken potpie is here, waiting to be eaten.
 ~
-use~
+~
 19 0 1 0
 8 0 0 0
 1 10 0
@@ -148,7 +148,7 @@ newbie cloak neck cloth~
 a light cloth cloak~
 A pile of cloth cut into the shape of a cloak lies here.
 ~
-use~
+~
 13 0 5 0
 0 0 0 0
 1 0 0
@@ -159,7 +159,7 @@ newbie potion healing cure~
 a healing potion~
 A small curative potion is here.
 ~
-use~
+~
 10 64 16385 0
 15 16 0 0
 1 250 0
@@ -168,7 +168,7 @@ newbie torch light~
 a small torch~
 A small branch, resembling a torch sits here.
 ~
-use~
+~
 1 0 81921 0
 0 0 12 100
 1 10 0
@@ -177,7 +177,7 @@ newbie robe about cloth~
 a light cloth robe~
 A pile of cloth tailored into a light robe lies here.
 ~
-use~
+~
 13 0 1025 0
 0 0 0 0
 1 0 0
@@ -188,7 +188,7 @@ newbie bracer leather~
 a leather bracer~
 A bracer crafted from soft leather is here collecting dust.
 ~
-use~
+~
 13 0 4097 0
 0 0 0 0
 1 0 0
@@ -199,7 +199,7 @@ newbie leather jacket soft~
 a soft leather jacket~
 A soft leather jacket lies here in the dust.
 ~
-use~
+~
 13 0 9 0
 0 0 0 0
 10 0 0
@@ -210,7 +210,7 @@ newbie leather pants soft~
 a pair of soft leather pants~
 A pair of soft leather leggings lie on the ground.
 ~
-use~
+~
 13 0 33 0
 0 0 0 0
 10 0 0
@@ -221,7 +221,7 @@ newbie soft leather sleeves~
 leather sleeves~
 A pair of soft leather sleeves lies here.
 ~
-use~
+~
 13 0 257 0
 0 0 0 0
 10 0 0
@@ -232,7 +232,7 @@ newbie statue large granite~
 a large granite statue~
 A large granite statue stands before you, waiting to be looked at.
 ~
-use~
+~
 13 0 0 0
 0 0 0 0
 0 0 -1

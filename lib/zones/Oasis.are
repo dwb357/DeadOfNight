@@ -603,7 +603,7 @@ small key iron~
 a small iron key~
 A small iron key looks like it could fit about anything.
 ~
-use~
+~
 18 4 1 0
 2 0 0 0
 1 1 -1
@@ -612,7 +612,7 @@ key cell~
 a cell key~
 A large iron key waits patiently on its ring.
 ~
-use~
+~
 18 4 1 0
 0 0 0 0
 1 1 -1
@@ -621,7 +621,7 @@ cloth pouch~
 a cloth pouch~
 A small bag made of cloth might have been made to hold coins.
 ~
-use~
+~
 15 0 1 0
 10 0 0 0
 1 1 1
@@ -636,7 +636,7 @@ leather coin pouch~
 a leather coin pouch~
 A leather pouch looks like it was made for holding coins.
 ~
-use~
+~
 15 0 1 0
 20 0 0 0
 1 1 1
@@ -650,7 +650,7 @@ coins gold treasure~
 some coins~
 A small pile of coins has been dropped here.
 ~
-use~
+~
 20 0 1 0
 7500 0 0 0
 0 0 0
@@ -659,7 +659,7 @@ veil silk~
 a silken veil~
 A nearly transparent piece of silk is being trampled into the ground.
 ~
-use~
+~
 11 65536 524289 4194484
 0 0 0 0
 0 4000 5000

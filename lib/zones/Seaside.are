@@ -771,7 +771,7 @@ sword claymore~
 the sword~
 A huge sword lies in the dust.
 ~
-use~
+~
 5 536870916 8193 1003
 0 3 8 3
 6 10000 10000
@@ -784,7 +784,7 @@ cloak cloth blue~
 the cloak~
 A pile of blue material lies here in a heap.
 ~
-use~
+~
 11 112 1029 924
 0 0 0 0
 3 10000 10000
@@ -799,7 +799,7 @@ sword short~
 the sword~
 A sword on the shortish side waits here to be polished.
 ~
-use~
+~
 5 4 8193 65
 0 2 6 5
 5 5000 5000
@@ -812,7 +812,7 @@ banana fried~
 the fried banana~
 Fried bananas swim in a carmel sauce on a blue plate.
 ~
-use~
+~
 19 16 16385 0
 6 0 0 0
 1 25 25
@@ -821,7 +821,7 @@ mug whiskey~
 the mug~
 A clay mug sits here.
 ~
-use~
+~
 17 65544 16385 0
 4 4 3 0
 2 25 25
@@ -832,7 +832,7 @@ sap sand~
 the sap~
 A small bag of sand lies in the dust.
 ~
-use~
+~
 5 8 24577 0
 0 1 6 4
 2 20 20
@@ -843,7 +843,7 @@ broom pushbroom~
 the broom~
 A pushbroom lies here, in the dirt that it should be sweeping.
 ~
-use~
+~
 13 16 24577 0
 0 0 0 0
 1 20 20
@@ -854,7 +854,7 @@ trash container can trashcan~
 the trashcan~
 A small wheeled cart sits here.
 ~
-use~
+~
 13 4 1 0
 0 0 0 0
 10 100 100
@@ -863,7 +863,7 @@ scroll~
 the scroll~
 A scroll sits here, written in an odd language.
 ~
-use~
+~
 13 16 1 0
 0 0 0 0
 1 5 5
@@ -872,7 +872,7 @@ breastplate plate~
 the breastplate~
 A shiny piece of armor lays here.
 ~
-use~
+~
 9 4 9 73
 8 8 0 0
 10 1000 2000
@@ -885,7 +885,7 @@ greaves~
 the greaves~
 Some shiny metal lies here.
 ~
-use~
+~
 9 4 33 73
 6 6 0 0
 6 10000 2000
@@ -898,7 +898,7 @@ arms sleeves~
 the sleeves~
 A pile of shiny metal lies here.
 ~
-use~
+~
 9 4 257 73
 6 6 0 0
 5 10000 2000
@@ -911,7 +911,7 @@ shield~
 the shield~
 A large oval shield lies here.
 ~
-use~
+~
 9 4 16385 73
 8 8 0 0
 20 100 0
@@ -924,7 +924,7 @@ crook~
 the crook~
 A shepherd's crook lies here, collecting dust.
 ~
-use~
+~
 5 16 8193 0
 0 3 6 4
 7 100 1000
@@ -937,7 +937,7 @@ rotgut whiskey glass~
 a glass~
 A glass of rotgut whiskey gently steams on the ground.
 ~
-use~
+~
 17 8 1 0
 24 24 7 1
 2 50 50
@@ -948,7 +948,7 @@ bottle water~
 the bottle~
 A bottle of clear mineral water sits here.
 ~
-use~
+~
 17 8 1 0
 4 4 0 2
 1 30 30
@@ -959,7 +959,7 @@ sushi fish~
 the sushi~
 A piece of raw fish is rolled up with kelp and rice, waiting to be eaten.
 ~
-use~
+~
 19 16 1 0
 6 0 0 0
 1 20 20
@@ -970,7 +970,7 @@ bottle beer~
 the bottle~
 A bottle of beer sits here, the label is rather exotic.
 ~
-use~
+~
 17 8 1 0
 4 4 3 0
 1 20 20
@@ -981,7 +981,7 @@ escargot snails~
 the escargot~
 You see a fancy plate with snails dripping with herbed garlic butter on it.
 ~
-use~
+~
 19 16 1 0
 6 0 0 0
 1 200 200
@@ -992,7 +992,7 @@ calamari~
 the calamari~
 Some deep fried, battered circles sit on a plate.
 ~
-use~
+~
 19 16 1 0
 6 0 0 0
 1 50 50
@@ -1003,7 +1003,7 @@ muffin spiced fruit~
 the muffin~
 A spiced fruit muffin entices you with its smell.
 ~
-use~
+~
 19 16 1 0
 12 0 0 0
 1 10 10
@@ -1014,7 +1014,7 @@ sash~
 the sash~
 A piece of multicolored silk lies here.
 ~
-use~
+~
 11 33619984 2049 0
 0 0 0 0
 1 50000 15000
@@ -1029,7 +1029,7 @@ feathers duster featherduster~
 the featherduster~
 A pile of feathers lays here in a forlorn heap.
 ~
-use~
+~
 13 16 16385 0
 0 0 0 0
 1 50 50
@@ -1038,7 +1038,7 @@ spectacles glasses~
 the spectacles~
 A wire frame holds a pair of small oval pieces of glass.
 ~
-use~
+~
 11 33619980 524289 148
 0 0 0 0
 1 50000 50000
@@ -1051,7 +1051,7 @@ rolling pin~
 the rolling pin~
 A large marble rolling pin sits here.
 ~
-use~
+~
 5 8 8193 4194304
 0 3 6 4
 10 5000 5000
@@ -1064,7 +1064,7 @@ hat cone~
 the hat~
 A cone shaped hat with odd markings collects dust.
 ~
-use~
+~
 11 33554640 17 0
 0 0 0 0
 2 50000 50000
@@ -1077,7 +1077,7 @@ robe office coth~
 the robe~
 A pile of cloth lies here.
 ~
-use~
+~
 11 301990160 9 1005
 0 0 0 0
 5 50000 50000
@@ -1090,7 +1090,7 @@ dagger~
 the dagger~
 A thin dagger lays here.
 ~
-use~
+~
 5 4 57345 0
 0 2 6 10
 3 2500 2500
@@ -1101,7 +1101,7 @@ axe hatchet~
 the axe~
 A small axe gleams here.
 ~
-use~
+~
 5 4 57345 65
 0 2 6 5
 5 2500 2500
@@ -1112,7 +1112,7 @@ awl pike spear~
 the pike~
 A very long spear lies here.
 ~
-use~
+~
 5 20 8193 107
 0 2 6 11
 15 5000 5000
@@ -1123,7 +1123,7 @@ rapier~
 the rapier~
 A slim blade glints evilly at you.
 ~
-use~
+~
 5 4 8193 65
 0 3 6 11
 10 30000 10000
@@ -1134,7 +1134,7 @@ boots~
 the boots~
 A pair of boots lie here.
 ~
-use~
+~
 9 20 65 0
 10 10 0 0
 5 5000 5000
@@ -1154,7 +1154,7 @@ neckguard leather~
 the neckguard~
 A loop of leather lies here.
 ~
-use~
+~
 9 16 5 0
 10 10 0 0
 5 5000 5000
@@ -1167,7 +1167,7 @@ belt leather girdle~
 the belt~
 A thick strip of leather lies here.
 ~
-use~
+~
 9 16 2049 0
 10 10 0 0
 2 15000 5000
@@ -1182,7 +1182,7 @@ bracer leather~
 the bracer~
 A small loop of leather lies here.
 ~
-use~
+~
 9 16 4097 0
 10 10 0 0
 5 15000 5000
@@ -1197,7 +1197,7 @@ dagger blood bloody~
 the dagger~
 A bloody dagger lies here.
 ~
-use~
+~
 5 33554564 57345 2147484151
 0 2 6 10
 5 20000 10000
@@ -1217,7 +1217,7 @@ cloak leather~
 the cloak~
 A pile of leather scraps lie here.
 ~
-use~
+~
 11 33554448 1029 503
 0 0 0 0
 10 25000 15000
@@ -1237,7 +1237,7 @@ shirt leather~
 the shirt~
 A pile of leather lies here.
 ~
-use~
+~
 11 16 9 0
 0 0 0 0
 3 10000 10000
@@ -1250,7 +1250,7 @@ pants leather~
 the pants~
 A pile of leather lays here.
 ~
-use~
+~
 11 16 33 0
 0 0 0 0
 8 20000 10000
@@ -1263,7 +1263,7 @@ moccasins slippers leather~
 the moccasins~
 Some old worn leather slippers lie here.
 ~
-use~
+~
 11 16 65 0
 0 0 0 0
 3 15000 5000

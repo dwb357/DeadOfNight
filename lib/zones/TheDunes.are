@@ -606,7 +606,7 @@ garnet glowing~
 a glowing garnet~
 A reddish stone lies here glistening.
 ~
-use~
+~
 12 33554505 16385 924
 0 0 0 0
 3 10000 40000
@@ -623,7 +623,7 @@ leggings lustrous~
 a pair of lustrous leggings~
 A lustrous pair of leggings lies here.
 ~
-use~
+~
 11 33554501 33 107
 15 15 0 0
 5 200000 50000
@@ -640,7 +640,7 @@ sleeves lustrous~
 a set of lustrous sleeves~
 A pair of lustrous sleeves lies here.
 ~
-use~
+~
 11 33554501 257 107
 15 15 0 0
 5 200000 60000
@@ -659,7 +659,7 @@ helm lustrous~
 a lustrous helm~
 A lustrous helm lies here.
 ~
-use~
+~
 9 33554501 17 107
 15 15 0 0
 4 200000 60000
@@ -676,7 +676,7 @@ sting manscorpion~
 the manscorpion sting~
 The huge tail of a manscorpion is propped here.
 ~
-use~
+~
 5 80 24577 2147483648
 0 4 6 10
 5 30000 15000
@@ -691,7 +691,7 @@ bola~
 a bola~
 A tangled bola lies here.
 ~
-use~
+~
 5 8 57345 65
 0 5 4 4
 4 25000 15000
@@ -702,7 +702,7 @@ key chiseled~
 a chiseled key~
 A chiseled key lies here.
 ~
-use~
+~
 18 8 1 0
 0 0 0 0
 1 0 -1
@@ -711,7 +711,7 @@ chest ivory~
 the ivory chest~
 A nice ivory chest sits here.
 ~
-use~
+~
 15 8 0 0
 1 15 15208 0
 5 100 -1
@@ -722,7 +722,7 @@ key ivory~
 an ivory key~
 A key carved from ivory lies here.
 ~
-use~
+~
 18 8 1 0
 0 0 0 0
 1 10 -1
@@ -733,7 +733,7 @@ chest hewn roughly~
 a roughly hewn chest~
 A roughly hewn chest sits awkwardly against the wall.
 ~
-use~
+~
 15 16 0 0
 1 15 15211 0
 10 10 -1
@@ -744,7 +744,7 @@ chest wooden solid~
 a solid wooden chest~
 A solid wooden chest sits here.
 ~
-use~
+~
 15 16 0 0
 1 15 15211 0
 10 0 -1
@@ -755,7 +755,7 @@ key skeleton~
 a skeleton key~
 An old rusty skeleton key lies here.
 ~
-use~
+~
 18 4 1 0
 0 0 0 0
 1 0 -1

@@ -228,7 +228,7 @@ goblin sword~
 a sword~
 A sword made by the goblin armorer.
 ~
-use~
+~
 5 0 8193 99
 0 5 5 3
 2 10844 10844
@@ -241,7 +241,7 @@ goblin shield~
 a shield~
 A shield made by the goblin armorer.
 ~
-use~
+~
 9 0 16385 0
 12 30 0 0
 2 5000 5000
@@ -254,7 +254,7 @@ goblin band~
 a strange band~
 A very flexible band of an unknown material.  It can stretch to amazing size.
 ~
-use~
+~
 9 0 6149 99
 12 0 0 0
 2 89763 0
@@ -267,7 +267,7 @@ lucky rabbits foot~
 a rabbit's foot~
 A furry rabbit's foot.  It still has blood on it.
 ~
-use~
+~
 9 0 262145 0
 2 2 0 0
 1 14009 14009

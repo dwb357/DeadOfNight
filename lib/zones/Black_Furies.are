@@ -216,7 +216,7 @@ black rose blackfuries~
 A fine cut black gem~
 The signet of the Black Furies dazzles your eyes with its delicate petals.
 ~
-use~
+~
 8 33554512 16384 0
 0 0 0 0
 0 500000 1000
@@ -251,7 +251,7 @@ fountain blackfuries~
 A gush of pure natural water~
 A cool spout of water erupts from a fissure in the ground.
 ~
-use~
+~
 12 33554779 0 4194304
 24 24 0 2
 10000 1 0
@@ -265,7 +265,7 @@ bark board blackfuries~
 A section of the bark~
 This section of the bark is titled: "Prattle"
 ~
-use~
+~
 24 67 0 0
 0 0 0 0
 10000 0 0
@@ -279,7 +279,7 @@ bark board blackfuries~
 A section of the bark~
 This section of the bark is titled: "Gossips"
 ~
-use~
+~
 24 67 0 0
 0 0 0 0
 10000 0 0
@@ -293,7 +293,7 @@ bark board blackfuries~
 A section of the bark~
 This section of the bark is titled: "Chatter"
 ~
-use~
+~
 24 67 0 4194304
 0 0 0 0
 10000 0 0
@@ -307,7 +307,7 @@ rose shield blackfuries~
 A diamond-studded shield~
 Twin roses outlined in gold are inscribed here on a glowing obsidian shield.
 ~
-use~
+~
 9 134218000 16896 4194568
 30 0 0 0
 6 10000 10000
@@ -320,7 +320,7 @@ eye raven blackfuries~
 Raven's Eye~
 The raven eye levitates gently in the air.
 ~
-use~
+~
 12 65 1572864 4194304
 0 0 0 0
 1 500000 50000

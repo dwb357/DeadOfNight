@@ -79,7 +79,7 @@ studded collar~
 a studded collar~
 A studded collar lays here.
 ~
-use~
+~
 9 33554432 4101 268435563
 10 10 0 0
 2 65000 165000
@@ -96,7 +96,7 @@ large razor~
 a large razor~
 A large razor lays here.
 ~
-use~
+~
 5 33554496 8193 268435707
 0 7 10 3
 2 35000 750000
@@ -113,7 +113,7 @@ leggings studded~
 a pair of studded leggings~
 Some studded leggings are here.
 ~
-use~
+~
 9 33554435 33 268435563
 10 10 0 0
 4 35000 125000
@@ -128,7 +128,7 @@ whistle~
 the whistle~
 This is Baskerville's whistle.  It is used to control his hounds.
 ~
-use~
+~
 14 33554432 16389 0
 70 5 5 153
 1 50000 50000
@@ -139,7 +139,7 @@ sleeves studded~
 a pair of studded sleeves~
 Some studded sleeves are here.
 ~
-use~
+~
 9 33554435 257 268435563
 10 10 0 0
 4 35000 100000

@@ -631,7 +631,7 @@ spear wooden~
 a wooden spear~
 A long piece of sharpened wood lies here.
 ~
-use~
+~
 5 16 8193 65
 0 5 5 13
 10 2000 2000
@@ -642,7 +642,7 @@ shield hide~
 a hide shield~
 A large oval of stretched hide lies on the ground.
 ~
-use~
+~
 9 16 16385 65
 40 40 0 0
 10 2000 2000
@@ -655,7 +655,7 @@ spots~
 some spots~
 A set of perfectly good spots lies here.
 ~
-use~
+~
 11 16 1025 0
 0 0 0 0
 5 2000 2000
@@ -670,7 +670,7 @@ walking stick~
 a walking stick~
 A stick lies here.
 ~
-use~
+~
 12 33554448 16385 0
 0 0 0 0
 10 20000 30000
@@ -683,7 +683,7 @@ pot~
 a stew pot~
 A large stew pot sits here.
 ~
-use~
+~
 15 4 16385 0
 5 0 0 0
 10 2000 2000
@@ -694,7 +694,7 @@ stew~
 some meat stew~
 Large chunks of meat and vegetables swim in gravy in a small wooden bowl.
 ~
-use~
+~
 19 16 1 0
 3 0 0 0
 5 100 100

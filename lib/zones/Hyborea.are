@@ -610,7 +610,7 @@ sword atlantean~
 the Atlantean Sword~
 The sword of a dead Atlantean king is propped up here!
 ~
-use~
+~
 5 100663300 8193 107
 0 6 8 3
 20 150000 60000
@@ -632,7 +632,7 @@ falchion war masters~
 the War Master's Falchion~
 A fine falchion is here for you!
 ~
-use~
+~
 5 4 24577 134217827
 0 8 4 3
 2 100000 10000
@@ -653,7 +653,7 @@ wolf cloak~
 a wolf's hide cloak~
 A crude cloak fashioned of wolves' hides waits to be worn.
 ~
-use~
+~
 11 16 1029 0
 0 0 0 0
 3 25000 8000
@@ -666,7 +666,7 @@ wineskin skin large~
 a large wineskin~
 This wineskin has a shoulder strap and looks to hold plenty of drink!
 ~
-use~
+~
 17 16 1 0
 5 1 3 0
 3 2500 500
@@ -677,7 +677,7 @@ wrist sheath~
 a wrist sheath~
 A peculiar looking sheath of black leather waits to be used. 
 ~
-use~
+~
 15 65552 4097 2097160
 1 0 0 0
 1 3000 900
@@ -690,7 +690,7 @@ hickory torch~
 a hickory torch~
 A thick torch made of heavy, dried hickory is burning slowly.
 ~
-use~
+~
 1 67108880 81921 0
 0 0 0 0
 2 1200 500
@@ -701,7 +701,7 @@ camouflage body paint~
 some camouflage body paint~
 A bowl of gooey black paint glistens in the light.
 ~
-use~
+~
 11 16 9 2097160
 0 0 0 0
 1 25000 2000
@@ -716,7 +716,7 @@ eye serpent~
 the Eye of the Serpent~
 A beautiful red jewel laced in leather is ready to hang upon your neck!
 ~
-use~
+~
 11 9 5 268435521
 0 0 0 0
 3 10000 12000
@@ -731,7 +731,7 @@ canach sword~
 the Canach sword~
 This finely crafted bastard sword has a bloody blade!
 ~
-use~
+~
 5 4 8193 134217835
 0 5 6 3
 18 130000 26000
@@ -746,7 +746,7 @@ cannibal stew ladel~
 the cannibal stew ladel~
 There is a large stirring spoon waiting to stir something.
 ~
-use~
+~
 12 128 16385 0
 0 0 0 0
 5 0 0
@@ -759,7 +759,7 @@ thorgrims hammer~
 Thorgrim's Hammer~
 A heavy hammer of hard wood lies here.
 ~
-use~
+~
 5 603979856 8193 134217835
 0 5 5 6
 19 90000 9000
@@ -774,7 +774,7 @@ rexors axe~
 Rexor's Axe~
 A large, double- headed axe is waiting to be picked up and used!
 ~
-use~
+~
 5 637534276 8193 134217835
 0 4 6 5
 18 80000 30000
@@ -789,7 +789,7 @@ three frog beer~
 a bottle of Three Frog Beer~
 A bottle of beer with three frogs on the label is dripping with condensation.
 ~
-use~
+~
 17 65536 1 0
 3 2 1 0
 0 25 0
@@ -798,7 +798,7 @@ lizard lager~
 a bottle of Lizard Lager~
 A nice bottle of beer with a lizard on the label is sweating in the heat!
 ~
-use~
+~
 17 65552 1 0
 3 2 1 0
 0 25 0
@@ -807,7 +807,7 @@ warthog whiskey~
 a flask of Warthog Whiskey~
 Here is a nifty metal flask with a carved hog's head for a cap.
 ~
-use~
+~
 17 4 1 0
 6 1 5 0
 0 40 0
@@ -816,7 +816,7 @@ wolfgangs brew~
 a mug of Wolfgang's Brew~
 A large, fancy mug containing a dark, bubbling fluid waits to be consumed.
 ~
-use~
+~
 17 4 1 0
 3 3 3 3
 0 45 0
@@ -825,7 +825,7 @@ beef jerky~
 a strip of "Macho Guy" beef jerky~
 The image of a strange man appears on the wrapper of this piece of beef jerky
 ~
-use~
+~
 19 16 1 0
 2 0 0 0
 0 25 0
@@ -834,7 +834,7 @@ helm war antique~
 an antique war helm~
 This  well-used war helm has lost its luster after many a battle.
 ~
-use~
+~
 9 4 17 0
 10 10 0 0
 7 7000 4500
@@ -850,7 +850,7 @@ serpent fangs~
 the Fangs of the Serpent~
 There is a dagger fashioned in the image of two snakes twisted together.
 ~
-use~
+~
 5 33554436 24577 2281701475
 0 4 8 1
 2 150000 55000
@@ -872,7 +872,7 @@ black lotus~
 some black lotus~
 You see a dried fruit believed to induce a dreamy languor!
 ~
-use~
+~
 19 16 1 0
 1 0 0 0
 1 1000 1000
@@ -885,7 +885,7 @@ aquilonian platemail~
 the Aquilonian platemail~
 The armor worn by an Aquilonian guardsman lies here.
 ~
-use~
+~
 9 4 9 107
 20 20 0 0
 25 40000 4000
@@ -900,7 +900,7 @@ massive flail~
 a massive flail~
 A very cumbersome looking flail awaits a strong arm to wield it.
 ~
-use~
+~
 5 33554436 8193 1019
 0 6 8 6
 22 120000 50000

@@ -85,7 +85,7 @@ wanderers refresh potion~
 a brewski~
 A greenish potion lies here.
 ~
-use~
+~
 10 0 16385 0
 20 85 0 0
 1 8500 0
@@ -96,7 +96,7 @@ wanderers true sight potion~
 a glowing silver potion~
 A glowing silver potion is here, revealing things.
 ~
-use~
+~
 10 0 16385 0
 20 94 0 0
 1 45000 0
@@ -105,7 +105,7 @@ wanderers heal potion~
 a potion of healing~
 A small potion with a smiley-face skull and crossbones lies here.
 ~
-use~
+~
 10 0 16385 0
 40 28 0 0
 1 15000 500
@@ -138,7 +138,7 @@ wanderers playboy pinball~
 a playboy pinball machine~
 A Playboy Pinball machine is here, just waiting for your money.
 ~
-use~
+~
 13 2 0 0
 0 0 0 0
 0 0 0

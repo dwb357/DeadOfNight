@@ -14,7 +14,7 @@ A tiny key is here on the ground.
 solarian key apollyon apartment~
 Apollyon's Key~
 This is the key to Apollyon's apartment.~
-use~
+~
 18 0 1 0
 0 0 0 0
 10 200000 1
@@ -23,7 +23,7 @@ solarian key dannar apartment~
 Dannar's Key~
 This is the key to Dannar's apartment.
 ~
-use~
+~
 18 0 1 0
 0 0 0 0
 10 200000 1
@@ -32,7 +32,7 @@ solarian key kelemvor apartment~
 Kelemvor's Key~
 This is the key to Kelemvor's apartment.
 ~
-use~
+~
 18 0 1 0
 0 0 0 0
 10 200000 1
@@ -41,7 +41,7 @@ solarian key Alchemy apartment~
 Alchemy's Key~
 This is the key to Alchemy's aparment.
 ~
-use~
+~
 18 0 1 0
 0 0 0 0
 10 200000 1
@@ -50,7 +50,7 @@ solarian key stormy apartment~
 Stormy's Key~
 This is the key to Stormy's apartment.
 ~
-use~
+~
 18 0 1 0
 0 0 0 0
 10 200000 1
@@ -59,7 +59,7 @@ mortals hall key~
 A Mortals Hall Key~
 A key emblazoned with the Mortals emblem is here.
 ~
-use~
+~
 18 0 1 0
 0 0 0 0
 1 200000 1
@@ -77,7 +77,7 @@ solarian entrance key~
 a key of silver and gold~
 a silver and gold key rests here.
 ~
-use~
+~
 18 4 1 0
 0 0 0 0
 1 200000 1
@@ -86,7 +86,7 @@ solarian key corsair apartment~
 Corsair's Key~
 This is the key to Corsair's bedroom.
 ~
-use~
+~
 18 0 1 0
 0 0 0 0
 1 200000 1

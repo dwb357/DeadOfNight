@@ -238,7 +238,7 @@ royal circlet~
 the royal circlet~
 A majestic circlet glints in the sunlight.
 ~
-use~
+~
 11 100663365 17 75498347
 0 0 0 0
 5 50000 225000
@@ -255,7 +255,7 @@ blood red earring~
 a bloody red earring~
 A small circle of blood lies here, staining the ground.
 ~
-use~
+~
 11 33620039 262145 2147483648
 0 0 0 0
 2 50000 50000
@@ -272,7 +272,7 @@ boots haste~
 the boots~
 A pair of leopard skin boots sit here, practically walking away ownerless.
 ~
-use~
+~
 11 33554451 65 0
 0 0 0 0
 2 0 -1
@@ -287,7 +287,7 @@ tome ~
 a pagan tome~
 Upon the pedestal sits a large blood soaked tome, made of human flesh.
 ~
-use~
+~
 2 33554435 0 2684354560
 0 0 0 0
 100 50000 135000
@@ -305,7 +305,7 @@ staff arch bishop~
 the staff~
 A staff bearing the letter "L" rests on the ground.
 ~
-use~
+~
 5 100663367 16385 2281701788
 0 1 2 0
 4 50000 200000
@@ -322,7 +322,7 @@ dungeon key~
 a bent key~
 A small, bent key sits here, shoved between cracks in the ground.
 ~
-use~
+~
 18 33554436 16385 0
 0 0 0 0
 1 1000 -1

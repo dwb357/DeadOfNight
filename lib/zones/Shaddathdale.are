@@ -1233,7 +1233,7 @@ watermelon~
 a watermelon~
 A huge watermelon sits here just waiting to be sliced open.
 ~
-use~
+~
 19 16 1 0
 12 0 0 0
 8 25 0
@@ -1244,7 +1244,7 @@ avocado~
 an avocado~
 A lumpy green fruit of some sort lies here.
 ~
-use~
+~
 19 16 1 0
 2 0 0 0
 1 18 0
@@ -1253,7 +1253,7 @@ mango~
 a mango~
 An unusual piece of fruit sits here, ripe for eating.
 ~
-use~
+~
 19 16 1 0
 3 0 0 0
 1 24 0
@@ -1262,7 +1262,7 @@ strawberry~
 a strawberry~
 A luscious red strawberry just begs to be eaten.
 ~
-use~
+~
 19 16 1 0
 1 0 0 0
 1 4 0
@@ -1271,7 +1271,7 @@ bablemelon~
 a bablemelon~
 A coconut-sized, peach colored fruit with a small stem is here.
 ~
-use~
+~
 19 16 1 0
 4 0 0 0
 2 25 0
@@ -1280,7 +1280,7 @@ ginger~
 some ginger~
 Some ginger sits here, ready to season your pies.
 ~
-use~
+~
 19 16 1 0
 1 0 0 0
 1 150 0
@@ -1289,7 +1289,7 @@ cinnamon stick~
 a cinnamon stick~
 A brown stick that smells of cinnamon lies here.
 ~
-use~
+~
 19 16 1 0
 1 0 0 0
 1 100 0
@@ -1298,7 +1298,7 @@ ginseng root~
 a ginseng root~
 A root of ginseng sits here, ready to make tea.
 ~
-use~
+~
 19 16 1 0
 1 0 0 0
 1 2500 0
@@ -1311,7 +1311,7 @@ cloves~
 some cloves~
 A paper box containing some cloves rests here.
 ~
-use~
+~
 19 16 1 0
 1 0 0 0
 1 100 0
@@ -1320,7 +1320,7 @@ pepper black shaker~
 some black pepper~
 A shaker of black pepper sits here.
 ~
-use~
+~
 5 16 49153 0
 0 1 4 10
 1 2000 0
@@ -1331,7 +1331,7 @@ wool socks pair~
 a pair of wool socks~
 A pair of thick wool socks waits to warm your feet.
 ~
-use~
+~
 9 16 65 0
 10 10 0 0
 1 15000 3000
@@ -1342,7 +1342,7 @@ tunic hooded pink hood~
 a hooded tunic~
 A stylish pink tunic with a hood is folded up neatly.
 ~
-use~
+~
 9 16 9 0
 10 10 0 0
 3 3250 600
@@ -1355,7 +1355,7 @@ shirt silk~
 silk shirt~
 A silk shirt of the finest quality is getting wrinkled lying here.
 ~
-use~
+~
 11 16 9 0
 0 0 0 0
 2 175 0
@@ -1364,7 +1364,7 @@ cloak satin blue~
 a satin cloak~
 A shiny cloak of pure blue satin lies crumpled here.
 ~
-use~
+~
 11 16 1025 0
 0 0 0 0
 4 18000 2500
@@ -1377,7 +1377,7 @@ pantaloons pair~
 a pair of fine pantaloons~
 A pair of the finest pantaloons direct from Shaddathdale are folded neatly.
 ~
-use~
+~
 11 16 33 0
 0 0 0 0
 3 20000 12000
@@ -1390,7 +1390,7 @@ wine muscadine~
 a bottle of muscadine wine~
 A bottle of home-made muscadine wine sits here.
 ~
-use~
+~
 17 16 1 0
 5 5 2 0
 2 1500 100
@@ -1401,7 +1401,7 @@ zinfandel white~
 a bottle of Zinfandel's white~
 A bottle of Zinfandel's finest white wine rests here.
 ~
-use~
+~
 17 16 1 0
 5 5 2 0
 2 2500 100
@@ -1412,7 +1412,7 @@ shaddath blood~
 the Blood of Shaddathdale~
 A bottle of the Blood of Shaddathdale stands here.
 ~
-use~
+~
 17 16 1 0
 5 5 2 0
 2 1800 100
@@ -1423,7 +1423,7 @@ wine blackberry~
 a bottle of blackberry wine~
 A bottle of homemade blackberry wine sits here.
 ~
-use~
+~
 17 16 1 0
 5 5 2 0
 2 1500 100
@@ -1434,7 +1434,7 @@ stone giant sparkling~
 a bottle of Stone Giant Sparkling~
 A bottle of champagne with an image of a stone giant on its label rests here.
 ~
-use~
+~
 17 16 1 0
 5 5 2 0
 1 2100 100
@@ -1445,7 +1445,7 @@ black emote stone~
 a black emote stone~
 A small, glimmering black stone lies on the ground at your feet.
 ~
-use~
+~
 8 8 16385 0
 0 0 0 0
 1 15000 0
@@ -1454,7 +1454,7 @@ red emote stone~
 a red emote stone~
 A small, glimmering red stone lies on the ground at your feet.
 ~
-use~
+~
 8 8 16385 0
 0 0 0 0
 1 15000 0
@@ -1463,7 +1463,7 @@ blue emote stone~
 a blue emote stone~
 A small, glimmering blue stone lies on the ground at your feet.
 ~
-use~
+~
 8 8 16385 0
 0 0 0 0
 1 15000 0
@@ -1472,7 +1472,7 @@ white emote stone~
 a white emote stone~
 A small, glimmering white stone lies on the ground at your feet.
 ~
-use~
+~
 8 8 16385 0
 0 0 0 0
 1 15000 0
@@ -1481,7 +1481,7 @@ purple emote stone~
 a purple emote stone~
 A small, glimmering purple stone lies on the ground at your feet.
 ~
-use~
+~
 8 8 16385 0
 0 0 0 0
 1 15000 0
@@ -1490,7 +1490,7 @@ pumpernickel bread~
 a loaf of pumpernickel bread~
 A small loaf of dark-colored bread sits here steaming.
 ~
-use~
+~
 19 16 1 0
 8 0 0 0
 1 65 0
@@ -1499,7 +1499,7 @@ cinnamon roll~
 a cinnamon roll~
 A fresh, hot cinnamon roll sits here with a raisin poking out its top.
 ~
-use~
+~
 19 16 1 0
 2 0 0 0
 1 30 0
@@ -1508,7 +1508,7 @@ cheese danish~
 a cheese danish~
 A fresh cream cheese danish is waiting to melt in your mouth.
 ~
-use~
+~
 19 16 16385 0
 2 0 0 0
 1 35 0
@@ -1517,7 +1517,7 @@ chocolate cake~
 a chocolate cake~
 A big, fresh chocolate cake is still hot.
 ~
-use~
+~
 19 16 16385 0
 12 0 0 0
 2 100 0
@@ -1526,7 +1526,7 @@ chocolate chip cookie~
 a chocolate chip cookie~
 A fresh classic chocolate chip cookie has been left here for you.
 ~
-use~
+~
 19 16 1 0
 2 0 0 0
 1 20 0
@@ -1535,7 +1535,7 @@ plate spring dawn platemail~
 the Plate of the Spring Dawn~
 A brightly polished suit of platemail awaits a noble wearer.
 ~
-use~
+~
 9 33554437 9 1142948311
 20 20 0 0
 30 125000 75000
@@ -1555,7 +1555,7 @@ holy sword sun longsword~
 a Holy Sword of the Rising Sun~
 A longsword with a bright, unblemished blade lies here.
 ~
-use~
+~
 5 33554437 8193 1142948309
 0 4 6 3
 12 150000 80000
@@ -1575,7 +1575,7 @@ wolf claw necklace~
 a Wolf Claw necklace~
 A ragged necklace with a withered wolf's claw is tangled up here.
 ~
-use~
+~
 11 144 5 2147483648
 0 0 0 0
 1 2500 1300
@@ -1588,7 +1588,7 @@ short sword backstabbing~
 a Short Sword of Backstabbing~
 A short sword with a slightly curved blade is waiting to be used.
 ~
-use~
+~
 5 33554500 24577 2216690188
 0 3 6 1
 8 54000 24000
@@ -1603,7 +1603,7 @@ mace disruption~
 a Mace of Disruption~
 A heavy mace with thick knobbies on it head lies here.
 ~
-use~
+~
 5 33554436 8193 1073741921
 0 0 0 0
 15 60000 25000
@@ -1618,7 +1618,7 @@ flame tongue longsword~
 the Flame Tongue~
 A longsword with a flaming red blade lies here.
 ~
-use~
+~
 5 33554503 8193 107
 0 5 6 3
 10 300000 70000
@@ -1631,7 +1631,7 @@ gloves pickpocketing~
 some gloves of pickpocketing~
 Some sticky gloves lie here.
 ~
-use~
+~
 11 16 129 503
 0 0 0 0
 1 125000 40000
@@ -1644,7 +1644,7 @@ boots stealth~
 the boots of stealth~
 Some stealthy-looking boots sit here.
 ~
-use~
+~
 11 0 65 0
 0 0 0 0
 3 150000 35000
@@ -1657,7 +1657,7 @@ robe regeneration~
 the robe of regeneration~
 A robe hangs here, looking newer by the minute.
 ~
-use~
+~
 11 1 1033 0
 0 0 0 0
 3 250000 60000
@@ -1670,7 +1670,7 @@ fur loincloth~
 a fur loincloth~
 A loincloth made of thick fur lies here.
 ~
-use~
+~
 11 33554448 2049 99
 0 0 0 0
 4 230000 70000
@@ -1685,7 +1685,7 @@ vase antique~
 an antique vase~
 A very old vase sits here, better be careful!
 ~
-use~
+~
 8 8 1 0
 0 0 0 0
 2 1200 0
@@ -1694,7 +1694,7 @@ picture frame antique~
 an antique picture frame~
 A very old picture frame sits here, empty of an image.
 ~
-use~
+~
 12 4 16385 0
 0 0 0 0
 1 25000 0
@@ -1707,7 +1707,7 @@ bracelet antique~
 an antique bracelet~
 An antique silver bracelet lies here waiting for a beautiful lady's wrist.
 ~
-use~
+~
 8 4 4097 4194304
 0 0 0 0
 1 1500 0
@@ -1718,7 +1718,7 @@ tea pot antique~
 an antique tea pot~
 An antique tea pot is here, long since dried of any drink.
 ~
-use~
+~
 17 4 1 0
 4 0 0 0
 1 8000 0
@@ -1729,7 +1729,7 @@ chaps leather~
 a pair of leather chaps~
 A pair of thick leather chaps look like they could really protect your legs!
 ~
-use~
+~
 11 0 33 0
 0 0 0 0
 5 26000 10000
@@ -1742,7 +1742,7 @@ boots leather~
 a pair of leather boots~
 A pair of leather boots with fine, thick soles sits here.
 ~
-use~
+~
 11 0 65 0
 0 0 0 0
 4 56000 15000
@@ -1755,7 +1755,7 @@ shoes leather~
 a pair of leather shoes~
 A pair of leather shoes with thick soles sits here.
 ~
-use~
+~
 11 0 65 0
 0 0 0 0
 2 28000 5000
@@ -1768,7 +1768,7 @@ sandals leather~
 a pair of leather sandals~
 A pair of nice leather sandals with thick soles sits here.
 ~
-use~
+~
 11 0 65 0
 0 0 0 0
 2 25000 3000
@@ -1781,7 +1781,7 @@ hat leather~
 leather hat~
 A nice hat of the thickest leather is kept here.
 ~
-use~
+~
 11 0 17 0
 0 0 0 0
 2 56000 5000

@@ -188,7 +188,7 @@ red berry food~
 a bright red berry~
 A bright red berry sits here, ready to be eaten.
 ~
-use~
+~
 19 0 1 0
 2 0 0 0
 1 1 0
@@ -199,7 +199,7 @@ shield lion oberus~
 a large round shield~
 A large steel shield with a golden lion's head leans against the wall.
 ~
-use~
+~
 9 0 147969 73
 0 0 0 0
 15 5000 500
@@ -212,7 +212,7 @@ black scimitar obsidian~
 a sword of black stone~
 A large scimitar made of black stone rests in the dirt.
 ~
-use~
+~
 5 0 8193 73
 0 2 5 3
 20 30000 30000
@@ -227,7 +227,7 @@ punch dagger steel bar~
 a needle of steel~
 A long thin steel bar ending in a wickedly sharp point glints evilly at you.
 ~
-use~
+~
 5 0 24577 1011
 0 1 6 3
 5 25000 25000
@@ -242,7 +242,7 @@ priest cowl hood satin black~
 a hood of soft black material~
 A pile of fine black satin lays here, carelessly discarded.
 ~
-use~
+~
 9 0 16401 2692743661
 0 0 0 0
 4 7500 75020
@@ -257,7 +257,7 @@ claw sword~
 the claw of a large animal~
 The claw of a very large animal, yellowed by time, lays in the dust.
 ~
-use~
+~
 5 0 8193 553
 0 2 6 3
 20 7500 7500

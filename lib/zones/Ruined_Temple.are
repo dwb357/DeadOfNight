@@ -75,7 +75,7 @@ metal beak~
 a metal beak~
 There is a metal beak here, slowly rusting.
 ~
-use~
+~
 5 0 24577 0
 2 3 2 0
 7 43000 0
@@ -86,7 +86,7 @@ dog head amulet~
 a dog head amulet~
 A dog head amulet on a chain is laying here.
 ~
-use~
+~
 11 0 5 2147483648
 0 0 0 0
 5 150000 0
@@ -99,7 +99,7 @@ gold feather~
 a golden feather~
 A delicate gold feather is here.
 ~
-use~
+~
 8 0 278529 0
 0 0 0 0
 1 1500 0
