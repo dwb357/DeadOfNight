@@ -718,8 +718,8 @@ S
 Mount Olympus~
 6649 25 2
 M 0     6600     1     6604
-E 1     6600     5     11
-E 2     6606     1     17
+E 1     6600     5     17    shield
+G 2     6606     1          key (was equip invalid pos:hold)
 M 0     6601     1     6605
 E 1     6601     0     17
 M 0     6602     1     6607

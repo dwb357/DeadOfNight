@@ -3219,8 +3219,8 @@ E 4     9003     20     16    Amils Dagger
 M 0     9001     1     9000    Queen Gertrude
 E 1     9005     20     2    Wedding silver ring
 E 2     9006     20     3    Royal Cloak
-E 3     9007     20     17    Gertrudes Dagger
-E 4     9008     20     16    Gertrudes dragon wand
+E 3     9007     20     16    Gertrudes Dagger
+E 4     9008     20     17    Gertrudes dragon wand
 *
 M 0     9004     1     9004    golem
 *
@@ -3352,7 +3352,7 @@ M 0     9021     12     9024    rat
 *
 M 0     9023     1     9031    necromancer
 E 1     9023     25     3    necklace
-E 2     9024     25     16    necro staff
+E 2     9024     25     17    necro staff
 *
 M 0     9024     1     9032    cook
 E 1     9025     25     16    cleaver

@@ -2171,7 +2171,7 @@ D 0     6951     2     1    Door to Entrance way
 D 0     6952     1     1    Door to Meeting room
 D 0     6953     3     1    Door from Meeting room
 M 0     6950     12     6951    Pilferer
-E 1     6950     12     3    wields bone knife
+E 1     6950     12     16    wields bone knife
 M 0     6950     12     6951    Pilferer
 M 0     6950     12     6952    Pilferer
 M 0     6950     12     6952    Pilferer
@@ -2317,5 +2317,5 @@ E 4     6970     0     14    wearss bracers
 E 5     6971     0     7    wears greaves
 E 6     6972     0     17    wears shield
 M 0     6972     1     7018    Panther
-G 1     6966     0     		give panther eog neckchain
+G 1     6966     0          give panther eog neckchain
 S

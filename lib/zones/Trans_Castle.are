@@ -1314,7 +1314,7 @@ E 1     11700     0     10    load arm plates
 M 0     11701     2     11708    load gargoyle guard
 M 0     11702     1     11715    load joughol
 M 0     11703     1     11728    load count dracula
-E 1     11701     20     5    load cape
+E 1     11701     20     12    load cape
 E 2     11702     0     17    load dagger
 M 0     11704     2     11727    load ancient guard
 G 1     11703     0          load scale
@@ -1333,7 +1333,7 @@ M 0     11694     8     11723    load vampire guard
 M 0     11694     8     11723    load vampire guard
 M 0     11694     8     11716    load vampire guard
 M 0     11709     1     11723    load vampire captain
-E 1     11705     5     11    load stripes
+E 1     11705     5     5    load stripes
 D 0     11694     0     2    close and lock entrance (outside gate)
 D 0     11696     2     2    close and lock entrance (inside gate)
 D 0     11696     3     1    close door west (outside closet)

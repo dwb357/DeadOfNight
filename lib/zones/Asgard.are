@@ -855,7 +855,7 @@ a Magicians Robe~
 A well made robe hangs on the wall here.
 ~
 ~
-9 33554433 1021 958
+9 33554433 2045 958
 10 10 0 0
 6 35000 30000
 A
@@ -1133,7 +1133,7 @@ a buckler made of wood~
 A round small shield made out of a maple tree has been left here.
 ~
 ~
-9 17 513 33554432
+9 17 2561 33554432
 20 20 0 0
 5 30000 25000
 A
@@ -2355,7 +2355,7 @@ E 2     2602     4     6
 E 3     2603     0     9
 E 4     2604     0     16
 M 0     2591     1     2619
-E 1     2609     8     11
+E 1     2609     8     13    Wooden buckler - now worn waist (was invalid pos:back) added waist to bucklers wear positions.
 E 2     2605     5     17
 E 3     2606     5     3
 E 4     2607     5     8

@@ -1331,7 +1331,7 @@ a cloak of resistance~
 A stained and scorched cloak has been discarded here.
 ~
 ~
-12 66 5 33554432
+12 66 1029 33554432
 0 0 0 0
 10 20000 10000
 A
@@ -5340,7 +5340,7 @@ M 0     3290     1     3386    ;cook
 M 0     3291     1     3378    ;alchemist
 E 1     3281     30     12    ;equip resistance cloak on alchemist (about)
 M 0     3292     1     3377    ;metallurgist
-E 1     3280     50     11    ;equip alloy shield on metallurgist (shield)
+E 1     3280     50     17    ;equip alloy shield on metallurgist (offhand) (was invalid position pos:back)
 M 0     3293     1     3379    ;herbalist
 G 1     3279     0          ;give herb of healing to herbalist (inventory)
 M 0     3294     1     3420    ;loremaster

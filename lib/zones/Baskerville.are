@@ -477,11 +477,11 @@ M 0     11637     8     11639    Load guard dogs
 M 0     11640     1     11637    Load Baskerville
 G 1     11640     25          Give whistle to baskerville
 M 0     11639     9     11639    Load Baskerville's guards
-E 1     11638     25     17    razor
+E 1     11638     25     16    razor
 E 2     11639     25     7    Leggings
 E 3     11641     10     10    load sleeves
 M 0     11639     9     11639    Load Baskerville's guards
-E 1     11638     25     17    razor
+E 1     11638     25     16    razor
 E 2     11639     25     7    Leggings
 E 3     11641     10     10    load sleeves
 M 0     11639     9     11651    Load Kennel Guards

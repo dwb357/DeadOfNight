@@ -3073,39 +3073,39 @@ E 1     4359     100     5    ; a breast plate
 E 2     4366     100     6    ; a leather cap
 E 3     4422     100     7    ; a pair of metal leggings
 E 4     4376     100     10    ; a pair of leather sleeves
-E 5     4424     100     11    ; a large, blue-tinted iron shield
+E 5     4424     100     17    ; a large, blue-tinted iron shield
 E 6     4381     100     16    ; a morningstar
 M 0     4350     3     4357    ; The large troglodyte
 E 1     4360     100     5    ; a chain mail shirt
 E 2     4365     100     6    ; a bronze helmet
 E 3     4422     100     7    ; a pair of metal leggings
 E 4     4379     100     10    ; a pair of sleeves
-E 5     4402     100     11    ; a leather shield
+E 5     4402     100     17    ; a leather shield
 E 6     4357     100     16    ; a long sword
 M 0     4350     3     4357    ; The large troglodyte
 E 1     4399     100     5    ; a studded leather jacket
 E 2     4373     100     7    ; a pair of chain leggings
 E 3     4375     100     10    ; a pair of bronze sleeves
-E 4     4361     100     11    ; a shield
+E 4     4361     100     17    ; a shield
 E 5     4385     100     16    ; a fauchard
 M 0     4351     2     4357    ; The troglodyte lieutenant
 E 1     4421     100     5    ; a metal breast plate
 E 2     4367     100     6    ; a steel helm
 E 3     4372     100     7    ; a pair of plate leggings
 E 4     4375     100     10    ; a pair of bronze sleeves
-E 5     4407     100     11    ; a large round shield
+E 5     4407     100     17    ; a large round shield
 E 6     4389     100     16    ; a two-handed bastard sword
 M 0     4359     4     4361    ; The troglodyte clansman
 E 1     4363     100     5    ; a scale mail jacket
 E 2     4401     100     7    ; a pair of studded leather pants
 E 3     4400     100     10    ; a pair of studded leather sleeves
-E 4     4361     100     11    ; a shield
+E 4     4361     100     17    ; a shield
 M 0     4359     4     4363    ; The troglodyte clansman
 E 1     4360     100     5    ; a chain mail shirt
 E 2     4365     100     6    ; a bronze helmet
 E 3     4372     100     7    ; a pair of plate leggings
 E 4     4398     100     10    ; a pair of leather sleeves
-E 5     4361     100     11    ; a shield
+E 5     4361     100     17    ; a shield
 E 6     4352     100     16    ; a mace
 M 0     4360     3     4368    ; The tunnel rat
 M 0     4360     3     4370    ; The tunnel rat
@@ -3134,49 +3134,49 @@ E 1     4393     100     5    ; a suit of field plate
 E 2     4366     100     6    ; a leather cap
 E 3     4374     100     7    ; a pair of studded leather pants
 E 4     4377     100     10    ; a pair of chain sleeves
-E 5     4424     100     11    ; a large, blue-tinted iron shield
+E 5     4424     100     17    ; a large, blue-tinted iron shield
 E 6     4384     100     16    ; a bec de corbine
 M 0     4354     12     4372    ; the troglodyte guard
 E 1     4392     100     5    ; a suit of brigandine
 E 2     4367     100     6    ; a steel helm
 E 3     4372     100     7    ; a pair of plate leggings
 E 4     4375     100     10    ; a pair of bronze sleeves
-E 5     4361     100     11    ; a shield
+E 5     4361     100     17    ; a shield
 E 6     4353     100     16    ; a flail
 M 0     4354     12     4372    ; the troglodyte guard
 E 1     4359     100     5    ; a breast plate
 E 2     4367     100     6    ; a steel helm
 E 3     4373     100     7    ; a pair of chain leggings
 E 4     4375     100     10    ; a pair of bronze sleeves
-E 5     4407     100     11    ; a large round shield
+E 5     4407     100     17    ; a large round shield
 E 6     4357     100     16    ; a long sword
 M 0     4359     4     4373    ; The troglodyte clansman
 E 1     4391     100     5    ; a suit of banded mail
 E 2     4369     100     6    ; a leather helm
 E 3     4370     100     7    ; a pair of bronze leggings
 E 4     4378     100     10    ; a pair of plate sleeves
-E 5     4361     100     11    ; a shield
+E 5     4361     100     17    ; a shield
 E 6     4357     100     16    ; a long sword
 M 0     4354     12     4373    ; the troglodyte guard
 E 1     4391     100     5    ; a suit of banded mail
 E 2     4369     100     6    ; a leather helm
 E 3     4370     100     7    ; a pair of bronze leggings
 E 4     4378     100     10    ; a pair of plate sleeves
-E 5     4361     100     11    ; a shield
+E 5     4361     100     17    ; a shield
 E 6     4357     100     16    ; a long sword
 M 0     4354     12     4373    ; the troglodyte guard
 E 1     4360     100     5    ; a chain mail shirt
 E 2     4368     100     6    ; a chain helm
 E 3     4372     100     7    ; a pair of plate leggings
 E 4     4376     100     10    ; a pair of leather sleeves
-E 5     4395     100     11    ; a splinted shield
+E 5     4395     100     17    ; a splinted shield
 E 6     4382     100     16    ; an awl-pike
 M 0     4354     12     4373    ; the troglodyte guard
 E 1     4360     100     5    ; a chain mail shirt
 E 2     4365     100     6    ; a bronze helmet
 E 3     4371     100     7    ; a pair of leather pants
 E 4     4377     100     10    ; a pair of chain sleeves
-E 5     4361     100     11    ; a shield
+E 5     4361     100     17    ; a shield
 E 6     4357     100     16    ; a long sword
 M 0     4355     2     4374    ; The adolescent troglodyte
 E 1     4399     100     5    ; a studded leather training jacket
@@ -3190,7 +3190,7 @@ E 1     4415     100     5    ; drow chain shirt
 E 2     4414     100     6    ; spiked helm
 E 3     4422     100     7    ; metal leggings
 E 4     4378     100     10    ; plate sleeves
-E 5     4419     100     11    ; shield of the chartreuse rose
+E 5     4419     100     17    ; shield of the chartreuse rose
 E 6     4444     100     16    ; quarterstaff
 M 0     4356     3     4375    ; The adolescent troglodyte
 E 1     4362     100     5    ; a leather training jacket
@@ -3217,21 +3217,21 @@ E 1     4399     100     5    ; a studded leather jacket
 E 2     4367     100     6    ; a steel helm
 E 3     4422     100     7    ; a pair of metal leggings
 E 4     4378     100     10    ; a pair of plate sleeves
-E 5     4396     100     11    ; a buckler
+E 5     4396     100     17    ; a buckler
 E 6     4358     100     16    ; A battle axe
 M 0     4354     12     4377    ; the troglodyte guard
 E 1     4394     100     5    ; a suit of splintmail
 E 2     4368     100     6    ; a chain helm
 E 3     4371     100     7    ; a pair of leather pants
 E 4     4423     100     10    ; a pair of metal sleeves
-E 5     4361     100     11    ; a shield
+E 5     4361     100     17    ; a shield
 E 6     4432     5     16    ; a strong mahogany bow
 M 0     4354     12     4377    ; the troglodyte guard
 E 1     4359     100     5    ; a breast plate
 E 2     4368     100     6    ; a chain helm
 E 3     4370     100     7    ; a pair of bronze leggings
 E 4     4377     100     10    ; a pair of chain sleeves
-E 5     4407     100     11    ; a large round shield
+E 5     4407     100     17    ; a large round shield
 E 6     4380     100     16    ; a two-handed sword
 M 0     4360     3     4380    ; The tunnel rat
 M 0     4359     4     4390    ; The troglodyte clansman
@@ -3239,27 +3239,27 @@ E 1     4399     100     5    ; a studded leather jacket
 E 2     4367     100     6    ; a steel helm
 E 3     4372     100     7    ; a pair of plate leggings
 E 4     4375     100     10    ; a pair of bronze sleeves
-E 5     4361     100     11    ; a shield
+E 5     4361     100     17    ; a shield
 E 6     4354     100     16    ; a morning star
 M 0     4358     18     4390    ; The troglodyte clansman
 E 1     4360     100     5    ; a chain mail shirt
 E 2     4368     100     6    ; a chain helm
 E 3     4372     100     7    ; a pair of plate leggings
 E 4     4376     100     10    ; a pair of leather sleeves
-E 5     4395     100     11    ; a splinted shield
+E 5     4395     100     17    ; a splinted shield
 M 0     4358     18     4391    ; The troglodyte clansman
 E 1     4393     100     5    ; a suit of field plate
 E 2     4365     100     6    ; a bronze helmet
 E 3     4374     100     7    ; a pair of studded leather pants
 E 4     4377     100     10    ; a pair of chain sleeves
-E 5     4424     100     11    ; a large, blue-tinted iron shield
+E 5     4424     100     17    ; a large, blue-tinted iron shield
 E 6     4411     100     16    ; the small mace
 M 0     4358     18     4391    ; The troglodyte clansman
 E 1     4392     100     5    ; a suit of brigandine
 E 2     4367     100     6    ; a steel helm
 E 3     4372     100     7    ; a pair of plate leggings
 E 4     4375     100     10    ; a pair of bronze sleeves
-E 5     4361     100     11    ; a shield
+E 5     4361     100     17    ; a shield
 M 0     4358     18     4391    ; The troglodyte clansman
 E 1     4397     100     5    ; a leather jacket
 E 2     4367     100     6    ; a steel helm
@@ -3270,14 +3270,14 @@ E 1     4362     100     5    ; a leather jacket
 E 2     4368     100     6    ; a chain helm
 E 3     4373     100     7    ; a pair of chain leggings
 E 4     4378     100     10    ; a pair of plate sleeves
-E 5     4361     100     11    ; a shield
+E 5     4361     100     17    ; a shield
 E 6     4387     100     16    ; a guisarme
 M 0     4358     18     4391    ; The troglodyte clansman
 E 1     4359     100     5    ; a breast plate
 E 2     4367     100     6    ; a steel helm
 E 3     4373     100     7    ; a pair of chain leggings
 E 4     4375     100     10    ; a pair of bronze sleeves
-E 5     4407     100     11    ; a large round shield
+E 5     4407     100     17    ; a large round shield
 E 6     4358     100     16    ; A battle axe
 M 0     4358     18     4391    ; The troglodyte clansman
 E 1     4397     100     5    ; a leather jacket
@@ -3303,7 +3303,7 @@ E 1     4397     100     5    ; a leather jacket
 E 2     4366     100     6    ; a leather cap
 E 3     4371     100     7    ; a pair of leather pants
 E 4     4370     100     10    ; a pair of bronze leggings
-E 5     4361     100     11    ; a shield
+E 5     4361     100     17    ; a shield
 E 6     4357     100     16    ; a long sword
 M 0     4365     2     4393    ; the troglodyte matron
 M 0     4365     2     4393    ; the troglodyte matron
@@ -3317,21 +3317,21 @@ E 1     4359     100     5    ; a breast plate
 E 2     4368     100     6    ; a chain helm
 E 3     4370     100     7    ; a pair of bronze leggings
 E 4     4377     100     10    ; a pair of chain sleeves
-E 5     4407     100     11    ; a large round shield
+E 5     4407     100     17    ; a large round shield
 E 6     4380     100     16    ; a two-handed sword
 M 0     4354     12     4394    ; the troglodyte guard
 E 1     4360     100     5    ; a chain mail shirt
 E 2     4368     100     6    ; a chain helm
 E 3     4372     100     7    ; a pair of plate leggings
 E 4     4376     100     10    ; a pair of leather sleeves
-E 5     4395     100     11    ; a splinted shield
+E 5     4395     100     17    ; a splinted shield
 E 6     4390     100     16    ; a rapier
 M 0     4354     12     4394    ; the troglodyte guard
 E 1     4391     100     5    ; a suit of banded mail
 E 2     4369     100     6    ; a leather helm
 E 3     4370     100     7    ; a pair of bronze leggings
 E 4     4378     100     10    ; a pair of plate sleeves
-E 5     4361     100     11    ; a shield
+E 5     4361     100     17    ; a shield
 E 6     4357     100     16    ; a long sword
 M 0     4366     4     4395    ; the troglodyte clanswoman
 M 0     4366     4     4395    ; the troglodyte clanswoman
@@ -3342,28 +3342,28 @@ E 1     4391     100     5    ; a suit of banded mail
 E 2     4369     100     6    ; a leather helm
 E 3     4370     100     7    ; a pair of bronze leggings
 E 4     4378     100     10    ; a pair of plate sleeves
-E 5     4361     100     11    ; a shield
+E 5     4361     100     17    ; a shield
 E 6     4408     100     16    ; a Short sword of Speed
 M 0     4371     3     4396    ; The troglodyte clansman
 E 1     4391     100     5    ; a suit of banded mail
 E 2     4369     100     6    ; a leather helm
 E 3     4370     100     7    ; a pair of bronze leggings
 E 4     4378     100     10    ; a pair of plate sleeves
-E 5     4361     100     11    ; a shield
+E 5     4361     100     17    ; a shield
 E 6     4351     100     16    ; a battle axe
 M 0     4371     18     4396    ; The troglodyte clansman
 E 1     4397     100     5    ; a leather jacket
 E 2     4366     100     6    ; a leather cap
 E 3     4371     100     7    ; a pair of leather pants
 E 4     4370     100     10    ; a pair of bronze leggings
-E 5     4361     100     11    ; a shield
+E 5     4361     100     17    ; a shield
 E 6     4351     100     16    ; a battle axe
 M 0     4358     3     4397    ; The troglodyte clansman
 E 1     4364     100     5    ; a bronze breast plate
 E 2     4365     100     6    ; a bronze helmet
 E 3     4374     100     7    ; a pair of studded leather pants
 E 4     4377     100     10    ; a pair of chain sleeves
-E 5     4424     100     11    ; a large, blue-tinted iron shield
+E 5     4424     100     17    ; a large, blue-tinted iron shield
 E 6     4428     100     16    ; a long sword
 M 0     4358     18     4397    ; The troglodyte clansman
 E 1     4397     100     5    ; a leather jacket
@@ -3380,49 +3380,49 @@ E 1     4364     100     5    ; a bronze breast plate
 E 2     4365     100     6    ; a bronze helmet
 E 3     4374     100     7    ; a pair of studded leather pants
 E 4     4377     100     10    ; a pair of chain sleeves
-E 5     4424     100     11    ; a large, blue-tinted iron shield
+E 5     4424     100     17    ; a large, blue-tinted iron shield
 E 6     4428     100     16    ; a long sword
 M 0     4358     18     4398    ; The troglodyte clansman
 E 1     4421     100     5    ; a metal breast plate
 E 2     4367     100     6    ; a steel helm
 E 3     4372     100     7    ; a pair of plate leggings
 E 4     4375     100     10    ; a pair of bronze sleeves
-E 5     4407     100     11    ; a large round shield
+E 5     4407     100     17    ; a large round shield
 E 6     4389     100     16    ; a two-handed bastard sword
 M 0     4358     18     4398    ; The troglodyte clansman
 E 1     4360     100     5    ; a chain mail shirt
 E 2     4368     100     6    ; a chain helm
 E 3     4372     100     7    ; a pair of plate leggings
 E 4     4376     100     10    ; a pair of leather sleeves
-E 5     4395     100     11    ; a splinted shield
+E 5     4395     100     17    ; a splinted shield
 E 6     4426     100     16    ; a long spear
 M 0     4351     2     4398    ; The troglodyte lieutenant
 E 1     4392     100     5    ; a suit of brigandine
 E 2     4403     100     6    ; a metal helmet
 E 3     4418     100     7    ; scalemail leggings
 E 4     4423     100     10    ; a pair of metal sleeves
-E 5     4424     100     11    ; a large, blue-tinted iron shield
+E 5     4424     100     17    ; a large, blue-tinted iron shield
 E 6     4405     100     16    ; A noble's longsword
 M 0     4370     3     4399    ; The troglodyte lieutenant
 E 1     4359     100     5    ; breast plate
 E 2     4403     100     6    ; a metal helmet
 E 3     4372     100     7    ; plate leggings
 E 4     4423     100     10    ; a pair of metal sleeves
-E 5     4424     100     11    ; a large, blue-tinted iron shield
+E 5     4424     100     17    ; a large, blue-tinted iron shield
 E 6     4404     100     16    ; A commoner's longsword
 M 0     4370     3     4399    ; The troglodyte lieutenant
 E 1     4393     100     5    ; a suit of field plate
 E 2     4367     100     6    ; a steel helmet
 E 3     4372     100     7    ; plate leggings
 E 4     4378     100     10    ; a pair of plate sleeves
-E 5     4407     100     11    ; a large round shield
+E 5     4407     100     17    ; a large round shield
 E 6     4409     100     16    ; dwarvish hammer
 M 0     4370     3     4399    ; The troglodyte lieutenant
 E 1     4392     100     5    ; a suit of brigandine
 E 2     4403     100     6    ; a metal helmet
 E 3     4372     100     7    ; plate leggings
 E 4     4378     100     10    ; a pair of plate sleeves
-E 5     4424     100     11    ; a large, blue-tinted iron shield
+E 5     4424     100     17    ; a large, blue-tinted iron shield
 E 6     4425     100     16    ; large axe
 M 0     4363     1     4399    ; The troglodyte chief
 E 1     4416     100     5    ; a suit of full platemail
@@ -3430,15 +3430,15 @@ E 2     4412     100     6    ; large helmet
 E 3     4406     100     7    ; iron leggings
 E 4     4417     100     10    ; scale mail sleeves
 E 5     4355     100     14    ; silver bracelet
-E 6     4419     100     11    ; shield of the chartreuse rose
+E 6     4419     100     17    ; shield of the chartreuse rose
 E 7     4420     100     16    ; bone sword
-E 8     4443     1     17    ; finger bone
+G 8     4443     1          ; finger bone (was equip pos:hold - changed to allow shield held)
 M 0     4362     1     4400    ; The troglodyte shaman
 E 1     4421     100     5    ; metal breast plate
 E 2     4403     100     6    ; a metal helmet
 E 3     4418     100     7    ; scalemail leggings
 E 4     4423     100     10    ; a pair of metal sleeves
-E 5     4424     100     11    ; a large, blue-tinted iron shield
+E 5     4424     100     17    ; a large, blue-tinted iron shield
 E 6     4410     100     16    ; large mace
 X 0     4442     4400
 O 0     4442     9     4400    ; camo trophy case

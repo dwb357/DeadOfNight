@@ -2883,7 +2883,7 @@ E 2     6069     100     6    ; A Glowing Visor
 E 3     6068     0     7    ; some glowing leg plates
 E 4     6066     0     9    ; a pair of glowing gauntlets
 E 5     6067     0     10    ; some arm plates
-E 6     6083     0     11    ; a Seashell Shield
+E 6     6083     0     17    ; a Seashell Shield
 E 7     6070     50     16    ; a glowing trident
 D 0     6115     2     1    ; The Ready Room
 M 0     6053     13     6116    ; The Sea Elf Guard
@@ -2919,12 +2919,12 @@ M 0     6053     13     6140    ; The Sea Elf Guard
 M 0     6053     13     6140    ; The Sea Elf Guard
 D 0     6140     0     1    ; Entrance to the Throne Room
 M 0     6060     1     6141    ; The Sea Elf King
-E 1     6071     200     9    ; a coral ring
+E 1     6071     200     1    ; a coral ring
 E 2     6063     100     17    ; a Jewelled Sceptre
 G 3     6082     1          ; a ruby key
 M 0     6059     1     6141    ; The Seal Elf Queen
 E 1     6075     150     6    ; the Opal Crown
-E 2     6071     2     9    ; a coral ring
+E 2     6071     2     1    ; a coral ring
 D 0     6141     2     1    ; Throne Room
 D 0     6141     5     2    ; Throne Room
 X 0     6079     6142

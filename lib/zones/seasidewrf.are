@@ -1410,18 +1410,18 @@ Seaside-Wharf~
 *                      This area is next to Seaside.are near the current Sherwood Ferry.
 M 0     12108     3     12102    Road Worker
 M 0     12109     3     12102    Mercenary
-E 1     12100     99     17    Shield
-E 2     12101     99     16    Sword
+E 1     12101     99     17    Shield
+E 2     12100     99     16    Sword
 M 0     12109     3     12103    Mercenary
-E 1     12100     99     17    Shield
-E 2     12101     99     16    Sword
+E 1     12101     99     17    Shield
+E 2     12100     99     16    Sword
 M 0     12106     6     12104    Dock Worker
 M 0     12106     6     12104    Dock Worker
 M 0     12108     3     12105    Road Worker
 M 0     12108     3     12106    Road Worker
 M 0     12109     3     12107    Mercenary
-E 1     12100     99     17    Shield
-E 2     12101     99     16    Sword
+E 1     12101     99     17    Shield
+E 2     12100     99     16    Sword
 M 0     12105     6     12109    Sailor
 M 0     12107     3     12111    Captain
 M 0     12105     6     12112    Sailor

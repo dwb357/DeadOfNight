@@ -4226,7 +4226,7 @@ G 4     1740     999          ; a bread
 G 5     1739     999          ; a hunk of cheese
 M 0     1707     12     1845    ; A nomad merchant
 M 0     1706     1     1845    ; Igor the weaponsmith
-E 1     1771     1     17    ; a sesame seed
+G 1     1771     1          ; a sesame seed (was equip but invalid pos:hold)
 G 2     1713     999          ; a rapier
 G 3     1712     999          ; a scimitar
 G 4     1711     999          ; a two-handed bastard sword

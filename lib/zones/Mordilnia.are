@@ -3304,7 +3304,7 @@ E 2     1461     27     6    metal helm
 E 3     1462     27     7    pair of metal leggings
 E 4     1460     26     9    pair of metal gauntlets
 E 5     1463     27     10    pair of metal sleeves
-E 6     1480     24     11    large, blue-tinted iron shield
+E 6     1480     24     17    large, blue-tinted iron shield
 D 0     1459     3     1    Inside the MidWest Gate of Mordilnia
 D 0     1458     1     1
 M 0     1480     12     1465    Gateguard
@@ -3313,7 +3313,7 @@ E 2     1461     27     6    metal helm
 E 3     1462     27     7    pair of metal leggings
 E 4     1460     26     9    pair of metal gauntlets
 E 5     1463     27     10    pair of metal sleeves
-E 6     1480     24     11    large, blue-tinted iron shield
+E 6     1480     24     17    large, blue-tinted iron shield
 M 0     1480     12     1465    Gateguard
 M 0     1459     1     1469    Belmirek
 G 1     1476     999          crimson jewel
@@ -3359,7 +3359,7 @@ E 2     1461     27     6    metal helm
 E 3     1462     27     7    pair of metal leggings
 E 4     1460     26     9    pair of metal gauntlets
 E 5     1463     27     10    pair of metal sleeves
-E 6     1480     24     11    large, blue-tinted iron shield
+E 6     1480     24     17    large, blue-tinted iron shield
 M 0     1475     7     1478    rabid cur dog
 M 0     1462     1     1478    Syrathen
 M 0     1474     7     1479    Streetsweeper
@@ -3387,7 +3387,7 @@ E 2     1461     27     6    metal helm
 E 3     1462     27     7    pair of metal leggings
 E 4     1460     26     9    pair of metal gauntlets
 E 5     1463     27     10    pair of metal sleeves
-E 6     1480     24     11    large, blue-tinted iron shield
+E 6     1480     24     17    large, blue-tinted iron shield
 M 0     1477     12     1495    Citizen
 M 0     1481     11     1496    City Watchman
 M 0     1476     9     1497    Gladiator
@@ -3397,7 +3397,7 @@ E 2     1461     27     6    metal helm
 E 3     1462     27     7    pair of metal leggings
 E 4     1460     26     9    pair of metal gauntlets
 E 5     1463     27     10    pair of metal sleeves
-E 6     1480     24     11    large, blue-tinted iron shield
+E 6     1480     24     17    large, blue-tinted iron shield
 M 0     1480     12     1497    Gateguard
 M 0     1477     12     1500    Citizen
 M 0     1477     12     1501    Citizen
@@ -3425,7 +3425,7 @@ E 2     1461     27     6    metal helm
 E 3     1462     27     7    pair of metal leggings
 E 4     1460     26     9    pair of metal gauntlets
 E 5     1463     27     10    pair of metal sleeves
-E 6     1480     24     11    large, blue-tinted iron shield
+E 6     1480     24     17    large, blue-tinted iron shield
 M 0     1480     12     1511    Gateguard
 D 0     1511     1     0    Inside the SouthEast Gate of Mordilnia
 M 0     1475     7     1512    rabid cur dog
@@ -3437,7 +3437,7 @@ E 2     1461     27     6    metal helm
 E 3     1462     27     7    pair of metal leggings
 E 4     1460     26     9    pair of metal gauntlets
 E 5     1463     27     10    pair of metal sleeves
-E 6     1480     24     11    large, blue-tinted iron shield
+E 6     1480     24     17    large, blue-tinted iron shield
 M 0     1476     9     1520    Gladiator
 M 0     1476     9     1522    Gladiator
 M 0     1474     7     1522    Streetsweeper
@@ -3450,7 +3450,7 @@ E 2     1461     27     6    metal helm
 E 3     1462     27     7    pair of metal leggings
 E 4     1460     26     9    pair of metal gauntlets
 E 5     1463     27     10    pair of metal sleeves
-E 6     1480     24     11    large, blue-tinted iron shield
+E 6     1480     24     17    large, blue-tinted iron shield
 M 0     1481     11     1529    City Watchman
 M 0     1475     7     1528    rabid cur dog
 M 0     1474     7     1528    Streetsweeper
@@ -3461,7 +3461,7 @@ E 2     1461     27     6    metal helm
 E 3     1462     27     7    pair of metal leggings
 E 4     1460     26     9    pair of metal gauntlets
 E 5     1463     27     10    pair of metal sleeves
-E 6     1480     24     11    large, blue-tinted iron shield
+E 6     1480     24     17    large, blue-tinted iron shield
 M 0     1473     14     1530    City Patrolman
 M 0     1473     14     1530    City Patrolman
 M 0     1476     9     1531    Gladiator
@@ -3477,7 +3477,7 @@ E 2     1461     27     6    metal helm
 E 3     1462     27     7    pair of metal leggings
 E 4     1460     26     9    pair of metal gauntlets
 E 5     1463     27     10    pair of metal sleeves
-E 6     1480     24     11    large, blue-tinted iron shield
+E 6     1480     24     17    large, blue-tinted iron shield
 D 0     1539     2     0    Inside the Southern Gate of Mordilnia
 M 0     1473     14     1540    City Patrolman
 D 0     1540     0     0    Outside the Southern Gate of Mordilnia

@@ -840,7 +840,7 @@ M 0     10579     5     10600    troll female
 M 0     10579     5     10601    troll female
 M 0     10579     5     10604    troll female
 M 0     10580     1     10602    troll cleric
-E 1     10578     1     16    load staff on cleric
+E 1     10578     1     17    load staff on cleric
 M 0     10581     5     10607    load mermaids
 M 0     10581     5     10608    load mermaids
 *

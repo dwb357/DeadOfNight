@@ -3990,7 +3990,7 @@ E 5     5864     0     16    DawnBringer
 M 0     5879     1     5941    Amyrok (Minotaur Mage)
 E 1     5865     0     21    Gold Rimmed Specs
 E 2     5866     0     2    Banded Ring
-E 3     5867     0     12    Minor Globe of Invulnerability
+E 3     5867     0     17    Minor Globe of Invulnerability
 E 4     5868     0     16    Gnarled Magius Staff
 E 5     5869     0     13    Girdle of Many Pouches
 M 0     5880     1     5940    Sumaron (Minotaur Cleric)
@@ -4018,9 +4018,9 @@ E 3     5887     0     10    Black Leather Sleeves
 E 4     5888     0     7    Black Leather Pants
 E 5     5889     0     16    Wicked Short Sword
 M 0     5884     1     5946    Mahn-Tor (Minotaur King)
-E 1     5890     0     12    Major Globe of Invulnerability
+G 1     5890     0          Major Globe of Invulnerability (was equip illegal pos:about)
 E 2     5891     0     5    Black Minotaur Chainmail
-E 3     5892     0     14    Spiked Buckler
+E 3     5892     0     17    Spiked Buckler
 E 4     5893     0     2    Studded Ring
 E 5     5894     0     6    Horned Minotaur Helm
 E 6     5895     0     16    Mahn-Tor's Great Axe

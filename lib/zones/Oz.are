@@ -3334,16 +3334,16 @@ O 0     11785     1     11800    Oil Can
 *                      Begin Witch Castle Params
 M 0     11790     4     11810    Flying Monkey
 E 1     11794     0     16    Claw Dagger
-E 2     11792     999     12    Black Leather
+E 2     11792     999     5    Black Leather
 M 0     11790     4     11811    Flying Monkey
 E 1     11794     0     16    Claw Dagger
-E 2     11792     999     12    Black Leather
+E 2     11792     999     5    Black Leather
 M 0     11790     4     11812    Flying Monkey
 E 1     11794     0     16    Claw Dagger
-E 2     11792     999     12    Black Leather
+E 2     11792     999     5    Black Leather
 M 0     11790     4     11815    Flying Monkey
 E 1     11792     999     12    Black Leather
-E 2     11794     0     16    Claw Dagger
+E 2     11794     0     5    Claw Dagger
 M 0     11791     3     11813    Monkey Sergeant
 G 1     11790     0          Groundhog Pendant Trap
 E 2     11795     0     16    Claw Sword

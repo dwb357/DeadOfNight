@@ -2935,7 +2935,7 @@ M 0     6752     18     6805    ; A chinese merchant
 M 0     6753     19     6805    ; An arab merchant
 M 0     6753     19     6805    ; An arab merchant
 M 0     6756     5     6806    ; A harbor guard
-E 1     6780     0     11    ; a large, blue-tinted iron shield
+E 1     6780     0     17    ; a large, blue-tinted iron shield
 E 2     6758     0     16    ; iron kris
 M 0     6751     4     6806    ; the Beggar
 M 0     6755     5     6806    ; A foreign trader
@@ -2953,7 +2953,7 @@ O 0     6771     0     6809    ; boots of levitation
 X 0     6773     6809
 O 0     6773     0     6809    ; helm of sight
 M 0     6756     5     6810    ; A harbor guard
-E 1     6780     0     11    ; a large, blue-tinted iron shield
+E 1     6780     0     17    ; a large, blue-tinted iron shield
 E 2     6758     0     16    ; iron kris
 M 0     6752     18     6810    ; A chinese merchant
 M 0     6753     19     6810    ; An arab merchant
@@ -2963,7 +2963,7 @@ G 1     6753     999          ; the halberd
 G 2     6751     999          ; a rapier
 G 3     6758     999          ; iron kris
 M 0     6756     5     6812    ; A harbor guard
-E 1     6780     0     11    ; a large, blue-tinted iron shield
+E 1     6780     0     17    ; a large, blue-tinted iron shield
 E 2     6758     0     16    ; iron kris
 M 0     6755     5     6812    ; A foreign trader
 M 0     6752     18     6812    ; A chinese merchant
@@ -3004,11 +3004,11 @@ M 0     6752     18     6824    ; A chinese merchant
 M 0     6753     19     6824    ; An arab merchant
 M 0     6754     3     6825    ; A Siamese rogue
 M 0     6756     5     6825    ; A harbor guard
-E 1     6780     0     11    ; a large, blue-tinted iron shield
+E 1     6780     0     17    ; a large, blue-tinted iron shield
 E 2     6758     0     16    ; iron kris
 M 0     6752     18     6825    ; A chinese merchant
 M 0     6756     5     6826    ; A harbor guard
-E 1     6780     0     11    ; a large, blue-tinted iron shield
+E 1     6780     0     17    ; a large, blue-tinted iron shield
 E 2     6758     0     16    ; iron kris
 M 0     6762     1     6827    ; A smuggler
 M 0     6761     1     6827    ; the Temenggung
@@ -3066,7 +3066,7 @@ E 2     6777     28     6    ; a metal helm
 E 3     6778     30     7    ; a pair of metal leggings
 E 4     6776     26     9    ; a pair of metal gauntlets
 E 5     6779     33     10    ; a pair of metal sleeves
-E 6     6780     48     11    ; a large, blue-tinted iron shield
+E 6     6780     48     17    ; a large, blue-tinted iron shield
 E 7     6753     8     16    ; the halberd
 M 0     6772     1     6853    ; Tun Perak
 E 1     6766     0     12    ; red sash
