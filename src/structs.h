@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.81 $
+*  $Date: 2001/12/10 06:28:09 $
+*  $Revision: 1.82 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -168,9 +168,13 @@ typedef std::vector<CHARACTER>	CHARACTERS;
 #define EACH_FOLLOWER(ch, follower)					\
 {									\
     CHARACTERS	__list = ch->followers;					\
-    for(CHARACTERS::iterator it = __list.begin() ; it != __list.end() ; ++it) \
+    CHARACTER __tempIdent = ch->Ident();				\
+    for(CHARACTERS::iterator __it = __list.begin() ; __it != __list.end() ; ++__it) \
     {									\
-	char_data* follower = FindChar(*it);				\
+	char_data* follower = FindChar(*__it);				\
+	if (follower==NULL || follower->master!=__tempIdent)		\
+	    continue;							\
+
 
 extern game_list<game_data*>		delete_list;
 
