@@ -209,7 +209,7 @@ A wooden sword lies here.
 ~
 use~
 5 64 8193 1610613611
-0 2 5 4
+0 2 5 3
 4 1222 1000
 A
 19 2
@@ -222,7 +222,7 @@ A longsword is stuck into the dirt here.
 ~
 use~
 5 64 8193 1610613347
-0 3 5 5
+0 3 5 3
 3 5555 5000
 A
 40 2
@@ -235,7 +235,7 @@ A small dagger that looks like it is light and easy to use lies here.
 ~
 use~
 5 0 24577 1610612736
-0 3 3 3
+0 3 3 11
 2 500 1000
 A
 2 2
@@ -265,7 +265,7 @@ A long polearm leans against a wall.
 ~
 use~
 5 0 8193 1610612739
-0 3 5 3
+0 3 5 5
 12 3215 3500
 A
 1 3
