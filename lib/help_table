@@ -2222,8 +2222,8 @@ See Also: ARCHERY, THROW
 #
 "THROW"
 Type:   skill
-Class:  thief
-Level:  9
+Class:  thief/bard
+Level:  9/47
 Syntax: throw <throw object> <target>
  
   This will enable you to throw a weapon, that has a THROW flag, at a
