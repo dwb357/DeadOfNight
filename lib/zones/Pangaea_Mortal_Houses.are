@@ -1,4 +1,32 @@
 #ROOMS
+#7649
+A bedroom~
+This bedroom is rather drab.  An old straw cot lies against the north
+wall, with a small chest at its foot.  A window above the bed displays
+the rather small backyard.
+~
+0 524872 0
+D4
+~
+~
+3 0 7952
+P
+house 50,18 Luther
+S
+#7948
+A bedroom~
+This bedroom is rather drab.  An old straw cot lies against the north
+wall, with a small chest at its foot.  A window above the bed displays
+the rather small backyard.
+~
+0 524872 0
+D5
+~
+~
+3 0 5952
+P
+house 50,18 ugluk
+S
 #7950
 Vilas Road~
 Around you are nice little houses.  Glancing to the north you see a small
@@ -67,6 +95,14 @@ D2
 ~
 ~
 55 7950 7950
+D4
+~
+~
+3 0 7948
+D5
+~
+~
+3 0 7949
 P
 House
 S
@@ -336,7 +372,7 @@ D2
 ~
 3 0 7952
 P
-House
+house 50,18 holli
 S
 #7965
 A bedroom~
@@ -1205,6 +1241,8 @@ D 0 7978 2 2
 D 0 7981 2 2
 *bedroom doors (outside)
 D 0 7952 0 1
+D 0 7952 5 1
+D 0 7952 4 1
 D 0 7954 0 1
 D 0 7957 0 1
 D 0 7960 0 1
@@ -1225,6 +1263,8 @@ D 0 7975 2 1
 D 0 7978 2 1
 D 0 7981 2 1
 *bedroom doors (inside)
+D 0 7948 5 1
+D 0 7949 4 1
 D 0 7964 2 1
 D 0 7982 2 1
 D 0 7984 2 1
