@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/03/29 22:58:05 $
-*  $Revision: 1.8 $
+*  $Date: 1998/06/07 01:03:16 $
+*  $Revision: 1.9 $
 */
 #include "config.h"
 
@@ -29,99 +29,111 @@
 
 void do_brew (struct char_data *ch, char *argument, int cmd)
 {
-  static struct brew_stuff
-  {
-    char *name;
-    int index;
-    int reagent;
-    int level;
-    char* desc;
-  } brews[] = 
-  {
-      { "light",    OBJ_POTION_CL,   OBJ_REAGENT_CL,   1,  "cure light" },
-      { "serious",  OBJ_POTION_CS,   OBJ_REAGENT_CS,   10, "cure serious" },
-      { "critic",   OBJ_POTION_CC,   OBJ_REAGENT_CC,   20, "cure critic" },
-      { "heal",	    OBJ_POTION_HEAL, OBJ_REAGENT_HEAL, 30, "heal" },
-      { "poison",   OBJ_POTION_CP,   OBJ_REAGENT_CP,   9,  "remove poison" },
-      { "blind",    OBJ_POTION_CB,   OBJ_REAGENT_CB,   4,  "cure blindness" },
-      { "strength", OBJ_POTION_STR,  OBJ_REAGENT_STR,  18, "strength" },
-      { "refresh",  OBJ_POTION_REFR, OBJ_REAGENT_REFR, 19, "refresh" },
-      { 0,	    0,	0,	0,      0 }
-  };
-  int compnum;
-  struct obj_data *obj, *reagent;
-  char name[MAX_INPUT_LENGTH];
-  struct brew_stuff* ptr;
-
-  if (!can_do(ch, SKILL_BREW, FALSE))
-    return;
-
-  only_argument(argument,name);
-
-  if(is_abbrev(name, "help")) {
-    send_to_char("The following brews are available at listed levels:\n\r",ch);
-    for(ptr = brews ; ptr->name ; ptr++) {
-      print_ch(ch, "%2d %8s  %s\r\n", ptr->level, ptr->name, ptr->desc);
+    static struct brew_stuff
+    {
+	char *name;
+	int index;
+	int reagent;
+	int level;
+	char* desc;
     }
-    return;
-  }
+    brews[] = 
+    {
+	{ "light",    OBJ_POTION_CL,   OBJ_REAGENT_CL,   1,  "cure light" },
+	{ "serious",  OBJ_POTION_CS,   OBJ_REAGENT_CS,   10, "cure serious" },
+	{ "critic",   OBJ_POTION_CC,   OBJ_REAGENT_CC,   20, "cure critic" },
+	{ "heal",	    OBJ_POTION_HEAL, OBJ_REAGENT_HEAL, 30, "heal" },
+	{ "poison",   OBJ_POTION_CP,   OBJ_REAGENT_CP,   9,  "remove poison" },
+	{ "blind",    OBJ_POTION_CB,   OBJ_REAGENT_CB,   4,  "cure blindness" },
+	{ "strength", OBJ_POTION_STR,  OBJ_REAGENT_STR,  18, "strength" },
+	{ "refresh",  OBJ_POTION_REFR, OBJ_REAGENT_REFR, 19, "refresh" },
+	{ 0,	    0,	0,	0,      0 }
+    };
+    int compnum;
+    struct obj_data *obj, *reagent;
+    char name[MAX_INPUT_LENGTH];
+    struct brew_stuff* ptr;
 
-  for(ptr=brews ; ptr->name ; ptr++) {
-    if(is_abbrev(name, ptr->name))
-      break;
-  }
+    if (!can_do(ch, SKILL_BREW, FALSE))
+	return;
+
+    only_argument(argument,name);
+
+    if(is_abbrev(name, "help")) 
+    {
+	send_to_char("The following brews are available at listed levels:\n\r",
+		     ch);
+	for(ptr = brews ; ptr->name ; ptr++) 
+	    print_ch(ch, "%2d %8s  %s\r\n", ptr->level, ptr->name, ptr->desc);
+	return;
+    }
+
+    for(ptr=brews ; ptr->name ; ptr++)
+	if(is_abbrev(name, ptr->name))
+	    break;
   
-  if(!ptr->name) {
-    send_to_char("Have you been drinking your messed up brews?\n\r",ch);
-    send_to_char("Try typing \"brew help\" to get a listing.\n\r",ch);
-    return;
-  }
+    if(!ptr->name) 
+    {
+	send_to_char("Have you been drinking your messed up brews?\n\r",ch);
+	send_to_char("Try typing \"brew help\" to get a listing.\n\r",ch);
+	return;
+    }
 
-  if(ch->level[DRUID_LEVEL_IND] < ptr->level) {
-    send_to_char("You can't make that potion yet.\n\r", ch);
-    return;
-  }
+    if(ch->level[DRUID_LEVEL_IND] < ptr->level) 
+    {
+	send_to_char("You can't make that potion yet.\n\r", ch);
+	return;
+    }
   
-  compnum=real_object(ptr->reagent);
-  reagent=get_obj_in_list_num(compnum,ch->carrying);
-  if (!reagent) {
-    send_to_char("You don't seem to have the right reagent to brew this potion.\n\r",ch);
-    return;
-  }
+    compnum=real_object(ptr->reagent);
+    reagent=get_obj_in_list_num(compnum,ch->carrying);
+    if (!reagent) 
+    {
+	send_to_char("You don't seem to have the right reagent to brew this potion.\n\r",ch);
+	return;
+    }
 
-  obj_from_char(reagent);
-  extract_obj(reagent);
+    obj_from_char(reagent);
+    extract_obj(reagent);
  
-  if (number(1,101)>ch->skills[SKILL_BREW].learned && !IS_IMMORTAL(ch)) {
-    charge_mana(ch, SKILL_BREW, FALSE);
-    send_to_char("Oops... you really messed it up this time.\n\r",ch);
-    if(IS_PC(ch))
-    LearnFromMistake(ch, SKILL_BREW, 0);
-    if (number(1,10)==1) {
-      send_to_char("In fact, it blows up right in your face!\n\r",ch);
-      act("$n brews a volatile potion which blows up!",TRUE,ch,0,0,TO_ROOM);
-      damage(ch, ch, dice(1, GET_MAX_LEVEL(ch)), SKILL_BREW, NULL);
-      if(ch->position>POSITION_STUNNED)
-	ch->position=POSITION_STUNNED;
-        update_pos(ch);
+    if (number(1,101)>ch->skills[SKILL_BREW].learned && !IS_IMMORTAL(ch)) 
+    {
+	charge_mana(ch, SKILL_BREW, FALSE);
+	send_to_char("Oops... you really messed it up this time.\n\r",ch);
+	if(IS_PC(ch))
+	    LearnFromMistake(ch, SKILL_BREW, 0);
+	if (number(1,10)==1) 
+	{
+	    send_to_char("In fact, it blows up right in your face!\n\r",ch);
+	    act("$n brews a volatile potion which blows up!",
+		TRUE,ch,0,0,TO_ROOM);
+	    use_hp(ch, dice(1, GET_MAX_LEVEL(ch)));
+	    update_pos(ch);
+	    if(ch->position>POSITION_STUNNED)
+		ch->position=POSITION_STUNNED;
+	    if(ch->postion == POSITION_DEAD)
+		die(ch);
+	}
+	WAIT_STATE(ch,PULSE_VIOLENCE*2);
+	return;
     }
+
+    charge_mana(ch, SKILL_BREW, TRUE);
+    if(!(obj=make_object(ptr->index, VIRTUAL))) 
+    {
+	send_to_char("This skill is experiencing technical difficulty.\n\r", ch);
+	print_log("screwup in brew, potion #%d", ptr->index);
+	return;
+    }
+
+    obj->value[0]=GET_MAX_LEVEL(ch);    
+    obj_to_char(obj,ch);
+    act("$n mixes some reagents together and brews $p!",
+	TRUE,ch,obj,0,TO_ROOM);
+    act("You mix some reagents together and brew $p!\n\r",
+	FALSE,ch,obj,0,TO_CHAR);
+
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
-    return;
-  }
-
-  charge_mana(ch, SKILL_BREW, TRUE);
-  if(!(obj=make_object(ptr->index, VIRTUAL))) {
-    send_to_char("This skill is experiencing technical difficulty.\n\r", ch);
-    print_log("screwup in brew, potion #%d", ptr->index);
-    return;
-  }
-
-  obj->value[0]=GET_MAX_LEVEL(ch);    
-  obj_to_char(obj,ch);
-  act("$n mixes some reagents together and brews $p!",TRUE,ch,obj,0,TO_ROOM);
-  act("You mix some reagents together and brew $p!\n\r",FALSE,ch,obj,0,TO_CHAR);
-
-  WAIT_STATE(ch,PULSE_VIOLENCE*2);
 }
 
 void do_tan (struct char_data *ch, char *argument, int cmd) 
