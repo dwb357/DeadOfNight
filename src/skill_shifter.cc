@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/10/25 02:29:34 $
-*  $Revision: 1.38 $
+*  $Date: 1998/10/25 03:58:02 $
+*  $Revision: 1.39 $
 */
 #include "config.h"
 
@@ -756,7 +756,7 @@ void do_plate(struct char_data *ch, char *arg, int cmd)
 
   if (number(1,101)>ch->skills[SKILL_PLATE].learned) {
     send_to_char("You try to form your skin into armor plating but lose your concentration.\n\r",ch);
-    act("$n tries to form $s skin into armor plating but $s loses concentration.",TRUE,ch,0,0,TO_ROOM);
+    act("$n tries to form $s skin into armor plating but loses $s concentration.",TRUE,ch,0,0,TO_ROOM);
     charge_mana(ch, SKILL_PLATE, FALSE);
     if(IS_PC(ch))
     LearnFromMistake(ch, SKILL_PLATE, 0);

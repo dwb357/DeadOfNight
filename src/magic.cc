@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/09/29 02:40:05 $
-*  $Revision: 1.102 $
+*  $Date: 1998/10/16 00:35:39 $
+*  $Revision: 1.103 $
 ************************************************************************* */
 
 #include "config.h"
@@ -294,7 +294,7 @@ void spell_moonbeam(byte level, char_data *ch, int type,
   tmp_obj->value[2] = -1;  /* eternal light */
   obj_to_char(tmp_obj,ch);
 
-  send_to_char("You creates a lantern from beams of moonlight.\n\r",ch);
+  send_to_char("You create a lantern from beams of moonlight.\n\r",ch);
   act("$n creates a lantern from beams of moonlight.",TRUE,ch,0,0,TO_ROOM);
 }
 
@@ -1898,7 +1898,7 @@ void spell_weakness(byte level, char_data *ch, int type,
   MakeAffect(ch, victim, type, SPELL_WEAKNESS, 10, 1,
 	     APPLY_STR, -max(1, level / 10), 0, APPLY_LAST);
 
-  send_to_char("You feel weakend!\n\r",victim);
+  send_to_char("You feel weakened!\n\r",victim);
   act("$n is weakened!",TRUE, victim, 0, 0, TO_ROOM);
 }
 
