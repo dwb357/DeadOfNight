@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/14 05:01:21 $
-*  $Revision: 1.30.6.1 $
+*  $Date: 2002/10/15 06:40:11 $
+*  $Revision: 1.30.2.1 $
  ************************************************************************* */
 
 #include "system.h"
@@ -94,18 +94,19 @@ void tell_one(char_data *ch, char_data *vict,
     who = groupflag ? "the group" : "you";
 
     if(CheckColor(vict)) {
-        snprintf(buf, sizeof(buf), "%s%s ", ANSI_RED, GET_NAME(ch));
+        snprintf(buf, sizeof(buf), "%s%s ", ANSI_RED, GET_NAME(ch).c_str());
         if(IS_SET(ch->mob_act, ACT_POLYSELF)) {
-            snprintf(buf2,sizeof(buf2),"(%s) ", GET_REAL_NAME(real_character(ch)));
+            snprintf(buf2,sizeof(buf2),"(%s) ", 
+		     GET_REAL_NAME(ch).c_str());
             strn_cat(buf,buf2, sizeof(buf));
         }
         snprintf(buf2,sizeof(buf2),"%stells %s '%s'%s\n\r",
                  ANSI_GREEN, who, message, ANSI_NORMAL);
         strn_cat(buf,buf2, sizeof(buf));
     } else {
-        snprintf(buf,sizeof(buf),"%s ", GET_NAME(ch));
+        snprintf(buf,sizeof(buf),"%s ", GET_NAME(ch).c_str());
         if(IS_SET(ch->mob_act, ACT_POLYSELF)) {
-            snprintf(buf2,sizeof(buf2),"(%s) ", GET_REAL_NAME(real_character(ch)));
+            snprintf(buf2,sizeof(buf2),"(%s) ", GET_REAL_NAME(ch).c_str());
             strn_cat(buf,buf2, sizeof(buf));
         }
         snprintf(buf2,sizeof(buf2),"tells %s '%s'\n\r", who, message);
@@ -116,9 +117,9 @@ void tell_one(char_data *ch, char_data *vict,
     if(IS_AFK(vict)) {
         if(!groupflag)
             print_ch(ch, "Your message was delivered, but %s is AFK\n\r",
-                     GET_NAME(vict));
+                     GET_NAME(vict).c_str());
     } else if (IS_SET(ch->flags, PLR_ECHO) && !groupflag) {
-        print_ch(ch, "You tell %s '%s'\n\r", GET_NAME(vict), message);
+        print_ch(ch, "You tell %s '%s'\n\r", GET_NAME(vict).c_str(), message);
     }
 
     if(IS_SET(ch->flags, PLR_NOTELL)) {
@@ -239,10 +240,10 @@ void do_whisper(COMMAND_ARGS) {
 
         if(IS_AFK(vict)) {
             print_ch(ch, "Your message was delivered, but %s is AFK\n\r",
-                     GET_REAL_NAME(vict));
+                     GET_REAL_NAME(vict).c_str());
         } else if (IS_SET(ch->flags, PLR_ECHO)) {
             print_ch(ch,"You whisper to %s, '%s'\n\r",
-                     GET_REAL_NAME(vict), mess);
+                     GET_REAL_NAME(vict).c_str(), mess);
         }
         act("$n whispers something to $N.", FALSE, ch, 0, vict, TO_NOTVICT);
     }
@@ -281,9 +282,9 @@ void do_ask(COMMAND_ARGS) {
 
         if(IS_AFK(vict))
             print_ch(ch, "Your message was delivered, but %s is AFK\n\r",
-                     GET_REAL_NAME(vict));
+                     GET_REAL_NAME(vict).c_str());
         else if(IS_SET(ch->flags, PLR_ECHO))
-            print_ch(ch,"You ask %s, '%s'\n\r", GET_REAL_NAME(vict), mess);
+            print_ch(ch,"You ask %s, '%s'\n\r", GET_REAL_NAME(vict).c_str(), mess);
 
         act("$n asks $N a question.",FALSE,ch,0,vict,TO_NOTVICT);
     }

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.36 $
+*  $Author: dwb $
+*  $Date: 2002/10/15 06:44:30 $
+*  $Revision: 1.36.2.1 $
 */
 #include "system.h"
 
@@ -328,7 +328,7 @@ int vampire_mist(char_data* targ, char_data* ch,
 class vampire_timer : public event_t {
 public:
     vampire_timer(char_data* player)
-            : event_t("vampire: %s", GET_REAL_NAME(player))	{
+            : event_t("vampire: %s", GET_REAL_NAME(player).c_str())	{
         m_player = player->Ident();
         player->timers[VAMPIRE_TIMER] = this->EventIdent();
         requeue();
@@ -369,7 +369,7 @@ public:
             what = "a SACRED room";
             snprintf(buf, sizeof(buf),
                      "### %s was just burned to death by holy power.",
-                     GET_NAME(ch));
+                     GET_NAME(ch).c_str());
             death_type = DEATH_SACRED;
             redo = true;
         }
@@ -385,7 +385,7 @@ public:
                 what = "the sun";
                 snprintf(buf, sizeof(buf),
                          "### %s was just burned to a crisp by the sun.",
-                         GET_NAME(ch));
+                         GET_NAME(ch).c_str());
                 death_type = DEATH_SUN;
             }
 

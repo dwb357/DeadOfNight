@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/14 05:03:21 $
-*  $Revision: 1.36.4.1 $
+*  $Date: 2002/10/15 06:41:59 $
+*  $Revision: 1.36.2.1 $
  */
 
 #include "system.h"
@@ -255,7 +255,7 @@ void do_events(COMMAND_ARGS) {
             return;
         }
 
-        print_ch(ch, "Events on %s (now=%d)\n\r", GET_NAME(mob), pulse);
+        print_ch(ch, "Events on %s (now=%d)\n\r", GET_NAME(mob).c_str(), pulse);
 
         for(i = 0 ; i < MAX_CHAR_TIMERS ; ++i) {
             event_t*	event;

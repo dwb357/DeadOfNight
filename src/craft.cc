@@ -3,8 +3,8 @@
  *
 *
 *  $Author: dwb $
-*  $Date: 2002/10/14 05:02:23 $
-*  $Revision: 1.27.4.1 $
+*  $Date: 2002/10/15 06:40:53 $
+*  $Revision: 1.27.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -27,7 +27,7 @@
 #include "occur.h"
 
 craft_event::craft_event(char_data* player, craft_stage* stage)
-        : event_t("craft skill (%s)", GET_NAME(player)) {
+        : event_t("craft skill (%s)", GET_NAME(player).c_str()) {
     m_player = player->Ident();
     m_stage = stage;
 }

@@ -6,8 +6,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/14 05:05:23 $
-*  $Revision: 1.56.4.1 $
+*  $Date: 2002/10/15 06:44:45 $
+*  $Revision: 1.56.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -62,16 +62,16 @@ public:
                     send_to_char(error, ch);
                 else if(obj) {
                     if (obj->type_flag != ITEM_CONTAINER) {
-                        print_ch(ch,"%s is not a container.\n\r ",OBJ_NAME(obj));
+                        print_ch(ch,"%s is not a container.\n\r ",OBJ_NAME(obj).c_str());
                     } else if (!IS_SET(obj->value[1], CONT_CLOSED)) {
                         print_ch(ch, "Silly! %s isn't even closed!\n\r ",
-                                 OBJ_NAME(obj));
+                                 OBJ_NAME(obj).c_str());
                     } else if (obj->value[2] < 0) {
-                        print_ch(ch,"%s doesn't have a lock...\n\r",OBJ_NAME(obj));
+                        print_ch(ch,"%s doesn't have a lock...\n\r",OBJ_NAME(obj).c_str());
                     } else if (!IS_SET(obj->value[1], CONT_LOCKED)) {
-                        print_ch(ch,"Hehe.. %s wasn't even locked.\n\r",OBJ_NAME(obj));
+                        print_ch(ch,"Hehe.. %s wasn't even locked.\n\r",OBJ_NAME(obj).c_str());
                     } else if (IS_SET(obj->value[1], CONT_PICKPROOF)) {
-                        print_ch(ch,"%s resists your magic.\n\r",OBJ_NAME(obj));
+                        print_ch(ch,"%s resists your magic.\n\r",OBJ_NAME(obj).c_str());
                     } else {
                         REMOVE_BIT(obj->value[1], CONT_LOCKED);
                         send_to_char("<Click>\n\r", ch);

@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/14 05:04:31 $
-*  $Revision: 1.60.4.1 $
+*  $Date: 2002/10/15 06:44:31 $
+*  $Revision: 1.60.2.1 $
 */
 #include "system.h"
 
@@ -309,7 +309,7 @@ void do_berserk(COMMAND_ARGS) {
 
     if (victim->in_room != ch->in_room) {
         print_log("do_berserk found %s fighting mob that's gone",
-                  GET_NAME(ch));
+                  GET_NAME(ch).c_str());
         send_to_char("Your opponent isn't here anymore...\n\r", ch);
         return;
     }
@@ -367,7 +367,7 @@ void raw_open_door(char_data *ch, int dir)
 
     rp = real_roomp(ch->in_room);
     if (rp==NULL) {
-        print_log("NULL rp in open_door() for %s.", PERS(ch,ch));
+        print_log("NULL rp in open_door() for %s.", PERS(ch,ch).c_str());
     }
 
     exitp = rp->dir_option[dir];

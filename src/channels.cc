@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:49 $
-*  $Revision: 1.51 $
+*  $Author: dwb $
+*  $Date: 2002/10/15 06:40:44 $
+*  $Revision: 1.51.2.1 $
 */
 
 #include "system.h"
@@ -226,11 +226,13 @@ void Channel::Who(char_data* ch) {
             if(IS_NPC(vict)) {
                 if(god_flag)
                     print_ch(ch, "%s (%s)\n\r",
-                             GET_NAME(vict), GET_REAL_NAME(vict));
+                             GET_NAME(vict).c_str(),
+			     GET_REAL_NAME(vict).c_str());
                 else
-                    print_ch(ch, "%s\n\r", GET_NAME(vict));
+                    print_ch(ch, "%s\n\r", GET_NAME(vict).c_str());
             } else
-                print_ch(ch, "%s %s\n\r", GET_NAME(vict), GET_TITLE(vict));
+                print_ch(ch, "%s %s\n\r", GET_NAME(vict).c_str(),
+			 GET_TITLE(vict).c_str());
         }
     }
     END;
@@ -404,28 +406,31 @@ bool Channel::Filter(char_data* ch, char_data* vict, const char* mesg) const {
 // send the channel message to a single target player
 //
 void Channel::Tell(char_data* ch, char_data* vict, const char* mesg) {
-    const char* name;
-    char poly[256] = "";
+    sstring_t	name, poly;
 
     if(ch == vict)
         name = "You";
     else if(!CAN_SEE(vict, ch))
         name = "Someone";
     else if(!IS_IMMORTAL(vict) || !IS_SET(ch->mob_act, ACT_POLYSELF))
-        name = capitalize(GET_NAME(ch));
-    else {
-        name = capitalize(GET_NAME(ch));
-        snprintf(poly, sizeof(poly), " (%s)", GET_REAL_NAME(ch));
+        name = GET_NAME(ch);
+    else 
+    {
+        name = GET_NAME(ch);
+	poly = " (";
+	poly += GET_REAL_NAME(ch);
+	poly += ")";
     }
-    print_ch(vict, mMesgFormat, name, poly, mesg);
+    name.capitalize();
+
+    print_ch(vict, mMesgFormat, name.c_str(), poly.c_str(), mesg);
 }
 
 //
 // send the channel message to a single target player
 //
 void Channel::Emote(char_data* ch, char_data* vict, char* tokens[], game_data* otokens[], char type[]) {
-    const char* name;
-    char poly[256] = " ";
+    sstring_t name, poly;
     string_block sb;
     int i;
 
@@ -434,12 +439,14 @@ void Channel::Emote(char_data* ch, char_data* vict, char* tokens[], game_data* o
     else if(!CAN_SEE(vict, ch))
         name = "Someone";
     else if(!IS_IMMORTAL(vict) || !IS_SET(ch->mob_act, ACT_POLYSELF))
-        name = capitalize(GET_NAME(ch));
+        name = GET_NAME(ch);
     else {
-        name = capitalize(GET_NAME(ch));
-        snprintf(poly, sizeof(poly), " (%s) ", GET_REAL_NAME(ch));
+        name = GET_NAME(ch);
+	poly = " (";
+	poly += GET_REAL_NAME(ch);
+	poly += ")";
     }
-    sb.printf("[%s] ", (const char*) mName);    
+    sb.printf("[%s] ", mName.c_str());
     sb.append(name);
     sb.append(poly);
 

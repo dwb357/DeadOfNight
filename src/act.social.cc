@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/14 05:01:35 $
-*  $Revision: 1.23.4.1 $
+*  $Date: 2002/10/15 06:40:35 $
+*  $Revision: 1.23.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -192,7 +192,7 @@ void do_insult(COMMAND_ARGS) {
             send_to_char("Can't hear you!\n\r", ch);
         } else {
             if(victim != ch) {
-                print_ch(ch, "You insult %s.\n\r",GET_NAME(victim) );
+                print_ch(ch, "You insult %s.\n\r",GET_NAME(victim).c_str());
 
                 switch(number(0,3)) {
                 case 0 : {

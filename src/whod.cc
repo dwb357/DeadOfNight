@@ -7,8 +7,8 @@
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/10/14 05:05:44 $						  *
-*  $Revision: 1.20.4.1 $							  *
+*  $Date: 2002/10/15 06:47:09 $						  *
+*  $Revision: 1.20.2.1 $							  *
 \************************************************************************/
 
 #include "system.h"
@@ -165,7 +165,7 @@ void do_whod (char_data *ch, const char *arg, int cmd) {
                 REMOVE_BIT(whod_mode,SHOW_OFF);
                 SET_BIT(whod_mode,SHOW_ON);
                 send_to_char("WHOD turned on.\n\r",ch);
-                print_log("WHOD turned on by %s.",GET_NAME(ch));
+                print_log("WHOD turned on by %s.",GET_NAME(ch).c_str());
             }
         }
     } else {
@@ -177,7 +177,7 @@ void do_whod (char_data *ch, const char *arg, int cmd) {
                     REMOVE_BIT(whod_mode,SHOW_ON);
                     SET_BIT(whod_mode,SHOW_OFF);
                     send_to_char("WHOD turned off.\n\r",ch);
-                    print_log("WHOD turned off by %s.",GET_NAME(ch));
+                    print_log("WHOD turned off by %s.",GET_NAME(ch).c_str());
                 }
             }
         } else {
@@ -185,7 +185,7 @@ void do_whod (char_data *ch, const char *arg, int cmd) {
                 snprintf(buf, sizeof(buf), "%s will not be shown on WHOD.\n\r", (const char*) modes[bit]);
                 *buf = toupper(*buf);
                 send_to_char(buf,ch);
-                snprintf(buf, sizeof(buf),  "%s removed from WHOD by %s.", (const char*) modes [bit],GET_NAME(ch));
+                snprintf(buf, sizeof(buf),  "%s removed from WHOD by %s.", modes[bit],GET_NAME(ch).c_str());
                 *buf = toupper(*buf);
                 LOG(buf);
                 REMOVE_BIT(whod_mode,1<<bit);
@@ -194,7 +194,7 @@ void do_whod (char_data *ch, const char *arg, int cmd) {
                 snprintf(buf, sizeof(buf), "%s will now be shown on WHOD.\n\r", (const char*) modes[bit]);
                 *buf = toupper(*buf);
                 send_to_char(buf, ch);
-                snprintf(buf, sizeof(buf), "%s added to WHOD by %s.", (const char*) modes[bit],GET_NAME(ch));
+                snprintf(buf, sizeof(buf), "%s added to WHOD by %s.", (const char*) modes[bit],GET_NAME(ch).c_str());
                 *buf = toupper(*buf);
                 LOG(buf);
                 SET_BIT(whod_mode,1<<bit);
@@ -364,7 +364,7 @@ void whod_loop(void) {
                         }
 
                         if(IS_SET(SHOW_NAME,whod_mode)) {
-                            snprintf(tmp,sizeof(tmp),"%-16s",GET_REAL_NAME(ch));
+                            snprintf(tmp,sizeof(tmp),"%-16s",GET_REAL_NAME(ch).c_str());
                             strncat(buf,tmp,sizeof(buf));
                         }
 

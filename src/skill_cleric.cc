@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.48 $
+*  $Author: dwb $
+*  $Date: 2002/10/15 06:43:39 $
+*  $Revision: 1.48.2.1 $
 */
 #include "system.h"
 
@@ -228,14 +228,14 @@ void do_consecrate(COMMAND_ARGS) {
     if(!rp) {
         send_to_char("Where are you anyway?\n\r", ch);
         print_log("Consecrate used by %s in unknown room %d",
-                  GET_NAME(ch), ch->in_room);
+                  GET_NAME(ch).c_str(), ch->in_room);
     } else if(IS_SET(rp->room_flags, SACRED)) {
         send_to_char("This is already holy ground.\n\r", ch);
     } else if(!can_do(ch, SKILL_CONSECRATE, false))
         ;
     else {
         print_log("%s consecrating %s (%ld)",
-                  GET_REAL_NAME(ch), rp->name.c_str(), rp->number);
+                  GET_REAL_NAME(ch).c_str(), rp->name.c_str(), rp->number);
         consecrate*	e = new consecrate(ch, false);
         e->process(0);
     }
@@ -247,12 +247,12 @@ void do_desecrate(COMMAND_ARGS) {
     if(!rp) {
         send_to_char("Where are you anyway?\n\r", ch);
         print_log("Desecrate used by %s in unknown room %d",
-                  GET_NAME(ch), ch->in_room);
+                  GET_NAME(ch).c_str(), ch->in_room);
     } else if(!IS_SET(rp->room_flags, SACRED)) {
         send_to_char("This is not holy ground.\n\r", ch);
     } else {
         print_log("%s desecrating %s (%ld)",
-                  GET_NAME(ch), rp->name.c_str(), rp->number);
+                  GET_NAME(ch).c_str(), rp->name.c_str(), rp->number);
         consecrate*	e = new consecrate(ch, true);
         e->process(0);
     }
@@ -314,7 +314,7 @@ void do_last_rite(COMMAND_ARGS) {
     if(!rp) {
         send_to_char("Where are you anyway?\n\r", ch);
         print_log("last rite used by %s in unknown room %d",
-                  GET_NAME(ch), ch->in_room);
+                  GET_NAME(ch).c_str(), ch->in_room);
     } else if(!can_do(ch, SKILL_LAST_RITE, false))
         ;
     else if((corpse = get_obj_in_list_vis(ch, argument, rp->contents)) == NULL)

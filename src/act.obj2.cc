@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/14 05:01:28 $
-*  $Revision: 1.69.4.1 $
+*  $Date: 2002/10/15 06:40:31 $
+*  $Revision: 1.69.2.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -66,10 +66,13 @@ void name_from_drinkcon(obj_data *obj) {
 
 
 
-void name_to_drinkcon(obj_data *obj) {
-    char buf[256];
+void name_to_drinkcon(obj_data *obj) 
+{
+    sstring_t buf(drinknames[obj->value[2]]);
 
-    snprintf(buf, sizeof(buf), "%s %s", (const char*) drinknames[obj->value[2]], OBJ_NAME(obj));
+    buf += ' ';
+    buf += OBJ_NAME(obj);
+
     obj->name = buf;
 }
 
@@ -225,7 +228,7 @@ void do_eat(COMMAND_ARGS) {
 
             if(!(spell = spell_by_number(temp->affected[j].modifier))) {
                 print_log("Illegal EAT_SPELL: %ld on %s",
-                          temp->affected[j].modifier, OBJ_NAME(temp));
+                          temp->affected[j].modifier, OBJ_NAME(temp).c_str());
             } else {
                 /* hit 'em with the spell */
                 spell->cast(6, ch, "", SPELL_TYPE_POTION, ch);
@@ -851,11 +854,11 @@ void wear(char_data *ch, obj_data *obj_object, int keyword) {
         break;
 
     case -1:
-        print_ch(ch,"Wear %s where?.\n\r", OBJ_SHORT(obj_object));
+        print_ch(ch,"Wear %s where?.\n\r", OBJ_SHORT(obj_object).c_str());
         break;
 
     case -2:
-        print_ch(ch,"You can't wear %s.\n\r", OBJ_SHORT(obj_object));
+        print_ch(ch,"You can't wear %s.\n\r", OBJ_SHORT(obj_object).c_str());
         break;
 
     default:
@@ -937,7 +940,7 @@ void do_wear(COMMAND_ARGS) {
             keyword = WEAR_HOVER;
 
         if (keyword != -2) {
-            print_ch(ch,"%s :", OBJ_SHORT(obj_object));
+            print_ch(ch,"%s :", OBJ_SHORT(obj_object).c_str());
             wear(ch, obj_object, keyword);
         }
         END;
@@ -948,7 +951,7 @@ void do_wear(COMMAND_ARGS) {
         if (keyword == -1) {
             print_ch(ch, "%s is an unknown body location.\n\r", arg2);
         } else {
-            print_ch(ch, "%s :", OBJ_SHORT(obj_object));
+            print_ch(ch, "%s :", OBJ_SHORT(obj_object).c_str());
             wear(ch, obj_object, keyword);
         }
     } else {
@@ -988,7 +991,7 @@ void do_wear(COMMAND_ARGS) {
         if (CAN_WEAR(obj_object,ITEM_WEAR_HOVER))
             keyword = WEAR_HOVER;
 
-        print_ch(ch,"%s :", OBJ_SHORT(obj_object));
+        print_ch(ch,"%s :", OBJ_SHORT(obj_object).c_str());
         wear(ch, obj_object, keyword);
     }
     WAIT_STATE(ch, 12);

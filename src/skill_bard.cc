@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/15 06:43:34 $
-*  $Revision: 1.76.2.1 $
+*  $Date: 2002/10/15 11:59:24 $
+*  $Revision: 1.76.2.2 $
 */
 #include "system.h"
 
@@ -540,7 +540,7 @@ SongInfo* SongInfo::find(int num) {
 
 
 bardic_event_t::bardic_event_t(char_data* singer, SongInfo* song, int line)
-        : event_t("sing: %s %s", GET_NAME(singer), (const char*) song->title) {
+        : event_t("sing: %s %s", GET_NAME(singer).c_str(), (const char*) song->title) {
     m_song = song;
     m_line = line;
     m_singer = singer->Ident();
@@ -709,7 +709,7 @@ song_affect::song_affect(char_data* bard, char_data* victim,
         : affected_type(victim, bard, SPELL_TYPE_SONG, skill,
                 duration, 0, APPLY_LAST) {
     tag("song: %s v(%s) b(%s)",
-        spell_name(skill), GET_NAME(victim), GET_NAME(bard));
+        spell_name(skill), GET_NAME(victim).c_str(), GET_NAME(bard).c_str());
 
     va_list	args;
     va_start(args, skill);
@@ -722,7 +722,7 @@ song_affect::song_affect(char_data* bard, char_data* victim,
         : affected_type(victim, bard, SPELL_TYPE_SONG, skill,
                 duration, 0, args) {
     tag("song: %s v(%s) b(%s)",
-        spell_name(skill), GET_NAME(victim), GET_NAME(bard));
+        spell_name(skill), GET_NAME(victim).c_str(), GET_NAME(bard).c_str());
 }
 
 // oops, it timed out so we gotta nuke the affect
@@ -1838,7 +1838,7 @@ void do_tune(COMMAND_ARGS) {
 
 class swindle_event : public event_t {
 public:
-    swindle_event(char_data* ch) : event_t("swindler: %s", GET_NAME(ch)) {
+    swindle_event(char_data* ch) : event_t("swindler: %s", GET_NAME(ch).c_str()) {
         mIdent = ch->Ident();
         SET_BIT(ch->mob_act, ACT_SWINDLER);
         ch->timers[SWINDLE_TIMER] = this->EventIdent();
@@ -1867,7 +1867,7 @@ void MakeSwindler(char_data* ch, char_data* victim) {
 
     if(victim) {
         snprintf(buf, sizeof(buf),
-                 "%s is a lying, swindling, thief!", GET_NAME(ch));
+                 "%s is a lying, swindling, thief!", GET_NAME(ch).c_str());
         do_shout(victim, buf, 0);
 
         if(!check_peaceful(ch, NULL)) {

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:49 $
-*  $Revision: 1.40 $
+*  $Author: dwb $
+*  $Date: 2002/10/15 06:40:42 $
+*  $Revision: 1.40.2.1 $
 */
 
 #include "system.h"
@@ -236,7 +236,7 @@ bool Board::write(obj_data* obj, char_data* ch,
     int len = strlen(arg) + strlen(GET_REAL_NAME(ch)) + strlen(tmstr) + 8;
 
     char temp[len];
-    snprintf(temp, len, "/%s - %s/  %s",tmstr,GET_REAL_NAME(ch),arg);
+    snprintf(temp, len, "/%s - %s/  %s",tmstr,GET_REAL_NAME(ch).c_str(),arg);
 
     mHead.push_back(temp);
     mMsgs.push_back((const char*) 0);

@@ -2,8 +2,8 @@
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/14 05:04:28 $
-*  $Revision: 1.69.4.1 $
+*  $Date: 2002/10/15 06:44:28 $
+*  $Revision: 1.69.2.2 $
 */
 #include "system.h"
 
@@ -218,7 +218,7 @@ void do_melt(COMMAND_ARGS) {
     if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
         temp_ch=FindChar(ch->orig);
         if (!temp_ch) {
-            print_log("BAD!! Melt skill called on %s with invalid original char",GET_NAME(ch));
+            print_log("BAD!! Melt skill called on %s with invalid original char",GET_NAME(ch).c_str());
             abort();
         }
         do_return(ch, "", -1);  /* cmd=-1 indicates no messages from do_return */
@@ -335,7 +335,7 @@ void do_cocoon(COMMAND_ARGS) {
     if (IS_SET(ch->mob_act, ACT_POLYSELF)) {
         temp_ch=FindChar(ch->orig);
         if (!temp_ch) {
-            print_log("BAD!! Cocoon called on %s with invalid original character",GET_NAME(ch));
+            print_log("BAD!! Cocoon called on %s with invalid original character",GET_NAME(ch).c_str());
             abort();
         }
         do_return(ch, "", -1);
@@ -562,7 +562,7 @@ void do_shift(COMMAND_ARGS) {
     char_data *mob, *target;
     int room = ch->in_room;
 
-    ring_log(NULL, "do_shift: %s: \"%s\"\n", GET_NAME(ch), argument);
+    ring_log(NULL, "do_shift: %s: \"%s\"\n", GET_NAME(ch).c_str(), argument);
 
     if (!IS_PC(ch)) {
         ring_log(NULL, "do_shift: not a pc\n");
@@ -599,7 +599,7 @@ void do_shift(COMMAND_ARGS) {
                  ch, &target, &corpse);
 
     if (corpse) {
-        ring_log(NULL, "do_shift: corpse %s", OBJ_NAME(corpse));
+        ring_log(NULL, "do_shift: corpse %s", OBJ_NAME(corpse).c_str());
         mob = shift_corpse(ch, corpse);
     } else if(!target) {
         ring_log(NULL, "do_shift: no target\n");
@@ -610,7 +610,7 @@ void do_shift(COMMAND_ARGS) {
         send_to_char("Leave the gods alone\n\r", ch);
         return;
     } else {
-        ring_log(NULL, "do_shift: mob %s", GET_NAME(target));
+        ring_log(NULL, "do_shift: mob %s", GET_NAME(target).c_str());
         mob = shift_mob(ch, target);
     }
 
@@ -620,7 +620,7 @@ void do_shift(COMMAND_ARGS) {
     } else
         WAIT_STATE(mob, PULSE_VIOLENCE * 2);
 
-    ring_log(NULL, "do_shift: %s becoming %s\n", GET_NAME(ch), GET_NAME(mob));
+    ring_log(NULL, "do_shift: %s becoming %s\n", GET_NAME(ch).c_str(), GET_NAME(mob).c_str());
 
     charge_mana(ch, SKILL_SHIFT, TRUE);
 
@@ -711,7 +711,7 @@ void do_bind (COMMAND_ARGS) {
             act("$n releases $N from $s binding grip!",TRUE,ch,0,victim,TO_ROOM);
             victim->binded_by=0;
         } else
-            print_log("%s releasing bind on non-existant character.",GET_NAME(ch));
+            print_log("%s releasing bind on non-existant character.",GET_NAME(ch).c_str());
         ch->binding=0;
         return;
     }
@@ -766,7 +766,7 @@ void do_contract (COMMAND_ARGS) {
     }
 
     if (!(victim=FindChar(ch->binding))) {
-        print_log("%s trying to contract on non-existant character.",GET_NAME(ch));
+        print_log("%s trying to contract on non-existant character.",GET_NAME(ch).c_str());
         ch->binding=0;
         return;
     }

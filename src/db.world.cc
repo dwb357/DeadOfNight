@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/15 06:41:56 $
-*  $Revision: 1.69.2.1 $
+*  $Date: 2002/10/15 11:59:24 $
+*  $Revision: 1.69.2.2 $
  */
 
 #include "system.h"
@@ -612,7 +612,7 @@ void reset_zone(int zone, int init) {
                               virt_object((*cmd).arg1));
                 } else {
                     if (obj->cost_per_day!=-1&&obj_index[(*cmd).arg1].limit==1) 
-                        print_log("Item %s, has load limit 1 and is rentable",OBJ_NAME(obj));
+                        print_log("Item %s, has load limit 1 and is rentable",OBJ_NAME(obj).c_str());
                     obj_to_room(obj, (*cmd).arg3);
                     (*cmd).succ = 1;
                 }
@@ -803,7 +803,7 @@ FILE *MakeZoneFile( char_data *c) {
     char buf[256];
     FILE *fp;
 
-    snprintf(buf, sizeof(buf), "zone/%s.zon", GET_NAME(c));
+    snprintf(buf, sizeof(buf), "zone/%s.zon", GET_NAME(c).c_str());
 
     if ((fp = fopen(buf, "w")) != NULL)
         return(fp);

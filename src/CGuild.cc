@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/14 05:01:17 $
-*  $Revision: 1.35.10.1 $
+*  $Date: 2002/10/15 06:39:25 $
+*  $Revision: 1.35.6.1 $
 ************************************************************************* */
 
 #include "system.h"
@@ -241,9 +241,9 @@ void CGuild::DoEnlist(char_data* ch, const char* argument) {
                   GET_IDENT(ch).c_str(),
                   GET_IDENT(vict).c_str(),
                   Name().c_str());
-        print_ch(ch, "You enlist %s\n\r", GET_NAME(vict));
+        print_ch(ch, "You enlist %s\n\r", GET_NAME(vict).c_str());
         print_ch(vict, "%s enlists you in %s\n\r",
-                 GET_NAME(ch), Name().c_str());
+                 GET_NAME(ch).c_str(), Name().c_str());
 
         vict->guild = Number();
         vict->guild_level = 1;
@@ -266,9 +266,9 @@ void CGuild::DoEject(char_data* ch, const char* argument) {
                   GET_IDENT(ch).c_str(),
                   GET_IDENT(vict).c_str(),
                   Name().c_str());
-        print_ch(ch, "You ejects %s\n\r", GET_NAME(vict));
+        print_ch(ch, "You ejects %s\n\r", GET_NAME(vict).c_str());
         print_ch(vict, "%s ejects you from %s\n\r",
-                 GET_NAME(ch), Name().c_str());
+                 GET_NAME(ch).c_str(), Name().c_str());
 
         vict->guild = 0;
         vict->guild_level = 0;
@@ -295,7 +295,7 @@ void CGuild::DoLevel(char_data* ch, const char* argument) {
     else if(!IsMember(vict))
         send_to_char("They're not in it\n\r", ch);
     else if(!*argument)
-        print_ch(ch, "%s is level %d\n\r", GET_NAME(vict), vict->guild_level);
+        print_ch(ch, "%s is level %d\n\r", GET_NAME(vict).c_str(), vict->guild_level);
     else if((lev = atoi(argument)) < 1 || lev > maxlevel)
         send_to_char("Illegal level\n\r", ch);
     else if(Level(vict) >= Level(ch))
@@ -307,9 +307,9 @@ void CGuild::DoLevel(char_data* ch, const char* argument) {
                   GET_IDENT(ch).c_str(),
                   GET_IDENT(vict).c_str(),
                   lev);
-        print_ch(ch, "You level %s to %d\n\r", GET_NAME(vict), lev);
+        print_ch(ch, "You level %s to %d\n\r", GET_NAME(vict).c_str(), lev);
         print_ch(vict, "%s sets your level to %d\n\r",
-                 GET_NAME(ch), lev);
+                 GET_NAME(ch).c_str(), lev);
 
         vict->guild_level = lev;
     }

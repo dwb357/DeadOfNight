@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/14 05:05:26 $
-*  $Revision: 1.63.4.1 $
+*  $Date: 2002/10/15 06:44:52 $
+*  $Revision: 1.63.2.1 $
  */
 
 #include "system.h"
@@ -228,7 +228,7 @@ staff:
 }
 
 void spell_info::spell(SPELL_ARGS) {
-    print_log("invalid spell invoked: %s by %s", (const char*) name, GET_REAL_NAME(ch));
+    print_log("invalid spell invoked: %s by %s", name, GET_REAL_NAME(ch).c_str());
 }
 
 int spell_info::logic(char_data *ch, char_data *vict) {
@@ -236,7 +236,7 @@ int spell_info::logic(char_data *ch, char_data *vict) {
 }
 
 void spell_info::pre_call(char_data *ch, char_data *vict) {
-    print_log("invalid spell autoed: %s by %s", (const char*) name, GET_REAL_NAME(ch));
+    print_log("invalid spell autoed: %s by %s", name, GET_REAL_NAME(ch).c_str());
 }
 
 bool spell_info::CanLearn(char_data* ch) {
@@ -264,7 +264,7 @@ void spell_info::do_area_attack(byte level, char_data* ch, int type) {
 
     if(!(roomp = real_roomp(ch->in_room))) {
         print_log("%s used area affect in non-existent room: %ld",
-                  GET_NAME(ch), ch->in_room);
+                  GET_NAME(ch).c_str(), ch->in_room);
     }
 
     CHAR_IN_GDLIST(victim, roomp->people)
@@ -278,7 +278,7 @@ void spell_info::do_area_spell(byte level, char_data* ch, int type) {
 
     if(!(roomp = real_roomp(ch->in_room))) {
         print_log("%s used area affect in non-existent room: %ld",
-                  GET_NAME(ch), ch->in_room);
+                  GET_NAME(ch).c_str(), ch->in_room);
     }
 
     CHAR_IN_GDLIST(victim, roomp->people)
