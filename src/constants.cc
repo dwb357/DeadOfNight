@@ -5,8 +5,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/04/15 12:57:56 $
-*  $Revision: 1.81 $
+*  $Date: 2001/06/20 02:28:58 $
+*  $Revision: 1.82 $
 ************************************************************************* */
 
 #include "config.h"
@@ -252,7 +252,7 @@ const char *spell_wear_off_msg[MAX_SKILLS] =
     "ANGEL",
     "The fog in your mouth dissipates.",		// 230
     "You suddenly feel more vulnerable.",
-    "BLESS",
+    "You lose the blessings of a bard.",
     "BANSHEE",
     "BRAIN_DAMAGE",
     "You realize you've been manipulated!",		// 235
