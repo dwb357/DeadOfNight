@@ -1,4 +1,3 @@
-#
 "MULTICLASS"
  
   Multiclassing allows a character to have skills from more than one
@@ -13,6 +12,7 @@ of gaining levels as well.  At this point there is no such penalty.
 more accurately prorated so that over the long your hitpoints should
 work out to about the average hit points for your various classes.
 
+#
 "RACE"
 Syntax: race <chosen race>
 
