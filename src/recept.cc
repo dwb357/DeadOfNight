@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1996/12/12 03:40:46 $
-*  $Revision: 1.25 $
+*  $Author: egreen $
+*  $Date: 1996/12/12 08:17:30 $
+*  $Revision: 1.26 $
 */
 
 #include "config.h"
@@ -69,6 +69,7 @@ rent_info_t rent_info[] =
   {	 1601,	 	 0,     27	}, // new thalos
   {	 3156,	 	 0,     26	}, // paladins
   {	 3815,	 	 0,     31	}, // pangaea
+  {	 7157,		 0,	38	}, // fort kalos
   { AUTO_RENT,		 0,	50	}, // auto-rent
   {	    0,		 0,	35 	}  // default
 };
