@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/02/22 03:28:45 $
-*  $Revision: 1.11 $
+*  $Date: 1996/11/30 06:02:16 $
+*  $Revision: 1.12 $
 */
 
 #include "config.h"
@@ -14,6 +14,11 @@
 #include "util_mem.h"
 
 #define RL_COUNT	4096
+
+extern "C"
+{
+    size_t write(int, void*, size_t);
+};
 
 static ring_log_t	*RingLog;
 
@@ -86,18 +91,26 @@ void ring_log(ring_log_t* log, const char* fmt, ...)
 
 void rl_dump(ring_log_t* log)
 {
+    char* ptr;
+    int fd = fileno(stderr);
+
+#define START ">>>>> Dumping Ring Log <<<<<\n"
+#define END ">>>>> End of Ring Log <<<<<\n"
+
     if(!log)
 	log = RingLog;
     if(!log)
 	return;
     
-  fprintf(stderr, ">>>>> Dumping Ring Log <<<<<\n");
+    write(fd, START, sizeof(START) - 1);
 
-  /* dump the last half, (ie., oldest) portion of the buffer */
-  fprintf(stderr, "%s", log->lines + log->next + 1);
+    /* dump the last half, (ie., oldest) portion of the buffer */
+    ptr = log->lines + log->next + 1;
+    write(fd, ptr, strlen(ptr));
 
-  /* dump the first half, (ie., more recent) portion of the buffer */
-  fprintf(stderr, "%s", log->lines);
+    /* dump the first half, (ie., more recent) portion of the buffer */
+    ptr = log->lines;
+    write(fd, ptr, strlen(ptr));
 
-  fprintf(stderr, ">>>>> End of Ring Log <<<<<\n");
+    write(fd, END, sizeof(END) - 1);
 }

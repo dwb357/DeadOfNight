@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/28 03:27:46 $
-*  $Revision: 1.17 $
+*  $Date: 1998/01/28 06:45:23 $
+*  $Revision: 1.18 $
 */
 
 #include <stdio.h>
@@ -180,10 +180,12 @@ void* __debug_calloc(size_t size, int count, const char* file, int line)
     
     if(!(head = (mem_head*) malloc(sz + sizeof(mem_head) + sizeof(mem_tail))))
     {
+	extern int errno;
+
 	if(mem_log) rl_dump(mem_log);
 	
-	fprintf(stderr, "File \"%s\";Line %d # malloc(%d) failed\n",
-		file, line, sz);
+	fprintf(stderr, "File \"%s\";Line %d # malloc(%d) failed: %s\n",
+		file, line, sz, strerror(errno));
 	abort();
     }
 

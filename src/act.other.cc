@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/03/19 22:30:03 $
-*  $Revision: 1.51 $
+*  $Date: 1998/04/20 19:02:39 $
+*  $Revision: 1.52 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1262,8 +1262,8 @@ void panic_save(int signo)
 	kill(getpid(), SIGKILL);
     }
     
-    print_log("In panic save...  signo %d", signo);
     rl_dump(0);
+    fprintf(stderr, "In panic save...  signo %d", signo);
 
     EACH_DESCRIPTOR(d_iter, i)
     {
