@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/10/01 01:37:57 $
-*  $Revision: 1.21 $
+*  $Date: 1997/10/01 01:38:49 $
+*  $Revision: 1.22 $
  */
 
 #include "config.h"
@@ -264,10 +264,7 @@ void do_events(struct char_data* ch, char* argument, int cmd)
 
 int next_pulse(int delta)
 {
-    if(delta == 0)
-	printf("oops... next_pulse(0)\n");
-
-    while(delta <= 0)
+    while(delta < 0)
 	delta += PULSE_PER_MUD_HOUR;
 
     return pulse + delta;
