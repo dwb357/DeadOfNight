@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/09/30 23:57:01 $
-*  $Revision: 1.22 $
+*  $Date: 2001/09/30 23:58:36 $
+*  $Revision: 1.23 $
  */
 
 #include "config.h"
@@ -30,6 +30,8 @@ int NewSkillSave(struct char_data* ch, struct char_data* vic,
 
     if(GET_TRUST(ch) < GET_TRUST(vic)) 
       return TRUE;
+    if(GET_TRUST(ch) > GET_TRUST(vic)) 
+      return FALSE;
 
     if(IsImmune(vic, immunes))	/* if victim is immune don't bother */
       return TRUE;		/* with anything more... */	
