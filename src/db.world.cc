@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:02:58 $
-*  $Revision: 1.70 $
+*  $Date: 2002/10/27 05:47:59 $
+*  $Revision: 1.71 $
  */
 
 #include "system.h"
@@ -969,23 +969,6 @@ void purge_rooms(void) {
             room_db[i] = 0;
         }
     }
-}
-
-void SetObjectLevel(obj_data* obj, int level) {
-    obj_data*	proto;
-
-    proto = (obj_data*) obj_index[obj->item_number].proto;
-
-    if(proto && proto->level && proto->level < level)
-        level = proto->level;
-
-    if(obj->level && obj->level < level)
-        level = obj->level;
-
-    obj->level = level;
-
-    if(proto)
-        proto->level = level;
 }
 
 room_data::room_data(bool stack)

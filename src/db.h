@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:02:21 $
-*  $Revision: 1.62 $
+*  $Date: 2002/10/27 05:47:57 $
+*  $Revision: 1.63 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -441,5 +441,8 @@ dword index_table<T>::lookup(const char* name) {
 
     return -1;
 }
+
+void SetObjectLevel(obj_data* obj, int level);
+int GetObjectLevel(obj_data* obj);
 
 #endif

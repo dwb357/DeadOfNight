@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/20 02:17:32 $
-*  $Revision: 1.38 $
+*  $Date: 2002/10/22 01:17:19 $
+*  $Revision: 1.39 $
 */
 
 #include "system.h"
@@ -149,26 +149,10 @@ int parse_dice(const char* file, int ident,
     return 1;
 }
 
-int IsLevelOk(char_data* ch, obj_data* obj, bool quiet) {
-    int		minlev;
-
-    if(IS_SET(obj->rest_flags, REST_GREATER50))
-        minlev = 50;
-    else if(IS_SET(obj->rest_flags, REST_GREATER40))
-        minlev = 40;
-    else if(IS_SET(obj->rest_flags, REST_GREATER30))
-        minlev = 30;
-    else if(IS_SET(obj->rest_flags, REST_GREATER20))
-        minlev = 20;
-    else if(IS_SET(obj->rest_flags, REST_GREATER20))
-        minlev = 10;
-    else
-        minlev = 0;
-
-    if(minlev < (obj->level - OBJ_LEVEL_SLOP))
-        minlev = obj->level - OBJ_LEVEL_SLOP;
-
-    if(GET_MAX_LEVEL(ch) < minlev) {
+int IsLevelOk(char_data* ch, obj_data* obj, bool quiet)
+{
+    if(GET_MAX_LEVEL(ch) < GetObjectLevel(obj))
+    {
         if(!quiet)
             act("You feel far too puny to use $p.",
                 FALSE, ch, obj, 0, TO_CHAR);

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/24 13:57:50 $
-*  $Revision: 1.279 $
+*  $Author: smith $
+*  $Date: 2002/10/25 03:41:55 $
+*  $Revision: 1.280 $
 */
 
 #include "system.h"
@@ -3478,9 +3478,9 @@ int WeaponSpell(char_data *c, char_data *v,
 
             if(number(0, 100) < PercentWeaponSpell) {
                 GAMEDATA	id = v->Ident();
-                
-                int level=6;
-                if (w->level>6) level=w->level;
+
+                int level = max(1, GetObjectLevel(w));
+
                 spell->cast(level, c, "", SPELL_TYPE_WAND, v);
 
                 if(!FindChar(id))		// if they aren't around

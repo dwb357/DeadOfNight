@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 12:18:29 $
-*  $Revision: 1.96 $
+*  $Date: 2002/10/24 11:12:45 $
+*  $Revision: 1.97 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -295,6 +295,7 @@ public:
     byte type_flag;		/* Type of item                     */
     byte   eq_pos;		/* what is the equip. pos?          */
     byte level;			// minimum level to use object
+    bool auto_level;		// level was guessed at
     FLAGS wear_flags;		/* Where you can wear it            */
     FLAGS extra_flags;		/* If it hums,glows etc             */
     dword weight;		/* Weight what else                 */

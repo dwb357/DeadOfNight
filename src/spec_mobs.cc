@@ -2,8 +2,8 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:05:46 $
-*  $Revision: 1.137 $
+*  $Date: 2002/10/22 02:00:19 $
+*  $Revision: 1.138 $
 */
 
 #include "system.h"
@@ -171,7 +171,7 @@ int RepairGuy(char_data* targ,  char_data *ch,
 
     if(ITEM_TYPE(obj) != ITEM_ARMOR ||
             obj->value[1] <= 0 ||
-            obj->level > GET_MAX_LEVEL(ch) ||
+            GetObjectLevel(obj) > GET_MAX_LEVEL(ch) ||
             IS_SET(obj->extra_flags, ITEM_PLAYER_MADE)) {
         if (check_soundproof(targ))
             act("$N shakes $S head.\n\r",
@@ -279,8 +279,9 @@ int WeaponGuy(char_data* targ,  char_data *ch,
     obj = (obj_data*) arg;
 
     if(ITEM_TYPE(obj) != ITEM_WEAPON ||
-            obj->level > GET_MAX_LEVEL(ch) ||
-            IS_SET(obj->extra_flags, ITEM_PLAYER_MADE)) {
+       GetObjectLevel(obj) > GET_MAX_LEVEL(ch) ||
+       IS_SET(obj->extra_flags, ITEM_PLAYER_MADE)) 
+    {
         if (check_soundproof(targ))
             act("$N shakes $S head.\n\r",
                 TRUE, ch, 0, targ, ACT_TO_CHAR | ACT_TO_ROOM);

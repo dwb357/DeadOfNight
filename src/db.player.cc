@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/23 23:12:17 $
-*  $Revision: 1.146 $
+*  $Date: 2002/10/23 23:43:52 $
+*  $Revision: 1.147 $
  */
 
 
@@ -1314,7 +1314,7 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl) {
     }
 
     if(tmpl->level)
-        obj->level = tmpl->level;
+	SetObjectLevel(obj, tmpl->level);
 
     /* copy the NODROP and GLOW flag from the template to save state of
        curse/remove curse, create light/dark */

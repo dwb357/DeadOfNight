@@ -2,8 +2,8 @@
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:02:44 $
-*  $Revision: 1.72 $
+*  $Date: 2002/10/27 05:47:58 $
+*  $Revision: 1.73 $
 */
 
 #include "system.h"
@@ -294,6 +294,7 @@ obj_data* parse_object(FILE* obj_f, int nr) {
         case 'L':
             ptr = fgets(buf, sizeof(buf), obj_f);
             GETN(obj->level);
+	    obj->auto_level = false;
             break;
 
         default:
@@ -504,6 +505,7 @@ void obj_data::clear(void) {
     type_flag = 0;
     eq_pos = -1;
     level = 0;
+    auto_level = true;
     wear_flags = 0;
     extra_flags = 0;
     weight = 0;
@@ -535,7 +537,8 @@ void obj_data::clear(void) {
 
 obj_data::obj_data(bool stack)
         : game_data(stack),
-MTaggedObject("obj_data", this) {
+	  MTaggedObject("obj_data", this) 
+{
     clear();
 
     obj_count++;
@@ -585,6 +588,8 @@ void obj_data::CopyFields(obj_data* obj) {
     cost_per_day = obj->cost_per_day;
     timer = obj->timer;
     level = obj->level;
+    auto_level = obj->auto_level;
+
     for(int i = 0 ; i < MAX_OBJ_AFFECT ; ++i)
         affected[i] = obj->affected[i];
 
@@ -800,4 +805,76 @@ void contweight_change_object(obj_data *obj, int weight)
 	    IS_CARRYING_W(tmp_ch) = 0;
 	}
     }
+}
+
+obj_data* GetPrototypeObject(const obj_data* obj)
+{
+    if(obj->item_number >= 0 && obj->item_number < (int) obj_index.size())
+	return dynamic_cast<obj_data*>(obj_index[obj->item_number].proto);
+    else
+	return NULL;
+}
+
+void SetObjectLevel(obj_data* obj, int level) 
+{
+    obj_data*	proto = GetPrototypeObject(obj);
+
+    level -= OBJ_LEVEL_SLOP;
+
+    if(IS_SET(obj->rest_flags, REST_GREATER50))
+	level = max(level, 50);
+    else if(IS_SET(obj->rest_flags, REST_GREATER40))
+        level = max(level, 40);
+    else if(IS_SET(obj->rest_flags, REST_GREATER30))
+        level = max(level, 30);
+    else if(IS_SET(obj->rest_flags, REST_GREATER20))
+        level = max(level, 20);
+    else if(IS_SET(obj->rest_flags, REST_GREATER10))
+        level = max(level, 10);
+    else
+	level = max(level, 1);
+
+    // player made objects always have an explicit level
+    if(IS_SET(obj->extra_flags, ITEM_PLAYER_MADE))
+    {
+	obj->level = level;
+	return;
+    }
+
+    if(NULL != proto)
+    {
+	// prototype set level is never ignored
+	if(!proto->auto_level)
+	{
+	    obj->level = proto->level;
+	    return;
+	}
+
+	if(proto->level)
+	    level = proto->level = min(level, proto->level);
+	else
+	    proto->level = level;
+    }
+
+    obj->level = level;
+}
+
+int GetObjectLevel(obj_data* obj)
+{
+    // player made objects always have an explicit level
+    if(IS_SET(obj->extra_flags, ITEM_PLAYER_MADE))
+	return obj->level;
+
+    // look up the proto-type object
+    obj_data*	proto = GetPrototypeObject(obj);
+
+    // there is a prototype object, use it's level and update whatever
+    // we think we're using for a level
+    if(NULL != proto)
+    {
+	obj->level = proto->level;
+	obj->auto_level = proto->auto_level;
+    }
+
+    return obj->level;
 }

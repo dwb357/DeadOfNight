@@ -4,8 +4,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 22:24:14 $
-*  $Revision: 1.39 $
+*  $Date: 2002/10/23 23:01:48 $
+*  $Revision: 1.40 $
 */
 
 #include "system.h"
@@ -214,7 +214,7 @@ void identify(char_data* ch, obj_data* obj) {
     send_to_char(buf, ch);
     send_to_char("\n\r", ch);
 
-    print_ch(ch, "Level: %d  Rest: ", obj->level);
+    print_ch(ch, "Level: %d  Rest: ", GetObjectLevel(obj));
     if(!obj->rest_flags)
         send_to_char("NONE\n\r", ch);
     else {

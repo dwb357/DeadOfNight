@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/27 05:49:46 $
-*  $Revision: 1.214 $
+*  $Date: 2002/10/27 06:11:49 $
+*  $Revision: 1.215 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1463,15 +1463,16 @@ void do_stat(COMMAND_ARGS) {
         snprintbit(j->extra_flags,extra_bits,buf,sizeof(buf));
         sb.append(buf);
 
-        sb.printf("\n\rLevel: %d  ", j->level);
+        sb.printf("\n\rLevel: %d %s\n\r",
+		  GetObjectLevel(j),
+		  j->auto_level ? "(auto)" : "");
 
         sb.append("Restrs: ");
         snprintbit(j->rest_flags, rest_bits, buf,sizeof(buf));
         sb.append(buf);
-        sb.append("\n\r");
 
         sb.printf(
-            "Weight: %ld, Value: %ld, Cost/day: %ld, Timer: %ld, CWeight: %ld\n\r",
+"\n\rWeight: %ld, Value: %ld, Cost/day: %ld, Timer: %ld, CWeight: %ld\n\r",
             j->weight,j->cost,
             j->cost_per_day,  j->timer,
             j->cont_weight);
@@ -1483,32 +1484,31 @@ void do_stat(COMMAND_ARGS) {
 
         char_data* carrier;
         obj_data* container;
+
         if((carrier=FindChar(j->carried_by)))
-            sb.printf("  Carried by: %s", GET_NAME(carrier).c_str());
-
+            sb.printf("  Carried by: %s\n\r", GET_NAME(carrier).c_str());
         else if((carrier=FindChar(j->equipped_by)))
-            sb.printf("  Equipped by: %s", GET_NAME(carrier).c_str());
-
+            sb.printf("  Equipped by: %s\n\r", GET_NAME(carrier).c_str());
         else if((container=FindObject(j->in_obj)))
-            sb.printf("  In object: %s", fname(OBJ_NAME(container)));
-
+            sb.printf("  In object: %s\n\r", fname(OBJ_NAME(container)));
         else
-            sb.append("  On floor");
-
-        sb.append("\n\r");
+            sb.append("  On floor\n\r");
 
         switch (j->type_flag) {
         case ITEM_LIGHT:
             sb.printf(
-                "Colour: [%ld]\n\rType: [%ld]\n\rHours: [%ld]\n\rIntensity: [%ld]\n\r",
-                j->value[0],
-                j->value[1],
-                j->value[2],
-                j->value[3]);
+		      "Colour: [%ld]\n\r"
+		      "Type: [%ld]\n\r"
+		      "Hours: [%ld]\n\r"
+		      "Intensity: [%ld]\n\r",
+		      j->value[0],
+		      j->value[1],
+		      j->value[2],
+		      j->value[3]);
             break;
         case ITEM_SCROLL:
         case ITEM_POTION:
-            sb.printf("Level: %ld  Spells: %s, %s, %s",
+            sb.printf("Level: %ld  Spells: %s, %s, %s\n\r",
                       j->value[0],
                       j->value[1] > 1
                       ? spell_name(j->value[1]) : "none",
@@ -1519,45 +1519,55 @@ void do_stat(COMMAND_ARGS) {
             break;
         case ITEM_WAND:
         case ITEM_STAFF:
-            sb.printf("Level: %ld\n\rSpell: %s\n\rCharges: %ld/%ld",
+            sb.printf("Level: %ld\n\r"
+		      "Spell: %s\n\r"
+		      "Charges: %ld/%ld\n\r",
                       j->value[0],
                       spell_name(j->value[3]),
                       j->value[2],
                       j->value[1]);
             break;
         case ITEM_WEAPON :
-            sb.printf("Damage: %s for %ldd%ld ",
-                      (const char*) attack_hit_text[j->value[3]].plural,
+            sb.printf("Damage: %s for %ldd%ld\n\r",
+                      attack_hit_text[j->value[3]].plural,
                       j->value[1], j->value[2]);
             break;
         case ITEM_FIREWEAPON:
-            sb.printf("Strength to draw: %ld\n\rMax range/Todam: %ld\n\rType: %ld",
+            sb.printf("Strength to draw: %ld\n\r"
+		      "Max range/Todam: %ld\n\r"
+		      "Type: %ld",
                       j->value[0],
                       j->value[2],
                       j->value[3]);
             break;
         case ITEM_MISSILE:
-            sb.printf("Percentage chance of breaking: %ld\n\rDamage: %ldD%ld\n\rType: %ld",
+            sb.printf("Percentage chance of breaking: %ld\n\r"
+		      "Damage: %ldD%ld\n\r"
+		      "Type: %ld\n\r",
                       j->value[0],
                       j->value[1],
                       j->value[2],
                       j->value[3]);
             break;
         case ITEM_ARMOR :
-            sb.printf("AC-apply: [%ld]\n\rFull Strength: [%ld]",
+            sb.printf("AC-apply: [%ld]\n\r"
+		      "Full Strength: [%ld]\n\r",
                       j->value[0],
                       j->value[1]);
 
             break;
         case ITEM_TRAP :
-            sb.printf("effect flags: %ld, att type: %ld, damage level: %ld, charges: %ld",
+            sb.printf("effect flags: %ld, att type: %ld, damage level: %ld, charges: %ld\n\r",
                       j->value[0],
                       j->value[1],
                       j->value[2],
                       j->value[3]);
             break;
         case ITEM_CONTAINER :
-            sb.printf("Max-contains: %ld\n\rLocktype: %ld\n\rKey: %ld\n\rCorpse: %s",
+            sb.printf("Max-contains: %ld\n\r"
+		      "Locktype: %ld\n\r"
+		      "Key: %ld\n\r"
+		      "Corpse: %s\n\r",
                       j->value[0],
                       j->value[1],
                       j->value[2],
@@ -1566,30 +1576,35 @@ void do_stat(COMMAND_ARGS) {
         case ITEM_DRINKCON :
             snprinttype(j->value[2],drinknames,buf2,sizeof(buf2));
             sb.printf(
-                "Max-contains: %ld\n\rContains: %ld\n\rPoisoned: %ld\n\rLiquid: %s",
+                "Max-contains: %ld\n\r"
+		"Contains: %ld\n\r"
+		"Poisoned: %ld\n\r"
+		"Liquid: %s\n\r",
                 j->value[0],
                 j->value[1],
                 j->value[3],
                 buf2);
             break;
         case ITEM_NOTE :
-            sb.printf("Tongue: %ld", j->value[0]);
+            sb.printf("Tongue: %ld\n\r", j->value[0]);
             break;
         case ITEM_KEY :
-            sb.printf("Keytype: %ld", j->value[0]);
+            sb.printf("Keytype: %ld\n\r", j->value[0]);
             break;
         case ITEM_FOOD :
-            sb.printf("Makes full: %ld\n\rPoisoned: %ld",
+            sb.printf("Makes full: %ld\n\r"
+		      "Poisoned: %ld\n\r",
                       j->value[0],
                       j->value[3]);
             break;
         case ITEM_INSTRUMENT:
             snprinttype(j->value[0], instrument_types, buf2,sizeof(buf2));
-            sb.printf("Type: %s\n\rStatus: %d/%d",
+            sb.printf("Type: %s\n\r"
+		      "Status: %d/%d\n\r",
                       buf2, j->value[1], j->value[2]);
             break;
         default:
-            sb.printf("Values 0-3: [%ld] [%ld] [%ld] [%ld]",
+            sb.printf("Values 0-3: [%ld] [%ld] [%ld] [%ld]\n\r",
                       j->value[0],
                       j->value[1],
                       j->value[2],
@@ -1599,12 +1614,12 @@ void do_stat(COMMAND_ARGS) {
 
         if(!j->specials.empty()) {
             for(unsigned int i=0;i< j->specials.size() ; ++i) {
-                sb.append("\n\rSpecial Proc: ");
+                sb.append("Special Proc: ");
                 sb.append(j->specials[i].name);
+		sb.append("\n\r");
             }
-            sb.append("\n\r");
         } else
-            sb.append("\n\rNo Special Proc\n\r");
+            sb.append("No Special Proc\n\r");
 
         if(!j->contains.empty()) {
 

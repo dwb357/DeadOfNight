@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:04:56 $
+*  $Revision: 1.46 $
 ************************************************************************* */
 
 #include "system.h"
@@ -481,7 +481,7 @@ void shopping_list( char *arg, char_data *ch,
         int cost = int(double(temp1->cost) * shop->profit_buy);
 
         print_ch(ch, "%3d %5d %s\n\r",
-                 temp1->level, cost, OBJ_SHORT(temp1).c_str());
+                 GetObjectLevel(temp1), cost, OBJ_SHORT(temp1).c_str());
     }
     END;
 

@@ -1,9 +1,9 @@
 /*
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
- *  $Author: smith $
- *  $Date: 2002/01/18 15:54:46 $
- *  $Revision: 1.6 $
+ *  $Author: dwb $
+ *  $Date: 2002/05/20 22:20:22 $
+ *  $Revision: 1.7 $
  */
 
 #include "system.h"
@@ -157,7 +157,7 @@ jint JNICALL Java_com_greenwing_mud_Thing_Flags(JNIEnv* env, jobject thing) {
 
 jint JNICALL Java_com_greenwing_mud_Thing_Level(JNIEnv* env, jobject thing) {
     obj_data*	obj = FindThing(env, thing);
-    return obj ? obj->level : 0;
+    return obj ? GetObjectLevel(obj) : 0;
 }
 
 jint JNICALL Java_com_greenwing_mud_Thing_Weight(JNIEnv* env, jobject thing) {
