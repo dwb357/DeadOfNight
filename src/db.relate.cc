@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:47 $
-*  $Revision: 1.52 $
+*  $Date: 2002/05/09 04:21:48 $
+*  $Revision: 1.53 $
  */
 
 #include "config.h"
@@ -131,7 +131,7 @@ void obj_to_room(obj_data *object, int room) {
     OccurToObj(obj, NULL, occurDropped, 0, (char*) object);
     END;
 
-    queue_teleports(roomp, obj);
+    queue_teleports(roomp, object);
 
 }
 
