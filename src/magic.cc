@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/11/09 04:19:03 $
-*  $Revision: 1.106 $
+*  $Date: 1998/11/18 04:09:59 $
+*  $Revision: 1.107 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3422,8 +3422,9 @@ void spell_recall_group(byte level, char_data *ch, int type,
 {
     int location;
     char_data *tch, *next;
-    struct room_data* rp;
-    
+    room_data* rp;
+    room_data* tp;
+
     assert(ch);
 
     if (GET_HOME(ch))
@@ -3431,13 +3432,15 @@ void spell_recall_group(byte level, char_data *ch, int type,
     else
 	location = ROOM_RECALL;
 
-    if((rp = real_roomp(location)) == NULL)
+    if((rp = real_roomp(location)) == NULL ||
+       (tp = real_roomp(ch->in_room)) == NULL)
     {
 	send_to_char("You are completely lost!\n\r", ch);
 	return;
     }
 
-    if((IS_SET(rp->room_flags, IMMORT_RM) && !IS_GOD(ch)) ||
+    if((IS_SET(tp->room_flags, NO_RECALL)) ||
+       (IS_SET(rp->room_flags, IMMORT_RM) && !IS_GOD(ch)) ||
        (IS_SET(rp->room_flags, GOD_RM) && GET_TRUST(ch) < TRUST_LORD))
     {
 	send_to_char("An unknown force keeps you where you are.\n\r", ch);
