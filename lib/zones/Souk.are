@@ -2743,43 +2743,14 @@ D 0 6809 0 1	; just close secret door
 D 0 6861 2 1	; close the other side as well
 S
 #SHOPS
-#6236
-6758
-6751
-6753
-0
-0
-1.20
-0.60
-6
-5
-0
-0
-0
-%s I'm afraid I do not have the item~
-%s I'm afraid you do not have that item~
-%s I'm sorry but I do not buy that~
-%s I cannot afford that I'm afraid~
-%s You cannot afford it!~
-%s You will get %d coins for that!~
-%s You will get %d coins for it!~
-1
-1
-6764
-0
-6811
-0
-24
-0
-0
-#6235
+#6763
 6781
 6782
 6752
 0
 0
-1.20
-0.60
+1.5
+0.453
 9
 11
 0
@@ -2801,14 +2772,43 @@ S
 24
 0
 0
-#6237
+#6764
+6758
+6751
+6753
+0
+0
+1.5
+0.564
+6
+5
+0
+0
+0
+%s I'm afraid I do not have the item~
+%s I'm afraid you do not have that item~
+%s I'm sorry but I do not buy that~
+%s I cannot afford that I'm afraid~
+%s You cannot afford it!~
+%s You will get %d coins for that!~
+%s You will get %d coins for it!~
+1
+1
+6764
+0
+6811
+0
+24
+0
+0
+#6765
 6759
 6760
 6761
 6750
 0
-1.20
-0.60
+1.65
+0.6
 10
 0
 0
