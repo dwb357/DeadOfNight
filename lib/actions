@@ -696,13 +696,8 @@ $n duh's to $mself.
 
 266 0 0
 You expose yourself!
-$n opens $s coat and exposes $mself!
-You show your goods to $M.
-$n exposes $mself to $N.
-$n exposes $mself to you, you aren't very impressed!
-Flash who?
-You show your goods to yourself.
-$n exposes $s goods to $mself.
+$n is a moron!
+#
 
 267 0 0
 You flex!
@@ -710,14 +705,9 @@ $n flexes $s puny muscles.
 #
 
 268 0 0
-You give everyone the finger... TAKE THAT!
-$n gives you all the finger!
-You give $M the finger!
-$n shoots the finger at $N.
-$n gives you the finger!
-Flipoff who?
-You give yourself the finger, you're so bad!
-$n shoots the finger at $mself.
+You have some fingers.
+$n is a moron.
+#
 
 269 0 0
 You froth at the mouth rabidly!
@@ -1110,14 +1100,9 @@ Want a medal or a monument?
 $n takes out a mirror and salutes $mself.  Good morning, General!
 
 411 0 0
-Who do you wish to moon?
+You stare at the moon.
+$n is a moron.
 #
-You moon $M.
-$n drops $s drawers and moons $N.
-$n drops $s bottoms and gives you a look at $s ass.
-Sorry, no mooning them, they aren't here.
-Yup, your ass is still where you left it.
-$n puts on a display of yoga as $e moons $mself.
 
 412 0 0
 Who to you wish to counsel?
