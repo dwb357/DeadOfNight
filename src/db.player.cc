@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:50 $
+*  $Revision: 1.137 $
  */
 
 
@@ -440,14 +440,11 @@ int getskills(char_data* ch, FILE* fp) {
         word tmp;
         if(getword(&tmp, fp))
             return 1;
-        ch->skills[i].learned = tmp >> 1;
-        ch->skills[i].recognize = tmp & 1;
+	SET_SKILL(ch, i, tmp >> 1, tmp & 1);
     }
 
-    while(i++ < MAX_SKILLS) {
-        ch->skills[i].learned = 0;
-        ch->skills[i].recognize = 0;
-    }
+    while(i++ < MAX_SKILLS)
+	SET_SKILL(ch, i, 0, false);
 
     if(spell_count > 0 && !IS_GOD(ch)) {
         for(i = 0; i < MAX_SKILLS ; ++i) {
@@ -456,15 +453,16 @@ int getskills(char_data* ch, FILE* fp) {
             if((info = spell_by_number(i)) != 0) {
                 int max = SkillCap(ch, i);
 
-                if(ch->skills[i].learned && ch->skills[i].learned > max) {
+                if(GET_SKILL(ch, i) > max) {
                     print_see_log(ch, "%s illegal value: %s (%d>%d)",
-                                  GET_IDENT(ch), (const char*) info->name, ch->skills[i].learned, max);
-                    ch->skills[i].learned = max;
+                                  GET_IDENT(ch), (const char*) info->name, 
+				  GET_SKILL(ch, i), max);
+		    SET_SKILL(ch, i, max);
                 }
-            } else if(ch->skills[i].learned) {
+            } else if(GET_SKILL(ch, i)) {
                 print_see_log(ch, "%s knows non-existent skill: %d, %d",
-                              GET_IDENT(ch), i, ch->skills[i].learned);
-                ch->skills[i].learned = 0;
+                              GET_IDENT(ch), i, GET_SKILL(ch, i));
+		SET_SKILL(ch, i, 0);
             }
         }
     }
@@ -1556,6 +1554,12 @@ void AddWeaponsImmunities(char_data* ch, long bits) {
     ch->immune |= bits & IMM_PLUS4;
 }
 
+inline void SetMinSkill(char_data* ch, int skill_no, int value)
+{
+    if(GET_SKILL(ch, skill_no) < value)
+	SET_SKILL(ch, skill_no, value);
+}
+
 void SetRacialAttribs ( char_data *ch) {
     if(IS_PC(ch) && ch->skills.empty())
         SpaceForSkills(ch);
@@ -1565,23 +1569,20 @@ void SetRacialAttribs ( char_data *ch) {
         SET_BIT(ch->immune, IMM_SLEEP);
         SET_BIT(ch->immune, IMM_CHARM);
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
-        if (IS_PC(ch) && HasClass(ch, CLASS_RANGER) &&
-                ch->skills[SKILL_ARCHERY].learned == 0)
-            ch->skills[SKILL_ARCHERY].learned = 10;
+        if (IS_PC(ch) && HasClass(ch, CLASS_RANGER))
+	    SetMinSkill(ch, SKILL_ARCHERY, 10);
         break;
     case RACE_DWARF:
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
         SET_BIT(ch->resist, IMM_POISON);
-        if(IS_PC(ch) && HasClass(ch, CLASS_WARRIOR) &&
-                ch->skills[SKILL_FORGE].learned == 0)
-            ch->skills[SKILL_FORGE].learned = 10;
+        if(IS_PC(ch) && HasClass(ch, CLASS_WARRIOR))
+	    SetMinSkill(ch, SKILL_FORGE, 10);
         break;
     case RACE_HOBBIT:
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
         SET_BIT(ch->resist, IMM_POISON);
-        if (IS_PC(ch) && HasClass(ch, CLASS_THIEF) &&
-                ch->skills[SKILL_THROW].learned == 0)
-            ch->skills[SKILL_THROW].learned = 10;
+        if (IS_PC(ch) && HasClass(ch, CLASS_THIEF))
+	    SetMinSkill(ch, SKILL_THROW, 10);
         break;
     case RACE_GNOME:
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
@@ -1596,20 +1597,15 @@ void SetRacialAttribs ( char_data *ch) {
         break;
     case RACE_HALFORC:
         SET_BIT(ch->affected_by, AFF_INFRAVISION);
-        if(IS_PC(ch) && HasClass(ch, CLASS_THIEF) &&
-                ch->skills[SKILL_BACKSTAB].learned == 0)
-            ch->skills[SKILL_BACKSTAB].learned = 20;
+        if(IS_PC(ch) && HasClass(ch, CLASS_THIEF))
+	    SetMinSkill(ch, SKILL_BACKSTAB, 20);
         break;
     case RACE_VAMPIRE:
         SET_BIT(ch->affected_by, AFF_TRUE_SIGHT);
         SET_BIT(ch->immune, IMM_CHARM | IMM_SLEEP);
         AddWeaponsImmunities(ch, IMM_NONMAG);
-        if(!ch->skills.empty()) {
-            if(ch->skills[SKILL_BLEED].learned == 0)
-                ch->skills[SKILL_BLEED].learned = 20 + GET_INT(ch);
-            if(ch->skills[SKILL_SHAPESHIFT].learned == 0)
-                ch->skills[SKILL_SHAPESHIFT].learned = GET_INT(ch);
-        }
+	SetMinSkill(ch, SKILL_BLEED, 20 + GET_INT(ch));
+	SetMinSkill(ch, SKILL_SHAPESHIFT, 20 + GET_INT(ch));
         break;
     case RACE_REPTILE:
         SET_BIT(ch->resist, IMM_FIRE);

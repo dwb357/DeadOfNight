@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:50 $
+*  $Revision: 1.50 $
 */
 
 #include "system.h"
@@ -271,8 +271,4 @@ CGuild* CGuild::FindGuild(int num) {
 
 int wilderness(char_data* in) {
     return 0;
-}
-
-int can_wear_pos(obj_data* obj,int pos) {
-    return FALSE;
 }

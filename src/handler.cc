@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:50 $
+*  $Revision: 1.76 $
  ************************************************************************* */
 
 #include "system.h"
@@ -96,12 +96,10 @@ void char_data::affect_modify(byte loc, long mod,
                     return;
                 skill = (mod >> 16) & 0xffff;
                 amt = mod & 0xffff;
-                if(skill < 0 || skill > MAX_SKILLS) {
+                if(skill < 0 || skill > MAX_SKILLS)
                     print_log("bad skill apply: %d %d", skill, mod);
-                } else if(add)
-                    skills[skill].learned += amt;
-                else
-                    skills[skill].learned -= amt;
+		else
+		    ADD_SKILL(this, skill, add ? amt : -amt);
             }
             break;
 
@@ -231,57 +229,39 @@ void char_data::affect_modify(byte loc, long mod,
                 break;
 
             case APPLY_BACKSTAB:
-                if (skills.empty())
-                    return;
-                skills[SKILL_BACKSTAB].learned += mod;
+		ADD_SKILL(this, SKILL_BACKSTAB, mod);
                 break;
 
             case APPLY_KICK:
-                if (skills.empty())
-                    return;
-                skills[SKILL_KICK].learned += mod;
+		ADD_SKILL(this, SKILL_KICK, mod);
                 break;
 
             case APPLY_SNEAK:
-                if (skills.empty())
-                    return;
-                skills[SKILL_SNEAK].learned += mod;
+		ADD_SKILL(this, SKILL_SNEAK, mod);
                 break;
 
             case APPLY_HIDE:
-                if (skills.empty())
-                    return;
-                skills[SKILL_HIDE].learned += mod;
+		ADD_SKILL(this, SKILL_HIDE, mod);
                 break;
 
             case APPLY_BASH:
-                if (skills.empty())
-                    return;
-                skills[SKILL_BASH].learned += mod;
+		ADD_SKILL(this, SKILL_BASH, mod);
                 break;
 
             case APPLY_PICK:
-                if (skills.empty())
-                    return;
-                skills[SKILL_PICK_LOCK].learned += mod;
+		ADD_SKILL(this, SKILL_PICK_LOCK, mod);
                 break;
 
             case APPLY_STEAL:
-                if (skills.empty())
-                    return;
-                skills[SKILL_STEAL].learned += mod;
+		ADD_SKILL(this, SKILL_STEAL, mod);
                 break;
 
             case APPLY_TRACK:
-                if (skills.empty())
-                    return;
-                skills[SKILL_HUNT].learned += mod;
+                ADD_SKILL(this, SKILL_HUNT, mod);
                 break;
 
             case APPLY_RIDE:
-                if (skills.empty())
-                    return;
-                skills[SKILL_RIDE].learned += mod;
+		ADD_SKILL(this, SKILL_RIDE, mod);
                 break;
 
             case APPLY_NUM_DICE:

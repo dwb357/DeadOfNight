@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/07/08 12:52:27 $
-*  $Revision: 1.60 $
+*  $Date: 2002/07/27 06:47:25 $
+*  $Revision: 1.61 $
 */
 #include "system.h"
 
@@ -136,7 +136,7 @@ void do_meditation (COMMAND_ARGS) {
     } else if(IS_AFFECTED(ch,AFF_MEDITATE)) {
         send_to_char(
             "You are already in a meditative state of mind.\n\r", ch);
-    } else if( ch->skills[SKILL_MEDITATE].learned < dice (1,101) ) {
+    } else if( GET_SKILL(ch, SKILL_MEDITATE) < dice (1,101) ) {
         send_to_char("You can't clear your mind at this time.\n\r",ch);
         LearnFromMistake(ch, SKILL_MEDITATE, 0);
     } else {
@@ -184,7 +184,7 @@ void do_scry (COMMAND_ARGS) {
         return;
     }
 
-    if (dice(1,101) > ch->skills[SKILL_SCRY].learned) {
+    if (dice(1,101) > GET_SKILL(ch, SKILL_SCRY)) {
         send_to_char("You cannot open a window at this time.\n\r", ch);
         charge_mana(ch, SKILL_SCRY, FALSE);
         if(IS_PC(ch))
@@ -234,7 +234,7 @@ void do_thought_fortress (COMMAND_ARGS) {
         act("$n concentrates intensely for a moment...",TRUE,ch,0,target,TO_VICT);
     send_to_char("You concentrate intensely for a moment and begin focusing your psionic energy.\n\r",ch);
 
-    if(number(1,101) > ch->skills[SKILL_THOUGHT_FORTRESS].learned) {
+    if(number(1,101) > GET_SKILL(ch, SKILL_THOUGHT_FORTRESS)) {
         act("Your psionic energy is lost and your defenses disipate",TRUE,ch,0,target,TO_CHAR);
         act("$n suddenly exhales and gets a look of frustration on $s face.",TRUE,ch,0,target,TO_ROOM);
         LearnFromMistake(ch, SKILL_THOUGHT_FORTRESS, 0);
@@ -285,7 +285,7 @@ void do_adrenalize (COMMAND_ARGS) {
         return;
     }
 
-    if (ch->skills[SKILL_ADRENALIZE].learned < dice (1,101)) {
+    if (GET_SKILL(ch, SKILL_ADRENALIZE) < dice (1,101)) {
         act("You try to adrenalize but fail.",FALSE,ch,0,0,TO_CHAR);
         act("$n gets an intense look on their face for a moment and then exhales in frustration.",TRUE,ch,0,0,TO_ROOM);
         charge_mana(ch, SKILL_ADRENALIZE, FALSE);
@@ -327,7 +327,7 @@ void do_levitate (COMMAND_ARGS) {
         return;
     }
 
-    if (ch->skills[SKILL_LEVITATE].learned<number(1,101)) {
+    if (GET_SKILL(ch, SKILL_LEVITATE)<number(1,101)) {
         send_to_char ("You try to levitate but fail.\n\r",ch);
         act("$n attempts to levitate but fails.",TRUE,ch,0,0,TO_ROOM);
         charge_mana(ch, SKILL_LEVITATE, FALSE);
@@ -353,7 +353,7 @@ void do_invisibility (COMMAND_ARGS) {
         return;
     }
 
-    if (ch->skills[SKILL_INVIS].learned<number(1,101)) {
+    if (GET_SKILL(ch, SKILL_INVIS)<number(1,101)) {
         send_to_char ("You try to vanish but only fade for a moment.\n\r",ch);
         act("$n attempts to vanish, but only fades for a moment.",TRUE,ch,0,0,TO_ROOM);
         charge_mana(ch, SKILL_INVIS, FALSE);
@@ -400,7 +400,7 @@ void do_canibalize (COMMAND_ARGS) {
 
     use_hp(ch, hit_points);
 
-    if (ch->skills[SKILL_CANIBALIZE].learned < dice(1,101)) {
+    if (GET_SKILL(ch, SKILL_CANIBALIZE) < dice(1,101)) {
         send_to_char(
             "You try to canibalize your stamina but are unable to harness it.\n\r", ch);
         LearnFromMistake(ch, SKILL_CANIBALIZE, 0);
@@ -424,7 +424,7 @@ void do_illusionary_shroud(COMMAND_ARGS) {
 
     charge_mana(ch, SKILL_ILLUSIONARY_SHROUD, FALSE);
 
-    if (ch->skills[SKILL_ILLUSIONARY_SHROUD].learned < number(1,101)) {
+    if (GET_SKILL(ch, SKILL_ILLUSIONARY_SHROUD) < number(1,101)) {
         send_to_char ("You blink in and out of reality for a moment but it does not last.\n\r",ch);
         act("$n seems to blink in and out of reality for a moment.",TRUE,ch,0,0,TO_ROOM);
         if(IS_PC(ch))
@@ -447,7 +447,7 @@ void do_phantasmal_killer (COMMAND_ARGS) {
     if(!CountFollowers(ch, NULL))
         return;
 
-    if (ch->skills[SKILL_PHANTASMAL].learned<dice(1,101)) {
+    if (GET_SKILL(ch, SKILL_PHANTASMAL)<dice(1,101)) {
         send_to_char ("You attempt to summon a ghost but you fail.\n\r",ch);
         charge_mana(ch, SKILL_PHANTASMAL, FALSE);
         if(IS_PC(ch))
@@ -528,7 +528,7 @@ void do_great_sight(COMMAND_ARGS) {
         return;
     }
 
-    if (ch->skills[SKILL_GREAT_SIGHT].learned < dice (1,101)) {
+    if (GET_SKILL(ch, SKILL_GREAT_SIGHT) < dice (1,101)) {
         act("You try to achieve great sight but fail.",FALSE,ch,0,0,TO_CHAR);
         act("$n's eyes flare brightly for a moment but then fade.",TRUE,ch,0,0,TO_ROOM);
         charge_mana(ch, SKILL_GREAT_SIGHT, FALSE);
@@ -555,7 +555,7 @@ void do_spell_shield (COMMAND_ARGS) {
         return;
     }
 
-    if (ch->skills[SKILL_SPELL_SHIELD].learned < dice(1,101)) {
+    if (GET_SKILL(ch, SKILL_SPELL_SHIELD) < dice(1,101)) {
         send_to_char ("You failed to errect a spell barrier!\n\r",ch);
         if(IS_PC(ch))
             LearnFromMistake(ch, SKILL_SPELL_SHIELD, 0);
@@ -635,7 +635,7 @@ void do_gateway(COMMAND_ARGS) {
     act("$n raises their arms skyward and begins concentrating intensely!",TRUE,ch,0,0,TO_ROOM);
     act("You raise your arms skyward and begin concentrating intensely!",TRUE,ch,0,0,TO_CHAR);
 
-    if (number(1,101) > ch->skills[skill].learned) {
+    if (number(1,101) > GET_SKILL(ch, skill)) {
         act("You fail to harness the astral!",FALSE,ch,0,0,TO_CHAR);
         act("$n throws their arms down in exasperation..",TRUE,ch,0,0,TO_ROOM);
         if(IS_PC(ch))
@@ -713,7 +713,7 @@ void do_psi_attack (COMMAND_ARGS) {
     act("$n stares intensely at $N for a moment...",TRUE,ch,0,victim,TO_ROOM);
 
     charge_mana(ch, skill, TRUE);
-    if (number(1,101) > ch->skills[skill].learned) {
+    if (number(1,101) > GET_SKILL(ch, skill)) {
         LearnFromMistake(ch, skill, 0);
         dam=0;
     }
@@ -772,7 +772,7 @@ void do_brainstorm (COMMAND_ARGS) {
 
     charge_mana(ch, SKILL_BRAINSTORM, TRUE);
 
-    if (number(1,101)>ch->skills[SKILL_BRAINSTORM].learned) {
+    if (number(1,101)>GET_SKILL(ch, SKILL_BRAINSTORM)) {
         if(IS_PC(ch))
             LearnFromMistake(ch, SKILL_BRAINSTORM, 0);
         dam=0;

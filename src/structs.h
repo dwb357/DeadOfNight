@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:52 $
+*  $Revision: 1.93 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -430,10 +430,8 @@ public:
 
 class char_skill_data {
 public:
-word learned :
-    15;		/* % chance for success 0 = not learned   */
-bool recognize :
-    1;		/* If you can recognise the scroll etc.   */
+    word learned :   15;  /* % chance for success 0 = not learned   */
+    bool recognize : 1;	  /* If you can recognise the scroll etc.   */
 };
 
 /* ================== Structure for player/non-player ===================== */

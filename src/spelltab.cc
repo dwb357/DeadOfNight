@@ -1,9 +1,9 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:52 $
+*  $Revision: 1.63 $
  */
 
 #include "system.h"
@@ -245,7 +245,7 @@ bool spell_info::CanLearn(char_data* ch) {
 
     // racial skills can only be learned if they already know them...
     if(targets & TAR_RACIAL) {
-        if(ch->skills.empty() || !ch->skills[skill].learned)
+        if(ch->skills.empty() || !GET_SKILL(ch, skill))
             return 0;
     }
 

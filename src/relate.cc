@@ -1,9 +1,9 @@
 /*
  * Copr. 1996 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.50 $
  */
 
 #include "system.h"
@@ -952,7 +952,7 @@ void affected_type::pay_costs(void) {
             // with a penalty will obviously fail more often.
             int max = (info && info->type() == SPELL_TYPE_SPELL) ? 87 : 82;
 
-            if(number(1, max) > c->skills[m_type].learned)
+            if(number(1, max) > GET_SKILL(c, m_type))
                 m_duration = -1;
         }
     } else

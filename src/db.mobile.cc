@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.89 $
  */
 
 #include "system.h"
@@ -949,10 +949,8 @@ void char_data::CopyFields(char_data* ch) {
     prompt_delay = ch->prompt_delay;
     prompt = ch->prompt;
 
-    if(!ch->skills.empty()) {
-        for(unsigned int i=0;i<ch->skills.size();++i) 
-            skills.push_back(ch->skills[i]);
-    }
+    if(!ch->skills.empty())
+	skills = ch->skills;
 
     freeze = ch->freeze;
 

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.200 $
 ************************************************************************* */
 
 #include "system.h"
@@ -1317,7 +1317,7 @@ void do_stat(COMMAND_ARGS) {
 
             if((eq = FindObject(k->equipment[WEAR_OFFHAND])) &&
                     eq->type_flag == ITEM_WEAPON &&
-                    !k->skills.empty() && k->skills[SKILL_DUAL_WIELD].learned > 0) {
+                    GET_SKILL(k, SKILL_DUAL_WIELD) > 0) {
                 sb.printf("  Offhand: %s for %ldd%ld ",
                           (const char*) attack_hit_text[eq->value[3]].plural,
                           eq->value[1], eq->value[2]);
@@ -2982,13 +2982,10 @@ void do_start(char_data *ch) {
         SpaceForSkills(ch);
 
     for (i = 0; i <= MAX_SKILLS - 1; i++)	{
-        if (GET_TRUST(ch) < TRUST_IMP) {
-            ch->skills[i].learned = 0;
-            ch->skills[i].recognize = FALSE;
-        } else {
-            ch->skills[i].learned = 100;
-            ch->skills[i].recognize = FALSE;
-        }
+        if (GET_TRUST(ch) < TRUST_IMP) 
+	    SET_SKILL(ch, i, 0, FALSE);
+	else
+	    SET_SKILL(ch, i, 100, FALSE);
     }
 
     ch->affected_by = 0;
@@ -3147,10 +3144,8 @@ void restore_one(char_data* victim, char_data* ch) {
         }
 
         if (GET_TRUST(victim) >= TRUST_CREATOR) {
-            for (i = 0; i < MAX_SKILLS; i++) {
-                victim->skills[i].learned = 100;
-                victim->skills[i].recognize = TRUE;
-            }
+            for (i = 0; i < MAX_SKILLS; i++)
+		SET_SKILL(victim, i, 100, true);
 
             if (GET_TRUST(victim) >= TRUST_GOD) {
                 victim->abilities.intel = MAX_STAT;
@@ -3892,14 +3887,15 @@ void do_skills(COMMAND_ARGS) {
     if(!skill[0]) {
         string_block sb;
         int col, i;
+	vector<char_skill_data>::iterator it = victim->skills.begin();
 
-        for(i = 0, col = 0 ; i < MAX_SKILLS ; ++i) {
+        for(i = 0, col = 0 ; it != victim->skills.end() ; ++i, it++) {
             spell_info*	skill;
 
-            if(victim->skills[i].learned > 0 &&
+            if((*it).learned > 0 &&
 	       (skill = spell_by_number(i)) != NULL) {
                 sb.printf("%3d%c%-19s%s",
-                          victim->skills[i].learned,
+			  (*it).learned,
                           CanLearn(victim, skill) ? ' ' : '*',
                           (const char*) skill->name,
                           ((col++ % 3) == 2) ? "\n\r" : "   ");
@@ -3920,11 +3916,11 @@ void do_skills(COMMAND_ARGS) {
     }
 
     if(value[0])
-        victim->skills[sinfo->skill].learned = atoi(value);
+	SET_SKILL(victim, sinfo->skill, atoi(value));
 
     print_ch(ch, "%19s %3d%c\n\r",
              (const char*) sinfo->name,
-             victim->skills[sinfo->skill].learned,
+	     GET_SKILL(victim, sinfo->skill),
              CanLearn(victim, sinfo) ? ' ' : '*');
 }
 

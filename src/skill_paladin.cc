@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/06/07 22:01:49 $
-*  $Revision: 1.24.2.3 $
+*  $Date: 2002/06/12 08:32:14 $
+*  $Revision: 1.25 $
 */
 #include "system.h"
 
@@ -59,7 +59,7 @@ void do_heroic_rescue(COMMAND_ARGS) {
 
     WAIT_STATE(ch, 4);
 
-    if (ch->skills[SKILL_HEROIC_RESCUE].learned<number(1,101)) {
+    if (GET_SKILL(ch, SKILL_HEROIC_RESCUE)<number(1,101)) {
         use_move(ch, 5);
         send_to_char ("You try to plow your way to the front of the battle but fall flat on your ass.\n\r",ch);
         LearnFromMistake(ch, SKILL_HEROIC_RESCUE, 0);
@@ -135,7 +135,7 @@ void do_blessing(COMMAND_ARGS)
 
     WAIT_STATE(ch,PULSE_VIOLENCE*2);
 
-    if (number(1,101)>ch->skills[SKILL_BLESSING].learned || rating == 0) 
+    if (number(1,101)>GET_SKILL(ch, SKILL_BLESSING) || rating == 0) 
     {
         send_to_char ("You fail in the bestowal of your blessing\n\r",ch);
         use_mana(ch, mana / 2);
@@ -257,7 +257,7 @@ void do_lay_on_hands (COMMAND_ARGS) {
         return;
     }
 
-    if (ch->skills[SKILL_LAY_ON_HANDS].learned<number(1,101)) {
+    if (GET_SKILL(ch, SKILL_LAY_ON_HANDS)<number(1,101)) {
         use_mana(ch, level / 2);
 
         send_to_char("You never did get First Aid Merit Badge did you?\n\r",

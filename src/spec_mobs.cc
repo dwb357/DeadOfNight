@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:52 $
+*  $Revision: 1.135 $
 */
 
 #include "system.h"
@@ -892,8 +892,9 @@ int cityguard(char_data* targ, char_data *ch,
                         if (targ->skills.empty())
                             SpaceForSkills(targ);
 
-                        if (!targ->skills[SKILL_RESCUE].learned)
-                            targ->skills[SKILL_RESCUE].learned = GET_MAX_LEVEL(targ)*3+30;
+                        if (!GET_SKILL(targ, SKILL_RESCUE))
+                            SET_SKILL(targ, SKILL_RESCUE, 
+				      GET_MAX_LEVEL(targ)*3+30);
                         if(targ->master == evil->Ident())
                             do_action(targ, fname(GET_NAME(evil)), 130);
                         else
@@ -2727,7 +2728,7 @@ int mindflayer(char_data* targ, char_data *ch,
     if (!(targ->clss & CLASS_PSI)) { /* should'nt be necessary, but */
         targ->clss += CLASS_PSI;	   /* will do it just to be safe  */
         targ->level[PSI_LEVEL_IND]=GET_MAX_LEVEL(targ);
-        targ->skills[SKILL_PSIONIC_BLAST].learned=101;
+	SET_SKILL(targ, SKILL_PSIONIC_BLAST, 101, true);
         flag=TRUE;
     }
 
@@ -2741,7 +2742,7 @@ int mindflayer(char_data* targ, char_data *ch,
     if (flag) {
         targ->clss -= CLASS_PSI;
         targ->level[PSI_LEVEL_IND]=0;
-        targ->skills[SKILL_PSIONIC_BLAST].learned=0;
+	SET_SKILL(targ, SKILL_PSIONIC_BLAST, 0);
     }
 
     return TRUE;

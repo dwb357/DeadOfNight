@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.69 $
 */
 #include "system.h"
 
@@ -98,7 +98,7 @@ booted=true;
         act("$n grows some arms and hands to form into weapons...",TRUE,ch,0,0,TO_ROOM);
     }
 
-    if (number(1,101)>ch->skills[SKILL_FORM].learned) {
+    if (number(1,101)>GET_SKILL(ch, SKILL_FORM)) {
         send_to_char("You try to form your arms and hands but lose your concentration.\n\r",ch);
         act("$n tries to form $s arms and hands but loses $s concentration.",TRUE,ch,0,0,TO_ROOM);
         charge_mana(ch, SKILL_FORM, FALSE);
@@ -165,7 +165,7 @@ void do_chameleon(COMMAND_ARGS) {
 
     WAIT_STATE(ch, PULSE_VIOLENCE*2);
 
-    if(number(1,101) > (ch->skills[SKILL_CHAMELEON].learned - gmod - hmod)) {
+    if(number(1,101) > (GET_SKILL(ch, SKILL_CHAMELEON) - gmod - hmod)) {
         act("$n's skin changes colors as they attempt to fade into the walls.",
             TRUE,ch,0,0,TO_ROOM);
         if(IS_PC(ch))
@@ -199,7 +199,7 @@ void do_melt(COMMAND_ARGS) {
         return;
     }
 
-    if (number(1,101) > ch->skills[SKILL_MELT].learned) {
+    if (number(1,101) > GET_SKILL(ch, SKILL_MELT)) {
         send_to_char("You attempt to liquify but lose your concentration.\n\r", ch);
         act("$n tries to liquify but loses $s concentration.",TRUE,ch,0,0,TO_ROOM);
         charge_mana(ch, SKILL_MELT, FALSE);
@@ -317,7 +317,7 @@ void do_cocoon(COMMAND_ARGS) {
         return;
     }
 
-    if (number(1,101) > ch->skills[SKILL_REGEN].learned) {
+    if (number(1,101) > GET_SKILL(ch, SKILL_REGEN)) {
         send_to_char("You attempt to cocoon but lose your concentration.\n\r", ch);
         act("$n tries to cocoon but loses $s concentration.",TRUE,ch,0,0,TO_ROOM);
         if(IS_PC(ch))
@@ -509,8 +509,8 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse) {
 
     if(IS_SET(mob->immune, IMM_SHIFT) ||
             (number(1, 100) > (IS_SET(mob->resist, IMM_SHIFT) ?
-                               ch->skills[SKILL_SHIFT].learned / 2 :
-                               ch->skills[SKILL_SHIFT].learned))) {
+                               GET_SKILL(ch, SKILL_SHIFT) / 2 :
+                               GET_SKILL(ch, SKILL_SHIFT)))) {
         send_to_char("You attempt to shift but lose your concentration.\n\r",
                      ch);
         act("$n attempts to shift but loses $s concentration.",
@@ -735,7 +735,7 @@ void do_bind (COMMAND_ARGS) {
     charge_mana(ch, SKILL_BIND, TRUE);
     WAIT_STATE(ch, 4);
 
-    if (number(1, 101) > ch->skills[SKILL_BIND].learned && IS_PC(ch))
+    if (number(1, 101) > GET_SKILL(ch, SKILL_BIND) && IS_PC(ch))
         LearnFromMistake(ch, SKILL_BIND, 1);
 
     if (NewSkillSave(ch, victim, SKILL_BIND, 0, IMM_HOLD)) {
@@ -779,7 +779,7 @@ void do_contract (COMMAND_ARGS) {
     send_to_char("You contract...\n\r", ch);
     act("$n contracts...",TRUE,ch,0,0,TO_ROOM);
 
-    if (number(1,101) > ch->skills[SKILL_CONTRACT].learned) {
+    if (number(1,101) > GET_SKILL(ch, SKILL_CONTRACT)) {
         dam=0;
         if(IS_PC(ch))
             LearnFromMistake(ch, SKILL_CONTRACT, 1);
@@ -805,7 +805,7 @@ void do_plate(COMMAND_ARGS) {
 
     WAIT_STATE(ch, PULSE_VIOLENCE*2);
 
-    if (number(1,101)>ch->skills[SKILL_PLATE].learned) {
+    if (number(1,101)>GET_SKILL(ch, SKILL_PLATE)) {
         send_to_char("You try to form your skin into armor plating but lose your concentration.\n\r",ch);
         act("$n tries to form $s skin into armor plating but loses $s concentration.",TRUE,ch,0,0,TO_ROOM);
         charge_mana(ch, SKILL_PLATE, FALSE);
@@ -845,7 +845,7 @@ void do_wings(COMMAND_ARGS) {
 
     WAIT_STATE(ch, PULSE_VIOLENCE*2);
 
-    if (number(1,101)>ch->skills[SKILL_WINGS].learned) {
+    if (number(1,101)>GET_SKILL(ch, SKILL_WINGS)) {
         send_to_char("You try to form wings but fail.\n\r",ch);
         act("$n concentrates intently for a moment and forms a single, useless feather.",TRUE,ch,0,0,TO_ROOM);
         charge_mana(ch, SKILL_WINGS, FALSE);
@@ -877,7 +877,7 @@ void do_gills(COMMAND_ARGS) {
 
     WAIT_STATE(ch, PULSE_VIOLENCE*2);
 
-    if (number(1,101)>ch->skills[SKILL_GILLS].learned) {
+    if (number(1,101)>GET_SKILL(ch, SKILL_GILLS)) {
         send_to_char("You try to form gills but the ability escapes you.\n\r",ch);
         charge_mana(ch, SKILL_GILLS, FALSE);
         if(IS_PC(ch))

@@ -7,9 +7,9 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:52 $
+*  $Revision: 1.46 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -312,15 +312,47 @@ extern experience_t EXP_TO_LEVEL(char_data* ch, int level);
 
 #include "regen.h"
 
-inline int GET_SKILL(char_data* ch, int skill_no) {
-    if(ch->skills.empty()) {
-        if(!IS_PC(ch))
-            return GET_MAX_LEVEL(ch);
-        return 0;
-    }
+inline int GET_SKILL(char_data* ch, int skill_no) 
+{
+    if(skill_no < 0 || skill_no >= (int) ch->skills.size())
+        return IS_PC(ch) ? 0 : GET_MAX_LEVEL(ch);
 
     return ch->skills[skill_no].learned;
 }
+
+inline bool IS_RECOGNIZED(char_data* ch, int skill_no)
+{
+    if(skill_no < 0 || skill_no >= (int) ch->skills.size())
+	return !IS_PC(ch);
+
+    return ch->skills[skill_no].recognize;
+}
+
+inline void SET_SKILL(char_data* ch, int skill_no, int skill, bool recog)
+{
+    if(skill_no < 0 || skill_no >= (int) ch->skills.size())
+	return;
+
+    ch->skills[skill_no].learned = skill;
+    ch->skills[skill_no].recognize = recog;
+}
+
+inline void SET_SKILL(char_data* ch, int skill_no, int skill)
+{
+    if(skill_no < 0 || skill_no >= (int) ch->skills.size())
+	return;
+
+    ch->skills[skill_no].learned = skill;
+}
+
+inline void ADD_SKILL(char_data* ch, int skill_no, int amt)
+{
+    if(skill_no < 0 || skill_no >= (int) ch->skills.size())
+	return;
+
+    ch->skills[skill_no].learned += amt;
+}
+
 bool has_instrument(char_data* ch, int instrument);
 
 #endif

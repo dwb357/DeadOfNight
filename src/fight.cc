@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/13 01:26:45 $
+*  $Revision: 1.272 $
 */
 
 #include "system.h"
@@ -213,7 +213,7 @@ public:
                             (weapon = FindObject(attacker->equipment[WEAR_OFFHAND])) &&
                             (weapon->type_flag == ITEM_WEAPON) &&
                             can_do(attacker, SKILL_DUAL_WIELD, TRUE) &&
-                            (skill = attacker->skills[SKILL_DUAL_WIELD].learned)) {
+                            (skill = GET_SKILL(attacker, SKILL_DUAL_WIELD))) {
                         if(number(0, MAX_STAT) < (GET_DEX(attacker) * skill / 100)) {
                             hit(attacker, victim, SKILL_DUAL_WIELD);
                         } else {
@@ -2436,10 +2436,10 @@ int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco) {
 
         // if they have skills, use their dodge skill
         else if(!victim->skills.empty())
-            dodge = (double) victim->skills[SKILL_DODGE].learned / 100.;
+	    dodge = (double) GET_SKILL(victim, SKILL_DODGE) / 100.;
 
         // if they have no dodge skill, they get hit
-        if(0. == dodge)
+	if(.01 > dodge)
             return 2;
 
         // if they're bound or sleeping they can't dodge
@@ -2536,7 +2536,7 @@ int GetWeaponDam(char_data *ch, char_data *v,
     }
 
     if(IS_AFFECTED(ch, AFF_BERSERK) && !ch->skills.empty())
-        dam += dam * ch->skills[SKILL_BERSERK].learned / 250;
+        dam += dam * GET_SKILL(ch, SKILL_BERSERK) / 250;
     /* Gimhael made the above / 100 at first, this could mean DOUBLE damage! */
 
     dam *= 1 + (POSITION_STANDING - GET_POS(v)) / 3;
@@ -3509,7 +3509,7 @@ int sneak_test (char_data *looker, char_data *ch) {
     if(ch->skills.empty())
         i = number (50, 90);
     else
-        i = ch->skills[SKILL_SNEAK].learned;
+        i = GET_SKILL(ch, SKILL_SNEAK);
 
     if(i < number(1,101))
         return (FALSE);

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:50 $
+*  $Revision: 1.37 $
 */
 
 #include "system.h"
@@ -101,7 +101,7 @@ int logic_new_skill_saves(char_data *ch, char_data *vict,
         return 0;
     chance = GET_MAX_LEVEL(ch) - (extra + GET_MAX_LEVEL(vict));
     chance = chance * 90 / 20 + 50;
-    chance = chance * ch->skills[skill].learned / 100;
+    chance = chance * GET_SKILL(ch, skill) / 100;
     chance = bound(5, chance, 95);
 
     return (chance/25);

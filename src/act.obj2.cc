@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.69 $
 ************************************************************************* */
 
 #include "system.h"
@@ -557,7 +557,7 @@ void perform_wear(char_data *ch, obj_data *obj_object,
         break;
     case WEAR_OFFHAND:
         if(IS_WEAPON(obj_object) &&
-                !ch->skills.empty() && ch->skills[SKILL_DUAL_WIELD].learned) {
+                !ch->skills.empty() && GET_SKILL(ch, SKILL_DUAL_WIELD)) {
             act("$n wields $p offhand.", TRUE, ch, obj_object, 0, TO_ROOM);
             act("You wield $p offhand.", TRUE, ch, obj_object, 0, TO_CHAR);
         } else {
@@ -1026,9 +1026,8 @@ void do_quick_draw(COMMAND_ARGS) {
     } else if(obj->type_flag != ITEM_WEAPON &&
               obj->type_flag != ITEM_FIREWEAPON) {
         act("You can't wield $o.", FALSE, ch, obj, NULL, TO_CHAR);
-    } else if(ch->skills.empty() ||
-              (number(1,101) > (GET_DEX(ch) *
-                                ch->skills[SKILL_QUICK_DRAW].learned /
+    } else if((number(1,101) > (GET_DEX(ch) *
+                                GET_SKILL(ch, SKILL_QUICK_DRAW) /
                                 MAX_STAT))) {
         remove_equip(ch, WEAR_ONHAND, TRUE);
         send_to_char("You fumble the attempt to change weapons.\n\r", ch);

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:50 $
+*  $Revision: 1.29 $
 */
 
 #include "system.h"
@@ -84,8 +84,7 @@ int need_move_rest (char_data *ch) {
 /*** sit and rest, or meditate if npc is a psi and has that skill ***/
 void need_to_rest (char_data *ch) {
     if (!IS_AFFECTED(ch,AFF_MEDITATE) && GET_POS(ch)==POSITION_STANDING) {
-        if ((ch->clss & CLASS_PSI) &&
-                !ch->skills.empty() && ch->skills[SKILL_MEDITATE].learned)
+        if ((ch->clss & CLASS_PSI) && GET_SKILL(ch, SKILL_MEDITATE))
             do_meditation (ch, "", 0);
         else
             do_rest(ch, "", 0);
@@ -252,7 +251,7 @@ int best_ability (int size, int rank[MAX_SET_SIZE], int storage[MAX_SET_SIZE]) {
 
 int pass_concentration (char_data *ch, spell_info *ability) {
     if (is_spell(ability))
-        if (number(1,101) > ch->skills[ability->skill].learned)
+        if (number(1,101) > GET_SKILL(ch, ability->skill))
             return (FALSE);
     return (TRUE);
 }
@@ -273,7 +272,7 @@ int ability_routine (char_data *ch, char_data* opp,
         num=ability_set[x];
         if(!(ability=spell_by_number(abs(num)))) {
             print_log("Illegal ability in smart mob: %d", num);
-        } else if(ch->skills[ability->skill].learned) {
+        } else if(GET_SKILL(ch, ability->skill)) {
             if (enough_mana_move(ch,ability) &&
                     can_do_ability_in_room(ch,ability)) {
                 vict = opp ? opp : get_a_victim(ch, ability);

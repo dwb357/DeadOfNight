@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author$							  *
-*  $Date$						  *
-*  $Revision$							  *
+*  $Author: smith $							  *
+*  $Date: 2002/10/12 09:32:52 $						  *
+*  $Revision: 1.177 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -312,23 +312,20 @@ int LearnFromMistake(char_data *ch, int sknum, int silent) {
     if (!IS_PC(ch))
         return false;
 
-    if (ch->skills[sknum].learned >= max || ch->skills[sknum].learned == 0)
+    if (GET_SKILL(ch, sknum) >= max || GET_SKILL(ch, sknum) == 0)
         return false;
 
-    if (number(1, 101) <= (ch->skills[sknum].learned
+    if (number(1, 101) <= (GET_SKILL(ch, sknum)
                            + LearnModifier(ch, sknum)))
         return false;
 
     if (!silent)
         send_to_char("You suddenly feel more insightful.\n\r",ch);
 
-    if(GET_RACE(ch) == RACE_HUMAN)
-        ch->skills[sknum].learned += 2;
-    else
-        ch->skills[sknum].learned += 1;
+    ADD_SKILL(ch, sknum, GET_RACE(ch) == RACE_HUMAN ? 2 : 1);
 
-    if (ch->skills[sknum].learned >= max) {
-        ch->skills[sknum].learned = max;
+    if (GET_SKILL(ch, sknum) >= max) {
+	SET_SKILL(ch, sknum, max);
         if(!silent)
             send_to_char("You feel that you are learned in this area!\n\r",
                          ch);
@@ -403,8 +400,8 @@ int CheckMeditating(char_data *s) {
     if (s->skills.empty())
         return (0);
 
-    if (s->skills[SKILL_MEDITATE].learned &&
-            s->skills[SKILL_MEDITATE].learned < number(1,101))
+    if (GET_SKILL(s, SKILL_MEDITATE) &&
+	GET_SKILL(s, SKILL_MEDITATE) < number(1,101))
         div = 3;
 
     return (GET_MAX_LEVEL(s)/div);
@@ -420,7 +417,7 @@ int MountEgoCheck(char_data *ch, char_data *horse) {
                     IS_SET(horse->mob_act, ACT_META_AGG)) {
                 drag_ego += GET_MAX_LEVEL(horse);
             }
-            ride_ego = ch->skills[SKILL_RIDE].learned/10 +
+            ride_ego = GET_SKILL(ch, SKILL_RIDE)/10 +
                        GET_MAX_LEVEL(ch)/2;
             ride_ego += ((GET_INT(ch) + GET_WIS(ch))/2);
             align = GET_ALIGNMENT(ch) - GET_ALIGNMENT(horse);
@@ -453,7 +450,7 @@ int MountEgoCheck(char_data *ch, char_data *horse) {
         if (drag_ego > 15)
             drag_ego *= 2;
 
-        ride_ego = ch->skills[SKILL_RIDE].learned/10 +
+        ride_ego = GET_SKILL(ch, SKILL_RIDE)/10 +
                    GET_MAX_LEVEL(ch);
 
         ride_ego += (GET_INT(ch) + GET_WIS(ch));
@@ -464,7 +461,7 @@ int MountEgoCheck(char_data *ch, char_data *horse) {
 
 int RideCheck(char_data *ch, int mod) {
     if (!ch->skills.empty()) {
-        if (number(1, 101) > ch->skills[SKILL_RIDE].learned+mod) {
+        if (number(1, 101) > GET_SKILL(ch, SKILL_RIDE)+mod) {
             LearnFromMistake(ch, SKILL_RIDE, 0);
             return(FALSE);
         }
@@ -1432,29 +1429,29 @@ void FighterMove(char_data *ch) {
         SpaceForSkills(ch);
     num = number(1,4);
     if (num == 2) {
-        if (!ch->skills[SKILL_BASH].learned)
-            ch->skills[SKILL_BASH].learned = 10 + GET_MAX_LEVEL(ch)*4;
+        if (!GET_SKILL(ch, SKILL_BASH))
+            SET_SKILL(ch, SKILL_BASH, 10 + GET_MAX_LEVEL(ch)*4);
         do_bash(ch, (char*) GET_NAME(vict), 0);
     } else if (num == 1) {
         if ((!IS_SET(ch->mob_act,ACT_WIMPY)) ||
                 (number(1,15)==5)) {
-            if (!ch->skills[SKILL_BERSERK].learned)
-                ch->skills[SKILL_BERSERK].learned = 10 + GET_MAX_LEVEL(ch)*4;
+            if (!GET_SKILL(ch, SKILL_BERSERK))
+                SET_SKILL(ch, SKILL_BERSERK, 10 + GET_MAX_LEVEL(ch)*4);
             do_berserk(ch, "", 0);
         }
     } else if (num == 3) {
         if (ch->equipment[WEAR_ONHAND]) {
-            if (!ch->skills[SKILL_DISARM].learned)
-                ch->skills[SKILL_DISARM].learned = 10 + GET_MAX_LEVEL(ch)*4;
+            if (!GET_SKILL(ch, SKILL_DISARM))
+                SET_SKILL(ch, SKILL_DISARM, 10 + GET_MAX_LEVEL(ch)*4);
             do_disarm(ch, GET_NAME(vict), 0);
         } else {
-            if (!ch->skills[SKILL_DISARM].learned)
-                ch->skills[SKILL_DISARM].learned = 60 + GET_MAX_LEVEL(ch)*4;
+            if (!GET_SKILL(ch, SKILL_DISARM))
+                SET_SKILL(ch, SKILL_DISARM, 60 + GET_MAX_LEVEL(ch)*4);
             do_disarm(ch, GET_NAME(vict), 0);
         }
     } else {
-        if (!ch->skills[SKILL_KICK].learned)
-            ch->skills[SKILL_KICK].learned = 10 + GET_MAX_LEVEL(ch)*4;
+        if (!GET_SKILL(ch, SKILL_KICK))
+            SET_SKILL(ch, SKILL_KICK, 10 + GET_MAX_LEVEL(ch)*4);
         do_kick(ch, GET_NAME(vict), 0);
     }
 }
@@ -1713,51 +1710,6 @@ int can_wear_test(char_data *ch, obj_data *obj) {
         return FALSE;
 
     return TRUE;
-}
-
-int can_wear_pos(obj_data* obj,int pos) {
-    switch(pos) {
-    case WEAR_FINGER_R:
-    case WEAR_FINGER_L:
-        return CAN_WEAR(obj,ITEM_WEAR_FINGER);
-    case WEAR_NECK_1:
-    case WEAR_NECK_2:
-        return CAN_WEAR(obj,ITEM_WEAR_NECK);
-    case WEAR_BODY:
-        return CAN_WEAR(obj,ITEM_WEAR_BODY);
-    case WEAR_HEAD:
-        return CAN_WEAR(obj,ITEM_WEAR_HEAD);
-    case WEAR_LEGS:
-        return CAN_WEAR(obj,ITEM_WEAR_LEGS);
-    case WEAR_FEET:
-        return CAN_WEAR(obj,ITEM_WEAR_FEET);
-    case WEAR_HANDS:
-        return CAN_WEAR(obj,ITEM_WEAR_HANDS);
-    case WEAR_ARMS:
-        return CAN_WEAR(obj,ITEM_WEAR_ARMS);
-    case WEAR_BACK:
-        return CAN_WEAR(obj,ITEM_WEAR_BACK);
-    case WEAR_ABOUT:
-        return CAN_WEAR(obj,ITEM_WEAR_ABOUT);
-    case WEAR_WAISTE:
-        return CAN_WEAR(obj,ITEM_WEAR_WAISTE);
-    case WEAR_WRIST_R:
-    case WEAR_WRIST_L:
-        return CAN_WEAR(obj,ITEM_WEAR_WRIST);
-    case WEAR_ONHAND:
-        return CAN_WEAR(obj,ITEM_WEAR_ONHAND);
-    case WEAR_OFFHAND:
-        return CAN_WEAR(obj,ITEM_WEAR_OFFHAND);
-    case WEAR_EAR_R:
-    case WEAR_EAR_L:
-        return CAN_WEAR(obj,ITEM_WEAR_EAR);
-    case WEAR_EYES:
-        return CAN_WEAR(obj,ITEM_WEAR_EYE);
-    case WEAR_HOVER:
-        return CAN_WEAR(obj,ITEM_WEAR_HOVER);
-    default:
-        return FALSE;
-    }
 }
 
 void push_character(char_data* ch, char_data* new_ch) {

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.14 $
 */
 #include "system.h"
 
@@ -74,7 +74,7 @@ int can_do(char_data *ch, int skill, bool quiet, bool concentration) {
         return(FALSE);
     }
 
-    if (ch->skills.empty() || !ch->skills[skill].learned) {
+    if (ch->skills.empty() || !GET_SKILL(ch, skill)) {
         if(!quiet)
             send_to_char("You lack the training to do it.\n\r",ch);
         return(FALSE);

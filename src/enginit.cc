@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:50 $
+*  $Revision: 1.13 $
 */
 
 #include "system.h"
@@ -35,8 +35,8 @@ void init_skills(char_data *ch, int clss) {
             spell_info	*spell = *it;
 
             if(spell && level >= spell->min_level[clss]) {
-                ch->skills[spell->skill].learned =
-                    IS_SET(spell->targets, TAR_SKILL) ? 95 : 90;
+		SET_SKILL(ch, spell->skill,
+			  IS_SET(spell->targets, TAR_SKILL) ? 95 : 90);
             }
         }
     }

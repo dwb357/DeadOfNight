@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/09/19 05:31:43 $
-*  $Revision: 1.61 $
+*  $Date: 2002/09/28 19:45:23 $
+*  $Revision: 1.62 $
  */
 
 #include "system.h"
@@ -167,8 +167,11 @@ void obj_from_room(obj_data *object) {
 void raw_equip(char_data* ch, obj_data* obj, int pos) {
     int j;
     room_data* rp;
-    if (pos!=LOADED&&!can_wear_pos(obj,pos))
-        print_log("%s is somehow wearing %s in illegal slot %d.",GET_NAME(ch),OBJ_NAME(obj),pos);
+
+    if (pos != LOADED && !can_wear_pos(obj,pos))
+        print_log("%s is somehow wearing %s in illegal slot %d.",
+		  GET_NAME(ch),OBJ_NAME(obj),pos);
+
     ch->equipment[pos] = obj->Ident();
     obj->equipped_by = ch->Ident();
     obj->eq_pos = pos;

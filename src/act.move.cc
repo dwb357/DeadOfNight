@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:48 $
+*  $Revision: 1.77 $
  ************************************************************************* */
 
 #include "system.h"
@@ -398,7 +398,7 @@ int RawMove(char_data *ch, int dir)
     {
 	if(IS_PC(ch)		// mobs always succeed
 	   && !IS_IMMORTAL(ch)	// immortals always succeed
-	   && (number(1, 101) > ch->skills[SKILL_SNEAK].learned))
+	   && (number(1, 101) > GET_SKILL(ch, SKILL_SNEAK)))
 	    unhide(ch);
     }
 
@@ -1449,7 +1449,7 @@ void do_follow(COMMAND_ARGS) {
             stop_follower(ch, false);
 
         if(cmd == 450 && can_do(ch, SKILL_TRAIL, true)) {
-            if(number(1, 100) < ch->skills[SKILL_TRAIL].learned) {
+            if(number(1, 100) < GET_SKILL(ch, SKILL_TRAIL)) {
                 quiet = true;
                 SET_BIT(ch->mob_act, ACT_TRAILING);
             } else if(ch != leader)

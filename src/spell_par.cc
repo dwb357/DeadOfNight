@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:52 $
+*  $Revision: 1.70 $
  ************************************************************************* */
 
 #include "system.h"
@@ -530,11 +530,11 @@ void do_myspells(COMMAND_ARGS) {
 
         if (spell &&
                 CanLearn(ch, spell) &&
-                (ch->skills[spell->skill].learned > 0) &&
+                (GET_SKILL(ch, spell->skill) > 0) &&
                 spell->type() == SPELL_TYPE_SPELL)
             sb.printf("%-20s  Mana: %3d, %s\n\r",
                       (const char*) spell->name, USE_MANA(ch, spell),
-                      how_good(ch->skills[spell->skill].learned));
+                      how_good(GET_SKILL(ch, spell->skill)));
     }
 
     sb.append("\n\r");
@@ -654,7 +654,7 @@ void do_cast(COMMAND_ARGS) {
         say_spell(ch, spell);
 
         bool success = IS_IMMORTAL(ch) ? true :
-                       number(1,101) <= ch->skills[spell->skill].learned;
+                       number(1,101) <= GET_SKILL(ch, spell->skill);
 
         if (!IS_IMMORTAL(ch))
             WAIT_STATE(ch, spell->beats);

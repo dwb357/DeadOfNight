@@ -2,9 +2,9 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:49 $
+*  $Revision: 1.27 $
 ************************************************************************* */
 
 #include "system.h"
@@ -56,7 +56,7 @@ void craft_event::process(int now) {
     if(now)			// called from event code
     {
         if(stage->skill < 0 ||	// use skill == -1 for no skill check
-                number(1, 100) < ch->skills[stage->skill].learned) {
+                number(1, 100) < GET_SKILL(ch, stage->skill)) {
             if(stage->succ_to_char)
                 send_to_char(stage->succ_to_char, ch);
             if(stage->succ_to_room)

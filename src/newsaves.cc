@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.29 $
  */
 
 #include "system.h"
@@ -37,7 +37,7 @@ int NewSkillSave(char_data* ch, char_data* vic,
         return TRUE;		/* with anything more... */
 
     if(skillNo &&
-            (ch->skills.empty() || !(skill = (double) ch->skills[skillNo].learned)))
+            (ch->skills.empty() || !(skill = (double) GET_SKILL(ch, skillNo))))
         return TRUE;		/* if they don't have the skill yet */
     /* they automatically fail */
 
@@ -85,15 +85,6 @@ int NewSkillSave(char_data* ch, char_data* vic,
             succ = TRUE;
             break;
         }
-
-#if 0
-    print_slog("NS: %20.20s(%2d) %20.20s(%2d) %10.10s(%2d) %2d %s",
-               GET_NAME(ch), GET_MAX_LEVEL(ch),
-               GET_NAME(vic), GET_MAX_LEVEL(vic),
-               skillNo ? spell_name(skillNo) : "general",
-               skillNo ? ch->skills[skillNo].learned : 0,
-               (int) chance, succ ? "S" : "F");
-#endif
 
     return succ;
 }

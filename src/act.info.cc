@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:48 $
+*  $Revision: 1.173 $
  ***************************************************************************/
 
 #include "system.h"
@@ -148,8 +148,7 @@ void show_equiped(char_data *looker, char_data *lookee) {
             found=TRUE;
             if (i==WEAR_OFFHAND) {
                 if(item->type_flag == ITEM_WEAPON &&
-                        !lookee->skills.empty() &&
-                        lookee->skills[SKILL_DUAL_WIELD].learned > 0)
+		   GET_SKILL(lookee, SKILL_DUAL_WIELD))
                     print_ch(looker, "[%2d] <wielded offhand>  ", i);
                 else
                     print_ch(looker, "[%2d] <held offhand>     ", i);
@@ -367,7 +366,7 @@ void list_obj_in_room(GDLIST& list, char_data *ch) {
         } else {
             if ((ITEM_TYPE(i) == ITEM_TRAP) || (GET_TRAP_CHARGES(i) > 0)) {
                 num = number(1,100);
-                if (!ch->skills.empty() && num < ch->skills[SKILL_SEARCH].learned/10)
+		if(num > GET_SKILL(ch, SKILL_SEARCH) / 10)
                     show_obj_to_char(i,ch,0);
             } else {
                 show_obj_to_char(i,ch,0);
@@ -381,6 +380,7 @@ void list_obj_in_room(GDLIST& list, char_data *ch) {
             if ((ITEM_TYPE(cond_ptr[k]) == ITEM_TRAP) &&
                     (GET_TRAP_CHARGES(cond_ptr[k]) > 0)) {
                 num = number(1,100);
+		if(num < GET_SKILL(ch, SKILL_SEARCH) / 10)
                 if (!ch->skills.empty() && num < ch->skills[SKILL_SEARCH].learned/10)
                     if (cond_tot[k] > 1) {
                         print_ch(ch, "[%2d] ",Inventory_Num++);
@@ -1039,7 +1039,7 @@ void do_look(COMMAND_ARGS) {
                             bool show = true;
 
                             if(cmd == 449 && can_do(ch, SKILL_SPY, true)) {
-                                if(number(1, 100) < ch->skills[SKILL_SPY].learned)
+				if(number(1, 100) < GET_SKILL(ch, SKILL_SPY))
                                     show = false;
                                 else if(ch != tmp_char)
                                     LearnFromMistake(ch, SKILL_SPY, true);

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:17 $
-*  $Revision: 1.36.2.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:11 $
+*  $Revision: 1.37 $
 */
 
 #include "system.h"
@@ -181,3 +181,49 @@ int IsLevelOk(char_data* ch, obj_data* obj, bool quiet) {
 int default_ac(char_data* ch) {
     return 200;
 }
+
+int can_wear_pos(obj_data* obj,int pos) {
+    switch(pos) {
+    case WEAR_FINGER_R:
+    case WEAR_FINGER_L:
+        return CAN_WEAR(obj,ITEM_WEAR_FINGER);
+    case WEAR_NECK_1:
+    case WEAR_NECK_2:
+        return CAN_WEAR(obj,ITEM_WEAR_NECK);
+    case WEAR_BODY:
+        return CAN_WEAR(obj,ITEM_WEAR_BODY);
+    case WEAR_HEAD:
+        return CAN_WEAR(obj,ITEM_WEAR_HEAD);
+    case WEAR_LEGS:
+        return CAN_WEAR(obj,ITEM_WEAR_LEGS);
+    case WEAR_FEET:
+        return CAN_WEAR(obj,ITEM_WEAR_FEET);
+    case WEAR_HANDS:
+        return CAN_WEAR(obj,ITEM_WEAR_HANDS);
+    case WEAR_ARMS:
+        return CAN_WEAR(obj,ITEM_WEAR_ARMS);
+    case WEAR_BACK:
+        return CAN_WEAR(obj,ITEM_WEAR_BACK);
+    case WEAR_ABOUT:
+        return CAN_WEAR(obj,ITEM_WEAR_ABOUT);
+    case WEAR_WAISTE:
+        return CAN_WEAR(obj,ITEM_WEAR_WAISTE);
+    case WEAR_WRIST_R:
+    case WEAR_WRIST_L:
+        return CAN_WEAR(obj,ITEM_WEAR_WRIST);
+    case WEAR_ONHAND:
+        return CAN_WEAR(obj,ITEM_WEAR_ONHAND);
+    case WEAR_OFFHAND:
+        return CAN_WEAR(obj,ITEM_WEAR_OFFHAND);
+    case WEAR_EAR_R:
+    case WEAR_EAR_L:
+        return CAN_WEAR(obj,ITEM_WEAR_EAR);
+    case WEAR_EYES:
+        return CAN_WEAR(obj,ITEM_WEAR_EYE);
+    case WEAR_HOVER:
+        return CAN_WEAR(obj,ITEM_WEAR_HOVER);
+    default:
+        return FALSE;
+    }
+}
+

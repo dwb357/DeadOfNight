@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.48 $
 */
 #include "system.h"
 
@@ -68,7 +68,7 @@ void do_prayer (COMMAND_ARGS) {
         return;
     }
 
-    if ( ch->skills[SKILL_PRAYER].learned < dice (1,101) ) {
+    if (GET_SKILL(ch, SKILL_PRAYER) < dice (1,101) ) {
         send_to_char("You attempt to pray to your deity, but lose focus.\n\r",
                      ch);
         if(IS_PC(ch))

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:51 $
+*  $Revision: 1.36 $
 */
 #include "system.h"
 
@@ -42,7 +42,7 @@
 
 void do_bleed(COMMAND_ARGS) {
     // use the social if they don't have the skill
-    if(ch->skills.empty() || ch->skills[SKILL_BLEED].learned == 0) {
+    if(ch->skills.empty() || GET_SKILL(ch, SKILL_BLEED) == 0) {
         do_action(ch, argument, cmd);
         return;
     }
@@ -211,7 +211,7 @@ void do_shapeshift(COMMAND_ARGS) {
         return;
     }
 
-    if(number(1, 100) > ch->skills[SKILL_SHAPESHIFT].learned) {
+    if(number(1, 100) > GET_SKILL(ch, SKILL_SHAPESHIFT)) {
         send_to_char("You fail to change your form.\n\r", ch);
         LearnFromMistake(ch, SKILL_SHAPESHIFT, FALSE);
 

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:50 $
+*  $Revision: 1.39 $
 */
 
 #include "system.h"
@@ -58,7 +58,7 @@ void __debug_check(void* ptr, const char* file, int line)
 #endif
 
 #ifndef USING_VG
-#define DEBUG 2
+#define DEBUG 4
 #endif
 
 static int		mem_debug_level = 0;
@@ -68,7 +68,7 @@ static ring_log_t*	mem_log;
 #endif
 
 #define TAIL_MAGIC_CNT	3
-#define HEAD_MAGIC_CNT	2
+#define HEAD_MAGIC_CNT	1
 
 #define HEAD_MAGIC	0x4EAD4EAD
 #define TAIL_MAGIC	0xEA11EA11
@@ -94,6 +94,7 @@ public:
 class mem_head {
 public:
     unsigned long 	magic[HEAD_MAGIC_CNT];
+
 #if DEBUG >= 3
 #define PAD_SIZE 7
     mem_head*	next;
@@ -101,14 +102,15 @@ public:
     char		perm;
     char                pad[PAD_SIZE];
 #endif
-#if DEBUG >= 2
 
+#if DEBUG >= 2
     const char*		file;
     unsigned int 	line;
 #endif
 
     mem_tail* 		tail;
     unsigned long 	checksum;
+    unsigned long	size;
 };
 
 #if DEBUG >= 3
@@ -171,8 +173,8 @@ static void check_head(mem_head* head, const char* when,
 
         fprintf(stderr, "File: \"%s\"  Line: %d: %s: bad header checksum (0x%lx)\n",
                 file, line, when, (long) (head + 1));
-#if DEBUG >= 3
 
+#if DEBUG >= 3
         mem_head* block;
 
         for(block = alloc_head ; block ; block = block->next)
@@ -199,10 +201,10 @@ static void check_tail(mem_tail* tail, const char* when,
 
         fprintf(stderr, "File: \"%s\"  Line: %d: %s: freed block (0x%lx)\n",
                 file, line, when, (long) (tail->head + 1));
-#if DEBUG >= 2
 
-        fprintf(stderr, "Block freed at \"%s\": %d\n",
-                tail->head->file, tail->head->line);
+#if DEBUG >= 2
+        fprintf(stderr, "Block freed at \"%s\": %d: %ld bytes\n",
+                tail->head->file, tail->head->line, tail->head->size);
 #endif
 
         abort();
@@ -214,10 +216,10 @@ static void check_tail(mem_tail* tail, const char* when,
 
         fprintf(stderr, "File: \"%s\"  Line: %d: %s: bad trailer magic (0x%lx)\n",
                 file, line, when, (long) (tail->head + 1));
-#if DEBUG >= 2
 
-        fprintf(stderr, "Block allocated at \"%s\": %d\n",
-                tail->head->file, tail->head->line);
+#if DEBUG >= 2
+        fprintf(stderr, "Block allocated at \"%s\": %d %ld bytes\n",
+                tail->head->file, tail->head->line, tail->head->size);
 #endif
 
         abort();
@@ -269,6 +271,7 @@ void* __debug_calloc(size_t size, int count, const char* file, int line)
 
     set_magic(head->magic, HEAD_MAGIC_CNT, HEAD_MAGIC);
     head->tail = (mem_tail*) ((char*) (head + 1) + sz);
+    head->size = size * count;
     head->tail->head = head;
 
     set_magic(head->tail->magic, TAIL_MAGIC_CNT, TAIL_MAGIC);
@@ -545,12 +548,12 @@ int __mm_line(void* ptr)
 
 void* operator new(size_t size) 
 {
-    return __debug_calloc(1, size, __FILE__, __LINE__);
+    return __debug_calloc(size, 1, __FILE__, __LINE__);
 }
 
 void* operator new[](size_t size) 
 {
-    return __debug_calloc(1, size, __FILE__, __LINE__);
+    return __debug_calloc(size, 1, __FILE__, __LINE__);
 }
 
 void operator delete(void *p) 

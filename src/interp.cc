@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/12 09:32:50 $
+*  $Revision: 1.110 $
 */
 
 #include "system.h"
@@ -161,7 +161,9 @@ void hide_test(char_data *ch, int cmd) {
     /* special sneak protected command list */
     if (IS_AFFECTED(ch, AFF_SNEAK))
         for (const int* ptr = sneak_legal ; *ptr ; ++ptr)
-            if(*ptr == cmd && (!IS_PC(ch) || IS_IMMORTAL(ch) ? true : number(1,101) <= ch->skills[SKILL_SNEAK].learned))
+            if(*ptr == cmd &&
+	       (!IS_PC(ch) ||
+		IS_IMMORTAL(ch) ? true : number(1,101) <= GET_SKILL(ch, SKILL_SNEAK)))
                 return;
 
     for(const int* ptr = legal ; *ptr ; ++ptr)

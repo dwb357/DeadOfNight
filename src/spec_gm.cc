@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
- *  $Author$
- *  $Date$
- *  $Revision$
+ *  $Author: smith $
+ *  $Date: 2002/10/12 09:32:52 $
+ *  $Revision: 1.45 $
  */
 
 #include "system.h"
@@ -168,7 +168,7 @@ void ShowPracs(char_data* ch, int max, int clss) {
         if(spell->CanLearn(ch))
             print_ch(ch,"[%d] %s (%s)\n\r",
                      spell->min_level[clss], (const char*) spell->name,
-                     how_good(ch->skills[spell->skill].learned));
+                     how_good(GET_SKILL(ch, spell->skill)));
     }
 }
 
@@ -204,7 +204,7 @@ void PracSpell(char_data* ch, int max, int clss, char* arg) {
     /* Certain skills and spells may only be learned in the guild */
     max = SkillCap(ch, number);
 
-    if(ch->skills[number].learned >= max) {
+    if(GET_SKILL(ch, number) >= max) {
         send_to_char("I can teach you no more, you are as learned as can be.\n\r", ch);
         return;
     }
@@ -212,10 +212,10 @@ void PracSpell(char_data* ch, int max, int clss, char* arg) {
     send_to_char("You practice a while...\n\r", ch);
     ch->spells_to_learn--;
 
-    percent = ch->skills[number].learned + int_app[GET_INT(ch)].learn;
-    ch->skills[number].learned = min(max, percent);
+    percent = GET_SKILL(ch, number) + int_app[GET_INT(ch)].learn;
+    SET_SKILL(ch, number, min(max, percent));
 
-    if (ch->skills[number].learned >= max)
+    if (GET_SKILL(ch, number) >= max)
         send_to_char("You are now learned in this area.\n\r", ch);
 }
 
@@ -419,7 +419,7 @@ void do_practice(COMMAND_ARGS) {
         if(GET_LEVEL(ch, clss))
             sb.printf("[%2d]   %-20s (%s)\n\r",
                       spell->min_level[clss], (const char*) spell->name,
-                      how_good(ch->skills[spell->skill].learned));
+                      how_good(GET_SKILL(ch, spell->skill)));
         else
             sb.printf("[%2d]   %-20s\n\r",
                       spell->min_level[clss], (const char*) spell->name);

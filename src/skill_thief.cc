@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: smith $
+*  $Date: 2002/10/13 01:09:22 $
+*  $Revision: 1.59 $
 */
 #include "system.h"
 
@@ -294,7 +294,7 @@ void do_backstab(COMMAND_ARGS) {
 
     if ((cmd != 376) ||
             !NewSkillSave(ch, victim, SKILL_CIRCLE,2 - victim->attackers, 0)) {
-        if (!ch->skills.empty() && ch->skills[SKILL_BACKSTAB].learned &&
+        if (!ch->skills.empty() && GET_SKILL(ch, SKILL_BACKSTAB) &&
                 (!AWAKE(victim) || !NewSkillSave(ch,victim,SKILL_BACKSTAB,mods,0))) {
             use_move(ch, 10);
             hit(ch,victim,SKILL_BACKSTAB);
@@ -370,7 +370,7 @@ void do_throw(COMMAND_ARGS) {
     }
 
     obj_from_char(obj);
-    if (number(1,101) < ch->skills[SKILL_THROW].learned) {
+    if (number(1,101) < GET_SKILL(ch, SKILL_THROW)) {
         act("You throw $p!",FALSE,ch,obj,0,TO_CHAR);
         act("$n throws $p!",TRUE,ch,obj,0,TO_ROOM);
         throw_weapon(obj,dr,targ,ch, SKILL_THROW);
@@ -412,7 +412,7 @@ void do_pick(COMMAND_ARGS) {
             send_to_char("Oho! This thing is NOT locked!\n\r", ch);
         else if (IS_SET(obj->value[1], CONT_PICKPROOF))
             send_to_char("It resists your attempts at picking it.\n\r", ch);
-        else if (percent > ch->skills[SKILL_PICK_LOCK].learned) {
+        else if (percent > GET_SKILL(ch, SKILL_PICK_LOCK)) {
             send_to_char("You fail.\n\r", ch);
             LearnFromMistake(ch, SKILL_PICK_LOCK, false);
             charge_mana(ch, SKILL_PICK_LOCK, false);
@@ -434,7 +434,7 @@ void do_pick(COMMAND_ARGS) {
             send_to_char("Oh.. it wasn't locked at all.\n\r", ch);
         else if (IS_SET(exitp->exit_info, EX_PICKPROOF))
             send_to_char("You seem to be unable to pick this lock.\n\r", ch);
-        else if (percent > ch->skills[SKILL_PICK_LOCK].learned) {
+        else if (percent > GET_SKILL(ch, SKILL_PICK_LOCK)) {
             send_to_char("You fail.\n\r", ch);
             LearnFromMistake(ch, SKILL_PICK_LOCK, false);
             charge_mana(ch, SKILL_PICK_LOCK, false);
@@ -677,7 +677,7 @@ void do_hide(COMMAND_ARGS) {
 
     WAIT_STATE(ch, PULSE_VIOLENCE*2);
     act("You try to conceal yourself as best as possible...",TRUE,ch,0,0,TO_CHAR);
-    if (number(1,101) <= (ch->skills[SKILL_HIDE].learned - mod))
+    if (number(1,101) <= (GET_SKILL(ch, SKILL_HIDE) - mod))
         SET_BIT(ch->affected_by, AFF_HIDE);
     else
 	LearnFromMistake(ch, SKILL_HIDE, TRUE);
@@ -709,7 +709,7 @@ void do_sneak(COMMAND_ARGS) {
     WAIT_STATE(ch, PULSE_VIOLENCE*2);
 
     act("You try to move as silently as possible...",TRUE,ch,0,0,TO_CHAR);
-    if (number(1,101) <= (ch->skills[SKILL_SNEAK].learned - mod))
+    if (number(1,101) <= (GET_SKILL(ch, SKILL_SNEAK) - mod))
         SET_BIT(ch->affected_by, AFF_SNEAK);
     else
 	LearnFromMistake(ch, SKILL_SNEAK, TRUE);
@@ -736,7 +736,7 @@ void do_search(COMMAND_ARGS) {
         chance = 200;
     else {
         chance = ((50 + GET_MAX_LEVEL(ch)) *
-                  ch->skills[SKILL_SEARCH].learned / 100);
+                  GET_SKILL(ch, SKILL_SEARCH) / 100);
         chance += dex_app_skill[GET_DEX(ch)].traps;
     }
 
@@ -863,7 +863,7 @@ void do_appraise(COMMAND_ARGS) {
         send_to_char("Appraise what?\n\r", ch);
     else if(!(it = get_obj_vis_accessible(ch, item)))
         send_to_char("You can't seem to find it.\n\r", ch);
-    else if((diff = ch->skills[SKILL_APPRAISE].learned - number(1, 100)) > 0) {				// success
+    else if((diff = GET_SKILL(ch, SKILL_APPRAISE) - number(1, 100)) > 0) {				// success
         print_ch(ch, "You'd guess it's value at %d coins.\n\r",
                  it->cost * 100 / (98 + number(1, 3)));
     } else {				// failure
@@ -898,7 +898,7 @@ void do_climb(COMMAND_ARGS) {
         send_to_char("Why don't you just walk through?\n\r", ch);
     else if(!IS_SET(exit->exit_info, EX_CLIMB))
         send_to_char("You see no way to scale that.\n\r", ch);
-    else if(number(1, 100) >= ch->skills[SKILL_CLIMB].learned) {
+    else if(number(1, 100) >= GET_SKILL(ch, SKILL_CLIMB)) {
         send_to_char("You fail in your attempt.\n\r", ch);
         LearnFromMistake(ch, SKILL_CLIMB, false);
     } else if(!(dest = real_roomp(exit->to_room))) {
@@ -1052,7 +1052,7 @@ void do_palm(COMMAND_ARGS) {
         return;
     }
 
-    if(!(succ = (number(1, 100) < ch->skills[SKILL_SLEIGHT].learned))) {
+    if(!(succ = (number(1, 100) < GET_SKILL(ch, SKILL_SLEIGHT)))) {
         LearnFromMistake(ch, SKILL_SLEIGHT, TRUE);
         // failed palm unhides you
         unhide(ch);
@@ -1086,7 +1086,7 @@ void do_place(COMMAND_ARGS) {
         return;
     }
 
-    succ = number(1, 100) < ch->skills[SKILL_SLEIGHT].learned;
+    succ = number(1, 100) < GET_SKILL(ch, SKILL_SLEIGHT);
 
     if(*arg2)			// place <object> <dest>
     {
