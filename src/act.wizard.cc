@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: egreen $
-*  $Date: 1996/05/24 04:40:54 $
-*  $Revision: 1.73 $
+*  $Date: 1996/05/28 03:20:31 $
+*  $Revision: 1.74 $
 ************************************************************************* */
 
 #include "config.h"
@@ -58,6 +58,7 @@
 #include "weather.h"
 #include "vnum.h"
 #include "process.h"
+#include "actor.h"
 
 #ifdef __cplusplus
 extern "C"
@@ -2875,106 +2876,135 @@ void purge_char(struct char_data* vict);
 /* clean a room of all mobiles and objects */
 void do_purge(struct char_data *ch, char *argument, int cmd)
 {
-  struct char_data *vict = NULL, *next_v;
-  struct obj_data *obj, *next_o;
-  char name[MAX_INPUT_LENGTH];
+    struct char_data *vict = NULL, *next_v;
+    struct obj_data *obj, *next_o;
+    char name[MAX_INPUT_LENGTH];
   
-  if (IS_NPC(ch))
-    return;
+    if (IS_NPC(ch))
+	return;
   
-  only_argument(argument, name);
+    only_argument(argument, name);
   
-  if (*name) {  /* argument supplied. destroy single object or char */
-      if ((vict = get_char_room_vis(ch, name)) != 0)
-      {
-        if (!IS_NPC(vict) && (!CAN_SEE(ch,vict)))  {
-          send_to_char("I don't see that here.\n\r", ch);
-          return;
-        }
-	if (IS_PC(vict) && (GET_TRUST(ch)<GET_TRUST(vict)))
+    if (*name) 		/* argument supplied. destroy single object or char */
+    {
+	if ((vict = get_char_room_vis(ch, name)) != 0)
 	{
-	  send_to_char("I'm sorry, Dave.  I can't let you do that.\n\r", ch);
-	  return;
-	}
+	    if (!IS_NPC(vict) && (!CAN_SEE(ch,vict)))  
+	    {
+		send_to_char("I don't see that here.\n\r", ch);
+		return;
+	    }
+	    if (IS_PC(vict) && (GET_TRUST(ch)<GET_TRUST(vict)))
+	    {
+		send_to_char("I'm sorry, Dave.  I can't let you do that.\n\r", ch);
+		return;
+	    }
 
-        if (cmd==349) {  /* chomp */
-          act("$n chomps you!",FALSE,ch,0,vict,TO_VICT);
-          act("$n chomps $N whole!",
-              FALSE,ch,0,vict,TO_NOTVICT);
-        } else {
-          act("$n disintegrates you! Ahhhh your molecules are ripping apart!",
-              FALSE, ch, 0, vict, TO_VICT);	
-	  act("$n disintegrates $N.", FALSE, ch, 0, vict, TO_NOTVICT);
-        }
-	purge_char(vict);
-      }
-      else if((obj = get_obj_in_list_vis(ch, name,
-					 real_roomp(ch->in_room)->contents)) != 0)
-      {
-        if(!cmd==349)
-	  act("$n destroys $p.", FALSE, ch, obj, 0, TO_ROOM);
-	else
-	  act("$n chomps $p.  BURP!", FALSE, ch, obj, 0, TO_ROOM);
-	extract_obj(obj);
-      } else	{
-	argument = one_argument(argument, name);
-	if (0==str_cmp("room", name)) {
-	  int	range[2];
-	  if (GET_TRUST(ch)<TRUST_IMP) {
-	    send_to_char("I'm sorry, Dave.  I can't let you do that.\n\r", ch);
-	    return;
-	  }
-	  argument = one_argument(argument,name);
-	  if (!isdigit(*name)) {
-	    send_to_char("purge room start [end]\n\r",ch);
-	    return;
-	  }
-	  range[0] = atoi(name);
-	  argument = one_argument(argument,name);
-	  if (isdigit(*name))
-	    range[1] = atoi(name);
-	  else
-	    range[1] = range[0];
+	    if (cmd==349)
+	    {	/* chomp */
+		act("$n chomps you!",FALSE,ch,0,vict,TO_VICT);
+		act("$n chomps $N whole!",
+		    FALSE,ch,0,vict,TO_NOTVICT);
+	    }
+	    else
+	    {
+		act("$n disintegrates you! Ahhhh your molecules are ripping apart!",
+		    FALSE, ch, 0, vict, TO_VICT);	
+		act("$n disintegrates $N.", FALSE, ch, 0, vict, TO_NOTVICT);
+	    }
+	    purge_char(vict);
+	}
+	else if((obj = get_obj_in_list_vis(ch, name,
+					   real_roomp(ch->in_room)->contents)) != 0)
+	{
+	    if(!cmd==349)
+		act("$n destroys $p.", FALSE, ch, obj, 0, TO_ROOM);
+	    else
+		act("$n chomps $p.  BURP!", FALSE, ch, obj, 0, TO_ROOM);
+	    extract_obj(obj);
+	}
+	else	
+	{
+	    argument = one_argument(argument, name);
+	    if (0==str_cmp("room", name)) 
+	    {
+		int	range[2];
+		if (GET_TRUST(ch)<TRUST_IMP) 
+		{
+		    send_to_char("I'm sorry, Dave.  I can't let you do that.\n\r", ch);
+		    return;
+		}
+		argument = one_argument(argument,name);
+		if (!isdigit(*name)) 
+		{
+		    send_to_char("purge room start [end]\n\r",ch);
+		    return;
+		}
+		range[0] = atoi(name);
+		argument = one_argument(argument,name);
+		if (isdigit(*name))
+		    range[1] = atoi(name);
+		else
+		    range[1] = range[0];
 	  
-	  if (range[0]==0 || range[1]==0) {
-	    send_to_char("usage: purge room start [end]\n\r", ch);
-	    return;
-	  }
-	  room_iterate((room_iterate_func) purge_one_room, range);
-	} else {
-	  send_to_char("I don't see that here.\n\r", ch);
-	  return;
+		if (range[0]==0 || range[1]==0) 
+		{
+		    send_to_char("usage: purge room start [end]\n\r", ch);
+		    return;
+		}
+		room_iterate((room_iterate_func) purge_one_room, range);
+	    } 
+	    else 
+	    {
+		send_to_char("I don't see that here.\n\r", ch);
+		return;
+	    }
 	}
-      }
 
-      if(ch != vict)
-	send_to_char("Ok.\n\r", ch);
-    }  else {   /* no argument. clean out the room */
-      if (GET_TRUST(ch) < TRUST_DEMIGOD)
-	return;
-      if (IS_NPC(ch))	{
-	send_to_char("You would only kill yourself..\n\r", ch);
-	return;
-      }
-      
-      if(cmd!=349)
-        act("Thousands of tiny scrubbing bubbles fill the room!\n\r", 
-	    FALSE, ch, 0, 0, TO_ROOM);
-      else
-        act("$n purges the room.\n\r",
-            FALSE, ch, 0, 0, TO_ROOM);
-      send_to_room("The world is cleaner.\n\r", ch->in_room);
+	if(ch != vict)
+	    send_to_char("Ok.\n\r", ch);
+    } 
+    else			/* no argument. clean out the room */
+    {
+	if (GET_TRUST(ch) < TRUST_DEMIGOD)
+	    return;
 
-      for (vict = real_roomp(ch->in_room)->people; vict; vict = next_v) {
-	next_v = vict->next_in_room;
-	if(!IS_PC(vict))
-	  purge_char(vict);
-      }
+	if (IS_NPC(ch))	
+	{
+	    send_to_char("You would only kill yourself..\n\r", ch);
+	    return;
+	}
       
-      for (obj = real_roomp(ch->in_room)->contents; obj; obj = next_o) {
-	next_o = obj->next_content;
-	extract_obj(obj);
-      }
+	if(cmd!=349)
+	    act("Thousands of tiny scrubbing bubbles fill the room!\n\r", 
+		FALSE, ch, 0, 0, TO_ROOM);
+	else
+	    act("$n purges the room.\n\r",
+		FALSE, ch, 0, 0, TO_ROOM);
+
+	for (vict = real_roomp(ch->in_room)->people; vict; vict = next_v) 
+	{
+	    next_v = vict->next_in_room;
+	    if(!IS_PC(vict))
+	    {
+		BEGIN_ACTOR(vict)
+		{
+		    purge_char(vict);
+		}
+		ACTOR_FAILED
+		{
+		}
+		END_ACTOR;
+	    }
+	}
+      
+	for (obj = real_roomp(ch->in_room)->contents; obj; obj = next_o) 
+	{
+	    next_o = obj->next_content;
+	    extract_obj(obj);
+	}
+
+	send_to_room("The world is cleaner.\n\r", ch->in_room);
     }
 }
 

@@ -3,9 +3,9 @@
  *  Usage : Interpreter of spells                                          *
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
-*  $Author: egreen $
-*  $Date: 1996/04/19 05:47:12 $
-*  $Revision: 1.17 $
+*  $Author: dwb $
+*  $Date: 1996/05/20 07:10:13 $
+*  $Revision: 1.18 $
  ************************************************************************* */
 
 #include "config.h"
@@ -270,45 +270,51 @@ bool circle_follow(struct char_data *ch, struct char_data *victim)
 /* This will NOT do if a character quits/dies!!          */
 void stop_follower(struct char_data *ch, char* args, int cmd)
 {
-  struct follow_type *j, *k;
+    struct follow_type *j, *k;
 
-  if (!ch->master) return;
+    if (!ch->master) return;
 
-  if (IS_AFFECTED(ch, AFF_CHARM)) {
-    act("You no longer follow $N!", FALSE, ch, 0, ch->master, TO_CHAR);
-    act("$n no longer follows $N!", FALSE, ch, 0, ch->master, TO_ROOM);
-    act("$n no longer follows you!", FALSE, ch, 0, ch->master, TO_VICT);
+    if (IS_AFFECTED(ch, AFF_CHARM)) {
+	act("You no longer follow $N!", FALSE, ch, 0, ch->master, TO_CHAR);
+	act("$n no longer follows $N!", FALSE, ch, 0, ch->master, TO_ROOM);
+	act("$n no longer follows you!", FALSE, ch, 0, ch->master, TO_VICT);
 
-    bit_affect_from_char(ch, AFF_CHARM);
-  }
-  else
-  {
-    act("You stop following $N.", FALSE, ch, 0, ch->master, TO_CHAR);
-    if (!IS_SET(ch->flags,PLR_STEALTH)) {
-      act("$n stops following $N.", FALSE, ch, 0, ch->master, TO_NOTVICT);
-      act("$n stops following you.", FALSE, ch, 0, ch->master, TO_VICT);
+	bit_affect_from_char(ch, AFF_CHARM);
     }
-  }
-  
-  if (ch->master->followers->follower == ch) { /* Head of follower-list? */
-    k = ch->master->followers;
-    ch->master->followers = k->next;
-    FREE(k);
-  } else { /* locate follower who is not head of list */
-    
-    for(k = ch->master->followers; k->next && k->next->follower!=ch; 
-	k=k->next)  
-      ;
-    
-    if (k->next) {
-      j = k->next;
-      k->next = j->next;
-      FREE(j);
+    else
+    {
+	act("You stop following $N.", FALSE, ch, 0, ch->master, TO_CHAR);
+	if (!IS_SET(ch->flags,PLR_STEALTH)) {
+	    act("$n stops following $N.", 
+		FALSE, ch, 0, ch->master, TO_NOTVICT);
+	    act("$n stops following you.",
+		FALSE, ch, 0, ch->master, TO_VICT);
+	}
     }
-  }
   
-  ch->master = 0;
-  REMOVE_BIT(ch->affected_by, AFF_CHARM | AFF_GROUP);
+    if (ch->master->followers->follower == ch) 
+    { /* Head of follower-list? */
+	k = ch->master->followers;
+	ch->master->followers = k->next;
+	FREE(k);
+    }
+    else
+    {			/* locate follower who is not head of list */
+	for(k = ch->master->followers; k->next && k->next->follower!=ch; 
+	    k=k->next)  
+	    ;
+    
+	if (k->next) {
+	    j = k->next;
+	    k->next = j->next;
+	    FREE(j);
+	}
+    }
+  
+    ch->master = 0;
+    REMOVE_BIT(ch->affected_by, AFF_CHARM | AFF_GROUP);
+
+    OccurToMob(ch, ch->master, occurAbandon, 0, NULL);
 }
 
 

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/04/19 20:01:29 $
-*  $Revision: 1.41 $
+*  $Date: 1996/06/04 06:56:21 $
+*  $Revision: 1.42 $
 */
 
 #include "config.h"
@@ -3777,20 +3777,27 @@ int sugar_plum(struct char_data* targ, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     struct room_data*	rp;
+    struct char_data*	bard;
+    
+    switch(type)
+    {
+    case occurEnter:
+	if(!ch && (rp = real_roomp(targ->in_room)) != 0)
+	    rp->light += 100;
+	break;
 
-    if(!ch)
-	switch(type)
-	{
-	case occurEnter:
-	    if((rp = real_roomp(targ->in_room)) != 0)
-		rp->light += 100;
-	    break;
+    case occurLeft:
+	if(!ch && (rp = real_roomp(targ->in_room)) != 0)
+	    rp->light -= 100;
+	break;
 
-	case occurLeft:
-	    if((rp = real_roomp(targ->in_room)) != 0)
-		rp->light -= 100;
-	    break;
-	}
+    case occurAbandon:
+	act("$n feels lost and alone and goes home.",
+	    TRUE, targ, NULL, NULL, TO_ROOM);
+	send_to_char("Abandoned, you go home.\n", targ);
+	extract_char(targ);
+	return true;
+    }
 
     return FALSE;
 }
