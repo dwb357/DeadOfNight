@@ -587,6 +587,10 @@ have a brew and a fine meal.  The stairs in the corner would seem to
 promise available beds as well.
 ~
 0 524808 0
+D2
+~
+~
+0 0 7651
 D3
 ~
 ~
@@ -779,6 +783,243 @@ D0
 ~
 ~
 0 0 7649
+S
+#7651
+Brightly Lit Corridor~
+You step into a well lit corridor.  The light seems to eminate from the
+very air, creating no shadows, or bright spots in the corridor.  The
+walls are made of stone, expertly fitted such that no mortar, or cracks
+can be seen between the stones.  There are heavy oak doors to the east
+and west, each with an emblem engraved upon it.  The corridor continues
+to the south, and a heavy oak door separates you from the tavern to the
+north.
+~
+0 584 0
+D0
+~
+A heavy oak door~
+1 0 7638
+D1
+~
+A heavy oak door~
+7 7631 7652
+D2
+~
+~
+0 0 7654
+D3
+~
+A heavy oak door~
+7 7632 7653
+E
+emblem~
+You see a circle, with wavy rays radiating outward in all directions.
+~
+S
+#7652
+Apollyon's Room~
+This room is outfitted with only the bare necessities of a seasoned
+adventurer.  A small cot lies in the southeast corner, with a small table
+and a chest at its foot.  The floor is polished oak, cut evenly such that
+each slat is identical.  The plain white walls are void, save two
+paintings, which hang directly across from the door to the west.  Oddly
+enough, there are no windows in the room.
+~
+0 584 0
+D3
+~
+A heavy oak door~
+7 7631 7651
+E
+table~
+This small table is carved from a single piece of maple.  Upon it, is
+only a small oil lamp.
+~
+E
+chest footlocker~
+This redwood chest is covered with ornate carvings.  A small golden clasp
+holds it shut.  There is no keyhole, however, you cannot seem to open it.
+~
+E
+pictures paintings~
+These two paintings are of former Solarian leader, Jaymes, and current
+leader, Stormy.
+~
+P
+rent_house
+S
+#7653
+Dannar's Room~
+You stand in a very cluttered room.  A shelf rests against the south
+wall.  You would guess that its primary purpose is to hold the books that
+lay scattered about the room, but it is currently empty, save two books
+which lie on their sides.  The desk and chair are draped with open books,
+writing utensils, and papers with bits of obscure writing upon them.  The
+The table and chair to the north have been cleared, apparently by the
+owner sweeping the clutter onto the floor.  Beside the table is a bed,
+with rumpled linens and an open chest at its foot.  The only clear space
+in this room is taken up by an altar, and a picture above it.
+~
+0 584 0
+D1
+~
+A heavy oak door~
+7 7632 7651
+E
+chest~
+You see an open oak chest.  Clothes erupt from its interior, spilling
+over the sides, onto the floor.
+~
+E
+altar~
+This altar has the same stylized emblem of the son that is on the door
+into this room.
+~
+E
+picture~
+Dannar himself looks at you from a mahogony frame.
+~
+P
+rent_house
+S
+#7654
+Brightly Lit Corridor~
+You step into a well lit corridor.  The light seems to eminate from the
+very air, leaving no shadows or bright spots in the corridor.  The walls
+are made of cut stone, expertly fitted such that no mortar or cracks can
+be seen.  There are heavy oak doors to the east and west, each with an
+emblem engraved upon it.  The corridor continues to the north and south.
+~
+0 584 0
+D0
+~
+~
+0 0 7651
+D1
+~
+A heavy wooden door~
+7 7634 7656
+D2
+~
+~
+0 0 7657
+D3
+~
+A heavy wooden door~
+7 7633 7655
+E
+emblem~
+You see a circle, with wavy rays eminating in all directions.~
+S
+#7655
+Kelemvor's Room~
+The first thing you notice when you enter this room is a large magical
+contraption that lurks against the west wall.  A bed with a trunk at its
+foot lies against the northern wall.  Along the southern wall, a desk,
+with a chair rests.  Shelves filled with magical tomes line the wall
+beside the desk.  Above the door to the east, the head of a green dragon
+has been mounted.
+~
+0 584 0
+D1
+~
+A heavy oak door~
+7 7633 7654
+E
+device wurlitzer~
+This device is about 4 feet in height, with a rounded top.  Lights of
+different colors flash at you from its front and sides.  Small air
+bubbles move through a tube that arches over the devices front.  The
+front is lined with several buttons.
+~
+E
+dragon head~
+This beasts head is frozen in a snarl of anger.  The open mouth clearly
+displays the huge, terrible teeth.  Green scales contrast with red eyes,
+which seem to be watching your every move.
+~
+P
+rent_house
+S
+#7656
+Alchemy's Room~
+A neatly made bed is against the north wall, with a trunk at its foot.  A
+closed oak wardrobe is at the head of the bed.  A heavy cloth curtain
+divides the room.  A desk with some neatly stacked papers and an ink well
+and a feathered pen is across from the door.  Beside the desk is
+shelving, with several religious texts.  A young lady sits at the desk,
+devoutly studying some writings on parchment.  A large sword is mounted
+atop the desk.
+~
+0 584 0
+D3
+~
+A heavy oak door~
+7 7634 7654
+E
+curtain~
+You sweep the curtain aside, to reveal an altar with a rug beside it. 
+The altar has the same stylized emblem as is on the door into the room. 
+You see a keyhole at the base, but no key in evidence.  The rug looks
+comfortable for kneeling on.
+~
+E
+lady~
+Although her back is facing you, you note that her long,
+strawberry-blonde hair is most attractive as it cascades in soft curls
+down her back.
+~
+E
+sword
+~
+This bright symbol of militant faith has been polished to a high shine. 
+Holy symbols have been engraved upon it.
+~
+P
+rent_house
+S
+#7657
+Brightly Lit Corridor~
+You step into a well lit corridor.  The light seems to eminate from the
+very air, creating no shadows, or bright spots in the corridor.  The
+walls are made of cut stone, expertly fitted to show no cracks, or
+mortar.  There is a heavy oak door to the south, an emblem engraved on
+it.
+~
+0 584 0
+D0
+~
+~
+0 0 7654
+D2
+~
+A heavy oak door~
+7 7635 7658
+E
+emblem~
+You see a circle, with wavy rays radiating in all directions.
+~
+S
+#7658
+Stormy's Room~
+This room is very spartan and utilitarian.  A neatly made cot, with spare
+linens stored underneath, rests against the east wall.  A large oak
+wardrobe sits beside the cot.  A table and chair made of a cherry wood
+rests against the east wall.  The only decoration in this room is a wire
+and steel manaquin standing guard beside the door.
+~
+0 584 0
+D0
+~
+A heavy oak door~
+7 7635 7657
+E
+wardrobe~
+You open the wardrobe to see articles of clothing and armor hung in a
+precise array inside.
+~
+P
+rent_house
 S
 #MOBILES
 #7600
@@ -1410,6 +1651,50 @@ a long wooden staff has been left here.
 10 5000 1000
 L
 25
+#7631
+key apollyon apartment~
+Apollyon's Key~
+This is the key to Apollyon's apartment.~
+use~
+18 0 1 0
+0 0 0 0
+10 200000 1
+#7632
+key dannar apartment~
+Dannar's Key~
+This is the key to Dannar's apartment.
+~
+use~
+18 0 1 0
+0 0 0 0
+10 200000 1
+#7633
+key kelemvor apartment~
+Kelemvor's Key~
+This is the key to Kelemvor's apartment.
+~
+use~
+18 0 1 0
+0 0 0 0
+10 200000 1
+#7634
+key Alchemy apartment~
+Alchemy's Key~
+This is the key to Alchemy's aparment.
+~
+use~
+18 0 1 0
+0 0 0 0
+10 200000 1
+#7635
+key stormy apartment~
+Stormy's Key~
+This is the key to Stormy's apartment.
+~
+use~
+18 0 1 0
+0 0 0 0
+10 200000 1
 #ZONE
 #1
 Clan Halls~
