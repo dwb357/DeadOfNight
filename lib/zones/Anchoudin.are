@@ -607,7 +607,7 @@ any man.
 ~
 99 603979952 1000 A 6
 67 -20 -20 67d8+3144 7d8+36
-80000 0
+20000 0
 6 6 4 0 262144 0
 P
 generic_cleric
@@ -840,7 +840,7 @@ ring looks like it could fit around your neck.
 ~
 4194406 67109048 1000 A 7
 85 -20 -20 85d8+5112 9d8+45
--1 75000 0 27
+-1 15000 0 27
 7 7 3 34 262912 144
 P
 generic_paladin
