@@ -1458,12 +1458,14 @@ bool char_data::is_modified(void) const
 
 void char_data::set_modified(void)
 {
-    send_to_char("Triggering autosave\n\r", this);
-
-    modified = true;
 
     if(find(gSaveList.begin(), gSaveList.end(), Ident()) == gSaveList.end())
+    {
+	send_to_char("Triggering autosave\n\r", this);
 	gSaveList.push_back(SaveRequest(Ident()));
+    }
+    else
+	send_to_char("Retriggering autosave\n\r", this);
 }
 
 void char_data::clr_modified(void)
