@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/04/23 01:31:28 $
-*  $Revision: 1.118 $
+*  $Author: dwb $
+*  $Date: 2001/04/25 18:43:35 $
+*  $Revision: 1.119 $
  */
 
 
@@ -1361,7 +1361,7 @@ void kill_object_map(object_map* map)
 
 int map_add_object(object_map* map, obj_data* obj)
 {
-    int		index = map->size();
+    int		index = map->size()+1;
 
     (*map)[index] = obj;
 
