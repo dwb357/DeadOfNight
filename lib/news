@@ -1,5 +1,10 @@
 			  Dead of Night News
-			  Updated: 5/15/2002
+			  Updated: 6/12/2002
+
+Changes as of 6/12/02
+1)  The duration of Consecrate is now limited.
+2)  Numerous internal changes to apply affects to rooms and objects
+    instead of just characters/mobiles.
 
 Changes as of 5/15/02
 1)  Conjure elemental no longer requires the stone to be held.
