@@ -14,6 +14,7 @@ struct craft_stage
     char*		fail_to_room;
     char*		succ_to_char;
     char*		succ_to_room;
+    int			hide;
 };
 
 class craft_event : public event_t

@@ -53,7 +53,7 @@ void craft_event::process(int now)
 	    if(stage->succ_to_char)
 		send_to_char(stage->succ_to_char, ch);
 	    if(stage->succ_to_room)
-		act(stage->succ_to_room, TRUE, ch, 0, 0, TO_ROOM);
+		act(stage->succ_to_room, stage->hide, ch, 0, 0, TO_ROOM);
 
 	    stage = ++m_stage; // next stage
 	    
@@ -69,7 +69,7 @@ void craft_event::process(int now)
 	    if(stage->fail_to_char)
 		send_to_char(stage->fail_to_char, ch);
 	    if(stage->fail_to_room)
-		act(stage->fail_to_room, TRUE, ch, 0, 0, TO_ROOM);
+		act(stage->fail_to_room, stage->hide, ch, 0, 0, TO_ROOM);
 	    complete(FALSE);
 	    delete this;
 	    return;
@@ -97,7 +97,7 @@ void craft_event::requeue(void)
     if(m_stage->start_to_char)
 	send_to_char(m_stage->start_to_char, ch);
     if(m_stage->start_to_room)
-	act(m_stage->start_to_room, TRUE, ch, 0, 0, TO_ROOM);
+	act(m_stage->start_to_room, m_stage->hide, ch, 0, 0, TO_ROOM);
     
     WAIT_STATE(ch, m_stage->duration + 1);
     SET_BIT(ch->mob_act, ACT_IMMOBILE);
@@ -187,7 +187,9 @@ craft_stage	fletchery::stages[] =
 	"$n grunts and places $s hands on $s hips in exasperation.",
 
 	"You find an acceptable branch and begin crafting your arrow.\n\r",
-	"$n picks a long, slender branch and begins crafting $s arrow."
+	"$n picks a long, slender branch and begins crafting $s arrow.",
+
+	TRUE
     },
     {
 	PULSE_VIOLENCE,		SKILL_FLETCHERY,	10,
@@ -199,7 +201,9 @@ craft_stage	fletchery::stages[] =
 	"$n breaks the shaft, and throws the broken stick to the ground.",
 
 	"You craft a fine arrow.\n\r",
-	"$n smoothes the feathers and inspects $s newly made arrow."
+	"$n smoothes the feathers and inspects $s newly made arrow.",
+
+	TRUE
     },
     {
 	0,			0,			0
@@ -291,7 +295,9 @@ craft_stage	bowyery::stages[] =
 	"$n stomps around in disgust.",
 
 	"You carefully look around and pick out an appropriate limb.\n\r",
-	"$n carefully cuts a long limb from its trunk."
+	"$n carefully cuts a long limb from its trunk.",
+
+	TRUE
     },
 
     {
@@ -304,7 +310,9 @@ craft_stage	bowyery::stages[] =
 	"$n gasps in suprise as the limb suddenly shatters!",
 	    
 	"You slowly bend the limb into the proper shape.\n\r",
-	"$n smiles broadly as they bend the limb into the proper shape."
+	"$n smiles broadly as they bend the limb into the proper shape.",
+	
+	TRUE
     },
       
     {
@@ -317,7 +325,9 @@ craft_stage	bowyery::stages[] =
 	"The string suddenly snaps and the bow is ruined!",
 
 	"You carefully string the bow and admire your craftsmanship!\n\r",
-	"$n slowly runs $s hands over the bow, feeling its quality."
+	"$n slowly runs $s hands over the bow, feeling its quality.",
+
+	TRUE
     },
     {
 	0,			0,			0
@@ -389,7 +399,9 @@ craft_stage	instrument::stages[] =
 	"$n grunts and places $s hands on $s hips in exasperation.",
 
 	"You find an acceptable branch and begin crafting your arrow.\n\r",
-	"$n picks a long, slender branch and begins crafting $s arrow."
+	"$n picks a long, slender branch and begins crafting $s arrow.",
+
+	TRUE
     },
     {
 	PULSE_VIOLENCE,		SKILL_INSTRUMENT,	10,
@@ -401,7 +413,9 @@ craft_stage	instrument::stages[] =
 	"$n breaks the shaft, and throws the broken stick to the ground.",
 
 	"You craft a fine arrow.\n\r",
-	"$n smoothes the feathers and inspects $s newly made arrow."
+	"$n smoothes the feathers and inspects $s newly made arrow.",
+
+	TRUE
     },
     {
 	0,			0,			0

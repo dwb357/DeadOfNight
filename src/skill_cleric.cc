@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1999/01/13 23:01:31 $
-*  $Revision: 1.25 $
+*  $Date: 1999/01/27 01:45:09 $
+*  $Revision: 1.26 $
 */
 #include "config.h"
 
@@ -103,7 +103,9 @@ static craft_stage consecrate_stages[] =
 	"$n lights some sweet incense and moves about the room.",
 
 	"The spirits just don't seem to be with you today.\n\r",
-	"$n sighs unhappily and looks around."
+	"$n sighs unhappily and looks around.",
+
+	FALSE
 	},
     
     {
@@ -113,7 +115,9 @@ static craft_stage consecrate_stages[] =
 	"$n settles into deep prayer.",
 
 	"Concentrate!  You've got to concentrate better.\n\r",
-	"$n sighs unhappily and looks around."
+	"$n sighs unhappily and looks around.",
+
+	FALSE
 	},
 
     {
@@ -126,7 +130,9 @@ static craft_stage consecrate_stages[] =
 	"$n trips over his own feet and goes sprawling",
 
 	"It is done.  You sigh happily.\n\r",
-	"$n sighs and pronounces, 'It is done!'"
+	"$n sighs and pronounces, 'It is done!'",
+
+	FALSE
 	},
 
     {
@@ -143,7 +149,9 @@ static craft_stage desecrate_stages[] =
 	"$n begins to spread foul incense around the room.",
 
 	"You just can't go through with it.\n\r",
-	"$n sighs in disgust."
+	"$n sighs in disgust.",
+
+	FALSE
 	},
     
     {
@@ -156,7 +164,9 @@ static craft_stage desecrate_stages[] =
 	"$n sighs in disgust.",
 
 	"It is done.  You cackle maniacally.\n\r",
-	"$n cackles maniacally and pronounces, 'It is done!'"
+	"$n cackles maniacally and pronounces, 'It is done!'",
+
+	FALSE
 	},
 
     {

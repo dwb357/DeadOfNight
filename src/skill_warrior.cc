@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:41 $
-*  $Revision: 1.32 $
+*  $Date: 1999/01/03 05:07:02 $
+*  $Revision: 1.33 $
 */
 #include "config.h"
 
@@ -832,7 +832,9 @@ craft_stage	forge_craft::stages[] =
 	"$n grunts and places $s hands on $s hips in exasperation.",
 
 	"You manage to refine the ore.\n\r",
-	"$n manages to produce iron from the ore."
+	"$n manages to produce iron from the ore.",
+
+	FALSE
     },
     {
 	PULSE_VIOLENCE,		SKILL_FORGE,	20,
@@ -844,7 +846,9 @@ craft_stage	forge_craft::stages[] =
 	"$n strikes the iron and fractures it into scraps.",
 
 	"You successfully rough-shape the weapon.\n\r",
-	"$n manages to produce a rough weapon."
+	"$n manages to produce a rough weapon.",
+
+	FALSE
     },
     {
 	PULSE_VIOLENCE,		SKILL_FORGE,	10,
@@ -856,7 +860,9 @@ craft_stage	forge_craft::stages[] =
 	"$n snaps the weapon in two in frustration.",
 
 	"You produce a fine weapon.\n\r",
-	"$n sighs and inspects $s newly made weapon."
+	"$n sighs and inspects $s newly made weapon.",
+
+	FALSE
     },
     {
 	0,			0,			0
