@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/07/03 04:26:04 $
-*  $Revision: 1.64 $
+*  $Date: 2001/07/07 01:36:31 $
+*  $Revision: 1.65 $
  ************************************************************************* */
 
 #include "config.h"
@@ -1371,7 +1371,11 @@ void do_follow(COMMAND_ARGS)
       return;
     }
   } else {
-    send_to_char("Who do you wish to follow?\n\r", ch);
+	char buf[256];
+	snprintf( buf, sizeof(buf), "You are currently following: %s.\n\r", 
+		ch->master ? GET_NAME( real_character(ch->master) ) : "yourself" );
+	send_to_char( buf, ch );
+//    send_to_char("Who do you wish to follow?\n\r", ch);
     return;
   }
   
