@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/23 12:04:57 $
-*  $Revision: 1.59 $
+*  $Date: 2002/10/23 12:11:00 $
+*  $Revision: 1.60 $
 */
 
 #include "system.h"
@@ -651,6 +651,12 @@ static int var_name(char_data* ch,
 	name += real_character(vict)->name.capitalize();
     }
 
+    if(name.size() > MAX_NAME_LEN && GET_TRUST(ch) < 1)
+    {
+	print_ch(ch, "'%s' is too long\n\r", name.c_str());
+	return 1;
+    }
+
     vict->short_descr = name;
 
     return 1;
@@ -664,6 +670,12 @@ static int var_title(char_data* ch,
     {
         send_to_char("You don't seem able to do that anymore.\n\r", ch );
         return 1;
+    }
+
+    if(strlen(arg) > (72 - MAX_NAME_LEN) && GET_TRUST(ch) < 1)
+    {
+	print_ch(ch, "'%s' is too long.\n\r", arg);
+	return 1;
     }
 
     return 0;
