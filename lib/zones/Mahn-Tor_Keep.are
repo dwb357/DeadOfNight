@@ -2700,11 +2700,11 @@ F
 
 ~
 #5883
-dorgar minotaur thief master~
-Dorgar~
-Dorgar, the minotaur thief, is here hiding in the shadows.
+drogar minotaur thief master~
+Drogar~
+Drogar, the minotaur thief, is here hiding in the shadows.
 ~
-Dorgar is clad all in black.  He is tall and slender, unlike most
+Drogar is clad all in black.  He is tall and slender, unlike most
 minotaur's. He appears to be quite a skilled thief.
 ~
 32803 0 -500 A 4
@@ -3918,7 +3918,7 @@ E 2     5881     0     17    Horn of Life
 E 3     5882     0     13    Belt of Life
 G 4     5883     0          Blood Red Stone
 E 5     5884     0     16    Huge CrossBow
-M 0     5883     1     5948    Dorgar (Minotaur Thief)
+M 0     5883     1     5948    Drogar (Minotaur Thief)
 E 1     5885     0     12    Small Leather Pack
 E 2     5886     0     6    Black Leather Hood
 E 3     5887     0     10    Black Leather Sleeves
