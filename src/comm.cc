@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.66.2.1 $
+*  $Date: 2002/06/12 08:32:11 $
+*  $Revision: 1.67 $
 ************************************************************************* */
 
 #include "system.h"
@@ -903,8 +903,8 @@ void act(const char *str, int hide_invisible, char_data *ch,
 
     if(type & ACT_TO_ROOM) {
         if((rp = real_roomp(ch->in_room)) == NULL) {
-            print_log("%s acting in non-existent room (%d)",
-                      GET_NAME(ch), ch->in_room);
+            print_log("%s acting in non-existent room (%d) (act:%s)",
+                      GET_NAME(ch), ch->in_room, str);
             return;
         }
         CHAR_IN_GDLIST(to, rp->people)
