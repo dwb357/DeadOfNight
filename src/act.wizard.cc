@@ -5,8 +5,8 @@
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 10:38:25 $
-*  $Revision: 1.204 $
+*  $Date: 2002/10/22 12:18:27 $
+*  $Revision: 1.205 $
 ************************************************************************* */
 
 #include "system.h"
@@ -4082,7 +4082,7 @@ void do_notes(COMMAND_ARGS)
 	    descriptor_data* desc = FindDescriptor(ch->desc);
 	    if(desc)
 	    {
-		desc->sstr = &ch->notes;
+		desc->sstr = &victim->notes;
 		desc->max_str = 32768;
 	    }
 	}
