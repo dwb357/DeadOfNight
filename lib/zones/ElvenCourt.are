@@ -3386,7 +3386,7 @@ M 0     16661     6     16708    fox
 *                      Objects other than held by mobs
 *
 X 0     16629     16674          remove previous moonblade
-R 0     100     1          Make this event RARE
+R 0     10      1          Make this event RARE
 O 1     16629     0     16674    Moonblade in crypt - v rare
 X 0     16635     16688          remove previous Ghost chest
 O 0     16635     0     16688    Ghost chest
