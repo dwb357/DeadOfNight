@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/12/19 20:50:34 $
-*  $Revision: 1.6 $
+*  $Date: 1999/01/23 23:16:46 $
+*  $Revision: 1.7 $
 */
 
 #ifndef MAGICUTILS_H
@@ -16,7 +16,7 @@ void RawSummon(char_data* v, char_data* ch);
 
 void MakeCharmed(char_data* caster, char_data* victim,
 		 int level, int spell_type, int bonus,
-		 int mana_cost);
+		 int mana_cost, bool summoned);
 
 inline int  CHARM_COST(char_data* vict, char_data* cast) 
 {
@@ -24,15 +24,18 @@ inline int  CHARM_COST(char_data* vict, char_data* cast)
 };
 
 inline void MakeCharmed(char_data* caster, char_data* victim,
-		 int level, int spell_type, int bonus)
+			int level, int spell_type, int bonus,
+			bool summoned = TRUE)
 {
     MakeCharmed(caster, victim, level, spell_type, 
-		bonus, CHARM_COST(victim, caster));
+		bonus, CHARM_COST(victim, caster), summoned);
 }
 
-inline void MakeCharmed(char_data* caster, char_data* victim)
+inline void MakeCharmed(char_data* caster, char_data* victim,
+			bool summoned = TRUE)
 {
-    MakeCharmed(caster, victim, GET_MAX_LEVEL(caster), 0, 0, 0);
+    MakeCharmed(caster, victim, GET_MAX_LEVEL(caster),
+		0, 0, 0, summoned);
 }
 
 affected_type* MakeAffect(char_data* caster,

@@ -1,8 +1,8 @@
 /*
 *
 *  $Author: dwb $
-*  $Date: 1999/01/25 03:00:51 $
-*  $Revision: 1.54 $
+*  $Date: 1999/01/25 03:41:17 $
+*  $Revision: 1.55 $
 */
 #include "config.h"
 
@@ -121,7 +121,7 @@ int pet_shops(room_data* targ, char_data *ch,
 	    pet->description = ss_make(buf);
 	}
     
-	MakeCharmed(ch, pet);
+	MakeCharmed(ch, pet, FALSE);
 
 	IS_CARRYING_W(pet) = 0;
 	IS_CARRYING_N(pet) = 0;

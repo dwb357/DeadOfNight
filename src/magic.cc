@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1999/01/23 06:50:22 $
-*  $Revision: 1.118 $
+*  $Date: 1999/01/23 23:16:46 $
+*  $Revision: 1.119 $
 ************************************************************************* */
 
 #include "config.h"
@@ -77,7 +77,7 @@ class charm_affect : public affected_type
 public:
     charm_affect(char_data* caster, char_data* victim,
 		 int level, int spell_type, int bonus,
-		 int mana_cost)
+		 int mana_cost, bool summoned)
 	: affected_type(victim, caster, SPELL_TYPE_SPELL, spell_type,
 			0, mana_cost,
 			APPLY_NONE, 0, AFF_CHARM,
@@ -86,6 +86,7 @@ public:
 	m_save_bonus = bonus;
 	m_duration = ((GET_MAX_LEVEL(caster) + GET_INT(caster)) -
 		      (GET_MAX_LEVEL(victim) + GET_INT(victim)) - bonus);
+	m_summoned = summoned;
     }
 
     void	process(int)
@@ -95,17 +96,20 @@ public:
 	/* charm is special, the duration is just a delay until
 	   we start getting saves, we should probably find a better
 	   way of dealing with this, but for now it works */
-	if(m_duration < 0)
+	if(m_duration == 0)
 	{
 	    char_data*	h = holder();
 	    char_data*	c = caster();
 
-	    if(!c || !h || NewSkillSave(c, h, m_type, m_save_bonus, IMM_CHARM))
+	    // if the mob is immune charm we don't want to bother with
+	    // the saving throw, apparently we're not supposed to
+	    if(!IsImmune(c, IMM_CHARM) &&
+	       NewSkillSave(c, h, m_type, m_save_bonus, IMM_CHARM))
 		m_duration = -1;
 	    else
 	    {
 		m_save_bonus--;
-		m_duration = 0;
+		m_duration = 1;
 	    }
 	}
 
@@ -116,17 +120,48 @@ public:
     }
 
     void	do_expire(void)
-    {	// mobs should have a chance of exacting revenge here...
-	stop_follower(holder(), true);
+    {
+	char_data* h = holder();
+
+	if(h)
+	{
+	    stop_follower(h, true);
+
+	    if(m_summoned && h && GET_POS(h) != POSITION_DEAD)
+	    {
+		switch(GET_RACE(h))
+		{
+		case RACE_UNDEAD:
+		    act("$n howls and sinks into the ground.",
+			FALSE, h, NULL, NULL, TO_ROOM);
+		    break;
+
+		case RACE_GOLEM:
+		    act("$n falls into dust on the ground.",
+			TRUE, h, NULL, NULL, TO_ROOM);
+		    break;
+
+		default:
+		    act("With a load POP! $n disappears.",
+			FALSE, h, NULL, NULL, TO_ROOM);
+		    break;
+		}
+
+		remove();
+
+		extract_char(h);
+	    }
+	}
     }
 
 protected:
     int m_save_bonus;
+    bool m_summoned;
 };
 
 void MakeCharmed(char_data* caster, char_data* victim,
 		 int level, int spell_type, int bonus,
-		 int mana_cost)
+		 int mana_cost, bool summoned)
 {
     if(IS_PC(caster) && IS_PC(victim))
 	print_log("%s charming %s", 
@@ -139,7 +174,9 @@ void MakeCharmed(char_data* caster, char_data* victim,
     if(mana_cost)
     {
 	charm_affect* aff = new charm_affect(caster, victim, level,
-					     spell_type, bonus, mana_cost);
+					     spell_type, bonus,
+					     mana_cost,
+					     summoned);
 	aff->requeue();
     }
     else
@@ -1332,7 +1369,8 @@ void spell_resurrection(byte level, char_data *ch, int type,
 	    }
 	    else
 	    {
-		MakeCharmed(ch, victim, level, SPELL_RESURRECTION, -4);
+		MakeCharmed(ch, victim, level, SPELL_RESURRECTION, -4,
+			    FALSE);
 	    }
 
 	    IS_CARRYING_W(victim) = 0;
@@ -2522,7 +2560,7 @@ void spell_animate_dead(byte level, char_data *ch, int type,
     GET_RACE(mob) = RACE_UNDEAD;
     mob->sex = 0;
 
-    MakeCharmed(ch, mob, level, SPELL_ANIMATE_DEAD, 0);
+    MakeCharmed(ch, mob, level, SPELL_ANIMATE_DEAD, 0, TRUE);
 
     /* transfer items from the corpse to the zombie */
     IS_CARRYING_W(mob) = 0;
@@ -2599,7 +2637,7 @@ void spell_possession(byte level, char_data *ch, int type,
     GET_RACE(mob) = RACE_UNDEAD;
     mob->sex = 0;
     
-    MakeCharmed(ch, mob, level, SPELL_POSSESSION, 0);
+    MakeCharmed(ch, mob, level, SPELL_POSSESSION, 0, TRUE);
 
     /* transfer items from the corpse to the possesser */
     IS_CARRYING_W(mob) = 0;
@@ -2643,7 +2681,7 @@ void spell_conjure_elemental(byte level, char_data *ch, int type,
   victim->exp = 0;
 
   /* charm elemental for a while */
-  MakeCharmed(ch, victim, level, SPELL_CONJURE_ELEMENTAL, -4);
+  MakeCharmed(ch, victim, level, SPELL_CONJURE_ELEMENTAL, -4, TRUE);
 }
 
 void spell_golem(byte level, char_data *ch, int type,
@@ -2755,7 +2793,7 @@ void spell_golem(byte level, char_data *ch, int type,
 
     fix_mob_bits(gol);
 
-    MakeCharmed(ch, gol, level, SPELL_GOLEM, 0);
+    MakeCharmed(ch, gol, level, SPELL_GOLEM, 0, TRUE);
 }
 
 void spell_charm(byte level, char_data *ch, int type,
@@ -2810,7 +2848,7 @@ void spell_charm(byte level, char_data *ch, int type,
   act("You are just overwhelmed by $n's charming personality.",FALSE,ch,0,victim,TO_VICT);
   act("$n is just charmed to pieces.", FALSE, victim, 0, 0, TO_ROOM);
 
-  MakeCharmed(ch, victim, level, SPELL_CHARM, 0);
+  MakeCharmed(ch, victim, level, SPELL_CHARM, 0, FALSE);
 }
 
 /**************************/

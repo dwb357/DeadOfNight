@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/15 22:13:46 $
-*  $Revision: 1.40 $
+*  $Date: 1998/12/27 09:02:31 $
+*  $Revision: 1.41 $
 ************************************************************************* */
 
 #include "config.h"
@@ -478,7 +478,7 @@ class SPELL_CLASS(summoning) : public SpellInfo
 	    FALSE, ch, 0, victim, TO_CHAR);
 
 	/* make the pet charmed */
-	MakeCharmed(ch, victim, level, skill, -4);
+	MakeCharmed(ch, victim, level, skill, -4, FALSE);
 
 	victim->exp = 0;
 

@@ -857,6 +857,8 @@ void affected_type::remove(void)
 	unaffect();
 	*ptr = (*ptr)->m_next;
     }
+
+    m_holder = NULL;
 }
 
 void affected_type::affect(void)

@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:39 $
-*  $Revision: 1.28 $
+*  $Date: 1998/12/28 10:20:03 $
+*  $Revision: 1.29 $
 */
 #include "config.h"
 
@@ -91,7 +91,7 @@ void do_hypnosis (struct char_data *ch, char *argument, int command)
 	act ("You are hypnotized by $n.",TRUE,ch,0,victim,TO_VICT);
 	act ("You hypnotize $N.",TRUE,ch,0,victim,TO_CHAR);
 
-	MakeCharmed(ch, victim, GET_MAX_LEVEL(ch), SKILL_HYPNOSIS, 0);
+	MakeCharmed(ch, victim, GET_MAX_LEVEL(ch), SKILL_HYPNOSIS, 0, FALSE);
     }
 
     WAIT_STATE(ch,PULSE_VIOLENCE);
@@ -448,7 +448,7 @@ void do_phantasmal_killer (struct char_data *ch, char *argument, int command)
     act ("You've summoned $N from the spirit world!\n\r",FALSE,ch,0,killer,TO_CHAR);
     act ("$n summons $N from the spirit world!",TRUE,ch,0,killer,TO_ROOM);
 
-    MakeCharmed(ch, killer, GET_MAX_LEVEL(ch), SKILL_PHANTASMAL, -4);
+    MakeCharmed(ch, killer, GET_MAX_LEVEL(ch), SKILL_PHANTASMAL, -4, TRUE);
 
     killer->hitroll = 
 	killer->damroll = (GET_MAX_LEVEL(ch) + 4) / 5;
