@@ -14,7 +14,7 @@ class DOMNode;
 class sstring_t;
 
 template <typename T> inline
-bool setFromAttribute(T& field, DOMElement* node, const char* attr)
+bool setFromAttribute(T& field, const DOMElement* node, const char* attr)
 {
     XMLTranscode	attrX(attr);
 
@@ -26,11 +26,11 @@ bool setFromAttribute(T& field, DOMElement* node, const char* attr)
     return true;
 }
 
-bool setFromAttribute(sstring_t& field, DOMElement* node, const char* attr);
-bool setFromAttribute(udword& field, DOMElement* node, const char* attr);
-bool setFromAttribute(dword& field, DOMElement* node, const char* attr);
-bool setFromAttribute(uqword& field, DOMElement* node, const char* attr);
-bool setFromAttribute(qword& field, DOMElement* node, const char* attr);
+bool setFromAttribute(sstring_t& field, const DOMElement* node, const char* attr);
+bool setFromAttribute(udword& field, const DOMElement* node, const char* attr);
+bool setFromAttribute(dword& field, const DOMElement* node, const char* attr);
+bool setFromAttribute(uqword& field, const DOMElement* node, const char* attr);
+bool setFromAttribute(qword& field, const DOMElement* node, const char* attr);
 
 template <typename T> inline
 DOMAttr* setAttribute(DOMDocument* document,
@@ -78,9 +78,9 @@ DOMElement* addTextElement(DOMDocument* document,
 			   const char* name,
 			   const sstring_t& value);
 
-int getIntAttribute(DOMElement* node, const char* attr, int defValue);
+int getIntAttribute(const DOMElement* node, const char* attr, int defValue);
 
-void setFromElement(sstring_t& str, DOMElement* node);
+void setFromElement(sstring_t& str, const DOMElement* node);
 
 DOMNode* getNamedChild(DOMNode* node, const char* name);
 

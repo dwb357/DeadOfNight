@@ -117,7 +117,7 @@ DOMElement* addTextElement(DOMDocument* document,
     return node;
 }
 
-bool setFromAttribute(sstring_t& field, DOMElement* node, const char* attr)
+bool setFromAttribute(sstring_t& field, const DOMElement* node, const char* attr)
 {
     XMLTranscode	attrX(attr);
 
@@ -129,7 +129,7 @@ bool setFromAttribute(sstring_t& field, DOMElement* node, const char* attr)
     return true;
 }
 
-bool setFromAttribute(dword& field, DOMElement* node, const char* attr)
+bool setFromAttribute(dword& field, const DOMElement* node, const char* attr)
 {
     XMLTranscode	attrX(attr);
 
@@ -143,7 +143,7 @@ bool setFromAttribute(dword& field, DOMElement* node, const char* attr)
     return true;
 }
 
-bool setFromAttribute(udword& field, DOMElement* node, const char* attr)
+bool setFromAttribute(udword& field, const DOMElement* node, const char* attr)
 {
     XMLTranscode	attrX(attr);
 
@@ -157,7 +157,7 @@ bool setFromAttribute(udword& field, DOMElement* node, const char* attr)
     return true;
 }
 
-bool setFromAttribute(qword& field, DOMElement* node, const char* attr)
+bool setFromAttribute(qword& field, const DOMElement* node, const char* attr)
 {
     XMLTranscode	attrX(attr);
 
@@ -171,7 +171,7 @@ bool setFromAttribute(qword& field, DOMElement* node, const char* attr)
     return true;
 }
 
-bool setFromAttribute(uqword& field, DOMElement* node, const char* attr)
+bool setFromAttribute(uqword& field, const DOMElement* node, const char* attr)
 {
     XMLTranscode	attrX(attr);
 
@@ -185,7 +185,7 @@ bool setFromAttribute(uqword& field, DOMElement* node, const char* attr)
     return true;
 }
 
-int getIntAttribute(DOMElement* node, const char* attr, int defValue)
+int getIntAttribute(const DOMElement* node, const char* attr, int defValue)
 {
     XMLTranscode	attrX(attr);
 
@@ -298,7 +298,7 @@ DOMNode* getNamedChild(DOMNode* node, const char* name)
     return NULL;
 }
 
-void setFromElement(sstring_t& str, DOMElement* node)
+void setFromElement(sstring_t& str, const DOMElement* node)
 {
     static XMLTranscode	gTextName("#text");
 
