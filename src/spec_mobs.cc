@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/07/23 17:00:35 $
-*  $Revision: 1.45 $
+*  $Date: 1996/09/22 09:38:28 $
+*  $Revision: 1.46 $
 */
 
 #include "config.h"
@@ -3331,6 +3331,7 @@ int liquid_proc(struct char_data* targ, struct char_data *ch,
       16			/*score*/,
       38			/*help*/,
       39			/*who*/,
+      42			/*stand*/,
       54			/*news*/,
       62			/*weather*/,
       69			/*save*/,
