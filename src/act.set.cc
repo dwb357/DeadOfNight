@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/12/26 05:52:37 $
-*  $Revision: 1.24 $
+*  $Date: 1997/01/10 09:16:19 $
+*  $Revision: 1.25 $
 */
 
 #include "config.h"
@@ -58,6 +58,9 @@ struct Variable
 static int var_name(struct char_data* ch,
 		    struct char_data* vict,
 		    Variable* var, char* arg);
+static int var_invis(struct char_data* ch,
+		     struct char_data* vict,
+		     Variable* var, char* arg);
 
 #define	OFFSET_OF(field, type)	((long) &((type*) 0)->field)
 #define	ADDR_OF(ptr, off, type)	((type) ((long) (ptr) + off))
@@ -91,11 +94,11 @@ Variable Variables[] =
 	PLR_COMPACT
     },
     {	"nohassle",	"don't trigger aggressive mobs",
-	vtFlag,		CHAROFF(flags),		0,	0,	NULL,
+	vtFlag,		CHAROFF(flags),		0,	1,	NULL,
 	PLR_NOHASSLE
     },
     {	"stealth",	"don't show others when entering/leaving a room",
-	vtFlag,		CHAROFF(flags),		0,	0,	NULL,
+	vtFlag,		CHAROFF(flags),		0,	1,	NULL,
 	PLR_STEALTH
     },
     {	"echo",		"echo commands",
@@ -127,17 +130,15 @@ Variable Variables[] =
     },
 
     {	"noshout",	"block all outbound channel usage",
-	vtFlag,		CHAROFF(flags),		0,	0,	NULL,
+	vtFlag,		CHAROFF(flags),		0,	1,	NULL,
 	PLR_NOSHOUT
     },
     {	"autoexit",	"display visible exits when displaying room",
 	vtFlag,		CHAROFF(flags),		0,	0,	NULL,
 	PLR_AUTOEXIT
     },
-
     {	"invis",	"wiz invisibility level",
-	vtByte,		CHAROFF(invis_level),	0,	MAX_TRUST,
-	NULL,	0,	0,	MAX_TRUST
+	vtByte,		CHAROFF(invis_level),	0,	1,	var_invis
     },
 
     {	"logall",	"log all commands",
@@ -148,7 +149,7 @@ Variable Variables[] =
 	vtByte,		CHAROFF(abilities.str),	0,	TRUST_LORD
     },
     {	"intelligence",	"",
-	vtByte,		CHAROFF(abilities.intel),0,TRUST_LORD
+	vtByte,		CHAROFF(abilities.intel),0,	TRUST_LORD
     },
     {	"wisdom",	"",
 	vtByte,		CHAROFF(abilities.wis),	0,	TRUST_LORD
@@ -521,3 +522,23 @@ static int var_name(struct char_data* ch,
 
     return 1;
 }
+
+static int var_invis(struct char_data* ch,
+		    struct char_data* vict,
+		    Variable* var, char* arg)
+{
+    int		invis = atoi(arg);
+
+    if(GET_TRUST(ch) > 5)
+    {
+	if(invis > GET_TRUST(ch))
+	    invis = GET_TRUST(ch);
+    }
+    else if(invis > GET_TRUST(vict))
+	invis = GET_TRUST(vict);
+
+    vict->invis_level = invis;
+
+    return 1;
+}
+
