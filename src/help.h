@@ -38,6 +38,7 @@ class trustDesc {
 
 class help_data {
  public:
+  help_data(void);
   help_data(DOMNode* aNode );
   ~help_data(void) {
         descs.clear();
