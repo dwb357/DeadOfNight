@@ -18,7 +18,6 @@ private:
     int		maxlevel;
     sstring_t*	name;
     sstring_t*	master;
-    CGuild*	next;
     
 public:
     // constructor/destructor
@@ -37,7 +36,6 @@ public:
     int			Number(void)		{ return number; }
     sstring_t*		Name(void)		{ return name; }
     sstring_t*		Master(void)		{ return master; }
-    CGuild*		Next(void)		{ return next; }
 
     // guild membership management
     int			IsMember(char_data* ch);
