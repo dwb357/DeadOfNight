@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1999/12/13 21:56:21 $
-*  $Revision: 1.17 $
+*  $Date: 2001/04/18 19:24:26 $
+*  $Revision: 1.18 $
 */
 #include "config.h"
 
@@ -75,20 +75,24 @@ void npc_steal(struct char_data *ch,struct char_data *victim)
 /*************************************************************************/
 
 int bestlevel(int spellno);
-int choose_best(struct char_data *ch, int spell_list[])
+int choose_best(struct char_data *ch, const int* spell_list)
 {
     int best_spell = 0, best_rate = 0;
     spell_info* info = 0;
     char_data* victim = FindChar(ch->fighting);
  
-    for(int i = 0 ; spell_list[i] ; ++i)
-	if((GET_MAX_LEVEL(ch) >= bestlevel(spell_list[i])) &&
-	   (info = spell_by_number(spell_list[i])) != 0 &&
+    while(0 < *spell_list)
+    {
+	if((GET_MAX_LEVEL(ch) >= bestlevel(*spell_list)) &&
+	   (info = spell_by_number(*spell_list)) != 0 &&
 	   (info->logic(ch, victim) > best_rate))
 	{
 	    best_rate = info->logic(ch, victim);
-	    best_spell = spell_list[i];
+	    best_spell = *spell_list;
 	}
+
+	spell_list++;
+    }
 
     return best_spell;
 }
