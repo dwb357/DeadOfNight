@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/29 00:56:33 $
-*  $Revision: 1.22 $
+*  $Date: 1998/02/16 16:43:49 $
+*  $Revision: 1.23 $
 */
 
 #include "config.h"
@@ -42,6 +42,20 @@ breath_func bweapons[] =
 static	char	print_buffer[MAX_STRING_LENGTH];
 
 int print_log(const char* fmt, ...)
+{
+    va_list	args;
+    int		len;
+    
+    va_start(args, fmt);
+    len = vsnprintf(print_buffer, sizeof(print_buffer), fmt, args);
+    va_end(args);
+    
+    log(print_buffer);
+
+    return len;
+}
+
+int print_see_log(char_data*, const char* fmt, ...)
 {
     va_list	args;
     int		len;
