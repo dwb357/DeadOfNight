@@ -24,8 +24,8 @@ public:
     }
     ~XMLTranscode(void)
     {
-	if(0 == cstr)	delete[] cstr;
-	if(0 == xmlstr)	delete[] xmlstr;
+	if(0 != cstr)	delete[] cstr;
+	if(0 != xmlstr)	delete[] xmlstr;
     }
 
     const char* c_str(void) const
