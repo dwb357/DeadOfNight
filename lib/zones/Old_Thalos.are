@@ -1,3 +1,754 @@
+#MOBILES
+#2238
+kluennh high warrior guildmaster~
+Kluennh the warrior~
+Kluennh, the warrior guildmaster, is here instructing students.
+~
+This is the great Kluennh, huge and strong, and bulging with muscle.
+Several scars across his body attest to the might warrior life Kluennh
+has led.
+~
+3 0 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 1
+P
+warrior_guildmasters
+P
+death_knell
+S
+
+~
+F
+
+~
+#2239
+repair guy super~
+a super repair guy~
+A super repair guy stands here.
+~
+He looks very tough...
+~
+1 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 2
+-1 -1 1
+P
+RepairGuy
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2240
+beholder~
+the mighty beholder~
+You meet a beholder's deadly gaze!
+~
+It has a large central eye that projects an anti-magic ray and ten eye
+stalks atop the round body which can do anything from charm you to
+disintegrate you. Beholders are not known for their personality.
+~
+35 1073741824 -1000 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 5000 80000 18
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#2241
+lamia beast~
+the lamia~
+A strange lamia stands here waiting for her next meal. 
+~
+This is a creature with the upper torso of a beautiful woman, but the
+lower body of a four-legged beast. She licks her lips as she looks at you
+greedily.
+~
+100 0 -300 L 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 8
+-1 -1 2
+the lamia howls and shrieks at you.
+~
+You hear a shrieking sound from nearby.
+~
+S
+the lamia howls and shrieks at you.
+~
+F
+You hear a shrieking sound from nearby.
+~
+#2242
+mimic chest~
+the mimic~
+A strong chest lies in one corner of the room.
+~
+A strong, wooden chest bound with iron straps and a heavy pad-lock on the
+front.
+~
+2 4 10 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 5
+6 6 1
+S
+
+~
+F
+
+~
+#2243
+mimic boulder~
+the mimic~
+Two skeletons lie crushed under a large boulder.
+~
+Something odd about this boulder...
+~
+2 4 -10 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 5
+6 6 1
+S
+
+~
+F
+
+~
+#2244
+mimic floor~
+the mimic~
+The stone floor of this house has been ripped apart.
+~
+Something odd about this floor...
+~
+2 4 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 5
+6 6 1
+S
+
+~
+F
+
+~
+#2245
+mimic pottery~
+the mimic~
+Some broken shards of pottery lie strewn about the floor.
+~
+Something odd about this pottery...
+~
+2 4 200 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 5
+6 6 1
+S
+
+~
+F
+
+~
+#2246
+mimic planks~
+the mimic~
+A few wooden planks lie stacked on a low shelf.
+~
+Something odd about these planks...
+~
+2 4 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 5
+6 6 1
+S
+
+~
+F
+
+~
+#2247
+lizard horned~
+the horned lizard~
+A small horned lizard flicks his tongue and slithers away.
+~
+A cute little lizard, that is, if you like reptiles!
+~
+192 0 0 A 0
+3 18 18 3d6 1d6
+-1 0 300 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#2248
+golem stone~
+the stone golem~
+In the corner you see a large, stone golem faithfully standing watch.
+~
+It is a big chunk of rock that has been magically formed into a giant
+stone creature. He stands here still guarding the city.
+~
+2 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 4000 55000 30
+-1 -1 1
+S
+
+~
+F
+
+~
+#2249
+lamia beast~
+the lamia~
+A strange lamia stands here waiting for her next meal. 
+~
+This is a creature with the upper torso of a beautiful woman, but the
+lower body of a four-legged beast. She licks her lips as she looks at you
+greedily.
+~
+100 0 -300 L 0
+10 11 11 10d8+41 1d8+6
+-1 2000 5000 8
+-1 -1 2
+the lamia howls and shrieks at you.
+~
+You hear a shrieking sound from nearby.
+~
+S
+the lamia howls and shrieks at you.
+~
+F
+You hear a shrieking sound from nearby.
+~
+#2250
+warrior guardian azoun~
+Azoun the warrior guardian~
+A powerful looking figure is standing guard.
+~
+He looks quite adept.
+~
+3 0 500 A 1
+11 10 10 11d8+55 2d8+2
+2200 10000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2251
+guildguard high level warrior amcathra~
+Amcathra~
+Amcathra, the warrior guildguard, slashes a huge bastard through the air!
+~
+This huge man is clad in an extremely fine suit of armor, he wields a
+large bastard sword and looks as though he has killed countless numbers
+with this blade.
+~
+3 0 1000 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 1
+P
+blocker guild east warrior
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#OBJECTS
+#2238
+dagger~
+a dagger~
+A dagger with a long thin blade is here.
+~
+~
+5 0 24577 0
+0 1 4 11
+1 20 10
+#2239
+potion remove poison white~
+a white potion~
+A small white potion rests here.
+~
+~
+10 64 16385 0
+12 43 -1 -1
+1 1800 950
+#2240
+potion healing golden~
+a golden potion~
+A small golden potion rests here.
+~
+~
+10 64 16385 0
+12 15 -1 -1
+1 5500 950
+#2241
+potion healing silver~
+a silver potion~
+A small silver vial rests here.
+~
+~
+10 64 16385 0
+12 83 -1 -1
+1 3300 500
+#2242
+ringmail vest~
+a ringmail vest~
+A vest made of iron rings lies heaped on the floor.
+~
+~
+9 65 9 73
+5 5 0 0
+17 9000 9000
+A
+17 -15
+A
+25 -2
+L
+34
+#2243
+helm iron~
+an iron helm~
+Here lies a small iron helm.
+~
+~
+9 0 17 0
+10 10 0 0
+2 5000 5000
+A
+18 2
+#2244
+sleeves iron~
+some iron sleeves~
+A set of iron sleeves lies on the ground.
+~
+~
+9 0 257 0
+10 10 0 0
+10 2450 2500
+A
+18 4
+A
+19 2
+L
+26
+#2245
+boots iron~
+a pair of iron boots~
+A pair of iron boots stands has been left here.
+~
+~
+9 0 65 0
+10 10 0 0
+6 800 100
+A
+18 1
+A
+2 1
+#2246
+leggings iron~
+a set of iron leggings~
+A set of iron leggings lie here unattended.
+~
+~
+9 0 33 0
+10 10 0 0
+10 5400 900
+A
+18 3
+A
+2 3
+#2247
+shield iron~
+a sturdy iron shield~
+A small, but sturdy, iron shield has been left here.
+~
+~
+9 192 513 0
+10 10 0 0
+5 500 250
+A
+25 -2
+A
+17 -30
+L
+37
+#2248
+potion blindness sanc strength black~
+a black potion~
+A jet black potion sits upright waiting to be taken.
+~
+~
+10 96 1 0
+16 4 36 39
+1 2000 500
+#2249
+potion sense life orange~
+an orange potion~
+A small orange potion lies here.
+~
+~
+10 96 1 0
+20 44 -1 -1
+1 800 400
+#2250
+staff serpentine~
+a green serpentine staff~
+A green serpentine staff has been left here.
+~
+~
+4 96 16385 477
+15 2 2 23
+12 6600 3300
+#2251
+ball quartz~
+a smooth quartz ball~
+A smooth quartz ball lies here gleaming.
+~
+~
+1 64 81921 14
+0 0 -1 0
+5 5050 2550
+#2252
+scroll tattered~
+a tattered scroll~
+A worn and tattered scroll has been left here.
+~
+~
+2 64 1 0
+24 24 -1 -1
+15 1100 400
+#2253
+scroll bound~
+a bound scroll~
+A bound scroll of detection lies at your feet.
+~
+~
+2 64 1 0
+15 19 19 19
+15 2200 1100
+#2254
+flute silver~
+a silver flute~
+A brilliant silver flute glimmers from beneath a rock.
+~
+~
+25 65 16385 0
+1 0 0 0
+6 10500 3500
+#2255
+talisman demon~
+a demon-faced talisman~
+A demon-faced talisman glares at you angrily.
+~
+~
+9 193 5 0
+5 5 0 0
+11 2500 150
+A
+1 -10
+A
+2 -8
+#2256
+venison chunk~
+a chunk of venison~
+A large chunk of venison sits here ready to be eaten.
+~
+~
+19 0 1 0
+24 0 0 0
+20 100 20
+#2257
+fountain cracked~
+a large cracked fountain~
+A large cracked fountain dominates the area.
+~
+Some stagnant water lies in the bottom of the fountain.~
+17 0 0 0
+10 10 0 1
+0 0 0
+P
+Fountain
+#2258
+two-handed two sword~
+a two-handed sword~
+A nice two-handed sword hangs on a hook in the wall.
+~
+~
+5 536870981 8193 107
+0 3 5 3
+20 10000 4000
+A
+40 2
+#2259
+robe black silk~
+a black silk robe~
+A black silk robe lies heaped in one corner.
+~
+~
+9 0 1025 6
+1 1 0 0
+6 1300 600
+A
+17 -5
+A
+25 -1
+L
+22
+#2260
+cloak green~
+a dark green cloak~
+A beautiful dark green cloak has been dropped by someone.
+~
+~
+9 65 5 0
+1 1 0 0
+12 14500 7200
+A
+13 5
+#2261
+desk curved~
+the desk~
+A curved desk sits here.
+~
+~
+15 0 0 0
+100 13 2281 0
+0 0 0
+#2262
+cabinet glass~
+the glass cabinet~
+A glass cabinet is here.
+~
+~
+15 0 0 0
+500 13 2282 0
+0 0 0
+#2263
+arm rotted~
+a rotten arm~
+A rotted arm floats lazily by your feet.
+~
+~
+19 0 1 0
+50 0 0 1
+20 0 0
+#2264
+stone pale blue~
+a pale blue stone~
+A pale blue stone sits here.
+~
+~
+8 64 1064961 0
+0 0 0 0
+10 5500 2000
+A
+1 1
+#2265
+stone scarlet blue~
+a scarlet and blue stone~
+A pretty scarlet and blue stone has been dropped here.
+~
+~
+8 64 1064961 0
+0 0 0 0
+10 5500 2000
+A
+3 1
+#2266
+stone blue incandescent~
+a incandescent blue stone~
+A small incandescent blue stone lies here.
+~
+~
+8 64 1064961 0
+0 0 0 0
+10 5500 2000
+A
+4 1
+#2267
+stone red deep~
+a deep red stone~
+Someone has left a deep red stone here.
+~
+~
+8 64 1064961 0
+0 0 0 0
+10 5500 2000
+A
+2 1
+#2268
+stone pink~
+a pink stone~
+A tiny pink stone lies at your feet.
+~
+~
+8 64 1064961 0
+0 0 0 0
+10 5500 2000
+A
+5 1
+#2269
+stone pearly white~
+a pearly white stone~
+This pearly white stone would probably sell for a good price.
+~
+~
+8 64 1064961 0
+0 0 0 0
+10 8700 3500
+A
+13 1
+#2270
+stone lavender pale~
+a pale lavender stone~
+A beautiful pale lavender stone lies here.
+~
+~
+8 192 1064961 0
+0 0 0 0
+10 4300 1700
+A
+24 -2
+#2271
+stone lavender green~
+a lavender and green stone~
+A stunning lavender and green stone rests on the ground.
+~
+~
+8 192 1064961 0
+0 0 0 0
+10 4700 1900
+A
+24 -4
+#2272
+stone rose dusty~
+a dusty rose stone~
+This stone is sort of a dusty rose color and very pretty.
+~
+~
+8 64 1064961 0
+0 0 0 0
+10 9800 4200
+A
+17 -1
+#2273
+stone grey dull~
+a dull grey stone~
+You can barely make out a dull grey stone on the ground.
+~
+~
+8 0 1064961 0
+0 0 0 0
+10 4000 2000
+#2274
+stone purple vibrant~
+a vibrant purple stone~
+A stunningly vibrant purple stone attracts your attention.
+~
+~
+8 192 1064961 0
+0 0 0 0
+10 10200 4500
+A
+13 -20
+#2275
+stone pink green~
+a pink and green stone~
+A bright pink and green stone has been left here.
+~
+~
+8 192 1064961 0
+0 0 0 0
+10 6600 2500
+A
+18 -5
+#2276
+stone green pale~
+a pale green stone~
+A pale green stone lies here collecting dust.
+~
+~
+8 192 1064961 0
+0 0 0 0
+10 7100 2800
+A
+19 -5
+#2277
+stone clear~
+a clear stone~
+An odd clear stone lies at your feet.
+~
+~
+8 192 1064961 0
+0 0 0 0
+10 8900 3900
+A
+17 -3
+#2278
+stone irridescent~
+an irridescent stone~
+A large irridescent stone has been left here.
+~
+~
+8 192 1064961 0
+0 0 0 0
+10 3700 1500
+A
+13 -300
+#2279
+mandolin~
+a mandolin~
+A mandolin lies against the wall.
+~
+~
+25 16 16385 0
+2 0 0 0
+10 3000 4000
+#2280
+harp golden~
+a golden harp~
+A battered golden harp has been tipped over.
+~
+~
+25 16 16385 0
+4 0 0 0
+20 2500 6700
+#2281
+seal ebony~
+an engraved ebony seal~
+A small, engraved ebony seal is here.~
+~
+18 0 16385 0
+30 0 0 0
+2 500 -1
+#2282
+seal ivory~
+an engraved ivory seal~
+A small, engraved ivory seal lies here.~
+~
+18 0 16385 0
+31 0 0 0
+2 500 -1
 #ROOMS
 #2238
 The Grand Gates of Old Thalos~
@@ -1127,757 +1878,6 @@ D0
 ~
 0 -1 2292
 S
-#MOBILES
-#2238
-kluennh high warrior guildmaster~
-Kluennh the warrior~
-Kluennh, the warrior guildmaster, is here instructing students.
-~
-This is the great Kluennh, huge and strong, and bulging with muscle.
-Several scars across his body attest to the might warrior life Kluennh
-has led.
-~
-3 0 0 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
--1 -1 1
-P
-warrior_guildmasters
-P
-death_knell
-S
-
-~
-F
-
-~
-#2239
-repair guy super~
-a super repair guy~
-A super repair guy stands here.
-~
-He looks very tough...
-~
-1 0 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 10000 500000 2
--1 -1 1
-P
-RepairGuy
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#2240
-beholder~
-the mighty beholder~
-You meet a beholder's deadly gaze!
-~
-It has a large central eye that projects an anti-magic ray and ten eye
-stalks atop the round body which can do anything from charm you to
-disintegrate you. Beholders are not known for their personality.
-~
-35 1073741824 -1000 A 2
-25 -4 -4 25d8+396 3d8+12
--1 5000 80000 18
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#2241
-lamia beast~
-the lamia~
-A strange lamia stands here waiting for her next meal. 
-~
-This is a creature with the upper torso of a beautiful woman, but the
-lower body of a four-legged beast. She licks her lips as she looks at you
-greedily.
-~
-100 0 -300 L 0
-10 11 11 10d8+41 1d8+6
--1 2000 5000 8
--1 -1 2
-the lamia howls and shrieks at you.
-~
-You hear a shrieking sound from nearby.
-~
-S
-the lamia howls and shrieks at you.
-~
-F
-You hear a shrieking sound from nearby.
-~
-#2242
-mimic chest~
-the mimic~
-A strong chest lies in one corner of the room.
-~
-A strong, wooden chest bound with iron straps and a heavy pad-lock on the
-front.
-~
-2 4 10 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 5
-6 6 1
-S
-
-~
-F
-
-~
-#2243
-mimic boulder~
-the mimic~
-Two skeletons lie crushed under a large boulder.
-~
-Something odd about this boulder...
-~
-2 4 -10 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 5
-6 6 1
-S
-
-~
-F
-
-~
-#2244
-mimic floor~
-the mimic~
-The stone floor of this house has been ripped apart.
-~
-Something odd about this floor...
-~
-2 4 0 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 5
-6 6 1
-S
-
-~
-F
-
-~
-#2245
-mimic pottery~
-the mimic~
-Some broken shards of pottery lie strewn about the floor.
-~
-Something odd about this pottery...
-~
-2 4 200 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 5
-6 6 1
-S
-
-~
-F
-
-~
-#2246
-mimic planks~
-the mimic~
-A few wooden planks lie stacked on a low shelf.
-~
-Something odd about these planks...
-~
-2 4 0 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 5
-6 6 1
-S
-
-~
-F
-
-~
-#2247
-lizard horned~
-the horned lizard~
-A small horned lizard flicks his tongue and slithers away.
-~
-A cute little lizard, that is, if you like reptiles!
-~
-192 0 0 A 0
-3 18 18 3d6 1d6
--1 0 300 8
--1 -1 1
-S
-
-~
-F
-
-~
-#2248
-golem stone~
-the stone golem~
-In the corner you see a large, stone golem faithfully standing watch.
-~
-It is a big chunk of rock that has been magically formed into a giant
-stone creature. He stands here still guarding the city.
-~
-2 0 0 A 1
-20 1 1 20d8+241 2d8+11
--1 4000 55000 30
--1 -1 1
-S
-
-~
-F
-
-~
-#2249
-lamia beast~
-the lamia~
-A strange lamia stands here waiting for her next meal. 
-~
-This is a creature with the upper torso of a beautiful woman, but the
-lower body of a four-legged beast. She licks her lips as she looks at you
-greedily.
-~
-100 0 -300 L 0
-10 11 11 10d8+41 1d8+6
--1 2000 5000 8
--1 -1 2
-the lamia howls and shrieks at you.
-~
-You hear a shrieking sound from nearby.
-~
-S
-the lamia howls and shrieks at you.
-~
-F
-You hear a shrieking sound from nearby.
-~
-#2250
-warrior guardian azoun~
-Azoun the warrior guardian~
-A powerful looking figure is standing guard.
-~
-He looks quite adept.
-~
-3 0 500 A 1
-11 10 10 11d8+55 2d8+2
-2200 10000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#2251
-guildguard high level warrior amcathra~
-Amcathra~
-Amcathra, the warrior guildguard, slashes a huge bastard through the air!
-~
-This huge man is clad in an extremely fine suit of armor, he wields a
-large bastard sword and looks as though he has killed countless numbers
-with this blade.
-~
-3 0 1000 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
--1 -1 1
-P
-blocker guild east warrior
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#OBJECTS
-#2238
-dagger~
-a dagger~
-A dagger with a long thin blade is here.
-~
-~
-5 0 24577 0
-0 1 4 11
-1 20 10
-#2239
-potion remove poison white~
-a white potion~
-A small white potion rests here.
-~
-~
-10 64 16385 0
-12 43 -1 -1
-1 1800 950
-#2240
-potion healing golden~
-a golden potion~
-A small golden potion rests here.
-~
-~
-10 64 16385 0
-12 15 -1 -1
-1 5500 950
-#2241
-potion healing silver~
-a silver potion~
-A small silver vial rests here.
-~
-~
-10 64 16385 0
-12 83 -1 -1
-1 3300 500
-#2242
-ringmail vest~
-a ringmail vest~
-A vest made of iron rings lies heaped on the floor.
-~
-~
-9 65 9 73
-5 5 0 0
-17 9000 9000
-A
-17 -15
-A
-25 -2
-L
-34
-#2243
-helm iron~
-an iron helm~
-Here lies a small iron helm.
-~
-~
-9 0 17 0
-10 10 0 0
-2 5000 5000
-A
-18 2
-#2244
-sleeves iron~
-some iron sleeves~
-A set of iron sleeves lies on the ground.
-~
-~
-9 0 257 0
-10 10 0 0
-10 2450 2500
-A
-18 4
-A
-19 2
-L
-26
-#2245
-boots iron~
-a pair of iron boots~
-A pair of iron boots stands has been left here.
-~
-~
-9 0 65 0
-10 10 0 0
-6 800 100
-A
-18 1
-A
-2 1
-#2246
-leggings iron~
-a set of iron leggings~
-A set of iron leggings lie here unattended.
-~
-~
-9 0 33 0
-10 10 0 0
-10 5400 900
-A
-18 3
-A
-2 3
-#2247
-shield iron~
-a sturdy iron shield~
-A small, but sturdy, iron shield has been left here.
-~
-~
-9 192 513 0
-10 10 0 0
-5 500 250
-A
-25 -2
-A
-17 -30
-L
-37
-#2248
-potion blindness sanc strength black~
-a black potion~
-A jet black potion sits upright waiting to be taken.
-~
-~
-10 96 1 0
-16 4 36 39
-1 2000 500
-#2249
-potion sense life orange~
-an orange potion~
-A small orange potion lies here.
-~
-~
-10 96 1 0
-20 44 -1 -1
-1 800 400
-#2250
-staff serpentine~
-a green serpentine staff~
-A green serpentine staff has been left here.
-~
-~
-4 96 16385 477
-15 2 2 23
-12 6600 3300
-#2251
-ball quartz~
-a smooth quartz ball~
-A smooth quartz ball lies here gleaming.
-~
-~
-1 64 81921 14
-0 0 -1 0
-5 5050 2550
-#2252
-scroll tattered~
-a tattered scroll~
-A worn and tattered scroll has been left here.
-~
-~
-2 64 1 0
-24 24 -1 -1
-15 1100 400
-#2253
-scroll bound~
-a bound scroll~
-A bound scroll of detection lies at your feet.
-~
-~
-2 64 1 0
-15 19 19 19
-15 2200 1100
-#2254
-flute silver~
-a silver flute~
-A brilliant silver flute glimmers from beneath a rock.
-~
-~
-25 65 16385 0
-1 0 0 0
-6 10500 3500
-#2255
-talisman demon~
-a demon-faced talisman~
-A demon-faced talisman glares at you angrily.
-~
-~
-9 193 5 0
-5 5 0 0
-11 2500 150
-A
-1 -10
-A
-2 -8
-#2256
-venison chunk~
-a chunk of venison~
-A large chunk of venison sits here ready to be eaten.
-~
-~
-19 0 1 0
-24 0 0 0
-20 100 20
-#2257
-fountain cracked~
-a large cracked fountain~
-A large cracked fountain dominates the area.
-~
-Some stagnant water lies in the bottom of the fountain.~
-17 0 0 0
-10 10 0 1
-0 0 0
-P
-Fountain
-#2258
-two-handed two sword~
-a two-handed sword~
-A nice two-handed sword hangs on a hook in the wall.
-~
-~
-5 536870981 8193 107
-0 3 5 3
-20 10000 4000
-A
-40 2
-#2259
-robe black silk~
-a black silk robe~
-A black silk robe lies heaped in one corner.
-~
-~
-9 0 1025 6
-1 1 0 0
-6 1300 600
-A
-17 -5
-A
-25 -1
-L
-22
-#2260
-cloak green~
-a dark green cloak~
-A beautiful dark green cloak has been dropped by someone.
-~
-~
-9 65 5 0
-1 1 0 0
-12 14500 7200
-A
-13 5
-#2261
-desk curved~
-the desk~
-A curved desk sits here.
-~
-~
-15 0 0 0
-100 13 2281 0
-0 0 0
-#2262
-cabinet glass~
-the glass cabinet~
-A glass cabinet is here.
-~
-~
-15 0 0 0
-500 13 2282 0
-0 0 0
-#2263
-arm rotted~
-a rotten arm~
-A rotted arm floats lazily by your feet.
-~
-~
-19 0 1 0
-50 0 0 1
-20 0 0
-#2264
-stone pale blue~
-a pale blue stone~
-A pale blue stone sits here.
-~
-~
-8 64 1064961 0
-0 0 0 0
-10 5500 2000
-A
-1 1
-#2265
-stone scarlet blue~
-a scarlet and blue stone~
-A pretty scarlet and blue stone has been dropped here.
-~
-~
-8 64 1064961 0
-0 0 0 0
-10 5500 2000
-A
-3 1
-#2266
-stone blue incandescent~
-a incandescent blue stone~
-A small incandescent blue stone lies here.
-~
-~
-8 64 1064961 0
-0 0 0 0
-10 5500 2000
-A
-4 1
-#2267
-stone red deep~
-a deep red stone~
-Someone has left a deep red stone here.
-~
-~
-8 64 1064961 0
-0 0 0 0
-10 5500 2000
-A
-2 1
-#2268
-stone pink~
-a pink stone~
-A tiny pink stone lies at your feet.
-~
-~
-8 64 1064961 0
-0 0 0 0
-10 5500 2000
-A
-5 1
-#2269
-stone pearly white~
-a pearly white stone~
-This pearly white stone would probably sell for a good price.
-~
-~
-8 64 1064961 0
-0 0 0 0
-10 8700 3500
-A
-13 1
-#2270
-stone lavender pale~
-a pale lavender stone~
-A beautiful pale lavender stone lies here.
-~
-~
-8 192 1064961 0
-0 0 0 0
-10 4300 1700
-A
-24 -2
-#2271
-stone lavender green~
-a lavender and green stone~
-A stunning lavender and green stone rests on the ground.
-~
-~
-8 192 1064961 0
-0 0 0 0
-10 4700 1900
-A
-24 -4
-#2272
-stone rose dusty~
-a dusty rose stone~
-This stone is sort of a dusty rose color and very pretty.
-~
-~
-8 64 1064961 0
-0 0 0 0
-10 9800 4200
-A
-17 -1
-#2273
-stone grey dull~
-a dull grey stone~
-You can barely make out a dull grey stone on the ground.
-~
-~
-8 0 1064961 0
-0 0 0 0
-10 4000 2000
-#2274
-stone purple vibrant~
-a vibrant purple stone~
-A stunningly vibrant purple stone attracts your attention.
-~
-~
-8 192 1064961 0
-0 0 0 0
-10 10200 4500
-A
-13 -20
-#2275
-stone pink green~
-a pink and green stone~
-A bright pink and green stone has been left here.
-~
-~
-8 192 1064961 0
-0 0 0 0
-10 6600 2500
-A
-18 -5
-#2276
-stone green pale~
-a pale green stone~
-A pale green stone lies here collecting dust.
-~
-~
-8 192 1064961 0
-0 0 0 0
-10 7100 2800
-A
-19 -5
-#2277
-stone clear~
-a clear stone~
-An odd clear stone lies at your feet.
-~
-~
-8 192 1064961 0
-0 0 0 0
-10 8900 3900
-A
-17 -3
-#2278
-stone irridescent~
-an irridescent stone~
-A large irridescent stone has been left here.
-~
-~
-8 192 1064961 0
-0 0 0 0
-10 3700 1500
-A
-13 -300
-#2279
-mandolin~
-a mandolin~
-A mandolin lies against the wall.
-~
-~
-25 16 16385 0
-2 0 0 0
-10 3000 4000
-#2280
-harp golden~
-a golden harp~
-A battered golden harp has been tipped over.
-~
-~
-25 16 16385 0
-4 0 0 0
-20 2500 6700
-#2281
-seal ebony~
-an engraved ebony seal~
-A small, engraved ebony seal is here.~
-~
-18 0 16385 0
-30 0 0 0
-2 500 -1
-#2282
-seal ivory~
-an engraved ivory seal~
-A small, engraved ivory seal lies here.~
-~
-18 0 16385 0
-31 0 0 0
-2 500 -1
 #ZONE
 #950
 Old Thalos~
@@ -2013,4 +2013,3 @@ M 0     2238     1     2293    Kluennh - warrior guildmaster
 M 0     2251     1     2292    Amcathra  - warrior guildguard
 M 0     2250     1     2291    Azoun - warrior guardian
 S
-#SHOPS

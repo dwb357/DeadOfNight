@@ -800,7 +800,7 @@ an ice pike~
 A sharpened pike made from ice lies here defrosting.
 ~
 ~
-5 0 8193 0
+5 536870912 8193 0
 0 2 4 11
 8 3000 350
 A
@@ -879,7 +879,7 @@ a bone sword~
 A two handed bone sword is lying on the ground.
 ~
 ~
-5 0 8193 0
+5 536870912 8193 0
 0 2 5 7
 17 4560 2355
 #5388

@@ -1,3 +1,1150 @@
+#MOBILES
+#2569
+serpent~
+a serpent~
+A large serpent is wandering around here, acting as a guardian.
+~
+This creature has silvery scales which makes it blend in with the
+surroundings so well that you can barely see it.  The creature seems to
+be standing as a guardian for something that lies ahead.  Before you can
+react it snaps at you!
+~
+34 1081344 -1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 0 220000 8
+-1 -1 1
+S
+
+~
+F
+
+~
+#2570
+fjalar~
+Fjalar~
+A short, stocky man with a long beard stands before you.
+~
+Fjalar is the leader of the Durin dwarves.  These are the weapons makers
+for the viking gods.  For his size, Fjalar seems like quite a powerful
+warrior with his large muscles.  His most noticeable feature is the red
+beard, which stretches from his bald head to the ground.
+~
+69 0 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 2
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2571
+valkyrie~
+a valkyrie~
+A beautiful young maiden is running about here serving the others.
+~
+This maiden seems to be prepared for war even though there is none going
+on.  She is wearing a helmet and shield for armor as well as carrying a
+spear to defend herself.  However, up here she seems to run about serving
+the needs of the other gods and warriors who reside in Valhalla.
+~
+196 0 1000 A 3
+35 -14 -14 35d8+816 4d8+17
+7000 160000
+-1 -1 2
+S
+
+~
+F
+
+~
+#2572
+skirnir~
+Skirnir~
+A smaller Viking is walking around here.
+~
+Skirnir looks like a man who would rather avoid a fight if he could, but
+if not he also looks well prepared to defend himself.
+~
+68 0 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 1
+S
+
+~
+F
+
+~
+#2573
+sigurd~
+Sigurd~
+A large Viking warrior stands before you.
+~
+Sigurd is a large man, with long blonde hair and beard.  His many battle
+scars makes him look like a very experienced warrior.  It seems that
+Sigurd has come to Valhalla for a rest from his adventures, yet he still
+looks like he could defeat any foe.
+~
+69 0 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2574
+beowulf~
+Beowulf~
+A wise and powerful warrior is preparing for battle here.
+~
+Beowulf has been in many battles with very large and powerful monsters,
+and the claw marks on his body shows that.  He also looks like a leader
+of some clan of warriors, but in here he is just another one of the
+heroes that the vikings look up to.  He snickers at you as if to say that
+you are not a match for him.
+~
+69 0 1000 A 4
+45 -20 -20 45d8+1383 5d8+23
+9000 330000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2575
+surtr fire giant~
+Surtr~
+A large humanoid stands here surrounded with a glowing aura.
+~
+This is a creature that stands about 15 feet high, and in all respects he
+is a giant.  However, he is different from any other that you have seen
+because his eyebrows and hair are made up out of crackling flames.  You
+assume that this is a fire giant, and is not a person that you would like
+to mess around with.
+~
+68 128 -500 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 20
+-1 -1 4 0 1 0
+S
+
+~
+F
+
+~
+#2576
+thrym frost giant~
+Thrym~
+An immense humanoid stands before you.
+~
+This humanoid stands about 15 feet tall, and he does not seem to pleased
+to see you.  He carries a huge axe, and just stands staring at a room in
+the corner.  You notice that he has white hair and blue fingernails, so
+you assume that he is a frost giant.
+~
+68 128 -500 A 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 20
+-1 -1 4 0 2 0
+S
+
+~
+F
+
+~
+#2577
+norn~
+Norn~
+A large swan waddles around before you.
+~
+This swan is quite large, and you are wondering what a peaceful creature
+like this is doing wandering around in here.
+~
+192 0 500 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 55000 10
+-1 -1 1
+S
+
+~
+F
+
+~
+#2578
+loki~
+Loki~
+An evil looking man is standing here.
+~
+Loki is dressed mainly in dark clothing.  He wears a black and red
+clothes which makes him stick out from the rest of the crowd in here.  He
+gives you an evil grin as you approach.
+~
+68 128 -1000 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 9000 330000 28
+-1 -1 1
+S
+
+~
+F
+
+~
+#2579
+baldur~
+Baldur~
+A handsome fighter lies on the bed.
+~
+Baldur is quite a fit looking gentleman, and his appearance is more
+appealing than that of other viking warriors you have seen.  He also
+seems very capable of putting up a good fight.  He carries a large
+glowing, sword that looks as though it could slice through any armor
+quite easily.
+~
+7 128 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+5 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2580
+tyr~
+Tyr~
+A big, blue man sits at the table in here.
+~
+Tyr is a burley looking warrior with many battle scars.  You notice when
+you look at him that he is missing one hand.  This makes him seem more
+fierce, but you also know that he could easily hold off any monster which
+decided to take him on.  On his only hand you can see a ring that glows
+with a bright light.
+~
+7 0 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+6 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2581
+idun~
+Idun~
+A very young girl stands before you.
+~
+Idun is a spry, young girl in her early teens.  You are amazed to see
+such a young girl in Valhalla, so you assume some type of magic is being
+used to keep her looking so young.  She seems to be in touch with nature
+and animals, as her room demonstrates.  You notice that she is carrying a
+staff in her left hand.
+~
+7 0 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 2
+P
+generic_druid
+S
+
+~
+F
+
+~
+#2582
+forseti~
+Forseti~
+A small, ordinary looking man stands in front of you.
+~
+Forseti does not look like your ordinary Viking in that he is small, and
+he looks very clean cut.  As you enter the room, you can sense some sort
+of mind probe which is searching for the truth, and you assume that
+Forseti is the source of this probe. Even though he is not all that
+large, Forseti seems very confident in his ability to defeat a foe.
+~
+7 0 1000 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 1
+P
+generic_psi
+S
+
+~
+F
+
+~
+#2583
+frey~
+Frey~
+A handsome young man is standing here.
+~
+Here is a man who looks quite youthful, but he does look like he can
+handle his weapons quite skillfully. You can see that he has very few
+scars, so he must be able to defend himself very well. Frey carries a
+very well made mace, and he is wearing a ring that glows.
+~
+7 128 1000 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 9000 330000 28
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2584
+freya~
+Freya~
+An unbelievably voluptuous, beautiful woman is standing here.
+~
+This goddess is incredibly beautiful, and she has a smile that could
+bring any mortal man to his knees.  In fact you are feeling quite weak
+right now, especially since you have gone for a close up look at her. 
+You notice that she wears a robe around her body, and she is also
+wielding a dagger that is flaming.
+~
+6 128 500 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 9000 330000 28
+-1 -1 2
+S
+
+~
+F
+
+~
+#2585
+hel~
+Hel~
+A very evil looking man stands here.
+~
+This man is quite small, and he seems to be trying to hide in the shadows
+in this room.  You can tell he does not like visitors by the icy stare he
+gives you as you enter his room.  He is wearing dark clothes, and he
+carries a very evil looking staff.  He growls at you, and then he
+attacks!
+~
+39 8 -1000 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 9000 330000 25
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#2586
+heimdall~
+Heimdall~
+A large warrior stands charges at you.
+~
+This man looks like a very fierce warrior who is totally dedicated to the
+viking culture.  He looks like he could make a difficult battle for any
+foe that decided to take him on. You see that most scars that he has are
+mere scratches, so he must be able to defend himself well.  Heimdall
+wears gleaming white armor, and he also carries a large sword that could
+tear right through any enemy.
+~
+7 0 0 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 1
+P
+generic_paladin
+S
+
+~
+F
+
+~
+#2587
+sif~
+Sif~
+A beautiful, blonde haired woman is standing here.
+~
+You are captivated by this woman's beauty, but then you notice that she
+is armed.  You wonder if she means to do you harm, or if she is just
+always prepared for battle. You know that with her looks she could calm
+any man who rushes in to attack.  Then you notice that her sword has been
+well used in battle, so you assume she doesn't only calm an attacking
+foe.
+~
+6 0 500 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+-1 -1 2
+S
+
+~
+F
+
+~
+#2588
+aegir~
+Aegir~
+An elderly man is working with water at a desk in the corner.
+~
+This man looks like he has gone through many battles over the years.  He
+is quite weary and weak from these many battles, yet he does not look
+like a complete invalid.  In fact you believe he could put up a great
+fight.  You see that he is doing an experiment that involves water, and
+you are interested in finding out what this is.
+~
+6 0 500 A 3
+40 -19 -19 40d8+1081 4d8+22
+8000 220000
+6 -1 1
+S
+
+~
+F
+
+~
+#2589
+frigga~
+Frigga~
+A beautiful, matronly woman stands in the corner.
+~
+Frigga seems more elderly than any of the other goddesses you have seen
+in this hall.  However, even though she is older than the others she is
+still quite beautiful.  When you look at her, you see that she studies
+you with eyes, that you can sense, have a lot of wisdom and intelligence
+behind them.  You can see that she carries a needle in her left hand, and
+you wonder what it could be used for.
+~
+6 128 1000 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 9000 330000 28
+-1 -1 2
+S
+
+~
+F
+
+~
+#2590
+thor~
+Thor~
+A very large, muscular man is standing here.
+~
+The red beard and hair makes Thor look like an evil person.  He has huge
+muscles which makes any man look small in comparison.  You are
+intimidated by this man's stature, but what is even more intimidating is
+the way he stares at you now that you have entered his room.  You see
+that he is carrying a large hammer which looks like it could easily crush
+any armor.
+~
+7 128 0 A 4
+50 -20 -20 50d8+1721 5d8+28
+-1 10000 500000 28
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#2591
+odin~
+Odin~
+A withered old man is here, preparing for a long journey.
+~
+This man appears to be an elderly traveler, who is just setting out for a
+long trip through Midgaard.  He is wearing the clothes of a simple
+peddler, but you can sense that he is more than this.  There is one
+feature that sticks out more than any other, and that is the patch he has
+covering his left eye.
+~
+6 128 1000 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 9000 330000 28
+-1 -1 1
+P
+generic_warrior
+P
+generic_mage
+S
+
+~
+F
+
+~
+#2592
+sleipnir horse~
+Sleipnir~
+A huge eight legged horse is being readied for a trip.
+~
+This horse is very different from any other that you have ever seen
+before. It is large and white, but the most distinguishing feature is the
+eight legs it has.  This horse is very impressive, and it would make a
+great steed for any warrior who could ride it.
+~
+2097216 0 500 A 3
+35 -14 -14 35d8+816 4d8+17
+-1 0 160000 14
+-1 -1 1
+S
+
+~
+F
+
+~
+#2593
+freke wolf~
+Freke~
+A large, grey, aged wolf is wandering around here.
+~
+This is the biggest wolf that you have ever seen.  You can tell that this
+wolf is meant as a guardian for someone.  This wolf would make a very
+effective guardian since you can see it has powerful jaws and claws.
+~
+64 32768 250 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 110000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#2594
+gere wolf~
+Gere~
+A large, grey, aged wolf is wandering around here.
+~
+This is the biggest wolf that you have ever seen.  You can tell that this
+wolf is meant as a guardian for someone.  This wolf would make a very
+effective guardian since you can see it has powerful jaws and claws.
+~
+64 32768 250 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 0 110000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#2595
+hugin raven~
+Hugin~
+A large raven is standing on some wood.
+~
+This is a very large, black bird.  This bird is making a lot of noise, as
+it seems to be sending out some kind of warning.  All that you can tell
+is this bird would make a great trophy mounted on anyone's wall.
+~
+64 0 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 0 30000 10
+-1 -1 1
+S
+
+~
+F
+
+~
+#2596
+munin raven~
+Munin~
+A large raven is standing on some wood.
+~
+This is a very large, black bird.  This bird is making a lot of noise, as
+it seems to be sending out some kind of warning.  All that you can tell
+is this bird would make a great trophy mounted on anyone's wall.
+~
+0 0 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 0 30000 10
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#2569
+key shiny golden~
+a shiny golden key~
+Light shines off a small key on the ground.
+~
+~
+18 0 16385 0
+2 0 0 0
+0 0 -1
+#2570
+key frigga room~
+the key to Frigga's room~
+A key with the name Frigga enscribed on it rests here.
+~
+~
+18 0 16385 0
+2 0 0 0
+0 0 -1
+#2571
+key thor room~
+the key to Thor's room~
+A key with the name Thor enscribed on it rests here.
+~
+~
+18 0 16385 0
+2 0 0 0
+0 0 -1
+#2572
+key needle~
+a long needle-shaped key~
+A long thin needle with a ruby on the end has been carelessly left
+here.
+~
+~
+18 0 16385 0
+2 0 0 0
+0 0 -1
+#2573
+red orb~
+a glowing red orb~
+A small red ball of light has been left here.
+~
+~
+1 33554465 81921 16777216
+0 0 -1 0
+1 203000 203000
+A
+40 3
+A
+9 10
+A
+29 134217728
+L
+65
+#2574
+serpent talon~
+a serpent talon~
+A large talon from a serpent is lying in the dirt here.
+~
+~
+5 0 8193 246
+0 7 3 1
+6 20000 20000
+A
+40 4
+A
+32 15
+L
+25
+#2575
+golden gauntlets~
+a pair of golden gauntlets~
+A well made pair of gauntlets are on the ground here.
+~
+~
+9 2 129 105
+20 20 0 0
+5 17000 12000
+A
+40 2
+L
+20
+#2576
+bone longsword~
+a longsword with a bone blade~
+A longsword with a white blade lies here.
+~
+~
+5 64 8193 0
+0 3 8 3
+7 10000 5000
+A
+19 4
+L
+40
+#2577
+vorpal sword steel~
+a Steel Vorpal Sword~
+A very sharp sword is lying on the ground here.
+~
+~
+5 66 8193 80
+0 5 4 3
+6 12000 5000
+A
+40 3
+L
+30
+#2578
+bronze mace~
+a Bronze Mace~
+A mace with a bronze head lies on the floor here.
+~
+~
+5 1 8193 8
+0 4 5 7
+7 20000 12000
+A
+40 2
+A
+25 -1
+L
+13
+#2579
+flaming longsword~
+a Flaming Longsword~
+A sword with a long, flaming blade has been left here.
+~
+~
+5 33620084 8193 67108929
+0 5 4 3
+22 50000 35000
+A
+40 2
+A
+30 57
+L
+55
+#2580
+double headed axe~
+a Double-headed Axe~
+A huge axe with two heads lies here looking quite cold.
+~
+~
+5 570490944 8193 67108985
+0 5 4 5
+22 50000 35000
+A
+40 2
+A
+30 72
+L
+43
+#2581
+green mana fireshield cure potion~
+a Bubbling Green Potion~
+A vile of bubbling green liquid has been left on the ground.
+~
+~
+10 33554432 16385 0
+50 100 81 83
+3 10000 10000
+#2582
+black red cloak~
+a Black-Red Cloak~
+A piece of black and red cloth has been discarded here.
+~
+~
+9 55 5 1610612736
+15 15 0 0
+5 20000 15000
+A
+29 2048
+L
+30
+#2583
+ring opal~
+an Opal Ring~
+A ring with a stone that blends into the dirt has been left here.
+~
+~
+9 1 3 0
+5 5 0 0
+1 30000 25000
+A
+40 2
+L
+23
+#2584
+white onyx blade~
+a White Onyx Blade~
+A blade made out of white stone has been carelessly left here.
+~
+~
+5 65 8193 16777216
+0 5 4 3
+5 20000 20000
+A
+40 5
+L
+56
+#2585
+branch staff~
+a staff made from a tree branch~
+A branch from a tree has been left in the dust here.
+~
+~
+4 33554534 16385 33554436
+50 5 5 64
+6 50000 40000
+#2586
+golden armband~
+a Golden Armband~
+A golden ring of metal glints from the lights of this room.
+~
+~
+9 1 4097 0
+10 10 0 0
+5 30000 27000
+A
+9 10
+A
+40 2
+L
+34
+#2587
+crystal ring~
+a Crystal Ring~
+A ring made out of glass lies hidden on the floor.
+~
+~
+9 33554432 3 4
+1 1 0 0
+2 40000 40000
+A
+9 30
+A
+40 1
+L
+44
+#2588
+steel mace~
+a Steel Mace~
+A high quality mace has been left here.
+~
+~
+5 168 8193 201
+0 5 5 7
+8 20000 17000
+A
+18 2
+A
+19 4
+L
+56
+#2589
+robe~
+a Magicians Robe~
+A well made robe hangs on the wall here.
+~
+~
+9 33554433 1021 62
+10 10 0 0
+6 35000 30000
+A
+9 10
+A
+3 3
+L
+43
+#2590
+flaming dagger~
+a Flaming Dagger~
+A dagger surrounded in flames lies here.
+~
+~
+5 53 24577 190
+0 5 4 1
+6 25000 20000
+A
+40 3
+L
+32
+#2591
+black staff~
+a Black Staff~
+A long black stick has been left in the dirt here.
+~
+~
+5 115 8193 570425372
+0 3 8 4
+9 30000 25000
+A
+30 25
+A
+40 3
+L
+65
+#2592
+grey cloak~
+a Dull Grey Cloak~
+A grey piece of cloth has been discarded here.
+~
+~
+9 33554483 5 16777216
+20 20 0 0
+6 54993 54993
+A
+35 30
+A
+40 1
+A
+5 1
+L
+48
+#2593
+white armor~
+some White Armor~
+Some brilliant white colored armor has been left on the ground here.
+~
+~
+9 33554437 9 33554665
+40 40 0 0
+16 65000 60000
+A
+40 3
+L
+34
+#2594
+sword defender~
+the Sword Defender~
+A very powerful looking sword leens against the wall here.
+~
+~
+5 33554501 8193 33554665
+0 7 6 3
+18 50000 50000
+A
+40 5
+A
+17 -20
+A
+25 -2
+L
+97
+#2595
+wand fire~
+the Wand of Fire~
+A small stick lies buried in the dirt here.
+~
+~
+3 49 16385 33554462
+50 20 20 110
+4 30000 25000
+#2596
+turquoise bracelet~
+a bracelet of gold and turquoise~
+A bracelet made out of a light blue stone and gold has been left on the
+floor.
+~
+~
+9 33554440 4097 16777216
+5 5 0 0
+3 20000 15000
+A
+5 2
+A
+2 1
+A
+19 1
+#2597
+brown sash~
+a Brown Sash~
+A small piece of cloth woven out of brown bear hairs lies on the floor
+here.
+~
+~
+9 33554450 1025 33554531
+1 1 0 0
+5 50000 35000
+A
+40 2
+L
+22
+#2598
+sword avenger~
+the Sword Avenger~
+A very well crafted sword has been carelessly abandoned in this room.
+~
+~
+5 33554437 8193 67108969
+0 6 4 3
+22 65000 50000
+A
+40 2
+L
+21
+#2599
+blue robe~
+a Blue Robe~
+A robe made out of blue cloth has been left hanging on the wall.
+~
+~
+9 33554550 1025 33554580
+10 10 0 0
+5 50000 40000
+A
+17 -30
+L
+32
+#2600
+diamond necklace~
+a diamond necklace~
+A necklace made out of diamonds has been carelessly discarded here.
+~
+~
+11 33554440 5 33554432
+0 0 0 0
+3 35000 30000
+A
+3 2
+A
+9 20
+L
+42
+#2601
+ribbon~
+a Ribbon of the Champion~
+A tiny piece of cloth is lying on the floor.
+~
+~
+9 16 16385 33554432
+5 5 0 0
+4 35000 20000
+A
+40 5
+A
+13 40
+L
+87
+#2602
+horned helm~
+a horned helm~
+A large helm with horns in it has been left here.
+~
+~
+9 33554437 17 33554665
+25 25 0 0
+7 45000 40000
+A
+40 2
+A
+1 2
+L
+45
+#2603
+gloves meginjarder~
+the gloves Meginjarder~
+A set of gloves that look good for fighting have been left here.
+~
+~
+9 33554465 129 67108963
+20 20 0 0
+6 55000 50000
+A
+40 3
+L
+37
+#2604
+hammer mjolnir~
+the Hammer Mjolnir~
+a large heavy looking hammer rests on the floor of this room.
+~
+~
+5 33554501 8193 134217961
+0 15 8 6
+35 75000 70000
+A
+40 5
+L
+52
+#2605
+horn valhalla~
+the Horn of Valhalla~
+A horn made from a walrus tusk is lying on the ground.
+~
+~
+3 33554449 16385 67109020
+50 100 100 1
+4 35000 30000
+L
+35
+#2606
+medallion warrior~
+the Medallion of a Warrior~
+A medallion of large size lies hidden in the dirt.
+~
+~
+11 33554439 5 33554667
+0 0 0 0
+5 45000 45000
+A
+1 2
+A
+40 2
+L
+43
+#2607
+seal hide boots~
+a pair of seal hide boots~
+A set of boots made out of an animal hide have been left here.
+~
+~
+9 33554449 65 33554432
+20 20 0 0
+7 40000 40000
+A
+40 3
+A
+2 1
+L
+39
+#2608
+sword odin~
+the Sword of Odin~
+A very nice looking sword has been left on the ground.
+~
+~
+5 33554437 8193 134217833
+0 7 4 3
+20 100000 85000
+A
+40 3
+L
+28
+#2609
+wood buckler~
+a buckler made of wood~
+A round small shield made out of a maple tree has been left here.
+~
+~
+9 17 513 33554432
+20 20 0 0
+5 30000 25000
+A
+40 2
+A
+5 1
+L
+33
 #ROOMS
 #2569
 The Base Of The Rainbow~
@@ -1103,1153 +2250,6 @@ D5
 secret~
 0 -1 2618
 S
-#MOBILES
-#2569
-serpent~
-a serpent~
-A large serpent is wandering around here, acting as a guardian.
-~
-This creature has silvery scales which makes it blend in with the
-surroundings so well that you can barely see it.  The creature seems to
-be standing as a guardian for something that lies ahead.  Before you can
-react it snaps at you!
-~
-34 1081344 -1000 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 0 220000 8
--1 -1 1
-S
-
-~
-F
-
-~
-#2570
-fjalar~
-Fjalar~
-A short, stocky man with a long beard stands before you.
-~
-Fjalar is the leader of the Durin dwarves.  These are the weapons makers
-for the viking gods.  For his size, Fjalar seems like quite a powerful
-warrior with his large muscles.  His most noticeable feature is the red
-beard, which stretches from his bald head to the ground.
-~
-69 0 1000 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 8000 220000 2
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#2571
-valkyrie~
-a valkyrie~
-A beautiful young maiden is running about here serving the others.
-~
-This maiden seems to be prepared for war even though there is none going
-on.  She is wearing a helmet and shield for armor as well as carrying a
-spear to defend herself.  However, up here she seems to run about serving
-the needs of the other gods and warriors who reside in Valhalla.
-~
-196 0 1000 A 3
-35 -14 -14 35d8+816 4d8+17
-7000 160000
--1 -1 2
-S
-
-~
-F
-
-~
-#2572
-skirnir~
-Skirnir~
-A smaller Viking is walking around here.
-~
-Skirnir looks like a man who would rather avoid a fight if he could, but
-if not he also looks well prepared to defend himself.
-~
-68 0 1000 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
--1 -1 1
-S
-
-~
-F
-
-~
-#2573
-sigurd~
-Sigurd~
-A large Viking warrior stands before you.
-~
-Sigurd is a large man, with long blonde hair and beard.  His many battle
-scars makes him look like a very experienced warrior.  It seems that
-Sigurd has come to Valhalla for a rest from his adventures, yet he still
-looks like he could defeat any foe.
-~
-69 0 1000 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#2574
-beowulf~
-Beowulf~
-A wise and powerful warrior is preparing for battle here.
-~
-Beowulf has been in many battles with very large and powerful monsters,
-and the claw marks on his body shows that.  He also looks like a leader
-of some clan of warriors, but in here he is just another one of the
-heroes that the vikings look up to.  He snickers at you as if to say that
-you are not a match for him.
-~
-69 0 1000 A 4
-45 -20 -20 45d8+1383 5d8+23
-9000 330000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#2575
-surtr fire giant~
-Surtr~
-A large humanoid stands here surrounded with a glowing aura.
-~
-This is a creature that stands about 15 feet high, and in all respects he
-is a giant.  However, he is different from any other that you have seen
-because his eyebrows and hair are made up out of crackling flames.  You
-assume that this is a fire giant, and is not a person that you would like
-to mess around with.
-~
-68 128 -500 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 8000 220000 20
--1 -1 4 0 1 0
-S
-
-~
-F
-
-~
-#2576
-thrym frost giant~
-Thrym~
-An immense humanoid stands before you.
-~
-This humanoid stands about 15 feet tall, and he does not seem to pleased
-to see you.  He carries a huge axe, and just stands staring at a room in
-the corner.  You notice that he has white hair and blue fingernails, so
-you assume that he is a frost giant.
-~
-68 128 -500 A 3
-40 -19 -19 40d8+1081 4d8+22
--1 8000 220000 20
--1 -1 4 0 2 0
-S
-
-~
-F
-
-~
-#2577
-norn~
-Norn~
-A large swan waddles around before you.
-~
-This swan is quite large, and you are wondering what a peaceful creature
-like this is doing wandering around in here.
-~
-192 0 500 A 1
-20 1 1 20d8+241 2d8+11
--1 0 55000 10
--1 -1 1
-S
-
-~
-F
-
-~
-#2578
-loki~
-Loki~
-An evil looking man is standing here.
-~
-Loki is dressed mainly in dark clothing.  He wears a black and red
-clothes which makes him stick out from the rest of the crowd in here.  He
-gives you an evil grin as you approach.
-~
-68 128 -1000 A 4
-45 -20 -20 45d8+1383 5d8+23
--1 9000 330000 28
--1 -1 1
-S
-
-~
-F
-
-~
-#2579
-baldur~
-Baldur~
-A handsome fighter lies on the bed.
-~
-Baldur is quite a fit looking gentleman, and his appearance is more
-appealing than that of other viking warriors you have seen.  He also
-seems very capable of putting up a good fight.  He carries a large
-glowing, sword that looks as though it could slice through any armor
-quite easily.
-~
-7 128 1000 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
-5 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#2580
-tyr~
-Tyr~
-A big, blue man sits at the table in here.
-~
-Tyr is a burley looking warrior with many battle scars.  You notice when
-you look at him that he is missing one hand.  This makes him seem more
-fierce, but you also know that he could easily hold off any monster which
-decided to take him on.  On his only hand you can see a ring that glows
-with a bright light.
-~
-7 0 1000 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
-6 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#2581
-idun~
-Idun~
-A very young girl stands before you.
-~
-Idun is a spry, young girl in her early teens.  You are amazed to see
-such a young girl in Valhalla, so you assume some type of magic is being
-used to keep her looking so young.  She seems to be in touch with nature
-and animals, as her room demonstrates.  You notice that she is carrying a
-staff in her left hand.
-~
-7 0 1000 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
--1 -1 2
-P
-generic_druid
-S
-
-~
-F
-
-~
-#2582
-forseti~
-Forseti~
-A small, ordinary looking man stands in front of you.
-~
-Forseti does not look like your ordinary Viking in that he is small, and
-he looks very clean cut.  As you enter the room, you can sense some sort
-of mind probe which is searching for the truth, and you assume that
-Forseti is the source of this probe. Even though he is not all that
-large, Forseti seems very confident in his ability to defeat a foe.
-~
-7 0 1000 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
--1 -1 1
-P
-generic_psi
-S
-
-~
-F
-
-~
-#2583
-frey~
-Frey~
-A handsome young man is standing here.
-~
-Here is a man who looks quite youthful, but he does look like he can
-handle his weapons quite skillfully. You can see that he has very few
-scars, so he must be able to defend himself very well. Frey carries a
-very well made mace, and he is wearing a ring that glows.
-~
-7 128 1000 A 4
-45 -20 -20 45d8+1383 5d8+23
--1 9000 330000 28
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#2584
-freya~
-Freya~
-An unbelievably voluptuous, beautiful woman is standing here.
-~
-This goddess is incredibly beautiful, and she has a smile that could
-bring any mortal man to his knees.  In fact you are feeling quite weak
-right now, especially since you have gone for a close up look at her. 
-You notice that she wears a robe around her body, and she is also
-wielding a dagger that is flaming.
-~
-6 128 500 A 4
-45 -20 -20 45d8+1383 5d8+23
--1 9000 330000 28
--1 -1 2
-S
-
-~
-F
-
-~
-#2585
-hel~
-Hel~
-A very evil looking man stands here.
-~
-This man is quite small, and he seems to be trying to hide in the shadows
-in this room.  You can tell he does not like visitors by the icy stare he
-gives you as you enter his room.  He is wearing dark clothes, and he
-carries a very evil looking staff.  He growls at you, and then he
-attacks!
-~
-39 8 -1000 A 4
-45 -20 -20 45d8+1383 5d8+23
--1 9000 330000 25
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#2586
-heimdall~
-Heimdall~
-A large warrior stands charges at you.
-~
-This man looks like a very fierce warrior who is totally dedicated to the
-viking culture.  He looks like he could make a difficult battle for any
-foe that decided to take him on. You see that most scars that he has are
-mere scratches, so he must be able to defend himself well.  Heimdall
-wears gleaming white armor, and he also carries a large sword that could
-tear right through any enemy.
-~
-7 0 0 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
--1 -1 1
-P
-generic_paladin
-S
-
-~
-F
-
-~
-#2587
-sif~
-Sif~
-A beautiful, blonde haired woman is standing here.
-~
-You are captivated by this woman's beauty, but then you notice that she
-is armed.  You wonder if she means to do you harm, or if she is just
-always prepared for battle. You know that with her looks she could calm
-any man who rushes in to attack.  Then you notice that her sword has been
-well used in battle, so you assume she doesn't only calm an attacking
-foe.
-~
-6 0 500 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
--1 -1 2
-S
-
-~
-F
-
-~
-#2588
-aegir~
-Aegir~
-An elderly man is working with water at a desk in the corner.
-~
-This man looks like he has gone through many battles over the years.  He
-is quite weary and weak from these many battles, yet he does not look
-like a complete invalid.  In fact you believe he could put up a great
-fight.  You see that he is doing an experiment that involves water, and
-you are interested in finding out what this is.
-~
-6 0 500 A 3
-40 -19 -19 40d8+1081 4d8+22
-8000 220000
-6 -1 1
-S
-
-~
-F
-
-~
-#2589
-frigga~
-Frigga~
-A beautiful, matronly woman stands in the corner.
-~
-Frigga seems more elderly than any of the other goddesses you have seen
-in this hall.  However, even though she is older than the others she is
-still quite beautiful.  When you look at her, you see that she studies
-you with eyes, that you can sense, have a lot of wisdom and intelligence
-behind them.  You can see that she carries a needle in her left hand, and
-you wonder what it could be used for.
-~
-6 128 1000 A 4
-45 -20 -20 45d8+1383 5d8+23
--1 9000 330000 28
--1 -1 2
-S
-
-~
-F
-
-~
-#2590
-thor~
-Thor~
-A very large, muscular man is standing here.
-~
-The red beard and hair makes Thor look like an evil person.  He has huge
-muscles which makes any man look small in comparison.  You are
-intimidated by this man's stature, but what is even more intimidating is
-the way he stares at you now that you have entered his room.  You see
-that he is carrying a large hammer which looks like it could easily crush
-any armor.
-~
-7 128 0 A 4
-50 -20 -20 50d8+1721 5d8+28
--1 10000 500000 28
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#2591
-odin~
-Odin~
-A withered old man is here, preparing for a long journey.
-~
-This man appears to be an elderly traveler, who is just setting out for a
-long trip through Midgaard.  He is wearing the clothes of a simple
-peddler, but you can sense that he is more than this.  There is one
-feature that sticks out more than any other, and that is the patch he has
-covering his left eye.
-~
-6 128 1000 A 4
-45 -20 -20 45d8+1383 5d8+23
--1 9000 330000 28
--1 -1 1
-P
-generic_warrior
-P
-generic_mage
-S
-
-~
-F
-
-~
-#2592
-sleipnir horse~
-Sleipnir~
-A huge eight legged horse is being readied for a trip.
-~
-This horse is very different from any other that you have ever seen
-before. It is large and white, but the most distinguishing feature is the
-eight legs it has.  This horse is very impressive, and it would make a
-great steed for any warrior who could ride it.
-~
-2097216 0 500 A 3
-35 -14 -14 35d8+816 4d8+17
--1 0 160000 14
--1 -1 1
-S
-
-~
-F
-
-~
-#2593
-freke wolf~
-Freke~
-A large, grey, aged wolf is wandering around here.
-~
-This is the biggest wolf that you have ever seen.  You can tell that this
-wolf is meant as a guardian for someone.  This wolf would make a very
-effective guardian since you can see it has powerful jaws and claws.
-~
-64 32768 250 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 110000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#2594
-gere wolf~
-Gere~
-A large, grey, aged wolf is wandering around here.
-~
-This is the biggest wolf that you have ever seen.  You can tell that this
-wolf is meant as a guardian for someone.  This wolf would make a very
-effective guardian since you can see it has powerful jaws and claws.
-~
-64 32768 250 A 2
-30 -9 -9 30d8+588 3d8+17
--1 0 110000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#2595
-hugin raven~
-Hugin~
-A large raven is standing on some wood.
-~
-This is a very large, black bird.  This bird is making a lot of noise, as
-it seems to be sending out some kind of warning.  All that you can tell
-is this bird would make a great trophy mounted on anyone's wall.
-~
-64 0 0 A 1
-15 6 6 15d8+123 2d8+6
--1 0 30000 10
--1 -1 1
-S
-
-~
-F
-
-~
-#2596
-munin raven~
-Munin~
-A large raven is standing on some wood.
-~
-This is a very large, black bird.  This bird is making a lot of noise, as
-it seems to be sending out some kind of warning.  All that you can tell
-is this bird would make a great trophy mounted on anyone's wall.
-~
-0 0 0 A 1
-15 6 6 15d8+123 2d8+6
--1 0 30000 10
--1 -1 1
-S
-
-~
-F
-
-~
-#OBJECTS
-#2569
-key shiny golden~
-a shiny golden key~
-Light shines off a small key on the ground.
-~
-~
-18 0 16385 0
-2 0 0 0
-0 0 -1
-#2570
-key frigga room~
-the key to Frigga's room~
-A key with the name Frigga enscribed on it rests here.
-~
-~
-18 0 16385 0
-2 0 0 0
-0 0 -1
-#2571
-key thor room~
-the key to Thor's room~
-A key with the name Thor enscribed on it rests here.
-~
-~
-18 0 16385 0
-2 0 0 0
-0 0 -1
-#2572
-key needle~
-a long needle-shaped key~
-A long thin needle with a ruby on the end has been carelessly left
-here.
-~
-~
-18 0 16385 0
-2 0 0 0
-0 0 -1
-#2573
-red orb~
-a glowing red orb~
-A small red ball of light has been left here.
-~
-~
-1 33554465 81921 16777216
-0 0 -1 0
-1 203000 203000
-A
-40 3
-A
-9 10
-A
-29 134217728
-L
-65
-#2574
-serpent talon~
-a serpent talon~
-A large talon from a serpent is lying in the dirt here.
-~
-~
-5 0 8193 246
-0 7 3 1
-6 20000 20000
-A
-40 4
-A
-32 15
-L
-25
-#2575
-golden gauntlets~
-a pair of golden gauntlets~
-A well made pair of gauntlets are on the ground here.
-~
-~
-9 2 129 105
-20 20 0 0
-5 17000 12000
-A
-40 2
-L
-20
-#2576
-bone longsword~
-a longsword with a bone blade~
-A longsword with a white blade lies here.
-~
-~
-5 64 8193 0
-0 3 8 3
-7 10000 5000
-A
-19 4
-L
-40
-#2577
-vorpal sword steel~
-a Steel Vorpal Sword~
-A very sharp sword is lying on the ground here.
-~
-~
-5 66 8193 80
-0 5 4 3
-6 12000 5000
-A
-40 3
-L
-30
-#2578
-bronze mace~
-a Bronze Mace~
-A mace with a bronze head lies on the floor here.
-~
-~
-5 1 8193 8
-0 4 5 7
-7 20000 12000
-A
-40 2
-A
-25 -1
-L
-13
-#2579
-flaming longsword~
-a Flaming Longsword~
-A sword with a long, flaming blade has been left here.
-~
-~
-5 33620084 8193 67108929
-0 5 4 3
-22 50000 35000
-A
-40 2
-A
-30 57
-L
-55
-#2580
-double headed axe~
-a Double-headed Axe~
-A huge axe with two heads lies here looking quite cold.
-~
-~
-5 33620032 8193 67108985
-0 5 4 5
-22 50000 35000
-A
-40 2
-A
-30 72
-L
-43
-#2581
-green mana fireshield cure potion~
-a Bubbling Green Potion~
-A vile of bubbling green liquid has been left on the ground.
-~
-~
-10 33554432 16385 0
-50 100 81 83
-3 10000 10000
-#2582
-black red cloak~
-a Black-Red Cloak~
-A piece of black and red cloth has been discarded here.
-~
-~
-9 55 5 1610612736
-15 15 0 0
-5 20000 15000
-A
-29 2048
-L
-30
-#2583
-ring opal~
-an Opal Ring~
-A ring with a stone that blends into the dirt has been left here.
-~
-~
-9 1 3 0
-5 5 0 0
-1 30000 25000
-A
-40 2
-L
-23
-#2584
-white onyx blade~
-a White Onyx Blade~
-A blade made out of white stone has been carelessly left here.
-~
-~
-5 65 8193 16777216
-0 5 4 3
-5 20000 20000
-A
-40 5
-L
-56
-#2585
-branch staff~
-a staff made from a tree branch~
-A branch from a tree has been left in the dust here.
-~
-~
-4 33554534 16385 33554436
-50 5 5 64
-6 50000 40000
-#2586
-golden armband~
-a Golden Armband~
-A golden ring of metal glints from the lights of this room.
-~
-~
-9 1 4097 0
-10 10 0 0
-5 30000 27000
-A
-9 10
-A
-40 2
-L
-34
-#2587
-crystal ring~
-a Crystal Ring~
-A ring made out of glass lies hidden on the floor.
-~
-~
-9 33554432 3 4
-1 1 0 0
-2 40000 40000
-A
-9 30
-A
-40 1
-L
-44
-#2588
-steel mace~
-a Steel Mace~
-A high quality mace has been left here.
-~
-~
-5 168 8193 201
-0 5 5 7
-8 20000 17000
-A
-18 2
-A
-19 4
-L
-56
-#2589
-robe~
-a Magicians Robe~
-A well made robe hangs on the wall here.
-~
-~
-9 33554433 1021 62
-10 10 0 0
-6 35000 30000
-A
-9 10
-A
-3 3
-L
-43
-#2590
-flaming dagger~
-a Flaming Dagger~
-A dagger surrounded in flames lies here.
-~
-~
-5 53 24577 190
-0 5 4 1
-6 25000 20000
-A
-40 3
-L
-32
-#2591
-black staff~
-a Black Staff~
-A long black stick has been left in the dirt here.
-~
-~
-5 115 8193 570425372
-0 3 8 4
-9 30000 25000
-A
-30 25
-A
-40 3
-L
-65
-#2592
-grey cloak~
-a Dull Grey Cloak~
-A grey piece of cloth has been discarded here.
-~
-~
-9 33554483 5 16777216
-20 20 0 0
-6 54993 54993
-A
-35 30
-A
-40 1
-A
-5 1
-L
-48
-#2593
-white armor~
-some White Armor~
-Some brilliant white colored armor has been left on the ground here.
-~
-~
-9 33554437 9 33554665
-40 40 0 0
-16 65000 60000
-A
-40 3
-L
-34
-#2594
-sword defender~
-the Sword Defender~
-A very powerful looking sword leens against the wall here.
-~
-~
-5 33554501 8193 33554665
-0 7 6 3
-18 50000 50000
-A
-40 5
-A
-17 -20
-A
-25 -2
-L
-97
-#2595
-wand fire~
-the Wand of Fire~
-A small stick lies buried in the dirt here.
-~
-~
-3 49 16385 33554462
-50 20 20 110
-4 30000 25000
-#2596
-turquoise bracelet~
-a bracelet of gold and turquoise~
-A bracelet made out of a light blue stone and gold has been left on the
-floor.
-~
-~
-9 33554440 4097 16777216
-5 5 0 0
-3 20000 15000
-A
-5 2
-A
-2 1
-A
-19 1
-#2597
-brown sash~
-a Brown Sash~
-A small piece of cloth woven out of brown bear hairs lies on the floor
-here.
-~
-~
-9 33554450 1025 33554531
-1 1 0 0
-5 50000 35000
-A
-40 2
-L
-22
-#2598
-sword avenger~
-the Sword Avenger~
-A very well crafted sword has been carelessly abandoned in this room.
-~
-~
-5 33554437 8193 67108969
-0 6 4 3
-22 65000 50000
-A
-40 2
-L
-21
-#2599
-blue robe~
-a Blue Robe~
-A robe made out of blue cloth has been left hanging on the wall.
-~
-~
-9 33554550 1025 33554580
-10 10 0 0
-5 50000 40000
-A
-17 -30
-L
-32
-#2600
-diamond necklace~
-a diamond necklace~
-A necklace made out of diamonds has been carelessly discarded here.
-~
-~
-11 33554440 5 33554432
-0 0 0 0
-3 35000 30000
-A
-3 2
-A
-9 20
-L
-42
-#2601
-ribbon~
-a Ribbon of the Champion~
-A tiny piece of cloth is lying on the floor.
-~
-~
-9 16 16385 33554432
-5 5 0 0
-4 35000 20000
-A
-40 5
-A
-13 40
-L
-87
-#2602
-horned helm~
-a horned helm~
-A large helm with horns in it has been left here.
-~
-~
-9 33554437 17 33554665
-25 25 0 0
-7 45000 40000
-A
-40 2
-A
-1 2
-L
-45
-#2603
-gloves meginjarder~
-the gloves Meginjarder~
-A set of gloves that look good for fighting have been left here.
-~
-~
-9 33554465 129 67108963
-20 20 0 0
-6 55000 50000
-A
-40 3
-L
-37
-#2604
-hammer mjolnir~
-the Hammer Mjolnir~
-a large heavy looking hammer rests on the floor of this room.
-~
-~
-5 33554501 8193 134217961
-0 15 8 6
-35 75000 70000
-A
-40 5
-L
-52
-#2605
-horn valhalla~
-the Horn of Valhalla~
-A horn made from a walrus tusk is lying on the ground.
-~
-~
-3 33554449 16385 67109020
-50 100 100 1
-4 35000 30000
-L
-35
-#2606
-medallion warrior~
-the Medallion of a Warrior~
-A medallion of large size lies hidden in the dirt.
-~
-~
-11 33554439 5 33554667
-0 0 0 0
-5 45000 45000
-A
-1 2
-A
-40 2
-L
-43
-#2607
-seal hide boots~
-a pair of seal hide boots~
-A set of boots made out of an animal hide have been left here.
-~
-~
-9 33554449 65 33554432
-20 20 0 0
-7 40000 40000
-A
-40 3
-A
-2 1
-L
-39
-#2608
-sword odin~
-the Sword of Odin~
-A very nice looking sword has been left on the ground.
-~
-~
-5 33554437 8193 134217833
-0 7 4 3
-20 100000 85000
-A
-40 3
-L
-28
-#2609
-wood buckler~
-a buckler made of wood~
-A round small shield made out of a maple tree has been left here.
-~
-~
-9 17 513 33554432
-20 20 0 0
-5 30000 25000
-A
-40 2
-A
-5 1
-L
-33
 #ZONE
 #699
 Asgard~
@@ -2343,4 +2343,3 @@ D 0     2610     1     1
 D 0     2613     5     2
 D 0     2618     5     1
 S
-#SHOPS

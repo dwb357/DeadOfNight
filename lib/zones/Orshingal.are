@@ -1,3 +1,1084 @@
+#MOBILES
+#4150
+enfan blue~
+the blue enfan~
+There is an enfan here. It is dressed in a blue suit.
+~
+A small child-like being who struts about rather haughtily.
+~
+96 0 -400 A 0
+9 12 12 9d8+29 1d8+5
+-1 1800 4000 31
+-1 -1 1
+S
+
+~
+F
+
+~
+#4151
+enfan grey~
+the grey enfan~
+There is an enfan here. It is dressed in a grey suit.
+~
+A small child like being who struts about rather haughtily.
+~
+96 0 -550 A 1
+11 10 10 11d8+55 2d8+2
+-1 2200 10000 31
+-1 -1 1
+S
+
+~
+F
+
+~
+#4152
+enfan green~
+the green enfan~
+There is an enfan here. It is dressed in a green suit.
+~
+A small child like being who struts about rather haughtily.
+~
+96 0 -700 A 1
+13 8 8 13d8+86 2d8+4
+-1 2600 20000 31
+-1 -1 1
+S
+
+~
+F
+
+~
+#4153
+enfan purple~
+the purple enfan~
+There is an enfan here. It is dressed in a purple suit.
+~
+A small child like being who struts about rather haughtily.
+~
+96 0 -800 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 31
+-1 -1 1
+S
+
+~
+F
+
+~
+#4154
+enfan yellow~
+the yellow enfan~
+There is an enfan here. It is dressed in a yellow suit.
+~
+A small child like being who struts about rather haughtily.
+~
+96 0 -900 A 1
+17 4 4 17d8+166 2d8+8
+-1 3400 40000 31
+-1 -1 1
+S
+
+~
+F
+
+~
+#4155
+enfan black~
+the black enfan~
+There is a positively evil enfan in front of you.
+~
+He is dressed in black and carries a large weapon.
+~
+97 0 -1000 A 2
+22 -1 -1 22d8+299 3d8+9
+-1 4400 65000 31
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#4156
+enfan green enfan~
+the green enfan~
+There is an enfan here. It is dressed in a green suit.
+~
+A small child like being who struts about rather haughtily.
+~
+100 0 -700 A 1
+13 8 8 13d8+86 2d8+4
+-1 2600 20000 31
+-1 -1 1
+S
+
+~
+F
+
+~
+#4157
+enfan purple~
+the purple enfan~
+There is an enfan here. It is dressed in a purple suit.
+~
+A small child like being who struts about rather haughtily.
+~
+96 0 -800 A 1
+15 6 6 15d8+123 2d8+6
+-1 3000 30000 31
+-1 -1 1
+S
+
+~
+F
+
+~
+#4158
+enfan yellow~
+the yellow enfan~
+There is an enfan here. It is dressed in a yellow suit.
+~
+A small child like being who struts about rather haughtily.
+~
+100 0 -900 A 1
+17 4 4 17d8+166 2d8+8
+-1 3400 40000 31
+-1 -1 1
+S
+
+~
+F
+
+~
+#4159
+gargoyle stone~
+the gargoyle~
+A stone gargoyle stands before you blocking your way.
+~
+A creature of from nightmares stands here!  It guards the entrance to
+this vile city of treachery, Orshingal.
+~
+34 0 -500 A 1
+12 9 9 12d8+70 2d8+3
+-1 2400 15000 35
+-1 -1 4 16 0 0
+S
+
+~
+F
+
+~
+#4160
+guard~
+a guard with a dog~
+A guard with a dog is glaring at you.
+~
+You are being glared at by a professional thug. His beady little eyes
+burn holes in your soul. He asks you what you are doing here. You notice
+he is having a hard time holding back the dog that wants to rip your
+throat out.
+~
+2 0 0 A 1
+20 1 1 20d8+241 2d8+11
+-1 0 55000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#4161
+guard~
+a guard with a dog~
+A professional guard for hire is standing here.
+~
+This guard seems to move with fluid grace. She seems to do her work well
+since the dog she is holding hasn't killed you yet. It may be a challenge
+to get by her.
+~
+2 0 0 A 2
+22 -1 -1 22d8+299 3d8+9
+-1 4400 65000 13
+-1 -1 2
+S
+
+~
+F
+
+~
+#4162
+dog~
+a large guard dog~
+A large guard dog strains to get at you!
+~
+The dog is large. It has been bred, you think, from alaskan husky and pit
+bull with a little bit or clydesdale horse thrown in for luck. It doesn't
+look cute, friendly or nice since it wants you for lunch!
+~
+96 0 0 A 1
+15 6 6 15d8+123 2d8+6
+-1 0 30000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#4163
+guard~
+a guard on duty~
+A guard on duty.
+~
+The guard looks relaxed but you notice the weapon is close at hand.  All
+armor and weapons are in excellent condition showing that the funders are
+well financed.
+~
+34 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+6000 110000
+-1 -1 1
+S
+
+~
+F
+
+~
+#4164
+guard~
+a guard on duty~
+A guard on duty.
+~
+The guard looks relaxed but you notice the weapon is close at hand.  All
+armor and weapons are in excellent condition showing that the funders are
+well financed.
+~
+34 0 0 A 2
+30 -9 -9 30d8+588 3d8+17
+6000 110000
+-1 -1 2
+S
+
+~
+F
+
+~
+#4165
+kennel master~
+the kennel master~
+The kennel master is screaming at you to leave!
+~
+The kennel master is a burly and hard edged kind of guy. His hands are
+scarred and he seems to have a short temper. He must since he doesn't
+even know you and already he is screaming at you!
+~
+35 0 0 A 3
+35 -14 -14 35d8+816 4d8+17
+7000 160000
+-1 -1 1
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#4166
+bolgard hero~
+Bolgard the hero~
+A shadow hero is here.
+~
+A shadow detaches itself from the corner and you see a glimpse.  This
+person knows his way around. He is wearing equipment that is quiet but
+useful. You don't see his face but you do hear a low chuckle as he
+leaves.
+~
+7 0 -500 A 4
+50 -20 -20 50d8+1721 5d8+28
+10000 500000
+-1 -1 1
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#4167
+sleeping person~
+a sleeping person~
+Someone is sleeping in the bed. Shhhhhhhh.
+~
+At this distance you can't tell who is in the bed.
+~
+2 0 -500 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 1
+S
+
+~
+F
+
+~
+#4168
+akus talb~
+Akus Talb~
+Akus Talb is reading a large tome quietly by candlelight.
+~
+Akus is a drow elf. He has been shunned by his kind for years ever since
+he went above ground. He has violet eyes and shocking white hair on a
+deep black brow. He began adventuring over 300 years ago and has decided
+to retire. Here. You see, you are in his house.
+~
+3 8 0 L 3
+40 -19 -19 40d8+1081 4d8+22
+-1 8000 220000 29
+-1 -1 1
+You see Akus Talb scribble some notes in the tome he is reading.
+~
+You hear the flipping of pages.
+~
+P
+generic_cleric
+S
+You see Akus Talb scribble some notes in the tome he is reading.
+~
+F
+You hear the flipping of pages.
+~
+#4169
+dragon illusion~
+a small dragon~
+A small dragon sleeps upon a bed of coins.
+~
+The dragon is golden and it seems to have a faint shimmering about its
+body. You can't really tell what it is from.
+~
+2 0 501 A 2
+25 -4 -4 25d8+396 3d8+12
+-1 25000 80000 24
+4 -1 1
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#4170
+dragon golden~
+golden dragon~
+A large golden dragon is resting here with wings folded neatly.
+~
+This dragon is impressive. Perfect form, color and manners.  It first
+asks you what you are doing here before it tries to kill you for trying
+to take its precious gold.
+~
+4194306 0 501 A 4
+45 -20 -20 45d8+1383 5d8+23
+-1 45000 330000 24
+-1 -1 2
+P
+BreathWeapon
+S
+
+~
+F
+
+~
+#OBJECTS
+#4150
+trap nitro~
+a nitro trap~
+A nitro trap is here
+~
+~
+14 0 1 0
+509 10 20 1
+10 500 500
+#4151
+bag holding~
+a bag of holding~
+a Large bag lies here at your feet.
+~
+~
+15 66 1 16777216
+100 0 0 0
+1 5000 200
+#4152
+greaves golden~
+a pair of Golden Greaves~
+A pair of golden greaves lie here.
+~
+~
+9 0 33 1107296481
+10 10 0 0
+1 23500 23500
+A
+40 3
+#4153
+armlets golden~
+a pair of Golden Armlets~
+Some golden armlets have be left here.
+~
+~
+9 0 257 1107296481
+10 10 0 0
+4 23200 11600
+A
+40 3
+#4154
+one ring kennel~
+the one true ring~
+The one true Ring is here.
+~
+~
+9 33554496 3 2214592887
+25 25 0 0
+3 350000 350000
+A
+29 2
+A
+40 1
+A
+34 10
+A
+17 -25
+#4155
+gold coins treasure~
+a heaping pile of gold~
+A heaping pile of gold fills the room.
+~
+~
+20 0 1 0
+50000 0 0 0
+0 0 0
+#4156
+sword two two-handed~
+a two-handed sword~
+A large sword lies here.
+~
+~
+5 536870976 8193 0
+0 6 3 3
+18 20000 20000
+A
+40 2
+#4157
+gauntlets ogre power~
+the gauntlets of ogre power~
+Some heavy gauntlets lie here.
+~
+~
+9 33554432 129 0
+10 10 0 0
+13 75000 75000
+A
+1 2
+A
+40 5
+A
+41 5
+L
+43
+#4158
+potion healing golden~
+a golden potion~
+A small golden potion rests here.
+~
+~
+10 64 16385 0
+12 15 -1 -1
+1 5500 950
+#4159
+potion healing silver~
+a silver potion~
+A small silver vial rests here.
+~
+~
+10 64 16385 0
+12 83 -1 -1
+1 3300 500
+#4160
+gauntlets plate~
+a pair of plate gauntlets~
+A pair of plate gauntlets is lying on the ground.
+~
+~
+9 0 129 73
+7 7 0 0
+8 500 70
+#4161
+plate leggings~
+a pair of plate leggings~
+A pair of plate leggings is lying here on the ground.
+~
+~
+9 0 33 73
+7 7 0 0
+8 500 70
+#4162
+sleeves plate~
+a pair of plate sleeves~
+a pair of plate sleeves is lying here.
+~
+~
+9 0 257 73
+7 7 0 0
+8 500 70
+#4163
+bastard two sword~
+a two-handed bastard sword~
+A two handed bastard sword lies here.
+~
+~
+5 536870912 8193 0
+0 2 8 0
+18 1000 400
+#4164
+field plate~
+a suit of field plate~
+A suit of field plate lies here.
+~
+~
+9 0 9 73
+12 12 0 0
+28 8000 1000
+#4165
+gloves swordsman~
+some swordsman's gloves~
+Some sleek gloves are here.
+~
+~
+9 0 129 2147483721
+5 5 0 0
+1 1500 500
+A
+18 2
+A
+19 1
+#4166
+banded mail~
+a glowing suit of banded mail~
+A glowing suit of banded mail lies on the ground.
+~
+~
+9 33554497 9 73
+6 6 0 0
+0 50000 50000
+A
+17 -30
+A
+24 -2
+#4167
+quickling bracers~
+some Quickling Bracers~
+Someone, in their haste, has forget to pick up the bracers lying here.
+~
+~
+9 65 257 0
+6 6 0 0
+5 10000 5000
+A
+2 1
+A
+17 -2
+#4168
+short sword of speed~
+a Short sword of Speed~
+a Short sword of Speed lies here.
+~
+~
+5 65 8193 0
+0 1 6 1
+6 12000 6000
+A
+18 3
+A
+2 1
+#4169
+gloves dwarf~
+some Dwarven gloves~
+Thick dwarven gloves lay here.
+~
+~
+9 69 129 107
+3 3 0 0
+2 14000 8300
+A
+1 1
+A
+5 1
+#4170
+cloak black hooded~
+a black, hooded cloak~
+A large, hooded cloak, as dark as the night, has been left here.
+~
+~
+9 33554496 1025 14
+10 10 0 0
+10 15000 20001
+A
+23 -2
+A
+17 -20
+#4171
+ring silver~
+a glinting ring of silver~
+A lovely silver ring has been left here.
+~
+~
+1 64 65539 0
+0 0 10 0
+1 10000 3000
+A
+17 -10
+A
+18 2
+#4172
+gloves thin black~
+a pair of thin black gloves~
+A pair of gloves lie here.
+~
+~
+9 33554432 129 33554432
+25 25 0 0
+4 30000 30000
+A
+37 15
+A
+40 2
+A
+5 1
+A
+38 15
+L
+20
+#4173
+duritium blade fighter~
+a duritium blade~
+A blade crafted of fine duritium lies in the dirt.
+~
+~
+5 65 24577 0
+0 4 4 3
+10 30000 19000
+A
+40 5
+#4174
+sting scorpio tail galaxy~
+a wicked Scorpio's sting~
+The tail of a scorpion is sitting here, deadly.
+~
+~
+5 33554497 24577 33554919
+0 4 4 10
+7 60000 60000
+A
+40 3
+A
+32 35
+#4175
+crown strange medusa~
+a crown~
+A strange crown
+~
+~
+9 0 17 0
+20 20 0 0
+5 5000 5000
+A
+1 1
+A
+40 3
+#4176
+sabre fine pirate~
+a sabre~
+A fine sabre is lying here.
+~
+~
+5 1 8193 0
+0 2 6 3
+20 2500 2500
+A
+40 1
+A
+9 2
+#4177
+shield buckler pirate~
+a buckler~
+A buckler is lying here
+~
+~
+9 0 513 0
+15 15 0 0
+5 3000 3000
+A
+18 1
+A
+5 1
+#4178
+drow chain shirt~
+a drow chain shirt~
+A drow chain shirt lies here
+~
+~
+9 64 9 0
+8 8 0 0
+5 8000 2000
+A
+17 -10
+#4179
+long leather whip~
+a long leather whip~
+A long leather whip lies in coils on the ground.
+~
+~
+5 64 8193 0
+0 4 2 2
+8 1000 500
+A
+18 1
+#4180
+metal plate breast~
+a metal breast plate~
+A metal breast plate is lying on the ground.
+~
+~
+9 0 9 73
+7 7 0 0
+32 2000 250
+#4181
+gauntlets metal~
+a pair of metal gauntlets~
+A pair of metal gauntlets is lying on the ground.
+~
+~
+9 0 129 73
+7 7 0 0
+8 500 70
+#4182
+helm metal~
+a metal helm~
+A metal helm is lying here on the ground.
+~
+~
+9 0 17 73
+7 7 0 0
+8 500 70
+#4183
+leggings metal~
+a pair of metal leggings~
+A pair of metal leggings are lying here on the ground.
+~
+~
+9 0 33 73
+7 7 0 0
+8 500 70
+#4184
+metal sleeves~
+a pair of metal sleeves~
+a pair of metal sleeves is lying here.
+~
+~
+9 0 257 73
+7 7 0 0
+8 500 70
+#4185
+key gold~
+a gold key~
+There is a gold key here
+~
+~
+18 0 1 0
+2 0 0 0
+1 1 -1
+#4186
+key old~
+an old key~
+There is a old key here
+~
+~
+18 0 1 0
+2 0 0 0
+1 1 -1
+#4187
+boots strange~
+a pair of strange boots~
+A pair of strange boots sit on the floor rather correctly
+~
+~
+9 0 65 14
+7 7 0 0
+2 8500 6200
+A
+1 1
+A
+5 1
+#4188
+galactic claymore~
+a galactic claymore~
+A galactic claymore sits heavily on the ground.
+~
+~
+5 64 8193 0
+0 3 10 3
+16 20000 15000
+A
+4 -3
+A
+13 -15
+#4189
+metallic shield~
+a metallic shield~
+A metallic shield has been dropped here.
+~
+~
+9 33554433 513 73
+5 5 0 0
+6 20000 20000
+A
+1 1
+A
+24 -2
+A
+17 -30
+#4190
+opal bracelet~
+an opal bracelet~
+You see an opal bracelet here.
+~
+~
+9 0 4097 0
+1 1 0 0
+1 8000 4000
+A
+5 1
+A
+40 1
+#4191
+display case~
+a display case~
+There is a large display case here.
+~
+~
+15 0 0 0
+1000 13 4192 0
+1000 0 0
+L
+20
+#4192
+key chain~
+a key chain~
+A large chain of keys hangs on the wall
+~
+~
+18 0 1 0
+2 0 0 0
+1 10 -1
+#4193
+sword bronze~
+a bronze sword~
+A long bronze sword has been left here.
+~
+~
+5 0 8193 0
+0 3 8 3
+8 2250 1500
+A
+40 2
+#4194
+runed dagger~
+a runed dagger~
+A runed dagger, almost hidden from sight, lies here.
+~
+~
+5 1 24577 2147483648
+0 3 8 11
+5 15000 15000
+A
+40 3
+#4195
+collar dog~
+a collar~
+a leather spiked collar sits here.
+~
+~
+9 0 4101 0
+8 8 0 0
+2 1000 2000
+A
+17 -10
+A
+40 1
+#4196
+collar magical~
+a collar~
+a leather spiked collar sits here.
+~
+~
+9 0 4101 0
+18 18 0 0
+2 10000 20000
+A
+17 -20
+A
+40 3
+#4197
+oak wood key~
+an oak key~
+A key made from oak affixed with a red tag rests here.
+~
+~
+18 129 0 0
+2 0 0 0
+1 1 -1
+#4198
+mesh boots kennel~
+some mesh boots~
+A pile of what looks like woven steel rests here.
+~
+~
+9 33554560 65 503
+15 15 0 0
+4 40000 40000
+A
+17 -25
+A
+32 40
+A
+33 5
+A
+14 20
+#4199
+obsidian circlet kennel~
+a circlet of obsidian~
+a circlet of obsidian rests here.
+~
+~
+9 33554464 17 33554604
+5 5 0 0
+2 60000 60000
+A
+40 1
+A
+12 42
+A
+3 1
+#4200
+rod obsidian kennel~
+an embossed rod of obsidian~
+An utterly sinister obsidian rod with some writing sits here.
+~
+~
+5 33554560 8193 67109116
+0 6 6 0
+18 80000 80000
+A
+40 3
+A
+30 70
+A
+27 8
+E
+embossed embossing writing~
+The rod bears the simple inscription:  "The Regulator".
+~
+#4201
+thin dirk kennel~
+a thin dirk~
+In front of you is a razor sharp, very thin black dirk.
+~
+~
+5 33554592 8193 134218231
+0 11 3 11
+5 120000 120000
+A
+18 5
+A
+18 3
+A
+32 20
+#4202
+cloak dark blue pile silk~
+a pile of blue silk~
+A pile of dark blue silk lies here, rustling slightly.
+~
+~
+9 1 5 0
+10 10 0 0
+5 35000 35000
+A
+40 2
+A
+26 4
+#4203
+flaming bracelet~
+a flaming bracelet~
+A diamond studded bracelet lies here, burning fiercely.
+~
+~
+9 33554432 4097 73
+6 6 0 0
+2 25000 25000
+A
+40 2
+A
+25 -3
+#4204
+black onyx ring~
+a black onyx ring~
+A black onyx ring lies here, just barely visible.
+~
+~
+9 33554432 3 0
+12 12 0 0
+1 50000 50000
+A
+18 3
+A
+19 2
+#4205
+ring wizardry kennel~
+Akus Talb's ring of wizardry~
+A signet ring of the great Akus Talb is here!
+~
+~
+9 33554496 3 134217868
+20 20 0 0
+1 150000 150000
+A
+12 50
+A
+9 5
+A
+40 2
+#4206
+diamond bracelet~
+a Diamond Bracelet~
+A diamond bracelet lies here.
+~
+~
+9 33554432 4097 0
+20 20 0 0
+1 75000 75000
+A
+9 20
+A
+40 3
+A
+17 -15
+L
+45
 #ROOMS
 #4150
 Ershteep Road~
@@ -1078,1087 +2159,6 @@ D2
 ~
 0 -1 4209
 S
-#MOBILES
-#4150
-enfan blue~
-the blue enfan~
-There is an enfan here. It is dressed in a blue suit.
-~
-A small child-like being who struts about rather haughtily.
-~
-96 0 -400 A 0
-9 12 12 9d8+29 1d8+5
--1 1800 4000 31
--1 -1 1
-S
-
-~
-F
-
-~
-#4151
-enfan grey~
-the grey enfan~
-There is an enfan here. It is dressed in a grey suit.
-~
-A small child like being who struts about rather haughtily.
-~
-96 0 -550 A 1
-11 10 10 11d8+55 2d8+2
--1 2200 10000 31
--1 -1 1
-S
-
-~
-F
-
-~
-#4152
-enfan green~
-the green enfan~
-There is an enfan here. It is dressed in a green suit.
-~
-A small child like being who struts about rather haughtily.
-~
-96 0 -700 A 1
-13 8 8 13d8+86 2d8+4
--1 2600 20000 31
--1 -1 1
-S
-
-~
-F
-
-~
-#4153
-enfan purple~
-the purple enfan~
-There is an enfan here. It is dressed in a purple suit.
-~
-A small child like being who struts about rather haughtily.
-~
-96 0 -800 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 31
--1 -1 1
-S
-
-~
-F
-
-~
-#4154
-enfan yellow~
-the yellow enfan~
-There is an enfan here. It is dressed in a yellow suit.
-~
-A small child like being who struts about rather haughtily.
-~
-96 0 -900 A 1
-17 4 4 17d8+166 2d8+8
--1 3400 40000 31
--1 -1 1
-S
-
-~
-F
-
-~
-#4155
-enfan black~
-the black enfan~
-There is a positively evil enfan in front of you.
-~
-He is dressed in black and carries a large weapon.
-~
-97 0 -1000 A 2
-22 -1 -1 22d8+299 3d8+9
--1 4400 65000 31
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#4156
-enfan green enfan~
-the green enfan~
-There is an enfan here. It is dressed in a green suit.
-~
-A small child like being who struts about rather haughtily.
-~
-100 0 -700 A 1
-13 8 8 13d8+86 2d8+4
--1 2600 20000 31
--1 -1 1
-S
-
-~
-F
-
-~
-#4157
-enfan purple~
-the purple enfan~
-There is an enfan here. It is dressed in a purple suit.
-~
-A small child like being who struts about rather haughtily.
-~
-96 0 -800 A 1
-15 6 6 15d8+123 2d8+6
--1 3000 30000 31
--1 -1 1
-S
-
-~
-F
-
-~
-#4158
-enfan yellow~
-the yellow enfan~
-There is an enfan here. It is dressed in a yellow suit.
-~
-A small child like being who struts about rather haughtily.
-~
-100 0 -900 A 1
-17 4 4 17d8+166 2d8+8
--1 3400 40000 31
--1 -1 1
-S
-
-~
-F
-
-~
-#4159
-gargoyle stone~
-the gargoyle~
-A stone gargoyle stands before you blocking your way.
-~
-A creature of from nightmares stands here!  It guards the entrance to
-this vile city of treachery, Orshingal.
-~
-34 0 -500 A 1
-12 9 9 12d8+70 2d8+3
--1 2400 15000 35
--1 -1 4 16 0 0
-S
-
-~
-F
-
-~
-#4160
-guard~
-a guard with a dog~
-A guard with a dog is glaring at you.
-~
-You are being glared at by a professional thug. His beady little eyes
-burn holes in your soul. He asks you what you are doing here. You notice
-he is having a hard time holding back the dog that wants to rip your
-throat out.
-~
-2 0 0 A 1
-20 1 1 20d8+241 2d8+11
--1 0 55000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#4161
-guard~
-a guard with a dog~
-A professional guard for hire is standing here.
-~
-This guard seems to move with fluid grace. She seems to do her work well
-since the dog she is holding hasn't killed you yet. It may be a challenge
-to get by her.
-~
-2 0 0 A 2
-22 -1 -1 22d8+299 3d8+9
--1 4400 65000 13
--1 -1 2
-S
-
-~
-F
-
-~
-#4162
-dog~
-a large guard dog~
-A large guard dog strains to get at you!
-~
-The dog is large. It has been bred, you think, from alaskan husky and pit
-bull with a little bit or clydesdale horse thrown in for luck. It doesn't
-look cute, friendly or nice since it wants you for lunch!
-~
-96 0 0 A 1
-15 6 6 15d8+123 2d8+6
--1 0 30000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#4163
-guard~
-a guard on duty~
-A guard on duty.
-~
-The guard looks relaxed but you notice the weapon is close at hand.  All
-armor and weapons are in excellent condition showing that the funders are
-well financed.
-~
-34 0 0 A 2
-30 -9 -9 30d8+588 3d8+17
-6000 110000
--1 -1 1
-S
-
-~
-F
-
-~
-#4164
-guard~
-a guard on duty~
-A guard on duty.
-~
-The guard looks relaxed but you notice the weapon is close at hand.  All
-armor and weapons are in excellent condition showing that the funders are
-well financed.
-~
-34 0 0 A 2
-30 -9 -9 30d8+588 3d8+17
-6000 110000
--1 -1 2
-S
-
-~
-F
-
-~
-#4165
-kennel master~
-the kennel master~
-The kennel master is screaming at you to leave!
-~
-The kennel master is a burly and hard edged kind of guy. His hands are
-scarred and he seems to have a short temper. He must since he doesn't
-even know you and already he is screaming at you!
-~
-35 0 0 A 3
-35 -14 -14 35d8+816 4d8+17
-7000 160000
--1 -1 1
-P
-BreathWeapon
-S
-
-~
-F
-
-~
-#4166
-bolgard hero~
-Bolgard the hero~
-A shadow hero is here.
-~
-A shadow detaches itself from the corner and you see a glimpse.  This
-person knows his way around. He is wearing equipment that is quiet but
-useful. You don't see his face but you do hear a low chuckle as he
-leaves.
-~
-7 0 -500 A 4
-50 -20 -20 50d8+1721 5d8+28
-10000 500000
--1 -1 1
-P
-BreathWeapon
-S
-
-~
-F
-
-~
-#4167
-sleeping person~
-a sleeping person~
-Someone is sleeping in the bed. Shhhhhhhh.
-~
-At this distance you can't tell who is in the bed.
-~
-2 0 -500 A 0
-10 11 11 10d8+41 1d8+6
-2000 5000
--1 -1 1
-S
-
-~
-F
-
-~
-#4168
-akus talb~
-Akus Talb~
-Akus Talb is reading a large tome quietly by candlelight.
-~
-Akus is a drow elf. He has been shunned by his kind for years ever since
-he went above ground. He has violet eyes and shocking white hair on a
-deep black brow. He began adventuring over 300 years ago and has decided
-to retire. Here. You see, you are in his house.
-~
-3 8 0 L 3
-40 -19 -19 40d8+1081 4d8+22
--1 8000 220000 29
--1 -1 1
-You see Akus Talb scribble some notes in the tome he is reading.
-~
-You hear the flipping of pages.
-~
-P
-generic_cleric
-S
-You see Akus Talb scribble some notes in the tome he is reading.
-~
-F
-You hear the flipping of pages.
-~
-#4169
-dragon illusion~
-a small dragon~
-A small dragon sleeps upon a bed of coins.
-~
-The dragon is golden and it seems to have a faint shimmering about its
-body. You can't really tell what it is from.
-~
-2 0 501 A 2
-25 -4 -4 25d8+396 3d8+12
--1 25000 80000 24
-4 -1 1
-P
-BreathWeapon
-S
-
-~
-F
-
-~
-#4170
-dragon golden~
-golden dragon~
-A large golden dragon is resting here with wings folded neatly.
-~
-This dragon is impressive. Perfect form, color and manners.  It first
-asks you what you are doing here before it tries to kill you for trying
-to take its precious gold.
-~
-4194306 0 501 A 4
-45 -20 -20 45d8+1383 5d8+23
--1 45000 330000 24
--1 -1 2
-P
-BreathWeapon
-S
-
-~
-F
-
-~
-#OBJECTS
-#4150
-trap nitro~
-a nitro trap~
-A nitro trap is here
-~
-~
-14 0 1 0
-509 10 20 1
-10 500 500
-#4151
-bag holding~
-a bag of holding~
-a Large bag lies here at your feet.
-~
-~
-15 66 1 16777216
-100 0 0 0
-1 5000 200
-#4152
-greaves golden~
-a pair of Golden Greaves~
-A pair of golden greaves lie here.
-~
-~
-9 0 33 1107296481
-10 10 0 0
-1 23500 23500
-A
-40 3
-#4153
-armlets golden~
-a pair of Golden Armlets~
-Some golden armlets have be left here.
-~
-~
-9 0 257 1107296481
-10 10 0 0
-4 23200 11600
-A
-40 3
-#4154
-one ring kennel~
-the one true ring~
-The one true Ring is here.
-~
-~
-9 33554496 3 2214592887
-25 25 0 0
-3 350000 350000
-A
-29 2
-A
-40 1
-A
-34 10
-A
-17 -25
-#4155
-gold coins treasure~
-a heaping pile of gold~
-A heaping pile of gold fills the room.
-~
-~
-20 0 1 0
-50000 0 0 0
-0 0 0
-#4156
-sword two two-handed~
-a two-handed sword~
-A large sword lies here.
-~
-~
-5 536870976 8193 0
-0 6 3 3
-18 20000 20000
-A
-40 2
-#4157
-gauntlets ogre power~
-the gauntlets of ogre power~
-Some heavy gauntlets lie here.
-~
-~
-9 33554432 129 0
-10 10 0 0
-13 75000 75000
-A
-1 2
-A
-40 5
-A
-41 5
-L
-43
-#4158
-potion healing golden~
-a golden potion~
-A small golden potion rests here.
-~
-~
-10 64 16385 0
-12 15 -1 -1
-1 5500 950
-#4159
-potion healing silver~
-a silver potion~
-A small silver vial rests here.
-~
-~
-10 64 16385 0
-12 83 -1 -1
-1 3300 500
-#4160
-gauntlets plate~
-a pair of plate gauntlets~
-A pair of plate gauntlets is lying on the ground.
-~
-~
-9 0 129 73
-7 7 0 0
-8 500 70
-#4161
-plate leggings~
-a pair of plate leggings~
-A pair of plate leggings is lying here on the ground.
-~
-~
-9 0 33 73
-7 7 0 0
-8 500 70
-#4162
-sleeves plate~
-a pair of plate sleeves~
-a pair of plate sleeves is lying here.
-~
-~
-9 0 257 73
-7 7 0 0
-8 500 70
-#4163
-bastard two sword~
-a two-handed bastard sword~
-A two handed bastard sword lies here.
-~
-~
-5 0 8193 0
-0 2 8 0
-18 1000 400
-#4164
-field plate~
-a suit of field plate~
-A suit of field plate lies here.
-~
-~
-9 0 9 73
-12 12 0 0
-28 8000 1000
-#4165
-gloves swordsman~
-some swordsman's gloves~
-Some sleek gloves are here.
-~
-~
-9 0 129 2147483721
-5 5 0 0
-1 1500 500
-A
-18 2
-A
-19 1
-#4166
-banded mail~
-a glowing suit of banded mail~
-A glowing suit of banded mail lies on the ground.
-~
-~
-9 33554497 9 73
-6 6 0 0
-0 50000 50000
-A
-17 -30
-A
-24 -2
-#4167
-quickling bracers~
-some Quickling Bracers~
-Someone, in their haste, has forget to pick up the bracers lying here.
-~
-~
-9 65 257 0
-6 6 0 0
-5 10000 5000
-A
-2 1
-A
-17 -2
-#4168
-short sword of speed~
-a Short sword of Speed~
-a Short sword of Speed lies here.
-~
-~
-5 65 8193 0
-0 1 6 1
-6 12000 6000
-A
-18 3
-A
-2 1
-#4169
-gloves dwarf~
-some Dwarven gloves~
-Thick dwarven gloves lay here.
-~
-~
-9 69 129 107
-3 3 0 0
-2 14000 8300
-A
-1 1
-A
-5 1
-#4170
-cloak black hooded~
-a black, hooded cloak~
-A large, hooded cloak, as dark as the night, has been left here.
-~
-~
-9 33554496 1025 14
-10 10 0 0
-10 15000 20001
-A
-23 -2
-A
-17 -20
-#4171
-ring silver~
-a glinting ring of silver~
-A lovely silver ring has been left here.
-~
-~
-1 64 65539 0
-0 0 10 0
-1 10000 3000
-A
-17 -10
-A
-18 2
-#4172
-gloves thin black~
-a pair of thin black gloves~
-A pair of gloves lie here.
-~
-~
-9 33554432 129 33554432
-25 25 0 0
-4 30000 30000
-A
-37 15
-A
-40 2
-A
-5 1
-A
-38 15
-L
-20
-#4173
-duritium blade fighter~
-a duritium blade~
-A blade crafted of fine duritium lies in the dirt.
-~
-~
-5 65 24577 0
-0 4 4 3
-10 30000 19000
-A
-40 5
-#4174
-sting scorpio tail galaxy~
-a wicked Scorpio's sting~
-The tail of a scorpion is sitting here, deadly.
-~
-~
-5 33554497 24577 33554919
-0 4 4 10
-7 60000 60000
-A
-40 3
-A
-32 35
-#4175
-crown strange medusa~
-a crown~
-A strange crown
-~
-~
-9 0 17 0
-20 20 0 0
-5 5000 5000
-A
-1 1
-A
-40 3
-#4176
-sabre fine pirate~
-a sabre~
-A fine sabre is lying here.
-~
-~
-5 1 8193 0
-0 2 6 3
-20 2500 2500
-A
-40 1
-A
-9 2
-#4177
-shield buckler pirate~
-a buckler~
-A buckler is lying here
-~
-~
-9 0 513 0
-15 15 0 0
-5 3000 3000
-A
-18 1
-A
-5 1
-#4178
-drow chain shirt~
-a drow chain shirt~
-A drow chain shirt lies here
-~
-~
-9 64 9 0
-8 8 0 0
-5 8000 2000
-A
-17 -10
-#4179
-long leather whip~
-a long leather whip~
-A long leather whip lies in coils on the ground.
-~
-~
-5 64 8193 0
-0 4 2 2
-8 1000 500
-A
-18 1
-#4180
-metal plate breast~
-a metal breast plate~
-A metal breast plate is lying on the ground.
-~
-~
-9 0 9 73
-7 7 0 0
-32 2000 250
-#4181
-gauntlets metal~
-a pair of metal gauntlets~
-A pair of metal gauntlets is lying on the ground.
-~
-~
-9 0 129 73
-7 7 0 0
-8 500 70
-#4182
-helm metal~
-a metal helm~
-A metal helm is lying here on the ground.
-~
-~
-9 0 17 73
-7 7 0 0
-8 500 70
-#4183
-leggings metal~
-a pair of metal leggings~
-A pair of metal leggings are lying here on the ground.
-~
-~
-9 0 33 73
-7 7 0 0
-8 500 70
-#4184
-metal sleeves~
-a pair of metal sleeves~
-a pair of metal sleeves is lying here.
-~
-~
-9 0 257 73
-7 7 0 0
-8 500 70
-#4185
-key gold~
-a gold key~
-There is a gold key here
-~
-~
-18 0 1 0
-2 0 0 0
-1 1 -1
-#4186
-key old~
-an old key~
-There is a old key here
-~
-~
-18 0 1 0
-2 0 0 0
-1 1 -1
-#4187
-boots strange~
-a pair of strange boots~
-A pair of strange boots sit on the floor rather correctly
-~
-~
-9 0 65 14
-7 7 0 0
-2 8500 6200
-A
-1 1
-A
-5 1
-#4188
-galactic claymore~
-a galactic claymore~
-A galactic claymore sits heavily on the ground.
-~
-~
-5 64 8193 0
-0 3 10 3
-16 20000 15000
-A
-4 -3
-A
-13 -15
-#4189
-metallic shield~
-a metallic shield~
-A metallic shield has been dropped here.
-~
-~
-9 33554433 513 73
-5 5 0 0
-6 20000 20000
-A
-1 1
-A
-24 -2
-A
-17 -30
-#4190
-opal bracelet~
-an opal bracelet~
-You see an opal bracelet here.
-~
-~
-9 0 4097 0
-1 1 0 0
-1 8000 4000
-A
-5 1
-A
-40 1
-#4191
-display case~
-a display case~
-There is a large display case here.
-~
-~
-15 0 0 0
-1000 13 4192 0
-1000 0 0
-L
-20
-#4192
-key chain~
-a key chain~
-A large chain of keys hangs on the wall
-~
-~
-18 0 1 0
-2 0 0 0
-1 10 -1
-#4193
-sword bronze~
-a bronze sword~
-A long bronze sword has been left here.
-~
-~
-5 0 8193 0
-0 3 8 3
-8 2250 1500
-A
-40 2
-#4194
-runed dagger~
-a runed dagger~
-A runed dagger, almost hidden from sight, lies here.
-~
-~
-5 1 24577 2147483648
-0 3 8 11
-5 15000 15000
-A
-40 3
-#4195
-collar dog~
-a collar~
-a leather spiked collar sits here.
-~
-~
-9 0 4101 0
-8 8 0 0
-2 1000 2000
-A
-17 -10
-A
-40 1
-#4196
-collar magical~
-a collar~
-a leather spiked collar sits here.
-~
-~
-9 0 4101 0
-18 18 0 0
-2 10000 20000
-A
-17 -20
-A
-40 3
-#4197
-oak wood key~
-an oak key~
-A key made from oak affixed with a red tag rests here.
-~
-~
-18 129 0 0
-2 0 0 0
-1 1 -1
-#4198
-mesh boots kennel~
-some mesh boots~
-A pile of what looks like woven steel rests here.
-~
-~
-9 33554560 65 503
-15 15 0 0
-4 40000 40000
-A
-17 -25
-A
-32 40
-A
-33 5
-A
-14 20
-#4199
-obsidian circlet kennel~
-a circlet of obsidian~
-a circlet of obsidian rests here.
-~
-~
-9 33554464 17 33554604
-5 5 0 0
-2 60000 60000
-A
-40 1
-A
-12 42
-A
-3 1
-#4200
-rod obsidian kennel~
-an embossed rod of obsidian~
-An utterly sinister obsidian rod with some writing sits here.
-~
-~
-5 33554560 8193 67109116
-0 6 6 0
-18 80000 80000
-A
-40 3
-A
-30 70
-A
-27 8
-E
-embossed embossing writing~
-The rod bears the simple inscription:  "The Regulator".
-~
-#4201
-thin dirk kennel~
-a thin dirk~
-In front of you is a razor sharp, very thin black dirk.
-~
-~
-5 33554592 8193 134218231
-0 11 3 11
-5 120000 120000
-A
-18 5
-A
-18 3
-A
-32 20
-#4202
-cloak dark blue pile silk~
-a pile of blue silk~
-A pile of dark blue silk lies here, rustling slightly.
-~
-~
-9 1 5 0
-10 10 0 0
-5 35000 35000
-A
-40 2
-A
-26 4
-#4203
-flaming bracelet~
-a flaming bracelet~
-A diamond studded bracelet lies here, burning fiercely.
-~
-~
-9 33554432 4097 73
-6 6 0 0
-2 25000 25000
-A
-40 2
-A
-25 -3
-#4204
-black onyx ring~
-a black onyx ring~
-A black onyx ring lies here, just barely visible.
-~
-~
-9 33554432 3 0
-12 12 0 0
-1 50000 50000
-A
-18 3
-A
-19 2
-#4205
-ring wizardry kennel~
-Akus Talb's ring of wizardry~
-A signet ring of the great Akus Talb is here!
-~
-~
-9 33554496 3 134217868
-20 20 0 0
-1 150000 150000
-A
-12 50
-A
-9 5
-A
-40 2
-#4206
-diamond bracelet~
-a Diamond Bracelet~
-A diamond bracelet lies here.
-~
-~
-9 33554432 4097 0
-20 20 0 0
-1 75000 75000
-A
-9 20
-A
-40 3
-A
-17 -15
-L
-45
 #ZONE
 #2500
 Orshingal~
@@ -2370,4 +2370,3 @@ G 6     4155     0          ;gold
 G 7     4155     0          ;gold
 G 8     4155     0          ;gold
 S
-#SHOPS

@@ -1,3 +1,1071 @@
+#MOBILES
+#16000
+goblin~
+a goblin~
+A goblin stands here.
+~
+The goblin is small and pitiful looking.  He is dressed in filthy
+clothes, and looks rather repulsive.
+~
+164 32768 -300 A 0
+4 17 17 13 1d8+0
+-1 800 400 23
+-1 -1 1
+S
+
+~
+F
+
+~
+#16001
+mercenary~
+a mercenary~
+A mercenary waiting for a job.
+~
+He looks pretty mean.
+~
+5 0 -200 A 0
+5 16 16 20 1d8+1
+1000 500
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#16002
+minstrel wandering~
+a wandering minstrel~
+A wandering minstrel is here, playing a merry tune.
+~
+He smiles and bows.
+~
+64 0 250 A 0
+8 13 13 8d8+19 1d8+4
+1600 3000
+-1 -1 1
+S
+
+~
+F
+
+~
+#16003
+mercenary~
+an aged mercenary~
+An aged mercenary stands here, staring at you suspiciously.
+~
+He is old, but looks seasoned.  
+~
+69 0 0 A 0
+10 11 11 10d8+41 1d8+6
+2000 5000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#16004
+merchant~
+a merchant~
+A travelling merchant is here, he'll sell you just about anything.
+~
+He looks pretty poor.
+~
+64 0 0 A 0
+7 14 14 7d8+10 1d8+3
+1400 2000
+-1 -1 1
+S
+
+~
+F
+
+~
+#16005
+pack horse~
+a pack horse~
+A pack horse is here, trotting steadily down the path.
+~
+It looks like a big dumb horse!
+~
+2097216 0 0 A 0
+5 16 16 20 1d8+1
+-1 0 500 14
+-1 -1 1
+S
+
+~
+F
+
+~
+#16006
+mime~
+a mime~
+A mime is here, acting strange.
+~
+He seems to be feeding spaghetti to an elephant.
+~
+64 0 0 L 0
+5 16 16 20 1d8+1
+1000 500
+-1 -1 1
+The mime bumps into an invisible wall.
+~
+You hear someone chatting nearby.
+~
+S
+The mime bumps into an invisible wall.
+~
+F
+You hear someone chatting nearby.
+~
+#16007
+pilgrim worshipper~
+a pilgrim~
+A worshipper of Odin is here, acting pious.
+~
+She is dressed in simple brown cloth.
+~
+64 0 500 L 0
+3 18 18 3d6 1d6
+600 300
+-1 -1 1
+The pilgrim hits herself over the head with a board.
+~
+You hear someone chanting nearby.
+~
+S
+The pilgrim hits herself over the head with a board.
+~
+F
+You hear someone chanting nearby.
+~
+#16008
+man dangerous~
+a dangerous looking man~
+A dangerous looking man is walking along the path here.
+~
+He looks like he is having a really bad day.
+~
+69 0 -100 A 0
+7 14 14 7d8+10 1d8+3
+1400 2000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#16009
+brigand~
+a brigand~
+A brigand leaps to attack.
+~
+He is strong and dangerous looking.
+~
+101 0 -200 A 0
+8 13 13 8d8+19 1d8+4
+1600 3000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#16010
+bandit~
+A bandit~
+A bandit grins and draws his sword.
+~
+He looks cunning and fearless.
+~
+101 0 -300 A 0
+6 15 15 6d8+2 1d8+2
+1200 1000
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#16011
+traveler~
+a traveler~
+A weary traveler wanders about.
+~
+He looks as though he has walked many miles.
+~
+64 0 0 A 0
+2 19 19 2d5 1d4
+400 200
+-1 -1 1
+S
+
+~
+F
+
+~
+#16012
+traveler~
+a traveler~
+A weary traveler wanders about.
+~
+He looks as though he has walked many miles.
+~
+64 0 0 A 0
+4 17 17 13 1d8+0
+800 400
+-1 -1 1
+S
+
+~
+F
+
+~
+#16013
+traveler~
+a traveler~
+A weary traveler wanders about.
+~
+She looks as though he has walked many miles.
+~
+64 0 0 A 0
+2 19 19 2d5 1d4
+400 200
+-1 -1 2
+S
+
+~
+F
+
+~
+#16014
+traveler~
+a traveler~
+A weary traveler wanders about.
+~
+He looks as though he has walked many miles.
+~
+64 0 0 A 0
+3 17 18 8 1d1+2
+600 300
+-1 -1 1
+S
+
+~
+F
+
+~
+#16015
+man wizard~
+an old man~
+An old man is here.
+~
+He is wearing faded brown robes and a mouse-brown hat.
+~
+65 0 200 A 0
+10 12 12 80 2d2+6
+2000 5000
+-1 -1 1
+P
+generic_mage
+S
+
+~
+F
+
+~
+#16016
+lady~
+a lady~
+A richly dressed lady is here.
+~
+She is quite beautiful, and she looks like she has a lot of money.
+~
+64 0 100 A 0
+5 16 16 20 1d1+3
+1000 500
+-1 -1 2
+S
+
+~
+F
+
+~
+#16017
+knight~
+a knight~
+A knight in brilliant armor is here.
+~
+He looks noble and valorous.
+~
+65 0 500 A 0
+15 8 8 180 2d2+9
+3000 30000
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#16018
+squire~
+a squire~
+A squire is here, keeping track of his lord's equipment.
+~
+He looks young and flustered.
+~
+64 0 200 A 0
+5 16 16 20 1d1+3
+1000 500
+-1 -1 1
+S
+
+~
+F
+
+~
+#16019
+hawk~
+a hawk~
+A hawk soars above you.
+~
+She looks noble and fierce.
+~
+64 2048 0 A 0
+1 19 20 1 1d1+1
+-1 0 100 10
+-1 -1 2
+S
+
+~
+F
+
+~
+#16020
+mountain lion~
+a mountain lion~
+A mountain lion leaps at you!
+~
+He looks mighty hungry.
+~
+96 0 0 A 0
+10 12 12 80 2d2+6
+-1 0 5000 13
+-1 -1 1
+S
+
+~
+F
+
+~
+#16021
+snake poisonous rattle rattlesnake~
+a rattlesnake~
+A rattlesnake shakes his tail in warning.
+~
+It is rather large for a snake... You probably want to go now...
+~
+96 0 0 A 0
+2 18 19 4 1d1+2
+-1 0 200 8
+-1 -1 2
+P
+snake
+S
+
+~
+F
+
+~
+#16022
+elf cleric~
+a cleric~
+An elven cleric wanders in search of adventure.
+~
+He seems young and inexperienced.
+~
+65 0 100 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 1
+-1 -1 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#16023
+dwarf warrior~
+a warrior~
+A dwarven warrior stands here, eyeing you gravely.
+~
+He seems very stalwart.
+~
+65 32768 100 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 2
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#16024
+halfling thief~
+A thief~
+A mischievous thief stands here, eyeing your valuables.
+~
+He looks like he has sticky fingers.
+~
+69 0 -100 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 3
+-1 -1 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#16025
+ogre~
+an ogre~
+An ogre roars as he attacks you!
+~
+He looks large and mean.
+~
+96 0 -300 A 1
+20 4 4 320 3d3+12
+-1 4000 55000 19
+-1 -1 1
+S
+
+~
+F
+
+~
+#16026
+giant centipede~
+A giant centipede~
+A giant centipede stands here, searching for food.
+~
+It looks mindless.
+~
+64 0 0 A 0
+1 19 20 1 1d1+1
+-1 0 100 9
+-1 -1 2
+S
+
+~
+F
+
+~
+#16027
+bard~
+A bard~
+A wandering bard is here, playing a tune.
+~
+He is fat, and he looks like he enjoys his ale!
+~
+64 0 100 L 1
+8 13 14 52 1d1+5
+1600 3000
+-1 -1 1
+The bard sings a sweet tune.
+~
+You hear a lovely singing voice nearby.
+~
+S
+The bard sings a sweet tune.
+~
+F
+You hear a lovely singing voice nearby.
+~
+#16028
+paladin~
+A paladin~
+A noble paladin stands here.
+~
+He is noble and pure looking.  Kind of makes you sick just looking at
+him.
+~
+3 0 1000 L 2
+20 4 4 320 3d3+12
+4000 55000
+-1 -1 1
+The paladin says "Go north at thy own peril".
+~
+You hear the calls of birds nearby.
+~
+P
+generic_paladin
+S
+The paladin says "Go north at thy own peril".
+~
+F
+You hear the calls of birds nearby.
+~
+#16029
+goblin~
+a small goblin~
+A small goblin stands here, guarding the cave.
+~
+He seems rather frightened.
+~
+38 32768 -100 A 0
+4 16 17 13 1d1+3
+-1 800 400 23
+-1 -1 1
+S
+
+~
+F
+
+~
+#16030
+goblin~
+a small goblin~
+A wretched goblin stands here, running errands.
+~
+He seems pitiful, even for a goblin!
+~
+64 32768 -100 A 0
+4 16 17 13 1d1+3
+-1 800 400 23
+-1 -1 1
+S
+
+~
+F
+
+~
+#16031
+goblin girl~
+a goblin girl~
+A goblin girl stands here, playing with a piece of bone.
+~
+She seems small and weak.
+~
+64 32768 -100 A 0
+3 17 18 8 1d1+2
+-1 600 300 23
+5 5 2
+S
+
+~
+F
+
+~
+#16032
+centipede~
+a white centipede~
+A small, white centipede scurries about.
+~
+It's just a harmless insect.
+~
+64 0 -100 A 0
+1 19 20 1 1d1+1
+-1 0 100 9
+-1 -1 1
+S
+
+~
+F
+
+~
+#16033
+goblin~
+a goblin~
+A goblin stands here.
+~
+It is weak, but it seems ready to defend its home.
+~
+100 32768 -100 A 0
+4 16 17 13 1d1+3
+-1 800 400 23
+-1 -1 1
+S
+
+~
+F
+
+~
+#16034
+goblin guard~
+a goblin guard~
+A goblin guard stands here.
+~
+He looks ready to defend something.
+~
+38 32768 -100 A 0
+6 15 16 29 1d1+4
+-1 1200 1000 23
+-1 -1 1
+S
+
+~
+F
+
+~
+#16035
+goblin soldier~
+a goblin soldier~
+A goblin soldier stands here, preparing for battle.
+~
+He looks ready to fight.
+~
+101 32768 -100 A 0
+8 13 14 52 1d1+5
+-1 1600 3000 23
+-1 -1 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#16036
+goblin chief~
+the goblin chief~
+The goblin chief is here, snoozing.
+~
+He looks like a fat bloated pig!
+~
+97 32768 -100 A 0
+15 8 8 180 2d2+9
+-1 3000 30000 23
+4 4 1
+P
+generic_warrior
+S
+
+~
+F
+
+~
+#16037
+ogre~
+the ogre~
+An ogre stands here, grinning broadly.
+~
+It looks rather pleased with itself.
+~
+96 0 -200 A 0
+10 12 12 80 2d2+6
+-1 2000 5000 19
+-1 -1 1
+S
+
+~
+F
+
+~
+#OBJECTS
+#16000
+knife razor sharp~
+a knife~
+A small, razor sharp knife lies here.
+~
+~
+5 0 8193 0
+0 5 1 11
+1 1000 500
+A
+38 15
+#16001
+sword long~
+a long sword~
+A long sword lies here.
+~
+~
+5 64 8193 0
+0 1 8 3
+9 2000 1000
+A
+40 1
+#16002
+pipeweed bread~
+a pipeweed bread~
+A loaf of pipeweed bread arouses your hunger.
+~
+~
+19 0 1 0
+24 0 0 0
+1 13 2
+#16003
+pouch leather~
+a leather pouch~
+a leather pouch is on the ground here
+~
+~
+15 64 16385 0
+150 0 -1 0
+2 1750 50
+#16004
+sword small~
+a small sword~
+A small sword lies here.
+~
+~
+5 0 8193 0
+0 1 6 1
+4 80 10
+#16005
+sword long~
+a long sword~
+A long sword has been left here.
+~
+~
+5 0 8193 0
+0 1 8 3
+6 250 35
+#16006
+battle axe~
+a battle axe~
+A battle axe rests here
+~
+~
+5 0 8193 0
+0 1 10 5
+10 500 1
+#16007
+breast plate~
+a breast plate~
+A breast plate is lying on the ground.
+~
+~
+9 0 9 73
+7 7 0 0
+32 2000 250
+#16008
+chain mail shirt~
+a chain mail shirt~
+A chain mail shirt is lying on the ground.
+~
+~
+9 0 9 73
+5 5 0 0
+16 450 60
+#16009
+jacket tough leather~
+a leather jacket~
+A tough leather jacket is lying on the ground.
+~
+~
+9 0 9 65
+1 1 0 0
+6 30 5
+#16010
+jacket scale mail~
+a scale mail jacket~
+A scale mail jacket is lying on the ground.
+~
+~
+9 0 9 73
+4 4 0 0
+28 250 40
+#16011
+gauntlets plate~
+a pair of plate gauntlets~
+A pair of plate gauntlets is lying on the ground.
+~
+~
+9 0 129 73
+7 7 0 0
+8 500 70
+#16012
+gloves studded leather~
+a pair of studded leather gloves~
+A pair of studded leather gloves is lying on the ground.
+~
+~
+9 0 129 65
+3 3 0 0
+3 50 8
+#16013
+steel helm~
+a steel helm~
+A steel helm is lying here on the ground.
+~
+~
+9 0 17 73
+7 7 0 0
+8 500 70
+#16014
+chain helm~
+a chain helm~
+A chain helm is lying here on the ground.
+~
+~
+9 0 17 73
+5 5 0 0
+5 100 15
+#16015
+pants leather~
+a pair of leather pants~
+A pair of leather pants is lying on the ground.
+~
+~
+9 0 33 0
+1 1 0 0
+2 5 1
+#16016
+plate leggings~
+a pair of plate leggings~
+A pair of plate leggings is lying here on the ground.
+~
+~
+9 0 33 73
+7 7 0 0
+8 500 70
+#16017
+pants studded leather~
+a pair of studded leather pants~
+A pair of studded leather pants is lying on the ground.
+~
+~
+9 0 33 65
+3 3 0 0
+3 50 8
+#16018
+sleeves plate~
+a pair of plate sleeves~
+a pair of plate sleeves is lying here.
+~
+~
+9 0 257 73
+7 7 0 0
+8 500 70
+#16019
+sleeves studded leather~
+a pair of sleeves~
+A pair of studded leather sleeves is lying on the ground.
+~
+~
+9 0 257 65
+3 3 0 0
+3 50 8
+#16020
+axe battle~
+a battle axe~
+A battle axe rests here.
+~
+~
+5 64 8193 0
+0 1 10 5
+10 20000 20000
+A
+18 2
+A
+19 2
+L
+39
+#16021
+coins gold~
+a small pile of gold coins~
+A small pile of gold coins lies here.
+~
+~
+20 0 1 0
+5000 0 0 0
+0 0 0
+#16022
+rapier~
+a rapier~
+A rapier lies here.
+~
+~
+5 0 8193 0
+0 2 7 3
+10 1000 300
+#16023
+field plate~
+a suit of field plate~
+A suit of field plate lies here.
+~
+~
+9 0 9 73
+12 12 0 0
+28 8000 1000
+#16024
+cheese~
+a hunk of cheese~
+A hunk of cheese lies here.
+~
+~
+19 0 1 0
+5 0 0 0
+1 5 1
+#16025
+hiking boots~
+a pair of hiking boots~
+A nicely made pair of boots lies here.
+~
+~
+11 0 65 0
+0 0 0 0
+3 3 1
+#16026
+two-handed two sword~
+a two-handed sword~
+A nice two-handed sword hangs on a hook in the wall.
+~
+~
+5 536870981 8193 107
+0 3 5 3
+20 10000 4000
+A
+40 2
+#16027
+satchel bag~
+a leather satchel~
+A scuffed and worn leather satchel has been left here.
+~
+~
+15 0 147457 0
+30 0 0 0
+2 20 5
+#16028
+curved blade~
+a curved blade~
+A curved blade, wickedly sharp, lies here
+~
+~
+5 0 8193 0
+0 1 10 3
+3 200 30
+#16029
+pouch leather~
+a leather pouch~
+A leather pouch sits here on the floor
+~
+~
+15 0 16385 0
+10 0 0 0
+1 5 1
+#16030
+shield glass~
+a glass shield~
+A shield of glass lies here
+~
+~
+9 65536 513 0
+15 15 0 0
+10 1700 800
+A
+25 5
+#16031
+mandolin~
+a mandolin~
+A well made mandolin lies here
+~
+~
+25 16 16385 0
+2 0 0 0
+7 100 0
+#16032
+lute~
+a lute~
+An old lute lies here
+~
+~
+-1 16 16385 0
+2 0 0 0
+7 50 0
+#16033
+harp~
+a harp~
+A small harp lies here
+~
+~
+-1 16 16385 0
+4 0 0 0
+7 200 0
+#16034
+centipede sandwich~
+a centipede sandwich~
+A centipede sandwich lies here, mm, tasty!
+~
+~
+19 0 16385 0
+6 0 0 0
+1 5 5
+#16035
+bone piece~
+a piece of bone~
+A piece of bone lies here
+~
+~
+0 0 16385 0
+0 0 0 0
+1 0 0
+#16036
+chest~
+a wooden chest~
+A wooden chest sits in the corner
+~
+~
+15 0 1 0
+100 15 16038 0
+10 100 100
+#16037
+key~
+a small wooden key~
+A small wooden key lies here
+~
+~
+18 0 16385 0
+16037 0 0 0
+1 0 -1
+#16038
+bag large~
+a large bag~
+A large bag is here.
+~
+~
+15 0 16385 0
+200 0 0 0
+5 2000 1000
+#16039
+spear long~
+a long spear~
+A spear lies thrown on the ground here..
+~
+~
+5 0 8193 0
+0 2 5 13
+10 300 980
 #ROOMS
 #16000
 Eastern Path~
@@ -1835,1074 +2903,6 @@ notice a small piece of rope, which quickly leads you to a door
 that has been hidden underneath the pile of trash!
 ~
 S
-#MOBILES
-#16000
-goblin~
-a goblin~
-A goblin stands here.
-~
-The goblin is small and pitiful looking.  He is dressed in filthy
-clothes, and looks rather repulsive.
-~
-164 32768 -300 A 0
-4 17 17 13 1d8+0
--1 800 400 23
--1 -1 1
-S
-
-~
-F
-
-~
-#16001
-mercenary~
-a mercenary~
-A mercenary waiting for a job.
-~
-He looks pretty mean.
-~
-5 0 -200 A 0
-5 16 16 20 1d8+1
-1000 500
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#16002
-minstrel wandering~
-a wandering minstrel~
-A wandering minstrel is here, playing a merry tune.
-~
-He smiles and bows.
-~
-64 0 250 A 0
-8 13 13 8d8+19 1d8+4
-1600 3000
--1 -1 1
-S
-
-~
-F
-
-~
-#16003
-mercenary~
-an aged mercenary~
-An aged mercenary stands here, staring at you suspiciously.
-~
-He is old, but looks seasoned.  
-~
-69 0 0 A 0
-10 11 11 10d8+41 1d8+6
-2000 5000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#16004
-merchant~
-a merchant~
-A travelling merchant is here, he'll sell you just about anything.
-~
-He looks pretty poor.
-~
-64 0 0 A 0
-7 14 14 7d8+10 1d8+3
-1400 2000
--1 -1 1
-S
-
-~
-F
-
-~
-#16005
-pack horse~
-a pack horse~
-A pack horse is here, trotting steadily down the path.
-~
-It looks like a big dumb horse!
-~
-2097216 0 0 A 0
-5 16 16 20 1d8+1
--1 0 500 14
--1 -1 1
-S
-
-~
-F
-
-~
-#16006
-mime~
-a mime~
-A mime is here, acting strange.
-~
-He seems to be feeding spaghetti to an elephant.
-~
-64 0 0 L 0
-5 16 16 20 1d8+1
-1000 500
--1 -1 1
-The mime bumps into an invisible wall.
-~
-You hear someone chatting nearby.
-~
-S
-The mime bumps into an invisible wall.
-~
-F
-You hear someone chatting nearby.
-~
-#16007
-pilgrim worshipper~
-a pilgrim~
-A worshipper of Odin is here, acting pious.
-~
-She is dressed in simple brown cloth.
-~
-64 0 500 L 0
-3 18 18 3d6 1d6
-600 300
--1 -1 1
-The pilgrim hits herself over the head with a board.
-~
-You hear someone chanting nearby.
-~
-S
-The pilgrim hits herself over the head with a board.
-~
-F
-You hear someone chanting nearby.
-~
-#16008
-man dangerous~
-a dangerous looking man~
-A dangerous looking man is walking along the path here.
-~
-He looks like he is having a really bad day.
-~
-69 0 -100 A 0
-7 14 14 7d8+10 1d8+3
-1400 2000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#16009
-brigand~
-a brigand~
-A brigand leaps to attack.
-~
-He is strong and dangerous looking.
-~
-101 0 -200 A 0
-8 13 13 8d8+19 1d8+4
-1600 3000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#16010
-bandit~
-A bandit~
-A bandit grins and draws his sword.
-~
-He looks cunning and fearless.
-~
-101 0 -300 A 0
-6 15 15 6d8+2 1d8+2
-1200 1000
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#16011
-traveler~
-a traveler~
-A weary traveler wanders about.
-~
-He looks as though he has walked many miles.
-~
-64 0 0 A 0
-2 19 19 2d5 1d4
-400 200
--1 -1 1
-S
-
-~
-F
-
-~
-#16012
-traveler~
-a traveler~
-A weary traveler wanders about.
-~
-He looks as though he has walked many miles.
-~
-64 0 0 A 0
-4 17 17 13 1d8+0
-800 400
--1 -1 1
-S
-
-~
-F
-
-~
-#16013
-traveler~
-a traveler~
-A weary traveler wanders about.
-~
-She looks as though he has walked many miles.
-~
-64 0 0 A 0
-2 19 19 2d5 1d4
-400 200
--1 -1 2
-S
-
-~
-F
-
-~
-#16014
-traveler~
-a traveler~
-A weary traveler wanders about.
-~
-He looks as though he has walked many miles.
-~
-64 0 0 A 0
-3 17 18 8 1d1+2
-600 300
--1 -1 1
-S
-
-~
-F
-
-~
-#16015
-man wizard~
-an old man~
-An old man is here.
-~
-He is wearing faded brown robes and a mouse-brown hat.
-~
-65 0 200 A 0
-10 12 12 80 2d2+6
-2000 5000
--1 -1 1
-P
-generic_mage
-S
-
-~
-F
-
-~
-#16016
-lady~
-a lady~
-A richly dressed lady is here.
-~
-She is quite beautiful, and she looks like she has a lot of money.
-~
-64 0 100 A 0
-5 16 16 20 1d1+3
-1000 500
--1 -1 2
-S
-
-~
-F
-
-~
-#16017
-knight~
-a knight~
-A knight in brilliant armor is here.
-~
-He looks noble and valorous.
-~
-65 0 500 A 0
-15 8 8 180 2d2+9
-3000 30000
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#16018
-squire~
-a squire~
-A squire is here, keeping track of his lord's equipment.
-~
-He looks young and flustered.
-~
-64 0 200 A 0
-5 16 16 20 1d1+3
-1000 500
--1 -1 1
-S
-
-~
-F
-
-~
-#16019
-hawk~
-a hawk~
-A hawk soars above you.
-~
-She looks noble and fierce.
-~
-64 2048 0 A 0
-1 19 20 1 1d1+1
--1 0 100 10
--1 -1 2
-S
-
-~
-F
-
-~
-#16020
-mountain lion~
-a mountain lion~
-A mountain lion leaps at you!
-~
-He looks mighty hungry.
-~
-96 0 0 A 0
-10 12 12 80 2d2+6
--1 0 5000 13
--1 -1 1
-S
-
-~
-F
-
-~
-#16021
-snake poisonous rattle rattlesnake~
-a rattlesnake~
-A rattlesnake shakes his tail in warning.
-~
-It is rather large for a snake... You probably want to go now...
-~
-96 0 0 A 0
-2 18 19 4 1d1+2
--1 0 200 8
--1 -1 2
-P
-snake
-S
-
-~
-F
-
-~
-#16022
-elf cleric~
-a cleric~
-An elven cleric wanders in search of adventure.
-~
-He seems young and inexperienced.
-~
-65 0 100 A 0
-15 8 8 180 2d2+9
--1 3000 30000 1
--1 -1 1
-P
-generic_cleric
-S
-
-~
-F
-
-~
-#16023
-dwarf warrior~
-a warrior~
-A dwarven warrior stands here, eyeing you gravely.
-~
-He seems very stalwart.
-~
-65 32768 100 A 0
-15 8 8 180 2d2+9
--1 3000 30000 2
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#16024
-halfling thief~
-A thief~
-A mischievous thief stands here, eyeing your valuables.
-~
-He looks like he has sticky fingers.
-~
-69 0 -100 A 0
-15 8 8 180 2d2+9
--1 3000 30000 3
--1 -1 1
-P
-generic_thief
-S
-
-~
-F
-
-~
-#16025
-ogre~
-an ogre~
-An ogre roars as he attacks you!
-~
-He looks large and mean.
-~
-96 0 -300 A 1
-20 4 4 320 3d3+12
--1 4000 55000 19
--1 -1 1
-S
-
-~
-F
-
-~
-#16026
-giant centipede~
-A giant centipede~
-A giant centipede stands here, searching for food.
-~
-It looks mindless.
-~
-64 0 0 A 0
-1 19 20 1 1d1+1
--1 0 100 9
--1 -1 2
-S
-
-~
-F
-
-~
-#16027
-bard~
-A bard~
-A wandering bard is here, playing a tune.
-~
-He is fat, and he looks like he enjoys his ale!
-~
-64 0 100 L 1
-8 13 14 52 1d1+5
-1600 3000
--1 -1 1
-The bard sings a sweet tune.
-~
-You hear a lovely singing voice nearby.
-~
-S
-The bard sings a sweet tune.
-~
-F
-You hear a lovely singing voice nearby.
-~
-#16028
-paladin~
-A paladin~
-A noble paladin stands here.
-~
-He is noble and pure looking.  Kind of makes you sick just looking at
-him.
-~
-3 0 1000 L 2
-20 4 4 320 3d3+12
-4000 55000
--1 -1 1
-The paladin says "Go north at thy own peril".
-~
-You hear the calls of birds nearby.
-~
-P
-generic_paladin
-S
-The paladin says "Go north at thy own peril".
-~
-F
-You hear the calls of birds nearby.
-~
-#16029
-goblin~
-a small goblin~
-A small goblin stands here, guarding the cave.
-~
-He seems rather frightened.
-~
-38 32768 -100 A 0
-4 16 17 13 1d1+3
--1 800 400 23
--1 -1 1
-S
-
-~
-F
-
-~
-#16030
-goblin~
-a small goblin~
-A wretched goblin stands here, running errands.
-~
-He seems pitiful, even for a goblin!
-~
-64 32768 -100 A 0
-4 16 17 13 1d1+3
--1 800 400 23
--1 -1 1
-S
-
-~
-F
-
-~
-#16031
-goblin girl~
-a goblin girl~
-A goblin girl stands here, playing with a piece of bone.
-~
-She seems small and weak.
-~
-64 32768 -100 A 0
-3 17 18 8 1d1+2
--1 600 300 23
-5 5 2
-S
-
-~
-F
-
-~
-#16032
-centipede~
-a white centipede~
-A small, white centipede scurries about.
-~
-It's just a harmless insect.
-~
-64 0 -100 A 0
-1 19 20 1 1d1+1
--1 0 100 9
--1 -1 1
-S
-
-~
-F
-
-~
-#16033
-goblin~
-a goblin~
-A goblin stands here.
-~
-It is weak, but it seems ready to defend its home.
-~
-100 32768 -100 A 0
-4 16 17 13 1d1+3
--1 800 400 23
--1 -1 1
-S
-
-~
-F
-
-~
-#16034
-goblin guard~
-a goblin guard~
-A goblin guard stands here.
-~
-He looks ready to defend something.
-~
-38 32768 -100 A 0
-6 15 16 29 1d1+4
--1 1200 1000 23
--1 -1 1
-S
-
-~
-F
-
-~
-#16035
-goblin soldier~
-a goblin soldier~
-A goblin soldier stands here, preparing for battle.
-~
-He looks ready to fight.
-~
-101 32768 -100 A 0
-8 13 14 52 1d1+5
--1 1600 3000 23
--1 -1 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#16036
-goblin chief~
-the goblin chief~
-The goblin chief is here, snoozing.
-~
-He looks like a fat bloated pig!
-~
-97 32768 -100 A 0
-15 8 8 180 2d2+9
--1 3000 30000 23
-4 4 1
-P
-generic_warrior
-S
-
-~
-F
-
-~
-#16037
-ogre~
-the ogre~
-An ogre stands here, grinning broadly.
-~
-It looks rather pleased with itself.
-~
-96 0 -200 A 0
-10 12 12 80 2d2+6
--1 2000 5000 19
--1 -1 1
-S
-
-~
-F
-
-~
-#OBJECTS
-#16000
-knife razor sharp~
-a knife~
-A small, razor sharp knife lies here.
-~
-~
-5 0 8193 0
-0 5 1 11
-1 1000 500
-A
-38 15
-#16001
-sword long~
-a long sword~
-A long sword lies here.
-~
-~
-5 64 8193 0
-0 1 8 3
-9 2000 1000
-A
-40 1
-#16002
-pipeweed bread~
-a pipeweed bread~
-A loaf of pipeweed bread arouses your hunger.
-~
-~
-19 0 1 0
-24 0 0 0
-1 13 2
-#16003
-pouch leather~
-a leather pouch~
-a leather pouch is on the ground here
-~
-~
-15 64 16385 0
-150 0 -1 0
-2 1750 50
-#16004
-sword small~
-a small sword~
-A small sword lies here.
-~
-~
-5 0 8193 0
-0 1 6 1
-4 80 10
-#16005
-sword long~
-a long sword~
-A long sword has been left here.
-~
-~
-5 0 8193 0
-0 1 8 3
-6 250 35
-#16006
-battle axe~
-a battle axe~
-A battle axe rests here
-~
-~
-5 0 8193 0
-0 1 10 5
-10 500 1
-#16007
-breast plate~
-a breast plate~
-A breast plate is lying on the ground.
-~
-~
-9 0 9 73
-7 7 0 0
-32 2000 250
-#16008
-chain mail shirt~
-a chain mail shirt~
-A chain mail shirt is lying on the ground.
-~
-~
-9 0 9 73
-5 5 0 0
-16 450 60
-#16009
-jacket tough leather~
-a leather jacket~
-A tough leather jacket is lying on the ground.
-~
-~
-9 0 9 65
-1 1 0 0
-6 30 5
-#16010
-jacket scale mail~
-a scale mail jacket~
-A scale mail jacket is lying on the ground.
-~
-~
-9 0 9 73
-4 4 0 0
-28 250 40
-#16011
-gauntlets plate~
-a pair of plate gauntlets~
-A pair of plate gauntlets is lying on the ground.
-~
-~
-9 0 129 73
-7 7 0 0
-8 500 70
-#16012
-gloves studded leather~
-a pair of studded leather gloves~
-A pair of studded leather gloves is lying on the ground.
-~
-~
-9 0 129 65
-3 3 0 0
-3 50 8
-#16013
-steel helm~
-a steel helm~
-A steel helm is lying here on the ground.
-~
-~
-9 0 17 73
-7 7 0 0
-8 500 70
-#16014
-chain helm~
-a chain helm~
-A chain helm is lying here on the ground.
-~
-~
-9 0 17 73
-5 5 0 0
-5 100 15
-#16015
-pants leather~
-a pair of leather pants~
-A pair of leather pants is lying on the ground.
-~
-~
-9 0 33 0
-1 1 0 0
-2 5 1
-#16016
-plate leggings~
-a pair of plate leggings~
-A pair of plate leggings is lying here on the ground.
-~
-~
-9 0 33 73
-7 7 0 0
-8 500 70
-#16017
-pants studded leather~
-a pair of studded leather pants~
-A pair of studded leather pants is lying on the ground.
-~
-~
-9 0 33 65
-3 3 0 0
-3 50 8
-#16018
-sleeves plate~
-a pair of plate sleeves~
-a pair of plate sleeves is lying here.
-~
-~
-9 0 257 73
-7 7 0 0
-8 500 70
-#16019
-sleeves studded leather~
-a pair of sleeves~
-A pair of studded leather sleeves is lying on the ground.
-~
-~
-9 0 257 65
-3 3 0 0
-3 50 8
-#16020
-axe battle~
-a battle axe~
-A battle axe rests here.
-~
-~
-5 64 8193 0
-0 1 10 5
-10 20000 20000
-A
-18 2
-A
-19 2
-L
-39
-#16021
-coins gold~
-a small pile of gold coins~
-A small pile of gold coins lies here.
-~
-~
-20 0 1 0
-5000 0 0 0
-0 0 0
-#16022
-rapier~
-a rapier~
-A rapier lies here.
-~
-~
-5 0 8193 0
-0 2 7 3
-10 1000 300
-#16023
-field plate~
-a suit of field plate~
-A suit of field plate lies here.
-~
-~
-9 0 9 73
-12 12 0 0
-28 8000 1000
-#16024
-cheese~
-a hunk of cheese~
-A hunk of cheese lies here.
-~
-~
-19 0 1 0
-5 0 0 0
-1 5 1
-#16025
-hiking boots~
-a pair of hiking boots~
-A nicely made pair of boots lies here.
-~
-~
-11 0 65 0
-0 0 0 0
-3 3 1
-#16026
-two-handed two sword~
-a two-handed sword~
-A nice two-handed sword hangs on a hook in the wall.
-~
-~
-5 536870981 8193 107
-0 3 5 3
-20 10000 4000
-A
-40 2
-#16027
-satchel bag~
-a leather satchel~
-A scuffed and worn leather satchel has been left here.
-~
-~
-15 0 147457 0
-30 0 0 0
-2 20 5
-#16028
-curved blade~
-a curved blade~
-A curved blade, wickedly sharp, lies here
-~
-~
-5 0 8193 0
-0 1 10 3
-3 200 30
-#16029
-pouch leather~
-a leather pouch~
-A leather pouch sits here on the floor
-~
-~
-15 0 16385 0
-10 0 0 0
-1 5 1
-#16030
-shield glass~
-a glass shield~
-A shield of glass lies here
-~
-~
-9 65536 513 0
-15 15 0 0
-10 1700 800
-A
-25 5
-#16031
-mandolin~
-a mandolin~
-A well made mandolin lies here
-~
-~
-25 16 16385 0
-2 0 0 0
-7 100 0
-#16032
-lute~
-a lute~
-An old lute lies here
-~
-~
--1 16 16385 0
-2 0 0 0
-7 50 0
-#16033
-harp~
-a harp~
-A small harp lies here
-~
-~
--1 16 16385 0
-4 0 0 0
-7 200 0
-#16034
-centipede sandwich~
-a centipede sandwich~
-A centipede sandwich lies here, mm, tasty!
-~
-~
-19 0 16385 0
-6 0 0 0
-1 5 5
-#16035
-bone piece~
-a piece of bone~
-A piece of bone lies here
-~
-~
-0 0 16385 0
-0 0 0 0
-1 0 0
-#16036
-chest~
-a wooden chest~
-A wooden chest sits in the corner
-~
-~
-15 0 1 0
-100 15 16038 0
-10 100 100
-#16037
-key~
-a small wooden key~
-A small wooden key lies here
-~
-~
-18 0 16385 0
-16037 0 0 0
-1 0 -1
-#16038
-bag large~
-a large bag~
-A large bag is here.
-~
-~
-15 0 16385 0
-200 0 0 0
-5 2000 1000
-#16039
-spear long~
-a long spear~
-A spear lies thrown on the ground here..
-~
-~
-5 0 8193 0
-0 2 5 13
-10 300 980
 #ZONE
 #16000
 Malvaria & Goblin lair~
@@ -3134,4 +3134,3 @@ D 0     16050     0     2    ; The treasure room
 M 0     16037     10     16039
 M 0     16037     10     16044
 S
-#SHOPS
