@@ -3,8 +3,8 @@
 
 /*
 *  $Author: dwb $
-*  $Date: 1997/10/04 18:39:22 $
-*  $Revision: 1.18 $
+*  $Date: 1997/12/19 20:50:37 $
+*  $Revision: 1.19 $
 */
 
 void slog(const char* str);
@@ -132,5 +132,6 @@ int MultiScale(struct char_data* ch);
 
 int wilderness(struct char_data *ch);
 int underwater(struct char_data *ch);
+int default_ac(char_data* ch);
 
 #endif

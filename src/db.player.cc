@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/01/10 05:36:47 $
-*  $Revision: 1.67 $
+*  $Date: 1998/01/10 05:40:21 $
+*  $Revision: 1.68 $
  */
 
 
@@ -76,11 +76,6 @@ struct obj_data* map_map_ident(object_map* map, int index);
 /*************************************************************************
 *  stuff related to the save/load player system
 *********************************************************************** */
-
-int default_ac(char_data* ch)
-{
-    return 200 + dex_app[GET_DEX(ch)].defensive;
-}
 
 /* clear some of the the working variables of a char */
 void reset_char(struct char_data *ch)
