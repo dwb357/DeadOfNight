@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:15:00 $
-*  $Revision: 1.73 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 07:00:11 $
+*  $Revision: 1.74 $
  ************************************************************************* */
 
 #include "system.h"
@@ -45,9 +45,6 @@
 
 #define MANA_MU 1
 #define MANA_CL 1
-
-/* forward declarations */
-bool CanLearn(char_data* ch, spell_info* spell);
 
 /* 100 is the MAX_MANA for a character */
 #define USE_MANA(ch, si) (si->min_usesmana)
@@ -411,7 +408,7 @@ void say_spell( char_data *ch, spell_info* spell) {
     snprintf(buf2, sizeof(buf2), "$n utters the words, '%s'", buf);
     snprintf(buf, sizeof(buf), "$n utters the words, '%s'", (const char*) spell->name);
 
-    CHAR_IN_GDLIST(temp_char, real_roomp(ch->in_room)->people)
+    CHAR_IN_GDLIST(temp_char, real_roomp(ch->in_room)->people) {
         if(temp_char != ch) {
             /*
              **  Remove-For-Multi-Class
@@ -421,8 +418,8 @@ void say_spell( char_data *ch, spell_info* spell) {
             else
                 act(buf2, false, ch, 0, temp_char, TO_VICT);
 
-    }
-    END
+        } 
+    } END;
 }
 
 bool saves_spell(char_data *ch,

@@ -7,16 +7,16 @@
 * Copyright 1998-2001 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:46 $
-*  $Revision: 1.13 $
+*  $Date: 2002/11/07 13:13:00 $
+*  $Revision: 1.14 $
 ************************************************************************* */
 
 #include "structs.h"
 
 void send_to_all(const char *messg);
 void send_to_all_regardless(const char *messg);
-void send_to_char(const char *messg, char_data *ch);
-void send_to_except(const char *messg, char_data *ch);
+void send_to_char(const char *messg, const char_data *ch);
+void send_to_except(const char *messg, const char_data *ch);
 void send_to_room(const char *messg, int room);
 void send_to_room_except(const char *messg, int room, char_data *ch);
 void send_to_room_except_two(const char *messg, int room,
@@ -28,11 +28,11 @@ void perform_complex(char_data *ch1, char_data *ch2,
                      obj_data *obj1, obj_data *obj2,
                      const char *mess, byte mess_type, bool hide);
 
-void act(const char *str, int hide_invisible, char_data *ch,
-         obj_data *obj, const void *vict_obj, int type);
-void expand_act(char_data* to, const char* str,
+void act(const char *str, bool hide_invisible, char_data *ch,
+         const obj_data *obj, const void *vict_obj, int type);
+void expand_act(const char_data* to, const char* str,
                 char* buf, int buf_len,
-                char_data* ch, obj_data* obj,
+                char_data* ch, const obj_data* obj,
                 const void* vict_obj);
 
 void sub_write(char *arg, char_data *ch, byte find_invis, byte targets);

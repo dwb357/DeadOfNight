@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:58 $
-*  $Revision: 1.76 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:59:11 $
+*  $Revision: 1.77 $
 */
 #include "system.h"
 
@@ -548,12 +548,12 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse) {
 
 class shift_event : public affected_type {
 public:
-    shift_event(char_data* holder, char_data* caster,
+    shift_event(char_data* holder_in, char_data* caster_in,
                 int spell_type, word aff_type,
-                word duration, int mana_cost)
-            : affected_type(holder, caster,
+                word duration_in, int mana_cost_in)
+            : affected_type(holder_in, caster_in,
                             spell_type, aff_type,
-                            duration, mana_cost,
+                            duration_in, mana_cost_in,
                     APPLY_NONE, 0, 0, APPLY_LAST) {}
 
     void expire(void) {

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:54 $
-*  $Revision: 1.81 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:47 $
+*  $Revision: 1.82 $
 */
 
 #include "system.h"
@@ -211,7 +211,7 @@ dword kludge_rest_flags(dword r) {
     return r;
 }
 
-obj_data* parse_object(FILE* obj_f, int nr) {
+obj_data* parse_object(FILE* obj_f_in, int nr) {
     obj_data *obj;
     char buf[256];
     char* ptr;
@@ -224,14 +224,14 @@ obj_data* parse_object(FILE* obj_f, int nr) {
 
     /* *** string data *** */
 
-    obj->name.fread(obj_f);
-    obj->short_description.fread(obj_f);
-    obj->description.fread(obj_f);
-    obj->action_description.fread(obj_f);
+    obj->name.fread(obj_f_in);
+    obj->short_description.fread(obj_f_in);
+    obj->description.fread(obj_f_in);
+    obj->action_description.fread(obj_f_in);
 
     /* *** numeric data *** */
 
-    ptr = fgets(buf, sizeof(buf), obj_f);
+    ptr = fgets(buf, sizeof(buf), obj_f_in);
     GETN(obj->type_flag);
     GETN(obj->extra_flags);
     GETN(obj->wear_flags);
@@ -252,31 +252,31 @@ obj_data* parse_object(FILE* obj_f, int nr) {
 
     obj->rest_flags = kludge_rest_flags(obj->rest_flags);
 
-    ptr = fgets(buf, sizeof(buf), obj_f);
+    ptr = fgets(buf, sizeof(buf), obj_f_in);
     GETN(obj->value[0]);
     GETN(obj->value[1]);
     GETN(obj->value[2]);
     GETN(obj->value[3]);
 
-    ptr = fgets(buf, sizeof(buf), obj_f);
+    ptr = fgets(buf, sizeof(buf), obj_f_in);
     GETN(obj->weight);
     GETN(obj->cost);
     GETN(obj->cost_per_day);
 
     // variable mob info -- extra descriptions, affects, special procs
-    while((ptr = fgets(buf, sizeof(buf), obj_f)) &&
+    while((ptr = fgets(buf, sizeof(buf), obj_f_in)) &&
             (*ptr != '#') && (*ptr != '$')) {
         switch(*ptr) {
         case 'E': {
-                new_descr.keyword.fread(obj_f);
-                new_descr.description.fread(obj_f);
+                new_descr.keyword.fread(obj_f_in);
+                new_descr.description.fread(obj_f_in);
                 obj->ex_descriptions.push_back(new_descr);
                 break;
             }
 
         case 'A':
 	    {
-		ptr = fgets(buf, sizeof(buf), obj_f);
+		ptr = fgets(buf, sizeof(buf), obj_f_in);
 		obj_affected_type aff;
 		GETN(aff.location);
 		GETN(aff.modifier);
@@ -285,7 +285,7 @@ obj_data* parse_object(FILE* obj_f, int nr) {
             break;
 
         case 'P':		// assign special proc
-            fgets(buf, sizeof(buf), obj_f);
+            fgets(buf, sizeof(buf), obj_f_in);
             if((ptr = strrchr(buf, '\n')) != 0)
                 *ptr = 0;
             if(!AddObjProc(obj, buf))
@@ -293,7 +293,7 @@ obj_data* parse_object(FILE* obj_f, int nr) {
             break;
 
         case 'L':
-            ptr = fgets(buf, sizeof(buf), obj_f);
+            ptr = fgets(buf, sizeof(buf), obj_f_in);
             GETN(obj->level);
 	    obj->auto_level = false;
             break;
@@ -316,7 +316,7 @@ obj_data* parse_object(FILE* obj_f, int nr) {
     if(obj->type_flag == ITEM_LIGHT && obj->value[3] == 0)
         obj->value[3] = 100;
 
-#if BYTE_COUNT
+#ifdef BYTE_COUNT
 
     fprintf(stderr, "Object [%d] uses %d bytes\n", obj_index[nr].virt, bc);
 #endif
@@ -516,14 +516,14 @@ void obj_data::clear(void) {
 }
 
 
-obj_data::obj_data(bool stack) : game_data(stack)
+obj_data::obj_data(bool stack_in) : game_data(stack_in)
 {
     clear();
 
     obj_count++;
 }
 
-obj_data::obj_data(obj_data *obj, bool stack) : game_data(stack)
+obj_data::obj_data(obj_data *obj, bool stack_in) : game_data(stack_in)
 {
     clear();
 
@@ -603,7 +603,7 @@ void weight_change_object(obj_data *obj, int weight)
     if(obj->weight < 1)
     {
 	obj->weight = 1;
-        print_log("Bad weight change on an object %s #%d #o%d",
+        print_log("Bad weight change on an object %s #%d #o%ld",
 		  obj->GetName(), ObjVnum(obj), obj->GlobalIdent());
     }
 
@@ -630,7 +630,7 @@ void contweight_change_object(obj_data *obj, int weight)
     if(obj->cont_weight < 0)
     {
 	obj->cont_weight = 0;
-        print_log("Bad cont_weight change on an object %s #%d #o%d",
+        print_log("Bad cont_weight change on an object %s #%d #o%ld",
 		  obj->GetName(), ObjVnum(obj), obj->GlobalIdent());
     }
 
@@ -701,7 +701,7 @@ void SetObjectLevel(obj_data* obj, int level)
     obj->level = level;
 }
 
-int GetObjectLevel(obj_data* obj)
+int GetObjectLevel(const obj_data* obj)
 {
     // player made objects always have an explicit level
     if(IS_SET(obj->extra_flags, ITEM_PLAYER_MADE))
@@ -714,8 +714,9 @@ int GetObjectLevel(obj_data* obj)
     // we think we're using for a level
     if(NULL != proto)
     {
-	obj->level = proto->level;
-	obj->auto_level = proto->auto_level;
+        obj_data* nc_obj = const_cast<obj_data*>(obj);
+	nc_obj->level = proto->level;
+	nc_obj->auto_level = proto->auto_level;
     }
 
     return obj->level;
@@ -827,7 +828,7 @@ obj_data::obj_data(DOMElement* node)
     }
     else if(getIntAttribute(node, "type", type_flag) != type_flag)
     {
-        print_slog("%s: Object changed type: #o%d",
+        print_slog("%s: Object changed type: #o%ld",
 		   OBJ_NAME(this).c_str(), Ident());
     }
     else

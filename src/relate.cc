@@ -1,9 +1,9 @@
 /*
  * Copr. 1996-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:57 $
-*  $Revision: 1.53 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:58:16 $
+*  $Revision: 1.54 $
  */
 
 #include "system.h"
@@ -67,9 +67,9 @@ char_list		character_list;
 
 class mob_sound_proc : public mobile_event {
 public:
-    mob_sound_proc(char_data* mob)
-            : mobile_event(mob, "sound") {
-        mob->timers[SOUND_TIMER] = this->EventIdent();
+    mob_sound_proc(char_data* mob_in)
+            : mobile_event(mob_in, "sound") {
+        mob_in->timers[SOUND_TIMER] = this->EventIdent();
     }
     ~mob_sound_proc(void) {
         char_data* ch = mob();
@@ -111,9 +111,9 @@ public:
 
 class mobact : public mobile_event {
 public:
-    mobact(char_data* mob) :
-    mobile_event(mob, "mobact") {
-        mob->timers[ACTIVITY_TIMER] = this->EventIdent();
+    mobact(char_data* mob_in) :
+    mobile_event(mob_in, "mobact") {
+        mob_in->timers[ACTIVITY_TIMER] = this->EventIdent();
     }
     ~mobact(void) {
         char_data*	ch = mob();
@@ -121,7 +121,7 @@ public:
             ch->timers[ACTIVITY_TIMER] = 0;
     }
 
-    void process(int when) {
+    void process(int when_in) {
         char_data*	m = mob();
         char		died[256];
 
@@ -139,9 +139,9 @@ public:
 
 class obj_sound_event : public object_event {
 public:
-    obj_sound_event(obj_data* obj)
-            : object_event(obj, "obj_sound") {
-        obj->sound_timer = this->EventIdent();
+    obj_sound_event(obj_data* obj_in)
+            : object_event(obj_in, "obj_sound") {
+        obj_in->sound_timer = this->EventIdent();
     }
     ~obj_sound_event(void) {
         obj_data*	o = obj();
@@ -398,7 +398,7 @@ public:
         m_room = room;
     }
 
-    void	process(int when) {
+    void	process(int when_in) {
         room_data*	rp;
         room_data*	dest;
         obj_data* obj;
@@ -468,7 +468,7 @@ public:
         m_room = room;
     }
 
-    void	process(int when) {
+    void	process(int when_in) {
         room_data*	rp;
         int			rd;
         char			buf[256];
@@ -613,7 +613,7 @@ public:
         m_zone = zone;
     }
 
-    void		process(int when) {
+    void		process(int when_in) {
         if (zone_table[m_zone].reset_mode == 2 ||
                 is_empty(m_zone)) {
             reset_zone(m_zone, 0);
@@ -640,7 +640,7 @@ void zone_update(void) {
 
         if(((*zone).age != ZO_DEAD) &&
                 ((*zone).age++ > (*zone).lifespan)) {
-#if QUEUE_RESETS
+#ifdef QUEUE_RESETS
             reset_q_element *update_u = new reset_q_element(i);
 
             (*zone).age = ZO_DEAD;
@@ -657,49 +657,49 @@ void zone_update(void) {
 }
 
 affected_type::affected_type(
-    game_data* holder, game_data* caster,
+    game_data* holder_in, game_data* caster_in,
     int spell_type, word aff_type,
-    dword duration, int mana_cost,
+    dword duration_in, int mana_cost_in,
     ...	// byte location, dword modifier, FLAGS bitvector,
 ) : event_t("affect: targ(%s) skill(%s)",
-            holder->GetName(), spell_name(aff_type)) {
+            holder_in->GetName(), spell_name(aff_type)) {
     va_list	args;
 
-    init(holder, caster, spell_type, aff_type, duration, mana_cost);
+    init(holder_in, caster_in, spell_type, aff_type, duration_in, mana_cost_in);
 
-    va_start(args, mana_cost);
+    va_start(args, mana_cost_in);
     set_affects(args);
     va_end(args);
 
-    apply(holder);
+    apply(holder_in);
 }
 
 affected_type::affected_type(
-    game_data* holder, game_data* caster,
+    game_data* holder_in, game_data* caster_in,
     int spell_type, word aff_type,
-    dword duration, int mana_cost,
+    dword duration_in, int mana_cost_in,
     va_list args
 ) : event_t("affect: targ(%s) skill(%s)",
-            holder->GetName(), spell_name(aff_type)) {
-    init(holder, caster, spell_type, aff_type, duration, mana_cost);
+            holder_in->GetName(), spell_name(aff_type)) {
+    init(holder_in, caster_in, spell_type, aff_type, duration_in, mana_cost_in);
 
     set_affects(args);
 
-    apply(holder);
+    apply(holder_in);
 }
 
 affected_type::affected_type(
-    game_data* holder, game_data* caster,
+    game_data* holder_in, game_data* caster_in,
     int spell_type, word aff_type,
-    dword duration, int mana_cost,
-    int count, raw_affect* affs
+    dword duration_in, int mana_cost_in,
+    int count_in, raw_affect* affs
 ) : event_t("affect: targ(%s) skill(%s)",
-            holder->GetName(), spell_name(aff_type)) {
-    init(holder, caster, spell_type, aff_type, duration, mana_cost);
+            holder_in->GetName(), spell_name(aff_type)) {
+    init(holder_in, caster_in, spell_type, aff_type, duration_in, mana_cost_in);
 
-    set_affects(count, affs);
+    set_affects(count_in, affs);
 
-    apply(holder);
+    apply(holder_in);
 }
 
 affected_type::~affected_type(void) {
@@ -708,57 +708,57 @@ affected_type::~affected_type(void) {
 }
 
 void affected_type::init(
-    game_data* holder, game_data* caster,
+    game_data* holder_in, game_data* caster_in,
     int spell_type, word aff_type,
-    dword duration, int mana_cost
+    dword duration_in, int mana_cost_in
 ) {
-    assert(holder);
+    assert(holder_in);
 
     m_holder = 0;
-    m_caster = caster ? caster->GlobalIdent() : 0;
+    m_caster = caster_in ? caster_in->GlobalIdent() : 0;
     m_type = aff_type;
 
-    if(mana_cost &&
+    if(mana_cost_in &&
             (spell_type == SPELL_TYPE_SPELL)) {
         m_duration = 0;
-        m_mana_cost = mana_cost;
+        m_mana_cost = mana_cost_in;
     } else {
-        m_duration = duration;
+        m_duration = duration_in;
         m_mana_cost = 0;
     }
 }
 
 void affected_type::set_affects(va_list args) {
     va_list ptr;
-    int count;
+    int counter;
     raw_affect* aff;
-    byte location;
+    byte loc;
 
-    for(ptr = args, count = 0 ; va_arg(ptr, int) != APPLY_LAST ; count++) {
+    for(ptr = args, counter = 0 ; va_arg(ptr, int) != APPLY_LAST ; counter++) {
         (void) va_arg(ptr, dword);
         (void) va_arg(ptr, FLAGS);
     }
 
-    m_count = count;
-    m_affs = new raw_affect[count];
+    m_count = counter;
+    m_affs = new raw_affect[counter];
 
     for(ptr = args, aff = m_affs ;
-            (location = va_arg(ptr, int)) != APPLY_LAST ;
-            count++, aff++) {
-        assert(location >= APPLY_NONE && location <= APPLY_BIGGEST);
-        aff->m_location = location;
+            (loc = va_arg(ptr, int)) != APPLY_LAST ;
+            counter++, aff++) {
+        assert(loc >= APPLY_NONE && loc <= APPLY_BIGGEST);
+        aff->m_location = loc;
         aff->m_modifier = va_arg(ptr, dword);
         aff->m_bitvector = va_arg(ptr, FLAGS);
     }
 }
 
-void affected_type::set_affects(int count, raw_affect* affs) {
+void affected_type::set_affects(int count_in, raw_affect* affs) {
     raw_affect* ptr;
 
-    m_count = count;
-    m_affs = new raw_affect[count];
+    m_count = count_in;
+    m_affs = new raw_affect[count_in];
 
-    for(ptr = m_affs ; count > 0 ; count--, ptr++, affs++)
+    for(ptr = m_affs ; count_in > 0 ; count_in--, ptr++, affs++)
         *ptr = *affs;
 }
 

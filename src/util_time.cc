@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1996 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/05/24 14:58:22 $						  *
-*  $Revision: 1.10.2.1 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/06/12 08:32:19 $						  *
+*  $Revision: 1.11 $							  *
 */
 
 #include "system.h"
@@ -51,7 +51,7 @@ double tv_double(timeval a) {
     return (double) a.tv_sec + (double) a.tv_usec / 1000000.;
 }
 
-void tr_reset(time_record* rec, char* name) {
+void tr_reset(time_record* rec, const char* name) {
     timerclear(&rec->time);
     rec->count = 0;
     if(name)

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:05:05 $
-*  $Revision: 1.50 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:58 $
+*  $Revision: 1.51 $
 */
 #include "system.h"
 
@@ -227,7 +227,7 @@ void do_consecrate(COMMAND_ARGS) {
 
     if(!rp) {
         send_to_char("Where are you anyway?\n\r", ch);
-        print_log("Consecrate used by %s in unknown room %d",
+        print_log("Consecrate used by %s in unknown room %ld",
                   GET_NAME(ch).c_str(), ch->in_room);
     } else if(IS_SET(rp->room_flags, SACRED)) {
         send_to_char("This is already holy ground.\n\r", ch);
@@ -246,7 +246,7 @@ void do_desecrate(COMMAND_ARGS) {
 
     if(!rp) {
         send_to_char("Where are you anyway?\n\r", ch);
-        print_log("Desecrate used by %s in unknown room %d",
+        print_log("Desecrate used by %s in unknown room %ld",
                   GET_NAME(ch).c_str(), ch->in_room);
     } else if(!IS_SET(rp->room_flags, SACRED)) {
         send_to_char("This is not holy ground.\n\r", ch);
@@ -313,7 +313,7 @@ void do_last_rite(COMMAND_ARGS) {
 
     if(!rp) {
         send_to_char("Where are you anyway?\n\r", ch);
-        print_log("last rite used by %s in unknown room %d",
+        print_log("last rite used by %s in unknown room %ld",
                   GET_NAME(ch).c_str(), ch->in_room);
     } else if(!can_do(ch, SKILL_LAST_RITE, false))
         ;

@@ -9,8 +9,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 05:46:41 $
-*  $Revision: 1.66 $
+*  $Date: 2002/11/08 14:38:17 $
+*  $Revision: 1.67 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -53,7 +53,7 @@ void renum_zone_table(void);
 void clear_aliases(char_data *ch);
 void reset_char(char_data *ch);
 #define fread_string(fl)	__fread_string(fl, __FILE__, __LINE__)
-char *__fread_string(FILE *fl, char* file, int line);
+char *__fread_string(FILE *fl, const char* file, int line);
 void completely_cleanout_room(room_data* rp);
 void cleanout_room(room_data* rp);
 void set_title(char_data* ch);
@@ -84,8 +84,6 @@ void raw_equip(char_data *ch, obj_data *obj, int pos);
 obj_data *unequip_char(char_data *ch, int pos);
 
 void advance_level(char_data* ch, int clss);
-
-char_data* make_mobile(int nr, int type);
 
 int write_player(char_data* ch, FILE* fp);
 int read_player(char_data* ch, FILE* fp, int parts);
@@ -238,7 +236,6 @@ public:
 
 int real_mobile(int virt);
 int virt_mobile(int real);
-int MobVnum(char_data *m);
 
 void init_world(void);
 void close_world(void);
@@ -312,7 +309,7 @@ extern index_table<obj_data*> obj_index;
 extern long obj_count;
 extern long unique_obj;
 
-#if HASH
+#if defined(HASH) && HASH
 extern hash_header room_db;
 #else
 extern room_data *room_db[];
@@ -390,7 +387,7 @@ int index_table<T>::generate(FILE *fl, const char* type) {
             virt = atoi(buf + 1);
 
             if((*this)[virt].pos) {
-                print_log("Duplicate %s #%d defined", type, virt);
+                print_log("Duplicate %s #%ld defined", type, virt);
             } else {
                 (*this)[virt].pos = ftell(fl);
                 (*this)[virt].limit = -1;
@@ -441,6 +438,6 @@ dword index_table<T>::lookup(const char* name) {
 }
 
 void SetObjectLevel(obj_data* obj, int level);
-int GetObjectLevel(obj_data* obj);
+int GetObjectLevel(const obj_data* obj);
 
 #endif

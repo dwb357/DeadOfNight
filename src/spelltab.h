@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:07:23 $
-*  $Revision: 1.20 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:15:01 $
+*  $Revision: 1.21 $
 */
 
 #include <map>
@@ -105,7 +105,7 @@ public:
     byte*	min_level;
 };
 
-inline spell_info* locate_spell(char* name, int exact) {
+inline spell_info* locate_spell(const char* name, int exact) {
     return spell_info::SpellByName(name);
 }
 
@@ -129,7 +129,7 @@ inline bool CanLearn(char_data* ch, int spellNo) {
     return CanLearn(ch, spell_info::SpellByNumber(spellNo));
 }
 
-inline void cast_spell(int spellNo, int level, char_data *ch, char *arg,
+inline void cast_spell(int spellNo, int level, char_data *ch, const char *arg,
                        int type, game_data* target) {
     if(level > MAX_LEVEL)
         level = MAX_LEVEL;

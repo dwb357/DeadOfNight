@@ -4,12 +4,12 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/11/01 17:13:21 $
-*  $Revision: 1.26 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:15:01 $
+*  $Revision: 1.27 $
 */
 #define str_dup(str)	__strdup(str, __FILE__, __LINE__)
-char* __strdup(const char* str, char* file, int line);
+char* __strdup(const char* str, const char* file, int line);
 int scan_number(const char* text, int* rval);
 int str_cmp(const char*, const char*);
 int strn_cmp(const char*, const char*, int);
@@ -29,7 +29,7 @@ int get_number(const char** name);
 const char* get_quoted(const char* src, char* dst);
 bool isname(const char *str, const char *namelist);
 char *fname(const char *namelist);
-int split_string(char *str, char *sep, char **argv);
+int split_string(char *str, const char *sep, char **argv);
 void split_last(const char* src, char* first, char* last);
 char* one_argument(const char* src, char* buffer);
 char *any_one_arg(const char *argument, char *first_arg);

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:56 $
-*  $Revision: 1.88 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:58:12 $
+*  $Revision: 1.89 $
 */
 
 #include "system.h"
@@ -33,8 +33,6 @@
 #include "vnum.h"
 #include "weather.h"
 #include "ringlog.h"
-
-void gain_condition(char_data *ch,int condition,int value);
 
 /* manapoint gain pr. game hour */
 word mana_gain(char_data *ch) {
@@ -323,7 +321,7 @@ public:
             ch->timers[FOOD_TIMER] = 0;
     }
 
-    void	process(int when) {
+    void	process(int when_in) {
         char_data*	ch = FindChar(m_player);
         room_data*	rp;
 
@@ -346,7 +344,7 @@ public:
 
         // end of out of place code, this is what we're really here for
         if((rp = real_roomp(ch->in_room)) != NULL) {
-	    ring_log(NULL, "name(%s) room(%d) sector_type(%d)\n",
+	    ring_log(NULL, "name(%s) room(%ld) sector_type(%d)\n",
 		     GET_NAME(ch).c_str(), ch->in_room, rp->sector_type);
             switch(rp->sector_type) {
             case SECT_WATER_SWIM:
@@ -374,7 +372,7 @@ public:
             }
         }
 	else
-	    ring_log(NULL, "char in non-existent room: %d\n", ch->in_room);
+	    ring_log(NULL, "char in non-existent room: %ld\n", ch->in_room);
 
 	ring_log(NULL, "requeueing\n");
         queue(next_pulse(PULSE_PER_MUD_HOUR - 20 + number(0, 40)), true);
@@ -394,15 +392,15 @@ void start_eating(char_data* ch) {
 
 class regen_event : public event_t {
 public:
-    regen_event(char_data* player, int which, int rate)
+    regen_event(char_data* player, int which, int rate_in)
             : event_t("%s: %s",
                   which == MANA_TIMER ? "mana" :
                   (which == MOVE_TIMER ? "move" : "heal"),
               GET_REAL_NAME(player).c_str()) {
         m_player = player->Ident();
         m_which = which;
-        m_rate = rate/PULSE_PER_MUD_HOUR;
-        m_carry_rate = rate%PULSE_PER_MUD_HOUR;
+        m_rate = rate_in/PULSE_PER_MUD_HOUR;
+        m_carry_rate = rate_in%PULSE_PER_MUD_HOUR;
         m_carry=0;
         player->timers[which] = this->EventIdent();
 

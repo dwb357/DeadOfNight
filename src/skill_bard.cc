@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:58 $
-*  $Revision: 1.79 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:58:18 $
+*  $Revision: 1.80 $
 */
 #include "system.h"
 
@@ -75,7 +75,6 @@ BARD_SKILL(acappella, SKILL_ACAPPELLA, 0, 31);
 
 
 // prototypes
-bool has_instrument(char_data* ch, int instrument);
 obj_data* find_instrument(char_data* ch, int instrument);
 
 
@@ -666,8 +665,8 @@ void bardic_event_t::process(int now) {
 
     // sing it baby!
     if(*line) {
-        act("You sing '$T'", false, ch, NULL, (char*) line, TO_CHAR);
-        act("$n sings '$T'", false, ch, NULL, (char*) line, TO_ROOM);
+        act("You sing '$T'", false, ch, NULL, (const char*) line, TO_CHAR);
+        act("$n sings '$T'", false, ch, NULL, (const char*) line, TO_ROOM);
     }
 
     // take the affect if it's supposed to happen now, if they've
@@ -705,9 +704,9 @@ void bardic_event_t::process(int now) {
 
 
 song_affect::song_affect(char_data* bard, char_data* victim,
-                         dword duration, int skill, ...)
+                         dword duration_in, int skill, ...)
         : affected_type(victim, bard, SPELL_TYPE_SONG, skill,
-                duration, 0, APPLY_LAST) {
+                duration_in, 0, APPLY_LAST) {
     tag("song: %s v(%s) b(%s)",
         spell_name(skill), GET_NAME(victim).c_str(), GET_NAME(bard).c_str());
 
@@ -718,9 +717,9 @@ song_affect::song_affect(char_data* bard, char_data* victim,
 }
 
 song_affect::song_affect(char_data* bard, char_data* victim,
-                         dword duration, int skill, va_list args)
+                         dword duration_in, int skill, va_list args)
         : affected_type(victim, bard, SPELL_TYPE_SONG, skill,
-                duration, 0, args) {
+                duration_in, 0, args) {
     tag("song: %s v(%s) b(%s)",
         spell_name(skill), GET_NAME(victim).c_str(), GET_NAME(bard).c_str());
 }
@@ -1106,8 +1105,8 @@ REGISTER_SONG(erik_the_awful, 29);
 
 class judas_affect : public song_affect {
 public:
-    judas_affect(char_data* bard, char_data* victim, int duration) :
-    song_affect(bard, victim, duration, SONG_JUDAS, APPLY_LAST) {}
+    judas_affect(char_data* bard, char_data* victim, int duration_in) :
+    song_affect(bard, victim, duration_in, SONG_JUDAS, APPLY_LAST) {}
 
     virtual void do_expire(void) {
         char_data*	victim = dynamic_cast<char_data*>(holder());
@@ -1520,8 +1519,8 @@ REGISTER_SONG(gift, 25);
 
 class dancing_affect : public song_affect {
 public:
-    dancing_affect(char_data* bard, char_data* victim, int duration) :
-            song_affect(bard, victim, duration, SONG_DANCING,
+    dancing_affect(char_data* bard, char_data* victim, int duration_in) :
+            song_affect(bard, victim, duration_in, SONG_DANCING,
                         APPLY_NONE, 0, AFF_DANCING,
                 APPLY_LAST) {}
 
@@ -1662,7 +1661,8 @@ class instrument : public craft_event {
     static craft_stage	stages[];
 
 public:
-    instrument(char_data* player, dword result)	: craft_event(player, stages) {
+    instrument(char_data* player_in, dword result)
+                  : craft_event(player_in, stages) {
         mResult = result;
     }
 
@@ -1857,7 +1857,7 @@ public:
         }
     }
 
-    virtual void process(int pulse) {
+    virtual void process(int pulse_in) {
         delete this;
     }
 

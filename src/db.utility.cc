@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:18 $
-*  $Revision: 1.42 $
+*  $Date: 2002/11/09 05:14:54 $
+*  $Revision: 1.43 $
 */
 
 #include "system.h"
@@ -30,7 +30,7 @@
 #endif
 
 /* read and allocate space for a '~'-terminated string from a given file */
-char *__fread_string(FILE *fl, char* file, int line) {
+char *__fread_string(FILE *fl, const char* file, int line) {
     char buf[MAX_STRING_LENGTH], tmp[MAX_STRING_LENGTH];
     char *rslt;
     register char *point;
@@ -43,7 +43,7 @@ char *__fread_string(FILE *fl, char* file, int line) {
         if (!fgets(tmp, MAX_STRING_LENGTH, fl))		{
             perror("fread_str");
             log("File read error.");
-            return "Empty";
+            return NULL;
         }
 
         if (strlen(tmp) + strlen(buf) + 1 > MAX_STRING_LENGTH) {
@@ -72,7 +72,7 @@ char *__fread_string(FILE *fl, char* file, int line) {
     if (strlen(buf) > 0)    {
         rslt = __strdup(buf, file, line);
     }  else
-        rslt = 0;
+        rslt = NULL;
     return rslt;
 }
 

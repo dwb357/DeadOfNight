@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
- *  $Author: dwb $
- *  $Date: 2002/10/21 22:05:44 $
- *  $Revision: 1.47 $
+ *  $Author: smith $
+ *  $Date: 2002/11/09 05:14:59 $
+ *  $Revision: 1.48 $
  */
 
 #include "system.h"
@@ -32,7 +32,7 @@
 #include "skill_sorter.h"
 
 void ShowPracs(char_data* ch, int max, int clss);
-void PracSpell(char_data* ch, int max, int clss, char* arg);
+void PracSpell(char_data* ch, int max, int clss, const char* arg);
 bool GainLevel(char_data *ch, int clss, char_data* mast);
 
 /*************************/
@@ -40,7 +40,7 @@ bool GainLevel(char_data *ch, int clss, char_data* mast);
 /*************************/
 
 bool GuildMaster(char_data* mast, char_data* ch,
-                OccurType type, int cmd, char* arg, int clss,
+                OccurType type, int cmd, const char* arg, int clss,
                 int fight[][MAX_SET_SIZE], int peace[][MAX_SET_SIZE]) {
     switch(type) {
     case occurCreate:
@@ -100,6 +100,9 @@ bool GuildMaster(char_data* mast, char_data* ch,
             return true;
         }
         break;
+    
+    default:
+        return false;
     }
 
     return false;
@@ -172,7 +175,7 @@ void ShowPracs(char_data* ch, int max, int clss) {
     }
 }
 
-void PracSpell(char_data* ch, int max, int clss, char* arg) {
+void PracSpell(char_data* ch, int max, int clss, const char* arg) {
     spell_info* spell;
     int percent, number;
 
@@ -240,7 +243,7 @@ bool mage_guildmasters(char_data *targ, char_data *ch,
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (char *) arg,
+    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
                        MAGE_LEVEL_IND, fight, peace);
 }
 
@@ -263,7 +266,7 @@ bool cleric_guildmasters(char_data *targ, char_data *ch,
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (char *) arg,
+    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
                        CLERIC_LEVEL_IND, fight, peace);
 }
 
@@ -280,7 +283,7 @@ bool thief_guildmasters (char_data *targ, char_data *ch,
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (char *) arg,
+    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
                        THIEF_LEVEL_IND, fight, peace);
 }
 
@@ -296,7 +299,7 @@ bool warrior_guildmasters (char_data *targ, char_data *ch,
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (char *) arg,
+    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
                        WARRIOR_LEVEL_IND, fight, peace);
 }
 
@@ -315,7 +318,7 @@ bool paladin_guildmasters(char_data *targ, char_data *ch,
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (char *) arg,
+    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
                        PALADIN_LEVEL_IND, fight, peace);
 }
 
@@ -334,7 +337,7 @@ bool druid_guildmasters (char_data *targ, char_data *ch,
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (char *) arg,
+    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
                        DRUID_LEVEL_IND, fight, peace);
 }
 
@@ -352,7 +355,7 @@ bool psi_guildmasters (char_data *targ, char_data *ch,
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (char *) arg,
+    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
                        PSI_LEVEL_IND, fight, peace);
 }
 
@@ -368,21 +371,21 @@ bool ranger_guildmasters (char_data *targ, char_data *ch,
                                            {0}
                                        };
 
-    return GuildMaster(targ, ch, type, cmd, (char *) arg,
+    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
                        RANGER_LEVEL_IND, fight, peace);
 }
 
 bool shifter_guildmasters (char_data *targ, char_data *ch,
                           OccurType type, int cmd, const void *arg,
                           SpecialProc *sp) {
-    return GuildMaster(targ, ch, type, cmd, (char *) arg,
+    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
                        SHIFTER_LEVEL_IND, NULL, NULL);
 }
 
 bool bard_guildmasters (char_data *targ, char_data *ch,
                        OccurType type, int cmd, const void *arg,
                        SpecialProc *sp) {
-    return GuildMaster(targ, ch, type, cmd, (char *) arg,
+    return GuildMaster(targ, ch, type, cmd, (const char *) arg,
                        BARD_LEVEL_IND, NULL, NULL);
 }
 

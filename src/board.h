@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/10/12 09:32:49 $
-*  $Revision: 1.15 $
+*  $Date: 2002/11/09 05:14:53 $
+*  $Revision: 1.16 $
 */
 
 #ifndef OCCUR_H
@@ -26,7 +26,7 @@ private:
 
     int mFlags;
     enum {			// bits of mFlags
-        loaded = 1,		// board has been read or init'ed
+        loaded = 1		// board has been read or init'ed
     };
 
     int mGuild;			// guild this board belongs to, if non-zero

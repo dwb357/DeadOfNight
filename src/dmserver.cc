@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:54 $
-*  $Revision: 1.11 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:53 $
+*  $Revision: 1.12 $
 */
 
 #include "system.h"
@@ -70,7 +70,6 @@ static int run_the_game(int port);
 
 /* local globals */
 extern int maxdesc, avail_descs;
-int port;
 
 #define MAX_BUSY	6
 time_record	busy_times[MAX_BUSY];
@@ -84,8 +83,8 @@ int			busy_count = MAX_BUSY;
 
 int main (int argc, char **argv) {
     int opt;
-    char *dir;
-
+    const char *dir;
+    int port;
 #ifdef RLIMIT_NOFILE
     rlimit rl;
     int res;
@@ -346,7 +345,7 @@ void game_loop(int s) {
             whod_loop();
         }
 
-        ring_log(0, "select timeout = %d.%06d\n",
+        ring_log(0, "select timeout = %ld.%06ld\n",
                  timeout.tv_sec, timeout.tv_usec);
         cnt = select(maxdesc + 1, &input_set, &output_set, &exc_set, &timeout);
         ring_log(0, "select found %d\n", cnt);

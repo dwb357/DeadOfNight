@@ -2,8 +2,8 @@
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:07:22 $
-*  $Revision: 1.65 $
+*  $Date: 2002/11/09 07:00:14 $
+*  $Revision: 1.66 $
  */
 
 #include "system.h"
@@ -211,7 +211,7 @@ staff:
         return;
 
     default:
-        print_log("Screw-up in do_spell : spell=%d, type=%d", number, type);
+        print_log("Screw-up in do_spell : spell=%d, type=%d", skill, type);
         return;
     }
     char_data* victim=NULL;
@@ -243,20 +243,20 @@ bool spell_info::CanLearn(char_data* ch) {
     int i, mask;
 
     if(IS_GOD(ch))
-        return 1;
+        return true;
 
     // racial skills can only be learned if they already know them...
     if(targets & TAR_RACIAL) {
         if(ch->skills.empty() || !GET_SKILL(ch, skill))
-            return 0;
+            return false;
     }
 
     for(i = 0, mask = 1 ; i <= MAX_LEVEL_IND ; ++i, mask <<= 1)
         if(HasClass(ch, mask) &&
                 min_level[i] &&
                 (GET_LEVEL(ch, i) >= min_level[i]))
-            return 1;
-    return 0;
+            return true;
+    return false;
 }
 
 void spell_info::do_area_attack(byte level, char_data* ch, int type) {
@@ -267,10 +267,10 @@ void spell_info::do_area_attack(byte level, char_data* ch, int type) {
                   GET_NAME(ch).c_str(), ch->in_room);
     }
 
-    CHAR_IN_GDLIST(victim, roomp->people)
-    if (CanHurt(ch, victim) && !in_group(ch, victim))
-        spell(level, ch, type, victim);
-    END
+    CHAR_IN_GDLIST(victim, roomp->people) {
+        if (CanHurt(ch, victim) && !in_group(ch, victim))
+            spell(level, ch, type, victim);
+    } END
 }
 
 void spell_info::do_area_spell(byte level, char_data* ch, int type) {
@@ -281,9 +281,9 @@ void spell_info::do_area_spell(byte level, char_data* ch, int type) {
                   GET_NAME(ch).c_str(), ch->in_room);
     }
 
-    CHAR_IN_GDLIST(victim, roomp->people)
-    if(in_group(ch, victim))
-        spell(level, ch, type, victim);
-    END
+    CHAR_IN_GDLIST(victim, roomp->people) {
+        if(in_group(ch, victim))
+            spell(level, ch, type, victim);
+    } END;
 }
 

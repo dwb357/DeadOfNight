@@ -4,9 +4,9 @@
  *  copyright (c) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:56 $
-*  $Revision: 1.51 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:57:59 $
+*  $Revision: 1.52 $
  ************************************************************************* */
 
 #include "system.h"
@@ -41,7 +41,6 @@
 
 /* forward declarations */
 bool AssistFriend( char_data *ch);
-bool SameRace( char_data *ch1, char_data *ch2);
 bool MobFriend( char_data *ch, char_data *f);
 bool mobile_sounds(char_data* ch);
 
@@ -251,7 +250,7 @@ void mobile_activity(char_data *ch) {
 
     /* some status checking for errors */
     if(!real_roomp(ch->in_room)) {
-        print_log("Room %d nonexistent: moving %s to RECALL",
+        print_log("Room %ld nonexistent: moving %s to RECALL",
                   ch->in_room, GET_NAME(ch).c_str());
         char_from_room(ch);
         char_to_room(ch, ROOM_RECALL);

@@ -2,8 +2,8 @@
  * Copyright 1995-8 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:02:20 $
-*  $Revision: 1.11 $
+*  $Date: 2002/11/09 06:55:45 $
+*  $Revision: 1.12 $
 ************************************************************************* */
 
 #include "system.h"
@@ -43,8 +43,8 @@ void game_data::kill(void) {
 }
 
 
-descriptor_data::descriptor_data(bool stack)
-        : game_data(stack) {
+descriptor_data::descriptor_data(bool stack_in)
+        : game_data(stack_in) {
     /* init desc data */
     connected  = CON_NAME;
     wait = 1;

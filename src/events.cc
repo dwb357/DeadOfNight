@@ -2,8 +2,8 @@
  * Copr. 1994-8 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/08 21:52:34 $
-*  $Revision: 1.41 $
+*  $Date: 2002/11/09 06:55:54 $
+*  $Revision: 1.42 $
  */
 
 #include "system.h"
@@ -99,11 +99,11 @@ void event_t::kill_me() {
     }
 }
 
-void event_t::process_all(long when, bool pulse) {
+void event_t::process_all(long when, bool pulse_in) {
     event_queue_t*	list;
     char buf[256];
 
-    if(pulse)
+    if(pulse_in)
         list = &pulse_events[when % pulse_hash];
     else
         list = real_events;
@@ -132,25 +132,25 @@ void event_t::process_all(long when, bool pulse) {
     }
 }
 
-void event_t::handle(int pulse) {
+void event_t::handle(int pulse_in) {
     if(m_abort)
         delete this;
     else
-        process(pulse);
+        process(pulse_in);
 }
 
-void event_t::queue(long when, bool pulse) {
+void event_t::queue(long when_in, bool pulse_in) {
     cancel();
 
     event_queue_t*	list;
 
     if(m_abort) {
-        pulse = true;
-        when = next_pulse(1);
+        pulse_in = true;
+        when_in = next_pulse(1);
     }
 
-    if(pulse)
-        list = &pulse_events[when % pulse_hash];
+    if(pulse_in)
+        list = &pulse_events[when_in % pulse_hash];
     else
         list = real_events;
 
@@ -158,20 +158,20 @@ void event_t::queue(long when, bool pulse) {
     event_t* temp;
     if(list->end() == list->begin())
         list->push_back(EventIdent());
-    else if(FindTypedEvent(list->end()[-1],temp) && temp && temp->m_when <= when)
+    else if(FindTypedEvent(list->end()[-1],temp) && temp && temp->m_when <= when_in)
         list->push_back(EventIdent());
     else {
         for(i = list->begin() ; i != list->end() ; ++i) {
             FindTypedEvent(*i,temp);
-            if(temp && temp->m_when > when)
+            if(temp && temp->m_when > when_in)
                 break;
         }
         list->insert(i, this->EventIdent());
     }
 
     m_queue = list;
-    m_pulse = pulse;
-    m_when = when;
+    m_pulse = pulse_in;
+    m_when = when_in;
 }
 
 void event_t::cancel(void) {

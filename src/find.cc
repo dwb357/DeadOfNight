@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:55 $
-*  $Revision: 1.31 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:56:00 $
+*  $Revision: 1.32 $
 */
 
 #include "system.h"
@@ -242,10 +242,10 @@ char_data *get_char_room_not_wizinvis(const char *name, int room) {
         return 0;
 
     j = 1;
-    CHAR_IN_GDLIST(i, real_roomp(room)->people) {
-        if (isname(name, GET_REAL_NAME(i)) && !GET_INVIS_LEV(i)) {
+    CHAR_IN_GDLIST(i2, real_roomp(room)->people) {
+        if (isname(name, GET_REAL_NAME(i2)) && !GET_INVIS_LEV(i2)) {
             if (j == number)
-                return i;
+                return i2;
             j++;
         }
     } END;
@@ -360,11 +360,11 @@ char_data *get_char_room_vis(char_data *ch, const char *name, game_test_func tes
         return 0;
 
     j = 1;
-    CHAR_IN_GDLIST(i, real_roomp(ch->in_room)->people) {
-        if (isname(name, GET_IDENT(i)))
-            if (CAN_SEE(ch, i) && (*test)(ch, i))	{
+    CHAR_IN_GDLIST(i2, real_roomp(ch->in_room)->people) {
+        if (isname(name, GET_IDENT(i2)))
+            if (CAN_SEE(ch, i2) && (*test)(ch, i2))	{
                 if (j == number)
-                    return i;
+                    return i2;
                 j++;
             }
     } END;

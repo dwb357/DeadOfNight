@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1994-2002 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/11/09 05:15:01 $						  *
-*  $Revision: 1.195 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/11/09 07:00:19 $						  *
+*  $Revision: 1.196 $							  *
 ************************************************************************* */
 
 #include "system.h"
@@ -170,10 +170,10 @@ void ShifterTargetReaction (char_data *ch, char_data *targ) {
 void CountInvBits(char_data *ch, int flag, int fail, int *count) {
     *count = 0;
 
-    OBJ_IN_GDLIST(o, ch->carrying)
+    OBJ_IN_GDLIST(o, ch->carrying) {
         if(IS_SET(o->extra_flags, flag))
             *count += 1;
-    END
+    } END;
 
     if(*count > fail)
         *count = fail;
@@ -377,12 +377,12 @@ void GrowPlants(int nothing) {
         int num = number(10793, 10841);
 
         if(real_roomp(num)) {
-            obj_data*	obj = make_object(VNUM_FORGE_ORE, VIRTUAL);
+            obj_data*	obj2 = make_object(VNUM_FORGE_ORE, VIRTUAL);
 
-            if(!obj)
+            if(!obj2)
                 print_log("can't make ore: %d", VNUM_FORGE_ORE);
             else
-                obj_to_room(obj, num);
+                obj_to_room(obj2, num);
         }
     }
 }
@@ -481,7 +481,7 @@ bool CheckColor(char_data *s) {
     return IS_SET(s->flags, PLR_COLOR);
 }
 
-bool CAN_SEE_OBJ(char_data *ch, obj_data *obj) {
+bool CAN_SEE_OBJ(const char_data *ch, const obj_data *obj) {
     if (IS_IMMORTAL(ch))
         return true;
 
@@ -506,7 +506,7 @@ bool CAN_SEE_OBJ(char_data *ch, obj_data *obj) {
     return true;
 }
 
-bool CAN_SEE(char_data *s, char_data *o) {
+bool CAN_SEE(const char_data *s, const char_data *o) {
     if(s == o)
         return true;
 
@@ -1123,7 +1123,7 @@ bool IsGiantish(char_data *ch) {
 
 }
 
-bool IsUndead(char_data *ch) {
+bool IsUndead(const char_data *ch) {
 
     switch(GET_RACE(ch)) {
     case RACE_GHOST:
@@ -1190,7 +1190,7 @@ bool IsReptile(char_data *ch) {
 }
 
 // you're vampiric if any of your forms is...
-bool IsVampire(char_data* ch) {
+bool IsVampire(const char_data* ch) {
     while(ch) {
         if(GET_RACE(ch) == RACE_VAMPIRE)
             return true;
@@ -1377,7 +1377,7 @@ void CallForGuard(char_data *ch, char_data *vict,
         break;
     }
 
-    CHAR_IN_ZONE(ch->in_room, i)
+    CHAR_IN_ZONE(ch->in_room, i) {
         if (!IS_PC(i) &&
                 (i != ch) &&
                 !i->fighting &&
@@ -1389,7 +1389,7 @@ void CallForGuard(char_data *ch, char_data *vict,
             else if (i->nr == type2)
                 SetHunting(i, vict);
         }
-    END_CIZ;
+    } END_CIZ;
 }
 
 bool StandUp (char_data *ch) {
@@ -1489,14 +1489,14 @@ obj_data* HasObject(char_data *ch, int obj_num)
     equipment too
      */
     for(int j = 1 ; j < MAX_WEAR ; ++j)
-	if(0 != (obj = ObjectInTree(FindObject(ch->equipment[j]), obj_num)))
-	    return obj;
+       if(0 != (obj = ObjectInTree(FindObject(ch->equipment[j]), obj_num)))
+           return obj;
 
     /* carrying */
-    OBJ_IN_GDLIST(i, ch->carrying)
-	if(0 != (obj = ObjectInTree(i, obj_num)))
-	    break;
-    END
+    OBJ_IN_GDLIST(i, ch->carrying) {
+        if(0 != (obj = ObjectInTree(i, obj_num)))
+            break;
+    } END;
 
     return obj;
 }
@@ -1506,17 +1506,17 @@ obj_data* ObjectInTree(obj_data* parent, int obj_vnum)
     obj_data* obj = 0;
 
     if(0 == parent)
-	return NULL;
+        return NULL;
 
     if(ObjVnum(parent) == obj_vnum)
-	return parent;
+        return parent;
 
     if(ITEM_TYPE(parent) == ITEM_CONTAINER)
     {
-	OBJ_IN_GDLIST(it, parent->contains)
-	    if(0 != (obj = ObjectInTree(it, obj_vnum)))
-		break;
-	END
+        OBJ_IN_GDLIST(it, parent->contains) {
+            if(0 != (obj = ObjectInTree(it, obj_vnum)))
+                break;
+        } END;
     }
 
     return obj;
@@ -1850,7 +1850,7 @@ void gain_exp(char_data *ch, experience_t gain, bool quiet) {
 		bool maxxed = false;
 
                 if(!quiet)
-                    print_ch(ch, "You get your share of %d experience.\n\r",
+                    print_ch(ch, "You get your share of %ld experience.\n\r",
                              gain);
 
                 for (i = 0; i <= MAX_LEVEL_IND; i++) {
@@ -2518,10 +2518,10 @@ char_data* FindAnnoy(char_data* ch) {
 
     /* count possibilities */
     count = 0;
-    CHAR_IN_GDLIST(tar, rp->people)
-        if(ch != tar && CAN_SEE(ch, tar) && !IS_NPC(tar) && !IS_IMMORTAL(tar))
+    CHAR_IN_GDLIST(tar2, rp->people) {
+        if(ch != tar2 && CAN_SEE(ch, tar2) && !IS_NPC(tar2) && !IS_IMMORTAL(tar2))
             count++;
-    END
+    } END;
 
     // if we can't find any, just punt
     if(!count)
@@ -2530,13 +2530,13 @@ char_data* FindAnnoy(char_data* ch) {
     // pick a random target
     count = number(1, count);
 
-    CHAR_IN_GDLIST(tmp, rp->people)
+    CHAR_IN_GDLIST(tmp, rp->people) {
         if(ch != tmp && CAN_SEE(ch, tmp) && !IS_NPC(tmp) && !IS_IMMORTAL(tmp)) {
             tar=tmp;
             if(count-- >= 0)
                 break;
         }
-    END
+    } END;
 
     return tar;
 }

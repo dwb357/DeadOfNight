@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:18 $
-*  $Revision: 1.14 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:15:01 $
+*  $Revision: 1.15 $
 */
 
 #include "structs.h"
@@ -26,7 +26,7 @@ void do_attack_spell(byte level, char_data* ch,
                                   char_data* victim,
                                   obj_data* obj));
 bool typecaster(char_data *ch, int area_affect, int spell_list[],
-               char *buf, int cmd);
+               const char *buf, int cmd);
 void do_spell(byte level, char_data* ch,
               int type, int spell_no,
               char_data *victim, obj_data *obj,

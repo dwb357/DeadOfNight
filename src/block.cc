@@ -2,8 +2,8 @@
  * Copyright 1997 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/10/12 09:32:49 $
-*  $Revision: 1.44 $
+*  $Date: 2002/11/09 05:14:53 $
+*  $Revision: 1.45 $
 */
 #include "system.h"
 
@@ -304,7 +304,7 @@ bool blocker(char_data *targ, char_data* ch,
     if(proc)
         return special_glue(targ, ch, type, cmd, arg, sp, proc);
     else if(type == occurInit) {
-        const char* args = (char*) arg;
+        const char* args = (const char*) arg;
         char name[80];
 
         args = one_argument(args, name);

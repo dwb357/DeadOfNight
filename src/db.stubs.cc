@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:54 $
-*  $Revision: 1.56 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:51 $
+*  $Revision: 1.57 $
 */
 
 #include "system.h"
@@ -24,16 +24,6 @@
 #include "CGuild.h"
 
 #include <cstdarg>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-    time_t time(time_t*);
-
-#ifdef __cplusplus
-}
-#endif
 
 game_list<event_t*>             delete_event_list;
 long event_t::currentMax = 1;
@@ -98,15 +88,15 @@ int get_speed(char_data*) {
 
 void InitABoard(obj_data* obj) {}
 
-void act(const char *str, int hide_invisible, char_data *ch,
-         obj_data *obj, const void *vict_obj, int type) {}
+void act(const char *str, bool hide_invisible, char_data *ch,
+         const obj_data *obj, const void *vict_obj, int type) {}
 
 void add_follower(char_data* mob, char_data* master, bool quiet) {
     log("add_follower stub called!  You said that would never happen");
     abort();
 }
 
-void send_to_char(const char* mesg, char_data* ch) {
+void send_to_char(const char* mesg, const char_data* ch) {
     fprintf(stderr, "%s: %s", GET_NAME(ch).c_str(), mesg);
 }
 
@@ -114,7 +104,7 @@ void do_return(char_data* ch, const char* arg, int cmd) {}
 
 void write_to_q(const char *txt, txt_q *queue) {}
 
-bool CAN_SEE(char_data* ch, char_data* vict) {
+bool CAN_SEE(const char_data* ch, const char_data* vict) {
     return true;
 }
 

@@ -71,10 +71,10 @@ int main(int argc, char** argv)
     WhereDirectory();
 }
 
-void Usage(const char* name)
+void Usage(const char* name_in)
 {
     fprintf(stderr, "usage: %s [-l <lib_dir>] [-d <directory>] <obj_spec>\n",
-	    name);
+	    name_in);
     exit(1);
 }
 

@@ -1,16 +1,16 @@
 /*
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/11/09 05:15:01 $						  *
-*  $Revision: 1.49 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/11/09 07:00:18 $						  *
+*  $Revision: 1.50 $							  *
 */
 
 #include "system.h"
 
 #include <cstdio>
 #include <cctype>
-#if USE_stdlib
+#ifdef USE_stdlib
 #include <cstdlib>
 #endif
 
@@ -26,7 +26,7 @@
 #endif
 
 /* Create a duplicate of a string */
-char *__strdup(const char* source, char* file, int line) {
+char *__strdup(const char* source, const char* file, int line) {
     char *ptr;
 
     if(!source)
@@ -370,7 +370,7 @@ char *fname(const char *namelist) {
 }
 
 
-int split_string(char *str, char *sep, char **argv) {
+int split_string(char *str, const char *sep, char **argv) {
     char	*s;
     int	argc=0;
 
@@ -416,7 +416,7 @@ char *one_argument(const char *argument, char *first_arg ) {
         *arg = '\0';
     } while( fill_word(first_arg));
 
-    return (char*) argument;
+    return const_cast<char*>(argument);
 }
 
 

@@ -9,8 +9,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.55 $
+*  $Date: 2002/11/09 05:14:59 $
+*  $Revision: 1.56 $
 */
 
 #ifdef LATTIMORE
@@ -110,12 +110,8 @@ bool BreathWeapon(char_data* targ, char_data *ch,
                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
 bool MidgaardCitizen(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp);
-bool NewThalosMayor(char_data* targ, char_data *ch,
-                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
 bool citizen(char_data* targ, char_data *ch,
             OccurType type, int cmd, const void *arg, SpecialProc *sp);
-bool SultanGuard(char_data* targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp);
 bool replicant(char_data* targ,  char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp);
 bool blink(char_data* targ,  char_data *ch,
@@ -218,6 +214,8 @@ bool generic_psi(char_data* targ, char_data* ch,
                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
 bool generic_ranger(char_data* targ, char_data* ch,
                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
+bool generic_bard(char_data* targ, char_data* ch,
+                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 
 bool gate_proc(char_data* targ, char_data *ch,
@@ -286,7 +284,6 @@ bool script_special(game_data *targ, char_data *ch, OccurType type,
                    int cmd, const void *arg, SpecialProc *spec);
 
 /* utilities */
-void give_reimb_items(char_data* ch, int level);
 void npc_steal(char_data *ch,char_data *victim);
 
 class base_special_procedure {
@@ -300,7 +297,7 @@ protected:
     };
     class option_list {
     public:
-        char*		mOption;
+        const char*		mOption;
         option_type	mType;
         union
         {
@@ -425,6 +422,7 @@ public:
             HANDLER(Give);
             HANDLER(Steal);
             HANDLER(Drop);
+            HANDLER(BindAction);
 #undef HANDLER
 
         }
@@ -468,6 +466,7 @@ virtual bool event(T* targ, char_data* ch,	\
     HANDLER(Give);
     HANDLER(Steal);
     HANDLER(Drop);
+    HANDLER(BindAction);
 #undef HANDLER
 
 };
@@ -478,7 +477,7 @@ bool special_glue(T* targ, char_data* ch,
                  const void* arg, SpecialProc* sp,
                  N* dummy) {
     N* obj = (N*) sp->extra;
-    const char* args = (char*) arg;
+    const char* args = (const char*) arg;
 
     switch(type) {
     case occurInit:

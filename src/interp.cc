@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:55 $
-*  $Revision: 1.121 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:56:20 $
+*  $Revision: 1.122 $
 */
 
 #include "system.h"
@@ -61,7 +61,7 @@ inline int STATE(descriptor_data* d) {
 #define	MAX_NAME_LEN	15
 
 /* forward declarations */
-bool do_huh(char_data *ch, char *arg);
+bool do_huh(char_data *ch, const char *arg);
 void enter_game(descriptor_data* d, int to_room);
 void nanny_name(descriptor_data* d, const char* arg);
 void nanny_password(descriptor_data* d, const char* arg);
@@ -98,7 +98,7 @@ int PAWN_SHOP = 0;
 int DISASTER = 0;
 int DISASTERNUM = 0;
 
-char* AUTH_MESSAGE =
+const char* AUTH_MESSAGE =
     "--------------->>>>>>>>>>>>>>>>>>>ATTENTION<<<<<<<<<<<<<<<<<----------------\n\r\n\r"
 
     "New Players must wait! for an Immortal to authorize their entrance into\n\r"
@@ -168,10 +168,10 @@ void hide_test(char_data *ch, int cmd) {
     unhide(ch);
 }
 
-void command_interpreter(char_data *ch, char *argument, int expand) {
+void command_interpreter(char_data *ch, const char *argument, int expand) {
     command_info* cmd;
-    char* input;
-    char* arg;
+    const char* input;
+    const char* arg;
     char expanded[MAX_INPUT_LENGTH];
     char command[MAX_INPUT_LENGTH];
     char died[MAX_INPUT_LENGTH + 60];
@@ -340,11 +340,11 @@ void argument_interpreter(const char *argument,char *first_arg,char *second_arg 
 }
 
 
-bool special(char_data *ch, int cmd, char *arg) {
+bool special(char_data *ch, int cmd, const char *arg) {
     return OccurToPresent(ch, occurCommand, cmd, arg);
 }
 
-bool do_huh(char_data* ch, char* command) {
+bool do_huh(char_data* ch, const char* command) {
     if(!OccurToPresent(ch, occurHuh, 0, command)) {
         send_to_char("Pardon? \n\r", ch);
         return false;

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:52 $
-*  $Revision: 1.78 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:30 $
+*  $Revision: 1.79 $
 ************************************************************************* */
 
 #include "system.h"
@@ -606,6 +606,7 @@ bool StrCanWield(obj_data* obj, char_data* ch, bool onhand) {
 
 void wear(char_data *ch, obj_data *obj_object, int keyword) {
     int BitMask;
+    obj_data* tmp_obj;
 
     if((ObjVnum(obj_object) == 2278) && IS_AFFECTED(ch, AFF_CHARM)) {
         do_say(ch, "I've heard of these bedamned things", 0);
@@ -804,6 +805,9 @@ void wear(char_data *ch, obj_data *obj_object, int keyword) {
             send_to_char("You can't hold this.\n\r", ch);
         else if (ch->equipment[WEAR_OFFHAND])
             send_to_char("You are already holding something.\n\r", ch);
+        else if ((tmp_obj=FindObject(ch->equipment[WEAR_ONHAND])) &&
+                 IS_SET(tmp_obj->extra_flags, ITEM_TWO_HANDED))
+            send_to_char("You don't have a free hand.\n\r", ch);
         else if(IS_SET(obj_object->extra_flags, ITEM_TWO_HANDED) &&
                 (ch->equipment[WEAR_OFFHAND] != 0 ||
 		 ch->equipment[WEAR_ONHAND] != 0))
@@ -901,48 +905,48 @@ void do_wear(COMMAND_ARGS) {
     if (!*arg1)
         send_to_char("Wear what?\n\r", ch);
     else if (!strcmp(arg1,"all")) {
-        OBJ_IN_GDLIST(obj_object, ch->carrying) {
-	    keyword = -2;
+        OBJ_IN_GDLIST(obj_object2, ch->carrying) {
+            keyword = -2;
 
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_FINGER))
-		keyword = WEAR_FINGER_R;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_NECK))
-		keyword = WEAR_NECK_1;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_WRIST))
-		keyword = WEAR_WRIST_R;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_WAIST))
-		keyword = WEAR_WAIST;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_ARMS))
-		keyword = WEAR_ARMS;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_HANDS))
-		keyword = WEAR_HANDS;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_FEET))
-		keyword = WEAR_FEET;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_LEGS))
-		keyword = WEAR_LEGS;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_ABOUT))
-		keyword = WEAR_ABOUT;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_HEAD))
-		keyword = WEAR_HEAD;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_BODY))
-		keyword = WEAR_BODY;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_ONHAND))
-		keyword = WEAR_ONHAND;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_OFFHAND))
-		keyword = WEAR_OFFHAND;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_BACK))
-		keyword = WEAR_BACK;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_EAR))
-		keyword = WEAR_EAR_R;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_EYE))
-		keyword = WEAR_EYES;
-	    if (CAN_WEAR(obj_object,ITEM_WEAR_HOVER))
-		keyword = WEAR_HOVER;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_FINGER))
+                keyword = WEAR_FINGER_R;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_NECK))
+                keyword = WEAR_NECK_1;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_WRIST))
+                keyword = WEAR_WRIST_R;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_WAIST))
+                keyword = WEAR_WAIST;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_ARMS))
+                keyword = WEAR_ARMS;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_HANDS))
+                keyword = WEAR_HANDS;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_FEET))
+                keyword = WEAR_FEET;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_LEGS))
+                keyword = WEAR_LEGS;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_ABOUT))
+                keyword = WEAR_ABOUT;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_HEAD))
+                keyword = WEAR_HEAD;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_BODY))
+                keyword = WEAR_BODY;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_ONHAND))
+                keyword = WEAR_ONHAND;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_OFFHAND))
+                keyword = WEAR_OFFHAND;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_BACK))
+                keyword = WEAR_BACK;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_EAR))
+                keyword = WEAR_EAR_R;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_EYE))
+                keyword = WEAR_EYES;
+            if (CAN_WEAR(obj_object2,ITEM_WEAR_HOVER))
+                keyword = WEAR_HOVER;
 
-	    if (keyword != -2) {
-		print_ch(ch,"%s :", OBJ_SHORT(obj_object).c_str());
-		wear(ch, obj_object, keyword);
-	    }
+            if (keyword != -2) {
+                print_ch(ch,"%s :", OBJ_SHORT(obj_object2).c_str());
+               wear(ch, obj_object2, keyword);
+            }
         } END;
     } else if((obj_object = get_obj_in_list_vis(ch, arg1, ch->carrying)) == NULL) {
         print_ch(ch, "You do not seem to have the '%s'.\n\r",arg1);

@@ -4,9 +4,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/22 11:17:19 $
-*  $Revision: 1.18 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:57 $
+*  $Revision: 1.19 $
 */
 
 #include "structs.h"
@@ -29,7 +29,7 @@ public:
     void append(char c);
 
     void center(const char* str, int width);
-    int printf(const char* fmt, ...);
+    int printf(const char* fmt, ...) __attribute__((format(printf,2,3)));
 
     // getting rid of stuff
     void empty(void);

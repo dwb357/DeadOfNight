@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:52 $
-*  $Revision: 1.225 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:35 $
+*  $Revision: 1.226 $
 ************************************************************************* */
 
 #include "system.h"
@@ -749,8 +749,8 @@ void do_at(COMMAND_ARGS) {
     command_interpreter(ch, command, 0);
 
     /* check if the guy's still there */
-    CHAR_IN_GDLIST(target_mob, real_roomp(location)->people) {
-        if (ch == target_mob) {
+    CHAR_IN_GDLIST(target_mob2, real_roomp(location)->people) {
+        if (ch == target_mob2) {
             char_from_room(ch);
             char_to_room(ch, original_loc);
             break;
@@ -969,9 +969,9 @@ void do_stat(COMMAND_ARGS) {
     char buf2[MAX_STRING_LENGTH];
     char buf3[MAX_STRING_LENGTH];
     room_data *rm=0;
-    char_data *k=0;
-    obj_data  *j=0;
     char_data* tch;
+    char_data* k=0;
+    obj_data* j=0;
     int virt;
     int count;
     bool found;
@@ -1021,7 +1021,7 @@ void do_stat(COMMAND_ARGS) {
         sb.append("\n\rRoom flags: ");
         snprintbit((unsigned long) rm->room_flags,room_bits,buf,sizeof(buf));
         sb.append(buf);
-        sb.printf("  light: %d", rm->light);
+        sb.printf("  light: %ld", rm->light);
         if(!IS_SET(rm->room_flags, INDOORS))
             sb.printf("+%d\n\r", ambient_light);
         else
@@ -1058,13 +1058,13 @@ void do_stat(COMMAND_ARGS) {
         }
 
         sb.append("\n\r------- Chars present -------\n\r");
-        CHAR_IN_GDLIST(k, rm->people) {
-            if(CAN_SEE(ch, k)) {
-                sb.append(GET_NAME(k));
-                if(IS_NPC(k)) {
-                    if(IS_SET(k->mob_act, ACT_POLYSELF))
+        CHAR_IN_GDLIST(k2, rm->people) {
+            if(CAN_SEE(ch, k2)) {
+                sb.append(GET_NAME(k2));
+                if(IS_NPC(k2)) {
+                    if(IS_SET(k2->mob_act, ACT_POLYSELF))
                         sb.printf(" (%s) (PC)\n\r",
-                                  GET_REAL_NAME(k).c_str());
+                                  GET_REAL_NAME(k2).c_str());
                     else
                         sb.append("(MOB)\n\r");
                 } else
@@ -1074,12 +1074,12 @@ void do_stat(COMMAND_ARGS) {
 
         if(!rm->lurkers.empty()) {
             sb.append("\n\r------- Lurkers present -------\n\r");
-            CHAR_IN_GDLIST(k, rm->lurkers) {
-                sb.append(GET_NAME(k));
-                if(IS_NPC(k)) {
-                    if(IS_SET(k->mob_act, ACT_POLYSELF))
+            CHAR_IN_GDLIST(k2, rm->lurkers) {
+                sb.append(GET_NAME(k2));
+                if(IS_NPC(k2)) {
+                    if(IS_SET(k2->mob_act, ACT_POLYSELF))
                         sb.printf(" (%s) (PC)\n\r",
-                                  GET_REAL_NAME(k).c_str());
+                                  GET_REAL_NAME(k2).c_str());
                     else
                         sb.append("(MOB)\n\r");
                 } else
@@ -1099,8 +1099,8 @@ void do_stat(COMMAND_ARGS) {
         }
 
         sb.append("\n\r--------- Contents ----------\n\r");
-        OBJ_IN_GDLIST(j, rm->contents) {
-            sb.append(OBJ_NAME(j));
+        OBJ_IN_GDLIST(j2, rm->contents) {
+            sb.append(OBJ_NAME(j2));
             sb.append("\n\r");
 	} END;
 
@@ -1331,12 +1331,12 @@ void do_stat(COMMAND_ARGS) {
         sb.printf("Items in inventory: %d  ", k->carrying.size());
 
 	{
-	    int count = 0;
+	    int count2 = 0;
 	    for(int i=1;i<MAX_WEAR;i++)
 		if (k->equipment[i])
-		    count++;
+		    count2++;
 
-	    sb.printf("Items in equipment: %d\n\r", count);
+	    sb.printf("Items in equipment: %d\n\r", count2);
 	}
         sb.printf("Apply saving throws: [%d] [%d] [%d] [%d] [%d]\n\r",
                   k->apply_saving_throw[0],
@@ -1598,7 +1598,7 @@ void do_stat(COMMAND_ARGS) {
         case ITEM_INSTRUMENT:
             snprinttype(j->value[0], instrument_types, buf2,sizeof(buf2));
             sb.printf("Type: %s\n\r"
-		      "Status: %d/%d\n\r",
+		      "Status: %ld/%ld\n\r",
                       buf2, j->value[1], j->value[2]);
             break;
         default:
@@ -1663,9 +1663,9 @@ void do_stat(COMMAND_ARGS) {
                 case APPLY_SKILL: {
                         applyspell=spell_by_number((at->modifier>>16) & 0xffff);
                         if (applyspell)
-                            sb.printf("    Affects: %s %s By %d\n\r", buf2, (const char*) applyspell->name, at->modifier & 0xffff );
+                            sb.printf("    Affects: %s %s By %ld\n\r", buf2, (const char*) applyspell->name, at->modifier & 0xffff );
                         else
-                            sb.printf("    Affects: %s no. %d By %d\n\r", buf2, (at->modifier>>16) & 0xffff, at->modifier & 0xffff );
+                            sb.printf("    Affects: %s no. %ld By %ld\n\r", buf2, (at->modifier>>16) & 0xffff, at->modifier & 0xffff );
                     }
                     break;
                    
@@ -1805,7 +1805,7 @@ void do_set(COMMAND_ARGS) {
         }
 
         if (IS_PC(mob) && (GET_TRUST(mob) > GET_TRUST(ch) && (ch != mob))) {
-            print_ch(ch, "%s just tried to change your level.\n\r", mob);
+            print_ch(ch, "%s just tried to change your level.\n\r", GET_NAME(mob).c_str());
             return;
         }
 
@@ -1996,10 +1996,10 @@ EVENTDATA	shutdown_event = 0;
 
 class shutdown_event_t : public event_t {
 public:
-    shutdown_event_t(time_t when)
-            : event_t("shutdown %s", ctime(&when)) {
-        print_log("shutdown scheduled: %s", ctime(&when));
-        m_time = when;
+    shutdown_event_t(time_t when_in)
+            : event_t("shutdown %s", ctime(&when_in)) {
+        print_log("shutdown scheduled: %s", ctime(&when_in));
+        m_time = when_in;
         shutdown_event = this->EventIdent();
         requeue(::time(0));
     }
@@ -2154,7 +2154,6 @@ void do_shutdown(COMMAND_ARGS) {
 void do_snoop(COMMAND_ARGS) {
     char targ[MAX_STRING_LENGTH];
     char_data *victim;
-    char_data* snoop_targ;
 
     if (!ch->desc)
         return;
@@ -2184,6 +2183,8 @@ void do_snoop(COMMAND_ARGS) {
         send_to_char("There's no link.. nothing to snoop.\n\r",ch);
         return;
     }
+
+    char_data* snoop_targ;
     descriptor_data* tmp_desc = FindDescriptor(ch->desc);
     if(victim == ch)	{
         send_to_char("Ok, you just snoop yourself.\n\r",ch);
@@ -2363,10 +2364,10 @@ void do_force(COMMAND_ARGS) {
 	    return;
 	}
 
-	CHAR_IN_GDLIST(vict, rp->people) {
-	    if(IS_PC(vict) && GET_TRUST(ch) > GET_TRUST(vict)) {
-		act(buf, false, ch, 0, vict, TO_VICT);
-		command_interpreter(vict, to_force, 1);
+	CHAR_IN_GDLIST(vict2, rp->people) {
+	    if(IS_PC(vict2) && GET_TRUST(ch) > GET_TRUST(vict2)) {
+		act(buf, false, ch, 0, vict2, TO_VICT);
+		command_interpreter(vict2, to_force, 1);
 	    }
 	} END;
 	send_to_char("Ok.\n\r", ch);
@@ -2539,7 +2540,7 @@ void do_make(COMMAND_ARGS) {
 	char_to_room(mob, ch->in_room);
 
 	act("$n has summoned $N from the ether!", false, ch, 0, mob, TO_ROOM);
-	print_ch(ch, "You load %s #m%d\n",
+	print_ch(ch, "You load %s. #m%ld\n",
 		 GET_NAME(mob).c_str(), mob->GlobalIdent());
     } else if (is_abbrev(type, "object")) {
 	if (number<0)
@@ -2598,7 +2599,7 @@ void do_make(COMMAND_ARGS) {
 
 	obj_to_char(obj, ch);
 	act("$n grabs $p from nothingness!", false, ch, obj, 0, TO_ROOM);
-	print_ch(ch, "You now have %s #o%d\n",
+	print_ch(ch, "You now have %s. #o%ld\n",
 		 OBJ_SHORT(obj).c_str(), obj->GlobalIdent());
     } else if (is_abbrev(type, "room")) {
 	int	start, end;
@@ -2883,15 +2884,15 @@ void do_purge(COMMAND_ARGS) {
             act("$n purges the room.\n\r",
                 false, ch, 0, 0, TO_ROOM);
 
-        CHAR_IN_GDLIST(vict, real_roomp(ch->in_room)->people) {
-	    if(!IS_PC(vict))
-		purge_char(vict);
-	} END;
+        CHAR_IN_GDLIST(vict2, real_roomp(ch->in_room)->people) {
+	    if(!IS_PC(vict2))
+		purge_char(vict2);
+        } END;
 
-        OBJ_IN_GDLIST(obj, real_roomp(ch->in_room)->contents)
-	    if(!IS_OBJ_STAT(obj, ITEM_NOPURGE) || all)
-		extract_obj(obj);
-        END;
+        OBJ_IN_GDLIST(obj2, real_roomp(ch->in_room)->contents) {
+	    if(!IS_OBJ_STAT(obj2, ITEM_NOPURGE) || all)
+		extract_obj(obj2);
+        } END;
 
         send_to_room("The world is cleaner.\n\r", ch->in_room);
     }
@@ -3265,10 +3266,10 @@ void do_restore(COMMAND_ARGS) {
             return;
         }
 
-        CHAR_IN_GDLIST(victim, rp->people) {
-	    if(IS_PC(victim))
-		restore_one(victim, ch);
-	} END;
+        CHAR_IN_GDLIST(victim2, rp->people) {
+	    if(IS_PC(victim2))
+		restore_one(victim2, ch);
+        } END;
     } else if(!(victim = get_char_vis(ch, buf)))
         send_to_char("No-one by that name in the world.\n\r",ch);
     else
@@ -3361,16 +3362,16 @@ public:
 	    if ((exitp = EXIT(rp, i)))
 	    {
 		if (real_roomp(exitp->to_room) == NULL)
-		    mSB.printf("  %d: invalid exit to room %d.\n\r",
+		    mSB.printf("  %ld: invalid exit to room %ld.\n\r",
 			       rp->number, exitp->to_room);
 		if (exitp->key > 0 && real_object(exitp->key) < 0)
-		    mSB.printf("  %d: missing key object %d.\n\r",
+		    mSB.printf("  %ld: missing key object %ld.\n\r",
 			       rp->number, exitp->key);
 	    }
 	}
 
 	if (rp->tele_time > 0 && real_roomp(rp->tele_targ) == NULL)
-	    mSB.printf("  %d: invalid teleport target %d.\n\r",
+	    mSB.printf("  %ld: invalid teleport target %d.\n\r",
 		      rp->number, rp->tele_targ);
 	
 	return false;
@@ -3389,9 +3390,9 @@ public:
     {
 	for (int i = 0; i < 6; i++)
 	    if (EXIT(rp, i) && EXIT(rp, i)->to_room == mTarget)
-		mSB.printf("  %d:  %s exit.\n\r", rp->number, dirs[i]);
+		mSB.printf("  %ld:  %s exit.\n\r", rp->number, dirs[i]);
 	if (rp->tele_time > 0 && rp->tele_targ == mTarget)
-	    mSB.printf("  %d:  teleports.\n\r", rp->number);
+	    mSB.printf("  %ld:  teleports.\n\r", rp->number);
 
 	return false;
     }
@@ -3410,7 +3411,7 @@ public:
     {
 	for (int i = 0; i < 6; i++)
 	    if (EXIT(rp, i) && EXIT(rp, i)->key == mTarget)
-		mSB.printf("  %d: %s door.\n\r", rp->number, dirs[i]);
+		mSB.printf("  %ld: %s door.\n\r", rp->number, dirs[i]);
 
 	return false;
     }
@@ -3454,7 +3455,7 @@ void do_show(COMMAND_ARGS) {
 
     if (is_abbrev(buf, "zones")) {
         vector<zone_data, collectable>::iterator	zd;
-        int				zone = 0;
+        zone = 0;
 
         bottom = 0;
         sb.append(
@@ -3462,7 +3463,7 @@ void do_show(COMMAND_ARGS) {
             "\n\r");
 
         for(zd = zone_table.begin() ; zd != zone_table.end() ; zd++, zone++) {
-            char	*mode;
+            const char	*mode;
 
             switch((*zd).reset_mode) {
             case 0:
@@ -3542,8 +3543,6 @@ void do_show(COMMAND_ARGS) {
         }
 	else
 	{
-	    int bottom, top;
-
             bottom = zone ? (zone_table[zone-1].top+1) : 0;
             top = zone_table[zone].top;
 
@@ -3609,10 +3608,10 @@ extern int			busy_count;
 
 class pulse_timer : public event_t {
 public:
-    pulse_timer(char_data* who, int pulse)
+    pulse_timer(char_data* who, int pulse_in)
 	: event_t("Pulse Timer") {
         m_who = who->Ident();
-        m_pulse = pulse;
+        m_pulse = pulse_in;
         gettimeofday(&m_start, NULL);
     }
 
@@ -3995,14 +3994,14 @@ void do_skills(COMMAND_ARGS) {
 	vector<char_skill_data>::iterator it = victim->skills.begin();
 
         for(i = 0, col = 0 ; it != victim->skills.end() ; ++i, it++) {
-            spell_info*	skill;
+            spell_info* skill2;
 
             if((*it).learned > 0 &&
-	       (skill = spell_by_number(i)) != NULL) {
+	       (skill2 = spell_by_number(i)) != NULL) {
                 sb.printf("%3d%c%-19s%s",
 			  (*it).learned,
-                          CanLearn(victim, skill) ? ' ' : '*',
-                          (const char*) skill->name,
+                          CanLearn(victim, skill2) ? ' ' : '*',
+                          (const char*) skill2->name,
                           ((col++ % 3) == 2) ? "\n\r" : "   ");
             }
         }

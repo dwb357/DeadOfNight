@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:52 $
-*  $Revision: 1.94 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:32 $
+*  $Revision: 1.95 $
 ************************************************************************* */
 
 #include "system.h"
@@ -827,7 +827,6 @@ void do_recite(COMMAND_ARGS) {
     if(!check_nomagic(ch)) {
         for (i=1; i<4; i++)
             if (scroll->value[i] >= 1) {
-                spell_info* spell;
                 if((spell = spell_by_number(scroll->value[i]))) {
                     if(IS_SET(spell->targets, TAR_VIOLENT) &&
                             check_peaceful(ch, "Impolite magic is banned here.\n\r"))

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:51 $
-*  $Revision: 1.181 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:25 $
+*  $Revision: 1.182 $
  ***************************************************************************/
 
 #include "system.h"
@@ -1157,7 +1157,7 @@ void do_look(COMMAND_ARGS) {
 
                 send_to_char(rp->name, ch);
                 if (IS_IMMORTAL(ch)) {
-                    print_ch(ch, " [%d] ", rp->number); /* rm #'s */
+                    print_ch(ch, " [%ld] ", rp->number); /* rm #'s */
                     snprintbit((long) rp->room_flags, room_bits, buf,sizeof(buf));
                     send_to_char(buf, ch);
                 }
@@ -1180,7 +1180,7 @@ void look_room(char_data* ch, room_data* rp) {
 
     send_to_char(rp->name, ch);
     if (IS_IMMORTAL(ch)) {
-        print_ch(ch, " [%d]\n\r", rp->number); /* rm #'s */
+        print_ch(ch, " [%ld]\n\r", rp->number); /* rm #'s */
         print_ch(ch, "Sector: %s\n\r", (const char*) sector_types[rp->sector_type]);
         send_to_char("Roomflags: ",ch);
         snprintbit((long) rp->room_flags, room_bits, buf, sizeof(buf));
@@ -1518,7 +1518,7 @@ void do_score(COMMAND_ARGS) {
 
 
 void do_time(COMMAND_ARGS) {
-    char *suf;
+    const char *suf;
     int weekday, day;
 
     weekday = ((35*time_info.month)+time_info.day+1) % 7;
@@ -1559,7 +1559,7 @@ void do_time(COMMAND_ARGS) {
 
 
 void do_weather(COMMAND_ARGS) {
-    static char* sky_look[4]= {
+    static const char* sky_look[4]= {
                                   "cloudless",
                                   "cloudy",
                                   "rainy",
@@ -2060,7 +2060,7 @@ char *numbered_person(char_data *ch,
 
 static void do_where_person(char_data *ch, char_data *person, string_block *sb) {
     if( IS_SET(ch->flags, PLR_UID_WHERE))
-        sb->printf("{#c%-7d} - ", person->Ident());
+        sb->printf("{#c%-7ld} - ", person->Ident());
     sb->printf("%-23s- %s ", PERS(person, ch).c_str(),
                (person->in_room > -1 ? real_roomp(person->in_room)->name.c_str() : "Nowhere"));
 
@@ -2076,7 +2076,7 @@ static void do_where_object(char_data *ch, obj_data *obj, int recurse,
     obj_data* container;
     char buf[MAX_STRING_LENGTH];
     if( IS_SET(ch->flags, PLR_UID_WHERE))
-        sb->printf("{#o%-7d} - ", obj->Ident());
+        sb->printf("{#o%-7ld} - ", obj->Ident());
     if (obj->in_room != NOWHERE) { /* object in a room */
         sb->printf("%-30s- %s [%d]",
                    OBJ_SHORT(obj).c_str(),
@@ -2135,7 +2135,7 @@ void do_where(COMMAND_ARGS) {
                     if (tmp_char->orig) /* If switched */
                     {
                         if( IS_SET(ch->flags, PLR_UID_WHERE))
-                            sb.printf("{#c%-7d} - ", tmp_char->Ident() );
+                            sb.printf("{#c%-7ld} - ", tmp_char->Ident() );
                         sb.printf("%-20s - %s [%ld] In body of %s.\n\r",
                                   GET_REAL_NAME(tmp_char).c_str(),
                                   real_roomp(tmp_char->in_room)->name.c_str(),
@@ -2143,7 +2143,8 @@ void do_where(COMMAND_ARGS) {
                                   GET_NAME(tmp_char).c_str());
                     } else if (GET_TRUST(ch) >= tmp_char->invis_level) {
                         if( IS_SET(ch->flags, PLR_UID_WHERE))
-                            sb.printf("{#c%-7d} - ", tmp_char->Ident() );
+                            sb.printf("{#c%-7ld} - ", tmp_char->Ident()
+);
                         sb.printf("%-20s - %s [%ld]\n\r",
                                   GET_REAL_NAME(tmp_char).c_str(),
                                   real_roomp(tmp_char->in_room)->name.c_str(),
@@ -2499,9 +2500,9 @@ void do_world(COMMAND_ARGS) {
 
     print_ch(ch, "Total number of zones in world: %d\n\r\n\r",
              zone_table.size());
-    print_ch(ch, "Total number of distinct mobiles in world: %d\n\r",
+    print_ch(ch, "Total number of distinct mobiles in world: %ld\n\r",
              unique_mob);
-    print_ch(ch, "Total number of distinct objects in world: %d\n\r",
+    print_ch(ch, "Total number of distinct objects in world: %ld\n\r",
              unique_obj);
 
     print_ch(ch, "Total number of registered players: %d\n\r", player_count);
@@ -2513,7 +2514,7 @@ void do_world(COMMAND_ARGS) {
         print_ch(ch, "Amount of gold earned at the Pawn Shop: %d\n\r",
                  PAWN_SHOP);
         print_ch(ch, "Chaos variables: %s\n\r", CHAOS ? "ON" : "OFF");
-        print_ch(ch, "Maximum exp command limit: %d\n\r", MAX_EXP_REIMB);
+        print_ch(ch, "Maximum exp command limit: %ld\n\r", MAX_EXP_REIMB);
     }
 
     if (GET_TRUST(ch) >= TRUST_LORD) {

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:15:00 $
-*  $Revision: 1.46 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 07:00:07 $
+*  $Revision: 1.47 $
 */
 #include "system.h"
 
@@ -51,7 +51,7 @@ bool soap(obj_data* targ, char_data *ch,
     if((obj = FindObject(ch->equipment[WEAR_OFFHAND])) != targ)
         return false;
 
-    argument = one_argument((char *) arg, dummy);
+    argument = one_argument((const char *) arg, dummy);
     if(!(*dummy))
         return false;
     only_argument(argument, name);
@@ -101,7 +101,7 @@ bool nodrop(obj_data* targ, char_data *ch,
         return false;
     }
 
-    argument = one_argument((char *) arg, obj_name);
+    argument = one_argument((const char *) arg, obj_name);
     if (!*obj_name)
         return false;
 
@@ -122,12 +122,12 @@ bool nodrop(obj_data* targ, char_data *ch,
     if(cmd == 10) {
         room_data* rp = real_roomp(ch->in_room);
         j = 1;
-        OBJ_IN_GDLIST(i, rp->contents) {
-            if (i->item_number>=0)
-                if (do_all || isname(name, OBJ_NAME(i)))
+        OBJ_IN_GDLIST(i2, rp->contents) {
+            if (i2->item_number>=0)
+                if (do_all || isname(name, OBJ_NAME(i2)))
                     if(do_all || j == num) {
-                        if(ObjHasProc(i, nodrop)) {
-                            obj = i;
+                        if(ObjHasProc(i2, nodrop)) {
+                            obj = i2;
                             break;
                         }
                     } else
@@ -141,12 +141,12 @@ bool nodrop(obj_data* targ, char_data *ch,
         if(cmd == 10)
             return false;
 
-    OBJ_IN_GDLIST(i, ch->carrying) {
-        if (i->item_number>=0)
-            if (do_all || isname(name, OBJ_NAME(i)))
+    OBJ_IN_GDLIST(i2, ch->carrying) {
+        if (i2->item_number>=0)
+            if (do_all || isname(name, OBJ_NAME(i2)))
                 if(do_all || j == num) {
-                    if (ObjHasProc(i, nodrop)) {
-                        obj = i;
+                    if (ObjHasProc(i2, nodrop)) {
+                        obj = i2;
                         break;
                     } else if(!do_all)
                         return false;
@@ -260,7 +260,7 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
         return false;
     }
 
-    argument = one_argument((char *) arg, obj_name);
+    argument = one_argument((const char *) arg, obj_name);
     if (!*obj_name)
         return false;
 
@@ -282,12 +282,12 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
         room_data* rp = real_roomp(ch->in_room);
 
         j = 1;
-        OBJ_IN_GDLIST(i, rp->contents) {
-            if (i->item_number>=0)
-                if (do_all || isname(name, OBJ_NAME(i)))
+        OBJ_IN_GDLIST(i2, rp->contents) {
+            if (i2->item_number>=0)
+                if (do_all || isname(name, OBJ_NAME(i2)))
                     if(do_all || j == num) {
-                        if (ObjHasProc(i, obj_hero_ring)) {
-                            obj = i;
+                        if (ObjHasProc(i2, obj_hero_ring)) {
+                            obj = i2;
                             break;
                         }
                     } else
@@ -302,12 +302,12 @@ bool obj_hero_ring(obj_data* targ, char_data *ch,
             return false;
 
     j = 1;
-    OBJ_IN_GDLIST(i, ch->carrying) {
-        if (i->item_number>=0)
-            if (do_all || isname(name, OBJ_NAME(i)))
+    OBJ_IN_GDLIST(i2, ch->carrying) {
+        if (i2->item_number>=0)
+            if (do_all || isname(name, OBJ_NAME(i2)))
                 if(do_all || j == num) {
-                    if (ObjHasProc(i, obj_hero_ring)) {
-                        obj = i;
+                    if (ObjHasProc(i2, obj_hero_ring)) {
+                        obj = i2;
                         break;
                     } else if(!do_all)
                         return false;
@@ -454,7 +454,7 @@ bool Fountain(obj_data* targ, char_data *ch,
         return false;
 
     if(cmd == 248) {
-        one_argument((char *) arg, buf); /* buf = object */
+        one_argument((const char *) arg, buf); /* buf = object */
         bits = generic_find(buf, FIND_OBJ_INV | FIND_OBJ_ROOM |
                             FIND_OBJ_EQUIP, ch, &tmp_char, &obj);
 
@@ -490,7 +490,7 @@ bool Fountain(obj_data* targ, char_data *ch,
             act("$n fills $p with water.", false, ch,obj,0,TO_ROOM);
         }
     } else if(cmd == 11) {
-        only_argument((char*) arg,buf);
+        only_argument((const char*) arg,buf);
 
         if (str_cmp(buf, "fountain") && str_cmp(buf, "water")) {
             return false;
@@ -538,7 +538,7 @@ bool atm_machine(obj_data* rp, char_data *ch,
     if(type != occurCommand || (cmd != 219 && cmd != 220 && cmd != 221))
         return false;
 
-    money = atoi((char *) arg);
+    money = atoi((const char *) arg);
 
     if (IS_NPC(ch)) {
         send_to_char("We're sorry, but you don't have an account here.\n\r",
@@ -773,7 +773,7 @@ public:
         room_data*	rp = real_roomp(vnum);
 
         if(!rp) {
-            print_log("range_gate (%s) has invalid target: %d",
+            print_log("range_gate (%s) has invalid target: %ld",
                       OBJ_NAME(obj).c_str(), vnum);
             return true;
         }

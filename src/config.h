@@ -4,9 +4,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/07 13:13:00 $
-*  $Revision: 1.28 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:42 $
+*  $Revision: 1.29 $
  */
 
 /*
@@ -18,7 +18,7 @@ extern int	DFLT_PORT;
 /*
  *  Default database directory
  */
-extern char*	DFLT_DIR;
+extern const char*	DFLT_DIR;
 
 /*
 ##  To make some optimizations, you need to add things to the line above.
@@ -103,7 +103,7 @@ extern int	SCALE_WEAPON_COST(int cost);
  * whether or not to include a fancy line editor...
  */
 extern bool	LINE_EDITOR;
-extern char*	LINE_EDITOR_TOPIC;
+extern const char*	LINE_EDITOR_TOPIC;
 
 /*
  * if mobs should trigger teleport rooms too

@@ -1,9 +1,9 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 21:59:38 $
+*  $Revision: 1.15 $
 ************************************************************************* */
 
 #include "system.h"
@@ -49,7 +49,7 @@ char* CAliases::Expand(const char* pattern, char* dest, int max) const {
         snprintf(dest, max, "%s%s", (const char*) (*it).second, arg);
         return dest;
     } else
-        return (char*) pattern;
+        return const_cast<char*>(pattern);
 }
 
 const char* CAliases::Find(const char* pattern) const {

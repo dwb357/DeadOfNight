@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:57 $
-*  $Revision: 1.49 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:58:17 $
+*  $Revision: 1.50 $
 ************************************************************************* */
 
 #include "system.h"
@@ -211,7 +211,7 @@ bool shop_producing(obj_data *item, shop_data* shop) {
     return false;
 }
 
-void shopping_buy( char *arg, char_data *ch,
+void shopping_buy( const char *arg, char_data *ch,
                    char_data *keeper, shop_data* shop) {
     char argm[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH], newarg[MAX_INPUT_LENGTH];
     int num = 1, cnt = 0, total = 0;
@@ -322,7 +322,7 @@ void shopping_buy( char *arg, char_data *ch,
     GET_GOLD(ch) -= total;
 }
 
-void shopping_sell( char *arg, char_data *ch,
+void shopping_sell( const char *arg, char_data *ch,
                     char_data *keeper,shop_data* shop) {
     char argm[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH];
     int cost;
@@ -427,7 +427,7 @@ void shopping_sell( char *arg, char_data *ch,
     }
 }
 
-void shopping_value( char *arg, char_data *ch,
+void shopping_value( const char *arg, char_data *ch,
                      char_data *keeper, shop_data* shop) {
     char argm[MAX_INPUT_LENGTH], buf[MAX_STRING_LENGTH];
     obj_data *temp1;
@@ -462,7 +462,7 @@ void shopping_value( char *arg, char_data *ch,
     do_tell(keeper,buf,19);
 }
 
-void shopping_list( char *arg, char_data *ch,
+void shopping_list( const char *arg, char_data *ch,
                     char_data *keeper, shop_data* shop) {
     bool found_obj = false;
 
@@ -489,7 +489,7 @@ void shopping_list( char *arg, char_data *ch,
         send_to_char("Nothing!!\n\r", ch);
 }
 
-void shopping_kill( char *arg, char_data *ch,
+void shopping_kill( const char *arg, char_data *ch,
                     char_data *keeper, shop_data* shop) {
     char buf[100];
 
@@ -523,77 +523,81 @@ bool shop_keeper(char_data *targ, char_data *ch,
         GET_GOLD(targ) = 0;
         break;
 
-    case occurCommand:
-        shop_data* shop = shop_find(targ->nr);
+    case occurCommand: {
+            shop_data* shop = shop_find(targ->nr);
 
-        if(0 == shop)
-            break;
+            if(0 == shop)
+                break;
 
-        if(ch->in_room != shop->in_room)
-            break;
+            if(ch->in_room != shop->in_room)
+                break;
 
-        switch(cmd) {
-        case 56:		// buy
-            if(!AWAKE(targ))
-                return false;
+            switch(cmd) {
+            case 56:		// buy
+                if(!AWAKE(targ))
+                    return false;
 
-            if(FIGHTING(targ)) {
-                do_say(targ, "I'm too busy for that right now", 0);
+                if(FIGHTING(targ)) {
+                    do_say(targ, "I'm too busy for that right now", 0);
+                    return true;
+                }
+                shopping_buy((const char *) arg,ch,targ,shop);
+                return true;
+
+            case 57:		// sell
+                if(!AWAKE(targ))
+                    return false;
+
+                if(FIGHTING(targ)) {
+                    do_say(targ, "I'm too busy for that right now", 0);
+                    return true;
+                }
+                shopping_sell((const char *) arg,ch,targ,shop);
+                return true;
+
+            case 58:		// value
+                if(!AWAKE(targ))
+                    return false;
+
+                if(FIGHTING(targ)) {
+                    do_say(targ, "I'm too busy for that right now", 0);
+                    return true;
+                }
+                shopping_value((const char *) arg,ch,targ,shop);
+                return true;
+
+            case 59:		// list
+                if(!AWAKE(targ))
+                    return false;
+
+                if(FIGHTING(targ)) {
+                    do_say(targ, "I'm too busy for that right now", 0);
+                    return true;
+                }
+                shopping_list((const char *) arg,ch,targ,shop);
+                return true;
+
+           case 25:		// kill
+            case 70:		// hit
+                only_argument((const char *) arg, argm);
+
+                if (targ == get_char_room(argm, ch->in_room)) {
+                    shopping_kill((const char *) arg, ch, targ, shop);
+                    return true;
+                }
+                break;
+
+            case 84:		// cast
+            case 207:		// recite
+            case 172:		// use
+                act("$N tells you 'No magic here - kid!'.",
+                    false, ch, 0, targ, TO_CHAR);
                 return true;
             }
-            shopping_buy((char *) arg,ch,targ,shop);
-            return true;
-
-        case 57:		// sell
-            if(!AWAKE(targ))
-                return false;
-
-            if(FIGHTING(targ)) {
-                do_say(targ, "I'm too busy for that right now", 0);
-                return true;
-            }
-            shopping_sell((char *) arg,ch,targ,shop);
-            return true;
-
-        case 58:		// value
-            if(!AWAKE(targ))
-                return false;
-
-            if(FIGHTING(targ)) {
-                do_say(targ, "I'm too busy for that right now", 0);
-                return true;
-            }
-            shopping_value((char *) arg,ch,targ,shop);
-            return true;
-
-        case 59:		// list
-            if(!AWAKE(targ))
-                return false;
-
-            if(FIGHTING(targ)) {
-                do_say(targ, "I'm too busy for that right now", 0);
-                return true;
-            }
-            shopping_list((char *) arg,ch,targ,shop);
-            return true;
-
-        case 25:		// kill
-        case 70:		// hit
-            only_argument((char *) arg, argm);
-
-            if (targ == get_char_room(argm, ch->in_room)) {
-                shopping_kill((char *) arg, ch, targ, shop);
-                return true;
-            }
-            break;
-
-        case 84:		// cast
-        case 207:		// recite
-        case 172:		// use
-            act("$N tells you 'No magic here - kid!'.",
-                false, ch, 0, targ, TO_CHAR);
-            return true;
         }
+        break;
+    default:
+        return false;
     }
 
     return false;
@@ -711,10 +715,10 @@ void check_shops(char_data* ch) {
                         bool found = false;
 
                         OBJ_IN_GDLIST(obj, mob->carrying) {
-			    if(obj->item_number == shop->producing[i]) {
-				found = true;
-				break;
-			    }
+                            if(obj->item_number == shop->producing[i]) {
+                                found = true;
+                                break;
+                            }
                         } END;
 
                         if(!found)

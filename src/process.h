@@ -6,8 +6,8 @@
 * Copyright 1996 - David W. Berry - All Rights Reserved
 *                                                                         *
 *  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.9 $
+*  $Date: 2002/11/09 05:14:57 $
+*  $Revision: 1.10 $
 ************************************************************************ */
 
 #include <sys/types.h>
@@ -36,7 +36,7 @@ process_t*	process_create(void* refcon,
                           void (*cleanup)(process_t*),
                           void (*input)(process_t*, char*, int),
                           void (*error)(process_t*, char*, int),
-                          char* path, ...);
+                          const char* path, ...);
 int		process_write(process_t* proc, char* butes, int length);
 void		process_close(process_t* proc);
 

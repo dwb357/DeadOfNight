@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:55 $
-*  $Revision: 1.87 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:56:01 $
+*  $Revision: 1.88 $
  ************************************************************************* */
 
 #include "system.h"
@@ -109,7 +109,7 @@ void char_data::affect_modify(byte loc, long mod,
 	    skill = (mod >> 16) & 0xffff;
 	    amt = mod & 0xffff;
 	    if(skill < 0 || skill > MAX_SKILLS)
-	        print_log("bad skill apply: %d %d", skill, mod);
+	        print_log("bad skill apply: %d %ld", skill, mod);
 	    else
 	        ADD_SKILL(this, skill, add ? amt : -amt);
         }

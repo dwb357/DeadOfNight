@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/05/20 22:20:27 $
-*  $Revision: 1.28 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:59 $
+*  $Revision: 1.29 $
 */
 #include "system.h"
 
@@ -62,7 +62,7 @@ bool astral_pool(char_data *targ, char_data *ch,
     if (type != occurCommand || (cmd!=7 && cmd!=15 && cmd!=166))
         return false;
 
-    one_argument((char *) arg, buf);
+    one_argument((const char *) arg, buf);
     if (!*buf)
         return false;
     if (targ != get_char_room_vis(ch, buf))
@@ -119,9 +119,6 @@ bool githyanki_knight(char_data *targ, char_data *ch,
                                        };
 
     switch(type) {
-    default:
-        return false;
-
     case occurCreate:
         init_atts(targ, 300, 300);
         init_skills(targ, CLERIC_LEVEL_IND);
@@ -135,6 +132,9 @@ bool githyanki_knight(char_data *targ, char_data *ch,
     case occurCombat:
     case occurFume:
         return do_abilities(targ, ch, fight, peace);
+
+    default:
+        return false;
     }
 
     return false;
@@ -166,6 +166,9 @@ bool astral_cleric(char_data *targ, char_data *ch,
     case occurCombat:
     case occurFume:
         return do_abilities(targ, ch, fight, peace);
+
+    default:
+        return false;
     }
 
     return false;
@@ -196,6 +199,9 @@ bool astral_psionist (char_data* targ, char_data *ch,
     case occurCombat:
     case occurFume:
         return do_abilities(targ, ch, fight, peace);
+
+    default:
+        return false;
     }
 
     return false;
@@ -229,6 +235,9 @@ bool githyanki_mage (char_data* targ, char_data *ch,
     case occurCombat:
     case occurFume:
         return do_abilities(targ, ch, fight, peace);
+
+    default:
+        return false;
     }
 
     return false;
@@ -265,6 +274,9 @@ bool astral_beholder (char_data* targ, char_data *ch,
     case occurCombat:
     case occurFume:
         return do_abilities(targ, ch, fight, peace);
+
+    default:
+        return false;
     }
 
     return false;
@@ -300,6 +312,9 @@ bool astral_spy (char_data* targ, char_data *ch,
     case occurCombat:
     case occurFume:
         return do_abilities(targ, ch, fight, peace);
+
+    default:
+        return false;
     }
     return false;
 }
@@ -334,6 +349,9 @@ bool astral_ranger (char_data* targ, char_data *ch,
     case occurCombat:
     case occurFume:
         return do_abilities(targ, ch, fight, peace);
+
+    default:
+        return false;
     }
 
     return false;
@@ -365,7 +383,7 @@ bool astral_berry(obj_data* targ, char_data *ch,
     if (type != occurCommand || cmd != 12)
         return false;
 
-    if(!(berry = get_obj_in_list_vis(ch, (char*) arg, ch->carrying))) {
+    if(!(berry = get_obj_in_list_vis(ch, (const char*) arg, ch->carrying))) {
         send_to_char("You can't find it!\n\r", ch);
         return true;
     }
@@ -378,11 +396,11 @@ bool astral_berry(obj_data* targ, char_data *ch,
         return true;
     }
 
-    do_eat(ch, (char *) arg, 12);
+    do_eat(ch, (const char *) arg, 12);
 
     /* now let's see if they still have the object, if they do, for
        some reason they couldn't eat it */
-    if(get_obj_in_list_vis(ch, (char*) arg, ch->carrying) == berry)
+    if(get_obj_in_list_vis(ch, (const char*) arg, ch->carrying) == berry)
         return true;
 
     /* looks like they managed to eat it, go ahead and transport them */
@@ -440,7 +458,7 @@ bool gate_proc(char_data* targ, char_data *ch,
         if (cmd!=7 && cmd!=15 && cmd!=166)
             return false;
 
-        one_argument((char *) arg, buf);
+        one_argument((const char *) arg, buf);
         if (!*buf)
             return false;
 
@@ -484,6 +502,9 @@ bool gate_proc(char_data* targ, char_data *ch,
             do_death_trap(ch);
 
         return true;
+
+    default:
+        return false;
     }
 
     return false;

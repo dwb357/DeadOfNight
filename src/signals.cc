@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:57 $
-*  $Revision: 1.18 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:58:17 $
+*  $Revision: 1.19 $
 ************************************************************************* */
 
 #include "system.h"
@@ -35,7 +35,6 @@
 void shutdown_request(int signo);
 void hupsig(int signo);
 void logsig(int signo);
-void panic_save(int signo);
 void checkpointing(int signo);
 
 

@@ -2,9 +2,9 @@
   Various utilities for handling traps
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:51 $
-*  $Revision: 1.30 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:13 $
+*  $Revision: 1.31 $
 */
 
 #include "system.h"
@@ -35,17 +35,18 @@
 /* forward declarations */
 bool TriggerTrap( char_data *ch, obj_data *i);
 
+/*   FIXME: unused function
+void do_settrap( char_data *, char *, int ) {
 
-void do_settrap( char_data *, char *arg, int cmd) {
+     parse for directions 
 
-    /* parse for directions */
+     trap that affects all directions is an AE trap 
 
-    /* trap that affects all directions is an AE trap */
-
-    /* parse for type       */
-    /* parse for level      */
+     parse for type       
+     parse for level      
 
 }
+*/
 
 bool CheckForMoveTrap(char_data *ch, int dir) {
     room_data* rp = real_roomp(ch->in_room);
@@ -149,7 +150,7 @@ void TrapDamage(char_data *v, int damtype, int amnt, obj_data *t) {
         return;
     }
     if(rp && IS_SET(rp->room_flags, CIVILIZED))
-        print_log("Trap firing in civilised room %d.",v->in_room);
+        print_log("Trap firing in civilised room %ld.",v->in_room);
 
     if (IS_AFFECTED(v, AFF_SANCTUARY))
         amnt = max((int)(amnt/2), 0); /* Max 1/2 damage when sanct'd */

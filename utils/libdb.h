@@ -9,7 +9,7 @@ void			db_boot_spells(void);
 struct char_data*	db_load_player(const char* name, int parts);
 PlayerDir*		db_open_players(void);
 
-extern char*	lib_dir;
+extern const char*	lib_dir;
 extern char*	player_dir;
 extern char*	obj_file;
 extern char*	mob_file;

@@ -207,7 +207,7 @@ void MapRoom(ifstream& inp, ofstream& out, char* buf)
 	{
 	case 'D':
 	    {
-		int	dir, flags, key, dest;
+		int	dir, flags2, key, dest;
 
 		inp >> dir >> eol;
 		
@@ -215,11 +215,11 @@ void MapRoom(ifstream& inp, ofstream& out, char* buf)
 		out << fread_string(inp) << "~\n";
 		out << fread_string(inp) << "~\n";
 
-		inp >> flags >> key >> dest;
+		inp >> flags2 >> key >> dest;
 		
 		dest = Map::Lookup('r', dest);
 		
-		out << flags << ' ' << key << ' ' << dest << '\n';
+		out << flags2 << ' ' << key << ' ' << dest << '\n';
 	    }
 	    break;
 	    
@@ -235,10 +235,10 @@ void MapRoom(ifstream& inp, ofstream& out, char* buf)
 
 	default:
 	    {
-		char	buf[256];
+		char	buf2[256];
 		
-		inp.getline(buf, sizeof(buf));
-		out << cmd << buf << '\n';
+		inp.getline(buf2, sizeof(buf));
+		out << cmd << buf2 << '\n';
 	    }
 	    break;
 	}
@@ -306,7 +306,7 @@ void MapRooms(const char* basename)
 
 void ParseVals(const char* buf, int* vals, int cnt, char*& comment)
 {
-    char*	ptr = (char*) buf + 1;	// skip over command
+    char*	ptr = const_cast<char*>(buf) + 1;   // skip over command
     
     while(--cnt >= 0)
 	*vals++ = strtol(ptr, &ptr, 10);

@@ -1,9 +1,9 @@
 /*
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/07 13:13:00 $
-*  $Revision: 1.41 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:41 $
+*  $Revision: 1.42 $
  */
 
 #include "system.h"
@@ -20,7 +20,7 @@ int DFLT_PORT		= 5000;
 /*
  *  Default database directory
  */
-char* DFLT_DIR		= "lib";
+const char* DFLT_DIR		= "lib";
 
 /*
 ##  To force new players to be authorized
@@ -102,7 +102,7 @@ int SCALE_WEAPON_COST(int cost) {
  * whether or not to include a fancy line editor...
  */
 bool LINE_EDITOR		= true;
-char* LINE_EDITOR_TOPIC	= "lineeditor";
+const char* LINE_EDITOR_TOPIC	= "lineeditor";
 
 /*
  * if mobs should trigger teleport rooms too

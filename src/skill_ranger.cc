@@ -1,7 +1,7 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
+*  $Author: dwb $
 */
 #include "system.h"
 
@@ -668,7 +668,7 @@ void do_track(COMMAND_ARGS) {
         LearnFromMistake(ch, SKILL_HUNT, false);
         ClearHunt(ch);
     } else {
-        char_data* tmp_ch = FindChar(ch->hunt_info->victim);
+        tmp_ch = FindChar(ch->hunt_info->victim);
         if(tmp_ch &&IsHumanoid(tmp_ch))
             print_ch(ch, "You see a faint trail of footprints leading %s\n\r",
                      (const char*) dirs[path_dir(ch->in_room, ch->hunt_info)]);
@@ -766,8 +766,8 @@ class fletchery : public craft_event {
     static craft_stage	stages[];
 
 public:
-    fletchery(char_data* player)
-            : craft_event(player, stages) {}
+    fletchery(char_data* player_in)
+            : craft_event(player_in, stages) {}
 
     void complete(bool success) {
         obj_data*	obj;
@@ -864,8 +864,8 @@ class bowyery : public craft_event {
     static craft_stage	stages[];
 
 public:
-    bowyery(char_data* player)
-            : craft_event(player, stages) {}
+    bowyery(char_data* player_in)
+            : craft_event(player_in, stages) {}
 
     void complete(bool success) {
         obj_data*	obj;

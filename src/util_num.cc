@@ -1,14 +1,14 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *									  *
-*  $Author: dwb $							  *
-*  $Date: 2002/11/08 21:52:55 $						  *
-*  $Revision: 1.13 $							  *
+*  $Author: smith $							  *
+*  $Date: 2002/11/09 05:15:01 $						  *
+*  $Revision: 1.14 $							  *
 */
 
 #include "system.h"
 
-#if USE_stdlib
+#ifdef USE_stdlib
 #include <cstdlib>
 #endif
 

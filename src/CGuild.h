@@ -5,8 +5,8 @@
  * Copr. 1998 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/31 17:30:43 $
-*  $Revision: 1.22 $
+*  $Date: 2002/11/06 17:42:33 $
+*  $Revision: 1.23 $
  */
 
 #include "sstring.h"
@@ -61,14 +61,14 @@ public:
     }
 
     // guild membership management
-    int			IsMember(char_data* ch);
-    int			Join(char_data* ch);
+    bool		IsMember(char_data* ch);
+    void		Join(char_data* ch);
 
     // what level is this person in this clan
     int			Level(char_data* ch);
 
     // execute the "clan" command
-    int			DoCommand(char_data* ch, const char* argument, int cmd);
+    void		DoCommand(char_data* ch, const char* argument, int cmd);
     void		DoEnlist(char_data* ch, const char* argument);
     void		DoEject(char_data* ch, const char* argument);
     void		DoResign(char_data* ch, const char* argument);

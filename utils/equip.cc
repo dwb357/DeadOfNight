@@ -132,7 +132,7 @@ void show_equip(char_data* ch, const GDLIST& obj, int indent)
 
 void show_equip(char_data* ch, const obj_data* obj, int indent)
 {
-    static char* spaces =
+    static const char* spaces =
 	"                                                                   ";
 
     if(!obj)

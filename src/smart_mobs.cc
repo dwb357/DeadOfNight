@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/08 05:46:44 $
-*  $Revision: 1.24 $
+*  $Date: 2002/11/09 05:14:59 $
+*  $Revision: 1.25 $
 */
 
 #include "system.h"
@@ -48,6 +48,8 @@ bool rivendell_guard (char_data *targ, char_data *ch,
     case occurCombat:
         return do_abilities(targ, ch, fight, peace);
 
+    default:
+        return false;
     }
 
     return false;
@@ -83,6 +85,8 @@ bool rivendell_gandalf(char_data *targ, char_data *ch,
     case occurCombat:
     case occurFume:
         return do_abilities(targ, ch, fight, peace);
+    default:
+        return false;
     }
 
     return false;
@@ -115,6 +119,8 @@ bool weaponsmaster(char_data *targ, char_data *ch,
     case occurCombat:
     case occurFume:
         return do_abilities(targ, ch, fight, peace);
+    default:
+        return false;
     }
 
     return false;
@@ -155,6 +161,8 @@ bool nightmare (char_data *targ, char_data *ch,
     case occurCombat:
     case occurFume:
         return do_abilities(targ, ch, fight, peace);
+    default: 
+        return false;
     }
 
     return false;
@@ -177,6 +185,8 @@ bool generic_smart_mob(char_data* targ, char_data* opp,
     case occurFume:
         return do_abilities(targ, opp, fight, peace);
 
+    default:
+        return false;
     }
 
     return false;
@@ -408,6 +418,8 @@ bool generic_bard(char_data *targ, char_data *ch,
     case occurCombat:
         return do_abilities(targ, ch, fight, peace);
 
+    default:
+        return false;
     }
 
     return false;

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:59 $
-*  $Revision: 1.69 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:59:17 $
+*  $Revision: 1.70 $
 */
 #include "system.h"
 
@@ -354,7 +354,7 @@ void raw_unlock_door( char_data *ch,
             back->to_room == ch->in_room) {
         REMOVE_BIT(back->exit_info, EX_LOCKED);
     } else {
-        print_log("Inconsistent door locks in rooms %ld->%d",
+        print_log("Inconsistent door locks in rooms %ld->%ld",
                   ch->in_room, exitp->to_room);
     }
 }
@@ -727,8 +727,8 @@ private:
     int			mVNum;
 
 public:
-    forge_craft(char_data* player, int vnum, const char* name = NULL)
-            : craft_event(player, stages) {
+    forge_craft(char_data* player_in, int vnum, const char* name = NULL)
+            : craft_event(player_in, stages) {
         mVNum = vnum;
     }
 
@@ -845,7 +845,7 @@ const forge_info_t forge_info[] = {
                                       { (const char*) NULL }
                                   };
 
-void forge_weapon(char_data *ch, char* args) {
+void forge_weapon(char_data *ch, const char* args) {
     const forge_info_t* info;
     char buf[MAX_INPUT_LENGTH];
 
@@ -1027,7 +1027,7 @@ void repair_armor(char_data* ch, obj_data* obj) {
     }
 }
 
-void warrior_repair(char_data *ch, char* args) {
+void warrior_repair(char_data *ch, const char* args) {
     char buf[MAX_INPUT_LENGTH];
     args = one_argument(args, buf);
     if(!*buf) {
@@ -1056,7 +1056,7 @@ void warrior_repair(char_data *ch, char* args) {
 int forge(room_data* rp, char_data *ch,
           OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     char buf[MAX_INPUT_LENGTH];
-    char* args = (char*) arg;
+    const char* args = (const char*) arg;
 
     if(type != occurHuh)
         return false;

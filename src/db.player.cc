@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:54 $
-*  $Revision: 1.156 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:48 $
+*  $Revision: 1.157 $
  */
 
 
@@ -54,13 +54,10 @@ int player_count = 0;
 
 /* forward declarations */
 DIR* open_sub_dir(const char* path, char sub);
-sstring_t ClassTitles(char_data *ch);
 obj_data* object_from_data(char_data* ch, obj_data* tmpl);
 
 int putint(uqword number, int bytes, FILE* fp);
 int getint(uqword* number, int bytes, FILE* fp);
-
-void SetRacialAttribs ( char_data *ch);
 
 /* object mapping stuff */
 typedef map<int,obj_data*,less<int>,collectable>	object_map;
@@ -1385,7 +1382,7 @@ obj_data* object_from_data(char_data* ch, obj_data* tmpl) {
         if(!IS_SET(obj->extra_flags, ITEM_MAGIC) &&
 	   IS_SET(tmpl->extra_flags, ITEM_MAGIC))
 	{
-            for(unsigned int i = tmpl->affected.size() - 1 ; i >= 0 ; --i)
+            for(int i = (int) tmpl->affected.size() - 1 ; i >= 0 ; --i)
                 if(tmpl->affected[i].location == APPLY_HITNDAM)
 		{
 		    obj->affected.push_back(tmpl->affected[i]);

@@ -8,8 +8,8 @@
 *  Copyright (C) 1998-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/03 00:31:42 $
-*  $Revision: 1.100 $
+*  $Date: 2002/11/09 07:00:16 $
+*  $Revision: 1.101 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -390,13 +390,23 @@ public:
 
 class mob_death {
 public:
-    mob_death(dword mob) {
-        this->mob = mob;
-        this->count = 1;
+    mob_death(dword mob_in) {
+        mob = mob_in;
+        count = 1;
     }
 
     dword	mob;
     int		count;
+};
+
+enum DirType {
+    DirNorth = 0,
+    DirEast = 1,
+    DirSouth = 2,
+    DirWest = 3,
+    DirUp = 4,
+    DirDown = 5,
+    DirInvalid = -1
 };
 
 /* ========================= Structure for room ========================== */

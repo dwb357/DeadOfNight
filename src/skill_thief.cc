@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:58 $
-*  $Revision: 1.63 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:59:12 $
+*  $Revision: 1.64 $
 */
 #include "system.h"
 
@@ -469,7 +469,7 @@ bool IsCivilized(int room) {
 }
 
 void FailSteal(char_data* ch, char_data* victim, int percent,
-               char* mVict, char* mOthers) {
+               const char* mVict, const char* mOthers) {
 
     send_to_char("Oops...\n\r", ch);
 
@@ -519,10 +519,10 @@ void FailSteal(char_data* ch, char_data* victim, int percent,
     if(IS_PC(ch) && IS_PC(victim) && IsCivilized(ch->in_room)) {
         SET_BIT(ch->flags, PLR_THIEF);
         room_data* room = real_roomp(victim->in_room);
-        const char* where = room ? room->name.c_str() : "nowhere";
-        print_log("%s noticed %s's attempted steal in room %s(%d) - flagged THIEF.",
+        const char* placename = room ? room->name.c_str() : "nowhere";
+        print_log("%s noticed %s's attempted steal in room %s(%ld) - flagged THIEF.",
                   GET_NAME(victim).c_str(), GET_NAME(ch).c_str(),
-                  where, victim->in_room);
+                  placename, victim->in_room);
     }
 
     act(mOthers, false, ch, 0, victim, TO_NOTVICT);
@@ -878,11 +878,11 @@ void do_appraise(COMMAND_ARGS) {
     else if(!(it = get_obj_vis_accessible(ch, item)))
         send_to_char("You can't seem to find it.\n\r", ch);
     else if((diff = GET_SKILL(ch, SKILL_APPRAISE) - number(1, 100)) > 0) {				// success
-        print_ch(ch, "You'd guess it's value at %d coins.\n\r",
+        print_ch(ch, "You'd guess it's value at %ld coins.\n\r",
                  it->cost * 100 / (98 + number(1, 3)));
     } else {				// failure
         LearnFromMistake(ch, SKILL_APPRAISE, true);
-        print_ch(ch, "You'd guess it's value at %d coins.\n\r",
+        print_ch(ch, "You'd guess it's value at %ld coins.\n\r",
                  it->cost * 100 / (100 - diff + number(1, -2 * diff)));
     }
 
@@ -917,7 +917,7 @@ void do_climb(COMMAND_ARGS) {
         LearnFromMistake(ch, SKILL_CLIMB, false);
     } else if(!(dest = real_roomp(exit->to_room))) {
         send_to_char("Internal Error\n\r", ch);
-        print_log("%s in room#%d with bad exits",
+        print_log("%s in room #%ld with bad exits",
                   GET_REAL_NAME(ch).c_str(), ch->in_room);
     } else {
         const char* desc;
@@ -979,7 +979,7 @@ public:
               true);
     }
 
-    void process(int when) {
+    void process(int when_in) {
         if(!holder() || !caster()) {
             delete this;
             return;

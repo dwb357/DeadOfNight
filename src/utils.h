@@ -7,16 +7,16 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:15:02 $
-*  $Revision: 1.52 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 07:01:23 $
+*  $Revision: 1.53 $
 ************************************************************************* */
 
 #include "constants.h"
 #include "db.h"
 
-bool CAN_SEE(char_data *s, char_data *o);
-bool CAN_SEE_OBJ(char_data *ch, obj_data *obj);
+bool CAN_SEE(const char_data *s, const char_data *o);
+bool CAN_SEE_OBJ(const char_data *ch, const obj_data *obj);
 
 #define LOWER(c) (((c)>='A'  && (c) <= 'Z') ? ((c)+('a'-'A')) : (c))
 
@@ -32,7 +32,7 @@ bool CAN_SEE_OBJ(char_data *ch, obj_data *obj);
 
 #define IS_SET(flag,bit)  ((flag) & (bit))
 
-inline bool IS_WRITING(char_data* ch) {
+inline bool IS_WRITING(const char_data* ch) {
     descriptor_data* tmp_desc = FindDescriptor(ch->desc);
     return tmp_desc && tmp_desc->sstr;
 }
@@ -141,7 +141,7 @@ inline int GET_MOB_LEVEL(const char_data* ch)
 
 #define IS_MOB(ch)  (IS_SET((ch)->mob_act, ACT_ISNPC) && ((ch)->nr >-1))
 
-inline int GET_POS(char_data* ch) {
+inline int GET_POS(const char_data* ch) {
     return ch->position;
 }
 extern void SET_POS(char_data* ch, int position);

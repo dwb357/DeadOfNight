@@ -5,9 +5,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:56 $
-*  $Revision: 1.172 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:57:34 $
+*  $Revision: 1.173 $
 ************************************************************************* */
 
 #include "system.h"
@@ -53,7 +53,6 @@
 /*** support routines ***/
 /************************/
 
-void fix_mob_bits(char_data *mob);
 int fire_affect(char_data *ch, char_data *target, int dam);
 
 affected_type* MakeAffect(game_data* caster,
@@ -101,15 +100,15 @@ affected_type* MakeAffect(game_data* caster,
 
 class charm_affect : public affected_type {
 public:
-    charm_affect(char_data* caster, char_data* victim,
+    charm_affect(char_data* caster_in, char_data* victim,
                  int level, int spell_type, int bonus,
-                 int mana_cost, bool summoned)
-            : affected_type(victim, caster, SPELL_TYPE_SPELL, spell_type,
-                            0, mana_cost,
+                 int mana_cost_in, bool summoned)
+            : affected_type(victim, caster_in, SPELL_TYPE_SPELL, spell_type,
+                            0, mana_cost_in,
                             APPLY_NONE, 0, AFF_CHARM,
                     APPLY_LAST) {
         m_save_bonus = bonus;
-        m_duration = ((GET_MAX_LEVEL(caster) + GET_INT(caster)) -
+        m_duration = ((GET_MAX_LEVEL(caster_in) + GET_INT(caster_in)) -
                       (GET_MAX_LEVEL(victim) + GET_INT(victim)) - bonus);
         if(m_duration < 0)
             m_duration = 1;
@@ -265,7 +264,7 @@ void wind_effect(byte level, char_data *victim) {
 
 void area_affect(int level, int dam, char_data *ch,
                  long spell, long imm_type,
-                 char mes1[MAX_STRING_LENGTH], char mes2[MAX_STRING_LENGTH]) {
+                 const char mes1[MAX_STRING_LENGTH], const char mes2[MAX_STRING_LENGTH]) {
     char_data* vict;
     room_data* rp;
     vector<GAMEDATA> targets;
@@ -276,9 +275,9 @@ void area_affect(int level, int dam, char_data *ch,
 
     rp = real_roomp(ch->in_room);
 
-    CHAR_IN_GDLIST(vict, rp->people) {
-        if(ch != vict && !in_group(ch, vict))
-            targets.push_back(vict->Ident());
+    CHAR_IN_GDLIST(vict2, rp->people) {
+        if(ch != vict2 && !in_group(ch, vict2))
+            targets.push_back(vict2->Ident());
     } END;
 
     for(it = targets.begin() ; it != targets.end() ; ++it) {
@@ -1144,16 +1143,16 @@ void spell_remove_curse(SPELL_ARGS) {
                 }
             }
 
-            OBJ_IN_GDLIST(eq, victim->carrying) {
-		if(IS_SET(eq->extra_flags, ITEM_NODROP)) {
-		    act("$p glows with a pink light and $n throws it down.",
-			true, victim, eq, 0, TO_ROOM);
-		    act("$p glows with a pink light and you throw it down.",
-			true, victim, eq, 0, TO_CHAR);
-		    obj_from_char(eq);
-		    obj_to_room(eq, victim->in_room);
-		    cursed++;
-		}
+            OBJ_IN_GDLIST(eq2, victim->carrying) {
+                if(IS_SET(eq2->extra_flags, ITEM_NODROP)) {
+                    act("$p glows with a pink light and $n throws it down.",
+                        true, victim, eq2, 0, TO_ROOM);
+                    act("$p glows with a pink light and you throw it down.",
+                        true, victim, eq2, 0, TO_CHAR);
+                    obj_from_char(eq2);
+                    obj_to_room(eq2, victim->in_room);
+                    cursed++;
+                }
             } END;
         }
 
@@ -1397,9 +1396,9 @@ void spell_refresh(SPELL_ARGS) {
 
 class SPELL_CLASS(spell_track) : public SpellInfo {
 public:
-    SPELL_CLASS(spell_track)(const char* name, int skill,
+    SPELL_CLASS(spell_track)(const char* name_in, int skill_in,
                              int mana, byte* levels)
-            : SpellInfo(name, skill, 12, mana,
+            : SpellInfo(name_in, skill_in, 12, mana,
                         WHILE_STANDING, TAR_SELF_ONLY | TAR_DEFAULT_SELF,
                 levels) {}
 
@@ -1590,15 +1589,15 @@ public:
     void cast(SPELL_CLASS_CAST_ARGS) {
         obj_data *i;
         int j;
-        char name[MAX_INPUT_LENGTH];
-        arg = one_argument(arg, name);
+        char namestr[MAX_INPUT_LENGTH];
+        arg = one_argument(arg, namestr);
 
         assert(ch);
 
         j=level>>1;
 
         EACH_OBJECT(i) {
-            if(isname(name, OBJ_NAME(i)) &&
+            if(isname(namestr, OBJ_NAME(i)) &&
                     CAN_SEE_OBJ(ch, i) &&
                     can_locate(ch, i)) {
                 char_data* carrier;
@@ -1939,7 +1938,7 @@ public:
             return;
 
         if(IS_PC(ch) && IS_PC(victim))
-            print_log("%s sleeping %s in %d",
+            print_log("%s sleeping %s in %ld",
                       GET_REAL_NAME(ch).c_str(), GET_REAL_NAME(victim).c_str(),
                       victim->in_room);
 
@@ -2317,9 +2316,9 @@ void RawSummon(char_data *victim, char_data *ch) {
                 }
             }
 
-            OBJ_IN_GDLIST(obj, victim->carrying) {
-            obj_from_char(obj);
-            extract_obj(obj);
+            OBJ_IN_GDLIST(obj2, victim->carrying) {
+                obj_from_char(obj2);
+                extract_obj(obj2);
             } END;
 
             /* our mob is not happy being summoned by such a lowly mortal */

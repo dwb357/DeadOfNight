@@ -12,7 +12,7 @@
 
 #include "libdb.h"
 
-char*	lib_dir = NULL;
+const char*	lib_dir = NULL;
 char*	player_dir = NULL;
 char*	obj_file = NULL;
 char*	mob_file = NULL;

@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:54 $
-*  $Revision: 1.79 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:52 $
+*  $Revision: 1.80 $
  */
 
 #include "system.h"
@@ -33,8 +33,6 @@
 #include "smart_mobs.h"
 #include "spec.h"
 
-#define QUEUE_RESETS	1
-
 int top_of_world = 0;                 /* ref to the top element of world */
 #if HASH
 hash_header	room_db;
@@ -47,7 +45,6 @@ vector<zone_data, collectable>	zone_table;
 long room_count=0;
 
 bool setup_dir(FILE *fl, room_data* rp, int dir);
-bool is_empty(int zone_nr);
 void randomize_mob(char_data* ch);
 
 /* for setting zone flags */
@@ -133,11 +130,11 @@ void completely_cleanout_room(room_data *rp) {
 
 #define GETN(fld) \
 { \
-    long tmp; \
+    long __tmp; \
 	  if(!parse_number("room file", #fld, \
-			   rp->number, (const char**) &ptr, &tmp)) \
+			   rp->number, (const char**) &ptr, &__tmp)) \
 			       return false; \
-				   fld = tmp; \
+				   fld = __tmp; \
 				   }
 
 bool load_one_room(FILE *fl, room_data *rp) {
@@ -183,7 +180,7 @@ bool load_one_room(FILE *fl, room_data *rp) {
         if (IS_SET(TELE_COUNT, rp->tele_mask)) {
             GETN(rp->tele_cnt);
             if(rp->tele_cnt == 0) {
-                print_log("room %d has TELE_COUNT with count == 0", rp->number);
+                print_log("room %ld has TELE_COUNT with count == 0", rp->number);
                 rp->tele_cnt = rp->tele_time;
             }
         } else
@@ -240,11 +237,11 @@ bool load_one_room(FILE *fl, room_data *rp) {
             if((ptr = strrchr(buf, '\n')) != 0)
                 *ptr = 0;
             if(!AddRoomProc(rp, buf))
-                print_log("Room %d has unknown proc: %s", rp->number, buf);
+                print_log("Room %ld has unknown proc: %s", rp->number, buf);
             break;
 
         default:
-            print_log("unknown auxiliary code `%s' in room load of #%d",
+            print_log("unknown auxiliary code `%s' in room load of #%ld",
                       buf, rp->number);
             break;
         }
@@ -612,7 +609,6 @@ void reset_zone(int zone, int init) {
                 print_log("Loading object in nonexistent room #%d",
                           (*cmd).arg3);
             } else if(UnderLimit((*cmd).arg1, (*cmd).arg2, init)) {
-                obj_data* obj;
 
                 if((obj = make_object((*cmd).arg1, REAL)) == NULL) {
                     print_log("Problem loading object %d",
@@ -628,7 +624,6 @@ void reset_zone(int zone, int init) {
 
         case 'P':		/* object to object */
             if(UnderLimit((*cmd).arg1, (*cmd).arg2, init)) {
-                obj_data* obj;
                 obj_data* obj_to;
 
                 if((obj = make_object((*cmd).arg1, REAL)) == NULL) {
@@ -652,7 +647,6 @@ void reset_zone(int zone, int init) {
                 print_log("No mob to give #%d to",
                           virt_object((*cmd).arg1));
             } else if(UnderLimit((*cmd).arg1, (*cmd).arg2, init)) {
-                obj_data* obj;
 
                 if((obj = make_object((*cmd).arg1, REAL)) == NULL) {
                     print_log("Problem loading object: %d",
@@ -968,8 +962,8 @@ void purge_rooms(void) {
     }
 }
 
-room_data::room_data(bool stack)
-        : game_data(stack) {
+room_data::room_data(bool stack_in)
+        : game_data(stack_in) {
     int i;
 
 

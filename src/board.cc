@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:53 $
-*  $Revision: 1.44 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:39 $
+*  $Revision: 1.45 $
 */
 
 #include "system.h"
@@ -161,7 +161,7 @@ bool Board::read(obj_data* obj, char_data* ch,
     ring_log(NULL, "board %d: read %d of %d\n", ObjVnum(obj), msg, mCount);
 
     if(msg < 1 || msg > mCount) {
-        ring_log(NULL, "board %d: no such message\n");
+        ring_log(NULL, "board %d: no such message\n", ObjVnum(obj));
         send_to_char("That message exists only in your imagination..\n\r",
                      ch);
         return true;
@@ -178,7 +178,7 @@ bool Board::read(obj_data* obj, char_data* ch,
     sb.printf("Message %d : %s\n\r\n\r", msg, (const char*) mHead[msg -
 1]);
 
-    ring_log(NULL, "board %d: body ptr = 0x%x\n",
+    ring_log(NULL, "board %d: body ptr = 0x%p\n",
              ObjVnum(obj), mMsgs[msg - 1].c_str());
     if(mMsgs[msg - 1]) {
         ring_log(NULL, "board %d: body len = %d\n",

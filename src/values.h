@@ -5,8 +5,8 @@
  * Copyright 1995-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/11/04 12:57:32 $
-*  $Revision: 1.61 $
+*  $Date: 2002/11/09 05:15:02 $
+*  $Revision: 1.62 $
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -519,7 +519,7 @@
 #define ACT_CONCEN    ((FLAGS)1<<27)  // concentrating, limit action selection
 #define ACT_SWINDLER  ((FLAGS)1<<28)	// been caught swindling lately?
 
-/* For players : flags */
+/* For players : const FLAGS */
 #define PLR_BRIEF     ((FLAGS)1<<0)
 #define PLR_CONTINUOUS ((FLAGS)1<<1)  /* don't page output... */
 #define PLR_COMPACT   ((FLAGS)1<<2)

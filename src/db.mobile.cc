@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:54 $
-*  $Revision: 1.99 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:46 $
+*  $Revision: 1.100 $
  */
 
 #include "system.h"
@@ -66,11 +66,7 @@ char_data* parse_mobile(FILE* fp, int nr);
 char_data* create_mobile(void);
 void clone_opinion(Opinion* op);
 
-void cancel_mobile_activity(char_data* mobile);
-void queue_mobile_activity(char_data* mob);
 int next_mobile_activity(char_data* mob);
-
-void ComputeExp(char_data* mob);
 
 char_data*      FindChar(GAMEDATA id) {
     return dynamic_cast<char_data*>(game_data::FindGame(id));
@@ -143,7 +139,7 @@ char_data *read_mobile(int nr) {
 }
 
 /* read a mobile from a file, starting where we're pointing right now */
-char_data* parse_mobile(FILE* mob_f, int nr) {
+char_data* parse_mobile(FILE* mob_f_in, int nr) {
     int i;
     char_data *mob;
     char buf[256];
@@ -155,23 +151,23 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
 
     virt = virt_mobile(nr);
 
-    fseek(mob_f, mob_index[nr].pos, 0);
+    fseek(mob_f_in, mob_index[nr].pos, 0);
 
     mob = new char_data();
 
     /***** String data *** */
 
-    mob->name.fread(mob_f);
-    mob->short_descr.fread(mob_f);
-    mob->long_descr.fread(mob_f);
-    mob->description.fread(mob_f);
+    mob->name.fread(mob_f_in);
+    mob->short_descr.fread(mob_f_in);
+    mob->long_descr.fread(mob_f_in);
+    mob->description.fread(mob_f_in);
     mob->title = "";
 
     /* *** Numeric data *** */
 
     mob->mult_att = 1;
 
-    ptr = fgets(buf, sizeof(buf), mob_f);
+    ptr = fgets(buf, sizeof(buf), mob_f_in);
     GETN(mob->mob_act);
 
     REMOVE_BIT(mob->mob_act, ACT_IDLE);	// this will be set per special procs
@@ -193,7 +189,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
 
     if (letter == 'S') {
 
-        ptr = fgets(buf, sizeof(buf), mob_f);
+        ptr = fgets(buf, sizeof(buf), mob_f_in);
 
         /* The new easy monsters */
 
@@ -216,7 +212,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
                 mob->damroll);
 	mob->i_damsizedice = mob->damsizedice;
 
-        ptr = fgets(buf, sizeof(buf), mob_f);
+        ptr = fgets(buf, sizeof(buf), mob_f_in);
 
         mob->max_mana = 0;
         mob->mana = GET_MAX_MANA(mob);
@@ -233,7 +229,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
             GETN(GET_EXP(mob));
         }
 
-        ptr = fgets(buf, sizeof(buf), mob_f);
+        ptr = fgets(buf, sizeof(buf), mob_f_in);
         GETN(mob->position);
         if(mob->position > POSITION_STANDING)
             mob->position = POSITION_STANDING;
@@ -248,7 +244,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         } else if (mob->sex < 6) {
             mob->sex -= 3;
             if(!*ptr || *ptr == '\n')
-                ptr = fgets(buf, sizeof(buf), mob_f);
+                ptr = fgets(buf, sizeof(buf), mob_f_in);
             GETN(mob->resist);
             GETN(mob->immune);
             GETN(mob->susc);
@@ -287,7 +283,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
             mob->mult_att++;
         }
 
-        ptr = fgets(buf, sizeof(buf), mob_f);
+        ptr = fgets(buf, sizeof(buf), mob_f_in);
 
         /* The new easy monsters */
 
@@ -370,7 +366,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         mob->max_move = 150;
         mob->move = GET_MAX_MOVE(mob);
 
-        ptr = fgets(buf, sizeof(buf), mob_f);
+        ptr = fgets(buf, sizeof(buf), mob_f_in);
 
         GETN(mob->gold);
 
@@ -382,7 +378,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
             GETN(mod);		// ignore old exp mods field
         }
 
-        ptr = fgets(buf, sizeof(buf), mob_f);
+        ptr = fgets(buf, sizeof(buf), mob_f_in);
 
         GETN(mob->position);
         if(mob->position > POSITION_STANDING)
@@ -399,7 +395,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         } else if (mob->sex < 6) {
             mob->sex -= 3;
             if(!*ptr || *ptr == '\n')
-                ptr = fgets(buf, sizeof(buf), mob_f);
+                ptr = fgets(buf, sizeof(buf), mob_f_in);
             GETN(mob->resist);
             GETN(mob->immune);
             GETN(mob->susc);
@@ -423,8 +419,8 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
          *   read in the sound string for a mobile
          */
         if (letter == 'L') {
-            mob->sounds.fread(mob_f);
-            mob->distant_snds.fread(mob_f);
+            mob->sounds.fread(mob_f_in);
+            mob->distant_snds.fread(mob_f_in);
         }
 
         mob->clss = 0;
@@ -443,7 +439,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
 
     } else {			/* The old monsters are down below here */
 
-        ptr = fgets(buf, sizeof(buf), mob_f);
+        ptr = fgets(buf, sizeof(buf), mob_f_in);
 
         GETN(mob->abilities.str);
         GETN(mob->abilities.intel);
@@ -451,7 +447,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         GETN(mob->abilities.dex);
         GETN(mob->abilities.con);
 
-        ptr = fgets(buf, sizeof(buf), mob_f);
+        ptr = fgets(buf, sizeof(buf), mob_f_in);
 
         GETN(cnt);
         GETN(size);
@@ -471,7 +467,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
 
         GETN(GET_EXP(mob));
 
-        ptr = fgets(buf, sizeof(buf), mob_f);
+        ptr = fgets(buf, sizeof(buf), mob_f_in);
 
         GETN(mob->position);
         if(mob->position > POSITION_STANDING)
@@ -496,7 +492,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
         GETN(mob->weight);
         GETN(mob->height);
 
-        ptr = fgets(buf, sizeof(buf), mob_f);
+        ptr = fgets(buf, sizeof(buf), mob_f_in);
 
         for (i = 0; i < 3; i++) {
 	    int value;
@@ -504,7 +500,7 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
             SET_COND(mob, i, value);
         }
 
-        ptr = fgets(buf, sizeof(buf), mob_f);
+        ptr = fgets(buf, sizeof(buf), mob_f_in);
 
         for (i = 0; i < 5; i++) {
             GETN(mob->apply_saving_throw[i]);
@@ -553,17 +549,17 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
     // Level Dependence so moved here;
     SetRacialAttribs(mob);
 
-#if BYTE_COUNT
+#ifdef BYTE_COUNT
     fprintf(stderr,"Mobile [%d]: byte count: %d\n", mob_index[nr].virt, bc);
 #endif
 
     ComputeExp(mob);
 
-    while((ptr = fgets(buf, sizeof(buf), mob_f)) &&
+    while((ptr = fgets(buf, sizeof(buf), mob_f_in)) &&
             (*ptr != '#') && (*ptr != '$')) {
         switch(*ptr) {
         case 'P':
-            fgets(buf, sizeof(buf), mob_f);
+            fgets(buf, sizeof(buf), mob_f_in);
             if((ptr = strrchr(buf, '\n')) != 0)
                 *ptr = 0;
             if(!AddMobProc(mob, buf))
@@ -575,11 +571,11 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
             break;
 
         case 'S':
-            mob->sounds.fread(mob_f);
+            mob->sounds.fread(mob_f_in);
             break;
 
         case 'F':
-            mob->distant_snds.fread(mob_f);
+            mob->distant_snds.fread(mob_f_in);
             break;
 
         default:
@@ -808,13 +804,13 @@ void char_data::clear(void) {
 }
 
 
-char_data::char_data(bool stack) : game_data(stack) {
+char_data::char_data(bool stack_in) : game_data(stack_in) {
     clear();
 }
 
 
-char_data::char_data(char_data *ch, bool stack)
-    : game_data(stack)
+char_data::char_data(char_data *ch, bool stack_in)
+    : game_data(stack_in)
 {
     clear();
     CopyFields(ch);
@@ -947,8 +943,8 @@ void char_data::CopyFields(char_data* ch)
 
     res_info = ch->res_info;
 
-    for(unsigned int i=0;i< ch->specials.size();++i) {
-        specials.push_back(SpecialProc(ch->specials[i]));
+    for(unsigned int i2=0;i2< ch->specials.size();++i2) {
+        specials.push_back(SpecialProc(ch->specials[i2]));
 
         SpecialProc* n=&specials.back();
 

@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-2001 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:53 $
-*  $Revision: 1.59 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:40 $
+*  $Revision: 1.60 $
 */
 
 #include "system.h"
@@ -265,7 +265,8 @@ void Channel::EmoteAll(char_data* ch, const char* mesg) {
     char_data* vict = 0;
     char str[MAX_INPUT_LENGTH * 2];
     char type[MAX_INPUT_LENGTH], name[MAX_INPUT_LENGTH];
-    char *tokens[MAX_INPUT_LENGTH], *s, *p;
+    char *tokens[MAX_INPUT_LENGTH], *s;
+    const char *p;
     game_data *otokens[MAX_INPUT_LENGTH];
     int i;
 
@@ -274,7 +275,7 @@ void Channel::EmoteAll(char_data* ch, const char* mesg) {
     while(isspace(*mesg))
         mesg++;
 
-    for (i = 0, p = (char*) mesg, s = str; *p;) {
+    for (i = 0, p = (const char*) mesg, s = str; *p;) {
         switch (*p) {
         case '~':
         case '@':

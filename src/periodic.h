@@ -5,8 +5,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/06/12 08:32:13 $
-*  $Revision: 1.11 $
+*  $Date: 2002/10/22 02:00:18 $
+*  $Revision: 1.12 $
 */
 
 word mana_gain(char_data* ch);
@@ -24,8 +24,5 @@ enum {
 };
 
 void update_regens(char_data* ch, int which);
-
-void	RaiseUndead(void);
-void	SettleUndead(void);
 
 #endif /* PERIODIC_H */

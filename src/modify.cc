@@ -5,8 +5,8 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:03:54 $
-*  $Revision: 1.25 $
+*  $Date: 2002/11/09 06:58:00 $
+*  $Revision: 1.26 $
 ************************************************************************ */
 
 #include "system.h"
@@ -234,14 +234,14 @@ void do_describe(COMMAND_ARGS) {
 }
 
 
-void edit_string(char_data* ch, sstring_t* target, char* source, unsigned int maxlen) {
+void edit_string(char_data* ch, sstring_t* target, const char* source, unsigned int maxlen) {
     if(*source) {
+        *target = source;
         if(strlen(source) > maxlen) {
             send_to_char("String too long: truncated\n\r", ch);
-            source[maxlen - 1] = 0;
+            target->replace(maxlen, 1, "");
         }
 
-        *target = source;
 
         send_to_char("Ok.\n\r", ch);
     } else {

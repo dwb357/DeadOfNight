@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:51 $
-*  $Revision: 1.54 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:29 $
+*  $Revision: 1.55 $
 ************************************************************************* */
 
 #include "system.h"
@@ -70,11 +70,11 @@ bool get(char_data *ch,
                 can_carry_gold(ch, NULL, obj_object->value[0], true)) {
             obj_from_room(obj_object);
             obj_to_char(obj_object, ch);
-            act("You get $p.", 0, ch, obj_object, 0, TO_CHAR);
+            act("You get $p.", false, ch, obj_object, 0, TO_CHAR);
             if(!hide_from_others)
-                act("$n gets $p.", 1, ch, obj_object, 0, TO_ROOM);
+                act("$n gets $p.", true, ch, obj_object, 0, TO_ROOM);
             if(ScanAffects(ch, obj_object))
-                act("$p disrupts your stealth...", 0,ch,obj_object,0,TO_CHAR);
+                act("$p disrupts your stealth...", false,ch,obj_object,0,TO_CHAR);
         } else {
             return false;
         }
@@ -86,7 +86,7 @@ bool get(char_data *ch,
         if(obj_object->value[0] == 1)
             print_ch(ch, "There was a single lousy coin.\n\r");
         else
-            print_ch(ch, "There were %d coins.\n\r", obj_object->value[0]);
+            print_ch(ch, "There were %ld coins.\n\r", obj_object->value[0]);
 
         GET_GOLD(ch) += obj_object->value[0];
 
@@ -229,10 +229,10 @@ void do_get(COMMAND_ARGS) {
             sub = 0;
             found = false;
             fail = false;
-            OBJ_IN_GDLIST(obj, real_roomp(ch->in_room)->contents) {
-                if (CAN_SEE_OBJ(ch, obj)) {
+            OBJ_IN_GDLIST(obj2, real_roomp(ch->in_room)->contents) {
+                if (CAN_SEE_OBJ(ch, obj2)) {
                     found = true;
-                    fail = get_object(ch, obj, NULL, false);
+                    fail = get_object(ch, obj2, NULL, false);
                 }
 	    } END;
 
@@ -293,11 +293,11 @@ void do_get(COMMAND_ARGS) {
                         act("$P must be opened first.",1,ch,0,sub,TO_CHAR);
                         fail = true;
                     } else {
-                        OBJ_IN_GDLIST(obj, sub->contains) {
+                        OBJ_IN_GDLIST(obj2, sub->contains) {
                             /* check for trap (jdb - 11/9) */
-                            if(CAN_SEE_OBJ(ch, obj)) {
+                            if(CAN_SEE_OBJ(ch, obj2)) {
                                 found = true;
-                                fail = !get_object(ch, obj, sub, false);
+                                fail = !get_object(ch, obj2, sub, false);
                             }
 			} END;
                     }
@@ -486,9 +486,9 @@ void do_drop(COMMAND_ARGS) {
             if (ch->carrying.empty()) {
                 send_to_char("You do not seem to have anything.\n\r", ch);
             } else {
-                OBJ_IN_GDLIST(tmp, ch->carrying) {
-                    drop_object(ch, tmp, false);
-		} END;
+                OBJ_IN_GDLIST(tmp2, ch->carrying) {
+                    drop_object(ch, tmp2, false);
+                } END;
 
                 if(NODUPLICATES)
                     do_save(ch, "", 0);

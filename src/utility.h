@@ -5,8 +5,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/11/08 14:38:21 $
-*  $Revision: 1.60 $
+*  $Date: 2002/11/09 05:15:01 $
+*  $Revision: 1.61 $
 */
 
 #include "structs.h"
@@ -14,11 +14,11 @@
 
 void slog(const char* str);
 void log(const char* str);
-int print_log(const char* fmt, ...);
-int print_see_log(char_data* ch, const char* fmt, ...);
-int print_slog(const char* fmt, ...);
-int print_ch(char_data* ch, const char* fmt, ...);
-int print_room(int room, const char* fmt, ...);
+int print_log(const char* fmt, ...) __attribute__((format (printf,1,2)));
+int print_see_log(char_data* ch, const char* fmt, ...) __attribute__((format (printf,2,3)));
+int print_slog(const char* fmt, ...) __attribute__((format (printf,1,2)));
+int print_ch(char_data* ch, const char* fmt, ...) __attribute__((format (printf,2,3)));
+int print_room(int room, const char* fmt, ...) __attribute__((format (printf,2,3)));
 void RiverPulseStuff(int pulse);
 void TeleportPulseStuff(int pulse);
 void WriteToImmort(const char* mesg, int invis_level);
@@ -26,7 +26,6 @@ bool CheckColor(char_data* s);
 bool apply_soundproof(char_data* ch);
 bool check_soundproof(char_data* ch);
 bool check_nomagic(char_data* ch, bool noisy = true);
-time_info_data age(char_data* ch);
 
 inline int MobCountInRoom(room_data* rp) {
     return rp->people.size();
@@ -45,11 +44,10 @@ bool HasHands(char_data* ch);
 void SetHunting(char_data* ch, char_data *tch);
 bool IsRideable(char_data* ch);
 bool IsAnimal(char_data* ch);
-bool IsUndead(char_data* ch);
+bool IsUndead(const char_data* ch);
 bool IsExtraPlanar(char_data* ch);
-bool IsVampire(char_data* ch);
+bool IsVampire(const char_data* ch);
 
-int ObjVnum(obj_data* o);
 bool LearnFromMistake(char_data* ch, int sknum, bool silent);
 int CheckMeditating(char_data* s);
 bool in_group(char_data* ch, char_data* ch2);

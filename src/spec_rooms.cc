@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:15:00 $
-*  $Revision: 1.89 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 07:00:08 $
+*  $Revision: 1.90 $
 */
 #include "system.h"
 
@@ -67,10 +67,10 @@ bool pet_shops(room_data* targ, char_data *ch,
 
     if (cmd==59) {		/* List */
         send_to_char("Available pets are:\n\r", ch);
-        CHAR_IN_GDLIST(pet, real_roomp(pet_room)->people) {
-            if(!IS_PC(pet) && (6 * GET_EXP(pet)) > 0)
-                print_ch(ch, "%8ld - %s\n\r", 6*GET_EXP(pet), GET_NAME(pet).c_str());
-	} END;
+        CHAR_IN_GDLIST(pet2, real_roomp(pet_room)->people) {
+            if(!IS_PC(pet2) && (6 * GET_EXP(pet2)) > 0)
+                print_ch(ch, "%8ld - %s\n\r", 6*GET_EXP(pet2), GET_NAME(pet2).c_str());
+        } END;
         return true;
     } else if (cmd==56) {	/* Buy */
 
@@ -79,15 +79,15 @@ bool pet_shops(room_data* targ, char_data *ch,
             return true;
         }
 
-        argument = one_argument((char *)arg, buf);
+        argument = one_argument((const char *)arg, buf);
         only_argument(argument, pet_name);
         /* Pet_Name is for later use when I feel like it */
 
         if(!CountFollowers(ch, NULL))
             return true;
 
-        EACH_FOLLOWER(ch, pet) {
-            if (!IS_PC(pet))
+        EACH_FOLLOWER(ch, pet2) {
+            if (!IS_PC(pet2))
                 count++;
         } END;
 
@@ -177,7 +177,7 @@ bool dump(room_data* rp, char_data *ch,
     if(type != occurCommand || cmd != 60)
         return false;
 
-    do_drop(ch, (char *) arg, cmd);
+    do_drop(ch, (const char *) arg, cmd);
 
     value = 0;
 
@@ -226,7 +226,7 @@ bool Donation(room_data* rp, char_data *ch,
     if ((type != occurCommand) || ((cmd != 10) && (cmd != 167)))
         return false;
 
-    tmp = one_argument((char *)arg, check);
+    tmp = one_argument((const char *)arg, check);
 
     if (*check) {
         if (strncmp(check, "all", 3)==0) {
@@ -246,9 +246,9 @@ obj_data *find_key(char_data *ch, int key) {
         if(ObjVnum(o) == key)
             return o;
 
-    OBJ_IN_GDLIST(o, ch->carrying) {
-        if(ObjVnum(o) == key)
-            return o;
+    OBJ_IN_GDLIST(o2, ch->carrying) {
+        if(ObjVnum(o2) == key)
+            return o2;
     } END;
 
     return NULL;
@@ -263,13 +263,13 @@ bool feed_lock(room_data* rp, char_data *ch,
     if ((type != occurCommand) || (cmd != 102))
         return false;
 
-    if(find_container(ch, (char *) arg, NULL, &door))
+    if(find_container(ch, (const char *) arg, NULL, &door))
         return false;
     exit = EXIT(real_roomp(ch->in_room), door);
     if (!(obj=find_key(ch, exit->key)))
         return false;
     if (IS_SET(exit->exit_info, EX_LOCKED)) {
-        do_unlock(ch, (char *)arg, cmd);
+        do_unlock(ch, (const char *)arg, cmd);
         act("The Lock looks at $p.\n\rthe Lock grins evily.\n\r\n\r",
             true,ch,obj,0,ACT_TO_ROOM|ACT_TO_CHAR);
         act("Hey!. The Lock has eaten $p.\n\r",
@@ -314,7 +314,7 @@ bool pray_for_items(room_data* rp, char_data *ch,
     found = false;
 
     rp = real_roomp(key_room);
-    OBJ_IN_GDLIST(tmp_obj, rp->contents)
+    OBJ_IN_GDLIST(tmp_obj, rp->contents) {
         for(ext = tmp_obj->ex_descriptions.begin() ;
                 ext != tmp_obj->ex_descriptions.end() ;
                 ext++)
@@ -334,7 +334,7 @@ bool pray_for_items(room_data* rp, char_data *ch,
                 gold += obj->cost;
                 found = true;
             }
-    END
+    } END;
 
 
     if (found) {
@@ -351,7 +351,7 @@ bool kings_hall(room_data* rp, char_data *ch,
     if (type != occurCommand || cmd != 176)
         return false;
 
-    do_action(ch, (char *) arg, 176);
+    do_action(ch, (const char *) arg, 176);
 
     send_to_char("Your feel a strong force pull at your being!\n\r", ch);
     act("$n is struck by a bright beam of light.", true, ch, 0, 0,
@@ -369,7 +369,7 @@ bool bank (room_data* rp, char_data *ch,
     if(type != occurCommand || (cmd != 219 && cmd != 220 && cmd != 221))
         return false;
 
-    money = atoi((char *) arg);
+    money = atoi((const char *) arg);
 
     if (IS_NPC(ch)) {
         send_to_char("I'm sorry, but we don't deal with monsters!  Shoo!\n\r",
@@ -452,7 +452,7 @@ bool pawnshop (room_data* rp, char_data *ch,
         break;
 
     case 58:
-        only_argument((char *) arg, argm);
+        only_argument((const char *) arg, argm);
         if(!(*argm)) {
             send_to_char("What do you want to value??\n\r", ch);
             return true;
@@ -486,7 +486,7 @@ bool pawnshop (room_data* rp, char_data *ch,
         break;
 
     case 57:
-        only_argument((char *) arg, argm);
+        only_argument((const char *) arg, argm);
 
         if(!(*argm)) {
             send_to_char("What do you want to pawn??\n\r", ch);
@@ -562,7 +562,7 @@ void SaveRoomObjects(room_data* rp)
 
     XMLCh		lf[] = { chLF, chNull };
 
-    OBJ_IN_GDLIST(obj, rp->contents)
+    OBJ_IN_GDLIST(obj, rp->contents) {
 	if(!obj->cost ||
 	   !obj->cost_per_day ||
 	   obj->type_flag == ITEM_KEY ||
@@ -573,7 +573,7 @@ void SaveRoomObjects(room_data* rp)
 	    list->appendChild(doc->createTextNode(lf));
 	    list->appendChild(obj->buildDOM(doc));
 	}
-    END
+    } END;
 
     list->appendChild(doc->createTextNode(lf));
 
@@ -659,21 +659,22 @@ bool room_saver(room_data* rp, char_data *ch,
         break;
 
     case occurDropped: {
-            obj_data* obj = (obj_data*) arg;
-           
+            const obj_data* obj_tmp = (const obj_data*) arg;
+            obj_data* obj = const_cast<obj_data*>(obj_tmp);
+            
             if(obj->type_flag == ITEM_CONTAINER) {
                 send_to_room("The container spills as it hits the floor.\n\r",
                              rp->number);
                 char_data* ch2 = 0;
                 if (!rp->people.empty())
                     ch2 = FindChar(rp->people.front());
-                OBJ_IN_GDLIST(obj2, obj->contains)
+                OBJ_IN_GDLIST(obj2, obj->contains) {
                     if(ch2)
                         act("$p falls to the ground.",true,ch2,obj2,0,TO_ROOM|TO_CHAR);
                    
                     obj_from_obj(obj2);
                     obj_to_room(obj2, rp->number);
-                END
+                } END;
             }
             if(obj->type_flag == ITEM_KEY) {
                 send_to_room("The key shatters as it hits the floor.\n\r",
@@ -699,6 +700,9 @@ bool room_saver(room_data* rp, char_data *ch,
             sp->extra = (dword) event;
         }
         return true;
+
+    default:
+        return false;
     }
 
     return false;
@@ -893,17 +897,17 @@ public:
 
 protected:
     void usage(room_data* rp) {
-        print_log("password(%d): usage "
+        print_log("password(%ld): usage "
                   "\"password [-reclose=<time>] [-class=<classno>] [-race=<raceno>] [-gain] [-hide] [-cmdNo <cmdno>] <room>|<dir> [<password>]\"",
                   rp->number);
     }
 
-    void error(room_data* rp, const char* error, const char* mesg) {
-        print_log("password(%d): %s: %s", rp->number, error, mesg);
+    void error(room_data* rp, const char* error_in, const char* mesg) {
+        print_log("password(%ld): %s: %s", rp->number, error_in, mesg);
     }
 
-    void error(room_data* rp, const char* error, int mesg) {
-        print_log("password(%d): %s: %d", rp->number, error, mesg);
+    void error(room_data* rp, const char* error_in, int mesg) {
+        print_log("password(%ld): %s: %d", rp->number, error_in, mesg);
     }
    
     bool gaincheck(char_data* ch) {
@@ -1100,17 +1104,17 @@ public:
 protected:
     void usage(room_data* rp) {
         mValid=false;
-        print_log("magic_path(%d): usage "
+        print_log("magic_path(%ld): usage "
 "\"magic_path [-noisy] [-end <toroom> [-exit <direction>]] <start> <point>\"",
                   rp->number);
     }
 
-    void error(room_data* rp, const char* error, const char* mesg) {
-        print_log("magic_path(%d): %s: %s", rp->number, error, mesg);
+    void error(room_data* rp, const char* error_in, const char* mesg) {
+        print_log("magic_path(%ld): %s: %s", rp->number, error_in, mesg);
     }
 
-    void error(room_data* rp, const char* error, int mesg) {
-        print_log("magic_path(%d): %s: %d", rp->number, error, mesg);
+    void error(room_data* rp, const char* error_in, int mesg) {
+        print_log("magic_path(%ld): %s: %d", rp->number, error_in, mesg);
     }
 
     bool IsEnd(void) const {

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/07 13:12:59 $
-*  $Revision: 1.69 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:34 $
+*  $Revision: 1.70 $
 */
 
 #include "system.h"
@@ -121,7 +121,7 @@ Variable Variables[] =
     {
         {	"name",		"displayed whenever you take an action",
 		vtSString,	
-		CAST(char_data::short_descr),	21,	0,	var_name
+		CAST(char_data::short_descr),	21,	0, var_name
         },
         {	"title",	"displayed along with your name when possible",
 		vtSString,
@@ -178,7 +178,7 @@ Variable Variables[] =
         },
         {	"flee",		"Hit point threshold for wimpy",
 		vtWord,	
-		CAST(char_data::flee),		1,	0,	var_flee,
+		CAST(char_data::flee),		1,	0,	var_flee,0,0,0
         },
         {	"display",	"display hp, man, move in prompt",
 		vtFlag,
@@ -212,7 +212,7 @@ Variable Variables[] =
         },
         {	"invis",	"wiz invisibility level",
 		vtByte,
-		CAST(char_data::invis_level),	0,	1,	var_invis
+		CAST(char_data::invis_level),	0,	1,	var_invis,0,0,0
         },
 
         {	"logall",	"log all commands",
@@ -279,7 +279,7 @@ Variable Variables[] =
 	    CAST(char_data::flags),     0,      TRUST_LORD, var_anon,
 	    PLR_ANON
         },
-        {   "isay_default",      "' to isay",
+        {   "isay_default",      "changes ' to isay",
             vtFlag,
 	    CAST(char_data::flags),     0,      0, NULL,
 	    PLR_DEFAULT_ISAY
@@ -326,13 +326,13 @@ static void set_variable(char_data* ch,
 	if((var->max && val > var->max) ||
 	   (var->min && val < var->min)) {
 	    if(var->max && var->min)
-		print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
+		print_ch(ch, "%s must be between %ld and %ld inclusive.\n\r",
 			 (const char*) var->name, var->min, var->max);
 	    else if(var->max)
-		print_ch(ch, "%s must be less than %d.\n\r",
+		print_ch(ch, "%s must be less than %ld.\n\r",
 			 (const char*) var->name, var->max);
 	    else
-		print_ch(ch, "%s must be greater than %d.\n\r",
+		print_ch(ch, "%s must be greater than %ld.\n\r",
 			 (const char*) var->name, var->max);
 	    return;
 	}
@@ -348,13 +348,13 @@ static void set_variable(char_data* ch,
 	if((var->max && val > var->max) ||
 	   (var->min && val < var->min)) {
 	    if(var->max && var->min)
-		print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
+		print_ch(ch, "%s must be between %ld and %ld inclusive.\n\r",
 			 (const char*) var->name, var->min, var->max);
 	    else if(var->max)
-		print_ch(ch, "%s must be less than %d.\n\r",
+		print_ch(ch, "%s must be less than %ld.\n\r",
 			 (const char*) var->name, var->max);
 	    else
-		print_ch(ch, "%s must be greater than %d.\n\r",
+		print_ch(ch, "%s must be greater than %ld.\n\r",
 			 (const char*) var->name, var->max);
 	    return;
 	}
@@ -382,13 +382,13 @@ static void set_variable(char_data* ch,
 	if((var->max && val > var->max) ||
 	   (var->min && val < var->min)) {
 	    if(var->max && var->min)
-		print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
+		print_ch(ch, "%s must be between %ld and %ld inclusive.\n\r",
 			 (const char*) var->name, var->min, var->max);
 	    else if(var->max)
-		print_ch(ch, "%s must be less than %d.\n\r",
+		print_ch(ch, "%s must be less than %ld.\n\r",
 			 (const char*) var->name, var->max);
 	    else
-		print_ch(ch, "%s must be greater than %d.\n\r",
+		print_ch(ch, "%s must be greater than %ld.\n\r",
 			 (const char*) var->name, var->max);
 	    return;
 	}
@@ -431,13 +431,13 @@ static void set_variable(char_data* ch,
 	if((var->max && val > var->max) ||
 	   (var->min && val < var->min)) {
 	    if(var->max && var->min)
-		print_ch(ch, "%s must be between %d and %d inclusive.\n\r",
+		print_ch(ch, "%s must be between %ld and %ld inclusive.\n\r",
 			 (const char*) var->name, var->min, var->max);
 	    else if(var->max)
-		print_ch(ch, "%s must be less than %d.\n\r",
+		print_ch(ch, "%s must be less than %ld.\n\r",
 			 (const char*) var->name, var->max);
 	    else
-		print_ch(ch, "%s must be greater than %d.\n\r",
+		print_ch(ch, "%s must be greater than %ld.\n\r",
 			 (const char*) var->name, var->max);
 	    return;
 	}

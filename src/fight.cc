@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:55 $
-*  $Revision: 1.291 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:55 $
+*  $Revision: 1.292 $
 */
 
 #include "system.h"
@@ -55,12 +55,9 @@
 #include "util_num.h"
 
 /* forward declarations */
-void DamageStuff(char_data *v, int type, int dam);
 void BreakLifeSaverObj(char_data *ch);
 int BrittleCheck(char_data *ch, int dam);
 int Getw_type(int type);
-int Getw_type(obj_data* obj);
-void MakeScrap(char_data *ch, obj_data *obj, int dam_type);
 bool WeaponSpell(char_data *c, char_data *v,
                 int type, obj_data* w);
 int DamagedByAttack(char_data* ch, obj_data *i, int dam_type);
@@ -70,11 +67,8 @@ void FireShieldCheck(char_data* ch, char_data* v,
                      int type, int dam);
 void death_exp(char_data* ch, char_data* victim);
 bool IsWeaponTooHeavy(char_data *ch, obj_data* wpn);
-int get_speed(char_data* ch);
 void deal_bound(char_data* attacker);
 void deal_binding(char_data* attacker);
-void set_charging(char_data* ch, char_data* targ, int dir);
-void player_attack(char_data* ch, char_data* vict);
 bool player_kill(char_data* vict, char_data* killer);
 
 char PeacefulFlag = 1;
@@ -165,7 +159,7 @@ public:
             ch->timers[COMBAT_TIMER] = 0;
     }
 
-    void		process(int when) {
+    void		process(int when_in) {
         char_data*	attacker = FindChar(m_char);
         char_data*	victim = 0;
         room_data*	rp = real_roomp(attacker->in_room);
@@ -264,7 +258,7 @@ public:
         return ch->Ident() == m_chargee;
     }
 
-    void		process(int when) {
+    void		process(int when_in) {
         char_data*	charger = FindChar(m_charger);
         char_data*	victim = FindChar(m_chargee);
 
@@ -1601,8 +1595,21 @@ int DamageTrivia(char_data *ch, char_data *v,
     appear(ch);
     unsneak(ch);
 
-    if(dance_or_parry(ch, v, type))
+    GAMEDATA ch_id = ch->Ident();
+    GAMEDATA v_id = v->Ident();
+
+    bool parried = false;
+    if(dance_or_parry(ch, v, type)) {
         dam = 0;
+        parried=true;
+    }
+
+    ch = FindChar(ch_id);
+    v = FindChar(v_id);
+
+    if (v ==NULL || ch == NULL || (ch->in_room != v->in_room && parried)) {
+        return -1; // lets point out that reality isnt good!
+    };
 
     if(IS_AFFECTED(v, AFF_SANCTUARY))
         dam = max((int)(dam/2), 0); /* sanc = 1/2 damage */
@@ -2001,8 +2008,8 @@ void death_exp(char_data* ch, char_data* victim) {
 void death_cries(char_data* ch, char_data* victim, int death_type) {
     room_data* room = real_roomp(victim->in_room);
     sstring_t name;
-    char* pkill;
-    const char* where = room ? room->name.c_str() : "nowhere";
+    const char* pkill;
+    const char* room_name = room ? room->name.c_str() : "nowhere";
     sstring_t vict;
     const char* message;
 
@@ -2067,8 +2074,8 @@ void death_cries(char_data* ch, char_data* victim, int death_type) {
 	vict += ")";
     }
 
-    print_log("%s killed by %s at %s(%d)%s",
-              vict.c_str(), name.c_str(), where, victim->in_room, pkill);
+    print_log("%s killed by %s at %s(%ld)%s",
+              vict.c_str(), name.c_str(), room_name, victim->in_room, pkill);
 
     switch( death_type ) {
     case DEATH_NORMAL:
@@ -2110,8 +2117,13 @@ bool damage(char_data *ch, char_data *victim,
 
     if(!DamDetailsOk(ch, victim, dam, attacktype))
         return false;
+    
+    GAMEDATA ch_id = ch->Ident();
 
     dam = DamageTrivia(ch, victim, dam, attacktype, wpn);
+
+    if (dam==-1)
+        return FindChar(ch_id)==NULL;  //not perfect - but anyway.
 
     DoDamage(ch, victim, dam, attacktype);
 
@@ -3106,10 +3118,10 @@ void DamageAllStuff(char_data *ch, int dam_type) {
     }
 
     /* inventory */
-    OBJ_IN_GDLIST(obj, ch->carrying) {
-        if(obj->item_number >= 0) {
-            if(DamageOneItem(ch, dam_type, obj)) {
-                MakeScrap(ch, obj, dam_type);
+    OBJ_IN_GDLIST(obj2, ch->carrying) {
+        if(obj2->item_number >= 0) {
+            if(DamageOneItem(ch, dam_type, obj2)) {
+                MakeScrap(ch, obj2, dam_type);
             }
         }
     } END;

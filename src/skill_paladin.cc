@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:58 $
-*  $Revision: 1.27 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:58:20 $
+*  $Revision: 1.28 $
 */
 #include "system.h"
 
@@ -33,21 +33,20 @@
 /*** paladin skills ***/
 
 void do_heroic_rescue(COMMAND_ARGS) {
-    char_data *enemy;
-    char_data* dude;
+    char_data *enemy2;
 
     if (!can_do(ch, SKILL_HEROIC_RESCUE, false))
         return;
 
-    enemy = 0;
+    enemy2 = 0;
     CHAR_IN_GDLIST(dude, real_roomp(ch->in_room)->people) {
         if(dude->fighting && dude->fighting != ch->Ident()) {
-            enemy = dude;
+            enemy2 = dude;
             break;
         }
     } END;
 
-    if (!enemy) {
+    if (!enemy2) {
         send_to_char("But there is no battle here!?!?\n\r",ch);
         return;
     }
@@ -67,6 +66,8 @@ void do_heroic_rescue(COMMAND_ARGS) {
         use_move(ch, 10);
         act("$n leaps heroically to the front of the battle!",false,ch,0,0,TO_ROOM);
         send_to_char("You heroically leap to the front of the battle!\n\r", ch);
+
+        char_data* dude;
 
         CHAR_IN_GDLIST(enemy, real_roomp(ch->in_room)->people) {
             if(enemy != ch && 			/* if it isn't me */

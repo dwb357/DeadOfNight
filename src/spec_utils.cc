@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:15:00 $
-*  $Revision: 1.26 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 07:00:09 $
+*  $Revision: 1.27 $
 */
 #include "system.h"
 
@@ -27,7 +27,7 @@
 #include "fight.h"
 #include "spells.h"
 
-char *how_good(int percent) {
+const char *how_good(int percent) {
     if (percent == 0)
         return "not learned";
     else if (percent <= 10)
@@ -96,7 +96,7 @@ int choose_best(char_data *ch, const int* spell_list) {
 }
 
 bool typecaster(char_data *ch, int area_affect, int spell_list[],
-               char *buf, int cmd) {
+               const char *buf, int cmd) {
     char_data *vict;
     spell_info *ability = 0;
     int choice;
@@ -143,8 +143,8 @@ bool attack_convict(char_data* ch) {
     if((rp = real_roomp(ch->in_room)) == NULL)
         return false;
 
-    CHAR_IN_GDLIST(targ, rp->people)
-        char*	why = 0;
+    CHAR_IN_GDLIST(targ, rp->people) {
+        const char*	why = NULL;
 
         if(IS_SET(targ->flags, PLR_LOSER)) {
             why = "$n says 'You LOSER! You don't deserve to liiive!'";
@@ -166,7 +166,7 @@ start_fighting:
             why = "$n screams 'You pathetic thieving scumbag!'";
             goto start_fighting;
         }
-    END
+    } END;
 
     return false;
 }

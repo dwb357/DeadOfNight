@@ -4,15 +4,15 @@
 *         Controls earthquakes now too.                                   *
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/11/09 05:15:02 $						  *
-*  $Revision: 1.36 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/11/09 07:01:23 $						  *
+*  $Revision: 1.37 $							  *
 ************************************************************************* */
 
 #include "system.h"
 
 #include <cstdio>
-#if USE_stdlib
+#ifdef USE_stdlib
 #include <cstdlib>
 #endif
 

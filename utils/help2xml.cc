@@ -36,7 +36,7 @@ XMLTranscode	gLF("\n");
 XMLTranscode	gHelpMasterAttr("helpmaster");
 XMLTranscode	gHelpMaster("sadis@dead.greenwing.com");
 
-char* classes[] = { "mage","cleric","warrior","thief","paladin","druid","psionist","ranger","shifter","bard",0 };
+const char* classes[] = { "mage","cleric","warrior","thief","paladin","druid","psionist","ranger","shifter","bard",0 };
 
 
 class sListItem {
@@ -309,7 +309,7 @@ DOMElement*	BuildDOMEntry(FILE* fp, DOMDocument* document)
 	XMLTranscode	tag("keyword");
 	DOMNodeList*	keys = entry->getElementsByTagName(tag.xml_str());
 	
-	for(unsigned int i = 0 ; i < keys->getLength() ; ++i  )
+	for(i = 0 ; i < keys->getLength() ; ++i  )
 	  {
 	    DOMNode*	element = keys->item(i);
 

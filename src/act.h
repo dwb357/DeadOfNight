@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/10/23 22:51:48 $
-*  $Revision: 1.54 $
+*  $Author: smith $
+*  $Date: 2002/11/07 13:12:57 $
+*  $Revision: 1.55 $
 */
 
 #include "structs.h"
@@ -112,7 +112,6 @@ ADD_COMMAND(force);
 ADD_COMMAND(form);
 ADD_COMMAND(freeze);
 ADD_COMMAND(gain);
-ADD_COMMAND(gateway);
 ADD_COMMAND(gateway);
 ADD_COMMAND(get);
 ADD_COMMAND(gills);
@@ -329,7 +328,6 @@ void open_door(char_data* ch, int dir);
 
 void name_from_drinkcon(obj_data* obj);
 void name_to_drinkcon(obj_data* obj);
-void weight_change_object(obj_data* obj, int weight);
 
 bool ValidMove( char_data *ch, int cmd);
 bool RawMove(char_data *ch, int dir);

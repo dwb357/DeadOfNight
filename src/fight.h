@@ -3,9 +3,9 @@
 
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
-*  $Author: dwb $
-*  $Date: 2002/10/24 12:21:39 $
-*  $Revision: 1.27 $
+*  $Author: smith $
+*  $Date: 2002/11/08 14:38:19 $
+*  $Revision: 1.28 $
 */
 #include "structs.h"
 
@@ -64,8 +64,6 @@ extern char PeacefulFlag;
 
 int HitOrMiss(char_data *ch, char_data *victim, int calc_thaco);
 int CalcThaco(char_data *ch, obj_data* wpn);
-int GetWeaponDam(char_data *ch, char_data *v,
-                 obj_data *wielded, int w_type);
 void HitVictim(char_data *ch, char_data *v, int dam,
                int type, int w_type, obj_data* w);
 void MissVictim(char_data *ch, char_data *v, int type,

@@ -5,12 +5,14 @@
 #include "occur.h"
 #endif
 
+#include "spec.h"
+
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2002/06/12 08:32:18 $
-*  $Revision: 1.9 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:59 $
+*  $Revision: 1.10 $
 */
 
 bool rivendell_guard (char_data* targ, char_data *ch,
@@ -74,25 +76,6 @@ bool shifter_guildmasters (char_data* targ, char_data *ch,
 bool bard_guildmasters (char_data* targ, char_data *ch,
                        OccurType type, int cmd, const void *arg,
                        SpecialProc *sp);
-
-bool generic_mage(char_data* targ, char_data *ch,
-                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
-bool generic_cleric(char_data* targ, char_data *ch,
-                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-bool generic_warrior(char_data* targ, char_data *ch,
-                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-bool generic_thief(char_data* targ, char_data *ch,
-                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-bool generic_paladin(char_data* targ, char_data *ch,
-                    OccurType type, int cmd, const void *arg, SpecialProc *sp);
-bool generic_druid(char_data* targ, char_data *ch,
-                  OccurType type, int cmd, const void *arg, SpecialProc *sp);
-bool generic_psi(char_data* targ, char_data *ch,
-                OccurType type, int cmd, const void *arg, SpecialProc *sp);
-bool generic_ranger(char_data* targ, char_data *ch,
-                   OccurType type, int cmd, const void *arg, SpecialProc *sp);
-bool generic_bard(char_data* targ, char_data *ch,
-                 OccurType type, int cmd, const void *arg, SpecialProc *sp);
 
 #endif
 

@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:51 $
-*  $Revision: 1.81 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:28 $
+*  $Revision: 1.82 $
  ************************************************************************* */
 
 #include "system.h"
@@ -99,7 +99,7 @@ bool ValidMove(char_data *ch, int cmd) {
     room_data *rp = real_roomp(exitp->to_room);
 
     if(!rp) {
-        print_log("bogus exit %s from %d to %d",
+        print_log("bogus exit %s from %ld to %ld",
                   (const char*) dirs[cmd], ch->in_room, exitp->to_room);
         return false;
     }
@@ -189,7 +189,7 @@ bool RawMove(char_data *ch, int dir)
 
     if(NULL == (from_here = real_roomp(ch->in_room)))
     {
-	ring_log(NULL, "~RawMove(%s, %d): bad from room: %d\n",
+	ring_log(NULL, "~RawMove(%s, %d): bad from room: %ld\n",
 		 GET_NAME(ch).c_str(), dir, ch->in_room);
 	return false;
     }
@@ -1041,13 +1041,13 @@ void do_close(COMMAND_ARGS) {
 
 
 bool has_key(char_data *ch, int key) {
-    obj_data* obj;
 
     OBJ_IN_GDLIST(obj, ch->carrying) {
         if(ObjVnum(obj) == key)
             return true;
     } END;
 
+    obj_data* obj;
     if ((obj=FindObject(ch->equipment[WEAR_OFFHAND])))
         if(ObjVnum(obj) == key)
             return true;

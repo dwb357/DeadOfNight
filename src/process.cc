@@ -6,8 +6,8 @@
 *  Usage: Contains routines to handle separate processes
 *
 *  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.21 $
+*  $Date: 2002/11/09 05:14:56 $
+*  $Revision: 1.22 $
 ************************************************************************ */
 
 #include "system.h"
@@ -68,12 +68,12 @@ void		cleanup_kiddies(int i) {
 }
 
 void		process_handle(void) {
-    process_t**		where;
+    process_t**		proc_ptr;
     process_t*		proc;
     int			len;
     int			i;
 
-    for(where = &process_list ; (proc = *where) != NULL ; ) {
+    for(proc_ptr = &process_list ; (proc = *proc_ptr) != NULL ; ) {
         for(i = 0 ; i <= 2 ; i += 2) {
             char buf[256];
 
@@ -92,11 +92,11 @@ void		process_handle(void) {
         if(!proc->valid) {
             if(proc->cleanup)
                 (*proc->cleanup)(proc);
-            *where = proc->next;
+            *proc_ptr = proc->next;
             proc->next = 0;
             process_close(proc);
         } else
-            where = &proc->next;
+            proc_ptr = &proc->next;
     }
 }
 
@@ -104,7 +104,7 @@ process_t*	process_create(void* refcon,
                           void (*cleanup)(process_t*),
                           void (*input)(process_t*, char*, int),
                           void (*error)(process_t*, char*, int),
-                          char* path, ...) {
+                          const char* path, ...) {
     process_t*	proc;
     int		ifds[2];
     int		ofds[2];

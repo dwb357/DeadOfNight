@@ -2,9 +2,9 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:53 $
-*  $Revision: 1.31 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:44 $
+*  $Revision: 1.32 $
 ************************************************************************* */
 
 #include "system.h"
@@ -26,9 +26,9 @@
 #include "act.h"
 #include "occur.h"
 
-craft_event::craft_event(char_data* player, craft_stage* stage)
-        : event_t("craft skill (%s)", GET_NAME(player).c_str()) {
-    m_player = player->Ident();
+craft_event::craft_event(char_data* player_in, craft_stage* stage)
+        : event_t("craft skill (%s)", GET_NAME(player_in).c_str()) {
+    m_player = player_in->Ident();
     m_stage = stage;
 }
 

@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/21 22:04:58 $
-*  $Revision: 1.37 $
+*  $Date: 2002/10/23 00:37:26 $
+*  $Revision: 1.38 $
 ************************************************************************* */
 
 #include "system.h"
@@ -34,8 +34,8 @@
 
 class SiteBan {
 public:
-    SiteBan(bool allow, const char* site, const char* name, int trust, const char* comment) {
-        mAllow = allow;
+    SiteBan(bool allow_in, const char* site, const char* name, int trust, const char* comment) {
+        mAllow = allow_in;
         mSite = site;
         mName = name;
         mTrust = trust;

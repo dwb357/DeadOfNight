@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:53 $
-*  $Revision: 1.74 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:40 $
+*  $Revision: 1.75 $
 ************************************************************************* */
 
 #include "system.h"
@@ -96,17 +96,10 @@ int numberhosts;
 int tics = 0;        /* for extern checkpointing */
 
 /* forward declarations */
-int new_connection(int s);
-int new_descriptor(int s);
-int process_output(descriptor_data *t);
-int process_input(descriptor_data *t);
-void close_sockets(int s);
-void close_socket(descriptor_data *d);
 void flush_queues(descriptor_data *d);
 void nonblock(int s);
 void parse_name(descriptor_data *desc, char *arg);
 void save_all(void);
-void player_prompt(descriptor_data* point);
 void mobile_prompt(descriptor_data* point);
 void mortal_prompt(descriptor_data* point);
 void immortal_prompt(descriptor_data* point);
@@ -636,7 +629,7 @@ void nonblock(int s) {
 
 
 
-void send_to_char(const char *messg, char_data *ch) {
+void send_to_char(const char *messg, const char_data *ch) {
     if (ch) {
         descriptor_data* tmp_desc = FindDescriptor(ch->desc);
         if (tmp_desc && messg)
@@ -708,7 +701,7 @@ void send_to_outdoor(const char *messg) {
 }
 
 
-void send_to_except(const char *messg, char_data *ch) {
+void send_to_except(const char *messg, const char_data *ch) {
     descriptor_data *i;
 
     if (messg) {
@@ -763,14 +756,14 @@ void send_to_room_except_two(const char *messg, int room,
 
 
 /* higher-level communication */
-void expand_act(char_data* to, const char* str,
+void expand_act(const char_data* to, const char* str,
                 char* buf, int buf_len,
-                char_data* ch, obj_data* obj, const void* vict_obj) {
+                char_data* ch, const obj_data* obj, const void* vict_obj) {
     const char* strp;
     char* point;
     const char* i;
-    char_data* vict = (char_data*) vict_obj;
-    obj_data* obj2 = (obj_data*) vict_obj;
+    const char_data* vict = (const char_data*) vict_obj;
+    const obj_data* obj2 = (const obj_data*) vict_obj;
     int index;
     char color_buf[8];
 
@@ -820,10 +813,10 @@ void expand_act(char_data* to, const char* str,
                 i = obj2 ? SANA(obj2) : "<VOID>";
                 break;
             case 'T':
-                i = vict_obj ? (char *) vict_obj : "<VOID>";
+                i = vict_obj ? (const char *) vict_obj : "<VOID>";
                 break;
             case 'F':
-                i = vict_obj ? fname((char *) vict_obj) : "<VOID>";
+                i = vict_obj ? fname((const char *) vict_obj) : "<VOID>";
                 break;
             case '$':
                 i = "$";
@@ -861,8 +854,8 @@ void expand_act(char_data* to, const char* str,
     buf[0] = UPPER(buf[0]);
 }
 
-void act_to_char(char_data* to, const char* str, int hide_invisible,
-                 char_data* ch, obj_data* obj, const void* vict_obj) {
+void act_to_char(const char_data* to, const char* str, bool hide_invisible,
+                 char_data* ch, const obj_data* obj, const void* vict_obj) {
     char buf[1024];
 
     if(!to || !to->desc ||
@@ -877,8 +870,8 @@ void act_to_char(char_data* to, const char* str, int hide_invisible,
     send_to_char(buf, to);
 }
 
-void act(const char *str, int hide_invisible, char_data *ch,
-         obj_data *obj, const void *vict_obj, int type) {
+void act(const char *str, bool hide_invisible, char_data *ch,
+         const obj_data *obj, const void *vict_obj, int type) {
     room_data* rp = 0;
     char_data* to;
     char buf[256];
@@ -887,7 +880,7 @@ void act(const char *str, int hide_invisible, char_data *ch,
     if(!str || !*str)
         return;
 
-    if(ch == (char_data*) vict_obj) {
+    if(ch == (const char_data*) vict_obj) {
         if(type & (ACT_TO_CHAR|ACT_TO_VICT))
             act_to_char(ch, str, hide_invisible, ch, obj, vict_obj);
     } else {
@@ -895,20 +888,20 @@ void act(const char *str, int hide_invisible, char_data *ch,
             act_to_char(ch, str, hide_invisible, ch, obj, vict_obj);
 
         if(type & ACT_TO_VICT)
-            act_to_char((char_data*) vict_obj, str, hide_invisible,
+            act_to_char((const char_data*) vict_obj, str, hide_invisible,
                         ch, obj, vict_obj);
     }
 
     if(type & ACT_TO_ROOM) {
         if((rp = real_roomp(ch->in_room)) == NULL) {
-            print_log("%s acting in non-existent room (%d) (act:%s)",
+            print_log("%s acting in non-existent room (%ld) (act:%s)",
                       GET_NAME(ch).c_str(), ch->in_room, str);
             return;
         }
-        CHAR_IN_GDLIST(to, rp->people) {
-            if((to != ch) && (to != (char_data*) vict_obj))
-                act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
-	} END;
+        CHAR_IN_GDLIST(to2, rp->people) {
+            if((to2 != ch) && (to2 != (const char_data*) vict_obj))
+                act_to_char(to2, str, hide_invisible, ch, obj, vict_obj);
+        } END;
     }
 
     if((subtype = (type & (ACT_TO_ZONE|ACT_TO_WORLD|ACT_TO_IMMORT))) != 0) {
@@ -918,19 +911,19 @@ void act(const char *str, int hide_invisible, char_data *ch,
             zone = rp->zone;
 
         if(subtype == ACT_TO_ZONE) {
-            CHAR_IN_ZONE(ch->in_room, to)
-                if(to->in_room != ch->in_room &&
-                        to != ch &&
-                        to != (char_data*) vict_obj)
-                    act_to_char(to, str, hide_invisible, ch, obj, vict_obj);
-            END_CIZ;
+            CHAR_IN_ZONE(ch->in_room, to2) {
+                if(to2->in_room != ch->in_room &&
+                        to2 != ch &&
+                        to2 != (const char_data*) vict_obj)
+                    act_to_char(to2, str, hide_invisible, ch, obj, vict_obj);
+            } END_CIZ;
         } else {
             EACH_CHARACTER(to) {
                 /* if this is for mortals, elminate the inappropriate ones */
                 if(type & (ACT_TO_WORLD|ACT_TO_ZONE)) {
                     /* exclude char and victim, they've already seen it if
                        appropriate */
-                    if((to == ch) || (to == (char_data*) vict_obj))
+                    if((to == ch) || (to == (const char_data*) vict_obj))
                         continue;
 
                     /* exclude room, it's already been done if appropriate */
@@ -1243,7 +1236,7 @@ void check_idling(char_data *ch) {
                       GET_REAL_NAME(ch).c_str());
         } else {
             print_see_log(ch,
-                          "rent: %s: autorent: offer: %d  gold: %ld  room: %d",
+                          "rent: %s: autorent: offer: %d  gold: %ld  room: %ld",
                           GET_REAL_NAME(ch).c_str(), cost.total_cost,
                           GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
                           ch->was_in_room);

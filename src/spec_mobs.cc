@@ -1,9 +1,9 @@
 /*
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:59 $
-*  $Revision: 1.141 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 07:00:05 $
+*  $Revision: 1.142 $
 */
 
 #include "system.h"
@@ -157,6 +157,7 @@ bool mayor(char_data* targ, char_data *ch,
 bool RepairGuy(char_data* targ,  char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     int cost, ave;
+    const obj_data *obj_tmp;
     obj_data *obj;
     bool super;
     char buf[256];
@@ -167,7 +168,9 @@ bool RepairGuy(char_data* targ,  char_data *ch,
     if (!AWAKE(targ))
         return false;
 
-    obj = (obj_data*) arg;
+    obj_tmp = (const obj_data*) arg;
+
+    obj  = const_cast<obj_data*>(obj_tmp);
 
     if(ITEM_TYPE(obj) != ITEM_ARMOR ||
             obj->value[1] <= 0 ||
@@ -266,7 +269,9 @@ return_it:
 bool WeaponGuy(char_data* targ,  char_data *ch,
               OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     int cost, ave;
-    obj_data *obj, *nw = 0;
+    const obj_data *obj_tmp;
+    obj_data *obj;
+    obj_data *nw = 0;
     bool super;
     char buf[256];
 
@@ -276,7 +281,8 @@ bool WeaponGuy(char_data* targ,  char_data *ch,
     if (!AWAKE(targ))
         return false;
 
-    obj = (obj_data*) arg;
+    obj_tmp = (const obj_data*) arg;
+    obj = const_cast<obj_data*>(obj_tmp);
 
     if(ITEM_TYPE(obj) != ITEM_WEAPON ||
        GetObjectLevel(obj) > GET_MAX_LEVEL(ch) ||
@@ -396,6 +402,9 @@ bool MidgaardCitizen(char_data* targ, char_data *ch,
                     true, targ, 0, 0, TO_ROOM);
         }
         break;
+
+    default:
+        return false;
     }
 
     return false;
@@ -917,6 +926,9 @@ bool cityguard(char_data* targ, char_data *ch,
                 act("$n shouts 'To me, my fellows! I need thy aid!'",
                     true, targ, 0, 0, TO_ROOM);
         }
+
+    default:
+        return false;
     }
 
     return false;
@@ -1451,6 +1463,9 @@ bool SultanGuard(char_data* targ, char_data *ch,
             hit(targ, evil, TYPE_UNDEFINED);
             return true;
         }
+
+    default:
+        return false;
     }
 
     return false;
@@ -1513,6 +1528,9 @@ bool MordGuard(char_data* targ, char_data *ch,
             hit(targ, evil, TYPE_UNDEFINED);
             return true;
         }
+
+    default:
+        return false;
     }
 
     return false;
@@ -1583,6 +1601,8 @@ bool StatTeller(char_data* targ, char_data *ch,
         }
         break;
 
+    default:
+        return false;
     }
 
     return false;
@@ -1639,6 +1659,9 @@ bool ThrowerMob(char_data* targ, char_data *ch,
         }
         break;
 
+
+    default:
+        return false;
     }
 
     return false;
@@ -2003,6 +2026,9 @@ bool lattimore(char_data* targ, char_data *ch,
         }
 
         return true;
+
+    default:
+        return false;
     }
 
     return false;
@@ -2019,10 +2045,10 @@ bool trapper(char_data* targ, char_data *ch,
     switch(type) {
     case occurIdle:
         // attack anybody walking on us
-        CHAR_IN_GDLIST(tch, real_roomp(targ->in_room)->people) {
-	    if(targ != tch && !IS_IMMORTAL(tch) &&
-	       !IS_AFFECTED(tch,AFF_FLYING)) {
-		set_fighting(targ,tch);
+        CHAR_IN_GDLIST(tch2, real_roomp(targ->in_room)->people) {
+	    if(targ != tch2 && !IS_IMMORTAL(tch2) &&
+	       !IS_AFFECTED(tch2,AFF_FLYING)) {
+		set_fighting(targ,tch2);
 		return true;
 	    }
         } END;
@@ -2065,6 +2091,9 @@ bool trapper(char_data* targ, char_data *ch,
             DamageEpilog(ch, tch, DEATH_NORMAL);
         }
         return true;
+
+    default:
+        return false;
     }
 
     return false;
@@ -2217,6 +2246,9 @@ bool troguard(char_data* targ, char_data *ch,
             hit(targ, good, TYPE_UNDEFINED);
             return true;
         }
+
+    default:
+        return false;
     }
 
     return false;
@@ -2272,6 +2304,9 @@ bool keystone(char_data* targ, char_data *ch,
             CallForGuard(targ, FindChar(targ->fighting), 3, OUTPOST);
             return true;
         }
+
+    default:
+        return false;
     }
 
     return false;
@@ -2333,6 +2368,9 @@ bool ghostsoldier(char_data* targ, char_data *ch,
             return true;
         }
         break;
+
+    default:
+        return false;
     }
 
     return false;
@@ -2446,7 +2484,7 @@ bool constrictor_snake(char_data* targ, char_data *ch, OccurType type,
     }
 
     switch (type) {
-    case (occurCombat):
+    case occurCombat:
                     if( vict->binded_by && vict->binded_by != targ->Ident())
                         return false;
 
@@ -2469,7 +2507,7 @@ if( !targ->binding && !vict->binded_by && ( number( 1, 5 ) >= 4 ) ) {
         }
 
         break;
-    case (occurBindAction):
+    case occurBindAction:
             if( vict->binded_by && targ->binding == vict->Ident() ) {
                 // if its already bound, constrict it.
                 dam=dice(GET_MAX_LEVEL(targ), 10);
@@ -2485,6 +2523,7 @@ if( !targ->binding && !vict->binded_by && ( number( 1, 5 ) >= 4 ) ) {
         print_log("BindAction: mob->fighting not mob->binded");
         return false;
         break;
+
     default:
         return false;
     }
@@ -2839,6 +2878,9 @@ bool possession_mob (char_data* targ, char_data *ch,
     case occurCombat:
         vict = FindChar(targ->fighting);
         break;
+
+    default:
+        return false;
     }
 
     if(!AWAKE(targ) || check_peaceful(targ, "") || !vict)
@@ -2907,6 +2949,9 @@ bool wild_undead(char_data* targ, char_data *ch,
     case occurCombat:
         vict = FindChar(targ->fighting);
         break;
+
+    default:
+        return false;
     }
 
     if(GET_MAX_LEVEL(targ) < 15)
@@ -3031,7 +3076,7 @@ bool bounty_hunter(char_data* targ, char_data* ch,
     {
         if(targ->hunt_info)	/* cancel any in progress track */
             ClearHunt(targ);
-        return 1;
+        return true;
     }
 
     if (!targ->hunt_info)		/* if we don't have a target */
@@ -3040,19 +3085,19 @@ bool bounty_hunter(char_data* targ, char_data* ch,
         level = 0;
 
         EACH_DESCRIPTOR(i) {
-            char_data*	ch = NULL;
+            char_data*	v = NULL;
 
             if(i->connected == CON_PLAYING &&
-                    (ch = FindChar(i->character)) &&
-                    IS_PC(ch) &&
-                    (ch->flags & (PLR_PKILLER | PLR_THIEF)) &&
-                    (GET_MAX_LEVEL(ch) <= my_lev)) {
-                SetHunting(targ, ch); /* try to set them hunting */
+                    (v = FindChar(i->character)) &&
+                    IS_PC(v) &&
+                    (v->flags & (PLR_PKILLER | PLR_THIEF)) &&
+                    (GET_MAX_LEVEL(v) <= my_lev)) {
+                SetHunting(targ, v); /* try to set them hunting */
                 if(targ->hunt_info) {
                     act("You go in search of $N",
-                        true, targ, NULL, ch, TO_CHAR);
+                        true, targ, NULL, v, TO_CHAR);
                     act("$n gets a determined look on his face",
-                        true, targ, NULL, ch, TO_ROOM);
+                        true, targ, NULL, v, TO_ROOM);
                     break;
                 }
 
@@ -3060,7 +3105,7 @@ bool bounty_hunter(char_data* targ, char_data* ch,
                 // hated, the smart mob proc will take care of the rest
                 if(can_do(targ, SPELL_ASTRAL_WALK, true) ||
                         can_do(targ, SPELL_NATURE_WALK, true))
-                    AddHated(targ, ch);
+                    AddHated(targ, v);
             }
 	} END;
 
@@ -3132,7 +3177,7 @@ bool liquid_proc(char_data* targ, char_data *ch,
         if(cmd != 15 && cmd != 166) // not look or examine
             return false;
 
-        if(targ != get_char_room_vis(ch, (char *) arg)) // not targeting pool
+        if(targ != get_char_room_vis(ch, (const char *) arg)) // not targeting pool
             return false;
 
         send_to_char("The pool seems almost alive as the murky liquid swirls about.\n\r", ch);
@@ -3200,7 +3245,7 @@ bool cocoon_proc(char_data* targ, char_data *ch,
         if(cmd != 15 && cmd != 166) // not look or examine
             return false;
 
-        if(targ != get_char_room_vis(ch, (char *) arg)) // not targeting pool
+        if(targ != get_char_room_vis(ch, (const char *) arg)) // not targeting pool
             return false;
 
         send_to_char(
@@ -3326,6 +3371,9 @@ bool sugar_plum(char_data* targ, char_data *ch,
         } else
             sp->interest &= ~interestIdle;
         break;
+
+    default:
+        return false;
     }
 
     return false;
@@ -3378,7 +3426,7 @@ bool pawn_owner (char_data* owner, char_data *ch,
         break;
 
     case 58:
-        only_argument((char *) arg, argm);
+        only_argument((const char *) arg, argm);
         if(!(*argm)) {
             snprintf(buf, sizeof(buf),  "%s What do you want to value??", GET_REAL_NAME(ch).c_str());
             do_tell(owner, buf, 19);
@@ -3424,7 +3472,7 @@ bool pawn_owner (char_data* owner, char_data *ch,
         break;
 
     case 57:
-        only_argument((char *) arg, argm);
+        only_argument((const char *) arg, argm);
 
         if(!(*argm)) {
             snprintf(buf, sizeof(buf),  "%s What do you want to pawn??", GET_REAL_NAME(ch).c_str());
@@ -3504,7 +3552,7 @@ bool caster_for_hire(char_data* targ, char_data *ch,
                     OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     spell_info*		info;
     int			cost;
-    char*		ptr = (char*) arg;
+    const char*		ptr = (const char*) arg;
     char		buf[256];
 
     /* make sure we're doing a buy, we don't do anything else */

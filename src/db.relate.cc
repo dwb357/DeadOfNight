@@ -1,9 +1,9 @@
 /*
  * Copr. 1994-2002 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:54 $
-*  $Revision: 1.68 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:55:50 $
+*  $Revision: 1.69 $
  */
 
 #include "system.h"
@@ -261,7 +261,7 @@ void char_from_room(char_data *ch) {
         i = &rp->lurkers;
 
     if((it = find(i->begin(), i->end(), ch->Ident())) == i->end()) {
-        print_log("char_from_room: char (%s) not in room #%d",
+        print_log("char_from_room: char (%s) not in room #%ld",
                   GET_NAME(ch).c_str(), ch->in_room);
         return;
     }
@@ -284,9 +284,9 @@ void char_from_room(char_data *ch) {
                 OccurToMob(tch, ch, occurLeft, 0, NULL);
 	} END;
 
-        OBJ_IN_GDLIST(obj, rp->contents) {
-            OccurToObj(obj, ch, occurLeft, 0, NULL);
-	} END;
+        OBJ_IN_GDLIST(obj2, rp->contents) {
+            OccurToObj(obj2, ch, occurLeft, 0, NULL);
+        } END;
 
         rp->mob_count--;
 
@@ -315,9 +315,9 @@ void char_from_room(char_data *ch) {
                 OccurToMob(tch, ch, occurHaveLeft, 0, NULL);
 	} END;
 
-        OBJ_IN_GDLIST(obj, rp->contents) {
-            OccurToObj(obj, ch, occurHaveLeft, 0, NULL);
-	} END;
+        OBJ_IN_GDLIST(obj2, rp->contents) {
+            OccurToObj(obj2, ch, occurHaveLeft, 0, NULL);
+        } END;
 
         OccurToMob(ch, NULL, occurHaveLeft, 0, NULL);
     } else
@@ -355,7 +355,7 @@ void char_to_room(char_data *ch, int room) {
     obj_data*	obj;
 
     if(ch->in_room != NOWHERE)
-        print_log("moving %s from %d to %d (this is bad :)",
+        print_log("moving %s from %ld to %d (this is bad :)",
                   GET_NAME(ch).c_str(), ch->in_room, room);
 
     rp = real_roomp(room);
@@ -391,8 +391,8 @@ void char_to_room(char_data *ch, int room) {
     } END;
 
     // notify any objects in the room
-    OBJ_IN_GDLIST(obj, rp->contents) {
-        OccurToObj(obj, ch, occurEnter, 0, NULL);
+    OBJ_IN_GDLIST(obj2, rp->contents) {
+        OccurToObj(obj2, ch, occurEnter, 0, NULL);
     } END;
 
     for(int i = 1 ; i < MAX_WEAR ; ++i) {

@@ -1,9 +1,9 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:15:00 $
-*  $Revision: 1.45 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 07:00:10 $
+*  $Revision: 1.46 $
 */
 #include "system.h"
 
@@ -109,7 +109,7 @@ bool womb(room_data* targ, char_data *ch,
         break;
 
     case occurHuh:
-        return womb_huh(ch, (char *) arg);
+        return womb_huh(ch, (const char *) arg);
         break;
 
     case occurLeft:
@@ -132,6 +132,10 @@ bool womb(room_data* targ, char_data *ch,
             womb_done(ch, (const char*) arg);
             return true;
         }
+        break;
+    
+    default:
+        return false;
     }
 
     return false;
@@ -181,10 +185,10 @@ void womb_fetuses(char_data* ch) {
         snprintbit((*it).second, state_names, buf, sizeof(buf));
 
         if(who)
-            print_ch(ch, "%-15.15s  %2d - %s\n\r",
+            print_ch(ch, "%-15.15s  %2ld - %s\n\r",
 		      GET_NAME(who).c_str(), (*it).second, buf);
         else
-            print_ch(ch, "#%-15ld  %2d - %s\n\r",
+            print_ch(ch, "#%-15ld  %2ld - %s\n\r",
                      (*it).first, (*it).second, buf);
     }
 }
@@ -339,7 +343,7 @@ void womb_done(char_data* ch, const char* cmd) {
 
         if(GET_EXP(ch) > 1)
             print_ch(ch,
-                     "You've been granted %d exp, go to your guild and gain\n\r", GET_EXP(ch));
+                     "You've been granted %ld exp, go to your guild and gain\n\r", GET_EXP(ch));
 
         SaveChar(NULL, ch, AUTO_RENT, true);
 

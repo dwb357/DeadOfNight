@@ -1,8 +1,13 @@
 
-/* $Id: mapwld.c,v 1.1 1998/06/26 16:51:26 dwb Exp $ */
+/* $Id: mapwld.c,v 1.2 2002/05/21 21:52:29 dwb Exp $ */
 
 /*
  * $Log: mapwld.c,v $
+ * Revision 1.2  2002/05/21 21:52:29  dwb
+ * Update utils for gcc3
+ * New makefile architecture puts make.config, make.rules at top level
+ * Move autorun.sh to utils, where it should've been to start with
+ *
  * Revision 1.1  1998/06/26 16:51:26  dwb
  * add mapwld
  *
@@ -188,8 +193,8 @@ readworld (char *filename)
   done_flag = 0;
   vmin = vmax = -1;
   count = 0;
-  rooms = calloc (size_rooms, sizeof (roomdata));
-  trans_table = (int *) calloc (size_rooms, sizeof (int));
+  rooms = calloc ((unsigned int) size_rooms, sizeof (roomdata));
+  trans_table = (int *) calloc ((unsigned int) size_rooms, sizeof (int));
   if ((infile = fopen (filename, "r")) == NULL)
     return 1;
 

@@ -4,9 +4,9 @@
 /*
  * Copr. 1995 David W. Berry -- All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:02:20 $
+*  $Revision: 1.9 $
  */
 
 #include "db.h"
@@ -34,9 +34,9 @@ private:
 
 class mobile_event : public event_t {
 public:
-    mobile_event(char_data* mob, const char* type)
-            : event_t("%s: %s", type, GET_NAME(mob).c_str()) {
-        m_mob = mob->Ident();
+    mobile_event(char_data* mob_in, const char* type)
+            : event_t("%s: %s", type, GET_NAME(mob_in).c_str()) {
+        m_mob = mob_in->Ident();
     }
 
     char_data*	mob() const	{

@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2002/10/21 22:05:38 $
-*  $Revision: 1.88 $
+*  $Author: smith $
+*  $Date: 2002/11/09 05:14:59 $
+*  $Revision: 1.89 $
 **************************************************************************/
 
 #include "system.h"
@@ -32,10 +32,6 @@
 #ifdef JAVA
 #include "mudjava.h"
 #endif
-
-MobOccurHandler		MobProcByName(const char* name);
-RoomOccurHandler	RoomProcByName(const char* name);
-ObjOccurHandler		ObjProcByName(const char* name);
 
 #define MAKE_PROC(x, i)	{ #x, x, i }
 

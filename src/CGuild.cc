@@ -2,8 +2,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/11/06 17:42:32 $
-*  $Revision: 1.44 $
+*  $Date: 2002/11/09 06:55:12 $
+*  $Revision: 1.45 $
 ************************************************************************* */
 
 #include "system.h"
@@ -198,14 +198,13 @@ CGuild::~CGuild(void) {
     RemoveGuild(this);
 }
 
-int CGuild::IsMember(char_data* ch) {
+bool CGuild::IsMember(char_data* ch) {
     return ((ch->guild == number) ||
             (IS_IMMORTAL(ch) && Sponsor() == ch->name) || ch->guild < 0);
 }
 
-int CGuild::Join(char_data* ch) {
+void CGuild::Join(char_data* ch) {
     ch->guild = number;
-    return 0;
 }
 
 int CGuild::Level(char_data* ch) {
@@ -218,7 +217,7 @@ int CGuild::Level(char_data* ch) {
     return 0;
 }
 
-int CGuild::DoCommand(char_data* ch, const char* argument, int cmd) {
+void CGuild::DoCommand(char_data* ch, const char* argument, int cmd) {
     char		buf[MAX_STRING_LENGTH];
 
     argument = one_argument(argument, buf);
@@ -233,8 +232,6 @@ int CGuild::DoCommand(char_data* ch, const char* argument, int cmd) {
         DoLevel(ch, argument);
     else
         send_to_char("Invalid subcommand\n\r", ch);
-
-    return 0;
 }
 
 void CGuild::DoEnlist(char_data* ch, const char* argument) {

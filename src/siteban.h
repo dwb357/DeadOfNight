@@ -5,12 +5,11 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *
-*  $Author: smith $
-*  $Date: 2002/05/24 14:58:20 $
-*  $Revision: 1.10.10.1 $
+*  $Author: dwb $
+*  $Date: 2002/06/12 08:32:13 $
+*  $Revision: 1.11 $
 ************************************************************************* */
 
-void do_siteban(char_data *ch, const char *argument, int cmd);
 void add_ban(bool allow, const char* site, const char* name, int trust, const char* comment);
 
 void boot_bans(void);

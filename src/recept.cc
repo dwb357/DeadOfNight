@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/11/09 05:14:57 $
-*  $Revision: 1.83 $
+*  $Author: dwb $
+*  $Date: 2002/11/09 06:58:13 $
+*  $Revision: 1.84 $
 */
 
 #include "system.h"
@@ -39,20 +39,6 @@
 #include "utils.h"
 #include "periodic.h"
 #include "CGuild.h"
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-#ifndef HPUX
-    time_t time(time_t*);
-#endif
-
-    char* crypt(const char*, const char*);
-
-#ifdef __cplusplus
-}
-#endif
 
 /*
  * auto and default rent rates
@@ -429,7 +415,7 @@ public:
         drop_unrented(ch);
 
         print_see_log(ch,
-                      "rent: %s: house: offer: %d  gold: %ld  room: %d",
+                      "rent: %s: house: offer: %ld  gold: %ld  room: %ld",
                       GET_REAL_NAME(ch).c_str(), ch->rent_cost,
                       GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
                       ch->in_room);
@@ -442,7 +428,7 @@ public:
 protected:
     void usage(room_data* rp) const {
         print_log(
-            "room %d: usage: house [-norent] [-normal=<rate>] [-limited=<rate>] <owner>",
+            "room %ld: usage: house [-norent] [-normal=<rate>] [-limited=<rate>] <owner>",
             rp->number);
     }
 };
@@ -473,7 +459,7 @@ public:
         mRecept = recept->Ident();
     }
 
-    virtual void process(int pulse) {
+    virtual void process(int pulse_in) {
         char_data*	ch = FindChar(mRecept);
         if(!ch) {
             delete this;
@@ -664,7 +650,7 @@ public:
             drop_unrented(ch);
 
             print_see_log(ch,
-                          "rent: %s: receptionist: offer: %d  gold: %ld  room: %d",
+                          "rent: %s: receptionist: offer: %ld  gold: %ld  room: %ld",
                           GET_REAL_NAME(ch).c_str(), ch->rent_cost,
                           GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
                           ch->in_room);
@@ -725,7 +711,7 @@ public:
             drop_unrented(ch);
 
             print_see_log(ch,
-                          "rent: %s: checkout: offer: %d  gold: %ld  room: %d",
+                          "rent: %s: checkout: offer: %ld  gold: %ld  room: %ld",
                           GET_REAL_NAME(ch).c_str(), ch->rent_cost,
                           GET_GOLD(ch) + (PLUNDER_BANK ? GET_BANK(ch) : 0),
                           ch->in_room);
