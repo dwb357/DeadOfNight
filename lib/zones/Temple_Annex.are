@@ -1,10 +1,10 @@
 #ROOMS
 #1040
 Hallway~
-  This is a hallway inside the Temple of Midgaard.  A wooden door
-to the east leads back out to the palace road, while the hallway
-continues to the north.  To the north, down the corridor a ways, you
-see a couple of doors and a large mural. 
+  This is a hallway inside the Temple of Pangaea.  A wooden door to the
+east leads back out to the palace road, while the hallway continues to
+the north.  To the north, down the corridor a ways, you see a couple of
+doors and a large mural. 
 ~
 1 8 0
 D0
@@ -19,7 +19,7 @@ D1
 S
 #1041
 Hallway~
-  You are in the middle of a hallway in the Temple of Midgaard.  To the
+  You are in the middle of a hallway in the Temple of Pangaea.  To the
 south the hallway ends, with a door to the east.  To the north, the
 hallway continues.  To the west there is a door. 
 ~
