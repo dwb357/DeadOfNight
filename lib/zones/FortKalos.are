@@ -415,6 +415,7 @@ X 0 401 7155
 O 0 401 99 7155		# PC Board
 M 0 7151 1 7157		# Lars the Receptionist
 M 0 7152 1 7154		# Ulrich the Bartender
+X 0 404 7159
 O 0 404 99 7159		# imm-pc board 
 S
 #SHOPS
