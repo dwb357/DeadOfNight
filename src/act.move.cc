@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/08/15 19:25:33 $
-*  $Revision: 1.44 $
+*  $Date: 1998/08/23 08:36:23 $
+*  $Revision: 1.45 $
  ************************************************************************* */
 
 #include "config.h"
@@ -156,6 +156,9 @@ int RawMove(struct char_data *ch, int dir)
     bool has_boat;
     struct room_data *from_here, *to_here;
     struct char_data* mount;
+
+    if(IS_SET(ch->mob_act, ACT_IMMOBILE))
+	return false;
 
     if (special(ch, dir+1, ""))	/* Check for special routines(North is 1)*/
 	return(FALSE);
@@ -434,7 +437,6 @@ void MoveGroup( struct char_data *ch, int dir)
 		    if (was_in == dude->in_room &&
 			GET_POS(dude) >= POSITION_STANDING &&
 			!dude->fighting &&
-			!IS_SET(dude->mob_act, ACT_IMMOBILE) &&
 			!IS_SET(dude->mob_act, ACT_TRAILING))
 		    {
 			hide_test(dude, 0);

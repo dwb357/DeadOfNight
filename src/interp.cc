@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/08/02 04:10:45 $
-*  $Revision: 1.74 $
+*  $Date: 1998/08/15 19:25:41 $
+*  $Revision: 1.75 $
 */
 
 #include "config.h"
@@ -223,6 +223,7 @@ void command_interpreter(struct char_data *ch, char *argument, int expand)
 	    send_to_char("Arglebargle, glop-glyf!?!\n\r", ch);
 	}
 	else if(ch->timers[CRAFT_TIMER] &&
+		IS_SET(ch->mob_act, ACT_CONCEN) &&
 		!IS_SET(cmd->minimum_position, whActing))
 	{
 	    send_to_char("One thing at a time kimosabe\n\r", ch);

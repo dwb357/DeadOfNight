@@ -24,8 +24,9 @@ craft_event::~craft_event(void)
     if(ch)
     {
 	ch->timers[CRAFT_TIMER] = 0;
-	REMOVE_BIT(ch->mob_act, ACT_INTERRUPTIBLE);
+	REMOVE_BIT(ch->mob_act, ACT_INTER);
 	REMOVE_BIT(ch->mob_act, ACT_IMMOBILE);
+	REMOVE_BIT(ch->mob_act, ACT_CONCEN);
     }
 }
 
@@ -96,7 +97,7 @@ void craft_event::requeue(void)
     
     WAIT_STATE(ch, m_stage->duration + 1);
     SET_BIT(ch->mob_act, ACT_IMMOBILE);
-    SET_BIT(ch->mob_act, ACT_INTERRUPTIBLE);
+    SET_BIT(ch->mob_act, ACT_INTER);
 
     queue(next_pulse(m_stage->duration), TRUE);
 }
