@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1997/07/26 04:26:05 $
-*  $Revision: 1.32 $
+*  $Date: 1997/07/31 03:58:16 $
+*  $Revision: 1.33 $
 */
 #include "config.h"
 
@@ -35,6 +35,7 @@
 #include "util_mem.h"
 #include "craft.h"
 #include "vnum.h"
+#include "spelltab.h"
 
 /*** ranger skills ***/ 
  
@@ -298,25 +299,23 @@ void do_fire(struct char_data *ch, char *argument, int cmd)
 int stun_event(AffectTimer* timer, int now)
 {
     struct affected_type* aff = timer->affect;
-    struct char_data *t;
     struct char_data*	caster = FindChar(aff->caster);
+    char_data*		t = aff->holder;
     
     if(!caster ||
        NewSkillSave(caster, aff->holder, aff->type,
 		    aff->save_bonus, IMM_HOLD))
     {
 	struct char_data* opp;
-	
+
 	send_to_char("You shake off your inaction.\n\r", aff->holder);
 	act("$n shakes $s head and looks around furiously.",
-	    TRUE, aff->holder, NULL, NULL, TO_ROOM);
+	    TRUE, t, NULL, NULL, TO_ROOM);
 
-        t = aff->holder;
+        if ((opp = FindAnAttacker(t)) != 0)
+            set_fighting(t, opp);
 
-        if ((opp = FindAnAttacker(aff->holder)) != 0)
-            set_fighting(aff->holder, opp);
-
-        affect_remove(aff->holder, aff);
+        affect_remove(t, aff);
 
 	update_pos(t);
     }
@@ -324,7 +323,7 @@ int stun_event(AffectTimer* timer, int now)
     {
 	aff->save_bonus++;
 	event_queue_pulse(aff->timer,
-			  next_combat(aff->holder),
+			  next_pulse(next_combat(t)),
 			  (event_func) stun_event,
 			  NULL);
     }
@@ -338,6 +337,7 @@ void stun_opponent(struct char_data* ch,
 		   int bonus)
 {
     struct affected_type *af;
+    char buf[256];
 
     /* if already paralyzed, ignore all this */
     if(IS_SET(victim->affected_by, AFF_PARALYSIS))
@@ -357,11 +357,14 @@ void stun_opponent(struct char_data* ch,
 		    0, 0, FALSE, FALSE, FALSE,
 		    NULL, (event_func) stun_event);
 
+    sprintf(buf, "stun: ch(%s) skill(%s)",
+	    GET_NAME(ch), spell_name(af->type));
+
     event_cancel(af->timer, false);
     event_queue_pulse(af->timer,
-		      next_combat(victim),
+		      next_pulse(next_combat(victim)),
 		      (event_func) stun_event,
-		      NULL);
+		      buf);
 }
 
 void do_camouflage(struct char_data *ch, char *argument, int cmd)
