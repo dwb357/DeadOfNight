@@ -153,7 +153,7 @@ Cassandra~
 Cassandra stands proudly over her selection.
 ~
 You see a happy weather-worn face whose lines suggest many years on the
-open sea. It is only through years of fishing that she is able to
+open sea.  It is only through years of fishing that she is able to
 withstand the smell that permeates the air.
 ~
 3 0 0 A 1
@@ -670,7 +670,7 @@ Fountain
 #1553
 scimitar~
 a scimitar~
-a scimitar lies here.
+A scimitar lies here.
 ~
 ~
 5 0 8193 65
@@ -706,7 +706,7 @@ A splinted shield lies here.
 #1557
 herring salted~
 a salted herring~
-a salted herring lies here.
+A salted herring lies here.
 ~
 ~
 19 0 1 0
@@ -717,7 +717,7 @@ L
 #1558
 muscle~
 a muscle~
-a muscle lies here.
+A muscle lies here.
 ~
 ~
 19 0 1 0
@@ -728,7 +728,7 @@ L
 #1559
 liquor glass blue oasis~
 a blue glass~
-a glass of blue alcohol rests here.
+A glass of blue alcohol rests here.
 ~
 ~
 17 0 1 0
@@ -739,7 +739,7 @@ L
 #1560
 wine glass~
 a glass~
-a glass rests here.
+A glass rests here.
 ~
 ~
 17 0 1 0
@@ -750,7 +750,7 @@ L
 #1561
 bottle grog~
 a bottle~
-a bottle lies here.
+A bottle lies here.
 ~
 ~
 17 0 1 0
@@ -761,7 +761,7 @@ L
 #1562
 fountain pen~
 a fountain pen~
-a fountain pen lies here.
+A fountain pen lies here.
 ~
 ~
 5 2 1 0
@@ -770,7 +770,7 @@ a fountain pen lies here.
 #1563
 sledge hammer~
 a sledge hammer~
-a sledge hammer lies here.
+A sledge hammer lies here.
 ~
 ~
 5 0 8193 73
@@ -779,7 +779,7 @@ a sledge hammer lies here.
 #1564
 chessboard~
 a chessboard~
-a heavy marble chessboard lies here.
+A heavy marble chessboard lies here.
 ~
 ~
 5 0 8193 0
@@ -821,10 +821,10 @@ A
 #ROOMS
 #1600
 The Entrance to the Dancing Daemon Inn~
-  You find yourself in an entrance foyer to the Dancing Daemon
-Inn. Chrome plated stairs spiral up to the reception area.  To the
-south you hear the sounds of merriment and drinking and from the west
-you hear the bustling activity of New Thalos. 
+  You find yourself in an entrance foyer to the Dancing Daemon Inn. 
+Chrome plated stairs spiral up to the reception area.  To the south you
+hear the sounds of merriment and drinking and from the west you hear the
+bustling activity of New Thalos. 
 ~
 26 524296 0
 D2
@@ -845,12 +845,12 @@ The spiral stairs lead up to the reception area.
 S
 #1601
 The Reception Area~
-  You are now standing in the reception of New Thalos.  A huge
-mahogany desk is here along with two sofas and a coffee table covered
-in magazines.  The plush carpeting under your feet is a nice change
-from the rugged paths you are used to traveling.  A chrome stairway
-spirals downstairs to the tavern of the Dancing Daemon Inn, and your
-future adventures in New Thalos. 
+  You are now standing in the reception of New Thalos.  A huge mahogany
+desk is here along with two sofas and a coffee table covered in
+magazines.  The plush carpeting under your feet is a nice change from the
+rugged paths you are used to traveling.  A chrome stairway spirals
+downstairs to the tavern of the Dancing Daemon Inn, and your future
+adventures in New Thalos. 
 ~
 26 524412 0
 D5
@@ -859,20 +859,20 @@ The stairs lead down to the Daemon.
 ~
 0 -1 1600
 E
-1.picture~
-You see a picture of Felix here, standing before the arena.
-He seems to be doing a body count.
+picture~
+  You see a picture of Felix here, standing before the arena.  He seems
+to be doing a body count.
 ~
 S
 #1602
 The Dancing Daemon Inn~
-  A huge circling wet-bar takes up most of the east end of the
-Daemon. An old mage reclines against the mirror behind the bar
-absentmindedly pouring several drinks at once with his refined
-telekinesis.  The Lokettes, a local band, are playing their usual
-gig on the stage.  The large booths along the all are filled with
-people drinking and having a grand time.  You feel like partying here.
-The only obvious exit is to the north. 
+  A huge circling wet-bar takes up most of the east end of the Daemon. 
+An old mage reclines against the mirror behind the bar absentmindedly
+pouring several drinks at once with his refined telekinesis.  The
+Lokettes, a local band, are playing their usual gig on the stage.  The
+large booths along the wall are filled with people drinking and having a
+grand time.  You feel like partying here.  The only obvious exit is to
+the north. 
 ~
 26 524296 0
 D0
@@ -882,16 +882,16 @@ You see the entrance to the Daemon.
 0 -1 1600
 E
 bar~
-The bar looks slightly out of place and you can only assume the powerful
-magic of the bartender allows it to revolve.
+  The bar looks slightly out of place and you can only assume the
+powerful magic of the bartender allows it to revolve.
 ~
 S
 #1603
 The Medina~
-  You stand on the Medina, on the larger open areas in New
-Thalos. People walk to and fro carrying on their day to day business.
-The Common Square of the people opens up to the south and the Medina
-continues north. 
+  You stand on the Medina, on the larger open areas in New Thalos. 
+People walk to and fro carrying on their day to day business.  The Common
+Square of the people opens up to the south and the Medina continues
+north. 
 ~
 26 524288 1
 D0
@@ -907,11 +907,10 @@ You see the Common square.
 S
 #1604
 The Medina~
-  You are walking along a wide open expanse of road connecting the
-market square to the common square.  Panhandlers, beggars, and other
-such riff- raff wander about hoping to catch those few who with open
-hearts.  The medina continues to the south and the market spreads
-out to the north. 
+  You are walking along a wide open expanse of road connecting the market
+square to the common square.  Panhandlers, beggars, and other such riff-
+raff wander about hoping to catch those few who with open hearts.  The
+medina continues to the south and the market spreads out to the north. 
 ~
 26 524288 1
 D0
@@ -927,11 +926,11 @@ You see the medina.
 S
 #1605
 The Southern Market Square~
-  The large square of markets fills your vision.  Strange sights
-and sounds, those known only to the New Thalos market, barrage your
-senses.  The only hope of making any sense of what's going on here
-is to wander around.  The Market continues north, west, and east,
-with the Medina trailing off south. 
+  The large square of markets fills your vision.  Strange sights and
+sounds, those known only to the New Thalos market, barrage your senses. 
+The only hope of making any sense of what's going on here is to wander
+around.  The Market continues north, west, and east, with the Medina
+trailing off south. 
 ~
 26 524288 1
 D0
@@ -953,9 +952,9 @@ D3
 S
 #1606
 The Center of Market Square~
-  You are standing on the Center of Market Square, the famous square
-of New Thalos.  A large, peculiar looking statue is standing in the
-middle of the square.  The square extends in every direction. 
+  You are standing on the Center of Market Square, the famous square of
+New Thalos.  A large, peculiar looking statue is standing in the middle
+of the square.  The square extends in every direction. 
 ~
 26 524288 0
 D0
@@ -976,17 +975,17 @@ D3
 0 -1 1609
 E
 statue~
-Before you is a statue of the Mighty Beholder!
-A great beast with multiple eyes and wicked... wicked... um.... eyes...
-The Mighty Beholder is in Excellent condition.
+  Before you is a statue of the Mighty Beholder!  A great beast with
+multiple eyes and wicked... wicked... um... eyes...
+  The Mighty Beholder is in Excellent condition.
 ~
 S
 #1607
 The Southeastern Market Square~
-  In this corner of the market some of the largest warriors in the
-land tower over you.  It's easy to understand why they hangout here
-once you notice the weapon shop and the armory close by.  Perhaps you
-might stop in and take a look at the wares these shops have to offer. 
+  In this corner of the market some of the largest warriors in the land
+tower over you.  It's easy to understand why they hang out here once you
+notice the weapon shop and the armory close by.  Perhaps you might stop
+in and take a look at the wares these shops have to offer. 
 ~
 26 524288 1
 D0
@@ -1009,7 +1008,7 @@ S
 #1608
 The Southwestern Market Square~
   This area of the market seems relatively quiet, save the high pitch
-banter of the shopkeepers attempting to lure you into their stores.
+banter of the shopkeepers attempting to lure you into their stores. 
 South you see the bread stand and west is the entrance to the general
 store. The market's sprawl continues east and north of here. 
 ~
@@ -1035,11 +1034,11 @@ You see the general store.
 S
 #1609
 The Western Market Square~
-  This area of the square seems a bit more subdued than the rest.
-You notice that most of the outland adventurers mill around the
-southern end of the market, while the townfolk seem to keep their
-business in the northern end.  West Main street begins here and heads
-for the gate, the market's expanse fills the other directions. 
+  This area of the square seems a bit more subdued than the rest.  You
+notice that most of the outland adventurers mill around the southern end
+of the market, while the townfolk seem to keep their business in the
+northern end.  West Main street begins here and heads for the gate, the
+market's expanse fills the other directions. 
 ~
 26 524288 1
 D0
@@ -1106,9 +1105,9 @@ D2
 S
 #1612
 The Southern Bridge~
-  Walking over the bridge you see the rushing waters of the Ishtar
-River.  To the south you see the Southern Gate of New Thalos and the
-Common Square stretches out to the north 
+  Walking over the bridge you see the rushing waters of the Ishtar River.
+To the south you see the Southern Gate of New Thalos and the Common
+Square stretches out to the north 
 ~
 26 524288 1
 D0
@@ -1169,9 +1168,9 @@ D3
 S
 #1615
 The Northern Market Square~
-  You stand in one of the most heavily used parts of town.  To the
-north lies the Palace of New Thalos and the Casbah, east west and
-south of here the busy market thrives with life. 
+  You stand in one of the most heavily used parts of town.  To the north
+lies the Palace of New Thalos and the Casbah, east, west and south of
+here the busy market thrives with life. 
 ~
 26 524288 1
 D0
@@ -1193,11 +1192,11 @@ D3
 S
 #1616
 The Northeastern Market Square~
-  Pandemonium.  Chaos.  Madness.  A few other choice words come to
-mind as you gaze into this corner of the market.  The vegetable stand
-seems quiet enough so you have to assume the noise comes from the
-Butchery. You have to think for a while before you muster the will
-to enter this shop.  The market continues to the south and west. 
+  Pandemonium.  Chaos.  Madness.  A few other choice words come to mind
+as you gaze into this corner of the market.  The vegetable stand seems
+quiet enough so you have to assume the noise comes from the Butchery. 
+You have to think for a while before you muster the will to enter this
+shop.  The market continues to the south and west. 
 ~
 26 524288 1
 D0
@@ -1219,10 +1218,10 @@ D3
 S
 #1617
 The Eastern Market Square~
-  You stand in the market of New Thalos, the gem of the desert.
-The market is the hub of the city, all trade and commerce of any
-significance is carried on here.  The market spreads out in all
-directions save east, here Main Street heads for the eastern gate. 
+  You stand in the market of New Thalos, the gem of the desert.  The
+market is the hub of the city, all trade and commerce of any significance
+is carried on here.  The market spreads out in all directions save east,
+here Main Street heads for the eastern gate. 
 ~
 26 524288 1
 D0
@@ -1244,9 +1243,9 @@ D3
 S
 #1618
 Sultan's Walk~
-  This cobblestone road aides your journey through town.  Traveling
-north will take you by the palace and the Dancing Daemon Inn, and
-south will put you on the market square. 
+  This cobblestone road aides your journey through town.  Traveling north
+will take you by the palace and the Dancing Daemon Inn, and south will
+put you on the market square. 
 ~
 26 524288 0
 D0
@@ -1260,11 +1259,11 @@ D2
 S
 #1619
 Sultan's Walk~
-  This part of the road travels between one of the sturdy walls of
-the Palace and the Dancing Daemon.  To the east you peer through a
-small window into the Daemon, seeing many people dancing and drinking.
-After you tend to your other chores you plan on visiting the Daemon.
-The walk continues north and south from here. 
+  This part of the road travels between one of the sturdy walls of the
+Palace and the Dancing Daemon.  To the east you peer through a small
+window into the Daemon, seeing many people dancing and drinking.  After
+you tend to your other chores you plan on visiting the Daemon.  The walk
+continues north and south from here. 
 ~
 26 524288 1
 D0
@@ -1278,12 +1277,11 @@ D2
 S
 #1620
 Sultan's Walk~
-  The road here between the palace and the Dancing Daemon Inn seems
-well worn by the travel of horses, carts, and leather boots.  From the
-west you hear the faint sound of trumpets announcing the arrival of
-some duke or duchess to the palace.  Safe haven awaits you to the
-east in the halls of the Daemon, and Sultan's Walk continues north
-and south. 
+  The road here between the palace and the Dancing Daemon Inn seems well
+worn by the travel of horses, carts, and leather boots.  From the west
+you hear the faint sound of trumpets announcing the arrival of some duke
+or duchess to the palace.  Safe haven awaits you to the east in the halls
+of the Daemon, and Sultan's Walk continues north and south. 
 ~
 26 524288 1
 D0
@@ -1305,8 +1303,8 @@ D3
 S
 #1621
 Sultan's Walk~
-  The main road north from the square continues here, surrounded by
-the walls of the palace and the Boar.  To the north you see the heavily
+  The main road north from the square continues here, surrounded by the
+walls of the palace and the Boar.  To the north you see the heavily
 guarded gate and can make out faint sounds of trade to the south. 
 ~
 26 524288 1
@@ -1347,11 +1345,11 @@ D3
 S
 #1623
 Inside the West Gate of New Thalos~
-  Two large stone towers embedded in the wall loom over you. The massive
+  Two large stone towers embedded in the wall loom over you.  The massive
 iron gate, emblazoned with the crest of New Thalos, swings easily on four
 ornately crafted hinges.  It is obvious the makers of this city spared no
 expense in protecting their home.  Main street heads towards the market
-eastward and the wilderness beckons from the west. To the south lies the
+eastward and the wilderness beckons from the west.  To the south lies the
 entrance the warriors guild. 
 ~
 26 524288 1
@@ -1370,10 +1368,9 @@ gate~
 S
 #1624
 West Main Street~
-  This is the main road traveling though the city.  To the south you
-hear the hammering of the repair shop and to the north is the grassy
-field known as the temple square.  Main street continues east and
-west. 
+  This is the main road traveling though the city.  To the south you hear
+the hammering of the repair shop and to the north is the grassy field
+known as the temple square.  Main street continues east and west. 
 ~
 26 524288 1
 D0
@@ -1395,9 +1392,8 @@ D3
 S
 #1625
 West Main Street~
-  The road here branches off north and south into two alleys behind
-the stores of the market.  The main street continues east and west
-from here.
+  The road here branches off north and south into two alleys behind the
+stores of the market.  The main street continues east and west from here.
 ~
 26 524288 1
 D0
@@ -1419,10 +1415,10 @@ D3
 S
 #1626
 West Main Street~
-  You are strolling on the street between the bank and general
-store. To the West you hear a roadcrew at work and to the East, the
-sounds of commerce taking place.  The air is filled with the smell
-of gold and riches.  On the wall of the store is a poster. 
+  You are strolling on the street between the bank and general store.  To
+the west you hear a roadcrew at work and to the east, the sounds of
+commerce taking place.  The air is filled with the smell of gold and
+riches.  On the wall of the store is a poster. 
 ~
 26 524288 1
 D1
@@ -1435,17 +1431,16 @@ D3
 0 -1 1625
 E
 poster~
-A wealthy man in red robes is smiling at you.  The caption reads:
+  A wealthy man in red robes is smiling at you.  The caption reads:
 
 THE SULTAN REMINDS YOU TO PAY YOUR TAXES!
-
 ~
 S
 #1627
 East Main Street~
-  Here on East Main, you smell the odor of freshly slaughtered meat
-and, hear the pounding of new metal from the armory.  The Square is
-to the west and a junction is to the East. 
+  Here on East Main, you smell the odor of freshly slaughtered meat and,
+hear the pounding of new metal from the armory.  The Square is to the
+west and a junction is to the East. 
 ~
 26 524288 1
 D1
@@ -1459,10 +1454,9 @@ D3
 S
 #1628
 East Main Street~
-  You are on East Main Street.  To the North is the beginning of
-Guildsman Row.  To the South is a dark alley.  The road also continues
-to the East.  There is a small sign on a wire hanging across the
-junction. 
+  You are on East Main Street.  To the north is the beginning of
+Guildsman Row.  To the south is a dark alley.  The road also continues to
+the east.  There is a small sign on a wire hanging across the junction. 
 ~
 26 524288 1
 D0
@@ -1483,20 +1477,19 @@ D3
 0 -1 1627
 E
 sign~
-NO LOITERING!
+                               NO LOITERING!
 
-(by order of the Sultan of New Thalos)
+                   (by order of the Sultan of New Thalos)
 ~
 S
 #1629
 East Main Street~
   As you walk by the mercenary guild a cold chill causes you to shiver
-uncontrollably.  You see some shady looking characters lurking about
-the entrance to this house of 'helpful' people.  Perhaps curiosity
-gets the best of you, but you wonder what could be going on inside.
-To the north you see the open doors of the apothecary shop where one
-may buy many magical libations.  Main Street continues east and west
-from here. 
+uncontrollably.  You see some shady looking characters lurking about the
+entrance to this house of "helpful" people.  Perhaps curiosity gets the
+best of you, but you wonder what could be going on inside.  To the north
+you see the open doors of the apothecary shop where one may buy many
+magical libations.  Main Street continues east and west from here. 
 ~
 26 524288 1
 D0
@@ -1538,11 +1531,11 @@ D3
 S
 #1631
 Inside the Eastern Gate of New Thalos~
-  Two large stone towers embedded in the wall loom over you. The massive
+  Two large stone towers embedded in the wall loom over you.  The massive
 iron gate, emblazoned with the crest of New Thalos, swings easily on four
 ornately crafted hinges.  It is obvious the makers of this city spared no
 expense in protecting their home.  Main street heads towards the market
-westward and the wilderness beckons from the east. To the north lies the
+westward and the wilderness beckons from the east.  To the north lies the
 entrance to the mages guild. 
 ~
 26 524288 1
@@ -1561,9 +1554,9 @@ D3
 S
 #1632
 Cassandra's Catch of the Day~
-  Nothing in your life has prepared you for the odor which fills
-your lungs.  Not wanting to offend the beautiful shopkeeper you hold
-your tongue and quietly look over her selection. 
+  Nothing in your life has prepared you for the odor which fills your
+lungs.  Not wanting to offend the beautiful shopkeeper you hold your
+tongue and quietly look over her selection. 
 ~
 26 524344 0
 D2
@@ -1573,10 +1566,10 @@ D2
 S
 #1633
 West Ishtar Drive~
-  This is the warehouse district of New Thalos.  Strong men walk back
-and forth from the docks to the warehouse carrying large crates loading
-and unloading the boats as they sail down the river.  To the north
-is one of the entrances of the warehouse and West Ishtar leads east. 
+  This is the warehouse district of New Thalos.  Strong men walk back and
+forth from the docks to the warehouse carrying large crates loading and
+unloading the boats as they sail down the river.  To the north is one of
+the entrances of the warehouse and West Ishtar leads east. 
 ~
 26 524288 1
 D0
@@ -1591,8 +1584,8 @@ S
 #1634
 West Ishtar Drive~
   A few men walk by almost pushing you out of the way as they go about
-their business of loading and unloading the boats.  An entrance to
-the huge warehouses of New Thalos is to the north and the Ishtar River
+their business of loading and unloading the boats.  An entrance to the
+huge warehouses of New Thalos is to the north and the Ishtar River
 quietly flows by to the south.  Ishtar Drive continues east and west. 
 ~
 26 524288 1
@@ -1611,11 +1604,11 @@ D3
 S
 #1635
 West Ishtar Drive~
-  The cobblestone road is moist here, the trail of water heading down
-to the boat ramp.  Catching your balance as you start to slide on the
-slick pavement you grab on to the handrail someone has conveniently
-placed here.  To the north is the Shipwright and Ishtar Drive continues
-east and west. 
+  The cobblestone road is moist here, the trail of water heading down to
+the boat ramp.  Catching your balance as you start to slide on the slick
+pavement you grab on to the handrail someone has conveniently placed
+here.  To the north is the Shipwright and Ishtar Drive continues east and
+west. 
 ~
 26 524288 1
 D0
@@ -1638,9 +1631,9 @@ S
 #1636
 West Ishtar Drive~
   A cool breeze blows up off the river chilling the sweat otherwise
-present on you skin.  Orders and sometimes curses can be heard from
-the west in the direction of the warehouses.  The common square opens
-up to the east and Ishtar Drive continues west. 
+present on you skin.  Orders and sometimes curses can be heard from the
+west in the direction of the warehouses.  The common square opens up to
+the east and Ishtar Drive continues west. 
 ~
 26 524288 1
 D1
@@ -1654,11 +1647,11 @@ D3
 S
 #1637
 East Ishtar Drive~
-  Loud hammering and the sound of red hot iron cooling in water
-reaches your ears as you stand in front of the blacksmith.  A small
-boy runs up to you with big eyes and as you return his gaze runs off
-down the road. The common square can be seen to the west and Ishtar
-Drive continues to the east. 
+  Loud hammering and the sound of red hot iron cooling in water reaches
+your ears as you stand in front of the blacksmith.  A small boy runs up
+to you with big eyes and as you return his gaze runs off down the road.
+The common square can be seen to the west and Ishtar Drive continues to
+the east. 
 ~
 26 524288 1
 D0
@@ -1676,9 +1669,9 @@ D3
 S
 #1638
 East Ishtar Drive~
-  The wide road bordering the south of town continues to the east
-west here, bordered only by the hay-loft to the north and the Ishtar
-River to the south. 
+  The wide road bordering the south of town continues to the east west
+here, bordered only by the hayloft to the north and the Ishtar River to
+the south. 
 ~
 26 524288 1
 D1
@@ -1692,10 +1685,10 @@ D3
 S
 #1639
 East Ishtar Drive~
-  Small clumps of hay strewn about the ground alerts you to the
-fact that you have reached the stables.  Arabian stallions as well
-as many other fine breeds of horses can be purchased for a price.
-Ishtar road continues east and west. 
+  Small clumps of hay strewn about the ground alerts you to the fact that
+you have reached the stables.  Arabian stallions as well as many other
+fine breeds of horses can be purchased for a price.  Ishtar road
+continues east and west. 
 ~
 26 524288 1
 D0
@@ -1715,8 +1708,8 @@ S
 East Ishtar Drive~
   Even in broad daylight, you can hardly see into the back alley that
 begins here and heads north.  Sounds of loud drunken folk and the
-occasional screaming cat emanate from the direction.  Luckily you
-have the choice of going east or west down the drive as well. 
+occasional screaming cat emanate from the direction.  Luckily you have
+the choice of going east or west down the drive as well. 
 ~
 26 524288 1
 D0
@@ -1735,11 +1728,11 @@ D3
 S
 #1641
 East Ishtar Drive~
-  Your highly acute sense of smell reports you have reached the
-entrance to the fish market.  Although renowned for it fresh catches
-and wide selection of aquaria delicacies you wonder how much longer
-you can endure the smell!  The Ishtar River flows alongside to the
-south with the drive running along side it east to west. 
+  Your highly acute sense of smell reports you have reached the entrance
+to the fish market.  Although renowned for its fresh catches and wide
+selection of marine delicacies you wonder how much longer you can endure
+the smell!  The Ishtar River flows alongside to the south with the drive
+running along side it east to west. 
 ~
 26 524288 0
 D0
@@ -1757,10 +1750,10 @@ D3
 S
 #1642
 East Ishtar Drive~
-  The sound of squawking gulls and the smell of rotting fish gives
-you a hint of your location.  The Ishtar River flows south of you, but
-looks crystal clear, so it cannot be the source of this putrid smell.
-Looking north you notice a small sign hanging over the dump. 
+  The sound of squawking gulls and the smell of rotting fish gives you a
+hint of your location.  The Ishtar River flows south of you, but looks
+crystal clear, so it cannot be the source of this putrid smell.  Looking
+north you notice a small sign hanging over the dump. 
 ~
 26 524288 1
 D0
@@ -1773,21 +1766,19 @@ D3
 0 -1 1641
 E
 sign~
-==========================================================================
+========================================================================= 
 
+                        THE DUMP OF NEW THALOS
 
-                                               THE DUMP OF NEW THALOS
-
-
-==========================================================================
+=========================================================================
 ~
 S
 #1643
 Boat Ramp~
-  This sloped slab of stone allows easy passage to and from the
-Ishtar. Boats are moored to the docks here awaiting their masters to
-return from the warehouses and the pubs.  The waters of the Ishtar
-lap at your feet to the south and Ishtar Drive is to the north. 
+  This sloped slab of stone allows easy passage to and from the Ishtar.
+Boats are moored to the docks here awaiting their masters to return from
+the warehouses and the pubs.  The waters of the Ishtar lap at your feet
+to the south and Ishtar Drive is to the north. 
 ~
 26 524288 1
 D0
@@ -1801,11 +1792,10 @@ D2
 S
 #1644
 West Casbah~
-  The air takes on a somber note as you stand before the entrance
-to the jailhouse of New Thalos.  Hopefully you won't ever see this
-structure from the inside.  The northwest tower stands here with a
-spiral staircase leading up.  The avenue ends here, only exiting to
-the east. 
+  The air takes on a somber note as you stand before the entrance to the
+jailhouse of New Thalos.  Hopefully you won't ever see this structure
+from the inside.  The northwest tower stands here with a spiral staircase
+leading up.  The avenue ends here, only exiting to the east. 
 ~
 26 524288 1
 D1
@@ -1823,12 +1813,11 @@ D4
 S
 #1645
 West Casbah~
-  You have almost reached the end of the avenue in this direction,
-the number of guards in this part of town is nearly doubled.  To the
-north the familiar city wall protects you from the wilderness.
-Looking south marble stairs rise towards the entrance of city hall
-surrounded by massive white pillars.  The avenue continues west and
-south from here. 
+  You have almost reached the end of the avenue in this direction, the
+number of guards in this part of town is nearly doubled.  To the north
+the familiar city wall protects you from the wilderness.  Looking south
+marble stairs rise towards the entrance of city hall surrounded by
+massive white pillars.  The avenue continues west and south from here. 
 ~
 26 524288 1
 D1
@@ -1846,10 +1835,10 @@ D3
 S
 #1646
 The Casbah~
-  The wall of the palace curves south from here, a darkened alley
-runs along it in that direction.  West of here you see the steps
-of the city hall and notice the increase in the number of guards.
-To the east the avenue continues. 
+  The wall of the palace curves south from here, a darkened alley runs
+along it in that direction.  West of here you see the steps of the city
+hall and notice the increase in the number of guards.  To the east the
+avenue continues. 
 ~
 26 524288 1
 D1
@@ -1867,10 +1856,9 @@ D3
 S
 #1647
 The Casbah~
-  As you travel down the road towards towards the city hall you look
-up at the guards walking along the wall keeping watch.  South of you
-stands the great walls of the palace and the avenue goes east and
-west. 
+  As you travel down the road towards towards the city hall you look up
+at the guards walking along the wall keeping watch.  South of you stands
+the great walls of the palace and the avenue goes east and west. 
 ~
 26 524288 1
 D1
@@ -1884,9 +1872,8 @@ D3
 S
 #1648
 The Casbah~
-  The cobblestone pavement runs along the north wall here.  South of
-you stand the great walls of the palace and the avenue goes east and
-west. 
+  The cobblestone pavement runs along the north wall here.  South of you
+stand the great walls of the palace and the avenue goes east and west. 
 ~
 26 524288 1
 D1
@@ -1900,10 +1887,10 @@ D3
 S
 #1649
 The Casbah~
-  The activity here is only slightly less than chaotic.  Young boys
-run to and fro with stern intent, and older gentleman swagger down
-the street towards the library.  To the west you can see the tall
-towers of the northern gate, and the avenue continues east. 
+  The activity here is only slightly less than chaotic.  Young boys run
+to and fro with stern intent, and older gentleman swagger down the street
+towards the library.  To the west you can see the tall towers of the
+northern gate, and the avenue continues east. 
 ~
 26 524288 1
 D1
@@ -1917,11 +1904,11 @@ D3
 S
 #1650
 The Casbah~
-  Walking along the cobblestone path you feel secure with the walls
-of the city towering over you.  You hear the scraping sounds of metal
-on stone and look up to see a large, strong guard looking out to the
-north. To the east lies the intersection on Guildsman's Row and the
-northern gate is a short walk to the west. 
+  Walking along the cobblestone path you feel secure with the walls of
+the city towering over you.  You hear the scraping sounds of metal on
+stone and look up to see a large, strong guard looking out to the north.
+To the east lies the intersection on Guildsmen's Row and the northern
+gate is a short walk to the west. 
 ~
 26 524288 1
 D1
@@ -1936,9 +1923,9 @@ S
 #1651
 The Casbah~
   The din of the guilds assaults your senses as you reach this
-intersection, the sound of hammering, the smell of tanned leather,
-and the smoke rising from the smithy all rush up to greet you.
-The avenue continues east and west form here and the row leads south. 
+intersection, the sound of hammering, the smell of tanned leather, and
+the smoke rising from the smithy all rush up to greet you.  The avenue
+continues east and west form here and the row leads south. 
 ~
 26 524288 1
 D1
@@ -1957,8 +1944,8 @@ S
 #1652
 The Casbah~
   You walk between the solid stone wall of the city and that of the
-Mason's guild.  Young children on their nanny's walk around enjoying
-the safety of the city.  The avenue runs east and west from here. 
+Mason's guild.  Young children and their nannies walk around enjoying the
+safety of the city.  The avenue runs east and west from here. 
 ~
 26 524288 1
 D1
@@ -1972,12 +1959,12 @@ D3
 S
 #1653
 The Casbah~
-  You have almost reached the end of the avenue in this
-direction. Walking towards the north-east corner of the city you notice
-the population density here is much less then the rest of the town.
-A few old men hobbling on canes and young men intent on studies are
-the only travelers of the path to the library on a regular basis.
-The avenue continues east and west from here 
+  You have almost reached the end of the avenue in this direction.
+Walking towards the north-east corner of the city you notice the
+population density here is much less then the rest of the town.  A few
+old men hobbling on canes and young men intent on studies are the only
+travelers of the path to the library on a regular basis.  The avenue
+continues east and west from here 
 ~
 26 524288 1
 D1
@@ -1992,9 +1979,9 @@ S
 #1654
 The Casbah~
   The avenue ends here, turning south to become Kali Row.  Traveling in
-that direction will take you to the library and the grand dance hall
-of the city.  The Northeast Tower of the wall is accessible here up
-a spiral staircase. 
+that direction will take you to the library and the grand dance hall of
+the city.  The Northeast Tower of the wall is accessible here up a spiral
+staircase. 
 ~
 26 524288 1
 D2
@@ -2012,10 +1999,10 @@ D4
 S
 #1655
 Kali Row~
-  This is a small, newly added section of the town.  The city's
-library can be entered through the door to the west and The Casbah
-begins it's journey a little ways north of here.  The row and the
-entrance to the dancehall is to the south. 
+  This is a small, newly added section of the town.  The city's library
+can be entered through the door to the west and The Casbah begins it's
+journey a little ways north of here.  The row and the entrance to the
+dancehall is to the south. 
 ~
 26 524288 1
 D0
@@ -2033,8 +2020,8 @@ D3
 S
 #1656
 Kali Row~
-  The short row ends abruptly here at the entrance to the dance hall
-of New Thalos.  The entrance to the hall is to the west and the row
+  The short row ends abruptly here at the entrance to the dance hall of
+New Thalos.  The entrance to the hall is to the west and the row
 continues northward. 
 ~
 26 524288 1
@@ -2063,8 +2050,8 @@ D2
 S
 #1658
 Alley~
-  This is a dark alley running between the palace and city hall.
-Not a lot here, unless you're partial to spiders and rats. 
+  This is a dark alley running between the palace and city hall.  Not a
+lot here, unless you're partial to spiders and rats. 
 ~
 26 0 1
 D0
@@ -2093,12 +2080,12 @@ manhole hole man~
 S
 #1660
 Guildsman's Row~
-  This row is a hive of activity second only to the actual market
-square itself.  Along this row stands all the guilds of the working
-class citizens of New Thalos, here all the items sold in the square
-are made. Along this particular stretch of the row lie the Bowyer/
-Fletcher to the west and the Mason's to the east.  The row leads off
-to the south and East Casbah is to the north. 
+  This row is a hive of activity second only to the actual market square
+itself.  Along this row stands all the guilds of the working class
+citizens of New Thalos, here all the items sold in the square are made.
+Along this particular stretch of the row lie the Bowyer/Fletcher to the
+west and the Mason's to the east.  The row leads off to the south and
+East Casbah is to the north. 
 ~
 26 524288 1
 D0
@@ -2119,10 +2106,10 @@ D3
 0 -1 1864
 S
 #1661
-Guildsman's Row~
-  The guilds continue here, to the west is the Weaver's guild, and to
-the east stands the Craftsman's Guild.  The row of guilds continues
-north and south from here. 
+Guildsmen's Row~
+  The guilds continue here, to the west is the Weavers' guild, and to the
+east stands the Craftsmen's Guild.  The row of guilds continues north and
+south from here. 
 ~
 26 524288 1
 D0
@@ -2143,11 +2130,11 @@ D3
 0 -1 1815
 S
 #1662
-Guildsman's Row~
-  Only one guild offers its door to this stretch of the row, the
-Tanner's Guild, to the west.  To the east is a beautifully sculpted
-marble door allowing entrance to the Museum of the Greater Gods.
-The row of Guilds leads north and south. 
+Guildsmen's Row~
+  Only one guild offers its door to this stretch of the row, the Tanners'
+Guild, to the west.  To the east is a beautifully sculpted marble door
+allowing entrance to the Museum of the Greater Gods.  The row of Guilds
+leads north and south. 
 ~
 26 524288 1
 D0
@@ -2168,11 +2155,11 @@ D3
 0 -1 1873
 S
 #1663
-Guildsman's Row~
+Guildsmen's Row~
   After the guilds were built the people of the city used some of the
-extra space to erect a shrine to their patron saints.  The result of
-this labor became the Museum of the greater gods.  You may enter the
-sacred hall to the east. 
+extra space to erect a shrine to their patron saints.  The result of this
+labor became the Museum of the greater gods.  You may enter the sacred
+hall to the east. 
 ~
 26 524288 1
 D0
@@ -2189,7 +2176,7 @@ D2
 0 -1 1664
 S
 #1664
-Guildsman's Row~
+Guildsmen's Row~
   This small cramped road is worn with travel as apprentices to the
 guilds run merchandise from the guildhouses to the shops on market
 square.  The guildhouses lie to the north and Main street is to the
@@ -2207,8 +2194,8 @@ D2
 S
 #1665
 Alley~
-  Even with your light you cannot seem to penetrate the magical cloak
-of darkness covering this alley. 
+  Even with your light you cannot seem to penetrate the magical cloak of
+darkness covering this alley. 
 ~
 26 1 1
 D0
@@ -2222,8 +2209,8 @@ D2
 S
 #1666
 Alley~
-  Even with your light you cannot seem to penetrate the magical cloak
-of darkness covering this alley. 
+  Even with your light you cannot seem to penetrate the magical cloak of
+darkness covering this alley. 
 ~
 26 1 1
 D0
@@ -2241,8 +2228,8 @@ D3
 S
 #1667
 Alley~
-  Even with your light you cannot seem to penetrate the magical cloak
-of darkness covering this alley. 
+  Even with your light you cannot seem to penetrate the magical cloak of
+darkness covering this alley. 
 ~
 26 1 1
 D1
@@ -2260,8 +2247,8 @@ D3
 S
 #1668
 Alley~
-  Even with your light you cannot seem to penetrate the magical cloak
-of darkness covering this alley. 
+  Even with your light you cannot seem to penetrate the magical cloak of
+darkness covering this alley. 
 ~
 26 1 1
 D0
@@ -2275,8 +2262,8 @@ D2
 S
 #1669
 Alley~
-  This is a tiny corner in the alley.  The temple walls are North
-and West.  You notice a fair amount of footprints to the east. 
+  This is a tiny corner in the alley.  The temple walls are North and
+West.  You notice a fair amount of footprints to the east. 
 ~
 26 1 1
 D1
@@ -2289,13 +2276,13 @@ D2
 0 -1 1671
 E
 footprint~
-Kind of looks like a yeti has been here....  Hmmmm.
+  Kind of looks like a yeti has been here...  Hmmmm.
 ~
 S
 #1670
 Alley~
-  This is a dead end to the tiny alley.  There is an unusual amount
-of wear apparent on the ground. 
+  This is a dead end to the tiny alley.  There is an unusual amount of
+wear apparent on the ground. 
 ~
 26 1 1
 D3
@@ -2310,9 +2297,9 @@ manhole man hole~
 S
 #1671
 Alley~
-  You are in a tiny ally between the temple and the bank.  You hear
-some shouting and general roadwork to the south.  The ground is rough
-and in need of repair.  In the road is a small pothole. 
+  You are in a tiny ally between the temple and the bank.  You hear some
+shouting and general roadwork to the south.  The ground is rough and in
+need of repair.  In the road is a small pothole. 
 ~
 26 1 1
 D0
@@ -2325,13 +2312,13 @@ D2
 0 -1 1625
 E
 pothole~
-Why are you looking in a pothole?
+  Why are you looking in a pothole?
 ~
 S
 #1672
 Alley~
-  You are on a small alley between the repair shop and the general
-store.  Nothing much here but small rodents and dust. 
+  You are on a small alley between the repair shop and the general store.
+Nothing much here but small rodents and dust. 
 ~
 26 1 1
 D0
@@ -2345,8 +2332,8 @@ D2
 S
 #1673
 Alley~
-  This is a small corner in the alley behind the warehouses and the
-guild of warrior's.  You notice some small scrappings to the west. 
+  This is a small corner in the alley behind the warehouses and the guild
+of warrior's.  You notice some small scrappings to the west. 
 ~
 26 1 1
 D0
@@ -2375,8 +2362,8 @@ manhole man hole~
 S
 #1675
 Underground~
-  You are in a small underground passage beneath the city.  You see
-a small glint of light from above and the passage continues south. 
+  You are in a small underground passage beneath the city.  You see a
+small glint of light from above and the passage continues south. 
 ~
 26 9 1
 D2
@@ -2422,8 +2409,8 @@ D3
 S
 #1678
 Underground~
-  The alley turns again here and heads south and west.  You notice
-a small glint of light from above. 
+  The alley turns again here and heads south and west.  You notice a
+small glint of light from above. 
 ~
 26 9 1
 D2
@@ -2441,9 +2428,9 @@ manhole man hole~
 S
 #1679
 Underground~
-  The passage ends here and you hear some low chanting from the
-west. You also notice the clearing of dust on the ground but can't
-seem to find any door in that direction. 
+  The passage ends here and you hear some low chanting from the west. 
+You also notice the clearing of dust on the ground but can't seem to find
+any door in that direction. 
 ~
 26 9 1
 D1
@@ -2467,8 +2454,8 @@ D2
 S
 #1681
 Underground~
-  The small passage heads north and east from here.  You here the
-sounds of the city above you. 
+  The small passage heads north and east from here.  You here the sounds
+of the city above you. 
 ~
 26 9 1
 D0
@@ -2501,10 +2488,10 @@ D3
 S
 #1683
 Ishtar River~
-  High above you on the top of the city wall guards look down to see
-if you wish to exit the city via water.  To do so they must open the
-iron grating in front of you from above.  The horrid smell of the
-dump wafts down from the shore. 
+  High above you on the top of the city wall guards look down to see if
+you wish to exit the city via water.  To do so they must open the iron
+grating in front of you from above.  The horrid smell of the dump wafts
+down from the shore. 
 ~
 26 0 7 45 1
 D1
@@ -2518,10 +2505,10 @@ D3
 S
 #1684
 Ishtar River~
-  The gentle flow of the river carries you eastward, looking up
-you see couples strolling along the road.  To the west you see the
-southern bridge and to the east you see the iron grating protecting
-the city from unwanted guests. 
+  The gentle flow of the river carries you eastward, looking up you see
+couples strolling along the road.  To the west you see the southern
+bridge and to the east you see the iron grating protecting the city from
+unwanted guests. 
 ~
 26 0 7 45 1
 D1
@@ -2535,10 +2522,10 @@ D3
 S
 #1685
 Ishtar River~
-  You hear you voice echo as you float under the bridge above.
-The city construction crews have just recently finished the small
-ladder giving common-folk easy access to the river.  To the west and
-east you see the river flowing by the city. 
+  You hear you voice echo as you float under the bridge above.  The city
+construction crews have just recently finished the small ladder giving
+common-folk easy access to the river.  To the west and east you see the
+river flowing by the city. 
 ~
 26 0 7 45 1
 D1
@@ -2556,10 +2543,10 @@ D4
 S
 #1686
 Ishtar River~
-  This part of the river seems alive with activity.  Boats moored
-to the docks near the ramp north of here make navigation a bit more
-trying.  As the river flows eastward you can see the southern bridge
-in that direction. 
+  This part of the river seems alive with activity.  Boats moored to the
+docks near the ramp north of here make navigation a bit more trying.  As
+the river flows eastward you can see the southern bridge in that
+direction. 
 ~
 26 0 7 45 1
 D0
@@ -2577,9 +2564,9 @@ D3
 S
 #1687
 Ishtar River~
-  The river flows through a huge iron grating from the wilderness
-through the city.  Strong guards above await word to open the portal
-should any citizen require exit or entry. 
+  The river flows through a huge iron grating from the wilderness through
+the city.  Strong guards above await word to open the portal should any
+citizen require exit or entry. 
 ~
 26 0 7 45 1
 D1
@@ -2593,9 +2580,9 @@ D3
 S
 #1688
 Dark Passage~
-  You seem to have stumbled into a small hand made passage.  The wall
-to the west doesn't look quite right but searching it reveals no
-secret doors.  The only exit it seems is east. 
+  You seem to have stumbled into a small hand made passage.  The wall to
+the west doesn't look quite right but searching it reveals no secret
+doors.  The only exit it seems is east. 
 ~
 26 9 1
 D1
@@ -2605,10 +2592,9 @@ D1
 S
 #1689
 Dark Passage~
-  The small passage continues east and west from here.  Again you
-notice something peculiar about the wall, this time to the north, but
-you fail to find any secret doors.  Voices can be faintly heard from
-the north. 
+  The small passage continues east and west from here.  Again you notice
+something peculiar about the wall, this time to the north, but you fail
+to find any secret doors.  Voices can be faintly heard from the north. 
 ~
 26 9 1
 D1
@@ -2635,16 +2621,15 @@ D3
 0 -1 1689
 E
 boulder~
-A huge boulder stands here. In its center someone has carved out a
+  A huge boulder stands here.  In its center someone has carved out a
 perfect round hole.
 ~
 S
 #1691
 Dark Passage~
-  The small passage ends here for no apparent reason.  Looking around
-you find a small ladder half buried in the dirt.  setting it up you
-find a trap door in the ceiling.  The passage continues west from
-here. 
+  The small passage ends here for no apparent reason.  Looking around you
+find a small ladder half buried in the dirt.  Setting it up you find a
+trap door in the ceiling.  The passage continues west from here. 
 ~
 26 9 1
 D3
@@ -2657,10 +2642,10 @@ secret~
 1 -1 1879
 E
 fire~
-Moving closer you see this fire is actually FROZEN in place. The
-flames still radiate heat, but are not actually burning. Looking
-around you notice a small hole about the size of a piece of
-charcoal at the base of the flames.
+  Moving closer you see this fire is actually FROZEN in place.  The
+flames still radiate heat, but are not actually burning.  Looking around
+you notice a small hole about the size of a piece of charcoal at the base
+of the flames.
 ~
 S
 #1692
@@ -2835,7 +2820,7 @@ S
 %s I don't buy.~
 %s I don't buy.~
 %s I don't buy.~
-%s I'm sorry, but i have no scraps today.~
+%s I'm sorry, but I have no scraps today.~
 %s I'll wrap that up for you. %d coins please.~
 %s bug %d~
 1

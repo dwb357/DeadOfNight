@@ -69,8 +69,8 @@ elf guard~
 the sea elf guard~
 A fierce sea elf blocks your way!
 ~
-Dressed in sharkhide and seashell armor this sea elf stands ready to
-protect the Sea Elf Palace from all trespassers. Gripped in his fiercely
+Dressed in sharkhide and seashell armor, this sea elf stands ready to
+protect the Sea Elf Palace from all trespassers.  Gripped in his fiercely
 determined hands is an adamantine tipped trident.
 ~
 101 65536 1000 A 3
@@ -90,9 +90,9 @@ selkie princess~
 the visiting selkie Princess~
 The visiting selkie Princess is here.
 ~
-Webbed feet and hands do not detract from this creature's beauty. Long
-silky hair and lithe athletic figure make this woman both an incredible
-woman and an incredible fighter.
+Webbed feet and hands do not detract from this creature's beauty.  Long
+silky hair and a lithe athletic figure make her both an incredible woman
+and an incredible fighter.
 ~
 2 65536 1000 A 2
 30 -9 -9 30d8+588 3d8+17
@@ -110,8 +110,8 @@ the selkie bodyguard~
 The selkie bodyguard is here.
 ~
 The muscular selkie stands beside his princess protecting both her life
-and her luscious limb. A strange looking knife is sheathed on his seaweed
-belt.
+and her luscious limbs.  A strange looking knife is sheathed on his
+seaweed belt.
 ~
 35 65536 1000 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -170,8 +170,8 @@ elf priestess~
 the sea elf priestess~
 The sea elf priestess blesses you.
 ~
-Clothed in snow-white robes of office this most holy sea elf worships her
-goddess Umbrelee with all the fervor and passion of a truly devoted
+Clothed in snow-white robes of office, this most holy sea elf worships
+her goddess Umbrelee with all the fervor and passion of a truly devoted
 cleric.
 ~
 3 33619968 1000 A 3
@@ -192,7 +192,7 @@ the sea elf Queen~
 The regal sea elf Queen is sitting here.
 ~
 The sea elf queen is one of the most beautiful creatures in the world. 
-Long black tresses combined with sparkling green eyes is enough to drive
+Long black tresses combined with sparkling green eyes are enough to drive
 most men (of any race) to giddiness.
 ~
 34 65536 1000 A 2
@@ -210,10 +210,10 @@ king sea elf~
 the sea elf King~
 The sea elf King is sitting on an opal throne.
 ~
-Warrior, scholar, adventurer, and finally King. The elf has seen and done
-more than you will ever do no matter how long your lifespan is. Even
-though the King is a warrior no more he has kept in good shape and looks
-like he would be more than a match for you.
+Warrior, scholar, adventurer, and finally King.  The elf has seen and
+done more than you will ever do no matter how long your lifespan is. 
+Even though the King is a warrior no more he has kept in good shape and
+looks like he would be more than a match for you.
 ~
 35 33619968 1000 A 4
 45 -20 -20 45d8+1383 5d8+23
@@ -232,8 +232,8 @@ maiden sea elf~
 the sea elf maiden~
 A beautiful sea elf maiden is cleaning this chamber.
 ~
-Long of limb, soft silky skin with those adorable almond shape eyes makes
-this wisp of a woman quite ravishing.
+Long of limb, soft silky skin with those adorable almond shaped eyes
+makes this wisp of a woman quite ravishing.
 ~
 2 65536 1000 A 1
 20 1 1 20d8+241 2d8+11
@@ -250,9 +250,9 @@ guard dolphin were~
 the were-dolphin guard~
 A were-dolphin is guarding this room.
 ~
-You see a man with webbed feet and hands, however this not stop him from
-being very imposing. Especially since he has a very large and very deadly
-spiked net in his hands.
+You see a man with webbed feet and hands, however this does not stop him
+from being very imposing.  Especially since he has a very large and very
+deadly spiked net in his hands.
 ~
 101 98308 1000 A 3
 40 -19 -19 40d8+1081 4d8+22
@@ -290,7 +290,7 @@ the great white shark~
 A gigantic shark rises up before you.
 ~
 Its extra thick hide is covered with sharp ridges which makes it almost
-impervious to all physical attacks. Let's not forget the twin sets of
+impervious to all physical attacks.  Let's not forget the twin sets of
 razor sharp teeth!
 ~
 32802 65536 -1000 A 4
@@ -325,7 +325,7 @@ shark mako~
 the mako shark~
 You encounter the mako shark!
 ~
-One of the deadliest sharks in the world. It is renowned for its great
+One of the deadliest sharks in the world.  It is renowned for its great
 jaws which can penetrate almost any armor with those great piercing
 teeth.
 ~
@@ -362,8 +362,8 @@ cleric saughin~
 the saughin cleric~
 The saughin cleric begins a death chant.
 ~
-One of the most vile races of the undersea kingdom this vicious humanoid
-worships the God Talos and would just to dedicate your blood to his
+One of the most vile races of the undersea kingdom, this vicious humanoid
+worships the God Talos and would love to dedicate your blood to his
 altar.
 ~
 32803 33619968 -1000 A 3
@@ -403,8 +403,8 @@ sailor undead~
 the undead sailor~
 One of the cursed crew is here.
 ~
-This poor soul has been cursed to a life of undeath and evil. As the
-flesh slowly rots off its sodden carcass he reaches out to you in an
+This poor soul has been cursed to a life of undeath and evil.  As the
+flesh slowly rots off his sodden carcass he reaches out to you in an
 effort to tear your heart from your body!
 ~
 34 65536 -1000 A 2
@@ -443,8 +443,8 @@ snake sea~
 a sea snake~
 An enormous sea snake is slithering on the ocean's floor.
 ~
-It is quite similar to it's land/air breathing cousins.... Long with
-mottles scales and very sharp poisonous fangs, and HUGE!
+It is quite similar to its land/air breathing cousins...  Long with
+mottled scales and very sharp poisonous fangs, and HUGE!
 ~
 34 65536 -1000 A 3
 35 -14 -14 35d8+816 4d8+17
@@ -480,7 +480,7 @@ anemone sea~
 the sea anemone~
 The sea anemone's tentacles wave back in forth.
 ~
-This creature has many tentacles to which to poison you with! Beautiful
+This creature has many tentacles with which to poison you!  Beautiful
 colors swirl within its body.
 ~
 2 65536 -1000 A 2
@@ -501,8 +501,8 @@ Silverbow the arms smith~
 Silverbow the arms smith is waiting for your damaged goods.
 ~
 This ancient (by human standards, only 200 years) elf is one of the most
-skilled and talented smiths in all the world Right now he is working on a
-Holy Avenger sword but I'm sure he would be more than willing to help
+skilled and talented smiths in all the world.  Right now he is working on
+a Holy Avenger sword but I'm sure he would be more than willing to help
 you.
 ~
 2 65536 1000 A 4
@@ -525,7 +525,7 @@ the sea elf general~
 A powerful looking sea elf is looking over some maps here.
 ~
 This sea elf is in charge of the great sea elf army and palace guard
-units. He will stop at nothing to destroy the saughin from the face of
+units.  He will stop at nothing to destroy the saughin from the face of
 the earth!
 ~
 35 65536 1000 A 4
@@ -546,8 +546,8 @@ Elfeater the sea demon~
 Elfeater the sea demon is here!
 ~
 This is a disgusting creature created by the God Talos to destroy and
-wreck havoc upon the elven race. This towering demon is poly-pedal and
-has dozens of tentacles. The great gaping maw lies ready to consume
+wreck havoc upon the elven race.  This towering demon is poly-pedal and
+has dozens of tentacles.  The great gaping maw lies ready to consume
 anything that crosses its path!
 ~
 97 1073807360 -1000 A 4
@@ -566,7 +566,7 @@ F
 #6050
 gold treasure coins~
 a pile of coins is here~
-a pile of coins is here
+A pile of coins is here.
 ~
 ~
 20 0 1 0
@@ -575,7 +575,7 @@ a pile of coins is here
 #6051
 ebony kris blade~
 the ebony kris~
-a wavy bladed knife made of ebony is here
+A wavy bladed knife made of ebony is here.
 ~
 ~
 5 33554496 8193 0
@@ -996,10 +996,10 @@ A
 #ROOMS
 #6051
 Under the Surface~
-  Splaaasssssshhhhh.  All sound becomes muted as you look up from
-beneath the waters a kaleidoscope of colors explodes in your eyes
-as you view this almost surreal perspective of the air-breather's
-world. As your gaze turns downward you see opaque watery depths. 
+  Splaaasssssshhhhh.  All sound becomes muted; as you look up from
+beneath the waters a kaleidoscope of colors explodes in your eyes as you
+view this almost surreal perspective of the air-breather's world.  As
+your gaze turns downward you see opaque watery depths. 
 ~
 81 577 9 10 5
 D5
@@ -1009,11 +1009,11 @@ D5
 S
 #6052
 The Murky Unknown~
-  Your field of vision is harried by myriad schools of fish and
-aquatic plant life.  Your body is almost lulled by the caressing pull
-of gentle currents.  As you become acclimated to the icy water you feel
-quite comfortable to this mode of travel your only worry at this moment
-is that the high density of the waters may hamper you in fighting. 
+  Your field of vision is harried by myriad schools of fish and aquatic
+plant life.  Your body is almost lulled by the caressing pull of gentle
+currents.  As you become acclimated to the icy water you feel quite
+comfortable to this mode of travel your only worry at this moment is that
+the high density of the waters may hamper you in fighting. 
 ~
 81 577 9 10 5
 D4
@@ -1028,9 +1028,9 @@ S
 #6053
 Underwater Pressure~
   Your eardrums throb as you pass this final barrier to the ocean's
-floor.  The pain is both exquisite and agonizing It may not be a good
-idea to stay here much longer because prolonged exposure to this type
-of pressure will break you. 
+floor.  The pain is both exquisite and agonizing.  It may not be a good
+idea to stay here much longer because prolonged exposure to this type of
+pressure will break you. 
 ~
 81 581 -1 60 6054 1 9 20 5
 D4
@@ -1043,19 +1043,19 @@ D5
 0 0 6055
 S
 #6054
-This is how a CRUSHED egg feels!~
+This is How a CRUSHED Egg Feels!~
   It's not too pleasant is it? 
 ~
 81 4 0
 S
 #6055
 An Intersection in the Seaweed Forest~
-  You find yourself in a lush forest completely made of seaweed!
-Paths branch out in all directions.  Never before have you encountered
-such a an unusual creation of Nature.  Strong growths of seaweed take
-upon an almost tree-like appearance.  The ocean floor is not what you
-expected to be like!  Your danger-sense is running rampant though as
-if perhaps there is a snake in this veritable oceanic Eden. 
+  You find yourself in a lush forest completely made of seaweed!  Paths
+branch out in all directions.  Never before have you encountered such a
+an unusual creation of nature.  Strong growths of seaweed take upon an
+almost tree-like appearance.  The ocean floor is not what you expected it
+to be like!  Your danger-sense is running rampant though, as if perhaps
+there is a snake in this veritable oceanic Eden. 
 ~
 81 577 9 20 0
 D0
@@ -1081,11 +1081,11 @@ D4
 S
 #6056
 Seaweed Forest~
-  As you turn around you see the passage you came from has been
-suddenly closed off!  As if the forest were somehow alive?  Warding or
-rather HERDING you somewhere!  Mayhap you should beg for Lady Luck's
-favor in deciding your next move.  You may chose to head off to the
-east, west or north. 
+  As you turn around you see the passage you came from has been suddenly
+closed off!  As if the forest were somehow alive?  Warding or rather
+HERDING you somewhere!  Mayhap you should beg for Lady Luck's favor in
+deciding your next move.  You may chose to head off to the east, west or
+north. 
 ~
 81 577 9 0 0
 D0
@@ -1103,11 +1103,11 @@ D3
 S
 #6057
 Seaweed Forest~
-  As you turn around you see the passage you came from has been
-suddenly closed off!  As if the forest were somehow alive?  Warding or
-rather HERDING you somewhere!  Mayhap you should beg for Lady Luck's
-favor in deciding your next move.  You may chose to head off to the
-east, south, or north. 
+  As you turn around you see the passage you came from has been suddenly
+closed off!  As if the forest were somehow alive?  Warding or rather
+HERDING you somewhere!  Mayhap you should beg for Lady Luck's favor in
+deciding your next move.  You may chose to head off to the east, south,
+or north. 
 ~
 81 577 9 0 0
 D0
@@ -1125,8 +1125,8 @@ D2
 S
 #6058
 Seaweed Forest~
-  In your excitement to search this new area you trip and fall and
-turn in yet another pathway in the underwater forest. 
+  In your excitement to search this new area you trip and fall and turn
+in yet another pathway in the underwater forest. 
 ~
 81 577 9 0 0
 D1
@@ -1140,11 +1140,11 @@ D2
 S
 #6059
 Seaweed Forest~
-  As you turn around you see the passage you came from has suddenly
-been closed off!  As if the forest were somehow alive?  Warding or
-rather HERDING you somewhere!  Mayhap you should beg for Lady Luck's
-favor in deciding your next move.  You may chose to head off in the
-west, south, or north. 
+  As you turn around you see the passage you came from has suddenly been
+closed off!  As if the forest were somehow alive?  Warding or rather
+HERDING you somewhere!  Mayhap you should beg for Lady Luck's favor in
+deciding your next move.  You may chose to head off in the west, south,
+or north. 
 ~
 81 577 9 0 0
 D0
@@ -1162,9 +1162,9 @@ D3
 S
 #6060
 Seaweed Forest Bend~
-  The seaweed "trees" appears to have been molded into a cathedral
-path. Either some mighty powerful currents forced the "trees" to grow
-like this or something's walk through this area made the "path". 
+  The seaweed "trees" appears to have been molded into a cathedral path.
+Either some mighty powerful currents forced the "trees" to grow like this
+or something's walk through this area made the "path". 
 ~
 81 577 9 0 0
 D2
@@ -1178,9 +1178,9 @@ D3
 S
 #6061
 Seaweed Forest Fork~
-  The tines of this path branch sharply to the north and to the east.
-A strange multi-colored vine appears from the northern path, while
-no clue or track can be found to the east. 
+  The tines of this path branch sharply to the north and to the east.  A
+strange multi-colored vine appears from the northern path, while no clue
+or track can be found to the east. 
 ~
 81 577 9 0 0
 D0
@@ -1198,10 +1198,10 @@ D3
 S
 #6062
 Blighted Path~
-  There is not much in the way of seaweed growth or for that matter
-any life in this direction.  This area seems pretty devastated.
-Slimy tendrils of thick goo beckon to the west.  The wise adventurer
-would be better off going back from where he came from! 
+  There is not much in the way of seaweed growth or for that matter any
+life in this direction.  This area seems pretty devastated.  Slimy
+tendrils of thick goo beckon to the west.  The wise adventurer would be
+better off going back from where he came from! 
 ~
 81 577 9 0 0
 D0
@@ -1223,10 +1223,10 @@ D3
 S
 #6063
 Littered Path~
-  While you can see no end to this forest you do find yourself
-stumbling over many half-gnawed skeletons.  On closer examination,
-you find that most of the skeletons have appeared to been "snapped" by
-some great vise.  The awful debris becomes more rampant to the south. 
+  While you can see no end to this forest you do find yourself stumbling
+over many half-gnawed skeletons.  On closer examination, you find that
+most of the skeletons have appeared to been "snapped" by some great vise.
+The awful debris becomes more rampant to the south. 
 ~
 81 577 9 20 2
 D2
@@ -1240,10 +1240,9 @@ D3
 S
 #6064
 Quiet Interlude~
-  Here the small seaweed saplings weave in out of the currents
-emitted a reed like melody of tranquillity.  One may stop here on
-this perilous journey and just sway to the heartbeat of this exotic
-oceanic setting. 
+  Here the small seaweed saplings weave in out of the currents emitting a
+reed like melody of tranquility.  One may stop here on this perilous
+journey and just sway to the heartbeat of this exotic oceanic setting. 
 ~
 81 577 9 0 0
 D2
@@ -1253,10 +1252,10 @@ D2
 S
 #6065
 Eaten Path~
-  It would appear that something has been munching on the
-"trees". Whatever it is you hope that it's a vegetarian for something
-large enough to eat 12ft trees must have some appetite!  You may
-travel to the west or return from where you came from. 
+  It would appear that something has been munching on the "trees". 
+Whatever it is, you hope that it's a vegetarian for something large
+enough to eat 12ft trees must have some appetite!  You may travel to the
+west or return from where you came from. 
 ~
 81 577 9 0 0
 D1
@@ -1277,8 +1276,8 @@ S
 #6067
 Blocked Pathway~
   You can not go any further!  Seaweed "trees" have been broken like
-child toys here!  something very big and very angry tried to pass
-here but was too large to get through! 
+child toys here!  Something very big and very angry tried to pass here
+but was too large to get through! 
 ~
 81 577 9 0 0
 D0
@@ -1288,16 +1287,16 @@ D0
 S
 #6068
 Blinding Light~
-  Blithely unaware of the creatures of this habitat you blunder
-directly into the path of a large school of starfish.  After getting
-your eyeballs toasted by 40 of these fish as they turn their highly
-radiated scales at you, you notice that your location has changed! 
+  Blithely unaware of the creatures of this habitat you blunder directly
+into the path of a large school of starfish.  After getting your eyeballs
+toasted by 40 of these fish as they turn their highly radiated scales at
+you, you notice that your location has changed! 
 ~
 81 589 -1 40 6072 1 9 0 0
 S
 #6069
 Dense Seaweed Wall~
-  There appears to way to circumnavigate this apparent seaweed wall. 
+  There appears no way to circumnavigate this apparent seaweed wall. 
 ~
 81 577 9 0 0
 D1
@@ -1307,8 +1306,8 @@ D1
 S
 #6070
 Seaweed Forest~
-  In your excitement to search this new area you trip and fall and
-turn in yet another pathway in the underwater forest. 
+  In your excitement to search this new area you trip and fall and turn
+in yet another pathway in the underwater forest. 
 ~
 81 577 9 0 0
 D1
@@ -1322,8 +1321,8 @@ D2
 S
 #6071
 Edge of the Seaweed Forest~
-  At last!  you have found a way out of the twisting forest!  As you
-scan the area you notice a sunken ship to the distant west. 
+  At last!  You have found a way out of the twisting forest!  As you scan
+the area you notice a sunken ship to the distant west. 
 ~
 81 577 9 0 0
 D1
@@ -1343,9 +1342,9 @@ Disoriented~
 S
 #6073
 Flailing Flowers~
-  You enter an underwater garden....  Or at least that what it appears
-to be!  Glorious hues of carnelians,ruby,azure,and amber invigorate
-your senses.  One large flower with great fronds?  or maybe tentacles
+  You enter an underwater garden... or at least that is what it appears
+to be!  Glorious hues of carnelians, ruby, azure, and amber invigorate
+your senses.  One large flower with great fronds or maybe tentacles
 catches your eye! 
 ~
 81 577 9 0 0
@@ -1360,8 +1359,8 @@ D2
 S
 #6074
 At the Foot of a Yawning Abyss~
-  Below you is a great BOTTOMLESS abyss leading to the horrors of
-the most wicked and chaotic ----) Not a nice place to visit! 
+  Below you is a great BOTTOMLESS abyss leading to the horrors of the
+most wicked and chaotic ----)  Not a nice place to visit! 
 ~
 81 577 9 0 0
 D1
@@ -1382,10 +1381,10 @@ S
 #6076
 20,000 Leagues Undersea~
   Born on the wings of energy your water-breathing spell gives you
-life-giving oxygen and makes it possible for you to walk the floor of
-the ocean!  The aquatic fauna and flora is so vast and so diverse one
-would think one was on another planet rather than just under water!
-The sunken ship to the west is a bit closer now. 
+life-giving oxygen and makes it possible for you to walk the floor of the
+ocean!  The aquatic fauna and flora are so vast and so diverse one would
+think one was on another planet rather than just under water!  The sunken
+ship to the west is a bit closer now. 
 ~
 81 577 9 0 0
 D1
@@ -1399,10 +1398,9 @@ D3
 S
 #6077
 At a Hole in the Hold~
-  This once-majestic ship is not at the bottom of the sea rotting
-itself into oblivion.  There is a large enough hole here for you to
-squeeze. Be warned the vile smell of decay and rancid flesh fill your
-nostrils! 
+  This once-majestic ship is at the bottom of the sea rotting itself into
+oblivion.  There is a large enough hole here for you to squeeze.  Be
+warned, the vile smell of decay and rancid flesh fill your nostrils! 
 ~
 81 577 9 0 0
 D1
@@ -1416,11 +1414,11 @@ D3
 S
 #6078
 In the Hold~
-  Creatures of the deep have long since plundered the hold of this all
-that remains are the half-eaten corpses of the sailors who went down
-with the ship.  Strange?  you sense movement all around you but you
-see nothing?  Nothing except those corpses here!  !!!!  The corpses
-begin to animate! 
+  Creatures of the deep have long since plundered the hold of this ship. 
+All that remains are the half-eaten corpses of the sailors who went down
+with it.  Strange?  You sense movement all around you but you see
+nothing?  Nothing except those corpses here!!!  The corpses begin to
+animate! 
 ~
 81 577 9 0 0
 D1
@@ -1449,9 +1447,9 @@ secret~
 S
 #6080
 Ruined Hallway~
-  The darkness that surrounds you is not only a physical but spiritual
-as well.  Great evil seeps from the very pores of the decaying
-wood. The hallway continues to the north and the south. 
+  The darkness that surrounds you is not only physical but spiritual as
+well.  Great evil seeps from the very pores of the decaying wood.  The
+hallway continues to the north and the south. 
 ~
 81 577 9 0 0
 D0
@@ -1469,10 +1467,9 @@ D5
 S
 #6081
 Northern End of the Hallway~
-  There is a stairway leading to the main deck here but there is
-also one door here which is in surprisingly good condition.  As you
-investigate more thoroughly you notice the warding glyphs of a clerical
-nature. 
+  There is a stairway leading to the main deck here but there is also one
+door here which is in surprisingly good condition.  As you investigate
+more thoroughly you notice warding glyphs of a clerical nature. 
 ~
 81 577 9 0 0
 D0
@@ -1490,14 +1487,13 @@ D4
 S
 #6082
 Converted Guard Room~
-  This may have once been the ante-chamber to the Captain's room now
-however it has been taken over by the fierce and monstrously evil
-Saughin warriors!  These monsters (there is no other word) dedicate
-their lives to shedding blood and wrecking chaos in the name of
-their God Talos.  Most likely, adventurer you had the ill-fortune to
-stumble upon a secret base of Saughin, in the midst of preying on
-their their hated foes, the sea elves!  They appear to be guarding
-a glowing portal of some sort. 
+  This may have once been the ante-chamber to the Captain's room; now
+however it has been taken over by the fierce and monstrously evil Saughin
+warriors!  These monsters (there is no other word) dedicate their lives
+to shedding blood and wrecking chaos in the name of their God Talos. 
+Most likely, adventurer, you had the ill-fortune to stumble upon a secret
+base of Saughin in the midst of preying on their their hated foes, the
+sea elves!  They appear to be guarding a glowing portal of some sort. 
 ~
 81 577 9 0 0
 D2
@@ -1515,9 +1511,9 @@ D4
 S
 #6083
 Scrying Chamber~
-  You have entered the Saughin Cleric's Scrying Chamber!  He is not
-very happy with you being here!  A large bloody altar stands ready
-to receive your blood and soul! 
+  You have entered the Saughin Cleric's Scrying Chamber!  He is not very
+happy with you being here!  A large bloody altar stands ready to receive
+your blood and soul! 
 ~
 81 585 9 0 0
 D1
@@ -1527,9 +1523,9 @@ D1
 S
 #6084
 Crumbling Hallway~
-  This part of the hallway did not last as long as the rest of the
-ship the weakened floor will give way at any moment!  It would be
-best to leave soon! 
+  This part of the hallway did not last as long as the rest of the ship
+the weakened floor will give way at any moment!  It would be best to
+leave soon! 
 ~
 81 581 -1 60 6085 1 0
 D0
@@ -1545,10 +1541,10 @@ Crashing To Your Death~
 S
 #6086
 Main Deck~
-  Of the upper deck only this portion of the ship remains.  To your
-utter horror you see the spectre form of the ship's captain materialize
-before you!  He commands his undead sailors to attack and brandishes
-his own dread weapon. 
+  Of the upper deck only this portion of the ship remains.  To your utter
+horror you see the spectral form of the ship's captain materialize before
+you!  He commands his undead sailors to attack and brandishes his own
+dread weapon. 
 ~
 81 585 9 0 0
 D5
@@ -1558,8 +1554,8 @@ D5
 S
 #6087
 Edge of the Seaweed Forest~
-  At least you have almost cleared this bizarre forest of horror
-and beauty!  A glimmering golden path draws your eyes to the north. 
+  At least you have almost cleared this bizarre forest of horror and
+beauty!  A glimmering golden path draws your eyes to the north. 
 ~
 81 577 9 0 0
 D0
@@ -1573,10 +1569,10 @@ D2
 S
 #6088
 On The Golden Path~
-  To be an adventurer is to see what some people can only dream of.
-To the north you see the legendary Palace of the Sea Elves!  But be
-warned the elves guard their territory fiercely and will kill in
-order to ensure their privacy and protection! 
+  To be an adventurer is to see what some people can only dream of.  To
+the north you see the legendary Palace of the Sea Elves!  But be warned
+the elves guard their territory fiercely and will kill in order to ensure
+their privacy and protection! 
 ~
 81 577 9 0 0
 D0
@@ -1590,9 +1586,9 @@ D2
 S
 #6089
 The Golden Path~
-  As you get closer to the Palace you wonder if it might have been
-a good idea to write before dropping in.  your keen vision notices
-armed guards at the Palace's Entry Gate. 
+  As you get closer to the Palace you wonder if it might have been a good
+idea to write before dropping in.  Your keen vision notices armed guards
+at the Palace's Entry Gate. 
 ~
 81 581 9 0 0
 D0
@@ -1606,9 +1602,9 @@ D2
 S
 #6090
 Sea Elves' Palace Entry Gate~
-  You are disappointed to find when you reach the entry gates of
-the Palace that the guards turn you away!  Do you press on anyway?
-The Sea Elf Palace awaits you! 
+  You are disappointed to find when you reach the entry gates of the
+Palace that the guards turn you away!  Do you press on anyway?  The Sea
+Elf Palace awaits you! 
 ~
 81 584 9 0 0
 D0
@@ -1622,10 +1618,10 @@ D2
 S
 #6091
 Fresco Hall~
-  This is the famed Fresco Hall the greatest elven artists have will
-this room with he most precious and beautiful painting from all facets
-of elven antiquity.  there is a great Pearl door to the east and huge
-Coral door to the west. 
+  This is the famed Fresco Hall, the greatest elven artists have
+decorated this room with the most precious and beautiful paintings from
+all times of elven antiquity.  There is a great Pearl door to the east
+and huge Coral door to the west. 
 ~
 81 584 9 0 0
 D0
@@ -1648,9 +1644,9 @@ S
 #6092
 The Black Marble Corridor~
   This entire corridor is done in all black marble chased with
-quicksilver.  The quicksilver is streaked though the marble like
-living veins!  The longer you stare at the dazzling display the more
-you feel as if the quicksilver is actually moving! 
+quicksilver.  The quicksilver is streaked though the marble like living
+veins!  The longer you stare at the dazzling display the more you feel as
+if the quicksilver is actually moving! 
 ~
 81 584 -1 80 6098 1 9 0 0
 D1
@@ -1665,9 +1661,9 @@ S
 #6093
 The Black Marble Corridor~
   This entire corridor is done in all black marble chased with
-quicksilver.  The quicksilver is streaked though the marble like
-living veins!  The longer you stare at the dazzling display the more
-you feel as if the quicksilver is actually moving! 
+quicksilver.  The quicksilver is streaked though the marble like living
+veins!  The longer you stare at the dazzling display the more you feel as
+if the quicksilver is actually moving! 
 ~
 81 584 9 0 0
 D1
@@ -1682,8 +1678,8 @@ S
 #6094
 Inner Gates~
   The gates here are heavily armored and look like they could stand
-against almost any type of siege.  As you look out onto the courtyard
-you can see a shrine of some sorts. 
+against almost any type of siege.  As you look out onto the courtyard you
+can see a shrine of some sorts. 
 ~
 81 584 9 0 0
 D0
@@ -1697,8 +1693,8 @@ D2
 S
 #6095
 The Black Marble Corridor~
-  This corridor continues to the east and to the west.  At the far
-east you can make out some sort of staircase. 
+  This corridor continues to the east and to the west.  At the far east
+you can make out some sort of staircase. 
 ~
 81 584 9 0 0
 D1
@@ -1741,7 +1737,7 @@ S
 #6098
 The Staircase~
   This staircase leads up to the guest tower.  The few personages that
-honored to be invited to the Sea Elf Palace stay in this beautiful
+are honored to be invited to the Sea Elf Palace stay in this beautiful
 tower. 
 ~
 81 584 9 0 0
@@ -1760,8 +1756,8 @@ D4
 S
 #6100
 Middle of The Staircase~
-  You are almost at the top of the tower.  From here you can glimpse
-into a large spacious room. 
+  You are almost at the top of the tower.  From here you can glimpse into
+a large spacious room. 
 ~
 81 584 9 0 0
 D4
@@ -1775,12 +1771,12 @@ D5
 S
 #6101
 Guest Tower Proper~
-  Alabaster and gold in a mosaic design form the walls and floor.
-The furniture appears to be entirely out of teak and rosewood.
-However, the huge bed catches your attention --- Poor adventurer
-like could use a little nap!  A huge picture window looks out onto
-the courtyard.  You can see an open-air (rather open-water) shrine
-dedicated to the Goddess Umbrelee. 
+  Alabaster and gold in a mosaic design form the walls and floor.  The
+furniture appears to be entirely out of teak and rosewood.  However, the
+huge bed catches your attention --- Poor adventurer like could use a
+little nap!  A huge picture window looks out onto the courtyard.  You can
+see an open-air (rather open-water) shrine dedicated to the Goddess
+Umbrelee. 
 ~
 81 584 9 0 0
 D5
@@ -1790,9 +1786,9 @@ D5
 S
 #6102
 The Black Marble Corridor~
-  Strange?  but here the Black Marble appears to be fading out and
-the quicksilver seems to be "replacing" it?  The floor beneath emits
-aa low pulse that makes your feet throb. 
+  Strange, but here the Black Marble appears to be fading out and the
+quicksilver seems to be "replacing" it!  The floor beneath emits aa low
+pulse that makes your feet throb. 
 ~
 81 584 9 0 0
 D1
@@ -1806,9 +1802,9 @@ D3
 S
 #6103
 The Black Marble Corridor~
-  Almost all of the Black Marble is gone!  The inner light coming
-from the quicksilver is becoming almost blinding.  You start to become
-frantic as the light becomes more intense! 
+  Almost all of the black marble is gone!  The inner light coming from
+the quicksilver is becoming almost blinding.  You start to become frantic
+as the light becomes more intense! 
 ~
 81 584 9 0 0
 D1
@@ -1822,10 +1818,9 @@ D3
 S
 #6104
 Blinding Light~
-  The light here is blinding!  you hear thunder coming up
-from above you......  THUNDER?.....  Underwater?....  This most
-disconcerting!!!! The staircase here leads up to whatever is making
-the lightning. 
+  The light here is blinding!  You hear thunder coming up from above
+you...  THUNDER?...  Underwater?...  This is most disconcerting!!!  The
+staircase here leads up to whatever is making the lightning. 
 ~
 81 584 9 0 0
 D0
@@ -1844,8 +1839,8 @@ S
 #6105
 Blasted and Burned Staircase~
   This staircase has really taken a beating!  Scorch marks mar the
-otherwise elven perfection carving.  The thunder is almost deafening
-in this room! 
+otherwise perfect elven carving.  The thunder is almost deafening in this
+room! 
 ~
 81 584 9 0 0
 D4
@@ -1860,10 +1855,10 @@ S
 #6106
 The Magister's Tower~
   It would seem that the Sea Elf Magister has a penchant for lightning
-spells!  This rooms is an obvious understatement to that fact!
-Various arcane books and devices are cluttered on the shelves, desk,
-and any free space in the room.  Through the lightning scarred window
-you can spot A beautiful glowing figure in the courtyard. 
+spells!  This rooms is an obvious understatement to that fact!  Various
+arcane books and devices are cluttered on the shelves, desk, and any free
+space in the room.  Through the lightning scarred window you can spot a
+beautiful glowing figure in the courtyard. 
 ~
 81 584 9 0 0
 D5
@@ -1874,7 +1869,7 @@ S
 #6107
 Pale Hallway~
   This hallway is much more for utility than for display.  The muted
-amber color which is painted thinly on the walls glows a nice soft
+amber color which is painted thinly on the walls glows with a nice soft
 light to see by. 
 ~
 81 584 9 0 0
@@ -1894,7 +1889,7 @@ S
 #6108
 Pale Hallway~
   This hallway is much more for utility than for display.  The muted
-amber color which is painted thinly on the walls glows a nice soft
+amber color which is painted thinly on the walls glows with a nice soft
 light to see by. 
 ~
 81 584 9 0 0
@@ -1913,8 +1908,8 @@ D2
 S
 #6109
 Sleeping Chamber~
-  This Spartan but tidy room must belong to one of the guards or
-servants of this great palace. 
+  This Spartan but tidy room must belong to one of the guards or servants
+of this great palace. 
 ~
 81 584 9 0 0
 D3
@@ -1925,7 +1920,7 @@ S
 #6110
 Pale Hallway~
   This hallway is much more for utility than for display.  The muted
-amber color which is painted thinly on the walls glows a nice soft
+amber color which is painted thinly on the walls glows with a nice soft
 light to see by. 
 ~
 81 584 9 0 0
@@ -1945,7 +1940,7 @@ S
 #6111
 Pale Hallway~
   This hallway is much more for utility than for display.  The muted
-amber color which is painted thinly on the walls glows a nice soft
+amber color which is painted thinly on the walls glows with a nice soft
 light to see by. 
 ~
 81 584 9 0 0
@@ -1964,8 +1959,8 @@ D2
 S
 #6112
 Sleeping Chamber~
-  This Spartan but tidy room must belong to one of the guards or
-servants of this great palace. 
+  This Spartan but tidy room must belong to one of the guards or servants
+of this great palace. 
 ~
 81 584 9 0 0
 D3
@@ -1975,8 +1970,8 @@ door~
 S
 #6113
 Sleeping Chamber~
-  This Spartan but tidy room must belong to one of the guards or
-servants of this great palace. 
+  This Spartan but tidy room must belong to one of the guards or servants
+of this great palace. 
 ~
 81 584 9 0 0
 D3
@@ -1986,8 +1981,8 @@ door~
 S
 #6114
 Entrance to the Ready Room~
-  The door in front of you leads to one of the most important rooms
-in the Palace.  ----> The Ready Room <---- can be considered to be the
+  The door in front of you leads to one of the most important rooms in
+the Palace.  ----> The Ready Room <---- can be considered to be the
 "sword" and "shield" of the Sea Elf Palace! 
 ~
 81 584 9 0 0
@@ -2003,12 +1998,11 @@ S
 #6115
 The Ready Room~
   This is where the Sea Elves come to plan strategies against their
-vaunted foe the Saughin!  The Saughins' unbounded hatred and eternal
-vow to exterminate all Sea Elves makes this room not only necessary but
-also vital to their continued survival.  Maps, treatises, and other
-relevant information are kept here to keep the Sea Elf Warrior's
-up to date on the latest whereabouts of the Saughin and possible
-engagements in the future. 
+vaunted foe the Saughin!  The Saughins' unbounded hatred and eternal vow
+to exterminate all Sea Elves makes this room not only necessary but also
+vital to their continued survival.  Maps, treatises, and other relevant
+information are kept here to keep the Sea Elf warriors up to date on the
+latest whereabouts of the Saughin and possible engagements in the future. 
 ~
 81 584 9 0 0
 D2
@@ -2018,8 +2012,8 @@ door~
 S
 #6116
 Sleeping Chamber~
-  This Spartan but tidy room must belong to one of the guards or
-servants of this great palace. 
+  This Spartan but tidy room must belong to one of the guards or servants
+of this great palace. 
 ~
 81 584 9 0 0
 D3
@@ -2030,7 +2024,7 @@ S
 #6117
 Pale Hallway~
   This hallway is much more for utility than for display.  The muted
-amber color which is painted thinly on the walls glows a nice soft
+amber color which is painted thinly on the walls glows with a nice soft
 light to see by. 
 ~
 81 584 9 0 0
@@ -2049,8 +2043,8 @@ door west~
 S
 #6118
 Sleeping Chamber~
-  This Spartan but tidy room must belong to one of the guards or
-servants of this great palace. 
+  This Spartan but tidy room must belong to one of the guards or servants
+of this great palace. 
 ~
 81 584 9 0 0
 D1
@@ -2061,8 +2055,8 @@ S
 #6119
 Pale Hallway~
   This hallway is much more for utility than for display.  The muted
-amber color which is painted thinly on the walls glows a nice soft
-light to see by. 
+amber color which is painted thinly on the walls glows a nice soft light
+to see by. 
 ~
 81 584 9 0 0
 D0
@@ -2080,8 +2074,8 @@ door west~
 S
 #6120
 Sleeping Chamber~
-  This Spartan but tidy room must belong to one of the guards or
-servants of this great palace. 
+  This Spartan but tidy room must belong to one of the guards or servants
+of this great palace. 
 ~
 81 584 9 0 0
 D1
@@ -2092,7 +2086,7 @@ S
 #6121
 Pale Hallway~
   This hallway is much more for utility than for display.  The muted
-amber color which is painted thinly on the walls glows a nice soft
+amber color which is painted thinly on the walls glows with a nice soft
 light to see by. 
 ~
 81 584 9 0 0
@@ -2111,8 +2105,8 @@ door west~
 S
 #6122
 Sleeping Chamber~
-  This Spartan but tidy room must belong to one of the guards or
-servants of this great palace. 
+  This Spartan but tidy room must belong to one of the guards or servants
+of this great palace. 
 ~
 81 584 9 0 0
 D1
@@ -2122,11 +2116,11 @@ door~
 S
 #6123
 Entrance To The Armory~
-  Massive Doors of Silver and Adamantine block your way to the Sea
-Elves' Armory.  From rumors you are lead to believe that not only does
-this armory have stockpiled some of the finest weapons and armor in the
-world but that it is also is ran by the Famed Elven Smith Silverbow,
-who can repair almost any piece of armor or weapon known in creation. 
+  Massive doors of silver and adamantine block your way to the Sea Elves'
+armory.  From rumors you are led to believe that not only does this
+armory have stockpiled some of the finest weapons and armor in the world
+but that it is also is run by the famed elven smith Silverbow, who can
+repair almost any piece of armor or weapon known in creation. 
 ~
 81 584 9 0 0
 D2
@@ -2140,10 +2134,10 @@ door~
 S
 #6124
 The Sea Elves' Armory~
-  Gleaming weapons and armor surround you from all directions!
-The craftsmanship puts anything you seen or heard of to shame!
-Bows, missiles, breast plates, gauntlets, swords, any countless others
-line the walls around you. 
+  Gleaming weapons and armor surround you from all directions!  The
+craftsmanship puts anything you seen or heard of to shame!  Bows,
+missiles, breast plates, gauntlets, swords, and countless others line the
+walls around you. 
 ~
 81 584 9 0 0
 D0
@@ -2164,11 +2158,11 @@ D3
 0 0 6127
 S
 #6125
-The Sea Elves Armory~
-  Gleaming weapons and armor surround you from all directions!
-The craftsmanship puts anything you seen or heard of to shame!
-Bows, missiles, breast plates, gauntlets, swords, any countless others
-line the walls around you. 
+The Sea Elves' Armory~
+  Gleaming weapons and armor surround you from all directions!  The
+craftsmanship puts anything you seen or heard of to shame! Bows,
+missiles, breast plates, gauntlets, swords, and countless others line the
+walls around you. 
 ~
 81 584 9 0 0
 D2
@@ -2178,10 +2172,10 @@ D2
 S
 #6126
 The Sea Elves' Armory~
-  Gleaming weapons and armor surround you from all directions!
-The craftsmanship puts anything you seen or heard of to shame!
-Bows, missiles, breast plates, gauntlets, swords, any countless others
-line the walls around you. 
+  Gleaming weapons and armor surround you from all directions!  The
+craftsmanship puts anything you seen or heard of to shame!  Bows,
+missiles, breast plates, gauntlets, swords, and countless others line the
+walls around you. 
 ~
 81 584 9 0 0
 D0
@@ -2191,9 +2185,9 @@ D0
 S
 #6127
 SilverBow's Workshop~
-  The skilled SilverBow is here to serve all your repair needs!
-Dozens of anvils, hammers, and other instruments of repair lie on
-the table. ready to work on your damaged equipment. 
+  The skilled SilverBow is here to serve all your repair needs!  Dozens
+of anvils, hammers, and other instruments of repair lie on the table.
+ready to work on your damaged equipment. 
 ~
 81 584 9 0 0
 D1
@@ -2223,13 +2217,13 @@ gate~
 S
 #6129
 Umbrelee's Shrine~
-  You have reached the center of the courtyard and also the great
-Shrine of Umbrelee, Goddess of the Sea Elves and Storms.  There is
-a great pearl arch here.  While the arch is a beautiful artifact what
-really catches your attention is what appears to be an illusion of a
-terrible storm with the arch.  One of the Goddess' most powerful and
-most terrible creations!  Aaaaaahhhhh the Clouds of destruction glow
-with anticipation as the thunder and lightning clash for supremacy! 
+  You have reached the center of the courtyard and also the great Shrine
+of Umbrelee, Goddess of the Sea Elves and Storms.  There is a great pearl
+arch here.  While the arch is a beautiful artifact, what really catches
+your attention is what appears to be an illusion of a terrible storm
+within the arch.  One of the Goddess' most powerful and most terrible
+creations! Aaaaaahhhhh the clouds of destruction glow with anticipation
+as the thunder and lightning clash for supremacy! 
 ~
 81 584 9 0 0
 D0
@@ -2255,9 +2249,9 @@ storm illusion~
 S
 #6130
 Southeastern Corner~
-  It would appear that all parts of the Courtyard are guarded
-heavily! The seafolk keep a tight vigil here to guard their sacred
-shrine from violation and desecration! 
+  It would appear that all parts of the courtyard are guarded heavily!
+The seafolk keep a tight vigil here to guard their sacred shrine from
+violation and desecration! 
 ~
 81 584 9 0 0
 D0
@@ -2271,9 +2265,9 @@ D3
 S
 #6131
 Eastern Courtyard~
-  It would appear that all parts of the Courtyard are guarded
-heavily! The seafolk keep a tight vigil here to guard their sacred
-shrine from violation and desecration! 
+  It would appear that all parts of the Courtyard are guarded heavily!
+The seafolk keep a tight vigil here to guard their sacred shrine from
+violation and desecration! 
 ~
 81 584 9 0 0
 D0
@@ -2291,9 +2285,9 @@ D3
 S
 #6132
 Western Courtyard~
-  It would appear that all parts of the Courtyard are guarded
-heavily! The seafolk keep a tight vigil here to guard their sacred
-shrine from violation and desecration! 
+  It would appear that all parts of the Courtyard are guarded heavily!
+The seafolk keep a tight vigil here to guard their sacred shrine from
+violation and desecration! 
 ~
 81 584 9 0 0
 D0
@@ -2311,9 +2305,9 @@ D2
 S
 #6133
 Southwestern Corner~
-  It would appear that all parts of the Courtyard are guarded
-heavily! The seafolk keep a tight vigil here to guard their sacred
-shrine from violation and desecration! 
+  It would appear that all parts of the Courtyard are guarded heavily!
+The seafolk keep a tight vigil here to guard their sacred shrine from
+violation and desecration! 
 ~
 81 584 9 0 0
 D0
@@ -2327,9 +2321,9 @@ D1
 S
 #6134
 Northern Courtyard~
-  As you leave the Shrine of Umbrelee behind you a feeling that you
-are being watched or rather tested passes over you for a second.
-Up ahead you see another set of gates blocking your way! 
+  As you leave the Shrine of Umbrelee behind you a feeling that you are
+being watched or rather tested passes over you for a second.  Up ahead
+you see another set of gates blocking your way! 
 ~
 81 584 9 0 0
 D0
@@ -2351,9 +2345,9 @@ D3
 S
 #6135
 Northeastern Corner~
-  It would appear that all parts of the Courtyard are guarded
-heavily! The seafolk keep a tight vigil here to guard their sacred
-shrine from violation and desecration! 
+  It would appear that all parts of the Courtyard are guarded heavily!
+The seafolk keep a tight vigil here to guard their sacred shrine from
+violation and desecration! 
 ~
 81 584 9 0 0
 D2
@@ -2367,9 +2361,9 @@ D3
 S
 #6136
 Northwestern Corner~
-  It would appear that all parts of the Courtyard are guarded
-heavily! The seafolk keep a tight vigil here to guard their sacred
-shrine from violation and desecration! 
+  It would appear that all parts of the Courtyard are guarded heavily!
+The seafolk keep a tight vigil here to guard their sacred shrine from
+violation and desecration! 
 ~
 81 584 9 0 0
 D1
@@ -2383,9 +2377,9 @@ D2
 S
 #6137
 Entrance to the Inner Palace~
-  A final set of gates block your way to the Inner Palace!  As you
-set forth to attempt to open the gates guards from both sides of the
-gates rush you! 
+  A final set of gates block your way to the Inner Palace!  As you set
+forth to attempt to open the gates, guards from both sides of the gates
+rush you! 
 ~
 81 584 9 0 0
 D0
@@ -2399,9 +2393,8 @@ D2
 S
 #6138
 Pearly White Hallway~
-  This narrow hallway has the texture of fine pearl and soft
-leather. The gleaming walls give off a soothing aura of peace and
-tranquility. 
+  This narrow hallway has the texture of fine pearl and soft leather. 
+The gleaming walls give off a soothing aura of peace and tranquility. 
 ~
 81 584 9 0 0
 D0
@@ -2415,9 +2408,8 @@ gate~
 S
 #6139
 Pearly White Hallway~
-  This narrow hallway has the texture of fine pearl and soft
-leather. The gleaming walls give off a soothing aura of peace and
-tranquility. 
+  This narrow hallway has the texture of fine pearl and soft leather. 
+The gleaming walls give off a soothing aura of peace and tranquility.
 ~
 81 584 9 0 0
 D0
@@ -2431,10 +2423,9 @@ D2
 S
 #6140
 Entrance to the Throne Room~
-  Your heart beats faster as you come closer to the Throne Room.
-Will the fabled rulers of the Sea Elves be here?  A simple silver
-door is all that stands in your way ---- oh and a few Palace Guards
-of course! 
+  Your heart beats faster as you come closer to the Throne Room.  Will
+the fabled rulers of the Sea Elves be here?  A simple silver door is all
+that stands in your way ---- oh and a few Palace Guards of course! 
 ~
 81 584 9 0 0
 D0
@@ -2448,11 +2439,11 @@ D2
 S
 #6141
 Throne Room~
-  Two great thrones made completely out of opal stand before you.
-But your mouth drops open not at the thrones but at the pair that sits
-in them.  The King and Queen of the Sea Elves are the pinnacles of
-nobility and weal.  Equal Rulers of this Realm, they seek to destroy
-the evil Saughin and make the undersea kingdom one of peace! 
+  Two great thrones made completely out of opal stand before you, but
+your mouth drops open not at the thrones but at the pair that sits in
+them.  The King and Queen of the Sea Elves are the pinnacles of nobility
+and weal.  Equal Rulers of this Realm, they seek to destroy the evil
+Saughin and make the undersea kingdom one of peace! 
 ~
 81 584 9 0 0
 D2
@@ -2467,9 +2458,9 @@ S
 #6142
 Inside the Storm~
   As you touch the illusion of the Storm the Pearl Amulet bursts into
-golden light and you find yourself in an actual storm!  A glowing
-object hangs in mid-air next to you.  As you touch the glowing object
-the storm begins to worsen to almost disastrous levels of fury! 
+golden light and you find yourself in an actual storm!  A glowing object
+hangs in mid-air next to you.  As you touch the glowing object the storm
+begins to worsen to almost disastrous levels of fury! 
 ~
 81 589 -1 50 6154 1 0
 S
@@ -2485,10 +2476,10 @@ door throne~
 S
 #6144
 Battered Trees~
-  It looks like something tried to repeatedly bang into the trees
-here! The forest appears to be receding to the east.  It is strange
-though that while the trees are heavily damaged there is no sign or
-evidence of what could have done such wreckage! 
+  It looks like something tried to repeatedly bang into the trees here!
+The forest appears to be receding to the east.  It is strange though that
+while the trees are heavily damaged there is no sign or evidence of what
+could have done such wreckage! 
 ~
 81 585 9 0 0
 D0
@@ -2502,9 +2493,9 @@ D1
 S
 #6145
 Receding Forest~
-  As the forest recedes more and more displays damage done by teeth
-is becoming apparent.  To the south you see a great mountain rise
-out of the ocean floor! 
+  As the forest recedes more and more displays damage done by teeth is
+becoming apparent.  To the south you see a great mountain rise out of the
+ocean floor! 
 ~
 81 585 9 0 0
 D2
@@ -2518,8 +2509,8 @@ D3
 S
 #6146
 Barren Floor~
-  Nothing alive is here!  The floor is scarred by great beasts of
-the deep battling and slaying all that trespasses here! 
+  Nothing alive is here!  The floor is scarred by great beasts of the
+deep battling and slaying all that trespasses here! 
 ~
 81 585 9 0 0
 D0
@@ -2547,8 +2538,8 @@ D5
 S
 #6148
 Shark's Den~
-  You find yourself in the resting place of the greatest predators
-of the deep!  Sharks of every kind inhabit this area! 
+  You find yourself in the resting place of the greatest predators of the
+deep!  Sharks of every kind inhabit this area! 
 ~
 81 585 9 0 0
 D0
@@ -2574,8 +2565,8 @@ D4
 S
 #6149
 Shark's Den~
-  You find yourself in the resting place of the greatest predators
-of the deep!  Sharks of every kind inhabit this area! 
+  You find yourself in the resting place of the greatest predators of the
+deep!  Sharks of every kind inhabit this area! 
 ~
 81 585 9 0 0
 D1
@@ -2585,8 +2576,8 @@ D1
 S
 #6150
 Shark's Den~
-  You find yourself in the resting place of the greatest predators
-of the deep!  Sharks of every kind inhabit this area! 
+  You find yourself in the resting place of the greatest predators of the
+deep!  Sharks of every kind inhabit this area! 
 ~
 81 585 9 0 0
 D0
@@ -2596,8 +2587,8 @@ D0
 S
 #6151
 Shark's Den~
-  You find yourself in the resting place of the greatest predators
-of the deep!  Sharks of every kind inhabit this area! 
+  You find yourself in the resting place of the greatest predators of the
+deep!  Sharks of every kind inhabit this area! 
 ~
 81 585 9 0 0
 D2
@@ -2607,8 +2598,8 @@ D2
 S
 #6152
 Shark's Den~
-  You find yourself in the resting place of the greatest predators
-of the deep!  Sharks of every kind inhabit this area! 
+  You find yourself in the resting place of the greatest predators of the
+deep!  Sharks of every kind inhabit this area! 
 ~
 81 585 9 0 0
 D3
@@ -2618,9 +2609,9 @@ D3
 S
 #6153
 The Lair of the Giant Crab~
-  As you come too you find yourself in a disgusting cave filled
-with skeletons and other let's say unmentionables.  As you shake the
-cobwebs out of your head a skittering sound is heard. 
+  As you come to you find yourself in a disgusting cave filled with
+skeletons and other let's say unmentionables.  As you shake the cobwebs
+out of your head a skittering sound is heard. 
 ~
 81 585 9 0 0
 D4
@@ -2635,11 +2626,11 @@ Fried to Death!~
 81 589 9 0 0
 S
 #6155
-!!!!!!!  UH O !!!!!!!!~
-  WOW!!!  Its dark.  You know the high level psionic guildmaster
-is around here somewhere, but where?  This room looks simple
-enough... WAIT...  what was that...
-  ...  CLICK CLICK ...  WHOOSH!!! 
+!!!!!!!  UH O  !!!!!!!!~
+  WOW!!!  Its dark.  You know the high level psionic guildmaster is
+around here somewhere, but where?  This room looks simple enough...
+WAIT...  what was that...
+  ... CLICK CLICK ...  WHOOSH!!! 
 ~
 81 589 -1 6 6051 1 0
 D0
@@ -2653,9 +2644,8 @@ D5
 S
 #6156
 Challenge!!!~
-  The walls seems to encase you in a tomb of rock.  It is very tight
-in here.  Wait was that a movement...  You can see a glowing light
-below. 
+  The walls seems to encase you in a tomb of rock.  It is very tight in
+here.  Wait, was that a movement...  You can see a glowing light below. 
 ~
 81 588 1
 D2
@@ -2669,9 +2659,9 @@ D3
 S
 #6157
 Entrance to the Psionist's guild~
-  You smell the familiar scent of incense throughout this oblong
-shaped chamber.  There is a large man cloaked in strange glowing
-robes standing before you!! 
+  You smell the familiar scent of incense throughout this oblong shaped
+chamber.  There is a large man cloaked in strange glowing robes standing
+before you!! 
 ~
 82 588 0
 D1
@@ -2685,8 +2675,9 @@ D5
 S
 #6158
 The Pancea library of mentalist knowledge!!~
-  Wow!  You have never seen so many books in your entire life.
-You find it odd they are in this watery environment. 
+  Wow!  You have never seen so many books in your entire life.  You find
+it odd they are in such good condition considering the proximity of water
+to this room. 
 ~
 82 524 0
 D4

@@ -22,7 +22,7 @@ leader wight~
 the Wight leader~
 Before you stands a very powerful looking Wight.
 ~
-This Wight seems to be the leader of this whole clan. He looks very
+This Wight seems to be the leader of this whole clan.  He looks very
 powerful, and even though he cannot see you, he seems to know you're
 there.
 ~
@@ -59,8 +59,8 @@ greater mummy~
 a large Mummy~
 Before you stands a very large mummy guarding its tomb.
 ~
-This mummy stands about 6 feet tall and is draped in tattered raping. It
-appears to be guarding the tomb in which it was buried.
+This mummy stands about 6 feet tall and is draped in tattered wrapping. 
+It appears to be guarding the tomb in which it was buried.
 ~
 33554528 33554436 0 A 5
 55 -20 -20 55d8+2095 6d8+28
@@ -136,10 +136,10 @@ use~
 3 1000 500
 E
 book~
-  Behold the ancient tomb of the Zakreen. An ancient civilization
-which made an evil pact with a sinister being. Though they flourished
-for years due to it, they soon met their doom since they all died of
-an ancient curse. This curse has forced them to walk the earth forever
+  Behold the ancient tomb of the Zakreen.  An ancient civilization which
+made an evil pact with a sinister being.  Though they flourished for
+years due to it, they soon met their doom since they all died of an
+ancient curse.  This curse has forced them to walk the earth forever
 as unholy slaves of the evil being which tricked them.
 ~
 #11581
@@ -162,10 +162,10 @@ L
 #ROOMS
 #11578
 A Winding Staircase~
-   As you enter the crypt you see before you a very large and gothic
-staircase. It seems to twist and wind its way down for many feet. All
+  As you enter the crypt you see before you a very large and gothic
+staircase.  It seems to twist and wind its way down for many feet.  All
 along the sides of the staircase are torches, which seem to have been lit
-for years. This place is very strange to you. Death and decay permeates
+for years.  This place is very strange to you.  Death and decay permeate
 the air with its foul stench as it surrounds you.
 ~
 0 4 0
@@ -180,10 +180,10 @@ D3
 S
 #11579
 A Winding Staircase~
-  Still this large gothic staircase descends. The torches on the walls
-give an eerie candle-like glow as your shadow is cast upon the wall. Even
-your shadow does not seem right. This place is very old, and the smell of
-it would go along with that theory.
+  Still this large gothic staircase descends.  The torches on the walls
+give an eerie candle-like glow as your shadow is cast upon the wall. 
+Even your shadow does not seem right.  This place is very old, and the
+smell of it would go along with that theory.
 ~
 0 4 0
 D5
@@ -198,9 +198,9 @@ S
 #11580
 A Winding Staircase~
   Finally, after going  about 40 feet down, you see where the staircase
-separates. It now  levels off to a hallway to your north, and also
-continues downwards. As you look down the hallway you see that it goes on
-for another 50 feet, then ends at a large oak door.
+separates.  It now  levels off to a hallway to your north, and also
+continues downwards.  As you look down the hallway you see that it goes
+on for another 50 feet, then ends at a large oak door.
 ~
 0 0 0
 D4
@@ -218,9 +218,9 @@ D5
 S
 #11581
 Lit Hallway~
-  As you walk down the 50 foot hallway, you reach the door. The door
+  As you walk down the 50 foot hallway, you reach the door.  The door
 seems to be very thick and sturdy for its age, besides being reinforced
-with steel. Something tells you if the door doesn’t open, you shouldn't
+with steel.  Something tells you if the door doesn’t open, you shouldn't
 even try.
 ~
 0 0 0
@@ -236,10 +236,10 @@ S
 #11582
 Lit Hallway~
   Now that you have passed the huge door, you see in front of you a very
-large library. This must be the tombs' entire history, all gathered
-together in one place. Everything you ever wanted to know about them
-seems to be right here. The library ahead seems darker; still visible, 
-yet darker. You think nothing of it and decide to continue walking.
+large library.  This must be the tombs' entire history, all gathered
+together in one place.  Everything you ever wanted to know about them
+seems to be right here.  The library ahead seems darker; still visible, 
+yet darker.  You think nothing of it and decide to continue walking.
 ~
 0 0 0
 D2
@@ -253,12 +253,12 @@ D0
 S
 #11583
 The Library~
-  You are now standing in a huge library filled with books. Stacks of
+  You are now standing in a huge library filled with books.  Stacks of
 them are placed in neatly arranged rows, which seem to reach the ceiling.
-All around you are diaries, dictionaries, and biographies. As you walk
-through the stacks of books you think you just saw something. It appeared
-to be a strange humanoid figure that just flashed through your line of
-vision.
+All around you are diaries, dictionaries, and biographies.  As you walk
+through the stacks of books you think you just saw something.  It
+appeared to be a strange humanoid figure that just flashed through your
+line of vision.
 ~
 0 0 0
 D2
@@ -276,11 +276,11 @@ D3
 S
 #11584
 The Library~
-  Now you walk over and under mounds of books. They seem to be
-everywhere. This library is the history of whatever civilization use to
-be here. You see that strange dark blur wisp by again. This time you get
-a good look at it and shiver in fright and terror. It appears to be some
-type of undead creature. What, you don’t know!
+  Now you walk over and under mounds of books.  They seem to be
+everywhere.  This library is the history of whatever civilization use to
+be here.  You see that strange dark blur wisp by again.  This time you
+get a good look at it and shiver in fright and terror.  It appears to be
+some type of undead creature.  What, you don't know!
 ~
 0 0 0
 D3
@@ -294,9 +294,9 @@ D1
 S
 #11585
 The Eastern Walkway~
-  You end your walk through the row of stacks of books. As you reach the
-corner, you see that there are many more rows like this one. This place
-seems to have that hint of death again. Even though you see nothing but
+  You end your walk through the row of stacks of books.  As you reach the
+corner, you see that there are many more rows like this one.  This place
+seems to have that hint of death again.  Even though you see nothing but
 books, something else must be here.
 ~
 0 0 0
@@ -312,8 +312,8 @@ S
 #11586
 The Eastern Walkway~
   The walkway goes on for about 40 feet, and is bathed in a soft golden
-light from the ancient torches which  hang from the walls. To your left
-are more stacks of books. These stacks seem to be about 15 feet high.
+light from the ancient torches which  hang from the walls.  To your left
+are more stacks of books.  These stacks seem to be about 15 feet high. 
 Even though you are unable to see around them, you know there is
 something hiding in here.
 ~
@@ -334,10 +334,10 @@ S
 #11587
 The Eastern Walkway~
   The walkway goes on for about 20 feet, and is bathed in a soft golden
-light from the ancient torches which still light the room. To your left
-are stacks of books. These stacks seem to be about 15 feet high. Even
-though your unable to see around them,  you know there is something
-hiding in here.
+light from the ancient torches which still light the room.  To your left
+are stacks of books.  These stacks seem to be about 15 feet high.  Even
+though your unable to see around them, you know there is something hiding
+in here.
 ~
 0 0 0
 D2
@@ -359,9 +359,9 @@ D1
 S
 #11588
 The Eastern Walkway~
-  Here the walkway stops and takes a sudden turn to the left. A soft
+  Here the walkway stops and takes a sudden turn to the left.  A soft
 golden light fills the room from the ancient torches hanging from the
-walls. To your left are stacks of books. These stacks seem to be around
+walls.  To your left are stacks of books.  These stacks seem to be around
 15 feet high.  Even though your unable to see around them, you know there
 is something hiding in here.
 ~
@@ -377,8 +377,8 @@ D3
 S
 #11589
 The Back Hall~
-  Now you seem to be at the back of the library. The hall continues to
-the west, which leads to the other side of the library; and also takes a
+  Now you seem to be at the back of the library.  The hall continues to
+the west, which leads to the other side of the library.  It also takes a
 sharp turn to the right up ahead. 
 ~
 0 0 0
@@ -393,9 +393,9 @@ D3
 S
 #11590
 The Back Hall~
-  You can now see that the hallway does split to the north. All around
-you is the smell of death. You can hardly stand it, but you gather
-strength and continue onward. You wonder what might have created such a
+  You can now see that the hallway does split to the north.  All around
+you is the smell of death.  You can hardly stand it, but you gather
+strength and continue onward.  You wonder what might have created such a
 stench.
 ~
 0 0 0
@@ -414,8 +414,8 @@ D0
 S
 #11591
 The Back Hall~
-  Now you are at the back of the library. The hall continues to the west,
-which leads to the other side of the library.
+  Now you are at the back of the library.  The hall continues to the
+west, which leads to the other side of the library.
 ~
 0 0 0
 D1
@@ -429,11 +429,11 @@ D3
 S
 #11592
 The Western Walkway~
-  Here the walkway stops and takes a sudden turn to the left. A soft
+  Here the walkway stops and takes a sudden turn to the left.  A soft
 golden glow fills the room from the ancient torches hanging on the walls.
-To your right are stacks of books. These stacks seem to be around 15 feet
-high. Even though you are unable to see around them, you know there is
-something hiding in here.
+To your right are stacks of books.  These stacks seem to be around 15
+feet high.  Even though you are unable to see around them, you know there
+is something hiding in here.
 ~
 0 0 0
 D1
@@ -447,11 +447,11 @@ D2
 S
 #11593
 The Western Walkway~
-  The walkway goes on for about 40 feet, and  is bathed in a soft golden
-light from the ancient torches hanging from the walls. To your right are
-stacks of books. These stacks seem to be around 15 feet high. Even though
-you are unable to see around them, you know there is something hiding in
-here.
+  The walkway goes on for about 40 feet, and is bathed in a soft golden
+light from the ancient torches hanging from the walls.  To your right are
+stacks of books.  These stacks seem to be around 15 feet high.  Even
+though you are unable to see around them, you know there is something
+hiding in here.
 ~
 0 0 0
 D0
@@ -474,10 +474,10 @@ S
 #11594
 The Western Walkway~
   The walkway goes on for about 40 feet, and is bathed in a soft golden
-light from the ancient torches hanging on the walls. To your right are
-stacks of books. These stacks seem to be around 15 feet high. Even though
-you are unable to see around them, you know there is something hiding in
-here
+light from the ancient torches hanging on the walls.  To your right are
+stacks of books.  These stacks seem to be around 15 feet high.  Even
+though you are unable to see around them, you know there is something
+hiding in here.
 ~
 0 0 0
 D0
@@ -495,10 +495,10 @@ D1
 S
 #11595
 The Western Walkway~
-  You end your walk through the stacks of books. As you reach the corner,
-you see that there are many more rows like this.  This place now seems to
-have that hint of death again. Even though you see nothing but books,
-something else must be here.
+  You end your walk through the stacks of books.  As you reach the
+corner, you see that there are many more rows like this.  This place now
+seems to have that hint of death again.  Even though you see nothing but
+books, something else must be here.
 ~
 0 0 0
 D0
@@ -512,11 +512,11 @@ D1
 S
 #11596
 The Library~
-  Now you walk over and under mounds of books. They are everywhere! It
+  Now you walk over and under mounds of books.  They are everywhere!  It
 seems that this library is the history of whatever civilization lived
-here. You see that strange dark blur wisp by again. This time you get a
-good look at it and shiver in fright and terror. It appears to be some
-type of undead creature. What, you don’t know!
+here.  You see that strange dark blur wisp by again.  This time you get a
+good look at it and shiver in fright and terror.  It appears to be some
+type of undead creature.  What, you don’t know!
 ~
 0 0 0
 D3
@@ -530,10 +530,10 @@ D1
 S
 #11597
 A Large Row of Books~
-  As you walk down this huge long walkway between the stack of books, you
-pass by what you thought to be a human. Yet, when you look back it is
-gone. The light from the torches has grown dim, and it is becoming darker
-as you go onward.
+  As you walk down this huge long walkway between the stacks of books you
+pass by what you thought to be a human, yet when you look back it is
+gone.  The light from the torches has grown dim, and it is becoming
+darker as you go onward.
 ~
 0 0 0
 D1
@@ -547,9 +547,9 @@ D3
 S
 #11598
 A Large Row of Books~
-  When you walk further down the hall, you trip over a large book, which
-seems to have been left there recently. Now you know there is something
-in here! You’ve seen it, and now you gaze upon the things it has left
+  When you walk further down the hall you trip over a large book which
+seems to have been left there recently.  Now you know there is something
+in here!  You’ve seen it, and now you gaze upon the things it has left
 lying around.
 ~
 0 0 0
@@ -564,11 +564,11 @@ D3
 S
 #11599
 A Large Row of Books~
-  As you continue your walk down the hallway between the stack of books,
+  As you continue your walk down the hallway between the stacks of books,
 you find that your path has been blocked by a stack of books which has
-fallen over, making  it almost impossible to reach the  other side. You
-decide to move these books out of the way. By doing so, you clear a small
-path through them and continue on.
+fallen over, making it almost impossible to reach the other side.  You
+decide to move these books out of the way.  By doing so, you clear a
+small path through them and continue on.
 ~
 0 0 0
 D1
@@ -583,9 +583,9 @@ S
 #11600
 A Large Row of Books~
   All along this hallway are stacks of the oldest books you have ever
-seen. Ancient tombs and books of magic are everywhere. Horrid undead
+seen.  Ancient tombs and books of magic are everywhere.  Horrid undead
 creatures, which seem to have made this place their home, swarm the
-hallway. Their mere presence frightens and terrorizes you!
+hallway.  Their mere presence frightens and terrorizes you!
 ~
 0 0 0
 D1
@@ -600,8 +600,8 @@ S
 #11601
 A Large Row of Books~
   As you walk through the hall, you sense that something strange is
-about. Looking around you see a strange book with mystic writings upon
-it. You feel very compelled to read the book since it seems to almost
+about.  Looking around you see a strange book with mystic writings upon
+it.  You feel very compelled to read the book since it seems to almost
 stare at you.
 ~
 0 0 0
@@ -616,9 +616,9 @@ D3
 S
 #11602
 A Large Row of Books~
-  These creatures, which seem to be wights, swarm this place. They all
-appear to follow one will. You wonder what this one will is, and debate
-on whether you should find out. Why not continue since you've come this
+  These creatures, which seem to be wights, swarm this place.  They all
+appear to follow one will.  You wonder what this one will is, and debate
+on whether you should find out.  Why not continue since you've come this
 far already?  No sense in turning back now, is there?
 ~
 0 0 0
@@ -633,8 +633,8 @@ D3
 S
 #11603
 A Stairway~
-  Before you is a large stairway. It's not as gothic and huge as the one
-that used to be here, yet still very impressive. You sense a strange
+  Before you is a large stairway.  It's not as gothic and huge as the one
+that used to be here, yet still very impressive.  You sense a strange
 smell of death coming up from the stairway.
 ~
 0 0 0
@@ -649,8 +649,8 @@ D5
 S
 #11604
 A Stairway~
-  Before you is a large stairway. It's not as gothic and huge as the one
-that used to be here, yet still very impressive. You sense a strange
+  Before you is a large stairway.  It's not as gothic and huge as the one
+that used to be here, yet still very impressive.  You sense a strange
 smell of death coming up from the stairway.
 ~
 0 0 0
@@ -667,7 +667,7 @@ S
 The Back Hallway~
   As you turn to the left, you take a good look and see that the hallway
 is lit by torches, which are hanging on the walls.  About 30 feet ahead
-of you is a large door. The door is closed at the moment. You wonder if
+of you is a large door.  The door is closed at the moment.  You wonder if
 you should leave it this way as you move closer to it.
 ~
 0 0 0
@@ -682,12 +682,12 @@ D0
 S
 #11606
 The Back Hallway~
-  You have come to the end of the hallway. To the north you see a very
-large oaken door blocking your path. You wonder if the door is unlocked,
+  You have come to the end of the hallway.  To the north you see a very
+large oaken door blocking your path.  You wonder if the door is unlocked,
 and if it is, do you really want to know what is on the other side of it?
 Your strange need for adventure, or some other need, drives you onward
-despite the fact that the stench of death is all around. The thought that
-maybe you're crazy enters your head as you continue on!
+despite the fact that the stench of death is all around.  The thought
+that maybe you're crazy enters your head as you continue on!
 ~
 0 0 0
 D2
@@ -702,8 +702,8 @@ S
 #11607
 The Leaders Room~
   As you walk past the door, you step into a very large room with the
-smell of death all about it. You gaze around for a while and then notice
-the faint outline of a strange figure in the darkness. As you peer more
+smell of death all about it.  You gaze around for a while and then notice
+the faint outline of a strange figure in the darkness.  As you peer more
 closely, the figure emerges from the darkness and rushes toward you.
 ~
 0 0 0
@@ -715,7 +715,7 @@ S
 #11608
 A Winding Staircase~
   You have reached the end of the staircase, and before you lies a long
-hallway. The stench of death, which permeates your senses, is even  worse
+hallway.  The stench of death, which permeates your senses, is even worse
 than before and gives you a bad feeling about this floor.
 ~
 0 0 0
@@ -731,8 +731,8 @@ S
 #11609
 A Rank Hallway~
   As soon as you walk away from the stairs and into the hallway you are
-hit by a rank smell of death. The stench is so foul you almost lose
-consciousness. All around you torches are still lit from what seems like
+hit by a rank smell of death.  The stench is so foul you almost lose
+consciousness.  All around you torches are still lit from what seems like
 the beginning of time.
 ~
 0 0 0
@@ -748,10 +748,10 @@ S
 #11610
 A Rank Hallway~
   As you walk through the horrible smelling hallway, you see an opening
-up ahead. Gee, any idea what could be in there that would cause such a
+up ahead.  Gee, any idea what could be in there that would cause such a
 rank smell of death?  Finding an inner sense of fear and excitement
 building within you at the thought of such a mystery, you continue
-forward! Hey, just a thought....got your coffin ready yet?
+forward!  Hey, just a thought... got your coffin ready yet?
 ~
 0 0 0
 D2
@@ -766,9 +766,9 @@ S
 #11611
 The Catacombs~
   As you gaze around, you can see where the terrible smell of death was
-coming from. All about you is a huge catacomb. Dead bodies, not too
+coming from.  All about you is a huge catacomb.  Dead bodies, not too
 well-preserved, lie reverently on marble slabs that have been placed
-neatly in rows. The stench of this place is overwhelming. You want to
+neatly in rows.  The stench of this place is overwhelming.  You want to
 just run away as fast as you can, but you don’t.
 ~
 0 0 0
@@ -788,7 +788,7 @@ S
 #11612
 The Catacombs~
   As you walk through this strange place, you notice strange black
-human-like figures moving about. Northward is one of the many rows of
+human-like figures moving about.  Northward is one of the many rows of
 marble slabs which reverently hold the dead, and the small hallway you
 are now in seems to go on for a while longer.
 ~
@@ -826,7 +826,7 @@ S
 #11614
 Along The Eastern Wall~
   You now seem to be walking along the wall that's outside the catacombs.
-Nothing here seems normal and everything seems evil. "What are those
+Nothing here seems normal and everything seems evil.  "What are those
 things?" you wonder as you look at the human-like figures.
 ~
 0 0 0
@@ -841,7 +841,7 @@ D0
 S
 #11615
 Along The Eastern Wall~
-  Walking along you see many rows of corpses all about. All of the rows
+  Walking along you see many rows of corpses all about.  All of the rows
 appear to be the same.  This whole place has been decorated in strange
 Egyptian runes.
 ~
@@ -861,9 +861,9 @@ D0
 S
 #11616
 Along The Eastern Wall~
-  Now all of the rows and walls seem to look alike. Never before have you
-ever seen so many dead bodies. Torches still give an eerie glow, and your
-shadow is cast upon walls in a very unnatural way.
+  Now all of the rows and walls seem to look alike.  Never before have
+you ever seen so many dead bodies.  Torches still give an eerie glow, and
+your shadow is cast upon walls in a very unnatural way.
 ~
 0 0 0
 D2
@@ -878,9 +878,9 @@ S
 #11617
 The Back of The Catacombs~
   You have followed the wall all the way to the back of the catacombs, or
-at least you think it is the back. The whole place is rank with the smell
-of rotting death. You feel you must get out of here before you become
-quite insane.
+at least you think it is the back.  The whole place is rank with the
+smell of rotting death.  You feel you must get out of here before you
+become quite insane.
 ~
 0 0 0
 D2
@@ -894,7 +894,7 @@ D3
 S
 #11618
 The Back of The Catacombs~
-  You can now see that this is actually the back of the catacombs. You
+  You can now see that this is actually the back of the catacombs.  You
 see another rank-smelling row of dead bodies placed in reverent positions
 on marble slabs. 
 ~
@@ -915,8 +915,8 @@ S
 #11619
 A Small Staircase~
   You have walked into a tiny area where there is a small staircase
-leading down. How far down does it go and where does it lead to? You
-don’t know. You only hope it's out of this horrible place.
+leading down.  How far down does it go and where does it lead to?  You
+don’t know.  You only hope it's out of this horrible place.
 ~
 0 0 0
 D1
@@ -934,7 +934,7 @@ D5
 S
 #11620
 The Back of The Catacombs~
-  You can now see that this is actually the back of the catacombs. You
+  You can now see that this is actually the back of the catacombs.  You
 see another rank smelling row of dead bodies placed in reverent positions
 on shelves. 
 ~
@@ -954,9 +954,9 @@ D3
 S
 #11621
 A Large Tomb~
-  Before you is a huge tomb covered in jewels and made of gold. A huge
-human-like figure is standing next to the tomb, guarding it. "What
-the.....?" you wonder. Suddenly it yells in a hideous voice "Intruder!",
+  Before you is a huge tomb covered in jewels and made of gold.  A huge
+human-like figure is standing next to the tomb, guarding it.  "What
+the...?" you wonder.  Suddenly it yells in a hideous voice "Intruder!",
 and heads toward you.
 ~
 0 0 0
@@ -972,8 +972,8 @@ S
 #11622
 Along The Western Wall~
   Walking along the western wall, you see that mold and huge
-delicately-woven spider webs cover it. The human-like figures seem to be
-everywhere. You hear a whisper of something so evil you feel as if you
+delicately-woven spider webs cover it.  The human-like figures seem to be
+everywhere.  You hear a whisper of something so evil you feel as if you
 are going to run in terror this instant.
 ~
 0 0 0
@@ -989,8 +989,8 @@ S
 #11623
 Along The Western Wall~
   Walking along the western wall, you see that mold and huge
-delicately-woven spider webs cover it. The human-like figures seem to be
-everywhere. You hear a whisper of something so evil you feel as if you
+delicately-woven spider webs cover it.  The human-like figures seem to be
+everywhere.  You hear a whisper of something so evil you feel as if you
 are going to run in terror this instant.
 ~
 0 0 0
@@ -1021,10 +1021,10 @@ D0
 S
 #11625
 The Catacombs~
-  You continue your walk through this desolate place. An aura of evil
-surrounds you, and nothing appears to be living. Even the human-like
-figures you see don't really realize that they aren't alive.Their haunted
-whispers seems to wrench your soul.
+  You continue your walk through this desolate place.  An aura of evil
+surrounds you, and nothing appears to be living.  Even the human-like
+figures you see don't really realize that they aren't alive.  Their
+haunted whispers seems to wrench your soul.
 ~
 0 0 0
 D0
@@ -1038,9 +1038,9 @@ D1
 S
 #11626
 The Catacombs~
-  Never before have you seen so many dead bodies. This place must have
-been the burial site for an entire city! Why is it down here, and where
-did it come from? You ponder for quite some time and still are no closer
+  Never before have you seen so many dead bodies.  This place must have
+been the burial site for an entire city!  Why is it down here, and where
+did it come from?  You ponder for quite some time and still are no closer
 to an answer.
 ~
 0 0 0
@@ -1060,8 +1060,8 @@ S
 #11627
 A Row of Tombs~
   As you walk down a small hall between the marble slabs reverently
-holding the dead, you stumble upon something strange. As you look at it,
-it seems to be a small skull. The skull definitely isn’t human, and
+holding the dead, you stumble upon something strange.  As you look at it,
+it seems to be a small skull.  The skull definitely isn’t human, and
 considering that all the corpses here appear to be human, this scares
 you.
 ~
@@ -1078,7 +1078,7 @@ S
 #11628
 A Row of Tombs~
   From what you can tell there are thousands of bodies lying all about on
-marble slabs. The things which you see must be from something that
+marble slabs.  The things which you see must be from something that
 happened to this place long ago.
 ~
 0 0 0
@@ -1093,10 +1093,10 @@ D0
 S
 #11629
 A Row of Tombs~
-  This row seems to end up ahead. You are thankful somehow and are not
-sure why, but you are. Perhaps this feeling is caused by the overwhelming
-stench of death, the eeriness of the room, or the haunting whispers you
-hear. Either way you want it to end.
+  This row seems to end up ahead.  You are thankful somehow and are not
+sure why, but you are.  Perhaps this feeling is caused by the
+overwhelming stench of death, the eeriness of the room, or the haunting
+whispers you hear.  Either way you want it to end.
 ~
 0 0 0
 D2
@@ -1111,10 +1111,10 @@ S
 #11630
 A Row of Tombs~
   All along the walls of this place are marble slabs reverently holding
-the dead. The humanoid things you see all about must have been the result
-of some  horrible tragedy that happened to this place. You do not have a
-clue as to what might have caused it, but you hope it doesn’t happen to
-you.
+the dead.  The humanoid things you see all about must have been the
+result of some horrible tragedy that happened to this place.  You do not
+have a clue as to what might have caused it, but you hope it doesn’t
+happen to you.
 ~
 0 0 0
 D2
@@ -1143,9 +1143,9 @@ D2
 S
 #11632
 A Row of Tombs~
-  This place is terrible! Your only company is death, at least the Ankheg
-were alive! Here there is nothing but the silent whispers of impending
-doom.
+  This place is terrible!  Your only company is death, at least the
+Ankhegs were alive!  Here there is nothing but the silent whispers of
+impending doom.
 ~
 0 0 0
 D2
@@ -1159,7 +1159,7 @@ D0
 S
 #11633
 A Small Stairway~
-  Here the stairway ends and it only leads back up. You still wonder who
+  Here the stairway ends and it only leads back up.  You still wonder who
 made all of this, but are unable to think of any kind of answer.
 ~
 0 0 0
@@ -1174,8 +1174,8 @@ D4
 S
 #11634
 A Small Stairway~
-  Here the stairway ends, and it only leads back up. You still wonder who
-made all this, but are unable to think of any kind of answer.
+  Here the stairway ends, and it only leads back up.  You still wonder
+who made all this, but are unable to think of any kind of answer.
 ~
 0 0 0
 D3
@@ -1189,8 +1189,8 @@ D4
 S
 #11635
 At The Base of The Stairs~
-  After walking down the long stairway you reach the bottom. Now looking
-about, you spot a door which is 50 feet to the north. Since there’s no
+  After walking down the long stairway you reach the bottom.  Now looking
+about, you spot a door which is 50 feet to the north.  Since there's no
 place else for you to go, you walk onward.
 ~
 0 0 0
@@ -1205,10 +1205,10 @@ D4
 S
 #11636
 The Entrance~
-   You now seem to be at the entrance of the catacombs. A large golden
+   You now seem to be at the entrance of the catacombs.  A large golden
 door blocks your way north, which is covered in strange runes of magical
-origin. This room is better lit. Torches line the wall in an almost
-ceremonial way. This place was to never be found, yet you seem to have
+origin.  This room is better lit.  Torches line the wall in an almost
+ceremonial way.  This place was to never be found, yet you seem to have
 been the unfortunate one to do so. 
 ~
 0 0 0

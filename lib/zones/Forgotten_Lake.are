@@ -25,7 +25,7 @@ a Deep Dragon~
 A rather large looking Deep Dragon stands here.
 ~
 It's about the size of a house and looks as if it could easily destroy
-quit a few.
+quite a few.
 ~
 64 33554432 0 A 4
 50 -20 -20 50d8+1721 5d8+28
@@ -42,7 +42,7 @@ small deep dragon~
 A small Deep Dragon~
 A small Deep Dragon is here.
 ~
-This Dragon appears to be about 30 feet long, and even though it is the
+This dragon appears to be about 30 feet long, and even though it is the
 smallest of the group, it looks to be able to put up a big fight.
 ~
 64 33554432 0 A 3
@@ -114,7 +114,7 @@ aboleth fish~
 an Aboleth~
 A strange fish-like creature swims here, guiding slaves about.
 ~
-This fish-like creature is about 20 foot long and seems to be shrouded in
+This fish-like creature is about 20 feet long and seems to be shrouded in
 a cloud of musk.
 ~
 96 98304 0 A 5
@@ -168,9 +168,9 @@ A
 #ROOMS
 #11654
 A Large Cave~
-    After passing the huge golden door, you have entered into a large
-cave.  The cave itself is ancient. The walls are solid and firm.  This
-cave seems to have been dug by some type of digging equipment since the
+  After passing the huge golden door, you have entered into a large cave.
+The cave itself is ancient.  The walls are solid and firm.  This cave
+seems to have been dug by some type of digging equipment since the
 scratches and gashes on the wall don't appear natural.
 ~
 0 8 0
@@ -187,7 +187,7 @@ S
 A Large Cave~
   The cave seems to go on for quite some time.  You see in the distance a
 strange glowing light that lights the cave you are in now.  You believe
-that the cave was dug by whatever race made the crypt. Perhaps it was
+that the cave was dug by whatever race made the crypt.  Perhaps it was
 some sort of burial for the entire city.
 ~
 0 8 0
@@ -236,9 +236,9 @@ S
 #11658
 On A Large Cliff~
   Walking through the cave you come to a sudden stop since there is no
-footing below you.  You stand at the base of a large cliff, and  below
-you there is a huge underground lake.  The lake shines with the
-mysterious glow you have seen all throughout the caves. 
+footing below you.  You stand at the base of a large cliff, and below you
+there is a huge underground lake.  The lake shines with the mysterious
+glow you have seen all throughout the caves. 
 ~
 0 8 0
 D2
@@ -286,7 +286,7 @@ D0
 0 0 11661
 S
 #11661
-West side of The Cliff~
+West Side of The Cliff~
   You now stand at the western side of the cavern.  Here the trail leads
 to the north, and it still has a downward slope.  The lake, which is
 below you, still shimmers with a glowing light.  You take a small glance
@@ -357,9 +357,9 @@ D3
 0 0 11665
 S
 #11665
-A small Path Across The Lake~
+A Small Path Across The Lake~
   You walk awhile on the path, which goes towards the center of the lake,
-and  start to cross over it. The lake is only a foot below you now.  You
+and  start to cross over it.  The lake is only a foot below you now.  You
 feel you could jump into it if you wished, but why would you ever want to
 do that?  The shimmer from the lake is more intense here than anywhere
 you have seen before.
@@ -505,7 +505,7 @@ S
 Westward Cave~
   This cave smells of dragon.  You can tell they are all about you, small
 ones and large ones.  Every one of them seems to see you as dinner.  You
-feel it may be best to leave now... Hopefully you can!
+feel it may be best to leave now...  Hopefully you can!
 ~
 0 8 0
 D1
@@ -522,7 +522,7 @@ The Cave Ends~
   You have come to the end of the cave and have found a nest.  In front
 of you is a ferocious maroon colored dragon.  She's probably the mother
 of this group of newly hatched dragons and she doesn't look very happy to
-see you....
+see you...
 ~
 0 8 0
 D1
@@ -538,7 +538,7 @@ S
 A Large Cave~
   Here many maroon colored dragons of all sizes walk about.  All of them
 seem to want you for dinner!  Perhaps it was a big mistake to come in
-here!   You wonder if it's a mistake you can even fix.
+here!  You wonder if it's a mistake you can even fix.
 ~
 0 8 0
 D0
@@ -586,7 +586,7 @@ S
 #11678
 The Cave Ends~
   As you walk through the cave you almost walk right into the wall since
-the cave seems to have ended. Rotting corpses of humans and other things
+the cave seems to have ended.  Rotting corpses of humans and other things
 lie all about.  The stench makes you want to vomit on the spot.
 ~
 0 8 0
@@ -644,7 +644,7 @@ S
 #11682
 Under The Lake~
   As you move slowly about in the water, you catch a glance of something
-just before it disappears.  You didn't’t get a good look at it, but it sure
+just before it disappears.  You didn't get a good look at it, but it sure
 was big.  Could it be the thing you saw earlier?  You just hope this is
 the last time you ever see it.
 ~
@@ -730,7 +730,7 @@ S
 #11686
 Under The Lake~
   As you move slowly about in the water, you catch a glance of something
-as it disappears from sight. You didn’t get a good look at it, but it
+as it disappears from sight.  You didn’t get a good look at it, but it
 definitely was big.  You wonder if it could have been the thing you saw
 earlier.  You just hope that this is the last time you ever see it.
 ~
@@ -787,9 +787,10 @@ D2
 S
 #11689
 A Weed Bed~
-  Here there is a large bed of weeds. They appear to have been chewed and
-eaten.  What could have eaten them?  Do you really want to know?  Above
-you is a small ledge where the water runs off into some other place.
+  Here there is a large bed of weeds.  They appear to have been chewed
+and eaten.  What could have eaten them?  Do you really want to know? 
+Above you is a small ledge where the water runs off into some other
+place.
 ~
 0 8 9 0 0
 D1
@@ -807,7 +808,7 @@ D2
 S
 #11690
 The Slave Quarters~
-  Here are the quarters where the slaves rest.  It doesn't’t appear that
+  Here are the quarters where the slaves rest.  It doesn't appear that
 they get much rest, considering very few humans are here.
 ~
 0 8 9 0 0
@@ -826,7 +827,7 @@ D3
 S
 #11691
 The Slave Quarters~
-  Here seems to be the quarters where the slaves rest.  It doesn't’t appear
+  Here seems to be the quarters where the slaves rest.  It doesn't appear
 that they get much rest, considering very few humans are here.
 ~
 0 8 9 0 0
