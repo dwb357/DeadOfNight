@@ -13,12 +13,15 @@
 #include "recept.h"
 #include "libdb.h"
 
+void EquipAllPlayers(void);
 void EquipPlayer(char* name);
 void Usage(const char* name);
 void equip(struct char_data* ch);
-void show_equip(struct obj_data* obj, int indent);
+void show_equip(struct char_data* ch, struct obj_data* obj, int indent);
 
-bool	show_loader = FALSE;
+bool		show_loader = FALSE;
+sstring_t*	find_loader = 0;
+bool		loader_found = true;
 
 int main(int argc, char** argv)
 {
@@ -26,12 +29,16 @@ int main(int argc, char** argv)
     extern int optind;
     extern char* optarg;
     
-    while((opt = getopt(argc, argv, "l:d:o:fL")) != EOF)
+    while((opt = getopt(argc, argv, "l:d:o:fLF:")) != EOF)
     {
 	switch(opt)
 	{
 	case 'L':
 	    show_loader = !show_loader;
+	    break;
+	    
+	case 'F':
+	    find_loader = ss_make(optarg);
 	    break;
 	    
 	default:
@@ -44,14 +51,38 @@ int main(int argc, char** argv)
 	}
     }
 
-    while(optind < argc)
-	EquipPlayer(argv[optind++]);
+    db_boot_objects();
+    
+    if(optind < argc)
+	while(optind < argc)
+	    EquipPlayer(argv[optind++]);
+    else if(find_loader)
+	EquipAllPlayers();
+    else
+	Usage(argv[0]);
 }
 
 void Usage(const char* name)
 {
   fprintf(stderr, "usage: %s [-d <directory>] [-f] <name>...\n", name);
   exit(1);
+}
+
+void EquipAllPlayers(void)
+{
+    PlayerDir*		dir;
+    struct char_data*	ch;
+    
+    if(!(dir = db_open_players()))
+	return;
+    
+    while(ch = ReadPlayer(dir, READ_PLAYER | READ_OBJECTS))
+    {
+	equip(ch);
+	delete ch;
+    }
+    
+    ClosePlayers(dir);
 }
 
 void EquipPlayer(char* name)
@@ -69,28 +100,45 @@ void EquipPlayer(char* name)
 void equip(struct char_data* ch)
 {
     int		i;
-
-    printf("%s\n", ss_data(ch->name));
+    
+    if(find_loader == 0)
+    {
+	loader_found = TRUE;
+	printf("%s\n", ss_data(ch->name));
+    }	    
+    else
+	loader_found = FALSE;
     
     for(i = 0 ; i < MAX_WEAR ; ++i)
-	show_equip(ch->equipment[i], 0);
+	show_equip(ch, ch->equipment[i], 0);
     
-    show_equip(ch->carrying, 0);
+    show_equip(ch, ch->carrying, 0);
 }
 
-void show_equip(struct obj_data* obj, int indent)
+void show_equip(struct char_data* ch, struct obj_data* obj, int indent)
 {
     static char* spaces =
 	"                                                                   ";
 
     while(obj)
     {
-	printf("%.*s%-5d %-40.40s",
-	       indent * 2, spaces, obj->item_number, ss_data(obj->name));
-	if(show_loader)
-	    printf(" %s", ss_data(obj->loader));
-	printf("\n");
-	show_equip(obj->contains, indent + 1);
+	if(find_loader == 0 || ss_match(find_loader, obj->loader, true))
+	{
+	    if(!loader_found)
+	    {
+		printf("%s:\n", ss_data(ch->name));
+		loader_found = TRUE;
+	    }
+	    
+	    printf("%.*s%-5d %-40.40s",
+		   indent * 2, spaces, obj->item_number, ss_data(obj->name));
+
+	    if(show_loader)
+		printf(" %s", ss_data(obj->loader));
+
+	    printf("\n");
+	}
+	show_equip(ch, obj->contains, indent + 1);
 	obj = obj->next_content;
     }
 }
