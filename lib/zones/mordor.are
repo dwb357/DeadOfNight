@@ -82,7 +82,7 @@ Elm-godur stands here, to help you into your room.
 ~
 He's quite small, and looks to be quite old, but quite tough.
 ~
-64 134480000 1000 A 4
+66 134480000 1000 A 4
 75 -20 -20 75d8+3960 8d8+39
 0 0
 7 7 4 0 1048576 0
@@ -154,7 +154,7 @@ The Nazgul king stands here.
 He looks like an evil humanoid fire elemental that was possessed by
 Saruman's evil.
 ~
-96 33554432 -1000 A 2
+98 33554432 -1000 A 2
 75 -20 -20 75d8+3960 8d8+39
 -1 16525 0 17
 7 7 4 141 1048576 18
