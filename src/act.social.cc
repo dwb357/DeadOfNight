@@ -4,12 +4,12 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/02/23 05:03:16 $
-*  $Revision: 1.19 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:16 $
+*  $Revision: 1.20 $
 ************************************************************************* */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #ifdef HAVE_STDLIB_H
@@ -17,6 +17,7 @@
 #endif
 
 #include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "handler.h"
 #include "db.h"

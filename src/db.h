@@ -8,9 +8,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/09 04:21:47 $
-*  $Revision: 1.53 $
+*  $Author: dwb $
+*  $Date: 2002/05/16 20:05:22 $
+*  $Revision: 1.54 $
 ************************************************************************* */
 
 #include "structs.h"
@@ -200,7 +200,6 @@ PlayerDir*		OpenPlayers(const char* dirName);
 char_data*	ReadPlayer(PlayerDir* desc, int flags);
 void			ClosePlayers(PlayerDir* desc);
 void SpaceForSkills(char_data* ch);
-int DetermineExp(char_data* mob, int exp_flags);
 FILE* MakeZoneFile(char_data* ch);
 int MobVnum(char_data* ch);
 void Zwrite(FILE* fp, char chmd, int tf, int a1, int a2, int a3,

@@ -4,9 +4,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:52 $
-*  $Revision: 1.54 $
+*  $Author: dwb $
+*  $Date: 2002/05/15 22:47:26 $
+*  $Revision: 1.55 $
 */
 
 #include "structs.h"
@@ -81,7 +81,7 @@ struct time_info_data mud_time_passed(time_t t2, time_t t1);
 int can_wear_test(char_data *ch, obj_data *obj);
 int can_wear_pos(obj_data *obj, int pos);
 void ObjFromCorpse(obj_data* c);
-void gain_exp(char_data* ch, int gain, bool quiet);
+void gain_exp(char_data* ch, experience_t gain, bool quiet);
 void drop_level(char_data* ch, int clss);
 int IsOoze(char_data *ch);
 int IsFeathered( char_data *ch);
@@ -105,7 +105,7 @@ void launch_hunter(int level);
 
 struct time_info_data real_time_passed(time_t t2, time_t t1);
 
-int total_exp(int level);
+experience_t total_exp(int level);
 
 int travel_check(char_data* ch, char_data* vict);
 int track_to_room(char_data* ch, int room_nr,
@@ -204,5 +204,7 @@ bool	IsPhysicalDamage(int type);
 char*	ClassNames( char_data *ch, char* buf);
 
 bool	can_carry_gold(char_data* ch, char_data* giver, int gold, bool verbose);
+
+experience_t	MaxExpPerKill(char_data* ch);
 
 #endif

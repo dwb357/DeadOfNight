@@ -2,12 +2,13 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $							  *
-*  $Date: 2001/12/09 14:23:27 $						  *
-*  $Revision: 1.7 $							  *
+*  $Date: 2002/01/18 15:54:52 $						  *
+*  $Revision: 1.8 $							  *
 */
-#include "config.h"
-#include "structs.h"
+#include "system.h"
 
+#include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "fight.h"
 #include "stats.h"

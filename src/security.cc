@@ -1,16 +1,17 @@
 /*
  * Copr. 2000 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:50 $
-*  $Revision: 1.4 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:17 $
+*  $Revision: 1.5 $
 */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 
 #include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "sstring.h"
 #include "utils.h"

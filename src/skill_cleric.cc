@@ -1,11 +1,11 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2002/04/09 17:31:43 $
-*  $Revision: 1.41 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:17 $
+*  $Revision: 1.42 $
 */
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #ifdef HAVE_STDLIB_H
@@ -13,6 +13,7 @@
 #endif
 
 #include "structs.h"
+#include "config.h"
 #include "utils.h"
 #include "comm.h"
 #include "skills.h"

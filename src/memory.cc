@@ -1,10 +1,12 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/11 00:59:29 $
-*  $Revision: 1.32 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:17 $
+*  $Revision: 1.33 $
 */
+
+#include "system.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -17,7 +19,6 @@
 #include <cerrno>
 #include <cctype>
 
-#include "config.h"
 #include "structs.h"
 #include "util_mem.h"
 #include "ringlog.h"
@@ -422,12 +423,15 @@ void __debug_check(void* ptr, const char* file, int line)
         return;
     }
 
-#ifdef HAVE_sbrk
-    unsigned long addr = (unsigned long) ptr;
-    if((addr & 7) || (addr < end) || (addr > sbrk(0))) 
+#if defined(HAVE_sbrk)
     {
-        fprintf(stderr, "File \"%s\";Line %d # invalid pointer (0x%lx)\n",
-                file, line, addr);
+	extern void* end;
+	unsigned long addr = (unsigned long) ptr;
+	if((addr & 7) || (ptr < end) || (ptr > sbrk(0))) 
+	{
+	    fprintf(stderr, "File \"%s\";Line %d # invalid pointer (0x%lx)\n",
+		    file, line, addr);
+	}
     }
 #endif
 

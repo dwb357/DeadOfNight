@@ -7,9 +7,9 @@
 *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:53 $
-*  $Revision: 1.41 $
+*  $Author: dwb $
+*  $Date: 2002/05/15 22:46:54 $
+*  $Revision: 1.42 $
 ************************************************************************* */
 
 #include "constants.h"
@@ -301,7 +301,7 @@ bool CAN_GO_HUMAN(struct room_data* rp, int door);
 
 #define FIGHTING(ch)	((ch)->fighting != 0)
 
-extern int EXP_TO_LEVEL(struct char_data* ch, int level);
+extern experience_t EXP_TO_LEVEL(struct char_data* ch, int level);
 
 #define IS_UID_CHAR(str)	((str)[0] == '#' && (str)[1] == 'c')
 #define IS_UID_ROOM(str)	((str)[0] == '#' && (str)[1] == 'r')

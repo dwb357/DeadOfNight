@@ -2,17 +2,18 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2001/12/09 14:23:28 $						  *
-*  $Revision: 1.10 $							  *
+*  $Date: 2002/01/18 15:54:52 $						  *
+*  $Revision: 1.11 $							  *
 */
 
-#include "config.h"
+#include "system.h"
 
 #if USE_stdlib
 #include <cstdlib>
 #endif
 
 #include "structs.h"
+#include "config.h"
 #include "utils.h"
 #include "utility.h"
 

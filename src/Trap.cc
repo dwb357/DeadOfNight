@@ -3,15 +3,16 @@
   * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:28 $
-*  $Revision: 1.22 $
+*  $Date: 2002/01/18 15:54:44 $
+*  $Revision: 1.23 $
 */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 
 #include "structs.h"
+#include "config.h"
 #include "spells.h"
 #include "trap.h"
 #include "comm.h"

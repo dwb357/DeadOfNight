@@ -2,8 +2,8 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/05/09 04:21:47 $
-*  $Revision: 1.37 $
+*  $Date: 2002/05/11 07:19:26 $
+*  $Revision: 1.38 $
  */
 
 #include "system.h"
@@ -140,6 +140,11 @@ int IMP_SECURITY	= 0;
  */
 int lawful		= 0;
 
+//
+// how much exp can the exp command restore
+//
+experience_t MAX_EXP_REIMB = 100000l;
+
 /*
  * check for memory leaks when we shut it all down
  */
@@ -159,9 +164,6 @@ int PercentWeaponSpell	= 5;
 
 // how much light do glowing objects create
 int glow_brightness	= 10;
-
-// umm... max exp per player per kill
-int MaxExpPerKill	= 300000;
 
 // how long between parry attempts
 int ParryLag		= PULSE_VIOLENCE;

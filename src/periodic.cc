@@ -2,16 +2,17 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/05/12 05:35:29 $
-*  $Revision: 1.78 $
+*  $Date: 2002/05/12 05:46:54 $
+*  $Revision: 1.79 $
 */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #include <cassert>
 
 #include "structs.h"
+#include "config.h"
 #include "utils.h"
 #include "utility.h"
 #include "db.h"

@@ -1,12 +1,12 @@
 /*
  * Copr. 1994-2000 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/16 13:51:14 $
-*  $Revision: 1.105 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:17 $
+*  $Revision: 1.106 $
 */
 
-#include "config.h"
+#include "system.h"
 
 #include <cctype>
 #include <cstdio>
@@ -22,6 +22,7 @@
 #endif
 
 #include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "interp.h"
 #include "db.h"
@@ -90,7 +91,6 @@ char echo_off[] = {IAC, WILL, TELOPT_ECHO, '\0'};
 int WizLock;
 int plr_tick_count=0;
 int connected = 0;
-int MAX_EXP_REIMB = 100000;
 int CHAOS = 0;
 int PAWN_SHOP = 0;
 int DISASTER = 0;

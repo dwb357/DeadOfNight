@@ -7,9 +7,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/11 07:19:27 $
-*  $Revision: 1.86 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:18 $
+*  $Revision: 1.87 $
  ************************************************************************* */
 
 #include <sys/types.h>
@@ -20,8 +20,8 @@ typedef ubyte bool;
 
 typedef	long	CHARACTER;
 typedef long	OBJECT;
+typedef dword	experience_t;
 
-#include "config.h"
 #include <cstdio>
 #include "util_mem.h"
 
@@ -48,7 +48,6 @@ struct time_info_data {
     word hours, day, month;
     word year;
 };
-
 
 /*
  * memory stuff 
@@ -521,7 +520,7 @@ public:
 
     dword gold;			/* Money carried                           */
     dword bankgold;		/* gold in the bank.                       */
-    dword exp;			/* The experience of the player            */
+    experience_t exp;		/* The experience of the player            */
 
     byte position;		/* Standing or ...                         */
     byte default_pos;		/* Default position for NPC                */
@@ -589,7 +588,7 @@ public:
         byte			valid;
         byte			clss;
         byte			level;
-        long			exp;
+        experience_t		exp;
     }
     res_info;
 

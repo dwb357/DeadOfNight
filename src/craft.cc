@@ -3,12 +3,13 @@
  *
 *
 *  $Author: smith $
-*  $Date: 2001/11/25 02:19:01 $
-*  $Revision: 1.24 $
+*  $Date: 2002/01/18 15:54:46 $
+*  $Revision: 1.25 $
 ************************************************************************* */
 
-#include "config.h"
+#include "system.h"
 #include "structs.h"
+#include "config.h"
 #include "events.h"
 #include "craft.h"
 #include "db.h"

@@ -1,13 +1,14 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:13 $
-*  $Revision: 1.9 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:45 $
+*  $Revision: 1.10 $
 */
 
-#include "config.h"
+#include "system.h"
 #include "structs.h"
+#include "config.h"
 #include "actor.h"
 #include "utils.h"
 #include "utility.h"

@@ -1,12 +1,12 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/05/11 07:19:26 $
-*  $Revision: 1.260 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:16 $
+*  $Revision: 1.261 $
 */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #include <cassert>
@@ -18,6 +18,7 @@
 #endif
 
 #include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "handler.h"
 #include "db.h"
@@ -1193,25 +1194,32 @@ void group_gain(char_data *ch, char_data *victim) {
         no_members = 0;
 
     EACH_FOLLOWER(k, f)
-    if(IS_AFFECTED(f, AFF_GROUP) && (f->in_room == ch->in_room))
-        no_members += exp_level(f, true);
+	if(IS_AFFECTED(f, AFF_GROUP) && (f->in_room == ch->in_room))
+	    no_members += exp_level(f, true);
     END;
 
     if(no_members >= 1)
-        share = (double) GET_EXP(victim) / (double) no_members / 2.;
+	// calculate how much exp each level involved is worth
+        share = (double) GET_EXP(victim) / (double) no_members;
     else
         share = 0.;
 
+    // since half the exp was awarded for the combat/damage, only half
+    // is available for the kill itself
+    share /= 2.;
+
     if(IS_AFFECTED(k, AFF_GROUP) && (k->in_room == ch->in_room)) {
-        gain_exp(k, (int) ((double) exp_level(k, false) * share), FALSE);
+	double exp = (double) exp_level(k, false) * share;
+        gain_exp(k, (experience_t) exp, FALSE);
         change_alignment(k, victim);
     }
 
     EACH_FOLLOWER(k, f)
-    if(IS_AFFECTED(f, AFF_GROUP) && (f->in_room == ch->in_room)) {
-        gain_exp(f, (int) ((double) exp_level(f, false) * share), FALSE);
-        change_alignment(f, victim);
-    }
+	if(IS_AFFECTED(f, AFF_GROUP) && (f->in_room == ch->in_room)) {
+	    double exp = (double) exp_level(k, false) * share;
+	    gain_exp(f, (experience_t) exp, FALSE);
+	    change_alignment(f, victim);
+	}
     END;
 }
 
@@ -1609,8 +1617,6 @@ bool dance_or_parry(char_data* attack, char_data* vict, int type) {
 
 int DamageTrivia(char_data *ch, char_data *v,
                  int dam, int type, obj_data* wpn) {
-    int exp, lvls;
-
     if(ch->in_room == v->in_room) {
         SetVictFighting(ch, v);
         SetCharFighting(ch, v);
@@ -1657,14 +1663,15 @@ int DamageTrivia(char_data *ch, char_data *v,
         if(IS_NPC(v)) {
             do_return(v, "", 0);
         }
-        exp = GET_MAX_LEVEL(v)*30000;
+        experience_t exp = GET_MAX_LEVEL(v) * 30000;
         if(GET_MAX_LEVEL(v)<6)
-            exp =1000;
-        if((lvls = HowManyClasses(v)) != 0)
+            exp = 1000;
+	int lvls = HowManyClasses(v);
+        if(lvls != 0)
             exp /= lvls;
-        GET_EXP(v)-=exp;
-        if(GET_EXP(v)<0)
-            GET_EXP(v)=0;
+        GET_EXP(v) -= exp;
+        if(GET_EXP(v) < 0)
+            GET_EXP(v) = 0;
         return(0);
     }
 
@@ -1702,7 +1709,7 @@ int DoDamage(char_data *ch, char_data *v, int dam, int type) {
         double exp = min((double) GET_EXP(v) * (double) dam /
                          2. / (double) GET_MAX_HIT(v),
                          10000.);
-        gain_exp(ch, (int) exp, TRUE);
+        gain_exp(ch, (experience_t) exp, TRUE);
     }
 
     use_hp(v, dam);
@@ -2013,13 +2020,9 @@ void death_exp(char_data* ch, char_data* victim) {
     if(IS_AFFECTED(ch, AFF_GROUP)) {
         group_gain(ch, victim);
     } else {
-        /* Calculate level-difference bonus */
-        int exp = bound(1, (int) GET_EXP(victim) / 2, MaxExpPerKill);
-
-        /*
-           exp = LevelMod(ch, victim);
-           */
-        gain_exp(ch, exp, FALSE);
+	// award exp to a single person, divide it by two because half
+	// was already awarded for the combat itself
+        gain_exp(ch, GET_EXP(victim) / 2, FALSE);
         change_alignment(ch, victim);
     }
 }

@@ -5,16 +5,17 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information.
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:52 $
-*  $Revision: 1.52 $
+*  $Author: dwb $
+*  $Date: 2002/05/15 23:24:53 $
+*  $Revision: 1.53 $
 ************************************************************************* */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 
 #include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "db.h"
 #include "interp.h"

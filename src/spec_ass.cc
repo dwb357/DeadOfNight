@@ -5,16 +5,17 @@
 *  Copyright (C) 1998-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:51 $
-*  $Revision: 1.81 $
+*  $Date: 2002/05/06 03:44:33 $
+*  $Revision: 1.82 $
 **************************************************************************/
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #include <cstdlib>
 
 #include "structs.h"
+#include "config.h"
 #include "db.h"
 #include "spec.h"
 #include "utility.h"

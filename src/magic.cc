@@ -6,11 +6,11 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/16 00:53:20 $
-*  $Revision: 1.158 $
+*  $Date: 2002/05/19 07:49:17 $
+*  $Revision: 1.159 $
 ************************************************************************* */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #include <cassert>
@@ -19,6 +19,7 @@
 #endif
 
 #include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "spells.h"
 #include "handler.h"

@@ -1,12 +1,12 @@
 /*
  * Copyright 1995 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 1999/12/08 08:57:15 $
-*  $Revision: 1.4 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:47 $
+*  $Revision: 1.5 $
 */
 
-#include "config.h"
+#include "system.h"
 
 #include "structs.h"
 #include "spelltab.h"

@@ -2,11 +2,11 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/05/16 00:09:45 $
-*  $Revision: 1.72 $
+*  $Date: 2002/05/19 07:49:17 $
+*  $Revision: 1.73 $
 */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #ifdef HAVE_UNISTD_H
@@ -21,6 +21,7 @@
 #endif
 
 #include "structs.h"
+#include "config.h"
 #include "db.h"
 #include "recept.h"
 #include "utility.h"

@@ -5,12 +5,12 @@
 *
 *  Usage: contains functions ns lookup and ident
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:49 $
-*  $Revision: 1.24 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:17 $
+*  $Revision: 1.25 $
 **************************************************************************/
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -25,6 +25,7 @@
 #include <sys/socket.h>
 
 #include "structs.h"
+#include "config.h"
 #include "process.h"
 #include "ns.h"
 #include "db.h"

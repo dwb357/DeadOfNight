@@ -1,12 +1,12 @@
 /*
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
- *  $Author: dwb $
- *  $Date: 1999/12/08 08:57:13 $
- *  $Revision: 1.3 $
+ *  $Author: smith $
+ *  $Date: 2002/01/18 15:54:46 $
+ *  $Revision: 1.4 $
  */
 
-#include "config.h"
+#include "system.h"
 #include "structs.h"
 #include "mudjava.h"
 

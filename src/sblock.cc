@@ -1,12 +1,12 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:50 $
-*  $Revision: 1.21 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:17 $
+*  $Revision: 1.22 $
 */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdarg>
 #ifdef HAVE_UNISTD_H
@@ -16,6 +16,7 @@
 #include <cassert>
 
 #include "structs.h"
+#include "config.h"
 #include "modify.h"
 #include "util_mem.h"
 #include "sblock.h"

@@ -1,11 +1,11 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:48 $
-*  $Revision: 1.23 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:17 $
+*  $Revision: 1.24 $
 */
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #include <cctype>
@@ -20,6 +20,7 @@
 #endif
 
 #include "structs.h"
+#include "config.h"
 #include "db.h"
 #include "race.h"
 #include "constants.h"
@@ -78,7 +79,7 @@ public:
     }
 
     sstring_t name;
-    long exp;
+    experience_t exp;
     word level;
     uword clss;
     sstring_t race;
@@ -116,7 +117,7 @@ void remove_char_from_hero_list(char_data* ch) {
 
 void add_char_to_hero_list(char_data *ch) {
     int max_level;
-    long exp;
+    experience_t exp;
     char_data* rch = 0;
 
     if(!ch || !(rch = real_character(ch)) || !rch->name) {

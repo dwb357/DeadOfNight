@@ -2,10 +2,10 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/16 00:10:11 $
-*  $Revision: 1.74 $
+*  $Date: 2002/05/19 07:49:18 $
+*  $Revision: 1.75 $
 */
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #ifdef HAVE_STDLIB_H
@@ -18,6 +18,7 @@
 #include <map>
 
 #include "structs.h"
+#include "config.h"
 #include "db.h"
 #include "comm.h"
 #include "interp.h"

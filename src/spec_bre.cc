@@ -2,14 +2,15 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:35 $
-*  $Revision: 1.14 $
+*  $Date: 2002/01/18 15:54:51 $
+*  $Revision: 1.15 $
 */
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 
 #include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "spells.h"
 #include "db.h"

@@ -1,12 +1,12 @@
 /*
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/01/26 10:23:35 $
-*  $Revision: 1.17 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:16 $
+*  $Revision: 1.18 $
 */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #ifdef HAVE_STDLIB_H
@@ -15,6 +15,7 @@
 #include <cctype>
 
 #include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "modify.h"
 #include "utils.h"

@@ -2,11 +2,11 @@
 *  Copyright (C) 1998 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2002/01/18 15:54:52 $						  *
-*  $Revision: 1.37 $							  *
+*  $Date: 2002/01/26 10:23:36 $						  *
+*  $Revision: 1.38 $							  *
 */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #include <cctype>
@@ -15,6 +15,7 @@
 #endif
 
 #include "structs.h"
+#include "config.h"
 #include "util_str.h"
 #include "util_mem.h"
 #include "utils.h"

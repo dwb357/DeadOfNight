@@ -5,15 +5,16 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:34 $
-*  $Revision: 1.34 $
+*  $Date: 2002/01/18 15:54:45 $
+*  $Revision: 1.35 $
  ************************************************************************* */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 
 #include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "interp.h"
 #include "handler.h"
@@ -177,7 +178,6 @@ void do_order(COMMAND_ARGS) {
 
 void do_flee(COMMAND_ARGS) {
     int i, attempt, die, percent, was_room;
-    dword loose;
     struct room_data*	rp;
 
     if (!ch->fighting) {
@@ -236,7 +236,7 @@ void do_flee(COMMAND_ARGS) {
 
                 /* The escape has succeded. We'll be nice. */
                 if(opp) {
-                    loose = GET_MAX_LEVEL(ch) * GET_MAX_LEVEL(opp);
+                    experience_t loose = GET_MAX_LEVEL(ch) * GET_MAX_LEVEL(opp);
                     loose = min(loose, GET_EXP(ch));
 
                     if(!IS_PC(ch)) {

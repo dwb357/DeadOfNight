@@ -2,19 +2,20 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:27 $
-*  $Revision: 1.26 $
+*  $Date: 2002/01/18 15:54:51 $
+*  $Revision: 1.27 $
 */
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 
+#include "structs.h"
+#include "config.h"
 #include "engine.h"
 #include "spells.h"
 #include "smart_mobs.h"
 #include "multiclass.h"
 #include "spec.h"
-#include "structs.h"
 #include "db.h"
 #include "comm.h"
 #include "find.h"

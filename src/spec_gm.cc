@@ -2,15 +2,16 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
  *
  *  $Author: smith $
- *  $Date: 2001/12/09 14:23:27 $
- *  $Revision: 1.41 $
+ *  $Date: 2002/01/18 15:54:51 $
+ *  $Revision: 1.42 $
  */
 
-#include "config.h"
+#include "system.h"
 
 #include <cctype>
 
 #include "structs.h"
+#include "config.h"
 #include "db.h"
 #include "comm.h"
 #include "find.h"
@@ -116,7 +117,7 @@ int GainLevel(struct char_data *ch, int clss, struct char_data* mast) {
         return TRUE;
     }
 
-    int exp = EXP_TO_LEVEL(ch, GET_LEVEL(ch, clss) + 1);
+    experience_t exp = EXP_TO_LEVEL(ch, GET_LEVEL(ch, clss) + 1);
 
     if (GET_EXP(ch) < exp) {
         send_to_char("You haven't got enough experience!\n\r",ch);

@@ -1,10 +1,12 @@
 /*
  * Copr. 1993-8 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:49 $
-*  $Revision: 1.21 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:17 $
+*  $Revision: 1.22 $
  */
+
+#include "system.h"
 
 #include <cstdio>
 #include <cctype>
@@ -13,8 +15,8 @@
 #endif
 #include "util_mem.h"
 
-#include "config.h"
 #include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "utils.h"
 #include "utility.h"

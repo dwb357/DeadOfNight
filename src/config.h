@@ -5,17 +5,9 @@
  * Copr. 1995-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/05/09 04:21:47 $
-*  $Revision: 1.24 $
+*  $Date: 2002/05/11 07:19:26 $
+*  $Revision: 1.25 $
  */
-
-#include "system.h"
-
-/*
- * lots of stuff includes this header - nice fudge point.
- */
-
-using namespace std;
 
 /*
  *  Default port to use
@@ -156,6 +148,11 @@ extern int	IMP_SECURITY;
  */
 extern int	lawful;
 
+//
+// how much exp can the exp command restore
+//
+extern experience_t MAX_EXP_REIMB;
+
 /*
  * check for memory leaks when we shut it all down
  */
@@ -196,7 +193,6 @@ extern int	MaxSkill;
 extern int	MaxSpell;
 extern int	PercentWeaponSpell;
 extern int	glow_brightness;
-extern int	MaxExpPerKill;
 extern int	ParryLag;
 
 extern int	OBJ_LEVEL_SLOP;

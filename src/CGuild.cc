@@ -1,13 +1,14 @@
 /* ************************************************************************
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:44 $
-*  $Revision: 1.33 $
+*  $Author: dwb $
+*  $Date: 2002/04/12 18:30:26 $
+*  $Revision: 1.34 $
 ************************************************************************* */
 
-#include "config.h"
+#include "system.h"
 #include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "CGuild.h"
 #include "CTaggedFile.h"

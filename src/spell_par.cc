@@ -4,12 +4,12 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:52 $
-*  $Revision: 1.64 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:18 $
+*  $Revision: 1.65 $
  ************************************************************************* */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #include <cassert>
@@ -18,6 +18,7 @@
 #endif
 
 #include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "db.h"
 #include "spells.h"

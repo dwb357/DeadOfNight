@@ -1,10 +1,10 @@
 /*
 *  Legend.cc - based off hero.cc - Gareth Pearce
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:48 $
-*  $Revision: 1.5 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:17 $
+*  $Revision: 1.6 $
 */
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #include <cctype>
@@ -19,6 +19,7 @@
 #endif
 
 #include "structs.h"
+#include "config.h"
 #include "db.h"
 #include "race.h"
 #include "constants.h"

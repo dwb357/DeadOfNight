@@ -6,12 +6,12 @@
 *		      robert@diku.dk (Robert Martin-Legene),             *
 *                           DikuMud is a copyright (c) of the Diku Group *
 *									  *
-*  $Author: smith $							  *
-*  $Date: 2002/01/26 10:23:36 $						  *
-*  $Revision: 1.15 $							  *
+*  $Author: dwb $							  *
+*  $Date: 2002/05/19 07:49:18 $						  *
+*  $Revision: 1.16 $							  *
 \************************************************************************/
 
-#include "config.h"
+#include "system.h"
 
 #include <sys/types.h>
 #include <sys/socket.h>
@@ -30,6 +30,7 @@
 #include <cctype>
 
 #include "structs.h"
+#include "config.h"
 #include "utils.h"
 #include "multiclass.h"
 #include "comm.h"

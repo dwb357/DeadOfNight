@@ -5,11 +5,11 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2002/01/18 15:21:30 $						  *
-*  $Revision: 1.30 $							  *
+*  $Date: 2002/01/18 15:54:53 $						  *
+*  $Revision: 1.31 $							  *
 ************************************************************************* */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #if USE_stdlib
@@ -17,6 +17,7 @@
 #endif
 
 #include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "handler.h"
 #include "db.h"

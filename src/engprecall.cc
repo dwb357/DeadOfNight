@@ -2,15 +2,16 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: smith $
-*  $Date: 2001/12/09 14:23:25 $
-*  $Revision: 1.21 $
+*  $Date: 2002/01/18 15:54:47 $
+*  $Revision: 1.22 $
 */
+
+#include "system.h"
 
 #include <cstdio>
 
-#include "config.h"
-
 #include "structs.h"
+#include "config.h"
 #include "fight.h"
 #include "spells.h"
 #include "comm.h"

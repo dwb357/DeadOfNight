@@ -1,12 +1,12 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:51 $
-*  $Revision: 1.20 $
+*  $Author: sedmonds $
+*  $Date: 2002/05/15 23:25:56 $
+*  $Revision: 1.21 $
 */
 
-#include "config.h"
+#include "system.h"
 #include "structs.h"
 #include "spells.h"
 #include "engine.h"

@@ -1,12 +1,12 @@
 /*
  *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
  *
- *  $Author: dwb $
- *  $Date: 1999/12/08 08:57:13 $
- *  $Revision: 1.8 $
+ *  $Author: smith $
+ *  $Date: 2002/01/18 15:54:46 $
+ *  $Revision: 1.9 $
  */
 
-#include "config.h"
+#include "system.h"
 #include "structs.h"
 #include "db.h"
 #include "comm.h"

@@ -1,12 +1,12 @@
 /*
  * Copr. 1993-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:46 $
-*  $Revision: 1.92 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:16 $
+*  $Revision: 1.93 $
  */
 
-#include "config.h"
+#include "system.h"
 
 #ifdef HAVE_STDLIB_H
 #include <cstdlib>

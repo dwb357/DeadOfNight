@@ -2,15 +2,16 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/12/25 02:23:50 $
-*  $Revision: 1.10 $
+*  $Date: 2002/01/18 15:54:44 $
+*  $Revision: 1.11 $
 ************************************************************************* */
 
-#include "config.h"
+#include "system.h"
 
 #include <cctype>
 
 #include "structs.h"
+#include "config.h"
 #include "utils.h"
 #include "utility.h"
 #include "CAliases.h"

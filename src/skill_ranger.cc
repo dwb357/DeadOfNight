@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
+*  $Author: dwb $
 */
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #ifdef HAVE_STDLIB_H
@@ -11,6 +11,7 @@
 #endif
 
 #include "structs.h"
+#include "config.h"
 #include "race.h"
 #include "spells.h"
 #include "skills.h"

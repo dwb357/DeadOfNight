@@ -2,11 +2,11 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/16 20:05:22 $
-*  $Revision: 1.84 $
+*  $Date: 2002/05/19 07:49:16 $
+*  $Revision: 1.85 $
  */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #include <cctype>
@@ -19,6 +19,7 @@
 #include <cassert>
 
 #include "structs.h"
+#include "config.h"
 #include "db.h"
 #include "comm.h"
 #include "handler.h"
@@ -369,15 +370,10 @@ char_data* parse_mobile(FILE* mob_f, int nr) {
 
         if (mob->gold == -1) {
             GETN(mob->gold);
-            GETN(mod);
-            GET_EXP(mob) = mod; /*DetermineExp(mob, mod)+mob->gold;*/
+            GETN(mod);		// ignore old exp mods field
             GETN(GET_RACE(mob));
         } else {
-            /*
-              this is where the new exp will come into play
-              */
-            GETN(mod);
-            GET_EXP(mob) = mod; /*DetermineExp(mob, mod)+mob->gold;*/
+            GETN(mod);		// ignore old exp mods field
         }
 
         ptr = fgets(buf, sizeof(buf), mob_f);
@@ -634,7 +630,7 @@ void ComputeExp(char_data* mob) {
     base *= (1.0 + (double) bonus * .02);
 
     // set mob exp to appropriate value
-    GET_EXP(mob) = (long) base;
+    GET_EXP(mob) = (experience_t) base;
 }
 
 static CHARACTER	next_mob = 1;

@@ -3,11 +3,11 @@
 * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/14 06:20:35 $
-*  $Revision: 1.11 $
+*  $Date: 2002/01/18 15:54:49 $
+*  $Revision: 1.12 $
 ************************************************************************* */
 
-#include "config.h"
+#include "system.h"
 #include "structs.h"
 #include "occur.h"
 #include "utils.h"

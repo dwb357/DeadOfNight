@@ -5,11 +5,11 @@
 *  Copyright (C) 1994-1999 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: dwb $							  *
-*  $Date: 2002/05/16 19:45:32 $						  *
-*  $Revision: 1.171 $							  *
+*  $Date: 2002/05/19 07:49:18 $						  *
+*  $Revision: 1.172 $							  *
 ************************************************************************* */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #include <cassert>
@@ -23,6 +23,7 @@
 #include <cerrno>
 
 #include "structs.h"
+#include "config.h"
 #include "spells.h"
 #include "race.h"
 #include "db.h"
@@ -1869,9 +1870,8 @@ void ObjFromCorpse(obj_data *c) {
     extract_obj(c);
 }
 
-void gain_exp(char_data *ch, int gain, bool quiet) {
+void gain_exp(char_data *ch, experience_t gain, bool quiet) {
     int i;
-    int maxed = 0, next, exp;
     room_data* rp = real_roomp(ch->in_room);
 
     // no pain, no gain
@@ -1883,31 +1883,33 @@ void gain_exp(char_data *ch, int gain, bool quiet) {
 
     if (!IS_IMMORTAL(ch)) {
         if (gain >= 0) {
-            gain = min(MaxExpPerKill, gain);
-
             if (IS_PC(ch) && (GET_MAX_LEVEL(ch) <= 10))
                 gain *= 2;
 
-            exp = GET_EXP(ch);
-            next = exp + gain;
+            gain = min(MaxExpPerKill(ch), gain);
+
+	    experience_t exp = GET_EXP(ch);
+            experience_t next = exp + gain;
 
             if(IS_PC(ch)) {
+		bool maxxed = false;
+
                 if(!quiet)
                     print_ch(ch, "You get your share of %d experience.\n\r",
                              gain);
 
                 for (i = 0; i <= MAX_LEVEL_IND; i++) {
                     int level = GET_LEVEL(ch, i) + 1;
-                    int need = (EXP_TO_LEVEL(ch, level) +
-                                EXP_TO_LEVEL(ch, level + 1));
+                    experience_t need = (EXP_TO_LEVEL(ch, level) +
+					 EXP_TO_LEVEL(ch, level + 1));
 
                     if (level > 1 && (next > need)) {
-                        maxed = 1;
+			maxxed = true;
                         next = need - 1;
                     }
                 }
 
-                if(maxed) {
+                if(maxxed) {
                     if(!quiet)
                         send_to_char(
                             "You must go gain before you can gain any more experience.\n\r", ch);
@@ -2008,8 +2010,9 @@ void launch_hunter(int level) {
     print_log("Launching bounty hunter %d", hunter->vnum);
 }
 
-int total_exp(int level) {
-    int		i, exp;
+experience_t total_exp(int level) {
+    int		i;
+    experience_t exp;
 
     for(i = 1, exp = 0 ; i <= level ; ++i)
         exp += EXP_TO_LEVEL(NULL, i);
@@ -2075,14 +2078,14 @@ int SkillCap(char_data* ch, int sknum) {
     return cap;
 }
 
-int EXP_TO_LEVEL(char_data* ch, int level) {
-    static int*	cache = 0;
-    static int	max_cache = 0;
+experience_t EXP_TO_LEVEL(char_data* ch, int level) {
+    static experience_t*	cache = 0;
+    static experience_t		max_cache = 0;
 
     if(max_cache == 0) {
         int	max = 128;
 
-        CREATE(cache, int, max);
+        CREATE(cache, experience_t, max);
 
         while(max_cache < max) {
             cache[max_cache] = (max_cache * max_cache *
@@ -3127,5 +3130,10 @@ bool	can_carry_gold(char_data* ch, char_data* giver, int gold, bool verbose) {
     }
 
     return true;
+}
+
+experience_t MaxExpPerKill(char_data*)
+{
+    return 300000l;
 }
 

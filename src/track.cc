@@ -2,12 +2,13 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2002/01/14 06:20:35 $						  *
-*  $Revision: 1.13 $							  *
+*  $Date: 2002/01/18 15:54:52 $						  *
+*  $Revision: 1.14 $							  *
  */
 
-#include "config.h"
+#include "system.h"
 #include "structs.h"
+#include "config.h"
 #include "track.h"
 #include "db.h"
 #include "constants.h"

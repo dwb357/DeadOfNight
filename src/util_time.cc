@@ -2,15 +2,17 @@
 *  Copyright (C) 1996 - David W. Berry - All Rights Reserved
 *									  *
 *  $Author: smith $							  *
-*  $Date: 2001/12/09 14:23:28 $						  *
-*  $Revision: 1.8 $							  *
+*  $Date: 2002/01/18 15:54:52 $						  *
+*  $Revision: 1.9 $							  *
 */
+
+#include "system.h"
 
 #include <sys/time.h>
 #include <cstdio>
 
-#include "config.h"
 #include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "util_str.h"
 #include "util_time.h"

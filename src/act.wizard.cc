@@ -4,13 +4,12 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/05/09 13:21:19 $
-*  $Revision: 1.187 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:16 $
+*  $Revision: 1.188 $
 ************************************************************************* */
 
-#include "config.h"
-#include "structs.h"
+#include "system.h"
 
 #include <cstdio>
 #include <cctype>
@@ -25,6 +24,8 @@
 #include <malloc.h>
 #endif
 
+#include "structs.h"
+#include "config.h"
 #include "comm.h"
 #include "interp.h"
 #include "cmdtab.h"
@@ -1715,7 +1716,7 @@ void do_set(COMMAND_ARGS) {
     } else if (is_abbrev(field,"class")) {
         mob->clss = atoi(parmstr);
     } else if (is_abbrev(field,"experience")) {
-        GET_EXP(mob) = atoi(parmstr);
+        GET_EXP(mob) = atol(parmstr);
     } else if (is_abbrev(field, "level")) {
         parm = atoi(parmstr);
         argument=one_argument(argument, parmstr);
@@ -2301,12 +2302,12 @@ void do_force(COMMAND_ARGS) {
 void do_expset(COMMAND_ARGS) {
     char name[MAX_INPUT_LENGTH], parmstr[MAX_INPUT_LENGTH];
     char_data *mob;
-    int parm;
+    experience_t parm;
 
     argument = one_argument(argument, name);
     argument = one_argument(argument, parmstr);
 
-    parm = atoi(parmstr);
+    parm = atol(parmstr);
 
     if (!name[0] || !parmstr[0] || !strcmp(name,"help")) {
 	send_to_char(" exp player value  adds on to players experience the amount of value.\n\r",ch);
@@ -2315,10 +2316,10 @@ void do_expset(COMMAND_ARGS) {
 	return;
     } else if ((!strcmp(name,"auth")) && (GET_TRUST(ch) >= TRUST_LORD)) {
 	MAX_EXP_REIMB = parm;
-	print_ch(ch,"Max exp reimb set to %d. \n\r",MAX_EXP_REIMB);
+	print_ch(ch,"Max exp reimb set to %ld. \n\r",MAX_EXP_REIMB);
 	return;
     } else if (!strcmp(name,"amount")) {
-	print_ch(ch,"Max exp reimb is %d. \n\r",MAX_EXP_REIMB);
+	print_ch(ch,"Max exp reimb is %ld. \n\r",MAX_EXP_REIMB);
 	return;
     }
 

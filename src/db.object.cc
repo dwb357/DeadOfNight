@@ -1,12 +1,12 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:46 $
-*  $Revision: 1.61 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:16 $
+*  $Revision: 1.62 $
 */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #include <cctype>
@@ -15,6 +15,7 @@
 #endif
 
 #include "structs.h"
+#include "config.h"
 #include "db.h"
 #include "comm.h"
 #include "handler.h"

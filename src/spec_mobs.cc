@@ -2,11 +2,11 @@
 *  Copyright (C) 1995-1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/15 22:48:02 $
-*  $Revision: 1.131 $
+*  $Date: 2002/05/19 07:49:18 $
+*  $Revision: 1.132 $
 */
 
-#include "config.h"
+#include "system.h"
 #include <cstdio>
 #include <cctype>
 #ifdef HAVE_STDLIB_H
@@ -14,6 +14,8 @@
 #endif
 
 #include "structs.h"
+#include "config.h"
+#include "config.h"
 #include "comm.h"
 #include "db.h"
 #include "find.h"

@@ -4,19 +4,13 @@
 /*
  * Copyright 1998 - David W. Berry - All Rights Reserved
  *
-*  $Author: dwb $
-*  $Date: 2001/12/03 20:42:57 $
-*  $Revision: 1.24 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:46 $
+*  $Revision: 1.25 $
 */
 
 #include "structs.h"
 #include "race.h"
-
-struct title_type {
-    char*			title_m;
-    char*			title_f;
-    int				exp;
-};
 
 struct size_info {
     uword			min_ht;

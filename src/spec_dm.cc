@@ -1,14 +1,15 @@
 /*
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 2001/05/26 03:01:30 $
-*  $Revision: 1.16 $
+*  $Author: smith $
+*  $Date: 2002/01/18 15:54:51 $
+*  $Revision: 1.17 $
  */
 
-#include "config.h"
+#include "system.h"
 
 #include "structs.h"
+#include "config.h"
 #include "db.h"
 #include "comm.h"
 #include "find.h"
@@ -55,7 +56,7 @@ struct dm_info {
     dm_type	type;
     int		affect;
     int		min_affect;
-    int		exp;
+    experience_t exp;
     int		gold;
     char*	demand;
     int		obj_count;

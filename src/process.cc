@@ -5,12 +5,12 @@
 *
 *  Usage: Contains routines to handle separate processes
 *
-*  $Author: smith $
-*  $Date: 2002/01/18 15:54:49 $
-*  $Revision: 1.16 $
+*  $Author: dwb $
+*  $Date: 2002/05/19 07:49:17 $
+*  $Revision: 1.17 $
 ************************************************************************ */
 
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -31,6 +31,7 @@
 #include <sys/socket.h>
 
 #include "structs.h"
+#include "config.h"
 #include "process.h"
 #include "utils.h"
 #include "utility.h"

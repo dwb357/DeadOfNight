@@ -4,12 +4,13 @@
 *  Copyright (C) 1999 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:29 $
-*  $Revision: 1.5 $
+*  $Date: 2002/01/18 15:54:48 $
+*  $Revision: 1.6 $
 ************************************************************************* */
 
-#include "config.h"
+#include "system.h"
 #include "structs.h"
+#include "config.h"
 #include "utils.h"
 #include "utility.h"
 #include "util_str.h"

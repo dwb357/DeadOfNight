@@ -2,10 +2,10 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:21:30 $
-*  $Revision: 1.36 $
+*  $Date: 2002/01/18 15:54:51 $
+*  $Revision: 1.37 $
 */
-#include "config.h"
+#include "system.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -13,6 +13,7 @@
 #include <cctype>
 
 #include "structs.h"
+#include "config.h"
 #include "db.h"
 #include "find.h"
 #include "comm.h"
@@ -234,7 +235,7 @@ int nodrop(obj_data* targ, char_data *ch,
     return(FALSE);
 }
 
-#define HERO_EXP_RESTORE 20000000
+#define HERO_EXP_RESTORE 20000000l
 int obj_hero_ring(obj_data* targ, char_data *ch,
                   OccurType type, int cmd, const void *arg, SpecialProc *sp) {
     obj_data *obj, *i;
