@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/11 00:02:05 $
-*  $Revision: 1.67 $
+*  $Date: 1998/01/11 00:31:55 $
+*  $Revision: 1.68 $
 */
 
 #include "config.h"
@@ -1720,6 +1720,9 @@ int StatTeller(struct char_data* targ, struct char_data *ch,
 	       OccurType type, int cmd, const void *arg, SpecialProc *sp)
 {
     int choice;
+
+    if(IS_PC(targ))
+	return FALSE;
 
     switch(type)
     {
