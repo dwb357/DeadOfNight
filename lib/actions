@@ -586,7 +586,7 @@ I beg your pardon?
 
 181 1 0
 You dream of better times.
-$n looks absent-minded, his eyes staring into space.
+$n looks absent-minded, $s eyes staring into space.
 #
 
 182 1 0
@@ -597,7 +597,7 @@ $n stares at $N, fuming with rage.
 $n stares at you, fuming with rage!
 Fume away.. they ain't here.
 That's right - hate yourself!
-$n clenches $s fists and stomps his feet, fuming with anger.
+$n clenches $s fists and stomps $s feet, fuming with anger.
 
 183 1 0
 You grovel in the dirt.
@@ -765,13 +765,13 @@ $n is all bummed out.
 
 280 0 0
 You ignore your surroundings.
-$n ignores his surroundings.
+$n ignores $s surroundings.
 You ignore $M.
 $n ignores $N.
 $n ignores you.
 Ignore who?
 You ignore yourself.
-$n ignores his last comment.
+$n ignores $s last comment.
 
 281 0 0
 You scratch your head.
