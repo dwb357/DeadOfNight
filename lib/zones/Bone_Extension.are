@@ -1564,6 +1564,8 @@ castle~
 * AUTHOR: Kajl
 O 0     10138     1     10175    fountain
 M 0     10138     1     10178    Dungeon Keeper
+E 1	10140	  1	16	 load club on dungeonkeeper
+L 0 10140 10
 M 0     10142     1     10179    Male Gnome
 M 0     10143     1     10179    Female Gnome
 M 0     10140     1     10180    Male Elf
@@ -1573,12 +1575,17 @@ M 0     10147     1     10181    Female Hobbit
 M 0     10148     1     10182    Shifter #1
 M 0     10149     1     10182    Shifter #2
 M 0     10152     1     10162    Orc Wife
+E 1	10142	  0	1	 load ring on wife
+L 0 10142 10
 M 0     10153     1     10162    Human Husband
 M 0     10139     2     10166    Zombie at base of waterfall
 M 0     10139     2     10167    Zombie on sandy shore
 M 0     10155     2     10150    load halforc hunter
 E 1     10144     15     13    load loincloth on hunter
 M 0     10144     1     10183    Necromancer
+E 1 10143 5			load sacred cloth on necromancer
+G 2 10141 0
+L 0 10141 5
 M 0     10151     2     10159    female warrrior in glowing room
 M 0     10150     2     10176    male warrrior on High Ground
 M 0     10150     2     10174    male warrrior South of lake
