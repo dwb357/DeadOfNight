@@ -323,7 +323,7 @@ F
 #3917
 hill giant keeper~
 the keeper of the hill giants~
-A large, hunchbacked hill giant is standing here.
+A large, hunch-backed hill giant is standing here.
 ~
 This hill giant has a large hump over one shoulder.  He is missing one
 eye and walks with a limp.  His scars show him to be a warrior of great
@@ -846,7 +846,7 @@ S
 #3902
 Western End of the Main Entry~
   You are in the western end of the main room.  To the north, you see a
-long torchlit hallway leading off into the distance.  A ladder leads up
+long torch-lit hallway leading off into the distance.  A ladder leads up
 to who knows where. 
 ~
 52 8 0
@@ -892,7 +892,7 @@ S
 Barracks~
   There are many beds and chests in this room.  There are items of giants
 clothing hanging from pegs in the walls and a couple of torches are
-smouldering in wall cressets. 
+smoldering in wall cressets. 
 ~
 52 8 0
 D0
@@ -1149,7 +1149,7 @@ S
 Hallway~
   A torch set high in the east wall burns brightly giving off a great
 deal of smoke.  To the west, you see what appears to be some type of
-guardpost.  The hallway continues on to the north and south. 
+guard-post.  The hallway continues on to the north and south. 
 ~
 52 8 0
 D0
@@ -1167,7 +1167,7 @@ D3
 S
 #3922
 Guard Post~
-  A pile of bolders lies in a corner of this room.  A half empty keg of
+  A pile of boulders lies in a corner of this room.  A half empty keg of
 ale sits between two stools.  A rack of weapons fills the western wall. 
 ~
 52 8 0
@@ -1230,7 +1230,7 @@ S
 Torch Lined Hallway~
   A torch set high in the east wall burns brightly giving off a great
 deal of smoke.  To the west, you see what appears to be some type of
-guardpost.  The hallway continues on to the north and south. 
+guard-post.  The hallway continues on to the north and south. 
 ~
 52 8 0
 D0
@@ -1248,7 +1248,7 @@ D3
 S
 #3927
 Guard Post~
-  A pile of bolders lies in a corner.  Two stools sit next to the door. A
+  A pile of boulders lies in a corner.  Two stools sit next to the door. A
 rack of weapons fills the western wall. 
 ~
 52 8 0
@@ -1524,7 +1524,7 @@ D3
 S
 #3942
 Study~
-  A huge easy chair sits in front of a gigantic fireplace.  A bearskin
+  A huge easy chair sits in front of a gigantic fireplace.  A bear-skin
 rug lies on the floor in front of the chair.  Several old and rusty
 weapons sit in holders all along the walls.  A door leads to the south
 and to the east. 
@@ -1649,7 +1649,7 @@ S
 #3948
 Entryway to a Large Open Area~
   In front of you lies to a large open area.  Two large buildings lies to
-the north.  A watchtower lies to the northwest.  The sounds of dogs
+the north.  A watch-tower lies to the northwest.  The sounds of dogs
 barking alerts you to a kennel of some type to the west. A 30 foot high
 log wall surrounds the entire area. 
 ~
@@ -1773,8 +1773,8 @@ D3
 0 0 3955
 S
 #3955
-Base of a Watchtower~
-  A huge rope ladder leads up into a log watchtower.  The rope is as
+Base of a Watch-tower~
+  A huge rope ladder leads up into a log watch-tower.  The rope is as
 thick as your arm.  You think you could climb it with some difficulty. 
 ~
 52 0 0
@@ -1913,7 +1913,7 @@ Natural Cavern~
 signs of stonework on any of the cavern walls.  A dim light, coming from
 some strange type of mold, lights this area with a dim green light. Small
 creatures scurry away from your approaching lights, seeking safety in the
-shadows of the many bolders and stalagmites that fill this cavern.  A
+shadows of the many boulders and stalagmites that fill this cavern.  A
 small opening lies to the east. 
 ~
 52 13 0
@@ -2651,7 +2651,7 @@ Large Cavern~
   You are in a large cavern.  Your light shine on a great multicolored
 pillar in the middle of the cavern.  The pillar glows with a strange
 white light and you sense a great power emanating from it.  Between two
-large bolders, you see a small cave to the east.  The Cavern leads into a
+large boulders, you see a small cave to the east.  The Cavern leads into a
 tunnel to the north and to the south. 
 ~
 52 9 0
@@ -3175,7 +3175,7 @@ go east deeper into the pool you could make it out.
 ~
 E
 fungus~
-The fungus appears to be a grey scaley type growing on the walls of the
+The fungus appears to be a grey scaly type growing on the walls of the
 cavern.  You are sure that it is very deadly.
 ~
 S
@@ -3264,7 +3264,7 @@ S
 Pool of Water~
   You wade into the icy water.  Almost instantly, your legs go numb.
 After several minutes of wading, you realize that it was awful silly for
-you to be out in the water freezing your rearend off. You can return to
+you to be out in the water freezing your rear-end off. You can return to
 the bank by going west. 
 ~
 52 12 0
@@ -3308,7 +3308,7 @@ Cage~
   You are in a filthy cage.  Bloodstains are everywhere.  A thin layer of
 mildewed straw lines the floor of this cell.  You see the places where
 people have tried to saw through the cage using whatever they can get
-ahold of. 
+a hold of. 
 ~
 52 8 0
 D2

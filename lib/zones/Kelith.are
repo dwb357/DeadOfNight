@@ -1098,7 +1098,7 @@ S
 #7244
 Entrance to The Upturned Mug~
    You stand in a rather quaint inn that looks to have just been built.
-It is constructed out of oak imported from the realm of Pyran.  This is a
+It is constructed out of oak imported from the realm of Pryan.  This is a
 small side entrance that leads directly into the bar.
 ~
 0 12 0
@@ -1124,7 +1124,7 @@ S
 #7245
 The Upturned Mug: Bar and Tavern~
    You stand in a rather quaint inn that looks to have just been built.
-It is constructed out of oak imported from the realm of Pyran.  A large
+It is constructed out of oak imported from the realm of Pryan.  A large
 counter takes up most of the northern wall and wraps around into the front
 of the Inn.  There is a small crowd here, either eating, talking, or drowning
 their sorrows in some strong drink.
@@ -1513,7 +1513,7 @@ D3
 S
 #7269
 Hargast Street~
-   Delapitated houses line the street.  The doors of the buildings on both
+  Dilapidated houses line the street.  The doors of the buildings on both
 sides of the street stand open.
 ~
 0 0 1
@@ -1818,12 +1818,12 @@ Through the windows, you can see the brown schoolyard surrounding the building.
 ~
 E
 desk teacher teacher's~
-This large desk is burried under notes, books, and scrolls.  There are about
+This large desk is buried under notes, books, and scrolls.  There are about
 as many papers dealing with magical research as there are papers related to
 the more mundane education.
 ~
 E
-desk desks studen students~
+desk desks student students~
 These desks are a bit too small for most adults to fit in.  The tops of the
 desk raise, allowing the students to hide their belongings inside.
 ~
@@ -1976,7 +1976,7 @@ Calorn's Walk~
    You are on a worn coralite road which runs along the southern wall of
 Ke'lith.  This is a relatively quiet and spread out section of the town.  The
 buildings here have wide spaces between them filled with the brownish grasses
-which tyically cover open fields in the Mid Realms.  Calorn's Walk ends to
+which typically cover open fields in the Mid Realms.  Calorn's Walk ends to
 the west when it intersects with Ke'lith Road.
 ~
 0 0 1

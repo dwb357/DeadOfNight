@@ -857,7 +857,7 @@ the herbalist~
 The herbalist stands here, concocting smelly brews and mixtures.
 ~
 Knowledgeable and wise in all the secrets of forest flora, the elven 
-herbalist creates many strange and wonderous medicines from the herbs, 
+herbalist creates many strange and wondrous medicines from the herbs, 
 leaves, and roots of the forest.
 ~
 2 0 500 A 1
@@ -917,7 +917,7 @@ elf wood emissary rivendell~
 the wood-elf emissary~
 An emissary from the wood-elves is here, awaiting counsel with Elrond.
 ~
-A representative of the Elvenking, the wood-elves dwell deep in the
+A representative of the Elven king, the wood-elves dwell deep in the
 forests of Mirkwood, beyond the mountains and far to the north-east. 
 Wilder than their Rivendell kin, the wood-elves make steadfast allies, 
 but terrible and fearsome foes.
@@ -1201,7 +1201,7 @@ L
 #3270
 glamdring sword lone~
 Glamdring the elven sword~
-A finely crafted sword with a jewelled hilt lies on the ground here.
+A finely crafted sword with a jeweled hilt lies on the ground here.
 ~
 ~
 5 65 8193 1090519196
@@ -1352,7 +1352,7 @@ An intricately carved key of wood lies in the dust here.
 #ROOMS
 #3250
 A Road~
-  You are walking along a well maintained and travelled road along the
+  You are walking along a well maintained and traveled road along the
 edge of a large forest.  The road leads north, towards a forest edge, and
 south, back to the main road.
 ~
@@ -1387,7 +1387,7 @@ D2
 S
 #3252
 Forest Road~
-  You find yourself travelling along a small road through a light and
+  You find yourself traveling along a small road through a light and
 airy forest.  You deeply inhale the fresh air and are inspired to further
 adventure.  The road gently ascends to the north, while the town of
 Midgaard lies to the west.
@@ -1444,7 +1444,7 @@ D2
 S
 #3255
 Forest Road~
-  You find yourself travelling along a small road through a light and
+  You find yourself traveling along a small road through a light and
 airy forest.  To the north you can make out the edge of the forest,
 while to the south the road gradually ascends. 
 ~
@@ -1543,7 +1543,7 @@ S
 The Lane~
   You are walking along one of the major roads through Hobbiton.
 The Lane continues to the north and south, while from the east can
-be heard the chatter and clamour of the Shire market. 
+be heard the chatter and clamor of the Shire market. 
 ~
 7 0 1
 D0
@@ -1644,7 +1644,7 @@ An Intersection~
   You stand at the intersection of The Lane and Bywater Way.  From here
 The Lane runs to the south entrance of Hobbiton, while Bywater Way
 proceeds to the east entrance.  To the north is the front door of a
-hobbit dwelling tunnelled into the side of a hill. 
+hobbit dwelling tunneled into the side of a hill. 
 ~
 7 0 1
 D0
@@ -2731,12 +2731,12 @@ S
 #3317
 An Outcrop of Rock~
   You follow the hidden trail to the base of a STONE face.  This
-OUTCROP of ROCK is well camaflouged among the dark hills and trees
+OUTCROP of ROCK is well camouflaged among the dark hills and trees
 of the forest.  The only exit seems to be west from where you came... 
 ~
 7 516 3
 D2
-Looking south you see a barely noticable SEAM in the rock.
+Looking south you see a barely noticeable SEAM in the rock.
 ~
 stone~
 37 3271 3318
@@ -2793,7 +2793,7 @@ eastward through the dense vegetation of the path...
 S
 #3320
 Dreary Hills~
-  You are travelling through hills which grow ever higher, while
+  You are traveling through hills which grow ever higher, while
 dark trees crown their heights and run down their sides.  On some
 of the hills are RUINS of an evil looking CASTLE, remnants of a long
 forgotten age.  The sounds of rough water can be heard from the east,
@@ -2838,7 +2838,7 @@ A road to the Shire lands is to the west.
 S
 #3322
 A Road~
-  You are walking along a road considerably less travelled than
+  You are walking along a road considerably less traveled than
 those of the Shire.  The lack of heavy traffic has allowed grasses
 and small plants to take root, making the road rough to travel.
 Looking eastward you see the rising hills of the Lonelands, while to
@@ -2963,7 +2963,7 @@ Wilderlands are to the west.
 S
 #3328
 The Wilderlands~
-  Travelling onward you come upon bogs, some of them green and
+  Traveling onward you come upon bogs, some of them green and
 pleasant places to look at, with flowers growing bright and tall.
 You go around them however, knowing that a man walking in with a full
 load on his back would never come out again.  Occasionally you are able
@@ -3029,7 +3029,7 @@ Wilderlands are to the south.
 S
 #3331
 The Wilderlands~
-  Travelling onward you come upon bogs, some of them green and
+  Traveling onward you come upon bogs, some of them green and
 pleasant places to look at, with flowers growing bright and tall.
 You go around them however, knowing that a man walking in with a full
 load on his back would never come out again.  Occasionally you are able
@@ -3095,7 +3095,7 @@ Wilderlands are to the west.
 S
 #3334
 The Wilderlands~
-  Travelling onward, you come upon a sudden steep fall in the
+  Traveling onward, you come upon a sudden steep fall in the
 ground. Far below is a valley, and you hear the voice of hurrying
 water in a rocky bed at the bottom.  The scent of trees is in the air.
 Perhaps this is the hidden valley, yet you see no traces or signs of
@@ -3116,7 +3116,7 @@ Wilderlands are to the west.
 S
 #3335
 The Wilderlands~
-  Travelling onward, you come upon a sudden steep fall in the
+  Traveling onward, you come upon a sudden steep fall in the
 ground. Far below is a valley, and you hear the voice of hurrying
 water in a rocky bed at the bottom.  The scent of trees is in the air.
 Perhaps this is the hidden valley, yet you see no traces or signs of
@@ -4738,7 +4738,7 @@ S
 Private Quarters~
   You are standing in the living quarters of some of the residents of
 this house.  The fine furnishings are of decidedly elven craftsmanship,
-being as practical and durable as they are beautiful.  The freshair
+being as practical and durable as they are beautiful.  The fresh air
 drifting in through the windows is sweet with the smells of the
 forest. A large oak door is to the west. 
 ~
@@ -5146,7 +5146,7 @@ M 0     3258     4     3277
 M 0     3258     4     3278
 M 0     3258     4     3278
 M 0     3259     1     3279    ;foreman
-M 0     3260     1     3266    ;sheperd
+M 0     3260     1     3266    ;shepherd
 E 1     3256     0     17    ;equip walking staff
 M 0     3261     2     3280    ;craftsman
 M 0     3261     2     3282

@@ -2190,7 +2190,7 @@ S
 #1826
 Base of the Tower~
   You walk into a cold room whose only feature is an old wooden
-staircase spiriling up along the wall to a higher level.  Up these
+staircase spiraling up along the wall to a higher level.  Up these
 stairs you are told lie the old mage who may be able to help you
 advance in your studies. 
 ~
@@ -2285,7 +2285,7 @@ P
 bank
 S
 #1831
-The Butchary~
+The Butchery~
   This shop has the aroma of freshly slaughtered beasts.  You feel
 right at home.  You see a fairly simple set up.  The corpses..
 er... selections hang on hooks, still bleeding into catch pans that
@@ -2702,7 +2702,7 @@ D5
 S
 #1858
 The Hay Loft~
-  Not as big as tho ones you see on farms in the country, this hay loft
+  Not as big as the ones you see on farms in the country, this hay loft
 serves as a storage area for the horses in the stables.  The young
 boy you saw with the shovel seems to have takes up residence on the
 second story. 
@@ -2834,7 +2834,7 @@ S
 #1867
 The Palace Gate~
   You stand before a magnificently crafted gate wrought in solid
-gold. You gape in awe at the splendor of the spiriling towers beyond
+gold. You gape in awe at the splendor of the spiraling towers beyond
 the portal.  The ruler of all the eastern lands resides in this fine
 palace, and he is not a poor man.  The grand entrance lies beyond
 the gate, and Sultan's walk is to the east. 
@@ -2955,7 +2955,7 @@ D3
 E
 plaque~
 
-                     The Holy Shirne of Allah
+                     The Holy Shrine of Allah
 
      remember Allah is a god, I wouldn't attack him
 ~
@@ -3378,7 +3378,7 @@ Throne Room~
   You stand in the throne room of the mighty Sultan of New
 Thalos. Guards stand at attention near his side ready to make the
 ultimate sacrifice for their beloved leader.  The gold inlaid throne
-studded with jewels stands upon a marble dias.  The Sultan is not a
+studded with jewels stands upon a marble dais.  The Sultan is not a
 man to be trifled with. 
 ~
 61 524296 0
@@ -4366,7 +4366,7 @@ On the Dark River~
   The river slowly flows west towards the city of Midgaard and east
 through a dark forest.  It looks as if at one time there was a path
 on the north and south banks, but now it has all overgrown to the point
-of impassibility.
+of impassablity.
 ~
 61 1 7 45 3
 D1
@@ -4563,7 +4563,7 @@ S
 #1994
 The river delta~
   This is where the river empties out into the Dragon Sea.
-The backrush of water has kicked up a lot of sand and the blue sea
+The back rush of water has kicked up a lot of sand and the blue sea
 is stained where the river empties.  Looking west all you can see
 is water..  all the way to the horizon.  North of here is a small
 dock you think you should be able to reach with out too much trouble.
@@ -4725,7 +4725,7 @@ D3
 S
 #2002
 On a road~
-  Thisans the man land route through the land.  Merchants can bring
+  This is the man land route through the land.  Merchants can bring
 their goods to the coastline and have them ferried onto ships for
 export.  Travel by foot west will take you through New Thalos up and
 over the Eastern Mountains and down into Midgaard. 
@@ -5199,7 +5199,7 @@ S
 %s Haven't got that on storage - try list!~
 %s You don't seem to be carrying that~
 %s I don't buy anything but good armor!~
-%s I'm afraid I dont have the capital for such an investment~
+%s I'm afraid I don't have the capital for such an investment~
 %s If you have no money, you'll have to go!~
 %s That'll be %d coins.~
 %s I'll gladly take that off you hands for %d coins.~
@@ -5342,7 +5342,7 @@ S
 0
 0
 %s Haven't got that on storage - try list!~
-%s A little closer, my eyes arent so good~
+%s A little closer, my eyes aren't so good~
 %s I only buy things of magical nature~
 %s I don't have any money~
 %s If you have no money, you'll have to go!~

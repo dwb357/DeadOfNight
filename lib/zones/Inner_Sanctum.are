@@ -82,7 +82,7 @@ S
 #30628
 Inner Sanctum Reception~
 You have entered the Inner Sanctum Reception.  As you peer around you
-notice a beatifully decorated room with scattered pillars supporting the
+notice a beautifully decorated room with scattered pillars supporting the
 furnished marble roof.  If you ascend the stairs you will arrive at the
 bell desk and you will be escorted to your room. 
 ~
@@ -201,7 +201,7 @@ S
 #30635
 Inner Sanctum Vault~
 This is the Inner Sanctum Vault where you may donate or store your items
-for safekeeping.  You notice that there are 4 steel re-inforced walls
+for safekeeping.  You notice that there are 4 steel re-reinforced walls
 with a locked exit.  Pretty safe huh?
 ~
 0 584 0
@@ -270,7 +270,7 @@ You see before you a large room, rather empty with mystical symbols that
 cover the walls.  A large oak desk stands in the center of the room with
 papers scattered across it and a large sign that reads RIZZEN''S DESK. 
 On the eastern wall you notice a painting of Nhan and Rizzen as they
-fight the horrible kodiak bears and on the western wall you notice a
+fight the horrible Kodiak bears and on the western wall you notice a
 painting of Rizzen and Sune as they fight the terrible mush monsters and
 shambling things.You think to your self this is one dedicated little (and
 cute I may add) hobbit.
@@ -303,7 +303,7 @@ Nhan's Office~
 This is Nhan's Room.  The room is rather bare with a small elm desk
 resting in the center of the room and two pictures.  The large picture in
 the center of the eastern wall is a large painting of Nhan, with his love
-Aviendah and on his desk rests a painti  ng of him and his cute lil'
+Aviendah and on his desk rests a painting   of him and his cute lil'
 hobbit friend Rizzen.
 ~
 0 584 0
@@ -327,7 +327,7 @@ S
 #30643
 An Old Dungeon~
 This old dungeon was constructed by the King many years ago.  After his
-reign no crimes were commited making it all sense useless.  Unfortunatly
+reign no crimes were committed making it all sense useless.  Unfortunately
 you have stumbled in here and can't get out.  To bad no one will be
 looking for you.
 ~
@@ -372,9 +372,9 @@ F
 ~
 #OBJECTS
 #30625
-triumverate key innersanctum~
-a key of the triumverate~
-a key bearing the mark of the triumverate is here.
+triumvirate key innersanctum~
+a key of the triumvirate~
+a key bearing the mark of the triumvirate is here.
 ~
 use~
 18 0 1 0

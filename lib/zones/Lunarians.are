@@ -16,7 +16,7 @@ D2
 E
 sign~
 WARNING!!! Due to problems with raiders, we have been forced to guard our
-domain.  Tresspassers will be attacked without warning!
+domain.  Trespassers will be attacked without warning!
 ~
 S
 #30951
@@ -47,8 +47,8 @@ S
 Moon Chamber~
    You stand within the main chamber of the Lunarian clan hall.  It is
 fabled that this was the very room the founders were in the day the
-moonbeam struct them and they got their vision of greatness.  You hope
-you too may be struct with that moonbeam.
+moonbeam struck them and they got their vision of greatness.  You hope
+you too may be struck with that moonbeam.
 ~
 0 33288 0
 D2
@@ -58,7 +58,7 @@ D2
 S
 #30953
 Desert Island~
-You are standing on a desert island.  Inface, it looks exactly as a
+You are standing on a desert island.  In face, it looks exactly as a
 desert island should.  There is a small palm tree in the center with
 exactly 2 coconuts on it.
 ~
@@ -76,7 +76,7 @@ S
 #30954
 Green Room~
 You enter the legendary Green Room of the Lunarians.  It feels peaceful
-here, almost as if the mosic Greenman in the floor will not let anything
+here, almost as if the mosaic Greenman in the floor will not let anything
 happen to you.  You notice all the strange plants that grow around you,
 and one in particular catches your attention.  The fabled Kiwi Tree grows
 only here, perhaps you would be allowed to munch on a kiwi.
@@ -109,7 +109,7 @@ D5
 S
 #30955
 Potions and Stuff~
-You enter the Lunarians store.  Here, you are welcomed by a hyperactive
+You enter the Lunarians store.  Here, you are welcomed by a hyper-active
 man.   As the warrior monk leaps over the counter to give you a warm hug,
 he yells, "How ya doin?!".  You wonder how such a freak could get a job
 in the hall.  It must be one of Bannor's family members.
@@ -175,7 +175,7 @@ S
 Garden of the Stonehand~
 You enter the garden, and immediately notice the large stonehand.  It is
 rumored that this came about from a god frozen in stone for his crimes
-against Bannor, in another realm.  His pennance has been to shade the
+against Bannor, in another realm.  His penance has been to shade the
 repair man.
 ~
 0 576 0
@@ -191,7 +191,7 @@ S
 #30960
 Nightbreak Cafe~
 As you enter this cafe, you realize it can only be Nightbreak.  It is
-finely decorated, however you notice a giant wierdo, drinking jugs of
+finely decorated, however you notice a giant weirdo, drinking jugs of
 coffee.  You quickly realize that this must be another of Bannors family. 
 After all, who else would work these hours?  Well, only the insane, you
 suppose.
@@ -247,10 +247,10 @@ S
 In Front of the Temple~
 This temple seems Old beyond all count. You wonder who could have Built
 this place. It seems to be a Large cone shape going straight up into the
-sky. There is a large cresant moon on the top with a Small opening in it.
+sky. There is a large crescent moon on the top with a Small opening in it.
 Now why would there be an Opening in that?There is also a sign here which
 seems to be made out of silver. It's a bit tarnished but you think you
-can make out whats on it.
+can make out what's on it.
 ~
 0 576 1
 D0
@@ -264,8 +264,8 @@ D2
 E
 sign~
 Temple Of the Silver Moon.
-All True Belivers in the Lunarians May enter.
-Unbelivers will pay with the penalty of death!
+All True Believers in the Lunarians May enter.
+Unbelievers will pay with the penalty of death!
 
 ~
 S
@@ -339,13 +339,13 @@ statue~
 Ahh Bannor. There is much to say and so little space. Leader of the
 Lunarians and of the neutral path. A powerful druid that fought for
 balance in the world. It is said that he was of bad temper and many
-disliked him. But a noble figure none the less. This hall was rumoured to
+disliked him. But a noble figure none the less. This hall was rumored to
 be made by him so he could leave a lasting mark on the world.
 ~
 S
 #30968
 Hall of Heroes~
-Here is a statue of a small gnome. The plaque underneth tells you this is
+Here is a statue of a small gnome. The plaque underneath tells you this is
 Halon. You remember that this cleric was one of the greatest Lunarians in
 history. His bold deeds and actions living far past him into legend. Many
 a deed is told of him saving or helping Bannor in the many deeds of the
@@ -416,7 +416,7 @@ D5
 E
 telescope~
 As you look toward the telescope Adon motions for you to take a look out
-of it. As you do you see many silver creatures sliping across the surface.
+of it. As you do you see many silver creatures slipping across the surface.
 Wait those are dragons. Much like the one that Bannor got to guard the
 bank. You wonder how Bannor ever got to the moon?
 ~
@@ -425,7 +425,7 @@ S
 Moon Light Supply Shop~
 As you enter you notice the shopkeeper Luna looking at you. She seems to
 look into your very soul. As you look around the shop you notice many
-goddies that could help you on your quest. You wonder with all the freaks
+goodies that could help you on your quest. You wonder with all the freaks
 that work in this clan hall where did he get Luna from?
 ~
 0 632 0
@@ -438,7 +438,7 @@ S
 #30950
 lunarians kung pow~
 Kung Pow~
-A hyperactive man paces the room.
+A hyper-active man paces the room.
 ~
 You see before you a tall, thin man.  He has blue hair, and blond eyes. 
 You wonder how that could be, but quickly decide not to ask.  Conversing
@@ -485,7 +485,7 @@ F
 #30952
 lunarians shopkeeper kimdo~
 Kimdo~
-An jittery man stands before you, reaking of coffee.
+An jittery man stands before you, reeking of coffee.
 ~
 This tall, thin man has green hair, and orange eyes.  You think briefly,
 but decide against questioning Bannors family members.  You notice he
@@ -507,10 +507,10 @@ F
 #30953
 lunarians receptionist~
 receptionist~
-A hyperactive innkeeper fiddles with a picture on the wall.
+A hyper-active innkeeper fiddles with a picture on the wall.
 ~
 This is your run of the mill receptionist, well, almost.  He seems to be
-incredibly hyperactive.
+incredibly hyper-active.
 ~
 10 0 0 A 2
 25 -4 -4 25d8+396 3d8+12
@@ -549,12 +549,12 @@ F
 #30955
 lunarians adon merc cleric~
 Adon the cleric~
-Adon is here, contemplating his existance.
+Adon is here, contemplating his existence.
 ~
 Adon you know where that name comes from. This is the mighty Adon. He
 along with Bannor formed this clan. You heard that he was banished by the
 gods to another plane. Maybe Bannor in his love for Adon saved him. At
-any rate it appers he now resides in the Temple of the Silver Moon
+any rate it appears he now resides in the Temple of the Silver Moon
 helping his fellow clan mates out.
 ~
 10 128 0 A 4
@@ -675,7 +675,7 @@ The fabled Kiwi Tree stands here, producing fruit.
 #30958
 lunarians kiwi fruit~
 a kiwi fruit~
-This brownish fruit grows only on the fableded Kiwi Tree of the
+This brownish fruit grows only on the fabled Kiwi Tree of the
 Lunarians.
 ~
 ~
@@ -901,7 +901,7 @@ You want what?!?~
 I suppose you're going to make that for me, right?~
 I don't buy such garbage!~
 Sorry man, if only I could afford it!~
-What are you going to pay me with, labour?~
+What are you going to pay me with, labor?~
 Thank you, come again!~
 Thank you, come again!~
 0

@@ -726,7 +726,7 @@ A piece of luminous green fungus is lying here.
 #6908
 fungus red~
 a piece of luminous red fungus~
-A piece of lunimous red fungus is lying here.
+A piece of luminous red fungus is lying here.
 ~
 ~
 1 1 65537 0
@@ -753,8 +753,8 @@ A small metal nail is lying on the ground.
 A
 40 3
 #6911
-money pouch gold monastary~
-the monastary's money pouch~
+money pouch gold monastery~
+the monastery's money pouch~
 WOW!  Some FOOL has just left a large pouch of GOLD lying here!
 ~
 ~
@@ -909,7 +909,7 @@ A simmering crimson potion has been left here.
 #6900
 Path through the Forest~
   A rather boring path really...  It's hard to make out, but it seems
-that the trail leads off towards the monastary. 
+that the trail leads off towards the monastery. 
 ~
 10 4 3
 D0
@@ -924,7 +924,7 @@ S
 #6901
 A Forest Path~
   The trail goes deeper into the forest, but you can make out the
-outline of the Monk's Monastary further down the path. 
+outline of the Monk's Monastery further down the path. 
 ~
 10 0 3
 D0
@@ -938,7 +938,7 @@ D2
 S
 #6902
 Further Down the Path~
-  You can now definitely make out the Monk's Monastary since you are
+  You can now definitely make out the Monk's Monastery since you are
 almost outside the entranceway now. 
 ~
 10 0 3
@@ -952,7 +952,7 @@ D2
 0 0 6901
 S
 #6903
-Outside the Monastary~
+Outside the Monastery~
   This has got to be a religious building from all the chanting and
 humming that you hear coming from within.  You think you can hear
 some sounds of unarmed battle coming from towards the back which is
@@ -969,8 +969,8 @@ D2
 0 0 6902
 S
 #6904
-Entranceway to the Monastary~
-  To the East, a hallway leads into the rest of the monastary and the
+Entranceway to the Monastery~
+  To the East, a hallway leads into the rest of the monastery and the
 Practice Grounds in the back.  From the South you hear some chanting
 and the low hum of monks in prayer. 
 ~
@@ -980,14 +980,14 @@ D1
 ~
 0 0 6905
 D2
-Looking south, you see the sanctum of the monastary where the monks come
+Looking south, you see the sanctum of the monastery where the monks come
 to pray and meditate. In fact, there are a few there now creating all of
 that wonderful chanting and humming!
 ~
 ~
 0 0 6924
 D3
-You can see outside the monastary
+You can see outside the monastery
 ~
 ~
 0 -1 6903
@@ -1019,7 +1019,7 @@ S
 #6906
 Middle of the Main Hallway~
   The main hallway continues to the East towards the Training Grounds
-and to the West towards the Monastary's Entrance. 
+and to the West towards the Monastery's Entrance. 
 ~
 10 8 0
 D1
@@ -1034,7 +1034,7 @@ S
 #6907
 Eastern End of Main Hallway~
   This East-West hallway goes East towards the Training Grounds and
-West towards the Monastary Entrance.  You hear the sounds of unarmed
+West towards the Monastery Entrance.  You hear the sounds of unarmed
 combat to the East and hear some faint humming coming back from the
 West. 
 ~
@@ -1329,10 +1329,10 @@ D0
 0 0 6921
 S
 #6924
-Sanctum of the Monastary~
+Sanctum of the Monastery~
   The monks gather here to pray to the gods at various times of the
-day, though at any given time there is almost gauranteed to be a few
-monks here chanting, praying, or humming.  The Monastary Entrance
+day, though at any given time there is almost guaranteed to be a few
+monks here chanting, praying, or humming.  The Monastery Entrance
 is to the North and to the East seems to be the Dining Hall were the
 monks eat. 
 ~
@@ -1351,7 +1351,7 @@ Entrance to the Training Grounds~
   You see and hear unarmed combat between monks going on behind
 the Master though you get the impression that you couldn't get by
 him unless he thought you were worthy of testing yourself.  You see
-several large and imformative SIGNS hanging on the wall. 
+several large and informative SIGNS hanging on the wall. 
 ~
 10 8 0
 D0
@@ -1402,7 +1402,7 @@ S
 #6926
 Dining Hall~
   A long Table fills the room and you get the impression that it
-probably could seat the entire monastary at one time.  Not that they
+probably could seat the entire monastery at one time.  Not that they
 would probably all eat at the same time since someone always seems
 to be training or praying. 
 ~
@@ -1422,7 +1422,7 @@ D3
 S
 #6927
 The Kitchen~
-  The cook prepares most of the monastary's food here despite the odd
+  The cook prepares most of the monastery's food here despite the odd
 hours that certain monks keep.  You see various cooking utensils,
 a firepit, and a trapdoor that leads down to the Cellar.  You also
 notice a sign on the trapdoor that catches you eye. 
@@ -1441,17 +1441,17 @@ sign~
                BOLD ADVENTURERS!!
 
    Recently, it seems that some nasty little monsters made a hole in our wall
-dowstairs in the Cellar. We soundly trashed them and none of them have enough
-courage to enter the Cellar again, however, the Monastary would appreciate it
+downstairs in the Cellar. We soundly trashed them and none of them have enough
+courage to enter the Cellar again, however, the Monastery would appreciate it
 if you would help us keep their numbers down and fear in their hearts.
-   Though the Monastary could easily purge the menace, we just don't feel like
+   Though the Monastery could easily purge the menace, we just don't feel like
 taking the time away from our prayers and training to do this. Any assistance
 you provide would be appreciated and you may keep anything you find down
 there as a reward for your help.
 ~
 S
 #6928
-Cellar Under the Monastary~
+Cellar Under the Monastery~
   There is a Hole in the South wall that seems to lead to a tunnel.
 The Cellar is lit up with some magical lights but the tunnel seems to
 be lit by some sort of green light.  The only other exit is through
@@ -1470,9 +1470,9 @@ S
 #6929
 At the Hole in the Wall~
   Apparently, someone or something made this hole in the wall into
-the Monastary.  Unfortunately, they didn't think things through and
+the Monastery.  Unfortunately, they didn't think things through and
 they were completely stomped by the monks.  The tunnel seems to be
-lit by some sort of luminescent fungi with an erie green glow. 
+lit by some sort of luminescent fungi with an eerie green glow. 
 ~
 10 8 0
 D0
@@ -1630,7 +1630,7 @@ S
 #6938
 Red Glowing Passage~
   This passage is fairly well lit by what seems to be some sort of
-strange fungus.  This paticular strain of fungi emits a bright Red
+strange fungus.  This particular strain of fungi emits a bright Red
 glow.  You can see a chamber to the South that seems to be covered
 in this fungus. 
 ~
@@ -1694,7 +1694,7 @@ D1
 D5
 Looking down, you feel that you should probably go down there and see if
 you can clear out the monster infestation.... then again, maybe someone else
-will do it for the monastary.
+will do it for the monastery.
 ~
 ~
 0 0 6942
@@ -1838,11 +1838,11 @@ D3
 S
 #ZONE
 #576
-Monk Monastary~
+Monk Monastery~
 6949 30 2
 M 0     6930     1     6902    ; the Grand Master of Monks
 E 1     6906     9     12    ; a saffron colored robe
-G 2     6911     0          ; the monastary's money pouch
+G 2     6911     0          ; the monastery's money pouch
 M 0     6917     4     6905    ; the human monk
 M 0     6917     4     6906    ; the human monk
 M 0     6923     2     6907    ; the dwarven monk
@@ -1909,7 +1909,7 @@ E 1     6906     9     12    ; a saffron colored robe
 G 2     6912     2          ; a barrel
 D 0     6927     5     0    ; The Kitchen
 *                      cellar
-D 0     6928     4     0    ; Cellar Under the Monastary
+D 0     6928     4     0    ; Cellar Under the Monastery
 M 0     6903     9     6929    ; a bugbear
 E 1     6914     52     16    ; a long sword
 M 0     6912     7     6929    ; An ogre magi
@@ -1981,7 +1981,7 @@ M 0     6910     6     6941    ; A giant spider
 G 1     6919     41          ; a silver potion
 M 0     6908     7     6943    ; A blue dragon
 G 1     6925     0          ; a deep-green potion
-G 2     6901     2          ; an efervecent potion
+G 2     6901     2          ; an effervescent potion
 M 0     6908     7     6943    ; A blue dragon
 G 1     6916     4          ; a yellow potion of see invisible
 O 0     6913     17     6943    ; a bread

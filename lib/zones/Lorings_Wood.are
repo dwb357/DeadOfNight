@@ -314,9 +314,9 @@ A curved desk sits here.
 100 13 2364 0
 0 0 0
 #2359
-potion mana ochre~
-an ochre potion~
-An ochre potion is on the ground.
+potion mana ocher~
+an ocher potion~
+An ocher potion is on the ground.
 ~
 ~
 10 0 1 0
@@ -393,7 +393,7 @@ S
 #2351
 Entrance to Loring's Wood~
   As you walk along the forest path you notice that the atmosphere has
-gotten much darker.  You feel a sense of forboding and you want to turn
+gotten much darker.  You feel a sense of foreboding and you want to turn
 and run.  You see a sign on your left. 
 ~
 14 512 3
@@ -430,7 +430,7 @@ D3
 0 -1 2351
 E
 tree~
-It looks like this oak tree is firmly imbedded in either side of the creek.
+It looks like this oak tree is firmly embedded in either side of the creek.
 ~
 S
 #2353
@@ -556,7 +556,7 @@ D3
 S
 #2360
 Approaching a mountain cave~
-  The crunbling paving stones swing in a wide curve around the foot of a
+  The crumbling paving stones swing in a wide curve around the foot of a
 hill.  Before you, the road runs straight through a narrow passage,
 heading sharply upwards.  Ahead, you can make out the mouth of a cave.
 You hear a faint roar coming from the cave, much like the sound of
@@ -734,7 +734,7 @@ Silvanus's Cottage~
   Inside this small cottage you catch the smells of the forest mingled
 with brewing stew.  The interior is decorated in a rustic manner. By the
 fireplace sits Silvanus, God of Nature.  At his feet sits a giant
-wolfhound. 
+wolf-hound. 
 ~
 14 2680 0
 D2
@@ -912,7 +912,7 @@ S
 #2382
 Nothing~
   "That is a correct answer.  I have enjoyed your company immensely, and
-wish you godspeed on your journey." 
+wish you god-speed on your journey." 
 ~
 14 12 -1 40 2385 1 0
 S
@@ -932,7 +932,7 @@ S
 Loring's Manor~
   You are in a large chamber overrun with plants and various vegetation.
 There are two guards here.  Each wears a black surcoat over his armor
-with a crimson panter emblem on the left breast. The room is lit by six
+with a crimson panther emblem on the left breast. The room is lit by six
 oil lamps, one on either side of each door. 
 ~
 14 520 2
@@ -1201,7 +1201,7 @@ S
 Stairwell~
   You find yourself at the top of the stairwell.  There are doors to the
 east and south.  The hallway continues to the west and north, but the
-vegetation is impenentrable to the north. 
+vegetation is impenetrable to the north. 
 ~
 14 520 2
 D1
@@ -1237,7 +1237,7 @@ S
 Krell's Bedroom~
   This is the sleeping chamber of Krell, the Master at Arms.  It too is
 overgrown with plants and weeds.  The bed on the south wall has been
-crushed under the weight of a giant, carniverous plant. 
+crushed under the weight of a giant, carnivorous plant. 
 ~
 14 520 3
 D0

@@ -848,7 +848,7 @@ The Reception Area~
   You are now standing in the reception of New Thalos.  A huge
 mahogany desk is here along with two sofas and a coffee table covered
 in magazines.  The plush carpeting under your feet is a nice change
-from the rugged paths you are used to travelling.  A chrome stairway
+from the rugged paths you are used to traveling.  A chrome stairway
 spirals downstairs to the tavern of the Dancing Daemon Inn, and your
 future adventures in New Thalos. 
 ~
@@ -1009,7 +1009,7 @@ S
 #1608
 The Southwestern Market Square~
   This area of the market seems relatively quiet, save the high pitch
-banter of the shopkeeps attempting to lure you into their stores.
+banter of the shopkeepers attempting to lure you into their stores.
 South you see the bread stand and west is the entrance to the general
 store. The market's sprawl continues east and north of here. 
 ~
@@ -1064,7 +1064,7 @@ The Common Square~
   People pass by talking to each other, or rest their weary bones on this
 grassy field.  You can hear faint sounds of the river to the south of you
 as it passes through the city.  Ishtar drive heads east and west from
-here and the medinais to the north.  South lies the Ishtar River bridge
+here and the medina is to the north.  South lies the Ishtar River bridge
 and the southern gate. 
 ~
 26 524288 1
@@ -1495,7 +1495,7 @@ uncontrollably.  You see some shady looking characters lurking about
 the entrance to this house of 'helpful' people.  Perhaps curiosity
 gets the best of you, but you wonder what could be going on inside.
 To the north you see the open doors of the apothecary shop where one
-may buy many magical livations.  Main Street continues east and west
+may buy many magical libations.  Main Street continues east and west
 from here. 
 ~
 26 524288 1
@@ -1538,7 +1538,7 @@ D3
 S
 #1631
 Inside the Eastern Gate of New Thalos~
-  Two large stone towers imbedded in the wall loom over you. The massive
+  Two large stone towers embedded in the wall loom over you. The massive
 iron gate, emblazoned with the crest of New Thalos, swings easily on four
 ornately crafted hinges.  It is obvious the makers of this city spared no
 expense in protecting their home.  Main street heads towards the market
@@ -2303,7 +2303,7 @@ D3
 ~
 0 -1 1669
 D5
-You see a small iron circle imbedded in the ground.
+You see a small iron circle embedded in the ground.
 ~
 manhole man hole~
 1 -1 1678
