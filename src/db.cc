@@ -4,8 +4,8 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information  *
 *
 *  $Author: dwb $
-*  $Date: 1998/12/12 23:39:44 $
-*  $Revision: 1.30 $
+*  $Date: 1998/12/13 03:22:03 $
+*  $Revision: 1.31 $
 ***************************************************************************/
 
 #include "config.h"
@@ -312,7 +312,15 @@ void purge_deleted(void)
 {
     while(!delete_list.empty())
     {
-	delete delete_list.back();
+	game_data*	foo = delete_list.back();
+
 	delete_list.pop_back();
+
+	delete foo;
     }
+}
+
+game_data::~game_data(void)
+{
+    delete_list.erase(this);
 }
