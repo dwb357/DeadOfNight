@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 1999/06/06 20:13:30 $
-*  $Revision: 1.34 $
+*  $Date: 1999/06/06 20:33:40 $
+*  $Revision: 1.35 $
 */
 #include "config.h"
 
@@ -64,9 +64,10 @@ void do_hypnosis (char_data *ch, char *argument, int command)
     if(check_peaceful(ch, "It's way to serene here for that.\n\r"))
 	return;
   
+    charge_mana(ch, SKILL_HYPNOSIS, TRUE);
+
     if(NewSkillSave(ch, victim, SKILL_HYPNOSIS, 0, IMM_CHARM | IMM_PSIONIC))
     {
-	charge_mana(ch, SKILL_HYPNOSIS, TRUE);
 	if(!NewSkillSave(victim, ch, 0, 0, 0))
 	{
 	    act ("$n fails to hypnotize a now angry $N!",
