@@ -3,8 +3,8 @@
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
 *  $Author: dwb $
-*  $Date: 1997/06/25 06:21:57 $
-*  $Revision: 1.63 $
+*  $Date: 1997/07/13 06:39:33 $
+*  $Revision: 1.64 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1839,19 +1839,13 @@ void spell_paralyze(byte level, struct char_data *ch, int type,
   if (IsUndead(victim))
     return;
 
-  if (GET_MAX_LEVEL(victim) > level+3)
+  if (NewSkillSave(ch, victim, SPELL_PARALYSIS, 0, IMM_HOLD))
     return;
-
-  if (saves_spell(victim, SAVING_SPELL, IMM_HOLD))
-    return;
-
-  MakeAffect(ch, victim, SPELL_TYPE_POTION,
-	     SPELL_PARALYSIS, 0, APPLY_NONE, AFF_PARALYSIS,
-	     1, 0, FALSE, FALSE, FALSE, NULL, NULL);
 
   act("Your limbs freeze in place!",FALSE,victim,0,0,TO_CHAR);
   act("$n is paralyzed!",TRUE,victim,0,0,TO_ROOM);
-  victim->position=POSITION_STUNNED;
+
+  stun_opponent(ch, victim, SPELL_PARALYSIS, 0);
 }
 
 void spell_curse(byte level, struct char_data *ch, int type,

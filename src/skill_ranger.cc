@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1997/07/13 06:39:34 $
-*  $Revision: 1.30 $
+*  $Author: egreen $
+*  $Date: 1997/07/17 02:01:35 $
+*  $Revision: 1.31 $
 */
 #include "config.h"
 
@@ -359,7 +359,7 @@ void stun_opponent(struct char_data* ch,
 
     event_cancel(af->timer, false);
     event_queue_pulse(af->timer,
-		      next_pulse(PULSE_VIOLENCE),
+		      next_pulse(2),
 		      (event_func) stun_event,
 		      NULL);
 }
@@ -747,7 +747,7 @@ void do_stun(struct char_data *ch, char *argument, int command)
     stop_fighting(target);
     if(!IS_PC(target))
       AddHated(target, ch);
-    stun_opponent(ch, target, SKILL_STUN, -4);
+    stun_opponent(ch, target, SKILL_STUN, 0);
     GET_POS(target) = POSITION_STUNNED;
   }
 
