@@ -5,8 +5,8 @@
  * Copyright 1995-2002 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/10/22 01:17:20 $
-*  $Revision: 1.57 $
+*  $Date: 2002/10/22 10:46:06 $
+*  $Revision: 1.58 $
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -543,6 +543,9 @@
 #define PLR_LEGEND    ((FLAGS)1<<20) /* player is a legend */
 #define PLR_NOTITLE   ((FLAGS)1<<21) /* player is not allowed to set title/name*/
 #define PLR_UID_WHERE ((FLAGS)1<<22) /* player will (or not) see uid's in 'where'*/
+#define PLR_ANON      ((FLAGS)1<<23) // player does not wish to be
+				     // shown in hero list (or who?)
+
 
 /* These are for the deletion flag of a character */
 #define DELETE        1

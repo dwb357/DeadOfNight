@@ -1,8 +1,8 @@
 /*
 *  Legend.cc - based off hero.cc - Gareth Pearce
 *  $Author: dwb $
-*  $Date: 2002/10/23 23:45:11 $
-*  $Revision: 1.10 $
+*  $Date: 2002/10/23 23:47:24 $
+*  $Revision: 1.11 $
 */
 #include "system.h"
 
@@ -118,7 +118,7 @@ void add_char_to_legend_list(char_data *ch) {
     if(IS_GOD(rch))
         return;
 
-    if(!is_legend(rch))
+    if(!is_legend(rch) || IS_SET(rch->flags, PLR_ANON))
         return;
 
     list<legend_info>::iterator	current = find(legends.begin(),

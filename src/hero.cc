@@ -2,8 +2,8 @@
  * Copyright 1996 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/23 23:45:40 $
-*  $Revision: 1.29 $
+*  $Date: 2002/10/23 23:47:56 $
+*  $Revision: 1.30 $
 */
 #include "system.h"
 
@@ -122,6 +122,11 @@ void add_char_to_hero_list(char_data *ch) {
         log("add_char_to_hero:  illegal character");
         return;
     }
+
+    // obey anonymous flag
+    if(IS_SET(ch->flags, PLR_ANON))
+	return;
+
     // ch instead of rch - as latest poly has the real amount of xp
     // scored by the player - Smith.
     exp = GET_EXP(ch);

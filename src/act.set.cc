@@ -2,8 +2,8 @@
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
 *  $Author: dwb $
-*  $Date: 2002/10/23 12:11:00 $
-*  $Revision: 1.60 $
+*  $Date: 2002/10/25 06:43:24 $
+*  $Revision: 1.61 $
 */
 
 #include "system.h"
@@ -105,6 +105,9 @@ static int var_guild(char_data* ch,
                       char_data* vict,
                       Variable* var, const char* arg);
 static int var_glevel(char_data* ch,
+                      char_data* vict,
+                      Variable* var, const char* arg);
+static int var_anon(char_data* ch,
                       char_data* vict,
                       Variable* var, const char* arg);
 
@@ -270,6 +273,11 @@ Variable Variables[] =
             vtFlag,
 	    CAST(char_data::flags),     0,      TRUST_LORD, NULL,
 	    PLR_UID_WHERE
+        },
+        {   "anon",      "don't show up in hero list",
+            vtFlag,
+	    CAST(char_data::flags),     0,      TRUST_LORD, var_anon,
+	    PLR_ANON
         },
         {	(const char*) NULL   }
     };
@@ -801,3 +809,26 @@ static int var_legend(char_data* ch,
     return 1;
 }
 
+static int var_anon(char_data* ch,
+                      char_data* vict,
+                      Variable* var, const char* arg)
+{
+    dword*	ptr = &(vict->*var->offset.mDWord);
+
+    if(!strcmp(arg, "off"))
+    {
+	*ptr &= ~var->extra;
+	add_char_to_hero_list(vict);
+	add_char_to_legend_list(vict);
+    }
+    else if(!strcmp(arg, "on"))
+    {
+	*ptr |= var->extra;
+	remove_char_from_hero_list(vict);
+	remove_char_from_legend_list(vict);
+    }
+    else
+	send_to_char("value must be \"on\" or \"off\"\n\r", ch);
+
+    return 1;
+}
