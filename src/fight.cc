@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2001/09/27 04:04:57 $
-*  $Revision: 1.244 $
+*  $Author: smith $
+*  $Date: 2001/09/27 04:42:16 $
+*  $Revision: 1.245 $
 */
 
 #include "config.h"
@@ -527,6 +527,8 @@ int thaco(char_data *ch)
 	thaco = min(thaco, 35 - ((2 * GET_LEVEL(ch, CLASS_WARRIOR)) / 3));
     if(HasClass(ch, CLASS_THIEF))
 	thaco = min(thaco, 35 - ((4 * GET_LEVEL(ch, CLASS_THIEF)) / 9));
+    if(HasClass(ch, CLASS_BARD))
+	thaco = min(thaco, 35 - ((4 * GET_LEVEL(ch, CLASS_BARD)) / 9));
     if(HasClass(ch, CLASS_PALADIN))
 	thaco = min(thaco, 35 - (GET_LEVEL(ch, CLASS_PALADIN) / 2));
     if(HasClass(ch, CLASS_DRUID))
@@ -3860,7 +3862,8 @@ char_data *FindAnAttacker(char_data *ch)
 	         HasClass(tmp_ch,CLASS_DRUID))
 	  mtot=1;
 
-	if(HasClass(tmp_ch, CLASS_THIEF))
+	if(HasClass(tmp_ch, CLASS_THIEF) ||
+		HasClass(tmp_ch, CLASS_BARD))
 	  ttot=1;
 
         tmp_total=(fjump*ftot)+(cjump*ctot)+(tjump*ttot)+(mjump*mtot);

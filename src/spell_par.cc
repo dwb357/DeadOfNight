@@ -4,9 +4,9 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
  * Copyright 1994-9 - David W. Berry - All Rights Reserved
 *
-*  $Author: smith $
-*  $Date: 2001/04/16 09:01:44 $
-*  $Revision: 1.56 $
+*  $Author: dwb $
+*  $Date: 2001/04/18 02:37:34 $
+*  $Revision: 1.57 $
  ************************************************************************* */
 
 #include "config.h"
@@ -64,6 +64,8 @@ int saving_para(struct char_data *ch)
 	save = min(save, 80 - GET_LEVEL(ch, WARRIOR_LEVEL_IND));
     if (HasClass(ch, CLASS_THIEF))
 	save = min(save, 75 - GET_LEVEL(ch, THIEF_LEVEL_IND));
+    if (HasClass(ch, CLASS_BARD))
+	save = min(save, 75 - GET_LEVEL(ch, BARD_LEVEL_IND));
     if (HasClass(ch, CLASS_PALADIN))
 	save = min(save, 80 - GET_LEVEL(ch, PALADIN_LEVEL_IND));
     if (HasClass(ch, CLASS_DRUID))
