@@ -1,9 +1,9 @@
 /*
  * Copyright 1998-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: sedmonds $
-*  $Date: 2002/11/04 01:57:11 $
-*  $Revision: 1.65 $
+*  $Author: smith $
+*  $Date: 2002/11/04 12:57:31 $
+*  $Revision: 1.66 $
 */
 
 #include "system.h"
@@ -279,7 +279,7 @@ Variable Variables[] =
 	    CAST(char_data::flags),     0,      TRUST_LORD, var_anon,
 	    PLR_ANON
         },
-        {   isay_default",      "change emote, say, : and ' to isay",
+        {   "isay_default",      "change emote, say, : and ' to isay",
             vtFlag,
 	    CAST(char_data::flags),     0,      0, NULL,
 	    PLR_DEFAULT_ISAY
