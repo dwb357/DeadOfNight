@@ -5,6 +5,8 @@
 #include "parse.h"
 #include "util_mem.h"
 #include "utility.h"
+#include "act.h"
+#include "comm.h"
 
 #include <string>
 #ifdef HAVE_STDLIB_H
@@ -144,6 +146,85 @@ int help_hash(char data)
     }
 }
 
+void help_data::FindHelpEntry( const char* key,
+                               help_data* exact_match,
+                               vector <help_data*> partial_matches ) {
+
+  int match_exact = 0;
+  int matched = 0;
+  int hash;
+  parse_entry* entry;
+/*
+ * go through the parse table checking all the while if we have an exact 
+ * match. if we have an exact match, point exact_match at it
+ * Keep on checking to see what else might match it.. specifically
+ * partial matches.. put all of these into partial_matches
+ */
+
+  while( helpParseTable ) {
+    hash = (helpParseTable->hash)(key[matched]);
+    /* out of range hash means somethins broke */
+    if( (hash < 0 ) || (hash >= helpParseTable->range))
+      return;
+    entry = &helpParseTable->entries[hash];
+
+    /*
+     * empty key is something we don't care about .. move outside of 
+     * while loop?
+     */
+    if( !entry->key )
+      return;
+
+    while( ( matched < entry->same_len) &&
+           ( key[matched] == entry->key[matched])) {
+      /* this is an exact match? */
+      if( key[matched] == 0 ) {
+        exact_match = (help_data*) entry->data;
+        match_exact = 1;
+      }
+      matched++;
+    }
+
+    /* if its a partial match, put it on the vector */
+    if( !key[matched] )
+//      partial_matches.push_back( entry->data );
+      ;
+
+    helpParseTable = entry->next;
+  }
+  return;
+}
+
+void do_help(COMMAND_ARGS) {
+  char buf[MAX_STRING_LENGTH];
+  
+  if( !ch->desc )
+    return;
+
+  if ( helpParseTable == NULL ) {
+    send_to_char("The help table is currently unavailable.",ch);
+    return;
+  }
+
+  for( ; isspace(*argument) ; argument ++ )
+    ;
+
+  if( !*argument )
+    argument = "help";
+
+  help_data* exact = new help_data();
+  vector <help_data*> partials;
+  exact->FindHelpEntry( argument, exact , partials );
+
+  if( NULL != exact ) {
+    send_to_char("There is an exact match.",ch);
+  }
+  if( partials.size() >= 1 ) {
+    sprintf(buf,"There are %d partial matches.",partials.size());
+    send_to_char(buf,ch);
+  }
+}
+
 void help_data::InitHelp(void)
 {
   Kill();
@@ -195,23 +276,21 @@ void help_data::InitHelp(void)
  */
 
  // since we know helptable to be the root, we can be lazyish
-  DOMNode *help_entryX = list->getFirstChild();
-  help_entryX = help_entryX->getNextSibling();
-  XMLTranscode tmp(help_entryX->getNodeName());
-  print_log("InitHelp(%s,help_entry)",tmp.c_str());
-  if( 0 == help_entryX ) {
-    print_log("InitHelp()::Empty helptable...");
-    return;
-  }
-  while(1) {
+  for(DOMNode* help_entryX = list->getFirstChild() ;
+      NULL != help_entryX ;
+      help_entryX = help_entryX->getNextSibling()) {
+
+    if( help_entryX->getNodeType() != DOMNode::ELEMENT_NODE )
+      continue;
+
+// only interested in helpentry .. anything else is invalid
+    XMLTranscode nodeName(help_entryX->getNodeName());
+    if( strcmp(nodeName,"helpentry") != 0 )
+      continue;
+
     help_data *help_entry = new help_data();
-    help_data::ParseXMLhelp_entry(help_entryX, help_entry);
-    AddHelp(help_entry);    
-    help_entryX = help_entryX->getNextSibling();
-    if( (help_entryX = help_entryX->getNextSibling()) == NULL ) {
-      /* if there are no more siblings, it must be the end *couHACKgh* */
-      return;
-    }
+    help_data::ParseXMLhelp_entry(help_entryX,help_entry);
+    AddHelp(help_entry);
   }
 }
 
@@ -221,11 +300,14 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
  * We get a 'help_entry' node here.  we want to go through each child, figure out
  * what it is, and add it to help_entry
  */
-  DOMNode *entryChild = helpEntryNode->getFirstChild();
-  if( 0 == entryChild ) {
-    print_log("InitHelp()::Empty help_entry");
-  }
-  while(1) {
+
+  for(DOMNode* entryChild = helpEntryNode->getFirstChild() ;
+      NULL != entryChild ;
+      entryChild = entryChild->getNextSibling()) {
+
+    if( entryChild->getNodeType() != DOMNode::ELEMENT_NODE )
+      continue; 
+
     // get name of node
     // determine which node type this corresponds to, for switch
     int elementType = 0;
@@ -237,6 +319,7 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
         break;
       }
     }
+
     DOMNode *node = entryChild->getFirstChild();
     switch( elementType ) {
       case ELEMENT_KEYWORD:
@@ -245,7 +328,6 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
           DOMText*    text = (DOMText*) node;
           keyword += XMLTranscode(text->getNodeValue());
-          print_log("%s",keyword.c_str());
           for ( unsigned int index = 0;
                 string::npos != (index = keyword.find('\n', index));
                 ++index)
@@ -258,7 +340,7 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       {
         int t=0;
         sstring_t syntax = "";
-        if (!setFromAttribute(t, (DOMElement *)node, "minTrust"))
+        if (!setFromAttribute(t, (DOMElement *)entryChild, "minTrust"))
          t = 0;
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
           DOMText*    text = (DOMText*) node;
@@ -276,9 +358,9 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
         sstring_t clss = "";
         sstring_t levs = "";
         int lev = 0;
-        if (!setFromAttribute(clss, (DOMElement *) node, "class"))
+        if (!setFromAttribute(clss, (DOMElement *) entryChild, "class"))
           clss += "ANY";
-        if (!setFromAttribute(lev, (DOMElement*) node, "lev"))
+        if (!setFromAttribute(lev, (DOMElement*) entryChild, "lev"))
           lev = -1;
         help_entry->addLevel(lev,clss);
         break;
@@ -368,11 +450,9 @@ void help_data::ParseXMLhelp_entry( DOMNode* helpEntryNode, help_data* help_entr
       }
       case ELEMENT_HELPDESC:
       {
-print_log("helpdesc");
         int t = 0;
-        if (!setFromAttribute(t, (DOMElement *) node, "minTrust"))
+        if (!setFromAttribute(t, (DOMElement *) entryChild, "minTrust"))
           t = 0;
-print_log("minTrust:%d",t);
         sstring_t desc = "";
         if(node->getNodeType() == DOMNode::TEXT_NODE) {
           DOMText *text = (DOMText *) node;
@@ -408,348 +488,6 @@ print_log("minTrust:%d",t);
       return;
     }
   }
-}
-
-void help_data::InitHelp2(void)
-{
-    int keywordCounter=0;
-    Kill();
-
-    helpParseTable = MakeParseTable(help_hash(0), help_hash);
-    print_log("InitHelp()::parser.parse()");
-    XMLFile parser;
-    DOMDocument *doc = parser.parse(HELP_XML_FILE, "helptable");
-    print_log("InitHelp()::parser.parse() complete");
-    if (NULL == doc) {
-	print_log("InitHelp::%s", parser.GetError().c_str());
-    }
-
-    // get the root element (guildlist)
-    DOMElement *list = doc->getDocumentElement();
-
-    // process root element attributes (helpMaster)
-    DOMNamedNodeMap *attribs = list->getAttributes();
-
-    // for each attribute of helptable, do get & set it
-    for (unsigned int i = 0; i < attribs->getLength(); ++i) {
-	DOMNode *attr = attribs->item(i);
-	XMLTranscode name(attr->getNodeName());
-	XMLTranscode value(attr->getNodeValue());
-
-	if (0 == XMLString::compareString(name, "helpmaster")) {
-	    hTableMaster = value.c_str();
-	} else {
-	    print_log("%s: helptable: illegal attribute: %s",
-		      HELP_XML_FILE, name.c_str());
-	}
-    }
-
-    // process each <helpentry> tag
-    string::size_type index;
-    XMLTranscode tag("helpentry");
-    DOMNodeList *hEntrys = list->getElementsByTagName(tag.xml_str());
-    for (unsigned int index_hentry = 0; index_hentry < hEntrys->getLength(); ++index_hentry) {
-	DOMNode *element = hEntrys->item(index_hentry);
-	help_data *help_entry = new help_data();
-
-	XMLTranscode key_tag("keyword");
-	DOMNodeList *kwd =
-	    ((DOMElement *) element)->getElementsByTagName(key_tag.xml_str());
-	for (unsigned int i = 0; i < kwd->getLength(); ++i) {
-	    DOMNode *element = kwd->item(i);
-	    sstring_t keyword = "";
-	    DOMNode* node = element->getFirstChild();
-            if(node->getNodeType() == DOMNode::TEXT_NODE) {
-	            DOMText*    text = (DOMText*) node;
-	            keyword += XMLTranscode(text->getNodeValue());
-	    }
-	    for (index = 0;
-	         string::npos != (index = keyword.find('\n', index));
-	         ++index) {
-	        keyword.replace(index, 1, "\n\r");
-            }
-            keywordCounter++;
-            help_entry->addKeyword(keyword);
-	}
-
-	XMLTranscode hd_tag("helpdesc");
-	DOMNodeList *hdl =
-	    ((DOMElement *) element)->getElementsByTagName(hd_tag.
-							   xml_str());
-	for (unsigned int i = 0; i < hdl->getLength(); ++i) {
-	    int t;
-	    DOMNode *element = hdl->item(i);
-	    // get mintrust for this description
-	    if (!setFromAttribute(t, (DOMElement *) element, "minTrust"))
-		t = 0;
-	    sstring_t desc = "";
-            DOMNode* node = element->getFirstChild();
-            if(node->getNodeType() == DOMNode::TEXT_NODE) {
-		DOMText *text = (DOMText *) node;
-		desc += XMLTranscode(text->getNodeValue());
-		for (index = 0;
-		     string::npos != (index = desc.find('\n', index));
-		     ++index)
-		    desc.replace(index, 1, "\n\r");
-		help_entry->addDescription(desc, t);
-	    }
-	}
-
-	XMLTranscode syn_tag("syntax");
-	DOMNodeList *syn =
-	    ((DOMElement *) element)->getElementsByTagName(syn_tag.
-							   xml_str());
-	for (unsigned int i = 0; i < syn->getLength(); ++i) {
-	    int t;
-	    DOMNode *element = syn->item(i);
-	    // get mintrust for this description
-	    if (!setFromAttribute(t, (DOMElement *) element, "minTrust"))
-		t = 0;
-	    sstring_t syntax = "";
-            DOMNode* node = element->getFirstChild();
-            if(node->getNodeType() == DOMNode::TEXT_NODE) {
-                    DOMText*    text = (DOMText*) node;
-                    syntax += XMLTranscode(text->getNodeValue());
-            }
-	    for (index = 0;
-	         string::npos != (index = syntax.find('\n', index));
-	         ++index) {
-	        syntax.replace(index, 1, "\n\r");
-	    }
-            help_entry->addSyntax(syntax, t);
-	}
-
-// read in level (which includes level, class(attribute))
-// *** TO DO ***
-// compare each keyword to spell list.. if no match, insert level
-// if there is a match, overwrite with what the mud knows to be correct
-	XMLTranscode lev_tag("level");
-	DOMNodeList *lev_l =
-	    ((DOMElement *) element)->getElementsByTagName(lev_tag.
-							   xml_str());
-	for (unsigned int i = 0; i < lev_l->getLength(); ++i ) {
-	    DOMNode *element = lev_l->item(i);
-	    sstring_t clss = "";
-	    sstring_t levs = "";
-	    int lev = -1;
-	    if (!setFromAttribute(clss, (DOMElement *) element, "class"))
-		clss += "ANY";
-	    if (!setFromAttribute(lev, (DOMElement*) element, "lev"))
-		lev = -1;
-/* We don't really care about what the element contains as the important
-   info is all in the attributes.
-   But in case anyone ever -does- care, level is an attribute, and in the
-   pcdata of the element */
-            DOMNode* node = element->getFirstChild();
-            if(node->getNodeType() == DOMNode::TEXT_NODE) {
-		DOMText *text = (DOMText *) node;
-		levs += XMLTranscode(text->getNodeValue());
-		for( index=0;
-		     string::npos != (index = levs.find('\n', index));
-		     index++ )
-		    levs.replace(index,1,"\n\r");
-	    }
-	    help_entry->addLevel(lev,clss);
-	}
-
-	XMLTranscode ty_tag("type");
-	DOMNodeList *ty_l =
-	    ((DOMElement*) element)->getElementsByTagName(ty_tag.
-							  xml_str());
-	for( unsigned int i = 0 ; i < ty_l->getLength(); ++i ) {
-	    DOMNode *element = ty_l->item(i);
-	    sstring_t typ = "";
-            DOMNode* node = element->getFirstChild();
-            if(node->getNodeType() == DOMNode::TEXT_NODE) {
-		DOMText *text = (DOMText *) node;
-		typ += XMLTranscode(text->getNodeValue());
-		for( index=0;
-		     string::npos != (index = typ.find('\n',index));
-		    typ.replace(index,1,"\n\r") );
-		help_entry->setType(typ);
-	    }
-	}
-
-	XMLTranscode sa_tag("seealso");
-	DOMNodeList *sa_l =
-	    ((DOMElement *) element)->getElementsByTagName(sa_tag.
-							   xml_str());
-	for (unsigned int i = 0; i < sa_l->getLength(); ++i) {
-	    DOMNode *element = sa_l->item(i);
-	    sstring_t salso = "";
-            DOMNode* node = element->getFirstChild();
-            if(node->getNodeType() == DOMNode::TEXT_NODE) {
-		DOMText *text = (DOMText *) node;
-		salso += XMLTranscode(text->getNodeValue());
-		for (index = 0;
-		     string::npos != (index = salso.find('\n', index));
-		     ++index)
-		    salso.replace(index, 1, "\n\r");
-		help_entry->addSeealso(salso);
-	    }
-	}
-
-	XMLTranscode mana_tag("mana");
-	DOMNodeList *mana_l =
-	    ((DOMElement*) element)->getElementsByTagName(mana_tag.
-							  xml_str());
-	for( unsigned int i = 0 ; i < mana_l->getLength(); ++i ) {
-	    DOMNode *element = mana_l->item(i);
-	    sstring_t mana = "";
-            DOMNode* node = element->getFirstChild();
-            if(node->getNodeType() == DOMNode::TEXT_NODE) {
-		DOMText *text = (DOMText *) node;
-		mana += XMLTranscode(text->getNodeValue());
-		for( index=0;
-		     string::npos != (index = mana.find('\n',index));
-		    mana.replace(index,1,"\n\r") );
-		help_entry->setMana(mana);
-	    }
-	}
-
-	XMLTranscode move_tag("move");
-	DOMNodeList *move_l =
-	    ((DOMElement*) element)->getElementsByTagName(move_tag.
-							  xml_str());
-	for( unsigned int i = 0 ; i < move_l->getLength(); ++i ) {
-	    DOMNode *element = move_l->item(i);
-	    sstring_t move = "";
-            DOMNode* node = element->getFirstChild();
-            if(node->getNodeType() == DOMNode::TEXT_NODE) {
-		DOMText *text = (DOMText *) node;
-		move += XMLTranscode(text->getNodeValue());
-		for( index=0;
-		     string::npos != (index = move.find('\n',index));
-		    move.replace(index,1,"\n\r") );
-		help_entry->setMove(move);
-	    }
-	}
-
-	XMLTranscode damage_tag("damage");
-	DOMNodeList *damage_l =
-	    ((DOMElement*) element)->getElementsByTagName(damage_tag.
-							  xml_str());
-	for( unsigned int i = 0 ; i < damage_l->getLength(); ++i ) {
-	    DOMNode *element = damage_l->item(i);
-	    sstring_t damage = "";
-            DOMNode* node = element->getFirstChild();
-            if(node->getNodeType() == DOMNode::TEXT_NODE) {
-		DOMText *text = (DOMText *) node;
-		damage += XMLTranscode(text->getNodeValue());
-		for( index=0;
-		     string::npos != (index = damage.find('\n',index));
-		    damage.replace(index,1,"\n\r") );
-		help_entry->setDamage(damage);
-	    }
-	}
-
-	XMLTranscode duration_tag("duration");
-	DOMNodeList *duration_l =
-	    ((DOMElement*) element)->getElementsByTagName(duration_tag.
-							  xml_str());
-	for( unsigned int i = 0 ; i < duration_l->getLength(); ++i ) {
-	    DOMNode *element = duration_l->item(i);
-	    sstring_t duration = "";
-            DOMNode* node = element->getFirstChild();
-            if(node->getNodeType() == DOMNode::TEXT_NODE) {
-		DOMText *text = (DOMText *) node;
-		duration += XMLTranscode(text->getNodeValue());
-		for( index=0;
-		     string::npos != (index = duration.find('\n',index));
-		    duration.replace(index,1,"\n\r") );
-		help_entry->setDuration(duration);
-	    }
-	}
-
-        XMLTranscode race_tag("race");
-        DOMNodeList *race_l =
-            ((DOMElement *) element)->getElementsByTagName(race_tag.xml_str());
-        for (unsigned int i = 0; i < race_l->getLength(); ++i) {
-            DOMNode *element = race_l->item(i);
-            sstring_t race = "";
-            DOMNode* node = element->getFirstChild();
-            if(node->getNodeType() == DOMNode::TEXT_NODE) {
-                    DOMText*    text = (DOMText*) node;
-                    race += XMLTranscode(text->getNodeValue());
-            }
-            for (index = 0;
-                 string::npos != (index = race.find('\n', index));
-                 ++index) {
-                race.replace(index, 1, "\n\r");
-            }
-            help_entry->addRace(race);
-        }
-
-	help_data::AddHelp(help_entry);
-    }
-}
-
-
-help_data::help_data(DOMNode * node)
-{
-
-    print_log("new help_data(DOMNode)");
-    /*
-       for (DOMNode * child = node->getFirstChild();
-       NULL != child; child = child->getNextSibling()) {
-       int t=0;
-
-       if (child->getNodeType() != DOMNode::ELEMENT_NODE) {
-       print_log("child nodetype isn't ELEMENT_NODE");
-       continue;
-       }
-       XMLTranscode type(child->getNodeName());
-       print_log("new help_data::child type:%s",type);
-       if (!strcmp(type, "keyword")) {
-       sstring_t kwds(child->getNodeValue());
-       addKeyword(kwds);
-       } else if (!strcmp(type, "seealso")) {
-       sstring_t seeals(child->getNodeValue());
-       addSeealso(seeals);
-       } else if (!strcmp(type, "helpdesc")) {
-       if (!setFromAttribute(t, (DOMElement *) child, "minTrust"))
-       t = 0;
-       sstring_t body(child->getNodeValue());
-       addDescription(body, t);
-       }
-       }
-
-
-       // get the root element (guildlist)
-       DOMElement*         list = doc->getDocumentElement();
-
-       XMLTranscode     tag("keyword");
-       DOMNodeList*     kwd = list->getElementsByTagName(tag.xml_str());
-       for(unsigned int i = 0 ; i < kwd->getLength() ; ++i)
-       {
-       DOMNode* element = kwd->item(i);
-       sstring_t keyword=(element->getNodeValue());
-
-       addKeyword(keyword);
-       }
-
-       XMLTranscode     hd_tag("helpdesc");
-       DOMNodeList*     hdl = list->getElementsByTagName(hd_tag.xml_str());
-       for(unsigned int i = 0 ; i < hdl->getLength() ; ++i)
-       {
-       int t;
-       DOMNode* element = hdl->item(i);
-       // get mintrust for this description
-       if( !setFromAttribute(t,(DOMElement*)element,"minTrust") )
-       t=0;
-       sstring_t desc=(element->getNodeValue());
-       addDescription( desc, t );
-       }
-
-       XMLTranscode     sa_tag("seealso");
-       DOMNodeList*     sa_l = list->getElementsByTagName(sa_tag.xml_str());
-       for(unsigned int i = 0 ; i < sa_l->getLength() ; ++i)
-       {
-       DOMNode* element = sa_l->item(i);
-       sstring_t keyword=(element->getNodeValue());
-
-       addSeealso(keyword);
-       } */
 }
 
 void help_data::Kill(void)

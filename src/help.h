@@ -40,12 +40,14 @@ private:
 class help_data {
 public:
     help_data(void);
-    help_data(DOMNode* aNode );
     ~help_data(void) {}
 
     int minTrust(void) const;
 
-    static void InitHelp2(void);
+    void FindHelpEntry( const char* key,
+                               help_data* exact_match,
+                               vector <help_data*> partial_matches );
+
     static void InitHelp(void);
     static void Kill(void);
     static void AddHelp(help_data* hd);
