@@ -371,11 +371,11 @@ string_block help_data::display_help( char_data *ch ) {
     char tbuf[MAX_STRING_LENGTH];
     sprintf(tbuf,"*** Segment limited to trust %d ***",trust);
     if( trust <= chtrust ) {
-      if( trust )
+      if( trust >= 1 )
         sb.append(tbuf);
       sb.append( td.getDescription() );
       sb.append("\n\r");
-      if( trust )
+      if( trust >= 1 )
         sb.append("*** End limited trust segment ***");
     }
   }
