@@ -356,9 +356,9 @@ A
 #5200
 Path to Paramor~
   You are standing at the base of the path leading to Paramor.  You can
-see the mysterious castle of Paramor above you.  A faint path leads
-to the west through the forest.  You hear some strange noises from
-the west, and it looks like a tough climb to the castle. 
+see the mysterious castle of Paramor above you.  A faint path leads to
+the west through the forest.  You hear some strange noises from the west,
+and it looks like a tough climb to the castle. 
 ~
 51 5 2
 D2
@@ -373,6 +373,10 @@ D4
 ~
 ~
 0 -1 5210
+D1
+~
+~
+0 0 10616
 S
 #5201
 Faint Path Through Woods~
