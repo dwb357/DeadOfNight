@@ -2,8 +2,8 @@
  * Copr. 1994-9 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/06/12 08:32:11 $
-*  $Revision: 1.37 $
+*  $Date: 2002/10/20 02:17:32 $
+*  $Revision: 1.38 $
 */
 
 #include "system.h"
@@ -206,8 +206,8 @@ int can_wear_pos(obj_data* obj,int pos) {
         return CAN_WEAR(obj,ITEM_WEAR_BACK);
     case WEAR_ABOUT:
         return CAN_WEAR(obj,ITEM_WEAR_ABOUT);
-    case WEAR_WAISTE:
-        return CAN_WEAR(obj,ITEM_WEAR_WAISTE);
+    case WEAR_WAIST:
+        return CAN_WEAR(obj,ITEM_WEAR_WAIST);
     case WEAR_WRIST_R:
     case WEAR_WRIST_L:
         return CAN_WEAR(obj,ITEM_WEAR_WRIST);

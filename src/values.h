@@ -4,9 +4,9 @@
 /* ************************************************************************
  * Copyright 1995-2002 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:07:33 $
+*  $Revision: 1.56 $
 ************************************************************************* */
 
 // max level (this really should be set to 127)
@@ -163,7 +163,7 @@
 #define ITEM_WEAR_HANDS		((FLAGS) 128)
 #define ITEM_WEAR_ARMS		((FLAGS) 256)
 #define ITEM_WEAR_ABOUT		((FLAGS) 1024)
-#define ITEM_WEAR_WAISTE	((FLAGS) 2048)
+#define ITEM_WEAR_WAIST		((FLAGS) 2048)
 #define ITEM_WEAR_WRIST		((FLAGS) 4096)
 #define ITEM_WEAR_ONHAND	((FLAGS) 8192)
 #define ITEM_WEAR_OFFHAND	((FLAGS) 16384)
@@ -333,7 +333,7 @@
 #define WEAR_ARMS      10
 #define WEAR_BACK      11
 #define WEAR_ABOUT     12
-#define WEAR_WAISTE    13
+#define WEAR_WAIST     13
 #define WEAR_WRIST_R   14
 #define WEAR_WRIST_L   15
 #define	WEAR_ONHAND    16

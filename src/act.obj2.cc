@@ -4,9 +4,9 @@
 *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
-*  $Author$
-*  $Date$
-*  $Revision$
+*  $Author: dwb $
+*  $Date: 2002/10/21 22:00:28 $
+*  $Revision: 1.71 $
 ************************************************************************* */
 
 #include "system.h"
@@ -540,7 +540,7 @@ void perform_wear(char_data *ch, obj_data *obj_object,
         act("$n wears $p about $s body.",TRUE, ch, obj_object,0,TO_ROOM);
         act("You wear $p about your body.", TRUE, ch, obj_object, 0, TO_CHAR);
         break;
-    case WEAR_WAISTE:
+    case WEAR_WAIST:
         act("$n wears $p about $s waist.",TRUE, ch, obj_object,0,TO_ROOM);
         act("You wear $p about your waist.", TRUE, ch, obj_object, 0, TO_CHAR);
         break;
@@ -762,10 +762,10 @@ void wear(char_data *ch, obj_data *obj_object, int keyword) {
             wear_object(ch, obj_object, keyword);
         break;
 
-    case WEAR_WAISTE:
-        if (!CAN_WEAR(obj_object,ITEM_WEAR_WAISTE))
+    case WEAR_WAIST:
+        if (!CAN_WEAR(obj_object,ITEM_WEAR_WAIST))
             send_to_char("You can't wear that about your waist.\n\r", ch);
-        else if (ch->equipment[WEAR_WAISTE])
+        else if (ch->equipment[WEAR_WAIST])
             send_to_char("You already wear something about your waist.\n\r",
                          ch);
         else
@@ -875,27 +875,27 @@ void do_wear(COMMAND_ARGS) {
     int keyword;
 
     static const char* keywords[] = {
-                                        "light",
-                                        "finger", "finger",
-                                        "neck", "neck",
-                                        "body",
-                                        "head",
-                                        "legs",
-                                        "feet",
-                                        "hands",
-                                        "arms",
-                                        "back",
-                                        "about",
-                                        "waist",
-                                        "wrist", "wrist",
-                                        "onhand",
-                                        "offhand",
-                                        "loaded",
-                                        "ear", "ear",
-                                        "eyes",
-                                        "hover",
-                                        "\n"
-                                    };
+	"",			// was light, unused now
+	"finger", "finger",
+	"neck", "neck",
+	"body",
+	"head",
+	"legs",
+	"feet",
+	"hands",
+	"arms",
+	"back",
+	"about",
+	"waist",
+	"wrist", "wrist",
+	"onhand",
+	"offhand",
+	"",			// loaded, can't "wear" there though
+	"ear", "ear",
+	"eyes",
+	"hover",
+	"\n"
+    };
 
     argument_interpreter(argument, arg1, arg2);
     if (!*arg1)
@@ -910,8 +910,8 @@ void do_wear(COMMAND_ARGS) {
             keyword = WEAR_NECK_1;
         if (CAN_WEAR(obj_object,ITEM_WEAR_WRIST))
             keyword = WEAR_WRIST_R;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_WAISTE))
-            keyword = WEAR_WAISTE;
+        if (CAN_WEAR(obj_object,ITEM_WEAR_WAIST))
+            keyword = WEAR_WAIST;
         if (CAN_WEAR(obj_object,ITEM_WEAR_ARMS))
             keyword = WEAR_ARMS;
         if (CAN_WEAR(obj_object,ITEM_WEAR_HANDS))
@@ -962,8 +962,8 @@ void do_wear(COMMAND_ARGS) {
             keyword = WEAR_NECK_1;
         if (CAN_WEAR(obj_object,ITEM_WEAR_WRIST))
             keyword = WEAR_WRIST_R;
-        if (CAN_WEAR(obj_object,ITEM_WEAR_WAISTE))
-            keyword = WEAR_WAISTE;
+        if (CAN_WEAR(obj_object,ITEM_WEAR_WAIST))
+            keyword = WEAR_WAIST;
         if (CAN_WEAR(obj_object,ITEM_WEAR_ARMS))
             keyword = WEAR_ARMS;
         if (CAN_WEAR(obj_object,ITEM_WEAR_HANDS))
