@@ -1,7 +1,7 @@
 /*
-*  $Author: dwb $
-*  $Date: 1998/03/22 23:47:43 $
-*  $Revision: 1.16 $
+*  $Author: dwbx $
+*  $Date: 1998/03/23 00:29:04 $
+*  $Revision: 1.17 $
 */
 
 #include "config.h"
@@ -404,7 +404,10 @@ void Channel::Emote(char_data* ch, char_data* vict, const char* mesg)
 	snprintf(poly, sizeof(poly), " (%s)", GET_REAL_NAME(ch));
     }
 
-    print_ch(vict, "[%s] %s%s %s\n\r", mName, name, poly, mesg + 1);
+    while(isspace(*mesg))
+	mesg++;
+
+    print_ch(vict, "[%s] %s%s %s\n\r", mName, name, poly, mesg);
 }
 
 //
