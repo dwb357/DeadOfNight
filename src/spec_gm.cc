@@ -2,8 +2,8 @@
  * Copr. 1995 David W. Berry -- All Rights Reserved
  *
  *  $Author: dwb $
- *  $Date: 1997/09/30 01:34:11 $
- *  $Revision: 1.18 $
+ *  $Date: 1998/02/02 08:09:06 $
+ *  $Revision: 1.19 $
  */
 
 #include "config.h"
@@ -155,7 +155,8 @@ void ShowPracs(struct char_data* ch, int max, int clss)
     {
 	if((spell->targets & TAR_SKILL) &&
 	   (spell->min_level[clss]) &&
-	   (spell->min_level[clss] <= max))
+	   (spell->min_level[clss] <= max) &&
+	   !(spell->targets & TAR_NOTEACH))
 	{
 	    if(!told)
 	    {
@@ -174,7 +175,8 @@ void ShowPracs(struct char_data* ch, int max, int clss)
     {
 	if(!(spell->targets & TAR_SKILL) &&
 	   (spell->min_level[clss]) &&
-	   (spell->min_level[clss] <= max))
+	   (spell->min_level[clss] <= max) &&
+	   !(spell->targets & TAR_NOTEACH))
 	{
 	    if(!told)
 	    {
@@ -200,7 +202,8 @@ void PracSpell(struct char_data* ch, int max, int clss, char* arg)
     }
     
     if(!(spell = locate_spell(arg, FALSE)) ||
-       (spell->min_level[clss] > max))
+       (spell->min_level[clss] > max) ||
+       (spell->targets & TAR_NOTEACH))
     {
 	send_to_char("I don't know of that skill\n\r", ch);
 	return;
