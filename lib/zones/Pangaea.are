@@ -1,988 +1,3 @@
-#MOBILES
-#3700
-mage guildmaster low~
-The Guildmaster~
-The mage guildmaster is here, studying his scrolls.
-~
-~
-2 0 0 A 0
-21 6 32 1000 10d8+16
--1 1000 0 1
-6 6 1
-P
-mage_guildmasters
-P
-death_knell
-#3701
-cleric guildmaster low~
-The Guildmaster~
-The cleric guildmaster is here, saying his devotions.
-~
-~
-2 0 0 A 0
-21 6 32 60d16+40 14d8+16
--1 0 0 1
-6 6 1
-P
-cleric_guildmasters
-P
-death_knell
-#3702
-warrior guildmaster low~
-The Guildmaster~
-The warrior guildmaster is here, fencing with shadows.
-~
-~
-2 0 0 A 0
-21 6 32 60d16+40 14d8+16
--1 0 0 1
-6 6 1
-P
-warrior_guildmasters
-P
-death_knell
-#3703
-thief guildmaster low~
-The Guildmaster~
-The thief guildmaster is here, you think.
-~
-~
-2 0 0 A 0
-21 6 32 60d16+40 14d8+16
--1 0 0 3
-6 6 1
-P
-thief_guildmasters
-P
-death_knell
-#3704
-paladin guildmaster low~
-The Guildmaster~
-The paladin guildmaster is here, saying her prayers.
-~
-~
-2 0 0 A 0
-21 6 32 60d16+40 14d8+16
-0 0
-7 7 2
-P
-paladin_guildmasters
-P
-death_knell
-#3705
-druid guildmaster low~
-The Guildmaster~
-The druid guildmaster is here, kissing a frog.
-~
-~
-2 0 0 A 0
-21 6 32 60d16+40 14d8+16
--1 0 0 6
-7 7 2
-P
-druid_guildmasters
-P
-death_knell
-#3706
-psi guildmaster low~
-The Guildmaster~
-The psi guildmaster is here, staring into space.
-~
-~
-2 0 0 A 0
-21 6 32 60d16+40 14d8+16
--1 0 0 4
-7 7 2
-P
-psi_guildmasters
-P
-death_knell
-#3707
-ranger guildmaster low~
-The Guildmaster~
-The ranger guildmaster is here, munching on leaves and squirrels.
-~
-~
-2 0 0 A 0
-21 6 32 60d16+40 14d8+16
--1 0 0 1
-6 6 1
-P
-ranger_guildmasters
-P
-death_knell
-#3708
-shifter guildmaster low~
-The Guildmaster~
-The shifter guildmaster is here, braiding her legs.
-~
-~
-2 0 0 A 0
-21 6 32 60d16+40 14d8+16
--1 0 0 5
-6 6 2
-P
-shifter_guildmasters
-P
-death_knell
-#3710
-mage guard low~
-The guildguard~
-The guild guard stands here looking stern.
-~
-~
-2 0 0 A 1
-21 6 32 60d16+40 4d8+16
-0 0
-7 7 1
-P
-blocker guild west mage
-P
-generic_mage
-#3711
-cleric guard low~
-The guildguard~
-The guild guard stands here looking stern.
-~
-~
-2 0 0 A 1
-21 6 32 60d16+40 4d8+16
-0 0
-7 7 1
-P
-blocker guild north cleric
-P
-generic_cleric
-#3712
-warrior guard low~
-The guildguard~
-The guild guard stands here looking stern.
-~
-~
-2 0 0 A 1
-21 6 32 60d16+40 4d8+16
-0 0
-7 7 1
-P
-blocker guild south warrior
-P
-generic_warrior
-#3713
-thief guard low~
-The guildguard~
-The guild guard stands here looking stern.
-~
-~
-2 0 0 A 1
-21 6 32 60d16+40 4d8+16
-0 0
-7 7 1
-P
-blocker guild north thief
-P
-generic_thief
-#3714
-paladin guard low~
-The guildguard~
-The guild guard stands here looking stern.
-~
-~
-2 0 0 A 1
-21 6 32 60d16+40 4d8+16
-0 0
-7 7 1
-P
-blocker guild north paladin
-P
-generic_paladin
-#3715
-druid guard low~
-The guildguard~
-The guild guard stands here looking stern.
-~
-~
-2 0 0 A 1
-21 6 32 60d16+40 4d8+16
-0 0
-7 7 1
-P
-blocker guild east druid
-P
-generic_druid
-#3716
-psi guard low~
-The guildguard~
-The guild guard stands here looking stern.
-~
-~
-2 0 0 A 1
-21 6 32 60d16+40 4d8+16
-0 0
-7 7 1
-P
-blocker guild east psi
-P
-generic_psi
-#3717
-ranger guard low~
-The guildguard~
-The guild guard stands here looking stern.
-~
-~
-2 0 0 A 1
-21 6 32 60d16+40 4d8+16
-0 0
-7 7 1
-P
-blocker guild north ranger
-P
-generic_ranger
-#3718
-shifter guard low~
-The guildguard~
-The guild guard stands here looking stern.
-~
-~
-2 0 0 A 1
-21 6 32 60d16+40 4d8+16
-0 0
-7 7 1
-P
-blocker guild north shifter
-P
-generic_shifter
-#3719
-grocer~
-The grocer~
-The grocer is here, a fat jolly man.
-~
-~
-2 0 0 A 3
-50 20 85 150d16+200 5d9+25
-10000 0
-7 7 1
-P
-shop_keeper
-P
-generic_warrior
-P
-pangaea_citizen
-#3720
-weaponsmith~
-The weaponsmith~
-The weapon smith stands here, working over his anvil and forge.~
-~
-2 0 0 A 3
-50 20 85 150d16+200 5d9+25
-10000 0
-7 7 1
-P
-shop_keeper
-P
-generic_warrior
-P
-pangaea_citizen
-#3721
-armorer~
-The armorer~
-The armorer stands here pounding out some plate armour.~
-~
-2 0 0 A 3
-50 20 85 150d16+200 5d9+25
-10000 0
-7 7 1
-P
-shop_keeper
-P
-generic_warrior
-P
-pangaea_citizen
-#3722
-alchemist~
-The alchemist~
-The alchemist mixes volatiles here.  You certainly hope he gets it right.~
-~
-2 0 0 A 3
-50 20 85 150d16+200 5d9+25
-10000 0
-7 7 1
-P
-shop_keeper
-P
-pangaea_citizen
-#3723
-scribe~
-The scribe~
-The scribe is here, carefully copying scrolls.~
-~
-2 0 0 A 3
-50 20 85 150d16+200 5d9+25
-10000 0
-7 7 1
-P
-shop_keeper
-P
-pangaea_citizen
-#3724
-leathersmith~
-The leathersmith~
-The leathersmith is here stirring a new vat.~
-~
-2 0 0 A 3
-50 20 85 150d16+200 5d9+25
-10000 0
-7 7 1
-P
-shop_keeper
-P
-generic_warrior
-P
-pangaea_citizen
-#3725
-bartender~
-The bartender~
-The bartender is here pouring drinks for one and all.
-~
-~
-2 0 0 A 3
-30 10 63 90d16+120 3d9+15
-10000 0
-7 7 1
-P
-shop_keeper
-P
-generic_warrior
-P
-pangaea_citizen
-#3726
-pangaea mayor~
-The Mayor~
-The Mayor is here, twirling a key on a chain.
-~
-~
-64 0 0 A 3
-30 10 63 90d16+120 3d9+15
-0 0
-7 7 2
-P
-pangaea_mayor
-P
-pangaea_citizen
-#3727
-ruth benson~
-Mrs. Benson~
-Mrs. Benson is here, stirring her soup.
-~
-~
-18 0 1000 A 2
-7 6 50 6d13+2 1d1+5
-100 0
-7 7 2
-P
-pangaea_citizen
-#3728
-charlie benson~
-Charlie Benson~
-Charlie Benson runs around the room yelling and screaming.
-~
-~
-6 0 750 A 1
-4 3 20 5d8+4 1d1+3
-30 0
-7 7 1
-P
-pangaea_citizen
-#3729
-libby benson~
-Libby Benson~
-Libby Benson sits and quiety sings to herself.
-~
-~
-2 0 1000 A 0
-1 0 0 1d8+4 1d3
-3 0
-6 6 2
-P
-pangaea_citizen
-#3730
-mary benson~
-Mary Benson~
-Mary Benson wanders the streets late at night.
-~
-~
-0 0 1000 A 0
-5 4 25 3d8+8 2d3
-50 0
-7 7 2
-P
-pangaea_citizen
-#3731
-buster benson~
-Buster Benson~
-Buster Benson runs around the room yelling and screaming.
-~
-~
-6 0 750 A 0
-3 2 10 2d8+4 1d4
-3 0
-7 7 1
-P
-pangaea_citizen
-#3732
-bartender~
-The bartender~
-A dirty bartender serves you a dirtier glass.
-~
-  A bartender so dirty and slimy it makes your skin crawl just to think
-about it is here pouring drinks to a crowd that's not much better.
-~
-2 0 0 A 3
-30 10 63 90d16+120 3d9+15
-10000 0
-7 7 1
-P
-shop_keeper
-P
-generic_warrior
-P
-pangaea_citizen
-#3733
-receptionist pangaea~
-The receptionist~
-The receptionist is here, doing her nails.
-~
-~
-2 0 0 A 3
-50 20 20 1d8 1d8
-10000 0
-7 7 2
-P
-receptionist -limited=45
-P
-pangaea_citizen
-#3734
-beggar~
-a beggar~
-A beggar is here, dining on garbage.
-~
-~
-130 0 0 A 0
-1 2 5 2d5+4 1d3
-0 0
-6 6 1
-#3735
-beggar~
-a beggar~
-A beggar is here holding out his bowl.
-~
-~
-132 0 0 A 0
-8 4 15 4d8+4 1d8
-0 0
-6 6 1
-#3736
-janitor~
-the janitor~
-The janitor quietly cleans up.
-~
-~
-196 0 0 A 0
-1 0 0 10d20+100 1d3+3
-0 0
-7 7 1
-P
-janitor
-#3737
-stray dog~
-a stray~
-A stray dog growls at you.
-~
-~
-736 0 0 A 0
-1 0 0 1d8+4 1d2+2
--1 0 0 13
-7 7 1
-P
-fido
-#3738
-guard cityguard~
-a cityguard~
-A cityguard twirls his pike as he wanders down the street.
-~
-~
-64 0 0 A 1
-21 6 32 60d16+40 4d8+16
-0 0
-7 7 1
-P
-cityguard
-P
-generic_warrior
-#3739
-guard cityguard~
-a cityguard~
-A cityguard stands here pike in hand.
-~
-~
-66 0 0 A 1
-21 6 32 60d16+40 4d8+16
-0 0
-7 7 1
-P
-cityguard
-P
-generic_warrior
-#3740
-pet shop owner~
-the pet shop owner~
-The pet shop owner stands here, waiting for you to buy one of her pets.
-~
-The pet shop owner is old and grey.  Her last resort for income was to open
-this pet shop.  She smiles at you, hoping that you will relieve her of one
-of her many pets for sale.
-~
-2 0 900 A 0
-20 4 4 320 3d3+12
-4000 55000
-8 8 2
-#3741
-beagle~
-a beagle~
-A small, quick, loyal beagle is here.
-~
-The beagle looks like a fierce little fighter.
-~
-2 0 400 A 0
-1 19 20 1 1d1+1
--1 0 100 13
-8 8 1
-#3742
-rottweiler~
-a rottweiler~
-A large, loyal rottweiler is here.
-~
-The rottweiler looks like a strong, fierce fighter.
-~
-2 0 400 A 0
-3 17 18 8 1d1+2
--1 0 300 13
-8 8 1
-#3743
-wolf~
-a wolf~
-A large, trained wolf is here.
-~
-The wolf looks like a strong, fearless fighter.
-~
-2 0 0 A 0
-5 16 16 20 1d1+3
--1 0 500 13
-8 8 1
-#3744
-captain~
-the captain~
-A retired captain stands here, telling old sea tales.
-~
-This captain has eaten more sharks than you have killed peas.
-~
-3 0 900 A 1
-35 -8 -8 980 4d4+21
-7000 160000
-8 8 1
-P
-shop_keeper
-#3745
-builders guard~
-a huge man~
-A large man stands here blocking the stairs.~
-You see a large man wearing a leather tunic.~
-2054 1107296312 0 A 0
-100 20 20 1d4 1d3
-1235 0
-7 7 1
-P
-blocker clan up builders
-#OBJECTS
-#3700
-potion invis clear~
-a clear potion~
-A clear potion lies here.
-~
-~
-10 0 16385 0
-12 29 0 0
-1 2000 0
-L
-1
-#3701
-potion detect invis pale yellow~
-a pale yellow potion~
-A potion is here, looking like it used to be yellow.
-~
-~
-10 0 16385 0
-12 19 0 0
-1 600 0
-L
-1
-#3702
-potion healing~
-a Potion of Healing~
-A vial with an international white and red label is here.
-~
-~
-10 0 16385 0
-12 15 0 0
-1 5500 0
-L
-1
-#3703
-loaf bread~
-a loaf of bread~
-A small loaf of bread looks delicious on the ground.
-~
-~
-19 0 1 0
-12 0 0 0
-1 10 0
-L
-1
-#3704
-apple~
-an apple~
-It's big, it's red, it's delicious and it's an apple.
-~
-~
-19 0 1 0
-6 0 0 0
-1 5 0
-L
-1
-#3705
-sword small~
-a small sword~
-A small sword is here on the ground.
-~
-~
-5 4 24577 99
-0 1 6 5
-10 100 0
-L
-1
-#3706
-dagger~
-a dagger~
-A dagger is here on the ground.
-~
-~
-5 4 24577 34
-0 1 4 11
-5 80 0
-L
-1
-#3707
-mace~
-a mace~
-A mace is here on the ground.
-~
-~
-5 4 24577 0
-0 1 6 4
-8 100 0
-L
-1
-#3708
-bronze leggings~
-some bronze leggings~
-Bright shiny bronze leggings lie here.
-~
-~
-9 4 33 73
-6 6 0 0
-5 100 0
-L
-1
-#3709
-bronze arms~
-some bronze arms~
-Bright shiny bronze arms lie here.
-~
-~
-9 4 257 73
-6 6 0 0
-5 100 0
-L
-1
-#3710
-bronze helm~
-a bronze helm~
-A bright shiny bronze helm lies here.
-~
-~
-9 4 17 73
-6 6 0 0
-5 100 0
-L
-1
-#3711
-bronze plate~
-the bronze plate~
-Bright shiny bronze plate lies here.
-~
-~
-9 4 9 73
-8 8 0 0
-25 500 0
-L
-1
-#3712
-scroll recall~
-a scroll of recall~
-A scroll of recall is here on the ground.
-~
-~
-2 65616 1 0
-50 42 0 0
-1 3200 0
-L
-1
-#3713
-scroll identify~
-a scroll of identify~
-A scroll of identify is here on the ground.
-~
-~
-2 65616 1 0
-50 53 0 0
-1 2000 0
-L
-1
-#3714
-scroll blank~
-a blank scroll~
-A blank scroll is here on the ground.
-~
-~
-16 65552 1 0
-0 0 0 0
-1 100 0
-L
-1
-#3715
-pen~
-a pen~
-A pen is here.
-~
-~
-21 65552 1 0
-0 0 0 0
-1 100 0
-L
-1
-#3716
-leather leggings~
-some leather leggings~
-Soft, supple leather leggings lie here.
-~
-~
-9 16 33 65
-3 3 0 0
-3 80 0
-L
-1
-#3717
-leather sleeves~
-some leather sleeves~
-Soft, supple leather sleeves lie here.
-~
-~
-9 16 257 65
-3 3 0 0
-3 80 0
-L
-1
-#3718
-leather jerkin~
-a leather jerkin~
-A soft, supple leather jerkin lies here.
-~
-~
-9 16 9 65
-5 5 0 0
-18 200 0
-L
-1
-#3719
-leather cap~
-a leather cap~
-A soft leather cap lies here.
-~
-~
-9 16 17 65
-3 3 0 0
-3 80 0
-L
-1
-#3720
-ale mug~
-a mug~
-A mug of ale sits all alone.
-~
-~
-17 0 1 0
-4 4 3 0
-1 5 0
-L
-1
-#3721
-beer mug~
-a mug~
-A mug of beer is here, looking for Spuds.
-~
-~
-17 0 1 0
-2 2 1 0
-1 2 0
-L
-1
-#3722
-firebreather mug~
-a mug~
-A mug of noxious boiling brew is here.
-~
-~
-17 0 1 0
-24 24 7 1
-1 10 0
-L
-1
-#3723
-wine barrel~
-a barrel~
-A large oaken barrel sits on the floor.
-~
-~
-17 0 1 0
-48 48 2 0
-10 300 0
-L
-1
-#3724
-fountain~
-the fountain~
-A beautiful fountain splashes away here.
-~
-~
-17 283 0 0
-24 24 0 2
-10000 0 0
-P
-Fountain
-L
-1
-#3725
-whiskey shot~
-a shot~
-A shot of whiskey.
-~
-~
-17 0 1 0
-4 4 5 0
-1 10 0
-L
-1
-#3726
-pike~
-a pike~
-An 18' pike is leaning against the wall.
-~
-use~
-5 536870916 8193 107
-0 3 8 11
-20 2000 0
-#3727
-pangaea map~
-a map of Pangaea~
-A map of Pangaea is curled up here on the floor.
-~
-                        The City of Pangaea
-
-
-        C       F       T       E       M   M   M     RAMBLERS
-        |       |       |       |       |   |   |      HAVEN
-      B-+-------+-------+ BROCK +-------+---+---+--+----+--+--+
-           |    C       |       |       |       B  |    |     |
-        H  S G1-A-G2    |   S1  |   S2  |   S3  A  |    |     |
-        |       R       |   |   |   |   |   |   R  |    |     |
-      H-+-------T---+-- HOPEWELL ---+---+---+---N  +-G3 +--+  +
-        F       I   |   |       |   |   C   |   A  |       |  |
-        A       E   G5  T       A   |   H   S4  R  |  G4   |  |
-      H-R-H     R       Y     N-M---Q---A-S5    D  |  |    |  |
-        R       |   G6  R       U   |   R   S6  O  +--+-+  +  +
-        I       |   |   A       N   |   L   |   |  |    |  |  |
-      I-E---+- ROTH +---N---+---D---+---O---+---+--+----+--+--+
-        R       |       Y       S   |   T   |                 |
-        |       |       |       E   S7  T   S9                Z
-        |       |       |       N       E
-    W   |   W   |   S8  |   W   |   W   |   W                 
-    |   |   |   |   |   |   |   |   |   |   |
- X--+---+---+-- FISHERMAN'S WHARF --+---+---+
-    |       |       |       |       |       |
-    D       D       D       D       D       D
-
-
-
-Stores          Guilds
-S1--Potions     G1--Mage                        C Castle
-S2--Scrolls     G2--Psionist                    T Temple
-S3--Weapons     G3--Ranger                      N Inn
-S4--Armor       G4--Druid                       I Ivory Tower
-S5--Leather     G5--Warrior                     W Warehouse
-S6--Grocer      G6--Thief                       D Dock
-S7--Pet Store   G7--Paladin (in temple)         E Gate
-S8--Boat Maker  G8--Cleric (in temple)          Z Zoo
-S9--Bank        G9--Shifter (in ivory tower)    B City Hall
-                                                F Stable
-						S Stadium
-						X Dump      
-                                                Q Market Square
-~
-16 0 1 0
-0 0 0 0
-0 0 0
-L
-1
-#3728
-raft~
-a raft~
-A raft has been left here.
-~
-~
-22 0 1 0
-0 0 0 0
-100 400 50
-L
-1
-#3729
-canoe~
-a canoe~
-A canoe has been left here.
-~
-~
-22 0 1 0
-0 0 0 0
-32 1000 125
-L
-1
-#3730
-pangaean key~
-a silver key~
-A silver key worn with age lies on the ground.
-~
-use~
-18 4 16385 0
-0 0 0 0
-1 0 0
 #ROOMS
 #3700
 The Main Pangaea Gate~
@@ -3369,7 +2384,7 @@ such that animals may only pass in or out with the aid of the shepherd.
 Aramith stands in the center of the pen, mysteriously tending his flock
 without moving.
 ~
-0 854704 2
+0 592560 2
 D2
 ~
 ~
@@ -3451,6 +2466,1138 @@ sign~
 Those interested in working for this company should visit our web page at http://dead.greenwing.com and fill out the builder's application.
 
 ~
+S
+#MOBILES
+#3700
+mage guildmaster low~
+The Guildmaster~
+The mage guildmaster is here, studying his scrolls.
+~
+~
+2 0 0 A 0
+21 6 32 1000 10d8+16
+-1 1000 0 1
+6 6 1
+P
+mage_guildmasters
+P
+death_knell
+#3701
+cleric guildmaster low~
+The Guildmaster~
+The cleric guildmaster is here, saying his devotions.
+~
+~
+2 0 0 A 0
+21 6 32 60d16+40 14d8+16
+-1 0 0 1
+6 6 1
+P
+cleric_guildmasters
+P
+death_knell
+#3702
+warrior guildmaster low~
+The Guildmaster~
+The warrior guildmaster is here, fencing with shadows.
+~
+~
+2 0 0 A 0
+21 6 32 60d16+40 14d8+16
+-1 0 0 1
+6 6 1
+P
+warrior_guildmasters
+P
+death_knell
+#3703
+thief guildmaster low~
+The Guildmaster~
+The thief guildmaster is here, you think.
+~
+~
+2 0 0 A 0
+21 6 32 60d16+40 14d8+16
+-1 0 0 3
+6 6 1
+P
+thief_guildmasters
+P
+death_knell
+#3704
+paladin guildmaster low~
+The Guildmaster~
+The paladin guildmaster is here, saying her prayers.
+~
+~
+2 0 0 A 0
+21 6 32 60d16+40 14d8+16
+0 0
+7 7 2
+P
+paladin_guildmasters
+P
+death_knell
+#3705
+druid guildmaster low~
+The Guildmaster~
+The druid guildmaster is here, kissing a frog.
+~
+~
+2 0 0 A 0
+21 6 32 60d16+40 14d8+16
+-1 0 0 6
+7 7 2
+P
+druid_guildmasters
+P
+death_knell
+#3706
+psi guildmaster low~
+The Guildmaster~
+The psi guildmaster is here, staring into space.
+~
+~
+2 0 0 A 0
+21 6 32 60d16+40 14d8+16
+-1 0 0 4
+7 7 2
+P
+psi_guildmasters
+P
+death_knell
+#3707
+ranger guildmaster low~
+The Guildmaster~
+The ranger guildmaster is here, munching on leaves and squirrels.
+~
+~
+2 0 0 A 0
+21 6 32 60d16+40 14d8+16
+-1 0 0 1
+6 6 1
+P
+ranger_guildmasters
+P
+death_knell
+#3708
+shifter guildmaster low~
+The Guildmaster~
+The shifter guildmaster is here, braiding her legs.
+~
+~
+2 0 0 A 0
+21 6 32 60d16+40 14d8+16
+-1 0 0 5
+6 6 2
+P
+shifter_guildmasters
+P
+death_knell
+#3710
+mage guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker guild west mage
+P
+generic_mage
+#3711
+cleric guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker guild north cleric
+P
+generic_cleric
+#3712
+warrior guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker guild south warrior
+P
+generic_warrior
+#3713
+thief guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker guild north thief
+P
+generic_thief
+#3714
+paladin guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker guild north paladin
+P
+generic_paladin
+#3715
+druid guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker guild east druid
+P
+generic_druid
+#3716
+psi guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker guild east psi
+P
+generic_psi
+#3717
+ranger guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker guild north ranger
+P
+generic_ranger
+#3718
+shifter guard low~
+The guildguard~
+The guild guard stands here looking stern.
+~
+~
+2 0 0 A 1
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+blocker guild north shifter
+P
+generic_shifter
+#3719
+grocer~
+The grocer~
+The grocer is here, a fat jolly man.
+~
+~
+2 0 0 A 3
+50 20 85 150d16+200 5d9+25
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_warrior
+P
+pangaea_citizen
+#3720
+weaponsmith~
+The weaponsmith~
+The weapon smith stands here, working over his anvil and forge.~
+~
+2 0 0 A 3
+50 20 85 150d16+200 5d9+25
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_warrior
+P
+pangaea_citizen
+#3721
+armorer~
+The armorer~
+The armorer stands here pounding out some plate armour.~
+~
+2 0 0 A 3
+50 20 85 150d16+200 5d9+25
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_warrior
+P
+pangaea_citizen
+#3722
+alchemist~
+The alchemist~
+The alchemist mixes volatiles here.  You certainly hope he gets it right.~
+~
+2 0 0 A 3
+50 20 85 150d16+200 5d9+25
+10000 0
+7 7 1
+P
+shop_keeper
+P
+pangaea_citizen
+#3723
+scribe~
+The scribe~
+The scribe is here, carefully copying scrolls.~
+~
+2 0 0 A 3
+50 20 85 150d16+200 5d9+25
+10000 0
+7 7 1
+P
+shop_keeper
+P
+pangaea_citizen
+#3724
+leathersmith~
+The leathersmith~
+The leathersmith is here stirring a new vat.~
+~
+2 0 0 A 3
+50 20 85 150d16+200 5d9+25
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_warrior
+P
+pangaea_citizen
+#3725
+bartender~
+The bartender~
+The bartender is here pouring drinks for one and all.
+~
+~
+2 0 0 A 3
+30 10 63 90d16+120 3d9+15
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_warrior
+P
+pangaea_citizen
+#3726
+pangaea mayor~
+The Mayor~
+The Mayor is here, twirling a key on a chain.
+~
+~
+64 0 0 A 3
+30 10 63 90d16+120 3d9+15
+0 0
+7 7 2
+P
+pangaea_mayor
+P
+pangaea_citizen
+#3727
+ruth benson~
+Mrs. Benson~
+Mrs. Benson is here, stirring her soup.
+~
+~
+18 0 1000 A 2
+7 6 50 6d13+2 1d1+5
+100 0
+7 7 2
+P
+pangaea_citizen
+#3728
+charlie benson~
+Charlie Benson~
+Charlie Benson runs around the room yelling and screaming.
+~
+~
+6 0 750 A 1
+4 3 20 5d8+4 1d1+3
+30 0
+7 7 1
+P
+pangaea_citizen
+#3729
+libby benson~
+Libby Benson~
+Libby Benson sits and quiety sings to herself.
+~
+~
+2 0 1000 A 0
+1 0 0 1d8+4 1d3
+3 0
+6 6 2
+P
+pangaea_citizen
+#3730
+mary benson~
+Mary Benson~
+Mary Benson wanders the streets late at night.
+~
+~
+0 0 1000 A 0
+5 4 25 3d8+8 2d3
+50 0
+7 7 2
+P
+pangaea_citizen
+#3731
+buster benson~
+Buster Benson~
+Buster Benson runs around the room yelling and screaming.
+~
+~
+6 0 750 A 0
+3 2 10 2d8+4 1d4
+3 0
+7 7 1
+P
+pangaea_citizen
+#3732
+bartender~
+The bartender~
+A dirty bartender serves you a dirtier glass.
+~
+  A bartender so dirty and slimy it makes your skin crawl just to think
+about it is here pouring drinks to a crowd that's not much better.
+~
+2 0 0 A 3
+30 10 63 90d16+120 3d9+15
+10000 0
+7 7 1
+P
+shop_keeper
+P
+generic_warrior
+P
+pangaea_citizen
+#3733
+receptionist pangaea~
+The receptionist~
+The receptionist is here, doing her nails.
+~
+~
+2 0 0 A 3
+50 20 20 1d8 1d8
+10000 0
+7 7 2
+P
+receptionist -limited=45
+P
+pangaea_citizen
+#3734
+beggar~
+a beggar~
+A beggar is here, dining on garbage.
+~
+~
+130 0 0 A 0
+1 2 5 2d5+4 1d3
+0 0
+6 6 1
+#3735
+beggar~
+a beggar~
+A beggar is here holding out his bowl.
+~
+~
+132 0 0 A 0
+8 4 15 4d8+4 1d8
+0 0
+6 6 1
+#3736
+janitor~
+the janitor~
+The janitor quietly cleans up.
+~
+~
+196 0 0 A 0
+1 0 0 10d20+100 1d3+3
+0 0
+7 7 1
+P
+janitor
+#3737
+stray dog~
+a stray~
+A stray dog growls at you.
+~
+~
+736 0 0 A 0
+1 0 0 1d8+4 1d2+2
+-1 0 0 13
+7 7 1
+P
+fido
+#3738
+guard cityguard~
+a cityguard~
+A cityguard twirls his pike as he wanders down the street.
+~
+~
+64 0 0 A 1
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+cityguard
+P
+generic_warrior
+#3739
+guard cityguard~
+a cityguard~
+A cityguard stands here pike in hand.
+~
+~
+66 0 0 A 1
+21 6 32 60d16+40 4d8+16
+0 0
+7 7 1
+P
+cityguard
+P
+generic_warrior
+#3740
+pet shop owner~
+the pet shop owner~
+The pet shop owner stands here, waiting for you to buy one of her pets.
+~
+The pet shop owner is old and grey.  Her last resort for income was to open
+this pet shop.  She smiles at you, hoping that you will relieve her of one
+of her many pets for sale.
+~
+2 0 900 A 0
+20 4 4 320 3d3+12
+4000 55000
+8 8 2
+#3741
+beagle~
+a beagle~
+A small, quick, loyal beagle is here.
+~
+The beagle looks like a fierce little fighter.
+~
+2 0 400 A 0
+1 19 20 1 1d1+1
+-1 0 100 13
+8 8 1
+#3742
+rottweiler~
+a rottweiler~
+A large, loyal rottweiler is here.
+~
+The rottweiler looks like a strong, fierce fighter.
+~
+2 0 400 A 0
+3 17 18 8 1d1+2
+-1 0 300 13
+8 8 1
+#3743
+wolf~
+a wolf~
+A large, trained wolf is here.
+~
+The wolf looks like a strong, fearless fighter.
+~
+2 0 0 A 0
+5 16 16 20 1d1+3
+-1 0 500 13
+8 8 1
+#3744
+captain~
+the captain~
+A retired captain stands here, telling old sea tales.
+~
+This captain has eaten more sharks than you have killed peas.
+~
+3 0 900 A 1
+35 -8 -8 980 4d4+21
+7000 160000
+8 8 1
+P
+shop_keeper
+#3745
+builders guard~
+a huge man~
+A large man stands here blocking the stairs.~
+You see a large man wearing a leather tunic.~
+2054 1107296312 0 A 0
+100 20 20 1d4 1d3
+1235 0
+7 7 1
+P
+blocker clan up builders
+#OBJECTS
+#3700
+potion invis clear~
+a clear potion~
+A clear potion lies here.
+~
+~
+10 0 16385 0
+12 29 0 0
+1 2000 0
+L
+1
+#3701
+potion detect invis pale yellow~
+a pale yellow potion~
+A potion is here, looking like it used to be yellow.
+~
+~
+10 0 16385 0
+12 19 0 0
+1 600 0
+L
+1
+#3702
+potion healing~
+a Potion of Healing~
+A vial with an international white and red label is here.
+~
+~
+10 0 16385 0
+12 15 0 0
+1 5500 0
+L
+1
+#3703
+loaf bread~
+a loaf of bread~
+A small loaf of bread looks delicious on the ground.
+~
+~
+19 0 1 0
+12 0 0 0
+1 10 0
+L
+1
+#3704
+apple~
+an apple~
+It's big, it's red, it's delicious and it's an apple.
+~
+~
+19 0 1 0
+6 0 0 0
+1 5 0
+L
+1
+#3705
+sword small~
+a small sword~
+A small sword is here on the ground.
+~
+~
+5 4 24577 99
+0 1 6 5
+10 100 0
+L
+1
+#3706
+dagger~
+a dagger~
+A dagger is here on the ground.
+~
+~
+5 4 24577 34
+0 1 4 11
+5 80 0
+L
+1
+#3707
+mace~
+a mace~
+A mace is here on the ground.
+~
+~
+5 4 24577 0
+0 1 6 4
+8 100 0
+L
+1
+#3708
+bronze leggings~
+some bronze leggings~
+Bright shiny bronze leggings lie here.
+~
+~
+9 4 33 73
+6 6 0 0
+5 100 0
+L
+1
+#3709
+bronze arms~
+some bronze arms~
+Bright shiny bronze arms lie here.
+~
+~
+9 4 257 73
+6 6 0 0
+5 100 0
+L
+1
+#3710
+bronze helm~
+a bronze helm~
+A bright shiny bronze helm lies here.
+~
+~
+9 4 17 73
+6 6 0 0
+5 100 0
+L
+1
+#3711
+bronze plate~
+the bronze plate~
+Bright shiny bronze plate lies here.
+~
+~
+9 4 9 73
+8 8 0 0
+25 500 0
+L
+1
+#3712
+scroll recall~
+a scroll of recall~
+A scroll of recall is here on the ground.
+~
+~
+2 65616 1 0
+50 42 0 0
+1 3200 0
+L
+1
+#3713
+scroll identify~
+a scroll of identify~
+A scroll of identify is here on the ground.
+~
+~
+2 65616 1 0
+50 53 0 0
+1 2000 0
+L
+1
+#3714
+scroll blank~
+a blank scroll~
+A blank scroll is here on the ground.
+~
+~
+16 65552 1 0
+0 0 0 0
+1 100 0
+L
+1
+#3715
+pen~
+a pen~
+A pen is here.
+~
+~
+21 65552 1 0
+0 0 0 0
+1 100 0
+L
+1
+#3716
+leather leggings~
+some leather leggings~
+Soft, supple leather leggings lie here.
+~
+~
+9 16 33 65
+3 3 0 0
+3 80 0
+L
+1
+#3717
+leather sleeves~
+some leather sleeves~
+Soft, supple leather sleeves lie here.
+~
+~
+9 16 257 65
+3 3 0 0
+3 80 0
+L
+1
+#3718
+leather jerkin~
+a leather jerkin~
+A soft, supple leather jerkin lies here.
+~
+~
+9 16 9 65
+5 5 0 0
+18 200 0
+L
+1
+#3719
+leather cap~
+a leather cap~
+A soft leather cap lies here.
+~
+~
+9 16 17 65
+3 3 0 0
+3 80 0
+L
+1
+#3720
+ale mug~
+a mug~
+A mug of ale sits all alone.
+~
+~
+17 0 1 0
+4 4 3 0
+1 5 0
+L
+1
+#3721
+beer mug~
+a mug~
+A mug of beer is here, looking for Spuds.
+~
+~
+17 0 1 0
+2 2 1 0
+1 2 0
+L
+1
+#3722
+firebreather mug~
+a mug~
+A mug of noxious boiling brew is here.
+~
+~
+17 0 1 0
+24 24 7 1
+1 10 0
+L
+1
+#3723
+wine barrel~
+a barrel~
+A large oaken barrel sits on the floor.
+~
+~
+17 0 1 0
+48 48 2 0
+10 300 0
+L
+1
+#3724
+fountain~
+the fountain~
+A beautiful fountain splashes away here.
+~
+~
+17 283 0 0
+24 24 0 2
+10000 0 0
+P
+Fountain
+L
+1
+#3725
+whiskey shot~
+a shot~
+A shot of whiskey.
+~
+~
+17 0 1 0
+4 4 5 0
+1 10 0
+L
+1
+#3726
+pike~
+a pike~
+An 18' pike is leaning against the wall.
+~
+use~
+5 536870916 8193 107
+0 3 8 11
+20 2000 0
+#3727
+pangaea map~
+a map of Pangaea~
+A map of Pangaea is curled up here on the floor.
+~
+                        The City of Pangaea
+
+
+        C       F       T       E       M   M   M     RAMBLERS
+        |       |       |       |       |   |   |      HAVEN
+      B-+-------+-------+ BROCK +-------+---+---+--+----+--+--+
+           |    C       |       |       |       B  |    |     |
+        H  S G1-A-G2    |   S1  |   S2  |   S3  A  |    |     |
+        |       R       |   |   |   |   |   |   R  |    |     |
+      H-+-------T---+-- HOPEWELL ---+---+---+---N  +-G3 +--+  +
+        F       I   |   |       |   |   C   |   A  |       |  |
+        A       E   G5  T       A   |   H   S4  R  |  G4   |  |
+      H-R-H     R       Y     N-M---Q---A-S5    D  |  |    |  |
+        R       |   G6  R       U   |   R   S6  O  +--+-+  +  +
+        I       |   |   A       N   |   L   |   |  |    |  |  |
+      I-E---+- ROTH +---N---+---D---+---O---+---+--+----+--+--+
+        R       |       Y       S   |   T   |                 |
+        |       |       |       E   S7  T   S9                Z
+        |       |       |       N       E
+    W   |   W   |   S8  |   W   |   W   |   W                 
+    |   |   |   |   |   |   |   |   |   |   |
+ X--+---+---+-- FISHERMAN'S WHARF --+---+---+
+    |       |       |       |       |       |
+    D       D       D       D       D       D
+
+
+
+Stores          Guilds
+S1--Potions     G1--Mage                        C Castle
+S2--Scrolls     G2--Psionist                    T Temple
+S3--Weapons     G3--Ranger                      N Inn
+S4--Armor       G4--Druid                       I Ivory Tower
+S5--Leather     G5--Warrior                     W Warehouse
+S6--Grocer      G6--Thief                       D Dock
+S7--Pet Store   G7--Paladin (in temple)         E Gate
+S8--Boat Maker  G8--Cleric (in temple)          Z Zoo
+S9--Bank        G9--Shifter (in ivory tower)    B City Hall
+                                                F Stable
+						S Stadium
+						X Dump      
+                                                Q Market Square
+~
+16 0 1 0
+0 0 0 0
+0 0 0
+L
+1
+#3728
+raft~
+a raft~
+A raft has been left here.
+~
+~
+22 0 1 0
+0 0 0 0
+100 400 50
+L
+1
+#3729
+canoe~
+a canoe~
+A canoe has been left here.
+~
+~
+22 0 1 0
+0 0 0 0
+32 1000 125
+L
+1
+#3730
+pangaean key~
+a silver key~
+A silver key worn with age lies on the ground.
+~
+use~
+18 4 16385 0
+0 0 0 0
+1 0 0
+#ZONE
+#3700
+Pangaea~
+3849 60 2
+M 0     3700     1     3805    mage guildmaster
+M 0     3701     1     3807    cleric guildmaster
+M 0     3702     1     3816    warrior guildmaster
+M 0     3703     1     3810    thief guildmaster
+M 0     3704     1     3809    paladin guildmaster
+M 0     3705     1     3811    druid guildmaster
+M 0     3706     1     3804    psi guildmaster
+M 0     3707     1     3812    ranger guildmaster
+M 0     3710     1     3720    mage guildguard (w)
+M 0     3711     1     3806    cleric guildguard (n)
+M 0     3712     1     3743    warrior guildguard (s)
+M 0     3713     1     3757    thief guildguard (n)
+M 0     3714     1     3808    paladin guildguard (n)
+M 0     3715     1     3742    druid guildguard (e)
+M 0     3716     1     3722    psi guildguard (e)
+M 0     3717     1     3738    ranger guildguard (n)
+M 0     3719     1     3758    Grocer
+G 1     3703     9999     3719    Bread
+G 2     3704     9999     3719    Apple
+M 0     3720     1     3725    Weaponsmith
+G 1     3705     9999     3720    Sword
+G 2     3706     9999     3720    Dagger
+G 3     3707     9999     3720    Mace
+M 0     3721     1     3744    Armorer
+G 1     3708     9999     3721    Bronze Leggings 
+G 2     3709     9999     3721    Bronze Arms
+G 3     3710     9999     3721    Bronze Helm
+G 4     3711     9999     3721    Bronze Plate
+M 0     3722     1     3723    Alchemist
+G 1     3700     9999     3722    Potion of Invisibility
+G 2     3701     9999     3722    Potion of Detect Invis
+G 3     3702     9999     3722    Potion of Healing
+M 0     3723     1     3724    Scribe
+G 1     3712     9999     3723    Scroll of Recall
+G 2     3713     9999     3723    Scroll of Iddentify
+G 3     3714     9999     3723    Blank Scroll
+G 4     3715     9999     3723    Pen
+M 0     3724     1     3751    Leathersmith
+G 1     3716     9999     3724    Leather Leggings 
+G 2     3717     9999     3724    Leather Arms
+G 3     3718     9999     3724    Leather Helm
+G 4     3719     9999     3724    Leather Plate
+M 0     3725     1     3814    Bartender at Inn
+G 1     3720     9999     3725
+G 2     3721     9999     3725
+G 3     3722     9999     3725
+G 4     3723     9999     3725
+X 0     3724     3801
+O 0     3724     99     3801    Fountain
+M 0     3726     1     3707    Mayor
+G 1     3730     1
+M 0     3727     1     3702    Ruth Benson
+M 0     3728     1     3702    and her little rugrats
+M 0     3729     1     3702
+M 0     3730     1     3702
+M 0     3731     1     3702
+M 0     3732     1     3757    Bartender at Thieves guild
+G 1     3725     9999     3732
+M 0     3733     1     3815    Receptionist
+X 0     404     3799
+O 0     404     99     3799    Mortal Board
+X 0     401     3813
+O 0     401     99     3813    PC Board
+M 0     3734     1     3780    Beggar at dump
+M 0     3735     2     3783    Beggar near docks
+M 0     3735     2     3767    Beggar in market sq
+M 0     3736     3     3780    Janitor at dump
+M 0     3736     3     3708    Janitor at city hall
+M 0     3736     3     3713    Janitor ritzy
+M 0     3737     3     3770    Dog in park
+M 0     3737     3     3795    Dog near docks
+M 0     3737     3     3776    Dog in warehouse
+M 0     3738     6     3781    Guard wandering
+E 1     3726     9999     16    Equip a pike
+E 2     3710     9999     6    Equip bronze helm
+E 3     3711     9999     5    Equip bronze plate
+M 0     3738     6     3783    Guard wandering
+E 1     3726     9999     16    Equip a pike
+E 2     3710     9999     6    Equip bronze helm
+E 3     3711     9999     5    Equip bronze plate
+M 0     3738     6     3785    Guard wandering
+E 1     3726     9999     16    Equip a pike
+E 2     3710     9999     6    Equip bronze helm
+E 3     3711     9999     5    Equip bronze plate
+M 0     3738     6     3787    Guard wandering
+E 1     3726     9999     16    Equip a pike
+E 2     3710     9999     6    Equip bronze helm
+E 3     3711     9999     5    Equip bronze plate
+M 0     3738     6     3789    Guard wandering
+E 1     3726     9999     16    Equip a pike
+E 2     3710     9999     6    Equip bronze helm
+E 3     3711     9999     5    Equip bronze plate
+M 0     3738     6     3791    Guard wandering
+E 1     3726     9999     16    Equip a pike
+E 2     3710     9999     6    Equip bronze helm
+E 3     3711     9999     5    Equip bronze plate
+M 0     3739     6     3700    Guard at gate
+E 1     3726     9999     16    Equip a pike
+E 2     3710     9999     6    Equip bronze helm
+E 3     3711     9999     5    Equip bronze plate
+M 0     3739     6     3700    Guard at gate
+E 1     3726     9999     16    Equip a pike
+E 2     3710     9999     6    Equip bronze helm
+E 3     3711     9999     5    Equip bronze plate
+M 0     3739     6     3700    Guard at gate
+E 1     3726     9999     16    Equip a pike
+E 2     3710     9999     6    Equip bronze helm
+E 3     3711     9999     5    Equip bronze plate
+M 0     3739     6     3700    Guard at gate
+E 1     3726     9999     16    Equip a pike
+E 2     3710     9999     6    Equip bronze helm
+E 3     3711     9999     5    Equip bronze plate
+M 0     3739     6     3708    Guard at gate
+E 1     3726     9999     16    Equip a pike
+E 2     3710     9999     6    Equip bronze helm
+E 3     3711     9999     5    Equip bronze plate
+M 0     3739     6     3708    Guard at gate
+E 1     3726     9999     16    Equip a pike
+E 2     3710     9999     6    Equip bronze helm
+E 3     3711     9999     5    Equip bronze plate
+M 0     3740     1     3802    Pet Shop Owner
+M 0     3741     1     3803    Beagle
+M 0     3742     1     3803    Rottweiler
+M 0     3743     1     3803    Wolf
+M 0     3744     1     3776    Captain
+G 1     3728     9999     3744    Raft
+G 2     3729     9999     3744    Canoe
+M 0     446     3     3707    Hunter
+M 0     447     3     3707    Hunter
+M 0     448     3     3707    Hunter
+M 0     449     3     3707    Hunter
+M 0     450     3     3707    Hunter
+M 0     451     3     3707    Hunter
+M 0     452     3     3707    Hunter
+M 0     453     3     3707    Hunter
+M 0     454     3     3707    Hunter
+M 0     455     3     3707    Hunter
+M 0     456     3     3707    Hunter
+M 0     457     3     3707    Hunter
+M 0     458     3     3707    Hunter
+M 0     3745     2     3822    Builder Guard
+M 0     3745     2     3822    Builder Guard
 S
 #SHOPS
 #3719
@@ -3714,150 +3861,3 @@ S
 22
 6
 22
-#ZONE
-#3700
-Pangaea~
-3849 60 2
-M 0     3700     1     3805    mage guildmaster
-M 0     3701     1     3807    cleric guildmaster
-M 0     3702     1     3816    warrior guildmaster
-M 0     3703     1     3810    thief guildmaster
-M 0     3704     1     3809    paladin guildmaster
-M 0     3705     1     3811    druid guildmaster
-M 0     3706     1     3804    psi guildmaster
-M 0     3707     1     3812    ranger guildmaster
-M 0     3710     1     3720    mage guildguard (w)
-M 0     3711     1     3806    cleric guildguard (n)
-M 0     3712     1     3743    warrior guildguard (s)
-M 0     3713     1     3757    thief guildguard (n)
-M 0     3714     1     3808    paladin guildguard (n)
-M 0     3715     1     3742    druid guildguard (e)
-M 0     3716     1     3722    psi guildguard (e)
-M 0     3717     1     3738    ranger guildguard (n)
-M 0     3719     1     3758    Grocer
-G 1     3703     9999     3719    Bread
-G 2     3704     9999     3719    Apple
-M 0     3720     1     3725    Weaponsmith
-G 1     3705     9999     3720    Sword
-G 2     3706     9999     3720    Dagger
-G 3     3707     9999     3720    Mace
-M 0     3721     1     3744    Armorer
-G 1     3708     9999     3721    Bronze Leggings 
-G 2     3709     9999     3721    Bronze Arms
-G 3     3710     9999     3721    Bronze Helm
-G 4     3711     9999     3721    Bronze Plate
-M 0     3722     1     3723    Alchemist
-G 1     3700     9999     3722    Potion of Invisibility
-G 2     3701     9999     3722    Potion of Detect Invis
-G 3     3702     9999     3722    Potion of Healing
-M 0     3723     1     3724    Scribe
-G 1     3712     9999     3723    Scroll of Recall
-G 2     3713     9999     3723    Scroll of Iddentify
-G 3     3714     9999     3723    Blank Scroll
-G 4     3715     9999     3723    Pen
-M 0     3724     1     3751    Leathersmith
-G 1     3716     9999     3724    Leather Leggings 
-G 2     3717     9999     3724    Leather Arms
-G 3     3718     9999     3724    Leather Helm
-G 4     3719     9999     3724    Leather Plate
-M 0     3725     1     3814    Bartender at Inn
-G 1     3720     9999     3725
-G 2     3721     9999     3725
-G 3     3722     9999     3725
-G 4     3723     9999     3725
-X 0     3724     3801
-O 0     3724     99     3801    Fountain
-M 0     3726     1     3707    Mayor
-G 1     3730     1
-M 0     3727     1     3702    Ruth Benson
-M 0     3728     1     3702    and her little rugrats
-M 0     3729     1     3702
-M 0     3730     1     3702
-M 0     3731     1     3702
-M 0     3732     1     3757    Bartender at Thieves guild
-G 1     3725     9999     3732
-M 0     3733     1     3815    Receptionist
-X 0     404     3799
-O 0     404     99     3799    Mortal Board
-X 0     401     3813
-O 0     401     99     3813    PC Board
-M 0     3734     1     3780    Beggar at dump
-M 0     3735     2     3783    Beggar near docks
-M 0     3735     2     3767    Beggar in market sq
-M 0     3736     3     3780    Janitor at dump
-M 0     3736     3     3708    Janitor at city hall
-M 0     3736     3     3713    Janitor ritzy
-M 0     3737     3     3770    Dog in park
-M 0     3737     3     3795    Dog near docks
-M 0     3737     3     3776    Dog in warehouse
-M 0     3738     6     3781    Guard wandering
-E 1     3726     9999     16    Equip a pike
-E 2     3710     9999     6    Equip bronze helm
-E 3     3711     9999     5    Equip bronze plate
-M 0     3738     6     3783    Guard wandering
-E 1     3726     9999     16    Equip a pike
-E 2     3710     9999     6    Equip bronze helm
-E 3     3711     9999     5    Equip bronze plate
-M 0     3738     6     3785    Guard wandering
-E 1     3726     9999     16    Equip a pike
-E 2     3710     9999     6    Equip bronze helm
-E 3     3711     9999     5    Equip bronze plate
-M 0     3738     6     3787    Guard wandering
-E 1     3726     9999     16    Equip a pike
-E 2     3710     9999     6    Equip bronze helm
-E 3     3711     9999     5    Equip bronze plate
-M 0     3738     6     3789    Guard wandering
-E 1     3726     9999     16    Equip a pike
-E 2     3710     9999     6    Equip bronze helm
-E 3     3711     9999     5    Equip bronze plate
-M 0     3738     6     3791    Guard wandering
-E 1     3726     9999     16    Equip a pike
-E 2     3710     9999     6    Equip bronze helm
-E 3     3711     9999     5    Equip bronze plate
-M 0     3739     6     3700    Guard at gate
-E 1     3726     9999     16    Equip a pike
-E 2     3710     9999     6    Equip bronze helm
-E 3     3711     9999     5    Equip bronze plate
-M 0     3739     6     3700    Guard at gate
-E 1     3726     9999     16    Equip a pike
-E 2     3710     9999     6    Equip bronze helm
-E 3     3711     9999     5    Equip bronze plate
-M 0     3739     6     3700    Guard at gate
-E 1     3726     9999     16    Equip a pike
-E 2     3710     9999     6    Equip bronze helm
-E 3     3711     9999     5    Equip bronze plate
-M 0     3739     6     3700    Guard at gate
-E 1     3726     9999     16    Equip a pike
-E 2     3710     9999     6    Equip bronze helm
-E 3     3711     9999     5    Equip bronze plate
-M 0     3739     6     3708    Guard at gate
-E 1     3726     9999     16    Equip a pike
-E 2     3710     9999     6    Equip bronze helm
-E 3     3711     9999     5    Equip bronze plate
-M 0     3739     6     3708    Guard at gate
-E 1     3726     9999     16    Equip a pike
-E 2     3710     9999     6    Equip bronze helm
-E 3     3711     9999     5    Equip bronze plate
-M 0     3740     1     3802    Pet Shop Owner
-M 0     3741     1     3803    Beagle
-M 0     3742     1     3803    Rottweiler
-M 0     3743     1     3803    Wolf
-M 0     3744     1     3776    Captain
-G 1     3728     9999     3744    Raft
-G 2     3729     9999     3744    Canoe
-M 0     446     3     3707    Hunter
-M 0     447     3     3707    Hunter
-M 0     448     3     3707    Hunter
-M 0     449     3     3707    Hunter
-M 0     450     3     3707    Hunter
-M 0     451     3     3707    Hunter
-M 0     452     3     3707    Hunter
-M 0     453     3     3707    Hunter
-M 0     454     3     3707    Hunter
-M 0     455     3     3707    Hunter
-M 0     456     3     3707    Hunter
-M 0     457     3     3707    Hunter
-M 0     458     3     3707    Hunter
-M 0     3745     2     3822    Builder Guard
-M 0     3745     2     3822    Builder Guard
-S
