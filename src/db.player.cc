@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1997/03/15 07:57:59 $
-*  $Revision: 1.55 $
+*  $Date: 1997/03/18 03:53:39 $
+*  $Revision: 1.56 $
  */
 
 
@@ -2052,7 +2052,7 @@ int RacialLearnModifier(struct char_data *ch, int skillno)
     for(i = 0 ; i < MAX_CLASS ; ++i)
     {
 	if(info->min_level[i] > 0 &&
-	   (GET_LEVEL(ch, i) >= info->min_level[i]) &&
+	   (GET_HIGH_LEVEL(ch, i) >= info->min_level[i]) &&
 	   race_app[i][GET_RACE(ch)] < mod)
 	{
 	    mod = race_app[i][GET_RACE(ch)];
