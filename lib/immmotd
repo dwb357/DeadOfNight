@@ -1,5 +1,5 @@
 			 ** IMMORTAL MOTD **
-			     22 Dec 1999
+			     30 Dec 1999
 				   
 +  New Skills:  dance, taunt, swindle, riddle
 +  New Songs:  Gift of the Bards, Wail of the Banshee, Dance with Me
@@ -10,12 +10,6 @@
 +  Fix bug that showed immortals names when they were invisible and
    involved in deaths.
 +  can't wear alignment restricted things and then throw them down.
-+  crash fixed to prevent "order all write hi" from crashing
-+  crash fixed in death_knell
-+  page any should work now
-+  help files should be in for all implemented skills and songs.
-+  Bard instruments now have a chance of being damaged if you flub the
-   song.  The tune skill will undo the damage.
 +  Fairly major core work under way.  Please stress the string and
    online editing commands.  Stress extra descriptions particularly.
    They should survive rent now.
