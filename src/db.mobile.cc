@@ -1,9 +1,9 @@
 /*
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
-*  $Author: dwb $
-*  $Date: 1998/06/18 20:15:17 $
-*  $Revision: 1.60 $
+*  $Author: dwbx $
+*  $Date: 1998/06/23 20:49:55 $
+*  $Revision: 1.61 $
  */
 
 #include "config.h"
@@ -989,6 +989,11 @@ char_data::char_data(CTaggedFile* iFile)
 void char_data::CopyFields(char_data* ch)
 {
     int i;
+    obj_data* char_eq[MAX_WEAR];
+
+    // undo the affects of any spells the holder has
+    enable_affects(ch, false);
+    disable_equipment(ch, char_eq);
 
     immune = ch->immune;
     M_immune = ch->M_immune;
@@ -1126,6 +1131,9 @@ void char_data::CopyFields(char_data* ch)
 	    ((MobOccurHandler) n->proc)(this, NULL, occurClone, 0, 0, n);
     }
     *dest = 0;
+
+    enable_equipment(ch, char_eq);
+    enable_affects(ch, true);
 }
 
 

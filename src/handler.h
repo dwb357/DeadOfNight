@@ -3,8 +3,8 @@
 *  Usage: Various routines for moving about objects/players               *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/30 06:21:11 $
-*  $Revision: 1.14 $
+*  $Date: 1998/06/18 20:15:21 $
+*  $Revision: 1.15 $
 ************************************************************************* */
 
 #include "events.h"
@@ -19,6 +19,7 @@ void affect_from_char( struct char_data *ch, short skill);
 void bit_affect_from_char(struct char_data* ch, long bits);
 bool affected_by_spell( struct char_data *ch, short skill );
 void affect_remove_all(struct char_data* ch);
+void enable_affects(struct char_data* ch, bool enable);
 
 class affected_type : public event_t
 {
@@ -117,3 +118,5 @@ void equip_align_update(struct char_data *ch);
 int equip_align_fail(struct char_data *ch, struct obj_data *obj);
 void update_speed(struct char_data* ch);
 
+void disable_equipment(char_data* ch, obj_data** objects);
+void enable_equipment(char_data* ch, obj_data** objects);

@@ -2,8 +2,8 @@
  * Copr. 1994 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1998/04/20 19:02:46 $
-*  $Revision: 1.81 $
+*  $Date: 1998/06/07 04:54:04 $
+*  $Revision: 1.82 $
  */
 
 
@@ -848,17 +848,11 @@ int write_player(struct char_data* ch, FILE* fp)
 
     /* unwear everything to avoid misleading saves.  Otherwise
        we could wind up with things doubling effect */
-    for(i=0; i<MAX_WEAR; i++) {
-	if (ch->equipment[i])
-	    char_eq[i] = unequip_char(ch, i);
-	else
-	    char_eq[i] = 0;
-    }
+    disable_equipment(ch, char_eq);
 
     /* likewise, remove all spell affects */
     /* subtract effect of the spell or the effect will be doubled */
-    for(af = ch->affected ; af ; af = af->next())
-	af->unaffect();
+    enable_affects(ch, false);
 
     status = 0;
     
@@ -942,15 +936,10 @@ int write_player(struct char_data* ch, FILE* fp)
 
  wrapup:
     /* restore the affects */
-    for(af = ch->affected ; af ; af = af->next())
-	af->affect();
+    enable_affects(ch, true);
 
     /* and the equipment */
-    for(i=0; i<MAX_WEAR; i++)
-    {
-	if (char_eq[i])
-	    raw_equip(ch, char_eq[i], i);
-    }
+    enable_equipment(ch, char_eq);
 
     if(status)
 	return status;

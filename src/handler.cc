@@ -4,8 +4,8 @@
  *  Copyright (C) 1990, 1991 - see 'license.doc' for complete information. *
 *
 *  $Author: dwb $
-*  $Date: 1998/01/30 06:21:11 $
-*  $Revision: 1.50 $
+*  $Date: 1998/06/23 06:10:07 $
+*  $Revision: 1.51 $
  ************************************************************************* */
 
 #include "config.h"
@@ -369,7 +369,16 @@ bool affected_by_spell( struct char_data *ch, short skill )
   return( FALSE );
 }
 
+void enable_affects(struct char_data* ch, bool enable)
+{
+    affected_type* aff;
 
+    for(aff = ch->affected ; aff ; aff = aff->next())
+	if(enable)
+	    aff->affect();
+	else
+	    aff->unaffect();
+}
 
 void affect_remove_all(struct char_data* ch)
 {
@@ -622,4 +631,22 @@ void update_speed(struct char_data* ch)
 	    }
 	}
     }
+}
+
+void disable_equipment(char_data* ch, obj_data** char_eq)
+{
+    for(int i = 0 ; i < MAX_WEAR ; i++) 
+    {
+	if (ch->equipment[i])
+	    char_eq[i] = unequip_char(ch, i);
+	else
+	    char_eq[i] = 0;
+    }
+}
+
+void enable_equipment(char_data* ch, obj_data** char_eq)
+{
+    for(int i = 0 ; i < MAX_WEAR ; i++) 
+	if(char_eq[i])
+	    raw_equip(ch, char_eq[i], i);
 }
