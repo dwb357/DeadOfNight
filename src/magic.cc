@@ -6,8 +6,8 @@
 * Copyright 1995-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2001/04/22 06:51:01 $
-*  $Revision: 1.146 $
+*  $Date: 2001/04/22 08:06:04 $
+*  $Revision: 1.147 $
 ************************************************************************* */
 
 #include "config.h"
@@ -1445,7 +1445,7 @@ class SPELL_CLASS(spell_track) : public SpellInfo
     SPELL_CLASS(spell_track)(const char* name, int skill, 
 			     int mana, byte* levels) 
 	: SpellInfo(name, skill, 12, mana, 
-		    WHILE_STANDING, TAR_CHAR_ROOM | TAR_DEFAULT_SELF,
+		    WHILE_STANDING, TAR_SELF_ONLY | TAR_DEFAULT_SELF,
 		    levels) {
     }
 	
@@ -1454,8 +1454,21 @@ class SPELL_CLASS(spell_track) : public SpellInfo
 	assert(ch && victim);
 	assert(level >= 0);
 
-	if(affected_by_spell(ch, skill))
+	// can't improve on major track
+	if(affected_by_spell(victim, SPELL_MAJOR_TRACK))
 	    return;
+
+	// they're trying to overwrite minor track
+	if(affected_by_spell(victim, SPELL_MINOR_TRACK))
+	{
+	    // overwrite minor with minor is a no-op
+	    if(skill == SPELL_MINOR_TRACK)
+		return;
+
+	    // if they're replacing minor track with major track, nuke
+	    // the minor tracking first
+	    affect_from_char(victim, SPELL_MINOR_TRACK);
+	}
 
 	MakeAffect(ch, victim, type, skill,
 		   level / 10, min_usesmana / 2,
