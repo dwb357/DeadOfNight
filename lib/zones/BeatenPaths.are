@@ -1231,9 +1231,8 @@ S
 #15191
 Off the Unbeaten Path~
   This small, untravelled path trails off to the northwest.  It is
-somewhat overgrown from disuse, and is barely visible in places.  The
-surrounding air is still and almost stifling, and the lifeless trees to
-either side lend to the desolate landscape.  The trail appears to
+somewhat overgrown from disuse, and is barely visible in places.  Quiet
+noises float through the air, coming from the east.  The trail appears to
 intersect with a more-travelled way to the south.
 ~
 0 0 2
@@ -1245,6 +1244,11 @@ D3
 ~
 ~
 0 0 15192
+D1
+
+~
+~
+0 0 7851
 S
 #15192
 Off the Unbeaten Path~
