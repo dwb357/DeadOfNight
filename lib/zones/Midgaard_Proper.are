@@ -1334,10 +1334,10 @@ D1
 ~
 ~
 0 -1 1210
-D3
-~
-~
-0 -1 1191
+*D3
+*~
+*~
+*0 -1 1191
 D4
 ~
 ~
@@ -1383,11 +1383,11 @@ the entrance hall.  There is a small sign on the counter. You notice the
 faint outline of a hatch in the ceiling.
 ~
 19 524924 0
-D4
-You just barely see the outline of a hatch in the ceiling.
-~
-the hatch~
-15 7636 7659
+*D4
+*You just barely see the outline of a hatch in the ceiling.
+*~
+*the hatch~
+*15 7636 7659
 D5
 ~
 ~
