@@ -1,0 +1,1365 @@
+#MOBILES
+#16550
+little boy~
+a little boy~
+A little boy is here playing with some toys.
+~
+He's playing, what did do you expect?
+~
+324 262144 -50 A 0
+2 19 19 2d5 1d4
+250 0
+6 6 4 0 0 1024
+S
+
+~
+F
+
+~
+#16551
+boy dirty~
+a dirty boy~
+His hair is uncombed, and his clothing a little rough-looking.
+~
+He's the typical older brother, which means that he looks ready to beat
+the living daylights out of his little siblings.
+~
+324 262144 -100 A 0
+5 16 16 1d8+15 1d8+1
+525 0
+7 7 4 3072 0 16
+P
+generic_thief
+S
+
+~
+F
+
+~
+#16552
+monster~
+a monster~
+He's kinda furry, with scaly hands that are reaching out from under the bed.
+~
+He looks like the monster you'd expect to find hiding under the bed.
+~
+1124 262144 -100 A 0
+4 17 17 1d8+15 1d8+0
+-1 1000 0 8
+7 7 3 0 0 3072
+S
+
+~
+F
+
+~
+#16553
+toy monkey~
+a toy monkey~
+A toy monkey is clapping two cymbals together.
+~
+It's missing fur here and there, and seems to be a little worn down.
+~
+1344 262144 20 A 0
+1 20 20 1d4 1d3
+-1 300 0 15
+7 7 3 0 0 3088
+S
+BAM! BAM! BAM!
+~
+F
+BAM! BAM! BAM!
+~
+#16554
+tiger toy ~
+a stuffed tiger~
+A stuffed tiger is crawling on the floor.
+~
+It's striped, like the ones from the jungle, but seems to be a lot less
+menacing.
+~
+320 262144 -100 A 0
+3 18 18 3d6 1d6
+-1 550 0 13
+7 7 3 0 0 97
+S
+
+~
+F
+
+~
+#16555
+teddy bear toy~
+a teddy bear~
+A stuffed teddy bear waddles around.
+~
+He's furry, like the ones you had as a child, but appears to have real
+claws.
+~
+100 262144 -351 A 0
+6 15 15 6d8+2 1d8+2
+-1 285 0 13
+7 7 4 3072 0 97
+S
+
+~
+F
+
+~
+#16556
+slinky toy~
+a slinky~
+A slinky does its thing.
+~
+It bounces on the floor, but oddly enough, you can't see anyone bouncing
+it.
+~
+1088 262144 -351 A 0
+4 17 17 4d8+20 1d8+0
+-1 100 0 18
+7 7 3 0 0 527360
+S
+
+~
+F
+
+~
+#16557
+cruel child kid~
+a cruel child~
+This little kid looks tough and threatening.
+~
+Barely clothed, he looks as if he'd do anything.
+~
+96 786944 -400 A 0
+10 11 11 10d8+41 1d8+6
+400 0
+7 7 4 0 0 525312
+S
+
+~
+F
+
+~
+#16558
+baby child kid~
+a crawling baby~
+A crawling baby sucks on a pacifier here.
+~
+He is drooling on the floor, and it seems like that's the most he can do.
+~
+64 0 0 A 0
+1 20 20 1d4 1d3
+50 0
+5 5 1
+S
+
+~
+F
+
+~
+#16559
+matron brooding~
+the Matron~
+The Matron of the toy house stands here brooding.
+~
+This doesn't look like a woman that you want to get angry.  She gives you
+a look as if to tell you to move on quickly, before she finds the dirt
+behind your ears.
+~
+65606 262656 0 A 2
+30 -9 -9 30d8+588 3d8+17
+-1 25000 0 19
+7 7 5 262144 1055744 0
+P
+blocker east <20
+S
+
+~
+F
+
+~
+#16560
+greedy boy child~
+a greedy little boy~
+A little boy is hording an armful of toys.
+~
+He's holding so many toys, maybe he'll share one with you.  But with the
+look in his eyes, it doesn't seem like a good idea to ask.
+~
+356 262144 -550 A 0
+8 13 13 8d8+19 1d8+4
+2000 0
+7 7 1
+S
+
+~
+F
+
+~
+#16561
+sharing boy child~
+a sharing little boy~
+This little boy holds no toys, since he gave them all to you!
+~
+He smiles shyly at you, and asks if you want to play with him.  He is
+more than willing to share, as long as you ask.
+~
+66 262144 550 A 0
+8 13 13 8d8+19 1d8+4
+2000 0
+7 7 1
+S
+
+~
+F
+
+~
+#16562
+small golem~
+a small golem~
+This golem is moving slowly, but appears to be very strong.
+~
+It is covered in a red colored armor that seems to be very tough.  You
+wonder how that armor would look on you...if only you could get the golem
+to give it to you.
+~
+70 262144 -550 A 0
+10 11 11 10d8+41 1d8+6
+-1 3000 0 30
+7 7 0
+S
+
+~
+F
+
+~
+#16563
+good child girl~
+a good child~
+This little girl is just sitting here, playing quietly with her toys.
+~
+She looks up at you, as if to ask you why you're bothering her.
+~
+68 262144 550 A 0
+8 13 13 8d8+19 1d8+4
+2000 0
+6 6 2
+S
+
+~
+F
+
+~
+#16564
+child evil~
+an evil child~
+This child has an evil gleam in his eye.
+~
+He is sitting on the floor, and is definitely not playing properly with
+his toys.
+~
+68 262144 -600 A 0
+8 13 13 8d8+19 1d8+4
+2000 0
+6 6 1
+S
+
+~
+F
+
+~
+#16565
+insane child~
+an insane child~
+A crazy child stands here, screaming and drooling intermittently.
+~
+This child does not seem to be all there in the head.
+~
+100 262656 -750 A 0
+10 11 11 10d8+41 1d8+6
+5 0
+7 7 0
+S
+
+~
+F
+
+~
+#16566
+large toy~
+a large toy~
+A large toy clatters towards you.
+~
+Brightly colored, it has many wheels and levers sticking off of it.  Some
+lights blink and a beeping noise is emitted.
+~
+100 262144 -600 A 1
+12 9 9 12d8+70 2d8+3
+-1 550 0 15
+7 7 0
+S
+
+~
+F
+
+~
+#16567
+guardian golem guard~
+the guardian of the third floor~
+A big granite golem stands here.
+~
+It looks like a big pillar of rock.  And if it ever fell, it would do a
+LOT of damage...
+~
+66 262658 -600 A 1
+20 1 1 20d8+241 2d8+11
+-1 3500 0 30
+7 7 3 0 0 16
+S
+
+~
+F
+
+~
+#16568
+large monster bed~
+the large monster~
+A large monster is here, hiding under the bed.
+~
+It is big, hairy and very ugly.  But it might not be a good idea to say
+that out loud.
+~
+68 262144 -550 A 1
+12 9 9 12d8+70 2d8+3
+-1 1255 0 13
+6 6 3 0 0 528896
+S
+
+~
+F
+
+~
+#16569
+huge monster~
+a huge monster~
+A huge monster is lying under the bed.
+~
+It's bigger than most anything you've seen, and it is certainly too big
+to fit under THAT bed.
+~
+4194372 262144 -750 A 1
+13 8 8 13d8+86 2d8+4
+-1 1255 0 13
+6 6 3 0 0 786944
+S
+
+~
+F
+
+~
+#16570
+killer man~
+a killer~
+A killer is here!
+~
+He looks a bit crazed.  Leaving would probably be a good idea...
+~
+100 1310720 -600 A 0
+10 11 11 10d8+41 1d8+6
+3000 0
+7 7 4 266240 0 524288
+S
+
+~
+F
+
+~
+#16571
+boy keyholder~
+a little boy~
+A little boy stands here.
+~
+He seems to be holding a key to one of the rooms.
+~
+64 262144 -300 A 0
+7 14 14 7d8+10 1d8+3
+2000 0
+7 7 1
+S
+
+~
+F
+
+~
+#16572
+girl keyholder~
+a little girl~
+A little girl stands here.
+~
+She seems to be holding one of the keys to a room.
+~
+64 262144 300 A 0
+7 14 14 7d8+10 1d8+3
+2000 0
+7 7 2
+S
+
+~
+F
+
+~
+#16573
+evil boy little~
+an evil little boy~
+A little boy is hording an armful of toys!
+~
+He's holding so many toys, maybe he'll share one with you.  But with the
+look in his eyes, it doesn't seem like a good idea to ask.
+~
+66 262144 -600 A 0
+7 14 14 7d8+10 1d8+3
+2000 0
+7 7 1
+S
+
+~
+F
+
+~
+#16574
+angry boy~
+an angry little boy~
+A very angry boy stands fuming before you.
+~
+He looks a little upset about something.  Maybe you should leave him
+alone.
+~
+98 262144 -600 A 0
+8 13 13 8d8+19 1d8+4
+2000 0
+7 7 1
+S
+
+~
+F
+
+~
+#16575
+girl angry~
+an angry little girl~
+An angry girl stands here.
+~
+She looks as though she could kick some serious butt.  Maybe you should
+leave her alone.
+~
+98 262144 -550 A 0
+8 13 13 8d8+19 1d8+4
+2000 0
+7 7 2
+S
+
+~
+F
+
+~
+#16576
+armored golem~
+an armored golem~
+This golem is moving slowly, but seems to be very strong.
+~
+It is covered in a red colored armor that seems to be very tough.  You
+wonder how that armor would look on you...if only you could get the golem
+to give it to you.
+~
+66 262144 -550 A 0
+10 11 11 10d8+41 1d8+6
+-1 1500 0 30
+7 7 3 0 0 1040
+S
+
+~
+F
+
+~
+#16577
+evil little girl~
+an evil girl~
+A little girl looks very unhappy to see you!
+~
+Her face contorts in fury as she prepares to unleash her tiny wrath upon
+you.  
+~
+102 1310720 -500 A 0
+8 13 13 8d8+19 1d8+4
+0 0
+7 7 2
+S
+
+~
+F
+
+~
+#16578
+evil little boy~
+an evil boy~
+A little brown-haired boy sticks his tongue out at you before striking.
+~
+He is rather fat from having eaten too many sweets and he doesn't seem to
+like the idea of intruders.
+~
+102 1310720 -500 A 0
+8 13 13 8d8+19 1d8+4
+0 0
+7 7 1
+S
+
+~
+F
+
+~
+#16579
+small golem~
+a small golem~
+This golem is moving slowly, but appears to be very strong.
+~
+It is covered in a red colored armor that seems to be very tough.  You
+wonder how that armor would look on you...if only you could get the golem
+to give it to you.
+~
+68 262144 -550 A 0
+10 11 11 10d8+41 1d8+6
+-1 3000 0 30
+7 7 0
+S
+
+~
+F
+
+~
+#OBJECTS
+#16550
+plain white rock~
+a rock~
+A plain white rock sits here.
+~
+use~
+11 41 1064961 0
+0 0 0 0
+10 10000 4000
+A
+5 1
+A
+13 10
+L
+20
+#16551
+hunter green stone~
+a hunter-green stone~
+A hunter-green stone lies here.
+~
+use~
+11 41 16385 0
+0 0 0 0
+10 10000 5000
+A
+3 1
+A
+5 1
+L
+20
+#16552
+flying machine~
+a flying machine~
+A small flying machine sits here.
+~
+use~
+11 33554469 1048577 0
+0 0 0 0
+1 10000 3000
+A
+13 10
+A
+5 1
+L
+20
+#16553
+key silver~
+a silver key~
+A silver key lies here.
+~
+use~
+18 5 1 0
+0 0 0 0
+5 0 -1
+L
+1
+#16554
+key bronze~
+a bronze key~
+A bronze key lies here.
+~
+use~
+18 5 1 0
+0 0 0 0
+5 0 -1
+L
+1
+#16555
+golem leggings~
+the golem leggings~
+A pair of golem leggings lie here.
+~
+use~
+9 16 33 16777216
+5 5 0 0
+5 10000 4000
+A
+17 -20
+L
+20
+#16556
+golem gauntlets~
+the golem gauntlets~
+A pair of golem gauntlets lie here.
+~
+use~
+9 16 129 16777216
+5 5 0 0
+5 10000 4000
+A
+40 1
+A
+13 5
+L
+15
+#16557
+golem helm~
+the golem helm~
+A golem helm lies here.
+~
+use~
+9 16 17 16777216
+5 5 0 0
+5 10000 4000
+A
+3 1
+L
+10
+#16558
+golem plate~
+the golem plate~
+A golem plate lies here.
+~
+use~
+9 16 9 16777216
+5 5 0 0
+5 10000 4000
+A
+5 1
+L
+10
+#16559
+golem boots~
+the golem boots~
+A pair of golem boots lie here.
+~
+use~
+9 16 65 16777216
+5 5 0 0
+5 10000 4000
+A
+14 10
+L
+10
+#16560
+golem sleeves~
+the golem sleeves~
+A pair of golem sleeves lie here.
+~
+use~
+9 16 257 16777216
+5 5 0 0
+5 10000 4000
+A
+18 1
+L
+10
+#16561
+cursed flying machine~
+a cursed flying machine~
+A toy flying machine lies here.
+~
+use~
+11 133 1048577 16777216
+0 0 0 0
+0 0 0
+A
+13 -20
+A
+12 5
+A
+14 -100
+L
+10
+#16562
+golem sword~
+a golem's sword~
+A red sword lies here.
+~
+use~
+5 292 8193 16777216
+0 2 6 3
+10 10000 4000
+A
+19 2
+L
+15
+#16563
+matron sword~
+the matron's sword~
+A sword lies here.
+~
+use~
+5 4 8193 0
+0 3 4 3
+10 20000 8000
+A
+19 2
+L
+20
+#ROOMS
+#16550
+The Path to a Large House~
+In the distance is a large house with lights shining through its many
+windows.  From here, you can see shadows passing back and forth in front
+of the windows very quickly.  What could have the energy to move so
+quickly all the time?
+~
+0 0 1
+D1
+~
+entrance to toy house~
+0 0 16551
+D3
+~
+~
+0 0 3773
+S
+#16551
+The Entrance to Toy House~
+This is where Matron stands, making sure that no one too old goes into
+the Toy House.  Those that fit that description had best be on their way,
+because she doesn't like older kids; they don't play well with her
+children.  The path leading past Matron has been well-worn by little feet
+that apparently tramped through some large mud puddles.
+~
+0 4 0
+D3
+~
+path to toy house~
+0 0 16550
+D1
+~
+blue room~
+0 0 16552
+S
+#16552
+A Blue Room~
+You enter a room with glowing blue walls.  Swirling designs on the
+ceiling draw your gaze and seem to relax you, as you try to look around. 
+The floor is covered with dirt, tracked in by some creature with very
+small feet, and something about the room urges you to run and hide in a
+corner.  To the east you can see a green room, and to the west, you can
+see the entrance to the Toy House.  Upstairs, however, seems to be dark.
+~
+0 8 0
+D3
+~
+entrance to toy house~
+0 0 16551
+D1
+~
+green room~
+0 0 16553
+D4
+~
+kiddie room~
+0 0 16557
+S
+#16553
+A Green Room~
+As you enter this room, the first things that you notice are the enormous
+sized toys that litter the room.  If you tried to lift the toys, you
+would find that they are way too heavy for you.  You look in a far corner
+and see some smashed toys that look as if they had been thrown with great
+strength.  To the west is the blue room, a purple room is to the south,
+and to the east is the toy room.
+~
+0 8 0
+D3
+~
+blue room~
+0 0 16552
+D2
+~
+purple room~
+0 0 16556
+D1
+~
+toy room~
+0 0 16554
+S
+#16554
+The Toy Room~
+You have walked into what looks like a storeroom of toys.  Some of them
+seem to be moving, as if an invisible hand had wound the springs that
+make them go.  They approach you, their clatter wanting driving you
+insane!  A green room can be seen to the west.
+~
+0 8 0
+D3
+~
+green room~
+0 0 16553
+S
+#16555
+A Yellow Room~
+The walls of this room are covered with a sickly yellow color that could
+cause a person to be violently ill all over their own shoes.  Why on
+earth would anyone ever make a kids' room this color?
+~
+0 8 0
+D0
+~
+purple room~
+0 0 16556
+S
+#16556
+A Purple Room~
+This room is empty of toys, and children run around wildly.  It is
+incredibly difficult to focus in the midst of the immense racket that
+surrounds you.  The walls and the ceiling are painted in a bright pinkish
+purple that, for some reason, calls up images of a giant lizard.  To the
+north is a green room, and to the south is a yellow room.
+~
+0 8 0
+D0
+~
+green room~
+0 0 16553
+D2
+~
+yellow room~
+0 0 16555
+S
+#16557
+The Kiddie Room~
+This room is full of children's books, plastic benches, and see-saws.  It
+almost reminds you of a child's fantasy room, complete with all the
+newest and most interesting playthings.  The array of toys would tempt
+almost anyone, young or old, to sit down and play! 
+~
+0 8 0
+D5
+~
+blue room~
+0 0 16552
+D1
+~
+second kiddie room~
+0 0 16558
+S
+#16558
+The Second Kiddie Room~
+This seems to be another room filled with toys that are laid out in an
+inviting arrangement.  Even at your age, the invitation to play is almost
+overwhelming  The toys in this room are in very good condition.  The
+walls seem brighter in here, and you can't figure out where exactly the
+light is coming from.
+~
+0 8 0
+D3
+~
+kiddie room~
+0 0 16557
+D1
+~
+nurse's office~
+1 0 16560
+D2
+~
+storage room~
+0 0 16559
+D0
+~
+~
+0 0 16563
+S
+#16559
+A Storage Room~
+This seems to be where all the used and broken toys go.  Those that
+litter the corners of this room are quite pitiful, and your attention is
+caught by the sight of many with which you played as a child.  Except for
+the broken toys, the room seems to be empty.
+~
+0 8 0
+D0
+~
+second kiddie room~
+0 0 16558
+S
+#16560
+The Nurse's Office~
+It feels safe and calming in here, where children are resting and
+sleeping.  Some of them look so cute, that you wonder how they could ever
+do any hurt to anyone.  You sit down to rest with a feeling of complete
+safety.
+~
+0 557784 0
+D2
+~
+bathroom~
+1 0 16562
+D1
+~
+hallway~
+0 0 16565
+D3
+~
+second kiddie room~
+1 0 16558
+D0
+~
+closet~
+3 0 16561
+S
+#16561
+A Closet~
+Rumor has it that items sometimes fall from the top shelf of this closet,
+with no apparent source.  Feel free to stick around and find out.
+~
+0 8 0
+D2
+~
+nurse's office~
+3 0 16560
+S
+#16562
+The Bathroom~
+This room is currently unoccupied, so you turn and lock the door behind
+you.  Then you realize that this room was not quite as empty as you
+thought it was, as children seem to come out of the walls.  You wonder
+what made them so angry, as they all come running towards you with their
+little fists.
+~
+0 8 0
+D0
+~
+nurse's office~
+1 0 16560
+S
+#16563
+A Plain Room~
+This room seems to be full of all sizes of golem.  They all clunk around
+the room, picking up toys as if that was the last command they received
+from their maker.  The room is plain, with white walls and no windows. 
+Those golem hands could probably rip you limb from limb. 
+~
+0 8 0
+D2
+~
+safe room~
+0 0 16558
+D0
+~
+~
+0 0 16564
+S
+#16564
+A Quiet Room~
+As you enter this room, you sense that it is a safe place to stop and
+rest for a while.  Since it is so out of the way and the small patrol of
+golems gaurds it, it is unlikely that any nasty little children or toys
+will wander in.  
+~
+0 32780 0
+D2
+~
+~
+0 0 16563
+S
+#16565
+In the Hallway~
+This is part of the hallway of the second floor.  To the west, you can
+see the Nurse's Office, while on the wall, you see a big white sign.  The
+rooms to the north and south seem to be locked, and your curiosity prods
+you to find out what lies behind them.  The children in this hall seem to
+know something, as they laugh and giggle while pointing at you.
+~
+0 8 0
+D3
+~
+hallway~
+0 0 16560
+D0
+~
+door north locked room~
+7 16554 16566
+D2
+~
+locked room~
+7 16553 16567
+D1
+~
+hallway~
+0 0 16568
+E
+sign~
+Caution: These rooms are for the different children.~
+S
+#16566
+A Locked Room~
+The children, along with everything else in the room, are running about
+quite madly.  As the monsters, robots and children come towards you, you
+are forced to back up against the wall, and must realize that coming into
+this room wasn't the best idea you've had this week.
+~
+0 8 0
+D2
+~
+hallway~
+7 16554 16565
+S
+#16567
+A Locked Room~
+This room seems to be completely deserted.  But, if you are extremely
+quiet, you realize that you can hear something breathing.  Most of the
+children you have seen would not even be capable of breathing so heavily. 
+As you look around, you notice the cloud design that someone has clearly
+taken the time to paint on the ceiling.  Likewise, the floor is covered
+with designs of star constellations, and you are not sure if you are
+standing on the floor or the ceiling!
+~
+0 8 0
+D0
+~
+hallway~
+7 16553 16565
+S
+#16568
+In the Hallway~
+This is a rather boring section of the hallway, with plain white ceiling
+and walls.  Even the floor is clear of the mud that covers the floor in
+the rest of the house, and the children in this hallway seem to be rather
+peaceful.
+~
+0 8 0
+D3
+~
+hallway~
+0 0 16565
+D1
+~
+hallway~
+0 0 16569
+S
+#16569
+In the Hallway~
+This room is dominated by a large wooden staircase that leads up to the
+third level.  From somewhere above, a strange shuffling noise reaches
+your ears.  You see a sign on the north wall.
+~
+0 8 0
+D3
+~
+hallway~
+0 0 16568
+D4
+~
+empty hallway~
+0 0 16572
+E
+sign~
+Warning: The rooms above are for those who are hardy and strong.
+Management is not responsible for any occurring deaths.~
+S
+#16570
+The Room of Terror~
+As you enter this room, you feel a sudden chill, as if someone were
+walking on your grave.   You look wildly around for the cause of this
+sudden feeling of terror...then you notice, in the corner, a mask of
+horror looking you straight in the eyes.
+~
+0 8 0
+D2
+~
+empty hallway~
+0 0 16573
+S
+#16571
+The Room of Hope~
+The moment you enter this room, it seems that everything could go your
+way.  Upon looking around, however, any momentary flashes of hope are
+dissipated.  Everyone in the room glares visciously at you as if you are
+the embodiment of all that they hate, and they slowly approach you with a
+look of fire and brimstone in their eyes.
+~
+0 8 0
+D0
+~
+empty hallway~
+0 0 16573
+S
+#16572
+Empty Hallway~
+At the top of the stairs, everything seems very quiet and strangely
+still.  When you look around, you have the feeling of someone watching
+you, assessing your strengths and weaknesses.  The hair on the back of
+your neck begins to rise.
+~
+0 8 0
+D5
+~
+hallway~
+0 0 16569
+D1
+~
+empty hallway~
+0 0 16573
+S
+#16573
+The Empty Hallway~
+This hallway seems quite eerie, and the silence is almost maddening! 
+Though your surroundings appear not to have changed, you get the distinct
+feeling that you are slowing drifting away from the stairs and the
+relative safety of the lower levels.
+~
+0 8 0
+D3
+~
+empty hallway~
+0 0 16572
+D1
+~
+empty hallway~
+0 0 16574
+D0
+~
+room of terror~
+0 0 16570
+D2
+~
+room of hope~
+0 0 16571
+S
+#16574
+The Empty Hallway~
+As you move further and further from the stairs, it seems to be getting
+darker and darker.  What else could this forsaken floor possibly hold? 
+Very little could be more awful than that which you have already passed.
+~
+0 8 0
+D3
+~
+empty hallway~
+0 0 16573
+D1
+~
+empty hallway~
+0 0 16575
+S
+#16575
+The Empty Hallway~
+It has suddenly become very dark, and as you lift your light, you can see
+a few rooms further down the hallway.  From here, you can barely see the
+stairs that led up to this hallway and are your only passage back to
+safety.
+~
+0 9 0
+D3
+~
+empty hallway~
+0 0 16574
+D1
+~
+large hallway~
+0 0 16576
+S
+#16576
+The Large hallway~
+The hallway seems to have suddenly opened up, and to the north and south,
+you can see doors.  The silent stillness still chills you to the bone. 
+After atmosphere like this, even the deafening play of the children
+downstairs would be welcome.
+~
+0 65545 0
+D3
+~
+empty hallway~
+0 0 16575
+D0
+~
+room one~
+0 0 16577
+D2
+~
+room two~
+0 0 16578
+S
+#16577
+The North Room~
+This seems to be a place where the children sleep, but as you look
+around, you wonder what is sending shivers down your spine.  There
+doesn't seem to be anything in here but a few beds and a couple of desks.
+~
+0 9 0
+D2
+~
+large hallway~
+0 0 16576
+S
+#16578
+The South Room~
+As you enter, the first things you notice are the unmade beds and the
+clothing that lies everywhere.  Someone must allow the children to leave
+their belongings in this state of disarray, and they are surely most
+irresponsible.  The clothes heaped on the floor give off the faint smell
+of sweat.
+~
+0 65545 0
+D0
+~
+large hallway~
+0 0 16576
+S
+#LAYOUT
+16550 1 414 100 464 150
+16551 1 414 186 464 236
+16552 1 414 268 464 318
+16553 1 413 343 463 393
+16554 1 413 431 463 481
+16555 1 564 343 614 393
+16556 1 487 343 537 393
+16557 1 261 350 311 400
+16558 1 261 450 311 500
+16559 1 333 450 383 500
+16560 1 261 555 311 605
+16561 1 180 555 230 605
+16562 1 336 555 386 605
+16563 1 181 450 231 500
+16564 1 100 450 150 500
+16565 1 261 651 311 701
+16566 1 181 651 231 701
+16567 1 336 651 386 701
+16568 1 261 764 311 814
+16569 1 261 858 311 908
+16570 1 124 1022 174 1072
+16571 1 274 1022 324 1072
+16572 1 199 941 249 991
+16573 1 199 1022 249 1072
+16574 1 199 1104 249 1154
+16575 1 199 1186 249 1236
+16576 1 199 1264 249 1314
+16577 1 124 1264 174 1314
+16578 1 274 1264 324 1314
+~
+#ZONE
+#16550
+Toy House~
+16599 50 2
+* AUTHOR: Paul Sinnott aka Elminister, Beryl, etc
+*                      Doors
+*
+D 0     16560     0     1    closet entrance closed
+D 0     16561     2     1    closet exit closed
+D 0     16562     0     0    bathroom exit open
+D 0     16560     2     0    bathroom entrance open
+D 0     16558     1     0    kiddie room eastwards open
+D 0     16560     3     0    nurse's office west open
+D 0     16566     2     2    1019 south closed and locked
+D 0     16565     0     2    1018 north closed and locked
+D 0     16567     0     2    1020 north closed and locked
+D 0     16565     2     2    1018 south closed and locked
+*
+*                      Mobs
+*
+M 0     16550     2     16550    little boy(lv2)
+M 0     16550     2     16553    little boy(lv2)
+M 0     16551     2     16553    boy(lv5)
+M 0     16551     2     16550    boy(lv5)
+M 0     16552     3     16555    monster(lv4)
+M 0     16552     3     16555    monster(lv4)
+M 0     16553     2     16553    small toy(lv1)
+M 0     16553     2     16550    small toy(lv1)
+M 0     16554     3     16551    med toy(lv3)
+M 0     16554     3     16555    med toy(lv3)
+M 0     16555     2     16553    teddy bear(lv6)
+M 0     16555     2     16552    teddy bear(lv6)
+M 0     16556     4     16554    slinky(lv4)
+M 0     16556     4     16555    slinky(lv4)
+M 0     16556     4     16556    slinky(lv4)
+M 0     16556     4     16553    slinky(lv4)
+M 0     16557     2     16566    killer(lv10)
+M 0     16557     2     16566    killer(lv10)
+M 0     16558     4     16552    baby
+M 0     16558     4     16553    baby
+M 0     16558     4     16554    baby
+M 0     16558     4     16556    baby
+M 0     16559     1     16551    matron
+E 1     16563     10     16    matron sword
+M 0     16560     2     16557    evil boy(lv8)
+M 0     16560     2     16558    evil boy(lv8)
+M 0     16561     2     16558    good little boy(lv8)
+M 0     16561     2     16557    good little boy(lv8)
+M 0     16562     3     16563    minature golem
+E 1     16562     10     16    golemsword
+M 0     16562     3     16563    minature golem
+E 1     16562     10     16    golemsword
+M 0     16563     2     16560    peace(g)child
+M 0     16563     2     16560    peace(g)child
+M 0     16564     2     16560    peace(e) child
+M 0     16564     2     16560    peace(e) child
+M 0     16565     6     16567    crazy(lv10)
+M 0     16565     6     16567    crazy(lv10)
+M 0     16565     6     16567    crazy(lv10)
+M 0     16566     3     16558    large toy(lv12)
+M 0     16566     3     16559    large toy(lv12)
+M 0     16567     1     16572    guard
+M 0     16568     4     16577    largemonsterutb(room1)
+M 0     16568     4     16577    largemonsterutb(room1)
+M 0     16569     4     16578    hugemonsterutb(room2)
+M 0     16569     4     16578    hugemonsterutb(room2)
+M 0     16570     1     16566    killer w/stone
+G 1     16550     10          plain white rock
+M 0     16571     1     16565    keyholder(1)
+G 1     16553     1          key silver
+M 0     16572     1     16565    keyholder(2)
+G 1     16554     1          key bronze
+M 0     16573     1     16571    eboymachine
+G 1     16561     6          cursed machine
+M 0     16561     1     16571    gboymachine
+G 1     16552     8          flying maching
+M 0     16574     2     16571    ticked boy
+M 0     16574     2     16571    ticked boy
+M 0     16575     2     16571    ticked girl
+M 0     16575     2     16571    ticked girl
+M 0     16576     1     16563    armored golem
+E 1     16555     10     7    leggings
+E 2     16556     10     9    gauntlets
+E 3     16557     10     6    helm
+E 4     16558     10     5    plate
+E 5     16559     10     8    boots
+E 6     16560     10     10    sleeves
+E 7     16562     10     16    sword
+M 0     16577     4     16562    aggro evil girl
+M 0     16577     4     16562    aggro evil girl
+M 0     16578     4     16562    aggro evil boy
+M 0     16578     4     16562    aggro evil boy
+M 0     16579     3     16563    minature golem
+E 1     16562     10     16    golemsword
+M 0     16579     3     16563    minature golem
+E 1     16562     10     16    golemsword
+M 0     16579     3     16563    minature golem
+E 1     16562     10     16    golemsword
+S
