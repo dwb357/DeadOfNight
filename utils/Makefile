@@ -7,6 +7,7 @@ CXXFLAGS = -I$(SRCDIR) -g
 BINSTALL_FLAGS = -m 0775
 
 BINS =	\
+	badpass \
 	ident \
 	freerent \
 	sign \
@@ -38,7 +39,8 @@ PERLS =	\
 UTILS =	$(SCRS) $(PERLS) $(BINS)
 BINDIR = ../bin/
 INST_BIN = $(addprefix $(BINDIR), $(UTILS))
-C_SRCS =list.cc \
+C_SRCS =badpass.cc \
+	list.cc \
 	purge.cc \
 	syntax.cc \
 	freerent.cc \
@@ -93,6 +95,8 @@ clean:
 protect:
 	chmod a-w $(FILES)
 
+badpass : badpass.o $(LIB_DB)
+	$(CXX) $(CFLAGS) badpass.o $(LIB_DB) -lgdbm -o badpass
 list : list.o $(LIB_DB)
 	$(CXX) $(CFLAGS) list.o $(LIB_DB) -o list
 purge: purge.o $(LIB_DB)
@@ -110,19 +114,19 @@ renum:	renum.o safe_ofstream.o
 
 %.o:	%.cc
 	$(CXX) -c -o $@ $(CXXFLAGS) $<
-	@$(CXX) -MM $(CXXFLAGS) $< -o $*.d
+	@$(CXX) -MM $(CXXFLAGS) $< > $*.d
 
 %.o:	%.c
 	$(CC) -c -o $@ $(CFLAGS) $<
-	@$(CC) -MM $(CFLAGS) $< -o $*.d
+	@$(CC) -MM $(CFLAGS) $< > $*.d
 
 %:	%.c
 	$(CC) -o $@ $(CFLAGS) $<
-	@$(CC) -MM $(CFLAGS) $< -o $*.d
+	@$(CC) -MM $(CFLAGS) $< > $*.d
 
 %:	%.cc
 	$(CXX) -o $@ $(CXXFLAGS) $<
-	@$(CXX) -MM $(CXXFLAGS) $< -o $*.d
+	@$(CXX) -MM $(CXXFLAGS) $< > $*.d
 
 TAGS:	$(HDRS) $(C_SRCS)
 	etags $(HDRS) $(C_SRCS)
