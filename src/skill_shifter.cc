@@ -1,9 +1,9 @@
 /*
- * Copyright 1998-9 - David W. Berry - All Rights Reserved
+ * Copyright 1998-2002 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2002/10/12 09:32:51 $
-*  $Revision: 1.69 $
+*  $Author: dwb $
+*  $Date: 2002/10/14 05:04:28 $
+*  $Revision: 1.69.4.1 $
 */
 #include "system.h"
 
@@ -39,10 +39,9 @@
 /*** shapeshifter skills ***/
 
 void do_form(COMMAND_ARGS) {
-booted=false;
     static class form_stuff {
     public:
-        sstring_t name;
+        const char* name;
         int att_type;
     }
     forms[] =
@@ -55,7 +54,6 @@ booted=false;
             { "whips",   TYPE_WHIP },
             { (const char*) 0,         0 }
         };
-booted=true;
 
     int i;
     char name[MAX_INPUT_LENGTH];
@@ -184,7 +182,6 @@ void do_chameleon(COMMAND_ARGS) {
 void do_melt(COMMAND_ARGS) {
     char_data *mob, *temp_ch;
     obj_data* obj;
-    char buf[256];
     int room = ch->in_room;
     bool dropped_stuff=false;
 
@@ -262,8 +259,8 @@ void do_melt(COMMAND_ARGS) {
     push_character(ch, mob);
 
     /* combine names of pool and player */
-    snprintf(buf, sizeof(buf), "%s %s", GET_IDENT(mob), GET_IDENT(ch));
-    mob->name = buf;
+    mob->name += ' ';
+    mob->name += GET_IDENT(ch);
 
     /* set the polymorphed flag on the player */
     SET_BIT(mob->mob_act, ACT_POLYSELF);
@@ -303,7 +300,6 @@ void do_melt(COMMAND_ARGS) {
 
 void do_cocoon(COMMAND_ARGS) {
     char_data *mob, *temp_ch;
-    char buf[256];
     int room = ch->in_room;
 
     if (!IS_PC(ch))
@@ -370,8 +366,8 @@ void do_cocoon(COMMAND_ARGS) {
     push_character(ch, mob);
 
     /* combine names of pool and player */
-    snprintf(buf, sizeof(buf), "%s %s", GET_IDENT(mob), GET_IDENT(ch));
-    mob->name = buf;
+    mob->name += ' ';
+    mob->name += GET_IDENT(ch);
 
     /* set the polymorphed flag on the player */
     SET_BIT(mob->mob_act, ACT_POLYSELF);
@@ -645,11 +641,8 @@ void do_shift(COMMAND_ARGS) {
     start_eating(mob);
 
     /* combine names, etc... */
-    {
-        char buf[256];
-        snprintf(buf, sizeof(buf), "%s %s", GET_IDENT(mob), GET_IDENT(ch));
-        mob->name = buf;
-    }
+    mob->name += ' ';
+    mob->name += GET_IDENT(ch);
 
     /* set the polymorphed flag on the player */
     mob->mob_act=0;
