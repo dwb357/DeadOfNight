@@ -1241,7 +1241,8 @@ Off the Unbeaten Path~
   This small, unraveled path trails off to the northwest.  It is
 somewhat overgrown from disuse, and is barely visible in places.  Quiet
 noises float through the air, coming from the east.  The trail appears to
-intersect with a more-traveled way to the south.
+intersect with a more-traveled way to the south, and another trail
+disappears into the trees to the north.
 ~
 0 0 2
 D2
@@ -1257,6 +1258,10 @@ D1
 ~
 ~
 0 0 7851
+D0
+~
+~
+0 0 15196
 S
 #15192
 Off the Unbeaten Path~
@@ -1317,6 +1322,41 @@ hospitality may not be its best, but he encourages you to enjoy the trip
 as much as possible.  And please, stay on the main deck!
 ~
 0 0 -1 0 15591 3 40 0
+S
+#15196
+A Narrow Dirt Track~
+  This narrow trail is nearly overwhelmed by the forest on all sides and
+looks to be little-used.  The trees are heavy and somber, with moss and
+vines hanging from their branches, threatening to reach out and take hold
+of the unwary traveler.  To the south is an intersection of paths, and to
+the north the track disappears into the gloom.
+~
+0 0 3
+D2
+~
+~
+0 0 15191
+D0
+~
+~
+0 0 15197
+S
+#15197
+A Narrow Dirt Track~
+  The gloom of the forest gives way to the north, where a vast structure
+of stone and iron can be seen through the overgrowth.  The path leads
+both toward it and away, with few footprints showing in either direction.
+~
+0 0 3
+D2
+~
+~
+0 0 15196
+D0
+
+~
+~
+0 0 12950
 S
 #LAYOUT
 15125 1 1837 2355 1887 2405
@@ -1390,6 +1430,8 @@ S
 15193 1 753 978 803 1028
 15194 1 753 900 803 950
 15195 1 1207 100 1257 150
+15196 1 673 1141 723 1191
+15197 1 589 1141 639 1191
 ~
 #ZONE
 #15125

@@ -1447,20 +1447,6 @@ use~
 1 0 -1
 L
 20
-#9550
-seachest chest sea~
-a large, iron-bound seachest~
-A large seachest, strapped with iron-bands.
-~
-use~
-15 134217737 0 0
-100 15 9518 0
-9999 0 -1
-E
-seachest~
-  This chest, made from studded dark wood, has been sealed shut with a
-large lock.
-~
 #ROOMS
 #9500
 The Foot of a Hill~
@@ -2012,6 +1998,7 @@ of the shore.
 ~
 0 524 0
 D5
+
 ~
 ~
 0 0 9522
@@ -2019,7 +2006,7 @@ D3
 
 ~
 ~
-39 0 9524
+39 9548 9524
 S
 #9524
 In a Dark Cellar~
@@ -2037,7 +2024,7 @@ D1
 
 ~
 ~
-47 0 9523
+47 9548 9523
 D4
 
 ~
@@ -2099,6 +2086,7 @@ floor.
 ~
 0 520 0
 D3
+
 ~
 ~
 1 0 9525
@@ -2218,7 +2206,7 @@ S
 #ZONE
 #9500
 Thalosian Corsairs~
-9531 24 2
+9549 24 2
 * AUTHOR: Snowlock (cicada@mail.com)
 M 0     9500     6     9501    Loads large seagull in Rm 4301, L2
 M 0     9501     5     9504    add crabs at base of cliff

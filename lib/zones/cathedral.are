@@ -1,0 +1,1199 @@
+#MOBILES
+#12950
+hobbit thief guard~
+a guard~
+A small man dressed all in black stands here watching you.
+~
+A pair of dark hobbit eyes stare back at you from beneath a black hood. 
+Two small but empty sheaths are laced to his belt, though the long
+sleeves of his cloak conceal any other weapons from view.  At his neck
+rests a miniature symbol held by a small gold chain. 
+~
+68 0 -700 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 6000 0 3
+7 7 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#12951
+priest hobbit~
+a priest~
+A small man dressed in priestly robes stands here.
+~
+Darkened purple robes adorn one of the cathedral's few priests.  Small
+golden symbols embroidered on the robes seem to sway and change at each
+steps.  His face is lost behind a large hood though his stare seems
+always downward.
+~
+64 0 -800 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 8000 0 3
+7 7 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#12952
+slave boy~
+a small boy~
+A young boy rushes around tending to various chores.
+~
+The small young boy wears a crude tan uniform which seems to barely fit
+his growing stature.  His youthful eyes, unlike a normal child's which
+would seem to sparkle, seem dull and beaten as he continues on an endless
+run of various tasks.
+~
+196 0 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+0 0
+7 7 1
+S
+
+~
+F
+
+~
+#12953
+guard hobbit head~
+the head guard~
+A well built hobbit stands here, his ice cold glare fixed on you.
+~
+A small blade glints from each hand as if in warning.  He is dressed in
+onyx black, allowing him to melt into the shadows at will.  Though his
+face betrays no emotion, his hard, crystal-clear, blue eyes hold a gaze
+of death on any who draw near.
+~
+98 0 -700 A 5
+60 -20 -20 60d8+2507 6d8+33
+-1 8000 0 3
+7 7 1
+P
+generic_thief
+S
+
+~
+F
+
+~
+#12954
+master slave~
+the master servant~
+An old woman hustles about, keeping others in line.
+~
+An older woman walks about, checking each detail as she moves about the
+cathedral.  Though she moves gracefully and thoroughly through the halls,
+her eyes betray sadness, as if torn from everything she once knew.
+~
+192 0 0 A 5
+55 -20 -20 55d8+2095 6d8+28
+1000 0
+7 7 2
+S
+
+~
+F
+
+~
+#12955
+high priest hobbit~
+the high priest~
+A small hobbit dressed in black robes watches you intently.
+~
+This stout hobbit is clothed in expensive jewelry and long black
+robes.  Beneath these thick robes, one can see that he has left nothing
+to chance - thick shadowy armor covers his skin.  Though the golden
+symbol hanging from his neck betrays his priesthood, a cold-hearted gaze
+falls upon any who draw near.
+~
+66 0 -1000 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 12000 0 3
+7 7 1
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#12956
+priestess hobbit ~
+the priestess~
+A striking hobbit stands before the altar.
+~
+A beautiful young hobbit stands here, her head bowed before the golden
+statue before her.  Dressed in black, her slim figure is barely visible
+among the flickering candles.
+~
+66 0 -1000 A 6
+65 -20 -20 65d8+2954 7d8+34
+-1 12000 0 3
+7 7 2
+P
+generic_cleric
+S
+
+~
+F
+
+~
+#OBJECTS
+#12950
+shadow studded leggings~
+a pair of shadowy studded leggings~
+A small shadow lies here, absorbing the light.
+~
+use~
+9 33554436 33 2147484535
+10 10 0 0
+10 10000 80000
+A
+40 4
+L
+65
+#12951
+dagger unholy~
+an unholy dagger~
+A small black dagger rests here.
+~
+use~
+5 4 24577 2147483664
+0 4 8 11
+5 8000 1000
+A
+57 3
+L
+50
+#12952
+key dark~
+a small black key~
+A jet black key lies here.
+~
+use~
+18 4 1 0
+0 0 0 0
+1 10 -1
+#12953
+treasure~
+a large bag of gold~
+A rather large bag rests against a nearby wall.
+~
+use~
+20 0 1 0
+50000 0 0 0
+17 5000 10
+L
+20
+#12954
+shadow studded sleeves~
+a pair of shadowy studded sleeves~
+An outline of a shadow can be seen here, absorbing the soft light.
+~
+use~
+9 33554436 257 2147484535
+10 10 0 0
+10 10000 40000
+A
+2 2
+A
+40 2
+L
+65
+#12955
+fountain~
+a fountain~
+Water drips into a small basin here.
+~
+use~
+12 8 0 0
+0 0 0 0
+10000 0 -1
+P
+Fountain
+L
+1
+#ROOMS
+#12950
+The Gates of the Cathedral~
+  A large, metal gate rises up before a huge cathedral.  The many
+engravings on the gate seem ancient, though the gate itself looks new.  A
+small keyhole can be seen at the gate's center.  A narrow dirt path runs
+to the entrance of the cathedral through the gates; few tracks have
+stirred its dust in quite some time.
+~
+0 0 1
+D0
+
+~
+~
+65 0 12951
+D2
+
+~
+~
+0 0 15197
+S
+#12951
+Before the Cathedral~
+  Two great doors rise up here, seeming to dwarf even the large metal
+gate to the south.  Engravings cover the outer wall of the Cathedral. 
+The windows are made of stained glass effectively blocking the view to
+the inside.  A small path leads from the doors to the gate, though from
+the amount of tracks left in the soft dirt few come here for worship.
+~
+0 0 1
+D2
+
+~
+~
+65 0 12950
+D0
+
+~
+~
+1 0 12952
+S
+#12952
+Entrance Room of the Cathedral~
+  The main hall converges on this, the archway of the church, marking the
+cathedral's entrance.  Candles hanging from the stone walls are the only
+source of light here, giving the room a dark touch.  Stone statues line
+the walls, frozen in time.  Some are adorned in robes, others wear
+heavier attire and wield daggers.  To the north an altar rests, awaiting
+some sort of ritual, while the main hall stretches off to the east and
+west.
+~
+0 65544 0
+D2
+
+~
+~
+1 0 12951
+D1
+
+~
+~
+0 0 12953
+D3
+
+~
+~
+0 0 12962
+D0
+
+~
+~
+0 0 12964
+S
+#12953
+Within the Main Hall~
+  The soft flickering of a few candles give just enough light to guide
+the way through the corridor.  A brighter glow comes from the west, where
+a few stone statues can be made out in the distance.  All about the hall
+the shadows dance with some unending rhythm, seeming to fight against the
+glow of the light.  To the east, the dark stone of the corridor stretches
+away for a few feet before the light finally gives way to darkness.
+~
+0 65544 0
+D3
+
+~
+~
+0 0 12952
+D1
+
+~
+~
+0 0 12954
+S
+#12954
+Within the Main Hall~
+  The main hall trails off both east and west and the faint sound of
+water dripping echoes through the corridor.  The candlelight seems to
+nearly die out here, making the path all the harder to navigate.  A soft
+glow from off to the west seems the only evidence of an ending to this
+tunnel of stone, as the hall stretches beyond the range of your sight.
+~
+0 65544 0
+D3
+
+~
+~
+0 0 12953
+D1
+
+~
+~
+0 0 12955
+S
+#12955
+Within the Main Hall~
+  The sound of dripping water continues to echo endlessly against the
+hall's hard, cold stone.  Two large stone braces run from the ceiling and
+upon closer inspection the small engravings which run their length can be
+seen.  While the small amount of light given off from the added candles
+about the shafts is beneficial here, it only hinders any attempt to see
+more than a few feet in either direction.
+~
+0 65544 0
+D3
+
+~
+~
+0 0 12954
+D1
+
+~
+~
+0 0 12956
+S
+#12956
+Before a Curve within the Hall~
+  The soft candlelight seems to dim here ever so slightly.  A bend in the
+hall can be seen off to the east, and upon the wall a small fountain
+drips water into a large basin.  The rhythmic sound of the water dripping
+seems to coincide with the small dancing flames of the candles on the
+cold, stone wall.  To the west, two large stone braces run down from the
+ceiling, however the light from the added candles hinders sight any
+further in that direction.
+~
+0 65544 0
+D3
+
+~
+~
+0 0 12955
+D1
+
+~
+~
+0 0 12957
+S
+#12957
+A Bend in the Hall~
+  The cold, dark stone wall makes a sharp curve here as the hall branches
+off to the north.  A small water fountain drips constantly into a small
+basin below, creating an endless echo throughout the hall.  To the west,
+two large stone braces can be seen at a distance, while to the north the
+hall extends into darkness.
+~
+0 65544 0
+D3
+
+~
+~
+0 0 12956
+D0
+
+~
+~
+0 0 12958
+S
+#12958
+At an Intersection~
+  A small corridor, which runs to the west, empties into the larger main
+hall.  The main hall extends off to the north, where two small torches
+can be seen in the far off distance; and to the south, where the stone
+seems to bend off to the west.  The smaller corridor seems littered with
+doors for some distance until emptying into some sort of large room.
+~
+0 65544 0
+D2
+
+~
+~
+0 0 12957
+D3
+
+~
+~
+0 0 12959
+D0
+
+~
+~
+0 0 12980
+S
+#12959
+Near a Large Hall~
+  The small, stone corridor continues off to the west, each small passage
+marked only by a single candle.  It gives the impression that few
+visitors travel these passages.  To the east the corridor empties into
+another larger hallway.
+~
+0 8 0
+D1
+
+~
+~
+0 0 12958
+D3
+
+~
+~
+0 0 12960
+S
+#12960
+A Small Corridor~
+  The cold stone of the hall surrounds a wooden door on the north side. 
+A small candle just to the side of the door gives scarcely enough light
+for one to see as they enter.  The corridor extends both east and west. 
+To the east, a glimmer of candlelight reveals numerous doors, while to
+the west the hall seems to dead end at an intersection with another
+corridor in the distance.
+~
+0 8 0
+D1
+
+~
+~
+0 0 12959
+D0
+
+~
+~
+1 0 12961
+D3
+~
+~
+0 0 12966
+S
+#12961
+A Small Guest Room~
+  A small bed rests in the northern corner of the room, alongside a
+medium-sized night stand.  The bed is neatly made and exudes an air of
+disuse.  A small closet can be seen on the western wall, void of any
+clothing.  A wooden door lies to the south.
+~
+0 8 0
+D2
+
+~
+~
+1 0 12960
+S
+#12962
+Within the Main Hall~
+  The cold stone of the main hall travels off a short distance to the
+west before a small corridor empties into it from the north.  The soft
+flickering of the candlelight on the walls makes ever-changing patterns
+in the shadows.  To the east, large stone statues can be seen by the
+bright glow of hundreds of candles which burn within the cathedral
+entrance. 
+~
+0 65544 0
+D1
+~
+~
+0 0 12952
+D3
+~
+~
+0 0 12963
+S
+#12963
+An Intersection of a Small Corridor~
+  Two small firelight standards mark the converging of a smaller corridor
+leading to the north with the larger main hall leading east and west.  A
+strange symbol is engraved into the wall just above the standards. 
+Polished and smoothed, its surface reflects the firelight in perfect
+symmetry.  To the east a small glow can be seen off in the distance,
+while to the west the hall continues on for some distance before turning
+off to the north.
+~
+0 65544 0
+D1
+
+~
+~
+0 0 12962
+D3
+~
+~
+0 0 12965
+D0
+~
+~
+0 0 12971
+S
+#12964
+The Cathedral's Altar~
+  A large altar rests upon a small dias in the room to the north.  Four
+large burning standards, while giving a fair amount of light, cast
+shadows to dance all about the room.  The altar, made of solid stone,
+seems to have been smoothed and polished as to remove any kind of holy
+symbol which once marked it.  Two stone statues have been placed at
+either side.  The statues themselves seem plain enough, small hobbits
+adorned in long robes; however both wear a mysterious symbol clasped
+about their neck.  A small corridor runs through the room to the east and
+west, while the main entrance can be seen to the south. 
+~
+0 65544 0
+D2
+~
+~
+0 0 12952
+D1
+~
+~
+0 0 12969
+D3
+~
+~
+0 0 12970
+D5
+
+~
+~
+41 12952 12975
+S
+#12965
+Within the Main Hall~
+  The soft flickering candlelight that marks the main hall continues to
+the east and west.  To the east two small firelight standards mark the
+intersection of the main hall with a smaller corridor, while further to
+the west the walls seem to bend off to the north.
+~
+0 65544 0
+D1
+~
+~
+0 0 12963
+D3
+~
+~
+0 0 12972
+S
+#12966
+A Small Corridor~
+  Small wooden doors lie to the north and south, while the corridor
+continues to stretch off east and west.  The small candles hanging off
+the side of the doors illuminate the lightly engraved symbols that
+outline both doors.
+~
+0 8 0
+D1
+~
+~
+0 0 12960
+D0
+
+~
+~
+1 0 12967
+D2
+
+~
+~
+1 0 12968
+D3
+~
+~
+0 0 12969
+S
+#12967
+A Small Guest Room~
+  A small bed rests in the northern corner of the room.  The bed is
+neatly made and has an air of disuse.  A small closet can be seen on the
+western wall, void of any clothing.  A wooden door lies to the south.
+~
+0 8 0
+D2
+
+~
+~
+1 0 12966
+S
+#12968
+A Servant's Chamber~
+  One small candle lights this miniature chamber.  A recently slept-in
+bed stands against the southern wall.  Near it rests a small rack holding
+several articles of servants' clothing.  A mop and pail sit near the door
+leading to the north.  The water within the pail is colored a murky red.
+~
+0 8 0
+D0
+
+~
+~
+1 0 12966
+S
+#12969
+Near the Altar Room~
+  The small corridor seems to empty into the bright candlelight of an
+altar room to the west.  The small wooden pews set about the room, though
+covered in dust, seem in good condition.  To the east the hall extends
+off into darkness, small doors to the north and south can be seen nearby.
+~
+0 8 0
+D3
+~
+~
+0 0 12964
+D1
+~
+~
+0 0 12966
+S
+#12970
+Before the Altar Room~
+  The corridor empties into a huge, domed room to the east.  The bright
+light reveals that the passage continues through the room and far off to
+the east.  To the west the hall intersects with two other corridors
+running north and south.  Though the cold, stone floor is still covered
+in dust, many small footprints going to and away from the room to the
+east are clearly visible.
+~
+0 8 0
+D1
+~
+~
+0 0 12964
+D3
+~
+~
+0 0 12971
+S
+#12971
+An Intersection between Corridors~
+  Two small corridors intersect here, one traveling east and west, while
+the other leads north and south.  The candlelight seems to dim here, yet
+small tracks can be seen in the fine coating of dust on the floor heading
+to the north, west, and east.  A faint glow can be seen to the east,
+revealing small wooden pews.  To the north the wall is dotted with
+candles, though their light is too soft to reveal even the slightest
+detail, while to the west the corridor quickly dead ends with a larger
+corridor running north and south.
+~
+0 8 0
+D1
+~
+~
+0 0 12970
+D2
+~
+~
+0 0 12963
+D3
+~
+~
+0 0 12974
+S
+#12972
+A Curve in the Hall~
+  The hall curves sharply to the north and east.  To the east two small
+firelight standards can be seen near at hand, while further on only
+specks of candlelight mark the walls.  To the north a few small doorways
+are marked by small, flickering candles.
+~
+0 65544 0
+D1
+~
+~
+0 0 12965
+D0
+~
+~
+0 0 12973
+S
+#12973
+An Intersection within the Western Branch~
+  A small corridor leading east and west intersects with the larger
+western branch of the main hall here.  Two small candles attached to the
+western wall allow one to see a few feet down both corridors.  Small
+metal crests can be seen hanging on the doors to the north, while to the
+east a bright light and a few statues can be made out.
+~
+0 65544 0
+D2
+~
+~
+0 0 12972
+D1
+~
+~
+0 0 12974
+D0
+~
+~
+0 0 12976
+S
+#12974
+Between Two Intersections~
+  The corridor extends for a few feet separating two intersections.  The
+fine dust on the stone floor molds around the small footprints which run
+off to the east for some distance.  To the west the corridor dead ends at
+an intersection with a larger hall heading north and south.
+~
+0 8 0
+D1
+~
+~
+0 0 12971
+D3
+~
+~
+0 0 12973
+S
+#12975
+A Hole in the Floor~
+  Little more than a few feet make up this tiny room hidden beneath the
+altar of the Cathedral.  A small wooden wine rack has been pushed off to
+the side to make room for whatever might currently need storing, though
+from the small circular outlines left in the dust you might presume this
+serves as more of a treasure room than a wine cellar.
+~
+0 265 0 1
+D4
+
+~
+~
+33 12952 12964
+S
+#12976
+Within the Western Branch~
+  The main hall extends here through the western branch of the cathedral. 
+Small wooden doors with elaborate engravings stand just to the east and
+west, while the main hall stretches off to the north where a few doors
+are marked by small candles.  The hall also continues to the south, where
+the hall intersects with a small corridor before the main hall itself
+turns off to the east.
+~
+0 65544 0
+D2
+
+~
+~
+0 0 12973
+D3
+
+~
+~
+1 0 12978
+D1
+
+~
+~
+1 0 12977
+D0
+
+~
+~
+0 0 12979
+S
+#12977
+A Priest's Chamber~
+  A small wooden door to the west exits to the main hall in this, one of
+the finer rooms in the cathedral.  A small, though comfortable looking,
+bed rests up against the northern wall near a rather large closet on the
+eastern wall.  A single mirror has been placed just above a small
+nightstand, where holy rings and other sanctified jewelry might be
+placed.
+~
+0 8 0
+D3
+
+~
+~
+1 0 12976
+S
+#12978
+A Priest's Chambers~
+  This small room is elaborately decorated in silver and black. 
+Miniature symbols hang from candles at each corner of the room.  A
+medium-sized bed rests against the western wall, alongside a small
+nightstand.  A small wooden door stands to the east and appears to be the
+only exit from the room.
+~
+0 8 0
+D1
+
+~
+~
+1 0 12976
+S
+#12979
+Within the Western Branch~
+  To the north the western branch dead ends after a few feet, next to a
+stone wall.  Doors can be seen through the darkness, one just east of the
+dead end and another to the northwest.  To the south two candles mark
+wooden doors on each side of the hall.  A bit further south one can see
+that the hall intersects with a smaller corridor, while quite some
+distance later it curves to connect with the main hall. 
+~
+0 65544 0
+D2
+~
+~
+0 0 12976
+D0
+~
+~
+0 0 12981
+S
+#12980
+Within the Eastern Branch~
+  Two large, golden standards at the entrance to a large room to the
+north are the only sources of light remaining in the hallway, as all
+other candles have been passed by.  Two large wooden doors can be seen
+just north of here.  To the south the hall intersects with a lesser
+corridor, while further on it curves west.
+~
+0 65544 0
+D2
+~
+~
+0 0 12958
+D0
+~
+~
+0 0 12985
+S
+#12981
+Before a Dead End~
+  A small wooden door lies to the west of here, lit by a small candle
+hanging by a metal chain from the ceiling.  The door bears no marking,
+and its fixtures seem dull and cold.  To the north the hall dead ends
+though a small door lies to the east.  Two large candles hang from the
+stone wall blocking the passage, exposing the elaborate carvings on the
+door.  To the south the western branch travels on into darkness with only
+a few hanging candles to mark the existence of doors and passages.
+~
+0 65544 0
+D3
+
+~
+~
+1 0 12982
+D2
+~
+~
+0 0 12979
+D0
+~
+~
+0 0 12983
+S
+#12982
+The Master Servant's Chambers~
+  The midsize bed near the northern wall looks as if it has never been
+slept in.  Fresh candles light the room, one on a nightstand near the bed
+and another on a small desk on the south side of the room.  The papers
+that litter the desk look to be servants' assignments for the next day.
+~
+0 8 0
+D1
+
+~
+~
+1 0 12981
+S
+#12983
+End of the Western Branch~
+  The western branch of the cathedral ends here in a stone wall.  Two
+rather large candles hang from the ceiling by black metal chains,
+lighting a rather large engraving in the wall.  The engraving is smooth
+and polished, reflecting the candlelight beautifully.  A wooden door
+stands to the east of here; the same symbol from the wall engraved in its
+surface.
+~
+0 65544 0
+D1
+
+~
+~
+1 0 12984
+D2
+
+~
+~
+0 0 12981
+S
+#12984
+The High Priest’s Chambers~
+  Polished stone engravings run across the top of each wall, each giving
+off flickers in the candlelight.  A large wooden desk stands against the
+eastern wall, two candles and a delicate box of jewels set upon it.  A
+staff in a standard just to the left of the desk seems to rest in the
+shadows, even though the placement of the candle should light that
+corner.  On the luxurious bed standing against the southern wall rests a
+golden sheet with a black symbol embroidered in the center.  This symbol
+can be made out clearly... a six pointed star encased in a circle. 
+~
+0 8 0
+D3
+
+~
+~
+1 0 12983
+S
+#12985
+Before the Prayer Room~
+  Two sturdy, wooden doors stand on each side of the hall, each bearing
+symbols of a sword crossed over a shield.  The symbols flicker softly in
+the light of the gold standards in the entryway of a large room to the
+north.  To the south one can see an intersection of corridors some
+distance away.
+~
+0 65544 0
+D2
+~
+~
+0 0 12980
+D0
+~
+~
+0 0 12986
+D3
+
+~
+~
+1 0 12987
+D1
+
+~
+~
+1 0 12988
+S
+#12986
+The Priestess's Prayer Room~
+  A blood-red carpet runs the length of the room and up a few stone steps
+to a small altar.  A golden statue rests upon that altar, reflecting no
+light from the two large candles placed on each side of it.  A large
+kneeling pad lies before the altar, allowing those who would pay homage
+to the figure placed on the pedestal a place to rest their knees.  The
+gray stone that marked the rest of the cathedral turns to a black onyx
+just beyond the two standards, which mark the entrance to this room.  The
+light of the candles resting upon the standards glints off the stonework
+at just the right times, allowing the smooth polished symbols of each
+panel of stone to catch one's eye as they are passed by.
+~
+0 65544 0
+D2
+
+~
+~
+0 0 12985
+S
+#12987
+The Weapon's Chamber~
+  The room seems void of anything but weapon and clothing racks.  Two
+small standards on each side of the room provide light, which glints off
+the freshly sharpened blades.  Plain wooden doors stand to the north,
+south and east.
+~
+0 8 0
+D1
+
+~
+~
+1 0 12985
+D0
+
+~
+~
+1 0 12989
+D2
+
+~
+~
+1 0 12990
+S
+#12988
+A Guard's Chamber~
+  The mid-sized bed stands against the northern wall of this small
+chamber.  The closet to the south is open, allowing one to see the
+various clothing within it.  Though each garment looks to be nearly a
+duplicate of the next, their differences allow for a variety of different
+hidden sheaths to be worn unnoticed.
+~
+0 8 0
+D3
+
+~
+~
+1 0 12985
+S
+#12989
+A Guard's Chamber~
+  Two candles burn atop a small shelf.  The soft light catches on the
+small metal blades placed on either side of the shelf and cause them to
+shimmer.  A large bed on the western wall is in disarray, though the rest
+of the chamber seems rather well kept.  A wash basin just to the side of
+the bed, however, is covered in sticky red fluid.
+~
+0 8 0
+D2
+
+~
+~
+1 0 12987
+S
+#12990
+A Guard's Chambers~
+  A small, golden symbol hangs from a wooden necklace stand atop a desk. 
+No chair stands at the desk, though a small kneeling pad that is placed
+at its foot still bears imprints of recent use.  A well made bed sits
+against the eastern wall, a belt pouch of throwing knives hanging from
+one of the four posts.
+~
+0 8 0
+D0
+
+~
+~
+1 0 12987
+S
+#LAYOUT
+12950 1 636 467 686 517
+12951 1 575 470 625 520
+12952 1 512 470 562 520
+12953 1 513 545 563 595
+12954 1 511 619 561 669
+12955 1 511 687 561 737
+12956 1 511 758 561 808
+12957 1 513 822 563 872
+12958 1 390 824 440 874
+12959 1 393 746 443 796
+12960 1 392 675 442 725
+12961 1 321 677 371 727
+12962 1 512 393 562 443
+12963 1 512 321 562 371
+12964 1 395 469 445 519
+12965 1 512 244 562 294
+12966 1 392 597 442 647
+12967 1 319 597 369 647
+12968 1 451 597 501 647
+12969 1 395 535 445 585
+12970 1 394 395 444 445
+12971 1 394 321 444 371
+12972 1 514 172 564 222
+12973 1 397 172 447 222
+12974 1 395 249 445 299
+12975 1 458 415 508 465
+12976 1 313 177 363 227
+12977 1 316 247 366 297
+12978 1 317 104 367 154
+12979 1 229 177 279 227
+12980 1 309 823 359 873
+12981 1 166 178 216 228
+12982 1 166 100 216 150
+12983 1 100 181 150 231
+12984 1 103 253 153 302
+12985 1 231 826 281 876
+12986 1 151 823 201 873
+12987 1 229 745 279 795
+12988 1 233 904 283 954
+12989 1 157 744 207 794
+12990 1 311 741 361 791
+~
+#ZONE
+#12950
+Cathedral~
+12999 40 2
+* AUTHOR: Nightshade  <bbohman_69@hotmail.com>
+M 0     12950     20     12952    Loads hobbit thief guard
+M 0     12950     20     12954    Loads hobbit thief guard
+M 0     12950     20     12957    Loads hobbit thief guard
+M 0     12950     20     12972    Loads hobbit thief guard
+M 0     12950     20     12964    Loads hobbit thief guard
+M 0     12950     20     12960    Loads hobbit thief guard
+M 0     12950     20     12987    Loads hobbit thief guard
+M 0     12950     20     12989    Loads hobbit thief guard
+M 0     12950     20     12988    Loads hobbit thief guard
+M 0     12950     20     12990    Loads hobbit thief guard
+M 0     12950     20     12983    Loads hobbit thief guard
+M 0     12950     20     12979    Loads hobbit thief guard
+M 0     12950     20     12985    Loads hobbit thief guard
+M 0     12950     20     12976    Loads hobbit thief guard
+M 0     12950     20     12970    Loads hobbit thief guard
+M 0     12950     20     12966    Loads hobbit thief guard
+M 0     12950     20     12969    Loads hobbit thief guard
+M 0     12950     20     12958    Loads hobbit thief guard
+M 0     12950     20     12953    Loads hobbit thief guard
+M 0     12950     20     12962    Loads hobbit thief guard
+M 0     12951     15     12978    Loads priest hobbit
+M 0     12951     15     12977    Loads priest hobbit
+M 0     12951     15     12969    Loads priest hobbit
+M 0     12951     15     12964    Loads priest hobbit
+M 0     12951     15     12983    Loads priest hobbit
+M 0     12951     15     12952    Loads priest hobbit
+M 0     12951     15     12981    Loads priest hobbit
+M 0     12951     15     12974    Loads priest hobbit
+M 0     12951     15     12971    Loads priest hobbit
+M 0     12951     15     12970    Loads priest hobbit
+M 0     12951     15     12980    Loads priest hobbit
+M 0     12951     15     12985    Loads priest hobbit
+M 0     12951     15     12960    Loads priest hobbit
+M 0     12951     15     12972    Loads priest hobbit
+M 0     12951     15     12986    Loads priest hobbit
+X 0     12955     12957          Removes fountain
+O 0     12955     99     12957    Loads fountain
+M 0     12952     15     12967    Loads slave boy
+M 0     12952     15     12968    Loads slave boy
+M 0     12952     15     12961    Loads slave boy
+M 0     12952     15     12974    Loads slave boy
+M 0     12952     15     12971    Loads slave boy
+M 0     12952     15     12970    Loads slave boy
+M 0     12952     15     12969    Loads slave boy
+M 0     12952     15     12972    Loads slave boy
+M 0     12952     15     12957    Loads slave boy
+M 0     12952     15     12952    Loads slave boy
+M 0     12952     15     12963    Loads slave boy
+M 0     12952     15     12965    Loads slave boy
+M 0     12952     15     12954    Loads slave boy
+M 0     12952     15     12956    Loads slave boy
+M 0     12952     15     12966    Loads slave boy
+M 0     12953     1     12985    Loads guard hobbit head
+E 1     12951     5     16    Wields dagger unholy
+E 2     12951     5     17    dual wields dagger unholy
+M 0     12954     1     12976    Loads master slave
+M 0     12955     1     12984    Loads high priest hobbit
+E 1     12954     5     10    Wears shadow studded sleeves
+G 2     12952     1          Loads key dark
+M 0     12956     1     12986    Loads priestess hobbit
+E 1     12950     5     7    Wears shadow studded leggings
+X 0     12953     12975          removes excess treasure
+O 0     12953     5     12975    Loads treasure
+X 0     12953     12975          remove excess treasure
+O 0     12953     5     12975    Loads treasure
+D 0     12975     4     2    Closes and locks secret door to treasure under altar
+D 0     12964     5     2    Closes and locks secret door to treasure under altar
+D 0     12952     2     1    Closes door to outside cathedral
+D 0     12951     0     1    Closes door to inside cathedral
+D 0     12978     1     1    Closes door to priests room
+D 0     12976     3     1    Closes door to priests room
+D 0     12976     1     1    Closes door to priests room
+D 0     12977     3     1    Closes door to priests room
+D 0     12981     3     1    Closes door to master servant's room
+D 0     12982     1     1    Closes door to master servant's room
+D 0     12983     1     1    Closes door to high priest's room
+D 0     12984     3     1    Closes door to high preist's room
+D 0     12967     2     1    Closes door to servant's room
+D 0     12966     0     1    Closes door to servant's room
+D 0     12966     2     1    Closes door to servant's room
+D 0     12968     0     1    Closes door to servant's room
+D 0     12961     2     1    Closes door to servant's room
+D 0     12960     0     1    Closes door to servant's room
+D 0     12987     1     1    Closes door to armor room
+D 0     12985     3     1    Closes door to armor room
+D 0     12987     0     1    Closes door to guard's room
+D 0     12989     2     1    Closes door to guard's room
+D 0     12987     2     1    Closes door to guard's room
+D 0     12990     0     1    Closes door to guard's room
+D 0     12985     1     1    Closes door to guard's room
+D 0     12988     3     1    Closes door to guard's room
+D 0     12950     0     1    Closes gate to cathedral
+D 0     12951     2     1    Closes gate to cathedral
+S
