@@ -5,8 +5,8 @@
 * Copyright 1998-9 - David W. Berry - All Rights Reserved
 *
 *  $Author: smith $
-*  $Date: 2002/01/18 15:54:45 $
-*  $Revision: 1.17 $
+*  $Date: 2002/02/23 03:30:32 $
+*  $Revision: 1.18 $
 ************************************************************************* */
 
 #include "config.h"
@@ -318,7 +318,7 @@ void do_pose(COMMAND_ARGS) {
     
     vector<int> ch_classes;
     for (int i=0;i<NCLASS;i++) 
-        if(HasClass(ch,i))
+        if(HasClass(ch,1<<i))
             ch_classes.push_back(i);
     int pose_num = number(0,ch_classes.size()-1);
     int pose_class = ch_classes[pose_num];
