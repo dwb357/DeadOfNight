@@ -5,8 +5,8 @@
  * Copyright 1998 - David W. Berry - All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 2002/05/22 06:23:24 $
-*  $Revision: 1.72.2.1 $
+*  $Date: 2002/06/12 08:32:10 $
+*  $Revision: 1.73 $
  ************************************************************************* */
 
 #include "system.h"
@@ -147,6 +147,11 @@ int RawMove(char_data *ch, int dir) {
     bool has_boat;
     room_data *from_here, *to_here;
     char_data* mount;
+
+    if (!(real_roomp(ch->in_room))) {
+        print_log("Trying to move char with corrupt current room value.");
+        return false;
+    }
 
     if(IS_SET(ch->mob_act, ACT_IMMOBILE))
         return false;
@@ -331,6 +336,7 @@ int RawMove(char_data *ch, int dir) {
     /*
      *  nail the unlucky with traps.
      */
+    mount = FindChar(MOUNTED(ch)); // paranoid
     if (!mount) {
         if (CheckForMoveTrap(ch, dir))
             return(FALSE);
@@ -344,6 +350,7 @@ int RawMove(char_data *ch, int dir) {
         send_to_char("You seep through the cracks and crevices...\n\r", ch);
     }
 
+    mount = FindChar(MOUNTED(ch)); // not so paranoid.
     if ((mount)) {
         char_from_room(ch);
         char_to_room(ch, new_r);
@@ -548,6 +555,11 @@ void liquid_move(char_data *ch, int was_in, int dir) {
 void DisplayMove(char_data *ch, int dir, int was_in, int total) {
     char_data* mount;
     char buf[4][256];
+
+    if (!(real_roomp(was_in))) {
+        print_log("Trying to display move with invalid was_in.");
+        return;
+    }
 
     if (IS_SET(ch->mob_act, ACT_LIQUID)) {
         liquid_move(ch, was_in, dir);
