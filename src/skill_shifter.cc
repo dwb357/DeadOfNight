@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/11/05 01:33:40 $
-*  $Revision: 1.42 $
+*  $Date: 1998/11/09 05:39:37 $
+*  $Revision: 1.43 $
 */
 #include "config.h"
 
@@ -507,6 +507,8 @@ char_data* shift_corpse(char_data* ch, obj_data* corpse)
 	    corpse->corpse_timer->process(pulse);
 	else
 	    extract_obj(corpse);
+
+	extract_char(mob);
 
 	return NULL;
     }
