@@ -1,9 +1,9 @@
 /*
  * Copyright 1995-9 - David W. Berry - All Rights Reserved
  *
-*  $Author: smith $
-*  $Date: 2001/04/16 09:01:43 $
-*  $Revision: 1.221 $
+*  $Author: dwb $
+*  $Date: 2001/04/17 17:19:57 $
+*  $Revision: 1.222 $
 */
 
 #include "config.h"
@@ -2999,9 +2999,8 @@ int BrittleCheck(char_data *ch, int dam)
 
 int PreProcDam(char_data *ch, int type, int dam)
 {
-    int		saves = 0;
     unsigned	Our_Bit;
-  
+
     /*
        long, intricate list, with the various bits and the various spells and
        such determined
@@ -3019,7 +3018,6 @@ int PreProcDam(char_data *ch, int type, int dam)
     case SKILL_BRAINSTORM:
     case SKILL_THOUGHT_THROW:
 	Our_Bit = IMM_PSIONIC;
-	saves = 1;
 	break;
 
     case SPELL_FIRESHIELD:
@@ -3030,7 +3028,6 @@ int PreProcDam(char_data *ch, int type, int dam)
     case SPELL_LAVA_STORM:
     case SPELL_FIRE_BREATH:
 	Our_Bit = IMM_FIRE;
-	saves = 1;
 	break;
     
     case SPELL_CALL_LIGHTNING:
@@ -3040,7 +3037,6 @@ int PreProcDam(char_data *ch, int type, int dam)
     case SPELL_CHAIN_ELECTROCUTION:
     case SPELL_LIGHTNING_BREATH:
 	Our_Bit = IMM_ELEC;
-	saves = 1;
 	break;
 
     case SPELL_CHILL_TOUCH: 
@@ -3048,7 +3044,6 @@ int PreProcDam(char_data *ch, int type, int dam)
     case SPELL_ICE_STORM:		     
     case SPELL_FROST_BREATH:
 	Our_Bit = IMM_COLD;
-	saves = 1;
 	break;
     
     case SPELL_SUNRAY:
@@ -3058,27 +3053,21 @@ int PreProcDam(char_data *ch, int type, int dam)
     case SPELL_IMPLODE:
     case SPELL_DISINTEGRATE:
 	Our_Bit = IMM_ENERGY;
-	saves = 1;
 	break;
     
     case SPELL_ENERGY_DRAIN:
     case SPELL_VAMPYRIC_TOUCH:
 	Our_Bit = IMM_DRAIN;
-	saves = 1;
 	break;
     
     case SPELL_ACID_BLAST:
     case SPELL_ACID_RAIN:
     case SPELL_ACID_BREATH:
 	Our_Bit = IMM_ACID;
-	saves = 1;
 	break;
 
     case SPELL_THORN:
     case SPELL_CREEPING_DOOM:
-	saves = 1;
-	// fall through
-
     case SKILL_BACKSTAB:				     
     case TYPE_PIERCE:
     case TYPE_STING:
@@ -3107,14 +3096,12 @@ int PreProcDam(char_data *ch, int type, int dam)
 
     case SPELL_POISON:
     case SPELL_POISON_GAS:
-	saves = 1;
 	Our_Bit = IMM_POISON;
 	break;
 
     case SONG_BRAIN_DAMAGE:
     case SONG_WABBIT:
 	Our_Bit = IMM_SONIC;
-	saves = 1;
 	break;
 
     default:
@@ -3122,21 +3109,19 @@ int PreProcDam(char_data *ch, int type, int dam)
 	break;
     }
   
-    if(IsSusc(ch, Our_Bit))
-	saves--;
-    
-    if(IsResist(ch, Our_Bit))
-	saves++;
-  
+    // if immune, they take little or no damage
     if(IsImmune(ch, Our_Bit))
-    {
-	saves = 0;
 	dam = IMMUNE_DAMAGE(dam);
-    }
   
-    while(saves-- > 0)
-	if(saves_spell(ch, SAVING_SPELL, Our_Bit))
-	    return dam / 2;
+    // if resist to physical damage type, they take half-damage
+    if(IsResist(ch, Our_Bit) && 
+       (type >= FIRST_WEAPON_DAMAGE) &&
+       (type <= LAST_WEAPON_DAMAGE))
+	return dam / 2;
+
+    // otherwise they get a save for half damage
+    if(saves_spell(ch, SAVING_SPELL, Our_Bit))
+	return dam / 2;
 
     return dam;
 }
@@ -3360,14 +3345,14 @@ int WeaponCheck(char_data *ch, char_data *v,
 	return dam;
 
     // spells do full damage
-    if((type >= FIRST_WEAPON_DAMAGE) && (type <= LAST_WEAPON_DAMAGE))
+    if((type < FIRST_WEAPON_DAMAGE) || (type > LAST_WEAPON_DAMAGE))
 	return dam;
 
     // npcs get to pretend they have a magic weapon, they can hit
-    // non-magic at level 15, and then they get a further +1 for each
-    // 15 levels they advance
+    // non-magic at level 10, and then they get a further +1 for each
+    // 10 levels they advance
     if(IS_NPC(ch))
-	return (GET_MAX_LEVEL(ch) >= (15 * (Immunity + 1)))
+	return (GET_MAX_LEVEL(ch) >= (10 * (Immunity + 1)))
 	    ? dam : IMMUNE_DAMAGE(dam);
 
     // no weapon, obviously it's not magic
@@ -3410,6 +3395,7 @@ void DamageStuff(char_data *v, int type, int dam)
 
     case TYPE_BLUDGEON:
     case TYPE_CRUSH:
+    case TYPE_CLEAVE:
 	threshold = 10;
 	break;
 
@@ -3433,6 +3419,14 @@ void DamageStuff(char_data *v, int type, int dam)
 	threshold = 40;
 	break;
 
+    case TYPE_STAB:
+    case TYPE_WHIP:
+    case TYPE_STING:
+    case TYPE_PIERCE:
+    case TYPE_RANGEWEAPON:
+    case TYPE_SPEAR:
+	return;
+
     default:
 	// other weapons don't scrap
 	if(type >= FIRST_WEAPON_DAMAGE && type <= LAST_WEAPON_DAMAGE)
@@ -3442,6 +3436,7 @@ void DamageStuff(char_data *v, int type, int dam)
 	int dam_type = GetItemDamageType(type);
 	if(dam_type && !IsImmune(v, damage_immunities[dam_type]))
 	    DamageAllStuff(v, dam_type);
+	return;
     }
 
     // if not enough damage was done, nothing's hurt
