@@ -2,9 +2,9 @@
 *  file: newmagic.c , Implementation of spells.           Forbidden Lands *
 *  Usage : The actual effect of magic.                    (DIKUMUD)       *
 *
-*  $Author: egreen $
-*  $Date: 1996/05/24 04:40:57 $
-*  $Revision: 1.45 $
+*  $Author: dwb $
+*  $Date: 1996/06/02 02:51:12 $
+*  $Revision: 1.46 $
 ************************************************************************* */
 
 #include "config.h"
@@ -3516,6 +3516,10 @@ void spell_dispel_magic(byte level, struct char_data *ch, int type,
 
     agg = FALSE;
 
+    if(IS_PC(victim) &&
+       check_peaceful(ch, "Impolite magic is banned here.\n\r"))
+	return;
+    
     flag = GET_MAX_LEVEL(victim)<=level;
 
     for (af=victim->affected; af; af=naf) {

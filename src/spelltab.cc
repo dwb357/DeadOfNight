@@ -2,8 +2,8 @@
  * Copr. 1993 David W. Berry -- All Rights Reserved
 *
 *  $Author: dwb $
-*  $Date: 1996/06/04 06:56:26 $
-*  $Revision: 1.22 $
+*  $Date: 1996/06/04 21:34:26 $
+*  $Revision: 1.23 $
  */
 
 #include "config.h"
@@ -315,7 +315,7 @@ struct spell_info spell_list[] =
 	  { 0, 18, 0, 0, 0, 0, 0, 0, 0 }},
     { "dispel magic", 60, 12, WHILE_STANDING | whFighting, 20, cast_dispel_magic,
           logic_dispel_magic, pre_dispel_magic,
-	  TAR_CHAR_ROOM | TAR_FIGHT_VICT | TAR_VIOLENT,
+	  TAR_CHAR_ROOM | TAR_FIGHT_VICT,
 	  { 26, 0, 0, 0, 0, 0, 0, 0, 0 }},
     { "knock", 61, 12, WHILE_STANDING, 10, cast_knock,
           0,0,
