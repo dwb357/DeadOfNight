@@ -464,7 +464,7 @@ D2
 0 0 10205
 S
 #10209
-Inside Chieftan's Hut~
+Inside Chieftain's Hut~
 It's very apparent that being chief means much larger quarters.  To the
 West you see a naked human woman pulling at her chains.  Turning your
 head, you spot the Chief to your East.  There is much dried blood and
@@ -487,8 +487,8 @@ D3
 0 0 10210
 S
 #10210
-Chieftan's Hut~
-This must be where the Chieftan keeps his pride. Eight large stakes stick
+Chieftain's Hut~
+This must be where the Chieftain keeps his pride. Eight large stakes stick
 out of the dirt with heavy chains attatched to them.  You hear some
 wimpering and turn your head.  A mud-covered naked human woman, who looks
 to be with child, pulls at her chain and looks up at you with pleading
@@ -502,7 +502,7 @@ D1
 0 0 10209
 S
 #10211
-Chieftan's Hut~
+Chieftain's Hut~
 Large feathered spears stand erect along the walls.  At base of each
 spear lies a painted skull carefully placed.   You estimate that there
 are at least fifty skulls; all humanoid.  You don't need your intuition
@@ -1056,9 +1056,9 @@ D2
 S
 #MOBILES
 #10185
-village halforc chieftan~
-The village Chieftan~
-The extremely large Chieftan spits in your face
+village halforc chieftain~
+The village Chieftain~
+The extremely large Chieftain spits in your face
 ~
 He stands here clad in furs and feathers.  Why he hasn't killed you yet,
 is a mystery.  His breaths are a series of grunts and other
@@ -1342,7 +1342,7 @@ A woman~
 A pregnant woman pleads for help
 ~
 She is battered and bruised.  It can only be assumed that she is carrying
-the Chieftan's child.  She tries to hide her nakedness with dirt and mud.
+the Chieftain's child.  She tries to hide her nakedness with dirt and mud.
 ~
 66 0 650 A 3
 40 -19 -19 40d8+1081 4d8+22
