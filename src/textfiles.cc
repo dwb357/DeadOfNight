@@ -64,8 +64,8 @@ void kill_text_files(void)
 
 int help_compare(const void* a, const void* b)
 {
-    return strcmp(((struct help_index_element*) a)->keyword,
-		  ((struct help_index_element*) b)->keyword);
+    return strcasecmp(((struct help_index_element*) a)->keyword,
+		      ((struct help_index_element*) b)->keyword);
 }
 
 void build_help_index(void)
@@ -193,12 +193,12 @@ static int start_match(const char* a, help_index_element* el)
     if(!a)
 	return 0;
 
-    return strncmp(a, el->keyword, len);
+    return strncasecmp(a, el->keyword, len);
 }
 
 static int exact_match(const char* a, help_index_element* el)
 {
-    return strcmp(a, el->keyword);
+    return strcasecmp(a, el->keyword);
 }
 
 void do_help(struct char_data *ch, char* argument, int)
