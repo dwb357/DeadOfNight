@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1998/01/21 05:48:39 $
-*  $Revision: 1.16 $
+*  $Date: 1998/01/28 03:27:46 $
+*  $Revision: 1.17 $
 */
 
 #include <stdio.h>
@@ -395,7 +395,7 @@ void dump_allocs(FILE* fp)
 	    for(int i = 0 ; i < size ; ++i)
 	    {
 		fputc(isprint(*addr) ? *addr : '.', fp);
-		addr++, size--;
+		addr++;
 	    }
 
 	    fprintf(fp, "\"%s %s:%d\n",
