@@ -1,7 +1,7 @@
 /*
 *  $Author: dwb $
-*  $Date: 1996/06/04 06:56:21 $
-*  $Revision: 1.42 $
+*  $Date: 1996/06/04 21:01:43 $
+*  $Revision: 1.43 $
 */
 
 #include "config.h"
@@ -3792,11 +3792,23 @@ int sugar_plum(struct char_data* targ, struct char_data *ch,
 	break;
 
     case occurAbandon:
-	act("$n feels lost and alone and goes home.",
-	    TRUE, targ, NULL, NULL, TO_ROOM);
-	send_to_char("Abandoned, you go home.\n", targ);
-	extract_char(targ);
-	return true;
+	sp->interest |= interestIdle;
+	SET_BIT(targ->mob_act, ACT_IDLE);
+	queue_mobile_activity(targ);
+	break;
+	
+    case occurIdle:
+	if(!IS_AFFECTED(targ, AFF_CHARM))
+	{
+	    act("$n feels lost and alone and goes home.",
+		TRUE, targ, NULL, NULL, TO_ROOM);
+	    send_to_char("Abandoned, you go home.\n", targ);
+	    extract_char(targ);
+	    return true;
+	}
+	else
+	    sp->interest &= ~interestIdle;
+	break;
     }
 
     return FALSE;
