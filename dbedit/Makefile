@@ -43,19 +43,18 @@ FILES_d =	$(addprefix ., $(FILES_cc:.cc=.d))
 
 OPT =		-O2 -m486
 SYMS =		-g
-CPPFLAGS =	
+CPPFLAGS =
 CXXFLAGS =	$(OPT) $(SYMS) -Wall -fexternal-templates
 LINKFLAGS =	$(OPT) $(SYMS)
-LIBS =		-lg++
-ifdef STATIC
-CXXFLAGS +=	-static
-LIBS +=		-lncurses
-else
-LIBS +=		-lncurses -ltermcap
-endif
+LIBS =		-lg++ -lncurses
+
+all:	dbedit dbedit_s
 
 dbedit:	$(FILES_o)
 	g++ $(LINKFLAGS) $(CXXFLAGS) -o $@ $(FILES_o) $(LIBS)
+
+dbedit_s:$(FILES_o)
+	g++ $(LINKFLAGS) $(CXXFLAGS) -o $@ $(FILES_o) $(LIBS) -static
 
 clean:
 	-rm -f dbedit *.o .*.d *~
